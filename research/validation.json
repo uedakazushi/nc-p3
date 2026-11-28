@@ -1,33 +1,25 @@
 {
   "schema_version": 2,
-  "version": 671,
+  "version": 672,
   "date": "2026-11-29",
   "reviewed_input": {
-    "source_commit": "6bd2590f7915a14011d2f2922709c14f67113bd3"
+    "source_commit": "4957ada958a2d08e6215ccd183124e59df7160e0"
   },
   "generation": {
     "result": "PASS",
-    "scope": "In the reduced four-finite-edge standard regular window with integral opposite octic and sectional cofactor degree eighteen, exclude all birational quadric kernel surfaces. In sectional genus four the residual length-six base scheme is cut by a fixed conic after subtracting the exceptional curve. At least seventeen marked Stein fibers force two independent linear syzygies among a primitive space of at most three cubics, which is impossible. The remaining quadric possibility is a double cover of the cone."
+    "scope": "For the sectional degree-eighteen cone double cover in the t=2, a=0 ruled normalization model, the twenty marked multiplicities force the input image of the vertex section into the radical of its polar quadric. This excludes a conic directrix and forces a line with a vertex quadric that splits through it. If no generator equals this line, the pencil of input planes factors through the kernel ruling double cover with residual degree three. Its six generators split into three pairs and their ternary Schur matrix diagonalizes on a general plane. Generators equal to the vertex line form a subdivisor of one kernel ruling fiber, of length at most two, including nonreduced cases. In the length-one case the directrix is rank one and its vertex map coincides projectively with the kernel ruling double cover. The two distinct ruling directions and the directrix then force all four independent entries of the vertex column to vanish to second order along one line, an impossibility. This excludes fixed length one."
   },
   "checks": [
     {
-      "command": "bash scripts/cloud_preflight.sh --tex",
+      "command": "python computations/verify_sectional_cone_vertex_polar.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_cofactor_cone_ruling_degree.py",
       "result": "PASS"
     },
     {
       "command": "python computations/verify_sectional_quartic_stein_net.py",
-      "result": "PASS"
-    },
-    {
-      "command": "python computations/verify_sectional_hyperelliptic_grid.py",
-      "result": "PASS"
-    },
-    {
-      "command": "python computations/verify_sectional_eighteen_kernel_graph.py",
-      "result": "PASS"
-    },
-    {
-      "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
     },
     {
@@ -37,19 +29,23 @@
     {
       "command": "git diff --check",
       "result": "PASS"
+    },
+    {
+      "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
+      "result": "PASS"
     }
   ],
   "open_mathematics": [
-    "For the degree-two quadric cone kernel compare the sectional graph with the normalization along the inverse image of the vertex, starting with the disconnected general ruling. Then handle the cubic and nonnormal quartic kernel strata."
+    "For a fixed ruling divisor of length two analyze the residual four-line Schur determinant, including a ramified double ruling. At length zero specialize the three-pair diagonal presentation at the twenty marks. Connected rulings and the cubic and nonnormal quartic strata remain."
   ],
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 1164,
+      "nc-p3": 1167,
       "plan_ja": 26,
       "notes_ja": 43
     },
-    "scope": "Built all three documents and inspected the new proof on manuscript pages 771 through 773."
+    "scope": "LuaLaTeX built the three documents. Inspected manuscript pages 773 through 776, including the directrix first-jet contradiction."
   },
   "hub_update": {
     "scope": "The hub is synchronized separately after verifying the project main."
