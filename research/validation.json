@@ -1,29 +1,33 @@
 {
   "schema_version": 2,
-  "version": 670,
-  "date": "2026-11-28",
+  "version": 671,
+  "date": "2026-11-29",
   "reviewed_input": {
-    "source_commit": "eb58956c694625f9ef115a31dcb56690513cb0eb"
+    "source_commit": "6bd2590f7915a14011d2f2922709c14f67113bd3"
   },
   "generation": {
     "result": "PASS",
-    "scope": "Exclude all degree-eighteen birational quadric conic-bundle models with inverse system 2L+2F and genus-three strict section. The only potential equality case is a rectangular eight-point grid. A relative two-by-two presentation and its vertex fibers put both horizontal marks back on the same evaluation quadric, contradicting the fourteen-point bound."
+    "scope": "In the reduced four-finite-edge standard regular window with integral opposite octic and sectional cofactor degree eighteen, exclude all birational quadric kernel surfaces. In sectional genus four the residual length-six base scheme is cut by a fixed conic after subtracting the exceptional curve. At least seventeen marked Stein fibers force two independent linear syzygies among a primitive space of at most three cubics, which is impossible. The remaining quadric possibility is a double cover of the cone."
   },
   "checks": [
-    {
-      "command": "python computations/verify_sectional_hyperelliptic_grid.py",
-      "result": "PASS"
-    },
     {
       "command": "bash scripts/cloud_preflight.sh --tex",
       "result": "PASS"
     },
     {
-      "command": "latexmk papers/nc-p3.tex",
+      "command": "python computations/verify_sectional_quartic_stein_net.py",
       "result": "PASS"
     },
     {
-      "command": "latexmk research/notes_ja.tex",
+      "command": "python computations/verify_sectional_hyperelliptic_grid.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_eighteen_kernel_graph.py",
+      "result": "PASS"
+    },
+    {
+      "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
     },
     {
@@ -36,19 +40,18 @@
     }
   ],
   "open_mathematics": [
-    "Handle degree-eighteen quadric models with a genus-four kernel section and the remaining cone double covers, then the cubic and nonnormal quartic kernels."
+    "For the degree-two quadric cone kernel compare the sectional graph with the normalization along the inverse image of the vertex, starting with the disconnected general ruling. Then handle the cubic and nonnormal quartic kernel strata."
   ],
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 1162,
+      "nc-p3": 1164,
       "plan_ja": 26,
       "notes_ja": 43
     },
-    "scope": "LuaLaTeX built the manuscript, plan and research notes."
+    "scope": "Built all three documents and inspected the new proof on manuscript pages 771 through 773."
   },
   "hub_update": {
-    "result": "BLOCKED",
-    "scope": "The Git HTTPS proxy returned Repository not found for uedakazushi/research-hub; no hub update was made."
+    "scope": "The hub is synchronized separately after verifying the project main."
   }
 }
