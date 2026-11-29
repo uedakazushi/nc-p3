@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 685,
+  "version": 686,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6662,6 +6662,15 @@
       "verification": [
         "computations/verify_sectional_two_line_plane_quartic.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-TWO-LINE-PLANE-DICHOTOMY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the line-image conductor of a degree-two cubic cone with vertex input off the exceptional line, the six-mark plane residual is necessarily an integral rational quartic or a rational cubic plus a line. The entirely vertical pullback would give five times the conductor input line plus three times the exceptional line and junction order eight, while the two rank-two lines give junction order at most six. In the horizontal case the specified two-plane factorization is mandatory and the exceptional line is absent from the residual. The cusp contact then excludes this entire line-image branch for a cuspidal base.",
+      "proof": "sections/sectional_two_line_plane_dichotomy.tex",
+      "verification": [
+        "computations/verify_sectional_two_line_plane_dichotomy.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6725,7 +6734,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "80ae16b738fb6afe7e99b106b5e9ad34a7ee173e",
+  "reviewed_source_commit": "4d3c555ccfd3abebd6ef0c1188e2d5da6373ea5f",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6734,14 +6743,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Compare the resulting residual lines and conics with the marked rank-one curve and the six marks. When a rational residual cubic or quartic survives, use its forced plane, base intersection length and cusp contact to test the remaining mark positions. The other cubic and quartic kernel models remain.",
+    "immediate_next_action": "For the nodal line-image branch use the two distinct conductor directions on the forced horizontal plane cubic and the three marked intersections on each axis to test its ruling parameters. For the cusp with off-line vertex only the plane-image case remains; treat its double conductor line and the required off-line rank-one mark. The on-line vertex and other nonnormal kernel models remain.",
     "read_first": [
+      "sections/sectional_two_line_plane_dichotomy.tex",
       "sections/sectional_two_line_plane_quartic.tex",
-      "sections/sectional_two_column_lines.tex",
-      "sections/sectional_cubic_cone_tangent_pair.tex"
+      "sections/sectional_cubic_conductor_plane.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "On the plane of the six marks the octic is twice each line plus a quartic, with at most one reduced off-axis rank-one point in the plane. In the cubic cone line-image case every component of degree at least three is a rational cubic or quartic from a specified kernel plane, and forces the inverse quadric to split into two identified planes. The pencil through the conductor line links the singular and residual ruling lines to a plane conic. In the cuspidal case a rank-one conductor input line rules out all residual components of degree at least three.",
+    "state_of_claim": "For the line-image conductor of a degree-two cubic cone with vertex input off the exceptional line, the six-mark plane residual is necessarily an integral rational quartic or a rational cubic plus a line. The entirely vertical pullback would give five times the conductor input line plus three times the exceptional line and junction order eight, while the two rank-two lines give junction order at most six. In the horizontal case the specified two-plane factorization is mandatory and the exceptional line is absent from the residual. The cusp contact then excludes this entire line-image branch for a cuspidal base.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
