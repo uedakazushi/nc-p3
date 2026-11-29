@@ -2,13 +2,13 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v800。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v801。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
 余因子横断次数17で核曲面が四次なら、一般七次核曲線は二次曲面に載らず、算術種数は四である。種数五の最後の候補では、入力交点の第三の局所枝での核の特殊化が二つの正規化枝の記述に反する。[種数五の排除](sections/sectional_seventeen_quartic_no_genus_five.tex)
 
-種数四では、四割線は二つの三次曲面に関する残余の台に尽きる。七次曲線が核面上でCartierでない部分の長さは二以上で、核面に含まれない四割線の接触を避ける。完全入力系が長さ二のスキームを潰す場合、その入力値は一本の固定された階数二以下の直線上を動く。[四割線と入力平面](sections/sectional_seventeen_quartic_genus_four_secants.tex)・[余法線による制約](sections/sectional_seventeen_quartic_conormal_defect.tex)・[固定入力直線と繊維代数判定](sections/sectional_seventeen_quartic_input_defect_line.tex) 一般平面の追加の二切断は一次行列の線形方程式で求まり、階数一点では二次元固有空間が縮約部分を切る。[一次行列による繊維判定](sections/sectional_seventeen_quartic_linear_operators.tex) 階数一直線の法三次式は恒等零か有理な一次因子を持ち、階数二直線の階数降下長は核直線族の次数から決まる。[法鉛筆と印の上界](sections/sectional_seventeen_quartic_defect_normal_pencil.tex)
+種数四では、四割線は二つの三次曲面に関する残余の台に尽きる。七次曲線が核面上でCartierでない部分の長さは二以上で、核面に含まれない四割線の接触を避ける。完全入力系が長さ二のスキームを潰す場合、その入力値は一本の固定された階数二以下の直線上を動く。[四割線と入力平面](sections/sectional_seventeen_quartic_genus_four_secants.tex)・[余法線による制約](sections/sectional_seventeen_quartic_conormal_defect.tex)・[固定入力直線と繊維代数判定](sections/sectional_seventeen_quartic_input_defect_line.tex) 一般平面の追加の二切断は一次行列の線形方程式で求まり、階数一点では二次元固有空間が縮約部分を切る。[一次行列による繊維判定](sections/sectional_seventeen_quartic_linear_operators.tex) 階数一直線の法三次式は恒等零か有理な一次因子を持ち、階数二直線の階数降下長は核直線族の次数から決まる。[法鉛筆と印の上界](sections/sectional_seventeen_quartic_defect_normal_pencil.tex) 交換子の階数は五座標上の必要な二次関係の個数を決め、縮約後の標準八次が三二次の完全交叉となる条件も決まる。[五座標上の極小解消](sections/sectional_seventeen_quartic_operator_resolution.tex)
 
 ## 固定する最上位目標
 
