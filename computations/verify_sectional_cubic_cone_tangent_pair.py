@@ -26,3 +26,13 @@ for base_order in (1, 2):
     assert (normalized.nth(base_order) - restriction).expand() == 0
 assert 2*1 == 1*2 == 2
 print("PASS: generic normalized fiber lengths at the node and cusp")
+
+# At the blowup singularity the input transverse parameter is z times a unit.
+# A parameter on the exceptional line has nonzero w coefficient. Modulo z
+# it eliminates w, leaving precisely 1,s even with a mixed linear term.
+from sympy import groebner
+z, w, lam = symbols("z w lam")
+basis = groebner([s**2-z*w, z, w + lam*s + w*s], z, w, s,
+                 domain="QQ(lam)")
+assert [p.as_expr() for p in basis.polys] == [z, w+lam*s, s**2]
+print("PASS: singular-chart fiber has basis 1,s with mixed longitudinal parameter")
