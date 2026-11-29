@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 857,
+  "version": 858,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8201,6 +8201,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_fixed_pair_blowup.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_no_fixed_kernel_point",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the entire minimal-conormal sectional-17 quartic-kernel arithmetic-genus-four case there is no stationary kernel point, even at a singular point of the general septic. The normal section of a general input pencil has degree eight and its eight axis intersections exhaust the zeros. Thus the input map is a morphism on the kernel normalization. In the remaining rank-one separable cubic, both selected endpoints and the residual point move. The selected singular curves have total degree at most three; with no axis component, degree minus two is the axis base length. Planar conic and planar cubic supports are excluded, leaving a biquadratic skew-line scroll in degree two.",
+      "proof": "sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_no_fixed_kernel_point.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8264,7 +8273,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "6e3f182fe011bce6767ba210e9431692c12a156f",
+  "reviewed_source_commit": "d283dd03ced8f21daebd3a3e750c5c74f793355f",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8273,15 +8282,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Move to the remaining generic input rank-one defect line in the minimal conormal-length quartic branch: analyze the length-three fiber containing the distinguished Cartier pair, determine whether the kernel plane or this subpair is forced to be stationary, and apply the fixed-defect blowup obstruction whenever it is. Longer conormal schemes, other sectional branches and general window coverage are still open.",
+    "immediate_next_action": "Use the morphism on the kernel normalization to test the remaining rank-one defect line. For a separable transverse cubic analyze the biquadratic scroll of two skew marked lines and the nonplanar degree-three singular locus, including the case of an axis component. For repeated or zero transverse determinant control the nonreduced marked pair and its direction. Longer conormal schemes and full classification coverage remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex",
+      "sections/sectional_seventeen_quartic_defect_normal_pencil.tex",
       "sections/sectional_seventeen_quartic_fixed_pair_blowup.tex",
-      "sections/sectional_seventeen_quartic_input_defect_line.tex",
-      "sections/sectional_seventeen_quartic_fixed_defect.tex",
-      "sections/sectional_seventeen_quartic_no_free_pair_pencil.tex"
+      "sections/sectional_seventeen_quartic_conormal_defect.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude the entire sectional-17 quartic-kernel arithmetic-genus-four septic branch with conormal length two and generic input rank two on its defect line. The length-two scheme is stationary by the rigidity theorem. Blowing up that fixed lci center cancels the quartic multiplicity against the ambient discrepancy and makes every general septic Cartier, including at a curvilinear double point. Adjunction gives degree six, while the birational input family has moving self-intersection eight. Before this final contradiction the kernel secant double-line case is independently excluded.",
+    "state_of_claim": "In the entire minimal-conormal sectional-17 quartic-kernel arithmetic-genus-four case there is no stationary kernel point, even at a singular point of the general septic. The normal section of a general input pencil has degree eight and its eight axis intersections exhaust the zeros. Thus the input map is a morphism on the kernel normalization. In the remaining rank-one separable cubic, both selected endpoints and the residual point move. The selected singular curves have total degree at most three; with no axis component, degree minus two is the axis base length. Planar conic and planar cubic supports are excluded, leaving a biquadratic skew-line scroll in degree two.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
