@@ -1,25 +1,25 @@
 {
   "schema_version": 2,
-  "version": 694,
+  "version": 695,
   "date": "2026-11-29",
   "reviewed_input": {
-    "source_commit": "381bc343b1430ff5c36b1356df651160927c9486"
+    "source_commit": "7514090dd23256f5774d11abc714b8ce39ffd1a6"
   },
   "generation": {
     "result": "PASS",
-    "scope": "Every ruling-degree-two nonnormal cubic cone has a plane-image conductor and its vertex input lies off the fixed line. Off the exceptional input line and the vertex input, the kernel coordinates generate the full fiber and its linear span is exactly the matrix kernel. The required planar triple cover in the separated cusp would thus have constant rank-one kernel plane along its input line, contradicting the Veronese embedding. Every plane through the fixed line except the conductor plane cuts it twice and has a rational sextic residual cycle without a line component; a reducible projected conic gives two rational cubics."
+    "scope": "A ruling-degree-two cubic cone requires an integral plane rank-one conic; neither one rank-one line nor a pair of lines is possible. Any such line would pass through the vertex input, have no horizontal preimage, and could only be dominated by residual exceptional lines after excluding the conductor and the degree-two ruling. A triple supported at one of two simple centers forces the other exceptional onto the same line, so at most one line is possible and it cannot supply four marks. The conic plane differs from the conductor plane and contains the vertex input or the fixed line; in the latter case its cut is twice the fixed line plus three times the conic."
   },
   "checks": [
+    {
+      "command": "python computations/verify_sectional_cone_rank_one_conic.py",
+      "result": "PASS"
+    },
     {
       "command": "python computations/verify_sectional_cone_fiber_span.py",
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_sectional_cone_binary_mark_pair.py",
-      "result": "PASS"
-    },
-    {
-      "command": "python computations/verify_sectional_cubic_conductor_plane.py",
+      "command": "python computations/verify_sectional_cubic_cone_tangent_pair.py",
       "result": "PASS"
     },
     {
@@ -36,16 +36,16 @@
     }
   ],
   "open_mathematics": [
-    "Study the unique conductor plane: distinguish a horizontal second kernel plane from a second plane through the cone vertex. Bound the generic fiber lengths on the conductor input lines and place the required rank-one marks relative to that plane, then treat rank-one lines skew to the fixed line or conics outside the plane. Other kernel degrees and global AS/indexed coverage remain open."
+    "In the vertex-input plane case decompose the conic-plane section as three copies of the mandatory rank-one conic and a residual quadratic cycle. Use generation of the degree-three fiber and the degrees of the horizontal and vertical components, including bases on the contracted ruling. In the fixed-line case compare the smooth projected conic and the three-sheeted rational cover, including the kernel-coordinate defect over the fixed line. Other kernel branches remain open."
   ],
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 1204,
+      "nc-p3": 1206,
       "plan_ja": 27,
       "notes_ja": 44
     },
-    "scope": "Compiled manuscript, plan and notes. The plane-only theorem and the sextic pencil proposition are on page 812."
+    "scope": "Compiled manuscript, plan and notes. The ruling and conductor bounds begin on page 813 and the required integral conic theorem on page 814."
   },
   "hub_update": {
     "scope": "The hub is synchronized separately after verifying the project main."

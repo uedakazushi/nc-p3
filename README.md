@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v694。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v695。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 ## 固定する最上位目標
 
@@ -919,7 +919,7 @@ PI正則窓が中心上有限になる必要十分条件を、非頂点単純と
 
 二直線で固定核列が消え、片方で第二の核列も消えると、各直線に三印ずつあり、対応する二組の反対印もそれぞれ共線になる。交点は印の外の階数一点である。頂点像が固定直線の外にある直線型導手に適用できる。[二直線上の六印](sections/sectional_two_column_lines.tex)
 
-六印の平面から二直線を各二回除いた残余は四次である。三次以上の成分は指定された核平面からの有理曲線に限られ、尖点型で導手の入力直線全体が階数一なら成分次数は二以下である。[残余四次と接触](sections/sectional_two_line_plane_quartic.tex) 残余に有理三次または四次の成分が必ず存在することを示した。節点・尖点とも頂点像が固定直線の外なら導手は平面型に限られる。頂点像がその上なら直線型で、その線型包は固定直線に一致し、残余母線は導手母線になる。[六印平面の交点位数](sections/sectional_two_line_plane_dichotomy.tex) 頂点像が固定直線上の場合、残余二点の一致も含めて基点の局所イデアルを決定し、核接平面を因子に持つ鉛筆の一員を一意に定めた。[基点と接平面](sections/sectional_cone_aligned_bases.tex) 節点型で頂点像が固定直線上なら、導手射影中心と母線の固定基点が一致し、残余基点は二重点となる。[分離基点の排除](sections/sectional_cone_nodal_exceptional_line.tex) 導手基点が一致する場合の固定直線上の一般階数も決定し、尖点型では接平面の平方を排除した。[一般繊維の計算](sections/sectional_cone_coincident_fiber.tex) 第二の階数一直線が要求する長さ三の繊維と残余二次曲線を調べ、節点・尖点とも固定直線の一般階数が二で、核が特異母線に一致することを示した。[固定直線の一般階数](sections/sectional_cone_aligned_rank_lines.tex) 固定直線を通る一般平面で、節点型と分離尖点型の残余は有理五次、一致尖点型では有理四次に限られる。[一般平面と核の法微分](sections/sectional_cone_aligned_plane_pencil.tex) 二十印と階数一曲線上の射影次数から節点錐の直線型をすべて排除した。さらに一致尖点を六印平面の切断から排除した。直線型に残るのは、頂点像が固定直線上の分離尖点だけである。[節点錐の直線型の排除](sections/sectional_cone_binary_mark_pair.tex) 核座標が有限繊維を生成することから分離尖点の三重被覆も排除した。母線次数二の非正規三次錐では導手像は平面型に限られる。[有限繊維の線型包](sections/sectional_cone_fiber_span.tex)
+六印の平面から二直線を各二回除いた残余は四次である。三次以上の成分は指定された核平面からの有理曲線に限られ、尖点型で導手の入力直線全体が階数一なら成分次数は二以下である。[残余四次と接触](sections/sectional_two_line_plane_quartic.tex) 残余に有理三次または四次の成分が必ず存在することを示した。節点・尖点とも頂点像が固定直線の外なら導手は平面型に限られる。頂点像がその上なら直線型で、その線型包は固定直線に一致し、残余母線は導手母線になる。[六印平面の交点位数](sections/sectional_two_line_plane_dichotomy.tex) 頂点像が固定直線上の場合、残余二点の一致も含めて基点の局所イデアルを決定し、核接平面を因子に持つ鉛筆の一員を一意に定めた。[基点と接平面](sections/sectional_cone_aligned_bases.tex) 節点型で頂点像が固定直線上なら、導手射影中心と母線の固定基点が一致し、残余基点は二重点となる。[分離基点の排除](sections/sectional_cone_nodal_exceptional_line.tex) 導手基点が一致する場合の固定直線上の一般階数も決定し、尖点型では接平面の平方を排除した。[一般繊維の計算](sections/sectional_cone_coincident_fiber.tex) 第二の階数一直線が要求する長さ三の繊維と残余二次曲線を調べ、節点・尖点とも固定直線の一般階数が二で、核が特異母線に一致することを示した。[固定直線の一般階数](sections/sectional_cone_aligned_rank_lines.tex) 固定直線を通る一般平面で、節点型と分離尖点型の残余は有理五次、一致尖点型では有理四次に限られる。[一般平面と核の法微分](sections/sectional_cone_aligned_plane_pencil.tex) 二十印と階数一曲線上の射影次数から節点錐の直線型をすべて排除した。さらに一致尖点を六印平面の切断から排除した。直線型に残るのは、頂点像が固定直線上の分離尖点だけである。[節点錐の直線型の排除](sections/sectional_cone_binary_mark_pair.tex) 核座標が有限繊維を生成することから分離尖点の三重被覆も排除した。母線次数二の非正規三次錐では導手像は平面型に限られる。[有限繊維の線型包](sections/sectional_cone_fiber_span.tex) 階数一直線も全て排除したため、必要な階数一曲線は整二次曲線であり、その平面は頂点像か固定直線を含む。[整二次曲線の必要性](sections/sectional_cone_rank_one_conic.tex)
 
 非恒等の平面グラフを基底に持つOre窓では、指定点を忘れた同型類も決定した。[正規形と平坦特殊化](sections/plane_graph_ore_windows.tex)・[検算](computations/verify_plane_graph_ore.py)
 
