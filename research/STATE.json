@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 890,
+  "version": 891,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8498,6 +8498,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_forced_split_ruling.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_no_line_line_directrices",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude all parameters of the two-axis line/line input type. Its endpoint curve has bidegree (4,4), so mixed diagonal symmetric blocks have identically zero determinants and then vanish by bidegree and variable kernel. Input rescaling acts by congruence, forcing every off-axis mark onto a rank-one ruling; at most twelve of twenty marks are possible. For the remaining conic/conic and conic/line charts a 208-by-100 product-grid matrix exactly represents the symmetric kernel identity. The line/conic mixed top block descends to the two quotient coordinates when the projected endpoint pair satisfies no (2,2) equation, in particular at an incident conic center for lambda different from -1. For an off-conic center and lambda different from -1 the exceptional (2,2) relation occurs exactly when the line map is even and the projection center is the common point of opposite conic chords.",
+      "proof": "sections/sectional_seventeen_quartic_no_line_line_directrices.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_no_line_line_directrices.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8561,7 +8570,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "0baccbf3f5b624a6a2ba014f9e8e91a5357c3850",
+  "reviewed_source_commit": "0d244d319e9f777a736c986263ec324c08b9eac7",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8570,15 +8579,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the explicit two-axis parameterization to study where the 100-column symmetric-kernel map drops rank, then test determinant and marked-point conditions there. Treat the double-axis first-order matching separately. Nonruled stationary centers, conormal lengths five through twelve, and global indexed coverage remain open.",
+    "immediate_next_action": "In the conic/conic and conic/line charts study the exceptional rank-drop locus of the explicit 208-by-100 grid. Use the endpoint blocks, projection of each endpoint span, and trace separation before imposing determinant and mark conditions. Double-axis first-jet gluing, nonruled stationary cases, lengths five through twelve and global coverage remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_no_line_line_directrices.tex",
       "sections/sectional_seventeen_quartic_forced_split_ruling.tex",
       "sections/sectional_seventeen_quartic_singular_pluecker_ruling.tex",
-      "sections/sectional_seventeen_quartic_stationary_rational_ruling.tex",
       "sections/sectional_seventeen_quartic_conormal_upper_bound.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "In the ruled length-four case the Pluecker quartic must be nodal, and its repeated kernel ruling has genuinely distinct input sheets. On the smooth Klein section each of the two directrix sections uses one simple base center; on the quadric cone the parameter avoids the vertex and its unique directrix section uses one center. Their common input traces have degree two. The horizontal conductor supplies only two fixed contacts, excluding the cuspidal parameter. Unsplit nodal sheets would contract both copies to one value, contrary to separation by the exceptional input line at a transverse directrix. The two-axis coordinates give a 100-unknown linear symmetric kernel test; a full modular rank certificate excludes a dense open in each conic/conic, conic/line and line/line stratum.",
+    "state_of_claim": "Exclude all parameters of the two-axis line/line input type. Its endpoint curve has bidegree (4,4), so mixed diagonal symmetric blocks have identically zero determinants and then vanish by bidegree and variable kernel. Input rescaling acts by congruence, forcing every off-axis mark onto a rank-one ruling; at most twelve of twenty marks are possible. For the remaining conic/conic and conic/line charts a 208-by-100 product-grid matrix exactly represents the symmetric kernel identity. The line/conic mixed top block descends to the two quotient coordinates when the projected endpoint pair satisfies no (2,2) equation, in particular at an incident conic center for lambda different from -1. For an off-conic center and lambda different from -1 the exceptional (2,2) relation occurs exactly when the line map is even and the projection center is the common point of opposite conic chords.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
