@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 822,
+  "version": 823,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7886,6 +7886,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_no_planar_tangent_triangle.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_planar_repeated_line_profiles",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the remaining tangent cubic B+2L, all kernel center multiplicities are at most two, the proper triple input center lies on L away from B, and only two genus-two profiles survive: 01 10 11^3 22 32 and 11^3 12 21 32. A genus-three normalization would carry two independent direction lines through that center vanishing on the exceptional pair, contradicting adjunction.",
+      "proof": "sections/sectional_seventeen_quartic_planar_repeated_line_profiles.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_planar_repeated_line_profiles.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7949,7 +7958,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f1d8722c83b81a7b3b768547c60d1432f9a9a355",
+  "reviewed_source_commit": "90a8f26eaf4eaad06678121f9dae392213be7357",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7958,14 +7967,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the single remaining tangent cubic B+2L at the triple fixed pencil vertex with a singular septic. Use the double line, its intersection with B, proximity and the residual length five. The smooth septic, reduced vertex pair, constant kernel and other defect strata remain.",
+    "immediate_next_action": "Test the two genus-two B+2L profiles by separating a fixed versus moving direction on the repeated line. Use the unique extra delta invariant of the septic away from its first vertex blowup, the double kernel line through the triple input center and the degree of the map on L. The smooth septic, reduced vertex pair and other defect strata remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_planar_repeated_line_profiles.tex",
       "sections/sectional_seventeen_quartic_no_planar_tangent_triangle.tex",
-      "sections/sectional_seventeen_quartic_planar_tangent_triangle.tex",
-      "sections/sectional_seventeen_quartic_quintic_line_lengths.tex"
+      "sections/sectional_seventeen_quartic_fixed_vertex_direction_cover.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "At a triple fixed pencil vertex with a singular septic the tangent cubic is B+2L, L distinct from B. Both transverse and concurrent triples of distinct lines are excluded. In the concurrent triple-kernel case the residual Cartier length one produces a second planar singularity of multiplicity at least three on the septic and contradicts the two positive-genus profiles.",
+    "state_of_claim": "For the remaining tangent cubic B+2L, all kernel center multiplicities are at most two, the proper triple input center lies on L away from B, and only two genus-two profiles survive: 01 10 11^3 22 32 and 11^3 12 21 32. A genus-three normalization would carry two independent direction lines through that center vanishing on the exceptional pair, contradicting adjunction.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
