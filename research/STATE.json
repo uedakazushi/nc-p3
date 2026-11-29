@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 695,
+  "version": 696,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6752,6 +6752,15 @@
       "verification": [
         "computations/verify_sectional_cone_rank_one_conic.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-CONE-VERTEX-CONIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the rank-one conic plane contains the vertex input it cuts three times that conic plus twice a conductor line. The conic meets this line transversely at the vertex input and its intersection with the fixed line. One residual exceptional line maps onto the same conductor line. The horizontal section either triple covers the conic in class E+4F, or double covers it in class E+3F with one additional degree-one ruling sheet. Both lose one base degree at each of P and Z1. Evaluation on the full smooth triple source has no defect in the first case and defect length one in the second.",
+      "proof": "sections/sectional_cone_vertex_conic.tex",
+      "verification": [
+        "computations/verify_sectional_cone_vertex_conic.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6815,7 +6824,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "7514090dd23256f5774d11abc714b8ce39ffd1a6",
+  "reviewed_source_commit": "9977266340a3721bd279025a4305d9fc02dc366d",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6824,14 +6833,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In the vertex-input plane case decompose the conic-plane section as three copies of the mandatory rank-one conic and a residual quadratic cycle. Use generation of the degree-three fiber and the degrees of the horizontal and vertical components, including bases on the contracted ruling. In the fixed-line case compare the smooth projected conic and the three-sheeted rational cover, including the kernel-coordinate defect over the fixed line. Other kernel branches remain open.",
+    "immediate_next_action": "Compare the marked points on the mandatory conic using the column belonging to the annihilator of its opposite plane, and use the two adjacent relation spaces on the paired conic. For the vertex-input case compare the residual conductor line with the three-sheet evaluations at its two transverse contacts. For the fixed-line case use the normalization of the projected smooth conic and the evaluation defect over the fixed line. Other uncovered branches remain.",
     "read_first": [
+      "sections/sectional_cone_vertex_conic.tex",
       "sections/sectional_cone_rank_one_conic.tex",
-      "sections/sectional_cone_fiber_span.tex",
-      "sections/sectional_cubic_conductor_plane.tex"
+      "sections/sectional_cone_fiber_span.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "A ruling-degree-two cubic cone requires an integral plane rank-one conic; neither one rank-one line nor a pair of lines is possible. Any such line would pass through the vertex input, have no horizontal preimage, and could only be dominated by residual exceptional lines after excluding the conductor and the degree-two ruling. A triple supported at one of two simple centers forces the other exceptional onto the same line, so at most one line is possible and it cannot supply four marks. The conic plane differs from the conductor plane and contains the vertex input or the fixed line; in the latter case its cut is twice the fixed line plus three times the conic.",
+    "state_of_claim": "If the rank-one conic plane contains the vertex input it cuts three times that conic plus twice a conductor line. The conic meets this line transversely at the vertex input and its intersection with the fixed line. One residual exceptional line maps onto the same conductor line. The horizontal section either triple covers the conic in class E+4F, or double covers it in class E+3F with one additional degree-one ruling sheet. Both lose one base degree at each of P and Z1. Evaluation on the full smooth triple source has no defect in the first case and defect length one in the second.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
