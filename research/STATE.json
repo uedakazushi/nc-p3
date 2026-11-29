@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 674,
+  "version": 675,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6554,6 +6554,24 @@
       "verification": [
         "computations/verify_sectional_cone_conic_planes.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-STEIN-QUADRATIC-RELATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A single effective difference H-L on the sectional graph surface and at most three positive-kernel exceptional images suffice for the seventeen-mark obstruction. Invertibility at an input plane point forces uniqueness of the quadratic relation. On an embedded genus-three sectional graph H-L has no section by length-two separation.",
+      "proof": "sections/sectional_stein_quadratic_relation.tex",
+      "verification": [
+        "computations/verify_sectional_cubic_inverse_models.py"
+      ]
+    },
+    {
+      "id": "SECTIONAL-CUBIC-INVERSE-MODELS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In sectional cofactor degree eighteen for the reduced four-finite-edge regular window with integral opposite octic, cubic kernel surfaces have sectional genus three, are nonnormal, and their input inverse fails to descend generically on the singular line. Genus-four quadratic inverse models violate the seventeen-mark obstruction at either type of double base point. A genus-three inverse defined in codimension one violates length-two separation.",
+      "proof": "sections/sectional_cubic_inverse_models.tex",
+      "verification": [
+        "computations/verify_sectional_cubic_inverse_models.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6617,7 +6635,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1d15e42b587485094816c5218933f3bb45bd9266",
+  "reviewed_source_commit": "83050f10fbb0a053c6be2178f1b819eb2b1f4d0a",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6626,14 +6644,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In sectional degree eighteen, handle the cubic kernel. Begin with the genus-four sextic cut by a unique quadric and the multiplicity-two inverse base point, distinguishing smooth and singular cubic base points. Then handle genus-three cubics and nonnormal quartics.",
+    "immediate_next_action": "Analyze the non-descending nonnormal cubic via its conductor fiber and four base points on the normalized cubic scroll; also treat the cubic cone at the vertex. Nonnormal quartic kernels remain.",
     "read_first": [
-      "sections/cofactor_eighteen_cubic_incidence.tex",
-      "sections/sectional_quartic_stein_net.tex",
-      "sections/sectional_eighteen_kernel_graph.tex"
+      "sections/sectional_cubic_inverse_models.tex",
+      "sections/cofactor_cubic_conductor_base.tex",
+      "sections/sectional_stein_quadratic_relation.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For a reduced four-finite-edge standard regular window with integral opposite octic and sectional cofactor degree eighteen, exclude every quadric kernel surface. The connected conic ruling planes share the vertex directrix. A cubic pencil violates the polar-root fixed-column bound, and pencils of degree at most two have at most twelve off-directrix marks instead of the required seventeen.",
+    "state_of_claim": "In sectional cofactor degree eighteen for the reduced four-finite-edge regular window with integral opposite octic, cubic kernel surfaces have sectional genus three, are nonnormal, and their input inverse fails to descend generically on the singular line. Genus-four quadratic inverse models violate the seventeen-mark obstruction at either type of double base point. A genus-three inverse defined in codimension one violates length-two separation.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
