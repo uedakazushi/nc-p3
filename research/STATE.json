@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 838,
+  "version": 839,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8030,6 +8030,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_generic_split_conics.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_residual_pair_scroll",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The normalization of the quartic swept by residual line pairs is a ruled surface over a rational double cover of the plane-pencil parameter. The input degree on a ruling is two, with four simple base centers and normalization genus two. The input degree-one ruling would require four base intersections on the inverse image of R with at most one available simple center.",
+      "proof": "sections/sectional_seventeen_quartic_residual_pair_scroll.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_residual_pair_scroll.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8093,7 +8102,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f85df515dafff8530bcc94afcaac680540b3ba49",
+  "reviewed_source_commit": "27ec0014f56b90b8c23e7071ce44b262b18c6644",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8102,15 +8111,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Normalize the two conjugate lines in the generic conic by the degree-two cover of the plane-pencil parameter. Compute the ruling class, the preimage of the double line R and the input base centers over the fixed endpoint o; use the normalization defect to constrain the other singular curve. Constant kernel and other defect strata remain open.",
+    "immediate_next_action": "Use the adjugate of the binary-quadratic rank-two conic matrix to classify the degree of its vertex map, then test its singular plane cuts against genus two. Handle the constant and the linear vertex separately. Constant kernel and other defect strata remain.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_residual_pair_scroll.tex",
       "sections/sectional_seventeen_quartic_generic_split_conics.tex",
-      "sections/sectional_seventeen_quartic_reduced_conic_bundle.tex",
-      "sections/sectional_seventeen_quartic_direction_square_defect.tex",
       "sections/sectional_seventeen_quartic_planar_vertex_equations.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "The general residual conic of the reduced vertex pair has geometric rank two. A generically smooth nonnormal conic pencil would have a double line singular along the entire special fiber. Square completion forces genus at most one; a smooth direction quadric violates that budget, and in the remaining cone geometry each ruling maps to a line in one pencil plane, contradicting a smooth general conic.",
+    "state_of_claim": "The normalization of the quartic swept by residual line pairs is a ruled surface over a rational double cover of the plane-pencil parameter. The input degree on a ruling is two, with four simple base centers and normalization genus two. The input degree-one ruling would require four base intersections on the inverse image of R with at most one available simple center.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
