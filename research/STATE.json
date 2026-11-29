@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 764,
+  "version": 765,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7373,6 +7373,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_conic_interpolation.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_transverse_node",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a non-Gorenstein fixed defect whose two input lines both have generic rank three (in particular with five marks), the general graph section has an ordinary node on the singular-side line. A marked value forces the residual factor of the transverse discriminant to be nonzero. The fixed septic defect is an ordinary spatial triple point, and projection gives the plane quartic model, excluding the plane cubic under these hypotheses. Independently the resolved projection gives 4 mult_p(J)^2 <= 17 mult_p(K); the cone degree rules out the plane cubic for every non-Gorenstein center, including the two-extra-column case. Its kernel is either a triple-point quartic birational to the plane or a quartic cone.",
+      "proof": "sections/sectional_seventeen_quartic_transverse_node.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_transverse_node.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7436,7 +7445,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "fd388c83bf8f910a742b55825e51d93efdb564fa",
+  "reviewed_source_commit": "6d8a0be5e9d048342316f44bdd75d7f2deabbdb1",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7445,14 +7454,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the split diagonal and the residual quartic in the plane section to test the two-line fiber against the remaining marks, treating the six-mark pair of extra fixed columns separately. In the smooth case combine the two-row pencil and interpolation ranks with the opposite conic and the fixed double basepoint. Neither the quartic genus-four branch nor the global classification is settled.",
+    "immediate_next_action": "Determine the tangent directions at the fixed spatial triple point as the two input contacts vary. Compare these directions with the cubic tangent cone in the triple-point case and with the fixed plane quartic in the vertex case. Keep the six-mark extra-column case, the smooth conic and genus-four alternatives open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_transverse_node.tex",
       "sections/sectional_seventeen_quartic_conic_interpolation.tex",
-      "sections/sectional_seventeen_quartic_fixed_column.tex",
-      "sections/sectional_seventeen_quartic_fixed_defect.tex"
+      "sections/sectional_seventeen_quartic_syzygy_center.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For the quartic genus-five fixed conic, a symmetric two-by-two pencil from five marked matrices recovers the rank off the interpolation nodes. With six marks the unweighted six-by-six interpolation matrix has rank five exactly for generic matrix rank two, otherwise rank six. For a non-Gorenstein two-line fiber with generic rank three on both lines the diagonal p-transpose-N-p is a product of two distinct planes meeting in the singular-side line; the input conic plane cuts both lines at least doubly. Five marks always force generic rank three on both lines; the other case requires six marks and two additional fixed kernel columns.",
+    "state_of_claim": "For a non-Gorenstein fixed defect whose two input lines both have generic rank three (in particular with five marks), the general graph section has an ordinary node on the singular-side line. A marked value forces the residual factor of the transverse discriminant to be nonzero. The fixed septic defect is an ordinary spatial triple point, and projection gives the plane quartic model, excluding the plane cubic under these hypotheses. Independently the resolved projection gives 4 mult_p(J)^2 <= 17 mult_p(K); the cone degree rules out the plane cubic for every non-Gorenstein center, including the two-extra-column case. Its kernel is either a triple-point quartic birational to the plane or a quartic cone.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
