@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v855。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v856。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
@@ -12,7 +12,7 @@
 
 余因子横断次数17・四次核・算術種数4の一般七次で、余法線長2かつ固定入力直線の一般階数2なら、核直線は一定である。可動二重点も起こらず、動く端点があれば一般対は被約になる。[核直線の一定性](sections/sectional_seventeen_quartic_no_moving_kernel_line.tex)・[可動二重点の排除](sections/sectional_seventeen_quartic_constant_discriminant.tex)
 
-滑らかな整 (2,2) 楕円対応は、無限近中心を含む全配置で排除した。完全入力像が三二次式の完全交叉となり、三点繊維の条件が二十印の三次補間に反する。[楕円対応全体の排除](sections/sectional_seventeen_quartic_no_elliptic_constant_pair.tex) 非退化な次数二の対で核直線吹上げが正規なら、一般七次は滑らかである。整な特異対応では常に正規で、垂直成分がなければ両判別式は重根まで一致する。[特異対応の種数と判別式](sections/sectional_seventeen_quartic_singular_pair_genus.tex) 単射法微分が与える次数二の対の二次曲線をすべて排除した。整・分裂の両方を含み、動く対には次数一の鉛筆だけが残る。[次数二の可動対の全排除](sections/sectional_seventeen_quartic_pair_conic_exclusion.tex) 次数一の鉛筆の固定端点を排除した。横断二枝の一方は対合の商、他方は入力一点に縮約され、その点の指定対が横断判別式の平方根を定める。[一次鉛筆の縮約枝と判別式](sections/sectional_seventeen_quartic_pair_pencil_sheets.tex)
+余因子横断次数17・四次核・算術種数4・余法線長2で、固定入力直線の一般階数が2なら、核直線上の長さ二の対は一定である。法微分の階数に制限は要らない。これにより非零の極二次式が入力直線を通る二平面の積となる。残る固定対には、相異なる二点と一つの二重点の二通りがある。[核対の一定性](sections/sectional_seventeen_quartic_no_free_pair_pencil.tex)・[次数二の対の排除](sections/sectional_seventeen_quartic_pair_conic_exclusion.tex)・[横断枝と判別式](sections/sectional_seventeen_quartic_pair_pencil_sheets.tex)
 
 ## 固定する最上位目標
 
