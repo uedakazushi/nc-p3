@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 863,
+  "version": 864,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8255,6 +8255,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_double_center_directions.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_double_center_norms",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a stationary double kernel point resolve the direction-plane coefficient ideal. The plane norm classes of the input and kernel have multiplicity vectors m,n with sum m^2<=20, sum n^2<=8, sum mn<=11 and (10-sum mn)^2<=(20-sum m^2)(8-sum n^2). The residual conormal support can only project to a base direction or a line: an irreducible conic would need total input multiplicity at least ten on at most four centers, contradicting the norm budget. On each marked direction line the conormal contribution is r(6-s), r=1 or 2 and s the input multiplicity sum there. With reduced tangent cone the residual kernel supports are lines, through the stationary point exactly when their direction is fixed.",
+      "proof": "sections/sectional_seventeen_quartic_double_center_norms.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_double_center_norms.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8318,7 +8327,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "3eac88dc2deadfafbfc764155b0b2521b47550d2",
+  "reviewed_source_commit": "f53560b12a0eb2ef2f0e358adcce14d3b7944bd8",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8327,15 +8336,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the positive-input fibers over the common directions of the quadratic, cubic and quartic coefficients. Compare their degrees with the multiplicities of the projected plane sextic and the two units of residual conormal length, allowing projected tangent directions and divisorial square factors of the discriminant. The smooth fixed center, longer conormal schemes, other branches and global coverage remain open.",
+    "immediate_next_action": "Use the direction-line budget and the geometry over base directions to eliminate marked configurations at a stationary double point: compare the plane kernel slice over each marked line with the fixed-center tangent conic, and treat purely vertical residual support separately. The smooth stationary center, longer conormal lengths and full-window coverage remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_double_center_norms.tex",
       "sections/sectional_seventeen_quartic_double_center_directions.tex",
       "sections/sectional_seventeen_quartic_stationary_ramification.tex",
-      "sections/sectional_seventeen_quartic_ramification_weight.tex",
-      "sections/sectional_seventeen_quartic_fixed_pair_blowup.tex"
+      "sections/sectional_seventeen_quartic_no_minimal_conormal.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "At a stationary double kernel point in the conormal-length-three branch the general septic projects birationally to a plane sextic. A reduced tangent cone contributes exactly one to the original conormal length at the center; a doubled tangent plane must divide the cubic coefficient. There must be a direction at which all three coefficients of the quadratic plane projection vanish and above which the input map is nonconstant. If the input descends to the finite normalized double plane, adjunction forces a quartic branch and a linear square factor of the sextic discriminant. Both the nodal and cuspidal conductor alternatives contradict residual length two. There are at most eight candidate directions.",
+    "state_of_claim": "For a stationary double kernel point resolve the direction-plane coefficient ideal. The plane norm classes of the input and kernel have multiplicity vectors m,n with sum m^2<=20, sum n^2<=8, sum mn<=11 and (10-sum mn)^2<=(20-sum m^2)(8-sum n^2). The residual conormal support can only project to a base direction or a line: an irreducible conic would need total input multiplicity at least ten on at most four centers, contradicting the norm budget. On each marked direction line the conormal contribution is r(6-s), r=1 or 2 and s the input multiplicity sum there. With reduced tangent cone the residual kernel supports are lines, through the stationary point exactly when their direction is fixed.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
