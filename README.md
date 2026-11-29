@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-30 / v865。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-30 / v866。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
@@ -12,7 +12,7 @@
 
 余因子横断次数17・四次核・算術種数4の一般七次で、余法線長2かつ固定入力直線の一般階数2なら、核直線は一定である。可動二重点も起こらず、動く端点があれば一般対は被約になる。[核直線の一定性](sections/sectional_seventeen_quartic_no_moving_kernel_line.tex)・[可動二重点の排除](sections/sectional_seventeen_quartic_constant_discriminant.tex)
 
-余因子横断次数17・四次核・算術種数4の一般七次では、核面上でCartierでない部分を測る余法線零スキームの長さは **3以上** である。長さ3なら一般七次に共通の固定核点がただ一つあり、そこで七次は滑らかで接線が動く。核面上でその点は滑らかな点または二重点である。三重点からの平面射影では六次の四候補すべてが指定母線の局所重複度と矛盾する。[長さ二の全排除](sections/sectional_seventeen_quartic_no_minimal_conormal.tex)・[長さ三の固定核点](sections/sectional_seventeen_quartic_stationary_ramification.tex)・[固定三重点の排除](sections/sectional_seventeen_quartic_stationary_triple_profiles.tex) 固定二重点では方向平面の三係数の共通零点が必要で、その上の核直線の少なくとも一本で入力が動く。方向は高々八つである。[二重平面の降下障害](sections/sectional_seventeen_quartic_double_center_directions.tex) 二つのノルムの交点不等式により、吹上げ後の余法線支持は方向平面で点または直線に限られる。[方向平面での支持と重複度](sections/sectional_seventeen_quartic_double_center_norms.tex) 固定二重点で二次初項の階数が二以上なら孤立特異点を排除した。非退化接錐はなく、階数二なら特異曲線がその点を通る。[孤立二重点の排除](sections/sectional_seventeen_quartic_double_center_no_node.tex)
+余因子横断次数17・四次核・算術種数4の一般七次では、核面上でCartierでない部分を測る余法線零スキームの長さは **3以上** である。長さ3なら一般七次に共通の固定核点がただ一つあり、そこで七次は滑らかで接線が動く。核面上でその点は滑らかな点または二重点である。三重点からの平面射影では六次の四候補すべてが指定母線の局所重複度と矛盾する。[長さ二の全排除](sections/sectional_seventeen_quartic_no_minimal_conormal.tex)・[長さ三の固定核点](sections/sectional_seventeen_quartic_stationary_ramification.tex)・[固定三重点の排除](sections/sectional_seventeen_quartic_stationary_triple_profiles.tex) 固定二重点では方向平面の三係数の共通零点が必要で、その上の核直線の少なくとも一本で入力が動く。方向は高々八つである。[二重平面の降下障害](sections/sectional_seventeen_quartic_double_center_directions.tex) 二つのノルムの交点不等式により、吹上げ後の余法線支持は方向平面で点または直線に限られる。[方向平面での支持と重複度](sections/sectional_seventeen_quartic_double_center_norms.tex) 固定二重点で二次初項の階数が二以上なら孤立特異点を排除した。非退化接錐はなく、階数二なら特異曲線がその点を通る。[孤立二重点の排除](sections/sectional_seventeen_quartic_double_center_no_node.tex) 二重接平面では分岐四次は被約で、接方向直線を含まない。固定点での長さは二、残る一点は分岐四次の特異方向の核母線上を動く。[二重接平面の分岐四次](sections/sectional_seventeen_quartic_double_plane_branch_quartic.tex)
 
 ## 固定する最上位目標
 

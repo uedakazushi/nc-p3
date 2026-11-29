@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 865,
+  "version": 866,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8273,6 +8273,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_double_center_no_node.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_double_plane_branch_quartic",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a stationary double point with double tangent plane the discriminant after removing the tangent-line square is a reduced quartic B not containing that line. An inverse-map parity obstruction on the smooth quadric and on the resolved quadric cone excludes every conic branch. The original conormal length at the center is exactly two. The remaining simple point moves along a singular kernel ruling through the center, whose direction is a singularity of B on the tangent line; the projected sextic has multiplicity sum five along the strict tangent line.",
+      "proof": "sections/sectional_seventeen_quartic_double_plane_branch_quartic.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_double_plane_branch_quartic.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8336,7 +8345,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "2a154b08ec71e3cbd482895a928b56cdc9018ee5",
+  "reviewed_source_commit": "6d9de8c66257876f7bd5b8cfcd0c74ab071f989c",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8345,15 +8354,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For tangent rank two analyze the nonisolated stationary center on a transverse double curve. Separate whether the two residual endpoints lie on that curve or on distinct intersecting kernel lines, and impose the conic-bundle or normalized double-conic model. For tangent rank one use the divisibility of the cubic term by the fixed tangent plane. The smooth center, larger conormal lengths and global coverage also remain open.",
+    "immediate_next_action": "For the rank-one tangent cone resolve the double cover branched along the reduced quartic at the forced singular direction and impose the kernel and input intersection numbers. For a smooth center or a rank-two nonisolated center determine the entire support of moving simple points and analyze the resulting conic bundle. Longer conormal lengths and full classification remain open.",
     "read_first": [
-      "sections/sectional_seventeen_quartic_double_center_no_node.tex",
+      "sections/sectional_seventeen_quartic_double_plane_branch_quartic.tex",
       "sections/sectional_seventeen_quartic_double_center_norms.tex",
-      "sections/sectional_seventeen_quartic_no_free_pair_pencil.tex",
-      "sections/sectional_seventeen_quartic_stationary_ramification.tex"
+      "sections/sectional_seventeen_quartic_double_center_directions.tex",
+      "sections/sectional_seventeen_quartic_double_center_no_node.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude every isolated stationary double kernel point with quadratic tangent rank at least two at conormal length three. No quartic line scroll or rational kernel plane section is possible even when the input has the stationary basepoint. The residual pair at an isolated reduced tangent cone must consist of two simple points on one moving-support kernel line away from the center. Resolving its conic bundle recovers the twenty-mark obstruction: a skew contracted line through the stationary point gives a new (6,5) input system with four triple and four double centers, whose H-2D remains nef. Thus a nondegenerate tangent cone is impossible, and tangent rank two requires a singular curve through the center.",
+    "state_of_claim": "At a stationary double point with double tangent plane the discriminant after removing the tangent-line square is a reduced quartic B not containing that line. An inverse-map parity obstruction on the smooth quadric and on the resolved quadric cone excludes every conic branch. The original conormal length at the center is exactly two. The remaining simple point moves along a singular kernel ruling through the center, whose direction is a singularity of B on the tangent line; the projected sextic has multiplicity sum five along the strict tangent line.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
