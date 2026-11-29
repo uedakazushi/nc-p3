@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 791,
+  "version": 792,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7607,6 +7607,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_five_junction.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_split_conductor",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The fixed kernel node lies on a double conductor line equal to the intersection of its two tangent planes. Its inverse in the normalization splits into two degree-one components and at least one contracts to an off-junction effective input mark. The transverse discriminant on the line is a square binary quartic. Otherwise four distinct base points would be required of a kernel linear system of self-intersection six and moving self-intersection four on a smooth quadric model.",
+      "proof": "sections/sectional_seventeen_quartic_split_conductor.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_split_conductor.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7670,7 +7679,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "77bbc25f015f7aead0082e65b0759b921409f0c6",
+  "reviewed_source_commit": "60540aa2d49138171163703a287745fe48a9227c",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7679,14 +7688,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the four off-junction vertical curves in the remaining five-effective-mark rank-three pair. Distinguish whether a vertical curve dominates the unique conductor through the fixed kernel point. Use the two moving tangent maps and the residual quartic of the fiber plane to constrain the other curves. Genus-four septics and smaller kernel degrees remain open.",
+    "immediate_next_action": "Use the pencil of residual plane conics through the double conductor line and the split transverse quadratic form on that line. Determine the degree of the input on the other conductor sheet, and compare the two tangent-plane fibers with the four off-junction marks. Genus-four septics and smaller kernel degrees remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_split_conductor.tex",
       "sections/sectional_seventeen_quartic_five_junction.tex",
-      "sections/sectional_seventeen_quartic_mixed_sheets.tex",
-      "sections/sectional_seventeen_quartic_double_projection.tex"
+      "sections/sectional_seventeen_quartic_nonnormal_node.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Eliminated the entire second-fixed-column six-mark case by cubic interpolation. At a putative rank-three input junction the two formal input branches have a common curve mapping nontrivially to both normalization conductor sheets, so no vertical marked curve dominates the kernel conductor. The mark bound excludes this junction. Exactly five effective marks remain, one at the junction; both fixed lines have generic rank three and both normalization-sheet base chains have length one.",
+    "state_of_claim": "The fixed kernel node lies on a double conductor line equal to the intersection of its two tangent planes. Its inverse in the normalization splits into two degree-one components and at least one contracts to an off-junction effective input mark. The transverse discriminant on the line is a square binary quartic. Otherwise four distinct base points would be required of a kernel linear system of self-intersection six and moving self-intersection four on a smooth quadric model.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
