@@ -2,9 +2,9 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v745。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v746。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-被約四辺有限標準正則窓の整反対八次では、余因子曲線の総次数は重複度込みで十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核の次数は五以下で、四次・五次なら非正規である。[次数の上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[核次数の下界](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[四次以上の非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex) [五次核の縮約曲線と母線配置](sections/sectional_seventeen_quintic_parity.tex) [五次錐の排除と二重切断](sections/sectional_seventeen_quintic_vertex.tex) [二重二次曲線の接平面と有理切断の排除](sections/sectional_seventeen_quintic_conic.tex) [種数一の反標準模型と基点](sections/sectional_seventeen_quintic_elliptic.tex) [五次核曲面の有理性](sections/sectional_seventeen_quintic_rationality.tex) [五次核を覆う三模型](sections/sectional_seventeen_quintic_models.tex)
+被約四辺有限標準正則窓の整反対八次では、余因子曲線の総次数は重複度込みで十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核の次数は五以下で、四次・五次なら非正規である。[次数の上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[核次数の下界](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[四次以上の非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex) [五次核の縮約曲線と母線配置](sections/sectional_seventeen_quintic_parity.tex) [五次錐の排除と二重切断](sections/sectional_seventeen_quintic_vertex.tex) [二重二次曲線の接平面と有理切断の排除](sections/sectional_seventeen_quintic_conic.tex) [種数一の反標準模型と基点](sections/sectional_seventeen_quintic_elliptic.tex) [五次核曲面の有理性](sections/sectional_seventeen_quintic_rationality.tex) [五次核を覆う三模型](sections/sectional_seventeen_quintic_models.tex) [種数二の二直線と五印条件](sections/sectional_seventeen_quintic_polar.tex)
 
 ## 固定する最上位目標
 
