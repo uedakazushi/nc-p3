@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 869,
+  "version": 870,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8309,6 +8309,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_no_double_tangent_plane.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_double_conic_normalization",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "When the stationary length-three kernel has two intersecting singular lines R and B, its normalization is an explicit normal (2,2) complete intersection. The septic normalization has genus two. The planes through the unmarked line cut a free pencil, whereas 2K-q has a fixed point in degree three. Hence the stationary point must lie on B outside the marked line R: it is an ordinary transverse double point and a Weierstrass point of the normalized septic. Its tangent plane on the chosen sheet cuts a residual conic singular at the center. The smooth stationary case and the ordinary center on R always have a normal conic bundle.",
+      "proof": "sections/sectional_seventeen_quartic_double_conic_normalization.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_double_conic_normalization.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8372,7 +8381,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "5f8de3b2db14cc1cfd4468ffdaf0ab602e764c48",
+  "reviewed_source_commit": "0a9102176c2eb275c8cc87038a55c98fa02ef181",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8381,15 +8390,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "At the remaining smooth or ordinary transverse double stationary center, treat the finite normalization of the kernel with two intersecting singular lines and the reducible adjoint divisor on the normal conic bundle. Compare the restriction to the septic normalization with the pointed relation 2(H-P)=D-p. Longer conormal strata and the full classification remain open.",
+    "immediate_next_action": "For the ordinary stationary point on the unmarked line, exploit its singular residual conic and the two distinct branches at the Weierstrass point. For smooth centers and ordinary centers on the marked line the conic bundle is normal; use its unique reducible or nonreduced adjoint, the degree-one contracted curve through the base point and the pointed duality. Longer conormal strata and full AS-window coverage remain open.",
     "read_first": [
-      "sections/sectional_seventeen_quartic_no_double_tangent_plane.tex",
-      "sections/sectional_seventeen_quartic_tangent_crossing_lines.tex",
+      "sections/sectional_seventeen_quartic_double_conic_normalization.tex",
       "sections/sectional_seventeen_quartic_stationary_marked_line.tex",
-      "sections/sectional_seventeen_quartic_septic_link.tex"
+      "sections/sectional_seventeen_quartic_no_double_tangent_plane.tex",
+      "sections/sectional_seventeen_quartic_tangent_crossing_lines.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude the entire stationary double-tangent-plane case at conormal length three. On the finite double cover of the direction plane blown up at its two centers, the general input curve has genus two. A vertical pencil in H+T-P forces H-P to restrict to the moving marked point r, while the original septic duality gives 2(H-P)=p+r. This would identify distinct degree-one divisors on the smooth genus-two curve. The remaining stationary center is smooth or an ordinary transverse double point.",
+    "state_of_claim": "When the stationary length-three kernel has two intersecting singular lines R and B, its normalization is an explicit normal (2,2) complete intersection. The septic normalization has genus two. The planes through the unmarked line cut a free pencil, whereas 2K-q has a fixed point in degree three. Hence the stationary point must lie on B outside the marked line R: it is an ordinary transverse double point and a Weierstrass point of the normalized septic. Its tangent plane on the chosen sheet cuts a residual conic singular at the center. The smooth stationary case and the ordinary center on R always have a normal conic bundle.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
