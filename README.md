@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v675。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v676。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 ## 固定する最上位目標
 
@@ -906,6 +906,8 @@ PI正則窓が中心上有限になる必要十分条件を、非頂点単純と
 連結母線でも三次の入力像は切断グラフの導手に反する。残る円錐曲線の平面束は次数三なら極二次式、次数二以下なら特異繊維に載る印の上界から排除される。これで横断次数十八の二次核曲面を全て排除した。[導手の比較](sections/sectional_cone_connected_degree.tex)・[円錐曲線の平面束](sections/sectional_cone_conic_planes.tex)
 
 三次核では種数四切断と正規三次を排除した。残るのは種数三の切断を持ち、特異直線の一般点で入力逆写像が降りない非正規三次である。[二次関係の一意性](sections/sectional_stein_quadratic_relation.tex)・[三次核の証明](sections/sectional_cubic_inverse_models.tex)
+
+非正規三次の母線次数二では長さ四の逆基点のうち長さ二が導手の一繊維で、残余は一本の母線に載る。四次核では頂点の二枝の導手位数から錐を排除し、非錐の正規化モデルの逆系に基点がないことを示した。[非正規核の導手](sections/sectional_nonnormal_conductors.tex)
 
 非恒等の平面グラフを基底に持つOre窓では、指定点を忘れた同型類も決定した。[正規形と平坦特殊化](sections/plane_graph_ore_windows.tex)・[検算](computations/verify_plane_graph_ore.py)
 
