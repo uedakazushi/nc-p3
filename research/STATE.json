@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 859,
+  "version": 860,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8219,6 +8219,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_no_minimal_conormal.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_ramification_weight",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Identify the conormal residual scheme of length delta-2 with the relative differentials of the graph-to-kernel map on a general input section. Its input-weighted curve cycle has that total weight. At conormal length three exactly one simple graph curve maps birationally to an input line. If its kernel value is fixed it is the unique kernel basepoint (and simple with no infinitely near basepoint at a smooth kernel point). If it moves, the input is a morphism on the kernel normalization and the graph is finite; the local conormal length is 2i+1 in the quadratic orders and plane-section parity leaves only the normalization of a transverse ordinary cusp on a line. The conormal divisor is the triple residual point, and H minus the canonical class is its double.",
+      "proof": "sections/sectional_seventeen_quartic_ramification_weight.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_ramification_weight.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8282,7 +8291,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "457652b6bcbfef6326395700c7a3fc907e36eca1",
+  "reviewed_source_commit": "86d200582022f168128012de33f5d06b10dbda0f",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8291,15 +8300,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Start with conormal length three (and track longer lengths). Dualize the fixed normal-sheaf inclusion to recover the residual length-one ideal, identify it with the zero of the transverse graph differential, and determine what curve it sweeps on the input/kernel graph. Separate a contracted fixed kernel point from a moving ramification point. Global sectional-17 and general-window coverage remain open.",
+    "immediate_next_action": "At conormal length three use the unique input-line ramification curve. For a moving kernel image analyze the surviving cuspidal kernel line by its tangent-plane pencil and residual conics, using the triple divisor and the pinched double point; for a stationary image analyze the smooth simple basepoint and singular fixed-center cases. For larger lengths retain the global relative-differential weight delta-2. Sectional-17 quartic coverage and general AS-window classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_ramification_weight.tex",
       "sections/sectional_seventeen_quartic_no_minimal_conormal.tex",
       "sections/sectional_seventeen_quartic_conormal_defect.tex",
-      "sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex",
-      "sections/sectional_seventeen_quartic_no_free_pair_pencil.tex"
+      "sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude the entire minimal conormal length two for the sectional-17 arithmetic-genus-four septic on a quartic kernel, including generic rank one and its repeated or identically zero transverse cubic. The normalization descent rules out line scrolls by the nonsquare discriminant 17 and rational sectional genus by the minimal-degree surface theorem. Two moving simple endpoints have singular support of degree at most two and all cases are excluded. A moving double endpoint forces a tacnodal line; a moving tangent plane makes the quartic ruled, and a fixed tangent plane gives an impossible degree residue modulo four. The conormal length is at least three.",
+    "state_of_claim": "Identify the conormal residual scheme of length delta-2 with the relative differentials of the graph-to-kernel map on a general input section. Its input-weighted curve cycle has that total weight. At conormal length three exactly one simple graph curve maps birationally to an input line. If its kernel value is fixed it is the unique kernel basepoint (and simple with no infinitely near basepoint at a smooth kernel point). If it moves, the input is a morphism on the kernel normalization and the graph is finite; the local conormal length is 2i+1 in the quadratic orders and plane-section parity leaves only the normalization of a transverse ordinary cusp on a line. The conormal divisor is the triple residual point, and H minus the canonical class is its double.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
