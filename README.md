@@ -2,9 +2,9 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v734。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v735。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-被約四辺有限標準正則窓の整反対八次では、余因子曲線の総次数は重複度込みで十七以下、横断核次数は六以上である。六の場合は余因子次数十七で、一般入力平面の核グラフは算術種数一となる。[次数の上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[種数一の証明](sections/sectional_conductor_defect_budget.tex) [曲線核での次数七の下界](sections/sectional_seventeen_fourfold_ruling.tex) [核次数六の滑らかな二次曲面を排除](sections/sectional_seventeen_quadric_kernels.tex) [二次錐二重被覆の排除](sections/sectional_seventeen_double_cone.tex)
+被約四辺有限標準正則窓の整反対八次では、余因子曲線の総次数は重複度込みで十七以下、横断核次数は六以上である。六の場合は余因子次数十七で、一般入力平面の核グラフは算術種数一となる。[次数の上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[種数一の証明](sections/sectional_conductor_defect_budget.tex) [曲線核での次数七の下界](sections/sectional_seventeen_fourfold_ruling.tex) [核次数六の滑らかな二次曲面を排除](sections/sectional_seventeen_quadric_kernels.tex) [二次錐二重被覆の排除](sections/sectional_seventeen_double_cone.tex) [核次数六で三次曲面を排除](sections/sectional_seventeen_cubic_kernels.tex)
 
 ## 固定する最上位目標
 
