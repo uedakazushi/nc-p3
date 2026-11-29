@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 875,
+  "version": 876,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8363,6 +8363,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_crossing_conductor_plane.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_no_crossing_cubic",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude the entire cubic ruling-plane family. The external defect line and the stationary input line both meet the two coefficient-base rank-one lines at their junction. The three external marks give a simple determinant root there. Interpolation at the junction and the two stationary contracted marks forces the same two-dimensional output space on both lines, putting five distinct opposite marks on one line. Only the quartic ruling-plane family remains at conormal length three.",
+      "proof": "sections/sectional_seventeen_quartic_no_crossing_cubic.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_no_crossing_cubic.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8426,7 +8435,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "9af9f84f03481315a480533cc284d59c0e374133",
+  "reviewed_source_commit": "0ad421557b6d9320484c1ae3fe6f506613e041dc",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8435,15 +8444,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For cubic ruling planes exploit the now exact 7+3+2+6+2 distribution, the three marks on the external defect line, the two stationary contracted marks and the forced rank-one constant polar block via symmetric interpolation. For quartic ruling planes use the off-conductor-plane residuals and their chord coincidence or rank-three cone. No remaining configuration has been certified; larger lengths and global coverage are open.",
+    "immediate_next_action": "For the quartic ruling planes, use the conductor-plane restriction of the boundary map and the at least nine off-plane residual marks. Treat the rank-two case by comparing the two residual ruling planes with the chord map, and the rank-three case via its residual quadric cone. Larger conormal strata and full classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_no_crossing_cubic.tex",
       "sections/sectional_seventeen_quartic_crossing_conductor_plane.tex",
       "sections/sectional_seventeen_quartic_crossing_incidence.tex",
-      "sections/sectional_seventeen_quartic_crossing_conic_bundles.tex",
-      "sections/sectional_seventeen_quintic_cubic_planes.tex"
+      "sections/sectional_seventeen_quintic_no_cubic_planes.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "The pullback of the input conductor plane is the conductor plus a contracted vertical divisor and precisely two full fibers. In ruling-plane degree three this forces a defect line in the conductor plane, two distinct defects, and equality in the entire mark count: seven marks in the conductor-plane union, three on the other line, two contracted marks on the stationary input line, six on two further intersecting rank-one lines and two isolated coefficient-base marks. The stationary fiber is a split pair of distinct kernel lines and its evaluation is complete. The seven coplanar marks force the constant conductor polar block to have rank one and its rank drop on the conductor to be a double point. In degree four all nine or more good residual marks are outside the conductor plane; in boundary rank two neither residual parameter is a root of the fixed quadratic and at least one residual plane equals its ruling plane.",
+    "state_of_claim": "Exclude the entire cubic ruling-plane family. The external defect line and the stationary input line both meet the two coefficient-base rank-one lines at their junction. The three external marks give a simple determinant root there. Interpolation at the junction and the two stationary contracted marks forces the same two-dimensional output space on both lines, putting five distinct opposite marks on one line. Only the quartic ruling-plane family remains at conormal length three.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
