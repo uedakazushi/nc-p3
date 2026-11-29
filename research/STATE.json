@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 731,
+  "version": 732,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7076,6 +7076,15 @@
       "verification": [
         "computations/verify_sectional_conductor_defect_budget.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_fourfold_ruling",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The sectional kernel degree of a curve kernel is at least seven. In the remaining degree-six surface case the length-four divisor lies over the general point of a fixed input line of multiplicity four or five, and projection from its kernel line gives the complete degree-two pencil on the genus-one graph.",
+      "proof": "sections/sectional_seventeen_fourfold_ruling.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_fourfold_ruling.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7139,7 +7148,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f881c1bf6d2dbffd32b9de086b6268ada1f948c6",
+  "reviewed_source_commit": "0cbd80f3a032f56049dd7a867be14115c9a136aa",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7148,14 +7157,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the genus-one graph and its length-four collinear factor to test the curve-kernel and surface-kernel models at sectional degree seventeen and kernel degree six.",
+    "immediate_next_action": "Test smooth quadric surfaces at kernel degree six: the four-point fiber fixes the ruling bidegrees (2,4). Analyze the double cover by its two split rulings and the birational case by its base multiplicities.",
     "read_first": [
+      "sections/sectional_seventeen_fourfold_ruling.tex",
       "sections/sectional_conductor_defect_budget.tex",
-      "sections/sectional_trace_defect_one.tex",
-      "sections/fourfold_fixed_ruling.tex"
+      "sections/cofactor_eighteen_double_quadric.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For every integral opposite octic in the reduced finite four-edge window the sectional kernel degree is at least six. Degree six forces cofactor degree seventeen, an integral genus-one sectional graph and a Cartier length-four factor mapped to a point on the input and embedded on a kernel line. The other degree-seventeen case has kernel degree seven and a genus-four graph.",
+    "state_of_claim": "The sectional kernel degree of a curve kernel is at least seven. In the remaining degree-six surface case the length-four divisor lies over the general point of a fixed input line of multiplicity four or five, and projection from its kernel line gives the complete degree-two pencil on the genus-one graph.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
