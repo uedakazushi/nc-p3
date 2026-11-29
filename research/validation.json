@@ -1,17 +1,33 @@
 {
   "schema_version": 2,
-  "version": 765,
+  "version": 766,
   "date": "2026-11-29",
   "reviewed_input": {
-    "source_commit": "6d8a0be5e9d048342316f44bdd75d7f2deabbdb1"
+    "source_commit": "ddb4eb42bbce875e3e37457e3866036ea89c0312"
   },
   "generation": {
     "result": "PASS",
-    "scope": "For a non-Gorenstein fixed defect whose two input lines both have generic rank three (in particular with five marks), the general graph section has an ordinary node on the singular-side line. A marked value forces the residual factor of the transverse discriminant to be nonzero. The fixed septic defect is an ordinary spatial triple point, and projection gives the plane quartic model, excluding the plane cubic under these hypotheses. Independently the resolved projection gives 4 mult_p(J)^2 <= 17 mult_p(K); the cone degree rules out the plane cubic for every non-Gorenstein center, including the two-extra-column case. Its kernel is either a triple-point quartic birational to the plane or a quartic cone."
+    "scope": "At a non-Gorenstein triple point of the quartic kernel, its tangent cubic is necessarily reducible or nonreduced; the two plane quartic systems have exactly three possible multiplicity patterns. In the quartic cone case with generic rank three on both input lines the smooth-side direction is constant and the normalization of the plane direction quartic covers the singular-side input line with degree two and has genus at most one by its moving chords. The ruling family descends to the singular plane direction quartic and never equals that input line. This would give the planar quartic a degree-two pencil, so the vertex alternative is impossible when both input lines have generic rank three, including every five-mark case. In the second base pattern a conic-plus-line tangent cubic maps to the singular and smooth input lines with degrees two and one."
   },
   "checks": [
     {
+      "command": "python computations/verify_sectional_seventeen_quartic_fixed_defect.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_quartic_fixed_column.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_quartic_conic_interpolation.py",
+      "result": "PASS"
+    },
+    {
       "command": "python computations/verify_sectional_seventeen_quartic_transverse_node.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_quartic_tangent_models.py",
       "result": "PASS"
     },
     {
@@ -28,16 +44,16 @@
     }
   ],
   "open_mathematics": [
-    "Determine the tangent directions at the fixed spatial triple point as the two input contacts vary. Compare these directions with the cubic tangent cone in the triple-point case and with the fixed plane quartic in the vertex case. Keep the six-mark extra-column case, the smooth conic and genus-four alternatives open."
+    "In the triple-point plane model distribute the degree three of the resolved tangent cubic over the two fixed input lines, including exceptional components at a singular basepoint, and eliminate incompatible clusters. For a vertex only the six-mark pair with extra fixed columns remains; test its special input rulings before using descent. Smooth conic, extra fixed columns, genus-four septics and other kernels remain open."
   ],
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 1309,
+      "nc-p3": 1312,
       "plan_ja": 27,
       "notes_ja": 44
     },
-    "scope": "Compiled the transverse node, fixed spatial triple point and projection multiplicity bound."
+    "scope": "Compiled the base cluster enumeration, reducible tangent cubic and exclusion of the vertex by descent to the integral plane direction quartic. Reexecuted the five relevant computational checks."
   },
   "hub_update": {
     "scope": "The hub is synchronized separately after verifying the project main."
