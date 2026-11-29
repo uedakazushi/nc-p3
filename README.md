@@ -2,11 +2,11 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v768。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v769。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
-五次核の最後の候補だった三次・四次の入力平面族はいずれも二十印の条件に反する。四次核では一般七次核曲線は二次曲面に載らず、その算術種数は四または五である。種数五ではグラフから七次曲線への写像が同型にならない一点が固定される。その上の入力繊維は滑らかな平面二次曲線または交わる二直線で、二十印のうち五点か六点を含む。[五次核の排除](sections/sectional_seventeen_no_quintic_kernel.tex)・[四次核の制約](sections/sectional_seventeen_quartic_no_quadric.tex)・[七次の標準系と行列表示](sections/sectional_seventeen_quartic_septic_link.tex)・[余長点の固定性](sections/sectional_seventeen_quartic_fixed_defect.tex)・[固定核列の入力繊維](sections/sectional_seventeen_quartic_fixed_column.tex) [固定二次曲線の補間](sections/sectional_seventeen_quartic_conic_interpolation.tex) 非Gorenstein中心での核四次の重複度は三または四に限られ、五印なら三重で、接三次は滑らかな二次曲線と一直線、または相異なる三直線に限られる。この場合、平面基点の三つの重複度型から第二型を排除した。[横断節点と三枝](sections/sectional_seventeen_quartic_transverse_node.tex) [核点の接錐と基点型](sections/sectional_seventeen_quartic_tangent_models.tex) [接三次の被約性](sections/sectional_seventeen_quartic_reduced_tangent.tex) [接三角形の第三交点](sections/sectional_seventeen_quartic_tangent_triangle.tex)
+五次核の最後の候補だった三次・四次の入力平面族はいずれも二十印の条件に反する。四次核では一般七次核曲線は二次曲面に載らず、その算術種数は四または五である。種数五ではグラフから七次曲線への写像が同型にならない一点が固定される。その上の入力繊維は滑らかな平面二次曲線または交わる二直線で、二十印のうち五点か六点を含む。[五次核の排除](sections/sectional_seventeen_no_quintic_kernel.tex)・[四次核の制約](sections/sectional_seventeen_quartic_no_quadric.tex)・[七次の標準系と行列表示](sections/sectional_seventeen_quartic_septic_link.tex)・[余長点の固定性](sections/sectional_seventeen_quartic_fixed_defect.tex)・[固定核列の入力繊維](sections/sectional_seventeen_quartic_fixed_column.tex) [固定二次曲線の補間](sections/sectional_seventeen_quartic_conic_interpolation.tex) 非Gorenstein固定中心で二直線がともに一般階数三となる枝を排除した。従ってこの中心には六印が必要で、両線にはそれぞれ第二の固定核列があり、交点の行列は階数一である。[基点型・接三次と最後の重複度矛盾](sections/sectional_seventeen_quartic_remaining_centers.tex)・[六印の階数分岐](sections/sectional_seventeen_quartic_conic_interpolation.tex)
 
 ## 固定する最上位目標
 
