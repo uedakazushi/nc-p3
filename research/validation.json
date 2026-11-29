@@ -1,25 +1,25 @@
 {
   "schema_version": 2,
-  "version": 689,
+  "version": 690,
   "date": "2026-11-29",
   "reviewed_input": {
-    "source_commit": "a2afa034cecc70d0a01fbc2b55b715c95e482608"
+    "source_commit": "eed85aa5ec598c23cb5582ba5f88ba15a7074aed"
   },
   "generation": {
     "result": "PASS",
-    "scope": "For an aligned nodal cubic cone of ruling degree two the conductor projection center must equal the fixed point on its ruling, so the residual base is a double point. A separated center would force the tangent-plane square, cutting the octic in five times the fixed line and three times an exceptional rank-one line. Length three on that exceptional forces a general plane through it to contain the distinct fixed line."
+    "scope": "For coincident centers on the fixed input line, compute the generic matrix corank on that line from the finite kernel-curve fiber. At a node it is two plus the indicator that the other factor is the opposite branch tangent plane and the indicator that the pencil uses only the two base variables; those indicators cannot both be one. At a cusp the rank is two if the second plane avoids the vertex and one if it contains the vertex, and the tangent-plane square is impossible. In the separated cusp the rank is determined by a two by two matrix of fifth and sixth coefficients; if the second plane contains the distinguished projected direction, the rank is two. The fourth coefficient in the separated cusp is quadratic in the third with nonzero leading term, so rank one requires the second plane to avoid the vertex."
   },
   "checks": [
+    {
+      "command": "python computations/verify_sectional_cone_coincident_fiber.py",
+      "result": "PASS"
+    },
     {
       "command": "python computations/verify_sectional_cone_nodal_exceptional_line.py",
       "result": "PASS"
     },
     {
       "command": "python computations/verify_sectional_cone_aligned_bases.py",
-      "result": "PASS"
-    },
-    {
-      "command": "python computations/verify_sectional_two_line_plane_dichotomy.py",
       "result": "PASS"
     },
     {
@@ -36,16 +36,16 @@
     }
   ],
   "open_mathematics": [
-    "In the aligned nodal case impose the coincident curvilinear base (s-alpha*t^2,t^3) on the special tangent-plane pencil and compute the generic fiber over the fixed line. For the aligned cusp compare the separated and coincident base fibers. For the off-line plane-image conductor compare its two branches with the forced marked rank-one curve."
+    "For an aligned cone with generic rank one on the fixed line, use the forced second intersecting marked rank-one line and its opposite line: restrict the matrix to their span, subtract the square agreeing on both axes, and compare the residual quadratic plane section with the kernel-plane pencil. In the separated cusp use all three coefficients of the proven quadratic rank test when the second plane avoids the vertex. Compare rank-two cases and the off-line plane conductor; other kernel branches remain open."
   ],
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 1194,
+      "nc-p3": 1196,
       "plan_ja": 27,
       "notes_ja": 43
     },
-    "scope": "Compiled the manuscript, plan and notes. The exceptional line theorem starts on page 801 and the center-coincidence corollary on page 802."
+    "scope": "Compiled the manuscript, plan and notes. The coincident fiber theorem starts on page 803 and the separated cusp rank obstruction on page 804."
   },
   "hub_update": {
     "scope": "The hub is synchronized separately after verifying the project main."
