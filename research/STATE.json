@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 802,
+  "version": 803,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7706,6 +7706,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_kernel_scroll_contact.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_no_cubic_contact",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "When the minimal conormal contact lies on a smooth quadric of rank-two kernel lines, the entire reduced cubic case is excluded. The conic-plus-line case forces a doubled endpoint cover, while for a twisted cubic the only surviving split chord model would need two units of genus defect with only one base center available off the distinguished endpoint section. Only a doubled transverse line remains.",
+      "proof": "sections/sectional_seventeen_quartic_no_cubic_contact.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_no_cubic_contact.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7769,7 +7778,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1ca9ec4ed13d11869eda3147694b8a5996b630c8",
+  "reviewed_source_commit": "ef27e22f243df3376bc2e3ca9086079fad49b658",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7778,14 +7787,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the doubled horizontal line in class (0,2) via its transverse quadratic sheets and the minimal conormal length; in class (1,2) analyze the conductor cover of a twisted cubic and its degenerations. The planar, conical and lower-degree kernel-line families and the very ample complete-input case remain open.",
+    "immediate_next_action": "For the doubled horizontal line write the kernel quartic in the quadrics through its ribbon. Eliminate the generically double-tangent case using the planar conormal length, then examine residual triple-line rulings and the marked-input degrees. Other kernel-line families and the very ample complete input case remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_no_cubic_contact.tex",
       "sections/sectional_seventeen_quartic_kernel_scroll_contact.tex",
-      "sections/sectional_seventeen_quartic_operator_resolution.tex",
       "sections/sectional_seventeen_quartic_conormal_defect.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "At conormal length two and generic input rank two, if the kernel lines sweep a smooth quadric ruling once, their contact divisor has class (0,2) or (1,2). The quartic equation is a quadratic combination of the quadrics through that divisor, including for nonreduced contact. Two fixed skew horizontal lines are excluded. In class (1,2) the kernel is ruled by residual lines over a smooth conic.",
+    "state_of_claim": "When the minimal conormal contact lies on a smooth quadric of rank-two kernel lines, the entire reduced cubic case is excluded. The conic-plus-line case forces a doubled endpoint cover, while for a twisted cubic the only surviving split chord model would need two units of genus defect with only one base center available off the distinguished endpoint section. Only a doubled transverse line remains.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
