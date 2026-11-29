@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 690,
+  "version": 691,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6707,6 +6707,15 @@
       "verification": [
         "computations/verify_sectional_cone_coincident_fiber.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-CONE-ALIGNED-RANK-TWO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In every aligned cubic cone of ruling degree two the fixed input line has generic rank two and its kernel is the singular ruling. A rank-one line would force an intersecting second one; its length-three generic fiber needs a horizontal section. Coincident base schemes exclude that section by degree. In the separated cusp the remaining ruling cannot give an irreducible residual conic by the fixed plane matrix identity, or a double line by the six-mark and off-axis bounds.",
+      "proof": "sections/sectional_cone_aligned_rank_lines.tex",
+      "verification": [
+        "computations/verify_sectional_cone_aligned_rank_lines.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6770,7 +6779,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "eed85aa5ec598c23cb5582ba5f88ba15a7074aed",
+  "reviewed_source_commit": "fb287171b94c10c8b1da39aa55238b9ce9c22339",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6779,14 +6788,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For an aligned cone with generic rank one on the fixed line, use the forced second intersecting marked rank-one line and its opposite line: restrict the matrix to their span, subtract the square agreeing on both axes, and compare the residual quadratic plane section with the kernel-plane pencil. In the separated cusp use all three coefficients of the proven quadratic rank test when the second plane avoids the vertex. Compare rank-two cases and the off-line plane conductor; other kernel branches remain open.",
+    "immediate_next_action": "Compute the general plane section through the fixed line from its projected conic in each allowed base model. Compare the multiplicity along the fixed line with the matrix derivatives restricted to the singular kernel ruling, and with the required marked rank-one curve away from the fixed line. The off-line plane conductor and other kernel branches remain.",
     "read_first": [
+      "sections/sectional_cone_aligned_rank_lines.tex",
       "sections/sectional_cone_coincident_fiber.tex",
-      "sections/sectional_cone_aligned_bases.tex",
-      "sections/sectional_cone_nodal_exceptional_line.tex"
+      "sections/sectional_cone_aligned_bases.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For coincident centers on the fixed input line, compute the generic matrix corank on that line from the finite kernel-curve fiber. At a node it is two plus the indicator that the other factor is the opposite branch tangent plane and the indicator that the pencil uses only the two base variables; those indicators cannot both be one. At a cusp the rank is two if the second plane avoids the vertex and one if it contains the vertex, and the tangent-plane square is impossible. In the separated cusp the rank is determined by a two by two matrix of fifth and sixth coefficients; if the second plane contains the distinguished projected direction, the rank is two. The fourth coefficient in the separated cusp is quadratic in the third with nonzero leading term, so rank one requires the second plane to avoid the vertex.",
+    "state_of_claim": "In every aligned cubic cone of ruling degree two the fixed input line has generic rank two and its kernel is the singular ruling. A rank-one line would force an intersecting second one; its length-three generic fiber needs a horizontal section. Coincident base schemes exclude that section by degree. In the separated cusp the remaining ruling cannot give an irreducible residual conic by the fixed plane matrix identity, or a double line by the six-mark and off-axis bounds.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
