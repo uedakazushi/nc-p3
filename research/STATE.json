@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 736,
+  "version": 737,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7121,6 +7121,15 @@
       "verification": [
         "computations/verify_sectional_seven_kernel_lower_bound.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_septic_graph",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At cofactor degree seventeen the genus-four graph has an explicit length-two separation test. A nonquadric septic is linked by two cubics to a degree-two curve of genus minus one or zero. Quintic and sextic kernel surfaces cannot have a divisorially regular inverse; a normal quartic requires a fixed residual line, a system of four quadrics through it and a non-Du Val singularity.",
+      "proof": "sections/sectional_seventeen_septic_graph.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_septic_graph.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7184,7 +7193,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1f67fb3891620c1f9f460a4902f133aa065b11c1",
+  "reviewed_source_commit": "33b492c85ee52abc351c0c026404f650e73155fa",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7193,14 +7202,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "At cofactor degree seventeen study the complete septic system P on the genus-four graph, length-two separation and its possible quadric images. Determine which models support a birational input octic.",
+    "immediate_next_action": "Test the remaining normal-quartic case: pull the four inverse quadrics through the fixed residual line to the minimal resolution and use the degree-eight input and the non-Du Val discrepancies to bound the base cluster. Keep nonnormal surfaces and lower-degree kernel images open.",
     "read_first": [
+      "sections/sectional_seventeen_septic_graph.tex",
       "sections/sectional_seven_kernel_lower_bound.tex",
-      "sections/sectional_conductor_defect_budget.tex",
-      "sections/sectional_cofactor_length.tex"
+      "sections/cofactor_eighteen_quartic_and_cone_degree.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Every integral opposite octic in a reduced four-edge finite standard regular window has sectional kernel degree at least seven. In the last quartic cone the residual degree-three correspondence bounds isolated triple fibers by ten while at least eleven are required. Cofactor degree seventeen forces a degree-seven kernel bundle on the Gorenstein genus-four sectional graph.",
+    "state_of_claim": "At cofactor degree seventeen the genus-four graph has an explicit length-two separation test. A nonquadric septic is linked by two cubics to a degree-two curve of genus minus one or zero. Quintic and sextic kernel surfaces cannot have a divisorially regular inverse; a normal quartic requires a fixed residual line, a system of four quadrics through it and a non-Du Val singularity.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
