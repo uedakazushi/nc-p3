@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 877,
+  "version": 878,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8381,6 +8381,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_crossing_no_rank_two.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_residual_cone_bound",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude conormal length three for sectional seventeen, quartic kernel and arithmetic genus four. On the resolved rank-three boundary cone, the conductor quadratic divides the residual ruling equation. The remaining divisor has class S+4f. The descended input quadric agrees across its section and fibers, bounding eligible marks by eight including common-vertex, identically-zero-section-equation and multiple-fiber cases. At least nine are required. Thus conormal length is at least four.",
+      "proof": "sections/sectional_seventeen_quartic_residual_cone_bound.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_residual_cone_bound.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8444,7 +8453,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "522e9d14445efd898335d8d013f36a99ed898f3d",
+  "reviewed_source_commit": "605040d7390cd7e2623b116506d09eabbb9d7ddf",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8453,15 +8462,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the rank-three residual quadric cone. Over its parameter conic each residual evaluation locus is a generator line, and imposing the ruling plane gives a section except when that plane contains the generator. Count the rank-one fibers along this residual curve, its exceptional generators, and the conductor-plane section. Larger conormal lengths and global coverage remain open.",
+    "immediate_next_action": "For conormal length four use the length-two relative-differential cycle. Separate fixed and moving kernel images, taking account of the local conormal costs of finite intermediate rings and any fixed base-point contributions. Seek a bound or exclusion at all larger lengths as well as global coverage.",
     "read_first": [
-      "sections/sectional_seventeen_quartic_crossing_no_rank_two.tex",
-      "sections/sectional_seventeen_quartic_crossing_conductor_plane.tex",
-      "sections/sectional_seventeen_quartic_crossing_incidence.tex",
-      "sections/sectional_seventeen_quintic_quartic_residual.tex"
+      "sections/sectional_seventeen_quartic_residual_cone_bound.tex",
+      "sections/sectional_seventeen_quartic_ramification_weight.tex",
+      "sections/sectional_seventeen_quartic_no_minimal_conormal.tex",
+      "sections/sectional_seventeen_quartic_crossing_incidence.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude boundary rank two in the quartic ruling-plane family. On the intersection of the residual evaluation and ruling planes, restriction to the residual degree-three divisor multiplies the boundary by the parameter linear form, so the relative equation lifts to an input quadric. On an aligned plane all good residual marks lie on rank-one curves, and the one other locus allows at most two isolated marks. Six plus two contradicts the nine-mark lower bound. The boundary has rank three and the residual marks lie on its point-evaluation cone away from its vertex.",
+    "state_of_claim": "Exclude conormal length three for sectional seventeen, quartic kernel and arithmetic genus four. On the resolved rank-three boundary cone, the conductor quadratic divides the residual ruling equation. The remaining divisor has class S+4f. The descended input quadric agrees across its section and fibers, bounding eligible marks by eight including common-vertex, identically-zero-section-equation and multiple-fiber cases. At least nine are required. Thus conormal length is at least four.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
