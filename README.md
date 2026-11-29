@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v858。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v859。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
@@ -12,7 +12,7 @@
 
 余因子横断次数17・四次核・算術種数4の一般七次で、余法線長2かつ固定入力直線の一般階数2なら、核直線は一定である。可動二重点も起こらず、動く端点があれば一般対は被約になる。[核直線の一定性](sections/sectional_seventeen_quartic_no_moving_kernel_line.tex)・[可動二重点の排除](sections/sectional_seventeen_quartic_constant_discriminant.tex)
 
-余因子横断次数17・四次核・算術種数4・余法線長2で、固定入力直線の一般階数が2となる枝は存在しない。核の長さ二の対が固定されることを示し、その中心を吹き上げて七次曲線をCartierにすると、随伴次数6が移動自己交点8と矛盾する。残る一般階数1では、長さ三の繊維に指定対が含まれる。[一般階数二の排除](sections/sectional_seventeen_quartic_fixed_pair_blowup.tex) 余法線長二では一般七次に共通の固定核点がなく、入力逆写像は核四次の正規化上で射になる。一般階数一・分離三次の指定点は次数三以下の特異曲線を掃き、平面二次・三次を排除した。[固定核点と平面特異曲線の排除](sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex)・[固定性の証明](sections/sectional_seventeen_quartic_no_free_pair_pencil.tex)
+余因子横断次数17・四次核・算術種数4の一般七次では、核面上でCartierでない部分を測る余法線零スキームの長さは **3以上** である。長さ2の被約対と二重点を、固定入力直線の一般階数1・2の双方で排除した。[長さ二の全排除](sections/sectional_seventeen_quartic_no_minimal_conormal.tex)・[核正規化への降下](sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex)・[固定対の随伴障害](sections/sectional_seventeen_quartic_fixed_pair_blowup.tex)
 
 ## 固定する最上位目標
 
