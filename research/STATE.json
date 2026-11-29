@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 882,
+  "version": 883,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8426,6 +8426,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_weight_two_center.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_exclude_weight_two_quintics",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude all five plane-quintic profiles of a triple kernel center when the fixed septic point is singular and has differential weight two. The generic transverse splitting and genus/conormal budgets leave two profiles. Normalization adjunction forces the two separate preimages of the split direction to be linearly equivalent to twice a point. The genus-three row contradicts its trigonal map; in genus two the Segre pencils force a triple point on a quintic with only double base points. Hence this fixed center is double on the kernel.",
+      "proof": "sections/sectional_seventeen_quartic_exclude_weight_two_quintics.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_exclude_weight_two_quintics.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8489,7 +8498,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "3bfa3af84473a8735a1fefb51ad7b7f5ba22419d",
+  "reviewed_source_commit": "d422112329306d193faf7331a5428b0f5c4a43ea",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8498,15 +8507,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the resolution of the weight-two singular center to compare the exceptional tangent divisor with the moving conductor. In the plane-quintic triple-center profiles exploit the pencil of lines through multiple kernel base directions and the degree-two tangent-direction divisor. For weight-one centers track the second unit of the differential budget; higher lengths and global coverage remain open.",
+    "immediate_next_action": "Study projection from the required double kernel center for a singular septic with fixed differential length two: the direction map is a double plane and the septic gives a birational plane quintic, with two moving tangent directions counted on its exceptional conic. For smooth septics over singular centers use one or two prescribed blowups. Other lengths and full indexed classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_exclude_weight_two_quintics.tex",
       "sections/sectional_seventeen_quartic_weight_two_center.tex",
-      "sections/sectional_seventeen_quartic_stationary_triple_profiles.tex",
-      "sections/sectional_seventeen_quartic_stationary_ramification.tex",
-      "sections/sectional_seventeen_quartic_no_all_smooth_centers.tex"
+      "sections/sectional_seventeen_quartic_double_projection.tex",
+      "sections/sectional_seventeen_quartic_forced_kernel_base.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "A fixed kernel center of differential length two at conormal length four has either a smooth septic branch with fixed tangent and then moving tangent after blowing up, or a planar double point with moving tangent plane and no fixed tangent direction. The input descends after the corresponding two or one ambient blowups and normalization, and a quartic cone vertex is excluded. In the planar-double case projection gives a birational plane quintic; at a triple kernel center precisely five necessary numerical profiles remain.",
+    "state_of_claim": "Exclude all five plane-quintic profiles of a triple kernel center when the fixed septic point is singular and has differential weight two. The generic transverse splitting and genus/conormal budgets leave two profiles. Normalization adjunction forces the two separate preimages of the split direction to be linearly equivalent to twice a point. The genus-three row contradicts its trigonal map; in genus two the Segre pencils force a triple point on a quintic with only double base points. Hence this fixed center is double on the kernel.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
