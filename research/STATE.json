@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 868,
+  "version": 869,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8300,6 +8300,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_tangent_crossing_lines.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_no_double_tangent_plane",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude the entire stationary double-tangent-plane case at conormal length three. On the finite double cover of the direction plane blown up at its two centers, the general input curve has genus two. A vertical pencil in H+T-P forces H-P to restrict to the moving marked point r, while the original septic duality gives 2(H-P)=p+r. This would identify distinct degree-one divisors on the smooth genus-two curve. The remaining stationary center is smooth or an ordinary transverse double point.",
+      "proof": "sections/sectional_seventeen_quartic_no_double_tangent_plane.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_no_double_tangent_plane.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8363,7 +8372,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "33193dd8badc5d4992f82bce965dfa40a63a0bbb",
+  "reviewed_source_commit": "5f8de3b2db14cc1cfd4468ffdaf0ab602e764c48",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8372,15 +8381,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Exploit the direction plane blown up at the two proper double centers: identify the finite double cover, determine the genus and adjoint pencil of the septic from the singularities of the branch quartic and its projected sextic quadruple point. Also address the smooth and rank-two cases via the reducible normal-conic adjoint or the double-conic normalization, and the larger conormal strata and global coverage.",
+    "immediate_next_action": "At the remaining smooth or ordinary transverse double stationary center, treat the finite normalization of the kernel with two intersecting singular lines and the reducible adjoint divisor on the normal conic bundle. Compare the restriction to the septic normalization with the pointed relation 2(H-P)=D-p. Longer conormal strata and the full classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_no_double_tangent_plane.tex",
       "sections/sectional_seventeen_quartic_tangent_crossing_lines.tex",
-      "sections/sectional_seventeen_quartic_double_plane_branch_quartic.tex",
-      "sections/sectional_seventeen_quartic_double_center_norms.tex",
-      "sections/sectional_seventeen_quartic_no_free_pair_pencil.tex"
+      "sections/sectional_seventeen_quartic_stationary_marked_line.tex",
+      "sections/sectional_seventeen_quartic_septic_link.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For a stationary double tangent plane the marked kernel ruling cannot give a normal conic bundle. A nef numerical pullback controls the constant sheet even when input fails to descend, and surface cohomology controls the entire anticanonical restriction. Thus the tangent plane cuts exactly two doubled singular kernel lines through the center. Their two proper directions exhaust the coefficient base, with multiplicities (2,2) and projected input sextic multiplicities (1,4); the reduced quartic branch is singular at both.",
+    "state_of_claim": "Exclude the entire stationary double-tangent-plane case at conormal length three. On the finite double cover of the direction plane blown up at its two centers, the general input curve has genus two. A vertical pencil in H+T-P forces H-P to restrict to the moving marked point r, while the original septic duality gives 2(H-P)=p+r. This would identify distinct degree-one divisors on the smooth genus-two curve. The remaining stationary center is smooth or an ordinary transverse double point.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
