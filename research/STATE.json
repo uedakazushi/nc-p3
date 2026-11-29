@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 719,
+  "version": 720,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6968,6 +6968,15 @@
       "verification": [
         "computations/verify_sectional_cubic_double_center_plane.py"
       ]
+    },
+    {
+      "id": "sectional_cubic_disjoint_simple_secant",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Cubic interpolation at the twenty marks excludes the five-plus-three section and all doubled conductor centers. For a residual ruling disjoint from the split fixed fiber the residual is two distinct points s,z, and the second line of the six-mark pencil member avoids O and joins z to at least one fixed-fiber direction.",
+      "proof": "sections/sectional_cubic_conductor_plane_interpolation.tex",
+      "verification": [
+        "computations/verify_sectional_cubic_conductor_plane_interpolation.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7031,7 +7040,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "7530f760fe78ab6983aae5b237f343f7bf1c8bcf",
+  "reviewed_source_commit": "3a13a8d08272264f7c9574999da5ee389a5d3ce0",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7040,14 +7049,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Test the forced five-plus-three plane using its two kernel directions and the normal block. For simple centers analyze the remaining pencil factor and extra exceptional points, and for aligned centers use the forced tangent cluster.",
+    "immediate_next_action": "Separate the cases where the second factor joins z to one or both fixed-fiber directions. Determine which exceptional lines must coincide and test the residual conic or line. The aligned tangent cluster, other conductor types and the global classification remain open.",
     "read_first": [
+      "sections/sectional_cubic_conductor_plane_interpolation.tex",
       "sections/sectional_cubic_double_center_plane.tex",
-      "sections/sectional_cubic_conductor_normal_block.tex",
-      "sections/sectional_cubic_on_conic_base.tex"
+      "sections/sectional_cubic_conductor_normal_block.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "A disjoint doubled on-conic center forces a six-mark plane with section five times Lambda plus three times its rank-one exceptional line. The pencil member is R0 times one fixed-fiber direction, that ruling maps to the exceptional line, and the common kernel axis is the contracted ruling.",
+    "state_of_claim": "Cubic interpolation at the twenty marks excludes the five-plus-three section and all doubled conductor centers. For a residual ruling disjoint from the split fixed fiber the residual is two distinct points s,z, and the second line of the six-mark pencil member avoids O and joins z to at least one fixed-fiber direction.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
