@@ -1,15 +1,19 @@
 {
   "schema_version": 2,
-  "version": 766,
+  "version": 767,
   "date": "2026-11-29",
   "reviewed_input": {
-    "source_commit": "ddb4eb42bbce875e3e37457e3866036ea89c0312"
+    "source_commit": "c2f4a5f58064aee3a0a1535d933c870d2361ca0f"
   },
   "generation": {
     "result": "PASS",
-    "scope": "At a non-Gorenstein triple point of the quartic kernel, its tangent cubic is necessarily reducible or nonreduced; the two plane quartic systems have exactly three possible multiplicity patterns. In the quartic cone case with generic rank three on both input lines the smooth-side direction is constant and the normalization of the plane direction quartic covers the singular-side input line with degree two and has genus at most one by its moving chords. The ruling family descends to the singular plane direction quartic and never equals that input line. This would give the planar quartic a degree-two pencil, so the vertex alternative is impossible when both input lines have generic rank three, including every five-mark case. In the second base pattern a conic-plus-line tangent cubic maps to the singular and smooth input lines with degrees two and one."
+    "scope": "For a genus-five non-Gorenstein fixed defect with generic rank three on both input lines, including all five-mark cases, the quartic kernel has a triple point with reduced reducible tangent cubic: a smooth conic plus a line, or three distinct lines. Repeated tangent components cannot contribute a moving simple branch and the two singular-side tangent directions have nonconstant chord. The third base pattern forces three concurrent distinct lines; in the second pattern the conic-plus-line case uses exactly two singular-side and three smooth-side effective marks. In that conic-plus-line case the residual plane quartic after subtracting 2A+2B is twice a line plus an effective conic cycle, including for infinitely near basepoints. Its positive exceptional components would consume all four input intersections of a direction line, but kernel nefness forbids this at either a proper or an infinitely near (1,2) center. Thus the second pattern permits only three distinct tangent lines."
   },
   "checks": [
+    {
+      "command": "python computations/verify_sectional_seventeen_quartic_syzygy_center.py",
+      "result": "PASS"
+    },
     {
       "command": "python computations/verify_sectional_seventeen_quartic_fixed_defect.py",
       "result": "PASS"
@@ -31,6 +35,10 @@
       "result": "PASS"
     },
     {
+      "command": "python computations/verify_sectional_seventeen_quartic_reduced_tangent.py",
+      "result": "PASS"
+    },
+    {
       "command": "python scripts/check_project.py",
       "result": "PASS"
     },
@@ -44,16 +52,16 @@
     }
   ],
   "open_mathematics": [
-    "In the triple-point plane model distribute the degree three of the resolved tangent cubic over the two fixed input lines, including exceptional components at a singular basepoint, and eliminate incompatible clusters. For a vertex only the six-mark pair with extra fixed columns remains; test its special input rulings before using descent. Smooth conic, extra fixed columns, genus-four septics and other kernels remain open."
+    "For the surviving three-line tangent in the second pattern, distribute input degrees over the proper lines and any exceptional component above the third intersection. For the first pattern retain both reduced tangent types and for the third test the three concurrent rays. In particular calculate the restrictions of the fixed column and the residual plane quartic to each positive component. Keep the six-mark extra-column alternative, smooth conic fibers and genus-four septics open."
   ],
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 1312,
+      "nc-p3": 1314,
       "plan_ja": 27,
       "notes_ja": 44
     },
-    "scope": "Compiled the base cluster enumeration, reducible tangent cubic and exclusion of the vertex by descent to the integral plane direction quartic. Reexecuted the five relevant computational checks."
+    "scope": "Compiled the reduced tangent cubic, exceptional residual quartic and exclusion of the conic-plus-line second cluster. Reexecuted the seven relevant checks."
   },
   "hub_update": {
     "scope": "The hub is synchronized separately after verifying the project main."

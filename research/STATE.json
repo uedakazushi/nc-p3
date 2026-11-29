@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 766,
+  "version": 767,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7391,6 +7391,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_tangent_models.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_reduced_tangent",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a genus-five non-Gorenstein fixed defect with generic rank three on both input lines, including all five-mark cases, the quartic kernel has a triple point with reduced reducible tangent cubic: a smooth conic plus a line, or three distinct lines. Repeated tangent components cannot contribute a moving simple branch and the two singular-side tangent directions have nonconstant chord. The third base pattern forces three concurrent distinct lines; in the second pattern the conic-plus-line case uses exactly two singular-side and three smooth-side effective marks. In that conic-plus-line case the residual plane quartic after subtracting 2A+2B is twice a line plus an effective conic cycle, including for infinitely near basepoints. Its positive exceptional components would consume all four input intersections of a direction line, but kernel nefness forbids this at either a proper or an infinitely near (1,2) center. Thus the second pattern permits only three distinct tangent lines.",
+      "proof": "sections/sectional_seventeen_quartic_reduced_tangent.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_reduced_tangent.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7454,7 +7463,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "ddb4eb42bbce875e3e37457e3866036ea89c0312",
+  "reviewed_source_commit": "c2f4a5f58064aee3a0a1535d933c870d2361ca0f",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7463,14 +7472,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In the triple-point plane model distribute the degree three of the resolved tangent cubic over the two fixed input lines, including exceptional components at a singular basepoint, and eliminate incompatible clusters. For a vertex only the six-mark pair with extra fixed columns remains; test its special input rulings before using descent. Smooth conic, extra fixed columns, genus-four septics and other kernels remain open.",
+    "immediate_next_action": "For the surviving three-line tangent in the second pattern, distribute input degrees over the proper lines and any exceptional component above the third intersection. For the first pattern retain both reduced tangent types and for the third test the three concurrent rays. In particular calculate the restrictions of the fixed column and the residual plane quartic to each positive component. Keep the six-mark extra-column alternative, smooth conic fibers and genus-four septics open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_reduced_tangent.tex",
       "sections/sectional_seventeen_quartic_tangent_models.tex",
-      "sections/sectional_seventeen_quartic_transverse_node.tex",
-      "sections/sectional_seventeen_quartic_fixed_column.tex"
+      "sections/sectional_seventeen_quartic_transverse_node.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "At a non-Gorenstein triple point of the quartic kernel, its tangent cubic is necessarily reducible or nonreduced; the two plane quartic systems have exactly three possible multiplicity patterns. In the quartic cone case with generic rank three on both input lines the smooth-side direction is constant and the normalization of the plane direction quartic covers the singular-side input line with degree two and has genus at most one by its moving chords. The ruling family descends to the singular plane direction quartic and never equals that input line. This would give the planar quartic a degree-two pencil, so the vertex alternative is impossible when both input lines have generic rank three, including every five-mark case. In the second base pattern a conic-plus-line tangent cubic maps to the singular and smooth input lines with degrees two and one.",
+    "state_of_claim": "For a genus-five non-Gorenstein fixed defect with generic rank three on both input lines, including all five-mark cases, the quartic kernel has a triple point with reduced reducible tangent cubic: a smooth conic plus a line, or three distinct lines. Repeated tangent components cannot contribute a moving simple branch and the two singular-side tangent directions have nonconstant chord. The third base pattern forces three concurrent distinct lines; in the second pattern the conic-plus-line case uses exactly two singular-side and three smooth-side effective marks. In that conic-plus-line case the residual plane quartic after subtracting 2A+2B is twice a line plus an effective conic cycle, including for infinitely near basepoints. Its positive exceptional components would consume all four input intersections of a direction line, but kernel nefness forbids this at either a proper or an infinitely near (1,2) center. Thus the second pattern permits only three distinct tangent lines.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
