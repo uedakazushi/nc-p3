@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v861。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-30 / v862。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
@@ -12,7 +12,7 @@
 
 余因子横断次数17・四次核・算術種数4の一般七次で、余法線長2かつ固定入力直線の一般階数2なら、核直線は一定である。可動二重点も起こらず、動く端点があれば一般対は被約になる。[核直線の一定性](sections/sectional_seventeen_quartic_no_moving_kernel_line.tex)・[可動二重点の排除](sections/sectional_seventeen_quartic_constant_discriminant.tex)
 
-余因子横断次数17・四次核・算術種数4の一般七次では、核面上でCartierでない部分を測る余法線零スキームの長さは **3以上** である。長さ2の被約対と二重点を、固定入力直線の一般階数1・2の双方で排除した。[長さ二の全排除](sections/sectional_seventeen_quartic_no_minimal_conormal.tex) 余法線長三ではグラフの相対微分が重み一の曲線を定め、入力直線に双有理となる。核値が動く場合は通常尖点を横断にもつ直線だけが残り、余法線因子はその上の三重点となる。[長さ三の分岐直線と尖点](sections/sectional_seventeen_quartic_ramification_weight.tex) 余法線長三では残余曲線の核値が動く可能性を排除した。必ず固定核点をもち、一般七次はそこで滑らかで接線が動く。核重複度は一・二・三で、一度吹いた後の余法線長はそれぞれ三・二・一。[長さ三の固定核点](sections/sectional_seventeen_quartic_stationary_ramification.tex)・[核正規化への降下](sections/sectional_seventeen_quartic_no_fixed_kernel_point.tex)・[固定対の随伴障害](sections/sectional_seventeen_quartic_fixed_pair_blowup.tex)
+余因子横断次数17・四次核・算術種数4の一般七次では、核面上でCartierでない部分を測る余法線零スキームの長さは **3以上** である。長さ3なら一般七次に共通の固定核点がただ一つあり、そこで七次は滑らかで接線が動く。核面上でその点は滑らかな点または二重点である。三重点からの平面射影では六次の四候補すべてが指定母線の局所重複度と矛盾する。[長さ二の全排除](sections/sectional_seventeen_quartic_no_minimal_conormal.tex)・[長さ三の固定核点](sections/sectional_seventeen_quartic_stationary_ramification.tex)・[固定三重点の排除](sections/sectional_seventeen_quartic_stationary_triple_profiles.tex)
 
 ## 固定する最上位目標
 
