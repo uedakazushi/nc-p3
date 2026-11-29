@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 762,
+  "version": 763,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7355,6 +7355,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_fixed_defect.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_fixed_column",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the quartic genus-five branch the fixed defect has a reduced planar input conic cycle containing five or six marked points. Skew pairs and genus-minus-one ribbons violate cubic evaluation, and a double line has too few marks. A non-Gorenstein center has two intersecting lines; a smooth quartic point has a smooth conic and an ordinary septic node. The opposite marks lie on a unique reduced plane conic, smooth in the five-mark case. For a smooth input conic with generic rank two the additional kernel direction has degree one and its rank-drop divisor has degree six.",
+      "proof": "sections/sectional_seventeen_quartic_fixed_column.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_fixed_column.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7418,7 +7427,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "a43dd4617c393542cbe68c8c34407bb7508d72fd",
+  "reviewed_source_commit": "918ab2dcfef17bb52a2800cc4a28b7d9c217b20a",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7427,14 +7436,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the fixed kernel column at the genus-five defect to analyze its degree-two input fiber (two lines, double line or, in the Gorenstein case, conic) and impose the twenty marked pairs. Compare the lone smooth double basepoint with 2L-H0, and retain the genus-four septic and lower kernel degrees as open cases.",
+    "immediate_next_action": "Use Np restricted to the conic plane and rank-one interpolation at five or six marks. For a smooth conic compare the opposite conic with the degree-one kernel direction in rank two or with the residual degree two or zero of the determinant in rank three; for intersecting lines use the fixed second column and the junction rank when available. The genus-four septic, lower-degree kernels and the full indexed classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_fixed_column.tex",
       "sections/sectional_seventeen_quartic_fixed_defect.tex",
-      "sections/sectional_seventeen_quartic_syzygy_center.tex",
-      "sections/sectional_seventeen_quartic_septic_link.tex"
+      "sections/sectional_two_column_lines.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "In the remaining genus-five septic branch of a quartic kernel, the unique length-one graph defect is a fixed kernel point. A moving defect would require a non-Gorenstein square-zero fiber of length three that is a parameter quotient of a Gorenstein curve ring. The fixed kernel fiber has input cycle degree two; at a non-Gorenstein center it is two lines or a doubled line. If the fixed point is smooth on the quartic then the inverse input system has square twelve and exactly one double basepoint.",
+    "state_of_claim": "In the quartic genus-five branch the fixed defect has a reduced planar input conic cycle containing five or six marked points. Skew pairs and genus-minus-one ribbons violate cubic evaluation, and a double line has too few marks. A non-Gorenstein center has two intersecting lines; a smooth quartic point has a smooth conic and an ordinary septic node. The opposite marks lie on a unique reduced plane conic, smooth in the five-mark case. For a smooth input conic with generic rank two the additional kernel direction has degree one and its rank-drop divisor has degree six.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {

@@ -2,11 +2,11 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v762。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v763。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
-余因子横断次数十七で核曲面の次数は四以下となる。五次核では弱 del Pezzo 模型の三次・四次入力平面族が最後の候補だった。三次は反対印の直線上限に反し、四次は導手平面などの外に必要な九印に対して八印までしか収容できない。 四次核では一般七次核曲線は二次曲面に載らない。載ると仮定すると、導手から入力八次に六重以上の直線を要し、二十印の条件に反する。残る七次曲線の算術種数は四または五である。種数五では、グラフから七次曲線への写像が同型にならない一点は一般入力平面によらず固定され、その上の入力繊維の次数は二である。 [弱 del Pezzo 模型](sections/sectional_seventeen_quintic_elliptic.tex)・[候補の被覆](sections/sectional_seventeen_quintic_models.tex)・[平面四次模型の排除](sections/sectional_seventeen_quintic_plane_exclusion.tex)・[種数二の排除](sections/sectional_seventeen_quintic_base_fiber.tex) [三重直線と基点繊維](sections/sectional_seventeen_quintic_triple_directrix.tex) [入力二次曲線と平面次数](sections/sectional_seventeen_quintic_input_conic.tex) [三次平面族の二退化直線](sections/sectional_seventeen_quintic_cubic_planes.tex) [階数一直線を覆う切断](sections/sectional_seventeen_quintic_rank_sections.tex) [次数三での重複基点繊維の排除](sections/sectional_seventeen_quintic_cubic_junction.tex) [三次平面族の排除](sections/sectional_seventeen_quintic_no_cubic_planes.tex) [四次入射の残余母数](sections/sectional_seventeen_quintic_quartic_residual.tex) [五次核の排除](sections/sectional_seventeen_no_quintic_kernel.tex) [四次核の残余直線鉛筆](sections/sectional_seventeen_quartic_residual_ruling.tex) [四次核の二次曲面枝の排除](sections/sectional_seventeen_quartic_no_quadric.tex) [七次の標準系と行列表示](sections/sectional_seventeen_quartic_septic_link.tex) [中心での二重点と三重点](sections/sectional_seventeen_quartic_syzygy_center.tex) [余長点の固定性](sections/sectional_seventeen_quartic_fixed_defect.tex)
+五次核の最後の候補だった三次・四次の入力平面族はいずれも二十印の条件に反する。四次核では一般七次核曲線は二次曲面に載らず、その算術種数は四または五である。種数五ではグラフから七次曲線への写像が同型にならない一点が固定される。その上の入力繊維は滑らかな平面二次曲線または交わる二直線で、二十印のうち五点か六点を含む。[五次核の排除](sections/sectional_seventeen_no_quintic_kernel.tex)・[四次核の制約](sections/sectional_seventeen_quartic_no_quadric.tex)・[七次の標準系と行列表示](sections/sectional_seventeen_quartic_septic_link.tex)・[余長点の固定性](sections/sectional_seventeen_quartic_fixed_defect.tex)・[固定核列の入力繊維](sections/sectional_seventeen_quartic_fixed_column.tex)
 
 ## 固定する最上位目標
 
