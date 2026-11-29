@@ -99,3 +99,64 @@ $D=\Lambda$ と仮定し、一般入力平面で $x$ を切る。上の繊維は
 \end{proof}
 \path{computations/verify_sectional_cubic_conductor_plane.py} は平面二次曲線の三つの型で、
 二枝の制限と二行対称ブロックの恒等式を検算する。
+
+\begin{theorem}\label{thm:sectional-conductor-plane-factorization}
+命題\ref{prop:sectional-conductor-plane-column}の平面型で $\gamma=b^{\mathsf t}d$ とする。
+$\det N|_\Pi$ は常に $t^2 f$ で割れる。$\gamma=0$ なら $t^2 f^2$ で割れ、
+$\Lambda\cup C'$ の外の平面上に階数一の印はない。
+$\gamma\ne0$ のとき、平面 $\Pi$ を切る入力一次式に対応する核二次式を $Q$ とする。
+このとき $Q$ が二つの核一次式に分かれるか、残余平面四次式
+$\det N|_\Pi/(t^2 f)$ が二つの二次式に分かれる（代数閉体上、重複を許す）。
+さらに $k\ne0$ なら印は $\Lambda\cup C'$ に限られる。
+\end{theorem}
+\begin{proof}
+$Nq=tB$ とおき、まず $\gamma=0$ の場合に
+$d$ が $q,b,e$ を消し $c^{\mathsf t}d=1$ となる定数基底 $q,b,c,e$ を取る。
+$b$ を $v=sq+tb$ に置換すると行列式は $t^2$ 倍になる。
+$v$ の行・列の唯一の非零項は $c$ と組む $tf$ なので、行列式の展開から、
+定数基底変更の平方因子の差を除き、
+\[
+ \det N|_\Pi=-t^2 f^2\big(k e^{\mathsf t}Ne-(e^{\mathsf t}B)^2\big).
+\]
+$t f\ne0$ では $v^{\mathsf t}Nv=0$ かつ $Nv\ne0$ が対称階数一と両立しない。
+
+$\gamma\ne0$ なら $q,e_1,e_2$ を $d$ の零空間の基底とし、$t\ne0$ 上で
+$q/t,e_1,e_2,v/t$ の順に取る。$N$ は三行対称行列
+\[
+ A=\begin{pmatrix}k&\ell^{\mathsf t}\\ \ell&M\end{pmatrix},
+ \quad \ell_i=e_i^{\mathsf t}B,\quad M_{ij}=e_i^{\mathsf t}Ne_j
+\]
+と一行 $\gamma f$ の直和になる。したがって元の行列式は非零定数倍で
+$\gamma t^2f\det A$ である。整八次は平面を含まないので $\det A$ は非零。
+$ktf\ne0$ では二つの直和因子が各々階数一以上である。
+
+$Qq=0$ であり、$Q$ は導手で消えるので $Q(b,b)=0$ でもある。
+系\ref{cor:sectional-cubic-conductor-quintic}より $\operatorname{tr}(Q\operatorname{adj}N)=0$
+が $\Pi$ 上で恒等的に成り立つ。上の基底で $Q$ の最初の行・列と最後の対角項は零であり、
+直和の余因子と縮約して
+$\operatorname{tr}(U(\operatorname{adj} A)_{\{2,3\},\{2,3\}})=0$ を得る。
+ここで $U=(Q(e_i,e_j))$ は定数行列である。$U=0$ なら $Q$ は
+$d$ が切る核平面上で恒等零なので、その一次式で割れる。
+
+$U\ne0$, $k\ne0$ なら $S=M-\ell\ell^{\mathsf t}/k$ とおくと
+$\det A=k\det S$ かつ上の二行余因子は $k\operatorname{adj}S$ である。
+二行の随伴行列は成分の可逆な線型変換なので $S$ の三成分間に非自明な定数線型関係がある。
+従って $\det S$ は高々二つの平面二次式の二項二次形式であり、主張の積に分かれる。
+$U\ne0$, $k=0$ なら $\ell^\perp=(-\ell_2,\ell_1)^{\mathsf t}$ により
+二行余因子は $-\ell^\perp(\ell^\perp)^{\mathsf t}$ である。$U$ の非零二項二次形式が
+$\ell^\perp$ 上恒等零なので二一次式 $\ell_1,\ell_2$ は比例する。
+両者は同時に恒等零とはならず、共通一次因子の平方が $\det A$ を割る。
+\end{proof}
+
+\begin{corollary}\label{cor:sectional-conductor-center-ruling}
+定理\ref{thm:sectional-cubic-conductor-plane}の直線型で中心 $a'$ が $C$ にあるなら、
+その正規化モデル上の対応点は残余基点 $I_Z:I_P$ の台にあり、従って固定残余母線の上にある。
+\end{corollary}
+\begin{proof}
+錐頂点では逆系の全切断は同時に零にならない。そうなら負切断が固定成分となるためである。
+$P$ は頂点を避けるので $a'$ も頂点を避け、そこでスクロールの滑らかなモデルを使える。
+$I_Z=I_P$ がこの点の局所環で成り立てば、$C$ 上への両イデアルの像も等しい。
+右辺の像は $P$ の可逆イデアル $(h)$ である。左辺は全入力切断の像で生成されるので、
+$h$ を除去した後の基点が $a'$ にあることに反する。よって $I_Z:I_P$ は
+この局所環の真のイデアルとなり、命題\ref{prop:sectional-cubic-scroll-residual}が使える。
+\end{proof}

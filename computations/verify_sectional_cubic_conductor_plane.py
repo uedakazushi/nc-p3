@@ -1,6 +1,6 @@
 """Check the conductor conic restriction and the symmetric plane block."""
 
-from sympy import Matrix, Poly, symbols
+from sympy import Matrix, Poly, factor, symbols
 
 s, t, w, k, gamma = symbols("s t w k gamma")
 for f in (w**2-s*t, w**2-s**2, w**2):
@@ -25,4 +25,22 @@ for relation in (w**2-u, w**2-1, w**2):
         coefficients.append(Matrix([remainder.nth(0), remainder.nth(1)]))
     assert Matrix.hstack(*coefficients[:2]).rank() == 1
     assert Matrix.hstack(*coefficients).rank() == 2
-assert 2 < 2+1
+
+# Check both determinant factorizations with independent symbolic entries.
+l, m, u, z, n, F = symbols("l m u z n F")
+E = Matrix([[k, l, m], [l, u, z], [m, z, n]])
+change = Matrix([[t, -s, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 1, 0, 0]])
+plane = change.T * Matrix.diag(E, gamma*F) * change
+assert factor(plane.det(method="domain-ge") - gamma*t**2*F*E.det()) == 0
+S = Matrix([[u, z], [z, n]]) - Matrix([l, m])*Matrix([[l, m]])/k
+assert (E.adjugate()[1:, 1:] - k*S.adjugate()).applyfunc(factor).is_zero_matrix
+perpendicular = Matrix([-m, l])
+assert E.subs(k, 0).adjugate()[1:, 1:] == -perpendicular*perpendicular.T
+isotropic = Matrix([
+    [k*t**2, -k*t*s, t*l, t*m],
+    [-k*t*s, k*s**2, F-s*l, -s*m],
+    [t*l, F-s*l, u, z],
+    [t*m, -s*m, z, n],
+])
+assert factor(isotropic.det(method="domain-ge") + t**2*F**2*(k*n-m**2)) == 0
+print("PASS: generic symbolic determinants and adjugate blocks in both scalar cases")
