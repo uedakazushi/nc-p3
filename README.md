@@ -2,11 +2,11 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v750。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v751。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は五次以下で、四次・五次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
-五次核で残る候補は、一般核切断の正規化種数が一の次数五の弱 del Pezzo 模型に限られる。入力は反標準束と円錐曲線鉛筆の和に、特異繊維の核直線上の単純基点を課す。種数二の二模型は排除した。五次核は三重直線を持ち、その直線を通る一般平面での残余は一本の二次曲線である。この模型の実現性は未決定である。[弱 del Pezzo 模型](sections/sectional_seventeen_quintic_elliptic.tex)・[候補の被覆](sections/sectional_seventeen_quintic_models.tex)・[平面四次模型の排除](sections/sectional_seventeen_quintic_plane_exclusion.tex)・[種数二の排除](sections/sectional_seventeen_quintic_base_fiber.tex) [三重直線と基点繊維](sections/sectional_seventeen_quintic_triple_directrix.tex)
+五次核で残る候補は、一般核切断の正規化種数が一の次数五の弱 del Pezzo 模型に限られる。入力は反標準束と円錐曲線鉛筆の和に、特異繊維の核直線上の単純基点を課す。種数二の二模型は排除した。五次核は三重直線を持ち、その直線を通る一般平面での残余は一本の二次曲線である。この三重直線に対応する入力像は滑らかな二次曲線で、入力母線の平面族の次数は三または四である。模型の実現性は未決定である。[弱 del Pezzo 模型](sections/sectional_seventeen_quintic_elliptic.tex)・[候補の被覆](sections/sectional_seventeen_quintic_models.tex)・[平面四次模型の排除](sections/sectional_seventeen_quintic_plane_exclusion.tex)・[種数二の排除](sections/sectional_seventeen_quintic_base_fiber.tex) [三重直線と基点繊維](sections/sectional_seventeen_quintic_triple_directrix.tex) [入力二次曲線と平面次数](sections/sectional_seventeen_quintic_input_conic.tex)
 
 ## 固定する最上位目標
 
