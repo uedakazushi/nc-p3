@@ -2,11 +2,13 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v797。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v798。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
-余因子横断次数17では五次以上の核曲面が排除されている。四次核では一般七次核曲線は二次曲面に載らず、算術種数は四である。種数五を仮定すると固定入力二直線には交点を含む五印が必要となり、その交点で第三の局所枝の核特殊化が正規化二枝の記述に反する。種数四では標準像が二次・三次の完全交叉となり、一般七次にリンクした次数二曲線はねじれ二直線または二重直線である。[五次核の排除](sections/sectional_seventeen_no_quintic_kernel.tex)・[種数五の排除](sections/sectional_seventeen_quartic_no_genus_five.tex) 種数四では四割線は残余の台の直線に尽き、その長さ四の接触を含む入力因子は一意である。[種数四の四割線と入力平面の復元](sections/sectional_seventeen_quartic_genus_four_secants.tex) 八つの相異なる階数三点が同一直線に載り、その入力直線族が一平面の全直線を覆えば、平面八次切断は二つの四次に分かれる。[八点の二組と平面切断](sections/sectional_seventeen_quartic_secant_blocks.tex) 種数四の七次は核面上で少なくとも長さ二の非Cartier部分を持ち、核面に含まれない四割線の接触はその外にある。[七次の余法線と非Cartier部分](sections/sectional_seventeen_quartic_conormal_defect.tex)・[種数四の標準系](sections/sectional_seventeen_quartic_septic_link.tex)
+余因子横断次数17で核曲面が四次なら、一般七次核曲線は二次曲面に載らず、算術種数は四である。種数五の最後の候補では、入力交点の第三の局所枝での核の特殊化が二つの正規化枝の記述に反する。[種数五の排除](sections/sectional_seventeen_quartic_no_genus_five.tex)
+
+種数四では、四割線は二つの三次曲面に関する残余の台に尽きる。七次曲線が核面上でCartierでない部分の長さは二以上で、核面に含まれない四割線の接触を避ける。完全入力系が長さ二のスキームを潰す場合、その入力値は一本の固定された階数二以下の直線上を動く。[四割線と入力平面](sections/sectional_seventeen_quartic_genus_four_secants.tex)・[余法線による制約](sections/sectional_seventeen_quartic_conormal_defect.tex)・[固定入力直線と繊維代数判定](sections/sectional_seventeen_quartic_input_defect_line.tex)
 
 ## 固定する最上位目標
 
