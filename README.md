@@ -2,9 +2,9 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v738。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v739。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-被約四辺有限標準正則窓の整反対八次では、余因子曲線の総次数は重複度込みで十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で、核束の次数は七に決まる。[余因子次数の上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[核次数の下界](sections/sectional_seven_kernel_lower_bound.tex) [七次核系の分類と正規四次核の固定直線](sections/sectional_seventeen_septic_graph.tex) [四次以上の核で逆写像の非降下を証明](sections/sectional_seventeen_quartic_descent.tex)
+被約四辺有限標準正則窓の整反対八次では、余因子曲線の総次数は重複度込みで十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核の次数は五以下で、四次・五次なら非正規である。[次数の上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[核次数の下界](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[四次以上の非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
 ## 固定する最上位目標
 
