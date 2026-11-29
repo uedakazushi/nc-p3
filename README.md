@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-29 / v849。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-29 / v850。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
@@ -12,7 +12,7 @@
 
 余因子横断次数17・四次核・算術種数4の一般七次で、余法線長2かつ固定入力直線の一般階数2なら、核直線は一定である。可動二重点も起こらず、動く端点があれば一般対は被約になる。[核直線の一定性](sections/sectional_seventeen_quartic_no_moving_kernel_line.tex)・[可動二重点の排除](sections/sectional_seventeen_quartic_constant_discriminant.tex)
 
-滑らかな楕円対応をもつ場合、二本のねじれ直線から二重射影直線上の明示模型を得る。入力系の二重次数は (7,5) で、六つの三重中心と二つの二重中心をもつ。八中心が相異なる四孤立切断型では、一般の中心配置で入力四空間の候補の閉包は八次元の Grassmann 多様体の中で次元六以下となる。[二直線模型](sections/sectional_seventeen_quartic_elliptic_two_line_model.tex)・[入力鉛筆の全母数検証](sections/sectional_seventeen_quartic_elliptic_input_pencil.tex)・[入力候補の次元上界](sections/sectional_seventeen_quartic_elliptic_codimension_two.tex)
+滑らかな楕円対応をもつ場合、二本のねじれ直線から二重射影直線上の明示模型を得る。入力系の二重次数は (7,5) で、六つの三重中心と二つの二重中心をもつ。八中心が相異なる四孤立切断型では、一般の中心配置で入力四空間の候補の閉包は八次元の Grassmann 多様体の中で次元六以下となる。[二直線模型](sections/sectional_seventeen_quartic_elliptic_two_line_model.tex)・[入力鉛筆の全母数検証](sections/sectional_seventeen_quartic_elliptic_input_pencil.tex)・[入力候補の次元上界](sections/sectional_seventeen_quartic_elliptic_codimension_two.tex) 六切断の一次関係から交換子を作ると、一般配置の各入力四空間で二次行関係をすべて復元でき、二十印の必要条件を直接検査できる。[六入力の交換子判定](sections/sectional_seventeen_quartic_elliptic_commutator_test.tex)
 
 ## 固定する最上位目標
 
