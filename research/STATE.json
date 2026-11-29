@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 677,
+  "version": 678,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6590,6 +6590,15 @@
       "verification": [
         "computations/verify_sectional_cubic_conductor_quadrics.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-CUBIC-CONDUCTOR-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "After removing the fixed conductor fiber the input on the normalization conductor conic is a plane linear system. The non-descending fourth linear form is nonzero at the kernel projection center. Rule out the constant map; classify fiber separation for plane isomorphisms and line projections, including double conics. A base-point-free projection cannot map to the exceptional input line. In the plane case an explicit moving-column identity determines the symmetric two-by-two restriction block.",
+      "proof": "sections/sectional_cubic_conductor_plane.tex",
+      "verification": [
+        "computations/verify_sectional_cubic_conductor_plane.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6653,7 +6662,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "a01654676a4a6ef68f87d28f5d1beb0a6103175e",
+  "reviewed_source_commit": "a4c679806597bb10a32884073ba696cf1b19a195",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6662,14 +6671,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the sole non-descending input coordinate along the conductor and the residual line pencil, using the three adjugate contractions and their common quintic. The degree-one cubic cone and base-free noncone quartics also remain.",
+    "immediate_next_action": "In the plane-image conductor case test degeneracy of the two scalar coefficients in the plane-column block against the common quintic; in the line-image case compare the projection center with the residual ruling. The degree-one cubic cone and base-free noncone quartics remain.",
     "read_first": [
+      "sections/sectional_cubic_conductor_plane.tex",
       "sections/sectional_cubic_conductor_quadrics.tex",
-      "sections/sectional_nonnormal_conductors.tex",
-      "sections/cofactor_cubic_conductor_base.tex"
+      "sections/sectional_nonnormal_conductors.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "In both nonnormal cubic 2L inverse models exactly three input coordinates descend to quadrics on the kernel cubic. The two coordinates vanishing on the exceptional input line are quadrics in the projection away from the fixed conductor point, including ramified and overlapping base schemes. Three independent adjugate contractions have a common quintic factor double at at least nineteen marks.",
+    "state_of_claim": "After removing the fixed conductor fiber the input on the normalization conductor conic is a plane linear system. The non-descending fourth linear form is nonzero at the kernel projection center. Rule out the constant map; classify fiber separation for plane isomorphisms and line projections, including double conics. A base-point-free projection cannot map to the exceptional input line. In the plane case an explicit moving-column identity determines the symmetric two-by-two restriction block.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
