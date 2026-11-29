@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 702,
+  "version": 703,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6815,6 +6815,15 @@
       "verification": [
         "computations/verify_sectional_five_separator_exclusion.py"
       ]
+    },
+    {
+      "id": "sectional-linear-cubic-cone",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A ruling-degree-one nonnormal cubic kernel cone has one simple base point, finite input normalization F2 or F4, and a vertex directrix line covered in degree three or two. The degree-five binary multiplication matrix forces a primitive residual section and a base-point-free plane pencil of degree five. A general slice through the line has five distinct rulings and a triple directrix.",
+      "proof": "sections/sectional_linear_cubic_cone.tex",
+      "verification": [
+        "computations/verify_sectional_linear_cubic_cone.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6878,7 +6887,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "334e5ce6737f4583f37f011bab70e4db63e08c2f",
+  "reviewed_source_commit": "3e45c4ebcc723d680f0157d23f2b4f8b4d11a191",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6887,14 +6896,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the remaining ruling-degree-one cubic kernel cone on F3 with moving class E+6F, its simple base point and the three branches or jets of a general section at the cone vertex; test the conductor and finite graph lengths.",
+    "immediate_next_action": "Bound marked triple incidences of the five rulings in each plane. Use the curve of cubic subdivisors of the quintic pencil and treat coincident input rulings scheme-theoretically.",
     "read_first": [
+      "sections/sectional_linear_cubic_cone.tex",
       "sections/sectional_five_separator_exclusion.tex",
-      "sections/sectional_nonnormal_conductors.tex",
-      "sections/sectional_cubic_inverse_models.tex"
+      "sections/sectional_cone_four_rulings.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "An integral octic of a full-rank opposite root in a reduced four-finite regular window contains no integral rank-one plane conic. A two-dimensional pencil of quadrics needs at least eight marks in its joint support. The five cubic separators would all descend under a point projection, contradicting the exterior quadratic evaluation rank. This excludes all ruling-degree-two nonnormal cubic kernel cones in transverse degree eighteen.",
+    "state_of_claim": "A ruling-degree-one nonnormal cubic kernel cone has one simple base point, finite input normalization F2 or F4, and a vertex directrix line covered in degree three or two. The degree-five binary multiplication matrix forces a primitive residual section and a base-point-free plane pencil of degree five. A general slice through the line has five distinct rulings and a triple directrix.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
