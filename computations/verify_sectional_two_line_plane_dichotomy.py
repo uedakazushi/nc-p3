@@ -29,3 +29,14 @@ assert Poly(line_through_residual*s**3, s).nth(5) == -r
 # Removing the base of order two leaves the exceptional line three times.
 assert Poly((line_through_residual*s**3/s**2).expand(), s).nth(3) == -r
 print("PASS: junction orders four through six and cuspidal vertical contact")
+
+# In a parameter along a transverse branch, a first-order column in a
+# fixed direction must belong to the image of the limiting rank-one matrix.
+i, j, l, m = symbols("i j l m")
+omega = Matrix([1, i, j, 0])
+tangent = Matrix([k, l, m, 1])
+image = omega*omega.T*tangent
+assert (image - omega*(k+i*l+j*m)).applyfunc(lambda entry: entry.expand()).is_zero_matrix
+other = Matrix([1, i+1, j, 0])
+assert Matrix.hstack(omega, other)[:2, :].det() == 1
+print("PASS: the two distinct rank-one images have no common nonzero vector")
