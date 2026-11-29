@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 886,
+  "version": 887,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8462,6 +8462,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_mixed_no_isolated_center.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_no_mixed_length_four",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude stationary/moving mixing at conormal length four. On the genus-two section both the cusp point and the stationary branch are Weierstrass points. The nonreduced ruling fiber maps scheme-theoretically to its input line by the cusp pinch. The two conductor double covers share a ramification point but have distinct involutions, forcing distinct generic chord inputs; a line conductor image violates the fiber-degree budget. The conic image then satisfies the cubic/quartic incidence exclusions, including the residual cone bound. Both differential units must be stationary.",
+      "proof": "sections/sectional_seventeen_quartic_no_mixed_length_four.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_no_mixed_length_four.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8525,7 +8534,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "30c4c93f563e9203ac5fc7ae38014fc897788f82",
+  "reviewed_source_commit": "fe76a9f432c706b26feddbb41b9e9956d81abed9",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8534,15 +8543,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the crossing ordinary and cuspidal kernel lines in the mixed length-four case: the common plane cuts twice each line, the cusp has one normalized moving sheet and the ordinary line may glue sheets, with a single stationary sheet at p. Determine the normal model, projected input degree on each conductor, and the mark bound. Two stationary units, lengths five through twelve and global coverage remain open.",
+    "immediate_next_action": "For length four both differential units are stationary and all fixed septic branches are smooth. Treat the two separate moving-tangent points versus the single point with a fixed tangent and a second infinitely near center. Subtract the kernel multiplicities minus one on the blowups, and bound all remaining separated conductor contributions. Lengths five through twelve and global indexed coverage are still open.",
     "read_first": [
+      "sections/sectional_seventeen_quartic_no_mixed_length_four.tex",
+      "sections/sectional_seventeen_quartic_stationary_septic_smooth.tex",
       "sections/sectional_seventeen_quartic_mixed_no_isolated_center.tex",
-      "sections/sectional_seventeen_quartic_conormal_upper_bound.tex",
-      "sections/sectional_seventeen_quartic_stationary_ramification.tex",
-      "sections/sectional_seventeen_quartic_pair_conic_exclusion.tex"
+      "sections/sectional_seventeen_quartic_conormal_upper_bound.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "At conormal length four with one stationary and one moving differential point, exclude every isolated stationary kernel center. If the cusp line were the only singular curve, its conic bundle would have a rational crepant resolution, even with a double-line fiber. A skew contracted kernel line gives an eight-center model of input bidegree (6,5) or (7,5); neither permits a moving pencil of degree at most three. Complete-intersection triple-fiber interpolation excludes both. The remaining kernel has crossing cuspidal and ordinary double lines, with the stationary point on the ordinary line away from the crossing.",
+    "state_of_claim": "Exclude stationary/moving mixing at conormal length four. On the genus-two section both the cusp point and the stationary branch are Weierstrass points. The nonreduced ruling fiber maps scheme-theoretically to its input line by the cusp pinch. The two conductor double covers share a ramification point but have distinct involutions, forcing distinct generic chord inputs; a line conductor image violates the fiber-degree budget. The conic image then satisfies the cubic/quartic incidence exclusions, including the residual cone bound. Both differential units must be stationary.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
