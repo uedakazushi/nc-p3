@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 692,
+  "version": 693,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6725,6 +6725,15 @@
       "verification": [
         "computations/verify_sectional_cone_aligned_plane_pencil.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-CONE-ALIGNED-NODE-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A nonnormal nodal cubic cone of ruling degree two must have vertex input off the fixed line and plane-image conductor; its entire line-image branch is impossible. In both coincident-center models any common binary factor produces a second six-mark line; an intersecting rank-one line is impossible. If the binary quadrics were coprime, projection degree excludes every noncoplanar rank-one component and a coplanar conic needs at least nine plane-section degrees. At the aligned coincident cusp the unique first normal kernel is therefore the cone vertex and the quadrics have a common factor. A nonsquare binary self-pair forces even contact multiplicities on the fixed line. The aligned coincident cusp is then impossible: its six-mark plane must be a product of two kernel planes through the singular ruling; distinct residual rulings miss one of the three marks, and a doubled ruling forces junction order eight in place of at most six. Thus the entire line-image case reduces to a separated cusp with rational quintic residual. Even in the surviving separated cusp an intersecting rank-one line with three external marks and a degree-three horizontal cover is necessary: the coprime case follows by projection degrees, and in a shared plane a generically rank-two second line would force a vertical cut of multiplicity only two at its three marks.",
+      "proof": "sections/sectional_cone_binary_mark_pair.tex",
+      "verification": [
+        "computations/verify_sectional_cone_binary_mark_pair.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6788,7 +6797,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "4793a37deca0684325651b9c9eff10b1470d8421",
+  "reviewed_source_commit": "638caef00bb4609cacef4c5d64b944b92233b26a",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6797,14 +6806,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the two independent binary input quadrics b^tNb and b^tNw on planes through the fixed line. Compare their roots and common factors on the twenty marked pairs, starting with b=q at the node. In the coincident cusp distinguish a zero first normal block from a rank-one first block and compare with the quartic residual. For a vertex input off the line, compare the plane conductor with the required external rank-one mark. Other uncovered kernel and regular-window branches remain.",
+    "immediate_next_action": "Use the center and ramification test at the end of research/notes_ja.tex for the separated cusp trigonal line. Compare the double or triple contact at its intersection with the fixed line against the other ruling, the three marked fibers and the restricted matrix on their plane. The off-line plane-image conductor and other kernel and window branches remain.",
     "read_first": [
+      "sections/sectional_cone_binary_mark_pair.tex",
       "sections/sectional_cone_aligned_plane_pencil.tex",
-      "sections/sectional_cone_aligned_rank_lines.tex",
-      "sections/sectional_cone_coincident_fiber.tex"
+      "sections/sectional_cone_aligned_rank_lines.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For an aligned nodal cubic cone and a separated aligned cusp the general input plane through the fixed line cuts three times that line plus an integral rational quintic; for the coincident cusp it cuts four times the line plus an integral rational quartic. A constant kernel direction annihilates the first normal matrix block on the singular ruling. For quintic residuals it is unique, equals the fixed kernel point at a node, and at a separated cusp either meets the stated two-point alternative or the first block is divisible by the special plane.",
+    "state_of_claim": "A nonnormal nodal cubic cone of ruling degree two must have vertex input off the fixed line and plane-image conductor; its entire line-image branch is impossible. In both coincident-center models any common binary factor produces a second six-mark line; an intersecting rank-one line is impossible. If the binary quadrics were coprime, projection degree excludes every noncoplanar rank-one component and a coplanar conic needs at least nine plane-section degrees. At the aligned coincident cusp the unique first normal kernel is therefore the cone vertex and the quadrics have a common factor. A nonsquare binary self-pair forces even contact multiplicities on the fixed line. The aligned coincident cusp is then impossible: its six-mark plane must be a product of two kernel planes through the singular ruling; distinct residual rulings miss one of the three marks, and a doubled ruling forces junction order eight in place of at most six. Thus the entire line-image case reduces to a separated cusp with rational quintic residual. Even in the surviving separated cusp an intersecting rank-one line with three external marks and a degree-three horizontal cover is necessary: the coprime case follows by projection degrees, and in a shared plane a generically rank-two second line would force a vertical cut of multiplicity only two at its three marks.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
