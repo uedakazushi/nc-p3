@@ -12,3 +12,8 @@ for k,bound in [(1,Fraction(10,7)),(2,Fraction(2,5))]:
 assert [m for m in (1,2,3) if 5-m>=4] == [1]
 assert [r for r in (1,2) if r%3==1 and 2*r*(5-r)>=8] == [1]
 print("PASS: four-curve saturation, cubic congruence, residue and ruling bounds")
+
+# A fourth linear factor either adds one root or meets one of three simple roots.
+for multiplicities in [(1,1,1,1), (2,1,1)]:
+    assert sum(multiplicities) == 4
+    assert all(0 < m < 3 for m in multiplicities)

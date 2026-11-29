@@ -12,3 +12,13 @@ print("PASS: two-sheet base budgets and degree-one mark capacity")
 r,t,A,B,l = symbols('r t A B l')
 block = Matrix([[r*A,l*r*t],[l*r*t,t*B]])
 assert (block.det()-r*t*(A*B-l*l*r*t)).expand() == 0
+
+a, b, c, e, z = symbols('a b c e z')
+residual = (a*z + b*t)*(c*z + e*r) - l**2*r*t
+coordinates = Matrix([r, t, z])
+quadratic = Matrix(3, 3, lambda i,j: residual.diff(coordinates[i], coordinates[j])/2)
+assert (quadratic.det() - a*c*l**2*(b*e-l**2)/4).expand() == 0
+assert (residual.subs(e,l**2/b) - z*(a*c*z + b*c*t + a*l**2*r/b)).expand() == 0
+basis_change = Matrix([[a,b,0], [0,l,0], [0,e,c]])
+assert basis_change.det() == a*l*c
+print("PASS: Cremona net, conic discriminant and exceptional chord")
