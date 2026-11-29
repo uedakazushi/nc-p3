@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 672,
+  "version": 673,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -6518,6 +6518,24 @@
       "verification": [
         "computations/verify_sectional_cone_vertex_polar.py"
       ]
+    },
+    {
+      "id": "SECTIONAL-CONE-FOUR-RULINGS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude the full fixed-length-two split-ruling cone model, including a ramified double generator. Evaluation on residual triples in the quartic plane pencil has determinant degree 10-2g. A nonzero determinant supplies at most fifteen off-directrix marks. Identical vanishing gives a concurrent family whose centers have degree at most two and cannot carry the marks together with the directrix. Only the fixed-free three-pair pencil remains in this model.",
+      "proof": "sections/sectional_cone_four_rulings.tex",
+      "verification": [
+        "computations/verify_sectional_cone_four_rulings.py"
+      ]
+    },
+    {
+      "id": "SECTIONAL-CONE-POLAR-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In sectional cofactor degree eighteen for the reduced four-finite-edge standard regular window with integral opposite octic, a degree-two quadric cone kernel cannot have disconnected general ruling preimage. Hodge equality gives the split ruled normalization; the remaining fixed-free diagonal three-pair pencil forces one additional fixed-column zero line per polar root, with transverse length two at a double root. Together with the directrix this violates the scheme-degree-two bound.",
+      "proof": "sections/sectional_cone_polar_pencil.tex",
+      "verification": [
+        "computations/verify_sectional_cone_polar_pencil.py"
+      ]
     }
   ],
   "document_paths": {
@@ -6581,7 +6599,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "4957ada958a2d08e6215ccd183124e59df7160e0",
+  "reviewed_source_commit": "3a9592388ff7b64540a76e32acdf5964f02465b0",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -6590,21 +6608,22 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For a fixed ruling divisor of length two analyze the residual four-line Schur determinant, including a ramified double ruling. At length zero specialize the three-pair diagonal presentation at the twenty marks. Connected rulings and the cubic and nonnormal quartic strata remain.",
+    "immediate_next_action": "For the remaining cone double covers with connected generic ruling, distinguish input ruling degree two and three. Compare the finite sectional graph at the vertex or singular cover fibers using its genus three without assuming an irreducible rank-two curve. Cubic and nonnormal quartic kernels remain.",
     "read_first": [
-      "sections/sectional_cone_vertex_polar.tex",
-      "sections/cofactor_eighteen_cone_pencil.tex",
-      "sections/sectional_quartic_stein_net.tex"
+      "sections/sectional_cone_polar_pencil.tex",
+      "sections/cofactor_eighteen_quartic_and_cone_degree.tex",
+      "sections/sectional_eighteen_kernel_graph.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For the sectional degree-eighteen cone double cover in the t=2, a=0 ruled normalization model, the twenty marked multiplicities force the input image of the vertex section into the radical of its polar quadric. This excludes a conic directrix and forces a line with a vertex quadric that splits through it. If no generator equals this line, the pencil of input planes factors through the kernel ruling double cover with residual degree three. Its six generators split into three pairs and their ternary Schur matrix diagonalizes on a general plane. Generators equal to the vertex line form a subdivisor of one kernel ruling fiber, of length at most two, including nonreduced cases. In the length-one case the directrix is rank one and its vertex map coincides projectively with the kernel ruling double cover. The two distinct ruling directions and the directrix then force all four independent entries of the vertex column to vanish to second order along one line, an impossibility. This excludes fixed length one.",
+    "state_of_claim": "In sectional cofactor degree eighteen for the reduced four-finite-edge standard regular window with integral opposite octic, a degree-two quadric cone kernel cannot have disconnected general ruling preimage. Hodge equality gives the split ruled normalization; the remaining fixed-free diagonal three-pair pencil forces one additional fixed-column zero line per polar root, with transverse length two at a double root. Together with the directrix this violates the scheme-degree-two bound.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
     "goal": "Reach complete classification by the shortest mathematically rigorous route; fixed highest goal, no interim publication. Continue actual mathematical work within the authorized task and actual runtime/access constraints.",
     "checkpoint": "Best effort every approximately 15 minutes when new meaningful work exists, and before task termination; avoid empty WIP commits.",
     "stopping": "Full verified classification, real runtime/usage/access/safety block, or rigorously described exhaustion of currently actionable work; none implied by one failed method.",
-    "restart": "On each manual or scheduled start, fetch current GitHub main and follow resume_point. Check for work already saved by another run before starting or pushing."
+    "restart": "On each manual or scheduled start, fetch current GitHub main and follow resume_point. Check for work already saved by another run before starting or pushing.",
+    "continuation": "Goal-directed research until the full classification and its verification, subject to actual session limits or a user stop. No hourly restart is requested."
   },
   "objective_policy": {
     "highest_goal": "Reach complete classification by the shortest mathematically rigorous route; this highest goal and the stated scope are fixed.",
