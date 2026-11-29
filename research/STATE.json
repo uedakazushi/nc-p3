@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-29",
-  "version": 730,
+  "version": 731,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -7067,6 +7067,15 @@
       "verification": [
         "computations/verify_sectional_cubic_reducible_disjoint_exclusion.py"
       ]
+    },
+    {
+      "id": "sectional_conductor_defect_budget",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every integral opposite octic in the reduced finite four-edge window the sectional kernel degree is at least six. Degree six forces cofactor degree seventeen, an integral genus-one sectional graph and a Cartier length-four factor mapped to a point on the input and embedded on a kernel line. The other degree-seventeen case has kernel degree seven and a genus-four graph.",
+      "proof": "sections/sectional_conductor_defect_budget.tex",
+      "verification": [
+        "computations/verify_sectional_conductor_defect_budget.py"
+      ]
     }
   ],
   "document_paths": {
@@ -7130,7 +7139,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "e9811d76eed0af8abafd10c76240b81843c2c84b",
+  "reviewed_source_commit": "f881c1bf6d2dbffd32b9de086b6268ada1f948c6",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -7139,14 +7148,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "At sectional degree seventeen distinguish kernel degrees five, six and seven using duality and the conductor of the self-endomorphism curve. Determine the exceptional graph fiber in defect one.",
+    "immediate_next_action": "Use the genus-one graph and its length-four collinear factor to test the curve-kernel and surface-kernel models at sectional degree seventeen and kernel degree six.",
     "read_first": [
-      "sections/sectional_cubic_reducible_disjoint_exclusion.tex",
-      "sections/sectional_cofactor_length.tex",
-      "sections/sectional_trace_defect_one.tex"
+      "sections/sectional_conductor_defect_budget.tex",
+      "sections/sectional_trace_defect_one.tex",
+      "sections/fourfold_fixed_ruling.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "The disjoint residual ruling is impossible for a split reducible conductor. All sectional-degree-eighteen cases are excluded: in a reduced four-edge finite standard regular window with integral opposite octic the sectional cofactor scheme has total degree at most seventeen, including multiplicities.",
+    "state_of_claim": "For every integral opposite octic in the reduced finite four-edge window the sectional kernel degree is at least six. Degree six forces cofactor degree seventeen, an integral genus-one sectional graph and a Cartier length-four factor mapped to a point on the input and embedded on a kernel line. The other degree-seventeen case has kernel degree seven and a genus-four graph.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
