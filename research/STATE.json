@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 879,
+  "version": 880,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8399,6 +8399,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_forced_kernel_base.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_smooth_centers_ruled",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At conormal length four the conormal scheme cannot contain a full four-secant contact: its input sections form a pencil, while the four-secant permits only one section. If every fixed kernel center is smooth, a nonruled quartic is impossible by transverse genus, conductor plane intersections and the four-secant obstruction. Thus both surfaces are ruled by matched projective lines, all differential length two is stationary, and the input class on the kernel ruling bundle is numerically P+3f before its two simple base blowups.",
+      "proof": "sections/sectional_seventeen_quartic_smooth_centers_ruled.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_smooth_centers_ruled.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8462,7 +8471,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "c713d805ad0532cc097f3adf832208f18b353233",
+  "reviewed_source_commit": "f5eb9f04a4cac22ac395e4164efd28d420da45f2",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8471,15 +8480,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the length-four stationary centers using the differential budget two. For all smooth centers distinguish the two simple blowups, successive simple centers and the mixed stationary/moving case; use ruled-surface and conductor intersection constraints. Treat singular fixed fibers and larger conormal lengths in parallel with the global coverage problem.",
+    "immediate_next_action": "Analyze the ruled smooth-center possibility using the quartic ruling family in the Grassmannian, its double/triple directrices and the elementary transformations at the two simple centers. Analyze length four with a singular stationary center by the local graph and conormal change under blowup. Other lengths and global indexed coverage remain open.",
     "read_first": [
-      "sections/sectional_seventeen_quartic_forced_kernel_base.tex",
-      "sections/sectional_seventeen_quartic_ramification_weight.tex",
-      "sections/sectional_seventeen_quartic_no_minimal_conormal.tex",
-      "sections/sectional_seventeen_quartic_residual_cone_bound.tex"
+      "sections/sectional_seventeen_quartic_smooth_centers_ruled.tex",
+      "sections/sectional_seventeen_quartic_genus_four_secants.tex",
+      "sections/sectional_seventeen_quartic_stationary_marked_line.tex",
+      "sections/sectional_seventeen_quartic_forced_kernel_base.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "In the sectional seventeen quartic genus-four case, the kernel projection cannot be finite, for any conormal length. At each moving ramified point of a finite graph the local conormal-minus-differential cost is 2i while the differential cost is at most i; their global difference is two. Together with length at least four this forces a fixed kernel point. Every positive-dimensional fiber has cycle a single input line of multiplicity one. At length four there are one or two fixed centers, with completed ideal (u,v^b), b=1 or 2, at each smooth one.",
+    "state_of_claim": "At conormal length four the conormal scheme cannot contain a full four-secant contact: its input sections form a pencil, while the four-secant permits only one section. If every fixed kernel center is smooth, a nonruled quartic is impossible by transverse genus, conductor plane intersections and the four-secant obstruction. Thus both surfaces are ruled by matched projective lines, all differential length two is stationary, and the input class on the kernel ruling bundle is numerically P+3f before its two simple base blowups.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
