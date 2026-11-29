@@ -44,3 +44,25 @@ isotropic = Matrix([
 ])
 assert factor(isotropic.det(method="domain-ge") + t**2*F**2*(k*n-m**2)) == 0
 print("PASS: generic symbolic determinants and adjugate blocks in both scalar cases")
+
+# A quadratic on the projected plane vanishing identically on a line is
+# a multiple of that line. Check the restriction and its entire kernel.
+a, b, c = symbols("a b c")
+monomials = [a*a, a*b, a*c, b*b, b*c, c*c]
+restricted = [Poly(term.subs(c, 0), a, b) for term in monomials]
+restriction = Matrix([[poly.coeff_monomial(term) for poly in restricted]
+                      for term in (a*a, a*b, b*b)])
+assert [monomials[list(vec).index(1)] for vec in restriction.nullspace()] == [a*c, b*c, c*c]
+print("PASS: the three-dimensional kernel consists of quadrics divisible by the ruling-image line")
+
+# A local section through a simple or ramified conductor fiber, with a
+# residual ruling through the same point: C=(v), R=(u), J=(v-u**m).
+v = symbols("v")
+for fiber_length in (1, 2):
+    y_on_section = (u*v).subs(v, u**fiber_length)
+    base_equation = u**(fiber_length + 1)
+    assert factor(y_on_section / base_equation) == 1
+    for order in range(fiber_length + 1):
+        quotient = Poly(y_on_section*u**order / base_equation, u)
+        assert quotient.rem(Poly(u**fiber_length, u)).is_zero == (order == fiber_length)
+print("PASS: division by the base divisor at overlapping simple and ramified fibers")
