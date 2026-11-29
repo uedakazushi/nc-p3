@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 876,
+  "version": 877,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8372,6 +8372,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_no_crossing_cubic.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_quartic_crossing_no_rank_two",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude boundary rank two in the quartic ruling-plane family. On the intersection of the residual evaluation and ruling planes, restriction to the residual degree-three divisor multiplies the boundary by the parameter linear form, so the relative equation lifts to an input quadric. On an aligned plane all good residual marks lie on rank-one curves, and the one other locus allows at most two isolated marks. Six plus two contradicts the nine-mark lower bound. The boundary has rank three and the residual marks lie on its point-evaluation cone away from its vertex.",
+      "proof": "sections/sectional_seventeen_quartic_crossing_no_rank_two.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_quartic_crossing_no_rank_two.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8435,7 +8444,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "0ad421557b6d9320484c1ae3fe6f506613e041dc",
+  "reviewed_source_commit": "522e9d14445efd898335d8d013f36a99ed898f3d",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8444,15 +8453,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the quartic ruling planes, use the conductor-plane restriction of the boundary map and the at least nine off-plane residual marks. Treat the rank-two case by comparing the two residual ruling planes with the chord map, and the rank-three case via its residual quadric cone. Larger conormal strata and full classification remain open.",
+    "immediate_next_action": "Analyze the rank-three residual quadric cone. Over its parameter conic each residual evaluation locus is a generator line, and imposing the ruling plane gives a section except when that plane contains the generator. Count the rank-one fibers along this residual curve, its exceptional generators, and the conductor-plane section. Larger conormal lengths and global coverage remain open.",
     "read_first": [
-      "sections/sectional_seventeen_quartic_no_crossing_cubic.tex",
+      "sections/sectional_seventeen_quartic_crossing_no_rank_two.tex",
       "sections/sectional_seventeen_quartic_crossing_conductor_plane.tex",
       "sections/sectional_seventeen_quartic_crossing_incidence.tex",
-      "sections/sectional_seventeen_quintic_no_cubic_planes.tex"
+      "sections/sectional_seventeen_quintic_quartic_residual.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude the entire cubic ruling-plane family. The external defect line and the stationary input line both meet the two coefficient-base rank-one lines at their junction. The three external marks give a simple determinant root there. Interpolation at the junction and the two stationary contracted marks forces the same two-dimensional output space on both lines, putting five distinct opposite marks on one line. Only the quartic ruling-plane family remains at conormal length three.",
+    "state_of_claim": "Exclude boundary rank two in the quartic ruling-plane family. On the intersection of the residual evaluation and ruling planes, restriction to the residual degree-three divisor multiplies the boundary by the parameter linear form, so the relative equation lifts to an input quadric. On an aligned plane all good residual marks lie on rank-one curves, and the one other locus allows at most two isolated marks. Six plus two contradicts the nine-mark lower bound. The boundary has rank three and the residual marks lie on its point-evaluation cone away from its vertex.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
