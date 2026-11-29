@@ -192,3 +192,7 @@ J. T. Stafford and M. Van den Bergh, *Noncommutative resolutions and rational si
 ## 例外中心の周期と指数
 
 A. J. de Jong, *The period-index problem for the Brauer group of an algebraic surface*, Duke Mathematical Journal 123 (2004), 71–94. 代数閉体上の超越次数二の関数体で標数に素な周期と指数が一致する定理を使う。適用する体は標数零の次数四デルペッツォ曲面の関数体であり、三次元中心体にこの等式を仮定しない。今回原文を再取得していない。[適用箇所](../sections/exclude_del_pezzo_center_images.tex)
+
+## 長さ三の同伴束の普遍性
+
+Ellingsrud, Göttsche, Lehn の定理4.1を原文で確認した。滑らかな射影曲面と線束の四つのChern数から同伴束の交点数が決まることを、楕円直線束の三点繊維の計数に使う。[原文](https://arxiv.org/abs/math/9904095)・[適用箇所](../sections/sectional_quartic_rational_reduction.tex)
