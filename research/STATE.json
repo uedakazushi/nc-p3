@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1045,
+  "version": 1046,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -9893,6 +9893,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_six_no_smooth_normal_septic.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_six_normal_requires_unibranch",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At conormal length six on a normal quartic kernel the general septic must have a unibranch plane double at a fixed kernel point. A positive-genus exceptional contributing two smooth branches has common constant jets and relative cost at least twice the first varying order. At order two the full budget forces discrepancy at most minus three, contrary to the reduced quartic double-plane bound. The smooth-branch alternatives are exhausted.",
+      "proof": "sections/sectional_seventeen_six_normal_requires_unibranch.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_six_normal_requires_unibranch.py"
+      ]
     }
   ],
   "document_paths": {
@@ -9956,7 +9965,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "31f428211d29ac8eb9388f4b59c9ee4e9afcbfb0",
+  "reviewed_source_commit": "715e1b3b2269be209fbbfacf6886099311a7f99b",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -9965,16 +9974,16 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For a normal length-six quartic analyze the positive-genus exceptional curve whose degree-two map to an input line produces two smooth branches at the same fixed point. Compare its discrepancy with the local geometric genus one or two and the branch tangent jets. In parallel mathematically distinguish a multiplicity-two unibranch fixed germ. Ruled length-six kernels, other lengths, global coverage and indexed isomorphism remain open.",
+    "immediate_next_action": "For a fixed unibranch plane double on a normal quartic at length six, let the generic linear parameter have valuation two on its input-line exceptional. Bound the odd semigroup generator and discrepancy by the local conormal coefficients and the first moving Puiseux coefficients, including the possibility of a second fixed point. The ruled length-six cases, other lengths, global coverage and indexed isomorphism remain open.",
     "read_first": [
+      "sections/sectional_seventeen_six_normal_requires_unibranch.tex",
       "sections/sectional_seventeen_six_no_smooth_normal_septic.tex",
-      "sections/sectional_seventeen_six_no_nonnormal_nonruled.tex",
-      "sections/sectional_seventeen_normal_length_four_discrepancy.tex",
-      "sections/sectional_seventeen_no_normal_length_five.tex",
-      "sections/sectional_seventeen_six_stationary_double_jets.tex"
+      "sections/sectional_seventeen_six_stationary_double_jets.tex",
+      "sections/sectional_seventeen_no_normal_length_four_kernel.tex",
+      "sections/sectional_seventeen_no_normal_length_five.tex"
     ],
-    "known_obstruction": "The nonnormal nonruled quartic branch at length six is excluded. For a normal quartic at length six a multiplicity-two fixed branch or a positive-genus exceptional curve is still possible; the ruled kernels and the other lengths also require coverage or exclusion. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "A normal quartic kernel at conormal length six cannot have a smooth general kernel septic. The last fourth moving jet gives a double plane with three branch blowup multiplicities 4,3,4; the two units of geometric genus and the rational exceptionals contradict elliptic ruledness. A normal candidate needs a fixed branch of multiplicity two or a positive-genus exceptional covering the input line twice.",
+    "known_obstruction": "The nonnormal nonruled quartic branch at length six is excluded. For a normal quartic at length six there must be a fixed unibranch double germ; its discrepancy and conormal length remain to be determined; the ruled kernels and the other lengths also require coverage or exclusion. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
+    "state_of_claim": "At conormal length six on a normal quartic kernel the general septic must have a unibranch plane double at a fixed kernel point. A positive-genus exceptional contributing two smooth branches has common constant jets and relative cost at least twice the first varying order. At order two the full budget forces discrepancy at most minus three, contrary to the reduced quartic double-plane bound. The smooth-branch alternatives are exhausted.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
