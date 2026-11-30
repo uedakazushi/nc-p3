@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1021,
+  "version": 1022,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -9677,6 +9677,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_six_node_no_two_late_centers.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_six_node_only_near_center",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exclude every proper third center in the smooth-conic integral nodal sextic: the six-center tangent conic separates the late input points from all positive simple exceptionals, forcing both late centers to be shared. Only an infinitely near third center remains, with fixed exceptional E, line and cubic stationary branches, and two candidate stationary rank-one points. Its contracted plane line visits three double centers and meets the stationary line image at one proper double center. Two rank-one lines cannot concur at x_q alone. Its adjoint blowup has no off-line nonfinite values; both conductor types require two different rank-one lines meeting the stationary line.",
+      "proof": "sections/sectional_seventeen_six_node_only_near_center.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_six_node_only_near_center.py"
+      ]
     }
   ],
   "document_paths": {
@@ -9740,7 +9749,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "6dc1ab6f33147cb2fa6b9836bcc18ea48ac0a11b",
+  "reviewed_source_commit": "acf9d972263e5e6bbea47ba7d8e5bd8de8f7cad6",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -9749,15 +9758,16 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For a proper third center and k=1, determine the exceptional component B linking the unselected late center to the selected positive simple center, its stationary value, and its effect on the two conic incidence maps and marked rank-one lines. The k=2 and infinitely near profiles, composite pencils, reducible tangent conics, remaining global charts and indexed isomorphism are open.",
+    "immediate_next_action": "Determine which of the two required rank-one lines can pass the exceptional input x_E using the contracted three-double-center line W, its intersection d with the stationary line image U, and the two special pencil sections. Analyze the case x_E=x_q and possible common plane of the two lines. Composite pencils and reducible tangent conics, other conductor, genus, length and surface cases, global coverage and indexed isomorphism remain open.",
     "read_first": [
+      "sections/sectional_seventeen_six_node_only_near_center.tex",
       "sections/sectional_seventeen_six_node_no_two_late_centers.tex",
       "sections/sectional_seventeen_six_node_adjoint_rank_marks.tex",
       "sections/sectional_seventeen_six_node_sextic_stationary_divisor.tex",
-      "sections/sectional_seventeen_six_node_no_residual_quintic.tex"
+      "sections/sectional_seventeen_six_node_no_fixed_ray.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude the cubic stationary branch of the integral nodal sextic when the third center is proper. Sharing both late centers makes the last basepoint input exactly triple by the local degrees on its finite preimage. The two mandatory rank-one lines would either force multiplicity four or a triple tangent plane requiring one smooth pencil line to have two independent tangent directions. Only a conic or line can remain for the second stationary branch.",
+    "state_of_claim": "Exclude every proper third center in the smooth-conic integral nodal sextic: the six-center tangent conic separates the late input points from all positive simple exceptionals, forcing both late centers to be shared. Only an infinitely near third center remains, with fixed exceptional E, line and cubic stationary branches, and two candidate stationary rank-one points. Its contracted plane line visits three double centers and meets the stationary line image at one proper double center. Two rank-one lines cannot concur at x_q alone. Its adjoint blowup has no off-line nonfinite values; both conductor types require two different rank-one lines meeting the stationary line.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
