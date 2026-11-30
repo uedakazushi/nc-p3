@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1077,
+  "version": 1078,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -10181,6 +10181,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_no_elliptic_kernel_cone.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_no_ruled_kernel",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every ruled quartic kernel is excluded in the cofactor sectional degree seventeen, arithmetic-genus-four branch, at all conormal lengths. On a rational cone the vertex section must cover a line, and the nilpotent conductor limits the plane pencil to degree at most five. The weighted collision bound covers repeated and ramified triples and allows at most nineteen marks.",
+      "proof": "sections/sectional_seventeen_no_ruled_kernel.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_no_ruled_kernel.py"
+      ]
     }
   ],
   "document_paths": {
@@ -10244,7 +10253,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "6cae4c3f7c2a2fe19a3654a40bb94bcd448172b3",
+  "reviewed_source_commit": "9d95d0c71043e4c385c7abe3085877c1698d16e0",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -10253,15 +10262,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Treat the remaining rational kernel cone. Classify the input image of the vertex section using the split or nilpotent symmetric conductor, then apply the relative triple-plane determinant or analyze the nonlinear vertex images. Nonruled kernels including length seven and the global classification remain open.",
+    "immediate_next_action": "At length seven investigate nonruled quartics with fixed singular centres. Split by normality and the total moving relative length, then bound the fixed jets and conormal contribution. Other conormal lengths and the full indexed classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_no_ruled_kernel.tex",
       "sections/sectional_seventeen_no_elliptic_kernel_cone.tex",
-      "sections/sectional_seventeen_seven_elliptic_cone_vertex.tex",
-      "sections/sectional_seventeen_ruled_kernel_reduction.tex",
-      "sections/sectional_seventeen_six_input_line_scroll_conductor.tex"
+      "sections/sectional_seventeen_higher_length_smooth_centers.tex",
+      "sections/sectional_seventeen_moving_conductor_cost.tex"
     ],
-    "known_obstruction": "At cofactor sectional degree seventeen, arithmetic genus four and quartic kernel, conormal length six is excluded. For any conormal length a ruled kernel must be a cone of direction genus zero. Length seven remains open for rational cones and nonruled kernels. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "An elliptic quartic kernel cone is impossible at every conormal length in the degree-seventeen quartic genus-four branch. The determinant on triples in one input ruling plane has degrees 3, 8, 13. Accounting for entire repeated lines and nonreduced divisors gives at most eighteen marks. A ruled kernel must therefore be a rational cone.",
+    "known_obstruction": "At cofactor sectional degree seventeen, arithmetic genus four and quartic kernel, conormal length six is excluded. At all conormal lengths the quartic kernel is nonruled. Length seven remains open for nonruled kernels with singular fixed centres. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
+    "state_of_claim": "Every ruled quartic kernel is excluded in the cofactor sectional degree seventeen, arithmetic-genus-four branch, at all conormal lengths. On a rational cone the vertex section must cover a line, and the nilpotent conductor limits the plane pencil to degree at most five. The weighted collision bound covers repeated and ramified triples and allows at most nineteen marks.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
