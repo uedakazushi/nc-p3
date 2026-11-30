@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 982,
+  "version": 983,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -9326,6 +9326,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_six_incidence_rank_two.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_six_no_residual_quintic",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The residual quintic profile is impossible. The general rank-two polar incidence input has a length-two graph fiber on its smooth direction conic, disjoint from the proper direction of the fixed exceptional. Its kernel line projects to a line through that proper conic base point, giving intersection length at least three. Only (b,j)=(0,0) survives: twice the stationary line plus an integral rational plane sextic, three of the four simple pencil centers on the eight-center model and one further center.",
+      "proof": "sections/sectional_seventeen_six_no_residual_quintic.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_six_no_residual_quintic.py"
+      ]
     }
   ],
   "document_paths": {
@@ -9389,7 +9398,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "df0937d5207de50d7b56d60fa000ae775081e40a",
+  "reviewed_source_commit": "f36a736e5eb20008359a76f017013b0bd231bc96",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -9398,15 +9407,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Apply finite-graph evaluation to the length-two fiber of the rank-two incidence input on a general smooth direction conic; test its kernel secant through the proper base direction already consumed by the extra fixed component. For residual sextics locate the fixed stationary-line divisor and the remaining center. Other global obligations remain open.",
+    "immediate_next_action": "Determine whether the last simple conic center of the surviving sextic profile lies on the cusp direction line. Use the fixed intersection divisor of degree four or two, respectively, and the rational plane sextic triple-point mark constraints. Nodal, genus-two, moving crossing, normal, ruled and higher-length cases and full coverage and indexed isomorphisms remain open.",
     "read_first": [
+      "sections/sectional_seventeen_six_no_residual_quintic.tex",
       "sections/sectional_seventeen_six_incidence_rank_two.tex",
-      "sections/sectional_seventeen_six_triple_line_incidence.tex",
-      "sections/sectional_seventeen_six_integral_cusp_centers.tex",
-      "sections/sectional_seventeen_six_integral_triple_line.tex"
+      "sections/sectional_seventeen_six_integral_contact_divisor.tex",
+      "sections/sectional_seventeen_six_no_composite_cusp_pencil.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "The polar-incidence matrix in the quintic profile has nonconstant left kernel. The improved rank-drop bound excludes a section contained in the stationary line. The general incidence input has rank exactly two: rank one contradicts the mark budget or the opposite quadratic isomorphism, and rank three would require a preimage on a contracted direction tree whose input image cannot dominate the pencil outside the stationary line.",
+    "state_of_claim": "The residual quintic profile is impossible. The general rank-two polar incidence input has a length-two graph fiber on its smooth direction conic, disjoint from the proper direction of the fixed exceptional. Its kernel line projects to a line through that proper conic base point, giving intersection length at least three. Only (b,j)=(0,0) survives: twice the stationary line plus an integral rational plane sextic, three of the four simple pencil centers on the eight-center model and one further center.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
