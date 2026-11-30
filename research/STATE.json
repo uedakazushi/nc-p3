@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1152,
+  "version": 1153,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -10856,6 +10856,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_five_mark_reconstruction.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_special_line_plane",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The unique plane through the fixed cubic-surface line and the triple centre cuts a smooth residual conic precisely when the blowdown point misses the contracted conic. Otherwise it cuts three lines and the triple centre is an Eckardt point. In the smooth-conic case its input degree is four minus at most two incidences, with a rational quartic and its degree-one two-generator pencil in the clean case. All reducible residual planes occur in at most three pencils through lines at the prescribed point and one plane per remaining line. The five tritangent fibres of the fixed pencil have explicit component degrees and a moving line component cannot map three-to-one.",
+      "proof": "sections/sectional_seventeen_special_line_plane.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_special_line_plane.py"
+      ]
     }
   ],
   "document_paths": {
@@ -10919,7 +10928,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "b11a3e95b15956b9e31aadb6c296b92f3f82d9c8",
+  "reviewed_source_commit": "4b8717d5fc7a6ea8ee3a4ed2e7ced0262b9e0bf9",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -10928,15 +10937,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Treat the single kernel plane containing both the fixed line and the triple centre, and the five reducible fibres of the residual conic pencil. For the remaining planes through s distinguish the pencils of lines through s and the finitely many planes spanned by s and another cubic-surface line. Test the reconstructed matrices against the other marked fibres. Other cubic profiles, lower degrees and global coverage remain open.",
+    "immediate_next_action": "Pass to the other smooth cubic profile with five simple centres: use the two conic pencils of the fixed skew lines to blow down their five common transversals and express the entire inverse input system as bidegree (3,3) with five prescribed tangent directions. In the triple-centre branch the residual degree-two special conic and marked tests remain open. Singular cubic kernels, lower degrees and global classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_special_line_plane.tex",
       "sections/sectional_seventeen_five_mark_reconstruction.tex",
-      "sections/sectional_seventeen_triple_centre_integral_slices.tex",
-      "sections/sectional_seventeen_triple_centre_plane_sextic.tex",
-      "sections/sectional_seventeen_triple_centre_plane_quartic.tex"
+      "sections/sectional_seventeen_smooth_cubic_no_genus_three.tex",
+      "sections/sectional_seventeen_genus_four_cubic_contractions.tex"
     ],
     "known_obstruction": "At sectional cofactor degree seventeen, all quartic and higher-degree kernel surfaces are excluded; all cubic surface kernel maps are birational. Smooth cubic kernels have only two genus-four inverse centre profiles, with special configurations required in the five-simple case. Their existence, singular cubic kernels, lower-degree surfaces and curve kernels require separate analysis. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "In the pencil of planes containing the contracted kernel line and avoiding the triple centre, a smooth conic fibre always maps birationally, with image degree six minus its simple incidences. For a clean conic fibre or an integral cubic slice avoiding all further centres, five paired marks on the exceptional conic reconstruct the input map by linear systems: at most one candidate for the fixed conic and at most 243 for the fixed cubic, including a singular cubic. Each realized map determines the full symmetric three-by-three plane matrix up to scalar.",
+    "state_of_claim": "The unique plane through the fixed cubic-surface line and the triple centre cuts a smooth residual conic precisely when the blowdown point misses the contracted conic. Otherwise it cuts three lines and the triple centre is an Eckardt point. In the smooth-conic case its input degree is four minus at most two incidences, with a rational quartic and its degree-one two-generator pencil in the clean case. All reducible residual planes occur in at most three pencils through lines at the prescribed point and one plane per remaining line. The five tritangent fibres of the fixed pencil have explicit component degrees and a moving line component cannot map three-to-one.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
