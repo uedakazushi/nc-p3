@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1138,
+  "version": 1139,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -10730,6 +10730,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_genus_two_axis_interpolation.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_no_quartic_kernel",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the reduced four-edge finite standard regular window with integral opposite octic and sectional cofactor degree seventeen, the kernel surface has degree at most three. For the last nonruled quartic genus-two models, degree at most three of the ruling planes gives too few marks. At degree five both labelled fibres must be double lines, making the residual cubic fixed along the axis and contradicting cubic interpolation for every boundary rank. At degree four at least thirteen marks are residual evaluations, whereas the residual cone on F2 admits at most twelve. Combined with the prior genus and kernel exclusions this eliminates all quartic kernels at sectional degree seventeen.",
+      "proof": "sections/sectional_seventeen_no_quartic_kernel.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_no_quartic_kernel.py"
+      ]
     }
   ],
   "document_paths": {
@@ -10793,7 +10802,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "9a0f55fb5af22d9982728d6989d985c60f84f7d6",
+  "reviewed_source_commit": "5c5f88d9aae380e68a457490bee7896231959c12",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -10802,15 +10811,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Test the three forced bad axis marks in the no-extra-line branch against the ramification of the horizontal root and the two special conic fibres, using the trace-zero and stationary three-mark normal forms. In the rank-one-axis branch compare the forced 5L+3R plane section with the conic pencil and the exceptional value on B_b. The remaining genus-two models, other uncovered windows, regularity, and indexed isomorphisms remain open.",
+    "immediate_next_action": "Classify the degree-at-most-three kernel surfaces for cofactor sectional degree seventeen and sectional kernel degree seven. Start with the birationality forced by the prime sectional degree and the adjunction/centre data on a smooth or resolved cubic surface; check what is already excluded for quadrics and lower-degree images. Higher opposite-rank coverage, regularity, periods and indexed isomorphisms are still open.",
     "read_first": [
-      "sections/sectional_seventeen_genus_two_axis_interpolation.tex",
-      "sections/sectional_seventeen_genus_two_no_isotropic_ribbon.tex",
-      "sections/sectional_seventeen_genus_two_four_centres.tex",
-      "sections/sectional_seventeen_genus_two_base_free_column.tex"
+      "sections/sectional_seventeen_no_quartic_kernel.tex",
+      "sections/sectional_seventeen_no_quintic_kernel.tex",
+      "sections/sectional_seventeen_quartic_no_genus_three.tex",
+      "sections/sectional_seventeen_cubic_kernels.tex"
     ],
-    "known_obstruction": "At cofactor sectional degree seventeen with nonruled quartic kernel and sectional arithmetic genus four, normalization genus three is excluded. The genus-two ribbon models and other outstanding cases require further classification. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Without an additional rank-one line, the three axis marks span the generic image of rank two or three. For independent ribbons rank two is equivalent to trace zero of the invertible normal map in the binary-product coordinates, and the three marks belong to different orbits of its involution. In the dependent case the stationary point must be marked, and the two remaining marks determine a constant residual matrix with two possible ranks. If the conductor axis itself is rank one, the unique further line lies in the nonisotropic support plane and that plane section is exactly 5L+3R.",
+    "known_obstruction": "At sectional cofactor degree seventeen, all quartic and higher-degree kernel surfaces are excluded; kernels of degree at most three at sectional kernel degree seven require separate analysis. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
+    "state_of_claim": "In the reduced four-edge finite standard regular window with integral opposite octic and sectional cofactor degree seventeen, the kernel surface has degree at most three. For the last nonruled quartic genus-two models, degree at most three of the ruling planes gives too few marks. At degree five both labelled fibres must be double lines, making the residual cubic fixed along the axis and contradicting cubic interpolation for every boundary rank. At degree four at least thirteen marks are residual evaluations, whereas the residual cone on F2 admits at most twelve. Combined with the prior genus and kernel exclusions this eliminates all quartic kernels at sectional degree seventeen.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
