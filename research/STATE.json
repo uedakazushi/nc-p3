@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 901,
+  "version": 902,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8597,6 +8597,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_quartic_two_conic_no_common_point.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_disjoint_kernel_factor_test",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On disjoint conics give normal coordinates for secant/secant, tangent/secant and tangent/tangent cuts by the common plane line. On each generic triple the residual chord relation is a Mobius relation over the center field. The necessary and sufficient condition for its three kernel columns to be collinear becomes equality of three explicit values. Clearing denominators makes this a four-column linear test on the tensor of the two base factors, followed by its rank-one and separation conditions. Equivalently, the three off-diagonal bilinear products agree on an auxiliary rational plane curve of degree at most three. A callable row constructor and independent direct line-intersection checks cover all three cut types.",
+      "proof": "sections/sectional_seventeen_disjoint_kernel_factor_test.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_disjoint_kernel_factor_test.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8660,7 +8669,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "6d049d2cbc9baf539dac7bfc239d769f85b900bc",
+  "reviewed_source_commit": "1cb7b0ceb6ebcd42a67c23c608a75329617b6ce3",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8669,15 +8678,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze only disjoint endpoint conics on the smooth-Klein ruled branch. Nonlinear triple curves have exactly three generic sheets. Use their rank-two kernel line together with the residual neighbor quartic, treating the secant/secant and tangent plane-line cuts including repeated roots. The double-axis and nonruled cases, lengths five through twelve and global indexed coverage remain open.",
+    "immediate_next_action": "For each disjoint-conic cut type enforce the four-column tensor equations identically on the triple correspondence of the neighbor quartic. Determine whether a rank-one coefficient tensor with distinct base factors and separated node traces survives, then impose the other symmetric quadratic rows and twenty marks. Double-axis, nonruled kernels, lengths five through twelve and global classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_disjoint_kernel_factor_test.tex",
       "sections/sectional_seventeen_quartic_two_conic_no_common_point.tex",
-      "sections/sectional_seventeen_tangent_conic_cubic_cover.tex",
       "sections/sectional_seventeen_quartic_two_conic_neighbor_quartic.tex",
       "sections/sectional_seventeen_quartic_two_conic_nondevelopable.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exclude the entire common-length-one stratum, including tangent, branched and bisection configurations. On a forced nonlinear triple curve the three kernel directions must span at most two dimensions. The tangent polar identity makes 1,u span 1,1/v over the triple center, so the base-factor ratio l1*D/(l2*F) descends and has degree three. Two centers on a ruling would identify two different lines at both centers. On a cubic section the two v poles would have to coincide under the cubic cover although they are separated. Consequently the endpoint conics are disjoint. In the disjoint chart four generic ruling sheets are impossible on a nonlinear triple curve, since the kernel-line projectivity and the input perspective agree on a projective frame and would identify the conics.",
+    "state_of_claim": "On disjoint conics give normal coordinates for secant/secant, tangent/secant and tangent/tangent cuts by the common plane line. On each generic triple the residual chord relation is a Mobius relation over the center field. The necessary and sufficient condition for its three kernel columns to be collinear becomes equality of three explicit values. Clearing denominators makes this a four-column linear test on the tensor of the two base factors, followed by its rank-one and separation conditions. Equivalently, the three off-diagonal bilinear products agree on an auxiliary rational plane curve of degree at most three. A callable row constructor and independent direct line-intersection checks cover all three cut types.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
