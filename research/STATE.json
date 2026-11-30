@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 907,
+  "version": 908,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8651,6 +8651,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_normal_length_four_discrepancy.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_no_normal_length_four_kernel",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "No normal quartic kernel is possible at conormal length four in the sectional genus-four, transverse-degree-seventeen branch. A moving tangent at the unique non-log-canonical point would give a repeated plane factor in its double-plane discriminant. A stationary tangent yields either a singular line or four distinct concurrent branch lines whose elliptic double cover would be dominated by the rational input exception. The remaining kernels at this length are nonnormal and nonruled.",
+      "proof": "sections/sectional_seventeen_no_normal_length_four_kernel.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_no_normal_length_four_kernel.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8714,7 +8723,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "9b5a254addbb81c44535b1cf2428ff0a16b76828",
+  "reviewed_source_commit": "0fa32c548399b0a284a050eff7b257b84199ad21",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8723,15 +8732,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "At the sole non-log-canonical double point of a normal length-four kernel, use its double-plane projection, the branch discriminant and the fixed tangent directions to separate moving and stationary tangent cases. In the nonnormal case track the conductor over the singular lines or conic. Higher lengths and global coverage remain open.",
+    "immediate_next_action": "On the nonnormal, nonruled quartic at length four, use sectional genus and the conductor to separate a double conic, intersecting double lines and a single singular line. Compare the normalized anticanonical class, fixed input centers, and genus deficit; retain higher lengths five through twelve and global classification coverage.",
     "read_first": [
+      "sections/sectional_seventeen_no_normal_length_four_kernel.tex",
       "sections/sectional_seventeen_normal_length_four_discrepancy.tex",
       "sections/sectional_seventeen_no_length_four_ruled_kernel.tex",
-      "sections/sectional_seventeen_quartic_stationary_septic_smooth.tex",
-      "sections/sectional_seventeen_quartic_weight_two_center.tex"
+      "sections/sectional_seventeen_quartic_double_conic_normalization.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "At length four every triple point of the kernel quartic lies on a singular line. A normal kernel has exactly one nonrational singularity, a fixed double point with double tangent plane and a rational exceptional divisor of discrepancy at most minus two. Its local geometric genus is 1+q, where the resolution has irregularity zero or one. All other singularities are rational double points.",
+    "state_of_claim": "No normal quartic kernel is possible at conormal length four in the sectional genus-four, transverse-degree-seventeen branch. A moving tangent at the unique non-log-canonical point would give a repeated plane factor in its double-plane discriminant. A stationary tangent yields either a singular line or four distinct concurrent branch lines whose elliptic double cover would be dominated by the rational input exception. The remaining kernels at this length are nonnormal and nonruled.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
