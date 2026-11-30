@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1132,
+  "version": 1133,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -10676,6 +10676,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_genus_two_isotropic_planes.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_genus_two_separable_jet",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a square normal polar, the fixed-column map has degree two exactly when the ribbon is dependent and isotropic. In the other square cases and for a nonsquare dependent isotropic ribbon, its degree is three or four, distinguished by the rank of the normal map at the unique zero of the S-factor of the mixed jet. Degree three has a single reduced residual basepoint there. In the nonsquare dependent nonisotropic degree-two profile the orthogonal direction is forced and the residual base scheme is a ruling, two reduced points, or one curvilinear double point.",
+      "proof": "sections/sectional_seventeen_genus_two_separable_jet.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_genus_two_separable_jet.py"
+      ]
     }
   ],
   "document_paths": {
@@ -10739,7 +10748,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "a4dca11b67bcb6fb8de10e7bef46af2c758bbf62",
+  "reviewed_source_commit": "14aefd8f67638cc5ddee542d2b8c614b986fdc91",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -10748,16 +10757,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In genus two, use the exact fixed-column support L and its degree 2/3/4 formula to determine which normal Jacobian profiles are compatible with the smooth or planar ribbon. For a dependent isotropic ribbon test the unique attachment at the zero of A. Global coverage, all-window regularity, indexed isomorphisms and period strata remain open.",
+    "immediate_next_action": "Test the degree-two planar isotropic square-polar case using the stationary endpoint and the two binary mixed polars. Determine which remaining normal profiles and rank-one attachments are realizable. The genus-two models, other higher-rank windows, regularity, indexed isomorphisms and periods remain open.",
     "read_first": [
+      "sections/sectional_seventeen_genus_two_separable_jet.tex",
       "sections/sectional_seventeen_genus_two_isotropic_planes.tex",
-      "sections/sectional_seventeen_quartic_no_genus_three.tex",
       "sections/sectional_seventeen_genus_two_ribbon_polar_block.tex",
-      "sections/sectional_seventeen_ribbon_rank_line_incidence.tex",
-      "sections/opposite_column_divisor.tex"
+      "sections/sectional_seventeen_ribbon_rank_line_incidence.tex"
     ],
     "known_obstruction": "At cofactor sectional degree seventeen with nonruled quartic kernel and sectional arithmetic genus four, normalization genus three is excluded. The genus-two ribbon models and other outstanding cases require further classification. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "For the genus-two input ribbon, in each isotropic plane of a nonsquare normal polar the fixed column divided by the conductor equation spans either all three linear forms or just one, never two. The one-form alternative would require three exterior marks and a full complementary plane. Annihilating two marked square columns contradicts that complementary rank. Thus every isotropic plane carries the full linear system, the fixed column vanishes set-theoretically exactly on L, and every attached rank-one line is nonisotropic. The independent nonsquare ribbon requires attachment at a root of T, while a dependent isotropic ribbon permits attachment only at the zero of A. The fixed-column map is dominant of degree four minus the degree of the gcd of its three binary Jacobian minors, hence degree two, three or four. In the independent nonsquare case the residual blowup base scheme is isomorphic to that binary gcd divisor via the polar orthogonality graph.",
+    "state_of_claim": "For a square normal polar, the fixed-column map has degree two exactly when the ribbon is dependent and isotropic. In the other square cases and for a nonsquare dependent isotropic ribbon, its degree is three or four, distinguished by the rank of the normal map at the unique zero of the S-factor of the mixed jet. Degree three has a single reduced residual basepoint there. In the nonsquare dependent nonisotropic degree-two profile the orthogonal direction is forced and the residual base scheme is a ruling, two reduced points, or one curvilinear double point.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {

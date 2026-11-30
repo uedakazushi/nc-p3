@@ -2,9 +2,9 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**2026-11-30 / v1132。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-11-30 / v1133。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-余因子横断次数十七・非線織四次核で一般核七次の算術種数が四のとき、正規化種数三を全て排除した。節点型は二十印の三次評価と矛盾し、最後の一印尖点型は二つの縮約値を担う四中心直線を持てない。種数二では入力二重直線上の極と印配置の分類が続いている。[種数三の排除](sections/sectional_seventeen_quartic_no_genus_three.tex)・[種数二の等方平面](sections/sectional_seventeen_genus_two_isotropic_planes.tex)・[再開点](research/STATE.json)
+余因子横断次数十七・非線織四次核で一般核七次の算術種数が四のとき、正規化種数三を全て排除した。節点型は二十印の三次評価と矛盾し、最後の一印尖点型は二つの縮約値を担う四中心直線を持てない。種数二では入力二重直線上の極と印配置の分類が続いている。[種数三の排除](sections/sectional_seventeen_quartic_no_genus_three.tex)・[種数二の等方平面](sections/sectional_seventeen_genus_two_isotropic_planes.tex) 平方極の次数二を従属等方型と同値にし、他の平方型と非平方の従属等方型では一箇所の階数で次数三・四を区別した。[種数二の次数と法一次項](sections/sectional_seventeen_genus_two_separable_jet.tex)・[再開点](research/STATE.json)
 
 被約四辺有限標準正則窓の整反対八次では、余因子の横断次数は十七以下、横断核次数は七以上である。余因子次数十七なら、一般入力平面の核グラフは算術種数四で核束は次数七。曲面核は四次以下で、四次なら非正規である。[次数上界](sections/sectional_cubic_reducible_disjoint_exclusion.tex)・[横断核次数](sections/sectional_seven_kernel_lower_bound.tex)・[七次曲線](sections/sectional_seventeen_septic_graph.tex)・[非降下](sections/sectional_seventeen_quartic_descent.tex)・[六次核の排除](sections/sectional_seventeen_sextic_ruled.tex)
 
