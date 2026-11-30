@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 916,
+  "version": 917,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -8732,6 +8732,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_concentrated_quadric_cover.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_concentrated_plane_fibers",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The contact and input basepoint must be distinct. The remaining conductor fiber is doubled, the input conic planes form a cubic family, and the fixed input line is tangent to the conductor input conic. The complete plane divisor is G+T-e plus the chord-root and basepoint fibers.",
+      "proof": "sections/sectional_seventeen_concentrated_plane_fibers.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_concentrated_plane_fibers.py"
+      ]
     }
   ],
   "document_paths": {
@@ -8795,7 +8804,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "6c79677959234fce0b6d06f1bbf62d891dd036eb",
+  "reviewed_source_commit": "d9b9d3b205e90b16d0da9f190772a3f0677f3b26",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -8804,14 +8813,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the conductor plane and conic-plane incidence on the double cover, allowing a doubled conductor fiber or a ramified input basepoint on its resolution. Higher lengths and global coverage remain open.",
+    "immediate_next_action": "Analyze the remaining cubic plane family with a double conductor fiber and a fixed input tangent. Determine the polar block on that tangent and the rank-one marks among the cubic incidence quadrics. Higher lengths and global coverage remain open.",
     "read_first": [
+      "sections/sectional_seventeen_concentrated_plane_fibers.tex",
       "sections/sectional_seventeen_concentrated_quadric_cover.tex",
-      "sections/sectional_seventeen_crossing_bicanonical_pencil.tex",
-      "sections/sectional_seventeen_quartic_unmarked_input_conic.tex"
+      "sections/sectional_seventeen_quartic_crossing_conductor_plane.tex",
+      "sections/sectional_seventeen_quartic_no_crossing_cubic.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "The concentrated conductor input embeds as a smooth plane conic. The kernel normalization misses the quadric vertex and is a finite double cover of the smooth quadric with P=f+g. If the conjugate fixed contact differs from the input basepoint, its inverse conductor conic must be a double line.",
+    "state_of_claim": "The contact and input basepoint must be distinct. The remaining conductor fiber is doubled, the input conic planes form a cubic family, and the fixed input line is tangent to the conductor input conic. The complete plane divisor is G+T-e plus the chord-root and basepoint fibers.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
