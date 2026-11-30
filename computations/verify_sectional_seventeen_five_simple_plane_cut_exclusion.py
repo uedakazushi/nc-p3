@@ -72,13 +72,17 @@ def cluster_rows(u, v, i, m, n, x, y):
     return rows
 
 
-def curve_candidates(a, b, first, second):
+def centre_directions(a, b, first, second):
     directions = []
     for i, pt in enumerate(KNOTS):
         az, aw, bz, bw = [evaluate(f.diff(t), *pt) for f in (first, second) for t in (z, w)]
         lam = 0 if i < a else i+1
         mu = 0 if a <= i < a+b else 3*i+7
         directions.append(((bw*lam-aw*mu) % PRIME, (az*mu-bz*lam) % PRIME))
+    return directions
+
+
+def curves_with_directions(a, b, directions):
     curves = []
     for u, v, start, end in [(1, 2, 0, a), (2, 1, a, a+b)]:
         if end > start:  # Otherwise the input degree would be four.
@@ -86,7 +90,9 @@ def curve_candidates(a, b, first, second):
             curves.append(Curve(u, v, orders, "fixed"))
     for i in range(5):
         for u, v in ((0, 1), (1, 0)):
-            curves.append(Curve(u, v, tuple((int(i == j), 0) for j in range(5)), "ruling"))
+            tangent = directions[i][0 if u else 1] % PRIME == 0
+            orders = tuple((int(i == j), int(tangent and i == j)) for j in range(5))
+            curves.append(Curve(u, v, orders, "ruling"))
     for u, v in product(range(1, 4), repeat=2):
         for orders in multiplicity_patterns(u, v):
             total_m = sum(m for m, _ in orders)
@@ -99,6 +105,10 @@ def curve_candidates(a, b, first, second):
             if len(row_basis(rows)) < (u+1)*(v+1):
                 curves.append(Curve(u, v, orders, "other"))
     return curves
+
+
+def curve_candidates(a, b, first, second):
+    return curves_with_directions(a, b, centre_directions(a, b, first, second))
 
 
 def plane_cuts(curves, u=3, v=3, start=0, chosen=()):

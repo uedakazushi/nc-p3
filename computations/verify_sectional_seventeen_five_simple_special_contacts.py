@@ -28,7 +28,7 @@ def hypothetical_curves(a, b):
     return curves
 
 
-def survives(curves, counts, exceptional):
+def survives(curves, counts, exceptional, extra_check=None):
     mult = {j:n for j, n in counts.items() if curves[j].input_degree()}
     mult.update({-i-1:n for i, n in enumerate(exceptional) if n})
     deg = {j:curves[j].input_degree() if j >= 0 else 1 for j in mult}
@@ -61,7 +61,9 @@ def survives(curves, counts, exceptional):
             ok_r, r = rank_line(first)
             ok_s, s = rank_line([j for j in rest if j not in first])
             if ok_r and ok_s and (r is None or s is None or r.kernel_intersection(s) == 1):
-                return True
+                if extra_check is None or extra_check(mult, deg, p, residual, first,
+                                                      [j for j in rest if j not in first]):
+                    return True
     return False
 
 
