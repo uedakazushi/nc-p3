@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1008,
+  "version": 1009,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -9560,6 +9560,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_six_double_direction_six_marks.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_six_no_double_direction",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Doubled directions are impossible in every rank-one meeting plane of the length-six genus-three fixed-cusp residual sextic branch. Self-adjoint multiplication on the transverse symmetric cokernel makes the conductor jet isotropic. A quartic two-column polar consequently has a plane factor and its cubic quotient vanishes at all twenty marks, contradicting polar injectivity. All meeting directions are pairs of distinct lines. The four conic base units cannot be concentrated at one proper point; the possible pairs for all other base partitions are explicit.",
+      "proof": "sections/sectional_seventeen_six_no_double_direction.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_six_no_double_direction.py"
+      ]
     }
   ],
   "document_paths": {
@@ -9623,7 +9632,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "e789381aece5c98c52fb23df52902d11f6675b77",
+  "reviewed_source_commit": "e106e4545d61d44ef9a0f55f68fe105f8205e9cc",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -9632,15 +9641,16 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Test the two terminal double jets and residual reduced points against the constant invertible matrix and the six opposite marks. Continue with the distinct-direction case and the remaining conductor, genus, normal, ruled, higher-length, coverage and indexed-isomorphism questions.",
+    "immediate_next_action": "Analyse the residual conic and three-line matrix cases for the surviving distinct chord or tangent pairs of the four conic base units. Start with the unique pairs for partitions 3+1 and 2+2, using lifted fibres over the common or separate base directions. Other conductor, genus, normal, ruled, higher-length, global coverage and indexed-isomorphism questions remain open.",
     "read_first": [
+      "sections/sectional_seventeen_six_no_double_direction.tex",
       "sections/sectional_seventeen_six_double_direction_six_marks.tex",
-      "sections/sectional_seventeen_six_terminal_slice_blocks.tex",
-      "sections/sectional_seventeen_six_adjoint_proximities.tex",
-      "sections/sectional_two_column_lines.tex"
+      "sections/sectional_seventeen_six_only_singular_meeting_directions.tex",
+      "sections/sectional_seventeen_six_meeting_conic_block.tex",
+      "sections/sectional_seventeen_six_repeated_residual_blocks.tex"
     ],
     "known_obstruction": "All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Every doubled direction forces two intersecting rank-one lines R,S with exactly three marks on each, away from their common stationary point x_l=x_q. No mark lies on the stationary line. The input section is exactly 2Lp+3R+3S and its residual symmetric block is s times a constant invertible matrix; the rank-two and rank-one alternatives on S are excluded. In the crossing case the last conic basepoint lies on the contracted fixed exceptional over the selected positive simple center.",
+    "state_of_claim": "Doubled directions are impossible in every rank-one meeting plane of the length-six genus-three fixed-cusp residual sextic branch. Self-adjoint multiplication on the transverse symmetric cokernel makes the conductor jet isotropic. A quartic two-column polar consequently has a plane factor and its cubic quotient vanishes at all twenty marks, contradicting polar injectivity. All meeting directions are pairs of distinct lines. The four conic base units cannot be concentrated at one proper point; the possible pairs for all other base partitions are explicit.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
