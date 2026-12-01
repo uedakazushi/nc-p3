@@ -1,0 +1,89 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{標準可換例における四加群の有限証明書}
+\label{sec:beilinson-finite-filtration}
+有限個の加群をfiltrationの商に使うことは、加群反復の次元を有界にすることではない。
+前の十分条件が空でないことを、標準可換例で確認する。
+これは既知のBeilinson同値と超平面完全列の適用であり、新しい非可換枝の認証ではない。
+
+\paragraph{命題。}
+$T=\bigoplus_{j=0}^3\mathcal O_{\mathbb P^3}(j)$、$B=\operatorname{End}(T)$とする。
+積は通常の合成、$\Phi=\mathbf R\operatorname{Hom}(T,-)$は前合成による右$B$加群を取る。
+これは本文の標準可換二窓の切断代数の規約と一致する。
+線型部分空間の旗$X_0=\mathbb P^3\supset X_1=\mathbb P^2\supset X_2=\mathbb P^1\supset X_3=\{p\}$を固定し、
+\[
+ \mathcal E_r=i_{r*}\mathcal O_{X_r}(r),\qquad
+ N_r=\operatorname{Hom}(T,\mathcal E_r),\qquad 0\le r\le3
+\]
+と置く。この四加群は有限filtration証明書の三条件を満たす。
+頂点$j$の成分を$N_re_j=\operatorname{Hom}(\mathcal O(j),\mathcal E_r)$とすれば次元列は
+\[
+ (1,0,0,0),\quad(3,1,0,0),\quad(3,2,1,0),\quad(1,1,1,1)
+\]
+である。
+
+\paragraph{証明。}
+Beilinsonの導来同値により$\Phi(T)=B_B$であり、
+$\mathbb P^3$のSerre関手$(-)\otimes\mathcal O(-4)[3]$との整合性から
+\[
+ F\Phi(\mathcal E)=\Phi(\mathcal E(4)),\qquad
+ F=\mathbf R\operatorname{Hom}_B(DB,-)[3]
+\]
+を得る。$t\ge0$、$0\le j\le3$では
+\[
+ H^q(\mathbb P^3,\mathcal E_r(t-j))
+ =H^q(\mathbb P^{3-r},\mathcal O(r+t-j))=0\qquad(q>0)
+\]
+である。最小捩れが$r-3=-\dim X_r$なので、射影空間のコホモロジー公式が適用できる。
+従って$N_r(t)=\Phi(\mathcal E_r(t))$は通常の加群である。
+旗の超平面を切る一次式により、$r<3$について
+\[
+ 0\longrightarrow\mathcal E_r(t)\longrightarrow\mathcal E_r(t+1)
+ \longrightarrow\mathcal E_{r+1}(t)\longrightarrow0
+\]
+を得る。上の消滅により$\Phi$はこの列を加群の短完全列に移す。
+$N_3(t)\simeq N_3$を端とする$t$についての同時帰納法から、全$N_r(t)$が四加群の拡大閉包に入る。
+$B=\bigoplus_{j=0}^3N_0(j)$もその閉包に入る。
+$F(N_r)=N_r(4)$が次数零に集中することから$q=0,1,2$の低次Extは消え、
+$\operatorname{Ext}_B^3(DB,N_r)=N_r(4)$も同じ閉包に入る。\hfill$\square$
+
+\paragraph{数値的な規約と成長の検算。}
+上の短完全列から、$N_r(t)$には$N_s$が$\binom{t}{s-r}$回現れるfiltrationがある。
+$r\le s\le3$とし、$s<r$の重複度は零とする。
+これは$K_0$上だけの等式ではなく、実際の短完全列による構成である。
+$F(N_r)$の商$N_s$の重複度を第$s,r$成分とする行列は
+\[
+ Q_F=\begin{pmatrix}1&0&0&0\\4&1&0&0\\6&4&1&0\\4&6&4&1\end{pmatrix},
+ \qquad [B]\text{ の重複度は }b=(4,6,4,1)^T.
+\]
+頂点別次元を列とし、射影加群を列に並べたCartan行列と四加群の行列を
+\[
+ C_B=\begin{pmatrix}1&4&10&20\\0&1&4&10\\0&0&1&4\\0&0&0&1\end{pmatrix},
+ \qquad
+ D_N=\begin{pmatrix}1&3&3&1\\0&1&2&1\\0&0&1&1\\0&0&0&1\end{pmatrix}
+\]
+と書く。この規約のEuler行列は$C_B^{-T}$で、$F$の作用は$-C_BC_B^{-T}$。
+直接計算すると
+\[
+ (-C_BC_B^{-T})D_N=D_NQ_F,\qquad
+ D_Nb=(35,15,5,1)^T,\qquad\sum_i(D_Nb)_i=56.
+\]
+下隣接対角が一の冪零行列を$L$とすると$Q_F=(I+L)^4$なので、
+$F^m(N_r)$の$N_s$の重複度は$\binom{4m}{s-r}$となる。
+固定四加群の重複度が三次まで増大することで、反復の成長を保持できる。
+不変な階数汎関数$(1,-3,3,-1)$の$N_r$上の値は$(1,0,0,0)$であり、
+零階数の商の重複度は階数一定性によって有界にならない。
+
+さらに$(Q_F-I)^4=0$、$(Q_F-I)^3b=(0,0,0,256)^T\ne0$。
+従って$[B],[F(B)],[F^2(B)],[F^3(B)]$は$K_0(B)_{\mathbb Q}$を張る。
+この種の証明書の全固定加群の類はこの軌道を張る必要があるので、少なくとも四個が必要であり、
+上の例はこの下限を達成する。同じCartan行列を持つ本研究の四層切断代数は大域次元三以下なので、
+この個数の必要条件も共通に適用できる。
+再現用の正確な行列計算は\path{scripts/check_beilinson_filtration.py}に置く。
+この計算は短完全列の存在やExt消滅の証明の代わりではない。
+
+\paragraph{一般の二窓へ移す際の証明義務。}
+可換例の旗に対応する平面・直線・点の商と切断写像は、一般非可換候補から自動的には得られない。
+同じ次元列と$K_0$作用があっても、対応する加群、単射、余核、必要なExt消滅の実在を別々に示す。
+一般点に有限型の加群族を用いる場合も、反復で保たれることの一様な証明が要る。
+本例は有限証明書路線を検証する基準例であり、全AS対象にこの四加群型を仮定しない。

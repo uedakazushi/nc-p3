@@ -1,4 +1,39 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v20
+# 依存・一次文献・証明位置 — 2026-12-01 / v21
+
+## 種数二の導手・切断表示と有限加群証明書
+
+本文 `sections/sectional_seventeen_genus_two_common_criterion.tex` と
+研究ノート `research/notes/genus_two_finite_conditions.tex`、`research/notes/beilinson_filtration.tex` の入力。
+2026-12-01に該当箇所を確認した。
+
+- D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France **131** (2003), no.4, 553–585,
+  [doi:10.24033/bsmf.2455](https://doi.org/10.24033/bsmf.2455)、
+  [本文](https://www.numdam.org/item/10.24033/bsmf.2455.pdf)。
+  Theorem 2.2(iv), pp.559–560 の有限射影加群の貼合せを線束へ、Theorem 5.4, p.570 を有限導手上のpinchingへ適用する。
+- L. Battistella, *Gorenstein curve singularities of genus three*, Ann. Univ. Ferrara **70** (2024), 655–680,
+  [doi:10.1007/s11565-024-00495-8](https://doi.org/10.1007/s11565-024-00495-8)。
+  §2.3.1のRosenlicht留数条件・完全対合、§2.3.2式(2)のSerre導手長判定を本文確認。
+  L. Battistella and S. Bozlee, *Hyperelliptic Gorenstein curves and logarithmic differentials*,
+  [doi:10.1017/fms.2024.76](https://doi.org/10.1017/fms.2024.76)、Corollaries 3.7–3.8、式(3.8)でも
+  導手長2δ・留数条件・双対化束の引戻し公式を確認した。
+  五つの有限代数型とunit付き階数条件は本ノートで直接導出する。一般論の新規性は主張しない。
+- A. Beauville, *Determinantal hypersurfaces*, Michigan Math. J. **48** (2000), 39–64,
+  [著者公開本文](https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf)。
+  Proposition 1.2, p.40、Theorem A, p.41、Theorem B, pp.44–45。
+  整平面八次上のtorsion-free ACM層と値O(6)の対称完全対合へ、d=8,t=−2でTheorem Bを適用する。
+  十二行乗法の同型から四つの二次関係を得る部分は本文に証明した。
+  平面上の表示と三空間への持上げ・二十印・AS正則窓の実在は別である。
+- A. A. Beilinson, *Coherent sheaves on Pⁿ and problems of linear algebra*,
+  Funct. Anal. Appl. **12** (1978), 214–216,
+  [doi:10.1007/BF01681436](https://doi.org/10.1007/BF01681436)、
+  [原著と本文リンク](https://www.mathnet.ru/rus/faa2009)。
+  ロシア語原著pp.68–69のLemma 2と§4の同値定理・対角のKoszul解消を確認。
+  Stacks Project [Lemma 30.8.1, Tag 01XS](https://stacks.math.columbia.edu/tag/01XS)で必要な射影空間の消滅、
+  [Lemma 57.4.1, Tag 0FY7](https://stacks.math.columbia.edu/tag/0FY7)でSerre関手を確認した。
+  OからO(3)までのtilting束と右加群規約で、逆Serre[3]はO(4)の捩りに対応する。
+
+短証明の論理点検と公開一次資料の該当箇所確認を行った。既存分類の全依存・全計算の再監査、
+形式証明、人間の確認、新規性の確定は行っていない。
 
 ## 有限認証の可構成性と相対切断束の補題
 
