@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1245,
+  "version": 1246,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11743,6 +11743,24 @@
       "verification": [
         "scripts/check_beilinson_filtration.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_centres",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Adjunction and the negative-definite projection bound exclude the genus-four double-centre stratum without a rank-one line. Classify the possible three-singular-point adjoint branch when there is one line.",
+      "proof": "sections/sectional_seventeen_four_adjoint_centres.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_centres.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_tangent",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Sharpen the number of nonfinite input values in the genus-four (2,1^3) Du Val cubic kernel window to seven. With a single rank-one line all seven are marked off it, three marks lie on it, and ten finite isolated marks lie off it. Each smooth-locus adjoint line on a three-singularity cubic has at most one smooth residual tangent conic in its plane pencil. A fourth singularity turns the sole finite candidate into a double line. The four-singularity centre partitions reduce to a triangle with an exterior fourth point, a conic-secant configuration, or two length-two clusters with one new value.",
+      "proof": "sections/sectional_seventeen_four_adjoint_tangent.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_tangent.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11806,7 +11824,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f876beb838d5d44abc3941e789dbf197fc4dc34a",
+  "reviewed_source_commit": "3d571fc507c162799c20484054a8cd1a68ad99c4",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11815,16 +11833,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For normal cubic kernels in the same degree-seventeen window, address sectional genus four. Use the two corrected residual-line configurations, triple-incidence bounds, and the necessary number of nonfinite marked values to test which exceptional curves can contract to distinct marks. Global all-degree AS recognition and atlas coverage remain open.",
+    "immediate_next_action": "In the one-rank-one-line genus-four double-centre stratum impose the rank-one interpolation on the seven distinct nonfinite marks and the ten isolated finite marks. For three singularities use the explicit finite tangent conics and the two clusters; for four use the triangle, secant and two-cluster alternatives. Independently test rank-one-free five-simple-centre models. Full indexed classification remains open.",
     "read_first": [
-      "sections/sectional_seventeen_normal_cubic_no_two.tex",
+      "sections/sectional_seventeen_four_adjoint_tangent.tex",
+      "sections/sectional_seventeen_four_adjoint_centres.tex",
       "sections/sectional_seventeen_du_val_cubic_triples.tex",
-      "sections/sectional_seventeen_du_val_cubic_cycles.tex",
-      "sections/sectional_seventeen_contracted_no_five.tex",
-      "sections/sectional_seventeen_nodal_cubic_no_genus_two.tex"
+      "sections/sectional_seventeen_normal_cubic_no_two.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open.",
-    "state_of_claim": "Exclude sectional normalization genus two for every normal cubic kernel in the reduced four-finite-edge, integral opposite octic, sectional cofactor degree seventeen window. For the last contracted-end A3/A4 case, degree four needs at least twelve distinct marks off the conductor, defect line and two possible contractions. The residual cone vertex and its trace cut give at most ten, including marks on whole ruling lines. All lower degrees and degree five were already excluded.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In genus four of double-centre type a rank-one line is necessary. With one such line the seven nonfinite values must exhaust the exterior nonfinite marks.",
+    "state_of_claim": "Sharpen the number of nonfinite input values in the genus-four (2,1^3) Du Val cubic kernel window to seven. With a single rank-one line all seven are marked off it, three marks lie on it, and ten finite isolated marks lie off it. Each smooth-locus adjoint line on a three-singularity cubic has at most one smooth residual tangent conic in its plane pencil. A fourth singularity turns the sole finite candidate into a double line. The four-singularity centre partitions reduce to a triangle with an exterior fourth point, a conic-secant configuration, or two length-two clusters with one new value.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
