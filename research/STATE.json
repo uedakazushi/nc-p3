@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1208,
+  "version": 1209,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11360,6 +11360,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_nodal_cubic_degree_five_alternating.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_nodal_cubic_quartic_pair",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every noncritical degree-five model, the residual binary quadratics are exactly the common zeros of two explicit plane quartic Pfaffians, with the input solutions recovered by one linear kernel. Six forced residual base lengths and double intersections at exterior triple lines show that a conductor has generic incidence length at least four or a marked exterior rank-one line meets a conductor with matching residual quadratic. For reduced conductor cubics the proper-intersection case needs two marked rank-one lines.",
+      "proof": "sections/sectional_seventeen_nodal_cubic_quartic_pair.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_nodal_cubic_quartic_pair.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11423,7 +11432,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "2fcc541671f410456a196f21a6af22a687a9483c",
+  "reviewed_source_commit": "181f4451fee1070a9b09c8c0effe63624877e24c",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11432,15 +11441,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Only noncritical nodal cubic genus-two models remain. Use the required marked exterior rank-one lines and horizontal-section list: in degree five at least three nonexceptional marks lie on them, and in degree four at least one. Test the remaining section profiles and their vertical fibre partners against the opposite point evaluations and the two conductor pencils. Universal coverage, regularity and the indexed orbit classification remain open.",
+    "immediate_next_action": "Analyze the two remaining degree-five alternatives. Test a generic length-four conductor via its recurring fixed fibre components and independent kernel evaluations. In the proper quartic intersection case exploit a matched residual quadratic, its intersection point on the conductor, and the possible horizontal-section classes. Noncritical degree four, other kernels, global coverage, regularity and indexed identifications are still open.",
     "read_first": [
+      "sections/sectional_seventeen_nodal_cubic_quartic_pair.tex",
       "sections/sectional_seventeen_nodal_cubic_degree_five_alternating.tex",
-      "sections/sectional_seventeen_nodal_cubic_degree_four_moving.tex",
-      "sections/sectional_seventeen_nodal_cubic_critical_triple_axes.tex",
-      "sections/sectional_seventeen_nodal_cubic_triple_section_list.tex"
+      "sections/sectional_seventeen_nodal_cubic_triple_section_list.tex",
+      "sections/sectional_seventeen_nodal_cubic_triple_line_residual.tex"
     ],
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, the elliptic cubic cone and the normal cubic with an E6 singularity are excluded. Cubic kernel maps are birational. Other rational-double-point and rational ruled cubics, lower-degree surfaces and curve kernels remain. For nodal cubics in sectional genus two the two conductor contacts are (2,2), their input lines are distinct and the input plane degree is 3 to 5. Only proper closed loci in the six quadric input strata can still realize the twenty marks. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Plane-degree-five relative conics through both endpoint graphs are alternating forms on binary quintics making two explicit three-spaces isotropic. A general such deformation has finite triple incidence in every allowed conductor configuration, including common and multiple roots. At most ten (eleven when the crossing preimages share one root) isolated triple-divisor points can lie off the conductors. This rules out the entire critical third-direction genus-two branch, smooth quadric and cone. In noncritical degree five at least three off-conductor marks lie on exterior rank-one lines.",
+    "state_of_claim": "For every noncritical degree-five model, the residual binary quadratics are exactly the common zeros of two explicit plane quartic Pfaffians, with the input solutions recovered by one linear kernel. Six forced residual base lengths and double intersections at exterior triple lines show that a conductor has generic incidence length at least four or a marked exterior rank-one line meets a conductor with matching residual quadratic. For reduced conductor cubics the proper-intersection case needs two marked rank-one lines.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
