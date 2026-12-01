@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1262,
+  "version": 1263,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11978,6 +11978,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_effective_defect.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_nonfinite_axis",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At least one rank-one axis contains a positive-dimensional input fibre throughout the genus-four double-centre Du Val kernel window. If one axis is finite, its inverse has adjoint degree three, misses precisely a singleton, and gives a six-point plane blowdown. Only (3,1) and (2,1,1) and two or three A-type singularities can occur. Assuming both finite forces the same external root and edge values collinear with the crossing, contradicting the finite multiplicity-three tangent plane.",
+      "proof": "sections/sectional_seventeen_four_adjoint_nonfinite_axis.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_nonfinite_axis.py"
+      ]
     }
   ],
   "document_paths": {
@@ -12041,7 +12050,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "a3db301e432535dd48520cfe7c1a0284e43ee764",
+  "reviewed_source_commit": "27917d6201cb0d36543f38ed80f0ca0c5fccda20",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12050,15 +12059,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Classify the interior nonfinite value in the compulsory rank-line plane. First assume both axes finite: their inverse degrees are forced to three since every terminal exceptional line contains a nonfinite value. Track the positive-degree-one defect line and the terminal exceptional(s) in the residual of input degree two. Then treat nonfinite axis fibres and the allowed (2,1,1), (2,2), (3,1), (4) partitions using the plane cut 2D0+l. Five-simple-centre and full indexed coverage remain open.",
+    "immediate_next_action": "If exactly one axis is finite, classify the residual nonfinite axis using its rational companion pencil, the unique defect line and the two/three-chain six-point blowdown. Treat (3,1) and (2,1,1) separately. When both axes carry nonfinite fibres include (4) and (2,2); the effective double-line plane remains compulsory. Other kernel windows and global indexed coverage are open.",
     "read_first": [
+      "sections/sectional_seventeen_four_adjoint_nonfinite_axis.tex",
       "sections/sectional_seventeen_four_adjoint_effective_defect.tex",
       "sections/sectional_seventeen_four_adjoint_finite_pencil.tex",
-      "sections/sectional_seventeen_four_adjoint_centres.tex",
-      "sections/sectional_seventeen_four_adjoint_singleton_cover.tex"
+      "sections/sectional_seventeen_four_adjoint_two_singularities.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary.",
-    "state_of_claim": "For every genus-four double-centre normal Du Val cubic kernel in the degree-seventeen reduced finite-edge integral opposite octic window, K_S+2H-2P is an effective integral contracted divisor of adjoint degree one. Its unique positive-degree component is a line passing through all centres except the last two of the distinguished chain. Four proper centres and the entire all-exterior stratum are excluded independently of adjoint singularity count. The cubic admits a plane cut 2D0+l.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary. Both finite axes are excluded. A finite axis forces a six-point plane blowdown, two or three A-type singularities and one missed singleton.",
+    "state_of_claim": "At least one rank-one axis contains a positive-dimensional input fibre throughout the genus-four double-centre Du Val kernel window. If one axis is finite, its inverse has adjoint degree three, misses precisely a singleton, and gives a six-point plane blowdown. Only (3,1) and (2,1,1) and two or three A-type singularities can occur. Assuming both finite forces the same external root and edge values collinear with the crossing, contradicting the finite multiplicity-three tangent plane.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Construct a four-step cone ladder Gi->F^rGi from G0=B in an unrecognized finite Frobenius branch, using the fixed dimensions and ordinary-module Ext incidence for Lambda_r. Known graded central parameters supply actual examples; for genuinely indexed branches verify the Pi4(B) shift/tilting/cohomology comparison. In the geometric four-proper-centre branch, three distinct exterior pair-line values now force a nonfinite rank-axis fibre, so apply the new obstruction before finer coordinate work.",
     "parallel_read_first": [
