@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "version": 1264,
+  "version": 1265,
   "date": "2026-12-01",
   "reviewed_input": {
-    "source_commit": "f631e049a8956659a457f89a92f76cf2f868e689"
+    "source_commit": "7e8e329f6f33db23519625b4dee655eaaa69e906"
   },
   "generation": {
     "result": "PASS",
-    "scope": "Integrated the finite return-Koszul criterion, canonical fold comparison, indexed central certificates, powers and constructibility, PI obstruction and nonconstructible quantum locus into the main manuscript. Kept the general ladder and geometric obstruction notes current."
+    "scope": "Both rank-one axes contain a positive-dimensional input fibre throughout the degree-17 genus-four double-centre Du Val cubic-kernel window. In a putative finite-axis plane model, all four special fibres are excluded by generic length, kernel degree, and specialization on the normalized rank-one axis. This does not require the two nonfinite values to be distinct. At most one nonfinite value outside the adjoint roots and prior exceptionals can be supplied by lines, namely the compulsory line, and none if the distinguished chain has length greater than two. The refined bound excludes two-singularity (4) and (3,1), and forces a conic pencil and the common vertex in the two-singularity (2,1,1) and three-singularity long-chain cases."
   },
   "checks": [
     {
@@ -399,6 +399,10 @@
       "result": "PASS"
     },
     {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_nonfinite_axis.py",
+      "result": "PASS"
+    },
+    {
       "command": "python scripts/check_beilinson_filtration.py",
       "result": "PASS"
     },
@@ -415,11 +419,23 @@
       "result": "PASS"
     },
     {
-      "command": "python3 scripts/check_filtration_growth_graph.py",
+      "command": "python scripts/check_filtration_growth_graph.py",
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_sectional_seventeen_four_adjoint_nonfinite_axis.py",
+      "command": "python scripts/check_derived_filtration.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_one_axis_five.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_both_axes.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_independent_values.py",
       "result": "PASS"
     },
     {
@@ -433,11 +449,6 @@
     {
       "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
-    },
-    {
-      "command": "python3 scripts/check_derived_filtration.py",
-      "result": "PASS",
-      "scope": "Symbolic period-r dimensions, terminal 256 r^3 delta, r=1,2,3 unfolded multiplicity matrices and monomial counts, and actual multigraded differentials for all four polynomial Koszul slices at seven corner offsets; final slice acyclic."
     }
   ],
   "proof_review": {
@@ -446,25 +457,16 @@
     "novelty": "NOT_ESTABLISHED"
   },
   "open_mathematics": [
-    "If exactly one axis is finite, classify the residual nonfinite axis using its rational companion pencil, the unique defect line and the two/three-chain six-point blowdown. Treat (3,1) and (2,1,1) separately. When both axes carry nonfinite fibres include (4) and (2,2); the effective double-line plane remains compulsory. Other kernel windows and global indexed coverage are open.",
-    "Coverage of all AS points by general finite fixed-module certificates or by arbitrary four-step ladders remains unproved.",
-    "Compute an actual finite endpoint and Koszul certificate in a currently unrecognized stable four-finite-edge branch; the commuting form is only sufficient and has a proved PI limitation."
+    "In the forced conic-pencil strata, use the two fibres Q and 2d0+roots and their common bisection l, with old kernel degrees PQ=1 and Pl=1 or 2, to decide which of the five nonfinite values can occur at the common rank-one vertex. Treat the remaining short-chain and two distinct axis value cases. Other degree-17 windows and global indexed coverage remain open."
   ],
   "tex": {
-    "result": "NOT_PERFORMED_IN_THIS_ENVIRONMENT",
-    "scope": "lualatex.fmt and ltjsarticle.cls are unavailable in this environment; targeted TeX source checks passed.",
-    "last_upstream_compilation": {
-      "source_commit": "f631e049a8956659a457f89a92f76cf2f868e689",
-      "reported_result": {
-        "result": "PASS",
-        "pages": {
-          "nc-p3": 2073,
-          "plan_ja": 29,
-          "notes_ja": 87
-        },
-        "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
-      }
-    }
+    "result": "PASS",
+    "pages": {
+      "nc-p3": 2086,
+      "plan_ja": 29,
+      "notes_ja": 87
+    },
+    "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
   },
   "not_performed": [
     "Formal proof verification",
