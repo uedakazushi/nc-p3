@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact dimensions for derived four-step and higher-degree flag certificates.
 
-2026-12-01 / v2. Requires SymPy. These checks do not replace the general proofs
+2026-12-01 / v3. Requires SymPy. These checks do not replace the general proofs
 of heart concentration, exact sequences, regularity, or existence of the maps.
 The added Koszul checks verify actual multigraded differentials in the
 commutative polynomial example, not just Euler characteristics.
@@ -127,5 +127,29 @@ for r in (1, 2, 3):
                 assert h0 == 0
     print(f"PASS r={r}: {4*r} states, degree-{q} monomial counts, terminal multiplicity {256*r**3}")
     print(f"PASS r={r}: all four Koszul slices, seven corner offsets, no higher homology; last slice acyclic")
+
+# Elliptic finite-type certificate: the fourth column is a moving point
+# family, not one fixed point module. These identities check dimensions
+# and multiplicities only; the actual short exact sequences and the
+# non-torsion motion of the family are proved in the manuscript.
+elliptic_N = sp.Matrix([16, 12, 8, 4])
+delta = sp.ones(4, 1)
+elliptic_G1 = (P - sp.eye(4)) * v_B
+elliptic_G2 = (P - sp.eye(4)) * elliptic_G1
+elliptic_factors = [s + shift for s in range(4) for shift in (8, 6, 6, 4)]
+elliptic_factor_dims = [sp.Matrix([4 * (k - t) for t in range(4)])
+                        for k in elliptic_factors]
+assert sum(elliptic_factor_dims, sp.zeros(4, 1)) == elliptic_G2
+assert len(elliptic_factors) == 16
+assert sum(4 * (k - 4) for k in elliptic_factors) == 224
+assert elliptic_G2 == 16 * elliptic_N + 224 * delta
+assert (P - sp.eye(4)) * elliptic_N == 16 * delta
+assert P * delta == delta
+elliptic_M = sp.Matrix.hstack(v_B, elliptic_G1, elliptic_N, delta)
+elliptic_A = sp.Matrix([[1, 0, 0, 0], [1, 1, 0, 0],
+                       [0, 16, 1, 0], [0, 224, 16, 1]])
+assert elliptic_M * elliptic_A == P * elliptic_M
+print("PASS elliptic moving-family dimensions: three fixed modules, 16 N factors and 224 point factors")
+print("Scope: point family moves under F; this is not a finite fixed-module certificate.")
 
 print("All derived-ladder and higher-degree flag dimension checks passed.")

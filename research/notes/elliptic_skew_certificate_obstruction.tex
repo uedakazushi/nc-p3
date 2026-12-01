@@ -1,0 +1,139 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{楕円移動上の半線形行列とスカラー交換の成長障害}
+\label{sec:elliptic-skew-certificate-obstruction}
+無限位数の楕円移動を伴う行列環では、同じ正次数のスカラー交換元が生成する代数の
+各次数の次元は一様有界になる。この補題は対角元に限らず、全行列成分を扱う。
+以下は直接証明した補助結果であり、文献上の新規性は未確認である。
+Sklyanin枝に対する、一般の有限固定加群証明書まで排除するより強い主張は
+\path{sections/elliptic_quotient_filtration_obstruction.tex}に置き、その証明をここへ重複しない。
+
+\paragraph{楕円移動の有理固有関数。}
+$k$を代数閉体、$E/k$を滑らかな射影楕円曲線、$K=k(E)$とする。
+$\sigma$は無限位数の点による平行移動から誘導された$K$の自己同型とする。
+任意の$m>0$について
+\begin{equation}
+ \sigma^m(f)=cf,\quad f\in K^\times,\quad c\in k^\times
+ \quad\Longrightarrow\quad f\in k^\times,\quad c=1.
+ \label{eq:elliptic-skew-rational-eigenfunction}
+\end{equation}
+実際、$\operatorname{div}(f)$の有限な台は平行移動の$m$乗で保たれる。
+その移動には有限軌道がないので、台は空である。
+射影整曲線上の零点も極もない有理関数は定数となる。
+特に$K^{\sigma^m}=k$である。
+
+\paragraph{差分固定空間の次元。}
+$\theta$を$K$の自己同型で$K^\theta=k$を満たすものとし、
+$V$を$K$上$N$次元、$U:V\to V$を可逆な$\theta$半線形写像とする。
+このとき$\dim_kV^U\le N$である。
+もし$k$上独立な固定ベクトルが$K$上従属なら、最短の従属関係を取り、
+一係数を一に正規化する。それへ$U$を施した関係との差は、より短い従属関係である。
+最短性により全係数が$\theta$で固定され、元の関係が$k$上の従属関係となって矛盾する。
+
+\paragraph{半線形行列補題。}
+$d,s\ge1$とし、$K[t,t^{-1};\sigma]$の規約を$tf=\sigma(f)t$とする。
+$Z_1,\ldots,Z_s\in\operatorname{Mat}_d(K)t$が
+\begin{equation}
+ Z_jZ_i=\alpha_{ji}Z_iZ_j\qquad(i<j),\qquad\alpha_{ji}\in k^\times
+ \label{eq:elliptic-skew-matrix-relations}
+\end{equation}
+を満たすとする。$R=k\langle Z_1,\ldots,Z_s\rangle$を各$Z_i$の次数が一となるように
+次数付けすれば、全ての$n\ge0$について
+\begin{equation}
+ \dim_kR_n\le d^{s+1}.
+ \label{eq:elliptic-skew-bounded-hilbert}
+\end{equation}
+$Z_i$の非零性・可逆性は仮定しない。
+
+\paragraph{証明。}
+$Z_i=A_it$を$K^d$上の半線形写像$v\mapsto A_i\sigma(v)$と見る。
+一つの半線形写像$Z$についても核・像の次元列は有限回で安定するので、
+\[
+ K^d=\ker Z^d\oplus\operatorname{im}Z^d
+\]
+というFitting分解が成立する。例えば両部分の交わりの元を$Z^dv$と書くと、
+$Z^{2d}v=0$と核の安定性から$Z^dv=0$になる。
+式\eqref{eq:elliptic-skew-matrix-relations}により、各核と各像は他の全ての$Z_j$で保たれる。
+従って各$Z_i$についてこの分解を繰り返し、共通不変なブロックの直和へ分けられる。
+次元$e$の各ブロック上では、各$Z_i$は可逆か、$Z_i^e=0$を満たす。
+
+一つのブロックを固定する。可逆な$Z_i=A_i\sigma$、$Z_j=A_j\sigma$について
+\[
+ A_j\sigma(A_i)=\alpha_{ji}A_i\sigma(A_j)
+\]
+の行列式を取ると、$f=\det(A_i)/\det(A_j)$に対し
+$\sigma(f)=\alpha_{ji}^{e}f$となる。
+式\eqref{eq:elliptic-skew-rational-eigenfunction}から$\alpha_{ji}^{e}=1$である。
+
+少なくとも一つ可逆な生成元があれば、それを$Z_0$と呼ぶ。
+可逆な生成元だけを使う長さ$n$の語$P$は$Z_0^e$と可換する。
+$PZ_0^{-n}$は$K$線形で、やはり$Z_0^e$と可換するので、
+\[
+ PZ_0^{-n}\in\{X\in\operatorname{End}_K(K^e):Z_0^eXZ_0^{-e}=X\}.
+\]
+右辺は$e^2$次元の$K$空間上の可逆な$\sigma^e$半線形写像の固定空間であり、
+前段落から$k$次元は$e^2$以下である。
+従って可逆な生成元による長さ$n$の語の線形包は、$n$によらず$e^2$次元以下となる。
+
+冪零な生成元の個数を$\ell$とする。
+全ての語は非零スカラーを除いて、冪零生成元の順序付き単項式と可逆生成元の語との積へ並べ替えられる。
+冪零生成元の各指数は$0,\ldots,e-1$だけ考えればよく、その単項式は$e^\ell$個以下である。
+従ってこのブロックの次数$n$部分は$e^{\ell+2}\le e^{s+1}$次元以下である。
+可逆生成元が一つもなければ全ての指数が$e$未満となり、代数全体が$e^s$次元以下である。
+
+各次数の斉次半線形写像はその係数行列で一意に決まり、共通不変ブロックへの制限も単射である。
+従ってブロック次元を$e_b$とすれば
+\[
+ \dim_kR_n\le\sum_b e_b^{s+1}
+       \le\left(\sum_b e_b\right)^{s+1}=d^{s+1}
+\]
+を得る。\hfill$\square$
+
+同じ補題は、共通次数$r>0$の元$Z_i\in\operatorname{Mat}_d(K)t^r$にも、
+$\sigma$を$\sigma^r$へ替えて適用できる。
+その生成代数は$r$の倍数以外で零であり、倍数の次数別次元は同じ上界を持つ。
+
+\paragraph{次数付き商に対する条件付き帰結。}
+$\Pi$を局所有限な非負次数付き代数とし、次数を保つ全射$\Pi\twoheadrightarrow\overline\Pi$と
+次数付き単射
+\[
+ \overline\Pi\hookrightarrow\operatorname{Mat}_d(K[t,t^{-1};\sigma])
+\]
+があり、$\dim_k\overline\Pi_n$が非有界であるとする。
+このとき同じ正次数$r$の有限個のスカラー交換元$z_i$が生成する部分代数上で、
+$\Pi$が有限左加群になることはない。
+実際、その像の生成代数の次数別次元は前補題で一様有界である。
+有限左生成元を同次に選べば、その有限個の次数移動の和で
+$\dim_k\overline\Pi_n$も一様有界となり、矛盾する。
+従って本文\texttt{thm:skew-return-finite-certificate}の戻り環が上の商を持つ場合、
+どの$r$についても$\mathcal Q_r$型の証明書は存在しない。
+
+\paragraph{四層の折り畳みにおける全行列成分。}
+上の商を検証するための具体形も記す。
+$C=B(E,\mathcal L,\tau)$を楕円曲線のtwisted homogeneous coordinate ringとし、
+$\deg\mathcal L=4$、$\tau$は無限位数の平行移動とする。
+有理自明化により$C\hookrightarrow K[u,u^{-1};\tau]$とし、$u$の次数を一とする。
+四層の折り畳みの戻り次数$n$部分を
+\[
+ (\mathcal R_n)_{ts}=C_{4n+t-s},\qquad 0\le s,t\le3
+\]
+と定め、負次数の$C$を零とする。
+行列積により$\mathcal R$は次数付き代数である。
+対角行列$D=\operatorname{diag}(1,u,u^2,u^3)$による共役は
+\begin{equation}
+ (D^{-1}MD)_{ts}=\tau^{-t}(b_{ts})u^{4n}
+ \quad\text{if }M_{ts}=b_{ts}u^{4n+t-s}
+ \label{eq:elliptic-skew-fold-conjugation}
+\end{equation}
+を与える。従って$v=u^4$と置くと、$\mathcal R$は
+$\operatorname{Mat}_4(K[v,v^{-1};\tau^4])$へ戻り次数を保って埋め込まれる。
+$n\ge1$ではRiemann--Rochから
+\[
+ \dim_k\mathcal R_n=\sum_{s,t=0}^3 4(4n+t-s)=256n
+\]
+となる。
+ゆえにcanonicalな戻り環からこの\emph{全行列}折り畳みへの次数付き全射を確認できれば、
+前段落の障害が適用される。零番隅だけへ制限して、任意の$z_i$がそこを保つとは推論しない。
+Sklyaninの場合のcanonicalな関手・商の同定と、より強い有限固定加群の不存在は、
+冒頭に挙げた主原稿の節を参照する。
+このノートから有限四辺の未解決領域における証明書の不存在は推論しない。

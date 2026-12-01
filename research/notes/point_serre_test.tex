@@ -1,5 +1,5 @@
 % !TeX root = ../notes_ja.tex
-% 2026-12-01 / v1
+% 2026-12-01 / v2
 \subsection{有限点枝でのinverse Serreの純粋性と周期加群必要条件の限界}
 \label{sec:point-serre-test}
 
@@ -164,6 +164,38 @@ $B$が3-representation infiniteであるとは限らない。
 既述の\texttt{thm:finite-cut-point-pairings}から従う。
 従ってこの反例では、二十個の三次元球面的対象を持つことまで成立する。
 異点間のExt消滅や、それらの直和の忠実性はこの反例について主張しない。
+
+\paragraph{既知の非AS有理標本は最初の反復検査を通る.}
+\path{computations/verify_binary_linear_complex.py}に置かれた有理数の
+$6\times4$行列からの標本について、
+\path{scripts/check_binary_serre_obstruction.py}で$F(B)$の全十六成分を計算した。
+既存の\texttt{CutExt}と\texttt{PathRow}をそのまま使い、入力と複体の二乗零を
+$\mathbb Q$上で確認したうえで、有限体上の階数を有理階数の下界に用いた。
+その下界と二乗零からの上界が一致する場合に限り有理階数を確定し、
+有限体の階数不足を有理数上の障害と取り違えない。
+
+全成分で第零・第一・第二Extは零であり、第三Extの次元表は
+行を始点、列を切断の終点として
+\[
+ \begin{pmatrix}
+ 35&56&84&120\\
+ 20&35&56&84\\
+ 10&20&35&56\\
+ 4&10&20&35
+ \end{pmatrix}
+\]
+となった。この表の転置は、上記の前向き頂点規約で厳密に$P_FC$と一致する。
+特に$\mathbf d(B)=(1,5,15,35)^T$から
+$\mathbf d(FB)=(69,121,195,295)^T$を得て、$F(B)$は通常の加群である。
+最大の四項複体は項次元$(120,1040,2400,1600)$、微分階数$(120,920,1480)$である。
+
+この標本の非AS性は、\texttt{thm:binary-linear-complex}と
+\texttt{thm:single-binary-edge-obstruction}の三文字ブロックの増大機構による。
+従って最初の純粋性検査の成功はAS認証に十分でなく、最初の失敗は第二反復以降にある。
+今回$F^2(B)$全体の純粋性や最初の失敗の反復数を確定したわけではない。
+この計算で二十点の被約性・四辺のグラフの有限性を再計算したとも扱わない。
+通常のcheckoutでは\texttt{python3 scripts/check\_binary\_serre\_obstruction.py}で
+第一反復の全十六成分を再現する。依存はSymPyと上記既存計算モジュールである。
 
 \paragraph{現行方針への帰結と検証範囲.}
 四辺有限な候補の認証では、周期的な点を新たに探す段階は不要である。

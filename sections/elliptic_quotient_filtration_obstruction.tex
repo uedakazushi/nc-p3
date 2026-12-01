@@ -1,0 +1,417 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-01 / v1
+\section{無限位数の楕円商による有限固定filtrationの障害}
+\label{sec:elliptic-quotient-filtration-obstruction}
+
+有限個の固定加群によるfiltrationは、全AS対象を覆う十分証明書にはならない。
+本節では、無限位数の平行移動を持つ通常の四次元Sklyanin代数を反例として示す。
+使うのは楕円商への導来制限であり、証明書の四元が可換か、スカラー量子可換かには依存しない。
+既知のAS性からこの反例を構成するので、未認証候補の正則性を先に仮定してはいない。
+
+\paragraph{固定加群の有限証明書.}
+$B$を有限次元代数、$F$を$D^b(\operatorname{mod}B)$の三角自己同値とする。
+通常の加群$N_1,\ldots,N_s$について、$\operatorname{Filt}(N_1,\ldots,N_s)$は
+各商がいずれかの$N_i$と同型である有限filtrationを持つ加群の圏を表す。
+ここでいう有限固定filtration証明書は
+\begin{equation}
+ B\in\operatorname{Filt}(N_1,\ldots,N_s),\qquad
+ FN_i\in\operatorname{Filt}(N_1,\ldots,N_s)\quad(1\le i\le s)
+ \label{eq:elliptic-obstruction-fixed-certificate}
+\end{equation}
+を満たす有限個の加群である。零加群は除いてよい。
+標準二窓でこの条件を満たす軌跡が前節までの$\Sigma_s$である。
+
+\begin{proposition}[周期対象を持たない像による障害]
+\label{prop:elliptic-obstruction-abstract}
+$K_0(B)$の単純加群基底での$F$の作用を$P$とし、ある$d\ge0$に対して
+$P^n$の各成分が$O((n+1)^d)$であると仮定する。
+三角圏$\mathcal D$、その三角自己同値$\mathcal T$、三角関手
+\[
+ \Psi:D^b(\operatorname{mod}B)\longrightarrow\mathcal D
+\]
+が次を満たすとする。
+\begin{enumerate}
+ \item $\Psi F\simeq\mathcal T\Psi$。
+ \item $\Psi(B)\ne0$。
+ \item $h>0$と$X\in\mathcal D$について、$\mathcal T^hX\simeq X$なら$X=0$。
+\end{enumerate}
+このとき式\eqref{eq:elliptic-obstruction-fixed-certificate}を満たす有限個の加群は存在しない。
+\end{proposition}
+\begin{proof}
+そのような非零加群$N_1,\ldots,N_s$が存在すると仮定する。
+それぞれの$FN_i$のfiltrationを一つ固定し、$N_j$が商に現れる回数を$a_{ji}$と置く。
+$A=(a_{ji})$は非負整数行列である。
+$N_j$の組成因子の多重度列を$\mathbf d_j$とし、
+$M=(\mathbf d_1\ \cdots\ \mathbf d_s)$と置けば
+\begin{equation}
+ MA=PM,\qquad MA^n=P^nM\quad(n\ge0).
+ \label{eq:elliptic-obstruction-multiplicity}
+\end{equation}
+各$FN_i$が通常の加群であることと三角関手の完全性から、
+$F$は$\operatorname{Filt}(N_1,\ldots,N_s)$をそれ自身へ送る。
+実際、短完全列から得る三角の両端を$F$で送ったものがheartに属すれば、
+中央項もheartに属し、その三角は短完全列となる。
+従って全ての$F^nN_i$は通常の加群であり、反復したfiltrationの多重度は$A^n$となる。
+
+$\mathbf 1$を全成分が一の列とする。全ての$N_j$は非零なので
+$\mathbf 1^T\mathbf d_j\ge1$であり、式\eqref{eq:elliptic-obstruction-multiplicity}から
+\[
+ 0\le\sum_j(A^n)_{ji}
+ \le(\mathbf 1^TMA^n)_i=(\mathbf 1^TP^nM)_i=O((n+1)^d).
+\]
+従って$A^n$の全成分は多項式で抑えられる。
+
+$a_{ji}$本の矢$i\to j$を持つ有限有向多重グラフを考える。
+有向閉路を含む強連結成分は、各矢の重みが一である単純有向閉路でなければならない。
+実際、そうでなければ、その成分のある頂点$v$から成分内へ出る矢に二つの選択がある。
+それぞれから$v$へ戻る道を付け、長さ$\ell_1,\ell_2$の二つの閉じた道を作る。
+前者を$\ell_2$回、後者を$\ell_1$回繰り返すと、同じ長さ$\ell_1\ell_2$で
+最初の矢が異なる二つの閉じた道が得られる。
+これらを自由に連結すれば$A^{n\ell_1\ell_2}$の$(v,v)$成分は$2^n$以上となり、矛盾する。
+各頂点から成分内へ出る矢がちょうど一本なら、強連結性により成分全体が一つの単純閉路である。
+
+強連結成分を縮約した有向非巡回グラフで、行き先のない成分から順に考える。
+既に処理した成分の全ての$\Psi(N_j)$が零であるとする。
+次の成分が自己ループのない一頂点$i$なら、$FN_i$の全filtration商の像は零なので
+$\mathcal T\Psi(N_i)=0$、従って$\Psi(N_i)=0$である。
+次の成分が長さ$h$の単純閉路なら、各$FN_i$のfiltration商のうち、
+像がまだ零と分かっていないものは閉路の次の頂点の加群一個だけである。
+filtrationの三角を順に使うと
+$\mathcal T\Psi(N_i)\simeq\Psi(N_{i'})$を得る。
+閉路を一周して$\mathcal T^h\Psi(N_i)\simeq\Psi(N_i)$となり、仮定によりこれも零である。
+有限個の成分について帰納すれば全ての$\Psi(N_i)$が零となる。
+最後に$B$のfiltrationへ$\Psi$を適用すると$\Psi(B)=0$となり、矛盾する。
+\end{proof}
+
+標準二窓の$F=\mathbf R\operatorname{Hom}_B(DB,-)[3]$では、
+式\eqref{eq:indexed-return-coxeter}と\eqref{eq:indexed-return-nilpotence}から
+$P=-CC^{-T}$、$(P-I)^4=0$である。
+従って
+\[
+ P^n=\sum_{a=0}^3\binom na(P-I)^a
+\]
+であり、上の命題の成長仮定を$d=3$で満たす。
+この数値的部分にはAS正則性を追加していない。
+
+\begin{lemma}[楕円曲線上の非周期性]
+\label{lem:elliptic-obstruction-no-periodic}
+$E$を滑らかな射影楕円曲線、$\sigma$を非捩れ点による平行移動、
+$\mathcal L$を正次数$\ell$の直線束とする。
+\[
+ \mathcal L_n=\mathcal L\otimes\sigma^*\mathcal L\otimes\cdots
+                  \otimes(\sigma^{n-1})^*\mathcal L,\qquad
+ \mathcal S(\mathcal F)=\sigma_*(\mathcal F\otimes\mathcal L)
+\]
+と置く。$D^b(\operatorname{coh}E)$で$\mathcal S^hX\simeq X$、$h>0$なら$X=0$である。
+\end{lemma}
+\begin{proof}
+$\sigma$は自己同型なので$\mathcal S$は$t$-完全な自己同値であり、
+\begin{equation}
+ \mathcal S^h(\mathcal F)=\sigma_*^h(\mathcal F\otimes\mathcal L_h),\qquad
+ \deg\mathcal S^h(\mathcal F)=\deg\mathcal F+h\ell\operatorname{rk}\mathcal F.
+ \label{eq:elliptic-obstruction-shift-degree}
+\end{equation}
+従って周期的なcoherent sheafの階数は零である。
+非零の階数零sheafの台は有限非空集合であり、周期性から$\sigma^h$で保たれる。
+その点のいずれかは$\sigma^{hN}$で固定されるが、非捩れ点による平行移動は
+どの正の冪も固定点を持たない。
+ゆえに周期的なcoherent sheafは零である。
+$\mathcal S$の$t$-完全性を各$H^i(X)$に適用すれば、有界複体についても従う。
+\end{proof}
+
+\paragraph{右THCR加群と次数移動.}
+次の規約のtwisted homogeneous coordinate ringを用いる。
+\begin{equation}
+ C=B(E,\mathcal L,\sigma)=\bigoplus_{n\ge0}H^0(E,\mathcal L_n),\qquad
+ a\cdot b=a\otimes(\sigma^n)^*b\quad(a\in C_n).
+ \label{eq:elliptic-obstruction-thcr}
+\end{equation}
+これはSmith--Staffordの\S3.2の規約である\cite{SmithStaffordSklyanin}。
+正次数の直線束は曲線上で$\sigma$-ampleなので、Artin--Van den Berghの同値は
+\[
+ \operatorname{coh}E\simeq\operatorname{qgr}C
+\]
+を与える\cite{ArtinVanDenBerghTHCR}。
+用いる定理の形はChirvasitu--Kanda--SmithのTheorem~2.4にも明記されている
+\cite{ChirvasituKandaSmithTHCR}。
+右加群の向きを明示すると、この同値は
+\[
+ \Gamma_*^{\mathrm{right}}(\mathcal F)
+   =\bigoplus_{n\ge0}H^0(E,\mathcal F\otimes\mathcal L_n),\qquad
+ m\cdot b=m\otimes(\sigma^n)^*b
+\]
+を$qgr$へ送ることで得られる。
+射影公式と$\mathcal L_{n+1}=\mathcal L\otimes\sigma^*\mathcal L_n$から、
+\[
+ H^0(E,\mathcal F\otimes\mathcal L_{n+1})
+ =H^0\bigl(E,\sigma_*(\mathcal F\otimes\mathcal L)\otimes\mathcal L_n\bigr).
+\]
+この等式は右作用とも整合するので、次数移動$(1)$は上の$\mathcal S$に対応する。
+特に$\deg\mathcal L=4$なら、$(4)$に対応する$\mathcal T=\mathcal S^4$は
+\begin{equation}
+ \mathcal T(\mathcal F)=\sigma_*^4(\mathcal F\otimes\mathcal L_4),\qquad
+ \deg\mathcal T(\mathcal F)=\deg\mathcal F+16\operatorname{rk}\mathcal F,
+ \quad\operatorname{Supp}\mathcal T(\mathcal F)=\sigma^4\operatorname{Supp}\mathcal F.
+ \label{eq:elliptic-obstruction-four-shift}
+\end{equation}
+
+\begin{theorem}[楕円商を持つ既知AS窓の有限固定証明書の不存在]
+\label{thm:elliptic-quotient-no-fixed-certificate}
+$k=\mathbb C$とし、$A$をHilbert級数$(1-t)^{-4}$を持つnoetherianな
+四次元Koszul AS正則代数で、Nakayama自己同型が恒等写像であるものとする。
+中心的な二次正則列$g_1,g_2$が存在し、
+\[
+ A/(g_1,g_2)\simeq B(E,\mathcal L,\sigma)
+\]
+となると仮定する。ただし$E$は滑らかな楕円曲線、$\deg\mathcal L=4$、
+$\sigma$は非捩れ点による平行移動とする。
+標準Beilinson切断$B=\operatorname{End}_{\operatorname{qgr}A}
+(\bigoplus_{s=0}^3\pi A(s))$はAS延長を持つが、全ての$s,r>0$について
+\begin{equation}
+ B\notin\Sigma_s,\qquad
+ B\notin\Lambda_r,\qquad B\notin\mathcal Q_r,\qquad B\notin\mathcal K_r.
+ \label{eq:elliptic-obstruction-all-fixed-loci}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$T_A=\bigoplus_{s=0}^3\pi A(s)$と置く。
+既知のAS正則性とOrlovのCorollary~2.7により
+\[
+ \Phi=\mathbf R\operatorname{Hom}(T_A,-):
+ D^b(\operatorname{qgr}A)\xrightarrow{\sim}D^b(\operatorname{mod}B)
+\]
+が得られ、$\Phi(T_A)=B_B$である\cite{OrlovSingularities}。
+Gorensteinパラメータは四であり、Nakayama自己同型が恒等なので
+projective Serre関手は$(-4)[3]$である
+\cite{YekutieliZhangSerre,ReyesRogalskiZhang}。
+従って本稿の$F=\mathbf R\operatorname{Hom}_B(DB,-)[3]$は幾何側の$(4)$に対応する。
+
+$C=A/(g_1,g_2)$とし、まず有限生成graded右加群の有界導来圏で
+$-\otimes_A^{\mathbf L}C$を通常の$A$-射影解消により定義する。
+$A$の有限大域次元と$C$のnoetherian性から、これは有界な有限生成右$C$加群複体へ移る。
+さらに中心正則列の左$A$自由Koszul解消
+\[
+ 0\longrightarrow A(-4)\longrightarrow A(-2)^{\oplus2}
+   \longrightarrow A\longrightarrow C\longrightarrow0
+\]
+は、有限次元右$A$加群$N$に対する$\operatorname{Tor}^A_i(N,C)$が
+全て有限次元で、$i>2$では零であることを示す。
+右$C$構造は最初の導来テンソル積から取り、この左自由解消はTorの幅と有限次元性の検証に用いる。
+有界複体についてもコホモロジーのfiltrationから同じ有限次元性が従う。
+
+従って、導来テンソル積に完全な商関手$\pi_C$を続けた関手は
+$D^b_{\mathrm{fd}}(\operatorname{gr}A)$を零へ送る。
+OrlovのLemmas~2.3,~2.4による
+\[
+ D^b(\operatorname{gr}A)/D^b_{\mathrm{fd}}(\operatorname{gr}A)
+   \simeq D^b(\operatorname{qgr}A)
+\]
+を用いて、三角関手
+\begin{equation}
+ \mathcal R:D^b(\operatorname{qgr}A)\longrightarrow D^b(\operatorname{qgr}C),
+ \qquad\mathcal R(\pi A(s))=\pi C(s)
+ \label{eq:elliptic-obstruction-restriction}
+\end{equation}
+を得る。この構成はgraded次数移動と自然に可換である。
+ここでtarget側の導来商の同値を仮定する必要はない。
+
+前段落のTHCR同値と$\mathcal R\Phi^{-1}$を合成して
+\[
+ \Psi:D^b(\operatorname{mod}B)\longrightarrow D^b(\operatorname{coh}E)
+\]
+を作る。式\eqref{eq:elliptic-obstruction-four-shift}により
+$\Psi F\simeq\mathcal S^4\Psi$であり、
+\[
+ \Psi(B)=\bigoplus_{s=0}^3\mathcal S^s\mathcal O_E\ne0.
+\]
+補題\ref{lem:elliptic-obstruction-no-periodic}によって
+$\mathcal S^4$には非零の正冪周期対象がない。
+標準Cartan行列の三次成長と命題\ref{prop:elliptic-obstruction-abstract}から
+$B\notin\Sigma_s$が全ての$s$で従う。
+残りは既証の
+$\mathcal K_r\subset\mathcal Q_r\subset\Lambda_r\subset\Sigma_{4r}$から従う。
+\end{proof}
+
+\paragraph{四次元Sklyanin代数への実際の適用.}
+通常の四次元Sklyanin代数$A(\alpha,\beta,\gamma)$を取り、
+$\alpha+\beta+\gamma+\alpha\beta\gamma=0$かつ
+$\alpha,\beta,\gamma\notin\{0,1,-1\}$とする。
+対応する滑らかな四次楕円曲線上の移動$\sigma$が非捩れである場合を考える。
+Smith--StaffordのProposition~2.5、\S2.10--2.14、Corollary~3.9、
+Theorems~5.4,~5.5は、楕円曲線と移動、二つの二次の中心元$g_1,g_2$による
+式\eqref{eq:elliptic-obstruction-thcr}の商、正則列、noetherian Koszul AS正則性を与える
+\cite{SmithStaffordSklyanin}。
+正則列であることはHilbert級数からも短く確かめられる。
+$A$がdomainなので$g_1\ne0$は正則であり、$\overline A=A/(g_1)$について
+\[
+ H_{\overline A}(t)=(1-t^2)H_A(t),\qquad
+ H_C(t)=(1-t^2)^2H_A(t)
+\]
+である。後式は$\dim C_n=4n$ $(n\ge1)$から従う。
+$g_2$の乗法完全列は
+\[
+ H_C(t)=(1-t^2)H_{\overline A}(t)
+   +t^2H_{\operatorname{ann}_{\overline A}(g_2)}(t)
+\]
+を与えるので、その零化加群は零となる。
+中心性により左右とも同じ結論になる。
+
+Bocklandt--Schedler--WemyssのProposition~7.1は、同じSklyanin代数に
+捩れのないsuperpotentialと自己双対な両側Koszul解消を与える。
+従って$A$は四次元Calabi--Yauであり、上の右捩れ規約でNakayama自己同型を恒等写像に取れる
+\cite{BocklandtSchedlerWemyss}。
+非捩れ移動を持つ例の存在も、Smith--Staffordの\S2.10--2.13の
+複素トーラスと点からのtheta表示で得られる。
+非捩れ点を選べば移動の全ての正冪が無固定点となり、
+通常の非退化なパラメータの範囲で上の仮定を満たす。
+従って定理\ref{thm:elliptic-quotient-no-fixed-certificate}は空の条件付き命題ではなく、
+既知の標準AS対象に実際に適用される。
+
+\begin{proposition}[三固定加群と楕円曲線上の移動する点族]
+\label{prop:elliptic-moving-family-certificate}
+定理\ref{thm:elliptic-quotient-no-fixed-certificate}の仮定のもとで、
+通常の加群$B,G_1,N$と、$E$上の平坦な右$B$加群族$\{P_p\}_{p\in E}$が存在し、
+これら全てのファイバーが生成する有限拡大閉包を$F$が保つ。
+従ってこの$B$は、$E$と三つの孤立点との非交和を母数とする有限型族のfiltration証明書を持つ。
+次元列は
+\begin{equation}
+ \mathbf d(B)=(35,15,5,1)^T,\quad
+ \mathbf d(G_1)=(260,180,116,68)^T,\quad
+ \mathbf d(N)=(16,12,8,4)^T,\quad
+ \mathbf d(P_p)=\delta.
+ \label{eq:elliptic-moving-family-dimensions}
+\end{equation}
+具体的に、$FB$は$B,G_1$を商とするfiltrationを持ち、
+$FG_1$は$G_1$一個、$N$十六個、点族のファイバー二百二十四個を商とするfiltrationを持つ。
+また$FN$は$N$一個と点族のファイバー十六個による拡大であり、
+$FP_p\simeq P_{\sigma^4(p)}$である。
+ここでは既知のAS性から証明書を構成している。
+\end{proposition}
+\begin{proof}
+THCR同値とrestriction of scalarsを合成した完全関手を
+$i_*:\operatorname{coh}E\to\operatorname{qgr}A$と書き、
+$L_k=\mathcal S^k\mathcal O_E$と置く。
+式\eqref{eq:elliptic-obstruction-restriction}の$\mathcal R$は、導来圏で$i_*$の左随伴である。
+この随伴は、graded tensor--restriction随伴を有限次元複体の商へ降ろすことで得られる。
+ここではtarget側にもその商表示を使ってよい。
+実際、中央正則列のchange of ringsは
+\[
+ \mathbf R\operatorname{Hom}_A(C,A)\simeq C(4)[-2],\qquad
+ \operatorname{Ext}_A^{j+2}(X,A)
+    \simeq\operatorname{Ext}_C^j(X,C)(4)
+\]
+を任意の右$C$加群$X$について与え、左側にも同じ式が成立する。
+従って$C$はGorensteinパラメータ零、入射次元二のAS--Gorenstein代数である。
+OrlovのLemmas~2.3,~2.4を$A,C$の双方に適用でき、
+tensorとrestrictionの随伴のunitとcounitが商に降下する。
+
+$0\le t\le3$に対し$\mathcal R(\pi A(t))=L_t$であるから、
+\begin{equation}
+ \mathbf R\operatorname{Hom}_{\operatorname{qgr}A}(\pi A(t),i_*\mathcal F)
+ \simeq\mathbf R\operatorname{Hom}_E(L_t,\mathcal F).
+ \label{eq:elliptic-moving-family-adjunction}
+\end{equation}
+$k\ge4$なら$L_t^\vee\otimes L_k$の次数は$4(k-t)>0$なので、その第一コホモロジーは零である。
+従って
+\[
+ N_k=\Phi(i_*L_k)\in\operatorname{mod}B,\qquad
+ \mathbf d(N_k)=4(k,k-1,k-2,k-3)^T.
+\]
+同様に$P_p=\Phi(i_*k(p))$も通常の加群で、次元列は$\delta$である。
+$T_E=\bigoplus_{t=0}^3L_t$とすれば、
+\[
+ P_p=\operatorname{Hom}_E(T_E,k(p))=(T_E^\vee)|_p.
+\]
+$B\to\operatorname{End}_E(T_E)$からの前合成が右$B$作用を与えるので、
+$T_E^\vee$自体が求める代数的な加群族である。
+各頂点成分は$L_t^\vee$という直線束であり、この族は$E$上平坦である。
+次数移動との整合性から
+\begin{equation}
+ FN_k\simeq N_{k+4},\qquad FP_p\simeq P_{\sigma^4(p)}.
+ \label{eq:elliptic-moving-family-shift}
+\end{equation}
+後者では一点上の非零一次元の直線束因子を同型で除いている。
+
+$N=N_4$と取る。$k>4$なら$L_4^\vee\otimes L_k$の次数は$4(k-4)$なので、
+Riemann--Rochにより非零切断が存在する。
+それが与える単射$L_4\hookrightarrow L_k$の余核は長さ$4(k-4)$のtorsion sheafであり、
+その組成因子は$k(p)$である。$k=4$には恒等写像を使う。
+式\eqref{eq:elliptic-moving-family-adjunction}の高次消滅から、$i_*$と$\Phi$を適用した列も短完全である。
+従って各$N_k$は$N$一個と点族のファイバー$4(k-4)$個によるfiltrationを持つ。
+特に$FN=N_8$には点因子が十六個現れる。
+
+次に、二つの四次切断を作るため中央正則列の冪を使う。
+$S=\mathbb C[u,v]$、$\deg u=\deg v=2$とし、$u,v$を$g_1,g_2$として$A$へ作用させる。
+$C$の斉次基底を$A$へ持ち上げたgraded部分空間を$V$とすると、
+次数についての帰納により$S\otimes V\to A$は全射である。
+正則列のHilbert級数等式$H_C=(1-t^2)^2H_A$から次数別次元も等しいので、この写像は同型となる。
+従って$A$は$S$上自由であり、$g_1^2,g_2^2$も正則列である。
+$S/(u^2,v^2)$の高次数単項式からのfiltrationに$-\otimes_S A$を適用すると、
+\[
+ Q=A/(g_1^2,g_2^2)
+\]
+には$C,C(-2),C(-2),C(-4)$を商とするgraded右$A$加群filtrationが得られる。
+
+\[
+ \mathcal M_1=\bigoplus_{s=0}^3\pi(A/g_1^2)(s+4),\qquad
+ \mathcal M_2=\bigoplus_{s=0}^3\pi Q(s+8)
+\]
+と置くと、$g_1^2$と$g_2^2$の乗法から
+\[
+ 0\longrightarrow T_A\longrightarrow T_A(4)\longrightarrow\mathcal M_1\longrightarrow0,
+ \qquad
+ 0\longrightarrow\mathcal M_1\longrightarrow\mathcal M_1(4)
+    \longrightarrow\mathcal M_2\longrightarrow0
+\]
+を得る。既知のAS性から$\Phi(T_A(4a))=F^aB$は$a\ge0$で通常の加群である。
+第一列とその四移動では、$\operatorname{Hom}(T_A,-)$が単射を保つため、
+その導来余核$G_1=\Phi(\mathcal M_1)$と$FG_1$も通常の加群となる。
+
+$Q$の上のfiltrationから$\mathcal M_2$の商は
+\[
+ i_*L_{s+8},\quad i_*L_{s+6},\quad i_*L_{s+6},\quad i_*L_{s+4}
+ \qquad(0\le s\le3)
+\]
+である。全ての添字が四以上なので、$\Phi$を適用すると通常の加群のfiltrationとなる。
+従って$G_2=\Phi(\mathcal M_2)$も通常の加群であり、実短完全列
+\begin{equation}
+ 0\longrightarrow B\longrightarrow FB\longrightarrow G_1\longrightarrow0,
+ \qquad
+ 0\longrightarrow G_1\longrightarrow FG_1\longrightarrow G_2\longrightarrow0
+ \label{eq:elliptic-moving-family-two-cuts}
+\end{equation}
+を得る。
+十六個の$N_k$をそれぞれ$N$と点因子に細分すると、点因子の総数は
+\[
+ \sum_{s=0}^3 4\bigl((s+8-4)+2(s+6-4)+(s+4-4)\bigr)=224
+\]
+となる。従って$G_2$の商は$N$十六個と点族のファイバー二百二十四個である。
+式\eqref{eq:elliptic-moving-family-dimensions}の$G_1$の次元列は
+$\mathbf d(G_1)=(P-I)\mathbf d(B)$から従い、残りは上で直接計算した。
+
+$B,G_1,N$と全ての$P_p$の有限拡大閉包を$\mathcal C$とする。
+構成した実filtrationと式\eqref{eq:elliptic-moving-family-shift}から各生成対象の$F$像は$\mathcal C$に入る。
+短完全列の両端を$F$で送ったものがheartに属すれば中央項もheartに属すので、
+filtrationに沿う帰納によって$F(\mathcal C)\subset\mathcal C$である。
+全ての$N'\in\mathcal C$について$FN'$が通常の加群となることは
+$\operatorname{Ext}_B^j(DB,N')=0$ $(j=0,1,2)$も含む。
+従って有限型族によるfiltration証明書の純粋性と閉性の双方が得られる。
+\end{proof}
+
+\paragraph{全分類の認証方針への帰結と範囲.}
+全標準AS対象が何らかの有限固定filtration証明書を持つ、という被覆命題は偽である。
+したがって$\Sigma_s$の可構成性を用いたコンパクト性だけで、全AS対象の一様な固定加群数を得る方針は使えない。
+これは他の形式の有限認証、AS軌跡の開性、一様な有限次数判定の不存在を意味しない。
+既証の量子枝・中心パラメータ枝における有限固定証明書はそのまま有効である。
+
+この反例の点対応は楕円曲線成分を持つ。
+有限四辺の未認証残余が$\Sigma_s$で覆えるかについては、本節から結論しない。
+また有限型の母数空間上を動く加群族を許す場合、有限個の固定頂点の多重度グラフは存在せず、
+上の強連結成分の帰納は適用できない。
+例えば$E$上のskyscraper sheaf全体は有限型の族をなし、
+$\mathcal S^4$で点が移動しても同じ族にとどまる。
+命題\ref{prop:elliptic-moving-family-certificate}は、同じSklyanin対象で
+三つの固定加群とこの移動する楕円族が実際に有限型証明書を与えることを示す。
+従って有限固定集合と有限型族の差は、認証方法の実際の適用範囲の差である。
+この有限型構成が全AS対象を覆うことは証明していない。
+本節の障害命題の先行研究上の新規性は未確認である。

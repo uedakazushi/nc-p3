@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "version": 1269,
+  "version": 1270,
   "date": "2026-12-01",
   "reviewed_input": {
-    "source_commit": "4b21a6ba276a5153ce72ffdc7bfa1ec9a2c845a1"
+    "source_commit": "a15ff7ee6fa33c05f5d00f9a9ed047b60de10e45"
   },
   "generation": {
     "result": "PASS",
-    "scope": "In the genus-four double-centre Du Val cubic-kernel window only three or four adjoint singularities and partitions (2,2) and (2,1,1) remain. No adjoint conic contracts in any partition. At three singularities the common axis vertex is nonfinite in both short partitions."
+    "scope": "In the genus-four double-centre Du Val cubic-kernel window only three or four adjoint singularities and partitions (2,2) and (2,1,1) remain. No adjoint conic contracts in any partition. At three singularities the common axis vertex is nonfinite in both short partitions. Integrated the exact-functor obstruction to every finite fixed-module filtration certificate, its non-torsion elliptic Sklyanin application, the auxiliary semilinear matrix growth lemma, and quantum gauge/PI distinction. Replaced full fixed-module coverage by the correct negative result while preserving conditional theorems and the separate four-finite-edge problem. The same elliptic examples admit an explicit certificate with three fixed modules and the moving E-family of points, proving a strict enlargement of the certification mechanism."
   },
   "checks": [
     {
@@ -489,44 +489,79 @@
     {
       "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
+    },
+    {
+      "command": "python3 scripts/check_filtration_growth_graph.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 scripts/check_derived_filtration.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 scripts/check_skew_koszul_return.py",
+      "result": "PASS",
+      "scope": "Exact rational quantum PBW differentials and contracting homotopies in all sixteen corners and four prefixes, cone maps and right B-linearity, and m=2 power coefficients; CY eta=2 and q=(2,3,5,7,11,13). F^4B was not recomputed."
+    },
+    {
+      "command": "python3 scripts/check_binary_serre_obstruction.py --module-dir /workspace/scratch/13ff2784d2e8/binary-serre-scratch",
+      "result": "PASS",
+      "scope": "All sixteen F(B) components over Q, using Q d^2=0 and exact modular rank lower bounds; known non-AS rational specimen. Executed by finite_detection; root read the code and result. No full F^2 claim."
+    },
+    {
+      "command": "targeted TeX input/reference/environment/bibliography checks; JSON parsing; Python AST; git diff --check",
+      "result": "PASS",
+      "scope": "Changed proof/notes/main inputs and new scripts; all tracked input paths resolved including sparse files."
     }
   ],
   "proof_review": {
-    "scope": "Three independent logical checks of scalar Koszul differential and cone maps, endpoint comparison, right auxiliary resolution and power filtration, PBW injectivity and one-sided noetherianity, the PI equivalence, and the general quantum right Nakayama convention. Concurrent geometric sources were read for current claims and handoff; their full dependencies were not re-audited.",
+    "scope": "Independent logical audits of multiplicity growth and SCC elimination, nonperiodic elliptic objects, source derived localization and finite-Tor restriction, right-module shift conventions, and the Sklyanin CY/central quotient inputs. The matrix growth lemma and quantum gauge distinction were reviewed separately. Full old geometric dependencies were not re-audited. The positive elliptic construction uses two central-quartic cuts, sixteen elliptic line-bundle factors, and point-divisor filtrations; purity and flatness are checked under known AS hypotheses. Both new statements were independently audited in their complete final source, including C AS-Gorenstein change of rings and derived adjunction; no required correction remained.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
   "open_mathematics": [
-    "For three adjoint singularities and two free pairs, resolve the two interior sources: with five values the common vertex receives the two priors or a prior and an adjoint singularity; with six values distinguish the B-prior vertex from the second interior source. Also analyze the single-pair and four-node short strata, with all adjoint conics now excluded. Other kernel cases and full indexed classification remain open."
+    "For three adjoint singularities and two free pairs, resolve the two interior sources: with five values the common vertex receives the two priors or a prior and an adjoint singularity; with six values distinguish the B-prior vertex from the second interior source. Also analyze the single-pair and four-node short strata, with all adjoint conics now excluded. Other kernel cases and full indexed classification remain open.",
+    "Full indexed classification and AS recognition outside the known branches remain incomplete.",
+    "Full fixed-module coverage is disproved. Coverage on the remaining four-finite-edge stratum, moving finite-type family coverage, and general finite AS recognition remain open; general Lambda_r multiples closure remains unproved.",
+    "An explicit stable four-finite-edge representative outside the recognized charts must be constructed before applying the finite endpoint test; the surveyed existing explicit samples did not provide a new unknown input."
   ],
   "tex": {
-    "result": "PASS",
-    "pages": {
-      "nc-p3": 2105,
-      "plan_ja": 30,
-      "notes_ja": 87
-    },
-    "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
+    "result": "NOT_PERFORMED_IN_THIS_ENVIRONMENT",
+    "scope": "lualatex.fmt and ltjsarticle.cls remain unavailable; targeted source input, reference, bibliography and environment checks are performed separately.",
+    "last_upstream_compilation": {
+      "source_commit": "a15ff7ee6fa33c05f5d00f9a9ed047b60de10e45",
+      "reported_result": {
+        "result": "PASS",
+        "pages": {
+          "nc-p3": 2105,
+          "plan_ja": 30,
+          "notes_ja": 87
+        },
+        "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
+      }
+    }
   },
   "not_performed": [
     "Formal proof verification or novelty certification",
     "Complete independent audit of all existing classification proofs",
     "Computation of F^4B on an unrecognized candidate or certification of a new AS branch",
-    "Final full LuaLaTeX compilation in this environment"
+    "Final full LuaLaTeX compilation in this environment",
+    "Full F^2(B) purity or identification of the first failing iterate for the binary calibration; recomputation of its finite point geometry"
   ],
   "concurrent_work": {
-    "scope": "Fetched and integrated the latest Cloud main before editing; preserved its geometric proof sources and immediate_next_action. No Cloud task was stopped."
+    "scope": "Fetched and rebased onto Cloud main a15ff7ee6fa33c05f5d00f9a9ed047b60de10e45; preserved every Cloud geometric source and its current immediate_next_action. Read the new theorem statements and handoff for their scope without repeating the full dependency audits. No Cloud task was stopped."
   },
   "hub_update": {
     "scope": "Project save and both hub readbacks are separate operations; perform after the project checkpoint."
   },
   "check_provenance": {
-    "inherited_from": "4d8dc243593e2b6cd65ac08fa57975554fe0bf67",
+    "inherited_from": "a15ff7ee6fa33c05f5d00f9a9ed047b60de10e45",
     "performed_in_this_checkpoint": [
-      "python3 scripts/check_skew_koszul_return.py",
       "python3 scripts/check_derived_filtration.py",
+      "python3 scripts/check_binary_serre_obstruction.py (all sixteen components, executed by finite_detection)",
+      "independent 4-by-4 Coxeter/Cartan verification for the binary specimen",
       "targeted TeX input/reference/environment and bibliography checks",
-      "JSON parsing",
+      "JSON parsing and changed Python syntax checks",
       "git diff --check"
     ],
     "scope": "Other existing check entries are inherited records, not reruns in this environment. The final source checks are recorded only after execution."

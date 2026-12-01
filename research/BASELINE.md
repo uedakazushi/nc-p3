@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v27
+# 依存・一次文献・証明位置 — 2026-12-01 / v28
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -17,10 +17,21 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 ## 有限型filtration証明書の可構成性
 
-全幾何学的AS点の有限証明書による被覆と一様な生成元数・bar次数の同値には、Stacks Project, Lemma 5.23.2, Tag 0901, https://stacks.math.columbia.edu/tag/0901 のconstructible topologyの準コンパクト性を用いる（2026-12-01本文確認）。普遍Q空間から複素数への移送は有限係数体と証明書入射の幾何学的非空性によって本文で証明した。四段cone梯子の端点純粋性・通常加群による入射表示と、高次正規旗の実切断・中心固定・冪への置換は新ノートの直接証明に置く。一般の全存在および新規性は未確認。
+全幾何学的AS点の有限証明書による被覆と一様な生成元数・bar次数の同値には、Stacks Project, Lemma 5.23.2, Tag 0901, https://stacks.math.columbia.edu/tag/0901 のconstructible topologyの準コンパクト性を用いる（2026-12-01本文確認）。普遍Q空間から複素数への移送は有限係数体と証明書入射の幾何学的非空性によって本文で証明した。四段cone梯子の端点純粋性・通常加群による入射表示と、高次正規旗の実切断・中心固定・冪への置換は新ノートの直接証明に置く。全標準空間での有限固定加群証明書の全存在は、下記の楕円商の反例により否定される。条件付き同値と構成の新規性は未確認。
 
 2026-12-01に Stacks Project の Theorem 29.23.3, Tag 054K, https://stacks.math.columbia.edu/tag/054K と §5.16, Tag 053X, https://stacks.math.columbia.edu/tag/053X の本文を確認した。前者は有限表示・準コンパクト射の可構成像、後者は Noether 空間上の可構成集合を扱う。
-`research/notes/finite_type_filtration.tex` では、有限型加群族の商を持つ旗の入射、低次Extの被約階数層、悪いファイバーの可構成像から認証軌跡を構成する。一般点を含む可構成集合が非空開集合を含むことは直接証明した。パラメータ空間の固有性は不要で、全AS対象の被覆は未証明である。固定生成元数に対する可構成性は `research/notes/filtration_growth_graph.tex` の実filtrationによる一様次元上界も使う。一般論や本適用の新規性は確定していない。
+`research/notes/finite_type_filtration.tex` では、有限型加群族の商を持つ旗の入射、低次Extの被約階数層、悪いファイバーの可構成像から認証軌跡を構成する。一般点を含む可構成集合が非空開集合を含むことは直接証明した。パラメータ空間の固有性は不要で、有限型の移動する族による全AS被覆は未証明である。有限個の固定加群による全AS被覆とは区別し、後者は楕円商の反例により否定された。固定生成元数に対する可構成性は `research/notes/filtration_growth_graph.tex` の実filtrationによる一様次元上界も使う。一般論や本適用の新規性は確定していない。
+
+## 楕円商による全有限固定証明書への障害
+
+`sections/elliptic_quotient_filtration_obstruction.tex` に多項式成長と強連結成分による抽象障害、有限Tor幅の楕円商への導来制限、楕円曲線上の非周期性、四次元Sklyanin例への適用を証明した。既知AS性を利用する方法の反例であり、新しいAS枝の認定ではない。四辺有限残余の被覆や一般の有限認識の不存在を結論しない。`research/notes/elliptic_skew_certificate_obstruction.tex` は独立の半線形行列成長補題と条件付き商障害を保持する。両障害の文献上の新規性は未確定。同じ主節に、三固定加群と楕円曲線上の点加群族による実filtration証明書を構成する。これは既知AS性と中央正則列を利用した実現であり、任意の候補に対する無仮定の認識ではない。実列の証明は本文、16個・224個の因子とCartan次元の検算は `scripts/check_derived_filtration.py` に置く。
+
+2026-12-01に次の本文を確認した。
+
+- Smith–Stafford, *Regularity of the four dimensional Sklyanin algebra*, Compositio Math. 83 (1992), 259–289, https://numdam.org/item/CM_1992__83_3_259_0.pdf 。§2.10–2.13の複素トーラス上の移動、§3.2の積規約、Corollary 3.9の中央二次商、Theorem 5.4(iii)の正則列、Theorem 5.5のKoszul・AS・noetherian domain性を用いる。
+- Bocklandt–Schedler–Wemyss, *Superpotentials and higher order derivations*, J. Pure Appl. Algebra 214 (2010), 1501–1522, doi:10.1016/j.jpaa.2009.07.013, https://arxiv.org/pdf/0802.0162 。Proposition 7.1の捩れのないsuperpotentialと四次元Calabi–Yau性を用いる。
+- Orlov, https://arxiv.org/pdf/math/0503632 のLemmas 2.3, 2.4とCorollary 2.7。sourceの導来局所化とtilting同値を用い、target側の導来局所化を追加仮定しない。
+- Artin–Van den Bergh, *Twisted homogeneous coordinate rings*, J. Algebra 133 (1990), 249–271, doi:10.1016/0021-8693(90)90269-T。書誌は著者publication listで確認したが、原論文本文は取得できていない。同値の定式化はChirvasitu–Kanda–Smith, *Maps from Feigin and Odesskii's elliptic algebras to twisted homogeneous coordinate rings*, Forum Math. Sigma 9 (2021), doi:10.1017/fms.2020.60, https://arxiv.org/pdf/1908.06525v3 の§2.3, Proposition 2.2, Theorem 2.4（AVのTheorems 1.3, 1.4を明記）の研究論文本文で照合した。右加群のΓと次数移動 σ_*(−⊗L) は本稿で直接算出し、左右規約を混同しない。
 
 ## 正規一次旗と Nakayama 軌道
 

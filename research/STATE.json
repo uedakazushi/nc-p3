@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1269,
+  "version": 1270,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11882,7 +11882,7 @@
     {
       "id": "finite_type_filtration_constructibility",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Finite-type locally free module families with low-Ext vanishing, F-filtration closure and B in their finite extension closure certify 3-representation infinitude. For a specified relative finite-type family, the certification locus is constructible by flag incidence, reduced rank stratification and Chevalley. Generic certificates over the generic residual field spread to a nonempty open; parameter-space properness is unnecessary. With standard Cartan matrix, the locus Sigma_s admitting at most s fixed generators is constructible using the growth-graph dimension bound. Coverage of all AS objects, bounded s, and stabilization of Sigma_s remain unproved.",
+      "statement": "Finite-type locally free module families with low-Ext vanishing, F-filtration closure and B in their finite extension closure certify 3-representation infinitude. For a specified relative finite-type family, the certification locus is constructible by flag incidence, reduced rank stratification and Chevalley. Generic certificates over the generic residual field spread to a nonempty open; parameter-space properness is unnecessary. With standard Cartan matrix, the locus Sigma_s admitting at most s fixed generators is constructible using the growth-graph dimension bound. Full fixed-module coverage is false by the elliptic quotient obstruction. Coverage by moving finite-type families and stabilization of Sigma_s remain separate open questions.",
       "proof": "research/notes/finite_type_filtration.tex",
       "verification": [
         "Independent logical audit of flag incidence, bar base change, bad-fibre images and fixed-generator parameter schemes; no formal verification"
@@ -11927,7 +11927,7 @@
     {
       "id": "finite_filtration_uniform_coverage",
       "status": "proved_conditional_equivalence",
-      "statement": "On the finite-type standard two-window space, coverage of all geometric AS points by finite fixed-module filtration certificates is equivalent to AS=Sigma_s0=U_N0 for some uniform generator count and finite bar cutoff. Constructible compactness gives both bounds. For the universal Q-space, existence for every complex AS window suffices by finite coefficient fields and base-change invariant certificate incidence. The coverage hypothesis and numerical bounds remain unproved.",
+      "statement": "On the finite-type standard two-window space, coverage of all geometric AS points by finite fixed-module filtration certificates is equivalent to AS=Sigma_s0=U_N0 for some uniform generator count and finite bar cutoff. Constructible compactness gives both bounds. For the universal Q-space, existence for every complex AS window suffices by finite coefficient fields and base-change invariant certificate incidence. The coverage hypothesis is false on the full standard space by the non-torsion elliptic Sklyanin example; retain the equivalence on finite-type subspaces where coverage can be established.",
       "proof": "research/notes/finite_type_filtration.tex",
       "verification": [
         "Independent logical audit of constructible compactness and complex-field transfer"
@@ -12075,7 +12075,7 @@
     {
       "id": "skew_return_powers_and_quantum_parameters",
       "status": "proved",
-      "statement": "The skew certificate locus Q_r is constructible and Q_r is contained in Q_mr via z_i^m and alpha_ji^(m^2). A right quantum-polynomial quotient filtration yields real module filtrations with m^j factors. Every nonzero six-parameter quantum polynomial Beilinson cut belongs to Q_1, with alpha_ji=q_ij^16*(mu_i/mu_j)^4. General Lambda_r multiples closure and global coverage remain open.",
+      "statement": "The skew certificate locus Q_r is constructible and Q_r is contained in Q_mr via z_i^m and alpha_ji^(m^2). A right quantum-polynomial quotient filtration yields real module filtrations with m^j factors. Every nonzero six-parameter quantum polynomial Beilinson cut belongs to Q_1, with alpha_ji=q_ij^16*(mu_i/mu_j)^4. General Lambda_r multiples closure remains open; global fixed-module coverage is false by the elliptic quotient obstruction, while coverage on the unresolved finite-edge stratum remains open.",
       "proof": "sections/skew_koszul_return_certificate.tex",
       "verification": [
         "Independent proof audit including right Nakayama twist and the absence of twists in augmentation factors",
@@ -12162,6 +12162,53 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_three_singular_split.py"
       ]
+    },
+    {
+      "id": "elliptic_quotient_no_fixed_certificate",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a finite-dimensional algebra with polynomially growing K0 action, an F-equivariant exact functor with nonzero image of B into a category without nonzero positive-power periodic objects obstructs every finite fixed-module filtration certificate. Central-regular derived restriction to a non-torsion elliptic THCR gives such a functor for standard CY4 Sklyanin cuts. These known AS examples lie outside every Sigma_s, Lambda_r, Q_r and K_r. This disproves full fixed-module coverage, not recognition by other finite certificates or coverage on the four-finite-edge stratum.",
+      "proof": "sections/elliptic_quotient_filtration_obstruction.tex",
+      "verification": [
+        "Independent logical review of polynomial multiplicity growth, SCC elimination, bounded derived restriction, right shift and elliptic rank/degree/support obstruction; no formal proof verification"
+      ]
+    },
+    {
+      "id": "elliptic_semilinear_skew_growth",
+      "status": "proved",
+      "statement": "For non-torsion translation on an elliptic function field K, s pairwise scalar-commuting elements of Mat_d(K)t in a skew Laurent matrix ring generate a graded algebra with dim R_n <= d^(s+1). Simultaneous semilinear Fitting decomposition, determinant eigenfunctions and difference-fixed spaces give the bound. An unbounded-growth graded quotient embedded in this matrix ring therefore obstructs finite left extension over such a scalar-commuting subalgebra.",
+      "proof": "research/notes/elliptic_skew_certificate_obstruction.tex",
+      "verification": [
+        "Independent proof audit; this auxiliary quotient application is conditional on the stated graded surjection and embedding"
+      ]
+    },
+    {
+      "id": "quantum_return_pi_indexed_invariant",
+      "status": "proved",
+      "statement": "The six return commutation scalars are invariant under diagonal Zhang gauge. In the normalized three-parameter indexed quantum class Pi is PI iff p,q,r are roots of unity. A coboundary quantum presentation with q_01=2 is non-PI as a graded algebra but has commuting return certificate K_1 and PI Pi; indexed PI of the return algebra must not be identified with PI of an arbitrary graded presentation.",
+      "proof": "sections/skew_koszul_return_certificate.tex",
+      "verification": [
+        "Direct scalar identities and existing quantum indexed classification; no new global classification claim"
+      ]
+    },
+    {
+      "id": "elliptic_moving_family_certificate",
+      "status": "proved_under_stated_known_AS_hypotheses",
+      "statement": "For the same elliptic central-quotient AS cuts, three fixed modules B,G1,N and the flat E-family of point modules P_p give a finite-type filtration certificate. Their dimension vectors are (35,15,5,1),(260,180,116,68),(16,12,8,4),delta. FB is filtered by B,G1; FG1 by G1, sixteen N factors and 224 point factors; FN by N and sixteen point factors; F moves P_p to P_sigma^4(p). Thus moving finite-type certificates strictly extend finite fixed-module certificates. Known AS regularity is used to realize this example, not assumed in an unknown candidate test.",
+      "proof": "sections/elliptic_quotient_filtration_obstruction.tex:prop:elliptic-moving-family-certificate",
+      "verification": [
+        "Actual central-quotient and line-bundle section filtrations reviewed independently",
+        "scripts/check_derived_filtration.py checks dimensions and factor counts only"
+      ]
+    },
+    {
+      "id": "binary_nonas_first_serre_pure",
+      "status": "exact_computational_observation_on_known_nonAS_input",
+      "statement": "The explicit rational binary-linear-complex specimen is known non-AS by the existing separable three-letter-block growth obstruction, but F(B) is pure in all sixteen components. With forward vertex order, the Ext^3 table is [[35,56,84,120],[20,35,56,84],[10,20,35,56],[4,10,20,35]], its transpose equals P_F C, and dim F(B)=(69,121,195,295). All lower Ext vanish over Q, certified by Q complexes and modular rank lower bounds matching exactness upper bounds. No full F^2 purity or first failing iterate is determined, and finite point geometry was not recomputed.",
+      "proof": "research/notes/point_serre_test.tex",
+      "verification": [
+        "scripts/check_binary_serre_obstruction.py --max-return 1 --max-degree 7",
+        "Independent 4-by-4 Coxeter/Cartan check; code reviewed separately"
+      ]
     }
   ],
   "document_paths": {
@@ -12207,7 +12254,10 @@
     "clifford_rank_slice_certificate": "research/clifford_rank_slice_certificate.json",
     "pure_anticommutative_slice_certificate": "research/pure_anticommutative_slice_certificate.json",
     "skew_return_certificate": "sections/skew_koszul_return_certificate.tex",
-    "skew_return_check": "scripts/check_skew_koszul_return.py"
+    "skew_return_check": "scripts/check_skew_koszul_return.py",
+    "elliptic_filtration_obstruction": "sections/elliptic_quotient_filtration_obstruction.tex",
+    "elliptic_semilinear_note": "research/notes/elliptic_skew_certificate_obstruction.tex",
+    "binary_serre_calibration": "scripts/check_binary_serre_obstruction.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -12227,7 +12277,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "4b21a6ba276a5153ce72ffdc7bfa1ec9a2c845a1",
+  "reviewed_source_commit": "a15ff7ee6fa33c05f5d00f9a9ed047b60de10e45",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12245,16 +12295,16 @@
       "sections/sectional_seventeen_four_adjoint_projected_chain.tex",
       "sections/sectional_seventeen_four_adjoint_long_conic.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary. Both finite axes are excluded. A finite axis forces a six-point plane blowdown, two or three A-type singularities and one missed singleton. The conditional finite-axis model is excluded. Both axes are nonfinite. Small strata force the common vertex and a conic pencil. At two adjoint singularities, only (2,2) with nonfinite vertex remains. Only three or four adjoint singularities remain; long distinguished chains require four singularities and have no contracted adjoint conic. Long chains are excluded: the genus-four double-centre Du Val cubic kernel needs three or four adjoint singularities and partition (2,2) or (2,1,1). The three-singularity latter branch has no contracted adjoint conic. There is no contracted adjoint conic in either short partition, at any possible number of adjoint singularities. This excludes the last contracted-conic alternative in the entire specified genus-four double-centre window. With three adjoint singularities and two free pairs, the axis vertex is nonfinite.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four, the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational, and sectional normalization genus two is excluded for all normal cubic kernels. In the genus-four double-centre Du Val cubic-kernel stratum, both rank-one axes are nonfinite; only three or four adjoint singularities and the short centre partitions (2,2),(2,1,1) remain. Long chains and every contracted adjoint conic are excluded. At three adjoint singularities the common axis vertex is nonfinite. Its sources and the remaining short-chain configurations require analysis. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests, while rank-ten residual rank two permits new curve corridors. Full all-degree recognition, indexed coverage, periods, components and degenerations remain open.",
     "state_of_claim": "In the genus-four double-centre Du Val cubic-kernel window only three or four adjoint singularities and partitions (2,2) and (2,1,1) remain. No adjoint conic contracts in any partition. At three singularities the common axis vertex is nonfinite in both short partitions.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Construct an explicit stable four-finite-edge Frobenius representative outside the already recognized charts, rather than treating existing Klein or fifteen-dimensional-closure inputs as new unknown candidates. The K_{F,Q} linear kernel in nineteen_point_edge (48 unknowns, 81 linear equations) is an available input construction; verify the finite hypotheses and exclusion from known charts first. Then reuse computations/two_window_ext.py for the endpoint and solve the six scalar commutation equations and four skew-Koszul rank conditions. Keep arbitrary stagewise Lambda_r maps if this form fails. Q_r covers all known six-parameter quantum cuts but global Q_r/Lambda_r/Sigma_s coverage remains open. Preserve the separate Cloud task on the now forced two nonfinite axes and conic-pencil fibres.",
+    "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
+      "sections/elliptic_quotient_filtration_obstruction.tex",
+      "research/notes/finite_type_filtration.tex",
       "sections/skew_koszul_return_certificate.tex",
-      "sections/finite_koszul_return_certificate.tex",
       "sections/nineteen_point_edge.tex",
-      "computations/two_window_ext.py",
-      "research/notes/derived_koszul_certificate.tex"
+      "computations/two_window_ext.py"
     ]
   },
   "execution_policy": {

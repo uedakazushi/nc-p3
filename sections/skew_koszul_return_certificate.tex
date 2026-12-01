@@ -8,7 +8,9 @@
 冪による倍数閉性も実際の加群のfiltrationとして証明する。
 中心性、全次数での正則列、PBW性を入力$\Pi$に仮定しない。
 補助的に使う量子多項式環のPBW性と、入力の性質とは区別する。
-全AS対象がこの証明書を持つことと、一般の四段cone梯子の倍数閉性は未解決のままである。
+全AS対象がこの証明書を持つという被覆命題は、
+\S\ref{sec:elliptic-quotient-filtration-obstruction}の楕円商の障害により偽である。
+一般の四段cone梯子の倍数閉性は未解決のままである。
 構成の文献上の新規性は主張しない。
 
 \paragraph{規約とスカラー可換なKoszul複体.}
@@ -257,7 +259,8 @@ $\mathcal Q_r$は可構成である。
 従って前節の可構成位相のコンパクト性の議論は$\mathcal K_r$を$\mathcal Q_r$に替えても通る。
 有限型部分族の\emph{全幾何学的AS点}が何らかの$\mathcal Q_r$で覆われると証明できれば、
 その族では一つの$R$と有限Tor上限$N$へ一様化できる。
-この被覆仮定そのものは、本節では証明していない。
+この被覆仮定は部分族ごとに確認する必要があり、全標準空間では
+定理\ref{thm:elliptic-quotient-no-fixed-certificate}により成立しない。
 また命題\ref{prop:skew-return-power-closure}は、
 任意のstagewiseな四段cone梯子について$\Lambda_r\subset\Lambda_{mr}$を証明するものではない。
 
@@ -382,6 +385,74 @@ PBW基底と$\mu$の可逆性から、この商上でも次の式\eqref{eq:skew-
 前節の非PI量子CY族も$\mathcal Q_1$に含む。
 従って可換形$\bigcup_r\mathcal K_r$に対するPI障害は、スカラー可換形にはそのまま適用できない。
 この系は新しい未知枝のAS認定でも、$\bigcup_r\mathcal Q_r$による全AS被覆の証明でもない。
+
+\begin{proposition}[量子部分のindexed三不変量によるPI判定]
+\label{prop:skew-return-quantum-indexed-pi}
+量子部分の添字を$0,1,2,3$とし、系\ref{cor:quantum-torus-normal-form}の正規形
+\[
+ q_{01}=q_{02}=q_{03}=1,\qquad(q_{12},q_{13},q_{23})=(p,q,r)
+\]
+を用いる。このとき標準切断の戻り環$\Pi(B)$がPIであることと、
+$p,q,r$が全て一の冪根であることは同値である。
+元の六パラメータでは、全ての三角形不変量
+$T_{abc}=q_{ab}q_{bc}q_{ca}$が一の冪根であることに等しい。
+\end{proposition}
+\begin{proof}
+まず、定理\ref{thm:quantum-indexed-all}の対角変換
+$q'_{ij}=q_{ij}d_i/d_j$に対して
+\[
+ m'_i=m_i\frac{\prod_kd_k}{d_i^4},\qquad
+ q_{ij}'^{16}\left(\frac{m'_i}{m'_j}\right)^4
+ =q_{ij}^{16}\left(\frac{m_i}{m_j}\right)^4
+\]
+である。従って式\eqref{eq:skew-return-quantum-alpha}の六スカラーはこの変換で不変である。
+三変数正規形では
+\[
+ (m_0,m_1,m_2,m_3)=\bigl(1,(pq)^{-1},p/r,qr\bigr)
+\]
+なので
+\begin{align*}
+ (\alpha_{10},\alpha_{20},\alpha_{30})
+   &=\bigl((pq)^4,(r/p)^4,(qr)^{-4}\bigr),\\
+ (\alpha_{21},\alpha_{31},\alpha_{32})
+   &=\bigl((p^2r/q)^4,(q^2/(pr))^4,(pr^2/q)^4\bigr).
+\end{align*}
+ゆえに$p,q,r$が全て一の冪根なら六つの$\alpha$もそうである。
+逆に$\beta_{ab}=q_{ab}^{16}(m_a/m_b)^4$と全ての向きに拡張すれば
+\[
+ \beta_{ab}\beta_{bc}\beta_{ca}=T_{abc}^{16},\qquad
+ \beta_{ij}=\alpha_{ji}\quad(i<j)
+\]
+である。六つの$\alpha$が一の冪根なら全ての$T_{abc}$も一の冪根となり、
+特に$p=T_{012},q=T_{013},r=T_{023}$がそうである。
+系\ref{cor:skew-return-general-quantum}と命題\ref{prop:skew-return-pi-scalars}を適用して結論を得る。
+\end{proof}
+
+\paragraph{非PIなgraded表示を持つPI戻り環.}
+$a_0,\ldots,a_3\in k^\times$として$q_{ij}=a_j/a_i$と取る。
+$a=\prod_ka_k$と置くと$m_i=a_i^4/a$なので
+\[
+ \alpha_{ji}=(a_j/a_i)^{16}\bigl(a_i^4/a_j^4\bigr)^4=1.
+\]
+この場合、上で構成した四元は戻り次数一で可換であり、$B\in\mathcal K_1$である。
+定理\ref{thm:quantum-indexed-all}の$d_i=a_i$は$q'_{ij}=1$へ移し、
+各位置$n$の写像$x_i\mapsto a_i^{-n}y_i$が可換多項式代数へのindexed同型を与える。
+graded表示自体は、可換多項式環$P=k[y_0,y_1,y_2,y_3]$の
+$\theta(y_i)=a_i^{-1}y_i$によるZhang積
+\[
+ f*g=f\theta^{\deg f}(g)
+\]
+から得られる。実際、$y_j*y_i=(a_j/a_i)(y_i*y_j)$であり、次数別PBW基底も一致する。
+例えば標数零で$(a_0,a_1,a_2,a_3)=(1,2,1,1)$とすると
+\[
+ (q_{01},q_{02},q_{03},q_{12},q_{13},q_{23})
+ =(2,1,1,1/2,1/2,1),\qquad
+ (m_0,m_1,m_2,m_3)=(1/2,8,1/2,1/2).
+\]
+$A$は$x_1x_0=2x_0x_1$の量子平面を部分環に含むので非PIであるが、
+$\Pi(B)$はPIである。
+従って戻り環のPI性は元のgraded表示$A$のPI性と異なる。
+上の判定は既存のindexed三不変量で表され、graded表示の対角Zhang twistに依存しない。
 
 \paragraph{厳密計算による検算範囲.}
 \path{scripts/check_skew_koszul_return.py}は有理数上でPBW多重次数のブロックに分け、
