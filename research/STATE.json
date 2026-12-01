@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1282,
+  "version": 1283,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12569,6 +12569,33 @@
       "verification": [
         "computations/verify_sectional_seventeen_five_simple_cone_chains.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_du_val_no_genus_four",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a reduced four-finite-edge standard regular window with integral opposite octic and transversal cofactor degree seventeen, no normal cubic kernel with at worst Du Val singularities can have sectional normalization genus four. In the last five-simple case finite duality forces all ten-centre chains to be even with half of each chain old. Disjoint conic complements bound exterior nonfinite marks by the number of chains on a smooth quadric and one more on a cone. The five-pair cone equality contradicts the required old degree at the junction.",
+      "proof": "sections/sectional_seventeen_du_val_no_genus_four.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_du_val_no_genus_four.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_genus_three_du_val_adjoint",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the remaining genus-three Du Val cubic window, the complete adjoint gives either a doubled rational conic pencil for three simple centres or a birational plane with input quartics through eight simple centres. In the plane model the old kernel comes from cubics through five of the eight and one extra point for three simple centres, or quartics with multiplicities (2,2,1,1,1,1,1,0) for one double and one simple centre.",
+      "proof": "sections/sectional_seventeen_genus_three_du_val_adjoint.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_genus_three_du_val_adjoint.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_three_simple_adjoint_rows",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The two reduced Weyl rows of the genus-three three-simple profile distinguish the adjoint models for every admissible Du Val resolution: (5;3,1,1,1,1,1) is the hyperelliptic pencil row, and (4;1,1,1,1,1,0) has a unique null exceptional line and canonical smooth plane quartics. The plane marking is geometric even on special weak cubic surfaces.",
+      "proof": "sections/sectional_seventeen_three_simple_adjoint_rows.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_three_simple_adjoint_rows.py"
+      ]
     }
   ],
   "document_paths": {
@@ -12637,25 +12664,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f1692401c62fb2132de40558670d536f6f038148",
+  "reviewed_source_commit": "47eafd9e68537e7f67ff17c43931b6517a35486e",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "genus_four_five_simple_remaining_cluster_configurations",
+    "status": "genus_three_only_for_normal_du_val_cubic_kernel",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Treat the remaining smooth-quadric layouts with two to five nontrivial chains by disjoint ruling/conic configurations, degree-three axis divisors and their supported exceptional coefficients. On the cone examine four chains and the distinguished five-pair vertex prior with old degree zero. Retain other genera and kernel surfaces, all-degree AS recognition, indexed equivalence, periods and global coverage.",
+    "immediate_next_action": "In genus three test the hyperelliptic three-simple pencil by its family of input conics and the conductor line. In the nonhyperelliptic plane quartic models compare the eight input centres, the old cubic or quartic system, and the degree-two conductor on a smooth section; first test the (2,1) double exceptional when it supports that conductor. Retain other kernel surfaces, all-degree regularity, indexed equivalence, periods, components, degenerations and global coverage.",
     "read_first": [
-      "sections/sectional_seventeen_five_simple_cone_chains.tex",
-      "sections/sectional_seventeen_five_simple_one_chain.tex",
-      "sections/sectional_seventeen_five_simple_distinct_grid.tex",
-      "sections/sectional_seventeen_five_simple_no_contracted_cubic.tex",
-      "sections/sectional_seventeen_five_simple_two_axes.tex"
+      "sections/sectional_seventeen_du_val_no_genus_four.tex",
+      "sections/sectional_seventeen_genus_three_du_val_adjoint.tex",
+      "sections/sectional_seventeen_three_simple_adjoint_rows.tex",
+      "sections/sectional_seventeen_birational_cubic_systems.tex",
+      "sections/sectional_seventeen_du_val_cubic_cycles.tex",
+      "sections/sectional_seventeen_e_six_cubic_exclusion.tex"
     ],
-    "known_obstruction": "For reduced four-finite-edge integral opposite octics with sectional cofactor degree seventeen, kernel degree at least four, the smooth cubic, the elliptic cubic cone and the E6 normal cubic are excluded. Normal cubic kernels cannot have sectional genus two. In genus four the Du Val cubic double-centre profile is excluded by the simultaneous deformation contradiction twelve versus eleven. The five-simple profile is the remaining genus-four case. It requires two crossing rank-one axes and at least six exterior nonfinite marks. Its ten-centre smooth quadric or F2 presentation bounds all nonfinite values by seven or eight. No adjoint cubic is contracted. All ten distinct centres and a single nontrivial chain are excluded. The cone needs four or five chains; for five pairs exactly seven nonfinite values occur, one prior at the vertex having old kernel degree zero. Other genera, nonnormal ruled cubics, lower-degree kernel images, all-degree regularity, periods, components, degenerations and exhaustive indexed equivalence remain open.",
-    "state_of_claim": "In the remaining five-simple genus-four Du Val case there are no contracted adjoint cubics. The smooth quadric needs at least two nontrivial chains, the cone at least four. Five pairs on the cone force exactly seven nonfinite values and place one prior at the common axis vertex.",
+    "known_obstruction": "For reduced four-finite-edge integral opposite octics with sectional cofactor degree seventeen, kernel degree at least four, the smooth cubic, the elliptic cubic cone and the E6 normal cubic are excluded. Normal Du Val cubic kernels can have only sectional normalization genus three: genus two was excluded and the two genus-four profiles are now excluded. Three simple centres and a double plus a simple centre remain. Only the first has a hyperelliptic conic-pencil row; the nonhyperelliptic models are plane quartics through eight simple centres. Their conductor, rank-one marks, and regular realizability are unresolved. Nonnormal ruled cubics, lower-degree kernels, global coverage, all-degree regularity, periods, components, degenerations and exhaustive indexed equivalence also remain open.",
+    "state_of_claim": "The genus-four Du Val cubic window is excluded. Together with the genus-two exclusion and the inverse-system genus bounds, sectional normalization genus three is the sole possibility for a normal Du Val cubic kernel in this window. The two remaining positive centre profiles have explicit plane quartic or hyperelliptic adjoint models.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
