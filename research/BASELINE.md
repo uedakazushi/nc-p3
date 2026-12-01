@@ -1,4 +1,28 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v21
+# 依存・一次文献・証明位置 — 2026-12-01 / v22
+
+## 相対完全二次曲線と量子枝の実証明書
+
+2026-12-01に公開一次資料の下記箇所を確認した。
+
+- M. Reid, *The Du Val singularities Aₙ,Dₙ,E₆,E₇,E₈*,
+  [著者公開ノート](https://mreid.warwick.ac.uk/surf/more/DuVal.pdf), Theorem 2.1(2), p.6。
+  `sections/sectional_seventeen_common_plane_degree.tex` で、正規Gorenstein面のcrepant解消からDu Val性を使う。
+  相対二次曲線、非還元繊維の埋込み、有限点での核余核比較と印数上界は本文で証明した。
+- Liu–Wang–Wu, *Twisted Calabi–Yau property of Ore extensions*, J. Noncommut. Geom. **8** (2014), 587–609,
+  [doi:10.4171/JNCG/165](https://doi.org/10.4171/JNCG/165), §4.1, Proposition 4.1。
+  Reyes–Rogalski–Zhang, *Skew Calabi–Yau algebras and homological identities*, Adv. Math. **264** (2014), 308–354,
+  [arXiv:1302.0437v2](https://arxiv.org/abs/1302.0437v2), Lemma 3.5。
+  関係式の添字、Nakayama自己同型、双対化束の右捩れの向きを確認した。
+- Orlov, *Derived categories of coherent sheaves and triangulated categories of singularities*,
+  [arXiv:math/0503632v3](https://arxiv.org/abs/math/0503632v3), Corollary 2.7。
+  Yekutieli–Zhang, *Serre duality for noncommutative projective schemes*, Proc. Amer. Math. Soc. **125** (1997), 697–707,
+  [doi:10.1090/S0002-9939-97-03782-9](https://doi.org/10.1090/S0002-9939-97-03782-9), Lemma 4.1, Theorem 4.2, Corollary 4.3。
+  既知のnoetherian AS正則量子多項式環のtilting同値とSerre関手へ適用する。
+  正確な書誌・公開本文・適用規約と四加群構成の全証明は `research/notes/quantum_filtration.tex` にある。
+
+曲線上の二行判定と奇theta特性の固定束の族は本文・ノートに直接導出を置き、後者の行列式を
+`python3 scripts/check_genus_two_pencil_examples.py` で厳密に検算した。
+既知一般論や量子正則族の新規性は主張せず、新しい応用・障害例の新規性も未確認である。
 
 ## 種数二の導手・切断表示と有限加群証明書
 

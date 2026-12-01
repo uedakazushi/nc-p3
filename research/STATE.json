@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1239,
+  "version": 1240,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11200,9 +11200,38 @@
       ]
     },
     {
+      "id": "sectional_seventeen_common_plane_degree",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the stated rational conic-fibration model H=-K+M, H^2=8 and rho=6, the relative complete H-system embeds every fibre after its vertical contraction as a plane conic, including double lines, and there are at most four vertical contracted values. Outside common plane intersection, degenerate-image lines and contracted values, input fibre length is at most the plane-family degree e. A natural Cohen-Macaulay comparison extends the general-section kernel pushforward equality to every finite point off the single conductor line. In the degree-seventeen reduced four-finite-edge integral-octic genus-two A3/A4 contracted-end branch this excludes e=2: twenty marks have upper bounds 17 for nonpencils and 19 for pencils. With the existing degree-one exclusion, 3<=e<=5. Degrees 3,4,5, other windows and full AS recognition remain open.",
+      "proof": "sections/sectional_seventeen_common_plane_degree.tex",
+      "verification": [],
+      "verification_scope": "New proofs logically reviewed, with independent audit of nonreduced fibres, relative embedding, the surface Cohen-Macaulay comparison and mark count. Direct application dependencies were inspected; the existing classification corpus was not fully re-audited. No formal verification."
+    },
+    {
+      "id": "sectional_seventeen_pencil_multiplication",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the genus-two rank-two pencil equality case, the 12 by 12 quadratic-presentation multiplication test reduces first to a 10 by 10 map and, under the exact conductor generation condition, to a 2 by 2 map beta_s. Its determinant differs from the original determinant by a nonzero constant and the norm of the descending conductor unit. A fixed smooth genus-two curve, two-node conductor, basepoint-free P and H, and odd theta characteristic admit a one-parameter family with determinant proportional to lambda*(lambda^2+(10+3*sqrt(3))*lambda-5), giving rank eleven at the two nonzero simple roots and invertibility elsewhere for lambda nonzero. These are curve examples, not AS-window constructions.",
+      "proof": "sections/sectional_seventeen_pencil_multiplication.tex",
+      "supporting_note": "research/notes/genus_two_pencil_examples.tex",
+      "verification": [
+        "scripts/check_genus_two_pencil_examples.py"
+      ],
+      "verification_scope": "Logical review and exact symbolic check over Q(sqrt(3))[lambda] of the stated explicit family and determinant. Rank eleven follows from simple determinant zeros. No proof assistant or three-space/AS existence verification."
+    },
+    {
+      "id": "quantum_finite_filtration_certificate",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every six-tuple of nonzero multiparameter quantum polynomial coefficients, the Beilinson endomorphism algebra has a four-module finite-filtration certificate for inverse-Serre iteration. Actual coordinate-quotient short exact sequences, cohomology vanishings and the untwisting of the diagonal Nakayama action are proved; all six parameters are allowed, without root-of-unity hypotheses. The four modules attain the common Cartan lower bound. This constructs certificates on an already known regular branch and does not prove general finite-window AS recognition or coverage.",
+      "proof": "research/notes/quantum_filtration.tex",
+      "verification": [
+        "scripts/check_beilinson_filtration.py"
+      ],
+      "verification_scope": "New module and map arguments logically reviewed using the cited primary sources. The reused script checks only K0, multiplicities and minimality, not the existence of maps or all-degree Ext vanishings. No formal verification."
+    },
+    {
       "id": "sectional_seventeen_genus_two_common_criterion",
       "status": "proved_under_stated_hypotheses",
-      "statement": "For an integral Gorenstein genus-four curve with line bundles of degrees seven and eight satisfying P^2=omega H, a basepoint-free birational plane-octic system has a symmetric 4 by 4 quadratic presentation exactly when its 12 by 12 multiplication map is invertible (characteristic zero). The normalization fibre length is at most 4-rank N(x)+delta_x. In the degree-seventeen reduced four-finite-edge regular window with a normal Du Val cubic kernel and normalization genus two, this excludes plane-family degree one. A degree-two pencil has either a generically rank-one axis, or a rank-two axis with the full conductor as fibre divisor and P_C=omega_C(D) tensor a theta characteristic. Degree-two nonpencils, rank-one axes, lifting and AS recognition remain separate obligations.",
+      "statement": "For an integral Gorenstein genus-four curve with line bundles of degrees seven and eight satisfying P^2=omega H, a basepoint-free birational plane-octic system has a symmetric 4 by 4 quadratic presentation exactly when its 12 by 12 multiplication map is invertible (characteristic zero). The normalization fibre length is at most 4-rank N(x)+delta_x. In the degree-seventeen reduced four-finite-edge regular window with a normal Du Val cubic kernel and normalization genus two, this excludes plane-family degree one. A degree-two pencil has either a generically rank-one axis, or a rank-two axis with the full conductor as fibre divisor and P_C=omega_C(D) tensor a theta characteristic. These curve criteria alone do not exclude the degree-two branches; the separate common-plane-degree result excludes them in the remaining contracted-end A3/A4 models. Lifting and AS recognition remain separate obligations.",
       "proof": "sections/sectional_seventeen_genus_two_common_criterion.tex",
       "verification": [],
       "verification_scope": "The new short proofs were logically reviewed, including independent checks of the fibre inequality and equality case. Existing dependency proofs were not fully re-audited. No formal verification."
@@ -11703,7 +11732,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "aa53a22911ee5dd085057f86ee899f99b12f8685",
+  "reviewed_source_commit": "288e65c173045252762e4ad4f31ecb1f36b14ea1",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",

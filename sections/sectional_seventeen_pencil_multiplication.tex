@@ -1,0 +1,143 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-01 / v1
+\section{二次平面鉛筆における乗法判定の二行化}
+\label{sec:sectional-seventeen-pencil-multiplication}
+
+\begin{proposition}\label{prop:genus-two-pencil-multiplication-reduction}
+$\Gamma$を算術種数四の射影的整Gorenstein曲線、
+$\nu:C\to\Gamma$を種数二の滑らかな正規化、$D$を次数四の導手因子とする。
+$K=\omega_C$と書き、次数七・八の線束$P,H$が
+\[
+ P^2\simeq\omega_\Gamma H,\qquad
+ P_C:=\nu^*P\simeq K(D)\Theta,\qquad
+ H_C:=\nu^*H\simeq K^2(D),\qquad \Theta^2\simeq K
+\]
+を満たすとする。$d$を$\mathcal O_C(D)$の標準切断とし、
+$V_2=\langle u,v\rangle\subset H^0(C,K^2)$を基点のない二次元空間とする。
+三入力$U=\langle du,dv,s\rangle\subset H^0(\Gamma,H)$では、
+$s$は$D$の全支持点で非零と仮定する。
+以下の空間を置く。
+\[
+ \begin{gathered}
+ W=H^0(\Gamma,P),\quad B=H^0(C,P_C),\quad
+ V=H^0(C,K\Theta),\quad T=H^0(C,\Theta K^{-1}(D)),\\
+ Z=H^0(C,P_CK^2),\qquad J=B/W.
+ \end{gathered}
+\]
+それぞれの次元は$4,6,2,2,10,2$である。
+十二行の乗法$\mu:U\otimes W\to H^0(\Gamma,PH)$が同型であることは、
+次の十行写像が同型であることと同値である。
+\begin{equation}\label{eq:genus-two-ten-multiplication}
+ \rho:(V_2\otimes W)\oplus V\longrightarrow Z,
+ \qquad (u\otimes a+v\otimes b,c)\longmapsto ua+vb+sc.
+\end{equation}
+
+さらに、導手の有限代数を$A\subset Q=H^0(\mathcal O_D)$とし、
+$K^2|_D$の枠で表した$\bar u,\bar v\in Q$が
+\begin{equation}\label{eq:genus-two-conductor-pencil-generation}
+ A\bar u+A\bar v=Q
+\end{equation}
+を満たすとする。このとき$\rho_0:V_2\otimes W\to Z$は単射であり、
+$E=\operatorname{coker}\rho_0$は二次元である。
+従って$\mu$が同型であることは、二行写像
+\begin{equation}\label{eq:genus-two-two-multiplication}
+ \beta_s:V\longrightarrow E,\qquad c\longmapsto[sc]
+\end{equation}
+が同型であることと同値である。
+\end{proposition}
+
+\begin{proof}
+次数とRiemann--Rochから記載した次元を得る。
+導手上の降下を使うと$W$の$D$への評価の核は$dV$であり、
+$W/dV$は$P|_D$の降下する二次元部分空間へ同型に写る。
+$s$は導手上で単元なので、$s$による乗法はこの商を
+$PH$の降下する導手商へ同型に送る。
+従って$\mu$の関係で$s$に掛かる係数は$dV$に属する。
+その係数を$dc$と書き、関係を$d$で割ると
+$ua+vb+sc=0$を得る。これは$\ker\mu\simeq\ker\rho$を与え、
+両写像はそれぞれ同次元の空間の間にあるから最初の同値を得る。
+
+正規化上の基点のない鉛筆の完全列を$P_C$で捩ると
+\[
+ 0\longrightarrow P_CK^{-2}\longrightarrow V_2\otimes P_C
+ \longrightarrow P_CK^2\longrightarrow0.
+\]
+左の線束は次数三で$H^1=0$なので、大域切断では
+\begin{equation}\label{eq:genus-two-full-pencil-sequence}
+ 0\longrightarrow T\xrightarrow{j}B\oplus B\longrightarrow Z\longrightarrow0,
+ \qquad j(t)=(-vt,ut)
+\end{equation}
+となる。
+
+必要なら$u,v$の基底を取り直し、$u$が$D$上で非零とする。
+これは基点がなく、体が無限であることから可能である。
+$r=\bar v/\bar u$とすれば、式\eqref{eq:genus-two-conductor-pencil-generation}は
+$Q=A+rA$を意味し、次元から$Q=A\oplus rA$である。
+特に$\dim rA=2$なので、乗法$A\to rA$も単射である。
+ここでは$\bar u$による乗法で両辺を同時に割っている。
+
+$\rho_0$の関係は式\eqref{eq:genus-two-full-pencil-sequence}により
+$(-vt,ut)$、$t\in T$である。両成分が$W$に属すれば、
+$P$の降下枠$u_P$を使って、導手上で$ut/u_P\in A$かつ
+$vt/u_P=r(ut/u_P)\in A$となる。$A\cap rA=0$から$ut|_D=0$。
+従って$t|_D=0$である。しかし、そのような$t$の空間は
+$H^0(C,\Theta K^{-1})=0$である。これは$\deg(\Theta K^{-1})=-1$による。
+よって$t=0$で、$\rho_0$は単射である。
+最後の同値は式\eqref{eq:genus-two-ten-multiplication}をその八次元像で割れば従う。
+\end{proof}
+
+\begin{lemma}\label{lem:genus-two-conductor-pencil-local-generation}
+前命題の三入力が平面の点$x$へ導手の全支持を写すとし、
+$x$上の$\Gamma$の半局所環を$R$、その正規化を$\widetilde R$、導手を$\mathfrak c$とする。
+$\mathfrak m_xR=\mathfrak c$なら
+式\eqref{eq:genus-two-conductor-pencil-generation}が成立する。
+特に定理\ref{thm:du-val-genus-two-plane-lower-bound}の
+$e=2$・一般階数二の等号枝では、この条件を満たす。
+\end{lemma}
+\begin{proof}
+$s$で入力を枠付けすると、$\mathfrak m_xR$は$du/s,dv/s$で生成される。
+$\mathfrak c/\mathfrak c^2$は$Q=\widetilde R/\mathfrak c$上自由階数一である。
+$\mathfrak m_xR=\mathfrak c$を$\mathfrak c^2$で割り、
+正規化側の導手生成元で割ると、$\bar u,\bar v$に共通の単元を掛けた二元が
+$\mathfrak c/\mathfrak c^2$を$A=R/\mathfrak c$加群として生成する。
+その共通単元を除いて式\eqref{eq:genus-two-conductor-pencil-generation}を得る。
+等号枝での$\mathfrak m_xR=\mathfrak c$は引用した定理の証明にある。
+\end{proof}
+
+\paragraph{二行判定の具体的な構成。}
+写像
+\[
+ \alpha:T\longrightarrow J\oplus J,\qquad
+ t\longmapsto([-vt],[ut])
+\]
+は単射であり、式\eqref{eq:genus-two-full-pencil-sequence}から
+$E\simeq(J\oplus J)/\alpha(T)$を得る。
+$c\in V$に対して$ua+vb=sc$を$B$内で解き、
+$([a],[b])$をこの二次元商へ送れば$\beta_s(c)$になる。
+解の変更は$\alpha(T)$なので結果は変わらない。
+従ってこの判定には$\Gamma$上の次数十五の十二切断をすべて構成する必要がない。
+
+固定した$P,H,V_2$と導手枠の下で、$s|_D=u_Ha_s$、$a_s\in A$と書く。
+固定基底に関する十二行の行列式は、非零定数を除き
+\begin{equation}\label{eq:genus-two-multiplication-determinant-factor}
+ \det(m_{a_s}:A\to A)\,\det\beta_s
+\end{equation}
+である。実際、導手上の二次元商とその核で行列をブロック三角形にすると、
+商の行列は$m_{a_s}$、残る十行の行列式は固定された$\rho_0$と$\beta_s$の積になる。
+$\beta_s$は$s$に線型なので、その行列式は二次式である。
+単元条件を満たす$s$に限れば第一因子は非零である。
+
+\paragraph{奇theta特性の場合に消える変動。}
+$h^0(\Theta)=1$なら、その非零切断を$\theta$として$V=\theta H^0(K)$である。
+種数二の超楕円射を$h$とすると、$H^0(K^2)=h^*H^0(\mathcal O_{\mathbb P^1}(2))$であり、
+基点のない二次鉛筆について
+\[
+ V_2\,H^0(K)=h^*H^0(\mathcal O_{\mathbb P^1}(3))
+\]
+が成立する。これは$\mathbb P^1$上の鉛筆の完全列を$\mathcal O(1)$で捩れば分かる。
+従って$r\in H^0(K^2)$について$(dr)V\subset V_2(dV)\subset\operatorname{im}\rho_0$であり、
+$\beta_{s+dr}=\beta_s$である。ただし奇偶だけで$\det\beta_s$の非零性は決まらない。
+研究ノート\path{research/notes/genus_two_pencil_examples.tex}は、
+同じ奇theta特性・同じ導手・同じ基点のない$P$を固定しても、
+第三入力の二つの許容値で乗法が特異になる厳密例を与える。
+これは曲線データの例であり、四窓への持上げやAS正則性を主張するものではない。

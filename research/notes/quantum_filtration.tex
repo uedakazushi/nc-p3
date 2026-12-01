@@ -1,0 +1,303 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{量子多項式枝における四加群の有限filtration証明書}
+\label{sec:quantum-finite-filtration}
+\S\ref{sec:beilinson-finite-filtration}の標準可換例の構成は、
+全てのパラメータが非零である多変数量子多項式環にも適用できる。
+以下では右加群の規約を固定し、実際の短完全列、必要なコホモロジー消滅、
+逆Serre関手による捩れの処理を証明する。
+これは既知の正則量子多項式枝に対する有限証明書の構成であり、
+既知のBeilinson型同値と非可換Serre双対の応用である。
+構成そのものの新規性は主張せず、一般四窓のAS/Koszul認識と全対象の被覆は未解決のままである。
+
+\paragraph{規約と命題。}
+$k$を基礎体とし、
+\[
+ A=k\langle x_0,x_1,x_2,x_3\rangle/
+ (x_bx_a-q_{ab}x_ax_b\mid 0\le a<b\le3),
+ \qquad q_{ab}\in k^\times
+\]
+と置く。$q_{aa}=1$、$q_{ba}=q_{ab}^{-1}$と拡張するので、全ての添字について
+$x_jx_i=q_{ij}x_ix_j$である。
+全てのgraded加群は右加群とし、$M(t)_n=M_{n+t}$、
+$\pi:\operatorname{gr}A\to\operatorname{qgr}A$を有限次元加群による商とする。
+次数付き自己同型$\alpha$による右捩れ$M_\alpha$の作用は
+$m*a=m\alpha(a)$である。
+\[
+ \mathcal O=\pi A,\qquad
+ T=\bigoplus_{j=0}^3\mathcal O(j),\qquad
+ B=\operatorname{End}_{\operatorname{qgr}A}(T),\qquad
+ \Phi=\mathbf R\operatorname{Hom}(T,-)
+\]
+とする。$B$の積は通常の合成であり、$\Phi$は前合成による右$B$加群を取る。
+\[
+ I_r=(x_0,\ldots,x_{r-1}),\qquad
+ M_r=A/I_r,\qquad
+ \mathcal E_r=\pi M_r(r),\qquad
+ N_r=\operatorname{Hom}(T,\mathcal E_r)
+ \quad(0\le r\le3)
+\]
+と置く。ただし$I_0=0$である。
+この四加群は
+\begin{align}
+ B_B&\in\operatorname{Filt}(N_0,N_1,N_2,N_3),
+ \label{eq:quantum-filtration-generator}\\
+ \operatorname{Ext}_B^i(DB,N_r)&=0\qquad(i=0,1,2),
+ \label{eq:quantum-filtration-ext}\\
+ \operatorname{Ext}_B^3(DB,N_r)&\in
+ \operatorname{Filt}(N_0,N_1,N_2,N_3)
+ \label{eq:quantum-filtration-closed}
+\end{align}
+を満たす。ここで$D=\operatorname{Hom}_k(-,k)$、
+$\operatorname{Filt}$は指定した加群を商とする有限filtrationを持つ加群の全体である。
+
+\paragraph{正則性と切断代数。}
+$A$は自己同型による反復skew polynomial extensionであり、
+$x_0^{a_0}\cdots x_3^{a_3}$をPBW基底に持つnoetherian Koszul AS正則代数である。
+大域次元とGorenstein parameterはともに四で、
+\[
+ \underline{\operatorname{Ext}}_A^i(k,A)=
+ \begin{cases}k(4)&i=4,\\0&i\ne4\end{cases}
+\]
+である。これらは量子多項式環の既知の性質であり、
+下記のLiu--Wang--Wuの命題と量子Koszul解消により確認できる。
+OrlovのCorollary~2.7をGorenstein parameter四の場合に適用すると、
+$(\mathcal O,\ldots,\mathcal O(3))$はfull strong exceptional collectionで、
+\[
+ \Phi:D^b(\operatorname{qgr}A)\xrightarrow{\sim}
+ D^b(\operatorname{mod}B)
+\]
+となる。同定は上記の右加群規約で成立する。
+頂点$j$の冪等元を$e_j$とすれば
+\[
+ e_iBe_j=\operatorname{Hom}(\mathcal O(j),\mathcal O(i))
+ =A_{i-j},\qquad A_d=0\quad(d<0).
+\]
+従って$\dim_kB=4+3\cdot4+2\cdot10+20=56$である。
+$e_iB$のradicalは頂点$0,\ldots,i-1$に支持されるので、
+単純加群の射影次元についての帰納法から$\operatorname{gldim}B\le3$でもある。
+ここで用いる$qgr$同値・導来同値は既知枝の証明の道具であり、
+分類の同値関係を添字保持同型から変更しない。
+
+\paragraph{座標旗の短完全列と正規元の捩れ。}
+各$x_i$は正規元なので$I_r$は両側イデアルであり、
+$M_r$は残る変数$x_r,\ldots,x_3$の量子多項式環である。
+左乗法
+\[
+ \ell_{x_r}:M_r(-1)\longrightarrow M_r,
+ \qquad\bar a\longmapsto\overline{x_ra}
+\]
+はwell-definedな右$A$加群準同型である。
+実際、$\ell_{x_r}(\bar ab)=\overline{x_rab}=\ell_{x_r}(\bar a)b$。
+PBW基底から単射であり、その余核は$M_{r+1}$なので、$r<3$について
+\begin{equation}
+ 0\longrightarrow M_r(-1)\xrightarrow{\ell_{x_r}}M_r
+ \longrightarrow M_{r+1}\longrightarrow0
+ \label{eq:quantum-flag-graded}
+\end{equation}
+を得る。次数をずらして$\pi$を適用すると
+\begin{equation}
+ 0\longrightarrow\mathcal E_r(t)\longrightarrow\mathcal E_r(t+1)
+ \longrightarrow\mathcal E_{r+1}(t)\longrightarrow0.
+ \label{eq:quantum-flag-tails}
+\end{equation}
+$M_3=k[x_3]$における左乗法$x_3$の余核は有限次元なので、
+$\mathcal E_3(t)\simeq\mathcal E_3$である。
+
+右乗法を使う場合には捩れが必要になる。
+$\sigma_r(x_j)=q_{jr}x_j$とすると$x_ra=\sigma_r(a)x_r$であり、
+右乗法は$(M_r)_{\sigma_r}(-1)\to M_r$の右加群準同型である。
+$\bar a\mapsto\overline{\sigma_r(a)}$は$M_r\to(M_r)_{\sigma_r}$の同型で、
+これと右乗法の合成が$\ell_{x_r}$となる。
+従って\eqref{eq:quantum-flag-graded}は正規元の捩れを省いた不正な右乗法の列ではない。
+
+\paragraph{コホモロジー消滅の証明。}
+$H^q(\mathcal M)=\operatorname{Ext}_{\operatorname{QGr}A}^q(\mathcal O,\mathcal M)$と書く。
+まず
+\begin{equation}
+ H^q(\mathcal O(a))=0\quad(q>0,\ a\ge-3),\qquad
+ H^0(\mathcal O(a))=A_a\quad(a\ge-3)
+ \label{eq:quantum-structure-cohomology}
+\end{equation}
+を示す。$L_n=A/A_{\ge n}$は$k(-s)$、$s\ge0$を商とする有限filtrationを持つ。
+AS条件から
+\[
+ \operatorname{Ext}_{\operatorname{gr}A}^i(k(-s),A(a))\ne0
+ \quad\Longrightarrow\quad i=4\ \text{かつ}\ a+s=-4.
+\]
+従って$a\ge-3$なら$\operatorname{Ext}_{\operatorname{gr}A}^i(L_n,A(a))=0$が
+全ての$i$について成立する。
+$0\to A_{\ge n}\to A\to L_n\to0$にHomを適用し、
+Yekutieli--ZhangのLemma~4.1の極限公式
+\[
+ \operatorname{Ext}_{\operatorname{QGr}A}^q(\pi A,\pi A(a))
+ \simeq\varinjlim_n
+ \operatorname{Ext}_{\operatorname{Gr}A}^q(A_{\ge n},A(a))
+\]
+を使えば\eqref{eq:quantum-structure-cohomology}を得る。
+
+さらに$r$についての帰納法により
+\begin{equation}
+ H^q(\pi M_r(a))=0\quad(q>0,\ a\ge r-3),\qquad
+ H^0(\pi M_r(a))=(M_r)_a\quad(a\ge r-3)
+ \label{eq:quantum-quotient-cohomology}
+\end{equation}
+となる。実際、$r\ge1$に対し
+\[
+ 0\longrightarrow\pi M_{r-1}(a-1)\longrightarrow\pi M_{r-1}(a)
+ \longrightarrow\pi M_r(a)\longrightarrow0
+\]
+の最初の二項には、$a\ge r-3$のとき帰納法の消滅範囲がともに適用できる。
+長完全列から高次消滅を得て、次数零の余核は
+$(M_{r-1})_a/x_{r-1}(M_{r-1})_{a-1}=(M_r)_a$である。
+
+従って$t\ge0$なら
+\[
+ N_r(t):=\Phi(\mathcal E_r(t))
+\]
+は次数零に集中する通常の右$B$加群であり、
+\begin{equation}
+ N_r(t)e_j=(M_r)_{r+t-j},\qquad
+ \dim_kN_r(t)e_j=\binom{t+3-j}{3-r}\quad(0\le j\le3)
+ \label{eq:quantum-window-module}
+\end{equation}
+である。上端が下端より小さい二項係数は零とする。
+$a\in e_iBe_j=A_{i-j}$の作用は、前合成の定義から
+\[
+ (M_r)_{r+t-i}\longrightarrow(M_r)_{r+t-j},\qquad m\longmapsto ma
+\]
+となる。加群の作用もPBW基底で明示できる。
+
+\paragraph{Nakayama自己同型と逆Serre関手。}
+Nakayama自己同型$\mu$は
+\[
+ \underline{\operatorname{Ext}}_{A^e}^4(A,A^e)\simeq A_\mu(4)
+\]
+という右捩れの規約で定める。Liu--Wang--WuのProposition~4.1は、
+本節と同じ関係式$x_jx_i=q_{ij}x_ix_j$のもとで
+\begin{equation}
+ \mu(x_i)=\left(\prod_{j=0}^3q_{ji}\right)x_i
+ \label{eq:quantum-nakayama-column}
+\end{equation}
+を与える。canonical bimoduleに現れる右捩れはその逆であり、
+\begin{equation}
+ \omega_A={}_\mu A_1(-4)\simeq A_{\mu^{-1}}(-4),\qquad
+ R_A=\omega_A[4]
+ \label{eq:quantum-canonical-inverse}
+\end{equation}
+が平衡双対化複体である。
+この向きはReyes--Rogalski--ZhangのDefinition~3.3、Lemma~3.5とその証明から分かる。
+特に${}_\mu A_1\to A_{\mu^{-1}}$の同型は$a\mapsto\mu^{-1}(a)$である。
+
+Yekutieli--ZhangのTheorem~4.2によるprojective dualizing complexは
+$\pi R_A[-1]=\pi\omega_A[3]$である。
+有限graded自由解消により双対性を二変数へ延長すると、
+$D^b(\operatorname{qgr}A)$のSerre関手は
+\[
+ \mathcal S(\pi M)=\pi(M_{\mu^{-1}})(-4)[3]
+\]
+となる。一方、右$B$加群の導来圏のSerre関手は$-\otimes_B^{\mathbf L}DB$なので、
+$\Phi$との整合性から
+\begin{equation}
+ F\Phi(\pi M)\simeq\Phi\bigl(\pi(M_\mu)(4)\bigr),\qquad
+ F=\mathbf R\operatorname{Hom}_B(DB,-)[3]
+ \label{eq:quantum-inverse-serre}
+\end{equation}
+である。実際、$F$は幾何側の$\mathcal S^{-1}[3]$に対応する。
+
+\eqref{eq:quantum-nakayama-column}は対角型なので$\mu(I_r)=I_r$であり、
+\begin{equation}
+ \theta_r:(M_r)_\mu\xrightarrow{\sim}M_r,
+ \qquad\bar a\longmapsto\overline{\mu^{-1}(a)}
+ \label{eq:quantum-quotient-untwist}
+\end{equation}
+がwell-definedなgraded右$A$加群同型になる。
+右線型性は
+$\theta_r(\bar a*b)=\overline{\mu^{-1}(a\mu(b))}
+=\overline{\mu^{-1}(a)}b$から従う。
+従って各$r$と$t\ge0$について
+\begin{equation}
+ F(N_r(t))\simeq N_r(t+4).
+ \label{eq:quantum-four-step}
+\end{equation}
+この同型は各座標商に対するものであり、捩れ関手全体を恒等関手と同一視していない。
+$\mu$の有限位数性、各$q_{ab}$が$1$の冪根であるという条件、CY条件は不要である。
+
+\paragraph{実filtrationと証明書の完成。}
+\eqref{eq:quantum-quotient-cohomology}により、\eqref{eq:quantum-flag-tails}は通常の加群の短完全列
+\begin{equation}
+ 0\longrightarrow N_r(t)\longrightarrow N_r(t+1)
+ \longrightarrow N_{r+1}(t)\longrightarrow0\qquad(r<3,\ t\ge0)
+ \label{eq:quantum-module-filtration}
+\end{equation}
+に移る。$N_3(t)\simeq N_3$を端とする$t$についての同時帰納法から、
+全ての$N_r(t)$は四加群の拡大閉包に入る。
+$\Phi(T)=B_B$および$\mathcal E_0=\mathcal O$から
+\[
+ B_B=\bigoplus_{j=0}^3N_0(j)
+\]
+であり、\eqref{eq:quantum-filtration-generator}を得る。
+\eqref{eq:quantum-four-step}によって$F(N_r)=N_r(4)$は次数零に集中するので、
+\eqref{eq:quantum-filtration-ext}が従う。
+また$\operatorname{Ext}_B^3(DB,N_r)=N_r(4)$は同じ拡大閉包に入り、
+\eqref{eq:quantum-filtration-closed}も成立する。\hfill$\square$
+
+\paragraph{重複度と適用範囲。}
+\eqref{eq:quantum-window-module}から$N_0,N_1,N_2,N_3$の次元列はそれぞれ
+\[
+ (1,0,0,0),\quad(3,1,0,0),\quad(3,2,1,0),\quad(1,1,1,1)
+\]
+である。\eqref{eq:quantum-module-filtration}の帰納法は、
+$N_r(t)$に$N_s$が$\binom{t}{s-r}$回現れる実filtrationを与える。
+従って$F(N_r)$の商$N_s$の重複度を第$s,r$成分とする行列と、$B$の重複度列は
+\[
+ Q_F=\begin{pmatrix}1&0&0&0\\4&1&0&0\\6&4&1&0\\4&6&4&1\end{pmatrix},
+ \qquad b=(4,6,4,1)^T
+\]
+となる。Cartan行列、$K_0$上の整合性、固定加群数四の必要下限は
+\S\ref{sec:beilinson-finite-filtration}と共通であり、
+対応する有限行列の検算は\path{scripts/check_beilinson_filtration.py}を再利用する。
+それらの数値的一致は、短完全列やExt消滅の証明の代わりではない。
+
+本構成は六パラメータ$q_{ab}\in k^\times$の全域で同じ形を持つ。
+PBW基底による加群作用、切断写像、\eqref{eq:quantum-quotient-untwist}の係数は
+$q_{ab}^{\pm1}$で書け、各ファイバーで四固定加群の証明書を与える。
+成立の核心は、正規な座標旗とその旗を保つ対角Nakayama自己同型である。
+一般候補や任意の線型形式の旗では、両側イデアル、切断単射、余核、コホモロジー消滅、
+捩れ後の閉性を別に確認する必要がある。
+本節の四加群型を全AS対象の追加仮定にしない。
+
+\paragraph{一次資料と依存箇所。}
+以下の箇所は本文を確認した一次資料である。
+本節の座標商によるfiltrationと\eqref{eq:quantum-quotient-untwist}は上で直接証明した。
+\begin{enumerate}
+ \item L.~Liu, S.~Wang, Q.~Wu,
+ \emph{Twisted Calabi--Yau property of Ore extensions},
+ Journal of Noncommutative Geometry \textbf{8} (2014), 587--609,
+ DOI: \href{https://doi.org/10.4171/JNCG/165}{10.4171/JNCG/165}.
+ Definition~1.1、Lemma~1.3、\S4.1およびProposition~4.1
+ （掲載版pp.~604--605）を用いる。
+ 関係式の添字とNakayama自己同型の右捩れの規約は本節と一致する。
+ \url{https://ems.press/content/serial-article-files/30578?nt=1}.
+ \item M.~Reyes, D.~Rogalski, J.~J.~Zhang,
+ \emph{Skew Calabi--Yau algebras and homological identities},
+ Advances in Mathematics \textbf{264} (2014), 308--354,
+ DOI: \href{https://doi.org/10.1016/j.aim.2014.07.010}{10.1016/j.aim.2014.07.010}.
+ 本文確認箇所はarXiv:1302.0437v2のDefinition~3.3、Lemma~3.5とその証明
+ （PDF pp.~21--22）。平衡双対化複体と逆双対化複体の捩れの向きを確認する。
+ \url{https://arxiv.org/pdf/1302.0437v2}.
+ \item D.~Orlov,
+ \emph{Derived categories of coherent sheaves and triangulated categories of singularities},
+ arXiv:math/0503632v3.
+ Definition~2.1とCorollary~2.7およびその証明（PDF p.~13）。
+ noetherian AS--Gorensteinかつ有限大域次元の場合のfull strong exceptional collectionと、
+ 右End加群への$\mathbf R\operatorname{Hom}$同値を用いる。
+ \url{https://arxiv.org/pdf/math/0503632v3}.
+ \item A.~Yekutieli, J.~J.~Zhang,
+ \emph{Serre duality for noncommutative projective schemes},
+ Proceedings of the American Mathematical Society \textbf{125} (1997), 697--707,
+ DOI: \href{https://doi.org/10.1090/S0002-9939-97-03782-9}{10.1090/S0002-9939-97-03782-9}.
+ Lemma~4.1（掲載版pp.~704--705）、Theorem~4.2（pp.~705--706）、
+ Corollary~4.3（p.~707）を用いる。
+ \url{https://www.math.bgu.ac.il/~amyekut/publications/nc-serre/paper.pdf}.
+\end{enumerate}
