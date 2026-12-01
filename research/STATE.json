@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1240,
+  "version": 1241,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11669,6 +11669,17 @@
       "verification": [
         "computations/verify_sectional_seventeen_contracted_distinct_lift.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_contracted_five_branch",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every remaining contracted-end model needs one of at most seven explicit moving sections (four for a satellite). In plane-family degree five either alpha must be the second branch point of the conductor double cover or the assigned tangent at the third centre passes an alpha centre. The residual flags, double-cover suppliers and both kinds of satellite pairs exclude all other degree-five configurations, regardless of whether gamma equals a.",
+      "proof": "sections/sectional_seventeen_contracted_five_branch.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_contracted_triple_candidates.py",
+        "computations/verify_sectional_seventeen_contracted_five_branch.py"
+      ],
+      "companion_proof": "sections/sectional_seventeen_contracted_triple_candidates.tex"
     }
   ],
   "document_paths": {
@@ -11732,7 +11743,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "288e65c173045252762e4ad4f31ecb1f36b14ea1",
+  "reviewed_source_commit": "d731239cbcaf5ea44d7699fb291d86fc10a2131b",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11741,15 +11752,16 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the exceptional closed lifting locus itself: reduce the 100 symmetric coefficient equations by the fixed kernel column and the chart syzygies, and impose the degree-10 and degree-19 rank-one mark minors, first on the rank-one jet boundary. Check finite-point and integral-octic geometry on any surviving components; generic exclusions do not settle these loci or global indexed classification.",
+    "immediate_next_action": "In degree five test the exceptional strata beta=0 (second branch at alpha) and some r_i=0 (a degree-one horizontal section). In degree four combine pinned residual incidence with the at-most-seven explicit line/conic candidates. For a triple cover its covector on the rank-one line is fixed. Then intersect with the symmetric-lift and twenty-mark conditions. Full classification remains open.",
     "read_first": [
+      "sections/sectional_seventeen_contracted_five_branch.tex",
+      "sections/sectional_seventeen_contracted_triple_candidates.tex",
       "sections/sectional_seventeen_contracted_distinct_lift.tex",
-      "sections/sectional_seventeen_contracted_symmetric_lift.tex",
-      "sections/sectional_seventeen_contracted_multiplication.tex",
-      "sections/sectional_seventeen_genus_two_common_criterion.tex"
+      "sections/sectional_seventeen_nodal_cubic_quartic_pair.tex",
+      "sections/sectional_seventeen_common_plane_degree.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, the elliptic cubic cone and the normal cubic with an E6 singularity are excluded. Cubic kernel maps are birational. Other rational-double-point and rational ruled cubics, lower-degree surfaces and curve kernels remain. Sectional genus two is excluded for every normal cubic kernel with only A1/A2 singularities, including reducible central configurations, corner cusps and central ramification. For sectional genus two, A5, D4 and D5 are excluded, and the E6 local calculation independently agrees with the existing E6 exclusion. A3/A4 with a contracted neighbour and the other sectional genera require further work. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open. Distributed defects on A3/A4 and the A4 central cusp and distinct-root tacnodes are excluded in this window. The all-A3 and all-A4 genus-two exclusions remain open for same-middle-root tacnodes with a contracted zero-contact neighbour. In that case the kernel direction is a ramification point. The same-fibre placements and the separate fibre node are now excluded in this residual branch.",
-    "state_of_claim": "For distinct gamma and inverse centre a, normalize all remaining contracted-end models in plane coefficient charts. Zero normal-jet rank forces the excluded degree-one plane pencil. On all twelve strata (two centre placements, two positive jet ranks, three second-ramification positions) symmetric ambient lifting is a proper closed condition. It is also proper on both coincident dependent-jet boundaries. Give a projectively closed joint lift/mark obstruction in degrees 10 and 19 that excludes a neighbourhood of the unique lift in the previously eliminated family.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, the elliptic cubic cone and the normal cubic with an E6 singularity are excluded. Cubic kernel maps are birational. Other rational-double-point and rational ruled cubics, lower-degree surfaces and curve kernels remain. Sectional genus two is excluded for every normal cubic kernel with only A1/A2 singularities, including reducible central configurations, corner cusps and central ramification. For sectional genus two, A5, D4 and D5 are excluded, and the E6 local calculation independently agrees with the existing E6 exclusion. A3/A4 with a contracted neighbour and the other sectional genera require further work. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open. Distributed defects on A3/A4 and the A4 central cusp and distinct-root tacnodes are excluded in this window. The all-A3 and all-A4 genus-two exclusions remain open for same-middle-root tacnodes with a contracted zero-contact neighbour. In that case the kernel direction is a ramification point. The same-fibre placements and the separate fibre node are now excluded in this residual branch. Degree five is now restricted to a branch at alpha or alignment of the tangent through an alpha centre. Degree four still requires the finite moving-section tests.",
+    "state_of_claim": "Every remaining contracted-end model needs one of at most seven explicit moving sections (four for a satellite). In plane-family degree five either alpha must be the second branch point of the conductor double cover or the assigned tangent at the third centre passes an alpha centre. The residual flags, double-cover suppliers and both kinds of satellite pairs exclude all other degree-five configurations, regardless of whether gamma equals a.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
