@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1311,
+  "version": 1312,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13750,7 +13750,7 @@
     {
       "id": "finite_quintic_h3_vanishing",
       "status": "proved_in_manuscript_with_independent_logical_review_and_exact_calibration",
-      "statement": "Every standard finite Frobenius four-window with all four point edges finite has H3(K(i,5))=0 and rank(d3)=36 at each cut. No quartic exactness, reducedness or marked normal form is assumed. The mixed colon identity for the finite six-(1,1) complete intersection and injective degree2 point evaluation lift pointwise exactness back to the algebra. With all quartic defects zero, degree5 exactness is equivalent to A5=56 at all cuts. Quartic/quintic H2 and higher AS conditions remain separate.",
+      "statement": "Every standard finite Frobenius four-window with all four point edges finite has H3(K(i,5))=0 and rank(d3)=36. No quartic exactness, reducedness or marked normal form is assumed. Euler gives h5=56+4 delta_(i+1)+dim H2 without a quartic assumption; all four h5=56 are equivalent to exactness through degree5. The mixed colon and injective degree2 point evaluation prove H3. No automatic H2 or higher AS conclusion.",
       "proof": "sections/finite_quintic_exactness.tex:lem:finite-mixed-colon;prop:finite-quintic-h3;cor:finite-quintic-hilbert-test",
       "verification": [
         "scripts/check_finite_quintic_h3.py"
@@ -13760,14 +13760,49 @@
     {
       "id": "fixed_edge_general_reconstruction_strata",
       "status": "proved_with_independent_review_and_exact_symbolic_checks",
-      "statement": "For fixed F=(diag(-1,0,1),E12+E23,E31), its residual gauge has B=b diag(t,1,t^-1), A=s diag(1,t,t^-2); general rankT2 cannot be normalized to Q1v=e1,Q2v=e2. The first54 completion equations are equivalent to30 scalar constraints and a unique G reconstruction. P or Q dependent forces G reducible, hence finite marked standard windows require independence. General rankT2 has12 P variables, and independent P2/P3 reconstruct Q3 in two affine variables with21 remaining scalar equations. RankT1 uses ker Z for14 or16 variables at rankZ2 or1; rankZ0 is excluded by nonfinite edges or nonzero G centralizer. RankZ2 also requires det(A_phi)det(B_phi)=0. Length2 fibers are retained. No new finite completion or full fixed-F exclusion is claimed.",
+      "statement": "For fixed F=(diag(-1,0,1),E12+E23,E31), the residual gauge cannot normalize general Q1v,Q2v to e1,e2. The first54 equations are exactly30 constraints plus unique G. General rankT2 has12 P variables and two affine Q3 variables with21 remaining equations on the independence chart. For simple-marked four-finite standard Frobenius windows, rankT1/rankZ0 and the entire rankZ2 stratum are excluded; the latter uses the full-row common-covector obstruction. Remaining rankZ1 exchanges the two kernel planes. The whole equal-plane branch W=kerZ=<e1,e3> is excluded, including noncyclic and scalar-vector boundaries. Other equal planes and transverse planes remain. A seven-coefficient moving-frame parametrization retains the physical frame and all original indices; a central-pair cut does not imply full triple reducibility.",
       "proof": "research/notes/finite_edge_completion_search.tex",
       "verification": [
         "scripts/check_fixed_edge_gauge.py",
         "scripts/check_fixed_edge_reconstruction.py",
-        "scripts/check_general_rank_t_two.py"
+        "scripts/check_general_rank_t_two.py",
+        "scripts/check_rank_z_two_exclusion.py",
+        "scripts/check_rank_z_one_duality.py",
+        "scripts/check_rank_z_one_equal_plane_exclusion.py"
       ],
       "limits": "The rankT2 affine completion is a necessary-and-sufficient continuation procedure on its stated independence chart; subsequent Frobenius, finite-edge, quartic and AS tests remain distinct."
+    },
+    {
+      "id": "finite_quintic_h2_evaluation_reduction",
+      "status": "proved_in_manuscript_with_independent_review_and_exact_calibration",
+      "statement": "H2(K(i,5)) is the kernel of Theta: C_i -> V_i tensor I_(i+1,i+5), with dim C_i=24+epsilon_i. If the tail opposite pair is not identified, epsilon=0 and, after quartic exactness, Theta is60x24. If identified, epsilon=dim ker of the24x24 alternation R tensor V -> U tensor wedge2 V. If both pairs are identified then epsilon=4 by the actual cubic overlap, and Theta is64x28 after quartic exactness. Nonreduced point schemes are allowed.",
+      "proof": "sections/finite_quintic_exactness.tex:prop:finite-quintic-h2-reduction;prop:finite-quintic-identified-tail;cor:finite-quintic-both-identified",
+      "verification": [
+        "scripts/check_finite_quintic_h3.py",
+        "scripts/check_binary_quintic_reduction.py"
+      ],
+      "limits": "This is a necessary-and-sufficient finite rank reduction, not automatic H2 vanishing or all-degree AS sufficiency; no formal verification or novelty certification."
+    },
+    {
+      "id": "fixed_edge_rank_t_two_smooth_boundary_germ",
+      "status": "proved_with_exact_rational_rank_certificate_and_independent_review",
+      "statement": "At the displayed rankT2 completion with G=(0,2N,0), the fixed-F81-equation scheme in72 variables is smooth of dimension12. An actual12-parameter rational family has differential rank12 and the full Jacobian has rank60. Its unique local component satisfies G1=G3=0 and G2 in span(N,N^2), so every formal arc through this point is non-Frobenius.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_rank_t_two_smooth_boundary.py"
+      ],
+      "limits": "Only this germ, not the entire fixed-F completion scheme or other boundary points, is excluded. The family dimension is established, not inferred just from the tangent space."
+    },
+    {
+      "id": "binary_quintic_evaluation_certificate",
+      "status": "exact_Q_certificate_independently_rerun",
+      "statement": "For the unchanged canonical binary input, all four edges are independently certified finite reduced of length20. Triple evaluation ranks are16,20,16,20; fourth ranks all20; quartic defects all0. Epsilon=(0,0,2,0), and the four Theta maps have sizes60x24,60x24,60x26,60x24 and full column rank over Q. Thus all quintic H2 vanish, consistent with the existing first degree7 failure.",
+      "proof": "research/notes/binary_serre_detection.tex:par:binary-quintic-evaluation-certificate",
+      "verification": [
+        "scripts/binary_point_algebra.py",
+        "scripts/check_binary_quintic_reduction.py"
+      ],
+      "limits": "Chain/evaluation identities and the point algebra are verified over Q/Z; final ranks use good-prime1009 minors and independently proved upper bounds. Agent additionally ran direct rational elimination for cuts1,3. Existing Frobenius and degree7 certificates were not rerun here. No AS claim."
     }
   ],
   "document_paths": {
@@ -13854,7 +13889,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "ce063043d97aea37ad8eb1425b2341f913f4b1d2",
+  "reviewed_source_commit": "62b01fff7281f2c94f30a83594755a4b58e296b3",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -13877,13 +13912,13 @@
     "known_obstruction": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations.",
     "state_of_claim": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. The Grassmannian ruling map descends to the singular plane cubic B. Its dual tautological bundle splits as O_B(1) plus the degree-five pencil bundle; at a cusp the vanishing Grassmann differential follows from the singular graph branch at each general input on the singular ruling.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use finite_quintic_exactness: for four-finite standard Frobenius windows H3 in degree5 is zero without quartic assumptions; after quartic exactness only A5=56 remains. Reduce the remaining H2 using point-evaluation kernels, keeping triple-evaluation ranks16/19/20 distinct. For fixed F, use the complete54-to30 reconstruction and the general rankT2 independent branch: twelve P variables, unique G and two affine Q3 variables with21 remaining equations. The residual gauge cannot normalize general Q1v,Q2v to e1,e2. RankT1 has14/16 variables for rankZ2/1 and rankZ2 determinant cut; rankZ0 and the prior five-parameter sparse family are excluded. Construct a finite residual solution satisfying all four scalar centralizers and K=1; check finite edges and known-branch exclusion separately before head/Ext. Both existing quartic and quintic obstruction controls are nonfinite. Ordinary deformations of known smooth finite seeds do not leave their established component. The independent geometric seven-profile handoff remains unchanged.",
+    "parallel_certificate_action": "Use finite_quintic_exactness: all four h5=56 test exactness through degree5 without a prior quartic assumption. Evaluate the remaining H2 through Theta; preserve triple ranks16/19/20 and the identified-tail alternation defect. Nonidentified tails give60x24 after quartic exactness; both identified give64x28. The binary good-prime/Q certificate calibrates one-pair defects0,2. For fixed F, rankT1 reduces to rankZ1, exchanges two kernel planes, and excludes W=kerZ=<e1,e3>; analyze other equal planes and transverse planes with the physical frame and original indices retained. General rankT2 uses12 P variables, unique G and two Q3 variables with21 conditions; avoid the proven smooth non-Frobenius germ. Seek residual finite solutions with all scalar centralizers and K=1, then separate finite-edge, known-branch, head/Ext and all-degree tests. The independent geometric seven-profile handoff remains unchanged.",
     "parallel_read_first": [
       "sections/finite_quintic_exactness.tex",
       "research/notes/finite_edge_completion_search.tex",
+      "research/notes/binary_serre_detection.tex",
+      "scripts/check_binary_quintic_reduction.py",
       "sections/marked_completion_frobenius.tex",
-      "sections/finite_three_slot_evaluations.tex",
-      "scripts/check_general_rank_t_two.py",
       "sections/head_linear_resolutions.tex"
     ]
   },

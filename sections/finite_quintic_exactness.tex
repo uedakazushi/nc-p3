@@ -1,6 +1,6 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-02 / v1
-\section{有限点窓の混合colonと五次の第三Koszulホモロジー}
+% 2026-12-02 / v2
+\section{有限点窓の五次Koszul障害と評価核}
 \label{sec:finite-quintic-exactness}
 有限な辺の完全交叉の対合は、元代数の五次Koszul複体の第三ホモロジーを消す。
 三文字評価の全射性、四次正確性、点スキームの被約性は必要ない。
@@ -107,28 +107,214 @@ $p_3$の座標は単位イデアルを生成するから$v=0$であり、$d_4$�
 定義域$W_{0,3}\otimes A_{3,5}$の次元は$4\cdot10=40$なので$d_3$の階数は36となる。
 \end{proof}
 
-\begin{corollary}[四次通過後の五次検査の縮約]
+\begin{corollary}[五次Hilbert係数だけによる五次までの判定]
 \label{cor:finite-quintic-hilbert-test}
-上の仮定に加えて全ての四次Koszul障害$\delta_i$が零なら
+上の仮定の下で、$\delta_i=\dim A_{i,i+4}-35\ge0$を四次障害とする。
+その消滅を前提とせず
 \[
- \dim H_2(K_\bullet(i,5))=\dim A_{i,i+5}-56.
+ \dim A_{i,i+5}=56+4\delta_{i+1}+\dim H_2(K_\bullet(i,5))
 \]
-従って五次までのKoszul正確性は、全始点で$\dim A_{i,i+5}=56$となることと同値である。
+となる。従って全始点での五次までのKoszul正確性は、
+全四始点で$\dim A_{i,i+5}=56$となることと同値である。
+四次障害の消滅を別に仮定する必要はない。
 \end{corollary}
 \begin{proof}
-命題\ref{prop:quintic-koszul-obstruction}の二つの階数公式に
-前命題の$\operatorname{rank}d_3=36$を代入する。
+四次未通過でも、内部次数5の複体の項の次元は右端から
+$\dim A_{i,i+5},140+4\delta_{i+1},120,40,4$である。
+正次数なので$H_0=0$、二次表示により$H_1=0$、
+有限Frobenius性による$W_{i,5}=0$から$H_4=0$、
+前命題から$H_3=0$である。Euler等式が表示式を与える。
+$\delta_i$も$\dim H_2$も非負だから、全四始点で五次元数が56なら、
+全四次障害と全五次$H_2$が同時に零となる。
+次数3以下と四次のその他の項は既存の四次障害命題により正確なので十分性が従う。
+逆は同じEuler等式と正確性から従う。
 \end{proof}
 
-\paragraph{到達点と未解決点.}
-この論証は全四辺有限の標準Frobenius窓を対象とし、被約点の選択も印付き正規形も不要である。
-五次$H_3$の消滅を証明するが、四次$H_2$、五次$H_2$、六次以降の消滅は主張しない。
-五次$H_2$に同じ評価法をそのまま適用することはできない。
-その係数空間$A_{i+2,i+5}$の三次評価は一般に単射でなく、
-例えば反対位置の座標が同定される場合は像が$U^2V$の16次元、
-定義域が20次元なので四次元の核を持つ。
+\subsection{五次の第二Koszul障害の評価表示}
+
+四辺が有限な標準有限Frobenius窓を用いる。
+位置$i$から内部次数5のKoszul候補複体を取り、
+$I_{a,b}$を$A_{a,b}$から共通点列への評価の核とする。
+三次評価像を$S=\operatorname{ev}(A_{i+2,i+5})\subset D$と書く。
+
+\begin{proposition}[評価核による五次障害の縮約]
+\label{prop:finite-quintic-h2-reduction}
+最後の三文字を評価した第二微分を
+\[
+ \widehat\gamma_i:
+ R_i\otimes A_{i+2,i+5}\xrightarrow{d_2}
+ V_i\otimes A_{i+1,i+5}\xrightarrow{1\otimes\operatorname{ev}}
+ V_i\otimes D
+\]
+とする。$Z_i=\ker\widehat\gamma_i$、
+$C_i=Z_i/\operatorname{im}d_3$と置くと、$d_2$は
+\[
+ \Theta_i:C_i\longrightarrow V_i\otimes I_{i+1,i+5},
+ \qquad\ker\Theta_i\simeq H_2(K_\bullet(i,5))
+\]
+を誘導する。
+$\varepsilon_i=60-\operatorname{rank}\widehat\gamma_i$と置けば
+$\dim C_i=24+\varepsilon_i$である。
+該当反対二位置$i+2,i+4$が射影同定されない場合、$\varepsilon_i=0$となる。
+従ってその場合、四次障害$\delta_{i+1}=0$の下で$\Theta_i$は$60\times24$行列である。
+その単射性が五次$H_2$の消滅に必要十分である。
+\end{proposition}
+\begin{proof}
+微分の合成が零なので$\operatorname{im}d_3\subset Z_i$であり、
+$Z_i$の第二微分は評価核に入る。これで誘導写像とその核の主張を得る。
+命題\ref{prop:finite-quintic-h3}から$\dim\operatorname{im}d_3=36$であり、
+$\dim(R_i\otimes A_{i+2,i+5})=6\cdot20=120$なので
+$\dim C_i=120-\operatorname{rank}\widehat\gamma_i-36$となる。
+
+全係数を$D$に広げた写像
+$\gamma_i:R_i\otimes D\to V_i\otimes D$は、
+各点で関係の最後の文字を評価する写像である。
+有限点列上で階数3の直和因子だから、$k$上の階数は60である。
+$\widehat\gamma_i$の像は$\gamma_i|_{R_i\otimes S}$の像と等しい。
+
+該当反対対が非同定なら、既存の
+定理\ref{thm:finite-three-slot-evaluations}により$\dim S=20$または19である。
+20なら何も示す必要はない。19の場合、完全跡に関する零化空間を$S^\perp=kg$と書くと、
+$Y_g=\operatorname{Spec}(D/\operatorname{ann}(g))$の長さは9以上である。
+もし制限写像の像が全体の像より小さければ、双対化により
+\[
+ 0\ne c\otimes g\in\operatorname{im}\gamma_i^*,\qquad c\in R_i^*,
+\]
+となる元が存在する。
+最上テンソルの完全対合で$R_i^*\simeq R_{i+2}$と読むと、
+$\operatorname{im}\gamma_i^*$の全元は、$R_{i+2}$の最初の文字を$p_{i+2}$で評価すると零になる。
+実際その像は$w(-,p_{i+1},-,-)$の最初の文字による縮約からなり、
+隣接対$(p_{i+1},p_{i+2})$での二文字縮約は零である。
+従って$g(p_{i+2}\otimes1)c=0$となる。
+$c$の末尾文字ごとに、その先頭の一次式は$Y_g$上で消える。
+しかし各座標で平面切断の長さは高々7なので、長さ9以上の$Y_g$は平面に入らない。
+ゆえに全ての一次式が零、すなわち$c=0$で矛盾する。
+この議論は既存系\ref{cor:finite-asymmetric-point-ideal}の次数5の証明の左右反転であり、
+他方の反対対が非同定という仮定はここでは不要である。
+
+該当反対対が非同定なら四文字評価は$D$に全射する
+（定理\ref{thm:finite-four-slot-rank}）。
+従って$\dim I_{i+1,i+5}=35+\delta_{i+1}-20=15+\delta_{i+1}$であり、
+$\delta_{i+1}=0$で値域の次元は60となる。
+\end{proof}
+
+\begin{proposition}[三次評価の階数16の場合の追加作用素]
+\label{prop:finite-quintic-identified-tail}
+該当反対対が射影同定されるとする。
+位置$i+2$と$i+4$の座標を単元倍で$U$に同定し、位置$i+3$の座標を$V$とする。
+$R=R_{i+2}\subset U\otimes V$とし、
+\[
+ \operatorname{Alt}_R:R\otimes V\longrightarrow U\otimes\bigwedge^2V,
+ \qquad (u\otimes v)\otimes v'\longmapsto u\otimes(v\wedge v')
+\]
+を定める。この$24\times24$作用素について
+\[
+ \varepsilon_i=\dim\ker\operatorname{Alt}_R,
+ \qquad \dim C_i=24+\dim\ker\operatorname{Alt}_R
+\]
+である。
+\end{proposition}
+\begin{proof}
+$S=U^2V$であり、辺$(U,V)$の完全跡に関して$S^\perp=V$である。
+全体の写像$\gamma_i$の双対像は、完全対合$R_i^*\simeq R$の下で
+\[
+ \ker\bigl(R\otimes D\xrightarrow{p_{i+2}\otimes1}V\otimes D\bigr)
+\]
+と等しい。前証明の包含に加えて、両者は$D$上の階数3の直和因子であり、
+局所Artin環で三次小行列式を使って等号が従う。
+よって制限による階数欠損は
+\[
+ \varepsilon_i=
+ \dim\ker\bigl(R\otimes V\longrightarrow V\otimes UV\bigr),
+ \quad r\otimes v'\longmapsto\sum_b v_b\otimes u_bv'
+ \quad\left(r=\sum_bu_b\otimes v_b\right)
+\]
+となる。$U\otimes V\to UV$の核は$R$そのものなので、最後の核は
+$U\otimes V\otimes V$の中で
+\[
+ L=(R\otimes V)\cap\sigma(R\otimes V)
+\]
+と同定できる。ただし$\sigma$は最後の二因子を交換する。
+$L$は$\sigma$不変である。
+
+双一次完全交叉のKoszul分解を$(1,2)$でひねると、
+$R\otimes V\to U\otimes\operatorname{Sym}^2V$は単射である。
+すなわち六本の双一次関係にはこの多重次数の線形syzygyがない。
+従って$L$の$-1$固有空間は零である。
+標数零なので$L$全体が$+1$固有空間となり、
+$L=(R\otimes V)\cap(U\otimes\operatorname{Sym}^2V)
+=\ker\operatorname{Alt}_R$を得る。
+\end{proof}
+
+\begin{corollary}[両反対対が同定される場合]
+\label{cor:finite-quintic-both-identified}
+両反対対が射影同定される四辺有限の標準有限Frobenius窓では、
+全ての$i$で$\varepsilon_i=4$、$\dim C_i=28$である。
+$\Theta_i$の値域の次元は$64+4\delta_{i+1}$なので、
+四次通過時には$64\times28$行列の単射性が五次$H_2$消滅に必要十分である。
+被約性は仮定しない。
+\end{corollary}
+\begin{proof}
+前命題の$L=(R\otimes V)\cap\sigma_{23}(R\otimes V)
+\subset U\otimes V\otimes V$に対し、最初の二因子を交換すると
+\[
+ \sigma_{12}(L)=(R^{\mathsf T}\otimes V)\cap(V\otimes R)
+\]
+となる。他方の反対対も同定できるので、基底と直線束の自明化を合わせれば
+位置$i+1,i+2,i+3$の座標は$V,U,V$となる。
+有限辺の各関係空間は座標積の核そのものなので、
+二つの実際の関係窓は$R^{\mathsf T},R$である。
+従って表示した交叉は$W_{i+1,3}$であり、Frobenius仮定から次元4となる。
+両反対対同定時の四文字評価像は19次元なので、
+$\dim I_{i+1,i+5}=35+\delta_{i+1}-19=16+\delta_{i+1}$を得る。
+\end{proof}
+
+\paragraph{小行列の実際の構成と残る問題.}
+この縮約には三次までの経路商、既に四次検査で構成する四次経路商、
+共通点環$D$の評価写像だけを使う。
+まず$\widehat\gamma_i$の核を取り、既存の36次元の$d_3$像を割る。
+代表元に実際の$d_2$を施し、$V_i\otimes I_{i+1,i+5}$の座標で書けば$\Theta_i$を得る。
+一般の五次関係挿入の1024行行列を構成する必要はない。
+ただし有限点環と評価写像の具体的な計算は必要である。
+
+これは五次$H_2$の自動消滅の証明ではなく、必要十分な有限階数検査の縮約である。
+四次通過後、非同定の反対対については$\dim H_2\le24$、
+$\dim A_{i,i+5}=56+\dim H_2$となる。
+全四次通過を仮定しなくても
+$\dim A_{i,i+5}=56+4\delta_{i+1}+\dim H_2$である。
+同定の場合に$\varepsilon_i=0$と一律に置くことはできない。
+既存の被約20点完全交叉標本では$\operatorname{rank}\operatorname{Alt}_R=20$、
+$\varepsilon_i=4$、$\operatorname{rank}\widehat\gamma_i=56$、$\dim C_i=28$である。
+両反対対が同定されるこの標本では四文字像が19次元なので、
+四次通過時の$\Theta_i$は$64\times28$行列となる。
+標本の値は有理数で検算した。両反対対同定時の一般値4は上の系で証明し、
+片側のみ同定される場合は別に扱う。
+
+\paragraph{片側のみ同定される標本.}
+既存の\texttt{binary\_tensor()}の四窓では、位置0と2が恒等的に同定される。
+始点$i=0,1,2,3$の順に三次評価の階数は$(16,20,16,20)$、
+四次評価の階数は全て20、四次障害は全て零である。
+同定側の交代作用素の階数は24と22であり、
+\[
+ (\varepsilon_0,\varepsilon_1,\varepsilon_2,\varepsilon_3)=(0,0,2,0).
+\]
+従って縮約行列の大きさは順に$60\times24$, $60\times24$, $60\times26$, $60\times24$である。
+\path{scripts/check_binary_quintic_reduction.py}は共通二十次元点環を有理数上で再構成し、
+全四辺の有限性・被約性と微分の恒等式を確認したうえで、
+素数1009で可逆なピボットによる有理基底と非零な最大小行列式により、
+四つ全ての単射性を証明する。
+同じ構成の非同定側二行列は直接有理消去でも階数24を与える。
+入力の向き、点環の構成、階数表と再現手順は研究ノート
+\path{research/notes/binary_serre_detection.tex}に記す。
+これは既知の七次での失敗を持つ入力の低次校正であり、新しいAS対象ではない。
+
+\paragraph{射程と検算.}
+全四辺有限の標準Frobenius窓を対象とし、被約点の選択も印付き正規形も不要である。
+五次$H_3$の消滅と上の階数判定は、四次・五次$H_2$の自動消滅や全次数AS性を主張しない。
+三次評価は一般に単射でなく、同定された反対対では定義域二十次元に対して像が十六次元となる。
+従って$H_3$の二次評価による論証をそのまま$H_2$に流用せず、実際の評価核への写像$\Theta_i$を用いる。
 例\ref{ex:marked-kernel-one-quintic-failure}の五次失敗例には正次元の辺があり、
 四辺有限の五次$H_2$についての反例ではない。
 \path{scripts/check_finite_quintic_h3.py}は既存の被約二十点完全交叉を用い、
-混合積の次元、完全対合、両colonの次元4、四始点の$d_3$階数36を有理数上で検算する。
-この標本計算は、上の一般証明や非被約点での論証の代わりではない。
+混合積、完全対合、両colon、四始点の$d_3$階数、および同定側の交代作用素を有理数上で検算する。
+標本計算は、一般・非被約点での証明や形式証明器による形式化の代わりではない。

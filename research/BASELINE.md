@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v35
+# 依存・一次文献・証明位置 — 2026-12-02 / v36
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -29,9 +29,9 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 2026-12-01に Stacks Project の Theorem 29.23.3, Tag 054K, https://stacks.math.columbia.edu/tag/054K と §5.16, Tag 053X, https://stacks.math.columbia.edu/tag/053X の本文を確認した。前者は有限表示・準コンパクト射の可構成像、後者は Noether 空間上の可構成集合を扱う。
 `research/notes/finite_type_filtration.tex` では、有限型加群族の商を持つ旗の入射、低次Extの被約階数層、悪いファイバーの可構成像から認証軌跡を構成する。一般点を含む可構成集合が非空開集合を含むことは直接証明した。パラメータ空間の固有性は不要で、有限型の移動する族による全AS被覆は未証明である。有限個の固定加群による全AS被覆とは区別し、後者は楕円商の反例により否定された。固定生成元数に対する可構成性は `research/notes/filtration_growth_graph.tex` の実filtrationによる一様次元上界も使う。一般論や本適用の新規性は確定していない。
 
-## 有限辺と五次Koszul第三ホモロジー
+## 有限辺の五次障害と評価核
 
-`sections/finite_quintic_exactness.tex` は、六(1,1)式の有限完全交叉とその完全traceから混合colon `(UV:U)=V` を得て、四辺有限の標準Frobenius候補に対し五次H3=0、d3階数36を証明する。四次正確性・被約性・印付き表示を仮定しない。直接依存は `opposite_evaluation.tex:cor:finite-edge-point-sequences`、`finite_point_chart.tex:thm:finite-square-chart` の完全交叉の証明、`finite_three_slot_evaluations.tex` の混合積の計算。元代数Aへの戻しは二次評価の単射性を使い、一般に非単射な三次評価へ拡張しない。`scripts/check_finite_quintic_h3.py` は既存の被約二十点CI入力と既存d3実装を再利用し、両colonと四切断の階数を厳密検算する。一般・非被約の証明は本文であり、標本検算や形式証明と区別する。新規性は未確認。
+`sections/finite_quintic_exactness.tex` は、六(1,1)式の有限完全交叉とその完全traceから混合colon `(UV:U)=V` を得て、四辺有限の標準Frobenius候補に対し五次H3=0、d3階数36を証明する。四次正確性・被約性・印付き表示を仮定しない。直接依存は `opposite_evaluation.tex:cor:finite-edge-point-sequences`、`finite_point_chart.tex:thm:finite-square-chart` の完全交叉の証明、`finite_three_slot_evaluations.tex` の混合積の計算。元代数Aへの戻しは二次評価の単射性を使い、一般に非単射な三次評価へ拡張しない。`scripts/check_finite_quintic_h3.py` は既存の被約二十点CI入力と既存d3実装を再利用し、両colonと四切断の階数を厳密検算する。一般・非被約の証明は本文であり、標本検算や形式証明と区別する。新規性は未確認。 同節のEuler式は四次未通過でも h5=56+4δ+dimH2 を与える。H2は評価核へのΘの核であり、非同定対では列数24、同定対では24+dim ker Altとなる。両対同定では実際の三次交叉に一致して追加欠損4、四次通過時64×28となる。これらは非被約も含む。直接依存の平面切断長≤7と長さ≥9の零化部分スキームを使い、閉点の個数へ置き換えない。
 
 ## 印付き補完の有限Frobenius判定と四次障害
 
@@ -39,13 +39,17 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 同節の `prop:marked-completion-quartic-obstruction` は一般に `dim A₀₄=34+dim K_{F,Q}`、四中心化環がスカラーの下で `dim Torᴬ₃,₄(S₀,DS₄)=dim K−1` を証明する。Torの同定は最小syzygyの直接比較による。`scripts/check_marked_completion_frobenius.py` は既存の関係挿入・交叉・補完作用素で正例と退化例の四切断を厳密検算する。一般定理の形式化、独立したTor計算、新規性確定、有限辺や新AS枝の認定は行っていない。既存 `verify_rectangle_antidiagonal_obstruction.py` の形112の有理標本を印付き正規形に直すと、四中心化環がスカラーかつ四補完核が二次元となる。`--source` による元テンソルとの同一視だけが既存生成器の python-flint 依存を要する。これは既存反例の補完核による説明である。二つの直線ファイバーを六関係へ記号代入して非有限性も確認し、四辺有限の反例ではないと区別した。 同じcheckerの `--quintic` は既存 `verify_nonkoszul_boundary.py::tensor_at(0)` と四つの有理基底変換を使い、全c=0・全K=1・A4=35を保つ五次障害 A5=(63,56,56,56) を変換後入力から直接再現する。この例は F3=0 と Q の共通不変直線により一辺にP²ファイバーを持つため、四辺有限残余の反例ではない。構造的な疎行列除外と非有限境界の変形障害は `research/notes/finite_edge_completion_search.tex` に、直接依存と再現方法を含めて保持する。
 
+`scripts/binary_point_algebra.py` と `check_binary_quintic_reduction.py` は既存binary入力から共通点環を再生成する。二つの射影の四次イデアル一致・完全trace・全四辺有限被約をQQ上で検査し、微分積と評価の整合もQQ/整数で確認する。素数1009で全分母・ピボットが単元となる基底を選び、上界と一致する下界および四つの非零Θ最大minorからQQ上の単射性を認証する。片対同定の欠損は(0,0,2,0)、Θは60×24/26。既存の標準Frobenius性・七次での失敗とは別の検査である。SymPy/NumPy/python-flintを要し、default約64–70秒、任意の直接有理消去約286秒。容易再生成できる点環cacheを正本に保存しない。
+
 ## 有限辺の補完縮約と第二反復の校正
 
 `sections/finite_edge_completion_moment.tex` の部分跡による48×16縮約は跡形式の非退化性とスカラー中心化環を使う直接証明である。有限非延長有理例の九チャートの零次元性と48次小行列式93312を `scripts/check_finite_edge_completion_moment.py` で検証する。一辺の長さ19+1と四窓への必要性には `sections/nineteen_point_edge.tex` の二定理を使う。残余点の被約性や新AS枝は主張しない。
 
 `research/notes/finite_edge_completion_search.tex` は一般中心化環を含む補完空間の完全列と次元式を直接証明する。一辺の有限性だけではスカラー中心化環を強制しない有理例を、`scripts/check_finite_edge_centralizer_boundary.py` が厳密階数と九チャートで検証する。標準Frobenius四窓の単純印点には既存 `thm:marked-point-commutators` を適用するため、この境界は新しい分類枝ではない。固定した既約Fに対する56本の双一次式を、既存 `prop:marked-three-commutators-reconstruction` の証明末尾にある十六巡回方向と、6×6・2×2の小行列で具体化した。単純スペクトルを仮定せず、中心化環がスカラーなだけの可約例には方向被覆を適用しない。有限辺に必要な6×9階数下界、P先置きの転置同型、固定Fの小行列式17496、二重点を保持したファイバーと十二変数縮約、非有限な真交叉例も同ノートに直接証明を置く。`scripts/check_finite_edge_completion_search.py` は元の作用素を再利用し、56条件の核とE_Fの一致・復元を半単純およびJordan型で検算する。未知の有限四窓やAS枝はまだ構成しておらず、これらの応用の新規性も未確認。
 
-`research/notes/finite_edge_completion_search.tex` の固定F残余群は唯一の二重階数一点と接方向から全域的に決める。一般rankT2では54式と30条件の同値、Gの一意復元、独立なP2/P3からQ3の二変数全復元を直接証明する。rankT1では列交換子をker Zで解き、rank Z=2/1は14/16変数、Z=0を全除外、rank Z=2に六行六列の必要切断を得る。検算は `scripts/check_fixed_edge_gauge.py`、`check_fixed_edge_reconstruction.py`、`check_general_rank_t_two.py`。後者は共通復元を再利用し、旧疎形への正規化を使わない。新有限窓の存在や固定F全体の排除は主張しない。
+`research/notes/finite_edge_completion_search.tex` は固定F残余群、54式と30条件の同値、Gと一般rankT2のQ3復元を直接証明する。単純印付き四辺有限の必要既約性と共通行障害によりrankT1/rankZ2全域を除外し、rankZ0の旧排除と合わせてrankZ1へ限定する。残余は二つの核平面を交換し、等核平面W=kerZ=〈e1,e3〉全域も除外した。一般の他方向へ正規化できるとは仮定しない。検算は `scripts/check_fixed_edge_gauge.py`、`check_fixed_edge_reconstruction.py`、`check_general_rank_t_two.py`、`check_rank_z_two_exclusion.py`、`check_rank_z_one_duality.py`、`check_rank_z_one_equal_plane_exclusion.py`。最初の54式だけではP1の不変平面を強制できない有理反例も保持する。
+
+同ノートの指定rankT2境界点は、実際の十二変数有理族の微分階数12と全81式のJacobian階数60から、滑らかな12次元局所成分と判定する。この成分のG制約は非Frobeniusを強制し、形式的な非線型弧も排除する。接空間次元だけから成分次元を推測していない。`scripts/check_rank_t_two_smooth_boundary.py` が有理族・全Jacobian・基点を検算する。正則局所環の定義と整域性には、2026-12-02に本文確認した Stacks Project, Definition 10.60.10, Tag 00KU, https://stacks.math.columbia.edu/tag/00KU 、Lemma 10.106.2, Tag 00NP, https://stacks.math.columbia.edu/tag/00NP を用いる。新規性と形式証明は未確認。
 
 `sections/head_linear_resolutions.tex:prop:first-serre-linear-injectives` は四頂点の有向basic代数と Ext^{<3}(DB,B)=0 のみから、単射加群の最小射影分解の第p項がP_pの直和であることを直接証明する。Koszul性を仮定せず、標準二窓のhead縮約へ適用するときに `two_window_ext.tex:prop:two-window-ext-complex` の仮定を使う。head条件が第一Serre純粋性の十分条件ではないBoolean例は `scripts/check_head_linear_resolutions.py` がQ上の階数(4,56,137)とExt次元(0,0,7,63)で検証する。これらの一般命題の新規性は未確認である。
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact calibration of mixed colon and quintic H3 on the known 20-point CI.
 
-2026-12-02 / v1. The general theorem is proved in sections/finite_quintic_exactness.tex.
+2026-12-02 / v2. The general theorems are in sections/finite_quintic_exactness.tex.
 This finite test is not its proof and does not test nonreduced inputs.
 Reuses the canonical finite-point fixture and the existing Koszul d3 map.
 
@@ -9,6 +9,7 @@ python scripts/check_finite_quintic_h3.py
 """
 
 import argparse
+from itertools import combinations
 from pathlib import Path
 import sys
 
@@ -56,6 +57,25 @@ def main():
     assert ranks == [36] * 4
     print('Q-PASS: known reduced finite CI control, all twenty Jacobians rank6; '
           'quintic d3 ranks=(36,36,36,36).')
+
+    # The same control has identified opposite coordinates. Its extra
+    # evaluation deficiency is measured by the 24-by-24 alternation map.
+    wedge_pairs = list(combinations(range(4), 2))
+    alternation = sp.Matrix(24, 24, lambda row, col:
+        (relations[col // 4][row // 6, wedge_pairs[row % 6][0]]
+         if col % 4 == wedge_pairs[row % 6][1] else 0)
+        - (relations[col // 4][row // 6, wedge_pairs[row % 6][1]]
+           if col % 4 == wedge_pairs[row % 6][0] else 0))
+    assert alternation.rank() == 20
+    triple = sp.Matrix.hstack(*uuv.columnspace())
+    evaluated_d2 = sp.Matrix(80, 6 * triple.cols, lambda row, col:
+        sum(relations[col // triple.cols][row // 20, b] * v[row % 20, b]
+            * triple[row % 20, col % triple.cols] for b in range(4)))
+    assert evaluated_d2.rank() == 56
+    assert 60 - evaluated_d2.rank() == 24 - alternation.rank() == 4
+    assert 120 - evaluated_d2.rank() - 36 == 28
+    print('Q-PASS: identified-tail control: Alt rank20, evaluated d2 rank56, '
+          'epsilon4, reduced quintic H2 source dimension28.')
 
 
 if __name__ == '__main__':

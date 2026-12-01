@@ -4,9 +4,9 @@
 
 被約四辺有限・整反対八次・余因子横断次数17の窓で、正規三次曲面を核像から排除した。三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。錐・非錐の両方で、母線次数二・種数一の型は実現しない。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 錐の一中心頂点切断には五次鉛筆を要し、非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [非錐の母線次数一の排除](sections/sectional_seventeen_nonnormal_cubic_scroll_no_linear_ruling.tex) · [再開点](research/STATE.json)
 
-**2026-12-02 / v1311。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-02 / v1312。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-[有限窓の五次第三ホモロジー](sections/finite_quintic_exactness.tex)について、四辺有限なら `H₃(K(i,5))=0`、`rank d₃=36` を証明した。四次の正確性や点の被約性を仮定しない。従って四次通過後の五次正確性は、全始点の経路次元が56であることだけで判定できる。四次・五次の第二ホモロジーや全次数AS性は未決定。[補完探索ノート](research/notes/finite_edge_completion_search.tex)では、固定Fの残余群を厳密に決め、一般の階数2でGの一意復元とQ₃の二変数一次系、階数1で14/16変数への縮約と閉層の排除を得た。指定した疎行列形へ一般入力を正規化できるとは仮定しない。[印付きFrobenius判定と四次障害](sections/marked_completion_frobenius.tex)は引き続き四中心化環・四補完核を検査する。既存の矩形四次障害にも直線ファイバーがあり、既存の五次障害と同じく四辺有限の残余の反例ではない。新しい有限AS枝の構成と全被覆は未達である。
+[有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明した。全始点の h₅=56 だけで四次障害も同時に消え、五次までの正確性を判定できる。残るH₂は点列の評価核への小行列に縮約し、反対対が非同定なら四次通過時60×24、両反対対同定なら64×28となる。片対のみ同定した [binary標本](research/notes/binary_serre_detection.tex)では60×24/26の全四行列の単射性を有理数上で認証した。[補完探索ノート](research/notes/finite_edge_completion_search.tex)では固定FのrankT1/rankZ2全域と、rankZ1の等核平面W=kerZ=〈e₁,e₃〉全域を、単純印付き四辺有限候補から除外した。rankZ1の残余は二つの核平面を交換する。階数2の指定境界点の滑らかな12次元局所成分もFrobenius条件から外れる。一般rankT2、他の等核平面、横断二平面と全次数AS認証は未解決で、新しい有限AS枝の認証・全被覆は未達である。
 
 
 [移動族の四成長型](sections/moving_filtration_growth.tex)により、有限型filtration証明書にも四型の下限・型数による次元上界・四型の場合の数値的剛性を証明した。[可構成な台と有界表示](research/notes/moving_family_certificates.tex)で、移動族による全被覆を一様な表示複雑度と有限bar打切りへ帰着する。ただし全被覆は未証明。既知の楕円四型では、順序付き零因子から固有な実filtration対応を構成した。[一辺の補完核](sections/finite_edge_completion_moment.tex)は二つの16平面の交叉へ縮約され、有限二十点を持っても補完核が零となる有理例を構成した。未知の窓は階数降下軌跡から探す。 [binary標本の第二反復](research/notes/binary_serre_detection.tex)では一次元の低次Extを有理数証明書で検出し、最初の不純反復を厳密に2回目と特定した。
