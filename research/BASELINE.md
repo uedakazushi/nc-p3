@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v31
+# 依存・一次文献・証明位置 — 2026-12-02 / v32
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -33,7 +33,7 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 `sections/finite_edge_completion_moment.tex` の部分跡による48×16縮約は跡形式の非退化性とスカラー中心化環を使う直接証明である。有限非延長有理例の九チャートの零次元性と48次小行列式93312を `scripts/check_finite_edge_completion_moment.py` で検証する。一辺の長さ19+1と四窓への必要性には `sections/nineteen_point_edge.tex` の二定理を使う。残余点の被約性や新AS枝は主張しない。
 
-`research/notes/finite_edge_completion_search.tex` は一般中心化環を含む補完空間の完全列と次元式を直接証明する。一辺の有限性だけではスカラー中心化環を強制しない有理例を、`scripts/check_finite_edge_centralizer_boundary.py` が厳密階数と九チャートで検証する。標準Frobenius四窓の単純印点には既存 `thm:marked-point-commutators` を適用するため、この境界は新しい分類枝ではない。固定した既約Fに対する56本の双線形方程式は補完探索の入力形式であり、その解から未知AS候補を得たとは主張しない。
+`research/notes/finite_edge_completion_search.tex` は一般中心化環を含む補完空間の完全列と次元式を直接証明する。一辺の有限性だけではスカラー中心化環を強制しない有理例を、`scripts/check_finite_edge_centralizer_boundary.py` が厳密階数と九チャートで検証する。標準Frobenius四窓の単純印点には既存 `thm:marked-point-commutators` を適用するため、この境界は新しい分類枝ではない。固定した既約Fに対する56本の双一次式を、既存 `prop:marked-three-commutators-reconstruction` の証明末尾にある十六巡回方向と、6×6・2×2の小行列で具体化した。単純スペクトルを仮定せず、中心化環がスカラーなだけの可約例には方向被覆を適用しない。有限辺に必要な6×9階数下界、P先置きの転置同型、固定Fの小行列式17496、二重点を保持したファイバーと十二変数縮約、非有限な真交叉例も同ノートに直接証明を置く。`scripts/check_finite_edge_completion_search.py` は元の作用素を再利用し、56条件の核とE_Fの一致・復元を半単純およびJordan型で検算する。未知の有限四窓やAS枝はまだ構成しておらず、これらの応用の新規性も未確認。
 
 `sections/head_linear_resolutions.tex:prop:first-serre-linear-injectives` は四頂点の有向basic代数と Ext^{<3}(DB,B)=0 のみから、単射加群の最小射影分解の第p項がP_pの直和であることを直接証明する。Koszul性を仮定せず、標準二窓のhead縮約へ適用するときに `two_window_ext.tex:prop:two-window-ext-complex` の仮定を使う。head条件が第一Serre純粋性の十分条件ではないBoolean例は `scripts/check_head_linear_resolutions.py` がQ上の階数(4,56,137)とExt次元(0,0,7,63)で検証する。これらの一般命題の新規性は未確認である。
 

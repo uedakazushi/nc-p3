@@ -4,7 +4,7 @@
 
 被約四辺有限・整反対八次・余因子横断次数17の窓で、正規三次曲面を核像から排除した。三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。錐・非錐の両方で、母線次数二・種数一の型は実現しない。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 錐の一中心頂点切断には五次鉛筆を要し、非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [非錐の母線次数一の排除](sections/sectional_seventeen_nonnormal_cubic_scroll_no_linear_ruling.tex) · [再開点](research/STATE.json)
 
-**2026-12-02 / v1307。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-02 / v1308。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 [移動族の四成長型](sections/moving_filtration_growth.tex)により、有限型filtration証明書にも四型の下限・型数による次元上界・四型の場合の数値的剛性を証明した。[可構成な台と有界表示](research/notes/moving_family_certificates.tex)で、移動族による全被覆を一様な表示複雑度と有限bar打切りへ帰着する。ただし全被覆は未証明。既知の楕円四型では、順序付き零因子から固有な実filtration対応を構成した。[一辺の補完核](sections/finite_edge_completion_moment.tex)は二つの16平面の交叉へ縮約され、有限二十点を持っても補完核が零となる有理例を構成した。未知の窓は階数降下軌跡から探す。 [binary標本の第二反復](research/notes/binary_serre_detection.tex)では一次元の低次Extを有理数証明書で検出し、最初の不純反復を厳密に2回目と特定した。
 
@@ -966,6 +966,8 @@ PI正則窓が中心上有限になる必要十分条件を、非頂点単純と
 [共通の小さいExt表示](sections/head_linear_resolutions.tex)では、第一逆Serre反復の純粋性から各入射の線形分解を証明した。十六本のhead複体（各項次元120以下）を先に検査し、通過後は任意の加群のExtを共通の四項表示で計算する。headだけを通るBoolean境界は Ext²=7 を持ち、十分条件との混同を防ぐ。既知のbinary有理標本は第一反復を全16成分で通るが、第二反復の (始点2,終点1) で Ext 次元 (0,0,1,121) となる。最初の失敗は厳密に m*=2、最小経路次数7であり、対応する有限Frobenius代数には Tor_(6,7)(S₂,DS₁) が一次元、内部次数7未満の非対角Torは零である。元入力・先行成分・核証明書の一括再現は `python3 scripts/check_binary_first_failure.py`、一般縮約の数値式と非十分性例は `python3 scripts/check_head_linear_resolutions.py`。証明書の構造は[研究ノート](research/notes/binary_serre_detection.tex)へ置く。
 
 [補完探索の中心化環と双一次表示](research/notes/finite_edge_completion_search.tex)には、有限一辺でも補完核の六次元全てが自明方向となる有理例と、既約な F を固定して56双一次式から補完を作る手順を置く。境界例の再現は `python3 scripts/check_finite_edge_centralizer_boundary.py`。新たな四辺有限AS枝の構成は未達である。
+
+同ノートに、十六巡回方向と6×6・2×2小行列による56双一次式の明示消去、有限辺の6×9係数行列の必要階数4、P先置きの転置同型を整理した。固定Fでは一般Pの非補完を小行列式17496で証明し、二重点を保持したファイバーとrankT=2でのPの十二変数表示を与える。真の交叉を持つ非有限境界は存在するが、未知の有限四窓は未構成。再現は [check_finite_edge_completion_search.py](scripts/check_finite_edge_completion_search.py) を `python3` で実行する。
 
 Cloud Codexの環境準備・権限・止まりにくい研究ループ・再開の手順は [Cloud Codexセットアップ](docs/cloud_codex_ja.md) と
 `bash scripts/cloud_preflight.sh` を参照する。

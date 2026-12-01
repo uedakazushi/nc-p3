@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1307,
+  "version": 1308,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13684,6 +13684,29 @@
         "sections/marked_point_commutators.tex",
         "sections/nineteen_point_edge.tex"
       ]
+    },
+    {
+      "id": "finite_edge_cyclic_completion_charts",
+      "status": "proved_with_targeted_exact_implementation_checks",
+      "statement": "For a geometrically irreducible F, one of the16 directions F1+iF2+jF3,0<=i,j<=3,is cyclic, by the existing three-commutator proof. A6-by6 minor of[-,H] and a2-by2 minor on the remaining traceless centralizer recover G and give56 independent linear conditions on C in sl(U) tensor End(V). Substituting C_ac(bd)=-[Q_b,P_d]_ac gives56 linearly independent bilinear polynomials, without an expected-codimension claim. Semisimple and Jordan3 inputs verify the constraint kernel equals E_F and recover G. Scalar centralizer alone does not imply a cyclic direction. Finite edges require rank of the6-by9 map l tensor z ->(lF_z,Q_l z) at least4.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_finite_edge_completion_search.py"
+      ],
+      "dependencies": [
+        "sections/marked_three_commutators.tex",
+        "sections/marked_point_commutators.tex",
+        "sections/finite_edge_completion_moment.tex"
+      ]
+    },
+    {
+      "id": "finite_edge_fixed_input_completion_strata",
+      "status": "proved_with_exact_rational_and_polynomial_checks",
+      "statement": "P-first completion in(G,Q) is isomorphic to K_(F^T,P). For F=(diag(-1,0,1),E12+E23,E31), a48-minor at P=F is17496, proving generic P has no companion in this fixed-F slice. The rank1 cut of span(I,F) is a double point. At z=e3 the fiber ideal is(l2*l3,l3^2,R_Q*l): rankT0 gives a line, rankT2 gives empty, and rankT1 has length1 or2 with the stated rankR/support criterion. On rankT2, P2,P3 are recovered from two tracezero coordinates each, leaving12 P variables. An explicit reducible Q boundary has a genuine one-dimensional E_F intersection E_Q but an infinite edge. No finite unknown four-window has been constructed.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_finite_edge_completion_search.py"
+      ]
     }
   ],
   "document_paths": {
@@ -13748,7 +13771,8 @@
     "head_linear_resolution_check": "scripts/check_head_linear_resolutions.py",
     "binary_first_failure_check": "scripts/check_binary_first_failure.py",
     "finite_edge_completion_search": "research/notes/finite_edge_completion_search.tex",
-    "finite_edge_centralizer_boundary_check": "scripts/check_finite_edge_centralizer_boundary.py"
+    "finite_edge_centralizer_boundary_check": "scripts/check_finite_edge_centralizer_boundary.py",
+    "finite_edge_completion_search_check": "scripts/check_finite_edge_completion_search.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -13768,7 +13792,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "410c7de0b3637011cd86e8a90ad8a7274207328f",
+  "reviewed_source_commit": "b3fe5f122fcdf8c9e8f309233bddcf00ee3a6259",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -13791,7 +13815,7 @@
     "known_obstruction": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations.",
     "state_of_claim": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. The Grassmannian ruling map descends to the singular plane cubic B. Its dual tautological bundle splits as O_B(1) plus the degree-five pencil bundle; at a cusp the vanishing Grassmann differential follows from the singular graph branch at each general input on the singular ruling.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Preserve the separate geometric seven-profile handoff. For the residual finite-edge input, fix an irreducible triple F and solve the 56 bilinear equations B_Q(P) mod E_F=0 in the48 coefficients of Q,P, on P nonzero projective charts; reconstruct G linearly. Check all four triples irreducible, finite Frobenius, four-edge finiteness, stability and exclusion from recognized charts separately. Single-edge finiteness alone permits nontrivial centralizers and only trivial companions, as the exact boundary example shows. Start each new two-window cut with the16 head complexes. Failure excludes first Serre purity; success permits reduced Ext for any module but is not itself an AS test, as the Boolean Ext2=7 example proves. Then test F(B) and subsequent derived iterates, using ordinary path rows only after all preceding purity has been proved. The binary calibration is complete: m*=2 and the first off-diagonal Tor has internal degree7, with dim Tor^E_{6,7}(S2,DS1)=1; use check_binary_first_failure.py, not further calibration components. General finite-type moving-certificate coverage remains open. The known elliptic four-type certificate has actual proper-source correspondences from ordered zero-divisor incidences, including collisions and nonreduced bases; next produce such a forward-closed support on an explicitly specified residual stratum.",
+    "parallel_certificate_action": "Use the explicit finite cyclic charts for the residual completion locus: choose one of16 cyclic directions for geometrically irreducible F, retain nonzero6-by6 and2-by2 minors, impose the56 bilinear equations and rank R_FQ>=4. Do not require distinct eigenvalues or use scalar centralizer alone for the16-direction cover. P-first is K_(F^T,P), so a free generic P is not an alternative to constructing rank drop. For the concrete F=(diag(-1,0,1),E12+E23,E31), start with rankT2 and the12-variable P description; treat rankT1 fibers of length1 and2 separately and exclude rankT0. Construct nonzero solutions with all four triples irreducible and a finite edge, then check finite Frobenius, four-edge finiteness, stability and exclusion from known charts. A genuine but nonfinite boundary exists, so neither universal fixed-F nonexistence nor a new AS branch is established. Change F/cyclic chart if this slice stagnates. Apply the16 head-complex tests and reduced Ext only under their verified conditions. The binary calibration is complete at m*=2 and minimal off-diagonal degree7; do not enlarge that component table. Full moving-certificate coverage and new proper-source correspondences on residual strata remain open; preserve the independent geometric seven-profile handoff.",
     "parallel_read_first": [
       "research/notes/finite_edge_completion_search.tex",
       "sections/finite_edge_completion_moment.tex",
