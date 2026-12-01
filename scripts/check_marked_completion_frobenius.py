@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact finite-dimensional checks for the marked completion criterion.
 
-2026-12-02 / v3. Reconstruct the normal-form tensor and its relation windows,
+2026-12-02 / v4. Reconstruct the normal-form tensor and its relation windows,
 then check centralizers, cubic intersections, the Frobenius dimensions and
 pairing ranks, and the general quartic identity dim(A_4)=34+dim(K) on samples
 both inside and outside the scalar-centralizer locus.
@@ -93,6 +93,27 @@ def quartic_obstruction_sample():
     P = (2*Q[0]+Q[1], 3*Q[0]+2*Q[1],
          sp.Matrix([[-2, 0, 0], [0, -1, -2], [0, -2, 3]]) / 4)
     return G, F, Q, P
+
+
+def check_rectangle_nonfinite():
+    """Two exact line fibers in edge1 of the existing quartic obstruction."""
+    G, F, Q, P = quartic_obstruction_sample()
+    windows = reconstructed_windows(normal_form_tensor(G, F, Q, P))
+    u = sp.symbols('u')
+    for sign in (1, -1):
+        ell = sp.Matrix([[1, 1-sign*u, u]])
+        z = sp.Matrix([1, sign, sp.Rational(sign, 2)])
+        F_z = sum((z[c]*F[c] for c in range(3)), sp.zeros(3))
+        Q_ell = sum((ell[b]*Q[b] for b in range(3)), sp.zeros(3))
+        mu, lam = sp.Rational(1, 12), sign-u/6
+        assert sp.simplify(ell*F_z-mu*ell) == sp.zeros(1, 3)
+        assert sp.simplify(Q_ell*z-lam*z) == sp.zeros(3, 1)
+        left, right = [-lam, *ell], [-mu, *z]
+        assert all(sp.expand(sum(value*left[a]*right[b]
+                                 for (a, b), value in relation.items())) == 0
+                   for relation in windows[1])
+    print('PASS existing quartic obstruction: two symbolic P1 fibers in edge1; '
+          'it is not a four-finite example.', flush=True)
 
 
 def check_rectangle_source():
@@ -244,6 +265,7 @@ def main():
     check_sample('nonfinite boundary', boundary, [6, 4, 6, 8])
     assert check_sample('existing quartic obstruction', quartic_obstruction_sample(), [4]*4) == (
         [2]*4, [36]*4)
+    check_rectangle_nonfinite()
     if args.source:
         check_rectangle_source()
     if args.quintic:

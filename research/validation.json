@@ -1,76 +1,69 @@
 {
   "schema_version": 2,
-  "version": 1310,
+  "version": 1311,
   "date": "2026-12-02",
   "reviewed_input": {
-    "remote_source_commit": "d23df0e6bf37e4e6962e96c2faf4f460236130dd",
-    "scope": "Read current plan and applicable instructions, the marked commutator and completion dependencies, and the relevant fixed-input notes. Preserved the independent geometric seven-profile handoff and all unrelated sources.",
-    "continuation_checkpoint": "7aa9e0723a73a12a6e7ae58d7f6c06cf0854a505"
+    "remote_source_commit": "ce063043d97aea37ad8eb1425b2341f913f4b1d2",
+    "scope": "Read current hubs, instructions, plan, resume point, and directly relevant proofs. Preserved the independent geometric seven-profile handoff."
   },
   "generation": {
     "result": "PASS",
-    "scope": "A necessary-and-sufficient scalar-centralizer criterion for standard finite Frobenius in the marked normal form, the unrestricted quartic dimension identity, and its exact quartic Tor obstruction on the Frobenius locus. Structural exclusions for a cyclic rankT2 subchart and an entire explicit five-parameter rankT2 family and the known nonfinite boundary affine-line deformation. No new residual AS branch or complete classification. Continued from the verified checkpoint by reexpressing the existing quintic counterexample in the marked chart: all scalar centralizers and all four K=1 conditions hold but the quintic Hilbert condition fails; its P2 edge fiber keeps the scope distinct from the four-finite residual locus."
+    "scope": "Finite-edge degree5 H3 vanishing; exact fixed-F residual gauge and complete rankT2/rankT1 reconstruction; explicit nonfinite line fibers of the existing quartic control. No new finite AS branch or full classification."
   },
   "checks": [
     {
-      "command": "python3 scripts/check_marked_completion_frobenius.py --source --quintic",
+      "command": "python3 scripts/check_finite_quintic_h3.py",
       "result": "PASS",
-      "scope": "Independently run by agent and root, exact rational arithmetic. All singleton ranks4, adjacent ranks6; positive control has cubic4 and dual degrees4/5=(1,0) at all four cuts. Centralizer boundary gives cubic(6,4,6,8). Direct quadratic relation insertion gives A4=(35,35,35,35) and boundary(41,41,58,55), equal to34+K at each cut. Rotation and top tensor checks pass. No independent Tor computation. The existing rectangle shape112 specimen has scalar centralizers, dual dimensions14641, all K dimensions2 and A4 dimensions36. The saved four rational basis changes exactly recover the normalized tensor from its original generator. Each marked edge point has affine Jacobian rank6 and is reduced isolated; entire-edge finiteness is not claimed. The optional source check was run with python-flint0.9.0 available; ordinary rank checks require only SymPy. The v1310 final checker was independently rerun by root with both options: original quintic tensor_at(0), exact four rational marking frames, all four K=1 and A4=35, dual14641, and directly recomputed A5=(63,56,56,56). Symbolic substitution into all six reconstructed second-edge relations verifies its P2 fiber. Default and --quintic also passed without python-flint; only --source uses that optional dependency."
+      "scope": "Agent and root independently ran the known reduced twenty-point CI calibration: product dimensions4,4,10,16,16; perfect trace; both mixed colon dimensions4; all twenty Jacobians rank6 and all four quintic d3 ranks36. Not a test of the general nonreduced proof."
     },
     {
-      "command": "python3 scripts/check_structured_rank_t_two.py",
+      "command": "python3 scripts/check_fixed_edge_gauge.py",
       "result": "PASS",
-      "scope": "Independently run by agent and root. Verifies the18 necessary equations as fixed linear combinations of all81 residuals, symbolic identities in the cyclic Cv=0 exclusion, rank1/0 calibrations, the12-minor6a^7c^6(a^4c^2-b^3), the11-minor6lambda^19/a^4, the full one-dimensional kernel and common invariant line in the stated sparse branch. Scope does not include all rankT2 inputs or P2=0. The final checker was independently rerun by root with all branches passing: P2=0 for h!=0 has the regular-nilpotent centralizer obstruction, P2!=0 has two independent traceless centralizers, and the h=a=0 residual has five exact rank strata with nonzero minors and explicit common invariant lines or zero full completion. Thus the specified five-parameter family is fully excluded from four-finite standard Frobenius windows, while only h!=0 is excluded from standard Frobenius itself."
+      "scope": "Exact symbolic normalizer equations, residual action, determinant covariance and rational chart. Root proof was independently reviewed by another agent, including absence of a discrete reversal."
     },
     {
-      "command": "python3 scripts/check_completion_boundary_deformation.py",
+      "command": "python3 scripts/check_fixed_edge_reconstruction.py",
       "result": "PASS",
-      "scope": "Agent and root independently ran exact rational tangent/cokernel checks: Jacobian rank54, tangent dimension18 and G-projection dimension2; E21 remains a common centralizer along every exact affine line. The exact quadratic liftability ideal has six independent displayed equations and six reduced linear components, checked by coordinate rank, Groebner basis and ideal intersection. These are directions liftable modulo t^3, not a determination of the actual tangent cone or nonlinear deformation space."
+      "scope": "Agent and root independently checked the54-equation map rank24, thirty complete constraints, explicit inverse on all24 basis columns, all rankZ strata column reconstruction, full rankZ0 exclusion and rankZ2 determinant necessity."
     },
     {
-      "command": "python3 scripts/check_project.py; git diff --check",
+      "command": "python3 scripts/check_general_rank_t_two.py",
       "result": "PASS",
-      "scope": "Final complete paths, JSON, tasks, expanded TeX inputs, labels/citations and whitespace checked successfully. Two main-paper references in the notes were replaced by explicit main-paper theorem identifiers. This is structural verification, not proof verification."
+      "scope": "Agent and root independently checked the dependent-triple obstruction, explicit minors covering every vector stratum, general dense rankT2 reconstruction and a two-variable Q3 exact boundary control. This control is not finite Frobenius."
+    },
+    {
+      "command": "python3 scripts/check_marked_completion_frobenius.py",
+      "result": "PASS",
+      "scope": "Root reran default centralizer/cubic/dual/quartic checks and new symbolic substitution of two line fibers into all six second-edge relations of the existing quartic control. Source and quintic provenance options were not rerun because their inputs and implementations were unchanged."
     }
   ],
   "proof_review": {
-    "scope": "Root independently checked all cubic coefficient comparisons, the quartic centroid equations and trace argument, degree5 vanishing and perfect pairings. The pure-H rewrite ideal stability and associative direct-sum construction were checked without finite-edge assumptions. The quartic relation map is exactly the completion operator, with no centralizer restriction. Root and an independent agent separately audited the direct minimal-syzygy derivation of Tor3,4 and its indices; no Koszul assumption or Euler-only argument is used. The sparse exclusions are limited to their stated cyclicity and nonvanishing hypotheses. Independently checked the boundary hand coefficient comparison and its common E21, and the distinction between the exact second-order liftability scheme and higher formal deformations. The scalar-centralizer K2 example is explicitly attributed to the existing rectangle specimen. Root additionally reviewed the h!=0 centralizer description and the h=a=0 five-stratum kernel proof, including all zero-parameter branches; these exclusions were not generalized beyond the specified family. Independently reviewed the quintic normalization, its isolated chosen marks versus its separate P2 edge component, the existing quintic Koszul necessary value, and the rank-psi formula obtained by substituting the earlier partial-trace reduction. No new counterexample or finite-edge residual exclusion is attributed to this reexpression.",
+    "scope": "Root reviewed the mixed colon via complete-intersection Koszul/trace, the rank-three kernel over local Artin factors and injective degree2 evaluation. Independently checked the fixed-F normalizer, thirty-condition reconstruction, dependent-triple stratification, rankT1 ker Z formulas, determinant cut, and the rankT2 affine Q3 reconstruction. Reducedness and quartic exactness were not silently assumed.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
   "tex": {
-    "result": "PASS",
-    "scope": "Final v1310 Japanese LuaLaTeX/latexmk outputs: main2347 pages, plan32 pages, notes111 pages. All completed with exit0, v1310 title pages, and no newer TeX input than the final PDF. Final passes have no unresolved references/citations, missing characters or Underfull boxes. Project build settings were preserved; PDFs and intermediates remain untracked.",
-    "visual_review": "The Frobenius section and rectangle example were fully inspected on main326–332 at v1309; v1310 changes including rank-psi and the new quintic example were inspected on main329–333. Current plan6–7 and notes41–42 were inspected; the unchanged substantive completion-search proofs had been fully inspected on notes41–53 at the preceding checkpoint. No clipping, overlap or new overflow was found in the reviewed changes. This is targeted QA, not review of all2347 pages.",
-    "existing_warnings": "Main38 pre-existing Overfull boxes and73 PDF-string warnings; plan0 Overfull; notes3 pre-existing Overfull boxes. Overflow-width multisets agree with the previous final build; the new main section has no Warning/Overfull. Existing font and old-style math warnings remain."
+    "result": "PENDING",
+    "scope": "Japanese LuaLaTeX/latexmk and targeted visual checks will be recorded after completion."
   },
   "not_performed": [
     "Formal proof verification or novelty certification",
-    "Complete audit of all older classification results",
-    "Independent Tor-chain computation for the new identity",
-    "New residual AS branch, full moving-certificate coverage or complete classification",
-    "General nonlinear boundary-deformation obstruction or exclusion of the full fixed-F slice"
+    "Full audit of all old results",
+    "New finite residual AS branch or complete classification",
+    "General higher Koszul/AS sufficiency"
   ],
   "open_mathematics": [
-    "Construct finite residual completions outside the excluded five-parameter family, using other rankT2 inputs, rankT1 length1/2 fibers, or another cyclic F chart, with four scalar centralizers and four rank-psi15 checks. The known quintic negative calibration has a positive-dimensional edge and does not resolve the four-finite residual locus.",
-    "Decide higher Koszul/AS conditions and full residual coverage.",
-    "Preserved independent geometric seven-profile task in STATE.resume_point.immediate_next_action."
+    "Decide finite-edge quartic and quintic H2, using point-evaluation kernels.",
+    "Construct finite residual completions on the general fixed-F rank strata or another cyclic F chart.",
+    "Preserve the independent seven-profile geometric task."
   ],
   "concurrent_work": {
-    "scope": "Preserved all unrelated geometric sources and the geometric immediate_next_action/read_first. Updated the parallel completion/certificate handoff only."
+    "scope": "Only completion/certificate handoff updated; all unrelated geometric sources and immediate_next_action/read_first preserved."
   },
   "remote_save": {
-    "result": "PASS",
-    "verified_scientific_source_commit": "214cc1ed1c11ab1fff9b9b4ecc38951e0ae48ab8",
-    "verified_tree": "49c2667da586d0538d0e08687f306fd642ce6f1b",
-    "method": "Ordinary main update through connected GitHub Git-data APIs with force=false and an expected previous head. Every changed blob matched the local git hash, and the entire remote source tree matched the local committed tree. API readback, direct proof-file readback and independent git fetch confirmed the checkpoint. This validation-only update does not change the mathematical source."
+    "result": "PENDING"
   },
   "hub_save": {
-    "result": "PASS",
-    "shared_repository": "uedakazushi/research-hub-okawa",
-    "shared_commit": "2f83160a5aee5b26b78fa7a0c1d474a4ade7206a",
-    "personal_repository": "uedakazushi/research-hub",
-    "personal_commit": "e57d4d0d402e86c69b3a023c6030dc895b1cb0de",
-    "scope": "Updated and read back the shared nc-p3 row first, then the personal row. Both cite the verified scientific source and the live validation file. Other research rows, the personal goal/PI summary, publication status and the independent geometric seven-profile handoff were preserved."
+    "result": "PENDING"
   }
 }

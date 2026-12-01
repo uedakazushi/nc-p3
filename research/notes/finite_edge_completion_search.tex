@@ -1,5 +1,5 @@
 % !TeX root = ../notes_ja.tex
-% 2026-12-02 / v5
+% 2026-12-02 / v6
 \subsection{一辺の補完探索：中心化環、巡回消去と有限辺の前処理}
 \label{sec:finite-edge-completion-search}
 本項は\path{sections/finite_edge_completion_moment.tex}の線型代数を
@@ -277,6 +277,107 @@ $\operatorname{rank}R_Q=1$の場合、台が$[1:0]$と異なれば$l_2$が単元
 $l_2+c l_3=0$の形になり、$l_1=1$での座標環は$k[l_3]/(l_3^2)$、長さ2となる。
 被約台だけを調べてこの二重点を捨ててはならない。
 
+\paragraph{固定入力を保つ残余群と階数二の正規化範囲。}
+ここで用いる固定$F=(D_0,N,R_0)$を保つ、主原稿
+\texttt{thm:marked-point-commutators}の残余群を明示する。
+$B\in\mathrm{GL}(V)$の共役が三平面$\langle D_0,N,R_0\rangle$を保つなら、必ず
+\[
+ B=b\operatorname{diag}(t,1,t^{-1}),\qquad b,t\ne0
+\]
+である。実際、上で計算した$\langle I,D_0,N,R_0\rangle$の階数一切断は
+$[R_0]$に支えられた唯一の二重点で、接方向は$D_0$である。
+従って$B$は$\operatorname{im}R_0=ke_3$と
+$\ker R_0=\langle e_2,e_3\rangle$を保ち、下三角になる。
+また$BD_0B^{-1}=\lambda D_0+\rho R_0$である。
+下三角共役は対角成分を変えないので$\lambda=1$となり、反転する離散成分はない。
+$BD_0=(D_0+\rho R_0)B$の比較から
+\[
+ B=\begin{pmatrix}a&0&0\\0&c&0\\d&0&f\end{pmatrix},\qquad
+ BN B^{-1}=\begin{pmatrix}
+ 0&a/c&0\\-cd/(af)&0&c/f\\0&d/c&0
+ \end{pmatrix}.
+\]
+後者が元の三平面に入る条件は$d=0$, $af=c^2$であり、表示を得る。
+逆に表示された全ての$B$が三平面を保つ。
+
+$J=\operatorname{diag}(1,t,t^{-2})$と置く。
+残余群$(A,B,s)$の$F$への作用は
+$F'_c=s\sum_e(A^{-1})_{ec}BF_eB^{-1}$だから、$F'=F$は正確に$A=sJ$を要求する。
+従って固定入力を保つ群は三つの非零スカラー$b,t,s$だけで、$Q$への作用は
+\[
+ Q'_1=btJQ_1J^{-1},\qquad Q'_2=bJQ_2J^{-1},\qquad
+ Q'_3=bt^{-1}JQ_3J^{-1}
+\]
+となる。特に$T=\left(\begin{smallmatrix}\alpha&\gamma\\\beta&\delta\end{smallmatrix}\right)$は
+\[
+ T'=b\begin{pmatrix}t^3\alpha&t^2\gamma\\t^4\beta&t^3\delta\end{pmatrix},
+ \qquad\det T'=b^2t^6\det T
+\]
+と変換される。各成分の零・非零は保存され、$\alpha/\delta$も定義される開集合で不変である。
+従って一般の階数二入力を$Q_1v=e_1$, $Q_2v=e_2$へ送ることはできない。
+この等式を課した既存の排除結果は、その固有の部分チャートに限る。
+
+一方、$\alpha\beta\ne0$では$t=\alpha/\beta$,
+$b=\beta^3/\alpha^4$により
+\[
+ T'=\begin{pmatrix}1&q\\1&r\end{pmatrix},\qquad
+ q=\frac{\beta\gamma}{\alpha^2},\quad r=\frac{\delta}{\alpha},\quad r-q\ne0
+\]
+という有理的な正規形を使える。この開集合で$q,r$は$T$の軌道の完全な二不変量である。
+$\alpha\beta=0$の境界も別に保持する。
+\path{scripts/check_fixed_edge_gauge.py}が係数比較、残余作用と正規化を記号的に検算する。
+
+\paragraph{固定三組に対する線型従属の全域的障害。}
+以下では標数零の体上で
+\[
+ F=(D,N,R),\quad D=\operatorname{diag}(-1,0,1),\quad
+ N=E_{12}+E_{23},\quad R=E_{31}
+\]
+を固定する。補完式を満たす四三組について、$P_1,P_2,P_3$が線型従属なら
+$G_1,G_2,G_3$は共通不変平面を持つ。また、$Q_1,Q_2,Q_3$が線型従属なら
+$G_1,G_2,G_3$は共通不変直線を持つ。
+従って四三組の幾何学的既約性を必要とする有限標準窓では、$P$と$Q$はいずれも線型独立である。
+これは$Q_1v=e_1,Q_2v=e_2$や疎行列形を仮定しない。
+
+証明のため、$0\ne w=(x,y,z)^{\mathsf T}$に対して
+\[
+ \mathcal E_F(w)=\{H\in\mathfrak{sl}_3:[H,F_c]w=0\ (c=1,2,3)\}
+\]
+を計算する。直接の連立一次式により、次の表を得る。
+\[
+\begin{array}{c|c|c}
+ [w]&\mathcal E_F(w)&\text{共通不変平面}\\\hline
+ [0:y:z],\ yz\ne0&
+ k\bigl(y\operatorname{diag}(1,1,-2)-3zE_{21}\bigr)&x=0\\
+ {[e_1]}&\langle E_{12},E_{32},\operatorname{diag}(-1,2,-1)\rangle&y=0\\
+ {[e_2]}&\langle E_{13},E_{23},\operatorname{diag}(1,1,-2)\rangle&z=0\\
+ {[e_3]}&\langle E_{21},E_{31},\operatorname{diag}(2,-1,-1)\rangle&x=0
+\end{array}
+\]
+これ以外では$\mathcal E_F(w)=0$である。
+表の完全性は、$[H,F_c]w=0$の九行八列の係数行列の二つの八次小行列式
+\[
+ 3x^5y^3,\qquad -3x^2z^2(2xz-y^2)^2
+\]
+から、$x\ne0$で非零核があり得るのは$y=z=0$だけであることを確認し、
+$x=0$を$yz\ne0,y=0,z=0$に分けて解けばよい。
+実際、$x=0,yz\ne0$では非対角成分のうち$h_{21}$以外は零、
+$h_{11}=h_{22}=-h_{33}/2$、$yh_{21}=-3zh_{11}$となる。
+座標軸上では表の三行列が全核を与える。
+
+$\sum_dw_dP_d=0$なら、補完式を$d$について縮約して
+$[G_a,F_c]w=0$を得るので、表から$G$の共通不変平面が従う。
+$\sum_bw_bQ_b=0$なら同様に$w^{\mathsf T}[G_a,F_c]=0$であり、
+$[G_a^{\mathsf T},F_c^{\mathsf T}]w=0$となる。
+反対角置換行列$J$について
+\[
+ JD^{\mathsf T}J=-D,\quad JN^{\mathsf T}J=N,\quad JR^{\mathsf T}J=R
+\]
+だから、表を$JG_a^{\mathsf T}J$に適用できる。その共通不変平面の零化空間を取れば、
+$G$の共通不変直線が得られる。
+なお、可約性だけから共通中心化環が非スカラーとは結論しない。
+
+
 \paragraph{$\operatorname{rank}T=2$での十二変数への追加縮約。}
 補完式の$c=3$, $b=1,2$, $d=2,3$成分は
 \[
@@ -295,30 +396,219 @@ $u=v$は$H=I$を与えるので、跡はこの三次元空間上の非零線型�
 
 以下でも上の固定$F$と$v=e_3$を用い、$T_{bd}=[Q_b,P_d]$と書く。
 
-\paragraph{第三行列を使わない十八本の必要条件。}
-補完方程式から次の六つのベクトル等式が従う。
-\begin{align*}
- T_{22}e_1&=0, &
- T_{13}e_2-T_{12}e_1+T_{23}e_1&=0,\\
- T_{11}e_1&=0, &
- T_{11}e_2-T_{21}e_1&=0,\\
- 2T_{11}v-T_{13}e_1&=0, &
- T_{21}v-T_{23}e_1&=0.
-\end{align*}
-これらは\(Q_1,Q_2\)だけを用いる。
-残差ベクトルを
-\(\mathcal R_{bcd}=([G_a,F_c]_{bd}+(T_{bd})_{ac})_a\)と置けば、
-順に
+\paragraph{最初の二行に関する補完式の必要十分条件。}
+$b=1,2$ に属する54本の補完式は、次の30本の線型条件と、下の $G$ の一意復元と同値である。
 \[
- \mathcal R_{212},\quad
- \mathcal R_{123}-\mathcal R_{112}+\mathcal R_{213},\quad
- \mathcal R_{111},\quad \mathcal R_{121}-\mathcal R_{211},\quad
- 2\mathcal R_{131}-\mathcal R_{113},\quad
- \mathcal R_{231}-\mathcal R_{213}
+ T_{12}v=T_{13}v=T_{22}v=T_{23}v=0,
 \]
-である。従って新しい仮定を加えた条件ではない。
-階数二チャートで\(P_2,P_3\)を各二変数にした後、これは十八行十二列の必要線型系になる。
-この十八本だけで元の補完条件を置き換えることはしない。
+\begin{align*}
+ T_{22}e_1&=0,&T_{13}e_2-T_{12}e_1+T_{23}e_1&=0,\\
+ T_{11}e_1&=0,&T_{11}e_2-T_{21}e_1&=0,\\
+ 2T_{11}v-T_{13}e_1&=0,&T_{21}v-T_{23}e_1&=0.
+\end{align*}
+$g_{ij}=((G_a)_{ij})_{a=1}^3$ と置けば、復元は
+\begin{align*}
+ g_{11}&=-(2T_{12}e_2+T_{23}e_2)/3,&
+ g_{22}&=(T_{12}e_2-T_{23}e_2)/3,&
+ g_{33}&=(T_{12}e_2+2T_{23}e_2)/3,\\
+ g_{12}&=-T_{12}e_1,&g_{13}&=-T_{13}e_1/2,&
+ g_{21}&=T_{21}e_1,\\
+ g_{23}&=-T_{23}e_1,&g_{31}&=T_{21}e_2,&
+ g_{32}&=T_{21}e_1+T_{22}e_2.
+\end{align*}
+実際、$[G,D]$ の最初の二行は
+$(0,g_{12},2g_{13})$, $(-g_{21},0,g_{23})$、
+$[G,N]$ のそれらは
+$(-g_{21},g_{11}-g_{22},g_{12}-g_{23})$,
+$(-g_{31},g_{21}-g_{32},g_{22}-g_{33})$、
+$[G,R]$ のそれらは $(g_{13},0,0)$, $(g_{23},0,0)$ である。
+これらと $\operatorname{tr}G_a=0$ を順に解くと上の式となる。
+従って54式に関して余分な条件も欠落もない。
+残る $b=3$ の27式は、この復元した $G$ を代入して別に課す。
+以上の30条件だけを全81本の補完式と同一視しない。
+
+\paragraph{一般の階数二チャートでの独立な二行列。}
+$X=Q_1,Y=Q_2,v=e_3$とし、$S=[v,Xv,Yv]$が可逆とする。
+既存の復元写像を
+\[
+ L(u)=[u,Xu,Yu]S^{-1}
+\]
+と書く。$L(v)=I$なので、
+\[
+ A=L(e_1)-\frac{\operatorname{tr}L(e_1)}3I,\qquad
+ B=L(e_2)-\frac{\operatorname{tr}L(e_2)}3I
+\]
+は跡零復元平面の基底である。これは$S$による座標変更を補完式に施す操作ではない。
+特に、固定した$F$を保持したまま$Xv,Yv$を座標ベクトルへ正規化したとは解釈しない。
+\[
+ P_2=sA+tB,\quad P_3=uA+wB
+\]
+なら
+\[
+ \det[v,P_2v,P_3v]=sw-tu.
+\]
+実際、$Av=e_1-a v,Bv=e_2-bv$であり、$\det[v,e_1,e_2]=1$である。
+従って、上の有限標準窓の必要条件から、このチャートでは$sw-tu\ne0$を課してよい。
+この非消滅条件は、全ての補完や全ての有限Frobenius四窓に対して自動的に成り立つとは主張しない。
+
+\paragraph{$Q_3$を二つのアフィン変数へ縮約する完全な続行条件。}
+$P_1$の八変数と$P_2,P_3$の四変数が既存の十八本の核心条件を満たすとする。
+四本の$[Q_b,P_d]v=0$も復元により満たされ、$b=1,2$の五十四本の補完式から
+$G$が一意に復元される。以下はこの共通復元段階の後に適用する。
+$T_{bd}=[Q_b,P_d]$、$Z=Q_3$と置く。
+$R_P=[v,P_2v,P_3v]$が可逆のとき、残る式のうち
+\[
+ [Z,P_2]v=-T_{12}e_1=:k_2,\qquad
+ [Z,P_3]v=-\frac12T_{13}e_1=:k_3
+\]
+は、$z=Zv$を用いて
+\[
+ Z=[z,P_2z+k_2,P_3z+k_3]R_P^{-1}
+\]
+と同値である。
+$K=[0,k_2,k_3]R_P^{-1}$、$L_P(a)=[a,P_2a,P_3a]R_P^{-1}$と置けば、
+跡零の全解は
+\[
+ Z=K-\frac{\operatorname{tr}K}{3}I
+  +z_1\left(L_P(e_1)-\frac{\operatorname{tr}L_P(e_1)}3I\right)
+  +z_2\left(L_P(e_2)-\frac{\operatorname{tr}L_P(e_2)}3I\right).
+\]
+これは必要条件だけではなく、当該六本の式と跡零条件の全解である。
+残る補完式は、次の七つのベクトル等式、合計二十一本のスカラー式と同値である。
+\begin{align*}
+ [Z,P_1]e_1&=2T_{21}e_2,&
+ [Z,P_1]e_2&=0,&
+ [Z,P_1]v&=-(T_{12}+T_{23})e_2,\\
+ [Z,P_2]e_1&=T_{22}e_2+T_{21}e_1,&
+ [Z,P_2]e_2&=-T_{21}e_2,\\
+ [Z,P_3]e_1&=0,&
+ [Z,P_3]e_2&=-T_{22}e_2-T_{21}e_1.
+\end{align*}
+従って、$X,Y$を固定して十八行十二列の核から$P$を選び、
+$sw-tu\ne0$を保持した上で、この二変数のアフィン一次系を解けば、
+当該独立枝における全補完を得る。二十一本が全て独立という主張ではない。
+二つの解$Z,Z'$の差は、三つの$P_d$全てと可換であるから、
+解集合が非空なら$\mathcal C_P$を平行空間とするアフィン空間である。
+特に$\mathcal C_P=0$の候補では$Q_3$は高々一つである。
+
+以上の式は、固定$F$の一般階数二チャートを扱う厳密な縮約であり、
+新しい有限標準窓の存在や、全階数二枝の除外を証明するものではない。
+十八本の必要条件を通過したことと、二十一本の残りの式を通過したこと、
+四中心化環・四補完核・四辺有限性・全次数AS性の検証を区別する。
+
+\path{scripts/check_general_rank_t_two.py}は従属三組の全域的障害、
+復元平面の行列式恒等式と$Q_3$の二変数表示を厳密に検算する。
+
+\paragraph{階数一での列交換子の解空間。}
+$\operatorname{rank}T=1$ とする。$Q_1v\notin kv$ なら $X=Q_1,Y=Q_2$ とし、
+そうでなければ $X=Q_2,Y=Q_1$ とする。後者でも行添字の交換は行わず、
+上の30条件と復元式はそのまま用いる。
+一意な $\alpha,\beta$ により $Yv=\alpha Xv+\beta v$ と書き、
+\[
+ w=Xv,\qquad W=\langle v,w\rangle,\qquad
+ Z=Y-\alpha X-\beta I
+\]
+と置く。$Zv=0$、$\dim W=2$ である。$n\notin W$ を選び $S=[v,w,n]$ とする。
+このとき
+\[
+ [X,H]v=[Y,H]v=0
+ \quad\Longleftrightarrow\quad
+ H=[u,Xu,q]S^{-1},\quad u\in\ker Z,\quad q\in k^3.
+\]
+証明は $u=Hv$ と置くと第一式が $Hw=Xu$、第二式が $Zu=0$ となることによる。
+従って全行列の解空間の次元は $\dim\ker Z+3$。
+この空間は $I$ を含み $\operatorname{tr}I=3\ne0$ なので、跡零部分の次元は
+$\dim\ker Z+2$ である。これは $P_2,P_3$ の列交換子12条件を完全に解いている。
+
+$\operatorname{rank}Z=2$ なら $\ker Z=kv$ なので、
+$\varphi\ne0$ を $W$ を消す行ベクトルとすれば、跡零解は正確に
+\[
+ H=a\varphi-\frac{\varphi(a)}3 I,\qquad a\in k^3.
+\]
+実際、$H$ は $W$ 上でスカラーであり、逆にその性質を持つ行列は
+$\lambda I+a\varphi$ と書ける。跡零性が $\lambda$ を決める。
+従って $\operatorname{rank}Z=2$ の枝は、任意の $P_1\in\mathfrak{sl}_3$ の8変数と
+$P_2,P_3$ の各3変数、合計14変数に対する上の18本へ縮約される。
+$\operatorname{rank}Z=1$ では各4変数、合計16変数となる。
+必要系の核を求め、$G$ を復元した後で、$Q_3$ を含む残り27式と
+四中心化環、四補完核、辺の有限性を順に検査できる。
+これらの縮約は両枝での解の存在・非存在も、Frobenius性・AS性も主張しない。
+
+\paragraph{$\operatorname{rank}Z=0$ の全除外。}
+この場合は跡零性により $\beta=0$、従って $Q_1,Q_2$ が線型従属である。
+$Q_2=\alpha Q_1$、$\alpha\ne0$ の場合、
+$l=(-\alpha,1,0)$ を $b$ 添字に縮約すると $l[G_a,F_c]=0$ が全 $a,c$ で成り立つ。
+$D,N,R$ の上記交換子公式から順に
+\[
+ (G_a)_{21}=(G_a)_{12}=0,\quad
+ (G_a)_{23}=2\alpha(G_a)_{13}=\alpha(G_a)_{13},
+\]
+\[
+ (G_a)_{31}=0,\quad (G_a)_{22}=(G_a)_{33},\quad
+ (G_a)_{32}=-\alpha((G_a)_{11}-(G_a)_{22})
+\]
+を得る。従って各 $G_a$ は
+\[
+ H_\alpha=\operatorname{diag}(2,-1,-1)-3\alpha E_{32}
+\]
+の倍数であり、$H_\alpha\ne0$ は三者全てと可換である。
+よって $C_G\ne0$、標準有限Frobenius条件を満たさない。
+残る $Q_1=0$ または $Q_2=0$ では、対応する $l=e_1^t$ または $l=e_2^t$ を固定し
+$z_2=0$ とすると $lF_z\in kl$ および $Q_lz=0$ が成り立つ。
+従って一辺が $\mathbf P^1$ を含み有限ではない。
+これで階数一の $\operatorname{rank}Z=0$ 全域を、有限一辺かつ標準Frobeniusの候補から除ける。
+$Q_3$ には仮定を課していない。
+
+\paragraph{階数二の $Z$ での六行六列の必要切断。}
+$\operatorname{rank}Z=2$ とし、$\varphi=(r,s,0)$ と書く。
+ここでは $X=Q_1,Y=Q_2$ を元の添字どおりに用いる。
+列の復元でどちらを巡回方向に選んだかには依存しない。
+\[
+ P_2=a\varphi-\frac{\varphi(a)}3I,\qquad
+ P_3=b\varphi-\frac{\varphi(b)}3I
+\]
+と書き、
+\[
+ A_\varphi=rY-(\varphi Ye_1)I,\qquad
+ B_\varphi=rY+sX-(\varphi Xe_2+\varphi Ye_1)I,
+\]
+\[
+ C_\varphi=rX-(\varphi Xe_1)I
+\]
+と置く。上の十八条件の最初の二式は正確に
+\[
+ A_\varphi a=0,\qquad B_\varphi b=C_\varphi a
+\]
+となる。これは交換子 $[Q,a\varphi]=Qa\varphi-a\varphi Q$ の代入による。
+一方、$P_2=P_3=0$ なら復元式は全ての $G_a$ が
+\[
+ \langle E_{21}+E_{32},E_{31}\rangle
+\]
+に属することを与える。この二行列は可換なので $C_G\ne0$ であり、標準Frobeniusではない。
+従って標準Frobenius補完には $(a,b)\ne(0,0)$ が必要で、
+\[
+ \boxed{\det(A_\varphi)\det(B_\varphi)=0}
+\]
+が必要条件となる。$r=0$ も含み、$Q_3,P_1$ には仮定を置いていない。
+$\varphi$ の非零倍を選び直すと左辺は六乗倍されるだけなので、零点条件は同じである。
+この切断だけでは残る枝の存在も非存在も判定しない。
+例えば
+\[
+ X=E_{13}+E_{21},\qquad
+ Y=E_{13}+E_{21}+E_{12}+E_{31},\qquad \varphi=e_2^t
+\]
+では $\operatorname{rank}T=1$, $Z=E_{12}+E_{31}$ は階数2で、
+$A_\varphi=-I$, $B_\varphi=X-I$、両行列式は $-1$ となる。
+従ってこの必要切断は階数一の入力上で恒等的には消えない。
+
+\paragraph{重複度と未解決範囲。}
+この縮約は既存の $z=v$ ファイバーの長さ1・2の区別を変えない。
+特に $\operatorname{rank}R_Q=1$ かつ $\ker T=ke_1$ の長さ2を捨てていない。
+残る一般の $\operatorname{rank}Z=1,2$ について、全補完の非存在は未証明である。
+
+\path{scripts/check_fixed_edge_reconstruction.py}は、54式の係数写像の階数24、
+30条件の独立性と明示逆写像を全基底上で確認し、階数1の列復元、
+$Z=0$の全域排除と六行六列の必要条件を有理数・記号計算で検査する。
 
 \paragraph{一つのベクトル上で可換な族の排除。}
 \(X=Q_1,Y=Q_2,C=[X,Y]\)とし、次の条件を仮定する。
