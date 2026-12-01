@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1224,
+  "version": 1225,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11504,6 +11504,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_a_four_central_defect.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_a_four_distributed",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For genus-two defects split between an A4 kernel point and a second point in the degree-seventeen finite window, the second point is A1. Of eight root contact profiles only (1_0,0_0,1_0,1_1;2_1) remains up to reversal. The two positive vertical roots must lie on distinct adjoint fibres by their input line geometry, but a zero-contact vertical root connects them. This rules out all distributed defects; genus two on an A4 kernel requires concentration at its A4 point. In the unibranch corner the ruled model is F2 with one blowup on the central fibre and both other centres on the strict transform of a distinct fibre, by hyperelliptic divisor rigidity. Both reverse centres are over the central fibre. The end adjacent to the horizontal middle root is the strict transform of the other special fibre and has J-degree zero, excluding one of the three profiles in the corner case.",
+      "proof": "sections/sectional_seventeen_a_four_distributed.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_a_four_distributed.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11567,7 +11576,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f0536b987f086d6236a9bfd1d236c1715ef37f1b",
+  "reviewed_source_commit": "12def2f88a90f79acce42fd2a8ff6a060d94f0d3",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11576,16 +11585,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In the three concentrated A4 contact profiles determine whether the central (2,5) corner can satisfy the quartic input jets and the finite-window mark count, or whether distinct middle-root branches can retain equal first jets. Also separate A4+A1 distributed defects. A4, A5 and D-type branches, other sectional genera and the global classification remain open.",
+    "immediate_next_action": "All distributed A4+A1 defects are excluded. In the concentrated A4 corner use the three centres on two fibres of F2 to test the quartic conditions. Resolve the remaining cases by comparing the central (2,5) quartic jets or the two middle-root first jets with global marks. A5, D-type kernels, other genera and the global indexed classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_a_four_distributed.tex",
       "sections/sectional_seventeen_a_four_central_defect.tex",
       "sections/sectional_seventeen_a_three_no_genus_two.tex",
-      "sections/sectional_seventeen_a_three_no_tacnode.tex",
-      "sections/sectional_seventeen_a_three_tacnode_jets.tex",
-      "sections/sectional_seventeen_du_val_cubic_cycles.tex"
+      "sections/sectional_seventeen_a_two_corner_exclusion.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, the elliptic cubic cone and the normal cubic with an E6 singularity are excluded. Cubic kernel maps are birational. Other rational-double-point and rational ruled cubics, lower-degree surfaces and curve kernels remain. Sectional genus two is excluded for every normal cubic kernel with only A1/A2 singularities, including reducible central configurations, corner cusps and central ramification. Higher rational double points and the other sectional genera remain open. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open. Sectional genus two is also excluded on every normal cubic containing an A3 singularity; a pair of horizontal single-root node conductors is excluded for arbitrary Du Val cubics. A concentrated A4 defect now requires the two distinct middle roots or their common (2,5) corner. The three allowed contact profiles and the quartic corner-jet criterion are necessary, not existence assertions.",
-    "state_of_claim": "For an A4 kernel point carrying both genus-two defects, exclude a tacnode supported on a single middle root and reduce to three contact profiles. Each middle root has contact one; one is horizontal and one vertical. The remaining graph possibilities are a tacnode with one branch on each middle root or the central (2,5) unibranch singularity. For the latter give a necessary and sufficient quartic input-jet criterion along general plane sections.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, the elliptic cubic cone and the normal cubic with an E6 singularity are excluded. Cubic kernel maps are birational. Other rational-double-point and rational ruled cubics, lower-degree surfaces and curve kernels remain. Sectional genus two is excluded for every normal cubic kernel with only A1/A2 singularities, including reducible central configurations, corner cusps and central ramification. Higher rational double points and the other sectional genera remain open. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open. Sectional genus two is also excluded on every normal cubic containing an A3 singularity; a pair of horizontal single-root node conductors is excluded for arbitrary Du Val cubics. A concentrated A4 defect now requires the two distinct middle roots or their common (2,5) corner. The three allowed contact profiles and the quartic corner-jet criterion are necessary, not existence assertions. Distribution of the two genus defects between A4 and a second kernel point is now excluded.",
+    "state_of_claim": "For genus-two defects split between an A4 kernel point and a second point in the degree-seventeen finite window, the second point is A1. Of eight root contact profiles only (1_0,0_0,1_0,1_1;2_1) remains up to reversal. The two positive vertical roots must lie on distinct adjoint fibres by their input line geometry, but a zero-contact vertical root connects them. This rules out all distributed defects; genus two on an A4 kernel requires concentration at its A4 point. In the unibranch corner the ruled model is F2 with one blowup on the central fibre and both other centres on the strict transform of a distinct fibre, by hyperelliptic divisor rigidity. Both reverse centres are over the central fibre. The end adjacent to the horizontal middle root is the strict transform of the other special fibre and has J-degree zero, excluding one of the three profiles in the corner case.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
