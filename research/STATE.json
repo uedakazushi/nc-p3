@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1247,
+  "version": 1248,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11770,6 +11770,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_two_lines.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_singular",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With sectional genus four and double-centre base type (2,1^3) in the degree-seventeen normal Du Val cubic kernel window, the adjoint anticanonical cubic cannot be smooth. On the smooth tetrahedral quadrangle, no inverse cycle can use an Eckardt line twice or mix it with a bidegree (2,2) conic. The opposite corner test, tangent-cone obstruction and shared-component counts exclude every Eckardt subset. For an adjoint cubic with just one singularity only three partitions remain; two double clusters force exactly five nonfinite values, one exceptional at the rank-line crossing with odd intersection for both inverse cycles, and four exterior marks. At that crossing the first exceptional is the sole contracted irreducible curve, the octic multiplicity is at least four, and the cokernel equals the kernel-bundle pushforward even there by removal of exceptional poles.",
+      "proof": "sections/sectional_seventeen_four_adjoint_singular.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_singular.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11833,7 +11842,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "e8a1a2b5743782373e6219e329ada800fec5b0f6",
+  "reviewed_source_commit": "6d38c390ec29265e1d3f50968fa9e728881e3f7e",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11842,16 +11851,16 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In the genus-four double-centre stratum use the two intersecting rank-one lines and their plane section. In the smooth adjoint chart use the tetrahedral quadrangle, its four exterior coefficient-column marks and the at most seven inverse curves to test simultaneous rank-two restriction; with at least one Eckardt corner, enumerate the remaining line/conic combinations covering the two rank-one lines and impose the separated-fibre tangent-cone criterion; in the singular chart use adjoint root fibres and exceptional clusters. Analyze separately the five-simple-centre model. Global AS recognition, full coverage and indexed classification remain open.",
+    "immediate_next_action": "In the genus-four double-centre stratum the adjoint cubic must be singular and two rank-one input lines must occur. For the one-singularity adjoint cubic use the three surviving partitions. With two double clusters the single interior nonfinite value is the crossing and both inverse cycles meet its contracted first exceptional with odd intersection. Use the extended cokernel at its sole (-2) curve (kernel-bundle degree zero or one) and multiplicity at least four to constrain the local map and the two odd inverse cycles. Use the parity of degree-three inverse cycles and the triple-plane tangent test at any finite rank-line vertex with separated preimages. Five-simple-centre models and full indexed classification remain open.",
     "read_first": [
+      "sections/sectional_seventeen_four_adjoint_singular.tex",
       "sections/sectional_seventeen_four_adjoint_two_lines.tex",
-      "sections/sectional_seventeen_four_adjoint_tangent.tex",
       "sections/sectional_seventeen_four_adjoint_centres.tex",
-      "sections/sectional_seventeen_du_val_cubic_triples.tex",
-      "sections/sectional_seventeen_smooth_cubic_two_rank_lines.tex"
+      "sections/sectional_seventeen_du_val_cubic_line.tex",
+      "sections/sectional_seventeen_du_val_cubic_triples.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open.",
-    "state_of_claim": "In the reduced four-finite-edge, integral opposite octic degree-seventeen Du Val cubic kernel window with sectional normalization genus four and base type (2,1^3), there must be two distinct rank-one input lines. A unique line would avoid every contracted value and its inverse cycle of degree three rules out two double clusters by parity. On a four-singularity adjoint cubic the conic-secant stratum would reuse the contracted conic, and the triangle stratum forces impossible degrees or a triple terminal exceptional excluded by contact with the tangent cubic. If the adjoint cubic is smooth, four exterior contracted lines form a tetrahedral quadrangle and the inverse component bidegrees are restricted to four pairs, supported on at most seven explicit curves. Without Eckardt corners the two lines must be triple covers by conics at opposite vertices with vanishing complementary coefficient minor; the four exterior marks lie in two pairs collinear with the intersection of the rank-one lines. The two exceptional preimages of that vertex force multiplicity three and a triple-plane tangent cone, contrary to an exterior line through it. Thus a smooth adjoint needs an Eckardt vertex.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic must be singular; this does not assert exclusion for every singular adjoint cubic.",
+    "state_of_claim": "With sectional genus four and double-centre base type (2,1^3) in the degree-seventeen normal Du Val cubic kernel window, the adjoint anticanonical cubic cannot be smooth. On the smooth tetrahedral quadrangle, no inverse cycle can use an Eckardt line twice or mix it with a bidegree (2,2) conic. The opposite corner test, tangent-cone obstruction and shared-component counts exclude every Eckardt subset. For an adjoint cubic with just one singularity only three partitions remain; two double clusters force exactly five nonfinite values, one exceptional at the rank-line crossing with odd intersection for both inverse cycles, and four exterior marks. At that crossing the first exceptional is the sole contracted irreducible curve, the octic multiplicity is at least four, and the cokernel equals the kernel-bundle pushforward even there by removal of exceptional poles.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
