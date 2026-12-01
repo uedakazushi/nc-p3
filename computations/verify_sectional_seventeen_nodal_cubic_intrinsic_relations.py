@@ -12,7 +12,10 @@ ONE, ZERO = RING.one, RING.zero
 class PolynomialElimination:
     """Sparse elimination in the fraction field; optionally record specialization exceptions."""
 
-    def __init__(self, track=False):
+    def __init__(self, track=False, one=ONE, shuffle=None):
+        self.one = one
+        self.zero = one-one
+        self.shuffle = shuffle
         self.track = track
         self.factors = set()
 
@@ -27,10 +30,10 @@ class PolynomialElimination:
         values = iter(row.values())
         divisor = next(values)
         for value in values:
-            if divisor == ONE:
+            if divisor == self.one:
                 break
             divisor = divisor.gcd(value)
-        if divisor != ONE:
+        if divisor != self.one:
             self.record(divisor)
             row = {k: value//divisor for k, value in row.items()}
         return row
@@ -41,11 +44,13 @@ class PolynomialElimination:
         a, b = pivot[j], row[j]
         common = a.gcd(b)
         a, b = a//common, b//common
-        return self.primitive({k: a*row.get(k, ZERO)-b*pivot.get(k, ZERO)
+        return self.primitive({k: a*row.get(k, self.zero)-b*pivot.get(k, self.zero)
                                for k in row.keys() | pivot.keys()})
 
     def echelon(self, rows):
         active = [self.primitive(row) for row in rows if any(row.values())]
+        if self.shuffle is not None:
+            self.shuffle(active)
         selected = []
         while active:
             counts = Counter(j for row in active for j in row)
@@ -66,9 +71,9 @@ class PolynomialElimination:
         free = sorted(set(range(width)) - {j for _, j in pivots})
         result = []
         for f in free:
-            vector = {f: ONE}
+            vector = {f: self.one}
             for row, j in reversed(pivots):
-                value = sum((a*vector.get(k, ZERO) for k, a in row.items()), ZERO)
+                value = sum((a*vector.get(k, self.zero) for k, a in row.items()), self.zero)
                 if value:
                     common = row[j].gcd(value)
                     vector = {k: a*(row[j]//common) for k, a in vector.items()}
@@ -78,7 +83,11 @@ class PolynomialElimination:
         return result
 
 
-def systems(cone, t, u, second_scale=ONE):
+def systems(cone, t, u, second_scale=None):
+    one = t-t+1
+    zero = one-one
+    if second_scale is None:
+        second_scale = one
     def terms(k, order):
         return [(i, j) for j in range(k+1) for i in range(2*(k-j)+1 if cone else k+1)
                 if order <= i+j <= 2*k-order]
@@ -87,23 +96,25 @@ def systems(cone, t, u, second_scale=ONE):
         return int(not cone or key[1] == 0)
 
     def through_third(section, pivot):
-        value = sum((a*at_third(k) for k, a in section.items()), ZERO)
-        section[pivot] = section.get(pivot, ZERO)-value
+        value = sum((a*at_third(k) for k, a in section.items()), zero)
+        section[pivot] = section.get(pivot, zero)-value
         return {k: a for k, a in section.items() if a}
 
     terms_h = terms(3, 2)
     pivot = next(k for k in terms_h if at_third(k))
-    h = [through_third({k: ONE}, pivot) for k in terms_h if k != pivot]
+    h = [through_third({k: one}, pivot) for k in terms_h if k != pivot]
     middle = [k for k in terms(2, 1) if sum(k) == 2]
     pivot = next(k for k in middle if at_third(k))
-    y = [through_third({k: ONE}, pivot) for k in middle if k != pivot]
-    y += [through_third({(1, 0): -t, (0, 1): ONE}, pivot),
+    y = [through_third({k: one}, pivot) for k in middle if k != pivot]
+    y += [through_third({(1, 0): -t, (0, 1): one}, pivot),
           through_third({((3, 0) if cone else (1, 2)): -u, (2, 1): second_scale}, pivot)]
     assert len(y) == 4 and len(h) == 9
     return h, y
 
 
 def koszul_rows(h, y):
+    one = next(iter(h[0].values()))**0
+    zero = one-one
     pairs = list(combinations(range(len(h)), 2))
     rows = {}
     for a, f in enumerate(y):
@@ -113,22 +124,28 @@ def koszul_rows(h, y):
                     for (k, l), z in h[idx].items():
                         row = rows.setdefault((component, p+k, q+l), {})
                         column = a*len(pairs)+r
-                        row[column] = row.get(column, ZERO)+b*z*sign
+                        row[column] = row.get(column, zero)+b*z*sign
     return list(rows.values())
 
 
-def contractions(h, cone, t, u, second_scale=ONE):
-    jets = [[sum((z*(i if not cone else i*int(j == 0)) for (i, j), z in f.items()), ZERO) for f in h],
-            [sum((z*(j if not cone else int(j == 1)) for (i, j), z in f.items()), ZERO) for f in h]]
-    for order, direction, scale in [(2, t, ONE), (4, u, second_scale)]:
-        for weights in [(2*scale, direction, ZERO), (ZERO, scale, 2*direction)]:
+def contractions(h, cone, t, u, second_scale=None):
+    one = t-t+1
+    zero = one-one
+    if second_scale is None:
+        second_scale = one
+    jets = [[sum((z*(i if not cone else i*int(j == 0)) for (i, j), z in f.items()), zero) for f in h],
+            [sum((z*(j if not cone else int(j == 1)) for (i, j), z in f.items()), zero) for f in h]]
+    for order, direction, scale in [(2, t, one), (4, u, second_scale)]:
+        for weights in [(2*scale, direction, zero), (zero, scale, 2*direction)]:
             jet = [sum((z*weights[j if order == 2 or cone else 3-j] for (i, j), z in f.items()
-                        if i+j == order), ZERO) for f in h]
+                        if i+j == order), zero) for f in h]
             jets.append(jet)
     return jets
 
 
 def pencils(h, jets, vectors, algebra):
+    one = algebra.one
+    zero = one-one
     pairs = list(combinations(range(len(h)), 2))
     size = len(vectors)
     result = []
@@ -139,8 +156,8 @@ def pencils(h, jets, vectors, algebra):
                 row = {}
                 for side, jet in enumerate(jets[2*axis:2*axis+2]):
                     for col, vector in enumerate(vectors):
-                        value = sum(((jet[j] if component == i else -jet[i])*vector.get(a*len(pairs)+k, ZERO)
-                                     for k, (i, j) in enumerate(pairs) if component in (i, j)), ZERO)
+                        value = sum(((jet[j] if component == i else -jet[i])*vector.get(a*len(pairs)+k, zero)
+                                     for k, (i, j) in enumerate(pairs) if component in (i, j)), zero)
                         if value:
                             row[side*size+col] = value
                 block.append(row)
@@ -149,6 +166,8 @@ def pencils(h, jets, vectors, algebra):
 
 
 def certificate(cone, t, u, algebra):
+    one = algebra.one
+    zero = one-one
     h, y = systems(cone, t, u)
     vectors = algebra.kernel(koszul_rows(h, y), 4*36)
     assert len(vectors) == 18
@@ -169,7 +188,7 @@ def certificate(cone, t, u, algebra):
     for s in (0, 1):
         for col in range(size):
             row = {size*indices.index((s, i, j))+col: a*b
-                   for i, a in enumerate((-t, ONE)) for j, b in enumerate((-u, ONE)) if a*b}
+                   for i, a in enumerate((-t, one)) for j, b in enumerate((-u, one)) if a*b}
             for pivot, k in basis:
                 row = algebra.clear(row, pivot, k)
             assert not row

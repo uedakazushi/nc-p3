@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1195,
+  "version": 1196,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11243,6 +11243,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_nodal_cubic_intrinsic_relations.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_nodal_cubic_smooth_direction_cover",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On both quadric models for the genus-two nodal cubic, the intrinsic second syzygy dimension is positive if and only if the two kernel tangencies occur on the same smooth pencil conic, which contracts to a third kernel node. Every other admissible kernel pair, including all smooth-quadric specializations and ruling directions, has dimension zero for all conductor pencils and all third directions. Exact characteristic-zero specialization covers and resultant readbacks close the smooth exception.",
+      "proof": "sections/sectional_seventeen_nodal_cubic_smooth_direction_cover.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_nodal_cubic_smooth_direction_cover.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11306,7 +11315,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "c2a57ea3d6c5fe6f35a5a218b7d9897e9e62b098",
+  "reviewed_source_commit": "b5bcd2b050a0faaa83b386386cd6cef87622e3a7",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11315,15 +11324,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Analyze the aligned third-node branch with constant commutator multiplier rank at most two, the smooth special nonaligned direction pairs, and the quartic commutator rank on the zero-syzygy branch. Continue other cubic, lower-degree and global coverage and indexed-isomorphism obligations.",
+    "immediate_next_action": "Separate delta=2 from possible special delta=4 on the aligned third-node branch, exploit its conic fixed column and rank-at-most-two commutator, and solve the twenty-mark quartic conditions for the nonaligned commutator. Other sectional genera, singular cubics, low-degree kernels, global coverage and indexed equivalences are still open.",
     "read_first": [
+      "sections/sectional_seventeen_nodal_cubic_smooth_direction_cover.tex",
       "sections/sectional_seventeen_nodal_cubic_intrinsic_relations.tex",
       "sections/sectional_seventeen_nodal_cubic_commutator.tex",
-      "sections/sectional_seventeen_nodal_cubic_ramified_directions.tex",
-      "sections/sectional_seventeen_nodal_cubic_direction_incidence.tex"
+      "sections/sectional_seventeen_nodal_cubic_projection_flags.tex"
     ],
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, the elliptic cubic cone and the normal cubic with an E6 singularity are excluded. Cubic kernel maps are birational. Other rational-double-point and rational ruled cubics, lower-degree surfaces and curve kernels remain. For nodal cubics in sectional genus two the two conductor contacts are (2,2), their input lines are distinct and the input plane degree is 3 to 5. Only proper closed loci in the six quadric input strata can still realize the twenty marks. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "Exact characteristic-zero elimination over all three remaining projective directions shows intrinsic second syzygy dimension zero for general smooth-quadric kernel directions, the same-ruling pair, and every nonaligned quadric-cone kernel. If the marked directions are tangent to the same smooth pencil conic, the intrinsic dimension is at least two, generically exactly two, for both models.",
+    "state_of_claim": "On both quadric models for the genus-two nodal cubic, the intrinsic second syzygy dimension is positive if and only if the two kernel tangencies occur on the same smooth pencil conic, which contracts to a third kernel node. Every other admissible kernel pair, including all smooth-quadric specializations and ruling directions, has dimension zero for all conductor pencils and all third directions. Exact characteristic-zero specialization covers and resultant readbacks close the smooth exception.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
