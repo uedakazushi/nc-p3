@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1257,
+  "version": 1258,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11860,6 +11860,42 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_uncovered_centre.py"
       ]
+    },
+    {
+      "id": "finite_point_inverse_serre_purity",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a four-finite-edge standard Frobenius candidate, every point module is inverse-Serre fixed without an AS assumption, by the existing finite point resolution. A delta-dimensional cut module has pure F image iff all three arrow evaluations are nonzero, iff it is a point module, iff it is F-fixed. The existing binary-linear-complex family gives non-AS examples with all twenty reduced point modules fixed; periodic points do not suffice for AS recognition.",
+      "proof": "research/notes/point_serre_test.tex",
+      "verification": [
+        "scripts/check_filtration_growth_graph.py"
+      ]
+    },
+    {
+      "id": "finite_filtration_growth_graph",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For an actual finite fixed-module filtration certificate under the standard Cartan matrix, every cyclic SCC is a unit-weight simple directed cycle and growth degree equals the maximum number of reachable cyclic SCCs minus one. All four growth degrees 3,2,1,0 are necessary. With exactly four generators the multiplicity matrix is lower triangular unipotent and the terminal fixed dimension n delta satisfies the sharp bound n<=256. A quartic complete-intersection example attains 256 by actual short exact sequences. After removing unreachable generators, s generators have dimension vectors bounded componentwise by P_F^(s-1) dim B; multiplicity types are also finite.",
+      "proof": "research/notes/filtration_growth_graph.tex",
+      "verification": [
+        "scripts/check_filtration_growth_graph.py"
+      ]
+    },
+    {
+      "id": "finite_type_filtration_constructibility",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite-type locally free module families with low-Ext vanishing, F-filtration closure and B in their finite extension closure certify 3-representation infinitude. For a specified relative finite-type family, the certification locus is constructible by flag incidence, reduced rank stratification and Chevalley. Generic certificates over the generic residual field spread to a nonempty open; parameter-space properness is unnecessary. With standard Cartan matrix, the locus Sigma_s admitting at most s fixed generators is constructible using the growth-graph dimension bound. Coverage of all AS objects, bounded s, and stabilization of Sigma_s remain unproved.",
+      "proof": "research/notes/finite_type_filtration.tex",
+      "verification": [
+        "Independent logical audit of flag incidence, bar base change, bad-fibre images and fixed-generator parameter schemes; no formal verification"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_centre_graph_bounds",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four distinct proper adjoint-cubic centres with at least three pair-lines contracted to distinct exterior values, the edge graph is triangle plus isolated vertex, star, path or cycle. Under finiteness near both rank-one lines, stars and triangles are excluded, and path/cycle inverse degrees are (2,3) with disjoint one-centre and three-centre supports. The triangle proof retains the signed isolated-centre coefficient, derives the residual 2E4 using root negative definiteness, and contradicts Cartier adjunction parity. These reusable necessary conditions do not assert existence or AS regularity. Fewer external edges or nonfinite axis values remain separate; the one-singularity adjoint case is already excluded by the current Cloud result.",
+      "proof": "sections/sectional_seventeen_four_centre_graph_bounds.tex",
+      "verification": [
+        "Focused independent logical audit; no new symbolic geometry computation"
+      ]
     }
   ],
   "document_paths": {
@@ -11923,7 +11959,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "67455a92894a886d9cd4ece1b783552944c17653",
+  "reviewed_source_commit": "0d56e50c8471f0028dd35c28435dea6bf7d809b4",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11941,7 +11977,14 @@
     ],
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded.",
     "state_of_claim": "For exactly two adjoint singularities, four proper centres with no three collinear, and all nonfinite values outside the rank-line plane, precisely two adjacent positive-degree lines contract. The exceptional line at the unused fourth centre maps isomorphically onto one rank-one axis with inverse multiplicity one or two. A finite degree-two inverse through a single centre is planar and its plane avoids every other centre.",
-    "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
+    "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
+    "parallel_certificate_action": "Use the bounded fixed-generator representation schemes and actual flag incidence to construct linear- and quadratic-growth modules in unrecognized finite Frobenius branches. Point-module F-fixedness is already automatic there. Preserve the separate current geometric task on adjoints with at least two singularities; use the four-centre graph bounds only after checking finiteness near both rank-one lines.",
+    "parallel_read_first": [
+      "research/notes/point_serre_test.tex",
+      "research/notes/filtration_growth_graph.tex",
+      "research/notes/finite_type_filtration.tex",
+      "sections/sectional_seventeen_four_centre_graph_bounds.tex"
+    ]
   },
   "execution_policy": {
     "goal": "Reach complete classification by the shortest mathematically rigorous route; fixed highest goal, no interim publication. Continue actual mathematical work within the authorized task and actual runtime/access constraints.",

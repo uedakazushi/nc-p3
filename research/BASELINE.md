@@ -1,4 +1,9 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v23
+# 依存・一次文献・証明位置 — 2026-12-01 / v24
+
+## 有限型filtration証明書の可構成性
+
+2026-12-01に Stacks Project の Theorem 29.23.3, Tag 054K, https://stacks.math.columbia.edu/tag/054K と §5.16, Tag 053X, https://stacks.math.columbia.edu/tag/053X の本文を確認した。前者は有限表示・準コンパクト射の可構成像、後者は Noether 空間上の可構成集合を扱う。
+`research/notes/finite_type_filtration.tex` では、有限型加群族の商を持つ旗の入射、低次Extの被約階数層、悪いファイバーの可構成像から認証軌跡を構成する。一般点を含む可構成集合が非空開集合を含むことは直接証明した。パラメータ空間の固有性は不要で、全AS対象の被覆は未証明である。固定生成元数に対する可構成性は `research/notes/filtration_growth_graph.tex` の実filtrationによる一様次元上界も使う。一般論や本適用の新規性は確定していない。
 
 ## 正規一次旗と Nakayama 軌道
 

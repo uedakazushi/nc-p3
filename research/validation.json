@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "version": 1257,
+  "version": 1258,
   "date": "2026-12-01",
   "reviewed_input": {
-    "source_commit": "67455a92894a886d9cd4ece1b783552944c17653"
+    "source_commit": "0d56e50c8471f0028dd35c28435dea6bf7d809b4"
   },
   "generation": {
     "result": "PASS",
-    "scope": "For exactly two adjoint singularities, four proper centres with no three collinear, and all nonfinite values outside the rank-line plane, precisely two adjacent positive-degree lines contract. The exceptional line at the unused fourth centre maps isomorphically onto one rank-one axis with inverse multiplicity one or two. A finite degree-two inverse through a single centre is planar and its plane avoids every other centre."
+    "scope": "Three current research notes and one reusable geometry section added; current Cloud geometry and its next task preserved."
   },
   "checks": [
     {
@@ -405,10 +405,20 @@
     {
       "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
+    },
+    {
+      "command": "python3 scripts/check_filtration_growth_graph.py",
+      "result": "PASS",
+      "scope": "Exact Cartan/intertwining identities, quartic monomial counts, cyclic/transient examples, delta zero-arrow obstruction and Ext rank tables."
+    },
+    {
+      "command": "Targeted TeX source checks and git diff --check",
+      "result": "PASS",
+      "scope": "All new note references resolve inside the notes document; all new geometry references resolve inside the principal manuscript input closure; new environments and labels, main input paths and current JSON were checked."
     }
   ],
   "proof_review": {
-    "scope": "The degree-three relative complete intersection, three-quadric mark bound with curve components, vertical values, positive horizontal multisections and pencil exclusion were logically reviewed. Kernel row relations, projective uniqueness and the free three-column block were independently audited. The normal-flag actual exact sequences, five-module example, extreme delta ray, periodic n-delta necessity and infinite-orbit point example were independently audited. The two latest Cloud sections and their beta/tau consequences were checked; older dependency statements were checked without rerunning every proof. The latest degree-five exclusion was checked for compatibility; its computation was not rerun. The new normal-cubic genus-two exclusion received a focused independent audit of the residual cone, scheme-theoretic division by its vertex section, repeated vertical fibres and the ten-mark bound, together with the direct trace and isolated-length dependencies. The exterior-ruling existence argument was made explicit. Earlier exclusions for every Du Val type were not all re-audited.",
+    "scope": "Independently audited the point resolution dependencies and delta zero-arrow argument; the growth-graph walk proof, quartic sheaf cohomology and actual exact sequences; finite-type flag incidence, reduced rank strata, bad-fibre constructible images and generic spreading; fixed-generator dimension bounds and constructible existence loci; four-centre graph and finite-axis degree constraints, retaining the isolated exceptional contribution. Current Cloud one-singularity exclusion is preserved; its full proof was not independently re-audited in this checkpoint.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
@@ -416,19 +426,28 @@
     "In the all-exterior two-singularity case use the rank-one axis covered by the unused centre exceptional: distinguish inverse multiplicity one/two, impose the two independent quadric jets there, and compare the other axis crossing. Also investigate collinear, clustered and interior-value cases; three/four adjoint singularities and global coverage are open."
   ],
   "tex": {
-    "result": "PASS",
-    "pages": {
-      "nc-p3": 2057,
-      "plan_ja": 28,
-      "notes_ja": 66
-    },
-    "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
+    "result": "NOT_PERFORMED_IN_THIS_ENVIRONMENT",
+    "scope": "The lualatex executable is present, but lualatex.fmt and ltjsarticle.cls are unavailable. Structural input, label, environment and source checks are performed instead.",
+    "last_upstream_compilation": {
+      "source_commit": "0d56e50c8471f0028dd35c28435dea6bf7d809b4",
+      "reported_result": {
+        "result": "PASS",
+        "pages": {
+          "nc-p3": 2057,
+          "plan_ja": 28,
+          "notes_ja": 66
+        },
+        "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
+      }
+    }
   },
   "not_performed": [
-    "Formal proof verification"
+    "Formal proof verification",
+    "Compilation of this checkpoint in the current environment",
+    "General existence of finite filtration certificates or complete classification"
   ],
   "concurrent_work": {
-    "scope": "Preserved concurrent v1245 genus-two, kernel-block and filtration results. The checks below also rerun its scripts and compile its additions."
+    "scope": "Fast-forwarded current Cloud work through 0d56e50c8471f0028dd35c28435dea6bf7d809b4 before integration; no stop or environment change requested. Ordinary commits only; no Actions or force push."
   },
   "hub_update": {
     "scope": "Verify project main, then shared research-hub-okawa and personal research-hub separately; actual readback outcomes are reported to the user."

@@ -1,0 +1,183 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{有限型加群族のfiltration証明書と可構成な認証軌跡}
+\label{sec:finite-type-filtration-certificate}
+有限個の固定加群で閉じない軌道も、有限型の加群族なら保持できる。
+ここではその十分証明書を、有限個の階数条件と旗の入射条件で検査できる形にする。
+一般のAS対象にこの証明書が存在することは仮定せず、証明済みとも扱わない。
+\S\ref{sec:as-constructible-cutoff}の正証明書による被覆問題に対し、
+固定加群だけでなく有限型族も使えることを具体化する結果である。
+
+\paragraph{一つの代数上での十分条件。}
+$k$を代数閉体、$B$を大域次元三以下の有限次元$k$代数とし、右加群を使う。
+$F=\mathbf R\operatorname{Hom}_B(DB,-)[3]$と置く。
+有限型$k$スキーム$X_1,\ldots,X_s$と、その上の有限局所自由な右$B$加群族
+$\mathcal G_i$を取る。各族の次元列$\mathbf d_i$は一定かつ非零とする。
+全ての幾何学的ファイバーの集合を$\mathscr G$とし、
+$\operatorname{Filt}(\mathscr G)$は有限長のfiltrationの商がこの集合に属する加群全体とする。
+任意の代数閉体拡大後にも次を要求する。
+\begin{enumerate}
+\item $B\in\operatorname{Filt}(\mathscr G)$。
+\item 全ての$i$と$x\in X_i$で
+$\operatorname{Ext}_B^q(DB,\mathcal G_{i,x})=0$ $(q=0,1,2)$。
+\item 全ての$i,x$で
+$\operatorname{Ext}_B^3(DB,\mathcal G_{i,x})\in\operatorname{Filt}(\mathscr G)$。
+\end{enumerate}
+このとき全ての$m\ge0$で$F^m(B)$は通常の加群に集中し、$B$は
+3-representation infiniteである。
+
+\paragraph{証明。}
+Ext長完全列により、$\operatorname{Filt}(\mathscr G)$上では低次Extが消え、
+$\operatorname{Ext}_B^3(DB,-)$は短完全列を保つ。
+各生成加群の像をさらにfiltrationで展開すれば、この拡大閉包は$F$で保たれる。
+$B$から帰納すればよい。使う各filtrationは有限長であるが、
+集合$\mathscr G$自体の有限性は不要である。\hfill$\square$
+
+\paragraph{族に属する商を持つ旗の有限型表示。}
+$T$を有限型$k$スキーム、$\mathcal B$を有限局所自由な$\mathcal O_T$代数とし、
+四つの直交冪等元とその和$1$を固定する。
+$X_i\to T$を有限型、$\mathcal G_i$を$X_i$上の
+右$\mathcal B$加群族とし、各頂点の成分は一定階数$d_{i,j}$のベクトル束とする。
+全ての$\mathbf d_i$は非零である。
+別の有限型$T$スキーム$Y$上の右加群族$\mathcal M$を取り、
+その各頂点成分も有限局所自由であると仮定する。このとき、
+その幾何学的ファイバーが同じ底の$\mathcal G_i$たちのfiltrationに属す点の集合は、
+$Y$の可構成部分集合である。
+
+実際、$\mathcal M$の次元列を$\mathbf m$に固定してよい。
+商が非零であるから長さは$|\mathbf m|=\sum_jm_j$以下であり、
+\[
+ \mathbf d_{i_1}+\cdots+\mathbf d_{i_\ell}=\mathbf m
+\]
+を満たす語$(i_1,\ldots,i_\ell)$は有限個しかない。
+各語について、$Y\times_T X_{i_1}\times_T\cdots\times_T X_{i_\ell}$上で
+各頂点のベクトル束の旗を取り、全ての作用行列が旗を保つ条件を課す。
+これは相対旗スキーム内の閉条件である。
+さらに各商と対応する$\mathcal G_{i_a}$の同型を変数として加える。
+局所的には行列の可換条件と各頂点での行列式非消滅であり、有限型スキームを与える。
+有限個の語の和を$Z(\mathcal M)$と書けば、
+\[
+ \operatorname{im}\bigl(Z(\mathcal M)\longrightarrow Y\bigr)
+ =\{y:\mathcal M_y\in\operatorname{Filt}(\mathscr G_y)\}.
+\]
+右辺では幾何学的残差体で判定する。
+像の可構成性はChevalleyの定理による。
+大域的な旗の選択、同型の一意性、$Y$上の切断の存在は要求しない。
+
+\paragraph{認証軌跡の可構成性。}
+上の相対設定で、全ての幾何学的ファイバー$B_t$の大域次元が三以下であるとする。
+指定した有限個の族$(X_i,\mathcal G_i)$が上の三条件を満たす底の点の集合を
+$\Omega\subset T$とする。このとき$\Omega$は可構成であり、
+全ての$t\in\Omega$で$B_t$は3-representation infiniteである。
+標準二窓の相対切断代数に適用すれば、$\Omega$はAS延長軌跡に含まれる。
+
+\paragraph{証明。}
+まず$\operatorname{Ext}_{B_t}^q(DB_t,\mathcal G_{i,x})$を有限行列で扱う。
+右$B_t$加群$DB_t$のbar射影解消を使えば、次数零から四までの有限部分で
+次数零から三までのExtを計算できる。
+相対にはその各項の基礎ベクトル束を
+\[
+ D\mathcal B\otimes_{\mathcal O_T}\mathcal B^{\otimes q}
+ \otimes_{\mathcal O_T}\mathcal B
+\]
+と取れる。最終因子で右作用を与え、$D\mathcal B$の左作用を残すので、
+Hom複体とその第三コホモロジーには必要な右$\mathcal B$作用がある。
+この有限複体は各幾何学的ファイバーでbar計算と一致する。
+実計算では\path{sections/two_window_ext.tex}の短い射影表示に置き換えてよい。
+
+微分の階数で$X_i$を有限個の被約局所閉部分へ分ければ、
+各核・像・コホモロジーがベクトル束となり、任意の体への底変換と可換になる。
+ここで被約部分を使うのは幾何学的点の認証軌跡を扱うためであり、
+冪零のある任意の底で定数ファイバー階数だけから局所自由性を結論しない。
+低次Extが消える可構成部分を$U_i\subset X_i$とし、
+その有限個の層上の第三Ext加群族を$\mathcal H_i$と書く。
+前段落を各層へ適用して
+\[
+ C_i=\{x\in U_i:(\mathcal H_i)_x\in\operatorname{Filt}(\mathscr G_{\pi_i(x)})\}
+\]
+は可構成である。同様に
+$C_B=\{t:B_t\in\operatorname{Filt}(\mathscr G_t)\}$も可構成である。
+従って認証軌跡は
+\begin{equation}
+ \Omega=C_B\setminus\bigcup_i\left(
+ \pi_i(X_i\setminus U_i)\cup\pi_i(U_i\setminus C_i)\right)
+ \label{eq:finite-type-certificate-locus}
+\end{equation}
+となる。有限型写像による可構成集合の像とその補集合を有限回取った式なので、
+Chevalleyの定理から可構成性が従う。十分性は最初の議論による。\hfill$\square$
+
+\paragraph{標準Cartan行列の下での長さ上界。}
+Cartan行列が$C$に固定されていれば、$U_i$上で
+\[
+ \dim F(\mathcal G_{i,x})=-CC^{-T}\mathbf d_i=:\mathbf f_i.
+\]
+$\mathbf f_i$に負の成分があれば、その族の$U_i$は空である。
+非負の場合は第三条件で調べる語の長さを$|\mathbf f_i|$以下にできる。
+第一条件では標準四頂点代数の全次元$56$が上界である。
+従って一つの有限型族の指定に対して、未限定のfiltration長を量化する必要はない。
+これは族自体の次元列、パラメータ空間、定義式の次数に一様な上限を与える主張ではない。
+
+\paragraph{一般点の証明書を開集合へ広げる。}
+$T$が整で、一般点$\eta$が$\Omega$に属すれば、
+$\Omega$は$T$の非空開集合を含む。
+実際、一般点を含む可構成集合を有限個の局所閉集合に分解すると、
+一般点を含む項の閉包は$T$全体であり、その項は非空開である。
+パラメータ空間$X_i\to T$の固有性は不要である。
+
+一般点の残差体$K=\kappa(\eta)$上だけで有限型族の証明書が与えられていても、同じ結論を得る。
+各族のベクトル束を有限個の自明化で覆い、その有限和を新たなパラメータ空間に取る。
+これで同型類の集合を変えず、有限個の方程式と作用行列で族を表示できる。
+それらに現れる有限個の係数の分母を除き、$T$の非空開集合上へ延ばす。
+代数作用の有限個の恒等式も分母を除いて保たれる。
+この延長に対する\eqref{eq:finite-type-certificate-locus}は一般点を含むので、
+さらに非空開集合へ制限すれば三条件が全て成立する。
+一般点での無限個の加群を一つずつ延ばす操作は使わず、有限型の族全体を延ばす。
+
+\paragraph{生成元数を固定した証明書の存在軌跡。}
+標準Cartan行列を持つ相対切断代数$\mathcal B/T$について、
+高々$s$個の固定加群によるfiltration証明書を持つ幾何学的点の集合を
+$\Sigma_s\subset T$とする。このとき$\Sigma_s$は可構成である。
+ここでは固定加群の次元列を事前指定しなくてよい。
+
+実際、\S\ref{sec:filtration-growth-graph}の生成元数による上界から、
+証明書の$B$のfiltrationから到達しない生成元を除けば、全ての生成元の次元列は成分ごとに
+\[
+ 0<\mathbf d_i\le P_F^{s-1}v_B
+\]
+で抑えられる。左の不等式は零ベクトルでないことを意味し、全成分の正値性は要求しない。
+従って生成元数$1,\ldots,s$とその次元列の組には有限個の可能性しかない。
+各組について、対応する相対表現スキームの積$Y\to T$を取り、
+$\mathcal B_Y=\mathcal B\times_TY$に底変換して、普遍加群を$\mathcal G_i$とする。
+各$X_i=Y$を恒等写像で$Y$上の族と見れば、既に示した可構成性により
+この組が証明書になる部分$\Omega_Y\subset Y$は可構成である。
+$\Sigma_s$は有限個の$\operatorname{im}(\Omega_Y\to T)$の和なので、Chevalleyの定理から可構成となる。
+
+この証明は、任意の実閉性を数値行列だけで置き換えない。
+表現の関係式、低次Ext消滅、商の同型を伴う実旗の存在を全て課している。
+また
+\[
+ \Sigma_1=\Sigma_2=\Sigma_3=\varnothing,\qquad
+ \Sigma_s\subset\Sigma_{s+1}\subset\operatorname{AS}(T)
+\]
+となるが、$\bigcup_s\Sigma_s$がAS軌跡の全体に等しいことも、
+この増加列が有限段で安定することも証明していない。
+有限型加群族の証明書は、固定有限集合で閉じない場合も含む別の拡張である。
+
+\paragraph{既知の例と残る構成問題。}
+\S\ref{sec:normal-flag-finite-filtration}の
+$\mathcal I_c=(0,(u),(u,x-cy),(u,x-cy,z))$、$c\in\mathbb G_m$では、
+四つの平坦な族に対して$\mu^{-1}\mathcal I_c=\mathcal I_{3c/2}$であり、
+実短完全列が全ての$c$で成立する。従って上の意味の有限型族証明書である。
+その指定した点の無限軌道は、有限型族の認証を妨げない。
+一方、点加群の族だけでは$B$の三次成長を作れず、
+未認証の四辺有限候補では中間成長の加群族と実際の旗入射の構成が残る。
+数値列の一致や旗スキームの有限型性だけで、その必要な像の全射性を推論しない。
+
+\paragraph{一次資料と確認範囲。}
+可構成像にはStacks Project, Theorem~29.23.3, Tag~054K,
+\url{https://stacks.math.columbia.edu/tag/054K}を用いた。
+一般点を含む可構成集合の性質は同プロジェクト\S5.16, Tag~053X,
+\url{https://stacks.math.columbia.edu/tag/053X}と上の直接証明による。
+いずれも2026年12月1日に本文を確認した。
+これらの一般論の新規性は主張しない。旗入射を用いた本研究の認証への適用は上で証明し、
+任意のAS対象への証明書の存在、全被覆、新規性の確定は未解決として区別する。

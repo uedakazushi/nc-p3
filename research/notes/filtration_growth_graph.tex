@@ -1,0 +1,406 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{有限filtration証明書の成長グラフと四つの成長層}
+\label{sec:filtration-growth-graph}
+\S\ref{sec:normal-flag-finite-filtration}の周期加群の必要条件を、
+実際のfiltrationの多重度行列から強める。
+有限固定加群の証明書には、定数・一次・二次・三次成長の生成加群がそれぞれ必要である。
+四生成元の場合には終端の固定加群の次元列は$n(1,1,1,1)$、$n\le256$となり、
+標準可換例の非被約な四次切断がこの上限を達成する。
+これらは証明書が存在する場合の必要条件と具体例であり、
+全AS対象にこの型の証明書の存在を仮定しない。
+以下のグラフ論・行列論の主張は直接証明する。新規性は未確認である。
+
+\paragraph{設定と多重度行列。}
+$B$を標準Cartan行列
+\[
+ C=\begin{pmatrix}1&4&10&20\\0&1&4&10\\0&0&1&4\\0&0&0&1\end{pmatrix}
+\]
+を持つ大域次元三以下の有限次元四頂点代数とする。
+右射影加群の頂点別次元を$C$の列に並べる規約で、
+\[
+ F=\mathbf R\operatorname{Hom}_B(DB,-)[3],\qquad
+ P_F=-CC^{-T}
+\]
+と置く。Serre関手が射影加群を入射加群へ送るので、その$K_0$作用が
+$C^TC^{-1}$、従って$F$の作用が$P_F$となる。
+
+非零の有限次元右加群$G_0,\ldots,G_{s-1}$が
+\[
+ B_B\in\operatorname{Filt}(G_i),\quad
+ \operatorname{Ext}_B^q(DB,G_i)=0\ (0\le q<3),\quad
+ F(G_i)=\operatorname{Ext}_B^3(DB,G_i)\in\operatorname{Filt}(G_i)
+\]
+を満たすと仮定する。零加群は最初に除く。
+Ext長完全列により低次Ext消滅は拡大で保たれ、$\operatorname{gldim}B\le3$より
+この拡大閉包上で$F=\operatorname{Ext}_B^3(DB,-)$は加群の短完全列を保つ。
+各$F(G_j)$のfiltrationを一つ固定し、その商$G_i$の重複度を$a_{ij}$とする。
+$B$のfiltrationの重複度を$b_i$、$v_i=\dim G_i$と置けば
+\begin{equation}
+ A=(a_{ij})\in\operatorname{Mat}_s(\mathbb Z_{\ge0}),\qquad
+ M=(v_0\ \cdots\ v_{s-1}),\qquad
+ MA=P_FM,\qquad Mb=v_B=(35,15,5,1)^T.
+ \label{eq:growth-filtration-intertwining}
+\end{equation}
+短完全列への$F$の適用とfiltrationの細分を繰り返すと、
+$A^m$の第$j$列は$F^m(G_j)$の実filtrationを与え、$A^m b$は$F^m(B)$のそれを与える。
+多重度行列は選んだfiltrationに依存し、代数や生成加群だけから一意には決まらない。
+
+計算用の整数基底を
+\[
+ D=\begin{pmatrix}1&3&3&1\\0&1&2&1\\0&0&1&1\\0&0&0&1\end{pmatrix},
+ \qquad
+ L=\begin{pmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}
+\]
+とする。直接乗算により
+\begin{equation}
+ P_FD=DQ,\qquad Q=(I+L)^4,
+ \qquad D^{-1}v_B=(4,6,4,1)^T
+ \label{eq:growth-standard-basis}
+\end{equation}
+である。従って$P_F^m=D(I+L)^{4m}D^{-1}$の全成分は$m$の三次以下の多項式である。
+また
+\[
+ (P_F-I)^4=0,\qquad (P_F-I)^3v_B=256\delta\ne0,
+ \qquad\delta=(1,1,1,1)^T.
+\]
+よって$v_B,P_Fv_B,P_F^2v_B,P_F^3v_B$は$\mathbb Q^4$を張る。
+\eqref{eq:growth-filtration-intertwining}から$\operatorname{im}M$は$P_F$で保たれ
+$v_B$を含むので、$\operatorname{rank}M=4$、特に$s\ge4$である。
+
+\paragraph{グラフの定義と結論。}
+$\Gamma(A)$は頂点$0,\ldots,s-1$を持ち、$j$から$i$へ$a_{ij}$本の辺を持つ有向多重グラフとする。
+強連結成分を一頂点へ縮めた非循環グラフで道を考える。
+閉路を含む強連結成分を循環成分と呼び、それ以外の頂点を過渡頂点と呼ぶ。
+後者の強連結成分は自己ループを持たない一頂点である。
+$j$から出発する道に現れる循環成分数の最大値を$h(j)$とする。
+次が成立する。
+\begin{enumerate}
+ \item 全ての$i,j$について$(A^m)_{ij}=O(m^3)$である。
+ \item 各循環成分の\emph{内部}は、辺の重複度が全て一である単純有向閉路である。
+ 成分の外へ出る辺にはこの重複度一の制限を置かない。
+ \item 各頂点は循環成分に到達し、$1\le h(j)\le4$である。
+ $b_j>0$の頂点から到達する道のうち、四つの循環成分を通るものが存在する。
+ \item 総次元多項式$g_j(m)=\dim_kF^m(G_j)$の次数は厳密に$h(j)-1$である。
+ 特に、次数$3,2,1,0$の生成加群が、それぞれ循環成分内に存在する。
+ \item 終端の循環成分では$F$が加群の同型類を巡回し、
+ 各加群の次元列は共通の$n\delta$、$n>0$である。
+\end{enumerate}
+
+\paragraph{三次上界の証明。}
+$w_i=\sum_{a=0}^3(v_i)_a>0$と置けば
+\[
+ w^TA^m=(1,1,1,1)P_F^mM.
+\]
+右辺の各成分は三次以下の多項式である。一方、左辺の全項は非負なので
+\[
+ 0\le (A^m)_{ij}\le \frac{(w^TA^m)_j}{w_i}=O(m^3).
+\]
+非零生成加群の仮定により$w_i>0$であることが、数値上の相殺を防いでいる。
+$F$は導来自己同値で$F(G_j)\ne0$なので、$A$に零列はない。
+従って各頂点から無限に辺を辿れ、有限グラフ内で必ず循環成分に到達する。
+
+\paragraph{循環成分の形の証明。}
+循環強連結成分内の各頂点は少なくとも一本の内部出辺を持つ。
+全頂点が内部出辺をちょうど一本持つなら、強連結性からその成分は単純有向閉路である。
+そうでない場合、ある頂点$v$に相異なる二本の内部出辺がある。平行辺も別の辺として数える。
+それぞれの行先から$v$に戻る道を選び、最初の辺が異なる二つの閉じた歩行$W_1,W_2$を得る。
+長さを$\ell_1,\ell_2$とし、$W_1$を$\ell_2$回、$W_2$を$\ell_1$回反復すれば、
+長さ$\ell_1\ell_2$の相異なる二つの閉じた歩行になる。
+これらを任意の順に$k$個連結すると相異なる$2^k$個の歩行を得るので、
+\[
+ (A^{k\ell_1\ell_2})_{vv}\ge2^k.
+\]
+これは三次上界に反する。従って全循環成分は所要の形に限られる。
+
+\paragraph{歩行数と循環成分数の正確な関係。}
+循環成分が全て上の形である有限グラフを考える。
+ある歩行が通る強連結成分の列、成分間の辺、循環成分での入口・出口を固定する。
+この情報には有限個の可能性しかない。
+循環成分内では入口から出口までの最短歩行に、閉路の全周回を加えることだけが可能である。
+従って$q$個の循環成分を通る固定情報に対する長さ$m$の歩行数は、
+固定した$a\ge0$と閉路長$\ell_1,\ldots,\ell_q>0$について
+\begin{equation}
+ \ell_1k_1+\cdots+\ell_qk_q=m-a,
+ \qquad k_i\in\mathbb Z_{\ge0}
+ \label{eq:growth-walk-partition}
+\end{equation}
+の解数である。平行な成分間の辺は最初に個別に固定している。
+$q\ge1$なら最初の$q-1$変数を定めた後の最後の変数は高々一通りなので、
+この数は$O(m^{q-1})$である。$q=0$なら歩行の長さは有界である。
+
+逆に、$q$個の循環成分を通る道を一つ固定し、
+各成分内の最短の進み方も固定して得られる歩行の長さを$a$とする。
+$p$を$\ell_1,\ldots,\ell_q$の公倍数とし、各成分で$p/\ell_i$周を一単位とする。
+追加の周回単位を各成分に合計$k$個配れば、長さ$a+pk$の歩行が
+\begin{equation}
+ \binom{k+q-1}{q-1}
+ \label{eq:growth-walk-lower}
+\end{equation}
+個得られる。強連結成分を出た後は戻れないので、異なる配分は異なる歩行を与える。
+従って、ある$i,j$について$(A^{a+pk})_{ij}$はこの数以上である。
+三次上界から$q\le4$が従う。
+
+頂点$j$から始まる全歩行について上界を足せば
+$w^TA^me_j=O(m^{h(j)-1})$である。
+一方、$h(j)$個の循環成分を通る道へ至る最初の道も固定すれば、
+\eqref{eq:growth-walk-lower}の下界がある等差数列上で成立する。
+$w^TA^me_j=g_j(m)$は多項式なので、その次数は厳密に$h(j)-1$である。
+
+$g_B(m)=w^TA^mb=(1,1,1,1)P_F^mv_B$は正の最高次係数を持つ三次多項式である。
+従って$b_j>0$の頂点から到達する道が全て三個以下の循環成分しか通らないなら、
+上界$g_B(m)=O(m^2)$と矛盾する。
+四つの循環成分を順に$C_3,C_2,C_1,C_0$と通る道を取ると、
+これらの成分の高さは厳密に$4,3,2,1$である。
+例えば$C_2$からさらに四個の循環成分へ行ければ、$C_3$からは五個を通れて矛盾する。
+これにより四つの成長次数の循環成分が得られる。
+
+\paragraph{終端と成長層の次元列。}
+終端の強連結成分は、出辺のない過渡頂点にはなれないので循環成分である。
+その各頂点からは次の頂点への内部辺が一本だけ出るので、
+$F(G_j)\simeq G_{j'}$であり、閉路長$\ell$に対して$F^\ell(G_j)\simeq G_j$となる。
+$P_F$は固有値一のみを持つので
+\[
+ \ker(P_F^\ell-I)=\ker(P_F-I)=\mathbb Q\delta.
+\]
+最初の等号は、$P_F^\ell-I=(P_F-I)(I+P_F+\cdots+P_F^{\ell-1})$で
+第二因子の固有値が全て非零の整数$\ell$であることから従う。
+従って終端成分の次元列は正整数倍$n\delta$で、$P_F\delta=\delta$より$n$は成分内で共通である。
+
+さらに$v=D(c_0,c_1,c_2,c_3)^T$なら
+\begin{equation}
+ (P_F^mv)_3=c_3+4mc_2+\binom{4m}{2}c_1+\binom{4m}{3}c_0.
+ \label{eq:growth-degree-coordinates}
+\end{equation}
+全反復が加群なので、この式は全ての$m\ge0$で非負である。
+最初の非零の$c_r$は正であり、総次元の成長次数は$3-r$である。
+従って一次成長の生成加群は必ず
+\begin{equation}
+ v=D(0,0,n,a)^T=(a+3n,a+2n,a+n,a)^T,
+ \qquad n>0,\quad a\ge0
+ \label{eq:growth-linear-layer}
+\end{equation}
+という次元列を持つ。ここで$n,a$は整数で、$a=v_3$である。
+二次成長の生成加群は$D(0,n,c,a)^T$、三次成長のものは$D(n,c,d,a)^T$と書け、
+いずれも$n>0$である。後二式の残る係数を全て非負とは仮定しない。
+
+高さ$d+1$の循環成分から外へ出る辺の行先は、高さが高々$d$である。
+閉路長$\ell$について$A^\ell e_j$を見れば、同じ循環成分内に残る歩行は
+$j$へ一周して戻る一個だけである。
+従って$F^\ell(G_j)$には$G_j$が一回現れ、他の商の成長次数は全て$d-1$以下となる実filtrationがある。
+$d>0$の場合は、そのうち少なくとも一つが次数$d-1$を持つ。
+実際、最大の高さを実現する出辺まで一周未満で進み、以後は高さを保つ道を選べばよい。
+この主張はfiltrationの商の位置を指定せず、常に$G_j\hookrightarrow F^\ell(G_j)$が存在するとは述べない。
+一次成長の場合、他の商の次元列の和は$4\ell n\delta$である。\hfill$\square$
+
+\paragraph{周期と過渡頂点。}
+循環成分の閉路長を$\ell_1,\ldots,\ell_c$、過渡頂点数を$t$とする。
+成分ごとの三角表示から
+\[
+ \det(\lambda I-A)=\lambda^t\prod_{r=1}^c(\lambda^{\ell_r}-1)
+\]
+となる。従って一般には固有値零や一以外の根も現れ、$A$自体が単冪とは限らない。
+$p=\operatorname{lcm}(\ell_1,\ldots,\ell_c)$とすれば、
+$A^m$の各成分は$m$を$p$で割った各剰余類上で、十分大きい$m$について三次以下の多項式になる。
+これは\eqref{eq:growth-walk-partition}から直接従う。
+各固定情報の母関数は
+\[
+ \frac{z^a}{(1-z^{\ell_{r_1}})\cdots(1-z^{\ell_{r_q}})},\qquad q\le4
+\]
+であり、$1/(1-z^\ell)=(1+z^\ell+\cdots+z^{p-\ell})/(1-z^p)$を使えば、
+全成分の母関数は分母$(1-z^p)^4$を持つ有理関数として書ける。
+分子の有限個の単項式に対して$(1-z^p)^{-4}$の係数を展開すれば、所要の剰余類ごとの多項式表示を得る。
+各循環成分の頂点$v$では$(A^m)_{vv}$が$\ell_r\mid m$のとき一、それ以外は零なので、
+行列全体に共通する最小の最終的な準多項式周期は$p$である。
+個々の成分ではより短い周期になることがある。
+
+これらの周期成分は、$MA^m=P_F^mM$が通常の多項式であることと矛盾しない。
+実際、$\lambda\ne1$の一般固有空間は$M$の核に入る。
+$(A-\lambda I)^r x=0$に$M$を掛け、$P_F-\lambda I$の可逆性を使えばよい。
+過渡頂点も排除されない。例えば既存の四加群証明書に$G=G_0^{\oplus2}$を加え、
+$F(G)$を元の四加群だけでfiltrationすれば、この新しい頂点は入辺も自己ループも持たない過渡頂点になる。
+また\S\ref{sec:normal-flag-finite-filtration}の五加群例では、二つの一次成長加群が長さ二の循環成分を作る。
+循環成分の\emph{総数}を四以下とは主張しない。四以下なのは、一つの道が通る循環成分数である。
+
+\paragraph{四生成元の場合の三角形と有限な必要条件。}
+$s=4$と仮定する。
+四つの循環成分を通る道が存在するので、全ての頂点が異なる循環成分をなし、
+各成分は長さ一の自己ループである。過渡頂点は存在しない。
+成長次数$3,2,1,0$の順に添字を取り直せば
+\begin{equation}
+ A=I+R,\qquad
+ R=\begin{pmatrix}
+ 0&0&0&0\\r_{10}&0&0&0\\r_{20}&r_{21}&0&0\\r_{30}&r_{31}&r_{32}&0
+ \end{pmatrix},
+ \quad r_{10},r_{21},r_{32}>0,
+ \quad r_{20},r_{30},r_{31}\ge0.
+ \label{eq:growth-four-generator-form}
+\end{equation}
+全係数は整数である。隣接する三係数の正値性は、四頂点を全て通る道があることによる。
+特に$R^3\ne0$、$R^4=0$で、$A$は単一の大きさ四の単冪Jordan型を持つ。
+
+$M=DU$と書けば、\eqref{eq:growth-degree-coordinates}から$U$は下三角整数行列で、
+対角成分$u_{00},u_{11},u_{22},u_{33}$は全て正である。
+$M$は可逆だが、整数上の行列式一を要求してはいけない。
+式$Mb=v_B$の第一成分を$D$基底で見れば
+\[
+ u_{00}b_0=4,
+ \qquad u_{00}\in\{1,2,4\},\quad b_0>0.
+\]
+また$UA=QU$の隣接下対角成分から
+\begin{equation}
+ r_{10}u_{11}=4u_{00},\qquad
+ r_{21}u_{22}=4u_{11},\qquad
+ r_{32}u_{33}=4u_{22}.
+ \label{eq:growth-four-divisibilities}
+\end{equation}
+終端は$F(G_3)\simeq G_3$、$\dim G_3=n\delta$、$n=u_{33}>0$であり、
+\begin{equation}
+ (r_{10}r_{21}r_{32})n=64u_{00},\qquad
+ u_{11}\le16,\quad u_{22}\le64,\quad n\le256.
+ \label{eq:growth-four-terminal-bound}
+\end{equation}
+これは四固定加群に限った必要条件である。
+五個以上の証明書に同じ上限を拡張しない。
+例えば任意の固定点加群$P$を持つ証明書に$P^{\oplus n}$を一つ加えれば、
+任意に大きい$n\delta$の固定生成加群を含む証明書になる。
+
+\paragraph{生成元数を固定した一様な次元・多重度上界。}
+正整数$s$を固定する。高々$s$個の生成加群を持つ証明書が存在するなら、
+同じく高々$s$個の生成加群を持ち、全生成加群について
+\begin{equation}
+ \dim G_i\le P_F^{s-1}v_B,\qquad
+ \dim F(G_i)\le P_F^sv_B
+ \label{eq:growth-fixed-count-dimension-bound}
+\end{equation}
+を成分ごとに満たす証明書が存在する。
+その多重度は
+\begin{equation}
+ 0\le b_i\le56,\qquad
+ 0\le a_{ij}\le(1,1,1,1)P_F^sv_B
+ \label{eq:growth-fixed-count-multiplicity-bound}
+\end{equation}
+を満たす。従って生成元数を固定すれば、
+必要な次元列とfiltration多重度の型は有限個に一様制限できる。
+
+証明のため、$b$の支持から到達しない頂点を全て除く。
+残る頂点から出る辺の行先も必ず到達可能なので、選んだfiltrationの閉性は保たれ、
+$B$のfiltrationも残る生成加群だけを使っている。
+各残存頂点$i$には、$b_j>0$の頂点から長さ$k\le s-1$の単純道で到達できる。
+従って$(A^kb)_i\ge1$であり、$F^k(B)$の実filtrationに$G_i$が現れる。
+これにより$\dim G_i\le P_F^kv_B$である。
+同じ実filtrationに$F$を適用すれば、
+$\dim F(G_i)\le P_F^{k+1}v_B$も従う。
+ここでは$P_F$に負の成分があるので、前の成分不等式に$P_F$を掛けたのではない。
+
+\eqref{eq:growth-standard-basis}の$D,Q,(4,6,4,1)^T$が非負で$Q-I\ge0$だから、
+$P_F^kv_B=DQ^k(4,6,4,1)^T$は$k$について成分ごとに単調増加する。
+従って\eqref{eq:growth-fixed-count-dimension-bound}を得る。
+各非零生成加群の総次元は一以上なので、$B$および$F(G_j)$のfiltrationの総次元から
+\eqref{eq:growth-fixed-count-multiplicity-bound}が従う。\hfill$\square$
+
+この正規化では、上で任意に大きく加えた未到達の固定加群は削除される。
+この系は生成元数$s$の一様上界を与えず、
+全AS対象がいずれかの有限固定加群証明書を持つことも主張しない。
+
+\paragraph{上限256を達成する標準可換例。}
+$S=k[x_0,x_1,x_2,x_3]$、$\mathbb P^3=\operatorname{Proj}S$とし、
+\S\ref{sec:beilinson-finite-filtration}と同じ
+\[
+ T=\bigoplus_{j=0}^3\mathcal O(j),\quad
+ B=\operatorname{End}(T),\quad
+ \Phi=\mathbf R\operatorname{Hom}(T,-)
+\]
+を使う。通常の合成と前合成による右加群の規約で、
+$F\Phi(\mathcal E)=\Phi(\mathcal E(4))$である。
+\[
+ J_r=(x_0^4,\ldots,x_{r-1}^4),\quad
+ M_r=S/J_r,\quad X_r=\operatorname{Proj}M_r,\quad
+ \mathcal E_r=\bigoplus_{j=0}^3\widetilde{M_r}(4r+j),\quad
+ G_r=\Phi(\mathcal E_r)
+ \qquad(0\le r\le3)
+\]
+と置く。$J_0=0$である。$\mathcal E_r$は
+$T\otimes\mathcal O_{X_r}(4r)$を$\mathbb P^3$上へ押し出した層でもある。
+各$x_r^4$は$M_r$の非零因子なので
+\begin{equation}
+ 0\longrightarrow M_r(-4)\xrightarrow{x_r^4}M_r
+ \longrightarrow M_{r+1}\longrightarrow0\qquad(r<3)
+ \label{eq:growth-quartic-graded}
+\end{equation}
+が完全である。
+
+まず
+\begin{equation}
+ H^q(\widetilde{M_r}(a))=0\quad(q>0,\ a\ge4r-3),\qquad
+ H^0(\widetilde{M_r}(a))=(M_r)_a\quad(a\ge4r-3)
+ \label{eq:growth-quartic-cohomology}
+\end{equation}
+を示す。$r=0$では$\mathbb P^3$の$\mathcal O(a)$の消滅と切断の公式である。
+\eqref{eq:growth-quartic-graded}を$a$捩って層化した長完全列を使えば、
+$a\ge4(r+1)-3$のとき$a-4\ge4r-3$なので帰納仮定を最初の二項に適用できる。
+高次消滅が従い、次数零の余核も$(M_{r+1})_a$となるので帰納が閉じる。
+
+従って$t\ge0$では$G_r(t):=\Phi(\mathcal E_r(t))$が通常の加群となる。
+実際、$\mathcal O(i)$からのExtに現れる最小の捩れは
+$4r+j+t-i\ge4r-3$である。
+\eqref{eq:growth-quartic-graded}を適切にずらして$j=0,\ldots,3$で直和を取ると
+\[
+ 0\longrightarrow\mathcal E_r\xrightarrow{x_r^4}\mathcal E_r(4)
+ \longrightarrow\mathcal E_{r+1}\longrightarrow0
+\]
+となり、\eqref{eq:growth-quartic-cohomology}によって実加群の短完全列
+\begin{equation}
+ 0\longrightarrow G_r\longrightarrow F(G_r)
+ \longrightarrow G_{r+1}\longrightarrow0\qquad(r=0,1,2)
+ \label{eq:growth-quartic-module}
+\end{equation}
+を得る。
+
+終端$X_3$は点$[0:0:0:1]$に支持される長さ$4^3=64$の非被約スキームである。
+実際、$x_3\ne0$の座標$\xi_i=x_i/x_3$では、その座標環は
+\[
+ k[\xi_0,\xi_1,\xi_2]/(\xi_0^4,\xi_1^4,\xi_2^4)
+\]
+であり、各指数が零から三までの単項式が基底をなす。
+$x_3$は$X_3$上で消えないので、これによる乗法は
+$\mathcal O_{X_3}(a)\simeq\mathcal O_{X_3}(a+1)$を与える。
+従って$\mathcal E_3(4)\simeq\mathcal E_3$、$F(G_3)\simeq G_3$である。
+$\mathcal E_3$は$\mathcal O_{X_3}$上自由な階数四の層であり、
+各$G_3e_i$の次元は$4\cdot64=256$となる。
+
+$\mathcal E_0=T$なので$G_0=\Phi(T)=B_B$である。
+全$F(G_r)$が通常の加群であることから低次Extが消え、
+\eqref{eq:growth-quartic-module}と$F(G_3)\simeq G_3$が有限証明書の閉性を与える。
+この証明書の多重度行列と$B$の重複度は
+\[
+ A=I+L,\qquad b=(1,0,0,0)^T
+\]
+であり、次元行列は
+\begin{align*}
+ M&=\bigl(v_B,\ (P_F-I)v_B,\ (P_F-I)^2v_B,\ (P_F-I)^3v_B\bigr)\\
+ &=\begin{pmatrix}
+ 35&260&480&256\\15&180&416&256\\5&116&352&256\\1&68&288&256
+ \end{pmatrix},\\
+ U=D^{-1}M&=\begin{pmatrix}
+ 4&0&0&0\\6&16&0&0\\4&48&64&0\\1&68&288&256
+ \end{pmatrix}.
+\end{align*}
+従って$n=256$、$r_{10}=r_{21}=r_{32}=1$となり、
+\eqref{eq:growth-four-terminal-bound}の上限は実加群の証明書で達成される。
+四生成元だから終端が通常の点加群になる、あるいは多重度行列が必ず$(I+L)^4$になる、
+という強い主張はいずれも成立しない。\hfill$\square$
+
+\paragraph{認証への含意と検証範囲。}
+点加群の$F$固定性が既に分かる枝でも、それだけでは有限証明書の存在は保証されない。
+次に必要なのは一次・二次成長の循環層と、それらを結ぶ\emph{実際の}filtrationである。
+行列$MA=P_FM$、グラフ条件、次元の整除条件だけで、加群や短完全列の存在を認定しない。
+逆に、四生成元の探索では\eqref{eq:growth-four-generator-form}--\eqref{eq:growth-four-terminal-bound}
+を満たさない数値候補を先に除外できる。
+四生成元の存在自体を全対象に仮定せず、より多くの固定加群や有限型の加群族による証明書も残す。
+
+正確な有限行列の検算は\path{scripts/check_filtration_growth_graph.py}に置く。
+標準四加群、上限256の例、既存の長さ二の閉路、過渡頂点を加えた例について
+次元写像と多重度行列の恒等式を検査する。
+この計算は上の歩行数の証明、コホモロジー消滅、実短完全列の代わりではない。
+Beilinson同値とSerre関手の出典は\S\ref{sec:beilinson-finite-filtration}の確認済み一次資料を用いる。
