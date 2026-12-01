@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1268,
+  "version": 1269,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12117,6 +12117,51 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_long_conic.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_long_chain",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Partition (4) is impossible by the multiplicity and intersection parity of the connected vertex fibre. An exceptional-chain vertex in the no-conic four-node (3,1) case requires a further contracted tangent line and has multiplicity four.",
+      "proof": "sections/sectional_seventeen_four_adjoint_long_chain.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_long_chain.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_cayley_node",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A four-node (3,1) adjoint without contracted conics cannot have a node over the axis vertex. Every degree-one or integral degree-two curve through a node also contains a second node.",
+      "proof": "sections/sectional_seventeen_four_adjoint_cayley_node.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_cayley_node.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_projected_chain",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Projection from the multiplicity-four vertex forces a triple terminal fibre whose old-kernel two-jet lies in a fixed plane, excluding (3,1). Only (2,2) or (2,1,1) at three or four adjoint singularities remain.",
+      "proof": "sections/sectional_seventeen_four_adjoint_projected_chain.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_projected_chain.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_single_conic",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "There is no contracted adjoint conic in either short partition, at any possible number of adjoint singularities. This excludes the last contracted-conic alternative in the entire specified genus-four double-centre window.",
+      "proof": "sections/sectional_seventeen_four_adjoint_single_conic.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_single_conic.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_three_singular_split",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At three adjoint singularities and two free pairs, the vertex is nonfinite and exactly two of the six contraction sources have values in the axis plane. The compulsory line cannot map to the vertex. If only five distinct values occur, the coincident pair at the vertex consists of both priors, or one prior and one adjoint singularity.",
+      "proof": "sections/sectional_seventeen_four_adjoint_three_singular_split.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_three_singular_split.py"
+      ]
     }
   ],
   "document_paths": {
@@ -12182,7 +12227,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "f21ccb1acd381900a632a76e7af87353a44a8d02",
+  "reviewed_source_commit": "4b21a6ba276a5153ce72ffdc7bfa1ec9a2c845a1",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12191,15 +12236,17 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Resolve the four-node adjoint long chains at the common vertex and classify short chains with three or four nodes/singularities. The remaining kernel and global coverage obligations remain open.",
+    "immediate_next_action": "For three adjoint singularities and two free pairs, resolve the two interior sources: with five values the common vertex receives the two priors or a prior and an adjoint singularity; with six values distinguish the B-prior vertex from the second interior source. Also analyze the single-pair and four-node short strata, with all adjoint conics now excluded. Other kernel cases and full indexed classification remain open.",
     "read_first": [
-      "sections/sectional_seventeen_four_adjoint_long_conic.tex",
-      "sections/sectional_seventeen_four_adjoint_no_two_pair_conic.tex",
-      "sections/sectional_seventeen_four_adjoint_odd_vertex.tex",
-      "sections/sectional_seventeen_four_adjoint_two_root_vertex.tex"
+      "sections/sectional_seventeen_four_adjoint_three_singular_split.tex",
+      "sections/sectional_seventeen_four_adjoint_single_conic.tex",
+      "sections/sectional_seventeen_four_adjoint_long_chain.tex",
+      "sections/sectional_seventeen_four_adjoint_cayley_node.tex",
+      "sections/sectional_seventeen_four_adjoint_projected_chain.tex",
+      "sections/sectional_seventeen_four_adjoint_long_conic.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary. Both finite axes are excluded. A finite axis forces a six-point plane blowdown, two or three A-type singularities and one missed singleton. The conditional finite-axis model is excluded. Both axes are nonfinite. Small strata force the common vertex and a conic pencil. At two adjoint singularities, only (2,2) with nonfinite vertex remains. Only three or four adjoint singularities remain; long distinguished chains require four singularities and have no contracted adjoint conic.",
-    "state_of_claim": "Only three or four adjoint singularities remain; long distinguished chains require four singularities and have no contracted adjoint conic.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary. Both finite axes are excluded. A finite axis forces a six-point plane blowdown, two or three A-type singularities and one missed singleton. The conditional finite-axis model is excluded. Both axes are nonfinite. Small strata force the common vertex and a conic pencil. At two adjoint singularities, only (2,2) with nonfinite vertex remains. Only three or four adjoint singularities remain; long distinguished chains require four singularities and have no contracted adjoint conic. Long chains are excluded: the genus-four double-centre Du Val cubic kernel needs three or four adjoint singularities and partition (2,2) or (2,1,1). The three-singularity latter branch has no contracted adjoint conic. There is no contracted adjoint conic in either short partition, at any possible number of adjoint singularities. This excludes the last contracted-conic alternative in the entire specified genus-four double-centre window. With three adjoint singularities and two free pairs, the axis vertex is nonfinite.",
+    "state_of_claim": "In the genus-four double-centre Du Val cubic-kernel window only three or four adjoint singularities and partitions (2,2) and (2,1,1) remain. No adjoint conic contracts in any partition. At three singularities the common axis vertex is nonfinite in both short partitions.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Construct an explicit stable four-finite-edge Frobenius representative outside the already recognized charts, rather than treating existing Klein or fifteen-dimensional-closure inputs as new unknown candidates. The K_{F,Q} linear kernel in nineteen_point_edge (48 unknowns, 81 linear equations) is an available input construction; verify the finite hypotheses and exclusion from known charts first. Then reuse computations/two_window_ext.py for the endpoint and solve the six scalar commutation equations and four skew-Koszul rank conditions. Keep arbitrary stagewise Lambda_r maps if this form fails. Q_r covers all known six-parameter quantum cuts but global Q_r/Lambda_r/Sigma_s coverage remains open. Preserve the separate Cloud task on the now forced two nonfinite axes and conic-pencil fibres.",
     "parallel_read_first": [
