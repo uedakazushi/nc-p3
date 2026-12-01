@@ -1,0 +1,266 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{高次の正規旗と中心パラメータによる有限filtration証明書}
+\label{sec:central-parameter-filtration}
+
+既知のnoetherian標準graded AS代数では、一次の正規旗を持たなくても、
+高次の正規正則列から固定加群の有限証明書を作れる。
+中心的な列なら次数を$4r$に揃え、高々$4r$個の加群で足りる。
+ここでは実際の商と切断写像を使い、数値的な次元列の一致で代用しない。
+一般のAS対象の中心有限性、中心有限性だけからの正則列の存在、
+最小周期四のindexed枝への無条件の適用は主張しない。
+
+\paragraph{抽象的なtilting設定.}
+$\mathcal A$を$k$線型アーベル圏、$T$をtilting対象とし、
+\[
+ \Phi=\mathbf R\operatorname{Hom}(T,-):D^b(\mathcal A)
+ \xrightarrow{\sim}D^b(\operatorname{mod}B),\qquad
+ B=\operatorname{End}(T),\quad \operatorname{gldim}B\le3
+\]
+とし、$B$は$k$上有限次元と仮定する。右加群を用い、
+$F=\mathbf R\operatorname{Hom}_B(DB,-)[3]$とする。
+$\Sigma,\Theta$を互いに可換な$\mathcal A$の完全自己同値とし、
+ある正整数$r,q$について$F^r\Phi\simeq\Phi\Theta\Sigma^q$が与えられているとする。
+対象$E_0=T,E_1,E_2,E_3$が次を満たせば、有限filtration証明書が得られる。
+\[
+ \begin{gathered}
+ \operatorname{Ext}_{\mathcal A}^{>0}(T,E_j)=0,\qquad
+ \Theta E_j\simeq E_j,\\
+ 0\longrightarrow E_j\longrightarrow\Sigma^qE_j
+ \longrightarrow E_{j+1}\longrightarrow0\quad(0\le j<3),
+ \qquad \Sigma^qE_3\simeq E_3.
+ \end{gathered}
+\]
+実際、$G_j=\Phi(E_j)$は通常の加群で$G_0=B$であり、
+\[
+ 0\longrightarrow G_j\longrightarrow F^rG_j
+ \longrightarrow G_{j+1}\longrightarrow0\quad(j<3),
+ \qquad F^rG_3\simeq G_3
+\]
+となる。両端が通常の加群なので、中央項の純粋性もこの三角から従う。
+\S\ref{sec:derived-koszul-certificate}の四段cone梯子と中間純粋性の補題により、
+\begin{equation}
+ \{F^aG_j:0\le a<r,\ 0\le j\le3\}
+ \label{eq:central-parameter-unfolded-set}
+\end{equation}
+が有限証明書となる。
+この形式はgraded以外にも使えるが、表示した同値、切断列、消滅を別途与える必要がある。
+
+より一般に、有限集合$\{N_i\}_{i=1}^s$について
+$B\in\operatorname{Filt}(N_i)$かつ$F^rN_i\in\operatorname{Filt}(N_i)$なら、
+$\{F^aN_i:0\le a<r\}$が証明書になる。
+同節の中間純粋性により全て通常の加群で、最後の段は仮定のfiltrationへ戻る。
+従って中間反復の純粋性を追加仮定にする必要はない。
+
+\paragraph{同次数の高次正規旗による構成.}
+$A$を左右noetherianな連結次数付きKoszul AS正則代数とし、
+大域次元とGorenstein parameterは四、Hilbert級数は$(1-t)^{-4}$とする。
+\S\ref{sec:normal-flag-finite-filtration}と同じ規約で
+\[
+ \mathcal O=\pi A,\quad T=\bigoplus_{t=0}^3\mathcal O(t),\quad
+ B=\operatorname{End}(T),\quad \Phi=\mathbf R\operatorname{Hom}(T,-),\qquad
+ \underline{\operatorname{Ext}}_{A^e}^4(A,A^e)=A_\mu(4)
+\]
+と置く。ここでBeilinson型同値と
+$F\Phi(\pi M)\simeq\Phi(\pi(M_\mu)(4))$には既知のAS正則性を用いる。
+これらを未認証候補の正則性の証明に循環して使うものではない。
+
+$q=4r>0$とし、両側斉次イデアル
+\[
+ I_0=0\subset I_1\subset I_2\subset I_3\subset I_4
+\]
+について、$I_{j+1}/I_j$が$A/I_j$の次数$q$の正規正則元$z_{j+1}$で生成されるとする。
+正則とは左右の乗法が単射であることをいう。
+さらに$\mu^r(I_j)=I_j$を$j=0,1,2,3$で仮定する。
+$\mu$自体の有限位数性や、各中間商のAS正則性は仮定しない。
+
+\paragraph{命題.}
+$M_j=A/I_j$とし、$0\le j\le3$について
+\begin{equation}
+ E_j=\bigoplus_{t=0}^3\pi M_j(jq+t),\qquad
+ G_j=\Phi(E_j)
+ \label{eq:central-parameter-four-objects}
+\end{equation}
+と置く。このとき$G_0=B$であり、四加群は
+\begin{equation}
+ 0\longrightarrow G_j\longrightarrow F^rG_j
+ \longrightarrow G_{j+1}\longrightarrow0\quad(j<3),\qquad
+ F^rG_3\simeq G_3
+ \label{eq:central-parameter-four-cuts}
+\end{equation}
+を満たす。従って式\eqref{eq:central-parameter-unfolded-set}は高々$4r$個の
+固定加群による有限filtration証明書である。終端加群の次元列は
+\begin{equation}
+                  \dim G_3=4q^3\delta=256r^3\delta.
+ \label{eq:central-parameter-terminal-dimension}
+\end{equation}
+
+\paragraph{証明：実切断と必要な消滅.}
+正規性と正則性から、左乗法による右$A$加群の短完全列
+\[
+ 0\longrightarrow M_j(-q)\xrightarrow{\ell_{z_{j+1}}}M_j
+ \longrightarrow M_{j+1}\longrightarrow0
+\]
+がある。右乗法ではないので正規化自己同型の捩れは入らない。
+Hilbert級数は
+\[
+ H_{M_j}(t)=\frac{(1-t^q)^j}{(1-t)^4}.
+\]
+特に$M_4$はHilbert級数$(1+t+\cdots+t^{q-1})^4$を持つ有限次元加群である。
+
+構造層の消滅
+$H^{>0}(\mathcal O(a))=0$、$H^0(\mathcal O(a))=A_a$、$a\ge-3$から、
+上の短完全列で帰納すると
+\begin{equation}
+ H^{>0}(\pi M_j(a))=0,\qquad
+ H^0(\pi M_j(a))=(M_j)_a\qquad(a\ge jq-3)
+ \label{eq:central-parameter-cohomology}
+\end{equation}
+となる。第$j$段では$a\ge jq-3$から$a-q\ge(j-1)q-3$を使う。
+この証明は\S\ref{sec:quantum-finite-filtration}のAS条件とExt極限表示の議論に
+次数$q$の切断を代入したもので、PBW基底は用いない。
+
+$E_j$に$\operatorname{Hom}(\mathcal O(v),-)$を施す最小捩れは$jq-3$なので、
+式\eqref{eq:central-parameter-cohomology}により$G_j$は通常の加群である。
+具体的には、各頂点$v$で
+\begin{equation}
+ G_je_v=\bigoplus_{t=0}^3(M_j)_{jq+t-v}\qquad(0\le v\le3)
+ \label{eq:central-parameter-window-pieces}
+\end{equation}
+であり、矢の作用は商の右乗法である。
+切断列を$(j+1)q+t$だけ捩って四つ足すと
+$0\to E_j\to E_j(q)\to E_{j+1}\to0$となる。
+同じ消滅により、$\Phi$はこれを加群の短完全列へ移す。
+また$\pi M_4=0$なので、第四切断は$E_3\simeq E_3(q)$を与える。
+
+旗の保存と右捩れの同型
+\[
+ (A/I_j)_{\mu^r}\xrightarrow{\sim}A/I_j,
+ \qquad \bar a\longmapsto\overline{\mu^{-r}(a)}
+\]
+から$F^rG_j\simeq\Phi(E_j(q))$である。
+これで式\eqref{eq:central-parameter-four-cuts}と有限証明書を得る。
+
+最後に$M_3$のHilbert級数は
+$(1+t+\cdots+t^{q-1})^3/(1-t)$である。
+次数$3q-3$以上の各同次成分の次元は$q^3$であり、
+式\eqref{eq:central-parameter-window-pieces}では四つの成分が全てこの範囲に入る。
+従って各頂点次元が$4q^3$となる。\hfill$\square$
+
+ここでは商$A/I_j$が全次数で飽和しているとは仮定していない。
+必要な次数範囲での飽和後の切断と実際の商の一致は
+式\eqref{eq:central-parameter-cohomology}で証明した。
+第四切断の有限次元余核による終端の周期性と、低い次数のHilbert関数の一致も区別している。
+
+\paragraph{中心元をNakayama自己同型が固定すること.}
+上の規約で$z\in Z(A)$なら$\mu(z)=z$である。
+実際、$c=z\otimes1-1\otimes z^{\mathrm{op}}$は$A^e$の中心にあり、
+対角$A^e$加群$A$を零に作用させる。
+$A$の射影解消上の$c$による乗法は零写像を持ち上げるので零とchain homotopicである。
+解消から$A^e$へのHom複体では、$c$の右乗法はこのchain mapへの前合成と一致する。
+従って$c$は$\underline{\operatorname{Ext}}_{A^e}^4(A,A^e)$も零化する。
+両側加群としては中心$z$の左作用と右作用が等しいことを意味し、
+$A_\mu(4)$の自由生成元に作用させれば$z=\mu(z)$を得る。
+斉次$z$の次数はこの議論で内部シフトとして扱えばよく、追加の正則性は要らない。
+
+\paragraph{中心正則列の次数を揃える補題.}
+正次数の斉次中心元からなる正則列$z_1,\ldots,z_s$は、任意の正整数$a_i$について
+$z_1^{a_1},\ldots,z_s^{a_s}$に置き換えても正則列である。
+ここでは各中間加群が次数の下に有界であることを用いる。
+
+まず隣接する二元$x,y$を考える。$x$が$M$上正則、$y$が$M/xM$上正則で、
+両者が中央であるとする。$ya=0$なら$a=xb$であり、$x$の正則性から$yb=0$。
+これを繰り返すと$a\in\bigcap_nx^nM=0$となるので、$y$は$M$上正則である。
+また$xa=yb$なら$M/xM$での$y$の正則性から$b=xc$であり、
+$x(a-yc)=0$から$a=yc$を得る。従って$x$は$M/yM$上正則である。
+これで隣接交換が可能であり、商イデアルは変わらないので列全体を任意に並べ替えられる。
+一元を最後へ移せば、その正の冪も最後の商上で正則である。
+再び元の位置へ戻し、各元について繰り返せば冪の主張が従う。\hfill$\square$
+
+\paragraph{系：任意の有限次数の中心正則パラメータ.}
+既知の標準graded AS代数$A$に、正次数$d_1,d_2,d_3,d_4$の
+斉次中心正則列$z_1,z_2,z_3,z_4$が与えられているとする。
+\[
+ q=\operatorname{lcm}(4,d_1,d_2,d_3,d_4)=4r,
+ \qquad f_i=z_i^{q/d_i}
+\]
+と置けば、$f_i$は次数$q$の中心正則列であり、全ての商イデアルを$\mu$が保存する。
+従って前命題により高々$4r$個の固定加群の証明書が得られる。
+中心有限性だけから、この正則列の存在を推測しているのではない。
+
+特に、既知の標準graded AS Clifford代数$A$が
+四つの次数二の中心元$z_1,\ldots,z_4$の生成する多項式環$k[z_1,\ldots,z_4]$上で有限自由なら、
+$f_i=z_i^2$により$q=4,r=1$となる。自由性からこの列は$A$上正則であり、
+\[
+ G_j=\Phi\left(\bigoplus_{t=0}^3
+      \pi\bigl(A/(z_1^2,\ldots,z_j^2)\bigr)(4j+t)\right)
+ \quad(0\le j\le3)
+\]
+の四加群が証明書になる。$G_0=B$、$FG_3\simeq G_3$、$\dim G_3=256\delta$である。
+この条件付きの適用には正規一次旗や二次PBW基底は不要である。
+特定の対称・Cliffordチャートが上のgraded表示と自由性を満たすかは、
+そのチャートの定理を別に照合する必要がある。
+
+\paragraph{異なる次数の正規列をそのまま使う変形.}
+中心的でないnormalizing列では、前の元を冪に替えた商で次の元も正規になるとは限らない。
+元の正規旗を保って、より多くの加群を使う構成もある。
+$I_{j+1}/I_j$を次数$d_{j+1}>0$の正規正則元で生成し、
+$q=4r$が全ての$d_i$の倍数で、$\mu^r(I_j)=I_j$を$j\le3$で仮定する。
+$e_j=d_1+\cdots+d_j$、$M_j=A/I_j$として
+\[
+ N_j(t)=\Phi(\pi M_j(e_j+t)),\qquad
+ \mathscr N=\{N_j(t):0\le j\le3,\ 0\le t<q\}
+\]
+を取る。切断列の帰納法は$a\ge e_j-3$での消滅を与えるので、全て通常の加群である。
+第四商のHilbert級数は$\prod_{i=1}^4(1+t+\cdots+t^{d_i-1})$なので有限次元であり、
+第四元の$q/d_4$乗から$N_3(t+q)\simeq N_3(t)$を得る。
+第$j+1$元の$q/d_{j+1}$乗による切断と、その余核の冪filtrationへ同じ消滅を適用すると、
+$N_j(t+q)/N_j(t)$には
+\[
+ N_{j+1}(t),\ N_{j+1}(t+d_{j+1}),\ldots,
+ N_{j+1}(t+q-d_{j+1})
+\]
+を商とする実filtrationがある。
+これは元の商$M_j$の中でその一元の冪を取る操作であり、先行するイデアルを変更しない。
+終端から$j$を下げる帰納法と$t$についての帰納法により、
+全ての$N_j(t)$、$t\ge0$が$\operatorname{Filt}(\mathscr N)$に入る。
+$B=\bigoplus_{t=0}^3N_0(t)$であり、$F^rN_j(t)\simeq N_j(t+q)$なので、
+$\mathscr N$は$F^r$で閉じる。
+従って高々$4qr$個の$F$反復加群で有限証明書を作れる。
+一般の正規旗の$\mu$軌道が有限であるとは仮定せず、ここでは明記した旗保存が必要である。
+
+\paragraph{indexed枝への移送で残る確認.}
+上のgraded定理は周期一の代数の結果であり、最小周期四を持つ十五次元閉包の全枝を
+認証したことにはならない。
+既知の3-representation infiniteな標準切断$B$に対し
+\[
+ \Pi_4(B)=T_B\operatorname{Ext}_B^3(DB,B)
+\]
+の中心元を使う場合、経路長$4r$は戻り回数の次数$r$に対応する。
+しかし$\Pi_4(B)_0=B$であり、連結graded代数の構造層の消滅範囲をそのまま流用できない。
+Minamoto型同値を用いるなら、適用する版のnoetherian性・tilting条件、
+選ぶ$qgr$の次数と$F^r$の対応、商の切断列と必要な高次消滅を確認する必要がある。
+それらを与えれば最初の抽象命題を使えるが、本節ではindexedへのこの比較を完了したとはしない。
+
+また、軌道代数の中心から三角圏上の自然変換とKoszul立方体を作る際には、
+$F^r$との可換性およびdgでの整合性を省略しない。
+\S\ref{sec:derived-koszul-certificate}の実際の四段cone梯子が有限加群計算で確認できれば、
+その確認自体は未認証の二窓に対する非循環な十分証明書になる。
+一方、本節のgraded構成は既知AS性からその梯子を実現する方向の結果である。
+
+中心パラメータについて参照候補となる既存の定理は、
+\path{sections/klein_generic_central_parameters.tex}の
+\texttt{thm:klein-generic-central-parameters}、
+\path{sections/finite_domain_specialization_parameters.tex}の
+\texttt{thm:finite-domain-specialization-parameters}、
+\path{sections/main_domain_quartic_parameters.tex}の四次パラメータ定理である。
+これらの窓の中心列を、上のconnected graded表示へ無条件に同一視していない。
+
+\paragraph{証明と先行結果の区別.}
+使用したBeilinson型同値・Serre双対・Ext極限表示の一次資料と規約は
+\S\ref{sec:quantum-finite-filtration}、正規商の右捩れは
+\S\ref{sec:normal-flag-finite-filtration}に記載したものを用いる。
+本節の高次切断による梯子、中心固定のhomotopyによる証明、中心正則列の冪への置換、
+および異次数旗の有限集合は本文で示した。
+この証明書構成の文献上の新規性は未確認であり、
+全AS対象が何らかの有限固定証明書を持つことも未解決である。

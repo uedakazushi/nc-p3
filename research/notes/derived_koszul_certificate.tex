@@ -1,0 +1,279 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{四段cone梯子による導来Koszul型の有限証明書}
+\label{sec:derived-koszul-certificate}
+有限個のSerre反復と射から、有限固定加群証明書を構成する十分条件を与える。
+主条件は四段のcone梯子であり、射が自然変換から来ることや、
+異なる段の射が可換図式をなすことを要求しない。
+可換なKoszul立方体は、この梯子を作る一つの追加形式として扱う。
+全対象への証明書の存在や反復数の一様上界は未証明であり、
+以下の構成の新規性も主張しない。
+
+\paragraph{設定。}
+$B$を大域次元三以下の有限次元代数とし、
+$\mathcal D=D^b(\operatorname{mod}B)$を有限次元右加群の導来圏、
+$\mathcal H=\operatorname{mod}B$を標準heartとする。
+\[
+ F=\mathbf R\operatorname{Hom}_B(DB,-)[3],\qquad
+ F^{-1}=(-\otimes_B^{\mathbf L}DB)[-3]
+\]
+と置く。$D=\operatorname{Hom}_k(-,k)$である。
+これらは互いに逆の導来自己同値である。
+正整数$r$を固定し、$G=F^r$と書く。
+
+\paragraph{端点から中間反復の純粋性。}
+任意の$N\in\mathcal H$について、$F^rN\in\mathcal H$なら
+\begin{equation}
+ F^aN\in\mathcal H\qquad(0\le a\le r)
+ \label{eq:derived-ladder-intermediate-purity}
+\end{equation}
+である。
+実際、$\operatorname{gldim}B\le3$から、加群に対する$F$のコホモロジー振幅は
+$[-3,0]$、$F^{-1}$のそれは$[0,3]$である。
+有界複体の切断列へ適用すれば
+\[
+ F(\mathcal D^{\le0})\subset\mathcal D^{\le0},\qquad
+ F^{-1}(\mathcal D^{\ge0})\subset\mathcal D^{\ge0}
+\]
+となる。従って$F^aN\in\mathcal D^{\le0}$である一方、
+\[
+ F^aN=F^{-(r-a)}(F^rN)\in\mathcal D^{\ge0}
+\]
+でもある。両者の交わりが$\mathcal H$なので主張が従う。
+この議論は$F$の$t$-exact性を仮定せず、自動的に成立する片側の包含だけを使う。\hfill$\square$
+
+\paragraph{四段cone梯子の有限十分条件。}
+$G_0=B_B$から始め、$\mathcal D$内の射
+\[
+ u_i:G_i\longrightarrow G(G_i)\qquad(0\le i\le3)
+\]
+と、$i=0,1,2$に対する区別三角
+\begin{equation}
+ G_i\xrightarrow{u_i}G(G_i)\longrightarrow G_{i+1}\longrightarrow G_i[1]
+ \label{eq:derived-ladder-triangle}
+\end{equation}
+が与えられ、次を満たすと仮定する。
+\begin{enumerate}
+ \item $G_1,G_2,G_3$は通常の加群、すなわち$\mathcal H$の対象である。
+ \item $u_3$は導来圏での同型である。
+\end{enumerate}
+このとき
+\begin{equation}
+ \mathscr N_r=\{F^aG_i\mid 0\le i\le3,\ 0\le a<r\}
+ \label{eq:derived-ladder-unfolded-certificate}
+\end{equation}
+の非零対象は、高々$4r$個の固定加群による$F$の有限filtration証明書をなす。
+特に$B$は3-representation infiniteである。
+
+\paragraph{証明。}
+heartは導来圏内で拡大について閉じている。
+\eqref{eq:derived-ladder-triangle}の最初と第三の対象がheartに属するため、
+真中の$G(G_i)$もheartに属し、この三角は実短完全列
+\begin{equation}
+ 0\longrightarrow G_i\xrightarrow{u_i}F^rG_i
+ \longrightarrow G_{i+1}\longrightarrow0\qquad(i=0,1,2)
+ \label{eq:derived-ladder-short-exact}
+\end{equation}
+から来る。$i=3$では$F^rG_3\simeq G_3$である。
+\eqref{eq:derived-ladder-intermediate-purity}により、
+\eqref{eq:derived-ladder-unfolded-certificate}の全対象は通常の加群となる。
+
+$a<r-1$なら$F(F^aG_i)=F^{a+1}G_i$は次の生成加群である。
+$a=r-1$なら、その像は\eqref{eq:derived-ladder-short-exact}の二商$G_i,G_{i+1}$を持ち、
+最後の$i=3$では$G_3$に同型である。
+従って全生成加群の$F$像が同じ拡大閉包に属し、通常の加群である。
+後者は$\operatorname{Ext}_B^q(DB,F^aG_i)=0$ $(q=0,1,2)$を意味する。
+$B=G_0$も含まれるので、有限filtration判定の三条件が成立する。\hfill$\square$
+
+この証明では、$G$が既に全加群上で$t$-exactであるとは仮定しない。
+また、中間反復$F^aG_i$の純粋性を追加仮定として検査する必要もない。
+梯子の端点からそれらを結論している。
+より一般に有限個の加群が$F^r$の下で実filtrationについて閉じ、
+$B$をその拡大閉包に含むなら、同じ方法で各中間反復を加えて$F$の証明書を得る。
+
+\paragraph{標準Cartan行列が強制する次元列。}
+以下では$B$が本研究の標準四頂点切断代数であるとし、
+\S\ref{sec:filtration-growth-graph}の$C,P_F,D,L$を使う。
+ここで$D$は同節の整数基底行列を表す。
+\[
+ P_F=-CC^{-T},\qquad P_FD=D(I+L)^4,\qquad
+ v_B=\dim B=D(4,6,4,1)^T.
+\]
+三角の$K_0$類を取ると、射の選択にかかわらず
+\begin{equation}
+ [G_i]=(P_F^r-I)^i v_B\qquad(0\le i\le3)
+ \label{eq:derived-ladder-forced-classes}
+\end{equation}
+となる。これらが通常の加群なら、右辺がその次元列である。
+特に
+\begin{equation}
+ \dim G_3=256r^3\delta,
+ \qquad\delta=(1,1,1,1)^T.
+ \label{eq:derived-ladder-terminal-dimension}
+\end{equation}
+実際、$(I+L)^{4r}-I$の一次項は$4rL$であり、$L^4=0$なので、
+その三乗は$(4r)^3L^3$である。
+$L^3(4,6,4,1)^T=(0,0,0,4)^T$から上式を得る。
+従ってこの形の梯子は、最初の三段のいずれかで同型になって終わることはできない。
+$r=1$の終端256は、前節の四次切断による鋭い例と一致する。
+$r>1$では証明書を高々$4r$個に展開しており、四生成元に限った上限256と矛盾しない。
+
+$u_3$のconeを$G_4$と書けば、その$K_0$類は常に
+\[
+ [G_4]=(P_F^r-I)^4v_B=0
+\]
+である。しかし零類の複体が零対象とは限らない。
+最後の条件はconeの全コホモロジーの消滅で検査する必要がある。
+代わりに$G_4$も通常の加群であることを示せば、
+その次元列が零なので$G_4=0$が従う。
+
+\paragraph{必要な導来計算は有限個である。}
+梯子を下から作れば、$G_i$は$B,F^rB,\ldots,F^{ir}B$から有限個のconeで作られ、
+$F^rG_i$は$F^rB,\ldots,F^{(i+1)r}B$から作られる。
+従って使う反復は高々$F^{4r}B$までであり、全反復の純粋性を入力にしない。
+各$u_i$は、この有限個の複体から作った対象間の導来射である。
+射をchain mapで表す際には、有限射影解消を選んでからconeを取る。
+
+特に、$G_i$を順次coneとして作る場合には、$G$の振幅$[-3r,0]$から
+\[
+ G_i\in\mathcal D^{[-3ri,0]}\qquad(0\le i\le4)
+\]
+となる。帰納段階では$G_i[1]$の下端$-3ri-1$より、
+$F^rG_i$の下端$-3r(i+1)$の方が低いことを使う。
+従って$G_1,G_2,G_3$については有限個の負次数コホモロジーの消滅を調べればよく、
+$G_4$の全コホモロジーの消滅も有限複体の検査である。
+標準Cartan行列の下では、$G_1,\ldots,G_4$が全てheartに属するという条件だけでも十分である。
+
+\paragraph{反復する有限可換立方体からの構成。}
+計算用に$G=F^r$のexact dg liftと、その有限複体モデルを固定できる場合を考える。
+四つの閉じた次数零のchain map
+\[
+ a_0,a_1,a_2,a_3:B\longrightarrow G(B)
+\]
+があり、全ての$i,j$について
+\begin{equation}
+ G(a_j)\circ a_i=G(a_i)\circ a_j
+ \label{eq:derived-koszul-strict-commutation}
+\end{equation}
+がchain mapとして厳密に成立すると仮定する。
+$S\subset\{0,1,2,3\}$の頂点を$G^{|S|}B$、$i\notin S$に対応する辺を
+$G^{|S|}(a_i)$とすれば、有限な四次元立方体が厳密に可換になる。
+
+最初の$j$方向の全複体を$K_j$とする。
+形式的な外部次数$-j,\ldots,0$に
+\[
+ B\longrightarrow (GB)^{\binom j1}\longrightarrow
+ (G^2B)^{\binom j2}\longrightarrow\cdots\longrightarrow G^jB
+\]
+を置き、辺の写像にKoszul符号を付けて内部微分と全複体化する。
+$K_0=B$であり、\eqref{eq:derived-koszul-strict-commutation}が微分の二乗を零にする。
+次の方向はchain map$K_j\to G(K_j)$を誘導し、そのconeが$K_{j+1}$である。
+従って
+\[
+ K_1,K_2,K_3\in\mathcal H,\qquad K_4\simeq0
+\]
+なら四段cone梯子の定理が適用できる。
+この形式でも、事前に$F^aB$の全てが加群であると仮定してはいない。
+
+より一般には、上側の各prefix面と下側のprefix面へ$G$を適用した図式との間に、
+chain-levelで整合する擬同型（quasi-isomorphism）の図式を指定してもよい。
+ただし導来圏で二次元の各面が可換であることだけから、
+反復coneの射や全複体が整合的に存在すると結論しない。
+chain-levelの可換図式、または高次ホモトピーとその整合式を含む実際の全複体が要る。
+梯子を直接指定する主定理は、この追加の立方体整合性を要求しない。
+
+\paragraph{自然変換を用いる場合の追加条件。}
+dg自然変換$\eta_i:\operatorname{Id}\to G$が与えられ、
+$G\eta_i=\eta_iG$が厳密に成立すれば、$a_i=\eta_i(B)$は
+\eqref{eq:derived-koszul-strict-commutation}を満たす。
+実際、$\eta_j$の$\eta_i(B)$に対する自然性と$G$との可換性を合わせればよい。
+一方、$\operatorname{Id}\to G$という型の自然変換であることだけから、
+$G$との可換性を無条件には仮定しない。
+また、$B$上の四本の射だけを指定する条件は、全対象上の自然変換を指定する条件より弱い。
+一般対象への認証で自然変換の空間が十分大きいことは未証明であり、
+正規化自己同型の捩れを持つ実切断を、通常可換な自然変換へ置き換えることも要求しない。
+
+最後の全複体のコホモロジー消滅だけを、prefixの純粋性の代わりにしてはいけない。
+一般の形式的反例として$D^b(k)$、$G=\operatorname{Id}$で
+$a_0=a_1=a_2=0$、$a_3=\operatorname{id}$とすると、全四次元複体のコホモロジーは零だが
+$K_1\simeq k\oplus k[1]$はheartに属さない。
+これは標準四頂点代数の反例を主張するものではなく、
+全複体のコホモロジー消滅だけから初期coneの純粋性を導く形式的推論への反例である。
+
+\paragraph{固定した$r$に対する有限行列の探索。}
+標準Cartan行列の場合、未知の加群の次元を無制限に探す必要はない。
+\begin{equation}
+ \mathbf d_{i,a}=P_F^a(P_F^r-I)^iv_B
+ \qquad(0\le i\le3,\ 0\le a<r)
+ \label{eq:derived-ladder-unfolded-dimensions}
+\end{equation}
+を計算し、この次元列の右$B$加群$H_{i,a}$を未知変数とする。
+$H_{0,0}$と$B$の同型もデータに含める。
+次の有限条件は、四段cone梯子の存在と同値である。
+\begin{enumerate}
+ \item 全ての$H_{i,a}$について$\operatorname{Ext}_B^q(DB,H_{i,a})=0$ $(q=0,1,2)$。
+ \item $a<r-1$について、右$B$加群同型
+ $\operatorname{Ext}_B^3(DB,H_{i,a})\simeq H_{i,a+1}$を与える。
+ \item $i=0,1,2$について、実短完全列
+ \[
+ 0\longrightarrow H_{i,0}\longrightarrow
+ \operatorname{Ext}_B^3(DB,H_{i,r-1})
+ \longrightarrow H_{i+1,0}\longrightarrow0
+ \]
+ を与える。
+ \item $\operatorname{Ext}_B^3(DB,H_{3,r-1})\simeq H_{3,0}$を与える。
+\end{enumerate}
+梯子からは\eqref{eq:derived-ladder-intermediate-purity}によりこれらが得られる。
+逆に、第二条件を導来圏内で反復すれば$H_{i,a}\simeq F^aH_{i,0}$となり、
+第三・第四条件が所要の梯子を与える。
+この有限表示では、中間反復の純粋性を独立の数学的仮定として加えているのではなく、
+同値な証明書を通常の加群の行列で記述している。
+
+全ての$\mathbf d_{i,a}$は非負整数列である。
+実際、$D$基底では$(I+L)^{4a}((I+L)^{4r}-I)^i(4,6,4,1)^T$となり、
+各行列は非負である。
+得られる多重度グラフは四つの長さ$r$の単純閉路からなり、
+各段の最終位相から次の段の初期位相へ一本の追加辺がある。
+$B=H_{0,0}$であり、その道は四つの循環成分を通る。
+従って前節の成長グラフの必要条件とも整合する。
+
+\paragraph{梯子を持つ軌跡の可構成性。}
+$T$を有限型$k$スキーム、$\mathcal B/T$を標準二窓の相対切断代数とする。
+全ての幾何学的ファイバーの大域次元は三以下である。
+幾何学的残差体上で$r$段反復の四段cone梯子を持つ点の集合を$\Lambda_r\subset T$とする。
+このとき
+\begin{equation}
+ \Lambda_r\text{ は可構成},\qquad
+ \Lambda_r\subset\Sigma_{4r}\subset\operatorname{AS}(T)
+ \label{eq:derived-ladder-constructible-locus}
+\end{equation}
+である。$\Sigma_{4r}$は\S\ref{sec:finite-type-filtration-certificate}で定義した軌跡である。
+
+実際、\eqref{eq:derived-ladder-unfolded-dimensions}の$4r$個の次元列に対する
+相対表現スキームの積を取り、普遍加群を$H_{i,a}$とする。
+前節の有限bar計算と階数による層別化を使えば、低次Ext消滅は可構成条件であり、
+その上で第三Extは有限個の層上の加群ベクトル束として計算できる。
+第二・第四条件と$H_{0,0}\simeq\mathcal B$には、作用行列と可換な同型を変数として加える。
+第三条件には二本の加群準同型を加え、合成零、単射、全射と各頂点での次元一致を課す。
+これらは有限個の多項式等式と階数条件である。
+得られる有限型の可構成な入射条件の$T$への像が$\Lambda_r$なので、
+Chevalleyの定理から可構成性が従う。
+包含は四段cone梯子の定理による。\hfill$\square$
+
+従って$r$を固定した探索は、既知の有限次元列上の有限代数的可解性問題へ帰着する。
+これは数値列の一致だけの試験ではなく、Ext消滅、実単射・余核、最後の同型を全て要求する。
+$r$を無制限に増やす探索の一様な停止や、$\bigcup_r\Lambda_r$による全AS軌跡の被覆は主張しない。
+異なる$r$に対する$\Lambda_r$の増大性も用いない。
+一般の有限filtration証明書がこの四段梯子へ変形できることも未証明である。
+
+\paragraph{既知構成との接続。}
+\S\ref{sec:filtration-growth-graph}の可換四次切断は$r=1$で
+\eqref{eq:derived-ladder-short-exact}を実現し、終端は$256\delta$である。
+既知AS枝で次数$4r$の正規正則な切断と適切なNakayama不変性を証明できる場合も、
+幾何側で得られる短完全列をこの定理へ入力できる。
+その枝の既知正則性を使う構成と、一般二窓で上の有限条件を直接検査する認証は区別する。
+本節の純粋性・梯子・有限行列表示は上で証明し、
+可構成像とbar計算の出典・規約は\S\ref{sec:finite-type-filtration-certificate}のものを使う。
+クラス式、終端$256r^3\delta$、$r=1,2,3$での$4r$状態の多重度行列、
+次数$4r$切断の単項式数の正確な検算は\path{scripts/check_derived_filtration.py}に置く。
+この計算は純粋性、実短完全列、立方体の整合性や可構成性の証明を代替しない。

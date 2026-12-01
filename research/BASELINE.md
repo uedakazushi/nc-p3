@@ -1,6 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v24
+# 依存・一次文献・証明位置 — 2026-12-01 / v25
 
 ## 有限型filtration証明書の可構成性
+
+全幾何学的AS点の有限証明書による被覆と一様な生成元数・bar次数の同値には、Stacks Project, Lemma 5.23.2, Tag 0901, https://stacks.math.columbia.edu/tag/0901 のconstructible topologyの準コンパクト性を用いる（2026-12-01本文確認）。普遍Q空間から複素数への移送は有限係数体と証明書入射の幾何学的非空性によって本文で証明した。四段cone梯子の端点純粋性・通常加群による入射表示と、高次正規旗の実切断・中心固定・冪への置換は新ノートの直接証明に置く。一般の全存在および新規性は未確認。
 
 2026-12-01に Stacks Project の Theorem 29.23.3, Tag 054K, https://stacks.math.columbia.edu/tag/054K と §5.16, Tag 053X, https://stacks.math.columbia.edu/tag/053X の本文を確認した。前者は有限表示・準コンパクト射の可構成像、後者は Noether 空間上の可構成集合を扱う。
 `research/notes/finite_type_filtration.tex` では、有限型加群族の商を持つ旗の入射、低次Extの被約階数層、悪いファイバーの可構成像から認証軌跡を構成する。一般点を含む可構成集合が非空開集合を含むことは直接証明した。パラメータ空間の固有性は不要で、全AS対象の被覆は未証明である。固定生成元数に対する可構成性は `research/notes/filtration_growth_graph.tex` の実filtrationによる一様次元上界も使う。一般論や本適用の新規性は確定していない。

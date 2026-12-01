@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1260,
+  "version": 1261,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11923,6 +11923,43 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_vertical_curves.py"
       ]
+    },
+    {
+      "id": "finite_filtration_uniform_coverage",
+      "status": "proved_conditional_equivalence",
+      "statement": "On the finite-type standard two-window space, coverage of all geometric AS points by finite fixed-module filtration certificates is equivalent to AS=Sigma_s0=U_N0 for some uniform generator count and finite bar cutoff. Constructible compactness gives both bounds. For the universal Q-space, existence for every complex AS window suffices by finite coefficient fields and base-change invariant certificate incidence. The coverage hypothesis and numerical bounds remain unproved.",
+      "proof": "research/notes/finite_type_filtration.tex",
+      "verification": [
+        "Independent logical audit of constructible compactness and complex-field transfer"
+      ]
+    },
+    {
+      "id": "derived_four_step_filtration_certificate",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For gldim B<=3, N and F^rN in the standard heart force all intermediate F^aN into it. Starting G0=B, three triangles Gi->F^rGi->Gi+1 with G1,G2,G3 modules and a terminal isomorphism G3=F^rG3 give a certificate with at most 4r modules, without assuming AS or t-exactness. Standard dimensions are (P_F^r-I)^i dim B, with terminal 256 r^3 delta. For fixed r, the existence locus Lambda_r is constructible and contained in Sigma_4r, using ordinary modules, low Ext and actual short exact sequences. Total K0 vanishing alone does not imply cone acyclicity.",
+      "proof": "research/notes/derived_koszul_certificate.tex",
+      "verification": [
+        "scripts/check_derived_filtration.py"
+      ]
+    },
+    {
+      "id": "central_parameter_filtration",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For known noetherian standard connected graded AS algebras, a mu^r-invariant normal regular flag of common degree 4r constructs the four-step ladder and at most 4r fixed modules. Nakayama fixes the centre by an Ae-homotopy argument; central regular parameters can be powered to common degree. Known AS Clifford algebras finite free over four central quadratic parameters therefore admit a four-module certificate with terminal 256 delta. Unequal-degree normal flags retaining mu^r stability have a finite expanded certificate. No automatic transfer to general indexed branches or deduction from central finiteness alone is asserted.",
+      "proof": "research/notes/central_parameter_filtration.tex",
+      "verification": [
+        "scripts/check_derived_filtration.py",
+        "Independent logical audit of actual cuts, cohomology range, central fixedness and powers"
+      ]
+    },
+    {
+      "id": "four_centre_residual_line_forces_nonfinite_axis",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the degree-seventeen normal cubic genus-four double-centre window with four distinct proper centres, three or more pair-lines with distinct exterior values force a positive-dimensional fibre on the rank-one axes. Assuming finiteness there, the remaining path/cycle degree pair (2,3) has residual J+Z; Hodge and adjunction parity remove Z. Both inverse curves are reduced connected of arithmetic genus zero, so their kernel degrees are at least three, while PJ>=2, contradicting PH=7. Two exterior edges, clustered centres and nonfinite axis cases remain separate.",
+      "proof": "sections/sectional_seventeen_four_centre_residual_line.tex",
+      "verification": [
+        "Independent logical audit of root elimination, reduced connectedness, residual kernel degree and PH=7 obstruction"
+      ]
     }
   ],
   "document_paths": {
@@ -11986,7 +12023,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "fb1dbe529c1fb500cb7951862c051f8107f29204",
+  "reviewed_source_commit": "d270925a245a2d7724b31c1f191c4bcdd26238b4",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12005,12 +12042,12 @@
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. With exactly two adjoint singularities and all nonfinite values exterior, four proper centres are impossible; only (2,1,1) with two A1 points and the two specified singleton exceptionals remains.",
     "state_of_claim": "In the genus-four double-centre stratum with exactly two adjoint singularities and all nonfinite values exterior, four distinct proper centres are impossible. A finite degree-one-adjoint axis gives a genus-one pencil on K²=-1, in which all positive-adjoint-degree contracted curves belong to one fibre. The sole remaining partition (2,1,1) forces two ordinary adjoint nodes, a unique contracting pair-line, and a six-point plane blowdown whose two singleton exceptionals are that line and the other inverse line. The complementary plane net realizes the cubic inverse as a tangent line through the marked singleton image, leaving at most two configurations of the pair for fixed blowdown and singleton.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use the bounded fixed-generator representation schemes and actual flag incidence to construct linear- and quadratic-growth modules in unrecognized finite Frobenius branches. Point-module F-fixedness is already automatic there. Preserve the separate current geometric task on adjoints with at least two singularities; use the four-centre graph bounds only after checking finiteness near both rank-one lines.",
+    "parallel_certificate_action": "Construct a four-step cone ladder Gi->F^rGi from G0=B in an unrecognized finite Frobenius branch, using the fixed dimensions and ordinary-module Ext incidence for Lambda_r. Known graded central parameters supply actual examples; for genuinely indexed branches verify the Pi4(B) shift/tilting/cohomology comparison. In the geometric four-proper-centre branch, three distinct exterior pair-line values now force a nonfinite rank-axis fibre, so apply the new obstruction before finer coordinate work.",
     "parallel_read_first": [
-      "research/notes/point_serre_test.tex",
-      "research/notes/filtration_growth_graph.tex",
-      "research/notes/finite_type_filtration.tex",
-      "sections/sectional_seventeen_four_centre_graph_bounds.tex"
+      "research/notes/derived_koszul_certificate.tex",
+      "research/notes/central_parameter_filtration.tex",
+      "sections/sectional_seventeen_four_centre_residual_line.tex",
+      "research/notes/finite_type_filtration.tex"
     ]
   },
   "execution_policy": {
