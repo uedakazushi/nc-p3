@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1295,
+  "version": 1296,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13136,6 +13136,60 @@
       "verification": [
         "computations/verify_sectional_seventeen_matched_no_coplanar_two_axes.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_matched_vertex_fifth_cone",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For any noncoplanar two-axis vertex in the sectional-degree-two matched window, only Schur linear ranks two and one can occur, and the corresponding multiplicities are exactly four and five. Two or more conductor marks force either exactly two marks and multiplicity four or three marks and multiplicity five.",
+      "proof": "sections/sectional_seventeen_matched_vertex_fifth_cone.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_vertex_fifth_cone.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_finite_two_centre_no_cubic_pencil",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a finite two-centre noncoplanar vertex the moving pencils must both be conic pencils. A seven-centre cubic pencil would yield an incompatible Euler characteristic or vertical torsion in the direct image of the old kernel bundle to its axis. This excludes the four mixed-only profiles.",
+      "proof": "sections/sectional_seventeen_finite_two_centre_no_cubic_pencil.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_finite_two_centre_no_cubic_pencil.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_finite_two_centre_conic_tails",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The pure conic-pencil pairs at a finite two-centre vertex admit at most four numerical profiles. Vertical exceptional tails yield independent old-coordinate sections and bound the number of unmatched positive common centres. The four profiles have two underlying input patterns.",
+      "proof": "sections/sectional_seventeen_finite_two_centre_conic_tails.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_finite_two_centre_conic_tails.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_finite_two_centre_normal_discriminant",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the double conductor of a finite two-centre vertex the bordered normal determinant recovers the branch square class. With two marked conductor values the residual binary quartic must have a multiple root. The normalized tangent-direction curve in D x P1 has bidegree (2,2) or (1,2), and common zeros of the residual tangent pair localize on marked or nonfinite values.",
+      "proof": "sections/sectional_seventeen_finite_two_centre_normal_discriminant.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_finite_two_centre_normal_discriminant.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_finite_two_centre_trigonal_axes",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a finite two-centre vertex the two axes cannot both have integral trigonal conic carriers. With complete centre chains the length-two residual part of the vertex fibre yields at least two deforming triple values on each such axis.",
+      "proof": "sections/sectional_seventeen_finite_two_centre_trigonal_axes.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_finite_two_centre_trigonal_axes.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_no_finite_three_centre_vertex",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the sectional-degree-two, three-simple-centre normal Du Val cubic window of the reduced integral opposite octic in cofactor degree seventeen, the common input resolution cannot be finite at a noncoplanar two-axis vertex in the three-centre case (x=3). On both trigonal conic carriers the vertex fibre splits into lengths one and two with disjoint supports, bounding the saturation defect by one even for nonreduced contact. A single deformation therefore yields at least fifteen triple fibres against thirteen available.",
+      "proof": "sections/sectional_seventeen_matched_no_finite_three_centre_vertex.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_no_finite_three_centre_vertex.py"
+      ]
     }
   ],
   "document_paths": {
@@ -13204,27 +13258,32 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "dcfc6242fea93d6408ff377b4d39dfce509ed841",
+  "reviewed_source_commit": "dfa198e27d7511218e5111e7af8399ffb4ad44b8",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "du_val_sectional_degree_two_coplanar_pairs_excluded_unique_finite_three_vertex_profile",
+    "status": "du_val_sectional_degree_two_no_coplanar_pairs_finite_vertices_require_two_centres_and_conic_pencils",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the surviving finite three-centre noncoplanar vertex, use the finite degree-four net [LK:Q1:Q2], its Cremona projection and the two trigonal conic carriers to test the triple-point budget and exceptional marks. Treat the remaining finite two-centre profiles, nonfinite triple vertices and the one-axis case. No coplanar special-flag computation is needed in this window. Other kernel surfaces and the global coverage, regularity, index-preserving equivalence, period, component and degeneration obligations remain open.",
+    "immediate_next_action": "For a finite noncoplanar vertex the two-centre case (x=2) remains. Both pencils are conic pencils. For their four remaining numerical profiles (two underlying input patterns), bound the two triple-fibre contributions on reducible or split fixed divisors and the torsion supported on contracted predecessors. Apply the residual discriminant and tangent-direction restrictions on the two-centre conductor. Continue the nonfinite concurrent vertices and the single-axis case; other kernel surfaces and the global coverage, regularity, index-preserving equivalence, period, component and degeneration obligations remain open.",
     "read_first": [
+      "sections/sectional_seventeen_matched_no_finite_three_centre_vertex.tex",
+      "sections/sectional_seventeen_finite_two_centre_conic_tails.tex",
+      "sections/sectional_seventeen_finite_two_centre_normal_discriminant.tex",
+      "sections/sectional_seventeen_finite_two_centre_no_cubic_pencil.tex",
+      "sections/sectional_seventeen_matched_vertex_fifth_cone.tex",
+      "sections/sectional_seventeen_finite_two_centre_trigonal_axes.tex",
       "sections/sectional_seventeen_matched_no_coplanar_two_axes.tex",
-      "sections/sectional_seventeen_triangle_proper_cubic_excess.tex",
-      "sections/sectional_seventeen_triangle_near_cubic_excess.tex",
       "sections/sectional_seventeen_matched_unique_finite_three_vertex.tex",
       "sections/sectional_seventeen_matched_finite_vertex_pencil_contacts.tex",
       "sections/sectional_seventeen_matched_finite_vertex.tex",
+      "sections/sectional_seventeen_matched_cubic_axis_excess.tex",
       "sections/sectional_seventeen_matched_external_rank_one_line.tex"
     ],
-    "known_obstruction": "For the normal Du Val cubic kernel with sectional-degree-two conductor and three simple centres in the reduced four-finite-edge degree-seventeen integral opposite-octic window, every coplanar two-axis configuration is excluded, including all special flags and cuts. Two exterior axes must be noncoplanar concurrent with the conductor. At a finite three-centre vertex there is a single necessary profile with two conic pencils, with no existence conclusion. Finite two-centre vertices, nonfinite vertices, the single axis and global classification remain open.",
-    "state_of_claim": "For the normal Du Val cubic kernel with sectional-degree-two conductor and three simple centres in the reduced four-finite-edge degree-seventeen integral opposite-octic window, every coplanar two-axis configuration is excluded, including all special flags and cuts. Two exterior axes must be noncoplanar concurrent with the conductor. At a finite three-centre vertex there is a single necessary profile with two conic pencils, with no existence conclusion.",
+    "known_obstruction": "In the sectional-degree-two, three-simple-centre normal Du Val cubic window of the reduced integral opposite octic in cofactor degree seventeen, the common input resolution cannot be finite at a noncoplanar two-axis vertex in the three-centre case (x=3). On both trigonal conic carriers the vertex fibre splits into lengths one and two with disjoint supports, bounding the saturation defect by one even for nonreduced contact. A single deformation therefore yields at least fifteen triple fibres against thirteen available. At a finite two-centre noncoplanar vertex the moving pencils must both be conic pencils. A seven-centre cubic pencil would yield an incompatible Euler characteristic or vertical torsion in the direct image of the old kernel bundle to its axis. This excludes the four mixed-only profiles. The pure conic-pencil pairs at a finite two-centre vertex admit at most four numerical profiles. Vertical exceptional tails yield independent old-coordinate sections and bound the number of unmatched positive common centres. The four profiles have two underlying input patterns. On the double conductor of a finite two-centre vertex the bordered normal determinant recovers the branch square class. With two marked conductor values the residual binary quartic must have a multiple root. The normalized tangent-direction curve in D x P1 has bidegree (2,2) or (1,2), and common zeros of the residual tangent pair localize on marked or nonfinite values. For any noncoplanar two-axis vertex in the sectional-degree-two matched window, only Schur linear ranks two and one can occur, and the corresponding multiplicities are exactly four and five. Two or more conductor marks force either exactly two marks and multiplicity four or three marks and multiplicity five. At a finite two-centre vertex the two axes cannot both have integral trigonal conic carriers. With complete centre chains the length-two residual part of the vertex fibre yields at least two deforming triple values on each such axis. For a finite noncoplanar vertex the two-centre case (x=2) remains. Both pencils are conic pencils. For their four remaining numerical profiles (two underlying input patterns), bound the two triple-fibre contributions on reducible or split fixed divisors and the torsion supported on contracted predecessors. Apply the residual discriminant and tangent-direction restrictions on the two-centre conductor. Continue the nonfinite concurrent vertices and the single-axis case; other kernel surfaces and the global coverage, regularity, index-preserving equivalence, period, component and degeneration obligations remain open.",
+    "state_of_claim": "In the sectional-degree-two, three-simple-centre normal Du Val cubic window of the reduced integral opposite octic in cofactor degree seventeen, the common input resolution cannot be finite at a noncoplanar two-axis vertex in the three-centre case (x=3). On both trigonal conic carriers the vertex fibre splits into lengths one and two with disjoint supports, bounding the saturation defect by one even for nonreduced contact. A single deformation therefore yields at least fifteen triple fibres against thirteen available. At a finite two-centre noncoplanar vertex the moving pencils must both be conic pencils. A seven-centre cubic pencil would yield an incompatible Euler characteristic or vertical torsion in the direct image of the old kernel bundle to its axis. This excludes the four mixed-only profiles. The pure conic-pencil pairs at a finite two-centre vertex admit at most four numerical profiles. Vertical exceptional tails yield independent old-coordinate sections and bound the number of unmatched positive common centres. The four profiles have two underlying input patterns. On the double conductor of a finite two-centre vertex the bordered normal determinant recovers the branch square class. With two marked conductor values the residual binary quartic must have a multiple root. The normalized tangent-direction curve in D x P1 has bidegree (2,2) or (1,2), and common zeros of the residual tangent pair localize on marked or nonfinite values. For any noncoplanar two-axis vertex in the sectional-degree-two matched window, only Schur linear ranks two and one can occur, and the corresponding multiplicities are exactly four and five. Two or more conductor marks force either exactly two marks and multiplicity four or three marks and multiplicity five. At a finite two-centre vertex the two axes cannot both have integral trigonal conic carriers. With complete centre chains the length-two residual part of the vertex fibre yields at least two deforming triple values on each such axis.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
