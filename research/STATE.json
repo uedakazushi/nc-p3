@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1288,
+  "version": 1289,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12848,6 +12848,51 @@
       "verification": [
         "computations/verify_sectional_seventeen_three_simple_no_degree_three_conductor.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_matched_axis_meets_conductor",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a sectional-degree-two matched normal Du Val cubic conductor, every exterior rank-one axis meets the conductor. This follows by symmetric divided differences on the actual finite graph at its ordinary node or cusp.",
+      "proof": "sections/sectional_seventeen_matched_axis_meets_conductor.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_axis_meets_conductor.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_finite_meeting_axis",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Along an exterior axis over which the smooth resolution is finite, the residual pencil is either a free cubic with one double and five simple centres, or a conic pencil with three simple centres and one residual base point. In the cuspidal x=4 profiles every exterior axis contains a nonfinite value of the resolution.",
+      "proof": "sections/sectional_seventeen_matched_finite_meeting_axis.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_finite_meeting_axis.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_trigonal_carrier",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "An irreducible triple cover of an exterior axis must be a five-centre conic meeting the old fundamental cycle once, with old image a twisted cubic through the singular point. At most 34 of 52 profiles satisfy its centre constraints, and at most ten satisfy the constraints for two such axes.",
+      "proof": "sections/sectional_seventeen_matched_trigonal_carrier.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_trigonal_carrier.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_coplanar_plane_cycle",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the two exterior rank-one axes and the conductor share a plane, its octic section is exactly twice the conductor plus three times each axis. The plane has six marks and the off-plane mark count forces x=2 and at least two pure mixed chains.",
+      "proof": "sections/sectional_seventeen_matched_coplanar_plane_cycle.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_coplanar_plane_cycle.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_coplanar_no_contracted_conic",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A coplanar pair cannot coexist with an irreducible contracted conic. Only four x=2 profiles with three distinct pure old/new pairs can have coplanar exterior axes. Their residual plane cubic consists of the three prescribed tangent lines or a smooth conic through two pairs and the remaining tangent. For all other profiles any two exterior axes are concurrent with the conductor and noncoplanar.",
+      "proof": "sections/sectional_seventeen_matched_coplanar_no_contracted_conic.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_coplanar_no_contracted_conic.py"
+      ]
     }
   ],
   "document_paths": {
@@ -12916,27 +12961,27 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "ba0d04d18c1620b457042b2090d600be2e56035b",
+  "reviewed_source_commit": "9799577743355995445f6d529b7937c56f6031bb",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "du_val_three_simple_only_sectional_degree_two_with_exterior_axis",
+    "status": "du_val_degree_two_meeting_axes_four_possible_coplanar_profiles",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In the remaining sectional-degree-two normal Du Val cubic case, impose the one or two required exterior rank-one lines and their marked triple fibres on the 52 noncollinear matched numerical incidences. For a genus-five old septic also impose the five-mark secondary conic and its smooth/split conditions. Continue with other kernel surfaces and the global regularity, indexed-isomorphism, period, component, degeneration and coverage obligations.",
+    "immediate_next_action": "For two exterior axes on the sectional-degree-two normal Du Val cubic branch, test the three prescribed tangents or the conic plus tangent against the six coplanar marks in the four remaining coplanar profiles. In the noncoplanar case impose the conductor vertex fibre and the projected old kernel planes. For a single exterior axis impose the finite-pencil or nonfinite-value restrictions; retain the secondary conic test for genus-five old septics and the other kernel and global classification obligations.",
     "read_first": [
-      "sections/sectional_seventeen_matched_external_rank_one_line.tex",
+      "sections/sectional_seventeen_matched_coplanar_no_contracted_conic.tex",
+      "sections/sectional_seventeen_matched_coplanar_plane_cycle.tex",
+      "sections/sectional_seventeen_matched_axis_meets_conductor.tex",
+      "sections/sectional_seventeen_matched_finite_meeting_axis.tex",
+      "sections/sectional_seventeen_matched_trigonal_carrier.tex",
       "sections/sectional_seventeen_three_simple_no_degree_three_conductor.tex",
-      "sections/sectional_seventeen_matched_exceptional_fibre_budget.tex",
-      "sections/sectional_seventeen_matched_second_image_components.tex",
-      "sections/sectional_seventeen_three_simple_eight_cuspidal_profiles.tex",
-      "sections/sectional_seventeen_three_simple_matched_root_pair.tex",
-      "sections/sectional_seventeen_three_simple_six_marks.tex"
+      "sections/sectional_seventeen_matched_external_rank_one_line.tex"
     ],
-    "known_obstruction": "Only the nonhyperelliptic genus-three three-simple Du Val plane model remains in the degree-seventeen integral opposite-octic reduced four-finite-edge window. In the reduced four-finite-edge integral opposite-octic window of transversal cofactor degree seventeen, the old fundamental cycle at the conductor of any normal Du Val cubic kernel has sectional degree two with a noncollinear matched divisor of three simple centres. The 52 numerical incidences all require an exterior rank-one line and 24 require two. Sectional degree three is excluded, including the eight doubled-terminal cusps. Existence of the remaining chains and regular indexed realizations is undecided.",
-    "state_of_claim": "In the reduced four-finite-edge integral opposite-octic window of transversal cofactor degree seventeen, the old fundamental cycle at the conductor of any normal Du Val cubic kernel has sectional degree two with a noncollinear matched divisor of three simple centres. The 52 numerical incidences all require an exterior rank-one line and 24 require two. Sectional degree three is excluded, including the eight doubled-terminal cusps.",
+    "known_obstruction": "Every exterior rank-one axis meets the sectional-degree-two conductor. At most four of the 52 numerical profiles admit a coplanar pair; these have three pure marked mixed chains and a constrained residual cubic, and no irreducible contracted conic. For the other 48 profiles a pair must be noncoplanar and concurrent. No geometric realization follows from the counts. The normal Du Val cubic window, the other remaining kernel strata and the global classification still require proof.",
+    "state_of_claim": "Every exterior rank-one axis meets the sectional-degree-two conductor. At most four of the 52 numerical profiles admit a coplanar pair; these have three pure marked mixed chains and a constrained residual cubic, and no irreducible contracted conic. For the other 48 profiles a pair must be noncoplanar and concurrent. No geometric realization follows from the counts.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
