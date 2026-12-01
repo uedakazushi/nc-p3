@@ -22,7 +22,7 @@ def insertion_columns(windows, start, degree):
 
 
 def exact_rank(columns):
-    """Sparse Gaussian elimination over Q, with no numerical tolerance."""
+    """Sparse Gaussian elimination on exact field elements."""
     pivots = {}
     for column in columns:
         col = {i: value for i, value in column.items() if value}
@@ -34,7 +34,7 @@ def exact_rank(columns):
                 break
             scale = col[pivot]
             for i, x in pivots[pivot].items():
-                value = col.get(i, F(0)) - scale * x
+                value = col.get(i, 0) - scale * x
                 if value:
                     col[i] = value
                 else:
