@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "version": 1261,
+  "version": 1262,
   "date": "2026-12-01",
   "reviewed_input": {
-    "source_commit": "d270925a245a2d7724b31c1f191c4bcdd26238b4"
+    "source_commit": "a3db301e432535dd48520cfe7c1a0284e43ee764"
   },
   "generation": {
     "result": "PASS",
-    "scope": "Derived four-step certificates, high-degree normal and central flags, uniform-coverage equivalence, and the four-centre finite-axis exclusion integrated into current sources."
+    "scope": "For every genus-four double-centre normal Du Val cubic kernel in the degree-seventeen reduced finite-edge integral opposite octic window, K_S+2H-2P is an effective integral contracted divisor of adjoint degree one. Its unique positive-degree component is a line passing through all centres except the last two of the distinguished chain. Four proper centres and the entire all-exterior stratum are excluded independently of adjoint singularity count. The cubic admits a plane cut 2D0+l."
   },
   "checks": [
     {
@@ -387,6 +387,10 @@
       "result": "PASS"
     },
     {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_vertical_curves.py",
+      "result": "PASS"
+    },
+    {
       "command": "python scripts/check_beilinson_filtration.py",
       "result": "PASS"
     },
@@ -407,7 +411,15 @@
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_sectional_seventeen_four_adjoint_vertical_curves.py",
+      "command": "python3 scripts/check_derived_filtration.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_singleton_cover.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_effective_defect.py",
       "result": "PASS"
     },
     {
@@ -421,11 +433,6 @@
     {
       "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
-    },
-    {
-      "command": "python3 scripts/check_derived_filtration.py",
-      "result": "PASS",
-      "scope": "Symbolic period r class identities, terminal 256 r^3 delta, and r=1,2,3 unfolded multiplicity matrices and degree-4r quotient monomial counts."
     }
   ],
   "proof_review": {
@@ -434,33 +441,23 @@
     "novelty": "NOT_ESTABLISHED"
   },
   "open_mathematics": [
-    "For the sole remaining all-exterior two-singularity partition (2,1,1), use its plane model: two length-two blowup clusters and singleton exceptionals l_A and U. The original pair lies on l_A in its tangent direction; N_0=2P0-L passes A,A-prime,D; H-N=L-e_B. Use the at most two tangents from the complementary plane image of D to the conic image of l_A; compare the special fibre through l_A and the root fibres with the finite rank-one evaluation in the E_D+U and 2E_D+U cases. Interior nonfinite values, higher adjoint singularity counts and full indexed classification remain open.",
-    "Coverage by finite fixed-module certificates or by four-step ladders remains unproved; uniform bounds are conditional on coverage.",
-    "Transfer of the central-parameter construction to genuinely indexed period-four branches requires an orbit or qgr comparison with the inverse Serre functor."
+    "Classify the interior nonfinite value in the compulsory rank-line plane. First assume both axes finite: their inverse degrees are forced to three since every terminal exceptional line contains a nonfinite value. Track the positive-degree-one defect line and the terminal exceptional(s) in the residual of input degree two. Then treat nonfinite axis fibres and the allowed (2,1,1), (2,2), (3,1), (4) partitions using the plane cut 2D0+l. Five-simple-centre and full indexed coverage remain open."
   ],
   "tex": {
-    "result": "NOT_PERFORMED_IN_THIS_ENVIRONMENT",
-    "scope": "lualatex.fmt and ltjsarticle.cls are unavailable in this environment; targeted TeX source checks passed.",
-    "last_upstream_compilation": {
-      "source_commit": "d270925a245a2d7724b31c1f191c4bcdd26238b4",
-      "reported_result": {
-        "result": "PASS",
-        "pages": {
-          "nc-p3": 2066,
-          "plan_ja": 29,
-          "notes_ja": 78
-        },
-        "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
-      }
-    }
+    "result": "PASS",
+    "pages": {
+      "nc-p3": 2071,
+      "plan_ja": 29,
+      "notes_ja": 87
+    },
+    "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
   },
   "not_performed": [
     "Formal proof verification",
-    "Compilation of the new checkpoint in this environment",
     "General existence or coverage by finite fixed certificates or four-step ladders"
   ],
   "concurrent_work": {
-    "scope": "Preserved Cloud updates through d270925a245a2d7724b31c1f191c4bcdd26238b4 including vertical curves, the exclusion of four proper centres in the all-exterior two-singularity stratum, and its current handoff. Ordinary main commits only; no Actions or force push."
+    "scope": "Preserves concurrent a3db301 including its derived filtration, cone ladder and nonfinite-axis results; reruns the integrated scripts and TeX."
   },
   "hub_update": {
     "scope": "Verify project main, then shared research-hub-okawa and personal research-hub separately; actual readback outcomes are reported to the user."
