@@ -1,0 +1,346 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{印付き補完の中心化環によるFrobenius判定と四次障害}
+\label{sec:marked-completion-frobenius}
+
+行列交換子の補完条件から、標準有限Frobenius性を有限の中心化環検査で判定する。
+本節では点対の有限性もAS正則性も仮定しない。
+標数零の体$k$上で$\dim U=\dim V=3$とし、
+\[
+ G\in U\otimes\mathfrak{sl}(V),\quad
+ F\in U^*\otimes\mathfrak{sl}(V),\quad
+ Q\in V\otimes\mathfrak{sl}(U),\quad
+ P\in V^*\otimes\mathfrak{sl}(U)
+\]
+を取る。四つの三組は
+\begin{equation}\label{eq:marked-completion-commutators}
+ [G_a,F_c]_{bd}+[Q_b,P_d]_{ac}=0
+ \qquad(1\le a,b,c,d\le3)
+\end{equation}
+を満たすものとする。
+$V_0=kt_0\oplus U$, $V_1=kt_1\oplus V$,
+$V_2=kt_2\oplus U^*$, $V_3=kt_3\oplus V^*$とし、四周期に延長する。
+星は$t_i$の座標を表す。
+定理\ref{thm:marked-point-commutators}の正規形、すなわち
+隣接する二つの星を持つ係数を零とし、
+\begin{equation}\label{eq:marked-completion-tensor}
+ \begin{aligned}
+ w_{*b*d}&=\delta_{bd},& w_{a*c*}&=\delta_{ac},\\
+ w_{*bcd}&=(F_c)_{bd},& w_{ab*d}&=(G_a)_{bd},\\
+ w_{a*cd}&=(P_d)_{ac},& w_{abc*}&=(Q_b)_{ac},\\
+ w_{abcd}&=(G_aF_c)_{bd}+(Q_bP_d)_{ac}
+ \end{aligned}
+\end{equation}
+で$w\in V_0\otimes V_1\otimes V_2\otimes V_3$を定める。
+$R_i\subset V_i\otimes V_{i+1}$を$w$の隣接切断の像とし、
+$A=T_{\mathbb Z}(V_i)/(R_i)$を四周期のindexed二次代数とする。
+その二次双対を四頂点に折り畳んだ次数付き代数を$E$と書く。
+三組$T=(T_1,T_2,T_3)$について
+\[
+ C_T=\{Z\in\mathfrak{sl}_3:[Z,T_j]=0\ (j=1,2,3)\},
+ \qquad c_T=\dim C_T
+\]
+と置く。全行列環内の共通中心化環は$kI\oplus C_T$である。
+
+\begin{theorem}[印付き補完の有限Frobenius判定]
+\label{thm:marked-completion-frobenius}
+式\eqref{eq:marked-completion-commutators}の下で、次は同値である。
+\begin{enumerate}
+\item $c_F=c_G=c_Q=c_P=0$。
+\item $E$は標準$14641$型の有限次数付きFrobenius代数である。
+すなわち各始点で次数$0,1,2,3,4$の次元は$1,4,6,4,1$、
+次数5以上は零で、相補次数の積の対合は全て完全である。
+\end{enumerate}
+より一般に、第一の三次交叉は
+\begin{equation}\label{eq:marked-completion-cubic-dimension}
+ \dim\bigl((R_0\otimes V_2)\cap(V_0\otimes R_1)\bigr)
+       =3+\dim\operatorname{Cent}(Q)=4+c_Q
+\end{equation}
+を満たす。他の始点では巡回的に$F,P,G$の中心化環を使う。
+従って判定に三組の既約性は必要なく、点対が正次元となる例も含む。
+この同値はKoszul性やAS正則性を主張しない。
+\end{theorem}
+
+\begin{proof}[二次切断と三次交叉]
+各側で星を一つ持つ六座標による隣接切断の小行列は置換単位行列である。
+そのSchur補は式\eqref{eq:marked-completion-tensor}で零となり、
+もう一つの切断では積の順序が逆になる。
+式\eqref{eq:marked-completion-commutators}が両者の一致を与えるので、
+全ての隣接切断の階数は6である。
+また一因子切断の階数は常に4である。
+例えば因子0の三つの非星行は$w_{a*c*}=\delta_{ac}$で独立であり、
+星行は$w_{*b*d}=\delta_{bd}$によりその包に入らない。
+
+三次交叉を係数比較で求める。
+$h_{i,a}$を各$V_i$の非星基底とすると、$R_0$の六基底は
+\[
+ \begin{aligned}
+ r_d&=t_0h_{1,d}+\sum_{a,b}(G_a)_{bd}h_{0,a}h_{1,b},\\
+ s_c&=h_{0,c}t_1+\sum_{a,b}(Q_b)_{ac}h_{0,a}h_{1,b}.
+ \end{aligned}
+\]
+$R_1$の六基底は
+\[
+ \begin{aligned}
+ r'_a&=t_1h_{2,a}+\sum_{b,c}(Q_b)_{ac}h_{1,b}h_{2,c},\\
+ s'_d&=h_{1,d}t_2+\sum_{b,c}(F_c)_{bd}h_{1,b}h_{2,c}.
+ \end{aligned}
+\]
+$R_0\otimes V_2$での係数を$X_{d,c},Y_{a,c}$、
+$V_0\otimes R_1$での係数を$Z_{a,c},T_{a,d}$と書く。
+$X,Y$の第二添字と$Z,T$の第一添字は星も取り得る。
+星を含む係数を比較すると、自由な$\beta\in k^3$と三次行列$M$により
+\[
+ \begin{gathered}
+ X_{b,*}=T_{*,b}=\beta_b,\qquad Y_{a,*}=Z_{*,c}=0,\\
+ X_{b,c}=(F_c\beta)_b,\qquad
+ Y_{a,c}=Z_{a,c}=M_{ac},\qquad
+ T_{a,b}=(G_a\beta)_b
+ \end{gathered}
+\]
+と一意に書ける。
+星のない係数の残りの条件は
+\[
+ ([G_a,F_c]\beta)_b+[Q_b,M]_{ac}=0.
+\]
+$P_\beta=\sum_d\beta_dP_d$と置いて補完式を使うと、これは
+$[Q_b,M-P_\beta]=0$と同値である。
+従って交叉は$\beta\in k^3$と
+$M-P_\beta\in\operatorname{Cent}(Q)$で重複なく表示され、
+式\eqref{eq:marked-completion-cubic-dimension}を得る。
+$w$の因子3による四つの縮約は、順に
+$(\beta,M-P_\beta)=(0,I),(e_d,0)$に対応する。
+従って$c_Q=0$なら三次交叉はちょうどこの四縮約の包である。
+巡回的な係数比較では三組が転置される場合もあるが、中心化環の次元は変わらない。
+この次元公式は、標準有限Frobenius性から四つの$c_T=0$が必要であることも示す。
+\end{proof}
+
+\begin{proof}[四次の交叉、五次の消滅と対合]
+四つの$c_T=0$を仮定する。
+三次交叉が$w$の縮約で尽くされ、一因子切断の階数が4であるため、
+四次交叉の元は
+\begin{equation}\label{eq:marked-completion-centroid}
+       (L\otimes1\otimes1\otimes1)w
+       =(1\otimes1\otimes1\otimes K^{\mathsf T})w
+\end{equation}
+を満たす$L,K\in\operatorname{Mat}_4(k)$と一対一に対応する。
+右辺は成分では$\sum_s w_{abcs}K_{sd}$である。
+星・非星の分解に沿って
+\[
+ L=\begin{pmatrix}\lambda&u\\m&A_0\end{pmatrix},\qquad
+ K=\begin{pmatrix}\rho&r\\q&B_0\end{pmatrix}
+\]
+と書く。
+式\eqref{eq:marked-completion-centroid}の$(a,*,c,*)$成分と
+$(*,b,*,d)$成分を比較し、その中で一つの外側添字を星にすると、
+\[
+             u=q=0,\qquad A_0=\rho I_3,\qquad B_0=\lambda I_3
+\]
+となる。
+次に$(a,b,*,d)$成分と$(a,*,c,d)$成分は
+\[
+       (\lambda-\rho)G_a=m_aI_3,\qquad
+       (\rho-\lambda)P_d=r_dI_3
+\]
+を与える。跡零性と標数零から$m=r=0$である。
+$c_G=c_P=0$なので$G,P$は零三組ではなく、従って$\lambda=\rho$となる。
+よって四次交叉は$kw$だけである。全ての始点で同じ議論を使える。
+
+五次交叉に非零元があれば、四次交叉が一次元であることから
+\[
+                       w_i\otimes v=u\otimes w_{i+1}
+\]
+と書ける。ここで$w_i$は$w$を始点$i$から読んだもの、$u,v$は非零ベクトルである。
+左辺の最初の因子に関する切断階数は4、右辺は1なので矛盾する。
+従って五次交叉は零であり、それ以後も零となる。
+以上により二次双対の次元は各始点で$14641$型である。
+
+相補次数の積の双対は、最高次元の線$kw_i$を二つの交叉空間のテンソル積へ入れる写像である。
+一因子切断の階数4と隣接切断の階数6は、
+それぞれ次数$(1,3),(3,1)$および$(2,2)$の対合が完全であることを意味する。
+次数$(0,4),(4,0)$も一次元なので完全である。
+各頂点の最高次数に非零な汎関数を選んで足せばFrobenius汎関数を得る。
+これで十分性も従う。
+\end{proof}
+
+\begin{lemma}[純三文字表示の適用範囲]
+\label{lem:marked-completion-pure-cubic}
+式\eqref{eq:marked-completion-commutators}の下で、指定した星への評価の核は純三文字の三次表示を持つ。
+始点0での三次関係は
+\[
+ \Phi_Q:\mathfrak{sl}(U)\longrightarrow U\otimes V\otimes U^*,\qquad
+ Z\longmapsto\bigl([Q_b,Z]_{ac}\bigr)_{abc}
+\]
+の像であり、他の始点では巡回的に得る。
+これらの三次関係による三文字代数を$B$とすれば、$j>i$で
+\begin{equation}\label{eq:marked-completion-pure-decomposition}
+                 A_{i,j}=B_{i,j}\oplus k\,t_i\cdots t_{j-1}
+\end{equation}
+である。特に定理\ref{thm:marked-completion-frobenius}の条件の下では、各始点の三次関係は8次元である。
+\end{lemma}
+\begin{proof}
+六つの二次関係から直接表示を求め、有限辺の仮定を使わないことを確認する。
+六つの二次関係を$t h=L(h)$, $h t=N(h)$と書き、添字を積の位置に合わせる。
+純文字の語では$L$を最初の文字に、$N$を最後の文字に作用させる。
+語$h t k$の二つの書換えの差は
+\[
+                         N(h)k-hL(k).
+\]
+始点0では、これらは$[Q_b,Z]_{ac}$の像に等しい。
+行列単位$Z$を使えば全ての$h,k$が現れ、スカラー行列の像は零なので跡零部分だけで足りる。
+
+もう一つの重なり$t h t$の差の係数は$[G_a,F_c]_{bd}$である。
+補完式によってこれは$-[Q_b,P_d]_{ac}$となり、既に得た三次関係に入る。
+従って長さ一の純文字についても$LN-NL$はこの三次イデアルに入る。
+長さ二以上の純語では、両作用は異なる端の文字に作用するので交換する。
+
+三次関係を生成する$N(h)k-hL(k)$に左端から$L$を施すと、
+三次関係をもう一度使って、その結果は$(LN-NL)(h)k$に合同となる。
+右端からの$N$についても同様である。関係が端から離れていれば作用はその前後の語に施される。
+よって$L,N$は三次イデアルを保ち、$B$上で良定義である。
+また非空な純語$a,b$について、最後と最初の文字の三次関係から
+\[
+ L(ab)=L(a)b,\qquad N(ab)=aN(b),\qquad N(a)b=aL(b),\qquad LN=NL
+\]
+を得る。
+従って$B$の正次数部分と純星の語の直和に、左からの星を$L$、右からの星を$N$として結合的な積を入れられる。
+この代数は元の六つの二次関係を満たし、逆に元の二次関係からその積と三次関係が従う。
+相互の生成元を同じものへ送る写像は逆同型となり、式\eqref{eq:marked-completion-pure-decomposition}を得る。
+四中心化環がスカラーなら$\ker\Phi_Q=C_Q=0$で、関係像の次元は8である。
+巡回的にも同様である。
+以上では有限辺、AS性、Koszul性を使っていない。
+定理\ref{thm:marked-completion-frobenius}から従う
+$\dim A_{i,i+3}=64-24-24+4=20$とも一致する。
+\end{proof}
+
+命題\ref{prop:quartic-koszul-obstruction}の四次障害$\delta_i$を、
+この正規形では補完核の次元によって直接表示できる。
+
+\begin{proposition}[補完核が測る四次の非Koszul障害]
+\label{prop:marked-completion-quartic-obstruction}
+式\eqref{eq:marked-completion-commutators}を仮定し、
+\[
+ K_{F,Q}=\{(G',P')\in\mathfrak{sl}(V)^3\oplus\mathfrak{sl}(U)^3:
+            [G'_a,F_c]_{bd}+[Q_b,P'_d]_{ac}=0\}
+\]
+と置く。ここで$F,Q$は固定し、既に選んだ補完$(G,P)$とは別に核全体を取る。
+すると
+\begin{equation}\label{eq:marked-completion-quartic-dimension}
+                 \dim A_{0,4}=34+\dim K_{F,Q},
+\end{equation}
+が成立する。さらに四つの共通中心化環がスカラーなら
+\begin{equation}\label{eq:marked-completion-quartic-tor}
+        \dim\operatorname{Tor}^{A}_{3,4}(S_0,D S_4)=\dim K_{F,Q}-1
+\end{equation}
+も成立する。ここで$S_i$はindexed代数の頂点$i$の右単純加群、$D S_i$はその左双対である。
+他の始点$i$でも巡回的な補完核について同じ式が成り立ち、右辺の単純加群は$D S_{i+4}$となる。
+四頂点に折り畳む場合は$i+4=i$だが、内部次数4は保持する。
+特に標準Koszul AS窓の全ての始点で補完核は一次元でなければならない。
+逆に核が一次元でも、より高い次数のKoszul障害やAS条件は未決定である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:marked-completion-pure-cubic}の始点0と1の三次関係を四文字へ挿入する。
+始点0側の関係像に最後の一文字を付けた写像は
+\[
+             P'\longmapsto\bigl([Q_b,P'_d]_{ac}\bigr)_{abcd}=B_Q(P'),
+\]
+始点1側の関係像に最初の一文字を付けた写像は、符号を除いて
+\[
+             G'\longmapsto\bigl([G'_a,F_c]_{bd}\bigr)_{abcd}=A_F(G')
+\]
+である。従って四次関係を全て与える写像は、符号を除いて
+$M=[A_F\ B_Q]:k^{48}\to k^{81}$そのものであり、核は$K_{F,Q}$である。
+純四文字の空間は81次元だから、中心化環の大小によらず
+\[
+             \dim B_{0,4}=81-\operatorname{rank}M
+                         =33+\dim K_{F,Q}.
+\]
+純星の語の一次元を加えて式\eqref{eq:marked-completion-quartic-dimension}を得る。
+
+以下では四つの共通中心化環がスカラーと仮定し、
+Torの式を最小射影分解の四次成分から直接求める。
+$\mathcal K_{i,n}=(E_{i,i+n})^*$を二次関係の交叉空間と書く。
+最初の二つの射影項は二次表示から決まり、内部次数4において
+\[
+ \mathcal K_{0,3}\otimes A_{3,4}
+ \xrightarrow{d_3}R_0\otimes A_{2,4}
+ \xrightarrow{d_2}V_0\otimes A_{1,4}
+ \xrightarrow{d_1}A_{0,4}
+\]
+を考える。項次元は左から$16,60,80,\dim A_{0,4}$である。
+二次表示による最初の完全性から$\operatorname{im}d_2=\ker d_1$であり、$d_1$は全射だから
+\[
+                        \dim\ker d_2=\dim A_{0,4}-20.
+\]
+三次の最小syzygyは$\mathcal K_{0,3}$で尽くされる。
+それらに一次の経路を右から掛けた像が$\operatorname{im}d_3$である。
+この写像は最後の二文字を$A_{2,4}$へ射影するので、
+\[
+ \ker d_3=(\mathcal K_{0,3}\otimes V_3)\cap(R_0\otimes R_2)
+          =\mathcal K_{0,4}
+\]
+である。定理\ref{thm:marked-completion-frobenius}よりこの核は一次元、従って像は15次元となる。
+四次の新しい最小syzygyは$\ker d_2/\operatorname{im}d_3$であり、
+\[
+ \dim\operatorname{Tor}^{A}_{3,4}(S_0,D S_4)
+       =\dim A_{0,4}-20-15
+       =\dim K_{F,Q}-1.
+\]
+これで式\eqref{eq:marked-completion-quartic-tor}を得る。
+全ての計算は始点を巡回的に替えて行える。
+Koszul性はこのTorの消滅を要求し、既存の非零補完により$\dim K_{F,Q}\ge1$なので最後の必要条件が従う。
+\end{proof}
+
+\begin{example}[既存の四次障害標本の補完核]\label{ex:marked-completion-kernel-two}
+次の有理数行列を取る。
+\[
+\begin{gathered}
+G_1=\frac16\begin{pmatrix}5&6&0\\-6&-7&0\\0&0&2\end{pmatrix},\quad
+G_2=\frac12\begin{pmatrix}0&0&-1\\0&0&1\\-2&-2&0\end{pmatrix},\quad
+G_3=\frac12\begin{pmatrix}0&0&0\\0&0&-1\\-2&-4&0\end{pmatrix},\\
+F_1=-\frac12G_1,\qquad F_2=-G_3,\qquad F_3=-G_2+2G_3,\\
+Q_1=\frac12\begin{pmatrix}0&0&2\\1&0&0\\0&0&0\end{pmatrix},\quad
+Q_2=\frac12\begin{pmatrix}0&2&-2\\1&0&0\\1&0&0\end{pmatrix},\quad
+Q_3=\frac16\begin{pmatrix}2&0&0\\0&5&-6\\0&6&-7\end{pmatrix},\\
+P_1=2Q_1+Q_2,\qquad P_2=3Q_1+2Q_2,\qquad
+P_3=\frac14\begin{pmatrix}-2&0&0\\0&-1&-2\\0&-2&3\end{pmatrix}.
+\end{gathered}
+\]
+全て跡零であり、81個の補完式を満たす。
+四三組の共通中心化環は全てスカラーである一方、四始点の補完核は全て二次元である。
+従って標準$14641$型の有限Frobenius代数を与えるが、
+各始点で$\dim A_{i,i+4}=36$、
+命題\ref{prop:marked-completion-quartic-obstruction}により
+$\dim\operatorname{Tor}^A_{3,4}(S_i,DS_{i+4})=1$となる。
+有限Frobenius性だけでは一次元補完核の必要条件を満たさないことを示している。
+
+これは新しい反例の発見ではなく、
+\path{computations/verify_rectangle_antidiagonal_obstruction.py}の既存の四次障害標本を、
+本節の補完核によって記述したものである。
+元の入力は\path{computations/verify_parallel_invertible_rectangles.py}の
+\texttt{completed}で、形番号112および
+\[
+             (t,b,c,A,B,C,D)=(1,1,-1,1,1,2,1)
+\]
+を取ったものに等しい。そこでの四周期点
+\[
+ ([1:-1:0:0],\ [0:0:1:1],\ [-1:1:0:0],\ [0:0:1:1])
+\]
+を印とし、反対位置の対合を規格化して跡零の持上げを選ぶと、上の十二行列を得る。
+
+\path{scripts/check_marked_completion_frobenius.py}は、補完式、四中心化環、
+全隣接切断の階数6、三次交叉の次元4、四次交叉の次元1、五次交叉の消滅を有理数上で検査する。
+全四始点の$\dim K=2$と$\dim A_4=36$は別々の行列から検算し、
+Torの値自体は上記命題から従う。
+各印付き辺の六変数に関するJacobianの階数は6なので、指定した点対は被約孤立点である。
+辺全体の有限性はここでは主張しない。
+同checkerの\texttt{--source}は元の生成器を再利用し、
+保存した四つの有理基底変換でテンソルが厳密に一致することを確認する。
+その基底変換の行列式は順に$1,1,1/2,1/2$である。
+元生成器を使うこの追加検算には既存依存の\texttt{python-flint}を要する。
+\end{example}
+
+本節の判定によって、補完式を満たす入力の有限Frobenius検査は四つの共通中心化環へ帰着する。
+点対の有限性は別に調べ、標準AS候補にはさらに四始点の一次元補完核を要求できる。
+これらの条件を通過した入力には、共通head縮約と逆Serre反復の検査を引き続き適用する。
+本節は新しいAS枝の存在や既知の十五次元成分による全被覆を主張しない。

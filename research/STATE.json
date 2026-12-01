@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1308,
+  "version": 1309,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13702,11 +13702,36 @@
     {
       "id": "finite_edge_fixed_input_completion_strata",
       "status": "proved_with_exact_rational_and_polynomial_checks",
-      "statement": "P-first completion in(G,Q) is isomorphic to K_(F^T,P). For F=(diag(-1,0,1),E12+E23,E31), a48-minor at P=F is17496, proving generic P has no companion in this fixed-F slice. The rank1 cut of span(I,F) is a double point. At z=e3 the fiber ideal is(l2*l3,l3^2,R_Q*l): rankT0 gives a line, rankT2 gives empty, and rankT1 has length1 or2 with the stated rankR/support criterion. On rankT2, P2,P3 are recovered from two tracezero coordinates each, leaving12 P variables. An explicit reducible Q boundary has a genuine one-dimensional E_F intersection E_Q but an infinite edge. No finite unknown four-window has been constructed.",
+      "statement": "P-first completion in(G,Q) is isomorphic to K_(F^T,P). For F=(diag(-1,0,1),E12+E23,E31), a48-minor at P=F is17496, proving generic P has no companion. The rank1 cut of span(I,F) is a double point. At z=e3 the fiber ideal is(l2*l3,l3^2,R_Q*l): rankT0 gives a line, rankT2 gives empty, and rankT1 has length1 or2 with the stated criterion. RankT2 leaves12 P variables. On its subchart Xv=e1,Yv=e2,Cv=0 with v cyclic for X, rankC2 forces K=0, rankC1 makes P preserve imC, and rankC0 places P in k[X]. The full five-parameter family X=E13+aE21+bE31,Y=E23+cE12+dE32+hE31 is excluded from geometrically irreducible four-triple completions: h!=0 even forces a positive traceless P-centralizer; h=0,a!=0 uses the cyclic argument; h=a=0 has either zero completion or an explicit invariant coordinate line. Other rankT2 inputs and the entire fixed-F slice are not excluded. A reducible Q boundary has a genuine one-dimensional E_F intersection E_Q but an infinite edge. Its fixed-F tangent space has dimension18; every exact affine line through it has G commuting with E21 and cannot enter standard Frobenius. Directions liftable modulo t^3 form the reduced scheme with ideal(ud,vd,wa,wb,wc,x(c-a-b)), ten free coordinates and six linear components of dimensions15,15,14,14,14,13. This is not asserted to be the actual tangent cone or a classification of nonlinear deformations. No finite unknown four-window has been constructed.",
       "proof": "research/notes/finite_edge_completion_search.tex",
       "verification": [
-        "scripts/check_finite_edge_completion_search.py"
+        "scripts/check_finite_edge_completion_search.py",
+        "scripts/check_structured_rank_t_two.py",
+        "scripts/check_completion_boundary_deformation.py"
       ]
+    },
+    {
+      "id": "marked_completion_centralizer_frobenius_criterion",
+      "status": "proved_in_manuscript_with_independent_logical_review_and_exact_sample_checks",
+      "statement": "Over characteristic zero, any four traceless matrix triples satisfying the marked commutator completion equation define adjacent rank6 and single-factor rank4 tensors. The cubic intersection dimensions at the four cuts are 4+c_Q,4+c_F,4+c_P,4+c_G. Their four common centralizers are scalar if and only if the quadratic dual is standard finite graded Frobenius of type14641. Under that condition the fourth intersection is the tensor line, the fifth is zero, and all complementary pairings are perfect. No finite-edge, irreducibility or AS assumption is used in this equivalence.",
+      "proof": "sections/marked_completion_frobenius.tex:thm:marked-completion-frobenius",
+      "verification": [
+        "scripts/check_marked_completion_frobenius.py"
+      ],
+      "dependencies": [
+        "sections/marked_point_commutators.tex"
+      ],
+      "limits": "Formal verification and novelty are not established. The criterion does not imply Koszul/AS regularity."
+    },
+    {
+      "id": "marked_completion_quartic_kernel_defect",
+      "status": "proved_in_manuscript_with_independent_logical_review_and_exact_sample_checks",
+      "statement": "For every marked commutator completion, with no scalar-centralizer hypothesis, the pure-H cubic presentation gives dim A_(0,4)=34+dim K_(F,Q), since its degree4 relation map is the81-by48 completion operator. If all four centralizers are scalar, direct comparison of minimal syzygies gives dim Tor^A_(3,4)(S0,DS4)=dim K-1, with the analogous formula at each cyclic cut. Thus all four companion kernels must be one-dimensional for a Koszul AS candidate. Kernel dimension one only removes this quartic obstruction. The existing shape112 anti-diagonal rectangle specimen has a rational marked normalization with all four scalar centralizers, companion kernels dimension2, and A4 dimension36. The four quartic Tor defects are therefore1. All four chosen marked point pairs are reduced isolated points; finiteness of their entire edges is not claimed.",
+      "proof": "sections/marked_completion_frobenius.tex:lem:marked-completion-pure-cubic;prop:marked-completion-quartic-obstruction",
+      "verification": [
+        "scripts/check_marked_completion_frobenius.py"
+      ],
+      "limits": "The checker directly computes tensor, intersection and quotient ranks, not Tor. Higher Koszul and AS conditions remain separate. The normalized example reinterprets an existing non-Koszul specimen and is not claimed as a new counterexample."
     }
   ],
   "document_paths": {
@@ -13792,7 +13817,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "b3fe5f122fcdf8c9e8f309233bddcf00ee3a6259",
+  "reviewed_source_commit": "d23df0e6bf37e4e6962e96c2faf4f460236130dd",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -13815,14 +13840,14 @@
     "known_obstruction": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations.",
     "state_of_claim": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. The Grassmannian ruling map descends to the singular plane cubic B. Its dual tautological bundle splits as O_B(1) plus the degree-five pencil bundle; at a cusp the vanishing Grassmann differential follows from the singular graph branch at each general input on the singular ruling.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use the explicit finite cyclic charts for the residual completion locus: choose one of16 cyclic directions for geometrically irreducible F, retain nonzero6-by6 and2-by2 minors, impose the56 bilinear equations and rank R_FQ>=4. Do not require distinct eigenvalues or use scalar centralizer alone for the16-direction cover. P-first is K_(F^T,P), so a free generic P is not an alternative to constructing rank drop. For the concrete F=(diag(-1,0,1),E12+E23,E31), start with rankT2 and the12-variable P description; treat rankT1 fibers of length1 and2 separately and exclude rankT0. Construct nonzero solutions with all four triples irreducible and a finite edge, then check finite Frobenius, four-edge finiteness, stability and exclusion from known charts. A genuine but nonfinite boundary exists, so neither universal fixed-F nonexistence nor a new AS branch is established. Change F/cyclic chart if this slice stagnates. Apply the16 head-complex tests and reduced Ext only under their verified conditions. The binary calibration is complete at m*=2 and minimal off-diagonal degree7; do not enlarge that component table. Full moving-certificate coverage and new proper-source correspondences on residual strata remain open; preserve the independent geometric seven-profile handoff.",
+    "parallel_certificate_action": "First apply sections/marked_completion_frobenius.tex: after solving the commutator equation, four scalar common centralizers are equivalent to standard finite Frobenius; all four companion kernels must have dimension1 to remove the exact quartic Tor obstruction. The existing marked rectangle specimen with four K dimensions2 is a negative calibration, not an unknown AS branch. Construct a finite residual solution on the explicit cyclic minor charts. In the fixed F=(diag(-1,0,1),E12+E23,E31) slice, the rankT2 twelve-variable description is available, but the Cv=0 cyclic subchart and the entire specified five-parameter sparse family are excluded. Use other rankT2 inputs, rankT1 fibers of length1/2, or change F instead of repeating these ansatzes. The known nonfinite boundary has no affine-line deformation into Frobenius; its exact second-order liftability scheme is available for nonlinear work but higher obstructions are undecided. Check finite edges, stability and exclusion from known charts separately, then apply head/Ext. Known smooth finite seeds do not supply an escape from their established component by ordinary local deformation. Full moving-certificate coverage and the independent geometric seven-profile handoff remain open.",
     "parallel_read_first": [
+      "sections/marked_completion_frobenius.tex",
       "research/notes/finite_edge_completion_search.tex",
       "sections/finite_edge_completion_moment.tex",
+      "scripts/check_marked_completion_frobenius.py",
       "sections/head_linear_resolutions.tex",
-      "scripts/check_binary_first_failure.py",
-      "research/notes/moving_family_certificates.tex",
-      "sections/moving_filtration_growth.tex"
+      "research/notes/moving_family_certificates.tex"
     ]
   },
   "execution_policy": {
