@@ -82,21 +82,25 @@ def chart(cone, slope, meeting):
     for orders, rank in [({2}, 2), ({4}, 2), ({2, 4}, 3 if meeting or slope == int(not cone) else 4)]:
         assert matrix([[f[key] for f in w] for key in terms if sum(key) in orders]).rank() == rank
     assert matrix([[f[key] for f in w] for key in terms]).rank() == 4
-    return w, y, jets
+    return w, h, y, jets
 
 
 def symmetric_solutions(w, y):
-    products = [multiply(f, multiply(w[i], w[j])) for f in y for i, j in QUADS]
+    quads = list(combinations_with_replacement(range(len(w)), 2))
+    pairs = list(combinations_with_replacement(range(len(y)), 2))
+    block = len(quads)
+    width = block*len(pairs)
+    products = [multiply(f, multiply(w[i], w[j])) for f in y for i, j in quads]
     coefficients = [[f.get(key, 0) for f in products] for key in sorted(set().union(*products))]
     rows = []
-    for axis in range(6):
+    for axis in range(len(y)):
         for coeff in coefficients:
-            row = [0]*210
-            for j in range(6):
-                offset = 10*SLOTS[axis, j]
-                row[offset:offset+10] = coeff[10*j:10*j+10]
+            row = [0]*width
+            for j in range(len(y)):
+                offset = block*pairs.index(tuple(sorted((axis, j))))
+                row[offset:offset+block] = coeff[block*j:block*(j+1)]
             rows.append(row)
-    return kernel(rows, 210)
+    return kernel(rows, width)
 
 
 def contract(solutions, jet):
@@ -163,7 +167,7 @@ def quartic_rank(vector):
 def verify():
     for cone in (False, True):
         for slope, meeting in [(3, False), (3, True), (int(not cone), False)]:
-            w, y, jets = chart(cone, slope, meeting)
+            w, _, y, jets = chart(cone, slope, meeting)
             solutions = symmetric_solutions(w, y)
             assert len(solutions) == (12 if slope == int(not cone) else 11)
             a, b, c, d = [contract(solutions, jet) for jet in jets]
