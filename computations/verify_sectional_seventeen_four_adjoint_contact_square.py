@@ -14,3 +14,7 @@ assert [binary.subs({u:x,v:y}) for x,y in ((1,0),(0,1),(1,1))] == [a**2,b**2,c**
 signs = sp.prod(c-ep*a-eq*b for ep,eq in product((1,-1), repeat=2))
 assert sp.expand(sp.discriminant(binary,u) - v**2*signs) == 0
 print("Verified the symmetric quadratic divided difference and the four sign planes.")
+
+# Opposite choices on the two distinct transverse directions force a mixed term.
+A, B, X, Y = sp.symbols("A B X Y")
+assert sp.expand((A*X-B*Y)**2 - (A*X+B*Y)**2) == -4*A*B*X*Y

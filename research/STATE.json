@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1273,
+  "version": 1274,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12285,10 +12285,28 @@
     {
       "id": "sectional_seventeen_four_adjoint_contact_square",
       "status": "proved_under_stated_hypotheses",
-      "statement": "In both special planes the quadratic polar at every old point of the corresponding terminal line is a square up to scalar, for either generic corank on the contact conic. The two old lines lie in distinct sign planes. The opposite form at their common exterior node has rank one or three and is singular at its marked input.",
+      "statement": "Both contact polars are squares on their planes, with opposite signs on the two old lines. The opposite quadratic at their common node has rank exactly three with unique vertex the marked input.",
       "proof": "sections/sectional_seventeen_four_adjoint_contact_square.tex",
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_contact_square.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_no_three_single_pair",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Three adjoint singularities and the centre partition (2,1,1) are incompatible. A putative vertex must receive the mandatory secant; both its possible contraction graphs then have negative residual pencil square.",
+      "proof": "sections/sectional_seventeen_four_adjoint_no_three_single_pair.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_no_three_single_pair.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_no_four_double_pair",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Four adjoint singularities and the centre partition (2,2) are incompatible. The two opposite double plane cuts on the Cayley cubic and the terminal jets exclude all four positions of the compulsory line and distinguished prior relative to the axis plane.",
+      "proof": "sections/sectional_seventeen_four_adjoint_no_four_double_pair.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_no_four_double_pair.py"
       ]
     }
   ],
@@ -12358,7 +12376,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "aff07fe18982bac6f0289cdf628667802b09bbcb",
+  "reviewed_source_commit": "37ca0205763bdb574d2fd8fd0570f42e07740476",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12367,15 +12385,14 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the exterior-node local model and opposite quadratic ranks to test existence of the complementary twisted cubics. Independently eliminate placements in the one-pair and four-node strata; retain general AS regularity and indexed coverage as open.",
+    "immediate_next_action": "Resolve the four-node one-pair interior placements. On the three-node two-pair stratum test the rank-three opposite form and symmetric lift against the cubic kernel and twenty marks. Retain the general four-window AS recognition and coverage obligations.",
     "read_first": [
-      "sections/sectional_seventeen_four_adjoint_contact_square.tex",
-      "sections/sectional_seventeen_four_adjoint_six_local_terminal.tex",
-      "sections/sectional_seventeen_four_adjoint_shared_pair.tex",
-      "sections/sectional_seventeen_four_adjoint_six_prior.tex"
+      "sections/sectional_seventeen_four_adjoint_no_four_double_pair.tex",
+      "sections/sectional_seventeen_four_adjoint_no_three_single_pair.tex",
+      "sections/sectional_seventeen_four_adjoint_contact_square.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four, the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational, and sectional normalization genus two is excluded for all normal cubic kernels. In the genus-four double-centre Du Val cubic-kernel stratum, both rank-one axes are nonfinite; only three or four adjoint singularities and the short centre partitions (2,2),(2,1,1) remain. Long chains and every contracted adjoint conic are excluded. At three adjoint singularities the common axis vertex is nonfinite. Its sources and the remaining short-chain configurations require analysis. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests, while rank-ten residual rank two permits new curve corridors. Full all-degree recognition, indexed coverage, periods, components and degenerations remain open. In the three-singularity two-free-pair stratum exactly six distinct nonfinite values are necessary. All three adjoint singularity values are exterior. The B-prior gives the vertex; the only other interior value is either the A-prior or the compulsory line. The six-value stratum has a unique candidate placement: the A-prior maps into the axis plane off both axes, the B-prior maps to the vertex and all adjoint singularities are nodes. Complementary twisted-cubic plane models give a double residual terminal line and put a distinguished exterior node on the line from the vertex to the compulsory-line value. In the three-node two-pair candidate, both planes through the marked exterior terminal line and an axis contain double smooth conics. The exterior node has a doubled-plane branch and a separate smooth sheet. Symmetry forces square polars on both old lines and a singular opposite quadric at their common node.",
-    "state_of_claim": "In the three-node two-pair candidate, both planes through the marked exterior terminal line and an axis contain double smooth conics. The exterior node has a doubled-plane branch and a separate smooth sheet. Symmetry forces square polars on both old lines and a singular opposite quadric at their common node.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four, the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational, and sectional normalization genus two is excluded for all normal cubic kernels. In the genus-four double-centre Du Val cubic-kernel stratum, both rank-one axes are nonfinite; only three or four adjoint singularities and the short centre partitions (2,2),(2,1,1) remain. Long chains and every contracted adjoint conic are excluded. At three adjoint singularities the common axis vertex is nonfinite. Its sources and the remaining short-chain configurations require analysis. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests, while rank-ten residual rank two permits new curve corridors. Full all-degree recognition, indexed coverage, periods, components and degenerations remain open. In the three-singularity two-free-pair stratum exactly six distinct nonfinite values are necessary. All three adjoint singularity values are exterior. The B-prior gives the vertex; the only other interior value is either the A-prior or the compulsory line. The six-value stratum has a unique candidate placement: the A-prior maps into the axis plane off both axes, the B-prior maps to the vertex and all adjoint singularities are nodes. Complementary twisted-cubic plane models give a double residual terminal line and put a distinguished exterior node on the line from the vertex to the compulsory-line value. In the three-node two-pair candidate, both planes through the marked exterior terminal line and an axis contain double smooth conics. The exterior node has a doubled-plane branch and a separate smooth sheet. Symmetry forces square polars on both old lines and a singular opposite quadric at their common node. Only the three-node two-pair and the four-node one-pair strata remain in the degree-seventeen genus-four adjoint double-centre window. The opposite quadratic form at the distinguished exterior node in the three-node stratum has rank exactly three and its vertex is the node value.",
+    "state_of_claim": "Only the three-node two-pair and the four-node one-pair strata remain in the degree-seventeen genus-four adjoint double-centre window. The opposite quadratic form at the distinguished exterior node in the three-node stratum has rank exactly three and its vertex is the node value.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
