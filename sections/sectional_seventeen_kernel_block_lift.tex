@@ -1,0 +1,263 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-01 / v1
+\section{固定核列の行関係と三行対称ブロック}
+\label{sec:sectional-seventeen-kernel-block-lift}
+
+本節では対称持上げの係数条件を、固定核列の行関係と、別母数チャートの
+自由な関係加群へ分ける。最初の二命題は整な八次入力像を仮定する。
+従って像の次数や整性を未確認の係数点への無条件の排除ではない。
+以下の体$\Bbbk$は代数閉体、標数零とする。
+
+\begin{proposition}\label{prop:sectional-seventeen-four-row-relations}
+$S=\Bbbk[X_0,X_1,X_2,X_3]$, $R=\Bbbk[x,y,z]$とし、
+四次式$F=(F_0,F_1,F_2,F_3)$の像の閉包が整な八次曲面$Y$であるとする。
+$\varphi:S\to R$, $X_i\mapsto F_i$と書けば、
+$\ker\varphi=(G)$で$G$は既約八次式である。
+非零の三次式列$k=(k_0,k_1,k_2,k_3)^t$を固定し、
+\[
+ \mathcal R_2(F,k)=
+ \left\{(a_0,a_1,a_2,a_3)\in S_2^4:
+       \sum_{i=0}^3a_i(F)k_i=0\right\}
+\]
+とする。対称四行二次行列$N$が
+\begin{equation}\label{eq:kernel-block-lift-assumptions}
+ N(F)k=0,\qquad \det N\ne0
+\end{equation}
+を満たすなら、$\det N=cG$、$c\in\Bbbk^\times$であり、
+$\mathcal R_2(F,k)$は$N$の四行を基底とする。
+特に$\dim\mathcal R_2(F,k)=4$であり、この次元が四以外の層は
+式\eqref{eq:kernel-block-lift-assumptions}を満たす持上げを持たない。
+\end{proposition}
+
+\begin{proof}
+$k\ne0$より$\det N(F)=0$なので$\det N\in(G)$である。
+両者の次数は八で、$\det N\ne0$から$\det N=cG$を得る。
+$N$の三次小行列式の少なくとも一つは零でない。その次数は六なので
+$(G)$に属さず、$A=S/(G)$の分数体上で$N$の階数は三である。
+
+$M=\operatorname{coker}(N:S^4\to S^4)$と置く。
+恒等式$N\operatorname{adj}N=cG I_4$より$M$は$A$加群である。
+写像
+\[
+ M\longrightarrow A^4,\qquad
+ [v]\longmapsto\operatorname{adj}N\,v\pmod G
+\]
+は単射である。実際、$\operatorname{adj}N\,v=G w$なら
+$cGv=GNw$であり、整域$S$で$G$を消して$v=N(w/c)$を得る。
+従って$M$は整域$A$上の捩れのない階数一加群である。
+
+対称性と$N(F)k=0$により
+\[
+ S^4\longrightarrow R,\qquad v\longmapsto v(F)^t k
+\]
+は$M$を経由する。この$A$線形写像は$k\ne0$により非零である。
+$A\hookrightarrow R$なので、$A$の分数体へ局所化した後も非零であり、
+階数一の$M$上では単射である。局所化前の核は捩れ部分加群に含まれ、
+$M$の捩れがないことから零である。
+従って全ての多項式関係$v(F)^t k=0$は$N$の列で生成される。
+$N$は$S$上単射で二次斉次なので、$v\in S_2^4$なら
+$v=Nb$の係数$b$は定数である。対称性により、これが主張の四行基底となる。
+\end{proof}
+
+\begin{proposition}\label{prop:sectional-seventeen-full-coefficient-unique-lift}
+前命題の仮定の下で、さらに
+\[
+ N=\sum_{0\le i\le j\le3}X_iX_jN_{ij}
+\]
+の十個の対称係数行列$N_{ij}$が
+$\operatorname{Sym}_4(\Bbbk)$を張るとする。
+このとき$N'(F)k=0$を満たす対称四行二次行列$N'$の空間は
+$\Bbbk N$に等しい。ここでは$N'$の行列式が非零であることを仮定しない。
+\end{proposition}
+
+\begin{proof}
+前命題により$N'=CN$となる定数行列$C$が一意に存在する。
+両行列の対称性から$CN=NC^t$であり、係数を比較すれば
+$CT=TC^t$が全ての$T\in\operatorname{Sym}_4(\Bbbk)$について成立する。
+$T=I_4$から$C=C^t$、対角の行列単位から$C$は対角行列である。
+さらに$T=E_{ij}+E_{ji}$、$i\ne j$を使うと全ての対角成分が等しい。
+従って$C$はスカラーである。
+\end{proof}
+
+\begin{corollary}\label{cor:sectional-seventeen-constant-symmetrizer-test}
+命題\ref{prop:sectional-seventeen-four-row-relations}の$F,k,Y$を固定する。
+式\eqref{eq:kernel-block-lift-assumptions}と係数階数十を満たす対称持上げの
+存在は、次の有限な判定に等しい。
+まず$\dim\mathcal R_2(F,k)=4$を確認し、その行基底を四行二次行列$M(X)$に並べる。
+次に$\det M\ne0$を確認する。最後に定数行列の空間
+\[
+ \mathcal L(M)=
+ \{C\in\operatorname{Mat}_4(\Bbbk):CM=M^tC^t\}
+\]
+が一次元であり、その生成元$C_0$が可逆で、$C_0M$の係数階数が十であることを確認する。
+この判定を通れば$N=C_0M$が求める持上げである。
+
+定数未知数はさらに十個にできる。
+$\det M(\xi)\ne0$となる$\xi\in\Bbbk^4$を一つ取り、
+$M=\sum X_iX_jM_{ij}$, $T_{ij}=M(\xi)^{-1}M_{ij}$と置けば、
+$\mathcal L(M)$は次の対称定数行列の解空間と線形同型である。
+\begin{equation}\label{eq:kernel-block-constant-ten-test}
+ B_0=B_0^t,\qquad B_0T_{ij}=T_{ij}^tB_0\quad(0\le i\le j\le3).
+\end{equation}
+対応は$B_0=CM(\xi)$、$C=B_0M(\xi)^{-1}$である。
+\end{corollary}
+
+\begin{proof}
+必要性では、最初の命題から$M$と$N$は可逆な定数行列で結ばれ、
+$\det M\ne0$となる。$C\mapsto CM$は単射であるから、
+前命題の射影的一意性が$\dim\mathcal L(M)=1$を与える。
+逆に判定を通れば$N=C_0M$は対称で$N(F)k=0$を満たし、
+$\det N\ne0$、係数階数十である。最初の命題と同じ次数の議論で
+$\det N$は$G$の非零定数倍となる。
+
+$\Bbbk$は無限体なので、$\det M\ne0$なら指定した$\xi$が存在する。
+$CM$が対称なら、その$\xi$での値$B_0=CM(\xi)$は対称であり、
+各係数の対称性は$B_0T_{ij}=T_{ij}^tB_0$に等しい。
+逆も係数ごとに同じ等式から従う。
+\end{proof}
+
+この判定は四十個の$F_iF_jk_h$の関係空間を求めた後に適用する。
+関係空間が四次元という条件を一般点の計算で代用せず、その次元が跳ぶ層も
+整な八次像と非零行列式の仮定の下で一様に除く。
+これは対称持上げと係数階数の判定であり、二十印や全次数AS条件の十分性ではない。
+
+\begin{lemma}\label{lem:sectional-seventeen-distinct-free-kernel-syzygies}
+命題\ref{prop:sectional-seventeen-contracted-distinct-lift}の
+$\gamma\ne a$チャートで、記号を
+\[
+ \begin{split}
+ k_0={}&x(z-\rho_1x)(z-\rho_2x)+yz^2
+          +a xyz+b y^2z+c x^2y+dxy^2,\\
+ (k_1,k_2,k_3)={}&y\bigl(x^2,xy,(x+y)z\bigr)
+ \end{split}
+\]
+とする。一次式列
+\[
+ r=\begin{pmatrix}
+ \rho_1\rho_2x+cy-(\rho_1+\rho_2)z\\
+ dy+(a-b)z\\ z+by
+ \end{pmatrix}
+\]
+と四行三列の一次行列
+\begin{equation}\label{eq:sectional-seventeen-explicit-kernel-hb}
+ H=\begin{pmatrix}
+ y&0&0\\
+ -r_1&-y&-z\\
+ -r_2&x&-z\\
+ -r_3&0&x
+ \end{pmatrix}
+\end{equation}
+を置く。このとき$H$の三列は$R$上の$k$の全関係加群の自由基底である。
+すなわち
+\[
+ \ker(k^t:R^4\to R)=HR^3,\qquad H:R^3\to R^4\text{ は単射}
+\]
+である。また、行番号を$0,1,2,3$とした符号付き最大小行列式は
+\begin{equation}\label{eq:kernel-hb-maximal-minors}
+ (-1)^i\det H_{\widehat i}=-k_i\qquad(0\le i\le3)
+\end{equation}
+を満たす。これらは$\rho_1=\rho_2$の場合を含む全係数で成立する。
+\end{lemma}
+
+\begin{proof}
+$q=(x^2,xy,(x+y)z)^t$と書くと、直接展開により$k_0=q^tr$である。
+従って$k^tH=0$を得る。全関係を生成することを示す。
+$v=(v_0,v_1,v_2,v_3)^t$が$k^tv=0$を満たせば、
+$y\nmid k_0$より$v_0=y\eta$と書ける。
+$w=(v_1,v_2,v_3)^t+\eta r$と置けば$q^tw=0$である。
+これを$x$で割った剰余から$x\mid w_3$を得るので$w_3=x\tau$とする。
+元の式を$x$で割ると
+\[
+ x(w_1+z\tau)+y(w_2+z\tau)=0.
+\]
+$x,y$は互いに素なので、一意な$\sigma\in R$により
+\[
+ w_1=-y\sigma-z\tau,\qquad
+ w_2=x\sigma-z\tau,\qquad w_3=x\tau
+\]
+と書ける。従って$v=H(\eta,\sigma,\tau)^t$である。
+$\eta=v_0/y$、$\tau=w_3/x$、$\sigma=(w_2+z\tau)/x$の順に一意なので
+$H$は単射でもある。式\eqref{eq:kernel-hb-maximal-minors}は
+各三次小行列式を展開すれば得られる。
+\end{proof}
+
+\begin{proposition}\label{prop:sectional-seventeen-kernel-three-block}
+前補題の核列$k$と行列$H$を固定する。
+対称四行行列$\mathcal M\in\operatorname{Mat}_4(R_8)$が
+$\mathcal M k=0$を満たすことと、一意な
+$B\in\operatorname{Sym}_3(R_6)$により
+\begin{equation}\label{eq:sectional-seventeen-kernel-block-factorization}
+ \mathcal M=HBH^t
+\end{equation}
+と書けることは同値である。
+
+$J=I_3(H)=(k_0,k_1,k_2,k_3)$と置く。$V(J)$の外では
+$\operatorname{rank}\mathcal M=\operatorname{rank}B$である。
+$H$の任意の三行小行列式$\Delta$について、$j=1,2,3$に対し
+\begin{equation}\label{eq:kernel-block-local-determinantal-ideals}
+ I_j(\mathcal M)R_\Delta=I_j(B)R_\Delta,
+ \qquad
+ I_j(\mathcal M):J^\infty=I_j(B):J^\infty
+\end{equation}
+が成立する。さらに、飽和を取る前から
+\begin{equation}\label{eq:kernel-block-adjugate}
+ \operatorname{adj}\mathcal M=(\det B)\,kk^t
+\end{equation}
+である。
+\end{proposition}
+
+\begin{proof}
+$\mathcal M$は対称なので、その各列は$k$の関係である。
+前補題の自由基底により、一意な$A\in\operatorname{Mat}_{3\times4}(R_7)$で
+$\mathcal M=HA$と書ける。$H$は単射なので
+$0=\mathcal Mk=HAk$から$Ak=0$となる。
+今度は$A$の各行に前補題を適用し、一意な$B\in\operatorname{Mat}_3(R_6)$で
+$A=BH^t$と書く。対称性から$H(B-B^t)H^t=0$である。
+$R$の分数体上で$H$は階数三なので、左逆行列とその転置を掛けて$B=B^t$を得る。
+逆は$H^tk=0$から直ちに従い、一意性も自由基底の一意性から従う。
+
+$\Delta=\det H_I$を可逆にした環上では、行の抽出行列を$E_I$とすると
+$L=H_I^{-1}E_I$が$LH=I_3$を満たす。
+従って$\mathcal M=HBH^t$と$B=L\mathcal ML^t$が同時に成立する。
+各積の小行列式へCauchy--Binet公式を適用すると、局所化した
+$I_j(\mathcal M),I_j(B)$は互いに含まれ、等しい。
+これらの開集合は$\operatorname{Spec}R\setminus V(J)$を覆うので、
+$J$による飽和の等式も従う。点の剰余体上の同じ左逆行列から階数の等式を得る。
+
+最後に$\mathcal M$から一行一列を除いた三行行列は
+$H_{\widehat i}B H_{\widehat j}^t$という三行行列の積である。
+その行列式は$\det H_{\widehat i}\det B\det H_{\widehat j}$であり、
+式\eqref{eq:kernel-hb-maximal-minors}の符号を代入すると
+式\eqref{eq:kernel-block-adjugate}になる。
+\end{proof}
+
+\begin{corollary}\label{cor:sectional-seventeen-kernel-block-lift-test}
+別母数チャートの入力$F$が整な八次曲面を像とするとする。
+$E=\langle F_iF_j:0\le i\le j\le3\rangle\subset R_8$は十次元である。
+対称持上げ$N$で$N(F)k=0$を満たすものと、
+$B\in\operatorname{Sym}_3(R_6)$で$HBH^t$の全成分が$E$に属するものとは一対一に対応する。
+対応は$N(F)=HBH^t$であり、$E$への所属は$B$の係数への線形条件である。
+この対応の下で核基点の外の階数一以下の条件は三行行列$B$の二次小行列式で判定できる。
+\end{corollary}
+
+\begin{proof}
+$\ker\varphi=(G)$には二次式がないので$S_2\to R_8$は単射であり、
+像$E$は十次元である。各成分を$E$から$S_2$へ一意に戻す操作と、
+前命題の一意な分解が逆対応を与える。階数条件は
+式\eqref{eq:kernel-block-local-determinantal-ideals}による。
+\end{proof}
+
+$B$には六次式六個、計$6\binom82=168$個の係数があるため、
+この分解自体は元の百係数より未知数を減らす操作ではない。
+その役割は固定核条件を自動的に満たし、階数一条件と余因子を三行の対称行列へ移すことである。
+$J$の零点上や入力$F$の基点には別の検査が必要であり、
+上の飽和だけで全ての入力印を数えたことにはならない。
+この自由基底と三行分解はここに記した$\gamma\ne a$の核列に対するもので、
+$\gamma=a$の核列へ無条件に適用しない。
+
+\paragraph{検証範囲.}
+命題の証明は上の多項式加群と小行列式の議論による。
+付属の\texttt{scripts/check\_kernel\_block\_lift.py}は、
+明示核列・自由基底の積と符号、余因子公式の多項式恒等式、および
+全対称係数空間に対する定数対称化条件の解がスカラーに限ることを厳密演算で確認する。
+係数空間の残余閉集合の全解や二十印の存在は、この節では判定していない。

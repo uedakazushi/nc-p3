@@ -1,4 +1,13 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v22
+# 依存・一次文献・証明位置 — 2026-12-01 / v23
+
+## 正規一次旗と Nakayama 軌道
+
+2026-12-01 に Zhou–Shen–Lu, *Skew Calabi–Yau property of normal extensions*, arXiv:1709.09292v1 (2017), https://arxiv.org/pdf/1709.09292 の本文を確認した。
+Definition 2.1 は右捩れの規約、Proposition 2.3(2),(3) は Nakayama 自己同型の中心性と正規正則元の固有元性、Theorem 3.1 と Proposition 3.6 は正規拡大と商の Nakayama 公式を与える。
+商の自己同型は ambient なものに正規化自己同型を合成するため、第一段の保存を旗全体の保存へ延長しない。
+適用仮定、一般の商の捩れ同型、有限巡回旗・五加群例、δ の極端性と周期加群必要条件、無限軌道の量子例は `research/notes/normal_flag_filtration.tex` に置く。
+全反復の整数・有理数行列恒等式は `scripts/check_beilinson_filtration.py` で再現できる。実 filtration と極端性は本文の証明による。これらの応用の新規性は未確認である。
+
 
 ## 相対完全二次曲線と量子枝の実証明書
 

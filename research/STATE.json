@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1244,
+  "version": 1245,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11707,6 +11707,42 @@
       "verification": [
         "computations/verify_sectional_seventeen_normal_cubic_no_two.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_degree_three_fibres",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the remaining degree-seventeen reduced four-finite-edge integral-octic genus-two contracted-end A3/A4 models, every horizontal curve has positive input degree and there are at most two vertical contracted values outside the conductor line. A degree-three plane family has incidence image cut out in P1 x P3 by bidegrees (3,1) and (2,2). Its good rank-one marks lie in the common zero set of three input quadrics; including possible rank-one line components, at most eight good marks occur. The total is at most 8+3+6+2=19, so degree three is excluded. All plane pencils are also excluded. Together with the current degree-five exclusion and residual-cone degree-four exclusion, normalization genus two is excluded for every normal cubic kernel in this window. Other genera and full indexed coverage remain unresolved.",
+      "proof": "sections/sectional_seventeen_degree_three_fibres.tex",
+      "verification": [],
+      "verification_scope": "Full new proof logically reviewed, including relative Cartier equation, common-plane points, quadrics with line components, horizontal multisections and vertical fibre classes. Direct dependency statements on rank-one curves were checked; their full proofs and existing computation certificates were not independently re-audited. No formal verification."
+    },
+    {
+      "id": "sectional_seventeen_plane_degree_coefficients",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In both contracted-end plane coefficient charts, the signed maximal minors of the z^2,z,1 coefficient matrix are x^2 y^2 times four quintics Psi, with Psi_0=VD and Psi_1=-UD for a cubic D. When D is nonzero the common factor is gcd(D,Psi_2,Psi_3), and e=5-deg gcd. The current degree-five exclusion leaves actual windows with common-factor degree one, evaluation defect length one and conductor-axis divisor length two. The parameters whose planes contain the conductor line form the divisor D/gcd, of length e-2. This is an exact degree test and a necessary branch restriction, not an AS existence criterion. As intermediate conditions for the now-excluded degree five, beta*tau=0; the satellite pair further requires beta=0 and a nonaligned tangent. If the aligned tangent actually gives a degree-one exterior line, the fixed residual supplies the stated divisibility constraints on D. The degree-four window is now excluded by the residual-cone theorem; these intermediate conditions and identities are retained as tools, not an open genus-two branch.",
+      "proof": "sections/sectional_seventeen_plane_degree_coefficients.tex",
+      "verification": [
+        "scripts/check_plane_degree_coefficients.py"
+      ],
+      "verification_scope": "Exact symbolic signed-minor identities and C*Psi=0 for both charts, plus logical review. No full parameter elimination, AS verification or formal proof."
+    },
+    {
+      "id": "sectional_seventeen_kernel_block_lift",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For an integral octic input image and a nonzero-determinant symmetric quadratic lift with fixed cubic kernel, the quadratic row-relation space has dimension exactly four. Full ten-dimensional coefficient span makes the lift projectively unique; a constant symmetric ten-variable linear test with invertibility and coefficient rank recognizes it. In the distinct-parameter chart all kernel syzygies have the displayed free basis H and the pulled-back matrix uniquely equals H B H^t with symmetric sextic 3-by-3 B; ranks and saturated minor ideals agree away from the kernel base ideal. These are conditional lift tests, not AS existence or global coverage.",
+      "proof": "sections/sectional_seventeen_kernel_block_lift.tex",
+      "verification": [
+        "scripts/check_kernel_block_lift.py"
+      ]
+    },
+    {
+      "id": "normal_flag_finite_filtration",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For known noetherian Koszul AS-regular four-dimensional graded algebras, a Nakayama-invariant normal linear regular flag gives four actual filtration modules; finitely permuted flags also give a finite certificate, with an explicit five-module non-diagonal example. Under the standard four-vertex Cartan matrix, any finite fixed-module filtration certificate requires a nonzero periodic module of dimension n(1,1,1,1). A delta-dimensional module with infinite inverse-Serre orbit cannot lie in its filtration closure. An explicit quantum flag has this obstruction, while another flag of the same algebra has a four-module certificate. Four finite-type families describe the moving flag; no general finite AS recognition is asserted.",
+      "proof": "research/notes/normal_flag_filtration.tex",
+      "verification": [
+        "scripts/check_beilinson_filtration.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11770,7 +11806,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "5f06c26a50a1cf43bd7c08dad1347a4023600454",
+  "reviewed_source_commit": "f876beb838d5d44abc3941e789dbf197fc4dc34a",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",

@@ -1,0 +1,136 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{平面族の次数四・五を判定する二変数式}
+\label{sec:sectional-seventeen-plane-degree-coefficients}
+残る二次数を、平面の四次入力から直接判定する。
+ここで得るのは候補に課す必要条件とその正確な次数分岐であり、
+対称持上げ、二十印、AS正則性の十分条件ではない。
+
+\begin{proposition}\label{prop:contracted-plane-degree-quintics}
+節\ref{sec:sectional-seventeen-contracted-symmetric-lift},
+\ref{sec:sectional-seventeen-contracted-distinct-lift}の係数チャートを考える。
+母数を$[x:y]$、元の平面座標を$[x:y:z]$とし、
+$\alpha=(y=0)$、$\gamma=(x=0)$とする。
+導手上の二次式を$U,V$とし、$V=yv$、$\gcd(U,V)=1$、$U(x,0)=x^2$と規格化する。
+母数一致では$U=x^2,V=y^2+\beta xy$、別母数では
+$U=(x+y)^2,V=y^2+\beta y(x+y)$である。
+$\sigma=r_1+r_2$、$\tau=r_1r_2$と置き、二次式$a_0,a_1$と一次式$b_0,b_1,b_2,b_3$を使って
+\[
+\begin{aligned}
+ a_i&=d_iU+e_iV\quad(i=2,3),\\
+ A_0&=-\sigma x^3+ya_0,\qquad B_0=\tau x^2+yb_0,\\
+ F_0&=Uz^2+A_0z+x^2B_0,\\
+ F_1&=Vz^2+ya_1z+x^2yb_1,\\
+ F_i&=y(a_i z+x^2b_i)\quad(i=2,3)
+\end{aligned}
+\]
+と書く。母数一致の$F_2=yx^2l$は$d_2=l_z,e_2=0$、$b_2=l_xx+l_yy$という部分に当たる。
+次の三次式と四つの五次式を定める。
+\[
+\begin{aligned}
+ D&=a_2b_3-a_3b_2,\\
+ \Psi_0&=VD,\qquad \Psi_1=-UD,\\
+ \Psi_2&=U(a_1b_3-a_3b_1)-v(A_0b_3-a_3B_0),\\
+ \Psi_3&=-U(a_1b_2-a_2b_1)+v(A_0b_2-a_2B_0).
+\end{aligned}
+\]
+一般母数の入力二次曲線が平面を張ると仮定する。
+四つの$\Psi_i$の最大共通因子を$G$とすれば、入力平面族は原始列
+$\Phi=(\Psi_0,\Psi_1,\Psi_2,\Psi_3)/G$であり、
+\[
+                            e=5-\deg G.
+\]
+$D\ne0$なら
+\[
+                   G=\gcd(D,\Psi_2,\Psi_3)
+\]
+と計算できる。全ての最大共通因子は非零定数倍を除いて取る。
+\end{proposition}
+\begin{proof}
+$z^2,z,1$の係数を並べた行列は
+\[
+ C(x,y)=
+ \begin{pmatrix}
+ U&V&0&0\\
+ A_0&ya_1&ya_2&ya_3\\
+ x^2B_0&x^2yb_1&x^2yb_2&x^2yb_3
+ \end{pmatrix}.
+\]
+その符号付き三行小行列式を$\Delta_i=(-1)^i\det C_{\widehat i}$とする。
+最後の行から$x^2$を取り出せる。また$F_1,F_2,F_3$の列は全て$y$で割れるので、
+どの三行小行列式にも$y^2$が現れる。直接の展開により
+\[
+                  (\Delta_0,\ldots,\Delta_3)=x^2y^2(\Psi_0,\ldots,\Psi_3).
+\]
+一般母数で$C$は階数三だから、この非零列が四入力間の唯一の線形関係を与える。
+最大共通因子を除いた二変数斉次列には共通零点がなく、
+その次数は平面族の母数写像の次数である。従って$e=5-\deg G$。
+最後の等式は$\gcd(U,V)=1$から$\gcd(VD,UD)=D$となることによる。
+\end{proof}
+
+\begin{corollary}\label{cor:contracted-plane-degree-zero-one-gcd}
+系\ref{cor:contracted-smooth-centre-plane-four-five}の実在窓では$D\ne0$である。
+さらに定理\ref{thm:sectional-seventeen-contracted-no-five}を合わせると
+\[
+                     e=4,\qquad \deg\gcd(D,\Psi_2,\Psi_3)=1
+\]
+に限られる。
+さらに導手直線$L=(X_2=X_3=0)$を含む入力平面の母数因子は
+\[
+                         R=\operatorname{div}(D/G),\qquad \deg R=e-2.
+\]
+従って残る次数四では長さ二であり、重根もこの長さに含む。
+\end{corollary}
+\begin{proof}
+$D=0$なら$\Psi_0=\Psi_1=0$で、全平面が$L$を含む。
+これは非鉛筆性に反する。次数は前命題と上記の次数五排除から従う。
+平面が$L$を含む条件は$\Phi_0=\Phi_1=0$である。
+$(U,V)$は母数直線の各局所環で単位イデアルを生成するため、
+この共通零因子はスキームとして$D/G$の零因子に等しい。
+\end{proof}
+
+定理\ref{thm:sectional-seventeen-normal-cubic-no-two}により、上の次数四も実在窓には現れない。
+本節の係数恒等式と条件は、種数二排除の中間結果・他の模型へ応用する計算道具として保持する。
+
+\paragraph{次数五の排除に用いる中間条件。}
+次の条件は排除済みの次数五に対するもので、残る次数四へは課さない。
+\begin{corollary}\label{cor:contracted-five-coefficient-branches}
+次数五では$G=1$に加えて$\beta\tau=0$が必要である。
+$\alpha$が繊維方向の無限近対$r_1=r_2=r$なら、さらに
+$\beta=0$かつ$r\ne0$である。
+固有二点型で整列接線$C_*=(z=0)$が実際に外部三点直線$R_*$を
+次数一で覆う場合、同直線の固定二次残余を$U_{R_*}$とすると
+\[
+ \beta\ne0\Longrightarrow y\mid D,\qquad
+ \beta=0\Longrightarrow U_{R_*}\mid D
+\]
+も必要である。後二条件には、指定した切断が一重被覆を与える仮定が必要である。
+\end{corollary}
+\begin{proof}
+両チャートで$\alpha=(y=0)$における導手二重被覆$[U:V]$の分岐条件は
+$\beta=0$であり、指定接線が固有中心を通る条件は$\tau=r_1r_2=0$である。
+従って定理\ref{thm:sectional-seventeen-contracted-five-branch}が最初の条件を与える。
+定理\ref{thm:sectional-seventeen-contracted-simple-cover}は無限近対で$r=0$を排除する。
+同定理による固有二点型の一重被覆では、固定二母数は$2[\alpha]$である。
+平面族の五次式$P(t,X)=\sum_i\Psi_i(t)X_i$を$R_*$に制限すると、
+固定二次残余と長さ三の逆像により
+\[
+ P|_{R_*}=U_{R_*}\,y^2\ell_{R_*}
+\]
+と書ける。ここで$\ell_{R_*}$は可動一重被覆のグラフを定める双一次式である。
+$R_*\cap L=T(\alpha)=[1:0:0:0]$で評価すると
+$VD=U_{R_*}y^2\ell_{R_*}(-,T(\alpha))$となる。
+$\beta\ne0$なら$V$の$y$による位数は一なので$y\mid D$。
+$\beta=0$なら$V=y^2$であり、これを消去して$U_{R_*}\mid D$を得る。
+\end{proof}
+
+\paragraph{内在的な意味と計算範囲。}
+導手の二重被覆$T\to L$を$[U:V]$とすると、各母数の平面は$T$の入力値を含むので、
+平面式の$L$への制限は必ず$(V,-U)$の倍数になる。
+その倍数の次数が$e-2$であり、上の$D/G$はこれを係数チャートで書いたものである。
+このため$\deg G$による分岐は座標や入力基底に依存しない。
+ただし$G=1$だけから窓の正則性や二十印は得られない。
+また無限遠の根や重根を落とさず、二変数斉次式の最大共通因子を使う。
+
+\path{scripts/check_plane_degree_coefficients.py}は両チャートの記号係数について、
+上の四つの小行列式恒等式と$C\Psi=0$を厳密計算で確認する。
+これは係数恒等式の検算であり、幾何的窓の実在やその全係数層の消去計算ではない。

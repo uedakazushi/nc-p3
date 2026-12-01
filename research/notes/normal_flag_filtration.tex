@@ -1,0 +1,384 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-01 / v1
+\subsection{正規一次旗の有限filtrationとNakayama軌道の障害}
+\label{sec:normal-flag-finite-filtration}
+\S\ref{sec:quantum-finite-filtration}の四加群証明書に必要なのは、
+Nakayama自己同型の対角表示ではなく、選んだ商の両側イデアルが保たれることである。
+以下では一般の正規一次旗に対する十分条件を示し、
+有限個の旗を巡回させる五加群の例と、終端点の無限軌道による障害を与える。
+既知の正則性を持つ枝に対する証明書の構成であり、
+全AS対象に正規一次旗の存在を仮定するものではない。
+正規拡大・Serre双対の既知結果の応用であり、構成の新規性は未確認である。
+
+\paragraph{既存の正規一次元の認識結果との関係。}
+公表用原稿の\path{sections/regular_normal_linear.tex}、
+\texttt{thm:regular-normal-linear}は、一つの正則な添字付き正規一次元から
+周期一構造を作り、三次元AS正則商とその中央PBW拡大を扱う。
+本節では周期一の代数を固定し、その商にさらに正規一次元を選ぶ長さ三の旗を使う。
+一つの正規一次元が存在しても、残る二段の存在は従わない。
+本節は上記の分類や、本ノートの有限filtrationによる3-representation infiniteの
+十分判定を置き換えず、その判定に実際の加群を供給する条件と限界を明らかにする。
+
+\paragraph{設定と捩れの一般公式。}
+$A$を左右noetherianな連結次数付きKoszul AS正則代数とし、
+大域次元とGorenstein parameterは四、Hilbert級数は$(1-t)^{-4}$とする。
+全加群を右加群とし、$M(a)_n=M_{n+a}$、$m*b=m\alpha(b)$を右捩れ$M_\alpha$の規約とする。
+\S\ref{sec:quantum-finite-filtration}と同じく
+\[
+ \mathcal O=\pi A,\quad T=\bigoplus_{j=0}^3\mathcal O(j),\quad
+ B=\operatorname{End}(T),\quad
+ \Phi=\mathbf R\operatorname{Hom}(T,-),\quad
+ F=\mathbf R\operatorname{Hom}_B(DB,-)[3]
+\]
+と置く。$B$の積は通常の合成で、$\Phi$の右作用は前合成による。
+$\mu$を
+$\underline{\operatorname{Ext}}_{A^e}^{4}(A,A^e)=A_\mu(4)$
+で定めるNakayama自己同型とする。
+標準双対化加群は$\omega_A=A_{\mu^{-1}}(-4)$なので、
+Beilinson型同値とSerre双対は
+\begin{equation}
+ F\Phi(\pi M)=\Phi\bigl(\pi(M_\mu)(4)\bigr)
+ \label{eq:normal-flag-serre}
+\end{equation}
+を与える。ここでは既知のAS正則性をこの同値・双対性に用いている。
+
+任意の次数付き自己同型$\alpha$と両側斉次イデアル$I$について、
+右$A$加群同型
+\begin{equation}
+ (A/I)_\alpha\xrightarrow{\sim}A/\alpha^{-1}(I),
+ \qquad \bar a\longmapsto\overline{\alpha^{-1}(a)}
+ \label{eq:normal-flag-untwist}
+\end{equation}
+がある。実際、$a$の代表元の変更は$\alpha^{-1}(I)$で消え、
+$\alpha^{-1}(a\alpha(b))=\alpha^{-1}(a)b$により右線形である。
+特に$\alpha(I)=I$なら商自身への同型になる。
+$\alpha$が各生成元をスカラー倍する仮定は不要である。
+
+\paragraph{正規一次旗による十分条件。}
+両側斉次イデアルの旗
+\[
+ \mathcal I=(I_0=0\subset I_1\subset I_2\subset I_3)
+\]
+を取り、$r=0,1,2$について$I_{r+1}/I_r$は$A/I_r$の
+一次の正規正則元$x_r$が生成すると仮定する。
+正則とは左右の乗法が単射であることをいう。
+\[
+ M_r^{\mathcal I}=A/I_r,\quad
+ \mathcal E_r^{\mathcal I}=\pi M_r^{\mathcal I}(r),\quad
+ N_r^{\mathcal I}(t)=\Phi\bigl(\mathcal E_r^{\mathcal I}(t)\bigr),\quad
+ N_r^{\mathcal I}=N_r^{\mathcal I}(0)
+\]
+と置く。
+次の二つの主張が成立する。
+\begin{enumerate}
+ \item $\mu(I_r)=I_r$が全ての$r$で成立すれば、四加群$N_r^{\mathcal I}$は
+ $B_B\in\operatorname{Filt}(N_r^{\mathcal I})$、
+ $\operatorname{Ext}_B^i(DB,N_r^{\mathcal I})=0$ $(0\le i<3)$、
+ $\operatorname{Ext}_B^3(DB,N_r^{\mathcal I})\in\operatorname{Filt}(N_r^{\mathcal I})$
+ を満たす。
+ \item $\Omega$が非空有限個のこのような旗からなり、
+ $\mathcal I\mapsto\mu^{-1}\mathcal I=(\mu^{-1}I_r)_r$で保たれるなら、
+ $\{N_r^{\mathcal I}\mid\mathcal I\in\Omega,\ 0\le r\le3\}$が同じ三条件を満たす。
+ 同型な加群は重複して数える必要がない。
+\end{enumerate}
+
+\paragraph{証明。}
+左乗法は右線形なので、各段に実際の短完全列
+\begin{equation}
+ 0\longrightarrow M_r^{\mathcal I}(-1)
+ \xrightarrow{\ell_{x_r}}M_r^{\mathcal I}
+ \longrightarrow M_{r+1}^{\mathcal I}\longrightarrow0
+ \label{eq:normal-flag-linear-cut}
+\end{equation}
+がある。正規性により余核は両側商であり、正則性により左の写像は単射である。
+右乗法を使ったときに現れる正規化自己同型の捩れは、この列には生じない。
+Hilbert級数は$(1-t)^{-(4-r)}$となり、$M_3^{\mathcal I}$は一次元の次数一部分で
+生成されるHilbert級数$(1-t)^{-1}$の代数なので$k[z]$である。
+従って$\mathcal E_3^{\mathcal I}(t)\simeq\mathcal E_3^{\mathcal I}$が全ての$t$で成立する。
+
+必要なコホモロジー消滅は、量子例のPBW基底には依存しない。
+AS--Gorenstein条件と$qgr$のExt極限表示から
+\[
+ H^q(\mathcal O(a))=0\ (q>0,\ a\ge-3),\qquad
+ H^0(\mathcal O(a))=A_a\ (a\ge-3)
+\]
+を得る。具体的には$A/A_{\ge n}$の斉次組成因子は$k(-s)$、$s\ge0$であり、
+$\operatorname{Ext}_{\operatorname{gr}A}^i(k(-s),A(a))$は
+$i=4$かつ$a+s=-4$の場合以外は零である。
+$a\ge-3$では全て零なので、$0\to A_{\ge n}\to A\to A/A_{\ge n}\to0$
+のExt列と極限表示から上式が従う。
+\eqref{eq:normal-flag-linear-cut}のコホモロジー長完全列を$r$について帰納すると
+\begin{equation}
+ H^q(\pi M_r^{\mathcal I}(a))=0\ (q>0,\ a\ge r-3),\qquad
+ H^0(\pi M_r^{\mathcal I}(a))=(M_r^{\mathcal I})_a\ (a\ge r-3)
+ \label{eq:normal-flag-cohomology}
+\end{equation}
+となる。帰納段階では$a\ge r-2$に対して$a-1\ge r-3$を使う。
+従って$t\ge0$の$N_r^{\mathcal I}(t)$は通常の加群であり、
+頂点$j$の成分とその次元は
+\[
+ N_r^{\mathcal I}(t)e_j=(M_r^{\mathcal I})_{r+t-j},\qquad
+ \dim_k N_r^{\mathcal I}(t)e_j=\binom{t+3-j}{3-r}
+\]
+である。上端が下端より小さい二項係数は零とする。
+\eqref{eq:normal-flag-linear-cut}から
+\begin{equation}
+ 0\longrightarrow N_r^{\mathcal I}(t)
+ \longrightarrow N_r^{\mathcal I}(t+1)
+ \longrightarrow N_{r+1}^{\mathcal I}(t)\longrightarrow0
+ \label{eq:normal-flag-module-cut}
+\end{equation}
+を得る。$N_3^{\mathcal I}(t)\simeq N_3^{\mathcal I}$を端とする帰納法により、
+$N_r^{\mathcal I}(t)$には$N_s^{\mathcal I}$を$\binom{t}{s-r}$回含む実filtrationがある。
+ここでは$r\le s\le3$とし、それ以外の重複度は零とする。
+また$B_B=\bigoplus_{j=0}^3N_0^{\mathcal I}(j)$なので$B$も同じ閉包に入る。
+
+\eqref{eq:normal-flag-serre}と\eqref{eq:normal-flag-untwist}から
+\begin{equation}
+ F(N_r^{\mathcal I})\simeq N_r^{\mu^{-1}\mathcal I}(4)
+ \label{eq:normal-flag-permutation}
+\end{equation}
+となる。右辺は通常の加群であり、低次Extの消滅が従う。
+固定旗なら同じ四加群の、有限個の旗を巡回するならそれらの合併の拡大閉包に入る。
+有限filtration判定により三条件が成立する。\hfill$\square$
+
+\paragraph{一段の保存から旗全体の保存は従わない。}
+Zhou--Shen--Lu, Proposition~2.3によると、連結次数付きAS正則代数の
+斉次正規正則元$x$はNakayama自己同型の固有元である。
+従って$I_1$は自動的に$\mu$で保たれる。
+しかし$x a=\tau_x(a)x$で正規化自己同型を定めると、
+商自身のNakayama自己同型は
+\begin{equation}
+ \mu_{R/(x)}=\overline{\mu_R}\circ\overline{\tau_x}
+ \label{eq:normal-flag-quotient-nakayama}
+\end{equation}
+である（同論文Theorem~3.1、Proposition~3.6）。
+本節の旗の各商は、終端の$k[z]$から正規拡大定理を逆向きに適用してもAS正則と分かる。
+次の正規元が$\mu_{R/(x)}$の固有元であっても、
+正規化自己同型$\overline{\tau_x}$がその一次元部分空間を保つとは限らないので、
+ambientな$\overline{\mu_R}$が保つとは結論できない。
+一つの旗の$\mu$軌道が$m$個なら、$N_0,N_1$は共通なので、上の構成には高々$2+2m$個で足りる。
+有限軌道は十分条件であり、旗全体の軌道が有限であることを必要条件とは主張しない。
+
+なお、正規一次正則旗と終端$k[z]$が与えられれば、既知の正規拡大定理自体が
+AS正則性の認識に使える。本節はこの既存の認識定理を新しいものとして主張しない。
+任意の有限窓から旗を作ること、全次数での正則性を一様有限に検査すること、
+旗を持たない対象を認識することは別の問題である。
+
+\paragraph{二つの旗を巡回する五加群の例。}
+$\operatorname{char}k=0$とし、
+\[
+ Q=k\langle x,y\rangle/(yx+xy),\qquad
+ A=Q[u;\sigma]\otimes_k k[z],\qquad
+ \sigma(x)=y,\quad\sigma(y)=x
+\]
+とする。ここで$u a=\sigma(a)u$、$z$は中央元である。
+$\sigma$は$Q$の自己同型であり、$A$はPBW基底$x^a y^b u^c z^d$を持つ
+noetherian二次Koszul代数で、正規拡大定理によりAS正則次元四である。
+Koszul性は二次の書換えからも確認できる。$yx\mapsto-xy$、
+$ux\mapsto yu$、$uy\mapsto xu$の唯一の本質的な三次の重なり$uyx$は、
+どちらから簡約しても$xyu$となる。$z$を右端へ送る重なりも整合するので、
+これらは二次Gr\"obner基底をなし、Koszul性が従う。
+$A/(u)=Q[z]$のNakayama自己同型は
+$x\mapsto-x,y\mapsto-y,z\mapsto z$であり、$\tau_u$は$x,y$を交換する。
+\eqref{eq:normal-flag-quotient-nakayama}により、$\mu$が$A/(u)$に誘導する自己同型は
+\[
+ \overline\mu(x)=-y,\qquad\overline\mu(y)=-x,
+ \qquad\overline\mu(z)=z.
+\]
+$\mu(u)\in k^\times u$も成り立つので、次の二つの旗を$\mu$が交換する。
+\[
+ \mathcal I_x=(0,(u),(u,x),(u,x,y)),\qquad
+ \mathcal I_y=(0,(u),(u,y),(u,x,y)).
+\]
+各段は正規正則な一次元であり、終端商は$k[z]$である。
+この結論には$\mu(u)$の具体的スカラーの計算は不要である。
+二つの旗は第零・第一・第三段を共有するので、
+\[
+ N_0,\quad N_1,\quad N_{2,x},\quad N_{2,y},\quad N_3
+\]
+の五加群が証明書になる。実filtrationの商の重複度は、例えば
+\begin{align*}
+ F(N_0)&:\quad N_0+4N_1+6N_{2,x}+4N_3,\\
+ F(N_1)&:\quad N_1+4N_{2,x}+6N_3,\\
+ F(N_{2,x})&:\quad N_{2,y}+4N_3,\\
+ F(N_{2,y})&:\quad N_{2,x}+4N_3,\\
+ F(N_3)&:\quad N_3
+\end{align*}
+と選べる。ここで右辺は直和同型ではなく、短完全列から作ったfiltrationの重複度を表す。
+$B$の重複度は$4N_0+6N_1+4N_{2,x}+N_3$と選べる。
+二つの第二段加群は、頂点$2$から$1$への$A_1$作用の核が
+それぞれ$ku+kx$、$ku+ky$なので非同型である。
+五が最小個数であるとは主張しない。
+
+\paragraph{終端点に対する有限固定加群の障害。}
+次の補題は正規旗の存在を仮定せず、本研究の標準Cartan行列を持つ切断代数に適用できる。
+$B$を大域次元三以下の有限次元四頂点代数とし、
+右射影加群の頂点別次元を列に並べたCartan行列が
+\[
+ C=\begin{pmatrix}1&4&10&20\\0&1&4&10\\0&0&1&4\\0&0&0&1\end{pmatrix}
+\]
+であるとする。$F=\mathbf R\operatorname{Hom}_B(DB,-)[3]$とする。
+有限個の非零加群$G_1,\ldots,G_s$が有限filtration判定の三条件を満たし、
+$\mathcal C=\operatorname{Filt}(G_1,\ldots,G_s)$と置く。
+このとき$\delta=(1,1,1,1)^T$を次元列に持つ$P\in\mathcal C$は
+いずれか一つの$G_i$に同型であり、$F$による同型類の軌道は有限である。
+
+\paragraph{補題の証明。}
+Serre関手$\nu=-\otimes_B^{\mathbf L}DB$は射影加群を対応する入射加群へ移す。
+入射加群の次元列の行列は$C^T$なので、$K_0$上の作用は$C^TC^{-1}$である。
+$F=\nu^{-1}[3]$より、$F$の作用行列は
+\[
+ P_F=-CC^{-T}=
+ \begin{pmatrix}
+ 35&-84&70&-20\\20&-45&36&-10\\
+ 10&-20&15&-4\\4&-6&4&-1
+ \end{pmatrix}.
+\]
+次の整数行列は行列式一であり、その列は上の旗加群の次元列である。
+\[
+ D=\begin{pmatrix}1&3&3&1\\0&1&2&1\\0&0&1&1\\0&0&0&1\end{pmatrix},
+ \qquad
+ D^{-1}=\begin{pmatrix}1&-3&3&-1\\0&1&-2&1\\0&0&1&-1\\0&0&0&1\end{pmatrix}.
+\]
+$L$を下隣接対角が一、他が零の行列とすれば、直接乗算で
+\[
+ P_FD=D(I+L)^4
+\]
+となる。従って$v=D(c_0,c_1,c_2,c_3)^T$の全ての$F$反復が通常の加群の類なら、
+全ての$m\ge0$で
+\begin{equation}
+ (P_F^m v)_3
+ =c_3+4m c_2+\binom{4m}{2}c_1+\binom{4m}{3}c_0\ge0
+ \label{eq:normal-flag-positive-polynomial}
+\end{equation}
+である。添字$3$は最終頂点を表す。
+この多項式の最高次係数から$c_0\ge0$であり、
+$c_0=0$なら$c_1\ge0$、さらに$c_1=0$なら$c_2\ge0$となる。
+
+三条件とExt長完全列により、$\mathcal C$上では$F=\operatorname{Ext}_B^3(DB,-)$は
+短完全列を保ち、$\mathcal C$を自身へ送る。
+特に各$G_i$は全反復が通常の加群なので、上の不等式を満たす。
+$P$のfiltrationを取り、現れる非零の商の次元列を$v_a=Dc_a$とすれば
+\[
+ \sum_a c_a=D^{-1}\delta=(0,0,0,1)^T.
+\]
+各$(c_a)_0\ge0$かつ和が零なので全て零となる。
+続けて$(c_a)_1$、$(c_a)_2$について同じ議論を使うと、これらも全て零である。
+従って$v_a=(c_a)_3\delta$であり、非零加群の次元列なので
+$(c_a)_3$は正の整数である。
+その和が一だから商は一個しかなく、$P\simeq G_i$である。
+また$P_F\delta=\delta$なので、全ての$F^m(P)$は有限個の$G_i$のどれかに同型である。
+$F$は導来自己同値だから軌道の繰返しを打ち消せ、ある$d>0$について
+$F^d(P)\simeq P$となる。\hfill$\square$
+
+この証明は、錐
+$\{v\in\mathbb R^4\mid P_F^m v\ge0\text{ for all }m\ge0\}$の中で
+$\mathbb R_{\ge0}\delta$が極端な半直線であることも示す。
+終端点加群を無限に動かす捩れを、有限個の別の固定加群の拡大で吸収することはできない。
+この障害は指定した点加群を含む証明書に対するものであり、
+同じ$B$の別の証明書の不存在を意味しない。
+
+\paragraph{有限証明書の存在自体に対する周期加群の必要条件。}
+同じCartan行列のもとで有限filtration証明書が存在するなら、
+ある$n,d>0$と次元列$n\delta$の非零加群$G$について
+$F^d(G)\simeq G$が成立する。
+この必要条件には特定の旗や点加群を含む仮定は要らない。
+
+実際、証明書の生成加群の次元列を$v_i$とし、その有限生成実錐を
+$K=\sum_i\mathbb R_{\ge0}v_i$と置く。
+この錐は閉である。例えば各$v_i$の成分の和は正なので、
+有界な収束列$\sum_i a_i v_i$では全ての$a_i\ge0$が有界であり、
+部分列で係数を収束させれば閉性が従う。
+$B$の次元列は$(35,15,5,1)^T=D(4,6,4,1)^T$であり、
+証明書の閉性から全ての$[F^mB]$は$K$に入る。
+上の行列恒等式と$L^3(4,6,4,1)^T=(0,0,0,4)^T$より
+\[
+ \lim_{m\to\infty}m^{-3}[F^mB]=\frac{128}{3}\delta.
+\]
+従って$\delta\in K$である。
+各$v_i$は全ての$P_F$反復が非負なので、上で示した極端性から、
+$\delta$の非負線形結合表示で実際に現れる$v_i$は全て$n_i\delta$型である。
+特にこの型の生成加群が存在する。
+
+そのような生成加群の$n_i$を最小に取り、値を$n$とする。
+次元列$n\delta$の生成加群$G_i$に$F$を適用してfiltrationを取ると、
+極端性から全ての商も$n_j\delta$型である。
+全て$n_j\ge n$かつ和が$n$なので商は一個で、
+$F(G_i)$は次元列$n\delta$の生成加群に同型である。
+この最小値を持つ有限個の同型類を$F$が巡回するので、所要の周期加群が得られる。
+$n=1$とは限らず、通常の点加群だけの周期性を調べてもこの必要条件全体は判定できない。
+この条件を満たすことが有限証明書の存在に十分であるとも主張しない。
+
+\paragraph{正規旗でも終端点が無限軌道になる明示例。}
+$\operatorname{char}k=0$とし、
+\[
+ A=k\langle u,x,y,z\rangle/
+ (xy-yx,xz-zx,yz-zy,ux-2xu,uy-3yu,uz-zu)
+\]
+を取る。これは$k[x,y,z][u;\sigma]$、
+$\sigma(x)=2x,\sigma(y)=3y,\sigma(z)=z$であり、
+\S\ref{sec:quantum-finite-filtration}の既知の正則量子多項式枝に属する。
+同節の右捩れの規約では
+\[
+ \mu(u)=6u,\qquad\mu(x)=\tfrac12x,\qquad
+ \mu(y)=\tfrac13y,\qquad\mu(z)=z.
+\]
+旗
+\[
+ (0,(u),(u,x-y),(u,x-y,z))
+\]
+は各段で正規一次正則である。実際、$u$を除いた商は可換多項式環である。
+しかし終端イデアル$J=(u,x-y,z)$について
+\[
+ \mu^{-m}(J)=(u,2^m x-3^m y,z)
+\]
+は$m\ge0$で全て相異なる。
+
+各終端商は$k[y]$なので、$\pi(A/J)(a)\simeq\pi(A/J)$が全ての$a$で成立する。
+従って$P_J=\Phi(\pi(A/J)(3))$は次元列$\delta$の加群であり、
+\eqref{eq:normal-flag-serre}から$F^m(P_J)\simeq P_{\mu^{-m}J}$である。
+これらの加群の同型類は相異なる。
+実際、隣接する二頂点の一次元ずつの成分間の作用
+$A_1\to\operatorname{Hom}_k(P_J e_{j+1},P_J e_j)$の核は$J_1$であり、
+頂点ごとの基底変更でもこの核は変わらない。
+よって$B$加群同型から$J_1$、従ってこの一次生成イデアル$J$が復元される。
+上の補題により、$P_J$を含む有限固定加群のfiltration証明書は存在しない。
+一方、同じ代数の座標旗は$\mu$で保存され、既存の四加群証明書を与える。
+これは有限証明書自体の不存在ではなく、選んだ旗に対する障害である。
+
+\paragraph{有限型の加群族を用いる代案とその範囲。}
+同じ例で$c\in\mathbb G_m$に対して
+\[
+ \mathcal I_c=(0,(u),(u,x-cy),(u,x-cy,z))
+\]
+と置けば、$\mu^{-1}\mathcal I_c=\mathcal I_{3c/2}$である。
+各商のPBW基底は$c$によらず、$k[c,c^{-1}]$上で平坦な商と切断写像が得られる。
+従って四つの加群族$N_r^{\mathcal I_c}$に対して、全ての$c$で
+\eqref{eq:normal-flag-cohomology}、\eqref{eq:normal-flag-module-cut}が成立し、
+$F(N_r^{\mathcal I_c})\simeq N_r^{\mathcal I_{3c/2}}(4)$となる。
+全ての族のメンバーを商に許した拡大閉包は$F$で保たれる。
+Ext長完全列による十分性の証明自体は、生成加群の集合が無限でも成立する。
+しかしこれは有限型の四つの\emph{族}による記述であり、有限個の\emph{固定加群}による証明書ではない。
+終端点の無限軌道は後者への置換を上の意味で妨げる。
+
+一般にも、正規正則旗の有限型の族、捩れによる族上の作用、
+切断列と必要な消滅が一様に与えられれば同じ方法が使える。
+全ての正規正則旗の空間が有限型であることや、任意のAS代数にこのような族が存在することを
+ここで証明したものではない。
+一般AS認識へ進むには、この一様な族の構成、または旗を用いない別の認証機構が必要である。
+
+\paragraph{一次資料と確認箇所。}
+正規元とNakayama自己同型について新たに使った一次資料は次である。
+G.-S.~Zhou, Y.~Shen, D.-M.~Lu,
+\emph{Skew Calabi--Yau property of normal extensions},
+arXiv:1709.09292v1 (2017),
+\url{https://arxiv.org/html/1709.09292v1}。
+Definition~2.1は右捩れによるNakayama自己同型の規約、
+Proposition~2.3(2),(3)は自己同型との可換性と正規元の固有元性、
+Theorem~3.1およびProposition~3.6は
+\eqref{eq:normal-flag-quotient-nakayama}の向き、
+Example~3.2は量子多項式環の同じ規約での公式である。これらの本文を確認した。
+Beilinson型同値、Serre双対、$qgr$のExt極限表示の出典と確認箇所は
+\S\ref{sec:quantum-finite-filtration}にまとめたものを用いる。
+本節の商の捩れ同型、実filtration、$\delta$の障害と二つの具体例の帰結は上で証明した。
