@@ -1,5 +1,5 @@
 % !TeX root = ../notes_ja.tex
-% 2026-12-02 / v7
+% 2026-12-02 / v8
 \subsection{一辺の補完探索：中心化環、巡回消去と有限辺の前処理}
 \label{sec:finite-edge-completion-search}
 本項は\path{sections/finite_edge_completion_moment.tex}の線型代数を
@@ -853,6 +853,162 @@ $Q_2v\in kv$または$P_2v\in kv$となる閉部分も未処理として保持�
 
 \path{scripts/check_rank_z_one_duality.py}が、七係数表示の四列交換子、両核平面の場合と添字選択の境界、跡恒等式を検算する。一般の排除ではなく、上記の構造と切断条件を確認する。
 
+% 2026-12-02 / v1. Exact open-chart reduction, not a reducibility or AS theorem.
+\paragraph{中央二行列が可換な分裂型での十五変数二次系。}
+\label{par:split-commuting-completion}
+$A=Q_2,B=P_2$が可換で、$v,Av,Bv$が独立とする。
+ここで$v,Av,Bv$の独立性は追加の開条件であり、$W\ne K$だけからは主張しない。
+三次元可換代数$E=\langle I,A,B\rangle$が分裂半単純である場合を考える。
+共通固有空間への$v$の射影を$u_i$とし、$S=[u_1,u_2,u_3]$と置けば
+\[
+ S\mathbf1=v,\qquad
+ \widetilde A=S^{-1}AS=\operatorname{diag}(a_i),\qquad
+ \widetilde B=S^{-1}BS=\operatorname{diag}(b_i).
+\]
+以下では$a_i$と$b_i$がそれぞれ相異なる開部分を扱う。
+これは可換代数自体の分裂性より強い条件であり、重複固有値を持つ閉部分は別に残す。
+
+基底変更に合わせて
+\[
+ F_i'=\sum_jS_{ji}F_j=d_iD+n_iN+r_iR,\qquad
+ G_i'=\sum_j(S^{-1})_{ij}G_j
+\]
+と変換し、$Q_b'=S^{-1}Q_bS$、$P_d'=S^{-1}P_dS$とする。
+逆変換は$Q_b=SQ_b'S^{-1}$、$P_d=SP_d'S^{-1}$、
+$G_a=\sum_iS_{ai}G_i'$である。従って$\sum_iF_i'=R$である。
+残差を$E_{abcd}=[G_a,F_c]_{bd}+[Q_b,P_d]_{ac}$と書くと、
+\[
+ E'_{abcd}=\sum_{u,w}(S^{-1})_{au}S_{wc}E_{ubwd}
+\]
+である。従って全81式と、$b=2$または$d=2$の45式はそれぞれ同値に変換される。
+この節では$S$の六係数を可変の基礎データとして保持する。
+固定$F$の残余ゲージで任意の$S$を正規化したとはしない。
+
+補完式の$b=2$または$d=2$の四十五本を先に解く。
+$i=j$の成分では、対角行列との交換子の対角成分が零であることから、
+$[G_i',F_i']$の第二行と第二列が零となる。
+一般に
+\[
+ T=dD+nN+rR,\qquad n\ne0,\quad(d,r)\ne(0,0)
+\]
+なら、この条件を満たす跡零行列は正確に
+\[
+ \left\langle T,\ T^2-\frac{\operatorname{tr}(T^2)}3I,\ E_{13}\right\rangle
+\]
+である。実際、$T$は巡回行列である。
+$C=[H,T]$の第二行・第二列が零なら
+$C=\left(\begin{smallmatrix}p&0&q\\0&0&0\\s&0&-p\end{smallmatrix}\right)$と書け、
+$\operatorname{tr}(T^2C)=n^2s=0$、$\operatorname{tr}(TC)=-2dp+rq=0$から、
+$C$は$[E_{13},T]=r(E_{11}-E_{33})+2dE_{13}$の倍数である。
+これを引けば$H$は$T$と可換となり、巡回性から表示を得る。
+
+従って全ての$i$について上の開条件を課すと
+\[
+ G_i'=x_iF_i'+y_i\left((F_i')^2-\frac{\operatorname{tr}((F_i')^2)}3I\right)+c_iE_{13}
+\]
+となる。全補完式の部分跡$\sum_i[G_i',F_i']=0$は
+\[
+ \sum_i c_id_i=\sum_i c_ir_i=0
+\]
+に等しい。$F_i'$は基底なので、$\rho=S^{-1}e_2$を用いて$c_i=\kappa\rho_i$と一意に書ける。
+これで$G'$は$x_1,x_2,x_3,y_1,y_2,y_3,\kappa$の七変数となる。
+各$G_i'$の$(2,1)$成分と$(3,2)$成分は等しいので、
+$[G_i',F_j']_{22}=0$は全ての$i,j$で自動的に成り立つ。
+
+$C_{ij}=[G_i',F_j']$と書く。
+四つの未知行列$Q_1',Q_3',P_1',P_3'$の非対角成分は
+\[
+ (Q_1')_{ij}=-\frac{(C_{ij})_{12}}{b_j-b_i},\quad
+ (Q_3')_{ij}=-\frac{(C_{ij})_{32}}{b_j-b_i},\qquad
+ (P_1')_{ij}=-\frac{(C_{ij})_{21}}{a_i-a_j},\quad
+ (P_3')_{ij}=-\frac{(C_{ij})_{23}}{a_i-a_j}
+ \quad(i\ne j)
+\]
+と一意に決まる。各行列の対角跡零成分には二変数を残す。
+従って七変数と八変数、合計十五変数で、四十五本と部分跡条件の全解を記述できる。
+残る$b,d\in\{1,3\}$の三十六本が、十五変数に関する次数高々二の方程式である。
+この二次系の全解を物理座標へ戻せば、当該開チャートの全補完を得る。
+
+階数一の列と欠損行列を課す場合は、さらに
+$\operatorname{rank}[\mathbf1,Q_1'\mathbf1,A'\mathbf1]=2$と
+対応する階数一欠損行列の条件を保持する。
+四中心化環、四補完核、四辺有限性、AS性はこの二次系とは別に確認する。
+可約性が全$Q$または全$P$へ伝播するという一般結論は、ここからまだ得ていない。
+
+上の明示式だけでは$n_i=0$と$F_i'\in kN$を扱っていない。
+特に$T=nN$では上の線型核は
+$\langle E_{12},E_{13},E_{23},E_{21}+E_{32}\rangle$の四次元となる。
+この階数上昇を三次元の式へ押し込めてはならない。
+
+\paragraph{物理基底の全域を覆う十五・十六変数の明示表示。}
+単純スペクトル、分裂性、$v,Av,Bv$の独立性は保持し、ここでは$n_i$に制限を置かない。
+$S\mathbf1=v$から$\sum d_i=\sum n_i=0$、$\sum r_i=1$である。
+$S$の可逆性より、$n_i=0$となる添字は高々一つであり、
+その場合$d_i\ne0$である。実際、二つの$n_i$が零なら全て零になる。
+$n_i=d_i=0$が一つあれば、残る二成分上で$d$行と$n$行が比例し、やはり$S$が特異になる。
+従って$F_i'$が純$R$となる場合は、この巡回分裂チャートには存在しない。
+
+$[G_i',F_j']_{22}=0$を全$i,j$について課すことは
+$(G_i')_{21}=(G_i')_{32}$と同値である。
+これと$[G_i',F_i']$の第二行・第二列の零条件を合わせた各$i$の核は、次のいずれかとなる。
+\[
+\begin{array}{c|c|c}
+ F_i'\text{の条件}&G_i'\text{の線型空間}&\text{次元}\\\hline
+ n_i\ne0,\ (d_i,r_i)\ne(0,0)&
+ \langle F_i',((F_i')^2)_0,E_{13}\rangle&3\\
+ F_i'=n_iN&\langle E_{12},E_{13},E_{23},E_{21}+E_{32}\rangle&4\\
+ n_i=0&\left\{\begin{pmatrix}a&0&b\\0&c&0\\d&0&-a-c\end{pmatrix}\right\}&4
+\end{array}
+\]
+第三行では$d_i\ne0$を用い、第二行・列の式が
+$(G_i')_{12}=(G_i')_{23}=(G_i')_{21}=(G_i')_{32}=0$を強制する。
+純$N$となる添字も、$F_i'$の独立性により高々一つである。
+
+部分跡写像$\sum_i[G_i',F_i']$の像は、全$n_i\ne0$なら
+$\langle E_{11}-E_{33},E_{13}\rangle$の二次元である。
+包含は各局所核から従い、全ての局所核に$E_{13}$が含まれることと
+$S$の$d$行・$r$行の独立性から全二方向が得られる。
+$n_i=0$が一つあれば、その添字の第三行の核からさらに$E_{31}$方向が得られる。
+従って像は$\langle E_{11}-E_{33},E_{13},E_{31}\rangle$の三次元である。
+以上より、四十五式と部分跡を課した$G'$の空間の次元は正確に
+\[
+ \begin{cases}
+ 7,&F_i'\in kN\text{となる添字がない場合},\\
+ 8,&F_i'\in kN\text{となる添字が一つある場合}.
+ \end{cases}
+\]
+後者は、$Q_2,P_2$が物理直線$ke_2$を共通固有直線として持つ場合と同値である。
+実際、$F_i'\in kN$は$u_i\in ke_2$と同値であり、$u_i$は共通固有空間への$v$の非零射影である。
+
+さらに、$n_i=0$の第三行の局所核は
+$\langle F_i',((F_i')^2)_0,E_{13},E_{31}\rangle$とも書ける。
+最後の$E_{31}$方向の交換子は$-2d_iE_{31}$であり、他の添字の交換子は
+$\langle E_{11}-E_{33},E_{13}\rangle$に入る。
+従って部分跡がこの追加方向を必ず零にする。
+純$N$列が無い場合は、前段の七変数$G'$の明示式が$n_i=0$も含めてそのまま全解を与える。
+
+純$N$列が添字$p$にある場合は、$i\ne p$について
+$G_i'=x_iF_i'+y_i((F_i')^2)_0+c_iE_{13}$とし、
+\[
+ L=\sum_{i\ne p}c_id_i,\qquad M=\sum_{i\ne p}c_ir_i
+\]
+と置く。このとき全解は
+\[
+ G_p'=\left(h-\frac L{n_p}\right)E_{12}
+       +\left(h+\frac L{n_p}\right)E_{23}
+       +qE_{13}+\frac M{n_p}(E_{21}+E_{32})
+\]
+で与えられる。残る二列の六変数と$h,q$の二変数で、ちょうど八変数である。
+これは$[E_{21}+E_{32},N]=E_{33}-E_{11}$を用いて部分跡を直接解いた式である。
+非対角成分の復元は前段と同じであり、対角八変数を加えると、
+単純スペクトル分裂巡回枝全体を十五変数または十六変数の三十六本の二次系で明示的に覆える。
+この拡張後に未処理として残るのは、$v,Av,Bv$が従属となる非巡回枝、
+$A$または$B$の重複固有値、および非半単純な三次元可換代数である。
+この被覆は補完を解いたことやAS性を判定したこととは区別する。
+
+\path{scripts/check_split_commuting_reduction.py}は普遍的な局所核の小行列式、全物理基底層での明示解、
+元の物理座標から独立に作った45式と部分跡の係数写像、全81残差の座標変換を厳密に検算する。
+
 \paragraph{指定した核平面が一致する階数一枝の全除外。}
 \label{par:rank-z-one-equal-plane}
 単純な印を持つ標準Frobenius四窓の印付き表示で、固定 $F=(\operatorname{diag}(-1,0,1),E_{12}+E_{23},E_{31})$、$v=e_3$ とする。
@@ -978,6 +1134,227 @@ $b=3,c=3,d=1$ の補完式は
 零補完や $P_2=0$ の補完全体の不存在は主張していない。
 
 \path{scripts/check_rank_z_one_equal_plane_exclusion.py}は、全分岐に用いた普遍恒等式と巡回行列式、非有限な直線ファイバー、復元した$G$と最後の残差を厳密に検算する。
+
+% 2026-12-02 / v1. A global partial-equation reduction for the equal-plane branch.
+\paragraph{一般の等核平面における、零倍率を含む三行四列の必要作用素。}
+\label{par:equal-plane-necessary-operator}
+固定 $F=(\operatorname{diag}(-1,0,1),E_{12}+E_{23},E_{31})$、$v=e_3$ とし、
+$\operatorname{rank}T=\operatorname{rank}Z=1$、$\ker Z=W$ の枝を扱う。
+$\varphi=(r,s,0)\ne0$ を $W$ を消す行ベクトルとし
+\[
+                  R_a=a\varphi-\varphi(a)I/3
+\]
+と置く。固定 $F$ の残余群で $W$ を任意の座標平面へ動かすことはしない。
+$r=0$ の平面 $W=\langle e_1,v\rangle$ は前の命題で全て排除済みである。
+以下の作用素恒等式自体は $r=0$ も含むが、新しい残余の分岐は $r\ne0$ で用いる。
+
+\emph{第一チャート：$Q_1v\notin kv$。}
+$X=Q_1,Y=Q_2$ と置くと、一意な $t$ と非零の $\zeta$ により
+\[
+ Y=tX+R_\zeta
+\]
+と書ける。列交換子条件を満たす跡零行列の全空間は
+\[
+ H=\lambda X+R_a\qquad(\lambda\in k,\ a\in k^3)
+\]
+である。この四変数表示は単射である。
+$Hv=\lambda Xv-\varphi(a)v/3$ と $Xv\notin kv$ を用いれば、
+$H=0$ から $\lambda=0$、次に $R_a=0$ から $a=0$ を得る。
+
+$P_2=\lambda X+R_a$ とし、
+\[
+ L=rX-(\varphi Xe_1)I,\qquad
+ B=rY-(\varphi Ye_1)I,\qquad
+ \mathcal M=[-L\zeta\mid B]
+\]
+と置く。交換子の直接展開から
+\[
+ \boxed{[Y,P_2]e_1=Ba-\lambda L\zeta},\qquad
+ \boxed{B\zeta=tL\zeta}
+\]
+が成り立つ。従って $P_2$ の列条件と $T_{22}e_1=0$ の全解は
+\[
+       (\lambda,a)\in\ker\mathcal M
+\]
+により正確に記述され、その次元は $4-\operatorname{rank}\mathcal M$ である。
+常に $(t,\zeta)\ne0$ が核に属し、これは $P_2=Y$ に対応する。
+したがって
+\[
+ \operatorname{rank}\mathcal M=3\quad\Longrightarrow\quad P_2\in kQ_2
+\]
+となる。これは $t=0$ でも有効な、三行四列の全域的な必要切断である。
+これだけで残りの補完式が成立するとは主張しない。
+
+$t\ne0$ では $c=ta-\lambda\zeta$ と置いて
+\[
+ Bc=0,\qquad
+ P_2=\frac\lambda tY+\frac1tR_c
+\]
+と同値に書ける。$B\zeta=tL\zeta$ より
+$\operatorname{rank}\mathcal M=\operatorname{rank}B$。
+従って $\det B\ne0$ の開集合では $P_2$ は $Q_2$ に比例する。
+閉集合で $c\ne0$、$r\ne0$ なら、$c$ は $Y$ の固有ベクトルであり、
+$P_2c\in kc$ も成り立つ。これは $Q_2,P_2$ という二行列の共通不変直線であって、
+三組全体の可約性をまだ意味しない。
+
+\emph{零倍率 $t=0$ の開閉分割。}
+$r\ne0$ とし、
+\[
+ \alpha=\varphi(\zeta),\qquad u=L\zeta,\qquad\delta=\varphi(u)
+\]
+と置く。このとき
+\[
+        Y=R_\zeta,\qquad B=r(\zeta\varphi-\alpha I),\qquad Ba=\lambda u.
+\]
+以下の四場合が全てを覆う。
+\[
+\begin{array}{c|c|c|l}
+\text{条件}&\operatorname{rank}\mathcal M&\dim(P_2\text{ の必要解空間})&\text{全解}\\ \hline
+\alpha\ne0,\ \delta\ne0&3&1&P_2\in kY\\
+\alpha\ne0,\ \delta=0&2&2&P_2=bY+\lambda\bigl(X-R_u/(r\alpha)\bigr)\\
+\alpha=0,\ u\notin k\zeta&2&2&\lambda=0,\ a\in\ker\varphi,\ P_2=a\varphi\\
+\alpha=0,\ u=\kappa\zeta&1&3&r\varphi(a)=\lambda\kappa
+\end{array}
+\]
+証明は小行列の像と核の計算に尽きる。
+$\alpha\ne0$ なら $\ker B=k\zeta$, $\operatorname{im}B=\ker\varphi$。
+従って $\delta\ne0$ は $u$ が像の外にある条件であり、$\lambda=0$ を強制する。
+$\delta=0$ なら $a=b\zeta-\lambda u/(r\alpha)$ が全解となる。
+$\alpha=0$ なら $B=r\zeta\varphi$ は階数一で、
+$r\varphi(a)\zeta=\lambda u$ を二つのベクトルの従属・独立で分ければよい。
+三行目では $Y$ と $P_2$ の両積が零になるが、これだけで全補完の不存在を主張しない。
+$t=0$ を一般に非有限として捨てることはしていない。
+
+\emph{第二チャート：$Q_1v\in kv$。}
+この場合は $X=Q_2$ と置くと $Xv\notin kv$、$Q_1=R_\zeta$、$\zeta\ne0$ となる。
+これは列解空間の記述のための記号変更であり、補完式の元の行添字は交換しない。
+引き続き $P_2=\lambda X+R_a$ と書くと、元の添字の必要式は
+\[
+ T_{22}e_1=[X,P_2]e_1=La=0,
+ \qquad L=rX-(\varphi Xe_1)I
+\]
+である。従って必要解空間の次元は $1+\dim\ker L$。
+$\det L\ne0$ なら $P_2\in kQ_2$。
+$\det L=0$ で $a\ne0,r\ne0$ なら $a$ は $Q_2$ と $P_2$ の共通固有ベクトルとなる。
+この第二チャートは、既存の $z=v$ ファイバーが長さ2になる可能性も含む。
+その可能性を被約台への置換や無条件の非有限判定で除いていない。
+
+両チャートの比例開集合では、四辺有限な標準窓の候補で $P_2\ne0$ を使い
+$(G,P)$ を同じ非零スカラーで掛ければ $P_2=-Q_2$ にできる。
+この非零性は固定$F$の従属障害と四三組の必要既約性による。
+尺度変更は固定 $F,Q$ の補完式と不変部分空間を保つ代数的な操作である。
+残る必要式、第三行の27式、四中心化環・四補完核、各辺の有限性は引き続き別に検査する。
+例えば主原稿\texttt{sec:rank-z-one-boundary}の一変数負校正族は $\det B=1+\tau$ の開部分にあり、$P_2=Q_2/2$ でも非有限辺が残る。
+従って比例条件は有効な変数削減であり、存在やAS性の十分条件ではない。
+
+\path{scripts/check_equal_plane_necessary_operator.py}は全域的な作用素恒等式と零倍率の四階数分岐を検算する。
+
+% 2026-12-02 / v1. Exact linear algebra and ideal-membership certificate.
+\paragraph{二辺有限境界点を通る全アフィン直線は非有限辺を残す。}
+\label{par:rank-z-one-boundary-lines}
+主原稿\texttt{sec:rank-z-one-boundary}の一変数族の $\tau=1$ の点を $z_*$ とする。
+固定 $F$ の全補完スキーム $\mathcal Z_F\subset\mathbb A^{72}$ のヤコビ行列は
+$z_*$ で階数62を持ち、接空間は十次元である。
+$\delta G_3$ への接空間の射影は四次元であるが、これは実際の変形の存在を意味しない。
+ここでは $z_*+\epsilon\delta$ が全 $\epsilon$ で補完式を満たす
+\emph{アフィン直線}の方向集合を完全に求める。
+全形式弧、接錐、または局所成分を決定する主張ではない。
+
+三組の座標順を $G,Q,P$ とし、各三組の内部では添字順、各行列では
+\[
+ E_{12},E_{13},E_{21},E_{23},E_{31},E_{32},
+ \operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1)
+\]
+を用いる。ヤコビ行列 $J$ の被約行階段形の自由列は、0始まりで
+\[
+                  44,63,64,65,66,67,68,69,70,71
+\]
+である。この順の自由係数を $t_0,\ldots,t_9$ とし、$J\delta=0$ を一意に解いて得る
+七十二行十列の核基底行列を $D_*$ とする。
+従って $t_0=(\delta Q_3)_{31}$、$t_1=-(\delta P_2)_{33}$、
+$t_2,\ldots,t_9$ は $\delta P_3$ の上記八座標である。
+
+補完式は $G$ に線型、$Q,P$ に双線型なので、直線の条件は正確に
+\[
+ J\delta=0,\qquad [\delta Q_b,\delta P_d]=0\quad(1\le b,d\le3)
+\]
+である。$\delta=D_*t$ を代入した二次式の線型包は37次元となる。
+標数零の体上でこれらの二次式を満たす方向集合は、次の四つの線型空間の和集合である。
+\[
+\begin{array}{c|c|c}
+ & (t_0,\ldots,t_9)&\text{次元}\\ \hline
+ A&(2h,s,0,0,a,-s,h,s,0,s)&3\\
+ B&(2h,s,0,0,a,-3s/2,h,0,s/2,s)&3\\
+ C&(0,2s,-3s,0,0,-3s,-3s,0,-s,s)&1\\
+ D&(s,0,0,0,0,0,0,0,0,0)&1
+\end{array}
+\]
+ここで $h,a,s$ は各行で自由である。この記述は方向集合の被約な台についてであり、
+元の二次イデアルが被約であるとは主張しない。
+
+被覆は次の有限な因子分けで証明できる。
+原二次式イデアルに $t_3^2$ が入り、従って体上の解では $t_3=0$。
+$q=t_7,u=t_8,z=t_9$ と書く。
+$q\ne0$ の場合、二次式から
+\[
+ q+2u=z,\quad t_0=2t_6,\quad t_1=z,\quad t_2=0,\quad t_5=-u-z,
+ \quad q(q-u-z)=0
+\]
+を得る。最後の式より $u=0,z=q$ となり、$A$ に入る。
+$q=0$ の場合は
+\[
+              (t_5+u+z)(t_5-u+2z)=0
+\]
+が成り立つ。第一因子が零なら、消去した式により
+\[
+ t_2=0,\quad 2u=z,\quad t_1=z,\quad
+ (t_0-2t_6)t_4=(t_0-2t_6)t_6=(t_0-2t_6)z=0
+\]
+となり、$B$ または $D$ に入る。
+第二因子が零なら $v=t_0-2t_6$, $w=2u-z$ と置くと
+\[
+ v(t_6+3z)=0,\quad t_4v=0,\quad
+ t_2^2=w^2=\frac32vz,\quad t_0w=0,
+\]
+\[
+\begin{gathered}
+ z(t_2-w)=0,\qquad z(3t_1+w-3z)=0,\\
+ t_0(t_1-z)=0,\qquad t_0z+2t_6(t_1-2z)=0,\\
+ vz-6t_1^2-8uz+10z^2=0.
+\end{gathered}
+\]
+が成り立つ。$v=0$ なら $w=t_2=0$ と残りの式から $B$ に入る。
+$v\ne0,z=0$ なら $D$ に入る。
+$v\ne0,z\ne0$ なら $w\ne0$ より $t_0=0$、従って $t_6=-3z$。
+残りの式は $t_1=2z$, $w=t_2=-3z$, $u=-z$ を与え、$C$ に入る。
+以上で全分岐が尽きる。
+用いた多項式の原イデアル・各線型置換後のイデアルへの所属と、四つの空間が原二次式を満たすことを
+有理数上のGr\"obner除算で厳密に確認する。
+
+四つの空間の任意の点 $z_*+D_*t$ は実際の補完であるが、いずれも非有限な辺を残す。
+主原稿と同じ添字で辺$R_3$の残余表示は$(G^{\mathsf T},P^{\mathsf T})$である。
+$A$ では
+\[
+ z_A=(-2s,0,1)^{\mathsf T},\qquad \kappa_A=(1+2h-4s^2)/2,
+\]
+$B,C,D$ では $z=e_3$ とし、それぞれ
+\[
+ \kappa_B=(1+2h)/2,\qquad \kappa_C=(1-6s)/2,\qquad
+ \kappa_D=(1+s)/2
+\]
+と置く。各場合、$l_1+l_2+l_3=0$ の全ての $l$ に対して
+\[
+             lG_z^{\mathsf T}=\kappa l,\qquad P_l^{\mathsf T}z\in kz
+\]
+が恒等的に成り立つ。$z$ は常に非零であり、$\kappa=0$ の値も含む。
+従って同じ射影直線のファイバーが、$A$ では固定 $z$ を動かしながら、他の三空間では $z=e_3$ 上で残る。
+これにより $z_*$ を通る固定 $F$ のアフィン直線で四辺有限の開集合に入るものは存在しない。
+非線型な実有理族や高次項を含む形式弧については、この計算だけでは結論しない。
+
+\path{scripts/check_rank_z_one_boundary_lines.py} は\path{scripts/check_rank_z_one_boundary_family.py}の入力を再利用し、
+ヤコビ階数、核基底、37次元の二次式空間、被覆に必要なイデアル所属、四成分での全補完式、
+および分母を用いない射影直線包含を検算する。
+これらは厳密計算と上の分岐証明による結果であり、形式証明器による確認ではない。
 
 \paragraph{一辺有限の問題にも使える六行六列の必要切断。}
 $\operatorname{rank}Z=2$ とし、$\varphi=(r,s,0)$ と書く。

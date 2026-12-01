@@ -3,7 +3,7 @@ from functools import lru_cache
 from itertools import product
 
 from frobenius_tensor import nullspace_sparse, orthogonal_windows
-from verify_quartic_obstruction import insertion_columns
+from verify_quartic_obstruction import insertion_columns, relation_matrix
 
 
 def word_frame(windows, start, length):
@@ -21,6 +21,31 @@ def word_frame(windows, start, length):
     coordinates = {index: word for word, index in occurrences.items() if index is not None}
     assert len(coordinates) == len(vectors)
     return vectors, [coordinates[index] for index in range(len(vectors))]
+
+
+def quintic_d2_matrix(windows, start):
+    """Degree-five d2: R_i tensor A_(i+2,i+5) -> V_i tensor A_(i+1,i+5).
+
+    Uses the existing exact word quotient frames. The matrix is 140 by 120
+    when the cubic and quartic path dimensions are 20 and 35, but no
+    finite-point or quartic-exactness assumption is used in its construction.
+    """
+    from sympy import Matrix, eye, zeros
+
+    cubic, words3 = word_frame(windows, (start + 2) % 4, 3)
+    quartic, words4 = word_frame(windows, (start + 1) % 4, 4)
+    n3, n4 = len(cubic), len(quartic)
+    quotient4 = Matrix(n4, 256, lambda i, j: quartic[i].get(j, 0))
+    assert quotient4[:, words4] == eye(n4)
+    relations = relation_matrix(windows[start % 4])
+    result = zeros(4 * n4, relations.cols * n3)
+    for relation, basis in product(range(relations.cols), range(n3)):
+        for a, b in product(range(4), repeat=2):
+            coefficient = relations[4 * a + b, relation]
+            if coefficient:
+                result[n4 * a:n4 * (a + 1), n3 * relation + basis] += (
+                    coefficient * quotient4[:, 64 * b + words3[basis]])
+    return result
 
 
 class CutFrames:

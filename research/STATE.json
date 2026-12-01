@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1312,
+  "version": 1313,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13803,6 +13803,46 @@
         "scripts/check_binary_quintic_reduction.py"
       ],
       "limits": "Chain/evaluation identities and the point algebra are verified over Q/Z; final ranks use good-prime1009 minors and independently proved upper bounds. Agent additionally ran direct rational elimination for cuts1,3. Existing Frobenius and degree7 certificates were not rerun here. No AS claim."
+    },
+    {
+      "id": "rank_z_one_asymmetric_boundary_growth",
+      "status": "proved_in_manuscript_with_exact_polynomial_and_rational_checks",
+      "statement": "An explicit fixed-F polynomial completion family has a constant four-dimensional three-word quotient, giving dim A_(1,1+4m)>=4^m at every parameter, hence no standard Koszul AS point. At tau=1 it has opposite rank15, no signed symmetrization for any factor pair, scalar four centralizers, four companion kernels dimension1, all A4=35 and A5=56 with d3 rank36, and all four triples generate Mat3. Exactly the tested edges R1,R2 are finite of length20 while R3,R0 have explicit line fibers. The tau=1 point is non-Koszul despite exactness through degree5.",
+      "proof": "sections/rank_z_one_boundary.tex:prop:rank-z-one-uniform-growth;prop:rank-z-one-asymmetric-negative-control",
+      "verification": [
+        "scripts/check_rank_z_one_boundary_family.py"
+      ],
+      "limits": "R1/R2 length20 follows from finite complete intersection, not a reducedness check. This is not a four-finite counterexample; no novelty or formal-verification certification."
+    },
+    {
+      "id": "rank_z_one_boundary_all_affine_lines",
+      "status": "proved_with_exact_ideal_memberships_and_independent_review",
+      "statement": "At the tau=1 boundary point, fixed-F Jacobian rank62 gives tangent dimension10. The set of exact affine-line directions is precisely two linear3-planes and two lines. All four retain a line fiber in R3, so no fixed-F affine line through this point enters four-edge finiteness.",
+      "proof": "research/notes/finite_edge_completion_search.tex:par:rank-z-one-boundary-lines",
+      "verification": [
+        "scripts/check_rank_z_one_boundary_lines.py"
+      ],
+      "limits": "Set-theoretic direction classification only; no claim of radicality, actual tangent cone, nonlinear formal arcs or local-component classification."
+    },
+    {
+      "id": "rank_z_one_equal_plane_necessary_operator",
+      "status": "proved_with_exact_symbolic_checks",
+      "statement": "For rankT=rankZ=1 and equal kernel planes, all P2 column conditions plus T22e1=0 reduce to ker M for a3x4 operator, with dimension4-rank M. The first chart includes t=0 with four complete rank cases; the second chart Q1v in kv gives1+dim ker L. On rank3/invertible opens P2 is proportional to Q2. This solves exactly the stated partial equations, not the full completion.",
+      "proof": "research/notes/finite_edge_completion_search.tex:par:equal-plane-necessary-operator",
+      "verification": [
+        "scripts/check_equal_plane_necessary_operator.py"
+      ],
+      "limits": "Original physical indices retained, length2 fibers not discarded; common eigenline of Q2/P2 is not full-triple reducibility."
+    },
+    {
+      "id": "split_commuting_completion_quadratic_reduction",
+      "status": "proved_with_independent_review_and_exact_physical_coefficient_audit",
+      "statement": "For commuting A=Q2,B=P2 with v,Av,Bv independent and A,B individually simple-spectrum, retain the full physical frame S with S1=v. The45 middle-row/column equations and partial trace are solved exactly by7 G variables, or8 precisely when physical ke2 is a common eigenline. Adding8 diagonal variables leaves15 or16 variables and36 quadratic equations, necessary and sufficient for full completion at fixed base data. This covers all physical S, including one zero n_i and a pure-N column.",
+      "proof": "research/notes/finite_edge_completion_search.tex:par:split-commuting-completion",
+      "verification": [
+        "scripts/check_split_commuting_reduction.py"
+      ],
+      "limits": "The base data have additional parameters. Noncyclic v, repeated spectra, nonsemisimple E, original rankT/rankZ constraints, finite edges and all-degree AS remain distinct open obligations."
     }
   ],
   "document_paths": {
@@ -13869,7 +13909,8 @@
     "finite_edge_completion_search": "research/notes/finite_edge_completion_search.tex",
     "finite_edge_centralizer_boundary_check": "scripts/check_finite_edge_centralizer_boundary.py",
     "finite_edge_completion_search_check": "scripts/check_finite_edge_completion_search.py",
-    "finite_quintic_exactness": "sections/finite_quintic_exactness.tex"
+    "finite_quintic_exactness": "sections/finite_quintic_exactness.tex",
+    "rank_z_one_boundary_section": "sections/rank_z_one_boundary.tex"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -13889,7 +13930,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "62b01fff7281f2c94f30a83594755a4b58e296b3",
+  "reviewed_source_commit": "84348d71c1ee9dcd92cb9bdfe09c865be1e86098",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -13912,12 +13953,13 @@
     "known_obstruction": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations.",
     "state_of_claim": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. The Grassmannian ruling map descends to the singular plane cubic B. Its dual tautological bundle splits as O_B(1) plus the degree-five pencil bundle; at a cusp the vanishing Grassmann differential follows from the singular graph branch at each general input on the singular ruling.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use finite_quintic_exactness: all four h5=56 test exactness through degree5 without a prior quartic assumption. Evaluate the remaining H2 through Theta; preserve triple ranks16/19/20 and the identified-tail alternation defect. Nonidentified tails give60x24 after quartic exactness; both identified give64x28. The binary good-prime/Q certificate calibrates one-pair defects0,2. For fixed F, rankT1 reduces to rankZ1, exchanges two kernel planes, and excludes W=kerZ=<e1,e3>; analyze other equal planes and transverse planes with the physical frame and original indices retained. General rankT2 uses12 P variables, unique G and two Q3 variables with21 conditions; avoid the proven smooth non-Frobenius germ. Seek residual finite solutions with all scalar centralizers and K=1, then separate finite-edge, known-branch, head/Ext and all-degree tests. The independent geometric seven-profile handoff remains unchanged.",
+    "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The explicit rankZ1 tau-family is uniformly non-AS by exponential growth; its tau=1 point passes degree5 and all triple irreducibility tests but only R1,R2 are finite, and every fixed-F affine line through it keeps an R3 line. Do not repeat low-degree tests on this excluded family. For remaining fixed-F rankZ1, use the equal-plane3x4 operator with both charts and zero multiplier retained. On the transverse commuting simple-spectrum branch, use the complete15/16-variable36-quadratic reduction with physical base data retained. Extend to cyclic repeated spectra/nonsemisimple E and analyze the noncommuting central pair; general rankT2 and other F charts remain available. Enforce four-edge finiteness, scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests. Preserve the independent geometric seven-profile handoff.",
     "parallel_read_first": [
-      "sections/finite_quintic_exactness.tex",
       "research/notes/finite_edge_completion_search.tex",
-      "research/notes/binary_serre_detection.tex",
-      "scripts/check_binary_quintic_reduction.py",
+      "sections/rank_z_one_boundary.tex",
+      "sections/finite_quintic_exactness.tex",
+      "scripts/check_split_commuting_reduction.py",
+      "scripts/check_equal_plane_necessary_operator.py",
       "sections/marked_completion_frobenius.tex",
       "sections/head_linear_resolutions.tex"
     ]

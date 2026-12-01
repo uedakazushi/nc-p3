@@ -4,10 +4,11 @@
 
 被約四辺有限・整反対八次・余因子横断次数17の窓で、正規三次曲面を核像から排除した。三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。錐・非錐の両方で、母線次数二・種数一の型は実現しない。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 錐の一中心頂点切断には五次鉛筆を要し、非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [非錐の母線次数一の排除](sections/sectional_seventeen_nonnormal_cubic_scroll_no_linear_ruling.tex) · [再開点](research/STATE.json)
 
-**2026-12-02 / v1312。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-02 / v1313。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-[有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明した。全始点の h₅=56 だけで四次障害も同時に消え、五次までの正確性を判定できる。残るH₂は点列の評価核への小行列に縮約し、反対対が非同定なら四次通過時60×24、両反対対同定なら64×28となる。片対のみ同定した [binary標本](research/notes/binary_serre_detection.tex)では60×24/26の全四行列の単射性を有理数上で認証した。[補完探索ノート](research/notes/finite_edge_completion_search.tex)では固定FのrankT1/rankZ2全域と、rankZ1の等核平面W=kerZ=〈e₁,e₃〉全域を、単純印付き四辺有限候補から除外した。rankZ1の残余は二つの核平面を交換する。階数2の指定境界点の滑らかな12次元局所成分もFrobenius条件から外れる。一般rankT2、他の等核平面、横断二平面と全次数AS認証は未解決で、新しい有限AS枝の認証・全被覆は未達である。
+[有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明し、H₂を評価核への小行列へ縮約した。[新しい負校正族](sections/rank_z_one_boundary.tex)は全パラメータで指数成長の商を持つ。τ=1は反対階数15、全四始点で五次まで正確、二辺有限、四三組が全行列環を生成するが、残り二辺は非有限である。この点を通る全アフィン直線も非有限辺を残す。[補完探索ノート](research/notes/finite_edge_completion_search.tex)では、等核平面の三行四列必要作用素を零倍率まで解き、横断中央可換対の単純スペクトル枝を、物理基底全域で15変数または16変数・36本の二次系へ必要十分に縮約した。重複固有値・非半単純可換代数、中央非可換枝、一般rankT2と全次数AS認証は未解決で、新しい有限AS枝・全被覆は未達である。
 
+今回の直接検算は、リポジトリ直下で `python3 scripts/check_rank_z_one_boundary_family.py`、`python3 scripts/check_rank_z_one_boundary_lines.py`、`python3 scripts/check_equal_plane_necessary_operator.py`、`python3 scripts/check_split_commuting_reduction.py` を実行する。仮定・計算範囲・残る問題は [依存と検証](research/BASELINE.md) と [実行結果](research/validation.json) に記す。
 
 [移動族の四成長型](sections/moving_filtration_growth.tex)により、有限型filtration証明書にも四型の下限・型数による次元上界・四型の場合の数値的剛性を証明した。[可構成な台と有界表示](research/notes/moving_family_certificates.tex)で、移動族による全被覆を一様な表示複雑度と有限bar打切りへ帰着する。ただし全被覆は未証明。既知の楕円四型では、順序付き零因子から固有な実filtration対応を構成した。[一辺の補完核](sections/finite_edge_completion_moment.tex)は二つの16平面の交叉へ縮約され、有限二十点を持っても補完核が零となる有理例を構成した。未知の窓は階数降下軌跡から探す。 [binary標本の第二反復](research/notes/binary_serre_detection.tex)では一次元の低次Extを有理数証明書で検出し、最初の不純反復を厳密に2回目と特定した。
 

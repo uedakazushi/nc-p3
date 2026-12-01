@@ -125,7 +125,7 @@ def main():
     parser.add_argument('--rational',action='store_true')
     args = parser.parse_args()
     sys.path[:0] = [str(args.repo / 'scripts'), str(args.repo / 'computations')]
-    from general_cut_tor import word_frame
+    from general_cut_tor import word_frame, quintic_d2_matrix
     from verify_quartic_obstruction import relation_matrix
     from binary_point_algebra import build
     started = time.monotonic()
@@ -177,12 +177,8 @@ def main():
         print(f'Q: start{i}, triple evaluation rank{triple_rank}, A4 dimension35',flush=True)
 
         r = relation_matrix(windows[i])
-        d2 = sp.zeros(4*35,6*20)
-        for relation,basis in product(range(6),range(20)):
-            for a,b in product(range(4),repeat=2):
-                if r[4*a+b,relation]:
-                    d2[35*a:35*(a+1),20*relation+basis] += \
-                        r[4*a+b,relation]*q4[:,64*b+w3[basis]]
+        d2 = quintic_d2_matrix(windows,i)
+        assert d2.shape == (140,120)
 
         # The cubic basis is the top tensor contracted at its fourth factor.
         def rotated_word(a,b,c,d):

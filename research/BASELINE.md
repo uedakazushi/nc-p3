@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v36
+# 依存・一次文献・証明位置 — 2026-12-02 / v37
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -39,7 +39,15 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 同節の `prop:marked-completion-quartic-obstruction` は一般に `dim A₀₄=34+dim K_{F,Q}`、四中心化環がスカラーの下で `dim Torᴬ₃,₄(S₀,DS₄)=dim K−1` を証明する。Torの同定は最小syzygyの直接比較による。`scripts/check_marked_completion_frobenius.py` は既存の関係挿入・交叉・補完作用素で正例と退化例の四切断を厳密検算する。一般定理の形式化、独立したTor計算、新規性確定、有限辺や新AS枝の認定は行っていない。既存 `verify_rectangle_antidiagonal_obstruction.py` の形112の有理標本を印付き正規形に直すと、四中心化環がスカラーかつ四補完核が二次元となる。`--source` による元テンソルとの同一視だけが既存生成器の python-flint 依存を要する。これは既存反例の補完核による説明である。二つの直線ファイバーを六関係へ記号代入して非有限性も確認し、四辺有限の反例ではないと区別した。 同じcheckerの `--quintic` は既存 `verify_nonkoszul_boundary.py::tensor_at(0)` と四つの有理基底変換を使い、全c=0・全K=1・A4=35を保つ五次障害 A5=(63,56,56,56) を変換後入力から直接再現する。この例は F3=0 と Q の共通不変直線により一辺にP²ファイバーを持つため、四辺有限残余の反例ではない。構造的な疎行列除外と非有限境界の変形障害は `research/notes/finite_edge_completion_search.tex` に、直接依存と再現方法を含めて保持する。
 
-`scripts/binary_point_algebra.py` と `check_binary_quintic_reduction.py` は既存binary入力から共通点環を再生成する。二つの射影の四次イデアル一致・完全trace・全四辺有限被約をQQ上で検査し、微分積と評価の整合もQQ/整数で確認する。素数1009で全分母・ピボットが単元となる基底を選び、上界と一致する下界および四つの非零Θ最大minorからQQ上の単射性を認証する。片対同定の欠損は(0,0,2,0)、Θは60×24/26。既存の標準Frobenius性・七次での失敗とは別の検査である。SymPy/NumPy/python-flintを要し、default約64–70秒、任意の直接有理消去約286秒。容易再生成できる点環cacheを正本に保存しない。
+`scripts/binary_point_algebra.py` と `check_binary_quintic_reduction.py` は既存binary入力から共通点環を再生成する。二つの射影の四次イデアル一致・完全trace・全四辺有限被約をQQ上で検査し、微分積と評価の整合もQQ/整数で確認する。素数1009で全分母・ピボットが単元となる基底を選び、上界と一致する下界および四つの非零Θ最大minorからQQ上の単射性を認証する。片対同定の欠損は(0,0,2,0)、Θは60×24/26。既存の標準Frobenius性・七次での失敗とは別の検査である。SymPy/NumPy/python-flintを要し、default約64–103秒、任意の直接有理消去約286秒。容易再生成できる点環cacheを正本に保存しない。
+
+## 反対階数十五の負校正と固定Fの残余縮約
+
+`sections/rank_z_one_boundary.tex` は単一の有理多項式入力を用い、全パラメータの81補完式、二つの非有限直線、定数4×16行列による指数成長商を直接証明する。τ=1では反対階数15、全12符号付き交換対称化系の核零、四c=0・四K=1・全A4=35・全A5=56・d3階数36、四三組の全行列環生成を有理数上で検算した。実際の関係番号はR1,R2が有限、R3,R0が非有限である。有限二辺の長さ20は九チャートの零次元性と完全交叉の交叉数から従い、全点被約性は未確認。検算は `scripts/check_rank_z_one_boundary_family.py`、五次d2は `computations/general_cut_tor.py::quintic_d2_matrix` をbinary検算と共用する。有限次数の成功にもかかわらず、全族の成長下界4^mが非AS性を証明し、τ=1では非Koszul性も従う。新規性は未確定。
+
+同じ指定点を通る固定Fの全アフィン直線方向は、二つの三次元線型空間と二つの直線の和集合であり、全てR3に直線ファイバーを残す。`research/notes/finite_edge_completion_search.tex:par:rank-z-one-boundary-lines` に完全な集合論的分岐証明、`scripts/check_rank_z_one_boundary_lines.py` に有理Gröbner所属・全81式・直線包含の証明書を置く。接錐、二次イデアルの被約性、非線形形式弧、局所成分は決定していない。
+
+同ノートの `par:equal-plane-necessary-operator` は一般の等核平面におけるP2の列条件とT22e1=0を三行四列作用素へ必要十分に縮約する。零倍率の四分岐とQ1vがkvに入る第二チャートも保持する。`par:split-commuting-completion` は横断する中央可換対の単純スペクトル枝で、物理基底の全層を15/16変数・36二次式へ縮約する。非零小行列による局所核、部分跡、元の81残差の座標変換を直接証明した。検算は `scripts/check_equal_plane_necessary_operator.py` と `scripts/check_split_commuting_reduction.py`。後者は原座標から独立に作った45式と部分跡の係数写像の階数、および明示核の全射性も調べる。変数数は固定した基礎データ上の値で、元のrankT/rankZ条件、四辺有限性、AS性は別に残る。形式化と新規性確定は未実施。
 
 ## 有限辺の補完縮約と第二反復の校正
 
