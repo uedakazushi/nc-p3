@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1258,
+  "version": 1259,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11896,6 +11896,24 @@
       "verification": [
         "Focused independent logical audit; no new symbolic geometry computation"
       ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_finite_pencil",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every finite rank-one axis in the genus-four double-centre window, its Cartier inverse M has square -2, adjoint degree n=1 or 3, PM=(n+3)/2, and the residual planes give a connected genus (3-n)/2 pencil. With two adjoint singularities, four distinct proper centres (including collinear specializations) and all nonfinite values exterior, the unused exceptional axis has inverse E+C or 2E+C. Its line C respectively avoids all centres or passes only the unused centre. The other inverse is an adjoint cubic through three centres. Combining this with the concurrent centre graph bounds excludes three distinct exterior edge values whenever both axes are finite.",
+      "proof": "sections/sectional_seventeen_four_adjoint_finite_pencil.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_finite_pencil.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_two_nodes",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With exactly two adjoint singularities, four distinct proper centres and all nonfinite values exterior, both adjoint singularities must be A1. The rational axis pencil induces a plane blowdown with two length-two clusters and two singletons: the external lines use the two clusters, the remaining inverse line is a singleton exceptional, and the opposite cubic inverse passes B,C,D, not the common exterior vertex O. For multiplicity two the residual is the strict line in the O-to-singleton direction, of adjoint and input degrees two. In the same all-exterior two-singularity stratum the only clustered partition still possible is (2,1,1), with contraction of its pair line and an axis covered by a singleton exceptional.",
+      "proof": "sections/sectional_seventeen_four_adjoint_two_nodes.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_two_nodes.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11959,7 +11977,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "0d56e50c8471f0028dd35c28435dea6bf7d809b4",
+  "reviewed_source_commit": "f6e997e215c2a57a344959a4a50bb72961d738f5",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11968,15 +11986,16 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "In the all-exterior two-singularity case use the rank-one axis covered by the unused centre exceptional: distinguish inverse multiplicity one/two, impose the two independent quadric jets there, and compare the other axis crossing. Also investigate collinear, clustered and interior-value cases; three/four adjoint singularities and global coverage are open.",
+    "immediate_next_action": "Use the two-node plane model with blowup partition (2,2,1,1) and basis L,b_i. The cubic inverse class is 2P0-L, through B,C,D. In the double-exceptional case the residual conic comes from the line joining O to the singleton, with D its tangent direction; test the rank-plane matrix and kernel restriction in this pencil. In the simple-exceptional case distinguish whether the special line also contains the other singleton. For the sole all-exterior clustered survivor (2,1,1), analyze its singleton exceptional on an axis. Interior values, higher singularity counts and full indexed coverage remain open.",
     "read_first": [
+      "sections/sectional_seventeen_four_adjoint_two_nodes.tex",
+      "sections/sectional_seventeen_four_adjoint_finite_pencil.tex",
+      "sections/sectional_seventeen_four_centre_graph_bounds.tex",
       "sections/sectional_seventeen_four_adjoint_uncovered_centre.tex",
-      "sections/sectional_seventeen_four_adjoint_two_singularities.tex",
-      "sections/sectional_seventeen_four_adjoint_tetrahedron.tex",
-      "sections/sectional_seventeen_four_adjoint_single_pair.tex"
+      "sections/sectional_seventeen_four_adjoint_two_singularities.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded.",
-    "state_of_claim": "For exactly two adjoint singularities, four proper centres with no three collinear, and all nonfinite values outside the rank-line plane, precisely two adjacent positive-degree lines contract. The exceptional line at the unused fourth centre maps isomorphically onto one rank-one axis with inverse multiplicity one or two. A finite degree-two inverse through a single centre is planar and its plane avoids every other centre.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. In the all-exterior two-singularity case with four proper centres, only two ordinary nodes in the specified six-point plane model survive. For clustered centres only (2,1,1) remains in the all-exterior case.",
+    "state_of_claim": "With exactly two adjoint singularities, four distinct proper centres and all nonfinite values exterior, both adjoint singularities must be A1. The rational axis pencil induces a plane blowdown with two length-two clusters and two singletons: the external lines use the two clusters, the remaining inverse line is a singleton exceptional, and the opposite cubic inverse passes B,C,D, not the common exterior vertex O. For multiplicity two the residual is the strict line in the O-to-singleton direction, of adjoint and input degrees two. In the same all-exterior two-singularity stratum the only clustered partition still possible is (2,1,1), with contraction of its pair line and an axis covered by a singleton exceptional.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use the bounded fixed-generator representation schemes and actual flag incidence to construct linear- and quadratic-growth modules in unrecognized finite Frobenius branches. Point-module F-fixedness is already automatic there. Preserve the separate current geometric task on adjoints with at least two singularities; use the four-centre graph bounds only after checking finiteness near both rank-one lines.",
     "parallel_read_first": [

@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "version": 1258,
+  "version": 1259,
   "date": "2026-12-01",
   "reviewed_input": {
-    "source_commit": "0d56e50c8471f0028dd35c28435dea6bf7d809b4"
+    "source_commit": "f6e997e215c2a57a344959a4a50bb72961d738f5"
   },
   "generation": {
     "result": "PASS",
-    "scope": "Three current research notes and one reusable geometry section added; current Cloud geometry and its next task preserved."
+    "scope": "For every finite rank-one axis in the genus-four double-centre window, its Cartier inverse M has square -2, adjoint degree n=1 or 3, PM=(n+3)/2, and the residual planes give a connected genus (3-n)/2 pencil. With two adjoint singularities, four distinct proper centres (including collinear specializations) and all nonfinite values exterior, the unused exceptional axis has inverse E+C or 2E+C. Its line C respectively avoids all centres or passes only the unused centre. The other inverse is an adjoint cubic through three centres. Combining this with the concurrent centre graph bounds excludes three distinct exterior edge values whenever both axes are finite. With exactly two adjoint singularities, four distinct proper centres and all nonfinite values exterior, both adjoint singularities must be A1. The rational axis pencil induces a plane blowdown with two length-two clusters and two singletons: the external lines use the two clusters, the remaining inverse line is a singleton exceptional, and the opposite cubic inverse passes B,C,D, not the common exterior vertex O. For multiplicity two the residual is the strict line in the O-to-singleton direction, of adjoint and input degrees two. In the same all-exterior two-singularity stratum the only clustered partition still possible is (2,1,1), with contraction of its pair line and an axis covered by a singleton exceptional."
   },
   "checks": [
     {
@@ -375,6 +375,10 @@
       "result": "PASS"
     },
     {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_uncovered_centre.py",
+      "result": "PASS"
+    },
+    {
       "command": "python scripts/check_beilinson_filtration.py",
       "result": "PASS"
     },
@@ -391,7 +395,15 @@
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_sectional_seventeen_four_adjoint_uncovered_centre.py",
+      "command": "python3 scripts/check_filtration_growth_graph.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_finite_pencil.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_sectional_seventeen_four_adjoint_two_nodes.py",
       "result": "PASS"
     },
     {
@@ -405,16 +417,6 @@
     {
       "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
-    },
-    {
-      "command": "python3 scripts/check_filtration_growth_graph.py",
-      "result": "PASS",
-      "scope": "Exact Cartan/intertwining identities, quartic monomial counts, cyclic/transient examples, delta zero-arrow obstruction and Ext rank tables."
-    },
-    {
-      "command": "Targeted TeX source checks and git diff --check",
-      "result": "PASS",
-      "scope": "All new note references resolve inside the notes document; all new geometry references resolve inside the principal manuscript input closure; new environments and labels, main input paths and current JSON were checked."
     }
   ],
   "proof_review": {
@@ -423,31 +425,23 @@
     "novelty": "NOT_ESTABLISHED"
   },
   "open_mathematics": [
-    "In the all-exterior two-singularity case use the rank-one axis covered by the unused centre exceptional: distinguish inverse multiplicity one/two, impose the two independent quadric jets there, and compare the other axis crossing. Also investigate collinear, clustered and interior-value cases; three/four adjoint singularities and global coverage are open."
+    "Use the two-node plane model with blowup partition (2,2,1,1) and basis L,b_i. The cubic inverse class is 2P0-L, through B,C,D. In the double-exceptional case the residual conic comes from the line joining O to the singleton, with D its tangent direction; test the rank-plane matrix and kernel restriction in this pencil. In the simple-exceptional case distinguish whether the special line also contains the other singleton. For the sole all-exterior clustered survivor (2,1,1), analyze its singleton exceptional on an axis. Interior values, higher singularity counts and full indexed coverage remain open."
   ],
   "tex": {
-    "result": "NOT_PERFORMED_IN_THIS_ENVIRONMENT",
-    "scope": "The lualatex executable is present, but lualatex.fmt and ltjsarticle.cls are unavailable. Structural input, label, environment and source checks are performed instead.",
-    "last_upstream_compilation": {
-      "source_commit": "0d56e50c8471f0028dd35c28435dea6bf7d809b4",
-      "reported_result": {
-        "result": "PASS",
-        "pages": {
-          "nc-p3": 2057,
-          "plan_ja": 28,
-          "notes_ja": 66
-        },
-        "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
-      }
-    }
+    "result": "PASS",
+    "pages": {
+      "nc-p3": 2063,
+      "plan_ja": 29,
+      "notes_ja": 78
+    },
+    "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
   },
   "not_performed": [
     "Formal proof verification",
-    "Compilation of this checkpoint in the current environment",
     "General existence of finite filtration certificates or complete classification"
   ],
   "concurrent_work": {
-    "scope": "Fast-forwarded current Cloud work through 0d56e50c8471f0028dd35c28435dea6bf7d809b4 before integration; no stop or environment change requested. Ordinary commits only; no Actions or force push."
+    "scope": "Integrated f6e997e215c2a57a344959a4a50bb72961d738f5 including the finite filtration recognition and exterior graph results; rerun the growth graph, project and manuscript checks on this integrated tree."
   },
   "hub_update": {
     "scope": "Verify project main, then shared research-hub-okawa and personal research-hub separately; actual readback outcomes are reported to the user."
