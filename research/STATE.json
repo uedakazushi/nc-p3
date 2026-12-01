@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-11-30",
-  "version": 1173,
+  "version": 1174,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11045,6 +11045,15 @@
       "verification": [
         "computations/verify_sectional_seventeen_elliptic_cubic_common_tangent.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_elliptic_cubic_quartic_pencil",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the constant tangent case on a birational elliptic cubic cone the residual pencil has no base divisor: a common fibre would put a length-two scheme of every general graph section on the axis and force the fixed vertex column to vanish on it. The plane map has degree four; the axis meets the octic only at the quadruple vertex value with length eight. The relative conics have normalized equation V^2+aUZ+bVZ+cZ^2 with coefficient degrees 4,4,8 and singular parameters supported on the degree-four zero divisor of a.",
+      "proof": "sections/sectional_seventeen_elliptic_cubic_quartic_pencil.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_elliptic_cubic_quartic_pencil.py"
+      ]
     }
   ],
   "document_paths": {
@@ -11108,7 +11117,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "21de6662fec51cdce8b981c3282f8c07e78b8458",
+  "reviewed_source_commit": "5423131c0cfdb5cd9070e0fade9d8030029ad50e",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -11117,15 +11126,15 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Impose N(x)v=0 on the vertex exceptional line and use the tangent plane section cycle 2*epsilon*L_b plus the conic fibres of |A+t_d-epsilon*t_b|. For the constant tangent line, determine the common base divisor and the allowed multiplicity 8-2b of that line, then bound off-line triple marks using the new one- or three-value cap on nonfinite fibres. Treat the unique tangent plane case and the other singular/lower kernels and windows. Full coverage, AS regularity and indexed isomorphism remain open.",
+    "immediate_next_action": "Use the quartic plane covering to test concurrence of three of its four conics. Track singular fibres, rank drops and the twenty marks; handle the moving tangent pencil and the remaining cubic and lower kernels, other windows, global regularity and indexed isomorphism.",
     "read_first": [
+      "sections/sectional_seventeen_elliptic_cubic_quartic_pencil.tex",
       "sections/sectional_seventeen_elliptic_cubic_common_tangent.tex",
-      "sections/sectional_seventeen_elliptic_cubic_vertex_fibre.tex",
-      "sections/sectional_seventeen_birational_elliptic_cubic_rulings.tex",
+      "sections/sectional_seventeen_no_elliptic_kernel_cone.tex",
       "sections/sectional_seventeen_septic_graph.tex"
     ],
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and all smooth cubic kernels are excluded. Cubic kernel maps are birational; singular cubics, lower-degree surfaces and curve kernels remain. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors, and at finite points neither marked pair need align. Global coverage, higher-rank normal forms, period strata, components and specialization remain open.",
-    "state_of_claim": "In every surviving elliptic cubic cone configuration the vertex-section input value has rank exactly one. In the previously possible rank-two case every input plane through that value contains the double-centre ruling twice after removal of the vertex section. Its second-order base zero contradicts the rank-two kernel pencil. Tangent directions always lie in one plane and are constant or given by |2t_d|. The scheme of intersection of the kernel plane with the direction cubic is determined by the base parameters. In every configuration, two proper sites on the vertex-centre fibre force the full pencil, and a single proper site forces a constant tangent. The complete subsystem with double vertex section is H^0(A+t_d-epsilon*t_b), of dimension three or four respectively. All four simple centres on one fibre give exactly one nonfinite value; two pairs give at most three, at most two in the stated separated-direction cases.",
+    "state_of_claim": "In the constant tangent case on a birational elliptic cubic cone the residual pencil has no base divisor: a common fibre would put a length-two scheme of every general graph section on the axis and force the fixed vertex column to vanish on it. The plane map has degree four; the axis meets the octic only at the quadruple vertex value with length eight. The relative conics have normalized equation V^2+aUZ+bVZ+cZ^2 with coefficient degrees 4,4,8 and singular parameters supported on the degree-four zero divisor of a.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log."
   },
   "execution_policy": {
