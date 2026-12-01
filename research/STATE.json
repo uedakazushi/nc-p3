@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1278,
+  "version": 1279,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12434,6 +12434,51 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_seven_base_curves.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_fixed_fibre",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At the fixed rational (k,B)=(-3,[57:53:53]) all four assignments are exhausted. Each mixed choice leaves one degree-eight orbit of centres; the forced forms span at least eighteen quartic minors, too many for twenty cubic-independent marks.",
+      "proof": "sections/sectional_seventeen_four_adjoint_fixed_fibre.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_fixed_fibre.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_terminal_limit",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If a secondary point collides with an odd root, either another sheet supplies the missing residue or the third input differential must vanish in the common quadratic direction, forcing the terminal to map two to one to a line. The same-side determinant identities extend through all such collisions.",
+      "proof": "sections/sectional_seventeen_four_adjoint_terminal_limit.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_terminal_limit.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_harmonic_irreducible",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The contact sextic incidence surface over b(k+1)=2k is geometrically irreducible. A univariate irreducibility certificate and smooth rational point certify an absolutely irreducible plane fibre, and two primitive coefficients rule out vertical components.",
+      "proof": "sections/sectional_seventeen_four_adjoint_harmonic_irreducible.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_harmonic_irreducible.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_harmonic_marks",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Twenty poised marks and the two rank-one axes bound the quartic-minor span by twelve. At a rational point on the harmonic centre surface the unique possible graph line has minor rank eighteen modulo 1009, excluding a nonempty open and its transform under exchange of plane models.",
+      "proof": "sections/sectional_seventeen_four_adjoint_harmonic_marks.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_harmonic_marks.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_four_adjoint_one_dimensional",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over all bases in the degree-seventeen genus-four Du Val cubic double-centre window, marked geometric input data lie in dimension at most one. The only base curves are b=1, b=k and b=2k/(k+1); each candidate centre has at most one projective fourth section per residual-sheet choice, including collisions.",
+      "proof": "sections/sectional_seventeen_four_adjoint_one_dimensional.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_four_adjoint_one_dimensional.py"
+      ]
     }
   ],
   "document_paths": {
@@ -12502,7 +12547,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "2024202ba5fdcceebdfb385bc82991cb5e45ecb8",
+  "reviewed_source_commit": "228f126e556f51e19d4c2d72fb7c23982cd3b52b",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12511,16 +12556,17 @@
     "task_id": "Z4-AS-004",
     "status": "active_rank_ten_branching_and_finite_marks",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "On the harmonic curve and the four tangent-fibre curves, and on the residual curves of the two diagonal strata, impose the quartic-minor dimension bound of fifteen and the shared-column twenty-mark constraints. Resolve intersections and exceptional centres; keep all-degree recognition, indexed equivalence and coverage of other windows open.",
+    "immediate_next_action": "Determine or eliminate each remaining curve and isolated centre on the harmonic and diagonal bases, using the bound twelve on the quartic-minor span, the normalized symmetric lift and the twenty independent marks. Account for vertical special k, coinciding secondary points and changes of coefficient rank. Continue all-degree AS regularity, the other geometric windows, indexed isomorphisms and global coverage.",
     "read_first": [
-      "sections/sectional_seventeen_four_adjoint_seven_base_curves.tex",
-      "sections/sectional_seventeen_four_adjoint_crossed_terminals.tex",
-      "sections/sectional_seventeen_four_adjoint_same_side.tex",
-      "sections/sectional_seventeen_four_adjoint_diagonal_centres.tex",
-      "sections/sectional_seventeen_four_adjoint_quartic_pencils.tex"
+      "sections/sectional_seventeen_four_adjoint_one_dimensional.tex",
+      "sections/sectional_seventeen_four_adjoint_fixed_fibre.tex",
+      "sections/sectional_seventeen_four_adjoint_terminal_limit.tex",
+      "sections/sectional_seventeen_four_adjoint_harmonic_irreducible.tex",
+      "sections/sectional_seventeen_four_adjoint_harmonic_marks.tex",
+      "sections/sectional_seventeen_four_adjoint_seven_base_curves.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four, the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational, and sectional normalization genus two is excluded for all normal cubic kernels. In the genus-four double-centre Du Val cubic-kernel stratum, both rank-one axes are nonfinite; only three or four adjoint singularities and the short centre partitions (2,2),(2,1,1) remain. Long chains and every contracted adjoint conic are excluded. At three adjoint singularities the common axis vertex is nonfinite. Its sources and the remaining short-chain configurations require analysis. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests, while rank-ten residual rank two permits new curve corridors. Full all-degree recognition, indexed coverage, periods, components and degenerations remain open. In the three-singularity two-free-pair stratum exactly six distinct nonfinite values are necessary. All three adjoint singularity values are exterior. The B-prior gives the vertex; the only other interior value is either the A-prior or the compulsory line. The six-value stratum has a unique candidate placement: the A-prior maps into the axis plane off both axes, the B-prior maps to the vertex and all adjoint singularities are nodes. Complementary twisted-cubic plane models give a double residual terminal line and put a distinguished exterior node on the line from the vertex to the compulsory-line value. In the three-node two-pair candidate, both planes through the marked exterior terminal line and an axis contain double smooth conics. The exterior node has a doubled-plane branch and a separate smooth sheet. Symmetry forces square polars on both old lines and a singular opposite quadric at their common node. Only the three-node two-pair and the four-node one-pair strata remain in the degree-seventeen genus-four adjoint double-centre window. The opposite quadratic form at the distinguished exterior node in the three-node stratum has rank exactly three and its vertex is the node value. In this degree-seventeen genus-four double-centre window the sole surviving candidate is the three-node two-pair plane model. Its marked geometric data lie in dimension at most four: a verified failure of symmetric lifting at a rational point cuts out a proper locus on an explicit irreducible five-dimensional chart. In the degree-seventeen genus-four cubic double-centre window all remaining genuine centres lie in dimension at most two. The fourth-section fibre is contained in a projective line for every genuine centre, including the boundary. Thus the marked geometric data have dimension at most three. The double-line centre boundary and the concurrent three-diagonal flag are excluded. On a nonempty open of the two-parameter base each assignment has at most 42 choices of A, with a unique possible fourth section per choice. Any dimension-three residual marked family is vertical over the base. The remaining degree-seventeen genus-four cubic double-centre window is confined to seven explicit curves in the (k,b)-plane. The full marked geometric input data have dimension at most two, and each additional diagonal has dimension at most one.",
-    "state_of_claim": "The remaining degree-seventeen genus-four cubic double-centre window is confined to seven explicit curves in the (k,b)-plane. The full marked geometric input data have dimension at most two, and each additional diagonal has dimension at most one.",
+    "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four, the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational, and sectional normalization genus two is excluded for all normal cubic kernels. In the genus-four double-centre Du Val cubic-kernel stratum, both rank-one axes are nonfinite; only three or four adjoint singularities and the short centre partitions (2,2),(2,1,1) remain. Long chains and every contracted adjoint conic are excluded. At three adjoint singularities the common axis vertex is nonfinite. Its sources and the remaining short-chain configurations require analysis. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests, while rank-ten residual rank two permits new curve corridors. Full all-degree recognition, indexed coverage, periods, components and degenerations remain open. In the three-singularity two-free-pair stratum exactly six distinct nonfinite values are necessary. All three adjoint singularity values are exterior. The B-prior gives the vertex; the only other interior value is either the A-prior or the compulsory line. The six-value stratum has a unique candidate placement: the A-prior maps into the axis plane off both axes, the B-prior maps to the vertex and all adjoint singularities are nodes. Complementary twisted-cubic plane models give a double residual terminal line and put a distinguished exterior node on the line from the vertex to the compulsory-line value. In the three-node two-pair candidate, both planes through the marked exterior terminal line and an axis contain double smooth conics. The exterior node has a doubled-plane branch and a separate smooth sheet. Symmetry forces square polars on both old lines and a singular opposite quadric at their common node. Only the three-node two-pair and the four-node one-pair strata remain in the degree-seventeen genus-four adjoint double-centre window. The opposite quadratic form at the distinguished exterior node in the three-node stratum has rank exactly three and its vertex is the node value. In this degree-seventeen genus-four double-centre window the sole surviving candidate is the three-node two-pair plane model. Its marked geometric data lie in dimension at most four: a verified failure of symmetric lifting at a rational point cuts out a proper locus on an explicit irreducible five-dimensional chart. In the degree-seventeen genus-four cubic double-centre window all remaining genuine centres lie in dimension at most two. The fourth-section fibre is contained in a projective line for every genuine centre, including the boundary. Thus the marked geometric data have dimension at most three. The double-line centre boundary and the concurrent three-diagonal flag are excluded. On a nonempty open of the two-parameter base each assignment has at most 42 choices of A, with a unique possible fourth section per choice. Any dimension-three residual marked family is vertical over the base. The remaining degree-seventeen genus-four cubic double-centre window is confined to seven explicit curves in the (k,b)-plane. The full marked geometric input data have dimension at most two, and each additional diagonal has dimension at most one. All surviving marked geometric data in this double-centre window have dimension at most one. The harmonic and two diagonal base curves exhaust the collision and noncollision cases, and the fourth section is finite per centre. A quartic-minor span of at most twelve is necessary throughout the window.",
+    "state_of_claim": "All surviving marked geometric data in this double-centre window have dimension at most one. The harmonic and two diagonal base curves exhaust the collision and noncollision cases, and the fourth section is finite per centre. A quartic-minor span of at most twelve is necessary throughout the window.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
