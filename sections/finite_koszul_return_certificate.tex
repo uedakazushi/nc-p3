@@ -1,0 +1,661 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-01 / v1
+\section{戻り次数の可換Koszul切片による有限認証とindexed中心列}
+\label{sec:indexed-central-certificate}
+
+逆Serre関手の有限回の反復と、四つの有限次元Koszul複体から、
+全反復が通常の加群になることを認証する。
+この十分条件はAS正則性、中心有限性、$qgr$同値を前提にしない。
+既知の標準AS窓が中心四次パラメータを持つ場合には条件を実現でき、
+最小周期四のindexed対象にも四加群の証明書が得られる。
+以下で「次数」は、最後の経路長との比較を除き、高次前射影代数の戻り次数である。
+
+\paragraph{有限次元代数と数値的規約.}
+$B$を大域次元三以下の有限次元$k$代数とし、右加群を用いる。
+四頂点の右射影加群の次元列を列に並べたCartan行列を
+\[
+ C=\begin{pmatrix}
+ 1&4&10&20\\0&1&4&10\\0&0&1&4\\0&0&0&1
+ \end{pmatrix},\qquad
+ v_B=\dim B_B=(35,15,5,1)^T
+\]
+とする。$D=\operatorname{Hom}_k(-,k)$、
+\[
+ F=\mathbf R\operatorname{Hom}_B(DB,-)[3],\qquad
+ F^{-1}=(-\otimes_B^{\mathbf L}DB)[-3]
+\]
+と置く。$F$は$D^b(\operatorname{mod}B)$の自己同値であり、
+その$K_0$上の作用は
+\begin{equation}
+ P=-CC^{-T}=
+ \begin{pmatrix}
+ 35&-84&70&-20\\20&-45&36&-10\\
+ 10&-20&15&-4\\4&-6&4&-1
+ \end{pmatrix}.
+ \label{eq:indexed-return-coxeter}
+\end{equation}
+実際、Serre関手は射影加群を対応する入射加群へ移すので、
+その作用は$C^TC^{-1}$であり、逆関手と三移動が上式を与える。
+以下の計算は正則性を仮定せず、このCartan行列だけから従う。
+\[
+ D_0=\begin{pmatrix}
+ 1&3&3&1\\0&1&2&1\\0&0&1&1\\0&0&0&1
+ \end{pmatrix},\qquad L_{ij}=\begin{cases}1&i=j+1,\\0&\text{その他},\end{cases}
+ \qquad 0\le i,j\le3.
+\]
+直接乗算で$PD_0=D_0(I+L)^4$、$L^4=0$、
+$D_0^{-1}v_B=(4,6,4,1)^T$となる。
+従って任意の正整数$r$に対し
+\begin{equation}
+ (P^r-I)^4=0,\qquad
+ (P^r-I)^3v_B=256r^3\delta,\qquad
+ \delta=(1,1,1,1)^T.
+ \label{eq:indexed-return-nilpotence}
+\end{equation}
+後式は$((I+L)^{4r}-I)^3=(4r)^3L^3$からも直ちに分かる。
+
+\paragraph{端点純粋性と導来テンソル積.}
+$\mathcal H=\operatorname{mod}B$を標準heartとする。
+大域次元の上界から
+\[
+ F(D^{\le0})\subset D^{\le0},\qquad
+ F^{-1}(D^{\ge0})\subset D^{\ge0}
+\]
+である。実際、加群に対する両関手の振幅はそれぞれ$[-3,0]$と$[0,3]$であり、
+有界複体の切断列により表示した包含が従う。
+従って$N,F^sN\in\mathcal H$なら
+\begin{equation}
+ F^aN\in\mathcal H\qquad(0\le a\le s).
+ \label{eq:indexed-return-endpoint-purity}
+\end{equation}
+前半の包含で$F^aN\in D^{\le0}$、後半で
+$F^aN=F^{-(s-a)}F^sN\in D^{\ge0}$となるためである。
+
+双加群複体と有限次元双加群を
+\[
+ \Theta=\mathbf R\operatorname{Hom}_B(DB,B)[3],\qquad
+ M=H^0\Theta=\operatorname{Ext}_B^3(DB,B),\qquad
+ \Pi=T_BM=\bigoplus_{n\ge0}\Pi_n
+\]
+と置く。$DB$は右$B$上perfectなので、評価写像から
+$F\simeq-\otimes_B^{\mathbf L}\Theta$を得る。
+$\Theta$は非正次数の複体であり、導来テンソル積の非正性から
+\[
+ H^0(\Theta^{\otimes_B^{\mathbf L}n})
+   =M^{\otimes_B n}=\Pi_n
+\]
+となる。これはテンソル積の連結と整合する。
+
+$F^sB\in\mathcal H$を仮定すると、式\eqref{eq:indexed-return-endpoint-purity}により
+$0\le n\le s$で$F^nB$は通常の加群である。
+従って同じ範囲で、双加群の標準比較写像
+\begin{equation}
+ \Theta^{\otimes_B^{\mathbf L}n}\longrightarrow\Pi_n
+ \label{eq:indexed-return-tensor-comparison}
+\end{equation}
+はquasi-isomorphismである。特に$\Theta\simeq M$である。
+双加群としての消滅は右加群としての消滅から従うので、ここで片側だけの同型を
+双加群同型と取り違えてはいない。
+$n+a\le s$なら、積に対応する比較写像も
+\begin{equation}
+ \Pi_n\otimes_B^{\mathbf L}\Pi_a\xrightarrow{\sim}\Pi_{n+a}
+ \label{eq:indexed-return-product-comparison}
+\end{equation}
+となる。左乗法による射へ$F^a$を適用することは右側へテンソル因子を加えることであり、
+式\eqref{eq:indexed-return-product-comparison}のもとで同じ左乗法へ移る。
+この整合性には、左乗法に使う元の中心性は必要ない。
+
+\paragraph{有限な可換Koszul切片.}
+正整数$r$と、互いに可換な四元
+\[
+ z_1,z_2,z_3,z_4\in\Pi_r
+\]
+を取る。中心元であることは仮定しない。
+$Q_j=\Pi/(z_1\Pi+\cdots+z_j\Pi)$は右$\Pi$加群とし、$Q_0=\Pi$とする。
+一般には商代数ではない。
+$K_j(t)$を$z_1,\ldots,z_j$に関する右$\Pi$自由Koszul複体の次数$t$部分とする。
+これは右$B$加群の有限複体であり、
+\begin{equation}
+ K_j(t)^{-a}=\Pi_{t-ar}^{\binom ja}\quad(0\le a\le j),
+ \qquad H^0K_j(t)=(Q_j)_t.
+ \label{eq:indexed-return-koszul-slice}
+\end{equation}
+負の添字の$\Pi$は零とする。微分は各$z_i$の左乗法の交代和であり、
+元の可換性により二乗が零になる。
+通常のKoszul符号を選べば
+\begin{equation}
+ K_j(t-r)\xrightarrow{\ell_{z_{j+1}}}K_j(t)
+ \longrightarrow K_{j+1}(t)\longrightarrow K_j(t-r)[1]
+ \label{eq:indexed-return-koszul-cone}
+\end{equation}
+は写像の錐の三角である。
+
+\paragraph{有限認証命題.}
+上の$B,r,z_i$について、次の二条件を仮定する。
+\begin{enumerate}
+ \item $F^{4r}B$のコホモロジーは次数零に集中する。
+ \item $j=1,2,3,4$の全てについて、$K_j(jr)$の負次数のコホモロジーが零である。
+\end{enumerate}
+このとき$G_j=(Q_j)_{jr}$、$0\le j\le3$は通常の加群として
+\begin{equation}
+ G_0=B,\qquad
+ 0\longrightarrow G_j\longrightarrow F^rG_j
+ \longrightarrow G_{j+1}\longrightarrow0\quad(j=0,1,2),\qquad
+ F^rG_3\simeq G_3
+ \label{eq:indexed-return-actual-ladder}
+\end{equation}
+を満たす。特に
+\begin{equation}
+ \{F^aG_j:0\le a<r,\ 0\le j\le3\}
+ \label{eq:indexed-return-certificate-set}
+\end{equation}
+の非零対象は、高々$4r$個の固定加群による有限filtration証明書であり、
+$B$は3-representation infiniteである。終端の次元列は$256r^3\delta$である。
+
+\paragraph{証明.}
+第一条件から式\eqref{eq:indexed-return-tensor-comparison}を$n\le4r$で使える。
+$0\le j\le3$について、$K_j(jr)$の項は
+$\Pi_{(j-a)r}$、$0\le a\le j$だけである。
+各項へ$F^r$を適用しても次数$(j+1-a)r\le4r$の通常の加群になる。
+従って有界複体への導来テンソル積のスペクトル系列と
+式\eqref{eq:indexed-return-product-comparison}から
+\begin{equation}
+ F^rK_j(jr)\simeq K_j((j+1)r)
+ \label{eq:indexed-return-slice-shift}
+\end{equation}
+を得る。比較は左乗法による全微分と整合する。
+具体的には、各項の導来テンソル積から通常のテンソル積への比較がquasi-isomorphismであり、
+有限な全複体でもquasi-isomorphismとなる。
+任意の三角圏上で可換図式からdg立方体を持ち上げる操作は用いていない。
+
+第二条件により$K_j(jr)\simeq G_j$である。
+$j=4$にも$G_4=(Q_4)_{4r}$と置けば、
+式\eqref{eq:indexed-return-koszul-cone}と
+式\eqref{eq:indexed-return-slice-shift}は
+\[
+ G_j\longrightarrow F^rG_j\longrightarrow G_{j+1}\longrightarrow G_j[1]
+ \qquad(0\le j\le3)
+\]
+を与える。四番目のKoszul複体のEuler類は
+\[
+ [G_4]=\sum_{a=0}^4(-1)^a\binom4a[\Pi_{(4-a)r}]
+       =(P^r-I)^4v_B=0.
+\]
+ここでは$\Pi_n\simeq F^nB$を$n\le4r$でのみ使った。
+$G_4$は通常の加群なので、その次元列が零なら$G_4=0$である。
+従って最後の射$G_3\to F^rG_3$は同型になる。
+最初の三つの三角では両端がheartに属するため中央項もheartに属し、
+式\eqref{eq:indexed-return-actual-ladder}の実短完全列を得る。
+同様に$[G_3]=(P^r-I)^3v_B$を計算すると、
+式\eqref{eq:indexed-return-nilpotence}から終端の次元が従う。
+
+各$G_j,F^rG_j$がheartにあるので、式\eqref{eq:indexed-return-endpoint-purity}により
+式\eqref{eq:indexed-return-certificate-set}の全対象も通常の加群である。
+$a<r-1$なら$F(F^aG_j)$は次の生成加群であり、$a=r-1$なら
+式\eqref{eq:indexed-return-actual-ladder}から二つの生成加群の拡大、
+または終端加群自身になる。
+これらを商に持つ有限filtrationの全体を$\mathcal C$とする。
+三角のコホモロジー長完全列により、$F$は$\mathcal C$内の短完全列を保ち、
+$\mathcal C$を自身へ送る。
+$B=G_0\in\mathcal C$なので、全ての$F^mB$、$m\ge0$が通常の加群である。
+これは3-representation infiniteの条件である。
+また生成加群$N$に対して$FN$が通常の加群であることは
+$\operatorname{Ext}_B^i(DB,N)=0$、$i=0,1,2$を意味し、
+$\operatorname{Ext}_B^3(DB,N)=FN\in\mathcal C$である。
+従って有限filtrationの三条件も実際に満たされる。\hfill$\square$
+
+\paragraph{この十分条件が有限である意味.}
+$M=\operatorname{Ext}_B^3(DB,B)$は有限次元であり、
+$\Pi_0,\ldots,\Pi_{4r}$とその積は有限回の$B$上のテンソル積で作れる。
+四元の可換性は次数$2r$の六つの交換子で検査できる。
+四つのKoszul条件は表示した有限行列の階数条件であり、
+$F^{4r}B$も有限長の射影解消を有限回用いて計算できる。
+従って、全次数のAS性や全次数の中心性・正則列を認証前に仮定していない。
+四元を未知数とする場合も、固定した$r$では有限個の係数に関する存在条件である。
+全ての3-representation infiniteな標準$B$が、ある$r$でこの形式の証明書を持つとは主張しない。
+
+\paragraph{証明書の存在軌跡と可構成性。}
+$T$を標準二窓の有限型空間、$\mathcal B/T$を相対切断代数とし、
+全ての点を幾何学的残差体上で判定する。
+上の有限可換Koszul認証を持つ軌跡を$\mathcal K_r$、
+射の可換性を要求しない式\eqref{eq:indexed-return-actual-ladder}の梯子を持つ軌跡を$\Lambda_r$とする。
+また、$B$を含む拡大閉包を生成し、各生成加群の$F$像が同じ拡大閉包に入る
+高々$s$個の通常の加群を持つ軌跡を$\Sigma_s$とする。
+前の証明から
+\begin{equation}
+ \mathcal K_r\subset\Lambda_r\subset\Sigma_{4r}\subset\operatorname{AS}(T)
+ \label{eq:return-certificate-loci}
+\end{equation}
+である。$\mathcal K_r$は可構成であり、元の冪を取ることで倍数の指数へ移せる。
+
+\paragraph{可構成性の証明。}
+$\mathcal K_r$は可構成である。
+まず端点純粋性の補題により、端点条件$F^{4r}B\in\mathcal H$は$F^aB$が$0\le a\le4r$で全て通常の加群である条件と同値である。
+$B$から始めて、有限bar複体の微分の階数で有限回層別化し、
+各段で低次Extの消滅を課して第三Extを次の加群束に取る。
+これを$4r$回行えば、端点条件は有限個の階数条件として可構成に表示できる。
+被約局所閉層を用いるので、核・像・コホモロジーの束化と体への底変換を保てる。
+
+第一段で$E=\operatorname{Ext}_B^3(DB,B)$が両側加群束として得られる。
+各有限次数$\Pi_n=E^{\otimes_B n}$は、有限行列の余核として作る。
+必要な次数は$n\le4r$だけなので、さらに有限個の階数層へ分ければ、
+これら全てとその乗法を、体への底変換と可換なベクトル束・行列として扱える。
+非可換代数$\Pi$全体に対するnoetherian性は使わない。
+
+各層の$\Pi_r$の四重直和の全空間で四元を変数とし、
+$z_i z_j=z_j z_i$を$\Pi_{2r}$における有限個の多項式等式として課す。
+Koszul切片の各複体は有限個のベクトル束からなり、微分は四元の係数の一次式である。
+可換条件により微分の二乗が零なので、正ホモロジーの消滅は
+隣接する二つの微分の階数の和が各項の階数に等しいという有限個の階数条件である。
+こうして得る可構成な有限型入射条件を$T$へ射影し、Chevalleyの定理を適用すればよい。
+ここではgraded代数の無限個の元を量化していない。\hfill$\square$
+
+\paragraph{冪による倍数閉性。}
+\label{par:return-certificate-powers}
+任意の正整数$m$について
+\begin{equation}
+                    \mathcal K_r\subset\mathcal K_{mr}
+ \label{eq:return-certificate-multiple-inclusion}
+\end{equation}
+が成立する。具体的には、$r$の証明書を与える四元$z_i$を$z_i^m$に置き換えればよい。
+この主張に、四元の全次数での正則性、中心性、三角圏上の自然変換は要らない。
+
+\paragraph{証明。}
+$r$の有限証明書から得た四対象を
+$G_j=K_j(\mathbf z;jr)$ $(0\le j\le4)$とする。
+認証定理により$G_0=B$、$G_1,G_2,G_3$は通常の加群、$G_4=0$である。
+また、高々$4r$個への展開で得られる有限filtration証明書は
+各$G_j$を含むので、全ての$a\ge0$について$F^aG_j$は通常の加群である。
+ここで、$B$の3-representation infinite性だけから任意の加群の反復を純粋としたのではなく、
+構成済みの証明書に属する$G_j$を使っている。
+
+$B$の全反復が純粋になった後では、全ての$n,a\ge0$について
+\[
+ \Pi_n\otimes_B^{\mathbf L}\Pi_a\simeq\Pi_{n+a}
+\]
+が乗法と整合する。Koszul微分は左乗法なので、右側へのderived tensorと可換である。
+従って、全ての$n\ge jr$で
+\begin{equation}
+ K_j(\mathbf z;n)\simeq F^{n-jr}G_j
+ \label{eq:return-certificate-all-high-slices}
+\end{equation}
+となる。右辺は$j\le3$では通常の加群、$j=4$では零である。
+
+固定した$j$について、補助可換多項式環
+\[
+ R_j=k[t_1,\ldots,t_j],\qquad \deg t_i=r
+\]
+を取り、$t_i$を$z_i$の左乗法として$\Pi$へ作用させる。
+四元が相互に可換なので、この左$R_j$作用は実際に定義される。
+それは$\Pi$の右$B$作用と可換であり、$R_j\to\Pi$が単射であることや
+像が$\Pi$の中心に入ることは不要である。
+
+$R_j$自身では$t_1^m,\ldots,t_j^m$は正則列なので、その通常のKoszul解消を使えば
+\[
+ K_j(z_1^m,\ldots,z_j^m;-)
+ \simeq
+ \bigl(R_j/(t_1^m,\ldots,t_j^m)\bigr)
+ \otimes_{R_j}^{\mathbf L}\Pi
+\]
+と書ける。
+$R_j/(t_1^m,\ldots,t_j^m)$は、次数の高い単項式から順に加えることで、
+\[
+ k\bigl(-r(a_1+\cdots+a_j)\bigr),
+ \qquad 0\le a_i<m
+\]
+をそれぞれ一回ずつ商に持つ有限filtrationを持つ。
+これに$-\otimes_{R_j}^{\mathbf L}\Pi$を適用し、内部次数$jmr$を取ると、
+新しい切片$K_j(z_1^m,\ldots,z_j^m;jmr)$は
+\begin{equation}
+ K_j\bigl(\mathbf z;jmr-r(a_1+\cdots+a_j)\bigr)
+ \qquad(0\le a_i<m)
+ \label{eq:return-certificate-powered-subquotients}
+\end{equation}
+を商とする導来filtrationを持つ。
+この構成は実際の$R_j$加群のfiltrationにderived tensorを適用したものであり、
+未指定の高次ホモトピーを補っているのではない。
+
+各商の内部次数は
+\[
+ jmr-r(a_1+\cdots+a_j)\ge jmr-jr(m-1)=jr
+\]
+である。従って\eqref{eq:return-certificate-all-high-slices}により、
+$j\le3$では全商がheartに属し、$j=4$では全商が零である。
+heartの拡大閉性から、新しい三つのprefix切片は通常の加群となり、最後の切片は零となる。
+さらに既に$B$の全反復が純粋なので、端点$F^{4mr}B$も通常の加群である。
+$z_i^m$は相互に可換で次数$mr$を持つから、$mr$の有限証明書が得られる。\hfill$\square$
+
+新しい第$j$対象には、適切な$F^{ar}G_j$が合計$m^j$個現れる実filtrationがある。
+終端では$F^rG_3\simeq G_3$なので、商は$G_3$の$m^3$個のコピーである。
+その次元列は$256(mr)^3\delta$となる。
+このfiltrationを直和分解とは主張しない。
+
+\paragraph{倍数による有向性と、一つの指数への一様化。}
+\label{par:return-certificate-uniform-coverage}
+式\eqref{eq:return-certificate-multiple-inclusion}から、
+$r,s$に対して$\operatorname{lcm}(r,s)$が共通の上界を与える。
+従って$\{\mathcal K_r\}$は整除関係による有向族であり、
+\[
+ \bigcup_{r\ge1}\mathcal K_r=\bigcup_{n\ge1}\mathcal K_{n!},
+ \qquad \mathcal K_{n!}\subset\mathcal K_{(n+1)!}.
+\]
+
+固定した有限型部分族$T$で、非対角Torが内部次数$N$以下で消える軌跡を$U_N$とする。
+固定内部次数の被約bar複体は有限個のベクトル束からなり、完全性は階数の開条件だから、
+$U_1\supset U_2\supset\cdots$はZariski開集合である。
+定理\ref{thm:cut-serre}によりAS軌跡は$P=\bigcap_NU_N$である。
+次の三条件は同値である。
+\begin{enumerate}
+ \item $P$の全ての幾何学的点が何らかの有限return-Koszul証明書を持つ。
+ \item ある正整数$R$について$P=\mathcal K_R$である。
+ \item ある正整数$R,N$について$P=\mathcal K_R=U_N$である。
+\end{enumerate}
+これらが成立すれば$P=\Sigma_{4R}$も従う。
+ここでの一様性は各点で次数$R$の四元が存在するという意味であり、
+$T$全体で四元を選ぶ切断の存在は要求しない。
+
+\paragraph{証明。}
+可構成位相では$T$はコンパクトであり、各$U_N$と$\mathcal K_r$は開かつ閉である。
+$P=\bigcap_NU_N$は閉なのでコンパクトである。
+第一条件の被覆$P=\bigcup_r\mathcal K_r$から有限部分被覆
+$\mathcal K_{r_1},\ldots,\mathcal K_{r_a}$を取る。
+$R=\operatorname{lcm}(r_1,\ldots,r_a)$とすれば、倍数閉性から
+$P\subset\mathcal K_R\subset P$となり第二条件を得る。
+このとき$P$は可構成だから$T\setminus P$もコンパクトであり、
+\[
+ T\setminus P=\bigcup_N(T\setminus U_N)
+\]
+の有限部分被覆から第三条件を得る。残る含意は明らかである。
+包含$\mathcal K_r\subset\Lambda_r\subset\Sigma_{4r}\subset P$から$P=\Sigma_{4R}$も成立する。
+コンパクト性と全スキーム点での判定は、
+Stacks ProjectのLemma~5.23.2\cite{StacksConstructibleCompact}を用いる。\hfill$\square$
+
+逆に、全ての$R$で$P\setminus\mathcal K_R\ne\varnothing$なら、
+コンパクトな閉集合$P\setminus\mathcal K_{n!}$の有限交叉性から
+$P\setminus\bigcup_r\mathcal K_r\ne\varnothing$となる。
+これは可換四元によるこの証明書を持たない幾何学的AS対象の存在であり、
+任意のcone梯子や有限固定加群証明書の不存在までは意味しない。
+
+
+\paragraph{既知の3-representation infiniteな代数と中心正則列.}
+今度は$B$の3-representation infinite性を既知とする。
+同一次数$r$の中心正則列$z_1,\ldots,z_4\in\Pi$があれば、
+右$\Pi$自由Koszul複体は全次数で商を解消する。
+従って有限認証命題の二条件は自動的に成立し、同じ$G_j$が証明書を与える。
+この構成は、既知の正則性から証明書を供給する方向の応用である。
+前の有限十分条件そのものと、既知正則性を用いるこの応用を区別する。
+
+さらに全ての$n\ge0$について同じKoszul複体の証明を適用でき、
+\begin{equation}
+ F^nG_j\simeq(Q_j)_{jr+n}\qquad(j\le3)
+ \label{eq:indexed-return-all-slices}
+\end{equation}
+を得る。終端の消滅はHilbert級数からも確認できる。
+$\dim\Pi_n=P^nv_B$は$n$の三次多項式なので、頂点別Hilbert級数は
+$h(t)/(1-t)^4$、$\deg h\le3$と書ける。
+四元が正則だから
+\[
+ H_{Q_4}(t)=(1-t^r)^4H_\Pi(t)
+     =(1+t+\cdots+t^{r-1})^4h(t),
+\]
+その次数は$4r-1$以下である。従って$(Q_4)_{4r}=0$であり、
+終端の周期性には別途点加群を選ぶ必要がない。
+
+\paragraph{canonicalな四頂点環との同定と相反環.}
+ここから本稿の標準Frobenius二次四窓を用いる。
+$R$を前向き経路積を持つ折り畳み環、$E$をその前向き二次双対とする。
+戻り辺$3\to0$で切った32次元代数を$A$とし、
+$T=\bigoplus_{i=0}^3S_i[i]$、$B=\operatorname{End}_{D^b(\operatorname{mod}A)}(T)$とする。
+命題\ref{prop:general-cut-trivial-extension}により
+$E\simeq A\ltimes DA$であり、標準traceは対称である。
+定理\ref{thm:cut-serre}の規約では、$B^{\mathrm{op}}$が
+最初の三辺の元の関係を持つ前向き四層代数である。
+従って、矢を反転する通常の二次双対の規約で$B^!=A$となる。
+$B$はKoszulで大域次元三、$B_0=k^4$は分離的である。
+
+Grant--IyamaのTheorem~5.2\cite{GrantIyama}を$B$へ適用すると
+\[
+ \varphi:\Pi^!\longrightarrow\operatorname{Triv}_4(A)
+\]
+を得る。同論文のDefinition~5.1の積は、$b\in A_d$に対し
+\[
+ (a,f)(b,g)=(ab,ag+(-1)^dfb)
+\]
+である。この符号を省いた同定はしない。
+$u=\sum_{i=0}^3(-1)^ie_i\in A_0$とすれば
+$\sigma(b)=(-1)^{\deg b}b=ubu^{-1}$なので、
+\begin{equation}
+ \operatorname{Triv}_4(A)\xrightarrow{\sim}A\ltimes DA,
+ \qquad (a,f)\longmapsto(a,fu)
+ \label{eq:indexed-return-inner-sign}
+\end{equation}
+は次数付き代数同型である。
+実際、$(f\sigma(b))u=(fu)b$で、左作用も保存する。
+
+$E$は二次代数なので次数一で生成され、
+$\operatorname{Triv}_4(A)\simeq E$も二次である。
+Theorem~5.2(a)により$\varphi$は次数零・一で同型だから全射である。
+同定理(b),(c)により$\varphi$は全次数で同型となる。
+さらに同論文Proposition~3.12により、Koszulな$B$の前射影代数$\Pi$自身も二次である。
+従って二次双対を二回取って$\Pi$へ戻ることができ、通常の二次双対を取ると、戻り回数による再次数付けを施した
+\begin{equation}
+ \Pi\simeq R^{\mathrm{op}}
+ \label{eq:indexed-return-fold-isomorphism}
+\end{equation}
+を得る。内符号の同型は$A$と$DA$の直和分解を保ち、
+新しい戻り矢と旧三辺を混ぜないので、この再次数付けとも両立する。
+明示的には、長さ$d$の$i\to j$の経路は
+\begin{equation}
+ m=\frac{d+i-j}{4},\qquad
+ e_j\Pi_m e_i\simeq e_iR_{4m+j-i}e_j
+ \label{eq:indexed-return-path-degree}
+\end{equation}
+に対応する。$\Pi_0=B$であり、中心経路長$4r$は$\Pi$の次数$r$となる。
+
+この同定には3-representation infinite性を使っていない。
+必要なのは標準Frobenius四窓から来る$E=A\ltimes DA$の二次性である。
+任意の二窓から作った$A\ltimes DA$に、二次性を確認せず適用してはならない。
+また任意に選んだ四周期構造ではなく、標準traceによるcanonicalな折り畳みを用いる。
+裸の最小周期一という仮定は一切置いていない。
+
+\paragraph{既知の四次中心枝への帰結.}
+$R$が標準Koszul左右AS正則で、四つの中心経路長四元$z_i$による商が有限次元なら、
+定理\ref{thm:central-window-cutoff}の必要性の証明により、
+$R$は$k[z_1,z_2,z_3,z_4]$上自由であり、四元は中心正則列である。
+式\eqref{eq:indexed-return-fold-isomorphism}で同じ四元を$\Pi_1$へ移し、$r=1$として
+\[
+ G_j=\bigl(\Pi/(z_1,\ldots,z_j)\bigr)_j\qquad(0\le j\le3)
+\]
+を取れば、四固定加群で証明書が得られる。
+その次元列は順に
+\[
+ (35,15,5,1)^T,\quad(260,180,116,68)^T,\quad
+ (480,416,352,288)^T,\quad256\delta
+\]
+である。$G_0=B$であり、最後の加群は$F$で固定される。
+
+従って、この帰結は
+定理\ref{thm:klein-generic-central-parameters}が与える稠密開集合に適用できる。
+また定理\ref{thm:main-domain-quartic-parameters}が扱う十五次元閉包の有限四辺の正則整域窓に適用でき、
+定理\ref{thm:main-regular-specialization}を併用すれば、
+同閉包の有限四辺の全正則窓に適用できる。
+これらにはgenuinely indexedな最小周期四の対象が含まれる。
+定理\ref{thm:finite-domain-specialization-parameters}の経路長48元だけを使う場合も、
+同次数$r=12$の正則列から高々48個の固定加群の証明書を得る。
+四次パラメータが使える範囲では四加群の構成で足りる。
+
+ここで新しく必要だったのは、戻り次数での式\eqref{eq:indexed-return-tensor-comparison}と
+Koszul切片の錐を実加群へ移す証明である。
+既存の中心パラメータ定理から自由性・正則列・中心剰余の有限性を再探索していない。
+既知の枝での証明書の存在は、閉包外の未知候補のAS性や全分類の被覆を解決しない。
+
+\paragraph{可換切片の証明書が強制するPI性.}
+包含$\mathcal K_r\subset\Lambda_r$の違いには本質的な意味がある。
+
+実際、$\mathcal K_r$の点では$\Pi$はPI代数である。
+認証後は全ての$F^nB$が通常の加群なので、
+式\eqref{eq:indexed-return-slice-shift}を任意の非負移動について使える。
+$K_4(4r)=0$に適用すると
+\[
+ K_4(n)=0\quad(n\ge4r),\qquad (Q_4)_n=0\quad(n\ge4r)
+\]
+となる。従って$Q_4$は有限次元である。
+$S=k[z_1,z_2,z_3,z_4]\subset\Pi$は可換な有限生成代数であり、
+次数帰納により$\Pi$は$S$上有限生成左加群である。
+ここでは$S$が$\Pi$の中心に入るとは限らない。
+右乗法は忠実な代数準同型
+\[
+ \Pi^{\mathrm{op}}\hookrightarrow\operatorname{End}_S({}_S\Pi)
+\]
+を与える。$S$加群としての生成元を$N$個選ぶと、評価によって
+$\operatorname{End}_S(\Pi)\hookrightarrow\Pi^N$となる。
+$S$はNoetherなので、この自己準同型環も$S$上有限生成である。
+その$S$生成元が$d$個なら、標準交代多項式
+\[
+ s_{d+1}(X_1,\ldots,X_{d+1})
+  =\sum_{\sigma\in\mathfrak S_{d+1}}
+      \operatorname{sgn}(\sigma)X_{\sigma(1)}\cdots X_{\sigma(d+1)}
+\]
+はその環で零になる。実際、$S$スカラーは自己準同型環の中心にあり、
+多重線形に展開した各項には同じ生成元が二回現れるため、交代性で消える。
+この恒等式を部分環へ制限し、積の順序を逆にすれば$\Pi$もPIである。
+
+\paragraph{非PI量子CY例による射程の厳密な分離.}
+$k$を標数零の代数閉体とし、$\eta\in k^\times$に対して
+\[
+ A_\eta=k\langle x_1,x_2,x_3,x_4\rangle/
+ (x_jx_i-q_{ij}x_ix_j\mid i<j),\qquad
+ q_{12}=q_{23}=\eta,\quad q_{13}=\eta^{-1},\quad q_{i4}=1
+\]
+と置く。$q_{ji}=q_{ij}^{-1}$、$q_{ii}=1$とする。
+これは全ての$\eta\ne0$でPBW基底を持つnoetherianな標準Koszul AS正則代数である。
+量子多項式環のNakayama公式\cite[Proposition~4.1]{LiuWangWuOre}は
+\[
+ \mu(x_i)=\left(\prod_jq_{ji}\right)x_i=x_i
+\]
+を与える。従ってこの族は全てCYである。
+PBW基底は三文字の重複で得る交換係数が一致することから従う。
+AS性は反復Ore拡大と\cite[Lemma~1.3, Theorem~3.3]{LiuWangWuOre}から得られ、
+二次PBW性がKoszul性を与える。
+
+対応する標準切断を$B_\eta$、戻り環を$\Pi_\eta$とする。
+定理\ref{thm:cut-serre}により、
+$B_\eta$は3-representation infiniteである。
+Koszul双対の一次元を相補三因子の向こうへ動かすtraceの係数は、
+$\mu=1$と三つの反交換から$-1$である。
+四頂点$v$のtraceを$(-1)^v$倍すればstrictな四移動が標準周期構造となる。
+従って折り畳みの各頂点では同じ$A_\eta$の経路積を使える。
+全ての$\eta$で$B_\eta\in\Lambda_1$となることを、非可換な四切断から直接確認できる。
+$x_i^4$の四頂点対角元を、式\eqref{eq:indexed-return-fold-isomorphism}によって
+$z_i\in(\Pi_\eta)_1$へ移す。
+これらは$z_jz_i=\alpha_{ji}z_iz_j$、$\alpha_{ji}\in k^\times$を満たす正規正則列である。
+$\alpha_{ji}$は上の同じ経路積から得られるため、頂点によらない。
+PBW基底により、その最後の商は各$x_i$の指数が$0,1,2,3$の語を基底に持つ。
+従って経路長の最高次数は12である。
+戻り次数四の成分の最短経路長は$16-3=13$なので、その部分は零である。
+
+通常の可換Koszul複体に代えて、正規列のKoszul複体を逐次錐で作る。
+既存の添字集合$I\subset\{1,\ldots,j\}$に対応する項へ
+\[
+ \left(\prod_{i\in I}\alpha_{j+1,i}\right)\ell_{z_{j+1}}
+\]
+を置くと、$z_{j+1}z_i=\alpha_{j+1,i}z_iz_{j+1}$により
+既存の微分と可換する。空集合の項では単に左乗法である。
+その錐は次の商を解消する。実際、既存複体が商を解消し、
+その商上で$z_{j+1}$の左乗法が単射なので、錐のコホモロジーは次の商だけである。
+これを四回繰り返す。
+各段の戻り次数$j$部分を取り、$F$が左乗法とスカラー係数を保つことを使えば、
+式\eqref{eq:indexed-return-actual-ladder}と同じ四段梯子が得られる。
+第四商の戻り次数四は零なので最後は同型である。
+この証明は正規列を用いるが、四元が通常の意味で可換であるとはしていない。
+
+$\eta$が無限位数なら$\Pi_\eta$は非PIである。
+実際、$\mu=1$のもとではstrictな四移動を標準traceと両立させられ、
+折り畳み環の零番隅は$A_\eta^{(4)}$である。
+そこに$x_1^4,x_2^4$の生成する量子平面
+\[
+ k\langle x,y\rangle/(yx-\eta^{16}xy)
+\]
+が入る。相反環を取ってもPI性は変わらない。
+
+無限位数の$\lambda$に対する量子平面$yx=\lambda xy$が非PIであることは初等的に示せる。
+標数零では非零PIから非零の多重線形恒等式
+$f=\sum_{\sigma\in\mathfrak S_d}c_\sigma X_{\sigma(1)}\cdots X_{\sigma(d)}$
+を得る。$X_i=x^{a_i}y$、$a_i\ge0$を代入すると、その係数は
+\[
+ \sum_{\sigma}c_\sigma
+   \prod_{i=1}^d(\lambda^{a_i})^{\operatorname{pos}_\sigma(i)-1}
+\]
+である。異なる$\sigma$は異なる単項式を与えるので、これは非零多項式である。
+無限集合$\{\lambda^a:a\ge0\}$の$d$重直積は$\mathbb A^d$にZariski稠密であり、
+非零多項式が全ての代入で零になることはない。
+稠密性は、変数を一つずつ固定して一変数多項式の根の有限性を使えば従う。
+これは恒等式という仮定に反する。
+
+従って無限位数の$\eta$について
+\begin{equation}
+ B_\eta\in\Lambda_1\setminus\bigcup_{r\ge1}\mathcal K_r.
+ \label{eq:indexed-return-pi-obstruction}
+\end{equation}
+有限可換切片は全標準AS対象を覆えず、一般のcone梯子や非可換な正規旗と区別する必要がある。
+
+\paragraph{同じ一母数族における非可構成性.}
+$\eta$が有限位数$m$なら、$x_i^{4m}$は中心正則列となる。
+従って同じ族で$B_\eta\in\mathcal K_m$である。
+式\eqref{eq:indexed-return-pi-obstruction}と合わせると、この$\mathbb G_m$上で
+\[
+ \bigcup_{r\ge1}\mathcal K_r
+   =\{\eta:\eta\text{ は一の冪根}\},\qquad
+ \Lambda_1=\mathbb G_m
+\]
+となる。各固定$r$について、$\mathcal K_r$はこの族上で可構成である。
+実際、有限次数のPBW基底で$\Pi_n$とその積はLaurent多項式行列となり、
+四元の係数を補助変数とする可換方程式とKoszul階数条件の像を取ればよい。
+端点純粋性はこの既知AS族では全域で成立する。
+しかし一の冪根は無限集合であり、補集合も無限であるから、
+この曲線の可構成部分集合にはならない。
+各固定$r$の$\mathcal K_r$は有限集合に限られ、
+PI点だけを取っても、それら全てに共通する有限な戻り次数の上界は存在しない。
+この非可構成な集合を、追加の証明なしに有限型な母数空間として扱ってはならない。
+
+上の一様化で必要なのは、有限型の底の全ての幾何学的AS点が覆われるという仮定である。
+非可構成なPI点の集合へ制限してコンパクト性を使うことはできない。
+また、一般の$\Lambda_r$についての倍数閉性は証明していない。
+一般の梯子を$F^{mr}$で反復すれば多重度$(I+L)^m$のfiltrationを得るが、
+これを多重度$I+L$の新しい四段梯子へ直す持上げは別問題である。
+
+\paragraph{$qgr$による説明と、それを本証明に要しない理由.}
+既知の3-representation infiniteな$B$について、$\Pi$が右graded coherentなら、
+Herschend--Iyama--Oppermann, Theorem~6.1\cite{HIOrep}の右加群版は
+\[
+ D^b(\operatorname{mod}B)\simeq D^b(\operatorname{qgr}\Pi),\qquad
+ B\longleftrightarrow\pi\Pi,\qquad F\longleftrightarrow(1)
+\]
+を与える。中心多項式環上有限自由な場合には右Noetherなのでcoherent性は満たされる。
+この同値では$G_j$は$\pi Q_j(jr)$に対応する。
+ただし$\Pi_0=B$であり、連結graded代数の構造層の消滅範囲を移植したのではない。
+必要な消滅は、非負次数の$\Pi_n=F^nB$と上のKoszul切片から得られる。
+有限認証命題では3-representation infinite性を結論するので、
+この$qgr$同値を証明の前提に使ってはいない。
+
+\paragraph{一次資料と証明の範囲.}
+次の本文を確認した。
+J.~Grant and O.~Iyama,
+\emph{Higher preprojective algebras, Koszul algebras, and superpotentials},
+arXiv:1902.07878v3 (2020),
+\url{https://arxiv.org/pdf/1902.07878v3}。
+Proposition~3.12は$\Pi$の二次性、Definition~5.1はtrivial extensionの右符号、Theorem~5.2(a)--(c)は
+式\eqref{eq:indexed-return-fold-isomorphism}の二次双対の同定に用いた。
+標準ASの場合には同論文Theorem~5.4から全射性を得ることもできるが、
+ここでは標準有限Frobenius候補の二次性から直接得た。
+
+M.~Herschend, O.~Iyama and S.~Oppermann,
+\emph{$n$-representation infinite algebras},
+arXiv:1205.1272v1 (2012),
+\url{https://arxiv.org/pdf/1205.1272v1}。
+\S4.2およびProposition~4.32は前射影代数とSerre軌道の対応、
+Theorem~6.1はgraded coherent性を仮定したMinamoto型同値と次数移動を扱う。
+同論文は左加群と左から右への合成を用いるので、上では右加群と通常の合成へ直した。
+有限認証命題の導来テンソル比較、四切片からの実短完全列、
+終端の零性と有限filtrationは本節で証明した。
+この証明書形式の文献上の新規性は未確認である。

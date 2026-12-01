@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Exact dimensions for derived four-step and higher-degree flag certificates.
 
-2026-12-01 / v1. Requires SymPy. These checks do not replace the proofs of
-heart concentration, exact sequences, regularity, or existence of the maps.
+2026-12-01 / v2. Requires SymPy. These checks do not replace the general proofs
+of heart concentration, exact sequences, regularity, or existence of the maps.
+The added Koszul checks verify actual multigraded differentials in the
+commutative polynomial example, not just Euler characteristics.
 """
 
-from itertools import product
+from itertools import combinations, product
 from math import comb
 
 import sympy as sp
@@ -43,6 +45,44 @@ def quotient_dimension(codimension, cut_degree, degree):
     )
 
 
+def koszul_multidegree_homology(eligible):
+    """Ranks of the Koszul differential on one divisible-monomial block."""
+    bases = [list(combinations(range(eligible), k)) for k in range(eligible + 1)]
+    differentials = {}
+    for k in range(1, eligible + 1):
+        rows = {subset: row for row, subset in enumerate(bases[k - 1])}
+        differential = sp.zeros(len(rows), len(bases[k]))
+        for col, subset in enumerate(bases[k]):
+            for position in range(k):
+                face = subset[:position] + subset[position + 1:]
+                differential[rows[face], col] = (-1)**position
+        differentials[k] = differential
+        if k > 1:
+            assert differentials[k - 1] * differential == sp.zeros(
+                len(bases[k - 2]), len(bases[k])
+            )
+    ranks = {k: matrix.rank() for k, matrix in differentials.items()}
+    homology = [
+        len(bases[k]) - ranks.get(k, 0) - ranks.get(k + 1, 0)
+        for k in range(eligible + 1)
+    ]
+    assert all(value == 0 for value in homology[1:])
+    assert homology[0] == (1 if eligible == 0 else 0)
+    return homology[0]
+
+
+block_h0 = {eligible: koszul_multidegree_homology(eligible) for eligible in range(5)}
+
+
+def monomials_of_degree(degree):
+    if degree < 0:
+        return
+    for a in range(degree + 1):
+        for b in range(degree - a + 1):
+            for c in range(degree - a - b + 1):
+                yield (a, b, c, degree - a - b - c)
+
+
 for r in (1, 2, 3):
     q = 4 * r
     dims = [column.subs(period, r) for column in dimension_columns]
@@ -72,6 +112,20 @@ for r in (1, 2, 3):
     spectral = sp.symbols("t")
     assert sp.expand(A.charpoly(spectral).as_expr() - (spectral**r - 1)**4) == 0
     assert M[:, 3 * r] == 256 * r**3 * sp.ones(4, 1)
+    # For every corner offset of the four-vertex fold, check the actual
+    # degree-jr Koszul slice for x_0^(4r), ..., x_(j-1)^(4r).
+    for stage in range(1, 5):
+        for offset in range(-3, 4):
+            degree = stage * q + offset
+            h0 = sum(
+                block_h0[sum(exponents[i] >= q for i in range(stage))]
+                for exponents in monomials_of_degree(degree)
+            )
+            if stage < 4:
+                assert h0 == quotient_dimension(stage, q, degree)
+            else:
+                assert h0 == 0
     print(f"PASS r={r}: {4*r} states, degree-{q} monomial counts, terminal multiplicity {256*r**3}")
+    print(f"PASS r={r}: all four Koszul slices, seven corner offsets, no higher homology; last slice acyclic")
 
 print("All derived-ladder and higher-degree flag dimension checks passed.")

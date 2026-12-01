@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1263,
+  "version": 1264,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -11945,7 +11945,7 @@
     {
       "id": "central_parameter_filtration",
       "status": "proved_under_stated_hypotheses",
-      "statement": "For known noetherian standard connected graded AS algebras, a mu^r-invariant normal regular flag of common degree 4r constructs the four-step ladder and at most 4r fixed modules. Nakayama fixes the centre by an Ae-homotopy argument; central regular parameters can be powered to common degree. Known AS Clifford algebras finite free over four central quadratic parameters therefore admit a four-module certificate with terminal 256 delta. Unequal-degree normal flags retaining mu^r stability have a finite expanded certificate. No automatic transfer to general indexed branches or deduction from central finiteness alone is asserted.",
+      "statement": "For known noetherian standard connected graded AS algebras, a mu^r-invariant normal regular flag of common degree 4r constructs the four-step ladder and at most 4r fixed modules. Nakayama fixes the centre by an Ae-homotopy argument; central regular parameters can be powered to common degree. Known AS Clifford algebras finite free over four central quadratic parameters therefore admit a four-module certificate with terminal 256 delta. Unequal-degree normal flags retaining mu^r stability have a finite expanded certificate. The separately proved return-Koszul comparison supplies indexed transfer under the stated central-parameter hypotheses. No deduction from central finiteness alone is asserted.",
       "proof": "research/notes/central_parameter_filtration.tex",
       "verification": [
         "scripts/check_derived_filtration.py",
@@ -11955,7 +11955,7 @@
     {
       "id": "four_centre_residual_line_forces_nonfinite_axis",
       "status": "proved_under_stated_hypotheses",
-      "statement": "In the degree-seventeen normal cubic genus-four double-centre window with four distinct proper centres, three or more pair-lines with distinct exterior values force a positive-dimensional fibre on the rank-one axes. Assuming finiteness there, the remaining path/cycle degree pair (2,3) has residual J+Z; Hodge and adjunction parity remove Z. Both inverse curves are reduced connected of arithmetic genus zero, so their kernel degrees are at least three, while PJ>=2, contradicting PH=7. Two exterior edges, clustered centres and nonfinite axis cases remain separate.",
+      "statement": "In the degree-seventeen normal cubic genus-four double-centre window with four distinct proper centres, three or more pair-lines with distinct exterior values force a positive-dimensional fibre on the rank-one axes. Assuming finiteness there, the remaining path/cycle degree pair (2,3) has residual J+Z; Hodge and adjunction parity remove Z. Both inverse curves are reduced connected of arithmetic genus zero, so their kernel degrees are at least three, while PJ>=2, contradicting PH=7. This is a local degree argument; the broader nonfinite-axis theorem and exclusion of four proper centres are recorded separately in sectional_seventeen_four_adjoint_nonfinite_axis and the effective-defect results.",
       "proof": "sections/sectional_seventeen_four_centre_residual_line.tex",
       "verification": [
         "Independent logical audit of root elimination, reduced connectedness, residual kernel degree and PH=7 obstruction"
@@ -11986,6 +11986,44 @@
       "proof": "sections/sectional_seventeen_four_adjoint_nonfinite_axis.tex",
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_nonfinite_axis.py"
+      ]
+    },
+    {
+      "id": "finite_return_koszul_certificate",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a standard Cartan algebra of global dimension at most three, purity of the single endpoint F^(4r)B and vanishing of positive homology in the degree jr slices of the prefix Koszul complexes of four commuting elements in Pi_r (j=1,2,3,4) imply all-degree AS regularity. Centrality and prior AS regularity are not assumptions. The resulting actual four-step ladder unfolds to at most 4r fixed modules; its terminal dimension is 256 r^3 delta.",
+      "proof": "sections/finite_koszul_return_certificate.tex",
+      "verification": [
+        "Independent audits of bounded bimodule tensor comparison, finite slices and actual short exact sequences",
+        "scripts/check_derived_filtration.py"
+      ]
+    },
+    {
+      "id": "canonical_fold_return_comparison",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a standard quadratic finite-Frobenius four-window candidate, Grant-Iyama Proposition 3.12 and Theorem 5.2 identify Pi_4(B) with the opposite canonical fold after return regrading. The sign in the graded trivial extension is inner, implemented by sum (-1)^i e_i. The comparison needs quadraticity of A semidirect DA, but not prior AS regularity. The known finite-edge regular locus of the fifteen-dimensional closure therefore has r=1 four-module certificates from its quartic central regular parameters.",
+      "proof": "sections/finite_koszul_return_certificate.tex",
+      "verification": [
+        "Primary-source check of Grant-Iyama Proposition 3.12 and Theorem 5.2",
+        "Independent audit of opposite-ring, sign and return-degree conventions"
+      ]
+    },
+    {
+      "id": "return_certificate_powers_constructible",
+      "status": "proved_conditional_coverage_and_unconditional_powers",
+      "statement": "The finite commuting-Koszul certificate locus K_r is constructible and K_r is contained in K_mr, by a graded polynomial-module filtration and derived tensor. On a fixed finite-type base, coverage of every geometric AS point is equivalent to AS=K_R=U_N for some single R,N. The hypothesis fails on the full standard space; arbitrary PI subsets cannot be substituted for a finite-type base. Multiples closure of general cone-ladder loci Lambda_r is not proved.",
+      "proof": "sections/finite_koszul_return_certificate.tex",
+      "verification": [
+        "Independent logical audit of the power filtration, degree bounds, rank incidence and constructible compactness"
+      ]
+    },
+    {
+      "id": "return_certificate_pi_obstruction",
+      "status": "proved_counterexample_to_commuting_coverage",
+      "statement": "A finite commuting-slice certificate makes Pi a finite left module over the commutative algebra generated by the four elements, hence PI via faithful right multiplication into its module endomorphism ring. In the quantum CY family q12=q23=q,q13=q^-1,q_i4=1, every parameter has a general r=1 ladder, whereas the union of the commuting K_r is exactly the roots of unity. Each fixed K_r is finite on this parameter curve, and their union is not constructible. Thus Lambda_1 contains points outside every K_r; this does not obstruct general finite fixed-module certificates.",
+      "proof": "sections/finite_koszul_return_certificate.tex",
+      "verification": [
+        "Three independent logical audits of PI forcing, skew-Koszul signs, quantum-plane non-PI proof and the roots-of-unity locus"
       ]
     }
   ],
@@ -12050,7 +12088,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "27917d6201cb0d36543f38ed80f0ca0c5fccda20",
+  "reviewed_source_commit": "f631e049a8956659a457f89a92f76cf2f868e689",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12069,12 +12107,12 @@
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary. Both finite axes are excluded. A finite axis forces a six-point plane blowdown, two or three A-type singularities and one missed singleton.",
     "state_of_claim": "At least one rank-one axis contains a positive-dimensional input fibre throughout the genus-four double-centre Du Val kernel window. If one axis is finite, its inverse has adjoint degree three, misses precisely a singleton, and gives a six-point plane blowdown. Only (3,1) and (2,1,1) and two or three A-type singularities can occur. Assuming both finite forces the same external root and edge values collinear with the crossing, contradicting the finite multiplicity-three tangent plane.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Construct a four-step cone ladder Gi->F^rGi from G0=B in an unrecognized finite Frobenius branch, using the fixed dimensions and ordinary-module Ext incidence for Lambda_r. Known graded central parameters supply actual examples; for genuinely indexed branches verify the Pi4(B) shift/tilting/cohomology comparison. In the geometric four-proper-centre branch, three distinct exterior pair-line values now force a nonfinite rank-axis fibre, so apply the new obstruction before finer coordinate work.",
+    "parallel_certificate_action": "For an explicit stable four-finite-edge Frobenius candidate outside recognized charts, compute F^4B and Pi_0,...,Pi_4, then solve the six commuting equations and four degree-j Koszul rank conditions for r=1. Use the known indexed central branches as calibrated four-module certificates. Failure of this sufficient commuting test is not non-AS: it forces PI and misses the non-PI quantum family. Keep general Lambda_r and normal flags for global coverage; construct actual modules of dimensions (35,15,5,1), (260,180,116,68), (480,416,352,288), (256,256,256,256) with the required Ext and exact sequences. Preserve the separate current geometric classification of the nonfinite axis with a finite companion, in partitions (3,1) and (2,1,1).",
     "parallel_read_first": [
+      "sections/finite_koszul_return_certificate.tex",
       "research/notes/derived_koszul_certificate.tex",
-      "research/notes/central_parameter_filtration.tex",
-      "sections/sectional_seventeen_four_centre_residual_line.tex",
-      "research/notes/finite_type_filtration.tex"
+      "research/notes/finite_type_filtration.tex",
+      "sections/sectional_seventeen_four_adjoint_nonfinite_axis.tex"
     ]
   },
   "execution_policy": {

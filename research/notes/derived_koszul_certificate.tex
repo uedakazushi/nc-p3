@@ -1,5 +1,5 @@
 % !TeX root = ../notes_ja.tex
-% 2026-12-01 / v1
+% 2026-12-01 / v2
 \subsection{四段cone梯子による導来Koszul型の有限証明書}
 \label{sec:derived-koszul-certificate}
 有限個のSerre反復と射から、有限固定加群証明書を構成する十分条件を与える。
@@ -266,6 +266,29 @@ $r$を無制限に増やす探索の一様な停止や、$\bigcup_r\Lambda_r$に
 異なる$r$に対する$\Lambda_r$の増大性も用いない。
 一般の有限filtration証明書がこの四段梯子へ変形できることも未証明である。
 
+\paragraph{梯子による全域被覆と反復数の上界。}
+$P=\operatorname{AS}(T)=\bigcap_N U_N$とし、前節と同じ可構成位相を使う。
+$P$はコンパクトで各$\Lambda_r$は開かつ閉なので、
+\[
+ P=\bigcup_{r\ge1}\Lambda_r
+ \quad\Longleftrightarrow\quad
+ P=\bigcup_{1\le r\le R}\Lambda_r\quad\text{となる有限の$R$がある。}
+\]
+実際、左辺はコンパクト集合の開被覆なので有限部分被覆を持ち、
+その添字の最大値を$R$に取ればよい。逆は自明である。
+この場合には$\Lambda_r\subset\Sigma_{4r}$と$\Sigma_s$の増大性から
+$P=\Sigma_{4R}$であり、前節の議論で$P=U_{N_0}$となる有限の$N_0$も得る。
+各$R$について$P\setminus\bigcup_{r\le R}\Lambda_r$が非空なら、
+コンパクト性と有限交差性により、どの四段梯子も持たない幾何学的AS点が存在する。
+これは一般の有限filtration証明書も持たないという結論とは異なる。
+
+この議論は$\Lambda_r$の増大性や$r$からその倍数への閉性を必要としない。
+一つの$r$梯子からは、同じ四加群が$F^{mr}$の下で
+多重度$(I+L)^m$の実filtrationを持つことまでは従う。
+しかし、それを新たな$I+L$型の四段梯子に直すには、
+反復した余核の拡大へ次段の射を持ち上げる整合性が要る。
+任意の梯子についてこの持上げを証明したとはしない。
+
 \paragraph{既知構成との接続。}
 \S\ref{sec:filtration-growth-graph}の可換四次切断は$r=1$で
 \eqref{eq:derived-ladder-short-exact}を実現し、終端は$256\delta$である。
@@ -277,3 +300,12 @@ $r$を無制限に増やす探索の一様な停止や、$\bigcup_r\Lambda_r$に
 クラス式、終端$256r^3\delta$、$r=1,2,3$での$4r$状態の多重度行列、
 次数$4r$切断の単項式数の正確な検算は\path{scripts/check_derived_filtration.py}に置く。
 この計算は純粋性、実短完全列、立方体の整合性や可構成性の証明を代替しない。
+
+\paragraph{可換切片との射程の違い。}
+主原稿の\path{sections/finite_koszul_return_certificate.tex}は、
+戻り環の可換四元と有限端点からこの梯子を作る十分条件を与える。
+その部分軌跡$\mathcal K_r$では冪による倍数閉性を証明できるが、
+存在は前射影代数のPI性を強制する。
+同節の非PI量子例は$\Lambda_1$に属しながら全ての$\mathcal K_r$の外にあり、
+一般の梯子を可換なKoszul表示へ置き換えることはできない。
+主原稿に置いた有限切片・倍数閉性・indexed中心列・PI障害の証明はここには重複させない。

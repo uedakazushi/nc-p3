@@ -1,4 +1,13 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v25
+# 依存・一次文献・証明位置 — 2026-12-01 / v26
+
+
+## 戻り次数の有限Koszul認証とPI射程
+
+`sections/finite_koszul_return_certificate.tex` に、有限端点からの導来テンソル比較、可換四元の四切片による十分認証、可構成性と冪による倍数閉性、PI強制、非PI量子例との分離を証明する。全分類をこの可換形式へ制限しない。四段の一般証明書を持つ軌跡との違い、量子一母数族での根の一の非可構成性も同節に置く。新規性は未確定。
+
+2026-12-01に Grant–Iyama, *Higher preprojective algebras, Koszul algebras, and superpotentials*, arXiv:1902.07878v3, https://arxiv.org/pdf/1902.07878 の Proposition 3.12, Definition 5.1, Theorem 5.2(a)–(c), Theorem 5.4 を確認した。Koszul切断では前射影代数自身が二次であり、標準有限Frobenius候補の trivial extension が二次であることから、AS性を仮定せず全射性と二次双対の同定を得る。内的符号捩れ・相反環・戻り次数を明記してcanonical foldへ移す。任意の二窓に対し trivial extension の二次性を確認せず使用することはしない。
+
+Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.1272 の Theorem 6.1 は、graded coherentという仮定のもとでqgr同値と逆Serre反復の次数移動を与える。本節の有限切片の証明自体はこの同値を必要としない。量子例のNakayama公式は Liu–Wang–Wu, *Twisted Calabi–Yau property of Ore extensions*, J. Noncommut. Geom. 8 (2014), 587–609, Proposition 4.1, https://ems.press/content/serial-article-files/30578?nt=1 の本文と規約を確認した。量子平面の非PI性と証明書のPI強制は本文で直接証明する。
 
 ## 有限型filtration証明書の可構成性
 

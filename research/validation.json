@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "version": 1263,
+  "version": 1264,
   "date": "2026-12-01",
   "reviewed_input": {
-    "source_commit": "27917d6201cb0d36543f38ed80f0ca0c5fccda20"
+    "source_commit": "f631e049a8956659a457f89a92f76cf2f868e689"
   },
   "generation": {
     "result": "PASS",
-    "scope": "At least one rank-one axis contains a positive-dimensional input fibre throughout the genus-four double-centre Du Val kernel window. If one axis is finite, its inverse has adjoint degree three, misses precisely a singleton, and gives a six-point plane blowdown. Only (3,1) and (2,1,1) and two or three A-type singularities can occur. Assuming both finite forces the same external root and edge values collinear with the crossing, contradicting the finite multiplicity-three tangent plane."
+    "scope": "Integrated the finite return-Koszul criterion, canonical fold comparison, indexed central certificates, powers and constructibility, PI obstruction and nonconstructible quantum locus into the main manuscript. Kept the general ladder and geometric obstruction notes current."
   },
   "checks": [
     {
@@ -419,10 +419,6 @@
       "result": "PASS"
     },
     {
-      "command": "python3 scripts/check_derived_filtration.py",
-      "result": "PASS"
-    },
-    {
       "command": "python computations/verify_sectional_seventeen_four_adjoint_nonfinite_axis.py",
       "result": "PASS"
     },
@@ -437,43 +433,59 @@
     {
       "command": "latexmk papers/nc-p3.tex research/plan_ja.tex research/notes_ja.tex",
       "result": "PASS"
+    },
+    {
+      "command": "python3 scripts/check_derived_filtration.py",
+      "result": "PASS",
+      "scope": "Symbolic period-r dimensions, terminal 256 r^3 delta, r=1,2,3 unfolded multiplicity matrices and monomial counts, and actual multigraded differentials for all four polynomial Koszul slices at seven corner offsets; final slice acyclic."
     }
   ],
   "proof_review": {
-    "scope": "Focused independent audits of endpoint purity and the cone ladder; fixed-dimension ordinary-module incidence for Lambda_r; compactness and Q-to-complex transfer; high-degree normal cuts, saturation range, central fixedness and powered regular sequences; residual root elimination, reduced connected inverse curves, PJ>=2 and the contradiction PH>=8>7. Concurrent Cloud two-node, finite-pencil and vertical-curve results were preserved, without a full independent re-audit.",
+    "scope": "Independent audits of the finite endpoint and bimodule tensor comparison; four finite Koszul slices and the real ladder; power filtration and constructible incidence; Grant-Iyama quadraticity, opposite ring and sign; indexed central applications under existing theorems; PI forcing and the quantum CY counterexample. Existing long proofs of the central classification branches were used through their stated hypotheses, not fully re-audited.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
   "open_mathematics": [
-    "If exactly one axis is finite, classify the residual nonfinite axis using its rational companion pencil, the unique defect line and the two/three-chain six-point blowdown. Treat (3,1) and (2,1,1) separately. When both axes carry nonfinite fibres include (4) and (2,2); the effective double-line plane remains compulsory. Other kernel windows and global indexed coverage are open."
+    "If exactly one axis is finite, classify the residual nonfinite axis using its rational companion pencil, the unique defect line and the two/three-chain six-point blowdown. Treat (3,1) and (2,1,1) separately. When both axes carry nonfinite fibres include (4) and (2,2); the effective double-line plane remains compulsory. Other kernel windows and global indexed coverage are open.",
+    "Coverage of all AS points by general finite fixed-module certificates or by arbitrary four-step ladders remains unproved.",
+    "Compute an actual finite endpoint and Koszul certificate in a currently unrecognized stable four-finite-edge branch; the commuting form is only sufficient and has a proved PI limitation."
   ],
   "tex": {
-    "result": "PASS",
-    "pages": {
-      "nc-p3": 2073,
-      "plan_ja": 29,
-      "notes_ja": 87
-    },
-    "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
+    "result": "NOT_PERFORMED_IN_THIS_ENVIRONMENT",
+    "scope": "lualatex.fmt and ltjsarticle.cls are unavailable in this environment; targeted TeX source checks passed.",
+    "last_upstream_compilation": {
+      "source_commit": "f631e049a8956659a457f89a92f76cf2f868e689",
+      "reported_result": {
+        "result": "PASS",
+        "pages": {
+          "nc-p3": 2073,
+          "plan_ja": 29,
+          "notes_ja": 87
+        },
+        "scope": "Compiled the manuscript, plan and notes; checked the new claim labels in the generated manuscript index."
+      }
+    }
   },
   "not_performed": [
     "Formal proof verification",
-    "General existence or coverage by finite fixed certificates or four-step ladders"
+    "Compilation of the new checkpoint in this environment",
+    "Certification of an additional previously unrecognized AS branch",
+    "General finite-certificate coverage"
   ],
   "concurrent_work": {
-    "scope": "Preserves concurrent a3db301 including its derived filtration, cone ladder and nonfinite-axis results; reruns the integrated scripts and TeX."
+    "scope": "Preserved Cloud updates through f631e049a8956659a457f89a92f76cf2f868e689, including effective defect, singleton cover and the theorem forcing a nonfinite axis throughout the genus-four double-centre window. Their statements and current scope were checked; a full independent proof re-audit was not performed. No Actions or force push."
   },
   "hub_update": {
     "scope": "Verify project main, then shared research-hub-okawa and personal research-hub separately; actual readback outcomes are reported to the user."
   },
   "check_provenance": {
-    "inherited_from": "d270925a245a2d7724b31c1f191c4bcdd26238b4",
+    "inherited_from": "f631e049a8956659a457f89a92f76cf2f868e689",
     "performed_in_this_checkpoint": [
       "python3 scripts/check_derived_filtration.py",
-      "targeted TeX input/reference/environment checks",
+      "targeted TeX input/reference/environment and bibliography checks",
       "JSON parsing",
       "git diff --check"
     ],
-    "scope": "Other existing checks are preserved upstream records, not claims of rerunning them in this environment."
+    "scope": "Other existing check entries preserve upstream records; they are not reruns in this environment."
   }
 }
