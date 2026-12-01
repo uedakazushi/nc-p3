@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1306,
+  "version": 1307,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12203,7 +12203,7 @@
     {
       "id": "binary_nonas_first_serre_pure",
       "status": "exact_computational_observation_on_known_nonAS_input",
-      "statement": "The explicit rational binary-linear-complex specimen is known non-AS by the existing separable three-letter-block growth obstruction, but F(B) is pure in all sixteen components. With forward vertex order, the Ext^3 table is [[35,56,84,120],[20,35,56,84],[10,20,35,56],[4,10,20,35]], its transpose equals P_F C, and dim F(B)=(69,121,195,295). All lower Ext vanish over Q, certified by Q complexes and modular rank lower bounds matching exactness upper bounds. No full F^2 purity or first failing iterate is determined, and finite point geometry was not recomputed.",
+      "statement": "The explicit rational binary-linear-complex specimen is known non-AS by the existing separable three-letter-block growth obstruction, but F(B) is pure in all sixteen components. With forward vertex order, the Ext^3 table is [[35,56,84,120],[20,35,56,84],[10,20,35,56],[4,10,20,35]], its transpose equals P_F C, and dim F(B)=(69,121,195,295). All lower Ext vanish over Q, certified by Q complexes and modular rank lower bounds matching exactness upper bounds. The separate exact kernel certificate now shows the first impure iterate is F^2(B); this first-iterate command does not compute it. Finite point geometry was not recomputed.",
       "proof": "research/notes/point_serre_test.tex",
       "verification": [
         "scripts/check_binary_serre_obstruction.py --max-return 1 --max-degree 7",
@@ -13603,7 +13603,7 @@
     {
       "id": "binary_second_serre_start_three",
       "status": "proved_by_exact_rank_bounds_with_stated_dependencies",
-      "statement": "For the existing binary rational non-AS specimen, F^2(e_3B) is concentrated in degree zero with dimension vector (56,84,120,165). The input module relations are checked over Q; modular ranks saturate the upper bounds of the existing exact four-term Ext complex. This uses the previously proved purity of F(B). Other start summands of F^2(B), its full purity and the first failing iterate are not established.",
+      "statement": "For the existing binary rational non-AS specimen, F^2(e_3B) is concentrated in degree zero with dimension vector (56,84,120,165). The input module relations are checked over Q; modular ranks saturate the upper bounds of the existing exact four-term Ext complex. This uses the previously proved purity of F(B). This four-component summand remains pure, but the separate start2/endpoint1 exact certificate establishes non-purity of F^2(B) and first failure at iterate2. A full second-iterate component table has not been computed.",
       "proof": "research/notes/binary_serre_detection.tex",
       "verification": [
         "scripts/check_binary_second_serre.py"
@@ -13616,23 +13616,24 @@
     {
       "id": "moving_proper_correspondence_core",
       "status": "proved_under_stated_hypotheses",
-      "statement": "For finitely many actual filtration correspondences with proper source projections on finite-type pure module families, iterated admissible-state pruning is a descending closed sequence and stabilizes uniformly over the fixed finite-type base. Its stable core is the greatest state subset closed under the specified correspondences; a B-filtration in that core yields a moving certificate. Properness is an additional condition not supplied by flag projectivity alone. The punctured G_m example shows unbounded constructible support complexity for degree-one dynamics and safe infinite orbits without constructible invariant support; this is not an AS counterexample.",
+      "statement": "For finitely many actual filtration correspondences with proper source projections on finite-type pure module families, iterated admissible-state pruning is a descending closed sequence and stabilizes uniformly over the fixed finite-type base. Its stable core is the greatest state subset closed under the specified correspondences; a B-filtration in that core yields a moving certificate. Properness is an additional condition not supplied by flag projectivity alone. For the known elliptic four-type certificate, ordered zero-divisor incidences give actual correspondences with proper surjective source projections; multiplicities, universal O(-1) twists and intermediate H1 vanishings are included. All four state spaces are fixed from the first pruning step. This depends on the existing elliptic AS example and does not certify a new branch. The punctured G_m example shows unbounded constructible support complexity for degree-one dynamics and safe infinite orbits without constructible invariant support; this is not an AS counterexample.",
       "proof": "research/notes/moving_family_certificates.tex"
     },
     {
       "id": "binary_head_reduced_ext",
-      "status": "proved_under_stated_hypotheses_and_certified_for_specimen",
-      "statement": "If each fixed-j head complex in the existing CutExt display has cohomology only at a=0, projection to its final head quotient gives a natural smaller four-term Ext complex for every right B-module. The condition, quotient projections and induced tail maps are certified over Q for the binary specimen using 16 small complexes, 165 boundary projections, 1540 intertwining identities and 22 quadratic identities. This is conditional for other cuts. The start-3 second iterate agrees with the unreduced computation.",
-      "proof": "research/notes/binary_serre_detection.tex",
+      "status": "proved_in_general_with_explicit_head_hypothesis_and_necessary_first_purity_condition",
+      "statement": "For every directed basic four-vertex algebra, Ext_B^p(DB,B)=0 for p<3 forces the p-th term of each injective minimal projective resolution to consist only of P_p. In a standard two-window cut, the fixed-j head complexes must therefore have cohomology only at the last term. Whenever these 16 head conditions hold, quotient projection gives the reduced Ext complex for every right module. Head purity alone is not sufficient for first Serre purity. The binary specimen satisfies the head identities; arbitrary new cuts must be checked before applying the implementation.",
+      "proof": "sections/head_linear_resolutions.tex",
       "verification": [
+        "scripts/check_head_linear_resolutions.py",
         "computations/head_reduced_ext.py",
-        "scripts/check_binary_head_reduction.py"
+        "scripts/check_binary_first_failure.py"
       ]
     },
     {
       "id": "binary_first_impure_iterate_bound",
       "status": "proved_under_stated_hypotheses_with_exact_input_checks",
-      "statement": "For the binary rational specimen the first inverse-Serre iterate of B with nonzero negative cohomology lies between 2 and 7. The known F(B) purity gives the lower bound. In the verified reversed orientation, the length-29 start-1/end-2 path has dimension at least 4*3^7=8748 from the D(p*q*qprime) block, whereas purity through iterate 7 would identify it with (P_F^7 C)_{2,1}=4960. The exact first iterate and nonzero Ext component remain undetermined.",
+      "statement": "For the binary rational specimen the first inverse-Serre iterate of B with nonzero negative cohomology lies between 2 and 7. The known F(B) purity gives the lower bound. In the verified reversed orientation, the length-29 start-1/end-2 path has dimension at least 4*3^7=8748 from the D(p*q*qprime) block, whereas purity through iterate 7 would identify it with (P_F^7 C)_{2,1}=4960. This gives an independent growth upper bound. The separate exact rational kernel certificate sharpens the first failing iterate to2 and locates a one-dimensional Ext^2 at start2/endpoint1.",
       "proof": "research/notes/binary_serre_detection.tex",
       "verification": [
         "scripts/check_binary_serre_bound.py"
@@ -13641,6 +13642,47 @@
         "sections/two_window_ext.tex",
         "sections/single_binary_edge_obstruction.tex",
         "scripts/check_binary_serre_obstruction.py"
+      ]
+    },
+    {
+      "id": "binary_first_impure_second_iterate",
+      "status": "proved_by_exact_rational_kernel_and_rank_bounds",
+      "statement": "For the fixed rational binary specimen, M=F(e_2B) has dimensions(10,20,35,56). The endpoint1 reduced Ext complex has terms(40,300,700,560), exact Q ranks(40,260,439), and Ext dimensions(0,0,1,121). The primitive integer kernel certificate is nonzero modulo im(d1); modular ranks give matching lower bounds. All16 components of F(B) and the three second-iterate components of path degree below7 are pure. Thus the first impure iterate is exactly2. With E=A semidirect DA and the original A-labels in thm:cut-serre, dim Tor^E_{6,7}(S_2,D S_1)=1 and all off-diagonal Tor in internal degree below7 vanish. This uses d=4m+t-s, i=3-t,j=3-s. The remaining second-iterate table and later derived iterates are not needed for minimality and are not claimed.",
+      "proof": "sections/head_linear_resolutions.tex:prop:binary-first-serre-failure; research/notes/binary_serre_detection.tex",
+      "verification": [
+        "scripts/check_binary_first_failure.py",
+        "scripts/check_binary_rank_gap.py",
+        "research/certificates/binary_serre_s2_e1_kernel.json",
+        "scripts/check_binary_serre_obstruction.py"
+      ],
+      "dependencies": [
+        "binary_head_reduced_ext",
+        "binary_nonas_first_serre_pure",
+        "sections/two_window_ext.tex",
+        "sections/cut_serre_criterion.tex"
+      ]
+    },
+    {
+      "id": "head_purity_strictly_weaker_than_first_serre_purity",
+      "status": "proved_by_exact_rational_counterexample",
+      "statement": "The Boolean specimen tensor_at(0) satisfies all16 head cohomology conditions and quotient/tail identities, but the reduced Ext complex for M=e_0B at endpoint1 has terms(4,60,200,200), Q ranks(4,56,137), and Ext dimensions(0,0,7,63). Thus head preprocessing permits the reduced calculation but cannot replace the first Serre-purity test.",
+      "proof": "sections/head_linear_resolutions.tex:prop:head-purity-strict",
+      "verification": [
+        "scripts/check_head_linear_resolutions.py"
+      ]
+    },
+    {
+      "id": "finite_edge_completion_centralizer_boundary",
+      "status": "proved_with_exact_rational_example",
+      "statement": "For centralizer dimensions c_F,c_Q in sl3, dim L_F=16+c_F, dim E_F=16-2c_F, and 0 -> C_F^3 directsum C_Q^3 -> K_FQ -> E_F intersection E_Q -> 0 is exact. Hence dim K=3(c_F+c_Q)+dim intersection. A rational finite length20 single edge has(c_F,c_Q)=(2,0),rank M=42 and only the six trivial centralizer completions. Finiteness of one edge does not imply scalar centralizers. The existing irreducibility theorem excludes this boundary for the intended standard Frobenius four-window simple-mark locus. With irreducible F fixed, 56 bilinear equations in48 Q,P coefficients describe B_Q(P) in E_F; no unknown AS window is yet constructed.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_finite_edge_centralizer_boundary.py"
+      ],
+      "dependencies": [
+        "sections/finite_edge_completion_moment.tex",
+        "sections/marked_point_commutators.tex",
+        "sections/nineteen_point_edge.tex"
       ]
     }
   ],
@@ -13699,7 +13741,14 @@
     "binary_second_serre_check": "scripts/check_binary_second_serre.py",
     "head_reduced_ext": "computations/head_reduced_ext.py",
     "binary_head_reduction_check": "scripts/check_binary_head_reduction.py",
-    "binary_first_failure_bound_check": "scripts/check_binary_serre_bound.py"
+    "binary_first_failure_bound_check": "scripts/check_binary_serre_bound.py",
+    "binary_rank_gap_check": "scripts/check_binary_rank_gap.py",
+    "binary_rank_gap_certificate": "research/certificates/binary_serre_s2_e1_kernel.json",
+    "head_linear_resolution_section": "sections/head_linear_resolutions.tex",
+    "head_linear_resolution_check": "scripts/check_head_linear_resolutions.py",
+    "binary_first_failure_check": "scripts/check_binary_first_failure.py",
+    "finite_edge_completion_search": "research/notes/finite_edge_completion_search.tex",
+    "finite_edge_centralizer_boundary_check": "scripts/check_finite_edge_centralizer_boundary.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -13719,7 +13768,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "ae8d78c9bda4f17c094937a976e86928cf0a699b",
+  "reviewed_source_commit": "410c7de0b3637011cd86e8a90ad8a7274207328f",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -13742,14 +13791,14 @@
     "known_obstruction": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations.",
     "state_of_claim": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. The Grassmannian ruling map descends to the singular plane cubic B. Its dual tautological bundle splits as O_B(1) plus the degree-five pencil bundle; at a cusp the vanishing Grassmann differential follows from the singular graph branch at each general input on the singular ruling.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Retain the separate current Cloud geometric handoff. Moving certificates require four growth types; after pruning, s types have dimensions bounded by P^(s-1)v_B. Exactly four types have a unique numerical transition and terminal n delta with n<=256, but objects need not be periodic. Arbitrary finite-type families can be encoded by constructible supports; bounded polynomial formats give constructible loci Theta_N, and full moving coverage would imply a uniform format and finite bar cutoff. Full coverage remains unproved. Construct an actual forward-closed support on a specified residual stratum, preferably via proper source projections for filtration correspondences. For explicit finite-edge input, use the rank-drop locus of psi:L_Q -> (sl3 tensor sl3)/E_F (16 to 48), not an unconstrained general edge: a rational finite length-20 edge has K_FQ=0. Impose finite Frobenius, four-edge finiteness, stability and exclusion from recognized charts separately. For the binary non-AS calibration, F(B) and F^2(e_3B) are pure, but full F^2(B) is unknown and the first failure is bounded by 2<=m<=7. The head quotient reduction is now certified for arbitrary modules of this cut; use its smaller complexes to localize the first nonzero low Ext, checking all previous iterates before using ordinary path rows.",
+    "parallel_certificate_action": "Preserve the separate geometric seven-profile handoff. For the residual finite-edge input, fix an irreducible triple F and solve the 56 bilinear equations B_Q(P) mod E_F=0 in the48 coefficients of Q,P, on P nonzero projective charts; reconstruct G linearly. Check all four triples irreducible, finite Frobenius, four-edge finiteness, stability and exclusion from recognized charts separately. Single-edge finiteness alone permits nontrivial centralizers and only trivial companions, as the exact boundary example shows. Start each new two-window cut with the16 head complexes. Failure excludes first Serre purity; success permits reduced Ext for any module but is not itself an AS test, as the Boolean Ext2=7 example proves. Then test F(B) and subsequent derived iterates, using ordinary path rows only after all preceding purity has been proved. The binary calibration is complete: m*=2 and the first off-diagonal Tor has internal degree7, with dim Tor^E_{6,7}(S2,DS1)=1; use check_binary_first_failure.py, not further calibration components. General finite-type moving-certificate coverage remains open. The known elliptic four-type certificate has actual proper-source correspondences from ordered zero-divisor incidences, including collisions and nonreduced bases; next produce such a forward-closed support on an explicitly specified residual stratum.",
     "parallel_read_first": [
-      "sections/moving_filtration_growth.tex",
-      "research/notes/moving_family_certificates.tex",
+      "research/notes/finite_edge_completion_search.tex",
       "sections/finite_edge_completion_moment.tex",
-      "sections/elliptic_quotient_filtration_obstruction.tex",
-      "research/notes/binary_serre_detection.tex",
-      "computations/two_window_ext.py"
+      "sections/head_linear_resolutions.tex",
+      "scripts/check_binary_first_failure.py",
+      "research/notes/moving_family_certificates.tex",
+      "sections/moving_filtration_growth.tex"
     ]
   },
   "execution_policy": {

@@ -1,0 +1,272 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{第一逆Serre反復による入射加群の線形分解と共通縮約}
+\label{sec:head-linear-resolutions}
+
+第一反復の純粋性はAS正則性の十分条件ではないが、
+その後の全反復に共通して使える小さいExt表示を強制する。
+まずこの強制を、二窓や標準次元に依存しない四層の命題として示す。
+以下の加群は有限次元右加群、$D$は体$k$上の双対とする。
+
+\begin{proposition}[第一反復から入射の線形分解へ]
+\label{prop:first-serre-linear-injectives}
+$B$を有限次元$k$代数とし、$1=e_0+e_1+e_2+e_3$を
+直交する原始冪等元の分解とする。次を仮定する。
+\[
+ e_aBe_b=0\quad(a>b),\qquad e_aBe_a=ke_a,\qquad
+ \operatorname{Ext}_B^p(DB,B)=0\quad(0\le p<3).
+\]
+$P_j=e_jB$, $I_i=D(Be_i)$と置く。このとき各$I_i$の最小右射影分解は
+\begin{equation}\label{eq:linear-injective-resolution}
+ 0\longrightarrow P_3^{\beta_{i,3}}
+ \longrightarrow P_2^{\beta_{i,2}}
+ \longrightarrow P_1^{\beta_{i,1}}
+ \longrightarrow P_0^{\beta_{i,0}}
+ \longrightarrow I_i\longrightarrow0
+\end{equation}
+という形を持つ。従って
+\[
+ \operatorname{Ext}_B^p(I_i,S_j)=0\quad(p\ne j),\qquad
+ \dim_k\operatorname{Ext}_B^j(I_i,S_j)=\beta_{i,j},
+\]
+ただし$S_j$は頂点$j$の右単純加群である。
+ここで「線形」とは、第$p$射影項が頂点$p$だけから生成されることを指す。
+矢が隣接頂点間だけにあり次数を経路長とする場合は、通常の線形射影分解である。
+\end{proposition}
+\begin{proof}
+$J=\operatorname{rad}B$は$e_aJe_b=0$ ($a\ge b$)を満たす。
+最小射影分解を$P_i^\bullet\to I_i$と書く。
+最小性により、$P_i^p$に現れる射影の頂点は少なくとも$p$である。
+実際、第$p$syzygyは$P_i^{p-1}J$に入り、$J$を掛けるたびに頂点番号は真に増える。
+従って分解の長さは3以下であり、
+\[
+ P_i^p=\bigoplus_{j=p}^3 P_j^{b_{i,p,j}}
+\]
+と書ける。
+
+$j=3,2,1$の順に、$p<j$なら$b_{i,p,j}=0$であることを示す。
+既に$j$より大きな頂点$\ell$は、分解の次数$\ell$にしか現れないとする。
+\[
+ \operatorname{Hom}_B(P_\ell,P_j)=e_jBe_\ell
+\]
+は$\ell<j$なら零である。
+従って$p<j$における$\operatorname{Hom}_B(P_i^\bullet,P_j)$の第$p$項は
+頂点$j$の射影からの写像だけであり、$k^{b_{i,p,j}}$である。
+第$p-1,p,p+1$項に寄与し得る頂点のうち$j$より大きなものは、
+$p+1\le j$と帰納仮定によって現れない。
+また同じ頂点$j$の射影間では、最小微分の係数は$e_jJe_j=0$である。
+従ってこの第$p$項に出入りする二つの微分は零であり、
+\[
+ \operatorname{Ext}_B^p(I_i,P_j)\simeq k^{b_{i,p,j}}\qquad(p<j)
+\]
+となる。$I_i$は$DB$の直和因子、$P_j$は$B$の直和因子なので、
+$p<j\le3$では仮定により左辺は零である。
+これで降順の帰納が成立し、$P_i^p$には$P_p$だけが残る。
+最小分解に$\operatorname{Hom}_B(-,S_j)$を施した微分は全て零なので、
+最後のExtの主張も従う。
+\end{proof}
+
+この命題の前半は$B$のKoszul性を仮定していない。
+四層性から大域次元は3以下なので、最後の消滅仮定は
+$F(B)=\mathbf R\operatorname{Hom}_B(DB,B)[3]$の次数零への集中と同値である。
+命題はこの集中から分解の形を導くものであり、逆の含意や全反復の純粋性を主張しない。
+
+\begin{corollary}[標準二窓に共通のhead縮約]
+\label{cor:standard-head-reduction}
+命題\ref{prop:two-window-ext-complex}の二窓代数$B$を用いる。
+特に矢は$0\to1\to2\to3$、矢次元は4、二次関係次元は6、三次交叉次元は4とする。
+$F(B)$が純粋なら、全ての$i,j$についてhead複体
+\begin{equation}\label{eq:universal-head-complex}
+ H_{i,j}^p=(e_{j-p}Be_i)\otimes K_{j-p,p}^*,\qquad 0\le p\le j,
+\end{equation}
+のコホモロジーは最後の次数$j$だけに集中する。
+存在しない端点の項は零とする。最後の商を$Q_i^j$と書けば
+\begin{equation}\label{eq:universal-head-dimensions}
+ (\dim_k Q_i^p)_{i,p=0}^3=
+ \begin{pmatrix}
+ 1&4&6&4\\
+ 4&15&20&10\\
+ 10&36&45&20\\
+ 20&70&84&35
+ \end{pmatrix}.
+\end{equation}
+任意の右$B$加群$M$について、$\operatorname{Ext}_B^\bullet(DB,M)e_i$は
+\begin{equation}\label{eq:universal-head-reduced-ext}
+ D_i^p(M)=Q_i^p\otimes Me_p,\qquad
+ d_i^p=(-1)^{p+1}\sum_{x=0}^3 A_{i,x}^p\otimes\rho_p(x)
+ \quad(0\le p<3)
+\end{equation}
+という四項複体で計算できる。
+$\rho_p(x):Me_p\to Me_{p+1}$は矢の右作用、
+$A_{i,x}^p:Q_i^p\to Q_i^{p+1}$は符号を除いたtail部分の誘導写像である。
+\end{corollary}
+\begin{proof}
+四層二次代数のKoszul性と命題\ref{prop:two-window-ext-complex}により、
+$M=S_j$を代入した四項表示は、tail部分が零になるので
+ちょうど式\eqref{eq:universal-head-complex}である。
+従ってそのコホモロジーは$\operatorname{Ext}_B^p(I_i,S_j)$であり、
+命題\ref{prop:first-serre-linear-injectives}から必要な集中を得る。
+
+右射影の頂点別次元を列とするCartan行列と符号行列は
+\[
+ C=\begin{pmatrix}
+ 1&0&0&0\\4&1&0&0\\10&4&1&0\\20&10&4&1
+ \end{pmatrix},\qquad J_0=\operatorname{diag}(1,-1,1,-1)
+\]
+である。$\beta_i=(\beta_{i,0},\ldots,\beta_{i,3})^{\mathsf T}$と書けば、
+$I_i$の次元列は$C^{\mathsf T}e_i$なので、
+式\eqref{eq:linear-injective-resolution}のEuler等式は
+\[
+ C J_0\beta_i=C^{\mathsf T}e_i,\qquad
+ \beta_i=J_0 C^{-1}C^{\mathsf T}e_i
+\]
+となる。これを計算すると式\eqref{eq:universal-head-dimensions}を得る。
+
+最後に一般の$M$の四項表示を$C_i^\bullet(M)$と書く。
+headと符号付きtailは反可換するため、tailはhead境界をhead境界へ送り、
+$A_{i,x}^p$が商上に定義される。
+$a>0$の成分を零へ送り、$a=0$の成分を$Q_i^p\otimes Me_p$へ射影すれば、
+複体写像$C_i^\bullet(M)\to D_i^\bullet(M)$を得る。
+$a=1$から$a=0$へ入るhead項は、商で零になることをここで用いる。
+$j=a+p$による減少filtrationではheadは$j$を保ち、tailは$j$を一つ増やす。
+随伴次数の写像は
+\[
+ H_{i,j}^\bullet\otimes Me_j\longrightarrow Q_i^j\otimes Me_j,
+\]
+ただし右辺は次数$j$に置く。
+既に示した集中によりこれはコホモロジー同型であり、
+filtrationは有限なので元の写像もコホモロジー同型である。
+これで式\eqref{eq:universal-head-reduced-ext}がExtを計算する。
+\end{proof}
+
+\begin{proposition}[head条件の非十分性]
+\label{prop:head-purity-strict}
+head複体が全て最後の次数に集中しても、第一逆Serre反復が純粋とは限らない。
+これは標準有限Frobenius候補の範囲でも成立する。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:nonkoszul-symmetric-boundary}のBoolean境界$w_0$を用いる。
+入力は\path{computations/verify_nonkoszul_boundary.py}の
+\texttt{tensor\_at(0)}、四窓は\texttt{reconstructed\_windows}で得た順序のままとし、
+最初の二窓を\texttt{CutExt(*windows[:2])}へ入れる。
+この規約は\path{computations/verify_two_window_ext.py}と同じであり、
+binary標本に用いる二文字反転と二窓の逆順は行わない。
+
+十六本のhead複体の合成と階数を有理数上で計算すると、全て最後の次数だけに集中し、
+商次元は式\eqref{eq:universal-head-dimensions}になる。
+商射影の境界消滅165件、tailの降下1540件、二次恒等式22件も有理数上で成立する。
+従って上のfiltrationの証明から縮約表示が使える。
+$M=e_0B$、終点$i=1$の縮約複体の項次元と階数は
+\[
+ (\dim D_1^0,\dim D_1^1,\dim D_1^2,\dim D_1^3)=(4,60,200,200),
+ \qquad (r^0,r^1,r^2)=(4,56,137)
+\]
+である。二つの連続微分の合成は零であり、階数は全て有理数上の消去で求める。
+よって
+\[
+ \bigl(\dim\operatorname{Ext}_B^p(DB,e_0B)e_1\bigr)_{p=0}^3=(0,0,7,63),
+\]
+特に$F(B)$は純粋でない。これらの有限計算の再現は
+\path{scripts/check_head_linear_resolutions.py}に置く。
+Boolean標本が有限Frobenius候補であることは引用した定理による。
+\end{proof}
+
+\paragraph{未知候補の共通の有限前処理。}
+標準二窓を入力すると、十六本のhead複体の各項は次元120以下である。
+これらのいずれかに最後の次数より前のコホモロジーがあれば、
+系\ref{cor:standard-head-reduction}の対偶により$F(B)$は純粋でなく、
+系\ref{cor:two-window-extension}により標準AS延長は存在しない。
+全て通れば、上のfiltrationの証明だけで縮約表示が任意の$M$に対して有効となり、
+まず$M=B$で第一反復を、次に純粋性を確認した加群から後続の反復を調べられる。
+したがって、縮約を使うために大きい元のExt複体で第一反復を先に検査する必要はない。
+商次元はhead集中と同じEuler等式から式\eqref{eq:universal-head-dimensions}に一致する。
+head検査の成功だけでは第一反復の純粋性もAS正則性も結論しない。
+\path{computations/head_reduced_ext.py}の\texttt{verify()}は、
+head集中・商射影・tail降下・二次恒等式を有理数上で確認してから、
+この縮約表示の使用を許す。ここでは実装上の確認を省略することは要求しない。
+
+\subsection{二進型標本の最初の非対角Tor}
+\label{subsec:binary-first-offdiagonal-tor}
+定理\ref{thm:binary-linear-complex}の族のうち、
+\path{scripts/check_binary_serre_obstruction.py}の\texttt{binary\_tensor()}で
+指定する有理数標本を取る。切断$B$の規約は
+\path{research/notes/binary_serre_detection.tex}と同じであり、
+元の二関係の順序と二文字をともに反転し、$B$の矢を$0\to1\to2\to3$とする。
+この例を新しい分類枝とは数えず、共通の反復検査の適用限界を確定するために使う。
+
+\begin{proposition}\label{prop:binary-first-serre-failure}
+上の標本で
+\[
+ m_*:=\min\{m\ge1:H^k(F^mB)\ne0\text{ となる }k\ne0\text{ がある}\}
+\]
+は$2$である。$M=F(e_2B)$は通常の加群であり、
+\[
+ \bigl(\dim_{\mathbb Q}\operatorname{Ext}_B^p(DB,M)e_1\bigr)_{p=0}^3
+  =(0,0,1,121).
+\]
+第二反復での最小失敗経路次数は$7$である。
+さらに定理\ref{thm:cut-serre}の切断$A$と$E=A\ltimes DA$を用い、
+単純加群の頂点を同定理の$A$の順序で付けると
+\[
+ \dim_{\mathbb Q}\operatorname{Tor}_{6,7}^E(S_2,DS_1)=1,
+ \qquad
+ \operatorname{Tor}_{n,d}^E(S_i,DS_j)=0\quad(d<7,\ n\ne d).
+\]
+従って有限Frobenius代数$E$の最初の非対角Torの内部次数も$7$である。
+\end{proposition}
+\begin{proof}
+元の有理数入力から全head複体と誘導作用を構成して集中と整合性を検査する。
+これにより縮約は任意の右加群に適用でき、第一反復の純粋性を仮定していない。
+第一反復の十六成分では全ての低次Extが消え、第三Extは始点を行、終点を列として
+\[
+ \begin{pmatrix}
+ 35&56&84&120\\20&35&56&84\\10&20&35&56\\4&10&20&35
+ \end{pmatrix}
+\]
+となる。各微分の有限体上の階数下界が、複体性による有理数上の上界に一致する。
+縮約前の独立計算も\path{scripts/check_binary_serre_obstruction.py}にある。
+従って$F(B)$は純粋であり、この段階で初めて通常経路加群を第二反復の入力に使える。
+
+第二反復の経路次数は$d=8+t-s$である。$d<7$の三組と障害の一組について、
+縮約の項次元・有理数上の階数は次の通りとなる。
+\[
+ \begin{array}{cc|c|rrrr|rrr}
+ s&t&d&\dim D^0&\dim D^1&\dim D^2&\dim D^3&r^0&r^1&r^2\\\hline
+ 3&0&5&4&40&120&140&4&36&84\\
+ 3&1&6&16&150&400&350&16&134&266\\
+ 2&0&6&10&80&210&224&10&70&140\\
+ 2&1&7&40&300&700&560&40&260&439
+ \end{array}
+\]
+最初の三行は階数下界が完全性の上界を飽和するので純粋である。
+最後の行では有限体上の階数不足だけを用いない。
+\path{research/certificates/binary_serre_s2_e1_kernel.json}は、
+$\operatorname{im}d^1$への制限が単射になる260個の座標と、
+それらの座標で零となる非零な有理数ベクトル$v\in\ker d^2$を与える。
+各制限行列の階数下界と$d^2v=0$は、保存された行列を読み込むことなく
+元入力から再構成して検証する。
+前二階数は$40,260$に確定し、$v\notin\operatorname{im}d^1$より
+$\dim\ker d^2\ge261$、従って$\operatorname{rank}d^2\le439$である。
+有限体での下界439と一致し、最後のExt次元列は$(0,0,1,121)$となる。
+一括した再現は\path{scripts/check_binary_first_failure.py}、
+証明書の独立検証・再生成は\path{scripts/check_binary_rank_gap.py}による。
+以上から$m_*=2$と、同反復内の最小失敗経路次数7を得る。
+
+最後に定理\ref{thm:cut-serre}の添字へ戻す。
+前向き$B$の始点・終点$(s,t)$に対して、元の$A$の単純添字は
+$i=3-t$, $j=3-s$であり、同定理は
+\[
+ D\operatorname{Tor}_{n,d}^E(S_i,DS_j)
+   \simeq H^{n-d}(F^m(e_sB))e_t,\qquad d=4m+t-s
+\]
+を与える。$m=2,s=2,t=1$の第二Extは$H^{-1}$なので、
+$(i,j,n,d)=(2,1,6,7)$となる。
+$m=0$では切断のKoszul性、$m=1$では先の十六成分で非対角項が消える。
+$m=2,d<7$は表の三行で尽くされ、$m\ge3$では$d\ge4m-3\ge9$である。
+よって内部次数7未満の全ての非対角Torは零である。
+\end{proof}
+
+この命題は第二反復の全成分表や、純粋性が破れた後の導来反復を計算するものではない。
+標本の有限点幾何は既存結果への依存であり、上のExt証明はその再検査を必要としない。
+一般の最小分解の命題と本命題の数学的証明・有理数計算は、
+形式証明器による検証や新規性の文献上の確認とは区別する。

@@ -1,0 +1,105 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-02 / v1
+\subsection{一辺の補完探索：中心化環の自明方向と双一次表示}
+\label{sec:finite-edge-completion-search}
+本項は\path{sections/finite_edge_completion_moment.tex}の線型代数を
+中心化環の大きい境界へ補い、次の探索を具体化する。
+標数零、$\dim U=\dim V=3$とし、$A_F,B_Q,\mu_F,\mu_Q,L_F,L_Q,E_F,E_Q,W$
+は同節の記法を使う。これは新しい分類枝ではなく、未知の四辺有限窓の構成も未達である。
+
+\paragraph{一般の共通中心化環。}
+\[
+ C_F=\{H\in\mathfrak{sl}(V):[H,F_c]=0\ (c=1,2,3)\},
+ \qquad c_F=\dim C_F
+\]
+と置き、$C_Q,c_Q$も同様に定める。すると
+\[
+ \ker A_F=C_F^3,\qquad
+ \operatorname{rank}\mu_F=8-c_F,\qquad
+ \dim L_F=16+c_F,\qquad \dim E_F=16-2c_F.
+\]
+第一式は定義による。第二式は跡対合に関する$\operatorname{im}\mu_F$の直交補が
+$C_F$となることから従い、残りは次元公式である。$Q$側も同様である。
+部分跡を取る既存の証明に単射性は不要なので、自然な完全列
+\[
+ 0\longrightarrow C_F^3\oplus C_Q^3
+ \longrightarrow K_{F,Q}\longrightarrow E_F\cap E_Q\longrightarrow0
+\]
+を得る。最後の写像は$(G,P)\mapsto A_F(G)=-B_Q(P)$である。
+従って$\dim K=3(c_F+c_Q)+\dim(E_F\cap E_Q)$。
+写像$\bar\psi:L_Q/C_Q^3\to W/E_F$の定義域と値域は
+それぞれ次元$16-2c_Q$と$48+2c_F$であり、$r=\operatorname{rank}\bar\psi$なら
+\[
+ \dim K=16+3c_F+c_Q-r,\qquad
+ \operatorname{rank}M_{F,Q}=32-3c_F-c_Q+r.
+\]
+中心化環が大きいとき、$K\ne0$だけでは両像の非零交叉を意味しない。
+その交叉の非零性は$\dim K>3(c_F+c_Q)$と同値である。
+
+単純な印を持つ四辺有限な標準Frobenius窓では、主原稿
+\path{sections/marked_point_commutators.tex}の
+\texttt{thm:marked-point-commutators}が四三組の既約性を証明している。
+従ってSchurの補題により$c_F=c_Q=0$は自動であり、上の一般化によって
+その探索領域が広がるわけではない。安定性だけからの主張ではなく、
+単純な印を持たない有限窓はこの十九点チャートの対象外である。
+
+\paragraph{有限一辺にある六次元の自明補完核。}
+有理数上で次を取る。
+\[
+ F=(\operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1),0),
+\]
+\[
+ Q_1=\begin{pmatrix}1&1&0\\0&-1&1\\1&0&0\end{pmatrix},\quad
+ Q_2=\begin{pmatrix}0&1&1\\1&1&0\\0&1&-1\end{pmatrix},\quad
+ Q_3=\begin{pmatrix}1&0&1\\1&0&0\\0&1&-1\end{pmatrix}.
+\]
+このとき$C_F$は跡零対角行列空間で、$c_F=2,c_Q=0$である。
+厳密な階数表は
+\[
+ \begin{array}{c|rrrrr}
+ \text{写像}&A_F&B_Q&\mu_F&\mu_Q&M_{F,Q}\\\hline
+ \text{階数}&18&24&6&8&42
+ \end{array}
+\]
+となる。よって$K=C_F^3\oplus\{0\}$、$\dim K=6$、$E_F\cap E_Q=0$である。
+各$l_i=z_j=1$チャートで、残る$l$座標を$u,v$、$z$座標を$x,y$とする。
+既存checkerと同じgrevlex順の先頭イデアルに入る純冪
+$(u^r,v^s,x^t,y^h)$の指数は次の通りである。
+\[
+ \begin{array}{c|ccc}
+ i\backslash j&1&2&3\\\hline
+ 1&(2,3,2,3)&(2,3,3,3)&(2,2,2,3)\\
+ 2&(2,2,2,3)&(2,2,2,3)&(2,3,2,3)\\
+ 3&(2,2,3,3)&(2,2,2,3)&(2,3,2,3)
+ \end{array}
+\]
+従って残余は零次元であり、主原稿\texttt{thm:nineteen-point-edge}により
+長さ19、単純な星点を加えた一辺は長さ20である。被約性は主張しない。
+全ての補完で$P=0$となり、既存の四三組の既約性に反するため、
+この一辺は四辺有限な標準Frobenius窓へ延長しない。
+\path{scripts/check_finite_edge_centralizer_boundary.py}が既存の行列・チャート生成器を
+再利用し、階数表、核の六基底と九チャートを$\mathbb Q$上で再現する。
+
+\paragraph{固定した既約な$F$からの56双一次式。}
+次の構成には$c_F=0$の$F$を固定する。
+$B_Q(P)$は常に72次元の$\mathfrak{sl}(U)\otimes\operatorname{End}(V)$に入り、
+$E_F$はその中の16次元部分空間である。従って
+\[
+ B_Q(P)\bmod E_F=0
+ \quad\text{in}\quad
+ (\mathfrak{sl}(U)\otimes\operatorname{End}(V))/E_F
+\]
+は48未知係数$(Q,P)$について56本の双一次式であり、成立すれば
+$A_F(G)=-B_Q(P)$から$G$を一意に復元できる。
+$F_1=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$が単純スペクトルなら
+\[
+ (G_a)_{bd}=-\frac{[Q_b,P_d]_{a1}}{\lambda_d-\lambda_b}\quad(b\ne d)
+\]
+で非対角成分を先に消去できる。残る跡零対角成分の方程式の同次核は
+$C_F^3=0$なので、残りも一意に消去できる。
+これは補完条件の別の実装であり、新たな全被覆定理ではない。
+$P\ne0$の射影チャートで双一次式を解き、四三組の既約性、有限Frobenius性、
+四辺有限性、既知認識枝の外にあることを順に検査する。
+その後に既存の縮約Extを適用する。自明解や非零の線型補完だけを新しい窓と数えず、
+構造を持つ方程式に一般行列の期待余次元を流用しない。
+\par

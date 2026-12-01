@@ -1,8 +1,10 @@
 """Exact head quotients of the existing four-term CutExt complex.
 
-2026-12-02 / v1. The reduction is conditional: verify() must establish
-that every fixed-j head complex has cohomology only at its last term.
-It does not assume that condition for a general finite cut.
+2026-12-02 / v2. verify() establishes that every fixed-j head complex
+has cohomology only at its last term. The paper proves this condition
+necessary for first-Serre purity of any standard two-window cut. Head
+concentration alone is not sufficient for first-Serre purity or AS regularity;
+a Boolean control is checked in scripts/check_head_linear_resolutions.py.
 
 The projection onto the a=0 summand modulo head boundaries is then a
 natural quasi-isomorphism, using the finite filtration by j=a+p.

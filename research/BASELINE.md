@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v29
+# 依存・一次文献・証明位置 — 2026-12-02 / v31
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -21,6 +21,9 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 `research/notes/moving_family_certificates.tex` の台への正規化・有界多項式形式・条件付き一様性には、下記054K・0901を使う。係数を固定した底の残差体の有限拡大へ選び直す主張には Stacks Project, Lemma 29.21.3, Tag 01TF, https://stacks.math.columbia.edu/tag/01TF を使う。2026-12-02に三タグの本文と仮定を再確認した。全被覆と表示複雑度の具体的上界は未証明で、新規性は未確定。
 
+同ノートの楕円四型における固有対応は、既存の加群・随伴式・二切断に依存する。順序付き零因子の閉入射空間を用い、重複点を含む普遍因子の有限局所自由性には Stacks Project, Lemma 44.3.2, Tag 0B9E, https://stacks.math.columbia.edu/tag/0B9E を使う。2026-12-02に本文の相対滑らかな曲線という仮定を確認した。普遍切断の O(-1) twist と中間線束の H¹ 消滅を明記し、同型選択の GL 因子を導入せず実旗を得る。新しいAS枝の認証ではない。
+相対旗の局所自由性と任意底変換との可換性には、同日確認した Lemma 36.32.3, Tag 0B9S, https://stacks.math.columbia.edu/tag/0B9S を適用する。射は固有有限表示、係数層は有限表示かつ底上平坦で、全ファイバーの導来直像は次数零だけにある。
+
 全幾何学的AS点の有限証明書による被覆と一様な生成元数・bar次数の同値には、Stacks Project, Lemma 5.23.2, Tag 0901, https://stacks.math.columbia.edu/tag/0901 のconstructible topologyの準コンパクト性を用いる（2026-12-01本文確認）。普遍Q空間から複素数への移送は有限係数体と証明書入射の幾何学的非空性によって本文で証明した。四段cone梯子の端点純粋性・通常加群による入射表示と、高次正規旗の実切断・中心固定・冪への置換は新ノートの直接証明に置く。全標準空間での有限固定加群証明書の全存在は、下記の楕円商の反例により否定される。条件付き同値と構成の新規性は未確認。
 
 2026-12-01に Stacks Project の Theorem 29.23.3, Tag 054K, https://stacks.math.columbia.edu/tag/054K と §5.16, Tag 053X, https://stacks.math.columbia.edu/tag/053X の本文を確認した。前者は有限表示・準コンパクト射の可構成像、後者は Noether 空間上の可構成集合を扱う。
@@ -30,7 +33,11 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 `sections/finite_edge_completion_moment.tex` の部分跡による48×16縮約は跡形式の非退化性とスカラー中心化環を使う直接証明である。有限非延長有理例の九チャートの零次元性と48次小行列式93312を `scripts/check_finite_edge_completion_moment.py` で検証する。一辺の長さ19+1と四窓への必要性には `sections/nineteen_point_edge.tex` の二定理を使う。残余点の被約性や新AS枝は主張しない。
 
-`research/notes/binary_serre_detection.tex` は既存 `two_window_ext.tex:prop:two-window-ext-complex` と第一反復の純粋性に依存し、F²(e₃B) のみを追加認証する。入力加群の84本の二次関係はQで確認し、mod1009の階数下界と複体の上界の一致でQの階数を確定する。標準実行では終点3の巨大行列積を全展開しない。head商の準同型は有限filtrationで証明し、16本の小複体と作用の整合性をQで検査した。窓の反転と第四因子の基底変換をQで確認した上で、`single_binary_edge_obstruction.tex` の D(pqq′) の三文字ブロック下界を直接適用し、最初の不純反復を2から7の間に限定した。有限点性を追加仮定せず、正確な失敗位置は未確定。
+`research/notes/finite_edge_completion_search.tex` は一般中心化環を含む補完空間の完全列と次元式を直接証明する。一辺の有限性だけではスカラー中心化環を強制しない有理例を、`scripts/check_finite_edge_centralizer_boundary.py` が厳密階数と九チャートで検証する。標準Frobenius四窓の単純印点には既存 `thm:marked-point-commutators` を適用するため、この境界は新しい分類枝ではない。固定した既約Fに対する56本の双線形方程式は補完探索の入力形式であり、その解から未知AS候補を得たとは主張しない。
+
+`sections/head_linear_resolutions.tex:prop:first-serre-linear-injectives` は四頂点の有向basic代数と Ext^{<3}(DB,B)=0 のみから、単射加群の最小射影分解の第p項がP_pの直和であることを直接証明する。Koszul性を仮定せず、標準二窓のhead縮約へ適用するときに `two_window_ext.tex:prop:two-window-ext-complex` の仮定を使う。head条件が第一Serre純粋性の十分条件ではないBoolean例は `scripts/check_head_linear_resolutions.py` がQ上の階数(4,56,137)とExt次元(0,0,7,63)で検証する。これらの一般命題の新規性は未確認である。
+
+二進型の有理標本については `research/notes/binary_serre_detection.tex` に具体入力・証明書の論理・独立な成長上界を置く。元の非縮約表示から第一反復の全16成分と32個の微分積をQ上で再確認し、別途、保存証明書と独立に有理数核を生成して非境界性を検算した。現行の一括再現は `python3 scripts/check_binary_first_failure.py` であり、head条件、第一反復、内部次数7未満の第二反復三成分、保存済みの原始整数核証明書を元の有理入力から検証する。終点1の項次元(40,300,700,560)・厳密階数(40,260,439)より Ext²=1、Ext³=121、最初の不純反復は2。主原稿 `prop:binary-first-serre-failure` は `thm:cut-serre` の向きと添字を明示して dim Tor^E_{6,7}(S₂,DS₁)=1、および内部次数7未満の全非対角Torの消滅を導く。第二反復の全成分表と後続反復は未計算であり、この最小性の証明には不要である。
 
 ## 楕円商による全有限固定証明書への障害
 

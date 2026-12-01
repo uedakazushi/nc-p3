@@ -1,5 +1,5 @@
 % !TeX root = ../notes_ja.tex
-% 2026-12-02 / v1
+% 2026-12-02 / v2
 \subsection{移動する証明書の可構成な台と一様な表示複雑度}
 \label{sec:moving-family-constructible-format}
 \S\ref{sec:finite-type-filtration-certificate}は、指定済みの有限型加群族が
@@ -368,17 +368,70 @@ $\mathbb G_m\setminus\{2,2/\lambda\}\hookrightarrow
 従ってこの命題はその障害を排除する追加条件を正確に示しているが、
 現時点で新しいAS枝の被覆を与えたとは扱わない。
 
+\paragraph{楕円四型証明書における固有対応の実現。}
+\label{prop:elliptic-proper-filtration-correspondence}
+主原稿\texttt{prop:elliptic-moving-family-certificate}の仮定と記法を使う。
+その四型の証明書は、命題\ref{prop:moving-proper-correspondence-core}の
+固有な始点射影を持つ対応で実現できる。以下でこの条件を具体的に検証する。
+$k>4$について$M_k=L_4^\vee\otimes L_k$、$d_k=4(k-4)$と置き、
+\[
+ I_k=\{([s],p_1,\ldots,p_{d_k})\in
+       \mathbb P H^0(E,M_k)\times E^{d_k}:
+       s|_{p_1+\cdots+p_{d_k}}=0\},\qquad I_4=\operatorname{Spec}\mathbb C
+\]
+とする。ここでは$\mathbb P H^0$は非零切断のスカラー倍を同一視した空間であり、
+消滅は点の集合上ではなく、重複度を含む有効因子上で課す。
+普遍因子は$E\times E^{d_k}$上のグラフの和で、次数$d_k$の有限局所自由族である
+(Stacks Project, Lemma~44.3.2, Tag~0B9E,
+\url{https://stacks.math.columbia.edu/tag/0B9E})。
+従って切断の制限の消滅はベクトル束への写像の零条件となり、$I_k$は閉で固有である。
+非零切断の零因子を重複込みで順序付ければ点を得るので、$I_k$は非空である。
+
+$D_r=p_1+\cdots+p_r$と書く。普遍写像は消滅条件により
+$L_4\otimes\mathcal O(-1)\to L_k(-D_{d_k})$を経由し、
+各幾何学的ファイバーで同じ次数の線束の非零写像なので同型である。
+従って族全体でも同型であり、非被約な底を含め$D_{d_k}$が全零因子となる。
+$L_k(-D_{d_k})\subset L_k(-D_{d_k-1})\subset\cdots\subset L_k$
+は、最初の項が各ファイバーで$L_4$と同型、以後の商が順に$k(p_{d_k}),\ldots,k(p_1)$
+と同型な旗を与える。重複点でも各商の長さは一である。
+全中間線束の次数は$16$以上なので、$0\le t\le3$で
+$H^1(E,L_t^\vee\otimes L_k(-D_r))=0$となる。
+従って主原稿の随伴式を使い$i_*,\Phi$を適用すると、$N_k$の実filtrationを得る。
+族としては$\pi:E\times I_k\to I_k$、$T_E=\bigoplus_{t=0}^3L_t$に対し
+$V_r=\pi_*(\operatorname{pr}_E^*(T_E^\vee\otimes L_k)\otimes\mathcal O(-D_r))$
+と置く。各頂点での次数は$4(k-t)-r\ge4$なので、上の消滅とcohomology and base change
+(Stacks Project, Lemma~36.32.3, Tag~0B9S,
+\url{https://stacks.math.columbia.edu/tag/0B9S})から、
+$V_r$は局所自由で任意の底変換と可換し、この旗は相対的にも短完全である。
+射影切断の普遍写像の始域は$L_4\otimes\mathcal O(-1)$でよく、
+変換後の始域は$N\otimes\mathcal O(-1)$となる。商についてもファイバーごとの同型で$P_p$を使うので、
+普遍的な同型の選択や$\operatorname{GL}$の因子は付け加えない。
+
+主原稿の二つの切断と$G_2$の十六個の商の同型を一度固定して、対応の始域を
+\[
+ Z_B=\operatorname{Spec}\mathbb C,\quad Z_N=I_8,\quad
+ Z_{G_1}=\prod_{s=0}^3(I_{s+8}\times I_{s+6}^{\,2}\times I_{s+4}),\quad Z_P=E
+\]
+と取る。前三者の始点はそれぞれ$B,N,G_1$の孤立点であり、全ての射影は固有かつ全射である。
+終点は固定商と上記の順序付き点座標で指定する。
+$Z_{G_1}$では固定した旗の各商への写像で各$I_k$の旗の逆像を取り、
+さらに$FG_1\to G_2$で逆像を取る。この相対細分で$N$十六個と点商二百二十四個を得る。
+点族では始点射影を$\operatorname{id}_E$、終点写像を$\sigma^4$とすればよい。
+従って四つの状態空間全体が式\eqref{eq:moving-proper-core-iteration}の第一段から固定される。
+この構成は引用した既知AS例の加群・随伴・二切断に依存し、新しいAS枝を認証したものではない。
+\hfill$\square$
+
 \paragraph{依存・証明状態。}
 数値上界は主原稿の\texttt{thm:moving-family-numerical-growth}、
 指定した族の可構成性とASへの十分性は
 \S\ref{sec:finite-type-filtration-certificate}に依存する。
 台の正規化・有界形式の存在軌跡・係数降下・条件付き一様性、
-穿孔曲線の障害例と固有対応による構成の証明は本節に記載した。
+穿孔曲線の障害例、固有対応による構成と楕円四型でのその実現の証明は本節に記載した。
 外部入力はChevalleyの定理
 (Stacks Project, Theorem~29.23.3, Tag~054K,
 \url{https://stacks.math.columbia.edu/tag/054K})、
 可構成位相のコンパクト性
 (Lemma~5.23.2, Tag~0901,
-\url{https://stacks.math.columbia.edu/tag/0901})と上記Tag~01TFである。
+\url{https://stacks.math.columbia.edu/tag/0901})と上記のTags~01TF,~0B9E,~0B9Sである。
 いずれも2026年12月2日に一次資料の仮定を確認した。
 有限型移動族による全被覆、その有効上界、およびこれらの整理の文献上の新規性は未確定である。

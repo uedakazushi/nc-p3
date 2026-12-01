@@ -9,7 +9,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{nc-p3研究方針と再開手順}
 \author{}
-\date{2026年12月2日\quad 第1306版}
+\date{2026年12月2日\quad 第1307版}
 \begin{document}
 \maketitle
 
@@ -220,6 +220,9 @@ $\operatorname{AS}=\Theta_{N_0}=U_{m_0}$となることは同値である。
 同ノートの固有対応の命題により、実filtration対応の始点射影が固有なら、
 閉集合の減少列の有限停止から最大の許容台を構成できる。
 旗自体の射影性だけでは、商の所属・同型を課した対応の固有性は保証されない。
+既知の楕円四型では、切断の零因子を重複込みで順序付けた閉入射空間により、
+固有かつ全射な始点射影を持つ実対応を構成した。点が衝突しても旗が保たれ、
+第一段から全四型が残る。次はこの構成で使う線束と二切断を、残余層で代替する。
 
 \path{research/notes/derived_koszul_certificate.tex}は、$G_0=B$からの四段cone梯子
 $G_i\to F^rG_i\to G_{i+1}$で$G_1,G_2,G_3$が加群、最後の射が同型なら、
@@ -275,7 +278,7 @@ $FP_p\simeq P_{\sigma^4p}$であり、点そのものを固定せず同じ一族
 半線形行列環のスカラー交換部分代数に関する独立な成長障害は
 \path{research/notes/elliptic_skew_certificate_obstruction.tex}へ置く。
 
-次の入力は、既知認識枝の外にある安定四辺有限窓の\emph{明示的代表}である。
+次に構成する入力は、既知認識枝の外にある安定四辺有限窓の\emph{明示的代表}とする。
 今回調べた既存の明示候補は既存判定枝に入り、未認証入力を得たとはしない。
 \path{sections/finite_edge_completion_moment.tex}は、共通中心化環がスカラーである開集合で、
 $K_{F,Q}$を64次元内の二つの16平面の交叉、または48行16列の写像$\psi$の核へ縮約する。
@@ -283,20 +286,30 @@ $K_{F,Q}$を64次元内の二つの16平面の交叉、または48行16列の写
 長さ20の有限な一辺でも$K_{F,Q}=0$となる有理例を厳密に構成したため、
 一般の一辺を先に作る探索ではなく、最大小行列式が消える軌跡から入力を作る。
 有限Frobenius性・四辺有限性と既知枝の外にあることは別に確認する。
-その後に既存\path{computations/two_window_ext.py}で有限端点を計算し、
+\path{research/notes/finite_edge_completion_search.tex}では、既約な$F$を固定し、
+$(Q,P)$の48係数に対する56本の双一次式から$G$を一意に復元する手順を与える。
+中心化環が大きい有限一辺では非零補完核が全て自明方向になる例もあるため、
+単純印を持つ四辺有限窓の既存の四三組既約性を先に使う。
+その後に\path{sections/head_linear_resolutions.tex}の共通前処理を用いる。
+十六本のhead複体（各項次元120以下）が失敗すればAS延長を排除し、通れば
+\path{computations/head_reduced_ext.py}で第一反復から小さいExt複体を使える。
+第一反復の純粋性がhead集中を強制する一般命題を証明したが、
+Boolean境界の$\operatorname{Ext}^2$次元七が逆向きを否定する。
+純粋性を確認した先行反復からのみ次の通常経路加群を構成し、
 スカラー可換四切片、又は一般の四段射を構成する。
 量子例の実微分・収縮・鎖写像・冪は\path{scripts/check_skew_koszul_return.py}で厳密検算する。
 四辺有限の残余における証明書の被覆、一般の有限AS認識、全分類は未解決である。
-既知の非ASなbinary有理標本は、$F(B)$の全十六成分の純粋性を通過することを厳密計算で確認した。
-第一反復だけをAS判定にしない。再現は\path{scripts/check_binary_serre_obstruction.py}、
-規約と結果は\path{research/notes/point_serre_test.tex}を参照する。
-最初の失敗の反復数は未確定であり、これを未認証AS入力の取得とは数えない。
-第二反復では$F^2(e_3B)$の四成分も有理数上で純粋と確定したが、
-$F^2(B)$全体は未検証である。\path{research/notes/binary_serre_detection.tex}と
-\path{scripts/check_binary_second_serre.py}に結果と再現範囲を置く。
-head複体の商による小さいExt表示をこの標本で厳密に構成した。
-長さ29の経路下界$8748$とCartan値$4960$により、最初の不純反復は$2\le m\le7$に限られる。
-次は縮約表示で最初の非零低次Extを特定する。通常経路による反復には先行全段の純粋性を確認する。
+既知の非ASなbinary有理標本では$F(B)$の全十六成分が純粋であり、
+$M=F(e_2B)$に対して$\dim\operatorname{Ext}_B^2(DB,M)e_1=1$である。
+最初の不純反復は$m_*=2$、最小失敗経路次数は七であり、
+有限Frobenius代数$E$の最初の非対角Torも内部次数七にある。
+完全な主張と証明は\path{sections/head_linear_resolutions.tex}、
+証明書の構造は\path{research/notes/binary_serre_detection.tex}に置く。
+一括再現は\path{scripts/check_binary_first_failure.py}であり、元の有理数入力から
+先行全成分と核証明書を検査する。証明書・微分の重複実装は持たない。
+これは既知非AS標本の厳密な校正であり、新しいAS枝ではない。
+第二反復の全成分表は不要なので、次は未知候補の構成と認証・排除へ進む。
+純粋でない第二反復の後を通常経路商で代用しない。
 
 原稿の$B$は大域次元3以下であり、右加群の規約では
 \[

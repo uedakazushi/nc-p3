@@ -100,7 +100,8 @@ def main():
     print('THEORETICAL CONSEQUENCE: if all F^0(B),...,F^7(B) were pure, '
           'their inductive ordinary-path identification would contradict this inequality. '
           'Together with the separate F(B) purity certificate, the first impure iterate '
-          'satisfies 2 <= m <= 7. Its exact value and low-Ext component remain unknown.',
+          'satisfies 2 <= m <= 7. This growth argument alone does not locate it; '
+          'check_binary_rank_gap.py separately certifies m*=2 and a one-dimensional Ext^2.',
           flush=True)
 
 
