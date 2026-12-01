@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-02 / v1
+% 2026-12-02 / v2
 \section{印付き補完の中心化環によるFrobenius判定と四次障害}
 \label{sec:marked-completion-frobenius}
 
@@ -291,6 +291,17 @@ $\mathcal K_{i,n}=(E_{i,i+n})^*$を二次関係の交叉空間と書く。
 Koszul性はこのTorの消滅を要求し、既存の非零補完により$\dim K_{F,Q}\ge1$なので最後の必要条件が従う。
 \end{proof}
 
+四つの共通中心化環が全てスカラーである場合、
+定理\ref{thm:finite-edge-completion-moment}の48行16列の写像$\psi$について
+$\dim K_{F,Q}=16-\operatorname{rank}\psi$である。従って命題
+\ref{prop:marked-completion-quartic-obstruction}は
+\[
+ \dim\operatorname{Tor}^{A}_{3,4}(S_i,DS_{i+4})
+       =15-\operatorname{rank}\psi_i
+\]
+とも書ける。四次の障害が全始点で消える条件は、四つの切断全てで
+$\operatorname{rank}\psi_i=15$となることである。
+
 \begin{example}[既存の四次障害標本の補完核]\label{ex:marked-completion-kernel-two}
 次の有理数行列を取る。
 \[
@@ -338,6 +349,29 @@ Torの値自体は上記命題から従う。
 保存した四つの有理基底変換でテンソルが厳密に一致することを確認する。
 その基底変換の行列式は順に$1,1,1/2,1/2$である。
 元生成器を使うこの追加検算には既存依存の\texttt{python-flint}を要する。
+\end{example}
+
+\begin{example}[一次元補完核を通過する既存の五次障害]\label{ex:marked-kernel-one-quintic-failure}
+\path{computations/verify_nonkoszul_boundary.py}の既存入力\texttt{tensor\_at(0)}は、
+四周期点
+$([0:1:-1:0],[0:-1:-1:1],[0:-1:1:0],[0:-1:-1:1])$
+を印に取ると本節の正規形に入る。二つの反対対合は階数3であり、
+四つの印付き点対の局所Jacobianは階数6なので、指定した印は被約孤立点である。
+四つの有理基底変換と正規形の再構成は
+\path{scripts/check_marked_completion_frobenius.py}の\texttt{--quintic}で再現できる。
+基底変換の行列式は順に$-1,1,-1/2,1/4$であり、元のテンソルとの厳密一致を検算する。
+この正規形では四中心化環が全てスカラー、四始点で$\dim K=1$かつ$\dim A_4=35$であるが、
+五次経路次元は$(63,56,56,56)$となる。
+命題\ref{prop:quintic-koszul-obstruction}の五次Koszul必要値は各始点で56なので、
+この入力はKoszulではない。従って一般の印付き有限Frobeniusチャートでは、
+四つの一次元補完核条件から五次の必要条件は自動ではない。
+これは既知の五次障害標本の新しい表示であり、新しい反例の発見ではない。
+なお、この正規形では$F_3=0$で全ての$Q_b$が$ke_3$を保つ。
+$Q_l e_3=\lambda(l)e_3$と置くと、任意の$[l]\in\mathbf P^2$に対し
+$([-\lambda(l):l],[0:e_3])$は第2辺の点対となる。
+実際、その六条件は$(sI+Q_l)e_3=0$と$rl+lF_{e_3}=0$で、
+$s=-\lambda(l),r=0$を代入すればよい。従ってこの辺は$\mathbf P^2$を含み非有限である。
+\textbf{四辺有限の残余を排除した例ではない}。
 \end{example}
 
 本節の判定によって、補完式を満たす入力の有限Frobenius検査は四つの共通中心化環へ帰着する。

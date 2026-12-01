@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact finite-dimensional checks for the marked completion criterion.
 
-2026-12-02 / v2. Reconstruct the normal-form tensor and its relation windows,
+2026-12-02 / v3. Reconstruct the normal-form tensor and its relation windows,
 then check centralizers, cubic intersections, the Frobenius dimensions and
 pairing ranks, and the general quartic identity dim(A_4)=34+dim(K) on samples
 both inside and outside the scalar-centralizer locus.
@@ -14,6 +14,9 @@ independently, prove the general theorem from samples, or certify Koszul/AS.
 Add --source to reconstruct the existing rectangular obstruction fixture
 and verify its exact change of basis. This optional provenance check uses
 its original generator, which additionally requires python-flint.
+Add --quintic to mark the existing degree-five obstruction, verify all four
+one-dimensional completion kernels, and exhibit a nonfinite edge fiber.
+The --quintic check itself uses only the usual SymPy dependencies.
 """
 
 import argparse
@@ -113,6 +116,60 @@ def check_rectangle_source():
           'recover the marked normal-form tensor exactly.', flush=True)
 
 
+def check_quintic_source():
+    """Reuse tensor_at(0); retain only its four rational marking frames."""
+    from verify_nonkoszul_boundary import tensor_at
+    tensor = tensor_at(0)
+    # First rows are the selected four-cycle; the other rows normalize the
+    # opposite pairings and choose the unique trace-zero lifts.
+    frames = (
+        sp.Matrix([[0, 2, -2, 0], [2, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 2]]) / 2,
+        sp.Matrix([[0, -6, -6, 6], [6, 2, 2, -2], [0, -3, 3, 3], [0, 0, 0, 6]]) / 6,
+        sp.Matrix([[0, -2, 2, 0], [1, 0, 0, 0], [-2, -1, -1, -6], [0, 0, 0, 2]]) / 2,
+        sp.Matrix([[0, -12, -12, 12], [3, 1, 1, 2], [0, 12, -12, 0], [3, -5, 7, -4]]) / 12,
+    )
+    assert [frame.det() for frame in frames] == [-1, 1, -sp.Rational(1, 2), sp.Rational(1, 4)]
+    for axis, frame in enumerate(frames):
+        tensor = act_factor(tensor, frame, axis)
+
+    def coefficient(a, b, c, d):
+        return tensor.get(encode((a, b, c, d)), 0)
+
+    G = tuple(sp.Matrix(3, 3, lambda b, d: coefficient(a+1, b+1, 0, d+1))
+              for a in range(3))
+    F = tuple(sp.Matrix(3, 3, lambda b, d: coefficient(0, b+1, c+1, d+1))
+              for c in range(3))
+    Q = tuple(sp.Matrix(3, 3, lambda a, c: coefficient(a+1, b+1, c+1, 0))
+              for b in range(3))
+    P = tuple(sp.Matrix(3, 3, lambda a, c: coefficient(a+1, 0, c+1, d+1))
+              for d in range(3))
+    completion = G, F, Q, P
+    assert normal_form_tensor(*completion) == tensor
+    assert sp.Matrix(4, 4, lambda b, d: coefficient(0, b, 0, d)).rank() == 3
+    assert sp.Matrix(4, 4, lambda a, c: coefficient(a, 0, c, 0)).rank() == 3
+    print('PASS existing quintic provenance: exact rational marking frames, '
+          'opposite pairing ranks 3, and normal-form reconstruction.', flush=True)
+    assert check_sample('existing quintic obstruction', completion, [4]*4) == (
+        [1]*4, [35]*4)
+    windows = reconstructed_windows(tensor)
+    quintics = [1024-exact_rank(insertion_columns(windows, start, 5))
+                for start in range(4)]
+    assert quintics == [63, 56, 56, 56]
+    print(f'PASS existing quintic obstruction: dim(A_5)={quintics}; '
+          'the degree-five Koszul necessary value is 56 at every cut.', flush=True)
+
+    assert F[2] == sp.zeros(3)
+    assert all(M[0, 2] == M[1, 2] == 0 for M in Q)
+    ell = sp.Matrix(sp.symbols('ell0:3'))
+    eigenvalue = sum(ell[b]*Q[b][2, 2] for b in range(3))
+    left, right = sp.Matrix([-eigenvalue, *ell]), sp.Matrix([0, 0, 0, 1])
+    assert all(sp.expand(sum(value*left[a]*right[b] for (a, b), value in r.items())) == 0
+               for r in windows[1])
+    print('PASS scope control: the second edge contains the projective plane '
+          '([-lambda(ell):ell],[0:e3]). This existing example does not lie '
+          'in the four-finite-edge residual locus.', flush=True)
+
+
 def check_sample(name, completion, expected_cubic):
     G, F, Q, P = completion
     tensor = normal_form_tensor(*completion)
@@ -171,6 +228,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', action='store_true',
                         help='also verify the original rectangle source (requires python-flint)')
+    parser.add_argument('--quintic', action='store_true',
+                        help='also mark the existing quintic obstruction and check its nonfinite fiber')
     args = parser.parse_args()
     J = (unit(1, 2)-unit(2, 1), unit(2, 0)-unit(0, 2), unit(0, 1)-unit(1, 0))
     assert check_sample('skew control', (J, J, J, tuple(-M for M in J)), [4]*4) == (
@@ -187,9 +246,12 @@ def main():
         [2]*4, [36]*4)
     if args.source:
         check_rectangle_source()
+    if args.quintic:
+        check_quintic_source()
     print('All computations use exact rational arithmetic. SCOPE: sampled tensor, '
           'intersection, pairing, and quotient ranks; no independent Tor computation, '
-          'general theorem certification, finite-edge claim, or Koszul/AS claim.')
+          'general theorem certification, exhaustive edge description, or positive '
+          'Koszul/AS certification.')
 
 
 if __name__ == '__main__':

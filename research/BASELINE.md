@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v33
+# 依存・一次文献・証明位置 — 2026-12-02 / v34
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -33,7 +33,7 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 `sections/marked_completion_frobenius.tex` は、標数零で四三組が跡零かつ交換子補完式を満たすことだけから、隣接切断階数6、三次交叉の次元 `4+c_Q` と巡回版、純三文字の三次表示を直接証明する。四中心化環がスカラーなら四次交叉はテンソルの直線、五次交叉は零、相補対合は完全となり、標準有限Frobenius性の必要十分条件を得る。純三文字表示は有限辺の仮定を使わず、既存 `prop:point-kernel-cubic-presentation` はこの一般証明を参照する。
 
-同節の `prop:marked-completion-quartic-obstruction` は一般に `dim A₀₄=34+dim K_{F,Q}`、四中心化環がスカラーの下で `dim Torᴬ₃,₄(S₀,DS₄)=dim K−1` を証明する。Torの同定は最小syzygyの直接比較による。`scripts/check_marked_completion_frobenius.py` は既存の関係挿入・交叉・補完作用素で正例と退化例の四切断を厳密検算する。一般定理の形式化、独立したTor計算、新規性確定、有限辺や新AS枝の認定は行っていない。既存 `verify_rectangle_antidiagonal_obstruction.py` の形112の有理標本を印付き正規形に直すと、四中心化環がスカラーかつ四補完核が二次元となる。`--source` による元テンソルとの同一視だけが既存生成器の python-flint 依存を要する。これは既存反例の補完核による説明である。構造的な疎行列除外と非有限境界の変形障害は `research/notes/finite_edge_completion_search.tex` に、直接依存と再現方法を含めて保持する。
+同節の `prop:marked-completion-quartic-obstruction` は一般に `dim A₀₄=34+dim K_{F,Q}`、四中心化環がスカラーの下で `dim Torᴬ₃,₄(S₀,DS₄)=dim K−1` を証明する。Torの同定は最小syzygyの直接比較による。`scripts/check_marked_completion_frobenius.py` は既存の関係挿入・交叉・補完作用素で正例と退化例の四切断を厳密検算する。一般定理の形式化、独立したTor計算、新規性確定、有限辺や新AS枝の認定は行っていない。既存 `verify_rectangle_antidiagonal_obstruction.py` の形112の有理標本を印付き正規形に直すと、四中心化環がスカラーかつ四補完核が二次元となる。`--source` による元テンソルとの同一視だけが既存生成器の python-flint 依存を要する。これは既存反例の補完核による説明である。 同じcheckerの `--quintic` は既存 `verify_nonkoszul_boundary.py::tensor_at(0)` と四つの有理基底変換を使い、全c=0・全K=1・A4=35を保つ五次障害 A5=(63,56,56,56) を変換後入力から直接再現する。この例は F3=0 と Q の共通不変直線により一辺にP²ファイバーを持つため、四辺有限残余の反例ではない。構造的な疎行列除外と非有限境界の変形障害は `research/notes/finite_edge_completion_search.tex` に、直接依存と再現方法を含めて保持する。
 
 ## 有限辺の補完縮約と第二反復の校正
 

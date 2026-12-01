@@ -1,20 +1,21 @@
 {
   "schema_version": 2,
-  "version": 1309,
+  "version": 1310,
   "date": "2026-12-02",
   "reviewed_input": {
     "remote_source_commit": "d23df0e6bf37e4e6962e96c2faf4f460236130dd",
-    "scope": "Read current plan and applicable instructions, the marked commutator and completion dependencies, and the relevant fixed-input notes. Preserved the independent geometric seven-profile handoff and all unrelated sources."
+    "scope": "Read current plan and applicable instructions, the marked commutator and completion dependencies, and the relevant fixed-input notes. Preserved the independent geometric seven-profile handoff and all unrelated sources.",
+    "continuation_checkpoint": "7aa9e0723a73a12a6e7ae58d7f6c06cf0854a505"
   },
   "generation": {
     "result": "PASS",
-    "scope": "A necessary-and-sufficient scalar-centralizer criterion for standard finite Frobenius in the marked normal form, the unrestricted quartic dimension identity, and its exact quartic Tor obstruction on the Frobenius locus. Structural exclusions for a cyclic rankT2 subchart and an entire explicit five-parameter rankT2 family and the known nonfinite boundary affine-line deformation. No new residual AS branch or complete classification."
+    "scope": "A necessary-and-sufficient scalar-centralizer criterion for standard finite Frobenius in the marked normal form, the unrestricted quartic dimension identity, and its exact quartic Tor obstruction on the Frobenius locus. Structural exclusions for a cyclic rankT2 subchart and an entire explicit five-parameter rankT2 family and the known nonfinite boundary affine-line deformation. No new residual AS branch or complete classification. Continued from the verified checkpoint by reexpressing the existing quintic counterexample in the marked chart: all scalar centralizers and all four K=1 conditions hold but the quintic Hilbert condition fails; its P2 edge fiber keeps the scope distinct from the four-finite residual locus."
   },
   "checks": [
     {
-      "command": "python3 scripts/check_marked_completion_frobenius.py --source",
+      "command": "python3 scripts/check_marked_completion_frobenius.py --source --quintic",
       "result": "PASS",
-      "scope": "Independently run by agent and root, exact rational arithmetic. All singleton ranks4, adjacent ranks6; positive control has cubic4 and dual degrees4/5=(1,0) at all four cuts. Centralizer boundary gives cubic(6,4,6,8). Direct quadratic relation insertion gives A4=(35,35,35,35) and boundary(41,41,58,55), equal to34+K at each cut. Rotation and top tensor checks pass. No independent Tor computation. The existing rectangle shape112 specimen has scalar centralizers, dual dimensions14641, all K dimensions2 and A4 dimensions36. The saved four rational basis changes exactly recover the normalized tensor from its original generator. Each marked edge point has affine Jacobian rank6 and is reduced isolated; entire-edge finiteness is not claimed. The optional source check was run with python-flint0.9.0 available; ordinary rank checks require only SymPy."
+      "scope": "Independently run by agent and root, exact rational arithmetic. All singleton ranks4, adjacent ranks6; positive control has cubic4 and dual degrees4/5=(1,0) at all four cuts. Centralizer boundary gives cubic(6,4,6,8). Direct quadratic relation insertion gives A4=(35,35,35,35) and boundary(41,41,58,55), equal to34+K at each cut. Rotation and top tensor checks pass. No independent Tor computation. The existing rectangle shape112 specimen has scalar centralizers, dual dimensions14641, all K dimensions2 and A4 dimensions36. The saved four rational basis changes exactly recover the normalized tensor from its original generator. Each marked edge point has affine Jacobian rank6 and is reduced isolated; entire-edge finiteness is not claimed. The optional source check was run with python-flint0.9.0 available; ordinary rank checks require only SymPy. The v1310 final checker was independently rerun by root with both options: original quintic tensor_at(0), exact four rational marking frames, all four K=1 and A4=35, dual14641, and directly recomputed A5=(63,56,56,56). Symbolic substitution into all six reconstructed second-edge relations verifies its P2 fiber. Default and --quintic also passed without python-flint; only --source uses that optional dependency."
     },
     {
       "command": "python3 scripts/check_structured_rank_t_two.py",
@@ -33,15 +34,13 @@
     }
   ],
   "proof_review": {
-    "scope": "Root independently checked all cubic coefficient comparisons, the quartic centroid equations and trace argument, degree5 vanishing and perfect pairings. The pure-H rewrite ideal stability and associative direct-sum construction were checked without finite-edge assumptions. The quartic relation map is exactly the completion operator, with no centralizer restriction. Root and an independent agent separately audited the direct minimal-syzygy derivation of Tor3,4 and its indices; no Koszul assumption or Euler-only argument is used. The sparse exclusions are limited to their stated cyclicity and nonvanishing hypotheses. Independently checked the boundary hand coefficient comparison and its common E21, and the distinction between the exact second-order liftability scheme and higher formal deformations. The scalar-centralizer K2 example is explicitly attributed to the existing rectangle specimen. Root additionally reviewed the h!=0 centralizer description and the h=a=0 five-stratum kernel proof, including all zero-parameter branches; these exclusions were not generalized beyond the specified family.",
+    "scope": "Root independently checked all cubic coefficient comparisons, the quartic centroid equations and trace argument, degree5 vanishing and perfect pairings. The pure-H rewrite ideal stability and associative direct-sum construction were checked without finite-edge assumptions. The quartic relation map is exactly the completion operator, with no centralizer restriction. Root and an independent agent separately audited the direct minimal-syzygy derivation of Tor3,4 and its indices; no Koszul assumption or Euler-only argument is used. The sparse exclusions are limited to their stated cyclicity and nonvanishing hypotheses. Independently checked the boundary hand coefficient comparison and its common E21, and the distinction between the exact second-order liftability scheme and higher formal deformations. The scalar-centralizer K2 example is explicitly attributed to the existing rectangle specimen. Root additionally reviewed the h!=0 centralizer description and the h=a=0 five-stratum kernel proof, including all zero-parameter branches; these exclusions were not generalized beyond the specified family. Independently reviewed the quintic normalization, its isolated chosen marks versus its separate P2 edge component, the existing quintic Koszul necessary value, and the rank-psi formula obtained by substituting the earlier partial-trace reduction. No new counterexample or finite-edge residual exclusion is attributed to this reexpression.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
   "tex": {
-    "result": "PASS",
-    "scope": "Current Japanese LuaLaTeX/latexmk outputs: main2347 pages, plan32 pages, notes111 pages, all exit0. Final passes have no unresolved references/citations, missing characters or Underfull boxes. Current project settings retained; PDFs and intermediates are untracked.",
-    "visual_review": "Main326–332, plan6–7, and completion-search notes41–53 were rendered and visually inspected, including the matrix example, all five-parameter branches, boundary tangent and second-order six-component scheme. No clipping, overlap or new overflow found. This is targeted review, not inspection of all2347 pages.",
-    "existing_warnings": "Main38 pre-existing Overfull boxes and73 hyperref math-bookmark warnings; notes3 pre-existing Overfull boxes; plan0. Main overflow widths and old notes warnings match the prior final build."
+    "result": "IN_PROGRESS",
+    "scope": "The completed v1309 scientific checkpoint built and passed targeted visual QA (main2347,plan32,notes111). The v1310 source with the additional known quintic example is being prepared for final LuaLaTeX rebuild and targeted QA; no final v1310 build success is yet claimed."
   },
   "not_performed": [
     "Formal proof verification or novelty certification",
@@ -59,13 +58,13 @@
     "scope": "Preserved all unrelated geometric sources and the geometric immediate_next_action/read_first. Updated the parallel completion/certificate handoff only."
   },
   "remote_save": {
-    "result": "PASS",
+    "result": "PREVIOUS_CHECKPOINT_VERIFIED",
     "verified_scientific_source_commit": "3dde56eebb7bb5b73dc8264025e2fb85778941a3",
-    "verified_tree": "b71067e5faf32f9811a0d95e74a71e78375776b2",
-    "method": "Ordinary main update through connected GitHub Git-data APIs with force=false and expected previous head. All15 blobs match local git hashes and the complete remote tree matches the local scientific-source tree. API readback and independent git fetch confirmed the checkpoint."
+    "validation_commit": "7aa9e0723a73a12a6e7ae58d7f6c06cf0854a505",
+    "scope": "The Frobenius/quartic criterion, full sparse-family exclusion and boundary deformation source were verified on main. The additional quintic marked calibration has not yet been saved remotely."
   },
   "hub_save": {
-    "result": "PENDING_NEXT_RESEARCH_CHECKPOINT",
-    "scope": "The saved source is verified. The next small research unit is integrating the known quintic counterexample in the same marked chart; shared and personal hubs will be updated after that complete checkpoint."
+    "result": "NOT_YET_UPDATED",
+    "scope": "Update shared hub first, then personal hub, after the complete v1310 source and validation are verified."
   }
 }
