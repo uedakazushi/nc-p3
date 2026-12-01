@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1284,
+  "version": 1285,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12650,6 +12650,42 @@
       "verification": [
         "computations/verify_sectional_seventeen_three_simple_no_hyperelliptic.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_three_simple_fundamental_conductor",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the nonhyperelliptic three-simple genus-three plane model with arbitrary infinitely near centres, the graph conductor divisor is bounded by the restriction of the fundamental cycle of a single old Du Val singularity, including cusps. Its plane degree is one or two; on the smooth quartic the input-only triple must lie on a canonical line, or match exactly three of the common-centre point divisors.",
+      "proof": "sections/sectional_seventeen_three_simple_fundamental_conductor.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_three_simple_fundamental_conductor.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_three_simple_overlapping_supports",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Even allowing arbitrary infinitely near centres within each group, at least one of the three input-only centres must lie above the plane support of one of the five common centres. In the disjoint-support case the unique old conic would split into a forced A3 chain or be a doubled old line; both create too many graph branches.",
+      "proof": "sections/sectional_seventeen_three_simple_overlapping_supports.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_three_simple_overlapping_supports.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_three_simple_degree_three_residual",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the sectional-degree-three fundamental-cycle row, the fixed line through the three input-only point divisors is either an old contracted line with at most one unmatched new centre, or an input-contracted four-centre line with a single residual terminal exceptional of input degree one. Distinct images of the residual component and the conductor line must intersect.",
+      "proof": "sections/sectional_seventeen_three_simple_degree_three_residual.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_three_simple_degree_three_residual.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_genus_three_no_double_centre",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A genus-three (2,1) profile on any Du Val cubic kernel is impossible, including infinitely near centres and the adjoint quadric cone. The conductor forces twice the two points cut by the double exceptional to be canonical. Its fixed canonical line would then have to contain those freely moving points again in the pullbacks of finitely many fixed plane points.",
+      "proof": "sections/sectional_seventeen_genus_three_no_double_centre.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_genus_three_no_double_centre.py"
+      ]
     }
   ],
   "document_paths": {
@@ -12718,26 +12754,28 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "75be319bb24e69a9ab3a7df22744a3536c1c24e0",
+  "reviewed_source_commit": "81ec47a82553258746ac7fddca020bdb50681f18",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "genus_three_nonhyperelliptic_plane_models_only",
+    "status": "du_val_cubic_only_three_simple_infinitely_near_plane_model",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "All remaining Du Val cubic candidates are nonhyperelliptic genus-three plane quartic models. For the three-simple model extend the conductor and root-cycle tests to infinitely near input centres; for (2,1) test the remaining arithmetic-genus-five septic and its old singular conductor branch. Continue with the remaining kernel surfaces, all-degree recognition, periods, components, degenerations and indexed isomorphism.",
+    "immediate_next_action": "For the remaining nonhyperelliptic (1,1,1) Du Val cubic plane-quartic model, classify the infinitely near centre chains allowed by a fundamental cycle of sectional degree two or three. Require that the common and input-only centres have overlapping plane supports. In degree two the new-centre counts match after removing two old entries, and in degree three the fixed line uses three or four input centres with an identified residual component. Compare the three input-only divisor cuts with the common-centre cuts, the fixed canonical line when it exists and the contracted plane lines or conics. Test the conductor line in the finite/infinite marked-fibre counts. Retain nonnormal cubic and lower-degree kernels, all-degree AS recognition, indexed equivalence, periods, components, degenerations and global coverage.",
     "read_first": [
-      "sections/sectional_seventeen_three_simple_no_hyperelliptic.tex",
+      "sections/sectional_seventeen_three_simple_fundamental_conductor.tex",
+      "sections/sectional_seventeen_three_simple_overlapping_supports.tex",
+      "sections/sectional_seventeen_three_simple_degree_three_residual.tex",
+      "sections/sectional_seventeen_genus_three_no_double_centre.tex",
       "sections/sectional_seventeen_three_simple_proper_centres.tex",
       "sections/sectional_seventeen_three_simple_proper_star.tex",
-      "sections/sectional_seventeen_genus_three_double_centre_conductor.tex",
       "sections/sectional_seventeen_genus_three_plane_conductor_matrix.tex",
-      "sections/sectional_seventeen_genus_three_du_val_adjoint.tex"
+      "sections/sectional_seventeen_du_val_cubic_cycles.tex"
     ],
-    "known_obstruction": "For the reduced four-finite-edge integral opposite-octic window at cofactor degree seventeen, kernel degree at least four, a smooth cubic, the elliptic cubic cone and the E6 cubic are excluded. A normal Du Val cubic kernel must have sectional normalization genus three. Nonhyperelliptic three-simple models have at least one infinitely near centre among the eight plane input centres. The three-simple hyperelliptic profile is excluded; thus both centre profiles have canonical plane quartic input sections. A (2,1) model needs a kernel septic of arithmetic genus five and its double exceptional cannot cover a doubled input line. Infinitely near centres and the arithmetic-genus-five case are open, along with nonnormal/lower-degree kernels, all-degree AS recognition, indexed equivalence, periods, components, degenerations and global coverage.",
-    "state_of_claim": "Further genus-three restrictions for normal Du Val cubic kernels: a (2,1) model needs a kernel septic of arithmetic genus five, a nonhyperelliptic three-simple model needs infinitely near input centres on the adjoint plane, and the three-simple hyperelliptic profile is excluded by the marked triple-fibre count.",
+    "known_obstruction": "In the reduced four-finite-edge, integral opposite-octic window of transversal cofactor degree seventeen, kernel degree at least four, smooth cubic, elliptic cubic cone and E6 cubic are excluded. For a normal Du Val cubic kernel only sectional normalization genus three, nonhyperelliptic three-simple profile (4;1,1,1,1,1,0), remains. The adjoint plane quartic needs at least one infinitely near input centre. The two groups of centres must overlap on the plane. The normalization conductor lies in a single old fundamental cycle of sectional degree two or three; the exact chain matching and the three- or four-centre fixed lines reduce the remaining tests. Its existence, the full marked window and regular realization remain undecided; other kernel surfaces, all-degree regularity, periods, components, degenerations and exhaustive indexed equivalence remain open.",
+    "state_of_claim": "In the degree-seventeen integral-octic four-finite-edge window the only remaining normal Du Val cubic candidate is the nonhyperelliptic genus-three three-simple-centre profile with infinitely near plane input centres. No (2,1) centre profile survives, on either adjoint quadric. The conductor of the remaining plane quartics obeys the fundamental-cycle constraint at an old singularity.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
