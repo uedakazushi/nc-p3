@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1299,
+  "version": 1300,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13289,6 +13289,42 @@
       "verification": [
         "computations/verify_sectional_seventeen_matched_exactly_one_exterior_axis.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_matched_single_axis_contracted_conic",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any integral plane conic through the eight input centres contracts to a point on every exterior rank-one line. Indeed H minus its strict transform equals twice the plane line class, whereas an axis fixed divisor has H-degree three. For one axis the exceptional capacity off the union of axis and conductor is therefore at most k.",
+      "proof": "sections/sectional_seventeen_matched_single_axis_contracted_conic.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_single_axis_contracted_conic.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_single_axis_no_three_centres",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the sectional-degree-two window a unique exterior axis excludes the three-centre type: all three conductor marks must be nonfinite, but the four possible chain layouts admit no two distinct four-centre lines with the required disjoint transforms.",
+      "proof": "sections/sectional_seventeen_matched_single_axis_no_three_centres.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_single_axis_no_three_centres.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_single_axis_two_centre_reduction",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic normal Du Val cubic-kernel branch with three simple centres and sectional-degree-two old fundamental cycle, the unique exterior rank-one line forces the two-centre type. The three-centre type and the four-centre cusp type are impossible. At most eleven of the 52 local profiles remain: seven with k=2 and four with k=3. No realization is asserted.",
+      "proof": "sections/sectional_seventeen_matched_single_axis_two_centre_reduction.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_single_axis_two_centre_reduction.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_single_axis_four_profiles",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic normal Du Val cubic-kernel branch with three simple centres and sectional-degree-two old fundamental cycle, exactly one exterior rank-one line occurs. Only the two-centre type with three distinct pure matched pairs can remain: at most four of the 52 local centre profiles. In the seven saturated two-centre profiles the conductor jets force at least two nonfinite marks. The four profiles without a mixed chain cannot provide two lines; in the three mixed profiles the axis residual pencil would have odd degree and even intersection weight on a contracted four-centre line. The four residual profiles are necessary candidates only.",
+      "proof": "sections/sectional_seventeen_matched_single_axis_four_profiles.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_single_axis_four_profiles.py"
+      ]
     }
   ],
   "document_paths": {
@@ -13357,29 +13393,27 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "2f15e21946b2b3a5051f5f077c38d8d664f778bc",
+  "reviewed_source_commit": "00f69bce0f4cd086ad53b1e50dd6fd97c11d4dfd",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "du_val_sectional_degree_two_exactly_one_exterior_rank_one_line",
+    "status": "du_val_sectional_degree_two_single_axis_at_most_four_two_centre_profiles",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Investigate the single exterior rank-one line, starting with the seventeen profiles at M=2, where all mark bounds are saturated. Determine its contact with the conductor, the nonfinite conductor marks and the admissible axis pencils, then test realization or exclude the remaining profiles. Other kernel surfaces and the global coverage, regularity, index-preserving isomorphism, period, component and degeneration obligations remain open.",
+    "immediate_next_action": "Analyze the four remaining two-centre profiles (three pure matched pairs, one exterior rank-one line, one mark of slack). Separate the cases according to the number of marks on the conductor and axis, the identity or coincidence of exceptional values and isolated triple fibres. Use the degree-two conductor cover, four-centre-line intersections, cubic polar and fixed axis pencils to test existence or obtain the next obstruction. Other kernel surfaces, global coverage, regularity, index-preserving isomorphism, periods, components and degeneration remain open.",
     "read_first": [
+      "sections/sectional_seventeen_matched_single_axis_four_profiles.tex",
+      "sections/sectional_seventeen_matched_single_axis_two_centre_reduction.tex",
+      "sections/sectional_seventeen_matched_single_axis_no_three_centres.tex",
+      "sections/sectional_seventeen_matched_single_axis_contracted_conic.tex",
       "sections/sectional_seventeen_matched_exactly_one_exterior_axis.tex",
-      "sections/sectional_seventeen_matched_no_two_centre_a1_pair.tex",
-      "sections/sectional_seventeen_matched_quadruple_single_contracted_pair.tex",
-      "sections/sectional_seventeen_matched_quadruple_normalization_branches.tex",
-      "sections/sectional_seventeen_matched_quadruple_old_kernel_line.tex",
-      "sections/sectional_seventeen_matched_quadruple_projection_net.tex",
-      "sections/sectional_seventeen_matched_only_nonfinite_quadruple_vertex.tex",
-      "sections/sectional_seventeen_matched_no_finite_two_centre_vertex.tex",
-      "sections/sectional_seventeen_matched_exceptional_fibre_budget.tex"
+      "sections/sectional_seventeen_matched_exceptional_fibre_budget.tex",
+      "sections/sectional_seventeen_matched_axis_meets_conductor.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic, normal Du Val cubic-kernel window with three simple centres and sectional-degree-two old fundamental cycle, there is exactly one exterior rank-one line. The two remaining three-centre layouts cannot supply the required second nonfinite conductor mark. Of the 52 locally admissible centre profiles, at most 28 survive: 20 two-centre, four three-centre and four four-centre profiles. At capacity M=2 the three conductor marks, three axis marks, two further exceptional marks and twelve isolated triple fibres all saturate their bounds. Investigate the single exterior rank-one line, starting with the seventeen profiles at M=2, where all mark bounds are saturated. Determine its contact with the conductor, the nonfinite conductor marks and the admissible axis pencils, then test realization or exclude the remaining profiles. Other kernel surfaces and the global coverage, regularity, index-preserving isomorphism, period, component and degeneration obligations remain open.",
-    "state_of_claim": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic, normal Du Val cubic-kernel window with three simple centres and sectional-degree-two old fundamental cycle, there is exactly one exterior rank-one line. The two remaining three-centre layouts cannot supply the required second nonfinite conductor mark. Of the 52 locally admissible centre profiles, at most 28 survive: 20 two-centre, four three-centre and four four-centre profiles. At capacity M=2 the three conductor marks, three axis marks, two further exceptional marks and twelve isolated triple fibres all saturate their bounds.",
+    "known_obstruction": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic normal Du Val cubic-kernel branch with three simple centres and sectional-degree-two old fundamental cycle, exactly one exterior rank-one line occurs. Only the two-centre type with three distinct pure matched pairs can remain: at most four of the 52 local centre profiles. In the seven saturated two-centre profiles the conductor jets force at least two nonfinite marks. The four profiles without a mixed chain cannot provide two lines; in the three mixed profiles the axis residual pencil would have odd degree and even intersection weight on a contracted four-centre line. The four residual profiles are necessary candidates only. Analyze the four remaining two-centre profiles (three pure matched pairs, one exterior rank-one line, one mark of slack). Separate the cases according to the number of marks on the conductor and axis, the identity or coincidence of exceptional values and isolated triple fibres. Use the degree-two conductor cover, four-centre-line intersections, cubic polar and fixed axis pencils to test existence or obtain the next obstruction. Other kernel surfaces, global coverage, regularity, index-preserving isomorphism, periods, components and degeneration remain open.",
+    "state_of_claim": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic normal Du Val cubic-kernel branch with three simple centres and sectional-degree-two old fundamental cycle, exactly one exterior rank-one line occurs. Only the two-centre type with three distinct pure matched pairs can remain: at most four of the 52 local centre profiles. In the seven saturated two-centre profiles the conductor jets force at least two nonfinite marks. The four profiles without a mixed chain cannot provide two lines; in the three mixed profiles the axis residual pencil would have odd degree and even intersection weight on a contracted four-centre line. The four residual profiles are necessary candidates only.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
