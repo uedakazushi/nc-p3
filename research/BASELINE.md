@@ -1,4 +1,29 @@
-# 依存・一次文献・証明位置 — 2026-11-16 / v19
+# 依存・一次文献・証明位置 — 2026-12-01 / v20
+
+## 有限認証の可構成性と相対切断束の補題
+
+研究ノート `sec:as-constructible-cutoff`、`sec:period-one-atlas-transfer`、
+`sec:genus-two-relative-plane-bundle` に対応する一次資料（2026-12-01確認）。
+
+- Stacks Project, [Lemma 5.23.2, Tag 0901](https://stacks.math.columbia.edu/tag/0901)：spectral spaceのconstructible topologyのコンパクト性。
+  [Theorem 29.23.3, Tag 054K](https://stacks.math.columbia.edu/tag/054K)：有限表示射の像の可構成性。
+  二窓空間上のbar複体の開性と合わせた同値補題は研究ノートに証明した。
+  固定体の閉点集合だけにコンパクト性を適用しない。
+- J. McCullough and A. Seceleanu, *Quadratic Gorenstein algebras with many surprising properties*,
+  [arXiv:2004.10237v2](https://arxiv.org/pdf/2004.10237), Theorem 5.1（PDF p.10）。
+  任意の整数α≥2について、二次Artin Gorenstein代数の剰余体の解消がちょうどα段まで線形で、その後非線形になる。
+  本文のidealizationからHilbertベクトルは(1,14,14,1)。四頂点14641型内の反例としては用いない。
+- Bhatoy–Ingalls–LaRoche–Nookala, [arXiv:2511.08390v1](https://arxiv.org/html/2511.08390v1),
+  Remark 2.11, Questions 2.12–2.13：Frobenius性とKoszul性の区別、(1+t)^4での有限条件の問い。
+  この版での問題設定を確認したもので、後の未公表研究の完成状態を文献から推測しない。
+- O. Fujino, *Kawamata–Viehweg vanishing theorem*,
+  [著者公開ノート](https://www.math.kyoto-u.ac.jp/~fujino/kawamata--viehweg2.pdf),
+  2009-07-22, Version 1.04, Theorem 0.1。
+  滑らかな標数零の模型でnefかつbigな整数因子への消滅を使い、Lerayにより相対R¹の消滅を得る。
+  適用因子は弱五次面上の2P+(n+1)Mで、中心の吹上げ後には評価の基本変形を使う。
+  特異繊維の被約性は追加しない。
+
+これらの補題の導出を今回点検した。nc-p3の全証明、関連計算の全件再実行、形式化、新規性の確定を意味しない。
 
 ## 標準型外の変形障害例に使うヘリックス定理
 
@@ -51,7 +76,10 @@ as4のCodex指示はnc-p3の実行指示ではない。
 - 2周期例の非1周期性を扱う箇所：五根配置を使う非1周期性。λ=1で最小周期2。計算で恒等候補が失敗することだけとは異なる。
 - 最小周期4の例と平坦族も同原稿を参照するが、今回その全証明・全計算を再実行したわけではない。
 
-基礎原稿は私的・未査読、新規性未確定。現在の本研究の新規成果として再宣言しない。基準のas4全分類は未完成。
+基礎原稿は私的・未査読、新規性未確定。現在の本研究の新規成果として再宣言しない。
+この索引は上記の固定入力の確認状態を記すものであり、as4全体の現行の完成状態を宣言しない。
+外部graded分類の有限被覆が利用できる場合の一般的な移植原理は研究ノート
+`sec:period-one-atlas-transfer`に置く。個別の未公開係数・証明の採用では共有範囲を別途守る。
 
 必要に応じて参照する既存資産のblob：
 `research/z_periodicity/code/verify_periodicity.py`: `e4b1a5bb8306260aee67a5bc7d556d388d5e7b77`。

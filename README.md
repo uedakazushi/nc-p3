@@ -940,6 +940,9 @@ PI正則窓が中心上有限になる必要十分条件を、非頂点単純と
 ## 最初に読む
 
 [研究方針](research/plan_ja.tex) → [主原稿](papers/nc-p3.tex)の対象節 → [必要な研究ノート](research/notes_ja.tex)。
+大局的な見取図は[分類アトラス設計](research/classification_architecture.md)を参照する。
+一般認識の残余は既知の認証枝の外の四辺有限候補にあり、正次元射影の認識、有限四辺の同型・周期、十五次元閉包の認識には既存定理を使う。
+ノートにはAS軌跡の可構成性と一様有限判定の同値、および種数二模型の相対切断束の共通補題を置く。これらは全分類やA4残余の排除を意味しない。
 Cloud Codexの環境準備・権限・止まりにくい研究ループ・再開の手順は [Cloud Codexセットアップ](docs/cloud_codex_ja.md) と
 `bash scripts/cloud_preflight.sh` を参照する。
 実行規則は [AGENTS.md](AGENTS.md)、終盤を見据えた分類の方法・nc-p3自体の巨大化に対する三層アクセスと差分検証は [分類アトラス設計](research/classification_architecture.md)、

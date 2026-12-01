@@ -90,6 +90,47 @@ $\lambda=1$が元の対象、$\lambda=0$が1周期的対象となる。
 この議論だけで1周期的な一般ファイバーを持つ変形を排除してはならない。
 九変数族の非1周期的開集合についての結果も、任意の変形方向に対する開性ではない。
 
+\subsection{有限graded被覆を1周期部分へ移す一般補題}
+\label{sec:period-one-atlas-transfer}
+以下は特定の外部分類の完成状態を仮定しない条件付きの移植原理である。
+標準型のgraded対象が、有限型の係数空間$S_\alpha$上の全ファイバー正則な
+$C_\alpha(s)=T(V)/(R_\alpha(s))$の自己同型twistで尽くされると仮定する。
+この被覆は全ての代数閉拡大体上で成立するとする。
+右twistの積を$a*b=aH^{\deg a}(b)$とすると、付随する添字付き代数の間には
+\[
+ \phi_{ij}=H^i:\check{C^H}_{ij}\longrightarrow\check C_{ij}
+\]
+という同型がある。実際、$a\in C_{j-i}$、$b\in C_{\ell-j}$に対し
+\[
+ H^i(aH^{j-i}(b))=H^i(a)H^j(b)
+\]
+であり、負の添字にも$H$の可逆性を使える。
+従って選んだ1周期構造を忘れれば、twist係数$H$は被覆から除ける。
+これはSierraのtwistと付随$\mathbb Z$-代数同型の対応の、この規約での直接計算である。
+
+本文\texttt{cor:two-window-extension}を使い、三空間を$V$と同定する。
+正則な1周期対象を持つ二窓の集合は、正確に
+\[
+ \bigcup_\alpha\left\{
+ \big((g_0\otimes g_1)R_\alpha(s),
+       (g_1\otimes g_2)R_\alpha(s)\big):
+ s\in S_\alpha,\ (g_0,g_1,g_2)\in\operatorname{GL}(V)^3
+ \right\}
+\]
+となる。右辺からは正則延長が構成でき、左辺はgraded表示、仮定した被覆、
+上のtwist解消、二窓延長の一意性により右辺に入る。
+有限ピボットチャート上で写像は代数的なので、Chevalleyの定理により像は可構成である。
+所属は有限個の代数的存在条件、表示間の全添字保持同型は二窓の同時基底変更で決まる。
+これは任意の基底上の平坦族の分類、成分の列挙、一意な代表の選択を意味しない。
+特に四窓を全て同じ$R$にするための、指定4周期の整合的な根は要求していない。
+
+\paragraph{軌道閉包による簡約の限界。}
+本文\texttt{thm:regular-orbit-valuations}によれば、多重安定な正則窓の射影軌道閉包にある
+正則窓は元と添字保持同型である。従ってそのような最小周期2・4の窓を、
+一つの軌道内の基底変更の極限で1周期の正則窓へ移すことはできない。
+係数自体を動かす正則族の特殊化、ある成分と1周期部分との交差は別問題であり、
+この障害からそれらの不存在は従わない。
+
 \subsection*{数値型を外した一般AS正則代数の障害例}
 以下は既知のヘリックス定理の適用であり、本研究の新規性とはしない。
 $X=\mathbb P^1\times\mathbb P^2$上で
@@ -584,6 +625,83 @@ $\operatorname{soc}\mathcal M=\mathcal M_2$である。
 従って、対称閉包のさらに深い交叉にも新たなAS対象はない。
 非AS境界の全因子列挙、閉包外の低階数残余、高階数の分類は別問題である。
 
+\section{種数二の導手解析に共通する相対切断束}
+\label{sec:genus-two-relative-plane-bundle}
+以下は既存の節点型での次数計算を、特殊繊維の被約性やDynkin型に依存せず使うための補題である。
+新しい排除定理や新規性を主張するものではない。
+
+\paragraph{補題（階数三・次数五）。}
+標数零の代数閉体上で$Y$を滑らかな弱五次del Pezzo面とし、
+$P=-K_Y$はnefかつbigで基点自由とする。
+$f:Y\to\mathbb P^1$は連結な一般繊維が滑らかな有理曲線である射、
+$M=f^*\mathcal O(1)$、$PM=2$、$J=P+M$とする。
+任意の閉点$s\in Y$を一回吹き上げる$\pi:S\to Y$の例外を$E_s$とし、
+$H=\pi^*J-E_s$、$\bar f=f\pi$と置く。このとき
+\[
+ R^1\bar f_*\mathcal O_S(H)=0,\qquad
+ \mathcal V=\bar f_*\mathcal O_S(H)
+ \text{ は階数三・次数五のベクトル束}
+\]
+である。さらに独立な四つの大域切断を選び、一般繊維上でその制限が三次元を張るとする。
+評価の像層を$\mathcal F\subset\mathcal V$とすれば、ある整数$1\le e\le5$について
+\[
+ 0\longrightarrow\mathcal O_{\mathbb P^1}(-e)
+ \longrightarrow\mathcal O_{\mathbb P^1}^{\oplus4}
+ \longrightarrow\mathcal F\longrightarrow0,\qquad
+ \operatorname{length}(\mathcal V/\mathcal F)=5-e.
+\]
+$e$は一般の入力二次曲線が張る平面族の、母数上で測った次数である。
+ここで$\mathcal F$は像層であり、その飽和ではない。
+
+\paragraph{証明。}
+$J+nM-K_Y=2P+(n+1)M$は$n\ge0$でnefかつbigなので、
+Kawamata--Viehweg消滅により$H^1(Y,\mathcal O(J+nM))=0$。
+十分大きい$n$でのLerayとSerre消滅から$R^1f_*\mathcal O(J)=0$を得る。
+$\mathcal W=f_*\mathcal O(J)$は曲線上で捩れを持たず、一般繊維での束は
+$\mathcal O_{\mathbb P^1}(2)$なので、階数三のベクトル束である。
+$J^2=9$、$PJ=7$、$\chi(\mathcal O_Y)=1$からRiemann--Rochにより
+$\chi(\mathcal O(J))=9$。従って$\deg\mathcal W=6$である。
+
+$J$は基点自由なので$\mathcal W\to k_{f(s)}$は全射である。
+$\pi_*\mathcal O_S(H)=\mathcal O_Y(J)\mathcal I_s$、
+$R^1\pi_*\mathcal O_S(H)=0$を使うと、
+\[
+ 0\longrightarrow\mathcal V\longrightarrow\mathcal W
+ \longrightarrow k_{f(s)}\longrightarrow0
+\]
+と$R^1\bar f_*\mathcal O_S(H)=0$を得る。これで階数三・次数五が従う。
+この議論は$s$を含む繊維が特異または非被約でも変わらない。
+
+四切断の像は曲線上の捩れなし階数三層なので局所自由であり、
+核はある線束$\mathcal O(-e)$である。次数を取ると
+$\deg\mathcal F=e$、$\operatorname{length}(\mathcal V/\mathcal F)=5-e$。
+核の$\mathcal O^{\oplus4}$への包含から$e\ge0$で、$e=0$は四切断の定数係数の関係を与えるため除かれる。
+核の四成分は共通零点を持たず、一般繊維の平面方程式を与えるので、その次数が$e$である。
+\hfill$\square$
+
+\paragraph{既存の三次核模型への接続と残る課題。}
+\path{sections/sectional_seventeen_nodal_cubic_genus_two.tex}の
+\texttt{prop:sectional-seventeen-du-val-cubic-genus-two-pencil}は全Du Val三次核の種数二型を扱う。
+\path{sections/sectional_seventeen_nodal_cubic_quintic_contraction.tex}の
+最初の証明のうち導手根$T_i$の導入前は、随伴系の固定部分を二回縮約して
+$J=P+M$の弱五次面を得る議論であり、二つの節点という仮定を使わない。
+固定部分は$J$次数零で単純中心を避けるので、中心はこの縮約でも単純なままである。
+反標準束の基点自由性を用いて上の補題を適用できる。
+一般入力射の双有理性と一般鉛筆繊維の入力次数二は、四入力の一般制限階数三を与える。
+これは節点型の\texttt{thm:sectional-seventeen-nodal-cubic-plane-degree}の前半を共通化する。
+同定理の下界$e\ge3$は二つの異なる導手直線を使うため、集中型へは無条件に移さない。
+
+一般グラフの算術種数四と正規化種数二の差は二なので、
+正規化の導手因子$D$の次数は四である。導手の有限代数$Q=H^0(\mathcal O_D)$と
+グラフ側の導手剰余の二次元部分代数$A\subset Q$を保持し、
+四入力比の$A$への所属条件を課すことが、局所型別のジェットをまとめる課題となる。
+一枝の$(2,5)$型では$Q=k[t]/(t^4)$、$A$は$1$と位数二の元で張られる。
+二節点・尖点・タクノードでは対応する積環と冪零構造を保持する。
+大域生成な像束$\mathcal F$の分裂型は非負整数の和$e\le5$で制限されるので、
+まず$e=1,2$の型と導手降下が二十印の独立な三次評価に両立するかを調べる。
+零接触の垂直成分も同一繊維の連結性を運ぶため、接続を捨てて圧縮しない。
+この方針による全種数二の排除、A4の残余の排除はまだ主張しない。
+
 \section{全次数AS条件の加群反復と残る証明義務}
 本文\texttt{thm:cut-serre}の右加群規約で、$\nu_B=-\otimes_B^{\mathbf L}DB$とし、
 $F=(\nu_B[-3])^{-1}=\mathbf R\operatorname{Hom}_B(DB,-)[3]$と置く。
@@ -616,7 +734,88 @@ $\mathcal C$を単に未知の反復軌道そのものと定義しても、認�
 Noether性だけで安定するとはいえない。
 二回戻りの次数8で、Boolean境界には一段目が純粋で二段目で破れる始点がある。数値は本文のExt微分の節に置く。全次数証明・有限障害・未決定を区別する。
 
-\paragraph{残る最小の第三階数。}
+\subsection{可構成性・有限次数判定・正証明書の同値}
+\label{sec:as-constructible-cutoff}
+この補題は有限型性だけから正則性の有限判定を結論するものではない。
+固定した四次元空間$V_0,V_1,V_2$について
+\[
+ X=\left\{(R_0,R_1)\in
+ \Gr(6,V_0\otimes V_1)\times\Gr(6,V_1\otimes V_2):
+ \dim((R_0\otimes V_2)\cap(V_0\otimes R_1))=4\right\}
+\]
+を有限型の局所閉スキームとする。
+本文\texttt{cor:two-window-extension}の四層代数$A$は長さ別階数$(4,12,12,4)$の
+有限局所自由な相対代数である。その自明拡大$E=A\ltimes DA$では
+双対を相補内部次数に置き、次数別階数は$(4,16,24,16,4)$となる。
+内部次数$d$を固定した被約bar複体は有限個のベクトル束からなる有限複体なので、
+\[
+ U_N=\{x\in X:
+ \operatorname{Tor}^{E_x}_{n,d}(E_{x,0},E_{x,0})=0
+ \text{ for }n\ne d,\ d\le N\}
+\]
+は開集合であり、$U_{N+1}\subset U_N$である。
+全スキーム点を幾何学的残差体上で判定して
+$P=X_{\mathrm{AS}}$と置くと、二窓延長定理により$P=\bigcap_NU_N$。
+体拡大は各bar複体と可換で忠実平坦なので、この定義は体拡大に依存しない。
+
+\paragraph{補題。}
+次は同値である。
+\begin{enumerate}
+\item $P$がZariski開集合である。
+\item $P$が可構成である。
+\item ある$N_0$について$P=U_{N_0}$である。
+\item $P$の全スキーム点が、可構成部分集合$C_\alpha\subset P$で覆われる。
+\item 任意の既約閉部分$Z\subset X$について、その一般点$\eta_Z$が$P$に属すれば、
+$P\cap Z$は$Z$の非空開集合を含む。
+\end{enumerate}
+第4条件の各$C_\alpha$は有限型の正証明書空間の像でよく、
+証明書の次数や種類に前もって一様な上限を置く必要はない。
+ただし、この条件の全被覆自体は未証明の数学的課題である。
+
+\paragraph{証明。}
+有限型スキームのconstructible topologyはコンパクトで、可構成部分集合は開かつ閉である
+（Stacks Project, Tag 0901）。第2条件のもとで$X\setminus P$はコンパクトであり、
+$X\setminus P=\bigcup_N(X\setminus U_N)$はこの位相の開被覆である。
+有限部分被覆の添字の最大値を取れば第3条件を得る。
+第3条件から第1条件、第1条件から第2条件は直ちに従う。
+また$P=\bigcap_NU_N$はconstructible topologyで閉、従ってコンパクトである。
+第4条件なら有限個の$C_\alpha$で被覆でき、その有限和として$P$は可構成となる。
+第2条件から第4条件は$C_1=P$とすればよい。
+
+第1条件から第5条件は明らかである。逆はNoether帰納法による。
+既約閉部分$Z$の一般点が$P$に入らなければ、ある$N$で$\eta_Z\notin U_N$。
+非空な開部分は一般点を含むので$Z\cap U_N=\varnothing$となり、$Z$全体を排除できる。
+一般点が$P$に入る場合は第5条件の非空開部分を認証し、その閉補集合に帰納法を適用する。
+既約成分は有限個なので$P$は可構成となる。\hfill$\square$
+
+\paragraph{研究上の意味。}
+一般点で有限個の多項式等式・非消滅条件による全次数の正証明書が得られれば、
+その有限型空間の像はChevalleyの定理（Stacks Project, Tag 054K）により可構成で、
+当該既約部分の非空開集合を含む。係数を有限体拡大して得た証明書でもよい。
+既知の片側Oreパラメータ判定は、次数と交換式を固定すればこの形の認証になる。
+未被覆の正則な一般点が必ず何らかの認証に入ることが、残る中心的な証明義務である。
+全体の一般点だけでなく、各閉残余の一般点を扱わなければならない。
+
+$U_N=\mathbb A^1\setminus\{1,\ldots,N\}$では一般点が全検査を通る一方、
+交わりは非空開集合を含まない。無限に例外を加えることを残余の次元降下と数えない。
+また固定した可算代数閉体の閉点だけを列挙して使っても上のコンパクト性は適用できない。
+近接する実例としてMcCullough--Seceleanu, Theorem 5.1は、Hilbertベクトル
+$(1,14,14,1)$の二次可換Artin Gorenstein代数で、任意に長く線形な初期解消を持つ非Koszul例を与える。
+これは本研究の四頂点14641型の反例ではなく、固定次元・Frobenius性だけによる停止論法への障害である。
+一次資料と確認箇所は\path{research/BASELINE.md}に記す。
+
+\paragraph{有限な加群フィルトレーションによる十分証明書。}
+有限個の$B$加群$N_1,\ldots,N_r$について、$B$がそれらを商とする有限フィルトレーションを持ち、
+各$N_i$で$\operatorname{Ext}_B^q(DB,N_i)=0$ ($q=0,1,2$)、
+各$\operatorname{Ext}_B^3(DB,N_i)$も同じ型の有限フィルトレーションを持つとする。
+このとき$B$は3-representation infiniteである。
+実際、これらの加群の拡大閉包では長完全列により低次Extが消え、
+$\operatorname{Ext}_B^3(DB,-)$は短完全列を保ち、その拡大閉包を自身へ送る。
+$B$から帰納すれば全Serre反復が次数零に集中する。
+固定した次元・フィルトレーション型では有限行列条件として扱えるが、
+全正則対象にこの証明書が存在するとは主張しない。
+
+\paragraph{第三階数による既存の認識機構。}
 階数4の固定平面と動く平面はいずれも\path{sections/opposite_evaluation.tex}で排除された。
 階数5は\path{sections/rank_five_pencils.tex}で排除された。有限Frobeniusだけにこの下界を適用しない。
 階数6で四辺の点対応が有限なら四移動はスキーム上で恒等となる。
