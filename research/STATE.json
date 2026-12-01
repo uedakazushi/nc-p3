@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1298,
+  "version": 1299,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13244,6 +13244,51 @@
       "verification": [
         "computations/verify_sectional_seventeen_matched_only_nonfinite_quadruple_vertex.py"
       ]
+    },
+    {
+      "id": "sectional_seventeen_matched_quadruple_normalization_branches",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The finite normalization over the quadruple vertex either separates the two conductor tangent planes into distinct smooth lifts, or both planes are supplied by a point of embedding dimension at least four. If the normal cluster blowup is finite near the vertex only the first case occurs, with a residual length-two fibre and Cartier inverse axes there.",
+      "proof": "sections/sectional_seventeen_matched_quadruple_normalization_branches.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_quadruple_normalization_branches.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_quadruple_old_kernel_line",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At most one irreducible curve contracted to the quadruple vertex can move on the old cubic kernel surface. Its old image is a line avoiding the fixed old point p, and the curve maps birationally to it. A connected resolution fibre containing the old value p has constant old kernel.",
+      "proof": "sections/sectional_seventeen_matched_quadruple_old_kernel_line.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_quadruple_old_kernel_line.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_quadruple_single_contracted_pair",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the reduced four-finite-edge degree-seventeen normal Du Val cubic-kernel integral opposite-octic window with sectional-degree-two old fundamental cycle and three simple centres, any pair of exterior axes has a noncoplanar quadruple vertex with one contracted predecessor on the eight-input-centre surface. This is exactly the predecessor of a pure matched two-centre chain, resolving an A1 point on the normal cluster blowup. The two smooth conductor lifts are the remaining two simple basepoints of the projection. The residual four-centre-line and double-tail direction nets are impossible. These are necessary conditions only.",
+      "proof": "sections/sectional_seventeen_matched_quadruple_single_contracted_pair.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_quadruple_single_contracted_pair.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_no_two_centre_a1_pair",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the two-centre case the sole shared A1 predecessor leaves 36 labelled numerical divisor pairs. Every pair forces a doubled input line and a terminal exceptional divisor on one axis, making its general old kernel plane contain the fixed point p. The fixed column Np has support D, so no pair exists.",
+      "proof": "sections/sectional_seventeen_matched_no_two_centre_a1_pair.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_no_two_centre_a1_pair.py"
+      ]
+    },
+    {
+      "id": "sectional_seventeen_matched_exactly_one_exterior_axis",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic, normal Du Val cubic-kernel window with three simple centres and sectional-degree-two old fundamental cycle, there is exactly one exterior rank-one line. The two remaining three-centre layouts cannot supply the required second nonfinite conductor mark. Of the 52 locally admissible centre profiles, at most 28 survive: 20 two-centre, four three-centre and four four-centre profiles. At capacity M=2 the three conductor marks, three axis marks, two further exceptional marks and twelve isolated triple fibres all saturate their bounds.",
+      "proof": "sections/sectional_seventeen_matched_exactly_one_exterior_axis.tex",
+      "verification": [
+        "computations/verify_sectional_seventeen_matched_exactly_one_exterior_axis.py"
+      ]
     }
   ],
   "document_paths": {
@@ -13312,27 +13357,29 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "3d6d37da82b065e44ba989181065c516079f858f",
+  "reviewed_source_commit": "2f15e21946b2b3a5051f5f077c38d8d664f778bc",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "du_val_sectional_degree_two_axis_pairs_require_nonfinite_quadruple_vertex",
+    "status": "du_val_sectional_degree_two_exactly_one_exterior_rank_one_line",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Treat the three remaining moving nets at the nonfinite quadruple vertex. For the quartic nets determine how the old-positive contracted exceptional chain meets the two conductor branches and axis pencils. For the cubic net classify the four-centre line contracted to the vertex. Continue single axes, the other kernel surfaces, and the global coverage, regularity, index-preserving equivalence, period, component and degeneration obligations.",
+    "immediate_next_action": "Investigate the single exterior rank-one line, starting with the seventeen profiles at M=2, where all mark bounds are saturated. Determine its contact with the conductor, the nonfinite conductor marks and the admissible axis pencils, then test realization or exclude the remaining profiles. Other kernel surfaces and the global coverage, regularity, index-preserving isomorphism, period, component and degeneration obligations remain open.",
     "read_first": [
+      "sections/sectional_seventeen_matched_exactly_one_exterior_axis.tex",
+      "sections/sectional_seventeen_matched_no_two_centre_a1_pair.tex",
+      "sections/sectional_seventeen_matched_quadruple_single_contracted_pair.tex",
+      "sections/sectional_seventeen_matched_quadruple_normalization_branches.tex",
+      "sections/sectional_seventeen_matched_quadruple_old_kernel_line.tex",
       "sections/sectional_seventeen_matched_quadruple_projection_net.tex",
       "sections/sectional_seventeen_matched_only_nonfinite_quadruple_vertex.tex",
-      "sections/sectional_seventeen_matched_nonfinite_quadruple_conductor.tex",
       "sections/sectional_seventeen_matched_no_finite_two_centre_vertex.tex",
-      "sections/sectional_seventeen_fivefold_vertex_direction_kernel.tex",
-      "sections/sectional_seventeen_matched_exceptional_fibre_budget.tex",
-      "sections/sectional_seventeen_matched_external_rank_one_line.tex"
+      "sections/sectional_seventeen_matched_exceptional_fibre_budget.tex"
     ],
-    "known_obstruction": "In the reduced four-finite-edge degree-seventeen integral opposite-octic branch with normal Du Val cubic kernel, sectional-degree-two old fundamental cycle and three simple centres, any two exterior axes and the conductor must be concurrent and noncoplanar at a nonfinite quadruple vertex. The tangent cone is proportional to w^2uv. No fivefold vertex occurs: the remaining quadratic direction factor, smooth, split or double, cannot hold its required marked directions. Even when the common resolution contracts a curve above the quadruple vertex, the transverse quadratic splits over the completed conductor field. The four-centre cuspidal model is excluded, and in the two-centre model the double cover of the conductor is unramified over this vertex. Projection from the nonfinite quadruple vertex leaves four numerical moving nets on the eight-input-centre surface: quartics with weights 1^8, (2,1^6), (2^2,1^4), or a cubic with weights 1^4. Their remaining basepoint square budgets are 4,2,0,1 respectively. An integral conic through all eight centres cannot be contracted to the vertex. In the cubic case a four-centre line is contracted there. The zero-fixed-part row is impossible: already on the smooth eight-input-centre surface a curve must be contracted to the vertex. If the morphism from the normal blowup of the cluster is finite, the old kernel map cannot descend to it near the vertex. The remaining direction nets have weights (2,1^6), (2^2,1^4), or 1^4 in plane degrees 4,4,3, with additional basepoint square budgets 2,0,1.",
-    "state_of_claim": "In the reduced four-finite-edge degree-seventeen integral opposite-octic branch with normal Du Val cubic kernel, sectional-degree-two old fundamental cycle and three simple centres, any two exterior axes and the conductor must be concurrent and noncoplanar at a nonfinite quadruple vertex. The tangent cone is proportional to w^2uv. No fivefold vertex occurs: the remaining quadratic direction factor, smooth, split or double, cannot hold its required marked directions. Even when the common resolution contracts a curve above the quadruple vertex, the transverse quadratic splits over the completed conductor field. The four-centre cuspidal model is excluded, and in the two-centre model the double cover of the conductor is unramified over this vertex. Projection from the nonfinite quadruple vertex leaves four numerical moving nets on the eight-input-centre surface: quartics with weights 1^8, (2,1^6), (2^2,1^4), or a cubic with weights 1^4. Their remaining basepoint square budgets are 4,2,0,1 respectively. An integral conic through all eight centres cannot be contracted to the vertex. In the cubic case a four-centre line is contracted there. The zero-fixed-part row is impossible: already on the smooth eight-input-centre surface a curve must be contracted to the vertex. If the morphism from the normal blowup of the cluster is finite, the old kernel map cannot descend to it near the vertex. The remaining direction nets have weights (2,1^6), (2^2,1^4), or 1^4 in plane degrees 4,4,3, with additional basepoint square budgets 2,0,1.",
+    "known_obstruction": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic, normal Du Val cubic-kernel window with three simple centres and sectional-degree-two old fundamental cycle, there is exactly one exterior rank-one line. The two remaining three-centre layouts cannot supply the required second nonfinite conductor mark. Of the 52 locally admissible centre profiles, at most 28 survive: 20 two-centre, four three-centre and four four-centre profiles. At capacity M=2 the three conductor marks, three axis marks, two further exceptional marks and twelve isolated triple fibres all saturate their bounds. Investigate the single exterior rank-one line, starting with the seventeen profiles at M=2, where all mark bounds are saturated. Determine its contact with the conductor, the nonfinite conductor marks and the admissible axis pencils, then test realization or exclude the remaining profiles. Other kernel surfaces and the global coverage, regularity, index-preserving isomorphism, period, component and degeneration obligations remain open.",
+    "state_of_claim": "In the reduced four-finite-edge cofactor-degree-seventeen integral opposite-octic, normal Du Val cubic-kernel window with three simple centres and sectional-degree-two old fundamental cycle, there is exactly one exterior rank-one line. The two remaining three-centre layouts cannot supply the required second nonfinite conductor mark. Of the 52 locally admissible centre profiles, at most 28 survive: 20 two-centre, four three-centre and four four-centre profiles. At capacity M=2 the three conductor marks, three axis marks, two further exceptional marks and twelve isolated triple fibres all saturate their bounds.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Full coverage by finite fixed modules Sigma_s (hence Lambda_r or Q_r) is false: non-torsion elliptic Sklyanin cuts provide an obstruction through derived restriction. Retain fixed certificates on known quantum and central branches, and test coverage only on a specified finite-type residual stratum. On the same elliptic examples, three fixed modules plus the E-family of points give an actual moving finite-type certificate; retain this strictly broader mechanism without claiming global coverage. Construct an explicit stable four-finite-edge Frobenius representative outside the recognized charts using the K_{F,Q} kernel (48 unknowns, 81 linear equations) or other actual input; verify hypotheses and chart exclusion first, then reuse computations/two_window_ext.py for finite endpoint tests. Preserve the separate current Cloud geometric handoff.",
     "parallel_read_first": [
