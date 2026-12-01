@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact checks for filtration_growth_graph.tex and point_serre_test.tex.
 
-2026-12-01 / v1. Requires SymPy. No floating-point calculations.
+2026-12-02 / v2. Requires SymPy. No floating-point calculations.
 These finite checks verify the stated matrices and examples. The notes prove
 the walk-growth theorem, cohomology vanishing, actual filtrations, and point
 Serre assertions; the point rank targets alone do not prove exactness.
@@ -103,6 +103,24 @@ def check_example(name, matrix, dimensions, b, expected_heights, expected_length
 
 
 check_example("standard four modules", Q, D, b_standard, [4, 3, 2, 1], [1, 1, 1, 1])
+
+# The four types are B, G_1, N and the moving elliptic point family.
+# This verifies the numerical transition, not a periodicity of point objects.
+elliptic_A = sp.Matrix([
+    [1, 0, 0, 0], [1, 1, 0, 0], [0, 16, 1, 0], [0, 224, 16, 1],
+])
+elliptic_M = sp.Matrix([
+    [35, 260, 16, 1], [15, 180, 12, 1], [5, 116, 8, 1], [1, 68, 4, 1],
+])
+elliptic_b = sp.Matrix([1, 0, 0, 0])
+check_example("four moving elliptic types", elliptic_A, elliptic_M, elliptic_b,
+              [4, 3, 2, 1], [1, 1, 1, 1])
+elliptic_U = D.inv() * elliptic_M
+assert list(elliptic_U.diagonal()) == [4, 16, 4, 1]
+assert elliptic_M.inv() * P * elliptic_M == elliptic_A
+assert elliptic_b[0] * sp.prod(elliptic_A[j + 1, j] for j in range(3)) * elliptic_U[3, 3] == 256
+for j in range(3):
+    assert elliptic_A[j + 1, j] * elliptic_U[j + 1, j + 1] == 4 * elliptic_U[j, j]
 
 # The geometric example uses the complete intersections (x_0^4,...,x_{r-1}^4).
 sharp_A = sp.eye(4) + L

@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v28
+# 依存・一次文献・証明位置 — 2026-12-02 / v29
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -17,10 +17,20 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 ## 有限型filtration証明書の可構成性
 
+`sections/moving_filtration_growth.tex` は次元型の数値グラフにより、移動族の四成長型・一様次元上界・四型の一意な遷移・最小定数型の前方不変性を直接証明する。異なるファイバー由来の列の反復を実filtrationと解釈せず、数値等式だけを使う。既存楕円例が四型の下限を達成することの数値確認は `scripts/check_filtration_growth_graph.py`。
+
+`research/notes/moving_family_certificates.tex` の台への正規化・有界多項式形式・条件付き一様性には、下記054K・0901を使う。係数を固定した底の残差体の有限拡大へ選び直す主張には Stacks Project, Lemma 29.21.3, Tag 01TF, https://stacks.math.columbia.edu/tag/01TF を使う。2026-12-02に三タグの本文と仮定を再確認した。全被覆と表示複雑度の具体的上界は未証明で、新規性は未確定。
+
 全幾何学的AS点の有限証明書による被覆と一様な生成元数・bar次数の同値には、Stacks Project, Lemma 5.23.2, Tag 0901, https://stacks.math.columbia.edu/tag/0901 のconstructible topologyの準コンパクト性を用いる（2026-12-01本文確認）。普遍Q空間から複素数への移送は有限係数体と証明書入射の幾何学的非空性によって本文で証明した。四段cone梯子の端点純粋性・通常加群による入射表示と、高次正規旗の実切断・中心固定・冪への置換は新ノートの直接証明に置く。全標準空間での有限固定加群証明書の全存在は、下記の楕円商の反例により否定される。条件付き同値と構成の新規性は未確認。
 
 2026-12-01に Stacks Project の Theorem 29.23.3, Tag 054K, https://stacks.math.columbia.edu/tag/054K と §5.16, Tag 053X, https://stacks.math.columbia.edu/tag/053X の本文を確認した。前者は有限表示・準コンパクト射の可構成像、後者は Noether 空間上の可構成集合を扱う。
 `research/notes/finite_type_filtration.tex` では、有限型加群族の商を持つ旗の入射、低次Extの被約階数層、悪いファイバーの可構成像から認証軌跡を構成する。一般点を含む可構成集合が非空開集合を含むことは直接証明した。パラメータ空間の固有性は不要で、有限型の移動する族による全AS被覆は未証明である。有限個の固定加群による全AS被覆とは区別し、後者は楕円商の反例により否定された。固定生成元数に対する可構成性は `research/notes/filtration_growth_graph.tex` の実filtrationによる一様次元上界も使う。一般論や本適用の新規性は確定していない。
+
+## 有限辺の補完縮約と第二反復の校正
+
+`sections/finite_edge_completion_moment.tex` の部分跡による48×16縮約は跡形式の非退化性とスカラー中心化環を使う直接証明である。有限非延長有理例の九チャートの零次元性と48次小行列式93312を `scripts/check_finite_edge_completion_moment.py` で検証する。一辺の長さ19+1と四窓への必要性には `sections/nineteen_point_edge.tex` の二定理を使う。残余点の被約性や新AS枝は主張しない。
+
+`research/notes/binary_serre_detection.tex` は既存 `two_window_ext.tex:prop:two-window-ext-complex` と第一反復の純粋性に依存し、F²(e₃B) のみを追加認証する。入力加群の84本の二次関係はQで確認し、mod1009の階数下界と複体の上界の一致でQの階数を確定する。標準実行では終点3の巨大行列積を全展開しない。head商の準同型は有限filtrationで証明し、16本の小複体と作用の整合性をQで検査した。窓の反転と第四因子の基底変換をQで確認した上で、`single_binary_edge_obstruction.tex` の D(pqq′) の三文字ブロック下界を直接適用し、最初の不純反復を2から7の間に限定した。有限点性を追加仮定せず、正確な失敗位置は未確定。
 
 ## 楕円商による全有限固定証明書への障害
 

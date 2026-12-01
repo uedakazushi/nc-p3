@@ -1,0 +1,384 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-02 / v1
+\subsection{移動する証明書の可構成な台と一様な表示複雑度}
+\label{sec:moving-family-constructible-format}
+\S\ref{sec:finite-type-filtration-certificate}は、指定済みの有限型加群族が
+filtration証明書になる軌跡の可構成性を与える。
+ここではパラメータ空間自体を変数にする際の問題を解消する。
+任意の有限型族は、有限個の表現スキームの可構成部分集合で置き換えられ、
+その台の定義式の個数・次数を固定すれば、証明書の\emph{存在}も可構成条件となる。
+この結果と可構成位相のコンパクト性により、有限型族による全AS対象の被覆は、
+一様に有界な表示複雑度での被覆と同値になる。
+全被覆の存在自体は未証明であり、この同値をAS認証の完成とは扱わない。
+
+数値的な入力は主原稿\path{sections/moving_filtration_growth.tex}の
+\texttt{thm:moving-family-numerical-growth}である。
+同じ次元列の族をまとめ、$B$の一つのfiltrationから到達しない型を除くと、
+残る相異なる非零次元列が$s$個の場合に
+\begin{equation}
+ s\ge4,\qquad
+ 0\ne\mathbf d_i\le P_F^{s-1}v_B,
+ \quad
+ P_F=-CC^{-T},\quad v_B=(35,15,5,1)^{\mathsf T}
+ \label{eq:moving-format-dimension-input}
+\end{equation}
+となる。不等号は成分ごとであり、左辺の全成分の正値性は要求しない。
+この除去は型全体について行うので、残したパラメータ空間は依然として有限型である。
+同定理の四成長層や末端族の前方不変性の証明はここに重複させない。
+
+\paragraph{設定と幾何学的な量化。}
+$T$は体$k$上の有限型スキームとし、$\mathcal B$は和が$1$である四つの指定直交冪等元を持つ
+有限局所自由な$\mathcal O_T$代数とする。
+全ての幾何学的ファイバーのCartan行列を標準行列$C$とし、
+大域次元を三以下とする。従って$\mathcal B$の階数は$56$である。
+$t$上の証明書とは、$\overline{\kappa(t)}$上の有限型族で
+\S\ref{sec:finite-type-filtration-certificate}の三条件を満たすものをいう。
+条件は任意の代数閉拡大体上の全ファイバーについて課す。
+底の有理点だけの検査とは区別する。
+
+非零次元列$\mathbf d=(d_0,d_1,d_2,d_3)$について
+$\operatorname{Rep}_{\mathcal B}(\mathbf d)\to T$を、
+各頂点成分に基底を指定した右加群の相対表現スキームとする。
+これは有限型であり、普遍加群の頂点成分は
+$\mathcal O^{d_j}$である。
+$T$の有限個のアフィン開集合上で$\mathcal B$を自明化すれば、
+$n=|\mathbf d|=\sum_jd_j$として、各表現スキームは
+$56n^2$個の行列成分を座標とするアフィン空間内に表示できる。
+関係式は単位・積・指定冪等元の作用を保存する条件である。
+右作用を列ベクトルで記す場合は$\mathcal B^{\mathrm{op}}$から行列環への準同型を用いる。
+
+\paragraph{命題：パラメータ空間を表現スキームの可構成な台へ置き換える。}
+\label{prop:moving-family-constructible-support}
+有限型$T$スキーム$X_i$上の有限局所自由な右$\mathcal B$加群族$\mathcal G_i$が
+有限個与えられ、各次元列$\mathbf d_i$は一定かつ非零とする。
+このとき、現れる相異なる次元列ごとに可構成集合
+\[
+ S_{\mathbf d}\subset\operatorname{Rep}_{\mathcal B}(\mathbf d)
+\]
+が存在し、その幾何学的ファイバーの加群同型類は元の族のものと一致する。
+一致は任意の代数閉拡大体上で成立する。
+逆に、このような有限個の可構成集合は、有限個の有限型スキーム上の
+有限局所自由な加群族によって実現できる。
+従ってfiltration証明書の存在・三条件はこの置換で変わらない。
+
+\paragraph{証明。}
+各$\mathcal G_i e_j$の枠束の積を$\operatorname{Fr}(\mathcal G_i)\to X_i$とする。
+局所自明化では$\prod_j\operatorname{GL}_{d_{i,j}}$の積なので有限型であり、
+作用行列を取る写像
+\[
+ \operatorname{Fr}(\mathcal G_i)
+ \longrightarrow\operatorname{Rep}_{\mathcal B}(\mathbf d_i)
+\]
+がある。同じ次元列を持つ$i$についてこの像を合併したものを$S_{\mathbf d}$とする。
+Chevalleyの定理により可構成である。
+幾何学的点$y$がこの像に属することは、対応する枠束写像のファイバーが非空であることと同値である。
+そのファイバーは有限型であり、代数閉体上では非空なら有理点を持つ。
+また、体拡大によって非空性は変わらない。
+従って元の族と新しい台は、全ての代数閉拡大体上で同じ加群同型類を与える。
+
+逆向きには、$S_{\mathbf d}$を有限個の局所閉部分集合に分解し、
+各部分に被約局所閉スキーム構造を入れて普遍加群を制限する。
+それらの非交和は有限型であり、各頂点成分は自由なままである。
+幾何学的点の同型類は変わらないので、三条件も変わらない。
+なお、枠束から得た台は基底変更群で不変だが、逆向きの構成にはこの不変性を要求しない。
+同型類を使うfiltration条件は、台を基底変更群で飽和させても変わらず、
+飽和した台も作用写像の像として可構成である。\hfill$\square$
+
+この正規化では粗モジュライ空間や代表元の一意な選択を用いない。
+元の$X_i$の次元が大きくても、台の各局所閉部分の相対次元は
+$56|\mathbf d_i|^2$以下にできる。
+従って\eqref{eq:moving-format-dimension-input}と合わせると、
+型の個数$s$を固定した段階で、必要な加群の次元と台の埋込み次元には一様上界がある。
+台の方程式の次数・個数の上界は、これだけからは従わない。
+
+\paragraph{有限の多項式表示形式。}
+上の有限アフィン自明化被覆を一度固定する。
+$N\ge1$に対し、次元列の有限集合
+\[
+ \mathcal D_N=
+ \{\mathbf d\in\mathbb Z_{\ge0}^4\setminus\{0\}:
+       \mathbf d\le P_F^{N-1}v_B\}
+\]
+を取る。標準行列について$P_F^mv_B$は$m\ge0$で成分ごとに非減少なので、
+$\mathcal D_N\subset\mathcal D_{N+1}$である。
+$\mathcal D_N$から相異なる$1\le r\le N$個の次元列を選び、各次元列の台を
+\begin{equation}
+ S_i(c)=\operatorname{Rep}_{\mathcal B}(\mathbf d_i)
+ \cap\bigcup_{a=1}^N
+ \left\{x:
+   f_{iab}(c;x)=0,\quad g_{iab}(c;x)\ne0\quad(1\le b\le N)
+ \right\}
+ \label{eq:moving-certificate-bounded-formula}
+\end{equation}
+で指定する。$f,g$は作用行列座標$x$の全次数が$N$以下の多項式であり、
+その全係数$c$を独立なパラメータとする。
+表現スキーム自身の固定関係式は、この追加の次数制限には含めない。
+不要な等式には$0$、不要な非消滅条件には$1$を入れ、不要な項は$1=0$で空にする。
+従って「高々$N$個」という条件をちょうど$N$個の枠で記述できる。
+
+次元列の選び方と自明化被覆は有限個であり、固定した選び方では
+次数$N$以下の単項式も有限個である。
+従って全係数空間の有限非交和$Y_N\to T$は有限型となる。
+式\eqref{eq:moving-certificate-bounded-formula}の各項は
+$\operatorname{Rep}_{\mathcal B}(\mathbf d_i)\times_TY_N$の局所閉部分スキームであり、
+普遍加群を持つ。これらを$Y_N$上の有限個の族と見なす。
+空の台は除いてよく、同じ次元列の複数の項は一つの型として数える。
+
+\paragraph{定理：有界な表示形式での存在軌跡は可構成である。}
+\label{thm:moving-family-bounded-format-locus}
+$\Omega_N\subset Y_N$を、上の普遍族がfiltration証明書になる係数の集合とし、
+$\Theta_N=\operatorname{im}(\Omega_N\to T)$と置く。
+このとき$\Omega_N$と$\Theta_N$は可構成である。
+これらの所属条件は幾何学的な体拡大と可換であり、
+\begin{equation}
+ \Theta_N\subset\Theta_{N+1},\qquad
+ \bigcup_{N\ge1}\Theta_N
+ =\{t:\mathcal B_t\text{が有限型移動族のfiltration証明書を持つ}\}.
+ \label{eq:moving-family-exhaustion}
+\end{equation}
+標準二窓空間では各$\Theta_N$はAS延長軌跡に含まれる。
+また$\Theta_1=\Theta_2=\Theta_3=\varnothing$である。
+
+\paragraph{証明。}
+$Y_N$上で指定した有限型族に
+\S\ref{sec:finite-type-filtration-certificate}の認証軌跡の可構成性を適用すると、
+$\Omega_N$は可構成になる。これは、有限bar複体の階数層上で低次Ext消滅を判定し、
+第三Extの実filtrationを旗と商の同型による入射スキームで表示した結果である。
+さらにChevalleyの定理から$\Theta_N$も可構成となる。
+この構成は、有限型写像の像・補集合・有限和によっている。
+像の所属はファイバーの非空性なので幾何学的な体拡大で変わらず、
+従って全ての条件は任意の代数閉拡大体で同じ意味を持つ。
+
+次数と式の枠を一つ増やし、不要な枠を上記の定数式で埋めれば、
+レベル$N$の表示をレベル$N+1$へ移せる。
+$\mathcal D_N\subset\mathcal D_{N+1}$と合わせて単調性を得る。
+逆に任意の有限型移動族証明書を取る。
+\eqref{eq:moving-format-dimension-input}で不要な型を除き、
+命題\ref{prop:moving-family-constructible-support}で台へ置き換える。
+アフィン表現スキームの可構成集合は、有限個の多項式等式・非消滅条件の
+有限和で記述できる。これは、局所閉集合を閉集合と有限個の主開集合の和との
+共通部分に書き、Noether性で閉集合の定義イデアルを有限生成に取ればよい。
+現れる全ての式の次数・個数と型の個数を上から抑える$N$を選ぶと、
+この証明書は式\eqref{eq:moving-certificate-bounded-formula}に入る。
+これが\eqref{eq:moving-family-exhaustion}の逆包含を示す。
+AS性は有限型族証明書の十分性、最初の三項の空性は数値型の下限$s\ge4$による。
+\hfill$\square$
+
+この表示での量化の順序は、概略として
+\[
+ \exists c\left[
+   \exists z_B\,\mathsf{B}(c,z_B)
+   \ \wedge\
+   \bigwedge_i\forall x\left(
+     x\in S_i(c)\ \Longrightarrow\
+     \bigl[\mathsf{E}_i(x)\wedge\exists z\,\mathsf{H}_i(c,x,z)\bigr]
+   \right)\right]
+\]
+となる。$\mathsf{B}$は$B$の実filtration、$\mathsf{E}_i$は低次Ext消滅、
+$\mathsf{H}_i$は第三Extの実filtrationの有限行列条件を表す。
+$z_B,z$には、旗の行列、商として使う台の点、および商の同型の行列を含める。
+Extの階数層と可能な商の語については有限和を取る。
+$B$のfiltration長は$56$以下であり、低次Extが消える非空な型では
+第三Extの次元列が$P_F\mathbf d_i$なので、その長さも$|P_F\mathbf d_i|$以下である。
+このため表示形式を固定した後に無限長の語を量化する必要はない。
+ただし$\forall x$は全ての幾何学的状態についての条件であり、
+有限個の標本を検査するという意味ではない。旗の大域的切断や一意性も要求しない。
+
+\paragraph{係数の体への降下。}
+\label{prop:moving-family-coefficient-descent}
+$t\in T$、$K=\kappa(t)$とする。
+ある代数閉拡大体上で$t$が$\Theta_N$に属するなら、
+有限代数拡大$K'/K$上の係数で同じレベル$N$の証明書を選べる。
+証明書の正しさは、$K'$上の有理点だけでなく全ての幾何学的ファイバーについて成立する。
+
+実際、$Y_N\times_T\operatorname{Spec}K$内の可構成集合$\Omega_{N,t}$が非空である。
+非空な局所閉部分を一つ取り、その中の非空アフィン開集合の閉点を取る。
+その残差体は$K$の有限拡大であり、その点が必要な係数を与える。
+これは元の超越的な係数をそのまま降下させる主張ではなく、
+同じ有界形式の別の係数点を選ぶ存在主張である。
+有限型のファイバーの閉点の残差体に関しては
+Stacks Project, Lemma~29.21.3, Tag~01TF,
+\url{https://stacks.math.columbia.edu/tag/01TF}を用いる。\hfill$\square$
+
+従って$B$が数体上に定義されていれば、存在する証明書をある数体上に選べる。
+$B$が有限体上に定義されていれば、ある有限拡大有限体上に選べる。
+いずれの場合も、その有限体や数体の有理点だけで普遍条件を検査してよいことにはならない。
+特に一つの有限体、有限個の拡大有限体、または有限個の標数の標本から、
+標数零での所属や全被覆を推論しない。
+
+\paragraph{定理：全被覆と一様な表示複雑度。}
+\label{thm:moving-family-uniform-coverage}
+$T$を標準二窓の有限型空間とし、
+\S\ref{sec:as-constructible-cutoff}の有限bar検査の開集合を
+$U_1\supset U_2\supset\cdots$、
+$\mathcal A=\operatorname{AS}(T)=\bigcap_mU_m$と書く。
+全スキーム点を幾何学的残差体上で判定する。
+次の三条件は同値である。
+\begin{enumerate}
+ \item $\mathcal A$の全点が有限型移動族のfiltration証明書を持つ。
+ \item ある$N_0$について$\mathcal A=\Theta_{N_0}$である。
+ \item ある$N_0,m_0$について
+       $\mathcal A=\Theta_{N_0}=U_{m_0}$である。
+\end{enumerate}
+同じ主張は固定した可構成部分空間への制限でも成立する。
+
+\paragraph{証明。}
+可構成位相で$T$はコンパクトであり、各$U_m,\Theta_N$は開かつ閉である。
+従って$\mathcal A=\bigcap_mU_m$はコンパクトである。
+第一条件と\eqref{eq:moving-family-exhaustion}による開被覆
+$\mathcal A=\bigcup_N\Theta_N$から有限部分被覆を取る。
+単調性により、その最大の添字を$N_0$とすれば第二条件となる。
+第二条件の下では$T\setminus\mathcal A$もコンパクトであり、
+開被覆$\bigcup_m(T\setminus U_m)$から有限部分被覆を取って第三条件を得る。
+第三条件から第一条件は定義より従う。
+可構成部分空間は可構成位相で開かつ閉なので、同じ証明を制限できる。
+\hfill$\square$
+
+この定理は$N_0,m_0$の具体値を与えず、有限bar打切りの存在だけから
+移動族の証明書を構成する向きも証明していない。
+逆に全ての$N$で$\mathcal A\setminus\Theta_N$が非空と示せれば、
+これらは入れ子の非空コンパクト集合なので
+\[
+ \mathcal A\setminus\bigcup_N\Theta_N\ne\varnothing
+\]
+となり、どの有限型移動族証明書も持たない幾何学的AS対象が存在する。
+この対象が元の基礎体上の閉点であるとは限らない。
+
+\paragraph{複素数上の全対象と数体上の点の違い。}
+$T,\mathcal B,U_m$が$\mathbb Q$上に定義されているとする。
+全ての複素数上のAS点に有限型移動族証明書が存在すれば、
+定理\ref{thm:moving-family-uniform-coverage}の第一条件が全幾何学的点で成立する。
+実際、$t\in\mathcal A$の残差体$K$は$\mathbb Q$上有限生成なので
+$K\hookrightarrow\mathbb C$を選べる。
+各$U_m$は体拡大と可換であるから対応する複素点もASであり、
+仮定からある$\Theta_N$に入る。
+定理\ref{thm:moving-family-bounded-format-locus}の体拡大不変性により
+元の$t$も$\Theta_N$に入る。
+
+この議論には、任意の有限超越次数を持つ係数の複素点を含めた仮定が必要である。
+数体上の全ての点を調べること、すなわち$\overline{\mathbb Q}$上の点だけを覆うことでは、
+この証明による全幾何学的点の被覆は得られない。
+必要なのは非可算性自体ではなく、$T$の残差体を埋め込めるだけの超越次数である。
+係数の有限代数拡大への降下は、\emph{固定した}底の点における証明書の存在についての主張であり、
+超越的な底の点を数体上の底の点へ移す主張ではない。
+
+\paragraph{被覆について残る数学的課題。}
+一般AS対象から、有限個の次元列を持つ可構成な台$S_i$を取り出し、
+$B$のfiltrationと$F$による閉性を実際の加群について示す部分は残っている。
+数値行列の等式は実filtrationの存在を与えず、
+有限型の台を得るために軌道のZariski閉包を取っても、
+低次Ext消滅や必要な旗の存在が境界まで保たれるとは限らない。
+また$\{F^mB:m\ge0\}$をそのまま族とする方法では次元列が有界でない。
+四型の下限が鋭い楕円例は、全対象が四型で認証できることを意味しない。
+ここで除いた障害は任意のパラメータ空間を同時に扱う形式上の問題であり、
+全AS対象について前方閉な可構成の台を構成できるかが実質的な未解決点である。
+
+\paragraph{具体的障害：低次数の力学でも台の複雑度は有界とは限らない。}
+\label{ex:moving-support-punctured-orbit}
+次は加群やAS代数の反例ではなく、有限型性・型数・遷移の次数だけを使う議論への反例である。
+$\lambda\in\mathbb C^*$について$X=\mathbb G_m$、
+$\phi_\lambda(x)=\lambda x$とし、許される状態を$X\setminus\{2\}$、初期状態を$1$とする。
+可構成集合$S\subset X$で
+\[
+ 1\in S,\qquad 2\notin S,\qquad \lambda S\subset S
+\]
+を満たすものが存在するための必要十分条件は、$\lambda$が一の冪根であることである。
+その位数を$L$とすると、任意のそのような$S$は、
+$L$点以上を持つ有限集合、または補集合が$L$点以上を持つ余有限集合となる。
+
+実際、曲線$\mathbb G_m$の可構成集合は有限または余有限である。
+$S$が有限なら、$\{\lambda^m:m\ge0\}\subset S$から$\lambda$は有限位数を持つ。
+$S$が余有限なら、有限集合$D=X\setminus S$は$2$を含み、
+$\lambda^{-1}D\subset D$を満たす。有限性から等号となるので、
+$2$の軌道も有限であり、やはり$\lambda$は有限位数を持つ。
+逆に位数$L$なら$S=\{1,\lambda,\ldots,\lambda^{L-1}\}$を取れる。
+有限の場合はこの$L$点が$S$に入り、余有限の場合は
+$\{2,2\lambda,\ldots,2\lambda^{L-1}\}\subset D$である。
+
+$\mathbb A^1$の座標$x$で式\eqref{eq:moving-certificate-bounded-formula}と同じ
+$N$枠・次数$N$以下の表示を用いると、有限な$S$の各非空項には非零の等式が必要なので、
+一項が高々$N$点、全体が高々$N^2$点となる。
+余有限な$S$では、少なくとも一つの非空項の等式が全て零多項式であり、
+その項で除かれる点は高々$N$個の非消滅条件の零点、従って高々$N^2$点である。
+$S$の補集合はさらに小さい。よってどちらの場合も$L\le N^2$が必要である。
+状態の型が一つ、埋込み次元が一、遷移の次数が一でも、
+位数$L$を動かすと台の表示複雑度は有界でない。
+さらに$\lambda=3$では全ての反復$3^m$が許された状態に留まるが、
+それを含む前方閉な可構成の台は存在しない。
+実際の$F$にこの現象が生じると主張するものではなく、
+型数だけから方程式の次数上界を導くには追加の構造が必要であることを示す。
+
+\paragraph{命題：固有な旗対応から前方閉な台を構成する。}
+\label{prop:moving-proper-correspondence-core}
+有限型$T$スキーム$X_1,\ldots,X_s$に、非零一定次元の加群族$\mathcal G_i$があり、
+全幾何学的ファイバーで低次Extが消えるとする。
+各$i$について有限個の語$w=(j_1,\ldots,j_\ell)$を指定し、有限型対応
+\[
+ X_i\ \xleftarrow{\ p_{i,w}\ }\ Z_{i,w}
+ \ \xrightarrow{\ q_{i,w}\ }\ X_{j_1}\times_T\cdots\times_TX_{j_\ell}
+\]
+を与える。各幾何学的点$z$は、
+$F(\mathcal G_{i,p_{i,w}(z)})$の、$q_{i,w}(z)$に指定された加群を商とする
+実filtrationを表すものとし、全ての$p_{i,w}$が固有であると仮定する。
+次の反復を閉部分集合として定める。
+\begin{equation}
+ X_i^{(0)}=X_i,\qquad
+ X_i^{(m+1)}=
+ \bigcup_w p_{i,w}\left(q_{i,w}^{-1}
+   (X_{j_1}^{(m)}\times_T\cdots\times_TX_{j_\ell}^{(m)})\right).
+ \label{eq:moving-proper-core-iteration}
+\end{equation}
+この反復は有限回で同時に停止する。
+停止後の集合を$X_i^{(\infty)}$とすると、その被約閉部分スキーム上の制限族は、
+$B_t$がそれらのfiltrationに属す全ての幾何学的$t$で有限型族証明書となる。
+
+さらに$X_i^{(\infty)}$は、各状態について\emph{与えた対応の中から少なくとも一つ}
+全ての商が同じ集合族に属すfiltrationを選べる、という性質を持つ最大の集合族である。
+対応が全ての実filtrationを尽くす場合には、任意の実filtrationを選ぶことを許した
+同じ存在条件に関して最大となる。尽くすことを仮定しなければ、
+対応に現れないfiltrationを用いる別の証明書の存在は排除しない。
+
+\paragraph{証明。}
+各$p_{i,w}$が固有なので、閉集合の逆像の像は閉であり、
+語が有限個だから式\eqref{eq:moving-proper-core-iteration}の各集合は閉である。
+右辺の演算は包含について単調であり、最初の段階が$X_i$に含まれることから、
+全ての$i$で$X_i^{(m+1)}\subset X_i^{(m)}$となる。
+$X_i$はNoetherなので、この\emph{閉集合の減少列}は有限回で停止する。
+型の個数も有限なので共通の停止段$m_0$を取れる。
+bar検査の開集合の減少列に同じ停止議論を適用しているのではない。
+
+停止後の各点は右辺の像に属するため、幾何学的残差体上で対応する実filtrationを持ち、
+その全商は停止後の族に入る。低次Ext消滅は初めから仮定されているので、
+$B_t$のfiltrationがあれば証明書の三条件が成立する。
+別の集合族$S_i\subset X_i$が与えた対応で閉じていれば、
+$S_i\subset X_i^{(0)}$から帰納して全ての$m$で$S_i\subset X_i^{(m)}$となる。
+従って$S_i\subset X_i^{(\infty)}$であり、最大性を得る。
+この包含の証明には$S_i$の可構成性すら必要ない。
+像の所属はファイバーの非空性なので、全ての操作は幾何学的体拡大と可換である。
+従って固定した相対対応系について、同じ停止段$m_0$が全ての幾何学的ファイバーに使える。
+\hfill$\square$
+
+この命題を一般認証へ使う具体的課題は、候補となる加群族と実旗の対応について
+\emph{始点への射影}$p_{i,w}$の固有性を示すことである。
+旗スキーム自体の射影性だけでは足りず、商が指定した族に属す条件や商の同型の選択が
+開条件・一般線形群の因子を導入する点を処理する必要がある。
+前の$\mathbb G_m$の例では、許された状態上の遷移の始点射影は
+$\mathbb G_m\setminus\{2,2/\lambda\}\hookrightarrow
+\mathbb G_m\setminus\{2\}$であり、$\lambda\ne1$なら固有でない開埋込みである。
+従ってこの命題はその障害を排除する追加条件を正確に示しているが、
+現時点で新しいAS枝の被覆を与えたとは扱わない。
+
+\paragraph{依存・証明状態。}
+数値上界は主原稿の\texttt{thm:moving-family-numerical-growth}、
+指定した族の可構成性とASへの十分性は
+\S\ref{sec:finite-type-filtration-certificate}に依存する。
+台の正規化・有界形式の存在軌跡・係数降下・条件付き一様性、
+穿孔曲線の障害例と固有対応による構成の証明は本節に記載した。
+外部入力はChevalleyの定理
+(Stacks Project, Theorem~29.23.3, Tag~054K,
+\url{https://stacks.math.columbia.edu/tag/054K})、
+可構成位相のコンパクト性
+(Lemma~5.23.2, Tag~0901,
+\url{https://stacks.math.columbia.edu/tag/0901})と上記Tag~01TFである。
+いずれも2026年12月2日に一次資料の仮定を確認した。
+有限型移動族による全被覆、その有効上界、およびこれらの整理の文献上の新規性は未確定である。

@@ -1,0 +1,190 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{一辺の補完核の部分跡縮約と非延長例}
+\label{sec:finite-edge-completion-moment}
+定理\ref{thm:nineteen-point-linear-companion}の48未知数の核について、
+二つの部分跡を先に解く。以下では標数零とし、$U,V$ は三次元とする。
+添字 $a,c$ を $U$ 側、$b,d$ を $V$ 側に置き、
+$F=(F_c)$ は $\mathfrak{sl}(V)$ の三組、
+$Q=(Q_b)$ は $\mathfrak{sl}(U)$ の三組とする。
+共通中心化環がそれぞれスカラーだけである開条件
+\begin{equation}\label{eq:completion-scalar-centralizers}
+ \begin{aligned}
+ \{H\in\operatorname{End}(V):[H,F_c]=0\ (c=1,2,3)\}&=kI_V,\\
+ \{H\in\operatorname{End}(U):[H,Q_b]=0\ (b=1,2,3)\}&=kI_U.
+ \end{aligned}
+\end{equation}
+を仮定する。例えば各三組が既約ならこの条件を満たす。
+
+\begin{theorem}\label{thm:finite-edge-completion-moment}
+次の二つの写像を置く。
+\[
+ \begin{aligned}
+ A_F(G)_{ac,bd}&=[G_a,F_c]_{bd},&
+ \mu_F(G)&=\sum_a[G_a,F_a],\\
+ B_Q(P)_{ac,bd}&=[Q_b,P_d]_{ac},&
+ \mu_Q(P)&=\sum_b[Q_b,P_b].
+ \end{aligned}
+\]
+$A_F,B_Q$ はそれぞれ24次元の定義域上で単射であり、
+$\mu_F,\mu_Q$ はそれぞれ8次元の跡零行列空間へ全射である。
+従って
+\[
+ L_F=\ker\mu_F,\qquad L_Q=\ker\mu_Q
+\]
+はともに16次元で、
+\[
+ W=\mathfrak{sl}(U)\otimes\mathfrak{sl}(V),\qquad
+ E_F=A_F(L_F),\qquad E_Q=B_Q(L_Q)
+\]
+と置けば、$E_F,E_Q$ は64次元の $W$ 内の16次元部分空間となる。
+補完核は
+\begin{equation}\label{eq:completion-intersection}
+ K_{F,Q}\simeq E_F\cap E_Q\simeq\ker\psi_{F,Q},
+ \qquad
+ \psi_{F,Q}:L_Q\longrightarrow W/E_F,\quad
+ P\longmapsto B_Q(P)\bmod E_F
+\end{equation}
+である。特に $\psi_{F,Q}$ は16次元から48次元への写像であり、
+元の81行48列の作用素を $M_{F,Q}$ とすると
+\begin{equation}\label{eq:completion-rank-reduction}
+ \dim K_{F,Q}=16-\operatorname{rank}\psi_{F,Q},\qquad
+ \operatorname{rank}M_{F,Q}=32+\operatorname{rank}\psi_{F,Q}.
+\end{equation}
+従って $0\le\dim K_{F,Q}\le16$ であり、非零な補完が存在する条件は
+$\operatorname{rank}\psi_{F,Q}\le15$ である。
+\end{theorem}
+\begin{proof}
+$A_F(G)=0$ なら各 $G_a$ は全ての $F_c$ と可換である。
+仮定よりスカラーであり、跡零なので零である。$B_Q$ も同様に単射となる。
+跡形式は標数零の $\mathfrak{sl}_3$ 上で非退化である。
+$\mu_F$ の像に直交する $H\in\mathfrak{sl}(V)$ について
+\[
+ 0=\operatorname{tr}\bigl(H[G_a,F_a]\bigr)
+   =\operatorname{tr}\bigl([F_a,H]G_a\bigr)
+\]
+が全ての $G_a$ に対して成り立つので、$[F_a,H]=0$ である。
+共通中心化環の仮定から $H=0$ であり、$\mu_F$ は全射である。
+$\mu_Q$ についても同じ議論を用いる。
+
+$\operatorname{End}(U)\otimes\operatorname{End}(V)$ からの部分跡を
+$\operatorname{tr}_U,\operatorname{tr}_V$ と書くと
+\[
+ \operatorname{tr}_V A_F(G)=0,\quad
+ \operatorname{tr}_U A_F(G)=\mu_F(G),\quad
+ \operatorname{tr}_U B_Q(P)=0,\quad
+ \operatorname{tr}_V B_Q(P)=\mu_Q(P).
+\]
+従って $A_F(G)+B_Q(P)=0$ はまず $G\in L_F$, $P\in L_Q$ を強制する。
+両部分跡の共通核はちょうど $W$ であるから、制限した像は $W$ に入る。
+単射性より両像の次元は16である。$B_Q(P)\in E_F$ のとき、
+$A_F(G)=-B_Q(P)$ を満たす $G\in L_F$ が一意に存在する。
+これで\eqref{eq:completion-intersection}を得る。
+核の次元を16および48から引けば\eqref{eq:completion-rank-reduction}となる。
+\end{proof}
+
+\begin{corollary}\label{cor:finite-edge-completion-determinantal}
+条件\eqref{eq:completion-scalar-centralizers}の開集合では、非零補完の存在は
+階数16から階数48へのベクトル束写像の階数降下で表される。
+局所的に $L_F,L_Q,W/E_F$ の基底を取れば、必要十分な方程式は
+$\psi_{F,Q}$ の全16次小行列式の消滅である。
+単純な印を持つ四辺有限な標準Frobenius窓の一辺は必ずこの軌跡に入る。
+この階数条件だけから有限Frobenius性・四辺有限性・Koszul性・AS条件は従わない。
+\end{corollary}
+\begin{proof}
+中心化環の条件の下では上の写像の階数は一定なので、$L_F,L_Q$ と $E_F$ は
+それぞれ局所自由な核と部分束になる。商束 $W/E_F$ も局所自由であり、
+階数降下は最大小行列式で定義される。
+実際の窓に対する必要性は定理\ref{thm:nineteen-point-linear-companion}による。
+零補完は反対辺に二平面の積を含むため四辺有限ではない。
+\end{proof}
+
+\paragraph{有限な一辺だけでは非零補完は存在しない。}
+次の例は、点対の有限性と三組の既約性を満たすが、補完核が零になる。
+以下の $E_{ij}$ は $3\times3$ の行列単位で、添字は1から3とする。
+
+\begin{proposition}\label{prop:finite-edge-no-completion-example}
+有理数上で
+\begin{equation}\label{eq:finite-edge-no-completion-input}
+ \begin{split}
+ D&=\operatorname{diag}(-1,0,1),\\
+ F&=(D,E_{12}+E_{23},E_{31}),\qquad
+ Q=(D,E_{13}+E_{32},E_{21})
+ \end{split}
+\end{equation}
+と置く。二つの三組はいずれも幾何学的に既約である。
+一辺
+\[
+ l(\alpha I+F_z)=0,\qquad(\gamma I+Q_l)z=0
+\]
+の点対スキームは長さ20で、星点は単純、残余は長さ19である。
+しかし $K_{F,Q}=0$ であり、この一辺は四辺有限な標準Frobenius窓へ延長しない。
+\end{proposition}
+\begin{proof}
+$D$ の固有値は相異なるので共通不変部分空間は座標部分空間である。
+$F$ の非対角成分は $e_1\mapsto e_3\mapsto e_2\mapsto e_1$、
+$Q$ の非対角成分は $e_1\mapsto e_2\mapsto e_3\mapsto e_1$
+という有向三巡回を含む。従って零と全空間以外の共通不変部分空間はない。
+
+残余スキームの有限性と補完核の零性は、以下の有理数上の証明書で確認できる。
+$l_i=z_j=1$ とする九つのアフィンチャートで、残りの $l$ 座標を昇順に $u,v$、
+残りの $z$ 座標を昇順に $x,y$ とする。$L=lF_z$, $Z=Q_lz$ と書けば方程式は
+\[
+ L_k-L_i l_k=0\quad(k\ne i),\qquad
+ Z_k-Z_j z_k=0\quad(k\ne j)
+\]
+の四本である。変数順 $(u,v,x,y)$ の次数逆辞書式順序でGr\"obner基底を計算すると、
+先頭単項式イデアルには次の純冪が入る。表の四数 $(r,s,t,h)$ は
+$u^r,v^s,x^t,y^h$ を表す。
+\[
+ \begin{array}{c|ccc}
+ i\backslash j&1&2&3\\\hline
+ 1&(2,2,3,3)&(2,2,2,3)&(3,2,3,3)\\
+ 2&(3,2,3,3)&(2,2,2,3)&(2,2,2,3)\\
+ 3&(2,2,2,3)&(3,2,3,3)&(2,2,3,3)
+ \end{array}
+\]
+各チャートの座標環は有限次元なので残余は有限である。
+定理\ref{thm:nineteen-point-edge}により残余の長さは19であり、
+単純な星点を合わせた一辺の長さは20となる。残余の被約性は主張していない。
+
+補完作用素の列は、まず $G_1,G_2,G_3$、次に $P_1,P_2,P_3$ と並べ、
+各行列の跡零基底を
+\[
+ E_{12},E_{13},E_{21},E_{23},E_{31},E_{32},
+ \operatorname{diag}(1,-1,0),\operatorname{diag}(0,1,-1)
+\]
+とする。行を $(a,b,c,d)\in\{0,1,2\}^4$ の辞書式順序で0から80まで番号付けし、
+次の順序の48行と全48列を取る。
+\[
+ \begin{gathered}
+ 1,2,3,5,12,13,4,14,28,29,30,32,39,40,31,41,\\
+ 55,56,57,59,66,67,58,68,9,6,27,33,48,18,15,45,\\
+ 49,7,38,34,10,19,46,16,11,8,44,35,50,24,47,17.
+ \end{gathered}
+\]
+この小行列式は $93312=2^7 3^6\ne0$ である。
+従って作用素は単射で $K_{F,Q}=0$、また
+定理\ref{thm:finite-edge-completion-moment}の縮約後の階数は16である。
+九チャートのGr\"obner基底とこの行列式の厳密な再計算は
+\path{scripts/check_finite_edge_completion_moment.py}に置く。
+最後の非延長は定理\ref{thm:nineteen-point-linear-companion}による。
+\end{proof}
+
+\begin{corollary}\label{cor:generic-marked-edge-no-completion}
+跡零の対 $(F,Q)$ の48次元アフィン空間には、残余点対が有限で
+$K_{F,Q}=0$ となる稠密開集合がある。
+従って一辺を自由に一般の係数で選んでから非零補完を求める方法では、
+四辺有限な標準Frobenius窓は得られない。
+\end{corollary}
+\begin{proof}
+残余点対は二平面の積上の射影的な零スキームの族なので、零次元である条件は開である。
+上の固定48次小行列式が非零であることも開条件であり、命題の例は両者を満たす。
+48次元アフィン空間は既約なのでその共通開集合は稠密である。
+\end{proof}
+
+この縮約を用いる探索では、まず\eqref{eq:completion-intersection}の二つの16平面が
+交わる階数降下軌跡上で $(F,Q)$ を作り、その核の非零解ごとに既存の窓判定を課す。
+構造を持つ写像なので、一般の48行16列行列に対する期待余次元をここへ適用しない。
+本節の例は非延長障害を与えるものであり、既知の認識枝の外にある四辺有限窓の
+構成ではない。また非零補完の全てが既知の枝に入るかどうかも、本節では決めていない。

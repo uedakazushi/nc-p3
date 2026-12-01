@@ -1,0 +1,196 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{移動するfiltration証明書の四成長型と数値的剛性}
+\label{sec:moving-filtration-growth}
+有限型の加群族を許すと、前節の楕円例のように固定加群の周期性は失われる。
+一方、次元列の種類が有限であることから、数値的な成長グラフはなお作れる。
+本節は、この区別を保ったまま一般認証の必要条件を与える。
+全てのAS対象に有限型証明書が存在することは主張しない。
+
+\paragraph{設定.}
+大域次元三以下の四頂点代数$B$について、右射影加群の次元列を列に並べたCartan行列を
+\[
+ C=\begin{pmatrix}1&4&10&20\\0&1&4&10\\0&0&1&4\\0&0&0&1\end{pmatrix},
+ \qquad F=\mathbf R\operatorname{Hom}_B(DB,-)[3],\qquad P=-CC^{-T}
+\]
+とする。$F$は導来自己同値で、$K_0$上では$P$として作用する。
+有限個の非空な加群集合$\mathcal G_i$ $(0\le i<s)$を取り、各集合の全ての対象が
+同じ非零次元列$d_i$を持つとする。同じ次元列を持つ集合は合併してよい。
+有限型の母数空間上の一定次元の加群族は、この設定の特別な場合である。
+$\mathcal G=\bigcup_i\mathcal G_i$と置き、
+\begin{equation}
+ B\in\operatorname{Filt}(\mathcal G),\qquad
+ \operatorname{Ext}_B^q(DB,G)=0\ (q<3),\qquad
+ F(G)\in\operatorname{Filt}(\mathcal G)\quad(G\in\mathcal G)
+ \label{eq:moving-family-certificate}
+\end{equation}
+を仮定する。Extの添字は非負とする。
+Ext長完全列と$\operatorname{gldim}B\le3$から、$F$はこの拡大閉包上で短完全列を保つ。
+従って全ての$F^m(G)$と$F^m(B)$は通常の加群であり、$B$は3-representation infiniteである。
+非零対象は$F$の反復で非零に保たれる。
+
+\begin{theorem}[有限次元型の必要条件]
+\label{thm:moving-family-numerical-growth}
+式\eqref{eq:moving-family-certificate}を満たす証明書について、次が成立する。
+\begin{enumerate}
+ \item $s\ge4$であり、総次元$\dim F^m(G)$が$m$についてそれぞれ
+ 三次、二次、一次、定数となる型が存在する。
+ \item 不要な型を除くことにより、同じく高々$s$型の証明書で
+ \begin{equation}
+ d_i\le P^{s-1}v_B,\qquad Pd_i\le P^sv_B,
+ \qquad v_B=(35,15,5,1)^T
+ \label{eq:moving-family-dimension-bound}
+ \end{equation}
+ を成分ごとに満たすものを得る。全ての実filtrationの多重度は、
+ $B$について$56$以下、$F(G)$について$\boldsymbol 1^TP^sv_B$以下である。
+ \item 定数成長型の次元列は$n\delta$ $(n>0,\ \delta=(1,1,1,1)^T)$である。
+ そのうち最小の$n$を持つ全ての生成加群の集合は、同型を除いて$F$で前方不変である。
+ 個々の加群の周期性や、母数空間上の全射性は結論しない。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+整数行列
+\[
+ D=\begin{pmatrix}1&3&3&1\\0&1&2&1\\0&0&1&1\\0&0&0&1\end{pmatrix},
+ \qquad L=\begin{pmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}
+\]
+について直接計算すると
+\begin{equation}
+ PD=D(I+L)^4,\qquad D^{-1}v_B=(4,6,4,1)^T,\qquad
+ (P-I)^4=0,\quad(P-I)^3v_B=256\delta
+ \label{eq:moving-family-coordinates}
+\end{equation}
+となる。特に$P^m$の成分は三次以下の多項式であり、$v_B$は$P$の巡回ベクトルである。
+
+$M=(d_0\ \cdots\ d_{s-1})$と置く。各型$i$について、
+ある$G\in\mathcal G_i$の$F(G)$に実際に現れるfiltrationの多重度列全体を
+$\mathcal A_i\subset\mathbb Z_{\ge0}^s$とする。
+各集合は非空で、全ての$a\in\mathcal A_i$について$Ma=Pd_i$である。
+各商の総次元が正なので$\mathcal A_i$は有限である。
+各列を一つ選んだ任意の行列$A$と、$B$のfiltrationから得た列$b$について
+\begin{equation}
+ MA=PM,\qquad Mb=v_B,
+ \qquad A\ge0,\ b\ge0
+ \label{eq:moving-family-numerical-intertwining}
+\end{equation}
+となる。$\operatorname{im}M$は$P$で不変で$v_B$を含むから階数四であり、$s\ge4$である。
+ここで選んだ異なる列は異なるファイバーで実現されてもよい。
+$A^m$を特定の対象の実filtrationと解釈する必要はなく、以下では数値等式だけを使う。
+
+$w_i=\boldsymbol 1^Td_i>0$とすれば
+\[
+ 0\le(A^m)_{ij}\le\frac{(w^TA^m)_j}{w_i}
+ =\frac{\boldsymbol 1^TP^md_j}{w_i}=O(m^3).
+\]
+$A$の第$j$列を$j$から出る多重辺と解釈する。
+強連結成分内で内部出辺が二本ある頂点があれば、その二本から出発して戻る閉歩行を取り、
+長さの公倍数に揃えることで、同じ長さの相異なる二つの閉歩行を得る。
+その任意の連結から指数個の歩行ができ、三次上界に反する。
+従って閉路を含む強連結成分の内部は、重複度一の単純有向閉路である。
+$F(G)\ne0$なので零列はなく、各頂点は閉路へ到達する。
+
+頂点$j$から通過できる異なる循環成分数の最大値を$h(j)$とする。
+通る成分と成分間の辺、終点と各閉路の入口・出口までの残りの歩数を固定すると、長さ$m$の歩行数は
+\[
+ \ell_1 k_1+\cdots+\ell_q k_q=m-a,\qquad k_i\ge0
+\]
+の解数となり、$q$個の循環成分を通る場合は$O(m^{q-1})$である。
+逆に閉路長の公倍数$p$を取り、各閉路に合計$k$単位の余分な周回を配れば、
+長さ$a+pk$の歩行が$\binom{k+q-1}{q-1}$個得られる。
+従って多項式$\boldsymbol 1^TP^md_j=w^TA^me_j$の次数は厳密に$h(j)-1$であり、$h(j)\le4$である。
+$\boldsymbol 1^TP^mv_B=w^TA^mb$は三次なので、$b$の支持から四つの循環成分を通る道がある。
+それらの高さは順に$4,3,2,1$であり、四成長型を得る。
+
+次に、$\mathcal A_i$のいずれかの列で$a_j>0$となるとき全て$i\to j$を引いた
+\emph{可能な遷移の和グラフ}を使う。$b$の支持から到達しない型を除く。
+残る型から除かれた型への可能な遷移はないので、各集合を丸ごと残しても
+式\eqref{eq:moving-family-certificate}は保たれる。
+残存型$i$までの単純道を選び、その長さを$k\le s-1$とする。
+道上の各出発頂点でその辺を実現する列を選び、他の列を任意に補って$A$を作る。
+単純道なので一つの列への相反する指定は起こらず、$(A^kb)_i\ge1$となる。
+非負性と\eqref{eq:moving-family-numerical-intertwining}から
+\[
+ d_i\le MA^kb=P^kv_B,\qquad
+ Pd_i=MAe_i\le MA^{k+1}b=P^{k+1}v_B.
+\]
+$D,(I+L)^4,(4,6,4,1)^T$が非負で$(I+L)^4-I\ge0$だから、
+$P^kv_B$は$k$について成分ごとに単調増加する。
+これで\eqref{eq:moving-family-dimension-bound}を得る。
+負成分を持つ$P$を成分不等式に掛けたのではない。
+多重度の上界は各商の総次元が一以上であることから従う。
+
+最後に、$d=D(c_0,c_1,c_2,c_3)^T$と書くと
+\[
+ (P^md)_3=c_3+4mc_2+\binom{4m}{2}c_1+\binom{4m}{3}c_0.
+\]
+全反復が非零加群なので、最初の非零$c_r$は正であり、総次元の成長次数は$3-r$である。
+従って定数成長型は正整数倍$n\delta$に限られる。
+その存在は上で証明した。最小の$n$を持つ$G$の任意の実filtration
+$F(G)$を考える。短完全列に$F^m$を適用でき、各商の総次元多項式は正の最高次係数を持つので、
+それらの和が定数$4n$であるためには全商が定数成長でなければならない。
+各商の次元列は$n_j\delta$、$n_j\ge n$であり、$\sum n_j=n$だから、商は一個で$n_j=n$となる。
+よって$F(G)$自身が同じ最小型の生成加群と同型である。
+\end{proof}
+
+\begin{theorem}[四型の場合の剛性]
+\label{thm:moving-four-type-rigidity}
+上の証明書の次元型が四個なら、成長次数$3,2,1,0$の順に並べることで、
+全てのファイバーの全ての実filtrationに共通する数値多重度行列は
+\begin{equation}
+ A=I+R,\qquad
+ R=\begin{pmatrix}
+ 0&0&0&0\\r_{10}&0&0&0\\r_{20}&r_{21}&0&0\\r_{30}&r_{31}&r_{32}&0
+ \end{pmatrix},\qquad
+ r_{10},r_{21},r_{32}>0
+ \label{eq:moving-four-type-matrix}
+\end{equation}
+となる。全ての$r_{ij}$は非負整数である。
+$M=DU$と書けば$U$は下三角整数行列で、対角成分は正であり、
+\begin{equation}
+ u_{00}b_0=4,\qquad
+ r_{10}u_{11}=4u_{00},\quad r_{21}u_{22}=4u_{11},\quad r_{32}u_{33}=4u_{22}
+ \label{eq:moving-four-type-divisibility}
+\end{equation}
+を満たす。特に定数型$d_3=n\delta$について
+\begin{equation}
+ b_0r_{10}r_{21}r_{32}n=256,\qquad
+ u_{00}\in\{1,2,4\},\quad u_{11}\le16,\quad u_{22}\le64,\quad n\le256.
+ \label{eq:moving-four-type-terminal}
+\end{equation}
+定数型の族は同型を除いて$F$で前方不変だが、個々の対象が固定されるとは限らない。
+\end{theorem}
+
+\begin{proof}
+$M$は正方可逆なので、どの実filtrationの列も$M^{-1}Pd_i$に等しい。
+従って$A=M^{-1}PM$は唯一であり、$B$の多重度$b=M^{-1}v_B$も唯一である。
+前定理の証明で得た四つの循環成分は、四頂点を全て使うため各一頂点であり、
+全頂点を通る道が存在する。これで\eqref{eq:moving-four-type-matrix}を得る。
+次数の記述から$D^{-1}d_j$の最初の$j$成分は零で、第$j$成分は正である。
+$D$は整数上可逆なので、$U$は所要の下三角整数行列となる。
+$Ub=D^{-1}v_B$の第一成分と、$UA=(I+L)^4U$の隣接下対角成分を比較すれば
+\eqref{eq:moving-four-type-divisibility}を得る。
+三つの等式を掛け合わせ、$u_{33}=n$を使えば\eqref{eq:moving-four-type-terminal}となる。
+ここではfiltration中の商の順序は決定しておらず、$G\hookrightarrow F(G)$のような単射は結論しない。
+\end{proof}
+
+\begin{remark}[楕円例が最小の四型を実現する]
+\label{ex:moving-elliptic-four-types}
+命題\ref{prop:elliptic-moving-family-certificate}の証明書は、
+三つの固定加群$B,G_1,N$と楕円曲線上の点加群族を使い、四型の下限を達成する。
+同命題で構成した実filtrationは
+\[
+ M=\begin{pmatrix}35&260&16&1\\15&180&12&1\\5&116&8&1\\1&68&4&1\end{pmatrix},
+ \qquad
+ A=\begin{pmatrix}1&0&0&0\\1&1&0&0\\0&16&1&0\\0&224&16&1\end{pmatrix},
+ \qquad b=(1,0,0,0)^T
+\]
+を与える。$\operatorname{diag}(D^{-1}M)=(4,16,4,1)$であり、
+$b_0r_{10}r_{21}r_{32}n=1\cdot1\cdot16\cdot16\cdot1=256$である。
+点族では$FP_p\simeq P_{\sigma^4p}$なので、無限位数の平行移動とも矛盾しない。
+この数値例は新しいAS枝の発見ではなく、既知のAS例上での認証の最小型数を決める。
+一般のAS対象が四型、あるいは何らかの有限型証明書を持つかは未解決である。
+本節の恒等式は\path{scripts/check_filtration_growth_graph.py}でも有理数上で確認する。
+実filtrationの存在は同スクリプトからは従わず、引用した命題の幾何学的構成に依存する。
+先行研究上の新規性は未確認である。
+\end{remark}
