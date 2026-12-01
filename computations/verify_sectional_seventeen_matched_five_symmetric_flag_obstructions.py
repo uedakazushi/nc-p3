@@ -173,42 +173,49 @@ layouts = [
     (False, False, 'intersection'), (False, False, 'after-c'),
     (False, True, 'after-c'), (True, False, 'separate'), (True, False, 'after-d')
 ]
-expected = [(100,612), (100,381), (99,461), (100,815), (100,822)]
-for layout, certificate in zip(layouts, expected):
-    quartics, old = data(*layout)
-    flags = primary_flags(quartics, *layout[:2])
-    matrix = identity_matrix(quartics,old)
-    columns, minor, echelon = eliminate(matrix)
-    assert (len(columns), minor) == certificate
-    # A rescaling leaves the selected pivot rows unchanged. The determinant
-    # scales by the product of the independent column weights, including
-    # the 99-column case where one quadratic monomial is missing.
-    scaled = [quartics[0],2*quartics[1],quartics[2],3*quartics[3]]
-    scaled_columns, scaled_minor, scaled_echelon = eliminate(identity_matrix(scaled,old))
-    assert columns == scaled_columns
-    chosen = [pairs[column % len(pairs)] for column in columns]
-    q_degree = sum(int(i == 1) + int(j == 1) for i,j in chosen)
-    c_degree = sum(int(i == 3) + int(j == 3) for i,j in chosen)
-    assert scaled_minor == minor * pow(2,q_degree,prime) * pow(3,c_degree,prime) % prime
-    if len(columns) == 99:
-        vector = unique_solution(columns,echelon)
-        assert all(sum(a*b for a,b in zip(row,vector)) % prime == 0 for row in matrix)
-        assert [mark_checks(vector,point) for point in flags] == [(2,944), (2,881), (2,292)]
-        scaled_vector = unique_solution(scaled_columns,scaled_echelon)
-        for point in flags:
-            changed = (point[0],2*point[1],point[2],3*point[3])
-            _, first_minor = mark_checks(vector,point)
-            _, second_minor = mark_checks(scaled_vector,changed)
-            # Restore the cofactor normalization of both kernel vectors.
-            assert scaled_minor**2 * second_minor % prime == (
-                minor**2 * first_minor * pow(2,100,prime)*pow(3,100,prime) % prime
-            )
-    print(layout, 'rank', len(columns), 'minor in pivot order', minor)
 
-# Each symmetric matrix entry has the same ten input quadratic monomials.
-weights = [(int(i == 1) + int(j == 1), int(i == 3) + int(j == 3))
-           for _ in pairs for i,j in pairs]
-total = tuple(map(sum,zip(*weights)))
-assert total == (50,50)
-assert all((total[0]-a+a, total[1]-b+b) == total for a,b in weights)
-assert tuple(2*w for w in total) == (100,100)
+
+def main():
+    expected = [(100,612), (100,381), (99,461), (100,815), (100,822)]
+    for layout, certificate in zip(layouts, expected):
+        quartics, old = data(*layout)
+        flags = primary_flags(quartics, *layout[:2])
+        matrix = identity_matrix(quartics,old)
+        columns, minor, echelon = eliminate(matrix)
+        assert (len(columns), minor) == certificate
+        # A rescaling leaves the selected pivot rows unchanged. The determinant
+        # scales by the product of the independent column weights, including
+        # the 99-column case where one quadratic monomial is missing.
+        scaled = [quartics[0],2*quartics[1],quartics[2],3*quartics[3]]
+        scaled_columns, scaled_minor, scaled_echelon = eliminate(identity_matrix(scaled,old))
+        assert columns == scaled_columns
+        chosen = [pairs[column % len(pairs)] for column in columns]
+        q_degree = sum(int(i == 1) + int(j == 1) for i,j in chosen)
+        c_degree = sum(int(i == 3) + int(j == 3) for i,j in chosen)
+        assert scaled_minor == minor * pow(2,q_degree,prime) * pow(3,c_degree,prime) % prime
+        if len(columns) == 99:
+            vector = unique_solution(columns,echelon)
+            assert all(sum(a*b for a,b in zip(row,vector)) % prime == 0 for row in matrix)
+            assert [mark_checks(vector,point) for point in flags] == [(2,944), (2,881), (2,292)]
+            scaled_vector = unique_solution(scaled_columns,scaled_echelon)
+            for point in flags:
+                changed = (point[0],2*point[1],point[2],3*point[3])
+                _, first_minor = mark_checks(vector,point)
+                _, second_minor = mark_checks(scaled_vector,changed)
+                # Restore the cofactor normalization of both kernel vectors.
+                assert scaled_minor**2 * second_minor % prime == (
+                    minor**2 * first_minor * pow(2,100,prime)*pow(3,100,prime) % prime
+                )
+        print(layout, 'rank', len(columns), 'minor in pivot order', minor)
+
+    # Each symmetric matrix entry has the same ten input quadratic monomials.
+    weights = [(int(i == 1) + int(j == 1), int(i == 3) + int(j == 3))
+               for _ in pairs for i,j in pairs]
+    total = tuple(map(sum,zip(*weights)))
+    assert total == (50,50)
+    assert all((total[0]-a+a, total[1]-b+b) == total for a,b in weights)
+    assert tuple(2*w for w in total) == (100,100)
+
+
+if __name__ == "__main__":
+    main()
