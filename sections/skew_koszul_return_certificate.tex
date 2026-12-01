@@ -1,0 +1,401 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-01 / v1
+\section{スカラー可換な四元による有限Koszul認証}
+\label{sec:skew-koszul-return-certificate}
+
+前節の可換四元を、互いの積が非零スカラー倍だけ異なる四元へ拡張する。
+有限端点と四つの切片だけを検査する形式を保ち、
+冪による倍数閉性も実際の加群のfiltrationとして証明する。
+中心性、全次数での正則列、PBW性を入力$\Pi$に仮定しない。
+補助的に使う量子多項式環のPBW性と、入力の性質とは区別する。
+全AS対象がこの証明書を持つことと、一般の四段cone梯子の倍数閉性は未解決のままである。
+構成の文献上の新規性は主張しない。
+
+\paragraph{規約とスカラー可換なKoszul複体.}
+$B,F,\Theta,M,\Pi=\Pi(B)=T_BM$および標準Cartan行列$C$は
+\S\ref{sec:indexed-central-certificate}の規約を用いる。
+特に$B$は大域次元三以下の有限次元四頂点代数で、全加群は右加群である。
+正整数$r$、四元$z_i\in\Pi_r$と六つのスカラー
+\begin{equation}
+ \alpha_{ji}\in k^\times,\qquad
+ z_jz_i=\alpha_{ji}z_iz_j\quad(1\le i<j\le4)
+ \label{eq:skew-return-relations}
+\end{equation}
+を取る。スカラーに有限位数性は要求しない。
+$Q_j=\Pi/(z_1\Pi+\cdots+z_j\Pi)$、$Q_0=\Pi$と置く。
+これは右加群商であり、一般には商代数ではない。
+
+$I=\{i_1<\cdots<i_a\}\subset\{1,\ldots,j\}$に形式的な基底$e_I$を付け、
+右$\Pi$自由複体$\mathsf K_j^\alpha(\mathbf z)$を
+\begin{equation}
+ \begin{split}
+ (\mathsf K_j^\alpha)^{-a}
+  &=\bigoplus_{|I|=a}e_I\Pi(-ar),\\
+ d(e_Ib)
+  &=\sum_{s=1}^a(-1)^{s-1}
+       \left(\prod_{\ell<s}\alpha_{i_s i_\ell}\right)
+       e_{I\setminus\{i_s\}}z_{i_s}b
+ \end{split}
+ \label{eq:skew-return-differential}
+\end{equation}
+で定める。$e_I$の内部次数は$ar$である。
+二つの添字$u<v$を除く二経路の寄与は、共通の非零係数を除いて
+$z_vz_u-\alpha_{vu}z_uz_v$となるので$d^2=0$である。
+内部次数$t$の切片を$K_j^\alpha(\mathbf z;t)$と書くと
+\begin{equation}
+ (K_j^\alpha(\mathbf z;t))^{-a}
+       =\Pi_{t-ar}^{\binom ja},\qquad
+ H^0K_j^\alpha(\mathbf z;t)=(Q_j)_t.
+ \label{eq:skew-return-slices}
+\end{equation}
+負の添字の$\Pi$は零とする。$\alpha_{ji}=1$なら前節の複体である。
+
+\begin{lemma}[次の元への鎖写像]\label{lem:skew-return-cone-map}
+$j<4$とし、$I\subset\{1,\ldots,j\}$について
+\begin{equation}
+ c_I=\prod_{i\in I}\alpha_{j+1,i},\qquad
+ f_{j+1}(e_Ib)=c_Ie_Iz_{j+1}b
+ \label{eq:skew-return-chain-map}
+\end{equation}
+と置く。これは$\mathsf K_j^\alpha(-r)\to\mathsf K_j^\alpha$の鎖写像であり、
+その錐は$\mathsf K_{j+1}^\alpha$に同型である。
+従って全ての$t$で
+\begin{equation}
+ K_j^\alpha(\mathbf z;t-r)\xrightarrow{f_{j+1}}
+ K_j^\alpha(\mathbf z;t)\longrightarrow
+ K_{j+1}^\alpha(\mathbf z;t)\longrightarrow
+ K_j^\alpha(\mathbf z;t-r)[1]
+ \label{eq:skew-return-cone-triangle}
+\end{equation}
+を得る。$H^0$上の写像は$z_{j+1}$の左乗法である。
+\end{lemma}
+\begin{proof}
+$I$から$i$を除く成分の微分係数を$\beta_{I,i}z_i$と書く。
+$df_{j+1}$と$f_{j+1}d$のその成分は、それぞれ
+\[
+ \beta_{I,i}c_Iz_iz_{j+1},\qquad
+ \beta_{I,i}c_{I\setminus i}z_{j+1}z_i
+  =\beta_{I,i}c_{I\setminus i}\alpha_{j+1,i}z_iz_{j+1}
+\]
+で一致する。
+新しい添字$j+1$を含まない項と含む項へ分けると、
+錐の次数$-a$の後者の項を$(-1)^{a-1}$倍する基底変更が
+式\eqref{eq:skew-return-differential}との同型を与える。
+空集合の係数は$c_\varnothing=1$なので、$H^0$上では左乗法そのものである。
+式\eqref{eq:skew-return-relations}により前の右イデアルも保たれる。
+\end{proof}
+
+\begin{theorem}[有限端点と四つのスカラー可換切片]
+\label{thm:skew-return-finite-certificate}
+次の有限条件を仮定する。
+\begin{enumerate}
+ \item $F^{4r}B$のコホモロジーは次数零に集中する。
+ \item $j=1,2,3,4$の全てについて、
+ $K_j^\alpha(\mathbf z;jr)$の負次数のコホモロジーが零である。
+\end{enumerate}
+このとき$G_j=(Q_j)_{jr}$、$0\le j\le3$は
+\begin{equation}
+ G_0=B,\qquad
+ 0\longrightarrow G_j\longrightarrow F^rG_j
+ \longrightarrow G_{j+1}\longrightarrow0\quad(j<3),\qquad
+ F^rG_3\simeq G_3
+ \label{eq:skew-return-actual-ladder}
+\end{equation}
+を満たす。
+$\{F^aG_j:0\le a<r,\ 0\le j\le3\}$の非零対象は
+高々$4r$個の固定加群による有限filtration証明書となり、
+$B$は3-representation infiniteである。
+標準二窓に適用すれば、系\ref{cor:two-window-extension}により標準Koszul左右AS延長を認証する。
+終端の次元列は$256r^3\delta$である。
+\end{theorem}
+\begin{proof}
+端点からの純粋性と式\eqref{eq:indexed-return-product-comparison}を
+戻り次数$4r$以下で用いる。
+$K_j^\alpha(\mathbf z;jr)$の各項へ$F^r$を施すと、
+右側への導来テンソル積がその項を$\Pi_{(j+1-a)r}$へ移す。
+微分も鎖写像\eqref{eq:skew-return-chain-map}も左乗法と$k$スカラーで書かれているため、
+これらの比較のもとで同じ式へ移る。
+従って$j\le3$について
+\begin{equation}
+ F^rK_j^\alpha(\mathbf z;jr)
+       \simeq K_j^\alpha(\mathbf z;(j+1)r)
+ \label{eq:skew-return-shift-comparison}
+\end{equation}
+を得る。補題\ref{lem:skew-return-cone-map}から四段の三角が得られる。
+第二条件により全ての$G_j$、$j\le4$がheartに属する。
+第四切片のEuler類は係数$\alpha$に依存せず、
+\[
+ [G_4]=\sum_{a=0}^4(-1)^a\binom4a[\Pi_{(4-a)r}]
+        =(P^r-I)^4v_B=0
+\]
+である。式\eqref{eq:indexed-return-nilpotence}を用いた。
+通常の加群$G_4$の次元列が零なので$G_4=0$となる。
+heartの拡大閉性から最初の三つの三角は実短完全列であり、最後は同型である。
+さらに$[G_3]=(P^r-I)^3v_B=256r^3\delta$である。
+
+各$G_j,F^rG_j$が通常の加群なので、中間純粋性により
+$F^aG_j$、$0\le a<r$も通常の加群となる。
+これらの$F$像は次の生成加群または式\eqref{eq:skew-return-actual-ladder}の拡大に入り、
+その拡大閉包は$B$を含み$F$で保たれる。
+従って全ての$F^mB$が通常の加群であり、有限filtrationの三条件が成立する。
+ここでは$F$へ自己同型の捩れを付け足していない。
+鎖写像の各項の非零スカラー係数が、実際の$F^rG_j$への射を与えている。
+\end{proof}
+
+\paragraph{認証後の全高次数切片.}
+定理の証明書から得た$G_j$は、構成した有限拡大閉包に属する。
+従って全ての$a\ge0$について$F^aG_j$は通常の加群である。
+$B$の全反復も純粋になったので、テンソル比較を全非負次数で使える。
+式\eqref{eq:skew-return-shift-comparison}と同じ項別の議論から
+\begin{equation}
+ K_j^\alpha(\mathbf z;n)\simeq F^{n-jr}G_j\quad(n\ge jr)
+ \label{eq:skew-return-high-slices}
+\end{equation}
+を得る。$j=4$では右辺は零である。
+これは任意の加群に$F$を施しても純粋という主張ではなく、
+証明書に入った特定の$G_j$と、そのKoszul切片の主張である。
+
+\begin{proposition}[冪による倍数閉性]\label{prop:skew-return-power-closure}
+定理\ref{thm:skew-return-finite-certificate}の証明書があれば、任意の正整数$m$について
+\[
+ \mathbf z^{(m)}=(z_1^m,\ldots,z_4^m),\qquad
+ \alpha^{(m)}_{ji}=\alpha_{ji}^{m^2}
+\]
+は次数$mr$の同じ有限条件を満たす。
+新しい第$j$加群は、旧加群$G_j$の$F$反復を$m^j$個含む実filtrationを持つ。
+終端では全ての商が$G_3$に同型となる。
+\end{proposition}
+\begin{proof}
+固定した$j$について、補助量子多項式環
+\begin{equation}
+ S_j=k\langle t_1,\ldots,t_j\rangle/
+ (t_vt_u-\alpha_{vu}t_ut_v\mid u<v),\qquad \deg t_i=r
+ \label{eq:skew-return-auxiliary-algebra}
+\end{equation}
+を取る。逆転を直す三文字の二つの順序は同じ三つのスカラーの積を与えるため、
+$t_1^{a_1}\cdots t_j^{a_j}$がPBW基底となる。
+$t_1^m,\ldots,t_j^m$の作るイデアルは、いずれかの指数が$m$以上である単項式で張られる。
+各段の商上で次の$t_i^m$の左乗法は単射である。
+従って補題\ref{lem:skew-return-cone-map}の逐次錐を$S_j$自身に適用すると、
+$\mathsf K_j^{\alpha^{(m)}}(t_1^m,\ldots,t_j^m)$は
+\[
+ W_{j,m}=S_j/(t_1^mS_j+\cdots+t_j^mS_j)
+\]
+の\emph{右}$S_j$自由解消となる。
+交換係数が$\alpha_{vu}^{m^2}$なのは、$m$個ずつの文字を交換するためである。
+$m=1$では同じ構成が自明な右加群$k$の自由解消を与える。
+
+$t_i\mapsto z_i$により$\Pi$を左$S_j$・右$\Pi$双加群とする。
+左作用は左乗法、右作用は右乗法なので互いに可換であり、
+$S_j\to\Pi$の単射性やその像の中心性は必要ない。
+上の\emph{右}自由解消の微分を\emph{左}乗法で書いてから
+$-\otimes_{S_j}^{\mathbf L}\Pi$を施すと
+\begin{equation}
+ W_{j,m}\otimes_{S_j}^{\mathbf L}\Pi
+      \simeq\mathsf K_j^{\alpha^{(m)}}(\mathbf z^{(m)}),\qquad
+ k\otimes_{S_j}^{\mathbf L}\Pi
+      \simeq\mathsf K_j^\alpha(\mathbf z)
+ \label{eq:skew-return-powered-derived-tensor}
+\end{equation}
+を得る。例えば$\ell_{t_i}$は$S_j\otimes_{S_j}\Pi\simeq\Pi$のもとで
+$\ell_{z_i}$そのものに移る。
+
+$W_{j,m}$には、高い内部次数の単項式から順に加える右$S_j$加群filtrationがあり、
+その商は
+\begin{equation}
+ k\bigl(-r(a_1+\cdots+a_j)\bigr),\qquad 0\le a_i<m
+ \label{eq:skew-return-monomial-factors}
+\end{equation}
+を各一回ずつ含む。
+同次数内は任意の順序で細分してよい。正次数元の作用が既に加えた高次数部分へ入るので、
+各一次元商の作用はaugmentationによる自明な作用である。
+従って商に非自明な自己同型捩れは残らない。
+この右加群filtrationへ式\eqref{eq:skew-return-powered-derived-tensor}を適用し、
+内部次数$jmr$を取ると、新しい切片は
+\begin{equation}
+ K_j^\alpha\bigl(\mathbf z;jmr-r(a_1+\cdots+a_j)\bigr)
+ \simeq
+ F^{r(j(m-1)-a_1-\cdots-a_j)}G_j
+ \label{eq:skew-return-powered-factors}
+\end{equation}
+を商とする導来filtrationを持つ。
+移動の指数は全て非負なので、式\eqref{eq:skew-return-high-slices}を使える。
+$j\le3$なら全商がheartに属し、$j=4$なら全商が零である。
+heartの拡大閉性により、新しい三切片は通常の加群、第四切片は零となる。
+この時点で導来filtrationは実際の加群のfiltrationになる。
+また認証済みの$B$の全反復は純粋なので$F^{4mr}B$も通常の加群である。
+これで次数$mr$の有限条件を得る。
+
+式\eqref{eq:skew-return-powered-factors}の商の個数は$m^j$である。
+$j=3$では$F^rG_3\simeq G_3$なので、全商が$G_3$に同型となり、
+新しい終端の次元列は$m^3\cdot256r^3\delta=256(mr)^3\delta$である。
+直和分解は主張していない。
+\end{proof}
+
+\paragraph{可構成性と倍数による有向性.}
+スカラー$\alpha$も存在量化するこの証明書の軌跡を$\mathcal Q_r$と書く。
+前節の記号で
+\begin{equation}
+ \mathcal K_r\subset\mathcal Q_r\subset\Lambda_r
+       \subset\Sigma_{4r}\subset\operatorname{AS}(T),\qquad
+ \mathcal Q_r\subset\mathcal Q_{mr}
+ \label{eq:skew-return-loci}
+\end{equation}
+である。固定した$\alpha$を保持する軌跡では、冪への置換後のスカラーが
+$\alpha^{(m)}$に変わることを忘れてはならない。
+
+$\mathcal Q_r$は可構成である。
+前節と同じ有限bar複体と階数層で端点条件と$\Pi_0,\ldots,\Pi_{4r}$を扱い、
+四元の係数に加えて六つの$\mathbb G_m$座標$\alpha_{ji}$を変数にする。
+式\eqref{eq:skew-return-relations}は次数$2r$の有限方程式であり、
+微分\eqref{eq:skew-return-differential}は$z_i$の係数と$\alpha$の有限多項式である。
+四切片の完全性は隣接微分の階数の和によって判定できる。
+この有限型入射条件の像にChevalleyの定理を適用すればよい。
+非被約母数では被約局所閉階数層を用い、全ての幾何学的点で判定する。
+
+命題\ref{prop:skew-return-power-closure}から$\{\mathcal Q_r\}$も整除による有向族となる。
+従って前節の可構成位相のコンパクト性の議論は$\mathcal K_r$を$\mathcal Q_r$に替えても通る。
+有限型部分族の\emph{全幾何学的AS点}が何らかの$\mathcal Q_r$で覆われると証明できれば、
+その族では一つの$R$と有限Tor上限$N$へ一様化できる。
+この被覆仮定そのものは、本節では証明していない。
+また命題\ref{prop:skew-return-power-closure}は、
+任意のstagewiseな四段cone梯子について$\Lambda_r\subset\Lambda_{mr}$を証明するものではない。
+
+\paragraph{量子多項式部分環と片側Noether性.}
+認証後の式\eqref{eq:skew-return-high-slices}から$(Q_4)_n=0$、$n\ge4r$である。
+従って戻り次数が$4r$未満の有限個の斉次元が、
+$z_1,\ldots,z_4$の生成する部分環上で$\Pi$を左生成する。
+さらに、式\eqref{eq:skew-return-auxiliary-algebra}の$j=4$の準同型
+$S_4\to\Pi$は単射である。
+もし核に通常次数$d$の非零斉次元$f$があれば、そのPBW先頭単項式を$t^a$とする。
+通常次数$n-d$の単項式$t^b$を左から掛けると、$t^bf$の先頭項は
+相異なる非零スカラー倍の$t^{a+b}$となる。
+従って像の通常次数$n$の次元は
+\[
+ \binom{n+3}{3}-\binom{n-d+3}{3}=O(n^2)
+\]
+以下である。有限個の斉次左生成元を用いると$\dim_k\Pi_n=O(n^2)$となる。
+しかし$\Pi_n\simeq F^nB$と標準Cartan計算は
+$\dim_k\Pi_n=(512/3)n^3+O(n^2)$を与え、矛盾する。
+
+$S_4$は左右Noetherである。
+例えば左イデアルの先頭指数集合は加法で上に閉じ、Dicksonの補題で有限個の最小元を持つ。
+その先頭項を持つ元による除法から有限生成が従う。右側も同様である。
+$\Pi$はこの部分環上有限生成左加群なので左Noetherである。
+式\eqref{eq:indexed-return-fold-isomorphism}の規約では、折り畳み環$R$の右Noether性となる。
+この片側の論証から、$\Pi$の右Noether性まで推論していない。
+一般AS対象にこの条件を追加するのではなく、本証明書を全対象へ広げる際に残る必要条件を示している。
+
+\begin{proposition}[証明書の交換スカラーによるPI性の判定]
+\label{prop:skew-return-pi-scalars}
+標数零で、定理\ref{thm:skew-return-finite-certificate}の証明書を持つ$B$について、
+$\Pi$がPIであることと、六つの$\alpha_{ji}$が全て一の冪根であることは同値である。
+特に、スカラー可換証明書で覆われる範囲では
+\begin{equation}
+ \left(\bigcup_{r\ge1}\mathcal Q_r\right)
+      \cap\{B:\Pi(B)\text{ はPI}\}
+       =\bigcup_{r\ge1}\mathcal K_r.
+ \label{eq:skew-return-pi-part}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$S_4\hookrightarrow\Pi$とPBW基底により、各二変数の量子平面が$\Pi$の部分環となる。
+前節の多重線形恒等式への代入による証明から、$\alpha_{ji}$が無限位数なら
+その量子平面は非PIである。従って$\Pi$がPIなら全ての$\alpha_{ji}$は一の冪根である。
+逆にそれらの位数の共通倍数を$m$とすれば、$\alpha_{ji}^{m^2}=1$となる。
+命題\ref{prop:skew-return-power-closure}から$z_i^m$は次数$mr$の可換証明書を与え、
+前節のPI性の帰結を適用できる。式\eqref{eq:skew-return-pi-part}もこれから従う。
+\end{proof}
+
+このPI条件は$\Pi$の性質なので、異なるスカラー証明書を選んでも結論は変わらない。
+通常のgraded表示$A$のPI性と$\Pi$のPI性を同一視する主張ではない。
+
+\begin{corollary}[一般六パラメータ量子枝]\label{cor:skew-return-general-quantum}
+全ての$q_{ij}\in k^\times$、$1\le i<j\le4$について、量子多項式代数
+\[
+ A=k\langle x_1,x_2,x_3,x_4\rangle/
+       (x_jx_i-q_{ij}x_ix_j\mid i<j)
+\]
+の標準Beilinson切断$B$は$\mathcal Q_1$に属する。
+この四固定加群の証明書には、$q_{ij}$の有限位数性やCY条件は要らない。
+\end{corollary}
+\begin{proof}
+$q_{ji}=q_{ij}^{-1}$、$q_{ii}=1$とし、$m_i=\prod_jq_{ji}$と置く。
+既知のnoetherianな標準Koszul AS量子枝であり、
+Nakayama自己同型は$\mu(x_i)=m_ix_i$である\cite[Proposition~4.1]{LiuWangWuOre}。
+右捩れ$N_\mu$を$n*a=n\mu(a)$で定める。
+$T=\bigoplus_{s=0}^3\pi A(s)$、$B=\operatorname{End}(T)$、
+$\Phi=\mathbf R\operatorname{Hom}(T,-)$とすると、既知のBeilinson型同値とSerre双対は
+\begin{equation}
+ F\Phi(\pi N)\simeq\Phi(\pi(N_\mu)(4))
+ \label{eq:skew-return-quantum-serre}
+\end{equation}
+を与える。
+これはOrlovのCorollary~2.7、Yekutieli--ZhangのTheorem~4.2、
+Reyes--Rogalski--ZhangのLemma~3.5の右加群規約での適用である
+\cite{OrlovSingularities,YekutieliZhangSerre,ReyesRogalskiZhang}。
+用いる束と捩れは\path{research/notes/quantum_filtration.tex}と同じであり、
+この系では既知のAS性から具体的な証明書を作っている。
+
+$\mathcal F=(\,\cdot\,)_\mu(4)$と書く。
+各$s$について右$A$線型写像
+\[
+ f_i:A(s)\longrightarrow A_\mu(s+4),\qquad
+ f_i(a)=x_i^4\mu(a)
+\]
+を取り、四summandの直和から$z_i\in\Pi_1$を得る。
+軌道積の規約$z_jz_i=F(z_j)\circ z_i$で計算すると
+\[
+ \mathcal F(f_j)f_i(a)=m_i^4x_j^4x_i^4\mu^2(a),\qquad
+ \mathcal F(f_i)f_j(a)=m_j^4x_i^4x_j^4\mu^2(a).
+\]
+従って全ての頂点で共通するスカラーは
+\begin{equation}
+ \alpha_{ji}=q_{ij}^{16}\left(\frac{m_i}{m_j}\right)^4.
+ \label{eq:skew-return-quantum-alpha}
+\end{equation}
+これは$\mu$と$\mu^{-1}$の向きを固定した計算であり、
+任意の四周期折り畳みをstrictなgraded四移動と同一視していない。
+
+$\Pi_n$の始点$s$・終点$t$成分は、
+\[
+ b\longmapsto[a\longmapsto b\mu^n(a)]
+\]
+によって$A_{4n+t-s}$と同定できる。
+この表示で$z_i$の左乗法は
+\begin{equation}
+ b\longmapsto x_i^4\mu(b)
+ \label{eq:skew-return-quantum-left-action}
+\end{equation}
+である。右$B$作用の$\mu^n$も次の$\mu^{n+1}$へ整合するので、
+これは実際の右$B$線型写像である。
+$I_j=(x_1^4,\ldots,x_j^4)$は$\mu$で保たれ、
+$(Q_j)_n$の各成分は$(A/I_j)_{4n+t-s}$と同定される。
+PBW基底と$\mu$の可逆性から、この商上でも次の式\eqref{eq:skew-return-quantum-left-action}は単射である。
+補題\ref{lem:skew-return-cone-map}による逐次錐は、従って各prefix右商を全次数で解消する。
+最後の商のPBW基底では各$x_i$の指数は三以下で、最高次数は12である。
+戻り次数四の最短経路長は$16-3=13$なので$(Q_4)_4=0$となる。
+既知AS性から$F^4B$も通常の加群であり、定理\ref{thm:skew-return-finite-certificate}の$r=1$の条件が成立する。
+\end{proof}
+
+一般六パラメータの系は、既知の正規旗の四加群証明書と両立し、
+前節の非PI量子CY族も$\mathcal Q_1$に含む。
+従って可換形$\bigcup_r\mathcal K_r$に対するPI障害は、スカラー可換形にはそのまま適用できない。
+この系は新しい未知枝のAS認定でも、$\bigcup_r\mathcal Q_r$による全AS被覆の証明でもない。
+
+\paragraph{厳密計算による検算範囲.}
+\path{scripts/check_skew_koszul_return.py}は有理数上でPBW多重次数のブロックに分け、
+式\eqref{eq:skew-return-differential}の二乗、
+式\eqref{eq:skew-return-chain-map}の鎖写像と錐の符号、
+正確なブロックの収縮ホモトピーを検算する。
+前節のCY一母数例の$\eta=2$と、
+$(q_{12},q_{13},q_{14},q_{23},q_{24},q_{34})=(2,3,5,7,11,13)$について、
+全16角と四prefixの戻り次数$r=1$の切片を調べる。
+後者のNakayama係数は
+\[
+ (m_1,m_2,m_3,m_4)=\left(\frac1{30},\frac2{77},\frac{21}{13},715\right)
+\]
+であり、式\eqref{eq:skew-return-quantum-alpha}の補正を含めて検算する。
+また$m=2$の冪の交換係数とブロックも検算する。
+これは一般係数に対する上の証明を置き換えるものではなく、
+$F^4B$そのものの導来計算を再実行したものでもない。

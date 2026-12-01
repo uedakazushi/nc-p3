@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-01 / v26
+# 依存・一次文献・証明位置 — 2026-12-01 / v27
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -8,6 +8,12 @@
 2026-12-01に Grant–Iyama, *Higher preprojective algebras, Koszul algebras, and superpotentials*, arXiv:1902.07878v3, https://arxiv.org/pdf/1902.07878 の Proposition 3.12, Definition 5.1, Theorem 5.2(a)–(c), Theorem 5.4 を確認した。Koszul切断では前射影代数自身が二次であり、標準有限Frobenius候補の trivial extension が二次であることから、AS性を仮定せず全射性と二次双対の同定を得る。内的符号捩れ・相反環・戻り次数を明記してcanonical foldへ移す。任意の二窓に対し trivial extension の二次性を確認せず使用することはしない。
 
 Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.1272 の Theorem 6.1 は、graded coherentという仮定のもとでqgr同値と逆Serre反復の次数移動を与える。本節の有限切片の証明自体はこの同値を必要としない。量子例のNakayama公式は Liu–Wang–Wu, *Twisted Calabi–Yau property of Ore extensions*, J. Noncommut. Geom. 8 (2014), 587–609, Proposition 4.1, https://ems.press/content/serial-article-files/30578?nt=1 の本文と規約を確認した。量子平面の非PI性と証明書のPI強制は本文で直接証明する。
+
+## スカラー可換四元の有限認証
+
+`sections/skew_koszul_return_certificate.tex` に明示的なskew Koszul微分・鎖写像、有限認証、右量子多項式解消による冪の実filtration、可構成性を証明する。高次数商の消滅とPBW成長から補助量子多項式環の単射性を証明し、有限左生成性・左Noether性・ΠのPI性と六交換係数の有限位数性との同値を得る。既知の量子多項式環の一般理論や族自体の新規性は主張しない。
+
+一般六パラメータの適用では `research/notes/quantum_filtration.tex` の既知入力を用いる。2026-12-01に Orlov, arXiv:math/0503632v3, Corollary 2.7、Reyes–Rogalski–Zhang, arXiv:1302.0437v2, Definition 3.3/Lemma 3.5、Yekutieli–Zhang の著者公開PDF Theorem 4.2/Corollary 4.3を再確認した。右End加群、平衡双対化束の逆捩れ、F=(-)_μ(4) の向きを保つ。掲載書誌・URLは主稿の参考文献と上記研究ノートを正本とする。有限認証の一般定理はこのqgr同値を入力にしない。
 
 ## 有限型filtration証明書の可構成性
 

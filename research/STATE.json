@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-01",
-  "version": 1266,
+  "version": 1267,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -12061,6 +12061,35 @@
       "verification": [
         "computations/verify_sectional_seventeen_four_adjoint_two_root_vertex.py"
       ]
+    },
+    {
+      "id": "skew_return_finite_certificate",
+      "status": "proved_under_stated_finite_hypotheses",
+      "statement": "Six nonzero scalar commutation relations, purity of F^(4r)B, and the four prefix skew-Koszul slices at jr imply an actual four-step ladder, at most 4r fixed modules, and all-degree AS extension. No PI, input PBW or global normality is assumed.",
+      "proof": "sections/skew_koszul_return_certificate.tex",
+      "verification": [
+        "Independent logical audits of the explicit differential, cone map and bimodule comparison",
+        "Exact PBW checks on two specified quantum examples; not a computation of the general endpoint"
+      ]
+    },
+    {
+      "id": "skew_return_powers_and_quantum_parameters",
+      "status": "proved",
+      "statement": "The skew certificate locus Q_r is constructible and Q_r is contained in Q_mr via z_i^m and alpha_ji^(m^2). A right quantum-polynomial quotient filtration yields real module filtrations with m^j factors. Every nonzero six-parameter quantum polynomial Beilinson cut belongs to Q_1, with alpha_ji=q_ij^16*(mu_i/mu_j)^4. General Lambda_r multiples closure and global coverage remain open.",
+      "proof": "sections/skew_koszul_return_certificate.tex",
+      "verification": [
+        "Independent proof audit including right Nakayama twist and the absence of twists in augmentation factors",
+        "scripts/check_skew_koszul_return.py"
+      ]
+    },
+    {
+      "id": "skew_return_quantum_subalgebra_and_pi",
+      "status": "proved",
+      "statement": "A skew certificate embeds the four-variable quantum polynomial algebra S into Pi and makes Pi finite as a left S-module, hence left noetherian. Pi is PI iff all six scalar commutation coefficients are roots of unity; the union of commuting K_r equals the PI part of the union of Q_r. This concerns Pi and its canonical opposite fold, not the PI property of an arbitrary usual graded presentation.",
+      "proof": "sections/skew_koszul_return_certificate.tex",
+      "verification": [
+        "PBW leading-term growth argument, one-sided module finiteness and quantum-plane PI obstruction audited"
+      ]
     }
   ],
   "document_paths": {
@@ -12104,7 +12133,9 @@
     "quantum_ore_certificate": "research/quantum_ore_certificate.json",
     "clifford_rank_slice_section": "sections/clifford_rank_slice.tex",
     "clifford_rank_slice_certificate": "research/clifford_rank_slice_certificate.json",
-    "pure_anticommutative_slice_certificate": "research/pure_anticommutative_slice_certificate.json"
+    "pure_anticommutative_slice_certificate": "research/pure_anticommutative_slice_certificate.json",
+    "skew_return_certificate": "sections/skew_koszul_return_certificate.tex",
+    "skew_return_check": "scripts/check_skew_koszul_return.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -12124,7 +12155,7 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "3673add74c9654efbe4dccbc9c13c0abeaa6a030",
+  "reviewed_source_commit": "4d8dc243593e2b6cd65ac08fa57975554fe0bf67",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
@@ -12143,12 +12174,13 @@
     "known_obstruction": "In the reduced four-finite-edge integral opposite octic window of sectional cofactor degree seventeen, kernel surfaces of degree at least four and the smooth cubic, elliptic cubic cone and E6 normal cubic are excluded. Every cubic kernel map is birational. Sectional normalization genus two is excluded for all normal cubic kernels. Other sectional genera, nonnormal ruled cubics and lower-degree kernel images remain unresolved in general. All windows through opposite rank nine have finite AS and indexed-isomorphism tests. At rank ten residual rank two permits new curve corridors. All-degree recognition, full coverage, and the general periods, components and degenerations remain open. In the genus-four double-centre stratum the input must have two rank-one lines; simultaneously realizing four or more nonfinite marks off them is open. The adjoint cubic has at least two singularities. With exactly two and four proper centres, contracted conics and all-exterior matchings are excluded. The effective contracted duality divisor excludes all-exterior values and four proper centres; an interior nonfinite value and a distinguished chain of length at least two are necessary. Both finite axes are excluded. A finite axis forces a six-point plane blowdown, two or three A-type singularities and one missed singleton. The conditional finite-axis model is excluded. Both axes are nonfinite. Small strata force the common vertex and a conic pencil. At two adjoint singularities, only (2,2) with nonfinite vertex remains.",
     "state_of_claim": "For exactly two adjoint singularities in the degree-17 genus-four double-centre window, the only possible centre partition is two free pairs (2,2), and the two rank-one axes have a nonfinite common vertex. The (2,1,1) case is excluded, including an integral adjoint conic of old kernel degree two which cannot cover an axis in degree three.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "For an explicit stable four-finite-edge Frobenius candidate outside recognized charts, compute F^4B and Pi_0,...,Pi_4, then solve the six commuting equations and four degree-j Koszul rank conditions for r=1. Use the known indexed central branches as calibrated four-module certificates. Failure of this sufficient commuting test is not non-AS: it forces PI and misses the non-PI quantum family. Keep general Lambda_r and normal flags for global coverage; construct actual modules of dimensions (35,15,5,1), (260,180,116,68), (480,416,352,288), (256,256,256,256) with the required Ext and exact sequences. Preserve the separate current geometric classification of the nonfinite axis with a finite companion, in partitions (3,1) and (2,1,1).",
+    "parallel_certificate_action": "Construct an explicit stable four-finite-edge Frobenius representative outside the already recognized charts, rather than treating existing Klein or fifteen-dimensional-closure inputs as new unknown candidates. The K_{F,Q} linear kernel in nineteen_point_edge (48 unknowns, 81 linear equations) is an available input construction; verify the finite hypotheses and exclusion from known charts first. Then reuse computations/two_window_ext.py for the endpoint and solve the six scalar commutation equations and four skew-Koszul rank conditions. Keep arbitrary stagewise Lambda_r maps if this form fails. Q_r covers all known six-parameter quantum cuts but global Q_r/Lambda_r/Sigma_s coverage remains open. Preserve the separate Cloud task on the now forced two nonfinite axes and conic-pencil fibres.",
     "parallel_read_first": [
+      "sections/skew_koszul_return_certificate.tex",
       "sections/finite_koszul_return_certificate.tex",
-      "research/notes/derived_koszul_certificate.tex",
-      "research/notes/finite_type_filtration.tex",
-      "sections/sectional_seventeen_four_adjoint_nonfinite_axis.tex"
+      "sections/nineteen_point_edge.tex",
+      "computations/two_window_ext.py",
+      "research/notes/derived_koszul_certificate.tex"
     ]
   },
   "execution_policy": {
