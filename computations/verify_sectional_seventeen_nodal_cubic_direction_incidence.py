@@ -45,7 +45,7 @@ def multiply(f, g):
     return result
 
 
-def chart(cone, slope, meeting):
+def chart(cone, slope, meeting, endpoint_equations=((3, 1, 7), (5, 6, 1)), weights=None):
     def monomials(k, order):
         return [(i, j) for j in range(k+1)
                 for i in range(2*(k-j)+1 if cone else k+1)
@@ -69,13 +69,15 @@ def chart(cone, slope, meeting):
     constraints = [
         [value(j) for i, j in terms],
         [(i*int(j == 0)+slope*int(j == 1) if cone else i+slope*j) for i, j in terms],
-        [[3, 1, 7][j] if i+j == 2 else 0 for i, j in terms],
-        [[5, 6, 1][j if cone else 3-j] if i+j == 4 else 0 for i, j in terms],
+        [endpoint_equations[0][j] if i+j == 2 else 0 for i, j in terms],
+        [endpoint_equations[1][j if cone else 3-j] if i+j == 4 else 0 for i, j in terms],
     ]
     h = [dict(zip(terms, v)) for v in kernel(constraints, len(terms))]
     assert len(y) == len(h) == 6
-    rng = Random(141)
-    w = [combine([rng.randrange(17) for _ in h], h) for _ in range(4)]
+    if weights is None:
+        rng = Random(141)
+        weights = [[rng.randrange(17) for _ in h] for _ in range(4)]
+    w = [combine(row, h) for row in weights]
     if meeting:
         both = [[f[key] for f in h] for key in terms if sum(key) != 3]
         w[-1] = combine(kernel(both, len(h))[0], h)

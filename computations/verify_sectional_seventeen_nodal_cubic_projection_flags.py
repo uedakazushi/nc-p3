@@ -106,7 +106,7 @@ def quartic_samples(vector, rng):
                      for a, b in indices for c, d in indices], axis=1) % P
 
 
-def verify_flag(inputs, y):
+def verify_flag(inputs, y, expected_dimension=16):
     products = [multiply(f, w) for f in y for w in inputs]
     linear = kernel([[f.get(k, 0) for f in products] for k in sorted(set().union(*products))], 20)
     assert len(linear) == 4
@@ -115,13 +115,13 @@ def verify_flag(inputs, y):
     assert branch.degree() == 4 and branch.gcd(branch.diff()).degree() == 0
 
     solutions = symmetric_solutions(inputs, y)
-    assert len(solutions) == 16
+    assert len(solutions) == expected_dimension
     left, right = [derivative(solutions, axis) for axis in (3, 4)]
     pivots = matrix([a+b for a, b in zip(left, right)]).transpose().rref()[1]
     left, right = [[m[j] for j in pivots] for m in (left, right)]
     a, b = np.array(left), np.array(right)
     rng = Random(945)
-    minor_gcd(np.stack([a+t*b for t in range(16)]+[b]) % P, 15, rng, Poly(1, T, modulus=P))
+    minor_gcd(np.stack([a+t*b for t in range(expected_dimension)]+[b]) % P, expected_dimension-1, rng, Poly(1, T, modulus=P))
     vector = generator(left, right) @ np.array(solutions) % P
     coefficient_gcd = Poly(0, T, modulus=P)
     for column in vector.T:
