@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1325,
+  "version": 1326,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14154,7 +14154,7 @@
         "computations/verify_two_quadric_residual_planes.py",
         "computations/verify_two_quadric_disjoint_projection.py"
       ],
-      "limits": "This nodal statement is combined with the separately proved cuspidal nonflex configurations in cor:f2-nonflex-all-clusters-excluded. Flex four-centre families, singular-direction input bases, other profiles and all indexed AS families remain.",
+      "limits": "This nonflex statement is combined with the separate nodal/cuspidal flex proofs in thm:f2-input-base-free-excluded. The remaining genus2 cone configurations require singular-direction joint bases or joint jets; other numerical profiles and all-degree AS classification remain.",
       "status": "proved_under_stated_hypotheses",
       "verification_scope": "Complete proof read by root and independent reviewers; exact verifiers rerun separately. No formal verification or novelty certification."
     },
@@ -14216,7 +14216,7 @@
         "computations/verify_two_quadric_square_pencil_projection.py"
       ],
       "verification_scope": "Exact polynomial identities checked separately from the full geometric proof and independent internal review. No formal or novelty certification.",
-      "limits": "This nodal statement is combined with the separately proved cuspidal nonflex configurations in cor:f2-nonflex-all-clusters-excluded. Flex four-centre families, singular-direction input bases, other profiles and all indexed AS families remain."
+      "limits": "This nonflex statement is combined with the separate nodal/cuspidal flex proofs in thm:f2-input-base-free-excluded. The remaining genus2 cone configurations require singular-direction joint bases or joint jets; other numerical profiles and all-degree AS classification remain."
     },
     {
       "id": "two_quadric_kernel_projection_criterion",
@@ -14260,7 +14260,73 @@
       "label": "cor:f2-nonflex-all-clusters-excluded",
       "verification": [],
       "verification_scope": "Root and independent internal proof review; exact symbolic checks are separate from the geometric and all-degree proofs. No formal or novelty certification.",
-      "limits": "Only the stated input-base-free nonflex branch. Flex four-centre families, singular-direction input bases, other profiles, completion and all-degree indexed AS classification remain."
+      "limits": "This nonflex statement is combined with the separate nodal/cuspidal flex proofs in thm:f2-input-base-free-excluded. The remaining genus2 cone configurations require singular-direction joint bases or joint jets; other numerical profiles and all-degree AS classification remain."
+    },
+    {
+      "id": "nodal_flex_four_centres_excluded",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All input-base-free nodal flex four-centre configurations are excluded. The normalizations retain the two-torsion jet invariant delta; delta0 is Segre and nonzero delta is integral(2,2,2). Non-two-torsion forks lie on the third normal pencil with a one-point Theta bad locus; all corner chains are CI. Full cohomology and all-centre projection arguments cover every permitted parameter.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_nodal_flex.tex",
+      "label": "thm:f2-nodal-flex-all-excluded",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nodal_flex.py"
+      ],
+      "verification_scope": "Complete manuscript proof, root and independent internal audits. Exact identities are separate from geometric, cohomological and duality proofs; no formal or novelty certification.",
+      "limits": "The joint-base and joint-jet residual configurations are not excluded. Six numerical profiles, completion and all-degree indexed AS classification remain undecided."
+    },
+    {
+      "id": "third_quadric_pencil_ulrich_one_exception_projection",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a!=0 the normal integral threefold V(BD-AC,aAB+CE+DF) has the explicit four-generated residual Ulrich module O(H+Pi-Pi-prime), proved from eight relations and codimension-one valuations. Four residual generators and at most one noninvertible kernel-sheaf point suffice for all-centre octic projection exclusion, including differential rank0; no-rank-zero N is used only in the disjoint-centre argument.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_nodal_flex.tex",
+      "label": "lem:two-quadrics-four-sections-one-exception",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nodal_flex.py"
+      ],
+      "verification_scope": "Complete manuscript proof, root and independent internal audits. Exact identities are separate from geometric, cohomological and duality proofs; no formal or novelty certification.",
+      "limits": "The joint-base and joint-jet residual configurations are not excluded. Six numerical profiles, completion and all-degree indexed AS classification remain undecided."
+    },
+    {
+      "id": "cuspidal_flex_four_centres_excluded",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every input-base-free cuspidal flex fork and corner-chain configuration is covered and excluded for general tau!=0. Forks give the third pencil with a=-2tau, directly computed class2H+Pi-prime-Pi and one-point Theta bad locus. Corner chains are integral(2,2,2); direct2f cusp conductor gives all-degree4(k+1)^2 and cokernel identification.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_cuspidal_flex.tex",
+      "label": "thm:f2-cuspidal-flex-all-excluded",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_cuspidal_flex.py"
+      ],
+      "verification_scope": "Complete manuscript proof, root and independent internal audits. Exact identities are separate from geometric, cohomological and duality proofs; no formal or novelty certification.",
+      "limits": "The joint-base and joint-jet residual configurations are not excluded. Six numerical profiles, completion and all-degree indexed AS classification remain undecided."
+    },
+    {
+      "id": "genus_two_cone_input_base_free_singular_directions_excluded",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The cubic-kernel-cone ruling-degree2/genus2 row cannot have all singular-direction lifts input-base-free. This combines all nodal and cuspidal nonflex/flex configurations; it does not exclude the entire numerical row.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_singular_base_reduction.tex",
+      "label": "thm:f2-input-base-free-excluded",
+      "verification": [],
+      "verification_scope": "Complete manuscript proof, root and independent internal audits. Exact identities are separate from geometric, cohomological and duality proofs; no formal or novelty certification.",
+      "limits": "The joint-base and joint-jet residual configurations are not excluded. Six numerical profiles, completion and all-degree indexed AS classification remain undecided."
+    },
+    {
+      "id": "singular_fibre_without_joint_base_local_reductions",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For nodal directions both singular lifts have proper input bases. Without a joint old-value base, each restriction has base degree1, both residual maps identify the same input line, GammaY=J0 and the double-centre total exceptional pushforward is2L. The cuspidal no-joint-jet case has the analogous degree1/GammaY/2L reduction, plus one simple centre on E and a forced near centre off the fibre and old-kernel directions. These are intermediate reductions; the subsequent global duality theorem excludes these no-joint branches.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_cuspidal_base_reduction.tex",
+      "label": "prop:f2-cuspidal-no-joint-jet-double-line",
+      "verification": [],
+      "verification_scope": "Complete manuscript proof, root and independent internal audits. Exact identities are separate from geometric, cohomological and duality proofs; no formal or novelty certification.",
+      "limits": "The joint-base and joint-jet residual configurations are not excluded. Six numerical profiles, completion and all-degree indexed AS classification remain undecided."
+    },
+    {
+      "id": "finite_dual_actual_conductor_and_joint_bases_required",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The fixed rational finite-dual divisor Z on the resolved surface has class2P-K-2H and restricts to the actual normalization conductor on every general input section. This follows from the same duality composite, CM base restriction, adjunction and O_Gamma-linear symmetric selfduality; poles are allowed only on input-contracted curves. Only E can be horizontal and input-contracted. For D=e0+sum nu_j F_j-prime with sum nu_j=2 and singular-fibre input degree1, the actual divisor D-Z has contracted support but a negative intersection in each selected fibre, a contradiction. Hence nodal directions require a joint proper old-value base and cuspidal directions require a joint value/old-kernel-jet base off the vertex.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_no_unmatched_base.tex",
+      "label": "thm:f2-nodal-joint-base-required",
+      "verification": [],
+      "verification_scope": "Complete manuscript proof, root and independent internal audits. Exact identities are separate from geometric, cohomological and duality proofs; no formal or novelty certification.",
+      "limits": "The joint-base and joint-jet residual configurations are not excluded. Six numerical profiles, completion and all-degree indexed AS classification remain undecided."
     }
   ],
   "document_paths": {
@@ -14357,25 +14423,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "0112f65792bf50b517d74e1d1e8fdf76513be94c",
+  "reviewed_source_commit": "dbec98acff3eaaff07a1cc03e4a96d7ace6e3cce",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "all_input_base_free_nonflex_2plus2_excluded_flex_remains",
+    "status": "genus_two_cone_reduced_to_nodal_joint_bases_or_cuspidal_joint_jets",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Classify the nodal and cuspidal flex four-centre configurations from the existing fork and corner-chain value/jet conditions. Compute the exact action of permitted fibre transformations before normalizing jets; retain the nonzero jet modulus on the nodal two-torsion boundary. For each normalized family prove complete six sections, full base resolution, integral octic image and exact quadric ideal/height, kernel pushforward bad locus and all-degree cohomology, then apply or extend the projection criterion. All permitted input-base-free nonflex2+2 clusters are now excluded for both nodal and cuspidal directions. Singular-direction input bases and the other numerical profiles remain.",
+    "immediate_next_action": "Classify the remaining singular-direction joint-base clusters in the cubic-cone ruling-degree2/genus2 row. For nodal directions impose proper centres on both singular lifts with the same nonvertex old-kernel value, distinguish whether the unique double centre is one of them, and compute the actual graph conductor including exceptional fibres. For cuspidal directions impose A=B=0 at a nonvertex singular-fibre point; a simple fibre zero forces the next simple centre in the old-kernel tangent direction, while a double fibre zero is the unique proper double centre. Apply these precise weak-transform conditions to the general twelve-section F2 chart after the double-centre elementary transform, retaining its inverse nonbase point and full parameters. Do not import the base-free9-dimensional descent, six-section space, or2+2/4 distribution. Use the new actual finite-dual divisor and horizontal-contraction lemma to compare conductor coefficients before broad matrix searches. Other numerical profiles and all-degree AS completion remain.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_vertex_centre.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_six_sections.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex",
-      "sections/sectional_seventeen_two_quadric_kernel_projection_criterion.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_no_unmatched_base.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_singular_base_reduction.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_cuspidal_base_reduction.tex",
+      "sections/sectional_seventeen_rational_cubic_cone_conductor_contact.tex",
       "research/notes/cubic_cone_genus_two_input_chart.tex"
     ],
-    "known_obstruction": "The entire input-base-free nonflex2+2 branch is excluded for nodal and cuspidal direction cubics. Cuspidal proper-vertex configurations reduce to two normal quadric pencils with X~2H+Pi-prime-Pi and exactly two noninvertible Theta points; vertex-near configurations are integral(2,2,2) octics with Theta invertible outside two intersecting lines. The cuspidal2f conductor gives h0Theta(a)=4(a+1)^2 for all a>=0 directly. Infinity centres alpha=2,-1, auxiliary infinity alpha=0 and j=w at alpha=-1/2 are retained. Two-pencil all-centre exclusion uses the common criterion, and no-rank-zero N only in disjoint projections. Flex four-centre families, singular-direction input bases, other profiles, completion and all-degree AS coverage remain.",
-    "state_of_claim": "Complete manuscript proofs, root review and independent cross-audits for both cuspidal nonflex configuration pairs, their all-nodal/cuspidal-nonflex corollary and the common projection criterion. Exact checkers passed52 and82 universal identities plus ten exact rank controls. These computations do not establish geometry by themselves. Formal verification, novelty certification, new AS families and complete classification are not claimed; actual build/source/hub status is separate in validation.json.",
+    "known_obstruction": "Every input-base-free singular-direction genus2 cubic-cone configuration is excluded, including all nodal/cuspidal nonflex2+2 and flex four-centre models. Flex forks yield a third normal pencil BD-AC,aAB+CE+DF with an explicit rank4 residual Ulrich module and one exceptional Theta point; non-Segre torsion forks and corner chains are integral(2,2,2) octics. In the baseful residual, nodal lifts must have a joint proper base at the same nonvertex old-kernel value, and a cuspidal lift must have a nonvertex joint value/first-jet base A=B=0. Otherwise the degree1 singular-fibre images and GammaY=J0 give a fixed actual conductor shape; the rational finite-dual divisor Z has Z|C=Delta, and a vertical intersection contradiction excludes the branch. Reduced fixed fibre or a2L cycle alone is insufficient; the local blowup(x^2,y^2) model in the notes records this limitation. Joint-base/joint-jet configurations themselves, all six numerical rows, completion and full indexed AS classification remain undecided.",
+    "state_of_claim": "Complete manuscript proofs for the five new sections; root and independent reviewers audited the complete models, general parameter/jet coverage, conductor/cohomology, residual module, projection, baseful local reductions and actual finite-dual divisor comparison. Exact nodal/cuspidal flex checkers passed91/152 identities. The new baseful and duality results are general proofs, not computational observations. Formal proof verification, novelty certification and complete classification are not claimed. Actual build/source/hub checks are separately recorded in validation.json.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
