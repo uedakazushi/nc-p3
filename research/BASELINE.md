@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v50
+# 依存・一次文献・証明位置 — 2026-12-02 / v51
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -96,6 +96,10 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 `sections/sectional_seventeen_cubic_cone_genus_two_singular_base_reduction.tex` は無基点特異方向枝全体の排除と節点両側基点の必要性をまとめる。同じ旧値の共同基点がなければ、制限共通零次数1、グラフΓY=J0、二重中心全例外の入力cycle2Lを得る。`sections/sectional_seventeen_cubic_cone_genus_two_cuspidal_base_reduction.tex` はA=B=0共同一次ジェット基点がない場合を、全母線のO(2)値・微分列と頂点を含めて同様に簡約する。2Lは重複込みサイクルで、例外の既約性や旧二重中心の通常節点性を仮定しない。
 
 `sections/sectional_seventeen_cubic_cone_genus_two_no_unmatched_base.tex` は上の二残余をさらに排除する。入力有限開上の対称双対compositeから固定された有理因子Z∼2P−K−2Hを構成し、同じcompositeの一般平面制限を正規化traceへ同定してactual Z|C=Deltaを得る。一般原理の直接依存は `sectional_seventeen_birational_cubic_systems.tex:prop:sectional-seventeen-cubic-contracted-plane-curve` と `sectional_seventeen_cubic_cone_two_vertex_conductor.tex:lem:sectional-seventeen-two-vertex-nilpotent-conductor` の最初のproof、および `thm:sectional-seven-kernel-lower-bound` の有限Gorensteinグラフである。入力母線次数1の分裂型は移植せず、CM/Ext制限互換性・随伴・OΓ線型自己双対を再説明した。水平縮約はEだけであり、D−Zの垂直支持と各特異母数の負の交数が矛盾する。従って節点joint proper base／尖点joint jet baseが必要。本文生成とroot・独立担当の監査は完了、数値実験・形式化・新規性確定とは区別する。
+
+`sections/sectional_seventeen_cubic_cone_genus_two_joint_nodal_base.tex`は固定列の一般被約直線から一般入力平面上の形式的逆を取り、共同二重中心を欠損2とGorenstein導手の比較で排除する。両側単純対の局所欠損min(r+,r−)と実導手、動く節点の排除、T=1/2の四行とT1の近接型を証明した。T2では二重中心の例外入力像は滑らかなconic。fixed-column-reduced-line原証明がfull10・二十印平方・三次評価単射・一直線三印・既約detだけを用いることを確認し、有限Frobeniusへの仮定を照合した。二十印と全rank1軌跡を同一視しない。
+
+`sections/sectional_seventeen_cubic_cone_genus_two_joint_cuspidal_base.tex`は共同単純jetの通常cusp強制と三分配、共同二重中心の2L・tacnode/(2,5)cusp・実導手2e0・各母数上の偶数中心数を証明する。両新節はrootと独立担当が全文点検した。入力チャートv10の局所理想・末端jet条件・一般平面を保ったtacnode模型は45厳密恒等式と独立論証で確認したが、その像は五次で実窓ではない。形式化・外部査読・新規性確定は未実施。
 
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 
