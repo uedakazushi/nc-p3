@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-02 / v1
+% 2026-12-02 / v2
 \section{五座標核加群の双対性による射影中心の消去}
 \label{sec:f2-five-projection-duality}
 
@@ -77,6 +77,8 @@ Cohen--Macaulay である。
 代入による全射 $F\to\mathsf M$ は一般点で非零だから、核は捩れである。
 従って核は零である。最後に $L=zI-B$ により $\mathsf M$ の $S$ 生成と $R$ 生成は一致する。
 \end{proof}
+
+
 
 \subsection{中心に依存しない双対加群}
 
@@ -183,7 +185,7 @@ $N(T^{\mathsf t})^{-1}=T^{-1}N^{\mathsf t}$ が対称であり、
 対応する層の全ての $H^1$ が消えることも従うが、
 この事実は表示を同定した\emph{後}に得られる結果である。
 
-\subsection{既知の二指定データでの厳密な校正}
+\subsection{指定データとJordan・スカラー族の特殊値}
 
 \begin{proposition}\label{prop:f2-five-duality-fixed-data}
 命題\ref{prop:f2-joint-node-five-section-fixed-data-excluded}および
@@ -246,4 +248,101 @@ $t=3,U=2,V=1$ における二座標比の Jacobian は $-1405/9826\ne0$ であ�
 この有理数上の計算は、上のコードの \texttt{--case jordan-quarter} で再現する。
 中心 $e_0$ での行列式の消滅だけで除外しているのではなく、
 別の確認済み中心で加群を同定した上で、内在的双対性が成立しないことを用いている。
+\end{proof}
+
+\begin{proposition}[節点Jordan族の二つの二次体特殊値]
+\label{prop:f2-five-duality-node-jordan-quadratic}
+節点 $T=1,(1,1)$ の固有二根チャートで
+\[
+ r=1,\quad \tau=2,\quad\{\alpha,\beta\}=\{0,1\},\quad
+ \Lambda=\langle u^2+1,u\rangle,\qquad
+ G=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
+ \qquad 2\lambda^2=1
+\]
+とする。この二つの五切断データは、いずれの射影中心でも実窓を与えない。
+\end{proposition}
+\begin{proof}
+$k_0=\mathbb Q(\sqrt2)$ 上で $\lambda=\sqrt2/2$ を取る。
+係数核の各基底ベクトルの最初の非零成分を一に正規化すると、
+再現コードの五切断基底の中心 $e_0$ において
+\[
+ \det L(e_0)=\frac{-72079+50979\sqrt2}{150622}\ne0
+\]
+となる。普通の二次関係の $54\times40$ 係数作用素は階数三十六であり、
+その四本の核から得られる $N$ の行列式 $F$ は百十九単項式を持つ八次斉次式である。
+定数対称化の $60\times16$ 作用素は階数十六である。
+また $t=3,U=2,V=1$ における二座標比の Jacobian は
+$(928-85\sqrt2)/1519\ne0$ なので、像の次元は二である。
+
+$F$ の $k_0$ 上の既約性には、次の小さい有限体証明書を用いる。
+整数環 $\mathbb Z[\sqrt2]$ の良い素イデアル
+$\mathfrak p=(1009,\sqrt2-439)$ で還元する。
+$439^2\equiv2\pmod{1009}$ であり、
+$F$ の全係数を $a+b\sqrt2$ と書いた有理数 $a,b$ の分母は
+全て $1009$ と互いに素である。
+従って $F$ は離散付値環 $\mathbb Z[\sqrt2]_{\mathfrak p}$ 上で定義される。
+\[
+ (x_0,x_1,x_2,x_3)
+ =(327,3,516,139)v+(684,267,343,304)
+\]
+を代入した還元は
+\[
+ h(v)=863v^8+33v^7+3v^6+728v^5+216v^4
+       +289v^3+256v^2+304v+368\in\mathbb F_{1009}[v]
+\]
+である。この多項式について正確な剰余計算は
+\[
+ v^{1009^8}\equiv v\pmod h,\qquad
+ \gcd\bigl(h,v^{1009^4}-v\bigr)=1
+\]
+を与える。従って $h$ の既約因子の次数は八を割り、四を割らない。
+$\deg h=8$ だから $h$ は既約である。
+先頭係数 $863\ne0$ は、元の八次斉次式の直線方向での値でもある。
+この次数保存により、元の多変数式の非自明な因数分解は
+この直線上でも正次数の因数分解を与えるはずである。
+離散付値環上の Gauss の補題を併せると、$F$ は $k_0$ 上で既約となる。
+
+像が曲面であることとこの既約性から
+$k_0[x_0,\ldots,x_3]/(F)\hookrightarrow k_0(t,U)[w]$ を得る。
+前命題の平坦な基礎体拡大の議論により $F$ は絶対既約である。
+従って補題\ref{lem:f2-five-one-centre-module-identification}が適用でき、
+対称化作用素の階数十六と定理\ref{thm:f2-five-centre-independent-symmetrizer}が
+全ての実窓の中心を排除する。
+$k_0/\mathbb Q$ の非自明な自己同型を適用すれば、
+$\lambda=-\sqrt2/2$ も同時に排除される。
+
+計算は上のコードの \texttt{--case jordan-quadratic}、
+または関数 \path{analyze_quadratic_jordan_node()} で再現する。
+分母の可逆性、有限体上の直線代入、二つの Frobenius 条件、
+普通の関係の全係数恒等式と二次体上の行基本変形を含む。
+\end{proof}
+
+\begin{proposition}[スカラー族の三指定値]
+\label{prop:f2-five-duality-scalar-exceptions}
+固有二根チャートで
+\[
+ r=1,\quad \tau=2,\quad\{\alpha,\beta\}=\{0,1\},\quad
+ \Lambda=\langle u^2+1,u\rangle
+\]
+と固定する。節点 $T=1,(1,1)$ の $G=-\tfrac12I_2$、
+尖点 $j=d=1$ の $A=-\tfrac52I_2$ および $A=\tfrac14I_2$ は、
+いずれも全中心から排除される。
+\end{proposition}
+\begin{proof}
+再現コードの原始整数五切断基底を用いた確認済み中心のデータは次である。
+$J$ は $t=3,U=2,V=1$ における二座標比の Jacobian とする。
+\[
+\begin{array}{c|c|r|c|c}
+ \text{データ}&c&\det L(c)&\det N\text{ の単項式数}&J\\\hline
+ G=-\tfrac12I_2&e_0&-150&119&109/196\\
+ A=-\tfrac52I_2&e_1&-2560&124&466/6859\\
+ A=\tfrac14I_2&e_1&112608&134&2429/9826
+\end{array}
+\]
+いずれも普通の二次関係作用素は $54\times40$ の階数三十六、
+その核から得られる行列式は有理数上で既約な八次式である。
+上記の非零 Jacobian と同じ基礎体拡大の議論から絶対既約性を得る。
+定数対称化作用素は $60\times16$ の階数十六であり、
+定理\ref{thm:f2-five-centre-independent-symmetrizer}が全ての実窓の中心を排除する。
+この三例は同じコードの \texttt{--case scalar-exceptions} で再現する。
 \end{proof}

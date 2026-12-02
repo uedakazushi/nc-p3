@@ -172,7 +172,7 @@ def analyze(kind,G,name):
     assert out.get('support_criterion') in (
         'No nonzero rank-one tensor; all centres excluded.',
         'Every rank-one tensor is supported in the input E-line.')
-    print(json.dumps({key:value for key,value in out.items() if key in ('kind','name','G','linear_dimension','quadratic_dimension','symmetric_product_dimension','polar_product_rank','residual_dimension','residual_rank','tensor_kernel_dimension','tensor_ranks','negative_section_rank','tensor_plus_E_ranks','support_criterion')},ensure_ascii=False),flush=True)
+    print(json.dumps({key:value for key,value in out.items() if key in ('kind','name','G','linear_dimension','quadratic_dimension','symmetric_product_dimension','polar_product_rank','residual_dimension','residual_rank','tensor_kernel_dimension','tensor_ranks','negative_section_rank','tensor_plus_E_ranks','support_criterion')},ensure_ascii=False,default=str),flush=True)
     return out
 
 
