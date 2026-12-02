@@ -346,3 +346,51 @@ $J$ は $t=3,U=2,V=1$ における二座標比の Jacobian とする。
 定理\ref{thm:f2-five-centre-independent-symmetrizer}が全ての実窓の中心を排除する。
 この三例は同じコードの \texttt{--case scalar-exceptions} で再現する。
 \end{proof}
+
+\begin{proposition}[節点スカラー族の二つの二次体特殊値]
+\label{prop:f2-five-duality-node-scalar-quadratic}
+節点 $T=1,(1,1)$ の固有二根チャートで
+\[
+ r=1,\quad\tau=2,\quad\{\alpha,\beta\}=\{0,1\},\quad
+ \Lambda=\langle u^2+1,u\rangle,\qquad
+ G=\lambda I_2,\quad 2\lambda^2=1
+\]
+とする。この二つの五切断データは、いずれの射影中心でも実窓を与えない。
+\end{proposition}
+\begin{proof}
+$\mathbb Q(\sqrt2)$ 上で $\lambda=\sqrt2/2$ を取る。
+二次体上で各核ベクトルの最初の非零成分を一に正規化すると、中心 $e_0$ で
+\[
+ \det L(e_0)=\frac{-2136+1507\sqrt2}{93248}\ne0
+\]
+である。普通の二次関係作用素は階数三十六、
+定数対称化作用素は階数十六であり、
+四本の普通の核から作る行列式は百十九単項式を持つ八次斉次式である。
+$t=3,U=2,V=1$ における二座標比の Jacobian は
+$(928-85\sqrt2)/1519\ne0$ である。
+
+素イデアル $(1009,\sqrt2-439)$ で全係数の分母は可逆であり、
+\[
+ (x_0,x_1,x_2,x_3)
+ =(486,339,923,715)v+(563,348,210,91)
+\]
+を代入した還元は
+\[
+ h(v)=974v^8+709v^7+990v^6+835v^5+569v^4
+       +38v^3+183v^2+392v+986
+\]
+となる。この $h$ も
+$v^{1009^8}\equiv v\pmod h$ および
+$\gcd(h,v^{1009^4}-v)=1$ を満たす。
+先頭係数 $974\ne0$ と併せ、
+命題\ref{prop:f2-five-duality-node-jordan-quadratic}の証明と同じ
+次数保存、Gauss の補題、有理パラメータ表示の基礎体拡大により、
+元の八次行列式は絶対既約である。
+従って生成加群の同定と内在的双対性の障害が適用でき、
+正の値の全中心が排除される。共役により負の値も排除される。
+
+計算は \texttt{--case scalar-quadratic}、または
+\path{analyze_quadratic_scalar_node()} で再現する。
+二次体の係数演算と検証手順は Jordan の検査と共通であり、
+接合行列の非対角成分と有限体の小証明書だけを別に指定する。
+\end{proof}

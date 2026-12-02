@@ -1,0 +1,298 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{指定スカラー接合直線の一様排除}
+\label{sec:f2-joint-scalar-uniform}
+
+\S\ref{sec:f2-joint-polar-scalar-family}と同じ幾何データ
+$r=1,\tau=2$、残根$0,1$、
+$\Lambda=\langle u^2+1,u\rangle$を固定し、
+共同同定だけを$G_\lambda=\lambda I_2$と動かす。
+本節では同節に残った有限例外も処理する。
+他の中心母数やジェット係数を動かしたスカラー層全体についての主張ではない。
+
+\begin{theorem}\label{thm:f2-joint-scalar-uniform}
+標数零の代数閉体上で、上の指定データを持つ
+節点$T=1,(1,1)$型は全ての$\lambda\ne0$について、
+尖点$j=d=1$型は全ての$\lambda$について、
+被約四辺有限・整反対八次・余因子横断次数十七の
+標準Frobenius窓を与えない。
+\end{theorem}
+
+全極化核の二次小行列式を直接調べる代わりに、負切断の入力直線で商を取り、
+商上の唯一の階数一線と、その線の持上げを分けて調べる。
+前段は$84\times21$または$84\times28$の行列、後段は$34\times3$の行列になる。
+
+\subsection{商の階数一線と線型持上げ障害}
+
+\begin{lemma}[商空間の階数一線と線型持上げ障害]
+\label{lem:f2-scalar-projected-support}
+$k$を標数零の体、$R,C,W$を有限次元$k$空間、
+$E\subset C$を二次元部分空間とする。
+線型写像$Z:R\otimes C\to W$に対して
+\[
+ V=\ker Z,\qquad J=V\cap(R\otimes E),\qquad
+ \pi:C\longrightarrow C/E,\qquad
+ \overline V=(1_R\otimes\pi)(V)
+\]
+と置く。$0\ne b\in R$、$0\ne q\in C/E$が存在して
+\begin{equation}\label{eq:f2-scalar-projected-square}
+ \ker\!\left(\mu_{\overline V}:\operatorname{Sym}^2\overline V
+       \longrightarrow\bigwedge^2R\otimes\bigwedge^2(C/E)\right)
+              =k(b\otimes q)^2
+\end{equation}
+が成り立つとする。このとき$\overline V$内の非零階数一テンソルは
+$k(b\otimes q)\setminus\{0\}$だけである。
+さらに三次元空間$\pi^{-1}(kq)$上の写像
+\begin{equation}\label{eq:f2-scalar-linear-lift}
+ \Gamma_b:\pi^{-1}(kq)\longrightarrow W,\qquad
+                         c\longmapsto Z(b\otimes c)
+\end{equation}
+が単射なら、$V$内の全ての階数一テンソルは$R\otimes E$に属する。
+
+持上げの存在は線型条件でも表せる。
+$(1_R\otimes\pi)(p)=b\otimes q$となる$p\in V$と、
+$\pi(f)=q$となる$f\in C$を選び、
+$p_E=p-b\otimes f\in R\otimes E$と置く。
+$b\otimes q$に写る階数一テンソルが$V$に存在することは
+\begin{equation}\label{eq:f2-scalar-affine-lift-obstruction}
+                         p_E\in J+(b\otimes E)
+\end{equation}
+と同値であり、この障害類は$p,f$の選択に依存しない。
+\end{lemma}
+\begin{proof}
+階数一の$0\ne u\in\overline V$には$\mu_{\overline V}(u^2)=0$が成り立つ。
+\eqref{eq:f2-scalar-projected-square}より$u^2\in k(b\otimes q)^2$であり、
+$\overline V/k(b\otimes q)$への射影で$\overline u^2=0$となるので
+$u\in k(b\otimes q)$を得る。
+
+次に$0\ne a\otimes c\in V$、$c\notin E$と仮定する。
+その像$a\otimes\pi(c)$は非零階数一なので、非零定数倍を吸収すると
+$a=b$、$\pi(c)\in kq\setminus\{0\}$とできる。
+従って$c\in\pi^{-1}(kq)\setminus\{0\}$かつ$\Gamma_b(c)=0$となり、
+単射性に反する。この証明は任意の体拡大後にも成立する。
+
+最後に、$b\otimes q$に写る$V$の元は$p+j$、$j\in J$を尽くす。
+これが階数一なら、その$R$因子は$b$に比例するので
+$p+j=b\otimes(f+e)$、$e\in E$と書ける。
+従って$p_E+j=b\otimes e$であり、
+\eqref{eq:f2-scalar-affine-lift-obstruction}と同値になる。
+$p$の変更は$J$、$f$の変更は$E$に属する差を与えるので、
+$[p_E]\in(R\otimes E)/(J+b\otimes E)$は選択に依存しない。
+\end{proof}
+
+\paragraph{全母数で有効な商と分裂。}
+五入力の双対空間$C$を行ベクトルで表し、
+\[
+ B=(\beta,\gamma,2\gamma,0,0),\qquad
+ D=(0,0,0,\delta,-1)
+\]
+と置く。係数は
+\[
+\begin{array}{c|ccc}
+ &\beta&\gamma&\delta\\\hline
+ \text{節点}&1+8\lambda&2&\frac12-3\lambda\\
+ \text{尖点}&1+2\lambda&4&\frac{3+2\lambda}{4}
+\end{array}
+\]
+である。負切断上の五切断の係数二行は$B+2D,-B-D$なので、
+その入力像直線に対応する二平面は$E=\langle B,D\rangle$である。
+商と$q$の持上げを
+\[
+ P=\begin{pmatrix}
+ 1&0&0\\-\beta/\gamma&-2&0\\0&1&0\\0&0&1\\0&0&\delta
+ \end{pmatrix},\qquad
+ \pi(c)=cP,\qquad q=(0,0,1),\qquad f=(0,0,0,1,0)
+\]
+で与える。$P$には定数の単位小行列があり、
+$\ker P=E$、$fP=q$、$\pi^{-1}(kq)=\langle B,D,f\rangle$は全母数で成立する。
+分母$\gamma=2,4$は定数なので、ここから例外母数は生じない。
+従って\eqref{eq:f2-scalar-linear-lift}の行列は
+\[
+       \Gamma_b=Z[\,b\otimes B\mid b\otimes D\mid b\otimes f\,]
+\]
+である。
+
+\subsection{多項式枠と小行列式の証明書}
+
+五切断と旧核は\S\ref{sec:f2-joint-polar-scalar-family}の式を使う。
+その一次関係四本の枠を$L$、十対称積を$\mathcal S$とする。
+対称二次係数作用素$\mathsf A$は$216\times150$行列である。
+十対称積と残余八本を列に持つ$150\times18$行列を$\mathsf K$と書く。
+節点の残余第一ベクトルだけは、下記の一様証明書に記した多項式ベクトルへ置き換える。
+置換後の全十八本について$\mathsf A\mathsf K=0$を検査し、
+同じ八本のHessianから以後の作用素を作る。
+置換前の核枠や極化階数の証明書を無条件に転用しない。
+この選択では$\lambda=2$が枠の例外になるので、この値は個別ファイバーで扱う。
+
+$\mathcal D(C)=CL^{\mathsf t}+LC^{\mathsf t}$の
+$50\times16$係数行列と、$34\times50$の多項式行列$T$に対し
+\[
+ T\mathcal D=0,\qquad T\,\partial\mathcal S=0,\qquad
+ Z=T R_\partial
+\]
+を恒等式として検査する。
+$Z$は$34\times40$行列で、$R_\partial$には置換後の八残余を使う。
+保存された低次数の極化枠を$\mathsf F$とすると
+\[
+ Z\mathsf F^{\mathsf t}=0,\qquad
+ \mathsf F\in
+ \begin{cases}
+ \operatorname{Mat}_{10\times40}(\mathbb Q[\lambda]),&\text{節点},\\
+ \operatorname{Mat}_{11\times40}(\mathbb Q[\lambda]),&\text{尖点}
+ \end{cases}
+\]
+である。これらは全ての係数に対する多項式恒等式である。
+
+次表の多項式が非零なら、指定した最大小行列式集合に共通零がなく、
+表示した階数下界が成り立つ。多項式は零点集合の上界を表し、
+真の階数跳躍と枠の退化を同一視しない。
+\begin{center}
+\small
+\begin{tabular}{lccl}
+\hline
+作用素&階数&節点の例外多項式&尖点の例外多項式\\
+\hline
+$\mathsf K$&18&$\lambda(\lambda-1)(\lambda-2)$&$\lambda(2\lambda+3)$\\
+$\mathsf A$&132&$\lambda(4\lambda+1)$&$\lambda(\lambda+2)$\\
+$\mathcal D$&16&$\lambda-1$&$\lambda$\\
+$T$&34&$\lambda(\lambda-1)$&$1$\\
+$\mathsf F$&10,11&$\lambda-1$&$1$\\
+$Z$&30,29&$\lambda(\lambda-1)(2\lambda+1)(4\lambda+1)$&
+ $\lambda(\lambda+2)(2\lambda+5)$\\
+$Z|_{R\otimes E}$&12&
+ $\lambda(\lambda-2)(\lambda^2-1)(4\lambda+1)$&$\lambda(\lambda+2)$\\
+\hline
+\end{tabular}
+\end{center}
+五切断枠、負切断の二平面、一次関係四本とその作用素の階数は全母数で一定である。
+表の$\mathsf K$と$\mathsf F$の独立性、および表示した消滅恒等式が
+$\mathsf A,Z$の階数上界を与える。
+$Z|_{R\otimes E}$についても函数体上で四本の独立な多項式核を作り、
+十三次小行列式が恒等的に零であることを得る。
+従って表の開集合上で
+\[
+ \mathcal K=\mathcal S\oplus R,\quad \dim R=8,\qquad
+ \dim V=10\ \text{または}\ 11,\qquad \dim J=4
+\]
+となり、$\dim\overline V=6$または$7$である。
+核の次元が増える特殊値でこれらの分解を仮定していない。
+
+\paragraph{商の二次小行列式。}
+$\mathsf F$の各行を$8\times5$テンソルに戻し、
+零始まりの添字$0,4,5,7,8,9$、尖点ではさらに$10$を選ぶ。
+右から$P$を掛けた六本または七本を$q_1,\ldots,q_m$とする。
+全二次小行列式の係数行列$M_{\overline V}$は
+$84\times21$（節点）または$84\times28$（尖点）である。
+特殊化で零になる行も、行の添字を固定したまま保持する。
+
+多項式座標$a=(a_1,\ldots,a_m)$と八成分ベクトル$b$を作り、
+各座標の最大公約因子を除いた上で
+\[
+ M_{\overline V}(a_i a_j)_{i\le j}=0,\qquad
+           \sum_i a_iq_i=h\,b\otimes(0,0,1)
+\]
+を検証する。$a,b$の成分の最大公約因子は一なので、
+いずれも各ファイバーで非零である。
+一方、選択minorの最大公約因子から
+\[
+       \operatorname{rk}M_{\overline V}
+                     =\binom{m+1}{2}-1=20\ \text{または}\ 27
+\]
+を得る。この下界は$q_1,\ldots,q_m$の独立性も保証する。
+もしそれらの張る空間が$m-1$次元以下なら、二次式の像の次元は
+$\binom m2$以下となり、この下界に達しない。
+従って$q_i$は$\overline V$全体の枠であり、
+$a\ne0$から上の和も非零、特に$h\ne0$となる。
+これで\eqref{eq:f2-scalar-projected-square}が特殊化後にも成立する。
+内容因子$h$を除いたことから別の未確認な例外を落としてはいない。
+
+節点と尖点について、商のminorと持上げのminorの共通零を含む多項式は
+\begin{align*}
+ F_{\rm n}
+  &=\lambda(\lambda-2)(\lambda-1)(\lambda+1)
+       (2\lambda-1)(2\lambda+1)(4\lambda+1)
+       (49\lambda-47)(2\lambda^2-1),\\
+ F_{\rm c}
+  &=\lambda(\lambda+2)(2\lambda-1)(2\lambda+3)(2\lambda+5)(4\lambda-1).
+\end{align*}
+具体的には、$M_{\overline V}$に対して三つの選択最大小行列式を用い、
+$\Gamma_b$に対して高々四十個の三次小行列式を用いる。
+後者の最大公約因子は非零有理数倍を除いて
+\[
+ \lambda^5(\lambda-1)^3\quad\text{（節点）},\qquad
+ \lambda^6(2\lambda+3)^3\quad\text{（尖点）}
+\]
+である。上流の表の例外も全て$V(F_{\rm n})$または$V(F_{\rm c})$に入る。
+従ってそれぞれの補集合では前補題から全階数一テンソルが$R\otimes E$に支えられる。
+
+選択行列式は次数上界付きの有理数補間で厳密に再構成する。
+行ごとの最大次数の和と列ごとの最大次数の和の小さい方は、
+Leibniz展開から行列式次数の上界である。
+その上界より一つ多い相異なる有理母数での値は多項式を一意に定める。
+これは階数の標本観察ではなく、多項式恒等式の有限な厳密計算である。
+単位係数の掃き出しは$\mathbb Q[\lambda]$上で可逆なので、
+その後の小さい行列のminorを用いても零点集合の証明は保たれる。
+
+\subsection{全有限例外の補完}
+
+\begin{proof}[定理\ref{thm:f2-joint-scalar-uniform}の証明]
+節点では$F_{\rm n}\ne0$、尖点では$F_{\rm c}\ne0$の開集合上で、
+残余が非零の降下行列の中心は負切断の入力像直線に属する。
+これは自由な四入力の中心になれない。
+残余が零なら行列は十対称積に属し、
+$N=LAL^{\mathsf t}$の行列式は四次式の平方の定数倍となる。
+いずれも実窓の必要条件に反する。
+
+残る有理母数を次表の通り処理する。
+「全核支持」は各特殊値の全二次核と全極化核を再計算した上で、
+補題\ref{lem:f2-joint-polar-support-on-input-line}を適用することを表す。
+\begin{center}
+\begin{tabular}{lll}
+\hline
+型&母数&排除方法\\
+\hline
+節点&$1,-1,2,1/2,-1/4,47/49$&全核支持\\
+節点&$-1/2$&内在的双対性\\
+尖点&$0,-2,-3/2,1/2$&全核支持\\
+尖点&$-5/2,1/4$&内在的双対性\\
+\hline
+\end{tabular}
+\end{center}
+節点$\lambda=0$は共同同定が非可逆であり、この節点チャートの許容母数でない。
+節点$-1/4$、尖点$-2$では対称二次核の次元が十八から十九へ増えるので、
+増えた全核を使うことが必要である。
+節点$-1$では負切断支持部分の次元も増え、一般母数の$J$の四本枠を流用しない。
+$47/49$などの選択minorの例外を、幾何的な階数跳躍だとは主張しない。
+
+有理数の内在的双対性三例は
+命題\ref{prop:f2-five-duality-scalar-exceptions}である。
+商の小行列式を利用した支持判定がこれらの特殊値でも成立すると仮定せず、
+一つの可逆中心で普通の二次核から生成加群を同定し、
+可逆定数対称化が存在しないことから全中心を排除する。
+
+残る節点の二母数$2\lambda^2=1$は
+命題\ref{prop:f2-five-duality-node-scalar-quadratic}による。
+$\mathbb Q(\sqrt2)$上で一方の母数の双対性障害を厳密に確かめ、
+他方は体の共役で得る。
+有限体上の既約八次切断を用いる行列式既約性の証明書も同命題に含まれる。
+以上で$F_{\rm n}$と$F_{\rm c}$の全零点を処理した。
+\end{proof}
+
+\paragraph{再現資産と適用範囲。}
+本節の一様証明の入口は
+\path{computations/verify_cubic_cone_genus_two_joint_scalar_uniform.py}である。
+元の四一次関係と八残余には
+\path{computations/cubic_cone_genus_two_joint_polar_scalar_data.json}を再利用し、
+低次数の極化核枠、零化子、節点の残余第一ベクトルの置換だけを
+\path{computations/cubic_cone_genus_two_joint_scalar_uniform_data.json}に置く。
+商と線型持上げの再構成は
+\path{computations/cubic_cone_genus_two_scalar_projection.py}、
+厳密な行列式補間はJordan族の検証コードを共用する。
+作業用キャッシュや巨大な展開済み行列式は入力に含まない。
+
+\texttt{--opens-only}は開集合の証明だけを検査するための指定であり、
+この実行だけを全母数の検証として扱わない。
+既定の実行は全有限例外と二次体上の二母数まで再計算する。
+結論は他の幾何母数を固定した二本のスカラー直線の排除である。
+一般共同行列、動く幾何データ、同母数・重根・近接・無限遠の未被覆枝や、
+全次数AS条件の完全分類は残る。

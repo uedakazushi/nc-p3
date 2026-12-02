@@ -113,8 +113,8 @@ def analyze(kind, gluing=None, name='generic'):
     }
 
 
-def analyze_quadratic_jordan_node():
-    """Exclude both nodal Jordan parameters 2*lambda**2=1, exactly.
+def _analyze_quadratic_node(off_diagonal):
+    """Common exact check for scalar and Jordan 2*lambda**2=1 data.
 
     Compute at sqrt(2)/2 over its quadratic number field.  Conjugation
     gives the negative parameter.  The prime (1009, sqrt(2)-439) and an
@@ -123,8 +123,19 @@ def analyze_quadratic_jordan_node():
     """
     import flint
 
+    assert off_diagonal in (0, 1)
     sqrt2 = sp.sqrt(2)
     field = sp.QQ.algebraic_field(sqrt2)
+    family = 'jordan' if off_diagonal else 'scalar'
+    certificate = ({
+        'centre_determinant': (-72079+50979*sqrt2)/150622,
+        'slopes': [327, 3, 516, 139], 'intercepts': [684, 267, 343, 304],
+        'coefficients': [368, 304, 256, 289, 216, 728, 3, 33, 863],
+    } if off_diagonal else {
+        'centre_determinant': (-2136+1507*sqrt2)/93248,
+        'slopes': [486, 339, 923, 715], 'intercepts': [563, 348, 210, 91],
+        'coefficients': [986, 392, 183, 38, 569, 835, 990, 709, 974],
+    })
 
     def field_matrix(matrix):
         return matrix.to_DM(extension=True).convert_to(field)
@@ -154,7 +165,7 @@ def analyze_quadratic_jordan_node():
     parameter = sqrt2/2
     f = ((a0+a1*t)*U**2+(b0+b1*t+b2*t**2+b3*t**3)*U*V
          +t*(d0+d1*t+d2*t**2+d3*t**3)*V**2)
-    equations = [b3-parameter*b0-d0, d3-parameter*d0,
+    equations = [b3-parameter*b0-off_diagonal*d0, d3-parameter*d0,
                  f.subs({t: 2, U: 0, V: 1}),
                  f.subs({t: 2, U: 1, V: 1}),
                  d0+d1+d2+d3-a0-a1]
@@ -179,7 +190,7 @@ def analyze_quadratic_jordan_node():
     centre_index = 0
     centre_matrix = sp.Matrix(4, 4, lambda i, j: linear_basis[j][5*i+centre_index])
     centre_determinant = field.to_sympy(field_matrix(centre_matrix).det())
-    assert centre_determinant == (-72079+50979*sqrt2)/150622
+    assert centre_determinant == certificate['centre_determinant']
     assert centre_determinant != 0
     input_indices = [1, 2, 3, 4]
 
@@ -215,7 +226,7 @@ def analyze_quadratic_jordan_node():
     # All rational denominators are units at this split, unramified prime.
     prime, sqrt2_mod_prime = 1009, 439
     assert sp.isprime(prime) and sqrt2_mod_prime**2 % prime == 2
-    slopes, intercepts = [327, 3, 516, 139], [684, 267, 343, 304]
+    slopes, intercepts = certificate['slopes'], certificate['intercepts']
     lines = [flint.nmod_poly([b, a], prime) for a, b in zip(slopes, intercepts)]
     specialized = flint.nmod_poly([0], prime)
     denominator_count = 0
@@ -235,7 +246,7 @@ def analyze_quadratic_jordan_node():
             term *= line**exponent
         specialized += term
     coefficients = [int(q) for q in specialized.coeffs()]
-    assert coefficients == [368, 304, 256, 289, 216, 728, 3, 33, 863]
+    assert coefficients == certificate['coefficients']
     assert specialized.degree() == determinant.total_degree() == 8
     variable = flint.nmod_poly([0, 1], prime)
     fourth = variable.pow_mod(prime**4, specialized)
@@ -255,7 +266,8 @@ def analyze_quadratic_jordan_node():
     assert jacobian_value == (928-85*sqrt2)/1519 and jacobian_value != 0
 
     return {
-        'kind': 'node', 'name': 'jordan_quadratic', 'coefficient_field': 'QQ(sqrt(2))',
+        'kind': 'node', 'name': family+'_quadratic', 'coefficient_field': 'QQ(sqrt(2))',
+        'off_diagonal': off_diagonal,
         'parameter': 'sqrt(2)/2', 'conjugate_parameter': '-sqrt(2)/2',
         'centre': [1, 0, 0, 0, 0], 'input_indices': input_indices,
         'linear_coefficient_shape': [24, 20],
@@ -273,20 +285,30 @@ def analyze_quadratic_jordan_node():
             'fourth_Frobenius_remainder_ascending': [int(q) for q in fourth.coeffs()],
             'eighth_Frobenius_remainder_ascending': [int(q) for q in eighth.coeffs()],
             'fourth_Frobenius_gcd_degree': 0,
-            'leading_coefficient': 863,
+            'leading_coefficient': coefficients[-1],
         },
         'image_dimension_test': {'t': 3, 'U': 2, 'V': 1, 'Jacobian': str(jacobian_value)},
         'constant_symmetrizer_shape': [60, 16],
         'constant_symmetrizer_rank_certificate': symmetrizer_certificate,
         'constant_symmetrizer_dimension': 0,
-        'conclusion': 'Both conjugate nodal Jordan parameters admit no symmetric integral octic presentation at any admissible actual-window centre.',
+        'conclusion': 'Both conjugate nodal '+family+' parameters admit no symmetric integral octic presentation at any admissible actual-window centre.',
     }
+
+
+def analyze_quadratic_jordan_node():
+    """Exclude G=[[lambda,1],[0,lambda]] at both roots of 2*lambda**2=1."""
+    return _analyze_quadratic_node(1)
+
+
+def analyze_quadratic_scalar_node():
+    """Exclude G=lambda*I at both roots of 2*lambda**2=1."""
+    return _analyze_quadratic_node(0)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kind', choices=('node', 'cusp', 'all'), default='all')
-    parser.add_argument('--case', choices=('generic', 'jordan-quarter', 'jordan-quadratic',
+    parser.add_argument('--case', choices=('generic', 'jordan-quarter', 'jordan-quadratic', 'scalar-quadratic',
                                            'scalar-exceptions', 'all'), default='all')
     parser.add_argument('--json', type=Path)
     args = parser.parse_args()
@@ -303,8 +325,13 @@ def main():
                                   ('cusp', sp.Rational(1, 4), 'scalar_cusp_quarter')]:
             if args.kind in (kind, 'all'):
                 cases.append((kind, [value, 0, 0, value], name))
-    quadratic_case = args.case in ('jordan-quadratic', 'all') and args.kind in ('node', 'all')
-    assert cases or quadratic_case, 'The Jordan-quarter case is cuspidal; Jordan-quadratic is nodal.'
+    quadratic_cases = []
+    if args.kind in ('node', 'all'):
+        if args.case in ('jordan-quadratic', 'all'):
+            quadratic_cases.append(analyze_quadratic_jordan_node)
+        if args.case in ('scalar-quadratic', 'all'):
+            quadratic_cases.append(analyze_quadratic_scalar_node)
+    assert cases or quadratic_cases, 'Jordan-quarter is cuspidal; the two quadratic-field cases are nodal.'
     for kind, gluing, name in cases:
         result = analyze(kind, gluing, name)
         results.append(result)
@@ -312,8 +339,8 @@ def main():
             'kind', 'name', 'centre', 'centre_determinant', 'ordinary_quadratic_shape',
             'determinant_degree', 'determinant_monomials', 'image_dimension_test',
             'constant_symmetrizer_shape', 'constant_symmetrizer_dimension')}, ensure_ascii=False), flush=True)
-    if quadratic_case:
-        result = analyze_quadratic_jordan_node()
+    for quadratic_case in quadratic_cases:
+        result = quadratic_case()
         results.append(result)
         print(json.dumps({key: result[key] for key in (
             'kind', 'name', 'centre', 'centre_determinant', 'ordinary_quadratic_shape',

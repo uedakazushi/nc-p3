@@ -111,11 +111,13 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 [共通因子三切断の障害](../sections/sectional_seventeen_cubic_cone_genus_two_joint_common_factor.tex)は、五変数多項式環上のKoszul関係と実中心での一次関係行列の可逆性を組み合わせる。固有二根chartの接合固有方向と残根の整合層を全母数で排除する。必要な外部一般論はなく、三つの共通因子切断・接合行列の共役・二重中心平面の変換を同名verifyで厳密確認した。rootと独立担当が論理を点検した。有限標本による族の認定ではなく、全分類・形式化・新規性確認でもない。
 
-[スカラー直線の支持安定性](../sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_scalar.tex)は、二次minorの双対核の等号から全階数一テンソルの支持を制御する。指定幾何データの各scalar直線で非空稠密minor開集合を除き、有限例外は保持する。小さな多項式核枠から全恒等式・函数体階数・λ=2の支持を再構成する。全scalar層・境界・新規性は未確認。
+[スカラー直線の支持安定性](../sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_scalar.tex)は、二次minorの双対核の等号から全階数一テンソルの支持を制御する。指定幾何データの各scalar直線で非空稠密minor開集合を除く。この補題に残る有限例外は下記の一様排除で全て処理する。小さな多項式核枠から全恒等式・函数体階数・λ=2の支持を再構成する。全scalar層・境界・新規性は未確認。
 
 [射影中心に依存しない双対性](../sections/sectional_seventeen_cubic_cone_genus_two_joint_projection_duality.tex)では、五入力と旧核から実際に生成されるS加群を固定し、Ext²_S(M,S(-3))と一中心のExt¹_R(M,R(-2))を同定する。一つの確認済み整八次表示の定数対称化方程式が全実中心を判定する。一般の自己双対性と対称自由解消の対応はBeauville, Determinantal hypersurfaces, Theorem B, 印刷pp44–45（著者PDF https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf, PDF pp5–6）を2026-12-02に一次確認した既知入力であり、本稿固有の加群・中心変更・16未知数判定への適用と区別する。固定cusp Jordan λ=1/4の排除はこの判定の新しい本稿内適用。本文の直接証明、通常二次関係・既約行列式・Jacobian・対称化階数を厳密に検算し、形式化と先行関係の全確認は未了。
 
 [固定Jordan直線の一様排除](../sections/sectional_seventeen_cubic_cone_genus_two_joint_jordan.tex)は、両型の固定幾何データについて全許容母数を覆う。多項式核の全恒等式、選択最大minorのgcd、次数上界付き有理補間を使う。核が増すnode−1/4・cusp−2も全特殊核を再計算し、node2λ²=1は上記内在的双対性で除く。後者の既約性はQQ(√2)の良い素数1009で次数8を保つ直線切断と二つのFrobenius剰余で証明する。有限体の標本階数を一般母数の上界に使わない。他の幾何母数を動かすJordan層、境界、全分類は未解決。
+
+[固定スカラー直線の一様排除](../sections/sectional_seventeen_cubic_cone_genus_two_joint_scalar_uniform.tex)は両型の全許容λを覆う。商の階数一線の一意性を84×21/28の二次minor写像で確認し、34×3の線型持上げの単射性で入力線外の支持を除く。node残余R0の置換後に全係数恒等式と階数を再確認する。核が十九次元に増す特殊値は全核で扱い、node2λ²=1は二次体上の内在的双対性で排除する。既存の47KB関係データに126KBの低次数枠等を追加し、Jordanの厳密minor補間を共用する。全280行のminor計算による代替検算の再生成法も研究ノートに残すが、大きな中間結果は入力にしない。固定した四直線の全排除と、幾何母数を動かす層・全AS分類の未解決を区別する。
 
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 
