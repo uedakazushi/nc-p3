@@ -119,6 +119,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 [固定スカラー直線の一様排除](../sections/sectional_seventeen_cubic_cone_genus_two_joint_scalar_uniform.tex)は両型の全許容λを覆う。商の階数一線の一意性を84×21/28の二次minor写像で確認し、34×3の線型持上げの単射性で入力線外の支持を除く。node残余R0の置換後に全係数恒等式と階数を再確認する。核が十九次元に増す特殊値は全核で扱い、node2λ²=1は二次体上の内在的双対性で排除する。既存の47KB関係データに126KBの低次数枠等を追加し、Jordanの厳密minor補間を共用する。全280行のminor計算による代替検算の再生成法も研究ノートに残すが、大きな中間結果は入力にしない。固定した四直線の全排除と、幾何母数を動かす層・全AS分類の未解決を区別する。
 
+[実窓仮定による任意中心の双対性](../sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_geometry.tex)は、既存の生成S加群の同定・自己双対性とCM性から、任意の可逆一次中心で純二次表示を導く。検査中心のdetNがFの冪でも、随伴行列のS均衡対合の値域が捩れなし階数一であることから必要対称化を得る。これは必要条件であり、重複射影について逆向きの十分性を主張しない。一般の自己双対性の背景は上記Beauville一次資料と区別する。rootと独立担当が証明を監査した。[動くaの四系列](../sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_duality.tex)の全係数恒等式と元の指定小行列式はQQ(lambda,a)上で再生成した。三つの特殊スカラーλ線は全a≠0で排除し、例外a値では全核を組み直す。固定基底を保つ明示座標群の二不変量I,Jは直接計算であり、全残余座標群やindexed同型の分類とは区別する。新規性・形式化は未確認。
+
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 
 ## 有限辺の補完縮約と第二反復の校正

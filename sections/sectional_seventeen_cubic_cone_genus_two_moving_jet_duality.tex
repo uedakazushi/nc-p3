@@ -1,0 +1,62 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{動く二重中心平面に対する普通の二次関係の障害}
+\label{sec:f2-moving-jet-duality-open}
+
+幾何データを $r=1,\tau=2$、残根 $0,1$、
+$\Lambda_a=\langle u^2+a,u\rangle$、$a\ne0$ とし、
+共同行列を $\lambda I_2$ または
+$\left(\begin{smallmatrix}\lambda&1\\0&\lambda\end{smallmatrix}\right)$ とする。
+節点では $\lambda\ne0$、尖点では任意の $\lambda$ を許す。
+五切断には共通の係数表示
+\path{computations/cubic_cone_genus_two_moving_jet.py}を使う。
+その枠は $a\ne0$ の全域で有効である。
+
+\begin{proposition}[普通の二次関係による四系列の開集合排除]
+\label{prop:f2-moving-jet-duality-open}
+上の四系列それぞれに、非零多項式 $d,D\in\mathbb Q[\lambda,a]$ があり、
+$a dD\ne0$ の全パラメータで実窓は存在しない。
+ここで $d$ は共通枠の中心 $c=(0,1,0,0,0)$ における一次関係行列式、
+$D$ は下記の四本の普通の二次関係から作る定数対称化作用素の
+指定された十六次小行列式である。
+四つの $d,D$ と小行列式の行・列は
+\path{computations/cubic_cone_genus_two_moving_jet_duality_certificate.json}
+に定める。これらの多項式の零集合は本命題だけでは排除しない。
+\end{proposition}
+\begin{proof}
+五切断と旧核から $24\times20$ の全一次係数行列を作る。
+$\mathbb Q(\lambda,a)$ 上の核は四次元であり、その多項式枠の全係数恒等式を確認する。
+上記の中心における $4\times4$ 行列式を $d$ とする。
+中心を消去した四入力と旧核に対する普通の二次係数行列は $54\times40$ であり、
+その核から四本の多項式関係を選ぶ。
+四本それぞれについて全五十四係数の消滅を $\mathbb Q[\lambda,a]$ 上で確認する。
+それらを列とする $N$ から、$T\mapsto TN-N^{\mathsf t}T^{\mathsf t}$ の
+$60\times16$ 係数行列を作り、指定した十六次小行列式 $D\ne0$ を厳密に求める。
+従って $dD\ne0$ では系\ref{cor:f2-five-arbitrary-relations-full-rank-obstruction}を適用できる。
+核の上界は全係数恒等式、階数の下界は元の係数行列の小行列式で確認する。
+有理係数による標本値だけから一般パラメータへの結論を得ていない。
+\end{proof}
+
+スカラー二系列では中心行列式は特に
+\[
+\begin{aligned}
+ d_{\mathrm n}&=-8a\lambda(\lambda-1)(4\lambda-3)
+                         (8\lambda^2+4\lambda-5),\\
+ d_{\mathrm c}&=512a\lambda(6\lambda+7)(2\lambda^2+7\lambda+1)
+\end{aligned}
+\]
+となる。Jordan 二系列の式と、各系列の $D$ の完全な因数分解は証明書に置く。
+再現コードは
+\path{computations/verify_cubic_cone_genus_two_moving_jet_duality.py}であり、
+五切断の原始条件から関係式と全小行列式を再生成する。
+多項式核の共通計算は
+\path{computations/cubic_cone_genus_two_bivariate_kernel.py}を使う。
+有限個の点で得た階数を上界として用いず、多項式核恒等式を直接検査する。
+
+この証明に普通の二次関係空間が全母数で四次元となるという追加仮定はない。
+その次元と純二次表示は、実窓が存在すると仮定したときに
+定理\ref{thm:f2-five-hypothetical-window-symmetrizer}から従う。
+計算に用いた四本は、特殊値で全関係を張らなくても、
+定数対称化作用素が全列階数を保つ限り排除に使える。
+検査中心での行列式の既約性や射影次数の個別検査も必要としない。
+極化による開集合と本節の開集合は異なるので、両者を併用して残余を狭める。

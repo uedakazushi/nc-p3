@@ -1,0 +1,189 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{実窓の存在仮定から得る任意の可逆中心の対称化障害}
+\label{sec:f2-five-hypothetical-window-duality}
+
+第\ref{sec:f2-five-projection-duality}節の内在的双対性は、
+確認済みの整八次表示から固定生成加群を同定して用いた。
+実窓の不存在を証明する用途では、実窓が存在すると仮定したときに得られる
+Cohen--Macaulay 性と Hilbert 級数を先に用いることができる。
+これにより、検査に用いる別の中心において、行列式の既約性や射影像の次数を
+あらかじめ証明する必要がなくなる。以下は必要条件による排除であり、
+任意の五切断データの表示の完全性を無条件に認定する主張ではない。
+
+\begin{lemma}[可逆な一次中心での純二次表示]
+\label{lem:f2-five-invertible-centre-pure-presentation}
+$S=k[Y_0,\ldots,Y_4]$ とし、$\mathsf M$ を次数零の四元で生成される
+三次元 Cohen--Macaulay 次数付き $S$ 加群とする。
+その Hilbert 級数が
+\[
+                 H_{\mathsf M}(t)=\frac{4(1-t^2)}{(1-t)^4}
+\]
+であると仮定する。
+$S=R[z]$、$R=\operatorname{Sym}W$、$\dim W=4$ と書け、
+四元の間に $zI-B(x)$ の形の一次関係があるとする。
+このとき $\mathsf M$ は同じ四元で $R$ 上も生成され、
+極小自由表示は
+\[
+        0\longrightarrow R(-2)^4\xrightarrow{N}R^4
+          \longrightarrow\mathsf M\longrightarrow0
+\]
+である。従って普通の二次関係の空間は正確に四次元であり、
+その任意の基底を列に持つ $N$ はこの表示を与え、$\det N\ne0$ である。
+\end{lemma}
+\begin{proof}
+$z$ の作用を $B$ で置き換えることを繰り返せば、$S$ 生成と $R$ 生成が一致する。
+特に $\mathsf M$ は有限生成 $R$ 加群で、Krull 次元は三である。
+$R$ の三つの一般一次式を $\mathsf M$ の斉次パラメータ系に取れる。
+この商は有限次元なので、同じ三式は $S$ 加群としてもパラメータ系であり、
+Cohen--Macaulay 性により正則列となる。
+従って $\operatorname{depth}_R\mathsf M=3$ で、
+正則環 $R$ 上の射影次元は一である。
+次数零の最小生成元は四個であるから、極小表示を
+$0\to\bigoplus_jR(-d_j)\to R^4\to\mathsf M\to0$ と書く。
+Hilbert 級数を比較すると
+\[
+                         \sum_jt^{d_j}=4t^2
+\]
+となり、主張を得る。単射な正方行列の行列式は非零である。
+\end{proof}
+
+\begin{theorem}[実窓仮定による全中心の必要対称化]
+\label{thm:f2-five-hypothetical-window-symmetrizer}
+五切断 $H$ と旧核四切断から定まる生成 $S$ 加群 $\mathsf M$ を考える。
+四本の一次関係の行列を $L(Y)$ とし、ある中心 $c$ で $\det L(c)\ne0$ とする。
+この五切断データが本研究の被約四辺有限・整反対八次の実窓を含むなら、
+$c$ での四入力 $W=\ker c$ と旧核との普通の二次関係は正確に四本である。
+その任意の基底から作る $4\times4$ 二次行列 $N$ について、
+可逆な定数行列 $T$ が
+\[
+                           TN=N^{\mathsf t}T^{\mathsf t}
+\]
+を満たす。
+
+従って $\det L(c)\ne0$ の検査用中心で、普通の二次核が四次元でない、
+その四本の行列式が零、または上の定数対称化の解空間が可逆行列を含まないなら、
+この五切断データの全ての実窓の中心が排除される。
+検査用中心の行列式の既約性や、その中心での射影像の整八次性は、
+この必要条件の追加仮定ではない。
+\end{theorem}
+\begin{proof}
+\paragraph{実窓からの加群の性質。}
+実窓の中心を $c_0$ とする。
+その対称二次表示と整八次の仮定から、
+補題\ref{lem:f2-five-one-centre-module-identification}と
+定理\ref{thm:f2-five-centre-independent-symmetrizer}の証明における
+一追加変数の解消を用いると、固定生成加群 $\mathsf M$ は
+三次元 Cohen--Macaulay $S$ 加群となる。
+その Hilbert 級数は前補題のものに等しく、
+\[
+ \mathsf M\simeq\mathsf D,
+ \qquad \mathsf D=\operatorname{Ext}^2_S(\mathsf M,S(-3))
+\]
+という次数零の $S$ 加群同型を持つ。
+また $\operatorname{Ann}_S\mathsf M$ は素イデアルであり、
+その支持の函数体上で $\mathsf M$ は階数一である。
+実際、$c_0$ の整八次座標環の函数体上で $\mathsf M$ は一次元であり、
+残る五番目の座標もこの一次元空間の有理スカラーとして作用する。
+
+検査中心 $c$ では一次関係を $zI-B$ と正規化できる。
+前補題を適用すれば、ここでも純二次表示 $N$ が得られる。
+一追加変数解消の双対は、この中心でも
+\[
+        \mathsf D\simeq\operatorname{coker}N^{\mathsf t}
+           \simeq\operatorname{Ext}^1_R(\mathsf M,R(-2))
+\]
+を与える。ここまでに検査中心の射影次数は使っていない。
+
+\paragraph{重複行列式を許した対合の対称性。}
+$\operatorname{Ann}_R\mathsf M=(F)$ と書く。
+入力は整な源上の函数として作用するので、このイデアルは高さ一の素イデアルである。
+純二次表示の台から、定数倍を除いて
+\[
+                              \det N=F^d
+\]
+と書ける。$d$ は正整数であり、この証明では $d=1$ を仮定しない。
+$A=R/(\det N)$ とすると、随伴行列による表示は一般にも
+\[
+ \operatorname{coker}N^{\mathsf t}
+       \simeq\operatorname{Hom}_A(\mathsf M,A(6)),
+ \qquad v\longmapsto\bigl(u\mapsto
+          v^{\mathsf t}\operatorname{adj}(N)u\bigr)
+\]
+を与える。これは第\ref{sec:f2-five-projection-duality}節の直接計算と同じであり、$\det N$ の被約性を要しない。
+
+$S$ 同型 $\mathsf M\to\mathsf D$ に対応する $R$ 双線型対合を $b$ とする。
+その値は、$F\mathsf M=0$ により
+\[
+       \operatorname{Ann}_A(F)=(F^{d-1})/(F^d)
+\]
+に入り、これは $R/(F)$ 上の捩れなし階数一加群である。
+また $BN=NC$ から $C\operatorname{adj}(N)=\operatorname{adj}(N)B$ を得る。
+従って随伴行列の対合に関して、Ext 側の $z$ 作用 $C^{\mathsf t}$ と
+$\mathsf M$ 側の作用 $B$ は互いに随伴である。
+これと $S$ 同型の線型性により、
+$b(su,v)=b(u,sv)$ が全ての $s\in S$ について成り立つ。
+$\operatorname{Frac}(R/(F))$ へ局所化すると、$S$ の像は有限次の体拡大 $E$ であり、
+$\mathsf M$ は $E$ 上一次元である。
+生成元 $m$ と $\alpha,\beta\in E$ に対して
+\[
+        b(\alpha m,\beta m)=b(m,\alpha\beta m)
+                           =b(\beta m,\alpha m)
+\]
+となる。値域の捩れなし性により、この対称性は全体に延びる。
+
+次数零の生成元と次数二の関係上へ同型を持ち上げると、
+定数行列 $T,T'$ を得て $T$ は可逆、$TN=N^{\mathsf t}T'$ となる。
+対合の対称性は
+$T^{\mathsf t}\operatorname{adj}(N)=\operatorname{adj}(N)^{\mathsf t}T$
+を $A$ 上で与える。
+両辺の次数は六、$\det N$ の次数は八なので、この等式は $R$ 上でも成立する。
+一方、持上げの等式から
+$\operatorname{adj}(N)^{\mathsf t}T=T'\operatorname{adj}(N)$ を得る。
+$R$ の函数体上で随伴行列を可逆として消去すれば $T'=T^{\mathsf t}$ となる。
+これで必要条件が証明された。
+\end{proof}
+
+\begin{corollary}[任意の四本の関係による全列階数障害]
+\label{cor:f2-five-arbitrary-relations-full-rank-obstruction}
+前定理と同じ五切断データと、$\det L(c)\ne0$ の中心を考える。
+この中心の四入力と旧核に対する\emph{任意の}四本の普通の二次ベクトル関係を、
+$4\times4$ 行列 $N$ の列に並べる。
+それらが全関係を張ることや、一次独立であることは仮定しない。
+線型作用素
+\[
+ \Sigma_N:\operatorname{Mat}_4(k)\longrightarrow
+     \operatorname{Skew}_4(k)\otimes\operatorname{Sym}^2W,
+ \qquad T\longmapsto TN-N^{\mathsf t}T^{\mathsf t}
+\]
+の $60\times16$ 係数行列が階数十六なら、実窓は存在しない。
+従って族上では、四本の関係の全係数恒等式、$\det L(c)\ne0$、
+および $\Sigma_N$ の非零な十六次小行列式だけでも一様排除を証明できる。
+\end{corollary}
+\begin{proof}
+実窓が存在すると仮定する。
+前定理から、全ての普通の二次関係の基底 $N_*$ と、
+可逆な定数行列 $T_*$ で $T_*N_*$ が対称となるものを得る。
+同次数の関係なので、ある定数行列 $P$ によって $N=N_*P$ と書ける。
+階数十六の仮定から $N\ne0$ であり、従って $P\ne0$ である。
+$T=P^{\mathsf t}T_*$ と置くと $T\ne0$ だが、
+\[
+                    TN=P^{\mathsf t}(T_*N_*)P
+\]
+は対称となる。これは $\ker\Sigma_N=0$ に反する。
+\end{proof}
+
+この系では $T$ が特異になることを許している。
+従って任意の関係列を用いる場合に必要な排除条件は、
+$\ker\Sigma_N=0$ という全列階数である。
+可逆解がないという条件だけを使うには、前定理のように全二次関係の基底であることを要する。
+
+\paragraph{族への使い方と限界。}
+動く係数上で、一次関係と $\det L(c)\ne0$ を保証する開集合を先に指定する。
+そこで普通の二次核の次元と定数対称化を厳密に計算する。
+特に上の系を使うなら、全核の次元の一様性を先に確定せず、
+任意の四関係の恒等式と対称化作用素の全列階数を確認すればよい。
+本定理は、その検査中心での表示が任意の五切断データに対し常に完全であるとは言わない。
+実窓の存在仮定からその完全性を導き、得られる必要条件への違反を用いる。
+核枠や選んだ中心が退化する閉集合は、別の枠・中心または別の障害で処理する必要がある。
+この判定だけから、条件を通るデータの実在や全次数AS性は従わない。

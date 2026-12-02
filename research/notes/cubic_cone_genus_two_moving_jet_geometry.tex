@@ -1,0 +1,88 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-03 / v1
+\subsection{動く二重中心係数と許容母線座標群}
+\label{note:f2-moving-jet-coordinate-invariants}
+
+固有二根チャートで $r\tau(r-\tau)(\alpha-\beta)\ne0$ とし、
+節点では $e=1$、尖点では $e=2$ と置く。
+入力を $f=A_1(t)U^2+B_3(t)UV+t^eD_3(t)V^2$、
+二重中心平面を $\Lambda=\langle u^2+a,u+b\rangle$、$a+b^2\ne0$ とする。
+ここでは底母数 $r,\tau$ と方向三次の表示を固定し、
+旧核四空間を保つ\emph{明示的な}母線座標群
+\[
+       \widetilde U=sU+qt^eV,\qquad s\in k^*,\quad q\in k
+\]
+だけを考える。全ての添字保持同型や、底の座標変更を含む全残余群を分類したという主張ではない。
+
+変数変更後の入力を $s^2$ 倍すると、その三係数は
+\[
+ \widetilde A_1=A_1,\qquad
+ \widetilde B_3=sB_3-2qt^eA_1,\qquad
+ \widetilde D_3=s^2D_3-sqB_3+q^2t^eA_1
+\]
+となる。旧核の第一成分は
+\[
+ (t-r)U=s^{-1}\bigl((t-r)\widetilde U-q(t^{e+1}-rt^e)V\bigr)
+\]
+なので、この変換は旧核四空間を保つ。
+共同係数の二列は両型で
+\[
+ P_{s,q}=\begin{pmatrix}s&0\\-sq&s^2\end{pmatrix}
+\]
+で変換され、共同同定も $G\mapsto P_{s,q}GP_{s,q}^{-1}$ または
+$A\mapsto P_{s,q}AP_{s,q}^{-1}$ となる。
+節点では付加項の次数が二以下、尖点では最低次数が二なので、
+この行列はそれぞれ両端値と一次ジェットの双方に同じように作用する。
+
+二重中心の条件
+$r^eD_3(r)=aA_1(r)+bB_3(r)$ と残根条件は、正確に
+\[
+ \begin{split}
+ \widetilde b&=sb-qr^e,\\
+ \widetilde a&=s^2a+2sbqr^e-q^2r^{2e},\\
+ \widetilde\alpha&=s\alpha+q\tau^e,\qquad
+ \widetilde\beta=s\beta+q\tau^e
+ \end{split}
+\]
+へ移る。従って
+\[
+ \widetilde a+\widetilde b^2=s^2(a+b^2),\qquad
+ r^e\widetilde\alpha+\widetilde b\tau^e
+       =s(r^e\alpha+b\tau^e)
+\]
+である。
+
+順序付き残根に対して、二つの量
+\[
+ I=\frac{a+b^2}{(\beta-\alpha)^2},\qquad
+ J=\frac{r^e\alpha+b\tau^e}{r^e(\beta-\alpha)}
+\]
+はこの群の不変量であり、四つ組 $(a,b,\alpha,\beta)$ の軌道を完全に分ける。
+実際、$s=(\beta-\alpha)^{-1}$、$q=sb/r^e$ と一意に選ぶと
+\[
+       \widetilde b=0,\quad
+       \widetilde a=I,\quad
+       \widetilde\alpha=J,\quad
+       \widetilde\beta=J+1
+\]
+となる。この正規形では $I\ne0$ が二重中心平面の基点自由条件である。
+残根の順序を忘れると、交換は $(I,J)\mapsto(I,-1-J)$ を与える。
+共同同定も含める場合は上の共役後の行列を併せて保持する必要がある。
+
+したがって、今回の $b=\alpha=0,\beta=1$ という幾何部分は $J=0$ であり、
+動かす係数 $a$ はその上の不変量 $I$ である。
+$a$ を一へするための単なる母線スケーリングは、残根間隔も同時に動かす。
+この明示群によって $a\ne1$ のデータを固定された $a=1$ のデータへ移すことはできない。
+一方、$a$ を自由にしても、第二の幾何不変量 $J$ は零に固定されている。
+
+共通因子三切断の既存判定は、この $J=0$ 上で $a\ne0$ を自由にしたまま適用できる。
+節点の $G(1,0)^{\mathsf t}=(1,0)^{\mathsf t}$、尖点の
+$A(1,0)^{\mathsf t}=0$ がその条件である。
+従ってスカラー・Jordanの両族で、節点 $\lambda=1$ と尖点 $\lambda=0$ は、
+既に全ての $a\ne0$ で排除済みである。
+主稿 \path{sections/sectional_seventeen_cubic_cone_genus_two_joint_common_factor.tex}
+の定理と系を用いる。これ以外の $\lambda$ を本観察だけで排除したとはしない。
+
+係数変換、共同条件、二重中心条件、正規化、不変量は
+\path{computations/verify_cubic_cone_genus_two_moving_jet_geometry.py}
+で両型とも記号的な多項式恒等式として確認できる。

@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "project_id": "nc-p3",
-  "date": "2026-12-02",
-  "version": 1335,
+  "date": "2026-12-03",
+  "version": 1336,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14610,6 +14610,69 @@
         "computations/verify_cubic_cone_genus_two_joint_projection_duality.py"
       ],
       "limits": "These two values are part of the full fixed scalar-line exclusion, not a moving-geometric-data result."
+    },
+    {
+      "id": "hypothetical_window_arbitrary_centre_duality",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Actual window existence forces a pure4x4 ordinary quadratic resolution at every invertible linear centre and invertible constant symmetrization, even if detN=F^d. Any four ordinary relations with full symmetrizer rank16 exclude all actual centres.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_geometry.tex",
+      "labels": [
+        "lem:f2-five-invertible-centre-pure-presentation",
+        "thm:f2-five-hypothetical-window-symmetrizer",
+        "cor:f2-five-arbitrary-relations-full-rank-obstruction"
+      ],
+      "limits": "Necessity only. No converse for a multiple projection."
+    },
+    {
+      "id": "moving_jet_ordinary_duality_opens",
+      "status": "proved_with_exact_computation_under_stated_hypotheses",
+      "statement": "The four moving-a scalar/Jordan node/cusp families have explicit nonempty opens excluded by4 ordinary relation identities and a specified16minor of the60x16 symmetrizer.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_duality.tex",
+      "labels": [
+        "prop:f2-moving-jet-duality-open"
+      ],
+      "limits": "Only specified opens; their zero loci require separate analysis.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_moving_jet_duality.py"
+      ]
+    },
+    {
+      "id": "moving_jet_scalar_polar_opens",
+      "status": "proved_with_exact_computation_under_stated_hypotheses",
+      "statement": "Over QQ(lambda,a), scalar ordinary symmetric kernel dimension18, polar dimension10/11, projected minor rank20/27 and lift34x3 rank3 exclude specified nonempty opens.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar.tex",
+      "labels": [
+        "thm:f2-moving-jet-scalar-open"
+      ],
+      "limits": "The scalar two-parameter complement remains unresolved.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_moving_jet_scalar.py"
+      ]
+    },
+    {
+      "id": "moving_jet_jordan_finite_residual",
+      "status": "proved_with_exact_computation_under_stated_hypotheses",
+      "statement": "Over QQ(lambda,a), Jordan symmetric kernel dimension16 and polar dimension2/3 have full tensor-minor ranks3/6. Combining polar and duality opens leaves only finitely many isolated admissible parameter points.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_jordan.tex",
+      "labels": [
+        "prop:f2-moving-jet-jordan-open",
+        "cor:f2-moving-jet-jordan-finite-residual"
+      ],
+      "limits": "Finite does not mean empty; isolated intersections remain proof obligations.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_moving_jet_jordan.py"
+      ]
+    },
+    {
+      "id": "moving_jet_three_scalar_lambda_lines",
+      "status": "proved_with_exact_computation_under_stated_hypotheses",
+      "statement": "Node scalar lambda=-1/2 and cusp scalar lambda=-5/2,1/4 are excluded for all a!=0, with full-kernel reconstruction at the three exceptional a values.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar_exceptions.tex",
+      "labels": [],
+      "limits": "These three full lines do not cover the entire scalar plane.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_moving_jet_scalar_exceptions.py"
+      ]
     }
   ],
   "document_paths": {
@@ -14690,7 +14753,18 @@
     "joint_scalar_family": "sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_scalar.tex",
     "joint_projection_duality": "sections/sectional_seventeen_cubic_cone_genus_two_joint_projection_duality.tex",
     "joint_jordan_uniform": "sections/sectional_seventeen_cubic_cone_genus_two_joint_jordan.tex",
-    "joint_scalar_uniform": "sections/sectional_seventeen_cubic_cone_genus_two_joint_scalar_uniform.tex"
+    "joint_scalar_uniform": "sections/sectional_seventeen_cubic_cone_genus_two_joint_scalar_uniform.tex",
+    "cubic_cone_genus_two_moving_jet_geometry": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_geometry.tex",
+    "cubic_cone_genus_two_moving_jet_geometry_check": "computations/verify_cubic_cone_genus_two_moving_jet_geometry.py",
+    "cubic_cone_genus_two_moving_jet_duality": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_duality.tex",
+    "cubic_cone_genus_two_moving_jet_duality_check": "computations/verify_cubic_cone_genus_two_moving_jet_duality.py",
+    "cubic_cone_genus_two_moving_jet_scalar": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar.tex",
+    "cubic_cone_genus_two_moving_jet_scalar_check": "computations/verify_cubic_cone_genus_two_moving_jet_scalar.py",
+    "cubic_cone_genus_two_moving_jet_jordan": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_jordan.tex",
+    "cubic_cone_genus_two_moving_jet_jordan_check": "computations/verify_cubic_cone_genus_two_moving_jet_jordan.py",
+    "cubic_cone_genus_two_moving_jet_scalar_exceptions": "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar_exceptions.tex",
+    "cubic_cone_genus_two_moving_jet_scalar_exceptions_check": "computations/verify_cubic_cone_genus_two_moving_jet_scalar_exceptions.py",
+    "cubic_cone_genus_two_moving_jet_invariants": "research/notes/cubic_cone_genus_two_moving_jet_geometry.tex"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -14710,26 +14784,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "51e4e438a3c24bc0181e2c89648c9731bacca2cb",
+  "reviewed_source_commit": "1c4822f9db3c045c453791b359176bf004a16a52",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "four_fixed_scalar_and_jordan_lines_uniformly_excluded",
+    "status": "moving_jet_polar_and_duality_opens_with_finite_jordan_residual",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Do not repeat the four completed fixed gluing lines. Free a geometric coefficient, for example Lambda=<u^2+a,u> with a!=0 while retaining r1,tau2,roots0/1, and reconstruct the quotient rank-one locus and linear lift map over QQ(lambda,a). Track minor-zero curves, frame degenerations and genuine kernel jumps; exclusion at a1 does not imply all a. In coincident residual/old-centre charts preserve nonhomogeneous(2,3) jets. In parallel combine exact multiplier dimension5 and triple evaluations20 with the remaining four-window Frobenius conditions.",
+    "immediate_next_action": "For r1,tau2,roots0/1,Lambda=<u^2+a,u>,a!=0, combine the explicitly certified polar and necessary-duality opens. Jordan residual is finite: reconstruct full ordinary relations at the isolated intersections or add alternative invertible centres. For scalar inspect polar jumps a=1/4(node),a=1/16(cusp), mixed minor-zero curves, and2lambda^2=1 over QQ(sqrt2)(a). Recompute kernels on special loci; a two-variable gcd equal to1 does not remove isolated intersections. Preserve coincident(2,3) jets and do not identify this J0 slice with all geometric moduli.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_scalar_uniform.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_projection_duality.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_jordan.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_common_factor.tex",
-      "research/notes/cubic_cone_genus_two_input_chart.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_five_sections.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_geometry.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_duality.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_jordan.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar_exceptions.tex",
+      "research/notes/cubic_cone_genus_two_moving_jet_geometry.tex"
     ],
-    "known_obstruction": "The base-free singular-direction cone r2g2 branch, nodeT2 and cuspj2 profiles remain excluded. NodeT1(1,1) and cuspj1d1 have exact H5 models, complete degree-one cokernel action, four linear relations invertible at every actual centre, opposite multiplier dimension5 and both intermediate triple evaluation ranks20. Proper distinct-root ten-parameter charts have dense opens excluded. Common-factor three-section copies and the matched-root fixed/zero eigendirection strata are uniformly excluded with geometric parameters retained. For r1,tau2,roots0/1,Lambda=<u^2+1,u>, all four scalar/Jordan gluing lines are now excluded, including kernel jumps and quadratic-field exceptions. Projection of the polar kernel modulo the input line plus a34x3 linear lift test provides a smaller uniform support criterion. One-centre intrinsic Ext duality removes centre dependence when the generated module is identified. Moving geometric-data strata, coincident/repeated/infinite boundary charts, higher-centre profiles, six numerical cubic-kernel rows and full AS classification remain open.",
-    "state_of_claim": "General common-factor, support, projected-lift and intrinsic-duality arguments independently audited. Exact polynomial, rational and quadratic-field calculations regenerated, with finite-field irreducibility certificate verified. Both fixed scalar lines and both fixed Jordan lines proved excluded under stated hypotheses. No formal proof verification, complete residual-branch classification or novelty certification.",
+    "known_obstruction": "The base-free singular-direction cone r2g2 branch, nodeT2 and cuspj2 profiles remain excluded. NodeT1(1,1) and cuspj1d1 have exact H5 models, complete degree-one cokernel action, four linear relations invertible at every actual centre, opposite multiplier dimension5 and both intermediate triple evaluation ranks20. Proper distinct-root ten-parameter charts have dense opens excluded. Common-factor three-section copies and the matched-root fixed/zero eigendirection strata are uniformly excluded with geometric parameters retained. For r1,tau2,roots0/1,Lambda=<u^2+1,u>, all four scalar/Jordan gluing lines are now excluded, including kernel jumps and quadratic-field exceptions. Projection of the polar kernel modulo the input line plus a34x3 linear lift test provides a smaller uniform support criterion. One-centre intrinsic Ext duality removes centre dependence when the generated module is identified. Moving geometric-data strata, coincident/repeated/infinite boundary charts, higher-centre profiles, six numerical cubic-kernel rows and full AS classification remain open. Moving a with the other geometric data retained now has exact nonempty polar and necessary-duality opens in all four scalar/Jordan families. Their Jordan union leaves only finitely many isolated parameter points. Scalar node lambda=-1/2 and cusp lambda=-5/2,1/4 are excluded for all a!=0. Hypothetical actual windows force a pure ordinary quadratic presentation at every invertible linear centre even when detN is a power; any four valid relation columns with symmetrizer rank16 suffice for exclusion. The explicit fixed-base coordinate group has invariants I,J, and this slice is J0,Ia.",
+    "state_of_claim": "New necessary-duality proof independently audited; exact QQ(lambda,a) polynomial identities and original maximal minors regenerated. Generic scalar/Jordan opens, finite Jordan residual and three complete scalar lambda-lines are proved under the current geometric hypotheses. All moving-parameter points, full residual geometry, formalization and novelty certification remain unresolved.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
