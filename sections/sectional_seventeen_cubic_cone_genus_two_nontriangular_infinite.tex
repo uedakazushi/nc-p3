@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v2
+% 2026-12-03 / v3
 \section{非三角無限遠根の四次式障害と中心の排除}
 \label{sec:f2-nontriangular-infinite-quartic-obstruction}
 前節で得た全接空間と三生成元台の定理を用い、
@@ -563,6 +563,54 @@ $\dim\mathcal W_3(C,V)\le4$ なので、前補題を適用できる。
 前補題の最後から式\eqref{eq:finite-window-quartic-polar-scalar}を得る。
 \end{proof}
 
+\subsection{有限他根の非三角接合における全二次関係}
+\label{subsec:f2-nontriangular-infinite-quadratic-frames}
+
+\begin{proposition}[有限根と無限遠根を持つ非三角枝の全二次関係]
+\label{prop:f2-nontriangular-infinite-uniform-quadratic-frame}
+標数 $0$ とし、非三角接合 $g_{12}=1$ の有限根 $h$ と無限遠根を持つ枝を考える。
+節点型では
+\[
+ r\tau(r-\tau)\ne0,\qquad
+ G=\begin{pmatrix}u&1\\uw-r/\tau&w\end{pmatrix},
+\]
+尖点型では $r=1$, $\tau(\tau-1)\ne0$ とし、接合母数 $u,v$ と $h$ は任意とする。
+元の五入力と四生成元 $\kappa_0,\ldots,\kappa_3$ による二次関係の全空間は、
+各母数点でちょうど $24$ 次元である。
+さらに母数の多項式係数を持つ $24$ 本の関係を、許されたすべての母数点で基底となるように選べる。
+この主張は 実窓の存在仮定を用いず、二重無限遠枝を含まない。
+\end{proposition}
+
+\begin{proof}
+各型の元入力を $f_0,\ldots,f_4$ とする。入力の分母を母数環の単元で一度だけ払い、
+\[
+ (p_0,\ldots,p_3)\longmapsto
+ \sum_{i=0}^3p_i(f_0,\ldots,f_4)\kappa_i,
+ \qquad p_i\in k[a,b,c,d,e]_2
+\]
+の全係数を並べる。この元の係数演算子は $48\times60$ 行列 $D_2$ である。
+再現コード
+\path{computations/verify_cubic_cone_genus_two_nontriangular_infinite_quadratic_frames.py}
+に記載した各型 $36$ 個の元行・元列の ピボット対から正確な消去を行うと、
+選択した元 $36\times36$ 小行列式はそれぞれ
+\[
+ \det D_{2,I,J}=
+ \begin{cases}
+ -r^{79}\tau^{157}(r-\tau)^8&\text{節点型},\\
+ -2\tau^{307}(\tau-1)^8&\text{尖点型}.
+ \end{cases}
+\]
+したがってどの許された母数点でも 階数は $36$ 以上である。
+同じ消去から得られる $24\times60$ 多項式行列 $B_2$ は、元演算子全体について
+$D_2B_2^{\mathsf T}=0$ を満たす。消去で用いなかった $24$ 列を取ると
+$B_2$ は対角行列になり、対角成分はすべて母数環の単元である。
+従って各母数点で $24$ 本は独立で、階数は $60-24=36$ 以下でもある。
+これで全母数での次元と基底性が従う。
+
+以上は指定した ピボット対と元入力から再計算する多項式恒等式による。
+関数体上の一般点で得た基底を、退化を確認せず特殊化しているのではない。
+\end{proof}
+
 \subsection{非三角単純無限遠根の非巡回台を四点に抑える開集合}
 \label{subsec:f2-nontriangular-infinite-noncyclic-open}
 
@@ -1037,3 +1085,236 @@ $\pi_C(P_a)$ での普通二次関係の評価階数&0&1\\
 全ての階数・核・多項式恒等式・Groebner 基底は有理数体上で検査する。
 さらに五本の四次式の Jacobian 行列式が恒等零であること、
 Euler 恒等式と二中心での先頭係数階数三を独立に検査する。
+
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{尖点の有限他根・無限遠根模型における非巡回台の全母数縮約}
+\label{subsec:f2-cusp-infinite-noncyclic-strata}
+
+尖点の非三角接合で
+\[
+ r=g_{12}=1,\qquad w=1-1/\tau-u,\qquad \tau(\tau-1)\ne0
+\]
+とし、有限他根 $h$ と $u,v$ は任意とする。
+次の母数を用いる。
+\begin{equation}\label{eq:f2-cusp-infinite-support-parameters}
+ H=\frac{h}{\tau^2},\qquad
+ k=\frac{h(\tau-1)}{\tau^3}=\left(1-\frac1\tau\right)H,
+ \qquad
+ \Delta=v-H^2+2uH-k.
+\end{equation}
+$L$ を既存の原一次関係四本、$N_2$ を原二次関係全体の基底の行列とし、
+\[
+ \mathcal D_2=\{q\in\mathbb P^4:
+                   \operatorname{rank}[L\mid N_2](q)\le2\}
+\]
+と置く。常に $D_2(\mathsf M)\subset\mathcal D_2$ であり、
+一般模型の高次関係が次数二以下で生成されるとは仮定しない。
+以下の台の等式は集合として読む。途中の Schur ideal の等式には被約性も不要である。
+
+\begin{proposition}[全母数の原二次核と Schur ideal]
+\label{prop:f2-cusp-infinite-uniform-schur-ideal}
+原二次作用素は四十八行六十列で、全許容母数において階数三十六、核次元二十四である。
+その多項式核枠は、原作用素の最大小行列式
+\[
+                    -2\tau^{307}(\tau-1)^8
+\]
+によって全母数で完備となる。
+
+$e=1$ で $x=\tau(c-k)$ と置き、
+\begin{align*}
+ \delta(x)&=x^2-2ux-v+k,\\
+ F&=\tau(x-u+3)a+2k\tau x+\tau(x-u+1)x^2+2x^2,\\
+ G&=\tau^3d(a+x^2)-\tau^2a-(\tau k+x)^2
+\end{align*}
+とすると、$\mathcal D_2$ の Schur ideal は正確に
+\begin{equation}\label{eq:f2-cusp-infinite-e-one-schur}
+                         (\delta(x),\ b-xd,\ F,\ G)
+\end{equation}
+である。
+残る射影チャートは次の通りである。
+\begin{enumerate}
+\item $e=0,c\ne0$ には一点
+\[
+ Q=\left[0:-\frac{\tau u+\tau+1}{\tau^2}:1:-\frac1\tau:0\right]
+\]
+だけがある。
+\item $e=c=0,d=1$ の ideal は
+\begin{equation}\label{eq:f2-cusp-infinite-d-one-schur}
+       \left(a,\ b^2-2ub-v+k,\ b((\tau-1)b-\tau k)\right)
+\end{equation}
+である。
+\item $e=c=d=0,b\ne0$ には点がなく、最後の点
+$P_a=[1:0:0:0:0]$ は常に $\mathcal D_2$ に属する。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+原二次作用素に対する三十六個の固定 pivot pair から正確な消去を行う。
+上の最大 minor は単元であり、得られる二十四本の核ベクトルの自由座標も
+全て非零定数と $\tau$ の冪の積である。
+原作用素との積が零であることにより階数の上界が、原 minor により下界が成立し、
+全特殊化で核枠が完備となる。
+原一次関係を次数一の座標で掛けたものもこの核に含まれるので、
+射影点での次数二以下の評価像はこの枠で判定できる。
+
+$e=1$ では $L$ の行 $0,1$、列 $2,3$ の minor が $-\tau^5$ である。
+これを消去した二行二十八列の行列を $E$ とする。
+列番号 $0,\ldots,3$ は $L$、$4,\ldots,27$ は固定核枠 $N_2$ に対応する。
+原成分には
+\[
+ E_{0,26}=\tau^4\delta(x),\qquad
+ E_{1,26}=-\tau^5(b-xd)
+\]
+が現れる。$b=xd$、$v=x^2-2ux+k$ を代入すると
+\[
+                         E_{0,23}=\tau^3F,\qquad E_{1,23}=\tau^2G.
+\]
+逆に全五十六成分は、これらの代入の後、$F,G$ の多項式倍の和となる。
+この包含は $\mathbb Q[a,d,k,u,x,\tau]$ における ideal membership で検算する。
+母数の分数体で計算してから零分母へ特殊化する操作は用いない。
+分母は既に反転した $\tau$ と $\tau-1$ だけである。
+これで式\eqref{eq:f2-cusp-infinite-e-one-schur}を得る。
+
+$e=0,c=1$ では、行 $1,3$、列 $1,3$ の minor $\tau^8$ で消去する。
+原成分 $\tau^8(\tau d+1)$、
+$\tau^5(b\tau^2+\tau u+\tau+1)$ で $b,d$ が決まり、
+別の成分は $a\tau^7(\tau-1)^2$ となる。
+全成分は $Q$ で零となる。
+$e=c=0,d=1$ では $L$ の列 $2$ と $N_2$ の列 $6$、行 $0,2$ の minor が
+$\tau^{12}$ である。
+消去成分はまず $a\tau^6$ と
+$\tau^6(b^2-2ub-v+k)$ を与える。
+これらで $a,v$ を消した全成分は $b((\tau-1)b-\tau k)$ の倍数であり、
+その一つは $-2\tau^6b((\tau-1)b-\tau k)$ そのものである。
+最後に $e=c=d=0,b=1$ で $L$ の三次 minor が $\tau^{17}$ となり、
+$P_a$ では全列の評価が $k(0,1,-3,2)$ に含まれ、一次列の一つが非零となる。
+
+固定 pivot 証明書は
+\path{computations/verify_cubic_cone_genus_two_nontriangular_infinite_quadratic_frames.py}、
+全原 Schur 成分と多項式 ideal の照合は
+\path{computations/verify_cubic_cone_genus_two_cusp_infinite_noncyclic_strata.py}
+で再生成できる。
+\end{proof}
+
+\begin{corollary}[正次元台の母数と明示的な排除開集合]
+\label{cor:f2-cusp-infinite-explicit-noncyclic-boundary}
+$\mathcal D_2$ が正次元となる母数集合は正確に
+\begin{equation}\label{eq:f2-cusp-infinite-positive-support-base}
+                     V(\Delta)\ \cup\ V(u-3,v-k)
+\end{equation}
+である。
+この集合の補集合では $\mathcal D_2$ は高々四点に含まれ、
+すべての四入力中心が実窓から排除される。
+従って、この尖点模型に実窓が存在するためには
+\[
+                         \Delta=0\quad\text{または}\quad u=3, v=k
+\]
+が必要である。
+\end{corollary}
+\begin{proof}
+$\delta(x)$ の根は集合として高々二個である。
+各根について
+\[
+ A=a+x^2,\qquad Y=\tau d-1,\qquad
+ X=(\tau-1)x-\tau k,\qquad S=x-u+3
+\]
+と置くと、$F=G=0$ は
+\begin{equation}\label{eq:f2-cusp-infinite-two-fibre-equations}
+             \tau SA=2xX,\qquad
+             \tau^2AY+X(2\tau x-X)=0
+\end{equation}
+と同値である。
+$S\ne0$ の場合、$A$ が決まり、$X\ne0$ かつ $x\ne0$ なら $Y$ も一意に決まる。
+$X\ne0,x=0$ なら第二式に反し、アフィン点はない。
+$X=0$ なら $A=0$ で $Y$ は自由となる。
+$X=0$ を満たす根は $x=H$ に限られ、その存在条件が $\Delta=0$ である。
+
+$S=0$ の場合、第一式は $xX=0$ となる。
+$x\ne0$ なら $X=0$ が必要で、やはり $\Delta=0$ である。
+$x=0$ のときは $u=3$、根の条件は $v=k$ であり、第二式は
+$a(\tau d-1)=k^2$ という二次曲線を与える。
+逆に $\Delta=0$ では $x=H,a=-H^2$ の直線が、
+$u=3,v=k$ ではこの二次曲線が実際に全 Schur 成分を消す。
+従って正次元母数集合は正確に式\eqref{eq:f2-cusp-infinite-positive-support-base}である。
+
+この集合の外では各根が高々一点を与える。
+チャート $e=c=0,d=1$ の候補は $b=0$ または $b=H$ である。
+後者は $\Delta=0$ を必要とするので除かれ、前者は $v=k$ を必要とする。
+前者があるときは $x=0$ が根であり、この根のアフィン部分には点がないので、
+根ごとの高々一点という上界は射影閉包でも保たれる。
+これに常在する $P_a,Q$ を加えて、高々四点を得る。
+
+命題\ref{prop:f2-cusp-infinite-universal-smooth-quadric}の独立五四次式と滑らかな二次関係、
+および系\ref{cor:quartic-smooth-relation-all-centres-exclusion}を適用すると、
+全中心で実窓が存在しない。
+\end{proof}
+
+\paragraph{残る曲線台の具体形。}
+$\Delta=0$ では $\delta(x)=(x-H)(x-(2u-H))$ であり、最初の根は直線
+\begin{equation}\label{eq:f2-cusp-infinite-moving-nc-line}
+               \ell_H=V(a+H^2e,\ c-He,\ b-Hd)
+\end{equation}
+を与える。
+$u=H+3$ のときだけ、同じ根から第二直線
+\[
+               R_H=V(\tau d-e,\ c-He,\ \tau b-He)
+\]
+も現れ、$P_a\in R_H$ となる。
+二直線は一点で交わる。
+二次曲線層 $u=3,v=k$ を除くと、別根 $x=2u-H$ は、
+以下の消失・合流の場合を除き高々一点であり、
+$x=0$ の場合は $D_0=[0:0:0:1:0]$ として無限遠へ移る。
+アフィン点の存在する場合には $xX S\ne0$ で、座標は
+\[
+ a=\frac{2xX}{\tau S}-x^2,\quad
+ d=\frac1\tau+\frac{S(X-2\tau x)}{2\tau^2x},\quad
+ b=xd,\quad c=k+\frac x\tau,\quad e=1
+\]
+で与えられる。
+この表示を $x=0$、$S=0$ へ代入して新しい候補を加えてはならない。
+
+他方 $u=3,v=k$ では、根 $x=0$ に対応する射影二次曲線は
+\begin{equation}\label{eq:f2-cusp-infinite-nc-conic}
+       C_k=V\bigl(b,\ c-ke,\ a(\tau d-e)-k^2e^2\bigr).
+\end{equation}
+$k\ne0$ なら滑らかで、$k=0$ なら $\ell_0\cup R_0$ となる。
+$P_a,D_0\in C_k$ である。
+別根 $x=6$ は $H\ne6$ なら上の一アフィン点を与え、$H=6$ なら直線 $\ell_6$ を与える。
+従ってこの閉枝の台は正確に
+$C_k\cup\{Q,P_6\}$、ただし $H=6$ のときは $C_k\cup\ell_6\cup\{Q\}$ である。
+ここで $P_6$ は上式に $x=6$ を代入した点である。
+
+\begin{corollary}[動く二つの閉族の全中心排除]
+\label{cor:f2-cusp-infinite-moving-line-two-subfamilies-excluded}
+$\Delta=0$ のうち
+\[
+                   u=H,
+       \qquad\text{または}\qquad u=H-3, H\ne6
+\]
+を満たす全模型は、全四入力中心で実窓から排除される。
+\end{corollary}
+\begin{proof}
+$u=H$ なら二つの根は一致し、台は
+$\ell_H\cup\{P_a,Q\}$ となる。
+$u=H-3$ なら別根は $x=H-6$ で、$S=0$、
+$X=-6(\tau-1)\ne0$ である。
+$H\ne6$ により $x\ne0$ なので、式\eqref{eq:f2-cusp-infinite-two-fibre-equations}に反し、
+この根のアフィン点はない。
+境界点 $D_0$ が加わる可能性は $v=k$ の場合だけで、この枝では $H(6-H)=0$ となる。
+残る $H=0$ の $D_0$ は $\ell_0$ 上にある。
+従って、こちらも台は正確に $\ell_H\cup\{P_a,Q\}$ である。
+
+中心射影後の $\ell_H$ は直線または点であり、
+系\ref{cor:finite-no-four-on-line}によって、その上の指定印は高々三点である。
+非巡回像に含まれる指定印は全体で高々五点なので、
+五四次式の滑らかな二次関係と有限窓の四次極係数単射性に反する。
+この議論は非巡回像全体の有限性を用いない。
+\end{proof}
+
+\paragraph{未解決範囲。}
+残余は直線台の超曲面 $\Delta=0$ と二次曲線台 $u=3,v=k$ のうち、
+上の二閉族を除いた部分である。
+通常の直線台は直線と三点であり、指定印の上界は六点となる。
+この六点を源の同一座標で二次分離できても、有限窓の trace 恒等式では
+相方の座標の二次評価が現れるため、それだけで排除してはならない。
+第二直線や二次曲線の現れる層も、ここでは実窓から排除したと主張しない。
