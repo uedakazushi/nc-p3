@@ -2,9 +2,9 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-被約四辺有限・整反対八次・余因子横断次数17の窓で、三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 有理三次錐・入力母線次数1では、頂点切断にちょうど一中心を持つ型を全排除した。五次鉛筆の共点行列式の零長16から導手の長さ3を除き、外部の定三母線を固定核平面と二次式の評価で排除すると、印は全部で高々19となり二十印に反する。二中心で頂点切断が整二次曲線に写る型も排除し、二中心・二重直線と三中心・直線を残した。七候補自体はまだ決着していない。[一頂点中心型の排除](sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex) · [二頂点中心の二重直線](sections/sectional_seventeen_cubic_cone_two_vertex_line.tex) 非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) · [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [再開点](research/STATE.json)
+被約四辺有限・整反対八次・余因子横断次数17の窓で、三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 有理三次錐・入力母線次数1では、頂点切断にちょうど一中心を持つ型を全排除した。五次鉛筆の共点行列式の零長16から導手の長さ3を除き、外部の定三母線を固定核平面と二次式の評価で排除すると、印は全部で高々19となり二十印に反する。二中心の整二次曲線像に加え、三頂点中心型も導手・固定核列・Plücker次数の比較で排除した。この母線次数1の型で残るのは二頂点中心・二重直線だけで、七候補自体はまだ決着していない。[一頂点中心型の排除](sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex) · [二頂点中心の二重直線](sections/sectional_seventeen_cubic_cone_two_vertex_line.tex) · [三頂点中心型の排除](sections/sectional_seventeen_cubic_cone_three_vertex_exclusion.tex) 非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) · [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [再開点](research/STATE.json)
 
-**2026-12-02 / v1314。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-02 / v1315。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 [有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明し、H₂を評価核への小行列へ縮約した。[負校正族](sections/rank_z_one_boundary.tex)は全パラメータで指数成長の商を持つため非ASである。τ=1は五次まで正確かつ二辺有限だが、残り二辺は非有限で、この点を通る全アフィン直線も非有限辺を残す。
 

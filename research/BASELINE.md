@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v38
+# 依存・一次文献・証明位置 — 2026-12-02 / v39
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -66,6 +66,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 直接依存は `sectional_seventeen_cubic_cone_one_vertex_centre.tex` の有限比較と端点の外点射影、`sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex` のGrassmann射と鉛筆の降下、`sectional_seventeen_no_elliptic_kernel_cone.tex:lem:sectional-seventeen-pencil-triple-degree`、`sectional_seventeen_cubic_cone_linear_vertex_two_values.tex` の中心数と有限核束延長、`finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line`。有限直像と四核切断の同定は同じ核束延長に基づく。外部の長さ3因子が全正規化繊維に一致すること、逆初等変換の有限不定点を避けた固定平面式の因子性を明記した。導手・三点繊維の非被約性や台の重複も含む一般証明をrootと独立担当が監査した。標本計算・形式化・新規性確認はしていない。頂点中心数2・3は同じ数値型に残り、七候補を六つに減らしたとは主張しない。
 
 `sections/sectional_seventeen_cubic_cone_two_vertex_line.tex` は、旧核頂点上で最後に吹く単純中心を選ぶことで、後続中心を持たず入力次数1の例外曲線を得る。この入力直線と、二頂点中心の場合の頂点切断の整二次像を合わせると、前掲の頂点被約入力総次数≤2に反する。従って二中心では頂点切断は二重直線、三中心では直線への同型という二分だけが残る。無限近中心を含む一般証明で、計算検証や新しいAS枝の構成ではない。
+
+`sections/sectional_seventeen_cubic_cone_three_vertex_exclusion.tex` は三頂点中心型を全て除外する。三中心を重複込みの三次因子hで表し、入力束O(1)⊕O(7)、核四切断(U,Vhγ)を構成する。端点同型と母線射の微分からD外のグラフ欠損を除き、純余核のサイクルを4Dと決める。核共通零の入力像を有限基底変換でDへ限定し、`sectional_seventeen_fixed_column_reduced_line.tex:thm:sectional-seventeen-fixed-column-reduced-line` を母線一般点のDVRへ引き戻すと、法二入力座標のhによる可除性が重複度込みで得られる。鉛筆次数は3または4。次数3の恒等共点では、共点曲線の次数≤2と有限繊維長3によりPlücker次数≤1+3·2=7となり、入力束の次数8と矛盾する。この段階で整階数一二次曲線の別途排除は使わない。固有な共点零長は高々10、直線上の3印を含めても13印である。直接依存は前掲の有限比較と固定列定理、`rank_one_cubic_arrangement_exclusion.tex` の階数一曲線の次数上界、および三点部分因子の零長公式。rootと独立担当が一般証明と直接依存を監査した。無限近中心・非被約繊維を含み、形式化と新規性確認は未実施。残る錐・母線次数1の型は二頂点中心・二重直線だけである。
 
 ## 有限辺の補完縮約と第二反復の校正
 
