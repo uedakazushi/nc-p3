@@ -48,7 +48,16 @@ def main():
           q_zero * quotient + ell * obstruction * v + remainder)
     check("repeated-root boundary beta=0", (ell**2 * q_one).subs(beta, 0),
           (q_zero * quotient + ell * obstruction * v + remainder).subs(beta, 0))
-    print("Verified 6 exact symbolic identities; no AS existence claim.")
+    d, e, f = symbols("d e f")
+    q_first = u**2 + a * u + c
+    q_second = u * v + d * u + e * v + f
+    singular_obstruction = e**2 - a * e + c
+    check("singular common-root affine elimination",
+          (v + d) * q_first - (u + a - e) * q_second,
+          (d * e - f) * u + singular_obstruction * v + d * c - a * f + e * f)
+    check("singular common-root zero-obstruction factorization",
+          q_first.subs(c, a * e - e**2), (u + e) * (u + a - e))
+    print("Verified 8 exact symbolic identities; no AS existence claim.")
 
 
 if __name__ == "__main__":

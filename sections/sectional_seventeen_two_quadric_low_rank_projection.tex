@@ -155,3 +155,57 @@ $Y$の二次鉛筆の中心制限階数は高々二であり、
 よって残る候補には階数二が必要である。
 この必要条件は二十印の存在や全次数AS正則性の十分条件ではない。
 \end{proof}
+
+\subsection{中心制限階数二で共通根が特異点となる場合}
+
+\begin{lemma}\label{lem:two-quadrics-singular-centre-root}
+補題\ref{lem:two-quadrics-low-centre-rank}の設定に加え、$Y$は整であるとする。
+中心制限の階数は二で、その二つの二次式は$\ell$上で共通根$z$を持つとする。
+$z\in\operatorname{Sing}(Y)$なら、長さ三以上の全ファイバー値は
+ある非零二次式の零点に含まれる。
+\end{lemma}
+\begin{proof}
+独立な二変数二次式の共通因子は一次式なので、共通根は一つである。
+中心座標と二次式の基底を選び、$z=[u:v:x]=[0:1:0]$として
+\[
+ Q_1=u^2+a(x)u+b(x)v+c(x),\qquad
+ Q_2=uv+d(x)u+e(x)v+f(x)
+\]
+と書く。$a,b,d,e$は一次式、$c,f$は二次式である。
+$z$での$Q_2$の$u$偏微分は一であり、$Q_1$の微分は$x$方向の$b$だけである。
+従って$z$が$Y$の特異点であることは、$b$が恒等零であることと同値である。
+この条件の下で
+\[
+ \begin{split}
+ (v+d)Q_1-(u+a-e)Q_2
+  &=(de-f)u+Bv+(dc-af+ef),\\
+ B&=e^2-ae+c
+ \end{split}
+\]
+が成り立つ。
+$B(x)\ne0$ではこの一次式で$v$を消去でき、残る$Q_1$は$u$についてmonicな二次式である。
+従って$Y$のアフィンファイバー、従って$X$のファイバーの長さは高々二である。
+
+$B$が恒等零なら
+\[
+                         Q_1=(u+e)(u+a-e)
+\]
+と因数分解する。
+$Y$は整で、その斉次イデアルは二次式で生成され、非零一次式を含まない。
+従ってその座標環の次数一の二つの非零元の積が零となり矛盾する。
+よって$B\ne0$であり、これが求める二次式である。
+\end{proof}
+
+\begin{corollary}\label{cor:f2-nodal-centre-smooth-or-disjoint}
+系\ref{cor:f2-nodal-centre-pencil-full-rank}の二十印候補の中心直線$\ell$は、
+$Y$を避けるか、$Y$の滑らかな一点と交わるかのいずれかである。
+後者では$\ell\cap Y$のスキーム長は一である。
+$Y$の特異点を通る中心直線は全て排除される。
+\end{corollary}
+\begin{proof}
+中心制限階数は二なので、二つの制限二次式に共通零点がなければ$\ell\cap Y=\varnothing$である。
+共通零点があれば、その最大公約数は一次式だから交叉スキームは長さ一の一点である。
+その点が$Y$の特異点なら、前補題と
+系\ref{cor:two-quadrics-low-centre-rank-marks}と同じ二次式と平面の積の議論が二十印を排除する。
+従って共通根は滑らかな点に限られる。
+\end{proof}

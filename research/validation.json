@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "version": 1321,
+  "version": 1322,
   "date": "2026-12-02",
   "reviewed_input": {
-    "remote_source_commit": "9c05cf0c80365ba17de2b960d8b43cd25790e4f9",
-    "scope": "v1320 main and direct dependencies of the nodal kernel pushforward, low-centre-rank projection, and infinitely near partner models."
+    "remote_source_commit": "2da7db0185cac95fa9c61220e928891bc812d208",
+    "scope": "v1321 canonical main plus directly dependent scroll/near-centre and two-quadric projection proofs."
   },
   "generation": {
     "result": "PASS",
-    "scope": "Integrated the non-two-torsion two-point kernel theorem, rank0/1 projection exclusion, near-partner CI exclusion and aligned singular-scroll boundary; valid older results retained."
+    "scope": "Integrated singular-scroll exclusion, vertex-near/both-near CI models and full nodal nontrivial two-torsion2+2 exclusion, plus singular common-root projection exclusion. Included the smooth-root residual-map and Pi polar-plane exclusions."
   },
   "checks": [
     {
@@ -36,7 +36,7 @@
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
       "scope": "Current paths, JSON, expanded TeX includes, all labels and citations. Structural verification only.",
-      "last_run_version": 1321,
+      "last_run_version": 1322,
       "source_unchanged_since_last_run": false
     },
     {
@@ -85,39 +85,55 @@
       "command": "python3 computations/verify_cubic_cone_genus_two_nodal_kernel.py",
       "result": "PASS",
       "scope": "General r,mu chart identities, exceptional points, nonzero Jacobian, node coefficients and retained omega=r/-r/mu=omega specializations.",
-      "last_run_version": 1321
+      "last_run_version": 1321,
+      "source_unchanged_since_last_run": true
     },
     {
       "command": "python3 computations/verify_two_quadric_low_rank_projection.py",
       "result": "PASS",
-      "scope": "Six exact elimination identities including the beta=0 repeated-root boundary; the dimension/degree proof is in the manuscript.",
-      "last_run_version": 1321
+      "scope": "Eight exact elimination identities, including singular common-root elimination/factorization and the repeated-root boundary; geometric proof independently audited.",
+      "last_run_version": 1322,
+      "source_unchanged_since_last_run": false
     },
     {
       "command": "python3 computations/verify_cubic_cone_genus_two_near_ci.py",
       "result": "PASS",
       "scope": "General r,rho six-section/condition minors, near-centre ideal, cubic identity, A1 Jacobian and exact rank18 of the aligned quadratic product matrix over QQ(r).",
-      "last_run_version": 1321
+      "last_run_version": 1321,
+      "source_unchanged_since_last_run": true
+    },
+    {
+      "command": "python3 computations/verify_cubic_cone_genus_two_near_scroll.py",
+      "result": "PASS",
+      "last_run_version": 1322,
+      "scope": "General-r scroll parametrization, divisor3H-R, G=t*delta/K=s*delta and vertex A1 elimination identities."
+    },
+    {
+      "command": "python3 computations/verify_cubic_cone_genus_two_vertex_near_ci.py",
+      "result": "PASS",
+      "last_run_version": 1322,
+      "scope": "General-r/epsilon six-section, centre conditions, nodal quartic, complete intersection, inverse, L/J and A1 chart identities."
+    },
+    {
+      "command": "python3 computations/verify_two_quadric_smooth_root_projection.py",
+      "result": "PASS",
+      "last_run_version": 1322,
+      "scope": "Thirteen exact polynomial identities for cubic supports, boundary roots and residual-map inverses; geometric support dimension, polar argument and exclusions independently audited."
     }
   ],
   "proof_review": {
-    "scope": "Root and independent cross-reviewers audited all three new general proofs: node/gluing charts, finite-completion argument on Gamma, exact two-point noninvertible locus, conductor Hilbert function and cokernel identification; rank0/1 elimination including repeated binary roots; near-partner base cluster, A1 contraction and local Theta triviality, CI exclusion and aligned height2 scroll boundary. No full audit of older results.",
+    "scope": "Root and independent reviewers audited all new general proofs: scroll incidence and nonfinite vertex, local boundary intersections, vertex-near/both-near CI models and total-transform conductor Hilbert calculation, singular common-root elimination, smooth-root cubic supports and their residual-map differential, and the polar-plane exclusion at Pi. No full audit of older classification results.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
   "mathematical_scope": {
-    "geometry": "All Segre and proper nodal two-torsion pairs remain excluded. Proper non-two-torsion pairs now exclude every centre-rank0/1 projection, but rank2 admits higher finite fibres and needs a separate argument. Two-torsion near partner pairs with rho!=0 are excluded despite an A1 contraction; rho0 is a singular cubic scroll, not a CI. Other near/flex/cusp and singular-direction-base branches remain.",
+    "geometry": "All permitted nodal nonflex nontrivial two-torsion2+2 clusters with input-base-free singular-direction lifts are excluded. Proper non-two-torsion projections exclude ranks0/1, rank2 singular common roots, smooth common roots outside Pi union R_C union R_D, and all smooth roots in Pi. Remaining centres are disjoint from Y or meet a smooth reduced point of R_C union R_D outside X. Non-two-torsion near/flex/cusp and singular-direction input-base branches remain.",
     "completion": "One central algebra type and one fixed noncommuting pair are excluded. All-spectrum linear reduction is not a solution of the residual quadratics or AS certification."
   },
   "tex": {
-    "result": "BLOCKED_CURRENT_ENVIRONMENT",
+    "result": "BUILD_IN_PROGRESS",
     "engine": "LuaLaTeX / latexmk",
-    "scope": "All three commands were attempted and exited12 because the environment lacks lualatex.fmt and core LaTeX/Japanese files. Source structural check passed. Environment repair is in progress; no current PDF or visual QA is claimed.",
-    "exit_codes": {
-      "nc-p3": 12,
-      "plan_ja": 12,
-      "notes_ja": 12
-    }
+    "scope": "Local format, LaTeX/Japanese package set and font map repaired; a Japanese/math/hyperref smoke document produced a PDF. All three current v1322 documents are compiling. Final success, references and changed-page visual QA are not yet claimed."
   },
   "not_performed": [
     "Formal proof verification, external refereeing or novelty certification",
@@ -130,18 +146,26 @@
     "Finite-edge H2 via Theta, residual completion strata, all-degree AS recognition and full indexed classification."
   ],
   "concurrent_work": {
-    "scope": "Remaining centre-rank2 projections and the aligned singular-scroll boundary; incomplete work is not a theorem."
+    "scope": "Remaining disjoint centres and two residual planes; note strategies are not exclusions."
   },
   "remote_save": {
-    "result": "PENDING",
-    "scope": "v1321 source checkpoint has not yet been saved remotely."
+    "result": "SOURCE_CHECKPOINT_VERIFIED",
+    "verified_version": 1321,
+    "commit": "2da7db0185cac95fa9c61220e928891bc812d208",
+    "tree": "bcc5df6896034db043d4ab3722a6520fffb21fcc",
+    "scope": "Exact source tree and main ref read back. Current v1322 changes await their next normal save."
   },
   "hub_save": {
-    "result": "PENDING",
+    "result": "VERIFIED",
+    "verified_version": 1321,
     "order": [
       "uedakazushi/research-hub-okawa",
       "uedakazushi/research-hub"
     ],
-    "scope": "Update after the source checkpoint is verified."
+    "commits": {
+      "uedakazushi/research-hub-okawa": "ff3da535be4221cd4c97be29f68d9a28d6301a06",
+      "uedakazushi/research-hub": "be47507acc3dddc1bfaf30b24b9029b47aa3a812"
+    },
+    "scope": "Both README texts read back exactly; v1322 updates follow verified source save."
   }
 }

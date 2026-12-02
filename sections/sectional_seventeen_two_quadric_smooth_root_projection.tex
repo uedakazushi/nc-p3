@@ -1,0 +1,282 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{滑らかな中心共通根と三次支持空間}
+\label{sec:two-quadrics-smooth-centre-root}
+
+本節では、二次鉛筆の中心制限階数が二で、中心直線が二次式交叉の滑らかな一点と交わる場合を扱う。
+まず一般の消去によって三重ファイバー値を三次式で消し、
+次に非二捩れ固有二対型の残余線形系を用いて三次式の空間を三次元以上にする。
+核束の二つの非可逆点は、最後に二つの線型条件として吸収する。
+
+\subsection{中心で消える三次関係からの支持三次式}
+
+補題\ref{lem:two-quadrics-low-centre-rank}と同様に、
+$Y\subset\mathbb P^5$を整な二次式交叉三次元多様体、$X\subset Y$を整曲面とする。
+中心直線$\ell$は$X$を避け、その射影像$D_X\subset\mathbb P^3$は次数$d_X>4$の整曲面とする。
+中心制限階数は二で、その共通根$z$は$Y$の滑らかな点とする。
+前節と同じ中心座標を選び、
+\begin{equation}\label{eq:two-quadrics-smooth-root-normal}
+ \begin{split}
+ Q_1&=u^2+a(x)u+b(x)v+c(x),\\
+ Q_2&=uv+d(x)u+e(x)v+f(x)
+ \end{split}
+\end{equation}
+と書く。ここで$z=[0:1:0]$、$b\ne0$であり、$b=0$は射影先の一平面である。
+以下では
+\[
+ A=de-f,\qquad B=bd+e^2-ae+c,\qquad C=dc-af+ef
+\]
+と置く。消去恒等式は
+\begin{equation}\label{eq:two-quadrics-smooth-root-critical}
+ (v+d)Q_1-(u+a-e)Q_2=bv^2+Au+Bv+C
+\end{equation}
+である。
+
+\begin{lemma}\label{lem:two-quadrics-cubic-support}
+$T$を$X$上で零となる三次式で、$T(z)=0$かつ$T|_Y\ne0$とする。
+$Q_1,Q_2$の一次式倍を除けば
+\[
+             T\equiv l(x)v^2+A_2(x)u+B_2(x)v+C_3(x)\pmod{I_Y}
+\]
+と書ける。下付きは次数を表し、$l$は一次式である。
+三次式
+\[
+             U_T=bA_2-lA,\qquad V_T=bB_2-lB
+\]
+は全ての長さ三以上の$X$の射影ファイバー値で零となる。
+少なくとも一方は非零である。
+
+さらに、三次式の有限次元部分空間$\mathcal T\subset H^0(Y,\mathcal I_{X/Y}(3))$が
+$z$で消え、その微分が$T_z^*Y$を張るなら、
+$\{U_T,V_T:T\in\mathcal T\}$の張る三次式空間は三次元以上である。
+\end{lemma}
+
+\begin{proof}[消去と全ファイバーへの適用]
+$T(z)=0$は$v^3$の係数が零であることを意味する。
+$uQ_1,vQ_1,vQ_2$を順に引いて$u^3,u^2v,uv^2$を消し、
+さらに$x$の一次式倍の$Q_1,Q_2$で$u^2,uv$の項を消せば、指定の形を得る。
+この操作は$T$に関して線型に行える。
+式\eqref{eq:two-quadrics-smooth-root-critical}により
+\begin{equation}\label{eq:two-quadrics-smooth-root-cubic-reduction}
+ bT\equiv U_Tu+V_Tv+T_4\pmod{I_Y},\qquad
+ T_4=bC_3-lC.
+\end{equation}
+
+$b(x)\ne0$では三式$Q_1,Q_2,bv^2+Au+Bv+C$によって
+全二次単項式が$1,u,v$の線型結合になる。
+従って$Y$のアフィンファイバーの座標環はこれら三元で張られる。
+$X$のファイバー長が三以上なら、その座標環は長さちょうど三で、$1,u,v$は基底となる。
+$T$はその座標環で零だから、式\eqref{eq:two-quadrics-smooth-root-cubic-reduction}は
+$U_T(x)=V_T(x)=T_4(x)=0$を与える。
+
+$b(x)=0$のファイバーも含める必要がある。
+このとき$B=Q_1(-e)$である。
+$B(x)\ne0$なら$u+e$は$k[u]/(Q_1)$で可逆であり、$Q_2$により$v$を消せるので、
+$Y$のファイバー長は高々二である。
+$B(x)=0$なら$Q_1=(u+e)(u+a-e)$である。
+さらに$A(x)\ne0$なら$Q_2$の$u=-e$での値は$-A(x)\ne0$なので、
+共通零点の座標環では$u+e$が可逆であり、$u=e-a$となる。
+残る$Q_2$は$v$の非定数一次式か非零定数である。
+実際その一次係数$2e-a$が零なら、定数項は$-A\ne0$である。
+従ってこの場合の長さも高々一である。
+よって$b=0$で長さ三以上となるためには$A=B=0$が必要であり、
+そこでは$U_T=V_T=0$が自動的に成り立つ。
+これで退化平面上の正次元の$Y$ファイバーも落とさず扱えた。
+
+$U_T,V_T$がともに恒等零なら、式\eqref{eq:two-quadrics-smooth-root-cubic-reduction}より
+四次式$T_4$は$D_X$上で零となる。
+$d_X>4$なので$T_4=0$であり、$Y$の整性と$b\ne0$から$T|_Y=0$となって仮定に反する。
+従って少なくとも一つの非零支持三次式が得られる。
+\end{proof}
+
+\begin{proof}[微分による三次元下界]
+$v=1$の局所座標で、$Y$の$z$における接空間は
+\[
+                         b(x)=0,\qquad u+e(x)=0
+\]
+である。
+上の正規形で$T$の微分は$l(x)$だから、$\mathcal T$の微分が全余接空間を張ることは、
+$l$の$b$を法とする像が三次元を張ることと同値である。
+
+$A,B$の両方が$b$で割り切れることはない。
+もしそうなら、$b=0$上で$f=de$, $c=ae-e^2$となり、
+二式$Q_1,Q_2$は線型三次元空間
+\[
+                         \{b(x)=0,\ u+e(x)=0\}\simeq\mathbb P^3
+\]
+の全体で零となる。
+これは整で次数四の$Y$に不可能である。
+従って整域$k[x]/(b)$で$\bar A$または$\bar B$が非零である。
+一方
+\[
+                 (\overline{U_T},\overline{V_T})=-\bar l(\bar A,\bar B).
+\]
+非零の二次式を掛ける写像は単射なので、三つの独立な$\bar l$から
+$U_T$または$V_T$の三つの独立な像が得られる。
+従って支持三次式空間の次元は三以上である。
+\end{proof}
+
+\subsection{非二捩れ八次像の残余線形系}
+
+ここからは節\ref{sec:f2-general-node-two-quadrics}の非二捩れ固有二対型に戻る。
+二次鉛筆の正規形を、混同を避けて大文字で
+\[
+ Y=V(AB+CD,\ CE+DF)\subset\mathbb P^5_{[A:B:C:D:E:F]}
+\]
+と書き、
+\[
+ \Pi=\{B=C=D=0\},\qquad \Pi'=\{A=C=D=0\}
+\]
+とする。既知の因子類は$X\sim2H+\Pi'-\Pi$である。
+この正規形は、命題\ref{prop:f2-nodal-octic-divisor-class}の孤立特異点$P_0=[e_0]$を$A$軸へ、
+他方の孤立特異点$[f_0]$を$B$軸へ送るよう選んでいる。
+同命題の特異直線は$\{A=B=C=D=0\}$なので、ある$(\sigma,\tau)\ne(0,0)$に対して
+\[
+ P_0=[1:0:0:0:0:0],\qquad P_+=[0:0:0:0:\sigma:\tau],
+ \qquad \Gamma=\langle P_0,P_+\rangle\subset\Pi
+\]
+となる。元の六切断座標における$P_+$の表示と、この線型正規形の座標表示を区別する。
+さらに二平面を
+\[
+ R_C=\{A=D=E=0\},\qquad R_D=\{A=C=F=0\}
+\]
+と定める。
+
+\begin{lemma}\label{lem:f2-nodal-residual-cubic-map}
+反射的階数一層$\mathcal O_Y(H+\Pi-\Pi')$は独立な四切断
+\[
+                         A,\quad C,\quad D,\quad
+                         G=\frac{AE}{D}=-\frac{AF}{C}
+\]
+を持つ。
+対応する有理写像
+\[
+             \Phi:Y\dashrightarrow\mathbb P^3,
+             \qquad [A:B:C:D:E:F]\longmapsto[A:C:D:G]
+\]
+は$Y\setminus(\Pi\cup R_C\cup R_D)$上で局所同型である。
+四切断に$X$の標準切断を掛けると、$X$を含む四つの独立な三次式を得る。
+従ってこの開集合内の$z\notin X$では、$z$で消える三次関係の微分が$T_z^*Y$を張る。
+\end{lemma}
+
+\begin{proof}[切断の正当性]
+正規な$Y$上の反射的階数一層の切断は余次元一の付値で判定できる。
+$C,D$が同時に零となる余次元一部分は$\Pi\cup\Pi'$である。
+それ以外では$G=AE/D=-AF/C$の少なくとも一方を使えるので極はない。
+$\Pi$の一般点では$A,E,F$が単元で、$C,D$の消失次数は一、$B$の消失次数は二である。
+従って$G$の極は一次である。
+$\Pi'$の一般点では$B,E,F$が単元で、$C,D$は一次、$A$は二次で消え、$G$は一次で消える。
+よって$G$は指定の層の切断である。
+$A,C,D$も$\Pi'$で少なくとも一回消えるので同じ層の切断である。
+
+これらは独立である。
+実際$A=1$、$(C,D)\ne(0,0)$では$C,D,G$が独立な局所座標であり、
+$B=-CD$, $E=GD$, $F=-GC$となる。
+四切断間の定数線型関係はここで零となるため、全係数が零である。
+\end{proof}
+
+\begin{proof}[局所同型の全開集合]
+$A\ne0$では$\Pi$の外は$(C,D)\ne(0,0)$であり、前項の座標が局所同型を与える。
+逆有理写像は
+\[
+ [\alpha:\gamma:\delta:\eta]\longmapsto
+ [\alpha^2:-\gamma\delta:\alpha\gamma:\alpha\delta:\eta\delta:-\eta\gamma]
+\]
+である。
+
+$A=0$の点で$C\ne0$なら$D=E=0$なので$R_C$に属し、
+$D\ne0$なら$C=F=0$なので$R_D$に属する。
+従って三平面の外で$A=0$となる点は$\Pi'$上にあり、$B,E,F$はいずれも非零である。
+この近傍で
+\[
+ D=-\frac{CE}{F},\qquad A=\frac{C^2E}{BF}
+\]
+と解ける。
+$\Pi'$の局所方程式$C$で四切断を割って自明化すると
+\[
+             \Phi=\left[\frac{CE}{BF}:1:-\frac EF:-\frac EB\right].
+\]
+これは$B,E,F$が単元である開集合と、標的の$\gamma=1$, $\delta\eta\ne0$の開集合との同型である。
+上の逆写像もそこで正則である。
+以上で指定開集合の全てを覆った。
+\end{proof}
+
+\begin{proof}[三次関係と微分]
+$X\sim2H+\Pi'-\Pi$より$3H-X\sim H+\Pi-\Pi'$である。
+したがって四切断に$X$の標準切断を掛けると、$\mathcal O_Y(3H)$の切断で$X$上零となるものを得る。
+二次式完全交叉のKoszul列より
+$H^0(\mathbb P^5,\mathcal O(3))\to H^0(Y,\mathcal O_Y(3))$は全射であり、
+これらは実際の四つの三次多項式に持ち上がる。
+
+$z\notin X$では$X$の標準切断は単元であり、四三次式の射影比は$\Phi$に等しい。
+$\Phi$が局所同型なので、$z$で消える線型結合の微分は三次元の$T_z^*Y$を張る。
+\end{proof}
+
+\begin{theorem}\label{thm:f2-nodal-smooth-root-open-exclusion}
+非二捩れ固有二対型で、自由な四入力が整八次像を持ち、
+対称四行二次行列$N$が$N\kappa=0$、$\det N\ne0$を満たすとする。
+中心制限階数が二で、中心直線と$Y$の共通根が
+\[
+                      z\in Y\setminus(\Pi\cup R_C\cup R_D)
+\]
+にあるなら、$N$の階数一以下の点に三次評価が同型となる二十被約印は存在しない。
+従って二十印候補の中心直線は、$Y$を避けるか、
+三平面$\Pi\cup R_C\cup R_D$内の$Y$の滑らかな一点と交わるかのいずれかに限られる。
+後者の点は$X$の外にあり、交叉スキームの長さは一である。
+\end{theorem}
+
+\begin{proof}
+中心直線は$X$を避けるので$z\notin X$である。
+補題\ref{lem:f2-nodal-residual-cubic-map}から、$z$で消える三次関係の微分が$T_z^*Y$を張る。
+補題\ref{lem:two-quadrics-cubic-support}により、全ての長さ三以上のファイバー値で零となる
+三次式の空間$K$は三次元以上である。
+
+系\ref{cor:f2-nodal-cokernel-identification}により、
+二点$f(P_0),f(P_+)$の外では$N$の余核次元はファイバー長に一致する。
+従って、階数一以下の点はこの二点を除き全て$K$の零点である。
+$K$に二点での零条件を課しても非零の切断が残るから、
+$N$の階数一以下の全点で零となる非零三次式が得られる。
+これは二十印への三次評価の単射性に反する。
+最後の残余の記述には系\ref{cor:f2-nodal-centre-smooth-or-disjoint}を合わせる。
+三平面内の滑らかな共通根と、$Y$を避ける中心直線は、本定理では排除していない。
+\end{proof}
+
+\subsection{核の例外直線を含む平面の排除}
+
+\begin{proposition}\label{prop:f2-nodal-pi-centre-exclusion}
+前定理の設定で、滑らかな中心共通根$z$が$\Pi$に属する場合も、
+三次評価が同型となる二十被約印は存在しない。
+従って二十印候補の中心直線は、$Y$を避けるか、
+$R_C\cup R_D$内の$Y$の滑らかな一点と交わるかのいずれかに限られる。
+\end{proposition}
+\begin{proof}
+$\Pi$上の滑らかな点では$A\ne0$かつ$(E,F)\ne(0,0)$である。
+$A=0$は$Y$の特異直線で、$E=F=0$は孤立特異点だからである。
+$E\ne0$の場合、$\mathcal O_Y(H+\Pi-\Pi')$を局所的に$1/D$で自明化すると、
+残余写像の四切断は
+\[
+                         (AD,\ CD,\ D^2,\ AE)
+\]
+となる。$AE$は単元であり、$\Pi$上で$C=D=0$だから、
+$\Phi$の微分は階数一である。
+$F\ne0$の場合も$1/C$の自明化で
+$(AC,C^2,CD,-AF)$となり、同じ結論を得る。
+
+四つの独立な三次関係のうち、$z$で消える空間は三次元であり、
+その微分の像は一次元である。
+従って$z$で値と微分がともに零となる非零関係$T|_Y$を選べる。
+補題\ref{lem:two-quadrics-cubic-support}の記法で、これは$l$が$b$の定数倍であることを意味する。
+式\eqref{eq:two-quadrics-smooth-root-critical}の定数倍を引けば$l=0$とできる。
+具体的に$l=\alpha b$なら$A_2$を$A_2-\alpha A$、$B_2$を$B_2-\alpha B$へ替えるので、
+この操作は支持三次式$U_T,V_T$自体を変えない。
+得られる支持三次式は$U_T=bA_2$, $V_T=bB_2$であり、少なくとも一方は非零である。
+
+一次式$b(x)$は、$Q_1$の$z$における極超平面の式である。
+$\Pi$は$Y$に含まれる線型平面で$z\in\Pi$だから、この極超平面は$\Pi$全体を含む。
+また核束の二つの非可逆点$P_0,P_+$は$\Gamma\subset\Pi$に属する。
+従って$b$は射影先の$f(P_0),f(P_+)$でも零である。
+上で得た非零支持三次式は、普通の三重ファイバー値だけでなく、この二例外像でも零となる。
+系\ref{cor:f2-nodal-cokernel-identification}により$N$の階数一以下の全点で零となり、
+二十印への三次評価の単射性に反する。
+残余の二平面への限定は前定理と合わせて得られる。
+\end{proof}
