@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1338,
+  "version": 1339,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14785,6 +14785,69 @@
         "note:f2-joint-ramified-conductor-module"
       ],
       "limits": "No identification with the global five-section module or actual window/AS assertion."
+    },
+    {
+      "id": "joint_coincident_residue",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_joint_coincident_residue.tex",
+      "labels": [
+        "thm:f2-joint-coincident-constant-jet"
+      ],
+      "statement": "tau=r:theta=Delta,detG1/trA0,g modulo q is a nonzero constant for distinct/double roots; nonhomogeneous s remains.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_joint_coincident_residue.py"
+      ],
+      "limits": "No unstated all-centre extension or complete classification."
+    },
+    {
+      "id": "selfdual_centre_transport",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_joint_centre_transport.tex",
+      "labels": [
+        "prop:f2-selfdual-centre-transport"
+      ],
+      "statement": "Explicit symmetric centre transport with only detL denominator;20 cubic-independent marks require quartic2-minor span<=15.",
+      "verification": [
+        "computations/cubic_cone_genus_two_symmetric_centre_transport.py"
+      ],
+      "limits": "No unstated all-centre extension or complete classification."
+    },
+    {
+      "id": "four_quadrics_cubic_growth",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/quadratic_four_space_growth.tex",
+      "labels": [
+        "prop:four-quadrics-cubic-growth"
+      ],
+      "statement": "Four independent quadrics without a common linear factor have cubic multiple span>=12; two lines plus3 exceptional points can be removed.",
+      "verification": [],
+      "limits": "No unstated all-centre extension or complete classification."
+    },
+    {
+      "id": "ramified_scalar_symmetric_octics",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar.tex",
+      "labels": [
+        "prop:f2-ramified-scalar-symmetric-octics"
+      ],
+      "statement": "Fixed ramified scalar node/cusp at centre(1,2,3,5,7) have invertible symmetry,independent10 components and absolutely irreducible octics.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_scalar.py"
+      ],
+      "limits": "No unstated all-centre extension or complete classification."
+    },
+    {
+      "id": "ramified_scalar_specified_centre_marks",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_marks.tex",
+      "labels": [
+        "prop:f2-ramified-scalar-general-centre-marks-excluded"
+      ],
+      "statement": "The specified centre is excluded in both types by quartic2-minor span20; minors3 mod17 and11 mod41.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_scalar_marks.py"
+      ],
+      "limits": "No unstated all-centre extension or complete classification."
     }
   ],
   "document_paths": {
@@ -14889,7 +14952,16 @@
     "joint_residue_check": "computations/verify_cubic_cone_genus_two_joint_residue_obstruction.py",
     "middle_roots_scalar": "sections/sectional_seventeen_cubic_cone_genus_two_middle_roots_scalar.tex",
     "middle_roots_scalar_check": "computations/verify_cubic_cone_genus_two_middle_roots_scalar.py",
-    "ramified_conductor_module": "research/notes/cubic_cone_genus_two_joint_residue_boundary.tex"
+    "ramified_conductor_module": "research/notes/cubic_cone_genus_two_joint_residue_boundary.tex",
+    "joint_coincident_residue": "sections/sectional_seventeen_cubic_cone_genus_two_joint_coincident_residue.tex",
+    "joint_coincident_residue_check0": "computations/verify_cubic_cone_genus_two_joint_coincident_residue.py",
+    "selfdual_centre_transport": "sections/sectional_seventeen_cubic_cone_genus_two_joint_centre_transport.tex",
+    "selfdual_centre_transport_check0": "computations/cubic_cone_genus_two_symmetric_centre_transport.py",
+    "four_quadrics_cubic_growth": "sections/quadratic_four_space_growth.tex",
+    "ramified_scalar_symmetric_octics": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar.tex",
+    "ramified_scalar_symmetric_octics_check0": "computations/verify_cubic_cone_genus_two_ramified_scalar.py",
+    "ramified_scalar_specified_centre_marks": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_marks.tex",
+    "ramified_scalar_specified_centre_marks_check0": "computations/verify_cubic_cone_genus_two_ramified_scalar_marks.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -14909,25 +14981,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "c2cf0d14b46bd3dead34297be350afef17dee60a",
+  "reviewed_source_commit": "2af99e2df47b7b8a9c786f1edc2613438ad270d8",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "general_unramified_double_centre_pencils_excluded_by_residues",
+    "status": "coincident_jet_reduced_and_ramified_scalar_specified_centres_excluded",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Study ramified attachment pencils containing the affine constant1. First construct complete H5 for r1,tau2,roots0/1,Lambda=<u^2,1> and scalar gluing lambda^2=1/2(node),lambda=1/4(cusp); test symmetry, ten quadratic components, absolute integral octic, rank-one scheme/twenty marks and four-window constraints separately. A rank8 result at one centre is not an all-centre obstruction. Use the fixed-module centre-change formula when proved. In parallel keep tau=r with the actual infinitely-near centres, general gluing subject to det/trace constraints and higher profiles. Do not re-explore the now excluded unramified pencils.",
+    "immediate_next_action": "For fixed ramified scalar systems use centre transport, the unique cubic input relation and new quartic relations to exclude all remaining centres. Determine the noncyclic locus. Prove four quadratic remainders independent without a common linear factor and exceptions contained in two lines plus3 points, then apply the proved cubic-growth lemma. Include all coordinate charts and centres on the cubic. Keep general gluing/geometry and coincident nonhomogeneous s unresolved.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_residue_obstruction.tex",
-      "research/notes/cubic_cone_genus_two_joint_residue_boundary.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_product_model.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_geometry.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_endomorphisms.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_coincident_residue.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_centre_transport.tex",
+      "sections/quadratic_four_space_growth.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_marks.tex"
     ],
-    "known_obstruction": "For nodeT1(1,1) and cuspj=d=1 with tau!=r, actual dual divisor on Q fixes theta=ell_r Delta/ell_tau. The old-node residue sum excludes every unramified attachment pencil<u^2+a,u+b>,a+b^2!=0, with general joint matrix, base parameters and residual roots. Actual E0->L0 must ramify at the old-ruling attachment. In specified coefficient frames detG=r/tau and trA=1/r-1/tau are necessary. Earlier four moving-a planes and the new J=-1/2 scalar planes are independent exact checks. Ramified pencils, tau=r and higher profiles remain; a selfdual rank1 MCM pinch-point module with a length1 normalization defect prevents a purely local-freeness exclusion. ExactH5, opposite multiplier5/intermediate triple20, intrinsic centre-independent necessary duality and twenty-mark restrictions remain available.",
-    "state_of_claim": "General residue obstruction proved under the stated reduced-four-finite/integral-octic/degree17/cone-r2g2 profile hypotheses; proof and direct dependencies independently audited by root and a separate AI reviewer. Local rational identities and the complete middle-root scalar computation regenerated exactly by root. Pinch module is a local example, not a window. No formal proof, confirmed novelty, new AS example or full classification claimed.",
+    "known_obstruction": "同母数τ=rでも双対因子theta=Deltaを決定し、node detG=1/cusp trA=0と、後続根qに対する有限jetの第二方向g modqが非零定数であることを証明した。相異根と重根を覆い、非同次sは保持する。r1tau2,roots0/1,Lambda=<u²,1>のscalar必要値には、中心(1,2,3,5,7)で可逆対称化・十成分独立・絶対既約八次の表示があるが、四次2-minor係数rank20によって二十印がなく、この中心は両型とも排除した。 次は自己双対表示の明示中心変更を用い、三次/四次入力関係と非巡回台から残る全中心の二十印を判定する。4quad独立かつ共通一次因子なしなら一次倍dim>=12の一般補題を使える。具体の例外台・独立性・共通因子条件を別に確認する。一中心での十成分rank8または四次rank20を全中心へ延長しない。",
+    "state_of_claim": "Coincident residue,centre transport,4-quad growth independently audited. Root independently regenerated the ramified coefficient/number-field/reduction and quartic-minor certificates. No all-centre ramified exclusion,new AS example,formal proof or confirmed novelty.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [

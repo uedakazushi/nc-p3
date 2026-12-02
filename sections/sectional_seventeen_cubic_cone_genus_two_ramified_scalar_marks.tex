@@ -1,0 +1,74 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{四次小行列式による指定中心の二十印障害}
+
+
+
+\begin{proposition}[分岐スカラー表示の指定中心を除く二十印障害]
+\label{prop:f2-ramified-scalar-general-centre-marks-excluded}
+命題\ref{prop:f2-ramified-scalar-symmetric-octics}の中心
+$c=(1,2,3,5,7)$ における二つの対称表示 $S=TN$ について
+\[
+                              \dim U_S=20.
+\]
+従って、節点の $\lambda=\pm\sqrt2/2$ と尖点の $\lambda=1/4$ のいずれも、
+この中心では標準有限Frobenius窓に必要な二十印を持たない。
+これは指定中心の排除であり、同じ五切断系の全中心の排除は主張しない。
+\end{proposition}
+\begin{proof}
+行添字対 $(i,j)$、$0\le i<j\le3$ を辞書式に並べる。
+対称性による転置の重複を除き、行添字対が列添字対以下となる組について
+\[
+             S_{iu}S_{jv}-S_{iv}S_{ju}
+\]
+を取ると二十一本となる。
+これらを四次単項式
+$x_{i_1}x_{i_2}x_{i_3}x_{i_4}$、
+$0\le i_1\le i_2\le i_3\le i_4\le3$ の辞書式順序で展開し、
+$21\times35$ の係数行列 $Q_S$ を作る。
+四つの異なる添字に関する恒等式
+\[
+ \Delta_{01\mid23}-\Delta_{02\mid13}+\Delta_{03\mid12}=0
+\]
+により、階数は高々二十である。
+
+前命題の証明書に記録した $N,T$ を使い、次の二十次小行列式を得る。
+選択した行・列の添字は
+\path{computations/cubic_cone_genus_two_ramified_scalar_marks_certificate.json}
+に記録する。
+\[
+\begin{array}{c|c|c|c}
+ \text{型}&\text{還元素点}&\text{小行列式の剰余}&\operatorname{rank}\overline Q_S\\ \hline
+ \text{節点}&(17,\sqrt2-6)&3&20\\
+ \text{尖点}&(41)&11&20
+\end{array}
+\]
+全ての係数分母は指定した素点で単元であり、節点では $6^2=2$ in $\mathbb F_{17}$ である。
+従って非零な剰余は、標数零で同じ小行列式が非零であることを示す。
+恒等式による上界と合わせて $\dim U_S=20$ を得る。
+節点の共役値についても、数体の自己同型で同じ結論が従う。
+
+標準有限窓の二十印では三次制限が同型であり、対称二次行列の全二次小行列式は
+スキームとして零になる
+（定理\ref{thm:finite-opposite-product-gap}の二次持上げと
+定理\ref{thm:opposite-root-triple-octics}）。
+最小四生成表示の基底変更は行列の左右への定数可逆行列の乗法であり、
+二次小行列式の生成イデアルを変えない。
+従って前命題の全普通二次関係から得た $N$、および $S=TN$ にも
+この必要条件が適用される。
+しかし補題\ref{lem:f2-quartic-minor-twenty-mark-obstruction}の上界十五に反する。
+\end{proof}
+
+\paragraph{証明書の再生と判定範囲。}
+\path{computations/verify_cubic_cone_genus_two_ramified_scalar_marks.py}
+は前命題の正確な疎係数証明書から $N,T$ を復元し、
+二十一本の小行列式、係数行列、選択した小行列式を有限体上で再計算する。
+ここで用いるのは、未飽和の小行列式イデアル $I_2(S)$ に対する
+\[
+                      \dim\bigl(R/I_2(S)\bigr)_4=15
+\]
+という四次の等式だけである。
+これを飽和座標環のHilbert関数や階数一軌跡の長さと同一視せず、
+有限体の点数、平坦性、局所長の仮定も用いない。
+中心変更によってこの係数階数は変わり得るため、
+全中心の排除には $\dim U_S\le15$ となり得る中心の検査がさらに必要である。

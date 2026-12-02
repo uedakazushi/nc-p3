@@ -1,0 +1,158 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{自己双対表示の中心変更と二十印の四次必要条件}
+\label{sec:f2-selfdual-centre-transport}
+
+自己双対性が中心に依存しないことから、対称行列の十成分の独立性や二十印条件まで
+中心に依存しないと結論することはできない。
+本節では、一つの確認済みの自己双対 $S$ 自由表示から、
+別の中心の対称二次行列を直接作る。
+これにより中心ごとの普通の二次核と定数対称化を再計算せず、
+十成分と四次小行列式の係数作用素を調べられる。
+
+\begin{proposition}[旧核生成元を保つ中心変更公式]
+\label{prop:f2-selfdual-centre-transport}
+$S=k[Y_0,\ldots,Y_4]$ とし、次数零の四元で生成される加群 $\mathsf M$ が
+完全な自己双対自由表示
+\[
+ 0\longrightarrow S(-3)^4
+ \xrightarrow{\binom{N}{-L^{\mathsf t}}}
+ S(-1)^4\oplus S(-2)^4
+ \xrightarrow{[\,L\ \ N\,]}S^4\longrightarrow\mathsf M\longrightarrow0
+\]
+を持つとする。ここで $L$ は一次、$N=N^{\mathsf t}$ は二次で、
+$LN=NL^{\mathsf t}$ とする。
+中心 $c$ に対して $C=L(c)$ が可逆なら、
+\begin{equation}\label{eq:f2-centre-transport-global}
+ N_c(Y)=N(Y)C^{\mathsf t}
+       -L(Y)\partial_cN(Y)
+       +L(Y)C^{-1}N(c)L(Y)^{\mathsf t}
+\end{equation}
+は対称で $\partial_cN_c=0$ を満たす。
+従って $W=\ker c$ の四変数の二次式行列であり、旧核生成元を保った表示
+\[
+ 0\longrightarrow(\operatorname{Sym}W)(-2)^4
+   \xrightarrow{N_c}(\operatorname{Sym}W)^4
+   \longrightarrow\mathsf M\longrightarrow0
+\]
+を与える。
+\end{proposition}
+\begin{proof}[対称性と中心方向の消滅]
+$D=\partial_cN$、$Q=N(c)$ と書く。
+恒等式 $LN=NL^{\mathsf t}$ を $Y+tc$ に代入して係数を比較すると
+\[
+ CQ=QC^{\mathsf t},\qquad
+ CN+LD=NC^{\mathsf t}+DL^{\mathsf t},\qquad
+ CD+LQ=DC^{\mathsf t}+QL^{\mathsf t}
+\]
+を得る。第一式から $C^{-1}Q$ は対称であり、第二式から
+$NC^{\mathsf t}-LD$ も対称である。
+従って式 \eqref{eq:f2-centre-transport-global} は対称である。
+また $\partial_cD=2Q$、$\partial_cL=C$ と第三式を用いれば
+$\partial_cN_c=0$ が従う。
+四つの旧核生成元を行に並べたものを $\boldsymbol\kappa^{\mathsf t}$ とすると、
+$\boldsymbol\kappa^{\mathsf t}L=\boldsymbol\kappa^{\mathsf t}N=0$ なので、
+$\boldsymbol\kappa^{\mathsf t}N_c=0$ も直ちに従う。
+\end{proof}
+\begin{proof}[自由表示の対称な消去]
+$S=R[w]$、$R=\operatorname{Sym}W$ と書き、
+\[
+ L=wC+A,
+ \qquad N=w^2N_2+wN_1+N_0,
+ \qquad B=C^{-1}A,\quad K_i=C^{-1}N_i
+\]
+と置く。
+生成元を $C^{\mathsf t}\boldsymbol\kappa$ に変えると、表示の第一段は
+\[
+ [\,wI+B\quad K(w)\,],\qquad K(w)=w^2K_2+wK_1+K_0
+\]
+となり、$(wI+B)K^{\mathsf t}=K(wI+B)^{\mathsf t}$ を満たす。
+係数比較から $K_2$ と $BK_2-K_1$ は対称である。
+従って対称な一次行列
+\[
+                       Q_1=-wK_2+BK_2-K_1
+\]
+を用いて二次関係を $K+(wI+B)Q_1$ に替えると、
+\[
+                       S_c=K_0+B^2K_2-BK_1
+\]
+という $w$ に依存しない行列を得る。
+この関係基底変更は可逆な次数付き上三角操作である。
+対称性を保つ恒等式の $w$ 係数と定数項から
+\[
+                         S_c=S_c^{\mathsf t},\qquad
+                         BS_c=S_cB^{\mathsf t}
+\]
+が従う。
+$wI+B$ を消去すると、$w$ は $-B$ として作用し、後者の恒等式により
+$S_c$ の関係部分加群を保存する。従って $\mathsf M\simeq\operatorname{coker}_R S_c$ である。
+もとの完全表示の Hilbert 級数は $4(1-t^2)/(1-t)^4$ なので、
+$S_c:R(-2)^4\to R^4$ は単射である。
+実際、余核が同じ Hilbert 級数を持つため、その核の Hilbert 級数は零となる。
+
+旧核生成元へ戻すと行列は $CS_cC^{\mathsf t}$ となる。
+上の三係数恒等式を用いて整理すると、これが
+式 \eqref{eq:f2-centre-transport-global} に等しい。
+従って記載の普通の二次自由表示を得る。
+\end{proof}
+
+\paragraph{係数計算の大きさ。}
+$\delta(c)=\det L(c)$ とすれば、分母を払った行列は
+\[
+ \delta N_c=
+ \delta\bigl(NC^{\mathsf t}-L\partial_cN\bigr)
+                 +L\operatorname{adj}(C)N(c)L^{\mathsf t}
+\]
+であり、各二次係数は中心座標に関して五次の斉次多項式となる。
+$c_p\ne0$ の座標を選び $Y_p=0$ に制限すれば、中心方向商の四変数表示を得る。
+その十成分の係数は $10\times10$ 行列で比較できる。
+この階数は $c$ とともに変わり得る。
+従って一中心で十成分が従属していても、他の中心の実窓は排除できない。
+
+\begin{lemma}\label{lem:f2-quartic-minor-twenty-mark-obstruction}
+無限体 $k$ 上で $R=k[x_0,x_1,x_2,x_3]$ とし、
+二次式を成分とする四行行列 $S$ の全二次小行列式が張る部分空間を
+$U_S\subset R_4$ と書く。
+三次制限写像
+\[
+                  R_3\longrightarrow H^0(Z,\mathcal O_Z(3))
+\]
+が同型となる長さ二十の有限部分スキーム $Z\subset\mathbb P^3$
+において、$S$ の全二次小行列式が零になるなら、
+\[
+                             \dim U_S\le15.
+\]
+従って $\dim U_S\ge16$ は、そのような二十印の存在を妨げる。
+この判定には $Z$ の被約性も、小行列式イデアルの飽和性も必要ない。
+\end{lemma}
+\begin{proof}
+$Z$ の台で零にならない一次式 $\ell$ を取る。
+$\ell$ による乗法は
+$\mathcal O_Z(3)\simeq\mathcal O_Z(4)$ を与えるため、
+$\ell R_3$ の四次制限だけで $H^0(Z,\mathcal O_Z(4))$ の全二十次元を張る。
+一方、$U_S$ は制限写像の核に含まれる。
+従って
+\[
+             20\le \dim(R_4/U_S)=35-\dim U_S
+\]
+であり、所望の不等式を得る。
+\end{proof}
+
+対称性で重複を除いた二次小行列式は二十一本であり、
+その四次係数行列は $21\times35$ である。
+中心変更公式により、分母を払った各係数の中心次数は高々十となる。
+従って実窓の中心は、$\det L(c)\ne0$ と十成分独立性の開集合の中で、
+この係数行列の十六次小行列式が全て消える場所に限られる。
+これは\emph{中心を変数とする必要条件}であり、
+一つの検査中心での二十印の不存在を全中心へ移してはいない。
+
+\paragraph{実装と確認。}
+式 \eqref{eq:f2-centre-transport-global} と二つの係数作用素は
+\path{computations/cubic_cone_genus_two_symmetric_centre_transport.py} に実装する。
+一つの非対称表示を $T N=N^{\mathsf t}T^{\mathsf t}$ によって対称化した場合、
+旧核生成元を保つ対称行列は $N(T^{\mathsf t})^{-1}$ である。
+$TN$ を用いる場合は、同時に旧核生成元を $(T^{\mathsf t})^{-1}\boldsymbol\kappa$ に変え、
+一次行列のフレームも合わせる必要がある。
+この区別を保持した尖点分岐候補の検算では、十成分階数八の中心から輸送した行列が、
+一般中心で独立に構成した階数十の対称行列と非零定数倍で一致した。
+必要自己双対性は中心変更を制御するが、十成分独立性と二十印条件は別に検査する。
