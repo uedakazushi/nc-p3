@@ -277,6 +277,8 @@ as4のCodex指示はnc-p3の実行指示ではない。
 5. Van den Bergh, *Non-commutative quadrics*, https://arxiv.org/abs/0807.3753v3 (2010); 出版版 IMRN 2011, no.17, 3983–4026（著者publication listで確認）。arXiv PDF pp.3,21、Proposition 3.3、Theorem 5.5.10、§5.6式(5.10)、Proposition 5.6.1、Proposition 6.6を比較に用いた。滑らかな楕円曲線の3パラメータ、正確な1周期条件、2周期性、graded4D ambientを混同しない。等差条件だけの記述は一般jに限定する。
 6. Bhatoy–Ingalls–LaRoche–Nookala, *Some components of the moduli space of Koszul Artin-Schelter regular algebras of dimension four*, https://arxiv.org/abs/2511.08390v1 (2025-11-11)。§3.1の量子多項式、Table 2 (p.18) のCliffordのgraded HH²=9と量子多項式の6を確認。Table 2およびProposition 5.1 (p.20) はPDF画像でも確認した。Proposition 5.1を無条件の接空間判定として採用しない。尖点曲線の反例と滑らかな源を使う代替補題は現行論文・ノートに記す。
 
+7. D. Eisenbud–F.-O. Schreyer, *Resultants and Chow forms via Exterior Syzygies*, with an appendix by J. Weyman, arXiv:math/0111040v1 (2001-11-05), https://arxiv.org/pdf/math/0111040v1 。2026-12-02にProposition 2.1(a),(c)と証明（印刷pp.9–10）を本文・ページ画像で確認した。射影空間上の正次元連接層について、Ulrich性と、支持のある一つの／全ての有限線型射影による直像が自明束となることは同値である。支持の滑らかさや支持上の局所自由性は仮定しないので、`sections/sectional_seventeen_two_quadric_disjoint_projection.tex` の特異三次元多様体上の階数一反射的層にも適用できる。一般的特徴付けは既知であり、本稿では特定層の四切断・八一次関係と二十印排除を直接証明する。これら具体的結果の新規性は未確認。引用を確認済みarXiv v1に固定し、出版版の書誌・命題番号・頁対応は未照合である。
+
 ## 現行結果の位置づけ
 
 量子6→3は既知の量子族・twist理論を結ぶ具体的比較で、新規性を主張しない。4周期変形複体、Clifford点の全15変数の二次障害、相対標準化の局所適用は現行原稿に証明・計算を置いた。先行研究との最終的な優先権比較は未完。外部PDFや検索ログをbundleへ大量収録しない。
