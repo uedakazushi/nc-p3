@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1340,
+  "version": 1341,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14860,7 +14860,7 @@
       "verification": [
         "computations/verify_cubic_cone_genus_two_ramified_noncyclic.py"
       ],
-      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+      "limits": "Fixed ramified scalar systems only. The completed all-centre argument is thm:f2-ramified-scalar-uniform; no general gluing or moving-tau exclusion follows from this individual result."
     },
     {
       "id": "ramified_scalar_cyclic_remainder",
@@ -14871,7 +14871,7 @@
       ],
       "statement": "A rank-one fibre outside the noncyclic image is a cyclic module of dimension three. A monic cubic annihilator equals its minimal polynomial, so every quartic relation has vanishing remainder coefficients.",
       "verification": [],
-      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+      "limits": "Fixed ramified scalar systems only. The completed all-centre argument is thm:f2-ramified-scalar-uniform; no general gluing or moving-tau exclusion follows from this individual result."
     },
     {
       "id": "ramified_scalar_centre_open",
@@ -14884,7 +14884,7 @@
       "verification": [
         "computations/verify_cubic_cone_genus_two_ramified_centre_geometry.py"
       ],
-      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+      "limits": "Fixed ramified scalar systems only. The completed all-centre argument is thm:f2-ramified-scalar-uniform; no general gluing or moving-tau exclusion follows from this individual result."
     },
     {
       "id": "ramified_cusp_centre_component_boundary",
@@ -14897,7 +14897,85 @@
       "verification": [
         "computations/verify_cubic_cone_genus_two_ramified_cusp_centre_boundary.py"
       ],
-      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+      "limits": "Fixed ramified scalar systems only. The completed all-centre argument is thm:f2-ramified-scalar-uniform; no general gluing or moving-tau exclusion follows from this individual result."
+    },
+    {
+      "id": "ramified_scalar_source_fibre_bound",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+      "labels": [
+        "prop:f2-ramified-scalar-fibre-bound"
+      ],
+      "statement": "Both fixed candidate source modules have local generator number at most2 at every geometric point. Two line restrictions span all binary quadrics and three isolated points have nonzero2minors.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_noncyclic.py"
+      ],
+      "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
+    },
+    {
+      "id": "ramified_quartic_odd_syzygy",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_quadric_remainders.tex",
+      "labels": [
+        "prop:f2-ramified-remainder-odd-syzygy",
+        "lem:four-quadrics-odd-rank-syzygy"
+      ],
+      "statement": "Four independent quadratic remainders have no common factor by an odd-rank linear syzygy. Primitive F/G relations, detL identities and all centre coefficients are checked.",
+      "verification": [
+        "computations/cubic_cone_genus_two_ramified_quartics.py"
+      ],
+      "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
+    },
+    {
+      "id": "ramified_d_zero_remainders",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_quadric_remainders.tex",
+      "labels": [
+        "prop:f2-ramified-d-zero-remainders"
+      ],
+      "statement": "The four quadratic remainders are independent on d=0,eF!=0 in both fixed candidates, by unit pivots and constant polynomial identities.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_d_zero.py"
+      ],
+      "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
+    },
+    {
+      "id": "linear_remainder_fibre_obstruction",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
+      "labels": [
+        "lem:linear-annihilator-fibre-bound",
+        "cor:quadratic-remainders-window-independent"
+      ],
+      "statement": "A linear annihilator forces its leading coefficient to vanish where projected fibre dimension exceeds the source generator bound. Together with cubic-independent marks and no quartic R-annihilator it forces quadratic-remainder independence.",
+      "verification": [],
+      "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
+    },
+    {
+      "id": "ramified_scalar_uniform_exclusion",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
+      "labels": [
+        "thm:f2-ramified-scalar-uniform"
+      ],
+      "statement": "At r1,tau2,F2 roots0/1 and ramified plane<u²,1>, both node and cusp scalar lambda lines are excluded at every centre under the stated actual-window hypotheses.",
+      "verification": [],
+      "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
+    },
+    {
+      "id": "ramified_moving_tau_input_model",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_moving_tau.tex",
+      "labels": [
+        "prop:f2-ramified-moving-tau-five-inputs",
+        "prop:f2-ramified-moving-tau-common-h",
+        "cor:f2-ramified-moving-tau-residue-values"
+      ],
+      "statement": "For r1, finite tau=T!=0,1 and fixed F2 roots0/1, explicit H5 exhausts5 conditions and satisfies common cubic/residual h identities. T2 matches all coefficients. Necessary scalar locus includes cusp rho0 at T=-1/5.",
+      "verification": [
+        "computations/cubic_cone_genus_two_ramified_moving_tau.py"
+      ],
+      "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
     }
   ],
   "document_paths": {
@@ -15018,7 +15096,17 @@
     "ramified_scalar_centre_open": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_centre_geometry.tex",
     "ramified_scalar_centre_open_check0": "computations/verify_cubic_cone_genus_two_ramified_centre_geometry.py",
     "ramified_cusp_centre_component_boundary": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_cusp_centre_boundary.tex",
-    "ramified_cusp_centre_component_boundary_check0": "computations/verify_cubic_cone_genus_two_ramified_cusp_centre_boundary.py"
+    "ramified_cusp_centre_component_boundary_check0": "computations/verify_cubic_cone_genus_two_ramified_cusp_centre_boundary.py",
+    "ramified_scalar_source_fibre_bound": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+    "ramified_scalar_source_fibre_bound_check0": "computations/verify_cubic_cone_genus_two_ramified_noncyclic.py",
+    "ramified_quartic_odd_syzygy": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_quadric_remainders.tex",
+    "ramified_quartic_odd_syzygy_check0": "computations/cubic_cone_genus_two_ramified_quartics.py",
+    "ramified_d_zero_remainders": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_quadric_remainders.tex",
+    "ramified_d_zero_remainders_check0": "computations/verify_cubic_cone_genus_two_ramified_d_zero.py",
+    "linear_remainder_fibre_obstruction": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
+    "ramified_scalar_uniform_exclusion": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
+    "ramified_moving_tau_input_model": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_moving_tau.tex",
+    "ramified_moving_tau_input_model_check0": "computations/cubic_cone_genus_two_ramified_moving_tau.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -15038,26 +15126,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "84b774c44788d2a86e71cb0c5c684f546f02e96f",
+  "reviewed_source_commit": "1904ea7908a512bbb48bd3737e7abdbdf56d7569",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "ramified_noncyclic_support_and_all_boundary_centres_resolved",
+    "status": "fixed_ramified_scalar_all_centres_excluded_moving_tau_model_verified",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the two fixed ramified scalar candidates, on e=1,F!=0 prove the four quadratic remainders of quartic input relations are independent and have no common linear factor (or directly prove their cubic multiples span at least12). Use the proven cyclic-fibre remainder and noncyclic two-lines-plus3-points bound. All eF=0 centres are already excluded in both types. General gluing, base geometry, and coincident nonhomogeneous s remain unresolved.",
+    "immediate_next_action": "On the verified moving-tau scalar family, construct ordinary/self-dual presentations along node T=lambda^-2 (lambda!=0,+/-1) and cusp lambda=(T-1)/(2T). Prove source generator bound and noncyclic support uniformly, retaining cusp T=-1/5 where rho=0 and any frame-degeneracy values. Reuse the linear-annihilator lemma rather than imposing global quadratic-remainder rank constancy. Fixed tau2 scalar families are fully excluded and must not be re-explored.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_centre_geometry.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_moving_tau.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_cusp_centre_boundary.tex",
-      "sections/quadratic_four_space_growth.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_centre_transport.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_quadric_remainders.tex",
+      "computations/cubic_cone_genus_two_ramified_moving_tau.py"
     ],
-    "known_obstruction": "固定分岐スカラー二系の非巡回台をskew二直線と三点で被覆し、巡回な階数一印では三次ファイバーの零化式から四次関係の二次剰余が消えることを証明した。両線のspan e=0では像線交点のファイバー次元>=4からrank0が生じ、F=0の滑らかな中心では接平面と例外像を通る二次式の積が二十印を消す。特異平面ではLの一列が零となるため、両型の全許容中心にeF!=0が必要である。 次はe=1,F!=0上で四次関係の二次剰余四本の独立性と共通一次因子なしを証明し、一次倍dim>=12と例外条件<=11から残る全中心を排除する。有限体点検は一般証明に代えない。固定分岐系の全中心排除、一般共同母数、同母数の非同次s、四窓・全次数ASは未完成。",
-    "state_of_claim": "Noncyclic support and all eF=0 centre exclusions proved for the two fixed ramified scalar candidates. Full original identities and function-field calculations independently regenerated; geometric CRT/tangent-plane proof independently audited. Remaining eF!=0 centres not yet excluded. No formal proof or confirmed novelty.",
+    "known_obstruction": "r=1,tau=2,F2残根0/1,Lambda=<u²,1>の節点・尖点スカラー接合を全lambda・全四入力中心で排除した。留数で二つの必要scalar値へ絞り、非巡回台の二直線と三点、全sourceでmu<=2、奇数rank一次syzygy、一次余り障害を使う。Q独立なら三次倍dim>=12と例外条件<=11、Q従属なら非零cubic係数が全20印を消し、両場合が三次評価同型に反する。 次はtau=T!=0,1の明示scalar部分族。正確H5・共通F/h・T2係数一致を証明済み。node lambda²T=1/cusp2lambda=1−1/T上のordinary自己双対性・mu<=2・非巡回台と全中心障害を調べる。cuspT=-1/5,lambda3でrho0を保持する。固定族の全中心Q独立性や巨大d1 Groebner計算は必要なく再探索しない。一般共同data、動くr/残根、tau=rの非同次s、無限遠と他の中心型、四窓と全次数ASは残る。",
+    "state_of_claim": "Fixed ramified scalar all-centre exclusion proved, with root and two independent AI proof audits and exact source-fibre/cubic-quartic certificate regeneration. Moving-tau H5 model verified but no general-tau all-centre or AS existence claim. No formal proof or confirmed novelty.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [

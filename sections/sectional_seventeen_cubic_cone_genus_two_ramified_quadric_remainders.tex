@@ -1,0 +1,263 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{四次関係の二次余りと奇数階数の一次関係}
+\label{sec:f2-ramified-quadric-remainders}
+
+第\ref{sec:f2-ramified-scalar-noncyclic}節と同じ二つの固定分岐スカラー系を扱う。
+座標 $(a,b,c,d,e)$ を保ち、次の定数を用いる。
+\[
+\begin{array}{c|ccccc}
+ &n&\rho&\sigma&\eta&\zeta\\ \hline
+ \text{尖点}&4&11&18&4&4\\
+ \text{節点}&2&(1+\sqrt2)/2&(1+2\sqrt2)/2&3&2
+\end{array}
+\]
+次の式を定める。
+\begin{align*}
+ F&=ad^2+bc^2, & \ell&=n\rho a-\sigma e,\\
+ K&=n^2a^2-ab-n\eta ae+\zeta e^2,
+ &J&=n\rho ae-\sigma e^2=e\ell,\\
+ H&=(2na-\eta e)d+\rho be.
+\end{align*}
+入力像の四つの四次関係として
+\begin{align*}
+ G_0&=d^2K+bdJ+bcH,\\
+ G_1&=cdK+bcJ-adH,\\
+ G_2&=c^2K-adJ-acH,\\
+ G_3&=-\ell(dK+bJ)-\rho abH
+                  +bc\bigl(\rho K-\ell(2na-\eta e)\bigr)
+\end{align*}
+を取る。
+これらが元の五入力に代入すると零になること、および
+$F$ の一次式倍を法として四本が独立であることは、
+\path{computations/cubic_cone_genus_two_ramified_quartics.py}
+が原始の係数から厳密に検証する。
+従って $F,G_i$ は固定加群 $\mathsf M$ を零化する。
+
+\paragraph{第一四次関係と一次行列式。}
+原始の旧核生成元を保ち、$c_{03}$ で $L(c_{03})=I$ とした完全表示について、
+次の係数恒等式も成立する。
+\[
+\begin{array}{ll}
+1024\det L=G_0+F(b+32e),&\text{尖点},\\
+4\det L=G_0+F\bigl(b+(6+4\sqrt2)e\bigr),&\text{節点}.
+\end{array}
+\]
+従って $G_0$ は、三次関係の一次式倍を法として一次行列式の非零定数倍である。
+この等式は共通の原始表示から行列式を計算して全係数を照合するものであり、
+中心の数値標本による推測ではない。
+
+この表示の線型関係は小さい。
+$S/(F)$ の函数体で $v=c/d$、$v^2=-a/b$ とし、
+$h=dK+bJ+bHv$ と置けば、$G_0,G_1,G_2,G_3$ はそれぞれ
+$dh,dvh,dv^2h,(\rho bv-\ell)h$ である。
+従って
+\begin{equation}\label{eq:f2-ramified-quartic-five-syzygies}
+ \mathcal A
+ =\begin{pmatrix}
+ -c&d&0&0\\
+ a&0&b&0\\
+ 0&-c&d&0\\
+ \rho a&\ell&0&c\\
+ \ell&-\rho b&0&d
+ \end{pmatrix},\qquad
+ \mathcal A\begin{pmatrix}G_0\\G_1\\G_2\\G_3\end{pmatrix}
+                                  \equiv0\pmod F.
+\end{equation}
+これは有理函数の表示を消去した多項式恒等式でもあり、検算では五つの商も確認する。
+
+\begin{lemma}[階数三の一次関係による共通因子の排除]
+\label{lem:four-quadrics-odd-rank-syzygy}
+標数が二でない体上で $R=k[x_0,x_1,x_2,x_3]$ とする。
+独立な四つの二次式 $Q_0,\ldots,Q_3$ が
+\[
+                    \sum_{i=0}^3s_iQ_i=0,\qquad s_i\in R_1,
+                    \qquad \dim_k\langle s_0,s_1,s_2,s_3\rangle=3
+\]
+を満たすなら、四二次式に共通の非定数因子はない。
+\end{lemma}
+\begin{proof}
+独立性から、共通因子があればその次数は一である。
+$Q_i=h\lambda_i$ と書けば、四つの $\lambda_i$ は $R_1$ の基底となる。
+$h$ を消去すると $\sum s_i\lambda_i=0$ である。
+$s_i$ を基底 $\lambda_j$ で書いた係数行列は歪対称となるため、その階数は偶数である。
+一方、この階数は $\langle s_i\rangle$ の次元三に等しく、矛盾する。
+\end{proof}
+
+\begin{proposition}[二次余りの全中心にわたる階数三の一次関係]
+\label{prop:f2-ramified-remainder-odd-syzygy}
+$F(C)\ne0$ となる中心
+$C=[a_*:b_*:c_*:d_*:e_*]$ を取り、$z(C)=1$、
+$R=\operatorname{Sym}\operatorname{Ann}(C)$ とする。
+$G_i$ を中心方向 $z$ に関して $F$ で割り、その除算余りの
+$z^2$ 係数を $Q_i\in R_2$ と書く。
+四つの $Q_i$ は、係数空間の次元が正確に三となる一次関係を持つ。
+従って、四本が独立であれば共通非定数因子を持たない。
+\end{proposition}
+\begin{proof}
+$\ell_*=n\rho a_*-\sigma e_*$ と置く。
+式\eqref{eq:f2-ramified-quartic-five-syzygies}の行列に対して
+\[
+ k_C=(-\ell_*,-\rho d_*,\rho b_*,d_*,-c_*)
+                         \qquad\text{は}\qquad k_C\mathcal A(C)=0
+\]
+を満たす。
+四次関係の除算余りを $Qz^2+Tz+U$ とベクトルで書く。
+$\mathcal A(x+zC)=\mathcal A(x)+z\mathcal A(C)$ であり、
+この行列と余りの積は $F(x+zC)$ で割り切れ、その $z$ 次数は高々三である。
+従って、$z$ に依存しないベクトル $H(x)$ を用いて
+$\mathcal A(x+zC)(Qz^2+Tz+U)=F(x+zC)H(x)$ と書ける。
+$z^3$ の係数から $\mathcal A(C)Q=F(C)H$ を得るので、$k_CH=0$ である。
+次に $z^2$ の係数を比較し、左から $k_C$ を掛ければ
+\[
+                       \bigl(k_C\mathcal A(x)\bigr)Q=0
+\]
+を得る。
+
+この一次関係の四つの成分は
+\begin{align*}
+ s_0&=\ell_*c-c_*\ell,\\
+ s_1&=d_*\ell+\rho c_*b-\rho b_*c-\ell_*d,\\
+ s_2&=\rho(b_*d-d_*b),\\
+ s_3&=d_*c-c_*d
+\end{align*}
+であり、全て中心 $C$ で零になる。
+一次式 $(\ell,b,c,d)$ による係数行列は
+\[
+ T_C=\begin{pmatrix}
+ -c_*&0&\ell_*&0\\
+ d_*&\rho c_*&-\rho b_*&-\ell_*\\
+ 0&-\rho d_*&0&\rho b_*\\
+ 0&0&d_*&-c_*
+ \end{pmatrix}.
+\]
+行列式は零であり、指定した二つの $3\times3$ 小行列式は
+\[
+                        \rho c_*^3,\qquad -\rho d_*^3
+\]
+である。
+$F(C)\ne0$ なら $(c_*,d_*)\ne(0,0)$ であり、両型とも $\rho\ne0$ だから、
+$T_C$ の階数は正確に三となる。
+$n\rho\ne0$ により $(\ell,b,c,d)$ は独立な一次式であり、
+各 $s_i$ が $\operatorname{Ann}(C)$ に属することから、
+四入力のどの基底でもその係数階数は三である。
+最後の主張は前補題による。
+\end{proof}
+
+\begin{corollary}[残る中心の二次余りの階数降下]
+\label{cor:f2-ramified-centre-remainder-rank-drop}
+上の固定分岐スカラー系が被約二十印を持つ実窓に由来するなら、
+その中心は $e(C)F(C)\ne0$ を満たし、四つの二次余りは一次従属である。
+\end{corollary}
+\begin{proof}
+中心の開条件は命題\ref{prop:f2-ramified-scalar-centre-open}による。
+もし二次余りが四本とも独立なら、前命題から共通因子はない。
+命題\ref{prop:four-quadrics-cubic-growth}により
+\[
+                  \dim_k R_1\langle Q_0,Q_1,Q_2,Q_3\rangle\ge12.
+\]
+補題\ref{lem:f2-ramified-cyclic-fibre-remainder}により、
+この三次式空間は巡回な階数一印の全てで零になる。
+系\ref{cor:f2-ramified-scalar-noncyclic-eleven}が残る非巡回印を処理し、
+被約二十印の三次評価同型に反する。
+\end{proof}
+
+\begin{proposition}[$d(C)=0$ における二次余りの独立性]
+\label{prop:f2-ramified-d-zero-remainders}
+両型において、$e(C)F(C)\ne0$、$d(C)=0$ となる全ての中心で、
+四つの二次余り $Q_0,\ldots,Q_3$ は独立である。
+従ってこの境界には実窓の中心は存在しない。
+\end{proposition}
+\begin{proof}
+中心を $C_*=[A:B:\gamma:0:1]$ と規格化する。
+$F(C_*)=B\gamma^2\ne0$ なので、$B$ と $\gamma$ は単元として扱える。
+入力座標には $e=0$ の代表を使う。
+$\widehat Q_i=F(C_*)^2Q_i$ と置き、四次関係の除算式からその係数を取る。
+最初の三行について、単項式 $bc,ac,a^2$ の順に取った小行列の行列式は
+\[
+                         B^8\gamma^{14}n^3\rho^2
+\]
+であり、零でない。
+具体的な三つの主対角係数は
+\[
+          -B^3\gamma^4\rho,\qquad
+          -B^3\gamma^4n\rho,\qquad
+           B^2\gamma^6n^2
+\]
+である。
+
+この三列を使って第四行から最初の三行の線型結合を引き、残余を $R$ とする。
+もし四本が従属なら $R=0$ である。
+その $ab,b^2$ 係数は、それぞれ
+\begin{align*}
+ R_{ab}&=-B^2\gamma^4\rho(\gamma+\rho)
+                           (2An^2+B-\eta n),\\
+ R_{b^2}&=B\gamma^4\rho(\gamma+\rho)
+                           (A^2n^2-A\eta n+\zeta).
+\end{align*}
+以後の係数の簡約でも、$B,\gamma$ の冪と非零な体の定数だけを割る。
+
+尖点で $\gamma\ne-11$ なら、上の二係数から
+$16A^2-16A+4=4(2A-1)^2=0$ と $32A+B-16=0$ を得る。
+従って $A=1/2,B=0$ となり矛盾する。
+$\gamma=-11$ では、残余の $ad,c^2,cd$ 係数を単元因子で規格化すると、
+それぞれ
+\[
+ p_3=\frac{352A^2+22AB-288A-9B+56}{352},\quad
+ p_7=B+\frac{32}{99},\quad
+ p_8=\frac{176A^2+11AB-144A+44}{176}
+\]
+となる。その恒等式
+\[
+                  p_3-p_8+\frac9{352}p_7=-\frac{10}{121}
+\]
+により、三係数が同時に零になることはない。
+
+節点では $r=\sqrt2$、$\rho=(1+r)/2$ と書く。
+$\gamma\ne-\rho$ なら、上の二係数から
+\[
+                  8A+B-6=0,\qquad
+                  4A^2-6A+2=(2A-1)(2A-2)=0
+\]
+を得るので、$(A,B)=(1,-2),(1/2,2)$ の二場合に限られる。
+この順に、残余の $bd,c^2$ 係数を単元因子で規格化したものは
+\[
+\begin{array}{c|cc}
+(A,B)&bd&c^2\\ \hline
+(1,-2)&(\gamma+1/2)(\gamma+\rho)
+ & (\gamma-4-11r/4)(\gamma+\rho/2)\\
+(1/2,2)&(\gamma+r/2)(\gamma+\rho)
+ & (\gamma+4+11r/4)(\gamma+\rho/2).
+\end{array}
+\]
+各行の二多項式は $\mathbb Q(\sqrt2)[\gamma]$ で互いに素なので、
+どちらの場合も残余は零にならない。
+$\gamma=-\rho$ では、$ad,c^2,cd$ 係数の規格化として
+\begin{align*}
+ p_3&=A^2+\frac{AB}4+(-3+r)A+\frac{r-3}{8}B
+                                      +\frac74-\frac{3r}4,\\
+ p_7&=B+\frac{12-10r}{7},\\
+ p_8&=A^2+\frac{AB}4+(-3+r)A+\frac12
+\end{align*}
+を得る。ここでは
+\[
+                  p_3-p_8-\frac{r-3}{8}p_7=\frac{9-6r}{4}\ne0
+\]
+であり、やはり残余は零にならない。
+係数体の共役により負の平方根にも同じ結論が成立する。
+以上で全ての場合に四本の独立性を得た。
+実窓の排除は系\ref{cor:f2-ramified-centre-remainder-rank-drop}による。
+\end{proof}
+
+この境界の全係数式、単項式の単元による消去、二つの一変数最大公約因子、
+および二つの非零定数恒等式は
+\path{computations/verify_cubic_cone_genus_two_ramified_d_zero.py}
+が共通の四次関係から再生成する。
+
+\paragraph{証明状態。}
+原始入力の関係、四次式の独立性、五つの線型関係、
+二次余りの一次関係と階数三は、両型で厳密検算済みである。
+四次式の独立性から、その射影二次余りの独立性を無条件に推論してはいない。
+実窓を仮定しない全中心での二次余りの階数分類は、ここでは主張しない。
+実窓の全中心排除は定理\ref{thm:f2-ramified-scalar-uniform}で一次余りの障害を併用して証明する。
+$d(C)=0$ の独立性は、原始四次関係から得られる追加の代数的検算として保持する。

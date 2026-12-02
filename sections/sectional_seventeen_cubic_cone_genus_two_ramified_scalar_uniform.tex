@@ -1,0 +1,137 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{一次余りの障害と分岐スカラー族の全中心排除}
+\label{sec:f2-ramified-scalar-uniform}
+
+本節では、実窓を仮定したときに四次関係の二次余りの独立性が強制されることを示す。
+前節の二次余りの階数降下と合わせることで、固定スカラー族の全実中心を排除する。
+命題\ref{prop:f2-ramified-scalar-fibre-bound}により、両型の生成加群は
+次の全点での生成元数の上限を満たす。
+\begin{equation}\label{eq:f2-ramified-two-generator-bound}
+ \dim_k\bigl(\widetilde{\mathsf M}\otimes k(q)\bigr)\le2
+ \quad\text{for every geometric point }q\in\operatorname{Supp}\widetilde{\mathsf M}.
+\end{equation}
+
+\begin{lemma}[一次零化式とファイバーの生成元数]
+\label{lem:linear-annihilator-fibre-bound}
+$k$ を代数閉体、$R=k[x_0,x_1,x_2,x_3]$、$S=R[z]$ とする。
+次数付き $S$ 加群 $\mathsf M$ は $R$ 上でも有限であるとし、
+その支持からの射影を $\pi$ と書く。
+全ての幾何学的点 $q$ において
+\[
+              \dim_k(\widetilde{\mathsf M}\otimes k(q))\le m
+\]
+と仮定する。
+同次式
+\[
+ A(x)z+B(x)\in\operatorname{Ann}_S(\mathsf M),
+              \qquad A\in R_{d-1},\quad B\in R_d
+\]
+があるなら、
+\[
+ \dim_k\bigl((\pi_*\widetilde{\mathsf M})\otimes k(p)\bigr)>m
+\]
+となる全ての射影先の点 $p$ において $A(p)=0$ である。
+\end{lemma}
+\begin{proof}
+$p$ で非零な一次座標 $x_0$ を選び、$x_0=1$ の近傍で考える。
+中心方向のアフィン座標を $w=z/x_0$ とし、同じ記号 $A,B$ で非斉次化した係数を表す。
+有限 $k[w]$ 加群
+\[
+                  E_p=(\pi_*\widetilde{\mathsf M})\otimes k(p)
+\]
+上では $A(p)w+B(p)$ が零として作用する。
+もし $A(p)\ne0$ なら、$w$ はスカラー $-B(p)/A(p)$ として作用する。
+従って $E_p$ の支持は射影の直線上の一点 $q$ に限られ、
+$w+B(p)/A(p)$ でさらに割っても加群は変わらない。
+よって
+\[
+                        E_p\simeq\widetilde{\mathsf M}\otimes k(q)
+\]
+となる。これは $\dim_k E_p>m$ と生成元数の上限に反する。
+従って $A(p)=0$ である。
+この議論はファイバーを点での余核として扱うものであり、
+射影の平坦性や支持上の局所自由性を仮定していない。
+\end{proof}
+
+\begin{corollary}[二生成元上限が強制する二次余りの独立性]
+\label{cor:quadratic-remainders-window-independent}
+前補題で $m=2$ とし、$\mathsf M$ が $R$ 上で全二次表示
+\[
+       R(-2)^4\xrightarrow{N}R^4\longrightarrow\mathsf M\longrightarrow0
+\]
+を持つとする。
+$\operatorname{Ann}_R(\mathsf M)$ に非零四次式がなく、
+$\operatorname{rank}N(p)=1$ となる被約二十点 $Z\subset\mathbb P^3$
+への三次評価が単射であると仮定する。
+さらに $F\in\operatorname{Ann}_S(\mathsf M)_3$ の $z^3$ 係数が非零であり、
+$G_0,\ldots,G_3\in\operatorname{Ann}_S(\mathsf M)_4$ が
+$F S_1$ を法として独立であるとする。
+各 $G_i$ を $z$ に関して $F$ で割った余りの $z^2$ 係数を
+$Q_i\in R_2$ とすると、四つの $Q_i$ は独立である。
+\end{corollary}
+\begin{proof}
+もし従属するなら、零でない定数ベクトル $(\xi_0,\ldots,\xi_3)$ に対して
+\[
+          \sum_i\xi_iG_i-LF=A(x)z+B(x),
+          \qquad L\in S_1,\quad A\in R_3,\quad B\in R_4
+\]
+と書ける。
+$G_i$ の $F S_1$ を法とした独立性から、右辺は零多項式ではない。
+右辺は $\mathsf M$ を零化するので、$A=0$ なら非零の
+$B\in\operatorname{Ann}_R(\mathsf M)_4$ を得て矛盾する。
+従って $A$ は非零三次式である。
+
+各 $p\in Z$ では、全表示を剰余体へテンソルすることにより
+\[
+                         \dim_k E_p=4-\operatorname{rank}N(p)=3
+\]
+となる。
+前補題を $m=2$ で適用すると $A(p)=0$ である。
+$Z$ は被約なので、$A$ の $Z$ への制限は零であり、三次評価の単射性に反する。
+従って四つの二次余りは独立である。
+\end{proof}
+
+\begin{theorem}[固定分岐平面におけるスカラー族の全中心排除]
+\label{thm:f2-ramified-scalar-uniform}
+二重中心の母数 $r=1$、残る二単純中心の母数 $\tau=2$、
+$\mathbb F_2$ の母線座標における残根 $U/V=0,1$ を固定する。
+$r=1$ で $u=U/V$ とし、分岐平面 $\Lambda=\langle u^2,1\rangle$ を固定する。
+節点の全スカラー接合 $G=\lambda I$、$\lambda\ne0$ と
+尖点の全スカラー接合 $A=\lambda I$ は、どの四入力中心でも
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+\end{theorem}
+\begin{proof}
+実窓が存在すると仮定する。
+命題\ref{prop:f2-joint-residue-determinant-trace}の留数必要条件により、
+節点では $\lambda^2=1/2$、尖点では $\lambda=1/4$ に限られる。
+節点の二つの値は係数体の共役で対応するため、$\lambda=\sqrt2/2$ の一方を扱えばよい。
+
+命題\ref{prop:f2-ramified-scalar-generated-module}と
+命題\ref{prop:f2-selfdual-centre-transport}によって、
+実中心 $C$ での輸送行列 $N_C$ は固定された生成加群の全普通二次表示である。
+実窓の反対行列とは定数可逆行列による左右変換で結ばれるので、
+階数一の印と全成分の線型包は保存される。
+実窓では十成分が全二次式を張るため、射影先に階数零点はなく、
+二十印は全て階数一の点である。
+その反対八次は整であり、この全表示の余核の支持はその八次曲面である。
+零化式は支持上で消えるため、その既約八次方程式で割り切れる。
+従って生成加群の $R$ 上の零化イデアルには非零の四次式がない。
+
+命題\ref{prop:f2-ramified-scalar-centre-open}から
+$\det L(C)\ne0$、$e(C)F(C)\ne0$ である。
+第\ref{sec:f2-ramified-quadric-remainders}節の四次式 $G_i$ は
+$F S_1$ を法として独立で、全て $\mathsf M$ を零化する。
+命題\ref{prop:f2-ramified-scalar-fibre-bound}による
+条件\eqref{eq:f2-ramified-two-generator-bound}と前系により、
+この中心での四つの二次余りは独立でなければならない。
+一方、系\ref{cor:f2-ramified-centre-remainder-rank-drop}は、
+同じ実窓の二次余りが従属しなければならないことを示している。
+この矛盾により全ての実中心が排除される。
+\end{proof}
+
+この場合分けでは、全許容中心における二次余りの階数一定性を主張していない。
+独立の場合には十二次元以上の三次式空間を用い、
+従属の場合には一次余りの非零三次係数を用いる。
+両者はともに実窓の被約二十印条件と両立しない。
+固定した $r,\tau$、残根、分岐平面を動かす場合と、非スカラー接合の残余は別の課題である。

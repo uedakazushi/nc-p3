@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v1
+% 2026-12-03 / v2
 \subsection{分岐スカラー候補の非巡回台}
 \label{sec:f2-ramified-scalar-noncyclic}
 \label{sec:f2-ramified-cusp-noncyclic}
@@ -109,6 +109,63 @@ $K$ では $e=0$ から $a=b=0$ と $c(c-d/m)=0$ が従い、
 二直線が交わらないことと三点の位置は、その線型方程式から従う。
 \end{proof}
 
+\begin{proposition}[入力側のファイバー次元の上限]
+\label{prop:f2-ramified-scalar-fibre-bound}
+両型の全ての幾何点 $q\in\mathbb P^4$ に対して
+\[
+ \operatorname{rank}[L(q)\ N(q)]\ge2,
+ \qquad
+ \dim_{k(q)}\bigl(\widetilde{\mathsf M}\otimes k(q)\bigr)\le2
+\]
+が成り立つ。特に、支持のどの点でも $\mathsf M$ は局所的に高々二生成元で生成される。
+\end{proposition}
+\begin{proof}
+前命題の証明により、$[L\ N]$ の階数二以下の台は
+$A_0\cup A_1\cup\{P_0,P_1,P_2\}$ に含まれるので、
+この集合上で階数二以上を確認すればよい。
+二直線をそれぞれ
+\[
+ A_0:[a:b:c:d:e]=[0:u:0:v:0],\qquad
+ A_1:[a:b:c:d:e]=[u:-m^2u:v:mv:0]
+\]
+と表示する。
+$L$ の小行列式のうち、零始まりの行・列添字で
+\[
+ (01\mid01),\qquad(01\mid12),\qquad(02\mid01)
+\]
+の三つを取る。その制限は、各式の非零定数倍を除いて次の通りである。
+\[
+\begin{array}{c|c|ccc}
+ & &1&2&3\\ \hline
+ \text{尖点}&A_0&uv&u^2&v(4v-37u)\\
+ &A_1&uv&u(39u+4v)&v(37u+v)\\
+ \text{節点}&A_0&uv&u^2&v((4+2\sqrt2)v-u)\\
+ &A_1&uv&u((7+5\sqrt2)u-(6+4\sqrt2)v)
+       &v((6+\sqrt2)u+(14+8\sqrt2)v)
+\end{array}
+\]
+いずれの行も $k[u,v]_2$ 全体を張る。
+従って、代数閉包上でもこの三小行列式が同時に消える射影点はなく、
+二直線上では既に $\operatorname{rank}L\ge2$ である。
+三孤立点では、$L$ の小行列式 $(12\mid12)$ の値は
+\[
+\begin{array}{c|ccc}
+ &P_0&P_1&P_2\\ \hline
+ \text{尖点}&-3&3/4&30/121\\
+ \text{節点}&-1-\sqrt2&1+\sqrt2/2&3/4
+\end{array}
+\]
+であり、いずれも非零である。前命題の階数上限と合わせると、
+三点で $[L\ N]$ の階数は全て二である。
+
+最後に、$[L\ N]$ の全列は旧核の四生成元の関係である。
+従って各点で、その行列の余核から
+$\widetilde{\mathsf M}\otimes k(q)$ への全射があり、
+後者の次元は $4-\operatorname{rank}[L(q)\ N(q)]$ 以下であり、従って高々二である。
+ここでも、表示した列が全関係を生成することや、射影上の平坦性は必要ない。
+局所生成元数についての主張は中山の補題による。
+\end{proof}
+
 \begin{lemma}[巡回な三次ファイバーと四次関係の剰余]
 \label{lem:f2-ramified-cyclic-fibre-remainder}
 $\det L(c_*)\ne0$ となる中心を取り、
@@ -195,5 +252,7 @@ $4+4+3=11$ 以下である。
 \path{computations/verify_cubic_cone_genus_two_ramified_noncyclic.py}
 は、元の関係恒等式、$L$ の全 $3\times3$ 小行列式の基底、
 六曲線への制限と上記多項式のイデアル所属を再生成する。
-この補題だけでは全中心を排除しない。
-系を適用する際には、巡回印で消える十二次元以上の三次式空間を別途構成する必要がある。
+さらに、二直線上の三個の二次小行列式の係数行列式が非零であることと、
+三孤立点での階数二を厳密に確認する。
+定理\ref{thm:f2-ramified-scalar-uniform}では、二次余りが独立なら本節の例外条件数を使い、
+従属なら入力側の二生成元上限を使って全中心を排除する。

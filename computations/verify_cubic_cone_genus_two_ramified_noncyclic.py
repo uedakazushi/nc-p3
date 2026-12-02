@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Exact noncyclic support bounds for the ramified scalar candidates.
 
-2026-12-03 / v1.  All geometric points, not just rational sample points,
+2026-12-03 / v2.  All geometric points, not just rational sample points,
 are covered by two lines and three points.  The proof first uses the
 sixteen cubic minors of L, then restricts the full block [L,N] to its
 five line and one conic components.  Inputs are regenerated from the
 canonical ramified-scalar constructor; no scratch files are used.
+Three binary quadratic minors on each line and a nonzero minor at
+each isolated point also prove that every source fibre has dimension
+at most two.
 """
 from __future__ import annotations
 import argparse
@@ -40,6 +43,51 @@ def original_relations(kind,L,N,Y,parameter,field):
     for matrix in (L,N):
         relation=old*matrix.subs(substitution,simultaneous=True)
         assert all(s.Poly(value,t,U,V,domain=field).is_zero for value in relation)
+
+
+def fibre_bound_certificate(block,variables,field,m,points):
+    """Prove rank [L,N]>=2 on its already covered rank<=2 locus.
+
+    The three selected minors lie entirely in L.  Their restrictions
+    span every binary quadratic, so there is no common geometric point
+    on either projective line.  This does not require a flatness claim
+    or the assertion that the displayed relations generate all relations.
+    """
+    u,v=s.symbols('u v')
+    selected=[((0,1),(0,1)),((0,1),(1,2)),((0,2),(0,1))]
+    lines=[]
+    for name,point in [('A0',(0,u,0,v,0)),('A1',(u,-m*m*u,v,m*v,0))]:
+        restricted=block.subs(dict(zip(variables,point)),simultaneous=True)
+        minors=[s.Poly(restricted.extract(rows,columns).det(),u,v,domain=field)
+                for rows,columns in selected]
+        coefficients=s.Matrix([[p.coeff_monomial(term) for term in (u*u,u*v,v*v)]
+                               for p in minors])
+        determinant=coefficients.to_DM().convert_to(field).det()
+        assert determinant
+        lines.append({'line':name,'parameterization':[str(q) for q in point],
+                      'minor_indices_zero_based':[[list(rows),list(columns)] for rows,columns in selected],
+                      'minors':[str(p.as_expr()) for p in minors],
+                      'binary_quadratic_basis':['u**2','u*v','v**2'],
+                      'coefficient_determinant':str(field.to_sympy(determinant)),
+                      'binary_quadratic_span_rank':3})
+    isolated=[]
+    for point in points:
+        value=block.subs(dict(zip(variables,point))).to_DM().convert_to(field)
+        assert len(value.rref()[1])==2
+        witness=None
+        for rows in combinations(range(4),2):
+            for columns in combinations(range(8),2):
+                determinant=value.extract(rows,columns).det()
+                if determinant:
+                    witness={'rows':list(rows),'columns':list(columns),
+                             'determinant':str(field.to_sympy(determinant))}
+                    break
+            if witness is not None:
+                break
+        assert witness is not None
+        isolated.append({'point':[str(q) for q in point],'block_rank':2,'minor':witness})
+    return {'lines':lines,'isolated_points':isolated,
+            'conclusion':'At every geometric source point, rank [L,N]>=2 and the generated module has fibre dimension at most two.'}
 
 
 def analyze(kind):
@@ -95,11 +143,9 @@ def analyze(kind):
                              'groebner_basis':[str(s.factor(q.as_expr())) for q in gb.polys]})
 
     points=[(1,0,0,0,0),(0,0,0,0,1),(beta,0,0,0,1)]
-    for point in points:
-        value=block.subs(dict(zip(variables,point))).to_DM().convert_to(field)
-        assert len(value.rref()[1])<=2
+    fibre_bound=fibre_bound_certificate(block,variables,field,m,points)
     return {
-        'version':1,'date':'2026-12-03','kind':kind,'parameter':str(parameter),
+        'version':2,'date':'2026-12-03','kind':kind,'parameter':str(parameter),
         'coordinates':['a=Y0','b=Y4',f'c={scale}*(Y1+({alpha})*Y2)',
                        f'd={scale}*(Y3+({alpha})*Y4)','e=Y2'],
         'constants':{key:str(value) for key,value in zip(('m','kappa','nu','beta'),(m,kappa,nu,beta))},
@@ -109,6 +155,7 @@ def analyze(kind):
         'restrictions':certificates,
         'lines':[['a','c','e'],[str(b+m*m*a),str(d-m*c),'e']],
         'isolated_points':[[str(value) for value in point] for point in points],
+        'source_fibre_bound':fibre_bound,
         'conclusion':'The geometric rank-at-most-two locus of [L,N] is exactly these two skew lines and three points.  The noncyclic locus of the generated module is contained in this set.'}
 
 
@@ -116,10 +163,10 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--json',type=Path)
     parser.add_argument('--kind',choices=['node','cusp','all'],default='all')
     args=parser.parse_args();kinds=['node','cusp'] if args.kind=='all' else [args.kind]
-    result={'version':1,'date':'2026-12-03','results':[analyze(kind) for kind in kinds]}
+    result={'version':2,'date':'2026-12-03','results':[analyze(kind) for kind in kinds]}
     if args.json:
         args.json.write_text(json.dumps(result,indent=2)+'\n')
-    print('PASS: ramified scalar noncyclic supports lie in two lines and three points.')
+    print('PASS: ramified scalar noncyclic supports and source fibre bound two.')
 
 
 if __name__=='__main__':

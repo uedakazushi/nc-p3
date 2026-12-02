@@ -1,0 +1,227 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{分岐スカラー模型で残余母数を動かす五切断表示}
+\label{sec:f2-ramified-moving-tau}
+
+本節は、節点の共同単純対型および尖点の共同単純点型において、
+二重中心母数 $r=1$、分岐鉛筆 $\Lambda=\langle U^2,V^2\rangle$、
+残余二根 $U/V=0,1$ を固定し、残余母数 $\tau=T$ を動かす明示的部分族を扱う。
+ここで $T\in\Bbbk\setminus\{0,1\}$ は有限とし、
+本節の $T$ は節点配置を数える従来の整数とは別の記号である。
+共同行列は節点で $G=\lambda I$、尖点で $A_{\mathrm{joint}}=\lambda I$ とする。
+節点では $\lambda\ne0$ を要する。
+この指定が一般の共同データを覆うとは主張しない。
+
+母線座標は $\mathbb F_2$ 上の $(U:V)$ である。
+積曲面模型への座標変換は、節点では $U=tu$、尖点では $U=t^2u$ なので、
+本節の残余根は積曲面上ではそれぞれ $u/V=0,T^{-\varepsilon}$ となる。
+ただし $\varepsilon=1$ が節点、$\varepsilon=2$ が尖点である。
+$r=1$ ではこの倍率が一となり、二重中心の鉛筆の表示は変わらない。
+残余根の座標を固定したまま、この倍率を省いて母数を動かしてはならない。
+
+\begin{proposition}[指定された全線型条件を尽くす五切断]
+\label{prop:f2-ramified-moving-tau-five-inputs}
+十次元入力空間を
+\[
+ f=A(t)U^2+b(t)UV+t^{\varepsilon}d(t)V^2,
+ \qquad \deg A\le1,\quad \deg b,\deg d\le3
+\]
+と書く。指定された共同スカラー条件、残余二根条件、
+二重中心での $\Lambda$ 所属条件は、次の五条件と同値である。
+\begin{equation}\label{eq:f2-moving-tau-five-constraints}
+ \begin{cases}
+ b_3=\lambda b_0,\ d_3=\lambda d_0&\text{節点},\\
+ b_1=\lambda b_0,\ d_1=\lambda d_0&\text{尖点},
+ \end{cases}
+ \qquad d(T)=0,\quad A(T)+b(T)=0,\quad b(1)=0.
+\end{equation}
+これらは全ての許容 $T,\lambda$ で独立である。
+その解空間 $\mathcal H_{T,\lambda}$ は正確に五次元であり、
+以下の五つの自由係数によって一意に表される。
+
+節点では自由係数を $(h,b_0,b_2,d_0,d_2)$ とし、
+\begin{align}
+ b(t)&=b_0-\bigl((1+\lambda)b_0+b_2\bigr)t+b_2t^2+\lambda b_0t^3,
+ \label{eq:f2-moving-tau-node-b}\\
+ d(t)&=d_0-\bigl((T^{-1}+\lambda T^2)d_0+Td_2\bigr)t
+                  +d_2t^2+\lambda d_0t^3.
+ \label{eq:f2-moving-tau-node-d}
+\end{align}
+尖点では自由係数を $(h,b_0,b_3,d_0,d_3)$ とし、
+\begin{align}
+ b(t)&=b_0+\lambda b_0t-\bigl((1+\lambda)b_0+b_3\bigr)t^2+b_3t^3,
+ \label{eq:f2-moving-tau-cusp-b}\\
+ d(t)&=d_0+\lambda d_0t
+       -\bigl((1+\lambda T)T^{-2}d_0+Td_3\bigr)t^2+d_3t^3.
+ \label{eq:f2-moving-tau-cusp-d}
+\end{align}
+両型で残る係数は
+\begin{equation}\label{eq:f2-moving-tau-A}
+                 A(t)=(T-t)h-\frac{t-1}{T-1}b(T)
+\end{equation}
+である。この全五切断の二重中心ジェット像は正確に $\Lambda$ であり、
+$F_T$ 上の制限像は正確に $\Bbbk U(V-U)$ である。
+
+この指定データを持つ実窓の四入力は全て $\mathcal H_{T,\lambda}$ の超平面となる。
+任意の超平面が実窓を定めるという逆向きの主張は含めない。
+\end{proposition}
+\begin{proof}
+節点の共同条件は両端の一次係数 $(b_0,d_0)$ と $(b_3,d_3)$ の同一視、
+尖点では値 $(b_0,d_0)$ と一次係数 $(b_1,d_1)$ の同一視である。
+また $T\ne0$ より、$F_T$ 上で二根 $0,1$ に消えることは
+$d(T)=0$ と $A(T)+b(T)=0$ に同値である。
+二重中心母数は $r=1$ なので、$\langle U^2,V^2\rangle$ への所属は $b(1)=0$ である。
+
+係数を $(A_0,A_1,b_0,b_1,b_2,b_3,d_0,d_1,d_2,d_3)$ の順に置き、
+五条件を共同条件二つ、$d(T)$、$A(T)+b(T)$、$b(1)$ の順に並べる。
+節点では列 $(A_0,b_1,b_3,d_1,d_3)$ の小行列式が $-T$、
+尖点では列 $(A_0,b_1,b_2,d_1,d_2)$ の小行列式が $-T^2$ である。
+従って五条件は独立である。
+表示式への代入で五条件が全て成り立つ。
+さらに $j=2$ または $3$ とし、解の係数から
+$(A_1,b_0,b_j,d_0,d_j)$ を取る写像の、上記自由係数に関する行列式は $-1$ である。
+したがって表示は五次元の全解空間を尽くす。
+
+\[
+ \alpha=
+ \begin{cases}
+ T^{-1}-\lambda(T+1)&\text{節点},\\
+ \bigl(1+(1+\lambda)T\bigr)/T^2&\text{尖点}
+ \end{cases}
+\]
+と置くと、表示式から
+\begin{equation}\label{eq:f2-moving-tau-local-values}
+ A(1)=(T-1)h,\qquad d(1)=(T-1)(\alpha d_0-d_j),\qquad
+ b(T)=T^{\varepsilon}(T-1)(b_j-\alpha b_0)
+\end{equation}
+を得る。最初の二式は独立に任意の値を取り、最後の式は非零線型汎函数である。
+従って二つの制限像の次元はそれぞれ二と一である。
+共同値 $(b_0,d_0)$ も独立に指定できる。
+$U^2,V^2$ は互いに素なので、
+補題 \ref{lem:f2-genus-two-low-centre-finite-jets} の $(2,2)$ 型に対応する。
+$T\ne1$ の本節では、同母数の $(2,3)$ 型の追加有限ジェットを使っていない。
+
+なお全五切断の残余二基点は単純である。
+$U/V=0$ では、母線方向微分の係数 $b(T)$ と、
+法方向微分の $d_j$ 係数 $T^{2\varepsilon}$ が独立である。
+$U/V=1$ では、母線方向微分の係数 $-b(T)$ と、
+法方向微分の $h$ 係数 $-1$ が独立である。
+実窓の入力の包含と超平面性は、
+定理 \ref{thm:f2-nodal-one-one-five-sections}、
+\ref{thm:f2-cuspidal-j-one-five-sections} による。
+これらの定理が与える自由性と整八次像は、実窓を含む場合の結論として保持する。
+\end{proof}
+
+\begin{proposition}[共通三次式と正規化上の残余式]
+\label{prop:f2-ramified-moving-tau-common-h}
+上記自由係数の順に得られる五切断を $(g_0,g_1,g_2,g_3,g_4)$ とする。
+旧核の四切断は、節点では
+\[
+ ((t-1)U,(1+t^3)V,tV,t^2V),
+\]
+尖点では $((t-1)U,V,t^2V,t^3V)$ とする。
+適合した五座標を
+\begin{equation}\label{eq:f2-moving-tau-adapted-coordinates}
+ a=g_0,\quad b=g_4,\quad c=s(g_1+\alpha g_2),\quad
+ d=s(g_3+\alpha g_4),\quad e=g_2,
+ \qquad
+ s=\begin{cases}1&\text{節点},\\2T^2&\text{尖点}\end{cases}
+\end{equation}
+とする。この基底変換は可逆であり、原始入力への代入として
+\begin{equation}\label{eq:f2-moving-tau-common-cubic}
+                    F=ad^2+bc^2=0,\qquad ct^{\varepsilon}V=dU
+\end{equation}
+が恒等的に成り立つ。
+
+五つの定数を節点では
+\begin{equation}\label{eq:f2-moving-tau-node-constants}
+ (n,\rho,\sigma,\eta,\zeta)
+ =\left(T,\frac{(T-1)(\lambda T+1)}{T},
+            \frac{(T-1)(\lambda T^2+1)}{T},T+1,T\right),
+\end{equation}
+尖点では
+\begin{equation}\label{eq:f2-moving-tau-cusp-constants}
+ (n,\rho,\sigma,\eta,\zeta)
+ =\left(T^2,s(T-1)(\alpha+T^{-1}),
+            s(T-1)(\alpha T+T^{-1}),2T,T^2\right)
+\end{equation}
+と置く。$v=U/(t^{\varepsilon}V)=c/d$、$w=v(1-nv)$ と書くと、
+原始入力は次の残余式も満たす。
+\begin{equation}\label{eq:f2-moving-tau-normalization-h}
+ \mathcal H=b^2dw^2+ebw(\rho b-\eta d)+e^2(\zeta d-\sigma b)=0.
+\end{equation}
+三次式の函数体で $v^2=-a/b$ を使えば、これは
+\begin{equation}\label{eq:f2-moving-tau-reduced-h}
+ \mathcal H=dK+bJ+bLv,\quad
+ \begin{cases}
+ K=n^2a^2-ab-n\eta ae+\zeta e^2,\\
+ J=n\rho ae-\sigma e^2,\\
+ L=(2na-\eta e)d+\rho be
+ \end{cases}
+\end{equation}
+となる。これらの恒等式には、次の留数必要条件をまだ代入していない。
+\end{proposition}
+\begin{proof}
+式 \eqref{eq:f2-moving-tau-adapted-coordinates} の各成分に
+\eqref{eq:f2-moving-tau-node-b}--\eqref{eq:f2-moving-tau-A} を代入して整理すると、
+\eqref{eq:f2-moving-tau-common-cubic} と
+\eqref{eq:f2-moving-tau-normalization-h} を得る。
+これは $\Bbb Q(T,\lambda)[t,U,V]$ における係数恒等式であり、
+$v$ の表示に現れる分母を払って検査できる。
+最後の式は $w=v+na/b$ を用い、$v^2=-a/b$ で還元する直接計算である。
+原始入力の全係数による検算を末尾の再現コードに含める。
+\end{proof}
+
+\begin{corollary}[共同留数による必要スカラー値と例外]
+\label{cor:f2-ramified-moving-tau-residue-values}
+この部分族に実窓があるなら、必要条件は
+\begin{equation}\label{eq:f2-moving-tau-necessary-scalar}
+             \lambda^2T=1\quad\text{節点},\qquad
+             2\lambda=1-T^{-1}\quad\text{尖点}
+\end{equation}
+である。節点では、この必要軌跡の $T\ne0,1$ 上で $\rho\ne0$ となる。
+尖点では必要値を代入すると
+\begin{equation}\label{eq:f2-moving-tau-cusp-rho-exception}
+            \rho=(T-1)(5T+1),\qquad
+            \sigma=3T(T-1)(T+1)
+\end{equation}
+であり、$T=-1/5,\lambda=3$ は許容母数であって $\rho=0$ となる。
+従って固定模型の $\rho\ne0$ を使う階数三の線型関係の議論を、
+この点へ無条件に延長することはできない。
+\end{corollary}
+\begin{proof}
+命題 \ref{prop:f2-joint-residue-determinant-trace} の
+$\det G=r/\tau$、$\operatorname{tr}A_{\mathrm{joint}}=1/r-1/\tau$ に
+$r=1,\tau=T$ とスカラー行列を代入する。
+節点で $\rho=0$ なら $\lambda T+1=0$ である。
+恒等式
+\[
+ T(\lambda^2T-1)-(\lambda T+1)(\lambda T-1)=1-T
+\]
+は、この条件が必要軌跡上では $T=1$ を強制することを示す。
+尖点の式は $\lambda=(T-1)/(2T)$ の代入で得られる。
+\end{proof}
+
+\paragraph{固定模型との一致と主張の範囲。}
+$T=2$ とすると、全ての $\lambda$ で五切断は固定模型の
+\texttt{input\_chart} と同じ順序で係数ごとに一致する。
+さらに節点の $\lambda=\sqrt2/2$ では
+\[
+ (n,\rho,\sigma,\eta,\zeta)
+ =\left(2,\frac{1+\sqrt2}{2},\frac{1+2\sqrt2}{2},3,2\right),
+\]
+尖点の $\lambda=1/4$ では $(4,11,18,4,4)$ となる。
+命題 \ref{prop:f2-ramified-moving-tau-five-inputs} は、指定した原始線型条件の全解を与える。
+一般の共同行列、動く二重中心、任意の残余根、同母数 $T=1$、
+共同母数と衝突する $T=0$、または $T=\infty$ の被覆を与えるものではない。
+表示された各超平面の自由性、整八次性、自己双対性の十分条件、
+二十印、全中心の排除、四窓および全次数AS条件は別の証明義務として残る。
+
+\paragraph{再現。}
+\path{computations/cubic_cone_genus_two_ramified_moving_tau.py} は
+五条件の非零小行列式、五切断枠、二つのジェット像、残余単純根、
+原始入力上の $F,\mathcal H$、$T=2$ の全係数一致、
+固定定数との一致、および必要軌跡上の $\rho$ を厳密に検査する。
+\begin{verbatim}
+python computations/cubic_cone_genus_two_ramified_moving_tau.py
+\end{verbatim}
