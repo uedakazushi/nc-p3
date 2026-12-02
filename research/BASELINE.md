@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v39
+# 依存・一次文献・証明位置 — 2026-12-02 / v40
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -63,11 +63,15 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 `sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex` は、被約四辺有限・標準正則・整反対八次・余因子横断次数17・有理三次錐核・入力母線次数1・頂点切断上ちょうど一中心という枝を全て除外する。五次被覆の推移性から三点因子の共点行列式が全成分で非零であること、正規化導手を含む長さ3の零部分スキームを証明する。外部の定三母線に対応する因子は次数3の完全端点繊維であり、核座標が固定平面に入る。有限射の基底変換と余核比較から、その入力直線上の行列像が固定され、十成分が全二次式を張ることと矛盾する。従って外部印は16−3=13以下、二つの欠損直線上を加えて全印は高々19となる。
 
-直接依存は `sectional_seventeen_cubic_cone_one_vertex_centre.tex` の有限比較と端点の外点射影、`sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex` のGrassmann射と鉛筆の降下、`sectional_seventeen_no_elliptic_kernel_cone.tex:lem:sectional-seventeen-pencil-triple-degree`、`sectional_seventeen_cubic_cone_linear_vertex_two_values.tex` の中心数と有限核束延長、`finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line`。有限直像と四核切断の同定は同じ核束延長に基づく。外部の長さ3因子が全正規化繊維に一致すること、逆初等変換の有限不定点を避けた固定平面式の因子性を明記した。導手・三点繊維の非被約性や台の重複も含む一般証明をrootと独立担当が監査した。標本計算・形式化・新規性確認はしていない。頂点中心数2・3は同じ数値型に残り、七候補を六つに減らしたとは主張しない。
+直接依存は `sectional_seventeen_cubic_cone_one_vertex_centre.tex` の有限比較と端点の外点射影、`sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex` のGrassmann射と鉛筆の降下、`sectional_seventeen_no_elliptic_kernel_cone.tex:lem:sectional-seventeen-pencil-triple-degree`、`sectional_seventeen_cubic_cone_linear_vertex_two_values.tex` の中心数と有限核束延長、`finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line`。有限直像と四核切断の同定は同じ核束延長に基づく。外部の長さ3因子が全正規化繊維に一致すること、逆初等変換の有限不定点を避けた固定平面式の因子性を明記した。導手・三点繊維の非被約性や台の重複も含む一般証明をrootと独立担当が監査した。標本計算・形式化・新規性確認はしていない。この節の局所的な結論は一頂点中心型の排除であり、残る中心数2・3は下記の別証明で排除する。
 
 `sections/sectional_seventeen_cubic_cone_two_vertex_line.tex` は、旧核頂点上で最後に吹く単純中心を選ぶことで、後続中心を持たず入力次数1の例外曲線を得る。この入力直線と、二頂点中心の場合の頂点切断の整二次像を合わせると、前掲の頂点被約入力総次数≤2に反する。従って二中心では頂点切断は二重直線、三中心では直線への同型という二分だけが残る。無限近中心を含む一般証明で、計算検証や新しいAS枝の構成ではない。
 
-`sections/sectional_seventeen_cubic_cone_three_vertex_exclusion.tex` は三頂点中心型を全て除外する。三中心を重複込みの三次因子hで表し、入力束O(1)⊕O(7)、核四切断(U,Vhγ)を構成する。端点同型と母線射の微分からD外のグラフ欠損を除き、純余核のサイクルを4Dと決める。核共通零の入力像を有限基底変換でDへ限定し、`sectional_seventeen_fixed_column_reduced_line.tex:thm:sectional-seventeen-fixed-column-reduced-line` を母線一般点のDVRへ引き戻すと、法二入力座標のhによる可除性が重複度込みで得られる。鉛筆次数は3または4。次数3の恒等共点では、共点曲線の次数≤2と有限繊維長3によりPlücker次数≤1+3·2=7となり、入力束の次数8と矛盾する。この段階で整階数一二次曲線の別途排除は使わない。固有な共点零長は高々10、直線上の3印を含めても13印である。直接依存は前掲の有限比較と固定列定理、`rank_one_cubic_arrangement_exclusion.tex` の階数一曲線の次数上界、および三点部分因子の零長公式。rootと独立担当が一般証明と直接依存を監査した。無限近中心・非被約繊維を含み、形式化と新規性確認は未実施。残る錐・母線次数1の型は二頂点中心・二重直線だけである。
+`sections/sectional_seventeen_cubic_cone_three_vertex_exclusion.tex` は三頂点中心型を全て除外する。三中心を重複込みの三次因子hで表し、入力束O(1)⊕O(7)、核四切断(U,Vhγ)を構成する。端点同型と母線射の微分からD外のグラフ欠損を除き、純余核のサイクルを4Dと決める。核共通零の入力像を有限基底変換でDへ限定し、`sectional_seventeen_fixed_column_reduced_line.tex:thm:sectional-seventeen-fixed-column-reduced-line` を母線一般点のDVRへ引き戻すと、法二入力座標のhによる可除性が重複度込みで得られる。鉛筆次数は3または4。次数3の恒等共点では、共点曲線の次数≤2と有限繊維長3によりPlücker次数≤1+3·2=7となり、入力束の次数8と矛盾する。この段階で整階数一二次曲線の別途排除は使わない。固有な共点零長は高々10、直線上の3印を含めても13印である。直接依存は前掲の有限比較と固定列定理、`rank_one_cubic_arrangement_exclusion.tex` の階数一曲線の次数上界、および三点部分因子の零長公式。rootと独立担当が一般証明と直接依存を監査した。無限近中心・非被約繊維を含み、形式化と新規性確認は未実施。二頂点中心・二重直線へのこの帰着は次の導手証明で閉じる。
+
+`sections/sectional_seventeen_cubic_cone_two_vertex_conductor.tex` は二頂点中心型を全排除する。有限双対の零因子を、一般入力平面の有限Gorensteinグラフの正規化導手と各枝上で同定する。O(2)⊕O(6)上の二次式の第二水平切断を排除してD0=2C0+π*Z4を得る。頂点二枝だけでは通常節点の指数1となるので、少なくとも一本の頂点母線がDを覆い、三枝Gorensteinのδ≥3からQのサイクルは4Dまたは3D+A。固定列定理のDVRへの引戻しでh_Dの重複度を保ち、鉛筆次数≤5を得る。残余Aは特異方向導手に由来し、node/cuspの長さ2因子で母線射が定値となる。三点因子の長さ3補正と印数の上限で結ぶ。直接依存は前記の有限双対、`sectional_seven_kernel_lower_bound.tex` のGorensteinグラフ、固定列定理、`sectional_seventeen_cubic_cone_one_vertex_exclusion.tex` の非被約導手部分因子、階数一曲線次数上界と平面・直線の印数上界である。rootと独立担当は導手同定・局所枝・重複度・恒等共点・長さ3補正を論理監査した。計算標本や形式化に依存する証明ではない。共通根となる無限近中心の局所例を本文に保持し、全hが割り切るという過大な結論は使わない。錐の母線次数1全体が排除され、数値上界は六行となる。各行の実現、全分類、新規性は未確定。既存の`verify_sectional_seventeen_nonnormal_cubic_no_two_double.py` は数値表の更新だけを検算し、幾何学的排除の証明ではない。
+
+`sections/sectional_seventeen_cubic_cone_genus_two_hyperelliptic_balance.tex` は、錐のr=2,g=2で特異方向の持上げ母線に基点がない部分枝に限る。直接依存`sectional_seventeen_rational_cubic_cone_conductor_contact.tex`第3項の局所計算からΓ_Yが滑らかで、実導手は方向三次の長さ2導手の全引戻しとなる。唯一二重中心の固有性は近接不等式、e0|Cが一超楕円繊維になることは母線の入力縮約から直接示す。有限双対で四単純中心因子B4∈|2K_C|、種数2の二重標準系からB4=π_C*Zを因子として得る。Zは中心母数の個数により固定され、符号付き差因子Rの全非零成分はH次数0。別母数の二中心は旧母線上に乗る。rootと独立担当が本文、元のcontact定理の節点・尖点の局所計算、および最後の近接系を監査した。必要条件であり、実在・排除・全枝の決定・形式化を主張しない。
 
 ## 有限辺の補完縮約と第二反復の校正
 

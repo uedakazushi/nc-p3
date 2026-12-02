@@ -1,4 +1,7 @@
-"""Check the two elementary transforms, conductor parity, and the surviving cubic profiles."""
+"""Check numerical transforms/parity and the current cubic-profile upper bound.
+
+The geometric exclusions are inputs from the manuscript, not proved by this script.
+"""
 from collections import Counter
 
 def elementary_transforms(index):
@@ -18,6 +21,10 @@ for removed in (0,2,4):
 assert 2 < 4-1
 full = [(j,r,g) for j in (1,3) for r,gs in [(1,(0,)),(2,(1,2,3)),(3,(2,3))]
         for g in gs if j!=3 or r!=3]
-remaining = [row for row in full if row != (1,1,0) and row[1:] != (2,1)]
-assert len(full) == 10 and Counter(row[0] for row in remaining) == {1:4,3:3}
-print("Two double centres excluded on each ruled cubic; seven numerical rows remain.")
+after_double = [row for row in full if row != (1,1,0) and row[1:] != (2,1)]
+assert len(full) == 10 and Counter(row[0] for row in after_double) == {1:4,3:3}
+# All vertex-centre counts in the cone input-line profile are excluded in the text.
+remaining = [row for row in after_double if row != (3,1,0)]
+assert remaining == [(1,2,2),(1,2,3),(1,3,2),(1,3,3),(3,2,2),(3,2,3)]
+assert Counter(row[0] for row in remaining) == {1:4,3:2}
+print("PASS: numerical transforms/parity and six candidate rows, conditional on the manuscript exclusions.")
