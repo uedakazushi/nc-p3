@@ -2,13 +2,15 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-被約四辺有限・整反対八次・余因子横断次数17の窓で、正規三次曲面を核像から排除した。三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。錐・非錐の両方で、母線次数二・種数一の型は実現しない。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 錐の一中心頂点切断には五次鉛筆を要し、非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [非錐の母線次数一の排除](sections/sectional_seventeen_nonnormal_cubic_scroll_no_linear_ruling.tex) · [再開点](research/STATE.json)
+被約四辺有限・整反対八次・余因子横断次数17の窓で、三次核として残るのは非正規の二つの有理母線模型で、数値候補は高々7通りである。[七候補への帰着](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 有理三次錐・入力母線次数1では、頂点切断にちょうど一中心を持つ型を全排除した。五次鉛筆の共点行列式の零長16から導手の長さ3を除き、外部の定三母線を固定核平面と二次式の評価で排除すると、印は全部で高々19となり二十印に反する。二中心で頂点切断が整二次曲線に写る型も排除し、二中心・二重直線と三中心・直線を残した。七候補自体はまだ決着していない。[一頂点中心型の排除](sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex) · [二頂点中心の二重直線](sections/sectional_seventeen_cubic_cone_two_vertex_line.tex) 非錐の八単純中心では欠損の旧値から中心分配を制約した。[非錐八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) · [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [再開点](research/STATE.json)
 
-**2026-12-02 / v1313。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-02 / v1314。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-[有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明し、H₂を評価核への小行列へ縮約した。[新しい負校正族](sections/rank_z_one_boundary.tex)は全パラメータで指数成長の商を持つ。τ=1は反対階数15、全四始点で五次まで正確、二辺有限、四三組が全行列環を生成するが、残り二辺は非有限である。この点を通る全アフィン直線も非有限辺を残す。[補完探索ノート](research/notes/finite_edge_completion_search.tex)では、等核平面の三行四列必要作用素を零倍率まで解き、横断中央可換対の単純スペクトル枝を、物理基底全域で15変数または16変数・36本の二次系へ必要十分に縮約した。重複固有値・非半単純可換代数、中央非可換枝、一般rankT2と全次数AS認証は未解決で、新しい有限AS枝・全被覆は未達である。
+[有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明し、H₂を評価核への小行列へ縮約した。[負校正族](sections/rank_z_one_boundary.tex)は全パラメータで指数成長の商を持つため非ASである。τ=1は五次まで正確かつ二辺有限だが、残り二辺は非有限で、この点を通る全アフィン直線も非有限辺を残す。
 
-今回の直接検算は、リポジトリ直下で `python3 scripts/check_rank_z_one_boundary_family.py`、`python3 scripts/check_rank_z_one_boundary_lines.py`、`python3 scripts/check_equal_plane_necessary_operator.py`、`python3 scripts/check_split_commuting_reduction.py` を実行する。仮定・計算範囲・残る問題は [依存と検証](research/BASELINE.md) と [実行結果](research/validation.json) に記す。
+固定した三組 `F=(diag(-1,0,1),E12+E23,E31)` の横断rankT=rankZ=1枝では、[平方零中央代数](sections/rank_z_one_square_zero_exclusion.tex) `k[x,y]/(x,y)²` を排除した。交差45式と二つの列条件だけでGの共通不変旗が強制され、単純印を持つ四辺有限な標準Frobenius窓の必要既約性に反する。[中央可換対の消去](research/notes/commuting_nonsimple_completion.tex)は重複固有値・非半単純の場合を含む全スペクトルへ拡張した。個々の中央行列がともに巡回なら、固定した物理基礎データ上の線型解空間は正確に15次元、物理直線ke₂が共通固有直線の場合だけ16次元で、残余36二次式を課す。非巡回境界も全中心化環の作用素で保持する。[非可換中央対](research/notes/noncommuting_completion.tex)は二チャートで覆い、非空な階数42の開集合でアフィン14変数、二列条件を加えた階数44の開集合で12変数と残余32二次式に縮約した。一つの指定有理中央対は定数矛盾−21/2で全補完を排除したが、非可換枝全体の排除ではない。残余二次系、他の等核平面・一般rankT2、四辺有限性と全次数AS認証は未解決で、新しい有限AS枝・全被覆は未達である。
+
+今回の直接検算は、リポジトリ直下で `python3 scripts/check_rank_z_one_square_zero_exclusion.py`、`python3 scripts/check_commuting_nonsimple_completion.py`、`python3 scripts/check_noncommuting_completion.py` を実行する。幾何側の結果は本文の一般証明による。仮定・依存・再現範囲は [依存と検証](research/BASELINE.md)、今回実行した確認と組版・保存の状態は [実行結果](research/validation.json) に記す。
 
 [移動族の四成長型](sections/moving_filtration_growth.tex)により、有限型filtration証明書にも四型の下限・型数による次元上界・四型の場合の数値的剛性を証明した。[可構成な台と有界表示](research/notes/moving_family_certificates.tex)で、移動族による全被覆を一様な表示複雑度と有限bar打切りへ帰着する。ただし全被覆は未証明。既知の楕円四型では、順序付き零因子から固有な実filtration対応を構成した。[一辺の補完核](sections/finite_edge_completion_moment.tex)は二つの16平面の交叉へ縮約され、有限二十点を持っても補完核が零となる有理例を構成した。未知の窓は階数降下軌跡から探す。 [binary標本の第二反復](research/notes/binary_serre_detection.tex)では一次元の低次Extを有理数証明書で検出し、最初の不純反復を厳密に2回目と特定した。
 

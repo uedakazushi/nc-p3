@@ -1,0 +1,132 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{横断する階数一列における平方零中央代数の排除}
+\label{sec:rank-z-one-square-zero-exclusion}
+本節は固定三組
+\[
+ F=(D,N,R),\qquad D=\operatorname{diag}(-1,0,1),\quad
+ N=E_{12}+E_{23},\quad R=E_{31},\qquad v=e_3
+\]
+の補完式
+\begin{equation}\label{eq:square-zero-completion}
+ [G_a,F_c]_{bd}+[Q_b,P_d]_{ac}=0
+ \qquad(1\le a,b,c,d\le3)
+\end{equation}
+を扱う。全行列は跡零とする。可換な中央二行列が非半単純である場合にも、
+個々の行列の固有値を相異なると仮定しない。
+
+\begin{proposition}[平方零の場合の不変旗]
+\label{prop:rank-z-one-square-zero-flag}
+$A=Q_2$, $B=P_2$ と置き、次を仮定する。
+\begin{gather*}
+ A^2=AB=BA=B^2=0,\qquad \det[v,Av,Bv]\ne0,\\
+ Q_1v\in\langle v,Av\rangle,\qquad
+ P_3v\in\langle v,Bv\rangle.
+\end{gather*}
+このとき、\eqref{eq:square-zero-completion}のうち $b=2$ または $d=2$ の
+四十五式だけで、$G_1,G_2,G_3$ が全て上三角であることが従う。
+従って、この補完は単純な印を持つ四辺有限な標準Frobenius窓にはならない。
+\end{proposition}
+\begin{proof}
+$w=Av$, $u=Bv$ とし、$S=[v,w,u]$ と置く。
+添字 $a,c$ にだけこの基底変更を施す。
+\[
+ F'_j=\sum_cS_{cj}F_c,\quad G'_i=\sum_a(S^{-1})_{ia}G_a,
+ \quad Q'_b=S^{-1}Q_bS,\quad P'_d=S^{-1}P_dS.
+\]
+残差の $a,c$ 行列は $S^{-1}(-)S$ と変換されるので、四十五式を保つ。
+これは固定 $F$ の残余群で $S$ を正規化する操作ではない。
+$S$ の物理座標は全て次の係数に残す。
+\[
+ S=\begin{pmatrix}0&d&e\\0&n&m\\1&r&s\end{pmatrix},\quad
+ \Delta=dm-en\ne0,\qquad
+ (F'_1,F'_2,F'_3)=(R,dD+nN+rR,eD+mN+sR).
+\]
+平方零性より $A'=E_{21}$, $B'=E_{31}$ である。
+
+列の仮定を $Q'_1e_1=\alpha e_2+\beta e_1$ と書く。
+元の $c=3,b=1,d=2$ の式は $[Q_1,B]v=0$ なので、
+$Q'_1e_3=\beta e_3$ も成り立つ。
+同様に $P'_3e_1=\gamma e_3+\delta e_1$ と
+$[A,P_3]v=0$ から $P'_3e_2=\delta e_2$ となる。
+跡零条件を合わせると、ある列 $z,t$ により
+\[
+ Q'_1=\alpha E_{21}+z e_2^{\mathsf T}-\frac{z_2}{3}I,
+ \qquad
+ P'_3=\gamma E_{31}+t e_3^{\mathsf T}-\frac{t_3}{3}I.
+\]
+$z,t$ の非零性は以下で用いない。従って零の欠損も取りこぼさない。
+直接計算すると
+\[
+ [Q'_1,B']=-z_1E_{32},\qquad [A',P'_3]=t_1E_{23}.
+\]
+
+$H_i=G'_i$ と書く。中央の式 $b=d=2$ は全ての $i,j$ について
+$[H_i,F'_j]_{22}=0$ を与える。$F'_j$ は $D,N,R$ の基底であり、
+$[H,N]_{22}=H_{21}-H_{32}$ なので
+\begin{equation}\label{eq:square-zero-lower-equal}
+                  (H_i)_{21}=(H_i)_{32}
+\end{equation}
+となる。以下では二行の係数行列
+$\left(\begin{smallmatrix}d&n\\e&m\end{smallmatrix}\right)$
+の可逆性だけを使う。
+
+$b=2,d=3$ の式から
+\[
+ [H_i,F'_j]_{23}=-t_1\delta_{i2}\delta_{j3}.
+\]
+従って $i=1,3$ について、$j=2,3$ の式と
+$[H,dD+nN+rR]_{23}=dH_{23}+n(H_{22}-H_{33})$ により
+$(H_i)_{23}=0$ である。
+また $b=1,d=2$ の式は
+$[H_i,F'_j]_{12}=z_1\delta_{i3}\delta_{j2}$ を与え、
+$i=2$ で同じ議論をすると $(H_2)_{12}=0$ となる。
+
+任意の行列 $T$ に対し、$[E_{21},T]$ の第一・第三行の第二・第三成分は零である。
+そこで $b=2,d=1$ の式を $i=1,3$, $j=2,3$ に適用する。
+既に $(H_i)_{23}=0$ なので、
+\[
+ [H_i,dD+nN+rR]_{21}=-d(H_i)_{21}-n(H_i)_{31}
+\]
+および $(e,m,s)$ の同じ式から $(H_i)_{21}=(H_i)_{31}=0$ を得る。
+一方、$[T,E_{31}]$ の第二行の第二・第三成分は零である。
+$b=3,d=2$ の式を $i=2$, $j=2,3$ に適用し、$(H_2)_{12}=0$ と
+\[
+ [H_2,dD+nN+rR]_{32}=-d(H_2)_{32}+n(H_2)_{31}
+\]
+から $(H_2)_{32}=(H_2)_{31}=0$ を得る。
+\eqref{eq:square-zero-lower-equal}により、全ての $H_i$ の下三角三成分が零となる。
+元の $G_a=\sum_iS_{ai}H_i$ も上三角で、共通の直線 $ke_1$ と平面
+$\langle e_1,e_2\rangle$ を保つ。
+これは定理\ref{thm:marked-point-commutators}の必要既約性に反する。
+\end{proof}
+
+\begin{corollary}[階数一の残余枝における非Gorenstein中央代数の除外]
+\label{cor:rank-z-one-square-zero-exclusion}
+固定 $F$ の残余枝で、二つの列の階数と欠損行列の階数が共に一であり、
+核平面の交換が成立しているとする。
+さらに $v,Q_2v,P_2v$ が独立で、$Q_2,P_2$ が可換なら、
+単純な印を持つ四辺有限な標準Frobenius候補について
+\[
+       \langle I,Q_2,P_2\rangle\not\simeq k[x,y]/(x,y)^2.
+\]
+\end{corollary}
+\begin{proof}
+核平面の交換は、研究ノートの
+\texttt{par:rank-z-one-duality}の列復元により
+$P_3v\in\langle v,P_2v\rangle$ を与える。
+$Q_1v\in\langle v,Q_2v\rangle$ は元の列の階数一条件である。
+可換な $A=Q_2,B=P_2$ と巡回ベクトル $v$ により
+$E=\langle I,A,B\rangle$ は三次元可換代数で、
+$H\mapsto Hv$ がその正則表現を三次元空間へ同定する。
+もし $E\simeq k[x,y]/(x,y)^2$ なら、正則表現での $aI+u$ の跡は $3a$ である。
+$A,B$ は跡零なので平方零の極大イデアルに属し、命題の積の四条件を満たす。
+従って必要既約性に矛盾する。
+\end{proof}
+
+この排除は横断開集合と指定した二つの階数一列を対象とする。
+$v,Q_2v,P_2v$ が従属する境界、一般の階数二列、別の固定三組を排除していない。
+全補完が零であることや、四辺有限性を仮定しないFrobenius補完の不存在も主張しない。
+\path{scripts/check_rank_z_one_square_zero_exclusion.py}は、
+全物理基底を残した多項式恒等式と、下三角成分を強制的に零にする
+線型式の恒等式を検算する。形式化・新規性の確認とは別である。

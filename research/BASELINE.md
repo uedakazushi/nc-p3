@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v37
+# 依存・一次文献・証明位置 — 2026-12-02 / v38
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -48,6 +48,24 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 同じ指定点を通る固定Fの全アフィン直線方向は、二つの三次元線型空間と二つの直線の和集合であり、全てR3に直線ファイバーを残す。`research/notes/finite_edge_completion_search.tex:par:rank-z-one-boundary-lines` に完全な集合論的分岐証明、`scripts/check_rank_z_one_boundary_lines.py` に有理Gröbner所属・全81式・直線包含の証明書を置く。接錐、二次イデアルの被約性、非線形形式弧、局所成分は決定していない。
 
 同ノートの `par:equal-plane-necessary-operator` は一般の等核平面におけるP2の列条件とT22e1=0を三行四列作用素へ必要十分に縮約する。零倍率の四分岐とQ1vがkvに入る第二チャートも保持する。`par:split-commuting-completion` は横断する中央可換対の単純スペクトル枝で、物理基底の全層を15/16変数・36二次式へ縮約する。非零小行列による局所核、部分跡、元の81残差の座標変換を直接証明した。検算は `scripts/check_equal_plane_necessary_operator.py` と `scripts/check_split_commuting_reduction.py`。後者は原座標から独立に作った45式と部分跡の係数写像の階数、および明示核の全射性も調べる。変数数は固定した基礎データ上の値で、元のrankT/rankZ条件、四辺有限性、AS性は別に残る。形式化と新規性確定は未実施。
+
+## 中央代数の全スペクトル消去と平方零型の排除
+
+`research/notes/commuting_nonsimple_completion.tex` は固定F・横断中央可換対について、十四変数のGと全中心化環の跡作用素から45交差式・部分跡の解を必要十分に復元する。一般次元式は `14-rank M+2(cA+cB-2)`。個々のA,Bが巡回なら三次元Frobenius代数の双対基底を使い、単純・重複・非半単純を問わず、物理ke₂が共通固有直線のとき16、それ以外15と証明した。個々に非巡回な場合も一般作用素が保持するが、15/16は延長しない。`scripts/check_commuting_nonsimple_completion.py` は元座標の54×56作用素を独立に構成し、Jordan型・非分裂有理三次・半単純・非巡回を含む十例と普遍式を有理数で検算する。全スペクトルの証明は本文であり、十例からの推測ではない。
+
+`sections/rank_z_one_square_zero_exclusion.tex:prop:rank-z-one-square-zero-flag` は `A²=AB=BA=B²=0`、`det[v,Av,Bv]≠0` と二つの列条件の下で、45交差式だけからGの上三角性を証明する。a,c添字だけを変更し、b,d物理座標を保持した二次小行列の可逆性で各下三角成分を消す。部分跡、残余36式、欠損行列の非零性は使わない。必要既約性は `marked_point_commutators.tex:thm:marked-point-commutators`、第二の列条件は `finite_edge_completion_search.tex:par:rank-z-one-duality` に依存する。これにより横断rankT=rankZ=1の中央代数 `k[x,y]/(x,y)²` を除外する。`scripts/check_rank_z_one_square_zero_exclusion.py` は普遍多項式恒等式と、物理座標から独立に作った四つの有理線型系を検算する。従属列境界・一般rankT2・別のFは射程外。
+
+`research/notes/noncommuting_completion.tex` は既存の共通不変直線定理から、横断非可換中央対を物理直線を保持する二チャートで覆う。45交差式・部分跡の54×56アフィン作用素は、個々に巡回なA,Bの下で階数42以下。階数42なら残る八跡条件の線型部分が全射なのでアフィン解も存在し、解空間は14次元となる。二つの列条件を加えた階数44の非空開集合では12次元。36残余式の四跡恒等式から32二次式へ縮める。指定した一つの有理中央対では、二段階の定数係数線型結合と代入から残差が−21/2となり、全81式に解がない。`scripts/check_noncommuting_completion.py` は二チャート・階数42/44と非零小行列式110592、すべての有理多項式証明書を再生成して恒等式検算する。中央対全域の不存在、残余系の解、有限辺やAS性は未決定。
+
+上の三結果は今回rootと別担当が論証・検算を点検した。形式化・査読・文献上の新規性確定はしていない。
+
+## 三次錐の一頂点中心型の排除
+
+`sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex` は、被約四辺有限・標準正則・整反対八次・余因子横断次数17・有理三次錐核・入力母線次数1・頂点切断上ちょうど一中心という枝を全て除外する。五次被覆の推移性から三点因子の共点行列式が全成分で非零であること、正規化導手を含む長さ3の零部分スキームを証明する。外部の定三母線に対応する因子は次数3の完全端点繊維であり、核座標が固定平面に入る。有限射の基底変換と余核比較から、その入力直線上の行列像が固定され、十成分が全二次式を張ることと矛盾する。従って外部印は16−3=13以下、二つの欠損直線上を加えて全印は高々19となる。
+
+直接依存は `sectional_seventeen_cubic_cone_one_vertex_centre.tex` の有限比較と端点の外点射影、`sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex` のGrassmann射と鉛筆の降下、`sectional_seventeen_no_elliptic_kernel_cone.tex:lem:sectional-seventeen-pencil-triple-degree`、`sectional_seventeen_cubic_cone_linear_vertex_two_values.tex` の中心数と有限核束延長、`finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line`。有限直像と四核切断の同定は同じ核束延長に基づく。外部の長さ3因子が全正規化繊維に一致すること、逆初等変換の有限不定点を避けた固定平面式の因子性を明記した。導手・三点繊維の非被約性や台の重複も含む一般証明をrootと独立担当が監査した。標本計算・形式化・新規性確認はしていない。頂点中心数2・3は同じ数値型に残り、七候補を六つに減らしたとは主張しない。
+
+`sections/sectional_seventeen_cubic_cone_two_vertex_line.tex` は、旧核頂点上で最後に吹く単純中心を選ぶことで、後続中心を持たず入力次数1の例外曲線を得る。この入力直線と、二頂点中心の場合の頂点切断の整二次像を合わせると、前掲の頂点被約入力総次数≤2に反する。従って二中心では頂点切断は二重直線、三中心では直線への同型という二分だけが残る。無限近中心を含む一般証明で、計算検証や新しいAS枝の構成ではない。
 
 ## 有限辺の補完縮約と第二反復の校正
 

@@ -1,0 +1,204 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-02 / v1
+\subsection{中央可換対の全スペクトル縮約と巡回枝の正確な次元}
+\label{sec:commuting-nonsimple-completion}
+本項は\texttt{par:split-commuting-completion}の単純スペクトル条件を除く。
+標数零の代数閉体上で
+\[
+ F=(D,N,R)=(\operatorname{diag}(-1,0,1),E_{12}+E_{23},E_{31}),
+ \qquad v=e_3
+\]
+を固定し、跡零行列$A=Q_2,B=P_2$について
+\begin{equation}\label{eq:nonsimple-commuting-base}
+ [A,B]=0,\qquad\det[v,Av,Bv]\ne0
+\end{equation}
+を仮定する。以下の変数数は\emph{固定した物理座標の$A,B$の上の値}であり、
+$A,B$自身を動かす基礎パラメータや同型類の次元を数えていない。
+中央二行列の同時可換性と、三組全体の既約性も区別する。
+
+\paragraph{全スペクトルで共通の十四変数。}
+$C^{bd}=([G_a,F_c]_{bd})_{a,c}$と置く。
+補完式の$(b,d)=(2,2)$は各$G_a$の$(2,1)$成分と$(3,2)$成分の一致を与える。
+さらに全補完式の必要条件$\sum_a[G_a,F_a]=0$を先に課すと、
+$G$は正確に次の十四変数で表される。
+\begin{equation}\label{eq:nonsimple-fourteen-g}
+\begin{aligned}
+ G_1&=\begin{pmatrix}
+ p_1&t_2-p_2&(u_2-q_2)/2\\
+ (u_3-q_3)/2&t_1&-p_2-2t_2\\
+ -p_3-t_3/2&(u_3-q_3)/2&-p_1-t_1
+ \end{pmatrix},\\
+ G_2&=\begin{pmatrix}
+ p_2&q_2&r_2\\s_2&t_2&u_2\\(u_3+q_3)/2&s_2&-p_2-t_2
+ \end{pmatrix},\qquad
+ G_3=\begin{pmatrix}
+ p_3&q_3&s_2\\s_3&t_3&u_3\\w_3&s_3&-p_3-t_3
+ \end{pmatrix}.
+\end{aligned}
+\end{equation}
+ここで$p_1,p_2,p_3,t_1,t_2,t_3,q_2,q_3,r_2,s_2,s_3,u_2,u_3,w_3$は自由である。
+列ベクトル$p,t,q,s,u,w$を各$G_a$の対応する成分から作れば、
+残る四つの行列は
+\begin{equation}\label{eq:nonsimple-cross-matrices}
+ C^{12}=[q,p-t,0],\quad C^{32}=[-s,w,-q],\quad
+ C^{21}=[-s,-w,u],\quad C^{23}=[u,p+2t,0]
+\end{equation}
+である。十四変数表示の下ではこれらの跡は全て零である。
+
+\paragraph{命題（中央可換対の全域を覆う線型消去）。}
+\label{prop:commuting-all-spectrum-elimination}
+$Z_A,Z_B$を全行列環内の中心化環、$c_A=\dim Z_A,c_B=\dim Z_B$とする。
+$Z_A^0=Z_A\cap\mathfrak{sl}_3,Z_B^0=Z_B\cap\mathfrak{sl}_3$の任意の基底を用い、
+十四変数に関する線型写像$M_{A,B}$を
+\begin{equation}\label{eq:nonsimple-trace-operator}
+ \operatorname{tr}(HC^{12})=\operatorname{tr}(HC^{32})=0\ (H\in Z_B^0),
+ \qquad
+ \operatorname{tr}(HC^{21})=\operatorname{tr}(HC^{23})=0\ (H\in Z_A^0)
+\end{equation}
+の係数行列とする。$M_{A,B}$の行数は$2(c_A+c_B-2)$であり、
+中央可換対の全域で$8,12,16$のいずれかとなる。
+四十五本の補完式と部分跡条件の解空間は、$\ker M_{A,B}$と
+$2(c_A+c_B-2)$個の自由変数によって線型にパラメータ化される。
+特にその次元は正確に
+\begin{equation}\label{eq:nonsimple-cross-dimension}
+ 14-\operatorname{rank}M_{A,B}+2(c_A+c_B-2)
+\end{equation}
+である。残る三十六本はこれらの変数の次数高々二の式となる。
+この記述は、各中心化環と線型作用素の非零小行列で分けた有限個の有理チャート上で明示的である。
+
+\paragraph{証明。}
+跡対合から
+$\operatorname{im}[{-},B]=(Z_B)^{\perp}$、
+$\operatorname{im}[A,{-}]=(Z_A)^{\perp}$である。
+従って残る交差四ブロック
+\[
+ [Q_1,B]=-C^{12},\quad[Q_3,B]=-C^{32},\qquad
+ [A,P_1]=-C^{21},\quad[A,P_3]=-C^{23}
+\]
+の可解性は式\eqref{eq:nonsimple-trace-operator}と同値である。
+各特解にそれぞれ$Z_B^0,Z_B^0,Z_A^0,Z_A^0$を加えれば全解となる。
+特解は交換子写像の最大非零小行列を一つ選んで復元できる。
+$A,B$は零でもスカラーでもないので、三行行列のJordan型を直接調べると、
+中心化環の次元は巡回行列の3または非巡回行列の5で尽きる。
+十四変数表示、中心化環の基底、特解は全て固定$A,B$上で線型であり、
+残る式の二次性も従う。\hfill$\square$
+
+\paragraph{命題（両中央行列が巡回なら十五・十六変数）。}
+\label{prop:commuting-cyclic-dimension}
+式\eqref{eq:nonsimple-commuting-base}に加えて、$A,B$の最小多項式がともに三次であるとする。
+固有値の相異性は仮定しない。このとき$M_{A,B}$を八行十四列に取ることができ、
+\begin{equation}\label{eq:nonsimple-exact-rank}
+ \operatorname{rank}M_{A,B}=
+ \begin{cases}
+ 6,&ke_2\text{が}A,B\text{の共通固有直線であるとき},\\
+ 7,&\text{それ以外}.
+ \end{cases}
+\end{equation}
+従って交差四十五式と部分跡の全解の次元は、それぞれ16または15である。
+同じ八行の核と交換子の六行小行列による復元は、半単純な三固有値、
+二重固有値を持つ非半単純行列、三重固有値の三行Jordan行列を一様に扱う。
+
+\paragraph{証明：三次元代数への移し替え。}
+共通中心化環の$H\mapsto Hv$は単射なので
+\[
+ E=k[A]=k[B]=\langle I,A,B\rangle
+\]
+は三次元の可換代数であり、$U=k^3$は$v$を単位元とする$E$の正則加群である。
+これは$A,B$の同時固有基底を選ぶ操作ではない。
+$E=k[t]/(f)$、$\deg f=3$と書き、次数二の係数を取る線型汎関数を$\lambda$とすれば、
+$(x,y)\mapsto\lambda(xy)$は非退化である。
+実際、次数$r$の非零代表元には$t^{2-r}$を掛ければよい。
+
+物理基底$e_1,e_2,e_3=v$の$\lambda$双対基底を$d,n,r\in E$とする。
+従って$\lambda(d)=\lambda(n)=0,\lambda(r)=1$である。
+$E$上の三行行列
+\[
+ T=dD+nN+rR,\qquad\mathcal G=\sum_a e_aG_a
+\]
+を取ると、$H$を$h\in E$の乗法行列として
+\[
+ \operatorname{tr}(HC^{bd})=\lambda\bigl(h[\mathcal G,T]_{bd}\bigr)
+\]
+となる。元の$(2,2)$ブロックから得た$\mathcal G_{21}=\mathcal G_{32}$を別に保った上で、
+交差ブロックの可解性は、$[\mathcal G,T]$の第二行と第二列の消滅、
+および$\lambda([\mathcal G,T])=0$と同値である。
+特に$n$が零因子のときも、$n(\mathcal G_{21}-\mathcal G_{32})=0$だけへ弱めない。
+ここでは$\lambda$は行列の通常の跡ではなく、非退化性を持つ補助汎関数である。
+非半単純な$E$の通常の跡対合が退化することを無視していない。
+
+\paragraph{証明：交差条件の長さ計算。}
+まず$(d,n)=E$である。
+もしこのイデアルが真なら、$d,n$の独立性より余次元一である。
+非退化対合によりそのannihilatorは一次元で、
+$\lambda(d)=\lambda(n)=0$から$k\cdot1$に一致する。
+すると$d=n=0$となり矛盾する。
+また
+\[
+ \delta_n=\dim_k E/(n)\le1,\qquad
+ \delta_N=\dim_k E/(d,r)\le1.
+\]
+後者は$d,r$の独立性による。
+前者について、$nE=kn$なら$\lambda(n)=0$により$n$が跡対合の根基に入り、
+非退化性に反する。
+
+第二対角成分の条件を使い、
+\[
+ \mathcal G=\begin{pmatrix}p&h-k&j\\s&t&h+k\\w&s&-p-t\end{pmatrix},
+ \quad a=2p+t,\quad b=t
+\]
+と書く。残る第二行・列の条件は、$E$上の二つの小系
+\begin{equation}\label{eq:nonsimple-artin-two-systems}
+ na+2dh=0,\quad nw=rh;\qquad
+ 3nb+2dk=0,\quad ds=rk
+\end{equation}
+となり、$j\in E$は自由である。
+各局所因子で$n$または$d$は単元である。
+$n$が単元なら第一の系は$h$一個で決まり、第二の系の自由度は
+$\dim E+\dim E/(d,r)$である。
+$n$が非単元なら$d$が単元であり、第二の系は$b$一個で決まる。
+第一の系は$a$と$\operatorname{Ann}(n)$の一元で決まる。
+局所因子の長さを加えると、部分跡をまだ課さない$\mathcal G$の空間の次元は
+\[
+ 9+\delta_n+\delta_N
+\]
+である。
+
+第二行・列が零となった交換子の残る三成分を$(P,Q,L)$とすると
+\[
+ P=jr-ns,\qquad Q=2dj-2nk,\qquad L=-ar-2dw,
+ \qquad nL=0.
+\]
+部分跡は$(\lambda(P),\lambda(Q),\lambda(L))$である。
+$j$だけを動かすと、$d,r$の独立性と完全対合から最初の二成分は全て得られる。
+$\delta_n=0$なら$L=0$であり、部分跡の階数は2である。
+$\delta_n=1$なら$\operatorname{Ann}(n)$は一次元のイデアルで、
+$\lambda$はその非零元で消えない。$a=h=0$、$w\in\operatorname{Ann}(n)$と取れば、
+他の変数を零にして第三成分を独立に動かせる。
+このannihilatorを支える局所因子では$d$が単元なので、第三成分は非零にできる。
+従って部分跡の階数は正確に$2+\delta_n$であり、残る$G$の次元は
+$7+\delta_N$となる。
+
+$\delta_N=1$なら$\operatorname{Ann}(d,r)$は一次元である。
+その物理座標は$(0,\lambda(nz),0)$なので$ke_2$に一致し、$E$不変となる。
+逆に$ke_2$が$E$不変なら、その非零元$z$に対し$\lambda(z)\ne0$である。
+$\lambda(dz)=\lambda(rz)=0$から$dz=rz=0$となり、$\delta_N=1$である。
+これで式\eqref{eq:nonsimple-exact-rank}を得る。
+巡回性から各未知行列の特解に二個ずつの中心化環変数が加わり、次元は15または16となる。
+\hfill$\square$
+
+\paragraph{非巡回な境界と残る分類義務。}
+各行列が巡回であることと、$v,Av,Bv$が独立であることは別条件である。
+前者が破れるときは八行の作用素だけでは不十分であり、
+命題\ref{prop:commuting-all-spectrum-elimination}の十二行または十六行の全中心化環条件を使う。
+この処理は$k[x,y]/(x,y)^2$の正則表現を含むが、十五・十六変数という次元公式を
+その枝へ延長しない。
+残る三十六二次式、元の$\operatorname{rank}T=\operatorname{rank}Z=1$、
+四三組のスカラー中心化環、四補完核の一次元性、四辺有限性、全次数AS性は別に課す。
+本項はその残余方程式を解いたことや新たなAS枝の存在を主張しない。
+
+\path{scripts/check_commuting_nonsimple_completion.py}は十四変数の恒等式、
+全中心化環による線型消去、元の四十五式と部分跡の係数写像との核の一致を厳密有理数上で検算する。
+半単純・二重Jordan・三重Jordan・有理数上未分裂の三次体、および非巡回な境界で検算し、
+各チャートの全パラメータで四十五式が恒等的に消えることと、残る三十六式の二次性も確認する。
+一般の次元公式は上の証明によるもので、有限個の標本から推測したものではない。
+新規性、形式証明および四辺有限解の存在は未確認である。

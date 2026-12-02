@@ -1,0 +1,221 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-02 / v1
+\subsection{横断非可換中央対の二チャートと補完障害}
+\label{sec:noncommuting-completion}
+
+\path{research/notes/finite_edge_completion_search.tex}の固定入力
+\[
+ F=(D,N,R),\qquad D=\operatorname{diag}(-1,0,1),\quad
+ N=E_{12}+E_{23},\quad R=E_{31},\quad v=e_3
+\]
+を用いる。全添字は元の物理座標で保持し、中央対を
+$A=Q_2$, $B=P_2$とする。
+本節は
+\begin{equation}\label{eq:nc-central-domain}
+ [A,B]e_1=[A,B]v=0,\qquad [A,B]\ne0,\qquad
+ \det[v,Av,Bv]\ne0
+\end{equation}
+の開部分を扱う。前ノートの中央対切断により、交換子の像は
+$A,B$の共通不変直線であり、$\langle e_1,v\rangle$内にあって$kv$とは異なる。
+したがって一意な$t$と非零$\kappa$により
+\[
+ [A,B]=\kappa(e_1+tv)e_2^{\mathsf T}
+\]
+と書ける。以下の被覆は中央対と補完方程式についてのものであり、
+新しい有限辺、Frobenius窓またはAS正則対象の存在は主張しない。
+
+\subsubsection{物理直線を保持した完全な二チャート}
+\label{subsec:nc-central-two-charts}
+$S=[e_1+tv,v,e_2]$と置く。$S$は固定$F$を保つ残余ゲージではなく、
+その係数$t$を基礎データとして保持する。第一チャートでは
+\begin{equation}\label{eq:nc-central-chart}
+ \begin{aligned}
+ \widetilde A&=\begin{pmatrix}a&p&q\\0&b&c\\0&d&-a-b\end{pmatrix},\\
+ \widetilde B&=\begin{pmatrix}
+ \mu a-2\nu&\mu p+z&\mu q+((a-b)z+3\nu p)/d\\
+ 0&\mu b+\nu&\mu c\\
+ 0&\mu d&-\mu(a+b)+\nu
+ \end{pmatrix},
+ \qquad A=S\widetilde AS^{-1},\quad B=S\widetilde BS^{-1},
+ \end{aligned}
+\end{equation}
+ただし
+\begin{equation}\label{eq:nc-central-kappa}
+ d z\kappa\ne0,\qquad
+ \kappa=\frac{\bigl((2a+b)(a-b)-cd\bigr)z
+                  +3\nu\bigl((2a+b)p+dq\bigr)}d.
+\end{equation}
+第二チャートは右辺の二行列を交換し、元の$Q_2,P_2$の添字へ戻す。
+$t,a,b,c,d,p,q,\mu,\nu,z$は十個の表示係数であり、
+この数を完成した窓の次元や同型類の次元と数えない。
+
+\paragraph{被覆の証明。}
+共通不変直線を第一座標に取ると、$\widetilde A,\widetilde B$は上記の
+$1+2$ブロック上三角形である。交換子の像が第一座標に含まれるので、
+二次元商上の行列$A_0,B_0$は可換である。
+$\widetilde A_{32}$と$\widetilde B_{32}$がともに零なら
+$v,Av,Bv$が従属するから、少なくとも一方は非零である。
+前者が非零のチャートで$d=\widetilde A_{32}\ne0$とする。
+$A_0$は非スカラーな二行列なので、その中心化環は
+$\langle I_2,A_0\rangle$である。これは一般の二行列との交換子を
+$d\ne0$を用いて解くことからも従う。従って
+$B_0=\mu A_0+\nu I_2$である。
+跡零性が$\widetilde B_{11}=\mu a-2\nu$を決め、
+$z=\widetilde B_{12}-\mu p$と置けば、
+$[\widetilde A,\widetilde B]_{12}=0$が残る$\widetilde B_{13}$を一意に決める。
+直接積から
+\[
+ [\widetilde A,\widetilde B]=\kappa E_{13},\qquad
+ \det[v,Av,Bv]=-dz
+\]
+を得る。これが\eqref{eq:nc-central-chart}--\eqref{eq:nc-central-kappa}である。
+逆に同式は\eqref{eq:nc-central-domain}を満たす。
+$\widetilde A_{32}=0$の残りは二行列を交換した第二チャートで尽くされる。
+スペクトルの相異性や半単純性は用いていない。
+
+\subsubsection{線型段階、階数降下と残余三十二式}
+\label{subsec:nc-central-linear-stage}
+基礎データ$(A,B)$を固定する。未知数を
+\[
+ (G_1,G_2,G_3,Q_1,Q_3,P_1,P_3)\in\mathfrak{sl}_3^{\,7}
+\]
+の56係数とし、残差を
+$E_{abcd}=[G_a,F_c]_{bd}+[Q_b,P_d]_{ac}$とする。
+$b=2$または$d=2$の45式と、必要な部分跡
+$\sum_a[G_a,F_a]=0$を先に課す。
+\path{scripts/check_split_commuting_reduction.py}の係数写像
+$L(A,B)$はこの54行56列の\emph{線型部分}をそのまま与える。
+非可換な場合の定数右辺は
+\[
+ h_{abcd}=-[A,B]_{ac}\quad(b=d=2),\qquad h=0\quad\text{その他}
+\]
+であり、九個の部分跡の右辺も零である。
+従って線型段階の可解性は
+\[
+ \operatorname{rank}L=\operatorname{rank}[L\mid h]
+\]
+と同値であり、可解ならその全解を一つのアフィン解と$\ker L$から得る。
+階数降下層もこの同じ系で保持し、一般点の変数数を境界へ延長しない。
+
+線型段階の解を代入した後は、$b,d\in\{1,3\}$の36式が残る。
+各固定$(b,d)$について
+\[
+ \sum_{a=1}^3E_{abad}=0
+\]
+が部分跡から恒等的に成立する。従って例えば$(a,c)=(3,3)$を各ブロックから除いた
+\textbf{32式だけで残余全式と同値}である。
+固定した基礎データ上では、これらはアフィン自由変数に関する次数高々二の式である。
+これは全補完との必要十分な書換えであり、Frobenius性や全次数AS性の十分条件ではない。
+
+\paragraph{十四変数となる非空開集合。}
+$A,B$がともに巡回行列であると仮定する。
+このとき$\operatorname{rank}L\le42$であり、階数42の非空開集合上では
+線型段階は必ず可解で、解空間はアフィン14次元である。
+この主張の階数上界と可解性は、次の構造的な計数による。
+まず$[G_a,F_c]_{22}=((G_a)_{21}-(G_a)_{32})\delta_{c2}$なので、
+中央九式は$G$への三つの独立なアフィン条件となる。
+部分跡の八条件との間には、その$(2,2)$成分の重複が一つあり、
+合わせた階数は正確に10である。
+固定$F$の係数行列に行列式$-8$の十次小行列があり、階数10を直接確認でき、
+唯一の重複の右辺は$[A,B]_{22}=0$により整合する。
+従ってこの段階の$G$は非空な14次元アフィン空間をなす。
+
+残る四行列についてはそれぞれ$\operatorname{ad}A$または
+$\operatorname{ad}B$を解く。巡回行列$T$の共役作用の像は
+$\operatorname{tr}M=\operatorname{tr}(TM)=\operatorname{tr}(T^2M)=0$
+で特徴づけられ、核の跡零部分は二次元である。
+実際、跡対合で像の直交空間が$T$の中心化環
+$\langle I,T,T^2\rangle$となることから従う。
+四つの跡条件$\operatorname{tr}M=0$は既に部分跡に含まれるので、
+$G$へ追加される条件は高々8本である。
+これで階数は高々$10+24+8=42$となる。
+階数42ならこの8本は独立であり、元の14次元アフィン空間からの写像が全射となるので、
+右辺を含めて可解である。六つの自由な$G$係数と四つの二次元中心化環で14変数を得る。
+
+次節の有理基礎データでは$A,B$の固有値はそれぞれ$0,1,-1$と$-2,0,2$であり、
+$L$の指定42次小行列式は$110592\ne0$となる。
+したがって上述の開集合は非空である。
+小行列式の行・列は検算スクリプトの\texttt{MINOR\_ROWS,MINOR\_COLS}で固定する。
+この非消滅条件の外側の階数42点まで同じ小行列で覆うとは主張しない。
+
+\paragraph{階数一の列条件を加えた十二変数開集合。}
+$\operatorname{rank}T=1$の対象ではさらに
+\[
+ \det[v,Av,Q_1v]=0,\qquad \det[v,Bv,P_3v]=0
+\]
+を課す。これは二つの線型条件であり、次節の有理基礎データでは
+線型段階の階数が44へ増す。従ってその非空開集合では自由変数は12個である。
+階数42の解空間上で二つの条件が独立なので、可解性も保たれる。
+この数は当該開集合の線型段階の次元である。
+
+これらの列条件の下では$Q_1v=\alpha Av+\beta v$と書ける。
+$Z_Q=Q_1-\alpha A-\beta I$と置くと、交差45式に含まれる
+$[Q_1,B]v=[A,B]v=0$から
+$Z_Qv=Z_QBv=0$を得る。したがって$Z_Q$は階数高々一であり、
+非零ならその核は$\langle v,Bv\rangle$に等しい。
+同様に$Z_P=P_3-\gamma B-\delta I$は階数高々一で、
+非零ならその核は$\langle v,Av\rangle$である。
+従ってこの段階では二つの欠損行列の階数一条件を別の小行列式で重ねる必要はない。
+その\emph{非零条件}、四中心化環、四補完核、四辺有限性は別に保持する。
+
+\subsubsection{線型段階が通っても補完できない有理基礎データ}
+\label{subsec:nc-central-rational-obstruction}
+次の中央対を考える。
+\[
+ A=\begin{pmatrix}0&0&1\\0&-1&1\\0&0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}-2&2&2\\0&0&1\\0&0&2\end{pmatrix}.
+\]
+これは\eqref{eq:nc-central-chart}で
+$(t,a,b,c,d,p,q,\mu,\nu,z)=(0,0,1,0,1,1,0,1,1,1)$としたものであり、
+$[A,B]=2E_{12}$、$\det[v,Av,Bv]=-1$である。
+この対の線型段階は上記のアフィン14次元を持つが、
+\textbf{標数零の任意の体上で全81式を満たす補完は存在しない。}
+この不存在には階数一の追加列条件、辺の有限性、Frobenius性を用いない。
+
+\paragraph{有理恒等式による障害。}
+線型段階の自由係数を
+\[
+ \begin{array}{c|c}
+ x_0&(G_2)_{13}\\
+ (x_1,x_2,x_3)&((Q_1)_{13},(Q_1)_{11},-(Q_1)_{33})\\
+ (x_4,x_5,x_6)&((Q_3)_{23},(Q_3)_{11},-(Q_3)_{33})\\
+ (x_7,x_8)&((P_1)_{11},-(P_1)_{33})\\
+ (x_9,x_{10},x_{11},x_{12},x_{13})&
+ ((P_3)_{13},(P_3)_{23},(P_3)_{32},(P_3)_{11},-(P_3)_{33})
+ \end{array}
+\]
+と取る。残りの全係数は45式と部分跡から一意なアフィン式で復元される。
+$q_{abcd}(x)$をこの復元後の36個の残余式とする。
+それらの\emph{有理定数係数の線型結合}により、まず
+\[
+\begin{aligned}
+ x_1&=(x_{12}+x_{13})/16+x_2/2-x_3
+               +11(x_7+x_8)/192+x_9/8-83/192,\\
+ x_{10}&=x_{12}/2-x_{13}+(x_7+x_8)/6+1/3,\\
+ x_{11}&=2(x_7+x_8)/3+4/3,\\
+ x_4&=-3x_6/2+5(x_7+x_8)/12+103/12,\\
+ x_5&=-x_6+(x_7+x_8)/2+23/2
+\end{aligned}
+\]
+が従う。これを同時代入した残余式の有理定数係数の線型結合から、さらに
+\[
+ x_0=-2,\quad x_{12}=15/4,\quad x_{13}=-3/4,\quad
+ x_2=-x_3-1/2,\quad x_7=-x_8-11,\quad x_9=9/2
+\]
+が従う。両段階を代入すると
+\[
+ q_{1111}=-21/2
+\]
+となり矛盾する。
+
+\path{scripts/check_noncommuting_completion.py}は、全物理座標の45式と部分跡から
+自由係数を復元し、上記二段階の各式を元の残余式の線型結合で表す有理数証明書を求め、
+\emph{全多項式係数の一致}を検査する。最後の非零定数も直接計算する。
+したがって浮動小数点の近似、解探索の失敗、Gr\"obner基底の出力への依存ではない。
+この有限恒等式による一基礎データの排除を、一般の非可換中央対の排除へ延長しない。
+
+\paragraph{残る課題。}
+二チャートの基礎データを動かして残余二次式を解き、階数降下の閉部分も調べる。
+$\det[v,Av,Bv]=0$となる境界、とくに$Q_2v\in kv$または$P_2v\in kv$となる場合は
+本節では被覆していない。既存の四辺有限性・全次数AS性の認証義務も残る。
+新規性の網羅的確認と形式証明器による検証は行っていない。

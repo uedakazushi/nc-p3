@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1313,
+  "version": 1314,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13486,7 +13486,8 @@
       "proof": "sections/sectional_seventeen_cubic_cone_one_vertex_centre.tex",
       "verification": [
         "computations/verify_sectional_seventeen_cubic_cone_one_vertex_centre.py"
-      ]
+      ],
+      "limits": "Necessary implications used in the contradiction proving sectional_seventeen_cubic_cone_one_vertex_exclusion; this one-vertex-centre subcase is empty under the stated window hypotheses."
     },
     {
       "id": "sectional_seventeen_rational_cubic_cone_no_nodal_two_double",
@@ -13549,7 +13550,8 @@
       "proof": "sections/sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex",
       "verification": [
         "computations/verify_sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.py"
-      ]
+      ],
+      "limits": "Necessary implications used in the contradiction proving sectional_seventeen_cubic_cone_one_vertex_exclusion; this one-vertex-centre subcase is empty under the stated window hypotheses."
     },
     {
       "id": "sectional_seventeen_cubic_scroll_simple_conductor_balance",
@@ -13842,7 +13844,55 @@
       "verification": [
         "scripts/check_split_commuting_reduction.py"
       ],
-      "limits": "The base data have additional parameters. Noncyclic v, repeated spectra, nonsemisimple E, original rankT/rankZ constraints, finite edges and all-degree AS remain distinct open obligations."
+      "limits": "This simple-spectrum statement is a subcase of commuting_all_spectrum_completion_reduction. Base data have additional parameters; nontransverse v, original rankT/rankZ conditions, finite edges and all-degree AS remain separate obligations."
+    },
+    {
+      "id": "commuting_all_spectrum_completion_reduction",
+      "status": "proved_with_independent_review_and_exact_original_coordinate_checks",
+      "statement": "For fixed F=(D,N,R), commuting trace-zero A=Q2,B=P2 and det[v,Av,Bv]!=0, the45 cross equations plus partial trace are solved by a14-variable G and the full-centralizer trace operator M with8,12,16 rows. The exact solution dimension is14-rank(M)+2(cA+cB-2). If A and B are individually cyclic, it is16 precisely when physical ke2 is their common eigenline, and15 otherwise, including repeated eigenvalues and nonsemisimple algebras. Recover the four remaining matrices by nonzero commutator minors, then impose36 quadratics.",
+      "proof": "research/notes/commuting_nonsimple_completion.tex",
+      "verification": [
+        "scripts/check_commuting_nonsimple_completion.py"
+      ],
+      "limits": "Dimensions are over fixed physical base data, not moduli dimensions. Noncyclic individual generators use the full-centralizer formula, not15/16. The general proof is not inferred from the ten exact test cases. Original rank constraints, four finite edges and all-degree AS remain."
+    },
+    {
+      "id": "rank_z_one_square_zero_exclusion",
+      "status": "proved_in_manuscript_with_independent_audit_and_exact_polynomial_checks",
+      "statement": "For the fixed F, assume A^2=AB=BA=B^2=0, det[v,Av,Bv]!=0, Q1v in span(v,Av) and P3v in span(v,Bv). The45 middle cross equations alone force every G_a to be upper triangular in the original physical frame. Thus the transverse rankT=rankZ=1 branch cannot have central algebra k[x,y]/(x,y)^2 in a simple-marked four-finite standard Frobenius window.",
+      "proof": "sections/rank_z_one_square_zero_exclusion.tex",
+      "verification": [
+        "scripts/check_rank_z_one_square_zero_exclusion.py"
+      ],
+      "limits": "Uses the stated two column conditions and necessary irreducibility; does not use partial trace, the36 corner equations or nonzero defect matrices. Nontransverse columns, general rankT2 and other fixed F are not excluded."
+    },
+    {
+      "id": "noncommuting_central_completion_charts_and_obstruction",
+      "status": "proved_with_independent_audit_and_exact_rational_certificates",
+      "statement": "Transverse noncommuting central pairs with the required rank-one commutator are covered by two explicit charts retaining the physical common invariant line. For individually cyclic A,B, the54x56 affine cross-plus-moment operator has rank at most42; on its nonempty rank42 open it is solvable with affine dimension14. The two rank-one column conditions give a nonempty rank44 open with affine dimension12. Four trace redundancies leave32 corner quadratics. One specified rational central pair has no solution even to the full81 completion equations: two stages of rational polynomial identities yield the nonzero constant -21/2.",
+      "proof": "research/notes/noncommuting_completion.tex",
+      "verification": [
+        "scripts/check_noncommuting_completion.py"
+      ],
+      "limits": "The exact minor110592 certifies a nonempty rank42 open, not completion existence after the32 quadratics. The excluded central pair is one fixed point; the whole noncommuting branch, rank-drop loci, four-edge finiteness and AS status remain open."
+    },
+    {
+      "id": "sectional_seventeen_cubic_cone_one_vertex_exclusion",
+      "status": "proved_under_stated_hypotheses_with_independent_audit",
+      "statement": "In a reduced four-finite standard regular window with integral opposite octic and sectional cofactor degree17, the birational rational cubic cone kernel with input ruling degree1 cannot have exactly one simple centre on the vertex section. The forced degree5 pencil has a proper triple-factor concurrence determinant of length16. The normalized conductor supplies a length3 zero subscheme, including ramified and nonreduced fibres. An exterior rank-one evaluation zero would be a complete degree3 endpoint fibre; its old kernel coordinates lie in one fixed plane. Finite normalization and the cokernel comparison then force N along its input line to be a scalar times one fixed rank-one matrix, contradicting the full quadratic coordinate system. Hence at most13 marks lie outside the two defect lines, and at most19 marks exist in total, contrary to the required20.",
+      "proof": "sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex",
+      "verification": [],
+      "verification_scope": "Root and an independent agent reviewed the proper determinant, conductor subscheme, finite base-change evaluation, scheme fibre identification and fixed-plane contradiction. Deductive proof; no new numerical experiment or formal proof assistant.",
+      "limits": "The cone degree1/genus0 numerical profile still has n=2,3 vertex-section centres. The seven numerical profiles are not reduced to six by this result. Novelty and external refereeing are not established."
+    },
+    {
+      "id": "sectional_seventeen_cubic_cone_two_vertex_double_line",
+      "status": "proved_under_stated_hypotheses_with_independent_audit",
+      "statement": "For the cone input-line profile, the last simple input centre mapping to the old vertex has an exceptional curve of input degree1 and hence a vertex-input line. With two centres on the vertex section, an integral conic image of that section would give reduced vertex-input degree at least3, contradicting the upper bound2. Thus the remaining cases are n=2 with a double-line image, and n=3 with a line image.",
+      "proof": "sections/sectional_seventeen_cubic_cone_two_vertex_line.tex",
+      "verification": [],
+      "limits": "Includes infinitely near centres; does not decide existence of either remaining case or reduce the seven numerical profiles to six.",
+      "verification_scope": "Root and an independent agent reviewed the last-centre argument, nef input degree1 and the reduced vertex-image degree bound; no numerical or formal check is needed for this deduction."
     }
   ],
   "document_paths": {
@@ -13910,7 +13960,15 @@
     "finite_edge_centralizer_boundary_check": "scripts/check_finite_edge_centralizer_boundary.py",
     "finite_edge_completion_search_check": "scripts/check_finite_edge_completion_search.py",
     "finite_quintic_exactness": "sections/finite_quintic_exactness.tex",
-    "rank_z_one_boundary_section": "sections/rank_z_one_boundary.tex"
+    "rank_z_one_boundary_section": "sections/rank_z_one_boundary.tex",
+    "commuting_all_spectrum_completion": "research/notes/commuting_nonsimple_completion.tex",
+    "commuting_all_spectrum_completion_check": "scripts/check_commuting_nonsimple_completion.py",
+    "noncommuting_completion": "research/notes/noncommuting_completion.tex",
+    "noncommuting_completion_check": "scripts/check_noncommuting_completion.py",
+    "rank_z_one_square_zero_exclusion": "sections/rank_z_one_square_zero_exclusion.tex",
+    "rank_z_one_square_zero_exclusion_check": "scripts/check_rank_z_one_square_zero_exclusion.py",
+    "cubic_cone_one_vertex_exclusion": "sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex",
+    "cubic_cone_two_vertex_line": "sections/sectional_seventeen_cubic_cone_two_vertex_line.tex"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -13930,38 +13988,36 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "84348d71c1ee9dcd92cb9bdfe09c865be1e86098",
+  "reviewed_source_commit": "aeb12b1505c8c087c656a114eb9b15d93b7b0fc5",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "seven_nonnormal_cubic_profiles_quintic_pencil_and_fixed_or_moving_defect",
+    "status": "cone_line_profile_reduced_to_two_vertex_double_line_or_three_vertex_line",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations. Work on the singular plane cubic itself using its degree-three and degree-five direct summands, including the marked special fibres of the quintic pencil.",
+    "immediate_next_action": "For the cone degree1/genus0 profile, treat n=2 with double-line vertex-section image and n=3 with line image. Track all positive-input-degree exceptional rulings mapping to the old vertex: the last vertex centre supplies a line, and total reduced vertex-input degree is at most2. Determine which ruling images coincide, then compute the graph delta and pure difference-sheaf support at vertex and singular-direction fibres, including infinitely near centres. Reuse the fixed-kernel-plane obstruction when an exterior length3 fibre is a complete endpoint fibre. For degree-two rulings and eight simple centres in both cone and noncone models, retain the even six-centre distributions at a fixed defect and residual degree-one conductor maps at a moving defect. Genus-two quadratic rulings, noncone degree-three profiles and the rest of the full classification remain.",
     "read_first": [
+      "sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex",
+      "sections/sectional_seventeen_cubic_cone_two_vertex_line.tex",
+      "sections/sectional_seventeen_cubic_cone_linear_vertex_two_values.tex",
       "sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex",
-      "sections/sectional_seventeen_no_normal_cubic_kernel.tex",
-      "sections/sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex",
       "sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex",
       "sections/sectional_seventeen_rational_cubic_cone_simple_balance.tex",
-      "sections/sectional_seventeen_cubic_cone_one_vertex_centre.tex",
-      "sections/sectional_seventeen_cubic_scroll_quadratic_ruling_branch_centre.tex",
-      "sections/sectional_seventeen_nonnormal_cubic_trigonal_conjugates.tex"
+      "sections/sectional_seventeen_cubic_cone_one_vertex_quintic_pencil.tex"
     ],
-    "known_obstruction": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. Decide the remaining seven numerical cubic-kernel profiles. For the cone line ruling with one vertex-section centre, use the forced degree-five pencil with cubic endpoint projection and two distinct defect lines; treat two or three vertex-section centres separately. For degree-two rulings and eight simple centres in both cone and noncone models, classify the even six-centre distributions at a fixed defect or the residual degree-one conductor maps at a moving defect. The genus-two quadratic rulings and the noncone degree-three profiles also remain. Continue the other kernels and windows, regularity, indexed isomorphism, periods, components and degenerations.",
-    "state_of_claim": "In the degree-seventeen rational cubic cone with input line rulings and exactly one simple centre on the vertex section, the pencil of planes spanned by an input ruling and the triple directrix has degree exactly five. No ruling equals the directrix and the singular-direction input ruling is a distinct line. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect determines two centres and the remaining six have even count over every ruling parameter. When the defect moves, the input map descends along the normalized conductor to a degree-one map on the old line, with total fixed length three. On a split conductor the fixed lengths are two on the negative section and one on the fibre. The Grassmannian ruling map descends to the singular plane cubic B. Its dual tautological bundle splits as O_B(1) plus the degree-five pencil bundle; at a cusp the vanishing Grassmann differential follows from the singular graph branch at each general input on the singular ruling.",
+    "known_obstruction": "The one-vertex-centre cone subcase is empty: proper concurrence length16 minus conductor length3 gives at most13 exterior marks, because an exterior rank-one evaluation fibre would force a constant matrix image along a line, contradicting the ten independent quadrics. This is a scheme-theoretic finite-cokernel argument and includes nonreduced length3 fibres. It does not settle the n=2,3 parts of the same numerical profile. In the eight-simple-centre noncone quadratic ruling, a fixed graph defect fixes two centres and the remaining six have even count over every parameter; a moving defect descends to a degree-one old-line map after total fixed length3. A last-centre exceptional line also excludes the integral-conic vertex-section image at n=2; the only remaining vertex-section images are a double line at n=2 and a line at n=3.",
+    "state_of_claim": "Seven numerical cubic-kernel profiles remain as upper bounds before realization. In the cone input-line profile, n=0 and n=1 are excluded; n=2 has only a double-line vertex-section image and n=3 a line image. The one-vertex exclusion and direct dependencies were independently reviewed. No new AS family or full classification is claimed; formal verification and novelty confirmation were not performed.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The explicit rankZ1 tau-family is uniformly non-AS by exponential growth; its tau=1 point passes degree5 and all triple irreducibility tests but only R1,R2 are finite, and every fixed-F affine line through it keeps an R3 line. Do not repeat low-degree tests on this excluded family. For remaining fixed-F rankZ1, use the equal-plane3x4 operator with both charts and zero multiplier retained. On the transverse commuting simple-spectrum branch, use the complete15/16-variable36-quadratic reduction with physical base data retained. Extend to cyclic repeated spectra/nonsemisimple E and analyze the noncommuting central pair; general rankT2 and other F charts remain available. Enforce four-edge finiteness, scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests. Preserve the independent geometric seven-profile handoff.",
+    "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
+      "research/notes/commuting_nonsimple_completion.tex",
+      "research/notes/noncommuting_completion.tex",
+      "sections/rank_z_one_square_zero_exclusion.tex",
       "research/notes/finite_edge_completion_search.tex",
-      "sections/rank_z_one_boundary.tex",
       "sections/finite_quintic_exactness.tex",
-      "scripts/check_split_commuting_reduction.py",
-      "scripts/check_equal_plane_necessary_operator.py",
-      "sections/marked_completion_frobenius.tex",
-      "sections/head_linear_resolutions.tex"
+      "sections/marked_completion_frobenius.tex"
     ]
   },
   "execution_policy": {
