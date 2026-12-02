@@ -1,0 +1,178 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{三切断の共通因子による共同接合層の一括排除}
+\label{sec:f2-joint-common-factor-exclusion}
+
+五切断模型に実窓が含まれるなら、旧核四切断との一次関係は正確に四本であり、
+その行列は実射影中心で可逆でなければならない
+（定理\ref{thm:f2-five-linear-relations-invertible-centre}）。
+本節ではこの必要条件から、共同接合行列と残二根が特別な位置関係にある層を、
+射影中心や対称二次表示を選ばずに排除する。
+一般母数での極化核の計算を必要とせず、係数を動かしたまま適用できる。
+
+\begin{lemma}[三つの共通因子切断の禁止]
+\label{lem:f2-joint-no-three-common-factor-sections}
+整な源上の五切断空間を $H$、旧核四切断の空間を $K$ とする。
+$H\otimes K$ の乗法の核が四次元で、その基底を列に持つ一次式行列を $L(Y)$ とする。
+非零な有理切断 $h$ と三次元部分空間 $K'\subset K$ が存在して
+\[
+                              hK'\subset H
+\]
+となるなら、$\det L$ は五変数の多項式として恒等的に零である。
+従って、本節の実窓を含む五切断模型では、任意の $h\ne0$ について
+\[
+                             \dim(H\cap hK)\le2
+\]
+が必要である。積は共通の有理自明化の下で読む。
+\end{lemma}
+\begin{proof}
+$K'$ の基底を $k_1,k_2,k_3$、$q_i=hk_i\in H$ とする。
+源の整性と $h\ne0$ により $q_1,q_2,q_3$ は独立である。
+これらを $H$ の独立な一次座標式とも読む。
+三つの関係
+\[
+ s_{12}=q_1k_2-q_2k_1,\qquad
+ s_{13}=q_1k_3-q_3k_1,\qquad
+ s_{23}=q_2k_3-q_3k_2
+\]
+は $H\otimes K$ で一次独立である。
+実際、$k_1,k_2,k_3$ の各係数を比較すれば、定数係数の依存は零に限られる。
+一方、これらの関係ベクトルには、多項式としての恒等式
+\[
+                   q_1s_{23}-q_2s_{13}+q_3s_{12}=0
+\]
+がある。従って $k(Y_0,\ldots,Y_4)$ 上では三列の階数は高々二である。
+三列を全関係空間の基底へ延ばしても階数は高々三なので $\det L=0$ となる。
+ここでは源の函数体上での依存だけでなく、\emph{五変数多項式環上の恒等式}を使っている。
+最後の主張は、実中心での $L$ の可逆性に反することから従う。
+\end{proof}
+
+\subsection{固有二根チャートでの明示的な条件}
+
+節点 $T=1,(1,1)$ 型または尖点 $j=d=1$ 型について、
+$r\tau(r-\tau)(\alpha-\beta)\ne0$ の有限固有二根チャートを取る。
+節点では $e=1$、尖点では $e=2$ と置き、
+\[
+ f=a_1(t)U^2+b_3(t)UV+t^e d_3(t)V^2,\qquad
+ \kappa=((t-r)U,\gamma_1(t)V,t^eV,t^{e+1}V)^{\mathsf t},
+\]
+\[
+ \gamma_1(t)=
+ \begin{cases}1+t^3&\text{節点},\\1&\text{尖点}\end{cases}
+\]
+とする。下付きは多項式の次数上限を表す。
+二重中心の平面は $\Lambda=\langle u^2+a,u+b\rangle$、$a+b^2\ne0$ とし、
+五切断空間 $H$ には
+\[
+ f(\tau,\alpha,1)=f(\tau,\beta,1)=0,\qquad
+ r^e d_3(r)-a a_1(r)-b b_3(r)=0
+\]
+を課す。
+節点の共同条件は
+\[
+ \binom{[t^3]b_3}{[t^3]d_3}=G\binom{b_3(0)}{d_3(0)},
+                    \qquad G\in\mathrm{GL}_2,
+\]
+尖点の共同条件は
+\[
+ \binom{[t]b_3}{[t]d_3}=A\binom{b_3(0)}{d_3(0)},
+                    \qquad A\in\operatorname{Mat}_2
+\]
+である。尖点で $A$ の可逆性を仮定しない。
+これらは既存の十係数チャートの条件そのものであり、任意の入力データの実在を主張しない。
+
+\begin{theorem}[接合固有方向に整合する残根の排除]
+\label{thm:f2-joint-matched-root-exclusion}
+上のチャートで $v=(1,b/r^e)^{\mathsf t}$ と置く。
+残二根の少なくとも一方 $\xi\in\{\alpha,\beta\}$ について
+\[
+                       r^e\xi+b\tau^e=0
+\]
+であり、さらに
+\[
+       Gv=v\quad\text{（節点）},\qquad
+       Av=0\quad\text{（尖点）}
+\]
+が成立するなら、この五切断データは実窓を含まない。
+従って、いずれの自由四入力への射影も、本研究の被約四辺有限・整反対八次・
+余因子横断次数十七の窓を与えない。
+これは $r,\tau,\alpha,\beta,G$ または $A$、および $\Lambda$ を動かしたままの結論である。
+\end{theorem}
+\begin{proof}[係数変更の確認]
+根を入れ替えて $\xi=\alpha$ としてよい。
+$c=-b/r^e$ とし、$U'=U-ct^eV$ と置く。
+旧核の第一成分は
+\[
+       (t-r)U=(t-r)U'+c(t^{e+1}-rt^e)V
+\]
+なので、これは旧核四空間の基底変更を伴う許容された座標変更である。
+入力の係数は
+\[
+ a'_1=a_1,\qquad b'_3=b_3+2ct^e a_1,\qquad
+ d'_3=d_3+cb_3+c^2t^e a_1
+\]
+となる。節点では付加項の次数が二以下、尖点ではその最低次数が二なので、
+共同条件の両側はともに
+\[
+ S_c=\begin{pmatrix}1&0\\c&1\end{pmatrix}
+\]
+で変換される。従って $G'=S_cGS_c^{-1}$、$A'=S_cAS_c^{-1}$ である。
+二重中心の平面は
+\[
+       b'=b+cr^e=0,\qquad
+       a'=a-2bcr^e-c^2r^{2e}=a+b^2\ne0
+\]
+に変わり、根は $\alpha'=\alpha-c\tau^e=0$、
+$\beta'=\beta-\alpha\ne0$ となる。
+また $S_c^{-1}(1,0)^{\mathsf t}=v$ だから、共同条件は
+\[
+             G'(1,0)^{\mathsf t}=(1,0)^{\mathsf t}
+       \quad\text{または}\quad A'(1,0)^{\mathsf t}=0
+\]
+となる。以下ではプライムを省略する。
+\end{proof}
+\begin{proof}[三切断の構成]
+旧核四空間を $K$ とし、
+\[
+                  K'=\ker\bigl(K\xrightarrow{\operatorname{ev}_{(\tau,\beta,1)}}k\bigr)
+\]
+と置く。$t^eV$ の評価が $\tau^e\ne0$ なので $\dim K'=3$ である。
+任意の $k\in K'$ に対し $f=Uk$ は上の全ての五切断条件を満たす。
+実際 $d_3=0$、$a_1(r)=0$ で、$b_3$ は
+$\langle\gamma_1,t^e,t^{e+1}\rangle$ に入る。
+節点では $[t^3]b_3=b_3(0)$、尖点では $[t]b_3=0$ なので、
+指定した共同条件を満たす。
+$b=0$ より二重中心条件も成立する。
+根 $0$ での零は因子 $U$、根 $\beta$ での零は $K'$ の定義から従う。
+従って $UK'\subset H$ である。
+実窓があれば全一次関係は四本なので、前補題が $\det L\equiv0$ を与え、
+実中心での可逆性と矛盾する。
+\end{proof}
+
+\begin{corollary}[上三角接合層での一括排除]
+\label{cor:f2-joint-triangular-matched-root-exclusion}
+$\Lambda=\langle u^2+a,u\rangle$、$a\ne0$、残根が $0,\beta$、$\beta\ne0$ であるとする。
+任意の $p,d$ に対し、節点では
+\[
+                 G=\begin{pmatrix}1&p\\0&d\end{pmatrix},\qquad d\ne0,
+\]
+尖点では
+\[
+                 A=\begin{pmatrix}0&p\\0&d\end{pmatrix}
+\]
+の全てが排除される。$r,\tau,\beta,a,p,d$ は上の非零条件以外は自由に動かせる。
+特に節点のスカラー値 $G=I$ と Jordan 値 $G=I+E_{12}$、
+尖点の $A=0,E_{12}$ を、指定された一つの中心配置に限定せず排除する。
+\end{corollary}
+\begin{proof}
+$v=(1,0)^{\mathsf t}$ として前定理を適用する。
+\end{proof}
+
+\paragraph{検証と残余。}
+\path{computations/verify_cubic_cone_genus_two_joint_common_factor.py}は、
+両型で三切断の全五条件、旧核の基底変更、共同行列の共役、二重中心平面の変換、
+および三つのKoszul関係の多項式恒等式を有理係数で確認する。
+証明は上記の一般式にあり、数値標本から母数族へ外挿していない。
+この排除は示した接合固有方向と残根の整合条件の下に限る。
+それ以外の上三角接合、非スカラーの一般接合、重根・近接・無限遠の各境界を、
+本節だけで排除したとは主張しない。
