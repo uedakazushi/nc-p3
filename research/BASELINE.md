@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v53
+# 依存・一次文献・証明位置 — 2026-12-02 / v54
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -104,6 +104,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 [共同基点の六重入力直線障害](../sections/sectional_seventeen_cubic_cone_genus_two_joint_sixfold_line.tex)は、節点T2二配置と尖点j2配置を全て排除する。旧F3の全15切断から値・微分・弱変換を用いて外側二入力を因数化し、q0の無限遠位置も斉次式で保持する。頂点切断の自由O1が必要な二列の独立性を保証する。6L＋残余conicの一般平面切断からI_Lの六乗への包含を得て、L外三重印を二次残余の次数で排除する。二十印が全rank1軌跡に等しいとは仮定しない。新規の一般証明をroot・独立担当が点検した。数値標本・形式証明・新規性確定とは区別する。
 
 [共同基点の五切断模型](../sections/sectional_seventeen_cubic_cone_genus_two_joint_five_sections.tex)は、ΓY≅J0から実基点idealの二生成性と総長8を証明する。節点T1(1,1)と尖点j1d1では、全8切断の結合7jetが全射・核1となり、共同jetとq0の2planeを固定した空間は全母数で5次元である。二重中心の(2,2)/(2,3)初期CI条件は非同次項を保持する。実窓を含む五切断像の二例外線はskew、外点射影中心の位置で交差／非交差を分ける。全5変数二次行列の216×150核から、各成分のpolar contractionで四入力への降下を判定する。一般証明をrootと独立担当が点検し、尖点の座標・弱変換13恒等式を厳密確認した。標本を全族の実在・排除へ延長せず、形式化と新規性確定は未実施。
+
+[積曲面模型](../sections/sectional_seventeen_cubic_cone_genus_two_joint_product_model.tex)は二型のO(3,2)表示、逆核length3・入力length4、共通超平面cycleを全指定境界込みで証明する。[極化テンソル障害](../sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_obstruction.tex)では固定node/cuspの全中心排除と各10母数proper-distinct-root chartの非空稠密open排除を証明した。一般target320恒等式ずつ、QQ kernel/minor証明書、S⊂K⊂Eによる上位核束、cofactor tensorの非零2minorを使い、Kのrank一定は仮定しない。外部の既知入力はStacks [Tag 01WC](https://stacks.math.columbia.edu/tag/01WC)（locally projective⇒proper）と[Tag 01W1](https://stacks.math.columbia.edu/tag/01W1)（properの普遍閉性）で、2026-12-02に一次本文を確認した。新規性の優先関係は未確認。特殊閉集合と境界の全排除は未証明。
 
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 

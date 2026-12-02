@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1329,
+  "version": 1330,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14401,6 +14401,41 @@
       ],
       "verification_scope": "General proof with internal independent review;13 exact identities verify only cusp chart/weak transforms, not the dimension or geometry by sampling.",
       "limits": "Only nodeT1(1,1) and cuspj1d1 have the five-section model here; no actual AS example or full profile exclusion."
+    },
+    {
+      "id": "joint_low_centre_product_model_and_hyperplane_cycle",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both low-centre profiles admit the P1xP1 O(3,2) model, inverse-kernel base length3 and input length4. Common hyperplane cycle2M+2L0+C2+C2 holds for all stated boundaries; C2 need not be integral. Nonhomogeneous normal jets transported exactly.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_joint_product_model.tex",
+      "labels": [
+        "prop:f2-common-hyperplane-cycle",
+        "prop:f2-common-product-resolution",
+        "prop:f2-common-product-input-base-scheme"
+      ],
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_joint_product_model.py"
+      ],
+      "limits": "A necessary model for actual windows; arbitrary parameter freedom/window existence not asserted."
+    },
+    {
+      "id": "joint_polar_tensor_all_centres_and_dense_open_exclusion",
+      "status": "proved_with_exact_computation_under_stated_hypotheses",
+      "statement": "Fixed node/cusp data and nonempty dense opens of their ten-parameter proper-distinct-root charts admit no integral octic symmetric quadratic determinant for any four-input projection. S10 lies in K contained in an upper kernel bundle E13/E14; no constant rank of true K is needed.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_obstruction.tex",
+      "labels": [
+        "lem:f2-joint-polar-tensor-exclusion",
+        "lem:f2-joint-relative-polar-obstruction",
+        "lem:f2-joint-polar-minor-open",
+        "prop:f2-joint-node-five-section-fixed-data-excluded",
+        "prop:f2-joint-cusp-five-section-fixed-data-excluded",
+        "thm:f2-joint-node-five-section-generic-open-exclusion",
+        "thm:f2-joint-cusp-five-section-generic-open-exclusion"
+      ],
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_joint_polar_lifts.py",
+        "computations/cubic_cone_genus_two_joint_polar_certificate.json"
+      ],
+      "limits": "Special minor-zero loci and chart boundaries remain; not complete branch/classification or an existence assertion. Formal verification and novelty not established."
     }
   ],
   "document_paths": {
@@ -14497,25 +14532,24 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "8a61cf5d255c3169acb667c2ee821d03a2a018f1",
+  "reviewed_source_commit": "c76735dbea690e6f9d5e468b67c61e8d2826db4c",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "joint_low_centre_profiles_reduced_to_five_section_projection",
+    "status": "joint_five_section_generic_open_excluded_special_loci_remain",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the nodal T1(1,1) and cuspidal j1d1 five-section models, form the full216x150 symmetric quadratic-lift kernel K before selecting four inputs. For Q in K solve D_c Qij=0 for all ten entries (common radical of their polar forms), with projection centre c outside the P4 image. Split f* in W (intersecting image lines) and f* not in W (skew image lines). Retain all G in GL2 for node, all A in Mat2 for cusp, admissible q0 jet2planes, residual root-distinct/root-near including same q0 parameter and infinity. Test ten-entry independence, integral octic determinant,20 marks and window equations separately. Do not infer all-combination exclusions from individual kernel-basis matrices. Higher-centre nodeT1(1,3), cuspj1d2 and double-joint even-distribution branches remain.",
+    "immediate_next_action": "Resolve the explicit minor-zero exceptional loci in both low-centre five-section charts. Use scalar/diagonal/Jordan joint identifications, the old negative-section image line, and the common hyperplane cycle to constrain residual polar tensors and permitted outer centres. Compute true K, symmetric-product S and quotient polar incidence separately; inspect determinant/entry independence/20 marks/window conditions for actual nontrivial descending lifts. Retain tau=q0, repeated roots/root-near, infinity and other joint profiles. The two fixed data and nonempty dense opens of both proper-distinct-root ten-parameter charts are already excluded; do not rerun generic random search or assume constant true-K rank.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_five_sections.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_obstruction.tex",
       "research/notes/cubic_cone_genus_two_input_chart.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_sixfold_line.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_nodal_base.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_cuspidal_base.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_product_model.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_five_sections.tex"
     ],
-    "known_obstruction": "All input-base-free singular directions, nodalT2 two profiles and cuspj2 are excluded. Every remaining configuration has GammaY=J0 and h_*e0=2L0, hence each actual proper base ideal is a two-generated complete intersection and the global base scheme has length8. For nodeT1(1,1) and cuspj1d1, actual q0 CI has finite(2,2)/(2,3) jet conditions. The8-section space maps surjectively to joint4jets plus q0 three-jets, kernel1; fixing the two admissible2spaces gives exactly5 sections. Every actual4-input system is a hyperplane of this space and a finite birational outer-point projection of an integral P4 octic. Its two exceptional P4 lines are skew; the projected lines cannot coincide, and their intersection is controlled exactly by f* in W. Arbitrary parameter data are not certified free or realizable. Other joint profiles, all six numerical rows and full indexed AS classification remain open.",
-    "state_of_claim": "Complete general proofs for local CI/length8, both low-centre charts, finite jets, exact5-dimensional spaces, skew lines and projection dichotomy; root and independent internal review.13 cusp coordinate/weak-transform identities checked over unspecialized parameters. The216x150/common-radical criterion is linear algebra, not an actual-window certificate. No formal verification, external review or novelty certification. Source/build/hub states recorded separately.",
+    "known_obstruction": "All base-free singular-direction r2g2 cone profiles, nodalT2 and cuspj2 are excluded. Remaining base ideals are LCI length8; nodeT1(1,1) and cuspj1d1 have exact5-section models with skew exceptional P4 lines. Product-surface O(3,2) model has inverse-kernel base length3 and input base length4; common hyperplane cycle is2M+2L0+C2+C2, retaining reducible/nonreduced cycles and all proved boundaries. For fixed node/cusp data K has dimensions13/14, linear syzygies4 and symmetric products10. Quotient polar matrices34x15/34x20 have ranks14/19 and rank2 kernel tensors, excluding all centres. Universal target8 constraints plus fixed-row upper kernels and nonzero cofactor minors prove nonempty dense open exclusion in each proper-distinct-root ten-parameter chart without constant-rank assumptions on true K. Exceptional closed loci, coincident parameters, repeated/infinite roots, higher-centre joint profiles, all six numerical rows and full AS classification remain.",
+    "state_of_claim": "Complete proofs for common product model/cycle and general polar-tensor/minor-open mechanism; internally independently audited. Exact node/cusp all-centre certificates plus640 universal target identities and15 product identities checked, with QQ upper bounds and nonzero modular minors. Fixed-data tensor rowspace equals old-E image line by exact computation only; universal support unproved. No full-branch exclusion, actual AS example, formal proof or novelty certification.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
