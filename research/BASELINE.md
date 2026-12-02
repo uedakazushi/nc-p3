@@ -111,6 +111,10 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 [共通因子三切断の障害](../sections/sectional_seventeen_cubic_cone_genus_two_joint_common_factor.tex)は、五変数多項式環上のKoszul関係と実中心での一次関係行列の可逆性を組み合わせる。固有二根chartの接合固有方向と残根の整合層を全母数で排除する。必要な外部一般論はなく、三つの共通因子切断・接合行列の共役・二重中心平面の変換を同名verifyで厳密確認した。rootと独立担当が論理を点検した。有限標本による族の認定ではなく、全分類・形式化・新規性確認でもない。
 
+[スカラー直線の支持安定性](../sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_scalar.tex)は、二次minorの双対核の等号から全階数一テンソルの支持を制御する。指定幾何データの各scalar直線で非空稠密minor開集合を除き、有限例外は保持する。小さな多項式核枠から全恒等式・函数体階数・λ=2の支持を再構成する。全scalar層・境界・新規性は未確認。
+
+[射影中心に依存しない双対性](../sections/sectional_seventeen_cubic_cone_genus_two_joint_projection_duality.tex)では、五入力と旧核から実際に生成されるS加群を固定し、Ext²_S(M,S(-3))と一中心のExt¹_R(M,R(-2))を同定する。一つの確認済み整八次表示の定数対称化方程式が全実中心を判定する。一般の自己双対性と対称自由解消の対応はBeauville, Determinantal hypersurfaces, Theorem B, 印刷pp44–45（著者PDF https://math.univ-cotedazur.fr/u/beauvill/pubs/det.pdf, PDF pp5–6）を2026-12-02に一次確認した既知入力であり、本稿固有の加群・中心変更・16未知数判定への適用と区別する。固定cusp Jordan λ=1/4の排除はこの判定の新しい本稿内適用。本文の直接証明、通常二次関係・既約行列式・Jacobian・対称化階数を厳密に検算し、形式化と先行関係の全確認は未了。
+
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 
 ## 有限辺の補完縮約と第二反復の校正

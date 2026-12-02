@@ -1,0 +1,249 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{五座標核加群の双対性による射影中心の消去}
+\label{sec:f2-five-projection-duality}
+
+五切断系の全ての射影中心に対する対称表示を調べるとき、
+一つの中心で得られる\emph{非対称な}二次表示から、
+中心に依存しない障害を取り出すことができる。
+本節の判定は、極化核の階数一定性や、行列式が可逆となる中心の標本調査を用いない。
+一つの中心で確認すべき整性と加群の同定を、判定の仮定に含める。
+
+対称な自由解消と可逆な対称双線型対合との同値は、
+標数が二でない体上の整超曲面と捩れなしACM層についての
+Beauville の既知の一般原理である
+\cite[Theorem B, pp.~44--45]{BeauvilleDeterminantal}。
+本節では、五座標から生成される固定 $S$ 加群を一中心の普通の二次表示と同定し、
+$\operatorname{Ext}^2_S(-,S(-3))$ により中心変更を除去して、
+全中心に対する必要条件を十六未知数の定数対称化へ帰着する。
+この適用に必要な加群の同定、次数の捩り、および対合の持上げを以下で直接証明する。
+
+\subsection{固定する加群と一中心での同定}
+
+整な有理曲面の函数体を $K$ とし、五つの入力切断と四つの旧核切断を
+局所フレームによって $g_0,\ldots,g_4$ および
+$\kappa_0,\ldots,\kappa_3\in K$ として読む。
+入力切断空間を $H$、旧核切断空間を $K_0$ とし、次元はそれぞれ五と四とする。
+新しい次数一の記号 $t$ を用いて
+\[
+ S=\operatorname{Sym}H,\qquad
+ \mathsf M=\sum_{j=0}^3 S\kappa_j
+       \ \subset K[t],\qquad Y_i\cdot m=g_i t m
+\]
+と定める。ここで $\deg\kappa_j=0$ である。
+入力束・核束の局所フレームの変更は、この次数付き $S$ 加群の同型類を変えない。
+以下ではこの\emph{生成された加群}を固定する。
+正規化上の全切断加群や、未確認の飽和加群に置き換えない。
+
+一次関係の空間を
+$\ker(H\otimes K_0\to Kt)$ とし、これが四次元であるとする。
+その基底を列に並べた行列を $L(Y)$ と書く。
+中心 $c\in\mathbb P(H^*)$ について $\det L(c)\ne0$ とする。
+$H=W\oplus kz$、$c(W)=0$、$c(z)=1$ と取り、関係基底を変えれば
+\[
+                  L=zI-B(x),\qquad R=\operatorname{Sym}W
+\]
+となる。従って $z\kappa_j$ は $W K_0$ に入り、
+$\mathsf M$ は $R$ 加群としても四つの $\kappa_j$ で生成される。
+
+\begin{lemma}[普通の二次関係からの核加群の同定]
+\label{lem:f2-five-one-centre-module-identification}
+上の中心に関し、次の二条件を仮定する。
+\begin{enumerate}
+\item $W$ による有理像の次元が二である。
+\item 四本の普通のベクトル二次関係を列に持つ $4\times4$ 行列
+      $N(x)$ が存在し、$\det N$ は非零既約八次式である。
+\end{enumerate}
+このとき
+\[
+ 0\longrightarrow R(-2)^4\xrightarrow{N}R^4
+       \longrightarrow\mathsf M\longrightarrow0
+\]
+は完全である。特にこの四本は全ての $R$ 関係を生成し、
+$\mathsf M$ は整八次超曲面上の捩れなし階数一 Cohen--Macaulay 加群である。
+この結論に $N$ の対称性を仮定しない。
+\end{lemma}
+\begin{proof}
+$\det N\ne0$ より最初の写像は単射である。
+また $\det N\cdot\kappa_j=0$ が入力代入後に成立し、旧核切断は全て零ではない。
+従って入力の斉次座標環の素イデアルは $\det N$ を含む。
+像が曲面なのでこの素イデアルの高さは一であり、既約性から $(\det N)$ に等しい。
+
+$F=\operatorname{coker}N$ と置く。
+一段自由解消と局所深さ補題により、$F$ はこの超曲面上で極大
+Cohen--Macaulay である。
+行列式に重複因子がないため、その一般点で $N$ の階数は三であり、$F$ の階数は一である。
+整な超曲面上の極大 Cohen--Macaulay 性は捩れなし性を与える。
+代入による全射 $F\to\mathsf M$ は一般点で非零だから、核は捩れである。
+従って核は零である。最後に $L=zI-B$ により $\mathsf M$ の $S$ 生成と $R$ 生成は一致する。
+\end{proof}
+
+\subsection{中心に依存しない双対加群}
+
+$BN=NC$ を満たす一次式行列 $C$ が一意に存在する。
+これは $B$ が $\mathsf M$ に作用することと、前補題の自由表示から従う。
+定理\ref{thm:sectional-seventeen-operator-resolution}の一追加変数の場合を用いると、
+$S=R[z]$ 上の自由解消は
+\[
+ 0\longrightarrow S(-3)^4
+ \xrightarrow{\binom{N}{-(zI-C)}}
+ S(-1)^4\oplus S(-2)^4
+ \xrightarrow{[\,zI-B\ \ N\,]}S^4
+ \longrightarrow\mathsf M\longrightarrow0
+\]
+である。完全性は $z$ 次数でフィルターし、随伴次数で
+$z$ の Koszul 分解と $N$ の二項自由解消の全複体を取れば従う。
+正の次数の成分しかないので、この解消は極小である。
+
+その双対から、次数付き $S$ 加群として
+\begin{equation}\label{eq:f2-five-intrinsic-dual}
+ \mathsf D=\operatorname{Ext}^2_S(\mathsf M,S(-3))
+\end{equation}
+を定めると、$R$ 加群としては
+\[
+ \mathsf D\simeq\operatorname{coker}N^{\mathsf t}
+       \simeq\operatorname{Ext}^1_R(\mathsf M,R(-2)),
+ \qquad z\text{ の作用は }C^{\mathsf t}
+\]
+となる。この計算が捩りの $-3$ と $-2$ を固定する。
+$\mathsf D$ の定義\eqref{eq:f2-five-intrinsic-dual}には射影中心を用いない。
+
+\begin{theorem}[一中心での定数対称化による全中心判定]
+\label{thm:f2-five-centre-independent-symmetrizer}
+補題\ref{lem:f2-five-one-centre-module-identification}の仮定の下で、次は同値である。
+\begin{enumerate}
+\item $\mathsf M\simeq\mathsf D$ となる次数零の $S$ 加群同型がある。
+\item 一つの確認済み中心で、可逆な定数行列 $T$ が
+\begin{equation}\label{eq:f2-five-constant-symmetrizer}
+                     TN=N^{\mathsf t}T^{\mathsf t}
+\end{equation}
+      を満たす。
+\end{enumerate}
+従って確認済みの中心で\eqref{eq:f2-five-constant-symmetrizer}の解空間が
+可逆行列を含まなければ、この五切断系のどの実窓の中心からも、
+旧核を持つ整八次の対称二次表示は得られない。
+より一般に、$\det L(c')\ne0$ で、射影像がその整八次超曲面であるような
+全ての中心 $c'$ に対する対称表示を同時に排除できる。
+実窓ではこれらが必要なので、$\det L(c')=0$ の中心を含め全中心が排除される。
+逆方向は対称二次表示の存在についての判定であり、
+二十印・四窓条件・全次数AS性の十分条件ではない。
+\end{theorem}
+\begin{proof}[双対性から対称化へ]
+$A=R/(\det N)$ とする。上の双対加群は
+$\operatorname{Hom}_A(\mathsf M,A(6))$ と同定できる。
+実際 $\det N$ の次数が八なので
+$\operatorname{Ext}^1_R(A,R(-2))=A(6)$ であり、
+自由表示の双対はこの随伴同型を具体的に実現している。
+行列で書けば、$\operatorname{coker}N^{\mathsf t}$ の列 $v$ は
+$u\mapsto v^{\mathsf t}\operatorname{adj}(N)u\bmod\det N$ を与える。
+$aN=(\det N)b$ を満たす行は $a=b\operatorname{adj}(N)$ であり、
+またこの写像の核は $\operatorname{im}N^{\mathsf t}$ だから、これが上の同定である。
+同型 $\varphi:\mathsf M\to\mathsf D$ は従って完全な双線型対合を定める。
+一般点では一次元ベクトル空間上の対合なので対称である。
+値域 $A(6)$ は捩れなしだから、この対称性は全加群で成立する。
+
+次数零の生成元上で $\varphi$ を持ち上げると、可逆な定数行列 $T$ を得る。
+関係上の持上げも定数行列 $T'$ であり、
+$TN=N^{\mathsf t}T'$ となる。
+この等式から
+$\operatorname{adj}(N)^{\mathsf t}T=T'\operatorname{adj}(N)$ を得る。
+対合の対称性は
+$T^{\mathsf t}\operatorname{adj}(N)=\operatorname{adj}(N)^{\mathsf t}T$
+を $A$ 上で与える。両辺の次数は六、$\det N$ の次数は八なので、
+これは $R$ 上でも等式である。
+$R$ の函数体で $\operatorname{adj}(N)$ を可逆として消去すれば
+$T^{\mathsf t}=T'$ となり、\eqref{eq:f2-five-constant-symmetrizer}を得る。
+\end{proof}
+\begin{proof}[対称化から内在的双対性へ]
+可逆な $T$ が\eqref{eq:f2-five-constant-symmetrizer}を満たせば、
+生成元上の $T$ と関係上の $T^{\mathsf t}$ は
+$\mathsf M\simeq\operatorname{coker}N^{\mathsf t}$ を与える。
+実際に旧核の基底を保った対称表示が必要なら、
+$N(T^{\mathsf t})^{-1}=T^{-1}N^{\mathsf t}$ が対称であり、
+これは関係基底の定数変換だけで得られる。
+これは $R$ 加群としての双対同型である。
+一般点において $z$ は、$\mathsf M$ 上では一つの有理スカラーとして作用する。
+双対加群上の $z$ の作用は前合成で同じスカラーになる。
+従ってこの $R$ 同型は一般点で $z$ と可換であり、
+双対加群の捩れなし性によって全体でも可換である。
+よって $S$ 加群同型である。
+
+別の許容中心に、その射影像を定める整八次の対称二次表示があれば、
+その表示の余核を旧核切断へ送る。
+補題と同じ捩れなし階数一の議論により、それは同じ生成加群 $\mathsf M$ である。
+対称表示はその中心での双対同型を与え、上の一変数解消の双対計算により
+内在的な同型 $\mathsf M\simeq\mathsf D$ を与える。
+従って一つの中心での対称化の失敗は、全ての他の中心にも及ぶ。
+\end{proof}
+
+\paragraph{加群と層の区別。}
+上の証明は次数付き加群の自由解消を用いる。
+層の自己双対性だけから、生成加群の自己双対性を仮定していない。
+確認済みの一段 $R$ 自由解消からは $\mathsf M$ が飽和しており、
+対応する層の全ての $H^1$ が消えることも従うが、
+この事実は表示を同定した\emph{後}に得られる結果である。
+
+\subsection{既知の二指定データでの厳密な校正}
+
+\begin{proposition}\label{prop:f2-five-duality-fixed-data}
+命題\ref{prop:f2-joint-node-five-section-fixed-data-excluded}および
+\ref{prop:f2-joint-cusp-five-section-fixed-data-excluded}の二つの指定データは、
+上の一中心の双対性判定によっても全中心から排除される。
+これは既存の排除の独立な再導出であり、一般母数の排除を新たに主張するものではない。
+\end{proposition}
+\begin{proof}
+既存の原始整数五切断基底を用い、$c=[1:0:0:0:0]$ とする。
+一次関係基底を再現コードの順序に取ると
+\[
+ \det L(c)=3839018250\quad(\text{節点}),\qquad
+ \det L(c)=-147956296700\quad(\text{尖点})
+\]
+である。
+残る四入力と旧核から作る普通のベクトル二次関係の係数作用素は
+$54\times40$、階数三十六であり、四本の核ベクトルが $N$ の列となる。
+各行列式は有理数上で既約な八次式である。
+入力の二つの座標比の Jacobian が有理点で非零なので、像は曲面である。
+有理母数による像の閉包は幾何学的に整であり、
+その高さ一の素イデアルを上の有理数上で既約な行列式が生成する。
+より具体的には、同次化記号を $w$ として
+$\mathbb Q[x_0,\ldots,x_3]/(\det N)\hookrightarrow\mathbb Q(t,U)[w]$
+を得る。この単射は任意の体拡大 $k/\mathbb Q$ の平坦性によって保たれ、
+$\mathbb Q(t,U)[w]\otimes_{\mathbb Q}k$ は $k(t,U)[w]$ に単射する。
+従って基礎体拡大後の商環も整域であり、行列式は絶対既約である。
+有理数上の因子分解だけを絶対既約性の根拠としているのではない。
+
+式\eqref{eq:f2-five-constant-symmetrizer}の係数行列は $60\times16$ であり、
+二つのデータのいずれでも階数十六である。
+従って定数対称化の解は零だけであり、前定理が適用される。
+全ての係数作用素、核恒等式、非零小行列式、Jacobian と既約因子分解は
+\path{computations/verify_cubic_cone_genus_two_joint_projection_duality.py}
+で有理数上に再生成できる。
+同じ判定を動く母数へ適用する場合には、行列式の整性と
+対称化作用素の階数が変わる特殊値を別途保持する必要がある。
+\end{proof}
+
+\begin{proposition}[尖点Jordan族の四分の一の特殊値]
+\label{prop:f2-five-duality-cusp-jordan-quarter}
+尖点 $j=d=1$ の固有二根チャートで
+\[
+ r=1,\quad \tau=2,\quad\{\alpha,\beta\}=\{0,1\},\quad
+ \Lambda=\langle u^2+1,u\rangle,\qquad
+ A=\begin{pmatrix}\frac14&1\\0&\frac14\end{pmatrix}
+\]
+とする。この五切断データは、いずれの射影中心でも実窓を与えない。
+\end{proposition}
+\begin{proof}
+再現コードの原始整数五切断基底に関し、$e_0$ では $\det L(e_0)=0$ であるが、
+$c=e_1=[0:1:0:0:0]$ では $\det L(c)=1226880\ne0$ である。
+この確認済み中心を用いると、普通の二次関係作用素の階数は三十六、
+その四本の核による行列式は百三十四単項式を持つ有理数上で既約な八次式となる。
+$t=3,U=2,V=1$ における二座標比の Jacobian は $-1405/9826\ne0$ である。
+従って前命題と同じ基礎体拡大の議論で行列式は絶対既約であり、
+補題\ref{lem:f2-five-one-centre-module-identification}が適用できる。
+定数対称化の $60\times16$ 作用素は階数十六だから、
+定理\ref{thm:f2-five-centre-independent-symmetrizer}が全ての実窓の中心を排除する。
+
+この有理数上の計算は、上のコードの \texttt{--case jordan-quarter} で再現する。
+中心 $e_0$ での行列式の消滅だけで除外しているのではなく、
+別の確認済み中心で加群を同定した上で、内在的双対性が成立しないことを用いている。
+\end{proof}
