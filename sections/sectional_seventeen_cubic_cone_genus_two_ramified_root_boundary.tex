@@ -1,0 +1,687 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{重根と無限遠を含む残余根境界のスカラー排除}
+\label{sec:f2-ramified-root-boundary}
+
+\subsection{有限残余重根の原始模型と生成元数}
+\label{sec:f2-finite-repeated-roots}
+
+節点の $T=1,(n_+,n_-)=(1,1)$ 型と尖点の $j=d=1$ 型を扱う。
+二重中心の母数 $r$ と残余母数 $\tau$ は有限で、
+$r\tau(r-\tau)\ne0$ とする。分岐鉛筆は $\langle U^2,V^2\rangle$ に正規化し、
+残余二根は有限の一点 $h$ に重なるとする。
+この小節の $j=h^2$ は根の積であり、中心分配の記号とは区別する。
+
+\paragraph{近接方向の適用範囲。}
+系\ref{cor:f2-joint-t-one-proximity}と
+命題\ref{prop:f2-common-product-input-base-scheme}により、この二枝の実窓で許される
+第二残余中心は、母線 $F_\tau$ の固有変換と第一単純例外の交点である。
+母線と異なる自由な近接方向は、この二枝の残余配置に含まれない。
+局所座標を $x=t-\tau$, $y=U/V-h$ とすると、対応する長さ二のイデアルは
+\[
+                           (x,y^2)
+\]
+である。実際、母線方向の吹上げチャート $x=yw$ で重複度一を除くと、
+次の中心での弱変換値は $f$ の $y$ の一次係数になる。
+従って値と母線微分を消す二条件が、指定した二回の単純条件と正確に等しい。
+追加の法方向ジェットの線型条件はない。
+実四入力がこのイデアル自体を生成すること、解消後の自由性、追加基点の不存在は
+引き続き実窓の条件として保持する。
+$\tau=r$ では二重中心の $(2,3)$ 有限ジェットが必要であり、この模型の範囲外である。
+
+\begin{proposition}[有限重根の正確な五切断]
+\label{prop:f2-repeated-root-five-sections}
+節点では $r\ne0$, $\lambda\ne0,\pm1$, $\tau=r/\lambda^2$、
+尖点では $r=1$, $\tau=T\ne0,1$, $\lambda=(T-1)/(2T)$ とする。
+$\varepsilon=1,2$、$n=\tau^\varepsilon$、$m=2h$、$j=h^2$ と置く。
+入力
+\[
+ f=A(t)U^2+b(t)UV+t^\varepsilon d(t)V^2
+\]
+に課す条件は、共同スカラー条件二つと
+\[
+ b(r)=0,\qquad b(\tau)=-2hA(\tau),\qquad
+                   n d(\tau)=h^2A(\tau)
+\]
+である。その全空間は正確に五次元であり、次の五入力が基底となる。
+\begin{align*}
+ g_a&=(\tau-t)U^2,&g_b&=t^{2\varepsilon}(t-\tau)V^2,\\
+ g_c&=P(t)UV,&g_d&=t^\varepsilon P(t)V^2,\\
+ g_e&=-n(t-r)U^2+2h t^\varepsilon(t-r)UV
+                       -\frac{h^2(\tau-r)}n t^{2\varepsilon}V^2,
+\end{align*}
+ただし
+\[
+ P(t)=
+ \begin{cases}
+ (t-r)(t-\tau)(\lambda t+1/(r\tau)),&\text{節点},\\
+ (t-1)(t-T)((3T+1)t+2T),&\text{尖点}
+ \end{cases}
+\]
+である。尖点の任意の有限非零 $r$ は、既存の底変更 $t=rs$ によってこの形へ帰着する。
+\end{proposition}
+\begin{proof}
+共同条件は節点で $b_3=\lambda b_0,d_3=\lambda d_0$、
+尖点で $b_1=\lambda b_0,d_1=\lambda d_0$ である。
+元の十係数に関する五条件の指定小行列式と、表示した五入力の指定係数小行列式は
+それぞれ
+\[
+\begin{array}{c|cc}
+ &\text{条件行列}&\text{入力枠}\\ \hline
+ \text{節点}&r^5(\lambda-1)(\lambda+1)/\lambda^8
+       &-r^2(\lambda-1)(\lambda+1)/\lambda^4\\
+ \text{尖点}&T^6(T-1)&4T^6(T-1)
+\end{array}
+\]
+である。いずれも許容域の単元で $h$ に依存しない。
+全入力が元の五条件を満たす係数恒等式も確認するので、正確な基底を得る。
+さらに $V=1$ の残余点近傍では、$g_b$ が $t-\tau$ の単元倍であり、
+\[
+                   g_e\bmod(t-\tau)=-n(\tau-r)(U-h)^2
+\]
+である。従って全五切断が生成する局所イデアルは正確に
+$(t-\tau,(U-h)^2)$ となる。
+\end{proof}
+
+$h\ne0$ は $U=hU'$ によって $h'=1$ へ移せる。
+これは分岐鉛筆を保つ旧核の可逆な定数基底変更で、スカラー接合も保つ。
+以下の計算は $h$ を不定元のまま保ち、$h=0$ を別に扱う。
+留数必要条件は重根も含む命題\ref{prop:f2-joint-residue-determinant-trace}を用いている。
+
+\paragraph{共通する零化式。}
+本節で用いる定数を明記する。節点では $n=\tau=r/\lambda^2$ と
+\[
+ \rho=\frac{(1-\lambda^2)(r^3+\lambda)}{\lambda r^2},\quad
+ \sigma=\frac{(1-\lambda^2)(r^3+\lambda^3)}{\lambda^3r^2},\quad
+ \eta=1+\lambda^{-2},\quad\zeta=\lambda^{-2}
+\]
+を、尖点では
+\[
+ n=T^2,\quad\rho=(T-1)(5T+1),\quad
+ \sigma=3T(T-1)(T+1),\quad\eta=2T,\quad\zeta=T^2
+\]
+を使う。これらは既存の原始入力の規格化に対応する。さらに
+\[
+ A=a-jb/n^2,\quad E=e-jb/n,\quad
+ \ell=n\rho A-\sigma E,
+\]
+\[
+ K=n^2A^2-m^2ab-n\eta AE+\zeta E^2,\qquad
+ B=(2nA-\eta E)d+\rho bE
+\]
+と置く。原始入力は
+\[
+            F=ad^2+bc^2=0,\qquad dK+bE\ell+mbBv=0,
+                \quad v=U/(t^\varepsilon V)
+\]
+を満たす。前節の四つの四次式とその一次関係は、独立な係数 $m,j$ に対する恒等式なので、
+ここでも $m=2h,j=h^2$ の下で成立する。原始入力への代入を直接検査する。
+特に $h=0$ では
+\[
+                         H_0=dK+bE\ell
+\]
+が三次零化式であり、その $a^2d$ 係数は $n^2\ne0$ である。
+従って $F,H_0$ は独立である。
+$\rho=0$ では同様に
+\[
+                  H_\rho=dK+bE\ell+mbc(2nA-\eta E)
+\]
+が独立な第二三次零化式となる。
+
+\begin{proposition}[重根模型の源の生成元数]
+\label{prop:f2-repeated-root-source-bound}
+両型の全ての $h$ で $D_3\subset\{c=d=0\}$ である。
+$h\ne0$ なら、源の全ての幾何点で局所生成元数は高々二である。
+この結論は $\rho=0$ も含む。
+\end{proposition}
+\begin{proof}
+原始四生成元の一次関係を単元による行・列変更で簡約すると
+\[
+ R_1=(d,0,0,-c)^{\mathsf t},\qquad
+ R_2=(2hb,0,(\tau-r)E,nA-E)^{\mathsf t}
+\]
+を得る。残る二列を $R_3,R_4$ とすると、必要な成分は次の通りである。
+\[
+\begin{array}{c|cc}
+ &\text{節点}&\text{尖点}\\ \hline
+ (R_3)_1&-\lambda^2r^2b&4T^2b\\
+ (R_3)_2&r^3(\lambda-1)d&(T-1)d\\
+ (R_4)_0|_{b=d=0}&\lambda r^3(\lambda+1)c&-4T^3c\\
+ (R_4)_1|_{b=0}&\lambda^3r^2(rA+\lambda E)&-4T^3(TA+E)
+\end{array}
+\]
+成分は零始まりで番号を付けた。
+$R_1,R_2$ の小行列式から、階数一以下なら $cE=dE=0$ となる。
+$E=0$ で $(c,d)\ne(0,0)$ なら $R_3$ の第二成分から $b=0$、
+第三成分から $d=0$、最後に $R_4$ の第一成分から $c=0$ となり矛盾する。
+ここでは $h$ を割らないので、全ての $h$ で $D_3$ の平面包含を得る。
+
+$h\ne0$ では、$R_2,R_3$ の第一・第二行の小行列式から $b=0$、
+次いで $R_1,R_3$ および $R_1,R_4$ から $d=c=0$ が従う。
+この直線上で $R_2$ は零でないので、$R_4$ の第二成分が零でなければならない。
+従って候補と残る一次小行列式は
+\[
+\begin{array}{c|c|c}
+ & [a:b:c:d:e]&\text{残る小行列式}\\ \hline
+ \text{節点}&[-\lambda/r:0:0:0:1]
+    &-r(\lambda-1)^2(\lambda+1)^2(\lambda^2+r^3)\\
+ \text{尖点}&[-1/T:0:0:0:1]
+    &4T(T-1)^2(2T+1)
+\end{array}
+\]
+である。
+原始一次行列 $L$ と原始全二次関係行列 $N_2$ に戻る。
+節点では $L$ の列 $3$ と $N_2$ の列 $1$、行 $(1,2)$ の小行列式が候補上で
+$\lambda^5r^2(\lambda+1)^2$ となる。
+尖点の候補 $T=-1/2$ では、$L$ の列 $2$ と $N_2$ の列 $2$、
+同じ行 $(1,2)$ の小行列式が $-1/16$ となる。
+両恒等式は全ての $h$ で成立し、いずれも零でない。
+従って全ての源点で関係の階数は二以上となる。
+\end{proof}
+
+\begin{proposition}[分岐点と一致する重根の非巡回台]
+\label{prop:f2-repeated-root-zero-support}
+$h=0$ とする。両型の全許容母数で、非巡回台 $D_2$ は
+\[
+ \mathcal L=\{a=c=e=0\},\quad
+ \mathcal B=\{c=d=\ell=0\},\quad
+ \mathcal C=\{c=d=e=0\},\quad P_1=[0:0:0:0:1]
+\]
+の和集合に含まれる。三直線は $[0:1:0:0:0]$ を共有し、
+射影後の二次条件数は高々八である。
+従って $h=0$ の全ての四入力中心は実窓から排除される。
+\end{proposition}
+\begin{proof}
+$A=a,E=e$ である。
+$\kappa,\nu$ を非対称根の台計算と同じ定数とし、$Q=c^2-\nu de$ と置く。
+原始一次小行列式のイデアルは
+\[
+ ebc,\ ebd,\ ec(a+\kappa e),\ ed(a+\kappa e),\ eQ,\ be\ell
+\]
+を含み、$e=0$ への制限では $ad^2,bc^2,dc^2$ を含む。
+全所属の分母は節点では $r\lambda(\lambda-1)(\lambda+1)$、
+尖点では $T(T-1)$ の因子だけである。
+$e\ne0,b\ne0$ なら $c=d=\ell=0$ となり $\mathcal B$ に入る。
+$e\ne0,b=0$ なら、$c=d=0$ の軸、または
+$\mathcal K=\{b=0,a=-\kappa e,Q=0\}$ に入る。
+$e=0,d\ne0$ では $a=c=0$ なので $\mathcal L$ に入る。
+$e=d=0$ では $bc^2=0$ なので、$\mathcal C$ または
+$\mathcal D=\{b=d=e=0\}$ に入る。
+
+原始混合小行列式のイデアルは、$\mathcal D$ 上で $c^4$、
+軸 $b=c=d=0$ 上で $ae^2\ell$ を含む。
+$\mathcal K$ 上では $Q$ を加えると $ce^3,de^3$ を含む。
+これらの係数表示も上記の基本単元だけを割り、$\rho=0,\nu=0$ は除外しない。
+従って $\mathcal D$ の残余は $P_0\in\mathcal C$、
+軸の残余は $P_0,P_1$ または $\mathcal B$、
+$\mathcal K$ の $e\ne0$ の残余もこの軸の残余に入る。
+$\rho,\sigma$ は同時に零にならないので、$\mathcal B$ は常に直線である。
+$\mathcal C$ 全体を上界として保持すれば、記載の被覆を得る。
+
+三共点直線の二次制限次元は高々 $3\cdot3-2=7$、$P_1$ を加えて高々八である。
+射影先からの引戻しで同じ上界が保たれる。
+前命題の $D_3$ の平面包含と、独立な三次零化式 $F,H_0$ を用いて、
+命題\ref{prop:cubic-annihilator-centre-evaluation}を適用すれば全中心が排除される。
+ここで $h=0$ に二生成元上限を仮定していない。
+\end{proof}
+
+\begin{proposition}[尖点の非零重根の非巡回台]
+\label{prop:f2-repeated-root-cusp-support}
+尖点の $r=1$, $h\ne0$, $T\ne0,1$ を考える。
+$\rho\ne0$ では非巡回台は
+\[
+ \mathcal L_h\cup\{P_0,P_1,P_2\},\qquad
+ \mathcal L_h=\{E=0,c=hd/n,A=-2h^2b/n^2\},\quad
+ P_2=[\sigma/(n\rho):0:0:0:1]
+\]
+に含まれる。ここで $P_0=[1:0:0:0:0]$, $P_1=[0:0:0:0:1]$ とする。
+$\rho=0$、すなわち $T=-1/5$ では
+$\mathcal L_h\cup\mathcal C\cup\{P_1\}$、
+$\mathcal C=\{c=d=E=0\}$ に含まれる。
+射影後の二次条件数はいずれも高々六、三次条件数はそれぞれ高々七、八である。
+\end{proposition}
+\begin{proof}
+$\kappa=T^{-1}$、$\nu=(T-1)(2T+1)/T^2$ とし、
+\[
+ Q=(c-hd/n)^2-\nu dE,\qquad F=(A+h^2b/n^2)d^2+bc^2
+\]
+と置く。原始一次小行列式のイデアルは
+\[
+ Eb^2,\ Ec(A+\kappa E),\ Ed(A+\kappa E),\ EQ,\ dQ,
+                          F+\kappa Ed^2
+\]
+を含む。$E=0,d\ne0$ では $c=hd/n$ と $F=0$ から $\mathcal L_h$ を得る。
+他の分岐は既存の六曲線縮約と同じで、$\mathcal C,\mathcal D,\mathcal E,\mathcal K$ が残る。
+混合小行列式の制限イデアルはそれぞれ
+\[
+ b^2(n^2A+2h^2b)^2,\qquad c^4,\qquad AE^2\ell,
+                       \qquad E^4\pmod Q
+\]
+を含むので、記載の被覆を得る。ただし最後の所属は $\nu\ne0$ で読み、以下で境界を補う。
+
+六つの一次小行列式への係数表示の分母は、有理数単元を除いて
+\[
+\begin{gathered}
+ T^7h(T-1)^2(T+1)(5T+1),\quad T^{14}(T-1)(T+1),\quad T^8(T-1),\\
+ T^{13}(T-1)(T+1),\quad T^6(T-1),\quad T^7(T-1)
+\end{gathered}
+\]
+である。四つの混合所属の分母は順に
+\[
+ T^2(T-1)(3T-1)(3T+1)(5T+1),\quad T^6(T-1),
+       \quad T^9(T-1),\quad T^{12}(T-1)^2(2T+1)
+\]
+となる。追加四値 $T=-1,1/3,-1/3,-1/2$ を原始行列へ先に代入すると、
+六つの係数表示の分母は $h,1,1,1,1,1$ である。
+$\mathcal C,\mathcal D,\mathcal E$ の混合所属は全て分母を持たず、
+最初の三値での $\mathcal K$ の $E^4$ も同様である。
+$T=-1/2$ では、同じ原始混合小行列式と $Q$ の二次式倍から
+$cE^3,dE^3$ が $\mathbb Q[h]$ 係数で得られる。
+従って $E\ne0$ では $c=d=0$ となり、$A=2E$ は $P_2$ と一致する。
+
+$T=-1/5$ では最初の三次目標を $E^2b$ に替える。
+六つの所属と $\mathcal D,\mathcal E,\mathcal K$ の混合所属は
+全て $\mathbb Q[h]$ 係数で成立し、$h$ も除算しない。
+このとき $\ell=-\sigma E$、$\sigma\ne0$、$\nu=-18\ne0$ である。
+従って $E\ne0$ の残余は $P_1$、$E=0$ の残余は
+$\mathcal L_h,\mathcal C,P_0\in\mathcal C$ となる。
+以上で全許容母数を尽くす。
+
+一本の直線と三点は二次式へ高々六条件、三次式へ高々七条件を課す。
+$\rho=0$ の二直線 $\mathcal L_h,\mathcal C$ は一点で交わるので、
+$P_1$ を加えた二次条件数は高々 $3+3-1+1=6$、三次条件数は高々八である。
+引戻しにより射影後も同じ上界が保たれる。
+\end{proof}
+
+\subsection{有限非零重根における節点の非巡回台}
+\label{sec:f2-repeated-root-node-support}
+
+節点の有限別母数 $r,\tau$、標準分岐鉛筆、スカラー接合の必要軌跡
+\[
+ r\ne0,\qquad\lambda\ne0,\pm1,\qquad\tau=r/\lambda^2
+\]
+を考える。残余母線の長さ二根因子を $2[h]$ とし、この小節では $h\ne0$ とする。
+この重根は母線方向の二重点である。
+系\ref{cor:f2-joint-t-one-proximity}と
+式\eqref{eq:f2-nodal-one-one-root-length-two}により、
+対象の節点 $T=1,(1,1)$ 型で $\tau\ne r$ の実窓に許される近接残余はこの型に限られる。
+同母数の二重中心ジェットや任意方向の近接点を、この条件に含めてはいない。
+
+$n,\rho,\sigma,\eta,\zeta$ は動く節点二重中心の定数を保ち、
+\[
+ m=2h,\quad j=h^2,\quad A=a-jb/n^2,\quad E=e-jb/n,
+ \quad\ell=n\rho A-\sigma E
+\]
+とする。さらに
+\[
+ \kappa=\lambda/r,\qquad
+ \nu=-\lambda(\lambda-1)(\lambda^2+r^3)/r^3,\qquad
+ Q=(c-hd/n)^2-\nu dE
+\]
+と置く。$\rho\ne0$ のとき
+$\beta=\sigma/(n\rho)=(r^3+\lambda^3)/(r(r^3+\lambda))$ とする。
+
+\begin{proposition}[合流した一本の直線による非巡回台の被覆]
+\label{prop:f2-repeated-root-node-support}
+原始生成加群の非巡回台 $D_2$ に対し、
+\[
+ L_h=\{E=0,\ c=hd/n,\ A=-2h^2b/n^2\}
+\]
+と置く。$\rho\ne0$ の全母数では
+\[
+ D_2\subset L_h\cup\{P_0,P_1,P_2\},
+ \quad P_0=[1:0:0:0:0],\quad P_1=[0:0:0:0:1],\quad
+ P_2=[\beta:0:0:0:1].
+\]
+$\rho=0$ の全母数では
+\[
+ D_2\subset L_h\cup\mathcal C\cup\{P_1\},\qquad
+ \mathcal C=\{c=d=E=0\}.
+\]
+任意の四入力射影後の非巡回像への二次制限の次元は、両場合とも高々六である。
+三次制限の次元は $\rho\ne0$ では高々七、$\rho=0$ では高々八である。
+特に非巡回像を含む非零二次式が存在する。
+これらは非被約構造を主張しない集合論的上界である。
+\end{proposition}
+\begin{proof}
+この重根の原始五入力に対する一次・二次関係行列を $L,N_2$ とする。
+命題\ref{prop:f2-moving-r-noncyclic-support}の方法を、合流後の原始係数から再実行する。
+相異なる根の証明書を極限によって流用するのではなく、
+ここでの $m=2h,j=h^2$ に対してすべての係数恒等式を検査する。
+
+\paragraph{三次小行列式。}
+$\rho\ne0$ では、$I_3(L)$ は
+\[
+ Eb^2,\quad Ec(A+\kappa E),\quad Ed(A+\kappa E),\quad
+ EQ,\quad dQ,\quad F+\kappa Ed^2
+\]
+を含む。$F=(A+jb/n^2)d^2+bc^2$ である。
+元の十六小行列式の列順を
+\[
+ (13,6,15,5,4,3,8,14,9,2,12,0,1,7,11,10)
+\]
+とした係数解の分母は、順に
+\[
+\begin{gathered}
+ h\lambda^6r^3(\lambda-1)^2(\lambda+1)(\lambda+r^3),\\
+ \lambda^3r^5(\lambda-1)(\lambda+1),\quad
+ \lambda^3r^5(\lambda-1)(\lambda+1),\\
+ \lambda r^7(\lambda-1)(\lambda+1)^2,\quad
+ \lambda^4r^8(\lambda-1)(\lambda+1),\quad
+ \lambda^3r^6(\lambda-1)(\lambda+1)
+\end{gathered}
+\]
+である。
+命題\ref{prop:f2-moving-r-noncyclic-support}と同じ場合分けにより、$D_2$ は $L_h$ と
+\begin{gather*}
+ \mathcal C=\{c=d=E=0\},\qquad
+ \mathcal D=\{b=d=E=0\},\\
+ \mathcal E=\{b=c=d=0\},\qquad
+ \mathcal K=\{b=0,A=-\kappa E,Q=0\}.
+\end{gather*}
+で覆われる。相異根の二直線が一本になったのは、
+$E=0$ で $Q=(c-hd/n)^2$ となるためである。
+この平方から集合論的に $c=hd/n$ と結論し、非被約構造は同定していない。
+
+\paragraph{混合小行列式と例外曲線。}
+元の行と列を零始まりで番号付けする。
+行 $(0,1,2)$、$L$ の列 $(2,3)$、$N_2$ の列 $0$ の混合小行列式は、
+$\mathcal C$ 上で
+\begin{multline*}
+ \lambda^{11}r(\lambda-1)(\lambda+1)(\lambda+r^3)\\
+ {}\cdot b^2(n^2A+2h^2b)^2
+\end{multline*}
+に等しい。
+従って $\mathcal C$ では $P_0$ と $L_h$ の端点だけが残る。
+$\mathcal D,\mathcal E,\mathcal K$ 上の必要な目標式は、それぞれ
+$c^4,AE^2\ell,E^4$ である。最後の場合は $Q$ の二次式倍を加える。
+係数解の分母は順に
+\[
+\begin{gathered}
+ \lambda r^6(\lambda-1)(\lambda+1),\qquad
+ \lambda^9r^5(\lambda-1)(\lambda+1),\\
+ \lambda^7r^3(\lambda-1)^2(\lambda+1)^4(\lambda^2+r^3).
+\end{gathered}
+\]
+従って残る追加母数は $\nu=0$ だけである。
+この全曲線を $u=-\lambda/r$ により $r=-u^2,\lambda=u^3$ と書く。
+許容域は $u(u^6-1)\ne0$ であり、$\beta=-\kappa=u$ である。
+$\mathcal K$ 上の式は $Q=(c+hu^4d)^2$ となる。
+その二次式倍と元の混合小行列式の線型結合として $cE^3,dE^3$ が得られ、
+分母はそれぞれ $u^{28}(u^3+1)^3,u^{19}(u^3+1)^2$ である。
+これらの係数解は $h$ を除算しない。
+従って $E\ne0$ の残余は $P_2$ であり、第一の被覆が得られる。
+
+$\rho=0$ では $\lambda=-r^3$, $r(r^6-1)\ne0$ である。
+合流後の原始行列へ先にこの母数を代入すると、$E^2b\in I_3(L)$ であり、
+係数解の分母は
+\[
+ r^{18}(r-1)^2(r+1)^3(r^2-r+1)^3(r^2+r+1)^2
+\]
+である。
+上の後五つの三次目標と $\mathcal D,\mathcal E,\mathcal K$ の目標式の証明書も、
+分母がこの曲線上で単元なので特殊化できる。
+$\sigma=-(r^6-1)^2/r^8\ne0$、$\nu=-r^3(r^3+1)^2\ne0$ より、
+$E\ne0$ の部分に残るのは $P_1$ だけである。
+$E=0$ では $L_h,\mathcal C,\mathcal D$ への縮約を使い、
+$\mathcal D$ での $c^4=0$ は $P_0\in\mathcal C$ を残す。
+$\mathcal C$ 全体を上界として保持すれば第二の被覆となる。
+
+\paragraph{射影後の条件数。}
+一本の直線と三点は二次式へ高々 $3+3=6$、三次式へ高々 $4+3=7$ 条件を課す。
+$\rho=0$ では二直線 $L_h,\mathcal C$ が一点で交わるため、
+$P_1$ を加えた二次制限は高々 $3+3-1+1=6$、三次制限は高々 $4+4-1+1=8$ 次元である。
+射影先の式を源の直線と点へ引き戻した制限空間で数えるので、
+任意の射影で交わり・収縮・点の衝突が起きても上界は維持される。
+\end{proof}
+
+\paragraph{再現。}
+\path{computations/verify_cubic_cone_genus_two_ramified_repeated_root_node_support.py}
+は、重根の原始五入力から一次・二次関係を再生成して、
+すべての係数恒等式と分母、$\lambda^2+r^3=0$ と $\lambda+r^3=0$ の両曲線を検査する。
+相異根の有限標本や古い核の保存ファイルに依存しない。
+
+\paragraph{原始係数からの直接検証。}
+\path{computations/cubic_cone_genus_two_ramified_repeated_root.py} と
+\path{computations/cubic_cone_genus_two_ramified_repeated_root_relations.py}
+は元の五条件・入力枠・一次と二次の全係数を再生成する。
+一次関係の次元は四、全二次関係の次元は二十四であり、
+$h\ne0$ と $h=0$ の枠はそれぞれ原始係数から構成する。
+指定最大小行列式は原係数部分行列の行列式としても独立に再計算する。
+\path{computations/verify_cubic_cone_genus_two_ramified_repeated_root_source.py}
+が両型の源の上限と全 $h=0$ の台を、
+\path{computations/verify_cubic_cone_genus_two_ramified_repeated_root_cusp_support.py}
+が尖点の非零重根と全特殊値を検査する。
+
+
+\subsection{有限重根の全中心排除}
+\begin{theorem}[有限残余重根を持つスカラー枝の排除]
+\label{thm:f2-repeated-root-scalar-all-centres}
+節点の $T=1,(n_+,n_-)=(1,1)$ 型、尖点の $j=d=1$ 型を考える。
+有限母数は $r\tau(r-\tau)\ne0$ を満たし、二重中心での鉛筆は
+$\langle U^2,V^2\rangle$、残余長さ二根因子は $2[h]$、$h\in k$ とする。
+全てのスカラー接合と全四入力中心について、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓は存在しない。
+\end{theorem}
+\begin{proof}
+留数必要条件と、尖点での有限非零 $r$ の正規化により、
+命題\ref{prop:f2-repeated-root-five-sections}の五切断で十分である。
+実窓があれば、定理\ref{thm:f2-five-linear-relations-invertible-centre}と
+補題\ref{lem:f2-five-one-centre-module-identification}により、
+この固定生成加群 $\mathsf M$ は実四入力環 $R$ 上で反対行列による全二次表示を持つ。
+$S=R[z]$ とする。実窓では反対行列の十成分が $R_2$ を張り、
+階数一の被約二十印における加群ファイバーは三次元である。
+その三次評価は同型であり、整八次支持から
+$\operatorname{Ann}_R(\mathsf M)_4=0$ も成立する。
+
+命題\ref{prop:f2-repeated-root-source-bound}により $D_3$ は平面に含まれる。
+命題\ref{prop:f2-repeated-root-zero-support}、
+\ref{prop:f2-repeated-root-cusp-support}、
+\ref{prop:f2-repeated-root-node-support}により、
+非巡回台の射影には非零二次式が消える。
+従って命題\ref{prop:cubic-annihilator-centre-evaluation}の中心評価単射性を使える。
+$h=0$ なら独立な二三次式 $F,H_0$、$\rho=0$ なら $F,H_\rho$ が矛盾を与える。
+
+$h\rho\ne0$ では $nm\rho\ne0$ であり、源の全点で二生成元以下である。
+中心評価から $F(C)\ne0$ が従う。
+命題\ref{prop:f2-general-root-quartic-independence}の係数恒等式は
+独立な $q,m$ に対して成立するため、$q=h^2/n^2,m=2h$ に代入できる。
+四つの四次零化式は $FS_1$ を法として独立であり、
+系\ref{cor:quadratic-remainders-window-independent}により、
+$F$ で割った余りの $z^2$ 係数 $Q_0,\ldots,Q_3\in R_2$ は独立である。
+命題\ref{prop:f2-general-root-remainder-rank-three}と
+命題\ref{prop:four-quadrics-cubic-growth}から、共通非定数因子はなく
+\[
+                 \dim R_1\langle Q_0,Q_1,Q_2,Q_3\rangle\ge12
+\]
+となる。
+非巡回像の外にある印では、三次元ファイバーの巡回性から全 $Q_i$ が零となる。
+残る非巡回像を覆う一本の直線と三点は三次式へ高々七条件しか課さない。
+従ってこの十二次元以上の空間には全二十印で消える非零三次式があり、
+三次評価の単射性に矛盾する。
+以上の証明は相異根からの連続性を用いず、指定した母線方向の近接理想を直接扱う。
+\end{proof}
+\subsection{無限遠根を持つ全模型に共通する関係式の零点}
+\label{sec:f2-infinite-root-common-relation-zero}
+
+本項では残余根の一方が無限遠である場合を、重根も含めて扱う。
+節点では $r\ne0$、$\lambda\ne0,\pm1$、$\tau=r/\lambda^2$ とし、
+尖点では有限二重中心を $r=1$ に正規化して
+$\tau=T\ne0,1$、$\lambda=(T-1)/(2T)$ とする。
+この底の拡大縮小は残余母線の無限遠根を保つ。
+$\varepsilon=1,2$、$n=\tau^\varepsilon$ と置き、
+\[
+ B_0(t)=
+ \begin{cases}
+ (t-r)(t-\tau)\bigl(\lambda t+1/(r\tau)\bigr),&\text{節点},\\
+ (t-1)(t-T)\bigl((3T+1)t+2T\bigr),&\text{尖点}
+ \end{cases}
+\]
+とする。共通の五切断は
+\begin{equation}\label{eq:f2-infinite-root-standard-inputs}
+\begin{aligned}
+ a&=(\tau-t)U^2,& b&=t^{2\varepsilon}(t-\tau)V^2,\\
+ c&=B_0(t)UV,&d&=t^\varepsilon B_0(t)V^2,\\
+ e&=m t^\varepsilon(t-r)UV
+                  -\frac{j(\tau-r)}n t^{2\varepsilon}V^2
+\end{aligned}
+\end{equation}
+である。ここで $(m,j)\ne(0,0)$ とする。
+残余根因子は $V(mU-jV)$ であり、$m\ne0$ なら
+$m=1,j=h$ としてよい。$m=0$ では $j=1$ とでき、根は二重無限遠である。
+いずれも共通三次関係 $F=ad^2+bc^2=0$ を持つ。
+
+\paragraph{この枠が五切断空間全体を与えること}
+共同スカラー二条件と $\beta(r)=0$ を課した原始空間は七次元である。
+そこから $F_\tau$ 上の二次式の係数三つへの評価は全射である。
+実際、$A(\tau)$ は任意に選べ、
+$\beta=t^\varepsilon(t-r)$ は $\tau$ で非零、
+$\delta=t^\varepsilon$ も $\tau$ で非零である。
+残余根因子の張る一次元空間への所属は従って正確に二条件となる。
+上の最初の四入力は評価の核を張り、
+\[
+       e|_{F_\tau}=n(\tau-r)V(mU-jV)\ne0
+\]
+であるから、五入力は正確な基底である。
+最初の四入力の独立性は $U^2,UV,V^2$ の係数を分け、
+$b,d$ の $t$ の最低次数が異なることから従う。
+
+\begin{proposition}[全次数の原関係に共通する射影零点]
+\label{prop:f2-infinite-root-all-relations-zero}
+$S=k[a,b,c,d,e]$ とし、旧核
+\[
+ \kappa=((t-r)U,\gamma_1(t)V,t^\varepsilon V,
+                           t^{\varepsilon+1}V)^{\mathsf t},
+ \quad\gamma_1=\begin{cases}1+t^3&\text{節点},\\1&\text{尖点}\end{cases}
+\]
+で生成される $S$ 加群の原関係を考える。
+任意の次数 $q\ge1$ の斉次関係
+\[
+               \sum_{i=0}^3 P_i(a,b,c,d,e)\kappa_i=0
+\]
+に対し、点 $P_a=[1:0:0:0:0]$ では
+\[
+                          P_i(P_a)=0\qquad(0\le i\le3)
+\]
+が成り立つ。この結論は $m=0$ の二重無限遠根も含む。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:f2-infinite-root-standard-inputs}を代入して $U,V$ の係数を比較する。
+$a$ の $U$ 次数は二、$c$ の次数は一、$e$ の次数は高々一、
+$b,d$ の次数は零である。
+最大の $U^{2q+1}$ 係数には、$P_0$ の $a^q$ 項だけが寄与する。
+従って $P_0$ の $a^q$ 係数は零である。
+
+次に $U^{2q}V$ 係数を比較し、非零多項式 $(\tau-t)^{q-1}$ を除く。
+$P_1,P_2,P_3$ の $a^q$ 係数で作られる
+\[
+           p(t)\in\langle\gamma_1(t),t^\varepsilon,t^{\varepsilon+1}\rangle
+\]
+と、$P_0$ の $a^{q-1}c,a^{q-1}e$ 係数 $x,y$ により
+\begin{equation}\label{eq:f2-infinite-root-leading-two-equation}
+ (\tau-t)p(t)+(t-r)
+             \bigl(xB_0(t)+ymt^\varepsilon(t-r)\bigr)=0
+\end{equation}
+となる。$t=\tau$ を代入すると $ym=0$ である。
+$m=0$ の場合にも必要なのはこの積の零であり、$y=0$ は要求しない。
+従って
+\[
+                       p(t)=x\frac{(t-r)B_0(t)}{t-\tau}.
+\]
+
+節点では右辺の三次式
+\[
+               (t-r)^2\left(\lambda t+\frac1{r\tau}\right)
+\]
+の三次係数は $\lambda$、定数項は $r/\tau=\lambda^2$ である。
+旧方向空間の各多項式ではこの二係数が等しいので、
+$x\lambda(1-\lambda)=0$ であり、許容範囲では $x=0$ となる。
+尖点では対応する三次式
+\[
+                       (t-1)^2\bigl((3T+1)t+2T\bigr)
+\]
+の一次係数は $1-T\ne0$ である。
+旧方向空間 $\langle1,t^2,t^3\rangle$ の一次係数は零なので、やはり $x=0$ である。
+よって $p=0$。旧方向三切断の独立性から
+$P_1,P_2,P_3$ の $a^q$ 係数も全て零である。
+これが求める評価の消失である。
+\end{proof}
+
+\begin{corollary}[無限遠残余根を持つ分岐スカラー枝の全中心排除]
+\label{cor:f2-infinite-root-scalar-all-centres}
+上記の有限非零相異母数の節点・尖点分岐スカラー模型は、
+残余無限遠根が単純でも二重でも実窓を含まない。
+\end{corollary}
+\begin{proof}
+前命題の $q=2$ により、全二次関係は $P_a$ で共通に零となる。
+従って命題\ref{prop:f2-quadratic-relations-no-common-zero}を適用できる。
+実中心 $C=P_a$ は全一次関係の中心可逆性と $q=1$ に反し、
+$C\ne P_a$ では $N_R(\pi_C(P_a))=0$ が全二次式の生成性に反する。
+\end{proof}
+
+\paragraph{二重無限遠根の局所中心型}
+$m=0,j=1$ とし、残余点の近傍で $z=t-\tau$、$w=V/U$ と置く。
+入力 $a=-z$ と
+\[
+                  e=-\frac{\tau-r}n t^{2\varepsilon}w^2
+\]
+の $w^2$ 係数は単元であり、他の三入力も $(z,w^2)$ に属する。
+従って五切断の基点イデアルは正確に $(z,w^2)$ で、長さ二のLCIである。
+第一吹上げのチャート $z=wz_1$ では弱変換は $(z_1,w)$ となる。
+第二中心は旧母線 $F_\tau$ の固有変換と第一例外の交点であり、
+既存の長さ二根因子の母線方向の近接型に一致する。
+旧負切断の固有変換はこの第二中心を通らず、旧負切断に課される中心は一つだけである。
+また逆核基点 $(r,\infty)$ は $\tau\ne r$ により別の点で、そこでは $a\ne0$ である。
+従って二重無限遠根を、この枝で禁じられた付着点への後続中心と混同していない。
+
+\paragraph{独立な有限次数検算}
+原係数から組み立てた一次・二次乗法作用素について、単純無限遠根の
+$h=0,1$ と二重無限遠根の全てで、階数はそれぞれ16、36である。
+対応する原関係の本数は4、24であり、完全な枠の全列が $P_a$ で零になる。
+二重無限遠根の指定最大小行列式は
+\[
+\begin{array}{c|c|c}
+ &\text{一次}&\text{二次}\\ \hline
+ \text{節点}&\lambda^{24}r^{39}(\lambda-1)^3(\lambda+1)^2
+ &\lambda^{117}r^{170}(\lambda-1)^{10}(\lambda+1)^8\\
+ \text{尖点}&32T^{42}(T-1)^3
+ &-16777216T^{196}(T-1)^{10}
+\end{array}
+\]
+である。枠の独立性を保証する自由座標も許容範囲の単元だけを因子に持つ。
+この検算は全母数で有効であるが、全次数の命題の証明は上記の二つの最高係数の比較にある。
+
+再現コードは
+\path{computations/cubic_cone_genus_two_ramified_infinite_root.py}、
+\path{computations/cubic_cone_genus_two_ramified_infinite_root_relations.py}、
+\path{computations/verify_cubic_cone_genus_two_ramified_infinite_root_relation_zero.py}
+である。標本での階数を一般化せず、元の係数行列の指定最大小行列式と
+完全関係枠を有理関数係数で再構成し、その分母と自由座標を全許容域で検査する。
+
+\subsection{全残余長さ二根因子を含む有限母数の適用域}
+\begin{corollary}[残余根の位置と重複を問わないスカラー排除]
+\label{cor:f2-finite-centres-all-residual-roots-scalar-exclusion}
+節点の $T=1,(n_+,n_-)=(1,1)$ 型と尖点の $j=d=1$ 型において、
+二重中心と残余母線の有限母数が $r\tau(r-\tau)\ne0$ を満たすとする。
+付着点を無限遠とする母線座標で、二重中心の鉛筆は
+$\langle(U-u_0V)^2,V^2\rangle$、$u_0\in k$ とする。
+残余長さ二根因子は $\mathbb P^1$ 上の任意の有効二次因子とし、
+重根ではこの枝で強制される母線方向の近接型を取る。
+全スカラー接合と全四入力中心は、前定理の実窓から排除される。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:f2-ramified-scalar-fibre-affine}の
+$U=U'+u_0t^\varepsilon V/r^\varepsilon$ で鉛筆を標準化する。
+この変更は残余母線上の無限遠点と重複度を保ち、スカラー接合も保つ。
+二次因子は有限相異二根、有限重根、無限遠点を含む二根の三つで尽くされる。
+第一は系\ref{cor:f2-finite-ramified-scalar-exclusion}、
+第二は定理\ref{thm:f2-repeated-root-scalar-all-centres}、
+第三は系\ref{cor:f2-infinite-root-scalar-all-centres}による。
+尖点の有限非零 $r$ の正規化も無限遠点と重複度を保つ。
+\end{proof}
+
+本系で閉じたのは、明記した二中心分配枝における
+有限非零相異母数・分岐鉛筆・スカラー接合の全残余根配置である。
+一般共同行列 $G$、同母数 $\tau=r$ の非同次 $(2,3)$ ジェット、
+母数自体の境界、他の中心分配型、四窓の全次数AS条件は別の未決定課題である。
+全分類の完成、任意の行列模型の不存在、または新規性の確定を主張しない。

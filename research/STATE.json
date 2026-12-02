@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1345,
+  "version": 1346,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -15053,7 +15053,7 @@
       "verification": [],
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_normalization.tex",
-      "limits": "Only the stated coordinate group is described, not complete indexed-isomorphism invariants. The finite scalar exclusion using these coordinates is in cor:f2-finite-ramified-scalar-exclusion; non-scalar or infinite/colliding configurations remain separate."
+      "limits": "Only the stated coordinate group, not complete indexed-isomorphism invariants. All residual root divisors for scalar finite distinct mother parameters are excluded in ramified_root_boundary; nonscalar and mother boundaries remain."
     },
     {
       "id": "ramified_general_residual_root_uniform_exclusion",
@@ -15093,7 +15093,54 @@
         "computations/verify_cubic_cone_genus_two_ramified_moving_r_symmetric.py",
         "computations/verify_cubic_cone_genus_two_ramified_moving_r_support.py"
       ],
-      "limits": "Reduced four-edge-finite integral opposite-octic transverse17 cubic-cone r2g2 branch with finite distinct centres and roots, ramified pencil and scalar gluing. Not general gluing, infinite or repeated roots, same-centre jets, other profiles or complete AS classification. Exact algebra and independent AI audit, not formal proof, independent human review or confirmed novelty."
+      "limits": "Finite distinct-root result. Repeated and infinite residual roots are treated directly in ramified_root_boundary; general gluing, attached jets, mother-parameter boundaries, other profiles and complete classification remain."
+    },
+    {
+      "id": "quadratic_relation_common_zero_obstruction",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_joint_endomorphisms.tex",
+      "labels": [
+        "prop:f2-quadratic-relations-no-common-zero"
+      ],
+      "statement": "A common projective zero of the coefficient vectors of every quadratic relation in the five-input old-kernel module excludes all actual four-input centres. Complete linear relations make the common zero different from the centre; all ten opposite quadrics would then vanish at its projection.",
+      "limits": "Requires the actual-window hypotheses and all quadratic relations, not a selected subset or arbitrary matrix model."
+    },
+    {
+      "id": "ramified_finite_repeated_root_exclusion",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_root_boundary.tex",
+      "labels": [
+        "prop:f2-repeated-root-five-sections",
+        "prop:f2-repeated-root-source-bound",
+        "prop:f2-repeated-root-zero-support",
+        "prop:f2-repeated-root-cusp-support",
+        "prop:f2-repeated-root-node-support",
+        "thm:f2-repeated-root-scalar-all-centres"
+      ],
+      "statement": "Both stated finite nonzero distinct-mother scalar branches with finite repeated residual root are excluded directly from the exact tangential-jet H5, source bounds and support; all exceptional parameter curves retained.",
+      "verification": [
+        "computations/cubic_cone_genus_two_ramified_repeated_root.py",
+        "computations/verify_cubic_cone_genus_two_ramified_repeated_root_source.py",
+        "computations/verify_cubic_cone_genus_two_ramified_repeated_root_node_support.py",
+        "computations/verify_cubic_cone_genus_two_ramified_repeated_root_cusp_support.py"
+      ],
+      "limits": "Tangential residual length-two cluster only, as forced in these branches. No continuity argument or tau=r claim."
+    },
+    {
+      "id": "ramified_infinite_root_and_all_root_scalar_exclusion",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_root_boundary.tex",
+      "labels": [
+        "prop:f2-infinite-root-all-relations-zero",
+        "cor:f2-infinite-root-scalar-all-centres",
+        "cor:f2-finite-centres-all-residual-roots-scalar-exclusion"
+      ],
+      "statement": "節点T=1,(1,1)型と尖点j=d=1型の、有限非零相異母数r,tau・分岐鉛筆・スカラー接合を、残余長さ二根因子の位置と重複を問わず全四入力中心で排除した。有限重根は指定近接理想と原始関係から、無限遠根は二重無限遠も含め全次数の原関係の共通零点から直接排除する。全二次関係の共通零点は、実反対行列の十成分が全二次式を張ることに反する一般障害となる。",
+      "verification": [
+        "computations/cubic_cone_genus_two_ramified_infinite_root.py",
+        "computations/verify_cubic_cone_genus_two_ramified_infinite_root_relation_zero.py"
+      ],
+      "limits": "All-degree statement proved by leading coefficients; finite symbolic check covers degrees1,2 in six complete charts. No non-scalar, attached-jet, mother-parameter boundary, other-profile or full AS conclusion."
     }
   ],
   "document_paths": {
@@ -15244,25 +15291,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "3d14da25b16655e320ae033853f1d6f31222c18b",
+  "reviewed_source_commit": "bb72f5d970cdad1f0f9319bb385d97072a3afba3",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "finite_distinct_scalar_branch_excluded_root_boundaries_next",
+    "status": "finite_distinct_mother_scalar_all_roots_excluded_nonscalar_and_attached_jets_next",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Keep finite distinct r,tau and ramified scalar gluing. For one residual root at infinity derive joint2, b(r)=0, A(tau)=0, h*b(tau)+tau^eps*d(tau)=0 and exact H5. Separately derive repeated-root tangential-jet conditions, retain actual curvilinear-base-ideal open conditions, and evaluate common-factor/cubic/source obstacles directly. Do not extrapolate distinct-root proofs by continuity. Nonscalar gluing is the next larger family.",
+    "immediate_next_action": "For nonscalar gluing with the V^2 coefficient line invariant, retain the determinant/trace residue condition and compute the full H5. Separate the all-quadratic-relation common-zero locus from the common-factor-three-sections locus, including a double infinite root. In parallel, for tau=r retain the nonhomogeneous (2,3) jet normal derivative, reconstruct H5 and complete linear/quadratic relation frames. These extensions are not yet claimed proved.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_moving_r.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_normalization.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_root_boundary.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_endomorphisms.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_residue_obstruction.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_joint_product_model.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_common_factor.tex",
-      "computations/cubic_cone_genus_two_ramified_moving_r.py"
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_common_factor.tex"
     ],
-    "known_obstruction": "有限相異母数r,tau、有限相異残余根、付着点で分岐する鉛筆のスカラー接合を、節点・尖点とも全四入力中心で排除した。節点では標準方向〈1+t³,t,t²〉を保って任意のr≠0を扱い、三次関係は(2J+1)(lambda+r³)=0で正確に二本、それ以外で一本と決定した。全母数の生成元数・非巡回台と中心評価／二次余り障害を証明し、新しいlambda=−r³の例外軌跡も含めた。尖点は有限rの正規化と既存の全残根定理を用いる。 次は残余根∞と重根の原始値・ジェット条件を別々に確定し、有限相異母数の残る境界を覆う。一般共同行列、同母数、無限遠の母数、他の中心型、四窓と全次数ASは残る。",
-    "state_of_claim": "All finite distinct-centre finite distinct-root ramified scalar charts are excluded at every centre, for both node and cusp. Original polynomial certificates and independent AI audit of support, projection and actual-window dependencies. Full AS classification, non-scalar gluing and root/centre boundaries remain unresolved; no formal proof or novelty confirmation.",
+    "known_obstruction": "節点T=1,(1,1)型と尖点j=d=1型の、有限非零相異母数r,tau・分岐鉛筆・スカラー接合を、残余長さ二根因子の位置と重複を問わず全四入力中心で排除した。有限重根は指定近接理想と原始関係から、無限遠根は二重無限遠も含め全次数の原関係の共通零点から直接排除する。全二次関係の共通零点は、実反対行列の十成分が全二次式を張ることに反する一般障害となる。",
+    "state_of_claim": "The stated node T1(1,1) and cusp j=d=1 branches, finite nonzero distinct mother parameters, ramified pencil and scalar gluing are excluded for every effective residual degree-two divisor on P1 and every centre. Proof written and audited; exact finite-degree symbolic certificates rerun. No nonscalar, attached-jet, mother-boundary or full AS classification conclusion; no formal proof or novelty confirmation.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
