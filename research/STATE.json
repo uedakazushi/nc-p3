@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1339,
+  "version": 1340,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14848,6 +14848,56 @@
         "computations/verify_cubic_cone_genus_two_ramified_scalar_marks.py"
       ],
       "limits": "No unstated all-centre extension or complete classification."
+    },
+    {
+      "id": "ramified_scalar_noncyclic_support",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+      "labels": [
+        "prop:f2-ramified-scalar-noncyclic-support"
+      ],
+      "statement": "For both fixed ramified candidates the noncyclic support is covered by two skew lines and three points over the algebraic closure.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_noncyclic.py"
+      ],
+      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+    },
+    {
+      "id": "ramified_scalar_cyclic_remainder",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+      "labels": [
+        "lem:f2-ramified-cyclic-fibre-remainder"
+      ],
+      "statement": "A rank-one fibre outside the noncyclic image is a cyclic module of dimension three. A monic cubic annihilator equals its minimal polynomial, so every quartic relation has vanishing remainder coefficients.",
+      "verification": [],
+      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+    },
+    {
+      "id": "ramified_scalar_centre_open",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_centre_geometry.tex",
+      "labels": [
+        "prop:f2-ramified-scalar-centre-open"
+      ],
+      "statement": "Both fixed candidates require e(C)F(C)!=0: the e-boundary gives a zero matrix by two length>=2 fibres, and the F-boundary violates cubic evaluation via its tangent plane. The singular plane has a zero L column.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_centre_geometry.py"
+      ],
+      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
+    },
+    {
+      "id": "ramified_cusp_centre_component_boundary",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_cusp_centre_boundary.tex",
+      "labels": [
+        "prop:f2-ramified-cusp-centre-boundary"
+      ],
+      "statement": "Cusp component ranks are at most8 on F=0 and at most9 on e=0, on every projective chart with invertible L. Exact function-field kernels and closed rank loci prove the bounds.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_ramified_cusp_centre_boundary.py"
+      ],
+      "limits": "Fixed ramified scalar systems only; eF!=0 centres still require a separate proof."
     }
   ],
   "document_paths": {
@@ -14961,7 +15011,14 @@
     "ramified_scalar_symmetric_octics": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar.tex",
     "ramified_scalar_symmetric_octics_check0": "computations/verify_cubic_cone_genus_two_ramified_scalar.py",
     "ramified_scalar_specified_centre_marks": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_marks.tex",
-    "ramified_scalar_specified_centre_marks_check0": "computations/verify_cubic_cone_genus_two_ramified_scalar_marks.py"
+    "ramified_scalar_specified_centre_marks_check0": "computations/verify_cubic_cone_genus_two_ramified_scalar_marks.py",
+    "ramified_scalar_noncyclic_support": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+    "ramified_scalar_noncyclic_support_check0": "computations/verify_cubic_cone_genus_two_ramified_noncyclic.py",
+    "ramified_scalar_cyclic_remainder": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+    "ramified_scalar_centre_open": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_centre_geometry.tex",
+    "ramified_scalar_centre_open_check0": "computations/verify_cubic_cone_genus_two_ramified_centre_geometry.py",
+    "ramified_cusp_centre_component_boundary": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_cusp_centre_boundary.tex",
+    "ramified_cusp_centre_component_boundary_check0": "computations/verify_cubic_cone_genus_two_ramified_cusp_centre_boundary.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -14981,25 +15038,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "2af99e2df47b7b8a9c786f1edc2613438ad270d8",
+  "reviewed_source_commit": "84b774c44788d2a86e71cb0c5c684f546f02e96f",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "coincident_jet_reduced_and_ramified_scalar_specified_centres_excluded",
+    "status": "ramified_noncyclic_support_and_all_boundary_centres_resolved",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For fixed ramified scalar systems use centre transport, the unique cubic input relation and new quartic relations to exclude all remaining centres. Determine the noncyclic locus. Prove four quadratic remainders independent without a common linear factor and exceptions contained in two lines plus3 points, then apply the proved cubic-growth lemma. Include all coordinate charts and centres on the cubic. Keep general gluing/geometry and coincident nonhomogeneous s unresolved.",
+    "immediate_next_action": "For the two fixed ramified scalar candidates, on e=1,F!=0 prove the four quadratic remainders of quartic input relations are independent and have no common linear factor (or directly prove their cubic multiples span at least12). Use the proven cyclic-fibre remainder and noncyclic two-lines-plus3-points bound. All eF=0 centres are already excluded in both types. General gluing, base geometry, and coincident nonhomogeneous s remain unresolved.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_coincident_residue.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_centre_transport.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_centre_geometry.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_cusp_centre_boundary.tex",
       "sections/quadratic_four_space_growth.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_marks.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_centre_transport.tex"
     ],
-    "known_obstruction": "同母数τ=rでも双対因子theta=Deltaを決定し、node detG=1/cusp trA=0と、後続根qに対する有限jetの第二方向g modqが非零定数であることを証明した。相異根と重根を覆い、非同次sは保持する。r1tau2,roots0/1,Lambda=<u²,1>のscalar必要値には、中心(1,2,3,5,7)で可逆対称化・十成分独立・絶対既約八次の表示があるが、四次2-minor係数rank20によって二十印がなく、この中心は両型とも排除した。 次は自己双対表示の明示中心変更を用い、三次/四次入力関係と非巡回台から残る全中心の二十印を判定する。4quad独立かつ共通一次因子なしなら一次倍dim>=12の一般補題を使える。具体の例外台・独立性・共通因子条件を別に確認する。一中心での十成分rank8または四次rank20を全中心へ延長しない。",
-    "state_of_claim": "Coincident residue,centre transport,4-quad growth independently audited. Root independently regenerated the ramified coefficient/number-field/reduction and quartic-minor certificates. No all-centre ramified exclusion,new AS example,formal proof or confirmed novelty.",
+    "known_obstruction": "固定分岐スカラー二系の非巡回台をskew二直線と三点で被覆し、巡回な階数一印では三次ファイバーの零化式から四次関係の二次剰余が消えることを証明した。両線のspan e=0では像線交点のファイバー次元>=4からrank0が生じ、F=0の滑らかな中心では接平面と例外像を通る二次式の積が二十印を消す。特異平面ではLの一列が零となるため、両型の全許容中心にeF!=0が必要である。 次はe=1,F!=0上で四次関係の二次剰余四本の独立性と共通一次因子なしを証明し、一次倍dim>=12と例外条件<=11から残る全中心を排除する。有限体点検は一般証明に代えない。固定分岐系の全中心排除、一般共同母数、同母数の非同次s、四窓・全次数ASは未完成。",
+    "state_of_claim": "Noncyclic support and all eF=0 centre exclusions proved for the two fixed ramified scalar candidates. Full original identities and function-field calculations independently regenerated; geometric CRT/tangent-plane proof independently audited. Remaining eF!=0 centres not yet excluded. No formal proof or confirmed novelty.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
