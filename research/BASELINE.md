@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v42
+# 依存・一次文献・証明位置 — 2026-12-02 / v43
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -78,6 +78,10 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 `research/notes/cubic_cone_genus_two_input_chart.tex` は、唯一固有二重中心を先に除くF3→F2の直接的な作業チャートである。H1=2E+5f、核延長L=E+3f、核基点と入力基点の区別、核のr3項の除去、十二係数の入力表示を導出する。四単純中心の逐次固有変換条件と、固定入力空間に対するN(x)κ=0はそれぞれ有限線型操作である。座標導出は全r2g2、局所atlasと導手一致の適用は無基点特異母線枝に限定する。実際の自由入力空間・対称行列・AS窓の解はまだ求めていない。
 
 `sections/sectional_seventeen_cubic_cone_genus_two_vertex_centre.tex` は、同じ無基点特異母線部分枝で、方向三次Bへの降下を次数一束DとM=O_B(1)(−b0)で記述し、切断数9と必須頂点中心vを証明する。一般降下曲線JとグラフΓの算術種数4を比較して同型を得る。二重被覆の直像O_B⊕(DM)^−1によりPic0の引戻しは単射であり、有限双対からA=O_B(3b0+Z_B−2v)を得る。変曲点の場合だけ四中心同母数、非変曲点では2+2の相方が一意となる。共通入力点のrank≤2と指定配置のrank1も証明した。rootと独立担当は降下・随伴・単純中心・有限平坦性・全繊維因子の戻し・Picard単射性を点検した。`computations/verify_cubic_cone_genus_two_descent.py` は一般節点母数と尖点の有限・無限遠チャートの係数恒等式のみを検算する。存在、六行全体の排除、二十印・全次数AS性、形式化・新規性は未確定。
+
+`sections/sectional_seventeen_cubic_cone_genus_two_six_sections.tex` は全許容局所型の指定重複度一の弱変換条件を解き、九次元の降下空間に三つの独立条件を課して六次元とする。`sections/sectional_seventeen_cubic_cone_genus_two_segre_factorization.tex` は自由な六切断のSegre因子分解を中心分配・M=O(Z_B)・値/ジェット整合で必要十分に判定する。Picard均衡から2v∼2b0を得るので尖点型は除かれる。`sections/sectional_seventeen_cubic_cone_genus_two_segre_projection.tex` は節点非変曲二対型の一般母数aと変曲四分岐型の全配置を覆い、(2,3)曲面上の3行対称表示の余核Θを構成する。Hilbert値4(n+1)^2で任意の有効四入力のcoker N=f_*Θを示し、Segreを避ける射影中心ではrank≤1軌跡を二次曲面と1直線へ、境界では高々2平面と1直線へ収める。有限窓の直線≤3・平面≤7と三次評価から19/17印となり、全Segre型を排除する。自由入力・整八次・detN≠0を仮定し、full10係数は不要。rootと独立担当が座標被覆、層同一性、中心境界を監査した。`computations/verify_cubic_cone_genus_two_segre.py` は一般aとflexの恒等式のみを検算する。`computations/verify_cubic_cone_genus_two_coefficients.py` は固定7例の216×100作用素の独立展開、rank99の上下証明、QQ核、十成分独立、QQ既約八次、四次16minorを検算し、全基点の解消は2例だけ確認する。残る非Segre像、特異方向入力基点枝、他の数値行、全AS分類・新規性は未確定。
+
+非Segre残余について、`research/notes/cubic_cone_genus_two_input_chart.tex` は節点r=1,λ=2の自由な六切断系を明示する。四指定単純中心の解消と有理逆から整八次双有理像を得るが、35×21の二次乗法作用素の階数は正確に19で、二次関係は2本だけである。19minorと2関係・二次鉛筆の特異直線を上記係数検証器でrootも再現した。三つの二次式完全交叉を全非Segre像へ仮定できないことへの反例であり、二十印窓やAS例ではない。
 
 ## 有限辺の補完縮約と第二反復の校正
 
