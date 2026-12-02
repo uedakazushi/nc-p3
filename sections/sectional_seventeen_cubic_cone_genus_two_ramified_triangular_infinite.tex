@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v1
+% 2026-12-03 / v2
 \section{無限遠残根と下三角共同接合の全排除}
 \label{sec:f2-triangular-infinite-root}
 
@@ -299,22 +299,6 @@ $x_0\ne0$ の近傍で同じ生成加群を自明化すると、自然な全射�
 これは $\zeta$ のスカラー作用に反する。従ってファイバーの台は $P_a$ に限られる。
 \end{proof}
 
-\paragraph{指定された二十印との関係は未決定}
-上の $p$ は反対行列の階数一軌跡に属するが、
-この軌跡が指定された二十印だけで尽くされるとは仮定できない。
-従って $p$ がその二十印の一つであることは未証明である。
-三次元なのは加群のファイバー $E_p$ であり、印の長さが三であるという意味ではない。
-
-この強制三生成元点のため、
-系\ref{cor:quadratic-remainders-window-independent}の全源での二生成元上限は使えない。
-まず $P_a$ 以外の高生成元台と非巡回台を制御する必要がある。
-仮にその部分を制御できても、$p$ が指定二十印の一つなら、
-二次余りの従属から得られる三次式が残る十九印で消えるだけでは矛盾しない。
-三次評価が同型であるため、十九印で消える三次式の空間は正確に一次元であり、
-一つの三次分離子が残り得るからである。
-その分離子の $p$ での消失、二つの独立な分離子の強制、
-または反対行列と射影方向の追加整合を示すことが次の具体的な義務となる。
-
 \paragraph{残る非三角枝の明示的な入力チャート}
 $g_{12}\ne0$ では、$U=\alpha U'$、$\alpha=g_{12}^{-1}$ によって右上成分を一にできる。
 この変更は分岐鉛筆と無限遠根を保ち、有限の他方の根は $h'=g_{12}h$ に変わる。
@@ -329,6 +313,549 @@ $g_{12}\ne0$ では、$U=\alpha U'$、$\alpha=g_{12}^{-1}$ によって右上成
 $h'$ をさらに一に正規化したとは仮定しない。
 これは明示された部分群による $g_{12}\ne0$ の被覆であり、全同型群の分類ではない。
 
+\subsection{非三角無限遠根の全接空間と三次分離子の消去}
+\label{sec:f2-general-infinite-tangent}
+
+第\ref{sec:f2-general-joint-infinite-root}節の原始五切断を用いる。
+有限非零相異母数 $r,\tau$、標準分岐鉛筆、残余因子
+$V(U-hV)$ または $V^2$ を保ち、共同行列の右上成分を非零とする。
+許容された母線スケールによって右上成分を一にできるが、
+有限の他根 $h$ は自由母数として残す。
+以下の接空間の主張は、留数による行列式・跡の必要条件を課す前にも成立する。
+
+\begin{proposition}[強制点における全接空間]
+\label{prop:f2-general-infinite-full-tangent}
+五入力の像を $\widehat X\subset\mathbb P^4$、
+原始旧核生成加群を $\mathsf M$ とする。
+$a=(\tau-t)U^2$ と、$U$ 次数が高々一である残る四切断を
+$(x_1,x_2,x_3,x_4)$ として取る。
+$P_a=[1:0:0:0:0]$ において
+\[
+                      T_{P_a}\widehat X=T_{P_a}\mathbb P^4
+\]
+である。すなわち、全ての同次原始零化式
+$P\in\operatorname{Ann}_S(\mathsf M)$ の全一次偏微分は $P_a$ で零となる。
+この結論は単純・二重無限遠根、全 $h$、および共同行列の零対角成分を含む。
+\end{proposition}
+\begin{proof}
+$\varepsilon=1,\nu=3$ を節点、$\varepsilon=2,\nu=1$ を尖点に対応させ、
+\[
+ x_i=\beta_i(t)UV+t^\varepsilon\delta_i(t)V^2,
+               \qquad \deg\beta_i,\deg\delta_i\le3
+\]
+と書く。各 $\beta_i(r)=0$ である。
+原始零化イデアルは入力代入の核に等しい。
+実際、$\mathsf M$ は整な函数体に新しい次数記号を加えた環の部分加群であり、
+少なくとも一つの旧核生成元が非零なので、零化式の入力代入も零となる。
+
+次数 $N\ge2$ の入力関係を
+\[
+ P=p_0a^N+a^{N-1}L(x)+a^{N-2}Q(x)
+                                  +(x_1,x_2,x_3,x_4)^3
+\]
+と展開する。ここで $L,Q$ は一次・二次斉次式であり、最後の項は
+全次数 $N$ の残りを表す。
+$U^{2N}$ 係数から $p_0=0$ である。
+$U^{2N-1}V$ 係数から、$L(x)$ に対応する切断の $UV$ 係数
+\[
+                          \beta_*=\sum_i L_i\beta_i
+\]
+は零となる。同じ切断の $V^2$ 係数を $t^\varepsilon\delta_*$ とする。
+右上成分が非零である第一共同条件は、$\beta_*=0$ から
+$\delta_*(0)=0$ を与える。
+第二共同条件はさらに $[t^\nu]\delta_*=0$ を与える。
+従って両型とも、ある定数 $c_0,c_1$ を用いて
+\[
+                         \delta_*=t^\varepsilon(c_0+c_1t)
+\]
+と書ける。
+
+次に $U^{2N-2}V^2$ 係数を取り、非零多項式 $(\tau-t)^{N-2}$ を除くと
+\[
+       (\tau-t)t^{2\varepsilon}(c_0+c_1t)
+                          +Q(\beta_1(t),\ldots,\beta_4(t))=0
+\]
+となる。後半は $\beta_i(r)=0$ により $(t-r)^2$ で割れる。
+$r\ne0$、$\tau\ne r$ なので、前半の因子 $(\tau-t)t^{2\varepsilon}$ は
+$t=r$ の局所環で単元である。
+従って一次式 $c_0+c_1t$ が $t=r$ で二重零を持ち、$c_0=c_1=0$ となる。
+よって $L(x)$ の元切断は零であり、五切断の独立性から $L=0$ である。
+
+次数一の関係は五切断の独立性により存在しない。
+以上から全関係の $a^{N-1}x_i$ 係数と $a^N$ 係数が零となり、
+$P_a$ での全一次微分は零である。
+この議論で残余根の条件を追加して割る操作は行っていないため、
+単純無限遠根と二重無限遠根を同時に含む。
+\end{proof}
+
+\begin{corollary}[射影方向に一次の零化式の先頭係数]
+\label{cor:f2-general-infinite-linear-annihilator-at-forced-point}
+実四入力中心 $C$ に対し $R=\operatorname{Sym}\operatorname{Ann}(C)$、
+$S=R[z]$ とし、$p=\pi_C(P_a)$ と置く。
+任意の次数について、
+\[
+             A(x)z+B(x)\in\operatorname{Ann}_S(\mathsf M)
+                  \quad\Longrightarrow\quad A(p)=0
+\]
+である。特に $A$ が三次式である場合にも成立する。
+$p$ が指定二十印の一つであることや、射影ファイバーの被約性は仮定しない。
+\end{corollary}
+\begin{proof}
+実中心は一次関係行列の可逆性から $P_a$ と異なる。
+前命題の全微分の消失は五入力の線型座標変更で保たれる。
+従って $z$ 偏微分を $P_a$ で評価すると、
+\[
+              0=\partial_z(A(x)z+B(x))(P_a)=A(p)
+\]
+を得る。最後の消滅は同次座標の代表によらない。
+\end{proof}
+
+
+\subsection{非三角接合の有限根・無限根配置の三生成元点}
+\label{subsec:f2-nontriangular-infinite-source}
+
+この小節では残余根が一つの有限根 $h$ と無限根からなる場合を扱う。
+$h=0$ を含め、有限根の値を制限しない。二重無限根は本命題の対象外である。
+節点では $r\tau(r-\tau)\ne0$ とし、右上係数を $1$ に正規化した接合を
+\[
+ G=\begin{pmatrix}u&1\\uw-r/\tau&w\end{pmatrix}
+\]
+と書く。尖点ではまず $r=1$、$\tau(\tau-1)\ne0$ とし、
+\[
+ A=\begin{pmatrix}u&1\\v&1-1/\tau-u\end{pmatrix}
+\]
+と書く。いずれも留数必要条件を既に課した全域チャートである。
+五入力 $(g_a,g_b,g_c,g_d,g_e)$ は
+\path{computations/cubic_cone_genus_two_ramified_triangular_infinite.py}
+の \texttt{general\_model} の係数枠を用いる。
+特に $g_a=(\tau-t)U^2$ である。
+旧四生成元は
+\[
+ \begin{aligned}
+ \kappa&=((t-r)U,(1+t^3)V,tV,t^2V)&&\text{（節点）},\\
+ \kappa&=((t-1)U,V,t^2V,t^3V)&&\text{（尖点）}
+ \end{aligned}
+\]
+である。五入力で作用する旧生成加群を $M$ とし、
+$P_a=[1:0:0:0:0]$ と置く。
+
+\begin{proposition}\label{prop:f2-nontriangular-infinite-source-bound}
+上の全母数に対し、集合として
+\[
+ D_3(M):=\{q\in\mathbb P^4:\mu_q(M)\ge3\}=\{P_a\},
+ \qquad \mu_{P_a}(M)=3.
+\]
+したがって $P_a$ の外では $\mu_q(M)\le2$ である。
+この主張は一般一次・二次関係枠の特殊化後の完全性を仮定しない。
+\end{proposition}
+
+\begin{proof}
+$S=k[a,b,c,d,e]$ とする。原代入恒等式
+\[
+ \sum_{i=0}^3L_{ij}(g)\kappa_i=0\quad(0\le j\le3)
+\]
+を満たす四つの一次列を $L_0,\ldots,L_3$ と取る。
+これらは検算器
+\path{computations/cubic_cone_genus_two_nontriangular_infinite_source.py}
+の \texttt{linear\_relations} に記した固定多項式列である。
+係数環は節点で
+$\mathbb Q[h,r,\tau,u,w][(r\tau(r-\tau))^{-1}]$、尖点で
+$\mathbb Q[h,\tau,u,v][(\tau(\tau-1))^{-1}]$ である。
+検算はこれらの環の分母単元だけを払って元の五切断へ代入するものであり、
+数値標本や一般核の完全性を用いない。
+行・列を $0$ から番号付けする。
+
+まず両型で、原二行二列小行列式が
+\[
+ \det L_{\{0,1\},\{2,3\}}=
+ \begin{cases}r^2\tau^2e^2&\text{節点},\\-\tau^5e^2&\text{尖点}\end{cases}
+\]
+となる。また $e=0$ のもとで
+\[
+ \det L_{\{1,3\},\{1,3\}}=
+ \begin{cases}\tau^2c^2&\text{節点},\\\tau^8c^2&\text{尖点}.\end{cases}
+\]
+したがって $\operatorname{rank}L(q)\le1$ なら $c=e=0$ である。
+この平面で第三列の下二成分は
+\[
+ \begin{pmatrix}r^2\tau^2d\\r\tau^2(b-ud)\end{pmatrix}
+ \quad\text{又は}\quad
+ \begin{pmatrix}-\tau^4d\\\tau^4(b-(u-1)d)\end{pmatrix}.
+\]
+$b=d=0$ なら $q=P_a$ である。
+そうでなければこの列は非零で、その上二成分は零であるから、
+階数一条件は第一列の上二成分を零にする。
+これらはそれぞれ
+\[
+ \begin{pmatrix}r\tau\{\tau b+(r-\tau u)d\}\\r^2\tau a\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\tau^7\{b-(u-1+1/\tau)d\}\\\tau^6a\end{pmatrix}.
+\]
+従って $a=0,d\ne0$ であり、$d=1$ とすると唯一の追加候補は
+\[
+ Q=[0:B:0:1:0],\qquad
+ B=u-r/\tau\quad\text{(節点)},\qquad
+ B=u-1+1/\tau\quad\text{(尖点)}
+\]
+である。ここまで $h,u,v,w$ を一度も割っていない。
+
+節点では検算器の \texttt{quadratic\_witness('node')} を $q_N$ とする。
+これは $\mathbb Q[h,r,\tau,u,w]$ 係数の四成分二次列であり、
+全母数について原恒等式 $\sum_iq_{N,i}(g)\kappa_i=0$ を満たす。
+さらに、追加の母数条件を用いず
+\[
+ q_{N,0}(Q)=-r^3\tau^3,\qquad
+ \det[\,L_2(Q)\mid q_N(Q)\,]_{\{0,2\}}=r^5\tau^5
+\]
+を満たす。従って $Q$ でも全関係の評価像の次元は二以上である。
+
+尖点では $\theta=1-1/\tau$, $B=u-\theta$ と置く。
+$Q$ における下二行の小行列式を
+$\Delta_{ij}=\det L(Q)_{\{2,3\},\{i,j\}}$ と書き、
+\[
+ H=h(\tau-1)-\tau^3(u^2+v-\theta^2)
+\]
+と置くと、原恒等式
+\[
+ \Delta_{12}=\tau^7H,\qquad
+ \Delta_{02}-\tau B\Delta_{12}=2\tau^{11}B(uB+v)
+\]
+が成立する。従って階数一となり得る母数は次の二つの閉枝で覆われる：
+\[
+ \begin{array}{ll}
+ \mathcal Q_1:&u=\theta,\quad v=h(\tau-1)/\tau^3,\\
+ \mathcal Q_2:&v=-u(u-\theta),\quad h=\tau^2(u-\theta).
+ \end{array}
+\]
+第二枝の式は $uB+v=0$ を $H=0$ へ代入して得る。
+分ける際に $B$ や $h$ で割る必要はなく、二枝の交わりも保持する。
+各枝を最初に原五切断へ代入した後の原二次列を、検算器の
+\texttt{quadratic\_witness('cusp',1)}、
+\texttt{quadratic\_witness('cusp',2)} で与える。
+これらを $q_1,q_2$ とすると、係数環はそれぞれ
+$\mathbb Q[h,\tau]$、$\mathbb Q[\tau,u]$ であり、
+\[
+ \begin{array}{c|cc}
+ &q_{i,0}(Q)&\det[\,L_2(Q)\mid q_i(Q)\,]_{\{0,2\}}\\ \hline
+ \mathcal Q_1&2\tau^{11}&2\tau^{15}\\
+ \mathcal Q_2&\tau^6&\tau^{10}
+ \end{array}
+\]
+となる。すべて許容環の単元なので $Q$ は $D_3(M)$ に入らない。
+特に $h=0,u=0,\tau=1/2$ を別の開条件で除いていない。
+
+以上から $D_3(M)\subset\{P_a\}$ である。
+一方、原一次列の評価は
+\[
+ L_0(P_a)=\tau(0,r^2,r^4-2r,1-2r^3)^t
+ \quad\text{又は}\quad
+ L_0(P_a)=\tau^6(0,1,-3,2)^t
+\]
+で非零であり、他の三列の評価は零である。
+全次数評価直線補題
+\ref{lem:f2-general-joint-infinite-evaluation-line}
+により、全関係の評価像もこの同じ直線内に入る。
+従って評価像は正確に一次元で、$\mu_{P_a}(M)=4-1=3$ を得る。
+\end{proof}
+
+\paragraph{尖点の有限非零 $r$ への移送。}
+元の $\mathbb F_2$ 座標で
+\[
+ t=rt',\qquad U=rU',\qquad
+ \tau'=\tau/r,\ h'=h/r,\ u'=ru,\ v'=r^2v,\ w'=rw
+\]
+と置き、全切断を共通に $r$ で割る。
+$f=A(t)U^2+b(t)UV+t^2d(t)V^2$ の係数は
+$A'=rA(rt')$, $b'=b(rt')$, $d'=rd(rt')$ となり、
+接合の右上成分 $1$ と留数条件
+$u'+w'=1-1/\tau'$ を保つ。
+旧四生成元の変更は対角単元 $(r^2,1,r^2,r^3)$ である。
+五入力も可逆な定数基底変更を受け、$P_a$ を保つ。
+従って命題は尖点の全 $r\tau(r-\tau)\ne0$ に適用できる。
+
+\paragraph{検証範囲と行列式。}
+四一次列の二十係数を並べた $20\times4$ 枠には、
+節点で $r^2\tau^6$、尖点で $2\tau^{18}$ という単元小行列式がある。
+従って原 $22\times20$ 一次作用素の階数は全域で十六以下となるが、
+命題の証明は全一次核が常に四次元であることを必要としない。
+全二次核が二十四次元のまま特殊化するという主張も用いていない。
+原代入による全列の恒等式、上の小行列式、二枝の母数式を
+有理数係数多項式環で厳密検算した。
+さらに
+\[
+ [ab^2e]\det L=r^4\tau^5\quad\text{(節点)},\qquad
+ [ab^2e]\det L=\tau^{18}\quad\text{(尖点)}
+\]
+なので、許容母数内で $\det L$ が恒等零になる層はない。
+この四次式の一般特殊化での因数分解型や、二重無限根の三生成元台を、
+本命題の結論に含めない。
+
+\begin{corollary}[有限他根を持つ非三角枝の一次四次余り禁止]
+\label{cor:f2-nontriangular-infinite-no-linear-quartic}
+前命題の模型が実窓を含むと仮定し、その中心を $C$、
+$R=\operatorname{Sym}\operatorname{Ann}(C)$、$S=R[z]$ とする。このとき
+\[
+ \operatorname{Ann}_S(M)_4\cap(R_3z+R_4)=0.
+\]
+\end{corollary}
+\begin{proof}
+命題\ref{prop:f2-nontriangular-infinite-source-bound}により高生成元台は $P_a$ 一点であり、
+命題\ref{prop:f2-general-infinite-full-tangent}によりこの点の接空間は周囲全体である。
+原始生成加群と実余核の同定、指定二十印での三次元ファイバー、
+三次評価の単射性および整八次支持を用い、
+系\ref{cor:quadratic-remainders-tangent-exception}の最初の結論を適用する。
+三次零化式の存在はこの結論に必要ない。
+\end{proof}
+
+\subsection{非三角無限遠根の四重縮約点と接錐サイクル}
+\label{sec:f2-general-infinite-local-geometry}
+
+有限非零相異母数 $r,\tau$、標準分岐鉛筆、無限遠残余根を保ち、
+共同行列の右上成分を一に規格化する。
+共同行列は節点で $\left(\begin{smallmatrix}u&1\\v&w\end{smallmatrix}\right)$、
+尖点でも同じ係数表示とし、実窓の留数必要条件を保持する。
+以下の原係数の議論自体は、行列式・跡の必要方程式を課す前にも成立する。
+他の残余根は任意の有限 $h$、または再び無限遠とする。
+$\varepsilon=1,2$、$\nu=3,1$ をそれぞれ節点・尖点に対応させる。
+
+\paragraph{母線係数空間と純粋な第二方向}
+$a=(\tau-t)U^2$ 以外の四入力を
+$\beta(t)UV+t^\varepsilon\delta(t)V^2$ と書く。
+共同条件は
+\[
+ \delta(0)=[t^\nu]\beta-u\beta(0),\qquad
+ [t^\nu]\delta=v\beta(0)+w\delta(0)
+\]
+である。残る $\delta$ の二係数は $t^\varepsilon,t^{\varepsilon+1}$ の係数である。
+有限他根の場合、これらには
+$h\beta(\tau)+\tau^\varepsilon\delta(\tau)=0$ の一条件だけが加わる。
+従って $\beta$ 空間と純 $V^2$ 入力の空間は、それぞれ
+\begin{equation}\label{eq:f2-general-infinite-beta-pure-spaces}
+\begin{array}{c|c|c}
+ &\beta\text{ 空間}&\text{純 }V^2\text{ 入力}\\ \hline
+ \infty+h &(t-r)k[t]_{\le2}
+        &k\,t^{2\varepsilon}(t-\tau)V^2\\
+ 2\infty &(t-r)(t-\tau)k[t]_{\le1}
+        &t^{2\varepsilon}k[t]_{\le1}V^2
+\end{array}
+\end{equation}
+となる。ここでは共同行列の成分や $h$ を一つも割っていない。
+
+\begin{proposition}\label{prop:f2-general-infinite-multiplicity-four}
+この五切断模型が実窓を含むと仮定し、五入力像を
+$\widehat X\subset\mathbb P^4$、$P_a=[1:0:0:0:0]$ とする。
+このとき
+\[
+                         \operatorname{mult}_{P_a}\widehat X=4.
+\]
+射影接錐の\emph{サイクル}は次の形である。
+\begin{enumerate}
+ \item 残余根が $\infty+h$ の場合は $C+2R_0$。
+ $C$ は滑らかな平面二次曲線であり、$R_0$ はその平面の外にある直線で、
+ $C$ 上の一点を通る。
+ \item 残余根が $2\infty$ の場合は $C_0+T_0+2R_0$。
+ 三成分は直線で、$R_0,T_0$ はねじれの位置にあり、
+ $C_0$ は両者と相異なる二点で交わる。
+\end{enumerate}
+接錐のイデアル、埋込み成分の不存在、または被約性をこの表示からは主張しない。
+\end{proposition}
+
+\begin{proof}[点イデアルの正確な引戻し]
+五切断定理により、実窓を含む五切断像への写像は双有理である。
+二重中心で初等変換した $\mathbb F_2$ 模型を用い、負切断を $E_2=(V=0)$ とする。
+旧核の逆基点 $(t=r,V=0)$ を吹き上げた例外を $R$ と書く。
+この吹上げは、入力と旧核を同時に解消する実際の源に含まれる。
+さらに指定残余中心と共同中心を解消し、$E_2$ の固有変換を $E$ と書く。
+二重無限遠の場合だけ、$(\tau,\infty)$ の最初の例外の固有変換を $T$ とする。
+
+$t\ne\tau$、$U\ne0$ で $z=V/U$ と置くと、$P_a$ の点イデアルの生成元は
+\[
+            \frac{\beta_i(t)z+t^\varepsilon\delta_i(t)z^2}{\tau-t}
+\]
+である。$E_2$ 上の $r,\tau$ 以外では、
+式\eqref{eq:f2-general-infinite-beta-pure-spaces}により少なくとも一つの
+$\beta_i$ が非零なので、イデアルは正確に $(z)$ である。
+$t=r$ の近傍で $x=t-r$ と置くと、全 $\beta_i$ は $x$ で割れ、
+ある $\beta_i/x$ は単元である。
+また純 $V^2$ 入力の一つの係数は $r$ で非零である。
+従って点イデアルは正確に
+\begin{equation}\label{eq:f2-general-infinite-point-ideal-r}
+                         (xz,z^2)=z(x,z)
+\end{equation}
+であり、$r$ の逆基点の一回の吹上げ後には残余基点を持たない。
+$E$ の係数は一、$R$ の係数は二となる。
+
+$(\tau,\infty)$ では $x=t-\tau$ と置く。
+単純無限遠の場合、$\beta_i(\tau)$ が全て零ではない。
+第一吹上げの $z=xq$ チャートで共通入力因子 $x$ を除くと、
+$a=-1$、残る成分は
+\[
+               q\bigl(\beta_i(t)+t^\varepsilon\delta_i(t)xq\bigr)
+\]
+となる。従って $P_a$ のイデアルは $E$ の方程式 $(q)$ であり、
+第一例外全体は $P_a$ には縮まらない。
+
+二重無限遠の場合は $\beta_i=xB_i$ である。
+同じチャートでは、共通入力因子を除いた残りの成分は
+\[
+                    xq\bigl(B_i(t)+t^\varepsilon\delta_i(t)q\bigr)
+\]
+である。$B_i(\tau)$ と $\tau^\varepsilon\delta_i(\tau)$ は、四入力の係数ベクトルとして独立である。
+実際、前者は二次元の $\beta$ 空間上で非零、後者はその核の純 $V^2$ 空間上で非零である。
+従って括弧の全成分に共通零はなく、点イデアルは正確に $(xq)$ となる。
+最初の例外も係数一で点因子に加わる。
+母線と第一例外の交点である第二中心では、もう一方のチャート
+$x=zw$ と、その吹上げ $z=wy$ を用いる。
+二回の共通入力因子を除くと $a=-1$、残る成分は
+\[
+                         y\bigl(B_i(t)w+t^\varepsilon\delta_i(t)\bigr)
+\]
+である。純 $V^2$ 係数の $\tau$ での非零値によりイデアルは $(y)$ であり、
+ここにも追加の残余基点はない。
+
+これらが $P_a$ の全逆像を尽くすことも確認する。
+有限非零 $t\ne\tau$ で $V\ne0$ なら純 $V^2$ 入力は消えない。
+共同母線上では $\beta$ の端の値が非零であり、共同例外の像は $a=0$ に入る。
+尖点の底無限遠では純 $V^2$ 入力の最高係数が非零である。
+残余母線の固有変換の像も $a=0$ に入る。
+有限他根 $h$ の例外上では、純 $V^2$ 入力の法一次係数が非零なので、
+他の四入力が全て消える方向では $a$ の一次係数も零となり、$P_a$ は現れない。
+無限遠の一回・二回の例外は直前のチャートで全て扱った。
+従って点イデアルの引戻しは、その逆像の近傍で正確に
+\[
+ \mathfrak m_{P_a}\mathcal O_S=\mathcal O_S(-Z),\qquad
+ Z=\begin{cases}E+2R&\infty+h,\\E+2R+T&2\infty\end{cases}
+\]
+である。
+\end{proof}
+
+\begin{proof}[接錐のサイクルと次数]
+$E_2^2=-2$ であり、$r$ と $\tau$ の二回の吹上げが $E_2$ 上にある。
+共同中心と有限他根はその外にあり、二重無限遠の第二中心も $E$ の外にある。
+従って
+\[
+ E^2=-4,\quad R^2=-1,\quad ER=1,
+\qquad
+ T^2=-2,\quad ET=1,\quad RT=0
+\]
+である。$T$ を含む式は二重無限遠の場合だけ用いる。
+両場合とも $-Z^2=4$ となる。
+
+点イデアルが可逆になったので、写像は $P_a$ での周囲射影空間の吹上げを経由する。
+その例外 Cartier 因子の引戻しが $Z$ であり、写像の局所次数は一である。
+射影公式により $Z$ の方向像のサイクルが射影接錐のサイクルとなる。
+この押出しの議論は定理\ref{thm:sectional-seventeen-six-horizontal-tangent-cones}の証明と同じで、
+ここでは例外空間が $\mathbb P^3$ である。
+その次数は $\deg\mathcal O_S(-Z)|_Z=-Z^2=4$ だから、多重度は四である。
+
+有限他根の場合、$E$ 上の方向写像は $\beta/(t-r)$ の完全二次系である。
+従って像は滑らかな平面二次曲線 $C$ となる。
+$R$ 上は式\eqref{eq:f2-general-infinite-point-ideal-r}の二つの初期方向により完全一次系となる。
+その像直線 $R_0$ は $\beta'(r)$ と $r^\varepsilon\delta(r)$ により張られる。
+純 $V^2$ 入力は前者では零、後者では非零なので、$R_0$ は $C$ の平面の外にあり、
+$E\cap R$ の方向一点でその平面と交わる。$R$ の因子係数二を保つと $C+2R_0$ を得る。
+
+二重無限遠の場合、$E$ の方向写像は
+$\beta/((t-r)(t-\tau))$ の完全一次系であり、像は直線 $C_0$ となる。
+$r,\tau$ は相異なるため、$E\cap R$ と $E\cap T$ の方向は $C_0$ 上の相異なる二点である。
+$R,T$ の方向写像もそれぞれ完全一次系である。
+純 $V^2$ 二空間の $r,\tau$ での評価は独立なので、
+像の二直線 $R_0,T_0$ はねじれの位置にある。
+因子の係数を保って押し出すと $C_0+T_0+2R_0$ となる。
+\end{proof}
+
+\begin{corollary}\label{cor:f2-general-infinite-singular-linear-schur}
+実窓の四入力への射影を $\pi$、$p=\pi(P_a)$ とする。
+このとき $\operatorname{mult}_pX\ge4$ である。
+階数一の実対称行列 $N_R(p)$ の非零一成分を消去し、
+残る三行対称 Schur 行列の一次部を $S_1$ とすると
+\[
+                             \det S_1\equiv0
+\]
+である。
+\end{corollary}
+\begin{proof}
+既証の三生成元点の補題により、$\pi^{-1}(p)$ の台は $P_a$ 一点である。
+$A=\mathcal O_{X,p}$、$B=\mathcal O_{\widehat X,P_a}$ と置くと、
+$A\subset B$ は有限双有理な局所拡大である。
+階数一の有限加群についての重複度の加法性と
+$\mathfrak m_A B\subset\mathfrak m_B$ により
+\[
+ e(A)=e(\mathfrak m_A B,B)\ge e(\mathfrak m_B,B)=4.
+\]
+ここではファイバーの被約性を使っていない。
+階数一の非零ブロックは局所的に単元なので、行列式は単元倍を除いて三行 Schur 行列の行列式である。
+その全成分は $p$ で消える。
+三次初項は $\det S_1$ だが、$\det N_R$ は $X$ の局所方程式で消失次数が四以上なので、
+この三次式は恒等的に零である。
+\end{proof}
+
+\paragraph{有限他根の場合の内射影を記述する二次式対}
+残余根が $\infty+h$ の場合、
+式\eqref{eq:f2-general-infinite-beta-pure-spaces}の三基底を
+$\beta_i=(t-r)t^i$、$i=0,1,2$ と取り、対応入力を $b_0,b_1,b_2$ と書く。
+純入力は $p=t^{2\varepsilon}(t-\tau)V^2$ とする。
+共同係数を先に指定し、$\delta_i$ の $t^{\varepsilon+1}$ 係数を零、
+$t^\varepsilon$ 係数を残余根条件から決めれば、これらは $a$ と合わせて全域の五入力枠をなす。
+
+節点で $v=uw-r/\tau$、$\alpha=ur/\tau+h(\tau-r)/\tau^2$ と置くと、
+二本の二次式
+\[
+ \begin{split}
+ Q_0(z)&=\frac{r^2p}{\tau}z^2-(b_0-r^2p)z+b_1-\alpha p,\\
+ Q_1(z)&=(b_1+wp)z^2
+       -\left(b_2-w\tau p-\frac{h(\tau-r)}{\tau}p\right)z-\frac p\tau
+ \end{split}
+\]
+は、原代入後に共通根 $z=t$ を持つ。
+尖点では $w=1/r-1/\tau-u$ とし、
+\[
+ K=\frac r{\tau^2}+\frac{wr}{\tau}
+                       -\frac{h(\tau-r)}{\tau^3},\qquad
+ E_*=\frac{1+ur}{\tau^2}
+       +\frac{-vr+w(1+ur)}{\tau}
+       +\frac{h(\tau-r)}{\tau^4}
+\]
+と置けば、
+\[
+ \begin{split}
+ Q_0(z)&=\frac{rp}{\tau}z^2+(b_2+Kp)z-b_1,\\
+ Q_1(z)&=\left(b_2+(K-2/\tau)p\right)z^2-E_*pz-b_0
+ \end{split}
+\]
+は共通根 $z=1/t$ を持つ。
+従って $\operatorname{Res}_z(Q_0,Q_1)$ は、$a$ を含まない四次入力関係である。
+その $p=0$ 制限は、それぞれ
+\[
+                 b_1^2(b_1^2-b_0b_2),\qquad
+                 b_2^2(b_1^2-b_0b_2)
+\]
+なので、どの共同係数や $h$ でも零多項式にはならない。
+これは $P_a$ からの内射影を原係数で消去するための再利用式であり、
+ここでは終結式の既約性や全非巡回台の記述までは主張しない。
+
+\paragraph{検証範囲}
+\path{computations/cubic_cone_genus_two_general_infinite_local_geometry.py} は、両型と単純・二重無限遠の四チャートを原係数で作る。
+新しい五入力枠の指定小行列式は $-1$ であり、全共同係数と有限他根 $h$ を保つ。
+原五条件、$r$ における $\beta$ の一次係数と純 $V^2$ の非零係数、
+二重無限遠の第一吹上げでの $xq$ 可除性、純係数の $r,\tau$ 評価の独立性、
+および例外交点行列と $-Z^2=4$ を検査する。
+さらに有限他根の二次式対の原代入と、終結式の $p=0$ 制限を両型で検査する。
+多重度と接錐サイクルの主張は、上の点イデアルの無基点化と射影公式による証明に依存する。
+この結果は実窓の排除ではなく、全局所母数で成立する追加必要条件である。
+
+\paragraph{指定された二十印への適用と残る条件。}
+$P_a$ の像が指定二十印の一つであるとは仮定しない。
+その像が指定印である場合にも、前系により射影方向に一次の零化式の先頭三次係数はそこで消える。
+従ってこの点だけに由来する三次分離子の障害は解消された。
+一般補題\ref{lem:linear-annihilator-tangent-exception}と
+系\ref{cor:quadratic-remainders-tangent-exception}は、
+三生成元以上の源点の全接空間を用いて余り独立性を判定する。
+有限他根の場合には高生成元台が一つに限られることまで証明した。
+二重無限遠根の高生成元台、全四次関係の構造、非巡回台の制御は引き続き別の証明義務である。
+三次零化式を使う余り独立性の後半には、その存在と実中心での非消失を別に確認しなければならない。
+特に三生成元点が存在することだけから、一般非三角枝を排除したとは主張しない。
+
 \paragraph{検証資産}
 \path{computations/cubic_cone_genus_two_ramified_triangular_infinite.py}
 の \texttt{general\_model} と
@@ -337,3 +864,15 @@ $h'$ をさらに一に正規化したとは仮定しない。
 および許された変更による右上成分 $\alpha g_{12}$ の式を検査する。
 実ファイバーについての必要条件は上記の数学的証明による。
 一般非三角枝の排除と四窓・全次数AS性は未解決である。
+
+\paragraph{厳密係数検査。}
+\path{computations/verify_cubic_cone_genus_two_general_infinite_tangent.py}
+は既存の \texttt{general\_model} を再利用し、右上成分一と留数必要条件を課した四模型を構成する。
+有限の他根 $h$ と零対角成分を保持し、全五切断枠、共同係数、
+全 $\beta_i(r)=0$、二次積の二重零を検査する。
+最後の二ジェット作用素の行列式は
+\[
+                         (\tau-r)^2r^{4\varepsilon}
+\]
+であり、許容域全体の単元である。
+全次数の結論は上の係数比較による数学的証明であり、有限次数の標本検査ではない。

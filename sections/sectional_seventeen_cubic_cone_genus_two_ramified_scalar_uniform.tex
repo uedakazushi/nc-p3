@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v3
+% 2026-12-03 / v4
 \subsection{一次余りの障害と分岐スカラー族の全中心排除}
 \label{sec:f2-ramified-scalar-uniform}
 
@@ -168,6 +168,77 @@ $B\in\operatorname{Ann}_R(\mathsf M)_4$ を得て矛盾する。
 $Z$ は被約なので、$A$ の $Z$ への制限は零であり、三次評価の単射性に反する。
 従って四つの二次余りは独立である。
 \end{proof}
+
+\begin{lemma}[全接空間の高生成元点を許す一次零化式判定]
+\label{lem:linear-annihilator-tangent-exception}
+$k$ を標数零の代数閉体、$R=k[x_0,x_1,x_2,x_3]$、$S=R[z]$ とし、
+次数付き $S$ 加群 $\mathsf M$ は $R$ 上有限であるとする。
+支持上の有限中心射影を $\pi$ とし、各指定点 $p\in Z$ で
+$E_p=(\pi_*\widetilde{\mathsf M})\otimes k(p)$ の次元は三とする。
+三生成元以上を要する源点のうち $\pi^{-1}(Z)$ に入るもの全てにおいて、
+全同次零化式の $z$ 偏微分が零になると仮定する。
+このとき $A(x)z+B(x)\in\operatorname{Ann}_S(\mathsf M)$ なら、
+全ての $p\in Z$ で $A(p)=0$ である。
+\end{lemma}
+\begin{proof}
+$A(p)\ne0$ と仮定する。$x_0(p)\ne0$ のチャートで
+$w=z/x_0$ とし、零化式をその次数の $x_0$ の冪で割る。
+この式により $w$ は $E_p$ 上で単一のスカラー $\alpha$ として作用する。
+対応する源点 $q=(p,\alpha)$ において
+\[
+        \widetilde{\mathsf M}\otimes k(q)
+                  =E_p/(w-\alpha)E_p=E_p
+\]
+となるので、その生成元数は三である。
+この等式は有限射のアフィン表示で加群をまず底の剰余体へ、
+続いて $w-\alpha$ で商することから従い、非零な右辺は $q$ が源の支持点であることも示す。
+従って仮定がこの点に適用できるが、
+$x_0(q)=1$ の代表では $\partial_z(Az+B)(q)=A(p)\ne0$ となり矛盾する。
+平坦性や射影ファイバーの被約性は用いない。
+\end{proof}
+
+\begin{corollary}[高生成元点の全接空間による四次余りの独立性]
+\label{cor:quadratic-remainders-tangent-exception}
+前補題の設定において、$Z$ は三次評価が単射となる被約二十点とし、
+$\operatorname{Ann}_R(\mathsf M)_4=0$ とする。
+三生成元以上の源点で $\pi^{-1}(Z)$ に入るもの全てにおいて、
+源の被約支持の接空間が周囲の $\mathbb P^4$ の全接空間に等しいと仮定する。
+このとき
+\[
+ \operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0.
+\]
+従って $F\in\operatorname{Ann}_S(\mathsf M)_3$、$F(C)\ne0$ とし、
+四つの四次零化式 $G_i$ が $FS_1$ を法として独立なら、
+$F$ による除算余りの $z^2$ 係数 $Q_i\in R_2$ は独立である。
+\end{corollary}
+\begin{proof}
+全零化式は源の被約支持の定義イデアルにも入るので、
+全接空間の仮定から、その $z$ 微分は該当源点で零となる。
+$Az+B\in\operatorname{Ann}_S(\mathsf M)_4$ に対し、前補題は全ての $p\in Z$ で
+$A(p)=0$ を与える。三次評価の単射性から $A=0$ となり、
+さらに $B\in\operatorname{Ann}_R(\mathsf M)_4=0$ である。
+
+もし $Q_i$ が従属なら、ある非零定数ベクトル $(\xi_i)$ と $L\in S_1$ に対して
+\[
+                     \sum_i\xi_iG_i-LF=Az+B
+\]
+となる。右辺は直前の結論により零であるが、これは $FS_1$ を法とした独立性に反する。
+\end{proof}
+
+\paragraph{実窓における加群と表示の仮定。}
+この系を五切断模型へ用いるときは、
+定理\ref{thm:f2-five-linear-relations-invertible-centre}と
+補題\ref{lem:f2-five-one-centre-module-identification}により、
+原始生成加群を実反対行列 $N_R$ の余核と同定する。
+この同定は正規化上の全切断加群への置換ではない。
+実中心での一次関係行列の可逆性から $\mathsf M$ は $R$ 上有限であり、
+各指定印で $\operatorname{rank}N_R(p)=1$ なので $\dim E_p=3$ である。
+整八次支持は $\operatorname{Ann}_R(\mathsf M)_4=0$ を与える。
+これらを確認した後で、上の系は既存の
+系\ref{cor:quadratic-remainders-window-independent}の
+全源二生成元仮定を置き換える。
+$F(C)\ne0$ と四次式の $FS_1$ を法とした独立性は引き続き別に必要である。
+
 
 \begin{theorem}[固定分岐平面におけるスカラー族の全中心排除]
 \label{thm:f2-ramified-scalar-uniform}

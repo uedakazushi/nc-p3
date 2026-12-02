@@ -1,0 +1,57 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-03 / v1. Research-note insert, not a full parameter stratification.
+\subsection{非三角無限遠根で三次零化式が存在しない厳密標本}
+\label{note:f2-nontriangular-infinite-sample-hilbert}
+
+残余根が有限の $h$ と無限遠からなる原五切断について、
+$r=1,\tau=2,h=5$ とする。
+節点で $(u,w)=(3,7)$、尖点で $(u,v)=(3,11)$ を取ると、必要留数条件を満たす共同行列は
+\[
+       G=\begin{pmatrix}3&1\\41/2&7\end{pmatrix},\qquad
+       A_{\mathrm{joint}}=\begin{pmatrix}3&1\\11&-5/2\end{pmatrix}
+\]
+である。これらは許容係数模型の標本であり、実窓の存在を主張するものではない。
+五入力空間を $H$、原代入の次数 $d$ の核を
+\[
+ I_d=\ker\bigl(\operatorname{Sym}^dH\longrightarrow k[t,U,V]\bigr)
+\]
+と書く。
+\begin{center}
+\begin{tabular}{c|ccc|cc}
+標本&$\dim I_2$&$\dim I_3$&$\dim I_4$
+ &$\dim H I_4$&$I_4$ の一次関係の次元\\\hline
+節点&0&0&5&23&2\\
+尖点&0&0&5&23&2
+\end{tabular}
+\end{center}
+ここで最後の列は $H\otimes I_4\to\operatorname{Sym}^5H$ の核の次元であり、
+全イデアルの極小自由解消や高次数の生成関係を決定したという意味ではない。
+
+上の二標本では、原多項式代入行列の行列サイズと階数はともに
+\[
+ \begin{aligned}
+ d=2:&\quad29\times15,\quad\operatorname{rank}=15,\\
+ d=3:&\quad58\times35,\quad\operatorname{rank}=35,\\
+ d=4:&\quad97\times70,\quad\operatorname{rank}=65.
+ \end{aligned}
+\]
+である。四次核の厳密な五列基底を構成し、その五入力倍の
+$126\times25$ 行列を作ると階数は二十三となる。
+計算は全て有理数体上の行簡約で行い、得た核基底は原代入行列との積が零であり、
+自由座標への射影が単位行列となることを検査した。
+
+従って、この二標本にはどの線型座標変更・射影中心に関しても非零三次零化式が存在しない。
+スカラー族で用いた「モニック三次式で四次式を割る」方法を、
+非三角族の全域へそのまま適用することはできない。
+さらに三次代入行列の係数は許容母数環上正則なので、
+最大階数三十五を持つ条件は開である。
+従って各型でこの標本を含む非空開集合にも $I_3=0$ が成立する。
+この開集合上の帰結は最大階数条件の開性によるものであり、
+計算が全母数で行われたという意味ではない。
+三次関係が現れる特殊閉集合の決定、全母数の Hilbert 関数、
+二重無限遠根の関係、または実窓の排除は、この検査の結論に含めない。
+
+再現用の
+\path{computations/verify_cubic_cone_genus_two_nontriangular_infinite_sample_hilbert.py}
+は、既存の \texttt{source.model} を用いて二標本を毎回原係数から構成する。
+浮動小数、有限体階数、一般関係枠の特殊化、または保存した核キャッシュは用いない。
