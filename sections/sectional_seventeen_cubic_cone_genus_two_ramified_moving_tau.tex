@@ -1,6 +1,6 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v1
-\section{分岐スカラー模型で残余母数を動かす五切断表示}
+% 2026-12-03 / v2
+\section{残余母数が動く分岐スカラー族の全中心排除}
 \label{sec:f2-ramified-moving-tau}
 
 本節は、節点の共同単純対型および尖点の共同単純点型において、
@@ -202,6 +202,414 @@ $r=1,\tau=T$ とスカラー行列を代入する。
 尖点の式は $\lambda=(T-1)/(2T)$ の代入で得られる。
 \end{proof}
 
+\subsection{入力側の生成元数と非巡回台}
+
+\begin{proposition}[残余母数を動かした全入力側の二生成元上限]
+\label{prop:f2-moving-tau-source-two-generators}
+第\ref{sec:f2-ramified-moving-tau}節の指定スカラー族で、
+節点では $T=\lambda^{-2}$、$\lambda\ne0,\pm1$、
+尖点では $\lambda=(T-1)/(2T)$、$T\ne0,1$ とする。
+全五入力が作用する旧核四切断の生成加群を $\mathsf M$ と書く。
+全ての幾何点 $q\in\mathbb P^4$ に対して
+\[
+       \dim_{k(q)}(\widetilde{\mathsf M}\otimes k(q))\le2
+\]
+である。この主張は、尖点 $T=-1/5$ の $\rho=0$ を含む。
+\end{proposition}
+\begin{proof}
+旧核の生成元を $(\kappa_0,\kappa_1,\kappa_2,\kappa_3)$ とする。
+節点では $(\kappa_0,\kappa_1-2\kappa_2,\kappa_2,\kappa_3-\kappa_2)$、
+尖点では $(\kappa_0,\kappa_1-\kappa_2,\kappa_2,\kappa_3-\kappa_2)$
+へ可逆な定数基底変更を行う。
+適合座標 $(a,b,c,d,e)$ と、節点 $n=T$・尖点 $n=T^2$ を用いる。
+この生成元で、次の四列は全て一次関係である。
+\[
+ R_1=(d,0,0,-c)^{\mathsf t},\qquad
+ R_2=(b,0,(T-1)e,na-e)^{\mathsf t}.
+\]
+節点の残る二列は
+\begin{align*}
+ R_3&=(0,-\lambda^2b,(\lambda-1)d,
+                  \lambda((-\lambda^2+\lambda+1)b+d))^{\mathsf t},\\
+ R_4&=\bigl(-\lambda^2b+\lambda(\lambda+1)c-\lambda^3d,
+      \lambda^3(a+\lambda e),
+      (\lambda-1)(\lambda^3c-(\lambda+1)(\lambda^4-\lambda^2-1)e),
+      a(\lambda^4-\lambda^3-\lambda^2-1)\bigr)^{\mathsf t},
+\end{align*}
+尖点では
+\begin{align*}
+ R_3&=(0,4T^2b,(T-1)d,(T+1)((3T+1)b-d))^{\mathsf t},\\
+ R_4&=\bigl(-4T^3c+(1-9T^2)b+2Td,-4T^3(Ta+e),
+       (T-1)(c-4T(T+1)e),
+       -4T^3(3T+1)a+(T-1)c\bigr)^{\mathsf t}.
+\end{align*}
+原始五入力と旧核四切断への代入により全係数が零になることを確認する。
+
+まず $\mathcal L=[R_1\ R_2\ R_3\ R_4]$ の階数一以下の台を決める。
+$[R_1\ R_2]$ の小行列式から $(T-1)ce=(T-1)de=0$ である。
+$e=0$ とし、$(c,d)\ne(0,0)$ なら、$R_1$ の第二成分は零であるから
+$R_3$ の第二成分より $b=0$ となる。
+$d\ne0$ なら、$R_3$ の第三成分は非零で $R_1$ から独立である。
+従って $d=0,c\ne0$ であるが、今度は $R_4$ の第三成分が非零で $R_1$ から独立となる。
+一方 $e=c=d=0$ なら、$b\ne0$ では $R_2,R_3$ が独立で、
+$b=0$ では $a\ne0$ より $R_2,R_4$ が独立である。
+従って $e=0$ 上には階数一以下の点がない。
+
+残る場合は $e=1,c=d=0$ と規格化できる。
+$R_2$ の第三成分は $T-1\ne0$ なので、
+$R_3$ の第二成分から $b=0$、$R_4$ の第二成分から
+節点 $a=-\lambda$、尖点 $a=-1/T$ を得る。
+この代入の後、$[R_2\ R_4]$ の第三・第四行の小行列式は、それぞれ
+\[
+ -(\lambda-1)^2(\lambda+1)^2(\lambda^2+1),\qquad
+                  4T(T-1)^2(2T+1)
+\]
+である。従って残る可能性は正確に
+\[
+\begin{array}{c|c|c}
+ &\text{母数}&[a:b:c:d:e]\\ \hline
+ \text{節点}&\lambda^2=-1\ (T=-1)&[-\lambda:0:0:0:1]\\
+ \text{尖点}&T=-1/2\ (\lambda=3/2)&[2:0:0:0:1]
+\end{array}
+\]
+となる。
+
+この二つの例外では二次関係を加える。以下の列は、基底変更前の旧核生成元に対する関係である。
+尖点 $T=-1/2$ では
+\begin{align*}
+ Q_1&=\bigl(-(9ab-3ac+4ad-2ce)/8,-a^2/4,
+                 3a(5a-18e)/32,-a(7a+48c)/32\bigr)^{\mathsf t},\\
+ Q_2&=\bigl(-ab,0,a(a+2e)/4,-a(a-4e)/4\bigr)^{\mathsf t}
+\end{align*}
+を用いる。例外点における第二・第三行の小行列式は $-2$ である。
+節点では $i^2=-1$ とし、$\lambda=i$ を考える。
+一次関係 $P=(b,0,a-e,-a-e)^{\mathsf t}$ と二次関係
+\[
+ Q=\bigl(4ab-ac+iad+ice,(1-i)a^2,
+        (1-i)a(a+(-1+i)c-4e),(-3+3i)a^2\bigr)^{\mathsf t}
+\]
+について、$[-i:0:0:0:1]$ における第二・第三行の小行列式も $-2$ となる。
+$\lambda=-i$ は係数の共役で従う。
+従って全ての点で旧核四生成元の関係の階数は二以上である。
+関係行列の余核から $\widetilde{\mathsf M}\otimes k(q)$ への全射があるため、
+その次元は高々二となる。表示した関係が全関係を生成するという主張は必要ない。
+\end{proof}
+
+\paragraph{係数証明書と全母数での検算。}
+\path{computations/cubic_cone_genus_two_ramified_moving_tau_relations.py} は
+原始積の係数行列から全一次関係四本と全二次関係二十四本を再生成する。
+分母を払う係数が許容母数環で単元であること、全原始関係恒等式、
+選んだ最大小行列式と自由座標の非零性を検査する。
+次数一・二の係数行列の階数は $16,36$ で、選んだ小行列式は
+\[
+\begin{array}{c|cc}
+ &\Delta_1&\Delta_2\\ \hline
+ \text{節点}&-\lambda^{16}(\lambda-1)^2(\lambda+1)
+       &2\lambda^{89}(\lambda-1)^8(\lambda+1)^7\\
+ \text{尖点}&-32T^{15}(T-1)^2&-33554432T^{83}(T-1)^8
+\end{array}
+\]
+である。核枠の自由座標の因子も除外済みの $T,T-1$ または
+$\lambda,\lambda-1,\lambda+1$ のみなので、特殊化時の核増大・枠の退化を仮定で除いていない。
+上の短い階数議論と独立に、$e\ne0$、$e=0,c\ne0$、$e=c=0,d\ne0$、
+$e=c=d=0,a\ne0$、最後の $b\ne0$ の五チャートでも二次小行列式を検査する。
+除外因子の逆数を表す変数 $z$ を加えると、最初のチャートのイデアルは
+\[
+ (\lambda^2+1,2z-\lambda,a+\lambda,b),\qquad
+ (2T+1,3z-4,a-2,b)
+\]
+であり、残る四チャートでは単位イデアルである。
+例外点での追加関係と行列式 $-2$ も原始係数から再検算する。
+これは入力側生成元数の証明書であり、普通二次表示・自己双対性・二十印の実在・全次数AS性の認定ではない。
+
+\begin{proposition}[可変残余母数における非巡回台の一様な被覆]
+\label{prop:f2-moving-tau-noncyclic-support}
+必要スカラー軌跡
+\eqref{eq:f2-moving-tau-necessary-scalar} 上で、原始の旧核四切断が
+五入力から生成する加群を $\mathsf M$ とする。
+節点では $T=\lambda^{-2}$、$\lambda\ne0,\pm1$ と表示し、
+尖点では $T\ne0,1$ を母数とする。
+\[
+\begin{array}{c|ccc}
+ &n&\kappa&\nu\\ \hline
+ \text{節点}&\lambda^{-2}&\lambda&-\lambda(\lambda-1)(\lambda^2+1)\\
+ \text{尖点}&T^2&T^{-1}&(2T+1)(T-1)/T^2
+\end{array}
+\]
+と置く。$\rho\ne0$ なら、$\mathsf M$ の非巡回台は
+\begin{gather*}
+ A_0=\{a=c=e=0\},\qquad
+ A_1=\{b+n^2a=d-nc=e=0\},\\
+ P_0=[1:0:0:0:0],\quad P_1=[0:0:0:0:1],\quad
+ P_2=[\beta:0:0:0:1],
+ \qquad \beta=\frac{\sigma}{n\rho}
+\end{gather*}
+の和集合に含まれる。具体的には
+\[
+ \beta=\lambda^2-\lambda+1\quad\text{節点},\qquad
+ \beta=\frac{3(T+1)}{T(5T+1)}\quad\text{尖点}
+\]
+である。$\beta=0$ なら $P_2=P_1$ とし、この衝突を除外しない。
+
+残る尖点 $T=-1/5,\lambda=3$ では、非巡回台は
+\[
+              A_0\cup A_1\cup\mathcal C\cup\{P_1\},
+              \qquad \mathcal C=\{c=d=e=0\}
+\]
+に含まれる。$A_0,A_1$ はねじれの二直線であり、$\mathcal C$ はそれぞれと一点で交わる。
+
+従って任意の有限四入力射影について、非巡回台の像上での三次式の消滅は
+高々十一条件である。また、その像を含む非零二次式が存在する。
+これらは全許容母数と全ての幾何学的点にわたる主張である。
+\end{proposition}
+\begin{proof}
+一つ前の命題の原始関係行列を $L,N$ とする。
+$\mathsf M$ の非巡回点では $\operatorname{rank}[L\ N]\le2$ なので、
+まず $L$ の三次小行列式による必要条件を求める。
+これは表示した関係列が全次数の関係を生成することを仮定しない。
+\[
+ q=a+\kappa e,\qquad h=c-d/n,\qquad
+ k=c^2-cd/n-\nu de
+\]
+と略記する。原始関係の係数から、次の多項式のイデアル所属が得られる。
+\[
+\begin{array}{c|l}
+e=1&b^2,\;cq,\;dq,\;k\\
+e=0&abh,\;adh,\;cdh,\;b(nad+bc),\;d(nad+bc).
+\end{array}
+\]
+各行のイデアルは、そのアフィン制限での $L$ の全三次小行列式のイデアルである。
+節点では $\lambda(\lambda-1)(\lambda+1)$、尖点では $T(T-1)$ だけを局所化している。
+従って、ここでは $\rho$ や $\nu$ の非消滅を使わない。
+
+$e\ne0$ では $b=0$ である。$q\ne0$ なら $c=d=0$、
+$q=0$ ならさらに $k=0$ となる。
+$e=0$ で $h=0$ なら、$c=0$ の場合は $d=0$、
+$c\ne0$ の場合は $d=nc\ne0$ と $b=-n^2a$ を得る。
+$h\ne0$ では $ab=ad=cd=0$ である。
+$a\ne0$ なら $b=d=0$、$a=0,c=0$ なら $A_0$ に入る。
+残る $a=0,c\ne0$ では $d=0$ と $b^2c=0$ から $b=0$ である。
+以上より、階数二以下の台は次の六曲線で覆われる。
+\[
+\begin{array}{c|l}
+ A_0&a=c=e=0\\
+ A_1&b=-n^2a,\ d=nc,\ e=0\\
+ \mathcal C&c=d=e=0\\
+ \mathcal D&b=d=e=0\\
+ \mathcal E&b=c=d=0\\
+ \mathcal K&b=0,\ q=0,\ k=0.
+\end{array}
+\]
+
+各曲線上で、$L$ の二列と $N$ の一列から取った三次小行列式の
+イデアルを $J$ と書く。これらの行列式は入力座標では四次式である。
+原始関係から次の所属を得る。
+\[
+\begin{array}{c|c|l}
+\text{曲線}&J\text{ に属する式}&\text{追加する非消滅条件}\\ \hline
+\mathcal C&ab^2(n^2a+b)&\rho\ne0\\
+\mathcal D&c^4&\text{なし}\\
+\mathcal E&ae^2(n\rho a-\sigma e)&\text{なし}\\
+\mathcal K&e^4&\nu\ne0.
+\end{array}
+\]
+$\mathcal K$ の行では、その二次方程式もイデアルに加えている。
+節点の $\mathcal C$ の計算には追加の局所化は不要である。
+尖点の $\mathcal C$ では $5T+1$、$\mathcal K$ ではそれぞれ
+$\lambda^2+1$ または $2T+1$ のみを追加している。
+この表の $\mathcal E$ では $\sigma$ を割っておらず、$\beta=0$ も保っている。
+
+$\rho\nu\ne0$ のとき、$\mathcal C$ の残余は $A_0,A_1,P_0$、
+$\mathcal D$ の残余は $P_0$、$\mathcal E$ の残余は $P_0,P_1,P_2$ に含まれる。
+$\mathcal K$ では $e=0$ より $a=b=0$ と $c(c-d/n)=0$ を得るので、
+残余は $A_0\cup A_1$ に含まれる。
+
+$\nu=0$ となる許容母数は、節点の $\lambda=\pm\sqrt{-1}$ と尖点の $T=-1/2$ だけである。
+これらの $\mathcal K\cap\{e=1\}$ では、同じ三次小行列式と二次方程式の
+イデアルの Gr\"obner 基底は $c,d$ となる。
+従って残る一点は $[-\kappa:0:0:0:1]$ だけである。
+この母数では $\beta=-\kappa$ だから、これは既に $P_2$ である。
+節点の負の平方根は、全係数が有理数であることから共役で同じ検算を得る。
+
+$\rho=0$ となる尖点 $T=-1/5$ では $\sigma\ne0$ と $\nu\ne0$ である。
+$\mathcal E$ の所属式は非零定数倍の $ae^3$ となり、$P_0,P_1$ だけを残す。
+$\mathcal D$ と $\mathcal K$ の上の計算はそのまま有効である。
+$\mathcal C$ は全体を被覆に残す。この直線上では
+$L$ の三次小行列式と、ここで使った $[L\ N]$ の混合小行列式が全て零となることも確認できるが、
+それだけから $\mathsf M$ の非巡回台との等号は主張しない。
+$P_0\in\mathcal C$ なので、この場合の被覆は主張の四成分となる。
+
+最後に $\rho\ne0$ の被覆について、三次条件数は $4+4+3=11$ 以下、
+二次条件数は $3+3+3=9$ 以下である。
+$\rho=0$ の三直線は二つの交点を持つ鎖をなし、
+その上の二次式の制限空間は高々 $3+3+3-2=7$ 次元である。
+$P_1$ を加えても八条件以下で、十次元の二次式空間に非零元が残る。
+三次の場合も $4+4+4-2+1=11$ 条件以下である。
+射影後の線の交わりや点の衝突は条件数を増やさない。
+同じことは、射影先の式を被覆へ引き戻して制限空間の次元を数えることで直接従う。
+\end{proof}
+
+\paragraph{一様なイデアル所属の再現。}
+\path{computations/verify_cubic_cone_genus_two_ramified_moving_tau_support.py}
+は上の $L,N$ を原始入力から再生成する。
+母数を有理函数体の係数へ吸収せず、多項式変数のまま扱い、
+各表の非消滅積を $u$ として新変数 $z$ と方程式 $zu-1$ を加えた
+有理数体上のイデアル所属を検査する。
+これにより、表示していない分母の零集合を落とさずに全許容母数を扱う。
+$\nu=0$ の二つの型と $\rho=0$ の尖点も元の関係列から個別に再計算する。
+これは厳密計算を伴う証明であり、有限個の標本からの外挿や形式証明器による検証ではない。
+
+\subsection{四次関係と例外母数の第二三次式}
+
+\begin{proposition}[全許容母数での四次関係の独立性]
+\label{prop:f2-moving-tau-quartics}
+必要スカラー条件\eqref{eq:f2-moving-tau-necessary-scalar}の下で、
+第\ref{sec:f2-ramified-quadric-remainders}節の式に本節の
+$(n,\rho,\sigma,\eta,\zeta)$ を代入して四次式 $G_0,\ldots,G_3$ を定める。
+これらは原始五入力上で零となり、$FS_1$ を法として独立である。
+$\rho\ne0$ かつ $F(C)\ne0$ なら、中心 $C$ における
+四つの二次余りは、係数空間の次元が正確に三となる一次関係を持つ。
+この最後の結論は二次余り自身の独立性を仮定していない。
+\end{proposition}
+\begin{proof}
+同節と同じく
+\[
+ \ell=n\rho a-\sigma e,\quad
+ H=(2na-\eta e)d+\rho be,\quad J=e\ell
+\]
+とする。$K$ は式\eqref{eq:f2-moving-tau-reduced-h}のものを使う。
+三次式の函数体で $v=c/d$ とすると、四次式は順に
+\[
+ d\mathcal H,\quad dv\mathcal H,\quad dv^2\mathcal H,
+                         (\rho bv-\ell)\mathcal H
+\]
+である。原始五入力は $F=\mathcal H=0$ を満たし、
+$b,d$ は原始入力上で零多項式ではないので、分母を払った恒等式から $G_i=0$ を得る。
+
+行順を $(aF,bF,cF,dF,eF,G_0,G_1,G_2,G_3)$ とする係数行列を取る。
+最初の五つの単項式列を
+\[
+                 abc^2,\ b^2c^2,\ bc^3,\ ad^3,\ ad^2e
+\]
+とすると、上五行の対応部分は単位行列となる。
+残る四列と9行9列の小行列式は次の通りである。
+\[
+\begin{array}{c|c|c}
+ &\text{残る四列}&\text{小行列式}\\ \hline
+ \rho\ne0&b^2ce,\ a^2cd,\ a^2c^2,\ a^3d&-n^7\rho^2\\
+ \rho=0&d^2e^2,\ a^2cd,\ a^2c^2,\ a^2de&n^6\sigma\zeta
+\end{array}
+\]
+前者では $n\rho\ne0$ であり、$\sigma\ne0$ は不要である。
+後者が必要軌跡に現れるのは尖点 $T=-1/5$ だけで、その定数は
+\begin{equation}\label{eq:f2-moving-tau-rho-zero-constants}
+ (n,\rho,\sigma,\eta,\zeta)
+       =\left(\frac1{25},0,\frac{72}{125},-\frac25,\frac1{25}\right).
+\end{equation}
+従って後者も非零であり、独立性が全母数で従う。
+
+式\eqref{eq:f2-ramified-quartic-five-syzygies}の行列 $\mathcal A$ について、
+全五定数を独立な不定元として
+\[
+ \mathcal A\begin{pmatrix}G_0\\G_1\\G_2\\G_3\end{pmatrix}
+  =F\begin{pmatrix}-H\\K\\-J\\\rho K-\ell(2na-\eta e)\\0\end{pmatrix}
+\]
+が成り立つ。
+命題\ref{prop:f2-ramified-remainder-odd-syzygy}の証明はこの恒等式だけを使い、
+その係数行列の三次小行列式は $\rho c(C)^3$ と $-\rho d(C)^3$ である。
+$F(C)\ne0$ より $(c(C),d(C))\ne(0,0)$ で、$n\rho\ne0$ より
+$(\ell,b,c,d)$ は独立である。
+従って同じ証明がそのまま適用され、係数階数は正確に三となる。
+\end{proof}
+
+\begin{proposition}[例外母数の独立な二三次零化式]
+\label{prop:f2-moving-tau-rho-zero-second-cubic}
+尖点 $T=-1/5,\lambda=3$ では、$F=ad^2+bc^2$ に加えて
+\[
+ P=dK-\sigma be^2+bc(2na-\eta e)
+\]
+が $\mathsf M$ を零化する。これら二つの三次式は独立であり、具体的には
+\begin{equation}\label{eq:f2-moving-tau-extra-cubic}
+ 625P=a^2d+50abc-625abd+10ade+250bce-360be^2+25de^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\rho=0$ では式\eqref{eq:f2-moving-tau-reduced-h}の
+$\mathcal H$ が $v$ を含まない三次多項式 $P$ となる。
+従って $P$ は原始五入力上で恒等的に零であり、その入力からの生成加群を零化する。
+式\eqref{eq:f2-moving-tau-rho-zero-constants}の代入で明示式を得る。
+$a^2d$ の係数は $P$ では $1/625$、$F$ では零なので独立である。
+ここでは $\rho$ を割って特殊化していない。
+\end{proof}
+
+\subsection{動く母数の全中心排除}
+
+\begin{theorem}[残余母数が動く分岐スカラー族の全排除]
+\label{thm:f2-ramified-moving-tau-uniform-exclusion}
+二重中心の母数 $r=1$、分岐鉛筆 $\Lambda=\langle U^2,V^2\rangle$、
+$\mathbb F_2$ 母線座標での残余二根 $U/V=0,1$ を固定する。
+残余母数は任意の有限 $T\ne0,1$ とする。
+節点の全スカラー接合 $G=\lambda I$、$\lambda\ne0$、および
+尖点の全スカラー接合 $A_{\mathrm{joint}}=\lambda I$ は、
+どの四入力中心でも、被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+尖点の $T=-1/5$、$-1/2$、$-1$、および節点の $T=-1$ も含む。
+\end{theorem}
+\begin{proof}
+実窓が存在すると仮定する。
+系\ref{cor:f2-ramified-moving-tau-residue-values}により、
+母数は式\eqref{eq:f2-moving-tau-necessary-scalar}に限られる。
+定理\ref{thm:f2-five-linear-relations-invertible-centre}と補題\ref{lem:f2-five-one-centre-module-identification}により、
+実中心 $C$ の四入力環 $R$ 上で、固定生成加群 $\mathsf M$ は
+\[
+             0\longrightarrow R(-2)^4\xrightarrow{N}R^4
+                    \longrightarrow\mathsf M\longrightarrow0
+\]
+という完全表示を持つ。さらに $S=R[z]$ の第五入力も同じ加群に作用し、
+一次関係は $zI-B$ に規格化できる。
+実窓の反対二次行列とこの表示は左右の定数可逆変換で結ばれる。
+従って被約二十印 $Z$ では $\operatorname{rank}N(p)=1$ であり、
+各 $E_p$ の次元は三、三次評価 $R_3\to H^0(Z,\mathcal O_Z(3))$ は同型である。
+階数零点がないことには、実窓の十成分が全二次式を張ることを使う。
+
+命題\ref{prop:f2-moving-tau-source-two-generators}により、
+入力側の全点で生成元数は高々二である。
+命題\ref{prop:f2-moving-tau-noncyclic-support}から、
+非巡回台の射影は非零二次式の零集合に含まれる。
+従って命題\ref{prop:cubic-annihilator-centre-evaluation}が適用できる。
+特に $F(C)\ne0$ である。
+
+$\rho=0$ なら、命題\ref{prop:f2-moving-tau-rho-zero-second-cubic}により
+三次零化空間は二次元以上となる。
+これは同じ中心評価命題の単射性に反する。
+この場合の非巡回台には追加の直線があるが、二次曲面に含まれるという
+必要な条件は命題\ref{prop:f2-moving-tau-noncyclic-support}で別に確認している。
+
+以下 $\rho\ne0$ とする。
+整な反対八次が $\mathsf M$ の $R$ 上の支持なので、
+$\operatorname{Ann}_R\mathsf M$ に零でない四次式はない。
+命題\ref{prop:f2-moving-tau-quartics}の四次式を中心方向について $F$ で割り、
+その二次余り係数を $Q_0,\ldots,Q_3\in R_2$ とする。
+系\ref{cor:quadratic-remainders-window-independent}により、四本は独立である。
+同命題の階数三の一次関係と補題\ref{lem:four-quadrics-odd-rank-syzygy}から、
+四本に共通因子はない。
+命題\ref{prop:four-quadrics-cubic-growth}によりその一次倍の次元は十二以上である。
+
+非巡回台を避ける階数一印では、
+補題\ref{lem:f2-ramified-cyclic-fibre-remainder}の証明をこの完全表示に適用して
+$Q_i=0$ を得る。この補題の証明に固定母数や自己双対表示の明示的輸送は不要であり、
+全二次表示・$\dim E_p=3$・巡回性・$F(C)\ne0$ だけを使っている。
+一方、非巡回台の像は二直線と高々三点で覆われ、
+三次式へ高々十一個の条件しか課さない。
+従って十二次元以上の $R_1\langle Q_0,Q_1,Q_2,Q_3\rangle$ に
+全ての二十印で消える非零三次式があり、三次評価の単射性に反する。
+これで全ての母数と実中心が排除される。
+\end{proof}
+
+この証明は実窓の存在を仮定して必要な加群表示を使い、
+任意の五切断データの自己双対性や普通二次表示を無条件には認定しない。
+射影二次余りの全中心にわたる階数一定性も用いない。
+固定された $T=2$ の定理は上の一様定理の特殊例となる。
+
 \paragraph{固定模型との一致と主張の範囲。}
 $T=2$ とすると、全ての $\lambda$ で五切断は固定模型の
 \texttt{input\_chart} と同じ順序で係数ごとに一致する。
@@ -214,14 +622,20 @@ $T=2$ とすると、全ての $\lambda$ で五切断は固定模型の
 命題 \ref{prop:f2-ramified-moving-tau-five-inputs} は、指定した原始線型条件の全解を与える。
 一般の共同行列、動く二重中心、任意の残余根、同母数 $T=1$、
 共同母数と衝突する $T=0$、または $T=\infty$ の被覆を与えるものではない。
-表示された各超平面の自由性、整八次性、自己双対性の十分条件、
-二十印、全中心の排除、四窓および全次数AS条件は別の証明義務として残る。
+本節の一様定理は、この指定部分族の全四入力中心を実窓の必要条件によって排除する。
+任意の五切断系の自己双対性の十分条件、一般の共同データの被覆、
+他の中心型、四窓および全次数AS条件の完全決定は別の問題として残る。
 
 \paragraph{再現。}
 \path{computations/cubic_cone_genus_two_ramified_moving_tau.py} は
 五条件の非零小行列式、五切断枠、二つのジェット像、残余単純根、
 原始入力上の $F,\mathcal H$、$T=2$ の全係数一致、
 固定定数との一致、および必要軌跡上の $\rho$ を厳密に検査する。
+全関係枠と二生成元上限、非巡回台、四次関係と例外三次式の検算は、
+次の後続三コマンドでそれぞれ再生成する。
 \begin{verbatim}
 python computations/cubic_cone_genus_two_ramified_moving_tau.py
+python computations/cubic_cone_genus_two_ramified_moving_tau_relations.py
+python computations/verify_cubic_cone_genus_two_ramified_moving_tau_support.py
+python computations/verify_cubic_cone_genus_two_ramified_moving_quartics.py
 \end{verbatim}

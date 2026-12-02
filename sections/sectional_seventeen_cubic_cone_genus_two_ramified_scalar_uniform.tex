@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v1
+% 2026-12-03 / v2
 \subsection{一次余りの障害と分岐スカラー族の全中心排除}
 \label{sec:f2-ramified-scalar-uniform}
 
@@ -54,9 +54,69 @@ $w+B(p)/A(p)$ でさらに割っても加群は変わらない。
 射影の平坦性や支持上の局所自由性を仮定していない。
 \end{proof}
 
+\begin{proposition}[三次零化式の中心評価の単射性]
+\label{prop:cubic-annihilator-centre-evaluation}
+前補題の設定で $m=2$ とする。
+射影先の被約二十点 $Z\subset\mathbb P^3$ について、三次評価
+$R_3\to H^0(Z,\mathcal O_Z(3))$ が単射であり、各 $p\in Z$ で
+\[
+ E_p=(\pi_*\widetilde{\mathsf M})\otimes k(p),\qquad \dim_k E_p=3
+\]
+と仮定する。
+$\widetilde{\mathsf M}$ が局所的に一生成元で生成されない点の集合を $D$ とし、
+その像 $\pi(D)$ が零でない二次式 $Q\in R_2$ の零集合に含まれるとする。
+このとき、中心 $C=[0:0:0:0:1]$ における評価
+\[
+       \operatorname{Ann}_S(\mathsf M)_3\longrightarrow k,
+                         \qquad A\longmapsto A(C)
+\]
+は単射である。従って三次零化式の空間は高々一次元であり、
+零でない三次零化式 $F$ は必ず $F(C)\ne0$ を満たす。
+\end{proposition}
+\begin{proof}
+$A(C)=0$ となる零でない三次零化式があると仮定し、
+\[
+              A=\ell(x)z^2+q(x)z+r(x),
+        \qquad \ell\in R_1,\ q\in R_2,\ r\in R_3
+\]
+と書く。
+$p\in Z\setminus\pi(D)$ では、有限 $k[z]$ 加群 $E_p$ の各局所成分は巡回である。
+異なる支持点の極大イデアルは互いに素なので、中国剰余定理により $E_p$ 全体も巡回となる。
+$\dim E_p=3$ だから、非零な次数二以下の多項式は $E_p$ を零化できない。
+従って $\ell(p)=q(p)=r(p)=0$ である。
+ここで各点の近傍で非零な一次座標によって非斉次化しており、
+係数の消滅は斉次座標の選択によらない。
+
+$\ell\ne0$ なら、非零三次式 $\ell Q$ は
+$Z\setminus\pi(D)$ では $\ell$ によって、残る点では $Q$ によって消える。
+これは三次評価の単射性に反する。
+従って $\ell=0$ である。
+$q\ne0$ なら、補題\ref{lem:linear-annihilator-fibre-bound}により
+$q$ は $Z$ の全点で零になる。
+任意の非零一次式 $h$ に対する $hq\ne0$ も三次評価の単射性に反する。
+よって $q=0$ である。
+最後に $A=r$ は $E_p$ を零化するスカラーとして作用するため、
+$\dim E_p=3>0$ から全ての $p\in Z$ で $r(p)=0$ となる。
+再び三次評価に反し、結論を得る。
+支持上の平坦性、局所自由性、または射影ファイバーの被約性は用いていない。
+\end{proof}
+
+\begin{corollary}[二直線と三点の場合]
+\label{cor:two-lines-three-points-cubic-annihilator}
+前命題で $D$ が二直線と高々三点の和集合に含まれるなら、
+$\pi(D)$ を含む非零二次式が存在する。
+従って前命題の結論が成立する。
+\end{corollary}
+\begin{proof}
+各直線の像は直線または点であり、二次式の制限条件は高々三個である。
+孤立三点の条件を合わせても高々九個である。
+$\dim R_2=10$ なので、これらの条件を満たす非零二次式がある。
+点や直線の像が重なれば条件数は減るため、一般位置の仮定は不要である。
+\end{proof}
+
 \begin{corollary}[二生成元上限が強制する二次余りの独立性]
 \label{cor:quadratic-remainders-window-independent}
-前補題で $m=2$ とし、$\mathsf M$ が $R$ 上で全二次表示
+補題\ref{lem:linear-annihilator-fibre-bound}で $m=2$ とし、$\mathsf M$ が $R$ 上で全二次表示
 \[
        R(-2)^4\xrightarrow{N}R^4\longrightarrow\mathsf M\longrightarrow0
 \]
@@ -87,7 +147,7 @@ $B\in\operatorname{Ann}_R(\mathsf M)_4$ を得て矛盾する。
                          \dim_k E_p=4-\operatorname{rank}N(p)=3
 \]
 となる。
-前補題を $m=2$ で適用すると $A(p)=0$ である。
+補題\ref{lem:linear-annihilator-fibre-bound}を $m=2$ で適用すると $A(p)=0$ である。
 $Z$ は被約なので、$A$ の $Z$ への制限は零であり、三次評価の単射性に反する。
 従って四つの二次余りは独立である。
 \end{proof}

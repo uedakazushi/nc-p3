@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1341,
+  "version": 1342,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14976,6 +14976,37 @@
         "computations/cubic_cone_genus_two_ramified_moving_tau.py"
       ],
       "limits": "Use the precise fixed-data or explicit moving-tau subfamily scope; complete classification remains open."
+    },
+    {
+      "id": "cubic_annihilator_centre_evaluation",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
+      "labels": [
+        "prop:cubic-annihilator-centre-evaluation",
+        "cor:two-lines-three-points-cubic-annihilator"
+      ],
+      "statement": "Source fibre dimension at most2 and projected noncyclic support on a quadric force centre evaluation on cubic annihilators to be injective in the presence of cubic-independent20 marks with projected fibre dimension3.",
+      "verification": [],
+      "limits": "No flatness, source local freeness or reduced projection fibres are assumed; mark scheme is reduced."
+    },
+    {
+      "id": "ramified_moving_tau_uniform_exclusion",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ramified_moving_tau.tex",
+      "labels": [
+        "prop:f2-moving-tau-source-two-generators",
+        "prop:f2-moving-tau-noncyclic-support",
+        "prop:f2-moving-tau-quartics",
+        "prop:f2-moving-tau-rho-zero-second-cubic",
+        "thm:f2-ramified-moving-tau-uniform-exclusion"
+      ],
+      "statement": "r=1、有限tau=T!=0,1、F2残根0/1、分岐鉛筆<U²,V²>の節点・尖点スカラー族を、全lambda・全四入力中心で排除した。全母数の原始関係枠と二生成元上限、非巡回台の一様被覆を用いる。非巡回像が二次曲面に含まれると三次零化式の中心評価は単射となる。rho!=0では四次関係と奇数階数の一次関係から二十印に矛盾し、cuspT=-1/5では独立な第二三次式が矛盾を与える。追加の非巡回直線と、nodeT=-1/cuspT=-1/2の例外も処理した。",
+      "verification": [
+        "computations/cubic_cone_genus_two_ramified_moving_tau_relations.py",
+        "computations/verify_cubic_cone_genus_two_ramified_moving_tau_support.py",
+        "computations/verify_cubic_cone_genus_two_ramified_moving_quartics.py"
+      ],
+      "limits": "r1, finite T!=0,1, F2 roots0/1 and ramified scalar gluing only; general gluing and root positions, infinity and all-degree AS classification remain."
     }
   ],
   "document_paths": {
@@ -15126,25 +15157,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1904ea7908a512bbb48bd3737e7abdbdf56d7569",
+  "reviewed_source_commit": "010f771eefc13d28b2f0254525e55f7ef19732d9",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "fixed_ramified_scalar_all_centres_excluded_moving_tau_model_verified",
+    "status": "moving_tau_scalar_all_centres_excluded_general_residual_roots_next",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "On the verified moving-tau scalar family, construct ordinary/self-dual presentations along node T=lambda^-2 (lambda!=0,+/-1) and cusp lambda=(T-1)/(2T). Prove source generator bound and noncyclic support uniformly, retaining cusp T=-1/5 where rho=0 and any frame-degeneracy values. Reuse the linear-annihilator lemma rather than imposing global quadratic-remainder rank constancy. Fixed tau2 scalar families are fully excluded and must not be re-explored.",
+    "immediate_next_action": "Move residual roots to J,J+1 without excluding J=-1/2. Derive an exact H5 frame and determine all cubic-annihilator strata; then extend the source generator and noncyclic-support bounds beyond the aligned-root locus. Fixed r1,F2 roots0/1 scalar families are excluded for every finite T!=0,1 and must not be re-explored.",
     "read_first": [
       "sections/sectional_seventeen_cubic_cone_genus_two_ramified_moving_tau.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_noncyclic.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_quadric_remainders.tex",
-      "computations/cubic_cone_genus_two_ramified_moving_tau.py"
+      "computations/cubic_cone_genus_two_ramified_moving_tau.py",
+      "computations/cubic_cone_genus_two_ramified_moving_tau_relations.py",
+      "computations/verify_cubic_cone_genus_two_ramified_moving_tau_support.py"
     ],
-    "known_obstruction": "r=1,tau=2,F2残根0/1,Lambda=<u²,1>の節点・尖点スカラー接合を全lambda・全四入力中心で排除した。留数で二つの必要scalar値へ絞り、非巡回台の二直線と三点、全sourceでmu<=2、奇数rank一次syzygy、一次余り障害を使う。Q独立なら三次倍dim>=12と例外条件<=11、Q従属なら非零cubic係数が全20印を消し、両場合が三次評価同型に反する。 次はtau=T!=0,1の明示scalar部分族。正確H5・共通F/h・T2係数一致を証明済み。node lambda²T=1/cusp2lambda=1−1/T上のordinary自己双対性・mu<=2・非巡回台と全中心障害を調べる。cuspT=-1/5,lambda3でrho0を保持する。固定族の全中心Q独立性や巨大d1 Groebner計算は必要なく再探索しない。一般共同data、動くr/残根、tau=rの非同次s、無限遠と他の中心型、四窓と全次数ASは残る。",
-    "state_of_claim": "Fixed ramified scalar all-centre exclusion proved, with root and two independent AI proof audits and exact source-fibre/cubic-quartic certificate regeneration. Moving-tau H5 model verified but no general-tau all-centre or AS existence claim. No formal proof or confirmed novelty.",
+    "known_obstruction": "r=1、有限tau=T!=0,1、F2残根0/1、分岐鉛筆<U²,V²>の節点・尖点スカラー族を、全lambda・全四入力中心で排除した。全母数の原始関係枠と二生成元上限、非巡回台の一様被覆を用いる。非巡回像が二次曲面に含まれると三次零化式の中心評価は単射となる。rho!=0では四次関係と奇数階数の一次関係から二十印に矛盾し、cuspT=-1/5では独立な第二三次式が矛盾を与える。追加の非巡回直線と、nodeT=-1/cuspT=-1/2の例外も処理した。 次は残余根をJ,J+1へ動かし、全J（J=-1/2を含む）の五切断と三次零化空間を確定する。その後、非巡回台・生成元数の障害を可変Jへ拡張する。一般共同data、動くr、同母数の非同次s、無限遠と他の中心型、四窓と全次数ASは残る。",
+    "state_of_claim": "Moving-tau all-centre exclusion proved in the specified r1,F2 roots0/1 scalar chart, including all exceptional parameters; root exact regeneration and independent AI proof audit. No full AS classification, formal verification or confirmed novelty.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
