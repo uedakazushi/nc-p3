@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1316,
+  "version": 1317,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13920,7 +13920,18 @@
       "proof": "sections/sectional_seventeen_cubic_cone_genus_two_hyperelliptic_balance.tex",
       "verification": [],
       "verification_scope": "Root and an independent agent reviewed the exact node/cusp conductor in the existing contact theorem, proximity inequality, double-centre fibre, bicanonical multiplication on genus2, fixed base divisor and signed-divisor support argument; no computational or formal proof is claimed.",
-      "limits": "An additional no-base-centre condition along singular ruling lifts is essential. This is a necessary condition, not an exclusion or realization. Four centres on one parameter, centres sharing the double-centre parameter and base centres on singular rulings remain open. Effectivity of R is not asserted."
+      "limits": "The additional no-base-centre condition along singular ruling lifts is essential. This theorem gives necessary full-fibre conditions, not existence. Local clusters and effectivity of R are proved separately in the current vertical-clusters theorem. Free input systems, symmetric quadratic lifts and base centres on singular rulings remain open."
+    },
+    {
+      "id": "sectional_seventeen_cubic_cone_genus_two_vertical_clusters",
+      "status": "proved_under_stated_hypotheses_with_independent_audit_and_exact_combinatorial_control",
+      "statement": "In the singular-ruling-basepoint-free cone r2g2 subbranch, the full-fibre and vertical-nef conditions leave exactly two local proximity types for N=2 and two for N=4, up to ordering independent blowups. At the double-centre parameter the root is the double exceptional curve; its attached degree0 old ruling cannot be blown up and the root contributes zero to the simple exceptional sum. Tracking all fibre multiplicities and exceptional coefficients makes R effective. Geometrically the intersection type and intersection-chain type at the double-centre parameter are excluded: a unique doubled terminal would give an old cusp, and the fixed-column normal differential forces the graph differential to vanish. Hence the general old curve has an ordinary node at its double centre. With no simple centre at that parameter the double exceptional image is a smooth conic; otherwise the two positive terminal images are distinct intersecting lines.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_clusters.py"
+      ],
+      "verification_scope": "Root and independent reviewers checked all blowup cases, SNC supports, prohibited degree0 attachment points, actual coefficients including the double-root distinction, and the fixed-column differential argument. An independently written exact integer enumeration was run by its author and root; it verifies local proximity types and R coefficients only.",
+      "limits": "The two combinatorial types at a double root are further reduced by the geometric corollary. No freedom or global realization of an input system, symmetric quadratic lift, finite AS family or complete classification is proved. The singular-direction base-centre branches are outside this result."
     }
   ],
   "document_paths": {
@@ -14017,27 +14028,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "b1673b592bef82c64557edd436acf2679d01b7d3",
+  "reviewed_source_commit": "1dc76bbfb8abde1f1faa614bd244b08bf96ff2c3",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "six_cubic_profiles_after_all_cone_input_line_exclusions",
+    "status": "six_cubic_profiles_with_genus_two_local_cluster_atlas",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For cone r=2,g=2 with singular-direction ruling lifts free of input centres, start from B4=pi_C*Z and the signed divisor R=pi*Z-sum(e_i), whose nonzero components all have H-degree0. In the2+2 split, two simple centres at a parameter different from the double-centre parameter lie on successive strict transforms of that old ruling. Now expand R in strict-transform exceptional components for four centres on one parameter and for simple centres sharing the unique double-centre parameter; combine nonzero coefficients with H-degree0 and proximity inequalities. Do not assume R is effective or omit predecessor exceptionals. Separately treat base centres on singular rulings using the exact node/cusp defect. Keep noncone r2g2 and both g3 distributions available for a switch, and continue the all-degree certification work in parallel.",
+    "immediate_next_action": "For cone r2g2 with singular-direction ruling lifts free of base centres, use the vertical-clusters theorem: two local types for N2/N4, effective R, and only the split type at the unique ordinary double centre. For each permitted cluster, write the linear conditions on H0(F3,2P+f) imposed by one proper double and four simple infinitely-near centres. Simultaneously impose equality of the two ruling input maps at nodal directions, or vanishing of the old kernel-direction projective differential at a cuspidal direction. Check whether a basepoint-free four-dimensional input subspace with integral birational octic image exists, then impose the symmetric quadratic-kernel relation. Preserve the double-exceptional smooth-conic/distinct-terminal-lines requirement. Treat singular-ruling base centres separately; keep the other five profiles and all-degree certificate work available.",
     "read_first": [
+      "sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_hyperelliptic_balance.tex",
-      "sections/sectional_seventeen_cubic_cone_two_vertex_conductor.tex",
-      "sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex",
       "sections/sectional_seventeen_rational_cubic_cone_conductor_contact.tex",
-      "sections/sectional_seventeen_cubic_scroll_quadratic_ruling_branch_centre.tex",
-      "sections/sectional_seventeen_rational_cubic_cone_simple_balance.tex",
-      "sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex"
+      "sections/sectional_seventeen_birational_cubic_systems.tex",
+      "sections/sectional_seventeen_fixed_column_reduced_line.tex"
     ],
-    "known_obstruction": "All cone r1g0 subcases are excluded. In cone r2g2 the no-base-centre singular-ruling branch now forces full hyperelliptic fibres, not just even centre counts. The signed divisor R has contracted support but is not known effective; proximity to the unique double centre and four-centre same-parameter clusters require explicit exceptional coefficients. With base centres on singular rulings the graph conductor need not be the full pullback of the direction conductor, so this new lemma cannot be copied. The six numerical rows are not realized AS families.",
-    "state_of_claim": "General audited proofs exclude the entire cone input-line row. Six necessary numerical profiles remain. Within cone r2g2, the no-base-centre singular-ruling subbranch has the proved complete-hyperelliptic-fibre and contracted-support condition, plus the distinct-parameter two-centre corollary. No new AS family, full classification, formal verification or novelty confirmation is established.",
+    "known_obstruction": "The cone r1g0 row is fully excluded. In the remaining cone r2g2 no-base-centre singular-ruling subbranch, even centre counts alone are insufficient: full fibres, the two-type proximity atlas, R>=0 and an ordinary double centre with separated input branches are necessary. The unique-terminal intersection configurations at the double-centre parameter are impossible by the fixed-column normal differential. Local admissibility does not provide a free global input system, symmetric matrix or AS window. With base centres on singular rulings the conductor identification used here changes.",
+    "state_of_claim": "Six necessary numerical profiles remain before realization. The cone r2g2 subbranch specified above has audited full-fibre and local-cluster theorems, an exact combinatorial control, and an audited ordinary-node corollary. No further numerical row is excluded, no new AS family is constructed, and full classification/formal verification/novelty confirmation remain open.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [

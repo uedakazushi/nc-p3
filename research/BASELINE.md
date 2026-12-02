@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v40
+# 依存・一次文献・証明位置 — 2026-12-02 / v41
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -72,6 +72,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 `sections/sectional_seventeen_cubic_cone_two_vertex_conductor.tex` は二頂点中心型を全排除する。有限双対の零因子を、一般入力平面の有限Gorensteinグラフの正規化導手と各枝上で同定する。O(2)⊕O(6)上の二次式の第二水平切断を排除してD0=2C0+π*Z4を得る。頂点二枝だけでは通常節点の指数1となるので、少なくとも一本の頂点母線がDを覆い、三枝Gorensteinのδ≥3からQのサイクルは4Dまたは3D+A。固定列定理のDVRへの引戻しでh_Dの重複度を保ち、鉛筆次数≤5を得る。残余Aは特異方向導手に由来し、node/cuspの長さ2因子で母線射が定値となる。三点因子の長さ3補正と印数の上限で結ぶ。直接依存は前記の有限双対、`sectional_seven_kernel_lower_bound.tex` のGorensteinグラフ、固定列定理、`sectional_seventeen_cubic_cone_one_vertex_exclusion.tex` の非被約導手部分因子、階数一曲線次数上界と平面・直線の印数上界である。rootと独立担当は導手同定・局所枝・重複度・恒等共点・長さ3補正を論理監査した。計算標本や形式化に依存する証明ではない。共通根となる無限近中心の局所例を本文に保持し、全hが割り切るという過大な結論は使わない。錐の母線次数1全体が排除され、数値上界は六行となる。各行の実現、全分類、新規性は未確定。既存の`verify_sectional_seventeen_nonnormal_cubic_no_two_double.py` は数値表の更新だけを検算し、幾何学的排除の証明ではない。
 
 `sections/sectional_seventeen_cubic_cone_genus_two_hyperelliptic_balance.tex` は、錐のr=2,g=2で特異方向の持上げ母線に基点がない部分枝に限る。直接依存`sectional_seventeen_rational_cubic_cone_conductor_contact.tex`第3項の局所計算からΓ_Yが滑らかで、実導手は方向三次の長さ2導手の全引戻しとなる。唯一二重中心の固有性は近接不等式、e0|Cが一超楕円繊維になることは母線の入力縮約から直接示す。有限双対で四単純中心因子B4∈|2K_C|、種数2の二重標準系からB4=π_C*Zを因子として得る。Zは中心母数の個数により固定され、符号付き差因子Rの全非零成分はH次数0。別母数の二中心は旧母線上に乗る。rootと独立担当が本文、元のcontact定理の節点・尖点の局所計算、および最後の近接系を監査した。必要条件であり、実在・排除・全枝の決定・形式化を主張しない。
+
+`sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex` は、上記無基点特異母線枝の全繊維条件を全局所近接型へ展開する。SNC支持の自由点・二成分交点の二操作と、H次数0成分への後続中心の禁止だけで、二中心・四中心それぞれ二型を得る。二重中心母数では旧母線のH0成分を保持し、根の二重例外を単純例外和に数えない。全係数表によりR有効性が従う。根付き重み付き双対木・近接関係を比較する独立整数列挙を`computations/verify_cubic_cone_genus_two_clusters.py`で再現し、全3/9履歴から2/4履歴、各二型と非負R係数を確認する。さらに二重中心の交点型を固定列の法微分とΓ_Y≅Cから排除し、旧二重中心を通常節点に限定する。直接依存は上記の超楕円均衡、`sectional_seventeen_fixed_column_reduced_line.tex` の一般点でのI_Λ生成、およびcontact定理のΓ_Y正規性。rootと独立担当が完全証明・係数表・新系を監査した。局所計算は自由入力系、対称二次表示、四窓の存在を認定しない。
 
 ## 有限辺の補完縮約と第二反復の校正
 
