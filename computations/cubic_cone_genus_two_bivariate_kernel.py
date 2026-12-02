@@ -1,6 +1,6 @@
 """Sparse exact kernels over a rational function field.
 
-2026-12-03 / v1. Requires Python 3 and SymPy (python-flint accelerates
+2026-12-03 / v2. Requires Python 3 and SymPy (python-flint accelerates
 rational arithmetic). The moving-jet scalar and Jordan computations use
 QQ(lambda,a); parameters are supplied explicitly, and an optional exact
 coefficient field permits algebraic extensions such as QQ(sqrt(2)). No specialization or
@@ -21,14 +21,22 @@ import sympy as s
 
 
 def polynomial_kernel(matrix, parameters, *, verbose=False, name="kernel",
-                      certificate=None, coefficient_field=s.QQ):
+                      certificate=None, coefficient_field=s.QQ,
+                      row_priority=None):
     """Return a polynomial row basis of the exact generic right kernel.
 
+    row_priority optionally orders original row blocks, highest priority first;
+    the default preserves the original pivot order exactly.
     The rows need not stay independent after specialization. In particular,
     polynomial contents and parameter-dependent pivots must not be silently
     discarded in a claim about every parameter.
     """
     matrix=s.Matrix(matrix)
+    # Optional block order, for example descending source U-degree.
+    # A constant zero prefix preserves the exact previous default order.
+    priorities=([0]*matrix.rows if row_priority is None else list(row_priority))
+    if len(priorities)!=matrix.rows:
+        raise ValueError("row_priority must have one entry per original row")
     domain=coefficient_field.frac_field(*parameters)
     rows={i:{j:domain.from_sympy(z) for j,z in enumerate(row) if z}
           for i,row in enumerate(matrix.tolist())}
@@ -45,10 +53,10 @@ def polynomial_kernel(matrix, parameters, *, verbose=False, name="kernel",
         for i,row in rows.items():
             for j,value in row.items():
                 complexity=len(value.numer)+len(value.denom)
-                candidates.append((complexity,
+                candidates.append((-priorities[i],complexity,
                     (len(row)-1)*(len(cols[j])-1),
                     len(row)+len(cols[j]),i,j))
-        _,_,_,i,j=min(candidates)
+        _,_,_,_,i,j=min(candidates)
         pivot_value=rows[i][j]
         determinant*=pivot_value
         selected_rows.append(i)
