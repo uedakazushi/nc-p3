@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v51
+# 依存・一次文献・証明位置 — 2026-12-02 / v52
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -100,6 +100,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 `sections/sectional_seventeen_cubic_cone_genus_two_joint_nodal_base.tex`は固定列の一般被約直線から一般入力平面上の形式的逆を取り、共同二重中心を欠損2とGorenstein導手の比較で排除する。両側単純対の局所欠損min(r+,r−)と実導手、動く節点の排除、T=1/2の四行とT1の近接型を証明した。T2では二重中心の例外入力像は滑らかなconic。fixed-column-reduced-line原証明がfull10・二十印平方・三次評価単射・一直線三印・既約detだけを用いることを確認し、有限Frobeniusへの仮定を照合した。二十印と全rank1軌跡を同一視しない。
 
 `sections/sectional_seventeen_cubic_cone_genus_two_joint_cuspidal_base.tex`は共同単純jetの通常cusp強制と三分配、共同二重中心の2L・tacnode/(2,5)cusp・実導手2e0・各母数上の偶数中心数を証明する。両新節はrootと独立担当が全文点検した。入力チャートv10の局所理想・末端jet条件・一般平面を保ったtacnode模型は45厳密恒等式と独立論証で確認したが、その像は五次で実窓ではない。形式化・外部査読・新規性確定は未実施。
+
+[共同基点の六重入力直線障害](../sections/sectional_seventeen_cubic_cone_genus_two_joint_sixfold_line.tex)は、節点T2二配置と尖点j2配置を全て排除する。旧F3の全15切断から値・微分・弱変換を用いて外側二入力を因数化し、q0の無限遠位置も斉次式で保持する。頂点切断の自由O1が必要な二列の独立性を保証する。6L＋残余conicの一般平面切断からI_Lの六乗への包含を得て、L外三重印を二次残余の次数で排除する。二十印が全rank1軌跡に等しいとは仮定しない。新規の一般証明をroot・独立担当が点検した。数値標本・形式証明・新規性確定とは区別する。
 
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 

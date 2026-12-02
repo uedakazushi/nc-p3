@@ -4,7 +4,7 @@
 
 被約四辺有限・整反対八次・余因子横断次数17の窓で、三次核は非正規の二つの有理母線模型に限られ、数値候補は高々6通りである。非錐の母線次数2・3の各々で種数2・3、錐では母線次数2で種数2・3が残る。各行の実現性は未決定である。錐の母線次数2・種数2で特異方向母線に基点がなければ、四単純中心は一般切断の完全な超楕円二繊維をなし、母数分配は2+2または4に限る。その差因子は入力縮約曲線だけを台とし、二重中心と別の母数の2中心は旧母線の逐次固有変換上に乗る。さらに局所近接型を2中心・4中心それぞれ2型に列挙して差因子Rの有効性を証明した。二重中心と同母数の交点型は固定核列の微分に反し、一般旧切断の二重中心は通常節点に限る。この母数に単純中心がなければ二重例外の入力像は滑らかな二次曲線、あれば末端2直線は相異なり交わる。特異方向での降下により入力切断空間は固定降下束ごとに九次元となり、四単純中心の一つは必ず頂点切断上にある。方向三次のPicard条件により、二重中心の方向が変曲点なら四中心同母数、非変曲点なら2+2で相方母数は一意に決まる。全一般入力二次曲線は一点を共有し、そこでNの階数は二以下、相方が二重中心の母数でない場合と四中心同母数の場合は一である。[局所近接型と通常節点](sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex)[種数二の超楕円均衡](sections/sectional_seventeen_cubic_cone_genus_two_hyperelliptic_balance.tex) · [十二切断入力チャート](research/notes/cubic_cone_genus_two_input_chart.tex) · [導手降下・必須頂点中心・Picard条件](sections/sectional_seventeen_cubic_cone_genus_two_vertex_centre.tex) · [六候補の数値表](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 有理三次錐・入力母線次数1は、頂点切断上の中心数1・2・3を全て排除した。二中心の二重直線型では、枝ごとの導手指数から頂点母線の直線Dへの一致を強制し、固定核列で平面鉛筆次数を5以下にする。余核サイクルは4Dまたは3D+Aであり、後者の五次鉛筆でも特異方向の導手が三点評価の零を長さ3だけ消費するため、総印数は19以下となる。この証明は共通根を持つ無限近中心と非被約繊維を含む。[一頂点中心型](sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex) · [三頂点中心型](sections/sectional_seventeen_cubic_cone_three_vertex_exclusion.tex) · [二頂点中心型と母線次数1の全排除](sections/sectional_seventeen_cubic_cone_two_vertex_conductor.tex) 非錐の八単純中心では欠損の旧値から中心分配を制約した。[八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) · [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [再開点](research/STATE.json)
 
-**2026-12-02 / v1327。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-02 / v1328。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 特異方向母線に入力基点を持たない三次錐・母線入力次数二・種数二の枝では、全許容中心型の降下入力空間は正確に六次元である。[Segre判定](sections/sectional_seventeen_cubic_cone_genus_two_segre_factorization.tex)と[全Segre型の排除](sections/sectional_seventeen_cubic_cone_genus_two_segre_projection.tex)は、中心の二値・ジェット整合と全射影中心の境界を含む。
 
@@ -22,7 +22,7 @@
 
 [節点の共同基点](sections/sectional_seventeen_cubic_cone_genus_two_joint_nodal_base.tex)では、二重中心が特異母線上にある枝と動く節点を排除した。残るのは両側単純中心で、共同対の欠損和T=1なら中心数(1,1)または(1,3)、T=2なら二共同固有対または両側母線方向近接の四行である。T=1の残二中心の近接型も限定し、T=2では旧二重中心は通常節点・例外入力像は滑らかな二次曲線となる。共同対の局所欠損は制限零の位数の最小値であり、有限双対の実導手と母数ごとの整数交数から表を得る。
 
-[尖点の共同基点](sections/sectional_seventeen_cubic_cone_genus_two_joint_cuspidal_base.tex)では、共同単純点は固定列の微分により通常尖点を必ず残す。共同点数j・母線共通零次数d・同母数単純中心数nは(1,1,2),(1,2,4),(2,2,4)の三行に限られる。共同点が唯一二重中心なら、例外像は2L、一般グラフは通常タクノードまたは(2,5)尖点となり、実導手2e0と各母数上の単純中心数の偶数性を得る。これらは必要条件で、配置の実現性は未決定である。次は**四単純中心を全て特異母数に置く二欠損型**から、十二切断系の弱変換・例外入力直線・高次ジェットの整合を調べる。六数値候補の実現性、補完残余と全次数AS分類は未解決である。
+[尖点の共同基点](sections/sectional_seventeen_cubic_cone_genus_two_joint_cuspidal_base.tex)では、共同単純点は固定列の微分により通常尖点を必ず残す。共同点数j・母線共通零次数d・同母数単純中心数nは(1,1,2),(1,2,4),(2,2,4)の三行に限られる。共同点が唯一二重中心なら、例外像は2L、一般グラフは通常タクノードまたは(2,5)尖点となり、実導手2e0と各母数上の単純中心数の偶数性を得る。これらは必要条件で、配置の実現性は未決定である。**節点T=2の二行と尖点j=2の行は、[六重入力直線の障害](sections/sectional_seventeen_cubic_cone_genus_two_joint_sixfold_line.tex)で全て排除した。** 頂点切断の自由なO(1)系と固定列の微分から、直線を通る一般平面切断が6L＋二次曲線となる。整八次の六重直線の外には三重印を置けないため、二十印に矛盾する。階数一軌跡を二十印と同一視する議論ではない。現行残余は節点T=1の二配置、尖点j=1の二配置、尖点共同二重中心のタクノード／(2,5)尖点である。全残余でΓY≅J0とh_*e0=2L0が成立し、入力を加えても旧二重点の欠損一が残る。次は節点T=1の(1,1)型について、残二中心の根二点／交点型、二重例外像2L0と共同例外入力線の整合を十二切断から求める。六数値候補の実現性、補完残余と全次数AS分類は未解決である。
 
 [有限窓の五次障害](sections/finite_quintic_exactness.tex)では、四辺有限の標準Frobenius窓に対し H₃=0 と `h₅=56+4δ+dim H₂` を証明し、H₂を評価核への小行列へ縮約した。[負校正族](sections/rank_z_one_boundary.tex)は全パラメータで指数成長の商を持つため非ASである。τ=1は五次まで正確かつ二辺有限だが、残り二辺は非有限で、この点を通る全アフィン直線も非有限辺を残す。
 
