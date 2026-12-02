@@ -1,5 +1,13 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v55
+# 依存・一次文献・証明位置 — 2026-12-03 / v56
 
+
+## 非三角無限遠根の四次極係数障害
+
+`sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_infinite.tex` は、被約有限窓の二次評価の非零台が六点以上であることを、既存 `finite_point_chart.tex:thm:finite-square-chart` / `finite_quintic_exactness.tex:lem:finite-mixed-colon` の完全traceと `finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line` から直接証明する。四次余りの係数消失は三次元加群ファイバーの巡回性を使い、支持スキームのファイバー長と区別する。中心超平面の一様排除、非巡回台四点上界の非空開集合、二つの固定模型の全中心排除を分ける。新規性は未確認。
+
+部分消去との比較には Aldo Conca and Jessica Sidman, *Generic initial ideals of points and curves*, Journal of Symbolic Computation 40(3) (2005), 1023–1038, DOI https://doi.org/10.1016/j.jsc.2005.01.009, https://arxiv.org/abs/math/0402418v2 を使う。2026-12-03に一次PDFの §3.1, Theorem 3.5（PDF第7頁）を確認した。対象は外点射影される被約スキームで、検出するのはスキーム論的ファイバーの長さである。任意中心の像の多重度や加群ファイバー次元との同一視は行わない。一般論そのものを本研究の成果としない。
+
+非巡回台を含む射影的行列式スキームが指定ファイバー近傍で有限となることには、The Stacks Project, Lemma 37.44.2, Tag 02UP, https://stacks.math.columbia.edu/tag/02UP を使う。2026-12-03に固有性と有限なファイバーという仮定を一次本文で確認した。長さ八以下への縮小は有限直像加群の八生成元とNakayamaで本文に直接証明する。原関係の全核の特殊化や階数一定性を仮定しない。
 
 ## 戻り次数の有限Koszul認証とPI射程
 

@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1348,
+  "version": 1349,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -15213,6 +15213,26 @@
         "computations/cubic_cone_genus_two_general_infinite_local_geometry.py"
       ],
       "limits": "D3 assertion excludes double infinity. Multiplicity statements require the actual-window birational model. No full nontriangular exclusion, reduced tangent-cone scheme, full quartic ideal, or confirmed novelty."
+    },
+    {
+      "id": "nontriangular_infinite_quartic_polar_exclusions",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_infinite.tex",
+      "labels": [
+        "prop:f2-nontriangular-infinite-centre-e-zero",
+        "lem:finite-quadratic-evaluation-no-small-support",
+        "cor:finite-window-quartic-polar-injective",
+        "cor:quartic-smooth-relation-all-centres-exclusion",
+        "prop:f2-nontriangular-infinite-noncyclic-open",
+        "prop:f2-nontriangular-infinite-two-samples-all-centres"
+      ],
+      "statement": "Finite-mother scalar and triangular-infinity branches remain excluded. New universal centre hyperplane e=0 exclusion for finite-h plus infinity; general finite-window quadratic evaluation support>=6 and quartic-polar injectivity when NC image<=5; nonempty open NC<=4 for both types; two specified nontriangular models excluded at every centre using a verified smooth quadratic relation among I4. The family-open support theorem is not a family-open all-centre exclusion, and full nontriangular/full AS classification remains incomplete.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nontriangular_infinite_centre_boundary.py",
+        "computations/verify_cubic_cone_genus_two_nontriangular_infinite_noncyclic_open.py",
+        "computations/verify_cubic_cone_genus_two_nontriangular_infinite_sample_centres.py"
+      ],
+      "limits": "Finite h plus one infinity only. The smooth quartic-image relation is verified for two fixed models, not the full parameter space. Open NC theorem is separate. No formalization or novelty determination."
     }
   ],
   "document_paths": {
@@ -15363,25 +15383,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "8dc79b0dcc6ef9475fbf303825279b3db99d7353",
+  "reviewed_source_commit": "2f289f4921b0a58abcce81161e3e4795422740e1",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "nontriangular_infinity_tangent_D3_and_fourfold_local_obstructions",
+    "status": "nontriangular_infinity_quartic_polar_obstruction_and_sample_all_centres_exclusion",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the exact nontriangular g12=1 models without assuming a cubic annihilator: build the full quartic input kernel and its linear syzygies, control noncyclic support, and impose centre-dependent ordinary quadratic symmetry and all-ten-entry independence together with the singular linear Schur necessary condition. For one finite root h plus infinity, D3={Pa} and the Pa cubic separator are settled. Double-infinity D3 is still open. Retain all r,tau,h and zero diagonal entries; do not identify piPa with a designated mark or infer a reduced fibre.",
+    "immediate_next_action": "Construct I4 over the full nontriangular finite-h plus infinity parameter rings and determine its quadratic relations and nondegeneracy loci. Combine a verified smooth relation with the proved nonempty open NC<=4 theorem and quartic-polar injectivity to exclude all centres on parameter families. Retain node r and all denominators/minors and handle kernel-jump boundaries separately. Do not repeat the uniform e(C)=0 exclusion or either fixed sample model. Double-infinity D3, other finite/attached non-scalar configurations and all-degree AS remain.",
     "read_first": [
+      "sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_infinite.tex",
+      "computations/verify_cubic_cone_genus_two_nontriangular_infinite_sample_centres.py",
+      "computations/verify_cubic_cone_genus_two_nontriangular_infinite_noncyclic_open.py",
       "sections/sectional_seventeen_cubic_cone_genus_two_ramified_triangular_infinite.tex",
       "computations/cubic_cone_genus_two_nontriangular_infinite_source.py",
-      "computations/cubic_cone_genus_two_general_infinite_local_geometry.py",
-      "research/notes/nontriangular_infinite_sample_hilbert.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_ramified_scalar_uniform.tex"
+      "computations/cubic_cone_genus_two_general_infinite_local_geometry.py"
     ],
-    "known_obstruction": "節点T1(1,1)・尖点j=d=1の有限非零母数r,tauでは、同母数も含め全スカラー接合を全四入力中心で排除した。鉛筆の追加仮定を置かず、許された全残余根・重複・(2,3)jetを覆う。付着型は全3型の原H5・4/24関係枠・全三次層別・非巡回台を確定し、例外層は中心評価、一般層は四次関係の二次余りと12対10の条件数で排除した。無限遠残余根では非スカラーを含む全下三角接合も排除済み。非三角接合では単純・二重無限遠根の強制点Paで全接空間を証明した。有限他根h+無限遠では両型全母数でD3={Pa}、mu(Pa)=3を原関係の単元小行列式で確定し、一次の四次零化式を禁止した。実窓を仮定すればPaは四重点で、射影先の対称三行Schur一次部は行列式恒等零となる。二標本ではI3=0,I4=5で、三次式除算法を一般枝へそのまま使えない。一般非三角枝の排除は未達。",
-    "state_of_claim": "All finite nonzero-mother scalar gluing in the two stated profiles and all lower-triangular infinite-root gluing are excluded. Nontriangular infinity: full ambient tangent space at Pa for both root charts; exact D3={Pa} for finite-other-root charts; conditional no-linear-quartic relation; conditional multiplicity4 and singular 3x3 linear Schur part. Exact sample Hilbert data and the resulting no-cubic nonempty open are separate from universal statements. No exclusion of the full nontriangular branch or full AS classification.",
+    "known_obstruction": "節点T1(1,1)・尖点j=d=1の有限非零母数r,tauでは、同母数を含め全スカラー接合を全四入力中心で排除した。鉛筆の追加仮定を置かず、許された全残余根・重複・(2,3)jetを覆う。無限遠残余根では非スカラーを含む全下三角接合も排除済み。非三角接合では単純・二重無限遠根のPaの全接空間、実窓での四重点と特異Schur一次部を証明した。有限他根h+無限遠では両型全母数でD3={Pa}、mu(Pa)=3と一次四次零化式の禁止が成立し、中心超平面e=0も全母数で排除した。各型の指定点を含む非空開集合ではD2はPaと高々三点に含まれる。被約有限窓の非零二次評価は少なくとも六点で非零なので、非巡回像が五点以下なら四次極係数が単射となる。二つの非三角模型(r,tau,h)=(1,2,5)、節点(u,w)=(3,7)・尖点(u,v)=(3,11)は、五本の四次式の非退化二次関係から全中心で排除した。非空開集合のNC上界と固定二模型の全中心排除は別の結果であり、一般非三角枝の全排除は未達。",
+    "state_of_claim": "Finite-mother scalar and triangular-infinity branches remain excluded. New universal centre hyperplane e=0 exclusion for finite-h plus infinity; general finite-window quadratic evaluation support>=6 and quartic-polar injectivity when NC image<=5; nonempty open NC<=4 for both types; two specified nontriangular models excluded at every centre using a verified smooth quadratic relation among I4. The family-open support theorem is not a family-open all-centre exclusion, and full nontriangular/full AS classification remains incomplete.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
