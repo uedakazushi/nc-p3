@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact F2 coefficient chart for the genus-two cubic-cone branch.
 
-2026-12-02 / v1.  Requires Python 3 and SymPy; uses QQ and finite fields only.
+2026-12-02 / v2.  Requires Python 3 and SymPy; uses QQ and finite fields only.
 The geometric hypotheses are in
 sections/sectional_seventeen_cubic_cone_genus_two_vertex_centre.tex.
 
@@ -111,10 +111,11 @@ def chart(kind, parameter, r=1):
 
 
 def cluster_space(kind, parameter, r=1, cluster="proper", second_t=None,
-                  second_u=(0, 1), epsilon=1, eta=2, mu=1, nu=1):
+                  second_u=(0, 1), epsilon=1, eta=2, mu=1, nu=1,
+                  vertex_u=0):
     """Nullspace of descent plus four specified simple-centre conditions.
 
-    proper: (v,infinity),(v,0),(w,u0),(w,u1), where u=U/V.
+    proper: (v,infinity),(v,vertex_u),(w,u0),(w,u1), where u=U/V.
     split: proper centres at u=infinity and 0 over v, with free children
            V/U=epsilon*(t-v), respectively U/V=eta*(t-v).
     chain: z=t-v,w=V/U; blow z=w*z1, then w=z1*z2, choose z2=mu,
@@ -128,12 +129,13 @@ def cluster_space(kind, parameter, r=1, cluster="proper", second_t=None,
             raise ValueError("Specify a finite second_t for the proper chart.")
         w = sp.Rational(second_t)
         u0, u1 = map(sp.Rational, second_u)
+        uv = sp.Rational(vertex_u)
         if w in (v, 0) or u0 == u1:
             raise ValueError("Proper pairs need distinct smooth parameters and centres.")
-        centres = [(v, sp.oo), (v, 0), (w, u0), (w, u1)]
+        centres = [(v, sp.oo), (v, uv), (w, u0), (w, u1)]
         extra = [evaluation(q, u) for q, u in centres]
         compatible = not data["double_direction_flex"] and w == data["picard_partner"]
-        data.update(second_t=w, second_u=(u0, u1), centres=centres)
+        data.update(second_t=w, second_u=(u0, u1), vertex_u=uv, centres=centres)
     elif cluster == "split":
         if epsilon == 0:
             raise ValueError("The child above the vertex centre must avoid E'.")
@@ -301,8 +303,9 @@ def exact_kernel(matrix, prime=PRIME):
 
 
 def fibre_coefficients(W, q):
+    """Three coefficients on a ruling, for any number of input sections."""
     if q == sp.oo:
         return sp.Matrix([[W[i, INPUT_KEYS.index((j, 1+2*j))]
-                           for j in range(3)] for i in range(4)])
+                           for j in range(3)] for i in range(W.rows)])
     return sp.Matrix([[sum(W[i, n]*q**k for n, (jj, k) in enumerate(INPUT_KEYS) if jj == j)
-                       for j in range(3)] for i in range(4)])
+                       for j in range(3)] for i in range(W.rows)])

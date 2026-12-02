@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1319,
+  "version": 1320,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -13969,13 +13969,13 @@
     {
       "id": "cubic_cone_genus_two_seven_quartic_obstruction_controls",
       "status": "exact_computation_with_geometric_scope_restrictions",
-      "statement": "Seven Picard-compatible fixed input samples have operator rank99, unique QQ symmetric lift, ten independent quadratic entries and determinant irreducible of degree8 over QQ, but each violates the20-mark necessary quartic-span bound15 by an explicit nonzero16-minor mod1000003. Full base-locus resolution and birational integral octic geometry are checked for two samples only.",
+      "statement": "Eight Picard-compatible fixed input samples have operator rank99, unique QQ symmetric lift, ten independent quadratic entries and determinant irreducible of degree8 over QQ, but each violates the20-mark necessary quartic-span bound15 by an explicit nonzero16-minor mod1000003. Full base-locus resolution and birational integral octic geometry are checked for three samples only, including the non-Segre CI rho2 control.",
       "proof": "research/notes/cubic_cone_genus_two_input_chart.tex",
       "verification": [
         "computations/cubic_cone_genus_two_coefficients.py",
         "computations/verify_cubic_cone_genus_two_coefficients.py"
       ],
-      "verification_scope": "Author and root independently ran all seven fixed samples. All100 operator columns are independently expanded; rank99 is sandwiched by a99-minor and QQ kernel vectors; the16-minor is independently reconstructed and computed integrally and modp.",
+      "verification_scope": "All eight controls have exact certificates. The added node_lambda1_rho2 was independently rerun by author and root:99-minor885074,16-minor752584 and full4-input base resolution. The original seven seed1 input spaces were checked unchanged. All100 operator columns are independently expanded, rank99 is sandwiched by a99-minor and QQ kernel, and the16-minor is computed integrally and modp. The stable result ID is retained.",
       "limits": "Finite samples, not a branch-wide theorem. QQ irreducibility alone is not absolute irreducibility. No20-mark/window/AS example is asserted."
     },
     {
@@ -13988,6 +13988,43 @@
       ],
       "verification_scope": "Explicit six sections, local base ideals and rational inverse; rank19 certified by a19-minor mod1000003 and2 independent QQ relations. Root reran the integrated checker, including the pencil determinant, rank4 singular members and common singular line.",
       "limits": "A counterexample to a geometric simplification, not a20-mark or AS example. Does not refute the possibility that true finite windows impose additional quadratic relations."
+    },
+    {
+      "id": "sectional_seventeen_cubic_cone_genus_two_nodal_models",
+      "status": "proved_under_stated_hypotheses_with_independent_audit",
+      "statement": "Keep the marked nodal direction parameter r. In the no-input-base-centre singular-direction cone r2g2 branch, all proper two-pair nontrivial two-torsion configurations have parameter rho: rho=0 or -r^3 is Segre and every other rho gives a free birational integral (2,2,2) octic. Every proper two-pair non-two-torsion configuration, r*mu*(1+r^3)*(mu^2-1)!=0, has exactly two quadrics with uniform pencil <ab+c0*d,c0*e+d*f>. Their intersection is a normal degree4 threefold with singular support a line and two isolated points. The octic is the Weil divisor class 2H+PiPrime-Pi and is non-Cartier at both isolated points.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nodal_models.py"
+      ],
+      "verification_scope": "Root and independent reviewers audited full parameter coverage, basis and basepoint resolution, exact quadratic dimensions and CI equality, pencil normal form, Weil divisor multiplicities and local nonprincipal ideals.",
+      "limits": "The non-two-torsion octic is not a third-quadric Cartier cut. No finite-window/AS realization or exclusion is inferred for that branch. Infinitely near, flex, cuspidal and singular-direction input-base-centre cases are outside this normal-form theorem.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_nodal_ci.tex",
+      "additional_proofs": [
+        "sections/sectional_seventeen_cubic_cone_genus_two_nodal_pencil.tex"
+      ]
+    },
+    {
+      "id": "integral_three_quadrics_projection_triple_fibre_locus",
+      "status": "proved_under_stated_hypotheses_with_independent_audit",
+      "statement": "For any integral (2,2,2) surface in P5 and a disjoint centre line whose projection image is an integral octic, restriction of the three quadrics to the centre has rank2 or3. Rank3 gives fibres of length<=3, and every length3 value lies on a nonzero quadric, from associativity and a free-rank3 contradiction. Rank2 places all fibres of length>=3 in one plane.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ci_projection.tex",
+      "label": "lem:f2-ci-triple-fibre-locus",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nodal_models.py"
+      ],
+      "verification_scope": "The all-parameter associativity identities and the commutator were independently reconstructed. The finite algebra and Krull-dimension contradiction, including nonreduced fibres, were logically audited.",
+      "limits": "This lemma requires an integral complete intersection and the stated projection. It does not apply to a degree8 Weil divisor on the two-quadric threefold."
+    },
+    {
+      "id": "sectional_seventeen_cubic_cone_genus_two_proper_two_torsion_exclusion",
+      "status": "proved_under_stated_hypotheses_with_independent_audit",
+      "statement": "All proper two-pair nodal nonflex configurations with lambda*r=1 are excluded from reduced four-finite standard Frobenius20-mark windows. For the non-Segre CI cases the descended blowup maps isomorphically off one line, the kernel line bundle pushes to a rank1 torsion-free sheaf Theta invertible there with h0(Theta(n))=4(n+1)^2 for all n>=0, and coker N=f_*Theta for every free4-input space with integral octic image and detN!=0. Rank<=1 points off the line are triple-fibre values; quadric/plane bounds yield at most19/10 marks. The remaining two values are already excluded by the Segre theorem. In fact the support lies on a nonzero cubic obtained as quadric times a plane containing the line (or a product of planes), so cubic-evaluation injectivity alone suffices; the line/plane mark bounds are only quantitative refinements.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_ci_projection.tex",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nodal_models.py"
+      ],
+      "verification_scope": "Independent audits of the complete off-line chart cover, conductor-surjectivity and H1 inductions, Hilbert identification of cokernels, scheme-length fibre equality and20-mark bounds. Root also read and checked the full chain.",
+      "limits": "Full quadratic coefficient rank10 is unnecessary. Non-two-torsion proper pairs, infinitely near pairs, four-centre flex clusters, cusp and singular-direction input bases remain separate; the six numerical cubic profiles are not excluded in full."
     }
   ],
   "document_paths": {
@@ -14084,25 +14121,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "e2b881a551453718f6449782fa383ca6b1d93af8",
+  "reviewed_source_commit": "539aed95896b801dbfb06e859c7cb35daafadfda",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "six_cubic_profiles_with_entire_segre_subbranch_excluded",
+    "status": "six_cubic_profiles_with_segre_and_proper_nodal_two_torsion_excluded",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Study the non-Segre descended6-space in the singular-direction-basepoint-free cone r2g2 branch. Impose Picard balance and all specified simple-centre weak transforms; retain marked direction parameters. Determine the quadratic relation ideal of the6-space and the intrinsic rank1 cokernel sheaf, without assuming3 quadrics or a Segre factorization. Use the216x100 operator only on the necessary rank99 stratum for integral octic+nonzero determinant+full quadratic coefficients, and impose quartic2-minor span<=15. Seven strict negative controls are reproducible; they do not cover the residual closed locus. Singular-direction input base-centres and other cubic profiles remain separate branches.",
+    "immediate_next_action": "For proper nodal non-two-torsion pairs, use the general r,mu normal form and X~2H+PiPrime-Pi on the normal two-quadric threefold. Construct the intrinsic pushforward of the kernel line bundle, identify its noninvertible locus, and analyse length>=3 fibres for every admissible4-input projection, retaining all centre boundaries and non-Cartier plane classes. In parallel determine which infinitely near pair configurations remain integral (2,2,2) surfaces and whether the off-line Theta/Hilbert proof transfers. Do not assume a third quadric. The216x100 rank99 and quartic-span<=15 tests remain auxiliary exact filters. Flex, cusp, singular-direction input bases and other cubic profiles remain.",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_segre_projection.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_segre_factorization.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_nodal_pencil.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_ci_projection.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_nodal_ci.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_six_sections.tex",
-      "research/notes/cubic_cone_genus_two_input_chart.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_vertex_centre.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex",
+      "research/notes/cubic_cone_genus_two_input_chart.tex"
     ],
-    "known_obstruction": "All Segre factorizations of the free descended6-space are excluded, including nodal nonflex and flex forms and all projection centres. A non-Segre input need not have a Segre-type quadratic ideal; do not assume a complete intersection of3 quadrics. The seven exact symmetric-octic controls fail the necessary quartic-span<=15 condition. Singular-direction base-centres invalidate the present descent assumptions. The explicit nodal r1,lambda2 six-space is free and birational of degree8 but has only2 quadrics; its quadratic intersection is singular along a line.",
-    "state_of_claim": "Six-section dimension, the full Segre criterion and uniform Segre exclusion have complete proofs and independent internal audits. Exact tests verify coordinates and seven negative controls only. The six numerical cubic profiles are still unresolved in full; no new finite AS family or complete classification is established.",
+    "known_obstruction": "All Segre six-spaces and all proper nodal nontrivial two-torsion two-pair configurations are excluded. The residual proper non-two-torsion surface has only2 quadratic relations and is non-Cartier at two isolated points of its normal degree4 ambient threefold; its class has the essential plane difference PiPrime-Pi. CI triple-fibre arguments cannot simply be applied to it. Current assumptions omit singular-direction input base-centres.",
+    "state_of_claim": "The general proper nodal quadratic models, exact Weil class/non-Cartier property, CI triple-fibre lemma and whole proper two-torsion exclusion have complete manuscript proofs and independent internal audits. Exact symbolic tests verify polynomial identities only. No new finite AS family or complete classification is established; six numerical cubic profiles remain unresolved in full.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [

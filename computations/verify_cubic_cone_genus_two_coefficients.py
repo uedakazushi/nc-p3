@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Seven deterministic coefficient witnesses, with independent exact checks.
+"""Eight deterministic coefficient witnesses, with independent exact checks.
 
-2026-12-02 / v1.  Run from the repository root:
+2026-12-02 / v2.  Run from the repository root:
     python computations/verify_cubic_cone_genus_two_coefficients.py
     python computations/verify_cubic_cone_genus_two_coefficients.py --case node_lambda1_partner1
 Use --json PATH to regenerate inputs and compact certificates; no large N
@@ -14,8 +14,9 @@ violates the necessary bound 15 for twenty marks with bijective cubic
 evaluation.  This excludes each sample, not the entire parameter branch.
 The open condition is relative to the rank-99 stratum of rank <= 99.
 
-Actual base-locus resolution is checked ONLY for node_lambda1_partner1 and
-node_flex_chain among the selected four-input systems.  Separately the full
+Actual base-locus resolution is checked ONLY for node_lambda1_partner1,
+node_flex_chain and node_lambda1_rho2 among the selected four-input systems.
+Separately the full
 six-section system for node_lambda2_partner2 is checked to be free after its
 four blowups, birational, and to have precisely two quadratic relations.
 QQ irreducibility alone is not absolute irreducibility.
@@ -46,6 +47,8 @@ CASES = {
     "node_flex_chain": dict(kind="node", parameter=2, r=-1, cluster="chain"),
     "cusp_flex_split": dict(kind="cusp", parameter=1, r=None, cluster="split"),
     "cusp_flex_chain": dict(kind="cusp", parameter=1, r=None, cluster="chain"),
+    "node_lambda1_rho2": dict(kind="node", parameter=1, r=1,
+                             cluster="proper", second_t=1, vertex_u=2),
 }
 # Fixed seed 1, primitive positive kernel convention, lexicographic monomials,
 # and the explicitly specified minor rows below determine these residues.
@@ -57,8 +60,9 @@ EXPECTED_16 = {
     "node_flex_chain": 429287,
     "cusp_flex_split": 81515,
     "cusp_flex_chain": 345482,
+    "node_lambda1_rho2": 752584,
 }
-BASE_CHECKED = {"node_lambda1_partner1", "node_flex_chain"}
+BASE_CHECKED = {"node_lambda1_partner1", "node_flex_chain", "node_lambda1_rho2"}
 
 
 def monomials(degree, variables=4):
@@ -116,7 +120,8 @@ def quartic_certificate(N, name):
                               for q in polynomials])
     rows = list(range(12))+([13, 15, 16, 17] if name.endswith("chain")
                            else [13, 14, 15, 16])
-    columns = list(range(16))
+    columns = ([4, 5, 7, 1, 2, 6, 10, 11, 12, 13, 14, 15, 16, 17, 0, 8]
+               if name == "node_lambda1_rho2" else list(range(16)))
     square = coefficients.extract(rows, columns)
     # Full integer determinant is independent of modular elimination.
     determinant = int(square.det(method="domain-ge")) % c.PRIME
@@ -139,15 +144,23 @@ def quartic_certificate(N, name):
             "conclusion": "quartic span over QQ >= 16; twenty-mark condition impossible"}
 
 
-def verify_proper_base_locus(W):
+def verify_proper_base_locus(W, vertex_u=0):
     """Complete affine/projective cover and reduced local ideals for four points."""
     t, U, V = c.t, c.U, c.V
     F = sp.Matrix(input_expressions(W))
     v_chart = sp.groebner(list(F.subs(V, 1)), U, t, domain=sp.QQ)
     u_chart = sp.groebner(list(F.subs(U, 1)), V, t, domain=sp.QQ)
-    assert v_chart == sp.groebner([U**2-U, U*(t-1), t**2-1], U, t, domain=sp.QQ)
-    assert u_chart == sp.groebner([V-(t+1)/2, t**2-1], V, t, domain=sp.QQ)
-    for q, u in [(-1, sp.oo), (-1, 0), (1, 0), (1, 1)]:
+    if vertex_u == 0:
+        expected_v = [U**2-U, U*(t-1), t**2-1]
+        expected_u = [V-(t+1)/2, t**2-1]
+    elif vertex_u == 2:
+        expected_v = [U**2-U+t-1, U*t-U-2*t+2, t**2-1]
+        expected_u = [4*V**2-2*V-t-1, V*t+V-t-1, t**2-1]
+    else:
+        raise ValueError("Only the two specified proper witnesses are checked.")
+    assert v_chart == sp.groebner(expected_v, U, t, domain=sp.QQ)
+    assert u_chart == sp.groebner(expected_u, V, t, domain=sp.QQ)
+    for q, u in [(-1, sp.oo), (-1, vertex_u), (1, 0), (1, 1)]:
         local = F.subs(U, 1) if u == sp.oo else F.subs(V, 1)
         variable, value = (V, 0) if u == sp.oo else (U, u)
         point = {t: q, variable: value}
@@ -275,6 +288,8 @@ def verify_case(name):
     assert operator == c.direct_operator(W, kappa)
     kernel, rank_certificate = c.exact_kernel(operator)
     assert rank_certificate["rank"] == 99 and len(kernel) == 1
+    if name == "node_lambda1_rho2":
+        assert rank_certificate["determinant_mod_prime"] == 885074
     vector = kernel[0]
     N = c.matrix_polynomial(vector)
     # A separate whole-matrix substitution also checks the recovered lift.
@@ -291,6 +306,8 @@ def verify_case(name):
     quartic = quartic_certificate(N, name)
     if name == "node_lambda1_partner1":
         base = verify_proper_base_locus(W)
+    elif name == "node_lambda1_rho2":
+        base = verify_proper_base_locus(W, vertex_u=2)
     elif name == "node_flex_chain":
         base = verify_chain_base_locus(W, data)
     else:
