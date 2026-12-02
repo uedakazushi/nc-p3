@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-02",
-  "version": 1320,
+  "version": 1321,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -14025,6 +14025,53 @@
       ],
       "verification_scope": "Independent audits of the complete off-line chart cover, conductor-surjectivity and H1 inductions, Hilbert identification of cokernels, scheme-length fibre equality and20-mark bounds. Root also read and checked the full chain.",
       "limits": "Full quadratic coefficient rank10 is unnecessary. Non-two-torsion proper pairs, infinitely near pairs, four-centre flex clusters, cusp and singular-direction input bases remain separate; the six numerical cubic profiles are not excluded in full."
+    },
+    {
+      "id": "sectional_seventeen_nodal_kernel_two_noninvertible_points",
+      "statement": "For every proper non-two-torsion nodal pair configuration r*mu*(1+r^3)*(mu^2-1)!=0, the descended blowup maps isomorphically to its six-section octic away from exactly two contracted values P0 and Pplus. The kernel pushforward Theta is torsion-free rank1 and noninvertible precisely at those two points; h0(Theta(n))=4(n+1)^2 for all n>=0. Every free four-input projection with integral octic image and detN!=0 satisfies cokerN=f_*Theta, and corank equals scheme-fibre length outside the two distinct exceptional images.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_nodal_kernel.tex",
+      "label": "thm:f2-nodal-kernel-two-points",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_nodal_kernel.py"
+      ],
+      "limits": "No third quadric, CI hypothesis or exclusion of omega=r or -r/mu=omega. Does not by itself exclude all non-two-torsion projections.",
+      "status": "proved_under_stated_hypotheses",
+      "verification_scope": "Complete manuscript proof read by root and exact symbolic checker rerun by root; independent cross-review tracked in research/validation.json. Formal verification and novelty certification not performed."
+    },
+    {
+      "id": "two_quadric_low_centre_rank_triple_fibre_obstruction",
+      "statement": "Let X be an integral surface in a three-dimensional (2,2) complete intersection Y in P5. For a disjoint centre line with image an integral surface of degree>4, restriction rank0 or1 of IY(2) to the centre forces every length>=3 fibre value onto a nonzero quadric; rank0 already bounds length>=2 values. The centre may meet Y. Combined with the kernel pushforward, every proper non-two-torsion nodal20-mark candidate must have centre restriction rank exactly2.",
+      "proof": "sections/sectional_seventeen_two_quadric_low_rank_projection.tex",
+      "label": "lem:two-quadrics-low-centre-rank",
+      "verification": [
+        "computations/verify_two_quadric_low_rank_projection.py"
+      ],
+      "limits": "Restriction rank2 remains. The generic-dimensional contradiction uses the complete-intersection dimension, not an unproved finite morphism from Y.",
+      "status": "proved_under_stated_hypotheses",
+      "verification_scope": "Complete manuscript proof read by root and exact symbolic checker rerun by root; independent cross-review tracked in research/validation.json. Formal verification and novelty certification not performed."
+    },
+    {
+      "id": "sectional_seventeen_two_torsion_near_partner_ci_exclusion",
+      "statement": "In the nodal nonflex two-torsion branch, a proper vertex pair and a tangent infinitely near partner pair are covered by the r,rho six-section normal form. Nonaligned rho!=0 yields a free birational integral (2,2,2) octic. The descended blowup has one extra A1 contraction off the exceptional line, but its kernel pushforward is invertible there. All free four-input systems with integral octic image and nonzero symmetric determinant are excluded by the existing CI triple-fibre lemma and cubic evaluation.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_near_ci.tex",
+      "label": "thm:f2-near-partner-ci-exclusion",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_near_ci.py"
+      ],
+      "limits": "r^3=1 is already forbidden by the double-centre theorem. The aligned rho=0, vertex-near, both-near and non-two-torsion near cases are separate.",
+      "status": "proved_under_stated_hypotheses",
+      "verification_scope": "Complete manuscript proof read by root and exact symbolic checker rerun by root; independent cross-review tracked in research/validation.json. Formal verification and novelty certification not performed."
+    },
+    {
+      "id": "sectional_seventeen_aligned_near_partner_singular_scroll",
+      "statement": "At rho=0 in the same infinitely near partner family, the full six-section map remains free after the specified blowups and birational onto an integral octic. Exactly three quadrics generate the 2-minor ideal of [[A,B,C],[B,L,P]], a three-dimensional degree3 projective cone over S(1,2). This is not a (2,2,2) complete intersection or the smooth Segre threefold.",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_near_ci.tex",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_near_ci.py"
+      ],
+      "limits": "No20-mark or AS realization or exclusion follows for this aligned boundary from the CI argument.",
+      "status": "proved_under_stated_hypotheses",
+      "verification_scope": "Complete manuscript proof read by root and exact symbolic checker rerun by root; independent cross-review tracked in research/validation.json. Formal verification and novelty certification not performed."
     }
   ],
   "document_paths": {
@@ -14121,26 +14168,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "539aed95896b801dbfb06e859c7cb35daafadfda",
+  "reviewed_source_commit": "9c05cf0c80365ba17de2b960d8b43cd25790e4f9",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "six_cubic_profiles_with_segre_and_proper_nodal_two_torsion_excluded",
+    "status": "proper_nontorsion_centre_rank_two_and_near_aligned_scroll_remain",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For proper nodal non-two-torsion pairs, use the general r,mu normal form and X~2H+PiPrime-Pi on the normal two-quadric threefold. Construct the intrinsic pushforward of the kernel line bundle, identify its noninvertible locus, and analyse length>=3 fibres for every admissible4-input projection, retaining all centre boundaries and non-Cartier plane classes. In parallel determine which infinitely near pair configurations remain integral (2,2,2) surfaces and whether the off-line Theta/Hilbert proof transfers. Do not assume a third quadric. The216x100 rank99 and quartic-span<=15 tests remain auxiliary exact filters. Flex, cusp, singular-direction input bases and other cubic profiles remain.",
+    "immediate_next_action": "For proper nodal non-two-torsion pairs, restrict to centre-rank2 lines in the normal two-quadric threefold. Separate disjoint lines from lines meeting Y, use cokerN=f_*Theta with noninvertible locus exactly{P0,Pplus}, and analyse length>=3 fibres. For two-torsion near pairs, study the aligned rho0 singular scroll S(0,1,2), then vertex-near/both-near configurations. Do not apply the CI lemma to a height2 three-quadric ideal. Retain r and all centre boundaries; flex, cusp, singular-direction input bases and other cubic profiles remain.",
     "read_first": [
+      "sections/sectional_seventeen_cubic_cone_genus_two_nodal_kernel.tex",
+      "sections/sectional_seventeen_two_quadric_low_rank_projection.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_near_ci.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_nodal_pencil.tex",
       "sections/sectional_seventeen_cubic_cone_genus_two_ci_projection.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_nodal_ci.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_six_sections.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex",
       "research/notes/cubic_cone_genus_two_input_chart.tex"
     ],
-    "known_obstruction": "All Segre six-spaces and all proper nodal nontrivial two-torsion two-pair configurations are excluded. The residual proper non-two-torsion surface has only2 quadratic relations and is non-Cartier at two isolated points of its normal degree4 ambient threefold; its class has the essential plane difference PiPrime-Pi. CI triple-fibre arguments cannot simply be applied to it. Current assumptions omit singular-direction input base-centres.",
-    "state_of_claim": "The general proper nodal quadratic models, exact Weil class/non-Cartier property, CI triple-fibre lemma and whole proper two-torsion exclusion have complete manuscript proofs and independent internal audits. Exact symbolic tests verify polynomial identities only. No new finite AS family or complete classification is established; six numerical cubic profiles remain unresolved in full.",
+    "known_obstruction": "All Segre and proper nodal two-torsion pairs remain excluded. Proper non-two-torsion pairs now exclude every centre-rank0/1 projection, but rank2 admits higher finite fibres and needs a separate argument. Two-torsion near partner pairs with rho!=0 are excluded despite an A1 contraction; rho0 is a singular cubic scroll, not a CI. Other near/flex/cusp and singular-direction-base branches remain.",
+    "state_of_claim": "The new pushforward, low-centre-rank projection lemma, near-partner CI exclusion and aligned-scroll model have complete manuscript proofs and root checks. General symbolic identities passed. Cross-review/compilation/save states are recorded separately. No new finite AS family or complete classification.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
