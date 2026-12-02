@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Exact quartic certificates for the moving-tau ramified scalar model.
 
-2026-12-03 / v1.  Polynomial identities in five independent constants,
-two selected 9x9 coefficient minors, and the rho=0 extra cubic.  These
+2026-12-03 / v2.  Polynomial identities in five independent constants,
+two selected 9x9 coefficient minors, and the rho=0 extra cubic.  A shared
+constructor also allows independent shift q and multiplier m, verifying
+the general residual-root formulas without dividing by q, m or rho.  These
 verify independence modulo F*S_1 and the rank-three syzygy certificates;
 they do not assert unconditional independence of projection remainders.
 Run beside cubic_cone_genus_two_ramified_moving_tau.py.  Requires SymPy.
@@ -15,29 +17,38 @@ import sympy as s
 from cubic_cone_genus_two_ramified_moving_tau import model as moving_model
 
 
-def generic_quartics():
+def generic_quartics(*, shift=0, multiplier=1):
+    """The fifth coordinate e denotes the shifted E in the general-root chart.
+
+    Set shift=J(J+1)/n^2 and multiplier=2J+1 for that chart.  The default
+    shift=0, multiplier=1 retains the original moving-tau certificates.
+    No relation between the two parameters is needed by the identities.
+    """
+    q,m=map(s.sympify,(shift,multiplier))
     a,b,c,d,e=s.symbols('a b c d e')
     n,rho,sigma,eta,zeta=s.symbols('n rho sigma eta zeta')
     variables=(a,b,c,d,e)
     constants=(n,rho,sigma,eta,zeta)
     F=a*d**2+b*c**2
-    ell=n*rho*a-sigma*e
-    K=n**2*a**2-a*b-n*eta*a*e+zeta*e**2
+    shifted_a=a-q*b
+    ell=n*rho*shifted_a-sigma*e
+    K=n**2*shifted_a**2-m**2*a*b-n*eta*shifted_a*e+zeta*e**2
     J=e*ell
-    M=2*n*a-eta*e
+    M=2*n*shifted_a-eta*e
     H=M*d+rho*b*e
     G=s.Matrix([
-        d**2*K+b*d*J+b*c*H,
-        c*d*K+b*c*J-a*d*H,
-        c**2*K-a*d*J-a*c*H,
-        -ell*(d*K+b*J)-rho*a*b*H+b*c*(rho*K-ell*M),
+        d**2*K+b*d*J+m*b*c*H,
+        c*d*K+b*c*J-m*a*d*H,
+        c**2*K-a*d*J-m*a*c*H,
+        -ell*(d*K+b*J)-m**2*rho*a*b*H+m*b*c*(rho*K-ell*M),
     ])
     A=s.Matrix([[-c,d,0,0],[a,0,b,0],[0,-c,d,0],
-                [rho*a,ell,0,c],[ell,-rho*b,0,d]])
-    quotients=s.Matrix([-H,K,-J,rho*K-ell*M,0])
+                [m*rho*a,ell,0,c],[ell,-m*rho*b,0,d]])
+    quotients=s.Matrix([-m*H,K,-J,m*(rho*K-ell*M),0])
     return {'variables':variables,'constants':constants,'F':F,'ell':ell,
             'K':K,'J':J,'M':M,'H':H,'quartics':G,
-            'syzygies':A,'quotients':quotients}
+            'syzygies':A,'quotients':quotients,
+            'shift':q,'multiplier':m,'shifted_a':shifted_a}
 
 
 def verify_generic(data):
@@ -45,14 +56,15 @@ def verify_generic(data):
     n,rho,sigma,eta,zeta=data['constants']
     F,G,A=data['F'],data['quartics'],data['syzygies']
     K,J,H=data['K'],data['J'],data['H']
+    m=data['multiplier'];r=m*rho
     # Direct polynomial identities; no division by a parameter.
     assert (A*G-F*data['quotients']).applyfunc(s.expand).is_zero_matrix
     # The normalization formula used by the moving source constructor
     # implies all four quartics, with no parameter division.
     v=s.symbols('v')
     normalize={a:-b*v**2,c:d*v}
-    h=(d*K+b*J+b*H*v).subs(normalize,simultaneous=True)
-    factors=[d,d*v,d*v**2,rho*b*v-data['ell'].subs(normalize)]
+    h=(d*K+b*J+m*b*H*v).subs(normalize,simultaneous=True)
+    factors=[d,d*v,d*v**2,r*b*v-data['ell'].subs(normalize)]
     for value,factor in zip(G,factors):
         assert s.expand(value.subs(normalize,simultaneous=True)-factor*h)==0
 
@@ -72,24 +84,24 @@ def verify_generic(data):
 
     open_minor=coefficient_minor(open_columns,{})
     special_minor=coefficient_minor(special_columns,{rho:0})
-    assert s.expand(open_minor+n**7*rho**2)==0
+    assert s.expand(open_minor+m*n**7*rho**2)==0
     assert s.expand(special_minor-n**6*sigma*zeta)==0
 
     ca,cb,cc,cd,ce=s.symbols('A B C D E')
     centre=(ca,cb,cc,cd,ce)
     centre_map=dict(zip(data['variables'],centre))
     ell=data['ell'];ell_c=ell.subs(centre_map,simultaneous=True)
-    left=s.Matrix([[-ell_c,-rho*cd,rho*cb,cd,-cc]])
+    left=s.Matrix([[-ell_c,-r*cd,r*cb,cd,-cc]])
     assert (left*A.subs(centre_map,simultaneous=True)).applyfunc(s.expand).is_zero_matrix
     syzygy=s.Matrix([[ell_c*c-cc*ell,
-                       cd*ell+rho*cc*b-rho*cb*c-ell_c*d,
-                       rho*(cb*d-cd*b),cd*c-cc*d]])
+                       cd*ell+r*cc*b-r*cb*c-ell_c*d,
+                       r*(cb*d-cd*b),cd*c-cc*d]])
     assert (syzygy-left*A).applyfunc(s.expand).is_zero_matrix
     # Coefficients with respect to the independent forms ell,b,c,d.
     coefficient_matrix=s.Matrix([
         [-cc,0,ell_c,0],
-        [cd,rho*cc,-rho*cb,-ell_c],
-        [0,-rho*cd,0,rho*cb],
+        [cd,r*cc,-r*cb,-ell_c],
+        [0,-r*cd,0,r*cb],
         [0,0,cd,-cc],
     ])
     assert (coefficient_matrix*s.Matrix([ell,b,c,d])
@@ -97,24 +109,26 @@ def verify_generic(data):
     assert s.expand(coefficient_matrix.det())==0
     minor_c=s.factor(coefficient_matrix.extract([0,1,3],[0,1,3]).det())
     minor_d=s.factor(coefficient_matrix.extract([1,2,3],[0,1,2]).det())
-    assert s.expand(minor_c-rho*cc**3)==0
-    assert s.expand(minor_d+rho*cd**3)==0
+    assert s.expand(minor_c-r*cc**3)==0
+    assert s.expand(minor_d+r*cd**3)==0
     return {
         'generic_cubic_quartic_syzygy_identities':'PASS',
+        'shift':str(data['shift']),'multiplier':str(m),
         'row_order':['aF','bF','cF','dF','eF','G0','G1','G2','G3'],
         'rho_nonzero_columns':[str(q) for q in open_columns],
         'rho_nonzero_minor':str(open_minor),
         'rho_zero_columns':[str(q) for q in special_columns],
         'rho_zero_minor':str(special_minor),
-        'quartic_independence_conditions':'n*rho != 0, or rho=0 and n*sigma*zeta != 0',
+        'quartic_independence_conditions':'n*multiplier*rho != 0, or rho=0 and n*sigma*zeta != 0',
         'syzygy_four_minor':'0',
         'syzygy_three_minors':[str(minor_c),str(minor_d)],
-        'rank_three_conditions':'n*rho != 0 and F(centre) != 0',
+        'rank_three_conditions':'n*multiplier*rho != 0 and F(centre) != 0',
         'sigma_nonzero_needed_on_rho_open':False,
     }
 
 
 def verify_exception(data):
+    assert data['shift']==0 and data['multiplier']==1
     a,b,c,d,e=data['variables']
     n,rho,sigma,eta,zeta=data['constants']
     F,G,K,M=data['F'],data['quartics'],data['K'],data['M']
@@ -158,14 +172,20 @@ def main():
     parser.add_argument('--json',type=Path)
     args=parser.parse_args()
     data=generic_quartics()
-    result={'date':'2026-12-03','version':1,
+    q,m=s.symbols('q m')
+    general=generic_quartics(shift=q,multiplier=m)
+    result={'date':'2026-12-03','version':2,
             'generic':verify_generic(data),'exception':verify_exception(data),
+            'general_residual_roots':verify_generic(general),
+            'general_root_coordinate_convention':
+                'e means E=e_J-J(J+1)b/n; q=J(J+1)/n^2 and m=2J+1. '
+                'The checker treats q,m as independent, without the specialization relation m^2-4n^2q=1.',
             'scope':'Exact algebraic certificates for quartic independence, '
-                    'linear syzygies, and the exceptional second cubic; '
+                    'linear syzygies with arbitrary residual-root shift, and the exceptional second cubic; '
                     'no unconditional projection-remainder rank assertion.'}
     if args.json:
         args.json.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print('PASS: moving-tau quartics, exact coefficient minors, rank-three syzygy, and rho-zero cubic.')
+    print('PASS: moving-tau and general-root quartics, exact coefficient minors, rank-three syzygies, and rho-zero cubic.')
 
 
 if __name__=='__main__':

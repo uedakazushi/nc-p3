@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v2
+% 2026-12-03 / v3
 \subsection{一次余りの障害と分岐スカラー族の全中心排除}
 \label{sec:f2-ramified-scalar-uniform}
 
@@ -56,7 +56,9 @@ $w+B(p)/A(p)$ でさらに割っても加群は変わらない。
 
 \begin{proposition}[三次零化式の中心評価の単射性]
 \label{prop:cubic-annihilator-centre-evaluation}
-前補題の設定で $m=2$ とする。
+$k$ を代数閉体、$R=k[x_0,x_1,x_2,x_3]$、$S=R[z]$ とし、
+次数付き $S$ 加群 $\mathsf M$ は $R$ 上でも有限とする。
+支持上で定義された有限な中心射影を $\pi$ と書く。
 射影先の被約二十点 $Z\subset\mathbb P^3$ について、三次評価
 $R_3\to H^0(Z,\mathcal O_Z(3))$ が単射であり、各 $p\in Z$ で
 \[
@@ -64,7 +66,14 @@ $R_3\to H^0(Z,\mathcal O_Z(3))$ が単射であり、各 $p\in Z$ で
 \]
 と仮定する。
 $\widetilde{\mathsf M}$ が局所的に一生成元で生成されない点の集合を $D$ とし、
-その像 $\pi(D)$ が零でない二次式 $Q\in R_2$ の零集合に含まれるとする。
+三生成元以上を要する点の集合を
+$D_3=\{q:\dim_k(\widetilde{\mathsf M}\otimes k(q))\ge3\}$ とする。
+その像について、零でない式 $Q\in R_2$、$L\in R_1$ が存在して
+\[
+                    \pi(D)\subset V(Q),\qquad \pi(D_3)\subset V(L)
+\]
+と仮定する。全ての源点で二生成元以下なら後者は自動的に成立する。
+これらの包含は、実際には $Z$ と交わる部分で成立すれば十分である。
 このとき、中心 $C=[0:0:0:0:1]$ における評価
 \[
        \operatorname{Ann}_S(\mathsf M)_3\longrightarrow k,
@@ -91,9 +100,16 @@ $\ell\ne0$ なら、非零三次式 $\ell Q$ は
 $Z\setminus\pi(D)$ では $\ell$ によって、残る点では $Q$ によって消える。
 これは三次評価の単射性に反する。
 従って $\ell=0$ である。
-$q\ne0$ なら、補題\ref{lem:linear-annihilator-fibre-bound}により
-$q$ は $Z$ の全点で零になる。
-任意の非零一次式 $h$ に対する $hq\ne0$ も三次評価の単射性に反する。
+$q\ne0$ とする。$q(p)\ne0$ なら、$p$ で非零な一次座標を使って
+非斉次化した中心座標 $w$ は、$E_p$ 上で単一のスカラー $\alpha$ として作用する。
+対応する源の一点 $\widetilde p=(p,\alpha)$ について
+\[
+ \widetilde{\mathsf M}\otimes k(\widetilde p)
+      =E_p/(w-\alpha)E_p=E_p
+\]
+なので、その点の最小生成元数は正確に三である。
+従って $q$ は $Z\setminus\pi(D_3)$ で零になり、
+非零三次式 $qL$ が全ての $Z$ で消える。これも三次評価の単射性に反する。
 よって $q=0$ である。
 最後に $A=r$ は $E_p$ を零化するスカラーとして作用するため、
 $\dim E_p=3>0$ から全ての $p\in Z$ で $r(p)=0$ となる。
@@ -103,7 +119,8 @@ $\dim E_p=3>0$ から全ての $p\in Z$ で $r(p)=0$ となる。
 
 \begin{corollary}[二直線と三点の場合]
 \label{cor:two-lines-three-points-cubic-annihilator}
-前命題で $D$ が二直線と高々三点の和集合に含まれるなら、
+前命題の設定で、全ての源点の生成元数が二以下であり、
+$D$ が二直線と高々三点の和集合に含まれるなら、
 $\pi(D)$ を含む非零二次式が存在する。
 従って前命題の結論が成立する。
 \end{corollary}
