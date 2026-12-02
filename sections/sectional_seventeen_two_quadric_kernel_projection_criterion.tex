@@ -1,0 +1,147 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{二次式交叉上の核束と射影排除の共通基準}
+\label{sec:two-quadrics-kernel-projection-criterion}
+
+節点の固有型と相方近接型の証明では、底の曲線の型を使う箇所と、
+二次式交叉からの射影だけを使う箇所を区別できる。
+本節は後者を基準としてまとめ、別の下降模型へ適用するときの証明義務を明示する。
+底が尖点へ変わっても、像・因子類・核束直像の仮定を別に確認しなければ適用できない。
+
+\begin{lemma}\label{lem:two-quadrics-positive-residual-differential}
+補題\ref{lem:two-quadrics-cubic-support}の設定で、射影像の次数が$d_X>6$であるとする。
+$z$で生成する四つの独立な三次関係があり、その射影比の微分の階数が正なら、
+長さ三以上の全ファイバー値を消す三次式の空間は三次元以上である。
+\end{lemma}
+\begin{proof}
+$z$で消える関係は三次元空間をなす。
+その微分の階数を$r$とすると、$1\le r\le3$である。
+$r=3$は補題\ref{lem:two-quadrics-cubic-support}、
+$r=1$は二つの微分零関係と一つの微分非零関係に対する
+補題\ref{lem:two-quadrics-double-zero-two-coefficients}による。
+
+$r=2$の場合、独立な微分を持つ二関係と、非零の微分零関係$T_0$を選ぶ。
+既存の還元で$T_0$の$v^2$係数は$b$の定数倍なので、臨界関係式を引けば
+\[
+                         T_0=A_0(x)u+B_0(x)v+C_0(x)
+\]
+と書ける。
+その支持三次式$bA_0,bB_0$は少なくとも一方が非零である。
+両者が零なら$T_0$は射影像上で消える$x$だけの三次式となり、
+$d_X>6$によって$Y$上でも零となるからである。
+他の二関係の$v^2$係数$l_1,l_2$の$b$を法とする像は独立である。
+既存の記法で$\bar A,\bar B$はともには零でなく、支持三次式の像は
+\[
+             (\overline U_i,\overline V_i)=-\bar l_i(\bar A,\bar B)
+\]
+となる。
+従って支持空間の$b$を法とする像は二次元以上であり、
+そこへ非零な$bA_0$または$bB_0$を加えると三次元以上になる。
+退化平面$b=0$上の支持性も補題\ref{lem:two-quadrics-cubic-support}に含まれる。
+\end{proof}
+
+\begin{theorem}\label{thm:two-quadrics-kernel-projection-criterion}
+標数零の代数閉体上で、$Y\subset\mathbb P^5$を正規整三次元の二次式完全交叉、
+$X\subset Y$を整八次曲面とし、$\mathcal L=\mathcal I_{X/Y}(3)$と置く。
+次を仮定する。
+\begin{enumerate}
+\item $\mathcal L$には独立な四切断があり、$Y$の滑らかな部分で生成する。
+対応する射影写像の微分は全ての滑らかな点で正の階数を持つ。
+\item 任意の$Y$を避ける中心直線からの射影$\pi:Y\to\mathbb P^3$に対して、
+この四切断は$\pi_*\mathcal L\simeq\mathcal O^4$の基底となる。
+\item $X$上の捩れのない階数一層$\Theta$は高々二点の外で可逆である。
+\end{enumerate}
+中心直線$\ell$が$X$を避け、射影$f:X\to\mathbb P^3$の像が整八次曲面であるとする。
+対称四行二次行列$N$が
+\[
+ \operatorname{coker}(N:\mathcal O(-2)^4\to\mathcal O^4)\simeq f_*\Theta
+\]
+を満たし、どの射影点でも零行列にならないなら、
+$N$の階数一以下の全点で消える非零三次式が存在する。
+従って、それらの中に三次評価が同型となる二十被約印は存在しない。
+\end{theorem}
+
+\begin{proof}[交差中心]
+$f$は有限である。実際$f^*\mathcal O(1)=\mathcal O_X(1)$がampleなので、
+正次元ファイバー内の曲線は存在できない。
+核束の例外像を$Z_0$と書けば、その台は高々二点であり、その外では
+$\operatorname{corank}N(x)=\operatorname{length}f^{-1}(x)$である。
+中心制限階数零・一または特異共通根では、
+補題\ref{lem:two-quadrics-low-centre-rank}または
+補題\ref{lem:two-quadrics-singular-centre-root}の支持二次式に、$Z_0$を含む平面式を掛ける。
+
+残る交差中心の共通根は、滑らかな一点$z\notin X$である。
+$\mathcal L=\mathcal I_{X/Y}(3)$の四切断を、完全交叉のKoszul列で三次多項式へ持ち上げる。
+$z\notin X$なので$X$の局所方程式は単元であり、これらの射影比の微分は仮定により正の階数を持つ。
+前補題から三次元以上の支持三次式空間を得る。
+$Z_0$の高々二つの零条件を課しても非零三次式が残り、全階数一以下の点で消える。
+この場合には$N$の零行列禁止を使わない。
+\end{proof}
+
+\begin{proof}[非交差中心]
+任意の二次式交叉の非交差中心では
+\[
+                 \pi_*\mathcal O_Y=\mathcal O\oplus\mathcal O(-1)^2\oplus\mathcal O(-2)
+\]
+である。
+中心上の基点なし二次鉛筆は相異なる二つのrank一元を持ち、対応する中心座標を選ぶと
+二式は$u^2,v^2$についてmonicとなる。これが自由基底$1,u,v,uv$と上の分解を与える。
+仮定の自由四直像により、$\pi_*\mathcal I_{X/Y}\to\pi_*\mathcal O_Y$は
+行次数$(3,2,2,1)$の四行四列行列$C(x)$で表され、その一般階数は四である。
+最後の一次行を$l$、二つの二次行を$q_1,q_2$と置く。
+長さ三以上の$X$のファイバーでは像イデアルの次元が高々一なので、
+$l\wedge q_1,l\wedge q_2$は支持三次式を与える。
+
+$l(x)=0$なら、四次完全交叉のファイバー代数の最後の係数を取るFrobenius汎関数が
+像イデアル$J$を消す。
+節\ref{sec:two-quadrics-disjoint-projection}で示した行列式一の積形式の非退化性から$J=0$である。
+従ってその$X$ファイバー長は四となる。
+$x\notin Z_0$なら余核次元四、すなわち$N(x)=0$に反するので、$V(l)\subset Z_0$である。
+一次行の係数階数$s$は三または四でなければならない。
+補題\ref{lem:f2-nodal-disjoint-cubic-span}により支持空間の次元は$s-1$以上である。
+$s=4$なら高々二点の条件を課せる。
+$s=3$なら共通零点の一点が既に全支持小行列式を消し、残る高々一点の条件をさらに課せる。
+いずれも全階数一以下の点で消える非零三次式が得られる。
+\end{proof}
+
+\begin{corollary}\label{cor:two-quadrics-two-pencil-models}
+上の基準の第一・第二条件は、次のいずれの模型でも成立する。
+\[
+ \begin{array}{c|c|c}
+ Y&\Pi&\Pi'\\\hline
+ V(AB+CD,CE+DF)&\{B=C=D=0\}&\{A=C=D=0\}\\
+ V(AB-C^2,CE+DF)&\{B=C=D=0\}&\{A=C=D=0\}
+ \end{array}
+\]
+ここで$X\sim2H+\Pi'-\Pi$を仮定し、四切断は$A,C,D,AE/D$を用いる。
+従って各新模型で独立に確認すべき主な入力は、整八次像とこの因子類、
+核束直像の高々二例外点、余核同定、そして零行列禁止である。
+核束例外点を特定の平面へ置くことは仮定しない。
+\end{corollary}
+
+\begin{proof}
+平方項の模型では命題\ref{prop:two-quadrics-square-residual-ulrich}と
+補題\ref{lem:two-quadrics-square-residual-differential}による。
+固有二対型の模型の第二条件は命題\ref{prop:f2-nodal-residual-ulrich}による。
+第一条件のうち$\Pi$の外は、
+補題\ref{lem:f2-nodal-residual-cubic-map}と
+補題\ref{lem:f2-nodal-residual-planes-rank-one}が全点を覆う。
+
+$\Pi$の滑らかな点は$A\ne0$, $(E,F)\ne(0,0)$で尽くされる。
+$A=1,E\ne0$では$C=-DF/E$, $B=D^2F/E$であり、$G$を枠とする四切断の比は
+\[
+                     [D/E:-D^2F/E^2:D^2/E:1]
+\]
+となる。$D=0$上で微分の階数は一である。
+$A=1,F\ne0$では$D=-CE/F$, $B=C^2E/F$であり、その比は
+\[
+                     [-C/F:-C^2/F:C^2E/F^2:1]
+\]
+となり、$C=0$上で階数一である。
+いずれも定数座標を持つので局所生成性も成立する。
+従って固有模型でも全ての滑らかな点で正の階数を持つ。
+最後に$\mathcal I_{X/Y}(3)\simeq\mathcal O_Y(H+\Pi-\Pi')$は仮定の因子類から従う。
+\end{proof}
+
+この基準の射影論証は既存の消去・六次代入・Ulrich直像・Frobenius対合をまとめたものである。
+別の曲線型への適用時に、導手降下、全次数コホモロジーや対称行列の存在を自動化するものではない。
