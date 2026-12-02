@@ -1,0 +1,241 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-02 / v1
+\section{平方項を持つ二次鉛筆と相方近接型の全射影排除}
+\label{sec:two-quadrics-square-pencil-projection}
+
+本節では、命題\ref{prop:f2-nontorsion-partner-near-model}の二次式交叉
+\[
+ Y=V(AB-C^2,CE+DF)\subset\mathbb P^5,
+ \qquad \Pi=\{B=C=D=0\},\quad \Pi'=\{A=C=D=0\}
+\]
+を扱う。これは固有二対型の$AB+CD$を持つ交叉と同じ鉛筆ではない。
+相方近接型の整八次像$X$について、
+命題\ref{prop:f2-nontorsion-partner-near-divisor}が
+$X\sim2H+\Pi'-\Pi$を与える。
+また定理\ref{thm:f2-nontorsion-partner-near-theta}と
+系\ref{cor:f2-nontorsion-partner-near-cokernel}により、
+核束直像$\Theta$の非可逆台は二点で、自由な四入力の余核は$f_*\Theta$である。
+これらを入力とし、全ての射影中心を排除する。
+
+\subsection{残余反射的層の四生成元}
+
+\begin{proposition}\label{prop:two-quadrics-square-residual-ulrich}
+$\mathcal L=\mathcal O_Y(H+\Pi-\Pi')$とする。
+任意の$Y$を避ける中心直線からの射影$\pi:Y\to\mathbb P^3$に対し
+\[
+ \pi_*\mathcal O_Y\simeq\mathcal O\oplus\mathcal O(-1)^2\oplus\mathcal O(-2),
+ \qquad \pi_*\mathcal L\simeq\mathcal O^4.
+\]
+後者は四切断$A,C,D,G=AE/D=-AF/C$を自由基底に持つ。
+\end{proposition}
+
+\begin{proof}
+$Y$の整性・正規性は前節の模型の証明による。
+ここでは平方項を持つ関係に対して加群を直接構成する。
+\[
+ R=k[A,B,C,D,E,F]/(AB-C^2,CE+DF)
+\]
+の分数体内で$M=R\langle A,C,D,G\rangle$とし、生成元の次数を零へ移す。
+次の八つの一次関係が成り立つ。
+\[
+\begin{array}{llll}
+(C,-A,0,0),&(D,0,-A,0),&(B,-C,0,0),&(0,D,-C,0),\\
+(-E,0,0,D),&(F,0,0,C),&(0,E,F,0),&(0,F,0,B).
+\end{array}
+\]
+各行と$(A,C,D,G)^t$の積は零である。
+特に最後の関係は$BG=-CF$であり、固有二対型の関係とは異なる。
+
+$S_0=k[a,c,d,f]=k[A-B,C-E,D,F]$、$u=B,v=E$と置く。
+関係式は同値に
+\[
+ v^2+cv+df=0,\qquad u^2+au-cv-c^2+df=0
+\]
+となる。順に$v,u$についてmonicであるため、$R$は$S_0$上自由で、
+基底は$1,u,v,uv$である。
+八関係で$a=c=d=f=0$と置くと、八つの未知積に関する式は
+\[
+ vA-uC,\quad -uD,\quad uA-vC,\quad -vD,
+ \quad -vA,\quad vG,\quad vC,\quad uG
+\]
+となり、係数行列は可逆である。
+従って$u,v$と各生成元の積は、$S_0$の一次係数による四生成元の線型結合に書き直せる。
+$M$は$S_0$上で四生成、かつ捩れのない階数四加群だから、
+全射$S_0^4\to M$の核は零である。よって$M\simeq S_0^4$であり、
+$M$は$R$上maximal Cohen--Macaulay、従って反射的である。
+
+$\Pi$の一般点では$A,E,F$が単元で、$C,D$は一位、$B=C^2/A$は二位で消え、
+$G$は一位の極を持つ。
+$\Pi'$の一般点では$B,E,F$が単元で、$C,D$は一位、$A=C^2/B$は二位で消え、
+$G$も一位で消える。
+その他の素因子では$A,C,D$の少なくとも一つが単元である。
+この余次元一の比較と反射性から、$M$は$\mathcal L$の飽和次数加群である。
+Hilbert級数は$4/(1-t)^4$となる。
+
+他の非交差中心を定める四一次式も$R,M$の斉次パラメータ系である。
+Cohen--Macaulay性から正則列となり、Hilbert級数より商は次数零の四次元空間である。
+次数付きNakayamaと階数比較により、同じ四生成元がその多項式環上の自由基底となる。
+$\pi_*\mathcal O_Y$の分解は、中心上の基点なし二次鉛筆の二つのrank一元を選んで
+monicな二式と基底$1,u,v,uv$を得る、命題\ref{prop:f2-nodal-residual-ulrich}の最後の議論による。
+これは任意の二次式交叉に対する議論で、平方項の有無には依存しない。
+\end{proof}
+
+この自明直像によるUlrich性の特徴付けは
+\cite[Proposition~2.1]{EisenbudSchreyerUlrich}の既知の一般理論に含まれる。
+ここでは特定の反射的層と八関係を直接確認した。
+その具体的構成と以下の排除の新規性の最終確認は未了である。
+
+\subsection{残余写像の全滑らかな点での微分}
+
+\begin{lemma}\label{lem:two-quadrics-square-residual-differential}
+上の四切断は$Y$の滑らかな部分で局所的に生成する。
+その写像$\Phi=[A:C:D:G]$に対して
+\[
+                  R_0=\{A=C=F=0\}
+\]
+と置くと、$Y_{\mathrm{sm}}\setminus(\Pi\cup R_0)$では局所同型であり、
+$Y_{\mathrm{sm}}\cap(\Pi\cup R_0)$では微分の階数が一である。
+\end{lemma}
+
+\begin{proof}
+$A=1$、$(C,D)\ne(0,0)$では$C,D,G$が座標となり、
+\[
+                 B=C^2,\quad E=GD,\quad F=-GC
+\]
+が逆写像を与える。
+$A=0$なら$C=0$であり、$D\ne0$の点は$R_0$に属する。
+$A=C=D=0$で滑らかなら$B\ne0$、$(E,F)\ne(0,0)$である。
+$F=0$の点は再び$R_0$に属する。
+$BF\ne0$では$B=1$とし、$C,E,F$を座標に取って
+\[
+                 A=C^2,\qquad D=-CE/F
+\]
+と書ける。$\Pi'$の局所方程式$C$で四切断を割ると
+\[
+                     \Phi=[C:1:-E/F:-F].
+\]
+これは$F\ne0$上で局所同型である。これで二平面外を全て覆った。
+
+$\Pi$の滑らかな点は$A\ne0$、$(E,F)\ne(0,0)$で尽くされる。
+$A=1,E\ne0$では$D,E,F$を座標として$C=-DF/E$, $B=C^2$となり、
+$G$を枠とする四切断の比は
+\[
+                 \Phi=[D/E:-D^2F/E^2:D^2/E:1].
+\]
+$\Pi$上の$D=0$では微分は$(1/E,0,0)\,dD$で、階数一である。
+$A=1,F\ne0$では同様に
+\[
+                 \Phi=[-C/F:-C^2/F:C^2E/F^2:1]
+\]
+となり、$C=0$で階数一である。
+
+$R_0$の滑らかな点は$B\ne0$、$(D,E)\ne(0,0)$で尽くされる。
+$D=1$では$B,C,E$を座標とし、$A=C^2/B$, $F=-CE$だから
+\[
+                     \Phi=[C^2/B:C:1:C^2E/B].
+\]
+$R_0$上の$C=0$では微分の像は$dC$による一次元である。
+$E=1$のチャートでは$C=-DF$, $A=D^2F^2/B$であり、
+四切断を$D$で割った局所自明化により
+\[
+                     \Phi=[DF^2/B:-F:1:F^2/B].
+\]
+この式は$D=0$にも正則に延び、$F=0$で微分は階数一である。
+各表示に定数座標$1$があるため、全てのチャートで生成性も確認できた。
+\end{proof}
+
+\subsection{中心が交わる場合と避ける場合}
+
+\begin{theorem}\label{thm:f2-nontorsion-partner-near-exclusion}
+節\ref{sec:f2-nontorsion-partner-near}の非二捩れ相方近接型において、
+自由な四入力の像が整八次曲面となり、対称四行二次行列$N$が
+$N\kappa=0$, $\det N\ne0$を満たすとする。
+さらに$N$はどの射影点でも零行列にならないとする。
+このとき、$N$の階数一以下の点に、三次評価が同型となる二十被約印は存在しない。
+従ってこの中心配置は実際の被約四辺有限標準Frobenius窓には現れない。
+\end{theorem}
+
+\begin{proof}[交差中心]
+$X$を避ける中心直線を$\ell$とする。
+中心制限階数が零または一なら補題\ref{lem:two-quadrics-low-centre-rank}、
+階数二で共通根が$Y$の特異点なら補題\ref{lem:two-quadrics-singular-centre-root}により、
+長さ三以上のファイバー値は非零二次式で消える。
+その二次式に、核束の二例外像を含む平面の式を掛ければ、
+余核同定によって全階数一以下の点を消す非零三次式となる。
+
+従って交差中心で残るのは、中心制限階数二で$Y$の滑らかな一点$z\notin X$と交わる場合だけである。
+四つの残余切断に$X$の標準切断を掛けると、$X$上で消える独立な四つの三次関係を得る。
+これらは二次式完全交叉のKoszul列により、実際の三次多項式へ持ち上がる。
+$z\notin X$なので標準切断はそこで単元であり、
+$z$で消える三次関係の微分の階数は$\Phi$の微分の階数に等しい。
+
+微分の階数が三なら補題\ref{lem:two-quadrics-cubic-support}により、
+全ての長さ三以上のファイバー値を消す三次式の空間は三次元以上である。
+階数一なら、値と微分がともに零となる独立な二つの三次関係と、
+値が零で微分が非零の一つの関係がある。
+射影像の次数は$8>6$だから、補題\ref{lem:two-quadrics-double-zero-two-coefficients}が
+同じ三次元下界を与える。
+前補題により、これで全ての滑らかな中心を尽くす。
+二つの核束例外像での零条件を課しても非零三次式が残り、全階数一以下の点で消える。
+従って二十印への三次評価の単射性に反する。
+この交差中心の議論では、零行列禁止の追加条件を使っていない。
+\end{proof}
+
+\begin{proof}[非交差中心]
+命題\ref{prop:two-quadrics-square-residual-ulrich}と
+$\mathcal I_{X/Y}(3)\simeq\mathcal L$により、
+$\pi_*\mathcal I_{X/Y}\to\pi_*\mathcal O_Y$は行次数$(3,2,2,1)$の四行四列行列で表される。
+その一般階数は四である。最後の一次行を$l$、二つの二次行を$q_1,q_2$と置く。
+$l\wedge q_1,l\wedge q_2$の全成分は、長さ三以上のファイバー値で消える三次式である。
+
+$l(x)=0$なら、長さ四の完全交叉ファイバー代数の最後の基底係数を取る
+Frobenius汎関数$\lambda$が、上の行列の像イデアル$J$を消す。
+節\ref{sec:two-quadrics-disjoint-projection}の積形式の行列式は一であり、
+非退化性と$J$がイデアルであることから$J=0$である。
+従って$X$のファイバー長は四となる。
+核束の二例外像の外なら余核次元も四となり、$N(x)=0$に反する。
+よって$V(l)$は二例外像の中に限られ、$l$の一次係数の階数$s$は三または四である。
+
+補題\ref{lem:f2-nodal-disjoint-cubic-span}の線型代数的証明により、
+支持三次式空間の次元は$s-1$以上である。
+$s=4$なら二例外像の零条件を課しても非零三次式が残る。
+$s=3$なら$V(l)$は一つの例外像であり、そこでは支持小行列式は自動的に零である。
+支持空間は二次元以上だから、残る例外像での一条件をさらに課せる。
+いずれも全階数一以下の点を消す非零三次式を得る。
+
+実際の標準有限Frobenius窓では、定理\ref{thm:finite-opposite-product-gap}の証明の
+十成分の全二次式性により零行列点がない。
+この入力を用いることで、本定理は指定された窓の全四入力に適用できる。
+\end{proof}
+
+\paragraph{検算と適用範囲。}
+\path{computations/verify_two_quadric_square_pencil_projection.py}は、
+八関係・自由四生成の係数行列・monic表示・全局所チャートと微分を厳密に検算する。
+正規性、MCM性、反射的層の同定、全中心への移行と二十印排除は本文の証明による。
+未確認の対称表示や、特異方向に入力基点を持つ配置へ結論を広げない。
+
+\subsection{節点・非変曲の全許容二対配置の排除}
+
+\begin{corollary}\label{cor:f2-nodal-nonflex-all-clusters-excluded}
+被約四辺有限標準Frobenius窓の、整反対八次・余因子横断次数十七・非正規三次核錐で、
+入力母線次数二、一般入力切断の種数二となる枝を考える。
+特異方向の全持上げ母線が入力基点を持たず、方向三次が節点型で、
+二重中心方向が非変曲点であるなら、この枝の全許容$2+2$中心配置は存在しない。
+固有点・片側近接・両側近接、および許容された特殊母数を全て含む。
+\end{corollary}
+\begin{proof}
+局所中心分類により、各母数の二中心は相異なる固有点型か交点近接型である。
+全固有型と非自明二捩れの全近接型は、
+系\ref{cor:f2-nodal-nonflex-proper-pairs-excluded}で排除されている。
+従って残るのは非二捩れの三近接型である。
+相方だけが近接なら定理\ref{thm:f2-nontorsion-partner-near-exclusion}、
+頂点側だけが近接なら定理\ref{thm:f2-nontorsion-vertex-near-exclusion}、
+両側近接なら定理\ref{thm:f2-nontorsion-both-near-exclusion}が適用される。
+相方近接で$w=r$となる禁止配置は既存の通常二重中心条件により除かれ、
+相方固有型の$w=r$や、二つの零母数が一致する$j=w$は各証明で保持している。
+よって全許容配置を尽くす。
+\end{proof}
+
+この結論は節点・非変曲部分枝の排除である。
+節点の変曲方向にある四中心同母数型、尖点型、特異方向の入力基点、
+他の数値候補、補完残余と全次数AS認証は引き続き残る。

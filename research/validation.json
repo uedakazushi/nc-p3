@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "version": 1323,
+  "version": 1324,
   "date": "2026-12-02",
   "reviewed_input": {
-    "remote_source_commit": "3b5776c204a5f08b7e4dc27c65de0587dd9b3b2d",
-    "scope": "v1322 current main and the direct finite-window ten-quadratic basis input, residual-plane and disjoint-projection proofs."
+    "remote_source_commit": "f739dce415203f256b5256421e4d50a146635c32",
+    "scope": "Current main, conductor/descent and weak-transform cluster equations, CI projection and general two-quadric support lemmas, all new non-two-torsion near models and square-pencil projection proof."
   },
   "generation": {
     "result": "PASS",
-    "scope": "Integrated all meeting/disjoint-centre exclusions and the full nodal nonflex proper2+2 corollary; retained two-torsion near exclusions and all other residual branches."
+    "scope": "Integrated the three remaining non-two-torsion near cases and the all-nodal-nonflex-clusters corollary; preserved all other branches and reset the restart to flex/cusp."
   },
   "checks": [
     {
@@ -36,7 +36,7 @@
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
       "scope": "Current paths, JSON, expanded TeX includes, all labels and citations. Structural verification only.",
-      "last_run_version": 1323,
+      "last_run_version": 1324,
       "source_unchanged_since_last_run": false
     },
     {
@@ -127,83 +127,54 @@
       "command": "python3 computations/verify_two_quadric_residual_planes.py",
       "result": "PASS",
       "last_run_version": 1323,
-      "scope": "17 exact identities: monic generic-fibre cubic, degree-six graph equations, preserved supports, both smooth charts and plane exchange."
+      "scope": "17 exact identities: monic generic-fibre cubic, degree-six graph equations, preserved supports, both smooth charts and plane exchange.",
+      "source_unchanged_since_last_run": true
     },
     {
       "command": "python3 computations/verify_two_quadric_disjoint_projection.py",
       "result": "PASS",
       "last_run_version": 1323,
-      "scope": "Eight exact module relations, invertible eight-product reduction determinant -1 and quartic Frobenius pairing determinant1."
+      "scope": "Eight exact module relations, invertible eight-product reduction determinant -1 and quartic Frobenius pairing determinant1.",
+      "source_unchanged_since_last_run": true
+    },
+    {
+      "command": "python3 computations/verify_cubic_cone_genus_two_nontorsion_partner_near.py",
+      "result": "PASS",
+      "last_run_version": 1324,
+      "scope": "General-parameter exact identities/local-chart checks; geometric universality and all-degree claims use the manuscript proof. The both-near script also has two exact quadratic-product-rank controls."
+    },
+    {
+      "command": "python3 computations/verify_cubic_cone_genus_two_nontorsion_vertex_near.py",
+      "result": "PASS",
+      "last_run_version": 1324,
+      "scope": "General-parameter exact identities/local-chart checks; geometric universality and all-degree claims use the manuscript proof. The both-near script also has two exact quadratic-product-rank controls."
+    },
+    {
+      "command": "python3 computations/verify_cubic_cone_genus_two_nontorsion_both_near.py",
+      "result": "PASS",
+      "last_run_version": 1324,
+      "scope": "General-parameter exact identities/local-chart checks; geometric universality and all-degree claims use the manuscript proof. The both-near script also has two exact quadratic-product-rank controls."
+    },
+    {
+      "command": "python3 computations/verify_two_quadric_square_pencil_projection.py",
+      "result": "PASS",
+      "last_run_version": 1324,
+      "scope": "General-parameter exact identities/local-chart checks; geometric universality and all-degree claims use the manuscript proof. The both-near script also has two exact quadratic-product-rank controls."
     }
   ],
   "proof_review": {
-    "scope": "Root read both complete new proofs and direct dependencies. Independent reviewers checked the degree-six rational-section obstruction and all smooth residual-plane charts; special Noether normalization, MCM/reflexive identification, arbitrary disjoint centres, Frobenius ideal annihilation, support-space bounds and both exceptional-image cases. The existing finite-window full10/no-rank-zero theorem was checked at its precise labels. No full audit of older classification results. The two final exclusion corollaries and the active README/plan/STATE summaries were independently checked, including the mu-minus1 inverse-centre prohibition.",
+    "scope": "Root read the complete three model proofs and the square-pencil all-centre argument. Independent reviewers completed cross-audits of all four new sections and reran their exact checkers, including general parameters, w=r restrictions, retained j=w collision, all-degree cohomology, bad-locus bounds, all smooth projection charts, residual module and both projection cases. No full audit of older classification results.",
     "formal_verification": "NOT_PERFORMED",
     "novelty": "NOT_ESTABLISHED"
   },
   "mathematical_scope": {
-    "geometry": "The proper non-two-torsion nodal branch is fully excluded: meeting centres by cubic supports and degree-six substitution, disjoint centres by a rank1 residual Ulrich module, quartic Frobenius fibres, and the actual-window no-rank-zero condition. This condition is not implied for an arbitrary symmetric N only from its kernel and determinant. All permitted nodal nonflex nontrivial two-torsion2+2 clusters with input-base-free singular-direction lifts are also excluded. Non-two-torsion near pairs, flex, cusp, singular-direction bases and other numerical profiles remain.",
+    "geometry": "All permitted input-base-free nodal nonflex2+2 clusters are excluded. The partner-near non-two-torsion model has a square pencil AB-C^2,CE+DF with a directly constructed rank1 residual Ulrich module. The vertex-near and both-near models are integral(2,2,2) surfaces with Theta invertible outside two intersecting lines. All nonnegative-degree Hilbert functions are4(n+1)^2 and the cokernel identifications are proved. No-rank-zero N is used only for disjoint two-quadric projections and is supplied by actual-window ten-entry quadratic spanning. Flex, cusp, singular-direction input bases, other profiles and all-degree AS coverage remain.",
     "completion": "One central algebra type and one fixed noncommuting pair are excluded. All-spectrum linear reduction is not a solution of the residual quadratics or AS certification."
   },
   "tex": {
-    "result": "PASS",
-    "verified_version": 1323,
-    "runtime": "Restored LuaLaTeX/latexmk runtime with Japanese support; ordinary repository build configuration was retained. Runtime packages and build intermediates are not tracked.",
-    "documents": [
-      {
-        "source": "papers/nc-p3.tex",
-        "pdf": "build/nc-p3.pdf",
-        "pages": 2427,
-        "bytes": 16320714,
-        "sha256": "b68ef89f308d5d1af2d9313e35e5e1a4dc877dac27ac8bdfb4cf896bdcf857ab",
-        "latexmk_exit_code": 0,
-        "lualatex_runs": 5,
-        "warning_lines": 88,
-        "overfull_hbox": 26,
-        "synctex_generated": true
-      },
-      {
-        "source": "research/plan_ja.tex",
-        "pdf": "build/plan_ja.pdf",
-        "pages": 34,
-        "bytes": 485019,
-        "sha256": "930a32745f38d643b63e1b2670ea77847513fbb1ae06deafb55917f1152bfd9b",
-        "latexmk_exit_code": 0,
-        "lualatex_runs": 2,
-        "warning_lines": 4,
-        "overfull_hbox": 0,
-        "synctex_generated": true
-      },
-      {
-        "source": "research/notes_ja.tex",
-        "pdf": "build/notes_ja.pdf",
-        "pages": 143,
-        "bytes": 1345390,
-        "sha256": "1e2782cd2f1482147ddaf58eab42b12dc7da6ef17e2af3a305998b73b18d5a54",
-        "latexmk_exit_code": 0,
-        "lualatex_runs": 2,
-        "warning_lines": 8,
-        "overfull_hbox": 3,
-        "synctex_generated": true
-      }
-    ],
-    "log_checks": {
-      "undefined_references": 0,
-      "undefined_citations": 0,
-      "missing_characters": 0,
-      "multiply_defined_labels": 0,
-      "undefined_control_sequences": 0,
-      "new_two_sections_overfull_hbox": 0
-    },
-    "visual_review": {
-      "main_pages": "2010--2017, covering the two new projection sections and final corollaries; 2013 for the Ulrich citation and 2427 for its bibliography entry.",
-      "plan_pages": "1--2",
-      "notes_pages": "9--10",
-      "root_independent_images": "Main2013,2016,2427; plan1; notes9.",
-      "result": "PASS: no clipping, overlap, missing characters or unresolved citations in the reviewed material.",
-      "scope": "Focused image inspection of changed content only. Existing whole-document layout and older mathematical results were not reaudited."
-    },
-    "existing_warnings": "Main has88 warning lines including73 existing PDF-bookmark warnings; plan4 and notes8. Existing overfull hboxes are26/0/3 for main/plan/notes; the two new sections have none. No claim is made that all historical layout warnings were removed."
+    "result": "BUILD_PENDING",
+    "last_verified_version": 1323,
+    "scope": "The v1324 sources are integrated. Final v1324 LuaLaTeX builds and changed-page image review are pending; the v1323 builds were separately verified."
   },
   "not_performed": [
     "Formal proof verification, external refereeing or novelty certification",
@@ -216,14 +187,14 @@
     "Finite-edge H2 via Theta, residual completion strata, all-degree AS recognition and full indexed classification."
   ],
   "concurrent_work": {
-    "scope": "No unfinished argument is counted as a saved theorem. Next research is the non-two-torsion near-pair six-section analysis recorded in STATE; not started in this checkpoint."
+    "scope": "Next mathematical work is cuspidal nonflex2+2 and nodal flex four-centre models. No unverified calculation from that next work is counted as a theorem in this checkpoint."
   },
   "remote_save": {
     "result": "VERIFIED",
     "verified_version": 1323,
     "commit": "15908f03350192d5647936c47117524f3136e48e",
     "tree": "40c33f78cb8415428c17f68443f106aaaca5b492",
-    "scope": "The complete v1323 mathematical source checkpoint was saved by a normal main update and its commit/tree read back exactly. The final literature attribution and this validation record are subsequent documentation-only additions."
+    "scope": "The v1323 source and final validation/literature commit f739dce4 were verified. The new v1324 mathematical source awaits its normal main save."
   },
   "hub_save": {
     "result": "VERIFIED",
@@ -236,7 +207,7 @@
       "uedakazushi/research-hub-okawa": "811e220dd6a07fb85a493e84702456a3c506d0c9",
       "uedakazushi/research-hub": "bdb049186b21103fd89d195aef1a15ffcd3ce0b7"
     },
-    "scope": "Both current README rows were updated after the v1323 source save, shared hub first, and read back exactly. Other research rows were preserved. The entries distinguish complete proper-pair exclusion from the remaining non-two-torsion near pairs and full classification."
+    "scope": "Both hubs reflect verified v1323. Update them after the v1324 mathematical checkpoint is saved and read back."
   },
   "literature_check": {
     "date": "2026-12-02",
