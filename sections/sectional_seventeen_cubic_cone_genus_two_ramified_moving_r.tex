@@ -1,0 +1,730 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{有限節点二重中心を動かす分岐スカラー枝の排除}
+\label{sec:f2-ramified-moving-r}
+
+節点方向空間 $\langle 1+t^3,t,t^2\rangle$ を固定し、二重中心母数を
+$r\in k^\times$ とする。本節では有限相異母数 $r,\tau$、
+分岐鉛筆 $\langle U^2,V^2\rangle$、
+$F_\tau$ 上の有限相異残根 $J,J+1$、共同行列 $G=\lambda I$ を扱う。
+命題\ref{prop:f2-joint-residue-determinant-trace}の必要条件は
+\begin{equation}\label{eq:f2-moving-r-necessary-scalar}
+       \lambda^2=\frac r\tau,
+       \qquad \tau=\frac r{\lambda^2},
+       \qquad r\ne0,\quad\lambda\ne0,\pm1.
+\end{equation}
+以下ではこの必要条件を課す。$J$ は任意の有限値である。
+標準節点方向空間を保ったまま $r=1$ に正規化したとは仮定せず、
+$r^3$ を独立に保持する。本節の係数模型とその関係式だけで
+実窓の存在、四窓整合、全次数AS性を結論しない。
+
+\subsection{原始五条件と全母数の五切断枠}
+
+$m=2J+1$、$j=J(J+1)$ と置く。旧核の枠を
+\[
+       ((t-r)U,\ (1+t^3)V,\ tV,\ t^2V)
+\]
+とし、原始入力を
+\[
+ f=A(t)U^2+\beta(t)UV+t\delta(t)V^2,
+ \quad\deg A\le1,\quad\deg\beta,\deg\delta\le3
+\]
+と書く。$\beta(t)=\sum_{i=0}^3b_it^i$、
+$\delta(t)=\sum_{i=0}^3d_it^i$ とすれば、五条件は
+\begin{equation}\label{eq:f2-moving-r-five-constraints}
+ b_3=\lambda b_0,\quad d_3=\lambda d_0,\quad\beta(r)=0,
+ \quad\beta(\tau)+mA(\tau)=0,
+ \quad\tau\delta(\tau)-jA(\tau)=0.
+\end{equation}
+最後の二式は $f|_{F_\tau}$ が
+$(U-JV)(U-(J+1)V)$ の倍数であることを表す。
+
+\begin{proposition}[一般二重点における正確な五切断枠]
+\label{prop:f2-moving-r-five-inputs}
+\eqref{eq:f2-moving-r-necessary-scalar}の全許容母数で、
+\eqref{eq:f2-moving-r-five-constraints}の解空間は正確に五次元である。
+\[
+ P_r(t)=(t-r)(t-\tau)\left(\lambda t+\frac1{r\tau}\right)
+\]
+と置くと、次の五切断がその基底を与える：
+\begin{equation}\label{eq:f2-moving-r-five-inputs}
+\begin{aligned}
+ a&=(\tau-t)U^2,& b&=t^2(t-\tau)V^2,\\
+ c&=P_r(t)UV,& d&=tP_r(t)V^2,\\
+ e&=-\tau(t-r)U^2+m t(t-r)UV
+                -\frac{j(\tau-r)}\tau t^2V^2.
+\end{aligned}
+\end{equation}
+これは $m=0$ も含み、$r=1$ では
+第\ref{sec:f2-ramified-residual-roots}節の節点模型に一致する。
+\end{proposition}
+\begin{proof}
+五切断は原始五条件を満たす。特に
+\[
+ e|_{t=\tau}=-\tau(\tau-r)(U-JV)(U-(J+1)V),
+ \qquad a|_{t=\tau}=b|_{t=\tau}=c|_{t=\tau}=d|_{t=\tau}=0.
+\]
+五条件の係数行列で、式を表示順に並べ、
+列を $(b_1,b_2,b_3,d_1,d_3)$ の順に取った行列式は
+\[
+ r\tau^3(r-\tau)
+       =\frac{r^5(\lambda-1)(\lambda+1)}{\lambda^8}\ne0.
+\]
+従って十次元の原始空間における解空間は五次元である。
+五入力の係数行列で、列を $(a,b,c,d,e)$、行を
+$(U^2,tU^2,UV,tV^2,t^3V^2)$ の順に取った行列式は
+\[
+ \tau(\tau-r)
+       =-\frac{r^2(\lambda-1)(\lambda+1)}{\lambda^4}\ne0.
+\]
+よって表示した五入力は独立であり、解空間を尽くす。
+いずれの小行列式も $J$ に依存しない。
+\end{proof}
+
+\subsection{共通三次式と正規化上の関係}
+
+以下では同じ文字 $a,b,c,d,e$ を五入力に対応する斉次座標に用いる。
+\begin{equation}\label{eq:f2-moving-r-constants}
+\begin{aligned}
+ n&=\tau=\frac r{\lambda^2},&
+ \rho&=\frac{(1-\lambda^2)(r^3+\lambda)}{\lambda r^2},&
+ \sigma&=\frac{(1-\lambda^2)(r^3+\lambda^3)}{\lambda^3r^2},\\
+ \eta&=1+\lambda^{-2},&\zeta&=\lambda^{-2},&
+ A&=a-\frac j{n^2}b,\qquad E=e-\frac jn b
+\end{aligned}
+\end{equation}
+と置き、
+\[
+ \ell=n\rho A-\sigma E,\qquad
+ K=n^2A^2-m^2ab-n\eta AE+\zeta E^2,\qquad
+ B=(2nA-\eta E)d+\rho bE
+\]
+とする。このとき
+\begin{equation}\label{eq:f2-moving-r-F-H}
+ F=ad^2+bc^2=0,\qquad
+ H=dK+bE\ell+mbBv=0,\qquad v=\frac cd=\frac U{tV}
+\end{equation}
+である。第一式は原始多項式における三次恒等式であり、
+第二式は正規化函数体における関係である。
+
+実際、$w=mv-nv^2-j/n$ と置けば
+\[
+ v^2=-a/b,\qquad
+ \frac Eb=\frac{t-r}{t-\tau}w,\qquad
+ \frac db=\frac{(t-r)(\lambda t+1/(r\tau))}{t}.
+\]
+$y=(t-r)/(t-\tau)$ に対し
+\[
+ \frac db(1-\eta y+\zeta y^2)+\rho y-\sigma y^2=0
+\]
+を得るので、分母を払うと
+\[
+ b^2dw^2+Eb w(\rho b-\eta d)+E^2(\zeta d-\sigma b)=0.
+\]
+この左辺を $v^2+a/b$ で割った余りが $H$ である。
+以上の式は函数体で導出した後、分母を払い原始五入力への代入恒等式としても検査する。
+
+新しく現れる $\rho=0$ の枝は
+\begin{equation}\label{eq:f2-moving-r-rho-zero}
+ \lambda=-r^3,\quad \tau=r^{-5},\quad r\ne0,\quad r^6\ne1,
+ \qquad\sigma=-\frac{(r^6-1)^2}{r^8}\ne0
+\end{equation}
+である。$r=1$ では許容範囲外なので、固定 $r=1$ の模型には現れない。
+
+\subsection{三次関係の全母数での層別}
+
+\begin{proposition}[一般二重点・一般残根の三次関係]
+\label{prop:f2-moving-r-cubic-strata}
+\eqref{eq:f2-moving-r-five-inputs}の同次関係イデアルを
+$I\subset k[a,b,c,d,e]$ とする。全許容母数で
+\[
+ \dim I_3=
+ \begin{cases}
+ 1&(2J+1)(\lambda+r^3)\ne0,\\
+ 2&(2J+1)(\lambda+r^3)=0.
+ \end{cases}
+\]
+一次元の場合は $F$ が生成する。$m=0$ では第二生成元に
+$H_0=dK+bE\ell$ を、$\rho=0$ では
+\[
+       H_\rho=dK+bE\ell+mbc(2nA-\eta E)
+\]
+を取れる。$m=\rho=0$ の交点では二式は一致し、三次関係は依然として正確に二本である。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:f2-moving-r-F-H}から $H_0,H_\rho$ はそれぞれの枝で
+原始入力の三次関係となる。いずれの $a^2d$ 係数も $n^2\ne0$ であるため、
+$F$ から独立である。従って三次代入行列の階数は全体で高々34、
+$m\rho=0$ の合併上で高々33である。
+
+三十五個の三次単項式を原始入力へ代入する線型写像の係数行列を
+$\Phi_3$ とする。列は $0\le i\le j\le k\le4$ の辞書順、
+変数順は $(a,b,c,d,e)$ とする。行は一般母数の展開に現れる
+$(t,U,V)$ の指数三つ組の辞書順である。特殊化後もこの行番号を保持する。
+許容範囲で単元である $\lambda^6r^6$ を行列全体に掛けた
+$58\times35$ 多項式行列を $M_3$ とする。
+
+次の三組の固定行・列を用いる。添字は全て0から数え、表示順に並べる。
+\begin{align*}
+ R_{34}={}&(0,4,9,15,55,52,48,1,53,3,2,5,49,50,6,32,42,\\
+           &\quad46,41,43,47,10,33,8,38,11,17,45,37,7,14,12,21,19),\\
+ C_{34}={}&(25,26,28,31,22,17,15,9,20,0,2,10,16,12,3,1,6,\\
+           &\quad7,5,27,29,32,11,4,13,21,23,18,8,30,14,24,34,33),\\
+ R_A={}&(0,4,9,53,15,55,49,52,48,1,5,3,2,42,50,6,32,\\
+           &\quad46,41,22,10,16,45,28,44,17,7,8,12,13,14,19,21),\\
+ C_A={}&(25,26,28,20,31,22,16,17,15,9,10,0,2,6,12,3,1,\\
+           &\quad7,5,32,27,29,21,23,18,13,11,4,8,30,14,24,34),\\
+ R_B={}&(0,4,9,15,22,28,34,1,16,3,2,23,5,29,10,24,17,\\
+           &\quad7,6,12,11,18,43,53,35,47,33,46,30,13,38,19,8),\\
+ C_B={}&(25,26,28,31,22,17,15,9,20,0,2,16,10,18,12,5,7,\\
+           &\quad4,3,1,6,8,27,32,23,29,11,21,24,14,13,34,30).
+\end{align*}
+対応する行列式を $D_{34},D_A,D_B$ と書くと、厳密な多項式恒等式として
+\begin{align*}
+ D_{34}&=-\lambda^{137}r^{244}m^2
+       (\lambda-1)^{19}(\lambda+1)^{19}(\lambda+r^3),\\
+ D_A\big|_{J=-1/2}&=\frac{\lambda^{145}r^{230}}{16384}
+       (\lambda-1)^{19}(\lambda+1)^{19},\\
+ D_A\big|_{\lambda=-r^3}&=j^7r^{665}(r^6-1)^{19},\\
+ D_B\big|_{\lambda=-r^3}&=-8r^{584}m^6(r^6-1)^{13}
+           (3j+1)\bigl(j(r^6-5)-1\bigr)
+\end{align*}
+となる。第一式から $m(\lambda+r^3)\ne0$ 上の階数は34である。
+第二式から $m=0$ の全許容枝で階数は33である。
+第三式は $\rho=0$ かつ $J\ne0,-1$ を全て覆い、
+交点 $J=-1/2$ における値も
+\[
+                -\frac{r^{665}(r^6-1)^{19}}{16384}\ne0
+\]
+である。残る $J=0,-1$ では第四式がどちらも
+\[
+                   8r^{584}(r^6-1)^{13}\ne0
+\]
+となる。同じ $(R_B,C_B)$ を両方の値に使っており、
+$J$ の多項式による除算や、根移動の一般点からの極限を用いない。
+従って $\rho=0$ の全枝でも階数は33である。
+既に得た上界と合わせて結論を得る。
+\end{proof}
+
+\paragraph{再現方法と検証の範囲}
+\path{computations/cubic_cone_genus_two_ramified_moving_r.py}
+は原始入力から $M_3$ を組み立て、上の四つの小行列式を
+$\mathbb Q[r,\lambda,J]$ またはその明示された特殊化の多項式環で再計算する。
+固定された三組の行・列は \texttt{CUBIC\_MINOR\_INDICES} に保持し、
+キャッシュや以前の核計算の出力は読み込まない。
+同じ実行で原始五条件、五次元枠の二つの小行列式、
+$F,H$ と二本目の三次関係の代入恒等式、全例外枝の被覆を検査する。
+通常実行はPythonとSymPyだけに依存する。
+\texttt{--compare-fixed-r} を付けると、正本の固定 $r=1$ 模型との
+五入力・定数・関係式の係数一致も検査する。
+\texttt{--json} で同じ検証の機械可読結果を出力できる。
+以上は標本による推測ではなく多項式恒等式と非零小行列式による証明であるが、
+形式証明器による形式化は行っていない。
+
+
+\subsection{全母数での生成元数上限}
+
+以下、原始生成加群の台を $D_j=\{q:\dim_k(\widetilde{\mathsf M}\otimes k(q))\ge j\}$ と書く。
+\begin{proposition}[二重中心も動く節点模型の生成元数]
+\label{prop:f2-moving-r-source-bound}
+節点の方向三次を $\langle1+t^3,t,t^2\rangle$ に固定し、
+$r\ne0$、$\lambda\ne0,\pm1$、$\tau=r/\lambda^2$ とする。
+残余根 $J,J+1$ に対応する原始五入力で、旧核四切断から生成される
+加群を $\mathsf M$ とする。$m=2J+1$ と置く。
+全ての $J$ について、三生成元以上を要する源の台は平面
+\[
+             D_3\subset\{c=d=0\}
+\]
+に含まれる。さらに $m\ne0$ なら、全ての幾何点 $q$ で
+\[
+             \dim_k(\widetilde{\mathsf M}\otimes k(q))\le2
+\]
+である。この二生成元上限は $\rho=0$、すなわち
+$\lambda+r^3=0$ の枝も含み、$r^3=1$ を仮定しない。
+\end{proposition}
+\begin{proof}
+$n=\tau$、$j=J(J+1)$、$A=a-jb/n^2$、$E=e-jb/n$ と置く。
+原始旧核の基底を
+\[
+ \bigl(\kappa_0,\,
+ \kappa_1-(r^2+r^{-1})\kappa_2,\,
+ \kappa_2,\,\kappa_3-r\kappa_2\bigr)
+\]
+へ変更する。原始関係から次の四列を取れる。
+\[
+ R_1=(d,0,0,-c)^{\mathsf t},\qquad
+ R_2=(mb,0,(n-r)E,nA-E)^{\mathsf t},
+\]
+\[
+ R_3=\begin{pmatrix}
+ 0\\-\lambda^2r^2b\\r^3(\lambda-1)d\\
+ \lambda((-\lambda^2+r^3(\lambda+1))b+r^2d)
+ \end{pmatrix}.
+\]
+第四列 $R_4$ の第一・第二成分は
+\begin{align*}
+ (R_4)_0&=\lambda r^3(\lambda+1)c-m\lambda^3r^2d
+                  -m\lambda^2\bigl(\lambda^3(r^3-1)+r^3\bigr)b,\\
+ (R_4)_1&=\lambda^3r^2(rA+\lambda E)
+                  +j\lambda^6r(\lambda+1)b
+\end{align*}
+である。これらへの行・列変更は、基本単元 $r,\lambda$ だけを割る。
+
+$D_3$ 上では四生成元間の関係の階数は一以下である。
+$[R_1\ R_2]$ の二次小行列式は $(n-r)dE$、$(n-r)cE$ を含む。
+$n-r\ne0$ だから、$E\ne0$ なら直ちに $c=d=0$ となる。
+$E=0$ で $(c,d)\ne(0,0)$ とすると、$R_1\ne0$ であり、
+$R_3$ の第二成分から $b=0$ が従う。
+$d\ne0$ なら $R_3$ の第三成分が $R_1$ から独立となるので、$d=0$ である。
+しかし $c\ne0$ の場合には $R_4$ の第一成分
+$\lambda r^3(\lambda+1)c$ が $R_1$ から独立となり、やはり矛盾する。
+この議論は $m$ と $\rho$ を割らず、全ての $J$ で平面包含を証明する。
+
+以下 $m\ne0$ とする。
+原始基底の一次関係行列を $L$ とすると、次の二次小行列式がある。
+\[
+ -m\lambda^4r^2b^2,\qquad
+ r^3d^2\quad(b=0\text{ の後}),\qquad
+ -\lambda r^4(\lambda+1)c^2\quad(b=d=0\text{ の後}).
+\]
+従って一次関係の階数一以下の点では、順に $b=d=c=0$ となる。
+この直線上の $L$ の第四列と第一列の第二成分は
+\[
+ L_{\bullet,4}=(0,0,r(ar-e),-ar+\lambda^2e)^{\mathsf t},
+ \qquad L_{2,1}=\lambda^3r^2(ar+\lambda e)
+\]
+である。第四列が零なら $ar=e=\lambda^2e$ となり、
+$\lambda^2\ne1$ と射影的非零性に反する。
+よって階数一以下なら $ar+\lambda e=0$、すなわち
+\[
+             q=[-\lambda/r:0:0:0:1]
+\]
+に限られる。
+実際、この点での $[R_2\ R_4]$ の第三・第四行の小行列式は
+\[
+           -r(\lambda-1)^2(\lambda+1)^2(\lambda^2+r^3)
+\]
+なので、一次関係だけの候補母数は $\lambda^2+r^3=0$ である。
+
+原始二次関係行列を $N$ とする。その第一列の第二成分は
+\[
+                     N_{2,1}=-a^2\lambda^3r^3(\lambda+1)
+\]
+である。$L$ の第四列と $N$ の第一列から第二・第三行を取った
+二次小行列式は、$q$ において
+\[
+                        -\lambda^5r^2(\lambda+1)^2\ne0
+\]
+となる。これは全ての $J$ で、候補母数への剰余を取る前から成り立つ恒等式である。
+従って残る候補でも関係の階数は二以上であり、全点で二生成元上限を得る。
+なお $\lambda^2+r^3=0$ と $\rho=0$ が同時に成り立つと
+$\lambda(\lambda-1)=0$ となるので、許容域では交わらない。
+\end{proof}
+
+\paragraph{原始関係の証明書と適用範囲。}
+\path{computations/cubic_cone_genus_two_ramified_moving_r_relations.py}
+は、原始四切断と五入力の積の全係数から関係枠を作る。
+一次の係数行列は階数十六、核次元四であり、指定最大小行列式は
+\[
+              -\lambda^{24}r^{40}m(\lambda-1)^2(\lambda+1)
+\]
+である。二次では階数三十六、核次元二十四であり、指定最大小行列式は
+\[
+              -\lambda^{105}r^{177}m(\lambda-1)^9(\lambda+1)^7
+\]
+である。作用素の分母除去には基本単元だけを用い、
+関係枠の独立性を示す自由座標も $r,\lambda$ の単元だけである。
+二つの指定最大小行列式は、主元積だけでなく、選んだ原始係数部分行列の
+行列式を多項式環上で独立に再計算して照合する。
+全列の原始係数恒等式を検査し、$m=0$ への特殊化でも有効な関係列として使用する。
+このとき関係枠が全関係を尽くすことは必要としない。
+\path{computations/verify_cubic_cone_genus_two_ramified_moving_r_source.py}
+は、上の簡約列、全一次候補の限定、および候補を消す単元小行列式を再生成・確認する。
+$m=0$ に二生成元上限を拡張したり、源の台の集合的包含を非被約構造の記述へ
+読み替えたりはしない。
+
+
+\subsection{対称残余根における全母数の台}
+
+\begin{proposition}[動く節点二重中心と対称根の非巡回台]
+\label{prop:f2-moving-r-symmetric-support}
+節点の動く二重中心模型で $J=-1/2$ とする。
+$n=\tau$、$A=a+b/(4n^2)$、$E=e+b/(4n)$、
+$\ell=n\rho A-\sigma E$ を用い、点の座標を $(A:b:c:d:E)$ の順に書く。
+非巡回台 $D_2$ は三直線
+\begin{gather*}
+ L_+=\{A=E=0,\ c=d/(2n)\},\qquad
+ L_-=\{A=E=0,\ c=-d/(2n)\},\\
+ B=\{c=d=0,\ \ell=0\}
+\end{gather*}
+と二点 $P_0=[1:0:0:0:0]$、$P_1=[0:0:0:0:1]$ の和集合に含まれる。
+この結論は $\rho=0$、$\lambda^2+r^3=0$ とそれらの許容特殊値を全て含む。
+三直線は $[0:1:0:0:0]$ で交わるから、任意の四入力射影の下で
+$D_2$ の像を含む非零二次式が存在する。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:f2-moving-r-source-bound}の原始関係行列 $L,N$ に $J=-1/2$ を代入する。
+これらが全関係を尽くすことは使わず、全列が原始関係であることだけを使う。
+\[
+ \kappa=\lambda/r,\qquad
+ \nu=-\frac{\lambda(\lambda-1)(\lambda^2+r^3)}{r^3},\qquad
+ Q=c^2-\frac{d^2}{4n^2}-\nu dE
+\]
+と置く。$L$ の三次小行列式の定数係数線型結合として、
+\[
+ Eb c,\quad Eb d,\quad Ec(A+\kappa E),\quad
+ Ed(A+\kappa E),\quad EQ,\quad bE\ell
+\]
+が得られる。また $E=0$ への制限後には
+\[
+ Ad^2,\qquad b\left(c^2-d^2/(4n^2)\right),\qquad
+ d\left(c^2-d^2/(4n^2)\right)
+\]
+が得られる。全ての結合係数の分母は基本単元
+$r\lambda(\lambda-1)(\lambda+1)$ の因子だけである。
+
+従って $E\ne0,b\ne0$ なら $c=d=\ell=0$ より $B$ に入る。
+$E\ne0,b=0$ なら $c=d=0$、または $A+\kappa E=Q=0$ である。
+$E=0,d\ne0$ では $A=0,c=\pm d/(2n)$ となる。
+$E=d=0$ では $bc^2=0$ だから、残る可能性は
+\begin{gather*}
+ \mathcal C=\{c=d=E=0\},\qquad
+ \mathcal D=\{b=d=E=0\},\\
+ \mathcal E=\{b=c=d=0\},\qquad
+ \mathcal K=\{b=0,A+\kappa E=0,Q=0\}
+\end{gather*}
+で覆われる。
+
+$L$ の二列と $N$ の一列から作る三次小行列式の制限イデアルは、
+次の四次式を含む。
+\[
+ \begin{array}{c|c}
+  \mathcal C&\rho A^2b^2\\
+  \mathcal D&c^4\\
+  \mathcal E&AE^2\ell\\
+  \mathcal K&cE^3,\ dE^3
+ \end{array}
+\]
+最後の行では $Q$ の二次倍も加える。
+ここでも結合係数の分母は基本単元だけである。
+特に $\mathcal C$ の証明書には、零始まりの添字で $L$ の列 $2,3$ と
+$N$ の列 $1$、行 $0,1,2$ を選べば、
+$-\lambda^4r^7\rho A^2b^2$ という一つの原始小行列式を使える。
+有理関数体上で比例する小行列式のうち、特殊値で消えるものだけを
+代表として選ぶことによる余分な分母は導入しない。
+
+$\rho\ne0$ なら $\mathcal C$ の残余は $[0:1:0:0:0]$ と $P_0$ だけである。
+$\rho=0$ なら $\lambda=-r^3$、$r^6\ne1$ であり、
+\[
+                    \sigma=-\frac{(r^6-1)^2}{r^8}\ne0
+\]
+だから $\mathcal C=B$ となる。
+$\mathcal D$ には $P_0$ だけが残り、$\mathcal E$ には
+$P_0,P_1$ と $B$ 上の点だけが残る。
+$\mathcal K\cap\{E\ne0\}$ では $c=d=0$ となるため、
+$\mathcal E$ の条件を再使用できる。
+$\mathcal K\cap\{E=0\}$ は $L_+\cup L_-$ に入る。
+以上で被覆を得る。$\rho,\sigma$ が同時に零になる許容母数はないので、
+$B$ は全域で直線である。
+
+三共点直線は二次式に高々 $3+3+3-2=7$ 条件を課し、
+二点を加えても高々九条件である。
+四入力の二次式を源へ引き戻して数えた上界だから、
+射影後の交点や点の衝突を許しても十次元空間に非零元が残る。
+\end{proof}
+
+この証明の全所属式を
+\path{computations/verify_cubic_cone_genus_two_ramified_moving_r_symmetric.py}
+が原始関係から再生成する。母数を局所化する因子は全て検査し、
+$\rho$ や $\nu$ を割る一般点の議論で特殊値を代用していない。
+
+
+\subsection{二重中心を動かした節点の非巡回台}
+\label{sec:f2-moving-r-noncyclic-support}
+
+この小節では $r\ne0$, $\lambda\ne0,\pm1$,
+$\tau=r/\lambda^2$ とし、$m=2J+1\ne0$ とする。
+$n=\tau$, $j=J(J+1)$ と
+\[
+ A=a-jb/n^2,\quad E=e-jb/n,\quad
+ \ell=n\rho A-\sigma E
+\]
+を用いる。さらに
+\[
+ \kappa=\frac\lambda r,\qquad
+ \nu=-\frac{\lambda(\lambda-1)(\lambda^2+r^3)}{r^3},\qquad
+ Q=c^2-\frac m n cd+\frac j{n^2}d^2-\nu dE
+\]
+と置く。$\rho\ne0$ の場合には
+\[
+ \beta=\frac\sigma{n\rho}
+       =\frac{r^3+\lambda^3}{r(r^3+\lambda)}
+\]
+も用いる。$\nu=0$ や $\beta=0$ は除かない。
+
+\begin{proposition}[全二重中心での非巡回台の上界]
+\label{prop:f2-moving-r-noncyclic-support}
+原始旧核四切断の生成加群の非巡回台を $D_2$ とする。
+\[
+ L_k=\{E=0,\ c=kd/n,\ A=-kmb/n^2\},\qquad k=J,J+1
+\]
+と置くと、$\rho\ne0$ の全母数で
+\begin{gather*}
+ D_2\subset L_J\cup L_{J+1}\cup\{P_0,P_1,P_2\},\\
+ P_0=[1:0:0:0:0],\quad P_1=[0:0:0:0:1],\quad
+ P_2=[\beta:0:0:0:1]
+\end{gather*}
+である。$\rho=0$、すなわち $\lambda=-r^3$ の全母数では
+\[
+ D_2\subset L_J\cup L_{J+1}\cup\mathcal C\cup\{P_1\},
+ \qquad\mathcal C=\{c=d=E=0\}.
+\]
+二直線 $L_J,L_{J+1}$ は交わらず、$\mathcal C$ はその異なる端点を結ぶ。
+任意の四入力射影について、非巡回像への三次式の制限空間は高々十一、
+二次式では $\rho\ne0$ の場合は高々九、$\rho=0$ の場合は高々八次元である。
+従っていずれの場合も非巡回像を含む非零二次式が存在する。
+これは台の集合論的上界であり、非被約構造の同定ではない。
+\end{proposition}
+
+\begin{proof}
+原始五入力と旧核四切断の積から構成した一次関係行列を $L$、
+二次関係行列を $N_2$ とする。列数はそれぞれ四、二十四である。
+以下では原始表示の行と列の順序を固定し、すべて零始まりの番号を用いる。
+$D_2$ の各点で $\operatorname{rank}[L\ N_2]\le2$ だから、
+これらの三次小行列式は全て零となる。
+これらの必要条件に全次数の関係を尽くすという仮定は不要である。
+
+\paragraph{$\rho\ne0$ の六曲線縮約。}
+$L$ の十六個の $3\times3$ 小行列式のイデアルは
+\begin{equation}\label{eq:f2-moving-r-six-support-identities}
+ Eb^2,\quad Ec(A+\kappa E),\quad Ed(A+\kappa E),\quad
+ EQ,\quad dQ,\quad F+\kappa Ed^2
+\end{equation}
+を含む。ここで $F=(A+jb/n^2)d^2+bc^2$ である。
+この所属は真の小行列式の係数を用いた線型結合として検査する。
+行と列の三元部分集合をそれぞれ辞書式に並べた十六個の小行列式に、
+\[
+ (13,6,15,5,4,3,8,14,9,2,12,0,1,7,11,10)
+\]
+という順序を与えて自由係数を零とすると、六つの係数解の分母は
+非零有理数倍を除き、順に
+\[
+\begin{gathered}
+ \lambda^6r^3m(\lambda-1)^2(\lambda+1)(\lambda+r^3),\\
+ \lambda^3r^5(\lambda-1)(\lambda+1),\quad
+ \lambda^3r^5(\lambda-1)(\lambda+1),\\
+ \lambda r^7(\lambda-1)(\lambda+1)^2,\quad
+ \lambda^4r^8(\lambda-1)(\lambda+1),\quad
+ \lambda^3r^6(\lambda-1)(\lambda+1)
+\end{gathered}
+\]
+に取れる。従ってこの所属は仮定した開集合の全点で有効である。
+特に、後の $\rho=0$ への特殊化で使用する後五式は $m$ も $\rho$ も除算しない。
+
+$E\ne0$ では $b=0$ であり、$A+\kappa E\ne0$ なら $c=d=0$、
+そうでなければ $Q=0$ である。
+$E=0$, $d\ne0$ では
+\[
+ Q=(c-Jd/n)(c-(J+1)d/n)
+\]
+から $c=kd/n$ となる。$F=0$ と $j+k^2=km$ により $A=-kmb/n^2$ である。
+$E=d=0$ では $bc^2=0$ となる。
+従って $D_2$ は二本の $L_k$ と
+\begin{gather*}
+ \mathcal C=\{c=d=E=0\},\qquad
+ \mathcal D=\{b=d=E=0\},\\
+ \mathcal E=\{b=c=d=0\},\qquad
+ \mathcal K=\{b=0,A=-\kappa E,Q=0\}
+\end{gather*}
+で覆われる。
+
+\paragraph{四曲線での混合小行列式。}
+$L$ の二列と $N_2$ の一列からなる混合 $3\times3$ 小行列式を用いる。
+$\mathcal C$ 上では、行 $(0,1,2)$、$L$ の列 $(2,3)$、$N_2$ の列 $1$ の小行列式が
+\begin{multline*}
+ \lambda^{11}r(\lambda-1)(\lambda+1)(\lambda+r^3)\\
+ {}\cdot b^2(n^2A+Jmb)(n^2A+(J+1)mb)
+\end{multline*}
+に等しい。係数は $\rho\ne0$ の仮定の下で単元である。
+従って $\mathcal C$ に残るのは $P_0$ と二直線の端点だけである。
+比例する別の小行列式の母数因子を除去してこの結論を得るのではなく、
+上の一つの元の小行列式を直接用いる。
+
+$\mathcal D$ と $\mathcal E$ 上の混合小行列式のイデアルは、
+それぞれ $c^4$ と $AE^2\ell$ を含む。
+その係数解の分母は
+\[
+ \lambda r^6(\lambda-1)(\lambda+1),\qquad
+ \lambda^9r^5(\lambda-1)(\lambda+1)
+\]
+に取れる。従って $\mathcal D$ では $P_0$、
+$\mathcal E$ では $P_0,P_1,P_2$ だけが残る。
+$\mathcal K$ 上では、混合小行列式に $Q$ の二次式倍を加えたイデアルが
+$E^4$ を含み、係数解の分母は
+\[
+ \lambda^7r^3(\lambda-1)^2(\lambda+1)^4(\lambda^2+r^3)
+\]
+に取れる。従って $\nu\ne0$ なら $E=0$ となり、二直線の点に入る。
+
+\paragraph{$\nu=0$ の全例外曲線。}
+$\lambda^2+r^3=0$ の許容点に対して $u=-\lambda/r$ と置けば
+\[
+ r=-u^2,\qquad\lambda=u^3,\qquad u\ne0,\quad u^6\ne1
+\]
+である。逆にこの表示は全許容点を与えるので、有限標本への特殊化ではない。
+このとき $\kappa=-u$, $\beta=u$ であり、$\mathcal K$ は
+\[
+ A=uE,\quad b=0,\quad Q=(c+Ju^4d)(c+(J+1)u^4d)=0
+\]
+となる。元の関係行列へこの母数を先に代入し、混合小行列式と $Q$ の二次式倍から
+$cE^3,dE^3$ が得られる。係数の分母はそれぞれ
+\[
+ u^{28}(u^3+1)^3,\qquad u^{19}(u^3+1)^2
+\]
+であり、$J$ の多項式は一切除算しない。
+$E\ne0$ では $c=d=0$ となり、残点は $P_2$ である。
+以上で $\rho\ne0$ の全母数を覆った。
+$\beta=0$ における $P_1=P_2$ という衝突も許される。
+
+\paragraph{$\rho=0$ の全例外曲線。}
+ここでは $\lambda=-r^3$, $r\ne0$, $r^6\ne1$ であり、
+\[
+ \sigma=-\frac{(r^6-1)^2}{r^8}\ne0,\qquad
+ \nu=-r^3(r^3+1)^2\ne0
+\]
+となる。$L$ の元の小行列式に、この母数を先に代入すると、$E^2b$ がそのイデアルに入る。
+同じ列順で得た係数解の分母は
+\[
+ r^{18}(r-1)^2(r+1)^3(r^2-r+1)^3(r^2+r+1)^2
+\]
+であり、許容域で単元である。
+式\eqref{eq:f2-moving-r-six-support-identities}の後五式と、
+$\mathcal D,\mathcal E,\mathcal K$ の三つの混合小行列式の係数解は、
+その分母がこの曲線上で単元なので、そのまま特殊化できる。
+
+$E\ne0$ では今度は $E^2b=0$ から $b=0$ となる。
+$A+\kappa E\ne0$ の場合は $c=d=0$ であり、
+$AE^2\ell=-\sigma AE^3=0$ から $A=0$、すなわち $P_1$ に限られる。
+$A+\kappa E=0$ の場合は $\mathcal K$ に入り、
+$E^4$ の所属と $\nu\ne0$ から矛盾する。
+$E=0$ では先の縮約により二直線、$\mathcal C$、$\mathcal D$ に入り、
+$\mathcal D$ では $c^4=0$ から $P_0\in\mathcal C$ だけが残る。
+$\mathcal C$ は全体を上界として保持する。これで第二の被覆が得られる。
+この段落の係数恒等式は $m$ を除算していないが、
+命題の直線配置と条件数の記述には $m\ne0$ を用いる。
+
+\paragraph{射影後の条件数。}
+$L_J,L_{J+1}$ の共通点があれば、$c=Jd/n=(J+1)d/n$ より $c=d=0$、
+二つの $A$ の式の差から $mb=0$、従って全座標が零となる。
+よって二直線は交わらない。
+$\mathcal C$ は各直線とその $d=0$ の端点で交わり、$m\ne0$ より二端点は異なる。
+$\rho\ne0$ の二直線と三点は、二次式へ高々 $2\cdot3+3=9$ 条件、
+三次式へ高々 $2\cdot4+3=11$ 条件を課す。
+$\rho=0$ の三直線では二つの異なる交点で値が一致するため、
+二次式の制限空間は高々 $3\cdot3-2=7$、三次式では高々 $3\cdot4-2=10$ 次元である。
+$P_1$ を加えて高々八、十一となる。
+射影先の式を元の直線と点へ引き戻した空間の上界なので、
+射影後に交わりや収縮、点の衝突が起きてもこの上界は変わらない。
+射影先の二次式全体は十次元であり、所要の非零二次式が存在する。
+\end{proof}
+
+\paragraph{検証と再現。}
+\path{computations/verify_cubic_cone_genus_two_ramified_moving_r_support.py}
+は原始入力から一次・二次関係を再生成し、指定小行列式と
+上記の全係数恒等式、分母の許容因子、二つの例外曲線を厳密係数で検査する。
+\path{computations/cubic_cone_genus_two_ramified_residual_root_support.py}
+の共通係数処理は、比例する小行列式をまとめる際も元の式を保つ。
+$\mathcal C$ では指定した単一小行列式を直接使い、
+代表選択による不要な母数因子を仮定に加えない。
+ここでの検証は計算証明書の確認であり、形式証明器による検証や新規性の確認ではない。
+
+
+\subsection{有限相異母数・相異根の分岐スカラー枝の全排除}
+
+\begin{theorem}[一般節点二重中心のスカラー全中心排除]
+\label{thm:f2-moving-r-scalar-all-centres}
+節点方向三次を $\langle1+t^3,t,t^2\rangle$ とし、
+有限母数 $r,\tau$ は $r\tau(r-\tau)\ne0$ を満たすとする。
+分岐鉛筆 $\langle U^2,V^2\rangle$、残余母線上の有限相異二根 $J,J+1$ を取る。
+任意の $J$ と全スカラー接合 $G=\lambda I$ について、
+どの四入力中心でも被約四辺有限・整反対八次・余因子横断次数十七の実窓は存在しない。
+ここでは $r^3=1$ を仮定しない。
+\end{theorem}
+\begin{proof}
+実窓を仮定すると、留数必要条件から
+$\lambda\ne0,\pm1$、$\tau=r/\lambda^2$ である。
+定理\ref{thm:f2-five-linear-relations-invertible-centre}と
+補題\ref{lem:f2-five-one-centre-module-identification}により、
+原始五入力による固定生成加群 $\mathsf M$ は、実中心 $C$ に対応する四入力環 $R$ 上で
+実反対行列による全二次表示を持つ。五入力環は $S=R[z]$ である。
+実反対行列の十成分が全二次式を張るため階数零点はなく、
+被約二十印 $Z$ の各点で $\operatorname{rank}N=1$ である。
+従ってそのファイバー次元が三、
+$R_3\to H^0(Z,\mathcal O_Z(3))$ は同型であり、
+整八次支持のため $\operatorname{Ann}_R(\mathsf M)_4=0$ である。
+これらは実窓の仮定から得るもので、任意の中心に対して二次表示を無条件に構成してはいない。
+
+$m=2J+1=0$ では命題\ref{prop:f2-moving-r-symmetric-support}により、
+$m\ne0$ では命題\ref{prop:f2-moving-r-noncyclic-support}により、
+非巡回台の射影は非零二次式に含まれる。
+命題\ref{prop:f2-moving-r-source-bound}により、全 $J$ で $D_3$ は平面 $c=d=0$ に含まれるので、
+その射影を含む非零一次式も存在する。
+従って命題\ref{prop:cubic-annihilator-centre-evaluation}を適用でき、
+\[
+        \operatorname{Ann}_S(\mathsf M)_3\longrightarrow k,
+                       \qquad P\longmapsto P(C)
+\]
+は単射である。$m\rho=0$ では命題\ref{prop:f2-moving-r-cubic-strata}の独立な二三次式に矛盾する。
+
+残る $m\rho\ne0$ では全ての源の点で二生成元以下であり、上の単射性から $F(C)\ne0$ を得る。
+式\eqref{eq:f2-moving-r-F-H}は、
+命題\ref{prop:f2-general-root-quartic-independence}の任意定数の恒等式に
+本節の $n,\rho,\sigma,\eta,\zeta$ と $q=j/n^2,m=2J+1$ を代入したものに一致する。
+従って四次零化式 $G_0,\ldots,G_3$ は $FS_1$ を法として独立である。
+$F$ で割った余りの $z^2$ 係数を $Q_i\in R_2$ とすると、
+源の二生成元上限と整八次支持を用いる
+系\ref{cor:quadratic-remainders-window-independent}から四つの $Q_i$ は独立である。
+命題\ref{prop:f2-general-root-remainder-rank-three}の階数三の一次関係から共通非定数因子はなく、
+命題\ref{prop:four-quadrics-cubic-growth}より
+\[
+                       \dim R_1\langle Q_0,Q_1,Q_2,Q_3\rangle\ge12
+\]
+となる。
+
+非巡回像を避ける印では三次元ファイバーが巡回 $k[z]$ 加群となるため、全ての $Q_i$ が消える。
+一方、非巡回台を覆う二直線と三点は、三次式に高々十一条件しか課さない。
+従って上の十二次元以上の空間には、非巡回像の印でも消える非零三次式がある。
+これは全二十印で零となり、三次評価の単射性に矛盾する。
+以上で全ての母数層と全実中心を排除した。
+\end{proof}
+
+\begin{corollary}[有限二重中心と分岐点も動かす節点・尖点の適用域]
+\label{cor:f2-finite-ramified-scalar-exclusion}
+有限母数 $r,\tau$ は $r\tau(r-\tau)\ne0$ を満たすとする。
+付着点を無限遠とする二重中心の母線座標において、
+分岐鉛筆を $\langle(U-u_0V)^2,V^2\rangle$ とし、
+残余母線上の二根 $u_1,u_2$ は有限かつ相異なるとする。
+節点・尖点の両型で、任意の有限 $r\ne0$ に対する全スカラー接合と全四入力中心は、
+前定理の実窓から排除される。
+\end{corollary}
+\begin{proof}
+まず元の $t$ 座標で命題\ref{prop:f2-ramified-scalar-fibre-affine}を用い、
+\[
+ U=(u_2-u_1)U'+\frac{u_0}{r^{\varepsilon}}t^{\varepsilon}V,
+ \qquad
+ J=\frac{u_1-u_0(\tau/r)^{\varepsilon}}{u_2-u_1}
+\]
+とする。ここで $\varepsilon=1,2$ はそれぞれ節点・尖点に対応する。
+分岐鉛筆は標準形、残余根は $J,J+1$ となり、スカラー接合は保存される。
+節点では底の母数を変えずに前定理を適用する。
+尖点では命題\ref{prop:f2-cuspidal-ramified-r-normalization}により
+続いて $t=rs$ と置けば $r'=1$、$T=\tau/r$、$\lambda'=r\lambda$ となる。
+この順序での合成変更は $U=(u_2-u_1)U'+u_0s^2V$ である。
+従って定理\ref{thm:f2-general-root-scalar-uniform-exclusion}の尖点部分を適用できる。
+\end{proof}
+
+本結論は、有限相異母数・有限相異根・分岐鉛筆のスカラー接合を全て覆う。
+非スカラー共同接合、同母数、無限遠の母数・根、重根とその近接方向、他の中心型、
+四窓の全次数AS条件をこれによって処理したとは主張しない。
+これらの残余では原始の値・ジェット条件から再開し、
+相異根の場合の証明を極限だけで延長しない。
