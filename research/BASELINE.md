@@ -75,6 +75,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 `sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex` は、上記無基点特異母線枝の全繊維条件を全局所近接型へ展開する。SNC支持の自由点・二成分交点の二操作と、H次数0成分への後続中心の禁止だけで、二中心・四中心それぞれ二型を得る。二重中心母数では旧母線のH0成分を保持し、根の二重例外を単純例外和に数えない。全係数表によりR有効性が従う。根付き重み付き双対木・近接関係を比較する独立整数列挙を`computations/verify_cubic_cone_genus_two_clusters.py`で再現し、全3/9履歴から2/4履歴、各二型と非負R係数を確認する。さらに二重中心の交点型を固定列の法微分とΓ_Y≅Cから排除し、旧二重中心を通常節点に限定する。直接依存は上記の超楕円均衡、`sectional_seventeen_fixed_column_reduced_line.tex` の一般点でのI_Λ生成、およびcontact定理のΓ_Y正規性。rootと独立担当が完全証明・係数表・新系を監査した。局所計算は自由入力系、対称二次表示、四窓の存在を認定しない。
 
+`research/notes/cubic_cone_genus_two_input_chart.tex` は、唯一固有二重中心を先に除くF3→F2の直接的な作業チャートである。H1=2E+5f、核延長L=E+3f、核基点と入力基点の区別、核のr3項の除去、十二係数の入力表示を導出する。四単純中心の逐次固有変換条件と、固定入力空間に対するN(x)κ=0はそれぞれ有限線型操作である。座標導出は全r2g2、局所atlasと導手一致の適用は無基点特異母線枝に限定する。実際の自由入力空間・対称行列・AS窓の解はまだ求めていない。
+
 ## 有限辺の補完縮約と第二反復の校正
 
 `sections/finite_edge_completion_moment.tex` の部分跡による48×16縮約は跡形式の非退化性とスカラー中心化環を使う直接証明である。有限非延長有理例の九チャートの零次元性と48次小行列式93312を `scripts/check_finite_edge_completion_moment.py` で検証する。一辺の長さ19+1と四窓への必要性には `sections/nineteen_point_edge.tex` の二定理を使う。残余点の被約性や新AS枝は主張しない。
