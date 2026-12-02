@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-02 / v54
+# 依存・一次文献・証明位置 — 2026-12-02 / v55
 
 
 ## 戻り次数の有限Koszul認証とPI射程
@@ -106,6 +106,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 [共同基点の五切断模型](../sections/sectional_seventeen_cubic_cone_genus_two_joint_five_sections.tex)は、ΓY≅J0から実基点idealの二生成性と総長8を証明する。節点T1(1,1)と尖点j1d1では、全8切断の結合7jetが全射・核1となり、共同jetとq0の2planeを固定した空間は全母数で5次元である。二重中心の(2,2)/(2,3)初期CI条件は非同次項を保持する。実窓を含む五切断像の二例外線はskew、外点射影中心の位置で交差／非交差を分ける。全5変数二次行列の216×150核から、各成分のpolar contractionで四入力への降下を判定する。一般証明をrootと独立担当が点検し、尖点の座標・弱変換13恒等式を厳密確認した。標本を全族の実在・排除へ延長せず、形式化と新規性確定は未実施。
 
 [積曲面模型](../sections/sectional_seventeen_cubic_cone_genus_two_joint_product_model.tex)は二型のO(3,2)表示、逆核length3・入力length4、共通超平面cycleを全指定境界込みで証明する。[極化テンソル障害](../sections/sectional_seventeen_cubic_cone_genus_two_joint_polar_obstruction.tex)では固定node/cuspの全中心排除と各10母数proper-distinct-root chartの非空稠密open排除を証明した。一般target320恒等式ずつ、QQ kernel/minor証明書、S⊂K⊂Eによる上位核束、cofactor tensorの非零2minorを使い、Kのrank一定は仮定しない。外部の既知入力はStacks [Tag 01WC](https://stacks.math.columbia.edu/tag/01WC)（locally projective⇒proper）と[Tag 01W1](https://stacks.math.columbia.edu/tag/01W1)（properの普遍閉性）で、2026-12-02に一次本文を確認した。新規性の優先関係は未確認。特殊閉集合と境界の全排除は未証明。
+
+[五切断の余核作用](../sections/sectional_seventeen_cubic_cone_genus_two_joint_endomorphisms.tex)は nodeT1(1,1) と cuspj1d1 の全指定境界で H0 End(F)(1)=H5、全一次関係4本、実中心での可逆性、反対乗数次元5と両中間三積20を証明する。直接依存は cofactor-length の等号、有限jetの実基点ideal、共同グラフのnode/cusp局所環、finite-square-chart・opposite-product-gap・three-slot-evaluations。End(F) の深さと有限点を越える延長の既知原理について Stacks [Tag 0EBC](https://stacks.math.columbia.edu/tag/0EBC) と [Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I) の一次本文を2026-12-02に確認した。rootと独立担当が全証明を監査。極化節の一般support lemmaと16指定特殊共同データは二次minorの有理行空間で全中心を扱う。計算担当の16点再実行に加えて独立担当が3点の192核恒等式・48Hessian・全tensor支持を再現し、rootも統合版の全16点証明書を再生成し、保存証明書との完全一致を確認した。特殊部分族全体の排除、形式化、具体的結果の新規性は未確認。
 
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 
