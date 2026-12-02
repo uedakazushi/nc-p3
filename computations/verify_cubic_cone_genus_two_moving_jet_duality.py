@@ -61,13 +61,21 @@ def choose_centre(frame):
             return centre,s.factor(M.det(method='domain-ge'))
     raise AssertionError('Provide another explicitly verified centre.')
 
-def analyze(kind,off_diagonal):
+def analyze(kind,off_diagonal,*,centre=None):
     start=time.monotonic()
     _,_,sections,kappa,_=input_chart(kind,off_diagonal)
     L=linear_operator(sections,kappa)
     lc={};frame=polynomial_kernel(L,(LAM,JET),certificate=lc)
     assert frame.shape==(4,20)
-    centre,centre_det=choose_centre(frame)
+    if centre is None:
+        centre,centre_det=choose_centre(frame)
+    else:
+        centre=list(map(s.sympify,centre))
+        assert len(centre)==5 and any(centre)
+        centre_matrix=s.Matrix(4,4,lambda i,j:
+            sum(centre[k]*frame[j,5*i+k] for k in range(5)))
+        centre_det=s.factor(centre_matrix.det(method='domain-ge'))
+        assert centre_det!=0
     pivot=next(i for i,q in enumerate(centre) if q)
     inputs=[]
     for j in range(5):

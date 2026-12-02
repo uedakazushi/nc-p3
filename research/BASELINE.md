@@ -121,6 +121,8 @@ Herschend–Iyama–Oppermann, arXiv:1205.1272v1, https://arxiv.org/pdf/1205.127
 
 [実窓仮定による任意中心の双対性](../sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_geometry.tex)は、既存の生成S加群の同定・自己双対性とCM性から、任意の可逆一次中心で純二次表示を導く。検査中心のdetNがFの冪でも、随伴行列のS均衡対合の値域が捩れなし階数一であることから必要対称化を得る。これは必要条件であり、重複射影について逆向きの十分性を主張しない。一般の自己双対性の背景は上記Beauville一次資料と区別する。rootと独立担当が証明を監査した。[動くaの四系列](../sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_duality.tex)の全係数恒等式と元の指定小行列式はQQ(lambda,a)上で再生成した。三つの特殊スカラーλ線は全a≠0で排除し、例外a値では全核を組み直す。固定基底を保つ明示座標群の二不変量I,Jは直接計算であり、全残余座標群やindexed同型の分類とは区別する。新規性・形式化は未確認。
 
+[動くaのスカラー全被覆](../sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_scalar_boundary.tex)と[Jordan全被覆](../sections/sectional_seventeen_cubic_cone_genus_two_moving_jet_jordan.tex)は、指定r=1,tau=2,根0/1の四二変数族を全て排除する。混合曲線の有理母数と逆写像、例外有限点、数体上の縦線、終結式と追加中心を明示する。計算は必要自己双対性の直接応用であり、一般の全接合・全幾何母数の分類ではない。rootと独立担当が全被覆を監査し、厳密再現の状態はvalidationを正本とする。第二不変量Jを動かす全五切断の二表示も原始五条件から導出し、J=-1/2を別表示で保持した。新たな外部定理は追加せず、新規性・形式化は未確認。
+
 2026-12-02にStacks Project [Lemma 30.21.2, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)、[Lemma 29.55.8, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)、[Lemma 33.17.3, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)の本文を確認した。proper射の有限ファイバー近傍での有限性、正規標的への有限双有理射の同型、proper双有理射の同型域に用いる。節点・非正規像で正規性を仮定せず、該当チャートまたは完成局所環で同型を直接証明する。A₁点の正規性と束の直像も局所式に基づく。既知の一般原理の新規性は主張せず、今回の応用の新規性は未確認である。
 
 ## 有限辺の補完縮約と第二反復の校正

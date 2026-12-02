@@ -1,0 +1,56 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{動くスカラー族に残る二つの二次体境界}
+\label{sec:f2-moving-jet-scalar-quadratic-boundary}
+
+\begin{proposition}[スカラー族の二つの二次体縦線]
+\label{prop:f2-moving-jet-scalar-quadratic-boundary}
+$r=1,\tau=2$、残根 $0,1$、
+$\Lambda=\langle u^2+a,u\rangle$、$a\ne0$、$G=\lambda I$ とする。
+次のいずれの場合も、全ての $a\ne0$ に対して
+被約四辺有限・整反対八次の実窓は存在しない。
+\[
+ \text{節点： }8\lambda^2+4\lambda-5=0,
+ \qquad
+ \text{尖点： }2\lambda^2+7\lambda+1=0.
+\]
+\end{proposition}
+\begin{proof}
+第\ref{sec:f2-moving-jet-quadratic-lines}節の二中心による被覆法を用いる。
+今回は中心を共通五切断枠の $c_1=e_2$、$c_2=e_0+e_1$ とする。
+各中心の四入力は $\ker c_i$ の明示基底であり、
+後者は五切断を $g_0,\ldots,g_4$ と書くと
+\[
+                         g_1-g_0,\quad g_2,\quad g_3,\quad g_4
+\]
+である。
+母数 $\lambda,a$ を独立のまま保ち、四本の一次関係、
+各中心の四本の普通の二次関係 $N_i$、
+および $\Sigma_{N_i}$ の十六次小行列式 $D_i$ を厳密に構築する。
+関係の元の係数作用素への全代入が零であることを照合し、
+$\Delta_i=\det L(c_i)$ と置く。
+
+表に示す数体 $K$ と $\lambda$ について、
+$P_i=(\Delta_iD_i)|_\lambda\in K[a]$ の次数と
+モニック最大公約数は次の通りである。
+\[
+\begin{array}{c|c|c|c|c|c}
+ \text{型}&K&\lambda&\deg P_1&\deg P_2&\gcd(P_1,P_2)\\ \hline
+ \text{節点}&\mathbb Q(\sqrt{11})&(-1+\sqrt{11})/4&17&23&a^{13}\\
+ \text{尖点}&\mathbb Q(\sqrt{41})&(-7+\sqrt{41})/4&6&23&a^3
+\end{array}
+\]
+従って任意の $a\ne0$ に対して少なくとも一つの $P_i$ は非零である。
+その中心に系\ref{cor:f2-five-arbitrary-relations-full-rank-obstruction}を適用し、
+全ての実窓を排除する。
+二つの数体の非自明自己同型を用いれば、それぞれの共役根も覆う。
+\end{proof}
+
+\paragraph{厳密計算の再現。}
+\texttt{verify\_cubic\_cone\_genus\_two\_moving\_jet\_scalar\_quadratic\_boundary.py}
+は共通五切断模型と共通対称化作用素から全ての関係・小行列式を再生成し、
+数体上で上表の次数と最大公約数を厳密に照合する。
+核枠が特殊点で全核を張るという追加仮定や、
+検査中心の八次行列式の既約性は用いない。
+この命題が扱う二つの縦線は、幾何母数を指定した動くスカラー族の部分であり、
+幾何母数を全て自由にしたスカラー層の全被覆を意味しない。

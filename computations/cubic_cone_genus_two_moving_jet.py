@@ -43,7 +43,7 @@ def input_chart(kind, off_diagonal=0, *, parameter=LAM, jet_parameter=JET):
     physical_d=a*d
     f=coefficient*U**2+b*U*V+t**e*physical_d*V**2
     assert s.expand(b.coeff(t,target)-l*b0-epsilon*a*d0)==0
-    assert s.expand(physical_d).coeff(t,target)==l*a*d0
+    assert s.expand(s.expand(physical_d).coeff(t,target)-l*a*d0)==0
     assert s.expand(d.subs(t,2))==0
     assert s.expand(b.subs(t,2)-B)==0
     assert s.expand(physical_d.subs(t,1)-a*coefficient.subs(t,1))==0
@@ -63,5 +63,5 @@ def input_chart(kind, off_diagonal=0, *, parameter=LAM, jet_parameter=JET):
     # determinant is a^2, proving an H5 frame for every permitted a.
     keys=([(1,0),(1,1),(1,2),(2,1),(2,3)] if kind=='node'
           else [(1,0),(1,2),(1,3),(2,2),(2,5)])
-    assert W[:,[c.INPUT_KEYS.index(q) for q in keys]].det()==a**2
+    assert s.expand(W[:,[c.INPUT_KEYS.index(q) for q in keys]].det()-a**2)==0
     return g,W,sections,kappa,E

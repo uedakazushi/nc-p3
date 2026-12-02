@@ -1,0 +1,59 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{二つの中心による節点二次体線の一様排除}
+\label{sec:f2-moving-jet-quadratic-lines}
+
+\begin{proposition}[節点の $2\lambda^2=1$ の動く二重中心平面]
+\label{prop:f2-moving-jet-quadratic-lines}
+第\ref{sec:f2-moving-jet-scalar-exceptions}節と同じく
+$r=1,\tau=2$、残根 $0,1$、$\Lambda=\langle u^2+a,u\rangle$、$a\ne0$ とする。
+節点接合行列が
+\[
+ G=\begin{pmatrix}\lambda&\epsilon\\0&\lambda\end{pmatrix},
+ \qquad \epsilon\in\{0,1\},\qquad 2\lambda^2=1
+\]
+なら、全ての $a\ne0$ について被約四辺有限・整反対八次の実窓は存在しない。
+\end{proposition}
+\begin{proof}
+$K=\mathbb Q(\sqrt2)$、$\lambda=\sqrt2/2$ とする。
+共通五切断枠に対する第二、第三座標中心 $e_1,e_2$ を用いる。
+まず $\lambda,a$ を独立な母数としたまま、各中心について
+四本の多項式一次関係と四本の普通の多項式二次関係 $N_i$ を求める。
+これらは元の係数作用素の全行との積を零と照合した恒等式である。
+$\Delta_i=\det L(e_i)$ とし、
+対称化作用素 $\Sigma_{N_i}$ の非零な十六次小行列式を $D_i$ とする。
+小行列式は元の $60\times16$ 行列の行番号を指定し、
+有理函数体上の正確な消去におけるピボットの積として計算する。
+
+$\lambda=\sqrt2/2$ へ特殊化した
+\[
+                 P_i(a)=(\Delta_iD_i)|_{\lambda=\sqrt2/2}
+                 \in K[a]\qquad(i=1,2)
+\]
+の次数とモニック最大公約数は次の通りである。
+\[
+\begin{array}{c|c|c|c}
+ \epsilon&\deg P_1&\deg P_2&\gcd(P_1,P_2)\\ \hline
+ 0&20&17&a^{15}\\
+ 1&55&51&a^{14}
+\end{array}
+\]
+この表は $\mathbb Q[\lambda,a]\to K[a]$ の係数写像と
+$K[a]$ の Euclid 算法で厳密に照合したものである。
+従って代数閉包内の任意の $a\ne0$ に対して、少なくとも一方の $P_i(a)$ は非零である。
+その中心では $\Delta_i(a)\ne0$ かつ $\operatorname{rank}\Sigma_{N_i}(a)=16$ なので、
+系\ref{cor:f2-five-arbitrary-relations-full-rank-obstruction}が実窓を排除する。
+この系は指定した四関係がその特殊点でも全核を張ることを要求しないため、
+別の核枠の独立性小行列式を開条件に追加する必要はない。
+$K/\mathbb Q$ の非自明自己同型を適用すれば $\lambda=-\sqrt2/2$ も同様に排除される。
+\end{proof}
+
+\paragraph{再現と主張の範囲。}
+\texttt{verify\_cubic\_cone\_genus\_two\_moving\_jet\_quadratic\_lines.py}
+は共通五切断模型、共通係数作用素、共通多項式核の関数から
+二つの中心の関係と小行列式を再生成し、上の最大公約数を検査する。
+係数特殊化には数体の正確な演算を用い、浮動小数点による根の近似や
+有限体上の行列式既約性は使用しない。
+従ってこの証明は、$a=1$ などの有限個の点から全族へ外挿したものではない。
+他の幾何母数を固定するという範囲は前節と同じであり、
+一般のスカラー層・Jordan 層の全被覆や AS 性の十分条件を主張しない。

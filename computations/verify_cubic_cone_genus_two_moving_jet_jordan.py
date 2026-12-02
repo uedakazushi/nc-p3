@@ -137,6 +137,7 @@ def verify(kind):
 def compare_opens(polar,duality):
     """Exact common-component check; isolated intersections are retained."""
     def parse(value):
+        if not isinstance(value,str):return s.sympify(value)
         return s.sympify(value.replace('lambda','lam'),locals={'lam':l,'a':a})
     def monic(value):
         return s.Poly(value,l,a).monic().as_expr()
