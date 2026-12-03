@@ -395,3 +395,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 残る (3,3,3) へ進み、e=7 の[一点の生成不足とシジジー分裂 (4,5)](../sections/trigonal_three_cubic_relations.tex)を証明した。
 
 七退化上界の[特殊平面三次の直線鉛筆](../sections/trigonal_three_cubic_relations.tex)で、直線因子の重複度から固有母線上の底点列を決定した。三因子なら長さ三の指定印は八個以上である。
+
+七退化上界の[二十印の等号と共通割線](../sections/trigonal_three_cubic_relations.tex)で、二つの水平縮約と階数二の割線を強制した。一般認識では[全量子多項式窓の二錐の実濾過](../sections/complete_arrow_return_test.tex)を構成した。
