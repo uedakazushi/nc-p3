@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1400,
+  "version": 1401,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17481,6 +17481,40 @@
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/dual_one_ci_residual_clifford_linearity.tex",
       "verification": []
+    },
+    {
+      "id": "arbitrary_fixed_finite_edge_contact_quartic",
+      "statement": "For any fixed reduced finite edge admitting a reduced four-finite Frobenius window, every possible complementary determinant must contain both families of twenty planes. When the contact quartic spans a line, at most two completions exist, and any one with opposite rank greater than six is unique. A rank-two surface on any actual complementary presentation forces the matrix to be equivalent to a symmetric presentation and the opposite cut to have rank six. The general six-relation edge has no standard AS completion (each one-sided plane test has rank 126).",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_quartic.tex",
+      "verification": [
+        "computations/verify_finite_edge_contact_quartics.py"
+      ]
+    },
+    {
+      "id": "symmetric_ci_generic_unique_regular_completion",
+      "statement": "A general basepoint-free four-quadric web, including the explicit five-frame example, has exactly one standard AS completion, the symmetric Clifford completion. For every such web with finite ordered-factor support, including nonreduced support and a web containing a square, the canonical determinant has class group Z and a unique four-by-four linear presentation. A rank-125 test using the full contact scheme suffices for uniqueness of regular completion.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_generic_clifford_rigidity.tex",
+      "verification": [
+        "computations/verify_one_ci_contact_quartic.py"
+      ]
+    },
+    {
+      "id": "boolean_ci_unique_regular_completion",
+      "statement": "The symmetric edge of the square-zero four-coordinate complete intersection admits exactly one indexed regular completion, the four-variable pairwise anticommuting skew polynomial algebra. Propagation of the six degree-one components supplies four independent predecessor vertices, eliminating all residual finite Frobenius modules from the AS locus on this edge.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_boolean_as_rigidity.tex",
+      "verification": []
+    },
+    {
+      "id": "rank_sixteen_single_marked_edge_birationality",
+      "statement": "At the known rational regular point t with opposite rank 16, each of the four single marked edges determines the entire indexed window, even among completions without any imposed symmetry. Both one-sided and joint plane conditions have rank 125 in each slot; all six determinant partials restricted to a fixed projective three-space generate its full degree-five piece. The forgetful map from the fifteen-dimensional component to the image of any one marked edge is birational in characteristic zero. The one-edge isomorphism criterion holds on a nonempty open of that component.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_quartic.tex",
+      "verification": [
+        "computations/verify_full_rank_single_edge_reconstruction.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17728,17 +17762,20 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1fc9dfbec525dfad296496fd965b921e1e7cc2e7",
+  "reviewed_source_commit": "fcfdfc5d489c3c0a7f4167e6150001b326b3a620",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "proper_twenty_four_and_ci_linearity",
+    "status": "fixed_edge_quartic_and_generic_clifford_uniqueness",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the explicit finite lists to test the remaining ordinary conic and exceptional-pair candidates, and address the first infinitely near points in the genus-two and genus-three cubic-kernel rows. For this CI chart investigate existence, components and specialization of residual modules; its all-degree recognition follows from opposite rank six. For arbitrary windows prioritize the still undecided cases of rank ten and higher. Prove remaining coverage and interbranch isomorphisms and specialization.",
+    "immediate_next_action": "Determine the locus and consequences of contact-quartic kernel dimension at least two for actual reduced finite windows. Use the one-edge birational parameter space of the 15-dimensional component to seek equations for its image, compare additional components, and analyze nonreduced edge strata. For special symmetric CI webs compute the scheme-theoretic rank of the plane test. Continue the independent all-degree test outside known regular closures and the remaining infinitely near octic cases.",
     "read_first": [
+      "sections/finite_edge_contact_quartic.tex",
+      "sections/dual_one_ci_generic_clifford_rigidity.tex",
+      "sections/dual_one_ci_boolean_as_rigidity.tex",
       "sections/octic_proper_double_defect_input_exclusion.tex",
       "sections/octic_mixed_residual_plane_pencil.tex",
       "sections/dual_one_ci_residual_period.tex",
@@ -17787,7 +17824,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "The entire proper double-defect old-centre configuration in the specified genus-two cubic-kernel row is excluded from reduced four-finite windows. A second ruling of plane quartics or cubics bounds all twenty-mark candidates, including when the quartic syzygy determinant vanishes identically and on every reducible fibre. The two possible nontrivial configurations admit at most fifteen and eleven marks. In the mixed proper configuration both the quadruple-line comparison and the triple-line-plus-exceptional comparison are impossible. A residual plane quartic net controls ordinary and exceptional fibres, including the satellite cluster. The unique horizontal (-3)-curve forces the mixed blowdown. For a fixed integral input octic in the transverse-17 genus-two conic ruling row, at most 24 old symmetric matrices up to congruence and scale occur in any proper six-centre model; the individual bounds are 16, 4, 24. These bounds do not count algebras or infinitely near configurations. In the remaining paired-exceptional case the common exceptional input line differs from the double-cover line. In the residual symmetric-CI-edge stratum the opposite edge is symmetrizable exactly when the three-layer module is isomorphic to its reversed dual. The symmetry is then unique projectively. The minimal period is two exactly for isomorphic recovered pairs after two steps with an opposite CI edge, and is four otherwise. Adjacent symmetry forces the opposite cut to have rank six. All four-finite candidates passing the residual finite tests are therefore standard Koszul AS-regular; all other candidates on this chart have the existing finite low-rank all-degree decision. For three-layer (4,6,4) modules over a fixed four-quadric Artin CI, all-degree linearity is a rank and determinantal-height test on a length-two Clifford complex over a polynomial ring. The module and its reversed dual cannot both have a linear resolution; at least one has a nonlinear Tor strand at every homological index from nine onward, and the six possible central-rank pairs give explicit asymptotic Betti coefficients. Every partial complete intersection of s defining quadrics has maximal module complexity s. The separate window-level cyclic test is given by the rank-six corollary. All hypersurface eventual Betti ranks are given by the specialized Clifford matrices; on a line they lie between 16 and 48 under both linear presentations.",
+    "state_of_claim": "For any fixed reduced finite edge admitting a reduced four-finite Frobenius window, every possible complementary determinant must contain both families of twenty planes. When the contact quartic spans a line, at most two completions exist, and any one with opposite rank greater than six is unique. A rank-two surface on any actual complementary presentation forces the matrix to be equivalent to a symmetric presentation and the opposite cut to have rank six. The general six-relation edge has no standard AS completion (each one-sided plane test has rank 126). At the known rational regular point t with opposite rank 16, each of the four single marked edges determines the entire indexed window, even among completions without any imposed symmetry. Both one-sided and joint plane conditions have rank 125 in each slot; all six determinant partials restricted to a fixed projective three-space generate its full degree-five piece. The forgetful map from the fifteen-dimensional component to the image of any one marked edge is birational in characteristic zero. The one-edge isomorphism criterion holds on a nonempty open of that component. A general basepoint-free four-quadric web, including the explicit five-frame example, has exactly one standard AS completion, the symmetric Clifford completion. For every such web with finite ordered-factor support, including nonreduced support and a web containing a square, the canonical determinant has class group Z and a unique four-by-four linear presentation. A rank-125 test using the full contact scheme suffices for uniqueness of regular completion. The symmetric edge of the square-zero four-coordinate complete intersection admits exactly one indexed regular completion, the four-variable pairwise anticommuting skew polynomial algebra. Propagation of the six degree-one components supplies four independent predecessor vertices, eliminating all residual finite Frobenius modules from the AS locus on this edge.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [

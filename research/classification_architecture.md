@@ -444,3 +444,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [固有二重退化族の排除](../sections/octic_proper_double_defect_input_exclusion.tex)、[種数二の六固有中心全体で高々二十四旧行列](../sections/octic_mixed_residual_plane_pencil.tex)、[残余窓の最小周期](../sections/dual_one_ci_residual_period.tex)、[残余加群の全次数線型判定](../sections/dual_one_ci_residual_clifford_linearity.tex)。
 
 [指定辺が可換完全交叉の残余窓の全次数判定](../sections/dual_one_ci_residual_period.tex)。対称な隣接二位置を交換すれば反対階数は六で、四辺有限なら有限 Frobenius 条件だけで全次数正則である。
+
+[接平面の四次式検査と十五次元成分の指定一辺への双有理写像](../sections/finite_edge_contact_quartic.tex)、[一般の可換完全交叉辺と五標例の正則延長](../sections/dual_one_ci_generic_clifford_rigidity.tex)、[四平方辺の唯一の正則延長](../sections/dual_one_ci_boolean_as_rigidity.tex)。
