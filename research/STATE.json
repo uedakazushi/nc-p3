@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1367,
+  "version": 1368,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16673,6 +16673,44 @@
       "verification": [
         "scripts/check_marked_eigenspace_transfer.py"
       ]
+    },
+    {
+      "id": "genus_three_conic_plane_degree_four",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On either cubic (r,g)=(2,3) row, d=4 and the relative conic evaluation is complete everywhere. For degree two and three the twenty marked points would be bounded by sixteen and nineteen. A pencil cuts a constant binary divisor on its axis, with a sharp split or double section alternative.",
+      "proof": "sections/genus_three_conic_plane_degree_four.tex",
+      "verification": [
+        "computations/verify_genus_three_plane_degree_four.py"
+      ]
+    },
+    {
+      "id": "genus_three_conic_pencil",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The two genus-three conic-ruling rows are both excluded: the quartic pencil supports at most twelve marked triple fibres away from the conductor and exceptional points. Its saturated count is impossible for F3 and incompatible with the fixed and moving old-conductor alternatives for F1. The only remaining cubic profiles in the stated transverse-degree-17 window are noncone F1 (2,2),(3,2),(3,3).",
+      "proof": "sections/genus_three_conic_pencil.tex",
+      "verification": [
+        "computations/verify_genus_three_plane_degree_four.py",
+        "computations/verify_genus_three_quartic_mark_budget.py"
+      ]
+    },
+    {
+      "id": "fixed_eigenplane_pencils",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In every four-finite-edge completion with fixed F=(D,N,R), including nonreduced edges, the noncyclic directions on each side form a set of at most four geometric points and their shifted rank-one matrices are linearly independent. The marked rank-one subscheme on the incident edge has length at most two. The local transfer of determinantal ideals is valid for arbitrary F under the stated finiteness and multiplicity hypotheses.",
+      "proof": "sections/fixed_eigenplane_pencils.tex",
+      "verification": [
+        "scripts/check_fixed_eigenplane_pencils.py",
+        "scripts/check_fixed_noncyclic_pencil_contact.py",
+        "scripts/check_fixed_noncyclic_direction_bound.py",
+        "scripts/check_fixed_rank_one_scheme_transfer.py"
+      ]
+    },
+    {
+      "id": "noncone_genus_two_plane_degree",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/noncone_genus_two_plane_degree.tex",
+      "statement": "On the remaining F1 (2,2) row, elementary transformation at the unique double point gives the model with H=-K+f on a four-point blowup of F0 or F2. Its ruling-plane degree is three to five; for degree two the discrepancy and incidence budget gives at most nineteen marks.",
+      "verification": []
     }
   ],
   "document_paths": {
@@ -16920,29 +16958,29 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "27f4c2a8359302aa1ccfe68a9a4ab3c6c360006b",
+  "reviewed_source_commit": "1a9332312b538db11b6ef2b5dc98de2388bfbc0a",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "cone_genus_two_excluded_five_cubic_profiles_eigenspace_transfer",
+    "status": "all_cubic_cones_excluded_three_noncone_profiles_scheme_transfer",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "On the two remaining (r,g)=(2,3) conic rulings, test the fixed-defect chain types and moving conductor separately against the plane degrees 2,3,4 and the rank-one-axis condition for a degree-two pencil. On the two F1 trigonal rows compute the residual degree 4 or 3 determinant (or identically planar case), retaining the fixed/conjugate conductor alternatives. The F1 (2,2) case, quadratic kernels, other windows and global recognition remain open. For finite completions use matched eigenspace dimensions and their one-dimensional adjacent kernels at the distinguished point, then test the all-degree criterion separately.",
+    "immediate_next_action": "On the noncone F1 (2,2) row, use the elementary transformation and the degree-two discrepancy cycle to test the remaining plane-family degrees three, four and five, including reducible and doubled conductors. On F1 (3,2) and (3,3) test the ruling evaluation determinant and conductor constraints. On general finite completions apply scheme-theoretic eigenspace transfer and test survivors with the all-degree criterion. Quadratic kernels, other windows, global coverage, isomorphisms and specializations remain open.",
     "read_first": [
-      "sections/five_cubic_kernel_profiles.tex",
-      "sections/genus_three_fixed_fibre_chains.tex",
-      "sections/genus_three_conic_chord.tex",
-      "sections/genus_three_cone_plane_degree.tex",
+      "sections/genus_three_conic_pencil.tex",
+      "sections/noncone_genus_two_plane_degree.tex",
       "sections/trigonal_ruling_evaluation.tex",
-      "sections/marked_eigenspace_transfer.tex"
+      "sections/fixed_eigenplane_pencils.tex",
+      "sections/genus_three_conic_plane_degree_four.tex"
     ],
-    "known_obstruction": "On the two remaining (r,g)=(2,3) conic rulings, test the fixed-defect chain types and moving conductor separately against the plane degrees 2,3,4 and the rank-one-axis condition for a degree-two pencil. On the two F1 trigonal rows compute the residual degree 4 or 3 determinant (or identically planar case), retaining the fixed/conjugate conductor alternatives. The F1 (2,2) case, quadratic kernels, other windows and global recognition remain open. For finite completions use matched eigenspace dimensions and their one-dimensional adjacent kernels at the distinguished point, then test the all-degree criterion separately.",
-    "state_of_claim": "Every centre on the free H6 linear chart is excluded, including at the doubled boundary. The residual symbolic square is Ulrich, its projective differential is positive at every smooth point, and the high-generator support has at most two points. All free square centres are excluded: off the primitive cube roots the normalization conductor identifies the residual cubic module as a four-generated Ulrich module; the primitive locus was excluded by the three-quadric argument. Within the reduced four-finite-edge standard regular window, integral opposite octic and transverse cofactor degree seventeen, no cubic cone has ruling input degree two and sectional normalization genus two. The at most five remaining nonnormal cubic profiles are F1 (2,2),(2,3),(3,2),(3,3) and F3 (2,3). Their realization is open. For fixed old defect in either eight-simple-centre conic ruling, the effective vertical cycle fixes the free chain lengths on each positive ruling according to its distinguished centres. Both genus-three conic rulings have plane degree equal to four minus the length of the failure of the general section to separate ruling fibres. Actual windows require degree two to four. A degree-two pencil requires a rank-one axis carrying the general defect. In the based negative-section case on the genus-three cone, the plane degree equals eight minus the vertex-input multiplicity. A Hodge-index equality obstruction bounds it by four and characterizes the degree-four residual base locus. For noncone trigonal input rulings the degree-ten raw determinant loses local factors of length binomial(m+1,2) at each successive base centre. The residual determinant vanishes identically for planar general rulings, or has total length four or three in the twisted-cubic case of sectional genus two or three. For a residual marked-completion point, contracted cross equations describe its two adjacent fibres by kernels. Four finite edges force equality of the left and right eigenspace dimensions, invariant along the orbit. For fixed D,N,R an exceptional multiplicity-two orbit, when present, returns after four steps; it is not an algebra-period assertion.",
+    "known_obstruction": "Surviving rows are necessary numerical profiles, not realized windows. The conductor of the F1 (2,2) model has degree two and need not be one line.",
+    "state_of_claim": "The two genus-three conic-ruling rows are both excluded: the quartic pencil supports at most twelve marked triple fibres away from the conductor and exceptional points. Its saturated count is impossible for F3 and incompatible with the fixed and moving old-conductor alternatives for F1. The only remaining cubic profiles in the stated transverse-degree-17 window are noncone F1 (2,2),(3,2),(3,3). On the remaining F1 (2,2) row, elementary transformation at the unique double point gives the model with H=-K+f on a four-point blowup of F0 or F2. Its ruling-plane degree is three to five; for degree two the discrepancy and incidence budget gives at most nineteen marks. In every four-finite-edge completion with fixed F=(D,N,R), including nonreduced edges, the noncyclic directions on each side form a set of at most four geometric points and their shifted rank-one matrices are linearly independent. The marked rank-one subscheme on the incident edge has length at most two. The local transfer of determinantal ideals is valid for arbitrary F under the stated finiteness and multiplicity hypotheses.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Impose the eigenspace transfer at residual points, the cyclicity test on both central matrices and the distinguished rank-one four-step orbit constraints before solving residual completions. Separate necessary filters from all-degree recognition.",
+    "parallel_certificate_action": "Impose equality of repeated-eigenvalue determinantal ideals along marked edges and the four-point bound even for nonreduced fixed-DNR windows. Separately test full two-window all-degree recognition and equivalence.",
     "parallel_read_first": [
+      "sections/fixed_eigenplane_pencils.tex",
       "sections/marked_eigenspace_transfer.tex",
       "sections/fixed_central_noncyclic_fibre.tex",
       "research/notes/commuting_nonsimple_completion.tex",
