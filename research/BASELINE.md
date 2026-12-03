@@ -1,9 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-03 / v69
+# 依存・一次文献・証明位置 — 2026-12-03 / v70
 
 
 ## 二後続の現行依存
 
-`free_two_residual` は原H7、全残余長さ二LCI、末端独立性から七チャートと実H5/H6被覆を直接証明する。`free_two_endomorphisms` の未知切断下降は共同タクノードの全欠損二を用い、各原空間の全Endを実窓仮定下で同定する。`satellite_two_monic` は衛星H5を全母数・全中心で排除し、末端独立性を合わせてH6二チャートへ帰着する。原一次枠の支持包含と四次rank61による下界9を、`finite_quartic_high_generator_bound` の上界8と比較する。原係数からの再実行と証明点検を行い、全R2枠の新計算や形式証明は不要として実施していない。Endの深さ・有限点を越える延長の既知入力は Stacks Project [Tag 0EBC](https://stacks.math.columbia.edu/tag/0EBC) と [Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)。2026-12-03に一次本文の仮定を再確認した。この一般深さ論自体は新結果ではなく、具体的分類結果の新規性は未確定。
+`free_two_residual` は原H7、全残余長さ二LCI、末端独立性から七チャートと実H5/H6被覆を直接証明する。`free_two_endomorphisms` の未知切断下降は共同タクノードの全欠損二を用い、各原空間の全Endを実窓仮定下で同定する。`free_two_monic` と `satellite_two_monic` は両型H5を全母数・全中心で排除し、末端独立性を合わせてH6二チャートへ帰着する。原一次枠の支持包含と四次rank61による下界9を、`finite_quartic_high_generator_bound` の上界8と比較する。原係数からの再実行と証明点検を行い、全R2枠の新計算や形式証明は不要として実施していない。Endの深さ・有限点を越える延長の既知入力は Stacks Project [Tag 0EBC](https://stacks.math.columbia.edu/tag/0EBC) と [Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)。2026-12-03に一次本文の仮定を再確認した。この一般深さ論自体は新結果ではなく、具体的分類結果の新規性は未確定。
+
+`satellite_two_six_projection` の低中心制限階数と特異共通根の排除は、既存 `two_quadric_low_rank_projection` の整性だけを仮定する二補題を使う。新たな原式の境界計算でlinear型は特異直線、square型は特異平面を持つことを証明し、後者を正規と仮定しない。正規性判定に用いる既知入力は Stacks Project, Lemma 10.157.4, [Tag 031S](https://stacks.math.columbia.edu/tag/031S)（Noether環の正規性とR1/S2の同値）と Lemma 10.135.3, [Section 00S8](https://stacks.math.columbia.edu/tag/00S8)（体上有限型局所完全交叉のCohen–Macaulay性）。2026-12-03に一次本文を確認した。この一般論自体は本研究の新結果ではない。自由H6の原式では旧核を保つ剪断のみを用い、nuとb^2+1=0の閉層を保持する。
 
 ## 非三角無限遠根の四次極係数障害
 

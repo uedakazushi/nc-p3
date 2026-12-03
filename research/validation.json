@@ -1,34 +1,44 @@
 {
   "date": "2026-12-03",
-  "version": 1364,
-  "source_commit": "6abe40c8d293a7873d6018ecf5a1a601cdea8833",
+  "version": 1365,
+  "source_commit": "f025e903ffea14548e0fa6f8bd511942569c9a55",
   "claim_status": {
-    "scope": "In the fixed reduced-four-edge finite/integral opposite octic/transverse17/cubic-cone/input-degree2/genus2 scope, the satellite n0=2 H5 locus is excluded for every parameter and every four-input centre. Its actual candidates lie in the nonmonic H6 rank-drop locus. The free n0=2 residuals have seven exact charts, reduce geometrically to monic H5 or nonmonic H6, and have conditional full End equal to the complete source space. Free H5 and both H6 exclusions, the six numerical profiles and the complete standard14641 classification remain open.",
-    "verification": "Original-coefficient computations and proof review completed for the three newly integrated sections; no proof assistant or human review."
+    "scope": "In the fixed reduced-four-edge finite/integral opposite octic/transverse17/cubic-cone/input-degree2/genus2 scope, both free and satellite n0=2 H5 loci are excluded for every parameter and every four-input centre. Both actual candidates reduce to nonmonic H6. Satellite H6 has an integral normal linear-chart intersection and an integral nonnormal square-chart intersection. All rank0/1 centre restrictions and singular common roots are excluded; disjoint centres and smooth common roots remain. Free H6 and the complete standard14641 classification remain open.",
+    "verification": "New two sections independently reviewed and exact symbolic scripts executed; full manuscript not re-audited."
   },
   "checks": [
     {
-      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_free_two_residual.py",
+      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_free_two_monic.py --verbose",
       "result": "PASS",
-      "scope": "All seven unit charts, original conditions, endpoint dependence, fixed fibre and unknown value/jet formulas."
+      "scope": "h0 original rank15; four polynomial relations, three homogeneous minors; quartic rank61 and all-row kernel identities over the full parameter field."
     },
     {
-      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_satellite_two_monic.py",
+      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_free_two_residual.py",
       "result": "PASS",
-      "scope": "Original H5 unit frame, h0 rank bound, h-nonzero complete R1, homogeneous line containment and general quartic rank61 with all-row identities."
+      "scope": "Seven raw charts and direct descent dependencies; independently rerun."
+    },
+    {
+      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_satellite_two_six_projection.py",
+      "result": "PASS",
+      "scope": "Both original charts, exceptional secant line, affine elimination and all projective boundary Jacobians."
+    },
+    {
+      "command": "free_two_six.verify_normalization(); free_two_six.model(linear/square)",
+      "result": "PASS",
+      "scope": "Kernel-preserving shear, determinant1 and raw frame determinant -b; no generic-rank extrapolation."
     }
   ],
   "structure": {
     "result": "PASS",
-    "scope": "Expanded TeX inputs, labels, citations, current paths and JSON passed after v1364 integration."
+    "scope": "Current paths, JSON, task IDs, expanded TeX inputs, labels and citations; git diff --check clean."
   },
   "typesetting": {
-    "result": "PARTIAL",
-    "scope": "Eight-page focus containing all three new sections compiled and every page rendered and visually inspected, with zero overfull. External auxiliary citation duplicates are focus-only. Integrated main and current plan/notes builds are running."
+    "result": "PENDING",
+    "scope": "Current new sections and integrated documents await this checkpoint build."
   },
   "github": {
     "result": "PENDING",
-    "scope": "Current edits not yet pushed."
+    "scope": "Checkpoint being prepared; source main verified at f025e90."
   },
   "shared_hub": {
     "result": "PENDING",
@@ -40,8 +50,8 @@
   },
   "limits": [
     "Complete standard14641 classification remains open.",
-    "No H6 all-centre exclusion in this checkpoint.",
-    "Unchanged checks were not all rerun.",
+    "Both H6 all-centre exclusions remain unresolved.",
+    "Unchanged computations and all 2900+ manuscript pages were not re-audited.",
     "No formalization, human review or novelty certification."
   ]
 }
