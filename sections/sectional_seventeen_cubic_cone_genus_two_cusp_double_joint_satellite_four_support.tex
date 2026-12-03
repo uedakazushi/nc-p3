@@ -1,0 +1,154 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{四後続衛星型の階数閉層・全支持と全中心排除}
+\label{sec:f2-cusp-double-satellite-four-support}
+
+命題\ref{prop:f2-cusp-double-satellite-four-five-sections}の原五切断を用いる。
+幾何母数は $ab\ne0$、残る $c,r,h,\ell,\nu$ は自由であり、
+自由係数 $B,T,F,C_4,C_5$ の順序に双対な射影座標を
+$[x_0:x_1:x_2:x_3:x_4]$ と書く。
+計算コード中の \texttt{beta,gamma} は、それぞれ本文の $b,c$ である。
+本節では $h=0$ を原一次階数の障害で排除し、
+$h\ne0$ では全射影非巡回台と原四次の一様下界から排除する。
+
+\begin{proposition}[閉層の階数低下と開層の完全原関係]
+\label{prop:f2-cusp-double-satellite-four-relations}
+$h=0$ の全許容母数で原一次積作用素の階数は十五、核次元は五である。
+$h\ne0$ の全許容母数では、原一次・二次積作用素の階数は十六、三十六であり、
+その核は四本、二十四本の完全枠を持つ。
+各枠は該当母数環上で自由で、全特殊化で完全性と独立性を保つ。
+従って実窓が存在すれば必ず $h\ne0$ である。
+\end{proposition}
+\begin{proof}
+原五切断と旧核 $(tU,V,t^2V,t^3V)$ から、全積の係数作用素を作る。
+全原行を残した固定 pivot による消去の証明書は次の通りである。
+\[
+\begin{array}{c|c|c|c|c}
+ \text{母数層}&\text{次数}&\text{行列の大きさ}&\text{分母払い}&
+                         \text{最大非零小行列式}\\\hline
+ h=0&1&23\times20&a^3b^4&-2a^{47}b^{57}\\
+ h\ne0&1&23\times20&a^3b^4&3a^{58}b^{67}h^4\\
+ h\ne0&2&53\times60&a^6b^8&-864a^{246}b^{295}h^{11}
+\end{array}
+\]
+小行列式の次数は順に十五、十六、三十六である。
+各行の母数環では分母と小行列式は単元である。
+固定 pivot の後に残る全行は恒等的に零となる。
+指定自由列から得た核を元の全係数行へ代入すると零であり、
+指定自由座標は $a,b,h$ の単項式となる。
+$h=0$ の枠では $h$ は現れない。
+それぞれの母数層でこれらは全て単元なので、指定自由座標を一へ正規化できる。
+この正規化後も全ての特殊化で完全枠である。
+固定行列式と各指定自由座標は付属 verifier が原入力から再計算する。
+
+実窓を仮定すると、
+定理\ref{thm:f2-cusp-double-satellite-four-endomorphisms}によって
+原一次像の次元は十六でなければならない。
+従って階数十五の閉層 $h=0$ は全て排除される。
+この必要条件を得てから、以後 $h$ を単元として扱う。
+\end{proof}
+
+\begin{proposition}[非巡回台は一直線、三生成元台は一点]
+\label{prop:f2-cusp-double-satellite-four-support}
+$abh\ne0$ とする。前命題の完全原枠の評価行列を $L,N_2$ とし、
+\[
+ M=[L\mid N_2],\qquad
+ \mathcal D_i=\{\operatorname{rank}M\le4-i\}_{\mathrm{red}}
+\]
+と置く。このとき全母数で
+\[
+ \mathcal D_2=\mathcal L:=\{x_2=x_3=x_4=0\},\qquad
+ \mathcal D_3=\{P_0\},\qquad P_0=[1:0:0:0:0]
+\]
+である。これは被約支持の等号であり、小行列式イデアルの等号は主張しない。
+\end{proposition}
+\begin{proof}
+行・列を零から数える。指定自由座標を一に正規化した一次枠の三列は
+\[
+ L_0=\begin{pmatrix}-2x_3/a\\x_4\\x_2\\0\end{pmatrix},\qquad
+ L_2=\begin{pmatrix}-2x_4/a\\0\\x_3\\x_2\end{pmatrix},\qquad
+ L_3=\begin{pmatrix}0\\0\\-x_4\\x_3\end{pmatrix}
+\]
+である。従って行 $(0,1,2)$、列 $(0,2,3)$ の小行列式は $-2x_4^3/a$ であり、
+階数二以下なら $x_4=0$ となる。
+この境界で行 $(0,2,3)$、同じ三列の小行列式は $-2x_3^3/a$ なので $x_3=0$ である。
+\[
+                         \vartheta=-\frac rh+\frac{2}{3a^2bh^2}
+\]
+と置くと、$x_3=x_4=0$ での残る列は
+\[
+                  L_1=\begin{pmatrix}
+                  -x_2/(3abh)\\0\\bx_1/h\\x_0+\vartheta x_1
+                  \end{pmatrix}.
+\]
+ここで行 $(0,2,3)$、列 $(0,1,2)$ の小行列式は $x_2^3/(3abh)$ だから、
+さらに $x_2=0$ が必要である。
+全て斉次小行列式の議論なので、アフィンチャートから漏れる射影境界はない。
+
+直線 $\mathcal L$ へ原二十四二次列も制限する。
+全行列 $M$ の上二行は零であり、非零となり得る列は $1,14,15,19$ の四つだけである。
+これらの下二行は、それぞれ
+\[
+ \begin{pmatrix}bx_1/h\\x_0+\vartheta x_1\end{pmatrix},\qquad
+ \begin{pmatrix}bx_1(x_0-\vartheta x_1)/h\\x_0^2\end{pmatrix},\qquad
+ \begin{pmatrix}bx_1^2/h\\x_0x_1\end{pmatrix},\qquad
+ \begin{pmatrix}0\\x_1^2\end{pmatrix}
+\]
+である。従って全直線で階数は二以下であり、$\mathcal D_2=\mathcal L$ を得る。
+列一と列十九の二行二列行列式は $bx_1^3/h$ だから、階数一以下なら $x_1=0$ である。
+$P_0$ では最後の行だけが非零で、その列一の成分は一なので、階数は正確に一である。
+従って $\mathcal D_3=\{P_0\}$ となる。
+上に列挙していない二十八列の全成分の消失も、原係数作用素からの完全枠で検算する。
+\end{proof}
+
+\begin{proposition}[全七母数の九次元四次下界]
+\label{prop:f2-cusp-double-satellite-four-quartics}
+原五切断への四次代入核を $I_4$ とする。
+$ab\ne0$ の全七母数において $\dim I_4\ge9$ である。
+この結論自体は閉層 $h=0$ も含む。
+\end{proposition}
+\begin{proof}
+原入力の四次七十単項式を展開すると、分母 $a^{12}b^{16}$ を払った
+$117\times70$ の原係数行列を得る。
+七母数の有理函数体上で階数は六十一であり、九本の多項式核を全原行へ戻して
+恒等的に零であることを確認する。
+従って六十二次小行列式は全て恒等的に零である。
+母数底 $\operatorname{Spec}\Bbbk[a^{\pm1},b^{\pm1},c,r,h,\ell,\nu]$ は整であり、
+原行列はこの全底上正則なので、全特殊化で階数は六十一以下となる。
+よって核次元は九以上である。
+一般点で得た九本が各特殊化でも独立であるとは主張していない。
+\end{proof}
+
+\begin{theorem}[四後続衛星型の全許容母数・全中心排除]
+\label{thm:f2-cusp-double-satellite-four-excluded}
+被約四辺有限標準 Frobenius 窓、整な反対八次曲面、横断次数十七の設定で、
+三次核錐・入力母線次数二・正規化種数二の尖点共同二重中心を考える。
+共同母線上の四後続中心が、第一点・第二衛星点とその後の二自由点からなる場合、
+全許容母数・全接合・全四入力中心において実窓は存在しない。
+\end{theorem}
+\begin{proof}
+$h=0$ は命題\ref{prop:f2-cusp-double-satellite-four-relations}によって排除される。
+$h\ne0$ で実窓と射影中心を仮定する。
+定理\ref{thm:f2-cusp-double-satellite-four-endomorphisms}により全五切断作用と
+完全低次表示が同定されるので、真の二生成元台と三生成元台は
+前命題の $\mathcal D_2,\mathcal D_3$ に含まれる。
+射影後の一本の直線は指定印を高々三点含み、三生成元印は高々一点である。
+直線の射影が点となる場合もこの上界は保たれる。
+従って命題\ref{prop:finite-quartic-first-jet-bound}の $m\le3,n\le1$ を用いて
+\[
+                  \dim\operatorname{Ann}(\mathsf M)_4
+                         \le5+1+\sigma(3)=6
+\]
+を得る。一方、原四次代入核は同じ実窓加群の零化空間に入り、
+前命題によって次元九以上である。これは矛盾である。
+\end{proof}
+
+\paragraph{再現。}
+\texttt{python}
+\path{computations/verify_cubic_cone_genus_two_cusp_double_joint_satellite_four_relations.py}
+は $h=0$ の原階数十五、および $h\ne0$ の原四本・二十四本の完全枠を再構成する。
+\texttt{python}
+\path{computations/verify_cubic_cone_genus_two_cusp_double_joint_satellite_four_support.py}
+は同じ原枠から全射影支持を確認し、さらに全七母数の原四次行列と九本の核を作り直す。
+局所三ジェット・二留数からの原模型と実窓の End 同定は引用した前二節に依存する。
+後続中心零個型や別の後続二個型の条件を流用してはいない。
