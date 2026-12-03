@@ -4,18 +4,23 @@
 
 被約四辺有限・整反対八次・余因子横断次数17の窓で、三次核は非正規の二つの有理母線模型に限られ、数値候補は高々6通りである。非錐の母線次数2・3の各々で種数2・3、錐では母線次数2で種数2・3が残る。各行の実現性は未決定である。錐の母線次数2・種数2で特異方向母線に基点がなければ、四単純中心は一般切断の完全な超楕円二繊維をなし、母数分配は2+2または4に限る。その差因子は入力縮約曲線だけを台とし、二重中心と別の母数の2中心は旧母線の逐次固有変換上に乗る。さらに局所近接型を2中心・4中心それぞれ2型に列挙して差因子Rの有効性を証明した。二重中心と同母数の交点型は固定核列の微分に反し、一般旧切断の二重中心は通常節点に限る。この母数に単純中心がなければ二重例外の入力像は滑らかな二次曲線、あれば末端2直線は相異なり交わる。特異方向での降下により入力切断空間は固定降下束ごとに九次元となり、四単純中心の一つは必ず頂点切断上にある。方向三次のPicard条件により、二重中心の方向が変曲点なら四中心同母数、非変曲点なら2+2で相方母数は一意に決まる。全一般入力二次曲線は一点を共有し、そこでNの階数は二以下、相方が二重中心の母数でない場合と四中心同母数の場合は一である。[局所近接型と通常節点](sections/sectional_seventeen_cubic_cone_genus_two_vertical_clusters.tex)[種数二の超楕円均衡](sections/sectional_seventeen_cubic_cone_genus_two_hyperelliptic_balance.tex) · [十二切断入力チャート](research/notes/cubic_cone_genus_two_input_chart.tex) · [導手降下・必須頂点中心・Picard条件](sections/sectional_seventeen_cubic_cone_genus_two_vertex_centre.tex) · [六候補の数値表](sections/sectional_seventeen_nonnormal_cubic_no_two_double.tex) 有理三次錐・入力母線次数1は、頂点切断上の中心数1・2・3を全て排除した。二中心の二重直線型では、枝ごとの導手指数から頂点母線の直線Dへの一致を強制し、固定核列で平面鉛筆次数を5以下にする。余核サイクルは4Dまたは3D+Aであり、後者の五次鉛筆でも特異方向の導手が三点評価の零を長さ3だけ消費するため、総印数は19以下となる。この証明は共通根を持つ無限近中心と非被約繊維を含む。[一頂点中心型](sections/sectional_seventeen_cubic_cone_one_vertex_exclusion.tex) · [三頂点中心型](sections/sectional_seventeen_cubic_cone_three_vertex_exclusion.tex) · [二頂点中心型と母線次数1の全排除](sections/sectional_seventeen_cubic_cone_two_vertex_conductor.tex) 非錐の八単純中心では欠損の旧値から中心分配を制約した。[八単純中心の導手欠損](sections/sectional_seventeen_cubic_scroll_simple_conductor_balance.tex) · [正規三次核の排除](sections/sectional_seventeen_no_normal_cubic_kernel.tex) · [再開点](research/STATE.json)
 
-**2026-12-03 / v1360。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1361。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-**現在の重点：種数二候補の節点方向を全排除し、尖点の残余へ進む。** 被約四辺有限・整反対八次・余因子横断次数17の三次核錐／入力母線次数2／一般切断の正規化種数2候補では、節点方向の枝全体を排除した。既存の無基点・共同基点必要性・共同二重中心排除・T2二行排除・T1(1,1)全許容母数排除と、新しいT1(1,3)の二近接配置の全排除が全被覆を与える。新(1,3)型では原H5、新有限双対の留数と分岐条件、全域の完全4/24関係枠、独立なJacobian従属四次五平面を構成した。長さ三鎖は全射影支持と下界8で排除。別固有点の右上非零接合は三次根で全境界を覆い、λ0負切断像の全接空間から一次四次余りを零にし、直線層の下界7・二次曲線層の下界9で排除した。下三角はλ0で完全二次枠の共通零点、λ非零で二次根に帰属する支持と一様下界7/閉直線層9で排除した。尖点j=d1の固定二中心分配枝も全許容母数で排除済み。残る同じ数値候補は尖点j1d2と共同二重中心の通常タクノード／(2,5)尖点型であり、六数値候補全体・全次数AS・完全分類は未完。
+**現在の重点：種数二候補を尖点共同二重中心へ絞り、残る近接型を解く。** 被約四辺有限・整反対八次・余因子横断次数17の三次核錐／入力母線次数2／一般切断の正規化種数2候補では、節点方向全体と尖点方向の共同単純基点型を全排除した。尖点j1d2の鎖長(2,2)は実導手差因子の非縮約末端成分で排除し、(3,1)は滑らかな無限遠を含む逆母数rhoによる原H5、新双対因子とtrace=rho・付着点分岐、全affine域の完全4/24関係枠へ還元した。原五四次式の二次恒等式はHessian行列式2であり、properGrassにより全母数で独立な従属5平面が存在する。非三角の全射影支持は三次根と直線／二次曲線閉層で覆われ、lambda0の全接空間から一次四次余りを除き、下界7/9と比較して全中心を排除。下三角はlambda0の全二次共通零、通常下界9と追加曲線二閉族の下界16により全排除した。残るのは尖点の共同一次jet基点が唯一の二重中心q0となる枝であり、実導手2e0・通常tacnodeまたは(2,5)cuspを持つ。n0=0/2/4と別母数の偶数分配について垂直支持から全必要近接型を二自由鎖／一交点鎖へ限定したが、その実現性と全排除、六数値候補全体・全次数AS・完全分類は未完。
 
-[節点方向の全被覆と排除](sections/sectional_seventeen_cubic_cone_genus_two_node_all_centres_excluded.tex) · [別固有点・右上非零の全支持](sections/sectional_seventeen_cubic_cone_genus_two_node_one_three_separate_nontriangular.tex) · [別固有点・下三角の全支持](sections/sectional_seventeen_cubic_cone_genus_two_node_one_three_separate_triangular_support.tex) · [全域の四次下界](sections/sectional_seventeen_cubic_cone_genus_two_node_one_three_quartic_dependence.tex)。 次は尖点j=1,d=2,n=4を扱う。thm:f2-cuspidal-simple-joint-profiles の鎖長(2,2)/(3,1)を原実双対差因子と縮約支持で再評価し、許される型だけの原H0・末端一次jet・二重中心鉛筆を構成する。q0は特異母数0を避けるが滑らかな∞は含むので、斉次母数または逆母数の単一chartで被覆する。接合jetは最初の固有点の一次項ではなく末端理想の二係数とその次係数から求める。新しい有限双対留数・分岐条件を直接計算し、全域R1/R2と全中心四次障害へ進む。節点方向と固定二中心分配の排除済み枝は再探索しない。共同二重中心の二局所型は別枝として保持する。
+[共同単純型の全排除と残余への帰着](sections/sectional_seventeen_cubic_cone_genus_two_cusp_one_two_excluded.tex) · [共同二重中心の全必要近接型](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_proximity.tex) · [原H5](sections/sectional_seventeen_cubic_cone_genus_two_cusp_one_two_source.tex) · [原双対因子](sections/sectional_seventeen_cubic_cone_genus_two_cusp_one_two_residue.tex)。 次は尖点共同二重中心のn0=0から始める。cusp_double_joint_proximity の全必要配置を用い、q0で初等変換したF2の原核(tU,V,t²V,t³V)と十二入力係数から、別母数2+2／同母数4の残余四中心条件を構成する。旧q0は通常節点、グラフはtacnodeなので、u=tUを共通一次座標とするRosenlicht条件を新たに課す。二重極のleading係数和と留数和を分け、通常の付着分岐条件やtrace条件を流用しない。全域H5・末端jet・原R1/R2・全中心障害を順に確認し、滑らかな無限遠、負切断境界、残余重根と近接jetを保持する。n0=2/4の二free鎖／衛星一鎖も別の必要配置として並行して扱う。排除済みの節点方向と尖点共同単純型は再探索しない。
 
-原係数からの全チャート監査と四次下界は次で再生成する。native監査は元の作用素・指定pivot・検査を保持し、計算backendだけを独立実装へ切り替える。
+新しい原模型・全域関係・四次恒等式・全支持・必要近接型は次で再生成する。
 
 ```bash
-python computations/verify_cubic_cone_genus_two_node_one_three_native_audit.py --support all
-python computations/verify_cubic_cone_genus_two_node_one_three_separate_triangular_support.py
-python computations/verify_cubic_cone_genus_two_node_one_three_quartic_dependence.py --check-relation-rank
+python computations/cubic_cone_genus_two_cusp_one_two.py
+python computations/verify_cubic_cone_genus_two_cusp_one_two_residue.py
+python computations/verify_cubic_cone_genus_two_cusp_one_two_relations.py
+python computations/verify_cubic_cone_genus_two_cusp_one_two_quartics.py
+python computations/verify_cubic_cone_genus_two_cusp_one_two_tangent.py
+python computations/verify_cubic_cone_genus_two_cusp_one_two_nontriangular.py
+python computations/verify_cubic_cone_genus_two_cusp_one_two_triangular_support.py
+python computations/verify_cubic_cone_genus_two_cusp_double_joint_proximity.py
 ```
 
 有限残余二次式の検算は次のコマンドを入口とする。右上成分一の原一次・二次枠は全母数で完備である。下三角のm=0では全母数の原一次・二次枠を構成し、m!=0では完備原一次枠と必要な原二次関係を用いる。これらから全射影支持を覆い、全有限根を排除した。原関係の全母数完全性と、低次台の等式、一般原始加群の全次数台への包含、実窓での一致を区別する。

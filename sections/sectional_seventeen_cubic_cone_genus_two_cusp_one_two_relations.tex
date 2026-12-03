@@ -1,0 +1,110 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{尖点\texorpdfstring{$j=1,d=2$}{j=1,d=2}型の全母数一次・二次関係}
+\label{sec:f2-cusp-one-two-relations}
+
+定理\ref{thm:f2-cusp-one-two-residue-reduction}の原五切断を用いる。
+接合行列と係数環を
+\[
+ \mathsf A=\begin{pmatrix}h&k\\v&\rho-h\end{pmatrix},\qquad
+ A=\Bbbk[\gamma,h,k,v,\lambda,\rho]
+\]
+と書く。ここで $\Bbbk$ は標数零の体である。
+二重中心の母数は $[\rho:1]$ であり、
+$\rho=0$、$\lambda=0$、$\gamma=0$ および接合行列の全退化を残す。
+本節では $A$ の母数を一つも局所化しない。
+
+原五切断の基底を $f_a,\ldots,f_e$、旧核四切断の基底を
+\[
+           \kappa=((1-\rho t)U,V,t^2V,t^3V)
+\]
+とする。$S=A[a,b,c,d,e]$ と置き、$a,\ldots,e$ にそれぞれ
+$f_a,\ldots,f_e$ を代入する。
+元の乗法写像の係数行列を
+\[
+ D_i\colon A^4\otimes_A S_i\longrightarrow A[t,U,V],\qquad
+ (q_0,\ldots,q_3)\longmapsto\sum_{j=0}^3\kappa_j q_j(f_a,\ldots,f_e)
+ \quad(i=1,2)
+\]
+と書く。右辺に出現する単項式を行に取れば、
+$D_1,D_2$ はそれぞれ $22\times20$、$48\times60$ 行列である。
+これは五切断像だけの消去関係ではなく、旧核の四生成元を保つ原関係作用素である。
+
+\begin{proposition}[全アフィン母数上の完全な四本・二十四本の枠]
+\label{prop:f2-cusp-one-two-uniform-relations}
+上の係数環 $A$ 上で
+\[
+                    \ker D_1\simeq A^4,\qquad
+                    \ker D_2\simeq A^{24}
+\]
+である。各核は原係数の多項式からなる固定の枠を持ち、
+任意の母数への特殊化後も、その枠が全核の基底を与える。
+従ってすべての幾何点で
+\[
+                       \operatorname{rank}D_1=16,
+                       \qquad\operatorname{rank}D_2=36.
+\]
+二次核二十四本には一次核の一次式倍も含まれる。
+この命題だけから、抽象的な五切断模型の全次数の関係生成は主張しない。
+\end{proposition}
+
+\begin{proof}
+原十二係数から五切断を再構成し、そのまま上の二作用素を作る。
+原係数と旧核には母数分母がなく、作用素の分母も一である。
+行番号を零から数え、$E_{ij}$ を行列単位とする。
+次の行変換を施す：
+\[
+ T_1=I+\gamma E_{10,3},\qquad
+ T_2=I+2\gamma E_{13,4}+\gamma E_{28,19}.
+\]
+いずれも行列式一であり、逆も $A$ 上にある。
+変換後の作用素 $T_iD_i$ に対し、固定された行・列の組による消去は
+次の証明書を与える。
+\[
+\begin{array}{c|c|c|c|c}
+ i&\text{原行列の大きさ}&\text{非零最大小行列式}&
+       \text{核の本数}&\text{指定自由座標}\\ \hline
+ 1&22\times20&1&4&(1,1,1,1)\\
+ 2&48\times60&1&24&(1,\ldots,1)
+\end{array}
+\]
+ここで小行列式は\emph{変換後}の行列のものである。
+各核ベクトルの指定自由座標は一、他の指定自由座標は零であり、
+元の $D_i$ の\emph{全行}への代入が零となることも確認する。
+固定ピボットの順序とこれらの多項式恒等式は
+\path{computations/verify_cubic_cone_genus_two_cusp_one_two_relations.py}
+に記した。
+
+行変換の意味は、元の行の消去後に残る次の単位生成関係でも見える。
+一次では十五個の定数ピボットの後、同じ残列に
+$k$ と $1-\gamma k$ が現れるので、その和
+$(1-\gamma k)+\gamma k=1$ を用いる。
+二次では三十四個の定数ピボットの後、残二列に対して
+\[
+ (k,0),\quad(1-2\gamma k,0),\quad(\rho,2k),
+                                      \quad(-\gamma\rho,1-2\gamma k)
+\]
+が現れる。第二行に第一行の $2\gamma$ 倍を加え、
+第四行に第三行の $\gamma$ 倍を加えると、それぞれ $(1,0),(0,1)$ になる。
+これらは上の原行変換と同じであり、$k$ や $1-\gamma k$ を割る操作ではない。
+
+非零最大小行列式が一であるため、各核ベクトルから指定自由座標を引けば、
+残るピボット座標も一意に零となる。
+従って表示した枠は $A$ 上で全核を張る。
+同じ単位小行列式と自由座標がどの特殊化でも一なので、
+特殊化後にも核の本数と完全性は変わらない。
+これは一般点の核基底を分母付きで特殊化する議論ではない。
+\end{proof}
+
+\paragraph{評価行列と適用範囲。}
+検算コードの \texttt{construct\_frames()} は、原五切断と
+上の完全枠を毎回再構成する。
+\texttt{frames[1]['matrix']} は四本の一次関係を並べた $4\times4$ 行列 $L$、
+\texttt{frames[2]['matrix']} は二十四本の二次関係を並べた $4\times24$ 行列 $N_2$
+を返す。行は旧核の四切断に対応し、係数は $A[a,b,c,d,e]$ に属する。
+非巡回台を調べる際には、まず原行列 $(L\mid N_2)$ の小行列式を用いることができる。
+これを実窓の全関係行列と同定する場合、および実窓の四次評価障害に適用する場合には、
+その実四入力と実導手に対する余核作用の同定
+（定理\ref{thm:f2-cusp-one-two-endomorphisms}、
+系\ref{cor:f2-cusp-one-two-low-degree-presentation}）を用いる。
+本節の多項式計算だけでその幾何学的同定を置き換えない。

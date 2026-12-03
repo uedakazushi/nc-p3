@@ -1,0 +1,82 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{尖点一共同点・四中心型の負切断像と四次余り}
+\label{sec:f2-cusp-one-two-tangent}
+
+第\ref{sec:f2-cusp-one-two-source}節の中心化された別固有点模型で
+$j_{12}=1$, $\lambda=0$ とする。
+他の母数 $\gamma,h=j_{11},v=j_{21},\rho$ は零も含む任意の値を取る。
+
+\begin{proposition}[負切断像の全接空間]
+\label{prop:f2-cusp-one-two-full-tangent}
+原五切断像の被約閉包を $\widehat X\subset\mathbb P^4$ とすると、
+\[
+       P_c=[0:0:1:0:0]\in\widehat X,\qquad
+       T_{P_c}\widehat X=T_{P_c}\mathbb P^4
+\]
+である。すなわち、原代入核の全ての式の一次微分は $P_c$ で零になる。
+\end{proposition}
+\begin{proof}
+原切断の第三成分は $f_c=tU^2$ である。
+負切断の一般点で $U=1,V=q$ とし、$f_c$ で割る。
+非斉次座標 $(a,b,d,e)$ は $q=0$ で全て零となり、最初の三つの一次係数は
+\[
+ \beta_a=t^{-1}+h-\rho^2(\rho+h)t^2,\quad
+ \beta_b=1-\rho^2t^2,\quad
+ \beta_d=t-\rho t^2
+\]
+である。最後の座標は正確に $e=t^4q^2$ となる。
+三式の $t^{-1},1,t$ の係数行列の行列式は一なので、全母数で線型独立である。
+
+任意の原代入核の非斉次式 $F(a,b,d,e)$ を取り、$P_c$ で展開する。
+定数項は零である。$q$ の一次係数と上の独立性により、
+その線型項は $\ell e$ だけとなる。
+二次斉次部分を $Q$ とすれば、$q^2$ の係数は
+\[
+            \ell t^4+Q(\beta_a,\beta_b,\beta_d,0)=0
+\]
+である。$t^2$ を掛け、底 $[s:t]$ について次数六へ斉次化すると
+\[
+ \ell t^6+Q(B_a,B_b,B_d,0)=0,
+\]
+ただし
+\[
+ \begin{split}
+ B_a&=s^3+hs^2t-\rho^2(\rho+h)t^3,\\
+ B_b&=s^2t-\rho^2t^3,\qquad B_d=st^2-\rho t^3
+ \end{split}
+\]
+である。三つの $B$ は $[s:t]=[\rho:1]$ で同時に零となる。
+この点で評価すると $\ell=0$ を得る。
+$\rho$ を割っていないので、$\rho=0$ の滑らかな無限遠母数も含む。
+以上は次数を制限しない任意の原関係に対する議論であり、全接空間の結論を与える。
+\end{proof}
+
+\begin{corollary}[三生成台が負切断像に限られるときの一次四次余り]
+\label{cor:f2-cusp-one-two-no-linear-quartic}
+上の模型から実窓が生じ、その原加群の三生成元以上の台が $\{P_c\}$ に含まれると仮定する。
+実四入力の環を $R$、中心方向の補入力を $z$、$S=R[z]$ とすれば、
+\[
+                 \operatorname{Ann}_S(M)_4\cap(R_3z+R_4)=0
+\]
+である。従って有限印の四次上界では、三生成印による追加の一の損失は生じない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:f2-cusp-one-two-quartic-bounds-applicable}により、
+有限印と原零化加群の対応、および $\operatorname{Ann}_R(M)_4=0$ を使える。
+$Az+B$ を左辺の元とする。
+指定二十印のある $p$ で $A(p)\ne0$ なら、
+有限ファイバー上で $z$ は一つのスカラーとして作用する。
+指定印のファイバーの次元は三なので、その唯一の支持点は三生成元台に属し、仮定から $P_c$ である。
+一方、零化式 $Az+B$ の中心方向の微分はその点で $A(p)\ne0$ となる。
+これは前命題の全接空間に反する。
+
+従って $A$ は二十印全てで零となり、三次評価の同型性から $A=0$ である。
+さらに $B\in\operatorname{Ann}_R(M)_4=0$ より $B=0$ を得る。
+これは原低次枠の支持計算で三生成元台の上界を示した後に適用する条件付きの系である。
+\end{proof}
+
+\paragraph{原係数の検算。}
+\path{computations/verify_cubic_cone_genus_two_cusp_one_two_tangent.py}
+は元の五切断から三つの一次係数、単元小行列式、二次法係数、斉次共通零を再生成する。
+全関係に対する普遍的な係数比較と、実窓での零化式の結論は上の証明による。
