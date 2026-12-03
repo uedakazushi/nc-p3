@@ -1,8 +1,18 @@
-# nc-p3：Codex Cloud環境と研究タスク — 2026-11-22 / v45
+# nc-p3：Codex Cloud環境と研究タスク — 2026-12-03 / v46
 
 この文書は**Cloud環境を作成・検査する手順**であり、GitHubへ保存するだけでは
 Cloud側の環境を設定・公開したことにはならない。環境が存在するか、
 接続されたGitHubアカウントにpush権限があるかはCloud側で確認する。
+
+## Chatと同時に進める場合
+
+[現状評価と並行研究計画](parallel_research_ja.md)から担当命題・編集ファイル・統合担当を決める。
+既存Chatが衛星H6を進めている間は自由H6をCloudの具体課題にするなど、作業を重複させない。
+両方が同じresume_pointを無条件に選んだり、STATE・方針・READMEを同時に更新したりしない。
+担当成果のmainへの通常保存は維持し、共通入口は統合担当が更新する。
+以下の共通STATE更新・resume_point再開・hub更新には、AGENTSの並行時の分担規則を適用する。
+他担当は担当節/ノートに次操作と未決条件を保存し、自分の担当範囲内で研究を続ける。
+この文書の保存だけでは、稼働中タスクへ分担を伝えたことにならない。
 
 ## Cloudで使うリポジトリと入口
 
@@ -111,7 +121,8 @@ Cloudタスクには実行枠・利用制限がある。
 
 ### Cloudへ渡す最初の研究依頼の推奨文
 
-「`START_CODEX_ja.md` と `AGENTS.md` の自律研究ループ、
+「まず `docs/parallel_research_ja.md` に従い、現在の他担当と重複しない命題・編集範囲を特定してください。
+`START_CODEX_ja.md` と `AGENTS.md` の自律研究ループ、
 `research/plan_ja.tex` および `research/STATE.json` の
 `resume_point` に従い、標準14641型AS正則indexed Z-algebraの
 完全分類までの最短コースを、変更しない最上位目標として研究を進めてください。

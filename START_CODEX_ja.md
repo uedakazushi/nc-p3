@@ -1,14 +1,22 @@
-# Codex起動指示 — nc-p3 / 2026-11-22 / v45
+# Codex起動指示 — nc-p3 / 2026-12-03 / v46
 
 Cloud Codexではまず `docs/cloud_codex_ja.md` の環境・GitHub権限を確認し、
 `bash scripts/cloud_preflight.sh` で軽量な動作確認を行う。
 Cloud側の環境公開・TeX導入・Git push権限は、リポジトリの文面だけで保証されない。
 
 GitHub uedakazushi/nc-p3 のmain先端を確認し、
-research/plan_ja.tex → research/classification_architecture.md → AGENTS.md →
+research/plan_ja.tex の冒頭 → docs/parallel_research_ja.md → AGENTS.md →
+research/classification_architecture.md の現行被覆表 →
 papers/nc-p3.tex の順に必要な部分を読む。
 証明位置は research/STATE.json、未収載の計算・障害は research/notes_ja.tex、
 一次文献は research/BASELINE.md を参照する。
+
+並行中のChat/Cloudがあれば、基準commit・対象命題・編集パス・統合担当を確認する。
+同じresume_pointを二重に実行せず、共通文書を同時に書き換えない。
+担当の節・ノート・計算成果は通常main保存を続け、共通入口は統合担当が更新する。
+以下のSTATE・方針・hub更新とresume_point再開の一般指示には、AGENTSの並行時の分担規則を適用する。
+他担当は自分の節/ノートへ次操作を保存して担当範囲内で継続する。
+既存タスクの未commit状態や新しい指示の自動読込は仮定しない。
 
 **数学的正確性を保って完全分類までの最短コースを進むことを、変更しない最上位目標とする。**
 完全分類前の途中公表は考えない。部分結果の投稿・論文分割・公表向けの仕上げへ作業を振り向けない。
