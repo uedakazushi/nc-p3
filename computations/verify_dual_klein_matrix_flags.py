@@ -56,6 +56,33 @@ def main():
     assert gb.reduce(x[1]*x[2])[1] != 0
     print("PASS regular untwisted CI, socle colour, genuine noncommutation and both projections on all eight physical charts.")
 
+    # Distinct torus marks with a nonzero ordered mixed Ext group.
+    u0,v0,z0=sp.sqrt(-2),sp.sqrt(-3),sp.sqrt(5)
+    marks=((1,u0,v0,z0),(1,u0,-v0,-z0))
+    adjacent=tuple((a[0],-a[1],-a[2],-a[3]) for a in marks)
+    for mark,neighbour in zip(marks,adjacent):
+        for left,right in ((mark,neighbour),(neighbour,mark)):
+            substitutions=dict(zip(x+y,left+right))
+            assert all(sp.expand(f.subs(substitutions))==0 for f in eq)
+
+    @lru_cache(None)
+    def trace(indices):
+        mon=sp.prod(x[i] for i in indices)
+        rem=gb.reduce(mon)[1]
+        return sp.Poly(rem,*x).coeff_monomial(bases[4][0][0])
+
+    norm=trace((0,1,2,3))
+    assert norm
+    mixed=sp.Matrix(4,4,lambda j,l:sp.expand(sum(
+        adjacent[0][i]*adjacent[1][k]*mu(i,j)*mu(i^j,k)*mu(i^j^k,l)
+        *trace(tuple(sorted((i,j,k,l))))/norm for i,k in product(range(4),repeat=2))))
+    ratio=sp.Rational(3,8)
+    first=sp.Matrix([u0,-1,-ratio*z0,ratio*v0])
+    second=sp.Matrix([[u0,-1,ratio*z0,-ratio*v0]])
+    assert all(sp.expand(a)==0 for a in mixed+(2/ratio)*first*second)
+    assert mixed[0,0]!=0
+    print("PASS two distinct torus marks with exact rank-one mixed Ext contraction.")
+
     A=sp.diag(1,-1)
     B=sp.Matrix([[0,1],[1,0]])
     rep=[A**(g&1)*B**(g>>1) for g in range(4)]

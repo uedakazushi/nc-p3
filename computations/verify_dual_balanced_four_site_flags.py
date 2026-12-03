@@ -80,6 +80,13 @@ def main():
     assert rank(sp.Matrix(list(Ds[0][1])).jacobian(xs)) == 4
     print("PASS smooth determinant and both long rank-two factors invisible on top and bottom at every point.")
 
+    for first,successor in (Ds[0],tuple(reversed(Ds[0]))):
+        assert [rank(block(first,j)) for j in range(4)]==[2,6,6,2]
+        nxt=block(successor,0)
+        assert rank(nxt)==2 and block(first,1)*nxt==sp.zeros(12,2)
+        assert rank(sp.Matrix(list(successor)).jacobian(xs))==4
+    print("PASS the canonical integral-determinant syzygy returns after two steps with both middle ranks six.")
+
     # A second matrix factorization tests visible rank descent at a nonsplit
     # four-site extension of two point quotients. The nonzero extension does
     # not split by a change of lifts since x3 is outside span(x1,m1).
