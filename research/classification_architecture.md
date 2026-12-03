@@ -448,3 +448,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [接平面の四次式検査と十五次元成分の指定一辺への双有理写像](../sections/finite_edge_contact_quartic.tex)、[一般の可換完全交叉辺と五標例の正則延長](../sections/dual_one_ci_generic_clifford_rigidity.tex)、[四平方辺の唯一の正則延長](../sections/dual_one_ci_boolean_as_rigidity.tex)。
 
 [十九点補間による接四次式の一意性](../sections/single_edge_marked_cubic_interpolation.tex)、[一辺の正則延長を判定する余次元十五の局所方程式](../sections/single_edge_contact_local_equations.tex)、[次数二十の曲線による反転までの復元](../sections/single_edge_subcanonical_curve.tex)、[非被約完全交叉辺の二つの境界](../sections/nonreduced_ci_boundary_contact.tex)。
+
+[行列式を指定した一辺の特殊化と Clifford 枝の除外](../sections/single_edge_quot_specialization.tex)、[射影枠を用いる族の復元と階数十への特殊化](../sections/single_edge_relative_frames.tex)。
