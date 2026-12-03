@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1377,
+  "version": 1378,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16880,7 +16880,8 @@
       "verification": [
         "computations/verify_trigonal_chain_join.py",
         "computations/verify_trigonal_residual_quintic.py"
-      ]
+      ],
+      "final_branch_status": "excluded_by_trigonal_seven_chain_impossible_five_triples"
     },
     {
       "id": "trigonal_nine_old_plane_recovery",
@@ -16918,6 +16919,43 @@
       "verification": [
         "computations/verify_trigonal_residual_quintic.py",
         "computations/verify_trigonal_chain_join.py"
+      ]
+    },
+    {
+      "id": "trigonal_nine_direct_image_and_fitting",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At e=9, the cubic-parameter line bundle on the raw incidence has a rank-one direct image. In the balanced case this is the cokernel of the second quadratic determinant. In the unbalanced case the maximal minors of the augmented 4-by-5 matrix generate F times the ideal of the four linear syzygy entries, and the sheaf fails to be maximal Cohen--Macaulay precisely at the contracted directrix if there is one. The common base of the three coefficients of Q lies on the octic; in the balanced case F belongs to the square of their ideal.",
+      "proof": "sections/trigonal_binary_norm.tex",
+      "verification": [
+        "computations/verify_trigonal_direct_image.py"
+      ]
+    },
+    {
+      "id": "trigonal_nine_triple_double_balanced_only",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A special double-line support is annihilated along its entire length in geometric points by the corresponding old ruling in the kernel of N. Incidence between these input supports matches incidence of old rulings. With three double lines there is no horizontal contraction and at least eight clean marks are in the quadratic coefficient base. The unbalanced model is impossible: a rank-one fixed line would give two intersecting transversals to three skew lines, while in rank two at most one clean mark lies on the fixed line and the other marks force three coplanar or concurrent base lines. Therefore the syzygies are (4,4), and the three original distinguished centres have noncollinear adjoint plane images. Together with the balanced exclusion proved in this checkpoint, the entire three-double-line case is empty.",
+      "proof": "sections/trigonal_binary_norm.tex",
+      "verification": [
+        "computations/verify_trigonal_three_double_lines.py"
+      ]
+    },
+    {
+      "id": "two_full_arrow_returns_arbitrary_point_scheme",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Across all standard finite Frobenius windows, AS extension is equivalent to purity of every inverse Serre iterate of just the two canonical full-arrow cones at 01 and 12. At any given return s their purity forces regularity of the return complexes through s: a quadratic relation annihilates a nonzero linear combination of the composed column, the remaining negative left support is a simple injective, and indecomposability plus the polynomial Euler characteristic excludes its split summand. For sufficiency only, two column maps of length at most two can be used from any nonzero rank-at-most-two relation, which always exists. No uniform cutoff is established.",
+      "proof": "sections/complete_arrow_return_test.tex",
+      "verification": [
+        "computations/verify_full_arrow_return_relations.py"
+      ]
+    },
+    {
+      "id": "trigonal_nine_balanced_excluded",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The balanced syzygy model (4,4) is impossible throughout e=9. Its two-by-two pencil of lower linear syzygy rows permits at most six clean marks, so two exceptional marked values outside the comparison lines are required. A contracted section outside the three special comparison lines on F0 avoids the three double centres and must pass all four simple centres. Its three elementary transforms give an E+2f section through all seven original centres, eliminating every contracted original ruling and leaving only one eligible exceptional value. Hence (2,3,3), if realized, is unbalanced (3,5), the three distinguished centres are collinear, and at least one special conic is reduced. Three double lines are impossible.",
+      "proof": "sections/trigonal_binary_norm.tex",
+      "verification": [
+        "computations/verify_trigonal_three_double_lines.py",
+        "computations/verify_trigonal_direct_image.py"
       ]
     }
   ],
@@ -17166,27 +17204,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "35f51aba61da83d12d14529b7a23ecb3ca417c91",
+  "reviewed_source_commit": "816c346225fa95ba92c9da360dd8c1e63a6c1ee8",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "five_genus_three_triples_and_full_path_AS_equivalence",
+    "status": "five_triples_e9_unbalanced_only_and_two_cone_recognition",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "The prescribed e=7 chain is now excluded. Focus on the only remaining base-degree-two case e=9, (2,3,3). Compare the three distinguished original simple centres, collinearity, exceptional curves and conductor conjugation; test their constraints on the three special comparison lines. For e=6,7 study (3,3,3) by the relative syzygy or resultant of three cubic equations with no distinguished quadratic. In parallel construct actual finite extension filtrations for the full-path cone AS criterion or another all-degree recognition on unclassified windows. Maintain coverage across the other two F1 profiles, kernel alternatives and equivalences.",
+    "immediate_next_action": "The sole remaining degree-two row e=9 requires the unbalanced (3,5) syzygy, three collinear distinguished centres and at least one reduced conic. Study the fixed directrix line and the comparison lines for zero, one or two doubled conics. At any contracted section outside all three comparison lines, avoid the three double centres; on F2 only the negative section can then contract on the four simple centres. Use its exceptional points, the 20-mark count, the old conductor and the supported maximal Cohen–Macaulay defect. Switch also to the (3,3,3) rows at e=6,7 and the genus-two profiles. Across all windows target a finite stable extension filtration or independent finite cutoff for the two canonical full-arrow cones, keeping global coverage and isomorphisms open.",
     "read_first": [
-      "sections/trigonal_horizontal_mark_exclusion.tex",
       "sections/trigonal_binary_norm.tex",
       "sections/complete_arrow_return_test.tex",
-      "research/notes/point_serre_test.tex",
-      "sections/finite_koszul_return_certificate.tex"
+      "sections/trigonal_horizontal_mark_exclusion.tex",
+      "research/notes/point_serre_test.tex"
     ],
-    "known_obstruction": "Existence of the five necessary triples is open. No uniform inverse Serre cutoff or certified finite filtration for every candidate is known. Coverage, exceptional values and index-preserving classification remain open.",
-    "state_of_claim": "The (2,3,4) chain is impossible. The marked contracted ruling and original negative section must separate. After their exceptional chain is removed, a fixed plane of old kernel coordinates vanishes scheme-theoretically on a general fibre above the middle line. The natural cokernel comparison then forces a constant vector in the moving rank-one image. Thus e=7 forces (3,3,3); across the genus-three generally twisted-cubic row the five necessary triples are (2,3,3),(3,3,3),(3,3,4),(3,3,5),(3,4,4). Degree two remains only at e=9. For any standard finite Frobenius window, with no finiteness hypothesis on its point scheme, AS is equivalent to purity of all inverse Serre iterates of the four canonical cones on full path bases for edges 01,12,23 and length-two block 13. The ranks 4,4,4,10 force negative cohomology to vanish, and bilateral AS socle vanishing gives necessity. A finite stable extension filtration containing these cones suffices; no uniform cutoff or filtration is known.",
+    "known_obstruction": "The unbalanced e=9 branch with at least one reduced conic is open, as is realizability of the other four triples. The all-window two-cone test has no established finite cutoff. Complete global coverage and equivalences are open.",
+    "state_of_claim": "Five necessary triples remain on the restricted genus-three row. The balanced syzygy model (4,4) is impossible throughout e=9. Its two-by-two pencil of lower linear syzygy rows permits at most six clean marks, so two exceptional marked values outside the comparison lines are required. A contracted section outside the three special comparison lines on F0 avoids the three double centres and must pass all four simple centres. Its three elementary transforms give an E+2f section through all seven original centres, eliminating every contracted original ruling and leaving only one eligible exceptional value. Hence (2,3,3), if realized, is unbalanced (3,5), the three distinguished centres are collinear, and at least one special conic is reduced. Three double lines are impossible. Across all standard finite Frobenius windows, AS extension is equivalent to purity of every inverse Serre iterate of just the two canonical full-arrow cones at 01 and 12. At any given return s their purity forces regularity of the return complexes through s: a quadratic relation annihilates a nonzero linear combination of the composed column, the remaining negative left support is a simple injective, and indecomposability plus the polynomial Euler characteristic excludes its split summand. For sufficiency only, two column maps of length at most two can be used from any nonzero rank-at-most-two relation, which always exists. No uniform cutoff is established.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "In four-finite windows nine entries suffice for purity through a chosen return; on the rational twenty-point companion the first nine complexes pass over QQ. Three arrow cones and one rectangular cone give a finite collection sufficient at each return, with a two-object variant. Another sufficient test uses opposite-side localized simples. No all-return certificate for an arbitrary window is implied.",
+    "parallel_certificate_action": "Construct a finite extension-stability certificate for the two canonical full-arrow cones on a new family, or prove a finite cutoff under explicit hypotheses. Compare with the existing four-edge and normal flag recognition theorems.",
     "parallel_read_first": [
       "sections/finite_adjacent_rank_one_sections.tex",
       "sections/finite_noncyclic_direction_scheme.tex",
