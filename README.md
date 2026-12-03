@@ -6,9 +6,9 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1370。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1371。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-残る非錐三行では、二次母線の平面次数は三から五。三次母線では平面型の次数は種数二で二・三、種数三で二である。空間型では相対三次曲線の三つの二次方程式と二つの一次関係を全母数で復元し、全ての評価退化で二次関係の長さを局所的に計算する式と、三式の母数次数の範囲を得た。 [三次母線の方程式](sections/trigonal_relative_hilbert_burch.tex) · [有限窓の認識条件](sections/finite_noncyclic_direction_scheme.tex) · [再開点](research/STATE.json)
+空間三次母線の三式の母数次数は種数二で高々32組、種数三で高々22組。種数三で全評価退化が余階数一・平面三次像なら二十印と導手直線上の局所比較から高々4組、行列式の零の台が一点なら (3,3,5), (3,4,4) の二組に限られる。 [二十印の制約](sections/trigonal_quadratic_mark_conditions.tex) · [全評価退化の計算](sections/trigonal_relative_hilbert_burch.tex) · [一般三組での隣接切断の判定](sections/finite_adjacent_rank_one_sections.tex) · [再開点](research/STATE.json)
 
 [四後続衛星の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_four_support.tex) · [四後続自由型の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_four_support.tex) · [二後続自由型の原H7](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_two.tex) · [衛星H6の原模型](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_six.tex) · [H6の全End](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_endomorphisms.tex)。両型の全中心は排除済み。 [自由型の線型チャート](sections/free_h6_linear_centres.tex) · [自由型の二乗チャート](sections/free_h6_square_centres.tex)
 

@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1370,
+  "version": 1371,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16747,6 +16747,24 @@
       "verification": [
         "computations/verify_trigonal_relative_hilbert_burch.py"
       ]
+    },
+    {
+      "id": "trigonal_quadratic_mark_conditions",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the genus-three generally twisted-cubic row, assume every residual evaluation zero has corank one and projected special image a plane cubic (arbitrary multiplicity). Then at least 14 minus the number of distinct zeros among the twenty marks have a raw incidence fibre of length three. The sum of the three quadratic base degrees is 11; at most one degree is at most two and its coefficients span a fixed quadric pencil. This excludes (2,2,7), leaving at most seven triples. With only one support point of the determinant, only (3,3,5) or (3,4,4) is possible. On the defect line the comparison quotient is invertible and its first ambient Tor has dimension two. Thus at least fourteen marks have fibre length at least two, ruling out base degree one and leaving precisely the necessary list (2,3,6), (2,4,5), (3,3,5), (3,4,4).",
+      "proof": "sections/trigonal_quadratic_mark_conditions.tex",
+      "verification": [
+        "computations/verify_trigonal_quadratic_mark_conditions.py"
+      ]
+    },
+    {
+      "id": "finite_adjacent_rank_one_sections",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For arbitrary F with dim span(I,F)=4 and finite rank-one Segre slice of length m, any four-finite marked completion admits a closed contact divisor in that slice for each neighboring rank-one line or conic. Its length is 3 deg(l)+deg(row). At m<=2 both neighboring direction schemes are finite of length <=4, including a nonempty open set of F with m=0. At m=3,4 any positive-dimensional reduced part is one line at most; at m=3 only a common-kernel line is possible, and its contact forces the scalar point to belong to the span of the curvilinear length-three slice. No existence of such a completion is asserted. A common-kernel neighboring line also forces a cyclic A in W_F with A^2 in W_F, via the regular representation of its length-three contact divisor.",
+      "proof": "sections/finite_adjacent_rank_one_sections.tex",
+      "verification": [
+        "scripts/check_adjacent_rank_one_contact_degree.py"
+      ]
     }
   ],
   "document_paths": {
@@ -16994,28 +17012,30 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "cb34a0e239bcdcbf10127c459146c2b26bfa2156",
+  "reviewed_source_commit": "6e8b19d38851dcf49c2f8bc1a8468ed27b7a21e5",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "three_noncone_profiles_relative_complete_cubic_and_integral_quadratic_saturation",
+    "status": "genus_three_twisted_cubic_conditional_clean_mark_test",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Test the constant residual bisecant in the pair-sum-four case. For the generically twisted-cubic branch use the bounded three raw quadrics (32 or 22 possible degree triples after the resultant filter), impose their low-degree coefficient vanishing on clean marks, and intersect with the conductor and the remaining degree-three fibre-gcd condition. Track exceptional marks and avoid counting an upper envelope as realizations. In the planar branches test g=3,d=2 and g=2,d=2,3; on the F1 conic-ruling genus-two row test d=3,4,5. In parallel continue general stable finite-window AS recognition, including unresolved opposite rank ten, quadratic kernels, and coverage outside the degree-17 chart.",
+    "immediate_next_action": "For the genus-three generically twisted-cubic branch, test the four degree triples after the clean-mark filter when every special image is a plane cubic. With a single determinant support compare (3,3,5) and (3,4,4); with a low-degree summand use its fixed pencil of quadrics and compare its common base curve with the rank-one marks. Extend the mark comparison to projected conic and corank-two special fibres, preserving embedded structures. Reassess the F1 (2,2) and planar and genus-two twisted branches, quadratic kernels and the stable finite all-degree recognition route under the exact opposite-rank hypotheses. On general four-finite charts use the adjacent length and span test, beyond the fixed DNR triple.",
     "read_first": [
+      "sections/trigonal_quadratic_mark_conditions.tex",
+      "sections/finite_adjacent_rank_one_sections.tex",
       "sections/trigonal_relative_hilbert_burch.tex",
-      "sections/trigonal_plane_singular_values.tex",
       "sections/genus_three_conic_pencil.tex",
-      "sections/noncone_genus_two_plane_degree.tex",
+      "sections/trigonal_plane_singular_values.tex",
       "sections/finite_noncyclic_direction_scheme.tex"
     ],
-    "known_obstruction": "The global degree envelope and local Smith-index formulas do not decide how the twenty marks distribute among the exceptional and finite-comparison loci. The three cubic profiles remain only necessary; global all-degree recognition and other windows remain open.",
-    "state_of_claim": "The cubic kernel of the stated degree-17 chart is restricted to noncone F1 (2,2),(3,2),(3,3). On both noncone F1 trigonal rows, the relative complete cubic has a fibrewise Hilbert-Burch resolution (three relative quadrics and two linear syzygies, both bundles of degree 10-3g). For the generically twisted-cubic input, the complete and raw relative quadratic relations recover each other by saturation at the input determinant. At each simple determinant zero the integral kernel loses length four for a projected plane cubic or three for a reducible/double conic. The two local cokernel lengths, one and two, were reproduced on explicit cubic fibres; window existence remains open. All Smith types at a determinant zero (order at most four) now give an exact quadratic-kernel index 5*ell-c. For defect one c=k+min(k,u); for defect two c=2(a+b) with the only possible unit correction at (a,b)=(1,3). The three raw quadratic equations have base degrees 1<=b1<=b2<=b3 and 8<=sum(bi)<=14-g; this numerical envelope has 42 triples for g=2 and 30 for g=3. At clean marked points all coefficients of any equation of base degree at most two vanish. The nonzero binary resultant of any two generators is divisible by the integral octic, so b1+b2>=4: at most 32 or 22 triples remain. At pair sum four the residual line of the two quadrics is constant; moving lines would rationally parametrize the general octic section.",
+    "known_obstruction": "The four-triple result assumes a plane cubic projection at every determinant zero. A special plane conic or rank-two evaluation can introduce a positive-dimensional comparison defect, and requires a distinct count. Neither the three cubic profiles nor other windows are globally classified.",
+    "state_of_claim": "For the integral opposite octic transverse-17 chart the cubic kernel is confined to noncone F1 (2,2),(3,2),(3,3). On all generically twisted rows the degree envelopes are 32 and 22, respectively for g=2,3. On the genus-three generally twisted-cubic row, assume every residual evaluation zero has corank one and projected special image a plane cubic (arbitrary multiplicity). Then at least 14 minus the number of distinct zeros among the twenty marks have a raw incidence fibre of length three. The sum of the three quadratic base degrees is 11; at most one degree is at most two and its coefficients span a fixed quadric pencil. This excludes (2,2,7), leaving at most seven triples. With only one support point of the determinant, only (3,3,5) or (3,4,4) is possible. On the defect line the comparison quotient is invertible and its first ambient Tor has dimension two. Thus at least fourteen marks have fibre length at least two, ruling out base degree one and leaving precisely the necessary list (2,3,6), (2,4,5), (3,3,5), (3,4,4). For arbitrary F with dim span(I,F)=4 and finite rank-one Segre slice of length m, any four-finite marked completion admits a closed contact divisor in that slice for each neighboring rank-one line or conic. Its length is 3 deg(l)+deg(row). At m<=2 both neighboring direction schemes are finite of length <=4, including a nonempty open set of F with m=0. At m=3,4 any positive-dimensional reduced part is one line at most; at m=3 only a common-kernel line is possible, and its contact forces the scalar point to belong to the span of the curvilinear length-three slice. No existence of such a completion is asserted. A common-kernel neighboring line also forces a cyclic A in W_F with A^2 in W_F, via the regular representation of its length-three contact divisor.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use local matrix equivalence on arbitrary finite neighboring edges. On the fixed triple compute the direction scheme and test length-four symmetry and opposite-rank hypotheses before applying all-degree recognition. For length <=3 or remaining rank-ten bundles keep regularity open.",
+    "parallel_certificate_action": "For arbitrary triples compute the rank-one slice length and scalar-point span. Use the neighboring contact bound on m<=2 and length-three nongeneric exceptions; where a marked direction scheme has length four, test the separate symmetry and rank hypotheses for all-degree recognition. Test the cyclic condition A^2 in W_F for any remaining common-kernel line.",
     "parallel_read_first": [
+      "sections/finite_adjacent_rank_one_sections.tex",
       "sections/finite_noncyclic_direction_scheme.tex",
       "sections/fixed_eigenplane_pencils.tex",
       "sections/marked_eigenspace_transfer.tex",

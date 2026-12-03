@@ -360,3 +360,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [両行の排除](../sections/genus_three_conic_pencil.tex)
 
 固定三組で非巡回方向を小行列式スキームとして計算できる。古典的な長さ評価の適用、単一印からの反対対称性、反対階数別の全次数認識との接続条件は [方向スキーム](../sections/finite_noncyclic_direction_scheme.tex) にまとめた。
+
+空間三次母線の全Smith型を含む次数包絡と、平面三次像に退化する場合の二十印計数は [相対分解](../sections/trigonal_relative_hilbert_burch.tex) と [二十印の制約](../sections/trigonal_quadratic_mark_conditions.tex) にある。
+
+任意の三組の有限階数一切断から、四辺有限補完の隣の切断に生じ得る非巡回方向を、接触因子の長さとスカラー点の線型包で制約できる。入力切断が空となる非空開集合も含む。 [一般三組の接触因子](../sections/finite_adjacent_rank_one_sections.tex)

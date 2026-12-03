@@ -1,11 +1,15 @@
 {
   "date": "2026-12-03",
-  "version": 1370,
-  "source_commit": "cb34a0e239bcdcbf10127c459146c2b26bfa2156",
-  "claim_status": "The cubic kernel of the stated degree-17 chart is restricted to noncone F1 (2,2),(3,2),(3,3). On both noncone F1 trigonal rows, the relative complete cubic has a fibrewise Hilbert-Burch resolution (three relative quadrics and two linear syzygies, both bundles of degree 10-3g). For the generically twisted-cubic input, the complete and raw relative quadratic relations recover each other by saturation at the input determinant. At each simple determinant zero the integral kernel loses length four for a projected plane cubic or three for a reducible/double conic. The two local cokernel lengths, one and two, were reproduced on explicit cubic fibres; window existence remains open. All Smith types at a determinant zero (order at most four) now give an exact quadratic-kernel index 5*ell-c. For defect one c=k+min(k,u); for defect two c=2(a+b) with the only possible unit correction at (a,b)=(1,3). The three raw quadratic equations have base degrees 1<=b1<=b2<=b3 and 8<=sum(bi)<=14-g; this numerical envelope has 42 triples for g=2 and 30 for g=3. At clean marked points all coefficients of any equation of base degree at most two vanish. The nonzero binary resultant of any two generators is divisible by the integral octic, so b1+b2>=4: at most 32 or 22 triples remain. At pair sum four the residual line of the two quadrics is constant; moving lines would rationally parametrize the general octic section.",
+  "version": 1371,
+  "source_commit": "6e8b19d38851dcf49c2f8bc1a8468ed27b7a21e5",
+  "claim_status": "For the integral opposite octic transverse-17 chart the cubic kernel is confined to noncone F1 (2,2),(3,2),(3,3). On all generically twisted rows the degree envelopes are 32 and 22, respectively for g=2,3. On the genus-three generally twisted-cubic row, assume every residual evaluation zero has corank one and projected special image a plane cubic (arbitrary multiplicity). Then at least 14 minus the number of distinct zeros among the twenty marks have a raw incidence fibre of length three. The sum of the three quadratic base degrees is 11; at most one degree is at most two and its coefficients span a fixed quadric pencil. This excludes (2,2,7), leaving at most seven triples. With only one support point of the determinant, only (3,3,5) or (3,4,4) is possible. On the defect line the comparison quotient is invertible and its first ambient Tor has dimension two. Thus at least fourteen marks have fibre length at least two, ruling out base degree one and leaving precisely the necessary list (2,3,6), (2,4,5), (3,3,5), (3,4,4). For arbitrary F with dim span(I,F)=4 and finite rank-one Segre slice of length m, any four-finite marked completion admits a closed contact divisor in that slice for each neighboring rank-one line or conic. Its length is 3 deg(l)+deg(row). At m<=2 both neighboring direction schemes are finite of length <=4, including a nonempty open set of F with m=0. At m=3,4 any positive-dimensional reduced part is one line at most; at m=3 only a common-kernel line is possible, and its contact forces the scalar point to belong to the span of the curvilinear length-three slice. No existence of such a completion is asserted. A common-kernel neighboring line also forces a cyclic A in W_F with A^2 in W_F, via the regular representation of its length-three contact divisor.",
   "checks": [
     {
-      "command": "python computations/verify_trigonal_relative_hilbert_burch.py",
+      "command": "python computations/verify_trigonal_quadratic_mark_conditions.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python scripts/check_adjacent_rank_one_contact_degree.py",
       "result": "PASS"
     },
     {
@@ -16,13 +20,18 @@
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 2961,
+      "nc-p3": 2964,
       "notes_ja": 168,
       "plan_ja": 47
+    },
+    "expanded_source_labels_read_back": {
+      "nc-p3": 5501,
+      "plan_ja": 0,
+      "notes_ja": 142
     }
   },
   "open_mathematics": [
-    "Test the constant residual bisecant in the pair-sum-four case. For the generically twisted-cubic branch use the bounded three raw quadrics (32 or 22 possible degree triples after the resultant filter), impose their low-degree coefficient vanishing on clean marks, and intersect with the conductor and the remaining degree-three fibre-gcd condition. Track exceptional marks and avoid counting an upper envelope as realizations. In the planar branches test g=3,d=2 and g=2,d=2,3; on the F1 conic-ruling genus-two row test d=3,4,5. In parallel continue general stable finite-window AS recognition, including unresolved opposite rank ten, quadratic kernels, and coverage outside the degree-17 chart."
+    "For the genus-three generically twisted-cubic branch, test the four degree triples after the clean-mark filter when every special image is a plane cubic. With a single determinant support compare (3,3,5) and (3,4,4); with a low-degree summand use its fixed pencil of quadrics and compare its common base curve with the rank-one marks. Extend the mark comparison to projected conic and corank-two special fibres, preserving embedded structures. Reassess the F1 (2,2) and planar and genus-two twisted branches, quadratic kernels and the stable finite all-degree recognition route under the exact opposite-rank hypotheses. On general four-finite charts use the adjacent length and span test, beyond the fixed DNR triple."
   ],
   "archive_recheck": {
     "commit": "25e0c70a4dd6f8414ee015ea1d8bbbb9ec5d0145",
