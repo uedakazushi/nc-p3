@@ -6,9 +6,11 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1407。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1408。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 種数三・一般空間三次の必要次数は (3,3,4), (3,4,4) の二組に限られる。(3,3,5) は指定二十印の三次補間により排除した。退化像は第一の組でちょうど一つが平面二次、他は全て平面三次である。有限な母数繊維の長さとその Fitting イデアルは入力一次行列で決まる。長さ三の軌跡は(3,4,4) で少なくとも十四印、(3,3,4) で少なくとも十一印を含む。八次式を除いた余因子の零スキームも決定した。残る二組の実現性は未決。正規一次旗を持つ次数付き AS 正則枝では先頭二錐の実濾過を四つの有限型加群族で構成した。 [三組への帰着](sections/trigonal_equal_cubics_exclusion.tex) · [繊維長と八次式](sections/trigonal_linear_fibre_detector.tex) · [有限直像のイデアル](sections/trigonal_intrinsic_fitting.tex) · [二次像での長さの差](sections/trigonal_conic_fibre_orders.tex) · [八次式の余因子](sections/trigonal_octic_residual_jets.tex) · [二錐の全次数判定と濾過](sections/complete_arrow_return_test.tex) · [再開点](research/STATE.json)
+
+[楕円反転枝の全四次鉛筆・四分岐と九十例外値](sections/elliptic_octic_curve_determinant_pencil.tex)、[多項式微分 Ore 拡大の全係数での添字保持同型](sections/polynomial_pullback_component.tex)、[可換窓を通る六成分の正確な次元](sections/polynomial_window_poisson_components.tex)。
 
 [可換窓の六つの形式枝と可変族の量子極限二類](sections/polynomial_window_poisson_components.tex)、[階数二曲線からの四次式の復元と反転窓の有理五次曲線判定](sections/submaximal_curve_double_quartics.tex)。
 

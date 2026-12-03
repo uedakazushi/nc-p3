@@ -458,3 +458,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [量子点への特殊化、四次巡回商による全接次元と二成分が交わる局所環](../sections/four_cycle_quantum_component_germs.tex)。
 
 [可換窓の六つの形式枝と可変族の量子極限二類](../sections/polynomial_window_poisson_components.tex)、[階数二曲線からの四次式の復元と反転窓の有理五次曲線判定](../sections/submaximal_curve_double_quartics.tex)。
+
+[楕円反転枝の全四次鉛筆・四分岐と九十例外値](../sections/elliptic_octic_curve_determinant_pencil.tex)、[多項式微分 Ore 拡大の全係数での添字保持同型](../sections/polynomial_pullback_component.tex)、[可換窓を通る六成分の正確な次元](../sections/polynomial_window_poisson_components.tex)。
