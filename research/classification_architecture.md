@@ -450,3 +450,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [十九点補間による接四次式の一意性](../sections/single_edge_marked_cubic_interpolation.tex)、[一辺の正則延長を判定する余次元十五の局所方程式](../sections/single_edge_contact_local_equations.tex)、[次数二十の曲線による反転までの復元](../sections/single_edge_subcanonical_curve.tex)、[非被約完全交叉辺の二つの境界](../sections/nonreduced_ci_boundary_contact.tex)。
 
 [行列式を指定した一辺の特殊化と Clifford 枝の除外](../sections/single_edge_quot_specialization.tex)、[射影枠を用いる族の復元と階数十への特殊化](../sections/single_edge_relative_frames.tex)。
+
+[指定 Clifford 点の完備変形環、十四次元成分と近傍全点の正則性](../sections/clifford_complete_deformation.tex)、[二通りの graded 表示とその変形](../sections/clifford_period_roots.tex)、[五標辺での正則延長の必要十分条件と三次接触障害](../sections/five_frame_contact_obstructions.tex)。
