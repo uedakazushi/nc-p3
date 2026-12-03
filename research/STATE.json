@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1369,
+  "version": 1370,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16738,6 +16738,15 @@
       "verification": [
         "scripts/check_marked_local_matrix_equivalence.py"
       ]
+    },
+    {
+      "id": "trigonal_relative_hilbert_burch",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On both noncone F1 trigonal rows, the relative complete cubic has a fibrewise Hilbert-Burch resolution (three relative quadrics and two linear syzygies, both bundles of degree 10-3g). For the generically twisted-cubic input, the complete and raw relative quadratic relations recover each other by saturation at the input determinant. At each simple determinant zero the integral kernel loses length four for a projected plane cubic or three for a reducible/double conic. The two local cokernel lengths, one and two, were reproduced on explicit cubic fibres; window existence remains open. All Smith types at a determinant zero (order at most four) now give an exact quadratic-kernel index 5*ell-c. For defect one c=k+min(k,u); for defect two c=2(a+b) with the only possible unit correction at (a,b)=(1,3). The three raw quadratic equations have base degrees 1<=b1<=b2<=b3 and 8<=sum(bi)<=14-g; this numerical envelope has 42 triples for g=2 and 30 for g=3. At clean marked points all coefficients of any equation of base degree at most two vanish. The nonzero binary resultant of any two generators is divisible by the integral octic, so b1+b2>=4: at most 32 or 22 triples remain. At pair sum four the residual line of the two quadrics is constant; moving lines would rationally parametrize the general octic section.",
+      "proof": "sections/trigonal_relative_hilbert_burch.tex",
+      "verification": [
+        "computations/verify_trigonal_relative_hilbert_burch.py"
+      ]
     }
   ],
   "document_paths": {
@@ -16985,25 +16994,25 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "25e0c70a4dd6f8414ee015ea1d8bbbb9ec5d0145",
+  "reviewed_source_commit": "cb34a0e239bcdcbf10127c459146c2b26bfa2156",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "three_noncone_rows_planar_trigonal_bounds_and_local_matrix_equivalence",
+    "status": "three_noncone_profiles_relative_complete_cubic_and_integral_quadratic_saturation",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the F1 (2,2) conic row distinguish degree-three, -four and -five plane families against the degree-two conductor. For the two trigonal rows, test plane degree two at g=3 and degrees two or three at g=2 using the singular-value degree and the rank-drop divisor, and treat twisted cubics using the residual evaluation determinant. On four-finite fixed-DNR charts compute the direction scheme as rank[I,X,X^2]<=2, apply length-four symmetry under the marked-slice assumptions and split opposite rank <=9 from 10. Reassess uncovered quadratic kernels, other windows and global AS recognition independently of this degree-17 chart.",
+    "immediate_next_action": "Test the constant residual bisecant in the pair-sum-four case. For the generically twisted-cubic branch use the bounded three raw quadrics (32 or 22 possible degree triples after the resultant filter), impose their low-degree coefficient vanishing on clean marks, and intersect with the conductor and the remaining degree-three fibre-gcd condition. Track exceptional marks and avoid counting an upper envelope as realizations. In the planar branches test g=3,d=2 and g=2,d=2,3; on the F1 conic-ruling genus-two row test d=3,4,5. In parallel continue general stable finite-window AS recognition, including unresolved opposite rank ten, quadratic kernels, and coverage outside the degree-17 chart.",
     "read_first": [
+      "sections/trigonal_relative_hilbert_burch.tex",
+      "sections/trigonal_plane_singular_values.tex",
       "sections/genus_three_conic_pencil.tex",
       "sections/noncone_genus_two_plane_degree.tex",
-      "sections/trigonal_plane_singular_values.tex",
-      "sections/trigonal_ruling_evaluation.tex",
       "sections/finite_noncyclic_direction_scheme.tex"
     ],
-    "known_obstruction": "Plane cubic versus twisted cubic is a necessary split on both trigonal rows. The rank-ten locally-free boundary and candidates with direction scheme length <=3 are not resolved by the length-four recognition argument. The genus-three planar degree-two branch and both twisted cubic branches remain open.",
-    "state_of_claim": "Only the three noncone rows F1 (2,2),(3,2),(3,3) survive numerically in the degree-17 cubic-kernel window. For each of the two remaining F1 trigonal rows, when the generic ruling is a plane cubic, its plane degree d is 2 or 3 and the singular-value degree satisfies 1 <= e <= 14-3d-g. In generic rank two its singular-value map is birational and the rank-drop divisor has length 4e-6; in generic rank one the image is a line and e <= 2. Degree one would allow at most sixteen marks. This does not constrain the plane degree of a twisted cubic. For fixed DNR with four finite edges the scheme in the direction plane cut out by rank[I,X,X^2] <= 2 is isomorphic to the finite Segre section and has length at most four. The length bound for finite linear sections is classical. The fixed-pencil finiteness and the scheme identification allow its application. Under all-middle-support-four, tangent-dimension-at-most-one and identification with the single marked slice, length four gives opposite symmetry; opposite rank at most nine then gives finite all-degree AS recognition. For rank ten the cited test rules out the non-locally-free boundary. For arbitrary F and finite neighboring edges, at every residual point the two shifted matrices are left-right equivalent over the actual local ring. All determinantal ideals and local cokernel modules correspond, including on nonreduced edges. For planar trigonal rulings with g=3, d=2 is necessary.",
+    "known_obstruction": "The global degree envelope and local Smith-index formulas do not decide how the twenty marks distribute among the exceptional and finite-comparison loci. The three cubic profiles remain only necessary; global all-degree recognition and other windows remain open.",
+    "state_of_claim": "The cubic kernel of the stated degree-17 chart is restricted to noncone F1 (2,2),(3,2),(3,3). On both noncone F1 trigonal rows, the relative complete cubic has a fibrewise Hilbert-Burch resolution (three relative quadrics and two linear syzygies, both bundles of degree 10-3g). For the generically twisted-cubic input, the complete and raw relative quadratic relations recover each other by saturation at the input determinant. At each simple determinant zero the integral kernel loses length four for a projected plane cubic or three for a reducible/double conic. The two local cokernel lengths, one and two, were reproduced on explicit cubic fibres; window existence remains open. All Smith types at a determinant zero (order at most four) now give an exact quadratic-kernel index 5*ell-c. For defect one c=k+min(k,u); for defect two c=2(a+b) with the only possible unit correction at (a,b)=(1,3). The three raw quadratic equations have base degrees 1<=b1<=b2<=b3 and 8<=sum(bi)<=14-g; this numerical envelope has 42 triples for g=2 and 30 for g=3. At clean marked points all coefficients of any equation of base degree at most two vanish. The nonzero binary resultant of any two generators is divisible by the integral octic, so b1+b2>=4: at most 32 or 22 triples remain. At pair sum four the residual line of the two quadrics is constant; moving lines would rationally parametrize the general octic section.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use local matrix equivalence on arbitrary finite neighboring edges. On the fixed triple compute the direction scheme and test length-four symmetry and opposite-rank hypotheses before applying all-degree recognition. For length <=3 or remaining rank-ten bundles keep regularity open.",
     "parallel_read_first": [
