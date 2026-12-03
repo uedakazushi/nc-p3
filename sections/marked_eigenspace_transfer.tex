@@ -1,0 +1,91 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{印付き補完の残余点における固有空間次元の伝播}
+\label{sec:marked-eigenspace-transfer}
+四三組 $(G,F,Q,P)$ が
+$[G_a,F_c]_{bd}+[Q_b,P_d]_{ac}=0$ を満たすとする。
+本節の最初の命題では $F$ は任意である。辺の番号を
+第\ref{sec:rank-z-one-boundary}節と合わせる。辺 $R_1=\mathcal M(F,Q)$ の
+残余点を
+\[
+ \bigl([-c:l],[-\lambda:y]\bigr),\qquad
+ lF_y=\lambda l,\quad Q_l y=cy,\quad l\ne0,\quad y\ne0
+\]
+と書く。ここで $l$ は行、$y$ は列であり、添字との縮約には成分を用いる。
+
+\begin{proposition}[前後のファイバーの核表示]
+\label{prop:marked-eigenspace-transfer}
+$m=\dim\ker(Q_l-cI)$、$n=\dim\ker(F_y-\lambda I)$ とする。
+$K_L(T,t)$ と $K_R(T,t)$ をそれぞれ固有値 $t$ の左・右固有空間と書く。
+次の線型写像が定義される。
+\[
+ \begin{aligned}
+ U\colon K_L(Q_l,c)&\longrightarrow K_L(F_y,\lambda)/kl,
+     &z&\longmapsto lG_z\bmod kl,\\
+ V\colon K_R(F_y,\lambda)&\longrightarrow K_R(Q_l,c)/ky,
+     &w&\longmapsto P_wy\bmod ky .
+ \end{aligned}
+\]
+$R_0$ の第二成分 $[-c:l^{\mathsf T}]$ を固定したファイバーは
+$\mathbf P(\ker U)$、$R_2$ の第一成分 $[-\lambda:y^{\mathsf T}]$ を固定した
+ファイバーは $\mathbf P(\ker V)$ に、それぞれ線型なグラフとして同型である。
+特に前者の射影次元は $m-n$ 以上、後者は $n-m$ 以上である
+（零空間の射影化の次元を $-1$ とする）。
+\end{proposition}
+\begin{proof}
+$zQ_l=cz$、$Q_l y=cy$ より、全ての $d$ について $z[Q_l,P_d]y=0$。
+補完式を $z_a l_b y_c$ で縮約して $l[G_z,F_y]=0$ を得る。
+従って $(lG_z)F_y=\lambda lG_z$ である。
+同様に $lF_y=\lambda l$ と $F_yw=\lambda w$ により
+$l[G_a,F_y]w=0$ であり、$l_b y_c w_d$ で縮約すると $[Q_l,P_w]y=0$。
+従って $Q_l(P_w y)=c P_w y$ を得る。
+
+$R_0$ の二三組は $(Q,G^{\mathsf T})$ である。第二成分を固定した六式は
+$zQ_l=cz$, $lG_z=-z_\ast l$ となる。前者が $z$ の定義域を定め、
+後者で $U(z)=0$ と星座標 $z_\ast$ の一意な線型復元を得る。
+$R_2$ の二三組は $(P^{\mathsf T},F)$ であり、第一成分を固定すると
+$F_yw=\lambda w$, $P_wy=-w_\ast y$ となる。全て線型方程式なので
+この同定はスキームとして成立する。写像の値域の次元はそれぞれ $n-1,m-1$
+であり、階数・退化次数の公式から所要の下界を得る。
+\end{proof}
+
+従って前後の辺が有限なら $m=n$ で、両写像は全射、両核は一次元である。
+各残余点には一意な前後の残余点が付き、そのファイバーは被約な一点である。
+辺自身のその点での被約性を要しない。
+さらに四辺有限ならこの共通次元は残余点の後続に沿って保たれる。
+実際、$R_2$ の後続点では、固有値 $\lambda$ の $F_y$ が新たな $Q$ 側の縮約となる。
+従って $R_2$ の $m$ は $R_1$ の $n$ に等しく、巡回する各辺で同じ議論が使える。
+
+\begin{corollary}[固定三組の唯一の二次元固有空間を持つ残余点列]
+\label{cor:fixed-transferred-rank-one-point}
+$F=(D,N,R)=(\operatorname{diag}(-1,0,1),E_{12}+E_{23},E_{31})$ とし $v=e_3$ とする。
+四辺有限な補完で、共通固有空間次元が二以上となる残余点は各辺に高々一個であり、
+存在すればその次元は二で、四回の後続で元の点に戻る。
+特に $Q_1v,Q_2v$ の像の $k^3/kv$ での階数が一なら、この点列が存在する。
+$[l_1:l_2]$ を $(l_1Q_1+l_2Q_2)v=cv$ を満たす唯一の方向とすれば
+\[
+ Z=l_1Q_1+l_2Q_2-cI,\qquad
+ \operatorname{rank} Z=1,\qquad
+ \ker Z=\langle v,P_2v,P_3v\rangle .
+\]
+\end{corollary}
+\begin{proof}
+$xI+dD+nN+rR$ が階数一以下なら、第二・第三列の第一・第二行の小行列式
+$n^2$ が零なので $n=0$。このとき主小行列式は対角成分 $x-d,x,x+d$ の
+対ごとの積であるから $x=d=0$。従って射影的な $y$ で $F_y$ が二次元以上の
+固有空間を持つ方向は $[y]=[v]$ のみで、$F_v=R$ の固有値は零、その幾何学的重複度は二である。
+$R_1$ でそのような点の第二成分は $[0:v]$ に固定される。
+そのファイバーは有限な射影線型空間なので、存在すれば一点である。
+命題により前後の残余点は一意で共通次元が保たれる。
+四回の後続で再び $R_1$ の同じファイバーに入るので元の点に戻る。
+他の辺の該当点も前後に辿れば必ずこの点を通る。
+これは幾何点上の主張である。
+
+列の階数が一なら問題の $[l_1:l_2]$ は一意であり、
+$l=(l_1,l_2,0)$ と $y=v$ が $R_1$ の残余点を与える。
+この点で $n=2$ だから $m=2$、従って $Z$ の階数は一である。
+さらに $\ker R=\langle e_2,v\rangle$ から
+$V\colon\ker R\to\ker Z/kv$ は全射であり、最後の平面等式を得る。
+\end{proof}
+固有空間次元の不一致による排除と、四回の後続による幾何点の固定には
+単純な印や有限Frobenius性を追加しない。点列の周期は添字付き代数の最小周期を決めない。

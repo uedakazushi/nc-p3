@@ -38,7 +38,33 @@ def verify():
     difference = sp.cancel(m**2*Q3.subs(chart, simultaneous=True)-b*P)
     assert sp.rem(difference,b**2+b+1,b) == 0
     assert Q3.subs({D:0,E:0,F:0}) == -C**2
-    print("free square H6 scroll normalization, conductor identities, exceptional complete intersection PASS")
+    # The two scroll planes govern descent of the defining quadric.
+    W = sp.symbols("W")
+    G = m**2*A*(E-rho*F)-(C+b*W)**2-m*(C+b*W)*(nu*(E-rho*F)-m*(W-rho*D))-b*m**2*(W-rho*D)**2
+    true_coords = {W:T, C:b*(s*x-T-rho*s*t**2*y), D:s*t**2*y, E:s**2*t*y, F:s**3*y}
+    scroll_G = G.xreplace(true_coords)
+    assert sp.expand(scroll_G.subs(y,0)+b**2*(s*x)**2) == 0
+    assert sp.expand(scroll_G.subs(s,0)+b*m**2*(t**3*y)**2) == 0
+    assert sp.expand(G.xreplace({E:z,F:1,D:z**2,W:z**3})-P) == 0
+    lam = m**2/b
+    L = lam*(s*x-T)+(lam-1)*T
+    assert sp.expand(L.subs(y,0)-lam*s*x) == 0
+    assert sp.expand(L.subs(s,0)+t**3*y) == 0
+    u = sp.symbols('u')
+    assert sp.cancel((1+u)**2/(1-u)**4+(u-1)/(1-u)**3-4*u/(1-u)**4) == 0
+    p = b**2+b+1
+    old = sp.Matrix(data['old_kernel'])
+    col = sp.Matrix([
+        [C+m**2*rho*D+(m*nu-p*rho**2)*E-m*nu*rho*F,
+         -B-(m*rho**2+nu)*D+m*rho**3*E+nu*rho**2*F,-D+rho**2*F],
+        [b*m*(D-rho*E), C+b*rho**2*E, 0],
+        [-p*B, A+m*rho*B, 0],
+        [-m*A, rho*A, B],
+    ])
+    assert (old.T*col.subs(coord, simultaneous=True)).applyfunc(sp.expand).is_zero_matrix
+    boundary = col.subs({C:0,D:0,E:0,F:0})
+    assert sp.factor(boundary[[0,2,3],:].det()+p*B**3) == 0
+    print("Both square charts: normalization, conductor, residual cubics, exceptional complete intersection and kernel minor PASS")
 
 
 if __name__ == '__main__':

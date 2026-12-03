@@ -1,15 +1,19 @@
 {
   "date": "2026-12-03",
-  "version": 1366,
-  "source_commit": "12320da470011c6380a22bb98905fbd26c2a094d",
-  "claim_status": "Both satellite H6 surfaces have degree eight. Their prime ideals are recovered by saturation of explicit cubic cuts on their two-quadric threefolds. On the normal linear chart the symbolic square of a boundary divisor yields an Ulrich residual module with positive differential at every smooth point. All projection centres are excluded. The nonnormal satellite square chart also excludes every projection centre: its four cubics give a free direct image at disjoint centres and a rank-two differential at a smooth common root. This exhausts satellite H6. Both free H6 original vector products have ranks 16 and 36. Linear has two scalar quadrics for every allowed parameter. Square has a third exactly at b²+b+1=0. The scalar cubic kernel dimensions are respectively 16 and 16 (18 at the jump). The exceptional free square surface at b²+b+1=0 is an integral intersection of three quadrics. Its high-generator support and the triple-fibre obstruction exclude all centres there. In the fixed D,N,R completion, four finite edges on det[v,Av,Bv] nonzero require both central matrices cyclic. The rank-one shift and two physical cross blocks force a line fibre without assuming central commutativity. This is a necessary filter, not a sufficient AS recognition test.",
+  "version": 1367,
+  "source_commit": "27f4c2a8359302aa1ccfe68a9a4ab3c6c360006b",
+  "claim_status": "Every centre on the free H6 linear chart is excluded, including at the doubled boundary. The residual symbolic square is Ulrich, its projective differential is positive at every smooth point, and the high-generator support has at most two points. All free square centres are excluded: off the primitive cube roots the normalization conductor identifies the residual cubic module as a four-generated Ulrich module; the primitive locus was excluded by the three-quadric argument. Within the reduced four-finite-edge standard regular window, integral opposite octic and transverse cofactor degree seventeen, no cubic cone has ruling input degree two and sectional normalization genus two. The at most five remaining nonnormal cubic profiles are F1 (2,2),(2,3),(3,2),(3,3) and F3 (2,3). Their realization is open. For fixed old defect in either eight-simple-centre conic ruling, the effective vertical cycle fixes the free chain lengths on each positive ruling according to its distinguished centres. Both genus-three conic rulings have plane degree equal to four minus the length of the failure of the general section to separate ruling fibres. Actual windows require degree two to four. A degree-two pencil requires a rank-one axis carrying the general defect. In the based negative-section case on the genus-three cone, the plane degree equals eight minus the vertex-input multiplicity. A Hodge-index equality obstruction bounds it by four and characterizes the degree-four residual base locus. For noncone trigonal input rulings the degree-ten raw determinant loses local factors of length binomial(m+1,2) at each successive base centre. The residual determinant vanishes identically for planar general rulings, or has total length four or three in the twisted-cubic case of sectional genus two or three. For a residual marked-completion point, contracted cross equations describe its two adjacent fibres by kernels. Four finite edges force equality of the left and right eigenspace dimensions, invariant along the orbit. For fixed D,N,R an exceptional multiplicity-two orbit, when present, returns after four steps; it is not an algebra-period assertion.",
   "checks": [
     {
-      "command": "python computations/verify_free_h6_cubics.py",
+      "command": "python computations/verify_cubic_ruling_evaluation.py",
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_free_h6_relations.py",
+      "command": "python computations/verify_free_h6_linear_centres.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_free_h6_linear_support.py",
       "result": "PASS"
     },
     {
@@ -17,19 +21,15 @@
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_free_h6_vector_relations.py",
+      "command": "python computations/verify_genus_three_cone_plane_degree.py",
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_satellite_h6_cubic_divisor.py",
+      "command": "python computations/verify_genus_three_fixed_fibre_chains.py",
       "result": "PASS"
     },
     {
-      "command": "python computations/verify_satellite_h6_square_residual.py",
-      "result": "PASS"
-    },
-    {
-      "command": "python scripts/check_fixed_central_noncyclic_fibre.py",
+      "command": "python scripts/check_marked_eigenspace_transfer.py",
       "result": "PASS"
     },
     {
@@ -40,12 +40,12 @@
   "tex": {
     "result": "PASS",
     "pages": {
-      "nc-p3": 2933,
+      "nc-p3": 2941,
       "notes_ja": 167,
       "plan_ja": 46
     }
   },
   "open_mathematics": [
-    "Determine the high-generator support and residual cubic projections of free H6 linear and square off the excluded square jump. Compare their quadratic boundary modules to the two satellite all-centre proofs, preserving nu and b²+1=0. Continue the cyclic central-matrix completion and the nontransverse locus independently. Six necessary cubic-kernel rows, quadrics, other windows and global regularity/isomorphism/degeneration remain."
+    "On the two remaining (r,g)=(2,3) conic rulings, test the fixed-defect chain types and moving conductor separately against the plane degrees 2,3,4 and the rank-one-axis condition for a degree-two pencil. On the two F1 trigonal rows compute the residual degree 4 or 3 determinant (or identically planar case), retaining the fixed/conjugate conductor alternatives. The F1 (2,2) case, quadratic kernels, other windows and global recognition remain open. For finite completions use matched eigenspace dimensions and their one-dimensional adjacent kernels at the distinguished point, then test the all-degree criterion separately."
   ]
 }
