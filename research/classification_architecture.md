@@ -409,3 +409,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 四辺有限の[二次双対による全次数認証と Ext による限界](../sections/dual_plane_colon_certificate.tex)。種数三の三組には[正方表示](../sections/trigonal_octic_dual_square.tex)と[旧導手・分裂・逆母線模型](../sections/trigonal_old_conductor_and_splitting.tex)を適用する。
 
 種数三・一般空間三次の $(3,3,5)$ は実窓の二十印に反するため排除した。現行の必要次数は $(3,3,4),(3,4,4)$。
+
+四辺有限窓の[通常の双対 Koszul フィルトレーションの存在判定](../sections/dual_koszul_filtration_decision.tex)は正次元方向を許す。否定時の全次数 AS 認識は別課題である。残る二つの種数三模型には[固定列の零集合と六印条件](../sections/ternary_symmetric_kernel_columns.tex)を使う。
+三変数の場合の六印条件と反対側の三次補間を合わせると、実窓の固定列は全て四変数を必要とする。
+この認証領域は四辺有限 Frobenius 窓の有限型族内で特殊化に閉じ、安定化は族全体で有限回である。

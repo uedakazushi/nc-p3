@@ -6,11 +6,11 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1386。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1387。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 種数三・一般空間三次の必要次数は (3,3,4), (3,4,4) の二組に限られる。(3,3,5) は指定二十印の三次補間により排除した。退化像は第一の組でちょうど一つが平面二次、他は全て平面三次である。有限な母数繊維の長さとその Fitting イデアルは入力一次行列で決まる。長さ三の軌跡は(3,4,4) で少なくとも十四印、(3,3,4) で少なくとも十一印を含む。八次式を除いた余因子の零スキームも決定した。残る二組の実現性は未決。正規一次旗を持つ次数付き AS 正則枝では先頭二錐の実濾過を四つの有限型加群族で構成した。 [三組への帰着](sections/trigonal_equal_cubics_exclusion.tex) · [繊維長と八次式](sections/trigonal_linear_fibre_detector.tex) · [有限直像のイデアル](sections/trigonal_intrinsic_fitting.tex) · [二次像での長さの差](sections/trigonal_conic_fibre_orders.tex) · [八次式の余因子](sections/trigonal_octic_residual_jets.tex) · [二錐の全次数判定と濾過](sections/complete_arrow_return_test.tex) · [再開点](research/STATE.json)
 
-四辺有限窓の二次双対に、全次数正則性を認証する平面の有限条件を得た。異点間の第一 Ext が全て消える被約枝では通常の Koszul フィルトレーションは存在しない。全三次像で残る (3,4,4) の分裂は (5,6) に限られる。 [一般窓の認証とその限界](sections/dual_plane_colon_certificate.tex) · [八次式と二重双対](sections/trigonal_octic_dual_square.tex) · [旧導手と母線模型](sections/trigonal_old_conductor_and_splitting.tex)
+四辺有限窓の二次双対が通常の Koszul フィルトレーションを持つかは、平面と超平面の二段の安定化で判定できる。肯定なら全次数正則性が従う。異点間の第一 Ext が全て消える被約枝では通常の Koszul フィルトレーションは存在しない。全三次像で残る (3,4,4) の分裂は (5,6) に限られる。 [フィルトレーションの存在判定](sections/dual_koszul_filtration_decision.tex) · [固定列が四変数を必要とする証明](sections/ternary_symmetric_kernel_columns.tex) · [一般窓の認証とその限界](sections/dual_plane_colon_certificate.tex) · [八次式と二重双対](sections/trigonal_octic_dual_square.tex) · [旧導手と母線模型](sections/trigonal_old_conductor_and_splitting.tex)
 
 [四後続衛星の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_four_support.tex) · [四後続自由型の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_four_support.tex) · [二後続自由型の原H7](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_two.tex) · [衛星H6の原模型](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_six.tex) · [H6の全End](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_endomorphisms.tex)。両型の全中心は排除済み。 [自由型の線型チャート](sections/free_h6_linear_centres.tex) · [自由型の二乗チャート](sections/free_h6_square_centres.tex)
 
