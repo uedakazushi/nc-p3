@@ -1,0 +1,174 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{無限遠母数における非対称有限二根と全非三角接合}
+\label{sec:f2-cusp-mother-infinite-finite-asymmetric}
+
+本節は命題\ref{prop:f2-cusp-mother-infinite-H5}の有限二根チャートで
+$\gamma=1,m\ne0$ を扱う。残余因子は $U^2-mUV+nV^2$ であり、
+重根や零根を除外しない。原自由係数座標と全低次関係枠は
+命題\ref{prop:f2-cusp-mother-infinite-unit-relations}のものを使う。
+
+\begin{proposition}[非対称有限二根の三次根による全射影被覆]
+\label{prop:f2-cusp-mother-infinite-asymmetric-support}
+$(r,\tau)=(\infty,1)$ では
+\begin{align*}
+ J&=x^2-(2u+1)x-v,&
+ q&=m(J+x)-x^2-n,\\
+ R&=-(x-u)q-2xJ,&
+ G&=q(d+J)+J^2
+\end{align*}
+と置く。$e=1$ の階数二以下の点は
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-asymmetric-r-coordinates}
+ a=-mJ,\quad b=mx-n,\quad c=xd+(x-u-1)J,\quad R=G=0
+\end{equation}
+に含まれる。
+$(r,\tau)=(1,\infty)$ では
+\begin{align*}
+ J&=x^2-2ux-v,&J_+&=J+x,&q&=mJ+x^2+n,\\
+ R&=(x-u+3)q-2xJ_+,&G&=q(d-J+1)+J^2-x^2
+\end{align*}
+と置き、同じ台は
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-asymmetric-tau-coordinates}
+ a=-mJ-n,\quad b=mx,\quad c=xd-(x-u-1)J,\quad R=G=0
+\end{equation}
+に含まれる。
+第一の場合も $J_+=J$ と書く。
+
+$R$ の三次係数は、それぞれ $-(m+1)$、$m-1$ である。
+これが零になる $m=-1$、$m=1$ でも、二次係数はそれぞれ $2$、$4$ となる。
+従って $R$ が恒等零となる母数は存在しない。
+$e=0$ では二固定点 $Q_0=[0:1:0:0:0]$、$Q_1=[1:1:0:0:0]$ のほかに、
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-asymmetric-boundary}
+                [0:0:c:1:0],\qquad q(c)=cJ_+(c)=0
+\end{equation}
+が現れ、$R$ の次数が下がるときだけ $P_c=[0:0:1:0:0]$ が加わる。
+原低次関係の階数一以下の台は空である。
+\end{proposition}
+\begin{proof}
+$T=[L\mid N_2]$ とする。$e=1$ では行 $(0,1)$、列 $(2,3)$ の行列式が
+それぞれ $-m,m$ であり、仮定 $m\ne0$ によって単元となる。
+その Schur 残部を $E$ とする。
+$r=\infty$ では $x=(b+n)/m$ と置く。
+$m(E_{0,16}+E_{0,25})=m(a+mJ)$ となるので $a=-mJ$ が必要である。
+その後 $E_{0,24}$ は
+$m\{c-xd-(x-u-1)J\}$ となるので、式
+\eqref{eq:f2-cusp-mother-infinite-asymmetric-r-coordinates}の三座標式を得る。
+$\tau=\infty$ では $x=b/m$ と置くと、
+$mE_{0,24}=-m(a+mJ+n)$、その後の $E_{1,24}$ は
+$-m\{c-xd+(x-u-1)J\}$ となる。
+三座標式を代入した $E_{0,1},E_{1,1}$ は、両場合とも正確に $R,-G$ である。
+これらは台の包含に使う必要条件であり、他の Schur 成分が自動的に消えるとは仮定しない。
+三次係数とその消失時の二次係数は、表示式から直接分かる。
+
+$e=0,d=1$ では行 $(0,2)$、列 $(1,3)$ の行列式が $-1$ である。
+二次列から $a=b=0$ が必要となり、全残部のイデアルは
+$(q(c),cJ_+(c))$ に等しい。
+$e=d=0,c=1$ では行 $(0,3)$、列 $(0,3)$ の行列式が一であり、
+残部イデアルはそれぞれ $(a,b,m+1)$、$(a,b,m-1)$ となる。
+$e=d=c=0,b=1$ の台は、前節と同じく
+$a^2(a-1)=0$、$a(a-1)^2=0$ である。
+最後の点 $[1:0:0:0:0]$ では $L$ の階数が三なので台には入らない。
+全チャートに非零な二次小行列式があるため、階数一以下の台は空である。
+
+全原恒等式と境界イデアルの一致は
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_finite_asymmetric.py}
+で、原五切断から再構成して検証する。
+\end{proof}
+
+\begin{proposition}[三つの射影根、共通根直線と四次下界]
+\label{prop:f2-cusp-mother-infinite-asymmetric-counts}
+前命題の台は、三つ以下の射影根に対応する点または直線と、二固定点で覆われる。
+直線が現れ得る根を $s$ とすると、必要条件は
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-common-root-stratum}
+ n=s(m-s),\qquad v=s^2-\delta s,\qquad
+ \delta=\begin{cases}2u+1&r=\infty,\\2u-1&\tau=\infty\end{cases}
+\end{equation}
+である。この全整被覆上で $\dim I_4\ge7$ となる。
+二本の相異なる直線が現れ得るのは $m=\delta,n=-v$ の層だけであり、
+この全閉層では $\dim I_4\ge9$ である。
+従って実非巡回印の個数は、直線を含まない場合は高々五個、
+一直線の場合は高々七個、二直線の場合は高々九個となる。
+\end{proposition}
+\begin{proof}
+有限根 $x$ ごとに前命題の $G$ を調べる。
+$q(x)\ne0$ なら $d$、従って全座標が一意に定まる。
+$q(x)=0$ なら $R(x)=-2xJ_+(x)$ である。
+$r=\infty$ ではさらに $G=J_+^2$ なので、affine 台があれば $J_+(x)=0$ である。
+$\tau=\infty$ では $G=(J-x)(J+x)$ であり、$x\ne0$ の場合は $R=0$ が
+$J_+=0$ を強制し、$x=0$ でも $G=J^2=0$ から同じ結論を得る。
+従って正次元の根ファイバーは $q(x)=J_+(x)=0$ の場合に限り、
+そのとき三座標式から一直線に含まれる。
+共通根条件を書き直すと式\eqref{eq:f2-cusp-mother-infinite-common-root-stratum}となる。
+
+境界\eqref{eq:f2-cusp-mother-infinite-asymmetric-boundary}について、
+$c\ne0$ なら $J_+(c)=0$ なので対応する根直線の無限遠点である。
+$c=0,v=0$ も同じ直線端に含まれる。
+$c=0,v\ne0$ では $G=v^2\ne0$ により同じ根の affine 点は存在せず、
+この境界点がその根に対応する唯一の可能な点となる。
+従って同じ根について affine 点と境界点を二重に数えない。
+$R$ の次数が二に落ちるときの点 $P_c$ は、三次斉次化した $R$ の無限遠根に対応する。
+二次係数が非零なので、この根は一つだけである。
+これで三つ以下の射影根と二固定点による全被覆を得る。
+
+$J_+$ は常にモニック二次式なので、共通根は高々二つである。
+さらに
+\[
+\begin{array}{ll}
+ r=\infty:&q=(m-1)J_++(m-\delta)x-(n+v),\\
+ \tau=\infty:&q=(m+1)J_++(\delta-m)x+(n+v)
+\end{array}
+\]
+より、二つの相異なる共通根があれば $m=\delta,n=-v$ が必要となる。
+$q$ 自体が恒等零となる値もこの等式に含まれるため、別に除外していない。
+各直線上の指定印は高々三個であり、根一つが点から直線へ変わるごとに上界は二個だけ増える。
+従って五、七、九という印数上界を得る。
+
+四次下界は、共通根の整母数環 $(m,u,s)$ と二共通根の整母数環 $(u,v)$ 上で、
+原代入作用素 $\operatorname{Sym}^4H\to k[t,U,V]$ を構成して証明する。
+$r=\infty$ の行列は $93\times70$、$\tau=\infty$ では $97\times70$ であり、
+各有理函数体上の階数は順に六十三、六十一である。
+独立な七本または九本の核と、全原係数に対する核恒等式を前述の検算コードが確認する。
+より大きい全小行列式の恒等消失により、下界は各母数環の全特殊化へ延長する。
+この証明は $m=0$、共通零根、共通重根、$R$ の次数低下も保持し、
+一般核枠の特殊化後の独立性を必要としない。
+\end{proof}
+
+\begin{theorem}[相異無限遠母数・非対称有限二根の非三角接合の排除]
+\label{thm:f2-cusp-mother-infinite-finite-asymmetric-excluded}
+固定尖点 $j=d=1$ 型において、$(r,\tau)=(\infty,1)$ または $(1,\infty)$、
+残余因子が $U^2-mUV+nV^2$、$m\ne0$、接合の右上成分が非零である枝は、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+\end{theorem}
+\begin{proof}
+実窓を仮定する。前命題までの全射影被覆より三生成元台は空である。
+直線がなければ実非巡回印は高々五個なので、
+命題\ref{prop:f2-cusp-mother-infinite-dependent-five-quartics}と
+系\ref{cor:finite-dependent-five-quartics-obstruction}が矛盾を与える。
+一直線の場合は四次核の下界七に対し、
+命題\ref{prop:finite-quartic-first-jet-bound}の上界は $5+\sigma(7)=6$ である。
+二直線の場合も、下界九に対し上界 $5+\sigma(9)=7$ となる。
+全ての場合が排除される。
+\end{proof}
+
+\begin{theorem}[相異無限遠母数における全非三角接合の排除]
+\label{thm:f2-cusp-mother-infinite-nontriangular-excluded}
+固定尖点 $j=d=1$ 型で、二重中心母数 $r$ と残余母数 $\tau$ は相異なり、
+その一方が滑らかな無限遠母数であるとする。
+標準共同フレームの接合右上成分が非零なら、残余二次因子の全ての根型と
+全ての共同係数について、被約四辺有限・整反対八次・余因子横断次数十七の実窓は存在しない。
+\end{theorem}
+\begin{proof}
+残る有限非零母数を一とし、接合右上成分を一にする。
+残余二次因子は有限二根、単純無限遠根、二重無限遠根の三チャートで覆われる。
+有限二根は $m=0$ と $m\ne0$ を分け、
+定理\ref{thm:f2-cusp-mother-infinite-finite-symmetric-excluded}と前定理を適用する。
+単純・二重無限遠根には、それぞれ
+定理\ref{thm:f2-cusp-mother-infinite-simple-excluded}、
+定理\ref{thm:f2-cusp-mother-infinite-double-excluded}を適用する。
+これらは重根、零根、次数低下を全て保持している。
+同母数 $r=\tau=\infty$ の積ジェットや、接合右上成分が零の層は本定理の仮定に含めない。
+\end{proof}

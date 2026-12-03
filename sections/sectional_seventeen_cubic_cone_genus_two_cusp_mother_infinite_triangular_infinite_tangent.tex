@@ -1,0 +1,109 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{無限遠母数・下三角接合の強制点の全接空間}
+\label{sec:f2-cusp-mother-infinite-triangular-infinite-tangent}
+
+本節は命題\ref{prop:f2-cusp-mother-infinite-H5}の
+$(r,\tau)=(\infty,1),(1,\infty)$、接合右上成分 $\gamma=0$、
+残余因子 $V(U-hV)$ または $V^2$ の四模型を扱う。
+原五入力の像の被約閉包を $\widehat X\subset\mathbb P^4$ とする。
+
+\begin{proposition}[下三角の四無限遠根模型の全接空間]
+\label{prop:f2-cusp-mother-infinite-triangular-infinite-full-tangent}
+四模型の全ての $u,v,h$ において、$P_a=[1:0:0:0:0]\in\widehat X$ であり、
+\[
+                     T_{P_a}\widehat X=T_{P_a}\mathbb P^4
+\]
+となる。従って全ての原始零化式の全一次偏微分は $P_a$ において零である。
+この結論は、$r=\infty$ の $u=-1$、$\tau=\infty$ の $u=1$ も含む。
+\end{proposition}
+\begin{proof}
+原自由係数基底の最初の入力は $f_a=A(t)U^2$ であり、
+$A=1-t$ または $A=1$ である。
+残る入力は $UV$ と $V^2$ のみを含むので、$V=0$ の一般点は $P_a$ に写る。
+$a\ne0$ 上で入力を $f_a$ で割り、$q=V/U$ として展開する。
+局所定義式の一次項を $L$、二次項を $Q$ とする。
+$q$ 一次係数は $L$ に対応する混合係数の一次結合である。
+
+単純無限遠根の場合、二つの混合係数はそれぞれ
+\[
+ \begin{array}{c|c}
+ r=\infty&\beta_1=1+ut,\quad\beta_2=t^2\\
+ \tau=\infty&\beta_1=(1-t)(1+(u+1)t),\quad\beta_2=t^2(t-1)
+ \end{array}
+\]
+であり、残る二入力の混合係数は零である。
+混合係数の定数項と $t^2$ 係数、または定数項と $t^3$ 係数の小行列式は一なので、
+$L$ の最初の二係数は零となる。
+残る純 $V^2$ 入力の係数を $p_1,p_2$ とすると、原五切断から
+\[
+ \begin{array}{c|c}
+ r=\infty&p_1=t^2(1-t)(1-ut),\quad p_2=t^4(t-1)\\
+ \tau=\infty&p_1=t^2(1+(1-u)t),\quad p_2=t^4
+ \end{array}
+\]
+を得る。$q^2$ 係数を取り $A^2$ を掛けると
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-triangular-tangent-coefficient}
+ A(\lambda_1p_1+\lambda_2p_2)
+      +q_{11}\beta_1^2+q_{12}\beta_1\beta_2+q_{22}\beta_2^2=0
+\end{equation}
+となる。
+
+この五多項式を $1,t,\ldots,t^6$ に関して並べた七行五列行列を考える。
+行を零始まりで番号付けすると、行 $(0,2,3,4,5)$ と $(0,2,4,5,6)$ の最大小行列式は
+\[
+ \begin{array}{c|cc|c}
+ &M_1&M_2&\text{単元の一次結合}\\\hline
+ r=\infty&4(u+1)&u&\tfrac14M_1-M_2=1\\
+ \tau=\infty&-4(u-1)&-u-1&\tfrac18M_1-\tfrac12M_2=1
+ \end{array}
+\]
+である。従って全ての $u$ で行列は単射であり、特に $\lambda_1=\lambda_2=0$ である。
+$v,h$ はこの係数行列に現れない。
+
+二重無限遠根の場合には、混合係数は
+$\beta=(1-t)(1+(u+1)t)$ 一つだけで、定数項が一なので、$L$ の対応する係数が零となる。
+純 $V^2$ 部分の係数は、それぞれ
+\[
+ \begin{array}{c|ccc}
+ r=\infty&t^2(1-(u+1)t)&t^4&t^5\\
+ \tau=\infty&t^2(1+(1-u)t)&t^4&t^5
+ \end{array}
+\]
+である。$q^2$ 係数は $A\sum_{i=1}^3\lambda_ip_i+q_{11}\beta^2=0$ となる。
+四多項式の係数行列の行 $(0,2,4,5)$ の小行列式は、両場合とも $-1$ である。
+従って三つの $\lambda_i$ も全て零となる。
+
+これで任意の局所定義式の一次項が零であると分かる。
+原始旧核生成加群は整な多項式環に次数記号を加えた環の部分加群であり、
+非零な旧核生成元を持つため、その零化イデアルは原入力の代入核に等しい。
+従って原始零化式にも同じ微分消失が成り立つ。
+
+上の混合係数・純係数が原五入力そのものであること、一次係数の単元小行列式、
+二次係数行列と四つの全母数証明書は
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_triangular_infinite_tangent.py}
+で原五条件から再構成して検算する。
+\end{proof}
+
+\begin{corollary}[三生成元台が強制点に限られる場合の一次四次余り]
+\label{cor:f2-cusp-mother-infinite-triangular-infinite-no-linear-quartic}
+前命題の四模型の一つが被約四辺有限・整反対八次の実窓を与え、
+三生成元以上の源点の台が $\{P_a\}$ に含まれると仮定する。
+実中心 $C$ に対して $S=R[z]$ と書けば
+\[
+               \operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0
+\]
+である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:f2-five-linear-relations-invertible-centre}と
+補題\ref{lem:f2-five-one-centre-module-identification}により、
+原始加群は実反対行列の余核に等しく、実中心からの射影に関して有限となる。
+各指定印で底の剰余体を取った加群の次元は三であり、三次評価は単射である。
+整八次支持から $\operatorname{Ann}_R(\mathsf M)_4=0$ となる。
+前命題は全ての高生成元源点における全接空間条件を与えるので、
+系\ref{cor:quadratic-remainders-tangent-exception}を適用できる。
+$P_a$ で低次関係行列が全て零になる場合も、この系の適用範囲に含まれる。
+この議論で低次行列の階数だけから真の生成元数を四と同定する必要はない。
+\end{proof}

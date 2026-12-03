@@ -1,0 +1,321 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{相異無限遠母数の下三角接合と無限遠残根の排除}
+\label{sec:f2-cusp-mother-infinite-triangular-roots}
+
+命題\ref{prop:f2-cusp-mother-infinite-H5}の原十係数模型を使う。
+本節は接合の右上成分 $\gamma=0$、残余二次因子が
+$V(U-hV)$ または $V^2$ である場合を扱う。
+母数チャートは $(r,\tau)=(\infty,1),(1,\infty)$ の二つであり、
+五入力の座標 $[a:b:c:d:e]$ は同命題の原自由係数順に取る。
+\[
+ \kappa=\begin{cases}u+1&r=\infty,\\u-1&\tau=\infty\end{cases}
+\]
+と置く。最初に $\kappa=0$ を原一次作用素から処理し、
+その後に $\kappa\ne0$ 上で全射影台を求める。
+一般点の関係枠を $\kappa=0$ へ特殊化して使うことはしない。
+
+\begin{proposition}[一次階数低下と残る全関係枠]
+\label{prop:f2-cusp-mother-infinite-triangular-root-frames}
+上記四チャートの全てで、$\kappa=0$ における原一次作用素の階数は正確に十五、
+一次関係空間の次元は五である。この閉部分層は実窓を与えない。
+$\kappa\ne0$ では原一次・二次作用素の階数は正確に $16,36$、
+関係核の次元は $4,24$ であり、全域で完全な多項式関係枠を選べる。
+原最大非零小行列式は次のとおりである。
+\[
+\begin{array}{c|c|cc}
+ &\text{残余根型}&R_1&R_2\\\hline
+ r=\infty&\text{単純無限遠}&-\kappa&\kappa^2\\
+ r=\infty&\text{二重無限遠}&\kappa&\kappa^2\\
+ \tau=\infty&\text{単純無限遠}&-\kappa&-\kappa^2\\
+ \tau=\infty&\text{二重無限遠}&-\kappa&-\kappa^2
+\end{array}
+\]
+選んだ枠の自由座標は全て非零定数であり、$v,h$ その他の母数で割らない。
+\end{proposition}
+\begin{proof}
+原五切断を旧核四切断に掛けた全係数作用素を再構成し、指定ピボット消去を行う。
+一次では十五回、二次では三十四回の定数ピボットの後に、
+それぞれ $\kappa$ の定数倍を一回、二回用いると残行が全て零になる。
+この消去が与える全核恒等式と自由座標を検査すると表を得る。
+一方 $\kappa=0$ を\emph{原一次作用素}へ代入すると、
+十五回の定数ピボットだけで全行を尽くし、
+自由座標が定数単元である五本の完全な核枠が得られる。
+
+実窓が存在すると仮定する。
+定理\ref{thm:f2-five-linear-relations-invertible-centre}で用いた
+原二次反対表示の次数一部分は十六次元である。
+より直接には、実四入力空間を $W$、旧核四空間を $K_0$ とすると、
+$R=\operatorname{Sym}W$ 上の二次表示は次数一で関係を持たず、
+原関数体内の積空間 $WK_0$ は十六次元となる。
+これは全五入力と $K_0$ の積空間に含まれるから、原一次作用素の階数は
+少なくとも十六でなければならない。階数十五と矛盾する。
+ここでは一次核四次元を仮定する
+補題\ref{lem:f2-five-one-centre-module-identification}を階数低下点へ適用していない。
+
+指定ピボット、全核恒等式、自由座標、閉部分層の別計算は
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_triangular_roots.py}
+に収める。原作用素から毎回再構成するので、保存済み関係行列は必要ない。
+\end{proof}
+
+\begin{theorem}[相異無限遠母数・無限遠残根の下三角接合の全排除]
+\label{thm:f2-cusp-mother-infinite-triangular-roots-excluded}
+固定尖点 $j=d=1$ 型の二中心分配で、
+$(r,\tau)=(\infty,1)$ または $(1,\infty)$、接合の右上成分が零、
+残余因子が単純または二重の無限遠根を持つ枝は、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+全ての接合母数、残根の合流、零の有限根、全四入力中心を含む。
+\end{theorem}
+\begin{proof}
+$\kappa=0$ は命題\ref{prop:f2-cusp-mother-infinite-triangular-root-frames}の原一次階数で排除した。
+$\kappa\ne0$ では同命題の完全な二十四本の二次関係枠を使う。
+原五入力から再構成した各枠は
+\[
+             N_2(P_a)=0,\qquad P_a=[1:0:0:0:0]
+\]
+を満たす。すなわち全ての関係の四つの二次係数に共通零点がある。
+自由座標が単元である完全枠を使ったので、この恒等式は全二次関係について成立する。
+命題\ref{prop:f2-quadratic-relations-no-common-zero}を適用すれば、
+任意の四入力中心からの実窓が排除される。
+
+この障害を直接読むと、実中心 $C$ では全一次関係行列が可逆なのに対して
+$L(P_a)=0$ なので $P_a\ne C$ である。
+実反対行列の各列は上記の原二次関係であるから、
+$p=\pi_C(P_a)$ でその十成分が全て零になる。
+しかしその十成分は $\operatorname{Sym}^2W$ を張り、
+射影点で全二次式が消えることはない。これが矛盾である。
+この証明は低次関係枠の完備性と共通零点だけを使い、
+$P_a$ における真の全次数の生成元数を四と同定する必要もない。
+\end{proof}
+
+以下では $\kappa\ne0$ とし、前命題の完全な一次・二次関係行列を $L,N_2$、
+連結した行列を $T=[L\mid N_2]$ とする。
+実窓の全次数の非巡回台 $D_2$、三生成台 $D_3$ は、
+それぞれ $T$ の階数二以下、一以下の台に含まれる。
+これらの低次台を記述するだけで以下の排除には十分である。
+
+\subsection{二重無限遠根の二直線}
+
+\begin{proposition}\label{prop:f2-cusp-mother-infinite-triangular-double-support}
+残余因子 $V^2$ の場合、$T$ の階数二以下の台は
+$M\cup L_*\cup\{Q\}$ に等しい。ここで
+\[
+       M=\langle P_a,P_b\rangle,\qquad P_a=[1:0:0:0:0],
+\]
+であり、$L_*$ と $Q$ は次の表で与えられる。
+$L_*$ の表示では $a$ を動かしたアフィン直線の射影閉包を取る。
+\[
+\begin{array}{c|c|c}
+ &L_*\ (e=1)&Q\\\hline
+ r=\infty&[a:(u+1)^2v:-2(u+1)^3:-(u+1):1]&[0:v:-u:1:1]\\
+ \tau=\infty&[a:(u+1)^2v:-2u(u+1)^2:-(u+1):1]&[0:0:0:0:1]
+\end{array}
+\]
+両直線は $P_a$ を通る。階数一以下の台は $P_a$ だけである。
+特に $D_3\subset\{P_a\}$、非巡回台の像に属する実指定印は高々七個である。
+\end{proposition}
+\begin{proof}
+行・列番号は零始まりとする。
+$e=1$ では行 $(1,2)$、列 $(2,3)$ の行列式が一である。
+残る二行の Schur 行列を $E$ とすると、列 $0,6,22$ から、それぞれ
+\[
+\begin{array}{c|ccc}
+ &c&b&d\text{ の条件}\\\hline
+ r=\infty&(2u^2+2u+1)d-(2u^2+3u+1)&d^2v&(d-1)(d+u+1)=0\\
+ \tau=\infty&2u(u+1)d&d^2v&d(d+u+1)=0
+\end{array}
+\]
+を得る。$d=-u-1$ では全残部が恒等零となり $L_*$ を得る。
+他の根 $d=1$ または $d=0$ では全条件が、
+それぞれ $a(u+2)=0$ または $a(u+1)=0$ と同値である。
+係数が零となると二根自体が一致するので、新しい直線は増えない。
+これで主チャートを尽くした。
+
+$e=0,d=1$ では行 $(2,3)$、列 $(2,3)$ のピボットが $\kappa$ であり、
+Schur 成分 $E_{0,22}$ はそれぞれ $-1,1$ となるから空である。
+$e=d=0,c=1$ では行 $(0,2,3)$、列 $(0,1,2)$ の三次小行列式が $\pm1$ となる。
+$e=d=c=0,b=1$ では最初の二行は零、残る二行の列 $(0,4)$ の小行列式は
+$\pm\kappa$ であり、全ての $a$ が許される。これは $M\setminus\{P_a\}$ である。
+最後の $P_a$ では $T$ の全成分が零になる。
+他の各チャートでは非零な二次小行列式を用いたので階数一以下の点はない。
+直線上には高々三印、追加点には高々一印であることから七印上界を得る。
+\end{proof}
+
+\subsection{単純無限遠根の一次根条件}
+
+\begin{proposition}\label{prop:f2-cusp-mother-infinite-triangular-simple-support}
+残余因子 $V(U-hV)$ の場合、$e=1$ における $T$ の階数二以下の台は
+次の表と三式
+\begin{equation}\label{eq:f2-cusp-mother-infinite-triangular-simple-canonical}
+ F(x)=0,\qquad YA=2x(h+x),\qquad DA=(h-x)(h+x)
+\end{equation}
+で正確に記述される。
+\[
+\begin{array}{c|c|c}
+ &(r,\tau)=(\infty,1)&(r,\tau)=(1,\infty)\\\hline
+ F(x)&2ux-h-v&2ux+h-v\\
+ c&x+h&x\\
+ b&-xd&-xd-h(u+1)\\
+ A&a+x^2&a-x^2\\
+ D&d-u&d+1\\
+ Y&u&u-3
+\end{array}
+\]
+$e=0,d=1$ の点は正確に
+\begin{equation}\label{eq:f2-cusp-mother-infinite-triangular-simple-boundary}
+ [0:-x:0:1:0],\qquad F(x)=0,\quad x(x+h)=0
+\end{equation}
+である。残る境界には、普遍直線 $M=\langle P_a,P_b\rangle$ と
+\[
+\begin{array}{c|cc}
+ &Q&\theta\\\hline
+ r=\infty&[0:u+1:1:0:0]&u+2\\
+ \tau=\infty&[0:0:1:0:0]&u+1
+\end{array}
+\]
+が現れる。$\theta\ne0$ では $Q$ だけ、$\theta=0$ では
+$\langle P_a,Q\rangle$ 全体を取る。
+階数一以下の台は $P_a$ だけである。
+\end{proposition}
+\begin{proof}
+$e=1$ で行 $(0,1)$、列 $(3,2)$ または $(2,3)$ を消去する。
+いずれのピボットも定数単元である。
+$r=\infty$ では $E_{0,26}$ と $E_{0,1}$、
+$\tau=\infty$ では $E_{0,27}$ と $E_{1,27}$ から表の $F,c,b$ を得る。
+$v$ をその単元係数で消し、$g_1=YA-2x(h+x)$、
+$g_2=DA-(h-x)(h+x)$ と置くと、前者では
+\[
+ E_{0,19}+E_{0,7}=-(u+1)g_1,\qquad E_{0,7}=-g_2,
+\]
+後者では $E_{0,26}=g_1,E_{0,8}=-g_2$ である。
+全ての残部が $(g_1,g_2)$ に属することを原係数で検査する。
+従って $\kappa\ne0$ 上でイデアルが一致する。
+$u,x,h+x,A$ のいずれでも割っていない。
+
+$e=0,d=1$ ではそれぞれ行 $(0,2)$、列 $(0,2)$、
+行 $(0,3)$、列 $(0,3)$ を使う。ピボットは一または $\kappa$ であり、
+まず $c=a=0$、次に $F(-b)=0$ を強制する。
+残りの原条件は $b(b-h)=0$ と同値となるので
+式\eqref{eq:f2-cusp-mother-infinite-triangular-simple-boundary}を得る。
+$e=d=0,c=1$ では定数単元のピボットにより、
+それぞれ $b=u+1$ または $b=0$、続いて $a\theta=0$ を得る。
+全残部のイデアルもこの二式と一致する。
+$e=d=c=0,b=1$ では最初の二行は零、残る二行の列 $(0,1)$ の小行列式は
+$\pm\kappa$ である。従って $M\setminus\{P_a\}$ の階数は正確に二である。
+$P_a$ では全行列が零となる。他の全チャートの二次ピボットと合わせて
+階数一以下の台も決まる。
+\end{proof}
+
+\subsection{全例外層の印数と四次下界}
+
+\begin{proposition}\label{prop:f2-cusp-mother-infinite-triangular-root-quartics}
+原入力代入の四次核 $I_4$ は、次の各層で一様に記載した下界を持つ。
+\[
+\begin{array}{c|c|c|r}
+ \text{根型}&\text{母数チャート}&\text{条件}&\dim I_4\text{ の下界}\\\hline
+ \text{二重無限遠}&\text{両方}&\text{全母数}&11\\
+ \text{単純無限遠}&\text{両方}&\text{全母数}&7\\
+ \text{単純無限遠}&\text{両方}&\theta=0&9\\
+ \text{単純無限遠}&r=\infty&v=-(2u+1)h&9\\
+ \text{単純無限遠}&\tau=\infty&v=-(2u-1)h&9\\
+ \text{単純無限遠}&r=\infty&u=0,\ v=-h&16\\
+ \text{単純無限遠}&\tau=\infty&u=0,\ v=h&16\\
+ \text{単純無限遠}&\tau=\infty&u=3,\ v=h&11\\
+ \text{単純無限遠}&\tau=\infty&u=3,\ v=-5h&11
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+各表示を原五切断へ代入し、七十個の四次単項式の全係数作用素を作る。
+各整な表示母数環の分数体上の階数は、表の下界を $b$ とすると正確に $70-b$ である。
+独立な $b$ 本の核、全原行に対する恒等式、および一般階数を厳密に確認する。
+一般点で零となる、より大きい全小行列式は母数環上で恒等零なので、
+下界は零根、重根、層の交わりを含む全特殊化で保持される。
+一般核枠を特殊化して独立性を仮定する議論は用いない。
+前掲の検算コードは十二個の表示族を全て原五切断から再生成する。
+\end{proof}
+
+\begin{proposition}\label{prop:f2-cusp-mother-infinite-triangular-simple-mark-bounds}
+単純無限遠残根の場合、前二命題は以下の全母数被覆を与える。
+ここで $m_2=\#(Z\cap\pi(D_2))$、$n_3=\#(Z\cap\pi(D_3))$ と置く。
+全域で $n_3\le1$ である。
+\begin{enumerate}
+\item 下記の例外層以外では $m_2\le5$。
+\item $\theta=0$、または $F(-h)=0$ では、後の二次曲線層・$F\equiv0$ 層を除けば
+$m_2\le9$。
+\item $\tau=\infty,u=3,v=h$ または $v=-5h$ では $m_2\le10$。
+\item $r=\infty,u=0,v=-h$ では $m_2\le16$。
+\item $\tau=\infty,u=0,v=h$ では $m_2\le17$。
+この最後の層で $n_3=1$ なら $m_2\le16$ へ改善できる。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+まず $u\ne0$ とする。$F$ は一次式だから根は一つである。
+$Y\ne0$ なら $x(x+h)\ne0$ では $A,D$ が一意に定まる。
+$x=-h$ では $A=0$ の根直線が現れ、これが $F(-h)=0$ の層である。
+$x=0,h\ne0$ ではアフィン部分は空で、同じ根の境界一点だけが残る。
+その他の境界点も根直線の端またはアフィン空繊維の代わりであり、根ごとに重複して加えない。
+普遍直線 $M$、高々一点の根繊維、$Q$ から五印、
+根直線と $\theta=0$ の追加直線をともに許しても三直線から九印が上界となる。
+
+$Y=0,u\ne0$ は $\tau=\infty,u=3$ だけである。
+原式は $x(x+h)=0$ を要求する。
+$x=0$ では $v=h$ かつ $DA=h^2$、$x=-h$ では $v=-5h$ かつ $DA=0$ となる。
+前者は平面二次曲線、後者は二直線であり、
+それぞれ高々六印である。普遍直線と $Q$ を足して十印を得る。
+$h=0$ における二族の一致もこの被覆に含まれる。
+
+$u=0$ で $F\not\equiv0$ なら主チャートと根境界は空なので、
+$M\cup\{Q\}$ の四印で十分である。
+$r=\infty,u=0,v=-h$ では原式が
+\[
+       x(x+h)=0,\qquad d(a+x^2)=h^2-x^2
+\]
+となる。$x=0$ の平面二次曲線 $ad=h^2$ と、
+$x=-h$ の二直線 $d(a+h^2)=0$、さらに $M,Q$ で全台を覆う。
+全根境界はこれらの閉包に含まれる。従って
+$6+3+3+3+1=16$ が上界である。
+
+$\tau=\infty,u=0,v=h$ では、$x=-h$ の根直線のほかの点は
+\[
+ \left[\frac{x^2-2hx}{3}:\frac{h-x}{2}:x:
+                    \frac{x-3h}{2x}:1\right]
+\]
+の閉包 $C_h$ に含まれる。斉次表示は
+\begin{equation}\label{eq:f2-cusp-mother-infinite-triangular-cubic}
+ [2z^3-4hz^2w:-3z^2w+3hzw^2:6z^2w:
+                         3zw^2-9hw^3:6zw^2]
+\end{equation}
+である。$h\ne0$ なら共通零点はなく、$z=0$ は $P_d$、$w=0$ は $P_a$ へ写る。
+$h=0$ では共通因子 $z$ を約し、二次の表示
+$[2z^2:-3zw:6zw:3w^2:6w^2]$ を得る。
+このとき欠け得る $P_d$ は $x=0$ の根直線上にある。
+従って全台は $C_h$、根直線、$M$、$P_c$ で覆われる。
+
+指定印の三次評価が同型であることから、次数 $d$ 以下の有理表示を持つ曲線の像に
+属する印は高々 $3d+1$ 個である。
+従ってこの層では $10+3+3+1=17$ が上界である。
+もし $n_3=1$ なら、その印は $P_a$ の像であり、
+$C_h$ と $M$ の両方に属するので、和の上界で少なくとも一回重複している。
+この場合は十六印へ改善される。
+射影により次数が下がる場合や曲線が重なる場合も上界は増えない。
+\end{proof}
+
+\paragraph{支持計算から得られる別の次元障害。}
+前命題の印数と原四次下界だけでも同じ排除を確認できる。
+実窓では命題\ref{prop:finite-quartic-first-jet-bound}が
+$\dim I_4\le5+n_3+\sigma(m_2)$ を与える。
+二重無限遠根の上界は七で下界十一に反する。
+単純無限遠根の第一から第四の場合の上界は $6,8,9,15$、
+下界は $7,9,11,16$ である。
+第五の場合は $n_3=0$ なら $5+\sigma(17)=15$、
+$n_3=1$ なら共点を一回引いて $5+1+\sigma(16)=15$ となり、
+やはり下界十六に反する。
+ここで全四次核の第一ジェットが従属するとは仮定していない。
+
+\paragraph{検証の範囲。}
+前掲コードは原係数から関係枠を毎回再構成し、
+階数低下層、全 Schur 恒等式、イデアル一致、射影境界、
+例外曲線の斉次表示、原四次核を厳密に検算する。
+支持を印数へ移す議論と実窓への適用は上記の証明による。
+形式証明器による形式化や、この固定中心型を越える全分類は主張しない。

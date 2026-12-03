@@ -1,0 +1,305 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{節点付着型の下三角接合と非零法ジェットの排除}
+\label{sec:f2-attached-node-triangular-nonzero-jet}
+
+第\ref{sec:f2-attached-general-model}節の節点 $T=1,(1,1)$ 型で
+\[
+ r u\ne0,\qquad
+ G=\begin{pmatrix}u&0\\v&u^{-1}\end{pmatrix},\qquad s\ne0
+\]
+とする。根母数 $j$、下三角成分 $v$、接合の重固有値を全て保持する。
+$U_{\mathrm{old}}=sU_{\mathrm{new}}$ によって
+\[
+ (j,v,s)\longmapsto (j/s^2,v/s,1)
+\]
+とできる。五入力の基底変更は $\operatorname{diag}(s^2,s,s^2,1,1)$、
+旧核の基底変更は $\operatorname{diag}(s,1,1,1)$ であり、
+値条件と法一次条件を同時に保つ。
+以下では $s=1$ とする。
+
+命題\ref{prop:f2-attached-node-three-generator-support}により
+この全域で $D_3=\varnothing$ である。
+以下の $D_2$ の記述は集合としての支持包含であり、
+全次数 Fitting イデアルの等式を必要としない。
+
+\subsection{二次式への還元と全射影境界}
+
+次の多項式を用いる。
+\begin{equation}\label{eq:f2-attached-node-triangular-invariants}
+\begin{gathered}
+ \delta=u^2-1,\qquad B=r^3+u,\qquad B_0=r^3u+1,\qquad T(z)=\delta z+v,\\
+ A(z)=-j+\frac r u T(z),\qquad C(z)=\frac{z-v}{ru},\qquad
+ P(z)=A(z)-u^2z^2,\\
+ F(z)=(r^3u^3+1)z^2-(rB\delta+2v)z+B(ju-rv)+v^2,\\
+ J(z)=v^2+\delta B_0z^2-\frac{\delta B}{u}A(z).
+\end{gathered}
+\end{equation}
+$P$ は最高次係数 $-u^2$ の二次式、$J$ は高々二次式である。
+
+\begin{proposition}\label{prop:f2-attached-node-triangular-nonzero-support}
+$d=1$ の非巡回点は
+\begin{equation}\label{eq:f2-attached-node-triangular-affine-support}
+ \begin{gathered}
+ a=A(z),\qquad c=C(z),\qquad
+ b=uz e-\frac{B_0T(z)}{r^2u},\\
+                         F(z)=0,\qquad r^2eP(z)+J(z)=0
+ \end{gathered}
+\end{equation}
+に含まれる。
+各根で $P\ne0$ なら一点以下である。
+$P=0$ の根がアフィン点を与えるためには、ある $\zeta=uz$ に対して
+\begin{equation}\label{eq:f2-attached-node-triangular-common-root}
+ \zeta^2+j=0,\qquad (u-u^{-1})\zeta+v=0
+\end{equation}
+が必要であり、その繊維は直線
+\begin{equation}\label{eq:f2-attached-node-triangular-root-line}
+ L_\zeta=\{a=\zeta^2d,\quad c=\zeta d/r,\quad b=\zeta e\}
+\end{equation}
+に含まれる。
+
+射影境界では $d=0,e=1$ の点は
+\[
+       a=c=0,\qquad z=b/u,\qquad P(z)=F(z)=0
+\]
+に含まれる。
+$d=e=0,b=1$ には非巡回点がなく、残る境界は
+\begin{equation}\label{eq:f2-attached-node-triangular-fixed-points}
+ P_c=[0:0:1:0:0],\qquad
+ Q_*=[-B_0/(ru):0:1:0:0]
+\end{equation}
+の二点以下である。
+従って $F\not\equiv0$ のとき、$D_2$ は高々二つの有限根の繊維と
+$P_c,Q_*$ で覆われる。
+直線繊維が $\ell$ 本なら $0\le\ell\le2$ であり、
+その任意の中心射影に属する指定印は高々 $4+2\ell$ 個である。
+\end{proposition}
+\begin{proof}[主チャート]
+命題\ref{prop:f2-attached-node-uniform-relations}の原作用素から得た完全枠を使う。
+以下では一次四列 $L$、二次二十四列 $N_2$ の各列を、
+その固定自由座標で割って正規化する。
+割る量は全て $r,u$ の単元積である。
+行・列番号は零から数える。
+
+$d=1$ とした $[L\mid N_2]$ の行 $0,1$、列 $2,3$ の小行列式は $1/(ru)$ である。
+その二行を消去した下二行を $S$ とする。
+原二次列 $13$、すなわち全列 $17$ の二成分は
+\[
+ S_{0,17}=\frac{-a+cr^2(u^2-1)-j+ruv}{r^4u^2},
+\]
+\[
+ S_{1,17}=\frac{-ar^2u-br^2+cer^3u^2-cru^2+cr+er^2uv-jr^2u-uv}{r^4u^2}.
+\]
+第一式から
+\[
+          z:=\frac{a+cr^2+j}{ru}=ru c+v
+\]
+が得られ、第二式が $b$ を単元係数で決める。
+これが式\eqref{eq:f2-attached-node-triangular-affine-support}の三座標である。
+この代入後、原二次列 $18$ と一次列 $0$ は正確に
+\[
+             S_{0,22}=\frac F{r^2},\qquad
+             S_{0,0}=\frac{r^2eP+J}{r}
+\]
+となる。
+ここでは $r,u$ 以外を反転していない。
+
+$Q=u^2A-(z-v)^2$ と置くと
+\[
+                             F=-Q-r^3uP
+\]
+である。$F=P=0$ なら $A=u^2z^2$ かつ $(z-v)^2=u^4z^2$ を得る。
+$z-v=u^2z$ の場合は
+\[
+                    v=-\delta z,\qquad j=-u^2z^2,
+\]
+となり、$J=0$ および式\eqref{eq:f2-attached-node-triangular-root-line}を得る。
+他方 $z-v=-u^2z$ の場合は
+\[
+             v=(u^2+1)z,\qquad j=2ruz-u^2z^2,\qquad J=4u^2z^2.
+\]
+アフィン点が存在するには $J=0$ が必要なので $z=0$ となり、第一の場合に含まれる。
+共通根直線を完全な原二次枠へ代入すると、全ての Schur 成分も零になる。
+この検算を全次数支持の逆包含へ読み替える必要はない。
+\end{proof}
+\begin{proof}[全境界と根の数え方]
+$d=0,e=1$ では行 $0,2$、列 $1,3$ の小行列式が $ru$ である。
+消去後の第一残行の全列 $14$ は $-cr$、全列 $0$ は
+$-au-cr^2u+cr^2$ なので $c=a=0$ が従う。
+その後の第二残行の全列 $14,21$ はそれぞれ
+\[
+              -\frac u r P(b/u),\qquad
+              u^2\bigl(F(b/u)+r^3uP(b/u)\bigr)
+\]
+であり、境界の表示を得る。
+
+$d=e=0,b=1$ では行 $0,3$、列 $0,1$ の小行列式が一であり、
+第二残行の全列 $14$ が一となるから空である。
+$b=d=e=0$ では行 $1,2,3$、列 $0,2,11$ の原小行列式が
+\[
+                       -\frac{a^3(aru+cB_0)}{r^5}
+\]
+である。従って候補は式\eqref{eq:f2-attached-node-triangular-fixed-points}の二点だけである。
+両点が一致する特殊値もこの包含に含む。
+
+$F\not\equiv0$ なら有限根は高々二つである。
+$P\ne0$ の根にはアフィン一点以下しかなく、$d=0,e=1$ の点を追加しない。
+$P=0$ の根では、アフィン点がある場合の境界は同じ直線の無限遠点である。
+アフィン点がない場合は境界一点以下で置き換わる。
+従って非直線根から一点、直線根から高々三印、固定点から高々二印を数えれば
+$4+2\ell$ を得る。重根と $F$ の次数低下はこの上界を増やさない。
+\end{proof}
+
+\subsection{共通根と恒等零層の原四次下界}
+
+\begin{proposition}\label{prop:f2-attached-node-triangular-quartics}
+節点の原下三角五切断の四次核 $I_4$ は、次の表示族上で一様に記載の下界を持つ。
+\begin{enumerate}
+\item $j=-\zeta^2$, $v=-(u-u^{-1})\zeta$, $ru\ne0$、$s,\zeta$ 任意の族では
+$\dim I_4\ge7$。
+\item $s=1$, $u=-1/r$ で
+\[
+ v=-r(r^3+u)(u^2-1)/2,\qquad
+ j=r^2(r^3+u)(1-u^4)/(4u)
+\]
+とした族では $\dim I_4\ge11$。
+\item $s=1$, $r=u=\pm\sqrt{-1}$, $v=0$、$j$ 任意の族では $\dim I_4\ge11$。
+\end{enumerate}
+第一行は零法ジェット $s=0$ も含み、$\zeta=0$ を除外しない。
+\end{proposition}
+\begin{proof}
+五つの原切断の四次積の全係数を並べた $97\times70$ 行列を使う。
+第一・第二行の一般階数は $63,59$ であり、
+それぞれ七本・十一本の独立な核の全原行積が恒等的に零であることを厳密に検算する。
+第三行の $r=u=\sqrt{-1}$ では係数体を $\mathbb Q(\sqrt{-1})(j)$ とする。
+行列を $A+\sqrt{-1}B$ と書いて制限スカラー行列
+\[
+                       \begin{pmatrix}A&-B\\B&A\end{pmatrix}
+\]
+を使うと、$194\times140$ 行列の階数は $118$、核次元は $22$ である。
+従って元の行列の階数は $59$、四次核次元は $11$ である。
+共役により負の平方根も含む。
+
+各表示母数環は整域であり、原作用素の分母は指定した単元の積だけである。
+一般点で消える階数上界の全小行列式は母数環上で恒等的に零となるので、
+同じ四次下界は全特殊化で成立する。
+一般点で選んだ核枠自体の特殊化が独立だとは主張しない。
+再現は
+\path{computations/verify_cubic_cone_genus_two_attached_node_triangular_quartics.py}
+による。
+\end{proof}
+
+\begin{proposition}\label{prop:f2-attached-node-triangular-zero-polynomial}
+$F\equiv0$ の全母数は、$(ru)^3=-1$ の下で次の二族に覆われる。
+\[
+\begin{array}{ll}
+ \mathrm A:&v=-r(r^3+u)(u^2-1)/2,\quad
+             j=r^2(r^3+u)(1-u^4)/(4u),\\
+ \mathrm B:&u=-r^3,\quad r^{12}=1,\quad v=0,\quad j\text{ 任意}.
+\end{array}
+\]
+この全域で、非巡回台は有理曲線と直線からなる次数和三以下の集合と
+$P_c,Q_*$ で覆われる。
+従って、その任意の中心射影に属する指定印は高々十二個である。
+非スカラー接合の全母数では $\dim I_4\ge11$ である。
+\end{proposition}
+\begin{proof}[全被覆と四次下界]
+$F$ の二次係数から $(ru)^3=-1$、一次係数から
+$v=-rB\delta/2$ を得る。この代入後の定数係数は
+\[
+                    B\left(ju+\frac{r^2B(u^4-1)}4\right)
+\]
+である。第二因子が零なら族 A、$B=0$ なら族 B であり、全特殊値を含む。
+
+$\xi=-ru$ とすると $\xi^3=1$ である。
+$t_{\mathrm{old}}=\xi t_{\mathrm{new}}$、
+$U_{\mathrm{old}}=\xi U_{\mathrm{new}}$ によって
+\[
+              (r,u,v,j,s)\longmapsto
+              (r/\xi,u,v/\xi,j/\xi^2,1)
+\]
+となり、新しい $ru$ は $-1$ である。
+これは標準方向空間 $\langle1+t^3,t,t^2\rangle$ を保ち、
+五入力と旧核の基底変更はそれぞれ
+\[
+ \operatorname{diag}(\xi,\xi,\xi^2,\xi^2,1),\qquad
+ \operatorname{diag}(1,1,\xi,\xi^2)
+\]
+である。族 A は命題\ref{prop:f2-attached-node-triangular-quartics}の第二行に入る。
+族 B では正規化後に $u=-1/r=-r^3$、従って $r^4=1$ となる。
+$r=\pm1$ の場合は $G=\mp I$ という既処理のスカラー接合であり、
+残る $r^2=-1$ は同命題の第三行である。
+\end{proof}
+\begin{proof}[曲線閉包と次数和]
+$g=\gcd(P,J)$、$k=\deg g$ と置く。$J\equiv0$ では $\gcd(P,0)=P$ とする。
+$P$ は真の二次式なので $0\le k\le2$ である。
+$P\ne0$ の非巡回点は、有理表示
+\begin{equation}\label{eq:f2-attached-node-triangular-zero-parametrization}
+ [a:b:c:d:e]=
+ \left[r^2AP:-uzJ-\frac{B_0TP}{u}:r^2CP:r^2P:-J\right]
+\end{equation}
+の像に入る。
+五つの表示多項式は次数三以下で、全て $g$ で割れる。
+約分後の射影閉包は次数 $3-k$ 以下の有理曲線である。
+$d$ 座標は非零多項式であり、$c/d=C(z)$ は非定数なので、この成分は消失しない。
+各 $P=J=0$ の相異なる根は、
+式\eqref{eq:f2-attached-node-triangular-affine-support}の $e$ を動かした直線一本以下を与える。
+この本数は $k$ 以下である。
+従って曲線成分の次数和は高々 $3$ である。
+
+有限根 $P=0,J\ne0$ の境界点は、
+式\eqref{eq:f2-attached-node-triangular-zero-parametrization}で
+$[0:uz:0:0:1]$ となるから、同じ有理曲線の閉包に入る。
+$P=J=0$ の境界点は対応する直線の無限遠点である。
+前命題の全境界被覆により、追加点は $P_c,Q_*$ の二点以下だけである。
+
+指定印の三次評価が同型なので、次数 $d$ 以下の有理曲線上の印は高々 $3d+1$ 個である。
+これは三次式を正規化の $\mathbb P^1$ へ引き戻した空間の次元から従う。
+直線上ではより強い三印上界を使うと
+\[
+                      3(3-k)+1+3k+2=12
+\]
+を得る。曲線や直線の重複、交点、射影による次数低下は上界を増やさない。
+\end{proof}
+
+\subsection{実窓の全中心排除}
+
+\begin{theorem}\label{thm:f2-attached-node-triangular-nonzero-jet-excluded}
+節点 $T=1,(1,1)$ 型の真正付着条件で、全下三角接合と全 $s\ne0$ に対し、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓は、どの四入力中心にも存在しない。
+\end{theorem}
+\begin{proof}
+$s=1$ へ帰着し、実窓が存在すると仮定する。
+三生成元台は空なので、指定印のうち非巡回台の射影に属する個数を $m_2$ とすると
+命題\ref{prop:finite-quartic-first-jet-bound}から
+\[
+                         \dim I_4\le5+\sigma(m_2)
+\]
+を得る。ここで $m\le5$ なら $\sigma(m)=0$、$6\le m\le8$ なら $\sigma(m)=1$、
+$m\ge9$ なら $\sigma(m)=m-7$ である。
+
+$F\not\equiv0$ で直線繊維がなければ $m_2\le4$ である。
+定理\ref{thm:f2-attached-all-joints-dependent-five-quartics}の
+Jacobian 従属な五次元四次部分空間と
+系\ref{cor:finite-dependent-five-quartics-obstruction}により矛盾する。
+直線繊維があれば $m_2\le8$ であり、
+上の四次上界は六以下である。
+一方、共通根の命題\ref{prop:f2-attached-node-triangular-quartics}から
+$\dim I_4\ge7$ となって矛盾する。
+
+$F\equiv0$ では $m_2\le12$ なので四次上界は十以下である。
+非スカラー接合では同命題の下界十一と矛盾する。
+スカラー接合 $G=\pm I$ は定理\ref{thm:f2-attached-scalar-all-centres}で既に排除されている。
+従って全母数を排除した。
+ここで用いたのは従属な五次元部分空間の存在であり、
+全四次核の第一ジェット階数が四以下だとは主張していない。
+\end{proof}
+
+\paragraph{再現と証明範囲。}
+\path{computations/verify_cubic_cone_genus_two_attached_node_triangular_nonzero_jet.py}
+は共通原模型と固定単元小行列から完全な四・二十四関係枠を再生成し、
+二つの座標変更、主チャートの必要式、共通根の二分、全射影境界、
+$F\equiv0$ の全被覆、分母を払った射影表示を厳密に検算する。
+四次下界は前記の独立した原作用素 verifier による。
+数値標本、保存済み枠、根判別式や固有値差の除算は用いない。
+曲線閉包、指定印の上界、全特殊化への階数上界の移送は本文の証明による。

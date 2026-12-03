@@ -1,0 +1,361 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{無限遠母数における有限二根・下三角接合の全排除}
+\label{sec:f2-cusp-mother-infinite-triangular-finite}
+
+命題\ref{prop:f2-cusp-mother-infinite-H5}の有限二根チャートにおいて、
+接合の右上成分を $\gamma=0$ とする。
+残余因子は $U^2-mUV+nV^2$ であり、有限重根と零根を含む。
+母数チャートは $(r,\tau)=(\infty,1),(1,\infty)$ の二つである。
+原自由係数基底は同命題の $(a,b,c,d,e)$ を使う。
+
+\begin{proposition}[有限二根の下三角全関係枠と全境界]
+\label{prop:f2-cusp-mother-infinite-triangular-finite-frames}
+両チャートの全 $u,v,m,n$ で、原一次核は四次元、原二次核は二十四次元である。
+原係数行列の階数十六、三十六の小行列式として、それぞれ
+\[
+\begin{array}{c|rr}
+ &R_1&R_2\\\hline
+r=\infty&-1&-1\\
+\tau=\infty&-1&1
+\end{array}
+\]
+を選べる。従って固定した多項式関係枠は全特殊化で完備である。
+
+$\delta=2u+1$ または $2u-1$ とし、
+\[
+ P(x)=\begin{cases}
+ x^2+2mux+mv+n&r=\infty,\\
+ -x^2+2mux+mv-n&\tau=\infty
+ \end{cases}
+\]
+と置く。$T=[L\mid N_2]$ の階数二以下の $e=0$ の台は、
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-triangular-boundary}
+ [0:0:c:1:0],\qquad P(c)=c(\delta c+v)=0
+\end{equation}
+と、三点
+\[
+ Q_0=[0:1:0:0:0],\quad Q_1=[1:1:0:0:0],\quad
+ Q_*=[-u-1:1:0:0:0]
+\]
+に含まれる。この境界上に階数一以下の点はない。
+\end{proposition}
+\begin{proof}
+原五切断と旧核四切断から一次・二次作用素を構成し、
+定数ピボットだけを使って全核枠を求める。
+指定した原最大小行列式は表の定数であり、自由座標への枠の制限も可逆定数行列となる。
+全原行に対する核恒等式を確認するので、一般枠を特殊化するだけの議論ではない。
+特に $u=-1$、$u=1$ を除く必要はない。
+
+行・列を零始まりで番号付けする。
+$e=0,d=1$ では行 $(0,2)$ と、$r=\infty$ では列 $(1,2)$、
+$\tau=\infty$ では列 $(2,3)$ に行列式 $-1,1$ のピボットがある。
+二次残部から $a=b=0$ を得た後、全残部のイデアルは
+$(P(c),c(\delta c+v))$ と一致する。
+$e=d=0,c=1$ には、定数ピボットに対する残部の非零定数があるので台はない。
+$e=d=c=0,b=1$ では全残部の台が、それぞれ
+\[
+            a^2(a-1)(a+u+1)=0,\qquad
+            a(a-1)^2(a+u+1)=0
+\]
+で与えられる。残る $[1:0:0:0:0]$ では $L$ の階数が三である。
+各非空境界チャートには非零な二次小行列式があるため、三生成元台は境界に現れない。
+
+全枠、全境界イデアルの一致、本節の平面正規形と四次核下界は
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_triangular_finite.py}
+が原五切断から再構成して検証する。
+\end{proof}
+
+\subsection{対称二根：普遍直線と平面残部}
+
+\begin{proposition}[下三角対称二根の全支持被覆]
+\label{prop:f2-cusp-mother-infinite-triangular-symmetric-support}
+$m=0$ とし、次の記号を使う。
+\[
+\begin{array}{c|c|c}
+ &(r,\tau)=(\infty,1)&(r,\tau)=(1,\infty)\\\hline
+\delta&2u+1&2u-1\\
+p&v^2+n\delta^2&v^2+n\delta^2\\
+c_0&(u+1)v&-(u+1)v\\
+d_0&-(u+1)(2u+1)&2u(u+1)\\
+k&3u+2&3u+1\\
+\epsilon&1&-1
+\end{array}
+\]
+$e=1$ における階数二以下の台は、普遍直線
+\[
+\begin{array}{ll}
+ r=\infty:&(a,b,c,d)=(-(u+1)z,\ z-n,\ c_0,\ d_0),\\
+ \tau=\infty:&(a,b,c,d)=(-n-(u+1)z,\ z,\ c_0,\ d_0)
+\end{array}
+\]
+と、次の平面上の残部で覆われる。
+\[
+\begin{array}{c|c|c}
+ &r=\infty&\tau=\infty\\\hline
+\text{平面}&a=0,b=-n&a=-n,b=0\\
+X&c-c_0&c-c_0\\
+Y&d_0-d&d-d_0
+\end{array}
+\]
+平面残部の必要条件は
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-triangular-symmetric-plane}
+ X^2+nY^2+pY=0,\qquad
+ Y\{2\epsilon vX+2n\delta Y+kp\}=0
+\end{equation}
+である。$X=Y=0$ は普遍直線との交点 $P_*$ である。
+三生成元以上の源点は、$p=0$ のときの $P_*$ 一点に限られ得る。
+\end{proposition}
+\begin{proof}
+$e=1$ では、$r=\infty$ の一次列二の行一が一、
+$\tau=\infty$ の一次列三の行一が $-1$ である。
+これを消去した残り三行の行列を $K$ とすると、必要条件は $\operatorname{rank}K\le1$ となる。
+別の一次列は、それぞれ
+\[
+                     (0,-b-n,a)^{\mathsf t},\qquad(0,b,-a-n)^{\mathsf t}
+\]
+である。この列が非零なら、$K$ の第一行は全て零でなければならない。
+その一次列は $c=c_0,d=d_0$ を強制し、さらに二次列二十六または二十五は
+\[
+                   a+(u+1)(b+n)=0,\qquad a+(u+1)b+n=0
+\]
+を強制する。これが普遍直線である。
+この直線上では全 $K$ の第一行が零、残る二行は比例することも原二次関係まで検証できる。
+
+上の列が零なら記載した平面となる。
+平面上の $K$ の二つの一次列に可逆な定数行操作を行うと、
+\[
+       \begin{pmatrix}
+       X&Y\\
+       -nY-p&X\\
+       -kp-2n\delta Y&2\epsilon vY
+       \end{pmatrix}
+\]
+を得る。最初の二行と、第一・第三行の小行列式が
+式\eqref{eq:f2-cusp-mother-infinite-triangular-symmetric-plane}である。
+全残部が零なら、第一行と第二行から $X=Y=p=0$ でなければならない。
+前命題によって射影境界に三生成元点はないので、主張した一点以外は現れない。
+\end{proof}
+
+\begin{corollary}[対称二根の印数上界]
+\label{cor:f2-cusp-mother-infinite-triangular-symmetric-counts}
+実窓の非巡回印数を $m_2$、高生成元印数を $m_3$ とする。
+\[
+\begin{array}{c|c|c}
+\text{層}&m_2&m_3\\\hline
+p\ne0&\le7&0\\
+p=0,\ (\delta,v)\ne(0,0)&\le8&\le1\\
+\delta=v=0&\le11&\le1
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+平面の方程式を $[X:Y:e]$ に斉次化する。
+$Y=0$ の点は $X=0$ となり、普遍直線上の $P_*$ に含まれる。
+残部は conic
+$X^2+nY^2+pYe=0$ と直線
+$2\epsilon vX+2n\delta Y+kpe=0$ の交わりに含まれる。
+$p\ne0$ では conic は滑らかである。
+追加直線が恒等零なら $v=n\delta=0$ となって $p=0$ に反するので、
+残部は射影境界を含めて高々二点である。
+普遍直線と二固定点 $Q_0,Q_1$ を加え、印数は高々七個となる。
+$Q_*$ は既に普遍直線の無限遠点なので加算しない。
+
+$p=0$ では平面 conic は $X^2+nY^2=0$ となる。
+$(\delta,v)\ne(0,0)$ のとき、$n\ne0$ なら追加直線が二つの成分のうち高々一つを残す。
+$n=0$ なら $p=0$ から $v=0$ であり、conic 自体の被約台が一直線である。
+従って普遍直線・もう一直線・二固定点で覆われ、上界は八個となる。
+$\delta=v=0$ では平面の二直線がともに残り得るので、三直線と二固定点で上界十一個を得る。
+式\eqref{eq:f2-cusp-mother-infinite-triangular-boundary}は、これらの斉次平面条件の
+$e=0$ 部分と一致するため、境界点を別に数えていない。
+三生成元台の上界は前命題による。
+\end{proof}
+
+\subsection{非対称二根：二次根模型と唯一の例外族}
+
+\begin{proposition}[下三角非対称二根の全台に必要な二式]
+\label{prop:f2-cusp-mother-infinite-triangular-asymmetric-support}
+$m\ne0$ とし、前節の $\delta,c_0,d_0$ を使う。
+$e=1$ の階数二以下の点は、$r=\infty$ では
+\[
+ a=m(\delta x+v),\quad b=mx-n,\quad c=c_0+xD,\quad d=d_0+D,
+\]
+$\tau=\infty$ では
+\[
+ a=m(2ux+v)-n,\quad b=mx,\quad c=c_0+xD,\quad d=d_0+D
+\]
+と書かれる。さらに、次の二式を満たす。
+\[
+                         F(x)=0,\qquad DP(x)+J(x)=0,
+\]
+ただし
+\[
+\begin{array}{c|c|c}
+ &r=\infty&\tau=\infty\\\hline
+P&x^2+2mux+mv+n&-x^2+2mux+mv-n\\
+J&-\delta^2(2mux+mv+n)-v^2&\delta^2(2mux+mv-n)-v^2\\
+F&2x(\delta x+v)-uP&2x(\delta x+v)+(u-3)P
+\end{array}
+\]
+全射影空間上で三生成元台は空である。
+
+$F$ の恒等零層は、次の二つの一母数族で全て尽くされる。
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-triangular-Fzero}
+\begin{array}{c|ccc}
+ &u&v&n\\\hline
+r=\infty&-2/3&4m/9&-4m^2/9\\
+\tau=\infty&-1/3&-10m/9&-10m^2/9
+\end{array}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$e=1$ の一次列には、$r=\infty$ では行 $(0,1)$、列 $(2,3)$、
+$\tau=\infty$ では行 $(0,1)$、列 $(1,3)$ に行列式 $-m$ のピボットがある。
+Schur 残部の二次列二十七または二十六は、それぞれ
+\[
+                 a-\delta(b+n)-mv,\qquad -a+2ub+mv-n
+\]
+を与える。$x=(b+n)/m$ または $x=b/m$ と置くと記載した $a,b$ を得る。
+その後の一次列一または二は $c-c_0-xD$ を与える。
+三座標式を代入した残部の $(0,0)$ 成分は $DP+J$、
+二次列二十六または二十五の上成分は $mF$ または $-mF$ である。
+いずれも単元 $m$ だけで割るので、$u,v,n,x,D$ の零値を除いていない。
+一次・二次関係の選択成分による必要条件であり、他の残部の消失を仮定しない。
+
+この affine チャートのピボットと、前命題の全境界ピボットにより、
+全空間で低次関係の階数は二以上である。
+従って実窓における三生成元台は空である。
+
+$F$ の二次係数は $3u+2$ または $3u+1$ である。
+これを零にした後の一次係数は
+$2(v-4m/9)$ または $2(v+10m/9)$ であり、
+最後の定数係数がそれぞれ $n=-4m^2/9$、$n=-10m^2/9$ を強制する。
+従って表は全被覆である。
+\end{proof}
+
+\begin{proposition}[非対称二根の根台と例外二次曲線]
+\label{prop:f2-cusp-mother-infinite-triangular-asymmetric-counts}
+$F\not\equiv0$ のとき、非巡回台は高々二つの根に対応する点または直線と
+三点 $Q_0,Q_1,Q_*$ で覆われる。
+直線が現れ得る条件は、ある $s$ について
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-triangular-line-stratum}
+                    n=s(m-s),\qquad v=-\delta s
+\end{equation}
+である。相異なる二直線が現れ得るのは $\delta=v=0$ のときだけである。
+従って印数上界は、点のみ、一直線、二直線の場合に順に五、七、九となる。
+
+$F\equiv0,m\ne0$ の各族では、非巡回台は滑らかな二次曲線・一直線・二点
+$Q_0,Q_1$ で覆われ、実印は高々十一個である。
+\end{proposition}
+\begin{proof}
+$F\not\equiv0$ なら根は高々二つである。
+$P(s)\ne0$ の根では $D$ が一意に決まり、高々一点である。
+$P(s)=0$ なら $F(s)=2s(\delta s+v)=0$ である。
+また
+\[
+              J=(\mp\delta^2)P+(\delta x-v)(\delta x+v)
+\]
+であり、上の符号は $r=\infty$、下の符号は $\tau=\infty$ に対応する。
+$s\ne0$ なら $\delta s+v=0$、$s=0$ でも affine 点があるには $J(0)=-v^2=0$ が必要である。
+従って正次元ファイバーは $P(s)=\delta s+v=0$ のときだけ現れ得て、
+座標式から一直線に含まれる。この条件を解けば
+式\eqref{eq:f2-cusp-mother-infinite-triangular-line-stratum}となる。
+一次式 $\delta s+v$ が相異なる二根で消えるなら $\delta=v=0$ である。
+
+境界\eqref{eq:f2-cusp-mother-infinite-triangular-boundary}で
+$c\ne0$ または $v=0$ の場合は根直線の無限遠点に含まれる。
+$c=0,v\ne0$ なら同じ根の affine 部分は $J=-v^2\ne0$ により空なので、
+境界点だけがその根に対応する。
+従って affine と境界を二重に数えず、二根と三固定点で覆える。
+各直線上の印数は高々三なので五、七、九の上界を得る。
+
+次に $F\equiv0$ を考える。表\eqref{eq:f2-cusp-mother-infinite-triangular-Fzero}の代入後には
+\[
+\begin{array}{c|c|c}
+ &P&J\\\hline
+r=\infty&x(x-4m/3)&(4m/27)(x-4m/3)\\
+\tau=\infty&-x(x+2m/3)&-(50m/27)(x+2m/3)
+\end{array}
+\]
+となる。$m\ne0$ なので共通因子は正確に一次であり、
+共通根には一直線だけが付随する。
+ほかの点は $D=-J/P$ により有理曲線上にある。
+座標式の分母を払った五座標は
+\[
+                (aP,\ bP,\ c_0P-xJ,\ d_0P-J,\ P)
+\]
+である。共通一次因子を除くと二次以下の多項式となる。
+$b,d,e$ の三座標を $1,x,x^2$ に関して並べた係数行列の行列式は、
+それぞれ $-4m^2/27$、$50m^2/27$ であり、全 $m\ne0$ で単元となる。
+従ってこの曲線は滑らかな平面二次曲線である。
+
+非共通根 $x=0$ の境界点は有理式の真の極の像として二次曲線の閉包に入る。
+共通根の境界点は根直線の無限遠点に入る。
+曲線の $x=\infty$ の像は、それぞれ $[\delta:1:0:0:0]$、$[2u:1:0:0:0]$ である。
+$F$ の二次係数の消失条件 $3u+2=0$、$3u+1=0$ により、これは $Q_*$ と一致する。
+従って追加する点は $Q_0,Q_1$ だけである。
+二次曲線上の印は高々六個、直線上は高々三個なので、総数は高々十一個となる。
+\end{proof}
+
+\subsection{原四次核の一様下界と全排除}
+
+\begin{proposition}[下三角有限二根の閉層における原四次核]
+\label{prop:f2-cusp-mother-infinite-triangular-quartics}
+両母数チャートで次の一様下界が成り立つ。
+\[
+\begin{array}{c|c}
+\text{整な母数層またはその全被覆}&\dim I_4\text{ の下界}\\\hline
+m=0&8\\
+m=0,\ \delta=v=0&11\\
+n=s(m-s),\ v=-\delta s&7\\
+\delta=v=0&9\\
+\text{表\eqref{eq:f2-cusp-mother-infinite-triangular-Fzero}の各全族}&11
+\end{array}
+\]
+共通零根、重根、$m=0$ を含む全ての閉境界を保持する。
+\end{proposition}
+\begin{proof}
+各行の原五切断を、それぞれの整な多項式母数環上で直接構成する。
+元の四次作用素の列数は七十であり、有理函数体上の厳密階数は順に
+六十二、五十九、六十三、六十一、五十九である。
+同じ順に八、十一、七、九、十一個の独立な原核と全係数の核恒等式を確認する。
+より大きい全小行列式は整な母数環上で恒等的に零なので、
+この下界は母数環の全特殊化へ延長する。
+一般枠を特殊化した後の独立性は用いない。
+本節冒頭の再現コードが、二母数チャートそれぞれの五作用素を原五切断から再計算する。
+\end{proof}
+
+\begin{theorem}[相異無限遠母数・有限二根の全下三角接合の排除]
+\label{thm:f2-cusp-mother-infinite-triangular-finite-excluded}
+固定尖点 $j=d=1$ 型において、$(r,\tau)=(\infty,1)$ または $(1,\infty)$、
+残余因子が $U^2-mUV+nV^2$、接合の右上成分が零である枝は、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+全ての $u,v,m,n$ と、スカラー接合、重根、零根を含む。
+\end{theorem}
+\begin{proof}
+実窓を仮定する。
+$m=0$ では、$p\ne0$、$p=0$ 非スカラー、スカラーの順に、
+系\ref{cor:f2-cusp-mother-infinite-triangular-symmetric-counts}と
+命題\ref{prop:finite-quartic-first-jet-bound}が四次核の上界
+\[
+                5+\sigma(7)=6,\qquad
+                5+1+\sigma(8)=7,\qquad
+                5+1+\sigma(11)=10
+\]
+を与える。前命題の下界八、八、十一と矛盾する。
+
+$m\ne0$ では三生成元台は空である。
+$F\not\equiv0$ の点のみの層は印数が高々五なので、
+命題\ref{prop:f2-cusp-mother-infinite-dependent-five-quartics}と
+系\ref{cor:finite-dependent-five-quartics-obstruction}により排除される。
+一直線または二直線の層では、四次下界七、九に対し、
+印数上界七、九から得る四次上界は六、七であり矛盾する。
+$F\equiv0$ では印数上界十一による四次上界 $5+\sigma(11)=9$ が、下界十一と矛盾する。
+これらの層は全母数を覆う。
+原始加群と実余核、原四次代入核と零化イデアルの同定には
+補題\ref{lem:f2-five-one-centre-module-identification}を用いる。
+\end{proof}
