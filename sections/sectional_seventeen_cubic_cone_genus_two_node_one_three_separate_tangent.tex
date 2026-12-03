@@ -1,0 +1,77 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{別固有点が負切断上にある場合の全接空間}
+\label{sec:f2-node-one-three-separate-tangent}
+
+節点 $T=1,(1,3)$ の別固有点型で、$g_{12}\ne0$ とする。
+母線方向の拡大縮小で $g_{12}=1$ とし、$u=g_{11}$, $w=g_{22}$ と書く。
+別固有点が負切断上にある閉部分層 $\lambda=0$ を扱う。
+この境界で高生成元候補点が残っても、原像の接空間から四次余りを制限できる。
+
+\begin{proposition}[負切断像の全接空間]
+\label{prop:f2-node-one-three-separate-full-tangent}
+$r\ne0$、$\alpha,u,w$ の全母数について、原五入力の像の被約閉包
+$\widehat X\subset\mathbb P^4$ は
+\[
+              P_c=[0:0:1:0:0],\qquad T_{P_c}\widehat X=T_{P_c}\mathbb P^4
+\]
+を満たす。すなわち全ての原代入核の式の一次微分は $P_c$ で零である。
+\end{proposition}
+\begin{proof}
+原五入力の第三成分は $f_c=tU^2$ である。
+負切断の一般点で $U=1$, $V=q$ とし、$f_c=t$ で割る。
+$q=0$ の像は $P_c$ であり、残り四つの非斉次座標 $(a,b,d,e)$ の一次係数は
+\[
+ \begin{split}
+ b_a(t)&=t^{-1}-\frac{1+ur^3}{r^2}t+ut^2,\\
+ b_b(t)&=t^2-rt,\qquad b_d(t)=1-t/r,\qquad b_e(t)=0.
+ \end{split}
+\]
+最後の座標は正確に $e=t^2q^2$ である。
+最初の三係数の $t^{-1},t^2,1$ における係数行列は
+\[
+                     \begin{pmatrix}1&0&0\\u&1&0\\0&0&1\end{pmatrix}
+\]
+であり、全母数で独立である。また三係数は全て $t=r$ で零となる。
+
+任意の原代入核の非斉次式 $F(a,b,d,e)$ を取る。
+その定数項は零である。代入後の $q$ の一次係数から、
+$F$ の線型項のうち $a,b,d$ の係数は全て零となる。
+残る線型項を $\ell e$、二次斉次部分を $Q$ とすると、
+$q^2$ の係数は
+\[
+                \ell t^2+Q(b_a(t),b_b(t),b_d(t),0)=0
+\]
+である。$t=r$ を代入すれば $\ell r^2=0$、従って $\ell=0$ となる。
+これは次数や最小生成元に依存しない全関係の議論なので、全接空間の主張を得る。
+\end{proof}
+
+\begin{corollary}[高生成元台が負切断像だけなら一次四次余りは零]
+\label{cor:f2-node-one-three-separate-no-linear-quartic}
+上記の模型が実窓を与え、原生成加群 $\mathsf M$ の三生成元以上の台が
+$\{P_c\}$ に含まれると仮定する。
+実四入力空間を $R_1$、中心方向の補入力を $z$、$S=R[z]$ と書くと
+\[
+             \operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0
+\]
+である。従って命題\ref{prop:finite-quartic-first-jet-bound}では
+高生成元印の個数による損失を零としてよい。
+\end{corollary}
+\begin{proof}
+$Az+B$ をこの共通部分の元とする。
+指定二十印のうち $A(p)\ne0$ となるものがあれば、有限ファイバー上の
+中心座標は単一スカラーとして作用する。
+命題\ref{prop:finite-quartic-high-generator-bound}の証明により、
+その支持点は三生成元以上の台、従って $P_c$ である。
+ところが $Az+B$ の中心方向の微分はこの点で非零となり、前命題に反する。
+ゆえに $A$ は二十印全てで零である。
+三次評価の単射性から $A=0$、整八次支持上の四次零化式の不存在から $B=0$ を得る。
+ここで全原代入核は函数体内の非零原生成加群の零化イデアルに等しい。
+低次関係から三生成元台の上界 $\{P_c\}$ だけが分かれば、この議論には十分である。
+\end{proof}
+
+\paragraph{原係数検証。}
+\path{computations/verify_cubic_cone_genus_two_node_one_three_separate_tangent.py}
+は原五切断を再構成し、一次係数の三次小行列式一、$t=r$ での零評価、
+第四方向の二次係数 $r^2$ を全母数の恒等式として確認する。
+全関係への適用と、四次余りの零化は上の証明による。

@@ -1,6 +1,6 @@
 """Exact generic kernels using python-flint multivariate polynomial gcd.
 
-2026-12-03 / v2. Input coefficients must be polynomials over QQ in the
+2026-12-03 / v3. Input coefficients must be polynomials over QQ in the
 listed parameters. No specialization or cached coefficient rows are read.
 Every reconstructed polynomial kernel vector is checked against the entire
 original operator. Distinguished free coordinates certify generic linear
@@ -163,30 +163,47 @@ def verify_quadratic_identity(frame,powers,pairs,coefficients,context):
 
 
 def polynomial_kernel_flint(matrix,parameters,*,certificate=None,verbose=False,
-                            name='kernel',row_priority=None,native=False):
+                            name='kernel',row_priority=None,native=False,
+                            coefficient_context=None):
     """Return a polynomial row basis of the exact generic right kernel.
 
     By default return a SymPy Matrix. With native=True return
     (list_of_flint_rows, flint_context), which avoids conversion for a
     subsequent polynomial identity check. Parameter restrictions must be
     applied to the ORIGINAL matrix and its parameters before calling this.
+
+    With coefficient_context supplied, matrix is a rectangular list of
+    rows of native fmpq_mpoly coefficients in that context.  This uses the
+    same elimination and original-row verification without a potentially
+    very large native-polynomial/SymPy/native-polynomial round trip.
     """
     start=time.monotonic()
-    matrix=s.Matrix(matrix)
     parameters=tuple(parameters)
     assert parameters,'Use a rational matrix routine when no parameter remains'
-    context=flint.fmpq_mpoly_ctx.get(tuple(str(x) for x in parameters),'lex')
+    if coefficient_context is None:
+        matrix=s.Matrix(matrix)
+        nrows,ncols=matrix.shape
+        context=flint.fmpq_mpoly_ctx.get(tuple(str(x) for x in parameters),'lex')
+        original={i:{j:sympy_to_flint(x,parameters,context)
+                     for j,x in enumerate(row) if x}
+                  for i,row in enumerate(matrix.tolist())}
+    else:
+        context=coefficient_context
+        assert tuple(map(str,context.gens()))==tuple(map(str,parameters))
+        nrows=len(matrix)
+        assert nrows
+        ncols=len(matrix[0])
+        assert all(len(row)==ncols for row in matrix)
+        original={i:{j:x for j,x in enumerate(row) if x}
+                  for i,row in enumerate(matrix)}
     zero=context.constant(0)
     one=context.constant(1)
     Fraction=fraction_class(context)
-    priorities=([0]*matrix.rows if row_priority is None else list(row_priority))
-    assert len(priorities)==matrix.rows
-    original={i:{j:sympy_to_flint(x,parameters,context)
-                 for j,x in enumerate(row) if x}
-              for i,row in enumerate(matrix.tolist())}
+    priorities=([0]*nrows if row_priority is None else list(row_priority))
+    assert len(priorities)==nrows
     original={i:row for i,row in original.items() if row}
     rows={i:{j:Fraction(p) for j,p in row.items()} for i,row in original.items()}
-    columns={j:{i for i,row in rows.items() if j in row} for j in range(matrix.cols)}
+    columns={j:{i for i,row in rows.items() if j in row} for j in range(ncols)}
     columns={j:indices for j,indices in columns.items() if indices}
     pivots=[]
     pairs=[]
@@ -225,7 +242,7 @@ def polynomial_kernel_flint(matrix,parameters,*,certificate=None,verbose=False,
                   'seconds',round(time.monotonic()-start,3),flush=True)
     pivot_columns={j for j,_ in pivots}
     assert len(pivot_columns)==len(pivots)
-    free=[j for j in range(matrix.cols) if j not in pivot_columns]
+    free=[j for j in range(ncols) if j not in pivot_columns]
     answer=[]
     free_values=[]
     for index in free:
@@ -239,7 +256,7 @@ def polynomial_kernel_flint(matrix,parameters,*,certificate=None,verbose=False,
         for value in vector.values():
             denominator*=value.denominator/denominator.gcd(value.denominator)
         row=[vector[j].numerator*(denominator/vector[j].denominator)
-             if j in vector else zero for j in range(matrix.cols)]
+             if j in vector else zero for j in range(ncols)]
         content=zero
         for value in row:content=content.gcd(value)
         assert content
@@ -253,7 +270,7 @@ def polynomial_kernel_flint(matrix,parameters,*,certificate=None,verbose=False,
             assert not value,'Original polynomial kernel identity failed'
         answer.append(row)
         free_values.append(row[index])
-    assert len(answer)+len(pivots)==matrix.cols
+    assert len(answer)+len(pivots)==ncols
     if certificate is not None:
         certificate.update(rank=len(pivots),pivot_pairs=pairs,
             free_columns=free,
@@ -266,4 +283,4 @@ def polynomial_kernel_flint(matrix,parameters,*,certificate=None,verbose=False,
               'seconds',round(time.monotonic()-start,3),flush=True)
     if native:return answer,context
     return (s.Matrix([[flint_to_sympy(x,parameters) for x in row] for row in answer])
-            if answer else s.zeros(0,matrix.cols))
+            if answer else s.zeros(0,ncols))

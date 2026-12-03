@@ -1,0 +1,202 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{節点\texorpdfstring{$(1,3)$}{(1,3)}型の長さ三鎖の全中心排除}
+\label{sec:f2-node-one-three-chain-support}
+
+定理\ref{thm:f2-node-one-three-residue-reduction}と
+補題\ref{lem:f2-node-one-three-fibre-scaling}により、長さ三鎖型では
+\[
+ \beta=1,\qquad r\ne0,\qquad
+ G=\begin{pmatrix}u&k\\v&w\end{pmatrix},\qquad uw-kv=r
+\]
+としてよい。原五切断は
+\begin{equation}\label{eq:f2-node-one-three-chain-inputs}
+ \begin{aligned}
+ f_a&=-U^2+tV^2+u t^2(t-r)UV+v t^4V^2,\\
+ f_b&=t(t-r)(kt-r^{-1})UV+w t^4V^2,\\
+ f_c&=tU^2,\qquad f_d=t^2V^2,\qquad f_e=t^3V^2
+ \end{aligned}
+\end{equation}
+であり、旧核は式\eqref{eq:f2-node-one-three-old-kernel}のままである。
+以下では $u=0$、$k=0$、接合の重固有値を全て保持する。
+
+原一次四列 $L$ と原二次二十四列 $N_2$ の完全枠を使い、
+集合として
+\[
+ \mathcal D_i^{\le2}=\{p\in\mathbb P^4:
+                 \operatorname{rank}[L(p)\mid N_2(p)]\le4-i\}
+\]
+と置く。任意次数を含む原加群の支持 $D_i$ は、この集合に含まれる。
+本節の支持の等式はこの完全低次枠についての集合の等式であり、
+全次数 Fitting イデアルの等式は主張しない。
+
+\begin{proposition}[全母数・全射影境界の支持]
+\label{prop:f2-node-one-three-chain-support}
+$k\ne0$ のとき $\mathcal D_3^{\le2}=\varnothing$ である。
+次の高々五点を考える。
+\begin{equation}\label{eq:f2-node-one-three-chain-five-points}
+ \begin{gathered}
+ P_a=[1:0:0:0:0],\qquad
+ Q_k=[-kr:0:1:0:0],\qquad Q_r=[-r^{-1}:0:1:0:0],\\
+ [u/k:1:c:0:0],\qquad k^3r c^2-ku c+r^2=0.
+ \end{gathered}
+\end{equation}
+$u\ne0$ では $\mathcal D_2^{\le2}$ はこの集合に等しい。
+$u=0$ では、この集合に直線
+\begin{equation}\label{eq:f2-node-one-three-chain-extra-line}
+ L=\{a+kr c=(k^2r^2-k^{-2})e,\quad
+                         b=w e/(kr),\quad d=kr e\}
+\end{equation}
+を加えた集合に等しい。$L$ の $e=0$ における点は $Q_k$ である。
+
+$k=0$ のときは $u\ne0$, $w=r/u$ であり、
+\begin{equation}\label{eq:f2-node-one-three-chain-triangular-support}
+ \mathcal D_2^{\le2}=\{b=d=e=0\},\qquad
+ \mathcal D_3^{\le2}=
+       \{[u^2:0:r^2:0:0],\ [-1:0:r:0:0]\}
+\end{equation}
+である。右辺の二点は $r+u^2=0$ のとき一致する。
+この場合も支持の表示は有効であり、その一点では $L$ と $N_2$ の全成分が零となる。
+\end{proposition}
+
+\begin{proof}[完全枠と三生成台]
+原作用素から得た完全な四・二十四枠を使う。
+$k\ne0$ では $v=(uw-r)/k$ のチャート、$k=0$ では $u\ne0$ のチャートで構成する。
+いずれも原小行列式と全自由座標は許容母数の単元である。
+従って一般点の枠の特殊化を完全枠と仮定する手順はない。
+行・列番号は零から数え、全列は $[L\mid N_2]$ の順とする。
+両チャートの一次枠には共通して
+\[
+ L_1=\begin{pmatrix}(d-ekr)/r\\0\\b\\-ew\end{pmatrix},\quad
+ L_2=\begin{pmatrix}eu/r\\-er\\-ck+d(k+r)\\-ak+bu\end{pmatrix},\quad
+ L_3=\begin{pmatrix}0\\0\\-e\\d\end{pmatrix}
+\]
+がある。
+
+まず $k\ne0$ とする。$L$ の原二次小行列式を順に使うと、階数一以下の条件は
+\[
+       re^2=0,\qquad d^2/r=0,\qquad-b^2/r=0,\qquad-c^2k^2/r=0
+\]
+を強制する。後の式はそれ以前の変数を零としてから読む。
+従って候補は $P_a$ だけである。
+この点の行 $2,3$、全列 $2,22$ の小行列式は $k^4/r$ であり、単元である。
+ゆえに $\mathcal D_3^{\le2}=\varnothing$ である。
+\end{proof}
+
+\begin{proof}[$k\ne0$ の $e\ne0$ と $d\ne0$]
+$e=1$ とする。行 $1,2$、全列 $2,3$ の小行列式は $r$ なので、
+この二行を消去して残る行 $0,3$ を $S$ とする。
+全列 $1$ の成分は
+\[
+                      S_{0,1}=(d-kr)/r,\qquad S_{1,1}=bd-w
+\]
+である。従って $d=kr$, $b=w/(kr)$ が必要である。
+この代入後、最後の原二次列は
+\[
+ \begin{split}
+ S_{0,27}&=-ku/r,\\
+ S_{1,27}&=-\{-ak^2r-ck^3r^2+k^4r^3-r+uw\}/r.
+ \end{split}
+\]
+ゆえに $u=0$ と
+\[
+                       a=-kr c+k^2r^2-k^{-2}
+\]
+を強制する。この代入で全二十八列の Schur 成分が恒等的に零となるので、
+$e\ne0$ の台は式\eqref{eq:f2-node-one-three-chain-extra-line}のアフィン部分そのものである。
+
+次に $e=0,d=1$ とする。行 $0,3$、全列 $1,3$ の小行列式は $1/r$ である。
+その Schur 消去の第二残行・全列 $27$ は一なので、台は空である。
+\end{proof}
+
+\begin{proof}[$k\ne0$ の残る全射影境界]
+$e=d=0,b=1$ では、行 $0,2$、全列 $0,1$ の小行列式が $-1/r$ である。
+消去後の第二残行・全列 $2$ は $-ak+u$ なので $a=u/k$ を得る。
+この代入後、全列 $22$ は
+\[
+                         \frac{k^3r c^2-ku c+r^2}{r^2}
+\]
+であり、全ての残行成分は分子の倍数となる。
+商の分母は $r,k$ の冪だけである。
+したがってこのチャートの支持は、式\eqref{eq:f2-node-one-three-chain-five-points}の二次式の根で尽くされる。
+最高次係数 $k^3r$ は単元であり、重根も保持している。
+
+$e=d=b=0,c=1$ では、行 $1,2$、全列 $0,2$ の小行列式が $-k^2/r$ である。
+消去後の第一残行は零、第二残行の全列 $22$ は
+\[
+                          \frac{k^2}{r^2}(a+kr)(ar+1)^2
+\]
+であり、他の全成分も $(a+kr)(ar+1)^2$ の倍数である。
+ここから $Q_k,Q_r$ を得る。両者が一致する $kr^2=1$ も除かない。
+最後の $e=d=b=c=0$ は $P_a$ であり、その全低次枠の上二行は零、階数は二である。
+これで射影空間の全チャートを覆った。
+
+$u=0$ の追加直線を $c$ で表すと、方向ベクトルは
+$(-kr,0,1,0,0)$ である。その無限遠点は既に数えた $Q_k$ であり、
+新しい境界点を一つ加算する必要はない。
+\end{proof}
+
+\begin{proof}[$k=0$ の全支持]
+$uw=r$ より $u,w$ は単元である。
+$e=1$ では同じ単元 Schur 消去の全列 $1$ から $d=0$ が従うが、
+もう一成分は $-r/u$ となるので空である。
+$e=0,d=1$ では $L$ の行 $0,1,3$、列 $0,1,3$ の小行列式が $1/r$、
+$e=d=0,b=1$ では行 $0,2,3$、列 $0,1,2$ の小行列式が $-u/r$ である。
+従っていずれも階数三以上である。
+
+残る直線 $b=d=e=0$ 上では、全低次枠の上二行は零となる。
+下二行の非零列は、全列 $0,4,7,17$ の次の四列だけである。
+$P=ar+c$, $Q=ar^2-cu^2$ と置けば
+\[
+ \begin{pmatrix}
+ a+c/u^2+2c/r&-P^2/r&-c(aru^2+cr+2cu^2)/u^2&cQ/r^2\\
+ a/u^2-c/r^2&0&-cQ/(ru^2)&aQ/r^2
+ \end{pmatrix}.
+\]
+従ってこの直線全体が $\mathcal D_2^{\le2}$ である。
+第一・第二列の行列式は $P^2Q/(r^3u^2)$、他の全二次小行列式も $P^2Q$ の倍数であり、
+商の分母は $r,u$ の冪だけである。
+よって階数一以下の台は $P Q=0$ で、式\eqref{eq:f2-node-one-three-chain-triangular-support}の二点を得る。
+$r+u^2=0$ では二点が一致し、表示行列も零となる。
+この母数を割る操作は使っていない。
+\end{proof}
+
+\begin{theorem}[長さ三鎖型の全母数・全中心排除]
+\label{thm:f2-node-one-three-chain-all-centres-excluded}
+節点 $T=1,(1,3)$ 型の長さ三鎖配置は、
+全接合・全二重中心母数・全四入力中心にわたり、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+\end{theorem}
+\begin{proof}
+実窓が存在すると仮定し、前節の原双対条件と母線拡大によって本節の模型へ帰着する。
+原加群の同定と命題\ref{prop:finite-quartic-first-jet-bound}から
+\[
+                         \dim I_4\le5+m_3+\sigma(m_2)
+\]
+を使える。$m_i$ は指定二十印のうち $D_i$ の中心射影に属するものの個数である。
+$m\le5$ なら $\sigma(m)=0$、$6\le m\le8$ なら $\sigma(m)=1$ である。
+
+$k\ne0,u\ne0$ のときは $D_3=\varnothing$、$m_2\le5$ である。
+定理\ref{thm:f2-node-one-three-dependent-five-quartics}の
+Jacobian 従属な五次元四次部分空間と
+系\ref{cor:finite-dependent-five-quartics-obstruction}により矛盾する。
+
+$k\ne0,u=0$ のときは $D_3=\varnothing$ であり、支持は一直線と四点以下で覆われる。
+入力直線上には高々三印なので $m_2\le7$、四次上界は六以下である。
+命題\ref{prop:f2-node-one-three-triangular-quartic-bounds}はこの閉層で
+原四次核の一様下界八を与えるので、矛盾する。
+
+$k=0$ のときは $m_2\le3$, $m_3\le2$ であり、四次上界は七以下である。
+同じ命題の下三角長さ三鎖族における一様下界八と矛盾する。
+合流点 $r+u^2=0$ は印数を増やさず、この比較にも含まれる。
+以上の三場合は全可逆接合を覆う。
+\end{proof}
+
+\paragraph{再現と確実性。}
+\path{computations/verify_cubic_cone_genus_two_node_one_three_chain_support.py}
+は、共通の原作用素 verifier から完全な一次・二次枠を fresh に再構成し、
+全ての単元小行列式、Schur 成分、全列の可除性、追加直線の無限遠点、
+下三角の二点合流を厳密に検算する。
+保存済みの探索用枠や数値標本は使わない。
+四次下界と従属五次元部分空間はそれぞれ引用した独立命題による。
+その一般点の四次核枠が、特殊化後も基底であるとは仮定しない。

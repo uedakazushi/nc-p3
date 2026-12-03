@@ -1,0 +1,71 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{節点一対三中心型の二次関係全枠}
+\label{sec:f2-node-one-three-quadratic-relations}
+
+命題\ref{prop:f2-node-one-three-five-sections}の二近接型に対し、
+二重中心の二次鉛筆を $\langle U^2,V^2\rangle$ とし、接合条件を
+\[
+ \det G=\begin{cases}-r&\texttt{separate},\\r/\beta&\texttt{chain}\end{cases}
+\]
+とする。本節はこれらを課した原切断模型についての線型代数を証明する。
+$r\ne0$、\texttt{chain} では $\beta\ne0$ とし、
+\texttt{separate} の $\alpha,\lambda$ は零を含む任意の値を取る。
+
+$G$ の第一行は零でないので、$g_{11}\ne0$ と $g_{12}\ne0$ の二チャートが全接合を覆う。
+それぞれ
+\[
+       g_{22}=\frac{\det G+g_{12}g_{21}}{g_{11}},\qquad
+       g_{21}=\frac{g_{11}g_{22}-\det G}{g_{12}}
+\]
+を原入力へ代入する。一般関係行列への代入だけで済ませず、
+以下では代入後の原積作用素を再構成する。
+
+\begin{proposition}[全特殊化で完全な二十四二次関係]
+\label{prop:f2-node-one-three-uniform-quadratic-relations}
+上の全四チャートで、六十個の原積
+\[
+                    \kappa_i f_jf_k\qquad
+                  (0\le i\le3,\ 0\le j\le k\le4)
+\]
+の係数作用素は正確に階数三十六であり、二次核は二十四次元である。
+原作用素の固定小行列式として、次の単元を選べる。
+\[
+ \begin{array}{c|c|c|c}
+ \text{近接型}&\text{接合チャート}&\text{作用素の大きさ}&36\text{ 次小行列式}\\\hline
+ \texttt{separate}&g_{11}\ne0&48\times60&-g_{11}^{74}r^{157}\\
+ \texttt{separate}&g_{12}\ne0&48\times60&g_{12}^{78}r^{149}\\
+ \texttt{chain}&g_{11}\ne0&45\times60&-\beta^{76}g_{11}^{74}r^{85}\\
+ \texttt{chain}&g_{12}\ne0&45\times60&-\beta^{78}g_{12}^{76}r^{85}
+ \end{array}
+\]
+原全行を零化する二十四本の多項式枠を取り、その固有自由座標も全て
+$r,g_{11}$、$r,g_{12}$、またはこれらと $\beta$ の積の非零定数倍にできる。
+従ってこの枠は、各チャートの全特殊化で完全である。
+\end{proposition}
+\begin{proof}
+六十積の全 $t,U,V$ 係数を並べ、共通分母を払う。
+その分母は \texttt{separate} で $g_{11}^2r^4$ または $g_{12}^2r^4$、
+\texttt{chain} で $\beta^2g_{11}^2r^2$ または $\beta^2g_{12}^2r^2$ である。
+固定した三十六個の原ピボットを順に用いると、残りの全行が恒等的に零となり、
+選択した原小行列式は表の値となる。
+自由な二十四列を順に一とした逆代入から核枠を作り、
+各行の分母と内容を処理した後、全原行への積が零であることを検査する。
+固有自由座標は許容母数環の単元であるから、全許容特殊化において独立性を保つ。
+これで階数の上下界と全核性を同時に得る。
+\end{proof}
+
+命題\ref{prop:f2-node-one-three-uniform-linear-relations}の完全一次枠を、
+同じ許容代入によって本節の母数環へ移せる。
+従って完全な評価行列 $[L\mid N_2]$ を全域で構成でき、
+その階数条件は次数二以下の関係による生成元数を正確に測る。
+任意の原模型について全次数の関係が低次関係で生成されるとは、ここでは主張しない。
+
+再現コード
+\path{computations/verify_cubic_cone_genus_two_node_one_three_quadratic_relations.py}
+は各原作用素、固定ピボット、全核恒等式、自由座標の単元性を毎回再構成する。
+関数 \texttt{relations} は原二次作用素と完全枠を返し、
+\texttt{construct\_frames} は同じ原入力に対する $L,N_2$ を併せて返す。
+実行は \texttt{python} と
+\path{computations/verify_cubic_cone_genus_two_node_one_three_quadratic_relations.py}
+を一つのコマンドとして用いる。
