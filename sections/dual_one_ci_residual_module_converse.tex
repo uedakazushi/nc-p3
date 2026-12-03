@@ -1,0 +1,110 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{一つの可換完全交叉辺の残余加群による有限 Frobenius 判定}
+\begin{theorem}\label{thm:one-ci-residual-module-converse}
+$A=\operatorname{Sym}U/(L)$ を四変数・四二次式の Artin 完全交叉とする。
+三次数だけを持つ次数付き $A$ 加群 $T=(T_0,T_1,T_2)=(V,M,Z^*)$ を取り、
+次元を順に $(4,6,4)$ とする。反転次数双対を $\check T_j=T_{2-j}^*$ と書く。
+$T,\check T$ はともに始点生成で $A$ 上の関係が次数一で生成されるとし、
+二回乗法 $\rho:A_2\to\operatorname{Hom}(V,Z^*)$ は単射とする。
+$K_T=\ker(U\otimes V\to M)$ とおいて
+\[
+ \Xi_T:\operatorname{Hom}(U,A_2)\longrightarrow\operatorname{Hom}(K_T,Z^*),
+ \qquad
+ \Xi_T(B)\Big(\sum_j u_j\otimes v_j\Big)=\sum_j\rho(B(u_j))v_j
+\]
+を作り、$\check T$ についても同様に定める。
+この $(A,T)$ が指定位置に可換完全交叉辺を持つ残余枝 $T_3=0$ の
+標準有限 Frobenius 四窓を与える必要十分条件は
+\[
+       \operatorname{rank}\Xi_T=\operatorname{rank}\Xi_{\check T}=20,
+       \qquad \operatorname{End}_A(T)_0=k
+\]
+である。各行列は $40\times24$ であり、この三条件は上記の加群族で開条件である。
+指定位置を保つ窓の添字保持同型は、次数付き代数同型 $A\simeq A'$ と
+それに沿う次数付き加群同型 $T\simeq T'$ の存在と同値である。
+ここで判定するのは有限双対の Frobenius 性であり、全次数の Koszul 性は別に課す。
+\end{theorem}
+\begin{proof}
+$w(u,u',v,z)=\langle\rho(uu')v,z\rangle$ とし、以前と同じく $R_i$ を相補二位置からの縮約像とする。
+$T$ の始点生成性と $\check T$ の始点生成性により、一回乗法は
+$U\otimes V\twoheadrightarrow M\hookrightarrow U^*\otimes Z^*$ と分解し、
+後者は $m\mapsto(u\mapsto um)$ である。従って $12|30$ の階数は六、
+$R_1=K_T^\perp$。$\rho$ の単射性により $01|23$ も階数六で、
+$R_0=A_2^*\subset\operatorname{Sym}^2U^*$、$R_2=\rho(A_2)$ である。
+両端の一因子階数は両向きの生成性から四であり、
+$U$ 方向の一因子核列 $u$ があれば $uU=0$ となるので、
+$A$ の次数一に socle がないことから $u=0$ である。
+
+$T$ の線型表示で $(R_0\otimes V^*)\cap(U^*\otimes R_1)=T_2^*=Z$ となり、
+$\check T$ の表示が逆順の同じ三次交差を与える。
+一方、$U^*\otimes R_2$ の元は一意に $B:U\to A_2$ で表され、
+それが $R_1\otimes Z^*$ に属する条件は $K_T$ での消滅、すなわち $\Xi_T(B)=0$ である。
+従って第三の三次交差は $\ker\Xi_T$、第四は逆順で $\ker\Xi_{\check T}$ となる。
+各核は $u\mapsto hu$ ($h\in U$) の四空間を含む。これで両階数二十は、
+全四三次交差が各々 $w$ の一因子縮約で尽きる条件と同値である。
+
+以下この条件を課す。各四次交差は、最初の三次交差と最後の三次交差の両条件を課した空間である。
+従ってその元は $w$ の始端だけに作用素を掛けたものと、終端だけに作用素を掛けたものが
+等しくなる共通テンソルである。一因子階数四から両作用素とも一意である。
+端が $U$ と $V$ または $Z$ なら、$U$ でない端の作用を施しても二つの $U$ の対称性は残る。
+従って $U$ 端の作用素 $P$ は $(Pu)u'=u(Pu')$ を $A_2$ 内で満たす。
+完全交叉の trace の中心の補題\ref{lem:ci-tensor-centroid-scalar}により $P$ はスカラーである。
+両端が $U,U$ なら、端作用素 $P,Q$ について $(Pu)v=u(Qv)$ が $A_2$ 内で成り立つ。
+さらに $s\in U$ を掛けて左辺の $v,s$ を交換すると
+$u(sQv-vQs)=0$ が全ての $u$ で成立する。次数二に socle がないため $sQv=vQs$、
+再び $Q$ はスカラーで、$P$ も同じスカラーである。
+
+最後の端対 $V,Z$ での条件は、$F\in\operatorname{End}(V)$ と
+$G\in\operatorname{End}(Z^*)$ に対する $\rho(a)F=G\rho(a)$ ($a\in A_2$) である。
+これはちょうど $T$ の次数零自己準同型を与える。実際 $\sum u_jv_j=0$ なら
+$\sum u_jFv_j$ は全ての $U$ で消え、$M\hookrightarrow U^*\otimes Z^*$ からそれ自身が零である。
+そこで $F$ は中間作用を誘導し、始点生成性から一意で、終端では $G$ に等しい。
+従って四つの四次交差がすべて一次元であることは Schur 条件一つと同値になる。
+定理\ref{thm:frobenius-tensor-reconstruction}から有限 Frobenius 窓を得る。
+その一辺の加群表示は与えた $T$ 自身である。逆に実窓からの両向きの線型表示と
+Schur 条件は系\ref{cor:one-ci-edge-residual-schur}により、残りの条件は上の三次交差計算による。
+階数は常に二十以下で、自己準同型空間は常に恒等写像を含むので、上半連続性から開性が従う。
+指定位置での同型条件は命題\ref{prop:one-ci-edge-isomorphism-specialization}による。
+\end{proof}
+\begin{corollary}\label{cor:one-ci-square-zero-colour-obstruction}
+$A=\Bbbk[x_1,x_2,x_3,x_4]/(x_1^2,x_2^2,x_3^2,x_4^2)$ とする。
+上の残余枝で有限 Frobenius 条件を満たす $T$ は、
+$\deg x_i=e_i$ に対する $\Gamma=(\mathbb Z/2)^4$ 次数を持たない。
+さらに $\operatorname{Ext}^1_A(T,T)_0\ne0$ である。
+\end{corollary}
+\begin{proof}
+そのような次数があれば $Z=T_2^*$ には双対次数を入れ、四線型形式 $w$ は総次数零に支えを持つ。
+$\mu(g,h)=(-1)^{\sum_{i>j}g_i h_j}$ を用い、矢の順序のまま
+$a_g\star b_h=\mu(g,h)a_g b_h$ と置く。色 $g_0,\ldots,g_{d-1}$ の語の倍率は
+$\prod_{i<j}\mu(g_i,g_j)$ であり、同じ色の斉次関係を含む語は一括して同じ前後因子を受ける。
+したがって二次表示の商の各次数は同次元である。相補次数の積対合は
+色 $g,-g$ のブロックごとに $\mu(g,-g)$ 倍されるので、引き続き完全である。
+総次数零の語の積の係数は巡回回転で不変である。実際、最初の色 $g$ を末尾へ送るときに比べる
+二係数は $\mu(g,-g)=\mu(-g,g)$ である。従って捩った窓も標準有限 Frobenius である。
+最初の二位置の積は交代となり、$A^\mu=\bigwedge U$。
+系\ref{cor:one-negative-frobenius-recognition}により捩った窓は体積形式の四窓となる。
+最初の二位置をともに標準外積へ移す二変換の差 $P$ は
+$x\wedge Px=0$ を全 $x$ で満たすのでスカラーである。
+この同定のもとで次辺の一次関係は外積 $U\otimes U\to\bigwedge^2U$ の核となる。
+よってそれが与える始点生成加群は外積代数の正次数イデアルを一つ移したもので、次数三は一次元。
+他方、左加群の捩りを $a_g\star m_h=\mu(g,h)a_gm_h$ と置くと、
+捩りは自由加群の斉次生成元・斉次関係の次数を保つので $T^\mu$ はその次辺で線型表示される。
+実際 $u,u',v,z$ の色を $g,h,i,j$ とすれば、$\langle u\star(u'\star v),z\rangle$ の倍率は
+$\mu(h,i)\mu(g,h+i)$、四線型形式側はこれに $\mu(g+h+i,j)=\mu(-j,j)$ を掛ける。
+差は最後の因子の対角基底変換に吸収される。捩りでは $T_3=0$ が保たれるから矛盾する。
+
+$A$ の文字を独立に拡大縮小する四次元トーラスが $T$ の加群同型類を固定すれば、
+$X_{i,j}:T_j\to T_{j+1}$ を $x_i$ の作用として、
+$G_{j+1}X_{i,j}G_j^{-1}=t_iX_{i,j}$ を満たす $(t,(G_j))$ は
+同トーラスへ全射する線型代数群をなす。
+その核は Schur 条件によりスカラーの $\mathbb G_m$ である。恒等成分も全射であり、
+これはトーラスのトーラスによる拡大なのでトーラスである。
+実際、可解な恒等成分のユニポテント根基は商で消えてスカラー核に入り、自明となる。
+核が連結なので指標格子の完全列が分裂し、持上げが得られる。そのウェイト分解を
+法二で読めば前半で排除した次数になる。従って文字トーラス方向の全てを次数別基底変更だけで吸収できない。
+標数零では基底変更群と文字トーラスの積の軌道が分離的で、基底変更だけの軌道より次元が大きい。
+よってある $c=(c_i)$ に対して無限小変形 $X_{i,j}\mapsto(1+\epsilon c_i)X_{i,j}$ は
+基底変更の微分ではない。$\epsilon^2=0$ としてこの加群を $A$ に制限し、
+$\epsilon$ 倍部分とその商を $T$ と同一視して得る自己拡大が分裂すれば、
+その切断は無限小基底変更を与える。従ってこの拡大は次数零の非零類である。
+\end{proof}

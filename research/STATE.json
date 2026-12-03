@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1398,
+  "version": 1399,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17435,6 +17435,22 @@
         "computations/verify_octic_double_defect_quartic.py",
         "computations/verify_octic_double_defect_link_quartic.py"
       ]
+    },
+    {
+      "id": "one_ci_residual_three_layer_module_frobenius_converse",
+      "statement": "For a designated symmetric CI edge, a residual three-layer module with bilateral linear presentations and faithful degree-two action reconstructs a finite standard Frobenius window exactly when two explicit 40-by-24 matrices have rank 20 and its degree-zero endomorphisms are scalars. Pair isomorphisms are exactly index-preserving window isomorphisms. For the square-zero coordinate CI, no residual module has the compatible coordinate parity grading, and every such module has nonzero fixed-algebra degree-zero self-Ext in degree one. Full Koszul recognition remains open here.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_residual_module_converse.tex",
+      "verification": []
+    },
+    {
+      "id": "double_defect_twenty_marks_entire_input_exclusion",
+      "statement": "In the proper genus-two double-defect component the rank-one Fitting scheme of every symmetric presentation coincides away from the input line. At least sixteen of the required twenty cubic-interpolating marks must lie there. All quartic two-minors collected over all presentations must therefore span at most nineteen dimensions. A rational octic violates this bound, excluding every parameter over it, and the same holds on a dense open of ordered disjoint-pair double-defect inputs.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_double_defect_fixed_marks.tex",
+      "verification": [
+        "computations/verify_octic_double_defect_twenty_marks.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17682,17 +17698,19 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "aa66e638e8a0039c8d6a70f78578e7cb4289ab40",
+  "reviewed_source_commit": "aa9373fed608c824c26f709c499609bed6f52610",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "double_defect_quartic_exceptions_and_mark_test",
+    "status": "fixed_marks_and_residual_ci_converse",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Impose the twenty cubic-interpolating marks on the explicitly reconstructed universal old matrices in the double-defect family, especially special parameters surviving on a fixed octic; distinguish determinant presentations from full-window realizations. Apply the input-only proper bounds to other genus-two and infinitely near configurations. Continue independent general AS recognition for the one-symmetric-CI-edge residual and the genus-three tangent locus, and prove global coverage, cross-branch isomorphisms, periods and specialization.",
+    "immediate_next_action": "For double-defect special inputs, analyze the residual pencil of plane quartics and bound the fixed off-line Fitting locus on its smooth and reducible fibres. Compare with other proper and infinitely near genus-two configurations. Determine existence and all-degree regularity of residual CI modules using the new exact finite rank tests, pursue general coverage, branch and cross-branch isomorphism, periods and specializations.",
     "read_first": [
+      "sections/dual_one_ci_residual_module_converse.tex",
+      "sections/octic_double_defect_fixed_marks.tex",
       "sections/octic_double_defect_symmetric_pencil.tex",
       "sections/octic_genus_two_proper_inverse_centres.tex",
       "sections/octic_genus_two_intrinsic_proper_models.tex",
@@ -17735,7 +17753,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "For the double-defect genus-two proper model, global finite duality identifies the comparison quotient with a trivial bundle of rank four on the input line, carrying a constant perfect symmetric form. Its isotropic ruling gives pairwise nonisomorphic self-dual ACM sheaves on the fixed octic. A degree-four determinant recognizes genuine symmetric octic presentations; at its roots the 100-column symmetric test has rank 99, 97 or 94 according to multiplication corank 1, 2 or 3 and every surviving relation is singular. The two ramification parameters fail the external old-centre condition. An equivalent four-by-four linear pencil yields all quartic multiplicities and excludes the full rectangular configuration. These conclusions require the specified input model but no reference realization by an AS window. In an explicit rational integral input octic the linking form and the symmetric presentation with ten independent entries were computed over the rationals; the four distinct exceptional parameters satisfy the irreducible equation 3t^4+20t^3-32t^2-108t+64=0. A separate octic uses hypersurface residues and a good prime to check transversality independently. These are examples of determinantal input geometry, not of complete regular windows. For the first fixed octic the unique symmetric matrix at t=1 has precisely 20 independent quartic two-by-two minors over the rationals, whereas the twenty marks allow at most 15. Thus at most finitely many parameter values can realize this octic as a window.",
+    "state_of_claim": "For a designated symmetric CI edge, a residual three-layer module with bilateral linear presentations and faithful degree-two action reconstructs a finite standard Frobenius window exactly when two explicit 40-by-24 matrices have rank 20 and its degree-zero endomorphisms are scalars. Pair isomorphisms are exactly index-preserving window isomorphisms. For the square-zero coordinate CI, no residual module has the compatible coordinate parity grading, and every such module has nonzero fixed-algebra degree-zero self-Ext in degree one. Full Koszul recognition remains open here. In the proper genus-two double-defect component the rank-one Fitting scheme of every symmetric presentation coincides away from the input line. At least sixteen of the required twenty cubic-interpolating marks must lie there. All quartic two-minors collected over all presentations must therefore span at most nineteen dimensions. A rational octic violates this bound, excluding every parameter over it, and the same holds on a dense open of ordered disjoint-pair double-defect inputs.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [

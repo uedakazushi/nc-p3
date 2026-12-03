@@ -438,3 +438,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [固有六中心での旧中心の逆算と二重ジェット](../sections/octic_genus_two_proper_inverse_centres.tex)、[入力八次からの模型復元・逆行列の個数上界](../sections/octic_genus_two_intrinsic_proper_models.tex)。
 
 [二重退化母線から自己双対層を復元する四行一次鉛筆、対称二次表示の四次例外式と有理標本](../sections/octic_double_defect_symmetric_pencil.tex)。
+
+[種数二の二重退化八次の固定印による全母数排除](../sections/octic_double_defect_fixed_marks.tex)。[三層加群による有限 Frobenius 判定と座標平方零の符号次数障害](../sections/dual_one_ci_residual_module_converse.tex)。
