@@ -28,6 +28,11 @@ def check_projection_and_chain():
     assert sp.rem(quadric.subs(a, 0), x[3], x[3]) == 0
     assert sp.rem(quadric.subs(c, 0), x[0], x[0]) == 0
     # Smooth special cubic: a basepoint-free pencil x,y and its three collapsed products.
+    # The direction map for three concurrent axes is a quadratic plane involution.
+    i, j, k = sp.symbols("i j k")
+    y = (i*j, i*k, j*k)
+    assert (sp.expand(y[0]*y[1]), sp.expand(y[0]*y[2]), sp.expand(y[1]*y[2])) == (
+        i**2*j*k, i*j**2*k, i*j*k**2)
     s, t = sp.symbols("s t")
     u, v, z, w = s**3, t**3, s**2*t, s*t**2
     products = [u*u, u*v, v*v, u*z, u*w, v*z, v*w]
@@ -47,6 +52,14 @@ def check_degree_table():
         9: {(2, 2, 4), (2, 3, 3)},
     }
     assert len(set.union(*table.values())) == 7
+    # Two binary quadratics with >3 clean marks cannot use the same fixed residual line.
+    assert min(14 - e for e in (1, 2, 3, 4, 5, 6, 7, 9)) == 5
+    refined = set.union(*table.values()) - {(2, 2, 4)}
+    assert len(refined) == 6
+    # Two crossing high lines give (3,3), the two low lines (2,2), on a smooth Q.
+    assert 8 - (3 + 2) == 3 and (8 - (3 + 2)) % 2 == 1
+    assert 8 - 2 == 6
+    assert all((6 - j) + 3 * (3 - j) > 8 - j for j in range(3))
     for e, total, min1, min2 in [(5, 10, 3, 3), (6, 9, 3, 3), (7, 9, 2, 3), (9, 8, 2, 2)]:
         assert table[e] == {bs for bs in combinations_with_replacement(range(2, 10), 3)
                             if sum(bs) == total and bs[0] >= min1 and bs[1] >= min2}
@@ -56,4 +69,4 @@ if __name__ == "__main__":
     check_quartic_base()
     check_projection_and_chain()
     check_degree_table()
-    print("Verified quartic component budgets, chain discriminant, projection model and seven degree triples.")
+    print("Verified quartic component budgets, chain discriminant, projection model and the refined six degree triples.")

@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1374,
+  "version": 1375,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16810,6 +16810,33 @@
       "verification": [
         "scripts/check_adjacent_ruling_regularity.py"
       ]
+    },
+    {
+      "id": "trigonal_fixed_secant_and_chain_only",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the generally twisted-cubic genus-three row, two degree-two relations would force every finite length-three mark onto the fixed residual line, impossible with at least five marks. Thus at e=9 only (2,3,3) remains. Six necessary triples remain overall. At e=7 the degree-two option (2,3,4) requires a three-dimensional coefficient space based on a chain of three lines. In both concurrent configurations projection from the common vertex has degree two; the sextuple vertex and three marked points on each line force all three lines to be triple via the second polar forms, contrary to the rank-one curve bound.",
+      "proof": "sections/trigonal_horizontal_mark_exclusion.tex",
+      "verification": [
+        "computations/verify_trigonal_horizontal_mark_exclusion.py"
+      ]
+    },
+    {
+      "id": "finite_slice_contact_compatibility",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four finite rank-one slices in a four-finite marked completion the two endpoint determinants give the same principal ideal on each shared slice. The four resulting contact schemes are isomorphic. Their local embedding dimensions obey max(eQ+eF-2,eQ-1,eF-1)<=eD<=min(eQ,eF). Exact rational examples exclude completions even with finite tested edges and equal support, length and algebra type of the adjacent contacts: their ideals in a square-zero planar triple can be (s) and (t).",
+      "proof": "sections/finite_slice_contact_compatibility.tex",
+      "verification": [
+        "computations/verify_finite_slice_contact_compatibility.py"
+      ]
+    },
+    {
+      "id": "finite_marked_hilbert_contact",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four-finite standard Frobenius windows with all middle supports four and opposite rank at least eleven, the sum of the local Hilbert function maxima over the off-diagonal Ext-neighbours of any geometric point is at most three, including windows without a simple point. At an off-diagonal incidence the contact ideal in the local point ring is principal. A point of peak at least four is isolated in this Ext graph, has peak exactly four and length at least sixteen, and is unique if present.",
+      "proof": "sections/finite_marked_hilbert_contact.tex",
+      "verification": [
+        "computations/verify_finite_marked_hilbert_contact.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17057,28 +17084,27 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "80532f752dec21eac9e5d83b77d716d89b67c0bc",
+  "reviewed_source_commit": "1461e6e54e9234651091e815a9668259e56ef5bf",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "seven_genus_three_degree_triples_and_all_degree_single_ruling_recognition",
+    "status": "six_genus_three_degree_triples_and_intrinsic_high_rank_point_graph_bound",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the genus-three generally twisted-cubic row the only degree-two triples now occur at e=7 or 9. At e=7 test (2,3,4) by the nine compulsory coefficient-base marks, the two special conic comparison lines and contracted vertical fibres. At e=9 analyze (2,2,4),(2,3,3) with three simple plane conic projections, using the scheme-level quotient killed by each uniformizer and the old discrepancy line; for pure cubic projections compare relative binary cubics and quartic remainders. For simple-mark all-middle-four candidates left outside finite recognition, analyze the four finite Segre sections of length at most three and their transported local determinantal ideals. Keep the other F1 rows, quadratic kernels, global coverage, isomorphism and specialization obligations open.",
+    "immediate_next_action": "For (2,3,3) at e=9 use the binary resultant of the degree-two relation and a pencil in the two degree-three relations; determine the degree-(2,2) residual and its discriminant and distinguish a global syzygy from an octic determinant. At e=7 test (2,3,4) with its chain of three lines using its two unmarked junctions and the middle rank-one line; pencil and concurrent cases are excluded. For high-rank finite windows compare the common contact ideals on small slices and investigate purity beyond the point modules; the weighted Ext bound alone is necessary. Also maintain the other F1 rows, quadratic kernels, all-window coverage and equivalences.",
     "read_first": [
       "sections/trigonal_horizontal_mark_exclusion.tex",
+      "sections/finite_slice_contact_compatibility.tex",
+      "sections/finite_marked_hilbert_contact.tex",
       "sections/adjacent_ruling_regularity.tex",
-      "sections/finite_ten_mark_quadrics.tex",
-      "sections/trigonal_quadratic_mark_conditions.tex",
-      "sections/finite_adjacent_rank_one_sections.tex",
-      "sections/finite_rank_ten_full_regularity.tex"
+      "sections/trigonal_relative_hilbert_burch.tex"
     ],
     "known_obstruction": "Degree profiles are necessary only, including the seven triples. The rank-ten bundle test requires opposite symmetry, and four small single slices alone currently give no all-degree recognition. Whole-window coverage and classification remain open.",
-    "state_of_claim": "In the reduced four-finite integral opposite octic transverse-17 chart the cubic kernel is confined to the noncone numerical profiles (2,2),(3,2),(3,3). On the generally twisted-cubic genus-three F1 branch, across all evaluation degenerations only seven necessary quadratic-base degree triples remain: (2,2,4),(2,3,3),(2,3,4),(3,3,3),(3,3,4),(3,3,5),(3,4,4). At e=5 only (3,3,4) survives because horizontal marked contractions exclude both a pencil and three independent quadratic coefficients. The old discrepancy line and the rank-one degree bound give fixed degree at most eleven on a reduced quartic pencil base. A local simple-projection comparison excludes degree one even for three conic images. At e=6 only (3,3,3) survives: both images must be plane conics and the order-two local loss must be three. At e=7 at least nine inputs kill all coefficients of any degree-two relation, excluding two simultaneous relations. None of these conditions establishes existence. In any four-finite standard Frobenius candidate with a simple mark and all middle supports four, a positive-dimensional single marked Segre section forces opposite symmetry and finite all-degree AS recognition. Two neighboring reduced rulings cannot coexist: their intersection has length at most two but the edge requires a contact divisor of length at least three. The opposite rank is then at most ten. At rank ten both normalized tangent spaces must contain a rank-ten alternating form; the two-instanton bundle criterion is necessary and sufficient. At rank at least eleven every single section at each such mark is finite of length at most three. The rank-ten criterion also corrects the earlier unfinished cross-reference for a single length-four section.",
+    "state_of_claim": "In the reduced four-finite integral opposite octic transverse-17 chart the cubic kernel has only three noncone F1 numerical profiles (2,2),(3,2),(3,3). In the generally twisted genus-three profile the necessary base degrees are (2,3,3),(2,3,4),(3,3,3),(3,3,4),(3,3,5),(3,4,4); existence is open. The all-degree finite recognition for any single positive-dimensional slice at a simple mark and all-middle-four still applies. For four finite rank-one slices in a four-finite marked completion the two endpoint determinants give the same principal ideal on each shared slice. The four resulting contact schemes are isomorphic. Their local embedding dimensions obey max(eQ+eF-2,eQ-1,eF-1)<=eD<=min(eQ,eF). Exact rational examples exclude completions even with finite tested edges and equal support, length and algebra type of the adjacent contacts: their ideals in a square-zero planar triple can be (s) and (t). For four-finite standard Frobenius windows with all middle supports four and opposite rank at least eleven, the sum of the local Hilbert function maxima over the off-diagonal Ext-neighbours of any geometric point is at most three, including windows without a simple point. At an off-diagonal incidence the contact ideal in the local point ring is principal. A point of peak at least four is isolated in this Ext graph, has peak exactly four and length at least sixteen, and is unique if present.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Compare the transported local ideals on the four remaining small single slices and test whether the length-three case can force an opposite symmetry or a contradiction.",
+    "parallel_certificate_action": "Use the principal contact ideals and weighted degree bound with no simple-mark assumption; compare the three-arrow localization and projective-generator tests when point modules alone cannot detect purity.",
     "parallel_read_first": [
       "sections/finite_adjacent_rank_one_sections.tex",
       "sections/finite_noncyclic_direction_scheme.tex",

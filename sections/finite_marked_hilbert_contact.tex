@@ -1,0 +1,123 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{有限点の局所 Hilbert 関数による階数一接触の上界}
+\label{sec:marked-local-hilbert-contact}
+
+四辺有限な標準有限 Frobenius 窓に単純な印 $p$ を選び、全ての中央支持は四とする。
+系\ref{cor:finite-edge-point-sequences}の点グラフにより四辺の点スキームを $Z$ に同一視する。
+$q\in |Z|$ で $S_q=\mathcal O_{Z,q}$、その極大イデアルを $\mathfrak m_q$ とし、
+\[
+       b(q)=\max_{n\ge0}\dim_k(\mathfrak m_q^n/\mathfrak m_q^{n+1})
+\]
+と置く。印を星座標とした同じ窓の四つの切断を、第\ref{sec:adjacent-ruling-regularity}節の
+$\Sigma_G,\Sigma_F,\Sigma_Q,\Sigma_P$ とする。
+辺 $R_1$ の残余点 $q\ne p$ を $([-c:l],[-\lambda:y])$ と書き、
+$X=Q_l-cI$ の剰余体上の階数が一の点の集合を $N(p)$ とする。
+これは定理\ref{thm:finite-cut-point-pairings}において
+$\operatorname{Ext}^1(M(p),M(q))\ne0$ となる異なる幾何点の集合である。
+
+\begin{proposition}\label{prop:marked-hilbert-contact-bound}
+四つの $\Sigma_T$ が有限なら、
+\[
+       \sum_{q\in N(p)} b(q)\ \le\ \min_{T=G,F,Q,P}\operatorname{length}\Sigma_T .
+\]
+特に反対階数が十一以上なら右辺は三以下である。従って $b(q)\ge4$ の点は
+単純な印に隣接できず、接次元二の相異なる二点が同じ単純印に隣接することもない。
+$b(q)=3$ の隣接点があれば隣接点はこの一点であり、四つの切断はいずれも
+その点での同じ長さ三の局所商に同型である。
+\end{proposition}
+\begin{proof}
+$q\in N(p)$ とし、$S=S_q$ 上で全座標直線束を自明化する。
+$H=F_y-\lambda I$ と置く。残余辺の式により $lH=0$、$Xy=0$ であり、
+$l,y$ はそれぞれ単元成分を持つ。
+命題\ref{prop:marked-eigenspace-ideal-transfer}の $BH=-XC$ では
+$B,C$ は実際の局所環 $S$ 上で可逆である。従って $lB^{-1}$ は $X$ の左核、
+$C^{-1}y$ は $H$ の右核に属し、これらも単元成分を持つ。
+$X$ の定義域と値域の基底を独立に取って右核列と左核行を最後の座標方向にすれば、
+最後の列と行はともに零となる。残る二行二列には単元成分があり、
+それを主元にすると $X$ は $\operatorname{diag}(1,s_q,0)$ と同値で、
+$s_q\in\mathfrak m_q$ である。従って $I_2(X)=(s_q)$ であり、
+$H$ でも同じイデアルを得る。ここでは局所環の整域性も主イデアル環であることも用いない。
+
+$R_1$ の残余上で $I_2(X)$ が定める部分スキームを $D_p$ とする。
+各切断の四空間の次元は四で、残余点の評価行列は零にならないから、
+その台は正確に $N(p)$ となる。$p$ 自身での評価は単位行列である。
+有限辺の両座標射影は像への閉埋込みであり、$I_2(X)=I_2(H)$ により
+$D_p$ は $\Sigma_Q,\Sigma_F$ の双方に閉埋込みされる
+（定理\ref{thm:uniform-neighbour-rank-one-section}の証明）。
+次の辺では共有座標 $[-\lambda:y]$ における同じ $F_y-\lambda I$ が
+巡回した二行列の一方となる。以降も同じ同一視を反復すれば、
+転置と自明化の単元倍は小行列式イデアルを変えないので、
+$D_p$ は残る二切断にも閉埋込みされる。従って
+\[
+ \sum_{q\in N(p)}\operatorname{length}(S_q/(s_q))
+        =\operatorname{length}D_p\le\min_T\operatorname{length}\Sigma_T .
+\]
+任意の $s\in\mathfrak m_q$ について $s\mathfrak m_q^n\subset\mathfrak m_q^{n+1}$ である。
+$s$ による乗法の核次元と余核次元は任意の不変部分空間上で等しいため、
+\[
+ \dim_k(\mathfrak m_q^n/\mathfrak m_q^{n+1})
+ \le\dim_k\ker(s:\mathfrak m_q^n\to\mathfrak m_q^n)
+ \le\dim_k\ker(s:S_q\to S_q)=\operatorname{length}(S_q/(s)).
+\]
+これを $s_q$ に適用すれば第一式を得る。反対階数十一以上では
+系\ref{cor:high-rank-small-single-slices}を用いる。接次元二なら $b(q)\ge2$ であり、
+$b(q)=3$ で等号なら四つの閉埋込みは全て同じ長さの有限スキームの間の同型となる。
+\end{proof}
+
+例えば $S=k[u,v]/(u^a,v^d)$、$2\le a\le d$ では $b=a$ で、
+$s=u+v$ に対する $S/(s)$ の長さも $a$ である。
+一方 $\left(\begin{smallmatrix}1&0&0\\0&u&0\\0&v&0\end{smallmatrix}\right)$ は
+右に単元成分を持つ核列を持つが、二次小行列式のイデアルは $(u,v)$ で商の長さは一である。
+両側の核を実際の点環上で得ることが上の評価に必要である。
+この局所例は接触の長さの評価を検算するもので、四窓の実現例を与えるものではない。
+
+\begin{corollary}[単純印を仮定しない重み付き次数上界]
+\label{cor:high-rank-all-point-hilbert-bound}
+四辺有限な標準有限 Frobenius 窓で全中央支持が四、反対階数が十一以上とする。
+単純点の存在を仮定せず、任意の幾何点 $p$ について
+\[
+   \sum_{\substack{q\ne p\\\operatorname{Ext}^1(M(p),M(q))\ne0}} b(q)\le3 .
+\]
+特に $b(q)\ge4$ の点 $q$ は相異なる点間の Ext グラフで孤立する。
+\end{corollary}
+\begin{proof}
+位置 $0$ に $p$ を固定し、定理\ref{thm:finite-cubic-separators}の線型行列
+$M_p(y)=w(p_0,-,y,-)$ をその二つの三次元端支持の基底で取る。
+全中央支持四により、反対座標空間はこの四次元行列空間に同型である。
+$q\ne p$ の局所環上で、位置 $1,3$ の普遍点座標を対応する端支持へ制限した
+行と列は、ともに $M_p(y)$ を消す。これは同定理の証明で二つのグラフイデアルを
+得る際の縮約恒等式であり、$p$ の接次元に依存しない。
+各位置の点グラフは閉埋込みで異なる二点を分離し、端支持は $p$ の対応座標の
+核超平面だから、$q$ 側のこの行・列はいずれも単元成分を持つ。
+定理\ref{thm:finite-cut-point-pairings}により、$q$ が和に現れることは
+$M_p(y)$ の剰余階数が一であることと同値である。
+従って前命題と同じ単元消去により、行列の階数一切断と点スキームとの交叉は
+各 $q$ で $S_q$ の主イデアルによる商であり、その長さは $b(q)$ 以上である。
+
+この単独の四空間の階数一切断を $\Sigma$ とする。
+正次元の場合、端のどちらにも階数一のベクトル評価がないので、
+定理\ref{thm:finite-marked-ruling-pencil}の最初の母線と接方向の議論により
+$\Sigma$ は一本の被約直線である。系\ref{cor:finite-no-four-on-line}によって
+点スキームとの全交叉長は三以下である。
+有限の場合は定理\ref{thm:finite-marked-secant-pencil}の長さ上界により
+$\operatorname{length}\Sigma\le4$ である。
+$p$ の接次元が一以下なら、長さ四は命題\ref{prop:single-quartic-slice-kernel-symmetry}
+によって反対対称性を強制し、反対階数十一以上に反する。
+残る接次元二では、自己評価行列の階数が三から接次元を引いた値であるため、
+$p$ 自身が $\Sigma$ に含まれる（定理\ref{thm:finite-marked-ruling-pencil}の証明末尾）。
+中支持四では自己評価は非零なので、これより高い接次元はない。
+従って長さ四の場合も $p$ の寄与の少なくとも一を差し引くと、
+異なる点に使える交叉長は三以下となる。最後に相異なる点間の隣接の対称性は
+定理\ref{thm:finite-cut-point-pairings}による。
+\end{proof}
+
+この上界が孤立を与える点の局所長も制約できる。$b(q)\ge4$ なら接次元は二である。
+点スキームは滑らかな六次元空間内で六本の双一次式により零次元に切られるので
+局所完全交叉である。完備化し線型部の独立な四式を消去すれば
+$S_q\simeq k[[u,v]]/(f,g)$ と書ける。$a=\min(\operatorname{ord} f,\operatorname{ord}g)$
+と置くと $b(q)=a$ である。実際、次数 $a-1$ の Hilbert 関数値は $a$ であり、
+次数 $a$ の一つの非零初期式で割るだけでそれ以降の値の上界は $a$ となる。
+平面曲線の局所交叉重複度の下界から
+$\operatorname{length}S_q\ge\operatorname{ord}f\operatorname{ord}g\ge a^2$。
+全点長が二十なので、そのような点はただ一つまでで $b(q)=4$、長さ十六以上、
+他の全成分の長さは合計四以下である。

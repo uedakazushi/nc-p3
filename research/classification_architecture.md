@@ -375,3 +375,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 九印を含む三次元の二次式空間は固定三次曲線を基底とする。種数三・一般空間三次で退化による除外上界が五なら、(2,3,5),(2,4,4),(3,3,4) のみが残る。
 
 種数三の一般空間三次母線では水平縮約印と旧比較直線で全評価退化の候補を七組へ絞った。[七組への帰着](../sections/trigonal_horizontal_mark_exclusion.tex)
+
+反対階数十一以上・全中央支持四では単純印がなくても局所 Hilbert 関数の最大値で重み付けした点間 Ext 次数は三以下となる。[局所点環の上界](../sections/finite_marked_hilbert_contact.tex) · [有限接触の行列式](../sections/finite_slice_contact_compatibility.tex)
+
+種数三の一般空間三次母線で二本の次数二式を固定割線上の印数により排除した。残る六組と七損失時の鎖を [水平縮約と固定割線](../sections/trigonal_horizontal_mark_exclusion.tex) に記す。

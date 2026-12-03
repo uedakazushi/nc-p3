@@ -6,9 +6,9 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1374。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1375。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-種数三の一般空間三次母線では、全退化を通じて二次関係の母数次数候補は高々七組。除外上界が五なら (3,3,4)、六なら (3,3,3) に限られる。四辺有限・単純印・全中央支持四の候補では、一つの印付き階数一切断に曲線があれば全次数AS正則性を有限判定できる。反対階数十一以上では四切断とも有限長三以下となる。 [水平縮約と次数候補](sections/trigonal_horizontal_mark_exclusion.tex) · [有限窓の認識](sections/adjacent_ruling_regularity.tex) · [再開点](research/STATE.json)
+種数三の一般空間三次母線の必要次数は全退化を通じて六組。除外上界九なら (2,3,3) だけが残る。四辺有限・全中央支持四・反対階数十一以上の点間 Ext グラフでは、どの頂点でも隣点の局所 Hilbert 関数の最大値の和は三以下で、単純印のない窓にも適用できる。 [六組への帰着](sections/trigonal_horizontal_mark_exclusion.tex) · [局所点環の上界](sections/finite_marked_hilbert_contact.tex) · [隣接切断の適合条件](sections/finite_slice_contact_compatibility.tex) · [再開点](research/STATE.json)
 
 [四後続衛星の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_four_support.tex) · [四後続自由型の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_four_support.tex) · [二後続自由型の原H7](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_two.tex) · [衛星H6の原模型](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_six.tex) · [H6の全End](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_endomorphisms.tex)。両型の全中心は排除済み。 [自由型の線型チャート](sections/free_h6_linear_centres.tex) · [自由型の二乗チャート](sections/free_h6_square_centres.tex)
 
