@@ -6,9 +6,11 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1391。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1392。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 種数三・一般空間三次の必要次数は (3,3,4), (3,4,4) の二組に限られる。(3,3,5) は指定二十印の三次補間により排除した。退化像は第一の組でちょうど一つが平面二次、他は全て平面三次である。有限な母数繊維の長さとその Fitting イデアルは入力一次行列で決まる。長さ三の軌跡は(3,4,4) で少なくとも十四印、(3,3,4) で少なくとも十一印を含む。八次式を除いた余因子の零スキームも決定した。残る二組の実現性は未決。正規一次旗を持つ次数付き AS 正則枝では先頭二錐の実濾過を四つの有限型加群族で構成した。 [三組への帰着](sections/trigonal_equal_cubics_exclusion.tex) · [繊維長と八次式](sections/trigonal_linear_fibre_detector.tex) · [有限直像のイデアル](sections/trigonal_intrinsic_fitting.tex) · [二次像での長さの差](sections/trigonal_conic_fibre_orders.tex) · [八次式の余因子](sections/trigonal_octic_residual_jets.tex) · [二錐の全次数判定と濾過](sections/complete_arrow_return_test.tex) · [再開点](research/STATE.json)
+
+種数三の導手五次式が八中心の平面四次写像を復元する。八つの相異なる固有点を持つ入力の空でない開集合では、導手直線の不存在により旧中心の全選択を排除した。 [随伴写像・中心・導手直線の証明](sections/octic_quintic_adjoint_reconstruction.tex) · [幾何学的直線の不存在検算](computations/verify_octic_conductor_without_lines.py)
 
 残存三行の入力八次について、正規化環の最小分解は種数二で五行五列、種数三で四行四列である。導手曲線の（次数、算術種数）は (19,42), (18,38) となる。 [両種数の証明](sections/trigonal_old_normalization_presentation.tex) · [正規化表示の有限検査](sections/octic_normalization_algebra_recognition.tex) · [三不一致核が強制する縮約母線](sections/trigonal_three_simple_conductor_fibre.tex)
 

@@ -422,3 +422,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [旧スクロールの三残余単位](../sections/trigonal_no_gap_scroll_contacts.tex)、[六印の直線対応とモノドロミー](../sections/trigonal_six_matched_and_branch.tex)、[三核点を占める印](../sections/trigonal_three_distinct_kernels.tex)、[一般の短い加群による濾過の障害](../sections/dual_short_syzygy_restriction.tex)。
 
 残存三行の[正規化環の最小自由分解と導手の次数・種数](../sections/trigonal_old_normalization_presentation.tex)、[乗法・正規性による有限検査](../sections/octic_normalization_algebra_recognition.tex)、[三つの単純不一致印と一意な縮約母線](../sections/trigonal_three_simple_conductor_fibre.tex)。
+
+残存三行の[導手五次式による復元、残余三次曲線と種数三の一般入力の全中心排除](../sections/octic_quintic_adjoint_reconstruction.tex)。
