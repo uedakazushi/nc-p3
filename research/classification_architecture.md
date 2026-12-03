@@ -456,3 +456,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [四辺有限な最小次元成分の一意性](../sections/clifford_complete_deformation.tex)、[一辺の接触条件の微分による全成分の選別と四次式鉛筆の個数上界](../sections/finite_edge_contact_tangent_bound.tex)。
 
 [量子点への特殊化、四次巡回商による全接次元と二成分が交わる局所環](../sections/four_cycle_quantum_component_germs.tex)。
+
+[可換窓の六つの形式枝と可変族の量子極限二類](../sections/polynomial_window_poisson_components.tex)、[階数二曲線からの四次式の復元と反転窓の有理五次曲線判定](../sections/submaximal_curve_double_quartics.tex)。

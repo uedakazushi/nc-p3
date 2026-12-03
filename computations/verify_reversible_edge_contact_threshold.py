@@ -35,7 +35,7 @@ def check_reduced_edge(tensor):
     assert sp.gcd(lex[-1],sp.diff(lex[-1],c),modulus=PRIME) == 1
 
 
-def main():
+def elliptic_edge_basis():
     other_points = sp.Matrix([[1,6,-8,-14],[-5,-2,-14,-4],[-3,9,-15,-3],[1,-11,-15,10]])
     x = sp.eye(4).col_join(other_points)
     y = sp.Matrix.hstack(*x.T.nullspace())
@@ -51,6 +51,11 @@ def main():
     assert gram.rank() == 6 and (xx.T*trace*yy).rank() == 8
     basis = np.array([[residue(c) for c in col] for col in gram.columnspace()],
                      dtype=np.int64).reshape(6,4,4)
+    return basis
+
+
+def main():
+    basis = elliptic_edge_basis()
     check_reduced_edge(basis)
     assert check(basis) == (16,16,16,16,66)
     print("PASS: rational elliptic pencil, twenty simple geometric edge marks; all four tangent ranks 16.")
