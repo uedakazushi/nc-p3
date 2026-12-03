@@ -434,3 +434,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [種数二の両行における必須近接・追加縮約および旧繊維制約](../sections/octic_genus_two_distinguished_proximities.tex)。一般有限窓の[両側乗法によるシジジー曲線の自己同型と全次数例外集合](../sections/dual_balanced_syzygy_parameter_curves.tex)。
 
 [固定可換二次完全交叉上の全平衡線型階数二加群とその特殊化](../sections/dual_complete_intersection_balanced_classification.tex)。[一辺から全対称 Clifford 枝を検出する線型延長](../sections/dual_one_ci_edge_prolongation.tex)。[種数二全固有配置の複数縮約](../sections/octic_genus_two_distinguished_proximities.tex)。
+
+[固有六中心での旧中心の逆算と二重ジェット](../sections/octic_genus_two_proper_inverse_centres.tex)、[入力八次からの模型復元・逆行列の個数上界](../sections/octic_genus_two_intrinsic_proper_models.tex)。
