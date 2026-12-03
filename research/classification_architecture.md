@@ -446,3 +446,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [指定辺が可換完全交叉の残余窓の全次数判定](../sections/dual_one_ci_residual_period.tex)。対称な隣接二位置を交換すれば反対階数は六で、四辺有限なら有限 Frobenius 条件だけで全次数正則である。
 
 [接平面の四次式検査と十五次元成分の指定一辺への双有理写像](../sections/finite_edge_contact_quartic.tex)、[一般の可換完全交叉辺と五標例の正則延長](../sections/dual_one_ci_generic_clifford_rigidity.tex)、[四平方辺の唯一の正則延長](../sections/dual_one_ci_boolean_as_rigidity.tex)。
+
+[十九点補間による接四次式の一意性](../sections/single_edge_marked_cubic_interpolation.tex)、[一辺の正則延長を判定する余次元十五の局所方程式](../sections/single_edge_contact_local_equations.tex)、[次数二十の曲線による反転までの復元](../sections/single_edge_subcanonical_curve.tex)、[非被約完全交叉辺の二つの境界](../sections/nonreduced_ci_boundary_contact.tex)。

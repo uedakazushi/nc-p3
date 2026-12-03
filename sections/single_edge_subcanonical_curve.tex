@@ -1,0 +1,48 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{一辺の階数二曲線から反転までの復元}
+\begin{proposition}\label{prop:edge-rank-two-subcanonical-curve}
+被約四辺有限の有限 Frobenius 窓で反対階数 $\rho>6$ とする。
+任意の位置の六関係を $R\subset\operatorname{Mat}_4(k)$ とし、$\mathbf P(R)$ の
+三行小行列式で切られるスキームを $C_R$ とする。これは射影的 Cohen--Macaulay な
+次数二十、算術種数二十一の局所完全交叉曲線で、$\omega_{C_R}=\mathcal O_{C_R}(2)$、
+その三次イデアルの次元は十六である。
+\end{proposition}
+\begin{proof}
+循環的に位置を選ぶと $R$ は定理\ref{thm:contact-quartic-exceptional-divisor-rigidity}の
+実補完の対辺である。階数一はなく、階数二が曲面を含めば $\rho=6$ となる。
+射影行列空間で階数二以下は余次元四なので $\mathbf P^5$ との交わりは空でなく、
+局所的に可逆な二行二列を消せば残る四つの成分がその方程式となる。
+従って純一次元で局所完全交叉である。
+座標環 $P=k[s_0,\ldots,s_5]$ において高さ四の四行正方行列の次最大小行列式に対する
+Gulliksen--Neg{\aa}rd の自由分解は
+\[
+0\to P(-8)\to P(-5)^{16}\to P(-4)^{30}\to P(-3)^{16}\to P\to P/I_{C_R}\to0 .
+\]
+各写像の成分は正次数であり極小である。商は次元二の Gorenstein 環、
+イデアルは飽和している。Hilbert 級数の分子 $1-16z^3+30z^4-16z^5+z^8$ を
+$(1-z)^4$ で割ると $1+4z+10z^2+4z^3+z^4$ である。
+ゆえに Hilbert 多項式は $20n-20$ で、双対化のずれは $8-6=2$ である。
+\end{proof}
+
+\begin{theorem}\label{thm:subcanonical-curve-reconstructs-marked-edge-up-to-reversal}
+$r,t$ とこれらを含む十五次元成分の稠密開集合上で、任意の指定辺から得た
+埋込み曲線 $C_R\subset\mathbf P^5$ の射影同値類は、窓の添字保持同型類を
+指定辺の向きの反転まで決定する。すなわち同じ埋込み小行列式曲線を持つ被約四辺有限の標準有限 Frobenius 窓は、元の窓と添字を反転した反対代数の二つに限る。
+$t$ では両者は異なる。
+\end{theorem}
+\begin{proof}
+四次式 $G$ の六偏微分が全て $(I_{C_R})_3$ に属するという線型条件は、
+曲線の埋込みだけから定まる。$G=\det M$ は余因子の公式により必ず解になる。
+\path{computations/verify_single_edge_curve_quartic.py} は $r,t$ 各々の四位置で
+三次単項式の五十六点での評価が同型であること、十六余因子の評価列が独立であることを確かめる。
+その商で六偏微分を評価する $240\times126$ 行列は法 $1009$ で階数百二十五である。
+従って標数零で四次式は唯一となり、これは実窓族上の両点を含む開条件である。
+定理\ref{thm:contact-quartic-exceptional-divisor-rigidity}より、
+この四次式の全ての四行一次表示は左右基底変更まで $M,M^t$ に限る。
+従って線型写像の像である辺そのものは、二文字の交換まで定まる。
+系\ref{cor:rank-sixteen-any-single-marked-edge}の開条件も同時に課せば、
+向きを付けた一辺から窓全体は唯一となる。反転は指定辺を $0,1$ と書けば
+$A'_{ij}=A_{2-j,2-i}$ に逆順の積を入れる操作であり、左右正則性を保つ。
+$t$ でこの二窓が同型なら第一射影と第二射影の二十点配置は射影同値となり、
+系\ref{cor:klein-four-configurations}に反する。
+\end{proof}

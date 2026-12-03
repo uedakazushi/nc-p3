@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1401,
+  "version": 1402,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17515,6 +17515,47 @@
       "verification": [
         "computations/verify_full_rank_single_edge_reconstruction.py"
       ]
+    },
+    {
+      "id": "single_edge_local_equations_at_full_rank",
+      "statement": "Near all four marked edges of each of the regular rational points r and t, inside the 60-dimensional Grassmannian, the one-sided contact-quartic rank condition cuts out the smooth codimension-15 realizable edge germ scheme-theoretically. Either side alone is necessary and sufficient for a unique regular extension there (rank 16 near t, and 10 or 16 near r). Flatness upgrades equality of the local closure to an open neighbourhood of actual regular completions.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_contact_local_equations.tex",
+      "verification": [
+        "computations/verify_single_edge_contact_tangent.py"
+      ]
+    },
+    {
+      "id": "subcanonical_curve_recovers_window_up_to_reversal",
+      "statement": "For every reduced four-finite Frobenius window of opposite rank above six, submaximal minors of any edge define a degree-20, arithmetic genus-21 locally complete intersection ACM curve with canonical sheaf O(2). On a dense open of the 15-dimensional component it determines the marked regular window up to indexed reversal; the two possibilities differ at the explicit t. The reconstruction includes the rank-10 point r as well as the rank-16 point t.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_subcanonical_curve.tex",
+      "verification": [
+        "computations/verify_single_edge_curve_quartic.py"
+      ]
+    },
+    {
+      "id": "nonreduced_ci_boundary_unique_extension",
+      "statement": "At generic points of the codimension-one rank-two tangency and codimension-three square locus of symmetric CI webs the unique regular completion is Clifford. The ordered length-20 contact scheme has respectively sixteen simple marks with two double marks and twelve simple marks with a single length-eight mark.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/nonreduced_ci_boundary_contact.tex",
+      "verification": [
+        "computations/verify_nonreduced_ci_boundary_contact.py"
+      ]
+    },
+    {
+      "id": "reduced_symmetric_exceptional_enriques",
+      "statement": "In a reduced four-finite actual determinant with a rank-two surface, its singular surface is a smooth degree-ten Enriques surface, the quotient of its ordered-factor K3 cover in P3 x P3.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_quartic.tex",
+      "verification": []
+    },
+    {
+      "id": "marked_separator_cubics_force_unique_contact_quartic",
+      "statement": "For any reduced four-finite Frobenius window whose marked separator cubics are integral with no rank-zero matrix, finitely many rank-one points, and smooth at the other nineteen marks, the opposite determinant spans the whole space of contact quartics. A nineteen-pair cubic interpolation and mixed Hessian give a proof independent of the component and of modular ranks. Any high-opposite-rank completion of such an edge is unique.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_marked_cubic_interpolation.tex",
+      "verification": []
     }
   ],
   "document_paths": {
@@ -17762,17 +17803,21 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "fcfdfc5d489c3c0a7f4167e6150001b326b3a620",
+  "reviewed_source_commit": "7d0dcc35763324f92d0817ffabcb91bd2a192950",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "fixed_edge_quartic_and_generic_clifford_uniqueness",
+    "status": "local_single_edge_equations_and_subcanonical_curve",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Determine the locus and consequences of contact-quartic kernel dimension at least two for actual reduced finite windows. Use the one-edge birational parameter space of the 15-dimensional component to seek equations for its image, compare additional components, and analyze nonreduced edge strata. For special symmetric CI webs compute the scheme-theoretic rank of the plane test. Continue the independent all-degree test outside known regular closures and the remaining infinitely near octic cases.",
+    "immediate_next_action": "Determine which other components and boundary points of the explicit one-sided rank locus correspond to standard regular windows. Test the rank-125 condition at special reduced edges beyond the verified component, classify multiple-contact-quartic cases, and attack all-degree recognition outside known regular closures. For CI edges continue where the finite scheme rank drops and where the point correspondence has dimension one or two; retain infinitely near octic branches. Use the nineteen-point interpolation defect on reducible and conflicted separator cubics to isolate failures of one-edge uniqueness.",
     "read_first": [
+      "sections/single_edge_contact_local_equations.tex",
+      "sections/single_edge_marked_cubic_interpolation.tex",
+      "sections/single_edge_subcanonical_curve.tex",
+      "sections/nonreduced_ci_boundary_contact.tex",
       "sections/finite_edge_contact_quartic.tex",
       "sections/dual_one_ci_generic_clifford_rigidity.tex",
       "sections/dual_one_ci_boolean_as_rigidity.tex",
@@ -17824,7 +17869,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "For any fixed reduced finite edge admitting a reduced four-finite Frobenius window, every possible complementary determinant must contain both families of twenty planes. When the contact quartic spans a line, at most two completions exist, and any one with opposite rank greater than six is unique. A rank-two surface on any actual complementary presentation forces the matrix to be equivalent to a symmetric presentation and the opposite cut to have rank six. The general six-relation edge has no standard AS completion (each one-sided plane test has rank 126). At the known rational regular point t with opposite rank 16, each of the four single marked edges determines the entire indexed window, even among completions without any imposed symmetry. Both one-sided and joint plane conditions have rank 125 in each slot; all six determinant partials restricted to a fixed projective three-space generate its full degree-five piece. The forgetful map from the fifteen-dimensional component to the image of any one marked edge is birational in characteristic zero. The one-edge isomorphism criterion holds on a nonempty open of that component. A general basepoint-free four-quadric web, including the explicit five-frame example, has exactly one standard AS completion, the symmetric Clifford completion. For every such web with finite ordered-factor support, including nonreduced support and a web containing a square, the canonical determinant has class group Z and a unique four-by-four linear presentation. A rank-125 test using the full contact scheme suffices for uniqueness of regular completion. The symmetric edge of the square-zero four-coordinate complete intersection admits exactly one indexed regular completion, the four-variable pairwise anticommuting skew polynomial algebra. Propagation of the six degree-one components supplies four independent predecessor vertices, eliminating all residual finite Frobenius modules from the AS locus on this edge.",
+    "state_of_claim": "Near all four marked edges of each of the regular rational points r and t, inside the 60-dimensional Grassmannian, the one-sided contact-quartic rank condition cuts out the smooth codimension-15 realizable edge germ scheme-theoretically. Either side alone is necessary and sufficient for a unique regular extension there (rank 16 near t, and 10 or 16 near r). Flatness upgrades equality of the local closure to an open neighbourhood of actual regular completions. For every reduced four-finite Frobenius window of opposite rank above six, submaximal minors of any edge define a degree-20, arithmetic genus-21 locally complete intersection ACM curve with canonical sheaf O(2). On a dense open of the 15-dimensional component it determines the marked regular window up to indexed reversal; the two possibilities differ at the explicit t. The reconstruction includes the rank-10 point r as well as the rank-16 point t. At generic points of the codimension-one rank-two tangency and codimension-three square locus of symmetric CI webs the unique regular completion is Clifford. The ordered length-20 contact scheme has respectively sixteen simple marks with two double marks and twelve simple marks with a single length-eight mark. In a reduced four-finite actual determinant with a rank-two surface, its singular surface is a smooth degree-ten Enriques surface, the quotient of its ordered-factor K3 cover in P3 x P3. For any reduced four-finite Frobenius window whose marked separator cubics are integral with no rank-zero matrix, finitely many rank-one points, and smooth at the other nineteen marks, the opposite determinant spans the whole space of contact quartics. A nineteen-pair cubic interpolation and mixed Hessian give a proof independent of the component and of modular ranks. Any high-opposite-rank completion of such an edge is unique.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [
