@@ -1,22 +1,24 @@
-# Codex起動指示 — nc-p3 / 2026-12-03 / v46
+# Codex起動指示 — nc-p3 / 2026-12-03 / v47
 
 Cloud Codexではまず `docs/cloud_codex_ja.md` の環境・GitHub権限を確認し、
 `bash scripts/cloud_preflight.sh` で軽量な動作確認を行う。
 Cloud側の環境公開・TeX導入・Git push権限は、リポジトリの文面だけで保証されない。
 
 GitHub uedakazushi/nc-p3 のmain先端を確認し、
-research/plan_ja.tex の冒頭 → docs/parallel_research_ja.md → AGENTS.md →
+research/plan_ja.tex の冒頭 → docs/autonomous_research_ja.md → AGENTS.md →
 research/classification_architecture.md の現行被覆表 →
 papers/nc-p3.tex の順に必要な部分を読む。
 証明位置は research/STATE.json、未収載の計算・障害は research/notes_ja.tex、
 一次文献は research/BASELINE.md を参照する。
 
-並行中のChat/Cloudがあれば、基準commit・対象命題・編集パス・統合担当を確認する。
-同じresume_pointを二重に実行せず、共通文書を同時に書き換えない。
-担当の節・ノート・計算成果は通常main保存を続け、共通入口は統合担当が更新する。
-以下のSTATE・方針・hub更新とresume_point再開の一般指示には、AGENTSの並行時の分担規則を適用する。
-他担当は自分の節/ノートへ次操作を保存して担当範囲内で継続する。
-既存タスクの未commit状態や新しい指示の自動読込は仮定しない。
+Cloud Codexが研究全体の主担当であり、Chatとの通常分担は不要である。
+個別分類、一般構造・全次数AS認識、独立点検、研究方針の再評価、原稿・計算・索引の統合、GitHubと権限のあるhubへの保存まで一貫して行う。
+初期配分は個別45%、一般構造35%、独立点検15%、基盤・方針5%を目安に自律調整する。
+最新resume_pointにある自由・衛星H6と一般有限窓の認識から、最も全分類に寄与する命題へ実際に着手する。
+別Cloud補助タスクは利用可能な場合だけ用い、共通文書の統合は主担当が行う。
+Chatは必要時の外部評価に限るのを原則とし、その起動や承認を研究継続の条件にしない。
+既存タスク・共同研究者の未保存作業を上書きせず、最新mainを確認する。
+以下の運用を具体化した初回依頼は `docs/cloud_codex_ja.md` の「初回指示」を参照する。
 
 **数学的正確性を保って完全分類までの最短コースを進むことを、変更しない最上位目標とする。**
 完全分類前の途中公表は考えない。部分結果の投稿・論文分割・公表向けの仕上げへ作業を振り向けない。
