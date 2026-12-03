@@ -1,0 +1,170 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{点主イデアルの完備解消、直交加群と二次数の認識}
+\label{subsec:dual-periodic-point-perpendicular}
+標準有限 Frobenius 窓の二次双対を $E$、元の二次代数を $A=E^!$ とする。
+$P_i=e_iE$, $L_i=E_{i,i+1}$, $S_i=P_i/(P_i)_{>i}$ とし、有限次元添字付き
+右 $E$ 加群の安定圏で射は頂点を保つものを取る。$E$ の完全対合により
+各 $P_i$ は入射加群でもあり、この圏は Frobenius 圏の安定圏である。
+点の $B$ 加群 $M(p)$ とは区別して、$C_i(p)=P_i/p_iE$ と書く。
+
+\begin{proposition}\label{prop:dual-mark-complete-resolution-perpendicular}
+四辺が有限とする。任意の有限次元右 $E$ 加群 $N$ に対して
+\[
+ \widehat{\operatorname{Ext}}^n_E(C_i(p),N)
+   =\frac{\ker(N_{i+n}\xrightarrow{\cdot p_{i+n}}N_{i+n+1})}
+               {\operatorname{im}(N_{i+n-1}\xrightarrow{\cdot p_{i+n-1}}N_{i+n})}
+ \qquad(n\in\mathbb Z).
+\]
+各 $j$ で全ての印 $p_j$ に非零の $\ell_j\in L_j^*$ が取れる。
+$N_j(\ell_j)$ を位置 $j,j+1$ のみで一次元で、矢作用が $\ell_j$ の加群とすれば、
+この加群は全印の全ての完備 Ext と直交する。一方で
+上端の単射 $S_{j+1}\to N_j(\ell_j)$ は安定圏で非零の射を与える。
+従って全ての $C_i(p)$ とそのシフトが生成する厚い部分圏は、どの頂点単純も含まない。
+\end{proposition}
+\begin{proof}
+$\operatorname{ann}_r(p_i)=p_{i+1}E$ は定理\ref{thm:finite-dual-plane-colon}の証明の
+点の積対合による。左でも同じ等式が成り立つ。従って
+$T_n=P_{i+n}$ として $T_n\to T_{n-1}$ を $p_{i+n-1}$ の左乗法とする
+両方向無限の複体は完全で、原点での余核は $C_i(p)$ となる。
+射影が入射でもあるため完全射影解消であり、$\operatorname{Hom}_E(-,N)$ を
+施すと表示式を得る。有限個の印の双対超平面の外で $\ell_j$ を選べば
+$N_j(\ell_j)$ についてのこの複体は非零スカラー $k\to k$ だけなので正確である。
+この加群の右作用は二次以上を零とするため全関係を満たす。
+$S_{j+1}$ からの上端の包含が射影を経るなら、第一射の非零成分は
+socle の位置が $j+1$ の $P_{j-3}$ に入る。しかし
+$\operatorname{Hom}_E(P_{j-3},N_j(\ell_j))=0$ である。
+$N_j(\ell_j)$ の左直交圏は厚いので主張が従う。
+また逆向きにも
+\[
+ \widehat{\operatorname{Ext}}^t_E(N,C_i(p))
+   \simeq D\widehat{\operatorname{Ext}}^{3-t}_E(C_i(p),N)
+\]
+である。実際 $C_i(p)\hookrightarrow P_{i-1}$ から始まる両向きの完備入射解消の
+第 $t$ 項は $P_{i-1-t}$ であり、完全対合により
+$\operatorname{Hom}_E(N,P_{i-1-t})=D N_{i+3-t}$ である。
+標準四移動の下で微分は先の点による右乗法の転置なので表示式を得る。
+従って上の二位置加群は両向きに直交する。
+\end{proof}
+
+\begin{corollary}\label{cor:dual-point-perpendicular-wild}
+全点主商の両側直交圏には、自由代数 $k\langle X,Y\rangle$ の有限次元加群の
+完全忠実な像がある。加群圏への埋め込みは完全関手であり、
+安定圏への合成は短完全列を三角に送る。
+\end{corollary}
+\begin{proof}
+$\ell,a,b,c$ を $L_j^*$ の基底とし $\ell$ は全印で非零とする。
+全ての印について $\ell(p_j)+\lambda_r a(p_j)\ne0$ となる相異なる三定数
+$\lambda_r$ を選べる。$X,Y$ が作用する空間 $V$ に対し、二頂点の空間をともに $V^3$ として、
+基底に対応する四つの矢行列を
+\[
+ I,\qquad D=\operatorname{diag}(\lambda_1 I,\lambda_2 I,\lambda_3 I),\qquad
+ J=\begin{pmatrix}0&I&0\\0&0&I\\0&0&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}0&X&0\\0&0&Y\\0&0&0\end{pmatrix}
+\]
+とする。各印の作用は対角成分が可逆な上三角行列なので、前命題により両向きに直交する。
+二加群間の射では $I$ が両頂点の線型写像を一致させ、$D$ がその三ブロックを分離し、
+$J$ が三つの対角写像を同じ写像 $f$ とする。残りの条件は $fX=X'f$, $fY=Y'f$ だけである。
+これは完全忠実で、各頂点で $V\mapsto V^3$ を取るため完全である。
+二頂点加群から同じ二頂点の加群への射が射影を経るとする。
+後の射が非零となる直既約射影の始点は $j,j+1$ に限られ、その単純 socle は
+$j+4$ または $j+5$ にある。有限長なので非零部分加群は socle と交わるが、
+前の射の像は $j,j+1$ にしかなく、このような直和因子への成分は零である。
+従って安定圏への合成も完全忠実である。
+\end{proof}
+
+被約な点枝では完備 Ext の式は切断上の点間階数とも直接比較できる。
+$N=C_j(q)$ を代入すると次数 $j-i$ から $j-i+3$ のみに次元 $1,3,3,1$ の複体が残る。
+最初の微分の階数は $p\ne q$ で一、$p=q$ で零である。最後も同じである。
+実際、$(D_j^3/q_jD_{j+1}^2)^*$ は $kq_{j-1}$ なので、最後の写像の転置が零となるのは
+$p_{j+2}q_{j+3}=0$ の場合に限る。中央の階数は
+$w(q_{j-1},-,p_{j+1},-)$ の階数である。
+$q_jL_{j+1}$ の直交補 $L_{j+2}q_{j-1}$ と $\cdot p_{j+1}$ を対合させればよい。
+従って異点間では中央二次数に定理\ref{thm:finite-cut-point-pairings}の
+$\operatorname{Ext}^1_B$ と同じ次元が現れる。同じ単純印では分離行列の階数が三なので、
+両端の完備 Ext が一つずつで残りは零である。
+
+とくに異点間の $\operatorname{Ext}^1_B$ が全て零の被約二十点では、
+点で生成する安定部分圏は
+\[
+   \prod_{p}\operatorname{per}(k[\epsilon]/(\epsilon^2)),\qquad |\epsilon|=3,\ d\epsilon=0
+\]
+と同値である。実際 $\Omega C_i(p)=C_{i+1}(p)$ なので各点につき一対象で足り、
+異点間の全次数の直交性は各点の厚い部分圏にも伝わる。各生成対象の dg 自己準同型は
+完備射影解消で取り、そのコホモロジーは次数零の単位と次数三の一元である。
+体上の狭義単位付き極小 $A_\infty$ 模型では、全入力が次数三の $m_r$ の
+出力次数は $2r+2>3$ ($r\ge2$) なので全て零となる。
+従って生成対象の dg 森田同値により表示の完全加群圏を得る。
+ここで比較したのは $E$ の次数を保つ安定圏であり、四頂点に折り畳んで内部次数を忘れた圏とは異なる。
+
+\begin{proposition}\label{prop:dual-simple-two-site-recognition}
+任意の標準有限 Frobenius 窓において、各四位相で一つずつ非零の
+$\ell_i\in L_i^*=A_{i,i+1}$ を取る。$s\ge0$ に対し
+\[
+ z_{i,s}=\dim\ker\bigl(A_{i+1,i+s+1}\xrightarrow{\ell_i\cdot} A_{i,i+s+1}\bigr)
+\]
+と置く。$n\ge0$ とする。全位置の頂点単純の極小解消が第 $n$ 段まで線型であることと、
+全 $0\le s\le n$ において次の二条件を満たすことは同値である。
+\[
+ \begin{split}
+  \operatorname{Tor}^E_s(N_i(\ell_i),k)_{a}&=0\qquad(a>i+s+1),\\
+  \dim\operatorname{Tor}^E_s(N_i(\ell_i),k)_{i+s+1}&=z_{i,s}.
+ \end{split}
+\]
+ここで $k$ は頂点単純の左側の和で、添字 $a$ は解消の自由生成元の頂点である。
+全 $n$ でこの条件が成立することは元代数の標準 Koszul 左右 AS 正則性と同値となる。
+四辺有限なら全 $N_i(\ell_i)$ を前命題の直交域に選べる。$\ell_i$ の正則性は不要である。
+\end{proposition}
+\begin{proof}
+$0\to S_{i+1}\to N_i(\ell_i)\to S_i\to0$ の Tor 列を使う。
+任意の二次代数で $\operatorname{Tor}_{r}^E(S_i,k)_{i+r}=A_{i,i+r}^*$ であり、
+この短完全列での対角同士の連結射
+\[
+ A_{i,i+s+1}^*\longrightarrow A_{i+1,i+s+1}^*
+\]
+は表示の左乗法の双対である。実際、被約 bar 解消の最小内部次数では全ての文字が一次で、
+微分の各二文字積は相異なる次数分割に入る。従ってサイクルは二次関係による
+交叉空間、境界は零である。$N_i(\ell_i)$ へ先頭の生成元を持ち上げれば、
+連結射では最初の bar 文字の作用だけが残り、その縮約は $\ell_i$ である。
+
+全単純の第 $s-1$ 段までが線型であるとする。内部頂点 $i+s+1$ において
+$\operatorname{Tor}_{s-1}(S_{i+1},k)$ は零なので、Tor 列は
+\[
+ 0\to (\ker(\ell_i\cdot))^*\to
+    \operatorname{Tor}_s(N_i(\ell_i),k)_{i+s+1}\to
+    \operatorname{Tor}_s(S_i,k)_{i+s+1}\to0
+\]
+を与える。さらに大きい頂点でも $N_i(\ell_i)$ の Tor から $S_i$ の Tor への射は全射である。
+よって二条件はこの段の全ての単純の非線型成分を消す。
+逆にこの段まで全単純が線型なら、内部頂点 $a>i+s+1$ に両側の
+$\operatorname{Tor}_s(S_{i+1},k),\operatorname{Tor}_s(S_i,k)$ はなく、
+表示の両条件を得る。$s=0$ は生成次数を用い、帰納して結論を得る。
+この認識は各端点についての同値であり、一律に十分な有限端点を与えるものではない。
+全単純が線型の場合には、直前の内部頂点 $i+s$ でも同じ連結射を使えば、$s\ge1$ で
+二位置加群の全 Betti 数は
+$\binom{s+2}{2}+z_{i,s-1}+z_{i,s}$ となる。
+これは $A$ の既知の二つの隣接次数の次元差に両核次元を加えたものである。
+\end{proof}
+
+\paragraph{Betti 数の成長による障害}
+有限右加群 $M$ の頂点をずらし生成可能な最小位置を零とする。
+その Hilbert 多項式を $h_M(t)$、極小解消の第 $n$ 段の自由階数の総和を $b_n$、
+内部次数付き多項式を $b_n(t)$ とする。全射影の Hilbert 多項式が
+$(1+t)^4$ の移動なので
+\[
+     h_M(t)/(1+t)^4=\sum_{n\ge0}(-1)^n b_n(t).
+\]
+内部次数は $n$ 以上である。$d=\operatorname{ord}_{t=-1}h_M(t)<4$、
+$h_M(t)=(1+t)^d g(t)$ なら
+\[
+ \limsup_{n\to\infty}\frac{b_n}{\binom{n+3-d}{3-d}}\ \ge |g(-1)|.
+\]
+実際、これに反すると右辺の Betti 数は多項式で抑えられ、
+$0<r<1$ で $t=-r$ を代入した絶対値は $\sum b_n r^n$ 以下となる。
+$(1-r)^{4-d}$ 倍して $r\to1$ とすれば、有限個の初項は消え、
+$\sum\binom{n+3-d}{3-d}r^n=(1-r)^{d-4}$ から矛盾する。
+単純では $b_n/\binom{n+3}{3}$ の上極限が一以上、
+二位置加群では $b_n/\binom{n+2}{2}$ の上極限が一以上である。
+一方で点主商の各 Betti 数は一であり、有界 Betti 数を持つ対象は
+Tor の長完全列、シフトおよび直和因子に関して閉じる。
+従って点の完備解消から有限回の錐と直和因子でいずれの種類の加群を作ることもできない。

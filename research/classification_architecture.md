@@ -416,3 +416,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 
 残る二組の[旧偏極関係鉛筆の一般階数と零化点の曲線](../sections/trigonal_old_relation_pencil_rank.tex)。退化の総重複度が三なら、固有直線外の少なくとも二印を退化元の入力核が担う。
 固定列の写像の次数は $4-d$ で、一般の逆像は二元形式の根と線型方程式から復元できる。
+
+退化総長三で残る[二つの Smith 型と両側の指定印](../sections/trigonal_paired_mark_axes.tex)、[固定列の明示逆](../sections/trigonal_fixed_column_inverse.tex)。一般窓では[点主商の直交圏と二位置加群による各段の判定](../sections/dual_point_perpendicular.tex)。

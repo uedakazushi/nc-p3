@@ -6,9 +6,11 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1388。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1389。標準14641型の完全分類は未完成。正本は GitHub main。**
 
 種数三・一般空間三次の必要次数は (3,3,4), (3,4,4) の二組に限られる。(3,3,5) は指定二十印の三次補間により排除した。退化像は第一の組でちょうど一つが平面二次、他は全て平面三次である。有限な母数繊維の長さとその Fitting イデアルは入力一次行列で決まる。長さ三の軌跡は(3,4,4) で少なくとも十四印、(3,3,4) で少なくとも十一印を含む。八次式を除いた余因子の零スキームも決定した。残る二組の実現性は未決。正規一次旗を持つ次数付き AS 正則枝では先頭二錐の実濾過を四つの有限型加群族で構成した。 [三組への帰着](sections/trigonal_equal_cubics_exclusion.tex) · [繊維長と八次式](sections/trigonal_linear_fibre_detector.tex) · [有限直像のイデアル](sections/trigonal_intrinsic_fitting.tex) · [二次像での長さの差](sections/trigonal_conic_fibre_orders.tex) · [八次式の余因子](sections/trigonal_octic_residual_jets.tex) · [二錐の全次数判定と濾過](sections/complete_arrow_return_test.tex) · [再開点](research/STATE.json)
+
+退化総長三なら全ての正の Smith 指数が一であり、階数三の三元または階数二と三の各一元に限られる。後者で不一致印が共線なら二次逆は実際の反対極である。一般の四辺有限窓では、二位置加群の Tor により各指定段までの線型性を検査できる。 [固定列の逆](sections/trigonal_fixed_column_inverse.tex) · [二十印による退化型の排除](sections/trigonal_paired_mark_axes.tex) · [二位置加群による認識](sections/dual_point_perpendicular.tex)
 
 四辺有限窓の二次双対が通常の Koszul フィルトレーションを持つかは、平面と超平面の二段の安定化で判定できる。肯定なら全次数正則性が従う。異点間の第一 Ext が全て消える被約枝では通常の Koszul フィルトレーションは存在しない。全三次像で残る (3,4,4) の分裂は (5,6) に限られる。二組に共通する旧偏極の関係鉛筆は一般階数四で、退化の総重複度 $d$ は三以下。固定列の四つの二次式が定める有理写像の次数は $4-d$。 [関係鉛筆と零化点の曲線](sections/trigonal_old_relation_pencil_rank.tex) [フィルトレーションの存在判定](sections/dual_koszul_filtration_decision.tex) · [固定列が四変数を必要とする証明](sections/ternary_symmetric_kernel_columns.tex) · [一般窓の認証とその限界](sections/dual_plane_colon_certificate.tex) · [八次式と二重双対](sections/trigonal_octic_dual_square.tex) · [旧導手と母線模型](sections/trigonal_old_conductor_and_splitting.tex)
 
