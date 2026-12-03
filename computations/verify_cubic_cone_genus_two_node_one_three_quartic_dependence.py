@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original quartics and quadratic dependence for both nodal (1,3) patterns.
 
-2026-12-03 / v1. Rebuilds the original Sym^4 H5 operator after the proved
+2026-12-03 / v2. Rebuilds the original Sym^4 H5 operator after the proved
 finite-duality reduction and fibre scaling. The generic kernel has five
 independent polynomial rows; every row is checked against the ORIGINAL
 operator. A stated nonzero quadratic relation is checked in every target
@@ -211,6 +211,26 @@ def separate_conic_bound(verbose=False):
         includes_alpha_zero=True,special_frame_independence_claimed=False)
 
 
+def separate_triangular_line_bound(verbose=False):
+    data=source.normalized_model('separate','triangular')
+    data['inputs']=[s.cancel(f.subs(source.g21,-source.alpha*source.g11))
+                    for f in data['inputs']]
+    data['parameters']=tuple(x for x in data['parameters'] if x!=source.g21)
+    operator,_,denominator,_=source.relation_operator(data,4,False)
+    certificate={}
+    frame,_=polynomial_kernel_flint(operator,data['parameters'],
+        certificate=certificate,native=True,verbose=verbose,
+        name='node_one_three_separate_triangular_line_quartics')
+    assert operator.shape==(97,70) and certificate['rank']==61 and len(frame)==9
+    assert source.unit_on_chart(denominator,data['unit_factors'])
+    return dict(original_shape=[97,70],generic_rank=61,uniform_quartic_lower_bound=9,
+        parameters=list(map(str,data['parameters'])),denominator=str(denominator),
+        all_original_kernel_rows_verified=True,
+        scope='separate g12=0, g22=-r/g11, g21=-alpha*g11; r,g11 invertible',
+        uniform_bound_uses='rank specialization over an integral localized parameter ring',
+        includes_alpha_and_lambda_zero=True,special_frame_independence_claimed=False)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--json',type=Path)
@@ -233,6 +253,8 @@ def main():
     print('separate g11*(alpha+g22)+r=0: uniform quartic lower bound7 PASS',flush=True)
     result['separate_conic']=separate_conic_bound(args.verbose)
     print('separate conic closed family: uniform quartic lower bound9 PASS',flush=True)
+    result['separate_triangular_line']=separate_triangular_line_bound(args.verbose)
+    print('separate triangular g21+alpha*g11=0: uniform quartic lower bound9 PASS',flush=True)
     if args.json:
         args.json.parent.mkdir(parents=True,exist_ok=True)
         args.json.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
