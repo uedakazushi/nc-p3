@@ -381,3 +381,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 種数三の一般空間三次母線で二本の次数二式を固定割線上の印数により排除した。残る六組と七損失時の鎖を [水平縮約と固定割線](../sections/trigonal_horizontal_mark_exclusion.tex) に記す。
 
 種数三の三つの平面二次退化では、[シジジーの母線模型](../sections/trigonal_binary_norm.tex) が三つの固有二重点を指定する。一般の四辺有限・全中央支持四では、[接平面の八点](../sections/finite_marked_hilbert_contact.tex) が点対応の射影線型性を検査し、[点加群の直交補](notes/point_serre_test.tex) は全次数認識に残る対象を与える。
+
+標準有限 Frobenius 四窓の全次数認識は[全経路写像の四錐](../sections/complete_arrow_return_test.tex)で必要十分となる。有限点枝の九成分への削減と有理数例は[点加群の左右解消](notes/point_serre_test.tex)にある。種数三の鎖では[有理五次鉛筆の平面三次模型](../sections/trigonal_horizontal_mark_exclusion.tex)、三つの二次退化では[三中心の共線条件](../sections/trigonal_binary_norm.tex)まで検証した。
+
+同じ中間直線で旧核成分の有限直像と照合して (2,3,4) を排除した。種数三・一般空間三次の必要次数は全退化を通じて五組、次数二は三つの単純平面二次像の場合に限る。

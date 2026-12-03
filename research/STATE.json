@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1376,
+  "version": 1377,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16871,6 +16871,54 @@
       "statement": "In a four-finite truncation three cones of arrows nonvanishing on the point scheme lie in the right and left orthogonals of all geometric point modules. All three cones together with any one vertex projective generate the bounded derived category. This does not give a bound on inverse Serre iteration.",
       "proof": "research/notes/point_serre_test.tex",
       "verification": []
+    },
+    {
+      "id": "trigonal_seven_quintic_plane_cover",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At e=7 the (2,3,4) chain has generic ranks 2,1,2. Generic joins of the skew ends cut a residual quartic with a quadratic subfield. The middle-line pencil cuts a rational quintic whose symmetric linear presentation is the normalized O(4), forcing an old adjoint plane cubic pencil through five centres (double at the old pencil origin). All twenty marks split 9+1+3+7 with exactly one vertical contraction outside the horizontal ones. At least one end gives a horizontal contraction. In the new (t,plane) model the (5,3) map has five double and two simple basepoints, and two (4,2) forms control its determinant, with at least two double centres over AC=0.",
+      "proof": "sections/trigonal_horizontal_mark_exclusion.tex",
+      "verification": [
+        "computations/verify_trigonal_chain_join.py",
+        "computations/verify_trigonal_residual_quintic.py"
+      ]
+    },
+    {
+      "id": "trigonal_nine_old_plane_recovery",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At e=9 simultaneous elementary transformations at the three proper double centres recover the old F1 model and distinguish three proper points of its seven-centre cluster. The unbalanced case is equivalent to these three points lying off the negative section and having collinear images on the intrinsic adjoint plane. A double-line projected fibre forces a further centre in the original ruling direction.",
+      "proof": "sections/trigonal_binary_norm.tex",
+      "verification": [
+        "computations/verify_trigonal_elementary_transforms.py",
+        "computations/verify_trigonal_special_proximity.py"
+      ]
+    },
+    {
+      "id": "complete_arrow_paths_return_recognition",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For any standard finite Frobenius window, with no finiteness hypothesis on its point scheme, AS is equivalent to purity of all inverse Serre iterates of the four canonical cones on full path bases for edges 01,12,23 and length-two block 13. The ranks 4,4,4,10 force negative cohomology to vanish, and bilateral AS socle vanishing gives necessity. A finite stable extension filtration containing these cones suffices; no uniform cutoff or filtration is known.",
+      "proof": "sections/complete_arrow_return_test.tex",
+      "verification": [
+        "computations/verify_point_serre_corner_cones.py"
+      ]
+    },
+    {
+      "id": "point_serre_nine_corners_and_rectangular_cones",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In four-finite windows nine entries suffice for purity through a chosen return; on the rational twenty-point companion the first nine complexes pass over QQ. Three arrow cones and one rectangular cone give a finite collection sufficient at each return, with a two-object variant. Another sufficient test uses opposite-side localized simples. No all-return certificate for an arbitrary window is implied.",
+      "proof": "research/notes/point_serre_test.tex",
+      "verification": [
+        "computations/verify_point_serre_corner_cones.py"
+      ]
+    },
+    {
+      "id": "trigonal_seven_chain_impossible_five_triples",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The (2,3,4) chain is impossible. The marked contracted ruling and original negative section must separate. After their exceptional chain is removed, a fixed plane of old kernel coordinates vanishes scheme-theoretically on a general fibre above the middle line. The natural cokernel comparison then forces a constant vector in the moving rank-one image. Thus e=7 forces (3,3,3); across the genus-three generally twisted-cubic row the five necessary triples are (2,3,3),(3,3,3),(3,3,4),(3,3,5),(3,4,4). Degree two remains only at e=9.",
+      "proof": "sections/trigonal_horizontal_mark_exclusion.tex",
+      "verification": [
+        "computations/verify_trigonal_residual_quintic.py",
+        "computations/verify_trigonal_chain_join.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17118,26 +17166,27 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "23f1bd865b705c48bda9fb7651daebee6f12677d",
+  "reviewed_source_commit": "35f51aba61da83d12d14529b7a23ecb3ca417c91",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "two_ruled_syzygy_models_three_double_centres_and_tangent_octad",
+    "status": "five_genus_three_triples_and_full_path_AS_equivalence",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Compare the F0/F2 ruled parametrization at e=9 with the adjoint plane model of the original genus-three F1: track the three forced double centres, contractions under |K+H| and the seven transformed simple centres. Test the unbalanced directrix and the two distinct socle lines of the peak-three tangent octad. At e=7 inspect the (2,3,4) chain and the splitting over the residual quadric. For global coverage continue the finite inverse-Serre recognition beyond geometric points and the existing recognized classes.",
+    "immediate_next_action": "The prescribed e=7 chain is now excluded. Focus on the only remaining base-degree-two case e=9, (2,3,3). Compare the three distinguished original simple centres, collinearity, exceptional curves and conductor conjugation; test their constraints on the three special comparison lines. For e=6,7 study (3,3,3) by the relative syzygy or resultant of three cubic equations with no distinguished quadratic. In parallel construct actual finite extension filtrations for the full-path cone AS criterion or another all-degree recognition on unclassified windows. Maintain coverage across the other two F1 profiles, kernel alternatives and equivalences.",
     "read_first": [
+      "sections/trigonal_horizontal_mark_exclusion.tex",
       "sections/trigonal_binary_norm.tex",
-      "sections/finite_marked_hilbert_contact.tex",
+      "sections/complete_arrow_return_test.tex",
       "research/notes/point_serre_test.tex",
-      "sections/trigonal_horizontal_mark_exclusion.tex"
+      "sections/finite_koszul_return_certificate.tex"
     ],
-    "known_obstruction": "Existence of the six numerical triples, all-window recognition, global coverage, exceptional loci and index-preserving equivalences remain open. The canonical tangent octad cannot itself implement a projective half-turn argument. Point-module purity does not detect the three arrow cones.",
-    "state_of_claim": "Six necessary triples remain in the generally twisted genus-three case of the reduced four-finite integral opposite octic transverse-17 cubic-kernel chart. For (2,3,3) the normalized binary resultant has discriminant c² disc(Q); c distinguishes a second octic determinant from a global linear syzygy and a fixed line of Q. At e=9 all raw relative fibres are ACM, even over double projected lines. The raw syzygy degrees are (4,4) or (3,5), respectively. On the associated F0 or F2 parametrization there are exactly three proper double basepoints on the three special fibres and four simple basepoints, possibly successive; no fibre is fixed. For (2,3,4) the ternary norm forces a binary splitting condition on residual quadric components. For four-finite standard Frobenius windows with all middle supports four, a point of local Hilbert peak at least three is off-diagonally Ext-isolated. Its four single Segre sections have just the self evaluation in geometric support at any opposite rank. The earlier high-order half-turn theorem excludes peak four at opposite rank at least eleven. At a point of peak at least three the four tangent hyperplane ideals coincide after multiplying by the reduced point ideal. Their common scheme has length eight, each tangent cut has length seven and adjacent pairs cut length six. The two adjacent socle directions are independent and obstruct a projectivity realizing the canonical point correspondence on this octad.",
+    "known_obstruction": "Existence of the five necessary triples is open. No uniform inverse Serre cutoff or certified finite filtration for every candidate is known. Coverage, exceptional values and index-preserving classification remain open.",
+    "state_of_claim": "The (2,3,4) chain is impossible. The marked contracted ruling and original negative section must separate. After their exceptional chain is removed, a fixed plane of old kernel coordinates vanishes scheme-theoretically on a general fibre above the middle line. The natural cokernel comparison then forces a constant vector in the moving rank-one image. Thus e=7 forces (3,3,3); across the genus-three generally twisted-cubic row the five necessary triples are (2,3,3),(3,3,3),(3,3,4),(3,3,5),(3,4,4). Degree two remains only at e=9. For any standard finite Frobenius window, with no finiteness hypothesis on its point scheme, AS is equivalent to purity of all inverse Serre iterates of the four canonical cones on full path bases for edges 01,12,23 and length-two block 13. The ranks 4,4,4,10 force negative cohomology to vanish, and bilateral AS socle vanishing gives necessity. A finite stable extension filtration containing these cones suffices; no uniform cutoff or filtration is known.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "In a four-finite truncation three cones of arrows nonvanishing on the point scheme lie in the right and left orthogonals of all geometric point modules. All three cones together with any one vertex projective generate the bounded derived category. This does not give a bound on inverse Serre iteration.",
+    "parallel_certificate_action": "In four-finite windows nine entries suffice for purity through a chosen return; on the rational twenty-point companion the first nine complexes pass over QQ. Three arrow cones and one rectangular cone give a finite collection sufficient at each return, with a two-object variant. Another sufficient test uses opposite-side localized simples. No all-return certificate for an arbitrary window is implied.",
     "parallel_read_first": [
       "sections/finite_adjacent_rank_one_sections.tex",
       "sections/finite_noncyclic_direction_scheme.tex",

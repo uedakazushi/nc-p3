@@ -233,3 +233,138 @@ $D^b(\operatorname{mod} B)$ を厚い三角部分圏として生成する。
 $\mathbf R\operatorname{Hom}_B(P_j,X)$ が零対象を検出する。
 この事実は各既知複体の消滅を有限個の対象で検査するもので、
 逆 Serre の何回目までを検査すれば足りるかという問題はなお残る。
+
+\paragraph{一点の左右解消による九成分判定。}
+四辺有限な標準有限 Frobenius 切断を仮定し、この節の前向き右加群規約を保つ。
+$\Theta=\mathbf R\operatorname{Hom}_B(DB,B)[3]$、
+$K_s=\Theta^{\otimes_B^{\mathbf L}s}$ ($K_0=B$) と置く。
+$F_R=-\otimes_B^{\mathbf L}\Theta$、$F_L=\Theta\otimes_B^{\mathbf L}-$ は
+右・左加群の逆 Serre 三移動である。実際、$DB$ は両側の Serre 双加群であり、
+その逆双加群は有限大域次元により評価・余評価で特徴付けられる。
+従って左右で同じ $\Theta$ を使える。
+また $K_s\in D^{\le0}$ は大域次元三以下での振幅から従う。
+
+\begin{proposition}\label{prop:point-serre-nine-corners}
+任意の $s\ge0$ について $K_s$ が通常の双加群である必要十分条件は
+\[
+              e_iK_s e_j\in D^{\ge0}(k)\qquad(0\le i\le2,\ 1\le j\le3)
+\]
+である。この九条件が一つの端点 $s$ で成り立てば $0\le m\le s$ における
+全十六成分が純粋である。
+\end{proposition}
+\begin{proof}
+一点 $p$ を取り、右点加群の解消 \eqref{eq:point-serre-linear-resolution} を
+末端から読めば、$P_3$ は
+\[
+          P_2^{\oplus3}\longrightarrow P_1^{\oplus3}\longrightarrow
+          P_0\longrightarrow M(p)
+\]
+を次数 $0,1,2,3$ に置いた複体と同型である。$-\otimes_B^{\mathbf L}K_s e_j$
+を適用すれば、最後の項は $F_R^sM(p)e_j\simeq M(p)e_j$ である。
+従って、固定した $j$ について最初の三項の像が $D^{\ge0}$ に属せば
+全複体の像 $e_3K_s e_j$ も $D^{\ge0}$ に属する。これは次数による有限な
+切断列から従い、導来関手が項ごとの普通のテンソル積で計算できるという仮定は不要である。
+これで $j=1,2,3$ の全ての行が純粋となる。反転した左点加群の解消では
+$Be_0$ を $Be_1,Be_2,Be_3$ と左点加群により同様に表せる。
+$e_iK_s\otimes_B^{\mathbf L}-$ を適用して残る第零列が純粋となる。
+逆向きは成分への制限である。最後は $F_R(D^{\le0})\subset D^{\le0}$ と
+$F_R^{-1}(D^{\ge0})\subset D^{\ge0}$ による端点純粋性
+\texttt{eq:indexed-return-endpoint-purity}から従う。
+\end{proof}
+
+\paragraph{左右を交換して矢の錐から全反復を認証する十分条件。}
+点の全台を避ける $h_i\in X_i$ ($0\le i\le2$) と、前述の右加群の錐
+$C_i=\operatorname{Cone}(P_{i+1}\xrightarrow{h_i} P_i)$ を取る。
+$h_i:e_iN\leftarrow e_{i+1}N$ が三箇所とも同型である有限次元\emph{左}加群 $N$
+の全体を $\mathcal L$ とする。なお、$C_i$ 自体は既に通常の加群である。
+$P_{i+1}$ の各成分は長さ二以下の語であり、点グラフへの評価はこれらの経路商上で単射である。
+長さ二では有限完全交叉の $(1,1)$ 消滅式がちょうど六関係であり、それより短い場合も
+定理\texttt{thm:finite-cubic-separators}の点座標の非退化性から従う。
+$h_i$ は点グラフの全局所環で単元として自明化できるので、$h_i$ を掛けて
+零となる語は評価後にも零であり、もとの経路商で既に零である。
+従って三つの錐の次元列は順に $(1,3,6,10),(0,1,3,6),(0,0,1,3)$ である。三つの同型で四頂点の空間を一つに同定し、
+$h_i$ を恒等行列に換えて残りの矢を変数とし、元の二窓の関係を課した
+一頂点の代数を $A_h$ とする。左加群の合成順で関係を課す。
+同定を戻すことで $\mathcal L\simeq A_h\text{-}\operatorname{mod}_{\mathrm{fd}}$
+となり、$\mathcal L$ は $B\text{-}\operatorname{mod}$ 内で拡大に閉じる。
+$A_h$ が無限次元でも、この圏の各対象には有限組成列がある。
+
+\begin{proposition}\label{prop:point-serre-opposite-cone-certificate}
+$\mathcal L$ 内の各単純対象 $L$ について
+$F_L^{-1}L=DB\otimes_B^{\mathbf L}L[-3]$ が通常の左加群で再び
+$\mathcal L$ に属すると仮定する。次の二つが成り立つ。
+\begin{enumerate}
+\item 固定した $s\ge0$ で三つの $F_R^s C_i$ が通常の右加群なら $F_R^s B$ も純粋である。
+\item 有限個の通常の右加群による拡大閉包が三つの $C_i$ を含み、
+各生成加群の $F_R$ による像が通常の加群として同じ拡大閉包に入れば、
+$B$ は三表現無限であり、系\texttt{cor:two-window-extension}の標準 AS 延長を持つ。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\mathcal L$ の単純対象に対する仮定と拡大閉性から、三角の長完全列により
+$F_L^{-1}(\mathcal L)\subset\mathcal L$ となる。特に $F_L^{-s}L$ は通常の左加群である。
+$F_R^s C_i$ は $e_{i+1}K_s\xrightarrow{h_i}e_iK_s$ の錐なので、
+その純粋性は任意の $t<0$ で両端の $H^t$ を同型に移す。
+従って各 $H^t(K_s)e_j$ は、右加群の錐から得た条件により $\mathcal L$ の\emph{左}加群である。
+もし負のコホモロジーがあれば、ある $j$ を固定し $K_s e_j$ の最低非消滅次数 $t<0$
+を取る。この左加群 $H^t(K_s)e_j$ は $\mathcal L$ の単純な部分対象 $L$ を持つ。
+$L$ からの単射は左 $B$ 加群の非零射である。最低次数の切断列から
+\[
+ 0\ne\operatorname{Hom}_B(L,H^t(K_s)e_j)
+   \simeq\operatorname{Hom}_{D(B\text{-}\mathrm{mod})}(L,K_s e_j[t])
+   \simeq\operatorname{Hom}_{D(B\text{-}\mathrm{mod})}(F_L^{-s}L,Be_j[t])=0
+\]
+となり矛盾する。最後は二つの通常の加群間の負の Ext の消滅である。
+$K_s\in D^{\le0}$ より第一の結論が従う。
+第二の仮定で指定した有限個の加群の実 filtration は $F_R$ を適用しても拡大に留まるので、
+各 $F_R^s C_i$ は通常の加群である。第一の結論を全ての $s$ に適用すればよい。
+\end{proof}
+
+有限次元の $A_h$ の基底と乗法を確認できる入力では、その有限個の単純加群の
+$F_L^{-1}$ と $h_i$ の可逆性は有限行列で検査できる。例えば生成元の語が固定した長さ
+までの語で張られることを、全ての境界の語の還元を関係イデアル内の恒等式として示せば、
+$A_h$ の有限次元性の上界が得られる。さらに全単純が一次元である場合には、
+$h_i$ の可逆性と有限点グラフにより各単純は左点加群であり、$F_L$ に固定されるので
+この検査は自動である。右側の有限拡大閉包については、三つの錐と各生成加群の像に対する
+実 filtration を有限な証明データとする。射影加群 $B$ 自身の filtration を要求しない。
+全候補の $A_h$ の有限次元性、全ての錐の反復における射影間写像の単射性、
+この形式の証明書の必要性は主張していない。
+
+\paragraph{末端の長方形写像を加える無条件の判定。}
+前向きの右加群規約で $a,b\in X_2$ を一次独立な二つの矢とし、
+\[
+             D=\operatorname{Cone}(P_3\xrightarrow{(a,b)^t}P_2^{\oplus2})
+\]
+とする。$P_3$ は末端の単純射影であり、この写像は単射である。
+従って $D$ は次元列 $(0,0,2,7)$ の通常の加群である。さらに
+$\operatorname{End}_B(D)=k$ である。実際 $D$ は頂点二の二元で生成され、
+頂点三の関係は $e_1\otimes a+e_2\otimes b$ の張る直線だけである。
+生成空間の自己準同型はこの直線を保ち、$a,b$ の独立性からスカラーとなる。
+この表示は根基内の非零関係を持つ極小表示なので $D$ は射影ではない。
+
+\begin{proposition}\label{prop:point-serre-rectangular-cones}
+任意の $s\ge0$ で $F_R^s C_0,F_R^s C_1,F_R^s C_2,F_R^sD$ が通常の加群なら、
+$F_R^s B$ は通常の加群である。特に、これら四つの初期加群を含む有限個の通常の加群の
+実拡大閉包が、その生成加群に対する $F_R$ の適用で保たれれば、
+$B$ は三表現無限である。左の局所化代数やその単純加群に条件は要らない。
+\end{proposition}
+\begin{proof}
+任意の $t<0$ について $N_i=H^t(e_iK_s)$ とする。三つの $C_i$ の錐の
+コホモロジー完全列により $N_{i+1}\simeq N_i$ である。$D$ の錐から同時に
+$N_3\simeq N_2^{\oplus2}$ が従う。有限次元性から $N_2=0$ となり、四つとも零である。
+$K_s\in D^{\le0}$ と合わせれば第一の結論を得る。指定した実 filtration がある場合には
+四加群の全反復が通常の加群となるので、第一の結論を全ての $s$ に適用する。
+\end{proof}
+
+同じ次元の比較は、四つの初期対象を二つにまとめることも許す。
+$C_2$ と
+\[
+  D'=\operatorname{Cone}\bigl(P_3\xrightarrow{(r,q,a,b)^t}
+                     P_0\oplus P_1\oplus P_2^{\oplus2}\bigr)
+\]
+を取る。$r:P_3\to P_0$, $q:P_3\to P_1$ は任意であり、末端の二成分があるので
+$D'$ は通常の加群である。固定した $s$ で両像が普通の加群なら
+$\dim N_3=\dim N_2$ と
+$\dim N_3=\dim N_0+\dim N_1+2\dim N_2$ が両立し、全 $N_i$ が零となる。
+よってこの二加群の実 filtration にも同じ十分条件が成立する。
+こちらでは $D'$ の直既約性を必要としない。
