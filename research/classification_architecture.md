@@ -397,3 +397,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 七退化上界の[特殊平面三次の直線鉛筆](../sections/trigonal_three_cubic_relations.tex)で、直線因子の重複度から固有母線上の底点列を決定した。三因子なら長さ三の指定印は八個以上である。
 
 七退化上界の[二十印の等号と共通割線](../sections/trigonal_three_cubic_relations.tex)で、二つの水平縮約と階数二の割線を強制した。一般認識では[全量子多項式窓の二錐の実濾過](../sections/complete_arrow_return_test.tex)を構成した。
+
+種数三・一般空間三次で[三本の母数三次関係を全排除](../sections/trigonal_equal_cubics_exclusion.tex)した。残る三組の各評価像とシジジー次数を同節末の系に記す。一般認識の[正規旗上の二錐実濾過](../sections/complete_arrow_return_test.tex)は四つの有限型加群族による。

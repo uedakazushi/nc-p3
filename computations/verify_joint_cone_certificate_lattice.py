@@ -49,3 +49,15 @@ for width in (2,3,4):
     assert all(n >= 0 for n in flag) and flag.rank() == 4
     assert action*flag == flag*(sp.eye(4)+lower)**4
 print("PASS ordinary linear flags for both column cones in all three widths")
+
+# The normal-flag column's truncated dimensions satisfy Pascal's exact sequences.
+def flag_dimension(level, twist):
+    return sp.Matrix([4*comb(j+twist+2,3-level)-comb(j+twist+1,3-level) for j in range(4)])
+
+for level in range(3):
+    for twist in range(9):
+        assert flag_dimension(level,twist+1)-flag_dimension(level,twist)==flag_dimension(level+1,twist)
+assert flag_dimension(3,0)==3*delta
+assert flag_dimension(0,0)==4*cartan[:,1]-cartan[:,2]
+assert flag_dimension(0,1)==4*cartan[:,0]-cartan[:,1]
+print("PASS four dimension types of full-column normal flags and their two seeds")
