@@ -1,0 +1,252 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{尖点有限下三角接合の非対称根の全排除}
+\label{sec:f2-cusp-finite-triangular-m-nonzero}
+
+第\ref{sec:f2-finite-triangular-linear}節の尖点型 $j=d=1$ を用い、
+$r=1$, $g_{12}=0$, $m\tau(\tau-1)\ne0$ とする。
+接合の跡は $u+w=1-1/\tau$、残余二次式は $q(z)=z^2-mz+n$ である。
+$u=0$, $w=0$, $n=0$ と残余重根を保持する。
+原加群の非巡回台を $D_2$ と書く。
+以下は原一次関係と必要な原二次関係による支持の包含であり、
+二次関係の一般枠を全母数で完備と仮定しない。
+
+\subsection{二次基底式と全射影境界}
+
+次の量を定める。
+\[
+ \begin{gathered}
+ \delta=\tau-1,\qquad D=2\tau u-\tau+1,\qquad
+ g=2\tau u+1,\qquad t_+=\tau u+\tau+1,\\
+ M=\frac{2mu}{\delta\tau},\qquad
+ N=\frac{m\tau^3v-n\delta}{\tau^4\delta},\qquad
+ P(Z)=-Z^2+MZ+N,\\
+ F(Z)=(u-3)P(Z)+\frac2\tau Z(DZ+\tau v),\qquad
+ J(Z)=\frac{v^2}{\tau}-\frac{D^2(MZ+N)}{\tau^3},\\
+ c_0=\frac{vt_+}{\tau^2},\qquad
+ d_0=-\frac{gt_+}{\tau^3}.
+ \end{gathered}
+\]
+ここで $P$ の先頭係数は常に $-1$ である。
+
+\begin{proposition}[下三角非対称根の非巡回台の被覆]
+\label{prop:f2-cusp-finite-triangular-m-nonzero-support}
+上の全母数において、$e=1$ の非巡回台は
+\begin{equation}\label{eq:f2-cusp-triangular-affine-coordinates}
+ \begin{split}
+ a&=\frac n{\tau^4}-\frac{m(2uZ+v)}{\delta\tau},\qquad
+ b=-\frac{m(gZ+\tau v)}{\delta\tau^3},\\
+ c&=c_0+Zx,\qquad d=d_0+x,
+ \end{split}
+\end{equation}
+および
+\begin{equation}\label{eq:f2-cusp-triangular-two-equations}
+                         F(Z)=0,\qquad xP(Z)+J(Z)=0
+\end{equation}
+で覆われる。$F\not\equiv0$ なら全射影非巡回台は、
+高々五点、一本の直線と四点、または二本の直線と三点で覆われる。
+直線候補に対応する根 $\zeta$ の条件は
+\begin{equation}\label{eq:f2-cusp-triangular-line-condition}
+                         P(\zeta)=0,\qquad D\zeta+\tau v=0
+\end{equation}
+である。ここでは被覆に用いる直線全体が実際の台に属するという逆包含は使わない。
+\end{proposition}
+\begin{proof}[原関係からの二式の強制]
+第\ref{sec:f2-finite-triangular-linear}節の一次枠を、その固有自由座標で列正規化した行列を
+$\overline L$ とする。添字は零始まりである。
+$e=1$ の行 $(0,1)$、列 $(1,3)$ は $\operatorname{diag}(1,1/\tau)$ なので、単元 Schur 消去ができる。
+$A=a-\tau b-n/\tau^4$, $x=d-d_0$ と置く。
+第三列の第三行の Schur 条件は
+\[
+                          c=c_0+\frac{\delta\tau^2}{m}Ax
+\]
+を与える。この代入後、原二次枠の列 $23$ の第三行 Schur 余りから
+$\tau\delta$ 倍した列 $20$ の同じ余りを引くと
+\[
+                 2m^2\tau^3\{\delta\tau(gA+\tau b)+mv\}
+\]
+となる。従って括弧内は零である。
+$Z=\delta\tau^2A/m$ と置けば式\eqref{eq:f2-cusp-triangular-affine-coordinates}を得る。
+この操作では $x,u,w,n$ のいずれも反転していない。
+
+$E=xP+J$ と書くと、第一列の下二つの一次 Schur 余りは
+\[
+                            E,\qquad (t_+/\tau)E+xF
+\]
+である。また二次列 $20,21$ の第三行の余りを $E_{20},E_{21}$ とすると
+\[
+ E_{20}=m^2\tau^5E+m^2\tau^3t_+F,\qquad
+ E_{21}-(m^2-n\delta^2)E_{20}=-2m^4\tau^4F.
+\]
+最後の係数は単元なので、$t_+=0$ を含めて $F=E=0$ が必要となる。
+
+全ての原関係と上の恒等式は
+\path{computations/verify_cubic_cone_genus_two_cusp_finite_triangular_m_nonzero.py}
+が原五切断から再構成する。
+選択した二次関係は全原係数を零化する多項式ベクトルであり、
+一般点の二次枠の特殊化後の独立性は用いない。
+\end{proof}
+\begin{proof}[全射影境界]
+$e=0,d=1$ では、$\overline L$ の行 $(0,2)$、列 $(2,3)$ の行列式は一である。
+Schur 条件は
+\[
+                    -(u-1)a+(\tau u-\tau+1)b=0
+\]
+を与える。$a=(\tau u-\tau+1)y$, $b=(u-1)y$ と書ける。
+この表示には $y=a-\tau b$ を使えるので、$u$ や $u-1$ を反転しない。
+原二次列 $1$ の第二行の Schur 余りは $-y^2\tau^5\delta$ であり、$a=b=0$ を得る。
+この後、一次条件と二次列 $22$ の条件はそれぞれ
+\[
+                       F(c)+(2+1/\tau)P(c)=0,\qquad
+                       m^4\tau^8\delta P(c)=0
+\]
+となる。従ってこの境界は
+\begin{equation}\label{eq:f2-cusp-triangular-d-boundary}
+                      [0:0:z:1:0],\qquad P(z)=F(z)=0
+\end{equation}
+に含まれる。
+
+$e=d=0,c=1$ では、第三列を第三列から $d_0$ 倍の第二列を引いたものへ変更すると、
+その列は $(0,0,1,-g/\tau)^{\mathsf t}$ となる。
+第一列とこの列の行 $(0,2)$ は行列式一の小行列をなす。
+残る一次条件は $ga-2\tau^2ub=0$ である。
+$a=2\tau^2uy$, $b=gy$ と置け、$y=b-a/\tau$ である。
+二次列 $1$ の余り $-y^2\tau^7\delta$ が $y=0$ を強制するが、
+二次列 $22$ の残る余りはその点で $-m^4\tau^8\delta$ となる。
+従ってこのチャートは空である。
+
+最後の直線 $c=d=e=0$ では、一次列 $0,1$ と二次列 $20$ の行 $(1,2,3)$ の小行列式は
+\[
+          -\frac{\tau^8\delta^3}{m}\,
+             a(a-\delta b)^2\{t_+a-\tau(t_++1)b\}
+\]
+である。最後の一次式は、$t_+=0$ のときも恒等零にならない。
+従ってこの直線からの候補は高々三点であり、
+\[
+ Q_0=[0:1:0:0:0],\qquad Q_\delta=[\delta:1:0:0:0],\qquad
+ Q_*=[\tau(t_++1):t_+:0:0:0]
+\]
+に取れる。この斉次計算は $b=0$ も含む。
+\end{proof}
+\begin{proof}[二次式の各根からの寄与]
+$F\not\equiv0$ なら、その有限根は高々二つである。
+$P(z)\ne0$ の根は式\eqref{eq:f2-cusp-triangular-two-equations}から高々一点を与える。
+$P(z)=0$ なら、アフィンファイバーが非空であるための必要条件は $J(z)=0$ である。
+恒等式
+\[
+ J(Z)=\frac{\tau^2v^2-D^2(Z^2+P(Z))}{\tau^3},\qquad
+ F(Z)=(u-3)P(Z)+\frac2\tau Z(DZ+\tau v)
+\]
+より、$P(z)=F(z)=J(z)=0$ は $P(z)=Dz+\tau v=0$ と同値である。
+実際 $z\ne0$ なら第二式を使い、$z=0$ なら第一式が $v=0$ を与える。
+この場合、$z$ を固定した式\eqref{eq:f2-cusp-triangular-affine-coordinates}は直線を与える。
+
+境界\eqref{eq:f2-cusp-triangular-d-boundary}も同じ根へ割り当てられる。
+$z\ne0$ なら $Dz+\tau v=0$ なので既述の直線の無限点である。
+$z=0$ のときも $v=0$ なら同様であり、$v\ne0$ ならアフィンファイバーは空で、境界の一点だけが寄与する。
+従って各根からの射影寄与は高々一点または一本の直線である。
+これに $Q_0,Q_\delta,Q_*$ を加えて主張の三つの被覆を得る。
+\end{proof}
+
+\input{../sections/sectional_seventeen_cubic_cone_genus_two_cusp_triangular_asymmetric_exception}
+
+\subsection{直線層の四次下界と恒等零層}
+
+\begin{proposition}[一・二直線層の一様四次下界]
+\label{prop:f2-cusp-finite-triangular-line-quartics}
+式\eqref{eq:f2-cusp-triangular-line-condition}を満たす根がある族では、全母数で $\dim I_4\ge7$ である。
+相異なる二根がこの条件を満たす族では、全母数で $\dim I_4\ge9$ である。
+\end{proposition}
+\begin{proof}
+一つの根を $\zeta$ とすると、その全条件は
+\[
+                         v=-D\zeta/\tau,\qquad
+                         n=m\tau^2\zeta-\tau^4\zeta^2
+\]
+で被覆できる。$\zeta=0$ も許す。
+二つの相異なる根があるなら、一次式 $DZ+\tau v$ は恒等零なので
+\[
+                            u=\frac{\tau-1}{2\tau},\qquad v=0
+\]
+である。この族では $m,n$ をともに動かす。
+これらの整な母数族の原四次作用素は $97\times70$ であり、
+分数体上の厳密階数は順に $63,61$ である。
+原作用素への全核恒等式を検算し、単元だけで定義された原行列の階数半連続性を用いると、
+全特殊化で四次核の次元はそれぞれ七、九以上となる。
+一般核枠をそのまま特殊化して独立とする議論ではない。
+前述の検算コードが、この二族の原四次作用素と全核恒等式も再生成する。
+\end{proof}
+
+\begin{proposition}[恒等零二次式の全支持と十二印上界]
+\label{prop:f2-cusp-finite-triangular-zero-quadratic-support}
+$F\equiv0$ の全母数は、命題\ref{prop:f2-cusp-triangular-asymmetric-exceptional-quartics}の
+二族 $\mathrm A,\mathrm B$ で覆われる。
+このとき非巡回台は、次数の総和が三以下の有理曲線と直線、および二点 $Q_0,Q_\delta$ で覆われる。
+任意の実入力中心からの射影像に属する指定印は高々十二個である。
+\end{proposition}
+\begin{proof}
+$F$ の三係数は
+\[
+                 3u+1+2/\tau,\qquad 2v+M(u-3),\qquad (u-3)N
+\]
+である。最初の消失から $u=-(\tau+2)/(3\tau)$ を得る。
+$u\ne3$ なら $N=0$ であり、残る二式は族 $\mathrm A$ を与える。
+$u=3$ なら $\tau=-1/5$, $v=0$ であり、$n$ を自由にした族 $\mathrm B$ となる。
+
+$P$ は恒等零でないので、$x=-J/P$ を式\eqref{eq:f2-cusp-triangular-affine-coordinates}へ代入した
+有理曲線を $C$ とする。その母数表示は分母を払うと
+\[
+                        (aP,bP,c_0P-ZJ,d_0P-J,P)
+\]
+であり、各成分の次数は三以下である。
+$J\equiv0$ の場合は $\gcd(P,0)=P$ とする。
+$\gcd(P,J)$ の次数を $k$ とすると、約分後の母数表示の次数は $3-k$ 以下となる。
+$a,b$ の $Z$ の一次係数は同時に零とならないので、$C$ は曲線である。
+$P=J=0$ の相異なる根から加わる直線は高々 $k$ 本である。
+従って全曲線成分の次数の総和は三以下である。
+
+境界 $e=0,d\ne0$ の根で $J(z)\ne0$ なら、$x=-J/P$ はそこで真の極を持つので、
+$[0:0:z:1:0]$ は $C$ の閉包に含まれる。
+$J(z)=0$ なら、その点は当該根の直線上にある。
+残る第三候補 $Q_*$ は $C$ の $Z=\infty$ の像
+\[
+                         [2\tau^2u:2\tau u+1:0:0:0]
+\]
+に一致する。実際、二座標は同時に零とならず、
+\[
+ t_+\,2\tau^2u-\tau(t_++1)(2\tau u+1)
+                       =-\tau(3\tau u+\tau+2)=0
+\]
+である。従って別に加える点は $Q_0,Q_\delta$ だけである。
+
+次数 $d$ 以下の $\mathbb P^1$ 母数表示を持つ曲線の射影像上には、指定印は高々 $3d+1$ 個ある。
+指定二十印の三次評価が同型である一方、その曲線へ引き戻した三次式の空間の次元は高々 $3d+1$ だからである。
+また直線上の指定印は系\ref{cor:finite-no-four-on-line}により高々三個である。
+中心射影での約分や次数低下もこの上界を保つ。
+従って $C$ と根の直線の合計は高々 $3(3-k)+1+3k=10$ 印であり、
+固定二点を加えて十二印以下となる。
+\end{proof}
+
+\begin{theorem}[有限尖点下三角型の $m\ne0$ 層の全中心排除]
+\label{thm:f2-cusp-finite-triangular-m-nonzero-excluded}
+被約四辺有限な標準 Frobenius 窓で、整な反対八次曲面と余因子横断次数十七を持つ候補を考える。
+上記の尖点 $j=d=1$、有限非零相異母数、下三角接合、$m\ne0$ の全母数は実窓から排除される。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:f2-finite-triangular-m-nonzero-no-three-generator}により $D_3$ は空である。
+$F\not\equiv0$ で直線がない被覆なら、非巡回像上の指定印は高々五個である。
+系\ref{cor:f2-finite-triangular-dependent-five-quartics}と
+系\ref{cor:finite-dependent-five-quartics-obstruction}を適用して矛盾する。
+
+直線が一つまたは二つある被覆では、指定印の上界はそれぞれ七、九である。
+命題\ref{prop:finite-quartic-first-jet-bound}による四次空間の上界は
+\[
+                         5+\sigma(7)=6,\qquad 5+\sigma(9)=7
+\]
+であり、命題\ref{prop:f2-cusp-finite-triangular-line-quartics}の下界七、九に反する。
+
+$F\equiv0$ なら、非巡回像上の指定印は十二以下である。
+同じ一般評価による四次空間の上界は $5+\sigma(12)=10$ であるが、
+命題\ref{prop:f2-cusp-triangular-asymmetric-exceptional-quartics}の一様下界は十一である。
+これも矛盾する。全ての議論は射影中心を固定せずに成立する。
+\end{proof}

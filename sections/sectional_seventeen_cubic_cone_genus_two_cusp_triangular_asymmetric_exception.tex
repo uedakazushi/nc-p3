@@ -1,0 +1,59 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{尖点下三角非対称族の二つの例外表示と十一四次式}
+\label{subsec:f2-cusp-triangular-asymmetric-exceptional-quartics}
+
+\begin{proposition}[二つの例外母数族の一様四次下界]
+\label{prop:f2-cusp-triangular-asymmetric-exceptional-quartics}
+有限尖点型 $j=d=1$、$r=1$、$g_{12}=0$ の原五切断模型で、
+$m\ne0$、$\tau(\tau-1)\ne0$ とする。
+次の二つの母数族では、原四次代入核 $I_4$ は全母数で次元十一以上である。
+\begin{align*}
+ \mathrm A:\quad &
+ u=-\frac{\tau+2}{3\tau},\qquad
+ v=-\frac{mu(u-3)}{\tau(\tau-1)},\qquad
+ n=\frac{m\tau^3v}{\tau-1},
+ &&(\tau,m)\text{ が母数},\\
+ \mathrm B:\quad &
+ \tau=-\frac15,\qquad u=3,\qquad v=0,
+ &&(m,n)\text{ が母数}.
+\end{align*}
+接合の右下成分は、いずれも留数必要条件 $w=1-\tau^{-1}-u$ で定める。
+$v=0$、$n=0$、有限重根、および二表示の交わりを除外しない。
+\end{proposition}
+\begin{proof}
+二表示の整な母数環をそれぞれ
+\[
+ \mathbb Q[\tau,m,\{\tau(\tau-1)m\}^{-1}],\qquad
+ \mathbb Q[m,n,m^{-1}]
+\]
+とする。表示 $\mathrm A$ では $u,v,n$ を上記の式で順に定めた後、
+原五切断へ同時に代入する。表示 $\mathrm B$ では $\tau,u,v$ だけを固定する。
+原入力の係数に現れる分母は、表示 $\mathrm A$ では非零定数と $\tau,\tau-1$ の冪だけであり、
+表示 $\mathrm B$ では非零定数だけである。
+従って全許容母数で原代入作用素を定義できる。
+
+両表示とも、二次・三次・四次作用素の大きさ、分数体上の厳密な一般階数、
+一般核次元は同じ表で与えられる。
+\[
+ \begin{array}{c|c|c|c}
+ \text{次数}&\text{行列の大きさ}&\text{一般階数}&\text{一般核次元}\\\hline
+ 2&29\times15&15&0\\
+ 3&58\times35&33&2\\
+ 4&97\times70&59&11
+ \end{array}
+\]
+特に一般点には二次零化式はないので、二次零化式の存在を本族の排除に用いることはできない。
+この表の核次元の等号を全特殊化に対して主張するものではない。
+
+厳密消去により得た二本の三次核と十一本の四次核について、
+分母を払った多項式ベクトルを原作用素の全行に掛け、全係数が零となることを検算する。
+自由座標における非零係数により、これらは分数体上で独立である。
+各母数環は整なので、四次作用素の全 $60$ 次小行列式は恒等的に零となる。
+従って全許容特殊化で階数は $59$ 以下となり、核次元は十一以上である。
+一般核枠そのものの特殊化後の独立性を仮定する必要はない。
+
+原五切断からの全行列構成と全核恒等式は
+\path{computations/verify_cubic_cone_genus_two_cusp_triangular_asymmetric_exception.py}
+で再現できる。計算には有理数上の厳密演算、SymPy、python-flint を用いる。
+\end{proof}

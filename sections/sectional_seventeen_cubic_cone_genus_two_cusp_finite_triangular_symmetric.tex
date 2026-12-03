@@ -1,0 +1,253 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{有限尖点型の下三角接合と対称残余二根の排除}
+\label{sec:f2-cusp-finite-triangular-symmetric}
+
+尖点 $j=d=1$ の二中心分配枝で $r=1$、$\tau(\tau-1)\ne0$ とし、
+接合行列と残余二次式を
+\[
+ A=\begin{pmatrix}u&0\\v&w\end{pmatrix},\qquad
+ w=1-\tau^{-1}-u,\qquad q(z)=z^2+n
+\]
+とする。有限重根 $n=0$ も含め、$u,v,n$ に追加の開条件を課さない。
+五切断は命題\ref{prop:f2-cusp-finite-nonscalar-uniform-frames}の表示に
+$g_{12}=m=0$ を代入したものである。
+以下では
+\begin{gather*}
+ N=n/\tau^4,\quad \delta=u-w=2u-1+\tau^{-1},\quad
+ p=v^2+N\delta^2,\\
+ h=u+1+\tau^{-1},\quad K=3u+1+2\tau^{-1},\\
+ c_* =\frac{vh}{\tau},\qquad
+ d_*=-\frac{2\tau^2u^2+2\tau^2u+3\tau u+\tau+1}{\tau^3}
+\end{gather*}
+と略記する。非スカラー条件は $(\delta,v)\ne(0,0)$ である。
+
+\begin{proposition}[一様な低次枠と三生成台]
+\label{prop:f2-cusp-triangular-symmetric-frames-D3}
+原一次作用素は $22\times20$、原二次作用素は $48\times60$ であり、
+全許容母数で階数はそれぞれ $16,36$ である。
+四本の一次関係と二十四本の二次関係からなる完備枠を、
+原作用素の単元小行列式 $\tau^{65},-\tau^{294}$ により構成できる。
+完全な関係行列を $T=[L\ N_2]$ とし、階数一以下の低次三生成台を
+$\mathcal D^{\le2}_3$ とすると
+\[
+ \mathcal D^{\le2}_3=
+ \begin{cases}
+ \varnothing,&p\ne0,\\
+ \{P_*\},&p=0,
+ \end{cases}
+ \qquad P_*=[N:0:c_*:d_*:1].
+\]
+特に全次数の三生成台は、$p\ne0$ なら空、$p=0$ なら高々この一点である。
+\end{proposition}
+\begin{proof}
+原作用素から固定ピボットを用いて核を再構成し、全原行への代入恒等式を検算する。
+上記の単元小行列式と、自由列における核枠の単元係数が、
+全特殊化での階数と核枠の完備性を保証する。
+行・列の添字を零から数えると、得られる一次列のうち二本は
+\[
+ L_2=\begin{pmatrix}0\\e\\\tau d-(u-1)^2e\\\tau(u-1)d\end{pmatrix},\qquad
+ L_3=\begin{pmatrix}0\\0\\\tau^4(a-\tau b)-ne\\\tau^4b\end{pmatrix}.
+\]
+$e=1$ で $L_2$ の第二成分を消去した行列を
+\[
+                       E=T-L_2T_{1,*}
+\]
+とする。階数一以下なら $L_3=0$ なので $a=N,b=0$ であり、
+\[
+                    E_{0,0}=\tau^6(c-c_*),\qquad
+                    E_{0,1}=\tau^3(d-d_*)
+\]
+から $c=c_*,d=d_*$ となる。
+$P_*$ における $E_{2,0}$ は $\tau^5p$ に等しい。
+さらに $E$ の全二十八列の全成分は、$\tau$ の冪だけを分母とする係数と $p$ の積である。
+従って $p=0$ が必要十分であり、$L_2$ の第二成分が一なので階数は正確に一である。
+
+$e=0,d\ne0$ では $L_2$ と $L_1$ が独立である。
+$e=d=0,c\ne0$ でも $L_0$ と $L_1$ が独立である。
+残る $e=d=c=0$ では $L_3\ne0$ であり、階数一の必要条件は
+\[
+          -(u-1)a+(\tau(u-1)+1)b=0.
+\]
+従って $[a:b]=[\tau(u-1)+1:u-1]$ と書ける。
+この代表では $(L_3)_2=\tau^4$ であり、原二次列を含めた小行列式
+\[
+          (L_3)_2T_{1,11}-(L_3)_1T_{2,11}=-\tau^{13}
+\]
+が非零である。よって境界には階数一の点がない。
+\end{proof}
+
+\begin{proposition}[普遍直線と残余二次曲線による非巡回台の被覆]
+\label{prop:f2-cusp-triangular-symmetric-support}
+階数二以下の低次非巡回台 $\mathcal D^{\le2}_2$ は、次の普遍直線
+\begin{equation}\label{eq:f2-cusp-triangular-symmetric-universal-line}
+ \ell_0:\quad
+ [a:b:c:d:e]=[Ne+(\tau h+1)A:hA:c_*e:d_*e:e],
+ \qquad [A:e]\in\mathbb P^1,
+\end{equation}
+と固定二点
+\[
+                        Q_b=[0:1:0:0:0],\qquad Q_r=[\tau-1:1:0:0:0]
+\]
+および平面 $a=Ne,b=0$ 上の集合で覆われる。
+この平面上で
+\[
+                       x=\tau(c-c_*e),\qquad y=\tau(d-d_*e)
+\]
+と置くと、$P_*$ 以外の残余集合は
+\begin{equation}\label{eq:f2-cusp-triangular-symmetric-conic-line}
+             x^2+Ny^2-pye=0,\qquad Kpe+2vx-2N\delta y=0
+\end{equation}
+に含まれる。従って次が成立する。
+\begin{enumerate}
+\item $p\ne0$ なら、全射影台は一直線と高々四点で覆われる。
+\item $p=0$ かつ $(\delta,v)\ne(0,0)$ なら、全射影台は二直線と固定二点で覆われる。
+第二直線は $a=Ne,b=0,x=sy$ であり、その傾きは
+\[
+                              s^2+N=0,\qquad vs=N\delta
+\]
+を満たす唯一の値である。両直線は $P_*$ で交わる。
+\end{enumerate}
+根の合流、$n=0$、$v=0$、$h=0$、$K=0$ を除外しない。
+\end{proposition}
+\begin{proof}
+$e=1$ で前証明の $E$ を使う。
+$A=a-\tau b-N$ と置くと、$L_3=(0,0,\tau^4A,\tau^4b)^{\mathsf t}$ である。
+$L_3\ne0$ なら $\operatorname{rank}E\le1$ から第一行は零でなければならず、
+前証明の二成分により $c=c_*,d=d_*$ となる。
+この代入の後、原二次列の成分は
+\[
+                         E_{0,15}=\tau^5(hA-b)
+\]
+となるので $b=hA$、従って
+$a=N+(\tau h+1)A$ を得る。
+これは \eqref{eq:f2-cusp-triangular-symmetric-universal-line} のアフィン部分である。
+この直線に沿って全二十八列は $E_{0j}=0$、$E_{3j}=hE_{2j}$ を満たす。
+よって、実際に直線全体が低次非巡回台に含まれる。
+
+$L_3=0$ なら $a=N,b=0$ である。
+$E$ の行 $0,2,3$ と列 $0,1$ を取り、列を $\tau^5,\tau^2$ で割る。
+第三行に第二行の $(\delta+1)$ 倍を加え、第一行の $v$ 倍を引くと、
+次の行列を得る。
+\begin{equation}\label{eq:f2-cusp-triangular-symmetric-canonical-matrix}
+ \begin{pmatrix}
+ x&y\\
+ p-Ny&x\\
+ Kp-2N\delta y&-2vy
+ \end{pmatrix}.
+\end{equation}
+その階数は一以下なので、最初の二行の小行列式から
+$x^2+Ny^2-py=0$、第一・第三行から
+$y(Kp+2vx-2N\delta y)=0$ を得る。
+$y=0$ なら $x=0$ であり、これは $\ell_0$ 上の点 $P_*$ である。
+$y\ne0$ では \eqref{eq:f2-cusp-triangular-symmetric-conic-line} を得る。
+ここでは選択した一次列による必要条件だけを使っている。
+
+射影境界を三つのチャートで検査する。
+$e=0,d=1$ では行 $0,2$、列 $1,2$ の小行列式が $\tau^4$ である。
+この単元を用いて得た下二行を $D$ とすると
+\[
+                        D_{1,17}=-\tau^5a,\qquad
+                        D_{0,27}=\tau^6(a-\tau b)
+\]
+だから $a=b=0$ である。その後の二成分は
+\begin{gather*}
+ D_{1,27}=\tau^6(c^2+N),\\
+ D_{1,0}-(3u-1+\tau^{-1})D_{1,27}=2\tau^6(vc-N\delta)
+\end{gather*}
+であり、これは \eqref{eq:f2-cusp-triangular-symmetric-conic-line} の $e=0$ の条件に等しい。
+$e=d=0,c=1$ では行 $0,2$、列 $0,1$ の単元小行列式 $\tau^9$ を用いると、
+Schur 成分に非零定数 $\tau^6$ が現れるので台は空である。
+最後に $e=d=c=0$ では、原行 $1,2,3$、列 $0,3,11$ の小行列式が
+\[
+ \tau^{17}a\bigl(a-(\tau-1)b\bigr)^2
+ \bigl((\tau u+\tau+1)a-\tau(\tau u+\tau+2)b\bigr)
+\]
+となる。最後の一次因子の二係数が同時に零となることはない。
+従って境界は $Q_b,Q_r$ および
+$[\tau h+1:h:0:0:0]$ で覆われ、最後の点は $\ell_0$ の無限遠点である。
+これで全射影チャートを被覆した。
+
+$p\ne0$ なら \eqref{eq:f2-cusp-triangular-symmetric-conic-line} の二次曲線は滑らかである。
+同式の一次式が恒等的に零なら $v=N\delta=0$ となって $p=0$ に反する。
+従ってその交点は高々二点であり、$\ell_0$ と固定二点を加えて第一の被覆を得る。
+
+$p=0$ とする。$y\ne0$ で $s=x/y$ と置くと傾きの二式を得る。
+$N=0$ なら $v=0$ であり、非スカラー条件から $\delta\ne0$、傾きは $s=0$ だけである。
+$N\ne0$ で $v=0$ なら $p=0$ により $\delta=0$ となり、これは除外したスカラー層である。
+従って非スカラー層では $v\ne0$ であり、$s=N\delta/v$ が唯一の傾きとなる。
+この値は $p=0$ により $s^2+N=0$ を満たす。
+第二直線と $\ell_0$ は共に $P_*$ を通るので、第二の被覆を得る。
+\end{proof}
+
+\begin{proposition}[下三角対称族の一様な八次元四次空間]
+\label{prop:f2-cusp-triangular-symmetric-eight-quartics}
+全許容母数で、原五切断への四次代入核 $I_4$ は次元八以上である。
+\end{proposition}
+\begin{proof}
+整な母数環
+$\mathbb Q[\tau,u,v,n,\{\tau(\tau-1)\}^{-1}]$ 上の原四次代入作用素は
+$97\times70$ 行列であり、その分数体上の厳密な階数は $62$ である。
+消去で得た八本の多項式核を原作用素の全九十七行に代入し、
+全て零であることと、自由座標による一般独立性を確認する。
+従って全 $63$ 次小行列式は母数環で恒等的に零となり、
+全特殊化で階数は $62$ 以下、核次元は八以上となる。
+一般核枠の特殊化後の独立性は仮定しない。
+
+上記の完備低次枠、全射影チャートの単元消去、全二次列による三生成点の確認、
+および原四次核の全恒等式は
+\path{computations/verify_cubic_cone_genus_two_cusp_finite_triangular_symmetric.py}
+で、原五切断からキャッシュなしで再現できる。
+計算には有理数上の厳密演算、SymPy、python-flint を用いる。
+\end{proof}
+
+原模型には簡潔な三次零化式もある。
+$\ell=a-Ne$、$T_0=\tau b-\ell$ と置くと
+\[
+                        \tau dT_0^2-eb\bigl((u-1)T_0-b\bigr)=0
+\]
+が原五切断への代入で恒等的に成立する。
+これは $t=T_0/b$ と $d/e=((u-1)t-1)/(\tau t^2)$ から分母を払った恒等式であり、
+$b=0$ や $t=0$ を除外する主張ではない。
+以下の排除にはこの三次式の生成性は用いない。
+
+\begin{theorem}[下三角非スカラー接合の対称有限根の全中心排除]
+\label{thm:f2-cusp-triangular-symmetric-all-centres-excluded}
+尖点 $j=d=1$ の二中心分配枝で、$r=1$、$\tau(\tau-1)\ne0$、
+$g_{12}=m=0$、$(\delta,v)\ne(0,0)$ とする。
+この全母数族は、どの四入力中心からも、被約四辺有限・整反対八次・
+余因子横断次数十七の実窓を与えない。
+\end{theorem}
+\begin{proof}
+実窓を与える中心が存在すると仮定し、原始生成加群を $\mathsf M$、
+中心方向を分けた五変数環を $S=R[z]$ とする。
+非零の旧核から生成される原始加群の函数体内表示により
+$I_4=\operatorname{Ann}_S(\mathsf M)_4$ である。
+実窓との同定により $\mathsf M$ は $R$ 上有限で、指定二十印のファイバーは三次元である
+（定理\ref{thm:f2-five-linear-relations-invertible-centre}、
+補題\ref{lem:f2-five-one-centre-module-identification}）。
+整八次像から $\operatorname{Ann}_R(\mathsf M)_4=0$ も従う。
+非巡回像と三生成像に属する指定印数を $m_2,m_3$ とする。
+
+$p\ne0$ では、支持被覆と系\ref{cor:finite-no-four-on-line}により $m_2\le7$、
+三生成台の記述により $m_3=0$ である。
+命題\ref{prop:finite-quartic-first-jet-bound}から
+\[
+                         \dim I_4\le5+\sigma(m_2)\le6
+\]
+となり、前命題の八次元下界と矛盾する。
+
+$p=0$ の非スカラー層では二直線と二点による被覆から $m_2\le8$、
+三生成台が高々一点であることから $m_3\le1$ である。
+従って同じ命題から
+\[
+                         \dim I_4\le5+m_3+\sigma(m_2)\le7
+\]
+となり、再び八次元下界と矛盾する。
+射影による曲線の縮約や印の合流はいずれの上界も増加させない。
+\end{proof}
+
+スカラー層 $(\delta,v)=(0,0)$ は系\ref{cor:f2-all-finite-mother-scalar-exclusion}で既に排除される。
+従って有限非零相異なる二母数の尖点下三角接合について、
+対称残余二根 $m=0$ の全配置が排除された。
+付着型 $\tau=r$ および母数そのものが零または無限遠となる境界には、この結論を拡張しない。
