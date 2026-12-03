@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1405,
+  "version": 1406,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17634,6 +17634,24 @@
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/finite_edge_contact_tangent_bound.tex",
       "verification": []
+    },
+    {
+      "id": "four_cycle_trace_and_all_quantum_tangents",
+      "statement": "For any four-window tensor with both adjacent ranks six its affine tangent dimension is 56 plus the degree-four cyclic quotient dimension of the canonical four-vertex quadratic algebra. Every standard regular tensor has affine tangent dimension at most 91. At a quantum window the formula is 61+3m+n(n-1), where m counts equal face pairs and n unit faces. Every specialization of a variable four-finite Frobenius family to a quantum point requires all four face values equal, even with varying isomorphism type. A component admitting such a specialization to a noncommutative quantum window has affine dimension at most 78.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/four_cycle_quantum_component_germs.tex",
+      "verification": [
+        "computations/verify_quantum_cyclic_tangent_count.py"
+      ]
+    },
+    {
+      "id": "quantum_simple_wall_complete_two_branch_germ",
+      "statement": "At every four-distinct-face quantum window the full tensor scheme is smooth on the quantum component. At a simple repeated nonunit face wall its full based transverse completed local ring is k[[a,b,t,C0,C1,C2]]/(tC0,tC1,tC2). Both actual components are smooth and regular windows fill a neighbourhood; their affine dimensions are 61 and 63 with smooth intersection of dimension 60. Both have three generic indexed orbit parameters, and their intersection two.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/four_cycle_quantum_component_germs.tex",
+      "verification": [
+        "computations/verify_quantum_mixed_wall_blocks.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17881,17 +17899,18 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "9e524c40c1434e0f2d99eb0605c8f16b06735f1b",
+  "reviewed_source_commit": "702eaae5d75d1d5f357e2ffa1279fc9529d2e181",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "minimal_four_finite_component_and_multiple_contact_filter",
+    "status": "quantum_wall_germs_and_variable_specialization",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Determine the remaining reduced edges where quartics vary in positive-dimensional families after the marked tangent test and where realized nonbisymmetric windows have contact codimension below fifteen. Use the exact first-edge model on the known 14- and 15-dimensional components to compare other components and their all-degree regularity. Study nonreduced and positive-dimensional point graphs in parallel; retain octic infinitely-near cases until their global classification significance is resolved.",
+    "immediate_next_action": "Determine determinantal quartic recovery for all high-rank finite edges using the submaximal curve and its conormal module, and compare any residual ambiguity with the symmetric Gram equation. Test the mixed equations at quantum walls with two unit faces or multiple equal pairs. Distinguish variable specializations to the commutative point from single-orbit degenerations. Continue the independent all-degree and whole-object coverage tests.",
     "read_first": [
+      "sections/four_cycle_quantum_component_germs.tex",
       "sections/clifford_complete_deformation.tex",
       "sections/finite_edge_contact_tangent_bound.tex",
       "sections/clifford_period_roots.tex",
@@ -17953,7 +17972,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "Every component of the two-adjacent-rank tensor locus through a four-finite regular point has a geometrically generic all-degree regular point. The sole such component of affine dimension 75, or indexed quotient dimension 14, is the closure of the elliptic-pencil reversible component. Every other has indexed quotient dimension at least 15. A four-finite regular window belongs to the minimal component exactly when the two opposite pairs can be simultaneously symmetrized. Nonreduced finite marks are included. At a reduced finite edge admitting a unique contact quartic, Grassmann tangent codimension above 16 excludes every reduced four-finite Frobenius completion. At codimension 16 all realizations must be bisymmetric and an explicit Gram test plus path lengths 3 and 21 decides existence of a regular extension, unique if present. At codimension 15 around any realized nonbisymmetric high-rank Frobenius window, the smooth common-contact germ locally parametrizes actual Frobenius completions. A rational smooth elliptic-pencil window attains codimension 16 for each one-sided condition and for their common condition. For a fixed reduced edge with k-dimensional space of contact quartics, the marked-incidence tangent map D_F has rank at most k+15 for any actual four-finite Frobenius determinant, or k+14 for any nonbisymmetric one. Testing these minors on the projective quartic space cuts down possible determinants before seeking their presentations. In a pencil with one rank-18 test value there are at most 18 possible determinants and 36 Frobenius completions; a rank-17 test value bounds nonbisymmetric completions of opposite rank above six by 17. If the nonbisymmetric determinantal locus is empty, the Gram and path test decides the entire regular fibre without assuming uniqueness of the quartic.",
+    "state_of_claim": "For any four-window tensor with both adjacent ranks six its affine tangent dimension is 56 plus the degree-four cyclic quotient dimension of the canonical four-vertex quadratic algebra. Every standard regular tensor has affine tangent dimension at most 91. At a quantum window the formula is 61+3m+n(n-1), where m counts equal face pairs and n unit faces. Every specialization of a variable four-finite Frobenius family to a quantum point requires all four face values equal, even with varying isomorphism type. A component admitting such a specialization to a noncommutative quantum window has affine dimension at most 78. At every four-distinct-face quantum window the full tensor scheme is smooth on the quantum component. At a simple repeated nonunit face wall its full based transverse completed local ring is k[[a,b,t,C0,C1,C2]]/(tC0,tC1,tC2). Both actual components are smooth and regular windows fill a neighbourhood; their affine dimensions are 61 and 63 with smooth intersection of dimension 60. Both have three generic indexed orbit parameters, and their intersection two.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [

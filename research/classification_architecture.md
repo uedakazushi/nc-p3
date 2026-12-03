@@ -454,3 +454,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [指定 Clifford 点の完備変形環、十四次元成分と近傍全点の正則性](../sections/clifford_complete_deformation.tex)、[二通りの graded 表示とその変形](../sections/clifford_period_roots.tex)、[五標辺での正則延長の必要十分条件と三次接触障害](../sections/five_frame_contact_obstructions.tex)。
 
 [四辺有限な最小次元成分の一意性](../sections/clifford_complete_deformation.tex)、[一辺の接触条件の微分による全成分の選別と四次式鉛筆の個数上界](../sections/finite_edge_contact_tangent_bound.tex)。
+
+[量子点への特殊化、四次巡回商による全接次元と二成分が交わる局所環](../sections/four_cycle_quantum_component_germs.tex)。
