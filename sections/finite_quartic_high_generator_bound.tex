@@ -1,11 +1,102 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v1
-\subsection{三生成元の印を許す四次零化空間の上界}
+% 2026-12-03 / v2
+\subsection{有限印の二次評価と三生成元の印を許す四次零化空間}
 \label{sec:finite-quartic-high-generator-bound}
 
 系\ref{cor:finite-window-quartic-dimension-support-bound}で仮定した
 一次四次余りの不存在は、三生成元以上を要する源点の像に属する印の個数で置き換えられる。
 この節では、源の加群と射影先の指定印を区別してその上界を記す。
+
+\begin{lemma}[七印・八印の二次評価の階数]
+\label{lem:finite-seven-eight-quadratic-rank}
+被約四辺有限な標準有限 Frobenius 窓の一つの位置の指定二十印から取った
+相異なる七印は、二次式に少なくとも六個の独立な条件を課す。
+相異なる八印は、少なくとも七個の独立な条件を課す。
+\end{lemma}
+\begin{proof}
+系\ref{cor:finite-no-four-on-line}により四印は共線でなく、
+補題\ref{lem:finite-plane-conic-six-marks}により七印は一つの平面二次曲線上にない。
+また任意の五印以下が二次式に独立な条件を課すことは、
+補題\ref{lem:finite-quadratic-evaluation-no-small-support}の証明における
+二平面の積による各点の分離から従う。
+
+まず、非共面な六点で四点が共線でないものは、二次式に独立な条件を課す。
+六点の一つを $P$ とし、残る五点を $P$ から射影した方向を考える。
+これらの方向の線型階数は三であり、同じ方向に属する点は高々二つである。
+五方向を、独立な三方向と、相異なる二方向とに分割できる。
+実際、重複方向がなければ任意の三方向の基底を取ればよい。
+重複方向が一組なら、その方向を含む基底を取る。
+二組なら、その二方向と残る一方向は独立なので、一つずつ選べばよい。
+前半の三点を含む平面は $P$ を含まず、
+後半の二点を含み $P$ を避ける平面も選べる。
+二つの平面の方程式の積は、他の五点で零、$P$ で非零である。
+全ての $P$ をこのように分離できるので、六点の二次評価は全射である。
+
+七印の二次評価の階数が五以下であると仮定する。
+上の六点の結論により、任意の六印は共面でなければならず、従って七印全体も共面である。
+この平面の二次式は六次元なので、階数五以下なら七印を含む非零二次式が存在する。
+これは七印が平面二次曲線に含まれないことに反する。
+
+次に八印の集合 $Z_8$ を取る。
+そのうちの点を最も多く含む平面を $\Pi=(\lambda=0)$ とし、
+$s=\#(Z_8\cap\Pi)$ と置く。
+定理\ref{thm:finite-plane-section-seven}から $3\le s\le7$ である。
+平面上への制限と、平面上で消える二次式 $\lambda R_1$ の評価から
+\[
+ \operatorname{rank}\operatorname{ev}_{2,Z_8}
+ \ge \operatorname{rank}\operatorname{ev}_{2,Z_8\cap\Pi}
+       +\operatorname{rank}\operatorname{ev}_{1,Z_8\setminus\Pi}
+\]
+を得る。後半では $\lambda$ の各点での値が非零であることを使った。
+右辺の下界は次の表の通りである。
+\[
+\begin{array}{c|ccccc}
+ s&3&4&5&6&7\\\hline
+ \operatorname{rank}\operatorname{ev}_{2,Z_8\cap\Pi}&3&4&5&5&6\\
+ \operatorname{rank}\operatorname{ev}_{1,Z_8\setminus\Pi}&4&3&2&2&1
+\end{array}
+\]
+第一行には五点以下の独立性と七印の場合を用いた。
+第二行で $s=4$ の場合は平面外の四印が共線でないことを使い、
+$s=3$ の場合は最大性により平面外の五印が共面でないことを使う。
+全ての列の和が七以上なので、八印についても結論を得る。
+\end{proof}
+
+\begin{corollary}[隣接評価の階数による短い台の上界]
+\label{cor:finite-quadratic-supported-code-sharp}
+同じ二十印を $Z$ とし、$T\subset Z$ は $m$ 印からなるとする。
+$Z\setminus T$ で消える二次式の空間 $B_T$ は
+\begin{equation}\label{eq:finite-quadratic-supported-sigma}
+ \dim B_T\le\sigma(m),\qquad
+ \sigma(m)=
+ \begin{cases}
+  0&0\le m\le5,\\
+  1&6\le m\le8,\\
+  m-7&9\le m\le20
+ \end{cases}
+\end{equation}
+を満たす。
+\end{corollary}
+\begin{proof}
+隣接辺によって $Z=\{p_i\}$ と隣の位置の指定二十印 $Z'=\{p'_i\}$ を対応させ、
+$T'$ を $T$ に対応する部分集合とする。
+式\eqref{eq:finite-quadratic-weighted-orthogonality}により、全て非零の重み $w_i$ に対して
+\[
+ \sum_{p_i\in T}w_i f(p_i)g(p'_i)=0
+ \quad(f\in B_T,\ g\text{ は隣の位置の二次式})
+\]
+が成立する。
+従って $B_T$ の評価像は、$k^T$ の非退化な重み付き対合に関して
+\emph{隣接位置}の二次評価像の直交補空間に含まれる。
+元の位置での二次評価は単射なので
+\[
+ \dim B_T\le m-\operatorname{rank}\operatorname{ev}_{2,T'}.
+\]
+五点以下では右辺は零である。
+$m=6$ では五点の独立性、$m=7$ では前補題の七点の場合、
+$m\ge8$ では任意の八点の部分集合に対する同補題を用いれば、表示した値を得る。
+これは $T$ 自身の二次評価を自己直交とみなす議論ではない。
+\end{proof}
 
 \begin{proposition}[高生成元印を含む四次次元上界]
 \label{prop:finite-quartic-high-generator-bound}
@@ -100,6 +191,96 @@ $\dim V\le n+5+\max(0,m-5)=n+\max(5,m)$ を得る。
 中心評価が恒等零なら $K=V$ であり、最初の一の損失が不要となるので
 $\dim V\le n+4+\max(0,m-5)=n+\max(4,m-1)$ である。
 いずれの議論にも射影の平坦性や各射影ファイバーの被約性は不要である。
+\end{proof}
+
+\begin{proposition}[第一ジェットによる四次次元上界]
+\label{prop:finite-quartic-first-jet-bound}
+命題\ref{prop:finite-quartic-high-generator-bound}の仮定と記号を用いる。
+中心 $C$ における値と四つの接方向微分を合わせた第一ジェット写像を
+$j_C^1:V\to\mathcal O_{\mathbb P^4}(4)_C\otimes
+\mathcal O_{\mathbb P^4,C}/\mathfrak m_C^2$ と書く。
+このとき
+\begin{equation}\label{eq:finite-quartic-first-jet-bound}
+             \dim V\le\operatorname{rank}j_C^1+n+\sigma(m)
+                     \le5+n+\sigma(m).
+\end{equation}
+中心評価が恒等零なら最後の五を四へ置き換えられる。
+また $W=\operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0$ が別に分かっていれば、
+この不等式の $n$ は零へ置き換えられる。
+\end{proposition}
+\begin{proof}
+$C=[0:0:0:0:1]$ のチャート $z=1$ で、前命題の $K_0$ は
+値と四つの一次係数が全て零となる空間なので、正確に $\ker j_C^1$ である。
+同じ証明で、$Q:K_0\to R_2$ の核は $W$ の部分空間であり、
+像の評価台は $Z\cap\pi(D_2)$ に含まれる。
+系\ref{cor:finite-quadratic-supported-code-sharp}によって
+$\dim K_0\le n+\sigma(m)$ となり、階数・核次元の等式から主張を得る。
+$W=0$ の場合は $Q$ が単射なので、核に対する $n$ の損失が不要である。
+\end{proof}
+
+\begin{lemma}[ヤコビアンが従属する五次元四次系の特殊化]
+\label{lem:quartic-jacobian-dependent-five-plane-specialization}
+$k$ を標数零の体、$T$ を整な $k$ スキーム、
+$E=k[y_0,\ldots,y_4]_4\otimes_k\mathcal O_T$ とし、
+$D:E\to\mathcal F$ は有限階数局所自由層への射とする。
+幾何学的一般点で、$\ker D$ は独立な五つの四次式からなる部分空間 $V_\eta$ を含み、
+その五式のヤコビアン行列式が恒等的に零であると仮定する。
+このとき任意の幾何学的点 $t$ において、$\ker D_t$ は同じ性質を持つ
+\emph{ある}五次元部分空間 $V_t$ を含む。
+各 $V_t$ の第一ジェットは全ての $C\in\mathbb P^4$ で階数四以下である。
+特に、一般点の五式が非零な多項式関係を満たせば、この仮定が成立する。
+全四次核の次元一定性や、選んだ一般枠の特殊化後の独立性は仮定しない。
+\end{lemma}
+\begin{proof}
+$G=\operatorname{Gr}_T(5,E)$ 上の階数五の普遍部分束を $\mathcal U$ とする。
+$D|_{\mathcal U}=0$ は閉条件である。
+また
+\[
+ (F_0,\ldots,F_4)\longmapsto
+       \det\left(\frac{\partial F_i}{\partial y_j}\right)_{0\le i,j\le4}
+\]
+は交代多重線型なので、線型写像
+\[
+ \Delta:\bigwedge^5 k[y_0,\ldots,y_4]_4
+                     \longrightarrow k[y_0,\ldots,y_4]_{15}
+\]
+を定める。
+従って $\Delta(\bigwedge^5\mathcal U)=0$ も有限個の係数による閉条件である。
+この二条件が定める閉部分スキーム $\mathcal Z\subset G$ は $T$ 上射影的であり、
+その像は閉である\cite[Tags 01WC, 01W1]{StacksProperProjective}。
+一般点における存在により、この閉像は $T$ の一般点を含む。
+$T$ が整であるため像は $T$ 全体であり、全幾何学的ファイバーが非空となる。
+Grassmann 多様体の点は必ず五次元部分空間を表すので、核次元が跳んでも独立な五式が残る。
+
+全ての $C$ でヤコビアンの階数は四以下である。
+次数四の Euler 等式 $\sum y_j\partial_{y_j}F=4F$ と、
+$C$ で非零な座標による非斉次化から、
+このヤコビアンの階数は値を含む第一ジェットの階数と一致する。
+従って第一ジェットの上界も全ての中心で成立する。
+
+最後に、一般点の五式に関する非零関係式を最小全次数で取る。
+標数零なので少なくとも一つの偏微分は非零であり、
+その偏微分を五式へ代入した値が零なら、より低次数の関係を得て矛盾する。
+関係式を微分すると、五つの微分の間に函数体上の非自明な線型関係を得る。
+よってその外積、すなわちヤコビアン行列式が恒等的に零である。
+この証明は関係式の滑らかさを使わない。
+\end{proof}
+
+\begin{corollary}[五次元従属四次系と少数の非巡回印の障害]
+\label{cor:finite-dependent-five-quartics-obstruction}
+命題\ref{prop:finite-quartic-high-generator-bound}の設定で、
+$\operatorname{Ann}_S(\mathsf M)_4$ がヤコビアン行列式の恒等的に零となる
+五次元部分空間を含み、$n=0$, $m\le5$ とする。
+このとき実窓は存在しない。
+同じ結論は $W=0$, $m\le5$ の仮定でも成立する。
+また第一ジェットについて追加仮定をしなくても、$n=0$, $m\le8$ の場合には
+独立な七本の四次零化式は存在しない。
+\end{corollary}
+\begin{proof}
+最初の二つの場合には、前補題と
+式\eqref{eq:finite-quartic-first-jet-bound}から $5\le4$ となる。
+最後の場合には $\sigma(m)\le1$ なので $\dim V\le6$ である。
+ここで五次元部分空間の存在を全四次空間の第一ジェットの階数上界へ拡張していない。
 \end{proof}
 
 \paragraph{低次関係からの適用。}

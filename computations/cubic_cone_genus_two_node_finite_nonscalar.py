@@ -25,12 +25,13 @@ def primitive_coefficients(f):
        +[p.coeff_monomial(t**(i+1)*V**2) for i in range(4)])
 
 
-def unit_on_chart(expression):
+def unit_on_chart(expression,allowed=None):
+    allowed=(r,tau,r-tau) if allowed is None else tuple(allowed)
     numerator,denominator=s.fraction(s.factor(expression))
     for part in (numerator,denominator):
         if part==0:return False
         for factor,_ in s.factor_list(part)[1]:
-            if not any(s.cancel(factor/base).is_number for base in (r,tau,r-tau)):
+            if not any(s.cancel(factor/base).is_number for base in allowed):
                 return False
     return True
 
@@ -88,7 +89,9 @@ def relation_operator(data,degree=1,with_kernel=True):
     ring=s.QQ.poly_ring(*params)
     polynomials=[s.Poly(f,*source) for f in data['inputs']]
     denominator=s.lcm([s.denom(c) for f in polynomials for c in f.coeffs()])
-    if data['joint']!='triangular':assert unit_on_chart(denominator),denominator
+    allowed=data.get('unit_factors',(r,tau,r-tau,u) if data['joint']=='triangular'
+                                    else (r,tau,r-tau))
+    assert unit_on_chart(denominator,allowed),denominator
     inputs=[s.Poly.from_dict({mon:s.cancel(c*denominator) for mon,c in f.terms()},
                             source,domain=ring) for f in polynomials]
     kernels=([s.Poly(k,*source,domain=ring) for k in data['old_kernel']]

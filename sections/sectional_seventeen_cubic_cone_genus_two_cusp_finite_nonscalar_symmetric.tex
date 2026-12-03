@@ -1,0 +1,242 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{尖点の対称な有限残余二根を持つ非三角接合の全排除}
+\label{subsec:f2-cusp-finite-nonscalar-symmetric}
+
+命題\ref{prop:f2-cusp-finite-nonscalar-uniform-frames}の尖点模型で $m=0$ とする。
+従って残余二根は $q(z)=z^2+n$ の根であり、$n=0$ の有限重根も含む。
+接合は $g_{12}=1$、二重中心母数は $r=1$、$\tau(\tau-1)\ne0$ とする。
+\[
+ N=\frac n{\tau^4},\qquad
+ w=1-\tau^{-1}-u,\qquad \delta=u-w,\qquad
+ p=(N+v)^2+N\delta^2=\frac P{\tau^8}
+\]
+と置く。$P$ は\eqref{eq:f2-cusp-finite-nonscalar-resultant}の多項式である。
+
+\begin{proposition}[対称有限根の非巡回台の全被覆]
+\label{prop:f2-cusp-finite-symmetric-support}
+全一次・二次関係で定めた低次非巡回台 $\mathcal D^{\le2}_2$ について、次が成立する。
+\begin{enumerate}
+\item $p\ne0$ なら、その全射影台は高々五点である。
+\item $p=0$ なら、その台は二つの固定点
+\[
+                       [0:1:0:0:0],\qquad[\tau-1:1:0:0:0]
+\]
+と、以下の一つまたは二つの射影直線との和に等しい。
+命題\ref{prop:f2-cusp-finite-nonscalar-low-degree-rank-one}の $C,D$ を使って
+\[
+ x=\tau\left(c-\frac C{\tau^5}\right),\qquad
+ y=\tau\left(d-\frac D{\tau^5}\right)
+\]
+と書くと、各直線の $e=1$ の部分は
+\[
+             a=N,\qquad b=0,\qquad x=sy
+\]
+であり、その傾きは
+\begin{equation}\label{eq:f2-cusp-finite-symmetric-line-slopes}
+                     s^2+N=0,\qquad (N+v)s-N\delta=0
+\end{equation}
+を満たす。二直線となる条件は $N\ne0$、$N+v=\delta=0$ である。
+それ以外は一直線であり、$N=v=0$ の場合の傾きは $s=0$ である。
+全ての直線は唯一の低次三生成点
+\[
+                       p_3=[N:0:C/\tau^5:D/\tau^5:1]
+\]
+を通る。
+\end{enumerate}
+これらは全許容母数の主張であり、根や直線の合流を除外しない。
+実窓を仮定すれば低次台は原始加群の非巡回台と一致する。
+\end{proposition}
+\begin{proof}
+$T=[L\ N_2]$ を前節の完全な $4\times28$ 関係行列とする。
+まず $e=1$ で第四一次列の第二成分 $-\tau$ をピボットにし、
+\[
+                  E=T+T_3T_{1,*}/\tau
+\]
+を取る。非巡回条件は $\operatorname{rank}E\le1$ である。
+列 $q=L_2-\tau L_1$ は
+\[
+ q=(0,0,(\tau-1)A,b\tau^4(\tau-1))^{\mathsf t},
+       \qquad A=a\tau^4-b\tau^5-n
+\]
+となる。$q\ne0$ なら、$E$ の第一行は全て零でなければならない。
+その一次列 $E_{01}=E_{00}=0$ から $d,c$ を順に解く係数は
+$-\tau^5(\tau-1)$ と $\tau^3$ であり、単元である。
+この解を二つの原二次列に代入すると
+\[
+ E_{0,21}=\frac{2A-b\tau^4}{\tau^2},\qquad
+ E_{0,24}=\frac{\tau-1}{\tau}\bigl((2\tau+1)A-b\tau^5\bigr).
+\]
+両方が零なら、後半の括弧から前半の分子の $(2\tau+1)/2$ 倍を引くことで
+$b\tau^4/2=0$ を得る。従って $b=A=0$ となり $q\ne0$ に反する。
+よって全非巡回台において $q=0$、すなわち
+\begin{equation}\label{eq:f2-cusp-finite-symmetric-forced-plane}
+                              a=N,\qquad b=0
+\end{equation}
+である。この議論に $n$ や $p$ の逆元は用いない。
+
+この平面上で上記の $x,y$ を使う。$E$ の行 $0,2,3$、一次列 $0,1$ を取り、
+列を単元 $\tau^2,\tau^4(\tau-1)$ で割る。
+さらに第三行から第一行の $(N+v)$ 倍を引き、第二行の $B$ 倍を加えると
+\begin{equation}\label{eq:f2-cusp-finite-symmetric-canonical-two-columns}
+ \mathcal B=
+ \begin{pmatrix}
+ x+wy&-y\\
+ p+wx-Ny&-x\\
+ (B+2)p-2(Nu+vw)y&-p+2(N+v)y
+ \end{pmatrix},\qquad B=2u+\tau^{-1}
+\end{equation}
+を得る。従って非巡回台では $\operatorname{rank}\mathcal B\le1$ であり、
+第一・第二行の小行列式から
+\begin{equation}\label{eq:f2-cusp-finite-symmetric-support-conic}
+                              x^2+Ny^2-py=0
+\end{equation}
+が従う。
+
+$p\ne0$ とする。$y=0$ なら $x=0$ となるが、そこで
+$\mathcal B$ の階数は二なので非巡回台には属さない。
+よって $s=x/y$ と置くことができ、\eqref{eq:f2-cusp-finite-symmetric-support-conic}は
+\[
+                   y=\frac p{s^2+N},\qquad x=\frac{ps}{s^2+N},
+                   \qquad s^2+N\ne0
+\]
+となる。第三行の条件は、モニックな三次式
+\begin{equation}\label{eq:f2-cusp-finite-symmetric-support-cubic}
+ C_3(s)=s^3-(3u+1+2\tau^{-1})s^2-(N+2v)s-N(3-u)=0
+\end{equation}
+を与える。従って $e=1$ の台は高々三点である。
+ここでは全二次列に関する十分性を仮定せず、必要条件による上界だけを用いる。
+
+境界 $e=0$ を命題\ref{prop:f2-cusp-finite-nonscalar-boundary-support}で補う。
+$m=0$ では条件付きの点 $[0:0:1:0:0]$ は現れず、固定二点以外の点は
+\[
+                            c^2+N=0,\qquad cJ(c)=0
+\]
+を満たす。$N\ne0$ なら $c\ne0$ であり、
+\[
+ \operatorname{Res}_c(c^2+N,c^2-\delta c-v)=(N+v)^2+N\delta^2=p\ne0
+\]
+によって追加点はない。従って固定二点と $e=1$ の高々三点を合わせて五点以下となる。
+$N=0$ なら $p=v^2\ne0$ で、境界の追加点は $c=0$ の一点だけである。
+一方、\eqref{eq:f2-cusp-finite-symmetric-support-cubic}は
+$s(s^2-(3u+1+2\tau^{-1})s-2v)$ となり、$s=0$ は分母条件で除かれる。
+よって $e=1$ には高々二点しかなく、この場合も全体で五点以下である。
+
+次に $p=0$ とする。$y=0$ では $x=0$ となり、これは三生成点 $p_3$ である。
+$y\ne0$ で $s=x/y$ と置くと、\eqref{eq:f2-cusp-finite-symmetric-support-conic}と
+\eqref{eq:f2-cusp-finite-symmetric-canonical-two-columns}の第三行は、ちょうど
+\eqref{eq:f2-cusp-finite-symmetric-line-slopes}を与える。
+$N=0$ なら $v=0$、$s=0$ である。
+$N\ne0,N+v\ne0$ なら第二式が $s$ を一意に定める。
+$N\ne0,N+v=0$ なら $p=0$ から $\delta=0$ となり、$s^2=-N$ の相異なる二根を得る。
+これで一次関係による上側の被覆を得た。
+
+直線上で全二次関係も階数を増やさないことを確認する。
+全ての直線は、母数 $s$ を使った
+\[
+        n=-\tau^4s^2,\qquad v=s^2-\delta s,\qquad
+        c=C/\tau^5+sy/\tau,\quad d=D/\tau^5+y/\tau
+\]
+という表示で被覆される。この代入の後、原二十八列について
+\[
+                E_{01}E_{ij}-E_{i1}E_{0j}=0
+                \quad (i=2,3,\ 0\le j\le27)
+\]
+が恒等的に成立し、$E_{01}=-\tau^4(\tau-1)y$ である。
+また $y=0$ では $E$ 全体が零となる。
+従って全直線が低次非巡回台に含まれ、$p_3$ 以外では階数は正確に二である。
+これらの恒等式は $s$ で割らずに成立するので $s=0$ も含む。
+各直線の無限遠点は $[0:0:s:1:0]$ である。
+前の境界方程式による追加点はちょうどこれらの点に等しく、別の点を加えない。
+固定二点での十分性は前命題による。実窓の場合の全次数との一致は
+補題\ref{lem:f2-actual-window-low-degree-presentation}による。
+\end{proof}
+
+\begin{proposition}[$p=0$ の全閉層における四次式の下界]
+\label{prop:f2-cusp-finite-symmetric-closed-quartics}
+$m=p=0$ の全母数で原入力の四次零化空間は次元七以上である。
+さらに二直線条件 $N+v=\delta=0$ の全母数では次元九以上である。
+後者の下界には $N=v=0$ の境界も含む。
+\end{proposition}
+\begin{proof}
+前証明の母数表示
+\[
+ n=-\tau^4s^2,\quad v=s^2-(2u-1+\tau^{-1})s,\quad m=0
+\]
+は、標数零の代数閉体上で $p=0$ の全点を被覆する。
+二直線層ではさらに $u=(1-\tau^{-1})/2$ と置けばよい。
+原五切断の四次単項式を $t,U,V$ に代入する作用素を、
+入力の共通分母の四乗で払って $97\times70$ 多項式行列 $D_4$ とする。
+分母は $\tau,\tau-1$ の冪だけなので許容母数では単元である。
+二つの整な母数環と分数体上の厳密な階数は次のとおりである。
+\[
+\begin{array}{c|c|c|c}
+ \text{層}&\text{母数環}&\operatorname{rank}D_4&\dim\ker D_4\\\hline
+ p=0&\mathbb Q[\tau,u,s]&63&7\\
+ N+v=\delta=0&\mathbb Q[\tau,s]&61&9
+\end{array}
+\]
+分数体上で消去し、分母を払って作る全核ベクトルを
+原作用素の九十七行全てに掛け、恒等的に零であることを検算する。
+自由列における非零な係数により、核の一般独立性も確認する。
+従って第一の場合の全 $64$ 次小行列式、第二の場合の全 $62$ 次小行列式は
+それぞれ整な母数環で恒等的に零である。
+これを特殊化すると全許容母数で階数の同じ上界が残り、核次元の下界七、九を得る。
+一般核枠の特殊化後の独立性を仮定する必要はない。
+
+前命題の単元消去、完全な二次列の直線上での恒等式、
+元の四次作用素と多項式核の全恒等式は
+\path{computations/verify_cubic_cone_genus_two_cusp_finite_nonscalar_symmetric.py}
+で再生成できる。計算には Python、SymPy、python-flint を用いる。
+有限体の標本や近似階数から母数族の結論を推論してはいない。
+\end{proof}
+
+\begin{theorem}[尖点・対称有限根・非三角接合の全中心排除]
+\label{thm:f2-cusp-finite-symmetric-all-centres-excluded}
+$r=g_{12}=1$、$\tau(\tau-1)\ne0$、$m=0$、$u,v,n\in k$ とする。
+この尖点模型は、どの四入力中心からも、被約四辺有限・整反対八次・
+余因子横断次数十七の実窓を与えない。
+従って有限の対称二根は相異なる場合も重根の場合も全て排除される。
+\end{theorem}
+\begin{proof}
+実窓を与える中心が存在すると仮定し、$\mathsf M$ を原始生成加群、
+$S=R[z]$ を中心方向を分けた五変数環とする。
+原切断環の函数体の中で非零な旧核から生成される加群なので、
+原入力への代入核は $\operatorname{Ann}_S(\mathsf M)$ に等しい。
+実窓との同定により $\mathsf M$ は $R$ 上有限であり、指定二十印でのファイバー次元は三である
+（定理\ref{thm:f2-five-linear-relations-invertible-centre}と
+補題\ref{lem:f2-five-one-centre-module-identification}）。
+射影後の支持は整な八次曲面なので $\operatorname{Ann}_R(\mathsf M)_4=0$ である。
+
+非巡回台と三生成台の射影像に属する指定印の個数を $m_2,m_3$ とする。
+$p\ne0$ なら、命題\ref{prop:f2-cusp-finite-symmetric-support}により $m_2\le5$ であり、
+命題\ref{prop:f2-cusp-finite-nonscalar-low-degree-rank-one}により三生成台は空である。
+定理\ref{thm:f2-cusp-finite-dependent-five-quartics}が与える
+ヤコビ行列の階数が四以下の五次元四次空間と、
+系\ref{cor:finite-dependent-five-quartics-obstruction}を適用すると矛盾する。
+
+$p=0$ なら三生成台は高々一点 $p_3$ であり、$m_3\le1$ である。
+非巡回台が一直線と二点の場合、射影像の直線上には指定印が高々三つなので
+$m_2\le5$ となる（系\ref{cor:finite-no-four-on-line}）。
+命題\ref{prop:finite-quartic-high-generator-bound}から
+\[
+                 \dim\operatorname{Ann}_S(\mathsf M)_4
+                    \le m_3+\max(5,m_2)\le6
+\]
+となり、前命題の七次元下界と矛盾する。
+
+二直線の場合、両直線は $p_3$ で交わる。
+射影後に二直線が一致した場合は印の上界がさらに小さくなる。
+相異なる場合も、$m_3=0$ なら $m_2\le8$、
+$m_3=1$ なら共通点の指定印を二度数えないことで $m_2\le7$ を得る。
+従っていずれも
+\[
+                   m_3+\max(5,m_2)\le8
+\]
+であり、前命題の九次元下界と矛盾する。
+これで $p=0$ の閉層も全て排除された。
+\end{proof}
+
+この定理は接合の右上成分が非零である有限根チャートの $m=0$ 層を閉じる。
+有限根の非対称配置 $m\ne0$、下三角非スカラー接合、付着型、
+母数そのものが零または無限遠となる境界へ結論を拡張してはいない。

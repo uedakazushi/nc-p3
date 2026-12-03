@@ -1,0 +1,90 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{尖点有限残余根の五次元四次系とその代数的従属性}
+\label{sec:f2-cusp-finite-quartic-dependence}
+
+本節では命題\ref{prop:f2-cusp-finite-nonscalar-uniform-frames}の原五切断を用いる。
+すなわち $r=g_{12}=1$、$\tau(\tau-1)\ne0$、
+$w=1-\tau^{-1}-u$ とし、有限残余二次式
+$q(z)=z^2-mz+n$ の係数 $m,n$ は制限しない。
+$S=k[a,b,c,d,e]$ とし、原切断への代入の核を $I$ とする。
+原始生成加群は函数体に新しい次数変数を付けた整域の部分加群であり、
+旧核切断が全て零ではないことから、$I=\operatorname{Ann}_S(\mathsf M)$ である。
+
+\begin{theorem}[全有限母数で存在するヤコビアン従属な五次元四次系]
+\label{thm:f2-cusp-finite-dependent-five-quartics}
+上の全母数において、$I_4$ は独立な五つの四次式が張る部分空間 $V$ で、
+その五式のヤコビアン行列式が恒等的に零となるものを含む。
+従ってこの部分空間の第一ジェットは、全ての射影中心で階数四以下である。
+一般母数では $\dim I_4=5$ であり、その五式は滑らかな三次元二次超曲面の関係を満たす。
+特殊母数で全四次空間が五次元であることや、その全体の第一ジェットが階数四以下であることは主張しない。
+\end{theorem}
+\begin{proof}[一般点における原係数計算]
+係数環を $A=\mathbb Q[m,n,\tau,u,v]$ とする。
+入力の共通分母 $\tau^4(\tau-1)$ を払うと、原四次代入作用素は
+\[
+                D_4:A^{70}\longrightarrow A^{97}
+\]
+となる。入力の四重積は、添字 $0\le i_1\le\cdots\le i_4\le4$ の辞書式順に並べる。
+原行列の函数体上の厳密消去により階数六十五を得る。
+後退代入から得る五本の多項式核ベクトルについて、原 $97$ 行への代入を全て検査する。
+その固有自由座標は非零なので、一般核は正確に五次元である。
+
+この核を、零始まりの列 $49,60,63,67,68$、すなわち
+\[
+               bcde,\quad c^2e^2,\quad cde^2,\quad d^2e^2,\quad de^3
+\]
+への射影で行簡約する。
+各行の分母と多項式内容を除き、最初の非零係数の
+母数辞書式順での先頭係数を一にした多項式を $F_0,\ldots,F_4$ と書く。
+$H=n(\tau-1)(\tau u+\tau+1)-m\tau^3v$ とすると、指定五列の小行列は
+対角行列で、その対角項は
+\[
+ \begin{split}
+ &-2n^2\tau^8v(\tau-1)^3,\qquad n^2\tau^4(\tau-1)^2,\qquad
+              -\tfrac12n^2\tau^3v(\tau-1)^2,\\
+ &\tfrac12n^3\tau^2v(\tau-1)^3,\qquad n^2(\tau-1)^2H
+ \end{split}
+\]
+である。これらは函数体では全て非零である。
+この取り直した五式も原 $D_4$ への全代入で零となり、恒等式
+\begin{equation}\label{eq:f2-cusp-finite-five-quartic-relation}
+ \begin{split}
+ F_0^2-m\tau v F_0F_1+4n(\tau-1)F_0F_2+\tau v^2F_0F_4
+ {}-2nv(\tau-1)F_1F_3+4n^2(\tau-1)^2F_2^2=0
+ \end{split}
+\end{equation}
+を満たす。これは入力五変数の次数八の全係数での多項式恒等式である。
+左辺を五つの独立変数に関する二次式と見た Hessian の行列式は
+\[
+                         32\tau^2n^4v^6(\tau-1)^4
+\]
+であり、一般点で非零である。
+
+原入力からの作用素再構成、函数体上の消去、全核恒等式、指定自由座標、
+式\eqref{eq:f2-cusp-finite-five-quartic-relation}の全係数、および Hessian は
+\path{computations/verify_cubic_cone_genus_two_cusp_finite_quartic_dependence.py}
+で再生成・厳密検算する。
+多変数有理函数の演算には
+\path{computations/cubic_cone_genus_two_flint_kernel.py}
+を用い、保存済みの核や数値代入から一般階数を推論しない。
+\end{proof}
+\begin{proof}[全母数への存在の特殊化]
+$T=\operatorname{Spec}A[(\tau(\tau-1))^{-1}]$ は整であり、
+$D_4$ はこの上の自由加群の正則な射である。
+前段の一般五次元空間は非零二次関係を満たすので、
+補題\ref{lem:quartic-jacobian-dependent-five-plane-specialization}を適用できる。
+従って任意の幾何学的母数において、核に含まれるある五次元部分空間で
+ヤコビアン行列式が恒等的に零となるものが存在する。
+これにより $m=0$, $n=0$, $v=0$, $H=0$、残余重根、核次元の跳躍を全て含む。
+表示した $F_i$ をそのまま特殊化して独立とする議論ではない。
+第一ジェットの階数上界も同補題から従う。
+\end{proof}
+
+\paragraph{実窓への帰結。}
+この正規化された尖点有限根模型に実窓があると仮定する。
+源の三生成元台が指定二十印の上に現れず、非巡回台の像に属する指定印が高々五個なら、
+定理の五次元空間と
+系\ref{cor:finite-dependent-five-quartics-obstruction}により矛盾する。
+非巡回台全体の被覆と高生成元台の判定は別に確認する必要があり、
+本節だけで全有限非スカラー接合を排除したとはしない。

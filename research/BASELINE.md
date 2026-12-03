@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-03 / v58
+# 依存・一次文献・証明位置 — 2026-12-03 / v59
 
 
 ## 非三角無限遠根の四次極係数障害
@@ -7,7 +7,9 @@
 
 `sections/finite_conic_marks_and_quartic_support.tex` は、純二テンソル関係の不在と P1 上の束の Euler 標数から平面二次曲線上の六印上界を証明する。二次評価の最小非零台六から、m点支持の評価部分空間は max(0,m-5) 次元以下となる（線型評価符号の基本的な短縮次元評価を直接証明）。これと一次四次余りの禁止から dim V<=max(5,m) を得る。一般の符号の次元評価自体を新結果とはしない。`sections/sectional_seventeen_cubic_cone_genus_two_cusp_infinite_residual.tex` は原97×70四次作用素の多項式核・単元係数minorと組み合わせ、尖点の全閉層を排除する。節点の二節 `sectional_seventeen_cubic_cone_genus_two_node_infinite_{quartics,strata}.tex` は必要Schur成分による台の包含と、整な係数環で大きいminorが恒等的に零となることによる四次核次元下界を用いる。全Schur idealの等式や一般核枠の全特殊化での独立性は主張しない。既存結果の仮定を含む証明と記号計算を今回点検したが、新規性の最終確認・形式化は未実施。
 
-`sections/finite_quartic_high_generator_bound.tex` は、既存の一次零化式のファイバー補題と三次評価の単射性から一次四次余りの次元をD3像上の印数で抑え、四次次元上界を m3+max(5,m2) へ拡張する。純射影先四次零化式の不在は整八次支持から従う。有限節点・尖点の新原関係節は、原降下五条件と単元pivotから五切断・一次4本・二次24本を全母数で再構成し、階数一台を終結式閉層上の一点に限定する。母数上の既約性・全次数生成を一般模型へ外挿せず、実窓の低次表示補題の適用範囲を指定二中心分配の五切断模型へ明記した。これらは本文で直接証明する主張であり、新規性の外部確認は未了。
+`sections/finite_quartic_high_generator_bound.tex` は、D3像上の印数による一次四次余りの上界に加え、平面七印・二次曲線六印から七印/八印の二次評価階数6/7を直接証明する。隣接位置の重み付き直交性からsigma(m)を得て、dim V<=rank(first jet)+m3+sigma(m2)へ強めた。Gr(5,70)の普遍部分束上で原係数作用素とJacobian外積を零にする閉条件を用い、そのような5次元部分空間の存在を全母数へ特殊化する。射影的射の固有性と普遍閉性は既知の一般論であり、Stacks [Tag 01WC](https://stacks.math.columbia.edu/tag/01WC), [Tag 01W1](https://stacks.math.columbia.edu/tag/01W1) の一次本文を2026-12-03に再確認した。選んだ枠の特殊化独立性や全I4のjet階数上界とは異なる。後者には `research/notes/node_finite_nonscalar_quartic_jet.tex` のQQ反例がある。
+
+有限節点・尖点の原関係節は、降下五条件と単元pivotからH5・一次4本・二次24本を全母数で再構成し、D3lowを終結式閉層の一点に限定する。`sections/sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar_boundary.tex` は全28列の境界Schur式を正確に解く。`sectional_seventeen_cubic_cone_genus_two_cusp_finite_quartic_dependence.tex` は原97x70行列の一般核5と282係数の二次恒等式を使い、全有限母数に従属5-planeを得る。`sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar_symmetric.tex` はm0の全台と閉層I4下界7/9から全中心を排除する。一般原始模型の全次数台は低次台に含まれ、実窓での等号は明示した低次表示補題を使う。全原恒等式の厳密再実行と書かれた証明の独立AI監査を行ったが、形式証明・第三者査読・新規性確定は未了。
 
 部分消去との比較には Aldo Conca and Jessica Sidman, *Generic initial ideals of points and curves*, Journal of Symbolic Computation 40(3) (2005), 1023–1038, DOI https://doi.org/10.1016/j.jsc.2005.01.009, https://arxiv.org/abs/math/0402418v2 を使う。2026-12-03に一次PDFの §3.1, Theorem 3.5（PDF第7頁）を確認した。対象は外点射影される被約スキームで、検出するのはスキーム論的ファイバーの長さである。任意中心の像の多重度や加群ファイバー次元との同一視は行わない。一般論そのものを本研究の成果としない。
 
