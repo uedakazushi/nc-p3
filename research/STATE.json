@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1404,
+  "version": 1405,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17611,6 +17611,29 @@
       "verification": [
         "computations/verify_five_frame_contact_jets.py"
       ]
+    },
+    {
+      "id": "unique_minimal_four_finite_regular_component",
+      "statement": "Every component of the two-adjacent-rank tensor locus through a four-finite regular point has a geometrically generic all-degree regular point. The sole such component of affine dimension 75, or indexed quotient dimension 14, is the closure of the elliptic-pencil reversible component. Every other has indexed quotient dimension at least 15. A four-finite regular window belongs to the minimal component exactly when the two opposite pairs can be simultaneously symmetrized. Nonreduced finite marks are included.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/clifford_complete_deformation.tex",
+      "verification": []
+    },
+    {
+      "id": "global_contact_differential_recognition",
+      "statement": "At a reduced finite edge admitting a unique contact quartic, Grassmann tangent codimension above 16 excludes every reduced four-finite Frobenius completion. At codimension 16 all realizations must be bisymmetric and an explicit Gram test plus path lengths 3 and 21 decides existence of a regular extension, unique if present. At codimension 15 around any realized nonbisymmetric high-rank Frobenius window, the smooth common-contact germ locally parametrizes actual Frobenius completions. A rational smooth elliptic-pencil window attains codimension 16 for each one-sided condition and for their common condition.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_tangent_bound.tex",
+      "verification": [
+        "computations/verify_reversible_edge_contact_threshold.py"
+      ]
+    },
+    {
+      "id": "multiple_contact_quartic_pencil_filter",
+      "statement": "For a fixed reduced edge with k-dimensional space of contact quartics, the marked-incidence tangent map D_F has rank at most k+15 for any actual four-finite Frobenius determinant, or k+14 for any nonbisymmetric one. Testing these minors on the projective quartic space cuts down possible determinants before seeking their presentations. In a pencil with one rank-18 test value there are at most 18 possible determinants and 36 Frobenius completions; a rank-17 test value bounds nonbisymmetric completions of opposite rank above six by 17. If the nonbisymmetric determinantal locus is empty, the Gram and path test decides the entire regular fibre without assuming uniqueness of the quartic.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_tangent_bound.tex",
+      "verification": []
     }
   ],
   "document_paths": {
@@ -17858,18 +17881,19 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "b6da7558d25fe244739acade9edaad7af26f4a7b",
+  "reviewed_source_commit": "9e524c40c1434e0f2d99eb0605c8f16b06735f1b",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "original_clifford_hull_and_reversible_component",
+    "status": "minimal_four_finite_component_and_multiple_contact_filter",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Determine how far the reversible fourteen-dimensional component and its finite all-degree criterion extend across special finite CI edges with tangent or contact rank jumps and along non-finite point schemes. Continue the one-edge marked-determinant test on remaining components; complete coverage, cross-branch isomorphisms and exceptional closed fibres remain open.",
+    "immediate_next_action": "Determine the remaining reduced edges where quartics vary in positive-dimensional families after the marked tangent test and where realized nonbisymmetric windows have contact codimension below fifteen. Use the exact first-edge model on the known 14- and 15-dimensional components to compare other components and their all-degree regularity. Study nonreduced and positive-dimensional point graphs in parallel; retain octic infinitely-near cases until their global classification significance is resolved.",
     "read_first": [
       "sections/clifford_complete_deformation.tex",
+      "sections/finite_edge_contact_tangent_bound.tex",
       "sections/clifford_period_roots.tex",
       "sections/five_frame_contact_obstructions.tex",
       "sections/single_edge_quot_specialization.tex",
@@ -17929,7 +17953,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "The based miniversal deformation ring at the original C0 is a power series ring in nine even and six odd parameters modulo the single nondegenerate quadratic form in the odd directions. The nineteen ambient conormal identities supply the dimension bound, the known quadratic jet forces a prime principal ideal, and cyclic symmetry removes the higher terms. Its unique component is the reversible 14-dimensional component; a Zariski neighborhood in the full two-cut scheme consists entirely of regular windows of period dividing two and opposite rank six or eight. The rank-at-most-seven scheme is the square of the Clifford ideal. At the rational five-frame symmetric edge the two one-sided contact tangent ranks are zero and the common tangent rank is fifteen over Q. All second-order obstructions on the six residual skew tangent directions vanish. Six independent third-order equations on that slice are a nondegenerate quadric times its six coordinates, after allowing arbitrary second-order lifts. The original Clifford C0 has exactly two period-one structures up to equivalence, yielding its standard graded presentation and the twist by (x y)(z w). Their based deformation loci in the full miniversal germ have dimensions 9 (smooth) and 8 (five even variables and one rank-four quadric in four odd variables), with smooth five-dimensional intersection. At the reduced five-frame edge the reduced germ of the common contact-quartic condition coincides with the reversible edge locus, and every geometric point nearby has exactly one reduced four-finite Frobenius completion, regular in all degrees. The contact scheme itself has nonzero square-zero nilradical at the five-frame point.",
+    "state_of_claim": "Every component of the two-adjacent-rank tensor locus through a four-finite regular point has a geometrically generic all-degree regular point. The sole such component of affine dimension 75, or indexed quotient dimension 14, is the closure of the elliptic-pencil reversible component. Every other has indexed quotient dimension at least 15. A four-finite regular window belongs to the minimal component exactly when the two opposite pairs can be simultaneously symmetrized. Nonreduced finite marks are included. At a reduced finite edge admitting a unique contact quartic, Grassmann tangent codimension above 16 excludes every reduced four-finite Frobenius completion. At codimension 16 all realizations must be bisymmetric and an explicit Gram test plus path lengths 3 and 21 decides existence of a regular extension, unique if present. At codimension 15 around any realized nonbisymmetric high-rank Frobenius window, the smooth common-contact germ locally parametrizes actual Frobenius completions. A rational smooth elliptic-pencil window attains codimension 16 for each one-sided condition and for their common condition. For a fixed reduced edge with k-dimensional space of contact quartics, the marked-incidence tangent map D_F has rank at most k+15 for any actual four-finite Frobenius determinant, or k+14 for any nonbisymmetric one. Testing these minors on the projective quartic space cuts down possible determinants before seeking their presentations. In a pencil with one rank-18 test value there are at most 18 possible determinants and 36 Frobenius completions; a rank-17 test value bounds nonbisymmetric completions of opposite rank above six by 17. If the nonbisymmetric determinantal locus is empty, the Gram and path test decides the entire regular fibre without assuming uniqueness of the quartic.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [
