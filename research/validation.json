@@ -1,84 +1,51 @@
 {
   "date": "2026-12-03",
-  "version": 1365,
-  "review_revision": "planning-2026-12-03",
-  "source_commit": "221b750d12bfe5a34a87a987f60d1bdc55e4bb68",
-  "claim_status": {
-    "scope": "Research assessment and parallel-work plan. No new mathematical theorem is asserted. The complete standard14641 classification and both H6 all-centre decisions remain open. H6 free/satellite lie in the cubic-cone r=2,g=2 row of a restricted transverse17 scope, not at the end of the global classification.",
-    "verification": "Read-only independent spot review of four/two-window reductions, current coverage statements and direct dependencies, H5 exclusions and the satellite H6 partial projection theorem. The full dependency chain and full manuscript were not independently audited."
-  },
+  "version": 1366,
+  "source_commit": "12320da470011c6380a22bb98905fbd26c2a094d",
+  "claim_status": "Both satellite H6 surfaces have degree eight. Their prime ideals are recovered by saturation of explicit cubic cuts on their two-quadric threefolds. On the normal linear chart the symbolic square of a boundary divisor yields an Ulrich residual module with positive differential at every smooth point. All projection centres are excluded. The nonnormal satellite square chart also excludes every projection centre: its four cubics give a free direct image at disjoint centres and a rank-two differential at a smooth common root. This exhausts satellite H6. Both free H6 original vector products have ranks 16 and 36. Linear has two scalar quadrics for every allowed parameter. Square has a third exactly at b²+b+1=0. The scalar cubic kernel dimensions are respectively 16 and 16 (18 at the jump). The exceptional free square surface at b²+b+1=0 is an integral intersection of three quadrics. Its high-generator support and the triple-fibre obstruction exclude all centres there. In the fixed D,N,R completion, four finite edges on det[v,Av,Bv] nonzero require both central matrices cyclic. The rank-one shift and two physical cross blocks force a line fibre without assuming central commutativity. This is a necessary filter, not a sufficient AS recognition test.",
   "checks": [
     {
-      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_free_two_monic.py --verbose",
-      "result": "PASS",
-      "scope": "Re-executed at source commit: h=0 raw rank15; h!=0 original relations/minors, quartic matrix117x70 rank61 and nullity9, exact identities against all source rows. Not a formal check of the geometric finite-evaluation bound."
+      "command": "python computations/verify_free_h6_cubics.py",
+      "result": "PASS"
     },
     {
-      "command": "python computations/verify_cubic_cone_genus_two_cusp_double_joint_satellite_two_six_projection.py",
-      "result": "PASS",
-      "scope": "Re-executed at source commit: both original charts, exceptional secant line, F!=0 elimination and projective boundary Jacobian identities. The full-centre geometric argument is separate."
+      "command": "python computations/verify_free_h6_relations.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_free_h6_square_exception.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_free_h6_vector_relations.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_satellite_h6_cubic_divisor.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python computations/verify_satellite_h6_square_residual.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python scripts/check_fixed_central_noncyclic_fibre.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python scripts/check_project.py",
+      "result": "PASS"
     }
   ],
-  "structure": {
+  "tex": {
     "result": "PASS",
-    "scope": "python scripts/check_project.py; paths, JSON, tasks, expanded TeX inputs, labels and citations. git diff --check clean. Plan and coordination diff independently read."
-  },
-  "typesetting": {
-    "result": "BLOCKED_ENVIRONMENT",
-    "command": "latexmk research/plan_ja.tex",
-    "scope": "Attempted and returned exit12. lualatex.fmt, lualatex.ini, LuaTeX-ja classes/styles and luaotfload are absent. No new PDF or rendered-page inspection. Full manuscript/notes not rebuilt in this review."
-  },
-  "github": {
-    "result": "PASS",
-    "source_commit": "221b750d12bfe5a34a87a987f60d1bdc55e4bb68",
-    "review_commit": "9a37c9393a54892bb7d67ea1d5f2903f75c4573d",
-    "scope": "All ten changed blobs match local git object hashes; the complete tree matches the reviewed local tree. Main was updated by an ordinary fast-forward through the connected GitHub API and read back. CLI git push lacked credentials; no force push or access change was used."
-  },
-  "shared_hub": {
-    "result": "PASS",
-    "repository": "uedakazushi/research-hub-okawa",
-    "commit": "f6898dd1ed5115b72f98a630726f2e1dc54b2e19",
-    "readback_blob": "c63c6c5c91d57af37d5dec26f274b15845ff16da",
-    "scope": "Only the current nc-p3 row and header version were updated; other research preserved. Full README readback matched."
-  },
-  "personal_hub": {
-    "result": "PASS",
-    "repository": "uedakazushi/research-hub",
-    "commit": "6dc9e7ebe6b3dbafd62e1097966b3f2e31886e99",
-    "readback_blob": "f6a18d86f9aeeff87b9d6d108cfb62234d8bba87",
-    "scope": "Synced the shared nc-p3 assessment after shared-hub verification; other research preserved. Full README readback matched."
-  },
-  "cloud_execution": {
-    "result": "NOT_PERFORMED",
-    "scope": "Repository guidance only. No Cloud task was started, stopped, reassigned or inspected; existing task runtime, unpublished work and push permissions are not confirmed."
-  },
-  "limits": [
-    "No whole-manuscript independent proof audit.",
-    "No formalization, human review or novelty certification.",
-    "Finite-rank computations do not establish all-degree AS regularity.",
-    "H5 point-centre quartic bounds cannot be assumed for H6 line-centre projections.",
-    "Satellite square H6 is nonnormal; normality-dependent projection criteria require new verification."
-  ],
-  "operational_update": {
-    "date": "2026-12-03",
-    "baseline": "fa200de998dac990ccd0868ec763e762a5450453",
-    "scope": "Cloud-only routine research delegation; Chat optional external review. No mathematical statements, task claims, manuscript proofs, or computations changed. Previous review checks and saved commits above are preserved as historical evidence of the unchanged mathematics, not re-executed.",
-    "validation": "JSON parse and targeted text changes checked; mathematical STATE tasks/results/immediate_next_action unchanged; manuscript/notes/code unchanged. All ten modified/new blobs read back at the new main commit. No full project checker, mathematical computations, or LuaLaTeX rerun in this configuration-only change.",
-    "cloud": "NOT_PERFORMED: repository instructions only; no Cloud task startup, termination, environment setup, or credentials verification.",
-    "github": {
-      "result": "PASS",
-      "commit": "0bc131130c7ba33332250c2bef70cc8b35f3405a",
-      "scope": "Ten updated/new blobs matched; main read back after non-force fast-forward."
-    },
-    "shared_hub": {
-      "result": "PASS",
-      "commit": "9a3d50a2552484ee0bb22335c486cb6ea823d804",
-      "scope": "nc-p3 row updated, readback matched"
-    },
-    "personal_hub": {
-      "result": "PASS",
-      "commit": "a732b1394dae10dc14356d3741f2ab06a475128f",
-      "scope": "nc-p3 row synced from shared hub, readback matched"
+    "pages": {
+      "nc-p3": 2933,
+      "notes_ja": 167,
+      "plan_ja": 46
     }
-  }
+  },
+  "open_mathematics": [
+    "Determine the high-generator support and residual cubic projections of free H6 linear and square off the excluded square jump. Compare their quadratic boundary modules to the two satellite all-centre proofs, preserving nu and b²+1=0. Continue the cyclic central-matrix completion and the nontransverse locus independently. Six necessary cubic-kernel rows, quadrics, other windows and global regularity/isomorphism/degeneration remain."
+  ]
 }
