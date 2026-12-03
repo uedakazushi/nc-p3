@@ -379,3 +379,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 反対階数十一以上・全中央支持四では単純印がなくても局所 Hilbert 関数の最大値で重み付けした点間 Ext 次数は三以下となる。[局所点環の上界](../sections/finite_marked_hilbert_contact.tex) · [有限接触の行列式](../sections/finite_slice_contact_compatibility.tex)
 
 種数三の一般空間三次母線で二本の次数二式を固定割線上の印数により排除した。残る六組と七損失時の鎖を [水平縮約と固定割線](../sections/trigonal_horizontal_mark_exclusion.tex) に記す。
+
+種数三の三つの平面二次退化では、[シジジーの母線模型](../sections/trigonal_binary_norm.tex) が三つの固有二重点を指定する。一般の四辺有限・全中央支持四では、[接平面の八点](../sections/finite_marked_hilbert_contact.tex) が点対応の射影線型性を検査し、[点加群の直交補](notes/point_serre_test.tex) は全次数認識に残る対象を与える。

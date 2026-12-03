@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1375,
+  "version": 1376,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16837,6 +16837,40 @@
       "verification": [
         "computations/verify_finite_marked_hilbert_contact.py"
       ]
+    },
+    {
+      "id": "trigonal_binary_norm_and_ruled_centres",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For (2,3,3) the normalized binary resultant has discriminant c² disc(Q); c distinguishes a second octic determinant from a global linear syzygy and a fixed line of Q. At e=9 all raw relative fibres are ACM, even over double projected lines. The raw syzygy degrees are (4,4) or (3,5), respectively. On the associated F0 or F2 parametrization there are exactly three proper double basepoints on the three special fibres and four simple basepoints, possibly successive; no fibre is fixed. For (2,3,4) the ternary norm forces a binary splitting condition on residual quadric components.",
+      "proof": "sections/trigonal_binary_norm.tex",
+      "verification": [
+        "computations/verify_trigonal_norm_discriminant.py"
+      ]
+    },
+    {
+      "id": "finite_planar_peak_self_isolation",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four-finite standard Frobenius windows with all middle supports four, a point of local Hilbert peak at least three is off-diagonally Ext-isolated. Its four single Segre sections have just the self evaluation in geometric support at any opposite rank. The earlier high-order half-turn theorem excludes peak four at opposite rank at least eleven.",
+      "proof": "sections/finite_marked_hilbert_contact.tex",
+      "verification": [
+        "computations/verify_planar_point_ext_isolation.py"
+      ]
+    },
+    {
+      "id": "finite_planar_common_tangent_octad",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a point of peak at least three the four tangent hyperplane ideals coincide after multiplying by the reduced point ideal. Their common scheme has length eight, each tangent cut has length seven and adjacent pairs cut length six. The two adjacent socle directions are independent and obstruct a projectivity realizing the canonical point correspondence on this octad.",
+      "proof": "sections/finite_marked_hilbert_contact.tex",
+      "verification": [
+        "computations/verify_common_tangent_octad.py"
+      ]
+    },
+    {
+      "id": "finite_point_cones_generators",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In a four-finite truncation three cones of arrows nonvanishing on the point scheme lie in the right and left orthogonals of all geometric point modules. All three cones together with any one vertex projective generate the bounded derived category. This does not give a bound on inverse Serre iteration.",
+      "proof": "research/notes/point_serre_test.tex",
+      "verification": []
     }
   ],
   "document_paths": {
@@ -17084,27 +17118,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1461e6e54e9234651091e815a9668259e56ef5bf",
+  "reviewed_source_commit": "23f1bd865b705c48bda9fb7651daebee6f12677d",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "six_genus_three_degree_triples_and_intrinsic_high_rank_point_graph_bound",
+    "status": "two_ruled_syzygy_models_three_double_centres_and_tangent_octad",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For (2,3,3) at e=9 use the binary resultant of the degree-two relation and a pencil in the two degree-three relations; determine the degree-(2,2) residual and its discriminant and distinguish a global syzygy from an octic determinant. At e=7 test (2,3,4) with its chain of three lines using its two unmarked junctions and the middle rank-one line; pencil and concurrent cases are excluded. For high-rank finite windows compare the common contact ideals on small slices and investigate purity beyond the point modules; the weighted Ext bound alone is necessary. Also maintain the other F1 rows, quadratic kernels, all-window coverage and equivalences.",
+    "immediate_next_action": "Compare the F0/F2 ruled parametrization at e=9 with the adjoint plane model of the original genus-three F1: track the three forced double centres, contractions under |K+H| and the seven transformed simple centres. Test the unbalanced directrix and the two distinct socle lines of the peak-three tangent octad. At e=7 inspect the (2,3,4) chain and the splitting over the residual quadric. For global coverage continue the finite inverse-Serre recognition beyond geometric points and the existing recognized classes.",
     "read_first": [
-      "sections/trigonal_horizontal_mark_exclusion.tex",
-      "sections/finite_slice_contact_compatibility.tex",
+      "sections/trigonal_binary_norm.tex",
       "sections/finite_marked_hilbert_contact.tex",
-      "sections/adjacent_ruling_regularity.tex",
-      "sections/trigonal_relative_hilbert_burch.tex"
+      "research/notes/point_serre_test.tex",
+      "sections/trigonal_horizontal_mark_exclusion.tex"
     ],
-    "known_obstruction": "Degree profiles are necessary only, including the seven triples. The rank-ten bundle test requires opposite symmetry, and four small single slices alone currently give no all-degree recognition. Whole-window coverage and classification remain open.",
-    "state_of_claim": "In the reduced four-finite integral opposite octic transverse-17 chart the cubic kernel has only three noncone F1 numerical profiles (2,2),(3,2),(3,3). In the generally twisted genus-three profile the necessary base degrees are (2,3,3),(2,3,4),(3,3,3),(3,3,4),(3,3,5),(3,4,4); existence is open. The all-degree finite recognition for any single positive-dimensional slice at a simple mark and all-middle-four still applies. For four finite rank-one slices in a four-finite marked completion the two endpoint determinants give the same principal ideal on each shared slice. The four resulting contact schemes are isomorphic. Their local embedding dimensions obey max(eQ+eF-2,eQ-1,eF-1)<=eD<=min(eQ,eF). Exact rational examples exclude completions even with finite tested edges and equal support, length and algebra type of the adjacent contacts: their ideals in a square-zero planar triple can be (s) and (t). For four-finite standard Frobenius windows with all middle supports four and opposite rank at least eleven, the sum of the local Hilbert function maxima over the off-diagonal Ext-neighbours of any geometric point is at most three, including windows without a simple point. At an off-diagonal incidence the contact ideal in the local point ring is principal. A point of peak at least four is isolated in this Ext graph, has peak exactly four and length at least sixteen, and is unique if present.",
+    "known_obstruction": "Existence of the six numerical triples, all-window recognition, global coverage, exceptional loci and index-preserving equivalences remain open. The canonical tangent octad cannot itself implement a projective half-turn argument. Point-module purity does not detect the three arrow cones.",
+    "state_of_claim": "Six necessary triples remain in the generally twisted genus-three case of the reduced four-finite integral opposite octic transverse-17 cubic-kernel chart. For (2,3,3) the normalized binary resultant has discriminant c² disc(Q); c distinguishes a second octic determinant from a global linear syzygy and a fixed line of Q. At e=9 all raw relative fibres are ACM, even over double projected lines. The raw syzygy degrees are (4,4) or (3,5), respectively. On the associated F0 or F2 parametrization there are exactly three proper double basepoints on the three special fibres and four simple basepoints, possibly successive; no fibre is fixed. For (2,3,4) the ternary norm forces a binary splitting condition on residual quadric components. For four-finite standard Frobenius windows with all middle supports four, a point of local Hilbert peak at least three is off-diagonally Ext-isolated. Its four single Segre sections have just the self evaluation in geometric support at any opposite rank. The earlier high-order half-turn theorem excludes peak four at opposite rank at least eleven. At a point of peak at least three the four tangent hyperplane ideals coincide after multiplying by the reduced point ideal. Their common scheme has length eight, each tangent cut has length seven and adjacent pairs cut length six. The two adjacent socle directions are independent and obstruct a projectivity realizing the canonical point correspondence on this octad.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Use the principal contact ideals and weighted degree bound with no simple-mark assumption; compare the three-arrow localization and projective-generator tests when point modules alone cannot detect purity.",
+    "parallel_certificate_action": "In a four-finite truncation three cones of arrows nonvanishing on the point scheme lie in the right and left orthogonals of all geometric point modules. All three cones together with any one vertex projective generate the bounded derived category. This does not give a bound on inverse Serre iteration.",
     "parallel_read_first": [
       "sections/finite_adjacent_rank_one_sections.tex",
       "sections/finite_noncyclic_direction_scheme.tex",
