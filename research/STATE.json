@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1371,
+  "version": 1372,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16765,6 +16765,24 @@
       "verification": [
         "scripts/check_adjacent_rank_one_contact_degree.py"
       ]
+    },
+    {
+      "id": "trigonal_quartic_pencil_base_exclusion",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the genus-three generally twisted-cubic branch with corank-one evaluation and plane cubic image at each determinant zero, base degree two is impossible, independently of the number or multiplicities of those zeros. An assumed degree-two pencil would have a reduced reducible (2,2) base carrying at least eleven clean marks. On a general member the octic cuts out two moving twisted cubics and a fixed cycle of degree ten; the multiplicity-three condition permits at most ten such marks. The only possible triples are (3,3,5) and (3,4,4).",
+      "proof": "sections/trigonal_quadratic_mark_conditions.tex",
+      "verification": [
+        "computations/verify_trigonal_quadratic_mark_conditions.py"
+      ]
+    },
+    {
+      "id": "trigonal_special_projection_linear_defect",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For any projected special cubic fibre, the comparison quotient is the length-one point sheaf in the plane cubic case, O_L(-1) on one line in the conic case, or O_L(-1)^2 in the rank-two case. Let e count each distinct plane cubic degeneration once and each conic or line degeneration three times. In genus three at least 14-e clean marks have input fibre length three and at least 17-e have length >=2. Thus b1>=2 at e<=4 and b1>=3 at e<=3. A single determinant support excludes rank-two evaluation; a single plane conic image permits only (3,3,3) and (3,3,4).",
+      "proof": "sections/trigonal_quadratic_mark_conditions.tex",
+      "verification": [
+        "computations/verify_trigonal_quadratic_mark_conditions.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17012,16 +17030,16 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "6e8b19d38851dcf49c2f8bc1a8468ed27b7a21e5",
+  "reviewed_source_commit": "6f3cc40a91bca19ac527caa29d3a0759726e5f2c",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "genus_three_twisted_cubic_conditional_clean_mark_test",
+    "status": "genus_three_twisted_cubic_mixed_projection_length_and_degree_bounds",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For the genus-three generically twisted-cubic branch, test the four degree triples after the clean-mark filter when every special image is a plane cubic. With a single determinant support compare (3,3,5) and (3,4,4); with a low-degree summand use its fixed pencil of quadrics and compare its common base curve with the rank-one marks. Extend the mark comparison to projected conic and corank-two special fibres, preserving embedded structures. Reassess the F1 (2,2) and planar and genus-two twisted branches, quadratic kernels and the stable finite all-degree recognition route under the exact opposite-rank hypotheses. On general four-finite charts use the adjacent length and span test, beyond the fixed DNR triple.",
+    "immediate_next_action": "For (3,3,5) compare the two binary cubic relations on each clean marked input: their coefficient rows are proportional there. For (3,4,4) compare remainders of the two quartics modulo the cubic at the marked input. Test the incidence and residual schemes, including points where the cubic specializes identically to zero. For mixed special images use the proved point-or-line comparison defect and its intersections with the actual marked scheme. Test equality at ten clean marks for e=4: a quadratic relation with two-dimensional coefficient span then requires a fixed twisted cubic supporting all ten. For single conic support test the (3,3,3) or (3,3,4) relations. Retain the independent four-finite all-degree AS recognition, quadratic-kernel and other-window coverage routes.",
     "read_first": [
       "sections/trigonal_quadratic_mark_conditions.tex",
       "sections/finite_adjacent_rank_one_sections.tex",
@@ -17030,8 +17048,8 @@
       "sections/trigonal_plane_singular_values.tex",
       "sections/finite_noncyclic_direction_scheme.tex"
     ],
-    "known_obstruction": "The four-triple result assumes a plane cubic projection at every determinant zero. A special plane conic or rank-two evaluation can introduce a positive-dimensional comparison defect, and requires a distinct count. Neither the three cubic profiles nor other windows are globally classified.",
-    "state_of_claim": "For the integral opposite octic transverse-17 chart the cubic kernel is confined to noncone F1 (2,2),(3,2),(3,3). On all generically twisted rows the degree envelopes are 32 and 22, respectively for g=2,3. On the genus-three generally twisted-cubic row, assume every residual evaluation zero has corank one and projected special image a plane cubic (arbitrary multiplicity). Then at least 14 minus the number of distinct zeros among the twenty marks have a raw incidence fibre of length three. The sum of the three quadratic base degrees is 11; at most one degree is at most two and its coefficients span a fixed quadric pencil. This excludes (2,2,7), leaving at most seven triples. With only one support point of the determinant, only (3,3,5) or (3,4,4) is possible. On the defect line the comparison quotient is invertible and its first ambient Tor has dimension two. Thus at least fourteen marks have fibre length at least two, ruling out base degree one and leaving precisely the necessary list (2,3,6), (2,4,5), (3,3,5), (3,4,4). For arbitrary F with dim span(I,F)=4 and finite rank-one Segre slice of length m, any four-finite marked completion admits a closed contact divisor in that slice for each neighboring rank-one line or conic. Its length is 3 deg(l)+deg(row). At m<=2 both neighboring direction schemes are finite of length <=4, including a nonempty open set of F with m=0. At m=3,4 any positive-dimensional reduced part is one line at most; at m=3 only a common-kernel line is possible, and its contact forces the scalar point to belong to the span of the curvilinear length-three slice. No existence of such a completion is asserted. A common-kernel neighboring line also forces a cyclic A in W_F with A^2 in W_F, via the regular representation of its length-three contact divisor.",
+    "known_obstruction": "The remaining triples are necessary conditions. For multiple mixed degenerations the number or positions of marked inputs on comparison lines, and multiplicity at these inputs, have not been determined. No complete classification, all-window AS certificate, or global specialization follows.",
+    "state_of_claim": "On the genus-three generally twisted-cubic branch with corank-one evaluation and plane cubic image at each determinant zero, base degree two is impossible, independently of the number or multiplicities of those zeros. An assumed degree-two pencil would have a reduced reducible (2,2) base carrying at least eleven clean marks. On a general member the octic cuts out two moving twisted cubics and a fixed cycle of degree ten; the multiplicity-three condition permits at most ten such marks. The only possible triples are (3,3,5) and (3,4,4). For arbitrary F with dim span(I,F)=4 and finite rank-one Segre slice of length m, any four-finite marked completion admits a closed contact divisor in that slice for each neighboring rank-one line or conic. Its length is 3 deg(l)+deg(row). At m<=2 both neighboring direction schemes are finite of length <=4, including a nonempty open set of F with m=0. At m=3,4 any positive-dimensional reduced part is one line at most; at m=3 only a common-kernel line is possible, and its contact forces the scalar point to belong to the span of the curvilinear length-three slice. No existence of such a completion is asserted. A common-kernel neighboring line also forces a cyclic A in W_F with A^2 in W_F, via the regular representation of its length-three contact divisor. For any projected special cubic fibre, the comparison quotient is the length-one point sheaf in the plane cubic case, O_L(-1) on one line in the conic case, or O_L(-1)^2 in the rank-two case. Let e count each distinct plane cubic degeneration once and each conic or line degeneration three times. In genus three at least 14-e clean marks have input fibre length three and at least 17-e have length >=2. Thus b1>=2 at e<=4 and b1>=3 at e<=3. A single determinant support excludes rank-two evaluation; a single plane conic image permits only (3,3,3) and (3,3,4).",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "For arbitrary triples compute the rank-one slice length and scalar-point span. Use the neighboring contact bound on m<=2 and length-three nongeneric exceptions; where a marked direction scheme has length four, test the separate symmetry and rank hypotheses for all-degree recognition. Test the cyclic condition A^2 in W_F for any remaining common-kernel line.",
     "parallel_read_first": [

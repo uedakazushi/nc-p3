@@ -364,3 +364,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 空間三次母線の全Smith型を含む次数包絡と、平面三次像に退化する場合の二十印計数は [相対分解](../sections/trigonal_relative_hilbert_burch.tex) と [二十印の制約](../sections/trigonal_quadratic_mark_conditions.tex) にある。
 
 任意の三組の有限階数一切断から、四辺有限補完の隣の切断に生じ得る非巡回方向を、接触因子の長さとスカラー点の線型包で制約できる。入力切断が空となる非空開集合も含む。 [一般三組の接触因子](../sections/finite_adjacent_rank_one_sections.tex)
+
+種数三で全退化像が余階数一の平面三次なら、次数二の固定二次曲面鉛筆は基底上の十一印と両立せず、三式の次数は (3,3,5) または (3,4,4) に限られる。[固定サイクルによる排除](../sections/trigonal_quadratic_mark_conditions.tex)
+
+平面二次像と階数二評価での比較余核は一本の直線に支えられ、その捩れと階数を決定した。行列式の台が一点なら階数二評価は不可能である。
