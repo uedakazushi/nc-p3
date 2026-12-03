@@ -1,9 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-03 / v56
+# 依存・一次文献・証明位置 — 2026-12-03 / v57
 
 
 ## 非三角無限遠根の四次極係数障害
 
 `sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_infinite.tex` は、被約有限窓の二次評価の非零台が六点以上であることを、既存 `finite_point_chart.tex:thm:finite-square-chart` / `finite_quintic_exactness.tex:lem:finite-mixed-colon` の完全traceと `finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line` から直接証明する。四次余りの係数消失は三次元加群ファイバーの巡回性を使い、支持スキームのファイバー長と区別する。中心超平面の一様排除、非巡回台四点上界の非空開集合、二つの固定模型の全中心排除を分ける。新規性は未確認。
+
+`sections/finite_conic_marks_and_quartic_support.tex` は、純二テンソル関係の不在と P1 上の束の Euler 標数から平面二次曲線上の六印上界を証明する。二次評価の最小非零台六から、m点支持の評価部分空間は max(0,m-5) 次元以下となる（線型評価符号の基本的な短縮次元評価を直接証明）。これと一次四次余りの禁止から dim V<=max(5,m) を得る。一般の符号の次元評価自体を新結果とはしない。`sections/sectional_seventeen_cubic_cone_genus_two_cusp_infinite_residual.tex` は原97×70四次作用素の多項式核・単元係数minorと組み合わせ、尖点の全閉層を排除する。節点の二節 `sectional_seventeen_cubic_cone_genus_two_node_infinite_{quartics,strata}.tex` は必要Schur成分による台の包含と、整な係数環で大きいminorが恒等的に零となることによる四次核次元下界を用いる。全Schur idealの等式や一般核枠の全特殊化での独立性は主張しない。既存結果の仮定を含む証明と記号計算を今回点検したが、新規性の最終確認・形式化は未実施。
 
 部分消去との比較には Aldo Conca and Jessica Sidman, *Generic initial ideals of points and curves*, Journal of Symbolic Computation 40(3) (2005), 1023–1038, DOI https://doi.org/10.1016/j.jsc.2005.01.009, https://arxiv.org/abs/math/0402418v2 を使う。2026-12-03に一次PDFの §3.1, Theorem 3.5（PDF第7頁）を確認した。対象は外点射影される被約スキームで、検出するのはスキーム論的ファイバーの長さである。任意中心の像の多重度や加群ファイバー次元との同一視は行わない。一般論そのものを本研究の成果としない。
 

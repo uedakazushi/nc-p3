@@ -1,0 +1,179 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{尖点単純無限遠根の閉母数全体の排除}
+\label{sec:f2-cusp-infinite-residual-exclusion}
+
+本節の実窓は、被約四辺有限・整反対八次・余因子横断次数十七の
+三次錐・入力母線次数二・種数二の候補のうち、尖点 $j=d=1$ 型を意味する。
+節\ref{subsec:f2-cusp-infinite-noncyclic-strata}の尖点模型を続けて扱う。
+母数は $r=g_{12}=1$、$\tau(\tau-1)\ne0$ とし、
+$h,u,v$ は任意である。式\eqref{eq:f2-cusp-infinite-support-parameters}の
+$H,k,\Delta$ を用いる。
+非巡回台が曲線を含む閉集合では、その曲線上の印数だけでなく、
+原五切断の四次零化式の増加も同時に使う。
+以下の独立性は全許容母数で成立し、一般の核基底をそのまま特殊化したものではない。
+
+\begin{proposition}[四つの閉層上の一様な四次零化式]
+\label{prop:f2-cusp-infinite-closed-quartic-frames}
+$H_5$ を原五切断空間とし、原代入の核を
+\[
+ I_4=\ker\bigl(\operatorname{Sym}^4H_5\longrightarrow k[t,U,V]\bigr)
+\]
+と置く。次の各閉層では、表示した本数の独立な四次零化式を
+母数の多項式として構成できる。
+\begin{center}
+\begin{tabular}{c|c|c}
+母数条件 & $\dim I_4$ の下界 & 指定係数小行列式\\\hline
+$\Delta=0$ & $7$ & $8\tau^{28}$\\
+$\Delta=0,\ u=H+3$ & $9$ & $4\tau^{47}$\\
+$u=3,\ v=k$ & $9$ & $4\tau^{47}$\\
+$u=3,\ v=k,\ H=6$ & $11$ & $429981696\tau^{44}$
+\end{tabular}
+\end{center}
+特別な母数で $\dim I_4$ がさらに増える可能性は、この命題では排除しない。
+\end{proposition}
+\begin{proof}
+原五切断 $f_0,\ldots,f_4$ に、それぞれの層の条件を代入する。
+$\theta=1-1/\tau$ とすれば、代入は順に
+\[
+\begin{array}{c|ccc}
+ &h&u&v\\\hline
+1&\tau^2H&u&H^2-2uH+\theta H\\
+2&\tau^2H&H+3&-H^2-6H+\theta H\\
+3&\tau^2H&3&\theta H\\
+4&6\tau^2&3&6\theta
+\end{array}
+\]
+である。全ての入力係数の分母は単元 $\tau$ で払える。
+$(\tau f_0,\ldots,\tau f_4)$ の四次単項式を原座標 $t,U,V$ に代入する
+$97\times70$ 行列を $D_4$ とする。
+列は $0\le i_1\le i_2\le i_3\le i_4\le4$ の辞書順に並べ、番号は零から始める。
+母数の係数環を順に
+$\mathbb Q[\tau,H,u]$、$\mathbb Q[\tau,H]$、
+$\mathbb Q[\tau,H]$、$\mathbb Q[\tau]$ とする。
+
+原行列の指定 pivot pair による正確な消去から、
+分数体上の核ベクトルを取り、その全係数の分母を払って多項式行列 $B$ を作る。
+各場合について、\emph{原作用素の全九十七行に対して}
+\[
+                             D_4B^{\mathsf t}=0
+\]
+が係数環で恒等的に成立することを検査する。
+これらは同じ次数の切断なので、この恒等式は $f_i$ 自体への代入の零も意味する。
+
+第一層の $B$ は七行で、列
+\[
+                       20,39,40,41,45,46,58
+\]
+への射影は対角行列で、その対角成分は
+\[
+             2\tau^4,\ \tau^5,\ 4\tau^6,\ \tau^3,
+                         \ \tau^3,\ \tau^4,\ \tau^3
+\]
+である。第二層と第三層の $B$ はそれぞれ九行で、列
+\[
+                       19,20,39,40,41,45,46,47,58
+\]
+への射影の対角成分は、両方とも
+\[
+ \tau^3,\ 2\tau^5,\ \tau^7,\ 2\tau^8,\ \tau^5,
+                     \ \tau^5,\ \tau^6,\ \tau^3,\ \tau^5
+\]
+である。第四層の $B$ は十一行で、列
+\[
+                    20,27,39,40,41,45,46,47,48,49,58
+\]
+への射影は、次の対角成分を持つ。
+\[
+\begin{gathered}
+12\tau^3,\ 6,\ 48\tau^6,\ 24\tau^7,\ \tau^4,\ 6\tau^4,\\
+3\tau^5,\ \tau^2,\ 24\tau^6,\ 2\tau^3,\ 6\tau^4.
+\end{gathered}
+\]
+積が表の小行列式であり、全ての許容母数で単元となる。
+従って構成した四次式は、$H=0$、$u=0$、各層の交差、重根や合流を含め、
+それぞれ七本、九本、九本、十一本が独立である。
+途中の消去に使った母数多項式が特殊化で零になっても、
+最終の多項式恒等式とこの単元小行列式は失われない。
+
+原五切断からの作用素、全 pivot pair、核ベクトルの再構成、
+原作用素との積と係数小行列式の検査は
+\path{computations/verify_cubic_cone_genus_two_cusp_infinite_residual.py}
+に収録する。一般の行列階数から特殊ファイバーの核次元を等号で推定する操作は行わない。
+\end{proof}
+
+\begin{theorem}[尖点の有限他根・単純無限遠根の全中心排除]
+\label{thm:f2-cusp-simple-infinite-all-centres}
+原模型の母数が $r=g_{12}=1$、$\tau(\tau-1)\ne0$、$h,u,v\in k$ を満たすとする。
+残余根が有限の $h$ と単純無限遠根からなるこの尖点非三角模型は、
+どの四入力中心からも、被約四辺有限・整反対八次・
+余因子横断次数十七の実窓を与えない。
+\end{theorem}
+\begin{proof}
+実窓を与える中心 $C$ が存在すると仮定する。
+原始生成加群を $\mathsf M$ とし、
+\[
+              E=Z\cap\pi_C(D_2(\mathsf M))
+\]
+を非巡回像上の指定印とする。
+節\ref{subsec:f2-cusp-infinite-noncyclic-strata}の全低次台
+$\mathcal D_2$ は $D_2(\mathsf M)$ を含むので、
+その射影像の印数は $|E|$ の上界を与える。
+全低次台と全次数の非巡回台が一般模型で等しいことは必要ない。
+
+$V(\Delta)\cup V(u-3,v-k)$ の外は、
+系\ref{cor:f2-cusp-infinite-explicit-noncyclic-boundary}で既に排除されている。
+閉集合の中を次の四場合で覆う。
+\begin{enumerate}
+\item $\Delta=0$、$u\ne H+3$ で、二次曲線層 $u=3,v=k$ に属さない場合。
+全低次台は $\ell_H$ と高々三点に含まれる。
+他根が無限遠へ移る場合、消失する場合、第一根へ合流する場合もこの上界を保つ。
+射影像の直線上には指定印が高々三つなので、$|E|\le6$ である。
+前命題は $\dim I_4\ge7$ を与える。
+\item $\Delta=0$、$u=H+3$ で、二次曲線層に属さない場合。
+全低次台は $\ell_H\cup R_H$ と高々二点に含まれ、$P_a\in R_H$ である。
+各直線像上の印数から $|E|\le8$、前命題から $\dim I_4\ge9$ を得る。
+\item $u=3,v=k$、$H\ne6$ の場合。
+全低次台は $C_k$ と高々二点に含まれる。
+線型射影による $C_k$ の像は平面二次曲線、直線、または点である。
+$k=0$ の可約二次曲線も含め、補題\ref{lem:finite-plane-conic-six-marks}と
+系\ref{cor:finite-no-four-on-line}から、その像上の印は高々六つである。
+従って $|E|\le8$ であり、前命題は $\dim I_4\ge9$ を与える。
+\item $u=3,v=k$、$H=6$ の場合。
+全低次台は $C_k\cup\ell_6\cup\{Q\}$ に含まれる。
+二次曲線、直線、一点の上界を加えて $|E|\le10$、
+前命題から $\dim I_4\ge11$ を得る。
+\end{enumerate}
+中心射影で点の合流や曲線の縮約が生じても、これらの上界は増えない。
+原代入の核は $\operatorname{Ann}_S(\mathsf M)$ に等しい。
+実際、$\mathsf M$ は原切断環の函数体に次数記号を加えた環の中で、
+非零な旧核切断により生成される加群であるから、
+入力に代入して零となる式と、この加群を零化する式は一致する。
+また実窓では原始生成加群と実余核が同定されるため、
+$\mathsf M$ は射影先の四変数環上有限であり、各指定印でそのファイバー次元は三である
+（定理\ref{thm:f2-five-linear-relations-invertible-centre}、
+補題\ref{lem:f2-five-one-centre-module-identification}）。
+系\ref{cor:f2-nontriangular-infinite-no-linear-quartic}により、
+射影方向の次数が一次以下である四次零化式は零である。
+従って系\ref{cor:finite-window-quartic-dimension-support-bound}を適用でき、
+四場合において $\dim I_4$ はそれぞれ $6,8,8,10$ 以下でなければならない。
+これは前命題の下界と全て矛盾する。
+\end{proof}
+
+\begin{corollary}[尖点の無限遠残余根を持つ全接合の排除]
+\label{cor:f2-cusp-all-infinite-residual-joints-excluded}
+本二中心分配枝の尖点型で、二つの母数 $r,\tau$ が有限、非零、相異なるとする。
+残余根に無限遠根を含む全ての接合は、全四入力中心で実窓から排除される。
+単純無限遠根と二重無限遠根、接合の右上成分が零か非零かを問わない。
+\end{corollary}
+\begin{proof}
+右上成分が零の場合は定理\ref{thm:f2-triangular-infinite-root-exclusion}による。
+非零の場合は節\ref{sec:f2-general-joint-infinite-root}の
+可逆な母線座標変更 $U=g_{12}^{-1}U'$ によって右上成分を一に正規化できる。
+この変更は無限遠根を保ち、有限他根を $h'=g_{12}h$ へ移す。
+さらに節\ref{subsec:f2-nontriangular-infinite-source}で示した
+尖点の有限非零母数の変更によって $r=1$ とできる。
+単純無限遠根の場合は前定理、二重無限遠根の場合は
+系\ref{cor:f2-double-infinite-all-joints-all-centres}を適用する。
+母数自体が零、無限遠、または相互に一致する境界はこの系の対象に含めない。
+\end{proof}

@@ -1,0 +1,184 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v2
+\section{有限窓の二次曲線上の印と四次零化空間の次元上界}
+\label{sec:finite-conic-marks-quartic-support}
+
+非巡回台が曲線を含む場合には、非巡回像全体の有限性を要求せず、
+その上に置ける指定印の個数と四次零化空間の次元を比較する。
+以下の二つの評価は、指定印と階数一軌跡全体を同一視しない。
+二次曲線の個数評価には有限 Frobenius 四窓の純関係の不在を用い、
+四次空間の評価には被約二十印の二次評価の最小台を用いる。
+
+\subsection{平面二次曲線上には高々六印しかない}
+
+\begin{lemma}[有限窓の平面二次曲線上の六印上界]
+\label{lem:finite-plane-conic-six-marks}
+標準有限 Frobenius 四窓の四辺が有限であるとし、
+一つの位置の点スキームを $X\subset\mathbb P^3$ とする。
+滑らかな平面二次曲線 $C\subset\mathbb P^3$ に対して
+\[
+                         \operatorname{length}(X\cap C)\le6
+\]
+が成立する。
+特に $X$ が被約なら、可約または非被約の場合も含む任意の平面二次曲線 $C$ について、
+その台に属する指定印は高々六個である。
+\end{lemma}
+
+\begin{proof}
+まず $C$ は滑らかとする。
+隣接辺の六つの独立な双一次関係を、$C\simeq\mathbb P^1$ と
+隣の射影三空間の積に制限する。
+$\mathcal O_C(1)\simeq\mathcal O_{\mathbb P^1}(2)$ であるから、
+隣の四座標についての係数行列は束写像
+\[
+ M:\mathcal O_{\mathbb P^1}^{\oplus4}
+       \longrightarrow\mathcal O_{\mathbb P^1}(2)^{\oplus6}
+\]
+を与える。
+辺が有限なので、この行列は一般点で階数四である。
+実際、全点で階数が三以下なら、各点の非零核ベクトルが隣の射影点を与え、
+双一次関係の零点が $C$ を支配して正次元となる。
+従って転置写像について完全列
+\begin{equation}\label{eq:finite-conic-transpose-kernel}
+ 0\longrightarrow\mathcal K
+ \longrightarrow\mathcal O_{\mathbb P^1}(-2)^{\oplus6}
+ \xrightarrow{\ M^{\mathsf T}\ }
+ \mathcal O_{\mathbb P^1}^{\oplus4}
+ \longrightarrow\mathcal T\longrightarrow0
+\end{equation}
+があり、$\mathcal K$ は階数二のベクトル束、$\mathcal T$ は有限長層である。
+
+この核は滑らかな曲線上の局所自由層の部分層なので局所自由である。
+六つの制限関係に定数係数の線型従属があれば、
+元の非零双一次関係 $F$ が $C\times\mathbb P^3$ 上で消える。
+$C$ の線型包の平面方程式を $h$ とすれば、
+$I_C(1)=kh$ なので $F=h(x)\lambda(y)$ と書ける。
+これは非零の可分解二テンソルであり、
+定理\ref{thm:finite-frobenius-low-opposite-as}の純関係の不在に反する。
+ここで同定理を適用するために四辺有限な標準有限 Frobenius 窓を仮定しており、
+一つの有限辺だけから純関係の不在を推論してはいない。
+従って
+\[
+                            H^0(\mathbb P^1,\mathcal K(2))=0.
+\]
+
+$d=\operatorname{length}\mathcal T$ と置く。
+式\eqref{eq:finite-conic-transpose-kernel}を二だけ捻って Euler 標数を取ると、
+\[
+ \chi(\mathcal K(2))
+ =6\chi(\mathcal O_{\mathbb P^1})
+       -4\chi(\mathcal O_{\mathbb P^1}(2))+\chi(\mathcal T)
+ =6-12+d=d-6.
+\]
+$H^0(\mathcal K(2))=0$ より、この値は $-h^1(\mathcal K(2))\le0$ であり、
+$d\le6$ を得る。
+
+$X\cap C$ の各閉点では、$M$ の階数は正確に三である。
+階数二以下なら、その点から隣の座標への核の射影化が正次元となり、辺の有限性に反する。
+系\ref{cor:finite-edge-point-sequences}により、$X$ はこの行列の
+四次小行列式の零点スキームである。
+また階数三の点の近傍で可逆な三次小行列式を消去すると、
+$\mathcal T$ は残る成分のイデアルによる局所環の商となる。
+従って $\mathcal T$ の局所長は $X\cap C$ の局所長に等しい。
+以上から $\operatorname{length}(X\cap C)=d\le6$ が従う。
+
+最後に $X$ が被約の場合を考える。
+相異なる二直線の和なら、系\ref{cor:finite-no-four-on-line}により各直線上の印は高々三個であり、
+和集合上では高々六個である。
+二重直線の台に属する印は高々三個である。
+標数零の代数閉体上の平面二次曲線はこれらと滑らかな場合で尽きる。
+\end{proof}
+
+\subsection{四次零化式の次元と非巡回印の個数}
+
+\begin{lemma}[二次評価の短い台に対する次元上界]
+\label{lem:finite-quadratic-supported-code-dimension}
+被約四辺有限な標準有限 Frobenius 窓の一つの位置の指定二十印を $Z$ とし、
+$T\subset Z$ は $m$ 個の印からなるとする。
+四変数の二次式のうち $Z\setminus T$ で消えるものの空間を $B_T$ と書けば、
+\[
+                         \dim_k B_T\le\max(0,m-5)
+\]
+である。
+\end{lemma}
+
+\begin{proof}
+補題\ref{lem:finite-quadratic-evaluation-no-small-support}により、
+非零二次式の二十印上の評価は少なくとも六個の非零成分を持つ。
+二次評価自体も単射である。
+$m\le5$ のときは直ちに $B_T=0$ となる。
+$m\ge6$ のとき、$T$ の任意の $m-5$ 点を選んでそこへ評価する。
+その核に属する二次式の評価は、残りの五点以下に支持されるので零である。
+従ってこの制限評価は単射であり、$\dim B_T\le m-5$ となる。
+この証明は線型評価符号の最小台からの次元評価そのものであり、
+同じ位置と隣接位置の座標評価を取り違えない。
+隣接位置の二次分離と trace 対合は、引用した最小台の補題の中で用いられている。
+\end{proof}
+
+\begin{corollary}[非巡回印による四次零化空間の次元上界]
+\label{cor:finite-window-quartic-dimension-support-bound}
+補題\ref{lem:quartic-remainder-cubic-obstruction}の設定で、
+指定二十印 $Z$ が被約四辺有限な標準有限 Frobenius 窓から来るとする。
+また
+\[
+             \operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0
+\]
+を仮定する。
+源の非巡回台を $D_2$、中心射影を $\pi$ とし、
+$m=\#(Z\cap\pi(D_2))$ と置く。
+任意の有限次元部分空間 $V\subset\operatorname{Ann}_S(\mathsf M)_4$ に対して
+\begin{equation}\label{eq:finite-window-quartic-dimension-support-bound}
+                             \dim_k V\le\max(5,m)
+\end{equation}
+が成立する。
+従って独立な六本以上の四次零化式があるなら、
+非巡回像上の指定印の個数は、その本数以上でなければならない。
+この結論に四次式どうしの二次関係は不要である。
+さらに中心評価が恒等零なら、上界を $\max(4,m-1)$ へ強められる。
+\end{corollary}
+
+\begin{proof}
+中心での評価の核を $K\subset V$ とし、
+同補題の記法で
+\[
+        g=\ell(g)z^3+Q(g)z^2+A(g)z+B(g),\qquad K_0=\ker\ell
+\]
+と書く。
+中心評価は高々一次元、$\ell$ の値域は四次元の $R_1$ なので、
+\[
+                           \dim V\le5+\dim K_0.
+\]
+$K_0$ 上で $Q(g)=0$ なら、$g\in R_3z+R_4$ である。
+仮定した一次四次余りの禁止から $g=0$ となるため、
+\[
+                               Q:K_0\longrightarrow R_2
+\]
+は単射である。
+補題\ref{lem:quartic-remainder-cubic-obstruction}の巡回ファイバーの議論により、
+$Q(K_0)$ の全ての二次式は $Z\setminus\pi(D_2)$ で消える。
+前補題を $T=Z\cap\pi(D_2)$ に適用すれば
+\[
+                \dim K_0\le\max(0,m-5)
+\]
+であり、所望の式を得る。
+中心評価が恒等零の場合は $\dim K=\dim V$ なので、
+$\dim V\le4+\max(0,m-5)=\max(4,m-1)$ となる。
+特に $m\le5$ の場合の上界は五であり、その場合を $\dim V\le m$ と読み替えない。
+\end{proof}
+
+\paragraph{曲線台への適用。}
+前系の仮定の下で、非巡回像が次の集合に含まれれば、右欄の上界が得られる。
+各点は指定印でなくてもよく、曲線と点の重複は個数を減らすだけである。
+\begin{center}
+\begin{tabular}{c|c|c}
+非巡回像を含む集合&非巡回像上の指定印の上界&$\dim V$ の上界\\\hline
+一直線と三点&六&六\\
+二直線と二点&八&八\\
+一平面二次曲線と二点&八&八\\
+一平面二次曲線、一つの直線、一点&十&十
+\end{tabular}
+\end{center}
+直線には系\ref{cor:finite-no-four-on-line}、二次曲線には
+補題\ref{lem:finite-plane-conic-six-marks}を用いた。
+射影によって曲線が直線または点へ退化する場合にも、同じ上界は保たれる。
+これらは実窓の必要条件であり、等号を満たす模型の存在や全次数 AS 正則性を主張しない。

@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1351,
+  "version": 1352,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -15233,7 +15233,7 @@
         "cor:f2-nontriangular-infinite-node-small-nc-exclusion",
         "lem:f2-actual-window-low-degree-presentation"
       ],
-      "statement": "Both node and cusp finite-h plus infinity models have five independent polynomial quartic annihilators at every permitted parameter, with smooth quadratic relations AE+BC-D^2=0 and P2^2-4P0P3-4P1P4=0. Unit coefficient minors r^16*tau^28 and2*tau^46 restore all zero-parameter boundaries. Every centre with <=5 designated marks on its NC image is excluded, hence both previously proved nonempty parameter opens are excluded at all centres. For <=4 exceptional marks, the general low-wedge classification forces wedge zero. The cusp full low-degree NC stratification is proved separately; its remaining curve strata, the node closed-boundary stratification and full classification are unresolved.",
+      "statement": "Both node and cusp finite-h plus infinity models have five independent polynomial quartic annihilators at every permitted parameter, with smooth quadratic relations AE+BC-D^2=0 and P2^2-4P0P3-4P1P4=0. Unit coefficient minors r^16*tau^28 and2*tau^46 restore all zero-parameter boundaries. Every centre with <=5 designated marks on its NC image is excluded, hence both previously proved nonempty parameter opens are excluded at all centres. For <=4 exceptional marks, the general low-wedge classification forces wedge zero. The remaining curve strata of both types are excluded by the later cusp/node infinity results using enlarged quartic spaces; full classification remains unresolved.",
       "verification": [
         "computations/verify_cubic_cone_genus_two_nontriangular_infinite_centre_boundary.py",
         "computations/verify_cubic_cone_genus_two_nontriangular_infinite_noncyclic_open.py",
@@ -15241,7 +15241,7 @@
         "computations/verify_cubic_cone_genus_two_nontriangular_infinite_cusp_quartics.py",
         "computations/verify_cubic_cone_genus_two_nontriangular_infinite_node_quartics.py"
       ],
-      "limits": "Finite h plus one infinity only. Both five-quartic identities and independence hold at every allowed parameter; unconditional all-centre exclusion is proved on nonempty opens. Remaining NC curve strata are specified by the subsequent cusp stratification; node closed boundaries remain. <=5 refers to designated marks, not necessarily total NC image cardinality. Wedge-zero necessity is not its exclusion. No full-kernel specialization, formalization or confirmed novelty."
+      "limits": "Finite h plus one infinity only. Both five-quartic identities and independence hold at every allowed parameter; unconditional all-centre exclusion is proved on nonempty opens. Remaining NC curve strata are excluded by subsequent cusp/node support and quartic-dimension arguments. <=5 refers to designated marks, not necessarily total NC image cardinality. Wedge-zero necessity is not its exclusion. No full-kernel specialization, formalization or confirmed novelty."
     },
     {
       "id": "double_infinite_all_joints_all_centres",
@@ -15278,7 +15278,39 @@
         "computations/verify_cubic_cone_genus_two_nontriangular_infinite_quadratic_frames.py",
         "computations/verify_cubic_cone_genus_two_cusp_infinite_noncyclic_strata.py"
       ],
-      "limits": "Low-degree support equality is not assumed equal to full D2 in a general model. Remaining line+3points, two-line and conic strata are not excluded. No same-position six-point separation or reduced-rank-one-locus assumption is used."
+      "limits": "Low-degree support equality is not assumed equal to full D2 in a general model. The remaining cusp curve strata are excluded by cusp_all_infinite_residual_joints_excluded, using enlarged quartic spaces. No same-position six-point separation or reduced-rank-one-locus assumption is used."
+    },
+    {
+      "id": "cusp_all_infinite_residual_joints_excluded",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_cusp_infinite_residual.tex",
+      "labels": [
+        "prop:f2-cusp-infinite-closed-quartic-frames",
+        "thm:f2-cusp-simple-infinite-all-centres",
+        "cor:f2-cusp-all-infinite-residual-joints-excluded"
+      ],
+      "statement": "All cuspidal joints with an infinite residual root are excluded for finite distinct nonzero mother parameters, including all simple-infinity closed strata. The four polynomial quartic frames give uniform lower bounds 7,9,9,11, contradicting marked support bounds 6,8,8,10. General conic-six and quartic-dimension max(5,m) lemmas are proved. Nodal simple-infinity closed strata are excluded in the separate node theorem; all-degree classification remains incomplete.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_cusp_infinite_residual.py",
+        "computations/verify_cubic_cone_genus_two_cusp_infinite_noncyclic_strata.py"
+      ],
+      "limits": "Only this two-centre distribution with finite distinct nonzero mother parameters; no full quartic-dimension constancy, finite-root non-scalar classification, formalization or novelty claim."
+    },
+    {
+      "id": "node_all_infinite_residual_joints_excluded",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_strata.tex",
+      "labels": [
+        "prop:f2-node-infinite-schur-support-cover",
+        "prop:f2-node-infinite-closed-quartic-lower-bounds",
+        "thm:f2-node-simple-infinity-all-joints-excluded"
+      ],
+      "statement": "For node T1(1,1) under the same finite-window/octics/cone hypotheses and finite distinct nonzero r,tau, all simple-infinity joints are excluded at every four-input centre. Unit Schur pivots reduce support to two nonzero roots; curve strata have mark bounds6,8,8,10. The original97x70 quartic operators have generic ranks63,61,61,59 over integral regular parameter bases, so all specializations have kernel dimensions at least7,9,9,11. This includes tau=-r and r^6=1. With prior double-infinity and triangular results, every joint containing an infinite residual root is excluded.",
+      "verification": [
+        "computations/verify_cubic_cone_genus_two_node_infinite_quartics.py",
+        "computations/verify_cubic_cone_genus_two_node_infinite_strata.py"
+      ],
+      "limits": "Support containment from necessary Schur equations only, not equality of the whole ideal. Generic kernel frames need not stay independent; only rank upper bounds specialize. Other centre distributions, finite-only non-scalar joints and mother-parameter boundaries remain. No formalization or novelty claim."
     }
   ],
   "document_paths": {
@@ -15412,7 +15444,14 @@
     "ramified_moving_tau_input_model_check0": "computations/cubic_cone_genus_two_ramified_moving_tau.py",
     "double_infinite_all_centres": "sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_double_infinite.tex",
     "uniform_quadratic_frames": "computations/verify_cubic_cone_genus_two_nontriangular_infinite_quadratic_frames.py",
-    "cusp_infinite_support": "computations/verify_cubic_cone_genus_two_cusp_infinite_noncyclic_strata.py"
+    "cusp_infinite_support": "computations/verify_cubic_cone_genus_two_cusp_infinite_noncyclic_strata.py",
+    "finite_conic_quartic_support": "sections/finite_conic_marks_and_quartic_support.tex",
+    "cusp_simple_infinite_exclusion": "sections/sectional_seventeen_cubic_cone_genus_two_cusp_infinite_residual.tex",
+    "cusp_simple_infinite_quartic_check": "computations/verify_cubic_cone_genus_two_cusp_infinite_residual.py",
+    "node_simple_infinite_exclusion": "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_strata.tex",
+    "node_simple_infinite_quartics": "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_quartics.tex",
+    "node_simple_infinite_support_check": "computations/verify_cubic_cone_genus_two_node_infinite_strata.py",
+    "node_simple_infinite_quartic_check": "computations/verify_cubic_cone_genus_two_node_infinite_quartics.py"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -15432,25 +15471,24 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "3003188f98e15ebfd81c5218df7916f1433cb7ec",
+  "reviewed_source_commit": "376a216510b2e611371661e80ad7b7bd1678309a",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "double_infinity_closed_and_simple_infinity_cusp_stratified",
+    "status": "all_infinite_residual_joints_closed_finite_nonscalar_remaining",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "次は有限他根と単純無限遠根の節点型を完備な原二次枠で全母数層別し、尖点型の残るDelta=0とu=3,v=kに追加の実窓障害を課す。直線と三点の六印上界では従来の五印障害は足りず、相方座標の二次評価との区別を保つ。排除済みの二重無限遠根は再探索しない。非スカラー有限根・付着型、母数自体の境界、他の中心分配、全次数ASは未完。",
+    "immediate_next_action": "次は有限根のみの非スカラー接合を扱う。留数必要条件（節点detG=r/tau、尖点trA=1/r-1/tau）を保持し、原降下条件から五切断を再構成する。有限相異根・重根・付着型を区別して原一次・二次関係を求め、単元minorの開集合と階数低下する閉集合を明示する。非巡回台の被覆と四次零化空間の下界を、同じ二十印障害で比較する。有限根を無限遠へ送る座標変更は二重中心の分岐鉛筆と付着点を保つことを証明してから使う。排除済みの全スカラー配置と無限遠根は再探索しない。",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_infinite.tex",
-      "computations/verify_cubic_cone_genus_two_nontriangular_infinite_quadratic_frames.py",
-      "computations/verify_cubic_cone_genus_two_cusp_infinite_noncyclic_strata.py",
-      "sections/sectional_seventeen_cubic_cone_genus_two_nontriangular_double_infinite.tex",
-      "research/notes/nontriangular_infinite_sample_hilbert.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_joint_residue_obstruction.tex",
+      "sections/finite_conic_marks_and_quartic_support.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_strata.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_cusp_infinite_residual.tex"
     ],
-    "known_obstruction": "有限非零母数の全スカラー接合と全下三角無限遠接合は排除済み。二重無限遠根では、原関係から節点の非巡回台を高々四点、尖点を高々三点に抑え、全母数の独立五四次式と滑らかな二次関係により全接合・全四入力中心を排除した。有限他根hと単純無限遠根では、両型の原二次核は全母数で24次元、単元minor付き多項式枠が完備である。尖点の全低次非巡回台は、H=h/tau^2、k=h(tau−1)/tau^3、Delta=v−H^2+2uH−kとして、正次元となる母数が正確にDelta=0またはu=3,v=kである。その補集合は高々四点なので全中心を排除し、Delta=0内のu=H、およびu=H−3,H≠6も直線と二点の上界から排除した。節点の閉境界と、尖点の残る直線・二次曲線台は未決。低次台の等式と全次数非巡回台の包含を区別し、指定印と全階数一点を同一視しない。",
-    "state_of_claim": "Double infinity is excluded for all joints and all centres under the standing finite distinct nonzero mother-parameter hypotheses. Both finite-h quadratic kernels have uniform full 24-dimensional polynomial frames. Cusp low-degree NC support has exact positive-dimensional base Delta=0 or u=3,v=k; its complement and two line subfamilies are excluded at all centres. Node closed strata and remaining cusp curve strata are open research tasks; full classification remains incomplete.",
+    "known_obstruction": "被約四辺有限・整反対八次・余因子横断次数17の三次錐r2g2候補のうち、節点T1(1,1)と尖点j=d=1で、二重中心と残余母線の母数r,tauが有限・非零・相異なる場合に、無限遠残余根を含む全接合・全四入力中心を排除した。単純無限遠根の非巡回台を直線と三点、二直線と二点、二次曲線と二点、二次曲線と直線と一点で覆う。平面二次曲線の六印上界と四次零化空間のdim V<=max(5,m)により、印数上界6,8,8,10と四次次元下界7,9,9,11が矛盾する。節点では整な母数環上の階数上界を特殊化するためtau=-rとr^6=1も含み、選んだ一般核枠の特殊化後の独立性を仮定しない。有限根のみの非スカラー接合・付着型、母数自体の境界、他の中心分配、全次数AS・完全分類は未決。",
+    "state_of_claim": "Under the reduced four-edge-finite integral opposite-octic transverse-degree17 cubic-cone r2g2 hypotheses, node T1(1,1) and cusp j=d=1 with finite distinct nonzero mother parameters admit no joint containing an infinite residual root at any four-input centre. Full simple-infinity support covers and quartic lower bounds7,9,9,11 contradict mark bounds6,8,8,10; double infinity and triangular joints were already excluded. All-degree classification remains incomplete.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
