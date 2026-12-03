@@ -1,0 +1,91 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{隣接する二母線の排除と反対階数十の正則性判定}
+\label{sec:adjacent-ruling-regularity}
+四辺有限な印付き補完を考え、$X=G,F,Q,P$ の各々について
+$W_X=\langle I,X_1,X_2,X_3\rangle$、
+$\Sigma_X=\mathbf P(W_X)\cap\operatorname{Seg}(\mathbf P^2\times\mathbf P^2)$ と置く。
+最初の命題では $F,Q$ の四空間がともに四次元であるとする。
+
+\begin{proposition}[隣接する二つの被約母線の排除]
+\label{prop:adjacent-reduced-rulings-excluded}
+$\Sigma_Q$ がSegreの直線 $L$ を含み、$\Sigma_F$ が
+スキームとして一本の被約Segre直線 $M$ に等しいことはない。
+辺を巡回した各配置にも同じ排除が成り立つ。
+\end{proposition}
+\begin{proof}
+$L$ 上の成分を $[Q_l-cI]=[u_Q\rho_Q]$、
+$M$ 上の成分を $[F_y-\lambda I]=[u_F\rho_F]$ と書く。
+方向 $l,y$ の座標束はそれぞれの直線上の $\mathcal O(1)$ である。
+$\rho_Q$ の次数を $e\in\{0,1\}$、$u_F$ の次数を $f\in\{0,1\}$ とする。
+定理\ref{thm:uniform-neighbour-rank-one-section}の行列式構成を $L$ 上で用いると、
+長さ $3+e$ の接触因子を得る。この構成に $\Sigma_F$ の有限性は不要である。
+実際、$R_1$ の有限性だけで行列式は恒等零でなく、その零点で星座標を含む四次行列の
+階数はちょうど三となる。従って零因子は $R_1$ 内にグラフとして閉埋め込みされる。
+このグラフ上で $I_2(Q_l-cI)=0$ なので、命題\ref{prop:marked-eigenspace-ideal-transfer}の
+局所環上の同値性により $I_2(F_y-\lambda I)=0$ がスキームとして成立する。
+ゆえにグラフは $R_1\cap(L\times M)$ の閉部分スキームである。
+
+$L\times M$ 上で $R_1$ の六式は正確に二式
+\[
+                     \rho_Q(l)y=0,\qquad l u_F(y)=0
+\]
+で定まる。それぞれの残りの列因子 $u_Q$ と行因子 $\rho_F$ には
+局所的に単元成分があるためである。この二式は双次数 $(e,1)$, $(1,f)$ を持つ。
+交叉は有限で、その長さは $\mathbf P^1\times\mathbf P^1$ での交叉積
+$1+ef\le2$ である。片方の式が恒等零なら他方の正の次数の式だけが残り、
+辺の有限性に反する。従って $3+e$ の長さを含めず矛盾する。
+\end{proof}
+
+\begin{theorem}[単独切断が正次元となる階数十の判定]
+\label{thm:rank-ten-single-ruling-recognition}
+標準有限Frobenius窓で四辺が有限、全中央支持が四で、単純な印を選んだとする。
+その印の四つの $\Sigma_X$ のどれかに曲線があれば、窓は片側の反対交換対称性を持つ。
+特に反対階数十のとき、標準Koszul左右AS正則性は、その対称位置を $U$ と書いた二辺
+$(U,V),(U,Z)$ の正規化平方根の接空間に、いずれも階数十の交代形式があることと
+必要十分である。
+\end{theorem}
+\begin{proof}
+四つの $W_X$ は各位置で印を一つ固定した単独の四空間で、全中央支持四により次元は四である。
+三組は定理\ref{thm:marked-point-commutators}により共通不変直線も不変平面も持たない。
+従って各 $W_X$ の非零な左・右ベクトルでの評価階数は二以上である。
+正次元の $\Sigma_X$ はこの条件で一本の被約Segre直線に等しい
+（定理\ref{thm:finite-marked-ruling-pencil}の「母線を得てその全接方向を調べる」部分。
+系\ref{cor:finite-separator-singularity-graph}の証明でも単独四空間に適用している）。
+
+巡回して $\Sigma_Q$ を正次元とする。$R_1$ の対 $(F,Q)$ に前命題を適用すると
+$\Sigma_F$ は有限となる。二回巡回すると中央の三組は $G^{\mathsf T}$、その隣は
+$Q^{\mathsf T}$ である。この隣は $P$ 側にあるが、
+$F_y w\bmod w$ を用いる転置した接触式では、同じ二直線上で $\rho_P(w)y=0$, $\rho_F(y)w=0$ の二式を得て、その交点数は同じく二以下となる。従って $\Sigma_G$ も有限である。
+$e=\deg\rho_Q$ とすると $\deg u_Q=1-e$ なので、二つの有限切断に対する
+定理\ref{thm:uniform-neighbour-rank-one-section}の次数比較は
+\[
+                 3+e\le\operatorname{length}\Sigma_F,\qquad
+                 4-e\le\operatorname{length}\Sigma_G
+\]
+となる。有限切断の長さは四以下であるから、この二つの単独四空間の少なくとも
+一方は有限長四である。その単独四空間に命題\ref{prop:single-quartic-slice-kernel-symmetry}を
+適用する。単純な印の接次元は零であり、全中央支持四の仮定も満たすので、
+核側の反対交換対称性を得る。反対階数十における必要十分条件は
+定理\ref{thm:single-edge-instanton-extension}と
+定理\ref{thm:finite-rank-ten-full-regularity}による。
+\end{proof}
+
+従って単純な印を持つ四辺有限・全中央支持四の階数十の未認識候補では、
+その印で四つの単独切断は全て有限長三以下である。実際、長さ四なら既に単独切断の
+対称性判定を適用でき、正次元なら上の定理を適用できる。
+母線を持つ窓の実在や、全ての有限窓に単純な印が存在することは仮定していない。
+
+\begin{corollary}[高階数での単独切断の上界]
+\label{cor:high-rank-small-single-slices}
+同じ四辺有限・全中央支持四・単純印の仮定の下で、
+いずれかの単独切断が正次元または有限長四なら、反対階数は十以下であり、
+全次数の標準Koszul左右AS正則性が有限に決まる。
+従って反対階数十一以上では、各単純印で四つの単独切断は全て有限長三以下である。
+\end{corollary}
+\begin{proof}
+正次元の場合は前定理、長さ四の場合は命題\ref{prop:single-quartic-slice-kernel-symmetry}が
+一方の反対交換の対称性を与える。その側の切断は四次元空間の対称二乗を経由するため
+反対階数は $\dim\operatorname{Sym}^2(k^4)=10$ 以下となる。
+九以下では系\ref{cor:all-defective-one-sym-finite}の有限判定、十では前定理の二辺の判定を使う。
+\end{proof}
