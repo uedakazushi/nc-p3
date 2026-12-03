@@ -430,3 +430,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 残余二点は旧特異直線上の固定列の点の完全繊維で、三単純不一致配置は排除された。一般窓では[四元群の捻りによる直既約な非点型行列旗](../sections/dual_klein_matrix_flags.tex)を得た。
 
 種数三の[固定入力あたり高々八行列、残余二行評価・共通割線と二十印検査](../sections/octic_old_centre_linking_pairing.tex)、種数二 $(r,g)=(3,2)$ の[全固有中心の排除](../sections/octic_genus_two_cubic_ruling_proper_centres.tex)。
+
+[種数二の両行における必須近接・追加縮約および旧繊維制約](../sections/octic_genus_two_distinguished_proximities.tex)。一般有限窓の[両側乗法によるシジジー曲線の自己同型と全次数例外集合](../sections/dual_balanced_syzygy_parameter_curves.tex)。

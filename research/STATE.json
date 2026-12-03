@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1394,
+  "version": 1395,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17345,6 +17345,31 @@
         "computations/verify_dual_balanced_four_site_flags.py",
         "computations/verify_dual_klein_matrix_flags.py"
       ]
+    },
+    {
+      "id": "genus_two_cubic_ruling_distinguished_successor",
+      "statement": "In the genus-two cubic-ruling row, the old plane centre p0 or the double centre d must have an immediate successor. This excludes all configurations with both isolated, including arbitrary free chains among the other three simple centres. Reduced discrepancy fibres obey a diagonal weighted-square relation, and a doubled moving old ruling is excluded by transverse jets.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_genus_two_distinguished_proximities.tex",
+      "verification": [
+        "computations/verify_octic_genus_two_proximity_discrepancies.py"
+      ]
+    },
+    {
+      "id": "genus_two_conic_ruling_mandatory_extra_contraction",
+      "statement": "For genus two with conic old rulings, a plane model with six distinct proper centres requires a second contracted ruling: two simple points on one p0-ruling or three simple points on one d-ruling. Four collinear simple points alone would force the conic-plane degree to be one, previously excluded. If precisely one further ruling contracts, either the two unpaired simple centres share an old image and the double-centre exceptional double-covers a line (p0-ruling), or the old conductor is restricted to one of two curves through the remaining simple centre (d-ruling).",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_genus_two_distinguished_proximities.tex",
+      "verification": [
+        "computations/verify_octic_genus_two_proximity_discrepancies.py"
+      ]
+    },
+    {
+      "id": "balanced_rank_two_syzygy_curve_orbits",
+      "statement": "For a generically faithful irreducible curve of balanced rank-two matrix states, the left quadratic-dual multiplication recovers the preceding good state, hence dominant successor maps extend to isomorphisms of the smooth projective parameter curves. When multiplication is compatible at all parameters and columns stay independent, all-degree linearity is equivalent to avoidance of the inverse forward-iteration translates of the finite rank-drop locus. This gives explicit exceptional orbit sets for rational and elliptic bases; it presupposes an invariant family. A four-finite complete-intersection example supplies a whole P1 of inequivalent linear factors, with no excluded parameters, including both reducible endpoints.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_balanced_syzygy_parameter_curves.tex",
+      "verification": []
     }
   ],
   "document_paths": {
@@ -17592,17 +17617,19 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "74b9c8c87a5243afaa1657f97732d0d6717cf067",
+  "reviewed_source_commit": "6ffbdd9669a3e1f2ac248742e2397300e9e4af8d",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "at_most_eight_old_matrices_and_genus_two_proper_exclusion",
+    "status": "genus_two_distinguished_proximity_extra_contraction_and_syzygy_curve_dynamics",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "Use the length-two linking form and the two-row input evaluation to test clustered genus-three quartets: prioritize the tangent case L through p0, collisions of the residual old fibre, and rank-two old pencil degeneracies. For the genus-two old cubic-ruling row classify infinitely near configurations using the effective dual discrepancy and the half-length test. For r=2 apply the intrinsic conic pencil. Continue all-degree recognition for rank-two integral strands that do not return, and global coverage, index-preserving isomorphisms and specialization.",
+    "immediate_next_action": "For the genus-two cubic-ruling row examine chains above the old centre or the double centre, using the weighted-square and transverse-jet tests. For the conic-ruling row use the compulsory extra contractions, beginning with the shared old fibre and coincident exceptional input lines or the constrained old conductor, and handle multiple contractions and infinitely near centres. For genus three test the tangent clustered locus with the isotropic-pairing bound of eight. For general windows seek invariant syzygy curves or other all-degree certificates, then establish global coverage, isomorphism across branches and specialization.",
     "read_first": [
+      "sections/octic_genus_two_distinguished_proximities.tex",
+      "sections/dual_balanced_syzygy_parameter_curves.tex",
       "sections/octic_old_centre_linking_pairing.tex",
       "sections/octic_genus_two_cubic_ruling_proper_centres.tex",
       "sections/dual_balanced_four_site_flags.tex",
@@ -17638,7 +17665,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "For a fixed genus-three input octic, each eligible distinguished centre determines at most one comparison line and at most two old hyperplanes (one for a doubled residual old fibre). Multiplication on the length-two comparison quotient gives a perfect symmetric pairing of two trivial line bundles, and actual hyperplanes must give isotropic lines. At most four proper points can have a first successor, hence at most eight old symmetric matrices up to congruence and scalar. This bounds inverse data of a fixed octic, not indexed algebra classes. For all pencil degeneracies every terminal exceptional over the residual old fibre maps to the comparison line D. At d=3 without a rank-two pencil member, exactly one of three simple kernels lies on D, the other two are marked off D. At d=0 the physical projection secant is also a secant or tangent of the intrinsic rational normal quartic. For all d the input twisted cubics contain a fixed length-two scheme and the full four-coordinate evaluation splits into an identity and a two-row matrix of linear and quadratic binary forms. On a nonempty open of the quartets with five separated contacts on the contracted curves and two remaining proper old points, even after requiring those two exceptional input lines to coincide, all old centres fail the true matrix or twenty-mark requirements. The exact rational example tests both conjugate pairs of centres. Two solutions are identically rank-one and the other two have twenty independent quartic minors, exceeding the marked bound fifteen. The noncone genus-two row with cubic old rulings (r,g)=(3,2) cannot have all five plane centres distinct and proper. Self-duality forces a discrepancy cycle of two distinct old rulings, whose evaluations contradict the half-length bound on every possible image. This is a separate genus-two exclusion. For a balanced four-site rank-two module with irreducible first determinant the middle two multiplication ranks belong to {5,6}; both equal six exactly for a linear presentation. The corresponding balanced generated syzygy again has irreducible determinant. A finite return of such full-rank steps certifies all degrees. The explicit noncommutative Klein example has a nonzero off-diagonal Ext and is not a realization of the orthogonal locus.",
+    "state_of_claim": "In the genus-two cubic-ruling row, the old plane centre p0 or the double centre d must have an immediate successor. This excludes all configurations with both isolated, including arbitrary free chains among the other three simple centres. Reduced discrepancy fibres obey a diagonal weighted-square relation, and a doubled moving old ruling is excluded by transverse jets. For genus two with conic old rulings, a plane model with six distinct proper centres requires a second contracted ruling: two simple points on one p0-ruling or three simple points on one d-ruling. Four collinear simple points alone would force the conic-plane degree to be one, previously excluded. If precisely one further ruling contracts, either the two unpaired simple centres share an old image and the double-centre exceptional double-covers a line (p0-ruling), or the old conductor is restricted to one of two curves through the remaining simple centre (d-ruling). For a generically faithful irreducible curve of balanced rank-two matrix states, the left quadratic-dual multiplication recovers the preceding good state, hence dominant successor maps extend to isomorphisms of the smooth projective parameter curves. When multiplication is compatible at all parameters and columns stay independent, all-degree linearity is equivalent to avoidance of the inverse forward-iteration translates of the finite rank-drop locus. This gives explicit exceptional orbit sets for rational and elliptic bases; it presupposes an invariant family. A four-finite complete-intersection example supplies a whole P1 of inequivalent linear factors, with no excluded parameters, including both reducible endpoints.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [
