@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1368,
+  "version": 1369,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -16711,6 +16711,33 @@
       "proof": "sections/noncone_genus_two_plane_degree.tex",
       "statement": "On the remaining F1 (2,2) row, elementary transformation at the unique double point gives the model with H=-K+f on a four-point blowup of F0 or F2. Its ruling-plane degree is three to five; for degree two the discrepancy and incidence budget gives at most nineteen marks.",
       "verification": []
+    },
+    {
+      "id": "trigonal_plane_singular_values",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For each of the two remaining F1 trigonal rows, when the generic ruling is a plane cubic, its plane degree d is 2 or 3 and the singular-value degree satisfies 1 <= e <= 14-3d-g. In generic rank two its singular-value map is birational and the rank-drop divisor has length 4e-6; in generic rank one the image is a line and e <= 2. Degree one would allow at most sixteen marks. This does not constrain the plane degree of a twisted cubic. For g=3, d=3 is excluded by the three coefficient quadrics and separate normalizations, so d=2 is necessary. In the generic rank-one case the old kernel-plane axis equals the old singular line for e=1 and the image of the negative section for e=2.",
+      "proof": "sections/trigonal_plane_singular_values.tex",
+      "verification": [
+        "computations/verify_trigonal_plane_singular_values.py"
+      ]
+    },
+    {
+      "id": "finite_noncyclic_direction_scheme",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For fixed DNR with four finite edges the scheme in the direction plane cut out by rank[I,X,X^2] <= 2 is isomorphic to the finite Segre section and has length at most four. The length bound for finite linear sections is classical. The fixed-pencil finiteness and the scheme identification allow its application. Under all-middle-support-four, tangent-dimension-at-most-one and identification with the single marked slice, length four gives opposite symmetry; opposite rank at most nine then gives finite all-degree AS recognition. For rank ten the cited test rules out the non-locally-free boundary.",
+      "proof": "sections/finite_noncyclic_direction_scheme.tex",
+      "verification": [
+        "scripts/check_fixed_direction_scheme.py"
+      ]
+    },
+    {
+      "id": "marked_local_matrix_equivalence",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For arbitrary F and finite neighboring edges, at every residual point the two shifted matrices are left-right equivalent over the actual local ring. All determinantal ideals and local cokernel modules correspond, including on nonreduced edges.",
+      "proof": "sections/fixed_eigenplane_pencils.tex",
+      "verification": [
+        "scripts/check_marked_local_matrix_equivalence.py"
+      ]
     }
   ],
   "document_paths": {
@@ -16958,28 +16985,29 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "1a9332312b538db11b6ef2b5dc98de2388bfbc0a",
+  "reviewed_source_commit": "25e0c70a4dd6f8414ee015ea1d8bbbb9ec5d0145",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "all_cubic_cones_excluded_three_noncone_profiles_scheme_transfer",
+    "status": "three_noncone_rows_planar_trigonal_bounds_and_local_matrix_equivalence",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "On the noncone F1 (2,2) row, use the elementary transformation and the degree-two discrepancy cycle to test the remaining plane-family degrees three, four and five, including reducible and doubled conductors. On F1 (3,2) and (3,3) test the ruling evaluation determinant and conductor constraints. On general finite completions apply scheme-theoretic eigenspace transfer and test survivors with the all-degree criterion. Quadratic kernels, other windows, global coverage, isomorphisms and specializations remain open.",
+    "immediate_next_action": "For the F1 (2,2) conic row distinguish degree-three, -four and -five plane families against the degree-two conductor. For the two trigonal rows, test plane degree two at g=3 and degrees two or three at g=2 using the singular-value degree and the rank-drop divisor, and treat twisted cubics using the residual evaluation determinant. On four-finite fixed-DNR charts compute the direction scheme as rank[I,X,X^2]<=2, apply length-four symmetry under the marked-slice assumptions and split opposite rank <=9 from 10. Reassess uncovered quadratic kernels, other windows and global AS recognition independently of this degree-17 chart.",
     "read_first": [
       "sections/genus_three_conic_pencil.tex",
       "sections/noncone_genus_two_plane_degree.tex",
+      "sections/trigonal_plane_singular_values.tex",
       "sections/trigonal_ruling_evaluation.tex",
-      "sections/fixed_eigenplane_pencils.tex",
-      "sections/genus_three_conic_plane_degree_four.tex"
+      "sections/finite_noncyclic_direction_scheme.tex"
     ],
-    "known_obstruction": "Surviving rows are necessary numerical profiles, not realized windows. The conductor of the F1 (2,2) model has degree two and need not be one line.",
-    "state_of_claim": "The two genus-three conic-ruling rows are both excluded: the quartic pencil supports at most twelve marked triple fibres away from the conductor and exceptional points. Its saturated count is impossible for F3 and incompatible with the fixed and moving old-conductor alternatives for F1. The only remaining cubic profiles in the stated transverse-degree-17 window are noncone F1 (2,2),(3,2),(3,3). On the remaining F1 (2,2) row, elementary transformation at the unique double point gives the model with H=-K+f on a four-point blowup of F0 or F2. Its ruling-plane degree is three to five; for degree two the discrepancy and incidence budget gives at most nineteen marks. In every four-finite-edge completion with fixed F=(D,N,R), including nonreduced edges, the noncyclic directions on each side form a set of at most four geometric points and their shifted rank-one matrices are linearly independent. The marked rank-one subscheme on the incident edge has length at most two. The local transfer of determinantal ideals is valid for arbitrary F under the stated finiteness and multiplicity hypotheses.",
+    "known_obstruction": "Plane cubic versus twisted cubic is a necessary split on both trigonal rows. The rank-ten locally-free boundary and candidates with direction scheme length <=3 are not resolved by the length-four recognition argument. The genus-three planar degree-two branch and both twisted cubic branches remain open.",
+    "state_of_claim": "Only the three noncone rows F1 (2,2),(3,2),(3,3) survive numerically in the degree-17 cubic-kernel window. For each of the two remaining F1 trigonal rows, when the generic ruling is a plane cubic, its plane degree d is 2 or 3 and the singular-value degree satisfies 1 <= e <= 14-3d-g. In generic rank two its singular-value map is birational and the rank-drop divisor has length 4e-6; in generic rank one the image is a line and e <= 2. Degree one would allow at most sixteen marks. This does not constrain the plane degree of a twisted cubic. For fixed DNR with four finite edges the scheme in the direction plane cut out by rank[I,X,X^2] <= 2 is isomorphic to the finite Segre section and has length at most four. The length bound for finite linear sections is classical. The fixed-pencil finiteness and the scheme identification allow its application. Under all-middle-support-four, tangent-dimension-at-most-one and identification with the single marked slice, length four gives opposite symmetry; opposite rank at most nine then gives finite all-degree AS recognition. For rank ten the cited test rules out the non-locally-free boundary. For arbitrary F and finite neighboring edges, at every residual point the two shifted matrices are left-right equivalent over the actual local ring. All determinantal ideals and local cokernel modules correspond, including on nonreduced edges. For planar trigonal rulings with g=3, d=2 is necessary.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
-    "parallel_certificate_action": "Impose equality of repeated-eigenvalue determinantal ideals along marked edges and the four-point bound even for nonreduced fixed-DNR windows. Separately test full two-window all-degree recognition and equivalence.",
+    "parallel_certificate_action": "Use local matrix equivalence on arbitrary finite neighboring edges. On the fixed triple compute the direction scheme and test length-four symmetry and opposite-rank hypotheses before applying all-degree recognition. For length <=3 or remaining rank-ten bundles keep regularity open.",
     "parallel_read_first": [
+      "sections/finite_noncyclic_direction_scheme.tex",
       "sections/fixed_eigenplane_pencils.tex",
       "sections/marked_eigenspace_transfer.tex",
       "sections/fixed_central_noncyclic_fibre.tex",

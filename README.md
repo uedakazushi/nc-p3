@@ -6,9 +6,9 @@
 
 被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [三行への帰着](sections/genus_three_conic_pencil.tex)
 
-**2026-12-03 / v1368。標準14641型の完全分類は未完成。正本は GitHub main。**
+**2026-12-03 / v1369。標準14641型の完全分類は未完成。正本は GitHub main。**
 
-非錐の (2,2) では、母線平面族の次数は三から五に限られる。次は次数ごとの導手と三点繊維を判定する。固定三組の四辺有限補完では非被約な辺を含めて非巡回方向が高々四点となる。 [種数二の証明](sections/noncone_genus_two_plane_degree.tex) · [有限補完の証明](sections/fixed_eigenplane_pencils.tex) · [再開点](research/STATE.json)
+残る非錐三行では、二次母線の平面族は次数三から五、一般母線が平面三次なら、種数二で平面次数二・三、種数三で次数二に限られる。一般有限辺では局所環上の行列同値を得た。固定三組の非巡回方向スキームは長さ四以下で、長さ四では既存の対称性判定に接続する。 [三次母線](sections/trigonal_plane_singular_values.tex) · [方向スキームと認識条件](sections/finite_noncyclic_direction_scheme.tex) · [再開点](research/STATE.json)
 
 [四後続衛星の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_four_support.tex) · [四後続自由型の全排除](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_four_support.tex) · [二後続自由型の原H7](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_free_two.tex) · [衛星H6の原模型](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_six.tex) · [H6の全End](sections/sectional_seventeen_cubic_cone_genus_two_cusp_double_joint_satellite_two_endomorphisms.tex)。両型の全中心は排除済み。 [自由型の線型チャート](sections/free_h6_linear_centres.tex) · [自由型の二乗チャート](sections/free_h6_square_centres.tex)
 
