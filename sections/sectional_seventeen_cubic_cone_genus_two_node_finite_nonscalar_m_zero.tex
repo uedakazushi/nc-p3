@@ -1,0 +1,228 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{有限節点型の残余二次式の一次係数が零となる層}
+\label{sec:f2-node-finite-nonscalar-m-zero}
+
+第\ref{sec:f2-node-finite-nonscalar-frames}節の節点型 $T=1,(1,1)$、
+有限かつ相異なる二母数 $r,\tau$、$g_{12}=1$、$\det G=r/\tau$ の模型を用いる。
+本節では $r\tau(r-\tau)\ne0$ と $m=0$ を課す。
+したがって残余二次式は $q(z)=z^2+n$ であり、$n=0$ も含む。
+支持の主張は全一次・全二次原関係の評価から導く包含である。
+実窓での $D_2$ との一致には
+補題\ref{lem:f2-actual-window-low-degree-presentation}を用いる。
+
+\subsection{平面二次曲線と三次式への還元}
+
+\[
+ N=n/\tau^2,\qquad
+ p=(N+uw-r/\tau)^2+N(u-w)^2,\qquad
+ k=r^2/\tau-ru
+\]
+と置く。第\ref{sec:f2-node-finite-nonscalar-frames}節の $P$ とは $P=\tau^4p$ の関係にある。
+さらに
+\begin{align*}
+ c_*&=-\frac{Nr^3+Nu+r^3-r^2\tau uw-rw/\tau+uw^2}{r^2},\\
+ d_*&=\frac{-N+r^3u+r^2\tau w-w^2}{r^2}
+\end{align*}
+とする。平面 $\Pi=\{b=0,\ a=-Ne\}$ 上では
+\[
+                         x=r(c-c_*e),\qquad y=d-d_*e
+\]
+を射影座標として使う。
+
+\begin{proposition}[一次係数零の非巡回台の全被覆]
+\label{prop:f2-node-finite-m-zero-support}
+上の全母数で、$D_2^{\le2}$ の支持は次のいずれかで覆われる。
+\begin{enumerate}
+ \item $p\ne0$ なら高々五点であり、$D_3^{\le2}=\varnothing$ である。
+ \item $p=0$, $u\ne w$ なら一本の直線と二点である。
+ \item $p=0$, $u=w$ なら高々二直線と二点である。二直線の一致も許す。
+\end{enumerate}
+後二者の $D_3^{\le2}$ は点 $[-N:0:c_*:d_*:1]$ であり、
+これは被覆に用いた直線上にある。
+上の二つの孤立候補は、全場合で
+\[
+                   Q_b=[0:1:0:0:0],\qquad Q_r=[r-\tau:1:0:0:0]
+\]
+に取れる。ここでは被覆直線の全点が $D_2^{\le2}$ に属するという逆包含は用いない。
+\end{proposition}
+
+\begin{proof}[アフィン部を含む平面の強制]
+原関係行列を $T=[L\mid N_2]$ とする。添字は零始まりとする。
+$e=1$ では $L_{1,3}=r^2$ が単元である。
+$A=a+\tau b+N$ と置くと、第三列は
+\[
+                     L_{\bullet,2}=(0,0,-(r-\tau)\tau^2A,
+                                            b\tau^2(r-\tau))^{\mathsf t}
+\]
+である。この列が非零なら、第四列と独立である。
+したがって $\operatorname{rank}T\le2$ の下では
+\[
+                       E=T-L_{\bullet,3}T_{1,\bullet}/r^2
+\]
+の第零行は全て零になる。
+その第 $1,0$ 列を順に用いると、単元のみを除して
+\[
+ d=d_*+A(\tau+r^{-2}),\qquad
+ c=c_*+Au(\tau+r^{-2})-b(r\tau+r^{-1})
+\]
+を得る。これを代入した第 $19,11$ 列は、それぞれ
+\[
+               E_{0,19}=-A\tau^2(r-\tau),\qquad
+               E_{0,11}=\tau^2(Ar^2+b)/r^2
+\]
+である。よって $A=b=0$ となり、第三列非零という仮定に反する。
+従って初めから $A=b=0$ であり、アフィン非巡回台は $\Pi$ に含まれる。
+この議論で $A,b,n$ のいずれも反転していない。
+\end{proof}
+
+
+
+\begin{proof}[平面上の線型 Schur 条件]
+$\Pi$ の $e=1$ 上で、同じ単元消去の後に行 $(0,2,3)$、列 $(0,1)$ を取り、
+列をそれぞれ $\tau^2,\tau(r-\tau)$ で割る。
+結果を斉次化した行列は
+\begin{equation}\label{eq:f2-node-finite-m-zero-canonical-schur}
+ \mathcal B=\begin{pmatrix}
+ x+ky&-y\\
+ pe+kx-Nr^2y&-x\\
+ r^2pe-(N+w^2-w)x+\alpha y&-\tau pe+\beta x+\gamma y
+ \end{pmatrix},
+\end{equation}
+ただし
+\[
+ \alpha=r\{Nu+uw^2-uw-r(w-1)/\tau\},\quad
+ \beta=\tau(N+w^2)/r^2,\quad
+ \gamma=(-N\tau u+rw-\tau uw^2)/r
+\]
+である。アフィン非巡回点では $\operatorname{rank}\mathcal B\le1$ が必要であり、
+最初の二行から
+\begin{equation}\label{eq:f2-node-finite-m-zero-conic}
+                           x^2+Nr^2y^2-pye=0
+\end{equation}
+を得る。
+
+補助変数 $s$ の三次式を
+\begin{align*}
+ h(s)={}&r^2(s^2+Nr^2)-(N+w^2-w)s+\alpha\\
+       &+(s+k)\{-\tau(s^2+Nr^2)+\beta s+\gamma\}
+\end{align*}
+と定める。先頭係数は常に $-\tau\ne0$ である。
+$h_3(s,t)$ をその三次斉次化とする。
+$p\ne0$ なら式\eqref{eq:f2-node-finite-m-zero-conic}は滑らかであり、
+\[
+           [s:t]\longmapsto[x:y:e]=[pst:pt^2:s^2+Nr^2t^2]
+\]
+はそのパラメータ表示である。
+行 $(0,2)$ と $(1,2)$ の小行列式の引戻しは、順に
+\[
+                            p^2t h_3(s,t),\qquad p^2s h_3(s,t)
+\]
+となる。従ってこの平面内のアフィン非巡回点は、高々三つの射影点で覆える。
+$h_3(1,0)=-\tau$ なので、パラメータ表示の端点を余分に加えていない。
+
+$p=0$ の全パラメータは、既出の被覆
+\[
+ n=-z^2,\qquad u=(\lambda-z)/\tau,\qquad
+ w=z/\tau+r/\lambda,\qquad \lambda\ne0
+\]
+で扱える。二次曲線の二成分は
+\[
+                         x=-rz\,y/\tau,\qquad x=rz\,y/\tau
+\]
+であり、$z=0$ では台が一本になる。
+$\Delta=\tau r-\lambda^2+2\lambda z$ と置くと、直接計算で
+\begin{equation}\label{eq:f2-node-finite-m-zero-line-factors}
+ h(-rz/\tau)=0,\qquad
+ h(rz/\tau)=\frac{4rz^2\Delta}{\tau^2\lambda^2},\qquad
+ w-u=\frac\Delta{\tau\lambda}
+\end{equation}
+を得る。各成分 $x=s y$ 上で $\mathcal B$ の三つの二次小行列式は
+$0,y^2h(s),sy^2h(s)$ である。
+従って $u\ne w$, $z\ne0$ の第二直線は共通点 $x=y=0$ しか寄与せず、
+この点は第一直線上に既にある。$u=w$ では二直線で覆える。
+\end{proof}
+
+\begin{proof}[全射影境界と $D_3$]
+$e=0,d=1$ では、原枠の行 $(0,2)$、列 $(1,3)$ の小行列式
+$-r^2\tau^2(r-\tau)$ を使う。
+Schur 条件は $b=0$, $a(c-u)=0$ を与える。
+$c=u$ の枝にも、別の原二次列から $a=0$ が従う。
+従って $X=c-u$ とすると、境界点は
+\[
+                 [0:0:u+X:1:0],\qquad
+                 (u+X)^2+N=0,\qquad F(X)B(X)=0
+\]
+に限られる。ここで
+\[
+              F(X)=\tau X^2+\tau(u+w)X+r,\qquad
+              B(X)=\tau X^2+\tau(u-w)X-r
+\]
+である。$F(0)B(0)=-r^2\ne0$ なので、$X=0$ を除く際に追加仮定は要らない。
+これらの点は平面 $\Pi$ の二次曲線上にあり、さらに恒等式
+\[
+ \left.h\bigl(r(u+X)\bigr)\right|_{N=-(u+X)^2}=-F(X)B(X)/\tau
+\]
+により、先の三次式または直線条件も満たす。
+従って $p\ne0$ の高々三点や $p=0$ の直線被覆へ既に含まれる。
+
+$e=d=0,c=1$ では小行列式 $r^2\tau^3$ と原二次条件から
+$a=1/r$, $b=-1/(r\tau)$ が必要になるが、残る条件が $r-\tau=0$ を強制するので空である。
+$e=d=c=0,b=1$ では、$a\ne-\tau$ のとき小行列式
+$\tau^3(a+\tau)(r-\tau)^2$ から $a(a-r+\tau)^2=0$ を得る。
+これが $Q_b,Q_r$ である。
+$a=-\tau$ と最後の点 $[1:0:0:0:0]$ は別の単元 Schur 条件で排除される。
+以上は全射影チャートを覆う。
+$D_3$ の記述は命題\ref{prop:f2-node-finite-nonscalar-low-degree-rank-one}による。
+全恒等式は原枠を再構成する
+\path{computations/verify_cubic_cone_genus_two_node_finite_nonscalar_m_zero.py}
+で検算する。
+\end{proof}
+
+\subsection{一次係数零層の全中心排除}
+
+\begin{corollary}[有限節点型の $m=0$ 層は実窓を与えない]
+\label{cor:f2-node-finite-m-zero-excluded}
+上記の固定節点型と接合の範囲では、$m=0$ の全母数が実窓から排除される。
+\end{corollary}
+\begin{proof}
+$p\ne0$ なら $D_3$ は空であり、非巡回台は高々五点である。
+定理\ref{thm:f2-node-finite-dependent-five-quartics}と
+系\ref{cor:finite-dependent-five-quartics-obstruction}を適用する。
+
+$p=0$ では、上の被覆の $X=-\lambda/\tau\ne0$ が
+\[
+                       F(X)=0,\qquad q\bigl(\tau(u+X)\bigr)=0
+\]
+を満たす。従って命題\ref{prop:f2-node-finite-nonscalar-line-quartic-bounds}の
+$m=0$ も含む一様下界により $\dim I_4\ge7$ である。
+$u\ne w$ なら一本の直線と二点上の指定印は高々五つで、
+$D_3$ 上の指定印は高々一つである。
+命題\ref{prop:finite-quartic-first-jet-bound}の上界は $5+1+\sigma(5)=6$ となり矛盾する。
+
+$p=0$, $u=w$ では $n=-\tau^2(uw-r/\tau)$ であり、
+二直線層の一様下界 $\dim I_4\ge9$ を使える。
+二直線と二点上の指定印は高々八つなので、同じ上界は
+$5+1+\sigma(8)=7$ 以下である。これも矛盾する。
+重根 $n=0$ と二直線の一致は、いずれも上の閉層と一様下界に含まれる。
+\end{proof}
+
+\begin{theorem}[相異有限母数の指定節点型の全非三角接合排除]
+\label{thm:f2-node-distinct-nontriangular-all-residual-excluded}
+被約四辺有限・整反対八次・余因子横断次数十七の三次錐・入力母線次数二・種数二の候補で、
+節点 $T=1,(1,1)$ 型を考える。
+二重中心と残余母線の母数が $r\tau(r-\tau)\ne0$ を満たし、
+接合行列 $G$ の右上成分が非零であるとする。
+このとき、残余母線上の長さ二因子の全配置について、どの四入力中心も実窓を与えない。
+有限相異根、有限重根、単純無限遠根、二重無限遠根を全て含む。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:f2-ramified-scalar-fibre-affine}の $\beta=0$ のファイバー拡大縮小により $g_{12}=1$ とする。
+無限遠を含まない残余因子は、重根を許すモニックな二次式 $q(z)=z^2-mz+n$ で表される。
+$m=0$ の場合は系\ref{cor:f2-node-finite-m-zero-excluded}、
+$m\ne0$ の場合は系\ref{cor:f2-node-finite-nonscalar-m-nonzero-excluded}で排除される。
+単純無限遠根を含む場合は定理\ref{thm:f2-node-simple-infinity-all-joints-excluded}、
+二重無限遠根の場合は系\ref{cor:f2-double-infinite-all-joints-all-centres}による。
+これらで長さ二因子を尽くす。
+$g_{12}=0$、$r=\tau$、母数自体の零・無限遠、他の中心分配は本定理の範囲外である。
+\end{proof}

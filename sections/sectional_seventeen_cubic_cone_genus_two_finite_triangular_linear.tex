@@ -1,0 +1,141 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{有限下三角接合の一次関係と三生成元台}
+\label{sec:f2-finite-triangular-linear}
+
+節点型 $T=1,(1,1)$ と尖点型 $j=d=1$ の有限残余根模型を用いる。
+節点では $r\tau(r-\tau)\ne0$、尖点では $r=1$, $\tau(\tau-1)\ne0$ とする。
+接合は下三角であり、留数必要条件を保って
+\[
+ G=\begin{pmatrix}u&0\\v&r/(\tau u)\end{pmatrix}\quad\text{（節点）},
+ \qquad
+ A=\begin{pmatrix}u&0\\v&1-1/\tau-u\end{pmatrix}\quad\text{（尖点）}
+\]
+と書く。節点の $u\ne0$ は行列式 $r/\tau\ne0$ から従う。
+尖点では $u=0$ と $w=0$ の双方を保持する。
+残余二次式は $q(z)=z^2-mz+n$ であり、重根と零根を含める。
+原五切断は命題\ref{prop:f2-node-finite-nonscalar-uniform-frames}と
+命題\ref{prop:f2-cusp-finite-nonscalar-uniform-frames}の $g_{12}=0$ による。
+以下の議論は、両命題の $g_{12}=1$ に限った関係枠を特殊化して用いるものではない。
+
+\subsection{一次関係四本の全母数での完備性}
+
+$H$ を原五切断空間、$K$ を旧核四切断空間とし、
+$R_1=\ker(H\otimes K\to k(t,U,V))$ と置く。
+$R_1$ の基底を旧核に関する係数列として並べた行列を $L$ とする。
+その行は旧核、列は関係に対応する。
+
+\begin{proposition}[下三角族の一様な一次枠]
+\label{prop:f2-finite-triangular-uniform-linear}
+上の全母数で $\dim R_1=4$ であり、$\det L$ は入力五変数の多項式として非零である。
+従って、この下三角族は一次関係の増大や
+補題\ref{lem:f2-joint-no-three-common-factor-sections}の三切断共通因子によっては排除されない。
+\end{proposition}
+\begin{proof}
+全母数を $m\ne0$、$m=0,v\ne0$、$m=v=0$ の三層に分ける。
+各層の原五切断と旧核の積から $22\times20$ 係数作用素を再構成する。
+厳密消去で得た四本の多項式核ベクトルは原作用素の全行を零化し、
+その四つの固有自由座標は当該層の単元である。
+原作用素の十六次小行列式として次を得る。$\delta=r-\tau$ と書く。
+\[
+\begin{array}{c|c|c}
+ \text{層}&\text{節点}&\text{尖点}\\ \hline
+ m\ne0&m^2r^{22}\tau^{31}u^{16}\delta^{14}
+                 &m^2\tau^{61}(\tau-1)^{14}\\
+ m=0,\ v\ne0&r^{20}\tau^{35}u^{16}v&-\tau^{65}v\\
+ m=v=0&-r^{20}\tau^{34}u^{15}&\tau^{65}
+\end{array}
+\]
+各値は当該層で単元であるから、階数は全母数で正確に十六となる。
+この証明では $n$ や $m^2-4n$ を反転しない。
+
+この多項式枠での $a^2d^2$ と $b^2d^2$ の係数は、節点では
+\[
+             \alpha,\qquad \alpha(r-\tau u)^2/u^2,
+\]
+尖点では
+\[
+             \alpha(u-1)^2,\qquad\alpha(\tau u-\tau+1)^2
+\]
+であり、$\alpha$ は次の単元である。
+\[
+\begin{array}{c|c|c}
+ \text{層}&\text{節点の }\alpha&\text{尖点の }\alpha\\ \hline
+ m\ne0&m^2r\tau^{10}u^7\delta^2&-m^2\tau^{17}(\tau-1)^2\\
+ m=0,\ v\ne0&r\tau^{10}u^7v&\tau^{18}v/2\\
+ m=v=0&r\tau^8u^5&-\tau^{14}
+\end{array}
+\]
+尖点の二つの因子は
+$(\tau u-\tau+1)-\tau(u-1)=1$ により同時に零とならない。
+従って両型で $\det L\not\equiv0$ である。
+全ての原核恒等式、自由座標、小行列式と二係数は
+\path{computations/verify_cubic_cone_genus_two_finite_triangular_linear_frames.py}
+で再構成して検算する。数値標本や保存済みの係数枠は使わない。
+\end{proof}
+
+\subsection{一次係数非零の三生成元台の消失}
+
+$S=\operatorname{Sym}H$ とし、原五切断で旧核から生成する加群を $\mathsf M$ とする。
+$D_3=\{p\in\operatorname{Proj}S:\mu(\mathsf M_p)\ge3\}$ と書く。
+
+\begin{proposition}[下三角 $m\ne0$ の三生成元台は空]
+\label{prop:f2-finite-triangular-m-nonzero-no-three-generator}
+上の節点・尖点の下三角模型で $m\ne0$ なら、$D_3=\varnothing$ である。
+\end{proposition}
+\begin{proof}
+添字は零始まりとする。
+前命題の $m\ne0$ の四本の多項式関係を、各固有自由座標で割った行列を $\overline L$ とする。
+この列変更は当該層で可逆である。
+原行列の成分から
+\[
+ \det\overline L_{(0,1),(1,3)}=e^2/\tau,\qquad
+ \left.\det\overline L_{(0,2),(2,3)}\right|_{e=0}
+ =\begin{cases}d^2/r&\text{節点},\\d^2&\text{尖点}\end{cases}
+\]
+を得る。従って $\operatorname{rank}\overline L\le1$ は $e=d=0$ を強制する。
+この境界では第零行は $(c,0,0,0)$ であり、第二列の下二成分は
+\[
+ \begin{pmatrix}\delta\tau(a+\tau b)/m\\-\delta\tau b/m\end{pmatrix}
+ \quad\text{（節点）},\qquad
+ \begin{pmatrix}(\tau-1)\tau^2(a-\tau b)/m\\(\tau-1)\tau^2b/m\end{pmatrix}
+ \quad\text{（尖点）}
+\]
+である。また $a=b=d=e=0$ では $\overline L_{2,2}=c$ である。
+もし $c\ne0$ なら階数一条件から第二列が零となり、$a=b=0$ を得る。
+続いて第三列と第一列が独立になるので矛盾する。従って $c=0$ である。
+
+残る射影直線では第二列が非零である。
+第一列の第二成分は、節点では $-ua+(r-\tau u)b$、
+尖点では $-(u-1)a+(\tau u-\tau+1)b$ となる。
+従って候補はそれぞれ
+\[
+ P_{\mathrm n}=[r-\tau u:u:0:0:0],\qquad
+ P_{\mathrm c}=[\tau u-\tau+1:u-1:0:0:0]
+\]
+の一点だけである。節点の $u$ は単元であり、尖点の最初の二座標も同時に零とならない。
+
+ここで原入力から二次関係を作る。
+同じ厳密核計算が与える二次関係の第四列（節点）または第二列（尖点）を $Q$ とする。
+これらは原係数作用素の全行を恒等的に零化する多項式関係である。
+正規化前の $L$ の第二列と $Q$ の、行 $(1,2)$ の二次小行列式を候補点で評価すると
+\[
+ \left.\det[L_{\bullet,1}\mid Q]_{(1,2)}\right|_{P_{\mathrm n}}
+       =m^2r^4\tau^7u(r-\tau)^2,
+ \qquad
+ \left.\det[L_{\bullet,1}\mid Q]_{(1,2)}\right|_{P_{\mathrm c}}
+       =\tau^9(\tau-1)^2
+\]
+となり、いずれも単元である。従って候補点も三生成元台に属さない。
+この最後の議論は必要な原二次関係一本の存在だけを使い、
+二次関係の一般枠が全母数で完備であることを仮定しない。
+上の全成分恒等式と小行列式も前述の検算コードに含まれる。
+\end{proof}
+
+\paragraph{四次系との接続。}
+系\ref{cor:f2-finite-triangular-dependent-five-quartics}により、
+同じ下三角族の全母数にヤコビアン従属な五次元四次部分空間が存在する。
+その証明は原五切断の $g_{12}$ を動かした正則な変形と Grassmann 多様体の固有性による。
+従って $m\ne0$ の実窓を除くためには、非巡回台上の指定印が高々五個である層に
+系\ref{cor:finite-dependent-five-quartics-obstruction}を適用できる。
+本節の一次関係と三生成元台の判定だけから、下三角接合全体の排除は主張しない。

@@ -1,6 +1,6 @@
 """Exact generic kernels using python-flint multivariate polynomial gcd.
 
-2026-12-03 / v1. Input coefficients must be polynomials over QQ in the
+2026-12-03 / v2. Input coefficients must be polynomials over QQ in the
 listed parameters. No specialization or cached coefficient rows are read.
 Every reconstructed polynomial kernel vector is checked against the entire
 original operator. Distinguished free coordinates certify generic linear
@@ -87,6 +87,79 @@ def sympy_to_flint(expression,parameters,context):
 def flint_to_sympy(polynomial,parameters):
     return s.sympify(str(polynomial).replace('^','**'),
                      locals={str(x):x for x in parameters})
+
+
+def normalize_on_columns(frame,columns,context):
+    """Exact row reduction, then canonical primitive polynomial rows."""
+    Fraction=fraction_class(context)
+    zero=context.constant(0)
+    one=context.constant(1)
+    rows=[[Fraction(x) for x in row] for row in frame]
+    for k,j in enumerate(columns):
+        pivot=next(i for i in range(k,len(rows)) if rows[i][j])
+        rows[k],rows[pivot]=rows[pivot],rows[k]
+        value=rows[k][j]
+        rows[k]=[x/value for x in rows[k]]
+        for i in range(len(rows)):
+            if i==k or not rows[i][j]:continue
+            scale=rows[i][j]
+            rows[i]=[x-scale*y for x,y in zip(rows[i],rows[k])]
+    answer=[]
+    for k,row in enumerate(rows):
+        denominator=one
+        for value in row:
+            denominator*=value.denominator/denominator.gcd(value.denominator)
+        polynomial=[value.numerator*(denominator/value.denominator) for value in row]
+        content=zero
+        for value in polynomial:content=content.gcd(value)
+        assert content
+        polynomial=[value/content for value in polynomial]
+        leading=next(value.leading_coefficient() for value in polynomial if value)
+        polynomial=[value/leading for value in polynomial]
+        assert polynomial[columns[k]]
+        assert all(not polynomial[j] for j in columns if j!=columns[k])
+        answer.append(polynomial)
+    return answer
+
+
+def verify_original_operator(operator,frame,parameters,context):
+    """Check every row after any change of polynomial kernel basis."""
+    zero=context.constant(0)
+    for row in operator.tolist():
+        original={j:sympy_to_flint(x,parameters,context) for j,x in enumerate(row) if x}
+        for vector in frame:
+            total=zero
+            for j,value in original.items():total+=value*vector[j]
+            assert not total
+
+
+def verify_quadratic_identity(frame,powers,pairs,coefficients,context):
+    """Verify all coefficients of a stated quadratic relation among forms.
+
+    powers lists the nondecreasing input-variable indices of each monomial,
+    as returned by the original five-section relation_operator constructors.
+    """
+    zero=context.constant(0)
+    number_of_variables=1+max(max(indices) for indices in powers)
+    exponents=[tuple(indices.count(i) for i in range(number_of_variables))
+               for indices in powers]
+    polynomials=[{mon:value for mon,value in zip(exponents,row) if value}
+                 for row in frame]
+    total={}
+    all_monomials=set()
+    assert len(pairs)==len(coefficients) and any(coefficients)
+    for (i,j),coefficient in zip(pairs,coefficients):
+        product={}
+        for left,a in polynomials[i].items():
+            for right,b in polynomials[j].items():
+                mon=tuple(x+y for x,y in zip(left,right))
+                product[mon]=product.get(mon,zero)+a*b
+        for mon,value in product.items():
+            if value:
+                all_monomials.add(mon)
+                total[mon]=total.get(mon,zero)+coefficient*value
+    assert all(not value for value in total.values())
+    return len(all_monomials)
 
 
 def polynomial_kernel_flint(matrix,parameters,*,certificate=None,verbose=False,

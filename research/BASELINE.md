@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-03 / v59
+# 依存・一次文献・証明位置 — 2026-12-03 / v60
 
 
 ## 非三角無限遠根の四次極係数障害
@@ -9,7 +9,7 @@
 
 `sections/finite_quartic_high_generator_bound.tex` は、D3像上の印数による一次四次余りの上界に加え、平面七印・二次曲線六印から七印/八印の二次評価階数6/7を直接証明する。隣接位置の重み付き直交性からsigma(m)を得て、dim V<=rank(first jet)+m3+sigma(m2)へ強めた。Gr(5,70)の普遍部分束上で原係数作用素とJacobian外積を零にする閉条件を用い、そのような5次元部分空間の存在を全母数へ特殊化する。射影的射の固有性と普遍閉性は既知の一般論であり、Stacks [Tag 01WC](https://stacks.math.columbia.edu/tag/01WC), [Tag 01W1](https://stacks.math.columbia.edu/tag/01W1) の一次本文を2026-12-03に再確認した。選んだ枠の特殊化独立性や全I4のjet階数上界とは異なる。後者には `research/notes/node_finite_nonscalar_quartic_jet.tex` のQQ反例がある。
 
-有限節点・尖点の原関係節は、降下五条件と単元pivotからH5・一次4本・二次24本を全母数で再構成し、D3lowを終結式閉層の一点に限定する。`sections/sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar_boundary.tex` は全28列の境界Schur式を正確に解く。`sectional_seventeen_cubic_cone_genus_two_cusp_finite_quartic_dependence.tex` は原97x70行列の一般核5と282係数の二次恒等式を使い、全有限母数に従属5-planeを得る。`sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar_symmetric.tex` はm0の全台と閉層I4下界7/9から全中心を排除する。一般原始模型の全次数台は低次台に含まれ、実窓での等号は明示した低次表示補題を使う。全原恒等式の厳密再実行と書かれた証明の独立AI監査を行ったが、形式証明・第三者査読・新規性確定は未了。
+有限節点・尖点の原関係節は、降下五条件と単元pivotからH5・一次4本・二次24本を全母数で再構成し、D3lowを終結式閉層の一点に限定する。両型の `finite_quartic_dependence` 節は原97x70行列の一般核5と全係数の二次恒等式（節点319、尖点282行）から、全有限母数に従属5-planeの存在を得る。共通根層の原四次階数63/61は全特殊化の核次元下界7/9を与える。新しい台の被覆は単元Schur式と全射影境界の付着を直接証明し、三次式の恒等零層は一様非零二次零化式と有理曲線の印数上界で処理した。節点の `finite_nonscalar_m_zero`、尖点の `finite_nonscalar_support` の統合定理は、固定T1(1,1)/j=d=1、有限非零相異母数、g12!=0の全残余根配置を排除する。低次台から全次数台への包含と、実窓での低次表示の一致を区別する。正則なg12変形と固有入射により下三角族にも従属5-planeが存在する。下三角の原一次枠の三層での完備性とm!=0のD3空は別検算器で確認したが、D2の全被覆は未完。全原恒等式の厳密再実行と書かれた証明の独立AI監査を行った。形式証明・第三者査読・新規性確定は未了。
 
 部分消去との比較には Aldo Conca and Jessica Sidman, *Generic initial ideals of points and curves*, Journal of Symbolic Computation 40(3) (2005), 1023–1038, DOI https://doi.org/10.1016/j.jsc.2005.01.009, https://arxiv.org/abs/math/0402418v2 を使う。2026-12-03に一次PDFの §3.1, Theorem 3.5（PDF第7頁）を確認した。対象は外点射影される被約スキームで、検出するのはスキーム論的ファイバーの長さである。任意中心の像の多重度や加群ファイバー次元との同一視は行わない。一般論そのものを本研究の成果としない。
 

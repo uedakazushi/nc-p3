@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-03 / v1
+% 2026-12-03 / v2
 \section{尖点有限残余根の五次元四次系とその代数的従属性}
 \label{sec:f2-cusp-finite-quartic-dependence}
 
@@ -88,3 +88,50 @@ $D_4$ はこの上の自由加群の正則な射である。
 系\ref{cor:finite-dependent-five-quartics-obstruction}により矛盾する。
 非巡回台全体の被覆と高生成元台の判定は別に確認する必要があり、
 本節だけで全有限非スカラー接合を排除したとはしない。
+
+\begin{corollary}[下三角接合への五次元四次系の延長]
+\label{cor:f2-finite-triangular-dependent-five-quartics}
+節点型では $r\tau(r-\tau)\ne0$ と $\det G=r/\tau$、
+尖点型では $r=1$, $\tau(\tau-1)\ne0$ と $\operatorname{tr}A=1-1/\tau$ を課す。
+残余二次式は $q(z)=z^2-mz+n$ とし、$m,n$ は制限しない。
+このとき $g_{12}=0$ の下三角接合にも、
+原四次代入核に含まれるヤコビアン従属な五次元部分空間が存在する。
+各中心でその第一ジェットは階数四以下である。
+\end{corollary}
+\begin{proof}
+下三角接合の一点を固定する。
+節点型では $uw=r/\tau$ なので $u\ne0$ であり、補助母数 $s$ により
+\[
+ G(s)=\begin{pmatrix}u&s\\v&(r/\tau+sv)/u\end{pmatrix}
+\]
+と変形する。これは $s=0$ で元の接合となり、全 $s$ で行列式 $r/\tau$ を保つ。
+尖点型では同様に
+\[
+ A(s)=\begin{pmatrix}u&s\\v&1-1/\tau-u\end{pmatrix}
+\]
+を用いる。後者では $u=0$ や $w=0$ も除かない。
+両型とも $m,n$ を固定した原五切断を、この接合へ代入する。
+命題\ref{prop:f2-node-finite-nonscalar-uniform-frames}と
+命題\ref{prop:f2-cusp-finite-nonscalar-uniform-frames}の
+五切断の構成部分は $g_{12}$ を任意に保ち、その係数枠の小行列式は単元である。
+従ってこの五切断と原四次代入作用素は、$s$ のアフィン直線上で正則に動く。
+
+$s\ne0$ では、命題\ref{prop:f2-ramified-scalar-fibre-affine}の
+$\beta=0$ の変更 $U=s^{-1}U'$ によって $g_{12}'=1$ とできる。
+このとき $v'=sv$, $m'=sm$, $n'=s^2n$ であり、
+節点の行列式条件と尖点の跡条件は保存される。
+原五切断の基底変更は可逆であるから、
+五次元部分空間の独立性とヤコビアン行列式の恒等的消失も保存される。
+従って $s$ の一般点に、定理\ref{thm:f2-node-finite-dependent-five-quartics}または
+定理\ref{thm:f2-cusp-finite-dependent-five-quartics}を適用できる。
+補題\ref{lem:quartic-jacobian-dependent-five-plane-specialization}の
+Grassmann 多様体上の閉部分スキームと固有性により、この存在は $s=0$ にも延長する。
+核次元の一定性や、一般点で選んだ五式の特殊化後の独立性は仮定しない。
+第一ジェットの上界も同補題による。
+上の原五切断の基底変換は
+\path{computations/verify_cubic_cone_genus_two_finite_triangular_linear_frames.py}
+でも原入力から直接検算する。
+\end{proof}
+
+この系は下三角接合の非巡回台や三生成元台を判定していない。
+従って下三角枝の実窓からの排除には、それらの台の被覆などの追加の議論が必要である。

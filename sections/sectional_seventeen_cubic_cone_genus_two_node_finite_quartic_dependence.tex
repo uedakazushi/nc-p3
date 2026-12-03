@@ -1,0 +1,94 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{節点有限残余根の従属な五次元四次系}
+\label{sec:f2-node-finite-quartic-dependence}
+
+節点 $T=1,(1,1)$ 型の
+命題\ref{prop:f2-node-finite-nonscalar-uniform-frames}の原五切断を用いる。
+$r\tau(r-\tau)\ne0$、$g_{12}=1$、$v=uw-r/\tau$ とし、
+有限残余二次式は $q(z)=z^2-mz+n$ とする。
+$I\subset S=k[a,b,c,d,e]$ は原入力への代入核である。
+原始生成加群が函数体に次数変数を付けた整域内の非零加群であることから、
+$I=\operatorname{Ann}_S(\mathsf M)$ である。
+
+\begin{theorem}[節点の全有限母数における従属五次元系の存在]
+\label{thm:f2-node-finite-dependent-five-quartics}
+上の全母数において、$I_4$ は独立な五式のヤコビアン行列式が恒等的に零となる
+五次元部分空間を含む。
+その第一ジェットは全ての射影中心で階数四以下である。
+一般母数では $\dim I_4=5$ であり、その五式は滑らかな三次元二次超曲面の関係を満たす。
+全四次核の次元一定性や、全四次核の第一ジェットの階数四以下は主張しない。
+\end{theorem}
+\begin{proof}[原四次作用素と一般点での二次関係]
+係数環を $A=\mathbb Q[m,n,r,\tau,u,w]$ とする。
+入力分母を $r,\tau,r-\tau$ の単元だけで払って作る原四次代入作用素は
+$D_4:A^{70}\to A^{97}$ である。
+函数体上の厳密消去によって階数六十五、核次元五を得る。
+後退代入から分母を払った五つの多項式核ベクトルを作り、
+原作用素の全行への積が恒等的に零であることと、固有自由座標が非零であることを検査する。
+
+四重積の添字を非減少な四つ組の辞書式順に並べ、
+零始まりの列 $54,64,67,68,69$、すなわち
+\[
+                    be^3,\quad ce^3,\quad d^2e^2,\quad de^3,\quad e^4
+\]
+への射影で核枠を行簡約する。
+各行の分母と多項式内容を除き、最初の非零係数の母数辞書式順の先頭係数を一とした
+五式を $F_0,\ldots,F_4$ とする。
+$\delta=r-\tau$、$\rho=r-\tau uw$ と置くと、指定五列の小行列は対角であり、
+その対角項は
+\[
+ n^2r^4\tau^2\delta^3\rho^2,\quad
+ -n^5r^8\tau\delta^5\rho,\quad
+ n^4r^4\delta^4\rho^2,\quad
+ n^5r^8\tau\delta^5\rho^2,\quad
+ -n^4r^6\delta^4\rho^2
+\]
+である。従って一般点で五式は独立である。
+
+次の母数多項式を定める。
+\[
+ \begin{split}
+ \xi&=mr\rho,\qquad \eta=n\delta,\qquad E=r^6\tau^2\eta^2,\\
+ D&=r^4\eta\bigl(\tau^3\xi+\eta(r\tau^2u+2)\bigr),\\
+ K&=\xi+\eta(4r^2\tau+w),\\
+ A_0&=r^6\eta^2\bigl(\tau^2\xi^2
+       +2\tau^2\xi\eta(r^2\tau+w)
+       -\eta^2(r^4\tau^4-r^3\tau^2u-r^2-\tau^2w^2)\bigr).
+ \end{split}
+\]
+$Z_0=F_3-\tau wF_1$ と書くと、原核の五式は多項式恒等式
+\begin{equation}\label{eq:f2-node-finite-five-quartic-relation}
+       Z_0^2+D F_0Z_0+A_0F_0^2-EF_0F_1-EKF_0F_2+EF_2F_4=0
+\end{equation}
+を満たす。
+これを独立な五変数に関する二次式と見た Hessian の行列式は
+\[
+                         2E^4=2n^8r^{24}\tau^8(r-\tau)^8
+\]
+であり、一般点で非零である。
+実際、$F_3$ を $Z_0$ へ取り替える変換の行列式は一であり、
+$Z_0$ の平方を含む表示の Hessian を展開すれば直接この式を得る。
+
+作用素の再構成、一般核の完全性、取り直した五式の原核恒等式、指定自由係数、
+式\eqref{eq:f2-node-finite-five-quartic-relation}の次数八の全係数は
+\path{computations/verify_cubic_cone_genus_two_node_finite_quartic_dependence.py}
+で再生成・厳密検算する。
+共通の厳密多変数演算は
+\path{computations/cubic_cone_genus_two_flint_kernel.py}
+にあり、保存済みの核、数値標本、特殊化後の一般枠の完備性を用いない。
+\end{proof}
+\begin{proof}[全母数への存在の延長]
+$T=\operatorname{Spec}A[(r\tau(r-\tau))^{-1}]$ は整である。
+前段の一般五次元核は非零二次関係を満たすので、
+補題\ref{lem:quartic-jacobian-dependent-five-plane-specialization}により、
+全ての幾何学的母数においてヤコビアンが従属するある五次元部分空間が存在する。
+この結論には $n=0$、$m=0$、$\rho=0$、残余重根および核次元の跳躍を含む。
+特に $r+\tau=0$ や $r^6=1$ を除外していない。
+各中心での第一ジェットの階数上界も同補題から従う。
+\end{proof}
+
+従って実窓の原始加群について三生成元台が指定印の上に現れず、
+非巡回像に属する指定印が高々五個なら、
+系\ref{cor:finite-dependent-five-quartics-obstruction}を適用してその全入力中心を排除できる。
+非巡回台の被覆や他の中心分配の排除自体は、この四次系の存在だけからは主張しない。

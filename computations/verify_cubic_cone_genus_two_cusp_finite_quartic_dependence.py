@@ -16,59 +16,16 @@ Requires Python 3, SymPy, and python-flint.
 from __future__ import annotations
 
 import argparse
-from itertools import combinations_with_replacement
 import json
 from pathlib import Path
 import sympy as s
 import cubic_cone_genus_two_cusp_finite_nonscalar as source
 from cubic_cone_genus_two_flint_kernel import (
-    fraction_class,polynomial_kernel_flint,sympy_to_flint,flint_to_sympy)
+    polynomial_kernel_flint,flint_to_sympy,normalize_on_columns,
+    verify_original_operator,verify_quadratic_identity)
 
 FREE=[49,60,63,67,68]
 PAIRS=[(0,0),(0,1),(0,2),(0,4),(1,3),(2,2)]
-
-
-def normalize_on_columns(frame,columns,context):
-    """Exact row reduction, then canonical primitive polynomial rows."""
-    Fraction=fraction_class(context)
-    zero=context.constant(0)
-    one=context.constant(1)
-    rows=[[Fraction(x) for x in row] for row in frame]
-    for k,j in enumerate(columns):
-        pivot=next(i for i in range(k,len(rows)) if rows[i][j])
-        rows[k],rows[pivot]=rows[pivot],rows[k]
-        value=rows[k][j]
-        rows[k]=[x/value for x in rows[k]]
-        for i in range(len(rows)):
-            if i==k or not rows[i][j]:continue
-            scale=rows[i][j]
-            rows[i]=[x-scale*y for x,y in zip(rows[i],rows[k])]
-    answer=[]
-    for k,row in enumerate(rows):
-        denominator=one
-        for value in row:
-            denominator*=value.denominator/denominator.gcd(value.denominator)
-        polynomial=[value.numerator*(denominator/value.denominator) for value in row]
-        content=zero
-        for value in polynomial:content=content.gcd(value)
-        assert content
-        polynomial=[value/content for value in polynomial]
-        leading=next(value.leading_coefficient() for value in polynomial if value)
-        polynomial=[value/leading for value in polynomial]
-        assert polynomial[columns[k]]
-        assert all(not polynomial[j] for j in columns if j!=columns[k])
-        answer.append(polynomial)
-    return answer
-
-
-def verify_original_operator(operator,frame,parameters,context):
-    zero=context.constant(0)
-    for row in operator.tolist():
-        original={j:sympy_to_flint(x,parameters,context) for j,x in enumerate(row) if x}
-        for vector in frame:
-            total=zero
-            for j,value in original.items():total+=value*vector[j]
-            assert not total
 
 
 def quartic_system(verbose=False):
@@ -86,7 +43,6 @@ def quartic_system(verbose=False):
     m,n,T,u,v=(dict(zip(map(str,data['parameters']),context.gens()))[name]
                for name in ('m','n','tau','u','v'))
     one=context.constant(1)
-    zero=context.constant(0)
     H=n*(T-one)*(T*u+T+one)-m*T**3*v
     expected=[-2*n**2*T**8*v*(T-one)**3,
               n**2*T**4*(T-one)**2,
@@ -94,24 +50,9 @@ def quartic_system(verbose=False):
               n**3*T**2*v*(T-one)**3/2,
               n**2*(T-one)**2*H]
     assert all(frame[i][j]==expected[i] for i,j in enumerate(FREE))
-    exponents=[tuple(indices.count(i) for i in range(5)) for indices in powers]
-    polynomials=[{mon:value for mon,value in zip(exponents,row) if value}
-                 for row in frame]
     coefficients=[one,-m*T*v,4*n*(T-one),T*v**2,
                   -2*n*v*(T-one),4*n**2*(T-one)**2]
-    total={}
-    all_monomials=set()
-    for (i,j),coefficient in zip(PAIRS,coefficients):
-        product={}
-        for left,a in polynomials[i].items():
-            for right,b in polynomials[j].items():
-                mon=tuple(x+y for x,y in zip(left,right))
-                product[mon]=product.get(mon,zero)+a*b
-        for mon,value in product.items():
-            if value:
-                all_monomials.add(mon)
-                total[mon]=total.get(mon,zero)+coefficient*value
-    assert all(not value for value in total.values())
+    checked=verify_quadratic_identity(frame,powers,PAIRS,coefficients,context)
     assert coefficients[3] and coefficients[4] and coefficients[5]
     Y=s.symbols('Y0:5')
     relation=sum(flint_to_sympy(c,data['parameters'])*Y[i]*Y[j]
@@ -120,7 +61,7 @@ def quartic_system(verbose=False):
     assert s.factor(s.hessian(relation,Y).det()-expected_hessian)==0
     return dict(data=data,operator=operator,frame=frame,context=context,
         certificate=certificate,free_coordinates=expected,relation=relation,
-        relation_coefficient_rows_checked=len(all_monomials),
+        relation_coefficient_rows_checked=checked,
         input_operator_denominator=denominator,
         generic_relation_hessian=expected_hessian)
 
