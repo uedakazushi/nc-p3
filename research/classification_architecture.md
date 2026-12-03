@@ -401,3 +401,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 種数三・一般空間三次で[三本の母数三次関係を全排除](../sections/trigonal_equal_cubics_exclusion.tex)した。残る三組の各評価像とシジジー次数を同節末の系に記す。一般認識の[正規旗上の二錐実濾過](../sections/complete_arrow_return_test.tex)は四つの有限型加群族による。
 
 三組の[入力一次行列と特殊平面因子](../sections/trigonal_linear_fibre_detector.tex)で全ての有限母数繊維長を検出できる。補正前の六行四列と実窓の六関係の一致は未決である。
+
+三組の[有限直像と Fitting イデアル](../sections/trigonal_intrinsic_fitting.tex)を全有限入力で決定した。原像と実窓の比較自体が失敗する例外台での差は未決である。
