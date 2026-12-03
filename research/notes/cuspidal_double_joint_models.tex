@@ -1,0 +1,40 @@
+% !TeX root = ../notes_ja.tex
+% 2026-12-03 / v1
+\section{共同二重中心の局所条件と残余模型の使い方}
+\label{note:f2-cusp-double-joint-models}
+
+全証明は主稿の \path{cusp_double_joint_residue}、\path{zero_source}、
+\path{zero_endomorphisms}、\path{zero_relations}、\path{zero_quartics}、
+\path{free_terminal}、\path{satellite_two} の各節を正本とする。
+後続零個の全排除は主稿の \path{zero_excluded}、全射影支持は \path{compact_support}、負切断境界は \path{zero_boundaries} を参照する。
+ここでは、別の近接型へ流用すると誤りやすい条件と、次の計算の入口を記す。
+
+\paragraph{タクノードの二極を共通母数で読む。}
+後続零個の旧節点の二枝で $t$ の値を形式的に同一視しない。
+旧核の共通母数は $u=tU$ であり、試験函数 $u$ の留数が相反鉛筆を強制する。
+その後の単位函数の留数は非対角成分の和であり、共同単純型の跡条件ではない。
+未知切断の値を実入力で引くと、残る一次項 $pU^2+qU+r$ の比は
+$p+q/U+r/U^2$ となる。相反二根での一致は $q=r=0$ であって、$p$ を殺さない。
+
+\paragraph{全七チャートの正確な再計算。}
+\path{computations/cubic_cone_genus_two_cusp_double_joint_zero.py}
+の \texttt{reduced\_model(pattern,chart)} は原七条件と自由係数を返す。
+全関係の再計算は \path{verify_cubic_cone_genus_two_cusp_double_joint_zero_relations.py}
+の \texttt{construct\_frames} を使う。
+追加の joint 成分を割らない単元証明書があるので、全域の核を保つ。
+四次の一般核はこれと違い特殊化で独立とは限らず、
+全域の五平面の存在には原作用素・平坦変形・固有 Grassmann を使う。
+
+\paragraph{合流を値の重複に置き換えない。}
+二母数の極限は $x^2=0$ 上の値と一階変化である。
+長さ四の一鎖では $(x^2,w^2-x/\beta+\gamma xw/\beta^2)$ が
+$(x-\beta w^2-\gamma w^3,w^4)$ に等しくなる。
+二重の値条件だけでは $\gamma$ の自由な三次ジェットを失う。
+無限遠母数は $[\rho:1]$ の $\rho=0$、負切断点は $w=V/U$ であり、別の境界である。
+
+\paragraph{衛星二後続の次元低下は実際に分岐する。}
+三次ジェットと二留数の後に七切断が残り、残余制限は
+$h=0,r=-\rho$ で階数二へ落ちる。
+残余因子の $U^2$ 係数が零の層は六切断なので、五切断法の式をそのまま使わない。
+既存の $(UV:V)$ 五次元という結論は当該型の End 同定から導いたもので、
+一般的な上界として六切断を排除する根拠にはならない。

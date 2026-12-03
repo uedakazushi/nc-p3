@@ -1,0 +1,75 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{後続零型の負切断境界と直線閉層の四次下界}
+\label{sec:f2-cusp-double-joint-zero-boundaries}
+
+本節では定理\ref{thm:f2-cusp-double-joint-zero-endomorphisms}と同じ実窓仮定を用いる。
+全七チャートのうち、負切断上に残余固有点を持つ四つを直接排除する。
+残る三つの monic チャートに対しては、後の疎な共通模型の直線閉層に一様な四次下界を与える。
+
+\begin{theorem}[負切断上の残余点を持つ四チャートの全排除]
+\label{thm:f2-cusp-double-joint-zero-negative-section-excluded}
+後続中心零個のチャート
+\[
+ \texttt{split/linear},\quad\texttt{split/square\_infinity},\quad
+ \texttt{two\_chains/linear},\quad\texttt{one\_chain/infinity}
+\]
+では、全許容幾何母数・全接合・全四入力中心にわたり実窓は存在しない。
+滑らかな無限遠母数および自由な後続ジェットを含む。
+\end{theorem}
+\begin{proof}
+原 source の自由係数順の双対座標を $[a:b:c:d:e]$ とする。
+命題\ref{prop:f2-cusp-double-joint-zero-uniform-relations}の完全原関係枠を用いると、
+四チャートとも
+\[
+                 P_a=[1:0:0:0:0],\qquad L(P_a)=0,
+                     \qquad N_2(P_a)=0
+\]
+が恒等的に成立する。ここで $N_2$ は二十四本の全原二次関係を四係数で並べた行列である。
+検算は各チャートの原十二係数・原積作用素から四本と二十四本を再構成し、
+それらの全成分に上の点を代入する。
+最大小行列式と自由係数はチャートの幾何的単元だけなので、全特殊母数で完全な核を使っている。
+
+実窓と射影中心 $c$ を仮定する。
+定理\ref{thm:f2-cusp-double-joint-zero-endomorphisms}から $L(c)$ は可逆なので、
+$P_a\ne c$ である。実反対行列の四列も完全原二次関係に属するため、
+射影先の点 $\pi_c(P_a)$ ではその全十成分が零となる。
+しかし十成分は $\operatorname{Sym}^2W$ を張るので、そのような射影点は存在しない。
+この議論は全四入力中心に同時に適用できる。
+\end{proof}
+
+\begin{proposition}[疎な共通模型の直線閉層における全域下界]
+\label{prop:f2-cusp-double-joint-zero-line-quartics}
+母数 $S,P,p,q,m,n,u,k,w$ に対して $R(t)=1-St+Pt^2$ と置き、
+五切断を
+\[
+ \begin{split}
+ B&=tU^2+t^2(p+qt)UV+t^4(m+nt)V^2,\\
+ A&=B/t+R\bigl((u-p)tUV+(1-kt)V^2\bigr),\\
+ C&=R\bigl((1+(k+S)t)UV+wtV^2\bigr),\\
+ D&=t^2RV^2,\qquad E=t^3RV^2
+ \end{split}
+\]
+とする。原核は $(tU,V,t^2V,t^3V)$ である。
+この模型の閉超平面 $p=u$ の全八アフィン母数で
+\[
+                              \dim I_4\ge8
+\]
+となる。$k=0$、$P=0$、$S^2=4P$ などの閉部分を含む。
+\end{proposition}
+\begin{proof}
+$B/t$ は多項式なので、この模型の全係数は全母数上で多項式である。
+原四次作用素を $p=u$ の後に構成すると、分母を持たない $117\times70$ 行列を得る。
+八母数の有理函数体上で階数は六十二であり、八本の原核を全原行に代入して確認する。
+母数底は整なアフィン八次元空間だから、六十三次小行列式は恒等的に零である。
+従って全特殊化で階数六十二以下、核次元八以上となる。
+一般の八本が特殊化後も独立であることは使わない。
+幾何学的な三つの monic チャートとの同定は、次節の明示的な基底変更で行う。
+\end{proof}
+
+\paragraph{再現。}
+\path{computations/verify_cubic_cone_genus_two_cusp_double_joint_zero_boundaries.py}
+は四チャートの全原関係の共通零点と、疎模型 $p=u$ の原四次階数六十二を再構成する。
+\path{computations/cubic_cone_genus_two_cusp_double_joint_compact.py}
+は疎模型と各原チャートの係数一致・可逆基底変更を確認する。
+有限四窓への排除の適用は、上の実窓仮定と新しい End 同定に依存する。
