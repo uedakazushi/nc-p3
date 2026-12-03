@@ -440,3 +440,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 [二重退化母線から自己双対層を復元する四行一次鉛筆、対称二次表示の四次例外式と有理標本](../sections/octic_double_defect_symmetric_pencil.tex)。
 
 [種数二の二重退化八次の固定印による全母数排除](../sections/octic_double_defect_fixed_marks.tex)。[三層加群による有限 Frobenius 判定と座標平方零の符号次数障害](../sections/dual_one_ci_residual_module_converse.tex)。
+
+[固有二重退化族の排除](../sections/octic_proper_double_defect_input_exclusion.tex)、[種数二の六固有中心全体で高々二十四旧行列](../sections/octic_mixed_residual_plane_pencil.tex)、[残余窓の最小周期](../sections/dual_one_ci_residual_period.tex)、[残余加群の全次数線型判定](../sections/dual_one_ci_residual_clifford_linearity.tex)。
+
+[指定辺が可換完全交叉の残余窓の全次数判定](../sections/dual_one_ci_residual_period.tex)。対称な隣接二位置を交換すれば反対階数は六で、四辺有限なら有限 Frobenius 条件だけで全次数正則である。
