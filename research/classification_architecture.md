@@ -420,3 +420,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 退化総長三で残る[二つの Smith 型と両側の指定印](../sections/trigonal_paired_mark_axes.tex)、[固定列の明示逆](../sections/trigonal_fixed_column_inverse.tex)。一般窓では[点主商の直交圏と二位置加群による各段の判定](../sections/dual_point_perpendicular.tex)。
 
 [旧スクロールの三残余単位](../sections/trigonal_no_gap_scroll_contacts.tex)、[六印の直線対応とモノドロミー](../sections/trigonal_six_matched_and_branch.tex)、[三核点を占める印](../sections/trigonal_three_distinct_kernels.tex)、[一般の短い加群による濾過の障害](../sections/dual_short_syzygy_restriction.tex)。
+
+残存三行の[正規化環の最小自由分解と導手の次数・種数](../sections/trigonal_old_normalization_presentation.tex)、[乗法・正規性による有限検査](../sections/octic_normalization_algebra_recognition.tex)、[三つの単純不一致印と一意な縮約母線](../sections/trigonal_three_simple_conductor_fibre.tex)。
