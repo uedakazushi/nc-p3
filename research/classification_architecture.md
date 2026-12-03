@@ -424,3 +424,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 残存三行の[正規化環の最小自由分解と導手の次数・種数](../sections/trigonal_old_normalization_presentation.tex)、[乗法・正規性による有限検査](../sections/octic_normalization_algebra_recognition.tex)、[三つの単純不一致印と一意な縮約母線](../sections/trigonal_three_simple_conductor_fibre.tex)。
 
 残存三行の[導手五次式による復元、残余三次曲線と種数三の一般入力の全中心排除](../sections/octic_quintic_adjoint_reconstruction.tex)。
+
+種数三の[必須の第一近接中心と長さ二の旧繊維](../sections/octic_dual_cubic_cluster.tex)、[全固有八点の排除](../sections/octic_eight_proper_double_fibre.tex)、[制約前の二十八成分](../sections/octic_eight_conductor_grassmannian.tex)、[種数二の随伴鉛筆の全特殊値](../sections/octic_genus_two_multiplication_pencil.tex)、[非点四位置加群による有限行列旗](../sections/dual_balanced_four_site_flags.tex)。
+
+残余二点は旧特異直線上の固定列の点の完全繊維で、三単純不一致配置は排除された。一般窓では[四元群の捻りによる直既約な非点型行列旗](../sections/dual_klein_matrix_flags.tex)を得た。

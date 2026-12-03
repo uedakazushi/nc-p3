@@ -1,0 +1,215 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{平衡な四位置加群の点による階数降下と行列による全次数証明書}
+\label{subsec:balanced-four-site-matrix-flags}
+$E$ を標準有限 Frobenius 四窓の二次双対、$P_i=e_iE$、
+$L_i=E_{i,i+1}$ とする。$i$ を起点とする加群の相対 Hilbert 多項式を使う。
+
+\begin{proposition}\label{prop:balanced-four-site-rank-descent}
+四辺有限とし、$G$ が位置 $i$ で生成され $h_G=d(1+t)^3$ とする。
+点 $p$ に対して次の二つの階数降下がある。
+\begin{enumerate}
+\item $f:C_i(p)\to G$ が非零なら $\Omega f:C_{i+1}(p)\to\Omega G$ は単射に取れる。
+$H=\Omega G/(\Omega f)(C_{i+1}(p))$ の位置 $i+1$ からの Hilbert 多項式は
+$(d-1)(1+t)^3$ で、全 $n\ge0$、全頂点 $a$ で
+\[
+             \beta_{n,a}(H)=\beta_{n+1,a}(G)-\mathbf 1_{a=i+n+1}.
+\]
+従って $G$ の線型性は $H$ の位置 $i+1$ からの線型性と同値である。
+\item $g:G\to C_i(p)$ が非零なら全射であり、$K=\ker g$ は
+$h_K=(d-1)(1+t)^3$ を持つ。$G$ の線型性は $K$ の位置 $i$ からの線型性と同値である。
+\end{enumerate}
+いずれの非零射も有限行列で検出できる。特に $d=2$ で一方の射があれば、
+階数一に下げた加群が所定の始点で生成されるかの有限検査だけで全次数の線型性が決まる。
+\end{proposition}
+\begin{proof}
+両加群の始点は $i$、終点は $i+3$ である。一方から他方への非零射は射影を経ない。
+実際、因子分解の後半で使える直既約射影 $P_j$ の $j$ は $i$ 以上で、その単純 socle
+は $j+4$ にある。有限長の部分加群は socle に交わるので、前半の像は零となる。
+従って $E$ の安定圏の自己同値 $\Omega^n$ はこれらを非零の安定射に送る。
+$\Omega^n C_i(p)=C_{i+n}(p)$ は点の完備解消による。
+
+(1) では極小自由解消間の比較を取る。$\Omega^nG$ に $i+n$ 未満の成分はなく、
+非零射 $C_{i+n}(p)\to\Omega^nG$ は巡回生成元を非零な最小頂点の成分に送る。
+従って自由項の比較 $P_{i+n}\to F_n(G)$ は非零スカラーの主元を持つ分裂単射である。
+特に $n=0$ の比較を第一シジジーに制限した $\Omega f$ は実際に単射である。
+$n\ge1$ の二つの解消の尾を項別に割れば、短完全な複体列と $\Omega f$ の単射性から
+$H$ の解消が得られる。分裂直和因子を割っても微分の像は根基に入るため極小であり、
+Betti 数の等式を得る。$h_{\Omega G}=d(1+t)^3$ なので多項式も従う。
+この議論では $f$ 自体の単射性を要求しない。
+
+(2) の $g$ は始点で非零なので巡回的な的へ全射である。
+$G$ が線型の場合、$\Omega^nG$ は位置 $i+n$ で生成され、
+$C_{i+n}(p)$ への比較は安定に非零なので始点の生成元を捉え、全射となる。
+自由項の比較も各次数で分裂全射で、核複体は $K$ の線型解消を与える。
+逆向きは同じ始点からの線型解消を持つ加群が拡大で閉じることによる。
+完備双対性により (1),(2) はそれぞれ $H_p^0(G),H_p^3(G)$ でも検出できる。
+
+最後に階数一の $h=(1+t)^3$ の始点生成商を取る。その一次の関係空間は
+ある $kx\subset L_i$ である。$x$ が印でなければ $xL_{i+1}$ は四次元となり
+商の二次元数三に反する。従って $x$ は印であり、$P_i/xE$ からの全射は
+次数ごとの次元が等しいので同型である。
+\end{proof}
+
+被約で異点間 Ext が零なら、$d=2$ で上の検査を通る $G$ は二個の点主商の直和である。
+(2) では同じ始点の点主商間の第一 Ext の消滅を使う。(1) では $\Omega G$ が
+二個の点主商の直和に分裂し、安定圏で逆シジジーを取る。
+$G$ と点主商の直和の支持は四位置以下なので射影直和因子はなく、
+有限長加群の Krull--Schmidt 分解から通常の加群としても同型である。
+従ってこの枝の直既約な線型平衡階数二加群は、全印で $H_p^0=H_p^3=0$ を要する。
+
+\begin{proposition}\label{prop:balanced-four-site-block-lifting}
+位置 $i$ で生成され $h_G=d(1+t)^3$ なる $G$ の一次関係は
+$k^d\otimes L_i$ の $d$ 次元部分空間をなし、その基底を列とする行列を $D$ とする。
+定数の行・列変換で $D$ がブロック上三角となり、対角ブロック $D_s$ は
+$d_s$ 行 $d_s$ 列で、次のいずれかを満たすとする。
+\begin{enumerate}
+\item $\operatorname{coker} D_s$ は位置 $i$ から線型で Hilbert 多項式 $d_s(1+t)^3$ の加群である。
+\item $d_s=1$ で、対角成分は非零な任意の一次式である。
+\end{enumerate}
+ここで (2) を使うときは四辺有限とする。このとき (2) の各一次式は印であり、
+$G$ は $\operatorname{coker}D_s$ を商とする実フィルトレーションを持ち、全次数で線型である。
+$D$ があらかじめ全関係を生成するという仮定は不要である。
+\end{proposition}
+\begin{proof}
+$G$ の二次の関係は次元 $6d-3d=3d$ である。一方 $D$ の二次の積像は、
+各対角ブロックの二次の積像の次元和以上である。
+実際、先頭 $s$ ブロック行・列の小行列の像を追加したブロックへ射影すると
+$D_s$ の像を得て、その核には先頭 $s-1$ ブロックの像が入る。
+(1) の二次の積像は次元 $3d_s$ である。(2) の $x$ については
+四辺有限より $\dim(xL_{i+1})\ge3$ である。従って全ての不等式は等号であり、
+(2) の各 $x$ は印で $\operatorname{coker}x=C_i(x)$ となる。
+
+この次元の等号を各段の全次数へ上げる。先頭 $s-1$ ブロック行列を $B$、
+右上の追加列を $U$ と書く。$D_s z=0$ を満たす一次係数列 $z$ について、
+二次の像の等号より $Uz$ は $B$ の二次の像に入る。$\operatorname{coker}D_s$ は
+線型で、$D_s$ は正方の極小一次関係表示であるため、
+$D_s$ の右核全体はこの一次係数のシジジーで生成される。
+従って任意の次数で $U(\ker D_s)\subset\operatorname{im} B$ であり、
+\[
+    0\longrightarrow\operatorname{coker} B\longrightarrow
+    \operatorname{coker}\begin{pmatrix}B&U\\0&D_s\end{pmatrix}
+    \longrightarrow\operatorname{coker}D_s\longrightarrow0
+\]
+が完全となる。帰納して $\operatorname{coker}D$ に表示のフィルトレーションを得る。
+$\operatorname{coker}D\to G$ は同じ Hilbert 多項式の加群間の全射なので同型である。
+\end{proof}
+
+\begin{corollary}\label{cor:balanced-two-reducible-determinant-test}
+任意の四辺有限候補の平衡階数二加群 $G$ とその二行二列の一次関係行列 $D$ について、
+可換二次形式 $\det D$ が非零な一次式の積なら $G$ は全次数で線型である。
+$\det D=0$ なら $G$ は線型でない。被約かつ異点間 Ext が零の枝では、
+前者の $G$ は二個の点主商の直和である。従ってこの枝の直既約な線型平衡階数二加群は、
+各極小微分で行列式が滑らかな二次曲面または階数三の二次錐を定める。
+\end{corollary}
+\begin{proof}
+$T\subset M_2(k)$ を変数の評価で生じる係数行列の線型包とする。
+$\dim T=4$ では行列式は非退化で、$\dim T=3$ ではその制限が階数二以下で
+あることと、$\mathbf P(T)$ が滑らかな行列式二次曲面の接平面であることが同値である。
+その接平面の式は階数一の汎関数である。$\dim T\le2$ なら $T^\perp$ は
+二次元以上で、代数閉体上では行列式零の射影二次曲面と交わる。
+従って正確に $\operatorname{rank}\det D\le2$ の場合に、定数基底変更で
+一般化された零成分が得られ、$D=\left(\begin{smallmatrix}x&u\\0&v\end{smallmatrix}\right)$
+と書ける。二列は独立な関係の基底なので $x\ne0$ である。$\det D\ne0$ なら
+$v\ne0$ でもあり、前命題が二点主商による拡大を与える。
+$\det D=0$ なら $v=0$ で、$\operatorname{coker}D$ は射影 $P_i$ を直和因子に持つ。
+$G$ は位置 $i+4$ で零のため $D$ による線型表示を持てない。
+被約 Ext 直交の場合は二点主商の拡大が分裂する。同じ結論を各シジジーに使える。
+安定圏の同値 $\Omega$ は直既約性を保ち、平衡な各シジジーには射影直和因子がないからである。
+\end{proof}
+
+\begin{theorem}\label{thm:amplified-linear-flag-as}
+標準有限 Frobenius 候補を取り $W=k^d$, $d>0$ とする。各位相 $i$、$0\le r\le4$ で
+有限集合 $\mathcal U_i^r\subset\operatorname{Gr}(rd,W\otimes L_i)$ を用い、
+$r=0,4$ ではそれぞれ零と全空間を入れる。
+$U\in\mathcal U_i^r$ で $M_i(U)=(W\otimes P_i)/(UE)$ と置き、以下を検査する。
+\begin{enumerate}
+\item 各 $M_i(U)$ の Hilbert 多項式は $d(1+t)^{4-r}$ である。
+\item $r>0$ なら $V\in\mathcal U_i^{r-1}$、$V\subset U$ と、$W\simeq U/V$ の
+線型持上げ $X:W\to U$ を一つ選べる。$X$ を右線型に延ばした写像について、
+\[
+           \{z\in W\otimes L_{i+1}:Xz\in V L_{i+1}\}\ \in\ \mathcal U_{i+1}^r .
+\]
+ここで $W$ の基底を変えて集合の元と同一視してよい。
+\end{enumerate}
+このとき元代数は全次数で標準 quadratic Koszul 左右 AS 正則である。
+点辺が有限であることも、一次の正規元も仮定しない。
+\end{theorem}
+\begin{proof}
+$J=\{z\in W\otimes P_{i+1}:Xz\in VE\}$ とし、その一次生成部分を $U'E$ とする。
+$X$ の像を $V$ に加えれば $U$ になるので完全列
+\[
+ 0\to(W\otimes P_{i+1})/J\xrightarrow{X}M_i(V)\to M_i(U)\to0
+\]
+がある。左項を位置 $i+1$ から読む Hilbert 多項式は
+$\bigl(d(1+t)^{5-r}-d(1+t)^{4-r}\bigr)/t=d(1+t)^{4-r}$ となる。
+(2) と (1) から $(W\otimes P_{i+1})/(U'E)$ からの全射は同型であり、
+全コロンが $U'E$ で生成される。$M_i(0)$ は射影で、各 $M_i(U)$ はその始点で生成される。
+Tor 次数を外側、$r$ を内側として帰納すれば、真中の商で $r$ を一つ減らし、
+コロンの商では Tor 次数を一つ減らせるので、全 $M_i(U)$ は線型解消を持つ。
+$r=4$ で $M_i(U)=S_i^d$ となり、全頂点単純が線型である。
+二次双対性と有限 Frobenius 対合が元代数の結論を与える。
+検査は $E$ の次数四までの乗法と有限個の線型空間で完結する。
+\end{proof}
+
+\begin{proposition}\label{prop:four-quadric-determinant-matrix-flags}
+$S=k[x_1,\ldots,x_4]$、$E=S/(q_1,\ldots,q_4)$ を標数零の代数閉体上の
+二次正則列による商とする。選んだ基底のうち一次式の積に分解しない二次式を $b$ 個とする。
+前定理の証明書を $d=2^b$ で構成できる。特に滑らかな一個の二次式と
+三個の分解二次式では $d=2$ であり、最初の四位置加群はどの点主商とも両向きに
+次数零の非零射を持たない。
+\end{proposition}
+\begin{proof}
+分解する $q_s$ には $W_s=k$ としその二つの因子を $D_s^0,D_s^1$ とする。
+それ以外は $W_s=k^2$ とし $q_s=\det D_s^0$, $D_s^1=\operatorname{adj}D_s^0$
+となる二行二列の一次行列を取る。四変数の二次形式は代数閉体上で二つの一次式の積の和に書ける。
+$W=\bigotimes_s W_s$ で、添字 $s$ の行列を該当する因子だけに作用させる。
+異なる添字の行列は可換で、$D_s^0D_s^1=D_s^1D_s^0=q_s I$ である。
+各 $r$ で $\epsilon_s\in\{0,1\}$ を選び、
+\[
+                    U_r^\epsilon=\sum_{s=1}^r D_s^{\epsilon_s}W
+                            \ \subset\ W\otimes S_1
+\]
+を使う。前の $r-1$ 個を固定し、$r$ 番目のコロンが $\epsilon_r$ を反転すると示す。
+
+先に $S$ 上で $D_s^{\epsilon_s}$ の像を順に割った加群を $T_r$ とする。
+$T_0=S^d$ から始め、$T_{r-1}$ は $S/(q_1,\ldots,q_{r-1})$ 上の
+Cohen--Macaulay 加群で次元 $5-r$ であるとする。積 $q_r\cdots$ をまとめて
+正則元とする必要はなく、$q_r,\ldots,q_4$ は $T_{r-1}$ のパラメータ系なので正則列である。
+実際これらの全商は $S/(q_1,\ldots,q_4)$ 上有限で次元零、
+$T_{r-1}$ は未消去の次元を持つ。従って $D_r^{\epsilon_r}$ とその相方の合成
+$q_r I$ は $T_{r-1}$ 上単射なので $D_r^{\epsilon_r}$ 自身も単射である。
+その一次余核 $T_r$ は depth lemma により次元 $4-r$ の Cohen--Macaulay 加群で、
+$h_{T_r}(t)=d/(1-t)^{4-r}$ である。$q_1,\ldots,q_r$ はこれを消す。
+帰納が閉じ、残る正則列を割ると
+\[
+             M(U_r^\epsilon)=T_r/(q_{r+1},\ldots,q_4)T_r,qquad
+             h_{M(U_r^\epsilon)}=d(1+t)^{4-r}
+\]
+となる。特に一次係数は $U_r^\epsilon$ の所期の次元を与える。
+
+$B=T_{r-1}/(q_{r+1},\ldots,q_4)T_{r-1}$ 上でも $q_r$ は正則で、
+$M(U_{r-1}^\epsilon)=B/q_r B$ である。$D_r^{\epsilon_r}z=q_r v$ なら
+$D_r^{1-\epsilon_r}$ を掛けて $q_r$ を消去すれば $z=D_r^{1-\epsilon_r}v$ となる。
+この式と逆包含により、$M(U_{r-1}^\epsilon)$ 上で $D_r^{\epsilon_r}$ の核は
+$D_r^{1-\epsilon_r}$ の像に等しい。発生するコロンの一次部は
+$U_{r-1}^\epsilon+D_r^{1-\epsilon_r}W$ であり、他の選択へ戻る。
+これで有限行列旗の全段を構成した。可換二次完全交叉の Koszul 性自体は既知である。
+
+$q_1$ が滑らかで他の三式が分解する場合、$D_1^0,D_1^1$ の四成分はそれぞれ独立な一次式である。
+従ってその列の任意の非零定数結合は、成分の二一次式が独立で、$v\otimes p$ という
+階数一テンソルにならない。$C_i(p)\to M(U_1)$ は従って零である。
+逆に $M(U_1)\to C_i(p)$ が非零なら、非零な定数行 $\alpha$ による
+$\alpha D_1^{\epsilon_1}$ の二成分がともに $kp$ に入る。これも四成分の独立性に反する。
+\end{proof}
+
+実際の四辺有限例には第\ref{sec:dual-plane-colon-certificate}節の
+$(x_1m_1,\ldots,x_4m_4)$ を用い、第一式を
+$q=x_1m_1+x_2m_2$ に替える。$x_1,x_2,m_1,m_2$ が独立なので
+\[
+                    D=\begin{pmatrix}x_1&-x_2\\m_2&m_1\end{pmatrix}
+\]
+は滑らかな $q$ の表示である。$D$ とその余因子の二つの非点四位置加群から始まり、
+残る三段で選んだ各 $x_s,m_s$ のいずれかを追加して、最後は $S_i^2$ に達する。
+付属検算は全三十一の選択状態で Hilbert 多項式を、全三十の遷移で
+線型コロンを有理数上の乗法行列により確認する。

@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1392,
+  "version": 1393,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17255,6 +17255,56 @@
       "verification": [
         "computations/verify_octic_conductor_without_lines.py"
       ]
+    },
+    {
+      "id": "octic_genus_two_adjoint_multiplication_pencil",
+      "statement": "For the rational genus-two input octic the 3 by 4 multiplication pencil on normalization and conductor recovers the plane of each general adjoint conic. Its degree is exactly five minus the degree of the gcd of the maximal minors. At every parameter the conductor quotient is cyclic on a plane conic, including double lines, in rank three, or free of shifts zero and one on one reduced line in rank two. No smaller rank occurs.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_genus_two_multiplication_pencil.tex",
+      "verification": [
+        "computations/verify_octic_genus_two_multiplication_pencil.py"
+      ]
+    },
+    {
+      "id": "general_octuple_unrestricted_conductor_components",
+      "statement": "For fixed general eight distinct proper plane centres the closure of the birational projected quartets whose octic has any nonnormal line has exactly 28 components of maximal dimension, of codimension two in Gr(4,7), indexed by pairs of centres. This refers to unrestricted input geometry.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_eight_conductor_grassmannian.tex",
+      "verification": []
+    },
+    {
+      "id": "all_proper_genus_three_windows_excluded",
+      "statement": "The self-dual symmetric old module embeds a fixed rational multiple of the complete cubics through the other seven centres into the four old conics. Cubic interpolation excludes every eight-distinct-proper configuration, for both genus-three profiles, independently of the comparison-line fibre length. A direct symmetric matrix test over Q excludes all six reconstructed choices on one pair-line quartet.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_eight_proper_double_fibre.tex",
+      "verification": [
+        "computations/verify_octic_pair_line_symmetric_exclusion.py"
+      ]
+    },
+    {
+      "id": "all_genus_three_clusters_forced_negative_section",
+      "statement": "For both surviving genus-three profiles and all degeneration lengths, the old negative section and the strict transform of a plane line L must contract. At least one basepoint lies immediately above the distinguished plane centre. On the old scroll the length-seven base scheme meets E+pullback(L) in length five and its residual is one complete old fibre of length two. The two contraction values coincide exactly when L passes through the distinguished centre. The residual old fibre is the entire inverse image of the distinguished kernel point [c] on the old singular line, for all degeneration lengths. This excludes the three-simple noncollinear mismatch configuration.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/octic_dual_cubic_cluster.tex",
+      "verification": []
+    },
+    {
+      "id": "finite_matrix_flags_and_balanced_four_site_descent",
+      "statement": "Finite matrix flags in the quadratic dual give a sufficient all-degree Koszul bilateral AS test without a point-edge finiteness assumption. In a four-finite window a visible balanced four-site module admits rank descent by a genuine comparison of minimal resolutions. Four-quadric complete intersections admit such flags and a physical four-finite example uses nonpoint rank-two factors invisible to all point quotients. Block upper triangular relation matrices lift recognized balanced factors. For balanced rank two a nonzero reducible determinant certifies linearity and an identically zero determinant excludes it.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_balanced_four_site_flags.tex",
+      "verification": [
+        "computations/verify_dual_balanced_four_site_flags.py"
+      ]
+    },
+    {
+      "id": "klein_matrix_flags_indecomposable_four_site",
+      "statement": "Rank-two matrix flags also transfer through the nontrivial Klein cocycle without homogeneous source flags, with an exact noncommutative four-finite example.",
+      "proof": "sections/dual_klein_matrix_flags.tex",
+      "verification": [
+        "computations/verify_dual_klein_matrix_flags.py"
+      ],
+      "status": "proved_under_stated_hypotheses"
     }
   ],
   "document_paths": {
@@ -17502,17 +17552,23 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "a699067cc892f38ca97224ed7a7ca60da7fb5979",
+  "reviewed_source_commit": "bead9c7165eca3429de37386e8fde1dea84b6c37",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "adjoint_recovery_and_generic_quartic_input_exclusion",
+    "status": "forced_proximate_centre_all_genus_three_rows_and_matrix_flags",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "On the special quartic locus with conductor line classify the common plane part and exceptional components of its inverse image, beginning with the forced old conductor and single vertical ruling for three simple mismatch marks. Use the residual cubic minors and marked fibres to constrain special quartets and infinitely near centres. For genus two test the intrinsic adjoint pencil, and in parallel pursue all-degree recognition in four-edge finite windows beyond point-only factors. Global coverage, regularity, isomorphism and specialization remain open.",
+    "immediate_next_action": "Exploit the forced first infinitely near centre above p0: separate the cases L through or avoiding p0, track the terminal exceptional lines above the residual length-two fibre of [c] against the comparison line in every degeneration type, and impose the twenty marks and input comparison on each. Use the genus-two multiplication pencil to analyze exceptional conics. Extend and test finite matrix flags beyond visible point factors on general windows. Prove full coverage, all-degree regularity, index-preserving isomorphism and specializations before declaring a classification.",
     "read_first": [
+      "sections/octic_dual_cubic_cluster.tex",
+      "sections/octic_eight_proper_double_fibre.tex",
+      "sections/octic_genus_two_multiplication_pencil.tex",
+      "sections/dual_balanced_four_site_flags.tex",
+      "sections/octic_eight_conductor_grassmannian.tex",
+      "sections/dual_klein_matrix_flags.tex",
       "sections/octic_quintic_adjoint_reconstruction.tex",
       "sections/trigonal_old_normalization_presentation.tex",
       "sections/octic_normalization_algebra_recognition.tex",
@@ -17540,7 +17596,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "The conductor quintics recover the complete adjoint map in each remaining octic row. For genus three the inverse consists of quartics with eight simple (possibly infinitely near) centres. Substitution in a nonzero adjugate column gives a degree-22 gcd and four old conics with a unique proper simple basepoint. For fixed plane input and old coordinates the symmetric quadratic matrix is unique up to scalar. For a fixed genus-three octic there are at most 144 pairs of a proper centre and a conductor line. For every such pair the projection centres satisfy an explicit linear system from the complete quadratic relations. In the three-simple noncollinear mismatch case each system gives at most one centre. These bounds are necessary and do not count full indexed algebras. A coprime pair of conductor quintics links the conductor to the maximal minors of a submatrix. These cubics cut a curve of degree six and arithmetic genus three in genus two, or degree seven and arithmetic genus five in genus three. In genus three at least fourteen true marks belong to each such residual curve. On a nonempty open of quartic input subspaces through eight distinct proper plane points, no old centre or old projection can realize either surviving genus-three profile. The candidate conductor has no geometric line, verified by a finite-field plane slice, gradient cross product and a unit Hessian obstruction, lifted by properness. Special quartets and infinitely near configurations remain open.",
+    "state_of_claim": "For the rational genus-two input octic the 3 by 4 multiplication pencil on normalization and conductor recovers the plane of each general adjoint conic. Its degree is exactly five minus the degree of the gcd of the maximal minors. At every parameter the conductor quotient is cyclic on a plane conic, including double lines, in rank three, or free of shifts zero and one on one reduced line in rank two. No smaller rank occurs. For fixed general eight distinct proper plane centres the closure of the birational projected quartets whose octic has any nonnormal line has exactly 28 components of maximal dimension, of codimension two in Gr(4,7), indexed by pairs of centres. This refers to unrestricted input geometry. The self-dual symmetric old module embeds a fixed rational multiple of the complete cubics through the other seven centres into the four old conics. Cubic interpolation excludes every eight-distinct-proper configuration, for both genus-three profiles, independently of the comparison-line fibre length. A direct symmetric matrix test over Q excludes all six reconstructed choices on one pair-line quartet. For both surviving genus-three profiles and all degeneration lengths, the old negative section and the strict transform of a plane line L must contract. At least one basepoint lies immediately above the distinguished plane centre. On the old scroll the length-seven base scheme meets E+pullback(L) in length five and its residual is one complete old fibre of length two. The two contraction values coincide exactly when L passes through the distinguished centre. Finite matrix flags in the quadratic dual give a sufficient all-degree Koszul bilateral AS test without a point-edge finiteness assumption. In a four-finite window a visible balanced four-site module admits rank descent by a genuine comparison of minimal resolutions. Four-quadric complete intersections admit such flags and a physical four-finite example uses nonpoint rank-two factors invisible to all point quotients. The residual old fibre is the entire inverse image of the distinguished kernel point [c] on the old singular line, for all degeneration lengths. This excludes the three-simple noncollinear mismatch configuration. Block upper triangular relation matrices lift recognized balanced factors. For balanced rank two a nonzero reducible determinant certifies linearity and an identically zero determinant excludes it. Rank-two matrix flags also transfer through the nontrivial Klein cocycle without homogeneous source flags, with an exact noncommutative four-finite example.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [
