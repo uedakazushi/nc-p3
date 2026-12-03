@@ -1,0 +1,123 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{節点の真正付着ジェットにおける完全低次関係と三生成台}
+\label{sec:f2-attached-node-relations}
+
+第\ref{sec:f2-attached-general-model}節の節点模型を用いる。
+$r\ne0$ とし、根母数 $j$、法ジェット $s$ は自由に動かす。
+入力座標は $(a,b,c,d,e)$、原関係とは
+$\sum_{i=0}^3 P_i(f)\kappa_i=0$ を意味する。
+
+\begin{proposition}[全母数での完全一次・二次枠]
+\label{prop:f2-attached-node-uniform-relations}
+行列式一の全節点接合は補題\ref{lem:f2-attached-general-affine-normalization}の
+右上成分一と下三角の二チャートで覆われる。
+両チャートの全許容母数で一次関係は四次元、二次関係は二十四次元である。
+原作用素の固定小行列式は次の通りである。
+\[
+\begin{array}{c|c|c}
+ G&22\times20\text{ 一次作用素、階数 }16
+  &48\times60\text{ 二次作用素、階数 }36\\\hline
+ \left(\begin{smallmatrix}u&1\\uw-1&w\end{smallmatrix}\right)
+  &r^{39}&-3r^{172}\\
+ \left(\begin{smallmatrix}u&0\\v&u^{-1}\end{smallmatrix}\right)
+  &-r^{33}u^{15}&r^{148}u^{67}.
+\end{array}
+\]
+全一次関係の成分に共通零点はない。
+\end{proposition}
+\begin{proof}
+原十係数から構成した五切断を旧核四生成元へ掛け、全係数を展開する。
+\path{computations/verify_cubic_cone_genus_two_attached_node_relations.py}
+の \texttt{PIVOTS} に記した原行・列の順で消去すると、表の小行列式を得る。
+残りの行は恒等的に零であり、自由座標から作った四本・二十四本は
+原作用素の\emph{全行}を消す。
+その自由座標は、右上成分一では $r$ の冪、下三角では $r,u$ の単項式である。
+したがって元の許容環上で基底となり、$j,s$、固有値差その他の母数を割らない。
+原小行列式による階数下界とこの独立核による上界が一致する。
+
+自由座標を一に正規化した一次枠を $L$ とする。
+以下で列番号は零から数える。
+右上成分一では $L_{1,2}=d$, $L_{3,3}=c$、下三角では
+$L_{1,3}=-d/u$, $L_{3,2}=c$ である。
+いずれも全成分が零なら $d=c=0$、順に $a=e=b=0$ が従う。
+よって射影空間で全一次成分の共通零点はない。
+\end{proof}
+
+全一次枠 $L$ と全二次枠 $N_2$ により、集合として
+\[
+ D^{\le2}_3=\{p\in\mathbb P^4:\operatorname{rank}[L(p)\mid N_2(p)]\le1\}
+\]
+と置く。これは低次枠だけで定義した集合であり、
+任意次数を含む原始加群の三生成台はこの中に入る。
+本節は高次生成に関する仮定なしにこの包含を使える形で記述する。
+
+\begin{proposition}[完全低次三生成台]
+\label{prop:f2-attached-node-three-generator-support}
+右上成分一のチャートで
+\[
+\begin{aligned}
+ P&=(j+uw-1)^2+j(u-w)^2,\\
+ b_*&=-\frac{jr^3+ju+r^3uw-r^3+uw^2-w}{r^2},\\
+ e_*&=\frac{-j+r^3(u-w)-w^2+1}{r^2},
+\end{aligned}
+\]
+下三角のチャートで
+\[
+ P=v^2+j(u-u^{-1})^2,\qquad
+ b_*=-\frac{v(r^3u+1)}{r^2u},\qquad
+ e_*=\frac{(u^2-1)(r^3u+1)}{r^2u^2}
+\]
+と定める。両チャートとも
+\[
+ D^{\le2}_3=
+ \begin{cases}
+ \{[-j:b_*:0:1:e_*]\}&s=0,\ P=0,\\
+ \varnothing&\text{それ以外}.
+ \end{cases}
+\]
+特に $d=0$ の境界には点を持たず、重根 $j=0$ もこの式に含まれる。
+\end{proposition}
+\begin{proof}
+両チャートの $L$ には、単元で列を正規化した後、共通の列
+\[
+ q=\begin{pmatrix}-ds/r\\0\\-(a+cr^2+dj)/r\\c\end{pmatrix}
+\]
+がある。$q$ は右上成分一では第三列、下三角では第二列である。
+
+まず $d=1$ とする。前者の第二列は第一行成分一、後者の第三列は
+第一行成分 $-1/u$ を持つ（行番号も零から数える）。
+これらを主列とする単元 Schur 消去を取ると、階数一条件はまず $q=0$、
+すなわち $s=c=0,a=-j$ を強制する。
+残る第一列の第零・第二行は、右上成分一で
+\[
+ -\frac{e-e_*}{r^2},\qquad -\frac{b-b_*}{r},
+\]
+下三角で
+\[
+ -u^2(e-e_*),\qquad -ru^2(b-b_*)
+\]
+となる。したがって $b=b_*,e=e_*$ が必要である。
+この点における第零列・第二行の Schur 値は両型とも $P/r$ である。
+逆に、全一次四列と二次二十四列の Schur 値は $P$ の倍数であり、
+商の分母は右上成分一で $r$ の冪、下三角で $r,u$ の単項式だけである。
+元の主列の単元は残るので、$P=0$ は階数一の必要十分条件である。
+
+次に $d=0$ とする。$q=0$ なら $a=c=0$ である。
+この平面上、一次枠の二行二列小行列式の一つは、右上成分一で $-e^2/r$、
+下三角で $e^2ru$ だから $e=0$ を強制する。
+さらに別の小行列式が $b^2$ となり、射影点がない。
+
+$q\ne0$ の場合、右上成分一では他列の第一行成分 $-a,a/r^2+c$ が零となり、
+$q=0$ に矛盾する。下三角では第零行から $e=b=0$、第一行から
+$a=r^2(u^{-1}-1)c$ が従う。$c\ne0$ なので $c=1$ としてよい。
+この候補では $q$ の第一行は零だが、原二次枠の第七列の第一行は $r^6u$ である。
+これは許容域の単元なので、全低次枠の階数一条件に反する。
+以上で全射影境界を覆った。
+\end{proof}
+
+\paragraph{再現。}
+\texttt{python}\ \path{computations/verify_cubic_cone_genus_two_attached_node_relations.py}
+は両チャートの原作用素を毎回新しく構成し、固定単元小行列式、全核恒等式、
+全自由座標、二十四本を含む $P$ の十分性、および $d=0$ の排除を検算する。
+一般点の枠を特殊化して完全性を仮定する手順は含まない。

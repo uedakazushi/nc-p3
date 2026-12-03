@@ -1,0 +1,141 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{尖点の無限遠母数における真正付着ジェット}
+\label{sec:f2-cusp-attached-infinite}
+
+尖点 $j=d=1$ の二中心分配枝で、二重中心と後続二中心の母数がともに
+滑らかな無限遠母数である場合を扱う。
+ここでも、相異母数の残余値条件を同母数へ代入してはならない。
+局所底座標 $z=S/T=1/t$ を固定し、積模型の母線座標を固定した法一次微分を使う。
+
+\subsection{原十係数と五切断}
+
+原積入力を
+\[
+ t^2(A_0+A_1t)U^2+
+ (B_0+B_1t+B_2t^2+B_3t^3)UV+
+ (C_0+C_1t+C_2t^2+C_3t^3)V^2
+\]
+と書く。$z=0$ 近傍では $t^3$ で割ることにより
+\[
+ (A_1+A_0z)U^2+
+ (B_3+B_2z+B_1z^2+B_0z^3)UV+
+ (C_3+C_2z+C_1z^2+C_0z^3)V^2
+\]
+となる。この式は無限遠近傍の正則な束フレームでの表示である。
+
+同母数の双対留数条件は共同接合の跡が零であることを要求する。
+従って、接合を $J=\left(\begin{smallmatrix}u&\gamma\\v&-u\end{smallmatrix}\right)$ とし、
+\[
+             B_1=uB_0+\gamma C_0,\qquad C_1=vB_0-uC_0
+\]
+を課す。旧核空間は
+$\langle t^2U,V,t^2V,t^3V\rangle$ である。
+母線の変更 $U\mapsto\alpha U+\beta V$ はこの空間を保ち、
+共同接合を $PJP^{-1}$、$P=\left(\begin{smallmatrix}\alpha&0\\\beta&1\end{smallmatrix}\right)$ に変える。
+従って根二次式を $U^2+jV^2$ に中心化してよい。
+根が逆核点 $V=0$ を避けることは入力無基点性の必要条件であり、
+この同母数では無限遠根を追加の残余枝として落としているのではない。
+
+定理\ref{thm:f2-joint-coincident-constant-jet}による有限ジェットの定数方向を用いると、
+真正な残余三条件は
+\begin{equation}\label{eq:f2-cusp-attached-infinite-three-jets}
+                         B_3=0,\qquad C_3=jA_1,\qquad B_2=sA_1
+\end{equation}
+である。$C_2$ は定数方向、$A_0$ は根二次式方向にも寄与し、いずれも自由に残る。
+$s$ は非同次法ジェットの母数であり、零と仮定しない。
+
+\begin{proposition}[無限遠真正ジェットの原五切断]
+\label{prop:f2-cusp-attached-infinite-five-sections}
+全 $u,\gamma,v,j,s$ に対して原五条件の解は正確に五次元であり、
+\begin{equation}\label{eq:f2-cusp-attached-infinite-inputs}
+ \begin{aligned}
+ f_a&=t^2U^2,&
+ f_b&=t^3(U^2+jV^2)+st^2UV,\\
+ f_c&=(1+ut)UV+vtV^2,&
+ f_d&=\gamma tUV+(1-ut)V^2,&
+ f_e&=t^2V^2
+ \end{aligned}
+\end{equation}
+を基底に持つ。$\gamma=0$、零接合、$j=0$ の重根、$s=0$ を全て含む。
+\end{proposition}
+\begin{proof}
+係数を $(A_0,A_1,B_0,B_1,B_2,B_3,C_0,C_1,C_2,C_3)$ の順に置く。
+共同二条件と式\eqref{eq:f2-cusp-attached-infinite-three-jets}の行列から、
+零始まり列番号 $(3,7,5,9,4)$ を選んだ小行列式は $1$ である。
+残る自由係数 $(A_0,A_1,B_0,C_0,C_2)$ に各入力を制限した行列は単位行列である。
+全五条件への代入も零であり、全母数での完備性が従う。
+\end{proof}
+
+\subsection{全域の一次・二次関係と三生成元台}
+
+\begin{proposition}[無限遠付着型の全域関係枠]
+\label{prop:f2-cusp-attached-infinite-uniform-relations}
+旧核四切断と原五入力から作る一次作用素は $20\times20$、二次作用素は $45\times60$ であり、
+全母数でそれぞれ階数 $16,36$、核次元 $4,24$ を持つ。
+両作用素に行列式 $1$ の原小行列があり、残る自由座標を単位行列とする多項式核枠が存在する。
+\end{proposition}
+\begin{proof}
+各原単項式の全係数を並べた作用素を作り、非零定数だけをピボットとして消去する。
+それぞれ十六・三十六段で残り全行が零になる。
+選択した原行列の小行列式は両方とも $1$ である。
+逆代入した四本・二十四本は原全行に対する核恒等式を満たし、
+自由座標への制限が単位行列となる。
+従って接合係数や $j,s$ を割ることなく、全特殊化で全核を得る。
+計算は下記の検証コードにより原入力から毎回再構成される。
+\end{proof}
+
+一次枠を $L$、二次枠を $N$ とし、$T=[L\ N]$ と置く。
+$D_3^{\le2}=\{\operatorname{rank}T\le1\}$ と書けば、全関係による三生成元台はこの集合に含まれる。
+
+\begin{proposition}[無限遠付着型の三生成元候補]
+\label{prop:f2-cusp-attached-infinite-three-generator-support}
+\[
+ P=(\gamma j+v)^2+4ju^2,\qquad
+ P_*=[-j:0:u(\gamma j-v):\gamma^2j+\gamma v+2u^2:1]
+\]
+と置くと、全射影空間上で
+\[
+ D_3^{\le2}=
+ \begin{cases}
+ \{P_*\},&s=0,\ P=0,\\
+ \varnothing,&\text{それ以外}
+ \end{cases}
+\]
+である。特に $s\ne0$ または $P\ne0$ なら全関係の三生成元台も空である。
+\end{proposition}
+\begin{proof}
+原一次枠の第三・第四列は
+\[
+ L_3=(-es,0,b,-a-je)^t,\qquad
+ L_4=(0,-e,d+e(u^2+\gamma v),-\gamma c+ud)^t
+\]
+である。$e=1$ では第四列の第二成分が $-1$ なので、
+各列から第二行を消去した残り全成分が零であることが階数一以下と同値である。
+第三列から $s=b=0,a=-j$ を得る。
+第一・第二列の第一成分から
+\[
+                         c=u(\gamma j-v),\qquad d=\gamma^2j+\gamma v+2u^2
+\]
+を得る。これらの代入後、第一列の第三成分は $P$ であり、
+全二十四二次列を含む残り全成分は $P$ の多項式倍である。
+従って、このチャートでは必要十分条件となる。
+
+境界 $e=0$ を見る。$(c,d)\ne(0,0)$ なら、一次枠の第一行に非零成分があるので、
+第一成分が零の第三・第四列は零でなければならない。
+従って $a=b=d=0,\gamma c=0$ となり、$c\ne0,\gamma=0$ を得る。
+このとき第一・第二列の第一・第三行の小行列式は $-c^2$ で矛盾する。
+$c=d=0$ では、一次枠の階数一以下の候補は
+\[
+                    \gamma=0,\qquad [a:b:c:d:e]=[-u:1:0:0:0]
+\]
+だけである。第三一次列と一つの原二次列の第二・第三行の小行列式は $-1$ となり、
+この候補も除かれる。これで全射影境界を覆った。
+\end{proof}
+
+原五条件の構成は
+\path{computations/cubic_cone_genus_two_cusp_attached_infinite.py}、
+全原作用素・単元小行列式・全核恒等式・三生成元台の検証は
+\path{computations/verify_cubic_cone_genus_two_cusp_attached_infinite_relations.py}
+に収める。本節は二生成元台や二十印の条件をまだ決定しておらず、
+無限遠付着型の排除を主張するものではない。

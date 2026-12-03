@@ -1,0 +1,337 @@
+% !TEX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{無限遠母数の全低次関係と二重無限遠根の排除}
+\label{sec:f2-cusp-mother-infinite-relations}
+
+本節は命題\ref{prop:f2-cusp-mother-infinite-H5}の六チャートを使い、
+接合の右上成分が非零の場合を扱う。母線座標の定数倍によってこの成分を一とする。
+この変更は、母数が無限遠であること、分岐鉛筆、残余二次因子の根型を保つ。
+記号 $\mathcal D_i$ は、原始旧核生成加群を生成するために局所的に
+$i$ 個以上を要する点の集合を表す。
+
+\begin{proposition}[六チャートの全域一次・二次関係枠]
+\label{prop:f2-cusp-mother-infinite-unit-relations}
+接合の右上成分を一に正規化すると、六つの無限遠母数チャートの全母数で、
+原一次関係は四次元、原二次関係は二十四次元である。
+原係数行列の最大非零小行列式として、次の定数を選べる。
+\[
+\begin{array}{c|c|rr}
+\text{母数チャート}&\text{残余根型}&R_1&R_2\\\hline
+r=\infty&\text{有限二根}&-1&-1\\
+r=\infty&\text{単純無限遠根}&-1&1\\
+r=\infty&\text{二重無限遠根}&1&1\\
+\tau=\infty&\text{有限二根}&1&2\\
+\tau=\infty&\text{単純無限遠根}&-1&-1\\
+\tau=\infty&\text{二重無限遠根}&-1&-1
+\end{array}
+\]
+従って、固定した多項式枠は特殊化後も各全核を張る。
+\end{proposition}
+\begin{proof}
+五切断を、前節の原十係数のうち指定小行列式に入らない五係数に対応する順で取る。
+各次数について原作用素の指定ピボット消去を行い、全原行に対する核恒等式を確認する。
+原作用素の階数は $16,36$、自由列はそれぞれ四列、二十四列であり、
+選んだ原最大小行列式は表のとおりである。
+自由座標への枠の制限も非零定数対角行列となるので、
+全ての係数特殊化で独立性と完備性が保たれる。
+再現コード
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_frames.py}
+は、キャッシュや一般点の行列を特殊化せず、原五切断から作用素と枠を再構成し、
+十二個の全係数恒等式と原小行列式を検算する。
+\end{proof}
+
+\subsection{二重無限遠残根の三点台}
+
+残余因子を $V^2$ とする。原自由係数基底は、$r=\infty$ のとき
+\begin{align*}
+ f_a&=(1-t)U^2,&
+ f_b&=(1-t)(1+(u+1)t)UV+vt^3V^2,\\
+ f_c&=t(1-t)UV+t^2(1-(u+1)t)V^2,&
+ f_d&=t^4V^2,&f_e&=t^5V^2,
+\end{align*}
+$\tau=\infty$ のとき
+\begin{align*}
+ f_a&=U^2,&
+ f_b&=(1-t)(1+(u+1)t)UV+vt^3V^2,\\
+ f_c&=t(1-t)UV+t^2(1+(1-u)t)V^2,&
+ f_d&=t^4V^2,&f_e&=t^5V^2
+\end{align*}
+である。全ての $u,v$ を保持する。
+
+\begin{proposition}[二重無限遠根における完全な低次台]
+\label{prop:f2-cusp-mother-infinite-double-support}
+原全一次関係行列を $L$、原全二次関係行列を $N_2$ とする。
+行列 $[L\mid N_2]$ の階数二以下の台は、$r=\infty$ のとき
+\[
+     P_a=[1:0:0:0:0],\quad P_b=[0:1:0:0:0],\quad
+     P_*=[0:v:-u:1:1],
+\]
+$\tau=\infty$ のとき $P_a,P_b,P_e=[0:0:0:0:1]$ に等しい。
+階数一以下の台は、両場合とも $P_a$ 一点である。
+特に実窓の存在仮定の下では、$\mathcal D_2$ は上記三点に含まれ、
+$\mathcal D_3\subset\{P_a\}$ となる。
+\end{proposition}
+\begin{proof}
+前命題の全関係枠を使う。行・列は零始まりで番号を付け、
+$T=[L\mid N_2]$ の最初の四列を $L$ とする。
+以下の各消去の二行二列ピボットは定数 $1$ または $-1$ であり、
+母数値による除算はない。
+
+$e=1$ では行 $(1,2)$、列 $(2,3)$ をピボットに取り、
+残る行 $(0,3)$ の Schur 行列を $E$ とする。
+$r=\infty$ では $E_{0,16}=d-1$ が $d=1$ を強制し、
+その後 $E_{1,16}=-c-u$、$E_{1,22}=b-v$、$E_{1,12}=a$ となる。
+$\tau=\infty$ では同じ順に $-d,-c,b,a$ を得る。
+得られた一点を全 $E$ に代入すると零となり、ピボットにより階数は正確に二である。
+
+$e=0,d=1$ では行 $(0,3)$、列 $(2,3)$ のピボットを使うと、
+残部の $(0,1)$ 成分が一となるため点はない。
+$e=d=0,c=1$ では行 $(2,3)$、列 $(1,2)$ のピボットを使い、
+一次列から $a=0$ と、それぞれ $b=u+1$ または $b=u-1$ を得る。
+しかし二次列の残部は、それぞれ列十に $-1$、列九に $1$ を持つので点はない。
+$e=d=c=0,b=1$ では行 $(0,3)$、列 $(0,1)$ のピボットを使い、
+二次列十または九が $a=0$ を強制する。残部はこの点で全て零となる。
+最後に $e=d=c=b=0$ には $P_a$ だけが残り、全 $T$ の階数は一である。
+この五チャートは射影空間全体を覆う。
+全恒等式は
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_double.py}
+に、原作用素からの再構成とともに収めた。
+実窓での台との同定には補題\ref{lem:f2-actual-window-low-degree-presentation}を用いる。
+\end{proof}
+
+\begin{lemma}[無限遠母数の強制点の全接空間]
+\label{lem:f2-cusp-mother-infinite-double-full-tangent}
+前命題の両表示で、五切断像 $\widehat X$ の $P_a$ における接空間は
+$T_{P_a}\mathbb P^4$ 全体である。従って全ての原始零化式の全一次微分は
+$P_a$ において零となる。
+\end{lemma}
+\begin{proof}
+原始零化イデアルは五入力の代入核である。
+これは原始加群が整な多項式環に新しい次数記号を加えた環の部分加群であり、
+非零な旧核生成元を持つためである。
+$V=0$ の一般点は $P_a$ へ写る。$q=V/U$ とし、$a\ne0$ 上で入力を $a$ で割る。
+任意の局所定義式の一次項を $\lambda_b b+\lambda_c c+\lambda_d d+\lambda_e e$ とする。
+$r=\infty$ では $b,c$ の $q$ 一次係数が $1+(u+1)t,t$ なので、
+代入の $q$ 一次項は $\lambda_b=\lambda_c=0$ を強制する。
+$q^2$ 係数の消失から
+\[
+             t^4(\lambda_d+\lambda_e t)=(1-t)P_2(t),
+                         \qquad \deg P_2\le2
+\]
+を得る。右辺は次数三以下なので、$\lambda_d=\lambda_e=0$ である。
+
+$\tau=\infty$ では $b,c$ の $q$ 一次係数が
+$(1-t)(1+(u+1)t),t(1-t)$ であり、同じく $\lambda_b=\lambda_c=0$ となる。
+$q^2$ 係数から
+\[
+             t^4(\lambda_d+\lambda_e t)=(1-t)^2P_2(t),
+                         \qquad \deg P_2\le2
+\]
+を得る。次数から $\lambda_e=0$、$t=1$ への代入から $\lambda_d=0$ となる。
+従って全定義式の一次項は零である。
+\end{proof}
+
+\begin{theorem}[相異無限遠母数・二重無限遠根の非三角接合の排除]
+\label{thm:f2-cusp-mother-infinite-double-excluded}
+固定尖点 $j=d=1$ 型において、$(r,\tau)=(\infty,1)$ または $(1,\infty)$、
+残余因子が $V^2$、接合の右上成分が非零である枝は、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+共同係数 $u,v$ の全特殊値を含む。
+\end{theorem}
+\begin{proof}
+実窓が存在すると仮定する。
+定理\ref{thm:f2-five-linear-relations-invertible-centre}と
+補題\ref{lem:f2-five-one-centre-module-identification}により、
+原始加群は実反対行列の余核と同定され、実中心からの射影は有限である。
+整八次支持により $\operatorname{Ann}_R(\mathsf M)_4=0$ となる。
+三生成元以上の源点は $P_a$ だけなので、前補題と
+系\ref{cor:quadratic-remainders-tangent-exception}から
+$\operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0$ を得る。
+一方、命題\ref{prop:f2-cusp-mother-infinite-dependent-five-quartics}により、
+原四次核にはヤコビアン従属な五次元部分空間がある。
+非巡回台の像に属する実印は高々三個なので、
+系\ref{cor:finite-dependent-five-quartics-obstruction}に矛盾する。
+\end{proof}
+
+\subsection{単純無限遠残根の二次根模型}
+
+残余因子を $V(U-hV)$ とし、引き続き原自由係数基底を使う。
+以下は $h=0$ を含む全母数の記述である。
+
+\begin{proposition}[単純無限遠根の完全な射影被覆]
+\label{prop:f2-cusp-mother-infinite-simple-support}
+$e=1$ における $[L\mid N_2]$ の階数二以下の台は、
+次の表と二式
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-simple-canonical}
+                  YA=2xH,\qquad DA=KH
+\end{equation}
+で正確に記述される。
+\[
+\begin{array}{c|c|c}
+ &(r,\tau)=(\infty,1)&(r,\tau)=(1,\infty)\\\hline
+F(x)=0&x^2+2ux-h-v=0&x^2+2ux+h-v=0\\
+c&h+x&x\\
+b&-xd&-xd-xh-h(u+1)\\
+A&a+x^2&a-x^2\\
+D&d&d+h+1\\
+Y&u+x&u+x-3\\
+H&h+x&h+x\\
+K&h+x&h-x
+\end{array}
+\]
+$e=0$ では固定点 $P_a$ と、それぞれ
+\[
+             Q=[0:u+1:1:1:0],\qquad Q=P_c=[0:0:1:0:0]
+\]
+のほかに、
+\begin{equation}
+\label{eq:f2-cusp-mother-infinite-simple-boundary}
+                  [0:-x:0:1:0],\qquad F(x)=0,\quad x(h+x)=0
+\end{equation}
+だけが現れる。$[L\mid N_2]$ の階数一以下の台は $P_a$ 一点である。
+従って実窓では $\mathcal D_3\subset\{P_a\}$ である。
+\end{proposition}
+\begin{proof}
+前節と同じ原全関係枠を使う。$e=1$ では行 $(0,1)$、列 $(2,3)$ に
+定数行列式のピボットがある。
+$r=\infty$ の Schur 残部は列二十六の上成分から $F(c-h)=0$、
+列一の上成分から $b=-d(c-h)$ を強制する。
+$\tau=\infty$ では列二十七の上下成分から $F(c)=0$ と表の $b$ を得る。
+それぞれ $c=h+x$ または $c=x$ とし、$F$ の単元係数で $v$ を消す。
+残る列二十の上成分と列十一の下成分は、正確に
+$YA-2xH$、$DA-KH$ である。
+全 Schur 成分は、この二式の生成する多項式イデアルに入り、逆の包含はこの二列から従う。
+このイデアル一致は $A,D,Y,H,x$ のいずれでも割らずに確認する。
+
+$e=0,d=1$ を考える。
+$r=\infty$ では一次列の三次小行列式が $-c(b-u-1)$ である。
+$c\ne0$ なら $b=u+1$ として行 $(1,2)$、列 $(1,2)$ の行列式 $-c$ を用いる。
+二次残部の $-c(c-1)$ と、$c=1$ における $-a$ により、固定点 $Q$ だけが残る。
+$c=0$ では行 $(0,2)$、列 $(2,10)$ の行列式が $-1$ である。
+$\tau=\infty$ では行 $(0,2)$、列 $(3,10)$ の行列式が一であり、
+残部がまず $c=0$ を強制する。
+両場合とも、その後の残部は
+\[
+                  a=0,\qquad F(-b)=0,\qquad b(b-h)=0
+\]
+と同値となる。これが式\eqref{eq:f2-cusp-mother-infinite-simple-boundary}である。
+
+$e=d=0,c=1$ では、$r=\infty$ の残部に非零定数があり空となる。
+$\tau=\infty$ では $a=b=0$ だけが残り、これは固定点 $P_c$ である。
+$e=d=c=0,b=1$ も、両場合とも一次または二次残部の定数により空となる。
+残る点は $P_a$ であり、全行列の階数は一である。
+他の全チャートには、列の次数を問わず非零な二次小行列式が存在するので階数一以下の点はない。
+これらの全係数恒等式とイデアル一致は
+\path{computations/verify_cubic_cone_genus_two_cusp_mother_infinite_simple.py}
+が原作用素から再構成して検証する。
+\end{proof}
+
+\begin{lemma}[単純無限遠根の全接空間と一次四次余り]
+\label{lem:f2-cusp-mother-infinite-simple-full-tangent}
+前命題の全母数で $T_{P_a}\widehat X=T_{P_a}\mathbb P^4$ である。
+実窓の存在仮定の下では
+$\operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)=0$ となる。
+\end{lemma}
+\begin{proof}
+$r=\infty$ では $f_a=(1-t)U^2$ であり、残る四入力の $UV$ 係数は
+全ての二次以下の多項式を張る。
+$UV$ 係数が零となる一次結合は、$t^4(t-1)V^2$ の定数倍だけである。
+これは共同二条件と残余条件から、$D_0=D_1=0$、$D(1)=0$ となるためである。
+$V/U$ の一次係数により、像の局所定義式の一次項はこの方向に限られる。
+二次係数を取って $(1-t)^2$ を掛けると
+\[
+                       -\lambda t^4(t-1)^2+P_4(t)=0,
+                                      \qquad\deg P_4\le4
+\]
+を得るので、$\lambda=0$ である。
+
+$\tau=\infty$ では $f_a=U^2$ であり、混合係数は
+$(1-t)k[t]_{\le2}$ 全体を張る。
+混合係数が零なら共同条件と $D_3=-hb_3$ から $t^4V^2$ の定数倍しか残らない。
+同じ二次係数比較は
+\[
+                          \lambda t^4+(1-t)^2P_4(t)=0
+\]
+を与える。$t=1$ に代入して $\lambda=0$ となる。
+従って両場合とも全局所定義式の一次項は零である。
+実窓における結論は、前命題の $\mathcal D_3\subset\{P_a\}$ と
+系\ref{cor:quadratic-remainders-tangent-exception}による。
+\end{proof}
+
+\begin{proposition}[単純無限遠根の曲線層と一様四次下界]
+\label{prop:f2-cusp-mother-infinite-simple-curve-bounds}
+前命題の非巡回台について、次の全母数被覆がある。
+\begin{enumerate}
+\item 次の直線層と二次曲線層のいずれにも入らなければ、台は高々四点である。
+\item 直線層は、それぞれ
+\[
+       v=h^2-(2u+1)h,\qquad v=h^2-(2u-1)h
+\]
+である。二次曲線層を除けば、実非巡回印は高々八個であり、全層で $\dim I_4\ge7$ である。
+\item 二次曲線層は、それぞれ
+\[
+                 u=0,\quad v=-h;\qquad u=3,\quad v=h
+\]
+である。実非巡回印は高々十個であり、全層で $\dim I_4\ge9$ である。
+$h=0$ における二次曲線の二直線への退化も含む。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$F$ は先頭係数が一の二次式なので、根の台は高々二点である。
+式\eqref{eq:f2-cusp-mother-infinite-simple-canonical}を根ごとに調べる。
+$H\ne0$、$x\ne0$ なら $Y\ne0$ が必要であり、$A,D$ は一意に定まる。
+$H=0$ なら $YA=DA=0$ である。
+$Y\ne0$ では $A=0$ の一直線、$Y=0$ では $A=0$ と $D=0$ の二直線となる。
+$H=0$ を $F$ に代入した条件が、記載した直線層である。
+$x=0,H\ne0$ では $Y=0$ が必要であり、二式は $DA=h^2$ に縮む。
+この条件が二次曲線層である。$h=0$ も閉包として保持すると $DA=0$ となる。
+以上で正次元の全場合を尽くす。
+
+境界\eqref{eq:f2-cusp-mother-infinite-simple-boundary}は、$H=0$ なら $A=0$ の根直線の無限遠点である。
+$x=0,H\ne0,Y\ne0$ では affine 部分は空であり、この境界点だけが同じ根に対応する。
+$x=0,Y=0$ の二次曲線では、$DA=h^2$ の射影閉包がこの境界点と $P_a$ を含む。
+二直線の場合の $D=0$ の直線も $P_a$ を含む。
+従って、点のみの場合は二根に対応する高々二点と固定二点で高々四点である。
+一直線の場合は根直線・他根の高々一点・固定二点で覆われる。
+二直線の場合は、$P_a$ が既に含まれるため、二直線・他根の高々一点・固定一点で覆われる。
+二次曲線層を除けば各直線上の指定印は高々三個なので、上界は高々八個となる。
+
+二次曲線層では $P_a$ はその射影閉包に含まれる。
+$r=\infty$ では $F=x^2$ なので、ほかの根はない。
+$\tau=\infty$ では $F=x(x+6)$ であり、他根 $x=-6$ の台は高々一直線である。
+とくに $h=6$ の二次曲線と直線の和も残す。
+二次曲線上の実印は、滑らかな場合は補題\ref{lem:finite-plane-conic-six-marks}から高々六個、
+可約の場合も二直線の上界から高々六個である。
+従って二次曲線・他根の一直線・固定一点を合わせて高々十個となる。
+射影で像線が合流したり次数が下がったりしても、この上界は増加しない。
+
+四次下界は、四つの記載した整な母数環上で、元の五入力の
+$\operatorname{Sym}^4H\longrightarrow k[t,U,V]$ を再構成して得る。
+$r=\infty$ の原行列は $93\times70$、$\tau=\infty$ では $87\times70$ である。
+直線層の有理函数体上では階数六十三、二次曲線層では六十一であり、
+独立な七本または九本の原核と全係数に対する代入恒等式を確認する。
+より大きい全小行列式は整な母数環上で零なので、下界は全特殊化へ保たれる。
+一般核枠の特殊化後の独立性は主張していない。
+前述の検算コードは、四作用素・原核恒等式・一般独立性を全て再構成する。
+\end{proof}
+
+\begin{theorem}[相異無限遠母数・単純無限遠根の非三角接合の排除]
+\label{thm:f2-cusp-mother-infinite-simple-excluded}
+固定尖点 $j=d=1$ 型において、$(r,\tau)=(\infty,1)$ または $(1,\infty)$、
+残余因子が $V(U-hV)$、接合の右上成分が非零である枝は、
+被約四辺有限・整反対八次・余因子横断次数十七の実窓を与えない。
+全ての $u,v,h$ を含む。
+\end{theorem}
+\begin{proof}
+実窓を仮定する。補題\ref{lem:f2-cusp-mother-infinite-simple-full-tangent}により、
+一次四次余りは零である。
+点のみの層では実非巡回印が高々四個であり、
+命題\ref{prop:f2-cusp-mother-infinite-dependent-five-quartics}と
+系\ref{cor:finite-dependent-five-quartics-obstruction}が矛盾を与える。
+直線層から二次曲線層を除いた部分では、前命題より七本以上の四次零化式がある一方、
+命題\ref{prop:finite-quartic-first-jet-bound}の上界は
+$5+\sigma(8)=6$ である。
+二次曲線層では下界九と上界 $5+\sigma(10)=8$ が矛盾する。
+全母数被覆により、これで全ての場合を除外した。
+\end{proof}
