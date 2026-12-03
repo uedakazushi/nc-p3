@@ -418,3 +418,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 固定列の写像の次数は $4-d$ で、一般の逆像は二元形式の根と線型方程式から復元できる。
 
 退化総長三で残る[二つの Smith 型と両側の指定印](../sections/trigonal_paired_mark_axes.tex)、[固定列の明示逆](../sections/trigonal_fixed_column_inverse.tex)。一般窓では[点主商の直交圏と二位置加群による各段の判定](../sections/dual_point_perpendicular.tex)。
+
+[旧スクロールの三残余単位](../sections/trigonal_no_gap_scroll_contacts.tex)、[六印の直線対応とモノドロミー](../sections/trigonal_six_matched_and_branch.tex)、[三核点を占める印](../sections/trigonal_three_distinct_kernels.tex)、[一般の短い加群による濾過の障害](../sections/dual_short_syzygy_restriction.tex)。

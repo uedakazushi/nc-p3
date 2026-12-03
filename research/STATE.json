@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1389,
+  "version": 1390,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -17153,6 +17153,40 @@
       "verification": [
         "computations/verify_dual_point_perpendicular.py"
       ]
+    },
+    {
+      "id": "old_fixed_column_monodromy_matched_six",
+      "statement": "The fixed column cover has full symmetric monodromy in degree 4-d, and in degrees 3 and 4 its discriminant has at most one linear branch component. In the twofold case an explicit factor-swap is its unique deck involution. In the d=3 rank-two/collinear case all six marks match their individual trisecants and both lines have two fixed kernel columns; crossed assignment is excluded by contradictory multiplicities along the input kernel line.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/trigonal_six_matched_and_branch.tex",
+      "verification": [
+        "computations/verify_trigonal_fixed_column_branch.py"
+      ]
+    },
+    {
+      "id": "old_pencil_no_gap_three_residual_contacts",
+      "statement": "If d=0, in either remaining profile the quartic annihilator has finite old scroll intersection of length 3 through 7, exactly three more than its scheme overlap with the original input base cluster. In (3,4,4) the residual length-three subscheme maps into the evaluation divisor, with length at most twice the parameter multiplicity over each root.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/trigonal_no_gap_scroll_contacts.tex",
+      "verification": [
+        "computations/verify_trigonal_scroll_contact_lengths.py"
+      ]
+    },
+    {
+      "id": "trigonal_three_simple_mismatch_axis_lower_bound",
+      "statement": "Three simple singular kernels all occupied by noncollinear mismatches require at least two active marks on the intrinsic axis, and give five or six marked base points.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/trigonal_three_distinct_kernels.tex",
+      "verification": []
+    },
+    {
+      "id": "dual_short_syzygy_general_obstruction",
+      "statement": "On the reduced four-finite Ext-orthogonal locus, no same-next-vertex syzygy filtration closure with point-principal quotients as its only four-site factors can contain any nonzero module supported on at most three consecutive vertices, even with arbitrary ranks and infinitely many generating objects.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_short_syzygy_restriction.tex",
+      "verification": [
+        "computations/verify_dual_short_syzygy_restriction.py"
+      ]
     }
   ],
   "document_paths": {
@@ -17400,17 +17434,21 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "fe76f5b3eae64ed230ba248175dfdc01d728e9d4",
+  "reviewed_source_commit": "219d35c7ab6a43a5bb869bbc07fbc54724ed49c6",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "degree_three_gap_semisimple_pencil_and_two_site_recognition",
+    "status": "matched_six_full_monodromy_and_residual_scroll_contact",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "For total Smith length three use the forced simple exponents. In the three-distinct-root case separate two mismatches from three noncollinear mismatches. For one rank-two and one rank-three root use the paired six-trisecant structure and actual opposite polar when the mismatches are collinear; analyze the noncollinear case and compatibility with the old scroll, ruling and conductor. For d=0,1,2 compare the primitive annihilator with the actual evaluation fibres. On the general four-finite locus seek a uniform sufficient homological criterion for the two-site Tor test, in particular on the Ext-orthogonal open. Preserve both genus-two rows and global coverage, specialization and indexed isomorphism obligations.",
+    "immediate_next_action": "Identify the intrinsic axis globally with the old normalization comparison, using the two moving relations and the fifth old section, and test the resulting presentation at marks. At d=3 analyze the forced two-column-line arrangement, the noncollinear mismatches with a rank-two root, and the old geometry over three simple kernels. At d=0 compare the residual length-three contact with evaluation multiplicities and the seven-centre cluster. At d=1,2 study degeneration contact outside the old regular locus. General recognition needs genuinely nonpoint four-site factors on the reduced Ext-orthogonal open, or a different all-degree argument. Both genus-two rows, realizations, global coverage, isomorphisms and specializations remain pending.",
     "read_first": [
+      "sections/trigonal_six_matched_and_branch.tex",
+      "sections/trigonal_no_gap_scroll_contacts.tex",
+      "sections/trigonal_three_distinct_kernels.tex",
+      "sections/dual_short_syzygy_restriction.tex",
       "sections/trigonal_paired_mark_axes.tex",
       "sections/trigonal_fixed_column_inverse.tex",
       "sections/dual_point_perpendicular.tex",
@@ -17430,7 +17468,7 @@
       "sections/complete_arrow_return_test.tex"
     ],
     "known_obstruction": "Existence or exclusion remains open for (3,3,4) and (3,4,4), as do the other numerical rows, general all-degree recognition, all-object coverage and component and specialization questions. The proof of (3,3,5) exclusion uses the reduced twenty marks and the integral octic.",
-    "state_of_claim": "For both surviving genus-three generally twisted-cubic profiles, if the intrinsic pencil has total degeneracy length three, every positive Smith exponent is one. Only three simple rank-three members or one rank-two member with two unit exponents and one simple rank-three member remain. The primitive fixed-column inverse has degree three or two respectively and explicit two-sided inversion factors. Mismatch marks span equal dimensions on opposite sides. With rank two and collinear mismatches the six marks on the input pair of lines and their partners fill pairs of trisecants, and the quadratic inverse is an actual opposite polar. No existence claim for either profile. On every four-finite Frobenius candidate, all point-principal quotients admit complete linear resolutions. Two-site modules avoiding the finite marks are in their two-sided stable perpendicular. Vertex simples cannot belong to the thick category generated by those point quotients. Two-site Tor with the actual multiplication kernel correction detects linearity up to each specified step, giving an all-step equivalence, with no proved uniform finite endpoint.",
+    "state_of_claim": "The fixed column cover has full symmetric monodromy in degree 4-d, and in degrees 3 and 4 its discriminant has at most one linear branch component. In the twofold case an explicit factor-swap is its unique deck involution. In the d=3 rank-two/collinear case all six marks match their individual trisecants and both lines have two fixed kernel columns; crossed assignment is excluded by contradictory multiplicities along the input kernel line. If d=0, in either remaining profile the quartic annihilator has finite old scroll intersection of length 3 through 7, exactly three more than its scheme overlap with the original input base cluster. In (3,4,4) the residual length-three subscheme maps into the evaluation divisor, with length at most twice the parameter multiplicity over each root. Three simple singular kernels all occupied by noncollinear mismatches require at least two active marks on the intrinsic axis, and give five or six marked base points. On the reduced four-finite Ext-orthogonal locus, no same-next-vertex syzygy filtration closure with point-principal quotients as its only four-site factors can contain any nonzero module supported on at most three consecutive vertices, even with arbitrary ranks and infinitely many generating objects.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Test plane-closure on exceptional Ext graphs. In the Ext-orthogonal row use a genuinely different criterion from ordinary dual linear-ideal filtrations, which are now proved impossible.",
     "parallel_read_first": [
