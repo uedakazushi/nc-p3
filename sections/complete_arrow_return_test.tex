@@ -111,3 +111,103 @@ $r\ne0$ が与える非零線型関係がある。前系と同じく頂点零、
 階数二以下の非零関係が取れる。
 部分空間だけの列の単射は左右 AS の socle 消滅からは直ちに従わず、ここでは十分性だけを使う。
 \end{proof}
+
+\begin{proposition}[二本の列写像を覆う四生成加群の算術条件]
+\label{prop:two-cone-four-generator-lattice}
+$d=2,3,4$ とし、$T_0,T_1$ をそれぞれ $P_1\to P_0^d$、
+$P_2\to P_1^d$ の錐とする。非零の通常の右加群 $G_1,\ldots,G_h$ があって、
+両方の $T_i$ が $G_j$ を商とする実 filtration を持ち、
+各 $F(G_j)$ も通常の加群として同じ型の実 filtration を持つと仮定する。
+このとき $h\ge4$ である。$h=4$ なら同型 $F(G_j)\simeq G_j$ を持つ生成加群が
+ただ一つあり、その次元列 $n\delta$ は
+\[
+                         n\mid 2(d-1)
+\]
+を満たす。従って先頭の全一次矢の二錐では $n\mid 6$、
+命題の仮定を満たす幅二の関係の二錐では $n\mid2$ が必要である。
+\end{proposition}
+\begin{proof}
+研究ノート\texttt{sec:filtration-growth-graph}の多重度行列の規約を用いる。
+$M$ の列は $G_j$ の次元列、$A$ の第 $j$ 列は $F(G_j)$ の filtration の多重度とする。
+$P=F_*$ と書けば $MA=PM$ となる。
+$v=[T_0], w=[T_1]$ は $M$ の列の非負整数結合なので、
+その整数格子は $P$ で保たれ、$v,w$ を含む。
+前向きの頂点順序で
+\[
+ D=\begin{pmatrix}
+ 0&0&0&1\\0&0&1&1\\0&1&2&1\\1&3&3&1
+ \end{pmatrix},\qquad Le_j=e_{j+1}\ (j<3),\quad Le_3=0
+\]
+と置く。式\eqref{eq:indexed-return-coxeter}を頂点逆順で読むと
+$D^{-1}PD=(1+L)^4$、$De_3=\delta$ である。$k=d-1>0$ とすれば、
+$T_i$ の二項表示から
+\[
+ D^{-1}v=(k,3k+1,3k+2,k+1)^t,\qquad
+ D^{-1}w=(k,2k+1,k+1,0)^t .
+\]
+特に $v,Pv,P^2v,P^3v$ は一次独立で、$\operatorname{rank}M=4$ となる。
+
+$h=4$ なら $A$ は $P$ と相似であり、全ての $m\ge1$ で
+$\operatorname{tr}(A^m)=4$。非負整数行列なので、対角成分が二以上ならその冪だけで跡が
+四を超える。従って $\operatorname{tr} A=4$ から対角成分は全て一である。
+また非対角辺だけの有向閉路があれば、その長さの冪の跡は四つの自己ループからの
+寄与四を超える。非対角辺は非巡回であり、$(A-I)^3\ne0$ より四頂点を全て通る
+有向道を持つ。従ってただ一つの終点 $j$ があり、$F(G_j)\simeq G_j$ である。
+$M$ は可逆なので、その列の整数格子と $\ker(P-I)=\mathbb Q\delta$ の交わりは
+ちょうど $\mathbb Z[G_j]=\mathbb Z n\delta$ である。
+実際、$\ker(A-I)$ は一次元で、その整数格子において終点の標準基底ベクトルは原始である。
+これより他の生成加群が $F$ に固定されることもない。
+
+最後に $c=v-w$, $\Delta=P-I$ とすると
+\[
+  2k\,\delta=6(\Delta w-4c)-9\Delta c+2\Delta^2c .
+\]
+実際 $D$ 座標で $\Delta w-4c=(0,0,6k,16k+6)^t$、
+$\Delta c=(0,0,4k,14k+4)^t$、$\Delta^2 c=(0,0,0,16k)^t$ である。
+右辺は全て生成加群の整数格子に入り、上の交わりから $n\mid2k$ が従う。
+この整数式は $K_0$ の関係であり、それ自体を実 filtration に読み替えてはいない。
+\end{proof}
+
+\begin{corollary}\label{cor:two-cone-four-dimension-families}
+同じ条件で、固定した加群の代わりに一定次元列を持つ加群の族を用い、
+両錐と各族の全ての加群の $F$ 像に、これらの族の加群を商とする実 filtration を要求する。
+異なる次元列がちょうど四つなら、$F$ が同じ次元型の族の和集合へ送る終端型が
+ただ一つあり、その次元列 $n\delta$ は再び $n\mid2(d-1)$ を満たす。
+\end{corollary}
+\begin{proof}
+同じ次元列の族をまとめ、非空な各型から一加群ずつとその像の filtration を選ぶ。
+それで得た $M,A$ に前証明の格子計算が適用できる。$M$ の四列は一次独立なので、
+同じ型の別の加群や別の filtration を選んでも、像の各型の多重度は $MA=PM$ から一意である。
+終端型ではその多重度列が対応する標準基底ベクトルとなる。従って像は同じ型の
+ただ一つの商に同型である。族の個々の加群の同型類に対する固定性や周期性は用いない。
+\end{proof}
+
+\begin{proposition}\label{prop:joint-cone-commutative-real-filtrations}
+標準可換四窓では、$d=2,3,4$ の各々について二つの幅 $d$ の錐を同時に覆う
+四つの固定加群の実濾過証明書がある。終端次元列は $(d-1)\delta$ である。
+\end{proposition}
+\begin{proof}
+$\mathbb P^3$ 上の Beilinson 束 $T=\bigoplus_{j=0}^3\mathcal O(j)$ と
+$\Phi=\mathbf R\operatorname{Hom}(T,-)$ を用い、前向き頂点 $i$ を
+$\mathcal O(3-i)$ に対応させる。この共役で $F$ は四捩りである。
+両列には同じ独立一次式 $x_1,\ldots,x_d$ を選ぶ。幅二以上なので、
+$x_1\otimes x_2-x_2\otimes x_1$ の両支持を含む。列単射
+$\mathcal O(1)\longrightarrow\mathcal O(2)^d$ の余核を $V$ とすれば
+$T_1=\Phi(V),T_0=\Phi(V(1))$ である。$t\ge0$ に対し $\Phi(V(t))$ は
+通常の加群である。実際、二項表示の各項の $-j$ 捩りは次数 $-2$ 以上の直線束の直和で、
+高次コホモロジーが消える。$V$ は選んだ一次式の共通零の外で階数 $d-1$ の局所自由層である。
+
+一般の線形旗 $H_0=\mathbb P^3\supset H_1\supset H_2\supset H_3=\{p\}$ を取り、
+$p$ はこの局所自由域に置く。各段階で $H_{i+1}$ の切断式は $V|_{H_i}$ の全ての
+随伴点を避けて選べる。従って $V_i(t)=V(i+t)|_{H_i}$ を全空間に押し出した層として
+\[
+ 0\longrightarrow V_i(t)\longrightarrow V_i(t+1)\longrightarrow V_{i+1}(t)
+ \longrightarrow0\qquad(0\le i<3)
+\]
+は完全である。$i=0$ で全 $t\ge0$ の高次消滅を確認したから、この列により
+$i$ に関する帰納法で $G_i(t)=\Phi(V_i(t))$ は全て通常の加群となり、
+上の列は実加群の短完全列を与える。点上では $G_3(t)\simeq G_3(0)$ である。
+よって $t$ に関する帰納法で各 $G_i(t)$ は四加群 $G_i(0)$ の拡大閉包に属する。
+この閉包は両錐 $G_0(0),G_0(1)$ を含み、$F G_i(0)=G_i(4)$ も含む。
+終端は点の長さ $d-1$ の層に対応するので指定の次元列となる。
+\end{proof}

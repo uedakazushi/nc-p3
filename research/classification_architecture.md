@@ -393,3 +393,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 種数三の一般空間三次で e=9 全体が消えた。一般の階数一二割線に五次鉛筆の議論を拡張し、非平衡模型を排除した結果、残る母数次数は四組である。[証明と四組の表](../sections/trigonal_binary_norm.tex)
 
 残る (3,3,3) へ進み、e=7 の[一点の生成不足とシジジー分裂 (4,5)](../sections/trigonal_three_cubic_relations.tex)を証明した。
+
+七退化上界の[特殊平面三次の直線鉛筆](../sections/trigonal_three_cubic_relations.tex)で、直線因子の重複度から固有母線上の底点列を決定した。三因子なら長さ三の指定印は八個以上である。

@@ -23,6 +23,8 @@ domain・noetherian・PBW・CYを一般対象への追加仮定にしない。
 | 四辺有限のAS対象間 | 非被約点を含む同型・最小周期の有限判定 | 未認証候補がASであるかは別 |
 | 既知認識枝外の安定四辺有限候補 | 有限障害と個別認証・構造分岐 | 主たる全被覆・正則性認識の未解決領域 |
 
+全一次矢の二錐を同時に覆う実濾過で次元列が四種類なら、定数成長型の多重度は六の約数に限られる。幅二の十分条件では二の約数である。実際の濾過の構成が残る。[二錐の整数条件](../sections/complete_arrow_return_test.tex)
+
 主な参照は `sections/four_window.tex`、`sections/cut_serre_criterion.tex`、
 `sections/unrestricted_corridor_exclusion.tex`、`sections/rank_nine_branch_exclusion.tex`、
 `sections/planar_point_flags.tex`、`research/classification_architecture.md`。
