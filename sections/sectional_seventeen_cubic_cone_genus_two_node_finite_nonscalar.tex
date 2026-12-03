@@ -1,0 +1,200 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\section{節点型の有限残余根と非スカラー接合の原関係枠}
+\label{sec:f2-node-finite-nonscalar-frames}
+
+本節は節点 $T=1,(1,1)$ の指定二中心分配を扱う。
+二重中心と残余母線の母数を $r,\tau$ とし、
+$r\tau(r-\tau)\ne0$ とする。
+必要分岐定理に従って第一例外の鉛筆を
+$\langle U^2,V^2\rangle$ と正規化する。
+残余長二スキームは有限母線座標 $z=U/V$ において
+\[
+                         q(z)=z^2-mz+n
+\]
+で定める。$m^2-4n=0$ と $n=0$ を除かない。
+以下の二次関係までの計算は有限残余根の模型に対するものであり、
+同母数 $\tau=r$ の有限 $(2,3)$ ジェット条件を置き換えるものではない。
+
+\begin{proposition}[全有限二次式を保つ五切断と一様な原関係枠]
+\label{prop:f2-node-finite-nonscalar-uniform-frames}
+旧核と原入力を
+\[
+ \kappa=((t-r)U,(1+t^3)V,tV,t^2V),\qquad
+ f=A(t)U^2+b(t)UV+td(t)V^2,
+\]
+$\deg A\le1$, $\deg b,\deg d\le3$ とする。
+接合行列 $G=\left(\begin{smallmatrix}u&g_{12}\\v&w\end{smallmatrix}\right)$ の二条件と
+\begin{equation}\label{eq:f2-node-finite-nonscalar-five-conditions}
+ b(r)=0,\qquad b(\tau)+mA(\tau)=0,\qquad
+                         \tau d(\tau)-nA(\tau)=0
+\end{equation}
+を課した空間 $H$ は、全母数で正確に五次元である。
+次の順序付き切断は $H$ の基底となる。
+\begin{align*}
+ f_a&=(t-\tau)U^2,\\
+ f_b&=U^2-\frac{mt(t-r)}{\tau(\tau-r)}UV
+                      +\frac{nt^2}{\tau^2}V^2,\\
+ f_c&=(t-r)(t-\tau)\left(ut+\frac1{r\tau}\right)UV
+                         +vt^2(t^2-\tau^2)V^2,\\
+ f_d&=g_{12}t(t-r)(t-\tau)UV
+                 +\left(t(1-t/\tau)+wt^2(t^2-\tau^2)\right)V^2,\\
+ f_e&=t^2(t-\tau)V^2.
+\end{align*}
+特に接合の全四成分を残したまま、重根を含む全有限残余二次式を扱える。
+
+さらに $g_{12}=1$ とし、留数必要条件
+\[
+                         v=uw-r/\tau
+\]
+を課す。この六母数族において、原作用素
+\[
+ \mathcal A_d:k^4\otimes\operatorname{Sym}^d H
+       \longrightarrow k[t,U,V],\qquad
+ (P_0,\ldots,P_3)\longmapsto\sum_i\kappa_iP_i(f_a,\ldots,f_e)
+\]
+の $d=1,2$ の階数は、それぞれ全母数で正確に $16,36$ である。
+従って原一次関係は四次元、原二次関係は二十四次元であり、
+いずれにも母数環
+\[
+              \mathcal R=\mathbb Q[r,\tau,u,w,m,n,(r\tau(r-\tau))^{-1}]
+\]
+上の完全な枠を取れる。
+\end{proposition}
+\begin{proof}
+原係数を $(A_0,A_1,b_0,b_1,b_2,b_3,d_0,d_1,d_2,d_3)$ の順に置く。
+五条件の係数行列の列 $(b_1,b_2,b_3,d_1,d_3)$ の行列式は
+$r\tau^3(r-\tau)$ である。
+表示した五切断は五条件を満たし、その自由係数
+$(A_0,A_1,b_0,d_0,d_2)$ への射影の行列式は $-1$ である。
+これで五次元性と全母数での基底性を得る。
+また $f_b|_{t=\tau}=q(U/V)V^2$、他の四切断の制限は零であり、
+重根を単なる二つの値条件として扱っていない。
+
+共通分母 $r\tau^2(r-\tau)$ を払って原作用素を作ると、
+$\mathcal A_1,\mathcal A_2$ の行列の大きさは $22\times20$, $48\times60$ となる。
+固定した原行と原列に沿う消去によって、最大小行列式
+\[
+ \Delta_1=-r^{19}\tau^{38}(r-\tau)^{16},\qquad
+ \Delta_2=r^{75}\tau^{156}(r-\tau)^{72}
+\]
+を得る。同じ消去で残る行は恒等的に零となり、
+後退代入で得る四本・二十四本の多項式核ベクトルは原作用素により零となる。
+各核ベクトルの固有自由座標も $\mathcal R$ の単元である。
+従って核ベクトルの独立性と二つの階数は全特殊化で保たれる。
+使用する固定消去位置、行列式積、原作用素への全代入、自由座標の単元性は
+\texttt{verify\_cubic\_cone\_genus\_two\_node\_finite\_nonscalar\_frames.py}
+に有限の厳密証明書として与えた。
+一般核の枠をそのまま特殊化して完全性を仮定する議論は使わない。
+\end{proof}
+
+$g_{12}\ne0$ では、命題\ref{prop:f2-ramified-scalar-fibre-affine}の
+$\beta=0$ の変更によって $g_{12}=1$ とできる。
+この同じ拡大縮小は $m,n$ も変えるため、残根間の距離を独立に正規化してはいない。
+$g_{12}=0$ の非スカラー接合は、前命題の五切断構成には含まれるが、
+その後半の二つの原関係枠の主張には含めない。
+
+\begin{proposition}[二次までの原関係の階数一台]
+\label{prop:f2-node-finite-nonscalar-low-degree-rank-one}
+前命題の六母数族で、一次・二次の完全な原関係枠の評価行列を
+$L$, $N_2$ とし、
+\[
+ D^{\le2}_3=\{[a:b:c:d:e]\in\mathbb P^4:
+                                  \operatorname{rank}[L\mid N_2]\le1\}
+\]
+と置く。$e=0$ 上にはこの集合の点はない。
+\[
+ P=\bigl(n+\tau^2(uw-r/\tau)\bigr)^2
+                                     +\tau^2n(u-w)^2
+\]
+と置くと、$m\ne0$ または $P\ne0$ の場合には $D^{\le2}_3=\varnothing$ である。
+$m=P=0$ の場合には、これは次の一点であり、そこで評価行列の階数は正確に一である。
+\begin{align*}
+ a_*&=-n/\tau^2,& b_*&=0,& e_*&=1,\\
+ d_*&=\frac{-n+r^3\tau^2u+r^2\tau^3w-\tau^2w^2}{r^2\tau^2},\\
+ c_*&=-\frac{nr^3+nu+r^3\tau^2-r^2\tau^3uw-r\tau w+\tau^2uw^2}
+                                                        {r^2\tau^2}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+前命題の一次枠は、その第三、第四列が
+\[
+ L_2=\begin{pmatrix}
+ -em\tau\\0\\-(r-\tau)(a\tau^2+b\tau^3+en)\\b\tau^2(r-\tau)
+ \end{pmatrix},\qquad
+ L_3=\begin{pmatrix}
+ -e(r^2\tau+1)\\er^2\\r^2\tau d-er^2\tau^2w-eru\\
+                         r\tau(c-du-er(w-1))
+ \end{pmatrix}
+\]
+となるように取れる。
+$e=0$ では $L_2,L_3$ がともに零なら $a=b=c=d=0$ となる。
+従って階数一以下なら、初めの二列の上二成分も零でなければならない。
+その部分行列は
+\[
+ \begin{pmatrix}
+ r\tau(\tau c+(r-\tau u)d)&-d\tau(r-\tau)\\
+ -r^2\tau a&\tau(r-\tau)(a+\tau b)
+ \end{pmatrix}
+\]
+であり、再び $d=c=a=b=0$ を強制する。これは射影点ではない。
+
+$e=1$ では第四列の第二成分 $r^2$ が単元である。
+階数一以下なら第三列は零となるので $m=b=0$, $a=-n/\tau^2$ である。
+この代入後、初めの三列に対して
+\[
+                         E_j=r^2L_j-(L_j)_1L_3
+\]
+を作る。$E_1$ の第一成分の $d$ 係数は $-r^2\tau(r-\tau)$、
+$E_0$ の第一成分の $c$ 係数は $r^3\tau^2$ である。
+従ってこれらを零とする条件は $d=d_*$, $c=c_*$ を一意に与える。
+その代入後の残りの行列は
+\[
+ (E_0,E_1,E_2)=
+ \begin{pmatrix}
+ 0&0&0\\0&0&0\\r^2P/\tau^2&0&0\\
+ r^4P/\tau^2&-r^2(r-\tau)P/\tau^2&0
+ \end{pmatrix}.
+\]
+これで一次関係だけについて必要十分条件を得る。
+
+二次関係の完全な二十四列を $Q_j$ とする。
+同じ候補点を代入した全列について
+\[
+                 r^2Q_j-(Q_j)_1L_3\equiv0\pmod P
+\]
+が成り立つ。これは $m=0$ を代入した原核枠を用い、
+$P$ が $n$ のモニック二次式であることを使って、
+$\mathbb Q(r,\tau,u,w)[n]/(P)$ で全二十四列を計算すれば検証できる。
+前掲検算は全列の余りが零となることを確認する。
+分母は $r,\tau,r-\tau$ の積のみなので、これは $P=0$ の全特殊化で有効である。
+第四列の第二成分が $r^2$ であることから、候補点での階数は正確に一となる。
+\end{proof}
+
+\paragraph{三生成元台との関係と残る証明義務。}
+全次数の原関係による商加群の三生成元以上の台は
+$D^{\le2}_3$ に含まれる。
+従って $m\ne0$ または $P\ne0$ なら、源の全点で生成元数は二以下である。
+$m=P=0$ の候補点で高次の関係も同じ直線に評価されることや、
+その点で実際に三生成元を必要とすることは、上の低次数計算だけからは主張しない。
+ただし実窓を与えると仮定すれば、
+補題\ref{lem:f2-actual-window-low-degree-presentation}により全関係は次数二以下で生成され、
+三生成元台はこの一点と一致する。
+また、二生成元以上の台 $D_2$ の被覆、三次・四次零化空間、
+四入力中心の排除、四窓の十分条件は本節の結論に含めない。
+
+閉層 $P=0$ を調べる際には、$v=uw-r/\tau$ として
+\[
+ P=\operatorname{Res}_z\bigl(z^2+n,
+                          z^2+\tau(u-w)z-\tau^2v\bigr)
+\]
+を用いることができる。共通根 $z$ を選べば
+\[
+ n=-z^2,\qquad (\tau u+z)(\tau w-z)=r\tau.
+\]
+従って $\lambda=\tau u+z\ne0$ を用いて
+\[
+ u=(\lambda-z)/\tau,\qquad w=z/\tau+r/\lambda
+\]
+と表示できる。この表示は $z=0$、すなわち残余重根も保持する。
+これは残る閉層の計算用被覆であり、全添字保持同型の正規形ではない。

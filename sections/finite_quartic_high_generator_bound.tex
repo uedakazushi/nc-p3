@@ -1,0 +1,129 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-03 / v1
+\subsection{三生成元の印を許す四次零化空間の上界}
+\label{sec:finite-quartic-high-generator-bound}
+
+系\ref{cor:finite-window-quartic-dimension-support-bound}で仮定した
+一次四次余りの不存在は、三生成元以上を要する源点の像に属する印の個数で置き換えられる。
+この節では、源の加群と射影先の指定印を区別してその上界を記す。
+
+\begin{proposition}[高生成元印を含む四次次元上界]
+\label{prop:finite-quartic-high-generator-bound}
+$k$ を標数零の代数閉体、
+$R=k[x_0,x_1,x_2,x_3]$、$S=R[z]$ とする。
+次数付き有限生成 $S$ 加群 $\mathsf M$ は $R$ 上でも有限とし、
+源の支持からの有限中心射影を $\pi$ と書く。
+被約四辺有限な標準有限 Frobenius 窓の一つの位置の指定二十印を
+$Z\subset\mathbb P^3$ とし、各 $p\in Z$ において
+\[
+ E_p=(\pi_*\widetilde{\mathsf M})\otimes k(p),
+ \qquad \dim_k E_p=3
+\]
+と仮定する。また $\operatorname{Ann}_R(\mathsf M)_4=0$ とする。
+源の最小生成元数による集合
+\[
+ D_i=\left\{q\in\operatorname{Supp}\widetilde{\mathsf M}:
+       \dim_k(\widetilde{\mathsf M}\otimes k(q))\ge i\right\}
+       \quad(i=2,3)
+\]
+と、射影先での指定印の個数
+\[
+ m=\#(Z\cap\pi(D_2)),\qquad n=\#(Z\cap\pi(D_3))
+\]
+を用いる。このとき
+\begin{equation}\label{eq:finite-linear-quartic-high-generator-bound}
+ W=\operatorname{Ann}_S(\mathsf M)_4\cap(R_3z+R_4)
+ \quad\Longrightarrow\quad \dim_k W\le n.
+\end{equation}
+さらに、任意の部分空間 $V\subset\operatorname{Ann}_S(\mathsf M)_4$ は
+\begin{equation}\label{eq:finite-quartic-high-generator-bound}
+                         \dim_k V\le n+\max(5,m)
+\end{equation}
+を満たす。
+中心 $C=[0:0:0:0:1]$ での評価が $V$ 上で恒等零なら、
+\begin{equation}\label{eq:finite-quartic-high-generator-centre-zero-bound}
+                         \dim_k V\le n+\max(4,m-1)
+\end{equation}
+が成立する。
+\end{proposition}
+
+\begin{proof}
+$Az+B\in W$ に対して係数 $A\in R_3$ を取る線型写像は単射である。
+実際、$A=0$ なら $B\in\operatorname{Ann}_R(\mathsf M)_4=0$ である。
+各指定印 $p$ で非零な一次座標を選んで非斉次化し、
+中心方向の座標を $w$ とする。
+もし $A(p)\ne0$ なら、有限 $k[w]$ 加群 $E_p$ 上では
+$w$ が単一のスカラー $\alpha=-B(p)/A(p)$ として作用する。
+対応する源点 $q=(p,\alpha)$ において
+\[
+ \widetilde{\mathsf M}\otimes k(q)
+       =E_p/(w-\alpha)E_p=E_p
+\]
+となるので、$q\in D_3$ である。
+従って $A$ の二十印への評価は $Z\cap\pi(D_3)$ に支持される。
+三次評価は単射なので、このような $A$ の空間の次元は高々 $n$ である。
+係数写像の単射性と合わせて
+式\eqref{eq:finite-linear-quartic-high-generator-bound}を得る。
+この部分は補題\ref{lem:linear-annihilator-fibre-bound}の議論を、
+全源点の一様上限に代えて指定印の部分集合へ適用したものである。
+
+次に中心評価の核を $K\subset V$ とする。
+$g\in K$ を
+\[
+ g=\ell(g)z^3+Q(g)z^2+A(g)z+B(g),
+ \quad \ell(g)\in R_1,\ Q(g)\in R_2,
+       \ A(g)\in R_3,\ B(g)\in R_4
+\]
+と書き、$K_0=\ker(\ell:K\to R_1)$ と置く。
+中心評価の値域は高々一次元、$\dim R_1=4$ なので
+\[
+ \dim V\le 5+\dim K_0.
+\]
+$Q:K_0\to R_2$ の核は $K_0\cap W$ であり、その次元は高々 $n$ である。
+
+$p\in Z\setminus\pi(D_2)$ とする。
+$E_p$ の各支持点での局所成分は、その剰余体への商の次元が一以下なので巡回である。
+異なる支持点の極大イデアルは互いに素であり、中国剰余定理から $E_p$ 全体が
+$k[w]$ 加群として巡回となる。
+$\dim E_p=3$ なので、非零の次数二以下の多項式は $E_p$ を零化できない。
+$g\in K_0$ の非斉次化は
+$Q(g)(p)w^2+A(g)(p)w+B(g)(p)$ であるから、
+特に $Q(g)(p)=0$ となる。
+従って $Q(K_0)$ は $Z\cap\pi(D_2)$ に評価台を持つ二次式の空間に含まれる。
+補題\ref{lem:finite-quadratic-supported-code-dimension}より
+\[
+ \dim Q(K_0)\le\max(0,m-5),\qquad
+ \dim K_0\le n+\max(0,m-5).
+\]
+これを先の不等式へ代入すると
+$\dim V\le n+5+\max(0,m-5)=n+\max(5,m)$ を得る。
+中心評価が恒等零なら $K=V$ であり、最初の一の損失が不要となるので
+$\dim V\le n+4+\max(0,m-5)=n+\max(4,m-1)$ である。
+いずれの議論にも射影の平坦性や各射影ファイバーの被約性は不要である。
+\end{proof}
+
+\paragraph{低次関係からの適用。}
+四つの生成元に対する原関係のうち、一次・二次関係だけを並べた行列を $J_{\le2}$ とする。
+この行列を全表示と仮定しなくても、
+\[
+ D_i\subset
+ \{q:\operatorname{rank}J_{\le2}(q)\le4-i\}
+ \qquad(i=2,3)
+\]
+である。
+従って低次関係の階数一以下の台が空なら、$D_3=\varnothing$ であり、
+一次四次余りの不存在と
+系\ref{cor:finite-window-quartic-dimension-support-bound}の上界が自動的に従う。
+その台が高々一点なら、実際の $D_3$ の確定や高次関係の計算を待たず、
+$\dim W\le1$ と $\dim V\le1+\max(5,m)$ が使える。
+ただし、その一点が指定印へ射影されるとは仮定しておらず、実際の $n$ は零でもよい。
+
+\paragraph{実窓での仮定と適用範囲。}
+四次純射影先関係の不存在 $\operatorname{Ann}_R(\mathsf M)_4=0$ は、
+射影先の被約支持が整八次曲面である場合に従う。
+各指定印のファイバー次元三は、実反対行列の全二次表示での階数一から確認する。
+これらは源の原始生成加群と実窓の加群を同定した後に用いる仮定である。
+全接空間条件による系\ref{cor:quadratic-remainders-tangent-exception}が使える場合は
+$D_3$ が非空でも $W=0$ となるので、既存の $\max(5,m)$ の方が強い。
+本命題はその接空間条件を仮定せずに使う上界であり、
+有限残余根の族の排除自体を述べてはいない。

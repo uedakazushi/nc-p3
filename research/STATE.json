@@ -2,7 +2,7 @@
   "schema_version": 3,
   "project_id": "nc-p3",
   "date": "2026-12-03",
-  "version": 1352,
+  "version": 1353,
   "status": "active_classification_incomplete",
   "canonical": "github:uedakazushi/nc-p3/main",
   "delivery_status": "See research/validation.json; re-read current main at each restart.",
@@ -15311,6 +15311,49 @@
         "computations/verify_cubic_cone_genus_two_node_infinite_strata.py"
       ],
       "limits": "Support containment from necessary Schur equations only, not equality of the whole ideal. Generic kernel frames need not stay independent; only rank upper bounds specialize. Other centre distributions, finite-only non-scalar joints and mother-parameter boundaries remain. No formalization or novelty claim."
+    },
+    {
+      "id": "finite_quartic_high_generator_bound",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_quartic_high_generator_bound.tex",
+      "labels": [
+        "prop:finite-quartic-high-generator-bound"
+      ],
+      "statement": "For an R-finite generated S=R[z] module identified with an actual reduced four-edge-finite window, with mark fibres of dimension3 and Ann_R(M)_4=0, let m2,m3 count designated marks in projected D2,D3. Linear-in-z quartic annihilators have dimension<=m3; any quartic annihilator subspace V has dimV<=m3+max(5,m2), improved to m3+max(4,m2-1) if centre evaluation vanishes. A low-degree rank-one support upper bound suffices.",
+      "verification": [
+        "Written fibre/cyclic-module and evaluation-space proof independently audited"
+      ],
+      "limits": "Counts designated marks, not total noncyclic support. Requires finite R-module identification, fibre3, and no pure R quartic; the last follows from integral octic support. No finite-family exclusion by itself."
+    },
+    {
+      "id": "node_finite_nonscalar_uniform_frames_D3",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_node_finite_nonscalar.tex",
+      "labels": [
+        "prop:f2-node-finite-nonscalar-uniform-frames",
+        "prop:f2-node-finite-nonscalar-low-degree-rank-one"
+      ],
+      "statement": "All finite residual q=z^2-mz+n including repeated/zero roots have an exact5-section model for general joint entries. For g12=1,v=uw-r/tau the original22x20/48x60 operators have all-parameter ranks16/36 with unit original minors and complete4/24 polynomial kernel frames. Complete low-degree D3 is empty unless m=P=0, where it is one point; P=(n+tau^2v)^2+tau^2*n*(u-w)^2. All24 quadratic columns evaluated exactly. P has a resultant/root cover retaining z=0.",
+      "verification": [
+        "computations/cubic_cone_genus_two_node_finite_nonscalar.py",
+        "computations/verify_cubic_cone_genus_two_node_finite_nonscalar_frames.py"
+      ],
+      "limits": "r*tau*(r-tau) nonzero. R1/R2 and D3 theorem normalized g12=1 only; lower triangular H5 constructor is not its uniform-frame proof. General full D3 only contained in low-degree support; actual-window equality uses separate low-degree-presentation lemma. D2, quartic obstruction, full-centre exclusion and classification remain."
+    },
+    {
+      "id": "cusp_finite_nonscalar_uniform_frames_D3",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar.tex",
+      "labels": [
+        "prop:f2-cusp-finite-nonscalar-uniform-frames",
+        "prop:f2-cusp-finite-nonscalar-low-degree-rank-one"
+      ],
+      "statement": "With r1 and necessary trace condition w=1-1/tau-u, the exact five-section finite q model retains arbitrary g12. For g12=1 original R1/R2 ranks16/36 have unit maximal minors tau^64(tau-1)^16 and tau^298(tau-1)^72 and complete4/24 frames. The full degree<=2 rank-one support is empty unless m=P=0, then exactly one point; P=(n+tau^4v)^2+n*tau^2*(2tau*u-tau+1)^2. Polynomial-quotient verification includes all24 quadratic columns and all collisions.",
+      "verification": [
+        "computations/cubic_cone_genus_two_cusp_finite_nonscalar.py",
+        "computations/verify_cubic_cone_genus_two_cusp_finite_nonscalar_frames.py"
+      ],
+      "limits": "tau*(tau-1) nonzero. No general joint trace-free family, triangular uniform relations or attached tau1 jet classification claimed. D2, quartic obstruction and all-centre exclusion of finite non-scalar family remain open."
     }
   ],
   "document_paths": {
@@ -15451,7 +15494,15 @@
     "node_simple_infinite_exclusion": "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_strata.tex",
     "node_simple_infinite_quartics": "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_quartics.tex",
     "node_simple_infinite_support_check": "computations/verify_cubic_cone_genus_two_node_infinite_strata.py",
-    "node_simple_infinite_quartic_check": "computations/verify_cubic_cone_genus_two_node_infinite_quartics.py"
+    "node_simple_infinite_quartic_check": "computations/verify_cubic_cone_genus_two_node_infinite_quartics.py",
+    "finite_quartic_high_generator_bound": "sections/finite_quartic_high_generator_bound.tex",
+    "node_finite_nonscalar": "sections/sectional_seventeen_cubic_cone_genus_two_node_finite_nonscalar.tex",
+    "node_finite_nonscalar_source": "computations/cubic_cone_genus_two_node_finite_nonscalar.py",
+    "node_finite_nonscalar_check": "computations/verify_cubic_cone_genus_two_node_finite_nonscalar_frames.py",
+    "cusp_finite_nonscalar": "sections/sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar.tex",
+    "cusp_finite_nonscalar_source": "computations/cubic_cone_genus_two_cusp_finite_nonscalar.py",
+    "cusp_finite_nonscalar_check": "computations/verify_cubic_cone_genus_two_cusp_finite_nonscalar_frames.py",
+    "finite_root_coordinate_obstruction": "research/notes/finite_root_infinity_obstruction.tex"
   },
   "unresolved_cautions": [
     "No proof of dimension 14 for the Clifford component.",
@@ -15471,24 +15522,26 @@
     "Generic minimal period two does not imply deformation-disconnectedness from period one. Every existing nine/seven-family member specializes within the regular locus to period one. A standard 14641 deformation-connected component disjoint from period one has not been established. The rank-obstructed P1 x P2 helix example in the notes lies outside the standard numerical type.",
     "The classification-atlas design is a protocol, not a proved exhaustive stratification. Each branch's coverage and indexed-isomorphism sufficiency must be proved separately."
   ],
-  "reviewed_source_commit": "376a216510b2e611371661e80ad7b7bd1678309a",
+  "reviewed_source_commit": "6c972038718a3910705bd2b11322830d63200a7c",
   "verification_policy": "status records whether a proof is present, not a claim of exhaustive verification. Current targeted proof audit and exact reexecutions are recorded once in research/validation.json.",
   "reuse_policy": "External as4 is accessed on demand only through the small, pinned research/BASELINE.md dependency index. Do not read as4/AGENTS.md or clone/sync/sweep the full repository by default; fetch precise results and code only when relevant. See AGENTS.md.",
   "scalability_policy": "Even if nc-p3 outgrows as4: keep a small active entrypoint, split current proofs/branches by mathematical module only as needed, load only the target branch and its dependencies, track classification-coverage and mathematical-proof dependencies separately, and rerun affected checks instead of repository-wide scans; see research/classification_architecture.md.",
   "cloud_codex_status": "Repository-side Cloud guidance and preflight added; actual Cloud environment publishing, TeX tools and Git push permissions are not verifiable from repository alone.",
   "resume_point": {
     "task_id": "Z4-AS-004",
-    "status": "all_infinite_residual_joints_closed_finite_nonscalar_remaining",
+    "status": "finite_nonscalar_uniform_frames_D3_closed_D2_remaining",
     "objective": "Effectivize the two-window all-degree AS criterion and build coverage outside Zsym, in both low and high opposite ranks.",
-    "immediate_next_action": "次は有限根のみの非スカラー接合を扱う。留数必要条件（節点detG=r/tau、尖点trA=1/r-1/tau）を保持し、原降下条件から五切断を再構成する。有限相異根・重根・付着型を区別して原一次・二次関係を求め、単元minorの開集合と階数低下する閉集合を明示する。非巡回台の被覆と四次零化空間の下界を、同じ二十印障害で比較する。有限根を無限遠へ送る座標変更は二重中心の分岐鉛筆と付着点を保つことを証明してから使う。排除済みの全スカラー配置と無限遠根は再探索しない。",
+    "immediate_next_action": "次は有限根の右上成分一の族で、完備な原一次・二次枠を使ってD2の全射影台を求める。e=1,m!=0では二つの一次列の単元minorでSchur消去し、m=0とe=0を別に保持する。D3はm=P=0の一点だけなので、一般の四次次元上界m3+max(5,m2)を原四次代入核の下界と比較する。P=0の終結式被覆は計算を軽くするために使い、全indexed同型正規形とはしない。g12=0非スカラーとtau=rの真正(2,3)jetは独立した未処理枝として保持する。排除済みのスカラー・無限遠枝を再探索しない。",
     "read_first": [
-      "sections/sectional_seventeen_cubic_cone_genus_two_joint_residue_obstruction.tex",
-      "sections/finite_conic_marks_and_quartic_support.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_node_infinite_strata.tex",
-      "sections/sectional_seventeen_cubic_cone_genus_two_cusp_infinite_residual.tex"
+      "sections/sectional_seventeen_cubic_cone_genus_two_node_finite_nonscalar.tex",
+      "sections/sectional_seventeen_cubic_cone_genus_two_cusp_finite_nonscalar.tex",
+      "sections/finite_quartic_high_generator_bound.tex",
+      "computations/verify_cubic_cone_genus_two_node_finite_nonscalar_frames.py",
+      "computations/verify_cubic_cone_genus_two_cusp_finite_nonscalar_frames.py",
+      "research/notes/finite_root_infinity_obstruction.tex"
     ],
-    "known_obstruction": "被約四辺有限・整反対八次・余因子横断次数17の三次錐r2g2候補のうち、節点T1(1,1)と尖点j=d=1で、二重中心と残余母線の母数r,tauが有限・非零・相異なる場合に、無限遠残余根を含む全接合・全四入力中心を排除した。単純無限遠根の非巡回台を直線と三点、二直線と二点、二次曲線と二点、二次曲線と直線と一点で覆う。平面二次曲線の六印上界と四次零化空間のdim V<=max(5,m)により、印数上界6,8,8,10と四次次元下界7,9,9,11が矛盾する。節点では整な母数環上の階数上界を特殊化するためtau=-rとr^6=1も含み、選んだ一般核枠の特殊化後の独立性を仮定しない。有限根のみの非スカラー接合・付着型、母数自体の境界、他の中心分配、全次数AS・完全分類は未決。",
-    "state_of_claim": "Under the reduced four-edge-finite integral opposite-octic transverse-degree17 cubic-cone r2g2 hypotheses, node T1(1,1) and cusp j=d=1 with finite distinct nonzero mother parameters admit no joint containing an infinite residual root at any four-input centre. Full simple-infinity support covers and quartic lower bounds7,9,9,11 contradict mark bounds6,8,8,10; double infinity and triangular joints were already excluded. All-degree classification remains incomplete.",
+    "known_obstruction": "被約四辺有限・整反対八次・横断次数17の三次錐r2g2候補で、節点T1(1,1)・尖点j=d=1、有限非零相異母数の無限遠残余根は全接合・全中心で排除済み。有限残余因子q(z)=z^2-mz+nについても、重根・零根を除かない原五切断を構成した。右上成分を一にした非スカラー接合では、原22x20一次作用素の階数16、原48x60二次作用素の階数36を両型の全母数で単元minorにより証明し、完備な4本・24本の関係枠を得た。二次までの三生成台はm=P=0のときの一点で、それ以外では空である。Pはqと接合方向二次式の終結式であり、全原二次列を検算済み。指定印のうちD2像上がm2個、D3像上がm3個なら、整八次像ではdim I4<=m3+max(5,m2)が必要である。有限非スカラーのD2台・四次系・全中心排除、下三角非スカラー、母数境界と全分類は未完。",
+    "state_of_claim": "All infinite residual-root joints remain excluded under stated hypotheses. Both finite nontriangular node/cusp families now have uniform original H5,R1,R2 frames including repeated roots. Complete degree<=2 rank-one support is empty except m=P=0, where it is one explicitly given point. Full original D3 is contained there; actual windows have equality by the low-degree-presentation lemma. General quartic bound is m3+max(5,m2). Finite D2 support and quartic obstruction are still open; no finite non-scalar family exclusion or all-degree AS classification claimed.",
     "handoff_rule": "Overwrite with the next concrete proof action before task termination; no chronological run log.",
     "parallel_certificate_action": "Use finite_quintic_exactness and Theta to decide remaining finite-edge H2. The rankZ1 tau-family is uniformly non-AS by exponential growth; do not repeat its low-degree tests. For fixed-F rankZ1, retain both equal-plane charts and zero multipliers. For transverse commuting pairs use the all-spectrum full-centralizer operator; individually cyclic pairs have15/16 fixed-base variables and36 quadratics. The square-zero central algebra k[x,y]/(x,y)^2 is excluded under the two rank-one column conditions. For noncommuting pairs use both physical charts, rank42/44 affine reductions and32 corner quadratics; the one explicit obstructed central pair is not representative of the whole branch. Solve residual quadratics together with original rank constraints and four-edge finiteness, or establish a new invariant-subspace obstruction. General rankT2 and other F charts remain. Enforce scalar centralizers and K=1 before separate known-branch/head/Ext/all-degree tests.",
     "parallel_read_first": [
