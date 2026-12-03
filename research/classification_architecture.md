@@ -405,3 +405,7 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 三組の[有限直像と Fitting イデアル](../sections/trigonal_intrinsic_fitting.tex)を全有限入力で決定した。原像と実窓の比較自体が失敗する例外台での差は未決である。
 
 残る三組の[有限繊維長の比較](../sections/trigonal_conic_fibre_orders.tex)と[八次式を除いた余因子のスキーム](../sections/trigonal_octic_residual_jets.tex)。旧導手・縮約値の外では特別な母数の点ジェットは互いに交わらず、入力へ閉埋め込みされる。
+
+四辺有限の[二次双対による全次数認証と Ext による限界](../sections/dual_plane_colon_certificate.tex)。種数三の三組には[正方表示](../sections/trigonal_octic_dual_square.tex)と[旧導手・分裂・逆母線模型](../sections/trigonal_old_conductor_and_splitting.tex)を適用する。
+
+種数三・一般空間三次の $(3,3,5)$ は実窓の二十印に反するため排除した。現行の必要次数は $(3,3,4),(3,4,4)$。
