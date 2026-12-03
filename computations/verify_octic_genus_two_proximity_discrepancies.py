@@ -66,8 +66,34 @@ def conic_ruling():
     assert conditions*generators == sp.zeros(conditions.rows, 2)
 
 
+def multiple_contractions():
+    A, E0, Ed, E1, E2, E3, E4 = (sp.eye(7).col(i) for i in range(7))
+    exceptional = E1+E2+E3+E4
+    hyperplane = 5*A-3*E0-2*Ed-exceptional
+    form = sp.diag(1, -1, -1, -1, -1, -1, -1)
+    common = A-E0-Ed
+    first = A-E0-E1-E2
+    second = A-E0-E3-E4
+    mixed = A-Ed-E1-E3-E4
+    for extra in (second, mixed):
+        curves = sp.Matrix.hstack(common, first, extra)
+        assert hyperplane.T*form*curves == sp.zeros(1, 3)
+        assert curves.T*form*curves == sp.diag(-1, -2, -2 if extra == second else -3)
+        for b in range(3):
+            for c in range(3-b):
+                for e in range(3-b-c):
+                    a = 2-b-c-e
+                    divisor = exceptional-e*common+(1-b)*first+(1-c)*extra
+                    if extra == second:
+                        assert divisor == a*(A-E0)+b*(E1+E2)+c*(E3+E4)+e*Ed
+                    else:
+                        assert list(divisor[:4]) == [a, b+e-1, c+e-1, b+c-1]
+                    assert (divisor.T*form*hyperplane)[0] == 4
+
+
 if __name__ == "__main__":
     cubic_ruling()
     conic_ruling()
+    multiple_contractions()
     print("PASS: all free-chain divisor identities, terminal integer possibilities, "
           "and the collinear quintic pencil = fixed quartic times all ruling lines.")

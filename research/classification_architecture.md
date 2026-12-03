@@ -432,3 +432,5 @@ GitHub mainを正本とし、再現可能なソースだけを保存する。
 種数三の[固定入力あたり高々八行列、残余二行評価・共通割線と二十印検査](../sections/octic_old_centre_linking_pairing.tex)、種数二 $(r,g)=(3,2)$ の[全固有中心の排除](../sections/octic_genus_two_cubic_ruling_proper_centres.tex)。
 
 [種数二の両行における必須近接・追加縮約および旧繊維制約](../sections/octic_genus_two_distinguished_proximities.tex)。一般有限窓の[両側乗法によるシジジー曲線の自己同型と全次数例外集合](../sections/dual_balanced_syzygy_parameter_curves.tex)。
+
+[固定可換二次完全交叉上の全平衡線型階数二加群とその特殊化](../sections/dual_complete_intersection_balanced_classification.tex)。[一辺から全対称 Clifford 枝を検出する線型延長](../sections/dual_one_ci_edge_prolongation.tex)。[種数二全固有配置の複数縮約](../sections/octic_genus_two_distinguished_proximities.tex)。
