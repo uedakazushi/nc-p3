@@ -1,0 +1,300 @@
+# 分類に再利用する方法・障害・適用範囲
+
+2026-12-04 / 構成第1版。該当する方法を使う際の詳しい参照資料。
+通常起動時に全文を読む必要はない。成果の正本はリンク先の定理・ノートと結果レコードである。
+ここに示す限定枝の数値制約・途中の絞込みを、全対象の被覆や現在の未解決範囲と読み替えない。
+次の作業は課題カードで選び、過去に使われた方法の説明から自動選択しない。
+数学的な新しい認定や検証はこの整理では行っていない。
+
+## 共通入力と現在の律速
+
+計算と同型判定の基本入力は、連続二窓 `(R0,R1)` とする。三つの一次空間は4次元、二関係空間は6次元、
+`U=(R0⊗V2)∩(V0⊗R1)` は4次元である。
+`sections/cut_serre_criterion.tex:cor:two-window-extension` により、AS延長があれば一意で、
+添字保持同型は三つの基底変更による二窓の同時同値と一致する。四窓・最上テンソルは構造判定へ変換して使う。
+
+56次元代数B上の逆Serre反復による条件は全次数の必要十分条件であるが、反復回数に上限は証明されていない。
+有限次元B、有限型の係数空間、4周期性だけから有限判定を結論しない。Noether性は開集合の減少列を安定させない。
+研究ノートのExt反復に従い、枝ごとに低次Ext消滅が保存される表示規則・構造クラスを探す。
+十分なクラスを一つ構成しただけで全対象がそこへ入るとはしない。必要性と被覆は別の証明義務である。
+有限判定を普遍的に完成するまで全ての枝を止める必要もない。
+
+### 定理に基づく現在の被覆
+
+以下の「判定あり」は現行本文に必要十分性の証明があるという意味であり、全依存の独立監査済みを意味しない。
+
+| 対象領域・義務 | 現在使える結果 | 残る義務との境界 |
+|---|---|---|
+| 一つでも点射影が正次元の標準有限Frobenius候補 | `unrestricted_corridor_exclusion.tex:cor:all-positive-dimensional-window-decision` に全次数正則性と正則対象間の同型の有限判定 | 全成分の交差・特殊化の一覧とは別 |
+| 四辺有限な標準AS対象間の同型・最小周期 | `planar_point_flags.tex:thm:finite-all-window-keys`。非被約点も含む | 未認証候補のAS性は判定しない |
+| 十五次元成分閉包内の四辺有限候補 | `main_regular_specialization.tex:thm:main-regular-specialization`。経路14・中心剰余13・複体16までの必要十分検査 | 任意の候補がこの閉包に入るとはいわない |
+| 反対階数9以下、最大接点、対称・Ore等の個別認識枝 | 各枝の全パラメータ認証を再利用 | これらの和が全体を覆うことは未証明 |
+| 四辺有限・単純印・全中央支持4で一つの単独切断が正次元または有限長4 | 反対対称性を得て反対階数9以下と10の全次数判定を適用する。[隣接二母線の排除](../../sections/adjacent_ruling_regularity.tex) | 反対階数11以上では四切断とも有限長3以下。短い切断だけの候補は別途判定する |
+| 残る四辺有限候補 | 既知の認識枝の外で、正則性認識と明示的被覆が律速 | 同型・周期の一般判定を作り直すことは前提にしない |
+
+四辺有限候補の厳密半安定部分は正則と判定済みなので、残余認識は安定部分にある
+（`finite_window_semistability.tex:thm:all-finite-windows-semistable`）。
+しかし `binary_linear_complex.tex:thm:binary-linear-complex` は、安定・周期4・被約二十点でも非正則な13次元族を与える。
+点数、安定性、周期、一般らしい階数を揃えるだけでは認証にならない。
+
+### 正則な一般点を開集合へ広げることを共通課題にする
+
+研究ノート `sec:as-constructible-cutoff` は二窓候補空間上で次の同値を証明する。
+AS延長軌跡の開性、可構成性、一様有限bar判定次数の存在、有限代数的正証明書による全幾何学的点の被覆は同値である。
+従って「可構成性だけなら容易」とは扱わない。一方、判定次数の数値を先に求める必要もない。
+
+未被覆な既約閉部分を一つ指定し、一般点が非正則なら有限次数の障害でその部分全体を排除する。
+一般点が正則なら、既存の中心パラメータ・片側Oreパラメータ・商・加群フィルトレーション等の
+有限証明書を見つけ、非空開集合を認証する。残る閉部分を明示して帰納する。
+すべての正則な一般点でこの認証が見つかることが未証明の核心であり、Noether性だけで停止は保証されない。
+各次数で別の開集合を得ることや、例外点を無限に追加することを次元降下と数えない。
+
+有限加群filtrationの十分証明書は、標準可換例と六パラメータ全域の量子多項式枝で実現した。
+`research/notes/beilinson_filtration.tex` と `research/notes/quantum_filtration.tex` に、
+正規な座標旗の実際の短完全列、Ext消滅、Nakayama捩れをほどく同型を置く。
+四加群で全反復が閉じ、共通Cartan行列による必要下限も達成する。
+`research/notes/normal_flag_filtration.tex` は Nakayama が正規一次旗を保存する場合と有限巡回する場合へ拡張し、二旗から五固定加群の例を与える。
+標準 Cartan 行列の下では、有限固定加群証明書の存在は、次元列 nδ（δ=(1,1,1,1)）の周期加群の存在を必要とする。δ 型の無限軌道点を含む証明書は固定加群を増やしても作れない。
+これは選んだ旗の障害と代数自体の認証不能を区別する。実例では別の座標旗は四加群で認証でき、無限軌道の旗も四つの有限型加群族なら記述できる。
+主要な未認証領域である四辺有限Frobenius候補では、既存の点解消から全点加群が F 固定となる。`research/notes/point_serre_test.tex` は δ 次元の純粋性を三矢非消滅と同値にし、二十点が全て固定されても非ASとなる既存族を明示する。この枝では周期点の探索を繰り返さない。
+
+`research/notes/filtration_growth_graph.tex` の成長グラフは三次・二次・一次・定数の四層を強制する。四生成元なら終端 nδ は n≤256 で、四次完全交叉の実加群が上限を達成する。生成元数 s を固定すれば、B から到達しない生成元を除いた全次元列は P_F^(s−1) dim B 以下となり、多重度型も有限個に抑えられる。一次・二次成長の加群と実際の旗の構成に利用できる数値制約である。
+
+`research/notes/finite_type_filtration.tex` は有限型族の認証軌跡と固定生成元数の存在軌跡 Σ_s を可構成とする。全幾何学的AS点を Σ_s で覆えれば、可構成位相のコンパクト性から AS=Σ_s0=U_N0 となり、生成元数と有限bar次数に一様上界が従う。普遍空間はQ定義なので複素数上の全存在定理で足りる。この含意は被覆を証明できる有限型部分空間で使う。全標準空間での固定加群証明書の全存在は、下記の楕円商の反例により偽である。
+
+`research/notes/derived_koszul_certificate.tex` は G0=B からの四段cone梯子を具体的な十分証明書にする。端点の純粋性が中間反復を自動的に純粋にし、三つの加群coneと最後の同型から高々4r個が得られる。固定rの次元列は既知で、存在軌跡 Λ_r は通常加群のExtと実完全列で可構成。自然変換や高次可換性を主条件に課さず、実際の射を直接探せる。
+
+`research/notes/central_parameter_filtration.tex` は既知graded AS代数の高次正規旗から梯子を構成する。中心正則列を共通次数4rへ揃える場合は高々4r個、四つの次数二の中心元上自由なClifford型は四加群で足りる。既知AS性を使う構成と未認証二窓の有限認証を区別する。`sections/finite_koszul_return_certificate.tex` は Π4(B) の戻り次数と導来テンソル積を比較し、既存のindexed四次中心正則列にも四加群の証明書を与える。
+
+
+可換四元による有限形式では、F^(4r)B の純粋性と、j=1,2,3,4 の Koszul 複体の次数 jr 切片の正ホモロジー消滅が全AS性を認証する。各 K_r は可構成で K_r⊂K_mr が成立するが、その存在は Π4(B) のPI性を強制する。量子Calabi–Yau一母数族では Λ_1 は全体で、⋃K_r は一の冪根の集合に一致し非可構成である。この形式を全分類の必要条件にはしない。有限型の対象族で全AS点を覆える場合だけ、コンパクト性と最小公倍数により単一 R へまとめられる。任意のPI点集合への制限を有限型と見なさない。
+
+`sections/skew_koszul_return_certificate.tex` は非零スカラー倍の交換関係を許す。存在軌跡 Q_r は可構成で、z_i^m と α_ji^(m²) への置換により Q_r⊂Q_mr。K_r⊂Q_r⊂Λ_r であり、全六パラメータ量子枝は Q_1 に入る。認証後の Π は四変数量子多項式部分代数上有限左加群なので左Noetherとなり、Π がPIであることは六交換係数が全て一の冪根であることと同値である。従って ⋃K_r は ⋃Q_r のPI部分に一致する。この事実を通常graded環のPI性へ移さず、全標準空間でのこの証明書の全存在は下記の反例により否定される。一般Λ_rの倍数閉性は未証明である。
+
+`sections/moving_filtration_growth.tex` は四成長型・型数による次元上界を移動族にも拡張する。四型では M が可逆なので全ファイバーの多重度 A=M⁻¹PM は一意となり、終端 nδ は n≤256。最小定数型は同型類の集合として前方不変だが、対象の周期性は要求しない。`research/notes/moving_family_certificates.tex` は枠束の像により任意の有限型族を表現スキームの可構成な台に置き換える。型数と台の式の個数・次数を固定した存在軌跡 Θ_N は可構成で、全幾何学的AS点の移動族被覆と AS=Θ_N0=U_m0 は同値。全被覆の存在は残る証明義務であり、型数だけで式の次数が有界になるとはしない。 同ノートの固有対応の命題は、実filtration対応の始点射影が固有なら、閉集合の減少列の有限停止で前方閉な最大台を構成する。これは指定対応についての最大性であり、未収録のfiltrationを用いる証明書は排除しない。穿孔した乗法群の例は、低次数の遷移と有限型性だけでは可構成な不変台が得られないことを示すが、AS反例ではない。 既知の楕円四型では、重複込みの順序付き零因子を用いる閉入射空間により、固有かつ全射な実filtration対応を構成した。四型全体が第一段から残るが、この構成は既知AS例の線束・随伴式・二切断に依存する。
+
+### 固定加群証明書の全域被覆を妨げる楕円商
+
+`sections/elliptic_quotient_filtration_obstruction.tex` は、無限位数の楕円移動を持つ通常の四次元Sklyanin例が、全ての Σ_s、Λ_r、Q_r、K_r の外にあることを証明する。任意の固定加群証明書に対し、標準Cartan行列の多項式成長は多重度グラフの巡回成分を単純閉路に限る。楕円商への導来制限と F に対応する次数移動を使うと、これらの閉路の像は周期対象となる。正階数は次数増加、零次元は非捩れ移動に反するため、全像が零になり、B の非零像と矛盾する。単に選んだ四元や旗が失敗するという障害ではない。
+
+この結論に合わせ、固定加群の個数や四段の反復数を増やせば全標準AS対象を覆える、という目標は採用しない。可構成性・コンパクト性の条件付き命題は、被覆可能な有限型部分領域で保持する。一般の有限次数認識の不存在は導かれない。反例は点対応が正次元の既知枝に属し、主要残余である四辺有限領域に同じ障害があるとはしていない。
+
+有限型の移動する加群族では、F が母数を動かしても同じ族に戻れるため、固定対象の周期性を結論する議論は使えない。次元型の数値グラフは使うことができる。同じ楕円例で実際に、三固定加群 B,G1,N と E 上の点加群族 P_p が証明書をなす。FB は B,G1、FG1 は G1,N×16,点×224、FN は N,点×16 の実filtrationを持ち、F は点族を σ⁴ で移動する。母数空間 E と三点の和で足り、既知AS性に基づく具体的な認証実現である。既知の幾何学的認識、四辺有限残余での固定証明書、有限型族による構造伝播を別の役割として用いる。`research/notes/elliptic_skew_certificate_obstruction.tex` の半線形行列補題は、楕円移動上の全行列スカラー交換代数の次数別次元を一様に抑える、独立に再利用できる障害である。
+
+既知認識枝の外にある安定四辺有限窓の代表構成には、次の方法を用いる。`sections/finite_edge_completion_moment.tex` は scalar-centralizer 開集合で K_{F,Q} を二つの16平面 E_F,E_Q の交叉へ縮約し、48行16列の ψ に対する rank ψ≤15 を非零補完の必要十分条件とする。有限二十点かつ両三組が既約でも K=0 となるため、この階数降下条件を満たす入力を構成する。具体的には既約Fを固定し、`research/notes/finite_edge_completion_search.tex` の56本の双線形方程式をQ,Pの48係数について解き、P≠0の射影チャートからGを線形再構成する。 十六巡回方向と6×6・2×2小行列により、単純スペクトルを仮定しない56式を実装できる。有限辺の必要条件rank R≥4を先に課す。P先置きは転置された同じ補完核であり、固定Fでも一般Pには補完がない。具体的な固定FではrankT=2の十二変数表示とrankT=1の長さ1・2のファイバーへ分けるが、非有限な真交叉例があるため固定F全体を排除しない。一辺の有限性だけでは中心化環はスカラーと限らず、中心化環核だけに由来する補完を除く。標準Frobenius四窓の単純印点では既存の四三組既約性がこの除外を保証する。構造付き行列に一般行列の期待余次元を流用しない。有限Frobenius性・四辺有限性・安定性・既知枝外をそれぞれ確認する。
+
+印付き正規形では `sections/marked_completion_frobenius.tex` を先に使う。交換子補完式だけから各三次交叉は `4+c_Q`、巡回的に `4+c_F,4+c_P,4+c_G` となり、四中心化環がスカラーであることと標準有限Frobenius性が同値である。一般の補完解で `dim A₀₄=34+dim K`、標準有限Frobenius上では四次の非対角Torの次元が `dim K−1`。候補は四切断の核次元一を通過させてから扱う。 既存五次障害標本の印付き表示は全四核一次元を通過してもA5=(63,56,56,56)となる。正次元の辺を持つ負校正であり、四辺有限残余の否定ではない。固定した非有限境界の直線変形と明示した五係数疎行列族の全域には構造的な障害があるが、一般の固定Fや非線形変形の排除ではない。未処理枝または別のFで有限解を構成する。
+
+各候補では `sections/head_linear_resolutions.tex` のhead前処理を最初に行う。一般の四頂点有向basic代数で第一Serre純粋性は単射加群のhead線形最小分解を強制するため、head条件の失敗はAS障害である。成功時は任意の右加群に縮約Ext表示を使えるが、成功自体は第一反復の純粋性を保証せず、Boolean例のExt²=7が反例となる。二進型校正では m*=2、内部次数の最小障害は7、dim Tor^E_{6,7}(S₂,DS₁)=1を確定した。元入力からの一括検証は `scripts/check_binary_first_failure.py` に置く。第二反復の残り全成分表や後続反復を増やさず、未知候補の認証・排除にこの方法を使う。
+
+### graded分類の利用範囲と退化の制限
+
+研究ノート `sec:period-one-atlas-transfer` に、有限な全ファイバー正則graded被覆が与えられた場合の
+1周期indexed部分への移植を記す。通常の自己同型twistは付随Z代数では消え、
+二窓 `(R,R)` の `GL4^3` 軌道飽和で正則な1周期部分を覆える。
+外部分類の具体的な許容係数と証明の採用は、BASELINEの依存・確認・共有範囲に従う。
+最小周期2・4の対象はこの移植の外に残る。
+
+`regular_orbit_valuations.tex:thm:regular-orbit-valuations` により、多重安定な正則窓の
+軌道閉包に別の正則同型類は現れない。従って全対象を一つの基底フィルトレーションで
+1周期の正則対象へ落とす方針は採用しない。係数を動かす族の特殊化とは区別する。
+すべての成分が1周期部分に交わるかという問いも、全被覆の前提にしない。
+
+### 次数17解析の共通命題と適用範囲
+
+具体的な継続点は選んだ課題カードを正本とする。以下は再利用する方法と障害である。
+種数2の正規三次核では、弱五次面の円錐曲線鉛筆と
+長さ4の導手代数内の長さ2部分代数への降下条件を用いた共通の判定道具を得た。
+研究ノート `sec:genus-two-relative-plane-bundle` の相対切断束の補題から、
+四入力が張る平面族の次数は1から5、評価の退化長は `5-e` となる。
+`research/notes/genus_two_finite_conditions.tex` では一般入力切断上の三入力を
+行次数 `(1,4)` または `(2,3)` の二行三列行列へ還元した。
+正確な導手は `dim Q=4, dim A=2` の部分代数・階数条件で五型を一様に扱い、
+線束の降下単元と `ω=P²/H` の整合性も保持する。
+導手と線束関係だけでは `e=1` が残る明示反例があるため、これらの条件だけで低次数を排除しない。
+
+`sections/sectional_seventeen_genus_two_common_criterion.tex` に、曲線上の十二行乗法の可逆性と
+対称四行二次表示の同値を証明した。さらに正規化の逆像長は `4-rank N(x)+δ_x` 以下である。
+実際の窓では `N(x)≠0` と種数差2により `e=1` を全導手型共通に排除でき、`2≤e≤5` となる。
+`e=2` の鉛筆は、軸が階数一直線の枝と、一般階数2で全欠損が軸点に集中する枝へ分かれる。
+後者では逆像因子は導手 `D` で、`H_C=ω_C²(D)`、`P_C=ω_C(D)⊗Θ`、`Θ²=ω_C` が必要。
+`sections/sectional_seventeen_pencil_multiplication.tex` は階数2の等号枝の乗法を2×2まで還元する。
+`research/notes/genus_two_pencil_examples.tex` は曲線・束・奇theta特性を固定した一族で、
+可逆性が第三入力に依存することを厳密な行列式で示す。
+縮約隣根付きA3/A4では、`sections/sectional_seventeen_common_plane_degree.tex` が
+相対完全二次曲線と面上のCohen–Macaulay比較を与える。
+二重直線も含め、導手・退化入力直線・垂直縮約値を除く逆像長はe以下。
+垂直縮約値は四つ以下、e=2では二十印の上界が非鉛筆17・鉛筆19となり排除される。
+`sections/sectional_seventeen_degree_three_fibres.tex` は残る別繊維・滑らかな中心で導手外の垂直値を二つ以下に抑え、
+e=3の相対像を (3,1),(2,2) と表示する。三二次式の外部印は曲線成分を含め八以下なので、全印十九以下の矛盾を得る。
+水平多重切断の正次数により全鉛筆も排除された。次数五は法一次係数で排除され、次数四は外部に必要な十二印が残余錐の上限十を超える。`sections/sectional_seventeen_normal_cubic_no_two.tex` と合わせ、**この窓の正規三次核は全て切断の正規化種数二を排除した**。
+
+種数四・二重中心のDu Val核で得た両軸・中心分割・導手の議論は、`sections/sectional_seventeen_no_normal_cubic_kernel.tex:thm:sectional-seventeen-no-normal-cubic-kernel` に統合され、この限定窓の正規三次核は全て排除済みである。三・四特異点の旧課題へ戻らない。現在は非錐三次核の三数値行と二次核を区別し、具体的な局所継続点は選んだ課題カードを正本とする。
+`sections/sectional_seventeen_plane_degree_coefficients.tex` の三次式 D と二つの五次式の共通因子による次数判定は計算道具として保持する。消えた種数二チャートの閉部分を再探索しない。
+`sections/sectional_seventeen_kernel_block_lift.tex` は整八次入力像・非零行列式から二次行関係空間の次元四を必要条件とし、係数階数十なら対称表示の射影的一意性と十定数の対称化判定を与える。
+別母数チャートの自由核関係行列 H により引戻しは H B H^t と一意に書け、B は三行対称六次式行列。基点外の階数・飽和小行列式を B で扱う。六次式係数は168個なので、未知数個数の削減と称さず、先に四次元行関係、次に対称化、最後に印条件を課す。
+階数一軌跡を二十印そのものと同一視しない。
+零接触の垂直根を圧縮するときも、同一繊維内の連結性を残す。
+
+残る非錐の二次母線は平面次数3〜5である。一般母線が平面三次なら種数二で平面次数2〜3、種数三で2に限られる。空間三次では基点因子を除いた行列式と原積の飽和を用いる。 [相対分解と退化](../../sections/trigonal_relative_hilbert_burch.tex) [三次母線の判定](../../sections/trigonal_plane_singular_values.tex)
+より広い構造課題は、小さい均衡表現による一隅の分離を証明して既存の一隅PI認識へ接続すること。
+中心有限性や小さいPI指数を全対象に仮定せず、有限個の点加群があることからも推論しない。
+
+## 研究の主経路
+
+1. **全体のAS条件を認識する**：二窓の全反復条件を構造枝ごとに実効化し、既知の
+   Frobenius有限条件、有限次数の排除、全次数のKoszul認証を区別する。
+   構造定理を優先し、巨大な消去計算を最初から全空間へかけない。
+2. **構造的な分類木を作る**：添字保持同型で不変なrank、テンソル分解、
+   双対の中心・Nakayamaデータ、点/線スキームなどから枝を選ぶ。
+   それぞれの切断条件と親枝の被覆（枝の和が親に等しいこと）を証明する。
+   point scheme等は非完全不変量になり得るので同型の十分判定には使わない。
+3. **枝ごとに正規形を与える**：有限型パラメータ空間、分母が非零という条件、
+   特殊値、正則性、同型の残余群作用を明記する。
+   一般パラメータの計算で零となった判別式の枝を捨てず、例外枝として記録する。
+4. **同型を安く検査する**：計算の軽いGL不変量で候補を絞り、
+   正規形の安定化群と許容変数変換を調べる。最後にだけ一般の
+   二窓の同時基底変更を解く。既存の212未知数388式の四窓判定は補助として保持する。
+   特徴量の不一致は除外証明となり得るが、一致だけで同型とはしない。
+5. **特殊化を接合する**：パラメータの例外境界、他の正規形への基底変換、
+   軌道閉包の包含、全正則locusにおける成分性を別々に証明する。
+   ある族が別族の閉包に入っても、一般ファイバーの同型や成分一致を推論しない。
+6. **証明されたデータから分類表を生成する**：本文の表を手入力の正本にしない。
+   数学的証明がある枝だけ確定分類として表示し、未解決枝を明示する。
+
+## 分類木と成果の最小単位
+
+「1例」や「既知族」ではなく、**条件を持つ分類枝**を単位にする。
+各枝に安定したIDを与える。少なくとも次の情報を管理する。
+
+- 親枝と所属述語：親領域のどの部分を扱うか、選んだ不変量の同型不変性
+- covering claim：親を子が覆うという主張、証明箇所、未証明ならその旨
+- 正規形と基底：四窓の全関係式、パラメータ条件、分母、特殊値、入力源
+- 正則性：全パラメータかgenericのみか、左右Koszul/AS証明、未解決除外領域
+- 同型条件：必要条件と十分条件を分離し、許容変換と残余安定化群を記録
+- 周期：最小周期1/2/4の証明された領域と判定不能領域を分離
+- 交差と退化：他の枝への同型・包含・特殊化、正則性維持の条件と証明
+- 検証：論文の定理ラベル、再現用入力・コード・証明書、文献と新規性の状態
+
+状態は一つの「完了フラグ」にせず、
+**構成、AS正則、被覆、同型必要十分、境界接合、周期、文献照合**
+を独立の証明義務とする。ある族の全ファイバー正則性や一般周期を証明しても、
+その族による親領域の被覆や成分最大性は別に確認する。
+判定済みの対象領域と、完全な成分・特殊化の記述を混同しない。
+
+親枝の被覆は機械的な件数合計ではなく、数学的に
+（親の各点はいずれかの子に属する）と証明する。
+兄弟枝は重なってもよい。その場合は交差と同型条件を記載する。
+分類木は包含・特殊化の有向グラフとは別に管理する。
+
+## 各幾何的制約の参照
+
+以下は各定理を発見するための索引である。強い後続定理がある場合は、
+結果IDまたは正本の定理ラベルから現在の仮定・結論を確認する。
+新しい成果紹介をここへ順次追記せず、該当レコードと本文を更新する。
+
+
+被約四辺有限標準正則窓・整反対八次・余因子横断次数十七で、三次核は非錐に限られる。母線入力次数と正規化種数の必要数値候補は (2,2), (3,2), (3,3) の三行である。各行の実現性は未決である。 [両行の排除](../../sections/genus_three_conic_pencil.tex)
+
+固定三組で非巡回方向を小行列式スキームとして計算できる。古典的な長さ評価の適用、単一印からの反対対称性、反対階数別の全次数認識との接続条件は [方向スキーム](../../sections/finite_noncyclic_direction_scheme.tex) にまとめた。
+
+空間三次母線の全Smith型を含む次数包絡と、平面三次像に退化する場合の二十印計数は [相対分解](../../sections/trigonal_relative_hilbert_burch.tex) と [二十印の制約](../../sections/trigonal_quadratic_mark_conditions.tex) にある。
+
+任意の三組の有限階数一切断から、四辺有限補完の隣の切断に生じ得る非巡回方向を、接触因子の長さとスカラー点の線型包で制約できる。入力切断が空となる非空開集合も含む。 [一般三組の接触因子](../../sections/finite_adjacent_rank_one_sections.tex)
+
+種数三で全退化像が余階数一の平面三次なら、次数二の固定二次曲面鉛筆は基底上の十一印と両立せず、三式の次数は (3,3,5) または (3,4,4) に限られる。[固定サイクルによる排除](../../sections/trigonal_quadratic_mark_conditions.tex)
+
+平面二次像と階数二評価での比較余核は一本の直線に支えられ、その捩れと階数を決定した。行列式の台が一点なら階数二評価は不可能である。
+
+被約四辺有限で一般可逆な全二次反対根を持てば、次数四以下の被約曲線上の印は次数の三倍以下である。十印を含む二次式のベクトル次元は二以下で、種数三の混合退化での次数制約にも適用できる。[低次数曲線と十印](../../sections/finite_ten_mark_quadrics.tex)
+
+九印を含む三次元の二次式空間は固定三次曲線を基底とする。種数三・一般空間三次で退化による除外上界が五なら、(2,3,5),(2,4,4),(3,3,4) のみが残る。
+
+種数三の一般空間三次母線では水平縮約印と旧比較直線で全評価退化の候補を七組へ絞った。[七組への帰着](../../sections/trigonal_horizontal_mark_exclusion.tex)
+
+反対階数十一以上・全中央支持四では単純印がなくても局所 Hilbert 関数の最大値で重み付けした点間 Ext 次数は三以下となる。[局所点環の上界](../../sections/finite_marked_hilbert_contact.tex) · [有限接触の行列式](../../sections/finite_slice_contact_compatibility.tex)
+
+種数三の一般空間三次母線で二本の次数二式を固定割線上の印数により排除した。残る六組と七損失時の鎖を [水平縮約と固定割線](../../sections/trigonal_horizontal_mark_exclusion.tex) に記す。
+
+種数三の三つの平面二次退化では、[シジジーの母線模型](../../sections/trigonal_binary_norm.tex) が三つの固有二重点を指定する。一般の四辺有限・全中央支持四では、[接平面の八点](../../sections/finite_marked_hilbert_contact.tex) が点対応の射影線型性を検査し、[点加群の直交補](../notes/point_serre_test.tex) は全次数認識に残る対象を与える。
+
+標準有限 Frobenius 四窓の全次数認識は[全経路写像の四錐](../../sections/complete_arrow_return_test.tex)で必要十分となる。有限点枝の九成分への削減と有理数例は[点加群の左右解消](../notes/point_serre_test.tex)にある。種数三の鎖では[有理五次鉛筆の平面三次模型](../../sections/trigonal_horizontal_mark_exclusion.tex)、三つの二次退化では[三中心の共線条件](../../sections/trigonal_binary_norm.tex)まで検証した。
+
+同じ中間直線で旧核成分の有限直像と照合して (2,3,4) を排除した。種数三・一般空間三次の必要次数は全退化を通じて五組、次数二は三つの単純平面二次像の場合に限る。
+
+全窓に対する[先頭二辺の必要十分条件](../../sections/complete_arrow_return_test.tex)は左右正則性を二対象の全反復に帰着する。種数三の次数二関係に対する[直像と三つの二重直線](../../sections/trigonal_binary_norm.tex)は、三つとも非被約の場合に非平衡模型を排除する。
+
+同じ印と七中心の照合で (2,3,3) の平衡模型全体を排除した。次数二の残りは非平衡分裂 (3,5) かつ少なくとも一つの被約特殊二次像がある場合に限る。
+
+種数三の一般空間三次で e=9 全体が消えた。一般の階数一二割線に五次鉛筆の議論を拡張し、非平衡模型を排除した結果、残る母数次数は四組である。[証明と四組の表](../../sections/trigonal_binary_norm.tex)
+
+残る (3,3,3) へ進み、e=7 の[一点の生成不足とシジジー分裂 (4,5)](../../sections/trigonal_three_cubic_relations.tex)を証明した。
+
+七退化上界の[特殊平面三次の直線鉛筆](../../sections/trigonal_three_cubic_relations.tex)で、直線因子の重複度から固有母線上の底点列を決定した。三因子なら長さ三の指定印は八個以上である。
+
+七退化上界の[二十印の等号と共通割線](../../sections/trigonal_three_cubic_relations.tex)で、二つの水平縮約と階数二の割線を強制した。一般認識では[全量子多項式窓の二錐の実濾過](../../sections/complete_arrow_return_test.tex)を構成した。
+
+種数三・一般空間三次で[三本の母数三次関係を全排除](../../sections/trigonal_equal_cubics_exclusion.tex)した。残る三組の各評価像とシジジー次数を同節末の系に記す。一般認識の[正規旗上の二錐実濾過](../../sections/complete_arrow_return_test.tex)は四つの有限型加群族による。
+
+三組の[入力一次行列と特殊平面因子](../../sections/trigonal_linear_fibre_detector.tex)で全ての有限母数繊維長を検出できる。補正前の六行四列と実窓の六関係の一致は未決である。
+
+三組の[有限直像と Fitting イデアル](../../sections/trigonal_intrinsic_fitting.tex)を全有限入力で決定した。原像と実窓の比較自体が失敗する例外台での差は未決である。
+
+残る三組の[有限繊維長の比較](../../sections/trigonal_conic_fibre_orders.tex)と[八次式を除いた余因子のスキーム](../../sections/trigonal_octic_residual_jets.tex)。旧導手・縮約値の外では特別な母数の点ジェットは互いに交わらず、入力へ閉埋め込みされる。
+
+四辺有限の[二次双対による全次数認証と Ext による限界](../../sections/dual_plane_colon_certificate.tex)。種数三の三組には[正方表示](../../sections/trigonal_octic_dual_square.tex)と[旧導手・分裂・逆母線模型](../../sections/trigonal_old_conductor_and_splitting.tex)を適用する。
+
+種数三・一般空間三次の $(3,3,5)$ は実窓の二十印に反するため排除した。現行の必要次数は $(3,3,4),(3,4,4)$。
+
+四辺有限窓の[通常の双対 Koszul フィルトレーションの存在判定](../../sections/dual_koszul_filtration_decision.tex)は正次元方向を許す。否定時の全次数 AS 認識は別課題である。残る二つの種数三模型には[固定列の零集合と六印条件](../../sections/ternary_symmetric_kernel_columns.tex)を使う。
+三変数の場合の六印条件と反対側の三次補間を合わせると、実窓の固定列は全て四変数を必要とする。
+この認証領域は四辺有限 Frobenius 窓の有限型族内で特殊化に閉じ、安定化は族全体で有限回である。
+
+残る二組の[旧偏極関係鉛筆の一般階数と零化点の曲線](../../sections/trigonal_old_relation_pencil_rank.tex)。退化の総重複度が三なら、固有直線外の少なくとも二印を退化元の入力核が担う。
+固定列の写像の次数は $4-d$ で、一般の逆像は二元形式の根と線型方程式から復元できる。
+
+退化総長三で残る[二つの Smith 型と両側の指定印](../../sections/trigonal_paired_mark_axes.tex)、[固定列の明示逆](../../sections/trigonal_fixed_column_inverse.tex)。一般窓では[点主商の直交圏と二位置加群による各段の判定](../../sections/dual_point_perpendicular.tex)。
+
+[旧スクロールの三残余単位](../../sections/trigonal_no_gap_scroll_contacts.tex)、[六印の直線対応とモノドロミー](../../sections/trigonal_six_matched_and_branch.tex)、[三核点を占める印](../../sections/trigonal_three_distinct_kernels.tex)、[一般の短い加群による濾過の障害](../../sections/dual_short_syzygy_restriction.tex)。
+
+残存三行の[正規化環の最小自由分解と導手の次数・種数](../../sections/trigonal_old_normalization_presentation.tex)、[乗法・正規性による有限検査](../../sections/octic_normalization_algebra_recognition.tex)、[三つの単純不一致印と一意な縮約母線](../../sections/trigonal_three_simple_conductor_fibre.tex)。
+
+残存三行の[導手五次式による復元、残余三次曲線と種数三の一般入力の全中心排除](../../sections/octic_quintic_adjoint_reconstruction.tex)。
+
+種数三の[必須の第一近接中心と長さ二の旧繊維](../../sections/octic_dual_cubic_cluster.tex)、[全固有八点の排除](../../sections/octic_eight_proper_double_fibre.tex)、[制約前の二十八成分](../../sections/octic_eight_conductor_grassmannian.tex)、[種数二の随伴鉛筆の全特殊値](../../sections/octic_genus_two_multiplication_pencil.tex)、[非点四位置加群による有限行列旗](../../sections/dual_balanced_four_site_flags.tex)。
+
+残余二点は旧特異直線上の固定列の点の完全繊維で、三単純不一致配置は排除された。一般窓では[四元群の捻りによる直既約な非点型行列旗](../../sections/dual_klein_matrix_flags.tex)を得た。
+
+種数三の[固定入力あたり高々八行列、残余二行評価・共通割線と二十印検査](../../sections/octic_old_centre_linking_pairing.tex)、種数二 $(r,g)=(3,2)$ の[全固有中心の排除](../../sections/octic_genus_two_cubic_ruling_proper_centres.tex)。
+
+[種数二の両行における必須近接・追加縮約および旧繊維制約](../../sections/octic_genus_two_distinguished_proximities.tex)。一般有限窓の[両側乗法によるシジジー曲線の自己同型と全次数例外集合](../../sections/dual_balanced_syzygy_parameter_curves.tex)。
+
+[固定可換二次完全交叉上の全平衡線型階数二加群とその特殊化](../../sections/dual_complete_intersection_balanced_classification.tex)。[一辺から全対称 Clifford 枝を検出する線型延長](../../sections/dual_one_ci_edge_prolongation.tex)。[種数二全固有配置の複数縮約](../../sections/octic_genus_two_distinguished_proximities.tex)。
+
+[固有六中心での旧中心の逆算と二重ジェット](../../sections/octic_genus_two_proper_inverse_centres.tex)、[入力八次からの模型復元・逆行列の個数上界](../../sections/octic_genus_two_intrinsic_proper_models.tex)。
+
+[二重退化母線から自己双対層を復元する四行一次鉛筆、対称二次表示の四次例外式と有理標本](../../sections/octic_double_defect_symmetric_pencil.tex)。
+
+[種数二の二重退化八次の固定印による全母数排除](../../sections/octic_double_defect_fixed_marks.tex)。[三層加群による有限 Frobenius 判定と座標平方零の符号次数障害](../../sections/dual_one_ci_residual_module_converse.tex)。
+
+[固有二重退化族の排除](../../sections/octic_proper_double_defect_input_exclusion.tex)、[種数二の六固有中心全体で高々二十四旧行列](../../sections/octic_mixed_residual_plane_pencil.tex)、[残余窓の最小周期](../../sections/dual_one_ci_residual_period.tex)、[残余加群の全次数線型判定](../../sections/dual_one_ci_residual_clifford_linearity.tex)。
+
+[指定辺が可換完全交叉の残余窓の全次数判定](../../sections/dual_one_ci_residual_period.tex)。対称な隣接二位置を交換すれば反対階数は六で、四辺有限なら有限 Frobenius 条件だけで全次数正則である。
+
+[接平面の四次式検査と十五次元成分の指定一辺への双有理写像](../../sections/finite_edge_contact_quartic.tex)、[一般の可換完全交叉辺と五標例の正則延長](../../sections/dual_one_ci_generic_clifford_rigidity.tex)、[四平方辺の唯一の正則延長](../../sections/dual_one_ci_boolean_as_rigidity.tex)。
+
+[十九点補間による接四次式の一意性](../../sections/single_edge_marked_cubic_interpolation.tex)、[一辺の正則延長を判定する余次元十五の局所方程式](../../sections/single_edge_contact_local_equations.tex)、[次数二十の曲線による反転までの復元](../../sections/single_edge_subcanonical_curve.tex)、[非被約完全交叉辺の二つの境界](../../sections/nonreduced_ci_boundary_contact.tex)。
+
+[行列式を指定した一辺の特殊化と Clifford 枝の除外](../../sections/single_edge_quot_specialization.tex)、[射影枠を用いる族の復元と階数十への特殊化](../../sections/single_edge_relative_frames.tex)。
+
+[指定 Clifford 点の完備変形環、十四次元成分と近傍全点の正則性](../../sections/clifford_complete_deformation.tex)、[二通りの graded 表示とその変形](../../sections/clifford_period_roots.tex)、[五標辺での正則延長の必要十分条件と三次接触障害](../../sections/five_frame_contact_obstructions.tex)。
+
+[四辺有限な最小次元成分の一意性](../../sections/clifford_complete_deformation.tex)、[一辺の接触条件の微分による全成分の選別と四次式鉛筆の個数上界](../../sections/finite_edge_contact_tangent_bound.tex)。
+
+[量子点への特殊化、四次巡回商による全接次元と二成分が交わる局所環](../../sections/four_cycle_quantum_component_germs.tex)。
+
+[可換窓の六つの形式枝と可変族の量子極限二類](../../sections/polynomial_window_poisson_components.tex)、[階数二曲線からの四次式の復元と反転窓の有理五次曲線判定](../../sections/submaximal_curve_double_quartics.tex)。
+
+[楕円反転枝の全四次鉛筆・四分岐と九十例外値](../../sections/elliptic_octic_curve_determinant_pencil.tex)、[多項式微分 Ore 拡大の全係数での添字保持同型](../../sections/polynomial_pullback_component.tex)、[可換窓を通る六成分の正確な次元](../../sections/polynomial_window_poisson_components.tex)。
+
+[可換窓近傍の六成分全体での全次数正則性と量子商像の正規化](../../sections/polynomial_all_degree_open.tex)、[楕円鉛筆の二十印のモノドロミーと曲線の射影自己同型](../../sections/elliptic_octic_curve_determinant_pencil.tex)。

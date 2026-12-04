@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import sys
+from research_index import ResearchIndex
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
@@ -92,7 +93,9 @@ def expanded_tex(name, ancestors=(), main_directory=None):
 
 
 try:
-    state = json.loads((ROOT / 'research/STATE.json').read_text(encoding='utf-8'))
+    registry = ResearchIndex(ROOT)
+    registry.validate()
+    state = registry.materialize_state()
     for path in state['document_paths'].values():
         if not (ROOT / path).is_file():
             errors.append('broken document path ' + path)

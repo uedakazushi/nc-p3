@@ -1,0 +1,2172 @@
+{
+  "schema_version": 1,
+  "module": "coverage",
+  "scope": "Navigation grouping only; record fields are authoritative metadata, not a proof audit or an exhaustive classification branch.",
+  "results": [
+    {
+      "id": "SINGLE-NEGATIVE-WITNESS-RIGIDITY",
+      "status": "proved_with_exact_normal_form_and_Clifford_checks",
+      "statement": "A partially alternating four-tensor with singleton ranks4 and the other two pair-cut ranks6 has exactly three normal forms: alternating volume, compressionT4, compressionT5, with first-pair ranks6,4,5. The proof uses a rank-(3,3) linear complex, rank<=2 on the Klein quadric, square-rank2 compression, and the split six-dimensional Clifford algebra Mat8 for the full-rank matrix factorization. Compression forms have nine explicit independent cubic intersection monomials in canonical opposite-pair order, hence fail finite Frobenius. Thus ANY one invertible negative symmetrizer witness in a finite-Frobenius candidate recognizes the polynomial indexed class, without assuming Koszulity. All other AS objects have no negative witness.",
+      "proof": "sections/single_negative_rigidity.tex: thm:partially-alternating-three-forms and cor:one-negative-frobenius-recognition",
+      "verification": [
+        "computations/negative_witness_normal_forms.py",
+        "computations/verify_negative_witness_rigidity.py",
+        "research/negative_witness_rigidity_certificate.json"
+      ]
+    },
+    {
+      "id": "AS-OPPOSITE-RANK-AND-POINT-INCIDENCE",
+      "status": "proved",
+      "statement": "Every standard AS object has rho>=4. In rank four every adjacent point correspondence has positive dimension. At rank five a finite correspondence requires the two cubic-minor span dimensions to sum to at most 20, including nonreduced intersections. For rho four the point scheme is a fiber product of kernel and image plane maps. Constant-plane fibers have the listed full-column-rank Kronecker types; a moving plane yields paired lines on the determinant surfaces. Both determinant quartics cannot be smooth.",
+      "proof": "sections/opposite_evaluation.tex",
+      "verification": [
+        "computations/verify_incidence_cubics.py"
+      ]
+    },
+    {
+      "id": "AS-OPPOSITE-RANK-FOUR-EXCLUSION",
+      "status": "proved_with_exact_block_controls",
+      "statement": "No standard AS object has rho four. A matched binary central slice has a concise full-rank rectangular pencil at every parameter. Twelve restriction rank checks force point fibers and L3 pencils. A moving ruling sweeps a smooth Segre quadric, and simultaneous kernel and cokernel cubics factor the two coefficient nets through 3-by-3 isomorphisms. The adjacent cut then has rank nine instead of six. At rho five at least two of the four adjacent point correspondences have positive dimension. Four finite correspondences of a finite-Frobenius candidate glue scheme-theoretically into unique point sequences of length-twenty parameter schemes. At any rho the row-plane map of the rank-two evaluation locus has point fibers, by a growth quotient of dimension at least 12^m.",
+      "proof": "sections/opposite_evaluation.tex:thm:as-opposite-rank-five-lower",
+      "verification": [
+        "computations/verify_matched_pencils.py"
+      ]
+    },
+    {
+      "id": "AS-OPPOSITE-RANK-SHARP-SIX",
+      "status": "proved_with_symbolic_controls",
+      "statement": "At rho five, a rank-three evaluation has at most one point neighbor on either side and cannot have both. Each coefficient space must contain a hypersurface swept by planes of matrices of rank at most two. Hyperplanes and upper rank three are excluded, and a rank-four determinant quadratic forces the unique five-matrix form with diagonal blocks S and adj(S). Its matching opposite binary evaluation planes force exponential growth. Hence the AS lower bound is six, attained by the polynomial ring.",
+      "proof": "sections/rank_five_pencils.tex:thm:as-opposite-rank-sharp-six",
+      "verification": [
+        "computations/verify_rank_five_pencils.py"
+      ]
+    },
+    {
+      "id": "FINITE-POINT-SQUARE-CHART",
+      "status": "proved_with_reduced_ci_control",
+      "statement": "At rho six all finite edge point schemes have identity four-step shift; three consecutive finite edges already give length-twenty four-periodic sequences. On the finite branch, three ordered four-spaces in the finite Gorenstein coordinate algebra determine indexed isomorphism up to units and algebra isomorphism. Opposite square spaces agree after unit normalization. A reduced symmetric CI has an isolated normalized third-space solution for a fixed first window. An equivalent ratio search lies in P(D/k) of dimension eighteen: a ten-by-ten multiplication matrix has rank six, its kernel recovers the next coordinate space up to a unique unit scaling class. A second control uses a nonreduced length-twenty ring. On the reduced example the multiplication rank locus has distinct five-dimensional components from the two coordinate flags and a six-coordinate support, with tangent rank 13 at their test points. The transporter rejects the opposite-flag component generically; the support component has no genuine ratios.",
+      "proof": "sections/finite_point_chart.tex",
+      "verification": [
+        "computations/verify_finite_square_chart.py"
+      ]
+    },
+    {
+      "id": "FINITE-FIRST-WINDOW-RIGIDITY",
+      "status": "proof_and_exact_certificates",
+      "statement": "The complete projective square-root fiber at the symmetric twenty points consists of 2^19 reduced sign translates, including all possible degenerate candidates. The property persists on an open neighborhood. A general first relation space has no all-four-finite AS extension. With both projections rigid, any such AS extension has period dividing two, cubic wedge rank 20 and a unique invertible generator of the double alternation kernel.",
+      "proof": "sections/finite_window_rigidity.tex",
+      "verification": [
+        "computations/verify_finite_window_rigidity.py"
+      ]
+    },
+    {
+      "id": "MARKED-OPPOSITE-EIGHT",
+      "status": "proved_generic",
+      "statement": "The geometric generic opposite rank of the 44-dimensional reversible component is exactly eight. All twenty markings allow an orthogonal 3+3 splitting at its generic point. The commutator identity on ternary symmetric nets gives both kernels; two traceless nets construct the generic marked tensor modulo two orthogonal bases and a common scalar, and its fourteen-dimensional rational quotient is unirational.",
+      "proof": "sections/marked_opposite_rank.tex",
+      "verification": [
+        "computations/verify_marked_opposite_rank.py"
+      ]
+    },
+    {
+      "id": "SMOOTH-APOLAR-AS-COVERAGE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every bisymmetric adjacent-six/opposite-eight window with smooth apolar quartics is standard AS exactly when its first relation space avoids the Segre. All such AS windows are elliptic with unique ordered data. The proof covers both nontransverse tangent defects via polar cofactor derivatives, constant-rank pencils and the dimension bound 27 on the defect-one boundary. All opposite-rank-ten AS windows in the bisymmetric class are excluded, and rank nine requires a reducible opposite quadric on at least one side.",
+      "proof": "sections/marked_gram_smoothing.tex",
+      "verification": [
+        "computations/verify_smooth_apolar_defect.py",
+        "computations/verify_marked_opposite_rank.py"
+      ]
+    },
+    {
+      "id": "ALL-BISYMMETRIC-AS-CLOSURE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every bisymmetric standard AS tensor of adjacent rank six lies in the smooth elliptic pencil closure; opposite ranks nine and ten are excluded without any apolar or incidence hypothesis. At rank eight a single smooth apolar quartic suffices: standard AS iff there is neither a pure relation nor a two-dimensional kernel for any nonzero one-sided evaluation. In this case both curves are smooth and isomorphic. The lattice argument also works for specializations with a surviving smooth defining pencil before assuming constant opposite rank.",
+      "proof": "sections/marked_gram_smoothing.tex",
+      "verification": [
+        "computations/verify_smooth_apolar_defect.py",
+        "computations/verify_marked_opposite_rank.py"
+      ]
+    },
+    {
+      "id": "UNRESTRICTED-DOUBLET-DEFORMATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With no Klein grading imposed, the singly symmetric rank-ten locus is smooth at the rational regular sample and has a fourteen-dimensional unmarked family, geometrically generically AS, with trivial projective indexed stabilizer and minimal period four. At this and the rank-sixteen sample the unrestricted normal tangents have dimensions (5,2,4,4) by character and all primary obstructions vanish. The extra alternating direction maps the opposite kernel isomorphically to its cokernel.",
+      "proof": "sections/unrestricted_doublet_deformations.tex",
+      "verification": [
+        "computations/verify_unrestricted_doublet_deformations.py"
+      ]
+    },
+    {
+      "id": "SINGLE-CONFIGURATION-GENERIC-FINITENESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the fifteen-dimensional unmarked component, one projected twenty-point configuration determines generically finitely many windows, of even function-field degree by reversal. The embedded first-edge and first-configuration images have dimensions 45 and 30. All four normalized square roots are isolated and reduced at the full-rank sample. At the symmetric sample the even root has exact local length two, and the odd roots are reduced. The first projected configuration alone also has trivial generic projective stabilizer.",
+      "proof": "sections/single_configuration_projection.tex",
+      "verification": [
+        "computations/verify_single_configuration_projection.py"
+      ]
+    },
+    {
+      "id": "SINGLE-ZERO-SEVENTH-DEGREE-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the invertible two-doublet chart, a single identically zero determinant polynomial forces one of the four exceptional slopes. All 32 rational presentations there have first-row degree-seven dimension at least 128 instead of 120. Together with the simultaneous-zero result this removes every identically-zero polynomial case.",
+      "proof": "sections/single_zero_pairings.tex",
+      "verification": [
+        "computations/verify_single_zero_pairings.py"
+      ]
+    },
+    {
+      "id": "RAMIFICATION-POLARITY-AND-TROPE-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The companion of a marked ramification window is the projective polar map of its Kummer surface followed by an explicit symmetric polarity. It is an involution up to two-position shift. All sixteen trope conics are determined and no admissible window on them is standard AS.",
+      "proof": "sections/kummer_polar_completion.tex",
+      "verification": [
+        "computations/verify_kummer_polar.py"
+      ]
+    },
+    {
+      "id": "FOUR-EDGE-QUARTICS-RECOVER-LETTER-BLOCKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On marked neighborhoods of both a full-rank rational double root and a full-rank simple root, all four edge rank-two curves have geometrically integral components of degrees four and sixteen. The quartic span recovers the unordered two-letter blocks via a two-dimensional endomorphism algebra. The first edge recovers the unmarked invariant z+1/z.",
+      "proof": "sections/rank_two_block_recovery.tex",
+      "verification": [
+        "computations/verify_rank_two_block_recovery.py"
+      ]
+    },
+    {
+      "id": "THREE-UNMARKED-CHARACTER-FRAME-CANDIDATES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On both full-rank marked neighborhoods the two block determinant quadrics leave exactly three even-sign involutions per edge as character-frame candidates. A shared pair of axes fixes the neighboring choice, so at most three unlabeled decompositions survive around four positions.",
+      "proof": "sections/rank_two_block_recovery.tex",
+      "verification": [
+        "computations/verify_rank_two_block_recovery.py"
+      ]
+    },
+    {
+      "id": "FIXED-ELLIPTIC-CURVES-EIGHT-REGULAR-BRANCH-POINTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For all ordinary slopes the two flip-fixed lines give smooth elliptic double covers with the same explicit j-invariant and eight admissible ramification windows. On a common slope open containing (3,2) all eight are full-rank standard Koszul AS-regular. Twelve explicit simple-root sections fail in length four.",
+      "proof": "sections/fixed_line_elliptic_curves.tex",
+      "verification": [
+        "computations/verify_fixed_line_elliptic_curves.py",
+        "computations/verify_fixed_branch_regular.py"
+      ]
+    },
+    {
+      "id": "FIXED-EXCHANGE-ISOGENY-AND-QUARTIC-RANK-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On both fixed elliptic curves the actual two-position window shift is translation by nonzero two-torsion. A degree-two isogeny and explicit quotient equation reduce the length-four obstruction search. The twelve known generically distinct exclusions descend to six points. All 205 rational affine points on the indicated two split-prime charts have been tested at (3,2) mod 101.",
+      "proof": "sections/fixed_exchange_isogeny.tex",
+      "verification": [
+        "computations/verify_fixed_exchange_isogeny.py",
+        "computations/verify_fixed_quartic_ranks.py"
+      ]
+    },
+    {
+      "id": "GEOMETRIC-QUARTIC-DEFECT-AND-OPPOSITE-DETERMINANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At slopes (3,2), the entire geometric length-four defect on the two fixed elliptic curves consists of sixteen admissible points, eight modulo exchange. Four nonsplit points missed over F_101 extend to explicit opposite-determinant sections at every ordinary slope; they have opposite rank sixteen and dimensions at least 36,68 in lengths four and five at every start.",
+      "proof": "sections/fixed_geometric_quartic_locus.tex",
+      "verification": [
+        "computations/verify_fixed_geometric_quartic_locus.py",
+        "computations/verify_opposite_fixed_determinants.py"
+      ]
+    },
+    {
+      "id": "FIXED-QUINTIC-SLICE-NO-NEW-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At slopes (3,2), every admissible fixed-curve window passing the length-four test passes length five at every start. A 120-by-100 insertion matrix in each character tests the quintic dimension; the only remaining degree-eight candidate orbits in the geometric slice satisfy the expected ranks.",
+      "proof": "sections/fixed_quintic_locus.tex",
+      "verification": [
+        "computations/verify_fixed_quintic_locus.py"
+      ]
+    },
+    {
+      "id": "REGULARITY-OF-FIXED-COMPANIONS-AND-OCTIC-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At (3,2), both positive coordinate endpoints, the four conjugate companion sheets and the sixteen geometric points on the two residual degree-eight orbits are standard Koszul two-sided AS regular in all degrees, with opposite flattening rank 16. Endpoint and companion regularity persists over a common open of slopes containing (3,2).",
+      "proof": "sections/fixed_residual_regularity.tex",
+      "verification": [
+        "computations/verify_fixed_residual_regularity.py",
+        "computations/verify_fixed_branch_regular.py",
+        "computations/verify_fixed_quintic_locus.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-RANK-STRATA-AND-THE-RANK-FOURTEEN-ELLIPTIC-CURVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On both fixed curves at every ordinary slope, opposite rank is 16 on the negative curve and 16 minus two explicit quadric indicators on the positive curve. All rank-14 or rank-15 windows pass lengths four and five. Rank 14 occurs at exactly four points precisely when (lambda+1)^2(lambda*z+1)^2=16*lambda^2*z. Its two geometric components complete to elliptic curves of j-invariant 1728. All eight rank-15 points at (3,2), and all four rank-14 points at (36,-1/4), are standard Koszul two-sided AS regular in all degrees, with the same property on slope neighborhoods in the corresponding strata.",
+      "proof": "sections/fixed_opposite_rank_drop.tex",
+      "verification": [
+        "computations/verify_fixed_opposite_rank_drop.py",
+        "computations/verify_varying_opposite_rank.py",
+        "computations/verify_fixed_rank_fourteen.py"
+      ]
+    },
+    {
+      "id": "RANK-TWELVE-QUANTUM-LIMIT-AND-POLE-CONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All 32 points a=b=0 of the projective Pauli equations give one rank-twelve quantum polynomial indexed algebra of minimal period one. Every characteristic-zero ordinary rank-fifteen lift with val(y)<min(0,2 val(x)) is regular at every odd or equicharacteristic-zero valuation.",
+      "proof": "sections/rank_twelve_quantum_limit.tex",
+      "verification": [
+        "computations/verify_rank_twelve_quantum_limit.py"
+      ]
+    },
+    {
+      "id": "UNRESTRICTED-GOOD-REDUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All adjacent-rank-six characteristic-zero lifts of any standard regular residue window are regular in all degrees. Every odd-characteristic Walsh residue with three colors per side and rank-two signed squares is such a residue. One unrestricted 76-coordinate 53-adic ball gives a Zariski-dense set of algebraic closed regular windows on the fifteen-dimensional component, even at exact period four and trivial projective stabilizer.",
+      "proof": "sections/unrestricted_good_reduction.tex",
+      "verification": [
+        "computations/verify_unrestricted_good_reduction.py"
+      ]
+    },
+    {
+      "id": "FINITE-CUBIC-SEPARATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every finite four-edge Frobenius window of every opposite rank, the canonical four-step map on its length-twenty point scheme is the identity including all nilpotents. Each fixed closed point gives a nonzero three-by-three determinantal cubic separating the opposite local socle. At a reduced mark both opposite contractions are invertible between their three supports, and every relation uniquely removes a mixed point-coordinate letter.",
+      "proof": "sections/finite_cubic_separators.tex",
+      "verification": [
+        "computations/verify_finite_cubic_separators.py"
+      ]
+    },
+    {
+      "id": "MARKED-POINT-COMMUTATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At any reduced point of a finite Frobenius point graph, the entire four-tensor has a canonical traceless presentation by four triples of three-by-three matrices. Both adjacent rank-six conditions reduce to one commutator equation linear in two of the triples. All marked basis changes, the opposite rank and the common-plane condition at rank eight are explicit. The complete kernel of point evaluation has a three-letter presentation by eight cubic commutators per position, with no higher defining relations.",
+      "proof": "sections/marked_point_commutators.tex",
+      "verification": [
+        "computations/verify_marked_point_commutators.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-CURVE-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On every invariant smooth nondegenerate curve component the opposite two-point contraction has a finite flat rank-drop divisor of bidegree (2,2), with class the diagonal plus the inverse four-step graph twisted by the inverse polarization second difference on both factors. Small fixed loci force zero second difference in genus at least two; the bielliptic exceptional divisor and all elliptic translation cases are explicit. Elliptic quartic second differences are six-torsion. On every smooth septic the canonical four-step map is the bielliptic deck involution and the divisor is the nonzero two-torsion displacement on its elliptic quotient.",
+      "proof": "sections/opposite_curve_divisor.tex",
+      "verification": [
+        "computations/verify_opposite_curve_divisor.py"
+      ]
+    },
+    {
+      "id": "SPLIT-BINARY-CHARTS-AND-ALL-ONE-DIMENSIONAL-GRAPHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finish all reduced split auxiliary binary determinants, including the two-node and tacnodal cases and mixed Moebius transitions. The nodal chart forces a common pair of coordinates and a common involution line of secants; the tacnodal chart forces the singular coordinate to agree everywhere. All one-dimensional point-fiber graphs now have finite all-degree regularity and indexed-isomorphism atlases, including the residual twisted cubic with its nonreduced finite structure.",
+      "proof": "sections/split_binary_pencil_charts.tex",
+      "verification": [
+        "computations/verify_split_binary_pencil_charts.py"
+      ]
+    },
+    {
+      "id": "RANK-EIGHT-FINITE-POINT-BISYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every finite point window of opposite rank eight with at least one simple local component, a middle support of dimension three certifies regularity; otherwise the two opposite pairs are simultaneously symmetrizable and the existing bisymmetric finite all-degree test is necessary and sufficient. The proof includes dependent commutators, nondiagonalizable commuting planes, and both skew alternatives.",
+      "proof": "sections/rank_eight_finite_symmetry.tex",
+      "verification": [
+        "computations/verify_rank_eight_finite_symmetry.py"
+      ]
+    },
+    {
+      "id": "RANK-NINE-FINITE-POINT-ONE-OPPOSITE-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite rank-nine window with a simple local component and four-dimensional middle supports has at least one symmetric opposite pair. An irreducible four-plane in sl3 has at least three independent commutators. A rank-at-most-two generator of the remaining symmetric quadratic kernel certifies regularity. The open cases in this stratum reduce to rank-three or rank-four symmetric kernels.",
+      "proof": "sections/rank_nine_finite_symmetry.tex",
+      "verification": [
+        "computations/verify_rank_nine_finite_symmetry.py"
+      ]
+    },
+    {
+      "id": "BRANCH-CORRIDOR-DEGREE-CONSERVATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With no surface projection, each forward branch center gives a unique finite chain of birational rational curves ending at a backward branch center, bijectively in a four-period window. Every successor on its birth line has that center as unique predecessor. The Pluecker degrees give exact zeroth and first moment identities for forward and backward defects; in particular any branching forces a periodic point sequence passing through a forward center.",
+      "proof": "sections/finite_branch_corridors.tex",
+      "verification": [
+        "computations/verify_branch_corridor_degree.py"
+      ]
+    },
+    {
+      "id": "COMMON-MARKED-TRIPLE-UNBOUNDED-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At any simple finite point with full middle supports, one common marked triple span forces an opposite symmetry without assuming a bound on the opposite rank. The other span has dimension at most five. For distinct spans and bracket rank two it is exactly five, from complementary two-planes in a symplectic four-space. In particular no rank above ten has a common triple span at such a mark.",
+      "proof": "sections/marked_common_triple_symmetry.tex",
+      "verification": [
+        "computations/verify_marked_common_triple_symmetry.py"
+      ]
+    },
+    {
+      "id": "MARKED-TWO-COMMUTATOR-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a simple finite mark with full middle supports and common triple of cross-bracket rank two, the two commutators admit an invertible pencil member. A Sylvester equation reconstructs the common triple in terms of the pencil and three scalar parameters, subject to cyclicity and a trace condition.",
+      "proof": "sections/marked_two_commutators.tex",
+      "verification": [
+        "computations/verify_marked_two_commutators.py"
+      ]
+    },
+    {
+      "id": "FINITE-NONREDUCED-MARKED-PROJECTION-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In finite windows of opposite rank eight the two opposite marked slices have the same four-dimensional image at every point, including nonreduced components. A common-kernel line test on the other points and on marked tangent directions forces the induced identification to give an opposite symmetry on the whole scheme. Passing on both sides certifies the finite all-degree AS test without a simple point. Smooth determinantal cubics suffice on either side.",
+      "proof": "sections/finite_marked_projection_symmetry.tex",
+      "verification": [
+        "computations/verify_finite_marked_projection.py"
+      ]
+    },
+    {
+      "id": "FINITE-MARKED-SECANT-PENCIL-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At an aligned finite mark the rank-one scheme in its four-dimensional matrix span has length at most four if finite. For length at most two the unique possible exceptional secant is rigid over Artin bases; at a curvilinear mark, or an embedding-dimension-two mark passing the tangent test, the induced map gives a scheme-wide opposite symmetry even with exceptional points elsewhere. A nonzero adjacent coordinate word has scheme support of length at least six.",
+      "proof": "sections/finite_marked_secant_pencil.tex",
+      "verification": [
+        "computations/verify_finite_marked_secants.py"
+      ]
+    },
+    {
+      "id": "FINITE-TANGENT-AND-THREE-REDUCED-SECANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All aligned finite marks with finite rank-one section of length at most two now force opposite symmetry, including planar local marks tangent to the exceptional secant. A curvilinear or simple mark with three distinct rank-one points also forces it, by separation on three noncoplanar lines.",
+      "proof": "sections/finite_marked_tangent_secants.tex",
+      "verification": [
+        "computations/verify_finite_tangent_secants.py"
+      ]
+    },
+    {
+      "id": "FINITE-MARKED-POSITIVE-RANK-ONE-RULING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every positive-dimensional rank-one section of an aligned finite mark is a single reduced Segre ruling. Its unique common-kernel pencil has one fixed kernel direction over every Artin base. This forces opposite symmetry even at planar, nonreduced marks with exceptional tangent direction.",
+      "proof": "sections/finite_marked_ruling_pencil.tex",
+      "verification": [
+        "computations/verify_finite_ruling_pencil.py"
+      ]
+    },
+    {
+      "id": "FINITE-MARKED-ARTIN-SECANTS-TRACE-MODEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For an aligned finite slice with a length-three Gorenstein rank-one scheme, any simple or curvilinear mark forces opposite symmetry, including doubled and tripled directions. Every length-four rank-one section is Gorenstein and its algebra determines the entire slice as the trace multiplication form on its trace hyperplane.",
+      "proof": "sections/finite_marked_artin_secants.tex",
+      "verification": [
+        "computations/verify_finite_marked_artin_secants.py"
+      ]
+    },
+    {
+      "id": "FINITE-MARKED-SQUARE-ZERO-TRIPLE-PLANAR-COFACTORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The non-Gorenstein length-three rank-one slice has a two-by-two congruence normal form. For a simple or curvilinear mark its canonical length-six plane complete intersection forces opposite symmetry: otherwise all cofactors of a generically invertible plane matrix would be proportional. This covers all length-three slices at such marks.",
+      "proof": "sections/finite_marked_planar_triple.tex",
+      "verification": [
+        "computations/verify_finite_marked_planar_triple.py"
+      ]
+    },
+    {
+      "id": "FINITE-OPPOSITE-COORDINATE-PRODUCT-GAP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For all finite Frobenius windows an opposite coordinate product has dimension exactly ten or sixteen. Any single mixed bilinear equation forces the two-step identification and opposite tensor symmetry. The criterion is independent of marks, opposite tensor rank and AS regularity and applies to arbitrary nonreduced point schemes.",
+      "proof": "sections/finite_opposite_product_gap.tex",
+      "verification": [
+        "computations/verify_finite_opposite_product_gap.py"
+      ]
+    },
+    {
+      "id": "FINITE-MARKED-TETRAHEDRAL-OFFDIAGONAL-PRODUCTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a reduced tetrahedral rank-one section at a simple or curvilinear finite mark, all six off-diagonal products in the two opposite coordinate systems coincide after a single unit normalization. Without opposite symmetry, their six alternating differences have disjoint supports of length one or two on the corresponding pairs of lines. The four diagonal corrections are quadratic and at least three are nonzero.",
+      "proof": "sections/finite_marked_tetrahedral_products.tex",
+      "verification": [
+        "computations/verify_finite_tetrahedral_products.py"
+      ]
+    },
+    {
+      "id": "PURE-FREE-BRANCH-OPPOSITE-PHASES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Pure-relation-free branching without a surface or a two-line corridor, in particular at opposite ranks 9 through 11, has exactly one forward and one backward center in each of two opposite positions. The only possible pairs of corridor lengths are (3,3),(3,7),(5,5). The degree-ten determinantal tangent obstruction excludes adjacent or isolated occupied positions.",
+      "proof": "sections/branch_centers_opposite_phases.tex",
+      "verification": [
+        "computations/verify_branch_opposite_phases.py"
+      ]
+    },
+    {
+      "id": "PURE-FREE-BRANCH-RANK-ELEVEN-FLOOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Pure-relation-free branching without surfaces requires opposite rank at least eleven. Opposite forward and backward centers have successor and predecessor lines meeting at one point. Their marked row spaces meet in one rank-one matrix; at rank eleven their sum is the full perpendicular of the crossing point and the resulting quotient bundle has splitting (2,1,1).",
+      "proof": "sections/branch_rank_eleven_floor.tex",
+      "verification": [
+        "computations/verify_branch_rank_eleven_floor.py"
+      ]
+    },
+    {
+      "id": "RANK-EIGHT-BRANCH-MIDDLE-TWO-DETECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any branching window of opposite rank eight without surface projections has a forward or backward center with a two-dimensional middle support, even with pure relations. At rank nine, in the absence of such a center, every center has middle support three and the general point of its fiber line has middle support four. The primitive kernel degree bounds the loss in middle rank by local elementary divisors.",
+      "proof": "sections/branch_middle_defect_bound.tex",
+      "verification": [
+        "computations/verify_branch_middle_defect_bound.py"
+      ]
+    },
+    {
+      "id": "BRANCH-RANK-ONE-RESIDUAL-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the general successor of a curve-only branching center of middle support a has middle support four, the opposite rank is at least a+6. Two-line corridors require opposite rank at least nine. At opposite rank eight all centers have middle support two or four, and at most one forward center and one backward center occur per phase. Every forward center of middle support four has a preceding forward center of middle support two whose opposite annihilator is its successor line.",
+      "proof": "sections/branch_rank_one_residual.tex",
+      "verification": [
+        "computations/verify_branch_rank_one_residual.py"
+      ]
+    },
+    {
+      "id": "RANK-EIGHT-CURVE-BRANCH-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In a standard regular window of opposite rank eight with all projections at most one-dimensional, every fiber of each edge projection is empty or a point, including windows with pure relations. The last hypothetical configuration requires a three-dimensional annihilator of a space of biquadratics to contain a third-order jet and a decomposable tensor with a different right factor.",
+      "proof": "sections/rank_eight_branch_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_eight_branch_exclusion.py"
+      ]
+    },
+    {
+      "id": "FINITE-TETRAHEDRAL-KERNEL-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A common marked slice with four reduced rank-one vertices forces opposite symmetry on its row and column coordinate positions whenever the mark has tangent dimension at most one, even if all local factors are nonreduced. The projected kernel cross product is supported on at most four socles, and cubic separation and the absence of pure relations exclude every nonsymmetric case.",
+      "proof": "sections/finite_tetrahedral_kernel_symmetry.tex",
+      "verification": [
+        "computations/verify_finite_tetrahedral_kernel_symmetry.py"
+      ]
+    },
+    {
+      "id": "FINITE-ARTIN-LENGTH-FOUR-KERNEL-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every length-four rank-one common slice at a mark of tangent dimension at most one forces symmetry on its kernel-coordinate parity, for all length-four Gorenstein Artin types. Hence at opposite rank eight a finite window with such a mark either has an all-degree regular ternary contraction or is at least one-sided symmetric. The existing one-sided symmetric criterion therefore decides all-degree regularity throughout this stratum.",
+      "proof": "sections/finite_artin_kernel_symmetry.tex",
+      "verification": [
+        "computations/verify_finite_artin_kernel_symmetry.py"
+      ]
+    },
+    {
+      "id": "FINITE-RANK-EIGHT-STRETCHED-PLANAR-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At opposite rank eight all-degree regularity is decidable for finite Frobenius windows with a planar mark whose maximal ideal has principal square. Thus the untested finite stratum has at most three closed points, each a nonstretched planar Gorenstein local ring of length at least six. The proof handles both types of length-three slices and all length-four slices at the mark.",
+      "proof": "sections/finite_stretched_planar_marks.tex",
+      "verification": [
+        "computations/verify_finite_stretched_planar_marks.py"
+      ]
+    },
+    {
+      "id": "FINITE-RANK-EIGHT-TWO-SUPPORT-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The finite rank-eight all-degree regularity test covers a local factor of length six and therefore all windows on three or more closed points. Length-three rank-one slices give symmetry at arbitrary planar Cartier marks on an ordinary node or cusp. In any finite Frobenius window each coordinate line meets the point scheme in length at most three, without assuming a rank or reducedness.",
+      "proof": "sections/finite_nodal_cuspidal_marks.tex",
+      "verification": [
+        "computations/verify_finite_nodal_cuspidal_marks.py"
+      ]
+    },
+    {
+      "id": "FINITE-SPLIT-SEPARATOR-SLICES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A repeated linear factor in a finite cubic separator forces the alternating three-by-three space plus one symmetric rank-one matrix, with separator h times s squared. Three distinct plane factors force a short or positive-dimensional rank-one slice. At a single supporting point every length-four marked slice now gives opposite kernel symmetry even for arbitrary planar local rings. At two points the length-four curvilinear kernel discrepancy is excluded.",
+      "proof": "sections/finite_split_separator_slices.tex",
+      "verification": [
+        "computations/verify_finite_split_separator_slices.py"
+      ]
+    },
+    {
+      "id": "FINITE-PLANE-SEVEN-TWO-SUPPORT-TANGENCY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A plane meets any coordinate of a finite window in length at most seven. At opposite rank eight tangent incidence between two planar points is equivalent on opposite coordinates and cannot go in both directions at one position. In an untested two-support length-four slice the nonsymmetric kernel discrepancy must be supported at the mark itself and has length three curvilinear or length four of type (1,2,1), with a repeated-plane separator there.",
+      "proof": "sections/finite_plane_sections_and_tangent_incidence.tex",
+      "verification": [
+        "computations/verify_finite_plane_sections.py"
+      ]
+    },
+    {
+      "id": "FINITE-HIGH-ORDER-COMMON-OCTAD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If an untested finite rank-eight planar window has no local equations through degree three, it has a single support and a common length-eight subscheme on which all four coordinates are projectively identified. Each embedding is a complete intersection of three quadrics. Its ideal is the annihilator of the square of every tangent-plane equation. Consecutive tangent planes cut length six and each tangent plane cuts length seven.",
+      "proof": "sections/finite_high_order_common_octad.tex",
+      "verification": [
+        "computations/verify_finite_high_order_octad.py"
+      ]
+    },
+    {
+      "id": "FINITE-COMMON-NET-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A four-tensor whose four diagonal edge restrictions belong to the same complete-intersection net of quadrics splits into a bisymmetric tensor and a four-form. In the high-order finite rank-eight residual branch the common octad aligns the positions, and the common irreducible quadric forces the symmetric opposite block to have rank at least three. The four-form must vanish, contradicting the required nonsymmetric marked slice. Thus every still undecided planar mark has an equation of order two or three.",
+      "proof": "sections/finite_common_net_symmetry.tex",
+      "verification": [
+        "computations/verify_finite_common_net_symmetry.py"
+      ]
+    },
+    {
+      "id": "FINITE-RANK-EIGHT-ALL-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every standard finite Frobenius window with finite edges and opposite rank eight has a finite all-degree Koszul and two-sided AS regularity decision. Middle support three certifies regularity. Otherwise one parity is symmetric, so the low-rank symmetric-kernel test and the bisymmetric finite test decide every candidate, including one- and two-support nonreduced schemes. The new argument applies once to the blowup of a multiplicity-two or -three plane carrier, including nonreduced carriers.",
+      "proof": "sections/finite_rank_eight_all_marks.tex",
+      "verification": [
+        "computations/verify_finite_carrier_blowup.py"
+      ]
+    },
+    {
+      "id": "FINITE-RANK-NINE-ALL-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite-edge rank nine is regular exactly at a point of middle support three. In the single high-order chart a nonzero four-form requires opposite rank at least twelve. Together with surface and curve-graph coverage and branching exclusions, all windows through opposite rank eight have finite all-degree regularity and indexed-isomorphism tests. The sole residual rank-nine type has a pure relation and curve-only branching.",
+      "proof": "sections/finite_rank_nine_all_marks.tex",
+      "verification": [
+        "computations/verify_finite_rank_nine_marks.py"
+      ]
+    },
+    {
+      "id": "BRANCH-BINARY-CENTER-PAIRING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At every opposite rank a forward branching center of middle support two has a unique paired backward center in the preceding phase. Their binary support planes coincide and their two corresponding lines have generic middle support three. No other moving component in a finite branching corridor has generic middle support three: paired moving opposite annihilators would propagate backward past the starting center. At rank nine all centers have middle support two or three. Any consecutive string of nonlinear components contains at most one nonplanar curve; all planar components have degree at most three.",
+      "proof": "sections/branch_binary_center_pairing.tex",
+      "verification": [
+        "computations/verify_branch_binary_center_pairing.py"
+      ]
+    },
+    {
+      "id": "RANK-NINE-BRANCH-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At opposite rank nine no curve-only branching is possible in a standard regular window, including windows with pure relations. A ternary center forces its second component to be a conic whose plane equation ends a pure relation. A binary center cannot have a forward center in the preceding phase. Ternary centers would then exist in all phases in both directions and force consecutive pure relations. Binary centers alone require adjacent nonplanar cubics, also impossible. This completes finite all-degree regularity and indexed-isomorphism recognition for every window of opposite rank at most nine.",
+      "proof": "sections/rank_nine_branch_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_nine_ternary_pencils.py"
+      ]
+    },
+    {
+      "id": "FINITE-HIGH-ORDER-HALF-TURN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In any finite-edge standard Frobenius window of full middle support, one planar local complete intersection whose two equations have order at least four forces bisymmetry at every opposite rank, whether or not residual support is present. Off the mark, linkage in two common unit coordinates identifies the same octad. Its net gives a half-turn on the point scheme, trivial on the entire large local factor by characteristic-zero tangent rigidity and hence globally by the support bound on adjacent words. Such windows cannot be regular at opposite rank above eight.",
+      "proof": "sections/finite_high_order_half_turn.tex",
+      "verification": [
+        "computations/verify_finite_high_order_half_turn.py"
+      ]
+    },
+    {
+      "id": "FINITE-FIVE-SPACE-SECANT-STRESSES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For any full-middle-support reduced finite twenty-point graph, two different marked four-spaces spanning a five-space force its Segre intersection to be positive-dimensional. A finite six-point intersection would have to supply at least thirteen secants. The square-coordinate dependency codes on those labeled secants recover the two hyperplanes up to a change on the missing edges, contradicting the distinct intersections even with two omitted pairs. A single quartic slice at a curvilinear mark already forces kernel-side symmetry without a common slice. Hence a spanning integral rank-one curve in the five-space forces symmetry.",
+      "proof": "sections/finite_marked_five_space_secants.tex",
+      "verification": [
+        "computations/verify_five_space_secant_stresses.py"
+      ]
+    },
+    {
+      "id": "FINITE-FIVE-SPACE-CONIC-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a reduced twenty-point finite window with full middle support, different marked four-spaces spanning a five-space force an opposite symmetry. A ruling cannot supply thirteen common-kernel pencils. For a plane conic the off-plane rank-one points and transverse contacts are controlled by one binary quadric. Projecting from its at most two distinguished points gives three independent opposite words supported on at most two points. The identically zero quadric yields a second conic or a symmetric matrix space. Consequently reduced finite rank ten has an opposite symmetry and reduced finite rank eleven is impossible under full middle support.",
+      "proof": "sections/finite_five_space_rank_one_curves.tex",
+      "verification": [
+        "computations/verify_five_space_conic_quotients.py"
+      ]
+    },
+    {
+      "id": "BRANCH-RANK-TEN-CUBIC-AFTER-CENTER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At rank ten, a four-middle-support branching center followed by a twisted cubic has exactly two forms for the restriction to its first line and second cubic, and forces a forward center on that cubic. The third curve has degree at most four. If nonplanar, it lies on a smooth quadric with projection degrees 1 and d3-1 and is followed by a moving plane curve through whose plane the original center passes, of degree at least d3-1. This excludes every (1,3,3,1) corridor with twisted cubic inner curves and either endpoint of full middle support.",
+      "proof": "sections/rank_ten_cubic_after_center.tex",
+      "verification": [
+        "computations/verify_rank_ten_cubic_after_center.py"
+      ]
+    },
+    {
+      "id": "BRANCH-RANK-TEN-CONIC-AFTER-CENTER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At rank ten a four-support center followed by a second conic forces its unique first-line forward center to be ternary of singular pencil type. Its third curve and next position are planar; a cubic third curve has a backward center at its double point. Independently of rank, a singular ternary center identifies projected coordinates on the next pair. After a twisted cubic its third degree is between two and four (at most three if the projection center lies on the cubic), by the length-one bound for paths returning to their fixed start.",
+      "proof": "sections/rank_ten_conic_after_center.tex",
+      "verification": [
+        "computations/verify_rank_ten_conic_after_center.py"
+      ]
+    },
+    {
+      "id": "BRANCH-RANK-TEN-FLAT-KERNEL-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At rank ten a four-support forward center with a twisted cubic second curve reaches a center on that cubic whose successor line is the flat limit of the general pencil kernels and whose own second curve is a conic. The original third curve is a line or conic, a conic is followed by a line, and the second normal form forces a third line. Thus every four-support center reaches a ternary center within three edges, even in a terminal recurrent class.",
+      "proof": "sections/rank_ten_flat_kernel_lines.tex",
+      "verification": [
+        "computations/verify_rank_ten_flat_kernel_lines.py"
+      ]
+    },
+    {
+      "id": "BRANCH-RANK-TEN-CUBIC-KERNEL-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every full-middle-support branching center at rank ten has a second conic, never a twisted cubic. On either ruled kernel surface the true edge scheme is a divisor of bidegree (4,1). Frobenius orthogonality lifts a successor over each generic local factor including its multiplicity. The remaining successor minors have first bidegree at most three, hence vanish identically and would give a surface projection. Such a center is immediately followed on its first line by a singular ternary center.",
+      "proof": "sections/rank_ten_cubic_kernel_divisor.tex",
+      "verification": [
+        "computations/verify_rank_ten_cubic_kernel_divisor.py"
+      ]
+    },
+    {
+      "id": "BRANCH-RANK-TEN-QUINTIC-CENTERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every rank-ten standard regular window with all point projections of dimension at most one is unbranched. The cyclic regular ternary cubic option contradicts the square factor in its quintic deficit. In the all-conic configuration each phase has one forward and one backward center, and every corridor begins and ends with (1,2,1). A singular ternary center then annihilates its opposite forward center: its projected second conic and third line identify that point by its unique predecessor. The adjacent three-dimensional evaluation kernel forces the preceding center to have middle support at most two, already excluded. All remaining rank-ten recognition gaps therefore have four finite edges.",
+      "proof": "sections/rank_ten_quintic_centers.tex",
+      "verification": [
+        "computations/verify_rank_ten_quintic_centers.py"
+      ]
+    },
+    {
+      "id": "FINITE-ONE-DOUBLE-FIVE-SPACE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a finite window of full middle support with eighteen simple points and one double point, opposite rank ten forces an opposite symmetry and rank eleven is impossible. Weighted residual pencils exclude rulings; a conic with an embedded tangent cannot supply twelve distinct pencils, while two detached nodes give symmetry even over dual numbers. For a reduced six-node section the thirteen edge stresses force coincidence at the unique double point. Re-marking there combines nine simple marks in one parity into a common four-space.",
+      "proof": "sections/finite_one_double_five_space.tex",
+      "verification": [
+        "computations/verify_one_double_secant_bounds.py"
+      ]
+    },
+    {
+      "id": "FINITE-CURVILINEAR-PENCILS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a simple five-space mark of any curvilinear finite graph with full middle support, projected evaluation valuations exclude every ruling. Six reduced nodes force a secant collision at a nonsimple graph point, and a conic with two detached reduced nodes forces symmetry. For seventeen simple points and one curvilinear triple point, opposite rank ten forces symmetry and rank eleven is impossible.",
+      "proof": "sections/finite_curvilinear_pencils.tex",
+      "verification": [
+        "computations/verify_curvilinear_pencils.py"
+      ]
+    },
+    {
+      "id": "FINITE-EIGHTEEN-SITES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A finite full-middle-support graph on at least eighteen geometric sites forces opposite symmetry at opposite rank ten and excludes rank eleven. For two double points, two first jets in a confluent six-node square configuration force a forbidden secant equality. Each conic with an embedded node puts the simple mark on the fixed line through both double points, leaving at most one exceptional mark per parity. In a reduced six-node slice every nonsimple graph point has proportional contractions.",
+      "proof": "sections/finite_two_double_five_space.tex",
+      "verification": [
+        "computations/verify_confluent_secant_squares.py"
+      ]
+    },
+    {
+      "id": "MARKED-THREE-COMMUTATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the marked one-sided symmetric finite branch with symmetric nets spanning a four-space, the determinant of the prescribed commutator is the product of the linear commutator of their common plane and the conic of their trace normal. It vanishes identically exactly when the common plane commutes. For three independent target brackets and either four- or five-dimensional sum, every irreducible realizing triple is reconstructed on sixteen cyclic charts from one traceless matrix satisfying two linear and two quadratic trace equations and linear consistency conditions.",
+      "proof": "sections/marked_three_commutators.tex",
+      "verification": [
+        "computations/verify_mixed_commutator_discriminant.py"
+      ]
+    },
+    {
+      "id": "FINITE-SEVENTEEN-SITES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite curvilinear graphs on seventeen sites with full middle support force symmetry at opposite rank ten. Rank eleven is excluded there as well: four shared finite marks force all three double points into a common plane, leaving no room for any opposite exceptional mark. An embedded conic pencil charges the double weight of a fixed kernel line, forcing each exceptional mark onto the secant of a length-two scheme supported on nonsimple graph points. At a confluent six-node slice the relative first-jet speed on both hyperplane cuts is identical.",
+      "proof": "sections/finite_seventeen_site_pencils.tex",
+      "verification": [
+        "computations/verify_seventeen_site_pencils.py"
+      ]
+    },
+    {
+      "id": "FINITE-SEVENTEEN-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On every finite full-middle-support graph with at least seventeen geometric sites, opposite rank ten forces an opposite symmetry and rank eleven is impossible. At a planar Gorenstein length-four site, embedded conic pencils select one of two isotropic tangent directions. The only loss in the projected ruling bound is a socle contact, which produces rulings with the same tangent-plane factor in both re-marked four-spaces; the two-space incidence count then excludes it globally.",
+      "proof": "sections/finite_planar_four_seventeen.tex",
+      "verification": [
+        "computations/verify_planar_four_pencils.py"
+      ]
+    },
+    {
+      "id": "MARKED-NO-THREE-BRACKET-COMPRESSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Three independent commutators of an irreducible traceless three-plane of 3-by-3 matrices cannot all send one fixed plane to one fixed line. Both the transverse and incident line cases force reducibility or a common self-adjoint form with only two independent compressed skew brackets. In every marked one-sided symmetric finite branch with unequal symmetric nets and three independent brackets the cubic determinant is nonzero. In particular the common plane of two symmetric nets with four-dimensional sum cannot commute.",
+      "proof": "sections/marked_commuting_intersection.tex",
+      "verification": [
+        "computations/verify_rank_one_commutator_compression.py"
+      ]
+    },
+    {
+      "id": "MARKED-BRACKET-PENCIL-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a pencil containing an invertible prescribed commutator, the four-coefficient linear reconstruction has rank three or four. A singular defect direction is a multiple determinantal root. All invertible defect directions give line components of an explicit conic of the target three-space and admit an exact square-root and affine-line reconstruction using two Sylvester inverses, including nondiagonalizable matrices.",
+      "proof": "sections/marked_bracket_pencil_rank.tex",
+      "verification": [
+        "computations/verify_bracket_pencil_rank.py"
+      ]
+    },
+    {
+      "id": "MARKED-PERSISTENT-BRACKET-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The linear reconstruction has full rank four in a general direction except exactly for one explicit transverse block form with a nonsymmetric invertible two-by-two matrix. This form has a triple-line determinant and a square-zero planar triple rank-one slice. It cannot occur in any finite window of the unequal symmetric-net branch. A length-four Veronese section in a triple line forces a common eigenvector and hence an entire line over one adjacent point. The generic-direction linear reconstruction therefore always has full rank in this finite branch. A nine-word determinant equals minus the cube of the original commutator determinant.",
+      "proof": "sections/marked_persistent_bracket_defect.tex",
+      "verification": [
+        "computations/verify_persistent_bracket_defect.py"
+      ]
+    },
+    {
+      "id": "MARKED-PRESCRIBED-DISCRIMINANT-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every prescribed projective trace normal N and line ell, including every nilpotent/Jordan type and repeated or tangent factor, there is a nineteen-dimensional irreducible marked chart whose geometric generic window is finite, opposite rank ten, quadratic Koszul and left/right AS regular, and whose mixed discriminant is ell times v-transpose N v. Its indexed-class image has dimension nine minus the projective orthogonal stabilizer dimension of the pair; varying the pair gives dimension twelve. The proof uses an etale commutator inverse, three exact exceptional finite mixed windows, and all internal degrees of the relative bar complex.",
+      "proof": "sections/marked_prescribed_discriminant_as.tex",
+      "verification": [
+        "computations/verify_prescribed_discriminant_seeds.py"
+      ]
+    },
+    {
+      "id": "MARKED-SEMISIMPLE-DISCRIMINANT-PERIOD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every semisimple trace normal and every prescribed line, the geometric generic all-degree regular rank-ten family constructed at the split mixed seed has minimal shift period four and trivial projective indexed automorphism group, also after forgetting the marking. This includes repeated eigenvalues and nontransverse line sections. Its two even configurations are projectively inequivalent by first-order obstructions to all unmarked projectivities.",
+      "proof": "sections/marked_semisimple_period.tex",
+      "verification": [
+        "computations/verify_semisimple_period_obstruction.py"
+      ]
+    },
+    {
+      "id": "MARKED-MIXED-COMPONENT-SMOOTHING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All finite mixed marked windows with the symmetric net at G and the skew net at Q, as well as the prescribed-discriminant constructions for every Jordan type, lie in the previously identified fifteen-dimensional component. A single nested chain of marked image closures has dimensions fourteen, twelve, eight and generic periods four, four, two. The rank-one determinantal cone of two by three matrices describes the marked local incidence. An explicit transverse polynomial family has all-degree AS iff (t^2+3)(3t^2+1) is nonzero, including the two rank-fourteen fibers where Walsh normalization degenerates.",
+      "proof": "sections/marked_mixed_component.tex",
+      "verification": [
+        "computations/verify_mixed_component_smoothing.py"
+      ]
+    },
+    {
+      "id": "MARKED-MIXED-CURVE-ISOMORPHISMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire transverse AS curve has unmarked indexed parameter x=t^2, excluding precisely -3 and -1/3. Its minimal period is one precisely at x=1 and x=-1, and two elsewhere. Every regular rank-sixteen point except x=1 has projective automorphism group of order 48. The rank-fourteen period-one point is a nonclosed tensor orbit outside all Walsh presentations; its central-generator graded form specializes to the regular rank-twelve quantum window. Trace contractions of the inverse opposite cut reconstruct the coordinate axes throughout the nonexceptional rank-sixteen locus.",
+      "proof": "sections/marked_mixed_curve_isomorphisms.tex",
+      "verification": [
+        "computations/verify_mixed_curve_axes.py"
+      ]
+    },
+    {
+      "id": "MARKED-CUBIC-LINEAR-SYSTEM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every cubic through the harmonic pencil base of any finite mixed seed with independent brackets, a geometric-generic all-degree AS finite rank-ten deformation realizes that exact projective cubic. Every planar cubic up to projectivity occurs, including every smooth j-invariant. Through the split tetrahedron the class image for each fixed cubic has dimension six, trivial generic projective automorphisms and generic minimum period four. For a smooth such cubic E the full scheme of complementary three-planes with determinant proportional to its equation is the elliptic normal quintic Pic^2(E), with exactly five specified zero-determinant planes.",
+      "proof": "sections/marked_cubic_linear_system.tex",
+      "verification": [
+        "computations/verify_mixed_cubic_pencil.py"
+      ]
+    },
+    {
+      "id": "MARKED-COMPANION-PLANE-RECONSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every irreducible symmetric three-plane with independent self-brackets, all complementary three-planes of each prescribed cubic are reconstructed by two scalar equations and linear algebra, including singular/reducible cubics and nonreduced harmonic base schemes. The zero center is scheme-theoretically the distinguished plane plus that length-four base. Every smooth prescribed cubic, even through nonreduced base, is itself the complete elliptic quintic of possible planes.",
+      "proof": "sections/marked_companion_plane_reconstruction.tex",
+      "verification": [
+        "computations/verify_companion_plane_reconstruction.py"
+      ]
+    },
+    {
+      "id": "MARKED-FIXED-METRIC-ELLIPTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a smooth plane cubic in a fixed trace metric the exact obstruction to a finite independent-bracket mixed seed is membership of the inverse metric in one of the three other square-root Veronese surfaces of the elliptic normal sextic. Outside the exception a two-dimensional family of apolar reduced frames yields an eight-dimensional indexed-class image of finite rank-ten geometric-generic AS windows with that precise cubic. Inside the exception every apolar length-four divisor contains a length-three divisor giving a commuting plane, even with nonreduced support. A smooth exceptional cubic with nonsingular metric is computed explicitly.",
+      "proof": "sections/marked_fixed_metric_elliptic.tex",
+      "verification": [
+        "computations/verify_fixed_metric_elliptic_exception.py"
+      ]
+    },
+    {
+      "id": "MARKED-COMMUTING-PLANE-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For an irreducible symmetric first net with dependent self-brackets, every smooth prescribed cubic through its harmonic base has a complete rational conic of complementary symmetric planes. Its open nonzero fibers omit two distinct points or a single double boundary, depending on whether the residual point is detached from or attached to the apolar commuting triple. Together with the elliptic quintic for independent self-brackets, this handles the complementary-plane step for every irreducible first net over smooth cubics, including the fixed-metric exceptions.",
+      "proof": "sections/marked_commuting_plane_fibers.tex",
+      "verification": [
+        "computations/verify_commuting_plane_fibers.py"
+      ]
+    },
+    {
+      "id": "MARKED-ELLIPTIC-COMMUTATOR-DOUBLING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All ordered traceless triples with smooth commutator determinant are recovered through a six-dimensional linear space over auxiliary determinantal representations of the same cubic. The nonsingular symmetrizer locus is nonempty exactly away from two-torsion, and the class of the actual commutator representation is minus twice the auxiliary class in Pic^0. Thus every smooth target up to independent left and right bases has exactly four auxiliary classes, including the fixed-metric exceptional cubics. Actual bases follow by linear comparisons; special-fiber AS is a separate condition.",
+      "proof": "sections/marked_elliptic_commutator_doubling.tex",
+      "verification": [
+        "computations/verify_moore_commutator_doubling.py"
+      ]
+    },
+    {
+      "id": "MARKED-FIXED-COMMUTATOR-ADJUGATE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The exact inverse of the three-commutator map on every fixed ordered traceless target with smooth determinant is four symmetric 3x3 adjugate equations. Each admits two, zero or a smooth affine quadric of solutions; at most one of the four can degenerate because the four square-root Veronese surfaces contain the same elliptic normal sextic of rank-one multipliers. Thus the full ordered fibers are eight points, six points, or six isolated points plus a two-dimensional quadric, all realized. In particular the dominant map sl3^3 to sl3^3 has generic degree eight.",
+      "proof": "sections/marked_fixed_commutator_adjugate.tex",
+      "verification": [
+        "computations/verify_fixed_commutator_adjugate.py"
+      ]
+    },
+    {
+      "id": "MARKED-SMOOTH-DISCRIMINANT-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire normalized one-sided marked solution locus with smooth determinant, including every inverse commutator sheet, is irreducible of dimension 27, with indexed class image dimension fourteen in the known fifteen-dimensional component. For each fixed nonexceptional metric-cubic pair all lifts form one irreducible eighteen-dimensional presentation locus, including the commuting special nets, and its generic window is AS. For a fixed exceptional pair there are exactly four irreducible eighteen-dimensional presentation components labeled by order-four auxiliary classes. Regularity on those fixed exceptional components remains to be decided.",
+      "proof": "sections/marked_smooth_discriminant_components.tex",
+      "verification": [
+        "computations/verify_fixed_commutator_adjugate.py"
+      ]
+    },
+    {
+      "id": "MARKED-SINGULAR-INTEGRAL-COMMUTATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every ordered traceless target whose determinant is an integral singular plane cubic, the three-commutator fiber is empty at a nonfree singularity. At a locally free node it consists of four points, two points, or two points plus a smooth affine quadric. At a locally free cusp it consists of two points, the empty set, or a smooth affine quadric. All alternatives occur for every locally free representation class. Explicit adjugate inverses use negative doubling in the generalized Jacobian.",
+      "proof": "sections/marked_singular_integral_commutators.tex",
+      "verification": [
+        "computations/verify_singular_integral_commutators.py"
+      ]
+    },
+    {
+      "id": "MARKED-TRANSVERSE-CONIC-COMMUTATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every reduced determinant the auxiliary symmetrizer solution dimension is six plus the number of simple tensors in its annihilator. For a transverse line and smooth conic all ordered commutator lifts are reconstructed: the balanced free auxiliary contributes explicit adjugate sheets; every other actual lift has a distinguished scalar-plus-rank-one generator recovered from at most two compression pairs and four-variable matrix-rank strata. A generic balanced target has four isolated lifts and two affine conics isomorphic to the multiplicative group.",
+      "proof": "sections/marked_transverse_conic_commutators.tex",
+      "verification": [
+        "computations/verify_transverse_conic_commutators.py"
+      ]
+    },
+    {
+      "id": "MARKED-REDUCED-CUBIC-COMMUTATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All ordered three-commutator lifts are reconstructed for every reduced cubic determinant, including a tangent conic, a triangle and three concurrent lines. The regular-generator part uses explicit six-space adjugates and negative doubling on the generalized Jacobian, and every scalar-plus-rank-one generator is recovered by the compression-pair strata. The generic balanced tangent conic fiber has two isolated points and two affine lines; tangency is exactly the collision of the two points at infinity of the semisimple fiber conic in the stated open coordinates.",
+      "proof": "sections/marked_reduced_cubic_commutators.tex",
+      "verification": [
+        "computations/verify_reduced_cubic_commutators.py"
+      ]
+    },
+    {
+      "id": "MARKED-NONREDUCED-CUBIC-COMMUTATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For triple-line and double-plus-simple-line determinants the only irreducible auxiliary pencils are two explicit one-parameter normal forms. The target parameter is -k/2, and a single adjugate rank test recovers every lift without a scalar-plus-rank-one generator. Compression pairs and the zero-generator quadric recover all other lifts. This completes ordered three-commutator inversion for every non-identically-zero determinant, covering the commutator equation for arbitrary fixed symmetric data on the finite q=3, g>3 branch. Full AS and unmarked classification remain open.",
+      "proof": "sections/marked_nonreduced_cubic_commutators.tex",
+      "verification": [
+        "computations/verify_nonreduced_commutators.py"
+      ]
+    },
+    {
+      "id": "MARKED-MIXED-BRACKET-RECONSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the generic fifteen-dimensional component with both marked spans six and opposite rank sixteen, the single projective crossed-bracket tensor is a complete marked invariant up to the two adjoint PGL3 actions. Both reconstructions are unique modulo independent inverse scalars by two injective 36-column maps. The induced eight-dimensional operator is invertible with eight distinct spectral lines; two finite ordered multiplication tables give an exact marked and, by enumeration of marks, unmarked indexed isomorphism test throughout this open chart. The p-adic certificate is on the actual smooth component.",
+      "proof": "sections/marked_mixed_bracket_reconstruction.tex",
+      "verification": [
+        "computations/verify_mixed_bracket_reconstruction.py"
+      ]
+    },
+    {
+      "id": "MARKED-TWENTY-RATIONAL-INVARIANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All twenty generic marks on the fifteen-dimensional component admit rational mixed-bracket reconstruction and are separated, with all four starts, by two explicit covariants. Two nine-word bases give root-free complete marked invariants, and interpolation over a degree-twenty finite etale algebra gives complete rational unmarked invariants on the open chart. There the projective automorphism group is trivial and the minimum period is four. Every lift in a specified 1009-adic congruence ball is all-degree AS by good reduction, with a fifteen-parameter analytic slice of pairwise nonisomorphic windows and Zariski-dense algebraic regular realizations.",
+      "proof": "sections/marked_twenty_rational_invariants.tex",
+      "verification": [
+        "computations/verify_twenty_mixed_bracket_invariants.py"
+      ]
+    },
+    {
+      "id": "MARKED-FIVE-DIMENSIONAL-BRACKET-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The rank-five crossed-bracket chart with diagonal Cartan and all six nonzero off-diagonal skew entries rigidifies to C(t), with t-squared modulo inversion as projective bracket parameter. All marked lifts and all their AS and indexed classes are determined: typically two period-two W and two period-one central quantum deformations; on the two nonregular W parameters only the central pair survives, at t-squared=-1 all sheets coincide, and at the diagonal endpoint only W(1) is regular. Root of unity central quotients and all allowed special values are included.",
+      "proof": "sections/marked_five_dimensional_bracket_fiber.tex",
+      "verification": [
+        "computations/verify_five_dimensional_mixed_brackets.py"
+      ]
+    },
+    {
+      "id": "MARKED-KLEIN-MIXED-TORUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All homogeneous mixed-bracket marked windows with all twenty-four coefficients nonzero and nonzero diagonal brackets have a three-parameter primary torus chart and one extra central branch at equal parameters. Throughout the primary chart AS regularity is equivalent to u^6 != 1, including every vanishing diagonal Walsh normalization factor. The secondary choices are regular central quantum deformations. Two-step periodicity, recovery of both Cartan frames, and finite necessary-and-sufficient unmarked isomorphism and minimum-period tests hold at all regular chart points.",
+      "proof": "sections/marked_klein_mixed_torus.tex",
+      "verification": [
+        "computations/verify_klein_mixed_torus.py"
+      ]
+    },
+    {
+      "id": "MARKED-KLEIN-MIXED-SPARSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All Klein homogeneous windows with nonzero common diagonal bracket, including every sparse coefficient pattern, are decided. The 293 Boolean supports form 19 cases under axes and rotations. Of the 18 sparse cases two are empty, thirteen have exact rational function field Hilbert obstructions valid also at all specializations, and three are regular at every allowed parameter, with dimensions zero, one and two. Smith character quotients, finite unmarked isomorphism, and periods dividing two complete this chart.",
+      "proof": "sections/marked_klein_mixed_supports.tex",
+      "verification": [
+        "computations/verify_klein_mixed_supports.py"
+      ]
+    },
+    {
+      "id": "MARKED-KLEIN-ZERO-BRACKET-BOUNDARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For zero diagonal brackets all 47,492 potential Klein supports reduce to 2,038 orbits, and 2,036 have an explicit monomial quotient of exponential growth. The unique surviving sparse orbit has a two-parameter normal form regular at every nonzero pair, including the square-matrix rank drop. Its two normal regular squares, 128 Laurent diamond identities, full graded basis, and linear self-dual resolution give all-degree certification.",
+      "proof": "sections/marked_klein_zero_bracket_boundary.tex",
+      "verification": [
+        "computations/verify_klein_zero_bracket_boundary.py"
+      ]
+    },
+    {
+      "id": "MARKED-KLEIN-ZERO-BRACKET-TORUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All closed points in every support of the homogeneous Klein marked bracket chart now have exact AS decisions, including the full zero-diagonal torus. Its four presentations use two signs and two nonzero spectral coordinates. Opposite signs are AS exactly off xy+x+y=0. Equal signs are always AS by smooth diagonal pencil or reducible pencil and evaluation, with the other case related by cocycle twist. Both equal-sign branches are graded; every regular window in the entire homogeneous marked chart has period dividing two.",
+      "proof": "sections/marked_klein_zero_bracket_torus.tex",
+      "verification": [
+        "computations/verify_klein_zero_bracket_torus.py"
+      ]
+    },
+    {
+      "id": "SQUAREFREE-WINDOW-COVERAGE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Squarefree four-windows with adjacent ranks six are AS exactly when all 24 permutation coefficients survive. All other supports grow exponentially. Every survivor is an ordinary quantum indexed class, recognized without a marked point or opposite rank hypothesis. In the unmarked two-missing-color Klein chart with all permutation entries nonzero, reciprocally present diagonal pairs define a graph. A universal vertex gives the classified marked chart, an intersecting edge family degenerates to a regular quantum window, and only matching, path, and four-cycle supports remain.",
+      "proof": "sections/squarefree_window_coverage.tex",
+      "verification": [
+        "computations/verify_squarefree_window_coverage.py"
+      ]
+    },
+    {
+      "id": "SINGLE-MISSING-CURVE-ISOMORPHISM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The complete unmarked, index-preserving isomorphism classes in the singly missing sector are parametrized by X=(t+1/t)^2 in the punctured affine line. Six-line point supports intrinsically select two core lines even at collisions, and a conformal trace invariant recovers X. An explicit tensor-product conjugacy gives shift X -> 16/X; there are exactly two period-one points X=4,-4 and all other points have minimum period two.",
+      "proof": "sections/single_missing_curve_isomorphism.tex",
+      "verification": [
+        "computations/verify_single_missing_isomorphism.py"
+      ]
+    },
+    {
+      "id": "MARKED-CUBIC-SURFACE-PAIRS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the general fifteen-dimensional component every one of the twenty marks gives an ordered pair of smooth cubic surfaces in the same product of two planes. The pair reconstructs the marked window up to pointed indexed isomorphism. The two plane quintic Cremona graphs meet in length 27, with the nineteen other tracks contributing simple points and a residual length-eight scheme. No two consecutive point-marked plane flags exist on this open.",
+      "proof": "sections/marked_cubic_surface_pairs.tex",
+      "verification": [
+        "computations/verify_marked_cubic_surface_pairs.py"
+      ]
+    },
+    {
+      "id": "MARKED-SEVENTY-ONE-NODE-BICUBIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A marked sheet dominating the fifteen-dimensional component is generically finite and dominant over a full equisingular component of bicubic hypersurfaces in the product of two planes. The two reciprocal mixed determinants each have exactly 71 ordinary nodes. There are 36 rank-one nodes and 35 corresponding rank-two nodes split into the 19 window tracks and distinct reduced residual octads. Independent evaluation and differential ranks prove smoothness and dimension 15 of the local quotient.",
+      "proof": "sections/marked_bicubic_nodes.tex",
+      "verification": [
+        "computations/verify_marked_bicubic_nodes.py"
+      ]
+    },
+    {
+      "id": "SPLIT-INVERSE-ALL-REGULAR-CLASSIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On arbitrary two-plane-split windows with ranks 1,4,1, simultaneous one-direction invertibility of the four mixed projections is equivalent to all eight pure-degree relations being nondegenerate. Every such window is standard quadratic PBW Koszul two-sided AS regular. Marked classification reduces to one two-by-two-by-two-by-two tensor and stabilizer-conjugacy classes of transporters between two inverse flattenings. Unmarking is finite, and for finite local stabilizer adds only simultaneous exchange of the two planes.",
+      "proof": "sections/split_inverse_windows.tex",
+      "verification": [
+        "computations/verify_split_inverse_windows.py"
+      ]
+    },
+    {
+      "id": "SPLIT-SEMISIMPLE-RECIPROCAL-SPECTRA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For semisimple alternating tensors on the nondegenerate two-plane split locus, the reciprocal comparison is solved at every spectrum. Its base modulo the even signed permutation group consists of a quadric surface chart, a paired-eigenvalue line and two isolated orbits given by a sextic. The isolated orbits yield one unmarked period-one AS class with projective stabilizer exactly the one-dimensional torus and hence no Klein marking. The general surface fiber has four ordered-splitting isomorphism classes.",
+      "proof": "sections/split_bell_locus.tex",
+      "verification": [
+        "computations/verify_split_bell_locus.py"
+      ]
+    },
+    {
+      "id": "SPLIT-JORDAN-ALL-COMPLETIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The semisimple spectral conditions are necessary and sufficient on the entire invertible two-plane split branch: every Jordan partition over every allowed repeated eigenvalue admits a reciprocal transporter, including both orthogonal orientations for even blocks. Every completion degenerates to one over the corresponding semisimple spectrum. All windows on this branch are semistable and their unique polystable limit stays on the same regular branch.",
+      "proof": "sections/split_jordan_transport.tex",
+      "verification": [
+        "computations/verify_split_jordan_transport.py"
+      ]
+    },
+    {
+      "id": "FINITE-GRAPH-TORUS-TWO-PROFILES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite point-graph edge of a standard window has projective stabilizer torus rank at most one. A nontrivial torus on a whole finite-graph window has exactly two possible normalized profiles, uniform 0123 with two length-ten fixed sites or uniform 0112 with length-nine extreme sites and a middle complete intersection of length two. This follows from the pure-free exposed face bound, fixed-point Koszul characters and exact enumeration of all edge spectra.",
+      "proof": "sections/finite_torus_profiles.tex",
+      "verification": [
+        "computations/verify_finite_torus_profiles.py"
+      ]
+    },
+    {
+      "id": "UNRESTRICTED-FINITE-TORUS-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Without imposing symmetry, general finite torus surface points are smooth on a 76-dimensional affine component, and both finite torus curves have smooth points on 75-dimensional affine components. The first component and the simple-weight curve component intersect at their common period-one window. The entire GIT fibers of the three general types are classified by weighted projective spaces, with a sign quotient in the double-middle case, using the nonreduced length-twenty conormal and the Luna slice. Every member is regular, and the surface fibers all have period four.",
+      "proof": "sections/finite_torus_slices.tex",
+      "verification": [
+        "computations/verify_finite_torus_slices.py"
+      ]
+    },
+    {
+      "id": "FINITE-ADDITIVE-FOUR-TRANSVECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every nontrivial additive action on a finite Frobenius graph is nontrivial at every slot, has a unique maximal Jordan block there and a canonical four-cycle, and cannot mix a regular block with a transvection. Four transvections force all-degree AS regularity by an explicit strict filtration, with only two possible closed orbit limits.",
+      "proof": "sections/finite_additive_windows.tex",
+      "verification": [
+        "computations/verify_finite_additive_windows.py"
+      ]
+    },
+    {
+      "id": "FINITE-POSITIVE-DIMENSIONAL-STABILIZER-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite Frobenius window with positive-dimensional projective stabilizer is standard two-sided Koszul AS regular and semistable. Every additive action has one uniform Jordan profile (4), (3,1), or (2,1,1); the first two have polynomial closed limit and the last has at most two closed limits. The known finite torus atlas exhausts even the candidates before any AS assumption.",
+      "proof": "sections/finite_connected_regularity.tex",
+      "verification": [
+        "computations/verify_finite_connected_regularity.py"
+      ]
+    },
+    {
+      "id": "FINITE-NO-UNIPOTENT-AND-POLYNOMIAL-FLAGS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite Frobenius point graphs have no additive symmetry. Their positive-dimensional stabilizer locus is exactly the known finite torus surface and two curves, including unmarked isomorphisms and all periods. Any finite graph degenerating to the polynomial orbit must have strictly ordered four weights with e<2d and d+e<f<2e.",
+      "proof": "sections/finite_unipotent_exclusion.tex",
+      "verification": [
+        "computations/verify_finite_unipotent_exclusion.py"
+      ]
+    },
+    {
+      "id": "EXACT-TWO-FINITE-QUANTUM-CLOSED-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exactly two quantum polynomial orbits occur as closed limits of any finite-graph window: all four oriented face values are equal to minus one or a primitive fourth root up to inversion. The usual polynomial fiber contains no finite graph, by an exact second-order obstruction. Every maximal-tangent finite class has its closed limit explicitly: a smooth elliptic B[Z] or one of the two quantum points.",
+      "proof": "sections/finite_quantum_closed_limits.tex",
+      "verification": [
+        "computations/verify_finite_quantum_closed_limits.py"
+      ]
+    },
+    {
+      "id": "FINITE-QUANTUM-PLANAR-FIBERS-COMPLETE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All finite graphs in quantum closed fibers without a maximal tangent have three disjoint six-dimensional normal forms: one full affine space for the minus-one background and two affine spaces minus a coordinate line for the primitive-fourth background. The six parameters are complete unmarked invariants with explicit periods, trivial stabilizers and exceptional lengths 12,13,14,15,17,18,19. Together with the maximal tangent atlas this classifies every finite graph specializing to a quantum point.",
+      "proof": "sections/finite_quantum_planar_fibers.tex",
+      "verification": [
+        "computations/verify_finite_quantum_planar_fibers.py"
+      ]
+    },
+    {
+      "id": "FINITE-STRICT-HALF-FOUR-SLOT-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every finite Frobenius graph, an adjacent coordinate product restricts on each proper nonempty subscheme to dimension strictly greater than half its length. Four-slot evaluation has rank 19 precisely for bisymmetric windows and rank 20 otherwise. Every affine component through a finite point has dimension at least 75, and at least 76 away from bisymmetry.",
+      "proof": "sections/finite_four_slot_evaluations.tex",
+      "verification": [
+        "computations/verify_finite_four_slot_evaluations.py"
+      ]
+    },
+    {
+      "id": "UNIVERSAL-FINITE-SEMISTABILITY-STRICT-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite Frobenius window is GIT semistable. Every strictly semistable finite candidate is all-degree standard two-sided Koszul AS regular with regular polystable limit. Every nontrivial equality filtration at a finite graph without a maximal tangent is uniform across the slots, preserves both cut ranks, and gives an explicit quadratic PBW initial window. Only stable finite candidates remain for general all-degree recognition.",
+      "proof": "sections/finite_window_semistability.tex",
+      "verification": [
+        "computations/verify_finite_window_semistability.py"
+      ]
+    },
+    {
+      "id": "FINITE-INTRINSIC-TWO-FLAG-STABILITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "GIT stability on the entire finite Frobenius graph locus is decided by at most two intrinsic planar point flags, besides the always strictly semistable maximal tangents. The middle-double flag uses only the restrictions of two quadratic relations to tangent planes. The simple-flag test recovers its tangent line from the intrinsic square tangent cone. Only lengths at least nine or ten, respectively, need checking. Every all-curvilinear finite window is stable.",
+      "proof": "sections/finite_intrinsic_stability_test.tex",
+      "verification": [
+        "computations/verify_finite_intrinsic_stability.py"
+      ]
+    },
+    {
+      "id": "SINGLE-BINARY-EDGE-UNRESTRICTED-EXPONENTIAL-OBSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "One binary multiplication edge alone in any finite-point Frobenius window forces opposite symmetry of the cubic letters and exponential growth, even without a mark or symmetry on any other edge. The adjacent vector-valued inverse system has forced splitting (1,1,1,1,1,7), and compressing the binary site splits dual paths into independent three-letter blocks of dimension at least three. Length 29 already violates the standard Hilbert function. The growth argument also applies off the finite graph under the stated two edge assumptions.",
+      "proof": "sections/single_binary_edge_obstruction.tex",
+      "verification": [
+        "computations/verify_single_binary_edge_obstruction.py"
+      ]
+    },
+    {
+      "id": "SPLIT-POINT-PENCILS-AND-ISOLATED-FIVE-LINE-SCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All invertible split windows and all their regular filtered lifts have no branching anywhere. Two four-by-four binary evaluation pencils and one quadratic per chart give their point graphs scheme-theoretically. The unique regular object of the isolated sextic component has two skew axes, three transversals, six ordinary nodes and two embedded length-one ideals.",
+      "proof": "sections/split_point_pencils.tex",
+      "verification": [
+        "computations/verify_isolated_split_point_scheme.py"
+      ]
+    },
+    {
+      "id": "FULL-GIT-FIBERS-OVER-GENERIC-SPLIT-SPECTRAL-SURFACE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For all four generic completions of the split Bell spectral surface, the entire unrestricted GIT fiber is regular: besides the closed orbit it is weighted projective six-space of weights 1,1,1,1,2,2,2 modulo its specified Klein action. The positive cubic slice has dimension four, all quadratic obstructions vanish identically and the top freedom has dimension three. Every nonclosed orbit has a unique reduced line as its pure point curve. Moving the base gives an eight-dimensional unmarked family.",
+      "proof": "sections/split_surface_full_fibers.tex",
+      "verification": [
+        "computations/verify_split_surface_lifts.py"
+      ]
+    },
+    {
+      "id": "PERIOD-STRATA-FOR-ALL-GENERIC-SPLIT-BELL-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over every generic split Bell surface completion all objects have minimal period two or four. The period-two locus off the closed orbit has exactly four irreducible pieces of dimensions 4,2,2,2; a simultaneous eigenspace test covers every weighted coordinate including zero coordinates. All other orbits have minimal period four.",
+      "proof": "sections/split_surface_periods.tex",
+      "verification": [
+        "computations/verify_split_surface_periods.py"
+      ]
+    },
+    {
+      "id": "SPLIT-BELL-SURFACE-AND-FULL-FIFTEEN-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All four labeled split Bell spectral surface families lie in the known unrestricted fifteen-dimensional component, by exact five-center calculations and order-four quantum specializations. Every window in each generic full GIT fiber lies on that unique smooth 76-dimensional affine component and in a Zariski open of standard regular algebras finite over quartic centers. The generic closed slice multiplicities are 3,4,2,4,3.",
+      "proof": "sections/split_surface_component.tex",
+      "verification": [
+        "computations/verify_split_surface_component.py"
+      ]
+    },
+    {
+      "id": "ALL-SEMISIMPLE-BELL-LINE-UNMARKED-CLASSES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire invertible split semisimple Bell line consists of all quantum classes and four disjoint explicit nonquantum rows, with all exceptional parameters and unmarked isomorphisms determined. Every object has minimal period one.",
+      "proof": "sections/split_spectral_line_classification.tex",
+      "verification": [
+        "computations/verify_split_spectral_line.py"
+      ]
+    },
+    {
+      "id": "SEMISIMPLE-LINE-COMPONENT-INTERSECTION-AND-MIXED-FLIP-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exactly two semisimple Bell line classes meet the fifteen-dimensional component: the order-four quantum point and the no-flip class at s squared equal to minus one. The mixed flip curve sweeps out a distinct 59-dimensional irreducible component of the unrestricted projective rank scheme, with one-dimensional rational quotient.",
+      "proof": "sections/split_line_component_incidence.tex",
+      "verification": [
+        "computations/verify_split_line_center.py"
+      ]
+    },
+    {
+      "id": "ALL-TWO-EIGENVALUE-JORDAN-LINE-WINDOWS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All nonsemisimple invertible split Bell line windows with two distinct squared eigenvalues are classified up to unmarked indexed isomorphism. The quantum limit and one or two distinguished edges suffice, except for one additional object over the mixed flip at a squared equal to one. All have period one; exactly two classes lie on the fifteen-dimensional component.",
+      "proof": "sections/split_two_eigenvalue_jordan.tex",
+      "verification": [
+        "computations/verify_split_two_eigenvalue_jordan.py"
+      ]
+    },
+    {
+      "id": "FULL-SCALAR-JORDAN-CLASSIFICATION-AND-COMPLETION-OF-BELL-LINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every scalar-spectrum nonsemisimple split window is classified for all four Jordan partitions, including both orientations, unmarked identifications, and period one. All have quantum closed orbit and lie outside the fifteen-dimensional component. Together with the two-eigenvalue and semisimple tables this exhausts the full invertible split Bell line.",
+      "proof": "sections/split_single_eigenvalue_jordan.tex",
+      "verification": [
+        "computations/verify_split_single_eigenvalue_jordan.py"
+      ]
+    },
+    {
+      "id": "ENTIRE-REPEATED-BELL-SURFACE-UNMARKED-CLASSIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All repeated squared-eigenvalue split Bell surface windows outside the line are classified, including every Jordan completion, exact unmarked isomorphisms, all periods, closures to the semisimple class and incidence with the fifteen-dimensional component. Four univariate Smith computations exclude all additional root-of-unity intersections.",
+      "proof": "sections/split_repeated_surface.tex",
+      "verification": [
+        "computations/verify_split_repeated_surface.py"
+      ]
+    },
+    {
+      "id": "COMPLETE-INVERTIBLE-SPLIT-ATLAS-AND-EXTRA-SURFACE-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire invertible split atlas is now classified with all unmarked isomorphisms and minimal periods. Ordinary simple Bell surface windows all have period two. At one negative squared spectral pair a single extra curve appears, of period two except one period-one class, smooth throughout its own unrestricted 60-dimensional projective component.",
+      "proof": "sections/split_simple_surface.tex",
+      "verification": [
+        "computations/verify_split_simple_surface.py"
+      ]
+    },
+    {
+      "id": "SPLIT-ATTRACTION-REGULAR-SPECIALIZATION-CLOSURE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All regular specializations of windows admitting or attracted to an invertible two-plane split have a polystable regular core with an invertible split. The total PBW-normalized volume equals the product of four crossed pure-sector determinants, also for filtered lifts. The extra 60-dimensional simple component has precisely its displayed simple orbits, one mixed closed orbit, and one Jordan orbit on its regular locus; the opposite determinant excludes both poles.",
+      "proof": "sections/split_regular_limits.tex",
+      "verification": [
+        "computations/verify_split_extra_boundary.py"
+      ]
+    },
+    {
+      "id": "ALL-SIMPLE-AND-NO-FLIP-COLLISION-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every ordinary simple Bell fiber, including all exceptional simple parameters, and every nonline no-flip collision fiber is the closed orbit plus a weighted projective six-space modulo a Klein four-group. All are smooth points on the fifteen-parameter component, with the full period and orbit-specialization stratification. At the period-one collision the nonzero period-one locus has five components of dimensions 2,1,1,0,0. Every extra simple fiber is just one closed orbit.",
+      "proof": "sections/split_surface_all_fibers.tex",
+      "verification": [
+        "computations/verify_split_surface_all_fibers.py",
+        "computations/verify_split_collision_shift.py"
+      ]
+    },
+    {
+      "id": "BRANCH-CUBIC-CONTACT-AND-FRAME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For pure-free branching without surface projections or a two-line corridor, only the (3,3) configuration survives. The two longer configurations force distinct twisted cubics to meet in length at least ten. All remaining such windows admit a common 38-coefficient polynomial frame with a nondegenerate bilinear core.",
+      "proof": "sections/branch_cubic_contact.tex",
+      "verification": [
+        "computations/verify_branch_cubic_contact.py"
+      ]
+    },
+    {
+      "id": "PURE-FREE-BRANCH-REQUIRES-TWO-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every pure-free branched regular window without a surface projection has a two-line corridor, hence opposite rank at least twelve. In the last competing configuration the two rank-six completions factor through a common binary quartic zero giving a forbidden two-sided center, including all degenerations of the quartics.",
+      "proof": "sections/branch_pencil_resultant.tex",
+      "verification": [
+        "computations/verify_branch_pencil_resultant.py"
+      ]
+    },
+    {
+      "id": "BRANCHED-DEGREE-SEVEN-AND-DOUBLE-TANGENCY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every curve projection of a regular window has scheme degree at most seven even in the presence of branching, giving a period bound of 28 for a branching point path. In the pure-free case every phase has at most one center in each direction and both lines in every two-line corridor are tangents, including nonreduced contact.",
+      "proof": "sections/branch_degree_seven.tex",
+      "verification": [
+        "computations/verify_branch_degree_seven.py"
+      ]
+    },
+    {
+      "id": "LOCAL-PURE-BRANCH-OBSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Branching requires a decomposable relation in the three-dimensional contraction space of an actual center. For finite pure-relation schemes all center pencils have a single Veronese block of degree zero to three and cyclic regular blocks, at most two centers per phase. Excess rank-drop contact at the start of a two-line corridor forces a length-two pure subscheme on its middle edge.",
+      "proof": "sections/branch_local_pure_pencils.tex",
+      "verification": [
+        "computations/verify_local_pure_pencils.py"
+      ]
+    },
+    {
+      "id": "SINGLE-SIMPLE-PURE-RELATION-EXCLUDED-GLOBALLY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "No standard regular indexed algebra has exactly one reduced decomposable relation in the four-edge scheme. All projection dimensions and opposite ranks are covered. Independently of the size of the pure locus, a cycle of four two-line corridors with one center per phase and direction is impossible.",
+      "proof": "sections/single_pure_branch_exclusion.tex",
+      "verification": [
+        "computations/verify_single_pure_corridors.py"
+      ]
+    },
+    {
+      "id": "FINITE-PURE-LOCUS-AND-NO-BINARY-CENTERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The decomposable-relation scheme on every edge of every standard regular window is finite. A fixed-factor pure line forces a preceding pure relation with the same letter, by transporting the full determinantal plane quartic. A pure conic would produce a binary center, now excluded even in the presence of unrelated two-line paths. Every center therefore has middle support three or four and obeys the finite-pencil classification.",
+      "proof": "sections/finite_pure_relation_locus.tex",
+      "verification": [
+        "computations/verify_finite_pure_relation_locus.py"
+      ]
+    },
+    {
+      "id": "ALL-POSITIVE-DIMENSIONAL-WINDOW-DECISION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Unrestricted center-pencil and corridor enumeration leaves four configurations; conic plane relations and the four-dimensional cubic overlap exclude all four. Every standard regular window has no decomposable quadratic relations. Every positive-dimensional projection candidate has a finite all-degree regularity and indexed-isomorphism decision.",
+      "proof": "sections/unrestricted_corridor_exclusion.tex",
+      "verification": [
+        "computations/verify_unrestricted_corridors.py",
+        "computations/verify_cubic_corridor_jets.py"
+      ],
+      "other_proof": "sections/cubic_corridor_jets.tex"
+    },
+    {
+      "id": "FINITE-TRIPLE-EVALUATION-GAP-AND-POINT-IDEAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In all finite Frobenius windows triple evaluation has rank 16 for projectively identified ends and otherwise 19 or 20. A defect at rank 19 has support length at least nine. Fully asymmetric point-evaluation ideals are generated through degree four. Full triple rank implies an all-degree linear presentation of the quartic point ideal and occurs generically in the fifteen-dimensional mixed component.",
+      "proof": "sections/finite_three_slot_evaluations.tex",
+      "verification": [
+        "computations/verify_finite_three_slot_evaluations.py"
+      ]
+    },
+    {
+      "id": "FINITE-CUT-POINT-EXT-AND-RECIPROCAL-CUBICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Point modules in every finite four-vertex cut are Serre-fixed up to shift three. Their mutual Ext dimensions are the mixed opposite rank defect, symmetric and independent of phase. For twenty reduced points with full middle supports the singularity incidences of the Lagrange cubics give the same undirected graph of valency at most four in each embedding. The general mixed component has twenty mutually orthogonal three-spherical modules with faithful direct sum.",
+      "proof": "sections/finite_cut_point_pairings.tex",
+      "verification": [
+        "computations/verify_finite_cut_point_pairings.py"
+      ]
+    },
+    {
+      "id": "FINITE-ONE-SYMMETRY-CHARGE-FOUR-INSTANTON",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite one-sided symmetric windows of opposite rank greater than six are reconstructed from a three-layer commutative module of Hilbert vector (4,6,4), with a fixed complete Betti table. When its linear syzygies give a subbundle the window is classified up to indexed isomorphism by a charge-four instanton bundle up to projective coordinates, and this includes an explicit regular window.",
+      "proof": "sections/finite_symmetric_instanton_monad.tex",
+      "verification": [
+        "computations/verify_finite_symmetric_instanton_monad.py"
+      ]
+    },
+    {
+      "id": "RANK-TEN-NONLOCALLY-FREE-BOUNDARY-IS-BINARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All finite symmetric windows of opposite rank greater than six give torsion-free charge-four instanton sheaves with locally free double dual. At opposite rank ten every non-locally-free such window admits a binary edge and is nonregular. Thus the entire stable or nonstable rank-ten one-sided regular locus is contained in the locally free chart at both odd slots.",
+      "proof": "sections/finite_rank_ten_instanton_boundary.tex",
+      "verification": [
+        "computations/verify_finite_instanton_boundary.py"
+      ],
+      "other_proof": "sections/finite_instanton_sheaf_boundary.tex"
+    },
+    {
+      "id": "RANK-TEN-ELLIPTIC-OCTIC-GRASSMANN-CLASSIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All rank-ten finite one-sided symmetric regular windows in a fixed phase lie in one irreducible fourteen-dimensional closure. The entire both-bundle candidate locus is parameterized by smooth projected elliptic octics or quartic maps to Gr(2,4), with exact indexed isomorphism and half-period via projective equivalence and Grassmann duality. Its geometric generic point is regular.",
+      "proof": "sections/finite_quartic_grassmann_windows.tex",
+      "verification": [
+        "computations/verify_quartic_grassmann_windows.py"
+      ]
+    },
+    {
+      "id": "QUARTIC-K3-CUT-TWO-ELLIPTIC-PENCILS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite rank-ten both-bundle window admits a quartic K3 with two residual elliptic octic pencils. Four shifted line bundles realize its full finite Frobenius cohomology algebra. The product of their four spherical twists factors, up to shift two, into tensoring by the two negative fiber classes with an explicit two-twist conjugation.",
+      "proof": "sections/finite_quartic_k3_cut.tex",
+      "verification": [
+        "computations/verify_quartic_k3_cut.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-OCTIC-DETERMINANT-FIBER-TRANSFER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every both-bundle quartic K3 cut the four-twist product, corrected by shift two, fixes general degree minus four line sheaves on each smooth elliptic fiber. Two inverse twists transport them to pure sheaves of degree twelve on a residual fiber. The linear determinant is nonzero by a uniform secant bound and elliptic semistability argument.",
+      "proof": "sections/finite_elliptic_fiber_transfer.tex",
+      "verification": [
+        "computations/verify_elliptic_fiber_transfer.py"
+      ]
+    },
+    {
+      "id": "RESIDUAL-PICARD-K3-POLARIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a quartic section with Neron-Severi lattice generated by the hyperplane and elliptic fiber, the two relative compactified Picard K3 surfaces are isomorphic. Under their twisted universal-sheaf equivalence the inverse four-twist product shifted by two becomes tensor by an ample square-four polarization, the sum of elliptic pencils meeting twice.",
+      "proof": "sections/finite_residual_picard_surfaces.tex",
+      "verification": [
+        "computations/verify_residual_picard_surfaces.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-PENCIL-ALL-DEGREE-REGULARITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every rank-ten finite both-bundle candidate admitting a smooth Schubert quartic with Neron-Severi lattice generated by the hyperplane and elliptic fiber is Koszul and left/right AS regular in all degrees. Four spherical bundles have minimal twisted rank four and stable general elliptic restrictions; fiberwise slope vanishing propagates Serre purity without an internal degree cutoff.",
+      "proof": "sections/finite_minimal_picard_regularity.tex",
+      "verification": [
+        "computations/verify_minimal_picard_regularity.py"
+      ]
+    },
+    {
+      "id": "COMPLETE-FINITE-ONE-SIDED-RANK-TEN-BRANCH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The finite rank-ten one-sided symmetric branch is completely decided in all degrees: a finite Frobenius candidate is Koszul left/right AS regular exactly when both instanton monads are bundles. Every admissible elliptic-octic parameter is regular, including special windows. Generic marked fibers of each fixed window have arithmetic degree index eight, giving stable rank-four transforms and all-degree Serre purity.",
+      "proof": "sections/finite_rank_ten_full_regularity.tex",
+      "verification": [
+        "computations/verify_rank_ten_full_regularity.py"
+      ]
+    },
+    {
+      "id": "DOMINANT-ASYMMETRIC-DETERMINANTAL-K3-SLICE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A general marked window of the fifteen-dimensional fully asymmetric component gives a completely general 4 by 4 by 4 tensor, with finitely many marked completions up to basis. On its determinantal quartic K3, two pencils in genus-eleven polarizations cut out the same length-twenty scheme. One pencil recovers the window; a rank-six condition on an eight by sixteen cohomology map recovers the other pencil when the Picard lattice is minimal.",
+      "proof": "sections/finite_determinantal_marked_slice.tex",
+      "verification": [
+        "computations/verify_determinantal_marked_slice.py"
+      ]
+    },
+    {
+      "id": "ASYMMETRIC-GENUS-THREE-CUT-AND-CENTRAL-SEQUENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every window in the established central open of the fully asymmetric fifteen-dimensional component is recovered from a smooth plane quartic and four semistable rank-four bundles. The marked central pencil is classified by the curve and the bundles up to common twist. For arbitrary admissible curve input a finite criterion uses paths through degree 36 and Koszul complexes through degree 16, even when only the first two central parameters lift centrally.",
+      "proof": "sections/finite_genus_three_curve_cut.tex",
+      "verification": [
+        "computations/verify_genus_three_curve_cut.py"
+      ]
+    },
+    {
+      "id": "GENERIC-CENTRAL-K3-AND-ADDITIONAL-SINGULARITIES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The generic fifteen-dimensional asymmetric center has only isolated singularities and admits smooth polarized quartic K3 sections. Its twenty known (one,three) nodes cannot exhaust the singular locus, by periodic cyclic Euler localization on the four-object exceptional category. Additional (two,two,two,two) simples exist in finite number projectively. If all additional points are two-simple ordinary nodes there are exactly ten of them.",
+      "proof": "sections/finite_central_k3_general_section.tex",
+      "verification": [
+        "computations/verify_central_k3_section.py"
+      ]
+    },
+    {
+      "id": "FINITE-TWO-DIMENSIONAL-QUADRIC-REPRESENTATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All simple representations with dimension two at each vertex of every finite-edge window are classified projectively by four rank-three or rank-four determinant quadrics with ruling choices. Each connecting map is uniquely recovered. A successor is either unique or runs through the net of quadrics containing a smooth twisted cubic.",
+      "proof": "sections/finite_two_dimensional_quadrics.tex",
+      "verification": [
+        "computations/verify_two_dimensional_quadrics.py"
+      ]
+    },
+    {
+      "id": "PROPER-SPECIALIZATION-TWO-DIMENSIONAL-SIMPLE-COVER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite Frobenius point of the fifteen-dimensional component closure with twenty reduced pairwise Ext-orthogonal point modules admits a vertex-dimension-two simple, without assuming regularity at the point. Failure to admit one forces a nonreduced mark or a separator singularity edge. Stable four-layer cuts extend precisely when their top self-Ext is nonzero.",
+      "proof": "sections/finite_two_dimensional_specialization.tex",
+      "verification": [
+        "computations/verify_two_dimensional_specialization.py"
+      ]
+    },
+    {
+      "id": "ALL-DOMAIN-SPECIALIZATIONS-FINITE-48-PARAMETER-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On every finite Frobenius window in the fifteen-dimensional closure, AS regularity together with one domain corner is equivalent to a finite test with central parameters of path length 48 (path cutoff 564). At all such specializations the full center lifts in every degree with the generic Hilbert function and all composable nonzero products survive. No regularity conclusion is imposed on windows with zero divisors.",
+      "proof": "sections/finite_domain_specialization_parameters.tex",
+      "verification": [
+        "computations/verify_domain_specialization_cutoff.py"
+      ]
+    },
+    {
+      "id": "ALL-SEMIPRIME-REGULAR-SPECIALIZATIONS-ARE-DOMAINS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the finite fifteen-dimensional closure, every AS-regular specialization with even one semiprime corner is a composable domain, finite over its center, and passes the uniform 564-degree test. Thus every remaining hypothetical regular point must have a nonzero nilpotent two-sided ideal in each corner.",
+      "proof": "sections/finite_semiprime_specialization.tex",
+      "verification": [
+        "computations/verify_semiprime_specialization.py"
+      ]
+    },
+    {
+      "id": "FREE-ALGEBRA-OBSTRUCTION-FOR-SIMPLE-COMPLETIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For any nonvertex simple, fixing all but one or two opposite arrows leaves in polynomial growth a single orbit of simple completions up to gauge and grading scale. Excess dimension explicitly forces a free subalgebra. For a stable vertex-dimension-two cut the two-dimensional return pencil is exactly the case of identical twisted cubics; it has binary cubic polar normal form and exponential growth.",
+      "proof": "sections/simple_linear_completion_growth.tex",
+      "verification": [
+        "computations/verify_simple_linear_completion_growth.py"
+      ]
+    },
+    {
+      "id": "SHORT-CENTRAL-ZERO-DIVISOR-IN-EVERY-RESIDUAL-REGULAR-LIMIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every hypothetical regular non-domain finite-edge limit on the fifteen-dimensional closure has a nonzero central zero-divisor in path degree four or eight, with a uniformly bounded homogeneous annihilator in any prescribed corner. The relative trace algebra of every regular specialization, even a nonsemiprime one, admits an octic normalization. Away from the indicated finite obstruction the 84-degree test decides regularity itself.",
+      "proof": "sections/finite_short_trace_pole.tex",
+      "verification": [
+        "computations/verify_finite_short_trace_pole.py"
+      ]
+    },
+    {
+      "id": "FINITE-AFFINE-CENTER-CLASS-GROUP-AND-QUADRIC-POLE-OBSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a center-finite standard regular window on any component, the affine center divisor class group is finite of exponent dividing sixteen times the vertex index; its index multiple is a subquotient of Z/2 x Z/2 x Z/16. The projective center is Q-factorial of rational divisor rank one. A nonmonic quadric center over a smooth quadric cannot have a smooth pole divisor, by Brauer residues.",
+      "proof": "sections/finite_center_divisor_torsion.tex",
+      "verification": [
+        "computations/verify_finite_center_divisor_torsion.py"
+      ]
+    },
+    {
+      "id": "FINITE-EDGE-STRICT-MULTIPOINT-BOUND-AND-BINARY-SIMPLE-SEXTICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite-edge length-twenty configuration, including nonreduced ones, has no degree 2m hypersurface in its m-th ideal sheaf power for any m>0. Its four-secant lines are pairwise skew. The six bilinears restrict dominantly to every integral surface times the other projective three-space. In the four-matrix residual every size-two simple has identically singular compressed six-by-six pencils at all four positions, even at nonreduced point configurations.",
+      "proof": "sections/finite_edge_symbolic_powers.tex",
+      "verification": [
+        "computations/verify_finite_edge_symbolic_powers.py"
+      ]
+    },
+    {
+      "id": "SINGLE-THREE-MATRIX-CORNER-COMPLETE-CLIFFORD-CLASSIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A finite-edge standard candidate is regular with the identities of three-by-three matrices at one single corner if and only if it is an ordinary Clifford window from a basepoint-free web with finite rank-at-most-two locus. No identity bound at the other three corners and no semiprimeness hypothesis are needed. Two-endpoint matrix compression and the Segre inequalities reduce all mixed simple dimensions to the universal extensions already excluded.",
+      "proof": "sections/single_three_matrix_windows.tex",
+      "verification": [
+        "computations/verify_single_three_matrix_windows.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-FOUR-MATRIX-CORNERS-ALL-REGULAR-WINDOWS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two opposite corners with four-matrix identities already imply that every finite regular window is a center-finite domain of index at most four, with the same degree-32 recognition test. Any two such corners force all simple dimensions to be balanced. With only one bounded corner every size-three simple there is balanced and vertex-orthogonal, and only three mixed size-two profiles up to rotation survive. Essential ranks of Yoneda products through the large vertex sharpen the universal endpoint inequalities.",
+      "proof": "sections/opposite_four_matrix_corners.tex",
+      "verification": [
+        "computations/verify_opposite_four_matrix_corners.py"
+      ]
+    },
+    {
+      "id": "FINITE-SQUARE-TANGENTS-AND-INSTANTON-COLLISIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every finite Frobenius window, the tangent space of a normalized opposite square root is an explicit linear space of alternating forms on the ten-dimensional edge quotient. Nonzero ranks are six, eight or ten; the rank-ten direction is a charge-four mathematical instanton recovering the edge. Collision of different opposite roots forces this obstruction. A rational single-edge example realizes rank ten with directional tangent dimensions one and zero.",
+      "proof": "sections/finite_square_tangent_instantons.tex",
+      "verification": [
+        "computations/verify_finite_square_tangent_instantons.py"
+      ]
+    },
+    {
+      "id": "SINGLE-EDGE-INSTANTON-EXTENSION-AND-TANGENT-REGULARITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For any finite one-opposite-symmetric Frobenius window of opposite rank greater than six, each odd monad is a bundle exactly when the normalized square-root tangent of its edge contains a rank-ten skew form, in which case the tangent is a single line. At opposite rank ten the two linear tests characterize all regular parameters. The rational edge from the prior theorem extends to a verified regular window by the cubic-overlap construction.",
+      "proof": "sections/single_edge_instanton_extension.tex",
+      "verification": [
+        "computations/verify_single_edge_instanton_extension.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-ROOT-TRIPLE-OCTICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Distinct full opposite coordinate roots on any reduced finite window force a nonzero octic surface triple at all twenty marked points. Absence at the first projection gives a finite necessary-and-sufficient regular extension test and uniqueness on that open set. Every finite point of the fifteen-dimensional closure, including nonreduced configurations, satisfies the octic condition in every slot, separating the explicit Clifford configuration from that closure.",
+      "proof": "sections/opposite_root_triple_octics.tex",
+      "verification": [
+        "computations/verify_opposite_root_triple_octics.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-SEXTIC-THRESHOLD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On every finite Frobenius window, reduced or not, a distinct actual opposite coordinate requires at least five sextics through the doubled projection. If the eighty conditions are independent the flip is forced and regular extension has a finite unique-candidate test. A general six-plane of bilinear relations has no standard regular extension, since finiteness of a single edge propagates in every standard regular window.",
+      "proof": "sections/opposite_sextic_threshold.tex",
+      "verification": [
+        "computations/verify_opposite_sextic_threshold.py"
+      ]
+    },
+    {
+      "id": "SINGLE-FIVE-MATRIX-CORNER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite-dimensional simple with a vertex of dimension four on a regular finite window has dimension four at every vertex, without PI assumptions. Improved five-dimensional restriction ranks, simultaneous middle vertices avoiding a corner, and the rank-two middle product bound at dimension six give a finite dimension-profile proof. Five-matrix identities at only one designated corner now imply the full degree-32 criterion and index two or four.",
+      "proof": "sections/single_five_matrix_corner.tex",
+      "verification": [
+        "computations/verify_single_five_matrix_corner.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-CONTACT-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On every finite Frobenius window with at least ten geometric points, a distinct opposite root must yield a nonzero octic vanishing triply on the configuration. This includes arbitrary embedded multiplicities. A local contact annihilator, the planar Newton polygon bound, and projection from a nonplanar site eliminate all singular matrices there. Octic-free finite edges in this range have at most one regular extension on all components.",
+      "proof": "sections/opposite_contact_support.tex",
+      "verification": [
+        "computations/verify_opposite_contact_support.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-GRAM-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every singular distinct opposite matrix on any finite window is a global Gram matrix UU^t for a four-by-three matrix of linear forms. The isotropic determinant pencil is a nonzero binary octic and its cubic minors have a common divisor of degree two, three or four. The proof uses the local alternating trace pairing on a planar contact quotient and the length at most three on any line.",
+      "proof": "sections/opposite_gram_pencil.tex",
+      "verification": [
+        "computations/verify_opposite_gram_pencil.py"
+      ]
+    },
+    {
+      "id": "MARKED-CUBIC-CONE-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A marked triple point on the cubic factor is impossible. The plane of each ruling kernel selects one factor of the tangent conic, excluding smooth elliptic bases. For a nodal base the binary degrees 1 and 2 give a compactified incidence with at most three residual points, contradicted by complete-intersection duality. Only normal cubics with the three marked double-point budgets remain.",
+      "proof": "sections/marked_cubic_cone_exclusion.tex",
+      "verification": [
+        "computations/verify_marked_cubic_cone_exclusion.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-COLUMN-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For reduced finite windows no constant column combination of a generically invertible opposite matrix has a common factor. Without reducedness any such combination forces a double plane with the proportional contraction. Every fixed-kernel curve in a reduced window has degree at most two, and the quartics in a Bezout presentation are disjoint or, for nonreduced windows, meet only tangentially.",
+      "proof": "sections/opposite_column_divisor.tex",
+      "verification": [
+        "computations/verify_opposite_column_divisor.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-SURFACE-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every reduced four-edge finite window with generally invertible full opposite root the rank-one locus has dimension at most one, without assumptions on the other rank strata. On a rank-two plane containing a rank-one curve its rank-one ideal is exactly a conic and the matrix is a linear square plus a quadratic times a fixed square.",
+      "proof": "sections/rank_one_surface_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_one_surface_exclusion.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-CURVE-DEGREE-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In all reduced finite windows the opposite rank-one curve support has total degree at most six. Degree six requires exactly nineteen marks on three specified reducible types and one outside, with at least three connected components. An irreducible component has degree at most five. The octic has at most one repeated prime factor.",
+      "proof": "sections/rank_one_curve_degree_bound.tex",
+      "verification": [
+        "computations/verify_rank_one_curve_degree_bound.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-TOTAL-FIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In every reduced finite window the total reduced degree of the opposite rank-one curve is at most five. All degree-six supports are impossible. The only possible repeated prime determinant factor is a single plane, and every rank-two surface component must therefore be that plane.",
+      "proof": "sections/rank_one_total_five.tex",
+      "verification": [
+        "computations/verify_rank_one_total_five.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-GENUS-TWO-QUINTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A smooth genus-two quintic cannot be a rank-one curve in a reduced finite window. Isotropic square-evaluation relations transfer the degree-four secant pencils; the remaining single- and double-intersection directions force an impossible pairing of seven outside marks.",
+      "proof": "sections/rank_one_genus_two_quintic.tex",
+      "verification": [
+        "computations/verify_rank_one_genus_two_quintic.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-PROJECTED-QUINTICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every smooth integral quintic is excluded from the opposite rank-one locus in reduced finite windows. Elliptic projected models with nontrivial two-torsion have at most three common off-curve points, while six are required. Rational normalization is also excluded away from quadrics.",
+      "proof": "sections/rank_one_projected_quintics.tex",
+      "verification": [
+        "computations/verify_rank_one_projected_quintics.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-SINGULAR-QUINTICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All geometrically integral quintic rank-one components, including singular curves, are impossible in every reduced four-edge finite window. At a singular length-one secant the two pencils trivialize the two-torsion after a single double-point blowup, forcing an impossible three-point partition. Irreducible rank-one components have degree at most four.",
+      "proof": "sections/rank_one_singular_quintics.tex",
+      "verification": [
+        "computations/verify_rank_one_singular_quintics.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-TWISTED-CUBIC-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every integral cubic rank-one component is impossible in reduced finite windows. The twisted-cubic quadratic net must simultaneously diagonalize over a complete quadrilateral, and the six alternating evaluations on its tetrahedral edges contradict the marked bounds.",
+      "proof": "sections/rank_one_twisted_cubic_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_one_twisted_cubic_exclusion.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-QUARTIC-NORMALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "An integral quartic rank-one component in a reduced finite window must be a smooth elliptic quartic with a nontrivial two-torsion change of polarization. The common quadratic pencil groups outside marks by ruling lines, at most two per group except one possible three-mark line.",
+      "proof": "sections/rank_one_quartic_normalization.tex",
+      "verification": [
+        "computations/verify_rank_one_quartic_normalization.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-ELLIPTIC-QUARTIC-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In all reduced four-edge finite windows with generally invertible opposite root, every rank-one curve component is a line or a plane conic and their total reduced degree is at most five. A smooth elliptic quartic would give a singular ternary pencil whose left and right kernels each span three dimensions, contradicting its quadratic adjugate.",
+      "proof": "sections/rank_one_elliptic_quartic_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_one_elliptic_quartic_exclusion.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-LOW-DEGREE-ARRANGEMENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire reduced rank-one curve support in every reduced finite window has degree at most three. This excludes all connected quartic and quintic unions and the disconnected degree-four and degree-five arrangements as well. At most degree two lies in any one plane.",
+      "proof": "sections/rank_one_low_degree_arrangements.tex",
+      "verification": [
+        "computations/verify_rank_one_low_degree_arrangements.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-CUBIC-ARRANGEMENT-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For reduced four-edge finite Frobenius windows with generally invertible full-rank opposite root, the reduced rank-one curve support has total degree at most two.",
+      "proof": "sections/rank_one_cubic_arrangement_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_one_cubic_arrangement_exclusion.py"
+      ]
+    },
+    {
+      "id": "RANK-ONE-SKEW-PAIR-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two skew rank-one lines are impossible in a reduced four-edge finite Frobenius window with generally invertible full-rank opposite root. All remaining rank-one curve supports are planar of degree at most two.",
+      "proof": "sections/rank_one_skew_pair_exclusion.tex",
+      "verification": [
+        "computations/verify_rank_one_skew_pair_exclusion.py"
+      ]
+    },
+    {
+      "id": "RANK-TWO-PLANE-BORDERED-QUARTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A rank-two plane cannot contain any rank-one curve in a reduced four-edge finite Frobenius window with a generally invertible opposite root. The bordered quartic excludes reduced determinants, and cubic interpolation excludes nonreduced and identically singular ones.",
+      "proof": "sections/rank_two_plane_bordered_quartic.tex",
+      "verification": [
+        "computations/verify_rank_two_plane_bordered_quartic.py"
+      ]
+    },
+    {
+      "id": "RANK-TWO-SURFACE-EXCESS-CURVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In every reduced four-edge finite Frobenius window with generally invertible full-rank opposite root, the rank-at-most-two locus has dimension at most one, including all rank-one excess curves.",
+      "proof": "sections/rank_two_surface_excess_curves.tex",
+      "verification": [
+        "computations/verify_rank_two_surface_excess_curves.py"
+      ]
+    },
+    {
+      "id": "UNRESTRICTED-BINARY-FORMATS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A reduced regular finite window admits no nonidentity binary quartic Bezout root, without restrictions on cofactor components, rank-one fibers or the determinant. Integral determinant octics have exactly nine or ten independent cofactors. Any five-by-five linear symmetroid whose corank-two scheme is the twenty marks also forces equivalent opposite configurations, even for multiple quintic factors.",
+      "proof": "sections/unrestricted_binary_formats.tex",
+      "verification": [
+        "computations/verify_unrestricted_binary_formats.py"
+      ]
+    },
+    {
+      "id": "finite_edge_completion_moment",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the scalar-common-centralizer open set, partial traces restrict the 48 completion variables to two 16-dimensional kernels. Their injective images E_F,E_Q lie in the 64-dimensional sl3 tensor sl3, and K_FQ is their intersection. For psi:L_Q -> W/E_F, dim K=16-rank psi and rank M=32+rank psi. Nonzero completion is cut out by all maximal minors of the 48-by-16 bundle map. Finite Frobenius, finite edges and AS regularity remain separate conditions.",
+      "proof": "sections/finite_edge_completion_moment.tex",
+      "verification": [
+        "scripts/check_finite_edge_completion_moment.py"
+      ]
+    },
+    {
+      "id": "finite_edge_no_companion",
+      "status": "proved_by_exact_rational_certificate",
+      "statement": "For D=diag(-1,0,1), F=(D,E12+E23,E31), Q=(D,E13+E32,E21), both triples are geometrically irreducible. All nine projective affine charts of the residual eigenvector scheme are zero-dimensional, hence its length is 19 and the simple marked edge has length 20. An explicit 48-by-48 companion minor equals 93312, so K_FQ=0. Finite marked edges without nonzero completion form a dense open subset of the 48-dimensional coefficient space. No reducedness or new AS example is claimed.",
+      "proof": "sections/finite_edge_completion_moment.tex",
+      "verification": [
+        "scripts/check_finite_edge_completion_moment.py"
+      ]
+    },
+    {
+      "id": "finite_edge_completion_centralizer_boundary",
+      "status": "proved_with_exact_rational_example",
+      "statement": "For centralizer dimensions c_F,c_Q in sl3, dim L_F=16+c_F, dim E_F=16-2c_F, and 0 -> C_F^3 directsum C_Q^3 -> K_FQ -> E_F intersection E_Q -> 0 is exact. Hence dim K=3(c_F+c_Q)+dim intersection. A rational finite length20 single edge has(c_F,c_Q)=(2,0),rank M=42 and only the six trivial centralizer completions. Finiteness of one edge does not imply scalar centralizers. The existing irreducibility theorem excludes this boundary for the intended standard Frobenius four-window simple-mark locus. With irreducible F fixed, 56 bilinear equations in48 Q,P coefficients describe B_Q(P) in E_F; no unknown AS window is yet constructed.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_finite_edge_centralizer_boundary.py"
+      ],
+      "dependencies": [
+        "sections/finite_edge_completion_moment.tex",
+        "sections/marked_point_commutators.tex",
+        "sections/nineteen_point_edge.tex"
+      ]
+    },
+    {
+      "id": "finite_edge_cyclic_completion_charts",
+      "status": "proved_with_targeted_exact_implementation_checks",
+      "statement": "For a geometrically irreducible F, one of the16 directions F1+iF2+jF3,0<=i,j<=3,is cyclic, by the existing three-commutator proof. A6-by6 minor of[-,H] and a2-by2 minor on the remaining traceless centralizer recover G and give56 independent linear conditions on C in sl(U) tensor End(V). Substituting C_ac(bd)=-[Q_b,P_d]_ac gives56 linearly independent bilinear polynomials, without an expected-codimension claim. Semisimple and Jordan3 inputs verify the constraint kernel equals E_F and recover G. Scalar centralizer alone does not imply a cyclic direction. Finite edges require rank of the6-by9 map l tensor z ->(lF_z,Q_l z) at least4.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_finite_edge_completion_search.py"
+      ],
+      "dependencies": [
+        "sections/marked_three_commutators.tex",
+        "sections/marked_point_commutators.tex",
+        "sections/finite_edge_completion_moment.tex"
+      ]
+    },
+    {
+      "id": "finite_edge_fixed_input_completion_strata",
+      "status": "proved_with_exact_rational_and_polynomial_checks",
+      "statement": "P-first completion in(G,Q) is isomorphic to K_(F^T,P). For F=(diag(-1,0,1),E12+E23,E31), a48-minor at P=F is17496, proving generic P has no companion. The rank1 cut of span(I,F) is a double point. At z=e3 the fiber ideal is(l2*l3,l3^2,R_Q*l): rankT0 gives a line, rankT2 gives empty, and rankT1 has length1 or2 with the stated criterion. RankT2 leaves12 P variables. On its subchart Xv=e1,Yv=e2,Cv=0 with v cyclic for X, rankC2 forces K=0, rankC1 makes P preserve imC, and rankC0 places P in k[X]. The full five-parameter family X=E13+aE21+bE31,Y=E23+cE12+dE32+hE31 is excluded from geometrically irreducible four-triple completions: h!=0 even forces a positive traceless P-centralizer; h=0,a!=0 uses the cyclic argument; h=a=0 has either zero completion or an explicit invariant coordinate line. Other rankT2 inputs and the entire fixed-F slice are not excluded. A reducible Q boundary has a genuine one-dimensional E_F intersection E_Q but an infinite edge. Its fixed-F tangent space has dimension18; every exact affine line through it has G commuting with E21 and cannot enter standard Frobenius. Directions liftable modulo t^3 form the reduced scheme with ideal(ud,vd,wa,wb,wc,x(c-a-b)), ten free coordinates and six linear components of dimensions15,15,14,14,14,13. This is not asserted to be the actual tangent cone or a classification of nonlinear deformations. No finite unknown four-window has been constructed.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_finite_edge_completion_search.py",
+        "scripts/check_structured_rank_t_two.py",
+        "scripts/check_completion_boundary_deformation.py"
+      ]
+    },
+    {
+      "id": "marked_completion_centralizer_frobenius_criterion",
+      "status": "proved_in_manuscript_with_independent_logical_review_and_exact_sample_checks",
+      "statement": "Over characteristic zero, any four traceless matrix triples satisfying the marked commutator completion equation define adjacent rank6 and single-factor rank4 tensors. The cubic intersection dimensions at the four cuts are 4+c_Q,4+c_F,4+c_P,4+c_G. Their four common centralizers are scalar if and only if the quadratic dual is standard finite graded Frobenius of type14641. Under that condition the fourth intersection is the tensor line, the fifth is zero, and all complementary pairings are perfect. No finite-edge, irreducibility or AS assumption is used in this equivalence.",
+      "proof": "sections/marked_completion_frobenius.tex:thm:marked-completion-frobenius",
+      "verification": [
+        "scripts/check_marked_completion_frobenius.py"
+      ],
+      "dependencies": [
+        "sections/marked_point_commutators.tex"
+      ],
+      "limits": "Formal verification and novelty are not established. The criterion does not imply Koszul/AS regularity."
+    },
+    {
+      "id": "marked_completion_quartic_kernel_defect",
+      "status": "proved_in_manuscript_with_independent_logical_review_and_exact_sample_checks",
+      "statement": "For every marked commutator completion, with no scalar-centralizer hypothesis, the pure-H cubic presentation gives dim A_(0,4)=34+dim K_(F,Q), since its degree4 relation map is the81-by48 completion operator. If all four centralizers are scalar, direct comparison of minimal syzygies gives dim Tor^A_(3,4)(S0,DS4)=dim K-1, with the analogous formula at each cyclic cut. Thus all four companion kernels must be one-dimensional for a Koszul AS candidate. Kernel dimension one only removes this quartic obstruction. The existing shape112 anti-diagonal rectangle specimen has a rational marked normalization with all four scalar centralizers, companion kernels dimension2, and A4 dimension36. The four quartic Tor defects are therefore1. All four chosen marked point pairs are reduced isolated points; the second edge contains two explicitly parametrized line fibers, so the specimen is not four-finite. Equivalently, for the48-by16 partial-trace reduction psi, the quartic Tor defect is15-rank psi on the standard Frobenius locus, so each cut must have rank15.",
+      "proof": "sections/marked_completion_frobenius.tex:lem:marked-completion-pure-cubic;prop:marked-completion-quartic-obstruction",
+      "verification": [
+        "scripts/check_marked_completion_frobenius.py"
+      ],
+      "limits": "The checker directly computes tensor, intersection and quotient ranks, not Tor. Higher Koszul and AS conditions remain separate. The normalized example reinterprets an existing non-Koszul specimen and is not claimed as a new counterexample."
+    },
+    {
+      "id": "marked_kernel_one_quintic_negative_calibration",
+      "status": "proved_from_existing_counterexample_with_exact_rational_normalization_and_degree_five_checks",
+      "statement": "The existing non-Koszul tensor_at(0) has a rational marked normal form at the four-cycle ([0:1:-1:0],[0:-1:-1:1],[0:-1:1:0],[0:-1:-1:1]). Four scalar centralizers, four companion kernels dimension1, A4=(35,35,35,35), and dual14641 all hold, but direct relation insertion gives A5=(63,56,56,56). Thus the new finite necessary conditions do not force the quintic Koszul condition in the general marked chart. F3=0 and all Q preserve ke3, giving a P2 edge fiber; this is not a counterexample in the four-finite residual locus. The chosen marked pairs are reduced isolated points.",
+      "proof": "sections/marked_completion_frobenius.tex:ex:marked-kernel-one-quintic-failure",
+      "verification": [
+        "scripts/check_marked_completion_frobenius.py --quintic"
+      ],
+      "dependencies": [
+        "computations/verify_nonkoszul_boundary.py",
+        "computations/frobenius_tensor.py"
+      ],
+      "limits": "Reexpression of an existing counterexample, not a new counterexample or a finite-edge residual construction. No formal verification or novelty certification."
+    },
+    {
+      "id": "fixed_edge_general_reconstruction_strata",
+      "status": "proved_with_independent_review_and_exact_symbolic_checks",
+      "statement": "For fixed F=(diag(-1,0,1),E12+E23,E31), the residual gauge cannot normalize general Q1v,Q2v to e1,e2. The first54 equations are exactly30 constraints plus unique G. General rankT2 has12 P variables and two affine Q3 variables with21 remaining equations on the independence chart. For simple-marked four-finite standard Frobenius windows, rankT1/rankZ0 and the entire rankZ2 stratum are excluded; the latter uses the full-row common-covector obstruction. Remaining rankZ1 exchanges the two kernel planes. The whole equal-plane branch W=kerZ=<e1,e3> is excluded, including noncyclic and scalar-vector boundaries. Other equal planes and transverse planes remain. A seven-coefficient moving-frame parametrization retains the physical frame and all original indices; a central-pair cut does not imply full triple reducibility.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_fixed_edge_gauge.py",
+        "scripts/check_fixed_edge_reconstruction.py",
+        "scripts/check_general_rank_t_two.py",
+        "scripts/check_rank_z_two_exclusion.py",
+        "scripts/check_rank_z_one_duality.py",
+        "scripts/check_rank_z_one_equal_plane_exclusion.py"
+      ],
+      "limits": "The rankT2 affine completion is a necessary-and-sufficient continuation procedure on its stated independence chart; subsequent Frobenius, finite-edge, quartic and AS tests remain distinct."
+    },
+    {
+      "id": "fixed_edge_rank_t_two_smooth_boundary_germ",
+      "status": "proved_with_exact_rational_rank_certificate_and_independent_review",
+      "statement": "At the displayed rankT2 completion with G=(0,2N,0), the fixed-F81-equation scheme in72 variables is smooth of dimension12. An actual12-parameter rational family has differential rank12 and the full Jacobian has rank60. Its unique local component satisfies G1=G3=0 and G2 in span(N,N^2), so every formal arc through this point is non-Frobenius.",
+      "proof": "research/notes/finite_edge_completion_search.tex",
+      "verification": [
+        "scripts/check_rank_t_two_smooth_boundary.py"
+      ],
+      "limits": "Only this germ, not the entire fixed-F completion scheme or other boundary points, is excluded. The family dimension is established, not inferred just from the tangent space."
+    },
+    {
+      "id": "rank_z_one_asymmetric_boundary_growth",
+      "status": "proved_in_manuscript_with_exact_polynomial_and_rational_checks",
+      "statement": "An explicit fixed-F polynomial completion family has a constant four-dimensional three-word quotient, giving dim A_(1,1+4m)>=4^m at every parameter, hence no standard Koszul AS point. At tau=1 it has opposite rank15, no signed symmetrization for any factor pair, scalar four centralizers, four companion kernels dimension1, all A4=35 and A5=56 with d3 rank36, and all four triples generate Mat3. Exactly the tested edges R1,R2 are finite of length20 while R3,R0 have explicit line fibers. The tau=1 point is non-Koszul despite exactness through degree5.",
+      "proof": "sections/rank_z_one_boundary.tex:prop:rank-z-one-uniform-growth;prop:rank-z-one-asymmetric-negative-control",
+      "verification": [
+        "scripts/check_rank_z_one_boundary_family.py"
+      ],
+      "limits": "R1/R2 length20 follows from finite complete intersection, not a reducedness check. This is not a four-finite counterexample; no novelty or formal-verification certification."
+    },
+    {
+      "id": "rank_z_one_boundary_all_affine_lines",
+      "status": "proved_with_exact_ideal_memberships_and_independent_review",
+      "statement": "At the tau=1 boundary point, fixed-F Jacobian rank62 gives tangent dimension10. The set of exact affine-line directions is precisely two linear3-planes and two lines. All four retain a line fiber in R3, so no fixed-F affine line through this point enters four-edge finiteness.",
+      "proof": "research/notes/finite_edge_completion_search.tex:par:rank-z-one-boundary-lines",
+      "verification": [
+        "scripts/check_rank_z_one_boundary_lines.py"
+      ],
+      "limits": "Set-theoretic direction classification only; no claim of radicality, actual tangent cone, nonlinear formal arcs or local-component classification."
+    },
+    {
+      "id": "rank_z_one_equal_plane_necessary_operator",
+      "status": "proved_with_exact_symbolic_checks",
+      "statement": "For rankT=rankZ=1 and equal kernel planes, all P2 column conditions plus T22e1=0 reduce to ker M for a3x4 operator, with dimension4-rank M. The first chart includes t=0 with four complete rank cases; the second chart Q1v in kv gives1+dim ker L. On rank3/invertible opens P2 is proportional to Q2. This solves exactly the stated partial equations, not the full completion.",
+      "proof": "research/notes/finite_edge_completion_search.tex:par:equal-plane-necessary-operator",
+      "verification": [
+        "scripts/check_equal_plane_necessary_operator.py"
+      ],
+      "limits": "Original physical indices retained, length2 fibers not discarded; common eigenline of Q2/P2 is not full-triple reducibility."
+    },
+    {
+      "id": "split_commuting_completion_quadratic_reduction",
+      "status": "proved_with_independent_review_and_exact_physical_coefficient_audit",
+      "statement": "For commuting A=Q2,B=P2 with v,Av,Bv independent and A,B individually simple-spectrum, retain the full physical frame S with S1=v. The45 middle-row/column equations and partial trace are solved exactly by7 G variables, or8 precisely when physical ke2 is a common eigenline. Adding8 diagonal variables leaves15 or16 variables and36 quadratic equations, necessary and sufficient for full completion at fixed base data. This covers all physical S, including one zero n_i and a pure-N column.",
+      "proof": "research/notes/finite_edge_completion_search.tex:par:split-commuting-completion",
+      "verification": [
+        "scripts/check_split_commuting_reduction.py"
+      ],
+      "limits": "This simple-spectrum statement is a subcase of commuting_all_spectrum_completion_reduction. Base data have additional parameters; nontransverse v, original rankT/rankZ conditions, finite edges and all-degree AS remain separate obligations."
+    },
+    {
+      "id": "commuting_all_spectrum_completion_reduction",
+      "status": "proved_with_independent_review_and_exact_original_coordinate_checks",
+      "statement": "For fixed F=(D,N,R), commuting trace-zero A=Q2,B=P2 and det[v,Av,Bv]!=0, the45 cross equations plus partial trace are solved by a14-variable G and the full-centralizer trace operator M with8,12,16 rows. The exact solution dimension is14-rank(M)+2(cA+cB-2). If A and B are individually cyclic, it is16 precisely when physical ke2 is their common eigenline, and15 otherwise, including repeated eigenvalues and nonsemisimple algebras. Recover the four remaining matrices by nonzero commutator minors, then impose36 quadratics.",
+      "proof": "research/notes/commuting_nonsimple_completion.tex",
+      "verification": [
+        "scripts/check_commuting_nonsimple_completion.py"
+      ],
+      "limits": "Dimensions are over fixed physical base data, not moduli dimensions. Noncyclic individual generators use the full-centralizer formula, not15/16. The general proof is not inferred from the ten exact test cases. Original rank constraints, four finite edges and all-degree AS remain."
+    },
+    {
+      "id": "rank_z_one_square_zero_exclusion",
+      "status": "proved_in_manuscript_with_independent_audit_and_exact_polynomial_checks",
+      "statement": "For the fixed F, assume A^2=AB=BA=B^2=0, det[v,Av,Bv]!=0, Q1v in span(v,Av) and P3v in span(v,Bv). The45 middle cross equations alone force every G_a to be upper triangular in the original physical frame. Thus the transverse rankT=rankZ=1 branch cannot have central algebra k[x,y]/(x,y)^2 in a simple-marked four-finite standard Frobenius window.",
+      "proof": "sections/rank_z_one_square_zero_exclusion.tex",
+      "verification": [
+        "scripts/check_rank_z_one_square_zero_exclusion.py"
+      ],
+      "limits": "Uses the stated two column conditions and necessary irreducibility; does not use partial trace, the36 corner equations or nonzero defect matrices. Nontransverse columns, general rankT2 and other fixed F are not excluded."
+    },
+    {
+      "id": "noncommuting_central_completion_charts_and_obstruction",
+      "status": "proved_with_independent_audit_and_exact_rational_certificates",
+      "statement": "Transverse noncommuting central pairs with the required rank-one commutator are covered by two explicit charts retaining the physical common invariant line. For individually cyclic A,B, the54x56 affine cross-plus-moment operator has rank at most42; on its nonempty rank42 open it is solvable with affine dimension14. The two rank-one column conditions give a nonempty rank44 open with affine dimension12. Four trace redundancies leave32 corner quadratics. One specified rational central pair has no solution even to the full81 completion equations: two stages of rational polynomial identities yield the nonzero constant -21/2.",
+      "proof": "research/notes/noncommuting_completion.tex",
+      "verification": [
+        "scripts/check_noncommuting_completion.py"
+      ],
+      "limits": "The exact minor110592 certifies a nonempty rank42 open, not completion existence after the32 quadratics. The excluded central pair is one fixed point; the whole noncommuting branch, rank-drop loci, four-edge finiteness and AS status remain open."
+    },
+    {
+      "id": "finite_quartic_high_generator_bound",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_quartic_high_generator_bound.tex",
+      "labels": [
+        "prop:finite-quartic-high-generator-bound",
+        "lem:finite-seven-eight-quadratic-rank",
+        "cor:finite-quadratic-supported-code-sharp",
+        "prop:finite-quartic-first-jet-bound",
+        "lem:quartic-jacobian-dependent-five-plane-specialization",
+        "cor:finite-dependent-five-quartics-obstruction"
+      ],
+      "statement": "For an R-finite generated S=R[z] module identified with an actual reduced four-edge-finite window, with mark fibres of dimension3 and Ann_R(M)_4=0, let m2,m3 count designated marks in projected D2,D3. Linear-in-z quartic annihilators have dimension<=m3; any quartic annihilator subspace V has dimV<=m3+max(5,m2), improved to m3+max(4,m2-1) if centre evaluation vanishes. A low-degree rank-one support upper bound suffices. Seven/eight marks impose at least six/seven quadratic conditions. Using adjacent-position trace gives sigma(m)=0 for m<=5,1 for6..8,m-7 for9..20. Strong bound dimV<=rank(j_C^1)+m3+sigma(m2). Proper Grassmann incidence specializes existence of a five-dimensional quartic subspace with identically zero Jacobian to every geometric parameter; no constant kernel rank required.",
+      "verification": [
+        "Written fibre/cyclic-module and evaluation-space proof independently audited",
+        "Root and two independent agents audited separation/residual-plane proof, adjacent trace, first-jet identification, and closed Pluecker incidence; Stacks 01WC/01W1 primary pages checked 2026-12-03"
+      ],
+      "limits": "Counts designated marks, not total noncyclic support. Requires finite R-module identification, fibre3, and no pure R quartic; the last follows from integral octic support. No finite-family exclusion by itself."
+    },
+    {
+      "id": "fixed_central_noncyclic_fibre",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the fixed D,N,R completion, four finite edges on det[v,Av,Bv] nonzero require both central matrices cyclic. The rank-one shift and two physical cross blocks force a line fibre without assuming central commutativity. This is a necessary filter, not a sufficient AS recognition test.",
+      "proof": "sections/fixed_central_noncyclic_fibre.tex",
+      "verification": [
+        "scripts/check_fixed_central_noncyclic_fibre.py"
+      ]
+    },
+    {
+      "id": "marked_eigenspace_transfer",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a residual marked-completion point, contracted cross equations describe its two adjacent fibres by kernels. Four finite edges force equality of the left and right eigenspace dimensions, invariant along the orbit. For fixed D,N,R an exceptional multiplicity-two orbit, when present, returns after four steps; it is not an algebra-period assertion.",
+      "proof": "sections/marked_eigenspace_transfer.tex",
+      "verification": [
+        "scripts/check_marked_eigenspace_transfer.py"
+      ]
+    },
+    {
+      "id": "fixed_eigenplane_pencils",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In every four-finite-edge completion with fixed F=(D,N,R), including nonreduced edges, the noncyclic directions on each side form a set of at most four geometric points and their shifted rank-one matrices are linearly independent. The marked rank-one subscheme on the incident edge has length at most two. The local transfer of determinantal ideals is valid for arbitrary F under the stated finiteness and multiplicity hypotheses.",
+      "proof": "sections/fixed_eigenplane_pencils.tex",
+      "verification": [
+        "scripts/check_fixed_eigenplane_pencils.py",
+        "scripts/check_fixed_noncyclic_pencil_contact.py",
+        "scripts/check_fixed_noncyclic_direction_bound.py",
+        "scripts/check_fixed_rank_one_scheme_transfer.py"
+      ]
+    },
+    {
+      "id": "finite_noncyclic_direction_scheme",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For fixed DNR with four finite edges the scheme in the direction plane cut out by rank[I,X,X^2] <= 2 is isomorphic to the finite Segre section and has length at most four. The length bound for finite linear sections is classical. The fixed-pencil finiteness and the scheme identification allow its application. Under all-middle-support-four, tangent-dimension-at-most-one and identification with the single marked slice, length four gives opposite symmetry; opposite rank at most nine then gives finite all-degree AS recognition. For rank ten the cited test rules out the non-locally-free boundary.",
+      "proof": "sections/finite_noncyclic_direction_scheme.tex",
+      "verification": [
+        "scripts/check_fixed_direction_scheme.py"
+      ]
+    },
+    {
+      "id": "marked_local_matrix_equivalence",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For arbitrary F and finite neighboring edges, at every residual point the two shifted matrices are left-right equivalent over the actual local ring. All determinantal ideals and local cokernel modules correspond, including on nonreduced edges.",
+      "proof": "sections/fixed_eigenplane_pencils.tex",
+      "verification": [
+        "scripts/check_marked_local_matrix_equivalence.py"
+      ]
+    },
+    {
+      "id": "finite_adjacent_rank_one_sections",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For arbitrary F with dim span(I,F)=4 and finite rank-one Segre slice of length m, any four-finite marked completion admits a closed contact divisor in that slice for each neighboring rank-one line or conic. Its length is 3 deg(l)+deg(row). At m<=2 both neighboring direction schemes are finite of length <=4, including a nonempty open set of F with m=0. At m=3,4 any positive-dimensional reduced part is one line at most; at m=3 only a common-kernel line is possible, and its contact forces the scalar point to belong to the span of the curvilinear length-three slice. No existence of such a completion is asserted. A common-kernel neighboring line also forces a cyclic A in W_F with A^2 in W_F, via the regular representation of its length-three contact divisor.",
+      "proof": "sections/finite_adjacent_rank_one_sections.tex",
+      "verification": [
+        "scripts/check_adjacent_rank_one_contact_degree.py"
+      ]
+    },
+    {
+      "id": "finite_ten_mark_quadric_net_and_low_degree_density",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In any reduced four-finite standard Frobenius window with generically invertible full opposite quadratic matrix, a reduced pure space curve of degree d<=4 contains at most 3d marked points, and any ten marks lie on at most a two-dimensional vector space of quadrics. For a twisted cubic or rational quartic at the putative extra mark, third minors vanish identically by double vanishing, and degree at most one for the Pluecker map rules out generic rank two; the known rank-one curve exclusions remove the other possibility. On the genus-three generally twisted-cubic branch e<=4 now forces all b_i>=3. If the two degeneration values are a rank-two evaluation and a plane cubic, only (3,3,3) remains; a plane conic and a plane cubic allow (3,3,3) or (3,3,4). A twisted cubic in the indicated window in fact carries at most eight marks (at nine, the adjugate would have constant kernel in generic rank three). At e=5 a degree-one relation forces a reduced base of type conic plus two lines or four lines, with fixed cycle 3B+L and twelve marks disjoint from component crossings. For e<=7 any base-degree-one relation forces the complete split (1,3,4): the octic is in the cube of the reduced base ideal, and a fourth-order line recovers global moving quadrics of degrees 1,3,4 by residual intersection. At e=5 the sum is ten; a net through the nine clean marks must have a fixed reduced cubic base, excluding (2,2,6). Thus only (2,3,5),(2,4,4),(3,3,4) remain at e=5. Exhausting all partitions of the determinant degree three and all special projection types bounds the entire genus-three generally twisted-cubic branch to eleven possible degree triples, down from twenty-two. At e=5 a degree-two relation with three independent coefficients can only have a nonplanar chain of three lines as its base: the six-mark conic plus line is incompatible with the opposite matrix at their junction, and a concurrent triple would force a horizontal contracted vertex and a tenth clean mark.",
+      "proof": "sections/finite_ten_mark_quadrics.tex",
+      "verification": [
+        "computations/verify_finite_ten_mark_quadrics.py"
+      ]
+    },
+    {
+      "id": "finite_slice_contact_compatibility",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four finite rank-one slices in a four-finite marked completion the two endpoint determinants give the same principal ideal on each shared slice. The four resulting contact schemes are isomorphic. Their local embedding dimensions obey max(eQ+eF-2,eQ-1,eF-1)<=eD<=min(eQ,eF). Exact rational examples exclude completions even with finite tested edges and equal support, length and algebra type of the adjacent contacts: their ideals in a square-zero planar triple can be (s) and (t).",
+      "proof": "sections/finite_slice_contact_compatibility.tex",
+      "verification": [
+        "computations/verify_finite_slice_contact_compatibility.py"
+      ]
+    },
+    {
+      "id": "finite_marked_hilbert_contact",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four-finite standard Frobenius windows with all middle supports four and opposite rank at least eleven, the sum of the local Hilbert function maxima over the off-diagonal Ext-neighbours of any geometric point is at most three, including windows without a simple point. At an off-diagonal incidence the contact ideal in the local point ring is principal. A point of peak at least four is isolated in this Ext graph, has peak exactly four and length at least sixteen, and is unique if present.",
+      "proof": "sections/finite_marked_hilbert_contact.tex",
+      "verification": [
+        "computations/verify_finite_marked_hilbert_contact.py"
+      ]
+    },
+    {
+      "id": "finite_planar_peak_self_isolation",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four-finite standard Frobenius windows with all middle supports four, a point of local Hilbert peak at least three is off-diagonally Ext-isolated. Its four single Segre sections have just the self evaluation in geometric support at any opposite rank. The earlier high-order half-turn theorem excludes peak four at opposite rank at least eleven.",
+      "proof": "sections/finite_marked_hilbert_contact.tex",
+      "verification": [
+        "computations/verify_planar_point_ext_isolation.py"
+      ]
+    },
+    {
+      "id": "finite_planar_common_tangent_octad",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a point of peak at least three the four tangent hyperplane ideals coincide after multiplying by the reduced point ideal. Their common scheme has length eight, each tangent cut has length seven and adjacent pairs cut length six. The two adjacent socle directions are independent and obstruct a projectivity realizing the canonical point correspondence on this octad.",
+      "proof": "sections/finite_marked_hilbert_contact.tex",
+      "verification": [
+        "computations/verify_common_tangent_octad.py"
+      ]
+    },
+    {
+      "id": "four_finite_dual_perpendicular_two_site_recognition",
+      "statement": "On every four-finite Frobenius candidate, all point-principal quotients admit complete linear resolutions. Two-site modules avoiding the finite marks are in their two-sided stable perpendicular. Vertex simples cannot belong to the thick category generated by those point quotients. Two-site Tor with the actual multiplication kernel correction detects linearity up to each specified step, giving an all-step equivalence, with no proved uniform finite endpoint.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_point_perpendicular.tex",
+      "verification": [
+        "computations/verify_dual_point_perpendicular.py"
+      ]
+    },
+    {
+      "id": "finite_matrix_flags_and_balanced_four_site_descent",
+      "statement": "Finite matrix flags in the quadratic dual give a sufficient all-degree Koszul bilateral AS test without a point-edge finiteness assumption. In a four-finite window a visible balanced four-site module admits rank descent by a genuine comparison of minimal resolutions. Four-quadric complete intersections admit such flags and a physical four-finite example uses nonpoint rank-two factors invisible to all point quotients. Block upper triangular relation matrices lift recognized balanced factors. For balanced rank two a nonzero reducible determinant certifies linearity and an identically zero determinant excludes it.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_balanced_four_site_flags.tex",
+      "verification": [
+        "computations/verify_dual_balanced_four_site_flags.py"
+      ]
+    },
+    {
+      "id": "klein_matrix_flags_indecomposable_four_site",
+      "statement": "Rank-two matrix flags also transfer through the nontrivial Klein cocycle without homogeneous source flags, with an exact noncommutative four-finite example.",
+      "proof": "sections/dual_klein_matrix_flags.tex",
+      "verification": [
+        "computations/verify_dual_klein_matrix_flags.py"
+      ],
+      "status": "proved_under_stated_hypotheses"
+    },
+    {
+      "id": "balanced_rank_two_integral_strand",
+      "statement": "For a balanced four-site rank-two module with irreducible first determinant the middle two multiplication ranks belong to {5,6}; both equal six exactly for a linear presentation. The corresponding balanced generated syzygy again has irreducible determinant. A finite return of such full-rank steps certifies all degrees. The explicit noncommutative Klein example has a nonzero off-diagonal Ext and is not a realization of the orthogonal locus.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_balanced_four_site_flags.tex",
+      "verification": [
+        "computations/verify_dual_balanced_four_site_flags.py",
+        "computations/verify_dual_klein_matrix_flags.py"
+      ]
+    },
+    {
+      "id": "balanced_rank_two_syzygy_curve_orbits",
+      "statement": "For a generically faithful irreducible curve of balanced rank-two matrix states, the left quadratic-dual multiplication recovers the preceding good state, hence dominant successor maps extend to isomorphisms of the smooth projective parameter curves. When multiplication is compatible at all parameters and columns stay independent, all-degree linearity is equivalent to avoidance of the inverse forward-iteration translates of the finite rank-drop locus. This gives explicit exceptional orbit sets for rational and elliptic bases; it presupposes an invariant family. A four-finite complete-intersection example supplies a whole P1 of inequivalent linear factors, with no excluded parameters, including both reducible endpoints.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_balanced_syzygy_parameter_curves.tex",
+      "verification": []
+    },
+    {
+      "id": "balanced_ci_rank_two_classification",
+      "statement": "For each fixed commutative quadratic complete intersection E on four generators, all generated balanced rank-two modules are linear in all degrees exactly when the commutative determinant of their first relation matrix is not identically zero. A Segre intersection and a trace-zero conic argument force any integral determinant to lie in the web. All linear classes, their exact syzygy periods and the smooth-determinant closure in the finite-edge case are determined, including singular quadrics, ordered partner extensions, split sums and tangent self-extensions. These are modules on E, not a coverage theorem for all indexed algebras. For finite edges the smooth-determinant component is irreducible of matrix dimension ten and generic isomorphism dimension three; outside it each of the finitely many determinant values is a clopen stratum with at most two module classes. For a general fixed web the ten transverse rank-two quadrics give twenty marks and exactly 200 isolated split classes outside the main family.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_complete_intersection_balanced_classification.tex",
+      "verification": [
+        "computations/verify_ci_balanced_rank_two_classification.py"
+      ]
+    },
+    {
+      "id": "one_symmetric_ci_edge_clifford_prolongation",
+      "statement": "In any standard finite Frobenius window with a symmetric basepoint-free CI edge, a single linear kernel in Hom(V,U) detects the entire symmetric Clifford chart. The genuine triple overlaps exclude every nonzero singular witness, without assuming finiteness of point edges. Otherwise the induced cyclically adjacent module has Hilbert vector (4,6,4) and vanishing third layer. The residual module has only scalar degree-zero endomorphisms; both it and its reversed dual have linear presentations. The residual existence problem is separate; the subsequent rank-six window criterion decides AS behaviour on every candidate. Within the specified CI-edge stratum, (A,T) determines indexed isomorphism and the Clifford locus is both open and closed.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_edge_prolongation.tex",
+      "verification": [
+        "computations/verify_ci_balanced_rank_two_classification.py"
+      ]
+    },
+    {
+      "id": "one_ci_residual_three_layer_module_frobenius_converse",
+      "statement": "For a designated symmetric CI edge, a residual three-layer module with bilateral linear presentations and faithful degree-two action reconstructs a finite standard Frobenius window exactly when two explicit 40-by-24 matrices have rank 20 and its degree-zero endomorphisms are scalars. Pair isomorphisms are exactly index-preserving window isomorphisms. For the square-zero coordinate CI, no residual module has the compatible coordinate parity grading, and every such module has nonzero fixed-algebra degree-zero self-Ext in degree one. For the cyclic window the low opposite rank gives the all-degree criterion recorded in one_ci_residual_period_and_duality.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_residual_module_converse.tex",
+      "verification": []
+    },
+    {
+      "id": "one_ci_residual_period_and_duality",
+      "statement": "In the residual symmetric-CI-edge stratum the opposite edge is symmetrizable exactly when the three-layer module is isomorphic to its reversed dual. The symmetry is then unique projectively. The minimal period is two exactly for isomorphic recovered pairs after two steps with an opposite CI edge, and is four otherwise. Adjacent symmetry forces the opposite cut to have rank six. All four-finite candidates passing the residual finite tests are therefore standard Koszul AS-regular; all other candidates on this chart have the existing finite low-rank all-degree decision.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_residual_period.tex",
+      "verification": []
+    },
+    {
+      "id": "one_ci_residual_clifford_linearity_obstruction",
+      "statement": "For three-layer (4,6,4) modules over a fixed four-quadric Artin CI, all-degree linearity is a rank and determinantal-height test on a length-two Clifford complex over a polynomial ring. The module and its reversed dual cannot both have a linear resolution; at least one has a nonlinear Tor strand at every homological index from nine onward, and the six possible central-rank pairs give explicit asymptotic Betti coefficients. Every partial complete intersection of s defining quadrics has maximal module complexity s. The separate window-level cyclic test is given by the rank-six corollary. All hypersurface eventual Betti ranks are given by the specialized Clifford matrices; on a line they lie between 16 and 48 under both linear presentations.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_residual_clifford_linearity.tex",
+      "verification": []
+    },
+    {
+      "id": "arbitrary_fixed_finite_edge_contact_quartic",
+      "statement": "For any fixed reduced finite edge admitting a reduced four-finite Frobenius window, every possible complementary determinant must contain both families of twenty planes. When the contact quartic spans a line, at most two completions exist, and any one with opposite rank greater than six is unique. A rank-two surface on any actual complementary presentation forces the matrix to be equivalent to a symmetric presentation and the opposite cut to have rank six. The general six-relation edge has no standard AS completion (each one-sided plane test has rank 126).",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_quartic.tex",
+      "verification": [
+        "computations/verify_finite_edge_contact_quartics.py"
+      ]
+    },
+    {
+      "id": "symmetric_ci_generic_unique_regular_completion",
+      "statement": "A general basepoint-free four-quadric web, including the explicit five-frame example, has exactly one standard AS completion, the symmetric Clifford completion. For every such web with finite ordered-factor support, including nonreduced support and a web containing a square, the canonical determinant has class group Z and a unique four-by-four linear presentation. A rank-125 test using the full contact scheme suffices for uniqueness of regular completion.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_generic_clifford_rigidity.tex",
+      "verification": [
+        "computations/verify_one_ci_contact_quartic.py"
+      ]
+    },
+    {
+      "id": "boolean_ci_unique_regular_completion",
+      "statement": "The symmetric edge of the square-zero four-coordinate complete intersection admits exactly one indexed regular completion, the four-variable pairwise anticommuting skew polynomial algebra. Propagation of the six degree-one components supplies four independent predecessor vertices, eliminating all residual finite Frobenius modules from the AS locus on this edge.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/dual_one_ci_boolean_as_rigidity.tex",
+      "verification": []
+    },
+    {
+      "id": "rank_sixteen_single_marked_edge_birationality",
+      "statement": "At the known rational regular point t with opposite rank 16, each of the four single marked edges determines the entire indexed window, even among completions without any imposed symmetry. Both one-sided and joint plane conditions have rank 125 in each slot; all six determinant partials restricted to a fixed projective three-space generate its full degree-five piece. The forgetful map from the fifteen-dimensional component to the image of any one marked edge is birational in characteristic zero. The one-edge isomorphism criterion holds on a nonempty open of that component.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_quartic.tex",
+      "verification": [
+        "computations/verify_full_rank_single_edge_reconstruction.py"
+      ]
+    },
+    {
+      "id": "single_edge_local_equations_at_full_rank",
+      "statement": "Near all four marked edges of each of the regular rational points r and t, inside the 60-dimensional Grassmannian, the one-sided contact-quartic rank condition cuts out the smooth codimension-15 realizable edge germ scheme-theoretically. Either side alone is necessary and sufficient for a unique regular extension there (rank 16 near t, and 10 or 16 near r). Flatness upgrades equality of the local closure to an open neighbourhood of actual regular completions.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_contact_local_equations.tex",
+      "verification": [
+        "computations/verify_single_edge_contact_tangent.py"
+      ]
+    },
+    {
+      "id": "subcanonical_curve_recovers_window_up_to_reversal",
+      "statement": "For every reduced four-finite Frobenius window of opposite rank above six, submaximal minors of any edge define a degree-20, arithmetic genus-21 locally complete intersection ACM curve with canonical sheaf O(2). On a dense open of the 15-dimensional component it determines the marked regular window up to indexed reversal; the two possibilities differ at the explicit t. The reconstruction includes the rank-10 point r as well as the rank-16 point t.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_subcanonical_curve.tex",
+      "verification": [
+        "computations/verify_single_edge_curve_quartic.py"
+      ]
+    },
+    {
+      "id": "reduced_symmetric_exceptional_enriques",
+      "statement": "In a reduced four-finite actual determinant with a rank-two surface, its singular surface is a smooth degree-ten Enriques surface, the quotient of its ordered-factor K3 cover in P3 x P3.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_quartic.tex",
+      "verification": []
+    },
+    {
+      "id": "marked_separator_cubics_force_unique_contact_quartic",
+      "statement": "For any reduced four-finite Frobenius window whose marked separator cubics are integral with no rank-zero matrix, finitely many rank-one points, and smooth at the other nineteen marks, the opposite determinant spans the whole space of contact quartics. A nineteen-pair cubic interpolation and mixed Hessian give a proof independent of the component and of modular ranks. Any high-opposite-rank completion of such an edge is unique.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_marked_cubic_interpolation.tex",
+      "verification": []
+    },
+    {
+      "id": "marked_determinant_valuative_reconstruction",
+      "statement": "At any reduced four-finite high-opposite-rank Frobenius completion, membership of the marked pair (edge, complementary determinant) in the closure of a family lifts to membership of the window in its tensor closure up to the two remaining basis changes. Relative Quot, class-group rigidity for torsion-free rank-one sheaves, and the adjacent-rank bound lift a linear presentation even over the special fibre. For the fifteen-dimensional component this transfers the exact all-degree AS test (degrees 14,13,16) to the marked-image closure. At contact rank 125 only the underlying edge-closure membership is needed.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_quot_specialization.tex",
+      "verification": []
+    },
+    {
+      "id": "canonical_ci_pairs_disjoint_from_main_edge_closure",
+      "statement": "No finite-support symmetric CI web with its canonical quartic is in the marked one-edge closure of the fifteen-dimensional component, including nonreduced webs. When its contact matrix has rank 125, its underlying edge is outside even the unmarked edge closure. Otherwise only the canonical pair has been excluded. The obstruction is the incompatibility of vertex indices 2 and 4 after lifting the presentation.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_quot_specialization.tex",
+      "verification": []
+    },
+    {
+      "id": "relative_edge_frame_reconstruction",
+      "statement": "After finite etale ordering of the twenty marks, two projective frames recover the regular window as a morphism near each of the eight marked edges at r,t. Locally the family with two new bases is a PGL4 squared torsor. Near r the rank-10 edges form a smooth divisor in the realizable edge locus, and the opposite determinant vanishes there to order six.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/single_edge_relative_frames.tex",
+      "verification": []
+    },
+    {
+      "id": "five_frame_common_quartic_cubic_obstruction",
+      "statement": "At the rational five-frame symmetric edge the two one-sided contact tangent ranks are zero and the common tangent rank is fifteen over Q. All second-order obstructions on the six residual skew tangent directions vanish. Six independent third-order equations on that slice are a nondegenerate quadric times its six coordinates, after allowing arbitrary second-order lifts.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/five_frame_contact_obstructions.tex",
+      "verification": [
+        "computations/verify_five_frame_contact_jets.py"
+      ]
+    },
+    {
+      "id": "five_frame_reduced_contact_germ",
+      "statement": "At the reduced five-frame edge the reduced germ of the common contact-quartic condition coincides with the reversible edge locus, and every geometric point nearby has exactly one reduced four-finite Frobenius completion, regular in all degrees. The contact scheme itself has nonzero square-zero nilradical at the five-frame point.",
+      "status": "proof_written",
+      "proof": "sections/five_frame_contact_obstructions.tex",
+      "verification": [
+        "computations/verify_five_frame_contact_jets.py"
+      ]
+    },
+    {
+      "id": "global_contact_differential_recognition",
+      "statement": "At a reduced finite edge admitting a unique contact quartic, Grassmann tangent codimension above 16 excludes every reduced four-finite Frobenius completion. At codimension 16 all realizations must be bisymmetric and an explicit Gram test plus path lengths 3 and 21 decides existence of a regular extension, unique if present. At codimension 15 around any realized nonbisymmetric high-rank Frobenius window, the smooth common-contact germ locally parametrizes actual Frobenius completions. A rational smooth elliptic-pencil window attains codimension 16 for each one-sided condition and for their common condition.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_tangent_bound.tex",
+      "verification": [
+        "computations/verify_reversible_edge_contact_threshold.py"
+      ]
+    },
+    {
+      "id": "multiple_contact_quartic_pencil_filter",
+      "statement": "For a fixed reduced edge with k-dimensional space of contact quartics, the marked-incidence tangent map D_F has rank at most k+15 for any actual four-finite Frobenius determinant, or k+14 for any nonbisymmetric one. Testing these minors on the projective quartic space cuts down possible determinants before seeking their presentations. In a pencil with one rank-18 test value there are at most 18 possible determinants and 36 Frobenius completions; a rank-17 test value bounds nonbisymmetric completions of opposite rank above six by 17. If the nonbisymmetric determinantal locus is empty, the Gram and path test decides the entire regular fibre without assuming uniqueness of the quartic.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/finite_edge_contact_tangent_bound.tex",
+      "verification": []
+    },
+    {
+      "id": "submaximal_curve_intrinsic_quartic_pencil",
+      "statement": "At any reduced four-finite Frobenius edge every nonzero symmetric Gram is invertible and unique up to scale. For opposite rank above six the quartics in the square of the intrinsic rank-two curve ideal sheaf have dimension exactly one plus the Gram-kernel dimension, hence either one or two. Both occur. In the one-dimensional case the embedded curve recovers the oriented six-space up to transposition on any component, including for nonreduced curves.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/submaximal_curve_double_quartics.tex",
+      "verification": [
+        "computations/verify_submaximal_gram_and_quartics.py"
+      ]
+    },
+    {
+      "id": "binary_five_curve_regular_extension",
+      "statement": "For every such edge admitting a Gram, the canonical reversible extension fails standard all-degree regularity exactly when a rational normal quintic of rank-two matrices has all left kernel lines or all right kernel lines inside a fixed plane. Above opposite rank six only the finitely many reduced irreducible components of the intrinsic submaximal curve need be checked; an integral curve guarantees regularity of the reversible extension.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/submaximal_curve_double_quartics.tex",
+      "verification": []
+    }
+  ]
+}

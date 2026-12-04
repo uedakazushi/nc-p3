@@ -21,6 +21,7 @@ if sympy.__version__ != "1.14.0":
 PY
 
 python3 scripts/check_project.py
+python3 scripts/check_research_structure.py
 
 if [[ "${1:-}" == "--tex" ]]; then
   for program in latexmk lualatex kpsewhich; do

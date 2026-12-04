@@ -1,0 +1,21 @@
+# 同型・周期・成分の接合
+
+2026-12-04 / v1。閲覧案内。分類の完全性をここで認定しない。
+
+## 扱う問い
+
+添字保持同型、最小周期、枝間の重複、成分・交差・特殊化を扱う。通常のgraded同型、Zhang twist、周期構造を指定した同型、qgr同値、導来同値とは区別する。
+
+| 入口となる結果 | 正本 |
+|---|---|
+| 有限四辺に関する比較のデータ | [planar_point_flags.tex](../../sections/planar_point_flags.tex)、`thm:finite-all-window-keys` |
+| 標準四窓の有限周期判定 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-period-test` |
+| 楕円鉛筆内の周期 | [elliptic_reversible_pencil.tex](../../sections/elliptic_reversible_pencil.tex)、`cor:elliptic-pencil-period` |
+
+各結果の正確な対象・仮定・結論を正本から確認する。正則対象間の同型判定が可能なことと、未認証候補のAS性を判定できることは別である。
+
+## 一つの比較を選ぶ
+
+比較する二対象、その基底変更群、同型の意味、保たれる追加構造を固定する。不変量の一致が必要条件だけなら、十分性や復元定理を別に確認する。表示パラメータ数、同型類像の次元、接空間、成分の次元を混同しない。
+
+具体的な族の同型定理は、その族の原稿に置かれているため[具体的な族](families.md)からも探す。モジュールをまたぐ成果があることは正常であり、閲覧区分を排他的な数学的分類とみなさない。

@@ -1,0 +1,70 @@
+# 対象を選ぶ再現ガイド
+
+2026-12-04 / 現行版。
+
+研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
+
+## 環境とコマンドの取得
+
+リポジトリのルートで実行する。依存の正本は [requirements-symbolic.txt](../../requirements-symbolic.txt)。Python 3、SymPy、python-flint、NumPyを使用する計算がある。LuaLaTeX組版にはlatexmk、LuaTeX-ja、日本語フォントも必要である。環境と権限の確認は [Cloud環境](../../docs/cloud_codex_ja.md) に従う。
+
+```sh
+python3 scripts/research_context.py commands "語句またはファイル名"
+```
+
+[commands.json](commands.json) は現在の入力に対する再現コマンドを保持する。`--output`、`--field`、`--frame`、`--fixture`、`--composition-check`等の指定は検証対象を変える。検索結果を一括実行せず、対象の証明・コードを読んで選ぶ。
+
+既存証明書への出力を持つコマンドはそのファイルを書き換える。比較を目的とする場合は、当該スクリプトの出力オプションを確認して `build/` に生成し、元の証明書と比較する。入力・依存バージョン・対象範囲を揃え、差があれば理由を調べる。単なるファイル一致は数学的主張全体の証明ではない。
+
+## 検査の種類
+
+| 検査 | 確認すること | それだけでは確認しないこと |
+| --- | --- | --- |
+| `scripts/check_project.py` | 参照・入力・JSON・原稿構成 | 定理の正しさ、全次数AS性 |
+| `scripts/check_research_structure.py` | 短い入口・台帳の参照・検索出力量・二重登録 | 数学的な全被覆・完全な証明依存 |
+| 係数恒等式・単元小行列式 | 指定した母数域の式と階数 | 除外因子上の同じ結論 |
+| 指定点・有限体・有理数標本 | その入力の計算結果 | 一般点や全パラメータの認証 |
+| 証明書の厳密再計算 | 当該証明書が表す有限計算 | 証明書の対象外の被覆・特殊化 |
+| LuaLaTeX組版 | 原稿・参照・表示の生成 | 数学的証明の独立確認 |
+
+計算結果の適用範囲と実施状態は [validation](../validation.json) と各主張のレコードに記す。有限計算を全次数認証に接続する構造定理は、正確な仮定を別に確認する。
+
+## 原始入力・全母数を保つ検算
+
+### 有限残余二次式、重根、無限遠根
+
+対象は `cubic_cone_genus_two` を含む計算と対応する残余幾何の節である。検索には `residual_roots`、`nontriangular`、`triangular`を使う。
+
+右上成分を一にした模型の原一次・二次枠、下三角の `m=0` における完備枠、`m!=0` の必要原二次関係は検証範囲が異なる。必要な関係の部分枠を全関係と呼ばない。全射影支持の判定には原稿の低次表示・支持の議論が必要である。
+
+重根・無限遠根の検算は、全母数の係数恒等式、指定小行列式、完全関係枠を検査する。一次・二次までの独立検算を、任意次数の共通零点の証明へ拡張しない。後者は本文の係数比較を入力とする。
+
+一般節点母数では原始係数から恒等式・固定小行列式・分母を再構成し、一時キャッシュの存在を再現の前提にしない。尖点・固定 `r` には次の語でコマンドを選べる。
+
+- `ramified_residual_roots`、`ramified_symmetric_roots`
+- `residual_roots_rho_zero`、`residual_roots_cusp_support`
+- 共通四次恒等式：`ramified_moving_quartics`
+
+### 五切断モデルと極化証明書
+
+共通因子の検算は、母数を残した三切断の全条件と座標変換を扱う。積曲面模型では変換の15恒等式を検査する。極化の一般母数恒等式と、指定データの全中心・全テンソル支持の証明書は別の入力である。
+
+```sh
+python3 computations/verify_cubic_cone_genus_two_joint_product_model.py
+python3 computations/verify_cubic_cone_genus_two_joint_polar_lifts.py --json build/joint-polar-certificate.json
+cmp computations/cubic_cone_genus_two_joint_polar_certificate.json build/joint-polar-certificate.json
+python3 computations/verify_cubic_cone_genus_two_joint_polar_special.py --json build/joint-polar-special-certificate.json
+cmp computations/cubic_cone_genus_two_joint_polar_special_certificate.json build/joint-polar-special-certificate.json
+```
+
+`polar_lifts`は節点・尖点各320個の一般母数恒等式と両指定データの全中心証明書、`polar_special`は特殊16指定データの全テンソル支持証明書を対象とする。幾何学的被覆や開集合への拡張は原稿の一般証明を根拠とする。
+
+## 重い境界検算と独立な構造的証明
+
+二変数境界では係数を有理関数体 `QQ(u,v)` の元として扱う。数値標本や補間を一般係数の厳密計算と読み替えない。`boolean_quadric_homology`の五変数厳密消去は二変数の対照計算より重い。
+
+`trivial_extension_bitor`の `--field ci`、`--field two`、`--field eight`は同じ確認ではない。八変数の正確な最終階数は、それを必要としない基点枝の構造的排除と区別する。後者には [左右反転による非Koszul性](../../sections/partial_symmetric_as.tex) の証明がある。重い八変数計算の完了を他の作業の前提にしない。
+
+[積型netの支配性](../../sections/product_net_boundary.tex) の小行列式 `-696/78125` はチャートの支配性を支える。AS正則性や同型類次元の判定ではない。相異なる八点の標本、四次正確性、五次障害の指定値と、全配置を覆う普遍的Tor下界も区別する。
+
+戻り辺一回Tor、長さ七までの各切断、量子・Ore対照点のコマンドには `one_return`、`general_cut`、`cut_tor`を使う。新しい入力を比較するときは符号・左右・始点・内部次数と係数体を揃える。数学的規約は [方法上の注意](research-methods.md) と対応する主原稿の節を参照する。
