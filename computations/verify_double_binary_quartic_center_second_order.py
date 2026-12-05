@@ -42,7 +42,7 @@ def quotient(rows, width, precision):
     proj[:,:,piv]=-r[:,:len(piv),free].transpose(0,2,1)%P
     return proj,free,r[:,len(piv):]
 
-def center(tensors):
+def center(tensors, *, with_words=False):
     precision = len(tensors)
     rules=[]
     for p in range(4):
@@ -83,7 +83,10 @@ def center(tensors):
         block[:,:,35*p:35*(p+1)]=np.stack([image(p,w+(i,)) for w in words[p,4]],axis=2)
         block[:,:,35*next_p:35*(next_p+1)]=-np.stack([image(p,(i,)+w) for w in words[next_p,4]],axis=2)
         equations.append(block)
-    return reduce_units(np.concatenate(equations,axis=1))
+    reduced_rows, pivots = reduce_units(np.concatenate(equations, axis=1))
+    if with_words:
+        return reduced_rows, pivots, words
+    return reduced_rows, pivots
 
 def residual_coefficients(tensor, layers):
     """Schur determinant after scaling out the twelve row and column factors."""
