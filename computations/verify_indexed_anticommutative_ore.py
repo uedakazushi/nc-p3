@@ -104,6 +104,22 @@ def main():
                     count+=1
         counts.append(count)
     assert counts==[8,40]
+    # Check the leading commutator at each start and on each pure axis.
+    for start in (0, 1):
+        for a in range(3):
+            others = tuple(j for j in range(3) if j != a)
+            pure, sign = anti_nf((a,) * 3 + others)
+            for r in (1, 2, 4):
+                left = primal_nf(start, (3,) * r + (a,) * 4)
+                right = primal_nf(start, (a,) * 4 + (3,) * r)
+                leading = {}
+                for word in left.keys() | right.keys():
+                    if word.count(3) >= r - 1:
+                        coefficient = s.expand(left.get(word, 0) - right.get(word, 0))
+                        if coefficient != 0:
+                            leading[word] = coefficient
+                expected = {pure + (3,) * (r - 1): 4 * r * (-1)**start * sign * G[a]}
+                assert leading == expected, (start, a, r, leading)
     # Verify degree-two orthogonality at both starting parities.
     for start in (0,1):
         primal=[];dual=[]
@@ -185,6 +201,7 @@ def main():
         'regular_four_window_coefficient_dimension':21,
         'normal_form_parameter_map_rank':21,'normal_form_parameter_count':24,
         'gauge_kernel_dimension':3,'top_tensor':'linear in H and G',
+        'fourth_power_commutator_leading_terms':'PASS',
         'opposite_rank':'6 if outer G=0, otherwise 8',
         'low_rank':'exactly the symmetric Clifford subchart',
         'pure_outer_one_period_witness':'PASS',
