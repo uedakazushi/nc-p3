@@ -95,7 +95,7 @@ def residual_coefficients(tensor, layers):
     cuts = np.array([
         scaled_cut(layers[d].get(PLUS, zero), layers[d + 1].get(FIRST, zero),
                    layers[d + 1].get(SECOND, zero), layers[d + 2].get(BOTH, zero))
-        for d in range(4)
+        for d in range(len(layers) - 2)
     ])
     rows, pivots = reduce_units(cuts)
     assert len(pivots) == 14
@@ -106,7 +106,7 @@ def residual_coefficients(tensor, layers):
         sum(int(schur[i, 0, 0]) * int(schur[d - i, 1, 1])
             - int(schur[i, 0, 1]) * int(schur[d - i, 1, 0])
             for i in range(2, d - 1)) % P
-        for d in (4, 5)
+        for d in range(4, len(layers))
     ]
 
 
@@ -230,52 +230,110 @@ def main(on_compatible_jet=None):
             tag, tangent = tangent_directions[index]
             third[tag] = (third.get(tag, 0) + scale * tangent) % P
             assert not quartic_conditions(third).any()
-            source = schur_source(4, [first, second_layer, third], inverse)
-            fourth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
-            cubic_layers[3] = sum(third.values()) % P
-            layers = [*cubic_layers, sum(fourth.values()) % P]
-            rows, pivots = center(np.array(layers))
-            assert len(pivots) == 135 and not rows[:4, 135:].any()
-            obstruction = rows[4, 135:].flatten().tolist()
-            assert nmod_mat(rows[4, 135:].tolist(), P).rank() == 2
-            assert nmod_mat(linear + [obstruction], P).rank() == 1
-            def quintic_conditions(fourth_layer):
-                source = schur_source(5, [first, second_layer, third, fourth_layer], inverse)
-                zero = np.zeros((16, 16), dtype=np.int64)
-                return np.array([
-                    int(value)
-                    for tag in systems
-                    for value in systems[tag].obstruction(source.get(tag, zero))
-                ])
+            def lift_to_five(third):
+                source = schur_source(4, [first, second_layer, third], inverse)
+                fourth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+                cubic_layers[3] = sum(third.values()) % P
+                layers = [*cubic_layers, sum(fourth.values()) % P]
+                rows, pivots = center(np.array(layers))
+                assert len(pivots) == 135 and not rows[:4, 135:].any()
+                obstruction = rows[4, 135:].flatten().tolist()
+                assert nmod_mat(rows[4, 135:].tolist(), P).rank() == 2
+                assert nmod_mat(linear + [obstruction], P).rank() == 1
+                def quintic_conditions(fourth_layer):
+                    source = schur_source(5, [first, second_layer, third, fourth_layer], inverse)
+                    zero = np.zeros((16, 16), dtype=np.int64)
+                    return np.array([
+                        int(value)
+                        for tag in systems
+                        for value in systems[tag].obstruction(source.get(tag, zero))
+                    ])
 
-            original = quintic_conditions(fourth)
-            conditions = []
-            for (tag, tangent), row in zip(tangent_directions, linear):
-                trial = dict(fourth)
-                trial[tag] = (trial.get(tag, 0) + tangent) % P
-                change = (quintic_conditions(trial) - original) % P
-                conditions.append([row[center_column], *change.tolist()])
-            target = [int(obstruction[center_column]), *original.tolist()]
-            rank = nmod_mat(conditions, P).rank()
-            augmented = nmod_mat(conditions + [target], P).rank()
-            assert rank == augmented == 1
-            index = next(i for i, row in enumerate(conditions) if row[0])
-            scale = -target[0] * pow(conditions[index][0], -1, P) % P
-            tag, tangent = tangent_directions[index]
-            fourth[tag] = (fourth.get(tag, 0) + scale * tangent) % P
-            assert not quintic_conditions(fourth).any()
-            source = schur_source(5, [first, second_layer, third, fourth], inverse)
-            fifth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+                original = quintic_conditions(fourth)
+                conditions = []
+                for (tag, tangent), row in zip(tangent_directions, linear):
+                    trial = dict(fourth)
+                    trial[tag] = (trial.get(tag, 0) + tangent) % P
+                    change = (quintic_conditions(trial) - original) % P
+                    conditions.append([row[center_column], *change.tolist()])
+                target = [int(obstruction[center_column]), *original.tolist()]
+                rank = nmod_mat(conditions, P).rank()
+                augmented = nmod_mat(conditions + [target], P).rank()
+                assert rank == augmented == 1
+                index = next(i for i, row in enumerate(conditions) if row[0])
+                scale = -target[0] * pow(conditions[index][0], -1, P) % P
+                tag, tangent = tangent_directions[index]
+                fourth[tag] = (fourth.get(tag, 0) + scale * tangent) % P
+                assert not quintic_conditions(fourth).any()
+                source = schur_source(5, [first, second_layer, third, fourth], inverse)
+                fifth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+                return fourth, fifth
+
+            fourth, fifth = lift_to_five(third)
             coeffs = residual_coefficients(reduced(w), [first, second_layer, third, fourth, fifth])
             assert coeffs[0] == 0
             residual_values.append(coeffs[1])
-            if trial_number == 2:
-                assert coeffs[1] == 0
-                if on_compatible_jet is not None:
-                    on_compatible_jet(np.array([*cubic_layers, sum(fourth.values()) % P]))
-                print("Joint lift with residual coefficients zero through degree five; marked shift =", shift, flush=True)
+            if trial_number != 2:
+                continue
+            assert coeffs[1] == 0
+            if on_compatible_jet is not None:
+                on_compatible_jet(np.array([*cubic_layers, sum(fourth.values()) % P]))
 
+            def lift_to_six(third, fourth, fifth):
+                prior = [first, second_layer, third, fourth]
+                fifth_tensors = [reduced(w), *(sum(layer.values()) % P for layer in [*prior, fifth])]
+                rows, pivots = center(np.array(fifth_tensors))
+                assert len(pivots) == 135 and not rows[:5, 135:].any()
+                obstruction = rows[5, 135:].flatten().tolist()
+                assert nmod_mat(rows[5, 135:].tolist(), P).rank() == 2
+                assert nmod_mat(linear + [obstruction], P).rank() == 1
 
+                def sixth_conditions(fifth_layer):
+                    source = schur_source(6, [*prior, fifth_layer], inverse)
+                    zero = np.zeros((16, 16), dtype=np.int64)
+                    return np.array([
+                        int(value)
+                        for tag in systems
+                        for value in systems[tag].obstruction(source.get(tag, zero))
+                    ])
+
+                original = sixth_conditions(fifth)
+                conditions = []
+                for (tag, tangent), row in zip(tangent_directions, linear):
+                    candidate = dict(fifth)
+                    candidate[tag] = (candidate.get(tag, 0) + tangent) % P
+                    change = (sixth_conditions(candidate) - original) % P
+                    conditions.append([row[center_column], *change.tolist()])
+                target = [obstruction[center_column], *original.tolist()]
+                rank = nmod_mat(conditions, P).rank()
+                augmented = nmod_mat(conditions + [target], P).rank()
+                assert rank == augmented == 1
+                index = next(i for i, row in enumerate(conditions) if row[0])
+                scale = -target[0] * pow(conditions[index][0], -1, P) % P
+                tag, tangent = tangent_directions[index]
+                fifth[tag] = (fifth.get(tag, 0) + scale * tangent) % P
+                assert not sixth_conditions(fifth).any()
+                source = schur_source(6, [*prior, fifth], inverse)
+                sixth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+                values = residual_coefficients(reduced(w), [*prior, fifth, sixth])
+                return values
+
+            sixth_values = []
+            for choice in range(3):
+                cubic_shift = choice
+                if choice == 2:
+                    constant, displaced = sixth_values
+                    cubic_shift = -constant * pow((displaced - constant) % P, -1, P) % P
+                changed = dict(third)
+                changed[PLUS] = (changed.get(PLUS, 0) + cubic_shift * axis) % P
+                assert not quartic_conditions(changed).any()
+                fourth, fifth = lift_to_five(changed)
+                values = lift_to_six(changed, fourth, fifth)
+                assert values[:2] == [0, 0]
+                sixth_values.append(values[2])
+            assert sixth_values[-1] == 0
+            print("Joint lift with the residual coefficient zero through degree six; cubic shift =",
+                  cubic_shift, flush=True)
 
     print("Rank-two second-order obstruction on chosen corrections; it lies in the first-order span.")
 
