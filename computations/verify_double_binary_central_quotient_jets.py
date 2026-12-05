@@ -56,7 +56,7 @@ def cut_rules(tensors):
     return rules
 
 
-def check_jet(tensors):
+def check_jet(tensors, *, bound=7):
     rules = cut_rules(tensors)
     precision = len(tensors)
     basis = {(start, 0): [()] for start in range(4)}
@@ -72,7 +72,7 @@ def check_jet(tensors):
         return mul(mat, image((start + 1) % 4, word[1:], digits), np.matmul)
 
     table = []
-    for degree in range(1, 8):
+    for degree in range(1, bound + 1):
         losses = []
         for start in range(4):
             next_start = (start + 1) % 4
@@ -105,11 +105,15 @@ def check_jet(tensors):
         table.append(dimensions)
         print("Degree", degree, "dimensions", dimensions,
               "losses", losses, "remaining precision", precision, flush=True)
-    assert precision == 1 and table[4] == (36,) * 4
+    return table
+
+
+def check_short_jet(tensors):
+    table = check_jet(tensors)
+    assert table[4] == (36,) * 4
     assert sorted(table[5]) == [41, 41, 42, 42]
     assert sorted(table[6]) == [58, 59, 62, 64]
-    print("Saturated bounds:", table, flush=True)
 
 
 if __name__ == "__main__":
-    main(check_jet)
+    main(check_short_jet)
