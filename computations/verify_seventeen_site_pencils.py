@@ -48,7 +48,52 @@ def check_jets():
     assert J.extract([3], [4 + edges.index(edge) for edge in ((0, 1), (0, 2))]).is_zero_matrix
 
 
+def check_triple_hyperplane_difference():
+    x = sp.symbols("x:4")
+    a = sp.symbols("a:4", nonzero=True)
+    e = sp.symbols("eta:4")
+    d = sp.symbols("delta")
+    b = [a_i - e_i for a_i, e_i in zip(a, e)]
+    # The square of the tangent vector in the secant-square basis.
+    tangent_square = sum(a_i * x_i for a_i, x_i in zip(a, x)) ** 2
+    secant_expression = sum(a_i * sum(a) * x_i**2 for a_i, x_i in zip(a, x))
+    secant_expression -= sum(a[i] * a[j] * (x[i] - x[j]) ** 2
+                             for i, j in combinations(range(4), 2))
+    assert sp.expand(tangent_square - secant_expression) == 0
+
+    # The two active double jets have the same missing-column coefficient.
+    jet_1 = a[1] * d - a[2] * e[0] / a[0]
+    jet_2 = a[0] * d - a[2] * e[1] / a[1]
+    tangent_coefficient = sum(a) - sum(b) - e[1]
+    solution = sp.solve([jet_1, jet_2, e[2], tangent_coefficient],
+                        [d, e[1], e[2], e[3]], dict=True)
+    assert solution == [{d: a[2] * e[0] / (a[0] * a[1]),
+                         e[1]: e[0], e[2]: 0, e[3]: -e[0]}]
+
+
+def check_triple_plane_square_restriction():
+    z = sp.symbols("z:4")
+    y = sp.symbols("y:4")
+    r = sp.symbols("r:4")
+    delta = sp.symbols("delta:4")
+    scale = sp.symbols("c")
+    transported_square = sum(scale * r[i] * z[i] * sum(z) * y[i]**2
+                             for i in range(4))
+    transported_square -= sum(scale * r[i] * r[j] * z[i] * z[j] *
+                              (y[i] - y[j])**2
+                              for i, j in combinations(range(4), 2))
+    correction = z[0] * z[1] * sum(delta[i] * y[i]**2 for i in range(4))
+    transported_square -= correction
+    common_square = scale * sum(r[i] * z[i] * y[i] for i in range(4))**2
+    plane_equation = sum((1 - r[i]) * z[i] for i in range(4))
+    assert sp.expand(transported_square - common_square + correction
+                     - scale * plane_equation *
+                     sum(r[i] * z[i] * y[i]**2 for i in range(4))) == 0
+
+
 if __name__ == "__main__":
     check_contact()
     check_jets()
-    print("PASS: two-root contact equations, truncated valuations, and one- and two-missing-edge first jets")
+    check_triple_hyperplane_difference()
+    check_triple_plane_square_restriction()
+    print("PASS: two-root contact equations, truncated valuations, one- and two-missing-edge first jets, and the triple hyperplane and square restriction")
