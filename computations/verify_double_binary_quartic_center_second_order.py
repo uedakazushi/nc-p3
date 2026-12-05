@@ -276,8 +276,6 @@ def main(on_compatible_jet=None):
             if trial_number != 2:
                 continue
             assert coeffs[1] == 0
-            if on_compatible_jet is not None:
-                on_compatible_jet(np.array([*cubic_layers, sum(fourth.values()) % P]))
 
             def lift_to_six(third, fourth, fifth):
                 prior = [first, second_layer, third, fourth]
@@ -316,7 +314,8 @@ def main(on_compatible_jet=None):
                 source = schur_source(6, [*prior, fifth], inverse)
                 sixth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
                 values = residual_coefficients(reduced(w), [*prior, fifth, sixth])
-                return values
+                fifth_tensors[-1] = sum(fifth.values()) % P
+                return values, np.array(fifth_tensors)
 
             sixth_values = []
             for choice in range(3):
@@ -328,10 +327,12 @@ def main(on_compatible_jet=None):
                 changed[PLUS] = (changed.get(PLUS, 0) + cubic_shift * axis) % P
                 assert not quartic_conditions(changed).any()
                 fourth, fifth = lift_to_five(changed)
-                values = lift_to_six(changed, fourth, fifth)
+                values, lifted = lift_to_six(changed, fourth, fifth)
                 assert values[:2] == [0, 0]
                 sixth_values.append(values[2])
             assert sixth_values[-1] == 0
+            if on_compatible_jet is not None:
+                on_compatible_jet(lifted)
             print("Joint lift with the residual coefficient zero through degree six; cubic shift =",
                   cubic_shift, flush=True)
 

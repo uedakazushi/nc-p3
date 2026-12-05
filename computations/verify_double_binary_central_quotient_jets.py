@@ -106,8 +106,9 @@ def check_jet(tensors):
         print("Degree", degree, "dimensions", dimensions,
               "losses", losses, "remaining precision", precision, flush=True)
     assert precision == 1 and table[4] == (36,) * 4
-    assert sorted(table[5]) == [46, 47, 48, 48]
-    assert sorted(table[6]) == [70, 72, 73, 74]
+    assert sorted(table[5]) == [41, 41, 42, 42]
+    assert sorted(table[6]) == [58, 59, 62, 64]
+    print("Saturated bounds:", table, flush=True)
 
 
 if __name__ == "__main__":
