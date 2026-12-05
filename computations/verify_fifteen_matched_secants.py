@@ -6,7 +6,12 @@ import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
 
-def square_chart(field, a, b, determinant):
+ORDINARY_BASIS = [
+    (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (2, 4), (2, 5)
+]
+
+
+def square_chart(field, a, b, determinant, selected=ORDINARY_BASIS):
     # Fifth coordinates are determined by the hyperplane equations.
     nodes = [
         [field(int(i == j)) for j in range(4)]
@@ -33,8 +38,6 @@ def square_chart(field, a, b, determinant):
         [a[i] * a[j] / (b[i] * b[j]) * value for value in square(edge(b, i, j))]
         for i, j in used
     ]
-    selected = [(0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3),
-                (1, 4), (1, 5), (2, 4), (2, 5)]
     indices = [used.index(pair) for pair in selected]
     left_basis = columns([left[i] for i in indices])
     right_basis = columns([right[i] for i in indices])
@@ -91,20 +94,74 @@ def verify_two_matches():
         )
     ]
     image = (square_map * columns([cross])).to_list()
-    indices = [(i, j) for i in range(4) for j in range(i, 4)]
-    normal = [1, 1, -1, -1]
-    contraction = [
-        sum(normal[j] * image[indices.index((min(i, j), max(i, j)))][0]
-            for j in range(4))
-        for i in range(4)
-    ]
-    assert contraction == [
+    assert contract(image) == [
         field.from_sympy(t * (1 + t) * value)
         for value in (-1, -1/c, -1, 1/e)
     ]
 
 
+def contract(column):
+    indices = [(i, j) for i in range(4) for j in range(i, 4)]
+    normal = [1, 1, -1, -1]
+    return [
+        sum(
+            normal[j] * column[indices.index((min(i, j), max(i, j)))][0]
+            for j in range(4)
+        )
+        for i in range(4)
+    ]
+
+
+def verify_one_match():
+    c, e, f, d, t = sp.symbols("c e f d t")
+    field = sp.QQ.frac_field(c, e, f, d, t)
+    last = -1 - c - e - f - d
+    a = list(map(field.from_sympy, [1 + t, c + t, e - t, f - t, d, last]))
+    b = list(map(field.from_sympy, [1, c, e, f, d, last]))
+    determinant = (
+        -d**7 * (c - 1) * (c + t)**3 * (t - e)**3 *
+        (t - f) * (t + 1)**3 * last**2
+    )
+    chart = square_chart(field, a, b, determinant)
+    verify_one_match_plane(field, a, chart, t, (1, 1/c, -1/e, -1/f))
+
+    # When both missing pairs have equal coefficients, choose another basis.
+    # Its inverse formula for the square map has a removable pole at d=-1-e.
+    exceptional_field = sp.QQ.frac_field(e, d, t)
+    last = -2 - 2*e - d
+    a = list(map(exceptional_field.from_sympy, [1 + t, 1 + t, e - t, e - t, d, last]))
+    b = list(map(exceptional_field.from_sympy, [1, 1, e, e, d, last]))
+    determinant = -d**8 * (t - e)**5 * (t + 1)**5 * (d + e + 1) * (d + 2*e + 2)
+    selected = [(0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3),
+                (1, 4), (2, 4), (2, 5), (3, 4)]
+    chart = square_chart(exceptional_field, a, b, determinant, selected)
+    verify_one_match_plane(exceptional_field, a, chart, t, (1, 1, -1/e, -1/e))
+    square_map = chart[0].to_Matrix()
+    for entry in square_map:
+        assert sp.denom(sp.cancel(entry * e * last)) == 1
+
+
+def verify_one_match_plane(field, a, chart, t, contraction_values):
+    square_map, edge, square, columns = chart
+    U = edge(a, 4, 5)
+    V = list(map(field, [1, 0, 1, 0]))
+    W = list(map(field, [1, 0, 0, 1]))
+    for vector in (U, V, W, [x + y for x, y in zip(U, V)],
+                   [x + y for x, y in zip(U, W)]):
+        vector_square = columns([square(vector)])
+        assert square_map * vector_square == vector_square
+    cross = [
+        mixed - left - right
+        for mixed, left, right in zip(
+            square([x + y for x, y in zip(V, W)]), square(V), square(W)
+        )
+    ]
+    image = (square_map * columns([cross])).to_list()
+    assert contract(image) == [field.from_sympy(t * value) for value in contraction_values]
+
+
 if __name__ == "__main__":
     verify_three_matches()
     verify_two_matches()
+    verify_one_match()
     print("PASS: finite secant square maps and the common-plane certificates")
