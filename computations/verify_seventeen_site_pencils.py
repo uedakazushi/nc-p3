@@ -36,8 +36,19 @@ def check_jets():
     assert (15-2+1)//2+1 > 7
     assert 2*(4+3) == 14 and 4+3+1 > 7
 
+    # Two missing basis secants: clean output coefficients in both patterns.
+    for missing, clean in (
+        (((0, 1), (0, 2)), ((0, 3), (1, 3), (2, 3))),
+        (((0, 1), (2, 3)), ((0, 2), (0, 3), (1, 2), (1, 3))),
+    ):
+        columns = [4 + edges.index(edge) for edge in missing]
+        for edge in clean:
+            rows = [i for i in range(4) if i not in edge]
+            assert J.extract(rows, columns).det().is_nonzero
+    assert J.extract([3], [4 + edges.index(edge) for edge in ((0, 1), (0, 2))]).is_zero_matrix
+
 
 if __name__ == "__main__":
     check_contact()
     check_jets()
-    print("PASS: two-root contact equations, truncated valuations, and missing-edge first jets")
+    print("PASS: two-root contact equations, truncated valuations, and one- and two-missing-edge first jets")
