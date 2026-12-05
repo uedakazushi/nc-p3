@@ -91,9 +91,27 @@ def check_triple_plane_square_restriction():
                      sum(r[i] * z[i] * y[i]**2 for i in range(4))) == 0
 
 
+def check_stretched_plane_square_restriction():
+    z = sp.symbols("z:4")
+    y = sp.symbols("y:4")
+    r = sp.symbols("r:4")
+    scalar, ratio = sp.symbols("c d")
+    diagonal = sum(r[i] * z[i] * y[i]**2 for i in range(4))
+    square = sum(r[i] * z[i] * y[i] for i in range(4)) ** 2
+    transported = scalar * ratio * sum(z) * diagonal
+    transported -= scalar * sum(r[i] * r[j] * z[i] * z[j] *
+                                (y[i] - y[j])**2
+                                for i, j in combinations(range(4), 2))
+    plane_equation = sum((1 - r[i]) * z[i] for i in range(4))
+    expected = scalar * (square + (ratio - 1) * sum(z) * diagonal +
+                         plane_equation * diagonal)
+    assert sp.expand(transported - expected) == 0
+
+
 if __name__ == "__main__":
     check_contact()
     check_jets()
     check_triple_hyperplane_difference()
     check_triple_plane_square_restriction()
-    print("PASS: two-root contact equations, truncated valuations, one- and two-missing-edge first jets, and the triple hyperplane and square restriction")
+    check_stretched_plane_square_restriction()
+    print("PASS: two-root contact equations, truncated valuations, one- and two-missing-edge first jets, and the triple and stretched square restrictions")
