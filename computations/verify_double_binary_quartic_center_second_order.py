@@ -1,0 +1,154 @@
+"""Compute quartic-center lifting over the equal-characteristic truncated ring."""
+
+import numpy as np
+from itertools import product
+from functools import cache
+from flint import nmod_mat
+from verify_binary_component_crossing import PRIME, mod_kernel, reduced, sample, tangent_data
+from verify_double_binary_transversal import OCTAVIC, marked_directions
+from verify_rank_fifteen_opposite_kernels import CharacterSystem, PLUS, FIRST, SECOND, BOTH, schur_source
+
+P=PRIME
+
+def mul(a,b,op):
+    return np.array([sum(op(a[i],b[j-i]) for i in range(j+1))%P for j in range(len(a))])
+
+def reduce_units(a):
+    a=a.copy()%P
+    piv=[]
+    for j in range(a.shape[2]):
+        r=len(piv)
+        nonzero=np.flatnonzero(a[0,r:,j])
+        if not len(nonzero): continue
+        k=r+nonzero[0]
+        a[:,[r,k]]=a[:,[k,r]]
+        entry=a[:,r,j].copy()
+        inv=[pow(int(entry[0]),-1,P)]
+        for d in range(1, len(a)):
+            inv.append(-sum(entry[i]*inv[d-i] for i in range(1,d+1))*inv[0]%P)
+        a[:,r]=mul(inv,a[:,r],np.multiply)
+        factors=a[:,:,j].copy()
+        factors[:,r]=0
+        a=(a-mul(factors,a[:,r],np.outer))%P
+        piv.append(j)
+    return a,piv
+
+def quotient(rows, width, precision):
+    a=np.stack(rows,axis=1) if rows else np.zeros((precision,0,width),dtype=np.int64)
+    r,piv=reduce_units(a)
+    free=[i for i in range(width) if i not in piv]
+    proj=np.zeros((precision,len(free),width),dtype=np.int64)
+    proj[0,:,free]=np.eye(len(free),dtype=np.int64)
+    proj[:,:,piv]=-r[:,:len(piv),free].transpose(0,2,1)%P
+    return proj,free,r[:,len(piv):]
+
+def center(tensors):
+    precision = len(tensors)
+    rules=[]
+    for p in range(4):
+        cut=tensors.reshape((precision,)+(4,)*4).transpose((0,)+tuple(1+(p+j)%4 for j in range(4))).reshape(precision,16,16)
+        rows,piv=reduce_units(cut.transpose(0,2,1))
+        assert len(piv)==6 and not rows[:,6:].any()
+        rules.append(rows[:,:6].reshape(precision,6,4,4))
+    words={(p,0):[()] for p in range(4)}
+    prefix={}
+    @cache
+    def image(p,w):
+        if not w:
+            result = np.zeros((precision, 1), dtype=np.int64)
+            result[0, 0] = 1
+            return result
+        return mul(prefix[p,len(w),w[0]],image((p+1)%4,w[1:]),np.matmul)
+    for n,p in product(range(1,6),range(4)):
+        next_p=(p+1)%4
+        tails=words[next_p,n-1]
+        cols=[(i,)+w for i in range(4) for w in tails]
+        width=len(tails)
+        rows=[]
+        if n>=2:
+            for r in range(6):
+                for w in words[(p+2)%4,n-2]:
+                    pieces=[sum(mul(rules[p][:,r,i,j],image(next_p,(j,)+w),np.multiply) for j in range(4)) for i in range(4)]
+                    rows.append(np.concatenate(pieces,axis=1)%P)
+        proj,free,residual=quotient(rows, len(cols), precision)
+        assert not residual.any()
+        assert len(free)==(n+1)*(n+2)*(n+3)//6
+        words[p,n]=[cols[i] for i in free]
+        for i in range(4):
+            prefix[p,n,i]=proj[:,:,i*width:(i+1)*width]
+    equations=[]
+    for p,i in product(range(4),repeat=2):
+        next_p=(p+1)%4
+        block=np.zeros((precision,56,140),dtype=np.int64)
+        block[:,:,35*p:35*(p+1)]=np.stack([image(p,w+(i,)) for w in words[p,4]],axis=2)
+        block[:,:,35*next_p:35*(next_p+1)]=-np.stack([image(p,(i,)+w) for w in words[next_p,4]],axis=2)
+        equations.append(block)
+    return reduce_units(np.concatenate(equations,axis=1))
+
+def main():
+    w, integral, kernel, inverse = sample(OCTAVIC, 1)
+    _, mixed, _ = tangent_data(integral, kernel, inverse)
+    systems = {tag: CharacterSystem(kernel, tag) for tag in (PLUS, FIRST, SECOND, BOTH)}
+    u, v = map(reduced, marked_directions())
+    samples = []
+    for axis, roots in ((u, [356, 653]), (v, [135, 874])):
+        for root in roots:
+            first = {PLUS: root * axis % P, FIRST: mixed[FIRST], SECOND: mixed[SECOND]}
+            source = schur_source(2, [first], inverse)
+            second = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+            layers = [reduced(w), sum(first.values()) % P, sum(second.values()) % P]
+            rows, pivots = center(np.array(layers))
+            assert len(pivots) == 135
+            assert [nmod_mat(a.tolist(), P).rank() for a in rows[:, 135:]] == [0, 0, 2]
+
+            samples.append((first, second, rows[2, 135:].flatten().tolist()))
+
+    linear = []
+    tangent_directions = []
+    for tag, system in systems.items():
+        frame = mod_kernel(system.jacobian).T
+        for vector in frame:
+            direction = (vector @ system.basis.reshape(-1, 256)).reshape(16, 16) % P
+            rows, pivots = center(np.array([reduced(w), direction]))
+            assert len(pivots) == 135 and not rows[0, 135:].any()
+            linear.append(rows[1, 135:].flatten().tolist())
+            tangent_directions.append((tag, direction))
+    assert nmod_mat(linear, P).rank() == 1
+    center_column = next(j for row in linear for j, value in enumerate(row) if value)
+    for first, second, obstruction in samples:
+        assert nmod_mat(linear + [obstruction], P).rank() == 1
+
+        def cubic_conditions(second_layer):
+            source = schur_source(3, [first, second_layer], inverse)
+            return [
+                int(value)
+                for tag in systems
+                for value in systems[tag].obstruction(source.get(tag, np.zeros((16, 16), dtype=np.int64)))
+            ]
+
+        original = np.array(cubic_conditions(second), dtype=np.int64)
+        conditions = []
+        for (tag, direction), row in zip(tangent_directions, linear):
+            adjusted = dict(second)
+            adjusted[tag] = (adjusted.get(tag, 0) + direction) % P
+            difference = (np.array(cubic_conditions(adjusted)) - original) % P
+            conditions.append([row[center_column], *difference.tolist()])
+        target = [obstruction[center_column], *original.tolist()]
+        rank = nmod_mat(conditions, P).rank()
+        augmented_rank = nmod_mat(conditions + [target], P).rank()
+        assert rank == augmented_rank == 1
+        index = next(i for i, row in enumerate(conditions) if row[0])
+        scale = -target[0] * pow(conditions[index][0], -1, P) % P
+        tag, tangent = tangent_directions[index]
+        adjusted = dict(second)
+        adjusted[tag] = (adjusted.get(tag, 0) + scale * tangent) % P
+        assert not any(cubic_conditions(adjusted))
+        layers = [reduced(w), sum(first.values()) % P, sum(adjusted.values()) % P]
+        rows, pivots = center(np.array(layers))
+        assert len(pivots) == 135 and not rows[:, 135:].any()
+        print("Five center classes lift after tangent adjustment; cubic adjacent conditions vanish.")
+    print("Rank-two second-order obstruction on chosen corrections; it lies in the first-order span.")
+
+
+if __name__ == "__main__":
+    main()
