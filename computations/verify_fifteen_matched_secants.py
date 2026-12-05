@@ -1,4 +1,4 @@
-"""Verify the square-map certificates for three matched finite secants."""
+"""Verify the square-map certificates for finite secant intersections."""
 
 from itertools import combinations
 
@@ -6,12 +6,7 @@ import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
 
-def verify():
-    c, d, t = sp.symbols("c d t")
-    field = sp.QQ.frac_field(c, d, t)
-    a = list(map(field.from_sympy, [1 + t, c + t, -1 - t, -1 - t, d, 1 - c - d]))
-    b = list(map(field.from_sympy, [1, c, -1, -1, d, 1 - c - d]))
-
+def square_chart(field, a, b, determinant):
     # Fifth coordinates are determined by the hyperplane equations.
     nodes = [
         [field(int(i == j)) for j in range(4)]
@@ -43,11 +38,19 @@ def verify():
     indices = [used.index(pair) for pair in selected]
     left_basis = columns([left[i] for i in indices])
     right_basis = columns([right[i] for i in indices])
-    assert left_basis.det() == field.from_sympy(
-        -d**7 * (c - 1) * (c + t)**3 * (t + 1)**7 * (c + d - 1)**2
-    )
+    assert left_basis.det() == field.from_sympy(determinant)
     square_map = right_basis * left_basis.inv()
     assert square_map * columns(left) == columns(right)
+    return square_map, edge, square, columns
+
+
+def verify_three_matches():
+    c, d, t = sp.symbols("c d t")
+    field = sp.QQ.frac_field(c, d, t)
+    a = list(map(field.from_sympy, [1 + t, c + t, -1 - t, -1 - t, d, 1 - c - d]))
+    b = list(map(field.from_sympy, [1, c, -1, -1, d, 1 - c - d]))
+    determinant = -d**7 * (c - 1) * (c + t)**3 * (t + 1)**7 * (c + d - 1)**2
+    square_map, edge, square, columns = square_chart(field, a, b, determinant)
 
     matched = [edge(a, i, j) for i, j in [(4, 5), (0, 2), (0, 3)]]
     plane_columns = [square(vector) for vector in matched]
@@ -65,6 +68,43 @@ def verify():
     assert minor.det() == field.from_sympy(d**4 * t * (t + 1)**10)
 
 
+def verify_two_matches():
+    c, e, d, t = sp.symbols("c e d t")
+    field = sp.QQ.frac_field(c, e, d, t)
+    a = list(map(field.from_sympy, [1 + t, c + t, -1 - t, e - t, d, -c - e - d]))
+    b = list(map(field.from_sympy, [1, c, -1, e, d, -c - e - d]))
+    determinant = -d**7 * (c - 1) * (c + t)**3 * (t - e) * (t + 1)**6 * (c + d + e)**2
+    square_map, edge, square, columns = square_chart(field, a, b, determinant)
+
+    U = edge(a, 4, 5)
+    V = edge(a, 0, 2)
+    W = list(map(field, [1, 0, 0, 1]))
+    for vector in (U, V, W, [x + y for x, y in zip(U, V)],
+                   [x + y for x, y in zip(U, W)]):
+        vector_square = columns([square(vector)])
+        assert square_map * vector_square == vector_square
+
+    cross = [
+        mixed - left - right
+        for mixed, left, right in zip(
+            square([x + y for x, y in zip(V, W)]), square(V), square(W)
+        )
+    ]
+    image = (square_map * columns([cross])).to_list()
+    indices = [(i, j) for i in range(4) for j in range(i, 4)]
+    normal = [1, 1, -1, -1]
+    contraction = [
+        sum(normal[j] * image[indices.index((min(i, j), max(i, j)))][0]
+            for j in range(4))
+        for i in range(4)
+    ]
+    assert contraction == [
+        field.from_sympy(t * (1 + t) * value)
+        for value in (-1, -1/c, -1, 1/e)
+    ]
+
+
 if __name__ == "__main__":
-    verify()
-    print("PASS: basis determinant, thirteen edge images, and tangent-plane minor")
+    verify_three_matches()
+    verify_two_matches()
+    print("PASS: finite secant square maps and the common-plane certificates")
