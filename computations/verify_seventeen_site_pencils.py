@@ -108,10 +108,24 @@ def check_stretched_plane_square_restriction():
     assert sp.expand(transported - expected) == 0
 
 
+def check_stretched_contact():
+    x, y = sp.symbols("x y")
+    ideal = sp.groebner([x * y, y**2 - x**3, x**4], y, x, domain=sp.EX)
+    a, b, c, d, u, v, w, t = sp.symbols("a b c d u v w t")
+    element = a * x + b * y + c * x**2 + d * x**3
+    multiplier = u * x + v * y + w * x**2 + t * x**3
+    product = ideal.reduce(sp.expand(element * multiplier))[1]
+    square_product = ideal.reduce(sp.expand(element**2 * multiplier))[1]
+    assert sp.expand(product).coeff(x, 2) == a * u
+    assert square_product == a**2 * u * x**3
+    assert ideal.reduce(sp.expand(element**2))[1] == a**2 * x**2 + (2*a*c+b**2) * x**3
+
+
 if __name__ == "__main__":
     check_contact()
     check_jets()
     check_triple_hyperplane_difference()
     check_triple_plane_square_restriction()
     check_stretched_plane_square_restriction()
-    print("PASS: two-root contact equations, truncated valuations, one- and two-missing-edge first jets, and the triple and stretched square restrictions")
+    check_stretched_contact()
+    print("PASS: two-root contact equations, truncated valuations, one- and two-missing-edge first jets, the triple and stretched square restrictions, and stretched contact")
