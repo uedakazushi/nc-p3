@@ -1,4 +1,4 @@
-"""Verify the two partial-frame linear normal forms for the fifteen-site proof."""
+"""Verify the partial-frame linear normal forms for the fifteen-site proofs."""
 from itertools import combinations
 
 from sympy import Matrix, Rational, eye, zeros
@@ -7,34 +7,37 @@ from sympy import Matrix, Rational, eye, zeros
 PAIRS = list(combinations(range(4), 2))
 MONOMIALS = [(i, i) for i in range(4)] + PAIRS
 VERTICES = [eye(4).col(i) for i in range(4)] + [Matrix([1, 1, 1, 1])]
-ALL_EDGES = set(combinations(range(5), 2))
 
 
-def product(left, right):
+def product(left, right, monomials=MONOMIALS):
     return Matrix(
         [
             left[i] * right[j] + (left[j] * right[i] if i != j else 0)
-            for i, j in MONOMIALS
+            for i, j in monomials
         ]
     )
 
 
 def mapping_constraints(vector, target):
+    size = vector.rows
     return [
-        Matrix(1, 100, [vector[j] * covector[i] for i in range(10) for j in range(10)])
+        Matrix(1, size**2, [vector[j] * covector[i] for i in range(size) for j in range(size)])
         for covector in target.T.nullspace()
     ]
 
 
-def constraints(missing):
+def constraints(missing, vertices=VERTICES, monomials=MONOMIALS):
     rows = []
-    for vertex in VERTICES:
-        square = product(vertex, vertex)
+    for vertex in vertices:
+        square = product(vertex, vertex, monomials)
         rows.extend(mapping_constraints(square, square))
-    for i, j in sorted(ALL_EDGES - missing):
-        left, right = VERTICES[i], VERTICES[j]
-        pair = product(left, right)
-        target = Matrix.hstack(product(left, left), pair, product(right, right))
+    edges = set(combinations(range(len(vertices)), 2))
+    for i, j in sorted(edges - missing):
+        left, right = vertices[i], vertices[j]
+        pair = product(left, right, monomials)
+        target = Matrix.hstack(
+            product(left, left, monomials), pair, product(right, right, monomials)
+        )
         rows.extend(mapping_constraints(pair, target))
     return Matrix.vstack(*rows)
 
@@ -85,6 +88,42 @@ def disjoint(parameters):
     return matrix
 
 
+def projected_path(parameters):
+    a0, a1, a2, a3, a4, a5, a6, a7 = parameters
+    b = a6 + a7
+    return Matrix(
+        [
+            [b - 2 * a0 - a5, 0, 0, a0, a5 / 2, 0],
+            [0, b - 2 * a1 - a5, 0, a1, -a2 + a5 / 2, a2],
+            [0, 0, b - 2 * a3 - 2 * a4, 0, a3, a4],
+            [0, 0, 0, b - a5, a5, 0],
+            [0, 0, 0, 0, b, 0],
+            [0, 0, 0, 0, a6, a7],
+        ]
+    )
+
+
+def verify_projected_path():
+    monomials = [(i, i) for i in range(3)] + list(combinations(range(3), 2))
+    vertices = [eye(3).col(i) for i in range(3)] + [Matrix([1, 1, 1])]
+    equations = constraints({(0, 2), (0, 3), (1, 3)}, vertices, monomials)
+    matrices = [projected_path(eye(8).col(i)) for i in range(8)]
+    basis = Matrix.hstack(*(matrix.reshape(36, 1) for matrix in matrices))
+    assert equations.rank() == 28
+    assert basis.rank() == 8
+    assert equations * basis == zeros(equations.rows, 8)
+
+    reversal = Matrix.hstack(vertices[3], -vertices[2], -vertices[1])
+    square = Matrix.hstack(
+        *(product(reversal.col(i), reversal.col(j), monomials) for i, j in monomials)
+    )
+    for i, matrix in enumerate(matrices):
+        reversed_matrix = square.inv() * matrix * square
+        assert reversed_matrix[0, 3] == (-Rational(1, 2) if i == 5 else 0)
+        assert reversed_matrix[2, 5] == (1 if i == 2 else 0)
+    print("PASS: projected four-vertex path, exact eight-dimensional form and reversal")
+
+
 def main():
     for name, missing, normal_form in (
         ("adjacent", {(0, 1), (0, 2)}, adjacent),
@@ -98,6 +137,7 @@ def main():
         assert basis.rank() == 7
         assert equations * basis == zeros(equations.rows, 7)
         print(f"PASS: {name} missing edges, exact seven-dimensional normal form")
+    verify_projected_path()
 
 
 if __name__ == "__main__":
