@@ -110,7 +110,7 @@ def residual_coefficients(tensor, layers):
     ]
 
 
-def main():
+def main(on_compatible_jet=None):
     w, integral, kernel, inverse = sample(OCTAVIC, 1)
     _, mixed, _ = tangent_data(integral, kernel, inverse)
     systems = {tag: CharacterSystem(kernel, tag) for tag in (PLUS, FIRST, SECOND, BOTH)}
@@ -271,6 +271,8 @@ def main():
             residual_values.append(coeffs[1])
             if trial_number == 2:
                 assert coeffs[1] == 0
+                if on_compatible_jet is not None:
+                    on_compatible_jet(np.array([*cubic_layers, sum(fourth.values()) % P]))
                 print("Joint lift with residual coefficients zero through degree five; marked shift =", shift, flush=True)
 
 
