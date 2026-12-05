@@ -6,7 +6,7 @@ from functools import cache
 from flint import nmod_mat
 from verify_binary_component_crossing import PRIME, mod_kernel, reduced, sample, tangent_data
 from verify_double_binary_transversal import OCTAVIC, marked_directions
-from verify_rank_fifteen_opposite_kernels import CharacterSystem, PLUS, FIRST, SECOND, BOTH, schur_source
+from verify_rank_fifteen_opposite_kernels import CharacterSystem, PLUS, FIRST, SECOND, BOTH, scaled_cut, schur_source
 
 P=PRIME
 
@@ -85,6 +85,28 @@ def center(tensors):
         equations.append(block)
     return reduce_units(np.concatenate(equations,axis=1))
 
+def residual_coefficients(tensor, layers):
+    """Schur determinant after scaling out the twelve row and column factors."""
+    zero = np.zeros((16, 16), dtype=np.int64)
+    layers = [{PLUS: tensor}, *layers]
+    cuts = np.array([
+        scaled_cut(layers[d].get(PLUS, zero), layers[d + 1].get(FIRST, zero),
+                   layers[d + 1].get(SECOND, zero), layers[d + 2].get(BOTH, zero))
+        for d in range(4)
+    ])
+    rows, pivots = reduce_units(cuts)
+    assert len(pivots) == 14
+    free = [j for j in range(16) if j not in pivots]
+    schur = rows[:, 14:, free]
+    assert not schur[:2].any()
+    return [
+        sum(int(schur[i, 0, 0]) * int(schur[d - i, 1, 1])
+            - int(schur[i, 0, 1]) * int(schur[d - i, 1, 0])
+            for i in range(2, d - 1)) % P
+        for d in (4, 5)
+    ]
+
+
 def main():
     w, integral, kernel, inverse = sample(OCTAVIC, 1)
     _, mixed, _ = tangent_data(integral, kernel, inverse)
@@ -160,7 +182,15 @@ def main():
         derivative = 2 * root * (691 * 546 if axis is u else 664 * 570)
         assert derivative % P
         print("Marked second-order shift preserves both lifting conditions and is transverse to the residual tangent cone.")
-        for second_layer in (adjusted, shifted):
+        residual_values = []
+        for trial_number in range(3):
+            shift = trial_number
+            if trial_number == 2:
+                constant, shifted_value = residual_values
+                shift = -constant * pow((shifted_value - constant) % P, -1, P) % P
+            second_layer = dict(adjusted)
+            second_layer[PLUS] = (second_layer[PLUS] + shift * axis) % P
+            assert not any(cubic_conditions(second_layer))
             source = schur_source(3, [first, second_layer], inverse)
             third = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
             cubic_layers = [
@@ -206,7 +236,39 @@ def main():
             obstruction = rows[4, 135:].flatten().tolist()
             assert nmod_mat(rows[4, 135:].tolist(), P).rank() == 2
             assert nmod_mat(linear + [obstruction], P).rank() == 1
-            print("The fourth-order center obstruction lies in the tangent image.", flush=True)
+            def quintic_conditions(fourth_layer):
+                source = schur_source(5, [first, second_layer, third, fourth_layer], inverse)
+                zero = np.zeros((16, 16), dtype=np.int64)
+                return np.array([
+                    int(value)
+                    for tag in systems
+                    for value in systems[tag].obstruction(source.get(tag, zero))
+                ])
+
+            original = quintic_conditions(fourth)
+            conditions = []
+            for (tag, tangent), row in zip(tangent_directions, linear):
+                trial = dict(fourth)
+                trial[tag] = (trial.get(tag, 0) + tangent) % P
+                change = (quintic_conditions(trial) - original) % P
+                conditions.append([row[center_column], *change.tolist()])
+            target = [int(obstruction[center_column]), *original.tolist()]
+            rank = nmod_mat(conditions, P).rank()
+            augmented = nmod_mat(conditions + [target], P).rank()
+            assert rank == augmented == 1
+            index = next(i for i, row in enumerate(conditions) if row[0])
+            scale = -target[0] * pow(conditions[index][0], -1, P) % P
+            tag, tangent = tangent_directions[index]
+            fourth[tag] = (fourth.get(tag, 0) + scale * tangent) % P
+            assert not quintic_conditions(fourth).any()
+            source = schur_source(5, [first, second_layer, third, fourth], inverse)
+            fifth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+            coeffs = residual_coefficients(reduced(w), [first, second_layer, third, fourth, fifth])
+            assert coeffs[0] == 0
+            residual_values.append(coeffs[1])
+            if trial_number == 2:
+                assert coeffs[1] == 0
+                print("Joint lift with residual coefficients zero through degree five; marked shift =", shift, flush=True)
 
 
 
