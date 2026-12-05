@@ -101,7 +101,7 @@ def main():
             assert len(pivots) == 135
             assert [nmod_mat(a.tolist(), P).rank() for a in rows[:, 135:]] == [0, 0, 2]
 
-            samples.append((first, second, rows[2, 135:].flatten().tolist()))
+            samples.append((axis, root, first, second, rows[2, 135:].flatten().tolist()))
 
     linear = []
     tangent_directions = []
@@ -115,7 +115,7 @@ def main():
             tangent_directions.append((tag, direction))
     assert nmod_mat(linear, P).rank() == 1
     center_column = next(j for row in linear for j, value in enumerate(row) if value)
-    for first, second, obstruction in samples:
+    for axis, root, first, second, obstruction in samples:
         assert nmod_mat(linear + [obstruction], P).rank() == 1
 
         def cubic_conditions(second_layer):
@@ -147,6 +147,34 @@ def main():
         rows, pivots = center(np.array(layers))
         assert len(pivots) == 135 and not rows[:, 135:].any()
         print("Five center classes lift after tangent adjustment; cubic adjacent conditions vanish.")
+        # Adding the marked direction to the second coefficient preserves both
+        # linear conditions. Its derivative on the initial residual equation
+        # is nonzero, so it can prescribe the next coefficient of that equation
+        # whenever this jet is lifted in the smooth four-coordinate chart.
+        shifted = dict(adjusted)
+        shifted[PLUS] = (shifted.get(PLUS, 0) + axis) % P
+        assert not any(cubic_conditions(shifted))
+        layers[2] = sum(shifted.values()) % P
+        rows, pivots = center(np.array(layers))
+        assert len(pivots) == 135 and not rows[:, 135:].any()
+        derivative = 2 * root * (691 * 546 if axis is u else 664 * 570)
+        assert derivative % P
+        print("Marked second-order shift preserves both lifting conditions and is transverse to the residual tangent cone.")
+        for second_layer in (adjusted, shifted):
+            source = schur_source(3, [first, second_layer], inverse)
+            third = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+            cubic_layers = [
+                reduced(w), sum(first.values()) % P,
+                sum(second_layer.values()) % P, sum(third.values()) % P,
+            ]
+            rows, pivots = center(np.array(cubic_layers))
+            assert len(pivots) == 135 and not rows[:3, 135:].any()
+            obstruction = rows[3, 135:]
+            assert nmod_mat(obstruction.tolist(), P).rank() == 2
+            assert nmod_mat(linear + [obstruction.flatten().tolist()], P).rank() == 1
+            print("The cubic center obstruction is also removable by a tangent correction.", flush=True)
+
+
     print("Rank-two second-order obstruction on chosen corrections; it lies in the first-order span.")
 
 
