@@ -172,7 +172,42 @@ def main():
             obstruction = rows[3, 135:]
             assert nmod_mat(obstruction.tolist(), P).rank() == 2
             assert nmod_mat(linear + [obstruction.flatten().tolist()], P).rank() == 1
-            print("The cubic center obstruction is also removable by a tangent correction.", flush=True)
+            def quartic_conditions(third_layer):
+                source = schur_source(4, [first, second_layer, third_layer], inverse)
+                zero = np.zeros((16, 16), dtype=np.int64)
+                return np.array([
+                    int(value)
+                    for tag in systems
+                    for value in systems[tag].obstruction(source.get(tag, zero))
+                ])
+
+            original = quartic_conditions(third)
+            conditions = []
+            for (tag, tangent), row in zip(tangent_directions, linear):
+                trial = dict(third)
+                trial[tag] = (trial.get(tag, 0) + tangent) % P
+                change = (quartic_conditions(trial) - original) % P
+                conditions.append([row[center_column], *change.tolist()])
+            target = [int(obstruction.flatten()[center_column]), *original.tolist()]
+            rank = nmod_mat(conditions, P).rank()
+            augmented = nmod_mat(conditions + [target], P).rank()
+            assert rank == augmented == 1
+            index = next(i for i, row in enumerate(conditions) if row[0])
+            scale = -target[0] * pow(conditions[index][0], -1, P) % P
+            tag, tangent = tangent_directions[index]
+            third[tag] = (third.get(tag, 0) + scale * tangent) % P
+            assert not quartic_conditions(third).any()
+            source = schur_source(4, [first, second_layer, third], inverse)
+            fourth = {tag: systems[tag].solve(mat) for tag, mat in source.items()}
+            cubic_layers[3] = sum(third.values()) % P
+            layers = [*cubic_layers, sum(fourth.values()) % P]
+            rows, pivots = center(np.array(layers))
+            assert len(pivots) == 135 and not rows[:4, 135:].any()
+            obstruction = rows[4, 135:].flatten().tolist()
+            assert nmod_mat(rows[4, 135:].tolist(), P).rank() == 2
+            assert nmod_mat(linear + [obstruction], P).rank() == 1
+            print("The fourth-order center obstruction lies in the tangent image.", flush=True)
+
 
 
     print("Rank-two second-order obstruction on chosen corrections; it lies in the first-order span.")
