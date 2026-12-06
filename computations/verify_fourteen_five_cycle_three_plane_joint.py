@@ -87,7 +87,71 @@ def full_support_sum_equations(values, balance, active):
     return [numerator(a * d - b * c)]
 
 
-def slot_conditions(support, count, values, balance, active):
+def full_support_matrix(values, balance, active):
+    b=[values[key] for key in B]
+    k=[b[i]*b[(i-1)%5]-values[LAMBDA[i]]*b[(i+2)%5] for i in range(5)]
+    known = {}
+    mixed = []
+    for i in range(5):
+        j=(i-1)%5
+        a,c=active[2*i],active[2*j+1]
+        if a and not c:
+            known[i] = k[i] / (b[(i + 2) % 5] * balance[2 * i])
+        elif c and not a:
+            known[(i-2)%5]=balance[2*j+1]*b[(i+2)%5]/k[i]
+        elif a and c:
+            mixed.append(i)
+    if any(r.has(zoo,nan) for r in known.values()):
+        return None
+    z=b[4]*b[0]*b[1]/(b[2]*b[3])
+    ratios=[1,b[0]*b[1]/(b[3]*z),b[1]/z,b[2]*b[3]/(b[0]*b[1]),b[3]/b[1]]
+    groups = []
+    factors = {}
+    for i in range(5):
+        if (i-1)%5 in known:
+            continue
+        group = [i]
+        factors[i] = 1
+        while group[-1] in known:
+            j = group[-1]
+            group.append((j+1)%5)
+            factors[group[-1]] = factors[j] * known[j]
+        groups.append(group)
+    rows=[[sum(factors[i] for i in group) for group in groups],
+          [sum(factors[i]*ratios[i] for i in group) for group in groups]]
+    for i in mixed:
+        j=(i-1)%5
+        if j not in known:
+            continue
+        coefficients={i:k[i]/b[(i+2)%5],
+                      (i+1)%5:-balance[2*i],(i-2)%5:-balance[2*j+1]*known[j]}
+        rows.append([sum(factors[h]*coefficients.get(h,0) for h in group) for group in groups])
+    return Matrix(rows)
+
+def minors(matrix, rank, columns):
+    return [numerator(matrix.extract(rs,cs).det())
+            for rs in combinations(range(matrix.rows),rank)
+            for cs in combinations(columns,rank)]
+
+def full_support_rank_options(matrix, count, imposed, localized):
+    if matrix is None:
+        return []
+    n = matrix.cols
+    # Four distinct marks need a plane; two or three need a line.
+    minimum_dimension = 3 if count == 4 else 2 if count >= 2 else 1
+    options = []
+    for rank in range(min(matrix.rows, n - minimum_dimension) + 1):
+        equal = minors(matrix, rank + 1, range(n))
+        if excludes(imposed + equal, localized):
+            continue
+        if rank and any(all(excludes(imposed + equal, localized + [minor])
+                            for minor in minors(matrix, rank, [i for i in range(n) if i != j]))
+                        for j in range(n)):
+            continue
+        options.append(equal)
+    return options
+
+def slot_conditions(support, count, values, balance, active, imposed, localized, *, refine):
     if len(support) == 3:
         weights = (
             [values[B[i]] for i, pair in enumerate(CHORDS) if pair <= support]
@@ -100,6 +164,10 @@ def slot_conditions(support, count, values, balance, active):
 
     equations, units, fixed = large_support_conditions(support, values, balance, active)
     if len(support) == 5:
+        if refine:
+            matrix = full_support_matrix(values, balance, active)
+            options = full_support_rank_options(matrix, count, imposed + equations, localized + units)
+            return [(equations + equalities, units) for equalities in options]
         singleton = any(i not in fixed and (i - 1) % 5 not in fixed for i in INDICES)
         if (len(fixed) == 4 or (len(fixed) == 3 and singleton)) and count > 1:
             return []
@@ -148,27 +216,103 @@ def coefficient_branches(pattern, missing, rows):
             yield values, balance, active, imposed, localized
 
 
+def whole_factor_zeros(support, values, imposed, localized):
+    zeros = set()
+    for m in INDICES - support:
+        weights = [
+            values[B[i]] for i, pair in enumerate(CHORDS) if m in pair and pair - {m} <= support
+        ]
+        if len(weights) == 2 and excludes(imposed + [expand(weights[0] - weights[1])], localized):
+            zeros.add(m)
+    return zeros
+
+
 def anchor_cut_loads(values, imposed, localized):
-    forced_zero = []
-    for support in ANCHORS:
-        zeros = set()
-        for m in INDICES - support:
-            weights = [
-                values[B[i]] for i, pair in enumerate(CHORDS) if m in pair and pair - {m} <= support
-            ]
-            if len(weights) == 2 and excludes(imposed + [expand(weights[0] - weights[1])], localized):
-                zeros.add(m)
-        forced_zero.append(zeros)
-    return {
-        cut: sum(
-            (3 if j == 0 else 2) if INDICES - cut <= forced_zero[j] else 1
-            for j, support in enumerate(ANCHORS) if support <= cut
-        )
-        for cut, _ in CUTS
-    }
+    forced_zero = [whole_factor_zeros(support, values, imposed, localized) for support in ANCHORS]
+    return tangent_cut_loads(forced_zero, [set() for _ in ANCHORS])
 
 
-def passes_joint_test(pattern, missing, rows, *, scheme_cuts=False):
+def tangent_rows(j, values, balance):
+    support = ANCHORS[j]
+    others = sorted(INDICES - support)
+    x = dict(zip(others, symbols("v:3")))
+    x[j] = 0
+    x[(j - 1) % 5] = -sum(x.values())
+    reduced = {i: 1 if i == j else -1 if i == (j - 1) % 5 else 0 for i in INDICES}
+
+    def derivative(pair, vector):
+        a, b = sorted(pair)
+        return reduced[a] * vector[b] + reduced[b] * vector[a]
+
+    z = {}
+    for i in others:
+        edge = next(k for k, chord in enumerate(CHORDS) if i in chord and chord - {i} <= support)
+        z[i] = values[B[edge]] * x[i]
+    total = -sum(z.values())
+    difference = (
+        values[LAMBDA[j]] * derivative(ANCHORS[j], x)
+        + balance[2 * j] * derivative(CHORDS[j], x)
+        + balance[2 * ((j - 1) % 5) + 1] * derivative(CHORDS[(j - 1) % 5], x)
+    )
+    z[(j - 1) % 5] = (total + difference) / 2
+    z[j] = (total - difference) / 2
+    equations = []
+    for i in range(5):
+        previous = (i - 1) % 5
+        equations.extend([
+            derivative(CHORDS[i], z) - values[B[i]] * derivative(CHORDS[i], x),
+            derivative(ANCHORS[i], z) - values[LAMBDA[i]] * derivative(ANCHORS[i], x)
+            - balance[2 * i] * derivative(CHORDS[i], x)
+            - balance[2 * previous + 1] * derivative(CHORDS[previous], x),
+        ])
+    return x, [expand(eq) for eq in equations]
+
+
+def tangent_constraints(values, balance, imposed, localized):
+    entire, tangents = [], []
+    for j, support in enumerate(ANCHORS):
+        forced = whole_factor_zeros(support, values, imposed, localized)
+        entire.append(forced)
+        x, equations = tangent_rows(j, values, balance)
+        tangents.append(forced | {
+            m for m in INDICES - support - forced
+            if excludes(imposed + [expand(eq.subs(x[m], 1)) for eq in equations], localized)
+        })
+    return entire, tangents
+
+
+def tangent_cut_loads(entire, tangents):
+    loads = {}
+    for cut, _ in CUTS:
+        absent = INDICES - cut
+        load = 0
+        for j, support in enumerate(ANCHORS):
+            if support <= cut:
+                if absent <= entire[j]:
+                    load += 3 if j == 0 else 2
+                elif absent <= tangents[j]:
+                    load += 2
+                else:
+                    load += 1
+        loads[cut] = load
+    return loads
+
+
+def product_needs(entire, tangents):
+    needs = {}
+    for pair in (*ANCHORS, *CHORDS):
+        upper = 0
+        for j, support in enumerate(ANCHORS):
+            if pair & entire[j]:
+                continue
+            missing = pair - support
+            order = len(missing) + len(missing & tangents[j])
+            upper += max(0, (3 if j == 0 else 2) - order)
+        needs[pair] = 6 - upper
+    return needs
+
+
+def passes_joint_test(pattern, missing, rows, *, scheme_cuts=False, refine=False):
     if pattern[0] == 2:
         pattern = reflect(pattern)
         missing = tuple(sorted(map(reflected_edge, missing)))
@@ -179,15 +323,22 @@ def passes_joint_test(pattern, missing, rows, *, scheme_cuts=False):
             for q in CHORDS
         }
         existing = used_supports(pattern, missing, values, imposed, localized)
-        cut_loads = (
-            anchor_cut_loads(values, imposed, localized) if scheme_cuts
-            else {cut: sum(support <= cut for support in ANCHORS) for cut, _ in CUTS}
-        )
+        if refine:
+            entire, tangents = tangent_constraints(values, balance, imposed, localized)
+            cut_loads = tangent_cut_loads(entire, tangents)
+            for pair, need in product_needs(entire, tangents).items():
+                needs[pair] = max(need, needs.get(pair, 0))
+        elif scheme_cuts:
+            cut_loads = anchor_cut_loads(values, imposed, localized)
+        else:
+            cut_loads = {cut: sum(support <= cut for support in ANCHORS) for cut, _ in CUTS}
         variants = {}
         for support in slots:
             for count in range(1, 3 if len(support) == 3 else 5):
                 variants[support, count] = [
-                    (eq, nz) for eq, nz in slot_conditions(support, count, values, balance, active)
+                    (eq, nz) for eq, nz in slot_conditions(
+                        support, count, values, balance, active, imposed, localized, refine=refine
+                    )
                     if not excludes(imposed + eq, localized + nz)
                 ]
         for new in combinations_with_replacement([s for s in slots if variants[s, 1]], 4):
@@ -216,6 +367,7 @@ def main():
     initial = placement_candidates()
     remaining = Counter()
     scheme_remaining = Counter()
+    refined_remaining = set()
     for pattern, missing in sorted(initial):
         passed = passes_joint_test(pattern, missing, rows)
         if passed:
@@ -223,7 +375,11 @@ def main():
             remaining[group] += 1
             if passes_joint_test(pattern, missing, rows, scheme_cuts=True):
                 scheme_remaining[group] += 1
-                outcome = "remaining"
+                if passes_joint_test(pattern, missing, rows, scheme_cuts=True, refine=True):
+                    refined_remaining.add(("".join(map(str, pattern)), *missing))
+                    outcome = "remaining"
+                else:
+                    outcome = "excluded by tangent cuts"
             else:
                 outcome = "excluded by scheme cuts"
         else:
@@ -234,7 +390,9 @@ def main():
     assert [remaining[i, False] for i in range(3)] == [3, 3, 2]
     assert [scheme_remaining[i, True] for i in range(3)] == [2, 2, 2]
     assert [scheme_remaining[i, False] for i in range(3)] == [2, 3, 1]
-    print("total", len(initial), sum(remaining.values()), sum(scheme_remaining.values()))
+    assert refined_remaining == {("00102", 2, 3), ("10200", 0, 1)}
+    print("total", len(initial), sum(remaining.values()), sum(scheme_remaining.values()), len(refined_remaining))
+    print("after tangent cuts", *sorted(refined_remaining))
     print("adjacent after scheme cuts", *(scheme_remaining[i, True] for i in range(3)))
     print("nonadjacent after scheme cuts", *(scheme_remaining[i, False] for i in range(3)))
 
