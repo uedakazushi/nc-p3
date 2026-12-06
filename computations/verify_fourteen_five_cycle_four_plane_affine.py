@@ -16,7 +16,7 @@ from verify_fourteen_five_cycle_second_jet import excludes, excludes_triple_jet,
 EXCEPTIONAL_SUPPORTS = ((1, 2, 4), (1, 3, 4), (1, 2, 3, 4))
 
 
-def affine_support_equations(values, edge, support):
+def affine_weights(values, edge):
     def b(offset):
         return values[B[(edge + offset) % 5]]
 
@@ -29,11 +29,17 @@ def affine_support_equations(values, edge, support):
         (2, 3): multiplier(3), (2, 4): b(3), (3, 4): multiplier(4),
     }
 
+    delta1 = b(0) - diagonal[1] - 2 * values[C[edge]]
+    delta4 = b(0) - diagonal[4] - 2 * values[A[edge]]
+    return diagonal, mixed, (delta1, delta4)
+
+
+def scaled_support(multipliers, support):
+    diagonal, mixed, _ = multipliers
+
     def mu(i, j):
         return mixed[tuple(sorted((i, j)))]
 
-    delta1 = b(0) - diagonal[1] - 2 * values[C[edge]]
-    delta4 = b(0) - diagonal[4] - 2 * values[A[edge]]
     ordinary = next(i for i in support if i in (2, 3))
     diagonal_ordinary = diagonal[ordinary]
     denominator = mu(ordinary, 1) * mu(ordinary, 4)
@@ -42,15 +48,22 @@ def affine_support_equations(values, edge, support):
     # These are the D_i multiplied by a scale already required to be nonzero.
     scaled = {i: numerator * mu(ordinary, i) for i in support if i != ordinary}
     scaled[ordinary] = diagonal_ordinary * scale
-    coordinates = dict(zip(support, symbols(f"p:{len(support)}")))
     equations = [
         scaled[i] * scaled[j] - numerator * denominator * diagonal_ordinary**2 * mu(i, j)
         for i, j in combinations(support, 2)
     ]
+    equations.extend(scaled[i] - diagonal[i] * scale for i in support if i in (2, 3))
+    return scaled, scale, numerator * diagonal_ordinary, equations
+
+
+def affine_support_equations(values, edge, support):
+    multipliers = affine_weights(values, edge)
+    diagonal, _, (delta1, delta4) = multipliers
+    scaled, scale, scaled_sum, equations = scaled_support(multipliers, support)
+    coordinates = dict(zip(support, symbols(f"p:{len(support)}")))
     equations.extend([
         sum(coordinates.values()) - 1,
-        sum(coordinates[i] * scaled[i] for i in support) - numerator * diagonal_ordinary,
-        *(scaled[i] - diagonal[i] * scale for i in support if i in (2, 3)),
+        sum(coordinates[i] * scaled[i] for i in support) - scaled_sum,
         scaled[1] - (diagonal[1] + delta1 * coordinates[4]) * scale,
         scaled[4] - (diagonal[4] + delta4 * coordinates[1]) * scale,
     ])
@@ -78,6 +91,11 @@ def passes_affine_test(pattern, edge, rows):
             if not excludes(imposed + extra, localized + nonzero_coordinates):
                 return True
     return False
+
+
+def affine_candidates():
+    rows = tuple(vertex_rows(i) for i in range(5))
+    return {case for case in candidates() if passes_affine_test(*case, rows)}
 
 
 def main():
