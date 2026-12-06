@@ -1,0 +1,178 @@
+"""Enumerate the remaining incidence allocations in the fourteen-site five-anchor case.
+
+Vertex 0 is the triple site. Vertices 1--4 are the double sites.
+The sides stay ordered. A pair of edges records evaluation at the same simple
+mark, not necessarily secants with the same endpoints in the two sides.
+The output is a catalogue of incidence candidates, without a realization test.
+"""
+
+from __future__ import annotations
+
+from argparse import ArgumentParser
+from collections import Counter
+from itertools import combinations, permutations, product
+from math import comb, factorial
+
+EDGES = tuple(combinations(range(5), 2))
+EDGE_INDEX = {edge: index for index, edge in enumerate(EDGES)}
+SIDE_SIZES = tuple(range(3, 7))
+PROFILES = tuple((left, right) for left in SIDE_SIZES for right in SIDE_SIZES if left + right >= 9)
+ANCHOR_ACTION = tuple(
+    tuple(EDGE_INDEX[tuple(sorted((vertices[i], vertices[j])))] for i, j in EDGES)
+    for vertices in ((0, *permutation) for permutation in permutations(range(1, 5)))
+)
+
+
+def is_four_clique(edges: tuple[int, ...]) -> bool:
+    return len(edges) == 6 and len({vertex for edge in edges for vertex in EDGES[edge]}) == 4
+
+
+def side_graphs(size: int, exclude_clique: bool) -> tuple[tuple[int, ...], ...]:
+    return tuple(
+        edges for edges in combinations(range(len(EDGES)), size)
+        if not exclude_clique or not is_four_clique(edges)
+    )
+
+
+def move_edges(edges: tuple[int, ...], action: tuple[int, ...]) -> tuple[int, ...]:
+    return tuple(sorted(action[edge] for edge in edges))
+
+
+def side_representatives(size: int, exclude_clique: bool):
+    for edges in side_graphs(size, exclude_clique):
+        if all(edges <= move_edges(edges, action) for action in ANCHOR_ACTION):
+            yield edges
+
+
+def orbit_representatives(left_size: int, right_size: int, exclude_clique: bool):
+    """Yield the ordered edge sets and their partial matching, once per orbit."""
+    overlap = left_size + right_size - 9
+    right_graphs = side_graphs(right_size, exclude_clique)
+    for left in side_representatives(left_size, exclude_clique):
+        stabilizer = [action for action in ANCHOR_ACTION if move_edges(left, action) == left]
+        for right in right_graphs:
+            right_images = [move_edges(right, action) for action in stabilizer]
+            if right != min(right_images):
+                continue
+            joint_stabilizer = [
+                action for action, image in zip(stabilizer, right_images)
+                if image == right
+            ]
+            for matched_left in combinations(left, overlap):
+                for matched_right in permutations(right, overlap):
+                    matching = tuple(zip(matched_left, matched_right))
+                    if len(joint_stabilizer) == 1 or all(
+                        matching <= tuple(sorted((action[i], action[j]) for i, j in matching))
+                        for action in joint_stabilizer
+                    ):
+                        yield left, right, matching
+
+
+def edge_cycles(action: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
+    remaining = set(range(len(EDGES)))
+    cycles = []
+    while remaining:
+        start = min(remaining)
+        cycle = []
+        edge = start
+        while edge in remaining:
+            remaining.remove(edge)
+            cycle.append(edge)
+            edge = action[edge]
+        cycles.append(tuple(cycle))
+    return tuple(cycles)
+
+
+def fixed_matching_count(left: tuple[int, ...], right: tuple[int, ...], overlap: int) -> int:
+    """Count matchings of invariant edge sets with the indicated cycle counts."""
+    count = 0
+    ranges = (range(min(a, b) + 1) for a, b in zip(left, right))
+    for choices in product(*ranges):
+        if sum(length * selected for length, selected in enumerate(choices, 1)) == overlap:
+            count += matching_choices(left, right, choices)
+    return count
+
+
+def matching_choices(left: tuple[int, ...], right: tuple[int, ...], choices: tuple[int, ...]) -> int:
+    count = 1
+    for length, (a, b, selected) in enumerate(zip(left, right, choices), 1):
+        count *= comb(a, selected) * comb(b, selected) * factorial(selected) * length**selected
+    return count
+
+
+def burnside_counts(exclude_clique: bool) -> dict[tuple[int, int], int]:
+    fixed_totals = Counter()
+    graphs = {size: side_graphs(size, exclude_clique) for size in SIDE_SIZES}
+    for action in ANCHOR_ACTION:
+        cycles = edge_cycles(action)
+        max_length = max(map(len, cycles))
+        cycle_counts = {}
+        for size, edge_sets in graphs.items():
+            signatures = Counter()
+            for edges in edge_sets:
+                if move_edges(edges, action) != edges:
+                    continue
+                counts = [0] * max_length
+                for cycle in cycles:
+                    if cycle[0] in edges:
+                        counts[len(cycle) - 1] += 1
+                signatures[tuple(counts)] += 1
+            cycle_counts[size] = signatures
+        for left_size, right_size in PROFILES:
+            overlap = left_size + right_size - 9
+            for left, left_count in cycle_counts[left_size].items():
+                for right, right_count in cycle_counts[right_size].items():
+                    fixed_totals[left_size, right_size] += (
+                        left_count * right_count * fixed_matching_count(left, right, overlap)
+                    )
+    assert all(value % len(ANCHOR_ACTION) == 0 for value in fixed_totals.values())
+    return {profile: fixed_totals[profile] // len(ANCHOR_ACTION) for profile in PROFILES}
+
+
+def describe(edges: tuple[int, ...]) -> str:
+    return ",".join("".join(map(str, EDGES[edge])) for edge in edges)
+
+
+def main() -> None:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--pair", type=int, nargs=2, metavar=("LEFT", "RIGHT"))
+    parser.add_argument("--list", action="store_true", help="stream one selected profile in TSV")
+    parser.add_argument("--check-orbits", action="store_true", help="check counts by generation")
+    parser.add_argument("--graphs", type=int, choices=SIDE_SIZES, help="list one-side graph representatives")
+    parser.add_argument("--include-clique", action="store_true", help="retain the excluded K4")
+    args = parser.parse_args()
+    pair = tuple(args.pair) if args.pair else None
+    if pair is not None and pair not in PROFILES:
+        parser.error("require side sizes 3--6 with sum at least nine")
+    if args.list and pair is None:
+        parser.error("--list requires --pair")
+    exclude_clique = not args.include_clique
+    if args.graphs is not None:
+        if args.pair or args.list or args.check_orbits:
+            parser.error("--graphs lists one side without matching profiles")
+        for graph in side_representatives(args.graphs, exclude_clique):
+            print(describe(graph))
+        return
+    counts = burnside_counts(exclude_clique)
+    profiles = (pair,) if pair else PROFILES
+    if args.list:
+        print("left\tright\tshared_edge_pairs")
+    for profile in profiles:
+        if args.list or args.check_orbits:
+            observed = 0
+            for left, right, matching in orbit_representatives(*profile, exclude_clique):
+                observed += 1
+                if args.list:
+                    shared = ";".join(
+                        f"{describe((i,))}={describe((j,))}" for i, j in matching
+                    )
+                    print(f"{describe(left)}\t{describe(right)}\t{shared}")
+            assert observed == counts[profile], (profile, observed, counts[profile])
+        if not args.list:
+            print(*profile, counts[profile], sep="\t")
+    if not args.list and pair is None:
+        print("total", sum(counts.values()), sep="\t")
+
+
+if __name__ == "__main__":
+    main()
