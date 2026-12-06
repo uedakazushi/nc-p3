@@ -1,5 +1,5 @@
 """Recheck conic/line membership sums, reserving the cusp center in both curves."""
-from verify_sectional_seventeen_quartic_vertex_base_profiles import multiplicity_profiles
+from sectional_vertex_profiles import multiplicity_profiles
 
 
 def permitted(profile, conic_sum, line_sum, cusp):

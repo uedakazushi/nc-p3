@@ -1,6 +1,8 @@
 """Verify adjunction and all partial normalizations supported at the fixed double centers."""
 from itertools import combinations
-from verify_sectional_seventeen_quartic_vertex_base_profiles import actual
+from sectional_vertex_profiles import vertex_profiles
+
+actual = vertex_profiles()
 
 for degree, genus, profile in actual:
     if degree!=5 or any(m>2 for m,n in profile):

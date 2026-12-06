@@ -68,3 +68,7 @@ cmp computations/cubic_cone_genus_two_joint_polar_special_certificate.json build
 [積型netの支配性](../../sections/product_net_boundary.tex) の小行列式 `-696/78125` はチャートの支配性を支える。AS正則性や同型類次元の判定ではない。相異なる八点の標本、四次正確性、五次障害の指定値と、全配置を覆う普遍的Tor下界も区別する。
 
 戻り辺一回Tor、長さ七までの各切断、量子・Ore対照点のコマンドには `one_return`、`general_cut`、`cut_tor`を使う。新しい入力を比較するときは符号・左右・始点・内部次数と係数体を揃える。数学的規約は [方法上の注意](research-methods.md) と対応する主原稿の節を参照する。
+
+## 頂点重複度の共通列挙
+
+`computations/sectional_vertex_profiles.py` は、重複度の組・曲線所属条件・頂点profileの純粋な列挙を提供する。論文表との照合は `verify_sectional_seventeen_quartic_vertex_base_profiles.py` の責務とする。下流の検証器は共通列挙を直接使い、論文表を再読する副作用を避ける。各既存スクリプトのパス、実際の仮定・assertion・証明への参照は維持する。共通化の際には、親の論文表照合と影響する下流8本を個別に検算した（検証記録参照）。

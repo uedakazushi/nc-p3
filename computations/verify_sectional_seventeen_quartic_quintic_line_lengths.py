@@ -1,6 +1,8 @@
 """Verify the finite support and deficit steps in the three-profile reduction."""
 from itertools import product
-from verify_sectional_seventeen_quartic_vertex_base_profiles import actual
+from sectional_vertex_profiles import vertex_profiles
+
+actual = vertex_profiles()
 
 def masks(profile,m,n):
     for mask in product((0,1), repeat=len(profile)):

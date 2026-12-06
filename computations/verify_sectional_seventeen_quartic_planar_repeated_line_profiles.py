@@ -1,5 +1,5 @@
 """Check the residual profile table and the local budgets in the repeated-line case."""
-from verify_sectional_seventeen_quartic_vertex_base_profiles import multiplicity_profiles
+from sectional_vertex_profiles import multiplicity_profiles
 
 remaining = set()
 for profile in multiplicity_profiles(5):

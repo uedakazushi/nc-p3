@@ -1,6 +1,8 @@
 """Run the simple-center and Cartier divisibility filters on the six sextic profiles."""
 from itertools import product
-from verify_sectional_seventeen_quartic_vertex_base_profiles import actual
+from sectional_vertex_profiles import vertex_profiles
+
+actual = vertex_profiles()
 
 survivors = []
 counts = []

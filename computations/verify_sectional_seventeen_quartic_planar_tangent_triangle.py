@@ -1,5 +1,5 @@
 """Independently select the high input multiplicities compatible with a reduced conic tangent."""
-from verify_sectional_seventeen_quartic_vertex_base_profiles import multiplicity_profiles
+from sectional_vertex_profiles import multiplicity_profiles
 expected = {
     ((0,1),(1,0))+((1,1),)*3+((2,2),(3,2)),
     ((1,1),)*3+((1,2),(2,1),(3,2)),

@@ -1,6 +1,6 @@
 """Enumerate all sextic budgets for a smooth residual tangent conic at the planar pencil."""
 from functools import lru_cache
-from verify_sectional_seventeen_quartic_vertex_base_profiles import admits_curve_membership
+from sectional_vertex_profiles import admits_curve_membership
 
 pairs = [(m, n) for m in range(6) for n in range(3) if m or n]
 
