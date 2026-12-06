@@ -4,7 +4,7 @@
 from collections import Counter
 from itertools import combinations, combinations_with_replacement, product
 
-from sympy import Matrix, expand, linear_eq_to_matrix, nan, resultant, symbols, together, zoo
+from sympy import Matrix, expand, linear_eq_to_matrix, nan, prod, resultant, symbols, together, zoo
 
 from verify_fourteen_five_cycle_four_invariant_planes import reflected_edge
 from verify_fourteen_five_cycle_invariant_planes import balance_equations
@@ -51,7 +51,7 @@ def four_support_equations(support, values, balance, active):
     return [numerator(compatibility.subs(ratio, fixed_ratio))], [difference]
 
 
-def full_support_sum_equations(values, balance, active):
+def fixed_adjacent_ratios(values, balance, active):
     b = [values[key] for key in B]
     difference = [
         b[i] * b[(i - 1) % 5] - values[LAMBDA[i]] * b[(i + 2) % 5] for i in range(5)
@@ -64,9 +64,14 @@ def full_support_sum_equations(values, balance, active):
             known[i] = difference[i] / (b[(i + 2) % 5] * balance[2 * i])
         elif has_c and not has_a:
             known[(i - 2) % 5] = balance[2 * j + 1] * b[(i + 2) % 5] / difference[i]
+    return known
+
+
+def full_support_sum_equations(values, balance, active):
+    known = fixed_adjacent_ratios(values, balance, active)
     if len(known) < 3 or any(r.has(zoo, nan) for r in known.values()):
         return []
-
+    b = [values[key] for key in B]
     square = b[4] * b[0] * b[1] / (b[2] * b[3])
     ratios = [1, b[0] * b[1] / (b[3] * square), b[1] / square, b[2] * b[3] / (b[0] * b[1]), b[3] / b[1]]
     components = []
@@ -90,17 +95,8 @@ def full_support_sum_equations(values, balance, active):
 def full_support_matrix(values, balance, active):
     b=[values[key] for key in B]
     k=[b[i]*b[(i-1)%5]-values[LAMBDA[i]]*b[(i+2)%5] for i in range(5)]
-    known = {}
-    mixed = []
-    for i in range(5):
-        j=(i-1)%5
-        a,c=active[2*i],active[2*j+1]
-        if a and not c:
-            known[i] = k[i] / (b[(i + 2) % 5] * balance[2 * i])
-        elif c and not a:
-            known[(i-2)%5]=balance[2*j+1]*b[(i+2)%5]/k[i]
-        elif a and c:
-            mixed.append(i)
+    known = fixed_adjacent_ratios(values, balance, active)
+    mixed = [i for i in range(5) if active[2*i] and active[2*((i-1)%5)+1]]
     if any(r.has(zoo,nan) for r in known.values()):
         return None
     z=b[4]*b[0]*b[1]/(b[2]*b[3])
@@ -164,6 +160,13 @@ def slot_conditions(support, count, values, balance, active, imposed, localized,
 
     equations, units, fixed = large_support_conditions(support, values, balance, active)
     if len(support) == 5:
+        if len(fixed) == 5:
+            if count != 1:
+                return []
+            known = fixed_adjacent_ratios(values, balance, active)
+            if any(r.has(zoo, nan) for r in known.values()):
+                return []
+            return [(equations + [numerator(prod(known.values()) - 1)], units)]
         if refine:
             matrix = full_support_matrix(values, balance, active)
             options = full_support_rank_options(matrix, count, imposed + equations, localized + units)
@@ -197,9 +200,9 @@ def coefficient_branches(pattern, missing, rows):
     generic = dict(zip(VARIABLES, Matrix(1, kernel.rows, parameters) * kernel))
     base_balance = balance_equations(generic)
     masks = ((False, True), (True, False), (True, True))
-    for left, right in product(masks, repeat=2):
+    for choices in product(masks, repeat=len(missing)):
         active = [False] * 10
-        for i, flags in zip(missing, (left, right)):
+        for i, flags in zip(missing, choices):
             active[2 * i:2 * i + 2] = flags
         matrix, _ = linear_eq_to_matrix(
             [eq for eq, flag in zip(base_balance, active) if not flag], parameters
@@ -325,6 +328,8 @@ def passes_joint_test(pattern, missing, rows, *, scheme_cuts=False, refine=False
         existing = used_supports(pattern, missing, values, imposed, localized)
         if refine:
             entire, tangents = tangent_constraints(values, balance, imposed, localized)
+            if any(len(zeros) == 3 for zeros in tangents):
+                continue
             cut_loads = tangent_cut_loads(entire, tangents)
             for pair, need in product_needs(entire, tangents).items():
                 needs[pair] = max(need, needs.get(pair, 0))

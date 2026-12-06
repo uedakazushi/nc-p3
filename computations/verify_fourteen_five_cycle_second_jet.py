@@ -2,6 +2,7 @@
 """Test used marks and second jets of first-jet five-cycle candidates."""
 
 from collections import Counter
+from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
 
 from sympy import Matrix, expand, eye, factor_list, prod, symbols, zeros
@@ -63,8 +64,9 @@ def second_jet_difference(images, multiplier, tangent, *, check_first_jet=True):
     return (output * output.T - multiplier * squared).applyfunc(expand)
 
 
+@lru_cache(maxsize=8192)
 def factors(expression):
-    return {factor for factor, _ in factor_list(expression)[1]}
+    return frozenset(factor for factor, _ in factor_list(expression)[1])
 
 
 def excludes(equations, nonzero):
