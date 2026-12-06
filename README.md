@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-04 / 入口・参照構成の整理版。正本は GitHub `main`。**完全分類は未完成です。数学研究を再開しており、現在の課題は [STATE](research/STATE.json) に記載しています。**
+2026-12-07 / 構成第3版。正本は GitHub `main`。**完全分類は未完成です。Codexは保存して停止中で、as4由来の像・全ファイバー・像と交わる既約成分を優先する再開指示を用意しました。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
 
 ## 最初に読む
 
@@ -16,9 +16,9 @@ python3 scripts/research_context.py tasks
 研究再開の指示後に、一つの課題を選んで必要な正本だけを開きます。
 
 ```sh
-python3 scripts/research_context.py task Z4-AS-004
-python3 scripts/research_context.py task finite-edge-completion
-python3 scripts/research_context.py search "Gram"
+python3 scripts/research_context.py task AS4-FIBERS-012
+python3 scripts/research_context.py task as4-fiber-model
+python3 scripts/research_context.py task as4-image-atlas
 ```
 
 `task` の候補・到達点は研究の入力です。古い候補の全件読込や一括実行を求めるものではありません。具体的な次の一手と実行状態は [STATE](research/STATE.json) とそこから指す課題レコードを正本とし、READMEや方針へ詳しく複写しません。
@@ -30,6 +30,8 @@ python3 scripts/research_context.py search "Gram"
 完成には、全対象の被覆、各枝の全パラメータに対するAS正則性の必要十分条件、特殊値を含む枝内外の同型、周期層、既約成分・次元・特殊化の記述と証明が必要です。未判定のAS条件を残した普遍方程式や有限次数の候補一覧は完成ではありません。
 
 最上位目標は完全分類です。完全分類前の途中公表を工程にしません。変更するのは手法・中間課題・優先順位であり、有効な部分結果と完全な証明は分類の資産として保持します。
+
+当面は \(A\mapsto\check A\) の像と全ファイバーを並行して調べ、像の特殊点を含む全既約成分へ進みます。全ファイバーの完成を成分研究の開始条件にはしません。既存の知識と出典は [研究ノートの該当節](research/notes/graded_image_fibers.tex)、外部入力は [BASELINE](research/BASELINE.md) にまとめています。従来の残余解析は成果・証明・計算資産を保持し、新路線への寄与に応じて利用します。
 
 ## 必要な内容への入口
 

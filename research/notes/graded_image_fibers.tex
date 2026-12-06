@@ -1,0 +1,126 @@
+% !TeX root = ../notes_ja.tex
+\section{graded表示の像・ファイバーと、像に交わる成分}
+\label{sec:graded-image-fibers}
+
+\subsection{対象と既存の還元}
+標数零の代数閉体上で、標準14641型の連結次数付き二次Koszul左右AS正則代数を
+\emph{graded同型}で分けた集合を $\mathcal M_{\mathrm{gr}}$、対応する正連結
+$\mathbb Z$-代数を\emph{添字保持同型}で分けた集合を $\mathcal M_{\mathbb Z}$ と書く。
+まず幾何学的同型類の写像
+\[
+ \Phi:\mathcal M_{\mathrm{gr}}\longrightarrow\mathcal M_{\mathbb Z},
+ \qquad [A]\longmapsto[\check A],\qquad \check A_{ij}=A_{j-i}
+\]
+を扱う。ここでは任意基底上のモジュライstackや粗モジュライ空間の存在を仮定しない。
+添字移動、$qgr$同値、導来同値をさらに割らない。
+
+\path{sections/four_window.tex} の \path{prop:graded-period} により、像は最小周期1の部分である。
+同節の \path{thm:canonical-four} と \path{lem:period-subgroup} は、対象全体の
+最小周期が1、2、4のいずれかであることを与える。周期の有限性自体を未解決課題に戻さない。
+\path{thm:finite-period-test} と \path{cor:finite-isom-test} は
+Frobenius標準四窓での周期・同型の\emph{存在判定}であり、全ての周期構造の分類とは区別する。
+
+外部のgraded atlasから像を被覆する際の正本は、本ノートの
+\path{sec:period-one-atlas-transfer} である。その仮定の下では、右自己同型twist
+$C^H$ に対する $\check{C^H}_{ij}\to\check C_{ij}$ は $H^i$ で与えられ、
+像の被覆からtwist係数を除ける。外部分類の適用範囲、全母数の正則性、
+代数閉拡大体上の被覆と利用可能な固定出典を確認してから適用する。
+異なる係数族の間のindexed同型や、固定した像の全graded表示は別の義務である。
+共有されていない外部資料の内容を、本ノートの証明済み入力へ移さない。
+
+\subsection{全ファイバーの定式化で確認すること}
+像の一点 $[B]$ に対し、$B$ 上の一移動構造の集合とその作用を
+\[
+ \mathcal S_B=\operatorname{Isom}_{\mathrm{ind}}(B,B(1)),\qquad
+ g\cdot s=g(1)\,s\,g^{-1}
+ \quad\bigl(g\in\operatorname{Aut}_{\mathrm{ind}}(B)\bigr)
+\]
+と書く。\path{prop:graded-period} を入力として検証する定式化は
+\[
+ \Phi^{-1}([B])\ \simeq
+ \mathcal S_B/\operatorname{Aut}_{\mathrm{ind}}(B)
+\]
+という\emph{軌道集合}の対応である。本節ではこの表示を新しい証明済みの有限分類定理とはしない。
+一移動構造からのgraded代数の再構成、同型と作用の整合、次の有限化を具体的に確認する。
+
+\begin{enumerate}
+\item 全整数位置の自己同型と頂点スカラーを含む群を、根の同値類を失わずに有限表示へ移す。
+射影安定群による商を使う場合は、除いたスカラーと残る自己同型を明示する。
+\item Frobenius標準化による補正が、存在判定に加えて根の同値類の比較にも使えるかを証明する。
+任意に選んだ4周期同型 $\tau$ に対して $s^4=\tau$ を課さない。
+指定周期と整合する根の主張は \path{prop:compatible-periodic-windows} を参照する。
+\item 幾何学的同型類の軌道集合、基点との同定を保つファイバー群oid、
+基点の自己同型も許す群oid、粗商・GIT商のファイバーを区別する。
+\path{thm:canonical-four} は裸の同型類の比較であり、群oidの完全忠実性を主張しない。
+\end{enumerate}
+
+固定したgraded代表のordinary automorphism twistsだけで全ファイバーを尽くすとは仮定しない。
+一般のtwisting systemとの比較、異なる係数族からの重複、自己同型群が増える特殊値を残す。
+graded Nakayama作用やCY性も、裸の $\mathbb Z$-代数の不変量として無条件に用いない。
+
+\subsection{比較に用いる既存例}
+次表は現行本文に証明が置かれた結果の案内である。
+本節の整理では、本文の独立した再証明・計算再実行・形式証明を行っていない。
+次元は、それぞれ表記した空間の次元であり、stack次元へ読み替えない。
+
+\begin{center}
+\small
+\begin{tabular}{p{.17\linewidth}p{.65\linewidth}p{.06\linewidth}}
+\toprule
+対象 & 既存結果と残る区別 & 出典\\
+\midrule
+多項式窓 & 全graded表示は $\mathrm{PGL}_4$ の共役類。
+この点を通る相異なる六成分は一般点が周期1で、一般indexed同型類の次元は
+$3,3,2,7,6,0$。その一般点の記述だけで全特殊層を決定したとはしない。 & P\\
+量子多項式 & 非零六係数の族内では全特殊値を含むindexed同型を三角積と $S_4$ 作用で判定する。
+これは量子族に制限した比較であり、族外へ出るgraded表示を含む全ファイバーの分類ではない。 & Q\\
+指定Clifford点 & 一移動構造は2類。指定した根を保つ変形の像は次元9と8、交差5。
+裸の点を通る唯一の成分の一般indexed同型類は14次元で、一般最小周期は2。 & C\\
+孤立split点 & 射影軌道閉包は59次元成分。その全正則部分は周期1の一indexed同型類で尽きる。
+裸の対象の孤立性からgraded表示のファイバーが一点とは結論しない。 & I\\
+トーラス共通点 & 周期1点の全横断完備局所環は
+$k[[u,v,z,t_1,\ldots,t_{14}]]/(uv,uz)$。
+通る二成分のアフィン次元は76と75、交差74。 & T\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{description}
+\item[P]
+\path{sections/polynomial_pullback_component.tex},
+\path{cor:polynomial-graded-roots-three-cyclic};
+\path{sections/polynomial_window_poisson_components.tex},
+\path{thm:polynomial-six-global-components-and-orbit-parameters}。
+多項式点近傍の全次数正則性は
+\path{sections/polynomial_all_degree_open.tex},
+\path{thm:unrestricted-polynomial-neighbourhood-as}。
+\item[Q]
+\path{sections/quantum_indexed.tex},
+\path{thm:quantum-indexed-all}, \path{cor:quantum-torus-normal-form}。
+\item[C]
+\path{sections/clifford_period_roots.tex},
+\path{thm:clifford-original-two-graded-roots};
+\path{sections/clifford_complete_deformation.tex},
+\path{thm:clifford-full-miniversal-cone}, \path{cor:clifford-original-as-neighborhood}。
+根を固定した二つの形式変形像から、近傍の全period-one対象がそれらに尽きると無条件に推論しない。
+\item[I]
+\path{sections/isolated_split_component.tex}, \path{thm:isolated-split-component};
+\path{sections/regular_orbit_valuations.tex}, \path{cor:isolated-split-component-all-regular}。
+\item[T]
+\path{sections/torus_component_crossing.tex}, \path{thm:torus-component-crossing}。
+この全横断環の主張は、トーラス不変変形だけに限定されない。
+\end{description}
+
+\subsection{像の分類と、像を通る全成分の分類}
+像の被覆、全ファイバー、像と交わる全既約成分は別々に完成条件を持つ。
+係数族の像の閉包を列挙するだけでは、像の特殊点を通り、一般点は周期2または4である成分を拾えない。
+成分を扱うたびに、周囲の有限型パラメータスキーム、AS正則部分、基底群と商の意味を指定し、
+接空間だけでなく全変形・高次障害・全次数正則性・大域的最大性を必要な範囲で確認する。
+一般点での解析と並行して、安定群の増大、係数族の交差、特殊化の層を調べる。
+
+全既約成分が周期1の\emph{AS正則点}を含むかは未解決の被覆問題として残す。
+肯定されても、成分内の全対象の正則性判定、全パラメータの同型、境界は別途必要である。
+一つの既約成分が像に会うこと、複数成分の鎖を通じた連結性、
+全幾何学的ファイバーが正則な連結基底上の族で結ばれることを同一視しない。
+固定軌道の閉包内の特殊化と、係数自体を動かす正則族による特殊化も区別する。
+既存残余枝の成果・反例・証明上の未決箇所は保持し、この路線で被覆できない範囲を明示して再利用する。

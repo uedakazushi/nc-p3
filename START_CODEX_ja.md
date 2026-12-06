@@ -1,25 +1,58 @@
-# nc-p3 の起動入口
+# nc-p3：Codexへの研究再開指示
 
-2026-12-04 / 構成第2版。
+2026-12-07 / 構成第3版。この指示を受け取ったCodexは、以下の方針で数学研究を再開する。
+このファイルを準備・保存しただけでは研究は起動しない。
 
-数学研究を再開した。現在の課題は `research/STATE.json` から確認する。
+## 目的と最初の作業
 
-1. 最新mainと共同作業者の変更を確認する。
-2. `research/plan_ja.tex` と `AGENTS.md` を読む。
-3. `python scripts/research_context.py status` で状態を確認する。
-4. 研究再開の指示があれば `tasks` → `task <id>` で一つの具体的課題を選ぶ。
-5. `claim <id>` と正本の定理ラベルから、必要な仮定・結論・証明だけを開く。
+標準14641型 quadratic Koszul 左右AS正則 indexed Z-代数の、添字保持同型による完全分類を進める。
+当面は **as4から来る像、全ファイバー、像の点を含む全既約成分** を優先する。
+完全分類前の途中公表へ目標を変更しない。
 
-`research/results/` や全背景資料、主稿の全inputを一括で読まない。
-必要な結果が見つからなければ `python scripts/research_context.py search <語句>`、
-数学的な所在を探すなら `research/modules/README.md` を使う。
-一覧の省略表示は未取得であり、確認済みとは扱わない。必要な部分は明示的に取り出す。
+1. 最新mainと作業差分を確認し、他者の変更を保持する。
+2. `research/plan_ja.tex`、`AGENTS.md` を読み、下記を実行する。
+3. この再開指示の受領により、STATEの実行状態を `active` に更新し、具体的な数学の作業に入る。
 
-環境作成・変更時だけ `docs/cloud_codex_ja.md` を参照する。
-軽量な環境確認は `bash scripts/cloud_preflight.sh`、組版確認を含める場合は `--tex`。
-運用設計は `docs/autonomous_research_ja.md`、資料の役割は
-`research/classification_architecture.md`。通常はこの起動経路を巡回しない。
+```sh
+python3 scripts/research_context.py status
+python3 scripts/research_context.py task AS4-FIBERS-012
+python3 scripts/research_context.py task as4-fiber-model
+python3 scripts/research_context.py task as4-image-atlas
+```
 
-研究対象・完成条件・保存規則は `AGENTS.md` と研究方針が正本。
-数式・証明・計算を保持し、成果の更新は該当正本と短い課題カードに反映する。
-共同研究者の変更を保持し、通常main保存、共有hub、必要なら個人hubの順に反映する。
+最初は `as4-fiber-model` の一命題に着手する。同じindexed代数上の一移動構造の軌道として
+ファイバーを定式化し、頂点スカラーとFrobenius標準四窓への縮約が根の同値類を保つための
+比較命題を証明または反証する。既存の周期1とgraded表示の対応を言い換えただけで終了しない。
+多項式窓と指定Clifford点の既知の全根を回収し、`isolated-graded-roots` など未決定の一例へ進む。
+一般の有限化が難しければ適用範囲と障害を明示し、具体例の全ファイバーを先に決める。
+
+## 並行する研究と次の段階
+
+- `as4-image-atlas`：BASELINEの固定出典から必要な係数域・被覆・全次数AS性を確認し、
+  既存の移植補題に接続する。異なる終端や係数族のindexed像の重複、特殊値を処理する。
+- `as4-component-incidence`：像の特殊点に沿う全変形を調べ、成分の最大性・同定・交差・一般周期を決める。
+  全ファイバーの完成待ちにせず、独立に進められる局所問題に着手する。
+- `as4-component-complement`：像と交わらない成分の有無、および既知成分内の未分類点を区別して残す。
+  「全成分が周期1点を含む」は未解決問題として扱う。
+
+像の閉包と像に交わる全成分、sourceの関係閉包とtargetの成分、幾何学的同型類のファイバーと
+群oid・粗商・GITのファイバーを混同しない。固定terminalの通常の自己同型twistだけで全根を尽くすとは仮定せず、
+一般のtwisting systemとの比較を証明する。任意に指定した四周期の四乗根を要求して根を落とさない。
+
+研究上の知識は `research/notes/graded_image_fibers.tex`、具体的操作・入力・完了条件は課題カードを正本とする。
+既存の有限辺・残余幾何の成果と証明再点検を要する箇所を保持し、新路線への具体的寄与に応じて利用する。
+旧課題の末尾の進捗から優先順位を復元しない。
+
+## 入力・保存・継続
+
+as4は `research/BASELINE.md` の固定commit・path・labelから必要な箇所だけ取得する。
+全repo・全履歴の読込み、全件同期、as4への書込みを行わない。
+非公開の係数表・証明本文を公開repoへ転載しない。入力へのアクセスがなければ未確認と記し、
+nc-p3内部のファイバー・既知例・成分課題を進める。
+
+計画・索引の更新だけで止めず、証明・反証・必要な厳密計算を進め、有効な結果と残る義務を現行資料へ統合する。
+完了した一課題の次には、新方針の次の具体的命題へ進む。停止指示・実際の実行枠やアクセス制約を尊重する。
+証明記載、今回の点検、計算、形式証明、組版、保存を区別する。
+15〜30分を目安に意味のある区切りで必要な検査を行い、通常コミットでmainへ保存する。
+対象repoの保存を確認してから共有hub、植田側では個人hubも更新し、各反映を読み戻す。
+force push・PR・GitHub Actionsの追加や起動は行わない。詳細な保存規則はAGENTSに従う。

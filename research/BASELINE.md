@@ -293,7 +293,7 @@ Formanek–Jategaonkar, *Subrings of Noetherian rings* の有限中心化拡大�
 ## as4依存索引の利用規則
 
 この文書の以下の短いリストを、nc-p3の通常の研究で使う**唯一のas4入口**とする。
-as4の巨大なAGENTS.md、全研究ノート、全リポジトリ、過去の履歴を起動時に読む必要はない。
+as4のAGENTS.md、全研究ノート、全リポジトリ、過去の履歴を起動時に読む必要はない。
 対象命題との重複、適用範囲の確認、具体的な新進展への対応が必要なときだけ
 対応するファイル・定理・検証コードを限定取得する。
 固定blobは**確認済みの版を指定**するもので、as4の現在の先端が同一であることを保証しない。
@@ -301,6 +301,36 @@ as4の巨大なAGENTS.md、全研究ノート、全リポジトリ、過去の�
 索引の各依存は「結果・仮定・参照先・確認状態・nc-p3での用途」を短く記録する。
 既存の証明・コードを無断で全複製せず、必要なら適用箇所だけ再検証する。
 as4のCodex指示はnc-p3の実行指示ではない。
+
+### graded由来の像・ファイバー・成分のための分類入力
+
+資料確認日：2026-12-07。参照版は as4 commit
+`57f6b7e615d4b97135d688f11752f98841d9eb6f` に固定する。
+以下は **必要な入力を採用するための所在と確認課題** であり、as4全体の独立監査や
+nc-p3の像・ファイバー・成分分類の完成を宣言するものではない。
+
+| 用途 | 固定版で参照するpath・label | nc-p3で確認する条件・残る義務 |
+| --- | --- | --- |
+| 対象と入力の入口 | `research/CLASSIFICATION.md` | 連結・局所有限・次数一生成、標数零、AS次元4、Hilbert級数と標準14641型の対応、graded同型の規約を照合する。 |
+| 外部分類からの被覆移植 | `research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex`、`thm:global-classification-atlas` | 対象と許容係数域を確認して、nc-p3ノート `sec:period-one-atlas-transfer` の被覆仮定へ接続する。代数閉拡大体を含む量化、全次数正則性、twist規約を確認する。 |
+| 選択した係数族の直接証明先 | `research/CLASSIFICATION_ATLAS.csv` と当該行が指すTeX | 必要な一族から関係平面・例外値・全許容域を確認する。表の参照数を係数族・同型類・target成分の個数としない。 |
+
+固定出典：
+[分類入口](https://github.com/uedakazushi/as4/blob/57f6b7e615d4b97135d688f11752f98841d9eb6f/research/CLASSIFICATION.md)、
+[被覆原稿](https://github.com/uedakazushi/as4/blob/57f6b7e615d4b97135d688f11752f98841d9eb6f/research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex)、
+[係数族の参照表](https://github.com/uedakazushi/as4/blob/57f6b7e615d4b97135d688f11752f98841d9eb6f/research/CLASSIFICATION_ATLAS.csv)。
+被覆原稿のblobは `77297186b69a9374ecba00dc3d3c93ae7355afd2`。
+今回の確認は入口と定理の記載・適用範囲の読取りであり、全係数族の抽出・全証明の再点検・計算再実行ではない。
+
+機械可読atlasのstatusだけから、全係数域の抽出完了や被覆を認定しない。
+必要な行のTeXを正本として、利用した係数域と未確認部分を各結果の依存情報に記す。
+通常の自己同型twistがindexed像で消える直接計算は既存ノートにあるが、
+異なる終端間のindexed同一視、一般のtwisting system、全一移動構造の分類は別の義務である。
+sourceの関係閉包の成分数をtargetの成分数へ移さない。
+
+as4はアクセス権を要する外部入力であり、非公開の係数表・証明本文を本repoへ転載しない。
+アクセス不能なら当該入力を未確認とし、内部の `as4-fiber-model`、既知例の全根、
+`as4-component-incidence` を進める。未取得を依存充足とせず、共有範囲を変更して解決しない。
 
 ## as4から再利用する結果
 
