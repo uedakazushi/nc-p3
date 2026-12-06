@@ -93,20 +93,18 @@ def leaf_jet_excludes(state, rows, branch, square_chart):
                for s, t in ((1, y), (y, 1)))
 
 
-def main():
-    rows = quotient_rows()
-    chart = square_images()
+def remaining_marked_orbits(rows, chart, report=None):
     conditions = {center: scalar_conditions(center, chart) for center in set(SCALAR_CENTERS.values())}
     orbits = {min(pattern, reflect(pattern)) for pattern in surviving_patterns(rows)}
     assert len(orbits) == 54
-    counts = Counter()
     for pattern in sorted(orbits):
         label = "".join(map(str, pattern))
         branch = coefficient_branch(pattern, rows)
         if label in SCALAR_CENTERS:
             center = SCALAR_CENTERS[label]
             assert forced_scalar(branch, conditions[center]), label
-            print(label, *center, "scalar quotient", flush=True)
+            if report is not None:
+                report(label, *center, "scalar quotient")
             continue
         for i, image in TRIPLE_REFLECTION.items():
             if (reflect(pattern), image) < (pattern, i):
@@ -115,9 +113,17 @@ def main():
                 continue
             if i == 5 and label in LEAF_EXCLUSIONS:
                 assert leaf_jet_excludes(pattern[4], rows, branch, chart)
-                print(label, i, "leaf second jet excluded", flush=True)
+                if report is not None:
+                    report(label, i, "leaf second jet excluded")
                 continue
-            counts[ROLES[i]] += 1
+            yield pattern, i, branch
+
+
+def main():
+    def report(*fields):
+        print(*fields, flush=True)
+
+    counts = Counter(ROLES[i] for _, i, _ in remaining_marked_orbits(quotient_rows(), square_images(), report))
     assert counts == {"leaf": 37, "far": 15, "near": 46}
     print("remaining", sum(counts.values()), sorted(counts.items()))
 
