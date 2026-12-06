@@ -9,6 +9,12 @@ from verify_fourteen_five_cycle_row_patterns import (
 from verify_fourteen_five_cycle_second_jet import excludes, excludes_triple_jet, mark_conditions
 
 
+FIVE_PLANE_ORBITS = (
+    "02103", "03123", "10023", "10302", "12303",
+    "30210", "30303", "30312", "30330", "33003",
+)
+
+
 def balance_equations(values):
     return [
         values[scale] + 2 * values[coefficient] - values[B[i]]
@@ -60,10 +66,7 @@ def main():
         if len(constant) < 2:
             remaining.add(label)
     assert len(balanced_candidates) == 22
-    assert remaining == {
-        "02103", "03123", "10023", "10302", "12303",
-        "30210", "30303", "30312", "30330", "33003",
-    }
+    assert remaining == set(FIVE_PLANE_ORBITS)
     print("balance candidates", len(balanced_candidates))
     print("remaining", len(remaining), *sorted(remaining))
 
