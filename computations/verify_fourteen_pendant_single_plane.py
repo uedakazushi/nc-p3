@@ -5,6 +5,7 @@ from itertools import combinations, combinations_with_replacement, product
 
 from sympy import Matrix, Poly, expand, factor, groebner, prod, symbols
 
+from verify_fourteen_five_cycle_second_jet import factors
 from verify_fourteen_pendant_first_jet import coefficient_branch
 from verify_fourteen_pendant_quotient_gap import small_factors
 from verify_fourteen_pendant_mark_placement import (
@@ -49,7 +50,7 @@ def anchor_constraints(chart):
     return answer
 
 
-def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=()):
+def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=(), factor=factors):
     equations, units, values = branch
     planes = plane_data(chart)
     anchors = anchor_constraints(chart)
@@ -87,7 +88,7 @@ def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=()
                 extra = fixed + [p for _, block, _ in blocks for p in block]
                 nonzero = units + [substitute(p) for _, _, block in blocks for p in block]
                 assert excludes(equations + sorted(set(map(substitute, extra)) - {0}, key=str),
-                                nonzero, step_limit=24)
+                                nonzero, factor=factor, step_limit=24)
         print(''.join(map(str, pattern)), 'triple', triple,
               'zero-generic placements restricted to', allowed, flush=True)
 
