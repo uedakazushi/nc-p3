@@ -4,13 +4,14 @@
 from collections import Counter
 from itertools import combinations_with_replacement
 
-from sympy import Matrix, cancel, expand, symbols
+from sympy import Matrix, Rational, cancel, expand, symbols
 
-from verify_fourteen_five_cycle_second_jet import excludes
+from verify_fourteen_five_cycle_second_jet import excludes, second_jet_difference
 from verify_fourteen_pendant_first_jet import (
     A, B, C, EDGES, LAMBDA, VERTICES, quotient_rows, square_images,
 )
 from verify_fourteen_pendant_quotient_gap import remaining_marked_orbits
+from verify_fourteen_pendant_second_jet import local_square_images
 
 COORDINATES = symbols("x1 y z w")
 x1, y, z, w = COORDINATES
@@ -279,6 +280,152 @@ def check_scalar_plane_branch(branch, chart):
         assert all(expand(entry) == 0 for entry in difference)
 
 
+def check_40001_sign_obstruction(rows, branch, chart):
+    equations, units, values = branch
+    assert excludes(equations, units + [values[LAMBDA[1]] - values[LAMBDA[3]]])
+    k, t, l, a, b, c = symbols("k t l a b c")
+
+    # On full support the outer rows and Q34 exclude the two unequal signs.
+    eps, eta = symbols("epsilon eta")
+    first = (k-eps*t)*y - (k-t)*z
+    second = (k-eps*eta*t)*z - (k-eta*t)*y
+    matrix = Matrix([[row.diff(y), row.diff(z)] for row in (first, second)])
+    assert expand(matrix.det().subs({eps: -1, eta: 1})) == 4*k*t
+    assert expand(first.subs({eps: 1, eta: -1}) - (k-t)*(y-z)) == 0
+    assert expand(second.subs({eps: 1, eta: -1}) - (k+t)*(z-y)) == 0
+    rho = symbols("rho")
+    q34 = (1/rho - eps*t)*y + (eta*t - eps/rho)*z + (eps-eta)*t*w
+    assert cancel(q34.subs({eps: 1, eta: -1, z: y}) - 2*t*(w-y)) == 0
+
+    for sign in (1, -1):
+        normalized = dict(zip(LAMBDA + A + B + C, (
+            1/k, k, t*t/k, k, l,
+            0, 0, a, 0, 0,
+            1, sign, b, t, sign*t,
+            0, 0, c, 0, 0,
+        )))
+        leaf = rows[5][:, 1:].subs(normalized, simultaneous=True)
+        expected = (
+            {(0, 1): (k-1)*(t-1)/4, (2, 5): t*(t-k)**2/(2*k)}
+            if sign == 1 else
+            {(0, 2): -k*(t+1)/2}
+        )
+        for pair, target in expected.items():
+            assert cancel(leaf.extract(pair, [0, 1]).det() - target) == 0
+        if sign == 1:
+            # With k=t=1 the quotient by the pendant edge is scalar.
+            points, images = chart
+            for i, j in combinations_with_replacement(BASIS, 2):
+                product = (points[i]*points[j].T + points[j]*points[i].T)/2
+                image = images[i, j].subs(normalized, simultaneous=True).subs({k: 1, t: 1})
+                assert all(expand(value) == 0 for value in (image-product)[1:3, 1:3])
+        else:
+            for value in (1, -1):
+                term = first.subs({eps: -1, eta: -1, k: value, t: -1})
+                assert expand(term - (-2*z if value == 1 else -2*y)) == 0
+
+    # The surviving sign choice has t=-1. The contraction transports two planes.
+    normalized = {
+        key: value.subs(t, -1) if hasattr(value, "subs") else value
+        for key, value in normalized.items()
+    }
+    points, images = chart
+    h = Matrix([[0, 1-k, k+1, 0]])
+    target_h = Matrix([[0, 1-k, -k-1, 0]])
+    transfer = Matrix([[1, 0, 0, -2], [0, k, 0, -k-1], [0, 0, -k, k-1], [0, 0, 0, -1]])
+    assert all(expand(value) == 0 for value in target_h*transfer-k*h)
+    for i, j in combinations_with_replacement(BASIS, 2):
+        outer = (points[i]*points[j].T + points[j]*points[i].T)/2
+        contracted = target_h*images[i,j].subs(normalized, simultaneous=True)
+        assert all(cancel(value) == 0 for value in contracted.T-transfer*(h*outer).T)
+
+    # Off the source plane the image square must equal (GA)^2/k.
+    source = Matrix(COORDINATES)
+    evaluated = sum((
+        (1 if i == j else 2) * source[i]*source[j]
+        * images[BASIS[i], BASIS[j]].subs(normalized, simultaneous=True)
+        for i, j in combinations_with_replacement(range(4), 2)
+    ), Matrix.zeros(4))
+    target = transfer*source
+    difference = evaluated - target*target.T/k
+    product = (w-y)*(w-z)
+    assert cancel(difference[0,1] + (k+1)*(product-x*w)/k) == 0
+    assert cancel(difference[1,1] + (k+1)**2*product/k) == 0
+
+
+
+def check_10001_multiplier_branches(rows):
+    s, t, p, m, c, l, a, b = symbols("s t p m c l a b")
+    normalized = dict(zip(LAMBDA + A + B + C, (
+        s**2, p**2/t**2, t**2, 1, l,
+        0, 0, a, 0, 0,
+        m, s, b, p, t,
+        c, 0, 0, 0, 0,
+    )))
+    leaf = rows[5].extract((0, 1, 2, 4, 5), (1, 2)).subs(normalized, simultaneous=True)
+    minors = {pair: leaf.extract(pair, (0, 1)).det()
+              for pair in combinations_with_replacement(range(5), 2) if pair[0] != pair[1]}
+    checks = (
+        ((0, 1), {}, (m-t)*(s-1)/4),
+        ((1, 4), {}, (s+t)*(t-1)**2/4),
+        ((2, 4), {}, (p+t)*(t-1)**2/4),
+        ((3, 4), {s: -t, p: -t}, c*(t-1)*(t+1)/2),
+        ((0, 2), {s: 1, t: 1}, (m-1)*(p-1)/4),
+        ((2, 3), {s: 1, t: 1}, -(p-1)*(2*c+p**2-1)/4),
+        ((0, 3), {m: 1, t: 1}, -(s-1)*(2*c+p**2-1)/4),
+    )
+    for pair, substitution, expected in checks:
+        assert cancel(minors[pair].subs(substitution, simultaneous=True) - expected) == 0
+
+    # In the t=1, m=1, p²+2c=1 branch the third anchor and Q34 force l=p.
+    third = (p-1)*(w-y) - (1-p/l)*y
+    q34 = (p/l-1)*(y-z) + (p-1)*(w-y)
+    assert cancel(q34-third - (1-p/l)*z) == 0
+    # In the t=-1 branch use the third and fourth anchor rows in Q34.
+    position_y = (m+1)*z/(2*m)
+    position_w = (1-1/l)*z/2
+    q34 = (-1/l-1)*position_y + (-1/m+1/(m*l))*z + (1+1/m)*position_w
+    assert cancel(q34 + z*(l+m)/(l*m)) == 0
+    assert cancel((position_y-position_w).subs(l, -m)) == 0
+
+
+def check_10301_leaf_jet(rows, branch, chart):
+    equations, units, values = branch
+    scale = values[B[2]]
+    equalities = [
+        *(values[key]-scale for key in (B[0], B[1], B[4])),
+        values[LAMBDA[0]]+values[A[2]]-scale,
+    ]
+    assert all(excludes(equations, units + [term]) for term in equalities)
+    u, v, q, l, a, c, d, p = symbols("u v q l a c d p")
+    normalized = dict(zip(LAMBDA + A + B + C, (
+        u, v, q, 1/u, l,
+        0, 0, 1-u, a, 0,
+        1, 1, 1, p, 1,
+        c, 0, 0, 0, d,
+    )))
+    leaf = rows[5].extract((0, 1, 2, 4, 5), (1, 2)).subs(normalized, simultaneous=True)
+    assert cancel(leaf.extract((0, 2), (0, 1)).det()
+                  + (p-1)*(2*d*u-u+1)/(4*u)) == 0
+    assert cancel(leaf.extract((0, 4), (0, 1)).det()
+                  + (q-1)*(d*u-u+1)/(2*u)) == 0
+    first = a*(2*d*u-u+1) + c*(u-1) + d*u*(v-1)
+    assert cancel(leaf.extract((0, 3), (0, 1)).det().subs(p, 1) + first/(2*u)) == 0
+
+    # The affine rows force p=l=1; compare the second jet in the resulting chart.
+    normalized = {
+        key: value.subs({p: 1, l: 1}) if hasattr(value, "subs") else value
+        for key, value in normalized.items()
+    }
+    matrix = rows[5].subs(normalized, simultaneous=True)
+    tangent = (Rational(1, 2), 1, (2*d*u-u+1)/(2*d*u))
+    assert matrix[0,2] == -d
+    assert all(cancel(value) == 0 for value in matrix[3,:]-matrix[0,:]-Matrix([[1-u, (u-1)/2, 0]]))
+    delta = second_jet_difference(local_square_images(5, normalized, chart), 1, tangent, check_first_jet=False)
+    assert cancel(delta[0,1]) == 0
+    assert cancel(2*d*u*delta[1,1] + 2*first - c*(u-1)) == 0
+
+
 def main():
     check_outer_anchor_identity()
     rows, chart = quotient_rows(), square_images()
@@ -314,9 +461,21 @@ def main():
             assert minimum == 1
             check_scalar_plane_branch(branch, chart)
             excluded += 1
+        if label == "40001":
+            assert triple in (2, 3, 5) and minimum == 1
+            check_40001_sign_obstruction(rows, branch, chart)
+            excluded += 1
+        if label == "10001":
+            assert triple in (2, 3, 5) and minimum == 1
+            check_10001_multiplier_branches(rows)
+            excluded += 1
+        if label == "10301":
+            assert triple == 5 and minimum == 1
+            check_10301_leaf_jet(rows, branch, chart)
+            excluded += 1
     assert counts == {0: 67, 1: 26, 2: 5}
     print("placement lower bounds", sorted(counts.items()))
-    assert excluded == 24
+    assert excluded == 31
     print("remaining marked orbits", sum(counts.values()) - excluded)
 
 
