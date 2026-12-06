@@ -25,7 +25,7 @@ CUTS = tuple(
 )
 
 
-def large_support_bound(support, values, balance, active, imposed, localized):
+def large_support_conditions(support, values, balance, active):
     b = [values[key] for key in B]
     difference = [b[i] * b[(i - 1) % 5] - values[LAMBDA[i]] * b[(i + 2) % 5] for i in range(5)]
     # With one missing coordinate, only the endpoints of the chord path
@@ -48,9 +48,14 @@ def large_support_bound(support, values, balance, active, imposed, localized):
             difference[i] * difference[(i + 2) % 5]
             - balance[2 * i] * balance[2 * ((i + 1) % 5) + 1] * b[(i + 2) % 5] * b[(i + 4) % 5]
         )
-    if excludes(imposed + list(map(expand, equal)), localized + list(map(expand, nonzero))):
+    return list(map(expand, equal)), list(map(expand, nonzero)), forward | inverse
+
+
+def large_support_bound(support, values, balance, active, imposed, localized):
+    equal, nonzero, fixed = large_support_conditions(support, values, balance, active)
+    if excludes(imposed + equal, localized + nonzero):
         return 0
-    return {3: 3, 4: 1}.get(len(forward | inverse), 4)
+    return {3: 3, 4: 1}.get(len(fixed), 4)
 
 
 def extra_bound(support, values, balance, active, imposed, localized):
@@ -144,6 +149,16 @@ def passes_placement_test(pattern, missing, rows):
                     continue
                 return True
     return False
+
+
+def placement_candidates():
+    rows = tuple(vertex_rows(i) for i in range(5))
+    return {case for case in candidates() if passes_placement_test(*case, rows)}
+
+
+def placement_candidates():
+    rows = tuple(vertex_rows(i) for i in range(5))
+    return {case for case in candidates() if passes_placement_test(*case, rows)}
 
 
 def main():
