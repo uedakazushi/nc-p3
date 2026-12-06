@@ -31,9 +31,9 @@ def edge_masks(size, forbidden):
 
 
 
-def graph_orbits(size):
+def graph_orbits(size, forbidden=TRIANGLES):
     actions = tuple(edge_actions())
-    pending = set(edge_masks(size, TRIANGLES))
+    pending = set(edge_masks(size, forbidden))
     result = []
     while pending:
         representative = min(pending)
@@ -145,6 +145,15 @@ def main():
             assert all(contains_k23(label) for label, _ in actual)
         for edges, orbit_size in actual:
             print(size, edges, orbit_size)
+    two_triangle_masks = tuple(sorted({a | b for a, b in combinations(TRIANGLES, 2)}))
+    eight_edge_orbits = graph_orbits(8, two_triangle_masks)
+    assert eight_edge_orbits == [
+        ("13,14,15,16,23,24,25,26", 15),
+        ("13,14,15,16,23,25,26,34", 360),
+        ("14,15,16,23,24,26,34,35", 360),
+        ("14,15,16,24,25,26,34,35", 90),
+    ]
+    print("eight-edge orbits with at most one triangle", eight_edge_orbits)
     counts = paired_incidence_counts()
     assert counts == {
         (1, 7): 13, (2, 6): 271, (2, 7): 720,
