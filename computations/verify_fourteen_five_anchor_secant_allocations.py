@@ -35,13 +35,19 @@ def has_triangle(edges: tuple[int, ...]) -> bool:
     )
 
 
+def is_five_cycle(edges: tuple[int, ...]) -> bool:
+    return len(edges) == 5 and all(sum(v in EDGES[e] for e in edges) == 2 for v in range(5))
+
+
 def side_graphs(
-    size: int, exclude_clique: bool, triangle_free: bool = False, *, exclude_triple_hub: bool = False
+    size: int, exclude_clique: bool, triangle_free: bool = False,
+    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False
 ) -> tuple[tuple[int, ...], ...]:
     return tuple(
         edges for edges in combinations(range(len(EDGES)), size)
         if (not exclude_clique or not is_four_clique(edges))
         and (not triangle_free or not has_triangle(edges))
+        and (not exclude_five_cycle or not is_five_cycle(edges))
         and (not exclude_triple_hub or size != 5 or sum(0 in EDGES[e] for e in edges) != 3)
     )
 
@@ -51,21 +57,31 @@ def move_edges(edges: tuple[int, ...], action: tuple[int, ...]) -> tuple[int, ..
 
 
 def side_representatives(
-    size: int, exclude_clique: bool, triangle_free: bool = False, *, exclude_triple_hub: bool = False
+    size: int, exclude_clique: bool, triangle_free: bool = False,
+    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False
 ):
-    for edges in side_graphs(size, exclude_clique, triangle_free, exclude_triple_hub=exclude_triple_hub):
+    for edges in side_graphs(
+        size, exclude_clique, triangle_free,
+        exclude_triple_hub=exclude_triple_hub, exclude_five_cycle=exclude_five_cycle,
+    ):
         if all(edges <= move_edges(edges, action) for action in ANCHOR_ACTION):
             yield edges
 
 
 def orbit_representatives(
     left_size: int, right_size: int, exclude_clique: bool, triangle_free: bool = False,
-    *, exclude_triple_hub: bool = False
+    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False
 ):
     """Yield the ordered edge sets and their partial matching, once per orbit."""
     overlap = left_size + right_size - 9
-    right_graphs = side_graphs(right_size, exclude_clique, triangle_free, exclude_triple_hub=exclude_triple_hub)
-    for left in side_representatives(left_size, exclude_clique, triangle_free, exclude_triple_hub=exclude_triple_hub):
+    right_graphs = side_graphs(
+        right_size, exclude_clique, triangle_free,
+        exclude_triple_hub=exclude_triple_hub, exclude_five_cycle=exclude_five_cycle,
+    )
+    for left in side_representatives(
+        left_size, exclude_clique, triangle_free,
+        exclude_triple_hub=exclude_triple_hub, exclude_five_cycle=exclude_five_cycle,
+    ):
         stabilizer = [action for action in ANCHOR_ACTION if move_edges(left, action) == left]
         for right in right_graphs:
             right_images = [move_edges(right, action) for action in stabilizer]
@@ -118,11 +134,15 @@ def matching_choices(left: tuple[int, ...], right: tuple[int, ...], choices: tup
 
 
 def burnside_counts(
-    exclude_clique: bool, triangle_free: bool = False, *, exclude_triple_hub: bool = False
+    exclude_clique: bool, triangle_free: bool = False,
+    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False
 ) -> dict[tuple[int, int], int]:
     fixed_totals = Counter()
     graphs = {
-        size: side_graphs(size, exclude_clique, triangle_free, exclude_triple_hub=exclude_triple_hub)
+        size: side_graphs(
+            size, exclude_clique, triangle_free,
+            exclude_triple_hub=exclude_triple_hub, exclude_five_cycle=exclude_five_cycle,
+        )
         for size in SIDE_SIZES
     }
     for action in ANCHOR_ACTION:
@@ -155,6 +175,16 @@ def describe(edges: tuple[int, ...]) -> str:
     return ",".join("".join(map(str, EDGES[edge])) for edge in edges)
 
 
+def triple_role(edges: tuple[int, ...]) -> str:
+    if len(edges) == 4:
+        return "four"
+    degrees = [sum(vertex in EDGES[e] for e in edges) for vertex in range(5)]
+    hub = degrees.index(3)
+    if degrees[0] == 1:
+        return "leaf"
+    return "near" if EDGE_INDEX[0, hub] in edges else "far"
+
+
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--pair", type=int, nargs=2, metavar=("LEFT", "RIGHT"))
@@ -167,7 +197,15 @@ def main() -> None:
     parser.add_argument(
         "--exclude-triple-hub", action="store_true", help="exclude a triple anchor at a five-edge hub"
     )
+    parser.add_argument("--exclude-five-cycle", action="store_true", help="apply the five-cycle exclusion")
+    parser.add_argument("--pendant-roles", action="store_true", help="count by triple-site role")
     args = parser.parse_args()
+    if args.pendant_roles and (
+        args.graphs or args.list or not (
+            args.triangle_free and args.max_five and args.exclude_triple_hub and args.exclude_five_cycle
+        )
+    ):
+        parser.error("--pendant-roles requires the triangle, six-edge, triple-hub and five-cycle exclusions")
     if args.exclude_triple_hub and not args.triangle_free:
         parser.error("--exclude-triple-hub requires --triangle-free")
     allowed_profiles = tuple(profile for profile in PROFILES if not args.max_five or max(profile) <= 5)
@@ -185,29 +223,37 @@ def main() -> None:
         if args.pair or args.list or args.check_orbits:
             parser.error("--graphs lists one side without matching profiles")
         for graph in side_representatives(
-            args.graphs, exclude_clique, args.triangle_free, exclude_triple_hub=args.exclude_triple_hub
+            args.graphs, exclude_clique, args.triangle_free,
+            exclude_triple_hub=args.exclude_triple_hub, exclude_five_cycle=args.exclude_five_cycle,
         ):
             print(describe(graph))
         return
     counts = burnside_counts(
-        exclude_clique, args.triangle_free, exclude_triple_hub=args.exclude_triple_hub
+        exclude_clique, args.triangle_free,
+        exclude_triple_hub=args.exclude_triple_hub, exclude_five_cycle=args.exclude_five_cycle,
     )
     profiles = (pair,) if pair else allowed_profiles
     if args.list:
         print("left\tright\tshared_edge_pairs")
     for profile in profiles:
-        if args.list or args.check_orbits:
+        if args.list or args.check_orbits or args.pendant_roles:
             observed = 0
+            roles = Counter()
             for left, right, matching in orbit_representatives(
-                *profile, exclude_clique, args.triangle_free, exclude_triple_hub=args.exclude_triple_hub
+                *profile, exclude_clique, args.triangle_free,
+                exclude_triple_hub=args.exclude_triple_hub, exclude_five_cycle=args.exclude_five_cycle,
             ):
                 observed += 1
+                if args.pendant_roles:
+                    roles[triple_role(left), triple_role(right)] += 1
                 if args.list:
                     shared = ";".join(
                         f"{describe((i,))}={describe((j,))}" for i, j in matching
                     )
                     print(f"{describe(left)}\t{describe(right)}\t{shared}")
             assert observed == counts[profile], (profile, observed, counts[profile])
+            for (left_role, right_role), count in sorted(roles.items()):
+                print(left_role, right_role, count, sep="\t")
         if not args.list:
             print(*profile, counts[profile], sep="\t")
     if not args.list and pair is None:
