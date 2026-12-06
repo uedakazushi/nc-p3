@@ -106,7 +106,7 @@ def orbit_representatives(
 
 
 def edge_cycles(action: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
-    remaining = set(range(len(EDGES)))
+    remaining = set(range(len(action)))
     cycles = []
     while remaining:
         start = min(remaining)
