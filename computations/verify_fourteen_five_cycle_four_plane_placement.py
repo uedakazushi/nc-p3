@@ -71,8 +71,28 @@ def local_bound(multipliers, pair, anchor, length, imposed, localized):
     return 0 if excludes(imposed + [expand(eq) for eq in equations], localized) else maximum
 
 
-def passes_placement_test(pattern, edge, rows):
-    for _, edge, multipliers, delta_status, _, imposed, localized in capacity_branches(pattern, edge, rows):
+def used_supports_with_midpoint_constraints(pattern, edge, multipliers, imposed, localized):
+    diagonal, mixed, _ = multipliers
+    scales = (diagonal[4], diagonal[1], mixed[1, 2], mixed[2, 3], mixed[3, 4])
+    choices = [USED_SUPPORTS[0]]
+    for i in range(1, 5):
+        left, right = (edge + i) % 5, (edge + i + 1) % 5
+        has_a = bool(pattern[right] & 2)
+        has_c = bool(pattern[left] & 1)
+        distinct_scales = expand(scales[(i + 1) % 5] - scales[i])
+        nonmidpoint_possible = (not has_a and not has_c) or (
+            has_a and has_c and not excludes(imposed, localized + [distinct_scales])
+        )
+        choices.append(USED_SUPPORTS[i] if nonmidpoint_possible else USED_SUPPORTS[i][:1])
+    return choices
+
+
+def passes_placement_test(pattern, edge, rows, *, constrain_midpoints=False):
+    for chart, edge, multipliers, delta_status, _, imposed, localized in capacity_branches(pattern, edge, rows):
+        choices = (
+            used_supports_with_midpoint_constraints(chart, edge, multipliers, imposed, localized)
+            if constrain_midpoints else USED_SUPPORTS
+        )
         capacities = {
             support: (
                 support_bound(multipliers, support, delta_status, imposed, localized)
@@ -92,7 +112,7 @@ def passes_placement_test(pattern, edge, rows):
         for new in combinations_with_replacement(options, 4):
             if any(count > capacities[support] for support, count in Counter(new).items()):
                 continue
-            for old in product(*USED_SUPPORTS):
+            for old in product(*choices):
                 simple = tuple(map(frozenset, (*new, *old)))
                 if any(sum(support <= cut for support in (*ANCHORS, *simple)) > bound for cut, bound in CUTS):
                     continue
@@ -106,15 +126,20 @@ def main():
     rows = tuple(vertex_rows(i) for i in range(5))
     initial = capacity_candidates()
     remaining = set()
+    midpoint_survivors = set()
     for pattern, edge in sorted(initial):
         label = "".join(map(str, pattern))
         passed = passes_placement_test(pattern, edge, rows)
         if passed:
             remaining.add((label, edge))
+            if passes_placement_test(pattern, edge, rows, constrain_midpoints=True):
+                midpoint_survivors.add((label, edge))
         print(label, edge, "remaining" if passed else "excluded")
     assert len(initial) == 12
     assert remaining == {("00102", 2), ("00102", 3), ("02103", 4), ("10200", 0), ("10200", 1)}
+    assert midpoint_survivors == {("00102", 2), ("00102", 3), ("10200", 0), ("10200", 1)}
     print("total", len(initial), len(remaining))
+    print("after midpoint constraints", *sorted(midpoint_survivors))
 
 
 if __name__ == "__main__":

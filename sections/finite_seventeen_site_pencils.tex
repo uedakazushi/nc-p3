@@ -15864,3 +15864,102 @@ $J$ が一元なら $d_j$、二元なら $m_{jk}$ である。
 上で得た局所寄与の上界の和が6以上であることを課す。
 この必要条件に合う割当てを一つも持たない七軌道が排除される。
 \end{proof}
+
+\begin{corollary}\label{cor:fourteen-32222-framed-cycle-no-four-invariant-planes}
+十四支持点・曲線状分割 $(3,2,2,2,2)$・反対階数11の五角形側で、
+保存平面がちょうど四つであることはない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:fourteen-32222-framed-cycle-four-plane-placement-enumeration}の五軌道を取る。
+保存平面に対応する使用辺 $i,i+1$ では二係数式
+$2a_i=b_i-\lambda_i,\ 2c_i=b_i-\lambda_{i+1}$ が成立する。
+印 $[v_i+r v_{i+1}]$ の階数一条件を $r\ne0$ で割った式は
+\[
+ \begin{aligned}
+ &(\lambda_i+2ra_i)(r\lambda_{i+1}+2c_i)-r b_i^2\\
+ &\hspace{25mm}=(r-1)(2a_i\lambda_{i+1}r-2\lambda_i c_i)=0 .
+ \end{aligned}
+\]
+従って $a_i,c_i$ がともに零の場合は自由であり、
+片方だけが零の場合には中点しかない。
+両方が非零の場合に中点と異なる根がある条件は
+$a_i\lambda_{i+1}\ne\lambda_i c_i$ であり、
+二係数式と $b_i\ne0$ により $\lambda_i\ne\lambda_{i+1}$ と同値である。
+
+前系の配置検査にこの条件を加える。
+各保存辺の使用印の二つの非零添字集合のうち、先に挙げた方が中点に対応する。
+\texttt{verify\_fourteen\_five\_cycle\_four\_plane\_placement.py} は、
+片方だけが零のとき、または両方非零で
+$\lambda_i\ne\lambda_{i+1}$ が現在の分岐の条件と両立しないとき、
+非中点の選択肢を除く。この検査で $(02103,4)$ が排除される。
+
+例外辺を $01$ に回転し、必要に応じてこの辺を保つ反転 $i\mapsto1-i$ を施すと、
+残る四軌道の外向き係数パターンはいずれも $10200$ となる。
+従って非零の外向き係数は $c_0,a_1$ の二つだけである。
+辺 $1,2,3,4$ の二係数式から
+\[
+           \lambda_0=\lambda_2=\lambda_3=\lambda_4
+                       =b_1=b_2=b_3=b_4=L,\qquad \lambda_1\ne L
+\]
+を得る。四座標における対角倍率は $(\lambda_1,L,L,L)$ であり、
+混合倍率は $m_{14}=b_0$ を除いてすべて $L$ である。
+また $a_0=0$ なので $\delta_4=b_0-L$ である。
+
+系\ref{cor:fourteen-32222-framed-cycle-four-plane-exceptional-product}により、
+$u_1u_4\ne0$ の追加の点が必要である。
+命題\ref{prop:fourteen-32222-framed-cycle-four-plane-affine-support}により
+通常添字を一つ使って倍率を決めると、$s=b_0$、$D_1=D_4=b_0$ となる。
+$b_0\ne L$ と仮定すれば、両通常添字が非零となることはない。
+実際その場合には他方の通常添字の $D_h$ も $b_0$ であり、$D_h=L$ に反する。
+従って通常添字は一つ $j$ だけである。
+$D_4=L+(b_0-L)u_1=b_0$ から $u_1=1$ となり、
+$\sum_h u_h=1$ と $\sum_h D_hu_h=b_0$ から $(L-b_0)u_j=0$ が従う。
+これは $u_j\ne0$ に反する。従って $b_0=L$ である。
+
+このとき混合行はすべて $w_iw_j=L u_i u_j$ であり、
+$j=2,3,4$ の平方行も $w_j^2=L u_j^2$ となる。
+各局所因子で $u_2,u_3,u_4$ のいずれかが単元なら、
+その平方行と混合行により像の座標列は元の列に比例する。
+三つがすべて非単元なら、$u_1,w_1$ は単元なので、
+混合行 $1j$ から $w_j=(L u_1/w_1)u_j$ が $j=2,3,4$ に対して成立する。
+ゆえにいずれの場合も $u_2w_3-u_3w_2=0$ である。
+これは反対積の非零双一次関係なので、
+定理\ref{thm:finite-opposite-product-gap}によって片側対称となる。
+すると反対切断は対称二乗を経由するため、反対階数11に反する。
+\end{proof}
+
+\begin{proposition}\label{prop:fourteen-32222-framed-cycle-general-dual-mixed}
+五角形側で、保存平面の数によらず、$\alpha_i=x_i-x_{i+1}$ と置く。
+十混合積を
+\[
+                 P_i=\alpha_{i-1}\alpha_i,\qquad
+                 Q_i=\alpha_{i-1}\alpha_{i+1}
+\]
+と書くと、双対平方写像は
+\[
+\begin{aligned}
+ F^*Q_i &= b_i Q_i,\\
+ F^*P_i &= \lambda_i P_i+
+     (\lambda_i+2a_i-b_i)Q_i+
+     (\lambda_i+2c_{i-1}-b_{i-1})Q_{i-1}
+\end{aligned}
+\]
+である。特に距離二の五混合積 $Q_i$ は常に固有ベクトルである。
+\end{proposition}
+\begin{proof}
+十混合積が基底であることは $\sum_i\alpha_i=0$ から従う。
+頂点 $v_i$ では $P_i$ だけが非零であり、
+形式上の辺の中点 $v_i+v_{i+1}$ では $Q_i$ だけが非零である。
+どちらの場合も、その非零値は $-1$ である。
+従ってこの十個の平方は、符号を除けば十混合積の双対基底である。
+
+頂点平方の像は $F(v_i^2)=\lambda_i v_i^2$ であり、
+辺の平方像の式から
+\[
+ F((v_i+v_{i+1})^2)=b_i(v_i+v_{i+1})^2+
+    (\lambda_i+2a_i-b_i)v_i^2+
+    (\lambda_{i+1}+2c_i-b_i)v_{i+1}^2
+\]
+である。この二つの像を双対基底で評価すると、表示の二式を得る。
+中点を実際の印とする仮定は要らない。
+\end{proof}
