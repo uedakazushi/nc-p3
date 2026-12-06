@@ -1,0 +1,24 @@
+# 主原稿と証明の構成
+
+2026-12-07 / 構成第4版。本文のある正本は [nc-p3.tex](nc-p3.tex)。完全分類は未完成。
+
+[方針](../research/plan_ja.tex) → [graded比較](parts/graded-comparison.tex) → 対応する定理・直接依存を読む。[技術的概観](parts/technical-synthesis.tex) は局所的な適用範囲の要約であり、最新全残余の一覧ではない。
+
+| 部 | 証明の入口 | 既存の直接入力節数 |
+| --- | --- | ---: |
+| 有限表示・基本族・全次数正則性の認識 | [foundations-recognition](parts/foundations-recognition.tex) | 34 |
+| 被覆原理・有限辺・曲線グラフと補完 | [coverage-finite-windows](parts/coverage-finite-windows.tex) | 248 |
+| 曲線グラフの特殊化・split族・周期と閉包 | [split-graded-boundaries](parts/split-graded-boundaries.tex) | 22 |
+| 有限印・反対核・断面曲線と曲面への還元 | [finite-marked-sectional](parts/finite-marked-sectional.tex) | 212 |
+| 余因子横断次数十七：五次核 | [sectional-quintic](parts/sectional-quintic.tex) | 17 |
+| 余因子横断次数十七：四次・六次核と母線 | [sectional-quartic-six](parts/sectional-quartic-six.tex) | 317 |
+| 余因子横断次数十七：七次・種数二・三と非正規三次曲面 | [sectional-genus-three-two](parts/sectional-genus-three-two.tex) | 352 |
+| 三次錐・導手・三重被覆・双対加群・有限辺 | [conductor-and-dual](parts/conductor-and-dual.tex) | 213 |
+| Clifford・多項式窓の局所変形と正則性 | [local-deformations](parts/local-deformations.tex) | 13 |
+| 残余中心・導手と補完の追加認識 | [residual-completions](parts/residual-completions.tex) | 53 |
+| companion・Klein・中心・高階数窓の幾何 | [companions-and-high-rank](parts/companions-and-high-rank.tex) | 198 |
+| 対称認識・具体的代数族と同型・境界 | [explicit-families](parts/explicit-families.tex) | 11 |
+
+1690の既存直接入力を一度ずつ元の順で保持する。定理ラベル、相対パス、既存証明・計算資産を維持する。部は独立した公表論文ではない。今後は既存節で一般化・統合し、独立原稿化は交差依存・引用・組版を確認して行う。
+
+組版はリポジトリ直下で `latexmk papers/nc-p3.tex`。全証明を組版するため、今回の変更で全PDFの頁数が減ったとは扱わない。

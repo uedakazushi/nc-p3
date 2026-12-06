@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-07 / 構成第3版。正本は GitHub `main`。**完全分類は未完成です。Codexは保存して停止中で、as4由来の像・全ファイバー・像と交わる既約成分を優先する再開指示を用意しました。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
+2026-12-07 / 構成第4版。正本は GitHub `main`。**完全分類は未完成です。Codexは保存して停止中で、as4由来の像・全ファイバー・像と交わる既約成分を優先する再開指示を用意しました。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
 
 ## 最初に読む
 
@@ -46,7 +46,7 @@ python3 scripts/research_context.py task as4-image-atlas
 | 認証済みの族・局所成分 | [families](research/modules/families.md) |
 | 同型・周期・成分の接合 | [equivalence](research/modules/equivalence.md) |
 
-主原稿は本文を持つ [papers/nc-p3.tex](papers/nc-p3.tex) で、完全な証明はそこから読む `sections/` にあります。研究ノートは [research/notes_ja.tex](research/notes_ja.tex) とその分割ファイルです。通常の起動では原稿・ノート・全節を一括で読みません。
+主原稿は本文を持つ [papers/nc-p3.tex](papers/nc-p3.tex) です。[graded比較](papers/parts/graded-comparison.tex) と [部の構成](papers/README.md) から必要な証明へ進みます。既存証明は `sections/` に保持し、`papers/parts/` から主題別に読み込みます。証明統合・計算の実質的重複判定は未完です。研究ノートは [research/notes_ja.tex](research/notes_ja.tex) とその分割ファイルです。通常の起動では原稿・ノート・全節を一括で読みません。
 
 | 確認したいこと | 正本・手段 |
 | --- | --- |
