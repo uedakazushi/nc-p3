@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exclude patterns 10000 and 10011 using plane contractions."""
+"""Exclude marked pendant orbits using plane contractions."""
 
 from itertools import combinations, combinations_with_replacement, product
 
 from sympy import Matrix, Poly, expand, factor, groebner, prod, symbols
 
 from verify_fourteen_pendant_first_jet import coefficient_branch
+from verify_fourteen_pendant_quotient_gap import small_factors
 from verify_fourteen_pendant_mark_placement import (
     A, B, BASIS, C, COORDINATES, LAMBDA, PLANES, VERTICES, excludes,
     extra_support_needs, placements, plane_data, quotient_rows, square_images,
@@ -13,6 +14,12 @@ from verify_fourteen_pendant_mark_placement import (
 
 PATTERN_10000 = (1, 0, 0, 0, 0)
 PATTERN_10011 = (1, 0, 0, 1, 1)
+FIXED_SCALE_EXCLUSIONS = (
+    ((1, 0, 0, 2, 1), (5,)),
+    ((1, 0, 3, 1, 1), (4, 5)),
+    ((1, 1, 3, 0, 1), (2, 3, 5)),
+    ((1, 1, 3, 1, 1), (2, 3, 4, 5)),
+)
 
 
 def anchor_constraints(chart):
@@ -42,7 +49,7 @@ def anchor_constraints(chart):
     return answer
 
 
-def check_zero_generic_placements(pattern, branch, chart):
+def check_zero_generic_placements(pattern, branch, chart, triples):
     equations, units, values = branch
     planes = plane_data(chart)
     anchors = anchor_constraints(chart)
@@ -53,7 +60,7 @@ def check_zero_generic_placements(pattern, branch, chart):
             substitutions[poly] = expand(poly.subs(values, simultaneous=True))
         return substitutions[poly]
 
-    for triple in (2, 3, 4, 5):
+    for triple in triples:
         for generic, counts, outside in placements(pattern[0], extra_support_needs(chart[0], triple)):
             if generic:
                 break
@@ -73,7 +80,7 @@ def check_zero_generic_placements(pattern, branch, chart):
                     ])
             for blocks in product(*options):
                 scalar_count = sum(flag for flag, _, _ in blocks) + sum(n == 2 for _, n in counts)
-                if pattern == PATTERN_10011 and scalar_count > 1:
+                if pattern != PATTERN_10000 and scalar_count > 1:
                     continue
                 extra = fixed + [p for _, block, _ in blocks for p in block]
                 nonzero = units + [substitute(p) for _, _, block in blocks for p in block]
@@ -171,14 +178,39 @@ def check_10011_generic_mark(branch, chart):
     print('10011 generic mark excluded in all three multiplier branches')
 
 
+def check_fixed_scale_generic_mark(branch, chart):
+    equations, units, values = branch
+    scale = values[B[2]]
+    assert scale.is_Symbol and values[C[2]] == 0
+    normalization = {scale: 1}
+    normalized = {key: value.subs(normalization) for key, value in values.items()}
+    b12, b14, _, b23, b34 = (normalized[key] for key in B)
+    y, z, w = symbols('y z w')
+    rho = normalized[LAMBDA[4]]*b12*b14/(b23*b34)
+    target_y, target_z = b12*y/rho, b14*z/rho
+    target_w = target_y + b23*(w-y)/b14
+    difference = square_difference(chart, normalized, rho, (y, z, w), (target_y, target_z, target_w))
+    rows = [factor(difference[i, j].together().as_numer_denom()[0])
+            for i, j in combinations_with_replacement(range(4), 2)]
+    assert excludes([p.subs(normalization) for p in equations] + rows,
+                    [p.subs(normalization) for p in units] + [y, z, w-y, w-z],
+                    factor=small_factors, step_limit=75)
+
+
+
 def main():
     chart = square_images()
     rows = quotient_rows()
     for pattern, check in ((PATTERN_10000, check_10000_generic_mark),
                            (PATTERN_10011, check_10011_generic_mark)):
         branch = coefficient_branch(pattern, rows)
-        check_zero_generic_placements(pattern, branch, chart)
+        check_zero_generic_placements(pattern, branch, chart, (2, 3, 4, 5))
         check(branch, chart)
+    for pattern, triples in FIXED_SCALE_EXCLUSIONS:
+        branch = coefficient_branch(pattern, rows)
+        check_zero_generic_placements(pattern, branch, chart, triples)
+        check_fixed_scale_generic_mark(branch, chart)
+    print('remaining marked orbits at most 49')
 
 
 if __name__ == '__main__':
