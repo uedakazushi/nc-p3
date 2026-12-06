@@ -72,3 +72,10 @@ cmp computations/cubic_cone_genus_two_joint_polar_special_certificate.json build
 ## 頂点重複度の共通列挙
 
 `computations/sectional_vertex_profiles.py` は、重複度の組・曲線所属条件・頂点profileの純粋な列挙を提供する。論文表との照合は `verify_sectional_seventeen_quartic_vertex_base_profiles.py` の責務とする。下流の検証器は共通列挙を直接使い、論文表を再読する副作用を避ける。各既存スクリプトのパス、実際の仮定・assertion・証明への参照は維持する。共通化の際には、親の論文表照合と影響する下流8本を個別に検算した（検証記録参照）。
+
+## 計算資産の実質的重複を調べる入口
+
+```sh
+python3 scripts/audit_research_assets.py --query cubic_cone_genus_two --limit 15
+```
+Python ASTが一致する関数・モジュール、TeX/JSON/コード等でのファイル名参照、静的importを読み取り専用で列挙する。全体の証明依存や意味上の同値は認定しない。同じ関数本体でもglobalの意味が異なることがあり、参照が検出されなくても削除可能とは結論しない。各統合では入力域・分母・境界・出力・assertionを保存し、影響する検証器を再実行する。出力は必要時に生成し、巨大な中間索引は追跡しない。

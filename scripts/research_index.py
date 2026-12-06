@@ -37,6 +37,7 @@ class ResearchIndex:
                 raise RegistryError("each module needs a nonnegative count")
         self._module_cache = {}
         self._claim_cache = None
+        self._alias_cache = None
 
     def _path(self, relative):
         path = (self.root / relative).resolve()
@@ -138,6 +139,16 @@ class ResearchIndex:
                     records[result["id"]] = result
             if len(records) != self.registry.get("result_count"):
                 raise RegistryError("STATE.registry.result_count does not match modules")
+            aliases = {}
+            for record in records.values():
+                names = record.get("aliases", [])
+                if not isinstance(names, list):
+                    raise RegistryError("aliases must be a list: " + record["id"])
+                for alias in names:
+                    if not isinstance(alias, str) or not alias or alias in records or alias in aliases:
+                        raise RegistryError("invalid or duplicate claim alias: " + str(alias))
+                    aliases[alias] = record["id"]
+            self._alias_cache = aliases
             self._claim_cache = records
         return self._claim_cache
 
@@ -147,12 +158,13 @@ class ResearchIndex:
 
     def get_claim(self, claim_id):
         try:
-            return self._claims()[claim_id]
+            records = self._claims()
+            return records[self._alias_cache.get(claim_id, claim_id)]
         except KeyError as exc:
             raise KeyError("unknown claim: " + claim_id) from exc
 
     def module_for_claim(self, claim_id):
-        self.get_claim(claim_id)
+        claim_id = self.get_claim(claim_id)["id"]
         for module in self.modules:
             if any(result["id"] == claim_id for result in self.get_module(module["id"])):
                 return module["id"]
@@ -193,8 +205,13 @@ class ResearchIndex:
         return resolved
 
     def explicit_dependents(self, reference):
-        """Literal declared dependency mentions only; completeness is unknown."""
-        return [r for r in self.iter_results() if reference in r.get("dependencies", [])]
+        """Declared dependency mentions, including exact claim aliases; completeness is unknown."""
+        try:
+            record = self.get_claim(reference)
+            names = {record["id"], *record.get("aliases", [])}
+        except KeyError:
+            names = {reference}
+        return [r for r in self.iter_results() if any(x in names for x in r.get("dependencies", []) if isinstance(x, str))]
 
     def search(self, terms, module=None):
         needles = [term.casefold() for term in terms]

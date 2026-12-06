@@ -68,6 +68,23 @@ class ResearchContextTests(unittest.TestCase):
         self.assertEqual(index.materialize_state()["mathematical_results"], [self.result_a, self.result_b])
         self.assertEqual(index.validate()["results"], 2)
 
+    def test_alias_is_one_claim_and_resolves_dependencies(self):
+        self.result_a["aliases"] = ["OLD-A"]
+        self.result_b["dependencies"] = ["OLD-A"]
+        self.write("research/results/one.json", {"schema_version": 1, "module": "one",
+                                                  "results": [self.result_a, self.result_b]})
+        index = self.index()
+        self.assertEqual(index.get_claim("OLD-A"), self.result_a)
+        self.assertEqual(index.module_for_claim("OLD-A"), "one")
+        self.assertEqual([r["id"] for r in index.explicit_dependents("A")], ["B"])
+        self.assertEqual([r["id"] for r in index.iter_results()], ["A", "B"])
+        self.assertEqual(index.validate()["results"], 2)
+        self.result_a["aliases"] = ["B"]
+        self.write("research/results/one.json", {"schema_version": 1, "module": "one",
+                                                  "results": [self.result_a, self.result_b]})
+        with self.assertRaises(RegistryError):
+            list(self.index().iter_results())
+
     def test_shared_fields_resolve_and_branch_specific_fields_survive(self):
         resolved = self.index().resolve_classification()
         self.assertEqual(resolved["known_charts"][0], {
