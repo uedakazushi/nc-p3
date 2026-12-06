@@ -271,7 +271,7 @@ def check_scalar_plane_branch(branch, chart):
     expected = {
         1: a*square1,
         3: g*square3,
-        5: (-2*a + 2*f - 2*k - l + q)*square1/2 + (2*f + q - 1)*square3/2,
+        5: (1 - 2*a - 2*k - l)*square1/2 + (2*f + q - 1)*square3/2,
     }
     for j, target in expected.items():
         outer = (points[2]*points[j].T + points[j]*points[2].T) / 2
