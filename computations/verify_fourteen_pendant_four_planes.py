@@ -10,7 +10,7 @@ from verify_fourteen_pendant_mark_placement import (
     A, B, BASIS, C, LAMBDA, excludes, plane_data, quotient_rows, square_images,
 )
 from verify_fourteen_pendant_single_plane import (
-    anchor_constraints, check_fixed_scale_generic_mark, check_zero_generic_placements, square_difference,
+    anchor_constraints, check_fixed_scale_generic_mark, check_low_generic_placements, square_difference,
 )
 
 
@@ -66,12 +66,12 @@ def main():
     branch = coefficient_branch(pattern, quotient_rows())
     plane_indices = (0, 1, 2, 4)  # X=0, Y=0, Z=0, W=Z
     allowed = (tuple((idx, 1) for idx in plane_indices),)
-    check_zero_generic_placements(pattern, branch, chart, (2,), allowed=allowed)
+    check_low_generic_placements(pattern, branch, chart, (2,), allowed=allowed)
     check_fixed_scale_generic_mark(branch, chart)
     check_exceptional_mark(branch, chart, plane_indices)
     pattern = (1, 1, 3, 0, 1)
     branch = coefficient_branch(pattern, quotient_rows())
-    check_zero_generic_placements(pattern, branch, chart, (4,), allowed=allowed)
+    check_low_generic_placements(pattern, branch, chart, (4,), allowed=allowed)
     check_fixed_scale_generic_mark(branch, chart)
     check_triple_tangency(branch, chart, plane_indices)
     print('10311 triple 2 and 11301 triple 4 excluded; remaining marked orbits at most 47')

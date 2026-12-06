@@ -50,7 +50,7 @@ def anchor_constraints(chart):
     return answer
 
 
-def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=(), factor=factors):
+def check_low_generic_placements(pattern, branch, chart, triples, *, allowed=(), factor=factors, generic_counts=(0,)):
     equations, units, values = branch
     planes = plane_data(chart)
     anchors = anchor_constraints(chart)
@@ -63,8 +63,10 @@ def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=()
 
     for triple in triples:
         for generic, counts, outside in placements(pattern[0], extra_support_needs(chart[0], triple)):
-            if generic:
+            if generic > max(generic_counts):
                 break
+            if generic not in generic_counts:
+                continue
             if counts in allowed:
                 continue
             fixed, options = [], []
@@ -90,7 +92,7 @@ def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=()
                 assert excludes(equations + sorted(set(map(substitute, extra)) - {0}, key=str),
                                 nonzero, factor=factor, step_limit=24)
         print(''.join(map(str, pattern)), 'triple', triple,
-              'zero-generic placements restricted to', allowed, flush=True)
+              'placements for generic counts', generic_counts, 'restricted to', allowed, flush=True)
 
 
 def check_10000_generic_mark(branch, chart):
@@ -208,11 +210,11 @@ def main():
     for pattern, check in ((PATTERN_10000, check_10000_generic_mark),
                            (PATTERN_10011, check_10011_generic_mark)):
         branch = coefficient_branch(pattern, rows)
-        check_zero_generic_placements(pattern, branch, chart, (2, 3, 4, 5))
+        check_low_generic_placements(pattern, branch, chart, (2, 3, 4, 5))
         check(branch, chart)
     for pattern, triples in FIXED_SCALE_EXCLUSIONS:
         branch = coefficient_branch(pattern, rows)
-        check_zero_generic_placements(pattern, branch, chart, triples)
+        check_low_generic_placements(pattern, branch, chart, triples)
         check_fixed_scale_generic_mark(branch, chart)
     print('remaining marked orbits at most 49')
 

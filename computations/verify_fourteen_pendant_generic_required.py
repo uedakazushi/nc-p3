@@ -16,7 +16,7 @@ from verify_fourteen_pendant_quotient_gap import (
 from verify_fourteen_pendant_single_plane import (
     square_difference,
     FIXED_SCALE_EXCLUSIONS as SINGLE_PLANE_EXCLUSIONS,
-    PATTERN_10000, PATTERN_10011, check_zero_generic_placements,
+    PATTERN_10000, PATTERN_10011, check_low_generic_placements,
 )
 
 # Plane indices are X=0, Y=0, Z=0, W=Y, W=Z, as in the placement verifier.
@@ -246,7 +246,7 @@ def main():
             seen.add(key)
             continue
         allowed = SATURATED_EXCEPTIONS.get(key, ())
-        check_zero_generic_placements(pattern, branch, chart, (triple,),
+        check_low_generic_placements(pattern, branch, chart, (triple,),
                                       allowed=allowed, factor=small_factors)
         for signature in allowed:
             check_saturated_exception(label, signature, branch, chart)
