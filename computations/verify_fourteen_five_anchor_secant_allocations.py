@@ -154,21 +154,27 @@ def main() -> None:
     parser.add_argument("--graphs", type=int, choices=SIDE_SIZES, help="list one-side graph representatives")
     parser.add_argument("--include-clique", action="store_true", help="retain the excluded K4")
     parser.add_argument("--triangle-free", action="store_true", help="apply the triangle exclusion")
+    parser.add_argument("--max-five", action="store_true", help="apply the six-secant exclusion")
     args = parser.parse_args()
+    allowed_profiles = tuple(profile for profile in PROFILES if not args.max_five or max(profile) <= 5)
     pair = tuple(args.pair) if args.pair else None
     if pair is not None and pair not in PROFILES:
         parser.error("require side sizes 3--6 with sum at least nine")
+    if pair is not None and pair not in allowed_profiles:
+        parser.error("--max-five requires both sides to have at most five edges")
     if args.list and pair is None:
         parser.error("--list requires --pair")
     exclude_clique = not args.include_clique
     if args.graphs is not None:
+        if args.max_five and args.graphs > 5:
+            parser.error("--max-five excludes six-edge graphs")
         if args.pair or args.list or args.check_orbits:
             parser.error("--graphs lists one side without matching profiles")
         for graph in side_representatives(args.graphs, exclude_clique, args.triangle_free):
             print(describe(graph))
         return
     counts = burnside_counts(exclude_clique, args.triangle_free)
-    profiles = (pair,) if pair else PROFILES
+    profiles = (pair,) if pair else allowed_profiles
     if args.list:
         print("left\tright\tshared_edge_pairs")
     for profile in profiles:
@@ -185,7 +191,7 @@ def main() -> None:
         if not args.list:
             print(*profile, counts[profile], sep="\t")
     if not args.list and pair is None:
-        print("total", sum(counts.values()), sep="\t")
+        print("total", sum(counts[profile] for profile in profiles), sep="\t")
 
 
 if __name__ == "__main__":
