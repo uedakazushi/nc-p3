@@ -219,6 +219,66 @@ def check_outer_anchor_identity():
     assert cancel(difference - b*y*(w-y)*(1-s/t)) == 0
 
 
+FIXED_SCALE_EXCLUSIONS = {
+    ("11321", 2), ("11321", 4), ("11321", 5),
+    ("11331", 2), ("11331", 4), ("11331", 5),
+}
+SCALAR_PLANE_EXCLUSIONS = {(label, i) for label in ("42020", "43031") for i in (2, 5)}
+
+
+def check_fixed_scale_outer_row(branch):
+    equations, units, values = branch
+    scale = values[B[2]]
+    identities = [
+        *(values[k] - scale for k in (*B, LAMBDA[4])),
+        values[C[2]], values[C[1]], values[LAMBDA[3]] + 2*values[C[4]] - scale,
+    ]
+    assert all(excludes(equations, units + [term]) for term in identities)
+    assert excludes(equations + [values[C[4]]], units)
+
+
+def check_scalar_plane_branch(branch, chart):
+    equations, units, values = branch
+    scale = values[B[2]]
+    left, right = (values[B[j]] - scale for j in (0, 1))
+    assert excludes(equations, units + [left, right])
+    identities = [
+        *(values[k] - scale for k in (LAMBDA[1], LAMBDA[3], B[3], B[4])),
+        values[LAMBDA[4]] + 2*values[C[2]] - scale,
+        *(values[k] for k in (C[0], C[1], A[3], C[4])),
+    ]
+    assert all(excludes(equations, units + [term]) for term in identities)
+    assert excludes(equations + [values[A[4]]], units)
+    assert excludes(equations + [values[C[2]]], units)
+
+    a, d, f, g, c, l, q, k = symbols("a d f g c l q k")
+    normalized = dict(zip(LAMBDA + A + B + C, (
+        l, 1, q, 1, 1-2*c,
+        a, d, k, 0, f,
+        1, 1, 1, 1, 1,
+        0, 0, c, g, 0,
+    )))
+    points, images = chart
+    normal = Matrix([[0, 1, -1, 0]])
+    for i, j in combinations_with_replacement(BASIS, 2):
+        outer = (points[i]*points[j].T + points[j]*points[i].T) / 2
+        difference = normal * (images[i, j].subs(normalized, simultaneous=True) - outer)
+        assert all(expand(entry) == 0 for entry in difference)
+
+    # The second jet at vertex 2 is compared before passing to the tangent quotient.
+    square1 = points[1] * points[1].T
+    square3 = points[3] * points[3].T
+    expected = {
+        1: a*square1,
+        3: g*square3,
+        5: (-2*a + 2*f - 2*k - l + q)*square1/2 + (2*f + q - 1)*square3/2,
+    }
+    for j, target in expected.items():
+        outer = (points[2]*points[j].T + points[j]*points[2].T) / 2
+        difference = images[tuple(sorted((2, j)))].subs(normalized, simultaneous=True) - outer - target
+        assert all(expand(entry) == 0 for entry in difference)
+
+
 def main():
     check_outer_anchor_identity()
     rows, chart = quotient_rows(), square_images()
@@ -246,9 +306,17 @@ def main():
             assert minimum == 1
             check_outer_anchor_obstruction(branch)
             excluded += 1
+        if (label, triple) in FIXED_SCALE_EXCLUSIONS:
+            assert minimum == 1
+            check_fixed_scale_outer_row(branch)
+            excluded += 1
+        if (label, triple) in SCALAR_PLANE_EXCLUSIONS:
+            assert minimum == 1
+            check_scalar_plane_branch(branch, chart)
+            excluded += 1
     assert counts == {0: 67, 1: 26, 2: 5}
     print("placement lower bounds", sorted(counts.items()))
-    assert excluded == 14
+    assert excluded == 24
     print("remaining marked orbits", sum(counts.values()) - excluded)
 
 
