@@ -88,6 +88,16 @@ def placements(hub, needs):
 
 def minimum_generic(pattern, triple, branch, chart, data):
     equations, units, values = branch
+    if pattern in ((4, 0, 0, 2, 0), (4, 0, 0, 3, 1)):
+        scale = values[B[2]]
+        assert all(excludes(equations, units + [values[key] - scale])
+                   for key in (LAMBDA[1], LAMBDA[3]))
+        assert values[C[4]] == 0
+        assert excludes(equations + [values[B[4]] - scale], units)
+        assert excludes(equations + [values[C[2]]], units)
+        # The Z-plane is unavailable. Saturating Y forces b34=scale,
+        # while saturating X forces c15=0, so each admits at most one extra.
+        return 2
     substituted = [
         (tuple(expand(eq.subs(values, simultaneous=True)) for eq in preserve),
          tuple(expand(eq.subs(values, simultaneous=True)) for eq in saturated),
