@@ -49,7 +49,7 @@ def anchor_constraints(chart):
     return answer
 
 
-def check_zero_generic_placements(pattern, branch, chart, triples):
+def check_zero_generic_placements(pattern, branch, chart, triples, *, allowed=()):
     equations, units, values = branch
     planes = plane_data(chart)
     anchors = anchor_constraints(chart)
@@ -64,6 +64,8 @@ def check_zero_generic_placements(pattern, branch, chart, triples):
         for generic, counts, outside in placements(pattern[0], extra_support_needs(chart[0], triple)):
             if generic:
                 break
+            if counts in allowed:
+                continue
             fixed, options = [], []
             for idx, count in counts:
                 scale, preserve, saturated = planes[idx]
@@ -86,7 +88,8 @@ def check_zero_generic_placements(pattern, branch, chart, triples):
                 nonzero = units + [substitute(p) for _, _, block in blocks for p in block]
                 assert excludes(equations + sorted(set(map(substitute, extra)) - {0}, key=str),
                                 nonzero, step_limit=24)
-        print(''.join(map(str, pattern)), 'triple', triple, 'requires a generic extra mark', flush=True)
+        print(''.join(map(str, pattern)), 'triple', triple,
+              'zero-generic placements restricted to', allowed, flush=True)
 
 
 def check_10000_generic_mark(branch, chart):
