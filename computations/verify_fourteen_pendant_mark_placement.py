@@ -190,7 +190,37 @@ def check_43030_contractions(branch, chart):
         assert all(expand(entry) == 0 for entry in difference)
 
 
+P2_P4_EXCLUSIONS = {
+    ("12001", 3), ("12001", 5), ("13001", 3), ("13001", 5),
+    ("42030", 2), ("42030", 4), ("42031", 2), ("42031", 4), ("42031", 5),
+}
+
+
+def check_outer_anchor_obstruction(branch):
+    equations, units, values = branch
+    tests = (
+        (C[0], A[3], LAMBDA[1], B[3]),
+        (C[1], C[4], LAMBDA[3], B[4]),
+    )
+    assert any(
+        values[first] == values[second] == 0
+        and excludes(equations, units + [values[diagonal] - values[edge]])
+        for first, second, diagonal, edge in tests
+    )
+    assert excludes(equations + [values[B[0]] - values[B[1]]], units)
+
+
+def check_outer_anchor_identity():
+    b, s, t, rho = symbols("b s t rho")
+    target_y = s*y/rho
+    target_w = target_y + (b/t)*(w-y)
+    p2 = y*(y-1-w)
+    difference = rho*target_y*(target_y-1-target_w) - (b*p2 + (b-s)*y)
+    assert cancel(difference - b*y*(w-y)*(1-s/t)) == 0
+
+
 def main():
+    check_outer_anchor_identity()
     rows, chart = quotient_rows(), square_images()
     data = plane_data(chart)
     counts = Counter()
@@ -212,9 +242,13 @@ def main():
             assert triple in (2, 5) and minimum == 2
             check_43030_contractions(branch, chart)
             excluded += 1
+        if (label, triple) in P2_P4_EXCLUSIONS:
+            assert minimum == 1
+            check_outer_anchor_obstruction(branch)
+            excluded += 1
     assert counts == {0: 67, 1: 26, 2: 5}
     print("placement lower bounds", sorted(counts.items()))
-    assert excluded == 5
+    assert excluded == 14
     print("remaining marked orbits", sum(counts.values()) - excluded)
 
 
