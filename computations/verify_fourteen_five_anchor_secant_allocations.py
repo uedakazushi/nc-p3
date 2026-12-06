@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from argparse import ArgumentParser
 from collections import Counter
+from functools import lru_cache
 from itertools import combinations, permutations, product
 from math import comb, factorial
 
@@ -70,7 +71,8 @@ def side_representatives(
 
 def orbit_representatives(
     left_size: int, right_size: int, exclude_clique: bool, triangle_free: bool = False,
-    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False
+    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False,
+    distinct_matched_edges: bool = False,
 ):
     """Yield the ordered edge sets and their partial matching, once per orbit."""
     overlap = left_size + right_size - 9
@@ -94,6 +96,8 @@ def orbit_representatives(
             for matched_left in combinations(left, overlap):
                 for matched_right in permutations(right, overlap):
                     matching = tuple(zip(matched_left, matched_right))
+                    if distinct_matched_edges and any(i == j for i, j in matching):
+                        continue
                     if len(joint_stabilizer) == 1 or all(
                         matching <= tuple(sorted((action[i], action[j]) for i, j in matching))
                         for action in joint_stabilizer
@@ -133,9 +137,37 @@ def matching_choices(left: tuple[int, ...], right: tuple[int, ...], choices: tup
     return count
 
 
+@lru_cache(maxsize=None)
+def distinct_fixed_matching_count(
+    left: tuple[int, ...], right: tuple[int, ...], common: tuple[int, ...], overlap: int
+) -> int:
+    """Use inclusion-exclusion on common cycles matched by the identity."""
+    count = 0
+    for forced in product(*(range(c + 1) for c in common)):
+        forced_size = sum(length * n for length, n in enumerate(forced, 1))
+        if forced_size > overlap:
+            continue
+        multiplicity = (-1) ** sum(forced)
+        for available, chosen in zip(common, forced):
+            multiplicity *= comb(available, chosen)
+        remaining_left = tuple(l - n for l, n in zip(left, forced))
+        remaining_right = tuple(r - n for r, n in zip(right, forced))
+        count += multiplicity * fixed_matching_count(remaining_left, remaining_right, overlap - forced_size)
+    return count
+
+
+def edge_cycle_signature(mask: int, cycles: tuple[tuple[int, ...], ...], max_length: int) -> tuple[int, ...]:
+    counts = [0] * max_length
+    for index, cycle in enumerate(cycles):
+        if mask & (1 << index):
+            counts[len(cycle) - 1] += 1
+    return tuple(counts)
+
+
 def burnside_counts(
     exclude_clique: bool, triangle_free: bool = False,
-    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False
+    *, exclude_triple_hub: bool = False, exclude_five_cycle: bool = False,
+    distinct_matched_edges: bool = False,
 ) -> dict[tuple[int, int], int]:
     fixed_totals = Counter()
     graphs = {
@@ -148,25 +180,35 @@ def burnside_counts(
     for action in ANCHOR_ACTION:
         cycles = edge_cycles(action)
         max_length = max(map(len, cycles))
-        cycle_counts = {}
-        for size, edge_sets in graphs.items():
-            signatures = Counter()
-            for edges in edge_sets:
-                if move_edges(edges, action) != edges:
-                    continue
-                counts = [0] * max_length
-                for cycle in cycles:
-                    if cycle[0] in edges:
-                        counts[len(cycle) - 1] += 1
-                signatures[tuple(counts)] += 1
-            cycle_counts[size] = signatures
+        fixed_masks = {
+            size: tuple(
+                sum(1 << i for i, cycle in enumerate(cycles) if cycle[0] in edges)
+                for edges in edge_sets if move_edges(edges, action) == edges
+            )
+            for size, edge_sets in graphs.items()
+        }
+
+        @lru_cache(maxsize=None)
+        def signature(mask):
+            return edge_cycle_signature(mask, cycles, max_length)
+
+        cycle_counts = {
+            size: Counter(signature(mask) for mask in masks)
+            for size, masks in fixed_masks.items()
+        }
         for left_size, right_size in PROFILES:
             overlap = left_size + right_size - 9
-            for left, left_count in cycle_counts[left_size].items():
-                for right, right_count in cycle_counts[right_size].items():
-                    fixed_totals[left_size, right_size] += (
-                        left_count * right_count * fixed_matching_count(left, right, overlap)
-                    )
+            if distinct_matched_edges and overlap:
+                fixed_totals[left_size, right_size] += sum(
+                    distinct_fixed_matching_count(signature(left), signature(right), signature(left & right), overlap)
+                    for left in fixed_masks[left_size] for right in fixed_masks[right_size]
+                )
+            else:
+                fixed_totals[left_size, right_size] += sum(
+                    left_count * right_count * fixed_matching_count(left, right, overlap)
+                    for left, left_count in cycle_counts[left_size].items()
+                    for right, right_count in cycle_counts[right_size].items()
+                )
     assert all(value % len(ANCHOR_ACTION) == 0 for value in fixed_totals.values())
     return {profile: fixed_totals[profile] // len(ANCHOR_ACTION) for profile in PROFILES}
 
@@ -199,6 +241,9 @@ def main() -> None:
     )
     parser.add_argument("--exclude-five-cycle", action="store_true", help="apply the five-cycle exclusion")
     parser.add_argument("--pendant-roles", action="store_true", help="count by triple-site role")
+    parser.add_argument(
+        "--distinct-matched-edges", action="store_true", help="exclude matching a shared mark to the same edge"
+    )
     args = parser.parse_args()
     if args.pendant_roles and (
         args.graphs or args.list or not (
@@ -231,6 +276,7 @@ def main() -> None:
     counts = burnside_counts(
         exclude_clique, args.triangle_free,
         exclude_triple_hub=args.exclude_triple_hub, exclude_five_cycle=args.exclude_five_cycle,
+        distinct_matched_edges=args.distinct_matched_edges,
     )
     profiles = (pair,) if pair else allowed_profiles
     if args.list:
@@ -242,6 +288,7 @@ def main() -> None:
             for left, right, matching in orbit_representatives(
                 *profile, exclude_clique, args.triangle_free,
                 exclude_triple_hub=args.exclude_triple_hub, exclude_five_cycle=args.exclude_five_cycle,
+                distinct_matched_edges=args.distinct_matched_edges,
             ):
                 observed += 1
                 if args.pendant_roles:
