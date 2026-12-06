@@ -16365,3 +16365,124 @@ $w_h=(L u_0/w_0)u_h$ を $h=2,3,4$ に対して与える。
 定理\ref{thm:finite-opposite-product-gap}により片側対称となる。
 反対切断が対称二乗を経由するので、反対階数11に反する。
 \end{proof}
+
+\begin{corollary}\label{cor:fourteen-32222-framed-cycle-at-most-two-plane-enumeration}
+外向き係数の零・非零パターンと保存平面を区別する。
+保存平面が零、一、二個の場合、候補はそれぞれ高々 $1,7,30$ 反転軌道である。
+零個の場合の唯一の候補は外向き係数がすべて零の型 $00000$ である。
+\end{corollary}
+\begin{proof}
+系\ref{cor:fourteen-32222-framed-cycle-all-second-jets}と同じ頂点の行条件、
+使用印条件、三重点の二次ジェット条件を課す。
+保存平面には命題\ref{prop:fourteen-32222-framed-cycle-diagonal-plane}の二係数式を課す。
+各非保存平面について二式の少なくとも一方が不成立であることを、
+各式を非零とする二分岐で検査する。
+\texttt{verify\_fourteen\_five\_cycle\_at\_most\_two\_planes.py} は
+これらの分岐を正確演算で列挙し、残る配置を反転でまとめる。
+\end{proof}
+
+\begin{proposition}\label{prop:fourteen-32222-framed-cycle-zero-plane-monodromy}
+保存平面がない候補では
+\[
+                     \prod_i b_i=-\prod_i\lambda_i
+\]
+が必要である。また四追加印の差分座標は、二変数線型形式 $\ell_i$ と
+単元 $r_i$ を用いて $u_i=\ell_i\ell_{i+1}$、
+$w_i=r_i\ell_i\ell_{i+1}$ と共通に射影表示できる。
+この表示には恒等式 $\sum_i\ell_i\ell_{i+1}
+=\sum_i r_i\ell_i\ell_{i+1}=0$ が成立する。
+\end{proposition}
+\begin{proof}
+前系により $a_i=c_i=0$ なので、使用印の条件は
+$\lambda_i\lambda_{i+1}=b_i^2$ となる。
+補題\ref{lem:fourteen-32222-framed-cycle-large-support-ratios}の係数を用いると
+$C_i=-(b_i/\lambda_i)A_i$ である。
+保存平面がないため各 $A_i,C_i$ は非零である。
+命題\ref{prop:fourteen-32222-framed-cycle-extra-support}により
+四追加印はすべて五元支持である。その隣接比は
+\[
+ t_i=\frac{K_i t_{i-2}-C_{i-1}}{A_i t_{i-2}},\qquad
+ M_i=\begin{pmatrix} K_i/A_i&-C_{i-1}/A_i\\1&0\end{pmatrix}
+\]
+を満たす。
+添字を二ずつ進めると五比をすべて通る。初期比 $t_j$ が定まれば
+残りの比と射影点が定まるので、四追加印は四つの異なる初期比を与える。
+一周の行列積はその四値を射影的に固定するので、スカラー行列である。
+各段階で $M_i(t_{i-2},1)^{\mathsf T}=t_{i-2}(t_i,1)^{\mathsf T}$ であり、
+$\prod_i t_i=1$ だからそのスカラーは1である。
+行列式を取ると
+$1=\prod_i C_{i-1}/A_i=-\prod_i b_i/\prod_i\lambda_i$ を得る。
+
+初期組 $(\ell_{j+2},\ell_j)$ に二つの独立な線型形式を取り、
+同じ行列で組 $(\ell_i,\ell_{i-2})$ から
+$(\ell_{i+2},\ell_i)$ を順に作る。一周の積が恒等行列なので整合し、
+$t_i=\ell_{i+2}/\ell_i$ となる。
+$u_i=\ell_i\ell_{i+1}$ はこの隣接比を持つ。
+五つの $Q$ 行は像の倍率比を一意に定める。実際、
+各辺で $r_{i-1}r_{i+1}=b_i$ を満たす二つの解の商を取ると、
+距離二の奇閉路に沿って商とその逆数が交互に現れ、全体の符号だけが残る。
+従って $w_i=r_i u_i$ とできる。
+両座標の和零条件は初期比の四つの異なる点で成立する二次式なので、
+ともに恒等的に零である。
+\end{proof}
+
+\begin{corollary}\label{cor:fourteen-32222-framed-cycle-no-zero-invariant-planes}
+十四支持点・曲線状分割 $(3,2,2,2,2)$・反対階数11の五角形側には
+少なくとも一つの保存平面がある。
+\end{corollary}
+\begin{proof}
+保存平面がないとし、前命題の二次表示を取る。
+距離二の添字を持つ $\ell_i$ の組は、各 $M_i$ の可逆性により独立である。
+したがって零点を共有するのは隣接する二形式までであり、
+共有する組は互いに交わらない。
+また構成した $u,w$ について、五つの $Q$ 行と五つの $P$ 行は、
+それぞれ定数 $r_i$ の積と隣接比の漸化式から
+全支持の開集合上で成立する。従って多項式恒等式
+$F(u^2)=w^2$ として全パラメータで成立する。
+
+$\ell_i$ の零点が単独なら、そのとき $u$ の非零添字は
+$h-1,h,h+1$（$h=i+2$）である。
+これは使用割線 $v_hv_{h+1}$ の両端以外の点で、
+両端に対応する成分は差分座標 $u_{h-1},u_{h+1}$ にそれぞれ比例する。
+外向き係数は零なので、割線上の両端成分の平方倍率は
+$\lambda_h,\lambda_{h+1}$ である。従って
+\[
+                 \lambda_h=r_{h-1}^2,\qquad
+                 \lambda_{h+1}=r_{h+1}^2.
+\]
+$\ell_i,\ell_{i+1}$ が零点を共有する場合、非零添字は $i+2,i+3$ のみである。
+和零条件により点は頂点 $v_{i+3}$ であり、
+$w$ の和零と頂点平方の式から
+\[
+            r_{i+2}=r_{i+3},\qquad \lambda_{i+3}=r_{i+2}^2
+\]
+となる。
+以下、$\lambda_i=\lambda_{i+1}=L$ なら $b_i=-L$ であることを用いる。
+実際 $b_i^2=L^2$ で、$b_i=L$ ならこの平面は保存される。
+
+共有組がないなら単独零点の式からすべての $r_i^2$ と $\lambda_i$ が
+同じ $L$ となり、すべての $b_i=-L$ となる。
+しかし距離二の五辺で $b_i=r_{i-1}r_{i+1}$ なので、
+$\prod_i b_i=\prod_i r_i^2=L^5$ となり矛盾する。
+
+共有組が一つの場合、回転してそれを $\{0,1\}$ とする。
+単独零点は $h=4,0,1$ に対応する。
+これらの式と共有組の式から
+\[
+\lambda_0=\lambda_1=r_0^2=r_1^2=r_4^2,qquad
+\lambda_2=\lambda_3=\lambda_4=r_2^2=r_3^2,qquad r_2=r_3
+\]
+となる。$b_2=r_1r_3=-r_2^2$ と $b_3=r_2r_4=-r_2^2$ から
+$r_1=r_4=-r_2$ を得る。再び全平方倍率が等しい場合の矛盾に帰着する。
+
+共有組が二つなら、回転と反転により $\{0,1\},\{2,3\}$ とできる。
+単独零点の $h=1$ の式と二共有組の式を合わせると
+\[
+\lambda_0=\lambda_1=r_0^2,\quad r_4=r_0,\qquad
+\lambda_2=\lambda_3=r_2^2,\quad r_2=r_3.
+\]
+$b_0=r_4r_1=-r_0^2$ と $b_2=r_1r_3=-r_2^2$ により $r_0=r_2$ である。
+すると $b_3=r_2r_4=\lambda_3$ となり、
+$b_3^2=\lambda_3\lambda_4$ により $\lambda_4=\lambda_3$ となる。
+これは平面3が保存されることを意味し、矛盾する。
+\end{proof}
