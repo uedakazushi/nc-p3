@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Enumerate dense side graphs and paired secant incidences for six double sites."""
 
-from collections import Counter
-from itertools import combinations, permutations
+from collections import Counter, defaultdict
+from itertools import combinations, combinations_with_replacement, permutations
 
 from verify_fourteen_five_anchor_secant_allocations import (
     distinct_fixed_matching_count, edge_cycle_signature, edge_cycles,
@@ -69,6 +69,10 @@ def k23_masks():
             yield sum(1 << INDEX[tuple(sorted((a, b)))] for a in pair for b in triple)
 
 
+def triangle_count(graph):
+    return sum(graph & triangle == triangle for triangle in TRIANGLES)
+
+
 def conjugacy_representatives():
     representatives = {}
     multiplicities = Counter()
@@ -82,42 +86,62 @@ def conjugacy_representatives():
     return [(multiplicities[signature], action) for signature, action in representatives.items()]
 
 
-def paired_incidence_counts():
-    forbidden = (*TRIANGLES, *k23_masks())
-    graphs = {size: tuple(edge_masks(size, forbidden)) for size in range(1, 8)}
-    assert tuple(map(len, graphs.values())) == (15, 105, 435, 1125, 1773, 1500, 360)
+def triangle_path_end_masks():
+    for triangle in combinations(VERTICES, 3):
+        outside = tuple(v for v in VERTICES if v not in triangle)
+        for first, middle, last in permutations(outside):
+            for left in triangle:
+                for right in triangle:
+                    edges = (*combinations(triangle, 2), (first, middle), (middle, last),
+                             (first, left), (last, right))
+                    yield sum(1 << INDEX[tuple(sorted(edge))] for edge in edges)
+
+
+def paired_incidence_counts(forbidden):
+    by_type = defaultdict(list)
+    for size in range(1, 8):
+        for graph in edge_masks(size, forbidden):
+            by_type[size, triangle_count(graph)].append(graph)
+    assert tuple(len(by_type.get((size, 0), ())) for size in range(1, 8)) == (
+        15, 105, 435, 1125, 1773, 1500, 360,
+    )
+    print("graphs with one triangle by edge count",
+          tuple(len(by_type.get((size, 1), ())) for size in range(1, 8)))
     totals = Counter()
     for multiplicity, action in conjugacy_representatives():
         cycles = edge_cycles(action)
         width = max(map(len, cycles))
         cycle_masks = tuple(sum(1 << edge for edge in cycle) for cycle in cycles)
         fixed = {}
-        for size, edge_sets in graphs.items():
-            fixed[size] = []
+        for key, edge_sets in by_type.items():
+            fixed[key] = []
             for graph in edge_sets:
                 present = tuple(graph & mask for mask in cycle_masks)
                 if all(value in (0, mask) for value, mask in zip(present, cycle_masks)):
-                    fixed[size].append(sum(1 << i for i, value in enumerate(present) if value))
+                    fixed[key].append(sum(1 << i for i, value in enumerate(present) if value))
         signatures = {mask: edge_cycle_signature(mask, cycles, width)
                       for masks in fixed.values() for mask in masks}
-        for left_size in range(1, 8):
-            for right_size in range(max(8-left_size, left_size), 8):
-                overlap = left_size+right_size-8
-                left, right = fixed[left_size], fixed[right_size]
-                if overlap == 0:
-                    subtotal = len(left)*len(right)
-                elif width == 1:
-                    # Group identity terms by their number of common edges.
-                    intersections = Counter((a & b).bit_count() for a in left for b in right)
-                    subtotal = sum(count*distinct_fixed_matching_count(
-                        (left_size,), (right_size,), (common,), overlap
-                    ) for common, count in intersections.items())
-                else:
-                    subtotal = sum(distinct_fixed_matching_count(
-                        signatures[a], signatures[b],
-                        edge_cycle_signature(a & b, cycles, width), overlap
-                    ) for a in left for b in right)
-                totals[left_size, right_size] += multiplicity*subtotal
+        for left_key, right_key in combinations_with_replacement(sorted(fixed), 2):
+            left_size, _ = left_key
+            right_size, _ = right_key
+            overlap = left_size+right_size-8
+            if overlap < 0:
+                continue
+            left, right = fixed[left_key], fixed[right_key]
+            if overlap == 0:
+                subtotal = len(left)*len(right)
+            elif width == 1:
+                # Group identity terms by their number of common edges.
+                intersections = Counter((a & b).bit_count() for a in left for b in right)
+                subtotal = sum(count*distinct_fixed_matching_count(
+                    (left_size,), (right_size,), (common,), overlap
+                ) for common, count in intersections.items())
+            else:
+                subtotal = sum(distinct_fixed_matching_count(
+                    signatures[a], signatures[b],
+                    edge_cycle_signature(a & b, cycles, width), overlap
+                ) for a in left for b in right)
+            totals[left_key, right_key] += multiplicity*subtotal
     assert not any(n % 720 for n in totals.values())
     return {pair: n//720 for pair, n in sorted(totals.items())}
 
@@ -154,17 +178,33 @@ def main():
         ("14,15,16,24,25,26,34,35", 90),
     ]
     print("eight-edge orbits with at most one triangle", eight_edge_orbits)
-    counts = paired_incidence_counts()
-    assert counts == {
+    forbidden = (*two_triangle_masks, *k23_masks(), *sorted(set(triangle_path_end_masks())))
+    seven_edge_orbits = graph_orbits(7, forbidden)
+    assert seven_edge_orbits == [
+        ("12,14,15,16,23,25,34", 720),
+        ("13,15,16,23,24,25,34", 720),
+        ("14,15,16,23,25,26,34", 180),
+        ("12,14,16,24,25,34,35", 360),
+        ("14,15,16,24,26,34,35", 180),
+    ]
+    print("remaining seven-edge orbits", seven_edge_orbits)
+    counts = paired_incidence_counts(forbidden)
+    triangle_free = {(left_size, right_size): count
+                     for ((left_size, left_triangles), (right_size, right_triangles)), count
+                     in counts.items() if left_triangles == right_triangles == 0}
+    assert triangle_free == {
         (1, 7): 13, (2, 6): 271, (2, 7): 720,
         (3, 5): 1226, (3, 6): 15557, (3, 7): 24114,
         (4, 4): 1977, (4, 5): 52591, (4, 6): 369057, (4, 7): 385171,
         (5, 5): 763555, (5, 6): 3611168, (5, 7): 2834713,
         (6, 6): 12843715, (6, 7): 8071643, (7, 7): 4232032,
     }
-    ordered_total = sum((1 if left == right else 2)*n for (left,right), n in counts.items())
-    assert ordered_total == 48573767
-    print("ordered incidence candidates", ordered_total)
+    ordered_totals = Counter()
+    for (left, right), count in counts.items():
+        ordered_totals[left[1] + right[1]] += count if left == right else 2*count
+    assert ordered_totals == {0: 48_573_767, 1: 248_622_102, 2: 304_640_472}
+    print("ordered incidence candidates by total triangle count", dict(sorted(ordered_totals.items())))
+    print("ordered incidence candidates", sum(ordered_totals.values()))
 
 
 if __name__ == "__main__":
