@@ -61,6 +61,21 @@ def reflect(pattern):
     return tuple(reversed_states[pattern[-i % 5]] for i in range(5))
 
 
+def pattern_kernel(pattern, rows):
+    equations = []
+    nonzero = [*B, *LAMBDA]
+    for i, state in enumerate(pattern):
+        equations.extend(rows[i][state])
+        for bit, coefficient in enumerate((C[i], A[(i - 1) % 5])):
+            if state & (1 << bit):
+                nonzero.append(coefficient)
+            else:
+                equations.extend(coefficient_rows([coefficient]))
+    matrix = DomainMatrix.from_Matrix(Matrix(equations)).convert_to(QQ)
+    kernel = matrix.nullspace().to_Matrix()
+    return kernel, nonzero
+
+
 def surviving_patterns():
     rows = tuple(vertex_rows(i) for i in range(5))
     uniform = Matrix(coefficient_rows([
@@ -75,17 +90,7 @@ def surviving_patterns():
     for pattern in product(range(4), repeat=5):
         if 0 not in pattern:
             continue
-        equations = []
-        nonzero = [*B, *LAMBDA]
-        for i, state in enumerate(pattern):
-            equations.extend(rows[i][state])
-            for bit, coefficient in enumerate((C[i], A[(i - 1) % 5])):
-                if state & (1 << bit):
-                    nonzero.append(coefficient)
-                else:
-                    equations.extend(coefficient_rows([coefficient]))
-        matrix = DomainMatrix.from_Matrix(Matrix(equations)).convert_to(QQ)
-        kernel = matrix.nullspace().to_Matrix()
+        kernel, nonzero = pattern_kernel(pattern, rows)
         if any(kernel[:, VARIABLES.index(coefficient)].is_zero_matrix for coefficient in nonzero):
             continue
         if (uniform * kernel.T).is_zero_matrix:
