@@ -15,15 +15,19 @@ from verify_fourteen_pendant_first_jet import (
 TRIPLE_REFLECTION = {2: 4, 3: 3, 4: 2, 5: 5}
 
 
-def jet_excludes(i, state, rows, branch, square_chart):
-    equations, units, values = branch
+def local_square_images(i, values, square_chart):
     vectors, images = square_chart
     basis = vertex_basis(i)
     inv = Matrix.hstack(*(vectors[j] for j in basis)).inv()
-    local_images = {
+    return {
         (j, k): (inv * images[tuple(sorted((basis[j], basis[k])))] * inv.T).subs(values, simultaneous=True)
         for j, k in combinations_with_replacement(range(4), 2)
     }
+
+
+def jet_excludes(i, state, rows, branch, square_chart):
+    equations, units, values = branch
+    local_images = local_square_images(i, values, square_chart)
     column = rows[i][:, 2].subs(values, simultaneous=True)
     scale = values[LAMBDA[i - 1]]
     x, y = symbols("tangent_x tangent_y")

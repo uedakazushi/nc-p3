@@ -69,35 +69,48 @@ def factors(expression):
     return frozenset(factor for factor, _ in factor_list(expression)[1])
 
 
-def excludes(equations, nonzero):
-    """Strip known units, solve linear equations and branch over factors."""
-    while True:
-        if 0 in nonzero:
-            return True
-        units = set().union(*(factors(value) for value in nonzero))
-        reduced = [
-            prod(factors(equation) - units)
-            for equation in equations if equation
-        ]
-        if 1 in reduced:
-            return True
-        for equation in reduced:
-            variables = sorted(equation.free_symbols, key=str)
-            if variables and all(not equation.diff(variable).free_symbols for variable in variables):
-                variable = variables[0]
-                solution = -equation.subs(variable, 0) / equation.diff(variable)
-                equations = [expand(item.subs(variable, solution)) for item in reduced]
-                nonzero = [expand(item.subs(variable, solution)) for item in nonzero]
-                break
-        else:
-            branches = [factors(equation) for equation in reduced]
-            split = min((i for i, branch in enumerate(branches) if len(branch) > 1),
-                        key=lambda i: len(branches[i]), default=None)
-            if split is not None:
-                remaining = reduced[:split] + reduced[split + 1:]
-                return all(excludes([*remaining, factor], nonzero)
-                           for factor in sorted(branches[split], key=str))
-            return False
+def excludes(equations, nonzero, *, factor=factors, step_limit=None):
+    """Strip known units, solve linear equations and branch over factors.
+
+    A limited search returns False when its shared branch budget is exhausted.
+    The factor callback may retain an unfactored polynomial as one factor.
+    """
+    def search(equations, nonzero):
+        nonlocal step_limit
+        while step_limit is None or step_limit > 0:
+            if step_limit is not None:
+                step_limit -= 1
+            if 0 in nonzero:
+                return True
+            units = set().union(*(factor(value) for value in nonzero))
+            reduced = [
+                prod(factor(equation) - units)
+                for equation in equations if equation
+            ]
+            if step_limit is not None:
+                reduced = list(dict.fromkeys(reduced))
+            if 1 in reduced:
+                return True
+            for equation in reduced:
+                variables = sorted(equation.free_symbols, key=str)
+                if variables and all(not equation.diff(variable).free_symbols for variable in variables):
+                    variable = variables[0]
+                    solution = -equation.subs(variable, 0) / equation.diff(variable)
+                    equations = [expand(item.subs(variable, solution)) for item in reduced]
+                    nonzero = [expand(item.subs(variable, solution)) for item in nonzero]
+                    break
+            else:
+                branches = [factor(equation) for equation in reduced]
+                split = min((i for i, branch in enumerate(branches) if len(branch) > 1),
+                            key=lambda i: len(branches[i]), default=None)
+                if split is not None:
+                    remaining = reduced[:split] + reduced[split + 1:]
+                    return all(search([*remaining, entry], nonzero)
+                               for entry in sorted(branches[split], key=str))
+                return False
+        return False
+
+    return search(equations, nonzero)
 
 
 def mark_conditions(values, nonzero):
