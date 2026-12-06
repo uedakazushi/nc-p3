@@ -2,7 +2,7 @@
 """Test used marks and second jets of first-jet five-cycle candidates."""
 
 from collections import Counter
-from itertools import combinations_with_replacement
+from itertools import combinations, combinations_with_replacement
 
 from sympy import Matrix, expand, eye, factor_list, prod, symbols, zeros
 
@@ -47,23 +47,20 @@ def square_images(values):
     }
 
 
-def second_jet(values):
-    images = square_images(values)
-    third = images[0, 3]
-    a, c = values[A[4]], values[C[0]]
-    tangent = (0, -a * third[1, 1], -c * third[2, 2], a * c)
+def second_jet_difference(images, multiplier, tangent, *, check_first_jet=True):
+    tangent = (0, *tangent)
     first = sum(
         (tangent[i] * images[0, i] for i in range(1, 4)), zeros(4)
     )
-    assert first[1:, 1:].applyfunc(expand).is_zero_matrix
+    if check_first_jet:
+        assert first[1:, 1:].applyfunc(expand).is_zero_matrix
     output = 2 * first[1:, 0]
     squared = sum(
         ((1 if i == j else 2) * tangent[i] * tangent[j] * images[i, j][1:, 1:]
          for i, j in combinations_with_replacement(range(1, 4), 2)),
         zeros(3),
     )
-    difference = output * output.T - values[LAMBDA[0]] * squared
-    return [expand(difference[i, j]) for i, j in ((0, 1), (0, 2), (1, 2), (2, 2))]
+    return (output * output.T - multiplier * squared).applyfunc(expand)
 
 
 def factors(expression):
@@ -114,34 +111,79 @@ def mark_conditions(values, nonzero):
     return equations, units
 
 
+QUOTIENT_ENTRIES = tuple(combinations_with_replacement(range(3), 2))
+
+
+def excludes_triple_jet(state, values, equations, units):
+    images = square_images(values)
+    third = images[0, 3][1:, 1:]
+    multiplier = values[LAMBDA[0]]
+    a, c = values[A[4]], values[C[0]]
+    if state == 3:
+        tangent = (-a * third[0, 0], -c * third[1, 1], a * c)
+        difference = second_jet_difference(images, multiplier, tangent)
+        allowed = {(0, 0), (1, 1)}
+    elif state == 1:
+        tangent = (-third[0, 0], symbols("tangent_y"), c)
+        difference = second_jet_difference(images, multiplier, tangent)
+        allowed = {(0, 0)}
+    else:
+        assert state == 0
+        return excludes_zero_row_jet(images, multiplier, third, equations, units)
+    jet = [difference[i, j] for i, j in QUOTIENT_ENTRIES if (i, j) not in allowed]
+    return excludes([*equations, *jet], units)
+
+
+def excludes_zero_row_jet(images, multiplier, third, equations, units):
+    s, t = symbols("tangent_s tangent_t")
+    column = [expand(third[i, j]) for i, j in QUOTIENT_ENTRIES]
+    for tangent, chart_units in (((s, t, 1), units), ((1, s, 0), [*units, s])):
+        difference = second_jet_difference(images, multiplier, tangent, check_first_jet=False)
+        jet = [difference[i, j] for i, j in QUOTIENT_ENTRIES]
+        if not excludes([*equations, *column, *jet], chart_units):
+            return False
+
+    difference = second_jet_difference(images, multiplier, (1, s, 0))
+    entries = [difference[i, j] for i, j in QUOTIENT_ENTRIES]
+    minors = [
+        expand(a * d - b * c)
+        for (a, b), (c, d) in combinations(zip(column, entries), 2)
+    ]
+    return all(excludes([*equations, *minors], [*units, s, entry])
+               for entry in dict.fromkeys(column) if entry)
+
+
 def main():
     patterns = {min(pattern, reflect(pattern)) for pattern in surviving_patterns()}
     rows = tuple(vertex_rows(i) for i in range(5))
     mark_exclusions = Counter()
-    excluded_patterns = set()
-    for pattern in sorted(patterns):
+    jet_exclusions = {count: set() for count in range(3)}
+    for representative in sorted(patterns):
+        # Use the nonzero c_0 chart for the single-coefficient jet.
+        pattern = reflect(representative) if representative[0] == 2 else representative
         kernel, nonzero = pattern_kernel(pattern, rows)
         parameters = Matrix(1, kernel.rows, symbols(f"t:{kernel.rows}"))
         values = dict(zip(VARIABLES, parameters * kernel))
         equations, units = mark_conditions(values, nonzero)
         count = pattern[0].bit_count()
-        mark_excluded = excludes(equations, units)
-        if mark_excluded:
+        label = "".join(map(str, representative))
+        if excludes(equations, units):
             mark_exclusions[count] += 1
-        if count == 2:
-            excluded = mark_excluded or excludes([*equations, *second_jet(values)], units)
-            label = "".join(map(str, pattern))
-            if excluded:
-                excluded_patterns.add(label)
-            print(label, kernel.rows, "excluded" if excluded else "remaining")
+            print(label, "mark exclusion")
+        elif excludes_triple_jet(pattern[0], values, equations, units):
+            jet_exclusions[count].add(label)
+            print(label, "second-jet exclusion")
+        else:
+            print(label, "remaining")
+
     assert len(patterns) == 131
     assert [mark_exclusions[count] for count in range(3)] == [32, 25, 10]
-    assert excluded_patterns == {
-        "30001", "30002", "30003", "30020", "30102", "30103",
-        "30202", "30203", "30212", "31002", "32001",
-    }
-    total_excluded = mark_exclusions[0] + mark_exclusions[1] + len(excluded_patterns)
+    assert [len(jet_exclusions[count]) for count in range(3)] == [15, 1, 1]
+    assert jet_exclusions[1] == {"12201"}
+    assert jet_exclusions[2] == {"31002"}
     print("mark exclusions by triple count", *(mark_exclusions[count] for count in range(3)))
+    print("jet exclusions by triple count", *(len(jet_exclusions[count]) for count in range(3)))
+    total_excluded = sum(mark_exclusions.values()) + sum(map(len, jet_exclusions.values()))
     print("total", len(patterns), "excluded", total_excluded,
           "remaining", len(patterns) - total_excluded)
 
