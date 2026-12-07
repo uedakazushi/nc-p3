@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v82
+# 依存・一次文献・証明位置 — 2026-12-07 / v83
 
 
 ## 二後続の現行依存
@@ -590,7 +590,7 @@ Ore四族の全AS入力は Liu–Wang–Wu, *Twisted Calabi–Yau property of Or
 
 中央PBW成分の正規化・成分内AS開では、Stacks [Lemma29.55.5, Tag035Q](https://stacks.math.columbia.edu/tag/035Q)の普遍性、[Lemma29.55.11, Tag035S](https://stacks.math.columbia.edu/tag/035S)の有限性と上記0C23を用いる。2026-12-07に本文を確認し、有限正規化の完備化との比較は共通分母を用いて本文で説明する。二つの滑らかな正規化点を実AS族のetale像で覆い、有限射の閉性で基点近傍へ降下する。周囲全体のAS開を主張するものではない。
 
-四次の再現は `verify_central_pbw_support_one_obstructions.py --output PATH` の現行証明書を `verify_central_pbw_support_one_quartic_obstruction.py --certificate PATH` に渡す。新検算は全19方向の二次像17列と五変数の三次・四次を再計算し、主担当と独立実行の出力が一致した。全二次計算は直前の再実行結果を保持する。三次消滅から四次値の補正独立性へ移る論証、Rees環での法変数の二次消去・非零因子による除算は本文で別に点検した。残余h=0四平面の実現と支持次元上界3は次項で扱う。隠れた低次元枝・冪零構造・全環は未決である。
+四次の再現は `verify_central_pbw_support_one_obstructions.py --output PATH` の現行証明書を `verify_central_pbw_support_one_quartic_obstruction.py --certificate PATH` に渡す。新検算は全19方向の二次像17列と五変数の三次・四次を再計算し、主担当と独立実行の出力が一致した。全二次計算は直前の再実行結果を保持する。三次消滅から四次値の補正独立性へ移る論証、Rees環での法変数の二次消去・非零因子による除算は本文で別に点検した。残余h=0四平面の実現と支持次元上界3は次項で扱う。この四次計算だけでは低次元枝を除けない。被約枝の尽性は下記の重み論で決定し、全冪零構造を残す。
 
 
 ## 支持数1のh=0成分とStafford比較
@@ -607,4 +607,12 @@ J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans.
 
 実Ore族の相対Jacobianと混合項は `verify_central_pbw_support_one_ore_nilpotent.py` で全て再生成できる。二つの24次行列式、共鳴上の23次小行列式、47次混合pivot、全200混合式、基点で可逆な最終分母、五微分を主担当・独立担当が同じ出力で検算した。実二冪零母数族と上界から一般T30の全Rees完成を(Delta A,Delta B,A²,B²)で記述し、冪零部分A,B,ABは自由階数3となる。元の非被約性は誘導filtrationの冪零イデアルをReesへ移し、被約excellent商の完成が被約なことを使って証明する。Stacks Tags07QW/07QV/07NZを一次本文で確認した。非被約な接錐または閉部分族だけからの推論ではない。全Rのnilradicalが三乗零とは主張しない。一様化とh=0境界の適用域は以下の通り確定し、v=0と全ambient環を残す。
 
-係数環上の一様化では新しい外部定理や行列計算を使わない。恒等mod uの代入の自己同型補題、既存の十三法変数消去の単元v、実nil族の自由AB係数を用いてhv開の全環を決定した。h=0境界ではGammaの奇偶性でhを因子として保持し、三つの実商の特殊fiber交叉から全環(DA,DB,hA²,hB²)を復元する。N側とnil側の係数整合でsを反転しないためs=0を含む。主担当・独立二担当が準素分解、非平坦性、strict商filtrationと完成中心各点への降下まで点検した。被約残余M5/Nil(R)の接錐支持は唯一の二平面T_vへ入り、元Nil(R),M5の3次元支持とは区別する。v=0上の四枝接触模型、全ambient環・AS開は未確定である。
+係数環上の一様化では新しい外部定理や行列計算を使わない。恒等mod uの代入の自己同型補題、既存の十三法変数消去の単元v、実nil族の自由AB係数を用いてhv開の全環を決定した。h=0境界ではGammaの奇偶性でhを因子として保持し、三つの実商の特殊fiber交叉から全環(DA,DB,hA²,hB²)を復元する。N側とnil側の係数整合でsを反転しないためs=0を含む。主担当・独立二担当が準素分解、非平坦性、strict商filtrationと完成中心各点への降下まで点検した。被約残余M5/Nil(R)の接錐支持は唯一の二平面T_vへ入り、元Nil(R),M5の3次元支持とは区別する。四枝交叉の全被約模型は下記で決定する。全冪零厚化とambient AS開は未確定である。
+
+## 支持数1の全被約枝・四枝配置と相対法加群
+
+2026-12-07に `lem:central-pbw-positive-cone-weights`、`thm:central-pbw-support-one-all-reduced-branches` と大域成分の系を主担当・独立担当が点検した。直接入力は `cor:central-pbw-support-one-unknown-branches-two` のT30支持、残留トーラスの重み表、`lem:central-pbw-support-one-equivariant-ore-linear` の実Oreイデアルである。有限極小素集合に対する可除トーラスの作用と、非負重みの係数環上有限な接錐を使う自足した証明で、新たな外部定理を入力にしない。全5形式枝・4大域成分を尽くし、M5=Nil(R)を得る。完成の忠実平坦性は上記の確認済みStacks入力である。
+
+`lem:central-pbw-support-one-known-branch-incidences` は実PBW八母数族の両対称性と、Ore実表示の3/2母数交叉を使う。埋込次元との一致からscheme交叉を確定し、初期イデアルの和の等号・Tor/NakayamaでRees交叉へ移す。`lem:central-pbw-four-branch-straightening` は二つの混合graphを順に差し引き、先に直した枝を保つ。既知のexcellent被約完成と全5枝の尽性から `prop:central-pbw-support-one-vzero-reduced-arrangement` の全被約環を得る。全nil厚化やH作用の標準形は主張しない。
+
+`computations/verify_central_pbw_support_one_ore_weights.py` は既存のtrace・Schur核を再利用し、六重みの40/24/8次法行列、単元pivot、小Schur行列、行列式、明示直和操作を有理式で再生成する。s,hの逆元を使わず、主担当の独立出力も一致した。既存の±2/mixed検算コードは変更していない。一次法加群の分解を全高次方程式へ自動的に延長せず、全冪零厚化を次の証明義務として分ける。新規性は未確定である。

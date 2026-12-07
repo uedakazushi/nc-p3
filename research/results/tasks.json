@@ -24,7 +24,7 @@
       "priority": 3,
       "status": "active_pbw_component_boundary",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "sklyanin-pbw-component-boundary で残る二平面 T_v=V(q5,A,B,v) の h非零部分を調べる。既知の反転16・中央PBW9/9・Ore4の四枝が会う。まずQのc0微分2hでc0を消し、実反転核の二生成元と二PBW核を同時に整合させる。二次表示(dD,(d-4v)(A,B),(d+8v)C)と相対Jacobianの三共鳴因子を入力に、全高次式が既知四枝と冪零部分で尽きるか確認する。候補の単項式模型を未証明のまま実環と同一視しない。h=0の残る線、全ambient環・AS開、支持数0・全被覆は別に残す。"
+      "next_action": "sklyanin-pbw-component-boundary でT_v一般点の全冪零厚化を決める。被約5形式枝・4大域成分の尽性と、四枝の被約Rees模型は確定済み。共通座標とOre上の三共鳴を保ち、実イデアルから(3r-t)A,(3r-t)B,rA²,rB²を全高次で導く。六重みの一次法加群の直和だけで高次項を消したとせず、実nil族への写像と合わせて候補環の両側包含を証明する。h=v=0の残る線、全19変数の非被約環・AS開、支持数0・全被覆は別に残す。"
     },
     {
       "id": "GLOBAL-005",
@@ -92,10 +92,10 @@
   "resume_candidates": {
     "task_id": "AS4-COMPONENTS-014",
     "status": "active",
-    "objective": "支持数1の被約残余を含む唯一の二平面T_vで既知四枝の接触と冪零構造を決め、全局所環・支持数0・全被覆へ進む。",
-    "immediate_next_action": "sklyanin-pbw-component-boundary で残る二平面 T_v=V(q5,A,B,v) の h非零部分を調べる。既知の反転16・中央PBW9/9・Ore4の四枝が会う。まずQのc0微分2hでc0を消し、実反転核の二生成元と二PBW核を同時に整合させる。二次表示(dD,(d-4v)(A,B),(d+8v)C)と相対Jacobianの三共鳴因子を入力に、全高次式が既知四枝と冪零部分で尽きるか確認する。候補の単項式模型を未証明のまま実環と同一視しない。h=0の残る線、全ambient環・AS開、支持数0・全被覆は別に残す。",
+    "objective": "支持数1の全被約枝とT_v一般点の被約環は確定。残る冪零厚化を決め、全局所環・支持数0・全被覆へ進む。",
+    "immediate_next_action": "sklyanin-pbw-component-boundary でT_v一般点の全冪零厚化を決める。被約5形式枝・4大域成分の尽性と、四枝の被約Rees模型は確定済み。共通座標とOre上の三共鳴を保ち、実イデアルから(3r-t)A,(3r-t)B,rA²,rB²を全高次で導く。六重みの一次法加群の直和だけで高次項を消したとせず、実nil族への写像と合わせて候補環の両側包含を証明する。h=v=0の残る線、全19変数の非被約環・AS開、支持数0・全被覆は別に残す。",
     "known_obstruction": "全ファイバーの幾何学的同型類は有限化済みだが、任意基底のstack比較は別問題である。通常twistだけで尽くさない基準表示もある。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
-    "state_of_claim": "Ore冪零模型はhv非零で一様。h=0,v非零でも全Rees環(DA,DB,hA²,hB²)をs=0込みで決定し、既知二枝と埋込素の準素分解を得た。被約残余M5/Nil(R)の接錐支持はT_vに含まれる。元Nil(R),M5の支持次元3は保持。v=0での四枝接触・全ambient環・AS開・全被覆は未完。",
+    "state_of_claim": "支持数1は被約5形式枝・4大域成分で尽き、M5=Nil(R),M_red=0。T_v一般点の全被約Rees環を四座標枝の交叉で決定。Oreの六非零重みの一次法加群は三共鳴因子に沿う直和。元の非被約性と冪零支持次元3、hv/h=0の全模型は保持。残るのはv=0の冪零厚化、全ambient非被約環・AS開・全被覆。",
     "handoff_rule": "各数学的区切りに次の具体的操作へ上書きする。時系列進捗・解決済み主張の長い列挙を課題に蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -479,43 +479,43 @@
     {
       "id": "sklyanin-pbw-component-boundary",
       "parent_task_id": "AS4-COMPONENTS-014",
-      "status": "active_support_one_vzero_contact",
-      "title": "支持数1の残余二平面における四枝接触",
-      "objective": "T_vのh非零部分で反転枝・二PBW枝・Ore枝の実核を比較し、追加被約枝と冪零構造を決める。",
-      "first_action": "Q=2hc0-b1c2+b2c1のc0微分2hでc0を消す。残る二次式はdD,(d-4v)(A,B),(d+8v)C。実反転枝の二つの核生成元とPBW二枝の核を同時に整合させ、Ore上の三共鳴因子に対応する高次法方程式を求める。まず一般k(s,h)で実核の等式を示し、その分母を保持して一様化可能域を確認する。",
+      "status": "active_support_one_nilpotent_thickening",
+      "title": "支持数1の既知被約枝に付く全冪零厚化",
+      "objective": "T_v一般点の確定した四枝被約配置を保ち、全高次の冪零関係とその一様化可能域を決める。",
+      "first_action": "本文の四枝同時座標と、Ore上のX=(a+1)b,Y=b-1のRees比座標からr=-4Ybar/3,t=-4Xbarを取る。六重みJacobianの明示直和を入力に、(3r-t)A,(3r-t)B,rA²,rB²の全高次持上げと残りの混合項を実イデアル内で調べる。まず一般k(s,h)で上下包含を示し、分母を保持して境界へ進む。",
       "seed_sources": [
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "cor:central-pbw-support-one-reduced-residual-vzero"
+          "label": "thm:central-pbw-support-one-all-reduced-branches"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "prop:central-pbw-support-one-vzero-reduced-arrangement"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "prop:central-pbw-support-one-ore-relative-weights"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "prop:central-pbw-support-one-ore-nil-family"
         },
         {
           "path": "sections/central_pbw_components.tex",
           "label": "prop:central-pbw-support-one-hzero-ore-contact"
-        },
-        {
-          "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-one-ore-uniform-nilpotent-model"
-        },
-        {
-          "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-quadratic-decomposition"
-        },
-        {
-          "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-ore-relative-jacobian"
         }
       ],
       "assumptions": [
-        "標数零の代数閉体。残留H・回転と固定indexed根を保持し、形式横断を粗商と同一視しない。",
-        "被約残余M_redのみの接錐支持はT_vに含まれる。Nil(R),M5はT30上3次元であり、二平面へ縮めない。",
-        "hv非零とh=0,v非零の全Rees模型は認証済み。h=0の環商が被約でも、元のnil加群の支持は消えない。",
-        "v=0では旧十三法変数のJacobianが退化する。Qのc0消去から再開し、二次候補や三共鳴因子だけで全高次式を決定したとしない。",
+        "標数零の代数閉体。形式横断を粗商と同一視しない。",
+        "全被約枝は確定済みでM_red=0。Nil(R)=M5は接錐T30・次元3で非零。",
+        "generic T_vの同時被約座標はuとOre共鳴を保つが、残留H作用の標準形は未認証。",
+        "一次法加群の直和や被約環の表示から、全冪零厚化・全域三乗零を推論しない。",
         "Nの形式/一般点AS・二境界ASは確定。一様AS開のStafford原典入力は未確認。"
       ],
-      "completion_condition": "T_vのh非零接触模型と必要な係数域を決め、残るh=0線の実核・冪零構造を処理し、全支持数1形式環・AS性へ接続する。",
-      "fallback": "同時座標整合が詰まれば、実反転核への所属を用いる二係数syzygyとPBW各商の核を別々に求め、どの高次混合項が未決定かを残す。候補模型は実族と高次式の両側包含が揃うまで予想扱いとする。",
-      "dependency_state": "同変三次jet・四次障害、二つの実62成分、実二冪零族、非局所係数整合補題、hv開模型、h=0境界の一様全環・準素分解、被約残余の単一二平面支持が本文にある。",
-      "verification": "今回の二つの一様化証明・源の係数整合・Γ因子化・三実商交叉・Tor/Nakayama・準素分解・支持降下を主担当と独立二担当が点検。既存有限証明書を使用し、新規行列計算は実施していない。v=0候補模型と全ambient環は未認証。",
+      "completion_condition": "T_v一般点の非被約完成環を決め、必要な係数域を明示し、残るh=0線と全支持数1の非被約環・AS性へ接続する。",
+      "fallback": "全nil模型が詰まれば、確定済み被約配置上のnilradicalの生成元・零化イデアル・積とtorsionを分けて決定する。追加被約枝の探索へ戻さず、高次混合項の具体的障害を残す。",
+      "dependency_state": "T30支持と残留トーラスから全5被約形式枝・4大域成分が尽きる。実交叉とRees交叉、四枝同時直線化、generic T_v全被約環、六非零Ore重みの相対法加群直和、既存の実nil族とhv/h=0全模型が直接入力。",
+      "verification": "全5枝排除・大域降下・実交叉・混合graph同時直線化を主担当と独立担当が点検。六重みの単元pivot・Schur小行列・直和操作を厳密再生成し、主担当の独立出力も一致。全nil模型は未認証。",
       "authorization": "ユーザーの2026-12-07の研究継続指示。実行状態はSTATEを参照。"
     }
   ]

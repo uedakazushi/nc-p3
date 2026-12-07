@@ -16,7 +16,7 @@
 | sharp PBW点の全形式環・二成分・AS開近傍 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:sharp-full-formal-gluing-model`、`cor:sharp-pbw-global-component-as-open` |
 | 三角商境界の四型・全根・支持数3の全形式環 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-zero-s-graded-fibers`、`thm:triangle-pbw-full-formal-model` |
 | 支持数2境界のH同変全形式環・特異集合 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-two-equivariant-formal-model`、`cor:central-pbw-support-two-singular-locus` |
-| 支持数1の一様接触・埋込素と残余二平面 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`prop:central-pbw-support-one-hzero-ore-contact`、`cor:central-pbw-support-one-reduced-residual-vzero` |
+| 支持数1の全5形式枝・4大域成分と四枝被約配置 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-all-reduced-branches`、`prop:central-pbw-support-one-vzero-reduced-arrangement` |
 | 支持数1のh=0成分・Stafford比較と残余三平面 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-hzero-smooth-component`、`cor:central-pbw-support-one-residual-three-support` |
 | 支持数1のOre成分・四次障害と残余接錐 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-ore-global-component`、`prop:central-pbw-support-one-quartic-cone-cut` |
 | 支持数1境界の中央PBW成分の二局所枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-pbw-self-intersection`、`prop:central-pbw-support-one-small-residual` |

@@ -4847,6 +4847,141 @@ $T_{30}$に残る冪零部分は同命題でも除いていないため、
 加群および冪零支持の上界を2へ下げることはしない。
 \end{proof}
 
+\subsection{非負重みを持つ残余接錐による被約枝の尽性}
+
+\begin{lemma}[非負重みの係数環上で有限な接錐の制約]
+\label{lem:central-pbw-positive-cone-weights}
+$k$を標数零の代数閉体とし、$(A,\mathfrak m)$を剰余体$k$の
+完備Noether局所整域とする。
+トーラス$T=\mathbb G_m^2$が$\mathfrak m$進連続に作用し、
+各$A/\mathfrak m^n$での作用が有理的であると仮定する。
+有限個の一次斉次固有元$\bar u_1,\ldots,\bar u_r\in\operatorname{gr}_{\mathfrak m}A$の
+重みを$(a_i,0)$、$a_i\ge0$とし、
+$\operatorname{gr}_{\mathfrak m}A$が$k[\bar u_1,\ldots,\bar u_r]$上有限であるとする。
+このとき、$\mathfrak m$内の固有元$x$の重み$(p,q)$が
+\[
+ q\ne0\quad\text{または}\quad(q=0,\ p<0)
+\]
+を満たすなら$x=0$である。
+全ての$a_i$が正なら、重み$(0,0)$の固有元$x\in\mathfrak m$も零である。
+$\operatorname{gr}_{\mathfrak m}A$の整域性や被約性は仮定しない。
+\end{lemma}
+\begin{proof}
+$G=\operatorname{gr}_{\mathfrak m}A$と置く。
+有限個の斉次固有元$e_1,\ldots,e_N$を$k[\bar u_1,\ldots,\bar u_r]$上の生成元として取る。
+これは有限生成性と、各有限次元斉次片におけるトーラスの重み分解から可能である。
+$e_j$の重みを$(p_j,q_j)$、通常の次数を$d_j$とする。
+$G$は
+\[
+ \bar u_1^{n_1}\cdots\bar u_r^{n_r}e_j\qquad(n_i\ge0)
+\]
+で張られ、その重みと次数は
+\[
+ \left(\sum_i a_i n_i+p_j,q_j\right),\qquad\sum_i n_i+d_j
+\]
+である。従って第二重みは有限集合$\{q_j\}$内に入り、
+第一重みは$\min_jp_j$以上である。
+全ての$a_i$が正の場合、重み$(0,0)$が現れるには
+$q_j=0$かつ$\sum_i a_i n_i=-p_j$が必要である。
+可能な$(n_1,\ldots,n_r,j)$は有限個であり、
+重み$(0,0)$の斉次片が現れる通常次数には一様な上界$N_0$がある。
+
+$x\ne0$と仮定する。$A$は整域なので全ての$x^n$は非零であり、
+$\mathfrak m$進分離性から非零の初項を持つ。
+この初項は重み$(np,nq)$の固有元である。
+$q\ne0$なら有限な第二重みの集合に矛盾し、
+$q=0,p<0$なら第一重みの下界に矛盾する。
+最後に全ての$a_i>0$で$p=q=0$なら、$\operatorname{ord}_{\mathfrak m}(x^n)\ge n$である一方、
+非零初項の次数は$N_0$以下でなければならず、やはり矛盾する。
+ここでは$x^n$の初項が$x$の初項の$n$乗に等しいとは仮定していない。
+\end{proof}
+
+\begin{theorem}[支持数一における全ての被約形式枝]
+\label{thm:central-pbw-support-one-all-reduced-branches}
+支持数一の形式横断$R=\Lambda/I$の極小素イデアルは、
+既に構成した反転枝、二つの中央PBW枝、Ore枝、$h=0$枝の五つで尽くされる。
+従って既存の記法で
+\[
+ \sqrt I=I_B\cap I_1\cap I_2\cap I_4\cap I_H,
+ \qquad M_5=\sqrt0_R,\qquad M_{\mathrm{red}}=0.
+\]
+その横断次元は順に$16,9,9,4,4$である。
+これは被約枝の尽性であり、全$R$の形式表示、冪零根基の全積構造、
+その全域での三乗零、全ambient AS開性を決定する主張ではない。
+\end{theorem}
+\begin{proof}
+残留トーラス$T=\mathbb G_m^2$は$R$の有限個の極小素イデアルを置換する。
+$T(k)=(k^\times)^2$は可除な可換群なので、その有限な置換像は自明である。
+実際、有限像の位数を$n$とすれば、その像の任意の元は$n$乗であり、同時に$n$乗は単位元である。
+従って各極小素イデアルは$T(k)$で固定される。
+各有限次数商での有理的作用と$T(k)$の稠密性から、
+その商にも同じ形式トーラス作用と重み分解が降りる。
+
+未知の極小素イデアル$\mathfrak p$があると仮定し、
+$\mathcal A=R/\mathfrak p$と置く。これは完備Noether局所整域である。
+系\ref{cor:central-pbw-support-one-unknown-branches-two}の最初の支持包含とその証明により
+\[
+ \operatorname{Supp}\operatorname{gr}_{\mathfrak m_{\mathcal A}}\mathcal A
+ \subset T_{30}=\langle s=z_0,h=z_{12},v=y;\ d=4v\rangle.
+\]
+ここで未知枝の通常の接錐への支持包含は、同系で用いた良いfiltrationの支持比較による。
+従って$\mathbf D,\mathbf C,A,B,c_0,\delta=d-4v$という十六座標の像は
+$\operatorname{gr}\mathcal A$内で冪零である。
+それぞれの冪零指数を$n_i$と取れば、それらの指数が$0\le e_i<n_i$である
+有限個の単項式が$\operatorname{gr}\mathcal A$を$k[\bar s,\bar h,\bar v]$上で生成する。
+これらは斉次固有元である。
+また$s,h,v$の重みはそれぞれ$(2,0),(1,0),(0,0)$であり、第一成分は全て非負である。
+
+式\eqref{eq:central-pbw-support-one-H-weights}によると、
+$\mathbf D,\mathbf C,A,B$の十四座標は第二重みが非零、
+$c_0$は重み$(-1,0)$を持つ。
+これら十五座標はいずれも$\mathfrak m_{\mathcal A}$の元なので、前補題から全て零となる。
+特に$\Lambda$における$\mathfrak p$の逆像は
+\[
+ I_4=(\mathbf D,\mathbf C,c_0,A,B)
+\]
+を含む。この等式は接イデアルについての等式ではなく、
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}で証明した
+実際のOre枝のイデアルの等式である。
+これは$\mathfrak p$が既知の極小素$I_4/I$と異なる極小素イデアルであることと矛盾する。
+この証明では重み零の$y,d$の消滅も、$T_v$への支持の改善も使っていない。
+
+以上で未知の極小素イデアルは存在しない。
+Noether環の冪零根基は全極小素イデアルの交叉であるから、
+表示した$\sqrt I$の等式と、定義による$M_5=\sqrt0_R$が従う。
+五枝の次元は既存の各枝の証明による。
+\end{proof}
+
+\begin{corollary}[支持数一の点を通る全既約成分]
+\label{cor:central-pbw-support-one-all-global-components}
+有限Frobenius開部分$\mathcal F$において、支持数一の基点$[w]$を通る既約成分は
+\[
+ \mathcal B,\qquad\mathcal P,\qquad\mathcal Q,\qquad\mathcal N
+\]
+の四つで尽くされる。その射影表示次元は順に$74,67,62,62$である。
+中央PBW成分$\mathcal P$のみが二つの解析的枝を持ち、他の三成分はこの点で一枝である。
+\end{corollary}
+\begin{proof}
+既存の形式軌道分離により
+\[
+ \widehat{\mathcal O}_{\mathcal F,[w]}
+  \simeq R[[t_1,\ldots,t_{58}]]
+\]
+である。形式変数の付加は極小素イデアルの集合を変えないので、
+前定理から完成局所環の極小素は正確に五つである。
+既存の各成分の証明により、その五つの収縮は順に
+$\mathcal B,\mathcal P,\mathcal P,\mathcal Q,\mathcal N$の局所素イデアルである。
+特に中央PBW成分の二つの完成枝が同じ大域成分へ収縮することも既に確認されている。
+
+局所環からその完備化への射は忠実平坦である。
+元の局所環の任意の極小素の上には完成局所環の極小素が存在し、
+その収縮は元の極小素に等しい。これは忠実平坦性によるスペクトルの全射性と、
+平坦射のgoing-downから従う。
+従って他の局所極小素は存在せず、$[w]$を通る他の大域既約成分も存在しない。
+次元は横断次元に58を加えて得る。
+一枝・二枝の主張も、上の既知の収縮先と五つの完成極小素の数から従う。
+\end{proof}
+
 \subsection{Ore共鳴上の二つの平方零母数}
 
 命題\ref{prop:central-pbw-support-one-ore-four-family}の実際のtraceを
@@ -4917,6 +5052,173 @@ $J_-$では17を除いたものを取ると、表示した23次小行列式に�
 これで一般共鳴点の階数23が分かる。
 基点近傍では、表示した三因子以外の分子因子、分母、および$\mu_\pm$は単元である。
 従って支持因子を関数体への局所化で捨てることなく、指定した三因子を得る。
+\end{proof}
+
+
+\begin{proposition}[Ore族の六つの法重みの一次証明書]
+\label{prop:central-pbw-support-one-ore-relative-weights}
+命題\ref{prop:central-pbw-support-one-ore-four-family}のtrace
+$w(a,b,s,h)$において、残留トーラスの文字の重みを$(0,1,-1,0)$とする。
+二つのrank-six条件の微分から同じ重みの軌道方向を除いた正方行列を$J_\nu$と書く。
+基点$(a,b)=(-1,1)$の近傍で次が成り立つ。
+\[
+ r=a+1,\qquad t=b-1,\qquad \kappa=ab+1=br-t,\qquad
+ f=a^4-1,\quad g=b^4-1,\quad k_4=(ab)^4-1.
+\]
+\begin{center}
+\begin{tabular}{c|rrrr|c}
+重み$\nu$ & 語数 & 式数 & 軌道次元 & $J_\nu$のサイズ
+ & $(a,b)=(-1,1)$での階数\\\hline
+$\pm1$ &56&40&16&40&38\\
+$\pm2$ &28&24&4&24&21\\
+$\pm3$ &8&8&0&8&6
+\end{tabular}
+\end{center}
+この階数は$s,h$の全値に一様である。
+軌道を取り除く際の単元小行列式を$o_\nu$とすると、
+以下の行列式恒等式がある。
+\[
+\begin{array}{c|rrrrrr}
+\nu&1&-1&2&-2&3&-3\\\hline
+\det(J_\nu)/o_\nu
+&b^8fg/a^4&-a^8fg/b^4&-fgk_4/a^8&-fgk_4/b^8&fg/a^4&fg/b^4
+\end{array}
+\]
+従って局所的な退化因子は、$|\nu|=1,3$では$rt$、
+$|\nu|=2$では$rt\kappa$であり、いずれも単因子である。
+$s,h$に依存する追加の退化因子はない。
+
+より正確に、下記の単元だけを逆にした係数環上で
+$M_\nu=\operatorname{coker}J_\nu$と置くと、
+\[
+ M_\nu\cong
+ \begin{cases}
+  \mathcal O/(r)\oplus\mathcal O/(t),&|\nu|=1,3,\\
+  \mathcal O/(r)\oplus\mathcal O/(t)\oplus\mathcal O/(\kappa),&|\nu|=2
+ \end{cases}
+\]
+である。特に
+\[
+\begin{array}{c|c|c|c|c}
+|\nu|&\operatorname{Ann}(M_\nu)&\operatorname{Fitt}_0(M_\nu)
+&\operatorname{Fitt}_1(M_\nu)&\operatorname{Fitt}_2(M_\nu)\\\hline
+1,3&(rt)&(rt)&(r,t)&(1)\\
+2&(rt\kappa)&(rt\kappa)&(r,t)^2&(r,t)
+\end{array}
+\]
+となる。これは一次の法加群の主張であり、
+全形式方程式の高次混合項や追加枝の有無を行列式だけから決めるものではない。
+\end{proposition}
+\begin{proof}\leavevmode\par
+必要な単元を具体的に固定する。
+\[
+ U=(a-1)(a^2+1)(b+1)(b^2+1)(ab-1)(a^2b^2+1)
+       (ab^3-1)(a^3b-1)(a-b)
+\]
+と置き、係数環を$\mathcal O=k[a,b,s,h,(abU)^{-1}]$とする。
+$abU$は$(a,b)=(-1,1)$で非零であり、$s,h$には条件を課さない。
+
+既存の六次pivotから得る二つのSchur微分を
+$\dot M\mapsto U_i\dot M V_i$と書く。
+各cutで重み$0,\pm1,\pm2,\pm3$の式数はそれぞれ$26,20,12,4$である。
+重み$\nu$の軌道列は、四つの因子の各行列単位$E_{pq}$のうち
+文字の重み差が$\nu$であるものを作用させて作る。
+その数は$|\nu|=1,2,3$でそれぞれ$16,4,0$である。
+Schur微分がこれらを零に送ることを全係数で確認する。
+基点で非零の軌道小行列式の行を除いた相補空間に制限すると、表の$J_\nu$を得る。
+
+軌道小行列式$o_\nu$と、次の小行列へ消去するpivot小行列式$p_\nu$は
+\[
+\begin{array}{c|c|c}
+\nu&o_\nu&p_\nu\\\hline
+1&(ab^3-1)^2(a^3b-1)/(a^9b^{11})
+&-(ab^3-1)^3(a^3b-1)/(a^{11}b^3)\\
+-1&-(a-b)(ab^3-1)^2(a^3b-1)/(a^{11}b^{10})
+&-(a-b)(ab^3-1)^2(a^3b-1)/(a^2b^{13})\\
+2&(ab^3-1)/(a^2b^4)&-(ab^3-1)/a^4\\
+-2&-(ab^3-1)/(a^3b^3)&a(ab^3-1)/b^5\\
+3&1&-b/a^3\\
+-3&1&-a^3/b
+\end{array}
+\]
+であり、全て$\mathcal O$の単元である。
+消去後の$2\times2$行列はそれぞれ
+\[
+\begin{array}{c|c}
+\nu&\text{小Schur行列}\\\hline
+1&\operatorname{diag}(-f/a^3,\,ag/(ab^3-1))\\
+-1&\operatorname{diag}(f/a,\,-g/b)\\
+3&\operatorname{diag}(-f/a,\,g/b)\\
+-3&\operatorname{diag}(f/a^3,\,-g/b^3)
+\end{array}
+\]
+となる。
+$q=a^2b^2+1$と置くと、$\nu=2,-2$の$3\times3$行列はそれぞれ
+\[
+ \begin{pmatrix}
+ -f/a^3&0&-s(a+b)q/(a^4b^3)\\
+ 0&0&k_4/(a^3b^3)\\
+ 0&g/b&(ab^3+1)q/(a^3b^3)
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ f/a&0&-sq(a^3b+1)/(a^3b^3)\\
+ 0&0&k_4/(a^3b^3)\\
+ 0&-g/b^3&(a+b)q/(a^3b^4)
+ \end{pmatrix}
+\]
+である。全行列の階数・行列式はこれらの恒等式から読み取れる。
+特に$r=t=0$で小行列は零となり、消去したpivotが全$s,h$で単元なので、
+基点での階数は単なる数値標本の確認ではない。
+
+$|\nu|=1,3$では小行列の対角成分は$r,t$の単元倍である。
+$|\nu|=2$についても、実際の行・列操作で直和を得られる。
+$P$を第2行と第3行の交換行列とし、
+\[
+ x=\frac{sq}{a^2b^3(a^2+1)},\qquad
+ z=-\frac{q}{a^3b^2(b^2+1)},\qquad
+ \begin{array}{c|cc}
+ \nu&y_\nu&w_\nu\\\hline
+ 2&-s/(a^2(ab-1))&b^2/(ab-1)\\
+ -2&-sa^2/(ab-1)&1/(b^2(ab-1))
+ \end{array}
+\]
+と置く。$S_\nu$を表示した小Schur行列とすると、
+\[
+ (I-y_\nu E_{13}-w_\nu E_{23})\,P S_\nu\,
+ (I-xE_{13}-zE_{23})
+   =\operatorname{diag}(F_\nu,G_\nu,K_\nu)
+\]
+という有理式の恒等式が成り立つ。
+ここで$F_\nu,G_\nu,K_\nu$は$P S_\nu$の対角成分であり、
+それぞれ$r,t,\kappa$の単元倍である。
+左右の二行列の行列式は1で、全ての分母は$\mathcal O$の単元である。
+$s,h$を反転する必要はない。これで表示した余核の直和同型を得る。
+
+Fittingイデアルもこの小行列から直接確認できる。
+$|\nu|=1,3$の場合は対角二成分から表の通りである。
+$|\nu|=2$の全成分は$(r,t)$に入り、
+二次小行列式には$rt,r\kappa,t\kappa$の単元倍が現れる。
+$\kappa=br-t$、$b\in\mathcal O^\times$より
+$(rt,r\kappa,t\kappa)=(r,t)^2$であり、表のFittingイデアルを得る。
+随伴行列から行列式は$M_\nu$を殺す。
+一方、各相異なる素因子$r,t$、および該当する場合の$\kappa$の一般点では、
+小行列の余核は非零で階数欠損1である。
+従って零化元は各素因子で割り切れ、UFD$\mathcal O$上で
+零化イデアルは表示した行列式イデアルに一致する。
+
+\path{computations/verify_central_pbw_support_one_ore_weights.py}は既存の
+\path{verify_central_pbw_support_one_ore_nilpotent.py}からtraceと二つのSchur核を読み、
+上の重み制限、軌道核、単元pivot、小行列、行列式、直和を与える行・列操作を
+全て有理式として再生成する。
+前計算のJSONは入力せず、全19変数の高次障害行列も再計算しない。
+以上の証明書は一次の法加群に限られ、既存の冪零族や高次障害の証明を置き換えない。
+なお、既定の十九座標へのOre族の微分により、基点で
+\[
+ d=-\tfrac43t,\qquad d+8v=-4r,\qquad d-4v=2(r-t)
+\]
+である。$\kappa=r-t+rt$と合わせて、三つの実共鳴因子の一次部分は
+既存の二次障害の$d$、$d+8v$、$d-4v$に対応する。
+ここでも一次の対応を全高次の同時座標表示へ自動的に延長してはいない。
 \end{proof}
 
 \begin{proposition}[実際の平方零二母数族]
@@ -5785,7 +6087,9 @@ $M_{\mathrm{red}}=M_5/\sqrt0_R$に誘導filtrationの商filtrationを入れて
 となる。五つの既知形式枝以外の被約形式枝の接錐支持も$T_v$に含まれる。
 $T_v$の自由座標は$(s,h)$である。
 特に未知の二次元形式枝があるなら、その被約接錐支持は正確に$T_v$である。
-ここでは$T_v$に沿う未知枝の実在や不在、そこでの全冪零構造を決定していない。
+この局所比較からは上の支持評価を得る。
+全体では定理\ref{thm:central-pbw-support-one-all-reduced-branches}により$M_{\mathrm{red}}=0$である。
+$T_v$に沿う全冪零厚化は、被約枝の尽性とは別に残る。
 \end{corollary}
 \begin{proof}
 系\ref{cor:central-pbw-support-one-reduced-residual-two-planes}により、
@@ -5808,3 +6112,285 @@ $u=0$へ移って$\operatorname{gr}M_{\mathrm{red}}$のそこでの消滅を得�
 二次元枝の接錐は純二次元であり、二平面$T_v$の二次元既約閉部分は
 $T_v$自身なので、最後の主張が従う。
 \end{proof}
+
+\subsection{四既知枝の実交叉とRees交叉}
+
+
+\begin{lemma}[支持数一の四既知枝のスキームとしての交叉]
+\label{lem:central-pbw-support-one-known-branch-incidences}
+支持数一の同変形式横断を
+$R=\Lambda/I$, $\Lambda=k[[z_0,\ldots,z_{18}]]$とし、
+反転枝、二つの中央PBW枝、Ore枝のイデアルを
+$I_B,I_1,I_2,I_4$と書く。
+これらのイデアルと初項は本文の
+命題\ref{prop:central-pbw-support-one-reversible-branch}、
+定理\ref{thm:central-pbw-support-one-pbw-self-intersection}、
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}のものとする。
+第一・第二のPBW実族を$p=1+\nu,q=1-\nu$で表示すると、
+\[
+ \mathcal B\cap\mathcal P_i=V(\nu)\subset\mathcal P_i
+ \qquad(i=1,2)
+\]
+がスキームとして成り立つ。いずれも滑らかな八次元である。
+
+Ore実族の母数を$(a,b,s_{\mathrm O},h_{\mathrm O})$とすると、
+その形式近傍では
+\[
+ \mathcal Q\cap\mathcal P_1=V(b-1),\qquad
+ \mathcal Q\cap\mathcal P_2=V(a+1),\qquad
+ \mathcal Q\cap\mathcal B=V(a+1,b-1)
+\]
+である。最初の二つは滑らかな三次元、最後は滑らかな二次元である。
+また四枝のうち相異なる任意の三枝、または四枝全部の交叉は、
+補題\ref{lem:central-pbw-support-one-common-two-family}の共通二母数族と一致する。
+\end{lemma}
+
+\begin{proof}\leavevmode\par
+\paragraph{PBW実族の両対称性。}
+$f=\operatorname{diag}(-1,-1,-1,1)$,
+$\gamma=I\otimes f\otimes I\otimes f$とする。
+第一表示の$p=q$部分では、独立な平方係数$s_i$の各寄与は、
+$\gamma$を作用させた後、文字$t,x_i,x_i,x_i$の四つの順列の和になる。
+$\beta_i$の寄与も$t,t,t,x_i$の四つの順列の和である。
+従ってこれらは完全対称である。
+交叉項$p=q$の寄与は両反対位置の交換で不変であり、
+対称一次補正は命題\ref{prop:central-pbw-bisymmetric-tangent}の全係数恒等式
+\[
+ -\sum_{i,j}m_{ij}
+ (t\otimes x_i\otimes t\otimes x_j
+  -x_i\otimes t\otimes x_j\otimes t),\qquad m_{ij}=m_{ji}
+\]
+によって両対称である。共通の平方係数を仮定する必要はない。
+
+第二表示を元の点へ戻す写像は
+$\Psi=(I\otimes h\otimes I\otimes h)\pi^{\otimes4}$,
+$h=\operatorname{diag}(1,-1,-1,1)$, $\pi=(0\ 3)$である。
+四文字の各表示で同じ行列$f$を用いれば
+\[
+ fh\pi f=-\pi,\qquad \gamma\Psi\gamma=\pi^{\otimes4}.
+\]
+従って第二表示の$p=q$部分も、元の$\gamma$によって両対称になる。
+支持数一では両対称化可能部分の形式スキームそのものが$\mathcal B$に等しいので、
+両方の実八母数部分は$\mathcal B$に含まれる。
+
+\paragraph{接空間からのスキーム一致。}
+既知の初項表示より
+$T\mathcal B=V(y,d)$であり、
+\[
+ T\mathcal P_1=V(d,\mathbf A,\mathbf C,c_0),\qquad
+ T\mathcal P_2=V(d+8y,\mathbf D,\mathbf A,c_0).
+\]
+従って$T\mathcal B\cap T\mathcal P_i$はともに八次元である。
+実九母数族の横断への微分は単射なので、その$\nu=0$部分は滑らかな八次元形式閉部分である。
+交叉環は埋込次元八で、この正則な八次元商を持つ。
+従って交叉環自体が八次元正則局所環となり、実八母数部分と一致する。
+
+Ore表示を
+\[
+ tu=ut,\quad xu=a ux,\quad xt=b tx,\quad
+ yu=a^{-1}uy,\quad yt=b^{-1}ty,\quad
+ yx=abxy+t^2-s_{\mathrm O}u^2+h_{\mathrm O}ut
+\]
+と書く。$b=1$では第一中心表示の
+$q=\beta_0=1$, $p=-a$, $s_0=s_{\mathrm O}$,
+$h_0=h_{\mathrm O}$、他の補正係数零を与える。
+$a=-1$では$x,y$の符号を変える通常右twist後に$u$が中心となり、
+第二表示の$q=s_0=1$, $p=b$, $\beta_0=s_{\mathrm O}$,
+$h'_0=-h_{\mathrm O}$、他の補正係数零を与える。
+$a=-1,b=1$は既存の実共通二母数族そのものであり、上で示した$p=q$包含により$\mathcal B$にも属する。
+
+一方、$T\mathcal Q=\langle s,h,y,d\rangle$から
+$T\mathcal Q\cap T\mathcal P_i$の次元は三、
+$T\mathcal Q\cap T\mathcal B$の次元は二である。
+上の実三母数・二母数族と埋込次元を比較すれば、同じ正則局所環の議論で全ての交叉の等式を得る。
+相異なる三枝の接空間交叉はいずれも$\langle s,h\rangle$であり、
+既知の共通二母数族を含むので、三重交叉と四重交叉も同様に一致する。
+\end{proof}
+
+\begin{lemma}[既知交叉と拡大Rees環の両立]
+\label{lem:central-pbw-support-one-known-incidence-rees}
+前補題の任意の二枝以上の交叉について、その初期イデアルは各枝の初期イデアルの和に等しい。
+従って、同じ中心に局所化・完備化した拡大Rees空間内でも、
+既知枝のスキーム交叉は上記の実交叉の拡大Rees空間に等しい。
+
+特に$T_v$の一般点で$\mathbb K_v=k(s,h)$を係数体とし、Rees母数を$u$とする。
+$h$は単元なので$Q$の$c_0$微分$2h$で一変数を消去した後、
+四既知枝とその交叉は全て$\mathbb K_v[[u]]$上で形式的に滑らかである。
+その相対次元は次の表の通りである。
+\[
+\begin{array}{c|c}
+ \text{閉部分または交叉}&\text{相対次元}\\\hline
+ B&14\\
+ P_1,P_2&7\\
+ Q&2\\
+ B\cap P_i&6\\
+ Q\cap P_i&1\\
+ \text{他の交叉}&0
+\end{array}
+\]
+最後の行は$B\cap Q$, $P_1\cap P_2$、全ての三重交叉および四重交叉を表す。
+共通零次元交叉の環は$\mathbb K_v[[u]]$である。
+\end{lemma}
+
+\begin{proof}\leavevmode\par
+前補題の全交叉は滑らかで、その接空間は接空間の交叉に等しい。
+さらに各場合で、既知初期イデアルの和はその接空間を定める線型イデアルである。
+例えば
+\[
+ \mathfrak q_{16}+\mathfrak q_9^{(1)}
+  =(y,d,\mathbf A,\mathbf C,c_0),\qquad
+ \mathfrak q_{16}+\mathfrak q_9^{(2)}
+  =(y,d,\mathbf D,\mathbf A,c_0),
+\]
+\[
+ \mathfrak q_9^{(1)}+\mathfrak q_9^{(2)}
+  =\mathfrak q_{16}+\mathfrak q_4
+  =(y,d,\mathbf D,\mathbf A,\mathbf C,c_0).
+\]
+正則な交叉環の随伴graded環はその接空間の対称代数なので、
+各場合で$\operatorname{in}(\sum I_i)=\sum\operatorname{in}(I_i)$を得る。
+
+完成した正則な周囲Rees環を$E$、各既知枝の核を$J_i$、
+実交叉のRees環への核を$J_\cap$と置く。
+自然な全射$E/(\sum J_i)\twoheadrightarrow E/J_\cap$は、
+直前の初項等号により$u=0$で同型である。
+標的では$u$が非零因子であるから、核$K$についてTor完全列から$K/uK=0$を得る。
+$K$は有限生成、$u$は完成環のJacobson根基に属するので、Nakayamaにより$K=0$である。
+これは各枝を別々に直した座標を同一と仮定する議論ではない。
+
+$\mathbb K_v$上の特殊ファイバーでは、反転枝の三式$(y,d,Q)$は
+$c_0$微分$2h$を用いて三つの独立な一次法方程式へ消去できる。
+残る三枝と全交叉の特殊ファイバーは上の線型表示で滑らかである。
+各実Rees環は$u$非零因子で、独立な一次法方程式を持ち上げれば
+TorとNakayamaおよび形式陰関数定理から表示の相対次元を得る。
+係数体は同じ周囲の$s,h$比座標から取っているので、全商写像で共通である。
+\end{proof}
+
+\paragraph{ここで決定していないこと。}
+この交叉表だけでは、四枝の和集合を同時に指定線型配置へ直せることや、
+全ambient環が候補の冪零厚化に等しいことは結論しない。
+前者には四つの実イデアルの同時整合、後者には高次の混合方程式と全冪零部分の決定が別に必要である。
+
+\subsection{四つの既知枝の同時座標化と被約Rees環}
+
+\begin{lemma}[横断な二部分と二つの混合グラフの同時直線化]
+\label{lem:central-pbw-four-branch-straightening}
+$K$を体、$S=K[[u]]$とし、$X$を$S$上相対次元16の形式的に滑らかな
+形式スキームとする。共通切断$Z\simeq\operatorname{Spf}S$を含む
+四つの閉部分$B,P_1,P_2,Q$があり、全てのスキーム交叉も$S$上形式的に滑らかであるとする。
+その相対次元を
+\[
+ \begin{gathered}
+ (\dim_S B,\dim_S P_1,\dim_S P_2,\dim_S Q)=(14,7,7,2),\\
+ \dim_S(B\cap P_i)=6,\qquad\dim_S(Q\cap P_i)=1,\\
+ \text{その他の二重以上の交叉の相対次元}=0
+ \end{gathered}
+\]
+とし、最後の交叉は全て$Z$に等しいとする。
+さらに各交叉の相対接空間が対応する接空間の交叉に等しく、
+接配置が下記の四座標平面の配置と同型であるとする。
+このとき$u$を保つ形式座標
+\[
+ (r,t,\mathbf D,\mathbf C,A,B'),\qquad |\mathbf D|=|\mathbf C|=6
+\]
+を選べ、四つの実イデアルは同時に
+\[
+ I_B=(r,t),\quad I_1=(r,\mathbf C,A,B'),\quad
+ I_2=(t,\mathbf D,A,B'),\quad I_Q=(\mathbf D,\mathbf C,A,B')
+\]
+となる。$B'$は座標名であり、閉部分$B$と区別している。
+$Q$上の二曲線$Q\cap P_i$を座標軸とする$r,t$は、あらかじめ指定してよい。
+\end{lemma}
+\begin{proof}
+全ての座標変更は$S$上で行う。
+まず共通切断を原点とし、$B$と$Q$の滑らかなパラメータ表示を取る。
+両相対接空間は直和で周囲を張るので、二つの表示の和は
+一次部分が可逆な周囲のパラメータ表示を与える。
+形式逆関数定理により$B=(r,t)$、$Q=(\mathbf D,\mathbf C,A,B')$となる。
+このとき$Q$上では、あらかじめ指定した二曲線の座標$r,t$を用いられる。
+
+$B$内の$L_i=B\cap P_i$は、共通切断だけでcleanに交わる二つの滑らかな六次元部分である。
+まず$L_1$を$\mathbf D$平面に直す。
+$L_2$は$\mathbf C$を自由変数とするグラフになるので、
+その$\mathbf D,A,B'$成分を引けば$L_1$を保ったまま$L_2$も$\mathbf C$平面になる。
+これらの座標変更を$r,t$と独立に周囲へ延長すれば、$B,Q$および$Q$上の座標を保つ。
+
+この段階で$P_1$を$(t,\mathbf D)$上のグラフとして
+\[
+ r=f_1(t,\mathbf D),\qquad
+ \mathbf C=g_1(t,\mathbf D),\qquad
+ (A,B')=a_1(t,\mathbf D)
+\]
+と書ける。
+その$B$との交叉と$Q$との交叉が、既にそれぞれ$\mathbf D$平面と$t$軸であるため、
+全ての右辺は$t=0$および$\mathbf D=0$で零となる。
+従って各成分は厳密に$(t)\cap(\mathbf D)=t(\mathbf D)$に属する。
+\[
+ r\longmapsto r-f_1(t,\mathbf D),\quad
+ \mathbf C\longmapsto\mathbf C-g_1(t,\mathbf D),\quad
+ (A,B')\longmapsto(A,B')-a_1(t,\mathbf D)
+\]
+と変更すれば、$P_1$が所要の平面になる。
+この変更は$B$と$Q$を点ごとに保ち、従って両者上の四つの交叉も保つ。
+
+変更後の$P_2$は$(r,\mathbf C)$上のグラフ
+\[
+ t=f_2(r,\mathbf C),\qquad
+ \mathbf D=g_2(r,\mathbf C),\qquad
+ (A,B')=a_2(r,\mathbf C)
+\]
+となる。その接微分は可逆のままであり、同じ交叉条件から全右辺は$r(\mathbf C)$に属する。
+これらのグラフ成分を$t,\mathbf D,A,B'$から引けば$P_2$も直る。
+この最後の変更は$B,Q$を点ごとに保ち、また$P_1$では$r=\mathbf C=0$なので
+$P_1$も点ごとに保つ。
+従って四枝が同時に指定した座標平面となる。
+この構成では、各枝を別々に直した座標を同一視していない。
+\end{proof}
+
+\begin{proposition}[$T_v$の一般点における被約Rees環]
+\label{prop:central-pbw-support-one-vzero-reduced-arrangement}
+$\mathbb K_v=k(s,h)$とし、支持数一の拡大Rees環の$T_v$の一般点での完成を
+$\mathcal C_v$と書く。$h$は可逆である。
+その被約商は、Rees母数$u$を保つ同型
+\[
+ (\mathcal C_v)_{\mathrm{red}}\simeq
+ \frac{\mathbb K_v[[u,r,t,\mathbf D,\mathbf C,A,B]]}
+ {(rD_i,\ tC_j,\ rA,rB,tA,tB)}
+\]
+を持つ。四つの極小素イデアルは、上の補題の$B'$を$B$へ戻した四つの実枝のイデアルである。
+この命題は$\mathcal C_v$自体の冪零厚化を決定しない。
+また、この命題の同型は$u$を保つ環同型であり、残留群作用の同時標準形は主張しない。
+\end{proposition}
+\begin{proof}
+二次式$Q$を初項とする実Schur方程式を拡大Rees環へ移す。
+その$c_0$微分は完成中心で$2h$という単元なので、形式陰関数定理により一変数を消去する。
+周囲は$\mathbb K_v[[u]]$上相対次元16の正則な形式空間である。
+補題\ref{lem:central-pbw-support-one-known-branch-incidences}と
+\ref{lem:central-pbw-support-one-known-incidence-rees}により、
+四つの実枝とその交叉は前補題の全仮定を満たす。
+よって、それらの実イデアルは同時に直線化できる。
+
+定理\ref{thm:central-pbw-support-one-all-reduced-branches}により、元の形式環には
+これら四枝と$\mathcal N$枝以外の極小素は存在しない。
+$\mathcal N$枝の初期イデアルは$h$を含むので、今回の完成ではその枝は零となる。
+被約excellent環$R_{\mathrm{red}}$の拡大Rees環の局所完成は被約である。
+従って$\mathcal C_v$の被約核は正確に四つの実枝の核の交叉であり、
+同時座標化後には
+\[
+ (r,t)\cap(r,\mathbf C,A,B)\cap(t,\mathbf D,A,B)
+       \cap(\mathbf D,\mathbf C,A,B)
+  =(rD_i,tC_j,rA,rB,tA,tB)
+\]
+となる。最後の等式は単項式ごとの所属によって確認できる。
+冪零部分の全イデアルについては、これとは別に高次式による上下の包含が必要である。
+\end{proof}
+
+\paragraph{Ore上の共鳴座標を保つ選択。}
+実Ore表示で$X=(a+1)b$, $Y=b-1$と置くと、
+$a=-1,b=1,ab=-1$は$X=0,Y=0,X-Y=0$である。
+そのRees比座標に定数倍を施して
+$\bar X=X/u$, $\bar Y=Y/u$、
+$r=-4\bar Y/3$, $t=-4\bar X$と取れば、$3r-t=4(\bar X-\bar Y)$となる。
+補題の構成は$Q$を点ごとに保つので、この三つの実共鳴の同定も保てる。
+ただし全周囲で$(3r-t)A,(3r-t)B,rA^2,rB^2$が実イデアルに属することは、
+被約配置の同時直線化だけでは証明されない。

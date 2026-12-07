@@ -21,15 +21,16 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で残る二平面T_vのh非零部分を扱う。
-`sections/central_pbw_components.tex` の `cor:central-pbw-support-one-reduced-residual-vzero` が入口。
-既知形式枝は反転16、中央PBW9/9、Ore4、h=0族4。Ore/Nは別の62次元成分で基点で滑らか。
-hv非零の全Rees模型は(Delta A,Delta B,A²,B²)。h=0,v非零の境界では
-(DA,DB,hA²,hB²)で、s=0も含む。既知二枝の極小素と埋込素(D,A,B)を決定した。
-被約残余M_red=M5/Nil(R)の接錐支持は二平面T_v=V(q5,A,B,v)に含まれる。
-未知2枝があれば被約接錐支持はT_v。Nil(R),M5自体の接錐支持はT30・次元3のままである。
-次はQのc0微分2hで消去し、反転・二PBW・Oreの四つの実核を整合させる。
-残るh=0線、支持数1の全形式環・AS開、支持数0・全target被覆は未解決。
+最初は `sklyanin-pbw-component-boundary` でT_v一般点の全冪零厚化を扱う。
+`sections/central_pbw_components.tex` の `prop:central-pbw-support-one-vzero-reduced-arrangement` が入口。
+支持数1は形式五枝16/9/9/4/4、大域表示四成分74/67/62/62で尽きる。
+残余M5=Nil(R),M_red=0。
+四実枝と交叉を同時に直し、T_v一般点の全被約Rees環は
+(rD_i,tC_j,rA,rB,tA,tB)と決定した。uとOre上の三共鳴座標を保つ。
+六非零Ore重みの一次法加群はr,t、重み±2ではさらにκの巡回加群の直和である。
+hv非零とh=0,v非零の全冪零模型、元Nil(R)の接錐T30・次元3を保持する。
+次は被約配置を保ち、(3r-t)A,(3r-t)B,rA²,rB²の実高次持上げと全nil積を求める。
+残るh=v=0線、全19変数の非被約環・AS開、支持数0・全target被覆は未解決。
 Nの形式・一般点AS、二境界AS、一般Stafford同型は確定。
 一様AS開はStafford原典Theorem0.4の未確認入力付きとして保持する。
 
