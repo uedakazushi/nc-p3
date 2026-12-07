@@ -304,6 +304,73 @@ def verify_five_tangent(mixed):
             'determinant':'-1/3','equality':'All 256 tensor coefficients, before quotienting by orbit.'}
 
 
+def verify_reversal_intersection(mixed):
+    """Check two coefficient functionals on the adjusted opposite swaps."""
+    from verify_central_pbw_bisymmetric import gamma, permute
+
+    a, s, h = sp.symbols("a s h")
+    tensor = ore_tensor(a, -1/a, s, h)
+    base_tensor = gamma(tensor.subs(a, -1))
+    resonance_derivative = gamma(tensor.diff(a).subs(a, -1))
+
+    def read(key):
+        return gamma(sp.Matrix([
+            sp.sympify(mixed[key].get("".join(map(str, word)), "0")).subs(a, -1)
+            for word in base.WORDS
+        ]))
+
+    plus = read("plus_direction")
+    minus = read("minus_direction")
+    correction = read("mixed_correction")
+
+    def act(vector, slot, target, source):
+        result = sp.zeros(256, 1)
+        for word, coefficient in zip(base.WORDS, vector):
+            if word[slot] == source:
+                new_word = word[:slot] + (target,) + word[slot+1:]
+                result[base.INDEX[new_word]] += coefficient
+        return result
+
+    swap02, swap13 = (2, 1, 0, 3), (0, 3, 2, 1)
+
+    def anti(vector, swap):
+        return matrix_factor(vector - permute(vector, swap))
+
+    assert anti(base_tensor, swap02).is_zero_matrix
+    assert anti(base_tensor, swap13).is_zero_matrix
+    assert anti(plus, swap13).is_zero_matrix
+    assert anti(minus, swap13).is_zero_matrix
+    assert anti(plus+h*act(base_tensor, 0, 1, 2), swap02).is_zero_matrix
+    assert anti(minus+h*act(base_tensor, 0, 2, 1), swap02).is_zero_matrix
+    normalized02 = correction + h*act(minus, 0, 1, 2) + h*act(plus, 0, 2, 1)
+
+    def difference(vector, first, second):
+        return sp.factor(vector[base.INDEX[first]] - vector[base.INDEX[second]])
+
+    checks = [
+        (0, swap02, (1, 0, 3, 2), (1, 2, 3, 0), normalized02, 0, -h**2),
+        (1, swap13, (1, 0, 2, 3), (2, 0, 1, 3), correction, 4, 2*h**2),
+    ]
+    squarefree = sp.Matrix.hstack(*(cyclic(word) for word in [
+        (0, 1, 2, 3), (0, 1, 3, 2), (0, 2, 1, 3),
+        (0, 2, 3, 1), (0, 3, 1, 2), (0, 3, 2, 1),
+    ]))
+    y = gamma(squarefree * sp.Matrix([-1, 1, 1, -1, -1, 1]))
+    d = gamma(squarefree * sp.Matrix([1, 2, -1, -2, 1, -1])/4)
+    for index, (slot, swap, first, second, vector, derivative, obstruction) in enumerate(checks):
+        assert [difference(anti(direction, swap), first, second) for direction in (y, d)] == [
+            [-4, 1], [-4, -2],
+        ][index]
+        for target in range(4):
+            for source in range(4):
+                assert difference(anti(act(base_tensor, slot, target, source), swap),
+                                  first, second) == 0
+        assert difference(anti(resonance_derivative, swap), first, second) == derivative
+        assert difference(anti(vector, swap), first, second) == obstruction
+    return {"swap02": {"resonance": 0, "mixed": "-h**2"},
+            "swap13": {"resonance": 4, "mixed": "2*h**2"}}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path)
@@ -312,8 +379,9 @@ def main():
     minus=analyze_relative(-2)
     mixed=analyze_mixed()
     tangent=verify_five_tangent(mixed)
+    reversal=verify_reversal_intersection(mixed)
     result={'status':'PASS','relative_plus':plus,'relative_minus':minus,
-            'mixed_nil_family':mixed,'five_tangent':tangent,
+            'mixed_nil_family':mixed,'five_tangent':tangent,'reversal_intersection':reversal,
             'scope':'Finite exact tensor/Jacobian/nilpotent-family certificate. Formal quotient and generic Rees-ring conclusions are proved in the manuscript.'}
     if args.output:args.output.write_text(json.dumps(result,indent=2)+'\n')
     keys=['weight','word_dimension','equation_dimension','orbit_dimension','normal_dimension',
@@ -324,7 +392,7 @@ def main():
                     'weight_zero_linear_rank','weight_zero_cokernel_dimension','mixed_obstruction_entries',
                     'full_200_mixed_equations_vanish','coefficient_common_denominator',
                     'denominator_value_at_a_minus_one','coefficient_torus_homogeneity_checked']},
-             'five_tangent':tangent,'scope':result['scope']}
+             'five_tangent':tangent,'reversal_intersection':reversal,'scope':result['scope']}
     print(json.dumps(summary,separators=(',',':')))
 
 
