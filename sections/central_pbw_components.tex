@@ -9608,3 +9608,62 @@ $M_+$ または $M_-$ が零なら、$d=\mp1$ と $p=q=\mp e$ が必要である
 Kempf--Ness の判定と有限生成定義体を経由した移送により、
 任意の標数零代数閉体上で半安定部分の軌道は閉じている。
 \end{proof}
+
+\begin{theorem}[等係数純平方族の対向階数と等対母数枝]
+\label{thm:central-pbw-support-zero-pure-square-opposite-rank}
+等係数純平方族の対向切断階数は
+\[
+ 2+2\bigl(1+\mathbf 1_{h^4\ne1}\bigr)+2\mathbf 1_{p\ne q}
+\]
+である。特に対角曲線上の正則窓と同型な窓は、この母数面では
+$p=q$ または $h^4=1$ を満たす。
+さらに $p=q=r$ の全母数について、対応する窓は以下の母数 $H$ の
+対角純平方窓と同型である。
+\[
+\begin{array}{c|cccc}
+ r&1&-1&h^2&-h^2\\\hline
+ H&h&-h&h^{-1}&-h^{-1}
+\end{array}
+\]
+後二列は $h\ne0$ でのみ現れる。従って $p=q$ の範囲の
+全次数 AS 正則性と相互の添字保持同型は対角曲線の分類に従う。
+\end{theorem}
+\begin{proof}
+対向切断を $(0,2)\mid(1,3)$ の順序で取る。
+行列は三つのブロックに分離する。文字対 $01,10,23,32$ および
+$02,13,20,31$ の二ブロックは、重複した行と列をそれぞれ除くと
+$\bigl(\begin{smallmatrix}d&1\\1&d\end{smallmatrix}\bigr)$ になる。
+従ってそれぞれの階数は $1+\mathbf 1_{h^4\ne1}$ である。
+残る八次ブロックでは、$(00,33),(12,21),(03,30),(11,22)$ の
+四組ごとに和と差を取る。和と差の交差ブロックは零である。
+和の側は共通倍率を除き
+\[
+ \begin{pmatrix}0&B\\B^{\mathrm t}&0\end{pmatrix},
+ \qquad B=\begin{pmatrix}2h&2e\\p+q&2h\end{pmatrix}.
+\]
+$E(p+q)=2$ と $e=h^2E$ により $\det B=0$ で、
+$p+q\ne0$ なのでこの側は階数2である。
+差の側では $(12,21)$ と $(03,30)$ の差を結ぶ
+二係数 $\pm(p-q)$ 以外は零である。
+各行列成分は
+\path{computations/verify_central_pbw_support_zero_pure_square_family.py}
+で検算する。これで階数公式と同型の必要条件を得る。
+
+$p=q=r$ なら $E=r^{-1}$ で、
+母数式は $(r^2-1)(r^2-h^4)=0$ になる。
+文字に対して $S=\operatorname{diag}(1,-1,-1,1)$ と
+$P=(0\ 3)(1\ 2)$ を取る。位置1と3にだけ同じ変換を掛ける。
+$r=-1$ では $S$、$r=h^2$ では $P$、$r=-h^2$ では $SP$ を選ぶと、
+六軌道上の新しい係数はそれぞれ
+\[
+ (h,-h^2,-h^2,-1,-1,-1),\quad
+ (h,1,1,h^2,h^2,h^2),\quad
+ (h,-1,-1,-h^2,-h^2,-h^2)
+\]
+となる。台と係数は同じスクリプトで全語を比較する。
+第四係数を1に規格化すると、それぞれ $H=-h,h^{-1},-h^{-1}$ の
+対角窓である。$r=1$ は既に対角窓である。
+定理\ref{thm:central-pbw-support-zero-pure-square-diagonal-as}と
+定理\ref{thm:central-pbw-support-zero-pure-square-diagonal-full-classification}
+を適用して最後の主張を得る。
+\end{proof}

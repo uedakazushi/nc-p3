@@ -39,9 +39,50 @@ def check_balanced_support():
                         for letter in range(4)}) == 1
 
 
+def check_opposite_cut(h, d, e, p, q):
+    weights = (h, d, e, 1, p, q)
+    matrix = sp.zeros(16)
+    classes = word_classes()
+    for (a, b, c, f), label in classes.items():
+        matrix[4*a+c, 4*b+f] = weights[label]
+    even = [0, 15, 6, 9, 3, 12, 5, 10]
+    odd = ([1, 4, 11, 14], [2, 8, 7, 13])
+    for group in [even, *odd]:
+        complement = sorted(set(range(16)) - set(group))
+        assert matrix[group, complement].is_zero_matrix
+    duplicate_block = sp.Matrix([[d, d, 1, 1], [d, d, 1, 1],
+                                 [1, 1, d, d], [1, 1, d, d]])
+    for group in odd:
+        assert matrix[group, group] == duplicate_block
+    identity = sp.eye(16)
+    pairs = list(zip(even[::2], even[1::2]))
+    basis = sp.Matrix.hstack(*[identity[:, a] + sign*identity[:, b]
+                              for sign in (1, -1) for a, b in pairs])
+    block = sp.Matrix([[2*h, 2*e], [p+q, 2*h]])
+    even_sum = sp.BlockMatrix([[sp.zeros(2), block], [block.T, sp.zeros(2)]]).as_explicit()
+    even_difference = sp.zeros(4)
+    even_difference[1, 2], even_difference[2, 1] = q-p, p-q
+    assert basis.T * matrix * basis / 2 == sp.diag(even_sum, even_difference)
+
+    identity_letters = (0, 1, 2, 3)
+    paired_letters = (3, 2, 1, 0)
+    identity_signs = (1, 1, 1, 1)
+    signs = (1, -1, -1, 1)
+    for r, permutation, diagonal, expected in (
+        (-1, identity_letters, signs, (h, -h*h, -h*h, -1, -1, -1)),
+        (h*h, paired_letters, identity_signs, (h, 1, 1, h*h, h*h, h*h)),
+        (-h*h, paired_letters, signs, (h, -1, -1, -h*h, -h*h, -h*h)),
+    ):
+        coefficients = (h, h*h, h*h/r, 1, r, r)
+        image = {(a, permutation[b], c, permutation[f]): diagonal[b]*diagonal[f]*coefficients[label]
+                 for (a, b, c, f), label in classes.items()}
+        assert image == {word: expected[label] for word, label in classes.items()}
+
+
 def compute():
     check_balanced_support()
     h, d, e, p, q = sp.symbols("h d e p q")
+    check_opposite_cut(h, d, e, p, q)
     values = (h, d, e, 1, p, q)
     coefficients = {word: values[index] for word, index in word_classes().items()}
     vector = sp.Matrix([coefficients.get(word, 0) for word in base.WORDS])
