@@ -110,11 +110,35 @@ def compute():
         assert at_crossing[14, :].is_zero_matrix
         assert at_crossing.rank() == 14
         assert set(expected).issubset(witness_rows)
+        # Keep the product of the two squares' coordinates while killing
+        # their individual squares. This tests the degree-six nilradical square.
+        square_group = groups[first] if omitted in groups[first] else groups[second]
+        square_variables = [x[index] for index in square_group if index != omitted]
+
+        def reduce_squares(expression):
+            polynomial = sp.Poly(expression, *square_variables)
+            return sp.expand(sum(
+                coefficient * sp.prod(variable**exponent
+                                      for variable, exponent in zip(square_variables, exponents))
+                for exponents, coefficient in polynomial.terms()
+                if max(exponents) <= 1
+            ))
+
+        assert all(sp.denom(entry).is_number for entry in correction)
+        lifts[-1] += frame[:, pivot_columns] * correction
+        lifts = [vector.applyfunc(reduce_squares) for vector in lifts]
+        lifts.append(normal_lift(schur_coefficient(cuts, lifts, reduce_squares)))
+        quintic = (cokernel * schur_coefficient(cuts, lifts, reduce_squares)).applyfunc(reduce_squares)
+        correction = (-inverse * quintic[pivot_rows, :]).applyfunc(sp.cancel)
+        assert all(sp.denom(entry).is_number for entry in correction)
+        lifts[-1] += frame[:, pivot_columns] * correction.applyfunc(reduce_squares)
+        normal_lift(schur_coefficient(cuts, lifts, reduce_squares))
+
         key = (first, second)
         assert pair_witnesses.get(key, set()).isdisjoint(expected)
         pair_witnesses.setdefault(key, set()).update(expected)
     assert all(len(witnesses) == 4 for witnesses in pair_witnesses.values())
-    print("All six dimension-six generic directions lift through cubic but are obstructed at quartic order.")
+    print("Quartic obstruction and lifts through degree five modulo the two coordinate squares verified.")
 
 
 if __name__ == "__main__":
