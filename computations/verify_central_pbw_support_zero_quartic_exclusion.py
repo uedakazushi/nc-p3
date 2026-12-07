@@ -1,9 +1,11 @@
 """Check the generic quartic obstruction on the six dimension-six candidates."""
 
+from itertools import combinations_with_replacement
+
 import sympy as sp
 
 from verify_central_pbw_support_zero_cubic import blocks, schur_coefficient
-from verify_central_pbw_support_zero_obstructions import slice_data
+from verify_central_pbw_support_zero_obstructions import quadratic_columns, slice_data
 
 
 def compute():
@@ -35,6 +37,18 @@ def compute():
         (2, 4, 11, {0: -3*x[0]*x[10]**2*x[6]/4, 4: 3*x[0]*x[12]**2*x[6]/4}),
     ]
     witness_rows = (0, 4, 11, 22)
+    pairs = list(combinations_with_replacement(range(21), 2))
+    first_cut, second_cut = [quadratic_columns(cut, basis, pairs) for cut in cuts]
+    quadratic = cokernel * first_cut.col_join(second_cut)
+    assert quadratic[list(witness_rows), :].is_zero_matrix
+    assert quadratic.rank() == 19
+    quartics = {
+        0: -6*x[0]*(x[1]**2*x[18] - x[14]**2*x[5] + x[10]**2*x[6]),
+        4: 6*x[0]*(-x[17]**2*x[4] + x[2]**2*x[15] + x[12]**2*x[6]),
+        11: 6*x[0]*(x[20]**2*x[4] - x[19]**2*x[5] - x[3]**2*x[11]),
+        22: 6*x[0]*(x[9]**2*x[18] - x[7]**2*x[15] + x[8]**2*x[11]),
+    }
+
     pair_witnesses = {}
     mixed_pairs = {(0, 5): (4, 18), (1, 3): (5, 15), (2, 4): (6, 11)}
     axis = sp.eye(23)[:, 14]
@@ -50,6 +64,10 @@ def compute():
         for index in groups[first] + groups[second]:
             if index != omitted:
                 coefficients[index] = x[index]
+        restrictions = {row: sp.expand(polynomial.subs(dict(zip(x, coefficients)),
+                                                       simultaneous=True))
+                        for row, polynomial in quartics.items()}
+        assert {row: value for row, value in restrictions.items() if value} == expected, (first, second, omitted, restrictions, expected)
         direction = frame * coefficients
         first_blocks = [blocks(cut, direction) for cut in cuts]
 
