@@ -21,15 +21,16 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で支持数1の残余四平面 h=0 を扱う。
-`sections/central_pbw_components.tex` の `prop:central-pbw-support-one-quartic-cone-cut` を入口とする。
-二つの中央PBW形式枝9/9・交叉2に加え、実Ore四族が独立した62次元大域成分を与える。
-Ore成分は基点で滑らかであり、中央PBW成分とOre成分はそれぞれ成分内のAS・周期1開近傍を持つ。
-五次元二次候補の三次障害は消えるが、四次に A²hv、B²hv が残る。
-全初期理想は二次障害理想より真に大きく、未知形式枝・冪零支持の横断次元は4以下である。
-固定graded根とH重みを保つpotentialを使い、h=0の全方向を実現する族と全AS性を別々に調べる。
-有限Frobenius条件や次数別の形式変形を、一様Zariski開の全AS性と同一視しない。
-支持数1の全形式環・交叉内の隠れた枝・冪零構造、支持数0、全target被覆は未解決である。
+最初は `sklyanin-pbw-component-boundary` で支持数1の二つの残余三平面を扱う。
+`sections/central_pbw_components.tex` の `cor:central-pbw-support-one-residual-three-support` を入口とする。
+既知の形式枝は反転16、中央PBWの9/9、Ore4、h=0族4の五つである。
+h=0実族は独立62次元成分Nを与え、Nの基点での全完成は滑らかな一枝である。
+Ore成分とNの一般安定群次元は1と0で、相異なる成分である。
+未知形式枝・残余加群M5・冪零支持の接錐は V(q5,v,h) と V(q5,A,B) に入り、次元は3以下である。
+Nの形式・一般点AS、n=0またはsAB=0の全点ASは確定。
+Stafford S∞との一般点同型は検算済み、原典Theorem0.4は未確認。
+一様AS開への接続は研究ノートの条件付き記述を参照し、無条件の結果として使わない。
+支持数1の全形式環・低次元の隠れた枝・冪零構造、支持数0、全target被覆は未解決である。
 
 ## 並行する研究と次の段階
 

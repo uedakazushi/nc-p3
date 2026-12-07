@@ -772,7 +772,7 @@
     {
       "id": "SUPPORT-ONE-QUARTIC-CONE-CUT",
       "status": "proof_written",
-      "statement": "For the whole support-one transverse ring R, the quadratic ideal J2 is strictly smaller than in(I). Inside T5 its full tangent cone is contained set-theoretically in {h=0} union {v=0} union {A=B=0}; on the vA and vB opens h vanishes scheme-theoretically. The proof uses the u-nonzerodivisor in the completed extended Rees ring, the invertible normal Jacobian and the choice-independent primitive quartic. All additional formal minimal branches beyond the reversible, two central-PBW and Ore branches have dimension at most4. The residual module M4 and the nilpotent support have dimension at most4. The h=0 four-plane, possible smaller hidden branches, full reducedness and full ambient ring remain unresolved by this result.",
+      "statement": "For the whole support-one transverse ring R, the quadratic ideal J2 is strictly smaller than in(I). Inside T5 its full tangent cone is contained set-theoretically in {h=0} union {v=0} union {A=B=0}; on the vA and vB opens h vanishes scheme-theoretically. The proof uses the u-nonzerodivisor in the completed extended Rees ring, the invertible normal Jacobian and the choice-independent primitive quartic. All additional formal minimal branches beyond the reversible, two central-PBW and Ore branches have dimension at most4. The residual module M4 and the nilpotent support have dimension at most4. The h=0 four-plane and improved residual bound are treated in SUPPORT-ONE-HZERO-COMPONENT and SUPPORT-ONE-HZERO-RESIDUAL-SUPPORT. Lower-dimensional hidden branches, full reducedness and the full ambient ring remain unresolved.",
       "proof": "sections/central_pbw_components.tex:lem:reduced-linear-cone-order-one-arc; prop:central-pbw-support-one-quartic-cone-cut",
       "dependencies": [
         "SUPPORT-ONE-QUARTIC-OBSTRUCTION",
@@ -784,6 +784,77 @@
       "dependency_review": {
         "date": "2026-12-07",
         "scope": "Main and independent agents read the full Rees proof: coefficient field and unramified order-one arc, flat completion preserving u, N in(u) improved to N in(u^2), division by u^2, special-fiber cone cut and good-filtration residual support. Stacks00MB primary text checked. No absence of lower-dimensional hidden branches or nilpotents is inferred."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-HZERO-COMPONENT",
+      "status": "proof_written",
+      "statement": "The hypersurface (1-m^2)(m^2-sAB)+m^2*n^2=0, based at (s,A,B,m,n)=(0,0,0,-1,0), carries an explicit cyclic potential and a fixed indexed change to the support-one base. On a finite Frobenius open all three flattenings have rank6. Its transverse derivative is exactly (z0,z5,z6,-(y+4d)/3); the smooth4 formal image IH is minimal and generically reduced in the full ring, with initial ideal q5+(h). The G-saturation closure N is a distinct projective62-dimensional irreducible component, smooth at the base with unique completed branch k[[s,A,B,n,t1,...,t58]]. Generic stabilizer dimension is0, orbit dimension60 and orbit codimension2, versus1,59,3 for the other62-dimensional Ore component. The family is relatively Koszul/AS and degreewise free over every local Artin base change through the base, and AS at the geometric generic point. This alone does not prove a single Zariski AS neighborhood.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-hzero-family; thm:central-pbw-support-one-hzero-branch; thm:central-pbw-support-one-hzero-global-component; thm:central-pbw-support-one-hzero-smooth-component; cor:central-pbw-support-one-two-sixty-two-components",
+      "dependencies": [
+        "SUPPORT-ONE-QUARTIC-CONE-CUT",
+        "SUPPORT-ONE-ORE-COMPONENT",
+        "SUPPORT-ONE-HZERO-RESIDUAL-SUPPORT",
+        "sections/clifford_rank_slice.tex:lem:dual-artin-flatness"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_support_one_hzero_family.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent workers review finite Frobenius conditions, fixed indexed change (not a generic graded automorphism), local Artin bar cancellation, exact transverse frame, Rees/DVR minimality, global dimension and stabilizer, and residual-three exclusion for unique smooth completion. Main reexecutes the exact verifier and separately matches all256 coefficients of each of its four derivatives to the retained19-variable certificate. No whole-ambient or single-open AS conclusion assumed."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-HZERO-RESIDUAL-SUPPORT",
+      "status": "proof_written",
+      "statement": "For M5=(IB intersect I1 intersect I2 intersect I4 intersect IH)/I with induced good filtration, Supp gr(M5) is contained in V(q5,v,h) union V(q5,A,B), two linear3-planes. On T40=V(q5,v), the actual extended Rees local ring equals that of the reversible branch at every point with h nonzero and (A,B) nonzero. After two normal eliminations the reversible kernel is (Y), Y=y mod u. Dividing twelve actual equations by Y only in the ambient regular ring gives an auxiliary quotient where the primitive quartic quotient is u^2 times a unit. Returning the identity to the actual Rees ideal and using u nonzerodivisor forces Y=0. Every unknown minimal branch and residual/nilpotent support has transverse dimension at most3. Their absence and the whole ambient ring remain unresolved.",
+      "proof": "sections/central_pbw_components.tex:cor:central-pbw-support-one-hzero-residual-support; prop:central-pbw-support-one-contact-four-rees; cor:central-pbw-support-one-residual-three-support",
+      "dependencies": [
+        "SUPPORT-ONE-QUARTIC-OBSTRUCTION",
+        "SUPPORT-ONE-QUARTIC-CONE-CUT",
+        "SUPPORT-ONE-PBW-QUADRATIC-OBSTRUCTION",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-one-hzero-branch"
+      ],
+      "verification": [],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent worker read the uniform proof over k[s,h,A,B,(hA)^-1], ambient completion, Tor/Nakayama kernel, divided equations used only in an auxiliary quotient, normal minor2hA(4y)^6(12y)^6, u^0/u^1 coefficient contraction, return of u^2Y to the actual Rees ideal, and faithful local descent only at the completion center. No new finite numerical computation; exact quartic input retained."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-HZERO-STAFFORD-COMPARISON",
+      "status": "exact_computation",
+      "statement": "After finite normalization A=B=1 and s=K=r^2, the geometric generic h=0 family is graded-isomorphic to Stafford S_infinity, defined by four Sklyanin relations and two central quadrics in Davies equations(4.0.1),(5.0.1),(6.1.3). A dominant rational map m=(LM+1)/(LM-1), n=4LM/((L+M)(LM-1)), r=(L-M)(LM+1)/((L+M)(LM-1)), its explicit inverse and an invertible4-by4 generator change give alpha=-L^2, beta=M^2, gamma=(L^2-M^2)/(1-L^2M^2). The six relation spaces agree exactly and both ranks6 are checked. Original Stafford AS regularity is not a verified input of this comparison; novelty is unconfirmed.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-stafford",
+      "dependencies": [
+        "SUPPORT-ONE-HZERO-COMPONENT",
+        "DaviesCocycleThesis"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_support_one_hzero_stafford.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main reads Davies primary thesis definitions and reruns the exact96-coefficient comparison, rational inverse, parameter Jacobian and rank minors. Independent worker executes the same verifier with identical JSON. This is Stafford S_infinity, not the ordinary six-mixed-relation Sklyanin presentation. Original Stafford Theorem0.4 remains unverified."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-HZERO-AS-BOUNDARY",
+      "status": "proof_written",
+      "statement": "On the finite Frobenius h=0 coefficient open with m-1 and m^2-sAB units, every geometric point with n=0 or K=sAB=0 is standard14641 quadratic Koszul bilateral AS-regular. For n=0, m=-1 and the ordinary graded automorphism diag(-1,1,1,-1) gives a symmetric-relation twist whose finite dual is a quadratic complete intersection. For K=0, q=-(m+n) gives iterated Ore presentations on s=0 and A=0; reflection covers B=0. The known Liu-Wang-Wu Ore theorem gives AS. A connection to a single AS open is recorded conditionally in the notes, pending primary verification of the stated Stafford input.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-hzero-boundary-as; research/notes/graded_image_fibers.tex:rem:central-pbw-support-one-hzero-as-dependency",
+      "dependencies": [
+        "SUPPORT-ONE-HZERO-COMPONENT",
+        "LiuWangWuOre",
+        "sections/clifford_rank_slice.tex:thm:symmetric-frobenius-chart"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_support_one_hzero_boundary_as.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent worker review n=0 twist and dual complete intersection, all K=0 strata, two Ore presentations and known AS input. Both execute6 automorphism checks,6 derivation checks,2 cubic overlaps and2 invertible relation changes with identical JSON. The conditional finite-cover AS-open connection is checked as an implication only."
       }
     }
   ]

@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v79
+# 依存・一次文献・証明位置 — 2026-12-07 / v80
 
 
 ## 二後続の現行依存
@@ -590,4 +590,15 @@ Ore四族の全AS入力は Liu–Wang–Wu, *Twisted Calabi–Yau property of Or
 
 中央PBW成分の正規化・成分内AS開では、Stacks [Lemma29.55.5, Tag035Q](https://stacks.math.columbia.edu/tag/035Q)の普遍性、[Lemma29.55.11, Tag035S](https://stacks.math.columbia.edu/tag/035S)の有限性と上記0C23を用いる。2026-12-07に本文を確認し、有限正規化の完備化との比較は共通分母を用いて本文で説明する。二つの滑らかな正規化点を実AS族のetale像で覆い、有限射の閉性で基点近傍へ降下する。周囲全体のAS開を主張するものではない。
 
-四次の再現は `verify_central_pbw_support_one_obstructions.py --output PATH` の現行証明書を `verify_central_pbw_support_one_quartic_obstruction.py --certificate PATH` に渡す。新検算は全19方向の二次像17列と五変数の三次・四次を再計算し、主担当と独立実行の出力が一致した。全二次計算は直前の再実行結果を保持する。三次消滅から四次値の補正独立性へ移る論証、Rees環での法変数の二次消去・非零因子による除算は本文で別に点検した。残余h=0四平面と隠れた低次元枝・冪零構造・全環は未決である。
+四次の再現は `verify_central_pbw_support_one_obstructions.py --output PATH` の現行証明書を `verify_central_pbw_support_one_quartic_obstruction.py --certificate PATH` に渡す。新検算は全19方向の二次像17列と五変数の三次・四次を再計算し、主担当と独立実行の出力が一致した。全二次計算は直前の再実行結果を保持する。三次消滅から四次値の補正独立性へ移る論証、Rees環での法変数の二次消去・非零因子による除算は本文で別に点検した。残余h=0四平面の実現と支持次元上界3は次項で扱う。隠れた低次元枝・冪零構造・全環は未決である。
+
+
+## 支持数1のh=0成分とStafford比較
+
+Andrew Phillip Davies, *Cocycle twists of algebras*, Ph.D. thesis, University of Manchester, 2014, [大学公開一次PDF](https://pure.manchester.ac.uk/ws/portalfiles/portal/54553770/FULL_TEXT.PDF)。2026-12-07に表題頁と、式(4.0.1),(4.0.2)（印刷p.89）、式(5.0.1)（p.115）、式(6.1.3)（pp.140–141）、Theorem6.1.10とその証明（pp.142–143）を主担当が確認した。S∞の定義は四つのSklyanin関係と二つの中心二次式であり、通常の四次元Sklyaninの六混合関係と混同しない。`prop:central-pbw-support-one-stafford` はこの定義へ明示的な可逆基底変更で直接比較し、全係数と双方のrank6を独立に検算する。原典AS定理はこの同型証明に不要である。
+
+J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans. Amer. Math. Soc. 341(2) (1994), 895–916, [DOI:10.1090/S0002-9947-1994-1148046-4](https://doi.org/10.1090/S0002-9947-1994-1148046-4)。書誌はCrossrefで照合したが、出版社PDFは403で原典本文を取得できていない。Daviesが引用するTheorem0.4の仮定・結論を一次確認済みとして採用しない。研究ノート `rem:central-pbw-support-one-hzero-as-dependency` は、明記したAS入力を追加仮定したときに有限被覆と直接境界ASを使って単一AS開へ移る条件付きの論証である。
+
+有限Frobenius族の全Artin基底変更・形式基底での相対Koszul/AS性と幾何学的一般点ASは、既存 `lem:dual-artin-flatness` の内部次数別bar消去を再点検して得る。一様Zariski AS開性をこの論法だけで結論しない。n=0の対称双対完全交叉とsAB=0の反復Ore表示は本文で直接証明し、後者のAS入力は上記Liu–Wang–Wuの確認済み定理である。
+
+新成分Nの基点での全完成の正則性には、実際の反転枝核のTor/Nakayamaによる主イデアル化、補助商での十四法変数の消去、四次障害を元のReesイデアルへ戻す恒等式、uの非零因子性を使う。非局所完備化を全域で忠実とせず、完成中心の各局所環で降下する。残余支持は V(q5,v,h) と V(q5,A,B) の二つの三平面へ入るが、その全構造や周囲全体の被約性は未確定である。これら具体的同定・局所分類の新規性は未確認。

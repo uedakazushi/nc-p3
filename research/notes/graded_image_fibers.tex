@@ -502,13 +502,98 @@ $T_5$上で$(s,h,A,B,v)=(z_0,z_{12},z_5,z_6,y)$、$d=4v$とする。
  T_5\cap\bigl(\{h=0\}\cup\{v=0\}\cup\{A=B=0\}\bigr)
 \]
 へ制限する。従って$J_2\subsetneq\operatorname{in}(I)$であり、未知枝・残余加群・冪零支持は全て次元4以下となる。
-$h=0$四平面の全次数AS実現、交叉に隠れた低次元枝・冪零構造、周囲全体の全形式環はまだ決まっていない。
-支持数0の軌道法接次元21・安定群Lie次元3と、全通過成分の問題も残る。
+この四次元上界を、以下の実族と実Rees方程式でさらに改善する。
+支持数0の軌道法接次元21・安定群Lie次元3と、全通過成分の問題は別に残る。
 
 再現は\path{research/guides/commands.json}の支持数1検算を使う。
 四次検算には、\path{computations/verify_central_pbw_support_one_obstructions.py}の
 \texttt{--output}で生成した現行証明書を\texttt{--certificate}で渡す。
 Ore・四次の小検算は有限恒等式の確認であり、AS性・全形式枝・正規化・Rees環の証明は現行本文を参照する。
+
+\paragraph{$h=0$の実族、二つの62次元成分と残余三平面。}
+係数域
+\[
+ \Theta:\quad(1-m^2)(m^2-sAB)+m^2n^2=0,
+ \qquad(s,A,B,m,n)=(0,0,0,-1,0)
+\]
+上のcyclic potentialは、有限Frobenius開部分で実際の標準四窓を与える。
+固定したindexed基底変更で支持数1の基点へ戻り、微分は
+$(z_0,z_5,z_6,-(y+4d)/3)$となる。
+主原稿の\path{prop:central-pbw-support-one-hzero-family}と
+\path{thm:central-pbw-support-one-hzero-branch}に、全係数・有限双対・極小性の証明を置く。
+この固定変更を一般母数上の通常のgraded自己同型と扱わない。
+
+$G$飽和閉包$\mathcal N$は62次元の既約成分で、基点での全完成は
+\[
+ k[[s,A,B,n,t_1,\ldots,t_{58}]]
+\]
+となる。Ore成分も62次元だが、一般安定群次元はOreで1、$\mathcal N$で0、
+一般軌道の成分内余次元はそれぞれ3と2であり、別の成分である。
+\path{thm:central-pbw-support-one-hzero-smooth-component}は
+追加の四次元枝を除いてからこの全完成を同定している。
+
+残余加群$M_5$は五つの既知枝の交叉イデアルを全体の理想で割ったものである。
+\path{prop:central-pbw-support-one-contact-four-rees}では、
+反転枝の実際の核を$(Y)$、$Y\equiv y\pmod u$とする。
+十二式を$Y$で割った補助商で$u^2$倍の単元を得てから、元のReesイデアルへ戻す。
+実Rees環では$u$が非零因子なので、$Y=0$が従う。
+補助商の式を実Rees商の式と同一視する必要はない。
+この一様消去によって
+\[
+ \operatorname{Supp}\operatorname{gr}M_5
+ \subseteq V(\mathfrak q_5,v,h)\cup V(\mathfrak q_5,A,B)
+\]
+となり、未知枝・冪零支持の次元は3以下に下がる。
+前者は反転枝と$\mathcal N$枝に、後者はOre枝に接する方向であり、
+既知枝の一般点の被約性だけで隠れた小枝を排除してはいけない。
+次の計算は各三平面上で実核を保って行い、全環・冪零不在は別に確認する。
+
+\path{prop:central-pbw-support-one-stafford}は一般点をStafford $S_\infty$へ同定する。
+通常の四次元Sklyaninの六混合関係ではなく、四混合関係と二中心二次式の表示である。
+\path{prop:central-pbw-support-one-hzero-boundary-as}は$n=0$と$sAB=0$の全点を
+それぞれ対称双対完全交叉と反復Ore表示で直接ASと証明する。
+全Artin基底変更での相対AS・幾何学的一般点AS・これら境界の全点ASは確定している。
+一つのZariski AS開部分を得るために残る原典入力は次のとおりである。
+
+\paragraph{一様AS開部分へ残る文献依存。}
+\label{rem:central-pbw-support-one-hzero-as-dependency}
+追加入力として、
+\[
+ \alpha+\beta+\gamma+\alpha\beta\gamma=0,
+ \qquad\{\alpha,\beta,\gamma\}\cap\{0,1,-1\}=\varnothing
+\]
+を満たす本文で引用したDavies表示の$S_\infty$が標準quadratic Koszul左右AS正則であると仮定すれば、
+基点を含む単一のZariski開部分で全ファイバーが標準ASとなる。
+この追加入力はDaviesの記載するStaffordの正則性定理に対応するが、
+その原典本文の一次照合は未了であり、ここでは条件付きの接続としてのみ記す。
+
+実際、有限被覆$r^2=K$上で
+\[
+ \lambda=\frac{m+n+r/m}{1+r},\qquad
+ \mu=\frac{m+n-r/m}{1-r},\qquad
+ L=\frac{\lambda+1}{\lambda-1},\qquad
+ M=\frac{\mu+1}{\mu-1}
+\]
+と置く。基点では$r=0$, $\lambda=\mu=-1$, $L=M=0$である。
+従って$\alpha=-L^2$, $\beta=M^2$,
+$\gamma=(L^2-M^2)/(1-L^2M^2)$は基点の逆像の近傍で正則であり、全て零に特殊化する。
+有限射が閉であることから、分母の零点および
+$\alpha,\beta,\gamma\in\{1,-1\}$の像を除いた基点のZariski開近傍を取れる。
+
+$nK\ne0$では
+\[
+ L=\frac{(m+1)(m+r)}{mn},\quad
+ M=\frac{(m+1)(m-r)}{mn},\quad
+ L+M=\frac{2(m+1)}n,\quad
+ L-M=\frac{2r(m+1)}{mn}
+\]
+である。$m^2-K$と$m-1$を可逆としてあるので、係数方程式から
+これら四つは非零となり、$\alpha\beta\gamma\ne0$が従う。
+また$LM+1=2m/(m-1)\ne0$なので、
+本文の\path{prop:central-pbw-support-one-stafford}の基底変換も定義される。
+よって$nK\ne0$は追加入力で、残る$n=0$または$K=0$は
+本文の\path{prop:central-pbw-support-one-hzero-boundary-as}で扱える。
+この議論は、一般点や次数ごとの開集合だけから一様AS開部分を推論しているものではない。
 
 \subsection{像の分類と、像を通る全成分の分類}
 像の被覆、全ファイバー、像と交わる全既約成分は別々に完成条件を持つ。
