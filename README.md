@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-07 / 構成第5版。正本は GitHub `main`。**完全分類は未完成です。Codexは保存して停止中で、as4由来の像・全ファイバー・像と交わる既約成分を優先する再開指示を用意しました。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
+2026-12-07 / 数学版1638・構成第5版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの再開指示によりChatで研究を進め、全gradedファイバーの有限射影四窓への還元と、孤立split点の全ファイバーを証明しました。Cloud Codexは停止中です。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
 
 ## 最初に読む
 
@@ -17,7 +17,7 @@ python3 scripts/research_context.py tasks
 
 ```sh
 python3 scripts/research_context.py task AS4-FIBERS-012
-python3 scripts/research_context.py task as4-fiber-model
+python3 scripts/research_context.py task quantum-graded-fibers
 python3 scripts/research_context.py task as4-image-atlas
 ```
 
@@ -59,7 +59,7 @@ python3 scripts/research_context.py task as4-image-atlas
 | 文献・as4の限定した依存 | [BASELINE](research/BASELINE.md) の対象項目 |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文に証明があること、今回の論理点検、厳密計算の再実行、形式証明、第三者査読、新規性確認を区別します。共通化した再構成・同型対応・スカラー再帰は論理点検しましたが、全原稿の証明を独立監査したものではありません。整理や組版の完了を完全分類の進展率として数えません。
+本文に証明があること、今回の論理点検、厳密計算、形式証明、第三者査読、新規性確認を区別します。全ファイバーの有限化・トーラスの場合の通常twistによる尽くし・孤立split点の全表示を論理点検し、孤立点の96元比較を六次体上で検算しました。全原稿の独立監査・形式証明・新規性の確定は行っていません。各結果の証明と検証範囲は成果索引とvalidationを参照します。
 
 ## 再現
 

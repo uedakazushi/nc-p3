@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-03 / v70
+# 依存・一次文献・証明位置 — 2026-12-07 / v71
 
 
 ## 二後続の現行依存
@@ -353,6 +353,16 @@ as4はアクセス権を要する外部入力であり、非公開の係数表�
 `research/z_periodicity/code/verify_periodicity.py`: `e4b1a5bb8306260aee67a5bc7d556d388d5e7b77`。
 `research/z_periodicity/README.md`: `f353f3868c1b2aa86de577480104b7ccb5901fbf`。
 これらは以前確認された参照識別子であり、今回の全コード実行を意味しない。巨大なリポジトリ全体を複製しない。
+
+## gradedファイバーの有限化の入力
+
+`sections/four_window.tex` の `thm:finite-projective-graded-fiber` は、既存 `thm:canonical-four` の頂点スカラーによる標準化と `lem:one-shift-scalar-gauge` に依存する。Frobenius自然性から全整数の同型の射影四周期性を得て、全gradedファイバーを有限四窓の全軌道へ移す。`cor:torus-graded-fiber` はトーラスの格子と四乗ノルムによる直接の帰結であり、外部as4分類・Noether性・domain性を新たな仮定にしない。
+
+Sierraの一次PDF [arXiv:math/0608791v3](https://arxiv.org/pdf/math/0608791) の Proposition 3.3（PDF第6頁）、Proposition 4.2（第8–10頁）、Corollary 4.4（第10頁）を2026-12-07に確認した。一移動からのcompression、principal mapと一般twisting systemの対応、付随Z代数同型とtwistの同値は既知であり、新規結果としない。今回の全軌道の有限射影四窓への還元そのものの先行性は未確定。
+
+Cooney–Grabowski, *Automorphism groupoids in noncommutative projective geometry*, [arXiv:1807.06383v4](https://arxiv.org/html/1807.06383v4), Definition 1 と Theorem 28 を2026-12-07に確認した。対象はNoetherian domainかつMoriの意味でgeometricな非可換射影空間で、point-schemeの自己同型coset、制限核の無限列、射影基底変更からtwistを記述する。これらの仮定を一般標準14641対象へ追加せず、同定されていない群oidを同一視しない。
+
+孤立split点の全ファイバーは `sections/isolated_split_component.tex:thm:isolated-split-graded-fiber`。直接入力は `split_bell_locus.tex:thm:split-bell-locus` の全射影安定群と分解保持一移動、および `frobenius_tensor.tex:thm:frobenius-tensor-reconstruction` の同変対応である。全安定群の有限成分排除の論証を読み、六次体上96元の比較とmod109の補助階数を再実行した。全母数のAS性は元のindexed代数との同型から従い、有限次数の実験で代用しない。具体的ファイバーの新規性の網羅確認は未実施。
 
 ## 外部一次文献
 

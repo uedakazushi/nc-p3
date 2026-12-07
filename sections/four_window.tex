@@ -380,6 +380,166 @@ $i<j$で$h_{ij}$をスカラー$\prod_{r=i}^{j-1}b_r$による乗法、$h_{ii}=1
 $a_i\equiv1$なら$b_i\equiv1$なので、基底環と剰余体についての主張も従う。
 \end{proof}
 
+\subsection{全一移動構造の射影四窓への還元}
+以下ではFrobenius標準4移動を厳密化した表示を使い、$V_{i+4}=V_i$、$R_{i+4}=R_i$とする。
+任意に指定した4周期構造についての主張ではない。
+$\operatorname{PIsom}(V,W)=\operatorname{Isom}(V,W)/k^\times$と書き、
+関係空間に作用する際は任意の線型持上げを用いる。
+
+\begin{lemma}[全同型の射影四周期性]\label{lem:all-isom-projective-four}
+標準14641型の$B,D$をFrobenius標準四窓で表示する。
+任意の$p\in\ZZ$と添字保持同型$f:B\to D(p)$について、一次部分$f_i$は
+\[
+ [f_{i+4}]=[f_i]\quad
+ \text{in }\operatorname{PIsom}(V_i^B,V_{i+p}^D)
+\]
+を満たす。逆に、この四つの射影写像が四つの二次関係を対応させれば、
+任意の線型持上げを4周期的に反復することで全整数添字の同型を得る。
+\end{lemma}
+\begin{proof}
+双対のtraceを$f$で移送すると、式\eqref{eq:nakayama-pair}の自然性により
+$f(4)\tau_Bf^{-1}$は$D(p)$のFrobenius標準4周期構造となる。
+定理\ref{thm:canonical-four}の証明は、これと指定した$\tau_D(p)$の差を
+\emph{頂点スカラー}自己同型$h$で補正する。従って$hf$は標準4移動と可換し、
+その一次行列は4周期的である。$h$は各一次空間でスカラーなので所要の射影等式を得る。
+逆は関係の4周期性と命題\ref{prop:period-relations}から従う。
+\end{proof}
+
+$B$の射影四窓安定群と一移動の射影写像の空間を
+\begin{align*}
+ H_B&=\left\{(g_i)\in\prod_{i\bmod4}\PGL(V_i):
+       (g_i\otimes g_{i+1})R_i=R_i\right\},\\
+ T_B&=\left\{(s_i)\in\prod_{i\bmod4}\operatorname{PIsom}(V_i,V_{i+1}):
+       (s_i\otimes s_{i+1})R_i=R_{i+1}\right\}
+\end{align*}
+と定める。前者は有限型代数群、後者は有限型の閉部分スキームであり、
+以下ではその$k$点を用いる。$H_B$は
+\begin{equation}\label{eq:finite-root-action}
+ (g\cdot s)_i=g_{i+1}s_i g_i^{-1}
+\end{equation}
+によって$T_B$に作用する。
+
+\begin{theorem}[全gradedファイバーの有限軌道模型]\label{thm:finite-projective-graded-fiber}
+標準14641型の$B$に対し、$\mathcal S_B=\operatorname{Isom}_{\rm ind}(B,B(1))$とする。
+全整数位置の矢スカラーの群を$D_B=(k^\times)^\ZZ$と書くと、抽象群の完全列
+\begin{equation}\label{eq:full-indexed-projective-automorphisms}
+ 1\longrightarrow D_B\longrightarrow\Aut_{\rm ind}(B)
+ \longrightarrow H_B(k)\longrightarrow1
+\end{equation}
+がある。各一移動構造の射影四窓への制限は全射$\mathcal S_B\to T_B(k)$を与え、
+その各ファイバー上で$D_B$の共役作用は推移的である。従って
+\begin{equation}\label{eq:finite-projective-graded-fiber}
+ \Phi^{-1}([B])\simeq\mathcal S_B/\Aut_{\rm ind}(B)
+ \simeq T_B(k)/H_B(k)
+\end{equation}
+となる。右辺は式\eqref{eq:finite-root-action}による\emph{全軌道の集合}であり、
+閉軌道だけのGIT商ではない。$T_B=\varnothing$の場合はファイバーも空である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:all-isom-projective-four}を$p=0$に適用すると、
+全自己同型の射影列は$H_B(k)$に属する。四つの行列を選び4周期的に反復すれば
+任意の$H_B(k)$の元を持ち上げられるので全射である。
+核では各矢に独立なスカラー$b_i$が作用する。任意の列$(b_i)$は
+$B_{ij}$上で$\prod_{r=i}^{j-1}b_r$を掛ける自己同型を定めるので、核はちょうど$D_B$である。
+
+$p=1$に同じ補題を適用すれば$\mathcal S_B\to T_B(k)$の定義と全射性を得る。
+射影像が等しい二つの一移動構造の比は各矢でスカラーである。
+補題\ref{lem:one-shift-scalar-gauge}により、これらは$D_B$の元による共役で移り合う。
+ここで補正スカラーに4周期性を要求しないことが必要である。
+
+全自己同型による同値はその射影四窓により式\eqref{eq:finite-root-action}の同値へ移る。
+逆に有限四窓が同値なら、同値を与える$H_B(k)$の元を全自己同型へ持ち上げる。
+共役後に残る矢スカラーを再び上の補題で除けば、元の二つの一移動構造が同値になる。
+従って軌道集合の写像は全単射である。最初の同一視は命題\ref{prop:graded-period}による。
+再構成したgraded代数の二次性・Koszul性・左右AS正則性と数値型は、
+対応するindexed代数との同型から保たれる。
+\end{proof}
+
+\begin{corollary}[捩れた共役とgraded自己同型]\label{cor:finite-fiber-twisted-conjugacy}
+$s^0\in T_B(k)$を選ぶと、$s=s^0a$により$T_B(k)$を$H_B(k)$と同一視できる。
+\[
+ \varphi(g)_i=(s_i^0)^{-1}g_{i+1}s_i^0
+\]
+は$H_B$の自己同型であり、全ファイバーは
+\begin{equation}\label{eq:root-twisted-conjugacy}
+ a\sim\varphi(g)a g^{-1}\qquad(a,g\in H_B(k))
+\end{equation}
+による同値類の集合である。
+$K_i=s^0_{i+3}s^0_{i+2}s^0_{i+1}s^0_i$とすると$K\in H_B(k)$であり、
+$\varphi^4(g)=K^{-1}gK$となる。$K=1$という追加条件は課さない。
+
+一移動$s\in\mathcal S_B$の射影像を$\bar s\in T_B(k)$、再構成した代数を$A_s$とすると、抽象群の中心拡大
+\begin{equation}\label{eq:graded-root-central-extension}
+ 1\longrightarrow k^\times\longrightarrow\Aut_{\rm gr}(A_s)
+ \longrightarrow\operatorname{Stab}_{H_B(k)}(\bar s)\longrightarrow1
+\end{equation}
+がある。左の$c\in k^\times$は次数$n$で$c^n$として作用する。
+\end{corollary}
+\begin{proof}
+$s^0$と$s$は同じ始域・終域を持つので、$(s_i^0)^{-1}s_i$は$H_B(k)$を与える。
+式\eqref{eq:finite-root-action}をこの表示に代入すれば式\eqref{eq:root-twisted-conjugacy}となる。
+四回の合成は各$i$で$K_i^{-1}g_{i+4}K_i$であり、$g_{i+4}=g_i$から主張を得る。
+
+命題\ref{prop:graded-period}により$\Aut_{\rm gr}(A_s)$は$s$を固定する
+全indexed自己同型群である。射影安定元を全自己同型$g$へ持ち上げると、
+$g(1)sg^{-1}$と$s$の差は矢スカラーだけである。
+これをスカラー自己同型$h$で補正すれば$hg$は$s$を固定するので、右の写像は全射である。
+核の矢スカラー$(b_i)$が$s$を固定する条件は$b_{i+1}/b_i=1$であり、
+全$i$で一定となる。この作用は全graded自己同型と可換する。
+\end{proof}
+
+\begin{remark}\label{rem:finite-fiber-scope}
+線型持上げ$s_i$を選ぶと
+\[
+ A_s=T(V_0)/\bigl((1\otimes s_0^{-1})R_0\bigr)
+\]
+であり、graded自己同型はこの二次関係空間を保つ$\GL(V_0)$の元としても計算できる。
+有限模型は全ての一移動構造とその同値を保つが、各$H_B$の決定とその捩れた共役類の計算はなお必要である。
+また式\eqref{eq:graded-root-central-extension}の中心が残るため、元の群oidと
+$[T_B/H_B]$の群oidがそのまま同値であるとは主張しない。
+任意基底上のstack比較、粗商のファイバー、全像・全成分の分類も別問題である。
+無限添字での一移動とgraded再構成・一般twisting systemの対応は
+\cite[Proposition 3.3, Proposition 4.2, Corollary 4.4]{Sierra}で既知である。
+ここではFrobenius自然性を加えて全軌道の有限化を証明した。その新規性は未確定である。
+\end{remark}
+
+\begin{corollary}[射影安定群がトーラスの場合]\label{cor:torus-graded-fiber}
+$T_B\ne\varnothing$かつ$H_B$が$d$次元の代数トーラスであるとする。
+前系の基準一移動$s^0$とその線型持上げを選び、$L_\varphi(g)=\varphi(g)g^{-1}$と置くと、
+全ファイバーは商トーラスの点集合
+\[
+ \Phi^{-1}([B])\simeq (H_B/\operatorname{im}L_\varphi)(k)
+\]
+と全単射になる。そのトーラスの次元は
+$d-\operatorname{rank}(\varphi_*-I)$である。ここで$\varphi_*$は余指標格子$X_*(H_B)$上の作用を表す。
+さらに、この場合には固定した$A_{s^0}$の通常のgraded自己同型による右twistが
+\emph{全ての}graded表示を尽くす。
+\end{corollary}
+\begin{proof}
+可換性から式\eqref{eq:root-twisted-conjugacy}の軌道は$\operatorname{im}L_\varphi$の剰余類である。
+トーラスの準同型の像は部分トーラスであり、代数閉体上では商の$k$点もこの剰余類集合に一致する。
+次元公式は格子写像$\varphi_*-I$による。
+
+前系と可換性から$\varphi^4=1$である。任意の$a\in H_B(k)$に対し$b^4=a$となる$b$を選び、
+\[
+ N(b)=b\,\varphi(b)\,\varphi^2(b)\,\varphi^3(b)
+\]
+と置くと、$N(b)\in H_B^\varphi(k)$である。
+商では$[\varphi(b)]=[b]$なので$[N(b)]=[a]$となる。
+従って$H_B^\varphi(k)$から商の点集合への写像は全射である。
+式\eqref{eq:graded-root-central-extension}により、$N(b)$は$s^0$と可換する全indexed自己同型$g$、
+すなわち$A_{s^0}$のgraded自己同型$\beta$へ持ち上がる。
+一移動$s^0g$からの再構成積は、次数$m$の$u$について
+$u* v=u\,\beta^m(v)$となる。右辺は$A_{s^0}$の既存の積であり、通常の右twist $A_{s^0}^{\beta}$を与える。
+この一移動の有限係数は$N(b)$だから全剰余類を尽くす。
+\end{proof}
+\begin{remark}
+基準$s^0$の選択が点集合の原点を定める。上の全単射から、忘却射のstackまたは粗モジュライの
+ファイバースキーム自体がトーラスであるとは結論しない。
+$\varphi=1$なら全ファイバーは$H_B(k)$、$H_B=1$なら一つのgraded同型類である。
+通常のtwistによる尽くしはここではトーラス仮定の下で証明したものであり、一般の$H_B$に追加仮定なしで移さない。
+\end{remark}
+
 \begin{proposition}\label{prop:compatible-periodic-windows}
 $(C,\tau_4)$に対し$p=1,2$とする。
 $p$周期同型$\sigma_p$の$(4/p)$乗が$\tau_4$であるなら、四窓の基底を選んで$R_i=R_{i+p}$とできる。

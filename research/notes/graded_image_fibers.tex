@@ -28,7 +28,7 @@ $C^H$ に対する $\check{C^H}_{ij}\to\check C_{ij}$ は $H^i$ で与えられ�
 異なる係数族の間のindexed同型や、固定した像の全graded表示は別の義務である。
 共有されていない外部資料の内容を、本ノートの証明済み入力へ移さない。
 
-\subsection{全ファイバーの定式化と有限化の残余}
+\subsection{全ファイバーの有限化と残る軌道計算}
 像の一点 $[B]$ に対し、$B$ 上の一移動構造の集合とその作用を
 \[
  \mathcal S_B=\operatorname{Isom}_{\mathrm{ind}}(B,B(1)),\qquad
@@ -41,30 +41,54 @@ $C^H$ に対する $\check{C^H}_{ij}\to\check C_{ij}$ は $H^i$ で与えられ�
  \Phi^{-1}([B])\ \simeq
  \mathcal S_B/\operatorname{Aut}_{\mathrm{ind}}(B)
 \]
-という\emph{軌道集合}の対応を与える。これは全整数添字での対応である。
-同節の \path{lem:one-shift-scalar-gauge} は、全整数位置の矢スカラーを
-周期制約のない自己同型で除けることを示す。この共通の再構成・同型対応・スカラー再帰を
-今回論理点検した。次の有限化と具体的な全ファイバーの分類は残る。
+という\emph{軌道集合}の対応を与える。無限添字での再構成・twisting systemとの対応は
+SierraのProposition 3.3、Proposition 4.2、Corollary 4.4で既知である。
+一次資料と適用範囲は\path{research/BASELINE.md}を参照する。
 
-\begin{enumerate}
-\item 全整数位置の自己同型を含む群を、根の同値類を失わずに有限表示へ移す。
-スカラーの除去だけでは残る射影自己同型の有限性・周期性は従わない。
-射影安定群による商を使う場合は、この残余の比較を証明する。
-\item Frobenius標準化による補正が、存在判定に加えて根の同値類の比較にも使えるかを証明する。
-任意に選んだ4周期同型 $\tau$ に対して $s^4=\tau$ を課さない。
-指定周期と整合する根の主張は \path{prop:compatible-periodic-windows} を参照する。
-\item 幾何学的同型類の軌道集合、基点との同定を保つファイバー群oid、
-基点の自己同型も許す群oid、粗商・GIT商のファイバーを区別する。
-\path{thm:canonical-four} は裸の同型類の比較であり、群oidの完全忠実性を主張しない。
-\end{enumerate}
+\path{sections/four_window.tex} の
+\path{lem:all-isom-projective-four} と \path{thm:finite-projective-graded-fiber} により、
+Frobenius標準四窓の全射影安定群$H_B$と射影一移動の空間$T_B$を使って
+\[
+ \Phi^{-1}([B])\simeq T_B(k)/H_B(k),\qquad
+ (g\cdot s)_i=g_{i+1}s_i g_i^{-1}
+\]
+と有限化できる。任意の全整数同型が射影的に4周期となることをFrobenius対合の自然性から導き、
+残る全矢スカラー列を既存の再帰で除く。これは存在判定に加え、全根の同値類を保つ。
+その比較命題の証明と直接依存は今回論理点検した。全分類の完成や新規性確認とは区別する。
 
-固定したgraded代表のordinary automorphism twistsだけで全ファイバーを尽くすとは仮定しない。
-一般のtwisting systemとの比較、異なる係数族からの重複、自己同型群が増える特殊値を残す。
-graded Nakayama作用やCY性も、裸の $\mathbb Z$-代数の不変量として無条件に用いない。
+基準根$s^0$を選ぶと、$\varphi(g)_i=(s_i^0)^{-1}g_{i+1}s_i^0$により
+$a\sim\varphi(g)ag^{-1}$という$H_B$上の捩れた共役に帰着する。
+$\varphi^4$は内部自己同型だが、任意に選んだ4周期同型$\tau$に対する$s^4=\tau$は課さない。
+\path{cor:finite-fiber-twisted-conjugacy} は各graded自己同型群の中心拡大
+\[
+ 1\longrightarrow k^\times\longrightarrow\operatorname{Aut}_{\mathrm{gr}}(A_s)
+ \longrightarrow\operatorname{Stab}_{H_B(k)}([s])\longrightarrow1
+\]
+も与える。従って$[T_B/H_B]$を元の群oidとそのまま同一視しない。
+幾何学的同型類の集合、任意基底上のstack、粗商・GIT商のファイバーを区別する。
+
+次に必要なのは、具体的な像の層ごとの\emph{全}$H_B$、その一移動作用$\varphi$と全捩れた共役類である。
+恒等成分だけで有限成分・特別な同一視を落とさない。
+$H_B$がトーラスなら\path{cor:torus-graded-fiber}により
+$(H_B/\operatorname{im}(\varphi-1))(k)$となり、固定graded代表の通常の自己同型twistで全てを尽くす。
+トーラスでない一般の場合には、この尽くしは自動でない。
+
+\paragraph{一つのgraded自己同型群だけでは不十分な具体例。}
+$S=k[x_0,x_1,x_2,x_3]$とし、$D=\operatorname{diag}(1,2,3,5)$に対する右twistを$A_D=S^D$とする。
+多項式窓の全ファイバーは$\PGL_4$の共役類であり、$A_D$の射影graded自己同型群は
+$D$の射影中心化群、すなわち対角トーラスである。
+実際、固有値集合$\{1,2,3,5\}$を非自明な共通倍率で保つ置換はないため、射影中心化も通常の中心化と同じになる。
+$A_D$の通常の自己同型によるtwistの根は$Dh$（$h$は対角）で、全て対角化可能である。
+しかし非自明なJordan行列$J=I+E_{01}$の$S^J$も同じ裸のindexed代数を与え、対角根と共役でない。
+従ってこの固定$A_D$からの通常twistだけでは全ファイバーを尽くさない。
+ここでは$H_{\check S}=\PGL_4$であって、$\operatorname{Aut}_{\rm gr}(A_D)/k^\times$とは異なる。
+この反例は通常twistの反復や、基準を$S$へ変更したときの尽くしを否定するものではない。
+既存の多項式窓の全根の定理を入力にした直接の帰結であり、新規性は主張しない。
 
 \subsection{比較に用いる既存例}
 次表は現行本文に証明が置かれた結果の案内である。
-本節の整理では、本文の独立した再証明・計算再実行・形式証明を行っていない。
+多項式・量子・Clifford・トーラス交叉の既存結果全体を今回再検証したものではない。
+孤立split点の全安定群と新しい全ファイバーへの直接入力は今回点検した。形式証明は行っていない。
 次元は、それぞれ表記した空間の次元であり、stack次元へ読み替えない。
 
 \begin{center}
@@ -81,7 +105,8 @@ $3,3,2,7,6,0$。その一般点の記述だけで全特殊層を決定したと�
 指定Clifford点 & 一移動構造は2類。指定した根を保つ変形の像は次元9と8、交差5。
 裸の点を通る唯一の成分の一般indexed同型類は14次元で、一般最小周期は2。 & C\\
 孤立split点 & 射影軌道閉包は59次元成分。その全正則部分は周期1の一indexed同型類で尽きる。
-裸の対象の孤立性からgraded表示のファイバーが一点とは結論しない。 & I\\
+全graded表示は基準表示の$X/Y$倍率twistによる$k^\times$。
+異なる母数はgraded非同型で、全母数のgraded自己同型群は$\mathbb G_m^2$。 & I\\
 トーラス共通点 & 周期1点の全横断完備局所環は
 $k[[u,v,z,t_1,\ldots,t_{14}]]/(uv,uz)$。
 通る二成分のアフィン次元は76と75、交差74。 & T\\
@@ -110,6 +135,8 @@ $k[[u,v,z,t_1,\ldots,t_{14}]]/(uv,uz)$。
 \item[I]
 \path{sections/isolated_split_component.tex}, \path{thm:isolated-split-component};
 \path{sections/regular_orbit_valuations.tex}, \path{cor:isolated-split-component-all-regular}。
+全ファイバーとLaurent平坦族は\path{sections/isolated_split_component.tex}の
+\path{thm:isolated-split-graded-fiber}。
 \item[T]
 \path{sections/torus_component_crossing.tex}, \path{thm:torus-component-crossing}。
 この全横断環の主張は、トーラス不変変形だけに限定されない。

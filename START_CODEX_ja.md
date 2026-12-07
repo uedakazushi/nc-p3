@@ -17,18 +17,17 @@
 ```sh
 python3 scripts/research_context.py status
 python3 scripts/research_context.py task AS4-FIBERS-012
-python3 scripts/research_context.py task as4-fiber-model
+python3 scripts/research_context.py task quantum-graded-fibers
 python3 scripts/research_context.py task as4-image-atlas
 ```
 
-最初は `as4-fiber-model` の一命題に着手する。全整数添字でのファイバーの軌道表示と
-スカラー除去は `sections/four_window.tex` の `prop:graded-period`、
-`lem:one-shift-scalar-gauge` に証明を集約した。これらを入力とし、Frobenius標準四窓への縮約が
-全ての根の同値類を保つための比較命題を証明または反証する。任意の根の有限表示と、
-有限表示同士が全整数位置の自己同型で同値になる条件を別々に確かめる。
-既存の定式化やスカラー再帰を繰り返しただけで終了しない。
-多項式窓と指定Clifford点の既知の全根を回収し、`isolated-graded-roots` など未決定の一例へ進む。
-一般の有限化が難しければ適用範囲と障害を明示し、具体例の全ファイバーを先に決める。
+最初は `quantum-graded-fibers` の一層に着手する。全ファイバーの有限化は
+`sections/four_window.tex` の `thm:finite-projective-graded-fiber` で証明済みであり、
+`cor:finite-fiber-twisted-conjugacy` と `cor:torus-graded-fiber` が軌道計算の道具になる。
+孤立split点の全ファイバーは `sections/isolated_split_component.tex` の
+`thm:isolated-split-graded-fiber` で決定済み。これらを未解決へ戻さず、
+量子族の全射影安定群と一移動作用を求め、一般層から特殊層・有限成分へ進む。
+量子族内の同型判定だけで、族外へ出るgraded表示まで尽くしたと結論しない。
 
 ## 並行する研究と次の段階
 

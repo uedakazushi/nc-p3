@@ -5,9 +5,12 @@
     {
       "id": "AS4-FIBERS-012",
       "priority": 1,
-      "status": "proposed_not_started",
-      "objective": "Φ:[A]graded↦[check A]indexed の各幾何学的ファイバーを、裸のZ代数上の全一移動構造と自己同型作用から分類する。有限窓への移行で根の同値類を失わないことを証明し、特殊値と一般twisting systemを含める。",
-      "next_action": "as4-fiber-model を最初に選ぶ。既存の全整数添字の軌道表示・スカラー除去を入力とし、有限窓で全根とその同値を保つ比較命題を証明・反証する。像のatlasと並行し、必要なら isolated-graded-roots で一対象の全ファイバーを先に決める。"
+      "status": "partial_finite_reduction_and_isolated_fiber",
+      "objective": "有限射影四窓の全安定群と捩れた共役を各像の層で決定し、Φの全gradedファイバーを分類する。一般有限比較と孤立splitファイバーは証明済み。",
+      "next_action": "quantum-graded-fibers で全量子族の射影安定群を求める。まず一般トーラス層を決め、次に特殊値の有限成分と非トーラス化を扱う。像のatlas・成分研究と並行する。",
+      "proposed_work_cards": [
+        "quantum-graded-fibers"
+      ]
     },
     {
       "id": "AS4-IMAGE-013",
@@ -102,12 +105,44 @@
   },
   "work_cards": [
     {
-      "id": "as4-fiber-model",
+      "id": "quantum-graded-fibers",
       "parent_task_id": "AS4-FIBERS-012",
       "status": "proposed_not_started",
+      "title": "量子族の全gradedファイバーを安定群から決める",
+      "objective": "非零六係数の量子多項式由来の全indexed対象について、量子族外へ出る表示も含む全gradedファイバーを求める。",
+      "first_action": "quantum_indexedの全特殊値のindexed同型証明から、自己同型の場合の全射影安定群H_Bを取り出す。最初に三角積の一般層でH_Bがトーラスかを証明し、一移動作用phiを決める。その後に有限成分・非トーラス安定群の特殊層を扱う。",
+      "seed_sources": [
+        {
+          "path": "sections/quantum_indexed.tex",
+          "label": "thm:quantum-indexed-all"
+        },
+        {
+          "path": "sections/four_window.tex",
+          "label": "thm:finite-projective-graded-fiber"
+        },
+        {
+          "path": "sections/four_window.tex",
+          "label": "cor:torus-graded-fiber"
+        }
+      ],
+      "assumptions": [
+        "対象の同型は添字保持、sourceはgraded同型。固定量子族内の比較を全fiberと同一視しない。",
+        "H_Bは全四窓の射影安定群であり、一つのgraded代表のAut_gr/k-starと区別する。",
+        "Frobenius標準化、頂点スカラー、特殊値の有限成分を明示する。"
+      ],
+      "completion_condition": "選んだ層の全H_Bとphiを証明し、T_B(k)/H_B(k)の重複ないパラメータと代表を与える。量子族全体が未完なら残る特殊層を明記する。",
+      "fallback": "一般層に射影安定群の追加成分があればその作用を先に決める。一般有限比較や孤立splitの再証明へ戻らない。",
+      "dependency_state": "一般有限比較とトーラス系は今回点検済み。量子族の全安定群の抽出は未開始。",
+      "verification": "課題設計のみ。量子族の新しい全ファイバー計算は未実施。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。"
+    },
+    {
+      "id": "as4-fiber-model",
+      "parent_task_id": "AS4-FIBERS-012",
+      "status": "completed",
       "title": "全一移動構造と有限窓の比較を厳密にする",
       "objective": "全整数添字での軌道表示とスカラー除去を入力に、有限窓が全ての根とその同値関係を過不足なく表すための比較命題を決着させる。",
-      "first_action": "prop:graded-period の graded 再構成・g(1)sg^{-1} 作用と lem:one-shift-scalar-gauge を入力とする。まず任意の一移動構造が有限窓へ移ることと、有限窓の二根が全整数位置の自己同型で同値になる条件を分けて定式化し、不足する一補題を証明・反証する。スカラー除去だけで残る射影自己同型の有限性・周期性を仮定しない。",
+      "first_action": "完了した比較の正本は sections/four_window.tex の thm:finite-projective-graded-fiber。次の計算は quantum-graded-fibers を参照する。",
       "seed_sources": [
         {
           "path": "sections/four_window.tex",
@@ -136,11 +171,11 @@
         "任意の指定4周期τに対してs^4=τを課さない。有限存在判定を根の全軌道の分類や群oidの完全忠実性へ自動的に拡張しない。",
         "ordinary automorphism twistsによる尽くしを仮定せず、一般twisting systemと頂点スカラーを扱う。"
       ],
-      "completion_condition": "比較写像と必要な仮定を明示した補題の証明、または失敗を示す厳密な反例を得る。全域が閉じなければ証明した部分範囲・残る障害を区別して保存し、一対象の全ファイバーへ進む。定式化や計画だけを数学的完了としない。",
-      "fallback": "有限化の一般命題が進まなければ isolated-graded-roots へ移り、一対象の全根・同値判定を求める。外部as4へアクセスできなくても、この内部問題と既存例の比較は進める。",
-      "dependency_state": "共通の再構成とスカラー除去は今回点検済み。標準四窓の存在判定を全根の比較へ拡張する補題は未解決。直接入力の確認範囲は成果レコードと validation.json に従う。",
-      "verification": "無限添字のgraded再構成・同型対応・スカラー再帰は本文に集約し、今回論理点検した。一般の有限窓比較、全ファイバー分類、新しい具体例の計算は未実施。",
-      "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。"
+      "completion_condition": "全整数の自己同型の射影四周期性と、全根・全同値の有限軌道への全単射を証明した。任意基底のstack比較と各安定群の軌道計算はこの完了に含めない。",
+      "fallback": "有限模型を使った各層の軌道計算へ進む。",
+      "dependency_state": "PERIOD4のスカラー標準化、GRADED-MARKINGの再構成・スカラー除去を直接点検。",
+      "verification": "新有限比較、twisted conjugacy、中心拡大、トーラスnormの書かれた証明を別担当と点検。形式証明・新規性最終確認は未実施。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。"
     },
     {
       "id": "as4-image-atlas",
@@ -173,7 +208,7 @@
       "fallback": "外部入力のアクセス・共有条件・仮定が未確認ならその制約を記録し、内部の量子・多項式・Clifford例で未処理の重複またはファイバーへ進む。像とファイバーを並行し、一方の完成待ちにしない。",
       "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
       "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
-      "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。",
       "external_dependencies": "research/BASELINE.md の as4 依存索引。必要な固定結果だけ参照する。"
     },
     {
@@ -207,7 +242,7 @@
       "fallback": "一般の局所方程式が扱えなければ、安定群が増える一層または一つの境界族に限定して横断変形と全次数認識を組み合わせる。新しい成分候補がなければ像の特殊層の判定へ戻る。",
       "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
       "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
-      "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。"
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。"
     },
     {
       "id": "as4-component-complement",
@@ -239,15 +274,15 @@
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
       "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
       "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
-      "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。"
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。"
     },
     {
       "id": "isolated-graded-roots",
       "parent_task_id": "AS4-FIBERS-012",
-      "status": "proposed_not_started",
+      "status": "completed",
       "title": "孤立split窓の全graded表示を決定する",
       "objective": "裸のindexed対象として一同型類をなす孤立split成分について、全一移動構造とgraded同型類のファイバーを求める。",
-      "first_action": "孤立split窓の射影安定群と全整数位置のindexed自己同型を比較し、一移動同型の全解とg(1)s g^{-1}の軌道を求める。頂点スカラーの除去と有限窓で見える自己同型の持上げを明示する。",
+      "first_action": "完了した全ファイバーは sections/isolated_split_component.tex の thm:isolated-split-graded-fiber を参照する。",
       "seed_sources": [
         {
           "path": "sections/isolated_split_component.tex",
@@ -271,11 +306,11 @@
         "固定のgraded表示のordinary twistsだけで尽くされるかは証明する。",
         "四窓の射影安定群の計算と全indexed自己同型群を同一視せず、スカラーと残る自己同型を分ける。"
       ],
-      "completion_condition": "この一対象の全根を重複なく記述し、全graded表示の尽くしと同型の必要十分性を証明する。一般点または一部のtwist族だけなら部分結果として範囲を明記する。",
-      "fallback": "安定群から全根への移行に不足があれば、その不足をas4-fiber-modelの一補題に戻す。多項式窓とClifford点の既知ファイバーを比較例に用い、既存結果の再掲で完了としない。",
-      "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
-      "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
-      "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。"
+      "completion_condition": "全母数a in k-starの重複なし表示、graded自己同型群G_m^2、Laurent平坦族を証明した。",
+      "fallback": "他の像の層の全ファイバーへ進む。",
+      "dependency_state": "全射影安定群G_mと分解保持一移動の既存証明、有限比較の直接入力を点検。",
+      "verification": "六次体上の96元比較とmod109の作用接階数を computations/verify_isolated_graded_fiber.py で検算。有限成分の排除と無限根比較は本文の証明に依存する。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。"
     },
     {
       "id": "fourteen-support-residual",
@@ -311,7 +346,7 @@
       "fallback": "新優先路線への寄与が明確でない、または同じ局所試行で進展がない場合は障害を正本へ残し、像・ファイバー・成分の課題へ戻る。",
       "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
       "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
-      "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。"
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。"
     },
     {
       "id": "finite-edge-completion",
@@ -343,7 +378,7 @@
       "fallback": "選んだ入力が既知族または既知排除に帰着したら、その根拠を確認して別の例外入力を一つ選ぶ。補完条件が扱えなければ all-degree-recognition の候補へ切り替える。",
       "dependency_state": "初期参照のみ。完全な論理依存一覧ではなく、適用時に直接依存を確認する。",
       "verification": "参照pathとlabelの実在だけを確認。入力選択・仮定適用・証明監査・計算は未実施。",
-      "authorization": "今回の整理では未開始。新しいCodex研究指示を受けて再開した後、選んだ優先課題に必要な場合に使う。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。",
       "priority_note": "二次優先。新優先路線の全次数認識・被覆に直接必要な場合に選ぶ。"
     },
     {
@@ -377,7 +412,7 @@
       "fallback": "head条件で排除できた場合は障害を記録して別候補を選ぶ。条件は満たすが全反復が扱えない場合は有限上界を推測せず、finite-edge-completion の構造条件へ戻る。",
       "dependency_state": "初期参照のみ。完全な論理依存一覧ではなく、適用時に直接依存を確認する。",
       "verification": "参照pathとlabelの実在だけを確認。候補選択・仮定適用・証明監査・計算は未実施。",
-      "authorization": "今回の整理では未開始。新しいCodex研究指示を受けて再開した後、選んだ優先課題に必要な場合に使う。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。",
       "priority_note": "二次優先。新優先路線の全次数認識・被覆に直接必要な場合に選ぶ。"
     }
   ]
