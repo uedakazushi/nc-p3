@@ -1,7 +1,7 @@
 """Bound exceptional marks away from the plane of a finite noncoplanar vertex."""
 from collections import Counter
 from itertools import product
-from verify_sectional_seventeen_matched_finite_vertex_profiles import census, geometrical_degrees, labels
+from sectional_matched_vertex_profiles import census, geometrical_degrees, labels
 
 
 def allowed_chains(profile, first, second):

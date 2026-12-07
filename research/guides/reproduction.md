@@ -1,6 +1,6 @@
 # 対象を選ぶ再現ガイド
 
-2026-12-04 / 現行版。
+2026-12-07 / 現行版。
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
@@ -74,6 +74,8 @@ cmp computations/cubic_cone_genus_two_joint_polar_special_certificate.json build
 `computations/sectional_vertex_profiles.py` は、重複度の組・曲線所属条件・頂点profileの純粋な列挙を提供する。論文表との照合は `verify_sectional_seventeen_quartic_vertex_base_profiles.py` の責務とする。下流の検証器は共通列挙を直接使い、論文表を再読する副作用を避ける。各既存スクリプトのパス、実際の仮定・assertion・証明への参照は維持する。共通化の際には、親の論文表照合と影響する下流8本を個別に検算した（検証記録参照）。
 
 ## 計算資産の実質的重複を調べる入口
+
+有限二・三中心の格子配置列挙は `computations/sectional_matched_vertex_profiles.py` を共通入力とし、各検証器が期待される表と固有の幾何学的条件を検査する。共通moduleは必要な数値条件の列挙を担い、候補の幾何学的実現を保証しない。既存の12検証器の入口・assertion・出力を保ち、共通入力のimportだけでは検算を起動しない。
 
 ```sh
 python3 scripts/audit_research_assets.py --query cubic_cone_genus_two --limit 15

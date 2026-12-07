@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations_with_replacement, product
 import sympy as sp
-from verify_sectional_seventeen_matched_finite_vertex_profiles import profiles
+from sectional_matched_vertex_profiles import profiles
 
 u, v, s, a, b, c, t0, t1 = sp.symbols('u v s a b c t0 t1')
 beta = t0*u + t1*v

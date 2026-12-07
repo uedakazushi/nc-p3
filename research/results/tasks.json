@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "proposed_not_started",
       "objective": "Φ:[A]graded↦[check A]indexed の各幾何学的ファイバーを、裸のZ代数上の全一移動構造と自己同型作用から分類する。有限窓への移行で根の同値類を失わないことを証明し、特殊値と一般twisting systemを含める。",
-      "next_action": "as4-fiber-model を最初に選ぶ。像のatlasと並行し、一移動構造の既知の言換えだけで終えず、有限窓比較の未証明補題を証明・反証する。必要なら isolated-graded-roots で一対象の全ファイバーを先に決める。"
+      "next_action": "as4-fiber-model を最初に選ぶ。既存の全整数添字の軌道表示・スカラー除去を入力とし、有限窓で全根とその同値を保つ比較命題を証明・反証する。像のatlasと並行し、必要なら isolated-graded-roots で一対象の全ファイバーを先に決める。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -105,13 +105,17 @@
       "id": "as4-fiber-model",
       "parent_task_id": "AS4-FIBERS-012",
       "status": "proposed_not_started",
-      "title": "全一移動構造の軌道と有限窓比較を厳密にする",
-      "objective": "幾何学的同型類のファイバーを一移動構造の軌道集合として定め、全整数位置の自己同型を含む表示と有限窓データの比較に残る一補題を決着させる。",
-      "first_action": "B上の S_B=Isom_ind(B,B(1)) と g・s=g(1)s g^{-1} を定め、graded再構成との対応を確認する。その上で「全ての根の同値類を、頂点スカラーを適切に処理した有限窓データで過不足なく比較できるか」を明確な一命題にし、再構成または同値判定の不足する補題を証明・反証する。既存のperiod1⇔gradedの言換えだけで区切らない。",
+      "title": "全一移動構造と有限窓の比較を厳密にする",
+      "objective": "全整数添字での軌道表示とスカラー除去を入力に、有限窓が全ての根とその同値関係を過不足なく表すための比較命題を決着させる。",
+      "first_action": "prop:graded-period の graded 再構成・g(1)sg^{-1} 作用と lem:one-shift-scalar-gauge を入力とする。まず任意の一移動構造が有限窓へ移ることと、有限窓の二根が全整数位置の自己同型で同値になる条件を分けて定式化し、不足する一補題を証明・反証する。スカラー除去だけで残る射影自己同型の有限性・周期性を仮定しない。",
       "seed_sources": [
         {
           "path": "sections/four_window.tex",
           "label": "prop:graded-period"
+        },
+        {
+          "path": "sections/four_window.tex",
+          "label": "lem:one-shift-scalar-gauge"
         },
         {
           "path": "sections/four_window.tex",
@@ -134,8 +138,8 @@
       ],
       "completion_condition": "比較写像と必要な仮定を明示した補題の証明、または失敗を示す厳密な反例を得る。全域が閉じなければ証明した部分範囲・残る障害を区別して保存し、一対象の全ファイバーへ進む。定式化や計画だけを数学的完了としない。",
       "fallback": "有限化の一般命題が進まなければ isolated-graded-roots へ移り、一対象の全根・同値判定を求める。外部as4へアクセスできなくても、この内部問題と既存例の比較は進める。",
-      "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
-      "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
+      "dependency_state": "共通の再構成とスカラー除去は今回点検済み。標準四窓の存在判定を全根の比較へ拡張する補題は未解決。直接入力の確認範囲は成果レコードと validation.json に従う。",
+      "verification": "無限添字のgraded再構成・同型対応・スカラー再帰は本文に集約し、今回論理点検した。一般の有限窓比較、全ファイバー分類、新しい具体例の計算は未実施。",
       "authorization": "今回の整理では未開始。ユーザーが新しいCodex研究指示を渡した時点で研究を再開する。"
     },
     {

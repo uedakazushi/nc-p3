@@ -323,14 +323,61 @@ $G$の頂点ごとのスカラー$(k^\times)^4$は全ての関係空間を固定
 \section{1周期構造、graded表示、既存の2周期族}
 \begin{proposition}\label{prop:graded-period}
 二次正連結$C$が1周期的であることと、ある次数一生成二次graded algebra $A$について
-$C\simeq\check A$となることは同値である。1周期同型を選んだ組の分類はgraded同型分類に等しい。
+$C\simeq\check A$となることは同値である。1周期同型を選んだ組の群oidは、
+次数一生成二次graded algebraのgraded同型の群oidと同値である。
+従って固定した$B$に対し、$\check A\simeq B$となる$A$のgraded同型類は軌道集合
+\[
+ \operatorname{Isom}_{\mathrm{ind}}(B,B(1))
+ \big/\operatorname{Aut}_{\mathrm{ind}}(B),\qquad
+ g\cdot s=g(1)s g^{-1}
+\]
+と全単射になる。ここで自己同型群は全整数添字でのものを用い、指定した4周期構造との整合は課さない。
 \end{proposition}
 \begin{proof}
-$\check A$には厳密1移動がある。
-逆に$\sigma:C\to C(1)$を選び、$A_n=C_{0n}$、
-$a*b=a\,\sigma^m_{0n}(b)$（$a\in A_m,b\in A_n$）と定義する。
-$\sigma$が積を保つので結合律が成立する。次数一生成・二次性も引き継がれる。
-$\sigma$による各成分の同定から$\check A\simeq C$を得る。同型もこの対応を保つ。
+$\check A$には厳密1移動$\rho$がある。
+逆に$\sigma:C\to C(1)$を選び、$A_n=C_{0n}$とする。
+$\sigma^m:C\to C(m)$を、移動した$\sigma$の反復合成で定め、負の$m$では逆同型を用いる。
+積を
+\[
+ a*b=a\,\sigma^m_{0n}(b)\in C_{0,m+n}
+ \qquad(a\in A_m,\ b\in A_n)
+\]
+と定義する。$\sigma$は積を保つので、$c\in A_\ell$に対して両方の結合は
+$a\,\sigma^m(b)\,\sigma^{m+n}(c)$に等しい。
+各$\sigma^i_{0,j-i}:A_{j-i}\to C_{ij}$は積と1移動を保つ同型
+$(\check A,\rho)\simeq(C,\sigma)$を定める。
+この同型から次数一生成・二次性も引き継がれる。
+
+組の同型$f:(C,\sigma)\to(D,\tau)$の条件は$f(1)\sigma=\tau f$である。
+この条件により$f_{0n}$は上の積を保つgraded同型となる。
+逆に再構成された代数のgraded同型$\alpha$から、
+\[
+ f_{ij}=\tau^i_{0,j-i}\,\alpha_{j-i}\,(\sigma^i_{0,j-i})^{-1}
+\]
+で一意の組の同型を得る。これらの操作は合成と恒等写像を保ち、群oid同値を与える。
+
+最後に同型$\theta:\check A\to B$を選ぶと、厳密移動は
+$s=\theta(1)\rho\theta^{-1}$へ移る。別の同型$g\theta$を選ぶと
+$s$は$g(1)s g^{-1}$へ変わる。逆にこの関係は組の同型条件そのものであるから、
+前段の同値により、$\theta$を忘れたgraded同型類は掲げた軌道集合に一致する。
+これは無限添字での対応であり、Frobenius標準四窓への有限化の完全性を主張しない。
+\end{proof}
+
+\begin{lemma}[一移動構造の矢スカラーの除去]\label{lem:one-shift-scalar-gauge}
+次数一生成の正連結$B$上の二つの一移動構造$s,t$について、各一次空間上で
+$t_{i,i+1}=a_i s_{i,i+1}$（$a_i\in k^\times$）とする。
+このとき矢ごとのスカラーで作用する添字保持自己同型$h$が存在し、
+$t=h(1)s h^{-1}$となる。$h$に周期条件は課さない。
+同じ主張は可換基底環上の単元列についても成立し、$a_i$が剰余体上で全て1なら
+$h$も剰余体上で恒等に選べる。
+\end{lemma}
+\begin{proof}
+$b_0=1$とし、$b_{i+1}=a_i b_i$を正負両方向に解く。
+$i<j$で$h_{ij}$をスカラー$\prod_{r=i}^{j-1}b_r$による乗法、$h_{ii}=1$と定める。
+このスカラーは経路の連結に対して乗法的なので、$h$は$B$の添字保持自己同型である。
+一次空間では$h(1)s h^{-1}=(b_{i+1}/b_i)s=a_i s=t$となり、
+次数一生成性により全成分で一致する。再帰には単元の積と逆元しか使わず、
+$a_i\equiv1$なら$b_i\equiv1$なので、基底環と剰余体についての主張も従う。
 \end{proof}
 
 \begin{proposition}\label{prop:compatible-periodic-windows}

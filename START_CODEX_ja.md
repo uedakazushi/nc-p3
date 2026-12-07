@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-07 / 構成第4版。この指示を受け取ったCodexは、以下の方針で数学研究を再開する。
+2026-12-07 / 構成第5版。この指示を受け取ったCodexは、以下の方針で数学研究を再開する。
 このファイルを準備・保存しただけでは研究は起動しない。
 `papers/README.md` と `papers/parts/graded-comparison.tex` から既存結果を選び、全技術部の通読を再開条件にしない。
 
@@ -21,9 +21,12 @@ python3 scripts/research_context.py task as4-fiber-model
 python3 scripts/research_context.py task as4-image-atlas
 ```
 
-最初は `as4-fiber-model` の一命題に着手する。同じindexed代数上の一移動構造の軌道として
-ファイバーを定式化し、頂点スカラーとFrobenius標準四窓への縮約が根の同値類を保つための
-比較命題を証明または反証する。既存の周期1とgraded表示の対応を言い換えただけで終了しない。
+最初は `as4-fiber-model` の一命題に着手する。全整数添字でのファイバーの軌道表示と
+スカラー除去は `sections/four_window.tex` の `prop:graded-period`、
+`lem:one-shift-scalar-gauge` に証明を集約した。これらを入力とし、Frobenius標準四窓への縮約が
+全ての根の同値類を保つための比較命題を証明または反証する。任意の根の有限表示と、
+有限表示同士が全整数位置の自己同型で同値になる条件を別々に確かめる。
+既存の定式化やスカラー再帰を繰り返しただけで終了しない。
 多項式窓と指定Clifford点の既知の全根を回収し、`isolated-graded-roots` など未決定の一例へ進む。
 一般の有限化が難しければ適用範囲と障害を明示し、具体例の全ファイバーを先に決める。
 

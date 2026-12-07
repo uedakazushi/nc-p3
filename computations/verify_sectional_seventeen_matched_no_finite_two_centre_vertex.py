@@ -1,7 +1,7 @@
 """Exhaust the positive components of a pair of conic axis divisors for a finite two-centre vertex."""
 from collections import Counter
 from itertools import combinations_with_replacement, product
-from verify_sectional_seventeen_matched_finite_vertex_profiles import census, geometrical_degrees, labels
+from sectional_matched_vertex_profiles import census, geometrical_degrees, labels
 H = (4, (1,) * 8)
 K = (-3, (-1,) * 8)
 ZERO = (0, (0,) * 8)

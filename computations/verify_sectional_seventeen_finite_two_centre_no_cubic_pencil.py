@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import product
 
-import verify_sectional_seventeen_matched_finite_vertex_profiles as vertex
+import sectional_matched_vertex_profiles as vertex
 
 
 def plus(a,b,scale=1):

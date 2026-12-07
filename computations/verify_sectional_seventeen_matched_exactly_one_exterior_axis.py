@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import product
 
-from verify_sectional_seventeen_matched_finite_vertex_profiles import (
+from sectional_matched_vertex_profiles import (
     census, geometrical_degrees, labels,
 )
 

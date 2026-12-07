@@ -1,7 +1,7 @@
 """Test trigonal centre flags and off-plane mark bounds for finite two-centre vertices."""
 from collections import Counter, defaultdict
 from itertools import product
-from verify_sectional_seventeen_matched_finite_vertex_profiles import (
+from sectional_matched_vertex_profiles import (
     census, geometrical_degrees, labels,
 )
 from verify_sectional_seventeen_matched_finite_vertex_pencil_contacts import allowed_chains

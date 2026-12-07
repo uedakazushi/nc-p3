@@ -1,6 +1,6 @@
 """Count marked-point budgets of the retained finite-vertex profiles."""
 from collections import Counter
-from verify_sectional_seventeen_matched_finite_vertex_profiles import census
+from sectional_matched_vertex_profiles import census
 
 histogram = Counter()
 for x, profile, _ in census()[1]:

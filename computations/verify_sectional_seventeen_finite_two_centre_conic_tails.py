@@ -1,7 +1,7 @@
 """Count the conic pairs compatible with the vertical-section bound on each axis."""
 from itertools import combinations, product
 
-import verify_sectional_seventeen_matched_finite_vertex_profiles as vertex
+import sectional_matched_vertex_profiles as vertex
 
 
 def tail_capacity(parts, conic):

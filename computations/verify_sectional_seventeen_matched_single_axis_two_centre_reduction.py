@@ -1,7 +1,7 @@
 """Check cusp flag exhaustion and the parity obstruction for a fourth-centre line."""
 from itertools import product
 
-from verify_sectional_seventeen_matched_finite_vertex_profiles import profiles
+from sectional_matched_vertex_profiles import profiles
 
 cases = []
 for x, profile in profiles():
