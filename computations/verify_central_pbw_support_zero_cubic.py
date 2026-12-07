@@ -1,6 +1,7 @@
-"""Lift support-zero directions on the 17-dimensional cone through degree five."""
+"""Lift support-zero directions on the 17-dimensional cone through degree eight."""
 
 import sympy as sp
+from sympy.polys.rings import ring
 
 import verify_central_pbw_rank_six_tangent as base
 from verify_central_pbw_support_zero_obstructions import slice_data
@@ -49,8 +50,11 @@ def compute():
     q = x[4]*x[18] - x[5]*x[15] + x[6]*x[11]
     variables = [symbol for symbol in coordinates if symbol != 0]
 
+    polynomial_ring, *_ = ring(variables, sp.QQ)
+    modulus = polynomial_ring.from_expr(q)
+
     def reduce(expression):
-        return sp.reduced(sp.expand(expression), [q], *variables)[1]
+        return polynomial_ring.from_expr(expression).rem(modulus).as_expr()
 
     def normal_lift(residual):
         correction = sp.zeros(256, 1)
@@ -114,7 +118,31 @@ def compute():
     lifts[-1] -= transverse
     cancel_axis((quintic - derivative(transverse)).applyfunc(reduce))
     lifts.append(normal_lift(schur_coefficient(cuts, lifts, reduce)))
-    print("Universal lift through degree five verified on the 17-dimensional component.")
+    # Three rows recover the polynomial v, u, w correction. Check exact
+    # divisibility before solving; no coordinate is inverted in the lift.
+    normal_indices = (0, 13, 16)
+    selected_rows = (1, 12, 13)
+    factors = (x[10], x[1], x[2])
+    coefficient_matrix = sp.Matrix([[8, 0, -1], [0, 1, -2], [0, 1, 1]])
+    normal_jacobian = sp.Matrix.hstack(*(derivative(basis[i]) for i in normal_indices))
+    assert normal_jacobian[list(selected_rows), :] == sp.diag(*factors)*coefficient_matrix
+    for order in (6, 7, 8):
+        residual = projected_coefficient()
+        row_quotients = []
+        for row, factor in zip(selected_rows, factors):
+            quotient, remainder = sp.div(residual[row], factor, *variables)
+            assert remainder == 0, (order, row)
+            row_quotients.append(quotient)
+        coefficients = coefficient_matrix.inv() * sp.Matrix(row_quotients)
+        transverse = sum(
+            (coefficient*basis[index]
+             for coefficient, index in zip(coefficients, normal_indices)),
+            sp.zeros(256, 1),
+        )
+        lifts[-1] -= transverse
+        cancel_axis((residual - derivative(transverse)).applyfunc(reduce))
+        lifts.append(normal_lift(schur_coefficient(cuts, lifts, reduce)))
+        print(f"Universal lift through degree {order} verified on the 17-dimensional component.")
 
 
 if __name__ == "__main__":
