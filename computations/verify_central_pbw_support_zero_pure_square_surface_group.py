@@ -107,7 +107,58 @@ def modular_upper_bound():
         assert count == 4
 
 
+def check_rank_eight_relative_cosets():
+    h, d, e, r, p, q = coefficients = sp.symbols("h d e r p q")
+    allowed = {
+        ((0, j, 0, j), (0, k, 0, k))
+        for j, k in product((0, 2), repeat=2)
+    }
+    for missing, expected_shift_count in ((None, 16), (4, 2), (5, 2)):
+        values = tuple(0 if index == missing else val for index, val in enumerate(coefficients))
+        forced_nonzero = [val for val in values if val != 0] + [values[4]-values[5]]
+        support = {word: label for word, label in CLASSES.items() if label != missing}
+        free = set()
+        shift_count = 0
+        for b, c in product(range(4), repeat=2):
+            shifts = (0, b, c, (-b-c) % 4)
+            shifted = {tuple((letter+step) % 4 for letter, step in zip(word, shifts)): label
+                       for word, label in support.items()}
+            if not shifted.keys() <= CLASSES.keys():
+                continue
+            image_labels = {CLASSES[word] for word in shifted}
+            if set(shifted) != {word for word, label in CLASSES.items() if label in image_labels}:
+                continue
+            shift_count += 1
+            for a, d_power in product(range(4), repeat=2):
+                powers = (0, a, d_power, (-a-d_power) % 4)
+                anchors = {}
+                equations = set()
+                for word, source in shifted.items():
+                    phase = sp.I**(sum(letter*power for letter, power in zip(word, powers)) % 4)
+                    target = CLASSES[word]
+                    value = phase * values[source]
+                    equations.add(value - anchors.setdefault(target, value))
+                equations.discard(0)
+                if not equations:
+                    free.add((shifts, powers))
+                    continue
+                matrix, _ = sp.linear_eq_to_matrix(list(equations), coefficients)
+                basis, pivots = matrix.rref()
+                eliminated = False
+                for condition in forced_nonzero:
+                    row = sp.linear_eq_to_matrix([condition], coefficients)[0]
+                    for index, pivot in enumerate(pivots):
+                        row -= row[pivot] * basis[index, :]
+                    if row.applyfunc(sp.expand).is_zero_matrix:
+                        eliminated = True
+                        break
+                assert eliminated
+        assert shift_count == expected_shift_count
+        assert free == allowed
+
+
 if __name__ == "__main__":
     check_generators()
     modular_upper_bound()
+    check_rank_eight_relative_cosets()
     print("Exactly 192 surface-preserving transformations modulo diagonal K.")
