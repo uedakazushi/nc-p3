@@ -8,6 +8,15 @@ from verify_central_pbw_support_zero_cubic import blocks, schur_coefficient
 from verify_central_pbw_support_zero_obstructions import quadratic_columns, slice_data
 
 
+def quartic_representatives(x):
+    return {
+        0: -6*x[0]*(x[1]**2*x[18] - x[14]**2*x[5] + x[10]**2*x[6]),
+        4: 6*x[0]*(-x[17]**2*x[4] + x[2]**2*x[15] + x[12]**2*x[6]),
+        11: 6*x[0]*(x[20]**2*x[4] - x[19]**2*x[5] - x[3]**2*x[11]),
+        22: 6*x[0]*(x[9]**2*x[18] - x[7]**2*x[15] + x[8]**2*x[11]),
+    }
+
+
 def compute():
     cuts, linear, basis, _ = slice_data()
     frame = sp.Matrix.hstack(*basis)
@@ -42,12 +51,7 @@ def compute():
     quadratic = cokernel * first_cut.col_join(second_cut)
     assert quadratic[list(witness_rows), :].is_zero_matrix
     assert quadratic.rank() == 19
-    quartics = {
-        0: -6*x[0]*(x[1]**2*x[18] - x[14]**2*x[5] + x[10]**2*x[6]),
-        4: 6*x[0]*(-x[17]**2*x[4] + x[2]**2*x[15] + x[12]**2*x[6]),
-        11: 6*x[0]*(x[20]**2*x[4] - x[19]**2*x[5] - x[3]**2*x[11]),
-        22: 6*x[0]*(x[9]**2*x[18] - x[7]**2*x[15] + x[8]**2*x[11]),
-    }
+    quartics = quartic_representatives(x)
 
     pair_witnesses = {}
     mixed_pairs = {(0, 5): (4, 18), (1, 3): (5, 15), (2, 4): (6, 11)}
