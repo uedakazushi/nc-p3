@@ -9667,3 +9667,65 @@ $r=-1$ では $S$、$r=h^2$ では $P$、$r=-h^2$ では $SP$ を選ぶと、
 定理\ref{thm:central-pbw-support-zero-pure-square-diagonal-full-classification}
 を適用して最後の主張を得る。
 \end{proof}
+
+\begin{theorem}[等係数純平方族の対向階数6の全分類]
+\label{thm:central-pbw-support-zero-pure-square-rank-six-classification}
+等係数純平方母数面で対向切断階数が6の窓は、全て標準14641型の
+二次 Koszul 左右 AS 正則窓で、既分類の対角純平方曲線の窓と同型である。
+定理\ref{thm:central-pbw-support-zero-pure-square-opposite-rank}の
+$p=q$ に加え、$h^4=1$, $p\ne q$ の場合の対角母数は
+\[
+ H=[x+\mathrm i:x-\mathrm i],\qquad x=(p+q)/2
+\]
+である。ここでは $H$ を第二斉次座標と第一斉次座標の比として読む。
+この表示は $x=\pm\mathrm i$ にも有効で、これらは量子窓の一類を与える。
+この母数の端点と不変量 $H^4+H^{-4}$ で、対向階数6の範囲の
+添字保持同型が全て判定できる。
+\end{theorem}
+\begin{proof}
+対向階数の公式により残る条件は $h^4=1$ かつ $p\ne q$ だけである。
+位相行列 $D=\operatorname{diag}(\zeta^{j^2})$ の同時作用は
+等係数面全体で $h\mapsto-\mathrm i h$ を誘導し、$p,q,E$ を保つ。
+これは六語軌道における対角倍率の検算
+（定理\ref{thm:central-pbw-support-zero-pure-square-diagonal-parameter}）
+から直接従う。従って $h=1$ に規格化できる。
+$h=1$ では $z^2=(x^2-1)^2$ であり、$p,q$ を入れ替える
+同時置換 $(1\ 2)$ を用いて $z=x^2-1$ としてよい。
+従って $p=2x-x^{-1}$, $q=E=x^{-1}$ であり、
+$x\ne0$, $x^2\ne1$ である。
+
+文字の巡回置換を $B=(0\ 1\ 3\ 2)$ とし、位置 $j=0,1,2,3$ で
+$B^{-j}$ を作用させる。得られるテンソルは全対称である。
+文字を $(X,Y,U,V)=(0,3,1,2)$ と書くと四次形式は
+\[
+ (2x-x^{-1})(X^4+Y^4+U^4+V^4)
+ +6x^{-1}(X^2Y^2+U^2V^2)
+ +12\bigl((X^2+Y^2)UV+(U^2+V^2)XY\bigr)
+\]
+となる。語の台と係数は
+\path{computations/verify_central_pbw_support_zero_pure_square_family.py}
+で全順列を含めて比較する。
+
+$X=a+b$, $Y=a-b$, $U=c+d$, $V=c-d$ と置き、
+$s=x+x^{-1}$, $t=x-x^{-1}$ と書くと、この式は
+\[
+ 4s(a^4+b^4+c^4+d^4)+24t(a^2b^2+c^2d^2)
+ +48(a^2c^2-b^2d^2)
+\]
+になる。続いて $a=A$, $d=\zeta B_0$, $b=C_0$, $c=\zeta^{-1}D_0$ と置く。
+ここで $\zeta^2=\mathrm i$ である。
+新しい四次式は
+\[
+ 4s(A^4-B_0^4+C_0^4-D_0^4)
+ +24t(A^2C_0^2+B_0^2D_0^2)
+ -48\mathrm i(A^2D_0^2+B_0^2C_0^2).
+\]
+$l=x+\mathrm i$, $m=x-\mathrm i$ とおくと、
+$lm=xs$, $l^2+m^2=2xt$, $m^2-l^2=-4\mathrm i x$ である。
+従ってこれは、定理\ref{thm:central-pbw-support-zero-pure-square-diagonal-as}
+の対角四次式を母数 $[l:m]$ で斉次化し、$2x$ で割ったものに等しい。
+この比較は $x=\pm\mathrm i$ でも成り立つ。
+$lm\ne0$ で $m^4=l^4$ となるには $x^2=1$ または $x=0$ が必要であり、
+これらは既に除かれている。
+従って得られる対角窓は常に正則で、全同型分類も対角曲線から従う。
+\end{proof}

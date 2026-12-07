@@ -1,5 +1,7 @@
 """Check the rank blocks and tangent of the full pure-square trace family."""
 
+from itertools import product
+
 import sympy as sp
 
 import verify_central_pbw_obstructions as schur
@@ -79,8 +81,37 @@ def check_opposite_cut(h, d, e, p, q):
         assert image == {word: expected[label] for word, label in classes.items()}
 
 
+def check_rank_six_special_branch():
+    x = sp.symbols("x", nonzero=True)
+    cycle = (0, 1, 3, 2)
+    weights = (1, 1, 1/x, 1, 2*x-1/x, 1/x)
+    image = {tuple(cycle[(cycle.index(letter)-position) % 4]
+                   for position, letter in enumerate(word)): weights[label]
+             for word, label in word_classes().items()}
+    expected = {
+        **{(j,)*4: 2*x-1/x for j in range(4)},
+        (0, 0, 3, 3): 1/x, (1, 1, 2, 2): 1/x,
+        (0, 0, 1, 2): 1, (1, 2, 3, 3): 1,
+        (0, 1, 1, 3): 1, (0, 2, 2, 3): 1,
+    }
+    for word in product(range(4), repeat=4):
+        assert image.get(word, 0) == expected.get(tuple(sorted(word)), 0)
+
+    a, b, c, d = sp.symbols("a b c d")
+    zeta = (1+sp.I)/sp.sqrt(2)
+    variables = (a+c, zeta*b+d/zeta, d/zeta-zeta*b, a-c)
+    image_quartic = sum(value * sp.prod(variables[j] for j in word)
+                        for word, value in image.items())
+    left, right = x+sp.I, x-sp.I
+    diagonal = (8*left*right*(a**4-b**4+c**4-d**4) +
+                24*(left**2+right**2)*(a*a*c*c+b*b*d*d) +
+                24*(right**2-left**2)*(a*a*d*d+b*b*c*c))
+    assert sp.expand(2*x*image_quartic-diagonal) == 0
+
+
 def compute():
     check_balanced_support()
+    check_rank_six_special_branch()
     h, d, e, p, q = sp.symbols("h d e p q")
     check_opposite_cut(h, d, e, p, q)
     values = (h, d, e, 1, p, q)
