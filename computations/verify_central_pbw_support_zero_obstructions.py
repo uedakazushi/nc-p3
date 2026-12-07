@@ -75,7 +75,7 @@ def check_quadratic_ideal(reduced_rows, pairs):
     assert Counter(flats.values()) == {0: 1, 1: 6, 2: 7, 3: 1}
 
 
-def compute():
+def slice_data():
     relations = [{((i + 1) % 3, (i + 2) % 3): 1,
                   ((i + 2) % 3, (i + 1) % 3): 1} for i in range(3)]
     tensor = base.potential(relations)
@@ -102,6 +102,11 @@ def compute():
         ((character, _),) = weight_parts(vector)
         weights.append(character)
 
+    return cuts, linear, slice_basis, weights
+
+
+def compute():
+    cuts, linear, slice_basis, weights = slice_data()
     cokernel = sp.Matrix.hstack(*linear.T.nullspace()).T
     pairs = list(combinations_with_replacement(range(21), 2))
     first, second = [quadratic_columns(cut, slice_basis, pairs) for cut in cuts]
