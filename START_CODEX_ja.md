@@ -21,15 +21,15 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で三角商の支持数2型の全変形を扱う。
-`sections/central_pbw_components.tex` の `prop:central-pbw-boundary-tangent-certificate` と
-`thm:central-pbw-zero-s-graded-fibers` が、四支持型の接空間と全安定群・全根を与える。
-支持数3点では `thm:triangle-pbw-full-formal-model` に全形式環 (ya,yc,b.c)、
-`cor:triangle-pbw-components-as-open` に二成分14/7・滑らかな交叉6・全AS開近傍がある。
-独立平方係数の実AS族を使い、共通s表示の微分低下を成分の特異性と混同しない。
-支持数0/1/2では安定群が正次元なので、軌道法の線型商を粗商接空間と扱わない。
-既知の量子・孤立split・smooth中央PBWの全ファイバーとsharpの全局所結果も保持する。
-像の全被覆、他の退化境界、像を通る全target成分は未解決である。
+最初は `sklyanin-pbw-component-boundary` で支持数1の全形式枝を扱う。
+`sections/central_pbw_components.tex` の `thm:central-pbw-support-two-equivariant-formal-model` に
+支持数2の残留 Gm×C2 作用を保つ全形式環がある。横断枝15/8・滑らかな交叉7で、
+59軌道方向を戻すと既知の74次元・67次元成分が会う。追加成分はなく全AS開近傍がある。
+`cor:central-pbw-support-two-singular-locus` は表示スキームの被約特異集合を決める。
+支持数1では二つのトーラス重みと反射を保ち、実PBW族・別の正規一次直線・Schur障害を比較する。
+二次候補から全形式枝・AS成分を推測せず、同じ大域成分が局所で分岐する可能性も調べる。
+既知の全ファイバー、四支持型、sharpと支持数3の全局所結果も保持する。
+支持数0/1の全局所環、他の退化境界、全target被覆は未解決である。
 
 ## 並行する研究と次の段階
 

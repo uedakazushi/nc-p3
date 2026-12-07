@@ -15,6 +15,7 @@
 | 非分裂中心PBWの全根・7母数像・Clifford脱出 | [plane_cubic_point_graphs.tex](../../sections/plane_cubic_point_graphs.tex)、`thm:sklyanin-central-pbw-full-fiber`、`cor:central-pbw-seven-parameters`、`prop:sharp-clifford-explicit-escape` |
 | sharp PBW点の全形式環・二成分・AS開近傍 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:sharp-full-formal-gluing-model`、`cor:sharp-pbw-global-component-as-open` |
 | 三角商境界の四型・全根・支持数3の全形式環 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-zero-s-graded-fibers`、`thm:triangle-pbw-full-formal-model` |
+| 支持数2境界のH同変全形式環・特異集合 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-two-equivariant-formal-model`、`cor:central-pbw-support-two-singular-locus` |
 | 孤立split点の全graded表示 | [isolated_split_component.tex](../../sections/isolated_split_component.tex)、`thm:isolated-split-graded-fiber` |
 | 標準四窓の有限周期判定 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-period-test` |
 | 楕円鉛筆内の周期 | [elliptic_reversible_pencil.tex](../../sections/elliptic_reversible_pencil.tex)、`cor:elliptic-pencil-period` |

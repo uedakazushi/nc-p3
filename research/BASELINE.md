@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v76
+# 依存・一次文献・証明位置 — 2026-12-07 / v77
 
 
 ## 二後続の現行依存
@@ -569,4 +569,8 @@ Iyudu–Shkarin, [arXiv:1601.00564v2](https://arxiv.org/pdf/1601.00564v2), Theor
 
 [中心PBW成分](../sections/central_pbw_components.tex) の `prop:central-pbw-boundary-ci-family` は p=q=1,α=0,s³≠1 の全βを対称双対CIで認証する。`prop:central-pbw-boundary-fourier` は全βのFourier同型、`thm:central-pbw-zero-s-graded-fibers` は四支持型の全ファイバー、`cor:central-pbw-boundary-quantum-locus` は正確な量子交叉を与える。非零βの全同型の単項性は双対rank1線三本から直接示し、smooth商の正規直線一意性を退化境界へ流用しない。
 
-`lem:central-pbw-independent-squares-as` と `cor:central-pbw-boundary-seven-as-family` は独立s_iの実七母数AS族を与える。`thm:triangle-pbw-full-formal-model` と `cor:triangle-pbw-components-as-open` は支持数3点の全形式環・二成分・AS開近傍を決定する。sharp点の証明機構を用いる際、微分rank7、CI9実族、有限安定群、共役回転、両対称接超平面とexcellent/Nagata完備化を再確認した。支持数0/1/2は正次元安定群を持ち、全局所環は未決。新しい三スクリプトは係数恒等式・四点接計算・支持数3の二次障害の再現資産であり、高次貼合せは本文の証明に依存する。今回の四次元境界分類・局所計算の新規性は未確定。
+`lem:central-pbw-independent-squares-as` と `cor:central-pbw-boundary-seven-as-family` は独立s_iの実七母数AS族を与える。`thm:triangle-pbw-full-formal-model` と `cor:triangle-pbw-components-as-open` は支持数3点の全形式環・二成分・AS開近傍を決定する。sharp点の証明機構を用いる際、微分rank7、CI9実族、有限安定群、共役回転、両対称接超平面とexcellent/Nagata完備化を再確認した。支持数0/1/2は正次元安定群を持つ。支持数2の全形式環と残留作用は以下で決定し、支持数0/1を残す。新しい三スクリプトは係数恒等式・四点接計算・支持数3の二次障害の再現資産であり、高次貼合せは本文の証明に依存する。今回の四次元境界分類・局所計算の新規性は未確定。
+
+支持数2の同変形式横断は `thm:central-pbw-support-two-equivariant-formal-model` にある。既知の `sections/clifford_rank_slice.tex:thm:symmetric-presentation-product`（全CI飽和の滑らかな69次元積表示）の正確な証明を2026-12-07に再読した。有限接証明書は商上の回転作用を表すので、軌道補正を平均で除いた同変liftへ移して使う。形式指数写像による軌道分離は閉軌道仮定を使わず、主イデアルの半不変生成式と同変Morse・graph直線化・座標liftにより全形式H作用を得る。この形式横断を粗商や形式商stackと同一視しない。
+
+被約特異集合の降下には Stacks Project [Lemma15.51.14, Tag0AH2](https://stacks.math.columbia.edu/tag/0AH2)（G-ringの完備化射はregular）、[Lemma10.112.8, Tag031E](https://stacks.math.columbia.edu/tag/031E)（flat local mapで正則な底と閉fiberから正則性が上昇）、[Lemma10.164.4, Tag07NG](https://stacks.math.columbia.edu/tag/07NG)（正則性の忠実平坦降下）を使う。2026-12-07に三一次本文を主担当が確認した。これら既知入力と局所環の計算から、表示スキームの被約特異集合を対称CI飽和69次元と成分交叉66次元の和、両者の滑らかな交叉を63次元と決める。新規性は未確定。
