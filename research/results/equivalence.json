@@ -698,7 +698,7 @@
     {
       "id": "SUPPORT-ONE-PBW-SELF-INTERSECTION",
       "status": "proof_written",
-      "statement": "At D_(0,100), the reversible formal transverse branch is the rank6 quadric in17 variables, of dimension16. The global irreducible central PBW component has exactly two smooth9-dimensional formal transverse branches meeting scheme-theoretically in a smooth2-dimensional subspace; its full transverse completion is k[[u1,u2,X1..X7,Y1..Y7]]/(XiYj). Adding58 orbit variables gives two67-dimensional formal branches and a smooth60-dimensional intersection. Any additional formal minimal component of the full presentation scheme has transverse dimension at most5, by an Artin-Rees filtered module bound; excellence, reduced completion and formal equidimensionality exclude any further9-dimensional central PBW branch. The full ambient ring and integrability of the5/4 quadratic candidates remain unresolved. The central-component fiber-product model is H-equivariant with explicit weights. Near the base point its reduced singular locus is smooth of dimension60; its local ring is nonnormal with depth61<67, while its transverse depth is3.",
+      "statement": "At D_(0,100), the reversible formal transverse branch is the rank6 quadric in17 variables, of dimension16. The global irreducible central PBW component has exactly two smooth9-dimensional formal transverse branches meeting scheme-theoretically in a smooth2-dimensional subspace; its full transverse completion is k[[u1,u2,X1..X7,Y1..Y7]]/(XiYj). Adding58 orbit variables gives two67-dimensional formal branches and a smooth60-dimensional intersection. Any additional formal minimal component of the full presentation scheme has transverse dimension at most5, by an Artin-Rees filtered module bound; excellence, reduced completion and formal equidimensionality exclude any further9-dimensional central PBW branch. This theorem gives the central component and the bound5; the Ore realization and quartic improvement are recorded separately in SUPPORT-ONE-ORE-COMPONENT and SUPPORT-ONE-QUARTIC-CONE-CUT. The full ambient ring remains unresolved. The central-component fiber-product model is H-equivariant with explicit weights. Near the base point its reduced singular locus is smooth of dimension60; its local ring is nonnormal with depth61<67, while its transverse depth is3.",
       "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-reversible-branch; prop:central-pbw-support-one-small-residual; thm:central-pbw-support-one-pbw-self-intersection; cor:central-pbw-support-one-pbw-singular-locus",
       "dependencies": [
         "SUPPORT-ONE-PBW-QUADRATIC-OBSTRUCTION",
@@ -715,6 +715,75 @@
       "dependency_review": {
         "date": "2026-12-07",
         "scope": "Main and independent agents review the actual reversible branch, induced filtration and Artin-Rees dimension bound, minimal-prime descent, excellent reduced equidimensional central-component completion, exact common two-parameter family and complete fiber-product gluing. Ratliff Proposition15.111.5 and Definition15.111.1 read in primary Stacks texts by main worker. No ambient full-ring, coarse quotient, proof-assistant, human-review or novelty claim. The reduced singular locus, normal-completion obstruction and depth-lemma calculation were also audited; main worker read Stacks0C23/00LX directly."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-ORE-COMPONENT",
+      "status": "proof_written",
+      "statement": "At D_(0,100), the four-parameter quadratic iterated Ore family tu=ut, xu=a ux, xt=b tx, yu=a^-1 uy, yt=b^-1 ty, yx=ab xy+t^2-s u^2+h ut (a,b nonzero) is flat, Koszul and bilateral AS4. Its trace has the fixed base scalar+1, and its transverse derivative is exactly the quadratic component q4 with determinant -2/3. Its formal image is the unique generically reduced smooth4-dimensional ambient branch with that tangent cone. Its G-saturation closure is a distinct projective62-dimensional irreducible component Q, smooth at the base, with an all-AS period1 open neighborhood inside Q. The proof excludes additional formal branches of Q using the stabilizer-rank condition on the remaining five-dimensional cone; it does not identify the whole ambient ring.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-ore-four-family; lem:complete-domain-pure-tangent-cone; lem:realized-radical-cone-component; thm:central-pbw-support-one-ore-branch; lem:good-filtration-cone-support; thm:central-pbw-support-one-ore-global-component",
+      "dependencies": [
+        "SUPPORT-ONE-PBW-QUADRATIC-OBSTRUCTION",
+        "SUPPORT-ONE-PBW-SELF-INTERSECTION",
+        "LiuWangWuOre",
+        "HunekeSwansonIntegralClosure",
+        "StacksCompletionExcellent"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_support_one_ore_four.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent agents review the Ore derivations, four overlaps, trace and actual family, pure tangent-cone/Rees argument, good-filtration support, global dimension and stabilizer-weight exclusion. Main reexecuted the exact verifier and independently matched its four coordinates to the retained19-variable certificate. Known AS input: Liu-Wang-Wu Theorem3.3 and Lemma1.3, read in publisher PDF. No all-ambient AS or full-ring inference."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-PBW-NORMALIZATION-AS",
+      "status": "proof_written",
+      "statement": "The normalization of the global central PBW component at D_(0,100) has exactly two preimages, each smooth of dimension67. Each actual AS9 family times an algebraic58-dimensional orbit slice lifts etale to the corresponding normalization branch. Finite descent from their open images gives an all-AS period1 Zariski neighborhood of the base inside the central PBW component. This does not assert an AS neighborhood in the entire presentation scheme.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-p-normalization-as",
+      "dependencies": [
+        "SUPPORT-ONE-PBW-SELF-INTERSECTION",
+        "SUPPORT-ONE-PBW-SECOND-CENTER",
+        "StacksCompletionExcellent"
+      ],
+      "verification": [],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent agent check finite normalization, common-denominator/flat-completion comparison, two regular completed branches, normal universal property, etale maps and the finite closed-map complement. Stacks035Q,035S and0C23 primary texts checked. No computation is substituted for this proof."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-QUARTIC-OBSTRUCTION",
+      "status": "exact_computation",
+      "statement": "On the support-one five-dimensional quadratic cone T5 with coordinates (s,h,A,B,v)=(z0,z12,z5,z6,y), d=4v, all cubic obstructions vanish. In identity-linear minimal coordinates the primitive quartic row span modulo the full17-dimensional quadratic image is <A^2 h v,B^2 h v>. The normal Jacobian has rank14 on v nonzero and (A,B) nonzero, with selected determinant4^6*12^6*A*v^13. The reviewed change-of-lift argument makes the quartic value independent of arbitrary lower-order corrections there; thus hv nonzero and (A,B) nonzero has no fourth-order lift. This is not a claim that every direction where these quartics vanish integrates.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-support-one-five-quartic-obstruction; eq:central-pbw-support-one-primitive-quartic; eq:central-pbw-support-one-normal-jacobian",
+      "dependencies": [
+        "SUPPORT-ONE-PBW-QUADRATIC-OBSTRUCTION"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_support_one_quartic_obstruction.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent agent reexecute the small exact quartic verifier against the previously regenerated full support-one certificate. Tangent basis independence,17 selected quadratic columns, all cubic values, normal minor and rank2 quartic row span checked. Identity-linear minimal-coordinate and arbitrary-lift invariance arguments reviewed separately. The full19-variable quadratic script is retained from the preceding verification, not rerun here."
+      }
+    },
+    {
+      "id": "SUPPORT-ONE-QUARTIC-CONE-CUT",
+      "status": "proof_written",
+      "statement": "For the whole support-one transverse ring R, the quadratic ideal J2 is strictly smaller than in(I). Inside T5 its full tangent cone is contained set-theoretically in {h=0} union {v=0} union {A=B=0}; on the vA and vB opens h vanishes scheme-theoretically. The proof uses the u-nonzerodivisor in the completed extended Rees ring, the invertible normal Jacobian and the choice-independent primitive quartic. All additional formal minimal branches beyond the reversible, two central-PBW and Ore branches have dimension at most4. The residual module M4 and the nilpotent support have dimension at most4. The h=0 four-plane, possible smaller hidden branches, full reducedness and full ambient ring remain unresolved by this result.",
+      "proof": "sections/central_pbw_components.tex:lem:reduced-linear-cone-order-one-arc; prop:central-pbw-support-one-quartic-cone-cut",
+      "dependencies": [
+        "SUPPORT-ONE-QUARTIC-OBSTRUCTION",
+        "SUPPORT-ONE-ORE-COMPONENT",
+        "SUPPORT-ONE-PBW-QUADRATIC-OBSTRUCTION",
+        "StacksCompletionExcellent"
+      ],
+      "verification": [],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent agents read the full Rees proof: coefficient field and unramified order-one arc, flat completion preserving u, N in(u) improved to N in(u^2), division by u^2, special-fiber cone cut and good-filtration residual support. Stacks00MB primary text checked. No absence of lower-dimensional hidden branches or nilpotents is inferred."
       }
     }
   ]

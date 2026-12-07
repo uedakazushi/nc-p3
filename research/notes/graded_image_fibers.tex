@@ -469,16 +469,46 @@ Artin--Reesと次元の比較により$\dim M\le5$となるため、
 基点近傍で滑らかな60次元となる。基点の局所環は非正規で、深さ61は次元67より小さい。
 これを周囲全体の特異集合や全AS開の結論へ拡張しない。
 
-\paragraph{残る小成分と支持数0。}
-上の結果は$J_2=\operatorname{in}(I)$や周囲全体の全形式環を主張しない。
-5次元・4次元の二次候補が積分されるか、高次障害で除かれるかが次の課題である。
-二重重みを使う小母数族と高次Schur方程式を比較し、二次候補だけでAS性を認定しない。
-支持数0では軌道法接次元21、安定群Lie次元3であり、量子点での全通過成分が残る。
-いずれも横断次元から安定群次元を引くだけの粗商計算では決まらない。
-支持数1の有限入力は
-\path{computations/verify_central_pbw_support_one_obstructions.py}と
-\path{computations/verify_central_pbw_support_one_second_center.py}で再生成できる。
-全形式環・枝の尽性の論証は、これら有限計算とは別に現行本文にある。
+\paragraph{正規化と二つの成分内のAS開。}
+\path{prop:central-pbw-support-one-p-normalization-as}は$\mathcal P$の正規化の基点上のファイバーを二点と決定する。
+両点は67次元で滑らかで、実九母数AS族と58次元軌道横断の積がそれぞれにetaleに入る。
+有限正規化の閉性により、$\mathcal P$内で基点を含む全AS・周期1の開部分が得られる。
+成分全体の完成と正規化の比較には、excellent性と共通分母を用いる。
+
+四母数$(a,b,s,h)$、$ab\ne0$の反復Ore族
+\[
+ tu=ut,\quad xu=aux,\quad xt=btx,\quad yu=a^{-1}uy,\quad yt=b^{-1}ty,
+ \qquad yx=abxy+t^2-su^2+hut
+\]
+は全係数でKoszul・左右AS4であり、基点は$(-1,1,0,0)$である。
+微分は二次障害の四平面を正確に尽くす。
+\path{thm:central-pbw-support-one-ore-global-component}により、その$G$飽和閉包は独立した62次元成分で、
+基点で滑らかかつ成分内の全AS・周期1開を持つ。
+形式枝の極小性には接錐の純次元性を使い、追加の同次元枝の排除には安定群の階数条件を使う。
+単に実族の微分が四次元というだけで大域成分性・滑らかさを結論していない。
+
+\paragraph{五次元候補の四次障害と残余。}
+$T_5$上で$(s,h,A,B,v)=(z_0,z_{12},z_5,z_6,y)$、$d=4v$とする。
+三次障害は全て消えるが、二次障害像を除いた四次の行空間は
+\[
+ \langle A^2hv,\ B^2hv\rangle
+\]
+となる。法Jacobianは$v\ne0$、$(A,B)\ne(0,0)$で階数14であり、
+任意の低次補正を許してもこの四次値は消えない。
+特定のSchur持上げの失敗だけではなく、一般五次元方向の積分を妨げる障害である。
+\path{prop:central-pbw-support-one-quartic-cone-cut}は、拡大Rees環で法変数を二次まで消し、
+非零因子による除算を行って、全接錐の残余を
+\[
+ T_5\cap\bigl(\{h=0\}\cup\{v=0\}\cup\{A=B=0\}\bigr)
+\]
+へ制限する。従って$J_2\subsetneq\operatorname{in}(I)$であり、未知枝・残余加群・冪零支持は全て次元4以下となる。
+$h=0$四平面の全次数AS実現、交叉に隠れた低次元枝・冪零構造、周囲全体の全形式環はまだ決まっていない。
+支持数0の軌道法接次元21・安定群Lie次元3と、全通過成分の問題も残る。
+
+再現は\path{research/guides/commands.json}の支持数1検算を使う。
+四次検算には、\path{computations/verify_central_pbw_support_one_obstructions.py}の
+\texttt{--output}で生成した現行証明書を\texttt{--certificate}で渡す。
+Ore・四次の小検算は有限恒等式の確認であり、AS性・全形式枝・正規化・Rees環の証明は現行本文を参照する。
 
 \subsection{像の分類と、像を通る全成分の分類}
 像の被覆、全ファイバー、像と交わる全既約成分は別々に完成条件を持つ。

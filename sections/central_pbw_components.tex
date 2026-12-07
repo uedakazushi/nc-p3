@@ -2360,8 +2360,9 @@ $(d+8y,\mathbf D,\mathbf A,c_0)$が正確にこの接平面を定める。
 ここで$J_2$は幾何学的横断のSchur方程式の二次初項が生成するイデアルである。
 全初期イデアルを$\operatorname{in}(I)$とすれば$J_2\subseteq\operatorname{in}(I)$は成り立つが、
 この有限計算では等号を主張しない。
-特に五次元・四次元の二次錐成分の積分可能性、
-全形式環、および全形式枝の個数は未決定である。
+この有限証明書だけでは、五次元・四次元の二次錐成分の積分可能性、
+全形式環、および全形式枝の個数は決まらない。
+四次元成分の実現と五次元候補の高次障害は、後の各命題で別に扱う。
 二つの九次元接平面については実際の全AS族が存在する一方、
 その事実だけでそれらが全体の形式既約成分だとは述べない。
 形式枝の尽性と全貼合せには、後の定理\ref{thm:central-pbw-support-one-pbw-self-intersection}の
@@ -2647,10 +2648,713 @@ $2\ge\min(9,\operatorname{depth}R_{\mathcal P}-1)$なので、深さは正確に
 従って元の局所環の深さは61である。
 \end{proof}
 
+\begin{proposition}[中央PBW成分の正規化と全AS開近傍]
+\label{prop:central-pbw-support-one-p-normalization-as}
+支持数一の基点を$w$とし、中央PBW成分の正規化を
+$\nu:\mathcal P^\nu\longrightarrow\mathcal P$とする。
+$\nu^{-1}(w)$は相異なる二点であり、$\mathcal P^\nu$は両点で滑らかな67次元である。
+二つの実際の九母数AS族に58軌道方向を加えた射は、
+それぞれの点で正規化へのエタール写像を与える。
+特に$w$を含む$\mathcal P$のあるZariski開近傍の全幾何点は、
+最小周期1の標準AS正則indexed代数を表す。
+これは$\mathcal P$上の開近傍であり、周囲全体の開近傍とは区別する。
+\end{proposition}
+\begin{proof}
+$A=\mathcal O_{\mathcal P,w}$と置く。
+有限型体上のexcellent整スキームはNagataなので、その正規化は有限である
+\cite[Tag 035S]{StacksCompletionExcellent}。
+$A$の整閉包$A^\nu$も有限であり、$w$の上で半局所となる。
+ここで
+\[
+ A^\nu\otimes_A\widehat A
+ \cong\bigl(\widehat A\bigr)^\nu
+\]
+を直接確認する。左辺は$A^\nu$の有限個の閉点局所環の完備化の積である。
+各局所環はexcellentかつ正規なので、この積は正規である
+\cite[Tag 0C23]{StacksCompletionExcellent}。
+また$A^\nu$は有限双有理であるから、ある$0\ne f\in A$について
+$A_f=(A^\nu)_f$となる。
+平坦な完備化の後でも$f$は非零因子であり、左辺は$\widehat A$の
+全商環内の有限双有理正規拡大となる。従って左辺はその正規化に等しい。
+
+定理\ref{thm:central-pbw-support-one-pbw-self-intersection}により、
+$\widehat A$は二つの67変数の正則完備局所環の、
+共通の60変数環上のfiber productである。
+その正規化は二つの正則環の直積である。
+実際、この直積は有限であり、各極小素上の全商環は変わらず、正規でもある。
+従って$w$上の正規化の点はちょうど二つであり、
+各点の完備局所環は67変数の形式冪級数環となる。
+完備化による正則性の比較から、正規化はこれらの点で滑らかである。
+
+$G$の単位元を通る、安定群のLie代数の補空間を接空間とする滑らかな58次元の代数的局所切片$K$を取る。
+基点を含む$K$と二つの実九母数AS族の小開集合$T_i$を既約に取ると、
+$K\times T_i\longrightarrow\mathcal P$の基点での完成像は、
+それぞれ一つの67次元形式枝そのものである。
+像の閉包は67次元なので、既約な$\mathcal P$全体に等しく、この射は支配的である。
+始域は滑らか、従って正規であり、正規化の普遍性から
+\[
+ K\times T_i\longrightarrow\mathcal P^\nu\longrightarrow\mathcal P
+\]
+と一意に因子化する\cite[Tag 035Q(4)]{StacksCompletionExcellent}。
+完成局所環上では各枝の同型となるため、第一の射は対応する点でエタールである。
+必要に応じて始域を縮め、その開像を$V_i\subset\mathcal P^\nu$とする。
+$V_1\cup V_2$は$w$の上の全二点を含み、その各幾何点の像は
+実際のAS族の基底変更から得られるので、標準ASで最小周期1である。
+
+$\nu$は有限、従って閉写像であるから、
+\[
+ U=\mathcal P\setminus
+ \nu\bigl(\mathcal P^\nu\setminus(V_1\cup V_2)\bigr)
+\]
+は$w$を含む開集合となる。
+正規化は全射であり、$U$の各幾何点は上のAS族の像として得られる。
+これが所要の全AS開近傍である。
+\end{proof}
+
 \begin{remark}[決定した範囲]
 上の定理は既存の中央PBW大域成分の完成を決定したものである。
 全体の横断環$R$の全初期イデアルが$J_2$に等しいことは主張していない。
-五次元・四次元の二次錐成分が実際の形式枝へ積分できるか、
-またその支持上の冪零構造が存在するかは未決定である。
+四次元Ore枝の実現と五次元候補の高次障害は、以下で別に扱う。
+周囲全体の形式環と冪零構造は、この二枝の定理だけからは決まらない。
 全体のAS開近傍も、この部分結果のみからは結論しない。
+\end{remark}
+
+\subsection{支持数一における四次元Ore枝の独立性}
+
+以下、$\Lambda=k[[z_0,\ldots,z_{18}]]$、$R=\Lambda/I$を前節の
+$H$同変な幾何学的形式横断とする。
+全体の射影完成は$R$に58個の軌道変数を付加したものである。
+二次障害の被約分解$J_2$と、五つの素イデアルの記法を保持する。
+
+\begin{proposition}[四次元二次錐成分を実現する反復Ore族]
+\label{prop:central-pbw-support-one-ore-four-family}
+$a,b\in k^\times$、$s,h\in k$に対して、四生成元の順序を
+$(u,x,y,t)=(x_0,x_1,x_2,t)$とし、
+\begin{equation}\label{eq:central-pbw-support-one-ore-four-relations}
+ \begin{split}
+ tu&=ut,\qquad xu=a ux,\qquad xt=b tx,\\
+ yu&=a^{-1}uy,\qquad yt=b^{-1}ty,\\
+ yx&=abxy+t^2-su^2+hut
+ \end{split}
+\end{equation}
+で定まる代数を$A_{a,b,s,h}$とする。
+全母数でこれは標準14641型quadratic Koszul左右AS正則代数であり、
+$u^it^jx^ky^\ell$がPBW基底を与える。
+$(a,b,s,h)=(-1,1,0,0)$で支持数一の代数$D$に一致する。
+
+この四母数全AS族のtraceを有限四窓へ送った族は、基点の幾何学的横断において
+階数4の微分を持ち、接平面は正確に
+\[
+ V(\mathfrak q_4)=\langle z_0,z_{12},y,d\rangle
+\]
+である。従って二次障害錐の四次元成分の全接方向は、
+滑らかな四次元の実際の全AS族で同時に実現される。
+形式枝としての独立性と大域成分性は、以下の定理\ref{thm:central-pbw-support-one-ore-branch}と
+定理\ref{thm:central-pbw-support-one-ore-global-component}で別に証明する。
+\end{proposition}
+\begin{proof}
+$B=k[u,t]$、$f=t^2-su^2+hut$とする。
+$\sigma(u)=au$, $\sigma(t)=bt$を$B$の自己同型とし、
+$B[x;\sigma]$上に
+\[
+ \tau(u)=a^{-1}u,\quad \tau(t)=b^{-1}t,\quad \tau(x)=abx,
+ \qquad \delta(u)=\delta(t)=0,\quad\delta(x)=f
+\]
+を定める。$\tau$は二つの関係$xu=a ux$, $xt=btx$を保つ可逆な自己同型である。
+$\delta$を$\tau$-導分として延長する際の関係保存条件は
+\[
+ \delta(xu-a ux)=fu-a\tau(u)f=fu-uf=0,
+\]
+\[
+ \delta(xt-btx)=ft-b\tau(t)f=ft-tf=0
+\]
+であり、$B$の可換性から成立する。
+従って式\eqref{eq:central-pbw-support-one-ore-four-relations}は反復Ore拡大
+\[
+ A_{a,b,s,h}=k[u,t][x;\sigma][y;\tau,\delta]
+\]
+そのものである。これで表示したPBW基底と$H_A(z)=(1-z)^{-4}$が得られる。
+次数一の四生成元による二次書換えでは、四つの三文字重複だけが生じ、
+上のOre整合性がその全てを解消する。従って二次PBW性からKoszul性も従う。
+多項式環$k[u,t]$はtwisted Calabi--Yau次元2であり、
+二つの可逆なOre自己同型について
+\cite[Theorem~3.3]{LiuWangWuOre}を二回適用すると次元4になる。
+同\cite[Lemma~1.3]{LiuWangWuOre}と次数付きaugmentationから左右AS性が従う。
+Hilbert級数とKoszul性を合わせると双対次数列は$1,4,6,4,1$となる。
+また各次数のPBW単項式が係数環上でも基底なので、この全母数族は次数ごとに平坦である。
+
+traceと横断微分を直接指定する。
+$\rho$を一位置回転、
+$C(v_1v_2v_3v_4)=\sum_{j=0}^3(-1)^j\rho^j(v_1v_2v_3v_4)$と置き、
+\begin{align*}
+ w(a,b,s,h)={}&-C(uxyt)+b^{-1}C(uxty)+(ab)^{-1}C(uyxt)\\
+ &-a^{-1}C(uytx)-C(utxy)+(ab)^{-1}C(utyx)\\
+ &+\frac{s}{ab}C(uuut)-\frac1{ab}C(uttt)-\frac{h}{2ab}C(utut)
+\end{align*}
+とする。最後の$1/2$は$utut$の回転軌道が長さ2であることによる。
+式\eqref{eq:central-pbw-support-one-ore-four-relations}で最初の二文字を標準形へ直すと
+$w$は零になるから、$w\in R\otimes V^{\otimes2}$である。
+反巡回性から残る二位置でも同じことが成り立ち、$w$は最高交叉に属する。
+$[tuxy]w=1$なので零ではなく、全母数のAS性とKoszul性から最高交叉の生成元である。
+従ってこれが有限Frobenius開部分への全母数trace族を与える。
+基点では前述の$w_D$と定数倍なしに一致する。
+
+命題\ref{prop:central-pbw-support-one-quadratic-certificate}の固定座標で、
+微分$(da,db,ds,dh)$を$(z_0,y,z_{12},d)$へ写す行列は
+\[
+ \begin{pmatrix}
+ 0&0&1&0\\
+ -\frac12&\frac16&0&0\\
+ 0&0&0&1\\
+ 0&-\frac43&0&0
+ \end{pmatrix},\qquad \det=-\frac23.
+\]
+他の十五横断成分は零である。
+この等式は、上記の全次数traceを微分して、59次元の軌道方向を除いた有理数行列で確認できる。
+\path{verify_central_pbw_support_one_ore_four.py}は四つのPBW重複、全trace係数、
+最高交叉条件、基点の一致、およびこの横断行列を生成済みJSONなしで再検算する。
+微分の単射性から、幾何学的形式横断への写像は四変数の滑らかな形式的閉部分を与える。
+その全接平面は$V(\mathfrak q_4)$である。
+\end{proof}
+
+\begin{lemma}[完備局所整域の接錐の純次元性]
+\label{lem:complete-domain-pure-tangent-cone}
+完備Noether局所整域$(A,\mathfrak m)$について、
+$\operatorname{gr}_{\mathfrak m}A$の全ての極小成分の次元は$\dim A$に等しい。
+\end{lemma}
+\begin{proof}
+これは形式的純次元な局所環についての既知の定理
+\cite[Proposition 5.4.8, pp.~103--104]{HunekeSwansonIntegralClosure}の特別な場合である。
+適用範囲を明確にするため、今回必要な整域の場合の証明を記す。
+$d=\dim A$、$u=T^{-1}$と置き、拡大Rees環
+\[
+ C=A[\mathfrak mT,T^{-1}]\subset A[T,T^{-1}],\qquad
+ \mathfrak n=(\mathfrak m,\mathfrak mT,u)
+\]
+を取る。これは$A$上有限型の整域であり、$\mathfrak n$は剰余体$A/\mathfrak m$を持つ極大イデアルである。
+完備局所環は普遍鎖状である。
+$\operatorname{Frac}C=\operatorname{Frac}A(T)$なので、次元公式
+\cite[Tag 02IJ]{StacksCompletionExcellent}により
+\[
+ \dim C_{\mathfrak n}=\operatorname{ht}\mathfrak n=d+1
+\]
+を得る。
+$C/uC\cong\operatorname{gr}_{\mathfrak m}A$の極小素は斉次であり、
+その逆像$\mathfrak q$は全て$\mathfrak n$に含まれる。
+$u$は非零なので、主イデアル定理から$\operatorname{ht}\mathfrak q=1$である。
+局所整域$C_{\mathfrak n}$は鎖状であり、従って
+\[
+ \dim C_{\mathfrak n}/\mathfrak qC_{\mathfrak n}=d.
+\]
+有限生成の標準次数付き体上整域の次元は斉次極大イデアルで局所化しても変わらない。
+よって対応する$\operatorname{gr}_{\mathfrak m}A$の各成分の次元は$d$である。
+\end{proof}
+
+\begin{lemma}[被約な接錐成分を実現する形式枝]
+\label{lem:realized-radical-cone-component}
+$\Lambda=k[[z_1,\ldots,z_N]]$、$I\subset\Lambda$とし、
+$J\subseteq\operatorname{in}(I)$を斉次被約イデアルとする。
+$\mathfrak q\in\operatorname{Min}(J)$について、
+$I\subseteq K$を満たす素イデアル$K$が存在して
+$\operatorname{in}(K)=\mathfrak q$であると仮定する。
+このとき$K$は$I$上の極小素であり、$\mathfrak q$を接錐に含む形式枝はこの一枝だけである。
+さらに$(\Lambda/I)_{K/I}$は体であり、$K$に対応する孤立一次成分は被約である。
+\end{lemma}
+\begin{proof}
+$I$上の極小素$\mathfrak p\subseteq K$を取ると
+\[
+ J\subseteq\operatorname{in}(\mathfrak p)\subseteq\mathfrak q
+\]
+である。$\mathfrak q$は$J$の極小素なので、$\operatorname{in}(\mathfrak p)$の極小素でもある。
+前補題を完備局所整域$\Lambda/\mathfrak p$に適用すると
+\[
+ \dim\Lambda/\mathfrak p
+ =\dim k[z]/\mathfrak q=\dim\Lambda/K.
+\]
+素イデアルの真の包含なら次元が落ちるので、$\mathfrak p=K$である。
+
+次に$R=\Lambda/I$とし、$C=R[\mathfrak m_RT,T^{-1}]$を取る。
+$J$の被約性と$J\subseteq\operatorname{in}(I)\subseteq\mathfrak q$から
+\[
+ (\operatorname{gr}R)_{\mathfrak q/\operatorname{in}(I)}
+ \cong k[z]_{\mathfrak q}/\mathfrak qk[z]_{\mathfrak q}
+\]
+は体である。
+$C/uC=\operatorname{gr}R$におけるこの素の逆像を$\mathfrak Q$とする。
+$C_{\mathfrak Q}/uC_{\mathfrak Q}$は体なので、その極大イデアルは$(u)$である。
+$u=T^{-1}$は$C\subset R[T,T^{-1}]$で非零因子であり、局所化後も非零因子である。
+従って$C_{\mathfrak Q}$は一次元正則局所環、すなわち離散付値環である
+\cite[Tag 00PD]{StacksCompletionExcellent}。
+
+$u$は全ての極小素を避け、$C[1/u]=R[T,T^{-1}]$であるから、
+$C$の極小素は$R$の極小素に一対一に対応する。
+$R/\mathfrak p$の接錐が$V(\mathfrak q)$を含むなら、対応する$C$の極小素は
+$\mathfrak Q$に含まれる。
+しかし離散付値環$C_{\mathfrak Q}$には極小素が一つしかない。
+よって$V(\mathfrak q)$へ特殊化する枝は、既に存在する$K/I$の一枝に限る。
+その極小素でさらに局所化すると$C$は体になる。
+これは$R_{K/I}$からの忠実平坦なLaurent局所化なので、$R_{K/I}$も被約であり、
+零次元局所環であることから体である。
+従って$I\Lambda_K=K\Lambda_K$であり、その収縮である孤立一次成分は正確に$K$である。
+\end{proof}
+
+\begin{theorem}[四次元Ore族は独立した滑らかな形式枝を与える]
+\label{thm:central-pbw-support-one-ore-branch}
+命題\ref{prop:central-pbw-support-one-ore-four-family}の実際の四母数AS族を
+形式横断へ射影した像のイデアルを$I_4$とする。
+これは$I$の極小素であり、
+\[
+ \operatorname{in}(I_4)=\mathfrak q_4,\qquad
+ R_4=\Lambda/I_4\cong k[[r_1,r_2,r_3,r_4]].
+\]
+この接錐成分に対応する形式枝は唯一で、一般点で被約である。
+反転枝および二つの中央PBW枝とは異なる。
+\end{theorem}
+\begin{proof}
+実族の横断微分の階数は4であり、指定小行列式は$-2/3$である。
+従って滑らかな四変数形式閉埋込みとなり、接平面の理想が$\mathfrak q_4$なので
+$\operatorname{in}(I_4)=\mathfrak q_4$である。
+前補題を被約な$J_2$へ適用すれば主張を得る。
+他の三枝とは次元または初期素イデアルが異なる。
+\end{proof}
+
+\begin{lemma}[良いfiltrationと支持の接錐]
+\label{lem:good-filtration-cone-support}
+Noether局所環$(R,\mathfrak m)$上の有限加群$M$に二つの良いfiltration $F,G$を入れると、
+$\operatorname{gr}_FM$と$\operatorname{gr}_GM$の
+$\operatorname{gr}_{\mathfrak m}R$上のannihilatorの根基は等しい。
+特に$R/\mathfrak p\hookrightarrow M$があり、$M$の良いfiltrationをこの部分加群へ誘導すれば、
+通常の接錐$\operatorname{Spec}\operatorname{gr}_{\mathfrak m}(R/\mathfrak p)$は
+$\operatorname{Supp}\operatorname{gr}_FM$に含まれる。
+\end{lemma}
+\begin{proof}
+良いfiltrationは有界なずれで比較でき、ある$c$について
+$F^{n+c}M\subseteq G^nM\subseteq F^{n-c}M$となる。
+斉次元$\overline a\in\operatorname{gr}_{\mathfrak m}R$が$\operatorname{gr}_FM$を零化し、
+その次数を$d$、持上げを$a\in\mathfrak m^d$とすると
+$aF^nM\subseteq F^{n+d+1}M$である。
+従って$N>2c$について
+\[
+ a^NG^nM\subseteq F^{n-c+N(d+1)}M
+ \subseteq G^{n+Nd+N-2c}M\subseteq G^{n+Nd+1}M.
+\]
+よって$\overline a^N$が$\operatorname{gr}_GM$を零化する。
+$F,G$を入れ替えて根基の一致を得る。
+部分加群への誘導filtrationはArtin--Reesにより良く、対応するgraded加群は
+$\operatorname{gr}_FM$へ単射となる。
+その支持を通常の極大イデアル進filtrationの支持に置き換えれば後半が従う。
+\end{proof}
+
+\begin{proposition}[残る形式枝の接錐は五次元候補に含まれる]
+\label{prop:central-pbw-support-one-remaining-five-cone}
+$I_B,I_1,I_2,I_4$以外の$R$の極小素$\mathfrak p$について、
+\[
+ \operatorname{Spec}\operatorname{gr}(R/\mathfrak p)
+ \subseteq V(\mathfrak q_5).
+\]
+従ってその次元は高々5である。
+この主張は、残る枝が一つであることや、次元が正確に5であることを含まない。
+\end{proposition}
+\begin{proof}
+\[
+ I_* =I_B\cap I_1\cap I_2\cap I_4,\qquad
+ J_* =\mathfrak q_{16}\cap\mathfrak q_9^{(1)}\cap\mathfrak q_9^{(2)}\cap\mathfrak q_4,
+ \qquad M=I_*/I
+\]
+と置く。$J_2=J_*\cap\mathfrak q_5$なので、前節の誘導filtrationの議論により
+\[
+ \operatorname{gr}M=\operatorname{in}(I_*)/\operatorname{in}(I)
+ \quad\text{は}\quad J_*/J_2\text{の部分商}
+\]
+であり、$\mathfrak q_5$によって零化される。
+既知の四極小素とは異なる$\mathfrak p$で局所化すると$M_{\mathfrak p}=R_{\mathfrak p}\ne0$である。
+$\mathfrak p$は$\operatorname{Supp}M$の極小素でもあるから、$\operatorname{Ass}M$に属する。
+従って$R/\mathfrak p\hookrightarrow M$があり、前補題から接錐の包含を得る。
+\end{proof}
+
+\begin{theorem}[六十二次元Ore成分]
+\label{thm:central-pbw-support-one-ore-global-component}
+四母数Ore族の$G$飽和の閉包を$\mathcal Q$とする。
+これは射影有限候補の被約既約成分であり、次元は62である。
+支持数一の基点で$\mathcal Q$は滑らかで、
+\[
+ \widehat{\mathcal O}_{\mathcal Q,[w]}
+ \cong k[[r_1,r_2,r_3,r_4,t_1,\ldots,t_{58}]].
+\]
+さらに、この点を含む$\mathcal Q$のZariski開近傍で全点が標準ASかつ最小周期1である。
+これは反転成分$\mathcal B$および中央PBW成分$\mathcal P$とは異なる。
+\end{theorem}
+\begin{proof}
+Ore母数を$(\alpha,\beta,s,h)$、基点を$(-1,1,0,0)$とする。
+残留二次元トーラス$H^\circ$の元
+$g_{\lambda,z}=\operatorname{diag}(\lambda,z,z^{-1},1)$は、族全体で
+\[
+ (\alpha,\beta,s,h)\longmapsto(\alpha,\beta,\lambda^2s,\lambda h)
+\]
+と作用する。特に$z$の一トーラスは族の全点を固定する。
+$G\times\Theta\to\mathcal F$のファイバーは$H^\circ$による自由な二次元軌道を含むから、
+$\dim\mathcal Q\le60+4-2=62$である。
+基点での58軌道方向と実際の四変数方向は独立なので、逆の次元下界も成立する。
+従って$\dim\mathcal Q=62$であり、$G\times\Theta$の既約性から$\mathcal Q$も既約である。
+
+既に証明した極小形式枝$I_4$を代数的局所環へ収縮すると、
+完備化の平坦性とgoing-downにより全体の極小素を得る。
+$\mathcal Q$の方程式は実族の完成像で全て零となるため、
+その局所イデアルは$I_4$に軌道変数を付加した理想の収縮に含まれる。
+従って対応する大域成分は$\mathcal Q$に含まれる。
+excellentな局所整域の完成は純次元であるため、この大域成分の次元は
+$4+58=62$である。
+従って$\mathcal Q$と一致し、$\mathcal Q$は大域成分である。
+
+$\mathcal Q$の局所整域はexcellentなので、完成は被約かつ純62次元である。
+その形式横断の極小成分は従って全て四次元であり、
+前節の平坦なgoing-downの議論から全体$R$の極小成分でもある。
+
+この次元論だけでは、同じ$\mathcal Q$の完成に別の四次元枝が存在する可能性は消えない。
+それを除くために、上記の一トーラスを使う。
+射影$G$作用のLie微分の階数が59以下という条件は閉条件である。
+Ore族とその$G$飽和では全ての点の安定群が一次元以上なので、
+この条件は閉包$\mathcal Q$全体に成り立つ。
+
+$H$不変な形式横断$S$を取った構成で、
+$\operatorname{Lie}G=\mathfrak a\oplus\operatorname{Lie}H$、$\dim\mathfrak a=58$と書く。
+形式作用写像$\exp(\mathfrak a)\times S\to\widehat{\mathbf P(V^{\otimes4})}$は同型である。
+$S$上のLie作用の行列をこの積座標で書けば、$\mathfrak a$から軌道方向への
+58次ブロックの行列式は単元であり、$\operatorname{Lie}H$からその方向へのブロックは零である。
+従って形式的にも
+\[
+ \operatorname{rank}(\operatorname{Lie}G\text{の作用})
+ =58+\operatorname{rank}(\operatorname{Lie}H\text{の作用})
+\]
+が成立する。
+最小19変数表示への消去も$H$同変なので、$\mathcal Q$の横断理想は
+$H^\circ$の重み行列の全ての二次小行列式を含む。
+具体的に$z_i$の二重みを$\omega_i$とすると、これらは
+$\det(\omega_i,\omega_j)z_iz_j$という斉次単項式である。
+
+未知の四次元形式枝が$\mathcal Q$にあれば、前命題によりその接錐は
+$V(\mathfrak q_5)$に含まれる。
+この五空間の自由座標を
+\[
+ (U,B,A_+,A_-,Y)=(z_0,z_{12},z_5,z_6,y),\qquad d=4y
+\]
+とすると、重みは順に
+\[
+ (2,0),\ (1,0),\ (-1,2),\ (-1,-2),\ (0,0)
+\]
+である。重み行列の階数が1以下の部分は
+\[
+ UA_+=UA_-=BA_+=BA_-=A_+A_-=0
+\]
+で定まり、その最大次元は3である。
+実際、$A_+=A_-=0$なら自由座標は$U,B,Y$の三つ、
+片方の$A$が非零なら他方と$U,B$が零になって自由座標は二つである。
+よって未知枝の接錐次元は高々3となり、その枝の次元4に矛盾する。
+
+以上で全ての他の形式枝が除かれたため、被約な完成は正確に
+$R_4[[t_1,\ldots,t_{58}]]$である。
+これは正則なので、$\mathcal Q$は基点で滑らかである。
+最後に、$G$内で安定群のLie代数に相補的な接空間を持つ滑らかな代数的58次元切片を選び、
+それと実際の四母数AS族の積から$\mathcal Q$への作用写像を取る。
+基点で微分が同型なので、この写像は基点の開近傍でエタールである。
+その像は開であり、全点がgraded Ore代数とindexed同型なのでASかつ周期1である。
+$\dim\mathcal B=74$、$\dim\mathcal P=67$との比較で、成分の相違も従う。
+\end{proof}
+
+\begin{remark}[全体について残る問題]
+四次元Ore枝とその大域成分を認証しても、全体の初期イデアルが$J_2$に等しいとは限らない。
+未決定の形式枝の接錐は$V(\mathfrak q_5)$内へ限定されたが、
+高次方程式によってさらに切られることや、複数の低次元枝になることは排除していない。
+全体の被約性、残る枝の全AS性、全体のAS開近傍もこの定理には含めない。
+\end{remark}
+
+\subsection{五次元二次錐候補に対する最初の高次障害}
+
+支持数一の基点の幾何学的形式横断を$\operatorname{Spf}R$とし、
+\[
+ R=k[[z_0,\ldots,z_{18}]]/I
+\]
+という最小表示を取る。これは残留群の作用を保持する横断であり、粗商ではない。
+二次イデアル$J_2$とその五次元素成分$\mathfrak q_5$は
+命題\ref{prop:central-pbw-support-one-quadratic-decomposition}のものとする。
+その線型空間を
+\[
+ T_5=V(\mathfrak q_5),\qquad
+ (s,h,A,B,v)=(z_0,z_{12},z_5,z_6,y),\qquad d=4v
+\]
+で母数化する。ここで$A,B$は単なる二母数であり、代数やflatteningの記号ではない。
+
+\begin{proposition}[五次元候補の消去できない四次障害]
+\label{prop:central-pbw-support-one-five-quartic-obstruction}
+$T_5$全体には、隣接階数条件を三次まで満たす明示的な持上げがある。
+一方、その一般の接方向は四次まで持ち上がらない。
+より正確には、200行Jacobianの左余核を$W$、全19横断方向の二次障害像を
+$U_2\subset W$とすると、
+\[
+ \dim W=22,\qquad \dim U_2=17,
+\]
+であり、三次まで持ち上げた族の四次障害を$W/U_2$へ写して得る五つの形式の線型包は
+\begin{equation}\label{eq:central-pbw-support-one-primitive-quartic}
+ \langle A^2hv,\ B^2hv\rangle
+\end{equation}
+である。この四次障害は、一般の$\xi\in T_5$に対する任意の二次・三次横断補正では消せない。
+従って$T_5$を接空間とする滑らかな五次元の形式的部分族は存在しない。
+\end{proposition}
+\begin{proof}
+まず有限計算の手順と、その値の不変性を分けて示す。
+基点テンソルの二つのSchur補行列を$S$、その線型部分を$L$とする。
+$\operatorname{rank}L=178$である。
+$T_5$の五つの256係数代表を並べた行列を$T$とすると、
+\[
+ w(\theta)=w_0+T\theta+w_2(\theta)+w_3(\theta),\qquad
+ \theta=(s,h,A,B,v)
+\]
+という持上げを次のように構成できる。
+$w_j$は次数$j$の同次多項式である。
+
+Schur二次項を15単項式について作り、$L$の可逆178次小行列で
+$Lw_2=-S_2(T\theta)$を解く。
+二次障害は$T_5$上で零なので、この式は解を持つ。
+残留トーラスの重み成分を取り、反射と対称化後の回転について平均すれば、
+$w_2$を同変に選べる。
+この持上げの三次項を$\operatorname{coker}L$へ射影すると、35単項式の係数は全て零になる。
+同じ178次小行列と平均操作で$w_3$を解ける。
+この段階で$S(w(\theta))$は次数4以上となる。
+
+四次項の計算には、各flatteningを基点でブロック消去し、
+その可逆部分を$M_0$、一次・二次・三次補正のブロックを
+$M_i,B_i,C_i$と書くとよい。
+四次Schur項は
+\[
+\begin{split}
+ -C_1M_0^{-1}B_3-C_2M_0^{-1}B_2-C_3M_0^{-1}B_1
+ &+C_1M_0^{-1}M_1M_0^{-1}B_2\\
+ +C_1M_0^{-1}M_2M_0^{-1}B_1
+ +C_2M_0^{-1}M_1M_0^{-1}B_1
+ &-C_1M_0^{-1}M_1M_0^{-1}M_1M_0^{-1}B_1
+\end{split}
+\]
+である。これを70単項式について展開し、$W$へ射影する。
+さらに、全19方向の二次障害を生成する17列を取り、その左核で$W/U_2$へ写す。
+得られた$5\times70$行列の階数は2であり、行基本変形で
+式\eqref{eq:central-pbw-support-one-primitive-quartic}を得る。
+この段階では、五方向だけの二次像でなく、全19方向の二次像を除いている。
+\path{verify_central_pbw_support_one_quartic_obstruction.py}は固定された19基底を入力として
+この全計算を有理数上で行い、三次消滅、17次元の二次像、五次元の商、
+四次の二形式を厳密に確認する。
+
+次に、この値が選んだ持上げの失敗だけを表していないことを示す。
+幾何学的横断の形式座標を、いま構成した三次までの持上げに沿って選び直せば、
+方程式を
+\[
+ F=F_2+F_3+F_4+\cdots
+\]
+と書いたとき$F_2|_{T_5}=F_3|_{T_5}=0$となり、
+$F_4|_{T_5}$の$W/U_2$への像が上で計算したものになる。
+この座標変更の一次部分は恒等であり、$F_2$は変わらない。
+ここで、計算したテンソルの持上げと最小形式表示との対応は次のように固定できる。
+まず$\ker L$の線型補空間を取り、独立な178式を形式陰関数定理で解く。
+上で得た三次jetの$\ker L$への射影は$T_5$の包含を一次部分に持つので、
+自由な78変数の形式座標変更へ延長できる。
+軌道の59方向も形式的に分離し、その残りの19変数を用いる。
+この座標変更の後の陰関数による持上げは、計算したjetと三次まで一致する。
+四次での差のSchur像は$L$の像に属するため、$W$で消える。
+また消去に伴う方程式の可逆な行操作の非定数項は、
+$T_5$上で既に零となった一次から三次の式に掛かるので、四次の$W$値を変えない。
+従って式\eqref{eq:central-pbw-support-one-primitive-quartic}は、
+この最小形式表示の$F_4|_{T_5}$を正確に計算している。
+
+一般の$\xi\in T_5$について
+\begin{equation}\label{eq:central-pbw-support-one-normal-jacobian}
+ \ker DF_2(\xi)=T_5
+\end{equation}
+が成り立つ。実際、法変数を
+$(\mathbf D,\mathbf C,c_0,n_d)$、$n_d=d-4y$とし、生成式
+\[
+ d\mathbf D,\quad(d+8y)\mathbf C,\quad yc_0,\quad(d-4y)A
+\]
+を選ぶと、$T_5$上の14次小行列式は
+\[
+ (4v)^6(12v)^6vA=4^6\,12^6 A v^{13}
+\]
+である。$B\ne0$の開部分では最後の式に$B$を使える。
+従って$v\ne0$かつ$(A,B)\ne(0,0)$で法方向の階数は14となる。
+
+任意の持上げを
+\[
+ z(\varepsilon)=\varepsilon\xi+\varepsilon^2\eta
+                 +\varepsilon^3\zeta+\varepsilon^4\omega
+                 \pmod {\varepsilon^5}
+\]
+と書く。その三次条件は
+$DF_2(\xi)\eta+F_3(\xi)=0$なので、
+式\eqref{eq:central-pbw-support-one-normal-jacobian}から$\eta\in T_5$である。
+四次条件は
+\[
+ F_2(\eta)+DF_2(\xi)\zeta+DF_3(\xi)\eta+F_4(\xi)=0.
+\]
+第一項と第三項は$F_2|_{T_5}=F_3|_{T_5}=0$により零である。
+第二項は任意の$\zeta$に対して$U_2$に属する。
+従って$W/U_2$への射影後には、式\eqref{eq:central-pbw-support-one-primitive-quartic}の値が
+補正の選択と無関係に残る。
+$hv\ne0$かつ$(A,B)\ne(0,0)$でこれは非零なので、四次持上げは存在しない。
+一方、三次持上げは上で全$T_5$について構成しているため、ここでの最初の障害は四次である。
+\end{proof}
+
+\paragraph{残余の所在。}
+四次障害は$h=0$の四平面上では零になる。
+その部分を全次数のAS族として実現できるか、さらに高次障害があるかは、上の計算では未決定である。
+$v=0$では両対称方向に入り、$A=B=0$では既知の四次元Ore接平面に入るが、
+これらの集合的な接方向の包含だけで全形式環を決定していない。
+再現には、支持数一の二次証明書をまず\texttt{--output}で生成し、そのファイルを
+本検算の\texttt{--certificate}へ渡す。入力基底の接空間条件と独立性は本検算でも確認する。
+
+\subsection{四次障害から五次元接錐成分を除く}
+
+前節の$R=k[[z_0,\ldots,z_{18}]]/I$を用い、
+二次障害の五次元成分を
+\[
+ T_5=V(\mathfrak q_5),\qquad
+ (s,h,A,B,v)=(z_0,z_{12},z_5,z_6,y),\qquad d=4v
+\]
+と書く。この節で使う四次値は、特定の持上げの値だけではなく、
+命題\ref{prop:central-pbw-support-one-five-quartic-obstruction}で認証した
+最小形式方程式の値である。
+座標変更の一次部分は恒等なので、二次錐とその記号は変わらない。
+
+\begin{lemma}[被約な接錐の一般点から得る一次arc]
+\label{lem:reduced-linear-cone-order-one-arc}
+$\Lambda=k[[z_1,\ldots,z_N]]$、$R=\Lambda/I$とし、
+$J\subseteq\operatorname{in}(I)$を斉次被約イデアルとする。
+$J$の極小素$\mathfrak q$が線型部分空間を定め、
+$\operatorname{in}(I)\subseteq\mathfrak q$と仮定する。
+$K=\operatorname{Frac}(k[z]/\mathfrak q)$とすれば、局所的連続な$k$代数射
+\[
+ R\longrightarrow K[[\varepsilon]],\qquad
+ z_i\longmapsto\varepsilon\overline z_i+O(\varepsilon^2)
+\]
+が存在する。ここで$\overline z_i$は線型接錐の一般点の座標であり、
+指数は正確に1である。
+\end{lemma}
+\begin{proof}
+$C=R[\mathfrak m_RT,T^{-1}]$、$u=T^{-1}$と置く。
+$C/uC=\operatorname{gr}R$であり、$J$の被約性と仮定から
+$(\operatorname{gr}R)_{\mathfrak q/\operatorname{in}(I)}=K$となる。
+この素の逆像$\mathfrak Q$で局所化すると、
+$C_{\mathfrak Q}$の極大イデアルは$(u)$である。
+$u$はLaurent環内の次数移動なので、$R$に冪零元があっても非零因子である。
+従って$C_{\mathfrak Q}$は$u$を一様化元とする離散付値環である。
+
+線型部分空間の自由座標を$\overline z_{i_1},\ldots,\overline z_{i_r}$とする。
+その持上げ$z_{i_j}T\in C_{\mathfrak Q}$の任意の非零な$k$係数多項式は、
+剰余でも非零なので単元である。
+従ってこれらは$C_{\mathfrak Q}$内に係数体
+$k(z_{i_1}T,\ldots,z_{i_r}T)\cong K$を定める。
+その完備化は、この係数体と一様化元$u$を使って$K[[u]]$と同型である。
+$z_i=u(z_iT)$かつ$(z_iT)\bmod u=\overline z_i$なので、
+$R\to\widehat{C_{\mathfrak Q}}$が求めるarcを与える。
+この構成では$u$自身が一様化元であり、$u=\varepsilon^e$という分岐は生じない。
+\end{proof}
+
+この補題だけでも、$\operatorname{in}(I)\subseteq\mathfrak q_5$は不可能と分かる。
+実際、その仮定から得る一般方向の一次arcは、四次障害命題に反する。
+以下では拡大Rees環における$u$の非零因子性を用い、
+単に一般点を除くだけでなく、残余接錐の所在を制限する。
+
+\begin{proposition}[四次障害が制限する全残余接錐]
+\label{prop:central-pbw-support-one-quartic-cone-cut}
+集合として
+\[
+ \operatorname{Spec}\operatorname{gr}R\cap T_5
+ \subseteq V(\mathfrak q_5,h)\ \cup\ V(\mathfrak q_5,v)\ \cup\ V(\mathfrak q_5,A,B).
+\]
+より正確には、$vA$または$vB$を可逆にした$\operatorname{gr}R$において$h=0$である。
+特に$\mathfrak q_5$は全初期イデアルの極小素ではなく、
+\[
+ J_2\subsetneq\operatorname{in}(I).
+\]
+また既知の反転枝、二つのPBW枝、Ore枝以外の形式既約成分があれば、
+その次元は高々4である。
+さらに$M_4=(I_B\cap I_1\cap I_2\cap I_4)/I$の支持次元も高々4であり、
+全体の冪零部分はこの支持に含まれる。
+\end{proposition}
+\begin{proof}
+四次障害命題の最小形式表示を
+\[
+ F=F_2+F_3+F_4+\cdots\quad\text{($W$値)}
+\]
+とし、$\pi:W\to W/U_2$を定数線型射影とする。
+計算と持上げ不変性から
+\[
+ F_3|_{T_5}=0,\qquad \pi F_2=0,\qquad
+ \langle\pi F_4|_{T_5}\rangle=\langle A^2hv,B^2hv\rangle
+\]
+である。第二式は$T_5$上だけでなく全19変数で成立する。
+
+再び$C=R[\mathfrak m_RT,T^{-1}]$、$u=T^{-1}$と置き、$Z_i=z_iT$と書く。
+$Z_vZ_A$を可逆にした環を$u$進完備化して$\widehat C_{vA}$とする。
+Noether環の完備化は平坦なので、$u$はこの完備化でも非零因子である
+\cite[Tag 00MB]{StacksCompletionExcellent}。
+特殊ファイバーは$(\operatorname{gr}R)_{vA}$である。
+これが零環なら主張は自明なので、以下は非零の場合を考える。
+
+二次錐の他の四成分は全て$vA=0$に含まれる。
+従って$J_2$の被約分解から
+\[
+ (J_2)_{vA}=(\mathfrak q_5)_{vA}
+\]
+となる。法十四変数
+\[
+ N=(\mathbf D,\mathbf C,c_0,n_d),\qquad n_d=d-4y
+\]
+を$Z$で評価したものは、特殊ファイバーで零、すなわち$u\widehat C_{vA}$に属する。
+自由五変数を$P=(s,h,A,B,v)$と書く。
+形式方程式を$z_i=uZ_i$に代入し、$u^2$で割ると、完備環内で
+\[
+ F_2(Z)+uF_3(Z)+u^2F_4(Z)+\cdots=0
+\]
+となる。全ての級数は$u$進位相で収束する。
+$\mathfrak m_R^n\subseteq u^nC$なので、$R$からこの完備化への射は連続であり、
+形式方程式の$n$次以上の尾項は$u^n$の倍数へ移る。
+従ってこの代入は有限jetの近似だけでなく、実際の形式方程式の等式を保つ。
+
+四次障害命題で指定した十四式を選ぶと、その$T_5$上の法Jacobianの行列式は
+$4^6\,12^6 A v^{13}$であり、ここでは単元である。
+その十四式の二次部分は
+$B(P)N+O(N^2)$で、$B(P)$は可逆である。
+さらに$F_3(P,0)=0$なので、上式と$N\in u\widehat C_{vA}$から
+\[
+ N\in u^2\widehat C_{vA}
+\]
+を得る。
+
+次に$\pi$を適用する。$\pi F_2=0$であり、
+$F_3(P,0)=0$と$N\in u^2\widehat C_{vA}$から$u\pi F_3(Z)$は$u^3$の倍数である。
+従って
+\[
+ u^2\pi F_4(P,0)\in u^3\widehat C_{vA}.
+\]
+$u$の非零因子性により$u^2$を消去し、$u$で割った特殊ファイバーへ移ると
+$\pi F_4(P,0)=0$となる。
+ゆえに$A^2hv=B^2hv=0$であり、$A,v$が単元なので$h=0$である。
+$vB$の開部分でも最後のJacobian式に$B$を使って同じ結論を得る。
+これで集合的包含を得る。
+
+$\mathfrak q_5$の一般点では$h,v,A,B$が全て非零なので、この点は全接錐に残らない。
+他方$\mathfrak q_5$は$J_2$の極小素だから、$J_2=\operatorname{in}(I)$は不可能である。
+未知の形式枝の接錐は命題\ref{prop:central-pbw-support-one-remaining-five-cone}により$T_5$内に入り、
+いま得た三つの閉部分の次元は順に4、4、3である。
+従ってその形式枝の次元も高々4である。
+同じ命題の証明によれば$\operatorname{gr}M_4$は$\mathfrak q_5$によって零化され、
+同時に$\operatorname{gr}R$上の有限加群である。
+よってその支持は$T_5\cap\operatorname{Spec}\operatorname{gr}R$の四次元以下の部分に含まれる。
+誘導filtrationは良いので$\dim M_4=\dim\operatorname{gr}M_4\le4$である。
+$R/M_4$は四つの素イデアルの交叉で定まる被約環だから、冪零部分は$M_4$に含まれる。
+\end{proof}
+
+\begin{remark}[残る四次元候補]
+$v\ne0$かつ$(A,B)\ne(0,0)$の部分で、未決定の接方向は$h=0$の四平面へ限定された。
+$v=0$の部分は反転枝の接錐に、$A=B=0$の部分はOre枝の接平面に含まれる。
+これらは接錐についての包含であり、その交叉に隠れた別の低次元形式枝や冪零構造の不在を主張しない。
+$h=0$の四平面の全次数AS実現、残る高次障害、全形式環の決定も別の課題である。
 \end{remark}

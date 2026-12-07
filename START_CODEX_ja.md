@@ -21,15 +21,15 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で支持数1の残る小二次成分を扱う。
-`sections/central_pbw_components.tex` の `thm:central-pbw-support-one-pbw-self-intersection` に
-中央PBW成分の全二形式枝9/9・滑らかな交叉2と、その全貼合せがある。
-58軌道変数を戻すと同じ67次元大域成分の二枝が滑らかな60次元部分で交わる。
-`prop:central-pbw-support-one-small-residual` は他の形式極小成分の次元を高々5とする。
-二次障害理想は被約五成分16/9/9/5/4だが、全初期理想との一致は未証明である。
-5/4候補に沿う高次障害と、残留重みを保つ実際の少母数AS族を比較する。
-支持数2のH同変全形式環、sharpと支持数3の全局所結果、四支持型と全ファイバーを保持する。
-支持数1の周囲全体の全形式環・全AS開、支持数0、他の退化境界、全target被覆は未解決である。
+最初は `sklyanin-pbw-component-boundary` で支持数1の残余四平面 h=0 を扱う。
+`sections/central_pbw_components.tex` の `prop:central-pbw-support-one-quartic-cone-cut` を入口とする。
+二つの中央PBW形式枝9/9・交叉2に加え、実Ore四族が独立した62次元大域成分を与える。
+Ore成分は基点で滑らかであり、中央PBW成分とOre成分はそれぞれ成分内のAS・周期1開近傍を持つ。
+五次元二次候補の三次障害は消えるが、四次に A²hv、B²hv が残る。
+全初期理想は二次障害理想より真に大きく、未知形式枝・冪零支持の横断次元は4以下である。
+固定graded根とH重みを保つpotentialを使い、h=0の全方向を実現する族と全AS性を別々に調べる。
+有限Frobenius条件や次数別の形式変形を、一様Zariski開の全AS性と同一視しない。
+支持数1の全形式環・交叉内の隠れた枝・冪零構造、支持数0、全target被覆は未解決である。
 
 ## 並行する研究と次の段階
 

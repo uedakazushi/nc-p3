@@ -24,7 +24,7 @@
       "priority": 3,
       "status": "active_pbw_component_boundary",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "sklyanin-pbw-component-boundary で支持数1の二次障害の残る5次元・4次元成分を調べる。中央PBW成分の全二枝9/9と交叉2、反転枝16、追加形式成分の次元上界5は確定済み。H重みを使って小成分への高次障害を制限し、明示的な全AS族または最初の非零障害を得る。"
+      "next_action": "sklyanin-pbw-component-boundary で支持数1の残余四平面 h=0 を扱う。Ore四族と独立62次元成分、中央PBW成分の正規化二点と成分内AS開、四次障害 A²hv/B²hv、残余支持次元上界4は確定済み。固定graded根とH重みを保つ明示的な族を探し、有限Frobenius性・全次数AS性・全形式枝の尽性を別々に証明する。交叉内の低次元枝・冪零部分と全環も残る。"
     },
     {
       "id": "GLOBAL-005",
@@ -92,10 +92,10 @@
   "resume_candidates": {
     "task_id": "AS4-COMPONENTS-014",
     "status": "active",
-    "objective": "支持数1の残る小二次成分の積分可能性と全局所環を決め、支持数0と全対象被覆へ進む。",
-    "immediate_next_action": "sklyanin-pbw-component-boundary で支持数1の二次障害の残る5次元・4次元成分を調べる。中央PBW成分の全二枝9/9と交叉2、反転枝16、追加形式成分の次元上界5は確定済み。H重みを使って小成分への高次障害を制限し、明示的な全AS族または最初の非零障害を得る。",
+    "objective": "支持数1の残余四平面の実現と全局所環を決め、支持数0と全対象被覆へ進む。",
+    "immediate_next_action": "sklyanin-pbw-component-boundary で支持数1の残余四平面 h=0 を扱う。Ore四族と独立62次元成分、中央PBW成分の正規化二点と成分内AS開、四次障害 A²hv/B²hv、残余支持次元上界4は確定済み。固定graded根とH重みを保つ明示的な族を探し、有限Frobenius性・全次数AS性・全形式枝の尽性を別々に証明する。交叉内の低次元枝・冪零部分と全環も残る。",
     "known_obstruction": "全ファイバーの幾何学的同型類は有限化済みだが、任意基底のstack比較は別問題である。通常twistだけで尽くさない基準表示もある。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
-    "state_of_claim": "支持数1で中央PBW大域成分の全二形式枝9/9・滑らかな交叉2と全貼合せを決定した。反転枝16と追加形式成分の次元上界5も証明。全二次障害は被約五成分16/9/9/5/4で、残る5/4候補の積分性と周囲全体の全形式環は未決。支持数2/3・sharpの全局所結果、四支持型と全ファイバーは保持する。",
+    "state_of_claim": "支持数1で中央PBW成分の全二形式枝9/9・交叉2、正規化二点・成分内AS開を証明。Ore四族は別の大域62次元成分を与え、基点で滑らかかつ成分内AS開を持つ。四次障害A²hv/B²hvで一般五次元候補を除き、全初期理想はJ2より真に大きく、未知枝・冪零支持は4次元以下。h=0四平面と全ambient環は未決。支持数2/3・sharpの全局所結果、四支持型と全ファイバーを保持。",
     "handoff_rule": "各数学的区切りに次の具体的操作へ上書きする。時系列進捗・解決済み主張の長い列挙を課題に蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -479,42 +479,42 @@
     {
       "id": "sklyanin-pbw-component-boundary",
       "parent_task_id": "AS4-COMPONENTS-014",
-      "status": "active_support_one_small_components",
-      "title": "支持数1境界の小二次成分と高次障害",
-      "objective": "支持数1の残る5次元・4次元二次候補が実際の形式枝へ延びるかを判定し、全形式環・通過する大域成分と全次数AS性を決定する。",
-      "first_action": "19変数のH同変Schur証明書を読み、q5=(d−4y,D,C,c0) と q4=(D,A,C,c0) へ高次方程式を制限する。まずu=x0,tとx=x1,y=x2を用いる反復Ore表示など、残留重みを保つ実際の少母数族を探し、微分が各二次成分を尽くすか比較する。必要なら最初の非零高次障害を厳密計算する。",
+      "status": "active_support_one_remaining_four_plane",
+      "title": "支持数1の残余四平面と全形式環",
+      "objective": "四次障害後に残るh=0四平面を実際の族または高次障害で判定し、交叉内の隠れた枝・冪零部分を含む全形式環とAS性を決める。",
+      "first_action": "T5=(s,h,A,B,v),d=4vのh=0へ進む。固定graded根g=diag(-1,1,1,1)でcyclic potentialをH重みにより絞り、三つのflattening blockのrank6条件から実際の少母数族を探す。基点・微分・全次数Frobenius条件を認証した後、Ore表示または既知正則族への同定で全AS性を別証明する。",
       "seed_sources": [
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-quadratic-decomposition"
+          "label": "prop:central-pbw-support-one-quartic-cone-cut"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-two-family-tangents"
+          "label": "prop:central-pbw-support-one-five-quartic-obstruction"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-small-residual"
+          "label": "thm:central-pbw-support-one-ore-global-component"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-one-pbw-self-intersection"
+          "label": "lem:realized-radical-cone-component"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "lem:central-pbw-independent-squares-as"
+          "label": "prop:central-pbw-support-one-p-normalization-as"
         }
       ],
       "assumptions": [
-        "標数零の代数閉体。残留H=Gm×(Gm semidirect C2)と二重重みを保持し、形式横断を粗商やstackと同一視しない。",
-        "二次障害理想J2は被約だが、全初期理想との一致は未証明。5/4候補を存在する形式枝・AS成分と即断しない。",
-        "中央PBW成分の二局所枝と全貼合せは確定済みであり、残余課題へ戻さない。追加形式極小成分は横断次元5以下。",
-        "固定indexed基底変更を、変形全体で自己同型でない行列によるordinary graded twistと呼ばない。"
+        "標数零の代数閉体。残留Hと固定indexed根を保持し、形式横断を粗商・stackと同一視しない。",
+        "全初期理想は二次障害理想J2より真に大きい。四次障害の消滅だけから積分可能性やAS性を推論しない。",
+        "中央PBW二枝とOre枝は確定済み。未知形式枝・残余加群・冪零支持は横断次元4以下で、その接錐はT5内のh=0、v=0、A=B=0の和へ入る。",
+        "有限Frobenius族、形式的・次数別のKoszul平坦性、一様Zariski開での全AS性を区別する。"
       ],
-      "completion_condition": "支持数1の5/4候補を積分または排除し、全初期理想・全形式環・通過成分を確定する。追加成分の全AS開または具体的な非AS障害を認証し、支持数0と全境界の残余を明記する。",
-      "fallback": "実際の全次数AS族と候補平面の対応が得られなければ、各候補の一般点に沿う最小高次障害を計算する。被約二次錐だけから高次消滅を仮定せず、有用な障害を現行ノートへ残す。",
-      "dependency_state": "四支持型の全ファイバー・量子交叉、sharpと支持数2/3の全局所環に加え、支持数1の第二中心AS族・17二次障害・被約五成分・二PBW枝と全交叉・残余次元上界が本文にある。",
-      "verification": "支持数1の最終統合Schur/被約分解/第二微分スクリプトと六関係符号を主担当が全再実行。全中央PBW局所貼合せは独立担当と論理点検。5/4候補の高次と周囲全体の全環・AS開は未認証。",
+      "completion_condition": "残余四平面を実現または排除し、低次元の隠れた枝と冪零構造も含む全環・全通過成分を確定する。全AS開の証明または具体的障害を与え、支持数0以降の残余を明記する。",
+      "fallback": "h=0族の全AS性が止まる場合は、s=0などの反復Ore部分族、既知Sklyanin族との係数比較、さらに高次のSchur障害を分けて調べる。一般点の次数別平坦性を基点近傍の一様AS開と取り違えない。",
+      "dependency_state": "本文に二PBW枝の全貼合せ・正規化AS開、実Ore4とglobal62成分・AS開、primitive四次障害、Reesによる全残余接錐の切断と次元上界4がある。",
+      "verification": "Oreと四次の最終小検算を主担当が有理数上で実行し、四次出力は独立実行と一致。全formal/global/normalization/Rees証明を独立担当と点検。h=0積分性、全ambient環・全AS開は未認証。",
       "authorization": "ユーザーの2026-12-07の研究継続指示。実行状態はSTATEを参照。"
     }
   ]

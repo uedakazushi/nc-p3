@@ -16,6 +16,7 @@
 | sharp PBW点の全形式環・二成分・AS開近傍 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:sharp-full-formal-gluing-model`、`cor:sharp-pbw-global-component-as-open` |
 | 三角商境界の四型・全根・支持数3の全形式環 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-zero-s-graded-fibers`、`thm:triangle-pbw-full-formal-model` |
 | 支持数2境界のH同変全形式環・特異集合 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-two-equivariant-formal-model`、`cor:central-pbw-support-two-singular-locus` |
+| 支持数1のOre成分・四次障害と残余接錐 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-ore-global-component`、`prop:central-pbw-support-one-quartic-cone-cut` |
 | 支持数1境界の中央PBW成分の二局所枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-pbw-self-intersection`、`prop:central-pbw-support-one-small-residual` |
 | 孤立split点の全graded表示 | [isolated_split_component.tex](../../sections/isolated_split_component.tex)、`thm:isolated-split-graded-fiber` |
 | 標準四窓の有限周期判定 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-period-test` |

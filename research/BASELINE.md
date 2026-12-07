@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v78
+# 依存・一次文献・証明位置 — 2026-12-07 / v79
 
 
 ## 二後続の現行依存
@@ -577,6 +577,17 @@ Iyudu–Shkarin, [arXiv:1601.00564v2](https://arxiv.org/pdf/1601.00564v2), Theor
 
 支持数1の `prop:central-pbw-support-one-second-center` は二つの正則正規一次元を用いる。基点の通常右twistと、一般母数上の固定indexed四因子変更を区別し、全AS性は同じ独立平方係数の補題へ帰着する。`prop:central-pbw-support-one-quadratic-decomposition` の17二次式は被約五成分16/9/9/5/4を持つが、全初期理想との等号は主張しない。二つの実9族、反転枝16、Artin–Reesによる残余加群の次元上界5を用いて、中央PBW成分の全二形式枝と交叉2を `thm:central-pbw-support-one-pbw-self-intersection` で決定する。全二次スクリプトと第二中心の符号を主担当が有理数上で全再実行した。
 
-純次元性の既知入力は The Stacks Project [Proposition15.111.5 (Ratliff), Tag0AW6](https://stacks.math.columbia.edu/tag/0AW6) と [Definition15.111.1, Tag0AW2](https://stacks.math.columbia.edu/tag/0AW2)。2026-12-07に一次本文を主担当が確認した。excellent局所整域はuniversally catenaryであり、Ratliffによりその完備化は純次元である。Nagataによる被約完備化と合わせ、中央PBW成分の完備化に低次元の別枝が紛れないことに用いる。これら一般可換環論の結果自体を本研究の新規成果とはしない。5/4候補の積分性、周囲全体の全環と全AS近傍は未決であり、今回の具体的な局所分類の新規性も未確定。
+純次元性の既知入力は The Stacks Project [Proposition15.111.5 (Ratliff), Tag0AW6](https://stacks.math.columbia.edu/tag/0AW6) と [Definition15.111.1, Tag0AW2](https://stacks.math.columbia.edu/tag/0AW2)。2026-12-07に一次本文を主担当が確認した。excellent局所整域はuniversally catenaryであり、Ratliffによりその完備化は純次元である。Nagataによる被約完備化と合わせ、中央PBW成分の完備化に低次元の別枝が紛れないことに用いる。これら一般可換環論の結果自体を本研究の新規成果とはしない。小候補のうちOre四族と四次障害は以下で扱う。周囲全体の全環と全AS近傍は未決であり、今回の具体的な局所分類の新規性も未確定。
 
 中央PBW成分の非正規性と深さの系では、Stacks Project [Lemma15.53.6, Tag0C23](https://stacks.math.columbia.edu/tag/0C23)（excellent正規局所環の正規完備化）と [Lemma10.72.6, Tag00LX](https://stacks.math.columbia.edu/tag/00LX)（depth lemma）を用いる。両一次本文を主担当が2026-12-07に確認した。二枝のfiber productの完全列から横断深さ3、58軌道変数を戻して局所深さ61を得る。被約特異集合の正則完備化による降下は支持数2と同じ既知入力に基づく。
+
+
+## 支持数1のOre成分・正規化と四次障害
+
+Ore四族の全AS入力は Liu–Wang–Wu, *Twisted Calabi–Yau property of Ore extensions*, [出版社PDF](https://ems.press/content/serial-article-files/30578), Theorem3.3（印刷p.602）と Lemma1.3（p.590）。2026-12-07に一次本文で、自己同型によるOre拡大のtwisted CY次元上昇とaugmentationから左右AS正則性への帰結を確認した。二回のOre拡大の仮定、PBW基底とKoszul性は `prop:central-pbw-support-one-ore-four-family` で具体的に点検する。
+
+完備局所整域の接錐の純次元性は C. Huneke and I. Swanson, *Integral Closure of Ideals, Rings, and Modules*, LMS Lecture Note Series336, CUP2006, Proposition5.4.8（pp.103–104）。[著者公開版](https://www.math.purdue.edu/~iswanso/book/SwansonHunekeCUP06.pdf)の本文・証明画像を2026-12-07に確認し、本文にも拡大Rees環による短い証明を置く。Stacks [Tag02IJ](https://stacks.math.columbia.edu/tag/02IJ)の次元公式、[Tag00PD](https://stacks.math.columbia.edu/tag/00PD)のDVR判定、[Tag00MB](https://stacks.math.columbia.edu/tag/00MB)のNoether環の完備化の平坦性も一次本文を確認した。これら既知入力から実Ore枝の極小性・一意性、良いfiltrationの接錐支持、四次障害による全残余接錐の切断を証明する。
+
+中央PBW成分の正規化・成分内AS開では、Stacks [Lemma29.55.5, Tag035Q](https://stacks.math.columbia.edu/tag/035Q)の普遍性、[Lemma29.55.11, Tag035S](https://stacks.math.columbia.edu/tag/035S)の有限性と上記0C23を用いる。2026-12-07に本文を確認し、有限正規化の完備化との比較は共通分母を用いて本文で説明する。二つの滑らかな正規化点を実AS族のetale像で覆い、有限射の閉性で基点近傍へ降下する。周囲全体のAS開を主張するものではない。
+
+四次の再現は `verify_central_pbw_support_one_obstructions.py --output PATH` の現行証明書を `verify_central_pbw_support_one_quartic_obstruction.py --certificate PATH` に渡す。新検算は全19方向の二次像17列と五変数の三次・四次を再計算し、主担当と独立実行の出力が一致した。全二次計算は直前の再実行結果を保持する。三次消滅から四次値の補正独立性へ移る論証、Rees環での法変数の二次消去・非零因子による除算は本文で別に点検した。残余h=0四平面と隠れた低次元枝・冪零構造・全環は未決である。
