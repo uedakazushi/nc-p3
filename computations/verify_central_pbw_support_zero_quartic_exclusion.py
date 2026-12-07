@@ -73,6 +73,7 @@ def compute():
         correction = (-inverse * quartic[pivot_rows, :]).applyfunc(sp.cancel)
         obstruction = (quartic + jacobian[:, pivot_columns] * correction).applyfunc(sp.cancel)
         assert {row: entry for row, entry in enumerate(obstruction) if entry} == expected
+        assert all(jacobian[row, :].is_zero_matrix for row in expected)
     print("All six dimension-six generic directions lift through cubic but are obstructed at quartic order.")
 
 
