@@ -39,6 +39,10 @@ def compute():
     }
     assert len(nilpotent_characters) == 12
     assert nilpotent_characters.isdisjoint(characters)
+    assert tuple(a + b for a, b in zip(weights[1], weights[18])) == (1, 0, 0)
+    linear = sp.Matrix([[16, -1, 0]]) / 24
+    assert (linear * sp.Matrix([1, 16, 8]))[0] == 0
+    assert (linear * sp.Matrix([1, -8, -4]))[0] == 1
     assert sp.Matrix([[1, -8, -4], [1, 4, -4], [1, 4, 8]]).det() != 0
     print("Twelve distinct radical cubic characters are absent from the Schur cokernel.")
 
