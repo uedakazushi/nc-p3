@@ -128,17 +128,18 @@ def compute():
         lifts[-1] += frame[:, pivot_columns] * correction
         lifts = [vector.applyfunc(reduce_squares) for vector in lifts]
         lifts.append(normal_lift(schur_coefficient(cuts, lifts, reduce_squares)))
-        quintic = (cokernel * schur_coefficient(cuts, lifts, reduce_squares)).applyfunc(reduce_squares)
-        correction = (-inverse * quintic[pivot_rows, :]).applyfunc(sp.cancel)
-        assert all(sp.denom(entry).is_number for entry in correction)
-        lifts[-1] += frame[:, pivot_columns] * correction.applyfunc(reduce_squares)
-        normal_lift(schur_coefficient(cuts, lifts, reduce_squares))
+        for degree in range(5, 11):
+            residual = (cokernel * schur_coefficient(cuts, lifts, reduce_squares)).applyfunc(reduce_squares)
+            correction = (-inverse * residual[pivot_rows, :]).applyfunc(sp.cancel)
+            assert all(sp.denom(entry).is_number for entry in correction), (first, second, degree)
+            lifts[-1] += frame[:, pivot_columns] * correction.applyfunc(reduce_squares)
+            lifts.append(normal_lift(schur_coefficient(cuts, lifts, reduce_squares)))
 
         key = (first, second)
         assert pair_witnesses.get(key, set()).isdisjoint(expected)
         pair_witnesses.setdefault(key, set()).update(expected)
     assert all(len(witnesses) == 4 for witnesses in pair_witnesses.values())
-    print("Quartic obstruction and lifts through degree five modulo the two coordinate squares verified.")
+    print("Quartic obstruction and lifts through degree ten modulo the two coordinate squares verified.")
 
 
 if __name__ == "__main__":
