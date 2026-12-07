@@ -179,6 +179,14 @@ def check_commutative_dual(coefficients):
 
     block = sp.Matrix([[2*h, 0, plus, minus], [0, -2*h, minus, plus],
                        [plus, minus, 2*h, 0], [minus, plus, 0, -2*h]])
+    squares = (a, b, c, d)
+    coefficients = sp.Poly(quartic, *squares)
+    expected = (9*(2+h*h+h**-2), 9*(2-h*h-h**-2))
+    for j, k in product(range(2), range(2, 4)):
+        mixed = coefficients.coeff_monomial(squares[j]**2 * squares[k]**2)
+        pure = sp.prod(coefficients.coeff_monomial(squares[index]**4) for index in (j, k))
+        assert sp.cancel(mixed**2 / pure - expected[(j+k) % 2]) == 0
+
     assert block.rank() == 2
     assert (block * sp.Matrix([[-plus, -minus], [minus, plus],
                                 [2*h, 0], [0, 2*h]])).applyfunc(sp.expand).is_zero_matrix
