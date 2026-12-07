@@ -31,6 +31,13 @@ def check_balanced_support():
         assert [sum(word[position] == letter for word in support)
                 for letter in range(4)] == [16] * 4
 
+    classes = word_classes()
+    for label in range(6):
+        words = [word for word, orbit in classes.items() if orbit == label]
+        for position in range(4):
+            assert len({sum(word[position] == letter for word in words)
+                        for letter in range(4)}) == 1
+
 
 def compute():
     check_balanced_support()
@@ -65,6 +72,14 @@ def compute():
             sp.Matrix([[e + a, d + 1], [d + 1, e + b]]),
             sp.Matrix([[e - a, d - 1], [d - 1, e - b]]),
         )
+
+    x, z = sp.symbols("x z")
+    covering = (x*x-1)*(x*x-h**4)
+    for sign in (-1, 1):
+        left = h*h/x + sign*(x + z/x)
+        right = h*h/x + sign*(x - z/x)
+        determinant = sp.expand(x*x*(left*right - (h*h+sign)**2))
+        assert determinant == sp.expand(covering-z*z)
 
     # The four pure-square coefficients and the p-q direction are independent
     # after the orbit directions have been removed.
