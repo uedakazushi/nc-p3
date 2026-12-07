@@ -40,22 +40,24 @@ def echelon(matrix):
     return matrix[:len(pivots)], pivots
 
 
-def relation_matrix(degree, weight, step=4, character=1):
+def relation_matrix(degree, weight, step=4, character=1, generators=None):
     words = [word for word in product(LETTERS, repeat=degree)
              if sum(word) % 4 == weight and word[0] < step]
     index = {word: j for j, word in enumerate(words)}
     matrix = []
-    sources = PAIRS if step != 4 else INDEPENDENT
+    if generators is None:
+        sources = PAIRS if step != 4 else INDEPENDENT
+        generators = [((2-sum(source)) % 4, CUTS[source]) for source in sources]
     prefixes = list(product(range(step), *([LETTERS]*(degree-4)))) if degree >= 4 else [()]
     for position in range(degree-1):
-        for source in sources:
+        for relation_weight, relation in generators:
             for prefix in prefixes:
-                last = (weight-2+sum(source)-sum(prefix)) % 4
+                last = (weight-relation_weight-sum(prefix)) % 4
                 if degree == 3 and last >= step:
                     continue
                 outside = prefix+(last,)
                 row = np.zeros(len(words), dtype=np.int64)
-                for pair, value in CUTS[source]:
+                for pair, value in relation:
                     word = outside[:position]+pair+outside[position:]
                     shift = word[0]//step
                     representative = tuple((letter-step*shift) % 4 for letter in word)
