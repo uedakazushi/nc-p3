@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v81
+# 依存・一次文献・証明位置 — 2026-12-07 / v82
 
 
 ## 二後続の現行依存
@@ -605,4 +605,6 @@ J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans.
 
 支持数1の接触と冪零構造では、全T5上の検証済み同変三次jetと四次障害を最小表示へ移し、実Ore枝I4=q4を保つ。一般Ore側の十三法変数消去と重み因子化はcube-zero上界を与える。CI側では実核(Y,G_Q)、Koszul syzygy、回転固定性から二つの既知枝の全交叉を得る。これにより未知枝の横断次元は2以下となる。
 
-実Ore族の相対Jacobianと混合項は `verify_central_pbw_support_one_ore_nilpotent.py` で全て再生成できる。二つの24次行列式、共鳴上の23次小行列式、47次混合pivot、全200混合式、基点で可逆な最終分母、五微分を主担当・独立担当が同じ出力で検算した。実二冪零母数族と上界から一般T30の全Rees完成を(Delta A,Delta B,A²,B²)で記述し、冪零部分A,B,ABは自由階数3となる。元の非被約性は誘導filtrationの冪零イデアルをReesへ移し、被約excellent商の完成が被約なことを使って証明する。Stacks Tags07QW/07QV/07NZを一次本文で確認した。非被約な接錐または閉部分族だけからの推論ではない。一般点の模型の一様化・特殊小境界・全ambient環は未確定で、全Rのnilradicalが三乗零とは主張しない。
+実Ore族の相対Jacobianと混合項は `verify_central_pbw_support_one_ore_nilpotent.py` で全て再生成できる。二つの24次行列式、共鳴上の23次小行列式、47次混合pivot、全200混合式、基点で可逆な最終分母、五微分を主担当・独立担当が同じ出力で検算した。実二冪零母数族と上界から一般T30の全Rees完成を(Delta A,Delta B,A²,B²)で記述し、冪零部分A,B,ABは自由階数3となる。元の非被約性は誘導filtrationの冪零イデアルをReesへ移し、被約excellent商の完成が被約なことを使って証明する。Stacks Tags07QW/07QV/07NZを一次本文で確認した。非被約な接錐または閉部分族だけからの推論ではない。全Rのnilradicalが三乗零とは主張しない。一様化とh=0境界の適用域は以下の通り確定し、v=0と全ambient環を残す。
+
+係数環上の一様化では新しい外部定理や行列計算を使わない。恒等mod uの代入の自己同型補題、既存の十三法変数消去の単元v、実nil族の自由AB係数を用いてhv開の全環を決定した。h=0境界ではGammaの奇偶性でhを因子として保持し、三つの実商の特殊fiber交叉から全環(DA,DB,hA²,hB²)を復元する。N側とnil側の係数整合でsを反転しないためs=0を含む。主担当・独立二担当が準素分解、非平坦性、strict商filtrationと完成中心各点への降下まで点検した。被約残余M5/Nil(R)の接錐支持は唯一の二平面T_vへ入り、元Nil(R),M5の3次元支持とは区別する。v=0上の四枝接触模型、全ambient環・AS開は未確定である。

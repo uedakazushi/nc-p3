@@ -4535,7 +4535,8 @@ $T_{\mathrm{CI}}$に対応する未知枝の存在を主張するものでもな
 \end{proof}
 
 \paragraph{主張の限界。}
-一般$T_{30}$で$A^2=B^2=0$を証明したが、$A=B=0$や$AB=0$は証明していない。
+この命題は一般$T_{30}$で$A^2=B^2=0$という上界を与える。
+後の冪零模型では$A,B,AB$の非消滅も決定する。
 従って残余加群$M_5$や冪零部分の支持を$T_{30}$から除くことはできない。
 ここで得たのは、一般$T_{30}$に接する別の被約枝の除外と、
 その局所的な冪零部分に対する三乗零および特殊ファイバーの次元上界である。
@@ -5282,3 +5283,528 @@ $\operatorname{gr}\sqrt0_R$を同一視していない。
 有限Frobenius候補のこの局所環の非被約性は、
 全次数AS認証や同型類の粗商の構造とは区別する。
 \end{remark}
+
+\subsection{Ore接触模型の係数環上での一様化}
+
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}の最小同変座標を用い、
+$C=R[\mathfrak m_RT,T^{-1}]$、$u=T^{-1}$、$Z_i=z_iT$と置く。
+以下では比座標$Z_i$も従来と同じ文字で表し、
+$\delta=d-4v$、$N=(\mathbf D,\mathbf C,c_0)$とする。
+\[
+ L=k[s,h,v,(hv)^{-1}],\qquad
+ C^\circ=C[(hv)^{-1}],\qquad
+ \mathfrak a=(u,\delta,A,B,N)C^\circ,\qquad
+ \mathcal C_L=\varprojlim_n C^\circ/\mathfrak a^n
+\]
+と定める。完成の中心は$T_{30}\cap D(hv)$である。
+これは非局所係数環$L$上の完成であり、一般点で剰余体へ移す操作ではない。
+
+\begin{lemma}[非局所係数環と形式座標の同時整合]
+\label{lem:central-pbw-support-one-uniform-coefficient-alignment}
+$L_0=k[X_1,\ldots,X_r,g^{-1}]$とし、
+\[
+ D_0=L_0[[u,Y_1,\ldots,Y_\ell]][\alpha',\beta']/(\alpha'^2,\beta'^2)
+\]
+と置く。平方零二母数を省いた場合も含める。
+係数生成元$X_i$と形式座標$Y_j$を、$u$を法としてそれぞれ自身に一致する元へ送り、
+$u,\alpha',\beta'$を固定する代入は、$D_0$の自己同型を定める。
+代入がトーラス作用と可換するなら、その逆も同変である。
+\end{lemma}
+\begin{proof}\leavevmode\par
+$g$の像は$u=0$で単元なので可逆であり、
+$Y_j$の像は$(u,Y_1,\ldots,Y_\ell,\alpha',\beta')$に属する。
+従って代入はこのイデアル進位相で連続な環準同型$\Theta$を定める。
+$D_0$は$u$進にも完備であり、$\Theta$は$u$を固定して$u$を法として恒等である。
+加法的作用素$\Theta-1$は$u^nD_0$を$u^{n+1}D_0$へ送るので、
+$\sum_{j\ge0}(-1)^j(\Theta-1)^j$が連続な逆を与える。
+従って$\Theta$は環の自己同型であり、同変性も逆に保存される。
+この議論は$L_0$を局所環や体とすることを必要としない。
+\end{proof}
+
+\begin{theorem}[Ore接触の一様な冪零模型]
+\label{thm:central-pbw-support-one-ore-uniform-nilpotent-model}
+ある$\phi(u)\in u^2L[[u]]$について、$\Delta=\delta-\phi(u)$と置けば
+\begin{equation}\label{eq:central-pbw-support-one-ore-uniform-nilpotent-model}
+ \mathcal C_L\cong
+ L[[u,\Delta,A,B]]/(\Delta A,\Delta B,A^2,B^2)
+\end{equation}
+となる。この同型は$L$と$u$を保つ。
+冪零根基は$L[[u]]$上で$A,B,AB$を基底とする自由加群であり、
+二乗は$L[[u]]AB\ne0$、三乗は零である。
+
+完成中心の各点で、元のRees局所環の被約化は実際のOre枝のRees局所環に等しい。
+この降下は中心の各点についての主張であり、
+$C^\circ$全体での局所環の一致を主張するものではない。
+\end{theorem}
+\begin{proof}\leavevmode\par
+\paragraph{非局所完成と既存の上界の適用域。}
+まず正則な周囲$\Lambda$の拡大Rees環で同じ局所化と完成を行う。
+$z_i=uZ_i$を使うと、元の形式級数は各有限商で有限次数の多項式に截断できる。
+$s,h,v$を係数に取り、残る比座標と$u$について逆極限を取ることで、
+その完成は
+\[
+ E=L[[u,\delta,A,B,N]]
+\]
+となる。$\mathcal C_L$はこの環の商である。
+元のRees環で$u$は非零因子であり、Noether環のイデアル進完備化は平坦なので、
+$\mathcal C_L$でも非零因子である\cite[Tag 00MB]{StacksCompletionExcellent}。
+
+命題\ref{prop:central-pbw-support-one-ore-contact-three}の十三法変数消去は、
+係数体への移行を必要としない。
+そのJacobianの定数項は$4^6 12^6v^{13}$であり、$L$で単元である。
+従って$E$で同変に消去でき、$N\in(u\delta,u^2)$となる。
+以後の重み因子化と元のイデアル内の減算も同じであり、
+$A^2,B^2$を消す際に用いる単元の定数項は$hv$である。
+この定数項も$L$で可逆なので、同じ証明から
+\[
+ A^2=B^2=0,\qquad
+ \mathcal C_L/(A,B)=L[[u,\delta]]
+\]
+を得る。後者は実際のOre枝が厳密に$I_4=\mathfrak q_4$であることによる。
+また
+\[
+ T_L=L[[\delta,A,B]]/(\delta A,\delta B,A^2,B^2)
+ \twoheadrightarrow\mathcal C_L/u\mathcal C_L
+\]
+があり、その核は$T_L$の冪零イデアル$(A,B)$に入る。
+ここまでは、一般点の証明で使った全ての逆元が$L$で定義されることを確認した適用である。
+
+\paragraph{実冪零族の係数合わせ。}
+命題\ref{prop:central-pbw-support-one-ore-nil-family}の実全射
+\[
+ R\twoheadrightarrow
+ S=k[[c,s_{\mathrm O},h_{\mathrm O},\alpha,\beta]]/(\alpha^2,\beta^2)
+\]
+から、拡大Rees環にも全射を得る。
+sourceの比座標を$c',s',h',\alpha',\beta'$と書く。
+targetの完成中心のイデアルの像は$(u,\alpha',\beta')$である。
+実際、$u$はその像に属し、$A,B$の像は$u$を法としてそれぞれ
+$-\alpha',-\beta'$に一致する。
+完成後に$hv$を可逆とすることは$c'h'$を可逆とすることと同値なので、
+sourceの対応する完成は
+\[
+ D_0=L_0[[u]][\alpha',\beta']/(\alpha'^2,\beta'^2),\qquad
+ L_0=k[c',s',h',(c'h')^{-1}]
+\]
+である。冪零イデアル$(\alpha',\beta')$の三乗が零なので、
+この完成は$u$進完備化でもある。
+局所化とNoether完備化の完全性から全射$\mathcal C_L\to D_0$がある。
+
+この写像で$Z_s,Z_h,Z_v$の像を$\widetilde s,\widetilde h,\widetilde v$とすると、
+有限入力の一次写像により、$D_0/uD_0$で厳密に
+\[
+ (\widetilde s,\widetilde h,\widetilde v)
+       =(s',h',-c'/3)
+\]
+である。従って$D_0$の連続な環準同型
+\[
+ \Theta:\quad(s',h',c')\longmapsto
+       (\widetilde s,\widetilde h,-3\widetilde v),\qquad
+ (u,\alpha',\beta')\longmapsto(u,\alpha',\beta')
+\]
+が定義でき、補題\ref{lem:central-pbw-support-one-uniform-coefficient-alignment}により自己同型となる。
+これによってsourceの係数環をtargetの$L$と一致させ、全射を
+\begin{equation}\label{eq:central-pbw-support-one-uniform-nil-source}
+ \mathcal C_L\twoheadrightarrow
+ D=L[[u]][\alpha',\beta']/(\alpha'^2,\beta'^2)
+\end{equation}
+と表示できる。この写像は$L$と$u$を固定する。
+
+第二トーラスは$s,h,v,u$を固定し、$A,\alpha'$に重み2、
+$B,\beta'$に重み$-2$を与える。
+上の係数変更もこの作用と可換する。
+従って式\eqref{eq:central-pbw-support-one-uniform-nil-source}において厳密に
+\[
+ A\longmapsto a(u)\alpha',\qquad
+ B\longmapsto b(u)\beta',\qquad
+ a,b\in L[[u]]^\times,\quad a\equiv b\equiv-1\pmod u
+\]
+となる。ここで重み2の元に現れ得る追加単項式
+$\alpha'^2\beta'$は零であり、重み$-2$についても同様である。
+
+\paragraph{特殊ファイバーと係数環上の共通shift。}
+$T_L$の冪零イデアルは$L$上で$A,B,AB$を基底とする自由加群である。
+上のsourceへ$u=0$で写すと、この三元は
+$-\alpha',-\beta',\alpha'\beta'$へ写り、$L$上で独立である。
+従って$T_L\to\mathcal C_L/u\mathcal C_L$の核は零である。
+
+一般点の証明と同じ重み零の二式
+$A(\delta U_A+u^2C_A)$、$B(\delta U_B+u^2C_B)$を用いる。
+$A^2=B^2=0$なので係数中の$AB$を零としてよく、
+形式陰関数定理から$\phi_A,\phi_B\in u^2L[[u]]$を得て
+\[
+ (\delta-\phi_A)A=(\delta-\phi_B)B=0
+\]
+となる。ここでは$L$が体ではないので、$u$の非零因子性だけで
+$(\phi_A-\phi_B)AB=0$を取り消さない。
+式\eqref{eq:central-pbw-support-one-uniform-nil-source}へ送ると
+\[
+ (\phi_A-\phi_B)a(u)b(u)\alpha'\beta'=0
+\]
+を得る。$D$の$\alpha'\beta'$係数は自由な$L[[u]]$加群で、$a,b$は単元である。
+従って$\phi_A=\phi_B=\phi$となる。
+
+こうして式\eqref{eq:central-pbw-support-one-ore-uniform-nilpotent-model}の右辺から
+$\mathcal C_L$への全射が得られ、$u=0$では同型である。
+$u$は両辺で非零因子なので、核を$J$とすればTorの完全列から$J/uJ=0$となる。
+係数環が非局所でも、$u$はこの形式冪級数環のJacobson根基に属する。
+$J$は有限生成なのでNakayamaにより$J=0$である。
+
+\paragraph{完成中心での降下。}
+模型の$(A,B)$による商は実際のOre完成であり、核の三乗は零である。
+中心の任意の点でさらに局所化して極大イデアル進完備化すると、
+元のRees局所環を直接完備化した環と同じになる。
+これは中心のイデアルがその素イデアルに含まれ、各有限商の完成が変わらないことによる。
+その局所完備化は忠実平坦なので、Ore局所環への核の三乗零が降下する。
+Ore局所環はその完成が被約であるから被約であり、核は正確に冪零根基である。
+従って指定した各点で被約局所環がOreと一致する。
+非局所な$\mathfrak a$進完備化そのものを全域で忠実平坦と仮定してはいない。
+\end{proof}
+
+\begin{corollary}[被約残余の接錐支持]
+\label{cor:central-pbw-support-one-reduced-residual-two-planes}
+$\mathcal N_R=\sqrt0_R$、$M_{\mathrm{red}}=M_5/\mathcal N_R$と置く。
+$M_5$には$R$からの誘導filtrationを、$M_{\mathrm{red}}$にはその商filtrationを入れる。
+すなわち$F^nM_{\mathrm{red}}=((M_5\cap\mathfrak m_R^n)+\mathcal N_R)/\mathcal N_R$とする。
+このとき
+\begin{equation}\label{eq:central-pbw-support-one-reduced-residual-two-planes}
+ \operatorname{Supp}\operatorname{gr}M_{\mathrm{red}}
+ \subset T_{30}\cap V(hv)
+ =V(\mathfrak q_5,A,B,h)\ \cup\ V(\mathfrak q_5,A,B,v).
+\end{equation}
+右辺は二つの二平面である。通常の極大イデアルfiltrationを用いても支持は同じである。
+認証済み五枝以外の二次元形式既約成分が存在するなら、
+その被約接錐の各既約成分はこの二平面のいずれかである。
+この系は二平面への包含を与える。後の$h=0$境界の比較で、支持をさらに絞る。
+\end{corollary}
+\begin{proof}\leavevmode\par
+$\mathcal N_R\subset M_5$であり、誘導filtrationと商filtrationによる完全列は厳密である。
+Artin--Reesにより全て良いfiltrationなので、対応するRees加群も有限生成である。
+系\ref{cor:central-pbw-support-one-nonreduced-support}から
+$\operatorname{Supp}\operatorname{gr}M_{\mathrm{red}}\subset T_{30}$が従う。
+
+$T_{30}\cap D(hv)$の任意の点を取る。
+この点で反転枝、二つのPBW枝、新しい$h=0$枝のRees完成は全て零である。
+実際、それぞれの初期イデアルは、この中心で単元となる
+$v,d=4v,d+8v=12v,h$を含む。
+従って$M_5$のRees加群の局所完成は、全Rees環からOre枝への核に等しく、
+前定理の模型では$(A,B)$である。
+
+一方、$\mathcal N_R$の誘導Rees加群は$C$の冪零根基である。
+その商は$R_{\mathrm{red}}$の拡大Rees環であり、被約excellent環である。
+よってこの点での局所完備化も被約で、
+$\mathcal N_R$のRees加群の局所完成も正確に$(A,B)$となる
+\cite[Tags 07QW, 07QV, 07NZ]{StacksCompletionExcellent}。
+両者の商である$M_{\mathrm{red}}$のRees加群は、この局所完成では零である。
+忠実平坦性で元の局所加群も零となり、さらに$u=0$で
+$\operatorname{gr}M_{\mathrm{red}}$のこの点での消滅を得る。
+これで式\eqref{eq:central-pbw-support-one-reduced-residual-two-planes}を得る。
+良いfiltrationによる支持の不変性は補題\ref{lem:good-filtration-cone-support}による。
+
+未知の極小素イデアル$\mathfrak p$で局所化すると、
+五つの認証済み枝のイデアルはいずれも単元イデアルになるため、
+$(M_{\mathrm{red}})_{\mathfrak p}=(R_{\mathrm{red}})_{\mathfrak p}\ne0$である。
+従って$\mathfrak p$は$M_{\mathrm{red}}$の支持の極小素であり、随伴素でもある。
+$R/\mathfrak p\hookrightarrow M_{\mathrm{red}}$と良いfiltrationの支持補題を用いれば、
+この成分の接錐も式\eqref{eq:central-pbw-support-one-reduced-residual-two-planes}の右辺に入る。
+補題\ref{lem:complete-domain-pure-tangent-cone}から、
+成分が二次元ならその接錐の各既約成分も二次元である。
+従ってそれぞれは右辺の二平面のいずれかに一致する。
+\end{proof}
+
+\subsection{Ore接触の \texorpdfstring{$h=0$}{h=0} 境界における一様完成}
+
+\begin{proposition}[二つの実枝と冪零部分が会する境界の一様模型]
+\label{prop:central-pbw-support-one-hzero-ore-contact}
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}の同変最小座標を用い、
+\[
+ T_h=T_{30}\cap V(h)=V(\mathfrak q_5,A,B,h),\qquad
+ L_v=k[s,v,v^{-1}],\qquad \delta=d-4v
+\]
+と置く。$T_h$の自由座標は$(s,v)$である。
+支持数1の形式横断$R$の拡大Rees環で$v$を可逆にし、
+$T_h\cap D(v)$に沿って完備化した環を$\mathcal C_h$とする。
+Rees母数を$u=T^{-1}$と書くと、$L_v$代数として
+\begin{equation}\label{eq:central-pbw-support-one-hzero-ore-contact-model}
+ \mathcal C_h\simeq
+ L_v[[u,h,D,A,B]]/(DA,DB,hA^2,hB^2)
+\end{equation}
+となる。ここで$h,A,B$は同変Rees比座標であり、
+$D=\delta-\psi(u,h,AB)$、$\psi\in u^2L_v[[u,h,AB]]$と取れる。
+$\psi$は$h$について偶である。
+
+被約商は実際のOre枝と$h=0$枝$\mathcal N$の交叉であり、それらの核は
+それぞれ$(A,B)$と$(h,D)$である。
+二枝はそれぞれ$L_v[[u,h,D]]$と$L_v[[u,A,B]]$で、
+交叉は$\operatorname{Spf}L_v[[u]]$である。
+冪零根基は
+\[
+ \mathcal J=(hA,hB)
+   =L_v[[u,h]]\,hA
+    \oplus L_v[[u,h]]\,hB
+    \oplus L_v[[u,h]]\,hAB,
+\]
+その平方は非零の$(h^2AB)$、三乗は零である。
+一方、$h=0$による商は被約で、
+\[
+ \mathcal C_h/h\mathcal C_h
+  \simeq L_v[[u,D,A,B]]/(DA,DB)
+\]
+となる。この最後の被約性から、境界での冪零加群の支持消失を結論してはいけない。
+
+この表示は$s=0$を含む全ての$s$に一様であり、
+完成中心$T_h\cap D(v)$に属する各点でさらに局所化・完備化して用いられる。
+$v=0$、全$R$の形式表示、粗商の同定、一様AS開性は主張しない。
+\end{proposition}
+
+\begin{proof}
+対称化後の回転$\widetilde\rho$を$\Gamma$と略記する。
+式\eqref{eq:central-pbw-support-one-H-weights}により、
+$s,v,A,B,\delta$は$\Gamma$不変、$h$は反不変である。
+第二トーラスの重みは$A:2$、$B:-2$で、これ以外の上記座標は重み零である。
+Rees母数$u$も両作用で不変である。
+既存の同変三次jetと消去は残留トーラスと$\Gamma$に同時に同変に取れる。
+
+\paragraph{十三法変数の消去。}
+$N=(\mathbf D,\mathbf C,c_0)$と書く。
+$s,v$の比座標を係数とし、$v$のみを可逆にする。
+正則な周囲のReesチャートを
+$(u,h,\delta,A,B,N)$で完備化すると、係数環が正確に$L_v$である
+\[
+ L_v[[u,h,\delta,A,B,N]]
+\]
+である。二次部分が$d\mathbf D,(d+8v)\mathbf C,vc_0$となる十三式の
+$N$に関するJacobianの行列式は
+$4^6 12^6v^{13}$であり、$h$を反転せず単元である。
+従って同変な形式陰関数定理により$N$を消去できる。
+消去後の周囲を
+\[
+ P=L_v[[u,h,\delta,A,B]]
+\]
+とする。$\mathcal C_h$は$P$の商で、$u$は非零因子である。
+全$T_5$で$F_3=0$という既存の恒等式から、従前と同様に
+\[
+ N\in(u\delta,u^2)
+\]
+を得る。ここでは$vA$または$vB$上の法階数14の議論は使わない。
+
+\paragraph{$h$を除さない四次障害。}
+二次項が$\delta A$となる式を第二トーラスの重み2かつ$\Gamma$不変部分へ
+射影する。既存のprimitive式$P_A$は、重み4かつ$\Gamma$反不変部分へ射影する。
+その四次項$A^2hv$はこの射影で保たれる。
+消去後は$h$だけが$\Gamma$反不変なので、全ての反不変級数は$h$で割り切れる。
+従って、同変三次jetと上の$N$の位数を用いると、元の式を
+\[
+ \begin{split}
+ f_A&=A(\delta U_A+u^2C_A),\\
+ p_A&=A^2h\{u\delta E_A+u^2(v+uG_A)\},
+ \qquad U_A\equiv1\pmod u
+ \end{split}
+\]
+と書ける。係数は全て
+$L_v[[u,h,\delta,AB]]$に属し、$h$について偶である。
+四次項の$\delta$倍の誤差は$u\delta E_A$に吸収している。
+元のイデアルの中で
+\[
+ p_A-\frac{uAhE_A}{U_A}f_A
+  =u^2hA^2
+    \left(v+uG_A-\frac{uE_AC_A}{U_A}\right)
+\]
+が成り立つ。括弧内は$v\in L_v^\times$を定数項に持つ単元である。
+$u$の非零因子性から
+\begin{equation}\label{eq:central-pbw-support-one-hzero-boundary-squares}
+ hA^2=hB^2=0\qquad\text{in }\mathcal C_h
+\end{equation}
+を得る。$B$については重み$-2,-4$の二式を使う。
+この推論で$h,A,B,\delta$を商環内で除してはいない。
+
+\paragraph{実際の二枝と実冪零族。}
+実Ore枝の核は厳密に$(A,B)$で、その商は
+$L_v[[u,h,\delta]]$である。
+また、実$h=0$枝は$\Gamma$固定であり、接錐は$(h,\delta,N)$で定まる四平面である。
+同枝の実母数$(s,A,B,n)$の四微分は
+$(s,A,B,-(y+4d)/3)$に一致する。
+sourceのRees比座標を$(s',A',B',n')$と書くと、対応する一様完成は
+\[
+ L_N[[u,A',B']],\qquad L_N=k[s',n',n'^{-1}]
+\]
+であり、targetの比座標$(s,v,A,B)$の像は
+$(s',-n'/3,A',B')$に$u$を法として一致する。
+$s',n',A',B'$を順にこれらの像の$s$成分、$-3v$成分、$A$成分、$B$成分へ送り、
+$u$を固定する準同型$\Theta_N$を考える。
+これは$(u,A',B')$進連続で、$\Theta_N-\mathrm{id}$は$u$進位数を一つ上げる。
+従って
+\[
+ \Theta_N^{-1}=\sum_{j\ge0}(-1)^j(\Theta_N-\mathrm{id})^j
+\]
+が$u$進収束し、$\Theta_N$は環自己同型である。
+これは補題\ref{lem:central-pbw-support-one-uniform-coefficient-alignment}の適用でもある。
+第二トーラスとも可換なので、targetの$s,v,A,B$そのものを座標とする商
+$L_v[[u,A,B]]$を得る。
+$h$は$\Gamma$固定性から厳密に零であり、消去後の実核は
+\[
+ (h,\delta-\psi_N(u,AB)),\qquad
+ \psi_N\in uL_v[[u,AB]]
+\]
+となる。第二トーラスの不変級数は$AB$の級数であることを使った。
+$f_A$をこの整域商へ制限し$A$を除けば、$U_A$が単元なので
+$\psi_N\in u^2L_v[[u,AB]]$が従う。
+
+さらに命題\ref{prop:central-pbw-support-one-ore-nil-family}の実冪零族は
+$h$を反転せず使える。そのsource Rees完成は
+\[
+ k[c',s',c'^{-1}][[u,h']][\alpha',\beta']/(\alpha'^2,\beta'^2)
+\]
+である。targetの$(s,h,v)$の像は
+$(s',h',-c'/3)+u(\cdots)$となる。
+$s',h',c'$をtargetの$s,h,-3v$の像へ送り、$u,\alpha',\beta'$を固定する
+準同型は$u$を法として恒等であり、上と同じ級数により逆を持つ。
+この場合には$h'$も形式変数として同時に整合させる。
+第二トーラスと可換なこの変更の後、実族の商は
+\[
+ \mathcal S_{20}
+  =L_v[[u,h]][\alpha',\beta']/(\alpha'^2,\beta'^2)
+\]
+となり、$A=a(u,h)\alpha'$、$B=b(u,h)\beta'$、$a,b\equiv-1\pmod u$である。
+従って$1,A,B,AB$は$L_v[[u,h]]$上の基底となる。
+重み零の比座標$\delta$の像は
+\[
+ \phi_0(u,h)+\phi_1(u,h)AB
+\]
+と書ける。
+この座標整合に必要な可逆な一次係数は$c'=-3v$または$n'=-3v$であり、
+$s,h$を一度も反転していない。
+実族の既存の有限Frobenius開条件や形式表示の分母は、元の基点で非零である。
+Rees代入後には非零定数と$u$の倍数の和となるため、全てこの一様完成の単元である。
+従って$s=0$を除く追加条件は生じない。
+
+\paragraph{共通の法座標。}
+$t=AB$と置く。$f_A/A$と$f_B/B$の$\delta$偏微分は単元なので、
+それぞれを
+\[
+ f_A=A\,V_A(\delta-\psi_A(u,h,t)),\qquad
+ f_B=B\,V_B(\delta-\psi_B(u,h,t))
+\]
+と書ける。$V_A,V_B$は単元、$\psi_A,\psi_B\in u^2L_v[[u,h,t]]$であり、
+両者は$h$について偶である。
+実$\mathcal N$商へ制限すると
+\[
+ \psi_A(u,0,t)=\psi_B(u,0,t)=\psi_N(u,t)
+\]
+となる。
+実冪零商へ制限すると$A\,t=B\,t=0$であり、$A,B$の係数の独立性から
+\[
+ \psi_A(u,h,0)=\psi_B(u,h,0)=\phi_0(u,h)
+\]
+となる。従って
+\[
+ \psi_A-\psi_B\in (h^2t).
+\]
+$D=\delta-\psi_A(u,h,AB)$と置けば、
+$DA=0$であり、第二式の差は$h^2AB^2$の倍数なので
+式\eqref{eq:central-pbw-support-one-hzero-boundary-squares}から$DB=0$も従う。
+以上で全射
+\[
+ \mathcal P:=L_v[[u,h,D,A,B]]/(DA,DB,hA^2,hB^2)
+ \twoheadrightarrow\mathcal C_h
+\]
+を得た。
+
+\paragraph{三つの実商による全方程式の決定。}
+$u=0$で上の三つの実商の核はそれぞれ
+\[
+ (A,B),\qquad(h,D),\qquad(D,A^2,B^2)
+\]
+である。最後の等式は実冪零族の五微分が既存の19座標へ正確に一致することから従う。
+全次数で$D$の像に$AB$の倍数が残る可能性はあり、それを零とは仮定しない。
+$u=0$の単項式イデアルには厳密な等式
+\[
+ (A,B)\cap(h,D)\cap(D,A^2,B^2)
+  =(DA,DB,hA^2,hB^2)
+\]
+がある。従って$\mathcal P/u\mathcal P\to
+\mathcal C_h/u\mathcal C_h$は単射でもあり、同型である。
+全射の核を$J$とする。単項式表示から$\mathcal P$でも$u$は非零因子であり、
+$\mathcal C_h$でも非零因子なので
+$\operatorname{Tor}^{\mathcal P}_1(\mathcal C_h,\mathcal P/(u))=0$であり、
+$J/uJ=0$となる。$J$は有限生成で$u$はJacobson根基に属するから、
+Nakayama補題により$J=0$である。
+これが全完成の同型を証明する。
+
+この完成は非局所な係数環$L_v$上で取っているので、元のRees環の全域に
+忠実平坦であるとは主張しない。
+完成中心$T_h\cap D(v)$の各点で局所化してから局所完備化すれば、
+その射は忠実平坦である。
+従って、既知二枝との実核の比較、およびそれら以外の被約極小枝の不在は、
+この完成中心に属する各点の元の局所環へ降下する。
+完成中心の外への結論はこの議論から出していない。
+
+最後の被約商・冪零根基・自由加群表示は、この単項式環から直接読む。
+被約核は$(A,B)\cap(h,D)=(DA,DB,hA,hB)$であり、
+冪零根基の非零単項式は$hA,hB,hAB$とその$u,h$倍だけである。
+その積は$(hA)(hB)=h^2AB$、他の三次積は零となる。
+$h=0$の商のイデアル$(DA,DB)=(D)\cap(A,B)$は被約である。
+\end{proof}
+
+\begin{corollary}[埋込成分と境界母数に関する非平坦性]
+\label{cor:central-pbw-support-one-hzero-ore-primary}
+上の正則な周囲$E=L_v[[u,h,D,A,B]]$で、次は非冗長な準素分解である。
+\[
+ (DA,DB,hA^2,hB^2)
+  =(A,B)\cap(h,D)\cap(D,A^2,B^2).
+\]
+従って全模型の随伴素イデアルは、二つの極小素イデアル$(A,B)$、$(h,D)$と、
+埋込素イデアル$(D,A,B)$の三つである。
+$h$に関するこの族は平坦ではない。
+\end{corollary}
+\begin{proof}
+イデアルの等式は各単項式の所属から従う。
+最初の二イデアルは素である。
+第三の商は$L_v[[u,h]]$上で$1,A,B,AB$を基底とする自由加群で、
+その冪零根基は$(A,B)$である。
+非零の定数成分を持つ元の乗法行列は、対角成分がその定数成分となる三角行列である。
+係数環$L_v[[u,h]]$は整域なので、その乗法は単射である。
+従って第三イデアルは$(D,A,B)$に準素である。
+$D$、$A^2$、$hA$はそれぞれ第一、第二、第三の項を省けないことを示す。
+
+$A^2$は$\mathcal N$商$L_v[[u,A,B]]$で非零なので、全模型でも非零であるが、
+$hA^2=0$である。
+底$L_v[[h]]$で$h$は非零因子だから、全模型はこの底上で平坦ではない。
+$h=0$ファイバーの被約性と全体の非被約性が両立する理由も、
+上の明示した準素分解から分かる。
+\end{proof}
+
+\begin{corollary}[未知の被約枝に残る一つの二平面]
+\label{cor:central-pbw-support-one-reduced-residual-vzero}
+定理\ref{thm:central-pbw-support-one-ore-uniform-nilpotent-model}と合わせると、
+$M_{\mathrm{red}}=M_5/\sqrt0_R$に誘導filtrationの商filtrationを入れて
+\[
+ \operatorname{Supp}\operatorname{gr}M_{\mathrm{red}}
+ \subset T_v=T_{30}\cap V(v)=V(\mathfrak q_5,A,B,v)
+\]
+となる。五つの既知形式枝以外の被約形式枝の接錐支持も$T_v$に含まれる。
+$T_v$の自由座標は$(s,h)$である。
+特に未知の二次元形式枝があるなら、その被約接錐支持は正確に$T_v$である。
+ここでは$T_v$に沿う未知枝の実在や不在、そこでの全冪零構造を決定していない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:central-pbw-support-one-reduced-residual-two-planes}により、
+残余被約加群の接錐支持は$T_{30}\cap V(hv)$に含まれる。
+$T_h\cap D(v)$の任意の点では、反転枝と二つのPBW枝の初期イデアルが
+それぞれ$v,d=4v,d+8v=12v$を含むため、これら三枝のRees完成は零である。
+従って$M_5$のRees加群の局所完成は、全環から実Ore枝と実$\mathcal N$枝への
+二つの核の交叉である。
+本模型ではそれが$(A,B)\cap(h,D)=(hA,hB)$となり、正確に冪零根基である。
+
+一方、$\sqrt0_R$の誘導Rees加群の商は$R_{\mathrm{red}}$の拡大Rees環であり、
+被約excellent環である。
+系\ref{cor:central-pbw-support-one-nonreduced-support}と同じ完成の議論から、
+この局所完成でも$\sqrt0_R$のRees加群は正確に$(hA,hB)$となる。
+よって$M_{\mathrm{red}}$のRees加群の局所完成は零である。
+完成中心の各点での忠実平坦性から元の局所加群も零であり、
+$u=0$へ移って$\operatorname{gr}M_{\mathrm{red}}$のそこでの消滅を得る。
+これで支持は$T_{30}\cap V(v)=T_v$に入る。
+未知枝の接錐への包含は、既存の良いfiltrationの支持補題による。
+二次元枝の接錐は純二次元であり、二平面$T_v$の二次元既約閉部分は
+$T_v$自身なので、最後の主張が従う。
+\end{proof}

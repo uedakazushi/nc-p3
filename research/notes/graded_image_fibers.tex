@@ -555,41 +555,151 @@ $G$飽和閉包$\mathcal N$は62次元の既約成分で、基点での全完成
 全Artin基底変更での相対AS・幾何学的一般点AS・これら境界の全点ASは確定している。
 一つのZariski AS開部分を得るために残る原典入力は次のとおりである。
 
-\paragraph{接触三平面の実核と残る冪零構造。}
-CI側では本文の\path{prop:central-pbw-support-one-ci-contact-rees}が
-反転枝の実核$(Y,G_Q)$と新枝の実核$(h,H_1,\ldots,H_{13})$の交叉を与える。
-$(y,Q)$のKoszul syzygyで二係数を調整し、補助商での回転奇偶性から
-$u^2hY$を元のイデアルへ戻すことが要点である。
-これにより残余接錐支持は$T_{30}$のみとなり、未知枝の次元は2以下となる。
+\paragraph{一様なOre接触と$h=0$境界。}
+CI側の実核の交叉と、実二冪零母数族による一般Ore接触の全模型を入力とする。
+本文の\path{lem:central-pbw-support-one-uniform-coefficient-alignment}では、
+係数環と形式変数を同時に動かす代入が$u$を法として恒等なら、
+$u$進収束する加法的Neumann級数で環自己同型になることを使う。
+これにより非局所係数環でも、実族の係数をtargetへ厳密に一致させられる。
 
-Oreの重み$\pm2$の28語から軌道4方向を除くと、各24次正方Jacobianを得る。
-局所支持因子は$(a+1)(b-1)(ab+1)$で、$ab=-1$の一般点の階数は23。
-重み零の混合項は52式70語、階数47、余核5成分が全て零となる。
-補正後の分母は$a^3(a^2+1)^2$で基点の単元であり、$a+1$や$s$を反転する必要はない。
-\path{computations/verify_central_pbw_support_one_ore_nilpotent.py}は
-二つのflatteningの全200混合式と原横断への五微分まで厳密に検算する。
+\path{thm:central-pbw-support-one-ore-uniform-nilpotent-model}は
+$L=k[s,h,v,(hv)^{-1}]$上で全模型を
+$L[[u,\Delta,A,B]]/(\Delta A,\Delta B,A^2,B^2)$と決定する。
+二つの消滅因子の一致は、体上のDVR議論に代えて、実nil族の自由な$AB$係数で示す。
 
-得られる実族は
-$k[[c,s,h,\alpha,\beta]]/(\alpha^2,\beta^2)$、$c=a+1$上にあり、
-$\alpha\beta$は非零である。
-本文の\path{thm:central-pbw-support-one-ore-nilpotent-model}では、
-この族と既存の上界を合わせ、一般$T_{30}$の全Rees完成を
+$h$を反転しない場合は、回転の奇偶性がprimitive式から厳密に$h$を因子として出す。
+実イデアル内で減算し$u$を除くと$hA^2=hB^2=0$となる。
+実$\mathcal N$枝では二つの陰関数根が$h=0$で一致し、実nil族では$AB=0$で一致する。
+根の差は偶奇性から$h^2AB$の倍数となり、共通の法座標$D$を取れる。
+Ore枝・$\mathcal N$枝・nil族の三つの特殊商への写像から、
+本文の\path{prop:central-pbw-support-one-hzero-ore-contact}の全環
 \[
- K[[u,D,A,B]]/(DA,DB,A^2,B^2),\qquad K=k(s,h,v)
+ L_v[[u,h,D,A,B]]/(DA,DB,hA^2,hB^2),\qquad L_v=k[s,v,v^{-1}]
 \]
-と同定する。$D=\delta-\phi(u)$、$\phi\in u^2K[[u]]$で、
-冪零部分は$A,B,AB$を基底とする自由$K[[u]]$加群、三乗は零である。
-本文の\path{cor:central-pbw-support-one-nonreduced-support}は
-冪零イデアルの誘導filtrationと被約excellent商の完成から、元の形式横断も非被約、
-冪零支持と$M_5$の次元は正確に3と結論する。
-非被約な接錐だけを根拠にしてはいない。
+を得る。$s$は反転せず、$s=0$を含む。
 
-次は係数体を$L=k[s,h,v,(hv)^{-1}]$へ戻す。
-十三法変数の消去とprimitive係数は$hv$の可逆性で一様に扱える。
-実冪零族のRees座標をtargetの$s,h,v$に揃える形式逆関数と、
-混合積の係数写像の単射性を示せば、二つのshiftの一致を体上の議論から延長できる。
-この一様化と$h=0$または$v=0$に残る特殊構造は未証明の次課題である。
-一般点の模型で全ambient環や小次元枝の不在を確定したとはしない。
+準素分解と全証明は本文の\path{cor:central-pbw-support-one-hzero-ore-primary}を参照する。
+冪零部分は$hA,hB,hAB$を基底とする自由$L_v[[u,h]]$加群で、
+平方は$(h^2AB)\ne0$、三乗は零である。
+$h=0$の環商は被約だが、元の冪零加群の支持は消えない。
+また$hA^2=0$、$A^2\ne0$なので全環は$h$に関して非平坦である。
+
+$M_{\mathrm{red}}=M_5/\sqrt0_R$には誘導filtrationの商を入れる。
+各完成中心で$M_5$と元のnilのRees加群の完成が同じ根基へ写るため、
+本文の\path{cor:central-pbw-support-one-reduced-residual-vzero}は
+\[
+ \operatorname{Supp}\operatorname{gr}M_{\mathrm{red}}
+ \subset T_v=V(\mathfrak q_5,A,B,v)
+\]
+を与える。元の$\sqrt0_R$と$M_5$の接錐支持は引き続き$T_{30}$、加群の次元は3である。
+被約残余だけの支持評価と混同しない。
+
+
+\paragraph{$v=0,\ h\ne0$に残る四枝交叉。}
+残る二平面を
+\[
+ T_v=V(\mathfrak q_5,A,B,v),\qquad \mathbb K_v=k(s,h)
+\]
+と書く。その一般点では$h$は可逆であり、自由座標は$s,h$である。
+ここには反転枝$\mathcal B$、二つの中央PBW形式枝$\mathcal P_1,\mathcal P_2$、
+Ore枝$\mathcal Q$の四つの既知枝が会する。
+$\mathcal N$枝の初期イデアルは$h$を含むため、この開部分には現れない。
+これは既知枝の所属の確認であり、未知の小枝の不在を意味しない。
+
+この交叉は接錐だけの現象ではない。
+Ore表示を
+\[
+ \begin{gathered}
+ tu=ut,\quad xu=au x,\quad xt=bt x,\quad
+ yu=a^{-1}u y,\quad yt=b^{-1}t y,\\
+ yx=abxy+t^2-su^2+hut
+ \end{gathered}
+\]
+と書くと、$a=-1,b=1$の実二母数族は
+本文の\path{lem:central-pbw-support-one-common-two-family}の共通族そのものである。
+さらに$p=q$での両対称化恒等式
+（本文の\path{prop:central-pbw-bisymmetric-tangent}）と、支持数一で両対称化可能部分が
+反転枝に一致する\path{prop:central-pbw-support-one-reversible-branch}から、
+この共通族は$\mathcal B$にも入る。
+したがって四枝の共通部分は少なくともこの実族を含む。
+さらにOre四族内では、局所的なスキーム交叉を次のように同定できる。
+\[
+ \mathcal Q\cap\mathcal P_1=V(b-1),\qquad
+ \mathcal Q\cap\mathcal P_2=V(a+1),\qquad
+ \mathcal Q\cap\mathcal B=V(a+1,b-1).
+\]
+最初の所属は$b=1$で第一中心表示の$q=1,p=-a,s_0=s,h_0=h$を取れば分かる。
+$a=-1$では$x,y$の符号を変える通常twistによって$u$が中心になり、
+第二中心表示の$q=s_0=1,p=b,\beta_0=s,h'_0=-h$を得る。
+残る母数は零である。
+それぞれ三次元の実族であり、既知の接平面から交叉の埋込次元も3である。
+同様に反転枝との接交叉は$\langle s,h\rangle$の二次元で、実共通二族を含む。
+従って完備交叉環の次元と埋込次元が一致し、上記の実族とスキームとして等しい。
+この議論では全て同じ形式軌道射影を用いる。
+
+\paragraph{旧十三変数消去が使えない理由。}
+$T_v$では$d=v=0$なので、従来の法Jacobian
+$4^6 12^6v^{13}$は消える。
+他方、$Q=2hc_0-b_1c_2+b_2c_1$の$c_0$微分は$2h$であり、これは可逆である。
+従って最初に$c_0$を消去する。
+二次初項の段階では
+\[
+ c_0=\frac{b_1c_2-b_2c_1}{2h},\qquad
+ b_1,b_2\in\mathbf D,\quad c_1,c_2\in\mathbf C.
+\]
+$dc_0$は$d\mathbf D$から従い、
+\[
+ 16hvc_0=b_1(d+8v)c_2-b_2(d+8v)c_1
+              -(db_1)c_2+(db_2)c_1
+\]
+なので$vc_0$も$d\mathbf D,(d+8v)\mathbf C$から従う。
+$r=d$, $t=d+8v$と置けば$\delta=(3r-t)/2$であり、残る二次イデアルは
+\[
+ (r\mathbf D,\ t\mathbf C,\ (3r-t)A,\ (3r-t)B)
+\]
+となる。これは\emph{局所化した二次入力}であり、全初期イデアルや全形式イデアルではない。
+
+$h$を係数に取った後も第二トーラスは作用する。
+$c_0$を除いた十六法変数の重み別の個数は
+\[
+ \begin{array}{c|cccc}
+ \text{重み}&0&+1,-1&+2,-2&+3,-3\\\hline
+ \text{個数}&2&2,2&3,3&2,2
+ \end{array}
+\]
+である。重み0は$r,t$、重み$\pm2$には$A,B$と対応する$\mathbf D,\mathbf C$の成分が残る。
+従って$hv\ne0$の場合のように重みだけで法方向を$A,B$に減らすことはできない。
+
+\paragraph{比較すべき全環の候補と未証明箇所。}
+Rees母数を$\varepsilon$と書くと、自然な比較候補は
+\[
+ P_{\mathrm{cand}}=
+ \frac{\mathbb K_v[[\varepsilon,r,t,\mathbf D,\mathbf C,A,B]]}
+ {(rD_i,\ tC_j,\ (3r-t)A,\ (3r-t)B,\ rA^2,rB^2)}.
+\]
+この\emph{候補環自体}の被約化は、四つの素イデアル
+\[
+ (r,t),\quad(r,A,B,\mathbf C),\quad
+ (t,\mathbf D,A,B),\quad(\mathbf D,\mathbf C,A,B)
+\]
+の交叉であり、冪零根基は$(rA,rB)$である。
+それは$\mathbb K_v[[\varepsilon,r]]$上で$rA,rB,rAB$を基底とし、
+二乗は$(r^2AB)\ne0$、三乗は零となる。
+しかし、実際のRees環が$P_{\mathrm{cand}}$と同型であることは未証明である。
+
+Ore枝の内部では、三つの共鳴曲線は同時に直せる。
+実際
+\[
+ X=(a+1)b,\qquad Y=b-1,\qquad ab+1=X-Y
+\]
+であり、$a=-1$, $b=1$, $ab=-1$は二軸と対角線になる。
+そのRees比座標を定数倍すれば、上の$r,t,3r-t$の一次部に一致する。
+残る証明義務は、Ore枝の外でも反転枝・二つのPBW枝の\emph{実際の}イデアルを
+同じ座標で同時に直し、$r\mathbf D,t\mathbf C,(3r-t)(A,B)$を全高次で得ることである。
+さらに四次障害から必要な$rA^2,rB^2$を元のイデアル内で取り出し、
+実枝と実冪零族への写像で他の式がないことを示す必要がある。
+接錐の四枝の一致、Ore上の三共鳴の直線化、既知の一般点の冪零模型だけでは、
+この同時直線化や未知二次元枝の不在は従わない。
 
 \paragraph{一様AS開部分へ残る文献依存。}
 \label{rem:central-pbw-support-one-hzero-as-dependency}
