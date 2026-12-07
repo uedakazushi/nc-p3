@@ -514,6 +514,112 @@
         "date": "2026-12-07",
         "scope": "Full coefficient elimination H=dI and d(p-q)=0, all256 coefficients, a maximal minor, closed rank necessity on the reduced reversible component, irreducible p=q family and faithful-flat completion for global sufficiency, both ideal inclusions, Hesse graph convention and2-torsion interpretation reviewed and exact script reexecuted by main worker. No claim on the singular-curve boundary, formal proof or novelty."
       }
+    },
+    {
+      "id": "CENTRAL-PBW-BOUNDARY-AS",
+      "status": "proof_written",
+      "statement": "For p=q=1, alpha=0 and s^3!=1, every D_(s,beta) is standard14641 Koszul bilateral AS-regular, with regular central t and degreewise flat coefficient family. All these points lie in both the reversible and central PBW components. At s=-2 the Fourier change x=Fy gives D_(-2,beta) graded-isomorphic to D_(0,-F beta/9); all s^3=-8 values follow with the stated cube-root scaling. Within this whole family the indexed quantum locus is exactly beta=0 and s(s^3+8)=0. No general singular-quotient family is thereby classified.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-boundary-ci-family; cor:central-pbw-boundary-component-incidence; prop:central-pbw-boundary-fourier; cor:central-pbw-boundary-quantum-locus",
+      "dependencies": [
+        "SKLYANIN-PBW-COMPONENT",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart; prop:quantum-opposite-rank; cor:symmetric-rank-six"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_boundary_family.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent working-agent review of CI basepoint exclusion, Hilbert regularity test for t, relative degreewise flatness, actual specialization inside F, Fourier primal/dual coefficients for all beta, rank-one dual quadrics and exact quantum intersection. Symbolic identities independently reexecuted. No formal proof assistant or novelty determination."
+      }
+    },
+    {
+      "id": "CENTRAL-PBW-ZERO-S-FIBERS",
+      "status": "proof_written",
+      "statement": "For s=0,alpha=0 the support number r of beta classifies both graded and indexed classes into four types. For r=1,2,3 the full projective indexed groups are respectively Gm x (Gm semidirect C2), Gm x C2, and C2 x S3. All graded roots are their ordinary conjugacy classes, with t-fixed lift splitting and Aut_gr(root h)=Gm x C_H(h), including all disconnected centralizers. For r=0 use the existing all-quantum fiber for (Gm^4/Gm) semidirect S4; no t-fixed splitting is asserted there. Point-correspondence descriptions concern reduced support.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-zero-s-classes; thm:central-pbw-zero-s-graded-fibers",
+      "dependencies": [
+        "CENTRAL-PBW-BOUNDARY-AS",
+        "sections/plane_cubic_point_graphs.tex:prop:sharp-clifford-nine-dimensional-image",
+        "sections/quantum_indexed.tex:thm:quantum-monomial-graded-fibers"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_boundary_family.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Rank-one quadrics force all monomial coordinate permutations and t-line preservation; all diagonal constraints, support normalization, C2 action, inversion and reflection conjugacy, exceptional centralizers z=+/-1, and exact t-fixed lifts checked by main and independent working agents. No restriction to identity component or to a chosen central representative."
+      }
+    },
+    {
+      "id": "CENTRAL-PBW-BOUNDARY-TANGENTS",
+      "status": "exact_computation",
+      "statement": "At (s,beta)=(0,000),(-2,111),(0,110),(0,111), the adjacent Jacobian ranks are177,178,179,179; affine tangent dimensions79,78,77,77; GL4^4 orbit dimensions58,59,60,61; projective stabilizer Lie dimensions3,2,1,0; linear quotients21,19,17,16. All singleton ranks4, all pair ranks6, W3/W4=4/1 and opposite symmetrizers kI. The three-cut tangent has dimension70 in every case. Restricted common-s PBW tangent images are8,7,6,5, not tangent dimensions of the whole PBW component or of a coarse moduli space.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-boundary-tangent-certificate",
+      "dependencies": [
+        "CENTRAL-PBW-BOUNDARY-AS"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_boundary_tangents.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "All four points reexecuted by main worker over Q, with adjacent/third-cut distinction, infinitesimal orbit inclusion, stabilizer dimension, all symmetric-alpha directions and CI comparison. Higher-order integrability and all passing components are not inferred from these ranks."
+      }
+    },
+    {
+      "id": "CENTRAL-PBW-INDEPENDENT-SQUARES",
+      "status": "proof_written",
+      "statement": "For ternary cyclic relations r_i=p x_j x_k+q x_k x_j+s_i x_i^2 with pq!=0 and not p^3=q^3=s0*s1*s2, the quotient is Koszul AS3. Every symmetric alpha and beta gives a standard14641 central PBW homogenization. At s_i=0,beta=111, q=1, the seven parameters p-1,s_i,alpha_ii form an actual all-AS family on p(1-s0*s1*s2)!=0 inside the central PBW component, with p=1 bisymmetric divisor. The known Iyudu-Shkarin Hilbert/Koszul theorem and Braverman-Gaitsgory PBW theorem are explicitly identified as inputs.",
+      "proof": "sections/central_pbw_components.tex:lem:central-pbw-independent-squares-as; cor:central-pbw-boundary-seven-as-family",
+      "dependencies": [
+        "IyuduShkarinSklyanin",
+        "BravermanGaitsgoryPBW",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "SKLYANIN-PBW-COMPONENT"
+      ],
+      "verification": [],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Primary Theorem1.4(1.4.1) coefficient mapping, separate diagonal rescaling and zero-square Ore overlap, cubic Frobenius contractions, BG h=b=0, regular central homogenization, degreewise flatness and smooth-Hesse dense locus reviewed. The three-dimensional known theorem is not claimed as new."
+      }
+    },
+    {
+      "id": "TRIANGLE-PBW-QUADRATIC-OBSTRUCTION",
+      "status": "exact_computation",
+      "statement": "At D_(0,111), independent square coefficients and diagonal alpha yield seven actual transverse directions with a nonzero7-by7 minor -1. CI directions have dimension9 and intersection3. The16-dimensional quotient has gamma-conjugated rotation eigenspaces10/6 and Schur obstruction rank10, with J=(ya,yc,Q), Q=b1*c2-b2*c1+b3*c1-b3*c2+b3*c3. A determinant1 change sends Q to b.c. The bisymmetric transverse tangent is exactly y=0, and the actual p=1 six-family is bisymmetric. These are finite quadratic identities, not by themselves a full-ring theorem.",
+      "proof": "sections/central_pbw_components.tex:prop:triangle-pbw-quadratic-certificate",
+      "dependencies": [
+        "CENTRAL-PBW-BOUNDARY-TANGENTS",
+        "CENTRAL-PBW-INDEPENDENT-SQUARES"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_triangle_obstructions.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main-worker exact rational reexecution of all Schur equations,21-by136 obstruction matrix, seven-family immersion, CI intersection, determinant1 pairing, conjugated rotation and bisymmetric tangent. Raw anticyclic trace is explicitly distinguished from the conjugated rotation used in the formal slice."
+      }
+    },
+    {
+      "id": "TRIANGLE-PBW-FULL-LOCAL-RING",
+      "status": "proof_written",
+      "statement": "At the triangular quotient point D_(0,111), the complete based transverse formal ring is k[[u3,a6,y,b3,c3]]/(ya,yc,b.c). Exactly reversible14 and smooth PBW7 branches meet in smooth6; the projective presentation completion adds60 orbit variables. Exactly the existing reversible and central PBW global components pass through this point, and the whole adjacent-rank locus has an AS Zariski neighborhood there. No simultaneous stabilizer-action normalization or full local result for support0,1,2 with positive-dimensional stabilizers is asserted.",
+      "proof": "sections/central_pbw_components.tex:thm:triangle-pbw-full-formal-model; cor:triangle-pbw-components-as-open",
+      "dependencies": [
+        "TRIANGLE-PBW-QUADRATIC-OBSTRUCTION",
+        "CENTRAL-PBW-INDEPENDENT-SQUARES",
+        "CENTRAL-PBW-ZERO-S-FIBERS",
+        "SHARP-PBW-FULL-LOCAL-RING",
+        "SKLYANIN-PBW-COMPONENT"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_triangle_obstructions.py",
+        "computations/verify_central_pbw_boundary_tangents.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent working-agent audit of all transfer hypotheses: finite H12, smooth CI9 actual slice, Artin comparison, dimension14 and actual PBW7, initial-ideal exhaustion, scheme symmetrizer recovery, conjugated rotation and formal Morse, exact smooth6 intersection, two-prime equality and full gluing. Excellent/Nagata reduced completion and actual etale AS image explicitly applied; older deep inputs are retained, not exhaustively re-proved."
+      }
     }
   ]
 }

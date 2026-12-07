@@ -1,10 +1,11 @@
 % !TeX root = ../papers/nc-p3.tex
-\section{中心PBW成分と反転成分の局所幾何}
+\section{中心PBW成分の局所環と境界}
 \label{sec:central-pbw-components}
 
 前節の位数12の中心PBW点を基点とし、全indexed変形を扱う。
 二次障害を明示した後、実際の二枝とその交叉を構成して高次の貼合せを決定する。
-最後に局所結果から中心PBW像の大域的な成分性と全次数AS開近傍を導く。
+局所結果から中心PBW像の大域的な成分性と全次数AS開近傍を導き、
+退化した三角商を持つ境界の同型・全ファイバー・局所環へ進む。
 基底変更を除く形式横断環と、有限自己同型群で割る粗商は区別する。
 
 \subsection{sharp点における反転枝と形式変形の比較}
@@ -808,4 +809,695 @@ $s\ne0$により$e=-e$は$p=q$と同値であり、また$e\ne o$である。
 PBW像の閉包に属する退化商や、$\mathcal F$外の境界を含めた交叉を主張していない。
 また全局所環を斉次二次環と同定する主張を用いていない。
 新規性の文献上の確認は別の課題である。
+\end{remark}
+
+\subsection{対称中心PBW族のAS境界と量子像への接合}
+
+以下、$k$は標数零の代数閉体とする。添字$(i,j,k)$は$(0,1,2)$の巡回置換とし、
+\[
+ D_{s,\beta}=
+ \frac{k\langle x_0,x_1,x_2,t\rangle}
+ {([t,x_i],\ x_jx_k+x_kx_j+s x_i^2-\beta_i t^2)},
+ \qquad \beta=(\beta_0,\beta_1,\beta_2)
+\]
+を考える。この節で調べるのは一次補正$\alpha=0$のこの族である。
+$f(x_i)=-x_i$, $f(t)=t$は全係数で自己同型であり、
+通常twistの関係空間$(1\otimes f^{-1})R(D_{s,\beta})$から
+\[
+ A_{s,\beta}=
+ \frac{k\langle x_0,x_1,x_2,t\rangle}
+ {(tx_i+x_it,\ x_jx_k+x_kx_j+s x_i^2+\beta_i t^2)}
+\]
+を得る。両者のindexed代数は同型である。
+
+\begin{proposition}[境界を含む全次数AS族]
+\label{prop:central-pbw-boundary-ci-family}
+$s^3\ne1$なら、任意の$\beta$について$A_{s,\beta}$と$D_{s,\beta}$は
+標準14641型quadratic Koszul左右AS正則代数である。
+対称表示の二次双対は
+\[
+ A_{s,\beta}^!=k[X_0,X_1,X_2,T]/(q_0,q_1,q_2,q_t),
+\]
+\[
+ q_i=X_i^2-sX_jX_k,\qquad
+ q_t=T^2-\sum_i\beta_iX_jX_k
+\]
+という四二次完全交叉である。
+商$S_s=D_{s,\beta}/(t)$も標準三次元quadratic Koszul左右AS正則であり、
+$t$は$D_{s,\beta}$の中心的正則な次数1元である。
+$\{s^3\ne1\}\times\mathbb A^3_\beta$上の族は各次数で平坦である。
+\end{proposition}
+\begin{proof}
+六つの関係は対称テンソルであり、その零化空間を可換二次式へ移すと上の四式になる。
+四式は$X_0^2,X_1^2,X_2^2,T^2$の係数で独立である。
+共通零点では最初の三式を掛けて
+\[
+ (1-s^3)(X_0X_1X_2)^2=0
+\]
+となる。よってある$X_i$が零であり、残る二つの式から全ての$X_i$が零となる。
+最後の式から$T=0$なので射影基点は存在しない。
+従って四式は正則列であり、定理\ref{thm:symmetric-frobenius-chart}によって
+$A_{s,\beta}$は全次数標準ASである。通常twistのindexed同型を通じて$D_{s,\beta}$にも同じ結論が移る。
+
+三生成商$S_s$の二次双対は$k[X_0,X_1,X_2]/(q_0,q_1,q_2)$である。
+同じ基点なしの議論により三二次完全交叉であり、Hilbert級数$(1+z)^3$の
+Koszul Frobenius代数となる。二次双対性から$S_s$は三次元AS、
+$H_{S_s}(z)=(1-z)^{-3}$である。
+中心元$t$による乗法の核を$K$とすれば
+\[
+ H_{S_s}(z)=(1-z)H_{D_{s,\beta}}(z)+zH_K(z)
+\]
+であり、$H_{D_{s,\beta}}(z)=(1-z)^{-4}$から$K=0$を得る。
+中心性により左右両方で正則である。
+
+係数環$k[s,\beta_0,\beta_1,\beta_2,(s^3-1)^{-1}]$上で、各次数の関係挿入行列は
+有限表示を与える。全幾何ファイバーのHilbert元数が一定なので、
+この被約な係数空間上では行列の階数が一定であり、各次数片は局所自由である。
+従って全次数で平坦な族となる。
+ここでは滑らかなSklyanin商を仮定する定理を境界へ延長していない。
+\end{proof}
+
+\begin{corollary}[二つの成分に属するAS境界]
+\label{cor:central-pbw-boundary-component-incidence}
+上の全族のindexed像は、中央PBW成分$\mathcal P$と反転成分の有限Frobenius開部分
+$\mathcal B$の交叉に入る。
+特に$\beta=(1,1,1)$における$s=0$と$s^3=-8$は、商の滑らかさを失うが
+三次元商と四次元持上げのAS正則性を保つ境界点である。
+\end{corollary}
+\begin{proof}
+前命題の全族は有限Frobenius開部分$\mathcal F$へ正則に写る。
+例えば$L=\langle q_0,q_1,q_2,q_t\rangle$の最高次数双対のtrace直線を用いれば、
+対称traceによる射が得られる。固定した四因子の基底変更で$D_{s,\beta}$の表示へ戻せる。
+係数空間は既約であり、その稠密開部分
+\[
+ s(s^3-1)(s^3+8)\ne0
+\]
+では商は滑らかな通常のSklyanin代数である。
+実際、Hesse判別条件は
+\[
+ (s^3+2)^3-27s^3=(s^3-1)^2(s^3+8)
+\]
+である。この稠密開部分は定義から$\mathcal P$に入り、
+定理\ref{thm:central-pbw-global-reversible-intersection}の$p=q$部分として$\mathcal B$にも入る。
+$\mathcal P$は$Z_{\rm adj}$内で閉、$\mathcal B$は$\mathcal F$内で閉なので、
+全族が両者に入る。これは全族が$\mathcal F$内に留まることを確認した上での閉包論法である。
+$\mathcal B$への包含は、補題\ref{lem:reversible-contains-all-ci-sharp}から直接にも従う。
+$s=0$と$s^3=-8$は$s^3\ne1$を満たすため、前命題が適用できる。
+\end{proof}
+
+\begin{proposition}[三角境界間のFourier同型]
+\label{prop:central-pbw-boundary-fourier}
+$\zeta$を原始三乗根とし、
+\[
+ F=\begin{pmatrix}1&1&1\\1&\zeta&\zeta^2\\1&\zeta^2&\zeta\end{pmatrix}
+\]
+と置き、$\overline F$は$\zeta$を$\zeta^{-1}$へ替えた行列とする。
+$F\overline F=3I$である。$s=-2$のとき
+\[
+ D_{-2,\beta}\simeq_{\rm gr}D_{0,\beta'},\qquad
+ \beta'=-\frac19F\beta.
+\]
+この同型は$t$を保つ。
+一般に$s=-2\eta$, $\eta^3=1$では
+\[
+ \widetilde\beta=(\beta_0,\eta^{-1}\beta_1,\eta^{-1}\beta_2)^{\mathsf T},\qquad
+ \beta'=-\frac19F\widetilde\beta
+\]
+により同じ結論を得る。
+\end{proposition}
+\begin{proof}
+まず$s=-2$とする。双対変数で$\ell=FX$と置けば
+\[
+ \ell_0^2=q_0+q_1+q_2,\quad
+ \ell_1^2=q_0+\zeta^2q_1+\zeta q_2,\quad
+ \ell_2^2=q_0+\zeta q_1+\zeta^2q_2.
+\]
+$F$は可逆なので最初の三式の空間は三つの平方の空間となる。
+$X=F^{-1}\ell$を$q_t$へ代入し、三平方を除けば
+\[
+ q_t\equiv T^2+\frac{1}{9}\bigl(
+ (\beta_0+\beta_1+\beta_2)\ell_1\ell_2+
+ (\beta_0+\zeta\beta_1+\zeta^2\beta_2)\ell_2\ell_0+
+ (\beta_0+\zeta^2\beta_1+\zeta\beta_2)\ell_0\ell_1\bigr).
+\]
+これが表示した$\beta'$である。
+元の生成元では$x=Fy$, $t=t$と置くと、三つの非中心関係は
+$-3\overline F$倍の$D_{0,\beta'}$の三関係となる。
+中心関係も同じ可逆変換で移るので、これは$D$自身のgraded同型である。
+なおこの基底変更は$f|_{\langle x_i\rangle}=-I$と可換するので、通常twistとも両立する。
+
+$s=-2\eta$では、先に$x_0=\eta z_0$, $x_1=z_1$, $x_2=z_2$と置けば
+$s=-2$、定数係数$\widetilde\beta$となる。その後に上のFourier変換を適用する。
+\end{proof}
+
+\begin{proposition}[$s=0$の全定数係数の同型分類]
+\label{prop:central-pbw-zero-s-classes}
+$s=0$、$\alpha=0$の族では、$\beta$の非零成分数$r\in\{0,1,2,3\}$が
+graded同型類とindexed同型類の両方を完全に分類する。
+代表は
+\[
+ (0,0,0),\quad (1,0,0),\quad (1,1,0),\quad (1,1,1)
+\]
+である。特に
+\[
+ D_{-2,(1,1,1)}\simeq_{\rm gr}D_{0,(1,0,0)},
+\qquad
+ D_{-2\eta,(1,1,1)}\simeq_{\rm gr}D_{0,(1,1,1)}
+ \quad(\eta^3=1,\ \eta\ne1).
+\]
+\end{proposition}
+\begin{proof}
+双対の四空間を$L_\beta=\langle X_0^2,X_1^2,X_2^2,
+T^2-\sum\beta_iX_jX_k\rangle$とする。
+$\beta\ne0$のとき、$L_\beta$内の階数1二次式は三つの直線$kX_i^2$だけである。
+実際、$(aT+\sum b_iX_i)^2\in L_\beta$で$a\ne0$なら、
+$TX_i$係数から全$b_i=0$となる。しかし$T^2\in L_\beta$なら
+対角係数比較から$\beta=0$となって矛盾する。
+$a=0$なら$2b_ib_j=0$なので、ただ一つの$b_i$だけが非零である。
+
+系\ref{cor:symmetric-chart-isomorphism}により、indexed同型も$L_\beta$の線型合同で判定できる。
+二つの非零$\beta$間の合同は三つの平方直線を置換するので、$X_i$上で単項変換である。
+$T'=eT+\sum a_iX_i$と書けば、可逆性から$e\ne0$であり、
+$q_t$の$TX_i$係数から全$a_i=0$となる。
+従って$\beta$は座標の置換と非零対角倍率だけで変わり、非零成分数は不変である。
+逆に、同じ非零成分数を持つ任意の$\beta$は、置換と$x_i,t$の倍率により
+表示した代表へ移る。三成分が非零の場合だけ平方根を選ぶが、$k$は代数閉体である。
+$\beta=0$では四つの独立な平方直線が現れるため、非零$\beta$とは合同でない。
+
+最後の主張は前命題による。$\eta=1$では$\beta'=(-1/3,0,0)$であり、
+$\eta\ne1$では$-9\beta'=(1+2\eta^{-1},1-\eta^{-1},1-\eta^{-1})$の全成分が非零である。
+\end{proof}
+
+\begin{corollary}[この族と量子由来indexed像の正確な交叉]
+\label{cor:central-pbw-boundary-quantum-locus}
+$s^3\ne1$の上の族で、$\check D_{s,\beta}$が非零六係数の量子多項式代数に由来する
+必要十分条件は
+\[
+ \beta=0,\qquad s(s^3+8)=0
+\]
+である。この場合のindexed類は四生成元が全て反可換な量子多項式代数の類である。
+特に$\beta=(1,1,1)$の境界点は全て非量子であり、
+$s=0$を保って$\beta$を零へ動かすと量子像との接合点に至る。
+\end{corollary}
+\begin{proof}
+本族は対称CIチャートに属するので、系\ref{cor:symmetric-rank-six}より$\rho=6$である。
+命題\ref{prop:quantum-opposite-rank}により、この階数を持つ量子indexed類は
+可換多項式類と全反可換類の二つだけである。
+前者は系\ref{cor:symmetric-rank-six}によって対称チャートの外にある。
+後者の可換双対四空間は四つの独立な平方が張る空間である。
+
+一般の$s$でも$\beta\ne0$なら、$T$成分を持つ一次式の平方は$L_{s,\beta}$に入らない。
+前命題と同じ$TX_i$係数の議論により、全ての階数1二次式は
+$\langle q_0,q_1,q_2\rangle$という三次元部分に入る。
+従って四つの独立な平方が張る空間へ合同にはならない。
+
+$\beta=0$では$T^2$が一つの平方を与える。
+$(\sum b_iX_i)^2\in\langle q_0,q_1,q_2\rangle$の条件は
+$2b_jb_k=-s b_i^2$である。
+$s\ne0$なら非零解は全ての$b_i$が非零であり、三式の積から$s^3=-8$を得る。
+$s=0$では座標三平方、$s^3=-8$では前命題のFourier変換により三平方が得られる。
+これで必要十分性が従う。
+特に$D_{0,0}=k_{-1}[x_0,x_1,x_2]\otimes k[t]$は直接にも量子表示を持ち、
+$f$でtwistすると四生成元の全反可換表示になる。
+\end{proof}
+
+\subsection{\texorpdfstring{$s=0$}{s=0}の非零定数係数における全gradedファイバー}
+
+以下では代表$\beta$を上の$r=1,2,3$のものとし、対称表示$A_{0,\beta}$を基準にする。
+全graded表示は、$h(t)=t$となる自己同型$h$に対する通常twist
+\[
+ A_h=T(k^4)/\bigl((1\otimes h^{-1})R(A_{0,\beta})\bigr)
+\]
+として与える。元の中心表示$D_{0,\beta}$は$h=f$に対応する。
+
+\begin{theorem}[退化商の三層における全根と自己同型]
+\label{thm:central-pbw-zero-s-graded-fibers}
+非零$\beta$の三つの層について、全射影indexed自己同型群$H_r$は
+\[
+ \begin{array}{c|c|l}
+ r&H_r& t\text{を固定する一次作用}\\\hline
+ 1&\mathbb G_m\times(\mathbb G_m\rtimes C_2)
+  &(x_0,x_1,x_2)\mapsto(a x_0,zx_1,z^{-1}x_2),\quad x_1\leftrightarrow x_2\\
+ 2&\mathbb G_m\times C_2
+  &(x_0,x_1,x_2)\mapsto(zx_0,zx_1,z^{-1}x_2),\quad x_0\leftrightarrow x_1\\
+ 3&C_2\times S_3
+  &(x_0,x_1,x_2)\mapsto\varepsilon(x_{\pi(0)},x_{\pi(1)},x_{\pi(2)})
+ \end{array}
+\]
+である。第一行の$C_2$は$z$を$z^{-1}$へ移し、$a$を固定する。
+各層の全gradedファイバーは$H_r(k)$の通常の共役類であり、
+\[
+ \operatorname{Aut}_{\rm gr}(A_h)\simeq\mathbb G_m\times C_{H_r}(h)
+\]
+である。全根の重複のないパラメータは次の通りである。
+\begin{enumerate}
+\item $r=1$では恒等成分の根$(a,z)$に$z\sim z^{-1}$だけを課す族と、
+反射成分の根$(a,\iota)$の族を取る。ここで$a,z\in k^\times$であり、
+$\iota$は$x_1,x_2$の交換である。
+前者の中央化群は$z\ne\pm1$なら$\mathbb G_m^2$、$z=\pm1$なら$H_1$全体であり、
+後者では$\mathbb G_m\times C_2^2$である。
+従ってgraded自己同型群はそれぞれ
+$\mathbb G_m^3$、$\mathbb G_m^2\times(\mathbb G_m\rtimes C_2)$、
+$\mathbb G_m^2\times C_2^2$となる。
+\item $r=2$では$H_2$は可換であるから、全根は二本の$k^\times$である。
+全ての根のgraded自己同型群は$\mathbb G_m^2\times C_2$である。
+\item $r=3$では全根は六類であり、代表は$\varepsilon I$、
+$\varepsilon P_{(01)}$、$\varepsilon P_{(012)}$（$\varepsilon=\pm1$）である。
+中央化群は順に$C_2\times S_3$、$C_2^2$、$C_2\times C_3$である。
+\end{enumerate}
+この記述は幾何学的同型類と明示的自己同型群についてのもので、
+任意基底上の粗ファイバー空間を同定する主張ではない。
+\end{theorem}
+\begin{proof}
+前命題の階数1直線の議論により、射影線型安定群は$X_i$上で単項、$T$上で倍率となる。
+$T$の倍率を1に規格化すると、三つの交叉係数を保存する条件は
+非零な$\beta_i$ごとに$d_jd_k=1$である。
+支持の置換群は$r=1$では孤立頂点を固定して他の二頂点を交換し、
+$r=2$では二辺の共通頂点を固定して両端を交換し、$r=3$では$S_3$となる。
+これを解くと表示した$H_r$を得る。
+同じ行列は元代数の$t$を固定するgraded自己同型であり、射影化に対する群準同型的な切断を与える。
+
+対称CI traceのcentroidはスカラーだけである
+（補題\ref{lem:ci-tensor-centroid-scalar}）。
+従って標準四窓の任意の射影indexed自己同型は全位置で同一の射影行列であり、
+その群は上の$H_r$である。
+通常の一移動による作用は恒等なので、系\ref{cor:finite-fiber-twisted-conjugacy}から
+全gradedファイバーが通常共役類となる。
+根$h$の中央化群の射影元は、$t$を固定する一意な持上げを持つ。
+その持上げと$h$の交換子は射影的にスカラーで、$t$を固定するため厳密に恒等である。
+よってgraded自己同型の中心$\mathbb G_m$拡大は分裂し、表示した直積となる。
+
+$r=1$では$\mathbb G_m\rtimes\langle\iota\rangle$において
+$\iota z\iota=z^{-1}$である。恒等成分の共役は$z$と$z^{-1}$の同一視に尽き、
+反射$z\iota$はトーラス元$u$による共役で$u^2z\iota$へ移る。
+平方写像が$k^\times$上で全射なので反射成分は一共役類となる。
+反射の中央化群は$\{1,-1,\iota,-\iota\}\simeq C_2^2$であり、
+トーラス元の中央化群は$z=\pm1$の場合だけ全半直積へ大きくなる。
+中心因子$a$を戻すと第一項を得る。
+第二項は可換性、第三項は$S_3$の三つの共役型から従う。
+\end{proof}
+
+\begin{remark}[$r=0$の全ファイバー]
+$r=0$は既存の量子分類に属する。
+対称表示$A_{0,0}$を基準にすれば、射影indexed自己同型群は
+$H_0=(\mathbb G_m^4/\mathbb G_m)\rtimes S_4$であり、全根はその通常の共役類である。
+定理\ref{thm:quantum-monomial-graded-fibers}の巡回積判定はここでは次の形となる。
+置換の巡回長$\lambda_1,\ldots,\lambda_m$（和は4）と非零巡回積$a_1,\ldots,a_m$を取り、
+同じ長さの巡回の置換と、共通の$c\in k^\times$による
+$a_i\mapsto c^{\lambda_i}a_i$で割る。
+五つの分割$1+1+1+1$, $2+1+1$, $2+2$, $3+1$, $4$が全根を尽くす。
+この層では$t$の直線が特別でなくなるので、前定理の$t$固定による
+graded自己同型群の直積分解をそのまま流用しない。
+\end{remark}
+
+\begin{remark}[境界点の被約点支持]
+$s=0$の各代表で、第一射影の被約点支持は次の形である。
+$\Delta=\{t=0,\ x_0x_1x_2=0\}$を平面内の三角形と書く。
+\[
+ \begin{array}{c|l}
+ r&\text{被約支持}\\\hline
+ 0&\text{四座標頂点を結ぶ六直線}\\
+ 1&\Delta\ \cup\ \{x_0=0,\ 2x_1x_2=t^2\}\\
+ 2&\Delta\\
+ 3&\Delta\ \sqcup\ \{[a:a:a:1]:2a^2=1\}.
+ \end{array}
+\]
+実際、中心関係から$t\ne0$の点対は対角であり、
+残る条件は$2x_jx_k=\beta_i t^2$である。$t=0$では三生成反可換商の点対応となる。
+この表は支持の主張であり、三角形上に沿う点スキームの全非被約構造を決定してはいない。
+\end{remark}
+
+\subsection{独立三平方係数と三角商の全変形}
+
+\begin{lemma}[独立三平方係数を持つ中心PBW族のAS性]
+\label{lem:central-pbw-independent-squares-as}
+標数零の代数閉体上で$pq\ne0$とし、
+\[
+ r_i=p x_jx_k+q x_kx_j+s_i x_i^2,\qquad
+ S=T(k^3)/(r_0,r_1,r_2)
+\]
+と置く。三数$p^3,q^3,s_0s_1s_2$が全て等しい場合を除けば、
+$S$は標準三次元quadratic Koszul左右AS正則である。
+さらに任意の対称行列$M=(m_{ij})$と任意の$\beta\in k^3$について、
+\[
+ D=\frac{k\langle x_0,x_1,x_2,t\rangle}
+ {([t,x_i],\ r_i-t\sum_jm_{ij}x_j-\beta_i t^2)}
+\]
+は標準14641型quadratic Koszul左右AS正則であり、$t$は中心的正則な次数1元である。
+この主張は商の点曲線の滑らかさを仮定しない。
+\end{lemma}
+\begin{proof}
+Iyudu--Shkarinの一般化Sklyanin表示において
+\[
+ a=b=c=-q/p,\qquad
+ (\alpha,\beta,\gamma)=-(s_0,s_1,s_2)/p
+\]
+と取る。
+\cite[Theorem 1.4(1.4.1)および末尾のKoszul性]{IyuduShkarinSklyanin}の条件は
+正確に$pq\ne0$および$p^3,q^3,s_0s_1s_2$が全て等しくないことである。
+従って$S$はKoszulで、Hilbert級数は$(1-z)^{-3}$である。
+左右AS性はここで直接確かめる。巡回三テンソル
+\[
+ w_3=\sum_i x_i\otimes r_i=\sum_i r_i\otimes x_i
+\]
+は非零であり、三次交叉を生成する。
+実際、Koszul双対の級数は$(1+z)^3$であるから三次交叉は一次元である。
+$r_i$は互いに異なる混合二文字の係数によって独立なので、
+$w_3$の両側の一次縮約は関係空間の基底を与える。
+従って双対の一次・二次の両向きの積対合は完全であり、
+双対はsocle次数3のFrobenius代数である。これとKoszul性から左右AS性を得る。
+
+この三平方族への適用範囲は、次の二つの直接表示でも確認できる。
+全$s_i\ne0$なら$\mu^3=s_0s_1s_2$を選び、$x_i=a_i y_i$、
+$a_i^3=\mu/s_i$、$a_0a_1a_2=1$となる倍率を取ると、通常の$S(p,q,\mu)$へ移る。
+ある$s_i=0$なら巡回して$s_2=0$とでき、
+\[
+ B=k\langle x_0,x_1\rangle/(x_1x_0+(p/q)x_0x_1),\qquad S=B[x_2;\sigma,\delta]
+\]
+である。ここで
+\[
+ \sigma(x_0)=-(q/p)x_0,\quad \sigma(x_1)=-(p/q)x_1,\qquad
+ \delta(x_0)=-(s_1/p)x_1^2,\quad \delta(x_1)=-(s_0/q)x_0^2.
+\]
+$\sigma$は$B$の自己同型であり、$\delta(uv)=\delta(u)v+\sigma(u)\delta(v)$の規約で
+\[
+ \begin{split}
+ \delta(x_1x_0)&=-(s_0/q)x_0^3+(s_1/q)x_1^3,\\
+ \delta((p/q)x_0x_1)&=(s_0/q)x_0^3-(s_1/q)x_1^3
+ \end{split}
+\]
+となるので$\delta$は関係を保つ。
+三つの二次書換えの唯一の重なり$x_2x_1x_0$が解消し、
+二次Gr\"obner基底からKoszul性と多項式Hilbert級数も直接従う。
+AS性は先の$w_3$の完全対合から従う。
+
+最後に$\alpha(r_i)=\sum_jm_{ij}x_j$、$\beta(r_i)=\beta_i$と置く。
+対称性により
+\[
+ (\alpha\otimes1-1\otimes\alpha)w_3
+ =\sum_{i,j}m_{ij}(x_j\otimes x_i-x_i\otimes x_j)=0,
+\]
+また$(\beta\otimes1-1\otimes\beta)w_3=0$である。
+従ってBraverman--GaitsgoryのPBW条件
+\cite[Theorem 0.5, Lemma 3.3, Theorem 4.1]{BravermanGaitsgoryPBW}を
+定理\ref{thm:regular-normal-linear}の符号規約で書いた三条件は、$h=b=0$として満たされる。
+同定理のRees構成と正則中心元のKoszul・Ext比較により、$D$は主張する標準AS代数となる。
+この適用は同定理の滑らかな楕円商に関する後続結果を用いていない。
+\end{proof}
+
+\begin{corollary}[三角商の位数12点を通る実際の七変数AS族]
+\label{cor:central-pbw-boundary-seven-as-family}
+$q=1$, $\beta=(1,1,1)$とし、$M=\operatorname{diag}(h_0,h_1,h_2)$とする。
+七変数
+\[
+ p-1,\quad s_0,s_1,s_2,\quad h_0,h_1,h_2
+\]
+を動かし、$p(1-s_0s_1s_2)\ne0$の開部分を取る。
+これは全ファイバーが標準ASである各次数平坦な実際の代数族であり、
+基点は$D_{0,(1,1,1)}$である。
+この族のtrace像は有限Frobenius開部分$\mathcal F$に入り、全体が中央PBW成分$\mathcal P$に属する。
+$p=1$の六変数部分は両対称化可能である。
+\end{corollary}
+\begin{proof}
+$q^3=1\ne s_0s_1s_2$なので前補題の仮定を満たす。
+全幾何ファイバーのHilbert元数が一定であり、係数空間が被約であることから、
+各次数の関係挿入行列の階数は一定で、その余核は局所自由である。
+従ってこれは形式的な接方向だけでなく、全次数で平坦な代数的族である。
+
+\[
+ L_i=tx_i-x_it,\qquad
+ P_i=r_i-\frac{h_i}{2}(tx_i+x_it)-t^2,\qquad
+ w_4=\sum_i(L_i\otimes P_i+P_i\otimes L_i)
+\]
+と置く。$w_3$の巡回性と$M$の対称性から$w_4$は一位置回転で符号を変える。
+従って$w_4\in W_4$であり、語$tx_0x_1x_2$の係数は$p\ne0$なので非零である。
+各ファイバーは標準ASであるため、これは最高交叉空間の生成元で、
+一因子・二因子階数および有限Frobenius条件を満たす。
+よって射影traceは$\mathcal F$への射を与える。
+
+全$s_i\ne0$の部分は、前補題の対角変換で通常のHesse係数へ移る。
+そのうち滑らかな商の判別条件
+\[
+ (p^3+1+s_0s_1s_2)^3\ne27p^3s_0s_1s_2
+\]
+を満たす部分は非空稠密開であり、中心PBW像$\mathcal P$に入る。
+全族は既約で$\mathcal P$は閉であるから、全体が$\mathcal P$を通る。
+
+$p=q=1$では、$\gamma=I\otimes f\otimes I\otimes f$の下で、
+基底関係と$\beta$からの項は全て完全対称である。
+独立な$s_i$の寄与はそれぞれ$t x_i^3$の全対称化なので、係数が異なってもこの事実は変わらない。
+$M$による項は既存の
+$-\sum m_{ij}(tx_itx_j-x_itx_jt)$であり、二つの反対位置交換に不変である。
+従って実際の$p=1$部分は両対称化可能である。
+\end{proof}
+
+
+
+\subsection{三角商境界の接空間と安定群}
+
+\begin{proposition}[四つの支持型の厳密接計算]
+\label{prop:central-pbw-boundary-tangent-certificate}
+命題\ref{prop:central-pbw-zero-s-classes}の四支持型に対応する次の四点で、
+隣接二階数条件の接行列を$J_{\rm adj}$、四因子$\operatorname{GL}_4^4$の
+無限小作用行列を$O$とすると、以下の値を得る。
+\begin{center}\small
+\begin{tabular}{c|rrrrr}
+$(s,\beta)$&$\operatorname{rank}J_{\rm adj}$&$\dim T_wX_{\rm adj}$
+ &$\operatorname{rank}O$&$\dim\operatorname{Lie}G_{[w]}$
+ &$\dim(T_wX_{\rm adj}/\operatorname{im}O)$\\\hline
+$(0,(0,0,0))$&177&79&58&3&21\\
+$(-2,(1,1,1))$&178&78&59&2&19\\
+$(0,(1,1,0))$&179&77&60&1&17\\
+$(0,(1,1,1))$&179&77&61&0&16
+\end{tabular}
+\end{center}
+第二行は命題\ref{prop:central-pbw-boundary-fourier}により$s=0$の支持数1型である。
+$G=(\operatorname{PGL}_4)^4$であり、表の射影接次元と軌道次元は各アフィン次元から1を引く。
+全四点で一因子階数は4、三つのflattening階数は6、$\dim W_3=4$, $\dim W_4=1$、
+正の反対位置対称化核は正確に$\mathcal S_{02}=\mathcal S_{13}=kI_4$である。
+第三の階数条件も加えた接行列の階数は186、アフィン接次元は70となる。
+\end{proposition}
+\begin{proof}
+各raw trace$w=\sum_i(L_i\otimes P_i+P_i\otimes L_i)$の256語座標を作る。
+各隣接flatteningの可逆六次小行列を選び、十次元の左核と右核から
+$u^{\mathsf t}\dot Mv=0$を100式ずつ並べる。
+四因子の$E_{ab}$の作用を64列に並べれば$J_{\rm adj}O=0$であり、
+接次元は$256-\operatorname{rank}J_{\rm adj}$、
+射影安定群のLie次元は$61-\operatorname{rank}O$である。
+全階数、関係空間の三・四次交叉、対称化核の15階数は
+\path{computations/verify_central_pbw_boundary_tangents.py}が有理数上で再生成する。
+全次数AS性と二成分への所属は、接計算とは別に
+命題\ref{prop:central-pbw-boundary-ci-family}と
+系\ref{cor:central-pbw-boundary-component-incidence}による。
+\end{proof}
+
+\begin{remark}[制限された係数族の微分と成分の接空間]
+$q=1$の下で$p,s$、対称$\alpha$の六係数と$\beta$の三係数を動かす
+共通平方係数の11変数族を考える。軌道を法とした微分像とCI方向の比較は次の通りである。
+\begin{center}\small
+\begin{tabular}{c|rrrrr}
+$(s,\beta)$&PBW微分像&CI像&交叉&和&和の外の接方向\\\hline
+$(0,(0,0,0))$&8&12&4&16&5\\
+$(-2,(1,1,1))$&7&11&3&15&4\\
+$(0,(1,1,0))$&6&10&2&14&3\\
+$(0,(1,1,1))$&5&9&1&13&3
+\end{tabular}
+\end{center}
+CI方向は$\gamma^{-1}\operatorname{Sym}^4(k^4)$内の接核から取り、その次元は25である。
+表は同じスクリプトで検査する。特に最後の5はこの制限族の微分像であり、
+$\mathcal P$の接次元ではない。独立な$s_i$を持つ前項の実際の族は失われた二方向を補う。
+また正次元安定群で割った線型商を、粗モジュライ空間の接空間とは同一視しない。
+\end{remark}
+
+\subsection{三角商の位数12点における全形式局所環}
+
+基点を$D_{0,(1,1,1)}$とし、そのraw traceを$w_\triangle$と書く。
+固定した$\gamma=I\otimes f\otimes I\otimes f$を作用させ、
+完全対称CI表示$\gamma w_\triangle$を基準にする。
+以下の回転はこの対称表示の通常回転$\sigma$であり、raw座標で計算するときは
+共役$\sigma_\gamma=\gamma^{-1}\sigma\gamma$を用いる。
+raw族の反巡回恒等式そのものを、この横断空間上の回転作用と同一視しない。
+以下の次元と形式環はこの固定基底変更によって変わらない。
+
+系\ref{cor:central-pbw-boundary-seven-as-family}の実際のAS族
+\begin{equation}\label{eq:triangle-pbw-seven-family}
+ \begin{split}
+ r_i&=p x_jx_k+x_kx_j+s_i x_i^2,\\
+ L_i&=tx_i-x_it,\qquad
+ P_i=r_i-\frac{h_i}{2}(tx_i+x_it)-t^2,\\
+ w(p,s,h)&=\sum_i(L_i\otimes P_i+P_i\otimes L_i)
+ \end{split}
+\end{equation}
+を用いる。七つの母数は$p-1,s_0,s_1,s_2,h_0,h_1,h_2$である。
+三つの平方係数を同じ$s$に制限しないことが、この境界での横断性に必要である。
+
+\begin{proposition}[三角商点の二次障害と実際の七方向]
+\label{prop:triangle-pbw-quadratic-certificate}
+隣接二階数条件の接空間を四因子の軌道方向で割った16次元空間には
+\[
+ (u_1,u_2,u_3,a_1,\ldots,a_6,y,b_1,b_2,b_3,c_1,c_2,c_3)
+\]
+という有理基底があり、次が成り立つ。
+\begin{enumerate}
+\item 実際の七変数族~\eqref{eq:triangle-pbw-seven-family}の微分像は
+$(u,y,b)$であり、七次小行列式は$-1$である。
+CI族の微分像は$(u,a)$の九空間で、両像の交叉は$u$の三空間である。
+\item 回転の固有分解は$(u,a,y)$上で$+1$、$(b,c)$上で$-1$である。
+\item 200個のSchur方程式の一次部分は階数179、左余核は21次元である。
+この余核への二次項の像は10次元であり、その生成イデアルは
+\[
+ J=(ya_1,\ldots,ya_6,yc_1,yc_2,yc_3,Q),
+\]
+\[
+ Q=b_1c_2-b_2c_1+b_3c_1-b_3c_2+b_3c_3
+\]
+である。$b'_1=b_3-b_2$, $b'_2=b_1-b_3$, $b'_3=b_3$という
+行列式1の変換で$Q=b'\mathbin\cdot c$となる。
+\item 両反対位置交換で不変な100次元空間に接方程式を制限すると、階数54となる。
+その核に軌道方向を加えたものは76次元であり、横断上では正確に$y=0$の十五空間である。
+\item 実際の族の$p=1$六変数部分は、全係数で両対称である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+全ての行列は~\eqref{eq:triangle-pbw-seven-family}から有理数上で構成する。
+隣接flatteningの六次可逆小行列を$A$とし、残りのブロックを$B,C,D$とすれば、
+基点での掃き出し後の方程式は
+\[
+ \dot D-\dot C(A+\dot A)^{-1}\dot B=0
+\]
+である。二つのflatteningについて100式ずつを並べ、一次係数行列の左余核へ
+$-\dot C A^{-1}\dot B$を射影する。
+16変数の136個の二次単項式に対する$21\times136$係数行列を有理掃き出しすると、
+九つの表示した積と$Q$を得る。
+$Q$の$b,c$積行列は
+\[
+ \begin{pmatrix}0&1&0\\-1&0&0\\1&-1&1\end{pmatrix}
+\]
+であり、行列式は1、二次形式の階数は6である。
+
+CI方向は$\gamma^{-1}\operatorname{Sym}^4(k^4)$内の接核から取り、
+七方向には実際の族の係数微分をそのまま使う。
+三つの$s_i$方向を共通部分、残るCI六方向を$a$、$p$方向を$y$、
+三つの$h_i$方向を$b$とし、回転の負固有部分から残る$c$を補う。
+これで七次小行列式$-1$と表示した回転行列を直接確認できる。
+二次Schur項はPBW七平面上では余核へ射影する前から零であり、
+CI九平面上では射影後に零である。
+
+最後の恒等式は、$p=q$の基底項で独立な$s_i$の寄与が
+それぞれ$t x_i^3$の対称化となることと、
+対称$M$の項$-\sum m_{ij}(tx_itx_j-x_itx_jt)$が両交換で不変であることによる。
+また全七母数族はtraceについてアフィン線型なので、基点と七微分の巡回性の確認で
+全族の巡回性を確認できる。
+\path{computations/verify_central_pbw_triangle_obstructions.py}は、これら全ての等式・階数と
+16方向の基底証明書を厳密有理演算で再生成する。
+ここまでの計算は二次障害についてのものであり、次の全環の主張には幾何学的入力を別に用いる。
+\end{proof}
+
+\begin{theorem}[三角商の位数12点の全形式模型]
+\label{thm:triangle-pbw-full-formal-model}
+$D_{0,(1,1,1)}$の基点付きindexed変形について、軌道の六十射影方向を除く形式横断環は
+\[
+ R_\triangle\simeq
+ \frac{k[[u_1,u_2,u_3,a_1,\ldots,a_6,y,b_1,b_2,b_3,c_1,c_2,c_3]]}
+ {(ya_1,\ldots,ya_6,yc_1,yc_2,yc_3,b_1c_1+b_2c_2+b_3c_3)}
+\]
+である。反転枝、中央PBW枝、その交叉の逆像イデアルは、それぞれ
+\[
+ (y,b\mathbin\cdot c),\qquad(a,c),\qquad(y,a,c)
+\]
+に対応する。二枝の次元は14と7、交叉は滑らかな六次元である。
+これは有限自己同型群の作用を同時に標準化する主張ではない。
+\end{theorem}
+\begin{proof}
+この点は対称CI点であり、命題\ref{prop:central-pbw-boundary-tangent-certificate}で射影安定群のLie代数は零である。
+したがって命題\ref{prop:sharp-formal-slice-lower-bound}の形式軌道分離と
+Artin基底上の有限Frobenius・相対Koszul比較を同じように適用できる。
+三角商が滑らかであることは、その議論の仮定ではない。
+横断環は$R_\triangle=k[[u,a,y,b,c]]/I$、$I\subset\mathfrak m^2$と書ける。
+$\mathcal B$は全対称CI点を含み射影次元74を持つので、$\dim R_\triangle\ge14$である。
+
+前命題は$J\subseteq\operatorname{in}_{\mathfrak m}I$を与える。
+一方、系\ref{cor:central-pbw-boundary-seven-as-family}の実際の七変数族の微分は
+横断上で階数7である。形式逆関数定理により、その像は滑らかな七変数形式閉部分である。
+その接イデアルは$(a,c)$である。
+\[
+ J=(y,b\mathbin\cdot c)\cap(a,c)
+\]
+は被約で、14次元の極小素イデアルは$(y,b\mathbin\cdot c)$一つである。
+従って次元下界と実際の七変数閉部分を使う
+補題\ref{lem:central-pbw-initial-ideal-exhaustion}が適用でき、
+$\operatorname{in}_{\mathfrak m}I=J$となる。
+
+次に両対称化可能な形式部分を考える。
+各反対位置symmetrizer核は基点で正確に$kI$であり、階数15の単元minorから
+可逆生成行列を局所Artin基底上で正則に回収できる。
+従って二つの独立な因子変更で両対称化を正規化でき、その全接空間は
+前命題の両対称部分と軌道方向の和に一致する。
+横断接空間は$y=0$である。
+これは単に群飽和の微分像を計算しただけではなく、対称化写像の局所復元を用いた同定である。
+
+この形式部分は14次元の反転枝を含む。
+その初期イデアルには$(y,J)=(y,b\mathbin\cdot c)$が入り、右辺は14次元素イデアルなので、
+次元下界から初期イデアルはこれに等しい。
+随伴次数環が整域であることから形式環も整域となり、反転枝とスキームとして一致する。
+一次式$y$を消去すると、固定9方向と負6方向の15変数の一式が残る。
+回転はこの反転部分を保つ。滑らかな完全交叉のパラメータ空間から、
+軌道を法とした微分の階数9に対応する九変数部分を切り出せば、
+CIの実際の九変数形式閉部分を得る。回転はこの部分を点ごとに固定する。
+負六方向の二次形式は非退化なので、
+定理\ref{thm:sharp-reversible-formal-quadric}と同じパラメータ付き形式Morseの議論により、
+反転枝は$k[[u,a,b,c]]/(b\mathbin\cdot c)$となる。
+
+実際の七変数族の$p=1$部分は両対称であり、六変数形式閉部分である。
+反転枝の初項$y$の式を七変数環へ制限すると、$p-1$方向の微分が非零となる。
+全制限式は$(p-1)$に属するため、制限イデアルは正確に$(p-1)$である。
+よって交叉は滑らかな六変数環となる。
+
+反転枝とPBW閉部分のイデアルを$I_B,I_P$とする。
+$I\subset I_B\cap I_P$であり、
+\[
+ \operatorname{in}(I)=J
+ \subseteq\operatorname{in}(I_B\cap I_P)
+ \subseteq(y,b\mathbin\cdot c)\cap(a,c)=J
+\]
+なので初期イデアルは全て等しい。完備性による逐次近似で
+$I=I_B\cap I_P$となり、全形式環は二枝の交叉上のファイバー積である。
+
+ここからの貼合せは定理\ref{thm:sharp-full-formal-gluing-model}と同じ形式代数である。
+反転二次錐内の滑らかな交叉は、$(u,b)$への射影で形式同型となるため
+$a=A(u,b)$, $c=C(u,b)$のグラフと書け、$b\mathbin\cdot C(u,b)=0$である。
+$a,c$からそれぞれ$A,C$を引けば二次式を変えずに交叉を$a=c=0$へ直せる。
+PBW七変数環では同じ$u,b$を持ち上げ、交叉のパラメータを$y$に取る。
+この座標でファイバー積は表示した$(ya,yc,b\mathbin\cdot c)$の商であり、全高次の貼合せも決まる。
+二次障害から直接全環の斉次性を仮定したのではなく、実際の二枝と交叉を先に確定した。
+\end{proof}
+
+\begin{corollary}[三角商点に沿う二成分とAS開近傍]
+\label{cor:triangle-pbw-components-as-open}
+$D_{0,(1,1,1)}$を通る$Z_{\rm adj}$の既約成分は
+$\overline{\mathcal B}$と$\mathcal P$の二つであり、$\mathcal P$はこの点で滑らかである。
+この点を含む$Z_{\rm adj}$のあるZariski開近傍は全て標準ASである。
+\end{corollary}
+\begin{proof}
+実際の七母数族は系\ref{cor:central-pbw-boundary-seven-as-family}により$\mathcal P$に入り、
+一般点では商が滑らかで$p\ne q$となるから反転成分には入らない。
+従って二つの形式成分は既存の異なる大域成分$\overline{\mathcal B},\mathcal P$へ収縮する。
+前定理には他の形式極小素イデアルがなく、完備化の忠実平坦性により他の通過成分もない。
+有限型の被約成分の局所環はexcellentかつNagataであり、その完備化は被約である。
+従って$\mathcal P$の完備化は唯一のPBW形式枝に一致する
+（系\ref{cor:sharp-pbw-global-component-as-open}と同じ完備化の議論）。
+PBW形式枝に軌道60変数を加えると67変数の滑らかな環なので、$\mathcal P$はこの点で滑らかである。
+七母数の実際の全AS族と軌道の局所パラメータを合わせた射は、この点で微分が同型であり、
+$\mathcal P$へのエタール射となる。その開像は全ASである。
+反転枝には、唯一可逆なsymmetrizerと既存の両対称有限長認証を用いた
+命題\ref{prop:sharp-reversible-as-neighborhood}の同じ議論を適用する。
+他の成分と両枝のAS開部分の閉な補集合を除けば、所要の開近傍を得る。
+\end{proof}
+
+\begin{remark}[共通平方係数表示の制約]
+共通$s$を課した旧係数族の微分像5という値は正しいが、成分$\mathcal P$の接次元ではない。
+この制約は、三つの独立な$s_i$方向のうち二つを消していた。
+独立平方係数を用いる実際の七母数族によって、境界でも微分の階数7と
+形式閉埋込みを得る。正次元安定群を持つ他の三角形支持型には、この定理をそのまま適用していない。
+今回の論理点検と厳密線型・二次計算は上述の入力を対象とし、新規性の確認は別途残る。
 \end{remark}

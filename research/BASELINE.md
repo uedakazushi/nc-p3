@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v75
+# 依存・一次文献・証明位置 — 2026-12-07 / v76
 
 
 ## 二後続の現行依存
@@ -549,7 +549,7 @@ Iyudu–Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases* の三
 
 ## 正則正規一次直線列と中心斉次化
 
-Braverman–Gaitsgory, *Poincaré–Birkhoff–Witt theorem for quadratic algebras of Koszul type* のPBW条件を[正規一次直線列の分類](../sections/regular_normal_linear.tex)で三生成Koszul商に適用する。関係の符号は本文で固定し、滑らかなSklyanin商には四テンソルによる独立な正則性証明も与えた。今回外部原文の再取得は行っていない。
+Braverman–Gaitsgory, *Poincaré–Birkhoff–Witt theorem for quadratic algebras of Koszul type*, [arXiv:hep-th/9411113v1](https://arxiv.org/abs/hep-th/9411113v1) (1994), Theorem 0.5（PDF p.2）, Lemma 3.3（pp.5–6）, Theorem 4.1（p.7）を2026-12-07に一次PDFで確認した。Koszul商に対する非斉次関係の条件を[正規一次直線列の分類](../sections/regular_normal_linear.tex)と独立平方係数の族へ適用する。本文の符号で h=(alpha tensor1−1tensor alpha)w=0、b=(beta tensor1−1tensor beta)w=0 なので全PBW条件が満たされる。この一般定理は既知入力である。
 
 ## 有限中心窓の一般超平面の特異点
 
@@ -562,3 +562,11 @@ A. J. de Jong, *The period-index problem for the Brauer group of an algebraic su
 ## 長さ三の同伴束の普遍性
 
 Ellingsrud, Göttsche, Lehn の定理4.1を原文で確認した。滑らかな射影曲面と線束の四つのChern数から同伴束の交点数が決まることを、楕円直線束の三点繊維の計数に使う。[原文](https://arxiv.org/abs/math/9904095)・[適用箇所](../sections/sectional_quartic_rational_reduction.tex)
+
+## 三角商の中心PBW境界と独立平方係数
+
+Iyudu–Shkarin, [arXiv:1601.00564v2](https://arxiv.org/pdf/1601.00564v2), Theorem 1.4(1.4.1)（PDF p.5）を2026-12-07に一次PDFで確認した。一般化Sklyanin表示に対し a=b=c≠0 かつ (a³,αβγ)≠(−1,−1) がPHSとなり、同定理末尾にKoszul性もある。本稿の r_i=p x_j x_k+q x_k x_j+s_i x_i² には a=b=c=−q/p, (α,β,γ)=−(s_i)/p と対応する。したがって pq≠0 かつ p³=q³=s0 s1 s2 でない条件が正確に対応する。AS性は本文の三次traceの両側Frobenius対合から導き、s_i=0の場合は独立なOre overlapの検算も記す。この三次元Hilbert・Koszul入力自体は新結果ではない。
+
+[中心PBW成分](../sections/central_pbw_components.tex) の `prop:central-pbw-boundary-ci-family` は p=q=1,α=0,s³≠1 の全βを対称双対CIで認証する。`prop:central-pbw-boundary-fourier` は全βのFourier同型、`thm:central-pbw-zero-s-graded-fibers` は四支持型の全ファイバー、`cor:central-pbw-boundary-quantum-locus` は正確な量子交叉を与える。非零βの全同型の単項性は双対rank1線三本から直接示し、smooth商の正規直線一意性を退化境界へ流用しない。
+
+`lem:central-pbw-independent-squares-as` と `cor:central-pbw-boundary-seven-as-family` は独立s_iの実七母数AS族を与える。`thm:triangle-pbw-full-formal-model` と `cor:triangle-pbw-components-as-open` は支持数3点の全形式環・二成分・AS開近傍を決定する。sharp点の証明機構を用いる際、微分rank7、CI9実族、有限安定群、共役回転、両対称接超平面とexcellent/Nagata完備化を再確認した。支持数0/1/2は正次元安定群を持ち、全局所環は未決。新しい三スクリプトは係数恒等式・四点接計算・支持数3の二次障害の再現資産であり、高次貼合せは本文の証明に依存する。今回の四次元境界分類・局所計算の新規性は未確定。

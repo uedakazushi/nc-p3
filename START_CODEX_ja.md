@@ -21,15 +21,15 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で中央PBW成分の退化境界を扱う。
-`sections/central_pbw_components.tex` の `thm:sharp-full-formal-gluing-model` が
-位数12の点の全形式環を決定する。14次元反転枝と7次元PBW枝の交叉は滑らかな6次元である。
-`cor:sharp-pbw-global-component-as-open` に中央PBW閉包の成分性と基点の全AS開近傍がある。
-全smooth係数域で反転成分の逆像は被約因子 p=q（商の非零二捩れ）である。
-Schur二次障害・実族・貼合せ・全次数AS認証は別の入力として確認する。
-滑らかな商の全中心PBW持上げの全gradedファイバーは `plane_cubic_point_graphs.tex` に証明済み。
-一般非分裂点の根は一類、位数12の例では六類。量子・孤立splitの既知ファイバーも保持する。
-像の全被覆、遠方の退化境界、像を通る全target成分は未解決である。
+最初は `sklyanin-pbw-component-boundary` で三角商の支持数2型の全変形を扱う。
+`sections/central_pbw_components.tex` の `prop:central-pbw-boundary-tangent-certificate` と
+`thm:central-pbw-zero-s-graded-fibers` が、四支持型の接空間と全安定群・全根を与える。
+支持数3点では `thm:triangle-pbw-full-formal-model` に全形式環 (ya,yc,b.c)、
+`cor:triangle-pbw-components-as-open` に二成分14/7・滑らかな交叉6・全AS開近傍がある。
+独立平方係数の実AS族を使い、共通s表示の微分低下を成分の特異性と混同しない。
+支持数0/1/2では安定群が正次元なので、軌道法の線型商を粗商接空間と扱わない。
+既知の量子・孤立split・smooth中央PBWの全ファイバーとsharpの全局所結果も保持する。
+像の全被覆、他の退化境界、像を通る全target成分は未解決である。
 
 ## 並行する研究と次の段階
 
