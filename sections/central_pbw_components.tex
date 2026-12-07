@@ -10136,3 +10136,55 @@ $\dim A_{n-4}$ と $4\dim A_{n-3}-\dim A_{n-4}$ である。
 $\operatorname{Tor}^{A}(k,k)$ の内部次数は同じであり、
 内部次数6以下に非対角の Tor がないことは左右共通の条件である。
 \end{proof}
+
+\begin{proposition}[対向階数8の純平方窓の可換な二次正規元]
+\label{prop:central-pbw-support-zero-pure-square-normal-quadrics}
+$h\ne0$ で対向階数8の等係数純平方窓を取り、
+巡回文字の生成元を $X_0,X_1,X_2,X_3$ とする。
+対応する二次代数 $A$ で
+\[
+ \alpha=\frac{2xq-1-h^4}{h^4-1},\qquad
+ Q_0=\alpha X_1X_3+h(\alpha+1)X_2^2+X_3X_1,qquad
+ Q_1=B(Q_0)
+\]
+と置く。ここで $B(X_j)=X_{j+1}$ で添字は法4で読む。
+すると $Q_0,Q_1$ は非零で線型独立な可換正規元であり、
+\[
+ Q_0X_j=(-1)^jX_jQ_0,\qquad
+ Q_1X_j=(-1)^{j+1}X_jQ_1
+\]
+が成り立つ。また定理\ref{thm:central-pbw-support-zero-pure-square-surface-fixed}
+で明示した例外軌道の代表の、この巡回表示の次数2中心は零である。
+\end{proposition}
+\begin{proof}
+$R$ は同時巡回移動で保たれ、時計作用の重みで分解するので、
+$B$ および $X_j\mapsto(-1)^jX_j$ は次数付き自己同型である。
+重み0の二次関係は
+$h(X_0^2+X_2^2)+X_1X_3+X_3X_1$ の一つである。
+$h\ne0$ のため $X_1X_3,X_2^2,X_3X_1$ の像は独立であり、
+$Q_0$ は非零である。$Q_1$ は重み2なので独立である。
+
+第一の交換式は三次関係の線型包への所属である。
+$y=(p-q)/2$ とすると、係数体は
+$k(h,x)[y]/(y^2-(x^2-1)(x^2-h^4)/x^2)$ で計算できる。
+各交換式の重みを、巡回移動で重み0に戻す。
+定理\ref{thm:central-pbw-support-zero-pure-square-surface-frobenius}と同じ
+12列の三次挿入行列に、四つの交換式の係数列を付加する。
+係数を $a+by$ の形で扱う階数計算では、付加前後の階数はいずれも11である。
+この検算は
+\path{computations/verify_central_pbw_support_zero_pure_square_normal_quadrics.py}
+に含まれる。
+元の挿入行列の階数は対象領域で一定11である。
+従って付加列の所属は、12次小行列式の消滅という条件で、
+一般点から領域の全点へ及ぶ。
+$B$ を作用させれば第二の交換式を得る。
+どちらの符号自己同型も、偶重みの二次式 $Q_0,Q_1$ には自明に作用するので、
+両正規元は可換である。
+
+最後に、例外点を $193$ で還元したとき、
+$A_2$ の10次元の基底から四生成元との交換子を並べる写像
+$A_2\to A_3^{\oplus4}$ は階数10である。
+これは同じコードで検算する。
+両次数の自由性は命題\ref{prop:central-pbw-support-zero-pure-square-exception-koszul}
+の持ち上げで示したので、標数零でも階数10である。
+\end{proof}
