@@ -21,16 +21,15 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `as4-component-incidence` で、中心PBWの位数12の点の全変形を扱う。
-`sections/plane_cubic_point_graphs.tex` の `thm:sklyanin-central-pbw-full-fiber` と
-`prop:central-pbw-finite-root-enumeration` に、滑らかな商の全中心持上げの全係数ファイバー判定がある。
-一般非分裂点では根は一類、`ex:central-pbw-twelve-sharp` では六類である。
-7母数のPBW像と9次元Clifford像はこの点で会い、正規一次直線の外への平坦曲線もある。
-`prop:sharp-pbw-finite-tangent` は隣接二階数候補の軌道法接次元16、既知方向の和13を厳密計算する。
-Schur補行列による二次以降の障害と全次数AS性を調べ、有限候補の接方向を実成分と扱わない。
-第三階数も固定する既存の三階数切断は別の空間であり、そちらは対称CI上で滑らかである。
-決定済みの分裂・量子・孤立splitファイバーは保持する。
-像の全被覆、退化境界、像を通る全target成分は別の未解決義務である。
+最初は `sklyanin-pbw-component-boundary` で中央PBW成分の退化境界を扱う。
+`sections/central_pbw_components.tex` の `thm:sharp-full-formal-gluing-model` が
+位数12の点の全形式環を決定する。14次元反転枝と7次元PBW枝の交叉は滑らかな6次元である。
+`cor:sharp-pbw-global-component-as-open` に中央PBW閉包の成分性と基点の全AS開近傍がある。
+全smooth係数域で反転成分の逆像は被約因子 p=q（商の非零二捩れ）である。
+Schur二次障害・実族・貼合せ・全次数AS認証は別の入力として確認する。
+滑らかな商の全中心PBW持上げの全gradedファイバーは `plane_cubic_point_graphs.tex` に証明済み。
+一般非分裂点の根は一類、位数12の例では六類。量子・孤立splitの既知ファイバーも保持する。
+像の全被覆、遠方の退化境界、像を通る全target成分は未解決である。
 
 ## 並行する研究と次の段階
 

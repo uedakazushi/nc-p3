@@ -388,7 +388,7 @@
     {
       "id": "SKLYANIN-CENTRAL-PBW-SEVEN-PARAMETERS",
       "status": "proof_written",
-      "statement": "The indexed image of all central PBW lifts of smooth Hesse Sklyanin quotients has seven continuous parameters: a seven-dimensional explicit coefficient chart meets each general indexed isomorphism class finitely. The common nine flexes give finitely many projective quotient identifications; unique shear normalization and the remaining weight-one/two scalar action give the finite chart. Neither a target component nor an arbitrary-base quotient stack is asserted.",
+      "statement": "The indexed image of all central PBW lifts of smooth Hesse Sklyanin quotients has seven continuous parameters: a seven-dimensional explicit coefficient chart meets each general indexed isomorphism class finitely. The common nine flexes give finitely many projective quotient identifications; unique shear normalization and the remaining weight-one/two scalar action give the finite chart. Component status is established separately by SKLYANIN-PBW-COMPONENT; this parameter count does not construct an arbitrary-base quotient stack.",
       "proof": "sections/plane_cubic_point_graphs.tex:cor:central-pbw-seven-parameters",
       "dependencies": [
         "SKLYANIN-CENTRAL-PBW-FULL-FIBERS",
@@ -398,13 +398,13 @@
       "verification": [],
       "dependency_review": {
         "date": "2026-12-07",
-        "scope": "The Hesse flex set, finite projective identifications, diagonal-zero shear uniqueness and scalar normalization reviewed independently. The family-wide complement need not be G-invariant for this parameter count. No global component claim."
+        "scope": "The Hesse flex set, finite projective identifications, diagonal-zero shear uniqueness and scalar normalization reviewed independently. The family-wide complement need not be G-invariant for this parameter count. The component theorem is a separate result."
       }
     },
     {
       "id": "SHARP-PBW-CLIFFORD-ESCAPE",
       "status": "proof_written",
-      "statement": "The minus-identity graded root of the sharp order12 central PBW point has a four-quadratic commutative complete-intersection dual. It lies in the 24-dimensional symmetric CI chart whose general indexed image is nine-dimensional; all graded fibers are finite on an open neighborhood of this point. An explicit pencil L_s from the sharp dual to the five-frame CI gives a degreewise flat all-AS family on an open subset of A1 containing0 and1. The general point correspondence is reduced of length20 and has no regular normal indexed linear sequence. Proper upper semicontinuity places it outside the closure of the entire central PBW saturation in the fixed presentation space. No full local AS ring or maximal component is determined.",
+      "statement": "The minus-identity graded root of the sharp order12 central PBW point has a four-quadratic commutative complete-intersection dual. It lies in the 24-dimensional symmetric CI chart whose general indexed image is nine-dimensional; all graded fibers are finite on an open neighborhood of this point. An explicit pencil L_s from the sharp dual to the five-frame CI gives a degreewise flat all-AS family on an open subset of A1 containing0 and1. The general point correspondence is reduced of length20 and has no regular normal indexed linear sequence. Proper upper semicontinuity places it outside the closure of the entire central PBW saturation in the fixed presentation space. The complete local ring and maximal components are determined separately by SHARP-PBW-FULL-LOCAL-RING and SKLYANIN-PBW-COMPONENT.",
       "proof": "sections/plane_cubic_point_graphs.tex:lem:sharp-clifford-dual; prop:sharp-clifford-nine-dimensional-image; lem:normal-line-forces-infinite-point-correspondence; prop:sharp-clifford-explicit-escape",
       "dependencies": [
         "SKLYANIN-CENTRAL-PBW-FULL-FIBERS",
@@ -438,6 +438,81 @@
       "dependency_review": {
         "date": "2026-12-07",
         "scope": "All matrices constructed over Q, singleton and pair ranks, W3/W4 dimensions, infinitesimal orbit inclusion and kernel, all known-direction ranks. Two adjacent flattenings and three flattenings are explicitly distinguished. Main-worker reexecution and source checks are recorded in validation.json. No higher-order obstruction or all-AS deformation theorem is inferred."
+      }
+    },
+    {
+      "id": "SHARP-PBW-QUADRATIC-OBSTRUCTION",
+      "status": "exact_computation",
+      "statement": "The two-adjacent-rank Schur obstruction at the sharp central PBW point has21 cokernel coordinates and rank10 on the136 quadratic monomials of a16-dimensional transverse tangent space. Equivariant coordinates u3,a6,y,b3,c3 give J=(ya,yc,b.c)=(y,b.c) intersection(a,c), with reduced components14 and7 meeting in6. Rotation acts by+1 on u,a,y and-1 on b,c. The normalized actual PBW7 differential has rank7; the bisymmetric orbit tangent is exactly the hyperplane y=0. These computations alone do not identify higher-order equations or AS regularity.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-sharp-quadratic-obstruction; lem:central-pbw-initial-ideal-exhaustion; prop:central-pbw-bisymmetric-tangent",
+      "dependencies": [
+        "SHARP-PBW-FINITE-TANGENT"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_obstructions.py",
+        "computations/verify_central_pbw_bisymmetric.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Exact rational Schur complement, cokernel projection, rotation-compatible basis, rank10, rank6 pairing, Groebner intersection verification, actual PBW differential and bisymmetric tangent checked. Main-worker reexecutions recorded separately. No formal proof assistant."
+      }
+    },
+    {
+      "id": "SHARP-PBW-FULL-LOCAL-RING",
+      "status": "proof_written",
+      "statement": "At S(1,1,2),alpha=0,beta=(1,1,1), the based formal transverse ring of all flat quadratic indexed deformations is k[[u3,a6,y,b3,c3]]/(ya,yc,b.c). It is reduced with exactly two formal branches: the14-dimensional reversible branch k[[u,a,b,c]]/(b.c), and the smooth7-dimensional PBW branch k[[u,b,y]]. Their scheme intersection is smooth6 and is p=q in the actual normalized PBW family. The projective presentation completion adds60 smooth orbit variables. This is an isomorphism of full formal rings, proved by straightening the actual intersection and gluing both branches, not inferred only from the quadratic tangent cone; no simultaneous normalization of finite stabilizer action is asserted.",
+      "proof": "sections/central_pbw_components.tex:prop:sharp-formal-slice-lower-bound; lem:sharp-pbw-exact-tensor-family; thm:central-pbw-sharp-tangent-cone; thm:sharp-reversible-formal-quadric; cor:sharp-pbw-reversible-smooth-intersection; thm:sharp-two-formal-components; thm:sharp-full-formal-gluing-model",
+      "dependencies": [
+        "SHARP-PBW-QUADRATIC-OBSTRUCTION",
+        "SHARP-PBW-CLIFFORD-ESCAPE",
+        "sections/reversible_component.tex:thm:reversible-component; cor:reversible-quadratic-cone",
+        "sections/clifford_complete_deformation.tex:cor:clifford-original-as-neighborhood",
+        "sections/clifford_rank_slice.tex:lem:ci-tensor-centroid-scalar; lem:dual-artin-flatness",
+        "sections/local_moduli.tex:lem:relative-four"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_obstructions.py",
+        "computations/verify_central_pbw_bisymmetric.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent working-agent audit of all-CI containment in B, Artin comparison with split-injective minors in degrees3/4/5, equivariant formal slice, dimension-plus-PBW initial-ideal exhaustion, scheme symmetrizer right inverse, Morse form, exact intersection, equality of two prime ideals, and full higher-order gluing. Older deep dependencies were used with stated hypotheses, not exhaustively re-audited. No coarse stack quotient or formal proof assistant."
+      }
+    },
+    {
+      "id": "SKLYANIN-PBW-COMPONENT",
+      "status": "proof_written",
+      "statement": "In the projective two-adjacent-rank-six locus, the saturation closure of all smooth Sklyanin central PBW lifts is an irreducible component of dimension67 (affine nonzero-trace dimension68; generic indexed-class dimension7). Exactly this component and the reversible component of projective dimension74 pass through the sharp point. The whole ambient locus has a Zariski neighborhood of that point consisting of standard14641 Koszul bilateral AS-regular windows. The generic minimal periods are1 on PBW and2 on reversible. Distant regular boundary strata and all other target components are not classified.",
+      "proof": "sections/central_pbw_components.tex:lem:reversible-contains-all-ci-sharp; prop:sharp-reversible-as-neighborhood; cor:sharp-pbw-global-component-as-open",
+      "dependencies": [
+        "SHARP-PBW-FULL-LOCAL-RING",
+        "SKLYANIN-CENTRAL-PBW-SEVEN-PARAMETERS",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test",
+        "sections/reversible_component.tex:cor:reversible-generic-period",
+        "StacksCompletionExcellent"
+      ],
+      "verification": [],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Main and independent working-agent audit of irreducible saturation, faithful-flat minimal-prime descent with excellent/Nagata reduced completion, smooth PBW branch and actual etale open image, reversible positive symmetrizer recovery plus lengths3/21, and removal of bad closed complements. Stacks Tags07QW,07QV,07NV,07NY,07NZ primary text read."
+      }
+    },
+    {
+      "id": "SKLYANIN-PBW-REVERSIBLE-INTERSECTION",
+      "status": "proof_written",
+      "statement": "For the entire smooth Hesse Sklyanin central PBW coefficient family (pqs nonzero and Hesse discriminant nonzero), with every symmetric alpha and every beta, the scheme-theoretic pullback of the reversible component is exactly the reduced irreducible divisor p=q. With s inverted, the full positive opposite-symmetrizer spaces, including singular matrices, are kI if p=q and0 otherwise; the maximal-minor ideal of the256-by16 coefficient matrix is(p-q), witnessed by -s^15(p-q). Intrinsically the quotient translation is a nonzero2-torsion point. Degenerate quotient curves and s=0 are not included.",
+      "proof": "sections/central_pbw_components.tex:prop:central-pbw-opposite-symmetrizers; thm:central-pbw-global-reversible-intersection; cor:central-pbw-reversible-two-torsion",
+      "dependencies": [
+        "SHARP-PBW-FULL-LOCAL-RING",
+        "SKLYANIN-PBW-COMPONENT",
+        "sections/regular_normal_linear.tex:cor:sklyanin-central-classification; thm:elliptic-central-line"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_global_bisymmetry.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Full coefficient elimination H=dI and d(p-q)=0, all256 coefficients, a maximal minor, closed rank necessity on the reduced reversible component, irreducible p=q family and faithful-flat completion for global sufficiency, both ideal inclusions, Hesse graph convention and2-torsion interpretation reviewed and exact script reexecuted by main worker. No claim on the singular-curve boundary, formal proof or novelty."
       }
     }
   ]

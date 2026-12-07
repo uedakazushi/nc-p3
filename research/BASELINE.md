@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v74
+# 依存・一次文献・証明位置 — 2026-12-07 / v75
 
 
 ## 二後続の現行依存
@@ -409,6 +409,18 @@ J. Vitória, *Equivalences for noncommutative projective spaces*, [arXiv:1001.44
 `prop:central-pbw-finite-root-enumeration` は、非零の標準化係数について射影群の各元に高々二つのスカラー持上げを試す全母数判定で、検査前の候補は高々72個である。`thm:central-pbw-twelve-bound` はHeisenberg交換子から射影平行移動部分の次元を高々1に制限し、`α≠0` で `|K|≤6`、`α=0,β≠0` で `|K|≤12` を証明する。`ex:central-pbw-twelve-sharp` の `S(1,1,2)`、`α=0`、`β(r_i)=1` は `K=C2×S3` で位数12を達成するが、共役類すなわち全graded表示は六つである。群位数の鋭い上界とファイバーの類数を同一視しない。
 
 今回、同変補空間、βの二次補正、全整数の行列の定数化、根の共役と自己同型、有限上界と位数12の例の論証を独立に点検した。有限候補による必要十分な判定は全母数に適用できるが、全安定群型の出現する係数層の一覧は未完成である。補空間は固定した商ごとに選び、任意基底上の族に一つの補空間が存在することや群oid・stackの同値を主張しない。本文にある証明・独立論理点検・専用の厳密計算・組版の状態を分ける。具体的な全ファイバー結果と有限上界の新規性は未確定である。
+
+## 中央PBW成分・反転成分の全形式環
+
+正本は `sections/central_pbw_components.tex`。sharp点の二隣接階数条件のSchur二次障害は `J=(ya,yc,b.c)`。二次計算だけで全形式環と同一視せず、既知反転成分の次元下界14と実際のPBW7族から全初期イデアルを確定する。両対称化の唯一の可逆symmetrizerを単元minorで回収し、形式的Morse補題で反転枝を9自由変数と階数6二次錐へ同定する。交叉の実PBW六変数部分を使って二枝のイデアルの共通部分を全イデアルと同定し、交叉のグラフを二次式を保つ三角形変換で直して全形式環を `k[[u,a,y,b,c]]/J` とする。有限安定群作用の同時標準化・粗商の同型を含めない。
+
+直接入力は `reversible_component.tex:thm:reversible-component; cor:reversible-quadratic-cone; cor:reversible-generic-period`、`clifford_complete_deformation.tex:cor:clifford-original-as-neighborhood`、`frobenius_tensor.tex` の有限Frobenius・対称CI・対称化判定、`clifford_rank_slice.tex:lem:ci-tensor-centroid-scalar; lem:dual-artin-flatness`、`local_moduli.tex:lem:relative-four`、`bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test`。sharp点の全局所環を旧C0点の局所環から推測していない。五次交叉零は単元minorによる分裂単射を使い、核への中山補題だけで処理しない。2026-12-07に新証明とこれら直接入力を点検したが、古い深い依存全体の再監査ではない。
+
+大域への降下に用いる既知の可換環論は The Stacks Project Authors, *The Stacks Project*, [Proposition15.53.3,Tag07QW](https://stacks.math.columbia.edu/tag/07QW)（体上有限型のexcellent性）、[Lemma15.53.5,Tag07QV](https://stacks.math.columbia.edu/tag/07QV)（quasi-excellentからNagata）、[Lemma15.44.1,Tag07NV](https://stacks.math.columbia.edu/tag/07NV)（完備化と次元）、[Lemma15.44.4,Tag07NY](https://stacks.math.columbia.edu/tag/07NY)（正則性）、[Lemma15.44.6,Tag07NZ](https://stacks.math.columbia.edu/tag/07NZ)（Nagata局所環の被約完備化）。全て2026-12-07に一次本文を確認し、主原稿の `StacksCompletionExcellent` に正確な参照を置いた。
+
+中央PBW飽和閉包の射影次元67・成分性は、二つの形式素枝を大域へ降下して証明する。AS開近傍はPBW側のエタール開像と、反転側の両対称化および長さ3・21の判定から別に得る。反転成分は射影74、一般同型類14次元であり、PBW成分の一般同型類7次元と区別する。専用二コードは二次係数と両対称の恒等式を厳密検算するが、高次の貼合せ・成分性・AS性の証明を代替しない。新規性・形式証明・第三者査読は未確認。
+
+全smooth中央PBW係数域の反転成分逆像は `thm:central-pbw-global-reversible-intersection` で被約因子 `p=q` と決定した。全正opposite symmetrizer（非可逆行列を含む）の消去は `s≠0` で `H=dI, d(p−q)=0`、指定16次minorは `−s^15(p−q)`。閉なrank条件で必要性を得て、p=q族の既約性・sharpでの形式的包含・完備化の忠実平坦性から十分性とidealの逆包含を得る。Hesse曲線の原点 `[1:−1:0]` における点対応像 `[p:q:s]` と反転 `[X:Y:Z]→[Y:X:Z]` から、条件を商の非零二捩れとして内在化した。専用 `verify_central_pbw_global_bisymmetry.py` は全係数恒等式・minor・点対応の符号規約を検算する。退化商・s=0にはこの交叉定理を適用しない。
 
 ## 外部一次文献
 
