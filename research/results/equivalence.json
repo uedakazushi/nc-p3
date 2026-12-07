@@ -366,6 +366,79 @@
         "date": "2026-12-07",
         "scope": "Heisenberg nontriviality, Fourier lift, every scalar conjugacy identification, all exceptional stabilizers, root orientation and full graded automorphisms independently reviewed. Exact finite-group and symbolic computations are recorded in validation.json and do not replace the geometric proof. The 9/6/6 description concerns geometric isomorphism classes, not arbitrary-base stacks or fiber-scheme structures; novelty unconfirmed."
       }
+    },
+    {
+      "id": "SKLYANIN-CENTRAL-PBW-FULL-FIBERS",
+      "status": "proof_written",
+      "statement": "For every central PBW lift of every smooth plane-cubic Sklyanin quotient, equivariant removal of generator translations gives coefficients (alpha,beta) in a three-plus-three-dimensional G-module slice. All projective indexed automorphisms are constant and form K=Stab_G(alpha,beta); every graded root is an ordinary twist by K, and two are graded isomorphic exactly when K-conjugate. Normalized nonzero coefficients admit an exact finite all-parameter enumeration from at most 72 matrices. The actual stabilizer has order at most six if alpha is nonzero and at most twelve otherwise; a dense open alpha locus has K=1 and a single graded root. For S(1,1,2), alpha=0, beta=(1,1,1), K=C2 times S3 has order12, the full fiber has six roots, and every graded automorphism group is explicit. The full coefficient stratification by stabilizer type is not listed.",
+      "proof": "sections/plane_cubic_point_graphs.tex:prop:sklyanin-central-equivariant-slice; thm:sklyanin-central-pbw-full-fiber; prop:central-pbw-finite-root-enumeration; thm:central-pbw-twelve-bound; ex:central-pbw-twelve-sharp; cor:central-pbw-generic-single-fiber",
+      "dependencies": [
+        "SKLYANIN-SPLIT-GRADED-FIBERS",
+        "FINITE-PROJECTIVE-GRADED-FIBER",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear; thm:elliptic-central-line; cor:sklyanin-central-classification"
+      ],
+      "verification": [
+        "computations/verify_sklyanin_central_fibers.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Equivariant projection, nonlinear beta translation, all-integer constancy, full roots and centralizers, finite candidate necessity/sufficiency, theta commutator bounds, sharp example and generic faithful action reviewed by main and independent working agents. Raw nonzero coefficients need not be non-split. Existing all-coefficient PBW regularity and indexed isomorphism proofs directly reviewed. No formal proof, arbitrary-base stack comparison, human review or final novelty determination."
+      }
+    },
+    {
+      "id": "SKLYANIN-CENTRAL-PBW-SEVEN-PARAMETERS",
+      "status": "proof_written",
+      "statement": "The indexed image of all central PBW lifts of smooth Hesse Sklyanin quotients has seven continuous parameters: a seven-dimensional explicit coefficient chart meets each general indexed isomorphism class finitely. The common nine flexes give finitely many projective quotient identifications; unique shear normalization and the remaining weight-one/two scalar action give the finite chart. Neither a target component nor an arbitrary-base quotient stack is asserted.",
+      "proof": "sections/plane_cubic_point_graphs.tex:cor:central-pbw-seven-parameters",
+      "dependencies": [
+        "SKLYANIN-CENTRAL-PBW-FULL-FIBERS",
+        "SKLYANIN-SPLIT-INDEXED-IMAGE",
+        "sections/regular_normal_linear.tex:thm:elliptic-central-line; thm:regular-normal-linear"
+      ],
+      "verification": [],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "The Hesse flex set, finite projective identifications, diagonal-zero shear uniqueness and scalar normalization reviewed independently. The family-wide complement need not be G-invariant for this parameter count. No global component claim."
+      }
+    },
+    {
+      "id": "SHARP-PBW-CLIFFORD-ESCAPE",
+      "status": "proof_written",
+      "statement": "The minus-identity graded root of the sharp order12 central PBW point has a four-quadratic commutative complete-intersection dual. It lies in the 24-dimensional symmetric CI chart whose general indexed image is nine-dimensional; all graded fibers are finite on an open neighborhood of this point. An explicit pencil L_s from the sharp dual to the five-frame CI gives a degreewise flat all-AS family on an open subset of A1 containing0 and1. The general point correspondence is reduced of length20 and has no regular normal indexed linear sequence. Proper upper semicontinuity places it outside the closure of the entire central PBW saturation in the fixed presentation space. No full local AS ring or maximal component is determined.",
+      "proof": "sections/plane_cubic_point_graphs.tex:lem:sharp-clifford-dual; prop:sharp-clifford-nine-dimensional-image; lem:normal-line-forces-infinite-point-correspondence; prop:sharp-clifford-explicit-escape",
+      "dependencies": [
+        "SKLYANIN-CENTRAL-PBW-FULL-FIBERS",
+        "SKLYANIN-CENTRAL-PBW-SEVEN-PARAMETERS",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart; cor:symmetric-chart-isomorphism",
+        "sections/clifford_rank_slice.tex:lem:ci-tensor-centroid-scalar; thm:symmetric-presentation-product",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "FINITE-PROJECTIVE-GRADED-FIBER"
+      ],
+      "verification": [
+        "computations/verify_sharp_clifford_incidence.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Duality and basepoint-free CI, full indexed automorphism constancy, finite stabilizer open, exact ten rank-two quadrics/twenty points, transversality, relative flatness and the closed point-dimension condition reviewed by main and independent workers. The symmetric-CI ambient three-rank smoothness theorem is not needed for this escape proof. No formal proof or final novelty determination."
+      }
+    },
+    {
+      "id": "SHARP-PBW-FINITE-TANGENT",
+      "status": "exact_computation",
+      "statement": "At w=sum_i(L_i tensor P_i+P_i tensor L_i) for the sharp central PBW point, exact rational ranks verify the finite Frobenius open conditions. The two-adjacent-rank Jacobian has rank179 in256 variables, so affine tangent77; the GL4^4 orbit rank is61, so its linear transverse quotient is16. Imposing the third flattening gives rank186, affine70, transverse9, consistent with the existing three-rank smoothness theorem. PBW and Clifford tangent images have dimensions7 and9, intersection3, joint span13, leaving3 directions outside their span. These are candidate tangent data, not integrability, a coarse quotient tangent identification, or AS component dimensions.",
+      "proof": "sections/plane_cubic_point_graphs.tex:prop:sharp-pbw-finite-tangent",
+      "dependencies": [
+        "SHARP-PBW-CLIFFORD-ESCAPE",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/symmetric_ci_tangent.tex:thm:symmetric-open-all"
+      ],
+      "verification": [
+        "computations/verify_central_pbw_rank_six_tangent.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "All matrices constructed over Q, singleton and pair ranks, W3/W4 dimensions, infinitesimal orbit inclusion and kernel, all known-direction ranks. Two adjacent flattenings and three flattenings are explicitly distinguished. Main-worker reexecution and source checks are recorded in validation.json. No higher-order obstruction or all-AS deformation theorem is inferred."
+      }
     }
   ]
 }

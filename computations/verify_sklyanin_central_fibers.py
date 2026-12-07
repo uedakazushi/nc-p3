@@ -9,8 +9,10 @@ H_3 semidirect C_m, for m = 1, 2, 4.  This script checks that finite model,
 its faithful SL_3 realization over Q(zeta_3), and the polynomial identities
 used in the representative formulas.  It does not prove the identification
 with all indexed automorphisms, AS regularity, or exhaustiveness of the
-geometric classification.  No floating-point or sampled-parameter tests
-are used.  Dependencies: Python standard library and SymPy.
+geometric classification.  The non-split part checks the fixed sharp
+example S(1,1,2), alpha=0, beta=(1,1,1), independently of the universal
+proof.  No floating-point arithmetic or parameter sampling is used to
+justify an all-parameter claim.  Dependencies: Python standard library and SymPy.
 
 Conventions: X e_j = e_(j+1), Z e_j = zeta^j e_j, ZX = zeta XZ;
 D_(a,b) = zeta^(ab/2) X^a Z^b, with 1/2 = 2 in F_3;
@@ -345,6 +347,161 @@ def verify_polynomial_identities():
             "weighted_stabilizer_orders": sorted(set(admissible))}
 
 
+def verify_pbw_sharp_example():
+    """Check the sharp order-12 PBW stabilizer and all six root classes."""
+    from itertools import permutations
+
+    # The published smooth Hesse coefficient condition for (p,q,r)=(1,1,2).
+    p, q, r = 1, 1, 2
+    hes = (p**3 + q**3 + r**3)**3 - 27 * (p*q*r)**3
+    assert p*q*r != 0 and hes == 784
+
+    perm = tuple(permutations(range(3)))
+    perm_index = {sigma: i for i, sigma in enumerate(perm)}
+
+    def multiply(left, right):
+        sign_left, index_left = left
+        sign_right, index_right = right
+        sigma, tau = perm[index_left], perm[index_right]
+        composed = tuple(sigma[tau[i]] for i in range(3))
+        return (sign_left + sign_right) % 2, perm_index[composed]
+
+    group = GroupTable(product(range(2), range(6)), multiply)
+    assert group.order == 12 and len(group.classes) == 6
+
+    # Matrix columns are images of generators: P_sigma e_i=e_sigma(i).
+    perm_matrices = []
+    for sigma in perm:
+        matrix = sp.zeros(3)
+        for i in range(3):
+            matrix[sigma[i], i] = 1
+        perm_matrices.append(matrix)
+    matrices = [(-1)**sign * perm_matrices[index]
+                for sign, index in group.elements]
+    assert len({tuple(matrix) for matrix in matrices}) == 12
+    matrix_products_checked = 0
+    for left, right in product(range(12), repeat=2):
+        assert matrices[left] * matrices[right] == matrices[group.table[left][right]]
+        matrix_products_checked += 1
+
+    transposition = perm_index[(1, 0, 2)]
+    three_cycle = perm_index[(1, 2, 0)]
+    generators = [group.index[(1, 0)], group.index[(0, transposition)],
+                  group.index[(0, three_cycle)]]
+    assert group.generated_by(generators) == set(range(12))
+
+    # Six relation columns in (V plus k*z) tensor squared: first the three
+    # r_i-z^2, then z*x_i-x_i*z.  The tensor coordinate is 4*left+right.
+    relations = sp.zeros(16, 6)
+    for i in range(3):
+        j, k = (i + 1) % 3, (i + 2) % 3
+        relations[4*j+k, i] = 1
+        relations[4*k+j, i] = 1
+        relations[4*i+i, i] = 2
+        relations[15, i] = -1
+        relations[12+i, 3+i] = 1
+        relations[4*i+3, 3+i] = -1
+    assert relations.rank() == 6
+
+    extended = [sp.diag(matrix, 1) for matrix in matrices]
+    coefficient_actions = [sp.diag(perm_matrices[index], matrices[n])
+                           for n, (sign, index) in enumerate(group.elements)]
+    relation_columns_checked = 0
+    for n in range(12):
+        assert (sp.kronecker_product(extended[n], extended[n]) * relations
+                == relations * coefficient_actions[n])
+        relation_columns_checked += 6
+
+    # Every ordinary root has relation space (1 tensor f^-1)R_D.
+    # For f=epsilon P_sigma, multiplying the first three relations by epsilon
+    # and the mixed relations by f gives exactly the stated presentation:
+    #   x_j*x_sigma^-1(k) + x_k*x_sigma^-1(j)
+    #      + 2*x_i*x_sigma^-1(i) = epsilon*z^2,
+    #   z*x_i = epsilon*x_sigma(i)*z.
+    roots, canonical_row_spaces = [], []
+    root_relation_columns_checked = 0
+    for n, (sign, index) in enumerate(group.elements):
+        epsilon, sigma = (-1)**sign, perm[index]
+        inverse_sigma = tuple(sigma.index(i) for i in range(3))
+        inverse = extended[group.inverse[n]]
+        root = sp.kronecker_product(sp.eye(4), inverse) * relations
+        assert root.rank() == 6
+        explicit = sp.zeros(16, 6)
+        for i in range(3):
+            j, k = (i + 1) % 3, (i + 2) % 3
+            explicit[4*j+inverse_sigma[k], i] += 1
+            explicit[4*k+inverse_sigma[j], i] += 1
+            explicit[4*i+inverse_sigma[i], i] += 2
+            explicit[15, i] = -epsilon
+            explicit[12+i, 3+i] = 1
+            explicit[4*sigma[i]+3, 3+i] = -epsilon
+        assert root * sp.diag(epsilon * sp.eye(3), matrices[n]) == explicit
+        roots.append(root)
+        canonical_row_spaces.append(tuple(root.T.rref()[0]))
+        root_relation_columns_checked += 6
+    assert len(set(canonical_row_spaces)) == 12
+
+    # Check all 12*12 conjugation transports, including all stabilizers.
+    # This certifies that a normalized candidate g preserves the root f
+    # precisely when g f g^-1=f.  Exhaustiveness of normalized candidates
+    # is supplied by the mathematical bound, not inferred from this loop.
+    root_transports_checked = 0
+    for g, f in product(range(12), repeat=2):
+        conjugate = group.conjugate(g, f)
+        transported = sp.kronecker_product(extended[g], extended[g]) * roots[f]
+        assert transported == roots[conjugate] * coefficient_actions[g]
+        preserves = tuple(transported.T.rref()[0]) == canonical_row_spaces[f]
+        assert preserves == (g in group.centralizer(f))
+        root_transports_checked += 1
+
+    summaries, class_indices = [], []
+    for sign in range(2):
+        for label, index, order, centralizer_name in (
+                ("I", 0, 12, "C2 x S3"),
+                ("P_(01)", transposition, 4, "C2 x C2"),
+                ("P_(012)", three_cycle, 6, "C6")):
+            element = group.index[(sign, index)]
+            centralizer = group.centralizer(element)
+            assert len(centralizer) == order
+            if index == transposition:
+                expected = {group.index[(s, j)]
+                            for s in range(2) for j in (0, transposition)}
+                assert centralizer == expected
+                assert all(group.table[x][x] == 0 for x in centralizer)
+            if index == three_cycle:
+                cycle_generator = group.index[(1, three_cycle)]
+                assert group.generated_by([cycle_generator]) == centralizer
+            class_index = group.class_of[element]
+            assert len(group.classes[class_index]) == 12 // order
+            class_indices.append(class_index)
+            summaries.append({
+                "representative": ("-" if sign else "+") + label,
+                "class_size": 12 // order,
+                "centralizer_order": order,
+                "centralizer": centralizer_name,
+                "graded_automorphism_group": "Gm x (" + centralizer_name + ")",
+            })
+    assert len(set(class_indices)) == len(group.classes) == 6
+
+    return {
+        "sklyanin_coefficients": [1, 1, 2],
+        "alpha": 0,
+        "beta": [1, 1, 1],
+        "smooth_hesse_test": hes,
+        "normalized_stabilizer": "{epsilon P_sigma}=C2 x S3",
+        "stabilizer_order": group.order,
+        "graded_fiber_size": len(group.classes),
+        "matrix_products_checked": matrix_products_checked,
+        "original_relation_columns_checked": relation_columns_checked,
+        "root_relation_columns_checked": root_relation_columns_checked,
+        "root_conjugation_transports_checked": root_transports_checked,
+        "roots": summaries,
+        "completeness_dependency": "proved general nonzero-PBW stabilizer bound <=12",
+        "scope": "exact group and quadratic-relation identities, not a proof of the bound or AS regularity",
+    }
+
+
+
 def main():
     groups, summaries = {}, []
     for m in (1, 2, 4):
@@ -356,6 +513,7 @@ def main():
         "groups": summaries,
         "matrices": verify_cyclotomic_matrices(groups),
         "polynomial_identities": verify_polynomial_identities(),
+        "non_split_pbw_example": verify_pbw_sharp_example(),
     }
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))
 

@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-07 / 数学版1640・構成第5版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの再開指示によりChatで研究を進め、有限射影模型を用いて、孤立split点、非零六係数の量子由来の全点、滑らかなSklyanin分裂中心拡大の全gradedファイバーを決定しました。Sklyanin族のindexed像も重み付き射影平面の開部分として記述しました。Cloud Codexは停止中です。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
+2026-12-07 / 数学版1641・構成第5版。正本は GitHub `main`。**完全分類は未完成です。滑らかなSklyanin商の全中心PBW持上げについて、全gradedファイバーの全係数判定を得ました。一般の非分裂点では一類、具体的な位数12の点では六類です。7母数のPBW像と9次元Clifford像の接合を証明し、その特殊点の全変形を調べています。Cloud Codexは停止中です。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
 
 ## 最初に読む
 
@@ -16,9 +16,9 @@ python3 scripts/research_context.py tasks
 研究再開の指示後に、一つの課題を選んで必要な正本だけを開きます。
 
 ```sh
-python3 scripts/research_context.py task AS4-IMAGE-013
-python3 scripts/research_context.py task sklyanin-pbw-fibers
+python3 scripts/research_context.py task AS4-COMPONENTS-014
 python3 scripts/research_context.py task as4-component-incidence
+python3 scripts/research_context.py task as4-image-atlas
 ```
 
 `task` の候補・到達点は研究の入力です。古い候補の全件読込や一括実行を求めるものではありません。具体的な次の一手と実行状態は [STATE](research/STATE.json) とそこから指す課題レコードを正本とし、READMEや方針へ詳しく複写しません。
@@ -59,7 +59,7 @@ python3 scripts/research_context.py task as4-component-incidence
 | 文献・as4の限定した依存 | [BASELINE](research/BASELINE.md) の対象項目 |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文に証明があること、今回の論理点検、厳密計算、形式証明、第三者査読、新規性確認を区別します。今回は滑らかなSklyanin分裂中心拡大のindexed同型、重み付き像、全gradedファイバーと自己同型群を論理点検しました。全ファイバーは一般に9個、非零2捩れ点では6個の `k^×` の非交和で、特殊な `j=1728` の有限成分も保持します。公開文献の三次元定理・既存central PBW分類と今回の四次元計算は区別し、新規性の確定は行っていません。計算・組版の実施範囲は [validation](research/validation.json) に記録します。全原稿の独立監査・形式証明は行っていません。
+本文に証明があること、今回の論理点検、厳密計算、形式証明、第三者査読、新規性確認を区別します。今回は中心PBWの同変標準化、全indexed自己同型、全根の有限判定、一般点と7母数、実際のClifford脱出を論理点検しました。隣接二階数条件の軌道法接次元16（PBWとCliffordの和13）は有理数上の計算であり、残る方向の積分可能性や全AS成分を意味しません。既存の三階数切断の滑らかさとは対象を区別します。公開文献の既知結果と新しい明示計算を分け、新規性は未確定です。実施範囲は [validation](research/validation.json) に記録し、全原稿の独立監査・形式証明は行っていません。
 
 ## 再現
 

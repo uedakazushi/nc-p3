@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v73
+# 依存・一次文献・証明位置 — 2026-12-07 / v74
 
 
 ## 二後続の現行依存
@@ -346,6 +346,8 @@ as4はアクセス権を要する外部入力であり、非公開の係数表�
 これは採用する一族の所在確認であり、非公開係数表・証明本文の転載、as4全被覆や全母数計算の監査ではない。
 この族の全次数正則性は公開一次資料の三次元Sklyaninの定理と、一変数多項式環との分解能のテンソル積から独立に証明する。
 従って `thm:global-classification-atlas` の被覆や一般の中心拡大の有限階数条件を、この一族のAS正則性の仮定としない。
+この分裂族から一般の中心PBW持上げへ進む際は、nc-p3既存の `thm:regular-normal-linear` と
+`cor:sklyanin-central-classification` を直接入力とし、外部as4の新たな係数表・被覆を借りない。
 量子像との区別、全indexed同型、全gradedファイバーはnc-p3側の直接証明に委ね、
 外部のgraded分類だけから結論しない。全像の被覆、異なる残余族との重複、対象側の全既約成分は別の未解決問題である。
 
@@ -391,7 +393,7 @@ J. Vitória, *Equivalences for noncommutative projective spaces*, [arXiv:1001.44
 
 `sections/quantum_indexed.tex:thm:quantum-indexed-all` と `cor:quantum-torus-normal-form` は、Sierraの付随Z代数との対応を介したこの既知結果の四変数具体化である。点対応の支持を0・1・2・4面に分ける本文の直接証明を保持し、族内判定自体の新規性は主張しない。固定した `check A(q)` の全gradedファイバーは量子族外の根も含むため別問題であり、全射影indexed自己同型群と移動自己同型の捩れた共役を用いて計算する。通常twistだけによる尽くし、群oid・stackの同値、全AS対象の被覆を族内定理から結論しない。今回の具体的な全ファイバー計算の新規性は未確定である。
 
-## 滑らかなSklyaninの分裂像と全ファイバー
+## 滑らかなSklyanin商の中心PBW拡大と全ファイバー
 
 以下は2026-12-07に一次本文の指定箇所を確認した。体は標数零の代数閉体とする。
 
@@ -400,7 +402,13 @@ J. Vitória, *Equivalences for noncommutative projective spaces*, [arXiv:1001.44
 - M. Matsuno, *A Complete Classification of 3-dimensional Quadratic AS-regular Algebras of Type EC*, Canad. Math. Bull. 64(1) (2021), 123–141, DOI https://doi.org/10.4153/S0008439520000302 。[出版社PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AAD58B46D3AA865D430F24A2852DF91F/S0008439520000302a.pdf/a-complete-classification-of-3-dimensional-quadratic-as-regular-algebras-of-type-ec.pdf), Lemma 2.14（128頁）、Table 1（134頁）、Lemmas 4.5–4.6（138頁）、Proposition 4.7（139–140頁）を確認した。`Γ_e={γ∈Aut(E,0):γ(e)=e}` は1、C2、C4だけで、C2は非零2等分点、C4はj=1728の特別な2等分点に現れる。j=0でもe∉E[3]のためC3/C6は現れない。射影graded自己同型群 `E[3]⋊Γ_e` と全GL3逆像を区別する。行列の持上げから得るHeisenberg中心拡大・有限群の共役計算は本文で直接行う。
 - L. Le Bruyn, S. P. Smith and M. Van den Bergh, *Central extensions of three dimensional Artin–Schelter regular algebras*, Math. Z. 222 (1996), 171–212, DOI https://doi.org/10.1007/PL00004532 。[著者公開の出版版PDF](https://sites.math.washington.edu/~smith/Research/Central-extns.pdf), Definition 3.1.1（180頁）の同値は商への写像を指定する。Theorem 3.1.3（181頁）が正則中央拡大の条件、Theorem 3.2.6（185–186頁）がgeneric Type Aの中央PBW拡大の5次元分類であり、generic仮定を全滑らかな域へ広げない。Proposition 4.3.3（197–198頁）とLemma 4.3.8（201頁）は `S[w]` の被約点支持を記述する。Proposition 4.2.5（193–194頁）とRemark 4.3.6（200頁）は非被約点グラフからの関係回収と、被約支持だけでは回収できないことを区別する。
 
-既存 `sections/regular_normal_linear.tex:cor:sklyanin-central-classification` と `sections/plane_cubic_point_graphs.tex` は、滑らかな商を固定した全中央PBW持上げと点グラフを扱う。今回の `thm:sklyanin-split-indexed` と `thm:sklyanin-split-graded-fibers` は分裂点 `check(S[w])` の全indexed同型と全graded表示を具体化する。被約支持 `E⊔{v}` からblock diagonalの必要性を得た後、十分性と全整数上の行列の定数性は実際の関係式から証明する。頂点の成分は長さ8の非被約完全交叉であり、点スキームを被約な曲線と一点の和と呼ばない。全gradedファイバーの9・6・6本の一次元トーラスへの分解、特殊値の共役、graded自己同型群までを、三次元の既知判定および中央PBW拡大の分類と分ける。有限群の商は同型類を記述し、群oidやstackの同値まで主張するものではない。今回の具体的全ファイバー結果の新規性は未確定である。
+既存 `sections/regular_normal_linear.tex:cor:sklyanin-central-classification` と `sections/plane_cubic_point_graphs.tex` は、滑らかな商を固定した全中央PBW持上げと点グラフを扱う。`thm:sklyanin-split-indexed` と `thm:sklyanin-split-graded-fibers` は分裂点 `check(S[w])` の全indexed同型と全graded表示を具体化する。被約支持 `E⊔{v}` からblock diagonalの必要性を得た後、十分性と全整数上の行列の定数性は実際の関係式から証明する。頂点の成分は長さ8の非被約完全交叉であり、点スキームを被約な曲線と一点の和と呼ばない。全gradedファイバーの9・6・6本の一次元トーラスへの分解、特殊値の共役、graded自己同型群までを、三次元の既知判定および中央PBW拡大の分類と分ける。
+
+全非分裂PBW係数への拡張の正本は、同節の `prop:sklyanin-central-equivariant-slice` と `thm:sklyanin-central-pbw-full-fiber`。直接入力は上記PBW判定・全次数正則性と `thm:elliptic-central-line` の正則正規一次直線列の一意性である。有限theta群による平均で持上げ変更の像の不変補空間を選び、`α'=α−D(e), β'=β+e∘α−Q(e)` の二次補正を保って標準化する。これにより `Aut_gr(S)` の作用は重み−1・−2の線型作用となり、標準化係数の安定群 `K` と各矢のスカラーから全indexed自己同型が得られる。通常共役類が全gradedファイバー、`G_m×C_K(f)` が各根の全graded自己同型群である。この議論は中心文字が中心的でない根も含む。
+
+`prop:central-pbw-finite-root-enumeration` は、非零の標準化係数について射影群の各元に高々二つのスカラー持上げを試す全母数判定で、検査前の候補は高々72個である。`thm:central-pbw-twelve-bound` はHeisenberg交換子から射影平行移動部分の次元を高々1に制限し、`α≠0` で `|K|≤6`、`α=0,β≠0` で `|K|≤12` を証明する。`ex:central-pbw-twelve-sharp` の `S(1,1,2)`、`α=0`、`β(r_i)=1` は `K=C2×S3` で位数12を達成するが、共役類すなわち全graded表示は六つである。群位数の鋭い上界とファイバーの類数を同一視しない。
+
+今回、同変補空間、βの二次補正、全整数の行列の定数化、根の共役と自己同型、有限上界と位数12の例の論証を独立に点検した。有限候補による必要十分な判定は全母数に適用できるが、全安定群型の出現する係数層の一覧は未完成である。補空間は固定した商ごとに選び、任意基底上の族に一つの補空間が存在することや群oid・stackの同値を主張しない。本文にある証明・独立論理点検・専用の厳密計算・組版の状態を分ける。具体的な全ファイバー結果と有限上界の新規性は未確定である。
 
 ## 外部一次文献
 

@@ -16,19 +16,20 @@
 
 ```sh
 python3 scripts/research_context.py status
-python3 scripts/research_context.py task AS4-IMAGE-013
-python3 scripts/research_context.py task sklyanin-pbw-fibers
+python3 scripts/research_context.py task AS4-COMPONENTS-014
+python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-fibers` で、滑らかなSklyanin商の非分裂中心PBW持上げを扱う。
-分裂族 `S[z]` の二次元indexed像と全graded表示は `sections/plane_cubic_point_graphs.tex` の
-`cor:sklyanin-split-weighted-image`、`thm:sklyanin-split-graded-fibers` で決定済みである。
-全特殊値を含み、一般に9系列、非零2捩れ点では6系列の `k^×` で、量子像とは交わらない。
-有限スカラーを落とす射影群だけの共役へ置き換えない。
-非零六係数の量子由来の全gradedファイバーも `sections/quantum_indexed.tex` の
-`thm:quantum-full-graded-fibers` で決定済みであり、未解決へ戻さない。
-全ファイバーの有限模型と孤立split点の結果も保持する。
+最初は `as4-component-incidence` で、中心PBWの位数12の点の全変形を扱う。
+`sections/plane_cubic_point_graphs.tex` の `thm:sklyanin-central-pbw-full-fiber` と
+`prop:central-pbw-finite-root-enumeration` に、滑らかな商の全中心持上げの全係数ファイバー判定がある。
+一般非分裂点では根は一類、`ex:central-pbw-twelve-sharp` では六類である。
+7母数のPBW像と9次元Clifford像はこの点で会い、正規一次直線の外への平坦曲線もある。
+`prop:sharp-pbw-finite-tangent` は隣接二階数候補の軌道法接次元16、既知方向の和13を厳密計算する。
+Schur補行列による二次以降の障害と全次数AS性を調べ、有限候補の接方向を実成分と扱わない。
+第三階数も固定する既存の三階数切断は別の空間であり、そちらは対称CI上で滑らかである。
+決定済みの分裂・量子・孤立splitファイバーは保持する。
 像の全被覆、退化境界、像を通る全target成分は別の未解決義務である。
 
 ## 並行する研究と次の段階
