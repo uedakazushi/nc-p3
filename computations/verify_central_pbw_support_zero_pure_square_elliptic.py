@@ -29,6 +29,25 @@ def check():
             assert curve.reduce(determinant)[1] == 0
 
 
+def check_intrinsic_curve_relations():
+    a, b, c, d = sp.symbols("a b c d")
+    h, square, e, p, q = sp.symbols("h square e p q")
+    values = (h, square, e, 1, p, q)
+    cuts = {source: [(word[2:], values[label]) for word, label in CLASSES.items()
+                      if word[:2] == source] for source in INDEPENDENT}
+    relations = [cuts[source] for source in INDEPENDENT]
+    forward = point_matrix(relations, (a, b, c, d), False)
+    backward = point_matrix(relations, (a, -b, c, -d), True)
+    assert forward[:2, :] + backward[:2, :] == 2*sp.Matrix([
+        [h*a, 0, h*c, 0], [c, 0, a, 0],
+    ])
+    assert forward[:2, :] - backward[:2, :] == 2*sp.Matrix([
+        [0, d, 0, b], [0, h*b, 0, h*d],
+    ])
+    assert sp.expand(forward[[2, 4], [0, 2]].det() - square*(b*b-d*d)) == 0
+
+
 if __name__ == "__main__":
     check()
+    check_intrinsic_curve_relations()
     print("Both determinantal point schemes contain the universal elliptic quartic.")
