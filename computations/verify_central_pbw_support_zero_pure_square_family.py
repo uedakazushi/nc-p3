@@ -8,20 +8,25 @@ from verify_central_pbw_support_zero_obstructions import slice_data
 from verify_central_pbw_support_zero_reversible import signed_frame
 
 
-def compute():
-    h, d, e, p, q = sp.symbols("h d e p q")
+def word_classes():
     cycle = (1, 3, 0, 2)
     representatives = [(0, 0, 0, 3), (0, 0, 1, 1), (0, 1, 0, 1),
                        (0, 1, 2, 3), (0, 1, 3, 2), (0, 2, 3, 1)]
-    values = (h, d, e, 1, p, q)
     coefficients = {}
-    for word, value in zip(representatives, values):
+    for index, word in enumerate(representatives):
         for _ in range(4):
             for shift in range(4):
                 rotated = word[shift:] + word[:shift]
-                assert rotated not in coefficients or coefficients[rotated] == value
-                coefficients[rotated] = value
+                assert rotated not in coefficients or coefficients[rotated] == index
+                coefficients[rotated] = index
             word = tuple(cycle[i] for i in word)
+    return coefficients
+
+
+def compute():
+    h, d, e, p, q = sp.symbols("h d e p q")
+    values = (h, d, e, 1, p, q)
+    coefficients = {word: values[index] for word, index in word_classes().items()}
     vector = sp.Matrix([coefficients.get(word, 0) for word in base.WORDS])
     matrix = base.flatten(vector, (0, 1), (2, 3))
 
