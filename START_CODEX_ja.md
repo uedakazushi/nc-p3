@@ -17,17 +17,19 @@
 ```sh
 python3 scripts/research_context.py status
 python3 scripts/research_context.py task AS4-IMAGE-013
-python3 scripts/research_context.py task as4-image-atlas
+python3 scripts/research_context.py task sklyanin-pbw-fibers
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `as4-image-atlas` で量子型以外の一係数族を選ぶ。非零六係数の量子多項式由来の
-全gradedファイバーは `sections/quantum_indexed.tex` の `thm:quantum-full-graded-fibers` で決定済みである。
-三角積1の面数0・1・2・4、特殊値の有限成分、全Jordan型、量子族外の表示を含む。
-同じ節の巡回積判定・二平面定理を入力とし、量子全ファイバーを未解決へ戻さない。
-全ファイバーの有限化は `sections/four_window.tex` の `thm:finite-projective-graded-fiber`、
-孤立split点は `sections/isolated_split_component.tex` の `thm:isolated-split-graded-fiber` を参照する。
-像の被覆と像を通る全変形成分は別の義務であり、全量子ファイバーの決定だけでは解けていない。
+最初は `sklyanin-pbw-fibers` で、滑らかなSklyanin商の非分裂中心PBW持上げを扱う。
+分裂族 `S[z]` の二次元indexed像と全graded表示は `sections/plane_cubic_point_graphs.tex` の
+`cor:sklyanin-split-weighted-image`、`thm:sklyanin-split-graded-fibers` で決定済みである。
+全特殊値を含み、一般に9系列、非零2捩れ点では6系列の `k^×` で、量子像とは交わらない。
+有限スカラーを落とす射影群だけの共役へ置き換えない。
+非零六係数の量子由来の全gradedファイバーも `sections/quantum_indexed.tex` の
+`thm:quantum-full-graded-fibers` で決定済みであり、未解決へ戻さない。
+全ファイバーの有限模型と孤立split点の結果も保持する。
+像の全被覆、退化境界、像を通る全target成分は別の未解決義務である。
 
 ## 並行する研究と次の段階
 

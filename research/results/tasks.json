@@ -5,19 +5,19 @@
     {
       "id": "AS4-FIBERS-012",
       "priority": 1,
-      "status": "partial_finite_reduction_quantum_and_isolated",
-      "objective": "有限射影模型の全安定群と捩れた共役を各像の層で決定し、Φの全gradedファイバーを分類する。一般有限比較・孤立split点・全非零量子由来の点は証明済み。",
-      "next_action": "as4-image-atlas で量子型以外の係数層を選ぶ際に、その全射影安定群と移動作用を同時に抽出する。量子全ファイバー・指定Clifford点・孤立split点を再び未解決にせず、未処理の像の層へ進む。",
+      "status": "partial_quantum_isolated_and_sklyanin_split",
+      "objective": "有限射影模型の全安定群と捩れた共役を各像の層で決定し、Φの全gradedファイバーを分類する。一般有限比較・孤立split点・全非零量子由来の点・滑らかなSklyanin分裂中心拡大は証明済み。",
+      "next_action": "sklyanin-pbw-fibers で非零PBW係数の全安定群を抽出する。既知の全ファイバーを未解決へ戻さず、全特殊値の同型と有限成分を扱う。",
       "proposed_work_cards": [
-        "quantum-graded-fibers"
+        "sklyanin-pbw-fibers"
       ]
     },
     {
       "id": "AS4-IMAGE-013",
       "priority": 2,
-      "status": "proposed_not_started",
+      "status": "partial_sklyanin_split_image",
       "objective": "標準14641型graded分類の利用可能な固定入力から、Φの像である最小周期1部分をindexed同型で整理する。自己同型twist係数を除いた被覆と、異なる係数族・全特殊値での重複判定を別々に証明する。",
-      "next_action": "as4-image-atlas で一つの係数族と直接入力から着手する。as4の全資料を起動時に取得せず、出典・仮定・共有範囲は research/BASELINE.md の該当項目を確認する。"
+      "next_action": "滑らかなSklyanin分裂中心拡大の二次元像と量子像との非交差は証明済み。sklyanin-pbw-fibers で同じ商の非分裂係数へ進む。as4の固定出典・仮定・共有範囲はBASELINEを使い、全atlasの被覆は未完とする。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -91,11 +91,11 @@
   ],
   "resume_candidates": {
     "task_id": "AS4-IMAGE-013",
-    "status": "proposed_not_started",
-    "objective": "全非零量子由来の全gradedファイバーを入力として、量子型以外の一係数族のindexed像と重複を求める。像の特殊点を通る成分を並行する。",
-    "immediate_next_action": "as4-image-atlas の固定入力から一つの未処理係数族を選び、全母数正則性・標準型・被覆の仮定を照合して一つのindexed同型必要十分条件を証明する。",
+    "status": "active",
+    "objective": "滑らかなSklyanin商の中心PBW持上げへ像と全ファイバーの計算を広げ、像の特殊点を通る成分を並行する。",
+    "immediate_next_action": "sklyanin-pbw-fibers で正規一次直線列の一意性を読み、全自己同型の射影列の定数化とPBW係数slice上の安定群の抽出を証明する。",
     "known_obstruction": "全ファイバーの幾何学的同型類は有限化済みだが、任意基底のstack比較は別問題である。通常twistだけで尽くさない基準表示もある。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
-    "state_of_claim": "量子全ファイバーの証明は現行本文へ統合した。次に選ぶ非量子係数族の分類は未開始。確実性と今回の検証範囲は成果索引・validationを参照する。",
+    "state_of_claim": "分裂Sklyanin族ではindexed像、量子像との非交差、9/6/6系列の全gradedファイバーを証明した。非分裂族の新しい全ファイバー計算は未完。検証範囲は成果索引・validationを参照する。",
     "handoff_rule": "各数学的区切りに次の具体的操作へ上書きする。時系列進捗・解決済み主張の長い列挙を課題に蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -184,10 +184,10 @@
     {
       "id": "as4-image-atlas",
       "parent_task_id": "AS4-IMAGE-013",
-      "status": "proposed_not_started",
+      "status": "partial_selected_sklyanin_split_completed",
       "title": "一つのgraded係数族をindexed像へ降ろす",
       "objective": "利用可能なgraded被覆から自己同型twist係数を除き、最小周期1部分の明示的な被覆と族間重複を求める。",
-      "first_action": "research/BASELINE.md の固定入力から量子型以外の一つの利用可能な係数族を選び、全母数正則性・標準数値型・代数閉拡大体上の被覆の仮定を照合する。H^iによるtwist解消後の関係空間を用い、その族のindexed同型の必要十分条件を特殊値まで求める。量子由来の点との重複は既知の全量子判定と点支持などの不変量で処理する。",
+      "first_action": "選択した滑らかなSklyanin分裂中心拡大 S[z] の全係数域・indexed同型・重み付き像・全gradedファイバー・量子像との非交差は本文へ統合済み。次は sklyanin-pbw-fibers で非分裂持上げへ進み、除外した退化境界と他族の重複を別途扱う。",
       "seed_sources": [
         {
           "path": "research/notes_ja.tex",
@@ -200,6 +200,10 @@
         {
           "path": "sections/quantum_indexed.tex",
           "label": "thm:quantum-indexed-all"
+        },
+        {
+          "path": "sections/plane_cubic_point_graphs.tex",
+          "label": "thm:sklyanin-split-graded-fibers"
         }
       ],
       "assumptions": [
@@ -210,8 +214,8 @@
       ],
       "completion_condition": "選んだ族で全特殊値を含む像の表示とindexed同型の判定を証明し、既存像との重複・未処理部分を明記する。全atlasの網羅性を一族の完成から結論しない。",
       "fallback": "外部入力のアクセス・共有条件・仮定が未確認ならその制約を記録し、内部の量子・多項式・Clifford例で未処理の重複またはファイバーへ進む。像とファイバーを並行し、一方の完成待ちにしない。",
-      "dependency_state": "初期参照のみ。利用時に直接入力の仮定・証明と現在の確認状態を点検し、未確認を証明済みへ格上げしない。",
-      "verification": "課題の設計と参照先の確認のみ。新命題の証明・計算・独立監査は未実施。",
+      "dependency_state": "as4固定版のCY中心族の直接定理まで所在と仮定を確認した。この部分族の全母数正則性・存在は公開三次元定理とテンソル積から独立に確認し、private全被覆を仮定しない。",
+      "verification": "新しい全indexed判定・weighted像・fullfiberを主担当と独立担当で論理点検し、有限群と行列を厳密検算。正確な範囲はvalidationを参照。全atlasの独立監査・形式証明・新規性確定は未実施。",
       "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。",
       "external_dependencies": "research/BASELINE.md の as4 依存索引。必要な固定結果だけ参照する。"
     },
@@ -418,6 +422,43 @@
       "verification": "参照pathとlabelの実在だけを確認。候補選択・仮定適用・証明監査・計算は未実施。",
       "authorization": "ユーザーの2026-12-07の研究再開指示による。現在の担当と外部Codexの状態はSTATEを参照する。",
       "priority_note": "二次優先。新優先路線の全次数認識・被覆に直接必要な場合に選ぶ。"
+    },
+    {
+      "id": "sklyanin-pbw-fibers",
+      "parent_task_id": "AS4-IMAGE-013",
+      "status": "in_progress",
+      "title": "Sklyanin中心PBW持上げの全ファイバー",
+      "objective": "滑らかなSklyanin商の非分裂中心PBW持上げについて、全indexed自己同型を抽出し、全graded表示の同型を全特殊係数で判定する。",
+      "first_action": "sections/regular_normal_linear.tex の正規一次直線列の一意性と同型の二式を確認する。中心文字を固定する正規化で全indexed行列を一定にし、PBWの一次補正から平行移動の像を除いたsliceに全Aut_gr(S)が作用するよう構成する。非零係数の全安定群を抽出し、その通常共役から全根を得る。",
+      "seed_sources": [
+        {
+          "path": "sections/regular_normal_linear.tex",
+          "label": "thm:regular-normal-linear"
+        },
+        {
+          "path": "sections/regular_normal_linear.tex",
+          "label": "thm:elliptic-central-line"
+        },
+        {
+          "path": "sections/regular_normal_linear.tex",
+          "label": "cor:sklyanin-central-classification"
+        },
+        {
+          "path": "sections/plane_cubic_point_graphs.tex",
+          "label": "thm:sklyanin-split-graded-fibers"
+        }
+      ],
+      "assumptions": [
+        "滑らかなSklyanin商かつ移動点eがE[3]外。退化した点曲線の境界を無断で含めない。",
+        "既存の対角を消すsliceで有限群の作用が線型とは限らない。平行移動を除く補空間の不変性とβの変換を検証する。",
+        "rawな非零係数が分裂点と同型の場合を区別し、sliceの原点で分裂を判定する。",
+        "全安定群とその有限成分を保持し、一般係数で自明というだけで特殊値の全根を落とさない。"
+      ],
+      "completion_condition": "全係数で根の完全代表と同型必要十分条件を、有限行列計算または明示的な軌道式として証明し、分裂の場合との区別と全次数AS性を確認する。",
+      "fallback": "不変sliceが扱えなければ、元の同型二式を用いて有限個の射影行列・倍率・平行移動を直接解く。未証明の線型化を使わない。",
+      "dependency_state": "本文の既存同型式を直接点検して新計算へ接続する段階。今回の新しいnon-split full-fiber theoremはまだ現行本文にない。",
+      "verification": "並行して証明を検討中。完成・組版・保存の確認はvalidationの対象が更新されてから認定する。",
+      "authorization": "ユーザーの2026-12-07の研究再開指示による。実行状態はSTATEを参照する。"
     }
   ]
 }

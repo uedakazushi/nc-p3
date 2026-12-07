@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-\section{滑らかな平面三次点グラフと正規一次列の同値}
+\section{平面三次点グラフとSklyanin中心拡大}
 \label{sec:plane-cubic-point-graphs}
 \begin{theorem}\label{thm:plane-cubic-point-graphs}
 四辺の左右射影ファイバーが空か一点となる有限Frobenius窓で、点グラフが滑らかな平面三次曲線
@@ -116,4 +116,319 @@ $t=1$ の対角へ三関係を制限すれば勾配に一致する。定数 $b$ 
 固有である。実際、そのグラフを射影三空間とパラメータ空間の積で閉じても
 固定点のない最高次三式のため無限遠点がない。全ファイバーは長さ8で、有限かつ支配的、
 標数零なので一般点でエタールである。
+\end{proof}
+
+\subsection{分裂Sklyanin中心拡大の像と全graded表示}
+\label{sec:sklyanin-split-image-fibers}
+以下では標数零の代数閉体上で、三生成三関係の標準Koszul左右AS正則代数
+$S=T(V)/(R)$を取り、その二文字点対応が滑らかな平面三次曲線$E$上の
+平行移動$T_e$のグラフである場合を扱う。
+$L=\mathcal O_E(1)$とし、変曲点$o$を原点に選んで$L\simeq\mathcal O_E(3o)$とする。
+幾何Sklyanin商のこの範囲は$e\notin E[3]$であり、有限位数や特別な$j$を除外しない。
+ここでの中心拡大は分裂した$A=S[z]$である。
+系\ref{cor:sklyanin-central-classification}の一般の中心PBW持上げは同系に保持する。
+
+まず採用する係数域を明記する。三文字$x_0,x_1,x_2$に対して、添字を巡回して
+\[
+ S(p,q,r)=k\langle x_0,x_1,x_2\rangle/
+ \bigl(p x_jx_k+q x_kx_j+r x_i^2\bigr)_{(i,j,k)=(0,1,2),(1,2,0),(2,0,1)},
+\]
+\[
+ U_{\mathrm H}=\{[p:q:r]\in\mathbb P^2:
+ pqr\ne0,\quad(p^3+q^3+r^3)^3\ne27p^3q^3r^3\}
+\]
+と置く。$U_{\mathrm H}$の全幾何学的点で$S$は三次元Koszul左右AS正則である
+\cite[Theorem 1.1, Corollary 6.1]{IyuduShkarinSklyanin}。
+点対応は
+\[
+ E_\kappa=V(X_0^3+X_1^3+X_2^3-3\kappa X_0X_1X_2),\qquad
+ \kappa=\frac{p^3+q^3+r^3}{3pqr},\quad o=[1:-1:0],\quad e=[p:q:r]
+\]
+上の平行移動のグラフであり、滑らかな平面三次曲線と$e\notin E[3]$の全組をこのように表せる
+\cite[\S4.2]{ItabaMatsunoRelations}\cite[Table 1, Theorem 3.13]{MatsunoTypeEC}。
+以下でこの既知の三次元入力を使う。特別な$j$や有限位数の$e$を追加で除かず、
+$U_{\mathrm H}$の外の退化境界は含めない。$S[z]$の全次数標準14641性は後のテンソル積の証明で確認する。
+as4全体の被覆定理を、この一族の採用の仮定にしない。
+
+\begin{theorem}[分裂中心拡大のindexed同型]\label{thm:sklyanin-split-indexed}
+$A=S[z]$, $B=\check A$と置く。
+その点対応は$\Gamma_{T_e}$と、$p_z=[0:0:0:1]$だけを台とする長さ8の
+零次元完全交叉の非交和である。特にその還元支持は$E\sqcup\{p_z\}$である。
+同じ仮定を満たす$S',A'=S'[z'],B'$について、次は同値である。
+\begin{enumerate}
+\item $B\simeq B'$が添字保持同型である。
+\item $S\simeq S'$がgraded同型である。
+\item 偏極曲線の同型$\psi:(E,L)\to(E',L')$で
+$\psi T_e=T_{e'}\psi$を満たすものが存在する。
+\end{enumerate}
+さらに任意の添字保持同型は、全整数の一次空間上で
+\begin{equation}\label{eq:sklyanin-split-indexed-matrices}
+ g_i=a_i\operatorname{diag}(M,1),\qquad a_i\in k^\times,\qquad
+ (M\otimes M)R=R'
+\end{equation}
+と書ける。逆にこれらは全て同型を与える。
+従って全射影indexed自己同型群は$G=\Aut_{\rm gr}(S)$であり、
+strict一移動によるこの群上の作用は恒等である。
+\end{theorem}
+\begin{proof}[点対応と全整数の行列]
+二文字点対を$([x:s],[y:t])$と書けば、中心関係は$s y=t x$である。
+$s,t$の一方だけが零となる点対はない。
+両者非零のアフィン座標で$s=t=1$とすると$x=y$となり、残る三式は
+$r(x,x)=0$ ($r\in R$)である。
+$E$上の$T_e$は固定点を持たないため、この三二次式は原点以外の共通零点を持たない。
+よって三変数多項式環の正則列であり、その零スキームは原点を台とする長さ$2^3=8$の完全交叉である。
+一方、$\Gamma_{T_e}$上では$x,y$が比例しないので、中心三式の二つの係数に単元小行列があり、
+スキーム論的にも$s=t=0$となる。これで非交和の記述を得る。
+
+$E$は唯一の正次元既約成分でその平面を張り、$p_z$は平面外の唯一の孤立支持点である。
+従って任意の同型の各矢行列は$g_i=\operatorname{diag}(M_i,a_i)$に限られる。
+中心混合関係の像は
+\[
+ a_i z'\otimes M_{i+1}x-a_{i+1}M_i x\otimes z'
+\]
+である。標的の混合関係空間が$z'\otimes v-v\otimes z'$で張られることから、
+$a_iM_{i+1}=a_{i+1}M_i$が必要である。
+従って$M_i/a_i=M$は全整数で一定となり、純$V$関係の保存は
+$(M\otimes M)R=R'$に正確に帰着する。
+逆向きも純関係と混合関係への代入で従う。
+これは孤立部分を被約な一点と仮定した議論ではなく、その支持だけを使っている。
+\end{proof}
+\begin{proof}[偏極曲線との比較]
+graded同型は点対応の同型を誘導するので(2)から(3)が従う。
+逆に$\psi$は完全線型系によって平面の射影同型へ一意に延び、その線型持上げを$M$とする。
+$R$は$\Gamma_{T_e}$上で消える$(1,1)$式の全空間に等しい。
+実際、$L$と$T_e^*L$は相異なる次数3の直線束であり、
+$L$の基点自由な二次元切断空間による鉛筆列を$T_e^*L$で捩れば
+$H^1(T_e^*L\otimes L^{-1})=0$から積写像が全射となる。
+その核は$9-6=3$次元であり、三次元の$R$と一致する。
+よって$\psi$がグラフを対応させることは$(M\otimes M)R=R'$を意味する。
+
+なお$e\in E[3]$なら$T_e^*L\simeq L$となり、$T_e$が平面の射影変換に延びる。
+その平面グラフへ関係を制限すると、$E$上で消える平面二次式である。
+滑らかな平面三次曲線のイデアルは非零の二次式を含まないので、全関係が平面グラフ全体で消える。
+これは点対応が$E$上のグラフだけである仮定に反する。
+従って$e\notin E[3]$という範囲は、この幾何的仮定に必要である。
+\end{proof}
+
+\begin{corollary}[二次元の明示的な像]\label{cor:sklyanin-split-weighted-image}
+上の全ての幾何Sklyanin商を取った分裂中心拡大のindexed同型類は、
+次の重み付き射影平面の開集合の幾何学的点で重複なく与えられる。
+\begin{equation}\label{eq:sklyanin-split-weighted-image}
+ \bigl\{[a:u:v]\in\mathbb P(4,2,3):\Delta\ne0,\ \psi_3\ne0\bigr\},
+ \qquad b=v^2-u^3-au,
+\end{equation}
+\[
+ \Delta=4a^3+27b^2,\qquad
+ \psi_3=3u^4+6au^2+12bu-a^2.
+\]
+対応する曲線と移動点は
+$E:y^2=x^3+ax+b$, $o=\infty$, $e=(u,v)$である。
+二つの表示の同型は、ある$c\in k^\times$に対する
+\[
+ (a',b',u',v')=(c^4a,c^6b,c^2u,c^3v)
+\]
+と必要十分である。
+原点を保ち$e$を固定する群$\Gamma_e=\Aut(E,o)_e$の位数$m$は
+\begin{equation}\label{eq:sklyanin-split-special-strata}
+ m=\begin{cases}
+ 1,&v\ne0,\\
+ 2,&v=0,\ u\ne0,\\
+ 4,&u=v=0.
+ \end{cases}
+\end{equation}
+$m=4$の層は一点$[1:0:0]$であり、$m=2$の層は$a/u^2$によって
+$\mathbb A^1\setminus\{-3,-3/4\}$となる。
+\end{corollary}
+\begin{proof}
+変曲点を原点に取った偏極は$3o$である。
+任意の偏極同型は$\psi=T_r\alpha$と書け、$\alpha$は原点を保ち、$r\in E'[3]$である。
+平行移動を共役して得る条件は$\alpha(e)=e'$だけなので、$r$は移動点の追加同一視を与えない。
+短Weierstrass形の原点保存同型は表示した$c$によるものに限られる。
+これは極位数2、3の函数$x,y$の変換を一般形で書き、$y$の一次項と$x^2$項が双方で零であることを
+比較して平行移動・混合項を除けば従う。$b=v^2-u^3-au$を消去すると重み$(4,2,3)$の商を得る。
+
+$v\ne0$では倍点公式により
+\[
+ x(2e)-u=\frac{(3u^2+a)^2}{4v^2}-3u
+ =-\frac{\psi_3}{4v^2}.
+\]
+従って$\psi_3=0$は$2e=-e$と同値である。
+$v=0$では$e$は非零二捩れ点であり、
+$\psi_3=-(3u^2+a)^2\ne0$が滑らかさから従う。
+よって開条件は$e\notin E[3]$を正確に表す。
+
+固定群の条件は$a c^4=a$, $b c^6=b$, $u c^2=u$, $v c^3=v$である。
+$v\ne0$なら$c^3=1$であり、$u\ne0$または$a\ne0$から$c=1$となる。
+$u=a=0$は$\psi_3=0$で除外されている。
+$v=0,u\ne0$なら$c^2=1$が必要十分である。
+$u=v=0$なら$b=0,a\ne0$なので$c^4=1$が必要十分となる。
+最後に$v=0,u\ne0$で$d=a/u^2$とすれば
+$\Delta/u^6=(d+3)^2(4d+3)$、$\psi_3/u^4=-(d+3)^2$である。
+\end{proof}
+ここでの開集合は幾何学的同型類の像の表示であり、任意基底上のstack比較を主張しない。
+
+\begin{theorem}[全特殊値を含む分裂Sklyanin点の全gradedファイバー]
+\label{thm:sklyanin-split-graded-fibers}
+上の一点を固定し、$G=\Aut_{\rm gr}(S)$、$m=|\Gamma_e|\in\{1,2,4\}$とする。
+全ファイバーは$G$の通常共役類であり、以下の明示的な行列とパラメータで尽くされる。
+
+$\zeta$を原始三乗根とし、添字$j$を法3で読んで
+\[
+ X e_j=e_{j+1},\qquad Z e_j=\zeta^j e_j,\qquad
+ D_{(a,b)}=\zeta^{ab/2}X^aZ^b
+ \quad((a,b)\in\mathbb F_3^2)
+\]
+と置く。指数$1/2$は$\mathbb F_3$内で読む。
+\[
+ P=\frac{1}{1+2\zeta}(\zeta^{ij})_{0\le i,j\le2},\qquad
+ U_1=I,\quad U_2=P^2,\quad U_4=P
+\]
+を使う基底を選べる。このとき$G$の各元は一意に
+$\lambda D_vU_m^j$ ($\lambda\in k^\times$, $v\in\mathbb F_3^2$, $0\le j<m$)と書ける。
+特に
+\begin{equation}\label{eq:sklyanin-theta-central-extension}
+ G=k^\times\widetilde G_m\simeq
+ (\mathbb G_m\times\widetilde G_m)/\mu_3,
+ \qquad
+ \widetilde G_m=\{\zeta^cD_vU_m^j\}\subset\mathrm{SL}_3,
+ \qquad |\widetilde G_m|=27m.
+\end{equation}
+ここで$\mu_3$は両因子の逆向きの対角部分群であり、中心拡大を直積へ置き換えない。
+
+$\mathbb F_3^2\setminus\{0\}$の代表集合を
+\[
+ \begin{split}
+ \mathcal R_1&=\mathbb F_3^2\setminus\{0\},\\
+ \mathcal R_2&=\{(1,0),(0,1),(1,1),(1,-1)\},\\
+ \mathcal R_4&=\{(1,0),(1,1)\}
+ \end{split}
+\]
+と取ると、全共役類は次の互いに重ならない族である。
+\begin{enumerate}
+\item $\lambda I$：$\lambda\in k^\times$が完全不変量。
+\item 各$v\in\mathcal R_m$について$\lambda D_v$：
+$\nu=\lambda^3\in k^\times$が完全不変量。
+\item 各$j=1,\ldots,m-1$について$\lambda U_m^j$：
+$\lambda\in k^\times$が完全不変量。
+\end{enumerate}
+従って幾何学的同型類の全ファイバーは、$m=1$では9個、$m=2$では6個、
+$m=4$では6個の$k^\times$の非交和である。
+代表$f\in G$に対応する四次元代数は
+\begin{equation}\label{eq:sklyanin-split-root-relations}
+ A_f=T(V\oplus kz)\Big/
+ \bigl((1\otimes f^{-1})R,\;zx-f(x)z\ (x\in V)\bigr).
+\end{equation}
+全て通常の右twist $A^{\operatorname{diag}(f,1)}$であり、全母数で標準14641型である。
+\end{theorem}
+\begin{proof}[射影自己同型とHeisenberg中心拡大]
+前定理のグラフと関係の一致により、$G/k^\times$は偏極曲線のうち$T_e$と可換する群である。
+原点を選べばこれは$E[3]\rtimes\Gamma_e$に等しい。
+$E[3]\simeq\mathbb F_3^2$の二生成元の線型持上げは、それぞれ三乗を恒等に規格化できる。
+射影的に可換なのでその交換子はスカラーであり、行列式から三乗根となる。
+この交換子が1なら、二つの可換な半単純行列には共通固有切断が存在する。
+その切断の次数3の零因子は$E[3]$の全平行移動で不変となるが、
+$E[3]$は$E$上で自由に作用し、各軌道の長さは9なので不可能である。
+従って交換子は原始三乗根である。
+生成元の順序と基底を選べば持上げを$X,Z$として$ZX=\zeta XZ$とできる。
+実際、$Z$の各固有空間を$X$が三巡回するので全て一次元となり、巡回基底が得られる。
+
+$v=(a,b),w=(c,d)$について$\omega(v,w)=bc-ad$と書けば
+\[
+ D_vD_w=\zeta^{\omega(v,w)/2}D_{v+w},\qquad
+ [D_v,D_w]=\zeta^{\omega(v,w)}I.
+\]
+$\Gamma_e$の生成元は$m=2$では$E[3]$上で$-I$として作用し、
+$m=4$では適切なシンプレクティック基底で$(a,b)\mapsto(-b,a)$として作用する。
+後者は二乗が$-I$であることから得られる。
+対応する線型持上げの$D_v$への共役に現れる三乗根の指標は、
+非退化な$\omega$を用いてある$D_w$を掛けることで除去できる。
+上の行列$P$は直接計算により
+\[
+ \det P=1,\qquad P^2=-J,\qquad P^4=I,\qquad
+ PXP^{-1}=Z,\quad PZP^{-1}=X^{-1},
+ \qquad Je_j=e_{-j}
+\]
+を満たす。$X,Z$の両方と可換する三次行列はスカラーだけなので、
+指標を除いた持上げは$P$または$P^2$のスカラー倍である。
+従って$U_m$自身が$G$に属し、掲げた全表示と中心拡大を得る。
+\end{proof}
+\begin{proof}[全共役類と全根]
+$U_mD_vU_m^{-1}=D_{Qv}$と書く。
+$m=2$では$Q=-I$、$m=4$では$Q(a,b)=(-b,a)$である。
+$v\ne0$なら$D_w$の共役で$\lambda D_v$の倍率に任意の三乗根を掛けられる。
+$U_m$の共役は$v$を$Qv$に変える。
+$Q$は非零の八点上で自由に作用するので、その軌道代表は$\mathcal R_m$であり、
+$\lambda^3$が正確な残余パラメータとなる。
+
+$0<j<m$では$Q^j-I$が可逆である。
+$w=(Q^j-I)^{-1}v$と置けば
+\begin{equation}\label{eq:sklyanin-complement-normalization}
+ D_w(\lambda D_vU_m^j)D_w^{-1}
+ =\lambda\zeta^{\omega(w,v)/2}U_m^j.
+\end{equation}
+この代表を保つ射影共役元の平行移動部分は零であり、残る$U_m$の冪は互いに可換する。
+従って同じ$j$での倍率の追加同一視はない。
+異なる$j$は成分群への像で区別され、$j=0$の零ベクトルも非零軌道と区別される。
+これで全共役の必要十分条件を得る。
+有限行列として判定する場合には、$\widetilde G_m$の高々108元を共役に代入すれば十分である。
+
+定理\ref{thm:sklyanin-split-indexed}から全自己同型の射影列は一定であり、
+一移動構造の矢スカラーは補題\ref{lem:one-shift-scalar-gauge}で除ける。
+従って全gradedファイバーはこの通常共役に一致する。
+命題\ref{prop:graded-period}の再構成は右twistであり、二次関係を展開すると
+式\eqref{eq:sklyanin-split-root-relations}となる。
+$S[z]$のKoszul解消は$S$と$k[z]$の解消のテンソル積であり、
+Betti列$(1,3,3,1)$と$(1,1)$から$(1,4,6,4,1)$を得る。
+左右AS双対性もテンソル積で保たれる。
+全根は同じindexed代数と同型なので、その全次数標準正則性も保たれる。
+\end{proof}
+
+\begin{corollary}[各根の全graded自己同型]\label{cor:sklyanin-split-graded-aut}
+式\eqref{eq:sklyanin-split-root-relations}の全graded自己同型群は
+$C_G(f)\times\mathbb G_m$であり、後ろの因子は全四文字の一斉倍率を表す。
+上の三種類の代表について、これは順に
+\[
+ \begin{array}{c|c|c}
+ f&C_G(f)&\Aut_{\rm gr}(A_f)\\\hline
+ \lambda I&G&G\times\mathbb G_m\\
+ \lambda D_v\ (v\ne0)&\mathbb G_m\times C_3&\mathbb G_m^2\times C_3\\
+ \lambda U_m^j\ (0<j<m)&\mathbb G_m\times C_m&\mathbb G_m^2\times C_m
+ \end{array}
+\]
+である。$m=4,j=2$でも最後の$C_m$は$C_4$であり、$C_2$へ縮めない。
+\end{corollary}
+\begin{proof}
+根の射影安定条件は$G$内で$f$と可換することである。
+中心文字の係数を1に規格化した持上げ$\operatorname{diag}(g,1)$は、$gf=fg$なら
+根と正確に可換する。残る矢スカラーは一移動との可換性から一定となるため、
+中心拡大はここでは表示した直積として分裂する。
+
+$f=\lambda D_v$、$v\ne0$の場合、$\Gamma_e$は非零ベクトル上で自由に作用するので、
+中心化元の$U_m$指数は零である。残る条件は$\omega(w,v)=0$、すなわち
+$w\in\mathbb F_3v$であり、中心化群は$k^\times\langle D_v\rangle$となる。
+$f=\lambda U_m^j$の場合は$Q^j-I$の可逆性から平行移動成分が零になり、
+中心化群は$k^\times\langle U_m\rangle$である。
+いずれも有限巡回部分とスカラーの交わりは自明なので直積となる。
+
+この計算は全$k$点について必要十分である。
+各graded自己同型群は有限生成二次代数の関係を保つ$\GL_4$の閉部分群であり、
+標数零では群スキームが滑らかなため、通常の自己同型代数群としても同じ表示が成立する。
+\end{proof}
+\begin{remark}
+以上の9族または6族という記述は、幾何学的graded同型類の全ファイバーについてである。
+群oidの中心、任意基底上の降下、粗モジュライのファイバースキームの構造は別の問題である。
+三乗根による倍率の同一視はHeisenbergの交換子から生じており、
+$E[3]\rtimes\Gamma_e$の共役だけではこの全ファイバーを得られない。
+本具体的分類の文献上の先行性は、公開一次資料との比較によって別に確認する。
+\end{remark}
+
+\begin{corollary}[量子由来の像との非交差]\label{cor:sklyanin-split-nonquantum-image}
+式\eqref{eq:sklyanin-split-weighted-image}の像は、非零六係数の四変数量子多項式のindexed像と交わらない。
+従ってここで得た全gradedファイバーのどの代表も量子多項式表示を持たない。
+\end{corollary}
+\begin{proof}
+indexed同型は各位置の還元点支持を射影同型で移す。
+ここでは唯一の正次元既約成分が滑らかな種数1の平面三次曲線である。
+量子支持の全場合は定理\ref{thm:quantum-indexed-all}の証明で与えた線型空間の和なので、
+この還元支持と射影同型にならない。
 \end{proof}

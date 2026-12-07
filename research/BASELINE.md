@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v72
+# 依存・一次文献・証明位置 — 2026-12-07 / v73
 
 
 ## 二後続の現行依存
@@ -286,8 +286,9 @@ Formanek–Jategaonkar, *Subrings of Noetherian rings* の有限中心化拡大�
 この文書は有効な一次文献、利用箇所、外部依存と未確認点を記す。旧版の取得経緯や先端履歴は蓄積しない。
 
 以下の既存文献の「確認済み」は以前の本文確認記録を含み、今回すべてを再監査したという意味ではない。
-今回の重点照合は Bhatoy–Ingalls–LaRoche–Nookala のTable 2とProposition 5.1、
-および下記のClifford/Ore先行研究と2026年の離散不変量論文である。
+現行の像・ファイバー計算の直接入力は、下記のtwist・量子多項式の判定と、
+滑らかなSklyanin代数の正則性・graded同型・自己同型群である。
+中央拡大の既知結果と今回の全gradedファイバー計算の射程も分けて確認した。
 各資料について本文確認と要旨・書誌確認を区別する。
 
 ## as4依存索引の利用規則
@@ -332,6 +333,22 @@ as4はアクセス権を要する外部入力であり、非公開の係数表�
 アクセス不能なら当該入力を未確認とし、内部の `as4-fiber-model`、既知例の全根、
 `as4-component-incidence` を進める。未取得を依存充足とせず、共有範囲を変更して解決しない。
 
+### 採用した滑らかなSklyaninの分裂族
+
+同じ固定commitの中心cubic層から、公開表示を持つ `D=S(a,b,c)[w]` を選ぶ。
+許容域は `abc≠0`、`(a³+b³+c³)³≠27a³b³c³` であり、特殊なj値や非零2等分点を除外しない。
+固定入力の直接所在は次の三箇所で、2026-12-07に定理の記載・適用範囲を確認した。
+
+- [CY_COMPLETE.tex](https://github.com/uedakazushi/as4/blob/57f6b7e615d4b97135d688f11752f98841d9eb6f/research/proofs/CY_COMPLETE.tex), `thm:cy-complete` の中心層。blob `c490fe1d09dae1ced2b7a4be19a85745cabb98c1`。
+- [TERMINAL_FAMILY_PRESENTATIONS.tex](https://github.com/uedakazushi/as4/blob/57f6b7e615d4b97135d688f11752f98841d9eb6f/research/proofs/TERMINAL_FAMILY_PRESENTATIONS.tex), `prop:cy-central-terminal-unified`。blob `90cb456b5a79ccdcdeb105978b7959f09ff8bb90`。
+- [CY_THREE_COMMUTATORS_REDUCTION.tex](https://github.com/uedakazushi/as4/blob/57f6b7e615d4b97135d688f11752f98841d9eb6f/research/proofs/CY_THREE_COMMUTATORS_REDUCTION.tex), `thm:cy-three-alpha`。blob `17e6df7f4eab519ca805b3b3399f1ed122d7935d`。
+
+これは採用する一族の所在確認であり、非公開係数表・証明本文の転載、as4全被覆や全母数計算の監査ではない。
+この族の全次数正則性は公開一次資料の三次元Sklyaninの定理と、一変数多項式環との分解能のテンソル積から独立に証明する。
+従って `thm:global-classification-atlas` の被覆や一般の中心拡大の有限階数条件を、この一族のAS正則性の仮定としない。
+量子像との区別、全indexed同型、全gradedファイバーはnc-p3側の直接証明に委ね、
+外部のgraded分類だけから結論しない。全像の被覆、異なる残余族との重複、対象側の全既約成分は別の未解決問題である。
+
 ## as4から再利用する結果
 
 `uedakazushi/as4/research/z_periodicity/papers/as4_z_periodicity_ja.tex` の本文blob SHA：
@@ -373,6 +390,17 @@ M. Matsuno, *Twisted algebras of geometric algebras*, [arXiv:2205.00723v1](https
 J. Vitória, *Equivalences for noncommutative projective spaces*, [arXiv:1001.4400v3](https://arxiv.org/pdf/1001.4400v3) (2011-03-14) の Introduction（PDF第1頁）、Theorem 2.5（第4–5頁）、Remark 2.6（第5頁）を2026-12-07に一次本文で確認した。仮定は標数零の代数閉体と非零の量子交換係数であり、一般パラメータ・根の一の除外はない。Theorem 2.5は、二つの量子多項式代数のgraded加群圏の同値、変数置換と対角係数比によるパラメータ変換、巡回 q-number の一致などの同値を述べる。Remark 2.6は三角積だけで十分であることを示し、固定した一頂点を含む三角積へも縮約する。出版情報を推測せず、引用キー `VitoriaQuantum` はこのarXiv版へ固定する。定理・証明の関連箇所を確認したが、同論文全体の独立監査は行っていない。
 
 `sections/quantum_indexed.tex:thm:quantum-indexed-all` と `cor:quantum-torus-normal-form` は、Sierraの付随Z代数との対応を介したこの既知結果の四変数具体化である。点対応の支持を0・1・2・4面に分ける本文の直接証明を保持し、族内判定自体の新規性は主張しない。固定した `check A(q)` の全gradedファイバーは量子族外の根も含むため別問題であり、全射影indexed自己同型群と移動自己同型の捩れた共役を用いて計算する。通常twistだけによる尽くし、群oid・stackの同値、全AS対象の被覆を族内定理から結論しない。今回の具体的な全ファイバー計算の新規性は未確定である。
+
+## 滑らかなSklyaninの分裂像と全ファイバー
+
+以下は2026-12-07に一次本文の指定箇所を確認した。体は標数零の代数閉体とする。
+
+- N. Iyudu and S. Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases*, J. Algebra 470 (2017), 379–419, DOI https://doi.org/10.1016/j.jalgebra.2016.08.023 。[arXiv:1601.00564v2](https://arxiv.org/pdf/1601.00564v2), Theorem 1.1（PDF第4頁）は全係数でのKoszul性と、少なくとも二係数が非零かつ三つの三乗が全て等しくない場合の多項式Hilbert級数を与える。Corollary 6.1（第21頁）は同じ領域のCalabi–Yau性を述べる。上の滑らかな開集合はこの正則域の部分であり、滑らかさを一般のAS正則性の必要条件とはしない。
+- A. Itaba and M. Matsuno, *Defining relations of 3-dimensional quadratic AS-regular algebras*, [arXiv:1806.04940v2](https://arxiv.org/pdf/1806.04940v2)。Theorem 2.8（PDF第5頁）はgeometric代数のgraded同型を射影点対応の共役で判定する。Theorem 4.12・Lemma 4.14（第17頁）は、flexを原点とする `Aut(P²,E)=E[3]⋊Aut(E,0)` と `e∉E[3]` を与える。Theorem 4.16（第18頁）の純平行移動の場合は `q=γ(p)`、`γ∈Aut(E,0)` であり、3等分点の追加はない。追加の3等分点を許すgraded Morita比較（Theorem 4.20）とは区別する。関係式はLemma 4.8、Hesse自己同型の行列はTheorem 4.6を確認した。全Type ECの表示がAS正則という主張ではなく、Remark 4.10の注意を保つ。
+- M. Matsuno, *A Complete Classification of 3-dimensional Quadratic AS-regular Algebras of Type EC*, Canad. Math. Bull. 64(1) (2021), 123–141, DOI https://doi.org/10.4153/S0008439520000302 。[出版社PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AAD58B46D3AA865D430F24A2852DF91F/S0008439520000302a.pdf/a-complete-classification-of-3-dimensional-quadratic-as-regular-algebras-of-type-ec.pdf), Lemma 2.14（128頁）、Table 1（134頁）、Lemmas 4.5–4.6（138頁）、Proposition 4.7（139–140頁）を確認した。`Γ_e={γ∈Aut(E,0):γ(e)=e}` は1、C2、C4だけで、C2は非零2等分点、C4はj=1728の特別な2等分点に現れる。j=0でもe∉E[3]のためC3/C6は現れない。射影graded自己同型群 `E[3]⋊Γ_e` と全GL3逆像を区別する。行列の持上げから得るHeisenberg中心拡大・有限群の共役計算は本文で直接行う。
+- L. Le Bruyn, S. P. Smith and M. Van den Bergh, *Central extensions of three dimensional Artin–Schelter regular algebras*, Math. Z. 222 (1996), 171–212, DOI https://doi.org/10.1007/PL00004532 。[著者公開の出版版PDF](https://sites.math.washington.edu/~smith/Research/Central-extns.pdf), Definition 3.1.1（180頁）の同値は商への写像を指定する。Theorem 3.1.3（181頁）が正則中央拡大の条件、Theorem 3.2.6（185–186頁）がgeneric Type Aの中央PBW拡大の5次元分類であり、generic仮定を全滑らかな域へ広げない。Proposition 4.3.3（197–198頁）とLemma 4.3.8（201頁）は `S[w]` の被約点支持を記述する。Proposition 4.2.5（193–194頁）とRemark 4.3.6（200頁）は非被約点グラフからの関係回収と、被約支持だけでは回収できないことを区別する。
+
+既存 `sections/regular_normal_linear.tex:cor:sklyanin-central-classification` と `sections/plane_cubic_point_graphs.tex` は、滑らかな商を固定した全中央PBW持上げと点グラフを扱う。今回の `thm:sklyanin-split-indexed` と `thm:sklyanin-split-graded-fibers` は分裂点 `check(S[w])` の全indexed同型と全graded表示を具体化する。被約支持 `E⊔{v}` からblock diagonalの必要性を得た後、十分性と全整数上の行列の定数性は実際の関係式から証明する。頂点の成分は長さ8の非被約完全交叉であり、点スキームを被約な曲線と一点の和と呼ばない。全gradedファイバーの9・6・6本の一次元トーラスへの分解、特殊値の共役、graded自己同型群までを、三次元の既知判定および中央PBW拡大の分類と分ける。有限群の商は同型類を記述し、群oidやstackの同値まで主張するものではない。今回の具体的全ファイバー結果の新規性は未確定である。
 
 ## 外部一次文献
 
@@ -497,7 +525,7 @@ D. Plaumann, B. Sturmfels, C. Vinzant, *Quartic curves and their bitangents*, Jo
 
 ## 三面一致の九係数表示に使う三生成基底
 
-Iyudu–Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases* の三生成Sklyanin代数のKoszul性とHilbert級数判定を使用する。三係数が非零で三乗が全て等しくない場合だけを適用し、左右の完全対合と例外の指数成長は[適用箇所](../sections/quantum_triple_face.tex)で直接証明した。今回のプロキシ環境では外部本文を再取得できなかった。
+Iyudu–Shkarin, *Three dimensional Sklyanin algebras and Gröbner bases* の三生成Sklyanin代数のKoszul性とHilbert級数判定を使用する。三係数が非零で三乗が全て等しくない場合だけを適用し、左右の完全対合と例外の指数成長は[適用箇所](../sections/quantum_triple_face.tex)で直接証明した。上記のarXiv:1601.00564v2のTheorem 1.1とCorollary 6.1を2026-12-07に再確認した。この確認を当該節の全証明の独立監査とはしない。
 
 ## 正則正規一次直線列と中心斉次化
 
