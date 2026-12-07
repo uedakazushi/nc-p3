@@ -13,12 +13,24 @@ def compute():
     smith = smith_normal_form(weights, domain=sp.ZZ)
     assert [abs(smith[i, i]) for i in range(3)] == [1, 1, 4]
 
+    full_weights = {
+        tuple(row) + (-sum(row),) for row in weights.tolist()
+    }
+    assert all(sum(row[i] for row in full_weights) == 0 for i in range(4))
+
     classes = word_classes()
     partition = {frozenset({0, 3}), frozenset({1, 2})}
     fixes = set()
     exchanges = set()
     for permutation in permutations(range(4)):
-        if {frozenset(permutation[i] for i in pair) for pair in partition} != partition:
+        preserves_partition = {
+            frozenset(permutation[i] for i in pair) for pair in partition
+        } == partition
+        permuted_weights = {
+            tuple(row[permutation.index(i)] for i in range(4)) for row in full_weights
+        }
+        assert (permuted_weights == full_weights) == preserves_partition
+        if not preserves_partition:
             continue
         mapping = {i: set() for i in range(6)}
         for word, label in classes.items():
@@ -43,12 +55,16 @@ def compute():
     for source, target in enumerate(cycle):
         shift[target, source] = 1
     assert clock * shift == -sp.I * shift * clock
+    for permutation in fixes | exchanges:
+        diagonal = [clock[permutation.index(i), permutation.index(i)] for i in range(4)]
+        normalized = tuple(entry / diagonal[3] for entry in diagonal)
+        assert normalized in {tuple((clock**i).diagonal()) for i in range(4)}
     basis = sp.Matrix.hstack(*(
         sp.Matrix(list(clock**i * shift**j)) for i, j in product(range(4), repeat=2)
     ))
     assert basis.rank() == 16
     assert sum((a*d - b*c) % 4 == 1 for a, b, c, d in product(range(4), repeat=4)) == 48
-    print("Pure-square generic stabilizer: projective C4 × C4; 48 normalizer classes.")
+    print("Pure-square generic stabilizer: projective C4 × C4; 48 normalizer classes; diagonal curve stabilizer of order 32.")
 
 
 if __name__ == "__main__":
