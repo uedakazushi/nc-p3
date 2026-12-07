@@ -23,7 +23,17 @@ def word_classes():
     return coefficients
 
 
+def check_balanced_support():
+    support = set(word_classes())
+    assert len(support) == 64
+    for position in range(4):
+        assert len({word[:position] + word[position+1:] for word in support}) == len(support)
+        assert [sum(word[position] == letter for word in support)
+                for letter in range(4)] == [16] * 4
+
+
 def compute():
+    check_balanced_support()
     h, d, e, p, q = sp.symbols("h d e p q")
     values = (h, d, e, 1, p, q)
     coefficients = {word: values[index] for word, index in word_classes().items()}
