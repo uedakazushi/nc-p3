@@ -37,7 +37,7 @@ def check_explicit_generators(coefficients):
             assert sp.expand(transformed[word, degree]) == expected
 
 
-def modular_representatives(prime, zeta):
+def modular_normalizer_lifts(prime, zeta):
     identity = np.eye(4, dtype=np.int64)
     root = zeta*zeta % prime
     fourier = np.array([[pow(root, j*k, prime) for k in range(4)] for j in range(4)])
@@ -60,6 +60,11 @@ def modular_representatives(prime, zeta):
                 representatives[image] = (name + word, lift @ matrix % prime)
                 queue.append(image)
     assert len(representatives) == 48
+    return representatives
+
+
+def modular_representatives(prime, zeta):
+    representatives = modular_normalizer_lifts(prime, zeta)
     return [
         representative for label, representative in representatives.items()
         if label < tuple(-entry % 4 for entry in label)
