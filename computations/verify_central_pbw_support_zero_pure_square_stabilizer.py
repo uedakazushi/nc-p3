@@ -64,6 +64,11 @@ def compute():
     ))
     assert basis.rank() == 16
     assert sum((a*d - b*c) % 4 == 1 for a, b, c, d in product(range(4), repeat=4)) == 48
+    reflection = sp.eye(4)
+    reflection.col_swap(1, 2)
+    assert reflection * clock * reflection == clock.inv()
+    assert reflection * shift * reflection == shift.inv()
+    assert 16 * 48 // 32 * 4**3 == 1536
     print("Pure-square generic stabilizer: projective C4 × C4; 48 normalizer classes; diagonal curve stabilizer of order 32.")
 
 
