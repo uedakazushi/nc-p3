@@ -1,0 +1,80 @@
+"""Check the generic quartic obstruction on the six dimension-six candidates."""
+
+import sympy as sp
+
+from verify_central_pbw_support_zero_cubic import blocks, schur_coefficient
+from verify_central_pbw_support_zero_obstructions import slice_data
+
+
+def compute():
+    cuts, linear, basis, _ = slice_data()
+    frame = sp.Matrix.hstack(*basis)
+    columns = list(linear.rref()[1])
+    rows = list(linear[:, columns].T.rref()[1])
+    solve = linear.extract(rows, columns).inv()
+    cokernel = sp.Matrix.hstack(*linear.T.nullspace()).T
+    x = sp.symbols("x0:21")
+
+    def normal_lift(residual):
+        result = sp.zeros(256, 1)
+        for column, entry in zip(columns, -solve * residual[rows, :]):
+            result[column] = sp.expand(entry)
+        assert (linear * result + residual).applyfunc(sp.expand).is_zero_matrix
+        return result
+
+    groups = [(1, 4, 9), (2, 5, 7), (3, 6, 8),
+              (14, 15, 19), (10, 11, 12), (17, 18, 20)]
+    normals = sp.Matrix([[0, 1, -2], [0, 1, 1], [0, 2, -1],
+                         [8, -1, 1], [8, 0, -1], [8, 1, 0]])
+    cases = [
+        (0, 5, 4, {0: 3*x[0]*x[1]**2*x[18]/2, 22: -3*x[0]*x[18]*x[9]**2/2}),
+        (0, 5, 18, {4: 3*x[0]*x[17]**2*x[4]/2, 11: -3*x[0]*x[20]**2*x[4]/2}),
+        (1, 3, 5, {4: -3*x[0]*x[15]*x[2]**2/2, 22: 3*x[0]*x[15]*x[7]**2/2}),
+        (1, 3, 15, {0: -3*x[0]*x[14]**2*x[5]/2, 11: 3*x[0]*x[19]**2*x[5]/2}),
+        (2, 4, 6, {11: -3*x[0]*x[11]*x[3]**2/4, 22: 3*x[0]*x[11]*x[8]**2/4}),
+        (2, 4, 11, {0: -3*x[0]*x[10]**2*x[6]/4, 4: 3*x[0]*x[12]**2*x[6]/4}),
+    ]
+    for first, second, omitted, expected in cases:
+        coefficients = sp.zeros(21, 1)
+        (line,) = normals[[first, second], :].nullspace()
+        for index, entry in zip((0, 13, 16), line):
+            coefficients[index] = x[0] * entry
+        for index in groups[first] + groups[second]:
+            if index != omitted:
+                coefficients[index] = x[index]
+        direction = frame * coefficients
+        first_blocks = [blocks(cut, direction) for cut in cuts]
+
+        def derivative(vector):
+            residuals = []
+            for cut, (left, _, right) in zip(cuts, first_blocks):
+                delta_left, _, delta_right = blocks(cut, vector)
+                inverse = cut["inverse"]
+                derivative = -left * inverse * delta_right - delta_left * inverse * right
+                residuals.append(sp.Matrix(list(derivative)))
+            return cokernel * sp.Matrix.vstack(*residuals)
+
+        jacobian = sp.Matrix.hstack(*(derivative(vector) for vector in basis))
+        pivot_columns = list(jacobian.rref()[1])
+        pivot_rows = list(jacobian[:, pivot_columns].T.rref()[1])
+        assert len(pivot_columns) == 15
+        inverse = jacobian.extract(pivot_rows, pivot_columns).inv()
+
+        lifts = [direction]
+        lifts.append(normal_lift(schur_coefficient(cuts, lifts, sp.expand)))
+        cubic = (cokernel * schur_coefficient(cuts, lifts, sp.expand)).applyfunc(sp.expand)
+        correction = (-inverse * cubic[pivot_rows, :]).applyfunc(sp.cancel)
+        assert all(sp.denom(entry).is_number for entry in correction)
+        assert (cubic + jacobian[:, pivot_columns] * correction).applyfunc(sp.cancel).is_zero_matrix
+        lifts[-1] += frame[:, pivot_columns] * correction
+        lifts.append(normal_lift(schur_coefficient(cuts, lifts, sp.expand)))
+
+        quartic = (cokernel * schur_coefficient(cuts, lifts, sp.expand)).applyfunc(sp.expand)
+        correction = (-inverse * quartic[pivot_rows, :]).applyfunc(sp.cancel)
+        obstruction = (quartic + jacobian[:, pivot_columns] * correction).applyfunc(sp.cancel)
+        assert {row: entry for row, entry in enumerate(obstruction) if entry} == expected
+    print("All six dimension-six generic directions lift through cubic but are obstructed at quartic order.")
+
+
+if __name__ == "__main__":
+    compute()
