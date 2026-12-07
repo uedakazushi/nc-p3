@@ -21,16 +21,17 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で支持数1の二つの残余三平面を扱う。
-`sections/central_pbw_components.tex` の `cor:central-pbw-support-one-residual-three-support` を入口とする。
-既知の形式枝は反転16、中央PBWの9/9、Ore4、h=0族4の五つである。
-h=0実族は独立62次元成分Nを与え、Nの基点での全完成は滑らかな一枝である。
-Ore成分とNの一般安定群次元は1と0で、相異なる成分である。
-未知形式枝・残余加群M5・冪零支持の接錐は V(q5,v,h) と V(q5,A,B) に入り、次元は3以下である。
-Nの形式・一般点AS、n=0またはsAB=0の全点ASは確定。
-Stafford S∞との一般点同型は検算済み、原典Theorem0.4は未確認。
-一様AS開への接続は研究ノートの条件付き記述を参照し、無条件の結果として使わない。
-支持数1の全形式環・低次元の隠れた枝・冪零構造、支持数0、全target被覆は未解決である。
+最初は `sklyanin-pbw-component-boundary` で支持数1の残る小次元境界を扱う。
+`sections/central_pbw_components.tex` の `thm:central-pbw-support-one-ore-nilpotent-model` を入口とする。
+既知形式枝は反転16、中央PBWの9/9、Ore4、h=0族4の五つである。
+Ore成分とh=0成分Nは別の62次元成分で基点で滑らか、一般安定群次元は1と0。
+未知枝があれば横断次元は2以下。残余加群M5の接錐支持はT30=V(q5,A,B)に入る。
+一般T30の全Rees完成は K[[u,D,A,B]]/(DA,DB,A²,B²)。冪零部分(A,B)は三乗零で、
+A,B,ABはK[[u]]上独立。元の形式横断も非被約で、冪零支持とM5の次元は正確に3である。
+次はこの模型をhv≠0で一様化し、h=0またはv=0に残る小境界を調べる。
+Nの形式・一般点AS、n=0またはsAB=0の全点AS、一般Stafford同型は確定。
+一様AS開はStafford原典Theorem0.4の未確認入力付き。支持数1の全形式環、特殊冪零構造、
+隠れた小枝、支持数0、全target被覆は未解決である。
 
 ## 並行する研究と次の段階
 

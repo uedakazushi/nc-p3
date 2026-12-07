@@ -4264,3 +4264,1021 @@ $\mathcal N$への作用写像は基点で微分が同型であり、
 交叉上の冪零構造を決定してはいない。
 全体のAS開近傍も、残る枝と冪零部分の認証とは別の課題として残す。
 \end{remark}
+
+\subsection{Ore枝へ接する三方向の被約局所環}
+
+$\Lambda=k[[z_0,\ldots,z_{18}]]$、$R=\Lambda/I$を支持数一の形式横断とし、
+これまでの記法
+\[
+ s=z_0,\quad h=z_{12},\quad A=z_5,\quad B=z_6,\quad
+ v=y=z_{11},\quad d=z_{18},\quad c_0=z_{15}
+\]
+を用いる。特に
+\[
+ T_5=V(\mathfrak q_5),\qquad
+ T_{30}=V(\mathfrak q_5,A,B),\qquad
+ \delta=d-4v
+\]
+とする。$T_{30}$の自由座標は$(s,h,v)$であり、
+これは既知のOre枝の接平面$V(\mathfrak q_4)$に含まれる。
+以下では、その一般点における被約部分を実際のOre枝と比較する。
+
+\begin{lemma}[同変な三次jetとOre枝の線型表示]
+\label{lem:central-pbw-support-one-equivariant-ore-linear}
+式\eqref{eq:central-pbw-support-one-H-weights}の残留トーラスに対し、
+その表の重みを持つ最小19座標を選び、同時に次の条件を満たせる。
+\begin{enumerate}
+ \item 形式方程式を$F=F_2+F_3+F_4+\cdots$と書くと、
+ $F_2$は既存の二次障害を与え、$F_3|_{T_5}=0$である。
+ \item $I$に属する$\mathbb G_{m,z}$の重み$4,-4$の二式$P_A,P_B$を選べて、
+ \begin{gather*}
+  (P_A)_2=(P_B)_2=0,\qquad
+  (P_A)_3|_{T_5}=(P_B)_3|_{T_5}=0,\\
+  (P_A)_4|_{T_5}=A^2hv,\qquad
+  (P_B)_4|_{T_5}=B^2hv
+ \end{gather*}
+ が成り立つ。ここで$(P)_j$は通常の全次数$j$の同次部分である。
+ \item 実際のOre四次元枝のイデアルは厳密に
+ \[
+ I_4=(\mathbf D,\mathbf C,c_0,A,B)=\mathfrak q_4
+ \]
+ となる。
+\end{enumerate}
+この選択は$A=B=0$を含む全$T_5$の明示三次jetから構成でき、
+$vA\ne0$または$vB\ne0$における法階数14の議論を必要としない。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:central-pbw-support-one-five-quartic-obstruction}の有限入力を直接用いる。
+\path{computations/verify_central_pbw_support_one_quartic_obstruction.py}が構成する
+二次・三次補正$w_2,w_3$は、全$T_5$の母数について残留トーラスの重みへ射影し、
+反射と対称化後の回転についても平均した多項式である。
+平均後にも$Lw_j+S_j=0$を全係数で確認している。
+従って、この三次jetの存在と同変性は$A=B=0$を含む多項式恒等式である。
+
+対角トーラスの作用に対して、二つのflatteningの七次小行列式は
+semi-invariantである。線型部分の像、核、法補空間を重み別に分け、
+独立な178本の消去式もそのように選べる。
+形式陰関数定理による解は一意なので、その消去はトーラス同変となる。
+軌道方向についても、Lie代数から軌道接空間への全射の安定補空間を選び、
+形式指数写像を使えば同変な積座標として分離できる。
+ここで軌道次元59は256次元のaffineテンソル空間での数であり、
+traceを射影正規化した後の軌道次元は58である。
+残る自由方向は19次元である。
+
+明示三次jetをこの積座標へ送ると、その19自由座標への射影は
+$T_5$の包含を一次部分とする同変な三次jetになる。
+$T_5$の安定な線型補空間を選び、この射影を19変数の
+一次部分が恒等である同変形式座標変更へ延長する。
+すると陰関数による持上げは明示jetと三次まで一致する。
+従って、その座標で$F_3|_{T_5}=0$となる。
+四次での持上げの差は$L$の像に移り、
+方程式の可逆行操作の非定数項は既に零である三次以下の値に掛かる。
+軌道を分離する基底変更についても同じことである。
+よって四次の$\operatorname{coker}L$値は、明示jetから計算したものと一致する。
+
+全19方向の二次障害像$U_2$を殺す定数行結合を取ると、
+命題\ref{prop:central-pbw-support-one-five-quartic-obstruction}の計算から
+$T_5$上の四次値として$A^2hv$と$B^2hv$を個別に取れる。
+それぞれの全形式級数から$\mathbb G_{m,z}$の重み$4,-4$の成分を抽出する。
+閉じたトーラス安定イデアルはこの抽出で保たれ、
+二次部分の零、三次部分の$T_5$上の零、および指定した四次値も保たれる。
+これが$P_A,P_B$を与える。
+以上は明示jetの直接利用であり、
+一般点での任意補正に関する不変性を$A=B=0$へ延長したものではない。
+
+最後にOre枝を考える。
+命題\ref{prop:central-pbw-support-one-ore-four-family}の実母数
+$(a+1,b-1,s_{\mathrm O},h_{\mathrm O})$の重みは、
+第一トーラスについて$(0,0,2,1)$、第二トーラスについて全て0である。
+その正規化traceの表示から母数作用との厳密な同変性が分かるため、
+形式横断への射も同変に取れる。
+式\eqref{eq:central-pbw-support-one-H-weights}によれば、
+$(s,h,y,d)$以外の十五座標は、第二トーラスの重みが非零であるか、
+第二の重みが0で第一の重みが負である。
+Ore係数環にはそのような重みの元がないので、十五座標の像は全て零である。
+一方、$(s,h,y,d)$に関する微分は階数4である。
+形式逆関数定理により像はこの四変数平面全体となり、$I_4=\mathfrak q_4$を得る。
+\end{proof}
+
+\begin{proposition}[Ore接触三平面の一般点におけるRees局所環]
+\label{prop:central-pbw-support-one-ore-contact-three}
+前補題の座標を用い、
+\[
+ C=R[\mathfrak m_RT,T^{-1}],\qquad \varepsilon=T^{-1},\qquad
+ C_4=R_4[\mathfrak m_{R_4}T,T^{-1}],\qquad R_4=\Lambda/I_4
+\]
+と置く。$T_{30}$の一般点に対応する$C,C_4$の素イデアルを
+$\mathfrak Q,\mathfrak Q_4$とし、
+\[
+ \mathcal C=\widehat{C_{\mathfrak Q}},\qquad
+ \mathcal C_4=\widehat{(C_4)_{\mathfrak Q_4}},\qquad
+ \mathbb K=k(s,h,v)
+\]
+とする。このとき自然な全射$\mathcal C\to\mathcal C_4$について
+\begin{equation}\label{eq:central-pbw-support-one-ore-contact-three-ring}
+ \mathcal C_{\mathrm{red}}\cong\mathcal C_4
+ \cong\mathbb K[[\varepsilon,\delta]],\qquad
+ \sqrt{0}_{\mathcal C}=(A,B),\qquad (A,B)^3=0
+\end{equation}
+が成り立つ。以下の$A,B,\delta$はRees比座標の像を表す。
+完備化前にも$(C_{\mathfrak Q})_{\mathrm{red}}\cong(C_4)_{\mathfrak Q_4}$である。
+
+さらに特殊ファイバーには全射
+\begin{equation}\label{eq:central-pbw-support-one-ore-contact-three-special}
+ \mathbb K[[\delta,A,B]]/(\delta A,\delta B,A^2,B^2)
+ \twoheadrightarrow\mathcal C/\varepsilon\mathcal C
+\end{equation}
+があり、$A=B=0$による商は$\mathbb K[[\delta]]$である。
+その冪零部分は$\delta$により殺され、$A,B,AB$の像で張られるので、
+$\mathbb K$上の次元は高々3である。
+\end{proposition}
+\begin{proof}
+$Z_i=z_iT$と書く。$T_{30}$の一般点での剰余体は$k(s,h,v)$である。
+自由三座標の持上げ$Z_s,Z_h,Z_v$の非零多項式は剰余でも非零なので単元となり、
+これらの持上げは$\mathbb K$を係数体として与える。
+第二トーラスはこの係数体と$\varepsilon$を固定する。
+
+\[
+ \begin{split}
+ \mathbf D&=(z_1,z_2,z_3,z_4,z_{13},z_{14}),\\
+ \mathbf C&=(z_7,z_8,z_9,z_{10},z_{16},z_{17}),\qquad
+ N=(\mathbf D,\mathbf C,c_0)
+ \end{split}
+\]
+と置く。以下ではこれらの文字も比座標を表す。
+正則な周囲$\Lambda$のReesチャートを一般点で完備化すると
+\[
+ P=\mathbb K[[\varepsilon,\delta,A,B,N]]
+\]
+を得る。実際、$z_i=\varepsilon Z_i$なので、各有限商では元の形式級数を
+$\varepsilon$の次数で截断した多項式として書ける。
+三自由比座標を係数に取り、残る座標と$\varepsilon$について逆極限を取れば上の表示となる。
+$\mathcal C$は$P$の商である。
+
+形式方程式$F=F_2+F_3+\cdots$に$z_i=\varepsilon Z_i$を代入し、
+$\varepsilon^2$で割ると
+\begin{equation}\label{eq:central-pbw-support-one-ore-contact-rees-equations}
+ F_2(Z)+\varepsilon F_3(Z)+\varepsilon^2F_4(Z)+\cdots=0
+\end{equation}
+となる。級数は完成の位相で収束する。
+$\varepsilon$はLaurent環内の次数移動なので、元のRees環で非零因子である。
+Noether環の完備化の平坦性により$\mathcal C$でも非零因子であり
+\cite[Tag 00MB]{StacksCompletionExcellent}、上の除去は正当である。
+
+二次部分が
+\[
+ d\mathbf D,\qquad(d+8v)\mathbf C,\qquad vc_0
+\]
+となる十三式を重み別に選ぶ。
+その$N$方向のJacobianは$\delta=0$で
+\[
+ (4v)^6(12v)^6v=4^6 12^6v^{13}\ne0
+\]
+となる。従って十三変数を形式陰関数定理で同変に消去でき、
+$\mathcal C$は$\mathbb K[[\varepsilon,\delta,A,B]]$の商として表示される。
+$\varepsilon=0$では法変数の解が零であり、
+さらに$F_3|_{T_5}=0$なので三次部分は$(\delta,N)$に属する。
+式\eqref{eq:central-pbw-support-one-ore-contact-rees-equations}を順に解けば
+\begin{equation}\label{eq:central-pbw-support-one-ore-contact-normal-order}
+ N\in(\varepsilon\delta,\varepsilon^2)
+\end{equation}
+を得る。
+
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}からOre枝は厳密に$N=A=B=0$である。
+陰関数の一意性により$N(\varepsilon,\delta,0,0)=0$となり、
+全方程式はこのOre像で消える。
+従って$A=B=0$とした後に$\varepsilon,\delta$への追加の関係はなく、
+\begin{equation}\label{eq:central-pbw-support-one-ore-contact-quotient}
+ \mathcal C/(A,B)=\mathcal C_4=\mathbb K[[\varepsilon,\delta]]
+\end{equation}
+である。
+
+ここから全高次式を重みで制限する。
+消去後の第二トーラスの重みは$A:2$, $B:-2$であり、
+$\varepsilon,\delta$と$\mathbb K$は重み0である。
+従って重み2の形式級数は$A$の倍数、重み4なら$A^2$の倍数であり、
+重み零の級数は$\mathbb K[[\varepsilon,\delta,AB]]$に属する。
+この因子化は、商を取る前の形式冪級数環で行う。
+
+二次部分が$(d-4v)A=\delta A$となる式を選び、その重み2の成分を取る。
+十三変数消去後の式と、前補題の$P_A$を
+式\eqref{eq:central-pbw-support-one-ore-contact-rees-equations}と同様に移した式は
+\[
+ f_A=A(\delta U+\varepsilon^2C_A),\qquad
+ p_A=A^2\{\varepsilon\delta D_A+
+                   \varepsilon^2(hv+\varepsilon E_A)\},
+ \qquad U=1+\varepsilon U_1
+\]
+と書ける。係数は全て重み零の形式級数である。
+第一式では$F_3|_{T_5}=0$と
+式\eqref{eq:central-pbw-support-one-ore-contact-normal-order}を使った。
+第二式では$(P_A)_2=0$が全19変数で成り立つことを使う。
+その三次部分は$(\delta,N)$に属するので、代入後には
+$\varepsilon\delta$または$\varepsilon^3$の倍数となる。
+四次部分の$T_5$上の値は$A^2hv$であり、
+そこからの差は$(\delta,N)$に属する。
+従って表示した形になる。
+
+$U$は単元なので、元の形式イデアルの中で
+\[
+ p_A-\frac{\varepsilon A D_A}{U}f_A
+ =\varepsilon^2A^2
+   \left(hv+\varepsilon E_A-\frac{\varepsilon D_AC_A}{U}\right)
+\]
+と計算できる。括弧内は$hv\in\mathbb K^\times$を定数項に持つ単元である。
+$\varepsilon$の非零因子性により、$\mathcal C$内で$A^2=0$を得る。
+$B$と$P_B$を用いて同じ議論を行うと$B^2=0$となる。
+ここでは$A,B,\delta$を商環内で除していない。
+
+これで$(A,B)^3=0$である。
+式\eqref{eq:central-pbw-support-one-ore-contact-quotient}の商は被約なので、
+$(A,B)$は正確に$\mathcal C$の冪零根基となり、
+式\eqref{eq:central-pbw-support-one-ore-contact-three-ring}を得る。
+完備化前の全射$C_{\mathfrak Q}\to(C_4)_{\mathfrak Q_4}$の核を$J$とすると、
+その完成は$(A,B)$であり、$J^3$の完成は零である。
+忠実平坦性から$J^3=0$となる。
+また$(C_4)_{\mathfrak Q_4}$は、その完成が正則な整域であるから被約であり、
+$J$が完備化前でも冪零根基である。これで被約局所環の同型も従う。
+
+最後に$\varepsilon=0$とすると、$f_A,f_B$から$\delta A=\delta B=0$を得る。
+既に得た$A^2=B^2=0$と合わせて
+式\eqref{eq:central-pbw-support-one-ore-contact-three-special}の全射を得る。
+その冪零根基は$(A,B)$であり、商は$\mathbb K[[\delta]]$である。
+根基は$\delta$で殺され、その全ての元が$A,B,AB$の
+$\mathbb K$線型結合となるため、指定した次元上界が成り立つ。
+\end{proof}
+
+\begin{corollary}[未知の三次元枝に残る接錐]
+\label{cor:central-pbw-support-one-unknown-three-ci-cone}
+五つの認証済み形式枝以外に三次元の形式既約成分が存在するなら、
+その被約接錐の支持は
+\[
+ T_{\mathrm{CI}}=V(\mathfrak q_5,v,h)
+\]
+である。
+この主張は、接錐のスキーム構造を決定するものでも、
+$T_{\mathrm{CI}}$に対応する未知枝の存在を主張するものでもない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:central-pbw-support-one-residual-three-support}と
+補題\ref{lem:good-filtration-cone-support}により、
+未知枝の接錐は$T_{\mathrm{CI}}\cup T_{30}$に含まれる。
+その枝は三次元完備局所整域であるから、
+補題\ref{lem:complete-domain-pure-tangent-cone}により接錐は純三次元である。
+従って被約接錐の各既約成分は、この二つの三平面のいずれかである。
+
+もし$T_{30}$が現れれば、その一般点の逆像でRees環を局所化したとき、
+この未知枝に由来する極小素も残る。
+命題\ref{prop:central-pbw-support-one-ore-contact-three}によれば、
+その被約局所環は既知のOre枝だけなので矛盾する。
+従って残る被約支持は$T_{\mathrm{CI}}$のみである。
+\end{proof}
+
+\paragraph{主張の限界。}
+一般$T_{30}$で$A^2=B^2=0$を証明したが、$A=B=0$や$AB=0$は証明していない。
+従って残余加群$M_5$や冪零部分の支持を$T_{30}$から除くことはできない。
+ここで得たのは、一般$T_{30}$に接する別の被約枝の除外と、
+その局所的な冪零部分に対する三乗零および特殊ファイバーの次元上界である。
+
+\subsection{完全交叉側へ接する三方向の局所比較}
+
+支持数一の最小形式横断$R=\Lambda/I$と、実際の反転枝$I_B$、
+新しい四次元枝$I_H$を用いる。
+従来の記法で
+\[
+ T_{\mathrm{CI}}=V(\mathfrak q_5,v,h),\qquad
+ T_{30}=V(\mathfrak q_5,A,B)
+\]
+と書く。第一の三平面の自由座標は$(s,A,B)$である。
+この節では、$A\ne0$または$B\ne0$の部分でRees局所環を
+二つの実際の枝の交叉として決定する。
+
+\begin{lemma}[回転と両立する最小表示と新枝]
+\label{lem:central-pbw-support-one-ci-gamma}
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}の最小座標を、
+対称化後の回転$\Gamma$にも同変に選べる。
+六つの座標$(h,b_1,b_2,c_0,c_1,c_2)$は奇、残る十三座標は偶である。
+$F_3|_{T_5}=0$とprimitive四次値を保ったまま、
+二次部分が$A(d-4y)$および$Q$の式を偶に、
+primitive式$P_A$を奇に選べる。
+ここで
+\[
+ Q=2hc_0-b_1c_2+b_2c_1,\qquad
+ (P_A)_2=0,\quad (P_A)_3|_{T_5}=0,\quad
+ (P_A)_4|_{T_5}=A^2hy.
+\]
+新しい実族の形式像は$\Gamma$により点ごとに固定される。
+特に、この同変座標において$h\in I_H$である。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:central-pbw-support-one-five-quartic-obstruction}の
+明示二次・三次補正は、残留トーラスだけでなく回転についても平均され、
+全$T_5$上の持上げ恒等式を満たしている。
+前掲補題の構成における線型補空間、軌道方向の分離、
+三次jetからの一次部分が恒等な座標変更を、
+有限群$\langle\Gamma\rangle$にも不変に選べる。
+標数零であり、この群と残留トーラスの作用は可換するため、
+同変な補空間と持上げを同時に選べる。
+従って回転の表の線型作用と$F_3|_{T_5}=0$は両立する。
+この議論は全$T_5$の明示jetに基づき、法階数14の開部分を
+$y=0$へ延長する議論ではない。
+
+必要な形式方程式を回転の固有成分へ射影すれば、
+二次部分の$A(d-4y)$と$Q$は偶、primitive四次値$A^2hy$は奇なので、
+表示した低次部分を保ったまま所望の偶奇性を得る。
+閉じた安定イデアル内でのこの射影は、各有限jetでの群平均の逆極限として行える。
+
+実族の固定性では二つの対称化の違いを保持する。
+$\gamma_a=I\otimes a\otimes I\otimes a$とし、
+\[
+ f=\operatorname{diag}(-1,-1,-1,1),\quad
+ g=\operatorname{diag}(-1,1,1,1),\quad
+ \eta=fg=\operatorname{diag}(1,-1,-1,1)
+\]
+と置く。既定の回転は$\Gamma=\gamma_f^{-1}\rho\gamma_f$であり、
+新族のrawテンソルは$w=-\gamma_g\Omega$である。
+$\Omega$の全ての語で$x_1,x_2$の総出現数は偶数なので
+$\eta^{\otimes4}\Omega=\Omega$である。
+$\rho\Omega=\Omega$と
+$\rho\gamma_\eta=\eta^{\otimes4}\gamma_\eta\rho$から、
+$\rho(\gamma_\eta\Omega)=\gamma_\eta\Omega$となる。
+$\gamma_f\gamma_g=\gamma_\eta$を使えば$\Gamma w=w$が従う。
+同変な形式横断への射影もこの固定性を保つ。
+従って新族上で全ての奇座標が零となる。
+用いた座標変更の一次部分は恒等なので、既に得た$I_B,I_H$の全初期イデアルも変わらない。
+一般母数で$g$がgraded自己同型であることは、この証明には必要ない。
+\end{proof}
+
+\begin{proposition}[CI接触三平面上の二枝のRees局所環]
+\label{prop:central-pbw-support-one-ci-contact-rees}
+$C=R[\mathfrak m_RT,T^{-1}]$とし、
+$C_B,C_H$を実枝$R_B=\Lambda/I_B$、$R_H=\Lambda/I_H$の拡大Rees環とする。
+$T_{\mathrm{CI}}\cap D(A)$および$T_{\mathrm{CI}}\cap D(B)$の各点では、
+自然な射
+\[
+ C\longrightarrow C_B\oplus C_H
+\]
+の対応する局所環での核は零である。
+この局所環は被約で、その成分は既知の二枝から来るものに限る。
+
+より具体的には、$A$を可逆とし
+$L=k[s,A,B,A^{-1}]$と置いた一様な完備表示で、
+二つの実イデアルを
+\[
+ J_B=(Y,G_Q),\qquad J_H=(h,H_1,\ldots,H_{13})
+\]
+と書ける。全体のイデアル$J$は
+\begin{equation}\label{eq:central-pbw-support-one-ci-contact-intersection}
+ J=J_B\cap J_H=(G_Q)+Y(h,H_1,\ldots,H_{13})
+\end{equation}
+に等しい。
+これはこのRees局所表示の等式であり、元の19変数形式環全体を同定する主張ではない。
+\end{proposition}
+\begin{proof}\leavevmode\par
+\paragraph{一様な周囲と二式の保持。}
+前補題の座標を用い、以下では$z_iT$を同じ文字で書く。
+$u=T^{-1}$、$n_d=d-4y$とし、自由三座標$s,A,B$を係数とする。
+命題\ref{prop:central-pbw-support-one-contact-four-rees}と同じ
+$z_i=uZ_i$による有限商の表示から、
+周囲のRees環を$A$で局所化し
+$(u,y,h,\mathbf D,\mathbf C,c_0,n_d)$に沿って完備化すると
+\[
+ L[[u,y,h,\mathbf D,\mathbf C,c_0,n_d]]
+\]
+を得る。
+$C,C_B,C_H$にも同じ操作を行う。
+これら全てで$u$は非零因子であり、
+Noether環の完備化の平坦性によってこの性質を保持する。
+
+実際の形式方程式を
+$G=u^{-2}F(uZ)=F_2+uF_3+u^2F_4+\cdots$へ移す。
+二次部分が$An_d$である偶の一式を使い、
+単元$A$によって$n_d$だけを陰関数消去する。
+残る正則環は
+\[
+ E=L[[u,y,h,\mathbf D,\mathbf C,c_0]].
+\]
+$Q$の行は消去せず、実際の偶の方程式$G_Q$として保持する。
+$G_Q\bmod u=Q$である。
+残る十三式を、二次部分が
+$dD_i,(d+8y)C_j,yc_0$となるよう選び、その像を$G_i$と書く。
+$u=0$では$n_d=0$なので、これらの像は
+$y\ell_i$、$\ell_i=(4D_i,12C_j,c_0)$である。
+
+\paragraph{反転枝の実核とKoszul syzygy。}
+$E$から反転枝のRees完成への核を$J_B$とする。
+反転枝の全初期イデアルは$(y,d,Q)$であり、
+いまの消去後の特殊ファイバーの核は$(y,Q)$となる。
+反転枝で$u$が非零因子であることから$\operatorname{Tor}_1$は零で、
+\[
+ J_B/uJ_B=(y,Q)
+\]
+が成立する。
+$y$を持ち上げる元を回転について平均し、偶な$Y$を
+$Y\bmod u=y$となるよう選ぶ。
+既に$G_Q\in J_B$なので、Nakayama補題から$J_B=(Y,G_Q)$を得る。
+ここでは$u$が完備環$E$のJacobson根基に入ることを使う。
+
+各式について
+\[
+ G_i=YH_i+G_QC_i
+\]
+と書き、$H_i,C_i$を$G_i$と同じ回転固有成分に取る。
+添字0で$u=0$への還元を表すと、
+\[
+ y(H_{i,0}-\ell_i)+QC_{i,0}=0.
+\]
+$E/uE$で$(y,Q)$は正則列である。
+従ってそのKoszul syzygyから、ある$a_i$について
+\[
+ H_{i,0}-\ell_i=Qa_i,\qquad C_{i,0}=-ya_i
+\]
+となる。
+$a_i$を同じ固有成分で持ち上げ、
+$H_i\leftarrow H_i-G_Qa_i$、
+$C_i\leftarrow C_i+Ya_i$と置き直す。
+元の恒等式と偶奇性は保たれ、
+\begin{equation}\label{eq:central-pbw-support-one-ci-contact-lifts}
+ H_i\bmod u=\ell_i,\qquad C_i\in uE
+\end{equation}
+を同時に得る。
+primitive奇式$G_\pi=u^{-2}P_A(uZ)$の
+$G_\pi=Yq_\pi+G_QC_\pi$にも同じ調整を施す。
+その特殊ファイバーは零なので、$\ell_i=0$の場合のsyzygyを使えば
+\[
+ q_\pi\in uE,\qquad C_\pi\in uE
+\]
+とでき、両方を奇に保てる。
+
+\paragraph{補助商内での次数評価。}
+十三個の$H_i$を零とする補助商は、対角Jacobian
+$(4,\ldots,4,12,\ldots,12,1)$が可逆なので
+\[
+ T=E/(H_1,\ldots,H_{13})\cong L[[u,y,h]]
+\]
+となる。この陰関数消去は同変であり、$T$では$h$だけが奇である。
+ここでも補助商の式を実Rees環へ課してはいない。
+
+十四法変数$N=(\mathbf D,\mathbf C,c_0,n_d)$の像は$u=0$で零である。
+従ってまず$N\in uT$、$G_Q\in uT$を得る。
+式\eqref{eq:central-pbw-support-one-ci-contact-lifts}から、補助商では
+$G_i=G_QC_i\in u^2T$である。
+消去済みの$An_d$の行と合わせた十四原式の$u$一次係数は零になる。
+その$T_5$上の法Jacobianの行列式は
+\[
+ A(4y)^6(12y)^6y.
+\]
+$y$を反転すればこれは単元で、$F_3|_{T_5}=0$により$N$の$u$一次係数は零となる。
+各係数環$L[[y,h]]\to L[[y,h]][y^{-1}]$は単射なので、
+この係数の零を戻せる。よって$N\in u^2T$である。
+この後に初めて、$Q$の形と$F_3|_{T_5}=0$から
+$G_Q\in u^2T$と結論する。
+従って$G_QC_\pi\in u^3T$となり、次数評価は循環していない。
+
+primitive式の二次部分は全変数で零であり、
+三次部分は$T_5$上で零、四次部分はそこで$A^2hy$である。
+$N\in u^2T$を代入すると
+\[
+ G_\pi=u^2A^2hy+O(u^3).
+\]
+$G_QC_\pi\in u^3T$と$Y\bmod u=y$から、
+$Yq_\pi$の係数比較により
+\[
+ q_\pi=u^2A^2h+O(u^3)
+\]
+を得る。
+この比較では$y$が$L[[y,h]]$の非零因子であることを使う。
+$q_\pi$は奇であり、補助商で唯一の奇変数は$h$なので、
+\[
+ q_\pi=u^2hV,\qquad V\equiv A^2\pmod u
+\]
+と書ける。$A$を可逆としているため$V$は単元である。
+
+\paragraph{元のイデアルへの帰還と新枝の実核。}
+前の等式を$E$へ持ち上げ、ある$a_i\in E$を使って
+$q_\pi-u^2hV=\sum a_iH_i$と書く。
+$Y$を掛けると
+\[
+ u^2hYV
+ =G_\pi-\sum a_iG_i+
+   G_Q\left(\sum a_iC_i-C_\pi\right)
+\]
+となり、右辺は実際の全体イデアル$J$に属する。
+実Rees環で$u$は非零因子、$V$は単元なので、$Yh\in J$を得る。
+
+次に$E$から新枝のRees完成への核を$J_H$とする。
+前補題の固定性から$h\in J_H$である。
+新枝の全初期イデアルは$\mathfrak q_H$なので、
+この完成を$u$で割った環は$L[[y]]$である。
+$Y\bmod u=y$はそこで非零因子であり、
+$u$の非零因子性と$u$進分離性により$Y$も新枝上で非零因子となる。
+$G_i,G_Q\in J_H$と$G_i=YH_i+G_QC_i$から、$H_i\in J_H$を得る。
+特殊ファイバーの核は$(h,\mathbf D,\mathbf C,c_0)$である。
+新枝の$u$非零因子性による$\operatorname{Tor}_1$消滅と
+式\eqref{eq:central-pbw-support-one-ci-contact-lifts}を使えば、
+Nakayama補題により
+\[
+ J_H=(h,H_1,\ldots,H_{13}),\qquad
+ E/J_H\cong L[[u,y]]
+\]
+となる。
+
+既に$G_Q\in J_H$で、$Y$は$E/J_H$の非零因子であるから、
+\[
+ (Y,G_Q)\cap J_H=(G_Q)+YJ_H
+\]
+が成立する。
+実際、左辺の元を$Ya+G_Qb$と書けば$Ya\in J_H$なので$a\in J_H$である。
+全体のイデアル$J$は$G_Q,G_i,Yh$を含むため右辺を含み、
+他方二つの実枝上で消えるから左辺に含まれる。
+これで式\eqref{eq:central-pbw-support-one-ci-contact-intersection}を得る。
+
+\paragraph{被約性と完成中心の各点への降下。}
+新枝の完成$L[[u,y]]$は整域である。
+反転枝の完成を$u$で割った環は
+$L[[h,\mathbf D,\mathbf C,c_0]]/(Q)$である。
+$Q$は$k$係数の階数6の二次式で、$k$上の多項式商は整域である。
+$L$は独立な三変数の多項式環の局所化なので、
+$L[h,\mathbf D,\mathbf C,c_0]/(Q)$も整域となる。
+これは変数次数に関する上の形式級数商の随伴次数環だから、
+分離性から形式級数商自体も整域である。
+$u$の非零因子性と$u$進分離性から、反転枝の完成自体も整域となる。
+従って上の交叉で定まる全体の完成は被約である。
+
+非局所完備化が全域に忠実平坦であるとは仮定しない。
+元のRees環から二つの枝への直和写像の核は有限生成加群であり、
+今回の完成では零となった。
+完成中心$T_{\mathrm{CI}}\cap D(A)$の各点で局所化し、
+局所完備化の忠実平坦性またはNakayama補題によって核を零へ戻せる。
+各枝の局所環の被約性も完成から降りるので、
+全体のRees局所環は被約な二枝の局所環の直和へ単射となる。
+$B$を可逆とする部分では$A$を$B$に、
+$A^2hy$を$B^2hy$に替え、同じ証明を適用できる。
+\end{proof}
+
+\begin{corollary}[残余支持と未知枝の二次元上界]
+\label{cor:central-pbw-support-one-unknown-branches-two}
+五つの認証済み形式枝に対する残余加群$M_5$について
+\[
+ \operatorname{Supp}\operatorname{gr}M_5
+ \subseteq T_{30}=V(\mathfrak q_5,A,B).
+\]
+認証済みの五枝以外の形式既約成分があれば、その次元は高々2である。
+一方、$M_5$と全体の冪零部分についての次元上界は3のままであり、
+これらの消滅を主張しない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:central-pbw-support-one-residual-three-support}の支持は
+$T_{\mathrm{CI}}\cup T_{30}$に入る。
+$M_5$は二つの枝$I_B,I_H$への写像の核に含まれるため、
+前命題により$T_{\mathrm{CI}}\cap(D(A)\cup D(B))$では
+そのRees加群も随伴次数加群も零となる。
+残る$T_{\mathrm{CI}}\cap V(A,B)$は$T_{30}$に含まれるので、表示した包含を得る。
+
+未知の極小素に対応する通常の接錐も、
+良いfiltrationの支持補題から$T_{30}$に含まれる。
+もしその枝が三次元なら、完備局所整域の接錐の純次元性から
+被約接錐の支持は$T_{30}$そのものである。
+しかし命題\ref{prop:central-pbw-support-one-ore-contact-three}は、
+この三平面の一般点に来る被約枝が既知のOre枝だけであることを証明している。
+従って未知の三次元枝は存在せず、次元は高々2である。
+$T_{30}$に残る冪零部分は同命題でも除いていないため、
+加群および冪零支持の上界を2へ下げることはしない。
+\end{proof}
+
+\subsection{Ore共鳴上の二つの平方零母数}
+
+命題\ref{prop:central-pbw-support-one-ore-four-family}の実際のtraceを
+$w_{\mathrm O}(a,b,s,h)$と書く。
+四文字の順序は$(u,x,y,t)$であり、第二トーラスの重みは$(0,1,-1,0)$である。
+以下では全19変数の高次Schur展開を行わず、重み$\pm2$の各28語と、
+重み0の70語だけを用いる。
+
+\begin{proposition}[Ore族上の相対Jacobian]
+\label{prop:central-pbw-support-one-ore-relative-jacobian}
+重み$\pm2$の28語から四つの軌道方向を除くと、
+二つの隣接rank条件の微分は$24\times24$行列$J_+,J_-$で与えられる。
+下の基底規約で
+\[
+ \Delta=(a^4-1)(b^4-1)((ab)^4-1),\qquad
+ \mu_+=\frac{ab^3-1}{a^2b^4},\qquad
+ \mu_-=-\frac{ab^3-1}{a^3b^3}
+\]
+と置くと、
+\begin{equation}\label{eq:central-pbw-support-one-ore-relative-determinants}
+ \det J_+=-\mu_+\frac{\Delta}{a^8},\qquad
+ \det J_-=-\mu_-\frac{\Delta}{b^8}
+\end{equation}
+である。$\mu_\pm$は軌道方向を除く際の四次小行列式であり、
+基点$(a,b)=(-1,1)$で可逆である。
+従って基点の近傍における支持式は
+$(a+1)(b-1)(ab+1)$である。
+
+共鳴$ab=-1$の一般点では両行列の階数は23であり、
+各重みで軌道を法とする接方向が一つずつ残る。
+実際、$b=-1/a$の下で23次小行列式として、それぞれ
+\[
+ \frac{(a^2-1)^2(a^2+1)^3}{a^{12}},\qquad
+ a^2(a^2-1)^2(a^2+1)^3
+\]
+を取れる。
+\end{proposition}
+\begin{proof}
+語は$u<x<y<t$の辞書式順に並べる。
+二つのflatteningで行・列の六語
+\[
+ \mathcal I=(ux,uy,ut,xy,xt,yt)
+\]
+を取り、その小行列を$H=M_{\mathcal I,\mathcal I}$とする。
+両方とも$\det H=-1/(a^2b^2)$である。
+$E_{\mathcal I},E_{\mathcal I^c}$を対応する座標選択行列とし、
+\[
+ U=E_{\mathcal I^c}-M_{\mathcal I^c,\mathcal I}H^{-1}E_{\mathcal I},\qquad
+ V=E_{\mathcal I^c}^{\mathsf T}
+       -E_{\mathcal I}^{\mathsf T}H^{-1}M_{\mathcal I,\mathcal I^c}
+\]
+と置く。Schur微分は$\dot M\mapsto U\dot M V$である。
+重み$\pm2$では各cutに非零の可能性を持つ行が12本ずつあり、計24本となる。
+
+重み2の四軌道列は、各テンソル因子で$y$を$x$へ置く微分である。
+その四列に関する座標$(uxxt,uxtx,utxx,xuxt)$の小行列式が$\mu_+$となる。
+重み$-2$では$x$を$y$へ置き、座標$(uyyt,uyty,utyy,yuyt)$を使うと$\mu_-$となる。
+これら四座標を零にする補空間を選び、残る24語を辞書式順に並べる。
+これが$J_\pm$の列規約である。行は第一区切り、第二区切りの順とし、
+各cutの$U\dot M V$の成分を行添字、列添字の順に並べる。
+
+この明示行列の行列式を展開すると
+式\eqref{eq:central-pbw-support-one-ore-relative-determinants}を得る。
+$b=-1/a$を代入し、列$0,\ldots,22$と、
+$J_+$では行$0,\ldots,23$から19を除いたもの、
+$J_-$では17を除いたものを取ると、表示した23次小行列式になる。
+全添字は0から始める。
+これで一般共鳴点の階数23が分かる。
+基点近傍では、表示した三因子以外の分子因子、分母、および$\mu_\pm$は単元である。
+従って支持因子を関数体への局所化で捨てることなく、指定した三因子を得る。
+\end{proof}
+
+\begin{proposition}[実際の平方零二母数族]
+\label{prop:central-pbw-support-one-ore-nil-family}
+$c=a+1$とし、
+\[
+ S=k[[c,s,h]][\alpha,\beta]/(\alpha^2,\beta^2)
+\]
+と置く。次の明示構成による有限Frobenius形式族が存在する。
+\begin{equation}\label{eq:central-pbw-support-one-ore-nil-tensor}
+ w=w_{\mathrm O}(a,-1/a,s,h)
+       +\alpha V_+(a,s,h)+\beta V_-(a,s,h)
+       +\alpha\beta V_{+-}(a,s,h).
+\end{equation}
+全係数の分母は$a^3(a^2+1)^2$で払えるので、この族は基点で定義される。
+形式横断への射は閉埋込みであり、連続な局所全射
+\begin{equation}\label{eq:central-pbw-support-one-ore-nil-quotient}
+ R\twoheadrightarrow S
+\end{equation}
+を与える。横断微分は
+\[
+ \partial_c\longmapsto-\frac13(\partial_y+4\partial_d),\qquad
+ \partial_s\longmapsto\partial_{z_0},\qquad
+ \partial_h\longmapsto\partial_{z_{12}},\qquad
+ \partial_\alpha\longmapsto-\partial_{z_5},\qquad
+ \partial_\beta\longmapsto-\partial_{z_6}
+\]
+であり、五方向は独立である。
+残留トーラスについて$c,s,h,\alpha,\beta$の重みは、それぞれ
+$(0,0),(2,0),(1,0),(-1,2),(-1,-2)$である。
+\end{proposition}
+\begin{proof}
+以下の構成は有理関数体$k(a,s,h)$上で行い、最後に分母を確認して基点へ延ばす。
+前命題の$J_\pm$へ$b=-1/a$を代入する。
+$V_+$は重み2のSchur一次核の元で、四座標
+$(uxxt,uxtx,utxx,xuxt)$を零、$ttxx$の係数を1としたものとする。
+$V_-$も同様に$(uyyt,uyty,utyy,yuyt)$を零、$ttyy$の係数を1とする。
+具体的には、前命題で指定した可逆23次小行列を$K_\pm$、
+同じ行の最後の列を$q_\pm$とし、補空間の24座標を
+\[
+ \begin{pmatrix}-K_\pm^{-1}q_\pm\\1\end{pmatrix}
+\]
+と置く。これが$V_\pm$の有限な逆行列による定義である。
+
+各cutで$M_\pm$を$V_\pm$のflatteningとし、前証明の$U,V,H$を用いて
+混合Schur二次項を
+\begin{equation}\label{eq:central-pbw-support-one-ore-mixed-schur}
+ Q_{+-}=-UM_+E_{\mathcal I}^{\mathsf T}H^{-1}E_{\mathcal I}M_-V
+         -UM_-E_{\mathcal I}^{\mathsf T}H^{-1}E_{\mathcal I}M_+V
+\end{equation}
+と定める。これは重み0であり、各cutで26成分、計52成分を持つ。
+重み0の70語上のSchur一次行列を$L_0$とすると、$L_0$の階数は47である。
+
+$V_{+-}$も、次の固定小行列によって明示的に定義する。
+行と列は、それぞれ52成分と70語の辞書式順で0から番号を付け、
+\[
+ \begin{split}
+ I_0={}&\{0,\ldots,38,40,\ldots,45,47,48\},\\
+ J_0={}&\{0,\ldots,17,20,\ldots,31,33,34,35,37,\ldots,42,\\
+       &\hspace{25mm}44,45,46,48,49,58,59,66\}
+ \end{split}
+\]
+とする。この47次小行列の行列式は
+\[
+ \det (L_0)_{I_0,J_0}=-\frac{2s^4(a^2-1)}{a^2}
+\]
+である。$V_{+-}$の$J_0$以外の係数を零とし、残りを
+\begin{equation}\label{eq:central-pbw-support-one-ore-mixed-correction}
+ (V_{+-})_{J_0}=-((L_0)_{I_0,J_0})^{-1}(Q_{+-})_{I_0}
+\end{equation}
+と置く。残る五行$39,46,49,50,51$にも代入すると、
+\[
+ (L_0V_{+-}+Q_{+-})_{\{39,46,49,50,51\}}
+ =(0,0,0,0,0)^{\mathsf T}
+\]
+という有理関数の恒等式を得る。
+したがって$L_0V_{+-}+Q_{+-}=0$である。
+
+この定義に現れる中間の逆行列では$s$や$a^2-1$を逆にするが、
+最終的な$V_+,V_-,V_{+-}$は、それぞれ23、23、33語にのみ非零係数を持ち、
+\begin{equation}\label{eq:central-pbw-support-one-ore-nil-denominator}
+ a^3(a^2+1)^2 V_+,\quad
+ a^3(a^2+1)^2 V_-,\quad
+ a^3(a^2+1)^2 V_{+-}\ \in k[a,s,h]^{256}
+\end{equation}
+となる。これは上の有限逆行列を代入して係数ごとに約分した恒等式である。
+共通分母の基点値は$-4$なので、全係数が基点へ正則に延びる。
+
+ここまでの式は、族の存在を有限に確認するための証明書でもある。
+\path{computations/verify_central_pbw_support_one_ore_nilpotent.py}は、
+指定した語順と小行列で$V_\pm,V_{+-}$を生成し、上の五つの零、分母の消去、
+および重み選別前の全200個の混合Schur式を有理数上で確認する。
+生成済みJSONを入力する必要はなく、全係数も同じ構成から再生成できる。
+
+平方零係数環では、$\alpha^2=\beta^2=0$により三次以上の法単項式が全て零である。
+従って式\eqref{eq:central-pbw-support-one-ore-nil-tensor}のSchur式は正確に
+\[
+ \alpha L(V_+)+\beta L(V_-)
+       +\alpha\beta\bigl(L(V_{+-})+Q_{+-}\bigr)=0
+\]
+となる。二つの六次小行列は可逆のままなので、両flatteningの階数はちょうど6である。
+基点での有限Frobenius条件も形式近傍で保たれる。
+これで形式横断への実際の射が得られる。
+
+微分も明示的に確認できる。$C_+$を正符号の四項巡回和とすると、基点で
+\[
+ \begin{split}
+ V_+&=-C_+(xxxy)+C_+(xxtt)-\tfrac12C_+(xtxt)=-z_5,\\
+ V_-&=-C_+(xyyy)+C_+(yytt)-\tfrac12C_+(ytyt)=-z_6,
+ \qquad V_{+-}=0.
+ \end{split}
+\]
+また$b=-1/a$に沿う$c=a+1$の微分では$da=db$であり、
+Ore traceの表示から厳密に$-(y+4d)/3$を得る。
+$s,h$の微分はそれぞれ$z_0,z_{12}$である。
+従って基底$(z_0,z_{12},z_5,z_6,y+4d)$に関する五微分の行列は
+\[
+ \begin{pmatrix}
+ 0&1&0&0&0\\0&0&1&0&0\\0&0&0&-1&0\\
+ 0&0&0&0&-1\\-1/3&0&0&0&0
+ \end{pmatrix},\qquad \det=-1/3.
+\]
+この等号は軌道を法とした後だけでなく、256個の全テンソル係数で成立する。
+五余接方向が全て生成されるので、完備性と局所Nakayama補題から
+式\eqref{eq:central-pbw-support-one-ore-nil-quotient}の全射を得る。
+最後に、$s,h$の重みが2,1であることと全係数の同次性から、
+表示した残留トーラス作用が族を保つ。
+\end{proof}
+
+\paragraph{次の局所環比較への入力。}
+この閉部分族の接錐は
+\[
+ \operatorname{gr}S=k[c,s,h,\alpha,\beta]/(\alpha^2,\beta^2)
+\]
+であり、その被約支持は$T_{30}$へ写る。
+ただし、非被約な閉部分族の存在だけから周囲$R$の非被約性を結論することはできない。
+$R$の冪零部分への結論には、
+命題\ref{prop:central-pbw-support-one-ore-contact-three}の被約Rees環との比較を用いる。
+
+\subsection{Ore接触三平面の一般点における冪零構造}
+
+$R=\Lambda/I$、$\Lambda=k[[z_0,\ldots,z_{18}]]$を支持数一の形式横断とし、
+補題\ref{lem:central-pbw-support-one-equivariant-ore-linear}の同変座標を用いる。
+従来通り
+\[
+ s=z_0,\quad h=z_{12},\quad A=z_5,\quad B=z_6,\quad
+ v=z_{11},\quad d=z_{18},\quad
+ T_{30}=V(\mathfrak q_5,A,B)
+\]
+と書く。拡大Rees環とその一般点での完成を
+\[
+ C=R[\mathfrak m_RT,T^{-1}],\qquad u=T^{-1},\qquad
+ \mathcal C=\widehat{C_{\mathfrak Q}},\qquad
+ \mathbb K=k(s,h,v)
+\]
+とする。ここで$\mathfrak Q$は$T_{30}$の一般点の逆像である。
+完成内では$z_iT$を同じ文字で表し、$\delta=d-4v$と置く。
+
+\begin{theorem}[Ore接触の完全な冪零模型]
+\label{thm:central-pbw-support-one-ore-nilpotent-model}
+ある$\phi(u)\in u^2\mathbb K[[u]]$に対し、$\Delta=\delta-\phi(u)$と置けば
+\begin{equation}\label{eq:central-pbw-support-one-ore-nilpotent-model}
+ \mathcal C\cong
+ \mathbb K[[u,\Delta,A,B]]/
+ (\Delta A,\Delta B,A^2,B^2)
+\end{equation}
+となる。この同型は$u$と係数体$\mathbb K$を保つ。
+従って$\mathcal C$の冪零根基$\mathcal J$は
+\[
+ \mathcal J=(A,B)
+   =\mathbb K[[u]]A\oplus\mathbb K[[u]]B
+       \oplus\mathbb K[[u]]AB,
+ \qquad
+ \mathcal J^2=\mathbb K[[u]]AB\ne0,\qquad
+ \mathcal J^3=0.
+\]
+特に、特殊ファイバーについても
+\begin{equation}\label{eq:central-pbw-support-one-ore-exact-special-nil}
+ \mathcal C/u\mathcal C\cong
+ \mathbb K[[\delta,A,B]]/(\delta A,\delta B,A^2,B^2)
+\end{equation}
+であり、その冪零部分の$\mathbb K$次元は正確に3である。
+\end{theorem}
+\begin{proof}\leavevmode\par
+\paragraph{実際の冪零族と形式横断への全射。}
+命題\ref{prop:central-pbw-support-one-ore-nil-family}の実テンソル族を用いる。
+その係数環を
+\[
+ S=k[[c,s_{\mathrm O},h_{\mathrm O},\alpha,\beta]]/
+       (\alpha^2,\beta^2),\qquad c=a+1
+\]
+と書く。係数の共通分母は$a^3(a^2+1)^2$であり、基点$a=-1$で$-4$となる。
+従って、この族は基点で定義された実際の形式族であり、
+Laurent級数の極を消すための再母数化を必要としない。
+二つのrank-six条件はこの係数環上で厳密に成立する。
+有限Frobenius開条件の基点で非零の小行列式も単元として保たれるので、
+族は用いている有限Frobenius候補空間の形式近傍へ写る。
+
+同変な軌道と横断の形式積表示により、この族を$R$へ射影する。
+命題の五微分と、その射影の一次部分から、対応する連続局所準同型
+$R\to S$の余接写像は
+\[
+ s\longmapsto s_{\mathrm O},\quad
+ h\longmapsto h_{\mathrm O},\quad
+ v\longmapsto-c/3,\quad d\longmapsto-4c/3,\quad
+ A\longmapsto-\alpha,\quad B\longmapsto-\beta
+ \pmod{\mathfrak m_S^2}
+\]
+であり、残る座標は一次では零に写る。
+この写像の階数は5である。
+$S$の極大イデアルの生成元を全て一次で持ち上げられるので、
+完備性による次数ごとの持上げから$R\to S$は全射となる。
+ここで$S$の被約性や滑らかさを仮定していない。
+また、これは選んだ形式横断への写像であり、同型類の関手を表現するという主張ではない。
+
+\paragraph{Rees写像と特殊ファイバーの三つの独立な元。}
+$\mathfrak m_RS=\mathfrak m_S$であるから、全ての極大イデアルの冪も全射に写る。
+従って拡大Rees環と随伴graded環にも全射があり、後者の標的は
+\[
+ \operatorname{gr}_{\mathfrak m_S}S
+   =k[c,s_{\mathrm O},h_{\mathrm O},\alpha,\beta]/
+       (\alpha^2,\beta^2)
+\]
+である。このgraded環の被約三平面の一般点の逆像は、
+上の一次写像により正確に$T_{30}$の一般点となる。
+局所化と完備化を行い、さらに$u=0$とすれば全射
+\begin{equation}\label{eq:central-pbw-support-one-nil-rees-surjection}
+ \mathcal C/u\mathcal C\longrightarrow
+ \mathbb K[\alpha',\beta']/(\alpha'^2,\beta'^2)
+\end{equation}
+を得る。ここで$\alpha',\beta'$はRees比座標であり、
+$A\mapsto-\alpha'$、$B\mapsto-\beta'$、$\delta\mapsto0$である。
+
+係数体は任意のCohen係数体を別々に選ぶのでなく、
+元のRees環の$Z_s=sT,Z_h=hT,Z_v=vT$の有理関数から選ぶ。
+その非零分母は一般点で剰余が非零なので単元であり、
+これらは剰余体$\mathbb K=k(s,h,v)$の切断を与える。
+標的側ではこの係数体の像を用いる。
+$u=0$では$c=-3v$による同定となるため、
+式\eqref{eq:central-pbw-support-one-nil-rees-surjection}は
+指定した$\mathbb K$上の全射である。
+
+命題\ref{prop:central-pbw-support-one-ore-contact-three}から全射
+\[
+ T_0=\mathbb K[[\delta,A,B]]/
+       (\delta A,\delta B,A^2,B^2)
+ \longrightarrow\mathcal C/u\mathcal C
+\]
+があり、さらに$(A,B)$で割った写像は$\mathbb K[[\delta]]$の同型である。
+従ってこの全射の核は$T_0$の冪零イデアル$(A,B)$に入る。
+このイデアルは$\mathbb K$上の基底$A,B,AB$を持つ。
+一方、式\eqref{eq:central-pbw-support-one-nil-rees-surjection}への合成では、
+それらは$-\alpha',-\beta',\alpha'\beta'$という独立な三元へ写る。
+従って核は零であり、式\eqref{eq:central-pbw-support-one-ore-exact-special-nil}を得る。
+特に、$\mathcal C$においても$AB\ne0$である。
+
+\paragraph{二つの消滅因子の一致。}
+同じ命題の証明から、$\mathcal C$は
+$\mathbb K[[u,\delta,A,B]]$の商で、$u$は非零因子、$A^2=B^2=0$である。
+さらに、その実際の方程式に
+\[
+ f_A=A(\delta U_A+u^2C_A),\qquad
+ f_B=B(\delta U_B+u^2C_B),\qquad U_A,U_B\equiv1\pmod u
+\]
+を選べる。係数は第二トーラスの重み零なので、
+$\mathbb K[[u,\delta,AB]]$に属する。
+$A^2=B^2=0$により、$A$または$B$を掛けた後では
+係数の$AB$を含む全ての項が零になる。
+従って上式の係数を$AB=0$で評価しても、$\mathcal C$内の等式は変わらない。
+
+形式陰関数定理により
+\[
+ \delta U_A(u,\delta,0)+u^2C_A(u,\delta,0)
+     =V_A(u,\delta)\bigl(\delta-\phi_A(u)\bigr)
+\]
+と書ける。ここで$V_A$は単元で、$\phi_A\in u^2\mathbb K[[u]]$である。
+$B$についても同様に$\phi_B\in u^2\mathbb K[[u]]$を得る。
+従って$(\delta-\phi_A)A=(\delta-\phi_B)B=0$であり、
+それぞれに$B,A$を掛けて差を取ると
+\[
+ (\phi_A-\phi_B)AB=0
+\]
+となる。もし$\phi_A-\phi_B\ne0$なら、それはDVR
+$\mathbb K[[u]]$で$u$の冪と単元の積である。
+$u$の非零因子性と$AB\ne0$に矛盾するので、$\phi_A=\phi_B=\phi$である。
+
+\paragraph{特殊ファイバーから全環への復元。}
+$\Delta=\delta-\phi(u)$と置くと全射
+\[
+ P_0=\mathbb K[[u,\Delta,A,B]]/
+       (\Delta A,\Delta B,A^2,B^2)
+ \longrightarrow\mathcal C
+\]
+がある。$u$は両辺で非零因子であり、$u=0$での写像は既に証明した同型である。
+核を$J_0$とすれば、$\operatorname{Tor}_1^{P_0}(\mathcal C,P_0/uP_0)=0$より
+$J_0/uJ_0=0$となる。$J_0$は有限生成なのでNakayamaにより$J_0=0$である。
+これで式\eqref{eq:central-pbw-support-one-ore-nilpotent-model}を得る。
+その被約商は$\mathbb K[[u,\Delta]]$であり、残る冪零部分は
+$A,B,AB$を基底とする$\mathbb K[[u]]$上の自由加群である。
+積の表示から二乗は零でなく三乗が零であることも従う。
+\end{proof}
+
+\begin{corollary}[元の形式環の非被約性と冪零支持]
+\label{cor:central-pbw-support-one-nonreduced-support}
+$\mathcal N_R=\sqrt0_R$とし、$\mathcal N_R$と残余加群$M_5$に
+$R$の極大イデアルの冪からの誘導filtrationを入れる。
+このとき
+\[
+ \operatorname{Supp}\operatorname{gr}\mathcal N_R
+ =\operatorname{Supp}\operatorname{gr}M_5=T_{30},\qquad
+ \dim_R\mathcal N_R=\dim_RM_5=3.
+\]
+従って元の形式横断$R$自体が非被約である。
+一般$T_{30}$での冪零次数は前定理の通り正確に3であるが、
+$R$全体の冪零根基が三乗零であることまでは主張しない。
+\end{corollary}
+\begin{proof}
+系\ref{cor:central-pbw-support-one-unknown-branches-two}の支持評価から
+$\operatorname{Supp}\operatorname{gr}M_5\subset T_{30}$である。
+五つの実枝は被約なので、$\mathcal N_R$はその全てへ零に写り、
+$\mathcal N_R\subset M_5$となる。誘導filtrationのgraded写像も単射であるため、
+$\operatorname{Supp}\operatorname{gr}\mathcal N_R\subset T_{30}$を得る。
+両filtrationはArtin--Reesにより良いので、いずれの加群の次元も高々3である。
+
+下からの評価では、接錐の非被約性だけを使わず、元の冪零根基をRees環へ送る。
+$F^n\mathcal N_R=\mathcal N_R\cap\mathfrak m_R^n$と置くと、厳密な完全列
+\[
+ 0\longrightarrow\mathcal R_F(\mathcal N_R)
+ \longrightarrow C
+ \longrightarrow
+ R_{\mathrm{red}}[\mathfrak m_{R_{\mathrm{red}}}T,T^{-1}]
+ \longrightarrow0
+\]
+がある。$n\le0$では$F^n\mathcal N_R=\mathcal N_R$とする。
+最右辺は被約環のLaurent多項式環の部分環なので被約であり、
+最左辺は冪零イデアルである。従ってこれは正確に$\sqrt0_C$である。
+
+$R$は$k[[z_0,\ldots,z_{18}]]$の商なのでexcellentである。
+$R_{\mathrm{red}}$とその有限型Rees環もexcellentであり、
+被約excellent環の局所化の完備化は被約である
+\cite[Tags 07QW, 07QV, 07NZ]{StacksCompletionExcellent}。
+従って上の完全列を$\mathfrak Q$で局所化し完備化したとき、
+核は正確に$\sqrt0_{\mathcal C}=(A,B)$になる。
+完備化の完全性はNoether環での平坦性を用いる
+\cite[Tag 00MB]{StacksCompletionExcellent}。
+
+前定理により、この核で割った商は$\mathbb K[[u,\Delta]]$であり、$u$は非零因子である。
+従ってさらに$u$で割った完全列も左で単射となり、
+$\mathcal R_F(\mathcal N_R)/u\mathcal R_F(\mathcal N_R)
+=\operatorname{gr}_F\mathcal N_R$の一般$T_{30}$での完成像は
+基底$A,B,AB$を持つ非零の三次元$\mathbb K$加群である。
+よって$T_{30}$の一般点は$\operatorname{Supp}\operatorname{gr}\mathcal N_R$に属する。
+この支持は閉集合であり$T_{30}$は既約なので、支持は$T_{30}$全体である。
+包含$\mathcal N_R\subset M_5$と上界から$M_5$についても同じ等式を得る。
+良いfiltrationで次元が保存されることから、主張した二つの次元は正確に3となる。
+この議論は$\sqrt0_{\operatorname{gr}R}$と
+$\operatorname{gr}\sqrt0_R$を同一視していない。
+\end{proof}
+
+\begin{remark}
+決定したのは$T_{30}$の一般点での拡大Rees環と、元の冪零加群の支持である。
+支持数一の19変数形式環全体、その低次元の隠れた被約枝、
+および冪零支持の特殊部分での全環は別に残る。
+有限Frobenius候補のこの局所環の非被約性は、
+全次数AS認証や同型類の粗商の構造とは区別する。
+\end{remark}

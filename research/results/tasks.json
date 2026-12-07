@@ -24,7 +24,7 @@
       "priority": 3,
       "status": "active_pbw_component_boundary",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "sklyanin-pbw-component-boundary で支持数1の二つの残余三平面 V(q5,v,h) と V(q5,A,B) を扱う。h=0実四族は独立62次元成分Nを与え、基点で滑らか・一形式枝、一般安定群は有限。M5と未知枝・冪零支持は上の二平面へ入り次元3以下。既知反転・Ore・N枝に接する追加枝を、実Rees方程式と高次障害から判定する。Nの一様AS開はStafford原典の入力確認を別課題として残す。全局所環・支持数0・全対象被覆は未完。"
+      "next_action": "sklyanin-pbw-component-boundary で一般Ore接触の全Rees模型を L=k[s,h,v,(hv)^-1] 上へ一様化する。実冪零族のRees係数座標をtargetへ形式逆関数で合わせ、ABの像の自由性から二つのshiftを等しくする。これが確定してから h=0 または v=0 に残る二次元方向の実核・冪零構造へ進む。未知枝は既に横断次元2以下、Nil(R)とM5の接錐支持は正確にT30、次元3。一般点の模型で全ambient環を決定したとはしない。Nの一様AS開の原典入力、支持数0・全被覆は別に残す。"
     },
     {
       "id": "GLOBAL-005",
@@ -92,10 +92,10 @@
   "resume_candidates": {
     "task_id": "AS4-COMPONENTS-014",
     "status": "active",
-    "objective": "支持数1の二つの残余三平面と全局所環を決め、支持数0と全対象被覆へ進む。",
-    "immediate_next_action": "sklyanin-pbw-component-boundary で支持数1の二つの残余三平面 V(q5,v,h) と V(q5,A,B) を扱う。h=0実四族は独立62次元成分Nを与え、基点で滑らか・一形式枝、一般安定群は有限。M5と未知枝・冪零支持は上の二平面へ入り次元3以下。既知反転・Ore・N枝に接する追加枝を、実Rees方程式と高次障害から判定する。Nの一様AS開はStafford原典の入力確認を別課題として残す。全局所環・支持数0・全対象被覆は未完。",
+    "objective": "支持数1の一般Ore接触模型を一様化し、小次元方向の枝・特殊冪零構造と全局所環を決め、支持数0・全対象被覆へ進む。",
+    "immediate_next_action": "sklyanin-pbw-component-boundary で一般Ore接触の全Rees模型を L=k[s,h,v,(hv)^-1] 上へ一様化する。実冪零族のRees係数座標をtargetへ形式逆関数で合わせ、ABの像の自由性から二つのshiftを等しくする。これが確定してから h=0 または v=0 に残る二次元方向の実核・冪零構造へ進む。未知枝は既に横断次元2以下、Nil(R)とM5の接錐支持は正確にT30、次元3。一般点の模型で全ambient環を決定したとはしない。Nの一様AS開の原典入力、支持数0・全被覆は別に残す。",
     "known_obstruction": "全ファイバーの幾何学的同型類は有限化済みだが、任意基底のstack比較は別問題である。通常twistだけで尽くさない基準表示もある。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
-    "state_of_claim": "支持数1で五つの形式枝16/9/9/4/4を認証。中央PBWは二9枝の全貼合せと正規化AS開、Oreとh=0族は相異なる62次元大域成分でともに基点で滑らか。Nの一般安定群は有限、一般点はStafford S∞とgraded同型。反転枝の実方程式と四次障害で未知枝・冪零支持を二つの三平面へ制限。n=0またはsAB=0は直接AS、形式・一般点ASも確定。一様AS開はStafford原典の未確認入力付き。全ambient環は未決。",
+    "state_of_claim": "五つの形式枝16/9/9/4/4と基点で滑らかな相異なる62次元成分Ore/Nを認証。CI接触の実Reesは二枝の交叉、未知枝は横断次元2以下。一般T30の全Rees完成は(Delta A,Delta B,A²,B²)で、A,B,ABがK[[u]]上独立。元の形式横断は非被約、Nil(R)とM5の接錐支持はT30・次元3。模型の一様化、特殊な小境界、全ambient環・AS開・全被覆は未決。",
     "handoff_rule": "各数学的区切りに次の具体的操作へ上書きする。時系列進捗・解決済み主張の長い列挙を課題に蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -479,42 +479,43 @@
     {
       "id": "sklyanin-pbw-component-boundary",
       "parent_task_id": "AS4-COMPONENTS-014",
-      "status": "active_support_one_residual_three_planes",
-      "title": "支持数1の二つの残余三平面と全形式環",
-      "objective": "V(q5,v,h)とV(q5,A,B)に接錐を持つ隠れた枝・冪零構造を判定し、支持数1の全形式環と全通過成分を決める。N成分の一様AS開の文献入力も独立に確認する。",
-      "first_action": "M5の支持包含を入口とし、T30=V(q5,A,B)のgeneric hv≠0で既知Ore枝の実Rees核を使う消去を試す。V(q5,v,h)では反転枝とN枝の接触を区別する。primitive四次A²hv,B²hvの消滅だけでは枝・冪零不在を言えないので、u飽和後の全方程式へ戻す。",
+      "status": "active_support_one_uniform_nilpotent_model",
+      "title": "支持数1のOre接触模型の一様化と小次元境界",
+      "objective": "一般T30の全冪零模型をhv非零で一様化し、h=0またはv=0の小境界の実核と冪零構造、全形式環を決める。",
+      "first_action": "L=k[s,h,v,(hv)^-1]上で同変十三法変数消去を行う。実冪零族のRees比座標をtargetのs,h,vにid mod uの形式逆関数で一致させ、A,Bの像が平方零母数の単元倍となることを確認する。ABの自由性と係数写像の単射からphi_A=phi_Bを示し、特殊fiberの同型とTor/Nakayamaで全L模型へ進む。",
       "seed_sources": [
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "cor:central-pbw-support-one-residual-three-support"
+          "label": "thm:central-pbw-support-one-ore-nilpotent-model"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-contact-four-rees"
+          "label": "cor:central-pbw-support-one-nonreduced-support"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-one-hzero-smooth-component"
+          "label": "prop:central-pbw-support-one-ore-nil-family"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-stafford"
+          "label": "prop:central-pbw-support-one-ci-contact-rees"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-support-one-hzero-boundary-as"
+          "label": "prop:central-pbw-support-one-ore-contact-three"
         }
       ],
       "assumptions": [
-        "標数零の代数閉体。残留Hと固定indexed根を保持し、形式横断を粗商・stackと同一視しない。",
-        "全初期理想はJ2より真に大きい。既知枝の横断次元は16/9/9/4/4で、未知枝・冪零支持は二つの三平面へ入る。",
-        "全Rees商で正当なのは元の式とu非零因子による除算。補助商でYを割った式を全Rees商で零と仮定しない。",
-        "Nの基点smooth62と形式・一般点AS、n=0/K=0の全点ASは確定。一様AS開は未確認Stafford入力付きに分ける。"
+        "標数零の代数閉体。H同変最小横断と固定indexed根を保持し、形式横断を粗商・stackと同一視しない。",
+        "一般T30のnilrad=(A,B)は三乗零でAB非零、A,B,ABはK[[u]]上独立。元Nil(R)の支持はT30、次元3だが全体の三乗零は未証明。",
+        "CI接触の全Rees交叉は認証済み、未知枝は次元2以下。T30全域の一様模型はまだ採用しない。",
+        "係数体K上の非零級数はuの冪と単元だが、L上では同じ取消しを仮定しない。実冪零族への写像とABの係数の単射で補う。",
+        "Nの形式/一般点ASと二境界ASは確定、一様AS開はStafford原典の別確認が必要。"
       ],
-      "completion_condition": "二三平面に沿う隠れた枝と冪零構造を確定し、全環・全通過成分とAS性を決める。支持数0と遠い境界の残余も明記する。",
-      "fallback": "全消去が重い場合は一般点のRees完成、既知枝の実核と高次接触、残余加群の支持次元を順に確定する。Stafford原典を取得できなければ一様AS開を条件付きに保ち、直接境界ASを使う。",
-      "dependency_state": "本文にh=0実族・有限Frobenius性・形式AS、Stafford同型、直接境界AS、極小4枝とglobal N62、接触四平面の一様Rees同型、二三平面支持とN全完成の正則性がある。",
-      "verification": "三つの小検算を主担当と独立担当が実行。原19変数基底への四微分も全256係数で一致。実族・formal/global/Rees・境界AS証明を独立点検。Stafford原典Theorem0.4、二三平面の全構造・冪零不在・全ambient AS開は未認証。",
+      "completion_condition": "一様模型の適用域を正確に決め、残る小境界の実核・冪零構造・隠れた枝を確定し、全環とAS性へ接続する。支持数0と全被覆の残余を区別する。",
+      "fallback": "係数環での一様化が詰まれば、元の非零分母や退化因子を保持してh=0またはv=0の一般点の実Schur式を調べる。小境界でnil消滅・枝不在を一般点だけから推論しない。",
+      "dependency_state": "本文に同変全T5三次jet、実Ore枝I4=q4、CI接触二枝交叉、有限の実二冪零族、一般Ore接触の全Rees環、元形式環の非被約性とNil/M5支持次元3の証明がある。",
+      "verification": "主担当と独立担当が新証明を点検。canonical小計算で相対Jacobian・全200混合式・分母・五微分を厳密に再現し出力一致。h=0族の回転固定性も再実行。一様L模型、特殊小境界、全ambient環・AS開は未認証。",
       "authorization": "ユーザーの2026-12-07の研究継続指示。実行状態はSTATEを参照。"
     }
   ]

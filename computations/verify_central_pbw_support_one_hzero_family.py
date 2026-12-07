@@ -88,6 +88,9 @@ def main():
     assert sp.diff(equation,m).subs(point)==2
     assert matrix.subs(point).rank()==6
     raw=-gamma(potential)
+    # The old conjugated rotation uses f=diag(-1,-1,-1,1), not the new root g.
+    assert all((word.count(1)+word.count(2))%2==0 for word,value in zip(base.WORDS,potential) if value)
+    assert (old.rotation(raw)-raw).applyfunc(sp.factor)==sp.zeros(256,1)
     original=base.potential([{((i+1)%3,(i+2)%3):1,((i+2)%3,(i+1)%3):1,(3,3):-int(i==0)} for i in range(3)])
     assert raw.subs(point)==original
     derivatives=raw.jacobian([s,A,B,n]).subs(point)
@@ -122,6 +125,7 @@ def main():
             'resonance_matches_original_y_plus_4d':True,
             'fixed_raw_root':'diag(-1,1,1,1)',
             'residual_H_action_verified':True,
+            'mixed_xy_parity_even':True,'old_conjugated_rotation_Gamma_fixed':True,
             'six_relation_basis':[{''.join(map(str,pair)):str(value) for pair,value in relation.items()} for relation in relation_dicts],
             'scope':'Exact all-order rank-six and cyclic graded finite-Frobenius germ. All-degree AS regularity and Sklyanin identification require separate input.',
             'potential':{''.join(map(str,word)):str(value) for word,value in zip(base.WORDS,potential) if value}}

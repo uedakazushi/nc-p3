@@ -546,7 +546,7 @@ $G$飽和閉包$\mathcal N$は62次元の既約成分で、基点での全完成
 となり、未知枝・冪零支持の次元は3以下に下がる。
 前者は反転枝と$\mathcal N$枝に、後者はOre枝に接する方向であり、
 既知枝の一般点の被約性だけで隠れた小枝を排除してはいけない。
-次の計算は各三平面上で実核を保って行い、全環・冪零不在は別に確認する。
+両三平面の実核による解析と、実際に残る冪零構造は以下に整理する。
 
 \path{prop:central-pbw-support-one-stafford}は一般点をStafford $S_\infty$へ同定する。
 通常の四次元Sklyaninの六混合関係ではなく、四混合関係と二中心二次式の表示である。
@@ -554,6 +554,42 @@ $G$飽和閉包$\mathcal N$は62次元の既約成分で、基点での全完成
 それぞれ対称双対完全交叉と反復Ore表示で直接ASと証明する。
 全Artin基底変更での相対AS・幾何学的一般点AS・これら境界の全点ASは確定している。
 一つのZariski AS開部分を得るために残る原典入力は次のとおりである。
+
+\paragraph{接触三平面の実核と残る冪零構造。}
+CI側では本文の\path{prop:central-pbw-support-one-ci-contact-rees}が
+反転枝の実核$(Y,G_Q)$と新枝の実核$(h,H_1,\ldots,H_{13})$の交叉を与える。
+$(y,Q)$のKoszul syzygyで二係数を調整し、補助商での回転奇偶性から
+$u^2hY$を元のイデアルへ戻すことが要点である。
+これにより残余接錐支持は$T_{30}$のみとなり、未知枝の次元は2以下となる。
+
+Oreの重み$\pm2$の28語から軌道4方向を除くと、各24次正方Jacobianを得る。
+局所支持因子は$(a+1)(b-1)(ab+1)$で、$ab=-1$の一般点の階数は23。
+重み零の混合項は52式70語、階数47、余核5成分が全て零となる。
+補正後の分母は$a^3(a^2+1)^2$で基点の単元であり、$a+1$や$s$を反転する必要はない。
+\path{computations/verify_central_pbw_support_one_ore_nilpotent.py}は
+二つのflatteningの全200混合式と原横断への五微分まで厳密に検算する。
+
+得られる実族は
+$k[[c,s,h,\alpha,\beta]]/(\alpha^2,\beta^2)$、$c=a+1$上にあり、
+$\alpha\beta$は非零である。
+本文の\path{thm:central-pbw-support-one-ore-nilpotent-model}では、
+この族と既存の上界を合わせ、一般$T_{30}$の全Rees完成を
+\[
+ K[[u,D,A,B]]/(DA,DB,A^2,B^2),\qquad K=k(s,h,v)
+\]
+と同定する。$D=\delta-\phi(u)$、$\phi\in u^2K[[u]]$で、
+冪零部分は$A,B,AB$を基底とする自由$K[[u]]$加群、三乗は零である。
+本文の\path{cor:central-pbw-support-one-nonreduced-support}は
+冪零イデアルの誘導filtrationと被約excellent商の完成から、元の形式横断も非被約、
+冪零支持と$M_5$の次元は正確に3と結論する。
+非被約な接錐だけを根拠にしてはいない。
+
+次は係数体を$L=k[s,h,v,(hv)^{-1}]$へ戻す。
+十三法変数の消去とprimitive係数は$hv$の可逆性で一様に扱える。
+実冪零族のRees座標をtargetの$s,h,v$に揃える形式逆関数と、
+混合積の係数写像の単射性を示せば、二つのshiftの一致を体上の議論から延長できる。
+この一様化と$h=0$または$v=0$に残る特殊構造は未証明の次課題である。
+一般点の模型で全ambient環や小次元枝の不在を確定したとはしない。
 
 \paragraph{一様AS開部分へ残る文献依存。}
 \label{rem:central-pbw-support-one-hzero-as-dependency}
@@ -594,6 +630,22 @@ $nK\ne0$では
 よって$nK\ne0$は追加入力で、残る$n=0$または$K=0$は
 本文の\path{prop:central-pbw-support-one-hzero-boundary-as}で扱える。
 この議論は、一般点や次数ごとの開集合だけから一様AS開部分を推論しているものではない。
+
+\paragraph{有限位数のgraded根と格子延長の注意。}
+新成分の一枝性は本文の
+\path{thm:central-pbw-support-one-hzero-smooth-component}でRees環から証明しており、
+固定根incidenceのpropernessは使っていない。
+今後この方法を使う場合、有限位数だけでは指定した格子への延長を保証しない。
+実際、
+\[
+ M(t)=\begin{pmatrix}1&t^{-1}\\0&-1\end{pmatrix},
+ \qquad M(t)^2=I
+\]
+は固有値も一定だが、指定した$k[[t]]^2$の基底では$t=0$へ延長しない。
+行列を整にする基底変更と、指定したテンソルの特殊ファイバーを保つことは別である。
+根のincidenceを使うなら、valuativeな延長条件、または正規化上で根を延長する
+実際の格子・行列の証明が必要である。
+一般点での有限安定群や一定の固有値を、その入力の代用にしてはいけない。
 
 \subsection{像の分類と、像を通る全成分の分類}
 像の被覆、全ファイバー、像と交わる全既約成分は別々に完成条件を持つ。
