@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-07 / 数学版1638・構成第5版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの再開指示によりChatで研究を進め、全gradedファイバーの有限射影四窓への還元と、孤立split点の全ファイバーを証明しました。Cloud Codexは停止中です。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
+2026-12-07 / 数学版1639・構成第5版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの再開指示によりChatで研究を進め、有限射影模型を用いて、孤立split点と、非零六係数の量子多項式由来の全点の全gradedファイバーを決定しました。Cloud Codexは停止中です。** 現在の状態は [STATE](research/STATE.json)、Codexへ渡す指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
 
 ## 最初に読む
 
@@ -16,9 +16,9 @@ python3 scripts/research_context.py tasks
 研究再開の指示後に、一つの課題を選んで必要な正本だけを開きます。
 
 ```sh
-python3 scripts/research_context.py task AS4-FIBERS-012
-python3 scripts/research_context.py task quantum-graded-fibers
+python3 scripts/research_context.py task AS4-IMAGE-013
 python3 scripts/research_context.py task as4-image-atlas
+python3 scripts/research_context.py task as4-component-incidence
 ```
 
 `task` の候補・到達点は研究の入力です。古い候補の全件読込や一括実行を求めるものではありません。具体的な次の一手と実行状態は [STATE](research/STATE.json) とそこから指す課題レコードを正本とし、READMEや方針へ詳しく複写しません。
@@ -59,7 +59,7 @@ python3 scripts/research_context.py task as4-image-atlas
 | 文献・as4の限定した依存 | [BASELINE](research/BASELINE.md) の対象項目 |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文に証明があること、今回の論理点検、厳密計算、形式証明、第三者査読、新規性確認を区別します。全ファイバーの有限化・トーラスの場合の通常twistによる尽くし・孤立split点の全表示を論理点検し、孤立点の96元比較を六次体上で検算しました。全原稿の独立監査・形式証明・新規性の確定は行っていません。各結果の証明と検証範囲は成果索引とvalidationを参照します。
+本文に証明があること、今回の論理点検、厳密計算、形式証明、第三者査読、新規性確認を区別します。今回は量子族の全安定群・移動作用・巡回積による全根の同型判定と、二平面層の全Jordan型・有限同一視を論理点検しました。量子族同士の三角積判定はVitóriaの既知結果として引用を整えています。四面体対称点では、基準代表を選び直しても一回の通常twistだけで全ファイバーを尽くせないことも証明しました。計算の実施範囲はvalidationに記録します。全原稿の独立監査・形式証明・新規性の確定は行っていません。各結果の証明と検証範囲は成果索引とvalidationを参照します。
 
 ## 再現
 

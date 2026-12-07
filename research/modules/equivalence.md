@@ -1,6 +1,6 @@
 # 同型・周期・成分の接合
 
-2026-12-07 / v2。閲覧案内。分類の完全性をここで認定しない。
+2026-12-07 / v3。閲覧案内。分類の完全性をここで認定しない。
 
 ## 扱う問い
 
@@ -10,6 +10,7 @@
 |---|---|
 | 有限四辺に関する比較のデータ | [planar_point_flags.tex](../../sections/planar_point_flags.tex)、`thm:finite-all-window-keys` |
 | 全gradedファイバーの有限軌道模型 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-projective-graded-fiber`、`cor:torus-graded-fiber` |
+| 非零六係数の量子由来の全graded表示 | [quantum_indexed.tex](../../sections/quantum_indexed.tex)、`thm:quantum-full-graded-fibers` |
 | 孤立split点の全graded表示 | [isolated_split_component.tex](../../sections/isolated_split_component.tex)、`thm:isolated-split-graded-fiber` |
 | 標準四窓の有限周期判定 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-period-test` |
 | 楕円鉛筆内の周期 | [elliptic_reversible_pencil.tex](../../sections/elliptic_reversible_pencil.tex)、`cor:elliptic-pencil-period` |

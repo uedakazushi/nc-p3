@@ -16,18 +16,18 @@
 
 ```sh
 python3 scripts/research_context.py status
-python3 scripts/research_context.py task AS4-FIBERS-012
-python3 scripts/research_context.py task quantum-graded-fibers
+python3 scripts/research_context.py task AS4-IMAGE-013
 python3 scripts/research_context.py task as4-image-atlas
+python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `quantum-graded-fibers` の一層に着手する。全ファイバーの有限化は
-`sections/four_window.tex` の `thm:finite-projective-graded-fiber` で証明済みであり、
-`cor:finite-fiber-twisted-conjugacy` と `cor:torus-graded-fiber` が軌道計算の道具になる。
-孤立split点の全ファイバーは `sections/isolated_split_component.tex` の
-`thm:isolated-split-graded-fiber` で決定済み。これらを未解決へ戻さず、
-量子族の全射影安定群と一移動作用を求め、一般層から特殊層・有限成分へ進む。
-量子族内の同型判定だけで、族外へ出るgraded表示まで尽くしたと結論しない。
+最初は `as4-image-atlas` で量子型以外の一係数族を選ぶ。非零六係数の量子多項式由来の
+全gradedファイバーは `sections/quantum_indexed.tex` の `thm:quantum-full-graded-fibers` で決定済みである。
+三角積1の面数0・1・2・4、特殊値の有限成分、全Jordan型、量子族外の表示を含む。
+同じ節の巡回積判定・二平面定理を入力とし、量子全ファイバーを未解決へ戻さない。
+全ファイバーの有限化は `sections/four_window.tex` の `thm:finite-projective-graded-fiber`、
+孤立split点は `sections/isolated_split_component.tex` の `thm:isolated-split-graded-fiber` を参照する。
+像の被覆と像を通る全変形成分は別の義務であり、全量子ファイバーの決定だけでは解けていない。
 
 ## 並行する研究と次の段階
 

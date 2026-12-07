@@ -67,7 +67,7 @@ $\varphi^4$は内部自己同型だが、任意に選んだ4周期同型$\tau$�
 も与える。従って$[T_B/H_B]$を元の群oidとそのまま同一視しない。
 幾何学的同型類の集合、任意基底上のstack、粗商・GIT商のファイバーを区別する。
 
-次に必要なのは、具体的な像の層ごとの\emph{全}$H_B$、その一移動作用$\varphi$と全捩れた共役類である。
+具体的な像の層ごとに必要なのは、\emph{全}$H_B$、その一移動作用$\varphi$と全捩れた共役類である。
 恒等成分だけで有限成分・特別な同一視を落とさない。
 $H_B$がトーラスなら\path{cor:torus-graded-fiber}により
 $(H_B/\operatorname{im}(\varphi-1))(k)$となり、固定graded代表の通常の自己同型twistで全てを尽くす。
@@ -85,10 +85,61 @@ $A_D$の通常の自己同型によるtwistの根は$Dh$（$h$は対角）で、
 この反例は通常twistの反復や、基準を$S$へ変更したときの尽くしを否定するものではない。
 既存の多項式窓の全根の定理を入力にした直接の帰結であり、新規性は主張しない。
 
+\paragraph{量子窓でも固定した表示の通常twistだけでは足りない例。}
+$d=(d_0,d_1,d_2,d_3)=(1,2,3,5)$とし、異なる$a,b$に対して
+$q_{ab}=-d_a/d_b$と置く。全ての三角積は$T_{abc}=-1$なので、
+点対応の左支持は六本の座標直線であり、四座標点はその内在的な三重点である。
+全射影indexed自己同型の位置0での群は
+$H=(\mathbb G_m^4/\mathbb G_m)\rtimes S_4$となる。
+一方、$A(q)$のgraded自己同型は全て対角行列である。
+実際、点対応からその行列は単項であり、置換$\tau$には
+$d_{\tau(a)}=\lambda d_a$が必要である。
+集合$\{1,2,3,5\}$を保つ共通倍率は$1$のみなので、$\tau=1$となる。
+
+$D=\operatorname{diag}(d_0,d_1,d_2,d_3)$とする。
+$g_0=P_\tau\operatorname{diag}(b_a)$の全indexed延長は、射影的に
+\[
+ g_i=P_\tau\operatorname{diag}\!\left(b_a
+       (d_a/d_{\tau(a)})^i\right)
+\]
+で与えられ、移動自己同型は$\varphi(g)=D^{-1}gD$である。
+従って全根を通常の共役へ直せても、固定した基準根の中央化群だけでは全根を尽くさない。
+
+具体的に$\sigma=(01)$とし、
+\[
+ s_i=P_\sigma\operatorname{diag}\bigl(2^{-i},2^i,1,1\bigr)
+       \qquad(i\in\mathbb Z)
+\]
+と置く。二次関係への直接代入で
+$(s_i\otimes s_{i+1})R(q)=R(q)$となり、これは全整数上の一移動構造である。
+そのgraded再構成は
+\[
+ B=T(k^4)/\bigl((1\otimes P_\sigma^{-1})R(q)\bigr)
+\]
+であり、$\check B\simeq\check A(q)$なので標準14641型である。
+例えば六つの関係は
+\[
+\begin{gathered}
+ x_1^2+\tfrac12x_0^2=0,\quad
+ x_2x_1+\tfrac13x_0x_2=0,\quad
+ x_3x_1+\tfrac15x_0x_3=0,\\
+ x_2x_0+\tfrac23x_1x_2=0,\quad
+ x_3x_0+\tfrac25x_1x_3=0,\quad
+ x_3x_2+\tfrac35x_2x_3=0.
+\end{gathered}
+\]
+$B$の点対応は内在的な四三重点のうち$0,1$を交換する。
+量子多項式の点対応は対応する四点を全て固定するので、
+$B$はどの量子多項式ともgraded同型でない。
+固定した$A(q)$の通常twistは対角自己同型から来て再び量子多項式になるため、
+$B$を与えない。これは通常twistを反復した尽くしや、
+基準を全反可換代数へ変更した場合の尽くしを否定しない。
+
 \subsection{比較に用いる既存例}
 次表は現行本文に証明が置かれた結果の案内である。
-多項式・量子・Clifford・トーラス交叉の既存結果全体を今回再検証したものではない。
-孤立split点の全安定群と新しい全ファイバーへの直接入力は今回点検した。形式証明は行っていない。
+量子族の全ファイバーの新しい証明と直接入力を今回点検した。
+多項式・Clifford・トーラス交叉の既存結果全体を再検証したものではない。
+孤立split点の全ファイバーは既存の確認済み入力として保持する。形式証明は行っていない。
 次元は、それぞれ表記した空間の次元であり、stack次元へ読み替えない。
 
 \begin{center}
@@ -100,8 +151,9 @@ $A_D$の通常の自己同型によるtwistの根は$Dh$（$h$は対角）で、
 多項式窓 & 全graded表示は $\mathrm{PGL}_4$ の共役類。
 この点を通る相異なる六成分は一般点が周期1で、一般indexed同型類の次元は
 $3,3,2,7,6,0$。その一般点の記述だけで全特殊層を決定したとはしない。 & P\\
-量子多項式 & 非零六係数の族内では全特殊値を含むindexed同型を三角積と $S_4$ 作用で判定する。
-これは量子族に制限した比較であり、族外へ出るgraded表示を含む全ファイバーの分類ではない。 & Q\\
+量子多項式 & 非零六係数の全indexed点で、族外の表示も含む全gradedファイバーを決定した。
+0・1面層は単項群の捩れた共役を巡回積で判定し、2面層は二次Jordan形と
+明示的な有限同一視、4面層は多項式窓に帰着する。族内の三角積判定は既知結果である。 & Q\\
 指定Clifford点 & 一移動構造は2類。指定した根を保つ変形の像は次元9と8、交差5。
 裸の点を通る唯一の成分の一般indexed同型類は14次元で、一般最小周期は2。 & C\\
 孤立split点 & 射影軌道閉包は59次元成分。その全正則部分は周期1の一indexed同型類で尽きる。
@@ -125,7 +177,10 @@ $k[[u,v,z,t_1,\ldots,t_{14}]]/(uv,uz)$。
 \path{thm:unrestricted-polynomial-neighbourhood-as}。
 \item[Q]
 \path{sections/quantum_indexed.tex},
-\path{thm:quantum-indexed-all}, \path{cor:quantum-torus-normal-form}。
+\path{thm:quantum-full-graded-fibers}。
+量子族内の比較は\path{thm:quantum-indexed-all}、\path{cor:quantum-torus-normal-form}。
+Vitória, arXiv:1001.4400v3, Theorem 2.5・Remark 2.6との関係は
+\path{research/BASELINE.md}で確認する。
 \item[C]
 \path{sections/clifford_period_roots.tex},
 \path{thm:clifford-original-two-graded-roots};
@@ -141,6 +196,30 @@ $k[[u,v,z,t_1,\ldots,t_{14}]]/(uv,uz)$。
 \path{sections/torus_component_crossing.tex}, \path{thm:torus-component-crossing}。
 この全横断環の主張は、トーラス不変変形だけに限定されない。
 \end{description}
+
+\subsection{量子全ファイバーの使い方と座標上の注意}
+\path{sections/quantum_indexed.tex}の\path{thm:quantum-monomial-indexed-automorphisms}は、
+三角積1の面が0・1個の場合に全射影indexed自己同型を位置0への評価で同定する。
+自然な定数関係座標は一般にはFrobenius標準四窓の座標ではないため、
+その行列列へ射影4周期を直接課してはいけない。
+全整数列の明示的延長を証明してから有限模型と比較する。
+
+同節の\path{thm:quantum-monomial-graded-fibers}は、
+同じindexed対象の全graded代表と、最大24置換の候補・巡回積による同型必要十分条件を与える。
+一般点では全ファイバーが三次元トーラスとなるが、特殊値では非自明置換の根が現れる。
+巡回長が共通因子を持つと、対角の射影安定群にも有限成分が残る。
+例えば4巡回では$\mu_4$、二つの2巡回では$\mathbb G_m\times\mu_2$となり、
+恒等成分だけでgraded自己同型を復元できない。
+二平面層は\path{thm:quantum-two-plane-graded-fibers}と
+\path{cor:quantum-two-plane-graded-aut}を参照する。
+正規化した中心二変数の基準代数からは通常twistで全表示を尽くすが、
+任意に選んだ元の量子代表からの尽くしまで無条件に移さない。
+
+本節のファイバーは$\Phi$の幾何学的同型類の逆像である。
+\path{sections/quantum_attraction_fiber.tex}などのattraction fiberは、
+指定した量子閉軌道へ退化する裸のindexed対象を扱う別の集合である。
+全量子gradedファイバーの決定から、attraction locusの被覆や全変形成分を推論しない。
+今回の明示分類の新規性は未確定である。
 
 \subsection{像の分類と、像を通る全成分の分類}
 像の被覆、全ファイバー、像と交わる全既約成分は別々に完成条件を持つ。

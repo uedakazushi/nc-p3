@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v71
+# 依存・一次文献・証明位置 — 2026-12-07 / v72
 
 
 ## 二後続の現行依存
@@ -362,7 +362,17 @@ Sierraの一次PDF [arXiv:math/0608791v3](https://arxiv.org/pdf/math/0608791) �
 
 Cooney–Grabowski, *Automorphism groupoids in noncommutative projective geometry*, [arXiv:1807.06383v4](https://arxiv.org/html/1807.06383v4), Definition 1 と Theorem 28 を2026-12-07に確認した。対象はNoetherian domainかつMoriの意味でgeometricな非可換射影空間で、point-schemeの自己同型coset、制限核の無限列、射影基底変更からtwistを記述する。これらの仮定を一般標準14641対象へ追加せず、同定されていない群oidを同一視しない。
 
+同論文 Example 30 末尾の、一母数量子P²の全twistが多重パラメータ量子族内に留まるという記述は、本稿の入力に用いない。原典の当該箇所を確認し、別に三生成元の規約 x_b x_a=q x_a x_b (a<b) で、σ=(012)、g_i=P_σ diag(1,1,q^(-2i)) が全整数上の二次関係を保つことを直接照合した（例えばq=2）。その根の再構成では内在的な三座標頂点を点対応が巡回し、量子族の各頂点固定とは異なる。この尽くしの記述との不整合を留意点として保持し、Definition 1 / Theorem 28 の確認範囲や、本稿の四変数の独立証明と区別する。
+
+M. Matsuno, *Twisted algebras of geometric algebras*, [arXiv:2205.00723v1](https://arxiv.org/pdf/2205.00723v1) (2022-05-02) の Definition 2.5（PDF第3頁）、Definition 3.1・Lemma 3.3・Theorem 3.5（第6–7頁）を2026-12-07に一次本文で確認した。体は標数零の代数閉体。geometricとは点対応が自己同型のグラフであり、そのグラフに消える全二次式から関係空間を回収できるという二条件である。Theorem 3.5は全twistを M(E,σ)、通常のgraded自己同型によるtwistを Z(E,σ) で記述する。前者は全整数反復について射影延長を要求し、後者は点対応との可換性を要求する。両者を同一視しない。三次元AS正則代数への具体的応用は本稿の四次元量子窓の全分類の直接入力にしない。出版版の頁・定理番号との照合は行わず、確認したarXiv版へ引用を固定する。
+
 孤立split点の全ファイバーは `sections/isolated_split_component.tex:thm:isolated-split-graded-fiber`。直接入力は `split_bell_locus.tex:thm:split-bell-locus` の全射影安定群と分解保持一移動、および `frobenius_tensor.tex:thm:frobenius-tensor-reconstruction` の同変対応である。全安定群の有限成分排除の論証を読み、六次体上96元の比較とmod109の補助階数を再実行した。全母数のAS性は元のindexed代数との同型から従い、有限次数の実験で代用しない。具体的ファイバーの新規性の網羅確認は未実施。
+
+## 量子多項式同士の既知判定と全ファイバー
+
+J. Vitória, *Equivalences for noncommutative projective spaces*, [arXiv:1001.4400v3](https://arxiv.org/pdf/1001.4400v3) (2011-03-14) の Introduction（PDF第1頁）、Theorem 2.5（第4–5頁）、Remark 2.6（第5頁）を2026-12-07に一次本文で確認した。仮定は標数零の代数閉体と非零の量子交換係数であり、一般パラメータ・根の一の除外はない。Theorem 2.5は、二つの量子多項式代数のgraded加群圏の同値、変数置換と対角係数比によるパラメータ変換、巡回 q-number の一致などの同値を述べる。Remark 2.6は三角積だけで十分であることを示し、固定した一頂点を含む三角積へも縮約する。出版情報を推測せず、引用キー `VitoriaQuantum` はこのarXiv版へ固定する。定理・証明の関連箇所を確認したが、同論文全体の独立監査は行っていない。
+
+`sections/quantum_indexed.tex:thm:quantum-indexed-all` と `cor:quantum-torus-normal-form` は、Sierraの付随Z代数との対応を介したこの既知結果の四変数具体化である。点対応の支持を0・1・2・4面に分ける本文の直接証明を保持し、族内判定自体の新規性は主張しない。固定した `check A(q)` の全gradedファイバーは量子族外の根も含むため別問題であり、全射影indexed自己同型群と移動自己同型の捩れた共役を用いて計算する。通常twistだけによる尽くし、群oid・stackの同値、全AS対象の被覆を族内定理から結論しない。今回の具体的な全ファイバー計算の新規性は未確定である。
 
 ## 外部一次文献
 

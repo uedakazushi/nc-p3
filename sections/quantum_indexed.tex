@@ -1,9 +1,13 @@
 % !TeX root = ../papers/nc-p3.tex
-\section{量子部分の全特殊値を含むindexed同型判定}
+\section{量子部分のindexed同型と全gradedファイバー}
 \label{sec:quantum-indexed-all}
 
 $q_{ba}=q_{ab}^{-1}$, $q_{aa}=1$と拡張し、異なる三添字に対して
 $T_{abc}(q)=q_{ab}q_{bc}q_{ca}$と置く。
+量子多項式同士の次の同型判定は
+\cite[Theorem 2.5, Remark 2.6]{VitoriaQuantum}の既知結果である。
+ここでは四生成の場合の点対応による証明を記し、その後に量子族外の表示も含む
+忘却対応の全gradedファイバーを計算する。後者の先行性の最終確認は未了である。
 \begin{theorem}[量子多項式の全パラメータindexed同型]\label{thm:quantum-indexed-all}
 全てのパラメータが非零である量子多項式代数$A(q),A(q')$について、次は同値である。
 \begin{enumerate}
@@ -50,7 +54,7 @@ $q'_{\sigma(a)\sigma(b)}=q_{ab}(a_a/b_a)/(a_b/b_b)$を得る。
 
 三角形数が2の場合は、添字を付け直して共通の辺を$01$、外の二頂点を$2,3$とする。
 二平面の交線と、残る直線の二つの付着点が内在的であるから、
-$g_0$は$\langle x_0,x_1\rangle$上の$\GL_2$ブロックと外の二頂点のスカラーからなる。
+$g_0$は$\langle x_0,x_1\rangle$上の$\GL_2$ブロックと、外の二頂点の置換・スカラーからなる。
 まず(2)から(1)という既に示した基底変換を使い、双方のパラメータで$q_{01}=1$に正規化してよい。
 $T_{012}=T_{013}=1$から$q_{02}=q_{12}$, $q_{03}=q_{13}$となる。
 従って$\langle x_0,x_1\rangle$内の任意の$\GL_2$変換は量子代数のgraded自己同型である。
@@ -87,3 +91,602 @@ $d_0=1$, $d_b=q_{0b}$という前定理の変換で最初の三係数を1へ直�
 置換$(01),(12),(23)$の作用をこの三添字値に適用すれば上の三式になる。
 前定理が残余同型の必要十分性を与える。
 \end{proof}
+
+\subsection{零または一つの平面を持つ点支持と全自己同型}
+\label{subsec:quantum-monomial-fibers}
+
+$n(q)=\#\{\{a,b,c\}:T_{abc}(q)=1\}$と置く。
+まず$n(q)=0,1$とする。対角射影トーラスを
+\[
+ \mathbb T=(\mathbb G_m^4)/\mathbb G_m
+\]
+と書き、$\sigma(t)_b=t_{\sigma^{-1}(b)}$という$S_4$作用を使う。
+三角積を保つ置換群を
+\begin{equation}\label{eq:quantum-permutation-group}
+ \Gamma_q=\{\sigma\in S_4:
+ T_{\sigma(a)\sigma(b)\sigma(c)}(q)=T_{abc}(q)
+ \text{ for all distinct }a,b,c\}
+\end{equation}
+と定める。$\sigma\in\Gamma_q$に対して$c_\sigma\in\mathbb T(k)$を
+\begin{equation}\label{eq:quantum-shift-cocycle}
+ \frac{c_{\sigma,b}}{c_{\sigma,c}}
+ =\frac{q_{\sigma^{-1}(b)\sigma^{-1}(c)}}{q_{bc}}
+ \qquad(b\ne c)
+\end{equation}
+で定める。三角積の保存により右辺は比のcocycle条件を満たすため、これは一意に存在する。
+例えば$c_{\sigma,0}=1$として
+$c_{\sigma,b}=q_{\sigma^{-1}(b)\sigma^{-1}(0)}/q_{b0}$を取れる。
+系\ref{cor:quantum-torus-normal-form}の$q_{0a}=1$という表示では、
+さらに簡単に
+\begin{equation}\label{eq:quantum-star-cocycle}
+ c_{\sigma,b}=q_{\sigma(0)b}
+\end{equation}
+となる。
+
+\begin{theorem}[単項型の全indexed自己同型]\label{thm:quantum-monomial-indexed-automorphisms}
+$n(q)=0,1$とし、$B=\check A(q)$とする。
+全整数添字の自己同型を矢スカラーで割った群は
+\[
+ H_q=\mathbb T\rtimes\Gamma_q
+\]
+である。位置0での射影行列を$D(t)P_\sigma$と書くと、その全整数位置への延長は
+\begin{equation}\label{eq:quantum-all-indexed-monomial}
+ [g_i]=[D(t c_\sigma^i)P_\sigma]\qquad(i\in\ZZ)
+\end{equation}
+で一意に定まる。ここで$P_\sigma e_a=e_{\sigma(a)}$である。
+定数窓の厳密1移動を基準とした自己同型は
+\begin{equation}\label{eq:quantum-shift-automorphism}
+ \varphi(t,\sigma)=(t c_\sigma,\sigma)
+\end{equation}
+となる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:quantum-indexed-all}の点支持の議論から、各$g_i$は単項行列であり、
+点対応における各座標点の相手が一意であることから全位置の置換は同じ$\sigma$となる。
+$g_i(e_a)=b_{i,a}e_{\sigma(a)}$と書くと、関係の保存は
+\[
+ \frac{q_{\sigma(a)\sigma(b)}}{q_{ab}}
+ =\frac{b_{i,a}/b_{i+1,a}}{b_{i,b}/b_{i+1,b}}
+\]
+である。従って$\sigma\in\Gamma_q$であり、位置0の行列を固定した後の射影行列は
+式\eqref{eq:quantum-all-indexed-monomial}に強制される。
+逆に同式は正負の全整数で関係を保つので、任意の$(t,\sigma)$を実現する。
+核は任意の矢スカラー列であり、これで全自己同型を尽くす。
+
+位置0の行列の積から
+$(t,\sigma)(u,\tau)=(t\,\sigma(u),\sigma\tau)$を得る。
+式\eqref{eq:quantum-shift-cocycle}から
+$c_{\sigma\tau}=c_\sigma\,\sigma(c_\tau)$が$\mathbb T$で成立するので、
+式\eqref{eq:quantum-shift-automorphism}は群の自己同型である。
+その式は全添字の自己同型を一つ移動して位置0で評価したものにほかならない。
+\end{proof}
+\begin{remark}
+ここで$H_q$は全indexed自己同型を位置0で評価した有限模型である。
+定数窓の厳密4移動をFrobenius標準4移動と仮定していない。
+従って四つの定数関係だけの周期的安定群を、定理
+\ref{thm:finite-projective-graded-fiber}の$H_B$と取り違えない。
+全整数自己同型からスカラーを除くことで、両有限模型は自然に同一の群を記述する。
+特に基準1移動が厳密であっても$\varphi=1$とは限らない。
+\end{remark}
+
+\subsection{全特殊値の置換群}
+
+面に向きを付けた四つの値を
+\begin{equation}\label{eq:quantum-oriented-face-values}
+ (w_0,w_1,w_2,w_3)
+ =(T_{123},T_{023}^{-1},T_{013},T_{012}^{-1})
+\end{equation}
+と置くと$\prod_aw_a=1$である。
+\begin{proposition}[単項層の全有限成分]\label{prop:quantum-permutation-stabilizer}
+式\eqref{eq:quantum-permutation-group}の群は
+\begin{equation}\label{eq:quantum-face-permutation-rule}
+ \Gamma_q=\{\sigma\in S_4:
+ w_{\sigma(a)}=w_a^{\operatorname{sgn}(\sigma)}\text{ for every }a\}
+\end{equation}
+で計算できる。$n(q)=0,1$における全ての場合は次表で尽きる。
+多重度は四つの$w_a$の相等関係を表し、異なる文字は相異なる値を表す。
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$n(q)$ & 多重度 & 条件 & $\Gamma_q$\\
+\midrule
+$0$ & $4$ & 共通値$-1$ & $S_4$\\
+$0$ & $4$ & 共通値$\zeta$, $\zeta^2=-1$ & $A_4$\\
+$0$ & $3+1$ & $(a,a,a,a^{-3})$ & $C_3$\\
+$0$ & $2+2$ & $(a,a,a^{-1},a^{-1})$ & $C_4$\\
+$0$ & $2+2$ & $(a,a,-a^{-1},-a^{-1})$ & $C_2$, 二重互換\\
+$0$ & $2+1+1$ & 重複値が$-1$ & $C_2$, 単一互換\\
+$0$ & $2+1+1$ & 重複値が$-1$でない & $1$\\
+$0$ & $1+1+1+1$ & 全て相異なる & $1$\\
+$1$ & $3+1$ & $(1,\omega,\omega,\omega)$, $\omega^3=1\ne\omega$ & $C_3$\\
+$1$ & その他 & 上記以外 & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$C_3$は唯一の異なる値の位置を固定し、$C_4$は二つの逆数値の組を交換する4巡回群である。
+表の$C_2$の二つの埋込みを同一視しない。
+\end{proposition}
+\begin{proof}
+向き付けた三角形の符号を四面体の境界の符号と合わせると、
+置換による全体の向きの変化は$\operatorname{sgn}(\sigma)$となる。
+これが式\eqref{eq:quantum-face-permutation-rule}である。
+従って偶置換部分は各等値集合内の置換群と$A_4$との交わりであり、
+奇置換は各値をその逆数の位置へ送るものだけである。
+奇置換が一つあれば、それら全体は偶置換部分の一つの剰余類となる。
+
+$n(q)=0$では自己逆な値は$-1$しかない。
+全て相等なら共通値の4乗は1であり、$-1$では全置換、$\zeta^2=-1$では偶置換だけを許す。
+多重度$3+1$では偶置換部分は$C_3$である。奇置換があれば三重の値は自己逆でなければならず、
+積が1という条件から第四の値も$-1$となり、多重度の仮定に反する。
+多重度$2+2$では偶置換部分は二重互換による$C_2$である。
+奇置換があるのは二つの値が逆数である場合だけで、許される二つの奇置換は4巡回となる。
+積が1という条件は残る場合を$b=-a^{-1}$に限定する。
+多重度$2+1+1$では偶置換部分は自明である。奇置換は重複値を自己逆にする必要があり、
+それが$-1$なら二つの一重値が逆数となり、その二点だけを交換する互換を得る。
+全て相異なる場合、逆数対応が存在しても二組の交換という偶置換になるので、奇置換はない。
+
+$n(q)=1$では値1の位置を固定する。残る三値の積も1であり、値1を含まない。
+三値が同じなら原始3乗根で、許される置換は$C_3$。
+三値が同じでない場合には非自明な偶置換はない。
+奇置換による逆数対応は、一つの自己逆値$-1$と一組の逆数値を必要とし、
+積が$-1$になるので不可能である。二値が重複する場合にも、その重複値が$-1$なら
+残る値が1となるため除かれる。これで全場合を尽くす。
+\end{proof}
+
+\subsection{単項層の全graded表示と有限同型判定}
+
+\begin{theorem}[巡回積による全gradedファイバー]\label{thm:quantum-monomial-graded-fibers}
+$n(q)=0,1$とする。$\check A\simeq\check A(q)$を満たす全てのgraded代数は、
+$\sigma\in\Gamma_q$と$t=(t_0,t_1,t_2,t_3)\in(k^\times)^4$に対する
+\begin{equation}\label{eq:quantum-full-fiber-presentations}
+ A_{\sigma,t}
+ =k\langle x_0,x_1,x_2,x_3\rangle/
+ \left(t_bx_bx_{\sigma^{-1}(a)}
+       -q_{ab}t_ax_ax_{\sigma^{-1}(b)}:\ a<b\right)
+\end{equation}
+で尽くされる。各表示は全母数で標準14641型の二次Koszul左右AS正則代数である。
+
+$\mathcal C(\sigma)$を$\sigma$の巡回の集合、
+$P_C(t)=\prod_{a\in C}t_a$とする。
+二つの表示$A_{\sigma,t}$と$A_{\sigma',t'}$がgraded同型となる必要十分条件は、
+ある$\tau\in\Gamma_q$と$\lambda\in k^\times$について
+\begin{equation}\label{eq:quantum-cycle-isomorphism}
+ \sigma'=\tau\sigma\tau^{-1},\qquad
+ P_C(t')=\lambda^{|C|}P_C(c_\tau)P_{\tau^{-1}C}(t)
+ \quad\bigl(C\in\mathcal C(\sigma')\bigr)
+\end{equation}
+となることである。下の表を使えば$\lambda$を消去でき、
+高々24個の$\tau$と、各候補につき高々三つの巡回積の等式だけで判定できる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:quantum-monomial-indexed-automorphisms}と矢スカラーの除去により、
+全ファイバーは$H_q$の$\varphi$捩れた共役である。
+$(t,\sigma)$に対応する全indexed自己同型を厳密1移動と合成した根の位置0の行列は
+$D(t)P_\sigma$となる。系\ref{cor:finite-fiber-twisted-conjugacy}の再構成を用いると、
+関係空間は$(1\otimes(D(t)P_\sigma)^{-1})R(q)$であり、
+分母を払うと式\eqref{eq:quantum-full-fiber-presentations}となる。
+全母数の正則性は、再構成したindexed代数が$\check A(q)$と同型であることによる。
+有限次数の検査だけから正則性を推論しているのではない。
+
+$g=(u,\tau)\in H_q$による捩れた共役を計算すると、
+\begin{equation}\label{eq:quantum-affine-twisted-conjugacy}
+ (t,\sigma)\longmapsto
+ \left(c_\tau\,\tau(t)\,
+       \frac{u}{(\tau\sigma\tau^{-1})(u)},\,
+       \tau\sigma\tau^{-1}\right).
+\end{equation}
+固定した$\sigma'$に対し、$u/\sigma'(u)$の各巡回積は1である。
+逆に巡回積が全て1の四つの非零値は、各巡回に沿って再帰的に$u$を選ぶことで
+$u/\sigma'(u)$と書ける。
+射影対角行列の代表は共通スカラー$\lambda$だけ不定なので、
+これがちょうど式\eqref{eq:quantum-cycle-isomorphism}を与える。
+\end{proof}
+
+具体的に$\sigma'$の巡回型に応じて、次の$I_{\sigma'}(t)$を使う。
+$C$は非自明な巡回、$a,b$は固定点、$C_1,C_2$の順序は一度固定する。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+巡回型 & $I_{\sigma'}(t)$ & 母数の数\\
+\midrule
+$1+1+1+1$ & $(t_1/t_0,t_2/t_0,t_3/t_0)$ & $3$\\
+$2+1+1$ & $(t_b/t_a,\ P_C(t)/t_a^2)$ & $2$\\
+$2+2$ & $P_{C_1}(t)/P_{C_2}(t)$ & $1$\\
+$3+1$ & $P_C(t)/t_a^3$ & $1$\\
+$4$ & 空の組 & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+式\eqref{eq:quantum-cycle-isomorphism}は
+\[
+ \sigma'=\tau\sigma\tau^{-1},\qquad
+ I_{\sigma'}(t')=I_{\sigma'}(c_\tau\,\tau(t))
+\]
+と同値である。$2+2$と$4$の型で必要となる平方根・4乗根は代数閉体上で存在する。
+従ってこの表は存在条件を残した形式的な方程式ではなく、有限個の積・比の比較を与える。
+
+\begin{corollary}[巡回型ごとの母数と有限残余作用]\label{cor:quantum-monomial-cycle-strata}
+全ファイバーは$\Gamma_q$の共役類$[\sigma]$ごとの非交和
+\[
+ \coprod_{[\sigma]\subset\Gamma_q}Q_\sigma(k)/C_{\Gamma_q}(\sigma),
+ \qquad
+ Q_\sigma=\mathbb T/\{u/\sigma(u):u\in\mathbb T\}
+\]
+である。$Q_\sigma$は$\#\mathcal C(\sigma)-1$次元のトーラスであり、残余作用は
+\[
+ [t]\longmapsto[c_\tau\,\tau(t)]
+ \qquad(\tau\in C_{\Gamma_q}(\sigma))
+\]
+で与えられる。その同型判定は前定理の巡回積表で完了している。
+この表示は幾何学的graded同型類の集合についてのものであり、
+忘却射のstackや粗モジュライのファイバースキームの存在を仮定しない。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:quantum-affine-twisted-conjugacy}で、まず対角トーラスによる作用を割り、
+次に置換の共役類を分ける。固定した置換に残るのはその中心化群である。
+巡回積の表示からトーラスの次元と残余作用を得る。
+\end{proof}
+
+\begin{corollary}[単項層の全graded自己同型]\label{cor:quantum-monomial-graded-aut}
+$A_{\sigma,t}$に対し、有限群
+\[
+ J_{\sigma,t}=
+ \{\tau\in C_{\Gamma_q}(\sigma):
+ I_\sigma(t)=I_\sigma(c_\tau\,\tau(t))\}
+\]
+を定める。全射影安定群$Z_{\sigma,t}$は、式
+\[
+ (u,\tau)\in\mathbb T(k)\rtimes C_{\Gamma_q}(\sigma),\qquad
+ c_\tau\,\tau(t)\,\frac{u}{\sigma(u)}=t
+ \quad\text{in }\mathbb T(k)
+\]
+を満たす全ての組からなり、抽象群の完全列
+\[
+ 1\longrightarrow\mathbb T^\sigma(k)
+ \longrightarrow Z_{\sigma,t}
+ \longrightarrow J_{\sigma,t}\longrightarrow1,
+ \qquad
+ 1\longrightarrow k^\times
+ \longrightarrow\Aut_{\rm gr}(A_{\sigma,t})
+ \longrightarrow Z_{\sigma,t}\longrightarrow1
+\]
+がある。後者は中心拡大である。
+具体的には$\Aut_{\rm gr}(A_{\sigma,t})$は、上の$Z_{\sigma,t}\subset\PGL_4$
+の$\GL_4$における全逆像、すなわち条件を満たす単項行列$D(u)P_\tau$の
+全線型持上げからなる。この記述は群法も指定する。
+$r=\#\mathcal C(\sigma)$、$d=\gcd\{|C|:C\in\mathcal C(\sigma)\}$とすると、
+$\mathbb T^\sigma$の恒等成分は$(\mathbb G_m)^{r-1}$、成分群は$\mu_d$である。
+特に4巡回では$\mathbb T^\sigma=\mu_4$、二つの2巡回では
+$\mathbb T^\sigma$は二つの$\mathbb G_m$成分を持つ。これらの有限成分を除かない。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:quantum-affine-twisted-conjugacy}の固定条件を取る。
+指定した$\tau$について$u$が存在するための必要十分条件は巡回積の一致であり、
+解があれば全解は$\mathbb T^\sigma(k)$の一つの剰余類になる。
+従って第一の完全列を得る。第二は式\eqref{eq:graded-root-central-extension}による。
+その証明のスカラー再帰で位置0の補正を1に選べるので、
+各射影安定元の指定した線型持上げもgraded自己同型として実現する。
+
+$u\in\mathbb T^\sigma$の線型対角持上げでは、
+$\sigma(u)=\lambda u$となる共通スカラー$\lambda$が存在する。
+各巡回を一周すると$\lambda^{|C|}=1$なので$\lambda\in\mu_d$である。
+逆に任意の$\lambda\in\mu_d$について各巡回で初期値を選べば$u$を構成できる。
+$\lambda=1$の部分は巡回ごとに一定の倍率を持ち、共通倍率を割るため
+$(\mathbb G_m)^{r-1}$である。これで全成分も決まる。
+\end{proof}
+
+\begin{example}[四面体対称性で必要になる捩れ]\label{ex:quantum-tetrahedral-graded-fiber}
+$\zeta^2=-1$とし、星正規形を
+\[
+ (q_{12},q_{13},q_{23})=(-\zeta,\zeta,-\zeta)
+\]
+とする。このとき$w_a=\zeta$で$\Gamma_q=A_4$である。
+恒等置換に対応する部分は$\mathbb T(k)$上の明示作用
+$t\mapsto c_\tau\,\tau(t)$による商である。
+二重互換$\sigma=(01)(23)$の巡回積座標を
+$z=t_0t_1/(t_2t_3)$とすると、中心化群の残余作用は
+\[
+ z\longmapsto z,\qquad z\longmapsto-1/z
+\]
+である。実際、$\tau=(02)(13)$では
+$c_\tau=(1,\zeta,1,-\zeta)$となり、二つの巡回を交換する。
+二つの3巡回共役類では、それぞれ$(123)$とその逆を代表に選べば
+中心化群の$c_\tau$は1であり、各部分は$k^\times$となる。従って全ファイバーは
+\[
+ \bigl(\mathbb T(k)/A_4\bigr)_{\text{上の明示作用}}
+ \ \sqcup\ \bigl(k^\times/(z\sim-1/z)\bigr)
+ \ \sqcup\ k^\times\ \sqcup\ k^\times
+\]
+である。
+
+この基準graded代数の自己同型が誘導する置換は、$c_\sigma=1$を満たすもの、
+すなわち位置0を固定する$C_3$に限られる。
+従ってその通常の自己同型twistからは二重互換の部分へ到達できない。
+この例は、一般の一移動の分類を通常の自己同型twistだけへ置き換えられないことも示す。
+\end{example}
+
+\begin{corollary}[どの固定代表からも通常twistでは尽くせないファイバー]
+\label{cor:quantum-tetrahedral-no-ordinary-base}
+例\ref{ex:quantum-tetrahedral-graded-fiber}のファイバーでは、任意の一つのgraded代表$A_s$を固定しても、
+$A_s$のgraded自己同型による一回の通常twistのgraded同型類の集合は、全ファイバーの真部分集合である。
+\end{corollary}
+\begin{proof}
+根$s=(t,\sigma)$の置換型は、定理\ref{thm:quantum-monomial-graded-fibers}により
+$A_4$の共役を除いて定まる。$A_s$のgraded自己同型が誘導する置換$\tau$は
+$\sigma$の中心化群に属し、その自己同型による通常twistの根置換は$\sigma\tau$となる。
+$\sigma$が3巡回なら中心化群は$C_3$なので二重互換型へ到達できず、
+$\sigma$が二重互換なら中心化群は$V_4$なので3巡回型へ到達できない。
+
+$\sigma=1$の場合、到達する置換は
+\[
+ J_t=\{\tau\in A_4:c_\tau\,\tau(t)=t\}
+\]
+に属する。この部分群が全置換型を含むには、位数2と位数3の元をともに含まなければならない。
+位数3の元で一つの二重互換を共役すると$V_4$の三つの非自明元を得るので、
+その場合は$J_t=A_4$である。一方、$A_s=A_{1,t}$は量子多項式代数であり、
+その係数は$q^t_{ab}=q_{ab}t_a/t_b$である。
+$J_t=A_4$ならこの係数は全ての$A_4$の置換で不変となる。
+各辺を反転する二重互換が存在するため$(q^t_{ab})^2=1$となり、全三角積は$\pm1$になる。
+これは、対角比で変わらない元の三角積が$\pm\zeta$であることに矛盾する。
+従ってこの場合も少なくとも一つの置換型へ到達できない。
+全ファイバーには既述の全置換型が実現するので、いずれの場合も真部分集合となる。
+\end{proof}
+本系の新規性は未確認である。途中で基準代数を変更する通常twistの反復については主張しない。
+
+\subsection{二平面支持の全graded表示}
+\label{sec:quantum-two-plane-graded-fibers}
+三角積が1となる三角形が正確に二つなら、共通辺を$01$として
+系\ref{cor:quantum-torus-normal-form}を適用することにより
+\[
+ q_{01}=q_{02}=q_{03}=q_{12}=q_{13}=1,\qquad q_{23}=t\ne1
+\]
+に直せる。以下ではこの正規化した代表
+\[
+ A_t=\operatorname{Sym}(U)\otimes
+ k\langle y,z\rangle/(zy-t yz),\qquad \dim U=2,\qquad B_t=\check A_t
+\]
+を基準とする。$U$は中心的な次数一部分空間である。
+$S$を$U$上は恒等、$y,z$を交換する四次行列とし、
+$\widetilde H_0=\{\operatorname{diag}(M,a,b):M\in\GL(U),\ a,b\in k^\times\}$と置く。
+$t$と$t^{-1}$は外二線の交換で同じindexed対象を与えるが、以下のファイバーでは$t$を固定する。
+
+\begin{theorem}[二平面層の全gradedファイバー]\label{thm:quantum-two-plane-graded-fibers}
+全射影indexed自己同型群は、位置零への評価によって
+\[
+ H_t=\begin{cases}
+ \widetilde H_0/k^\times,&t\ne\pm1,\\
+ (\widetilde H_0/k^\times)\rtimes\langle S\rangle,&t=-1
+ \end{cases}
+\]
+と同一視できる。全てのindexed自己同型は各矢でこの一つの行列のスカラー倍であり、
+strict一移動による$H_t$上の作用は恒等である。
+従って$\Phi^{-1}([B_t])$は$H_t(k)$の通常の共役類の集合である。
+線型持上げ$h$に対する通常の右twist $A_t^h$が全表示を与え、全て標準14641型となる。
+通常twistによるこの記述は、正規化した$A_t$を基準としている。
+
+$[(M,a,b)]$を$(C,r)=(M/a,b/a)$と書けば、
+$\widetilde H_0/k^\times\simeq\GL_2\times\mathbb G_m$であり、全同型条件は次の通りである。
+\begin{enumerate}
+\item $t\ne\pm1$では、代表は$h=\operatorname{diag}(C,1,r)$で、
+$r\in k^\times$と$C\in\GL_2$の通常の共役類が完全不変量である。
+すなわち半単純型は$(\{\lambda,\mu\},r)$、非自明Jordan型は$(\lambda,r)$で、
+全ての固有値と$r$は非零である。半単純型の$\lambda=\mu$とJordan型は区別する。
+\item $t=-1$の偶成分では、上の共役類にさらに
+\begin{equation}\label{eq:quantum-two-plane-even-involution}
+ (C,r)\sim(C/r,r^{-1})
+\end{equation}
+を課す。半単純型では$(\{\lambda,\mu\},r)\sim
+(\{\lambda/r,\mu/r\},r^{-1})$、Jordan型では
+$(\lambda,r)\sim(\lambda/r,r^{-1})$であり、これ以外の同一視はない。
+\item $t=-1$の奇成分では、代表を$h=\operatorname{diag}(C,S|_{\langle y,z\rangle})$
+とできる。全同型条件は$C$の通常の共役と$C\sim-C$である。
+正規化前の根$(C,r)S$について
+\[
+ d=\det C/r\ne0,\qquad e=(\operatorname{tr}C)^2/r
+\]
+を用いれば、$e-4d\ne0$の各$(d,e)$には半単純型が一つ、
+$e=4d$の各$d\ne0$にはスカラー型と非自明Jordan型が一つずつある。
+これは重複のない全パラメータ表示である。
+\end{enumerate}
+$t=-1$の偶成分と奇成分の表示が互いにgraded同型となることはない。
+\end{theorem}
+\begin{proof}[全整数の自己同型と全根]
+定理\ref{thm:quantum-indexed-all}の点対応を用いる。
+左支持は二平面$\mathbb P(U+ky)$、$\mathbb P(U+kz)$と、
+唯一の一次元既約成分$\mathbb P(ky+kz)$の和である。
+二平面の交線と残る直線の付着二点は内在的なので、各位置の行列は
+\[
+ g_i=\operatorname{diag}(M_i,a_i,b_i)S^{\varepsilon_i}
+\]
+に限られる。二つの外頂点は点対応でそれぞれ固定されるため、
+$\varepsilon_i$は$i$によらない。
+
+二平面それぞれの上で点対応は恒等である。
+そのグラフの保存から、$g_i$と$g_{i+1}$は各平面への制限で射影的に一致する。
+共通線$\mathbb P(U)$上の写像は非零であるから、二つの比例定数は一致する。
+二平面が全四次元空間を張ることと合わせて$g_{i+1}=c_i g_i$を得る。
+従って全整数にわたる射影像は一つの行列で決まる。
+外直線上の点対応は$[y:z]\mapsto[y:t^{-1}z]$である。
+対角変換はこれと可換し、交換$S$が可換する条件は$t^2=1$、すなわち$t=-1$である。
+逆に$\widetilde H_0$は常に全二次関係を保ち、$t=-1$では$S$も保つ。
+任意の矢スカラー列もindexed自己同型なので、全群の主張を得る。
+
+$B_t$はstrict一周期であり、一移動構造はstrict shiftを介して
+indexed自己同型と同一視できる。従ってその各矢行列も射影的に一定で、
+補題\ref{lem:one-shift-scalar-gauge}により定数のgraded自己同型$h$まで補正できる。
+全自己同型の射影列も一定なので、根の同値は$H_t$の通常共役に正確に一致する。
+命題\ref{prop:graded-period}の再構成積は通常の右twistとなり、全表示のindexed代数が
+$B_t$と同型であることから全次数Koszul性・左右AS正則性と数値型も従う。
+\end{proof}
+\begin{proof}[全共役類]
+$(C,r)$の積は成分ごとの積である。
+従って$t\ne\pm1$では$C$の二次行列Jordan分類と$r$がそのまま全共役類を与える。
+$t=-1$では$S$の作用が$(C,r)\mapsto(C/r,r^{-1})$なので偶成分の主張を得る。
+$J(\lambda)/r$は$J(\lambda/r)$と共役であり、非自明Jordan型も落ちない。
+
+奇根を$(C,r)S$と書くと、$(D,s)$による共役は
+\begin{equation}\label{eq:quantum-two-plane-odd-conjugacy}
+ (C,r)S\longmapsto(sDCD^{-1},s^2r)S
+\end{equation}
+である。$S$による共役$(C/r,r^{-1})S$も、この式で$D=1,s=1/r$とすれば得られる。
+代数閉体上で$r$を1へ直し、残る$s=\pm1$を割れば$C$の共役と$C\sim-C$だけが残る。
+$d=\det C/r$と$e=(\operatorname{tr}C)^2/r$はこの全操作の不変量である。
+$r=1$に直した後にはtraceが符号まで、determinantが正確に復元されるため、
+$e-4d\ne0$では相異なる二固有値の組を共通符号まで復元できる。
+$e=4d$ではスカラーとJordanの二型が残り、他にはない。
+最後に成分群$H_{-1}/H_0\simeq C_2$への像は共役不変なので偶型と奇型は重ならない。
+\end{proof}
+
+\begin{remark}[二次関係の明示]
+$\Lambda^2U$は$U\otimes U$内の交代関係直線とする。
+偶根$h=\operatorname{diag}(C,1,r)$の代数は
+\begin{equation}\label{eq:quantum-two-plane-even-relations}
+ (1\otimes C^{-1})\Lambda^2U=0,\qquad
+ yu=(Cu)y,\qquad zu=r^{-1}(Cu)z,\qquad zy=tr^{-1}yz
+ \quad(u\in U)
+\end{equation}
+で与えられる。$C$が対角なら量子表示になり、非自明Jordan型では
+$U$の二生成元部分にもJordan型関係が現れる。
+奇根$h=\operatorname{diag}(C,S|_{\langle y,z\rangle})$では
+\begin{equation}\label{eq:quantum-two-plane-odd-relations}
+ (1\otimes C^{-1})\Lambda^2U=0,\qquad
+ yu=(Cu)z,\qquad zu=(Cu)y,\qquad y^2+z^2=0
+ \quad(u\in U)
+\end{equation}
+となる。いずれも$R_h=(1\otimes h^{-1})R_t$を展開した式である。
+\end{remark}
+
+\begin{corollary}[二平面層の全graded自己同型]\label{cor:quantum-two-plane-graded-aut}
+上の代表$A_t^h$のgraded自己同型は、次の行列で正確に尽くされる。
+ここで$\widetilde H_t$は$H_t$の$\GL(U\oplus ky\oplus kz)$における逆像を表す。
+\begin{enumerate}
+\item 偶根$h=\operatorname{diag}(C,1,r)$では、偶自己同型は
+\[
+ \operatorname{diag}(D,a,b),\qquad DC=CD,\quad a,b\in k^\times
+\]
+であり、$C_{\GL_2}(C)\times\mathbb G_m^2$をなす。
+$t=-1$のときにはさらに
+\[
+ \operatorname{diag}(D,a,b)S,\qquad r^2=1,\quad DCD^{-1}=rC
+\]
+が全奇自己同型である。
+追加成分が存在する条件は$r=1$、または$r=-1$かつ$\operatorname{tr}C=0$である。
+\item 奇根$h=\operatorname{diag}(C,S|_{\langle y,z\rangle})$では、全自己同型は
+\begin{equation}\label{eq:quantum-two-plane-odd-aut}
+ \operatorname{diag}(D,a,\varepsilon a)S^\delta,
+ \quad DCD^{-1}=\varepsilon C,\quad a\in k^\times,
+ \quad\varepsilon\in\{1,-1\},\quad\delta\in\{0,1\}
+\end{equation}
+である。$\operatorname{tr}C\ne0$なら
+$C_{\GL_2}(C)\times\mathbb G_m\times C_2$となる。
+$\operatorname{tr}C=0$なら相異なる固有値$\lambda,-\lambda$の基底で、
+$\varepsilon=1$の$D$は対角、$\varepsilon=-1$の$D$は反対角である。
+この場合の恒等成分は$\mathbb G_m^3$、全群の連結成分は四つである。
+\end{enumerate}
+通常の二次行列中心化群$C_{\GL_2}(C)$は、相異なる二固有値なら$\mathbb G_m^2$、
+スカラーなら$\GL_2$、非自明Jordan型なら$\mathbb G_m\times\mathbb G_a$である。
+\end{corollary}
+\begin{proof}
+全indexed自己同型の射影一定性から、$A_t^h$のgraded自己同型の次数一行列$g$は
+$\widetilde H_t$に属し、$ghg^{-1}=c h$をある$c\in k^\times$について満たす。
+逆にこの条件なら
+\[
+ (g\otimes g)(1\otimes h^{-1})R_t
+ =(1\otimes gh^{-1}g^{-1})R_t=(1\otimes h^{-1})R_t
+\]
+なのでgraded自己同型になる。
+
+偶根に偶$g$を代入すると$c=1$、$DC=CD$を得る。
+奇$g$なら外の二対角係数から$c=r$かつ$r^2=1$を得て、$DCD^{-1}=rC$が残る。
+$r=-1$で$C\sim-C$となる必要十分条件は$\operatorname{tr}C=0$である。
+実際、必要性はtraceで分かり、逆に可逆二次行列のtraceが零なら固有値は相異なる
+$\lambda,-\lambda$なので両固有線の交換が求める同型になる。
+
+奇根では、偶奇いずれの$g=\operatorname{diag}(D,a,b)S^\delta$についても
+外二次ブロックの条件は$a/b=b/a=c$であり、$c=\varepsilon=\pm1$、$b=\varepsilon a$となる。
+残る条件は$DCD^{-1}=\varepsilon C$である。
+traceが非零なら$\varepsilon=1$だけが残り、外交換は他の二因子と可換する。
+traceが零なら上の固有基底で対角・反対角の二可能性があり、独立な$\delta$と合わせて四成分となる。
+中心化群の表示は二次Jordan形から直接従う。
+
+以上は全$k$点の必要十分条件である。
+graded自己同型群は二次関係を保つ$\GL_4$の閉部分群であり、標数零では群スキームが滑らかである。
+従って通常の自己同型代数群も掲げた明示行列群と一致する。
+\end{proof}
+\begin{remark}
+奇根のtrace零の場合、四成分を無条件に分裂半直積と扱わない。
+$C=\operatorname{diag}(\lambda,-\lambda)$、$P$をその二固有線の交換とすると、
+$E=\operatorname{diag}(P,1,-1)$と外交換$S$はともに対合だが、
+その交換子は$\operatorname{diag}(I_U,-1,-1)$である。
+式\eqref{eq:quantum-two-plane-odd-aut}はこの群法も保った全行列表示である。
+ファイバーの以上の分類は幾何学的点の同型類についてであり、
+任意基底上のstack同値や粗モジュライのファイバースキームの記述とは区別する。
+\end{remark}
+
+\subsection{全非零量子母数での全ファイバー}
+
+\begin{theorem}[量子多項式由来の全gradedファイバー]\label{thm:quantum-full-graded-fibers}
+六つの$q_{ab}$が全て非零である量子多項式代数$A(q)$について、
+$\check A\simeq\check A(q)$を満たす標準14641型graded代数$A$の全graded同型類は、
+次の四場合で完全に記述される。
+\begin{enumerate}
+\item $n(q)=0,1$では定理\ref{thm:quantum-monomial-graded-fibers}の単項根の表示と
+巡回積による有限同型判定を用いる。有限置換群の全特殊値は
+命題\ref{prop:quantum-permutation-stabilizer}の表で尽きる。
+\item $n(q)=2$では二平面の共通辺を選んで$A_t$に正規化し、
+定理\ref{thm:quantum-two-plane-graded-fibers}の全Jordan型と、
+$t=-1$で加わる偶奇の同型条件を用いる。
+\item $n(q)=4$では裸のindexed対象は多項式窓であり、
+系\ref{cor:polynomial-graded-roots-three-cyclic}の$\PGL_4(k)$共役類で尽くされる。
+代表は$S=k[x_0,x_1,x_2,x_3]$の通常の右自己同型twist $S^M$で、
+$M\in\GL_4(k)$の可逆Jordan形を、全固有値への共通非零倍率とブロックの並べ替えで割ればよい。
+\end{enumerate}
+全代表は全次数で二次Koszul左右AS正則かつ標準14641型である。
+これは固定した量子多項式同士の同型条件だけでなく、
+量子多項式として表示されないgraded代数も含めた全ファイバーの分類である。
+\end{theorem}
+\begin{proof}
+四つの三角積の関係から$n(q)=0,1,2,4$で尽きる。
+最初の二場合と二平面の場合はそれぞれ参照した全自己同型・全根の分類による。
+全ての三角積が1なら定理\ref{thm:quantum-indexed-all}で裸の対象が多項式窓に一致し、
+既存の全根の結果を適用できる。$\PGL_4$での共役は$\GL_4$での共役と共通倍率による同一視なので、
+通常のJordan形が全ての非半単純型も含めた必要十分な表示を与える。
+全次数正則性は各根から再構成したindexed代数との同型により従う。
+\end{proof}
+
+\begin{corollary}[全ファイバー内の量子多項式部分]\label{cor:quantum-fiber-quantum-representatives}
+前定理の代表が、何らかの非零母数の量子多項式代数とgraded同型になる必要十分条件は次の通りである。
+\begin{enumerate}
+\item $n(q)=0,1$では$\sigma=1$。
+\item $n(q)=2$では根が偶成分に属し、$C\in\GL_2$が半単純であること。
+\item $n(q)=4$では$M\in\GL_4$が半単純であること。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+零または一つの平面を持つ支持では四つの座標頂点が内在的に復元される。
+量子多項式の点対応は各頂点を固定するが、単項根$\sigma$からの対応は
+その四点に$\sigma$またはその逆の置換を誘導する。
+従って非自明な$\sigma$はどのgraded基底変更によっても量子多項式の対応にならない。
+$\sigma=1$なら式\eqref{eq:quantum-full-fiber-presentations}自体が量子表示である。
+
+二平面の場合、量子多項式の点対応は各二次元既約成分を保存するため、二平面を交換する奇根は除かれる。
+共通交線上の量子多項式の対応は対角化可能な射影写像である。
+偶根ではこの写像のJordan型が$C$の射影Jordan型で決まるので、非自明Jordan型も除かれる。
+逆に$C$が半単純なら、$U$内で対角化して
+式\eqref{eq:quantum-two-plane-even-relations}を量子関係に直せる。
+
+全支持が$\mathbb P^3$の場合には、点対応そのものの$\PGL_4$共役型が全根を区別する。
+量子多項式の対応は対角化可能であり、逆に半単純な根を対角化すれば量子表示を得る。
+\end{proof}
+\begin{remark}
+以上は全graded同型類とその全射影安定群を使う分類である。
+閉軌道だけを同一視する粗い不変式商のファイバーや、
+量子対象への軌道閉包・特殊化の分類と混同しない。
+全非零量子母数についてのこの計算から、全AS対象の像の被覆や全既約成分の尽性は結論しない。
+証明は本節と直接参照先に置き、先行結果である量子同士の同型判定と、
+本節で明示的に整理した全ファイバー・特殊値・族外表示の計算を区別する。
+後者の新規性の最終照合は未了である。
+\path{computations/verify_quantum_graded_fibers.py}は有限群の表、cocycle、巡回積、
+有限安定群の成分、および二平面の行列恒等式を厳密に検算する。
+その成功は点対応による全自己同型の尽くしの証明や、形式証明器での検証を代用しない。
+\end{remark}

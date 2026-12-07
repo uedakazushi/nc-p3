@@ -273,6 +273,62 @@
         "date": "2026-12-07",
         "scope": "Written proof and stated direct inputs checked in this turn; no formal proof, human review or exhaustive novelty determination."
       }
+    },
+    {
+      "id": "QUANTUM-MONOMIAL-GRADED-FIBERS",
+      "status": "proof_written",
+      "statement": "For every nonzero four-variable quantum indexed point with zero or one unit triangle, evaluation at position zero identifies the full projective indexed automorphism group with T semidirect Gamma, T=(G_m)^4/G_m; the complete permutation group and shift cocycle are explicit. Every graded root has an explicit monomial presentation. Two roots are graded isomorphic exactly when one of at most 24 permutations conjugates their permutation parts and the weighted cycle products match; thus no abstract orbit problem remains. All exceptional face multiplicities and disconnected diagonal stabilizers are retained. At the A4 tetrahedral point, no choice of a fixed graded representative makes its single ordinary-automorphism twists cover the full fiber; this does not address iterated changes of base.",
+      "proof": "sections/quantum_indexed.tex:thm:quantum-monomial-indexed-automorphisms; prop:quantum-permutation-stabilizer; thm:quantum-monomial-graded-fibers; cor:quantum-monomial-cycle-strata; cor:quantum-monomial-graded-aut; cor:quantum-tetrahedral-no-ordinary-base",
+      "dependencies": [
+        "QUANTUM-INDEXED-ALL",
+        "QUANTUM-TORUS-NORMAL-FORM",
+        "FINITE-PROJECTIVE-GRADED-FIBER",
+        "sections/four_window.tex:prop:graded-period; lem:one-shift-scalar-gauge"
+      ],
+      "verification": [
+        "computations/verify_quantum_graded_fibers.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Point-support argument, full integer extension, cocycle orientation, cycle-product necessity and sufficiency, permutation table and stabilizer components checked by the main and an independent working agent. The natural constant quantum coordinates are not assumed Frobenius-canonical. Exact reexecution status is in validation.json; no formal proof or exhaustive novelty determination. The no-ordinary-base obstruction is proved from the C3/V4 centralizers and the impossibility of A4-invariant quantum coefficients with primitive fourth-root triangle values."
+      }
+    },
+    {
+      "id": "QUANTUM-TWO-PLANE-GRADED-FIBERS",
+      "status": "proof_written",
+      "statement": "For the normalized two-plane quantum point A_t=Sym(U) tensor k<y,z>/(zy-t yz), dim U=2 and t nonzero not one, all projective indexed automorphisms are constant. The full fiber is ordinary conjugacy in GL2 x G_m for t not minus one and in its explicitly acting C2 extension for t=-1. Even roots are GL2 Jordan classes (C,r), with the extra involution (C/r,r^{-1}) at t=-1. Odd roots at t=-1 are GL2 Jordan classes modulo C -> -C. All defining relations, all graded automorphisms including finite components, and the ordinary-twist exhaustion from this normalized base are explicit.",
+      "proof": "sections/quantum_indexed.tex:thm:quantum-two-plane-graded-fibers; cor:quantum-two-plane-graded-aut",
+      "dependencies": [
+        "QUANTUM-INDEXED-ALL",
+        "QUANTUM-TORUS-NORMAL-FORM",
+        "FINITE-PROJECTIVE-GRADED-FIBER",
+        "sections/four_window.tex:prop:graded-period; lem:one-shift-scalar-gauge"
+      ],
+      "verification": [
+        "computations/verify_quantum_graded_fibers.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "Full stabilizer from the two planes and external line, constancy at every integer index, conjugacy and Jordan classification, all relation formulas and centralizer components independently checked. Exhaustion by ordinary twists is asserted for the normalized base only. Exact matrix reexecution status is in validation.json; no formal proof or exhaustive novelty determination."
+      }
+    },
+    {
+      "id": "QUANTUM-FULL-GRADED-FIBERS",
+      "status": "proof_written",
+      "statement": "The geometric fiber [A] -> [check A] over every indexed point represented by a nonzero six-parameter four-variable quantum polynomial algebra is completely classified, including graded presentations outside the quantum family. The zero/one unit-triangle monomial cases, two-plane Jordan cases and polynomial PGL4-conjugacy case cover all parameters. The criterion for a root to have a quantum polynomial presentation is also necessary and sufficient: trivial vertex permutation in the monomial cases, even component with semisimple GL2 block in the two-plane case, and semisimple projective root in the polynomial case. No arbitrary-base stack or attraction-fiber classification is inferred.",
+      "proof": "sections/quantum_indexed.tex:thm:quantum-full-graded-fibers; cor:quantum-fiber-quantum-representatives",
+      "dependencies": [
+        "QUANTUM-MONOMIAL-GRADED-FIBERS",
+        "QUANTUM-TWO-PLANE-GRADED-FIBERS",
+        "sections/polynomial_pullback_component.tex:cor:polynomial-graded-roots-three-cyclic"
+      ],
+      "verification": [
+        "computations/verify_quantum_graded_fibers.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-07",
+        "scope": "All possible unit-triangle counts and the quantum-presentation criterion reviewed. Polynomial conjugacy classification is a retained previously written input. Quantum-to-quantum indexed equivalence is attributed to Vitoria arXiv:1001.4400v3 Theorem 2.5 and Remark 2.6; novelty of the explicit full-fiber calculation remains unconfirmed."
+      }
     }
   ]
 }

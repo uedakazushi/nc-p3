@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "scope": "Current mathematical objectives and proposed work cards. Priorities are the graded-to-indexed image, all fibers, and irreducible components meeting that image; complete classification remains the highest goal. Execution is governed by research/STATE.json. This organization pass starts no research; receiving the new Codex research instruction authorizes restart.",
+  "scope": "Current mathematical objectives and work cards. Priorities are the graded-to-indexed image, all fibers, and irreducible components meeting that image; complete classification remains the highest goal. Execution and the current resume card are governed by research/STATE.json.",
   "tasks": [
     {
       "id": "AS4-FIBERS-012",
       "priority": 1,
-      "status": "partial_finite_reduction_and_isolated_fiber",
-      "objective": "有限射影四窓の全安定群と捩れた共役を各像の層で決定し、Φの全gradedファイバーを分類する。一般有限比較と孤立splitファイバーは証明済み。",
-      "next_action": "quantum-graded-fibers で全量子族の射影安定群を求める。まず一般トーラス層を決め、次に特殊値の有限成分と非トーラス化を扱う。像のatlas・成分研究と並行する。",
+      "status": "partial_finite_reduction_quantum_and_isolated",
+      "objective": "有限射影模型の全安定群と捩れた共役を各像の層で決定し、Φの全gradedファイバーを分類する。一般有限比較・孤立split点・全非零量子由来の点は証明済み。",
+      "next_action": "as4-image-atlas で量子型以外の係数層を選ぶ際に、その全射影安定群と移動作用を同時に抽出する。量子全ファイバー・指定Clifford点・孤立split点を再び未解決にせず、未処理の像の層へ進む。",
       "proposed_work_cards": [
         "quantum-graded-fibers"
       ]
@@ -90,12 +90,12 @@
     }
   ],
   "resume_candidates": {
-    "task_id": "AS4-FIBERS-012",
+    "task_id": "AS4-IMAGE-013",
     "status": "proposed_not_started",
-    "objective": "像・全ファイバー・像と交わる既約成分を優先する。最初に一移動構造の全軌道と有限窓比較の不足を扱い、像のatlasを並行する。",
-    "immediate_next_action": "新しいCodex研究指示を受けたら as4-fiber-model を開き、対象・商の意味・直接入力を固定し、有限窓比較の未証明補題を一つ証明または反証する。",
-    "known_obstruction": "通常の一自己同型twistだけで全ファイバーを尽くすとは限らない。標準四周期化は裸の同型類の比較であり、根の軌道や群oidをそのまま有限窓へ移す主張は別途必要。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
-    "state_of_claim": "現在の既存結果と未決定の区別は research/notes/graded_image_fibers.tex に集約する。この課題更新は新しい数学的成果・証明監査・研究開始を意味しない。",
+    "objective": "全非零量子由来の全gradedファイバーを入力として、量子型以外の一係数族のindexed像と重複を求める。像の特殊点を通る成分を並行する。",
+    "immediate_next_action": "as4-image-atlas の固定入力から一つの未処理係数族を選び、全母数正則性・標準型・被覆の仮定を照合して一つのindexed同型必要十分条件を証明する。",
+    "known_obstruction": "全ファイバーの幾何学的同型類は有限化済みだが、任意基底のstack比較は別問題である。通常twistだけで尽くさない基準表示もある。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
+    "state_of_claim": "量子全ファイバーの証明は現行本文へ統合した。次に選ぶ非量子係数族の分類は未開始。確実性と今回の検証範囲は成果索引・validationを参照する。",
     "handoff_rule": "各数学的区切りに次の具体的操作へ上書きする。時系列進捗・解決済み主張の長い列挙を課題に蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -107,11 +107,15 @@
     {
       "id": "quantum-graded-fibers",
       "parent_task_id": "AS4-FIBERS-012",
-      "status": "proposed_not_started",
+      "status": "completed_all_nonzero_quantum_parameters",
       "title": "量子族の全gradedファイバーを安定群から決める",
       "objective": "非零六係数の量子多項式由来の全indexed対象について、量子族外へ出る表示も含む全gradedファイバーを求める。",
-      "first_action": "quantum_indexedの全特殊値のindexed同型証明から、自己同型の場合の全射影安定群H_Bを取り出す。最初に三角積の一般層でH_Bがトーラスかを証明し、一移動作用phiを決める。その後に有限成分・非トーラス安定群の特殊層を扱う。",
+      "first_action": "完了した全分類は sections/quantum_indexed.tex の thm:quantum-full-graded-fibers を参照する。0・1・2・4面の全特殊値、族外表示、量子表示を持つ必要十分条件を含む。次は as4-image-atlas から量子型以外の層を選ぶ。",
       "seed_sources": [
+        {
+          "path": "sections/quantum_indexed.tex",
+          "label": "thm:quantum-full-graded-fibers"
+        },
         {
           "path": "sections/quantum_indexed.tex",
           "label": "thm:quantum-indexed-all"
@@ -130,10 +134,10 @@
         "H_Bは全四窓の射影安定群であり、一つのgraded代表のAut_gr/k-starと区別する。",
         "Frobenius標準化、頂点スカラー、特殊値の有限成分を明示する。"
       ],
-      "completion_condition": "選んだ層の全H_Bとphiを証明し、T_B(k)/H_B(k)の重複ないパラメータと代表を与える。量子族全体が未完なら残る特殊層を明記する。",
+      "completion_condition": "全非零六係数で全安定群と移動作用を決め、巡回積とJordan型による明示的な同型必要十分条件、全代表を与える。",
       "fallback": "一般層に射影安定群の追加成分があればその作用を先に決める。一般有限比較や孤立splitの再証明へ戻らない。",
-      "dependency_state": "一般有限比較とトーラス系は今回点検済み。量子族の全安定群の抽出は未開始。",
-      "verification": "課題設計のみ。量子族の新しい全ファイバー計算は未実施。",
+      "dependency_state": "一般有限比較、量子の全支持型・正規化・全整数への延長を点検。多項式層は既存のPGL4全根定理を使用。量子同士の比較はVitoriaの既知結果として帰属を確認。",
+      "verification": "全層の証明を作成し別担当と論理点検した。全Gamma表、cocycle、cycle積、GL2行列式の厳密検算の実施範囲はvalidation.json。形式証明・新規性最終確認は未実施。",
       "authorization": "ユーザーの2026-12-07の研究再開指示による。"
     },
     {
@@ -142,7 +146,7 @@
       "status": "completed",
       "title": "全一移動構造と有限窓の比較を厳密にする",
       "objective": "全整数添字での軌道表示とスカラー除去を入力に、有限窓が全ての根とその同値関係を過不足なく表すための比較命題を決着させる。",
-      "first_action": "完了した比較の正本は sections/four_window.tex の thm:finite-projective-graded-fiber。次の計算は quantum-graded-fibers を参照する。",
+      "first_action": "完了した比較の正本は sections/four_window.tex の thm:finite-projective-graded-fiber。全非零量子由来の適用は quantum-graded-fibers で完了。次の未処理層は as4-image-atlas から選ぶ。",
       "seed_sources": [
         {
           "path": "sections/four_window.tex",
@@ -183,7 +187,7 @@
       "status": "proposed_not_started",
       "title": "一つのgraded係数族をindexed像へ降ろす",
       "objective": "利用可能なgraded被覆から自己同型twist係数を除き、最小周期1部分の明示的な被覆と族間重複を求める。",
-      "first_action": "research/BASELINE.md の固定入力から一つの利用可能な係数族を選び、全母数正則性・標準数値型・代数閉拡大体上の被覆の仮定を照合する。H^iによるtwist解消後の関係空間を用い、その族のindexed同型の必要十分条件を特殊値まで求める。",
+      "first_action": "research/BASELINE.md の固定入力から量子型以外の一つの利用可能な係数族を選び、全母数正則性・標準数値型・代数閉拡大体上の被覆の仮定を照合する。H^iによるtwist解消後の関係空間を用い、その族のindexed同型の必要十分条件を特殊値まで求める。量子由来の点との重複は既知の全量子判定と点支持などの不変量で処理する。",
       "seed_sources": [
         {
           "path": "research/notes_ja.tex",
