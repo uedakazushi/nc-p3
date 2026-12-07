@@ -6858,3 +6858,72 @@ $\alpha,\beta$ の係数環倍であり、両平方は零である。
 これにより $N$ 上の五つの零積を得る。
 混合積の等式は持上げの定義から直接従う。
 \end{proof}
+
+\begin{corollary}[被約環と Ore 冪零族の貼り合わせ]
+\label{cor:central-pbw-support-one-nilradical-gluing}
+支持数一の完備局所環を $R$、実 Ore 平方零族の環への全射を
+$\rho\colon R\twoheadrightarrow D$ と書く。
+$S=k[[s,h_*,v_*]]$、$a=\rho(\widetilde A)$、$b=\rho(\widetilde B)$ とおくと
+\[
+ D=S[a,b]/(a^2,b^2),\qquad
+ E=D/(h_*v_*a,h_*v_*b),\qquad
+ R\simeq R_{\mathrm{red}}\times_E D.
+\]
+また $\operatorname{Ann}_R(N)=\rho^{-1}((ab))$、
+$\operatorname{Ann}_R(N^2)=\rho^{-1}((a,b))$ である。
+後者は実被約 Ore 枝のイデアルに等しい。
+\end{corollary}
+\begin{proof}
+$D$ の元の係数座標と $s,h_*,v_*$ は第二トーラスの重み零を持つ。
+後者の被約商での一次部は独立である。
+重み零部分は係数環と $\alpha\beta$ の係数環倍の直和なので、
+形式逆関数定理により、後者の座標で係数環を取り直せる。
+重み $2,-2$ の部分はそれぞれ $\alpha,\beta$ の係数環倍であり、
+$a,b$ の一次部は非零なので、これらは元の生成元の単元倍である。
+従って新座標で上記の $D$ の表示を得る。
+
+系\ref{cor:central-pbw-support-one-global-nilradical-products}の基底を
+$D$ へ写すと $\rho(N)=h_*v_*(a,b)$ である。
+定理\ref{thm:central-pbw-support-one-full-initial-and-actual-intersection}
+から $N\cap\ker\rho=0$ である。
+二イデアルの共通商は $R/(N+\ker\rho)=E$ なので、
+標準写像から表示されたファイバー積を得る。
+$h_*v_*$ は自由 $S$ 加群 $D$ 上の非零因子であり、
+$\rho(N^2)=(h_*v_*)^2(ab)$ である。
+基底 $1,a,b,ab$ による係数比較で
+$\operatorname{Ann}_D((a,b))=(ab)$、
+$\operatorname{Ann}_D((ab))=(a,b)$ を得る。
+$\rho$ の $N$ への制限は単射なので、これらの逆像が求める零化イデアルとなる。
+$D/(a,b)$ は実 Ore 平方零族の被約商であり、実被約 Ore 枝を表す。
+\end{proof}
+
+\begin{proposition}[支持数零での二次 Schur 障害式]
+\label{prop:central-pbw-support-zero-quadratic-schur}
+$s=0$、$\beta=0$ の中央 PBW 基点で、二切断の階数条件を
+軌道横断切片に制限する。その21次元の接空間上で、
+線形方程式を消去した後の二次方程式の張る空間は19次元である。
+対角トーラスによる単項式の重みで数えると、切片の接方向に現れる
+19種類の重みが各1回ずつ現れる。中央 PBW 族の10接方向は
+軌道を法として独立であり、その張る部分空間上でこれらの式は消える。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:central-pbw-boundary-tangent-certificate}の基点テンソルを用いる。
+独立な六行六列を選んだ各切断を $M$ とし、ピボット行列を $P$ とする。
+行列 $U,V$ はそれぞれ基点の左核と右核の基底を表す。
+摂動 $X$ に対し、Schur 補元の一次部は $UXV$、二次部は
+$-UX_{:,J}P^{-1}X_{I,:}V$ である。ここで $I,J$ はピボットの行・列を表す。
+二切断の一次部を合わせた写像の核を軌道方向で割り、
+その代表への二次部を線形写像の余核に写す。
+この余核への射影は、消去に用いる補正項を殺すので、
+その成分が求める二次式を与える。
+
+次の有理数上の行列計算を
+\texttt{computations/verify\_central\_pbw\_support\_zero\_obstructions.py}
+で再現できる。軌道方向58本に PBW 族の10方向を加えた列行列は階数68である。
+一次写像の核の各基底を重み成分に分け、その列を順次加えて階数79まで補う。
+最後の21方向の二次単項式231個を列とし、二つの Schur 補元の
+二次部を上の余核に写して行簡約する。非零行は19本であり、
+各行に現れる単項式の重みは同一で、その集合は切片の接方向に現れる重みの
+集合に一致する。初めの10方向だけからなる列は全て零である。
+係数は有理数なので、この計算は標数零の任意の基礎体で有効である。
+\end{proof}
