@@ -34,6 +34,14 @@ def compute():
         (2, 4, 6, {11: -3*x[0]*x[11]*x[3]**2/4, 22: 3*x[0]*x[11]*x[8]**2/4}),
         (2, 4, 11, {0: -3*x[0]*x[10]**2*x[6]/4, 4: 3*x[0]*x[12]**2*x[6]/4}),
     ]
+    witness_rows = (0, 4, 11, 22)
+    pair_witnesses = {}
+    mixed_pairs = {(0, 5): (4, 18), (1, 3): (5, 15), (2, 4): (6, 11)}
+    axis = sp.eye(23)[:, 14]
+    for left, right in mixed_pairs.values():
+        mixed = basis[left] + basis[right]
+        vector = cokernel * schur_coefficient(cuts, [mixed], sp.expand)
+        assert vector in (4 * axis, -4 * axis)
     for first, second, omitted, expected in cases:
         coefficients = sp.zeros(21, 1)
         (line,) = normals[[first, second], :].nullspace()
@@ -73,7 +81,17 @@ def compute():
         correction = (-inverse * quartic[pivot_rows, :]).applyfunc(sp.cancel)
         obstruction = (quartic + jacobian[:, pivot_columns] * correction).applyfunc(sp.cancel)
         assert {row: entry for row, entry in enumerate(obstruction) if entry} == expected
-        assert all(jacobian[row, :].is_zero_matrix for row in expected)
+        assert all(jacobian[row, :].is_zero_matrix for row in witness_rows)
+        pair = (first, second)
+        other_mixed = next(index for index in mixed_pairs[pair] if index != omitted)
+        at_crossing = jacobian.subs(x[other_mixed], 0)
+        assert at_crossing[14, :].is_zero_matrix
+        assert at_crossing.rank() == 14
+        assert set(expected).issubset(witness_rows)
+        key = (first, second)
+        assert pair_witnesses.get(key, set()).isdisjoint(expected)
+        pair_witnesses.setdefault(key, set()).update(expected)
+    assert all(len(witnesses) == 4 for witnesses in pair_witnesses.values())
     print("All six dimension-six generic directions lift through cubic but are obstructed at quartic order.")
 
 
