@@ -1,0 +1,76 @@
+"""Check the rank blocks and tangent of the full pure-square trace family."""
+
+import sympy as sp
+
+import verify_central_pbw_obstructions as schur
+import verify_central_pbw_rank_six_tangent as base
+from verify_central_pbw_support_zero_obstructions import slice_data
+from verify_central_pbw_support_zero_reversible import signed_frame
+
+
+def compute():
+    h, d, e, p, q = sp.symbols("h d e p q")
+    cycle = (1, 3, 0, 2)
+    representatives = [(0, 0, 0, 3), (0, 0, 1, 1), (0, 1, 0, 1),
+                       (0, 1, 2, 3), (0, 1, 3, 2), (0, 2, 3, 1)]
+    values = (h, d, e, 1, p, q)
+    coefficients = {}
+    for word, value in zip(representatives, values):
+        for _ in range(4):
+            for shift in range(4):
+                rotated = word[shift:] + word[:shift]
+                assert rotated not in coefficients or coefficients[rotated] == value
+                coefficients[rotated] = value
+            word = tuple(cycle[i] for i in word)
+    vector = sp.Matrix([coefficients.get(word, 0) for word in base.WORDS])
+    matrix = base.flatten(vector, (0, 1), (2, 3))
+
+    # The even sector has four repeated rows and columns.
+    odd_blocks = [[1, 4, 11, 14], [2, 8, 7, 13]]
+    odd = set(sum(odd_blocks, []))
+    even = sorted(set(range(16)) - odd)
+    assert matrix[even, sorted(odd)].is_zero_matrix
+    assert matrix[sorted(odd), even].is_zero_matrix
+    assert matrix[odd_blocks[0], odd_blocks[1]].is_zero_matrix
+    assert matrix[odd_blocks[1], odd_blocks[0]].is_zero_matrix
+    reduced = [0, 6, 3, 5]
+    duplicate = {15: 0, 9: 6, 12: 3, 10: 5}
+    for row, representative in duplicate.items():
+        assert matrix[row, even] == matrix[representative, even]
+        assert matrix[even, row] == matrix[even, representative]
+    block = sp.Matrix([[h, d], [1, h]])
+    assert matrix[reduced, reduced] == sp.BlockMatrix(
+        [[sp.zeros(2), block], [block.T, sp.zeros(2)]]).as_explicit()
+
+    plus_minus = sp.Matrix([[1, 0, 1, 0], [0, 1, 0, 1],
+                            [0, 1, 0, -1], [1, 0, -1, 0]])
+    for indices, (a, b) in zip(odd_blocks, [(p, q), (q, p)]):
+        transformed = plus_minus.inv() * matrix[indices, indices] * plus_minus
+        assert transformed == sp.diag(
+            sp.Matrix([[e + a, d + 1], [d + 1, e + b]]),
+            sp.Matrix([[e - a, d - 1], [d - 1, e - b]]),
+        )
+
+    # The four pure-square coefficients and the p-q direction are independent
+    # after the orbit directions have been removed.
+    _, _, directions, _ = slice_data()
+    point = signed_frame(vector.subs({h: 0, d: 0, e: 0, p: 1, q: 1}))
+    frame = schur.orbit_matrix(point).row_join(sp.Matrix.hstack(*directions))
+    rows = list(frame.T.rref()[1])
+    pure_indices = (1, 9, 17, 20)
+    pure_words = [(0, 0, 0, 3), (0, 3, 3, 3), (1, 1, 1, 2), (1, 2, 2, 2)]
+    pure = [sp.Matrix([int(tuple(sorted(word)) == letters) for word in base.WORDS])
+            for letters in pure_words]
+    tangents = signed_frame(sp.Matrix.hstack(vector.diff(p) - vector.diff(q), *pure))
+    coordinates = frame[rows, :].inv() * tangents[rows, :]
+    assert frame * coordinates == tangents
+    torus = sp.zeros(21, 1)
+    torus[0], torus[13], torus[16] = 1, -8, -4
+    expected = torus.row_join(sp.eye(21)[:, pure_indices])
+    transverse = coordinates[-21:, :]
+    assert transverse.rank() == expected.row_join(transverse).rank() == 5
+    print("Pure-square trace blocks and five independent transverse directions verified.")
+
+
+if __name__ == "__main__":
+    compute()
