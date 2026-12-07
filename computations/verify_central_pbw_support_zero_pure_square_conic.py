@@ -166,10 +166,29 @@ def modular_upper_bound(coefficients):
     }
 
 
+def check_commutative_dual(coefficients):
+    h, a, b, c, d = sp.symbols("h a b c d")
+    # The input word labels are in order (0, 1, 3, 2).
+    variables = (a+b, c+d, a-b, c-d)
+    quartic = sum(h**degree * sp.prod(variables[index] for index in word)
+                  for word, degree in coefficients.items())
+    plus, minus = h*h+1, h*h-1
+    assert sp.expand(quartic - 8*h*(a**4-b**4+c**4-d**4) -
+                     24*(plus*(a*a*c*c+b*b*d*d) +
+                         minus*(a*a*d*d+b*b*c*c))) == 0
+
+    block = sp.Matrix([[2*h, 0, plus, minus], [0, -2*h, minus, plus],
+                       [plus, minus, 2*h, 0], [minus, plus, 0, -2*h]])
+    assert block.rank() == 2
+    assert (block * sp.Matrix([[-plus, -minus], [minus, plus],
+                                [2*h, 0], [0, 2*h]])).applyfunc(sp.expand).is_zero_matrix
+
+
 if __name__ == "__main__":
     coefficients = conic_coefficients()
     check_explicit_generators(coefficients)
     modular_upper_bound(coefficients)
+    check_commutative_dual(coefficients)
     matrix = sp.zeros(16)
     for a, b, c, d in coefficients:
         matrix[4*a+b, 4*c+d] = 1
