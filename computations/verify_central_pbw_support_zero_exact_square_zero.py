@@ -8,7 +8,7 @@ from sympy.polys.rings import ring
 
 import verify_central_pbw_obstructions as schur
 import verify_central_pbw_rank_six_tangent as base
-from verify_central_pbw_support_zero_obstructions import slice_data
+from verify_central_pbw_support_zero_obstructions import slice_data, weight
 from verify_central_pbw_support_zero_reversible import signed_frame
 
 
@@ -151,7 +151,14 @@ def check_ore_background(s, field, entries):
 
 def compute():
     s, field, polynomials, entries = exact_tensor()
-    cuts, _, tangent, _ = slice_data()
+    cuts, _, tangent, weights = slice_data()
+    variables = [weights[index] for index in (1, 9, 17, 18, 20)]
+    for word, entry in zip(base.WORDS, entries):
+        for monomial in entry:
+            character = tuple(sum(exponent * variable[axis]
+                                  for exponent, variable in zip(monomial, variables))
+                              for axis in range(3))
+            assert character == weight(word)
     for cut in cuts:
         check_cut(cut, s, field, polynomials, entries)
     check_transverse_maps(s, field, entries, tangent)
