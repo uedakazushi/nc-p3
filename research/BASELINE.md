@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-07 / v77
+# 依存・一次文献・証明位置 — 2026-12-07 / v78
 
 
 ## 二後続の現行依存
@@ -574,3 +574,9 @@ Iyudu–Shkarin, [arXiv:1601.00564v2](https://arxiv.org/pdf/1601.00564v2), Theor
 支持数2の同変形式横断は `thm:central-pbw-support-two-equivariant-formal-model` にある。既知の `sections/clifford_rank_slice.tex:thm:symmetric-presentation-product`（全CI飽和の滑らかな69次元積表示）の正確な証明を2026-12-07に再読した。有限接証明書は商上の回転作用を表すので、軌道補正を平均で除いた同変liftへ移して使う。形式指数写像による軌道分離は閉軌道仮定を使わず、主イデアルの半不変生成式と同変Morse・graph直線化・座標liftにより全形式H作用を得る。この形式横断を粗商や形式商stackと同一視しない。
 
 被約特異集合の降下には Stacks Project [Lemma15.51.14, Tag0AH2](https://stacks.math.columbia.edu/tag/0AH2)（G-ringの完備化射はregular）、[Lemma10.112.8, Tag031E](https://stacks.math.columbia.edu/tag/031E)（flat local mapで正則な底と閉fiberから正則性が上昇）、[Lemma10.164.4, Tag07NG](https://stacks.math.columbia.edu/tag/07NG)（正則性の忠実平坦降下）を使う。2026-12-07に三一次本文を主担当が確認した。これら既知入力と局所環の計算から、表示スキームの被約特異集合を対称CI飽和69次元と成分交叉66次元の和、両者の滑らかな交叉を63次元と決める。新規性は未確定。
+
+支持数1の `prop:central-pbw-support-one-second-center` は二つの正則正規一次元を用いる。基点の通常右twistと、一般母数上の固定indexed四因子変更を区別し、全AS性は同じ独立平方係数の補題へ帰着する。`prop:central-pbw-support-one-quadratic-decomposition` の17二次式は被約五成分16/9/9/5/4を持つが、全初期理想との等号は主張しない。二つの実9族、反転枝16、Artin–Reesによる残余加群の次元上界5を用いて、中央PBW成分の全二形式枝と交叉2を `thm:central-pbw-support-one-pbw-self-intersection` で決定する。全二次スクリプトと第二中心の符号を主担当が有理数上で全再実行した。
+
+純次元性の既知入力は The Stacks Project [Proposition15.111.5 (Ratliff), Tag0AW6](https://stacks.math.columbia.edu/tag/0AW6) と [Definition15.111.1, Tag0AW2](https://stacks.math.columbia.edu/tag/0AW2)。2026-12-07に一次本文を主担当が確認した。excellent局所整域はuniversally catenaryであり、Ratliffによりその完備化は純次元である。Nagataによる被約完備化と合わせ、中央PBW成分の完備化に低次元の別枝が紛れないことに用いる。これら一般可換環論の結果自体を本研究の新規成果とはしない。5/4候補の積分性、周囲全体の全環と全AS近傍は未決であり、今回の具体的な局所分類の新規性も未確定。
+
+中央PBW成分の非正規性と深さの系では、Stacks Project [Lemma15.53.6, Tag0C23](https://stacks.math.columbia.edu/tag/0C23)（excellent正規局所環の正規完備化）と [Lemma10.72.6, Tag00LX](https://stacks.math.columbia.edu/tag/00LX)（depth lemma）を用いる。両一次本文を主担当が2026-12-07に確認した。二枝のfiber productの完全列から横断深さ3、58軌道変数を戻して局所深さ61を得る。被約特異集合の正則完備化による降下は支持数2と同じ既知入力に基づく。

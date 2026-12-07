@@ -21,15 +21,15 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` で支持数1の全形式枝を扱う。
-`sections/central_pbw_components.tex` の `thm:central-pbw-support-two-equivariant-formal-model` に
-支持数2の残留 Gm×C2 作用を保つ全形式環がある。横断枝15/8・滑らかな交叉7で、
-59軌道方向を戻すと既知の74次元・67次元成分が会う。追加成分はなく全AS開近傍がある。
-`cor:central-pbw-support-two-singular-locus` は表示スキームの被約特異集合を決める。
-支持数1では二つのトーラス重みと反射を保ち、実PBW族・別の正規一次直線・Schur障害を比較する。
-二次候補から全形式枝・AS成分を推測せず、同じ大域成分が局所で分岐する可能性も調べる。
-既知の全ファイバー、四支持型、sharpと支持数3の全局所結果も保持する。
-支持数0/1の全局所環、他の退化境界、全target被覆は未解決である。
+最初は `sklyanin-pbw-component-boundary` で支持数1の残る小二次成分を扱う。
+`sections/central_pbw_components.tex` の `thm:central-pbw-support-one-pbw-self-intersection` に
+中央PBW成分の全二形式枝9/9・滑らかな交叉2と、その全貼合せがある。
+58軌道変数を戻すと同じ67次元大域成分の二枝が滑らかな60次元部分で交わる。
+`prop:central-pbw-support-one-small-residual` は他の形式極小成分の次元を高々5とする。
+二次障害理想は被約五成分16/9/9/5/4だが、全初期理想との一致は未証明である。
+5/4候補に沿う高次障害と、残留重みを保つ実際の少母数AS族を比較する。
+支持数2のH同変全形式環、sharpと支持数3の全局所結果、四支持型と全ファイバーを保持する。
+支持数1の周囲全体の全形式環・全AS開、支持数0、他の退化境界、全target被覆は未解決である。
 
 ## 並行する研究と次の段階
 

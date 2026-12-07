@@ -433,17 +433,52 @@ $v$はトーラス重み0、置換では反不変であり、$v=0$が実際の�
 初期錐だけでなく全高次の貼合せと残留作用が揃う。
 厳密な有限入力は\path{computations/verify_central_pbw_support_two_obstructions.py}で再生成する。
 
-\paragraph{残る支持数0と1。}
-支持数$r=0,1$の隣接接空間の軌道法次元は21、19、安定群のLie次元は3、2である。
-全形式環・通過する追加成分は未決である。
-次は$r=1$の$D_{0,(1,0,0)}$で二次障害と実際の中心PBW族を比較する。
-二つのトーラス重みと反射作用を保持し、軌道法次元から安定群次元を引くだけの粗商計算をしない。
-$r=0$の量子点での全通過成分も、今後の被覆に必要である。
-三つの再現スクリプト
-\path{computations/verify_central_pbw_boundary_family.py}、
-\path{computations/verify_central_pbw_boundary_tangents.py}、
-\path{computations/verify_central_pbw_triangle_obstructions.py}
-は、全形式環の証明とは別に係数恒等式と有限線型・二次計算を確認する。
+\paragraph{支持数1の第二中心と中央PBW成分の自己交叉。}
+$D_{0,(1,0,0)}$では$t$のほか$x_0$も両側正則な正規一次元である。
+$h=\operatorname{diag}(1,-1,-1,1)$による基点の右twistを取り、$t$と$x_0$を交換すると、
+独立平方係数$(s_0,s_1,s_2)=(1,0,0)$の三生成商と中心変数の分裂表示になる。
+基点の通常twistと、変形全体への固定indexed四因子変更を区別する。
+二つの中心から得る実九母数AS族はいずれも同じ大域成分$\mathcal P$に入る。
+正確な関係とtraceの符号は\path{prop:central-pbw-support-one-second-nine-family}にある。
+
+58射影軌道方向を分離した横断接空間は19次元で、
+$H=\mathbb G_m\times(\mathbb G_m\rtimes C_2)$と回転に厳密に安定な代表を取れる。
+回転は偶13・奇6、CIは11次元、両対称接空間は$y=d=0$の17次元である。
+17二次障害の理想$J_2$は被約で、成分次元は16、9、9、5、4となる。
+76本の平方因子を持たない初項のGr\"obner基底と階数6の二次式による証明を
+\path{prop:central-pbw-support-one-quadratic-decomposition}に置く。
+二つの実PBW族の微分は二つの9次元平面を正確に実現し、その交叉は2次元である。
+
+\path{prop:central-pbw-support-one-reversible-branch}は16次元の反転形式枝を
+11自由変数と6変数上の非退化二次式で決定する。
+三つの既知の形式枝の和のイデアルを$I_h$、全横断のイデアルを$I$とすると、
+加群$M=I_h/I$の誘導次数付き加群は$J_{\rm high}/J_2$の部分商である。
+これは残る5/4成分の理想で零化される。
+Artin--Reesと次元の比較により$\dim M\le5$となるため、
+追加形式極小成分も5次元以下である。
+中央PBW大域成分は67次元のexcellent整スキームで、その完備化は被約かつ純67次元である。
+従ってその横断には二つの9次元枝だけが残る。
+共通の実二母数族$(s_0,h_0)$と接交叉2次元を使うと、交叉はスキーム論的にも滑らかである。
+\path{thm:central-pbw-support-one-pbw-self-intersection}は全高次を含めて
+\[
+ R_{\mathcal P}=k[[u_1,u_2,X_1,\ldots,X_7,Y_1,\ldots,Y_7]]/(X_iY_j)
+\]
+を得る。これは同じ大域成分の形式的自己交叉である。
+この同型は残留$H$作用にも同変で、重みは本文の表に記した。
+\path{cor:central-pbw-support-one-pbw-singular-locus}より、中央PBW成分自身の被約特異部分は
+基点近傍で滑らかな60次元となる。基点の局所環は非正規で、深さ61は次元67より小さい。
+これを周囲全体の特異集合や全AS開の結論へ拡張しない。
+
+\paragraph{残る小成分と支持数0。}
+上の結果は$J_2=\operatorname{in}(I)$や周囲全体の全形式環を主張しない。
+5次元・4次元の二次候補が積分されるか、高次障害で除かれるかが次の課題である。
+二重重みを使う小母数族と高次Schur方程式を比較し、二次候補だけでAS性を認定しない。
+支持数0では軌道法接次元21、安定群Lie次元3であり、量子点での全通過成分が残る。
+いずれも横断次元から安定群次元を引くだけの粗商計算では決まらない。
+支持数1の有限入力は
+\path{computations/verify_central_pbw_support_one_obstructions.py}と
+\path{computations/verify_central_pbw_support_one_second_center.py}で再生成できる。
+全形式環・枝の尽性の論証は、これら有限計算とは別に現行本文にある。
 
 \subsection{像の分類と、像を通る全成分の分類}
 像の被覆、全ファイバー、像と交わる全既約成分は別々に完成条件を持つ。

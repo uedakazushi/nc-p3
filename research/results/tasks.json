@@ -24,7 +24,7 @@
       "priority": 3,
       "status": "active_pbw_component_boundary",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "sklyanin-pbw-component-boundary で s=0,beta=(1,0,0) の二重トーラス・反射作用を保つSchur障害と実PBW族を比較する。支持数2のH同変全形式環、二成分とAS開近傍・被約特異集合は決定済み。第二の正規一次直線と別のgraded表示が新しい形式枝を与えるかを判定する。"
+      "next_action": "sklyanin-pbw-component-boundary で支持数1の二次障害の残る5次元・4次元成分を調べる。中央PBW成分の全二枝9/9と交叉2、反転枝16、追加形式成分の次元上界5は確定済み。H重みを使って小成分への高次障害を制限し、明示的な全AS族または最初の非零障害を得る。"
     },
     {
       "id": "GLOBAL-005",
@@ -92,10 +92,10 @@
   "resume_candidates": {
     "task_id": "AS4-COMPONENTS-014",
     "status": "active",
-    "objective": "中央PBW成分の三角商境界の残る支持数0/1で、全形式環と通過成分を決定する。",
-    "immediate_next_action": "sklyanin-pbw-component-boundary で s=0,beta=(1,0,0) の二重トーラス・反射作用を保つSchur障害と実PBW族を比較する。支持数2のH同変全形式環、二成分とAS開近傍・被約特異集合は決定済み。第二の正規一次直線と別のgraded表示が新しい形式枝を与えるかを判定する。",
+    "objective": "支持数1の残る小二次成分の積分可能性と全局所環を決め、支持数0と全対象被覆へ進む。",
+    "immediate_next_action": "sklyanin-pbw-component-boundary で支持数1の二次障害の残る5次元・4次元成分を調べる。中央PBW成分の全二枝9/9と交叉2、反転枝16、追加形式成分の次元上界5は確定済み。H重みを使って小成分への高次障害を制限し、明示的な全AS族または最初の非零障害を得る。",
     "known_obstruction": "全ファイバーの幾何学的同型類は有限化済みだが、任意基底のstack比較は別問題である。通常twistだけで尽くさない基準表示もある。像の閉包は像の特殊点を通る全成分を含むとは限らない。",
-    "state_of_claim": "sharp・支持数3に加え、支持数2で残留H作用を保つ全形式環を決定した。支持数2の横断枝15/8・交叉7、追加成分の不在・全AS開近傍と被約特異集合も証明済み。四支持型の全AS性・全ファイバー・量子交叉を保持。支持数0/1の全局所環と全被覆は残る。",
+    "state_of_claim": "支持数1で中央PBW大域成分の全二形式枝9/9・滑らかな交叉2と全貼合せを決定した。反転枝16と追加形式成分の次元上界5も証明。全二次障害は被約五成分16/9/9/5/4で、残る5/4候補の積分性と周囲全体の全形式環は未決。支持数2/3・sharpの全局所結果、四支持型と全ファイバーは保持する。",
     "handoff_rule": "各数学的区切りに次の具体的操作へ上書きする。時系列進捗・解決済み主張の長い列挙を課題に蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -479,42 +479,42 @@
     {
       "id": "sklyanin-pbw-component-boundary",
       "parent_task_id": "AS4-COMPONENTS-014",
-      "status": "active_support_one_boundary",
-      "title": "支持数1の三角商境界における全形式枝",
-      "objective": "支持数1の点で複数の正規一次直線を持つ表示を比較し、全形式環・PBW成分の局所分岐と他の通過成分を決定する。",
-      "first_action": "D_(0,(1,0,0)) で H=Gm×(Gm semidirect C2) と射影軌道58次元を保持する。二重重みとx1/x2反射で19次元横断を整理し、p=1+v,q=1−v,s_i,alpha_ii,beta1,beta2 の実9族とSchur二次障害を比較する。x0を中央化する基点twistと固定indexed基底変更による第二のPBW族も検査し、二次候補の積分可能性を区別する。",
+      "status": "active_support_one_small_components",
+      "title": "支持数1境界の小二次成分と高次障害",
+      "objective": "支持数1の残る5次元・4次元二次候補が実際の形式枝へ延びるかを判定し、全形式環・通過する大域成分と全次数AS性を決定する。",
+      "first_action": "19変数のH同変Schur証明書を読み、q5=(d−4y,D,C,c0) と q4=(D,A,C,c0) へ高次方程式を制限する。まずu=x0,tとx=x1,y=x2を用いる反復Ore表示など、残留重みを保つ実際の少母数族を探し、微分が各二次成分を尽くすか比較する。必要なら最初の非零高次障害を厳密計算する。",
       "seed_sources": [
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-zero-s-graded-fibers"
+          "label": "prop:central-pbw-support-one-quadratic-decomposition"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-boundary-tangent-certificate"
+          "label": "prop:central-pbw-support-one-two-family-tangents"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "prop:central-pbw-support-one-small-residual"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "thm:central-pbw-support-one-pbw-self-intersection"
         },
         {
           "path": "sections/central_pbw_components.tex",
           "label": "lem:central-pbw-independent-squares-as"
-        },
-        {
-          "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-two-equivariant-formal-model"
-        },
-        {
-          "path": "sections/central_pbw_components.tex",
-          "label": "cor:central-pbw-support-two-singular-locus"
         }
       ],
       "assumptions": [
-        "標数零の代数閉体。残留安定群の二重重みと反射を保持し、基底付き横断・粗商・stackを区別する。",
-        "二次錐の線型成分を実在する全形式枝やAS成分と即断しない。同一の大域PBW成分が局所で分岐する可能性も排除しない。",
-        "変形全体で自己同型でない固定行列の作用をordinary twistと呼ばない。固定indexed四因子変更として適用可能か確認する。",
-        "支持数2の非退化Morseや二枝の式を支持数1へ流用しない。必要な実族・次元下界・高次障害を個別に確認する。"
+        "標数零の代数閉体。残留H=Gm×(Gm semidirect C2)と二重重みを保持し、形式横断を粗商やstackと同一視しない。",
+        "二次障害理想J2は被約だが、全初期理想との一致は未証明。5/4候補を存在する形式枝・AS成分と即断しない。",
+        "中央PBW成分の二局所枝と全貼合せは確定済みであり、残余課題へ戻さない。追加形式極小成分は横断次元5以下。",
+        "固定indexed基底変更を、変形全体で自己同型でない行列によるordinary graded twistと呼ばない。"
       ],
-      "completion_condition": "支持数1の全初期イデアルと実際の全形式枝を確定し、同じ大域成分内の局所分岐と新しい成分を区別する。全AS開または具体的な非AS障害を認証し、支持数0と全境界への残余を明記する。",
-      "fallback": "まず第一・第二のPBW実族の微分像を厳密比較する。他の二次候補は最初の非零高次障害か明示的なAS族のどちらかで検査し、全初期イデアルを二次式だけと仮定しない。",
-      "dependency_state": "対称境界族の全AS性・四支持型の全根・量子交叉・全四点接計算、支持数3の全局所環に加え、支持数2のH同変全形式環・通過二成分・全AS開・被約特異集合が現行本文にある。",
-      "verification": "支持数2の新しい有限証明書は主担当が再実行し、全H同変形式証明を独立担当と点検した。実施範囲はvalidation.json。支持数1の高次・全成分は未認証。",
+      "completion_condition": "支持数1の5/4候補を積分または排除し、全初期理想・全形式環・通過成分を確定する。追加成分の全AS開または具体的な非AS障害を認証し、支持数0と全境界の残余を明記する。",
+      "fallback": "実際の全次数AS族と候補平面の対応が得られなければ、各候補の一般点に沿う最小高次障害を計算する。被約二次錐だけから高次消滅を仮定せず、有用な障害を現行ノートへ残す。",
+      "dependency_state": "四支持型の全ファイバー・量子交叉、sharpと支持数2/3の全局所環に加え、支持数1の第二中心AS族・17二次障害・被約五成分・二PBW枝と全交叉・残余次元上界が本文にある。",
+      "verification": "支持数1の最終統合Schur/被約分解/第二微分スクリプトと六関係符号を主担当が全再実行。全中央PBW局所貼合せは独立担当と論理点検。5/4候補の高次と周囲全体の全環・AS開は未認証。",
       "authorization": "ユーザーの2026-12-07の研究継続指示。実行状態はSTATEを参照。"
     }
   ]
