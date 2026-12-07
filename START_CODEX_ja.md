@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-07 / 構成第5版。この指示を受け取ったCodexは、以下の方針で数学研究を再開する。
+2026-12-08 / 構成第5版。この指示を受け取ったCodexは、以下の方針で数学研究を再開する。
 このファイルを準備・保存しただけでは研究は起動しない。
 `papers/README.md` と `papers/parts/graded-comparison.tex` から既存結果を選び、全技術部の通読を再開条件にしない。
 
@@ -21,18 +21,16 @@ python3 scripts/research_context.py task as4-image-atlas
 python3 scripts/research_context.py task as4-component-incidence
 ```
 
-最初は `sklyanin-pbw-component-boundary` でT_v一般点の全冪零厚化を扱う。
-`sections/central_pbw_components.tex` の `prop:central-pbw-support-one-vzero-reduced-arrangement` が入口。
-支持数1は形式五枝16/9/9/4/4、大域表示四成分74/67/62/62で尽きる。
-残余M5=Nil(R),M_red=0。
-四実枝と交叉を同時に直し、T_v一般点の全被約Rees環は
-(rD_i,tC_j,rA,rB,tA,tB)と決定した。uとOre上の三共鳴座標を保つ。
-六非零Ore重みの一次法加群はr,t、重み±2ではさらにκの巡回加群の直和である。
-hv非零とh=0,v非零の全冪零模型、元Nil(R)の接錐T30・次元3を保持する。
-次は被約配置を保ち、(3r-t)A,(3r-t)B,rA²,rB²の実高次持上げと全nil積を求める。
-残るh=v=0線、全19変数の非被約環・AS開、支持数0・全target被覆は未解決。
-Nの形式・一般点AS、二境界AS、一般Stafford同型は確定。
-一様AS開はStafford原典Theorem0.4の未確認入力付きとして保持する。
+最初は `sklyanin-pbw-component-boundary` で支持数0の実冪零厚化を扱う。
+`sections/central_pbw_components.tex` の `thm:central-pbw-support-zero-full-initial` と
+`thm:central-pbw-support-zero-all-reduced-branches` が入口。
+全初期イデアルは19二次式と4四次式で尽き、15被約形式枝・五大域成分を尽くした。
+接環の冪零根基は指数3、六共鳴4平面と原点8次元socleを持つ。
+15実枝と六厳密平方零族への21写像の共通核は、次元高々8の原点socleである。
+実冪零根基の指数3・12生成元・全生成元積・零化イデアルと誘導gradedの一致も証明した。
+全105二枝交叉と51多重交叉は滑らか。次はsocleの消滅・長さと冪零加群関係を決める。
+支持数1の全形式環・五形式枝・四大域成分・実冪零根基の基底積は確定済みとして保持する。
+単一の周囲AS開と全対象被覆は別に残り、Stafford原典Theorem0.4の未確認入力を既知扱いしない。
 
 ## 並行する研究と次の段階
 

@@ -1,6 +1,6 @@
 # 同型・周期・成分の接合
 
-2026-12-07 / v5。閲覧案内。分類の完全性をここで認定しない。
+2026-12-08 / v5。閲覧案内。分類の完全性をここで認定しない。
 
 ## 扱う問い
 
@@ -16,6 +16,7 @@
 | sharp PBW点の全形式環・二成分・AS開近傍 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:sharp-full-formal-gluing-model`、`cor:sharp-pbw-global-component-as-open` |
 | 三角商境界の四型・全根・支持数3の全形式環 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-zero-s-graded-fibers`、`thm:triangle-pbw-full-formal-model` |
 | 支持数2境界のH同変全形式環・特異集合 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-two-equivariant-formal-model`、`cor:central-pbw-support-two-singular-locus` |
+| 支持数0の全接環・22付随素・全15形式枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-zero-full-initial`、`cor:central-pbw-support-zero-full-tangent-nil`、`thm:central-pbw-support-zero-all-reduced-branches` |
 | 支持数1の全5形式枝・4大域成分と四枝被約配置 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-all-reduced-branches`、`prop:central-pbw-support-one-vzero-reduced-arrangement` |
 | 支持数1のh=0成分・Stafford比較と残余三平面 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-hzero-smooth-component`、`cor:central-pbw-support-one-residual-three-support` |
 | 支持数1のOre成分・四次障害と残余接錐 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-ore-global-component`、`prop:central-pbw-support-one-quartic-cone-cut` |
@@ -31,3 +32,5 @@
 比較する二対象、その基底変更群、同型の意味、保たれる追加構造を固定する。不変量の一致が必要条件だけなら、十分性や復元定理を別に確認する。表示パラメータ数、同型類像の次元、接空間、成分の次元を混同しない。
 
 具体的な族の同型定理は、その族の原稿に置かれているため[具体的な族](families.md)からも探す。モジュールをまたぐ成果があることは正常であり、閲覧区分を排他的な数学的分類とみなさない。
+
+支持数0の五大域成分と枝の所属：`CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS`。純平方三枝は既存の成分Nに属し、量子成分Tは60次元。

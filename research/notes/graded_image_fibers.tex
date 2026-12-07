@@ -503,7 +503,7 @@ $T_5$上で$(s,h,A,B,v)=(z_0,z_{12},z_5,z_6,y)$、$d=4v$とする。
 \]
 へ制限する。従って$J_2\subsetneq\operatorname{in}(I)$であり、未知枝・残余加群・冪零支持は全て次元4以下となる。
 この四次元上界を、以下の実族と実Rees方程式でさらに改善する。
-支持数0の軌道法接次元21・安定群Lie次元3と、全通過成分の問題は別に残る。
+支持数0の接次元21の全初期イデアルと15形式枝の尽性は、以下の支持数0の節を参照する。
 
 再現は\path{research/guides/commands.json}の支持数1検算を使う。
 四次検算には、\path{computations/verify_central_pbw_support_one_obstructions.py}の
@@ -641,39 +641,80 @@ $c_0$を除いた十六法変数の重み別の個数は
 である。重み0は$r,t$、重み$\pm2$には$A,B$と対応する$\mathbf D,\mathbf C$の成分が残る。
 従って$hv\ne0$の場合のように重みだけで法方向を$A,B$に減らすことはできない。
 
-\paragraph{比較すべき全環の候補と未証明箇所。}
-Rees母数を$\varepsilon$と書くと、自然な比較候補は
-\[
- P_{\mathrm{cand}}=
- \frac{\mathbb K_v[[\varepsilon,r,t,\mathbf D,\mathbf C,A,B]]}
- {(rD_i,\ tC_j,\ (3r-t)A,\ (3r-t)B,\ rA^2,rB^2)}.
-\]
-この\emph{候補環自体}の被約化は、四つの素イデアル
-\[
- (r,t),\quad(r,A,B,\mathbf C),\quad
- (t,\mathbf D,A,B),\quad(\mathbf D,\mathbf C,A,B)
-\]
-の交叉であり、冪零根基は$(rA,rB)$である。
-それは$\mathbb K_v[[\varepsilon,r]]$上で$rA,rB,rAB$を基底とし、
-二乗は$(r^2AB)\ne0$、三乗は零となる。
-しかし、実際のRees環が$P_{\mathrm{cand}}$と同型であることは未証明である。
+\paragraph{支持数1の全形式環と、指定実核の同時標準形の障害。}
+支持数1の全初期イデアルは$J_2+(hvA^2,hvB^2)$であり、
+実際の五被約枝とOre冪零族への六核の交叉が全形式環を与える。
+証明は主稿の\path{thm:central-pbw-support-one-full-initial-and-actual-intersection}、
+基底積は\path{cor:central-pbw-support-one-global-nilradical-products}を参照する。
+冪零根基は$k[[s,h,v]]$上自由階数3で、誘導gradedは接環の冪零根基に一致する。
+唯一の非零基底積は$n_A n_B=h_*v_*n_{AB}$であり、平方は非零、三乗は零である。
 
-Ore枝の内部では、三つの共鳴曲線は同時に直せる。
-実際
+一般$T_v$での全Rees環は、第二トーラスを保って
+$(rD_i,tC_j,(3r-t)A,(3r-t)B,rA^2,rB^2)$と表示できる。
+ただし指定した実反転枝と実Ore冪零族を同時に保つ表示には、
+$u^3AB$の交叉torsionが残る。
+準素成分の選択は非一意であり、全環の抽象表示と指定された実核の配置を同一視しない。
+この障害と実核の正確な式は\path{prop:central-pbw-support-one-vzero-nil-reversal-intersection}を参照する。
+
+\paragraph{支持数0の全接環と全被約形式枝。}
+主稿の\path{thm:central-pbw-support-zero-full-initial}が
+全初期イデアルを19二次式と4四次式で決定する。
+接環の冪零根基$N$は指数3で、六共鳴4平面の座標環上の三方向と
+原点に支持される8次元socleで記述される。
+$H_N(t)=6(2t^3+t^4)/(1-t)^4+8t^4$、
+全付随素は15極小素・六共鳴埋込素・原点の計22個である。
+検出の核心は、支持数1の厳密な平方零対族を対角文字変換で縮約することにある。
+六共鳴一般点で消える候補冪零元は次数4のsocleだけなので、
+四次初期式の既知の尽性が全次数の余分な式を排除する。
+六次までの実Schur方程式の完全な有理数計算は独立検算として保持する。
+
+\path{thm:central-pbw-support-zero-all-reduced-branches}は、
+17次元反転1、10次元PBW4、3次元量子1、5次元Ore6、5次元純平方3を全形式枝と認証する。
+残余加群の接錐支持を六共鳴4平面に制限し、
+その六つの重み錐と整域内の固有元の冪を使う。
+反対混合重みの例外は実際の重み零式$bc\cdot\text{unit}=0$で除き、
+一行の場合は実Ore素イデアルに含まれることを示す。
+
+\paragraph{局所枝と大域成分の同定。}
+\path{thm:central-pbw-support-zero-global-components}で五成分
+$\mathcal B,\mathcal P,\mathcal Q,\mathcal N,\mathcal T$を尽くした。
+射影表示次元は74/67/62/62/60、形式枝数は1/4/6/3/1である。
+純平方族と支持数一の$h=0$族は、$H_3=1$、
+$E=-1/m$、$p=-m-n$、$q=-m+n$で全trace係数が一致する。
+全点が滑らかな接続直線と、三次元対角作用による飽和次元上界が$\mathcal N$への所属を与える。
+Ore族の同定には$u,t$を固定し$x,y$を$b,b^{-1}$倍するZhang twistを使う。
+これはindexed同型と群飽和の比較であり、graded同型の主張ではない。
+
+\paragraph{実環のsocleと残る積の問題。}
+\path{prop:central-pbw-support-zero-actual-test-kernel}により、15実枝と六厳密平方零族への
+21写像の共通核は$\operatorname{Soc}(R)$で、誘導gradedは接環の次数4の8次元socle内に入る。
+従って$R/\operatorname{Soc}(R)$は積へ埋め込まれ、実環自体の単射性はsocle消滅と同値である。
+全初期イデアルの決定だけでは、より大きい核交叉が持つ次数4の初項を排除できない。
+この8次元の検出核を残すことが必要である。
+
+$U=\sqrt0_R$は$\mathfrak m_R^3$に入り、$U^3$は21写像で消える。
+socleは$\mathfrak m_R^5$と交わらないので$U^3=0$となる。
+\path{cor:central-pbw-support-zero-actual-nil-index}は、支持数一への接続直線と
+ambient冪零根基の二乗の支持の閉性から$U^2\ne0$も証明し、実指数3を得る。
+\path{thm:central-pbw-support-zero-actual-nilradical}は12三次生成元を実環へ持ち上げ、$\operatorname{gr}U=N$を証明する。
+\path{thm:central-pbw-support-zero-actual-nilradical-products}で六つの非零生成元積、
+二乗の六共鳴環上の自由直和と零化イデアルを得た。
+積の誤差はsocleに入るが位数6以上なので零となる。$\operatorname{Ann}(U)$の逆包含では、
+六接平面が全21次元を張ることから係数の位数を2以上にし、同じくsocleとの交叉を零にする。
+全105二枝交叉と51多重交叉は明示共通族で滑らかと証明され、接空間が包含格子を決める。
+次は原点socleの消滅・長さと冪零加群の全関係、実環の貼合せを決める。
+接環の一般被約性だけで枝の尽性を結論したり、接環の三乗零だけを実環へ移したりはできない。
+具体的に
 \[
- X=(a+1)b,\qquad Y=b-1,\qquad ab+1=X-Y
+ R_0=k[[x,y,z]]/(yz,z^2-x^2z)
+   =k[[x,y,z]]/\bigl((z)\cap(y,z-x^2)\bigr)
 \]
-であり、$a=-1$, $b=1$, $ab=-1$は二軸と対角線になる。
-そのRees比座標を定数倍すれば、上の$r,t,3r-t$の一次部に一致する。
-実四枝の同時直線化と全被約環は本文で確定している。
-さらに\path{prop:central-pbw-support-one-ore-relative-weights}の六重み証明書は、
-一次法加群を二または三つの共鳴因子に沿う直和へ分解する。
-明示した行・列操作は$s,h$を反転しない。
-ここで残る証明義務は、この被約配置と一次直和を保ちながら、
-$(3r-t)A,(3r-t)B,rA^2,rB^2$を全高次の実イデアル内で得ることである。
-実冪零族への写像と合わせて上下包含を示すまでは、全環候補を定理としない。
-被約枝の尽性、共鳴曲線の直線化、一次法加群の分解だけでは、
-冪零加群の高次積・境界torsion・全域三乗零は決まらない。
+は平面とそれに接する滑らかな曲線の被約和である。
+接環の被約支持は一平面で、その一般点は被約だが、元の環には別の曲線枝がある。
+平面への核$(z)$の誘導gradedは平方零でも、
+$(z)^n=(x^{2n-2}z)$は全て非零である。
+従って今回の実枝の尽性には支持と重みの議論が必要であり、
+実冪零積の決定にも原点socleを含む核比較が必要である。
 
 \paragraph{一様AS開部分へ残る文献依存。}
 \label{rem:central-pbw-support-one-hzero-as-dependency}
