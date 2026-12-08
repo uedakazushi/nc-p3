@@ -7,6 +7,8 @@
 ユーザーの再開指示によりChatで数学研究を進めている。Cloud Codexは停止中。
 Codexへの継続指示は `START_CODEX_ja.md`、実行状態の正本は `research/STATE.json` とする。
 文書の保存だけで別のCodexタスクを起動済みと報告しない。
+Chatは構造的な被覆・成分所属・同型の証明を担当し、Codex再開時は課題カードの
+有限計算・証明書実装を分担する。同じ数学的課題の独立監査と重複探索を区別する。
 
 1. 最新 main と他者の変更を確認する。短い `research/plan_ja.tex` を最初に読む。
 2. 本指示と `python scripts/research_context.py status` を確認する。

@@ -3236,6 +3236,279 @@ $S$ 上の直線束となり、最高テンソル直線は有限Frobenius開部�
 $\mathcal Q$ は当該開部分内で閉であるから、全 $S$ の像が $\mathcal Q$ に含まれる。
 \end{proof}
 
+\subsection{二つの単位面を持つ量子商層の全分類}
+
+この小節では $a\in k^\times$, $a^8\ne1$ とし、四面値
+$(a^4,1,1,a^{-4})$ を持つ閉量子窓を $[w_a]$ と書く。
+$w_a$ は上の三係数族で $b=a$, $C_0=C_1=C_2=0$ としたtraceである。
+量子成分とは、全量子窓の $G$ 飽和閉包である射影60次元成分をいう。
+その成分性は定理\ref{thm:quantum-all-tangent-face-count}で証明した。
+以下はこの商層全体の結果であり、$a^8=1$ や $\mathcal Q$ 全体の分類を含まない。
+
+\begin{theorem}[二単位面の全流入とOre成分の所属]
+\label{thm:central-pbw-ore-two-unit-layer}
+$[w_a]$ の半安定商ファイバー内の有限Frobenius窓は、
+添字保持同型を除いて、次の通常の次数付き代数から得られる。
+\begin{equation}\label{eq:central-pbw-two-unit-relations}
+\begin{aligned}
+tu&=ut+a^2q t^2, & xt&=a tx, & yt&=a^{-1}ty,\\
+xu&=a ux+a^2(p-aq)tx,&&&\\
+yu&=a^{-1}uy-(p+aq)ty,&&&\\
+yx&=a^2xy+a^2(Au^2+But+Ct^2),&&&
+\end{aligned}
+\qquad qA=qB=qC=0.
+\end{equation}
+ここで $p,q,A,B,C\in k$ は表示した三式以外の条件を持たない。
+全ての代数は標準14641型quadratic Koszul左右AS正則で、最小周期は1である。
+
+この表示の点が62次元Ore成分 $\mathcal Q$ に属することと $q=0$ は同値である。
+$q\ne0$ の全点は周囲の有限候補スキームの滑らかな点であり、
+その局所次元は60、通過する既約成分は量子成分だけである。
+\end{theorem}
+
+\begin{proof}[横断座標と全被覆]
+文字の順序を $(u,x,y,t)$ とし、$r=e_t-e_u$、
+$\gamma_j=(2-j)e_u+je_t-e_x-e_y$ ($j=0,1,2$) と置く。
+定理\ref{thm:quantum-universal-chambers}の量子点での横断接空間について、
+非零重みとその重複度は正確に
+\[
+ r:2,\qquad -r:2,\qquad \gamma_0:1,\quad\gamma_1:1,\quad\gamma_2:1
+\]
+である。これは同定理のSchur微分を多重次数ごとに計算して得られる。
+各微分と軌道接の階数を与える小行列式の因子は
+$a$ と $a^8-1$ の因子だけである。従って一般母数だけの接計算ではない。
+再生成可能な有限証明書を
+\path{computations/verify_ore_two_unit_face_layer.py}に置く。
+
+背景の全射影安定化群は
+\[
+ H=(\mathrm{GL}(U)\times\mathbb G_{m,x}\times\mathbb G_{m,y})/\mathbb G_m,
+ \qquad U=\langle u,t\rangle
+\]
+である。実際、点支持の二平面の共通直線が $\mathbb P(U)$ を、
+残る直線との二付着点が外側の二点を復元する。
+$a^4\ne a^{-4}$ なので外側二点を交換する自己同型はなく、
+三角積を保つ座標置換は恒等と $(u\ t)$ だけで、後者は既に $\mathrm{GL}(U)$ に属する。
+よって $H$ は連結である。
+
+符号付き巡回和 $C(v)$ の記法を使い、
+\begin{align*}
+ R_a&=-C(xtyt), & S_a&=-a^2C(xytt)-C(xtty),\\
+ F_0&=-C(uuut), & F_1&=-\tfrac12C(utut), & F_2&=-C(uttt)
+\end{align*}
+と置く。$R_a,S_a$ は重み $r$ の二つの最高重みベクトルである。
+$\mathrm{SL}(U)$ による各生成空間は三次元の随伴表現で、
+その和は軌道接と交わらない。最高・零・最低重みでこの単射性を与える
+拡大小行列式は、それぞれ $4/a,-8/a^7,16/a$ と取れる。
+$F_0,F_1,F_2$ も二次形式の $H$ 部分表現を張り、外側スカラーの指標で
+前の二つの表現と分離される。
+従ってこの九次元の和を含む $H$ 不変な軌道接補空間 $N$ を選べる。
+
+全流入点を尽くすには、同定理のHilbert--Mumford判定と飽和Luna切片を用いる。
+一つの余指標に正の接自由度は $r,-r$ の両方を含まない。
+必要なら $u,t$ を交換すると、残る自由度は
+$r,\gamma_0,\gamma_1,\gamma_2$ の中にある。
+これらを全て正にする共通余指標は $(0,-1,-1,2)$ である。
+自由度以外の高次補正の重みは、既に現れた自由度の重みの正の和となる。
+従ってこの共通余指標により全ての元の流入点を扱える。
+
+計算上の補空間には、各重みで軌道列、上記の接核列、座標列を順に並べたものを使う。
+軌道列に沿う係数は、正重みの位置別行列単位の指数写像で小さい重みから消去する。
+この操作は低い重みを変えず、有限回で終わる。
+必要な補空間の行列式も $a(a^8-1)$ を反転すれば単元である。
+従って特定の内積に関する直交補空間の特殊化を仮定しない。
+
+二切断の六次主小行列を $P$、残りを $E$ とする。
+\[
+ M_{EE}-M_{EP}M_{PP}^{-1}M_{PE}=0
+\]
+を重み順に解くと、自由座標は $(p,q,A,B,C)$ の五つであり、
+独立な整合性条件は、可逆係数を除いて
+\[
+ qA,\qquad q(a^2qA-B),\qquad q(a^2qB+C)
+\]
+となる。このイデアルは $(qA,qB,qC)$ に等しい。
+強制される二次・三次の補正はこのイデアルを法として全て零になる。
+したがって受理される最高テンソルは正確に
+\begin{equation}\label{eq:central-pbw-two-unit-trace}
+ w_a+pR_a+qS_a+AF_0+BF_1+CF_2,\qquad q(A,B,C)=0
+\end{equation}
+である。両主行列式は $-a^{-4}$、六関係は
+式\eqref{eq:central-pbw-two-unit-relations}である。
+上の有限証明書は全非零重みの階数、補空間の単元小行列式、
+Schur整合性、強制補正と六関係を有理関数体上で再生成する。
+受理された線型テンソルは、先に選んだ $H$ 不変補空間 $N$ にも属する。
+よってLuna切片での同型判定は正確に $H$ 軌道の判定となり、
+座標補空間での基底消去から余分な同一視を加えることはない。
+これで全被覆を得た。
+\end{proof}
+
+\begin{proof}[全次数正則性と成分所属]
+$q=0$ の場合は命題\ref{prop:central-pbw-matrix-ore-family}で
+\[
+ \sigma(u)=a u+a^2pt,\qquad \sigma(t)=at,\qquad
+ f=a^2(Au^2+But+Ct^2)
+\]
+とした代数であり、全AS性と $\mathcal Q$ 所属は既証である。
+$q\ne0$ なら $A=B=C=0$ である。$c=a^2q$, $b=a^2(p-aq)$ と置くと、
+底はJordan平面 $B_c=k\langle u,t\rangle/(tu-ut-ct^2)$ であり、
+\[
+ \sigma(u)=au+bt,\quad\sigma(t)=at,\qquad
+ \tau(u)=a^{-1}u-(b/a^2+2c/a)t,\quad\tau(t)=a^{-1}t
+\]
+を使った $B_c[x;\sigma][y;\tau]$ となる。ここで $\tau(x)=a^2x$ とする。
+二自己同型は可逆で可換し、底の関係を保つ。
+Jordan平面も多項式環のOre拡大なので、PBW基底と
+\cite[Theorem~3.3, Lemma~1.3]{LiuWangWuOre}から全次数AS性を得る。
+二次PBW性とHilbert級数からKoszul性と14641型も従う。
+全て通常graded表示なので最小周期1である。
+
+次に $q\ne0$ の全点を $\mathcal Q$ から除く。
+共通対角基底変更で $(p,q)$ を $(p/q,1)$ へ移せるので $q=1$ としてよい。
+二切断のSchur微分を、語に含まれる $x,y$ の個数 $(i,j)$ で分けると、
+階数は次の通りである。これはアフィン256変数に対する微分である。
+\[
+\begin{array}{c|rrrrrrrr}
+(i,j)&(0,0)&(0,1)&(0,2)&(0,3)&(0,4)&(1,0)&(1,1)&(1,2)\\\hline
+\operatorname{rank}&16&24&20&8&1&24&27&16
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrrrr}
+(i,j)&(1,3)&(2,0)&(2,1)&(2,2)&(3,0)&(3,1)&(4,0)\\\hline
+\operatorname{rank}&4&20&16&6&8&4&1
+\end{array}
+\]
+和は195である。全母数での階数下界には
+$k[a^{\pm1},p,(a^8-1)^{-1}]$ の単元による193回の消去を使う。
+残る $(0,1)$ ブロックには $(2a-p)/a^4$ と $(a^5+a-p)/a^5$ が残り、
+分母を払った差は単元 $a(a^4-1)$ である。
+$(1,1)$ ブロックには $p-2a,p+2a$ が残り、差は単元 $4a$ である。
+両残余行列の全二次小行列式は零であるから、それぞれ正確に階数1を加える。
+再生成は\path{computations/verify_ore_two_unit_face_tangent.py}による。
+したがって射影接次元は $256-195-1=60$ である。
+62次元成分の閉点の局所次元は62なので、その点は $\mathcal Q$ には属さない。
+
+さらに、これらの点が量子成分に属することを直接示す。
+$r=1+\varepsilon$, $d=a+(b/c)\varepsilon$ とし、$rd\ne0$ の近傍で
+底を $tu=rut+ct^2$ へ変形する。二自己同型を
+\begin{align*}
+ \sigma_\varepsilon(t)&=at,&\sigma_\varepsilon(u)&=du+bt,\\
+ \tau_\varepsilon(t)&=(r/a)t,&
+ \tau_\varepsilon(u)&=(rd)^{-1}u-
+ \left(\frac{c(r+1)}{rd}+\frac{br}{ad}\right)t
+\end{align*}
+とし、$\tau_\varepsilon(x)=ad x$ とする。
+$\varepsilon=0$ で元の二自己同型へ戻る。
+$\varepsilon\ne0$ では $u'=u+c/(r-1)t$ と置くと
+$tu'=ru't$ で、両自己同型は対角になる。
+従って自己同型と可換性の恒等式は全母数で成立する。
+反復Ore基底によりこの族は平坦であり、一般ファイバーの六量子係数は
+\[
+ (d,(rd)^{-1},r,ad,a^{-1},a/r)
+\]
+である。四面値は
+\[
+ (da^3/r,\ dr^3/a,\ d/(ar),\ (rd^3a)^{-1})
+\]
+となる。二つの中間面の比は $r^4$ で、他の一致も $a^8\ne1$ により
+一般点では生じない。従って特殊点は量子成分の閉包内にある。
+周囲接次元とこの成分の局所次元がともに60なので、周囲局所環は正則である。
+標数零で滑らかとなり、通過成分も一つだけである。
+\end{proof}
+
+\begin{theorem}[二単位面の具体的indexed同型表]
+\label{thm:central-pbw-two-unit-indexed-classes}
+一つの $a$ ($a^8\ne1$) を固定する。
+$[w_a]$ の商ファイバーにある $\mathcal Q$ の全添字保持同型類は、
+行列Ore表示 $A_{a(I+N),f}$ の次の表で重複なく尽くされる。
+ここで $J(u)=0,J(t)=u$ とする。
+\[
+\begin{array}{c|l|l}
+N&f&\text{射影indexed安定群の次元}\\\hline
+0&0,\ u^2,\ ut&5,\ 3,\ 2\\
+J&0,\ u^2,\ ut&3,\ 2,\ 1\\
+J&t^2+\delta u^2\quad(\delta\in k)&1
+\end{array}
+\]
+従ってこの層の $\mathcal Q$ 内の同型類は、六つの離散類と一つの
+$\mathbb A^1_\delta$ 族からなる。ここで離散類とは表の六代表を意味し、
+モジュライの位相で孤立点という意味ではない。
+
+同じ商ファイバーの $\mathcal Q$ 外の全類は、重複のない一族
+$J_{a,\eta}$ ($\eta\in k$) である。その関係は
+\begin{equation}\label{eq:central-pbw-jordan-quantum-family}
+\begin{aligned}
+tu&=ut+t^2,&xt&=atx,&yt&=a^{-1}ty,\\
+xu&=a ux+a(\eta-1)tx,&&&\\
+yu&=a^{-1}uy-a^{-1}(\eta+1)ty,&&&\\
+yx&=a^2xy.&&&
+\end{aligned}
+\end{equation}
+これらの射影indexed安定群の次元は3である。
+
+背景を変えるとき、$\mathcal Q$ の表では同じ代表型（最後の族では同じ $\delta$）と
+$a'^4=a^4$ または $a'^4=a^{-4}$ が同型の必要十分条件となる。
+外側の族については
+\[
+ J_{a,\eta}\cong_{\mathrm{indexed}}J_{a',\eta'}
+ \quad\Longleftrightarrow\quad
+ (a'^4,\eta')=(a^4,\eta)\ \text{または}\ (a^{-4},-\eta).
+\]
+\end{theorem}
+\begin{proof}
+前定理の $H$ 不変切片上で、二つの根方向は二つの随伴表現をなし、
+二次形式側の作用は独立な非零スカラー倍を除いて $\operatorname{Sym}^2P$ である。
+$q=0$ の飽和では、一つの根方向は任意の冪零 $N\in\mathfrak{sl}(U)$ となる。
+行列Ore表示の同型判定はしたがって
+\[
+ (N,f)\longmapsto(PNP^{-1},\lambda\operatorname{Sym}^2P(f)),
+ \qquad P\in\mathrm{GL}(U),\quad\lambda\in k^\times
+\]
+の軌道判定そのものである。実際、$U,x,y$ の基底比較を $P,\alpha,\beta$ とすると
+関係の比較式は $\sigma'=P\sigma P^{-1}$、
+$\alpha\beta f'=\operatorname{Sym}^2P(f)$ である。
+最高テンソルの背景直線の倍率 $\det(P)\alpha\beta$ による規格化で、
+補正の外積因子の $\det(P)$ が相殺され、同じ二次形式作用を得る。
+Luna切片を用いているため、これはgraded同型の
+十分条件だけではなく、添字保持同型の必要条件でもある。
+式\eqref{eq:central-pbw-two-unit-trace}は切片内の実際の線型代表なので、
+有限次数の形式比較だけで同型を推測することはない。
+
+$N=0$ では二次形式の階数 $0,1,2$ が全不変量である。
+$N\ne0$ は $J$ に共役で、その中心化群は
+$P=s\left(\begin{smallmatrix}1&z\\0&1\end{smallmatrix}\right)$ である。
+$f=\alpha u^2+\beta ut+\gamma t^2$ の係数作用は共通倍率を除き
+\[
+ (\alpha,\beta,\gamma)\longmapsto
+ (\alpha+\beta z+\gamma z^2,\ \beta+2\gamma z,\ \gamma)
+\]
+となる。$\gamma=0$ の場合は $0,u^2,ut$、$\gamma\ne0$ の場合は
+\[
+ t^2+\delta u^2,\qquad
+ \delta=\frac{4\alpha\gamma-\beta^2}{4\gamma^2}
+\]
+を一意に得る。ここから表の安定群次元も従う。
+
+$q\ne0$ 側では二つの根成分が同じ非零冪零行列の倍率であり、
+共役はその共通倍率だけを変える。従って比 $p/q$ が完全不変量となる。
+$a^2q$ を1へ直し、$\eta=p/(aq)$ と置くと
+式\eqref{eq:central-pbw-jordan-quantum-family}を得る。
+二根の比の射影直線では、$q=0$ が行列Ore側の $N\ne0,f=0$ の一点であり、
+残るアフィン直線がこの $J_{a,\eta}$ 族である。
+
+最後に背景の曖昧さを除く。
+量子indexed同型定理により背景不変量は $a^4$ の逆数までである。
+$\zeta^4=1$ とし、$u,t$ を固定、$x,y$ を $\zeta^{-1},\zeta$ 倍する
+通常Zhang twistを取れば、$a$ は $\zeta a$ へ移り、
+正規化した $N$ と $\delta,\eta$ は変わらない。
+$x,y$ の交換は $(a,\eta)$ を $(a^{-1},-\eta)$ へ移す。
+行列Ore側では $\sigma$ を $\sigma^{-1}$ へ移し、
+$N$ は $-N$ になるが、$u\mapsto-u$ による再正規化で $\delta$ は保たれる。
+固定背景の $H$ に他の成分はないので、これで全ての同型を尽くす。
+\end{proof}
+
+
 \begin{remark}[全体について残る問題]
 四次元Ore枝とその大域成分を認証しても、全体の初期イデアルが$J_2$に等しいとは限らない。
 未決定の形式枝の接錐は$V(\mathfrak q_5)$内へ限定されたが、
