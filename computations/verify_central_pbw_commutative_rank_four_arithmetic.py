@@ -63,7 +63,40 @@ def check_centers():
             ))
 
 
+def check_third_pivot():
+    chart = graph((0, 1, 2, 3))
+    fixed = {a: 0, b: 0, A: 1}
+    contains(equations(chart, {**fixed, d: 1, e: 0, f: 0, Q: 0}, range(10)), [
+        P, c+2*g, h, H, M, symbols("a1300"),
+    ])
+    fixed.update({c: 0, d: 0, e: 0, f: 0, g: 0, symbols("a0300"): 0})
+    contains(equations(chart, fixed, range(10)), [
+        R-P-2, K+Q*s, H-Q*s, M-P*s, N+(2*P+1)*s, h, symbols("a1300"),
+    ])
+
+    x, y, z, w = VARIABLES
+    U, V, W = symbols("U V W")
+    commutators = [
+        0, x*x, x*y, P*x*y+Q*x*x, Q*x*y+P*y*y,
+        (P+2)*x*w-Q*x*z-(2*P+1)*y*z+U*x*x+V*x*y+W*y*y,
+    ]
+    center = central_matrix(coefficient_matrix(commutators))
+    p = Matrix(symbols("p:10"))
+    rows = [2,3,6,4,0,1,27,23]
+    (solution,) = linsolve([(center*p)[i] for i in rows], list(p))
+    assert set().union(*(v.free_symbols for v in solution)).intersection(p) == {p[1], p[5]}
+    residual = center*Matrix(solution)
+    assert expand(residual[26]) == expand(-(P+1)*p[5])
+    assert expand(residual[24].subs({P:-1})) == expand(-(V+Q*W)*p[5])
+    jacobian = brackets(x*y-Q*x*x/2, -U*x*x/2-x*w+W*y*y/2+y*z)
+    assert all(expand(v-q) == 0 for v, q in zip(
+        [v.subs({P:-1,V:-Q*W}) if hasattr(v,"subs") else v for v in commutators],
+        jacobian,
+    ))
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
-    print("Rank-four arithmetic second-pivot reductions verified.")
+    check_third_pivot()
+    print("Rank-four arithmetic reductions verified.")
