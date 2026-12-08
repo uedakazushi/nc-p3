@@ -12766,3 +12766,57 @@ $d\ne0$ なら五つの非零交換子は独立であり、$d=0$ で $c=0$ な�
 検算できる。系\ref{cor:central-pbw-pure-square-commutative-rank-four-jacobian}
 を適用すると結論を得る。
 \end{proof}
+
+\begin{corollary}[交換子次元4で第二係数が非零の等差重み]
+\label{cor:central-pbw-pure-square-commutative-rank-four-arithmetic-second-pivot}
+前系と同じ設定で $a=0,b\ne0$ なら、窓は既知の階数4の Jacobian 型と
+添字保持同型である。
+\end{corollary}
+\begin{proof}
+$bcf\ne0$ の場合、命題\ref{prop:central-pbw-pure-square-commutative-rank-five-arithmetic}
+の消去は二次中心の下界だけで階数5の表示を与える。
+$cf=0$ の場合は定理
+\ref{thm:central-pbw-pure-square-commutative-rank-five-arithmetic-complete}
+の先頭括弧の議論が同じく適用できるため、$b=1$, $c=e=g=0$ となり、
+$f=0$ または $f=-1,d=0$ が残る。
+
+$y$ に $x$ の倍数を足すと $P=a_{1201}$ は、その倍数の $1-2f$ 倍だけ変化する。
+これで $P=0$ にできる。続いて $w$ に $z$ の倍数を足して
+$s=a_{0301}=0$ とできる。
+$A=a_{0200}$, $Q=a_{1200}$, $K=a_{2302}$ と書く。
+以下の重ね合わせ式と中心の計算は
+\path{computations/verify_central_pbw_commutative_rank_four_arithmetic.py}
+で検算できる。
+
+$f=-1$ では重ね合わせから $K(Q-A^2)=0$ を得る。
+$K=0$ なら $[x,w]=[y,w]=0$ なので階数は高々3である。
+従って $K\ne0,\ Q=A^2$ であり、交換子は
+\[
+ \bigl(0,xy+Ax^2,-Kx^2,-y^2+A^2x^2,K(xy-Ax^2),
+ -yw+2Axw+Kxz+Ux^2+Vxy+Wy^2\bigr)
+\]
+となる。二次中心の方程式の八つを解くと $xy,yw$ の係数が自由となる。
+残りの式に $(V+AW)$ と $yw$ の係数との積が零という条件がある。
+中心の下界から $V=-AW$ が必要である。そのとき交換子は
+\[
+ J(xy-Ax^2/2,\ -Ux^2/2-Kxz-Axw+Wy^2/2-yw)
+\]
+に一致する。
+
+$f=0$ では $[y,z]=Qx^2$, $[y,w]=Qd(xy-Ax^2)$ である。
+$Qd=0$ なら $[x,z],[x,w],[y,z],[y,w]$ が張る空間は高々二次元となるので、
+階数4には $Qd\ne0$ が必要である。残る式を縮約すると交換子は
+\[
+ \bigl(0,xy+Ax^2,d(y^2-A^2x^2),Qx^2,Qd(xy-Ax^2),
+ yw+2Axw+d(2A^2-Q)xz+Ux^2+Vxy+Wy^2\bigr)
+\]
+となる。$A\ne0$ なら中心の九つの式が独立なので矛盾する。
+$A=0$ では八つの式を解くと $xw,y^2$ の係数が自由となり、
+残る式は $(U-QW)$ と $xw$ の係数との積が零となることを要求する。
+従って $U=QW$ であり、交換子は
+\[
+ J(y^2-Qx^2,\ -Vx^2/4-Wxy/2-xw/2+dyz/2)
+\]
+に一致する。両場合で系
+\ref{cor:central-pbw-pure-square-commutative-rank-four-jacobian}を適用できる。
+\end{proof}
