@@ -207,6 +207,30 @@ def check_delta_with_nonzero_first_pivot():
     contains(equations(chart, fixed, range(10)), [f, g, R, N, K, J, S, I])
 
 
+def check_alpha_beta_with_nonzero_first_pivot():
+    wide = graph((0, 1, 3, 8))
+    fixed = {a: 1, gamma: 0, delta: 0}
+    contains(equations(wide, fixed, (0, 1)), [
+        alpha*(e-2), alpha*epsilon, beta*e-b*epsilon,
+    ])
+    contains(equations(wide, {**fixed, alpha: 0}, (1,)), [beta*f])
+
+    chart = graph((0, 1, 3, 4))
+    alpha_chart = {a: 1, alpha: 1, e: 2}
+    contains(equations(chart, alpha_chart, range(3)), [c, g, b+2*f, h-2*d])
+    alpha_chart.update({c: 0, g: 0, b: 0, f: 0, d: 0, h: 0, A: 0})
+    T, S, I, L, O = symbols("a0300 a2300 a2301 a1300 a2311")
+    contains(equations(chart, alpha_chart, range(10)), [
+        P, s, H, M, I, R, N, 2*T+K, 2*S-Q*K, L-O,
+    ])
+
+    chart = graph((0, 1, 2, 4))
+    beta_chart = {a: 1, beta: 1, b: 0, e: 0, f: 0, A: 0}
+    contains(equations(chart, beta_chart, range(10)), [
+        P, Q+N, g, R, K-N*c, O-N*d, I-N*s, S-N*T,
+    ])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -217,4 +241,5 @@ if __name__ == "__main__":
     check_gamma_exclusion()
     check_delta_with_zero_first_pivot()
     check_delta_with_nonzero_first_pivot()
+    check_alpha_beta_with_nonzero_first_pivot()
     print("Rank-four arithmetic reductions verified.")
