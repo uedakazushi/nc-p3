@@ -198,6 +198,15 @@ def check_delta_with_zero_first_pivot():
     contains(equations(wide,{**fixed,epsilon:1,b:0,c:0,d:0},range(10)),[A,s,T])
 
 
+def check_delta_with_nonzero_first_pivot():
+    chart = graph((0, 4, 6, 9))
+    fixed = {a: 1, delta: 1}
+    contains(equations(chart, fixed, (1,)), [c, d, b*epsilon])
+    T, S, I = symbols("a0300 a2300 a2301")
+    fixed.update({b: 0, c: 0, d: 0, A: 0, T: 0, s: 0})
+    contains(equations(chart, fixed, range(10)), [f, g, R, N, K, J, S, I])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -207,4 +216,5 @@ if __name__ == "__main__":
     check_epsilon_with_nonzero_first_pivot()
     check_gamma_exclusion()
     check_delta_with_zero_first_pivot()
+    check_delta_with_nonzero_first_pivot()
     print("Rank-four arithmetic reductions verified.")
