@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from fractions import Fraction
+from itertools import product
 from functools import lru_cache
 
 import sympy as sp
@@ -111,7 +112,58 @@ def check_lifting(jets, weights, bound=7):
                 assert not independent
 
 
+def check_detector_characters(weights):
+    """Test the possible monomials, ignoring the weight-zero parameter."""
+    from verify_central_pbw_support_zero_branch_weights import ROWS, four_character
+
+    def monomials_of_character(active, square_zero, target):
+        # Sum the two weights on the active letter pair: active parameters
+        # contribute 2 and square-zero parameters contribute -2 each.
+        active_pair = [i for i, value in enumerate(four_character(weights[active[1]]))
+                       if value >= 0]
+        total = sum(four_character(target)[i] for i in active_pair)
+        if total % 2:
+            return set()
+        answer = set()
+        for nil in product(range(2), repeat=2):
+            degree = total//2+sum(nil)
+            if degree < 0:
+                continue
+            for first in range(degree+1):
+                for second in range(degree-first+1):
+                    powers = nil+(first, second, degree-first-second)
+                    indices = square_zero+active
+                    found = tuple(sum(p*weights[i][j] for p,i in zip(powers,indices))
+                                  for j in range(3))
+                    if found == target:
+                        answer.add(powers)
+        return answer
+
+    opposites = (5, 3, 4, 1, 2, 0)
+    for row, opposite in enumerate(opposites):
+        active = ROWS[row]
+        opposite_pure = (ROWS[opposite][0], ROWS[opposite][2])
+        expected = {
+            0: {(0, 0, 1, 0, 0), (1, 1, 2, 0, 1), (1, 1, 1, 2, 0)},
+            5: {(1, 0, 0, 0, 0)},
+        }.get(row, set())
+        assert monomials_of_character(active, opposite_pure, weights[1]) == expected
+    active, opposite_pure = ROWS[0], (17, 20)
+    for j, powers in {
+        17: (1, 0, 0, 0, 0),
+        20: (0, 1, 0, 0, 0),
+        18: (1, 1, 0, 1, 0),
+    }.items():
+        assert monomials_of_character(active, opposite_pure, weights[j]) == {powers}
+    assert {m for m in monomials_of_character(active, opposite_pure, weights[4])
+            if sum(m[:2]) == 0} == {(0, 0, 0, 1, 0)}
+    assert monomials_of_character(active, opposite_pure, weights[0]) == {
+        (0, 0, 0, 0, 0), (1, 1, 0, 2, 0), (1, 1, 1, 0, 1),
+    }
+
+
 if __name__ == "__main__":
     check_character()
+    check_detector_characters(slice_data()[3])
     check_lifting(schur_jets(7), slice_data()[3])
     print("The tangent socle is irreducible, and all eight leading terms lift modulo degree eight.")
