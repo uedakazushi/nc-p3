@@ -1,0 +1,263 @@
+% !TeX root = ../papers/nc-p3.tex
+% 2026-12-08 / 数学版1756
+\section{大域被覆の有限証明書と周期一接続}
+\label{sec:global-component-coverage}
+
+本節では、有限 Frobenius 表示から全対象の被覆へ進む際の証明義務を分離する。
+以下の $X$ は標準四周期二次双対の次数成分と完全対合を定階数条件で与えた
+有限型の表示スキームとする。計算時には有限個の局所閉チャートへ分けてよいが、
+成分を論じるときの周囲空間は常に指定した $X$ とする。
+各次数成分はチャート上で局所自由とし、非被約基底上での繊維次元の一致だけで
+この条件を代用しない。$K\subset |X|$ は、各スキーム点の剰余体の代数閉包で
+標準 quadratic Koszul 左右 AS 正則となる点の集合である。
+固定体の閉点だけを対象とする定式化ではない。
+
+命題\ref{prop:constructible-as-cutoff}の有限 bar 検査を使い、
+内部次数 $N$ 以下で対角外ホモロジーが消える相対開集合を $U_N$ と書く。
+四つの始点の検査を全て含めると
+\begin{equation}\label{eq:global-coverage-bar-opens}
+ U_1\supseteq U_2\supseteq\cdots,\qquad K=\bigcap_{N\ge1}U_N.
+\end{equation}
+以下の有限性は Noether 位相と構成可能性から得るものであり、
+新しい一般位相定理や、全 AS 軌跡の構成可能性を主張するものではない。
+
+\subsection{生成点と構成可能な被覆候補}
+\begin{proposition}[AS 成分の生成点判定]
+\label{prop:as-components-generic-points}
+$K$ は $X$ 内で一般化に関して閉じている。
+$C_1,\ldots,C_m$ を $X$ の被約既約成分、$\eta_i$ をその生成点とすると、
+$K$ の相対位相における既約成分は
+\[
+ K\cap C_i\quad(\eta_i\in K)
+\]
+で尽くされる。特に $\eta_i\notin K$ ならば $K\cap C_i=\varnothing$ であり、
+\[
+ \overline K^{\,X}=\bigcup_{\eta_i\in K} C_i.
+\]
+ここで述べる成分は有限表示空間の AS 部分の位相的成分であり、
+同型類の商にスキーム構造を与えたという意味ではない。
+\end{proposition}
+\begin{proof}
+開集合は一般化に関して閉じているから、\eqref{eq:global-coverage-bar-opens}より
+$K$ もそうである。$x\in K\cap C_i$ ならば $\eta_i$ は $x$ の一般化なので
+$\eta_i\in K$ となる。逆に $\eta_i\in K$ ならば、$K\cap C_i$ は
+$K$ 内で $\eta_i$ の閉包であり、既約である。これらは有限個で $K$ を覆い、
+異なる $C_i$ の生成点は他成分に属さないので、どれも別のものに含まれない。
+従ってこれらがちょうど既約成分である。最後の等式も生成点を取れば従う。
+\end{proof}
+
+\begin{theorem}[構成可能被覆の有限次数証明書]
+\label{thm:constructible-cover-finite-certificate}
+$D\subset |X|$ を任意の構成可能集合とする。このとき
+\begin{equation}\label{eq:constructible-cover-finite-certificate}
+ K\subseteq D\quad\Longleftrightarrow\quad
+ \text{ある }N\text{ について }U_N\subseteq D
+\end{equation}
+が成り立つ。$K$ 自身が構成可能または開であるという仮定は不要である。
+特に、既知成分の有限合併や有限型の分類族の像が全 AS 点を覆うことは、
+その補集合全体を一つの有限 bar 検査で排除できることと同値である。
+\end{theorem}
+\begin{proof}
+右辺から左辺は\eqref{eq:global-coverage-bar-opens}による。
+逆に $K\subseteq D$ と仮定する。
+構成可能集合 $X\setminus D$ を有限個の被約既約局所閉集合 $T_j$ に分割する。
+各生成点 $\xi_j$ は $K$ に属さないため、ある $N_j$ で
+$\xi_j\notin U_{N_j}$ となる。$U_{N_j}\cap T_j$ は相対開であり、
+非空ならば $T_j$ の生成点を含むので、実際には空である。
+$N=\max_jN_j$ とすれば $U_N\cap(X\setminus D)=\varnothing$ となる。
+これは構成可能位相の準コンパクト性\cite{StacksConstructibleCompact}を使う証明とも同値である。
+\end{proof}
+
+\begin{proposition}[小行列式と根基所属による証明書]
+\label{prop:bar-minor-cover-certificate}
+有限 bar 複体を自由化したアフィンチャート上で、内部次数 $d$、ホモロジー次数 $q$ の
+項の階数を $b_{d,q}$、その前後の微分を $\partial_{q+1},\partial_q$ とおく。
+$I_r(M)$ を行列 $M$ の $r$ 次小行列式イデアルとし、$I_0(M)=(1)$、
+存在しない大きさの小行列式イデアルは零とする。
+\[
+ J_{d,q}=\sum_{r+s=b_{d,q}}I_r(\partial_q)I_s(\partial_{q+1}),\qquad
+ J_N=\prod_{\substack{d\le N,\ q\ne d\\\text{四つの始点}}}J_{d,q}
+\]
+とすれば $U_N=D(J_N)$ である。
+被覆候補の補集合を有限個の $V(\mathfrak a_\ell)\cap D(b_\ell)$ に分解すると、
+$U_N\subseteq D$ は有限個の条件
+\begin{equation}\label{eq:bar-cover-radical-certificate}
+ b_\ell J_N\subseteq\sqrt{\mathfrak a_\ell}
+\end{equation}
+と同値である。各生成元の適当な冪のイデアル所属表示を与えれば、
+被覆を有限個の多項式恒等式として検証できる。
+\end{proposition}
+\begin{proof}
+複体条件から各点で
+$\operatorname{rank}\partial_q+\operatorname{rank}\partial_{q+1}\le b_{d,q}$
+である。等号は、和が $b_{d,q}$ となる二つの非零小行列式の存在と同値なので、
+完全性の軌跡は $D(J_{d,q})$ である。有限個のこの開集合の共通部分は
+積イデアルの非消滅集合 $D(J_N)$ に等しい。
+次に $V(\mathfrak a_\ell)\cap D(b_\ell J_N)=\varnothing$ は、
+$b_\ell J_N$ の各生成元が $\mathfrak a_\ell$ を含む全素イデアルに属すること、
+すなわち\eqref{eq:bar-cover-radical-certificate}と同値である。
+有限生成性により有限個の冪所属で足りる。
+\end{proof}
+
+係数体とチャート・被覆候補が有効な有限多項式データで与えられる場合、
+$N$ を増やして上の空性を判定する手順は、被覆が真なら停止する。
+これは被覆の半決定手順であり、事前に計算可能な一様次数上界や、
+被覆が偽の場合も必ず停止する認識法を与えない。
+全 AS 点を含む構成可能集合 $D$ の有限排除と、$D=K$ の証明は別である。
+
+\subsection{周期一の点を含む成分を調べる有限 incidence}
+一位置移動を与える射影基底変換を付加した incidence を $I_1\to X$ とし、
+その幾何学的像を $P_1$ と書く。
+定理\ref{thm:finite-period-test}と命題\ref{prop:period-polynomial-system}により、
+これは有限型である。関係基底を補助変数に取る GL 表示では
+\[
+ (G_i\otimes G_{i+1})M_i=M_{i+1}H_i,\qquad
+ u_i\det G_i=1\quad(i\bmod4)
+\]
+という212変数・388方程式で判定できる。
+標準四窓の Frobenius 自然性を含むので、指定した四移動の厳密な四乗根だけを
+取り出す条件にはしない。Chevalley の定理\cite{StacksChevalleyConstructible}により
+$P_1$ は構成可能だが、これだけから $K\cap P_1$ の構成可能性は従わない。
+
+\begin{corollary}[成分と周期一 AS 軌跡の交叉]
+\label{cor:period-one-component-finite-certificate}
+$C$ を $X$ の被約既約成分、$I_{1,C}=I_1\times_X C$ とし、
+$\pi_C:I_{1,C}\to X$ を自然な射とする。次は同値である。
+\begin{enumerate}
+\item $C\cap P_1\cap K=\varnothing$。
+\item ある $N$ について $\pi_C^{-1}(U_N)=\varnothing$。
+\item $I_{1,C}$ の全既約成分の生成点で、引き戻した窓が非 AS である。
+\end{enumerate}
+従って、周期一 AS 点と交わらない AS 成分を見つけるには、
+$C$ の生成点の AS 性と、$I_{1,C}$ 全体の有限排除とを別に証明すればよい。
+\end{corollary}
+\begin{proof}
+AS 性は体拡大不変なので、引き戻した族の AS 軌跡は
+$\pi_C^{-1}(K)=\bigcap_N\pi_C^{-1}(U_N)$ である。
+定理\ref{thm:constructible-cover-finite-certificate}を $I_{1,C}$ と空の被覆候補へ適用し、
+第一・第二条件の同値を得る。命題\ref{prop:as-components-generic-points}を同じ族へ
+適用すると第一・第三条件も同値となる。
+\end{proof}
+
+ここで検査するのは $I_{1,C}$ の\emph{全成分}である。
+$C$ の生成点上のファイバーが空でも、低次元部分に周期一 AS 点が存在し得る。
+下の Walsh 成分はまさにこの状況を与える。
+一方、研究ノートの条件付き被覆移植で用いる有限型 graded atlas が
+全幾何学的ファイバーで AS 正則で、全代数閉拡大体上の対象を覆うという入力を確認できれば、
+最高交叉直線 $W_4=E_4^*$ と定理\ref{thm:frobenius-tensor-reconstruction}から
+canonical 四窓への有限型写像を得る。その $G$ 飽和像の有限和は $K\cap P_1$ に等しく、
+構成可能となる。この追加入力の下では、非空な成分交叉は固定した代数閉体上の閉点も持つ。
+この外部入力の全係数・全証明の監査を、本節の内部還元に含めない。
+
+\subsection{周期四成分への具体的な接続}
+\begin{theorem}[周期四成分の量子窓への接続と軌道退化の障害]
+\label{thm:walsh-component-period-one-anchor}
+二隣接切断が階数六の射影テンソル表示スキームを $\mathcal Z_6$ とし、
+定理\ref{thm:full-fifteen-component}の成分を射影化したものを $C$ とする。
+この成分は次元 $75$ で、その一般軌道の商の次元は $15$ である。
+幾何学的一般点は安定な標準 Koszul 左右 AS 正則窓であり、
+最小周期は四、反対階数は十六、四位置の射影安定群は自明である。
+
+$C$ は、最小周期一の次の量子多項式窓 $q$ を含む：
+\[
+ X_jX_k=q_{jk}X_kX_j\quad(j<k),\qquad
+ (q_{01},q_{02},q_{03},q_{12},q_{13},q_{23})
+   =(1,1,-\mathrm i,-\mathrm i,1,-1),\quad \mathrm i^2=-1.
+\]
+さらに、特殊点が $q$ で、幾何学的一般点が最小周期四の安定な
+標準 AS 正則窓となる離散付値環上の族が $C$ 内に存在する。
+この族の元代数と二次双対は、各始点・各次数で自由である。
+
+一方、一般の Walsh 窓 $w$ は安定で最小周期二を持ち、
+その射影軌道閉包に属する AS 正則窓は $w$ と同型なものだけである。
+従って $w$ から周期一の AS 窓への接続は、基底変更だけによる退化では実現しない。
+また $w$ を含み周期一の窓を含まない、基底群不変の Zariski 開近傍が存在する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:full-fifteen-component}と命題\ref{prop:twenty-conormal}により、
+非射影化した成分の次元は $76$ である。非零テンソルの共通倍率を除くと
+$\dim C=75$ となる。四位置の射影基底群
+$G=(\mathrm{PGL}_4)^4$ は次元 $60$ で、一般安定群は自明だから、
+一般軌道の商の次元は $75-60=15$ である。
+幾何学的一般点の AS 性・周期・反対階数・安定群は同定理による。
+一般 Walsh 点の Gram 行列は四位置ともスカラーで、安定群は有限であるから安定である
+（定理\ref{thm:walsh-presentation-space}の証明）。
+安定性は開条件であり、この点は $C$ に属するため $C$ の一般点も安定である。
+
+定理\ref{thm:walsh-full-component}により、既約な Walsh 三次元表示族の全体は
+$C$ に含まれる。定理\ref{thm:walsh-presentation-space}によれば、
+正則な反対階数十二の境界類はこの表示族の幾何学的一般点からの特殊化である。
+定理\ref{thm:rank-twelve-quantum-limit}はその境界類を上の $q$ と同定し、
+AS 性と最小周期一を証明する。$q$ の隣接切断は階数六なので、
+これは射影周囲空間の閉包に属するだけでなく、$C\subset\mathcal Z_6$ 自身の点である。
+
+まず canonical 有限 Frobenius 条件を満たす開部分へ制限する。
+その安定商における二位置移動の固定点集合は閉である。
+従って安定かつ最小周期四の点は $C$ の空でない開集合 $U$ をなす。
+$q$ を通り、一般点が $U$ にある曲線を $C$ 内に取り、正規化後に
+$q$ の上の一点で局所化する。得た離散付値環上の族には
+命題\ref{prop:unrestricted-good-reduction}を適用できる。
+特殊窓 $q$ が AS 正則で、一般窓の隣接切断は階数六だから、
+一般窓も幾何学的に AS 正則であり、各次数の自由性も従う。
+この議論は AS 軌跡全体が単一の開集合であることを必要としない。
+
+一般 Walsh 点の最小周期二は定理\ref{thm:walsh-presentation-space}による。
+この点は多重安定なので、定理\ref{thm:regular-orbit-valuations}により、
+その射影軌道閉包の AS 正則点は元と同型である。
+最後に、安定商上の一位置移動を $\sigma$ とする。
+商の分離性から $\operatorname{Fix}(\sigma)$ は閉で、
+周期二の $[w]$ はそこに属さない。
+その補集合の逆像は所要の開近傍である。
+周期一の窓は必ずこの固定点集合へ写るので、この近傍には存在しない。
+\end{proof}
+
+\subsection{固有な代表族と不安定な AS 境界}
+\begin{proposition}[非 AS 代表への境界還元]
+\label{prop:proper-polystable-as-boundary-reduction}
+$Y$ を固有な有限型スキームから射影四テンソル空間への族とし、全点が多重安定とする。
+$X_Y=\overline{G Y}$ の隣接切断階数は高々六と仮定する。
+$x\in X_Y$ が標準 AS 点ならば、特殊点 $x$、一般点 $g_\eta y_\eta$ を持つ
+離散付値環 $D$ 上の弧を取り、有限拡大後に $y_\eta$ を $y_D\in Y(D)$ へ延長できる。
+この延長の特殊点 $y_0$ が AS ならば、$x$ は半安定で、$y_0$ と同じ射影商点に写る。
+従って、不安定な AS 点があるなら、その代表持上げは必ず $Y$ の非 AS 部分へ特殊化する。
+
+有限拡大後に $g\in\mathrm{SL}_4(\operatorname{Frac}D)^4$ とし、
+二模型の原始テンソルを
+\begin{equation}\label{eq:proper-family-primitive-weight}
+ \widetilde x=u\varpi^c g\widetilde y,\qquad u\in D^\times
+\end{equation}
+で比較する。ここで $\varpi$ は一様化元である。
+$y_0$ が半安定である限り $c\ge0$ であり、
+$x$ が半安定であることと $c=0$ は同値である。
+\end{proposition}
+\begin{proof}
+必要なら $x$ の幾何学的剰余体へ基底拡大し、$x$ を閉点として扱う。
+$GY$ は構成可能で、その閉包に稠密である。
+$x$ を通り一般点が $GY$ に入る曲線を選び、正規化して局所化する。
+軌道・族の写像の一般ファイバーの閉点を取る有限体拡大により
+$x_\eta=g_\eta y_\eta$ と書ける。$Y$ の固有性で $y_\eta$ は $D$ 上へ延びる。
+$x$ の隣接階数は六で、一般階数は高々六かつ特殊階数以上なので六である。
+命題\ref{prop:unrestricted-good-reduction}により一般点も AS となる。
+
+$y_0$ も AS ならば、両模型の一般・特殊ファイバーが AS であり、
+定理\ref{thm:regular-orbit-valuations}を適用できる。
+有限体拡大で行列式の四乗根を取り、$g$ を特殊線形群の元にすれば、
+同定理の行列式付値等式が $c=0$ を強制する。
+
+最後の判定は AS 性を用いず不変式から従う。
+$y_0$ が半安定なので、ある正次数 $d$ の斉次不変式 $F$ に対し
+$F(\widetilde y)$ は単元である。\eqref{eq:proper-family-primitive-weight}から
+$\operatorname{ord}F(\widetilde x)=dc$ となり、整性より $c\ge0$ を得る。
+$c=0$ ならば $F(x)\ne0$ であり、全斉次不変式の射影的値は $y_0$ と一致する。
+$c>0$ ならば任意の正次数不変式が $x$ で消えるので不安定である。
+\end{proof}
+
+定理\ref{thm:central-pbw-support-zero-pure-square-closed-cover}の純平方成分では、
+固有な等係数代表曲面の非 AS 部分は十二個の隣接階数四の点であり、一つの $G$ 軌道をなす。
+定理\ref{thm:central-pbw-support-zero-pure-square-rank-four-fiber}は、
+これらの\emph{半安定 GIT ファイバー}に AS 点がないことを証明する。
+上の命題により、成分全体の AS 半安定性について残るのは、
+この階数四境界へ向かう代表の弧に任意の四位置基底変更と $c>0$ の原始化を施した
+非零特殊窓が AS にならないことの証明である。
+半安定ファイバーの分類は、商写像の定義域外にあるこの場合を含まない。
+この残件を排除しなければ、純平方成分の全 AS 点を被覆したとはいえない。

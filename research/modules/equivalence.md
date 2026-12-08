@@ -1,6 +1,6 @@
 # 同型・周期・成分の接合
 
-2026-12-08 / v5。閲覧案内。分類の完全性をここで認定しない。
+2026-12-08 / 数学版1756。閲覧案内。分類の完全性をここで認定しない。
 
 ## 扱う問い
 
@@ -8,6 +8,8 @@
 
 | 入口となる結果 | 正本 |
 |---|---|
+| 純平方の全16根・4/12軌道・二graded成分の合流 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:pure-square-graded-root-components` |
+| 成分の周期1接続を調べる有限incidence | [global_component_coverage.tex](../../sections/global_component_coverage.tex)、`cor:period-one-component-finite-certificate`、`thm:walsh-component-period-one-anchor` |
 | 有限四辺に関する比較のデータ | [planar_point_flags.tex](../../sections/planar_point_flags.tex)、`thm:finite-all-window-keys` |
 | 全gradedファイバーの有限軌道模型 | [four_window.tex](../../sections/four_window.tex)、`thm:finite-projective-graded-fiber`、`cor:torus-graded-fiber` |
 | 非零六係数の量子由来の全graded表示 | [quantum_indexed.tex](../../sections/quantum_indexed.tex)、`thm:quantum-full-graded-fibers` |

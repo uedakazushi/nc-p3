@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-08 / 数学版1687・構成第5版。正本は GitHub `main`。**完全分類は未完成です。支持数0の全初期イデアルは19二次式と4四次式。全15形式枝と五大域成分（射影表示次元74/67/62/62/60）を決定した。全105二枝交叉と51多重交叉は滑らか。実冪零根基は12生成元を持ち、その誘導gradedは接環の冪零根基に一致し、指数3・六つの非零生成元積・二乗の自由直和・二つの零化イデアルを決定した。21実写像の共通核は次元高々8の原点socle。実付随素は21または22で、原点socleの消滅、冪零加群の全関係、単一の周囲AS開、全被覆は未完である。支持数1の全形式環と実冪零構造を保持する。Cloud Codexは停止中です。** 現在の状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) です。
+2026-12-08 / 数学版1756・構成第5版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの指示で研究を再開し、全対象の成分被覆と as4 由来の周期1点への接続を優先しています。** 成分全体を調べ、その接続を証明するために必要なファイバー・局所問題へ進みます。Cloud Codexは停止中です。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -13,12 +13,11 @@ python3 scripts/research_context.py status
 python3 scripts/research_context.py tasks
 ```
 
-研究再開の指示後に、一つの課題を選んで必要な正本だけを開きます。
+再開後は大域被覆の課題から入り、必要な正本だけを開きます。
 
 ```sh
-python3 scripts/research_context.py task AS4-COMPONENTS-014
-python3 scripts/research_context.py task as4-component-incidence
-python3 scripts/research_context.py task as4-image-atlas
+python3 scripts/research_context.py task GLOBAL-005
+python3 scripts/research_context.py task as4-component-complement
 ```
 
 `task` の候補・到達点は研究の入力です。古い候補の全件読込や一括実行を求めるものではありません。具体的な次の一手と実行状態は [STATE](research/STATE.json) とそこから指す課題レコードを正本とし、READMEや方針へ詳しく複写しません。
@@ -31,7 +30,17 @@ python3 scripts/research_context.py task as4-image-atlas
 
 最上位目標は完全分類です。完全分類前の途中公表を工程にしません。変更するのは手法・中間課題・優先順位であり、有効な部分結果と完全な証明は分類の資産として保持します。
 
-当面は \(A\mapsto\check A\) の像と全ファイバーを並行して調べ、像の特殊点を含む全既約成分へ進みます。全ファイバーの完成を成分研究の開始条件にはしません。既存の知識と出典は [研究ノートの該当節](research/notes/graded_image_fibers.tex)、外部入力は [BASELINE](research/BASELINE.md) にまとめています。従来の残余解析は成果・証明・計算資産を保持し、新路線への寄与に応じて利用します。
+主経路は \(A\mapsto\check A\) の像と交わる全成分を調べ、全対象側成分の被覆へ進むことです。像の閉包、像を含む成分、成分内の全AS点を区別します。局所厚化の精密化を先行させるのではなく、どの被覆義務を減らすかを明記して課題を選びます。既存の知識と出典は [研究ノート](research/notes/graded_image_fibers.tex)、as4の限定した外部入力は [BASELINE](research/BASELINE.md) にまとめています。
+
+## 現在の大域結果と残る問題
+
+- **被覆の有限証明書。** 有限Frobenius atlasで、全次数AS軌跡を \(\mathcal K=\bigcap_N U_N\) とすると、構成可能な領域 \(D\) について \(\mathcal K\subset D\) と、ある有限段階での \(U_N\subset D\) は同値です。AS軌跡の構成可能性は仮定しません。AS成分と周囲成分の一般点との対応、周期1点による成分被覆の有限証明書も [大域被覆節](sections/global_component_coverage.tex) にまとめます。この還元だけで全成分を列挙したわけではありません。
+- **Walsh成分の接続。** 射影表示75次元・一般商15次元の成分は、一般に安定な周期4のAS窓を持ち、周期1のAS量子窓も含みます。一般Walsh点は安定な周期2窓なので、ASを保つ軌道退化だけでは周期1へ移れません。成分内で母数を変える接続が必要です。
+- **純平方のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。一般gradedファイバーは16類で、CYの4類と Nakayama 自己同型 \(\mu=-I\) の12類に分かれます。位数192の群の一移動根の軌道分解は \(4+12\) です。証明・計算と点検状態は [中央PBW成分節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
+
+**最も具体的な次手は、純平方成分の不安定なAS境界の排除です。** 固有な代表面の階数4点へ向かう族を任意の四位置基底で変換し、\(\pi^c\)（\(c>0\)）で原始化した非零極限がASにならないことを調べます。既存の階数4 GITファイバー排除は半安定域の結果であり、この場合を含みません。全AS点の半安定性と、全AS成分が周期1点を含むことは未解決です。
+
+局所的な分類資産も保持します。支持数0では全初期イデアル、15形式枝・五大域成分とその交叉、実冪零根基の指数3・12生成元・全生成元積を決定済みです。**実socleは8次元、実付随素は22個**であり、その消滅や長さは未解決課題ではありません。残る全加群関係と単一の周囲AS開は、大域被覆への寄与に応じて扱います。
 
 ## 必要な内容への入口
 
@@ -59,7 +68,7 @@ python3 scripts/research_context.py task as4-image-atlas
 | 文献・as4の限定した依存 | [BASELINE](research/BASELINE.md) の対象項目 |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文の証明、今回の論理点検、厳密計算、形式証明、査読、新規性確認を区別します。今回は支持数0の候補環の全冪零構造、実Ore冪零族の縮約による全初期イデアルの決定、重み錐による15形式枝の尽性を主担当と独立担当で点検しました。有理数上で候補環の積・socle・六つの縮約、実Schur方程式全体の六次までの初期式と135組の重みを検算しました。全次数の主張は実族と核の比較による証明です。元の支持数0形式環の全冪零構造、単一の周囲AS開と全被覆は残ります。Stafford原典Theorem0.4の入力は未確認です。詳細は [validation](research/validation.json)。全既存原稿の独立監査・形式証明・人間の確認・新規性確定は行っていません。
+本文の証明、今回の論理点検、厳密計算、形式証明、組版、査読、新規性確認を区別します。今回の検証対象は新しい大域被覆・成分接続の証明と純平方の根軌道計算です。既存計算の一括再実行と主原稿全体の組版は行わず、変更節と研究方針を組版対象とします。実施結果は [validation](research/validation.json) を正本とし、予定を完了扱いしません。Stafford原典Theorem 0.4の入力は未確認です。全既存原稿の独立監査・形式証明・人間の確認・新規性確定は行っていません。
 
 ## 再現
 
