@@ -35,7 +35,7 @@ def symmetric_words(quadratic):
     return words
 
 
-def quadratic_center(commutators):
+def cubic_relations(commutators):
     words = tuple(product(range(4), repeat=3))
     index = {word: i for i, word in enumerate(words)}
     relation_rows = []
@@ -51,7 +51,13 @@ def quadratic_center(commutators):
                 right[index[word + (a,)]] = coefficient
             relation_rows.extend((left, right))
 
-    quotient = Matrix.hstack(*Matrix(relation_rows).nullspace()).T
+    return Matrix(relation_rows)
+
+
+def quadratic_center(commutators):
+    words = tuple(product(range(4), repeat=3))
+    index = {word: i for i, word in enumerate(words)}
+    quotient = Matrix.hstack(*cubic_relations(commutators).nullspace()).T
     assert quotient.rows == 20
     monomials = tuple(VARIABLES[i]*VARIABLES[j] for i, j in SYMMETRIC_PAIRS)
     commutator_blocks = []
