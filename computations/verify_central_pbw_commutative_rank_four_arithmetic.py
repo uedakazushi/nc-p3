@@ -95,8 +95,25 @@ def check_third_pivot():
     ))
 
 
+def check_two_zero_commutators():
+    chart = graph((0, 1, 2, 3))
+    common = {a: 0, b: 0, A: 0}
+    contains(equations(chart, common, (2,)), [c*e, c*f+d*e, d*f])
+    for leading in ({c: 1}, {c: 0, d: 1}):
+        normalized = {**common, **leading, e: 0, f: 0}
+        contains(equations(chart, normalized, range(10)), [P, Q])
+
+    common.update({c: 0, d: 0})
+    contains(equations(chart, common, range(10)), [e*s, f*s, R*R*s, P-R])
+    normalized = {**common, s: 1, e: 0, f: 0, R: 0}
+    contains(equations(chart, normalized, range(10)), [P, Q])
+    normalized = {**common, s: 0, symbols("a0300"): 1}
+    contains(equations(chart, normalized, range(10)), [e, f, P, Q, R])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
     check_third_pivot()
+    check_two_zero_commutators()
     print("Rank-four arithmetic reductions verified.")
