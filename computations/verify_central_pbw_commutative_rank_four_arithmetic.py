@@ -241,6 +241,26 @@ def check_alpha_with_zero_first_pivot():
     contains(equations(chart,mixed,range(10)),[Q-f*A,h-f*c,H,M,S-f*T,c+f+2*g])
 
 
+def check_beta_with_zero_first_pivot():
+    chart = graph((0, 1, 3, 8))
+    fixed = {a: 0, alpha: 0, beta: 1, gamma: 0, delta: 0, e: 0, f: 0, c: 0, d: 0, s: 0}
+    T, L, inverse = symbols("a0300 a1300 inverse")
+    zero = {**fixed, b: 0}
+    contains(equations(chart, zero, range(10)), [2*A-R])
+    zero.update({A: 1, R: 2})
+    contains(equations(chart, zero, range(10)), [
+        h, epsilon, P, Q+2*g, H, M, N, L-K*g, 2*T+K,
+    ])
+
+    nonzero = {**fixed, b: 1, epsilon: 0}
+    contains(equations(chart, {**nonzero, h: 0}, range(10)), [
+        2*A-R-2*g, P+2*g, Q+2*g*A, H, M, N, L-K*g, 2*T+K,
+    ])
+    contains(equations(chart, nonzero, range(10)) + [inverse*h-1], [
+        A, P+2*g, Q-h, R+2*g, H, K, M, N, T, L,
+    ])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -253,4 +273,5 @@ if __name__ == "__main__":
     check_delta_with_nonzero_first_pivot()
     check_alpha_beta_with_nonzero_first_pivot()
     check_alpha_with_zero_first_pivot()
+    check_beta_with_zero_first_pivot()
     print("Rank-four arithmetic reductions verified.")
