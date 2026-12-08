@@ -62,7 +62,31 @@ def check_rank_four():
     assert hessian(a*first+b*second, VARIABLES).det().expand() == 4*b**4
 
 
+def check_rank_three():
+    x, y, z, w = VARIABLES
+    monomials = [VARIABLES[i]*VARIABLES[j] for i, j in SYMMETRIC_PAIRS]
+    for last in (w*w, 2*x*w):
+        graph = brackets(x*x, y*y+z*z+last)
+        assert graph[:3] == [0, 0, 0]
+        expected_yz = 4*x*w if last == w*w else 4*x*x
+        assert graph[3:5] == [expected_yz, -4*x*z]
+        assert graph[5] == 4*x*y
+        assert coefficient_column(graph, monomials).reshape(6, 10).rank() == 3
+
+    ternary_pencils = [
+        (x*x+y*y+z*z, y*y+2*z*z),
+        (2*x*y+z*z, y*y+z*z),
+        (2*x*z+y*y, 2*y*z),
+        (x*y, x*z),
+    ]
+    for first, second in ternary_pencils:
+        graph = brackets(first, second)
+        assert [graph[i] for i in (0, 1, 3)] == [0, 0, 0]
+        assert coefficient_column(graph, monomials).reshape(6, 10).rank() == 3
+
+
 if __name__ == "__main__":
     check()
     check_rank_four()
-    print("Jacobian injection and the rank-four and rank-five pencil types verified.")
+    check_rank_three()
+    print("Jacobian injection and the rank-three through rank-five pencil types verified.")
