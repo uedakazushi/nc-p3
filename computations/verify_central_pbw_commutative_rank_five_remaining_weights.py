@@ -1,6 +1,6 @@
 """Check reductions in the non-arithmetic rank-five charts."""
 
-from sympy import Matrix, Rational, cancel, expand, hessian, linsolve, symbols
+from sympy import Matrix, Rational, cancel, expand, hessian, linsolve, symbols, sympify
 
 from verify_central_pbw_commutative_rank_five_arithmetic import central_matrix, pivot_minor
 from verify_central_pbw_commutative_rank_five_arithmetic_complete import coefficient_matrix
@@ -126,9 +126,64 @@ def check_beta_normal_form():
     assert expand(hessian(u*first+v*second, VARIABLES).det()) == -16*u*v**3
 
 
+def check_alpha_normal_forms():
+    chart = graph((0, 1, 3, 8))
+    fixed = {a: 0, delta: 0, alpha: 1, gamma: 0, epsilon: 0, e: 0, b: 0, d: 0}
+    contains(equations(chart, {**fixed, beta: 0}, range(10)), [
+        P*g, c+2*g, h+2*f*g, Q*g+R*h/4, 2*A+P-R,
+    ])
+    mixed = {**fixed, beta: 1, s: 0}
+    contains(equations(chart, mixed, range(10)), [
+        c+f+2*g, P-f*(f+2*g)-h, Q-f*A-(f+2*g)*P,
+    ])
+    k, j, inv, U, V, W = symbols("k j inv U V W")
+    mixed.update({g: (k-f)/2, h: j-f*k, c: -k})
+    contains(equations(chart, mixed, range(10)) + [inv*j-1], [
+        A+k*k, P-j, Q+f*k*k-j*k, R-j+2*k*k, H, K, M, N,
+        symbols("a0300"), symbols("a1300"),
+    ])
+    x, y, z, w = VARIABLES
+    commutators = [
+        0, y*y-k*k*x*x, (y-k*x)*z,
+        f*(y*y-k*k*x*x)+j*x*(y+k*x), (f*y+(j-f*k)*x)*z,
+        (j-2*k*k)*x*w+2*f*y*w+(k-f)*z*z/2+U*x*x+V*x*y+W*y*y,
+    ]
+    center = central_matrix(coefficient_matrix(commutators))
+    p = Matrix(symbols("p:10"))
+    assert (center*p)[14] == 2*p[9]
+    p[9] = 0
+    assert (center*p)[13] == p[8]
+    p[8] = 0
+    assert expand((center*p)[65]) == expand((f-k)*p[7])
+    assert expand((center*p)[43]) == expand((k-f)*p[6]/2)
+    assert (center*p)[42] == -p[3]+f*p[6]
+    assert expand(center.extract([34, 40, 51], [0, 1, 4]).det()) == expand(4*j*(f-k))
+
+    (solution,) = linsolve([(center.subs(f,k)*p)[i] for i in [11,42,4,10]], list(p)[:8])
+    p[2], p[3], p[5], p[6] = 0, -2*k*p[7], 0, -2*p[7]
+    assert list(p)[:8] == list(solution)
+    (solution,) = linsolve([(center.subs(f,k)*p)[i] for i in [40,54]], [p[0],p[1]])
+    p[0], p[1] = solution
+    residual = center.subs(f,k)*p
+    assert expand(residual[31]) == expand(-2*p[7]*(U+k*V+(k*k-j)*W))
+    assert all(expand(value.subs(U,-k*V+(j-k*k)*W)) == 0 for value in residual)
+
+    first = y*y-2*k*x*y+(k*k-j)*x*x
+    second = z*z-2*(y+k*x)*w-V*x*x-2*W*x*y
+    jacobian = [value/4 for value in brackets(first, second)]
+    assert all(expand(v.subs({f:k,U:-k*V+(j-k*k)*W})-q) == 0
+               for v, q in zip(map(sympify, commutators), jacobian))
+    u, v = symbols("u v")
+    center_second = (j*j/4-V)*x*x+(j*k-2*W)*x*y-2*(k*x+y)*w+z*z
+    determinant = expand(hessian(u*first+v*center_second, VARIABLES).det())
+    assert determinant.coeff(u) == expand(16*v**3*(j-4*k*k))
+    assert determinant.coeff(u, 2) == 0
+
+
 if __name__ == "__main__":
     check_right()
     check_left_zero()
     check_zero_first_pivot()
     check_beta_normal_form()
+    check_alpha_normal_forms()
     print("Verified rank-five reductions for non-arithmetic weights.")
