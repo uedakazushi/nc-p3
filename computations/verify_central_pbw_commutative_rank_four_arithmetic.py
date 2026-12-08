@@ -3,9 +3,9 @@
 from sympy import Matrix, expand, linsolve, symbols
 
 from verify_central_pbw_commutative_jacobian_limits import VARIABLES, brackets
-from verify_central_pbw_commutative_rank_five_arithmetic import central_matrix
+from verify_central_pbw_commutative_rank_five_arithmetic import central_matrix, pivot_minor
 from verify_central_pbw_commutative_rank_five_arithmetic_complete import coefficient_matrix
-from verify_central_pbw_commutative_rank_five_remaining_weights import A, P, Q, R, H, K, M, N
+from verify_central_pbw_commutative_rank_five_remaining_weights import A, P, Q, R, H, K, M, N, J
 from verify_central_pbw_commutative_rank_six_all_weights import (
     a, b, c, d, e, f, g, h, s, epsilon, contains, equations, graph,
 )
@@ -128,10 +128,38 @@ def check_epsilon_only():
     contains(equations(chart, {**fixed, s: 0, T: 1}, range(10)), [P, Q, f])
 
 
+def check_epsilon_with_nonzero_first_pivot():
+    chart = graph((0, 2, 3, 5))
+    T, S, I = symbols("a0300 a2300 a2301")
+    contains(equations(chart, {a: 1, epsilon: 1}, range(3)), [b])
+    fixed = {a: 1, epsilon: 1, b: 0, A: 0}
+    contains(equations(chart, fixed, range(4)), [f, g+c*e, d*e, P, R])
+    zero = {**fixed, e: 0, f: 0, g: 0}
+    contains(equations(chart, zero, range(10)), [
+        P, R, N, K+Q*c, J+Q*d, I+Q*s, S+Q*T,
+    ])
+    nonzero = {**fixed, f: 0, g: -c*e, d: 0, P: 0, R: 0, Q: 0, T: 0}
+    contains(equations(chart, {**nonzero, s: 1}, range(10)), [2*M-e+1, N+e])
+    contains(equations(chart, {**nonzero, s: 0}, range(10)), [H, M, S, I, K, J, N])
+
+    x, y, z, w = VARIABLES
+    commutators = [
+        x*x, 0, c*x*z, e*x*z,
+        (2-e)*x*w+c*(2*e-1)*y*z+z*z+h*x*z, -c*e*z*z,
+    ]
+    center = central_matrix(coefficient_matrix(commutators))
+    assert pivot_minor(center, {c: 1, e: 2, h: 0}) == expand(16*c*c*e*(e-1)**2)
+    assert pivot_minor(center.subs(e, 1), {c: 1, h: 1}) == 16*c*c*h
+    assert [v.subs({e: 1, h: 0}) if hasattr(v,"subs") else v for v in commutators] == (
+        brackets(x*z, x*w-c*y*z-z*z/2)
+    )
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
     check_third_pivot()
     check_two_zero_commutators()
     check_epsilon_only()
+    check_epsilon_with_nonzero_first_pivot()
     print("Rank-four arithmetic reductions verified.")
