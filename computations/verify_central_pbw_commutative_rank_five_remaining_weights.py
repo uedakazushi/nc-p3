@@ -180,10 +180,19 @@ def check_alpha_normal_forms():
     assert determinant.coeff(u, 2) == 0
 
 
+def check_epsilon_exclusion():
+    chart = graph((0, 2, 3, 5))
+    normalized = {a: 0, delta: 0, alpha: 0, beta: 0, gamma: 0, epsilon: 1}
+    contains(equations(chart, normalized, range(3)), [b, A-c*e])
+    normalized.update({b: 0, e: 1, g: 0, Q: 0})
+    contains(equations(chart, normalized, range(10)), [A])
+
+
 if __name__ == "__main__":
     check_right()
     check_left_zero()
     check_zero_first_pivot()
     check_beta_normal_form()
     check_alpha_normal_forms()
+    check_epsilon_exclusion()
     print("Verified rank-five reductions for non-arithmetic weights.")
