@@ -1,6 +1,6 @@
 """Check reductions in the non-arithmetic rank-five charts."""
 
-from sympy import Matrix, Rational, expand, symbols
+from sympy import Matrix, Rational, cancel, expand, hessian, linsolve, symbols
 
 from verify_central_pbw_commutative_rank_five_arithmetic import central_matrix, pivot_minor
 from verify_central_pbw_commutative_rank_five_arithmetic_complete import coefficient_matrix
@@ -8,7 +8,7 @@ from verify_central_pbw_commutative_rank_six_all_weights import (
     a, b, c, d, e, f, g, h, s, alpha, beta, gamma, delta, epsilon,
     contains, equations, graph,
 )
-from verify_central_pbw_commutative_jacobian_limits import VARIABLES
+from verify_central_pbw_commutative_jacobian_limits import VARIABLES, brackets
 from verify_central_pbw_commutative_rank_six_limit import transform
 
 
@@ -82,8 +82,53 @@ def check_zero_first_pivot():
     ])
 
 
+def check_beta_normal_form():
+    chart = graph((0, 1, 3, 8))
+    inverse = symbols("inverse")
+    normalized = {
+        a: 0, delta: 0, alpha: 0, beta: 1, gamma: 0, epsilon: 0,
+        b: 1, e: 0, f: 0, c: 0, d: 0, s: 0,
+    }
+    contains(equations(chart, normalized, range(10)) + [inverse*h-1], [
+        A, P+2*g, Q-h, R+2*g, H, K, M, N,
+        symbols("a0300"), symbols("a1300"),
+    ])
+
+    x, y, z, w = VARIABLES
+    U, V, W = symbols("U V W")
+    commutators = [
+        0, x*y, y*z, h*x*x-2*g*x*y, h*x*z-2*g*y*z,
+        g*z*z-2*g*x*w+y*w+U*x*x+V*x*y+W*y*y,
+    ]
+    center = central_matrix(coefficient_matrix(commutators))
+    coordinates = Matrix(symbols("p:10"))
+    equations_for_center = center*coordinates
+    free_y_square, free_z_square = coordinates[4], coordinates[7]
+    rows = [12, 6, 11, 5, 1, 4, 30, 31]
+    (solution,) = linsolve([equations_for_center[row] for row in rows], list(coordinates))
+    residual = center*Matrix(solution)
+    assert expand(residual[65]) == -2*g*free_z_square
+    assert expand(residual[34].subs(free_z_square, 0)) == 4*g*free_y_square
+    expected = 2*(U-W*h)*free_z_square/h
+    assert set(cancel(value.subs(g, 0)) for value in residual) == {
+        0, cancel(expected), cancel(-h*expected),
+    }
+
+    commutators = [0, x*y, y*z, h*x*x, h*x*z, y*w+W*h*x*x+V*x*y+W*y*y]
+    change = Matrix.eye(4)
+    change[3, 0], change[3, 1] = -V/2, -W
+    assert transform(commutators, change) == [
+        value/4 for value in brackets(y*y-h*x*x, z*z-2*x*w)
+    ]
+    u, v = symbols("u v")
+    first = y*y-h*x*x
+    second = z*z-2*x*w+h*x*x/4
+    assert expand(hessian(u*first+v*second, VARIABLES).det()) == -16*u*v**3
+
+
 if __name__ == "__main__":
     check_right()
     check_left_zero()
     check_zero_first_pivot()
+    check_beta_normal_form()
     print("Verified rank-five reductions for non-arithmetic weights.")
