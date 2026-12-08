@@ -182,6 +182,22 @@ def check_gamma_exclusion():
     ])
 
 
+def check_delta_with_zero_first_pivot():
+    chart=graph((0,2,5,6))
+    T,S=symbols("a0300 a1300")
+    fixed={a:0,delta:1}
+    contains(equations(chart,{**fixed,alpha:1},(1,)),[c,g,d+e])
+    contains(equations(chart,{**fixed,alpha:1,c:0,g:0,d:-e},range(10)),[s+b*e,T+A*e,h+e*e,H+e*P,S+e*Q,M+e*f])
+    contains(equations(chart,{**fixed,alpha:0},(1,)),[c,d])
+    contains(equations(chart,{**fixed,alpha:0,c:0,d:0},range(10)),[s+b*e,T+A*e])
+    z={**fixed,alpha:0,c:0,d:0,e:0,s:0,T:0}
+    contains(equations(chart,{**z,b:1},range(10)),[g,h])
+    contains(equations(chart,{**z,b:0,A:1},range(10)),[g,h])
+    wide=graph((0,4,6,9))
+    contains(equations(wide,{**fixed,epsilon:1},(1,)),[b,c,d])
+    contains(equations(wide,{**fixed,epsilon:1,b:0,c:0,d:0},range(10)),[A,s,T])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -190,4 +206,5 @@ if __name__ == "__main__":
     check_epsilon_only()
     check_epsilon_with_nonzero_first_pivot()
     check_gamma_exclusion()
+    check_delta_with_zero_first_pivot()
     print("Rank-four arithmetic reductions verified.")
