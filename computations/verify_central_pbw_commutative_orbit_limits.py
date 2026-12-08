@@ -54,6 +54,20 @@ def check_rank_six():
     triple = [x*x, x*y, y*z, x*z, x*w+z*z, y*w-x*y/16]
     assert orbit_dimension(quadruple) == 14
     assert orbit_dimension(triple) == 15
+    r = 1/t
+    basis = Matrix([
+        [1, 0, 0, 0],
+        [r, 1, 0, 0],
+        [r**2/2, r, 1, 0],
+        [r**4/8, r**3/2, 3*r**2/2, r],
+    ])
+    image = transform(triple, basis)
+    assert image == [
+        x*x, x*y, x*z+y*y+t*y*z, x*z,
+        x*w+y*z+t*z*z, y*w-z*z-x*x/16-t*x*y/16,
+    ]
+    assert [value.subs(t, 0) for value in image] == transform(quadruple, diag(-1,4,16,64))
+
     limits = [
         (quadruple, diag(t,t,t,1), [-4*x*x,4*x*y,0,-4*x*z,-4*x*w,4*y*w]),
         (triple, diag(t,t,t,1), [x*x,x*y,0,x*z,x*w,y*w]),
