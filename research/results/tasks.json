@@ -5,16 +5,16 @@
     {
       "id": "GLOBAL-005",
       "priority": 1,
-      "status": "active_finite_cover_and_boundary_reduction",
+      "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "as4-component-complement を選ぶ。純平方成分の階数4代表へ向かう弧に対する c>0 の原始極限を、有限bar障害で排除できるか調べる。全成分の周期1接続は別の未解決義務として保持する。"
+      "next_action": "as4-component-complement を選び、62次元Ore成分 Q の既知四母数族の飽和像と補集合を指定する。全AS半安定性と正次元安定群を用い、一つの境界層の被覆を認証する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "Walsh75次元成分の周期1接続と純平方の二graded成分の合流を基準例に、成分全体のAS被覆と他成分の周期1 incidenceを調べる。支持数0の実socle問題は解決済みとし、全加群関係は必要時に扱う。"
+      "next_action": "純平方成分の全AS開・全indexed分類・全周期1を基準に、六Ore枝が属する Q の全域を調べる。一般AS開と成分全体の被覆を区別する。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "大域被覆と既知成分全体の分類を進め、周期1と交わらないAS成分の可能性を判定する。",
-    "immediate_next_action": "as4-component-complement の指定する純平方の階数4境界に着手する。",
-    "known_obstruction": "半安定GITファイバーの排除は正付値原始極限を含まない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
-    "state_of_claim": "構成可能被覆の有限証明書、Walsh成分の周期1接続、純平方の二graded成分合流は本文に証明。全被覆と不安定AS排除は未完。",
+    "immediate_next_action": "as4-component-complement の指定する62次元Ore成分 Q の飽和像と境界に着手する。",
+    "known_obstruction": "全AS半安定性は全被覆やAS軌跡の構成可能性を意味しない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
+    "state_of_claim": "全AS半安定性と純平方成分の全indexed分類・全周期1を本文に証明。全成分被覆と周期1接続、特殊graded根は未完。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -264,26 +264,26 @@
     {
       "id": "as4-component-complement",
       "parent_task_id": "GLOBAL-005",
-      "status": "active_pure_square_unstable_boundary",
-      "title": "純平方成分の不安定AS境界を有限障害へ還元する",
+      "status": "active_ore_component_boundary",
+      "title": "62次元Ore成分の全AS被覆を調べる",
       "objective": "標準AS対象の全既約成分が最小周期1部分に交わるかを、証明義務として調べる。",
-      "first_action": "sections/global_component_coverage.tex の proper-polystable 還元と central_pbw_components.tex の rank-four-fiber を読む。階数4代表に向かう等係数曲面の弧を一つの代表へ固定し、任意四位置SL基底変更後の c>0 原始極限の台を調べる。低次数bar障害または標準Frobenius階数障害で一領域を排除し、残余を明示する。",
+      "first_action": "Qの四母数族 xu=a ux, xt=b tx, yu=a^{-1}uy, yt=b^{-1}ty, yx=abxy+t^2-su^2+hut, ut=tu (a,b非零) の許容係数・同型を直接入力から確認し、そのG飽和像 D_Q を有限型incidenceの像として指定する。Qの全点で射影安定群次元が1以上であることと全AS半安定性を使い、既知の連結安定群分類へ送るか、Q∩Fの補集合から一つの局所閉境界層を取り出す。",
       "seed_sources": [
         {
-          "path": "sections/global_component_coverage.tex",
-          "label": "prop:proper-polystable-as-boundary-reduction"
+          "path": "sections/central_pbw_components.tex",
+          "label": "thm:central-pbw-support-one-ore-global-component"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "thm:central-pbw-support-zero-global-components"
+        },
+        {
+          "path": "sections/all_as_semistability.tex",
+          "label": "thm:all-as-semistable"
         },
         {
           "path": "sections/global_component_coverage.tex",
           "label": "thm:constructible-cover-finite-certificate"
-        },
-        {
-          "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-zero-pure-square-rank-four-fiber"
-        },
-        {
-          "path": "sections/regular_orbit_valuations.tex",
-          "label": "thm:regular-orbit-valuations"
         }
       ],
       "assumptions": [
@@ -291,10 +291,10 @@
         "一つの固定軌道の閉包での特殊化、係数を動かす正則変形、同じ既約成分に属すること、成分鎖での連結性を区別する。",
         "像に交わるとの判定だけでは、その成分の全対象・同型・AS条件の分類は完成しない。"
       ],
-      "completion_condition": "c>0の原始極限からなる一つの構成可能領域を有限証明書で排除する、またはAS反例を認証する。全域排除時だけ純平方成分の全AS半安定性を結論する。全成分の周期1接続とは別の義務。",
+      "completion_condition": "指定した境界層について全AS点を既知族へ移すか、全体を有限bar障害で排除する。D_Qだけで全Qを覆うと仮定せず、残余を明示する。全成分の周期1接続は別義務として保持する。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "有限bar還元・Walsh接続・proper代表族の境界還元を論理点検済み。純平方の半安定域分類は既存本文に依存し、その不安定域への延長は未証明。",
-      "verification": "新結果の証明・独立点検と16根の厳密計算はvalidationに記録。全被覆の証明や全原稿監査ではない。",
+      "dependency_state": "純平方成分の不安定AS境界は全AS半安定性から排除済み。全AS定理は既存の分岐排除・曲面被覆に依存する。今回の線型代数と接続は独立点検したが、全旧幾何証明の監査ではない。",
+      "verification": "全AS半安定性・純平方の全域分類の証明と必要な計算・組版の状態をvalidationに記録。Q全域の被覆は未証明。",
       "authorization": "ユーザーの2026-12-08の研究継続指示。現在の実行状態はSTATEを参照する。"
     },
     {

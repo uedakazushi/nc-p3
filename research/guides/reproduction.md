@@ -1,12 +1,12 @@
 # 対象を選ぶ再現ガイド
 
-2026-12-07 / 現行版。
+2026-12-08 / 現行版。
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
 ## 環境とコマンドの取得
 
-リポジトリのルートで実行する。依存の正本は [requirements-symbolic.txt](../../requirements-symbolic.txt)。Python 3、SymPy、python-flint、NumPyを使用する計算がある。LuaLaTeX組版にはlatexmk、LuaTeX-ja、日本語フォントも必要である。環境と権限の確認は [Cloud環境](../../docs/cloud_codex_ja.md) に従う。
+リポジトリのルートで実行する。依存の正本は [requirements-symbolic.txt](../../requirements-symbolic.txt)。Python 3、SymPy、python-flint、NumPy、厳密多面錐用のpplpyを使用する計算がある。LuaLaTeX組版にはlatexmk、LuaTeX-ja、日本語フォントも必要である。環境と権限の確認は [Cloud環境](../../docs/cloud_codex_ja.md) に従う。
 
 ```sh
 python3 scripts/research_context.py commands "語句またはファイル名"
@@ -30,6 +30,14 @@ python3 scripts/research_context.py commands "語句またはファイル名"
 計算結果の適用範囲と実施状態は [validation](../validation.json) と各主張のレコードに記す。有限計算を全次数認証に接続する構造定理は、正確な仮定を別に確認する。
 
 ## 原始入力・全母数を保つ検算
+
+### 純平方の正付値対角境界
+
+```sh
+python3 computations/verify_central_pbw_pure_square_rank_four_positive_diagonal.py
+```
+
+固定基底に関する四位置の全対角トーラスを扱う。PPLの有理極線から狭義条件を満たす極大台を列挙し、Q(u)またはQ(ζ₈)(u)で二次切断と三次交叉を計算する。全2876台の障害を再生成し、外部証明書やキャッシュには依存しない。全係数・非極大台への適用は原稿のrank6開上の特殊化証明による。任意の非対角行列への還元はこの計算の結論ではない。
 
 ### 有限残余二次式、重根、無限遠根
 

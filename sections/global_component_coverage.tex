@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-08 / 数学版1756
+% 2026-12-08 / 数学版1757
 \section{大域被覆の有限証明書と周期一接続}
 \label{sec:global-component-coverage}
 
@@ -211,7 +211,7 @@ $q$ の上の一点で局所化する。得た離散付値環上の族には
 周期一の窓は必ずこの固定点集合へ写るので、この近傍には存在しない。
 \end{proof}
 
-\subsection{固有な代表族と不安定な AS 境界}
+\subsection{固有な代表族と原始化の付値}
 \begin{proposition}[非 AS 代表への境界還元]
 \label{prop:proper-polystable-as-boundary-reduction}
 $Y$ を固有な有限型スキームから射影四テンソル空間への族とし、全点が多重安定とする。
@@ -256,8 +256,367 @@ $c>0$ ならば任意の正次数不変式が $x$ で消えるので不安定で
 固有な等係数代表曲面の非 AS 部分は十二個の隣接階数四の点であり、一つの $G$ 軌道をなす。
 定理\ref{thm:central-pbw-support-zero-pure-square-rank-four-fiber}は、
 これらの\emph{半安定 GIT ファイバー}に AS 点がないことを証明する。
-上の命題により、成分全体の AS 半安定性について残るのは、
-この階数四境界へ向かう代表の弧に任意の四位置基底変更と $c>0$ の原始化を施した
-非零特殊窓が AS にならないことの証明である。
-半安定ファイバーの分類は、商写像の定義域外にあるこの場合を含まない。
-この残件を排除しなければ、純平方成分の全 AS 点を被覆したとはいえない。
+これとは別に、定理\ref{thm:all-as-semistable}は全標準 AS 窓の半安定性を与える。
+従って任意の四位置基底変更を許しても、$c>0$ の非零原始極限は AS にならない。
+半安定ファイバーの分類を不安定域へ適用するのではなく、この独立した必要条件で
+不安定域を除いた後に分類を適用する。純平方成分の全 AS 域と周期一性は
+定理\ref{thm:pure-square-full-as-classification}にまとめる。
+
+\begin{corollary}[不安定域の有限 bar 排除]
+\label{cor:all-as-semistable-finite-certificate}
+本節の有限 Frobenius 表示 $X$ 上で、四テンソルが半安定となる開部分を
+$X^{\mathrm{ss}}$ とする。このとき、ある有限次数 $N$ に対して
+\[
+ U_N\subseteq X^{\mathrm{ss}}
+\]
+が成り立つ。すなわち不安定な全候補は一つの有限 bar 検査で排除できる。
+ここでは $N$ の具体的な値を求めていない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:all-as-semistable}から $K\subseteq X^{\mathrm{ss}}$ である。
+$X^{\mathrm{ss}}$ は開で構成可能なので、
+定理\ref{thm:constructible-cover-finite-certificate}を適用する。
+\end{proof}
+この有限排除は、半安定な有限 Frobenius 候補が全て AS であるという主張ではない。
+AS 軌跡全体の構成可能性や一様な有効判定次数も、この系だけからは従わない。
+
+\subsection{階数四境界の有限表示と高階数行列層の排除}
+\label{sec:pure-square-primitive-boundary-incidence}
+
+本節の有限表示は、任意の四位置基底変更の高次項を保持する。
+全AS半安定性による排除とは独立に、有限Frobenius候補の具体的な表示と
+先頭行列の階数による排除を与える。残る低階数層の全計算は行っていない。
+
+$V_i=k^4$、$W=\bigotimes_{i=0}^3V_i$、$G=\prod_i\mathrm{PGL}(V_i)$ とする。
+$Y=Y^{\mathrm{pr}}\subset\mathbb P(W)$ は純平方の固有な等係数曲面で、
+十二個の非 AS 点の一つを $b$ とする。
+位置別の固定文字置換により、その代表を
+\[
+ W_0=\sum_{a=0}^3e_a\otimes e_a\otimes e_a\otimes e_a
+\]
+とする。$b$ の近くの $p=1$ チャートは
+\begin{equation}\label{eq:primitive-boundary-odp-chart}
+ h^2=dr,\qquad e(1+q)=2dr,\qquad q=r^2+d^2-e^2,
+ \qquad b=(h,d,e,r,q)=0
+\end{equation}
+で与えられ、$1+q$ を可逆にしてよい。
+これは $e,q$ をエタールに消去すると通常二重点 $h^2=dr$ となる。
+以下では有限型の三式を保持し、完成環への置換は必要としない。
+
+\subsubsection{作用グラフを先に閉じる有限表示}
+\begin{theorem}[全原始極限を保持する作用グラフ]
+\label{thm:pure-square-primitive-graph-incidence}
+\[
+ S=\left(\prod_{i=0}^3\mathbb P\operatorname{End}(V_i)\right)\times Y
+\]
+とし、$A=(A_0,A_1,A_2,A_3)$ に対し
+$F(A,y)=(\bigotimes_i A_i)\widetilde y$ の二百五十六係数を $F_w$ と書く。
+係数は同じ可逆層の切断であり、その共通零点のイデアル層を $\mathcal I$ とする。
+このとき
+\[
+ \Gamma=\operatorname{Bl}_{\mathcal I}(S)
+ \ \subset\ S\times\mathbb P(W)
+\]
+は、全 $A_i$ が可逆な部分上の有理作用写像のグラフの閉包である。
+$\Gamma\to S$ は射影的で、$\Gamma$ は既約である。
+第二の射影を $\rho:\Gamma\to\mathbb P(W)$ とする。
+
+$\mathcal U\subset\mathbb P(W)$ を不安定集合とし、
+$\mathcal F$ を標準有限 Frobenius 条件の軌跡とする。
+後者は定階数条件による有限個の局所閉チャートで扱う。
+集合
+\begin{equation}\label{eq:primitive-boundary-candidate-set}
+ \Sigma_b=\rho(\Gamma\times_Y\{b\})\cap\mathcal U\cap\mathcal F
+\end{equation}
+は構成可能であり、次の窓を正確に尽くす：
+$y_D\in Y(D)$、$y_0=b$、幾何学的一般点が AS、
+$g\in\mathrm{SL}_4(\operatorname{Frac}D)^4$ に対し、
+\[
+ \widetilde x=u\varpi^c g\widetilde y\quad(u\in D^\times,\ c>0)
+\]
+が非零な原始特殊窓を持ち、その特殊窓が標準有限 Frobenius 条件を満たすもの。
+必要なら有限体拡大とその上の離散付値環を許す。
+
+特に、純平方成分に不安定な AS 点が存在しないことは、
+$\Sigma_b$ に AS 点が存在しないことと同値である。
+十二個の $b$ の選択は、母数群の作用と固定基底変更により同じ問題となる。
+\end{theorem}
+\begin{proof}
+$S$ は既約な有限型スキームで、行列が全て可逆な部分は稠密開集合である。
+そこでは $F\ne0$ なので有理写像が定義される。
+局所的に $\mathcal I=(F_w)$ と書けば、Rees 代数
+$\bigoplus_{n\ge0}\mathcal I^n$ は $\mathcal O_S[T]$ の部分代数である。
+その相対 Proj は $S\times\mathbb P(W)$ に閉埋込みを持ち、
+$F_j\ne0$ の部分で $z_w=F_w/F_j$ となる。
+したがってこれはグラフの閉包であり、既約かつ $S$ 上射影的である。
+可逆行列部分のグラフから閉包を取っても、同じ稠密開集合を持つので変わらない。
+
+任意の付値族について、各 $g_i$ を分数体のスカラー倍で
+$D$ 上の原始行列 $A_i$ にすれば、$\operatorname{Spec}D\to S$ が得られる。
+一般点でのグラフは $\Gamma\to S$ の固有性により全体へ延長する。
+その標的への射は、一般点で $[g\widetilde y]$ に等しいため、
+分離性により与えられた原始極限 $[\widetilde x]$ の族と一致する。
+$c>0$ と不安定性の同値は
+命題\ref{prop:proper-polystable-as-boundary-reduction}による。
+従って記載の原始極限はすべて右辺に含まれる。
+
+逆に、$\gamma\in\Gamma\times_Y\{b\}$ を取り、$\rho(\gamma)$ が
+不安定かつ標準有限 Frobenius であるとする。
+必要なら剰余体を代数閉にして $\gamma$ を閉点として扱う。
+$\Gamma$ の稠密開集合で行列は可逆であり、$y$ は $Y$ の有限個の非 AS 点を避ける。
+その開に一般点を持ち $\gamma$ を通る曲線を選び、正規化して局所化する。
+これにより $A_i\in\operatorname{Mat}_4(D)$、$\det A_i\ne0$ と $y_D$ を得る。
+有限拡大で行列式の四乗根を取り、各 $A_i$ をスカラー倍して SL に規格化する。
+標的の族の原始テンソルを取ると、前記の比較式が得られる。
+$y_0=b$ は多重安定で、標的が不安定なので同命題から $c>0$ となる。
+一般 $y$ は AS であるから、これは記載の型の原始極限である。
+
+$S$ は固有であり、$\Gamma\times_Y\{b\}$ も固有である。
+その $\rho$ 像は閉集合で、$\mathcal U$ は閉、$\mathcal F$ は構成可能なので
+$\Sigma_b$ は構成可能となる。
+最後の主張には前記の非 AS 代表への還元命題を使う。
+すべての不安定 AS 点はこの型の族から来る一方、
+$\Gamma$ の像は純平方成分の射影閉包内にある。
+\end{proof}
+
+\begin{proposition}[有限多項式チャートと特殊化の順序]
+\label{prop:pure-square-primitive-saturation-charts}
+各 $\mathbb P\operatorname{End}(V_i)$ の一つの非零行列成分を1に規格化し、
+\eqref{eq:primitive-boundary-odp-chart}の $Y$ チャートを取る。
+その座標環を $R$ とし、$\Delta=\prod_i\det A_i$ と置く。
+標的の $z_j=1$ チャートにおける $\Gamma$ の正確なイデアルは
+\begin{equation}\label{eq:primitive-graph-saturation}
+ J_j=\big(F_w-z_wF_j\mid w\ne j\big):(\Delta F_j)^\infty
+ \quad\subset R[z_w\mid w\ne j]
+\end{equation}
+である。
+求める境界ファイバーのイデアルは、その\emph{後}に
+\[
+ J_j+(h,d,e,r,q)
+\]
+として得られる。特殊化後に $\Delta$ または $F_j$ による飽和を追加してはならない。
+各飽和は一変数 $v$ を使った
+\[
+ (F_w-z_wF_j,\ 1-v\Delta F_j)\cap R[z_w]
+\]
+という消去で計算でき、有限個の行列・標的チャートが全候補を覆う。
+\end{proposition}
+\begin{proof}
+$\Delta F_j$ を可逆にすると、行列は可逆で
+$z_w=F_w/F_j$ がグラフの必要十分条件となる。
+その開集合のスキーム論的閉包は局所化イデアルの縮約、すなわち上の飽和である。
+$R$ は整域なので、この閉包は前定理のグラフに一致する。
+これは affine blowup algebra $R[\mathcal I/F_j]$ の記述とも一致する。
+一般の表示では $F_j$ の冪で消える torsion を除く必要があり、
+比例式だけで代用しない。
+この記述は\cite[Lemma~10.70.6]{StacksAffineBlowup}にも与えられる。
+
+特殊ファイバーは閉包を得た後の基底変換であり、記載の商環である。
+閉点 $b$ への基底変換は一般に平坦でなく、blowup と交換できない。
+例えば $(a,t)$ を中心とする $\mathbb A^2$ の blowup は
+$aZ_1-tZ_0=0$ であり、$t=0$ のファイバーは $aZ_1=0$ となる。
+先に $t=0$ として主イデアル $(a)$ を blowup すると恒等射となり、
+$a=0$ 上の $\mathbb P^1$ を失う。
+同じ理由で、ここでも $y=b$ を先に代入した $W_0$ の作用グラフは代用にならない。
+平坦基底変換の場合の交換則は\cite{StacksBlowupFlatBaseChange}を参照する。
+\end{proof}
+
+\subsubsection{例外ファイバーと先頭行列の階数}
+\begin{lemma}[Frobenius 候補は例外ファイバーに入る]
+\label{lem:pure-square-primitive-exceptional}
+$\gamma\in\Gamma\times_Y\{b\}$ の標的が不安定で、
+全ての一位置対三位置の切断階数が四であるとする。
+このとき、$\gamma$ の行列像 $A^0$ は
+\[
+  (\bigotimes_i A_i^0)W_0=0
+\]
+を満たす。従って $\gamma$ は blowup の例外因子上にある。
+\end{lemma}
+\begin{proof}
+左辺が非零なら、その点で有理作用写像は定義され、
+標的は $[(\bigotimes_i A_i^0)W_0]$ である。
+ある $A_i^0$ の階数が四未満なら、標的の第 $i$ 位置の切断階数も四未満となる。
+全て可逆なら標的は $W_0$ と同じ多重安定軌道であり、不安定性に反する。
+\end{proof}
+
+\begin{lemma}[四階対角テンソルを消す高階数行列]
+\label{lem:diagonal-four-high-rank-kernels}
+四つの $4\times4$ 行列 $A_i^0$ が各々階数三以上で、
+$(\bigotimes_i A_i^0)W_0=0$ とする。
+このとき全ての階数は三であり、ある置換 $\sigma\in S_4$ により
+\[
+ \ker A_i^0=k e_{\sigma(i)}\qquad(0\le i\le3)
+\]
+と書ける。逆に、この二十四通りの核配置では積は零になる。
+\end{lemma}
+\begin{proof}
+$A_i^0$ の第 $a$ 列を $u_{ia}$ と書く。
+階数三以上の行列が持つ零列は高々一本である。
+もし $A_0^0$ が可逆なら、位置零での独立性から
+$u_{1a}\otimes u_{2a}\otimes u_{3a}=0$ が全ての $a$ について必要となる。
+各 $a$ について他の三行列の一つに零列が必要だが、
+三本の零列では四文字を覆えない。どの位置にも同じ議論が使えるから、全階数は三である。
+
+$\ker A_0^0=kv$ とし、
+$b_a=u_{1a}\otimes u_{2a}\otimes u_{3a}$ を列に持つ行列を $B$ とする。
+前段の零列の個数から $B\ne0$ である。
+$A_0^0B^{\mathsf t}=0$ なので、ある非零ベクトル $b$ に対し $b_a=v_ab$ と書ける。
+$T=\{a:v_a\ne0\}$ と置く。
+$a\in T$ のテンソル $b_a$ は非零かつ互いに比例するため、
+各 $j=1,2,3$ で $\{u_{ja}:a\in T\}$ は一つの直線を張る。
+$|T|\ge3$ なら、残る高々一本の列を加えても階数は二以下で矛盾する。
+$|T|=2$ なら、階数三を得るため残る二列はどの $A_j^0$ でも非零でなければならない。
+しかし $a\notin T$ では $b_a=0$ のはずであり、これも矛盾する。
+従って $T=\{a_0\}$ で、$\ker A_0^0=k e_{a_0}$ である。
+
+残る三文字の $b_a=0$ を、他の三行列の高々一本ずつの零列で覆うには、
+それぞれに相異なる一文字の零列があることが必要である。
+これが主張の核配置を与える。
+逆向きは各項 $e_a^{\otimes4}$ がちょうど一因子の核に入ることから直ちに従う。
+\end{proof}
+
+\begin{theorem}[先頭階数の和が十二以上の原始極限]
+\label{thm:primitive-high-rank-leading-exclusion}
+$D$を離散付値環とし、$\widetilde y\in W\otimes D$は
+$\widetilde y\bmod\varpi=W_0$を満たす任意のテンソルとする。
+各$A_i\in\operatorname{Mat}_4(D)$は分数体で可逆であり、
+$\sum_i\operatorname{rank}\overline A_i\ge12$と仮定する。
+\[
+ F=(\bigotimes_i A_i)\widetilde y,\qquad
+ n=\min_w\operatorname{ord}F_w,\qquad
+ x_0=[\varpi^{-n}F\bmod\varpi]
+\]
+と置く。$x_0$の全一位置対三位置の切断階数が四であれば、
+SLに規格化した原始比較の指数は$c=0$であり、$x_0$は半安定である。
+この結論は$\widetilde y$と行列の任意の高次項を保持したまま成り立つ。
+\end{theorem}
+\begin{proof}
+$F\bmod\varpi\ne0$なら$n=0$である。
+全一位置切断階数が四であるため各$\overline A_i$は可逆でなければならず、
+各行列式の付値も零となる。従って$c=0$である。
+以下$F\bmod\varpi=0$とする。
+
+階数四の因子がなければ全階数が高々三なので、和の条件から全て三となる。
+補題\ref{lem:diagonal-four-high-rank-kernels}により、四つの核は相異なる座標線である。
+階数四の因子がある場合、その位置での独立性により、
+$W_0$の各項は他の因子の零列で個別に消えなければならない。
+$T_i$を$\overline A_i$の零列の添字集合、
+$d_i=4-\operatorname{rank}\overline A_i$とすると
+\[
+ 4\le\sum_i|T_i|\le\sum_i d_i\le4.
+\]
+従って等号が成立し、$T_i$は四文字の分割となり、
+$\ker\overline A_i=\bigoplus_{a\in T_i}ke_a$である。
+全階数三の場合も同じ分割を得る。
+
+各位置で左から$\mathrm{GL}_4(D)$の単元を掛け、
+$a\notin T_i$の列を正確に$e_a$とする。
+これらの剰余列は独立なので、直和因子を張り$D$基底に延長できるからである。
+この操作は各行列式の付値、係数の最小付値$n$、全切断階数を保つ。
+残る列の、出力$T_i$の行における$d_i\times d_i$部分行列を$S_i$とする。
+この表示で$\operatorname{ord}\det A_i=\operatorname{ord}\det S_i$であり、
+空の$S_i$の行列式は1と約束する。
+$F$の出力$T_i$に属する行は$S_iC_i$と書ける。
+$C_i\bmod\varpi$の各行は、$a\in T_i$に対する相異なる
+$e_a^{\otimes3}$である。他の因子はこの文字を殺さないからである。
+従って$C_i$は$D$上右逆を持つ。
+
+$F$の全係数が$\varpi^n$で割れるため、$S_iC_i$に右逆を掛けると
+$S_i$の全成分も$\varpi^n$で割れる。
+原始特殊窓の第$i$切断の四行が独立なら、そのうちの$d_i$行も独立である。
+従って$(\varpi^{-n}S_i)\bmod\varpi$は可逆となり、
+$\delta_i:=\operatorname{ord}\det A_i=d_i n$を得る。
+有限分岐拡大で$g_i=(\det A_i)^{-1/4}A_i$をSLに取ると
+\[
+ \varpi^{-n}F=u\varpi^{\frac14\sum_i\delta_i-n}
+  (\bigotimes_i g_i)\widetilde y,\qquad u\in D^\times.
+\]
+$\sum_i d_i=4$なので$c=\frac14\sum_i\delta_i-n=0$である。
+$W_0$は多重安定であり、命題\ref{prop:proper-polystable-as-boundary-reduction}の
+不変式による判定から$x_0$は半安定となる。
+以上では非対角成分を含む高次係数を切り捨てていない。
+\end{proof}
+
+\begin{corollary}[低階数の例外ファイバーへの有限還元]
+\label{cor:pure-square-low-rank-exceptional-reduction}
+$E\subset\Gamma$ を例外因子とし、$L\subset S$ を
+四行列の階数の和が十一以下となる閉部分とする。
+このとき
+\[
+ \Sigma_b
+   =\rho\big((E\cap b_\Gamma^{-1}L)\times_Y\{b\}\big)
+      \cap\mathcal U\cap\mathcal F,
+\]
+ここで $b_\Gamma:\Gamma\to S$ は blowup 射である。
+従って全先頭階数が三以上の層を含む、階数和十二以上の全層は
+有限 Frobenius 条件だけで除かれる。
+残る行列階数の組は、$\{1,2,3,4\}^4$ のうち和が十一以下の
+百九十通りである。各階数層は小行列式で有限個の局所閉チャートにできる。
+\end{corollary}
+\begin{proof}
+例外ファイバーへの制限は補題\ref{lem:pure-square-primitive-exceptional}による。
+その点を一般可逆行列部分からの付値族で実現し、先頭階数の和が十二以上であれば
+定理\ref{thm:primitive-high-rank-leading-exclusion}を適用する。
+標準有限 Frobenius 窓の一対三切断は全て階数四なので、標的の不安定性に矛盾する。
+最後の個数は $d_i=4-r_i\in\{0,1,2,3\}$ として、
+$\sum d_i\le4$ の個数 $1+4+10+20+31=66$ を $4^4$ から引けばよい。
+\end{proof}
+
+\subsubsection{残る有限検査と高次単元の扱い}
+上の構成可能集合を有限 Frobenius atlas へ引き戻し、内部次数 $N$ 以下の
+bar 完全性を表す開集合 $U_N$ と交わらせる。
+定理\ref{thm:constructible-cover-finite-certificate}により、
+\[
+ \Sigma_b\cap K=\varnothing
+ \quad\Longleftrightarrow\quad
+ \text{ある }N\text{ で }\Sigma_b\cap U_N=\varnothing
+\]
+となる。定理\ref{thm:all-as-semistable}により左辺は成立するので、
+そのような有限次数$N$の存在も従う。具体的な$N$、低階数層の飽和イデアルと
+bar行列の階数は計算していない。
+先頭階数の和が十二以上の層は、全AS半安定性を用いず有限Frobenius条件だけで排除できる。
+
+不安定条件も有限個の flag incidence で与えられる。
+跡零対角余指標の空間に、二百五十六語の重み零超平面を置く。
+その有限個の有理多面室から整数余指標を一つずつ選ぶ。
+Hilbert--Mumford 判定で厳密に正となる有限台は、境界の余指標を少し動かしても正なので、
+これらの室だけで全不安定点を覆う。
+各余指標 $\lambda$ の正重み空間を $W_{>0}(\lambda)$ とすると、
+$G\times^{P(\lambda)}\mathbb P(W_{>0}(\lambda))$ の像の有限和が不安定集合である。
+$\Gamma$ は標的側の $G$ 作用と同変なので、被覆の有無の検査では
+標的を固定した $\mathbb P(W_{>0}(\lambda))$ に制限してよい。
+これは高次単元を定数化する操作ではない。
+
+\begin{remark}[固定 jet で高次右単元を捨てる方法への障害]
+任意の正整数 $m$ に対し
+\[
+ \begin{aligned}
+ D_0&=\operatorname{diag}(\varpi^{-(m+1)},1,\varpi^{m+1},1),
+ &D_1&=D_0^{-1},\quad D_2=D_3=I,\\
+ R_0&=I+\varpi^m E_{01},
+ &R_1&=R_2=R_3=I.
+ \end{aligned}
+\]
+と置く。すべて特殊線形で、$D=(D_i)$ は $W_0$ の安定トーラスに属する。
+それにもかかわらず
+\[
+ (\bigotimes_iD_iR_i)W_0
+   =W_0+\varpi^{-1}e_0\otimes e_1\otimes e_1\otimes e_1
+\]
+である。$L>2m+2$ とし、\eqref{eq:primitive-boundary-odp-chart}で
+$h=d=r=\varpi^L$、$e=2\varpi^{2L}/(1+q)$ とし、
+$q=2\varpi^{2L}-4\varpi^{4L}/(1+q)^2$ の $q\equiv0$ の一意な Hensel 解を取る。
+この非定数弧の一般点は AS であり、$\widetilde y-W_0\in\varpi^L W\otimes D$ である。
+従って $c=1$ で原始化すると、上の純テンソルが特殊窓となる。
+$R_i$ をその定数項へ置き換えると、極限は $W_0$ に変わる。
+
+$m$ は任意に大きくでき、同じ Smith 対角部を固定した比較でも
+$R_i\equiv I\pmod{\varpi^m}$ という情報だけでは原始極限を決められない。
+各行列を原始化すると先頭階数は $(1,1,4,4)$ となり、
+行列式付値の和は $8m+8$、出力の最小付値は $2m+1$ なので、
+$c=(8m+8)/4-(2m+1)=1$ とも確認できる。
+この例の特殊窓は階数一であり、AS 反例ではない。
+示しているのは、Frobenius 条件で排除する前の候補生成において、
+固定 jet の切捨てを根拠なく用いることはできないという点である。
+定理\ref{thm:primitive-high-rank-leading-exclusion}の排除は、このような切捨てを一切使わない。
+\end{remark}
