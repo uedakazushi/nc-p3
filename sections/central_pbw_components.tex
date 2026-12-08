@@ -11971,3 +11971,113 @@ $(4A+4B,-12B+4C)$、$(4A+4B,-8A)$、$-8A$ である。
 次段の方程式が矛盾する。従って第一の型の唯一の表示が残る。
 その表示の実現と全次数の正則性は前定理で証明した。
 \end{proof}
+
+\begin{theorem}[可換 Sklyanin 流入の交換子次元6の全分類]
+\label{thm:central-pbw-pure-square-commutative-rank-six-all-weights}
+純平方成分の可換流入ファイバーで交換子写像が単射となる窓は、
+添字保持同型でちょうど二類である。
+一つは定理\ref{thm:central-pbw-pure-square-commutative-rank-six}の等差重みの窓である。
+もう一つは $xy,xz,xw,yz,yw,zw$ の交換子の右辺を順に
+\[
+ x^2,\qquad xy,\qquad yz,\qquad xz,\qquad xw+z^2,\qquad
+ yw-xy/16
+\]
+とする窓である。二次中心の鉛筆の行列式は、前者では四重根を、
+後者では三重根と単根を持つ。
+\end{theorem}
+\begin{proof}
+係数が重みを下げる一次基底を取り、必要なら重みを微小な有理数で摂動して
+$w_x<w_y<w_z<w_w$ としてよい。有限個の非零語の狭義不等式は保たれる。
+隣接する重み差を $A,B,C>0$ とする。
+等差重みの台に入らない許容係数は次の五つだけである。
+\[
+\begin{array}{c|c|c}
+ \text{係数}&\text{入力と出力}&\text{条件}\\\hline
+ \alpha &[x,z]\mapsto y^2&B>A\\
+ \beta  &[x,w]\mapsto yz&C>A\\
+ \gamma &[x,w]\mapsto z^2&C>A+B\\
+ \delta &[y,z]\mapsto xw&A>C\\
+ \epsilon &[y,w]\mapsto z^2&C>B
+\end{array}
+\]
+これは六入力対と十出力対の重み差を比較すれば得られる。
+他の係数のうち、等差重みにおける重み差1の記号は前定理の
+$a,b,c,d,e,f,g$ とその縮約関係を用いる。
+特に $a\ne0$ であり、$\alpha=0$ なら $b\ne0$ である。
+以下の三次重ね合わせの係数消去は
+\path{computations/verify_central_pbw_commutative_rank_six_all_weights.py}
+で検算する。使うのは重み付き正規形と縮約式である。
+
+\paragraph{$\delta\ne0$ の場合.}
+$\beta=\gamma=0$ であり、$\alpha,\epsilon$ の両立は不可能である。
+$\alpha=0$ の場合、重ね合わせから $b\epsilon=0$ となるので $\epsilon=0$ である。
+従って許容台を $\alpha,\delta$ の両方を許す台に広げてよい。
+この台の最初の方程式は
+\[
+ c\delta=0,\qquad \alpha(-c-2g)=0,\qquad
+ \alpha(e-2a)+d\delta=0
+\]
+を含む。$\alpha=0$ なら $c=d=0$ で、
+$[x,w]$ が最初の二交換子の張る $\langle x^2,xy\rangle$ に入り矛盾する。
+$\alpha\ne0$ なら $c=g=0$ であり、対角変換で
+$a=\alpha=\delta=1$ とできる。三つの文字比の指標は独立である。
+次段の方程式により $[y,w]$ の $xz$ 係数は $2e-e^2$ となる。
+一方、$[y,w]$ の $xw$ 係数は $2-e$、$[y,z]$ の $xz$ 係数は $e$、
+$xw$ 係数は1である。
+従って $[y,w]-(2-e)[y,z]$ は $\langle x^2,xy,y^2\rangle$ に入る。
+最初の三交換子 $[x,y],[x,z],[x,w]$ はこの三次元空間の基底でなければならないので、
+五列が独立であることに反する。
+
+\paragraph{$\delta=0$ の場合.}
+最初の方程式は $\gamma e=0$ と $\alpha(e-2a)=0$ を含む。
+$\gamma\ne0$ なら $e=\alpha=0$ で、続けて $\gamma f=0$ となる。
+すると $[y,z]$ は最初の二交換子の張る空間に入るので排除される。
+$\gamma=0$ では $\alpha\epsilon=0$, $\beta e=b\epsilon$ を得る。
+$\alpha\ne0$ なら $e=2a$、従って $\beta=\epsilon=0$ である。
+この場合は $[y,w]$ の $xw,yz$ 係数がともに零となり、
+$[z,w]$ を除く五交換子が四次元以下の
+$\langle x^2,xy,xz,y^2\rangle$ に入るので矛盾する。
+従って $\alpha=0$ である。
+$\beta=0$ なら $b\ne0$ から $\epsilon=0$ で、等差重みの既知の範囲に入る。
+
+残る場合は $\beta\ne0$ である。初期方程式の $\beta f=0$ から $f=0$ である。
+$e=0$ なら $[y,z]$ は最初の二交換子に従属するので、$e\ne0$ である。
+対角変換で $a=b=\beta=1$ とでき、このとき $\epsilon=e$ となる。
+ここで重み $(0,1,2,4)$ を使うと次の重ね合わせ条件から $e=1$ が従う。
+従ってその重み差1の部分は
+\[
+ x^2,\quad xy,\quad yz,\quad xz,\quad xw+z^2,\quad yw
+\]
+である。前定理と同様、下位の係数を三次重ね合わせと縮約式で順に求める。
+幅1の変換 $y\mapsto y+q x$, $z\mapsto z+p y$ で
+$[z,w]$ の $xw,z^2$ 係数を、
+幅2の変換 $z\mapsto z+q x$, $w\mapsto w+p z$ で
+$[x,w]$ の $xy$ と $[y,z]$ の $x^2$ 係数を零にできる。
+さらに $w\mapsto w+q y$ と $w\mapsto w+q x$ を順に用いて
+$[x,w]$ と $[y,w]$ の $x^2$ 係数を零にする。
+この規格化後は線型消去により、重み差2、3、4、6の係数がすべて消え、
+重み差5では $[z,w]$ の $xy$ 係数 $-1/16$ だけが残る。
+
+この第二の表示が純平方成分に入ることを示す。
+四単根を持つ鉛筆 $F=y^2-2xz+w^2$, $G=z^2-2xw$ を取り、
+Jacobian 写像を $1/4$ 倍する。Gram 行列の比の固有値は
+零と三つの三乗根である。前の Sklyanin 弧の作り方を適用し、
+重み $(0,1,2,4)$ で初期項を取る。
+このとき $m=1$, $L=6$ だが、五次補正のうち唯一の重み $-6$ の
+$[z,w]\mapsto x^2$ 係数は零である。
+実際、対角化に $(0,1,0,0)^{\mathsf t}$ と
+$(1,0,-\rho,-\rho^2)^{\mathsf t}$（$\rho^3=1$）を列とする変換を使って、
+第三相補組を元の基底に戻せば、この消滅が直接確認できる。
+残る重み $-5$ の補正は
+$[y,w]$ の $x^2/32$ と $[z,w]$ の $-xy/32$ である。
+さらに $w\mapsto w-x/64$ を施すと、上で得た規格化表示になる。
+このグラフも同じ重みを真に下げるので可換流入に属し、標準正則である。
+六右辺は線型独立であり、交換子次元は6である。
+
+等差重みの窓の二次中心の鉛筆の行列式は $v^4$ の非零倍である。
+第二窓の二次中心は
+$\langle x^2/4-2xz+y^2,-2wx+xz/2+z^2\rangle$ であり、
+その行列式は $uv^3$ の非零倍である。
+根の重複度は二次中心の基底および一次文字の基底に依存しないため、
+二窓は非同型である。
+\end{proof}

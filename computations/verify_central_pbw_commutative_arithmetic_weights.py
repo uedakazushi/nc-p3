@@ -56,7 +56,10 @@ def graph_coefficients(leading):
     return coefficients
 
 
-def overlap_equations(coefficients):
+def overlap_equations(coefficients, weights=(0, 1, 2, 3)):
+    def weight(word):
+        return sum(weights[i] for i in word)
+
     def rewrite(pair):
         i, j = pair
         yield (i, j), sympify(1)
@@ -92,7 +95,7 @@ def overlap_equations(coefficients):
         for normal_word in sorted(left.keys() | right.keys()):
             value = expand(left.get(normal_word, 0) - right.get(normal_word, 0))
             if value:
-                equations[sum(word)-sum(normal_word)].append(value)
+                equations[weight(word)-weight(normal_word)].append(value)
 
     # Trace equations at loss d are paired with overlaps at loss d+1.
     for i in range(4):
@@ -109,7 +112,7 @@ def overlap_equations(coefficients):
                     contracted[a] += coefficient
         for target, value in contracted.items():
             if expand(value):
-                equations[i-target+1].append(expand(value))
+                equations[weights[i]-weights[target]+1].append(expand(value))
     return equations
 
 
