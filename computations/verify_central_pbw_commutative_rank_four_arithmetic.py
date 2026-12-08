@@ -246,7 +246,7 @@ def check_beta_with_zero_first_pivot():
     fixed = {a: 0, alpha: 0, beta: 1, gamma: 0, delta: 0, e: 0, f: 0, c: 0, d: 0, s: 0}
     T, L, inverse = symbols("a0300 a1300 inverse")
     zero = {**fixed, b: 0}
-    contains(equations(chart, zero, range(10)), [2*A-R])
+    contains(equations(chart, zero, range(10)), [2*A-R, P, Q+R*g])
     zero.update({A: 1, R: 2})
     contains(equations(chart, zero, range(10)), [
         h, epsilon, P, Q+2*g, H, M, N, L-K*g, 2*T+K,
