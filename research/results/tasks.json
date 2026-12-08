@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "as4-component-complement を選び、62次元Ore成分 Q の既知四母数族の飽和像と補集合を指定する。全AS半安定性と正次元安定群を用い、一つの境界層の被覆を認証する。"
+      "next_action": "as4-component-complement の二つの単位面を持つ量子商層で、Q所属部分と具体的同型を決める。詳細は課題カードを正本とする。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "純平方成分の全AS開・全indexed分類・全周期1を基準に、六Ore枝が属する Q の全域を調べる。一般AS開と成分全体の被覆を区別する。"
+      "next_action": "純平方全域分類とOreの単一重複量子商層を既知入力に、Qの二つの単位面を持つ層の所属・同型を決める。一般AS開、商ファイバー、成分全体を区別する。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "大域被覆と既知成分全体の分類を進め、周期1と交わらないAS成分の可能性を判定する。",
-    "immediate_next_action": "as4-component-complement の指定する62次元Ore成分 Q の飽和像と境界に着手する。",
+    "immediate_next_action": "as4-component-complement の二つの単位面を持つ量子商層で、Q所属部分と具体的同型を決める。詳細は課題カードを正本とする。",
     "known_obstruction": "全AS半安定性は全被覆やAS軌跡の構成可能性を意味しない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
-    "state_of_claim": "全AS半安定性と純平方成分の全indexed分類・全周期1を本文に証明。全成分被覆と周期1接続、特殊graded根は未完。",
+    "state_of_claim": "全AS半安定性、純平方全indexed分類、Oreの単一重複量子商層の全被覆を本文に証明。全成分被覆と周期1接続、特殊graded根は未完。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -264,26 +264,30 @@
     {
       "id": "as4-component-complement",
       "parent_task_id": "GLOBAL-005",
-      "status": "active_ore_component_boundary",
-      "title": "62次元Ore成分の全AS被覆を調べる",
-      "objective": "標準AS対象の全既約成分が最小周期1部分に交わるかを、証明義務として調べる。",
-      "first_action": "Qの四母数族 xu=a ux, xt=b tx, yu=a^{-1}uy, yt=b^{-1}ty, yx=abxy+t^2-su^2+hut, ut=tu (a,b非零) の許容係数・同型を直接入力から確認し、そのG飽和像 D_Q を有限型incidenceの像として指定する。Qの全点で射影安定群次元が1以上であることと全AS半安定性を使い、既知の連結安定群分類へ送るか、Q∩Fの補集合から一つの局所閉境界層を取り出す。",
+      "status": "active_ore_two_unit_face_layer",
+      "title": "Ore成分の二つの単位面を持つ量子商層を同定する",
+      "objective": "四面値(a^4,1,1,a^{-4}), a^8!=1 の量子閉軌道への全流入候補のうち、62次元成分Qに属する部分と添字保持同型を決定する。",
+      "first_action": "a=b, a^8!=1 の量子背景を固定し、quantum-universal-chambers の三つの余指標表で非零横断重みと方程式を抽出する。純側GL2ブロックを含む安定化群の作用を保ち、行列Ore族 B[x;sigma][y;tau,delta] (tau|B=sigma^{-1}, tau(x)=det(sigma)x, delta(x)=f) の像と比較する。Q全点の安定群次元1以上は必要条件として用い、十分とはしない。残余の成分所属を形式枝または閉包方程式で判定する。",
       "seed_sources": [
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "prop:central-pbw-ore-single-face-layer"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "prop:central-pbw-matrix-ore-family"
+        },
         {
           "path": "sections/central_pbw_components.tex",
           "label": "thm:central-pbw-support-one-ore-global-component"
         },
         {
-          "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-zero-global-components"
+          "path": "sections/quantum_universal_chambers.tex",
+          "label": "thm:quantum-universal-chambers"
         },
         {
           "path": "sections/all_as_semistability.tex",
           "label": "thm:all-as-semistable"
-        },
-        {
-          "path": "sections/global_component_coverage.tex",
-          "label": "thm:constructible-cover-finite-certificate"
         }
       ],
       "assumptions": [
@@ -291,10 +295,10 @@
         "一つの固定軌道の閉包での特殊化、係数を動かす正則変形、同じ既約成分に属すること、成分鎖での連結性を区別する。",
         "像に交わるとの判定だけでは、その成分の全対象・同型・AS条件の分類は完成しない。"
       ],
-      "completion_condition": "指定した境界層について全AS点を既知族へ移すか、全体を有限bar障害で排除する。D_Qだけで全Qを覆うと仮定せず、残余を明示する。全成分の周期1接続は別義務として保持する。",
+      "completion_condition": "指定商層でQに属する全流入窓を認証済み族へ移し、具体的な同型条件を示すか、残余を明示した有限の層へ縮小する。全量子候補のAS性自体は既知入力であり、ここでの未決はQ所属と具体分類である。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "純平方成分の不安定AS境界は全AS半安定性から排除済み。全AS定理は既存の分岐排除・曲面被覆に依存する。今回の線型代数と接続は独立点検したが、全旧幾何証明の監査ではない。",
-      "verification": "全AS半安定性・純平方の全域分類の証明と必要な計算・組版の状態をvalidationに記録。Q全域の被覆は未証明。",
+      "dependency_state": "単一重複値が1でない量子商層は三係数Ore族で被覆済み。元のt^2=1飽和像は量子背景とut補正の2類を落とす。行列Ore族はJordan型も含め全係数ASかつQ内。既存全量子ファイバー定理は今回全証明を再監査していない。",
+      "verification": "全AS半安定性・純平方分類・Ore商層の証明点検、厳密係数検算、組版範囲をvalidationに記録。Q全域の被覆、行列Ore族の全同型、全成分の周期1接続は未証明。",
       "authorization": "ユーザーの2026-12-08の研究継続指示。現在の実行状態はSTATEを参照する。"
     },
     {

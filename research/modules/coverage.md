@@ -1,6 +1,6 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-08 / 数学版1757。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-08 / 数学版1758。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 扱う問い
 
@@ -13,13 +13,14 @@
 | 一般周期4の75次元成分と周期1量子点の接続 | 同節、`thm:walsh-component-period-one-anchor` |
 | 全標準AS窓の半安定性 | [all_as_semistability.tex](../../sections/all_as_semistability.tex)、`thm:all-as-semistable` |
 | 純平方成分の全AS開・全indexed分類・全周期1 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:pure-square-full-as-classification` |
+| Ore成分の単一重複量子商層と正規化チャートの二欠落 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`prop:central-pbw-ore-single-face-layer` |
 | 正次元射影を持つ窓に関する判定 | [unrestricted_corridor_exclusion.tex](../../sections/unrestricted_corridor_exclusion.tex)、`cor:all-positive-dimensional-window-decision` |
 | 被約有限辺の非零Gramに関する条件 | [submaximal_curve_double_quartics.tex](../../sections/submaximal_curve_double_quartics.tex)、`thm:reduced-finite-edge-invertible-gram` |
 | 補完の行列式表示と例外因子 | [finite_edge_contact_quartic.tex](../../sections/finite_edge_contact_quartic.tex)、`thm:contact-quartic-exceptional-divisor-rigidity` |
 
 ## 現行課題を小さく始める例
 
-主課題は `GLOBAL-005` の `as4-component-complement`。純平方成分の全indexed分類を基準に、次は六つのOre枝が属する62次元成分 Q の全AS被覆を調べる。既知四母数族の飽和像と補集合を指定し、全AS半安定性と正次元安定群を利用する。全成分の周期1接続と特殊graded根は別の証明義務である。
+主課題は `GLOBAL-005` の `as4-component-complement`。Ore成分 Q の単一重複値が1でない量子商層は被覆済み。次は二つの面値が1となる指定層で、既存の全量子候補のうち Q に属する部分と具体的同型を決める。全AS半安定性、正次元安定群、行列Ore族を使う。全成分の周期1接続と特殊graded根は別の証明義務である。
 
 非零Gramを持つ非両対称有限辺について、既知表示以外の補完が存在するかを一問にする。まず上のGramの定理と、同じ節の `cor:edge-double-curve-quartic-pencil`、補完表示の定理を読む。仮定が一致することを確認してから、自分が証明する残りの部分を定める。
 

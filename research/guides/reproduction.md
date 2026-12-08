@@ -31,6 +31,14 @@ python3 scripts/research_context.py commands "語句またはファイル名"
 
 ## 原始入力・全母数を保つ検算
 
+### Ore成分の単一重複量子商層
+
+```sh
+python3 computations/verify_central_pbw_ore_single_face_layer.py
+```
+
+既存の四母数Ore検算を共通入力に、三係数をゼロまで許した4つのPBW重複、256語の最高テンソル・関係縮約・反巡回性、SL極限、四面値と位置モードを全係数で検算する。全ファイバー被覆と必要十分な同型条件は原稿で引用した量子ファイバー定理に依存し、この有限計算だけでは認定しない。
+
 ### 純平方の正付値対角境界
 
 ```sh
