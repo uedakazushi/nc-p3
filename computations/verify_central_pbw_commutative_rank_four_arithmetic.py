@@ -7,7 +7,7 @@ from verify_central_pbw_commutative_rank_five_arithmetic import central_matrix
 from verify_central_pbw_commutative_rank_five_arithmetic_complete import coefficient_matrix
 from verify_central_pbw_commutative_rank_five_remaining_weights import A, P, Q, R, H, K, M, N
 from verify_central_pbw_commutative_rank_six_all_weights import (
-    a, b, c, d, e, f, g, h, s, contains, equations, graph,
+    a, b, c, d, e, f, g, h, s, epsilon, contains, equations, graph,
 )
 
 
@@ -111,9 +111,27 @@ def check_two_zero_commutators():
     contains(equations(chart, normalized, range(10)), [e, f, P, Q, R])
 
 
+def check_epsilon_only():
+    chart = graph((0, 2, 3, 5))
+    fixed = {a: 0, epsilon: 1}
+    T = symbols("a0300")
+    contains(equations(chart, fixed, range(3)), [b, A-c*e])
+    normalized = {**fixed, b: 0, e: 1, g: 0, Q: 0}
+    contains(equations(chart, normalized, range(10)), [A, c, d, s, T])
+
+    fixed.update({b: 0, e: 0, g: 0})
+    contains(equations(chart, fixed, range(10)), [
+        A, P-R, c*Q, c*R, c*f, d*f, d*R+f*s, Q*d-(H+K)*f/2+R*s,
+    ])
+    fixed.update({c: 0, d: 0})
+    contains(equations(chart, fixed, range(10)), [R**3*s, f**2*s, Q*s-(H+K)*R/2])
+    contains(equations(chart, {**fixed, s: 0, T: 1}, range(10)), [P, Q, f])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
     check_third_pivot()
     check_two_zero_commutators()
+    check_epsilon_only()
     print("Rank-four arithmetic reductions verified.")
