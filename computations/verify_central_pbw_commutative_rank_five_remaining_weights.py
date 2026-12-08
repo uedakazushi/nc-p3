@@ -1,4 +1,4 @@
-"""Check the remaining non-arithmetic charts with a nonzero first pivot."""
+"""Check reductions in the non-arithmetic rank-five charts."""
 
 from sympy import Matrix, Rational, expand, symbols
 
@@ -61,7 +61,29 @@ def check_left_zero():
     contains(equations(wide,{a:0,b:0,delta:1,epsilon:1,c:0,d:0},(2,)), [A,s])
 
 
+def check_zero_first_pivot():
+    chart = graph((0, 1, 3, 8))
+    normalized = {a: 0, delta: 0, gamma: 1}
+    contains(equations(chart, normalized, (0, 1)), [e])
+    mixed = {**normalized, e: 0, alpha: 1}
+    contains(equations(chart, mixed, range(5)), [P - b*f, Q - A*f])
+    normalized.update({e: 0, alpha: 0})
+    contains(equations(chart, normalized, (0, 1)), [f])
+    normalized[f] = 0
+    contains(equations(chart, normalized, range(3)), [
+        P - b*epsilon, Q - A*epsilon,
+    ])
+
+    normalized = {a: 0, delta: 0, alpha: 0, gamma: 0, beta: 1}
+    contains(equations(chart, normalized, range(3)), [e**2, f, b*epsilon-e])
+    normalized.update({e: 0, f: 0})
+    contains(equations(chart, normalized, range(4)), [
+        P + b*(c+2*g), Q + A*(c+2*g) - b*(c*(c+2*g)+h),
+    ])
+
+
 if __name__ == "__main__":
     check_right()
     check_left_zero()
-    print("All rank-five cases with a nonzero first pivot reduce to known classes.")
+    check_zero_first_pivot()
+    print("Verified rank-five reductions for non-arithmetic weights.")
