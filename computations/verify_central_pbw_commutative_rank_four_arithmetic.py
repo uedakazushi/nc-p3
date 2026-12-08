@@ -274,6 +274,16 @@ def check_arithmetic_rank_three_first_pivot():
     assert center.nullspace() == [Matrix([0]*9+[1])]
 
 
+def check_arithmetic_rank_three_second_pivot():
+    chart = graph((0, 1, 2, 3))
+    T, L = symbols("a0300 a1300")
+    fixed = {a: 0, b: 1, c: 0, e: 0, g: 0, s: 0, P: 0}
+    contains(equations(chart, {**fixed, f: -1, d: 0}, range(10)), [
+        T+K, H-K, L+A*K, M, N, h,
+    ])
+    contains(equations(chart, {**fixed, f: 0, d: 0}, range(10)), [Q*T])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -288,4 +298,5 @@ if __name__ == "__main__":
     check_alpha_with_zero_first_pivot()
     check_beta_with_zero_first_pivot()
     check_arithmetic_rank_three_first_pivot()
+    check_arithmetic_rank_three_second_pivot()
     print("Rank-four arithmetic reductions verified.")
