@@ -3673,118 +3673,525 @@ $\widetilde\rho^2s\widetilde\rho^{-2}=ks=hsh^{-1}$ である。
 よって二位置移動は全点で $h$ による基底変更と同型である。
 \end{proof}
 
-\begin{proposition}[混合中間層の全同型と真正の周期二]
+\begin{proposition}[混合開層の全同型と最小周期]
 \label{prop:central-pbw-resonant-mixed-period-two}
-$a^4=-1$ とし、B図式で $X=Z=0$, $CY\ne0$, $q=CY/2$ とする。
-この層の飽和に含まれる添字保持同型類は
+$a^4=-1$ を固定し、B図式の $CY\ne0$, $2q=CY$ の部分を考える。
+その $G$ 飽和に含まれる添字保持同型類は、次の互いに交わらない二族によって重複なく表される。
 \[
- \theta=\frac{p+aCY/2}{CY}\in k
+\begin{array}{c|ccccc|c}
+ &C&Y&q&p&(X,Z)&\text{母数}\\\hline
+ W^{(0)}_\theta&1&1&1/2&\theta-a/2&(0,0)&\theta\in k\\
+ W^{(1)}_{\theta,\mu}&1&1&1/2&\theta-a/2&(1,\mu)&(\theta,\mu)\in k^2.
+\end{array}
 \]
-によって重複なく分類される。正規形は
+以下では $W_\theta=W^{(0)}_\theta$ とも書く。
+元の座標での不変量は
 \[
- C=Y=1,\qquad q=\frac12,\qquad p=\theta-\frac a2
+ \theta=\frac{p+aCY/2}{CY},\qquad \mu=\frac{XZ}{Y^2},
 \]
-であり、その最高テンソルを $W_\theta$ と書く。
-一位置移動は $W_\theta$ の類を $W_{-\theta}$ の類へ移す。
-従って最小周期は、$\theta=0$ では1、$\theta\ne0$ では正確に2である。
+および $(X,Z)=(0,0)$ か否かである。特に $\mu=0$ でも、
+$W^{(0)}_\theta$ と $W^{(1)}_{\theta,0}$ は同型でない。
+一位置移動は両族で $\theta\mapsto-\theta$ と作用し、$\mu$ と族の区別を保つ。
+従って最小周期は $\theta=0$ なら1、それ以外なら正確に2である。
+射影安定化群の次元は第零族で2、第一族で1であり、
+この開層の $G$ 飽和の次元は61である。
 \end{proposition}
-\begin{proof}[同変座標と同型の必要性]
-この証明内では正規化した左巡回 $\widetilde\rho$ を使う。
-$H$ と $\widetilde\rho$ が生成する群は $H$ の有限拡大なので簡約的である。
-従って切片の完備局所環の極大理想 $\mathfrak m$ から
-$\mathfrak m/\mathfrak m^2$ への射に同変な分裂を選べる。
-その持上げは完備局所環の位相的生成元となる。
-以下の根座標は、線型項を既定の $R_a,S_a$ に合わせたこの同変座標を意味する。
+\begin{proof}[同変座標と実テンソルの比較]
+$i=a^2$ とし、$2q=CY$ を代入したBテンソルを $T(p,C,X,Y,Z)$ と書く。
+正規化した左巡回を $\widetilde\rho$、外側二文字の添字付き交換を $s$ とする。
+四位置で $u\mapsto u+c_jt$ とする基底変更を $g(c_0,c_1,c_2,c_3)$ と書く。
+B図式のコンパクト公式から次の係数恒等式を得る。
+\begin{align}
+ \widetilde\rho T(p,C,X,Y,Z)
+ &=g(-iCY,-iCY,0,0)
+   T(p+aCY,C,iX,-Y,-iZ),\label{eq:resonant-full-mixed-rho}\\
+ sT(p,C,X,Y,Z)
+ &=g(-2iCY,-2iCY,-2iCY,0)
+   T(-p,C,-iZ,-Y,iX).\label{eq:resonant-full-mixed-s}
+\end{align}
+各 $g$ は $E_{tu}^2=0$ により全係数で可逆である。
+これらは数値標本でなく、$\mathbb Q[a]/(a^4+1)$ 上の全母数恒等式である。
 
-余指標 $(0,2,2,3)$ に対し、$G_{\rm mid}$ の座標 $Y$ の重みは1、
-$F_2$ の座標 $C$ は2、根座標 $p,q$ は3である。
-多重次数も考慮すると、$Y,C$ と同じ指標を持つ非線型項はなく、
-根指標を持つ非線型項は $CY$ だけである。
-従ってこの層で同変座標へ移す補正は、根二座標への $CY$ の定数倍に限られる。
-これらの制限は正の重みによって有限多項式となる。形式切片と実際の商ファイバーの比較は
-定理\ref{thm:quantum-universal-chambers}の強エタール性と、一径数流入上の一致を用いる。
-形式作用写像の逆によるこの移送では、全座標の固定重み部分が有限多項式になるため、
-正の流入層全体へ延長できる。同変持上げは完備局所環を位相的に生成するので、
-同じ全座標を持つ二点は基点の形式近傍で一致する。両点を同じ余指標で基点へ流せば、
-この一致も層全体へ延長される。
-反対の根、他の二次形式、$G_x,G_y$ および零重みの座標はこの層で零となる。
+生のB図式は $H$ 不変な線型切片とは限らないので、
+式\eqref{eq:resonant-full-mixed-rho}--\eqref{eq:resonant-full-mixed-s}の
+$g$ を $H$ の元と同一視してはならない。
+定理\ref{thm:quantum-universal-chambers}の強エタールな切片
+$S\subset w+N$ を使う。$H$ と $\widetilde\rho$ が生成する群は簡約的なので、
+$T_wS\subset N$ への同変線型射影 $\pi:N\to T_wS$ を選べる。
+$\pi|_{T_wS}$ は恒等とし、基底を既定の二つの根方向、三つの $F$ 方向、
+三つの $G$ 方向に合わせる。$S$ 上の $\pi(n)$ の成分は
+\emph{正則で同変な関数}であり、その微分は余接空間の基底を与える。
+従ってそれらは完備局所環の位相的生成元となる。
+この選び方により、任意の $h\in H$ による変換も正則関数の恒等式として比較できる。
 
-$E=E_{tu}$ とし、四位置における $I+c_iE$ の作用を $g(c_0,c_1,c_2,c_3)$ と書く。
-B図式のテンソルを $T(p,q,C,Y)$ と略記すると、
-$X=Z=0$, $q=CY/2$ において次の\emph{実際の四位置恒等式}が成り立つ。
-\begin{align*}
- \widetilde\rho T(p,CY/2,C,Y)
- &=g(-a^2CY,-a^2CY,0,0)
-   T(p+aCY,-CY/2,C,-Y),\\
- sT(p,CY/2,C,Y)
- &=g(-2a^2CY,-2a^2CY,-2a^2CY,0)
-   T(-p,-CY/2,C,-Y).
-\end{align*}
-ここで $s$ は外側二文字のindexed交換である。
-これらは $a^4+1$ を法とする係数恒等式であり、
-基底変更は $E^2=0$ により全係数で可逆である。
-ここで基底群のLie環に同変な補空間を選び、群作用の形式局所積から切片への
-トーラス同変射影を取る。上の $g-1$ の係数は重み3であり、背景への一次作用は
-軌道接の重み$r$部分に属するため、この射影で消える。
-正重みの補正への作用は重み4以上なので、$C,Y$と二つの根座標には影響しない。
-従って $g$ を $H$ の元と同一視せずに、表示した恒等式から同変座標の補正を読める。
-巡回不変な根座標は正確に
+余指標 $(0,2,2,3)$ に対して、$(X,Y,Z)$ の重みは1、$C$ は2、
+$(p,q)$ は3である。多重次数まで考慮すると、$C,X,Y,Z$ と同じ指標を持つ
+非線型単項式はなく、根指標と同じ指標を持つ非線型単項式は $CY$ だけである。
+他の接座標のこの余指標に関する重みは非正であり、その制限は零となる。
+従って生の六座標から同変な最小生成元への補正は、二つの根座標に加える
+$CY$ の定数倍に限られる。
+
+群作用の形式局所積による切片への移送では、上の $g-1$ の係数は重み3である。
+背景への一次作用は軌道接に属し、横断射影で消える。
+正重みの補正への作用は重み4以上であるから、六つの最小生成元には影響しない。
+したがって上の実テンソル恒等式から、巡回不変な根座標が
 \[
- \widetilde p=p+\frac a2CY,\qquad
- \widetilde q=q-\frac12CY
+ P=p+\frac a2CY,\qquad Q=q-\frac12CY
 \]
-であり、この層では $\widetilde q=0$ となる。
-$\widetilde\rho$ は $\widetilde p$ を固定して $Y$ を反転し、
-$s$ は $\widetilde p,Y$ をともに反転する。
-上の多重次数の議論により、さらに高次の隠れた補正はない。
+であることが分かる。この混合枝では $Q=0$ である。
+同変座標は正確に $(P,0,C,X,Y,Z)$ であり、高次の隠れた補正はない。
+$s$ は $P,Y$ を反転し、$(X,Z)$ を $(-iZ,iX)$ へ移す。
+$\widetilde\rho$ は $P$ を固定し、$(X,Y,Z)$ を $(iX,-Y,-iZ)$ へ移す。
 
-$F_2\ne0$ は $U$ 内の一つの直線を定め、根成分 $\widetilde pR_a$ は
-その直線へ向かう冪零根方向と同じ直線上にある。
-この直線を保つ $P\in\mathrm{GL}(U)$ を
-$P(t)=rt$, $P(u)=su+bt$ と書き、外側の倍率を $\alpha,\beta$ とする。
-三座標の変換は
+以上の形式比較はこの正の流入層全体に適用できる。
+実際、固定重みの形式冪級数は有限多項式であり、形式作用写像の逆を
+正の流入層に制限すると有限多項式に終わる。従って上の正則同変座標の
+生の図式への引戻しも全て有限多項式である。
+同じ全最小生成元を持つ二点は基点の形式近傍で一致し、
+同じ余指標で基点へ流すことによってその一致は流入層全体へ延長される。
+強エタールな商ファイバー比較により、全 $G$ 同型を全 $H$ 軌道で判定できる。
+\end{proof}
+\begin{proof}[軌道の必要十分条件]
+$C\ne0$ は $U$ 内の階数一二次形式、従って一つの直線 $kt$ を定める。
+二つの正規形の間の $H^\circ$ の変換はこの直線を保つから、
 \[
- C\longmapsto\frac{r^2}{\alpha\beta}C,\qquad
- Y\longmapsto\frac{\alpha\beta}{sr}Y,\qquad
- \widetilde p\longmapsto\frac rs\widetilde p.
+ t\longmapsto rt,\qquad u\longmapsto su+bt,
+ \qquad x\longmapsto\alpha x,\qquad y\longmapsto\beta y
 \]
-従って $\widetilde p/(CY)$ は $H^\circ$ 不変であり、
-$s$ も分子・分母の両方を反転するので全 $H$ 不変である。
-$G_{\rm mid}\ne0$ と二次形式の階数一条件は $H$ 不変であり、
-切片での同型は全 $H$ 軌道で判定するから、この不変量は
-添字保持同型の必要条件となる。
+と書ける。同変座標への作用は
+\[
+ C\longmapsto\frac{r^2}{\alpha\beta}C,\quad
+ P\longmapsto\frac rsP,\quad
+ (X,Y,Z)\longmapsto
+ \frac1{sr}(\alpha^2X,\alpha\beta Y,\beta^2Z).
+\]
+従って $\theta=P/(CY)$、$\mu=XZ/Y^2$、および $(X,Z)$ の同時零条件は
+$H^\circ$ 不変である。式\eqref{eq:resonant-full-mixed-s}により $s$ もこれらを保つ。
+$H=H^\circ\rtimes\langle s\rangle$ なので、これらは全同型の必要条件である。
 
 逆に、共通対角変換
 \[
- u\longmapsto CYu,\quad t\longmapsto t,\quad
- x\longmapsto Cx,\quad y\longmapsto y
+ h_{C,Y}=\operatorname{diag}(CY,C,1,1)
+ \quad\text{（順序は $(u,x,y,t)$）}
 \]
-は実テンソル上で $C,Y$ をともに1へ移し、
-$q$ を $1/2$、$p$ を $p/(CY)=\theta-a/2$ へ移す。
-従って同じ $\theta$ は同型の十分条件でもある。
+は、基点の体積指標で正規化した実テンソルへの作用として
+\[
+ h_{C,Y}\cdot T(p,C,X,Y,Z)
+ =T\left(\frac p{CY},1,\frac{CX}{Y},1,\frac Z{CY}\right)
+\]
+を満たす。従って $C=Y=1$ にできる。
+この正規化を保つ連結安定化群の有効な残余作用は
+\[
+ (X,Z)\longmapsto(v^2X,v^{-2}Z),\qquad v\in k^\times
+\]
+であり、共通の $u\mapsto u+bt$ は全六座標を固定する。
+$s$ の作用後に $Y$ を1へ戻すと、正規化した $(X,Z)$ は
+\[
+ (X,Z)\longmapsto(iZ,-iX)
+\]
+となる。これらの式も実際の四位置基底変更によって実現される。
+
+$(X,Z)=(0,0)$ はそれだけで一軌道である。
+そうでなければ交換により $X\ne0$ とし、$v^2=X^{-1}$ を選んで
+$(X,Z)=(1,\mu)$ にできる。基礎体は代数閉なのでこの平方根は存在する。
+これで表示した必要条件が十分でもあることと、二族の重複がないことが分かる。
+$C=Y=1$ の残余群では、同時零の場合に一つのトーラスと一つの冪零部分群が残り、
+それ以外ではトーラス安定化群が有限となる。従って安定化群の次元はそれぞれ2と1である。
+$\dim G=60$ なので、第一族の二母数を加えた飽和次元は $59+2=61$ である。
 \end{proof}
-\begin{proof}[一位置移動と最小周期]
-$h_0=\operatorname{diag}(-1,1,1,1)$ を $(u,x,y,t)$ の順で取る。
-上の四位置恒等式と対角正規化から
+\begin{proof}[移動と周期]
+正規化したテンソルを
 \[
- \widetilde\rho W_\theta
- =g(-a^2,-a^2,0,0)\,h_0^{\otimes4}W_{-\theta}
+ \mathcal W(\theta,X,Z)=T(\theta-a/2,1,X,1,Z)
 \]
-が成り立つ。
-よって一位置移動は同型不変量を $\theta\mapsto-\theta$ と変える。
-標数零なので $\theta=-\theta$ は $\theta=0$ と同値であり、
-全同型判定から一周期性の必要十分条件を得る。
-二回の移動は必ず元の類へ戻る。
-これらの四位置恒等式と対角正規化の厳密検算は
-\path{computations/verify_resonant_period_two.py}で再生成できる。
-なお実テンソルについても
+と書く。$h=\operatorname{diag}(-1,a^{-1},a,1)$ とすると、
+式\eqref{eq:resonant-full-mixed-rho}は
 \[
- \widetilde\rho^2T(p,CY/2,C,Y)
- =g(0,a^2CY,0,-a^2CY)T(p,CY/2,C,Y)
+ \widetilde\rho\mathcal W(\theta,X,Z)
+ =g(-i,-i,0,0)\,h\cdot\mathcal W(-\theta,X,Z)
 \]
-が成立するので、周期二の同型は四位置の可逆行列で直接与えられる。
+を与える。ここでも対角作用は基点の体積指標で正規化している。
+従って一位置移動は $\theta$ だけを反転し、$\mu$ と同時零条件を保つ。
+全同型判定と標数零から、一周期性は $\theta=0$ と同値である。
+二度移動すれば元の同型類に戻る。
+これらの全母数恒等式および最小生成元に許される多重次数は
+\path{computations/verify_resonant_mixed_classification.py}で厳密に検算できる。
 \end{proof}
 
+\begin{lemma}[Ore成分の反対核に残る二つの閉条件]
+\label{lem:central-pbw-ore-opposite-kernel-incidence}
+反対切断を
+\[
+ M_{02|13}(w):V_1^\vee\otimes V_3^\vee\longrightarrow V_0\otimes V_2
+\]
+と書き、その核の元を四行四列の行列とみなす。
+$[w]\in\mathcal Q$ なら、次の二条件が成り立つ。
+\begin{enumerate}
+\item 核は、全ての元の行列階数が2以下である二次元部分空間を含む。
+特に $\operatorname{rank}M_{02|13}(w)\le14$ である。
+\item 核の射影化と階数一Segre多様体
+$\Sigma=\mathbb P(V_1^\vee)\times\mathbb P(V_3^\vee)$ の交叉は、
+長さ2の部分スキームを含む。非被約な長さ2も許す。
+\end{enumerate}
+これらは四位置基底群に不変な閉条件であり、核の次元が跳ぶ点にも適用できる。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:central-pbw-support-one-ore-four-family}の最高テンソルの各語には、
+外側の文字 $x,y$ がそれぞれ高々一度しか現れない。
+従ってその反対核は
+\[
+ L_0=\langle x^\vee\otimes x^\vee,\ y^\vee\otimes y^\vee\rangle
+\]
+を含む。この二平面の全行列は階数2以下であり、射影化には相異なる二つのSegre点がある。
+四位置の基底変更は核行列の左右の基底変更を誘導するので、両条件を保つ。
+
+第一条件については、$\operatorname{Gr}(2,V_1^\vee\otimes V_3^\vee)$ 上で
+$L\subset\ker M_{02|13}(w)$ と、全三次小行列式の $L$ への制限が恒等的に零という
+閉incidenceを取る。Grassmannianは射影的なので、その $w$ 側への像は閉である。
+第二条件については、$\operatorname{Hilb}^2(\Sigma)$ の普遍部分スキームが
+$\mathbb P\ker M_{02|13}(w)$ に含まれるというincidenceを取る。
+Hilbertスキームの存在、包含条件の閉性と固有性には
+\cite[Section~44.2, Lemma~108.6.3]{StacksHilbertPoints}を用いる。
+ここでは $\Sigma$ は射影的、Hilbert多項式は定数2である。
+包含は普遍有限平坦部分スキーム上で線型方程式を消す条件なので閉であり、
+固有射影の像も閉となる。
+定理\ref{thm:central-pbw-support-one-ore-global-component}による
+Ore族の $G$ 飽和閉包が $\mathcal Q$ であることから、両条件はその全点へ延長する。
+\end{proof}
+
+\begin{theorem}[共鳴二表示のOre成分からの排除]
+\label{thm:central-pbw-resonant-opposite-exclusion}
+$a^4=-1$ とする。
+\begin{enumerate}
+\item 表示Bの $CY\ne0$ の全点は、$X,Z$ の値によらず
+$\mathcal Q$ と量子成分の外にある。反対階数は全点で14である。
+\item 表示Bの $C\ne0$ の部分では、$\mathcal Q$ 所属の必要条件は
+\[
+ Y=0,\qquad pXZ=0
+\]
+である。ここで十分性は主張しない。
+\item 表示Aの $pAX\ne0$ の部分では $q=0$、反対階数は15であり、
+全点が $\mathcal Q$ と量子成分の外にある。
+\end{enumerate}
+特に、命題\ref{prop:central-pbw-resonant-mixed-period-two}の全 $W_\theta$ は、
+周期1である $\theta=0$ も含めて、$\mathcal Q$ と量子成分の外にある。
+\end{theorem}
+\begin{proof}[表示Bの開部分]
+$C\ne0$ なら、共通対角変換 $x\mapsto Cx$ とテンソルのスカラー正規化により
+\[
+ (C,X,Y,Z,p,q)\longmapsto(1,C^2X,CY,Z,p,q)
+\]
+とできる。従って $C=1$, $q=Y/2$ としてよい。
+行列の行・列をともに $(u,x,y,t)$ の順に取る。
+反対切断の二つの核ベクトルは
+\[
+ E_{uu},\qquad
+ B_p=E_{xy}+E_{yx}-p(E_{ut}+E_{tu})
+\]
+である。実際の十六次行列を $K[p,X,Y,Z]$, $K=\mathbb Q[a]/(a^4+1)$ 上で消去すると、
+$K$ の単元による12ピボットの後に、異なる行・列にある二成分 $a^2Y$ だけが残る。
+従って $Y\ne0$ では反対階数は正確に14で、上の二ベクトルは核全体を張る。
+
+この核鉛筆 $sE_{uu}+zB_p$ の行・列 $(u,x,y)$ の小行列式は
+\[
+ \det\begin{pmatrix}s&0&0\\0&0&z\\0&z&0\end{pmatrix}=-sz^2.
+\]
+核は二次元なので他の二平面を選ぶ余地はなく、
+補題\ref{lem:central-pbw-ore-opposite-kernel-incidence}の第一条件に反する。
+量子最高テンソルの各語は四文字を一度ずつ含むため、反対核には四つの純平方が入る。
+よってその全 $G$ 飽和閉包の反対階数は12以下である
+（命題\ref{prop:quantum-opposite-rank}も参照）。これで量子成分からも排除される。
+$W_\theta$ では $p=\theta-a/2$ であり、同じ証明に例外母数はない。
+\end{proof}
+\begin{proof}[表示Bの境界]
+$Y=0$ では上の消去の残余は零なので、反対階数は全 $p,X,Z$ で12である。
+核全体を、行・列の順序を $(u,t,x,y)$ に変えて書くと
+\[
+ \begin{pmatrix}
+ s&L-pv&0&0\\
+ -L-pv&0&0&0\\
+ 0&0&r&v\\
+ 0&0&v&w
+ \end{pmatrix},\qquad
+ L=\frac{aXr-a^3Zw}{2},\quad(s,r,v,w)\in k^4
+\]
+となる。四つの係数は行列成分から読めるので、全母数で独立である。
+$pXZ\ne0$ とする。階数一の行列で下側ブロックが零なら $r=v=w=0$ で、
+射影点は $[E_{uu}]$ だけである。
+下側が非零なら上側は零でなければならず、
+$s=0$, $L-pv=-L-pv=0$ から $L=v=0$ を得る。
+下側の行列式 $rw-v^2=0$ と $XZ\ne0$ を使うと $r=w=0$ となり矛盾する。
+
+さらに $s=1$ のチャートでは、上下をまたぐ三つの二次小行列式が
+$r,v,w$ そのものである。他の全二次小行列式も $(r,v,w)$ に属するので、
+Segre交叉の局所イデアルは正確に $(r,v,w)$ である。
+従って交叉は長さ1の被約点であり、長さ2部分スキームを含まない。
+補題の第二条件に反する。開部分と合わせ、表示した必要条件を得る。
+幾何点が一つというだけでは、この非被約長さ2の可能性を排除できないことに注意する。
+\end{proof}
+\begin{proof}[表示A]
+$pAX\ne0$ なら受理イデアルにより $q=0$ である。
+反対切断を $K[p,A,B,C,X]$ 上で消去すると、$K$ の単元による10ピボットの後に
+六次行列が残る。その第一行・第一列は零で、残る五次小行列式は
+\[
+ -16aA^3X^2p^3
+\]
+である。一方、表示Aの全ての語で $y$ は高々一度しか現れず、$yy$ の核ベクトルが残る。
+従って反対階数は正確に15で、$\mathcal Q$ の上界14と量子成分の上界12に反する。
+以上の両表示の全係数・核・単元消去と小行列式は
+\path{computations/verify_resonant_opposite_exclusion.py}で再生成できる。
+残る閉部分での所属の十分性はこの証明に含まれない。
+\end{proof}
+
+\begin{proposition}[混合中間層の全母数接次元]
+\label{prop:central-pbw-resonant-mixed-tangent}
+全ての $\theta\in k$ について、有限Frobenius候補の周囲射影接空間は
+\[
+ \dim T_{[W_\theta]}\mathcal F=64
+\]
+を満たす。
+\end{proposition}
+\begin{proof}
+二つの隣接切断の六次主小行列式は1であり、
+そのSchur微分を初めから $K[\theta]$ 上で取る。
+残るトーラスの指標 $\#x-\#y$ で微分を分解すると、次の表を得る。
+\[
+\begin{array}{c|rrrrrrrrr}
+ \#x-\#y&-4&-3&-2&-1&0&1&2&3&4\\\hline
+ \text{変数数}&1&8&28&56&70&56&28&8&1\\
+ \text{微分階数}&1&8&23&40&47&40&23&8&1
+\end{array}
+\]
+全191ピボットは $\theta$ に依存しない非零な $K$ の元であり、残余は恒等的に零である。
+よってアフィン接次元は $256-191=65$、射影化して64となる。
+\path{computations/verify_resonant_mixed_tangent.py}が各ブロックの単元消去を再生成する。
+同コードは、反対切断の固定十四次小行列式が $-64a^2$ となることも確認する。
+数値標本から一般母数や特殊母数の接次元を推測する計算ではない。
+\end{proof}
+
+\begin{proposition}[共鳴混合族の負成分への所属]
+\label{prop:central-pbw-resonant-negative-component}
+$a^4=-1$ とし、$\mathcal C_-$ を
+定理\ref{thm:rectangle-unrestricted-components}の負の既約成分
+（射影次元64）とする。
+全ての $\theta$ について $[W_\theta]\in\mathcal C_-$ である。
+全ての $[W_\theta]$ で周囲有限Frobenius候補は滑らかであり、
+通過する既約成分は $\mathcal C_-$ 一つである。
+さらに、表示Bの既約枝 $2q=CY$ と表示Aの既約枝 $q=0$ は、
+それぞれ全体として $\mathcal C_-$ に含まれる。その四基底変更による飽和と閉包も同様である。
+\end{proposition}
+\begin{proof}
+$i=a^2$、$p=\theta-a/2$ と置く。元の文字順を $(u,x,y,t)$ とする。
+位置 $n=0,1,2,3$ の新しい基底を
+\[
+ (t,\ u-it,\ x+a^{-2n}y,\ x-a^{-2n}y)
+\]
+と取り、位置3だけ第二文字を $u$ に置き換える。
+各基底行列は可逆である。新しい文字を $K=(\mathbb Z/2)^2=\{0,1,2,3\}$
+で番号付けし、この基底でのテンソルを $T_p$ と書く。
+その全ての非零係数は総文字1にある。二コサイクルとその累積符号を
+\[
+ \mu(j,k)=(-1)^{j_{\rm hi}k_{\rm lo}},\qquad
+ \epsilon(j_0,j_1,j_2,j_3)=\prod_{r<s}\mu(j_r,j_s)
+\]
+とする。$T_p$ の各係数に $\epsilon$ を掛けて逆捻りし、さらに位置0,1に
+$\operatorname{diag}(1,1,i,i)$ を作用させたテンソルを $U_p$ とする。
+係数を代入すると、全ての四文字について
+\[
+ (U_p)_{j_0j_1j_2j_3}
+  =(U_p)_{j_2j_1j_0j_3}
+  =(U_p)_{j_0j_3j_2j_1}
+\]
+となる。従って $U_p$ は両反対交換に対称である。
+
+色ブロックを $M_h(j,k)=(U_p)_{j,j+h,k,k+h+1}$ と置く。
+二重交換から $M_1=M_0^{\mathsf t}$、$M_3=M_2^{\mathsf t}$ であり、
+直接の表示は
+\[
+ M_0=\begin{pmatrix}1\\0\\-i/2\\-i/2\end{pmatrix}
+       \begin{pmatrix}1&-1&1/4&1/4\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}
+ p/2&-a^3/2&-i/2&1/4\\
+ -a^3/2&0&0&i/2\\
+ 1/4&i/2&a/2&a^3/2+ip/2\\
+ -i/2&0&0&a/2
+ \end{pmatrix}.
+\]
+$M_2$ の全三次小行列式は $a^4+1$ を法として零で、
+左上二次小行列式は $i/4\ne0$ である。
+従って全 $p$ で色別階数は $(1,1,2,2)$ である。
+位置0,2の文字を同時に2だけ平行移動すれば、両対称性と総文字1を保って
+色別階数を $(2,2,1,1)$ にできる。
+この平行移動で累積捻り符号の比は
+$(-1)^{(j_1)_{\rm lo}+(j_2)_{\rm lo}}$ となり、一文字ごとの基底倍率で吸収できる。
+したがって定理\ref{thm:klein-bisymmetric-irreducible}により、
+元の $W_\theta$ は負成分 $\mathcal C_-$ に属する。
+\path{computations/verify_resonant_negative_component.py} は
+$\mathbb Q[a,p]/(a^4+1)$ 上で二交換の全256係数と上の小行列式を検算する。
+
+各 $W_\theta$ を通る64次元成分が存在し、
+命題\ref{prop:central-pbw-resonant-mixed-tangent}によりその射影接空間も64次元なので、
+局所環は正則である。従ってそこを通る成分は一つに限られる。
+$B$ 枝 $2q=CY$ のパラメータ空間は $(p,C,X,Y,Z)$ のアフィン五空間であり、
+その像閉包は既約で、例えば $C=Y=1$, $X=Z=0$ の点 $W_\theta$ を含む。
+既約閉集合は全階数スキームのいずれかの成分に含まれるため、
+この像閉包を含む成分は $W_\theta$ での一意性により $\mathcal C_-$ である。
+同成分は連結基底群による作用で保たれるので、その全飽和の閉包も含まれる。
+
+表示Aについては、二表示の共通点
+\[
+ p=q=A=B=Y=Z=0,\qquad C=X=1
+\]
+を使う。この点は既に負成分に属する。二つの六次主小行列式は非零であり、
+全200 Schur式の微分を $K=\mathbb Q[a]/(a^4+1)$ 上で取ると階数191となる。
+従ってこの点も射影接次元64の滑らかな点で、通過成分は負成分だけである。
+二表示のテンソルの一致、Schur式とこの厳密階数は
+\path{computations/verify_resonant_opposite_exclusion.py}で確認する。
+表示Aの $q=0$ は $(p,A,B,C,X)$ のアフィン五空間で、今の点を含む。
+同じ既約性の議論により、この枝全体の所属が従う。
+\end{proof}
+
+\begin{proposition}[残る共鳴枝のOre成分への所属]
+\label{prop:central-pbw-resonant-czero-ore}
+$a^4=-1$、$i=a^2$ とする。共鳴二図式の $B$ 枝 $C=0$ の全ての点は
+Ore 成分 $\mathcal Q$ に属し、一周期の斉次表示を持つ。
+その斉次表示は、任意の $p,q,X,Y,Z$ に対して次の六関係で与えられる。
+\begin{equation}\label{eq:resonant-czero-graded-relations}
+\begin{gathered}
+ xy=yx,\qquad xt=tx,\qquad yt=-ty,\\
+ xu=ux+(ap-iq)tx,\qquad
+ yu=-uy+(ap+iq)ty,\\
+ tu=ut+iqt^2-aXx^2+a^3Yxy-a^3Zy^2.
+\end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}[四窓から実際の斉次表示へ]
+$T=W_B(p,q,0,X,Y,Z)$ とし、文字順を $(u,x,y,t)$ とする。
+$h=\operatorname{diag}(1,a,-a^{-1},1)$ と置く。
+非規格化の左巡回を $c$ とすれば、全256係数で厳密に
+$cT=h^{\otimes4}T$ が成り立つ。
+したがって $h$ は窓の一移動の同型を与える。
+位置 $n$ の生成空間を $h^{-n}$ で始点の空間へ運ぶと、
+斉次関係空間は $R_{\rm gr}=(1\otimes h^{-1})R_0$ である。
+
+第一切断の像 $R_0$ は次の六式で張られる。
+\[
+\begin{gathered}
+ tu-ut-iqt^2+iXx^2+iYxy-iZy^2,\\
+ xu-a ux+(a^3q-ip)tx,\qquad
+ yu+a^3uy+(aq+p)ty,\\
+ xt-a tx,\qquad yt+a^3ty,\qquad yx-i xy.
+\end{gathered}
+\]
+先頭語を順に $tu,xu,yu,xt,yt,yx$ と取った係数行列は単位行列である。
+実際の第一切断との全係数の照合に加え、その六次小行列は $-i$ で、
+全パラメータにおいて同じ六空間を与える。
+各式の第二文字へ $h^{-1}$ を作用させ、最後の式を $a$ 倍すると、
+式\eqref{eq:resonant-czero-graded-relations}を得る。
+実際、全四位置を $h^{-n}$ で運んだテンソルの三つの隣接切断の像は
+全てこの同じ六関係空間に一致し、対応する六次小行列式は順に $-i,i,-i$ である。
+\end{proof}
+\begin{proof}[平坦なOre族による $\mathcal Q$ への接続]
+\[
+ F=aXx^2-a^3Yxy+a^3Zy^2,
+ \quad \alpha=1+\tfrac12(ap-iq)\varepsilon,
+ \quad \beta=-1+\tfrac12(ap+iq)\varepsilon,
+ \quad \lambda=1-iq\varepsilon
+\]
+と置く。$R=k[\varepsilon]_{(\varepsilon)}$ 上で $B=R[x,y]$ とし、
+$\sigma(x)=\alpha x$, $\sigma(y)=\beta y$ とする。
+$\alpha,\beta,\lambda$ は全て単元である。
+$D=B[t;\sigma]$ 上の自己同型と斉次捩れ導分を
+\[
+ \tau|_B=\sigma^{-1},\quad \tau(t)=\lambda t,
+ \qquad
+ \delta(b)=\frac{\sigma^{-1}(b)-\sigma(b)}{\varepsilon}\,t\ (b\in B),
+ \quad
+ \delta(t)=\frac{\lambda-1}{\varepsilon}t^2+F
+\]
+で定める。$\sigma^{-1}\equiv\sigma\pmod\varepsilon$ なので差商は $R$ 上で正則である。
+$B$ 上の捩れLeibniz則は二つの自己同型の差を展開すれば従う。
+$tb=\sigma(b)t$ の像も零となる。実際、残る $t^2$ 係数は
+\[
+ \frac{\lambda-1}{\varepsilon}(\sigma^2(b)-b)
+ +\frac{\lambda-1}{\varepsilon}(b-\sigma^2(b))=0
+\]
+であり、$F$ は $B$ と可換である。
+従って $\mathscr A=D[u;\tau,\delta]$ が定義され、
+$x^ry^st^vu^w$ が $R$ 上のPBW基底を与える。各次数は有限自由である。
+差商の特殊値は
+\[
+ \left.\frac{\alpha^{-1}-\alpha}{\varepsilon}\right|_0=-(ap-iq),
+ \qquad
+ \left.\frac{\beta^{-1}-\beta}{\varepsilon}\right|_0=-(ap+iq),
+ \qquad
+ \frac{\lambda-1}{\varepsilon}=-iq.
+\]
+よって特殊ファイバーは正確に
+式\eqref{eq:resonant-czero-graded-relations}の代数である。
+
+$\varepsilon$ を可逆にして $r=t$, $s=t+\varepsilon u$ と置けば、
+一般ファイバーの表示は
+\[
+ B[r;\sigma][s;\tau_0,\delta_0],\qquad
+ \tau_0|_B=\sigma^{-1},\quad \tau_0(r)=\lambda r,
+ \quad \delta_0|_B=0,\quad \delta_0(r)=\varepsilon F
+\]
+となる。ここで $\lambda$ と $\det\sigma$ は初めから等しいとは仮定しない。
+幾何学的一般ファイバーで $d^4=\det\sigma/\lambda$ を満たす $d$ を選ぶ。
+$B$ を固定し $r\mapsto dr$, $s\mapsto d^{-1}s$ とする次数付き自己同型で
+右Zhang twistすると、母数は
+\[
+ \sigma'=d^{-1}\sigma,\qquad
+ \lambda'=d^2\lambda=d^{-2}\det\sigma=\det\sigma',
+ \qquad f'=d\varepsilon F
+\]
+へ変わる。これは命題\ref{prop:central-pbw-ore-single-face-layer}の三係数Ore族であり、
+その命題の全係数に対する所属主張からindexed窓は $\mathcal Q$ に属する。
+同命題の単一重複面に関する開条件はここでは用いない。
+Twist はindexed同型類を変えないので、元の一般ファイバーも $\mathcal Q$ に属する。
+一般ファイバーは上の可逆Ore拡大、特殊ファイバーは
+定理\ref{thm:central-pbw-resonant-two-charts}により標準Koszul左右AS正則である。
+二次関係と三次・四次交差の階数は両ファイバーで6,4,1と一定なので、
+これらはこの離散付値環上で局所自由となり、基底変換と可換する。
+従って最高次双対直線と有限四窓は基底とともに延び、四窓の族を与える。$\mathcal Q$ の閉性から特殊ファイバーも同成分に属する。
+\path{computations/verify_resonant_czero_ore.py} は巡回の全係数、六関係、
+斉次表示への輸送、差商の特殊値とtwistの正規化を記号的に検算する。
+\end{proof}
+
+\begin{theorem}[共鳴商ファイバーの二つの既知成分による被覆]
+\label{thm:central-pbw-resonant-two-component-cover}
+$a^4=-1$ の量子窓 $[w_a]$ 上の商ファイバーにある全標準AS窓は、
+Ore成分 $\mathcal Q$ または負成分 $\mathcal C_-$ に属する。
+具体的には、二表示の既約な母数枝について次の包含が成り立つ。
+\[
+\begin{array}{c|c|c}
+ \text{表示}&\text{枝の条件}&\text{所属する成分}\\\hline
+ \mathrm A&q=0&\mathcal C_-\ (\dim=64)\\
+ \mathrm B&2q=CY&\mathcal C_-\ (\dim=64)\\
+ \mathrm B&C=0&\mathcal Q\ (\dim=62)
+\end{array}
+\]
+負成分には最小周期1の $W_0$ があり、真正周期2の全 $W_\theta$,
+$\theta\ne0$ と同じ明示的なAS族でつながる。
+これらの $W_\theta$ は全て周囲の滑らかな点であり、$\mathcal Q$ の外にある。
+
+これは全商ファイバーの被覆である。表の包含を所属の必要十分条件とは主張せず、
+二成分の交叉、二表示間の全重複、$CY=0$ 側の全同型は別に残る。
+また、各点を通る全ての周囲成分がこの二つだけであるとは主張しない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:central-pbw-resonant-two-charts}により二表示で全点を覆う。
+表示Aでは $q=0$、または $A=B=C=0$ である。
+前者は命題\ref{prop:central-pbw-resonant-negative-component}により負成分へ入る。
+後者のテンソルは、表示Bで $C=Y=Z=0$ としたテンソルそのものであるから、
+命題\ref{prop:central-pbw-resonant-czero-ore}により $\mathcal Q$ へ入る。
+表示Bの受理イデアルは $C(2q-CY)$ なので、同じ二命題で両枝を覆う。
+周期、滑らかさと $\mathcal Q$ からの排除は、
+命題\ref{prop:central-pbw-resonant-mixed-period-two},
+\ref{prop:central-pbw-resonant-negative-component}および
+定理\ref{thm:central-pbw-resonant-opposite-exclusion}による。
+\end{proof}
 
 \begin{proposition}[Jordan族の共鳴成分交叉]
 \label{prop:central-pbw-resonant-jordan-intersection}

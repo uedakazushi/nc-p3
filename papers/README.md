@@ -1,6 +1,6 @@
 # 主原稿と証明の構成
 
-2026-12-08 / 数学版1760・構成第5版。本文のある正本は [nc-p3.tex](nc-p3.tex)。完全分類は未完成。
+2026-12-08 / 数学版1761・構成第5版。本文のある正本は [nc-p3.tex](nc-p3.tex)。完全分類は未完成。
 
 [方針](../research/plan_ja.tex) → [graded比較](parts/graded-comparison.tex) → 対応する定理・直接依存を読む。[技術的概観](parts/technical-synthesis.tex) は局所的な適用範囲の要約であり、最新全残余の一覧ではない。
 

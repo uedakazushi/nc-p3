@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "a^4=-1の共鳴量子商層で、追加横断重みとQ所属・同型を調べる。Chatの構造証明とCodex再開時の有限証明書実装を分担し、詳細は課題カードを正本とする。"
+      "next_action": "共鳴全ファイバーの二成分被覆を入力に、Qと負64成分の交叉の必要十分条件と境界の全同型を決める。具体操作はas4-component-complementを正本とする。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "a^4=-1の共鳴量子商層で、追加横断重みとQ所属・同型を調べる。Chatの構造証明とCodex再開時の有限証明書実装を分担し、詳細は課題カードを正本とする。"
+      "next_action": "共鳴全ファイバーの二成分被覆を入力に、Qと負64成分の交叉の必要十分条件と境界の全同型を決める。具体操作はas4-component-complementを正本とする。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "大域被覆と既知成分全体の分類を進め、周期1と交わらないAS成分の可能性を判定する。",
-    "immediate_next_action": "a^4=-1の共鳴量子商層で、追加横断重みとQ所属・同型を調べる。Chatの構造証明とCodex再開時の有限証明書実装を分担し、詳細は課題カードを正本とする。",
+    "immediate_next_action": "共鳴全ファイバーの二成分被覆を入力に、Qと負64成分の交叉の必要十分条件と境界の全同型を決める。具体操作はas4-component-complementを正本とする。",
     "known_obstruction": "全AS半安定性は全被覆やAS軌跡の構成可能性を意味しない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
-    "state_of_claim": "二単位面a^8≠1の全商ファイバー・Q所属・indexed同型表・Jordan族の量子成分所属を本文に証明。全成分被覆・Q全域・共鳴境界は未完。",
+    "state_of_claim": "共鳴全商ファイバーをQと負64成分で被覆。CY≠0の全indexed同型・周期、Wthetaの負成分での滑らかさとQからの排除を証明。二成分交叉と境界全同型、全対象分類は未完。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -264,14 +264,18 @@
     {
       "id": "as4-component-complement",
       "parent_task_id": "GLOBAL-005",
-      "status": "active_resonant_component_membership_and_orbits",
-      "title": "共鳴二表示の成分所属と全indexed同型を決める",
-      "objective": "完成した共鳴二表示を使い、最初に真正周期2族W_thetaのQ所属を判定する。その結果から全二表示の成分・同型を有限層へ整理する。",
-      "first_action": "表示BのX=Z=0,C=Y=1,q=1/2,p=theta-a/2で、theta非零のAS族がQ内か別成分かを調べる。四位置テンソルを保った変形・周囲接次元・既知成分の閉包を比較する。Jordan点の全局所環を求める場合、固有値族(D,r,b)は横断微分が2方向しかなく、N+sF型の不足する判別式方向を先に構成する。",
+      "status": "active_resonant_component_intersection_and_boundary_orbits",
+      "title": "共鳴二成分の交叉と境界の全indexed同型を決める",
+      "objective": "完成したQ∪負64成分による全ファイバー被覆とCY≠0の全同型を使い、二成分交叉の所属条件と残る境界類を閉じる。",
+      "first_action": "表示BのC≠0ではC=1に正規化し、必要条件Y=0,pXZ=0の三つの枝p=0/X=0/Z=0でQ所属の十分性または反例を求める。X=Z=0は既存行列Oreに属する。次に表示Aのq=0,pAX=0と照合し、四位置テンソルの同型で重複を除く。C=0枝は既に全点Q・周期1なので所属を未解決へ戻さない。",
       "seed_sources": [
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-resonant-two-charts"
+          "label": "thm:central-pbw-resonant-two-component-cover"
+        },
+        {
+          "path": "sections/central_pbw_components.tex",
+          "label": "thm:central-pbw-resonant-opposite-exclusion"
         },
         {
           "path": "sections/central_pbw_components.tex",
@@ -279,15 +283,11 @@
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "prop:central-pbw-resonant-jordan-intersection"
+          "label": "prop:central-pbw-resonant-czero-ore"
         },
         {
           "path": "sections/central_pbw_components.tex",
-          "label": "thm:central-pbw-support-one-ore-global-component"
-        },
-        {
-          "path": "sections/quantum_universal_chambers.tex",
-          "label": "thm:quantum-universal-chambers"
+          "label": "thm:central-pbw-resonant-two-charts"
         }
       ],
       "assumptions": [
@@ -295,13 +295,13 @@
         "一つの固定軌道の閉包での特殊化、係数を動かす正則変形、同じ既約成分に属すること、成分鎖での連結性を区別する。",
         "像に交わるとの判定だけでは、その成分の全対象・同型・AS条件の分類は完成しない。"
       ],
-      "completion_condition": "真正周期2族W_thetaの全母数の成分所属を証明し、二表示の残る同型・所属を明示した有限層へ縮小する。可能なら各層の全必要十分条件を与える。",
+      "completion_condition": "残る有限個の境界枝についてQ∩負成分の必要十分条件を証明し、CY=0側の全indexed同型と二表示間の重複を確定する。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "a^4=-1全ファイバーは二表示 q(A,B,C)=0 と C(2q-CY)=0。全点AS・周期≤2、混合中間層はthetaで全indexed分類され、shift theta→-theta。Jordan全点はQと量子成分に属し、周囲局所次元62・接次元63。非共鳴層全分類と純平方全分類を保持。",
-      "verification": "代数体Q[a]/(a4+1)上の両全Schur再帰・全35重み・有限安定群・二周期接作用、混合層の正確な四位置同型、全母数接階数192とQへの量子変形を検算。全局所環と全二表示の所属・同型は未完。",
+      "dependency_state": "A q0とB 2qCYは既知負64成分、B C0は全点Q・周期1。全Wthetaは負成分の滑らかな点、Q外。CY≠0はW0_thetaとW1_(theta,mu)で全分類され、shiftはthetaだけを反転する。非共鳴全分類・Jordan交叉と純平方全分類を保持。",
+      "verification": "数体上で反対核・全母数接階数191、Klein逆捻り、A/B共通点の接階数191、C0の実graded表示と平坦Ore族、混合全開層の四位置恒等式を独立検算。全境界の所属必要十分性は未完。",
       "authorization": "ユーザーの2026-12-08のCodex/Chat分担を意識した研究継続指示。実際のCloud Codex起動はしていない。",
-      "chat_assignment": "W_thetaのQ所属、全二表示の成分接続と同型の構造証明を担当する。座標ピボット表示への単純な線型H作用を仮定しない。",
-      "codex_assignment": "再開時は既存の正確な代数体コードを使い、指定した四位置同型と成分比較の有限証明書を実装する。Jordan局所環は不足する判別式方向を含む族の横断階数から認証する。一般rrefの特異代入と第一位置だけのgraded解釈をしない。保存を起動とは扱わない。"
+      "chat_assignment": "閉incidenceと明示的な平坦変形を使って二成分交叉の必要十分条件を証明し、境界の全同型を構造的に整理する。生の座標ピボット表示をH不変とは扱わない。",
+      "codex_assignment": "再開時はC=1,Y=0,pXZ=0の三枝を対象に、指定された四位置同型とQへの退化の有限証明書を実装する。必要に応じてA q0,pAX0の各枝へ拡張する。一般rrefの特異代入をしない。Jordan全局所環は不足するN+sF判別式方向が構成された場合だけ認証する。保存を起動とは扱わない。"
     },
     {
       "id": "isolated-graded-roots",
