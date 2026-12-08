@@ -3,7 +3,7 @@
 from sympy import Matrix, Poly, expand, linsolve, symbols
 
 from verify_central_pbw_commutative_arithmetic_weights import graph_coefficients, overlap_equations
-from verify_central_pbw_commutative_jacobian_limits import PAIRS, SYMMETRIC_PAIRS, VARIABLES
+from verify_central_pbw_commutative_jacobian_limits import brackets, PAIRS, SYMMETRIC_PAIRS, VARIABLES
 from verify_central_pbw_commutative_rank_five_arithmetic import central_matrix, pivot_minor
 from verify_central_pbw_commutative_rank_six_limit import transform
 
@@ -52,7 +52,13 @@ def check_first_nonzero():
     coefficients = {key: value.subs(symbols("a1302"),h) for key,value in coefficients.items()}
     result = [X**2,0,c*X*Z+d*X*Y,X*Z,X*W+c*Y*Z+h*X*Z,-c*Z**2-d*Y*Z]
     assert coefficients == coefficient_matrix(result)
-    assert pivot_minor(central_matrix(coefficients), {c:0,d:1,h:1}) == -8*d**3*h
+    center = central_matrix(coefficients)
+    assert pivot_minor(center, {c:0,d:1,h:1}) == -8*d**3*h
+
+    # At rank four the lower xy coefficient in [x,w] is zero.
+    assert pivot_minor(center.subs(d, 0), {c:1,h:1}) == 16*c**2*h
+    assert [value.subs({d:0,h:0}) if hasattr(value, "subs") else value
+            for value in result] == brackets(X*Z, X*W-c*Y*Z)
 
     # Scale to d=1; map the parameter-v normal form to this graph.
     change = Matrix([[0,0,1,0],[1,0,0,0],[0,-1,-c,0],[0,0,0,1]])
