@@ -231,6 +231,16 @@ def check_alpha_beta_with_nonzero_first_pivot():
     ])
 
 
+def check_alpha_with_zero_first_pivot():
+    chart=graph((0,1,3,8))
+    T,S=symbols("a0300 a1300")
+    fixed={a:0,delta:0,alpha:1,gamma:0,epsilon:0,e:0,b:0,d:0}
+    single={**fixed,beta:0}
+    contains(equations(chart,single,range(10)),[c+2*g,h+2*f*g,M,H-f*s,S-f*T-P*s,P*g,Q*g+R*h/4,2*A+P-R])
+    mixed={**fixed,beta:1,s:0,P:0}
+    contains(equations(chart,mixed,range(10)),[Q-f*A,h-f*c,H,M,S-f*T,c+f+2*g])
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -242,4 +252,5 @@ if __name__ == "__main__":
     check_delta_with_zero_first_pivot()
     check_delta_with_nonzero_first_pivot()
     check_alpha_beta_with_nonzero_first_pivot()
+    check_alpha_with_zero_first_pivot()
     print("Rank-four arithmetic reductions verified.")
