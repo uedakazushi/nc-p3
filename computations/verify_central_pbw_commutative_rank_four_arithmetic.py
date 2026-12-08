@@ -261,6 +261,19 @@ def check_beta_with_zero_first_pivot():
     ])
 
 
+def check_arithmetic_rank_three_first_pivot():
+    x, y, z, w = VARIABLES
+    commutators = [x*x, 0, 0, x*z, x*w+h*x*z, 0]
+    center = central_matrix(coefficient_matrix(commutators))
+    assert pivot_minor(center, {h: 1}) == 32*h
+    assert [v.subs(h, 0) if hasattr(v, "subs") else v for v in commutators] == (
+        brackets(x*z, x*w)
+    )
+    nonzero_second_pivot = [x*x, x*y, 0, 2*x*z-y*y/2, 0, 0]
+    center = central_matrix(coefficient_matrix(nonzero_second_pivot))
+    assert center.nullspace() == [Matrix([0]*9+[1])]
+
+
 if __name__ == "__main__":
     check_overlaps()
     check_centers()
@@ -274,4 +287,5 @@ if __name__ == "__main__":
     check_alpha_beta_with_nonzero_first_pivot()
     check_alpha_with_zero_first_pivot()
     check_beta_with_zero_first_pivot()
+    check_arithmetic_rank_three_first_pivot()
     print("Rank-four arithmetic reductions verified.")

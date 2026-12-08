@@ -13230,3 +13230,67 @@ Jacobian 写像を与える。全体の符号は $w$ の倍率変更で吸収で
 \path{computations/verify_central_pbw_commutative_rank_five_jacobian.py}
 で検算できる。
 \end{proof}
+
+\begin{corollary}[交換子次元3で第一係数が非零の場合]
+\label{cor:central-pbw-pure-square-commutative-rank-three-first-pivot}
+純平方成分の可換流入ファイバーで、交換子次元が3であり、
+重みを下げる表示で $a\ne0$ なら、窓は可換超平面を持つ既知の微分 Ore 四類の
+いずれかである。等差重みで $a\ne0$ の表示を持つ場合は $J(xz,xw)$ に限られる。
+\end{corollary}
+\begin{proof}
+まず等差重みの表示を持つ場合を調べる。
+$a,b$ がともに非零なら、命題
+\ref{prop:central-pbw-pure-square-commutative-rank-five-arithmetic}
+の二つの候補のうち、交換子次元3のものは
+$(x^2,xy,0,2xz-y^2/2,0,0)$ である。
+この候補の二次中心は $kw^2$ なので、中心の下界に反する。
+$a\ne0,b=0$ の場合、定理
+\ref{thm:central-pbw-pure-square-commutative-rank-five-arithmetic-complete}
+の正規化表示で交換子次元3となるには $c=d=0$ が必要である。
+候補は $(x^2,0,0,xz,xw+h xz,0)$ であり、
+二次中心判定行列の九次小行列式 $32h$ から $h=0$ を得る。
+従って $J(xz,xw)$ である。
+
+次に等差重み外の係数を考える。以下の正規形と係数式は、
+前諸系およびその検算コードから得られる。
+$a=1$ に規格化しておく。
+一次中心が非零なら中心一次式で割った剰余が可換であることを使う
+（定理\ref{thm:central-pbw-pure-square-commutative-nonzero-center}）。
+特に $x$ と独立な中心一次式がある場合、$[x,y]=x^2$ がその剰余に残るため、
+その候補は排除される。
+
+$\gamma\ne0$ の正規化後は $[x,z]=0,\ [y,z]=-g[x,y],\ [z,w]=g[x,w]$
+なので $z-gx$ が中心的となり、排除される。
+$\delta\ne0$ では、$\alpha\ne0$ または $b\ne0$ の場合の
+等差重みへの帰着は交換子次元を使わない。
+残る $\alpha=b=0$ では、$s\ne0$ は重ね合わせ式に反し、
+$s=0$ では $[x,z]=[x,w]=[z,w]=0$ となる。
+従って $\langle x,z,w\rangle$ は可換超平面である。
+
+$\gamma=\delta=0$ かつ $\alpha\ne0$ の場合は、
+系\ref{cor:central-pbw-pure-square-commutative-rank-four-first-pivot}の
+表示で $T=-K/2$ となるので $w-Ty+Lx$ が中心的となり、排除される。
+$\alpha=0,\ \beta\ne0$ なら、同じ系の $b\ne0$ の場合は交換子次元が6である。
+$b=0$ なら $[x,z]=0,\ [y,z]=-N[x,y],\ [z,w]=N[x,w]$ であり、
+中心一次式 $z-Nx$ により排除される。
+
+最後に $\epsilon$ だけが非零の場合を考える。
+$e=0$ の正規形は $[x,z]=0,\ [y,z]=Q[x,y],\ [z,w]=-Q[x,w]$ を満たし、
+中心一次式 $z+Qx$ により排除される。
+$e\ne0$ では $s\ne0$ の場合の交換子次元は5である。
+$s=0$ の場合の候補は
+\[
+ (x^2,0,cxz,exz,(2-e)xw+c(2e-1)yz+z^2+h xz,-cez^2)
+\]
+である。$c\ne0$ なら最初の $x^2$ と $xz$ に加えて $z^2$ が独立であり、
+$[y,w]$ の $xw,yz$ の係数が同時に零でないため、階数は4となる。
+従って $c=0$ であり、この場合も $\langle x,z,w\rangle$ は可換超平面である。
+
+以上により、いずれの場合も可換超平面を持つ。
+交換子次元が3なら、超平面外の文字との三交換子は独立なので一次中心は零である。
+定理\ref{thm:central-pbw-pure-square-commutative-centerless-ore}
+により既知の微分 Ore 四類に帰着する。
+等差重みの場合の中心計算は
+\path{computations/verify_central_pbw_commutative_rank_four_arithmetic.py}
+で検算できる。
+\end{proof}
