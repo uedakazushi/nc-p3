@@ -56,10 +56,7 @@ def graph_coefficients(leading):
     return coefficients
 
 
-def overlap_equations(coefficients, weights=(0, 1, 2, 3)):
-    def weight(word):
-        return sum(weights[i] for i in word)
-
+def normal_form_reductions(coefficients):
     def rewrite(pair):
         i, j = pair
         yield (i, j), sympify(1)
@@ -88,6 +85,14 @@ def overlap_equations(coefficients, weights=(0, 1, 2, 3)):
                 return reduce_at(word, position)
         return {word: sympify(1)}
 
+    return reduce_at, normal_form
+
+
+def overlap_equations(coefficients, weights=(0, 1, 2, 3)):
+    def weight(word):
+        return sum(weights[i] for i in word)
+
+    reduce_at, _ = normal_form_reductions(coefficients)
     equations = defaultdict(list)
     for triple in combinations(range(4), 3):
         word = triple[::-1]
