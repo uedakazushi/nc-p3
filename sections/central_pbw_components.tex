@@ -13409,3 +13409,55 @@ $b=A=0$ なら $[x,y]=[x,z]=0$ である。
 \ref{thm:central-pbw-pure-square-commutative-rank-five-complete},
 \ref{thm:central-pbw-pure-square-commutative-rank-six-all-weights}
 による。異なる次元の窓は交換子次元そのものによって区別される。
+
+\begin{proposition}[可換流入の交換子次元5と4の軌道閉包]
+\label{prop:central-pbw-pure-square-commutative-upper-orbit-limits}
+二次関係グラフの空間で同時基底変換の軌道閉包を考える。
+交換子次元5の三類を二次中心鉛筆に従って $B_{3+1},B_4,B_{\rm sing}$ と書き、
+交換子次元4の一類を $C_4$ と書く。
+この四類の間の退化は
+\[
+ B_{3+1}\ \rightsquigarrow\ B_4,\qquad
+ B_4\ \rightsquigarrow\ B_{\rm sing},\qquad
+ B_4\ \rightsquigarrow\ C_4
+\]
+およびそれらの合成で尽くされる。
+さらに $C_4$ は交換子次元3の微分 Ore 類 $J(xz,xw)$ へ退化する。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:central-pbw-pure-square-commutative-rank-five-arithmetic}の
+母数を $(p,v)$ と書く。弧 $(p,v)=(t,1)$ は一般点が $B_{3+1}$、
+特殊点が $B_4$ である。弧 $(0,t^2)$ は一般点が $B_4$、特殊点が
+$B_{\rm sing}$ であり、$B_4$ の表示で $x$ の対角倍率を変えると得られる。
+
+定理\ref{thm:central-pbw-pure-square-commutative-rank-five-arithmetic-complete}
+の最初の場合で $c=d=1,h=0$ とした表示も $B_4$ である。
+$z,w$ の倍率を同時に変えると、交換子が
+\[
+ (x^2,0,xz+txy,xz,xw+yz,-z^2-tyz)
+\]
+となる弧が得られ、$t=0$ は $J(xz,xw-yz)$、すなわち $C_4$ である。
+この表示からさらに $w$ の倍率を変えると
+\[
+ (x^2,0,txz,xz,xw+tyz,-tz^2)
+\]
+となる弧を得る。特殊点は $J(xz,xw)$ である。
+対角変換の計算は
+\path{computations/verify_central_pbw_commutative_orbit_limits.py}
+で確認できる。
+
+逆向きの可能性を調べる。四類はいずれも二次中心がちょうど二次元である。
+一般点と特殊点がこの四類にある弧では、三次の関係空間の次元が一定である。
+従って三次商は弧の上でベクトル束をなし、そこに値を取る一次文字との
+交換子写像の核が二次中心を与える。二次中心の次元も一定なので、
+その基底を弧上で選んで特殊化できる。
+従って非零行列式が四重根を持つという条件は、
+行列式が恒等零になる場合を含めれば特殊化で保たれる。
+実際、二元四次式で一次式の四乗の定数倍と零からなる集合は、
+Veronese 像のアフィン錐であり閉じている。
+行列式が恒等零であるという条件も閉じている。
+従って $B_4$ から $B_{3+1}$ への退化、および
+$B_{\rm sing}$ から行列式が非零の三類への退化は不可能である。
+$C_4$ から残る三類への退化は、交換子次元が特殊化で増加しないため不可能である。
+これで四類の間の全ての向きが決まる。
+\end{proof}
