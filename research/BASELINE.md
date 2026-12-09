@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v105
+# 依存・一次文献・証明位置 — 2026-12-09 / v106
 
 ## 共鳴二成分所属の構造的入力
 
@@ -146,6 +146,10 @@
 巡回三次縮約Hの全像への直接入力は固定 `MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex`（blob8084727f61431a7f4c64b62becffb804439ae340、全文）と `code/verify_moduli_primitive_cyclic_contraction.py`（blobbc00a1a41b0dcf7b19eef6af0b16606243a10bf5、1–140行）である。前者のOreによる全次数AS、源既約18次元・通常商3次元・有限同型係数を採用。後者tangent()のP3、Q81、i22/75、三外側振幅1,2,3から外部で作った256剰余係数を `verify_external_finite_window.py --input PATH` のprime97とtensorに渡す。係数体はQ(i,theta)、3theta^3+26theta-3=0の指定素点。公開検証器は四層の有限台・二隣接階数・対向階数・接と軌道だけを再生成し、私有係数表・テンソルを保存しない。有限台を被約20点とは呼ばず、全次数ASをこの計算からは推定しない。有限窓の既存次元下界は主原稿のfinite_four_slot_evaluations節から採用し、今回その全依存を再監査したものではない。MODULI_QUARTER_LARGE_BASESは同固定blobの1–120行を次の系統比較用に再読した。
 
 HとWalshの同定は `verify_cyclic_square_ore.py` で外部係数表なしに再現する。本文の独立な三平方巡回Ore表示について、三つの歪導分恒等式、Q(i)上の最高核と巡回縮約を厳密確認し、両符号のmod97有限点台・接76・軌道61・対向12を検算する。全次数ASは量子三空間の可逆Ore拡大と二次PBWから証明。固定H定理は非零の巡回縮約と有限graded群による認識にだけ使用する。Walsh所属には既存 `thm:quantum-ore-incidence` の全対角量子Ore条件を用い、背景の三角積は原始四乗根となる。二つの63次元像そのものの同一性を、この成分合流からは主張しない。
+
+Iの全像への直接入力は固定 `MODULI_QUARTER_FIRST_COMPONENT.tex`（blob2e9f0598c628789e8c541011e2eb2059bb8fab07、全文）と `code/verify_moduli_quarter_first_component.py`（blobdcd4825dadbbe9045f03a59ceb8e6bb736e522fc、全文）。既約18次元・通常商3次元・有限同型・選択点の全次数AS性を採用し、通常側のtheta階数検査は今回再実行しない。smooth_point()の巡回核再構成部分を用い、t3,f1、mod97でi22/75,w93,U12,s53,r69を選び、返す16×16 topを辞書式256整数として `verify_external_finite_window.py --input PATH` に入力する。標数零の係数体Q(i,w,U)は2w²+39w+27=0,U²=10+15w、s=(U−3)/2,r=w−2Uで指定する。両符号で全四層が有限、隣接6/6、対向12、接上界76、軌道下界61を得た。源の全同型分類・全AS証明の独立監査はしていない。私有関係・テンソル表は保存しない。
+
+補助検算 `verify_external_quartic_center.py --input PATH` は同じ入力で全四位置の次数1–5の経路商と896×140中心交換行列を生成する。Iと既存Hの選択点でmod97中心次元5を得た。これは標数零の中心次元の上界だけで、五つの中心の持上げやWalsh所属を認証しない。次の接続用に固定 `MODULI_QUARTER_TRANSVERSE_PARENTS.tex`（blobca54f212ddf0fba36192d56f3abfea538de0fcae）と `MODULI_QUARTER_BALANCED_BOUNDARIES.tex`（blobde0062eae07a002200726913286e3ed4dd394979）を全文確認した。前者は双対平方零二点・正比率横断親・六語非退化によるI認識であり、今回の75成分の認証には不要。C/W用の固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex` は1–150行を再読した。
 
 ## 交互移動によるCN表示と四母数AS族
 
