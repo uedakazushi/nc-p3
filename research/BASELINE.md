@@ -5,6 +5,10 @@
 `thm:central-pbw-resonant-ore-membership` は、既存の二表示全AS被覆・負64成分・行列Ore族・C=0の平坦変形・Jordan点の局所次元62を入力とする。三基準点の接階数191と全母数の対角作用を `verify_resonant_component_membership.py` が Q[a]/(a^4+1) 上で検算する。`lem:smooth-orbit-limit-component` は滑らかな軌跡の開性と連結群による成分保存から直接証明し、全点を三基準点へ運ぶことで個別残余を一括処理する。通常の開性・正則局所環の埋込次元判定を新結果とはしない。二成分の集合としての交叉とスキーム構造を区別する。2026-12-09に単独担当が証明を自己点検し、厳密計算を実行。独立監査・形式証明・新規性確定は未実施。新たなas4係数表や外部分類を仮定しない。
 
 
+## 共鳴境界同型と全最小周期の入力
+
+`prop:central-pbw-resonant-rank-one-boundary` は既存の強エタール切片比較と混合枝の同変座標をY=0へ制限し、残留トーラス・有限交換の全軌道を分類する。`thm:central-pbw-resonant-exact-period` はAの全母数で可逆なy-to-x四位置剪断と、既存C0表示・混合層の全同型を使う。`verify_resonant_rank_one_boundary.py` がQ[a]/(a^4+1)上で全作用、重み、巡回恒等式を検算する。2026-12-09に単独担当で証明を自己点検。全境界同型や大域全被覆はこの二定理の結論ではない。新規性・独立監査は未確認。
+
 ## 二後続の現行依存
 
 `free_two_residual` は原H7、全残余長さ二LCI、末端独立性から七チャートと実H5/H6被覆を直接証明する。`free_two_endomorphisms` の未知切断下降は共同タクノードの全欠損二を用い、各原空間の全Endを実窓仮定下で同定する。`free_two_monic` と `satellite_two_monic` は両型H5を全母数・全中心で排除し、末端独立性を合わせてH6二チャートへ帰着する。原一次枠の支持包含と四次rank61による下界9を、`finite_quartic_high_generator_bound` の上界8と比較する。原係数からの再実行と証明点検を行い、全R2枠の新計算や形式証明は不要として実施していない。Endの深さ・有限点を越える延長の既知入力は Stacks Project [Tag 0EBC](https://stacks.math.columbia.edu/tag/0EBC) と [Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)。2026-12-03に一次本文の仮定を再確認した。この一般深さ論自体は新結果ではなく、具体的分類結果の新規性は未確定。

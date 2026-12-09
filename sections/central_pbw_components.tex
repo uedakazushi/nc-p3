@@ -3818,6 +3818,111 @@ $\dim G=60$ なので、第一族の二母数を加えた飽和次元は $59+2=6
 \path{computations/verify_resonant_mixed_classification.py}で厳密に検算できる。
 \end{proof}
 
+\begin{proposition}[階数一二次形式を持つ共鳴境界の全同型]
+\label{prop:central-pbw-resonant-rank-one-boundary}
+表示Bの $C\ne0$, $Y=0$（従って $q=0$）の $G$ 飽和にある添字保持同型類は、
+$C=1$ における次の四つの離散類と一つのアフィン直線族で重複なく表される。
+\[
+\begin{array}{c|ccc|c}
+ &p&X&Z&\text{射影安定群の次元}\\\hline
+D_0&0&0&0&3\\
+D_1&0&1&0&2\\
+D_2&0&1&1&1\\
+P_{\rm ax}&1&0&0&2\\
+P_\mu&1&1&\mu&1\quad(\mu\in k)
+\end{array}
+\]
+ここで $P_{\rm ax}$ と族の $P_{\mu=0}$ は異なる同型類である。
+元の座標で $p\ne0$ のとき、族の母数は $\mu=C^2XZ/p^2$ である。
+$(X,Z)=(0,0)$ か否かと $p=0$ か否かも必要であり、積の値だけでは分類できない。
+全点の最小周期は1である。
+
+この層内に残る真の軌道特殊化は、推移閉包を取って次で尽きる。
+\[
+ D_2\rightsquigarrow D_1\rightsquigarrow D_0,\qquad
+ P_{\rm ax}\rightsquigarrow D_0,\qquad
+ P_{\mu=0}\rightsquigarrow P_{\rm ax},D_1,\qquad
+ P_\mu\rightsquigarrow D_1\quad(\mu\ne0).
+\]
+異なる非零 $\mu$ の間に固定軌道の特殊化はない。
+族の母数を動かす特殊化と、固定軌道の閉包は区別する。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:central-pbw-resonant-mixed-period-two}の同変座標の証明は、
+$CY$ を割る正規化より前では $2q=CY$ の全枝に適用される。
+実際、最小生成元への唯一の非線型補正は根座標の $CY$ であり、
+この境界では同変座標は正確に $(p,0,C,X,0,Z)$ である。
+従って強エタールな切片比較により全 $G$ 同型を全 $H$ 軌道で判定できる。
+$C\ne0$ が定める直線 $kt$ を保つ連結群と、外側二文字の交換を使えばよい。
+
+共通対角作用 $\operatorname{diag}(1,C,1,1)$ は
+$(C,p,X,Z)\mapsto(1,p,C^2X,Z)$ を与える。
+$C=1$ を保つ群の有効な連結作用は
+\[
+ (p,X,Z)\longmapsto(t p,t v^2X,t v^{-2}Z),\qquad t,v\in k^\times.
+\]
+実際の四位置変換は共通対角行列 $\operatorname{diag}(t^{-1},v,v^{-1},1)$ である。
+外側交換は $(p,X,Z)\mapsto(-p,-iZ,iX)$、共通剪断 $u\mapsto u+bt$ は恒等に作用する。
+これらは非線型補正 $CXH_2+CZL_y$ を含む全テンソルの恒等式である。
+
+$p=0$ なら外側の支持数 $0,1,2$ が完全不変量である。
+$p\ne0$ なら $t=p^{-1}$ により $p=1$ とし、
+外側が同時零の場合を分ける。そうでなければ交換して $X\ne0$ とでき、
+$v^2=X^{-1}$ により $(X,Z)=(1,\mu)$ を得る。
+$p=1$ に戻した交換は $(X,Z)\mapsto(iZ,-iX)$ で、積 $\mu$ を変えない。
+代数閉性により全ての必要な根を取れるので、これで必要十分性が従う。
+$C=1$ の安定群には恒等に作用する一次元剪断があり、残る二次元トーラスの
+非零座標の重み $(1,0),(1,2),(1,-2)$ の階数から表の次元を得る。
+有限交換や有限トーラス安定群は次元を増やさない。
+
+同じ座標で、$P_\mu$ の $\mu\ne0$ における軌道閉包は
+$XZ=\mu p^2$ であり、$p=0$ の境界は二つの外側座標軸である。
+$P_{\mu=0}$ は $pX\ne0,Z=0$ の軌道とその交換で、閉包は二つの座標平面となる。
+$D_2$ の閉包は $p=0$ の平面、$P_{\rm ax}$ の閉包は $p$ 軸である。
+これらから表示した特殊化を得る。
+非零階数一形式の軌道上では、形式とその直線を固定する基底を局所的に選べるので、
+この層内の閉包の比較も上の残留群に帰着する。切片比較はこの軌道閉包を保つ。
+
+最後に全係数で
+\[
+ \widetilde\rho W_B(p,0,C,X,0,Z)
+ =\operatorname{diag}(1,a,a^{-1},1)\cdot W_B(p,0,C,X,0,Z)
+\]
+である。従って全点が一周期である。
+全作用、剪断の自明性、重み階数とこの巡回恒等式は
+\path{computations/verify_resonant_rank_one_boundary.py}で検算できる。
+\end{proof}
+
+\begin{theorem}[共鳴全ファイバーの最小周期]
+\label{thm:central-pbw-resonant-exact-period}
+表示Aの全点の最小周期は1である。
+表示Bの全点について、最小周期が2であるための必要十分条件は
+\[
+ CY(2p+aCY)\ne0
+\]
+である。それ以外の全点の最小周期は1である。
+\end{theorem}
+\begin{proof}
+表示Aで $q=0$ とし、$h=\operatorname{diag}(1,a,a^{-1},1)$ と置く。
+位置 $j$ で $y\mapsto y+c_jx$ とする四位置基底変更を $g_y(c)$ と書けば、
+実テンソルの全係数で
+\[
+ \widetilde\rho W_A=g_y(c)\,h\cdot W_A,\qquad
+ c_0=c_2=\tfrac i2X(B+aAp),\quad
+ c_1=c_3=\tfrac12X(B-aAp)
+\]
+が成り立つ。各剪断は全母数で可逆なので一周期性を与える。
+全ての語で $y$ は高々一度しか現れないため、剪断の展開は線型であり、
+式\eqref{eq:central-pbw-resonant-chart-a}の四次補正まで含めて直接比較できる。
+上の検算コードは $K[p,A,B,C,X]$ 上でこの恒等式も確認する。
+表示Aの $q\ne0$ は $A=B=C=0$ で、表示Bの $C=0$ の枝に入る。
+この枝の一周期性は命題\ref{prop:central-pbw-resonant-czero-ore}にある。
+表示Bの $C\ne0,Y=0$ は前命題で扱った。
+残る $CY\ne0$ は命題\ref{prop:central-pbw-resonant-mixed-period-two}の
+$\theta=(p+aCY/2)/(CY)$ を用い、最小周期1と $\theta=0$ が同値である。
+これで全二表示を尽くす。
+\end{proof}
+
 \begin{lemma}[Ore成分の反対核に残る二つの閉条件]
 \label{lem:central-pbw-ore-opposite-kernel-incidence}
 反対切断を
