@@ -775,3 +775,123 @@ $t'\in\mu_8t\cup\mu_8/t$ を得る。
 $a^2=1$ に限り4孤立表示が加わるので記載した全ファイバー数となる。
 源の全表示が通常graded ASであることから最小周期は全点で1である。
 \end{proof}
+
+\subsection{位数四の重複固有平面の八終端と補助二スペクトル}
+固定 \path{SEMISIMPLE_FOURTH_ROOT_BINARY_PLANE_COMPLETE.tex} の行番号と
+FB1、FB2という表示名を用いる。係数表は外部入力のままとする。
+\begin{proposition}[有限八スペクトルの全四類]
+\label{prop:fourth-binary-finite-images}
+FB1の八スペクトルの全48 graded類のindexed像は、既知の
+$\mathcal C_{\rm op}^+,\mathcal C_{\rm op}^-$ の全四AS類と一致する。
+源の重複固有値を $\alpha$、第三文字の固有値を $\beta$、
+源の平方補正の有無を $\epsilon=0,1$ とすると、像は
+\[
+                          q_{\eta,\epsilon},\qquad \eta=\beta/\alpha
+\]
+である。$q_{\eta,0}$ は閉類、$q_{\eta,1}$ は開軌道の類を表す。
+この48表示に制限した忘却ファイバーは各閉類上16点、各開類上8点である。
+全点の最小周期は1で、各点が通る成分は指定した一つだけである。
+\end{proposition}
+\begin{proof}
+全許容 $\alpha,\beta,\rho,\epsilon$ について、通常自己同型
+\[
+                H=\operatorname{diag}(\alpha,1,\rho^{-1},\rho^{-2})
+\]
+で右twistする。$\rho^4=1$、$\alpha^2=-\beta^2$、
+$\epsilon\ne0$ のとき $\alpha^2=1$ なので、これは平方補正を含めて全六関係を保つ。
+その後に新文字を
+\[
+             (a',b',c',d')=(\delta a,b,c,\rho d),\qquad
+ \delta=\begin{cases}i&\epsilon=1,\ \alpha=-1,\\1&\text{その他}\end{cases}
+\]
+とする。得られる関係空間は、$\alpha=1,\beta=\eta,\rho=1$ のFB1と一致する。
+特に $\epsilon=0$ は既知の $q_\eta$ の固定六関係そのものである。
+\path{computations/verify_relation_symmetrizer.py} の円分体モードで、
+両円分共役・全四根・全許容平方補正の48比較について、自己同型性と
+twist後の六関係空間の両方向包含を確認した。
+
+規格化した平方補正を母数 $t$ とすると、六関係で母数が現れるのは一つの平方項だけである。
+その全最高テンソルは、定理\ref{thm:fourteenth-open-orbit-component}の規格化において
+正確に $W+tv$ である。
+\path{computations/verify_external_open_orbit_component.py} の追加された外部関係族比較は、
+固定六列 $(1,2,3,5,7,11)$ の小行列式が全 $t$ で $-1$ であり、
+両根 $\eta=\pm i$ について全16行がこの六関係に属する恒等式を確認する。
+既知の全直線の階数6とこの定数チャートにより、全 $t$ で正確に同じ関係空間となる。
+従って $t=1$ は同定理の開AS軌道であり、源の正規一次拡大に関する新たな
+正則性仮定を置かず、既知の全次数AS直線へ肯定的に移せる。
+既知の全二軌道分類と共役成分の相異性から、四類以外の重複はない。
+各 $\eta$ に対応する源の行と四根を数えると、閉類16、開類8となる。
+\end{proof}
+
+\begin{proposition}[純四次補正層の全Ore像]
+\label{prop:fourth-binary-pure-ore-image}
+FB2の全 $(x,y)\in(k^\times)^2$ と円分共役のindexed像は、
+命題\ref{prop:central-pbw-ore-single-face-layer}の
+\[
+          a,b\ne0,\qquad C_0=C_1=0,\qquad C_2\ne0
+\]
+の全像と一致する。特に全域が $\mathcal Q$ に属し、最小周期は1である。
+これは当該Ore表示の像との一致であり、$\mathcal Q$ 全体の被覆ではない。
+\end{proposition}
+\begin{proof}
+$i^2=-1$、$h^4=i$ を取り、源の文字順で
+\[
+                         H=\operatorname{diag}(1,i,h,h^{-1})
+\]
+とする。源の各二項関係は同次で、唯一の三項関係も全項の倍率が1なので、
+$H$ は全母数で通常自己同型である。その右twist後の文字を
+$(U,T,X,Y)=(a,b,c,d)$ とすると、正確に上記のOre表示となり、母数は
+\[
+ a_{\rm Ore}=-\frac1{xh},\qquad b_{\rm Ore}=-\frac{i}{yh},\qquad
+ C_2=-\frac h{xy},\qquad C_0=C_1=0
+\]
+である。$h^4=i$ が $YX$ の係数を $a_{\rm Ore}b_{\rm Ore}$ に一致させる。
+同じ外部関係比較を $\mathbb Q(h)(x,y)$、$h^8+1=0$ 上で行い、
+全分母と三つの階数六チャートの小行列式がLaurent単元であることを確認する。
+従って全非零 $x,y$ とその全特殊値・円分共役に適用できる。
+全次数AS性と $\mathcal Q$ への正の閉包包含は既知のOre定理による。
+
+$x,y$ を動かすと $a_{\rm Ore},b_{\rm Ore}$ は独立に任意の非零値を取る。
+このとき $C_2\ne0$ であり、$U$ の非零倍率を変える通常基底変更で
+$C_2$ を任意の非零値にできる。逆にその操作で上の値へ戻せるので、像は記載した全体である。
+\end{proof}
+
+\begin{theorem}[二重固有平面の八終端の全像還元]
+\label{thm:fourth-binary-all-terminal-images}
+固定位数4・重複度 $(2,1,1)$ の全八終端および補助二スペクトルのindexed像は
+\[
+                \Phi_{\rm CY}\ \cup\mathcal Q
+                    \ \cup\mathcal C_{\rm op}^+\ \cup\mathcal C_{\rm op}^-
+\]
+に含まれる。非半単純中山の全持上げを含む。
+高位19終端と四単純位数4を合わせ、全38終端のうち28終端を
+既知成分およびCY・位数2以下・残る位数4の像へ還元した。
+未処理は位数4の五終端、位数2の四終端、CYの一終端である。
+これらの像の被覆と、周期1点に交わらない可能性のあるAS成分の排除は別の義務である。
+\end{theorem}
+\begin{proof}
+前二命題の外に残るのは、$\nu=(i,i,1,-1)$ と円分共役において
+純 $U^4$ 成分を持たない層である。
+固定全被覆と \path{SEMISIMPLE211.tex:thm:semisimple211} の全八行の表示・反復Ore証明を確認した。
+その最高テンソルは、各語に $U$ の文字が二つ、$c,d$ がそれぞれ一つ現れる。
+係数・行列の一般性、対角化可能性はこの多重次数の主張に不要である。
+
+$h^4=i$ とし、今度は
+\[
+                   H=\operatorname{diag}(1,1,h,i/h)
+\]
+と取る。この次数の全48語は共通の倍率 $i$ を受けるので、
+$H^{\otimes4}w=iw$、従って $H$ は実際の代数の通常自己同型である。
+最高指標を含むtwist公式から
+\[
+  \nu'=i^{-1}\operatorname{diag}(i,i,1,-1)
+                   \operatorname{diag}(1,1,i,-i)=I
+\]
+となる。よってこの全層のindexed像はCY像に入る。
+最高テンソルの多重次数だけで全母数を扱っており、八行を個別に一般点へ制限していない。
+固定源の非半単純中山の持上げは、これら半単純対象の通常単冪自己同型twistで尽きる。
+通常twistは添字保持同型を保つので、これらにも新しいindexed像はない。
+FB1とFB2には追加の非自明単冪持上げがないことも固定全分類で確認した。
+以上で十参照スペクトルを覆う。このうち固定38終端表に現れるのはFB1の八スペクトルで、
+$(i,i,1,-1)$ とその共役は補助スペクトルである。終端の件数へ重複して加えない。
+\end{proof}

@@ -174,6 +174,31 @@ def certificate(data):
     assert dict(masses) == {(1, 3, 0, 0): 4, (1, 1, 0, 2): 12,
                             (1, 0, 2, 1): 12}
     assert marginal == sp.ones(4, 4)*4
+    comparison = {}
+    if 'comparison_relations' in data:
+        # An external relation family can be identified with the entire
+        # already certified line. No external rows are built into this file.
+        supplied = sp.Matrix([[sp.sympify(x, locals={'t': t}) for x in row]
+                              for row in data['comparison_relations']])
+        assert supplied.shape == (6, 16)
+        assert all(not x.has(sp.Float) and x.free_symbols <= {t} for x in supplied)
+        chart = list(dm(R).rref()[1])
+        minor = supplied[:, chart]
+        determinant = sp.factor(minor.det())
+        assert determinant != 0 and not determinant.free_symbols
+        assert all(not sp.fraction(sp.cancel(x))[1].has(t) for x in supplied)
+        def error(vector):
+            f = flatten(vector, (0, 1, 2, 3))
+            return (f-f[:, chart]*minor.inv()*supplied).applyfunc(sp.cancel)
+        base_error, line_error = error(W), error(v)
+        entry = next(j for j, value in enumerate(line_error.subs(t, 1)) if value != 0)
+        scale = sp.cancel(-base_error[entry].subs(t, 1)/line_error[entry].subs(t, 1))
+        assert scale != 0 and not scale.free_symbols
+        assert error(W+scale*t*v) == sp.zeros(16, 16)
+        comparison = {'external_relation_line_comparison': True,
+                      'external_parameter_scale': str(scale),
+                      'external_constant_chart': chart,
+                      'external_chart_determinant': str(determinant)}
     return {'coefficient_field': 'Q(i), Q(i)(t)',
             'highest_intersection_dimension': 1,
             'affine_tangent_dimension': 61,
@@ -187,6 +212,7 @@ def certificate(data):
             'support_size': len(support),
             'balanced_single_site_Gram_diagonal': [4, 4, 4, 4],
             'balanced_single_site_Gram_off_diagonal_zero': True,
+            **comparison,
             **central_reduction(R, phases),
             'limits': 'Anchor AS is a fixed external input. All-degree flatness, '
                       'closed orbit, two AS orbits and component maximality '

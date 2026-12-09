@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v130
+# 依存・一次文献・証明位置 — 2026-12-09 / v131
 
 ## 共鳴二成分所属の構造的入力
 
@@ -960,3 +960,17 @@ II487の代表にはsplit_limit.colors=[0,1,0,1]と次数2の射影テンソル�
 新しい公開 `verify_bell_exception_smoothing.py` はEのP(u)変形を全Q(i)(u)で確認する。両行列式は-(u-1)^2,-(u+1)^2、単純性判別式は2^16u^2(u-1)^4(u+1)^4。Bell座標と行列式を合わせ、generic ordinaryならEがWalshに入るという既証排除と矛盾するため、generic extraとなる。b=-(1+u)^2/(1-u)^2は非定数。mod97,i=22のSchur階数195と既知extra60所属からEの滑らかさを得る。既存の可逆split全次数AS、全二固有値Jordan、全単純曲面、Bell全同型、C65境界の全形式環を今回必要な範囲で再読した。新規性・独立監査・全原稿監査は未確定。
 
 次の固定入力 `SEMISIMPLE_FOURTH_ROOT_BINARY_PLANE_COMPLETE.tex` は全文取得、blob a4039d09f85cd237ef69e8eebd94cc2ab9f012de。十スペクトルのうちFB1の八スペクトルは全epsilon/rhoで48表示、残る二つはsemisimple211全八行とFB2全二母数、非自明単冪twistを持つ。FB1はLBSV96の正規一次拡大、FB2は三文字PBWへの斜多項式拡大をAS証明に使う。次回は正規拡大の仮定とsemisimple211の必要な依存を選択点検し、全AS・被覆を採用してから全像を研究する。四単純の全同型・全restricted fiberは完了済みなので再探索しない。
+
+## 位数4の二重固有平面八終端の全像
+
+前項の固定 `SEMISIMPLE_FOURTH_ROOT_BINARY_PLANE_COMPLETE.tex` を全文読取り、十スペクトルの全被覆、FB1全48表示、FB2全二母数、純U^4なしの全行、全非半単純持上げの範囲を採用した。追加の固定 `research/proofs/SEMISIMPLE211.tex` 1–160行、blob d41edcba665f5c1bcb705fb2c64343440a9baaf5 から、`thm:semisimple211` と全八行の行列表示、全域の可逆な反復Ore構成、全同型の必要な範囲を確認した。ファイル探索だけ現default branchを使い、数学入力は全て固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fから取得した。
+
+FB1の全48比較は既存 `verify_relation_symmetrizer.py --twist PATH` を使う。外部relationsは固定FB1、automorphismはdiag(alpha,1,rho^-1,rho^-2)、target_relationsは同じFB1のalpha=1,beta=beta/alpha,rho=1に、B=diag(delta,1,1,rho)のB tensor Bを右から掛ける。delta=iはepsilon=1かつalpha=-1だけ、他は1。cyclotomic_order=16,root_symbol=v,i=v^4、symbols/unit_parametersは空。j=0,2,3,4、両i、全rho、全許容epsilonで48件PASS。epsilon0の三チャート列は(1,2,3,5,7,11)、epsilon1は(0,1,2,3,7,11)で、全小行列式が非零定数である。
+
+FB1のepsilon族の全次数AS入力は、今回既存opposite成分のW+t*v直線へ直接同定した。公開 `verify_external_open_orbit_component.py` に任意の外部comparison_relationsを加えられるよう拡張した。固定q_iの六関係のb²+d²行へt*a²を加えた外部入力を両iで使う。既知直線の全Schur式・連続関係像・巡回式の再生成に加え、comparison_relationsが全tで正確にW+t*vの行空間となることを確認し、parameter_scale=1、定数チャート(1,2,3,5,7,11)、det=-1を得た。したがって今回の肯定的所属には外部FB1のLBSV96への新しい適用を追加仮定せず、保持する全二軌道AS直線を使える。48源表示からの変換と既知四類の非同型性により、各閉類16、各開類8のrestricted fiberを得る。
+
+FB2は外部relationsを固定全(x,y)表、automorphism=diag(1,i,v,v^-1)として同じ円分体checkerへ供給する。target_relationsは公開Ore表示のa=-1/(xv),b=-i/(yv),C0=C1=0,C2=-v/(xy)、文字順U,T,X,Yを源a,b,c,dの順とする。symbols=unit_parameters=[x,y]。全49番目の比較はQ(zeta16)(x,y)でPASS、三チャート列は(0,1,2,3,6,7)、全入力分母と全小行列式がLaurent単元である。円分体恒等式が両共役を覆う。既存の全三係数Ore成分定理からAS・Q所属を得るため、有限次数をAS検査の代用にしない。
+
+純U^4なしの層は個別係数表を再取得しなくても、全語の多重次数(2,1,1)を使って処理できる。H=diag(1,1,h,i/h),h^4=iでは全48語の最高指標がi、nu H^4/i=Iであり、全母数・全行列Jordan型に有効である。非半単純中山の持上げは固定源の通常単冪自己同型twistなので同じindexed像を持つ。全八終端の還元が完了し、計28/38終端を処理した。残るorder4五、order2四、CY一の10終端と、周期1非交叉成分の排除を区別する。次の固定SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_COMPLETE.texは全文取得済み、blob ac73ec5c62b18a7ead98484544fab523d3956704。純成分なし、純関係階数2の一方純・両旗、混合階数2の零隅・接線・割線の全被覆を読んだ。参照先の個別全域証明と全indexed像は未採用であり、次にそれらを選択取得する。
+
+計数は固定CLASSIFICATION_ATLAS.csv（blob e7936f57142f77f52b7d4fdd8619c95d42ecc6bb）全39行へ戻って確認した。二重固有平面の源ファイルは十参照スペクトルを扱うが、終端表に入るのはFB1の八つだけで、j=1とその共役は補助スペクトルである。したがって還元済みは19+1+8=28終端。未処理の位数4は二平面一つ、quarter signed hyperplaneの正反対二つ、scalar quarterの正反対二つ、計五つである。位数2四つとCY一つを加えて残り10。
