@@ -1841,7 +1841,7 @@ $\mathcal P$ に入る。ここでは中心元による商のAS性を追加条�
 それぞれ一意に定まる射影75次元AS成分
 $\mathcal C_{\rm fd},\mathcal C_{\rm fs}$ に含まれる。
 各像上にはその成分の滑らかな点がある。
-ここで二つの成分の相互の一致、および既知Walsh成分 $\mathcal W$ との一致は未決定である。
+後の定理\ref{thm:cy-cross-sources-in-walsh}により、両成分は既知Walsh成分 $\mathcal W$ に一致する。
 従って相異なる既知成分数の下界十五を増やす主張ではない。
 \end{theorem}
 \begin{proof}
@@ -2003,7 +2003,7 @@ $b_{\rm sq}$ で滑らかで、アフィン次元76、射影次元75を持ち、
 その唯一の局所成分は $\mathcal C_{\rm fd}$ である。
 従って、別の射影75次元成分の全標準AS点が五中心条件を満たし、かつ
 その成分が $b_{\rm sq}$ を含むことを証明できれば、$\mathcal C_{\rm fd}$ と一致する。
-Walsh成分がこの点を含むことは、ここではまだ主張しない。
+後の定理\ref{thm:cy-cross-sources-in-walsh}により、この点のWalshへの所属も従う。
 \end{proposition}
 \begin{proof}
 固定源の全域amalgam定理はこの点も含めてAS性を与える。
@@ -2109,7 +2109,7 @@ $R$ では(FG10)の正規正則二次列と双対のKoszul性、
 この成分は固定点 $P^+_{2,3}$ を含む全AS開を持ち、その上で五中心、
 中心四変数上の各始点の自由階数256、幾何学的に整正規な四次全中心、PI次数16を持つ。
 五中心は固定点の全形式変形へ持ち上がり、成分閉包の全標準AS点は $s_{32}=0$ を満たす。
-$\mathcal C_P,\mathcal C_{\rm fd},\mathcal C_{\rm fs},\mathcal W$ の相互同定は未決定である。
+$\mathcal C_P=\mathcal W$ かは未決定である。二つの四交差成分は後の定理でWalshと同定する。
 \end{theorem}
 \begin{proof}
 固定\path{CY_ZERO_COMMUTATORS_FOUR_SIMPLE_FULL_SHARED_ALL_REGULAR.tex}は
@@ -2163,4 +2163,62 @@ $Z_{\rm ce},Z_{\rm iso}$ は既出の $\mathcal P$ 包含による。
 零交換子六源のうち五源を上の二定理で、残る $P$ を前定理で処理する。
 四交差二源は定理\ref{thm:cy-cross-source-unique-components}による。
 各包含は通常源の全標準AS境界まで成立しているので、基点衝突や特殊群の再列挙を必要としない。
+\end{proof}
+
+\begin{theorem}[四交差二源の全AS像のWalshへの合流]
+\label{thm:cy-cross-sources-in-walsh}
+二つの四交差通過成分は
+\[
+                  \mathcal C_{\rm fd}=\mathcal C_{\rm fs}=\mathcal W
+\]
+である。従って通常源 $Z_{\rm fd},Z_{\rm fs}$ の全標準AS境界もWalshに含まれる。
+共有平方境界の点 $b_{\rm sq}$ の五中心局所枝もWalshの局所枝である。
+有限射影graded群を持つCY十四源のうち十三源の全AS像が
+$\mathcal N\cup\mathcal P\cup\mathcal B\cup\mathcal W$ に入り、
+残る $P$ 源は一意な $\mathcal C_P$ に入る。$\mathcal C_P=\mathcal W$ かは未決定である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:cy-cross-source-unique-components}の二固定点を用いる。
+奇位置1,3へ $D=\operatorname{diag}(1,1,-1,-1)$ を作用させると、
+最高テンソルは正二周期となり、$M-M^\Gamma=-\epsilon/4$ をそれぞれ
+$\mathbb Q$、$\mathbb Q(i)$ 上で満たす。
+両点は既に全軌跡の滑らかな76次元点で、
+定理\ref{thm:cy-cross-components-central-open}の全AS開を持つ。
+
+\path{verify_external_positive_two_frame.py} は素数97、$i\mapsto22$ で次を検算する。
+$M|_{\operatorname{Sym}^2}$ の階数は3、対称対角ブロックの階数は2である。
+三つの対角二次式は全四射影層で有限で、全Jacobi最大小行列との共通零点を持たず、
+被約八点完全交叉である。四座標点と全座標非零の一点を含むので射影枠がある。
+$Z_{\rm fd}$ では八点全てが六関係による点対応の単純点である。
+$Z_{\rm fs}$ では非単純な固定点は四座標点に限られる。
+後者については剰余体の長さをそのまま用いず、$\mathbb Q(i)$ 上で
+各座標点の六変数局所座標の関係を取り、
+\[
+              \dim A/\mathfrak m^3=\dim A/\mathfrak m^4=3
+\]
+を正確に計算する。局所Nakayamaにより $\mathfrak m^3=0$、従って局所長は正確に3である。
+残る四固定点は単純である。両源で奇数長補題が全八点に適用できる。
+
+正二周期136係数の接核は40次元、整列101係数の接核は25次元である。
+全接次元76は標数零で既知なので、二回転の正負固有空間への分解と単元小行列から
+これらも標数零の値である。前命題により整列表示は滑らかとなる。
+同検証器は剰余体上で選んだSchur微分の25次元核基底の第 $j$ ベクトルへ係数 $j+1$ を付ける。
+得た自由座標の剰余値を整数へ持ち上げて一次式とし、同じ76次単元小行列で16次までの係数を求める。
+各次数で全200 Schur方程式の整合性を確認する。
+
+Laurent計算は打切り誤差の次数を加減乗除ごとに追跡する。
+対称三次小行列の行番号は両点とも $(1,2,3)$ で、行列式の付値は1である。
+回収した $q$ の行列式の付値は2、$Y$ の四列 $(0,1,2,3)$ を
+$a_0=(1,1,1,1)$ で評価した行列式の付値は順に $-2,0$ となる。
+$a_1=(2,3,5,7)$ の評価を用い、$C=B(a_0)^{-1}B(a_1)$ とすると
+\[
+       \det\bigl(\operatorname{tr}(C^{r+s})\bigr)_{0\le r,s\le3}
+\]
+の付値は両方とも0で、これは四固有値の判別式である。
+最後の既知精度はそれぞれ $O(t^{12})$、$O(t^{10})$ であり、非零先頭係数は打切り誤差と区別される。
+対称性、外積恒等式、$Y^\Gamma=Y$ も既知精度まで照合する。
+
+前命題から両固定点はWalshに入る。全軌跡での通過成分の一意性により二成分はWalshと一致する。
+既証の通常源全AS閉包の包含と共有平方境界の所属を移せば、残りの結論を得る。
+この証明は二源の通常像閉包が一致することや、境界の全gradedファイバーの分類を主張しない。
 \end{proof}
