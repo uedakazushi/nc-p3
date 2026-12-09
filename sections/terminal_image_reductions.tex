@@ -1764,3 +1764,140 @@ $\overline{\mathcal B}$ に含まれる。
 源閉包の全標準AS境界にも包含が延びる。
 全域の被覆はこの既約性と閉性から得るのであり、有限標本で全母数のAS性を推定していない。
 \end{proof}
+
+\subsection{CY一交換子の中央twistと対向対称化}
+\begin{theorem}[等方片外側源の全AS像]
+\label{thm:cy-isotropic-central-image}
+固定as4の通常成分 $Z_{\rm iso}$ の全標準AS点のindexed像は
+中央67次元成分 $\mathcal P$ に含まれる。
+この包含は等方九表示、他の対称射影からの境界、および源閉包内の全AS境界を含む。
+\end{theorem}
+\begin{proof}
+固定\path{CY_ONE_COMMUTATOR_DOUBLE_SPLIT_ISOTROPIC.tex}の表示(DI1)で
+$H_n(A,B,C)$ を取り、$s\ne0,\pm1/4$ とする。
+この全四母数域でのPBW・CY・AS性と、通常飽和閉包が $Z_{\rm iso}$ に等しいことは、
+同ファイルの全正則定理および固定\path{MODULI_CY_EXTERNAL_AND_DIAGONAL.tex}の
+\path{thm:moduli-cy-single-external}による。
+
+源の文字を $(a,b,c,d)$ とすると、$u=a+b$ は
+\[
+ ua=au,\qquad ub=bu,\qquad uc=-cu,\qquad ud=-du
+\]
+を満たす。$H=\operatorname{diag}(1,1,-1,-1)$ は関係を保ち、
+最高テンソル $w$ に対して $H^{\otimes4}w=w$ である。
+従って $H$ による通常右twistでは $u$ が中心元となる。
+最高指標は1かつ $H^4=I$ なので、twistの中山は依然として $I$ である。
+このtwistはindexed対象を保ち、全次数のKoszul左右AS性も保つ。
+
+上の恒等式は\path{computations/verify_external_central_twist.py}で
+$\mathbb Q(i)(s,A,B,C)$ 上に検算できる。
+外部最高テンソルの反巡回性、指標1、変換後の反巡回性、
+変換後の関係六平面への $u\wedge V$ の包含を全係数で検査する。
+この計算は有理関数体の恒等式であり、有限次数からAS性を推測するものではない。
+
+非零中心一次式を持つCY標準AS代数は、固定の中心ポテンシャル源に属する。
+系\ref{cor:cy-two-source-closures-image}の $Z_{\rm ce}$ の結論から、twist後の対象は
+$\mathcal P$ に入る。ここでは中心元による商のAS性を追加条件にしていない。
+従って $Z_{\rm iso}$ の稠密な表示像は $\mathcal P$ に含まれる。
+同系の最高核直線の正則射による閉包の議論を適用すれば、
+源閉包の全標準AS点への包含が従う。
+\end{proof}
+
+\begin{theorem}[零体積対角源の全AS像]
+\label{thm:cy-diagonal-reversible-image}
+固定as4の通常成分 $Z_{\rm dd}$ の全標準AS点のindexed像は
+反転74次元成分 $\mathcal B$ に含まれる。
+従って対角族(DD1)の全許容値、一交差の孤立類(DC1)、
+両外側非零の孤立類(DE2)、および全AS境界を同じ成分が含む。
+\end{theorem}
+\begin{proof}
+固定\path{CY_ONE_COMMUTATOR_DOUBLE_SPLIT_DIAGONAL_NONISOTROPIC.tex}の(DD1)を使う。
+係数環は $\mathbb Q(i)[s,s^{-1},(4s-i)^{-1}]$ であり、
+十イデアルのKoszul filtrationが全許容点のAS性を与える。
+源の最高テンソル $w(s)$ に対して、一定行列
+\[
+ E=\operatorname{diag}(1,-1,-1,1),\qquad
+ b(s)=(I\otimes I\otimes E\otimes E)w(s)
+\]
+を取ると、全係数で
+\[
+             P_{02}b(s)=b(s)=P_{13}b(s)
+\]
+となる。\path{computations/verify_external_opposite_symmetry.py}は、
+全256係数のこの恒等式、分母の所在、非零な一定係数、関数体上の切断階数 $(6,6,8)$ を確認する。
+特殊点の階数と全次数AS性は固定の全域定理から取るので、一般階数から特殊階数を推測しない。
+
+これは四位置の可逆な基底変更による両対称表示である。
+定理\ref{thm:all-bisymmetric-as-closure}により全表示像が $\mathcal B$ に入る。
+固定\path{MODULI_CY_DOUBLE_SPLIT_REMAINDER.tex}は(DC1),(DE2)も $Z_{\rm dd}$ に含める。
+最後に最高核直線の正則射と閉性を使えば、全AS境界への包含が従う。
+この証明には有限点対応の仮定や接次元の下界を使わない。
+\end{proof}
+
+\subsection{CY四交差二源の一意な通過成分とgradedファイバー}
+\begin{theorem}[二つの四交差源を含む七十五次元成分]
+\label{thm:cy-cross-source-unique-components}
+固定as4の通常成分 $Z_{\rm fd},Z_{\rm fs}$ の全標準AS点のindexed像は、
+それぞれ一意に定まる射影75次元AS成分
+$\mathcal C_{\rm fd},\mathcal C_{\rm fs}$ に含まれる。
+各像上にはその成分の滑らかな点がある。
+ここで二つの成分の相互の一致、および既知Walsh成分 $\mathcal W$ との一致は未決定である。
+従って相異なる既知成分数の下界十五を増やす主張ではない。
+\end{theorem}
+\begin{proof}
+源の既約性と全通常像は固定\path{MODULI_CY_SMALL_COMMUTATORS.tex}の
+\path{prop:moduli-cy-full-cross-component}と
+\path{thm:moduli-cy-double-split-cross-support}を用いる。
+分解型(FDC3)では $(p,m,z,v)=(2,1,2,3)$、非分解型(FSC2)では $(r,W)=(3,4)$ を選ぶ。
+前者の全正則性因子(FRE4)は非零で、固定の正則域拡大命題のKoszul filtrationを適用できる。
+後者は固定の非分解四交差全正則定理の $r\ne0,1$ に属し、十四イデアルのfiltrationが適用できる。
+
+それぞれ $\mathbb Q$、$\mathbb Q(i)$ 上で六関係の全480最高交叉式を解くと、核は一次元である。
+97上、後者では $i=22$ として、両点で
+\[
+ (\operatorname{rk}_{01},\operatorname{rk}_{12},\operatorname{rk}_{02})=(6,6,14),\qquad
+ \operatorname{rk}O=61,\qquad\operatorname{rk}L=180
+\]
+を得る。$O$ は四位置作用の微分、$L$ は二隣接階数6条件の全Schur微分である。
+全十五個の点評価最大小行列式を四射影層で調べると、
+Groebner基底の次数は順に
+\[
+\begin{array}{c|cccc}
+ &x_0=1&x_0=0,x_1=1&x_0=x_1=0,x_2=1&[0:0:0:1]\\\hline
+ \mathrm{FDC3}&(14,14,14,15)&(1,1)&(2)&\text{一点}\\
+ \mathrm{FSC2}&(10,10,11)&(1,1)&(1)&\text{一点}
+\end{array}
+\]
+で、全層が零次元である。公開の外部入力検証器
+\path{computations/verify_external_finite_window.py}がこの検査を再現する。
+被約性や長さはこの表からは主張しない。
+
+指定素点で両隣接切断の単元六次小行列を選べるため、
+Schur微分階数180と対向階数14は標数零へ下界として持ち上がる。
+射影点スキームの固有性から有限台も持ち上がり、graded表示とAS辺の一点性により四辺全てが有限である。
+命題\ref{prop:finite-window-smooth-seventy-five}が両点に適用でき、
+滑らかさと射影75次元成分の一意性が従う。
+各源の四位置飽和像閉包は既約でこの点を通るので、一意な成分に含まれる。
+最高核直線の正則射による既出の議論で全標準AS境界にも延長する。
+\end{proof}
+
+\begin{corollary}[四交差像の次元と一般の全gradedファイバー]
+\label{cor:cy-cross-generic-graded-fibers}
+前定理の二源の四位置飽和像閉包の次元はそれぞれ64と62である。
+それぞれの一般indexed点の全gradedファイバーは、元の通常表示の一同型類だけからなる。
+全表示点の最小周期は1である。
+二つの像閉包は次元が異なるが、このことから周囲成分の相違は従わない。
+\end{corollary}
+\begin{proof}
+両点のアフィン軌道階数61は、四位置作用の最大値である。
+従って射影四窓群の有限性は各源の非空開で成立する。
+固定源の全群定理により、一般graded自己同型群は両方とも次数倍率の $\mathbb G_m$ だけである。
+系\ref{cor:scalar-aut-unique-graded-fiber}から、
+この二つの条件が同時に成り立つ開部分では、CY以外の表示も含む全gradedファイバーが一類になる。
+
+源の通常同型母数はそれぞれ四と二で、残る同一視は有限である。
+四位置射影軌道の次元60を加え、有限ファイバーの次元定理を使うと像次元は64と62となる。
+通常関係成分の次元19と17をそのままindexed成分の次元としたものではない。
+元からgraded表示を持つため最小周期は1であり、
+周囲成分の一般点の最小周期や境界の全ファイバーを決定したわけではない。
+\end{proof}

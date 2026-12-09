@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v138
+# 依存・一次文献・証明位置 — 2026-12-09 / v139
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1117,4 +1117,30 @@ c>=3全像はB74・P67・S23に入り、非等方Zcy3と中央Zceの全AS境界�
 
 SRQ1へkappa=3,z=5,h=±i/4,ell=m=0を入れ、Q(i)上の全480最高交叉核から最高テンソルを再構成する。核1、i=22/75 modulo97で両方の隣接6/6・対向8・軌道61・Schur階数181（接上界75）を得る。verify_external_finite_window.pyへprime97と256剰余係数を外部入力すると、射影四層は基底次数(1,3,1),(3,4),(2),一点で全て有限。有限台と接上界75から既存命題が一意の滑らかなB74点を認証し、二源の全AS境界も同じBへ入る。非被約性・点数を推測しない。二つのsource成分を二つのtarget成分として数えず、全forgetful fiberは未決定のまま維持する。
 
-次のZfd入力は固定code/verify_moduli_cy_full_cross_component.py（blob78645e5f7cff04342c9a4cf074c93a66c34a1ac4）1–115行。coefficients(p,m,z,v)と点(2,1,2,3)、全FRE因子の生成を確認した。直接構成鎖code/verify_cy_one_commutator_double_split_cross_triple_reduction.py（blobce8cb506f474608fa39c84396de868bd6428ff0d、全文50行）、external_both.py（blob87d527f282c8a3ff1501c83bea75394da5680b7f、全文）、segre_two_squares_external.py（blob91c8f23ac6402e67ce82c4efc2d0a87d85364117、1–100行）、rankfour_projections.py（blob883a4559c74bbf4693bc65e2580aa239eda79aa1、全文）を取得した。後三者の共通prefixはverify_cy_one_commutator_である。A,C,J,B,U,Kの構成を確認済み、次はFDC3の全AS入力を確認する。FDC3全AS証明も必要範囲を確認してからtarget認証に進む。h=0共有平方の18次元源は既にZfd内なので独立に再分類しない。有限群十四CY源のうち四源を処理済みで、残る十源と正次元群c0/1が次手。c0入口MODULI_CY_COLLIDING_POINTS.texは発見済み・未取得。Pym六成分の近傍定理を全CY被覆と仮定しない。
+## CY一交換子の中央・反転接続と四交差の通過成分
+
+固定MODULI_CY_EXTERNAL_AND_DIAGONAL.tex（blob9d1e6f0615f860853cf22d0a0439247739d753af）とMODULI_CY_DOUBLE_SPLIT_REMAINDER.tex（blob467023589563fb2a21ac1ba8b02cebb2557ab332）は全文確認。Zisoの全九表と他射影の外側境界、ZddのDC1/DE2境界を採用する。前出MODULI_CY_SMALL_COMMUTATORSのZfd/Zfsも全AS閉包を対象とし、一般点だけで終えない。
+
+直接AS入力はCY_ONE_COMMUTATOR_DOUBLE_SPLIT_ISOTROPIC.tex（blob53d0e9f011d1d081d5b055f4366078dd4483b01a、1–115行、PBWと全許容域）、CY_ONE_COMMUTATOR_DOUBLE_SPLIT_DIAGONAL_NONISOTROPIC.tex（blob503c38f37bad8d61c8c71b6577ab7c15b393e59b、全文、DD6の十イデアル）、CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_DECOMPOSABLE_REGULAR_EXTENSION.tex（blobb0b0c4b80d33e74639f24cda519418a6499732ee、全文）、同OPEN_REGULAR.tex（blob1dc2beebb7cca85dcd976ca80334cdf952146847、全文）、CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_NONDECOMPOSABLE_REGULAR.tex（bloba888bbaea62841b553d28e2993b58699ec8202f9、全文、FNRの十四イデアル）である。分解四交差のFRE4と非分解のr!=0,1は全次数Koszul filtrationの条件であり、有限Hilbert検査で代用しない。
+
+外部構成コードはcode/verify_moduli_cy_full_cross_component.py（blob78645e5f7cff04342c9a4cf074c93a66c34a1ac4、1–115行）、verify_moduli_cy_external_components.py（blob32d9a65f0d7453560cb8e47184baf34e28c3a88b、全文）、verify_moduli_cy_cross_support.py（blob62a6d4f1cd9f6082ec9eaf75135bc5dfbec329a0、1–86行）を確認した。以下の共通prefixはcode/verify_cy_one_commutator_である。
+
+| suffix | blob | 読取範囲 |
+| --- | --- | --- |
+| double_split_cross_triple_reduction.py | ce8cb506f474608fa39c84396de868bd6428ff0d | 全文50行 |
+| double_split_external_both.py | 87d527f282c8a3ff1501c83bea75394da5680b7f | 全文 |
+| segre_two_squares_external.py | 91c8f23ac6402e67ce82c4efc2d0a87d85364117 | 1–100行 |
+| rankfour_projections.py | 883a4559c74bbf4693bc65e2580aa239eda79aa1 | 全文 |
+| double_split_full_symmetric_candidates.py | 7b1ca8a25a6ddc3a8772051e0f17574c3f6d5efe | 1–65行 |
+| double_split_isotropic.py | bd00bf1e124ca4f214083134977a52ba459a837f | 1–80行 |
+| double_split_diagonal_nonisotropic.py | 7b19d5177d2924f4ad3a8e1318b542cfbb916ea7 | 1–78行 |
+
+tensor_quadの対称化係数はcode/verify_cy_three_commutators_reduction.py（blob1b5c665f70a8ba4cfbe7daf4068a82f6ab87aead、1–45行）、Kと巡回規約はverify_scalar_large_commutators.py（blob2bea232dd16d7521b35b4ec248aad98878ba152f、1–48行）で確認した。これらの係数表・証明本文・最高テンソルは本repoへ保存しない。
+
+再現：DI1のHn(s,A,B,C)を外部構成し、verify_external_central_twist.pyへtensor、parameters=[s,A,B,C]、twist_diagonal=[1,1,-1,-1]、central_vector=[1,1,0,0]を渡す。Q(i)(s,A,B,C)で反巡回性、最高指標1、変換後CY、中心三関係包含がPASS。これは稠密開の有理恒等式の検算であり、全AS境界は最高核正則射とPの閉性から別に証明する。商AS性を追加仮定にしない。
+
+DD1の最高テンソルはverify_external_opposite_symmetry.pyへparameters=[s]、cyclotomic_order=4、root_symbol=z、opposite_diagonal=[1,-1,-1,1]、nakayama_exponents=[0,0,0,0]、unit_polynomials=[s,4*s-z]として外部入力する。全256係数の両対向対称化、一定非零係数、分母所在、一般階数6/6/8がPASS。全特殊値のAS性は固定DD定理、全境界は正則最高核射から得る。試験点s=2の接上界77だけでは有限点強制命題を使えず、直接対称化が必要だった。
+
+FDC3の点(p,m,z,v)=(2,1,2,3)でFRE4十一因子は順に3/2,1/2,-63/64,-15/64,2,6219/2048,-8289/2048,207/64,16785/64,13333023/128,11866095/128。FSC2は(r,W)=(3,4)。最高480交叉核を各々Q、Q(i)で独立に再構成して核1と外部巡回トップとの一致を確認する。prime97、FSC2ではi=22へ還元した256係数をverify_external_finite_window.pyへ渡す。両点の隣接6/6、対向14、軌道61、Schur180。射影四層の基底次数はFDC3が(14,14,14,15),(1,1),(2),一点、FSC2が(10,10,11),(1,1),(1),一点。後者の共役i=75でも線型階数だけ確認した。有限点と接上界76から各源を含む一意な75次元成分を得るが、その相互同定・Walshとの一致は未決定で、十五成分の数は増やさない。
+
+両点のverify_external_quartic_center.pyによるmod97の全四位置・次数1–5商は標準、896x140中心行列階数135、中心次元5だった。これは標数零の上界だけで、中心の持上げ・PI性・成分所属を証明しない。一般graded群はスカラーだけで、有限四窓群の非空開では全gradedファイバーが一類となる。そのため一般点の別graded表示を探す方法は繰り返さない。次は正確な中心と実変形を使い、FDC3の共有平方h=0境界、FSC2の三交差・対角境界から量子局所枝へ接続する方法を検討する。c0入口MODULI_CY_COLLIDING_POINTS.texは未取得。有限群十四CY源の六源は既知成分へ接続済み、残る八源と正次元群c0/1は未被覆である。
