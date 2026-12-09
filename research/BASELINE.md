@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v145
+# 依存・一次文献・証明位置 — 2026-12-09 / v146
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1215,3 +1215,27 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 再現はverify_relation_symmetrizer.py --twist PATH。内部半単純ではsymbols=(h,F0,F1,F2)、恒等automorphism、I1の六行と本文指定の行列Ore六行を入力する。語順はaa,ab,...,dd、三つのminor_columnsは全て[4,8,12,9,13,14]。源小行列は-(4h-1)^3(4h+1)^3/128、目標は1で、fの係数を反転しない。平方横断四型では本文のJを入れ、twist後の六行をverify_external_relation_families.py --contraction-onlyに重み[0,-1,0,-2]で渡す。全四入力が同じ定数交換子極限となる。
 
 等方全三型の中央ポテンシャル比較はk,s0,s4を記号として行い、非等方C,D,Eも本文のHまたは恒等行列と公開Oreの目標六行を使う。源・移動・目標の小行列は本文に記した単元であり、分母は許容域でのみ反転する。公開verify_ore_component_limits.pyのmatrix_ore_contractionsは第一合流のFを任意のF0*a^2+F1*a*b+F2*b^2へ拡張し、全係数体で四曖昧性と六基底変更恒等式を検証する。Eはr=-1,kappa=-i/2,F=iabで入り、混合項を平方項だけで置き換えていない。私有六関係・係数表・JSONは本repoへ転記しない。源の全分類の独立監査、全CY被覆、源境界を通る全成分の排除は未完。
+
+## CY一交換子の全被覆とDXの孤立split認識
+
+固定commitは57f6b7e615d4b97135d688f11752f98841d9eb6f。以下はresearch/proofs/下の.tex。源分類・全AS定理・閉包包含を採用する。一般群が有限な部分の定理の結論だけで正次元群部分まで被覆したとはしない。
+
+| ファイル | blob | 確認範囲と用途 |
+|---|---|---|
+| CY_ONE_COMMUTATOR_DOUBLE_SPLIT_NONISOTROPIC | ed71ccf6828549314ee9a7d7eb794d2979786144 | 全文。DN1全三型、DN2/DN5、全許容域 |
+| CY_ONE_COMMUTATOR_SQUARE_SPLIT_NONISOTROPIC | 0cd9152fc61c971ba01e5c2b9ce67d05f5fd12bb | 全文。SN1全四型、SN2/SN5、全共鳴除外 |
+| CY_ONE_COMMUTATOR_DOUBLE_SPLIT_DIAGONAL_EXCEPTIONAL_VOLUME | c23892348e4659ccd6896585c205e933a3ac86ce | 全文。DX1、Q(sqrt(-3))最高形式、全ASと全群 |
+| MODULI_CY_EXTERNAL_AND_DIAGONAL | 9d1e6f0615f860853cf22d0a0439247739d753af | 全文。全純外側のDN/Ziso閉包変形、DX通常twist成分 |
+| MODULI_CY_DOUBLE_SPLIT_REMAINDER | 467023589563fb2a21ac1ba8b02cebb2557ab332 | 全文。二重分裂射影全域の六通常閉包 |
+| MODULI_CY_FINITE_COMPLETE | 78c025e997f8cbee8fd1d1d7823918a6147f3c39 | 全文中の二平方・平方分裂の全枝、SN等方九表のZiso変形、交差五族のZfd包含 |
+| CY_ONE_COMMUTATOR_RANKFOUR_PROJECTIONS | a1b57ec4047c4b046f549ba01e9466ef0c97e208 | 全文。十六射影と階数四関係の全空間 |
+| CY_ONE_COMMUTATOR_SHARED_TWO_SQUARES_COMPLETE | 7d47a283101ce8d70dc0f03c5efa2df0c8d49843 | 160–末尾を再確認。rankfour-completeの全16射影の対応 |
+| FIVE_QUADRICS_RANKFIVE_UNIQUE | cb25641f3afac610801ea98e8edb09c47f1e7af5 | 全文。階数五関係の一意性 |
+| FIVE_QUADRICS_RANKFIVE_CONIC_CLASSIFICATION | 0e6c79b9b8d99bcc0b495d857e151c26b2f0449b | 全文。全射影の円錐曲線型帰着とrankfive-excluded |
+| CY_ONE_COMMUTATOR_CONIC_BASE_EXCLUSION | 867352464a52a969f781f867ca32cf62d0705d98 | 全文。全十五混合係数と体積係数の排除 |
+
+新しい比較は公開模型への包含である。DN2/SN2の六行を語順aa,ab,...,ddで外部JSONへ入れ、symbols=(p,q,r,s)、恒等automorphismと、本文のsigma=M・二次補正で作る公開行列Ore六行を使う。全行チャートは列[4,8,12,9,13,14]。verify_relation_symmetrizer.py --twist PATHで全関数体の恒等式と小行列式を検査した。分母と小行列式はs,kappa-s,kappa+sだけに依存し、全許容点を覆う。私有源の表は保存しない。
+
+DXは出典DX1の係数を同出典DE1と既読のrankfour-projectionsの埋込み行列へ入れ、256最高係数を外部JSONのtensorへ語順辞書式で格納する。verify_external_split_isolated.py PATHはQ(sqrt(-3))へ全係数を厳密変換し、分解[0,3]/[1,2]の全重み、全四色階数、一文字階数、純因子行列式、二交代切断の可逆性、72 M^dagger Mの特性多項式を検査する。判別式-2^20*3^3、e3^2-e1^2*e4=2^10*sqrt(-3)は両共役で非零。比較先のBell曲面・直線を構造的に排除し、既存の全分類から孤立類を同定する。有限体接次元だけから成分同一性を結論しない。全gradedファイバーは既存の孤立split全根定理を移して得る。
+
+rank5除外の直接依存を本文で確認したが、外部計算器の全再実行や独立監査は未実施。新しい被覆は全CY一交換子と各源の全AS境界に限る。零交換子の正次元群、全CY終端、全AS成分被覆、全点の成分所属条件と交叉は残る。具体的新規性の網羅確認も未実施。

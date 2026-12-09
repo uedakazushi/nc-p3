@@ -2247,6 +2247,160 @@ $b_{\rm sq}$ で滑らかで、アフィン次元76、射影次元75を持ち、
 最後の同定判定はこの局所一意性と既約成分の次元から従う。
 \end{proof}
 
+\subsection{外側Ore表示・孤立split表示とCY一交換子全域の被覆}
+\begin{proposition}[非等方外側二射影の行列Ore表示]
+\label{prop:cy-external-matrix-ore-image}
+固定as4の(DN1)全三族と(SN1)全四族、および各通常源閉包の全標準AS点の
+indexed像はOre62次元成分 $\mathcal Q$ に含まれる。
+Jordan型、零補助係数、自己同型群が増大する全許容値を含む。
+\end{proposition}
+\begin{proof}
+固定の\path{CY_ONE_COMMUTATOR_DOUBLE_SPLIT_NONISOTROPIC.tex}の(DN5)と
+\path{CY_ONE_COMMUTATOR_SQUARE_SPLIT_NONISOTROPIC.tex}の(SN5)を用いる。
+両方で $s\ne0$, $\kappa\ne\pm s$ であり、交差作用行列 $M$ は
+$\det M=(\kappa+s)/(\kappa-s)$ を満たす。
+命題\ref{prop:central-pbw-matrix-ore-family}の模型に対し
+\[
+ U=\langle a,b\rangle,\quad x=c,\quad y=d,\quad \sigma=M,
+ \qquad
+ f=\begin{cases}
+  2sab/(\kappa-s)&\text{DN},\\
+  2sa^2/(\kappa-s)&\text{SN}
+ \end{cases}
+\]
+と取れば、通常の六関係空間自体が一致する。twistは不要である。
+同命題は任意の可逆 $M$ と任意の二次式 $f$ を扱うので、対角化や一般母数への制限はない。
+
+\path{verify_relation_symmetrizer.py --twist PATH}で、固定源の(DN2),(SN2)と
+この公開Ore表示を $\mathbb Q(p,q,r,s)$ 上で直接比較する。
+恒等自己同型を用い、全三つの行チャートは列 $(ba,ca,da,cb,db,dc)$ とする。
+源と移動後の小行列式は $(\kappa-s)^2(\kappa+s)/(2s)$、目標は $-1$ である。
+従って全許容域で単元であり、比較に追加の除外値はない。
+各源閉包への包含は最高核直線の正則射と $\mathcal Q$ の閉性により
+全標準AS境界へ延長される。
+\end{proof}
+
+\begin{theorem}[例外対角CY表示と孤立split成分の同一性]
+\label{thm:cy-dx-isolated-split-image}
+固定as4の例外対角表示(DX1)は、添字保持同型の下で
+定理\ref{thm:isolated-split-component}の孤立split窓に等しい。
+その通常twist成分 $Z_{\rm dx}$ の全標準AS点も同じ一類に写る。
+従ってこの源の全AS像は既知の射影59次元成分 $\mathcal I_{\rm sp}$ に入り、
+最小周期は1である。
+
+(DX1)を基準代数 $A_*$ とし、出典の生成元順 $(a,b,c,d)$ で
+\[
+             A_t=A_*^{\operatorname{diag}(1,t,t,1)},\qquad t\in k^\times
+\]
+とすると、これが当該indexed類の全gradedファイバーである。
+$A_t\simeq_{\rm gr}A_{t'}$ の必要十分条件は $t=t'$、全 $t$ でのgraded自己同型群は
+$\{\operatorname{diag}(u,v,v,u):uv\ne0\}\simeq\mathbb G_m^2$ である。
+\end{theorem}
+\begin{proof}
+出典\path{CY_ONE_COMMUTATOR_DOUBLE_SPLIT_DIAGONAL_EXCEPTIONAL_VOLUME.tex}の
+(DX1)を $\beta^2=-3$ 上で取り、その最高テンソルを $w$ とする。
+四位置で $X=\langle a,d\rangle$, $Y=\langle b,c\rangle$ と分解する。
+\path{verify_external_split_isolated.py}へこの外部入力を渡すと、
+全体重み2、四隣接切断の色階数 $(1,4,1)$、四つの一文字階数4、
+純二対ブロック四つの階数1と両因子の可逆性を正確に検算できる。
+従って定理\ref{thm:split-inverse-regularity}の可逆部に属する。
+
+交代成分 $P=w|_{XYXY}$ の二切断行列を $M,N$ とする。
+行・列の二進辞書順で、行列式形式のGram行列 $J$ は
+$J_{03}=J_{30}=1$, $J_{12}=J_{21}=-1$、他は零とする。
+出典の最高テンソル規格化で
+\[
+ \det M=\frac{-1+\beta}{2592},\qquad
+ \det N=\frac{-1-\beta}{2592}
+\]
+となる。$C=72JM^{\mathsf t}JM$ の特性多項式と二不変量は
+\[
+ \begin{split}
+ \chi_C(u)&=u^4-8u^3+12(1-\beta)u^2+16(1+\beta)u-8(1+\beta),\\
+ \operatorname{disc}\chi_C&=-2^{20}3^3,\qquad
+ e_3^2-e_1^2e_4=2^{10}\beta.
+ \end{split}
+\]
+両方が非零なので系\ref{cor:split-isolated-spectral-test}が適用される。
+係数共役にも同じ結論が成立し、数値近似や有限体からのスペクトル推測は使わない。
+これで孤立split類との同一性が従う。
+
+固定\path{MODULI_CY_EXTERNAL_AND_DIAGONAL.tex}は $Z_{\rm dx}$ の稠密像を
+上の全通常twistで与える。twistはindexed類を保つので、その像は同じ軌道に入る。
+最高核直線の正則射により全標準AS境界も軌道閉包に入る。
+定理\ref{thm:isolated-split-component}と全AS半安定性から、
+この閉包内の標準AS点は元の軌道だけである。
+
+(DX1)の通常一移動は指定した二平面分解を保つ。
+従って定理\ref{thm:isolated-split-graded-fiber}をこの一移動を基準として適用できる。
+その全根の尽くしと全安定群の計算から、上の全gradedファイバーと同型条件が従う。
+分解の交換によって $t$ と $t^{-1}$ を同一視しない。
+\end{proof}
+
+\begin{theorem}[CY一交換子全域の九既知成分による被覆]
+\label{thm:cy-one-commutator-full-component-cover}
+通常CY表示 $A=T(V)/(R)$ を持ち、$\dim(R\cap\bigwedge^2V)=1$ である
+全標準AS対象のindexed像は
+\[
+ \mathcal L\cup\mathcal Q\cup\mathcal N\cup\mathcal P
+ \cup S(2,3)\cup E(3)\cup\mathcal B\cup\mathcal W\cup\mathcal I_{\rm sp}
+\]
+に含まれる。各通常源の関係閉包の全標準AS境界にも同じ包含が成立する。
+ここで $\mathcal I_{\rm sp}$ は前定理の既知59次元成分であり、新たな成分を数えていない。
+通常表示を持つ各点の最小周期は1である。
+この被覆は各点の成分所属の必要十分条件、全成分交叉、全CY像または全AS像の被覆を意味しない。
+\end{theorem}
+\begin{proof}[射影の尽くし]
+CY最高テンソルの対称隣接切断を $S\oplus K$、
+$S=\operatorname{Sym}^2V$, $K=\bigwedge^2V$ でブロック表示する。
+その像は六次元の関係空間 $R$、$S$ への射影 $U$ は五次元である。
+$SS$ブロックの階数を $r$ とすると、$SS$を消した後、混合ブロックは
+階数 $5-r$ を持ち、全切断階数は少なくとも $r+2(5-r)$ となる。
+従って $4\le r\le5$ である。
+固定\path{FIVE_QUADRICS_RANKFIVE_CONIC_CLASSIFICATION.tex}の
+\path{cor:cy-one-commutator-rankfive-excluded}は $r=5$ を排除する。
+その直接入力は五二次式の階数五関係の一意性、全射影の円錐曲線型への帰着、
+同型内の全混合係数の除外であり、一候補だけの計算ではない。
+これらの固定出典と確認範囲は\path{research/BASELINE.md}に記す。
+
+残る $r=4$ は固定\path{CY_ONE_COMMUTATOR_RANKFOUR_PROJECTIONS.tex}の十六射影を尽くす。
+共有十一射影は定理\ref{thm:cy-shared-segre-component-cover}、
+非共有の $q=a^2,ab$ は定理\ref{thm:cy-nonshared-square-split-cover}で処理済みである。
+非共有の残る三射影の全枝を次の閉包包含で扱う。
+\end{proof}
+\begin{proof}[残る三射影と全AS境界]
+$U_0=\langle ac,ad,bc,bd\rangle$ とする。
+固定\path{MODULI_CY_EXTERNAL_AND_DIAGONAL.tex}の全外側変形と
+\path{MODULI_CY_FINITE_COMPLETE.tex}の残余枝の包含を用いる。
+後者の有限群結論だけを使うのではなく、証明内で全係数に対して示された
+閉包包含を採用する。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$q$ & 全枝の分け方 & 包含先\\
+\midrule
+$a^2+c^2$ & 交差枝 & $Z_{\rm fd}\cup Z_{\rm fs}\longrightarrow\mathcal W$\\
+ & 純外側 & $\overline{\mathrm{DN1}}\cup Z_{\rm iso}\longrightarrow\mathcal Q\cup\mathcal P$\\
+$a^2+cd$ & 交差CT2, LS3, LZ3, LO5 & $Z_{\rm fd}\longrightarrow\mathcal W$\\
+ & 横断純外側 & $\overline{\mathrm{DN1}}\cup Z_{\rm iso}\longrightarrow\mathcal Q\cup\mathcal P$\\
+ & 反対側非等方SN2全四表 & $\mathcal Q$\\
+ & 反対側等方全九表 & $Z_{\rm iso}\longrightarrow\mathcal P$\\
+$ab+cd$ & FDC3, FSC2, DI1, DN1, DD1, DX1
+ & $\mathcal W\cup\mathcal P\cup\mathcal Q\cup\mathcal B\cup\mathcal I_{\rm sp}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+最終行の六通常閉包による全域被覆は
+固定\path{MODULI_CY_DOUBLE_SPLIT_REMAINDER.tex}による。
+これは通常源の六成分を六indexed成分へ一対一に移す主張ではない。
+Walshへの包含は定理\ref{thm:cy-cross-sources-in-walsh}、
+中央・反転への包含は定理\ref{thm:cy-isotropic-central-image}、
+\ref{thm:cy-diagonal-reversible-image}、残りは上の二結果による。
+これで十六射影の全AS点を尽くす。
+各源の全AS境界には最高核直線の正則射を通じて閉な有限和への包含を延長する。
+周期1は通常graded表示から従い、一般indexed点の周期をここから推論しない。
+\end{proof}
+
 \subsection{CY零交換子の六源と有限射影群部分の被覆}
 \begin{theorem}[Sklyanin源の全AS閉包と純平方成分]
 \label{thm:cy-sklyanin-source-image}
