@@ -11,6 +11,9 @@ mode=tensor_family: symbols and 256 tensor expressions. Compute the full
 four-position orbit rank and the rank after adjoining every family
 partial derivative over Q(i)(symbols). Optional point checks the special ranks. This is an image-rank certificate,
 not an AS test or proof that a supplied family dominates an external source.
+mode=cyclic_tangent: prime/tensor, fixed primitive-scalar tangent bound.
+mode=diagonal_stabilizer: exact Q(i) tensor, character-lattice Smith invariants
+of the diagonal subgroup in the supplied bases, not the full stabilizer.
 No private coefficient tables are stored or printed.
 """
 import argparse
@@ -102,8 +105,54 @@ def tensor_family(data):
     return result
 
 
+def cyclic_tangent(data):
+    from flint import nmod_mat
+    prime=data['prime'];w=data['tensor']
+    assert sp.isprime(prime) and prime>3 and len(w)==256 and all(isinstance(v,int)for v in w)
+    words=list(product(range(4),repeat=4));index={q:j for j,q in enumerate(words)}
+    first=next(j for j,c in enumerate(w)if c%prime)
+    phase=w[index[words[first][1:]+words[first][:1]]]*pow(w[first],-1,prime)%prime
+    assert phase*phase%prime==prime-1
+    assert all((w[index[q[1:]+q[:1]]]-phase*w[index[q]])%prime==0 for q in words)
+    M=nmod_mat(16,16,w,prime);assert M.rank()==6
+    U,nu=M.transpose().nullspace();V,nv=M.nullspace();assert nu==nv==10
+    L=nmod_mat([[int(U[4*q[0]+q[1],a]*V[4*q[2]+q[3],b])for q in words]for a,b in product(range(10),repeat=2)],prime)
+    columns=[];seen=set()
+    for q in words:
+        if q in seen:continue
+        orbit=[q[j:]+q[:j]for j in range(4)];seen.update(orbit)
+        if len(set(orbit))!=4:continue
+        column=[0]*256
+        for j,z in enumerate(orbit):column[index[z]]=pow(phase,j,prime)
+        columns.append(column)
+    C=nmod_mat(columns,prime).transpose();assert C.ncols()==60
+    O=nmod_mat([[sum(w[index[q[:slot]+(b,)+q[slot+1:]]]if q[slot]==a else 0 for slot in range(4))for a,b in product(range(4),repeat=2)]for q in words],prime)
+    assert L*O==nmod_mat(100,16,prime)
+    return {'mode':'cyclic_tangent','prime':prime,'rotation_phase':phase,
+            'affine_cyclic_tangent_dimension_upper_bound':60-(L*C).rank(),
+            'affine_ordinary_orbit_dimension_lower_bound':O.rank(),
+            'scope':'Fixed primitive scalar rotation only; lifting and component lower bounds must be supplied separately.'}
+
+
+def diagonal_stabilizer(data):
+    from sympy.matrices.normalforms import smith_normal_form
+    w=[sp.sympify(v)for v in data['tensor']];assert len(w)==256
+    assert all(not c.has(sp.Float) and not c.free_symbols for c in w)
+    for c in w:sp.QQ_I.from_sympy(c)
+    support=[q for q,c in zip(product(range(4),repeat=4),w)if c!=0];assert support
+    weights=sp.Matrix([[int(q[p]==a)for p in range(4)for a in range(3)]for q in support])
+    A=weights[1:,:]-sp.ones(len(support)-1,1)*weights[0,:]
+    diagonal=smith_normal_form(A,domain=sp.ZZ)
+    values=[abs(int(diagonal[j,j]))for j in range(min(diagonal.shape))]
+    return {'mode':'diagonal_stabilizer','support_size':len(support),
+            'projective_diagonal_torus_dimension':12-sum(v!=0 for v in values),
+            'finite_diagonal_invariant_factors':[v for v in values if v>1],
+            'scope':'Diagonal subgroup in these fixed four bases only; not the full indexed stabilizer.'}
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--input',required=True)
     args=parser.parse_args();data=json.loads(Path(args.input).read_text())
-    method={'central_potential':central_potential,'tensor_family':tensor_family}[data['mode']]
+    method={'central_potential':central_potential,'tensor_family':tensor_family,'cyclic_tangent':cyclic_tangent,
+            'diagonal_stabilizer':diagonal_stabilizer}[data['mode']]
     print(json.dumps({'status':'PASS',**method(data)},indent=2))

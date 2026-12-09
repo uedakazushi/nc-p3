@@ -155,6 +155,10 @@ C/Wの全像には固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex`（blob1d17cba365a09a9
 
 `verify_external_graded_image.py --input PATH` のcentral_potential入力はmode,relations（六行16列）、automorphism（正符号diag(i,1,−i,i)と負符号の共役）,central_index1,ore_index3。Wトップの転置の行簡約から六関係を得る。QQ_I上でgraded自己同型・右twist・中心y・可換二平面上のOre商・発散零・三次核の巡回性・対称中心補正（この点では零）を全行比較する。全次数正則性と中央67所属は既存のOre/PBWおよびcubic-potential-central-component定理から証明し、外部AS入力の有限検査への置換ではない。tensor_family入力は同固定コードtangent_and_w_curve()のW分裂族を256式とsymbols[t],point{t:0}で与える。QQ_I(t)で軌道61・微分追加62、t0で軌道60・微分追加61を両符号認証。私有係数・テンソルを公開保存しない。有限窓検証器の分離した線型部はC両符号とI正符号で回帰確認した。
 
+I/H境界の次手を絞るため、固定 `code/verify_moduli_quarter_balanced_boundaries.py`（blob3ae013609486afb68b2788374e065dfd0567e31b、全文）を取得。tensor_quadの正規化は `code/verify_cy_three_commutators_reduction.py`（blob1b5c665f70a8ba4cfbe7daf4068a82f6ab87aead、1–55行）、交代枠は `code/verify_scalar_large_commutators.py`（blob2bea232dd16d7521b35b4ec248aad98878ba152f、1–55行）で確認した。balanced()で第二表示のy=0,1,2（main()のmarkedのy項と射影のyを同時に変更）とfourth_form()の第四表示を再構成する。256整数とprime97をcyclic_tangentモードへ渡すと、固定巡回固有空間の接上界19・ordinary軌道下界16を得る。源Hのアフィン次元19が下界なので、これらの表示されたgraded点で源H成分は一意となり、Iとの直接交点探索には使えない。indexed全根の排除ではない。
+
+同じ正確なQQ_I係数256式をdiagonal_stabilizerモードへ渡すと、四位置ごとに最後の基底尺度を除いた12文字の差格子のSmith形を計算する。第二y0の非単元不変因子は3、第二y1/y2と第四は全て1である。非対角安定群・全gradedファイバーは未計算。これらの補助検算は通常接19とindexed接76を区別し、固定基底の対角群を全群としない。ordinary thetaの外部依存検算や全係数域の再監査は実行していない。
+
 ## 交互移動によるCN表示と四母数AS族
 
 固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` を継続使用する。
