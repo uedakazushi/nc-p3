@@ -2152,12 +2152,13 @@
     },
     {
       "id": "cubic_potential_central_component",
-      "statement": "For any cyclic ternary cubic potential w=kappa*Alt-3*sym(f), including kappa=0, whose three quadratic derivative relations define standard quadratic Koszul bilateral AS3, every symmetric linear and arbitrary constant central PBW lift lies in central67 and is AS4 of period1. Includes all independent-three-square Sklyanin quotients under the existing exact AS condition and all binary Hamiltonian Ore families. Generic Sklyanin dominance and equality of full generic/special Hilbert functions give degreewise DVR freeness; global AS openness is not assumed.",
+      "statement": "For any cyclic ternary cubic potential w=kappa*Alt-3*sym(f), including kappa=0, whose three quadratic derivative relations define standard quadratic Koszul bilateral AS3, every symmetric linear and arbitrary constant central PBW lift lies in central67 and is AS4 of period1. Includes all independent-three-square Sklyanin quotients under the existing exact AS condition and all binary Hamiltonian Ore families. Generic Sklyanin dominance and equality of full generic/special Hilbert functions give degreewise DVR freeness; global AS openness is not assumed. If kappa=0 all such lifts also lie in reversible74, by a deformation keeping kappa zero and the existing smooth central-PBW intersection theorem.",
       "proof": "sections/ore_component_limits.tex:thm:cubic-potential-central-component",
       "dependencies": [
         "sections/regular_normal_linear.tex:thm:regular-normal-linear",
         "sections/central_pbw_components.tex:cor:sharp-pbw-global-component-as-open",
-        "sections/central_pbw_components.tex:lem:central-pbw-independent-squares-as"
+        "sections/central_pbw_components.tex:lem:central-pbw-independent-squares-as",
+        "sections/central_pbw_components.tex:thm:central-pbw-global-reversible-intersection"
       ],
       "verification": [
         "computations/verify_ore_component_limits.py"
@@ -2182,6 +2183,21 @@
       "dependency_review": {
         "date": "2026-12-09",
         "scope": "Public families, no external coefficient tables. All-degree Ore proof and closed component containment; exact full-parameter identities and ambiguities. Sole-agent self-review."
+      }
+    },
+    {
+      "id": "symmetric_quotient_central_intersection",
+      "statement": "Every standard quadratic Koszul bilateral AS4 graded algebra with a regular central linear element and a symmetric quadratic relation space for its AS3 quotient lies in central67 intersect reversible74. The entire central PBW lift is covered: the unique cubic overlap is fully symmetric and PBW forces the linear lift matrix to be symmetric. No extra symmetry hypothesis on the lift is imposed.",
+      "proof": "sections/ore_component_limits.tex:cor:symmetric-quotient-central-component",
+      "dependencies": [
+        "cubic_potential_central_component",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/central_pbw_components.tex:thm:central-pbw-global-reversible-intersection"
+      ],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-09",
+        "scope": "Sole-agent structural proof review; adjacent transpositions, Frobenius contraction and PBW antisymmetric/symmetric intersection. Not independent audit or classification of all regular normal lines."
       }
     }
   ]

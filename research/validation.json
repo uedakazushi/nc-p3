@@ -1,22 +1,21 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1770,
+  "mathematical_version": 1771,
   "organization_revision": 6,
-  "scope": "全巡回三次potentialの交代係数零を含む対称中心PBW包含、二種類の線型場Oreの量子包含、固定一辺支持の像合流、一交換子正次元基点全七行の三成分像被覆。全AS分類は未完。",
+  "scope": "対称三生成商の全中心PBW持上げの67/74交叉、有限基点三系列の既知成分所属、残余二系列の全域二位置対称化障害。大域分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "748f1402f896c66975752a0f8ef97ecadf5d1497",
+  "source_baseline": "618b4bd8f7993aa6d743117c13b8f031c6416e61",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
       "sections/ore_component_limits.tex:thm:cubic-potential-central-component",
-      "sections/ore_component_limits.tex:cor:independent-squares-central-component",
-      "sections/ore_component_limits.tex:prop:linear-field-quantum-inclusions",
-      "research/notes/graded_image_fibers.tex:prop:selected-edge-indexed-image",
-      "research/notes/graded_image_fibers.tex:prop:selected-one-commutator-positive-cover"
+      "sections/ore_component_limits.tex:cor:symmetric-quotient-central-component",
+      "research/notes/graded_image_fibers.tex:prop:selected-finite-symmetric-images",
+      "research/notes/graded_image_fibers.tex:prop:selected-finite-adjacent-symmetry-obstruction"
     ],
-    "checked": "単独で巡回三次空間の十一係数分解、交代係数零から一般Sklyaninへの変形、各次数DVR自由性を点検。二次元線型場の半単純稠密性と量子Eulerの内的収縮を証明。外部正次元七行を両符号・全許容係数で比較し、直線三行の固定六列小行列式の単元性も確認。追加SのB1合流とTの負/Walsh所属を既存全定理へ接続。",
-    "limits": "独立監査・形式証明ではない。外部七行の完全性は固定定理への依存。全AS被覆、全通過成分、全忘却ファイバーは未決定。任意の中心PBW持上げが対称欄に移るとは仮定しない。"
+    "checked": "単独で完全対称三次交叉・Frobenius縮約・PBW障害の対称/交代交叉零を点検。交代係数零を保つ変形と全次数DVR自由性で反転74への全特殊化を証明。有限三系列の全母数twistと単元小行列を確認。残余二系列は16次小行列を公開汎用検証器で再生成し、x=-1も別証明書で扱う。",
+    "limits": "独立監査・形式証明・新規性確定ではない。外部被覆は固定定理への依存。対称CI軌道への非所属は反転74成分への非所属ではない。全AS被覆・全周囲成分・全忘却ファイバーは未決定。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
@@ -25,7 +24,7 @@
       "sections/central_pbw_components.tex:lem:central-pbw-independent-squares-as",
       "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters"
     ],
-    "retained_not_reexecuted": "main1769の全2503結果と資産を保持。公開普遍検算を拡張して再生成し、旧巨大計算は一括再実行していない。",
+    "retained_not_reexecuted": "main1770の全2506結果と資産を保持。今回の直接入力だけを限定取得・再生成した。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -36,10 +35,10 @@
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_QUARTER_POSITIVE_DIMENSIONAL_BASE_COMPLETE.tex",
-      "label": "thm:scalar-quarter-positive-dimensional-base-complete",
-      "blob": "ba15a1f01c3bc873dd5067e1969f63d21409870a",
-      "checked": "Integration theorem/proof read. Seven direct files selectively read with paths, blobs and line ranges in BASELINE; all parameter domains and both signs compared. Source completeness adopted, not independently audited. Private tables not copied. Next four-independent-points theorem selected but not yet retrieved."
+      "path": "research/proofs/SCALAR_QUARTER_FOUR_INDEPENDENT_POINTS_COMPLETE.tex",
+      "label": "thm:scalar-quarter-four-independent-points-complete",
+      "blob": "d3ca92747e22ec94de90d1565594403de15747b2",
+      "checked": "Integration read; direct statements, cycle two-twist proof and selected six-edge matrix generator retrieved with exact ranges in BASELINE. Old certificate404 bypassed by regenerating only the fixed matrix using canonical free columns; QSL5 invariants checked. Private classification completeness remains an external input."
     }
   },
   "primary_sources": {
@@ -75,19 +74,29 @@
   },
   "current_checks": [
     {
-      "command": "/workspace/nc-p3-venv/bin/python computations/verify_ore_component_limits.py",
+      "command": "python computations/verify_relation_symmetrizer.py",
       "result": "PASS",
-      "scope": "All inner-Ore identities retained; eleven cyclic coefficients, independent-three-square substitution, symmetric PBW, Hesse Jacobian; binary linear-field identity, full quantum Euler ambiguities and inner change."
+      "scope": "Exact linear map; symmetric rank15, alternating rank16, independent basis covariance."
     },
     {
-      "command": "pinned edge/conic/remaining-line relation comparisons (ephemeral private-source scripts)",
+      "command": "python computations/verify_relation_symmetrizer.py --input PATH (three local private-source inputs)",
       "result": "PASS",
-      "scope": "Both signs, full permitted parameters; explicit automorphisms and relation-space comparison; line families use a fixed six-column unit minor over the permitted coefficient ring, avoiding generic-rank-only conclusions. Reproduction operations in current note and pinned source index."
+      "scope": "P:8i; A_x:(i-1)(x-1)(x+1)^2/x^6; A_-1:-2+2i. All permitted parameters, both signs by conjugation. No private tables saved."
+    },
+    {
+      "command": "pinned finite symmetric-family comparison",
+      "result": "PASS",
+      "scope": "Adjacent and triangle full homogeneous parameters, cycle x!=0 both eps, both Nakayama signs; all automorphisms and relation identities with unit minors."
+    },
+    {
+      "command": "python computations/verify_ore_component_limits.py",
+      "result": "PASS",
+      "scope": "Retained public universal identities; new intersection and symmetric-quotient conclusions additionally use structural proofs."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Complete current source graph, paths, JSON, labels and citations."
+      "scope": "Paths, JSON, expanded TeX inputs, labels and citations."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
@@ -104,32 +113,32 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and global component scope21pages, including all new general inclusions and selected seven-row comparisons. Page10 and page21 rendered and visually inspected; no clipping. Complete source graph passes check_project; references to material omitted by the scoped wrapper remain unresolved only in that wrapper.",
+    "scope": "Research plan5pages and global coverage scope22pages. New intersection/corollary page12 and final obstruction page22 rendered and visually inspected; no clipping. Complete source graph checked; references outside scoped wrapper remain unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "research/plan_ja.tex": "598fd1bfbdd2dce55e58e5ffa5994ffdf32a3d8095df78e0d81e76383a1bab45",
+      "research/plan_ja.tex": "da077e6f61591c4be117b464ec25c2e139d59d25a262bdf646e3f9f3a4809ac9",
       "sections/global_component_coverage.tex": "6d9c4054bf27e3b3d79d065d5c36bfaf29889f7dc3266573772c530183fd1ef7",
-      "sections/ore_component_limits.tex": "fcc5f7a22dfc86005ef3c5fd3c09b6683acf50984f5d2cc1c68e7032fdc36d62",
-      "research/notes/graded_image_fibers.tex": "83368259d7f8b742e0dbf6949cf813e39dce336ee885537b65be7b16d10abb46"
+      "sections/ore_component_limits.tex": "4b446ce7e94ebe492d58c10926aec4e9c463be77a04eda93a0f1c1ce3fef5045",
+      "research/notes/graded_image_fibers.tex": "7a8ebd4c06222ad3232f7fa5d829d242d725bf53a709278e786a69b13d724971"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2506,
-    "current_description": "全2503既存結果を保持し、巡回potentialの包含を強化、線型場の包含と固定二つの像被覆・合流を追加。"
+    "result_count": 2509,
+    "current_description": "全2506既存結果と資産を保持。対称商の全持上げ、有限三系列の所属、残余二系列の全域障害を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only saved references for1769 updated atc39b62f87e83fc9829a46e64e29eca6be353a1b0 and exact readback verified. Refresh public saved version/commit only; preserve other projects.",
+    "shared_hub": "Metadata-only main references for1770 updated ate83b7174cc25c18160469406ed3d959f9d0857da and exact readback verified; preserve other projects.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

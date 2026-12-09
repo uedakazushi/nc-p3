@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Exact adjacent relation symmetrizers; contains no external coefficient table.
+
+Default: verify the linear map on full symmetric and alternating relation
+spaces. With --input PATH: read a JSON object with `relations` (rows of 16
+coefficients), optional `symbols`, and `minor_rows` (16 zero-based indices).
+An optional `expected_determinant` is checked exactly. Coefficients are exact
+expressions over Q(i) in the listed symbols. Relation/word order is fixed by
+the input; pair order is lexicographic. Source adapters stay outside this repo.
+"""
+import argparse
+import json
+from itertools import combinations, combinations_with_replacement
+from pathlib import Path
+
+import sympy as sp
+from sympy.polys.matrices import DomainMatrix
+
+
+PAIRS = list(combinations(range(4), 2))
+
+
+def symmetry_matrix(relations):
+    """F_R(H) = alternating part of (1 tensor H)R, H row-major."""
+    assert relations.cols == 16
+    matrix = sp.zeros(6 * relations.rows, 16)
+    for n in range(relations.rows):
+        for p, (i, j) in enumerate(PAIRS):
+            for k in range(4):
+                matrix[6*n+p, 4*j+k] += relations[n, 4*i+k]
+                matrix[6*n+p, 4*i+k] -= relations[n, 4*j+k]
+    return matrix.applyfunc(sp.expand)
+
+
+def rank(matrix, symbols=()):
+    domain = sp.QQ_I.frac_field(*symbols) if symbols else sp.QQ_I
+    return DomainMatrix.from_Matrix(matrix).convert_to(domain).rank()
+
+
+def self_check():
+    symmetric = sp.zeros(10, 16)
+    for n, (i, j) in enumerate(combinations_with_replacement(range(4), 2)):
+        symmetric[n, 4*i+j] = 1
+        symmetric[n, 4*j+i] = 1
+    alternating = sp.zeros(6, 16)
+    for n, (i, j) in enumerate(PAIRS):
+        alternating[n, 4*i+j] = 1
+        alternating[n, 4*j+i] = -1
+    fs, fa = symmetry_matrix(symmetric), symmetry_matrix(alternating)
+    assert rank(fs) == 15 and rank(fa) == 16
+    assert fs * sp.Matrix(list(sp.eye(4))) == sp.zeros(60, 1)
+    # Independent bases preserve existence of an invertible symmetrizer.
+    left = sp.Matrix([[1, 1, 0, 0], [0, 1, 0, 0],
+                      [0, 0, 1, 1], [0, 0, 0, 1]])
+    right = sp.diag(1, 2, 3, 5)
+    moved = symmetric * sp.kronecker_product(left, right).T
+    # Applying H after right makes the two changes equal.
+    h = left * right.inv()
+    fm = symmetry_matrix(moved)
+    assert fm * sp.Matrix(list(h)) == sp.zeros(60, 1)
+    assert rank(fm) == 15
+    return {"full_symmetric_rank": 15, "full_alternating_rank": 16,
+            "independent_basis_identity": "PASS"}
+
+
+def certificate(path):
+    data = json.loads(Path(path).read_text())
+    symbols = tuple(sp.Symbol(name) for name in data.get("symbols", []))
+    local = {str(x): x for x in symbols} | {"I": sp.I}
+    parse = lambda x: sp.cancel(sp.sympify(x, locals=local))
+    relations = sp.Matrix([[parse(x) for x in row] for row in data["relations"]])
+    assert all(x.free_symbols <= set(symbols) and not x.has(sp.Float) for x in relations)
+    matrix = symmetry_matrix(relations)
+    indices = data["minor_rows"]
+    assert len(indices) == len(set(indices)) == 16
+    minor = matrix[indices, :]
+    domain = sp.QQ_I.frac_field(*symbols) if symbols else sp.QQ_I
+    determinant = domain.to_sympy(DomainMatrix.from_Matrix(minor).convert_to(domain).det())
+    assert determinant != 0
+    if "expected_determinant" in data:
+        assert sp.cancel(determinant - parse(data["expected_determinant"])) == 0
+    return {"shape": list(matrix.shape), "minor_rows": indices,
+            "determinant": str(sp.factor(determinant)),
+            "rank": 16, "kernel_dimension": 0,
+            "scope": "Exact minor; special points require its numerator nonzero and coefficients defined."}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input")
+    args = parser.parse_args()
+    result = certificate(args.input) if args.input else self_check()
+    print(json.dumps({"status": "PASS", **result}, indent=2))

@@ -3,7 +3,7 @@
 \label{sec:graded-image-fibers}
 
 \subsection{大域被覆へ接続する現在の還元}
-2026年12月9日、数学版1770。全対象の被覆と成分全体の分類を優先し、
+2026年12月9日、数学版1771。全対象の被覆と成分全体の分類を優先し、
 graded像・全ファイバー・局所構造はそのための入力として用いる。
 完全な証明は\path{sections/global_component_coverage.tex}に置く。
 有限Frobenius表示$X$、全幾何学的点で判定するAS軌跡$K$、有限bar検査$U_N$について、
@@ -1156,7 +1156,7 @@ BASELINEの固定as4定理\path{thm:scalar-quarter-positive-dimensional-base-com
 第一生成元が中心となり、公開独立三平方族で
 $p=q=1,(s_0,s_1,s_2)=(0,0,2\epsilon)$、線型欄零、
 $\beta=(-2,-2\tau,0)$ となる。ここで $\epsilon=0,1$ が二行を表す。
-\path{cor:independent-squares-central-component}が全 $\tau$ の $\mathcal P$ 所属を与える。
+\path{cor:independent-squares-central-component}が全 $\tau$ の $\mathcal P$ 所属を与える。交代係数が零なので $\mathcal B$ にも入る。
 一辺支持は前命題で処理済みである。
 
 退化二次式束の全四母数では第二生成元だけを $\sigma$ 倍する右twistを施す。
@@ -1199,4 +1199,79 @@ $c\mapsto(1-\sigma)d,d\mapsto(1-\sigma)c/2$ の右twistを取る。
 固定七行の源被覆を合わせれば結論となる。
 再現にはBASELINEの各直接定理と、ここに記した操作だけを取得すればよく、
 非公開係数表を本repoへ転載する必要はない。
+\end{proof}
+
+\begin{proposition}[固定有限基点の対称表示を持つ三系列]
+\label{prop:selected-finite-symmetric-images}
+BASELINEの固定as4定理の隣接二辺族 $J_\lambda$、三角形族 $T_{[\alpha:\beta]}$ の
+全許容値と両中山符号のindexed像は $\mathcal P\cap\mathcal B$ に入る。
+四角形の通常族の全非零母数の像は $\mathcal B$ に入る。
+三角形の $\alpha=0$ や特殊自己同型母数、四角形の $x=\pm1$ も除かない。
+四角形の追加類および五・六辺族はこの命題の範囲に含めない。
+\end{proposition}
+\begin{proof}
+中山符号を $\sigma=\pm i$ とする。隣接二辺・三角形の両系列では
+固定出典の $(x,y,z,d)$ に対する
+$\operatorname{diag}(-\sigma,-\sigma,\sigma,1)$ が次数付き自己同型である。
+この右twistの後では $d$ が中心となり、残る三関係は全て対称二テンソルとなる。
+比較は $\lambda$、または斉次な $(\alpha,\beta)$ の多項式恒等式であり、
+$\alpha$ や $\beta$ による除算はしない。
+この表示は三生成商への多項式拡大なので $d$ は正則である。
+\path{cor:symmetric-quotient-central-component}から両成分への所属を得る。
+ここではさらに $d$ だけを $-1$ 倍する右twistによって全六関係を対称化できる。
+
+四角形の通常族は、固定直接定理\path{thm:scalar-quarter-cycle-regular-families}の
+対称関係空間 $C_{\epsilon,x}$ と二つの可逆自己同型 $J,G$ を用いる。
+そこでの二段階の右twistを逆に施すと $C_{\epsilon,x}$ になる。
+全六関係の比較と $J,G$ による中間関係の保存を両符号・両 $\epsilon$ で検算した。
+使用する小行列式は非零定数または $\pm i x^6$ であり、非零 $x$ の例外を残さない。
+
+一般に標準四次元AS代数の全関係が対称なら、その二次双対は
+四変数可換多項式環の四二次式による商となる。
+標準Frobenius級数よりこの商はArtin環であり、四二次式は正則列である。
+従って最高テンソルは対称CI traceとなり、
+\path{lem:reversible-contains-all-ci-sharp}により $\mathcal B$ に属する。
+これを四角形の通常族に適用する。
+全許容域のAS性と源の被覆は指定した外部定理への依存であり、独立監査とはしない。
+\end{proof}
+
+\begin{proposition}[残る四角形・五六辺族の対称化障害]
+\label{prop:selected-finite-adjacent-symmetry-obstruction}
+固定as4の四角形追加類 $P_{\rm exc}$ と五・六辺族 $A_x$ ($x\ne0,1$) の
+第一関係空間は、独立な左右二基底変更を用いても対称二テンソルの空間に入らない。
+従ってこれらは対称CI traceから得るindexed類ではない。
+この主張は $\mathcal B$ または他の既知成分への非所属を含意しない。
+\end{proposition}
+\begin{proof}[全域で単元となる小行列式]
+関係を行ベクトル $R_n$ とし、$H\in\operatorname{Mat}_4$ に対して
+\[
+ F_R(H)_{n,i,j}=\sum_k(R_n)_{ik}H_{jk}-\sum_k(R_n)_{jk}H_{ik}
+ \qquad(i<j)
+\]
+と定める。$\ker F_R$ は $(1\otimes H)R\subset\operatorname{Sym}^2V$ の全解である。
+$(L\otimes M)R$ が対称なら、共通変更 $L^{-1}$ により $H=L^{-1}M$ がこの核の可逆元となる。
+従って核が零であることを示せば十分である。
+
+列は $H_{00},H_{01},\ldots,H_{33}$、行は $(n,i,j)$ の辞書式順とし、行番号を零から数える。
+正符号について次の十六次小行列式を厳密に得る。
+\[
+\begin{array}{c|l|c}
+ &\text{採用行}&\det\\\hline
+ P_{\rm exc}&0,1,\ldots,8,11,13,14,17,18,20,22&8i\\
+ A_x&0,1,\ldots,15&(i-1)(x-1)(x+1)^2/x^6\\
+ A_{-1}&0,1,\ldots,13,17,25&-2+2i
+\end{array}
+\]
+$P_{\rm exc}$ の六行は固定出典(QCCP)を行ごとに左から右へ並べる。
+$A_x$ は(QSL1),(QSL2)の $R=(Z_xB_x)^{\mathsf t}$ の全十一行を使う。
+一般点だけの六行基底を特殊化してはいない。
+負符号は係数共役で、行列式はやはり非零である。
+上の二行が $x\ne0,1,-1$ と $x=-1$ を合わせて全許容域を覆うので、$F_R$ は全域で単射となる。
+
+固定出典の生成器では、平方自由対称六方向と交代六方向の全巡回核を標準自由列で取り、
+六辺の七自由係数へ(QSL1)を代入すると $B_x$ を再生成できる。
+公開検証器\path{computations/verify_relation_symmetrizer.py}は関係行と指定行番号をJSON入力に取り、
+元の係数体上でこの小行列式を再生成する。
+再現するのはこの一つの行列と上の小行列式だけでよく、全支持分類や全原稿の再計算は要らない。
+非公開係数表自体は転載しない。
 \end{proof}

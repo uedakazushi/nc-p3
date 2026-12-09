@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v91
+# 依存・一次文献・証明位置 — 2026-12-09 / v92
 
 ## 共鳴二成分所属の構造的入力
 
@@ -48,6 +48,33 @@
 | SCALAR_QUARTER_LINE_RANKONE_BINARY_COMPLETE | scalar-quarter-line-rankone-binary-complete | 9c657eb04ab39bc4d54043afa524cb03d9a1a70d | 1–96行：全eta・自己同型・被覆証明の冒頭 |
 
 `prop:selected-edge-indexed-image` と `prop:selected-one-commutator-positive-cover` が再現操作を与える。両符号について、行列族は第四文字のtwistで公開零導分行列Ore、追加Sは非対角twistと基底変更でB1へ移る。円錐曲線二行とB族は対称中心三平方持上げ、退化束は二次元線型場Ore、平方交差は量子Euler、Tは公開二平方橋に一致する。直線三行の比較は固定した逆順二文字六列で正規化し、その小行列式が全許容母数で単元であることを確認した。係数体はQ(i)に必要なsqrt(2)を加えた厳密体で、パラメータは記号のまま扱う。全源被覆は固定定理への依存、独立監査ではない。非公開係数表・証明本文は転載せず、内部の公開構造定理の証明はそれらを入力としない。全忘却ファイバー・全周囲成分・大域AS被覆は未決定。
+
+## 対称商の中心持上げと有限基点の残余
+
+公開構造結果 `cor:symmetric-quotient-central-component` は、三次交叉が隣接交換から完全対称になること、PBWの交代障害が対称関係空間と交わらないことを使い、線型欄の追加仮定なしに全持上げを67・74成分の交叉へ含める。`thm:cubic-potential-central-component` では交代係数零を保った一般変形を使い、既存 `thm:central-pbw-global-reversible-intersection` の滑らかなp=q部分から全特殊AS商へ延ばす。全次数DVR自由性は既存の証明と同じで、AS開性を仮定しない。
+
+以下は同じ固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の直接入力。全ファイルは `research/proofs/` 以下で `.tex` を付け、定理ラベルは小文字・ハイフン化したファイル名に `thm:` を付ける。
+
+| ファイル | blob | 取得範囲 |
+|---|---|---|
+| SCALAR_QUARTER_ADJACENT_SUPPORT_COMPLETE | 71615279a86685a9e8022b7ce80b407316b11e13 | 1–90行、全lambdaと両符号 |
+| SCALAR_QUARTER_TRIANGLE_SUPPORT_COMPLETE | 01330054dbb7058dc373946668e953c6dbdc837a | 1–90行、斉次全母数と除外二点 |
+| SCALAR_QUARTER_CYCLE_COMPLETE | 53462499cd0ea707cfad3b34ade21d106996385a | 1–90、150–260行、全xと追加Pの六関係・構成・同型 |
+| SCALAR_QUARTER_CYCLE_REGULAR_FAMILIES | eb97747d7725e2bc79dad0c6626fca464707529c | 全文、全xの二段階twist・CI構成 |
+| SCALAR_QUARTER_SIX_EDGE_LINE_FAMILY | 2995b789440c3f8bc3774a91cd88b03ee2aa1582 | 1–205行、全xとQSL1/QSL2、除外x=1、五辺x=-1 |
+
+比較は `prop:selected-finite-symmetric-images` に記す。正符号の直線作用を共役して両符号を扱い、隣接二辺・三角形は全斉次係数で中心対称商へ移る。四角形通常族は中間関係空間のJ,G自己同型を全非零xで確認し、対称CI traceとして反転74へ含めた。元の源分類の独立監査ではない。
+
+残余の `prop:selected-finite-adjacent-symmetry-obstruction` は、四角形追加Pと五六辺A_xが対称CI軌道に入らないことを全値で証明する。非公開行を入力ファイルに置き、公開 `computations/verify_relation_symmetrizer.py --input PATH` で指定した16列小行列を再生成できる。係数体はQ(i)(x)、Pおよびx=-1はQ(i)。行・列規約、採用行、三つの厳密行列式はノートを正本とする。これを反転74の閉包または他の成分からの排除としない。
+
+選択行列B_xの再生成に使った固定コードは、`code/verify_scalar_quarter_four_point_projection_kernels.py`（blob `8c56d19051d0d4f828b0ff7dcf01c15ce0d64b12`、全文）、`code/verify_scalar_quarter_six_edge_line_family.py`（blob `de6fd4f46055ff13d8b865d963bc9b501af96f02`、1–75行）、および最初の二つの基底関数だけである。後者の関数出典は `code/verify_scalar_large_commutators.py`（blob `2bea232dd16d7521b35b4ec248aad98878ba152f`、1–45行）と `code/verify_cy_three_commutators_reduction.py`（blob `1b5c665f70a8ba4cfbe7daf4068a82f6ab87aead`、1–48行）。旧 `certificates/scalar_quarter_four_point_projection_kernels_certificate.json` は固定pathで404だったので、固定入力を変更せず次の限定手順で再生成した。
+
+1. 平方自由対称六方向（各交差係数1/2）と交代六方向を並べ、二つの方向の交代積66列を作る。四巡回条件の256行をQ(i)で行簡約し、標準自由列を単位化した18次元核を取る。
+2. 12×12交代行列B0にこの18係数を入れる。h=(1,1,1,1,x,y)の消去条件(h,0)B0=0をQ(i)(x,y)で行簡約し、七自由列を同じ規約で単位化する。
+3. y=x+1とQSL1の七係数を同時代入し、B0の最初の行・列を落としてB_xを得る。QSL2のZ_xを作り、全十一行R=(Z_x B_x)^tを使用する。
+4. QSL5の全五根基成分・全六交差成分との一致を確認した。全支持・全AS計算の再実行はせず、この行列と三つの小行列だけを検証した。
+
+非公開係数表・元証明本文・再生成した私有JSONは本repoに保存しない。公開の汎用検証器と上記固定入力から再開できる。次はPの有限自己同型と最高四テンソルから四元群枠を取り、反転・負・Walshへの正の所属を調べる。A_xにも同じ枠の方法を試し、止まれば残る三点・二点層へ移る。
 
 ## 二後続の現行依存
 
@@ -397,7 +424,7 @@ as4はアクセス権を要する外部入力であり、非公開の係数表�
 
 二交換子層の残る直接入力は同固定版の `research/proofs/SCALAR_QUARTER_TANGENT_LINE_COMPLETE.tex`、`thm:scalar-quarter-tangent-line-complete`（blob `fd9f0e01d23fd793ddcb744a9cb60782b420142b`）と `research/proofs/SCALAR_QUARTER_INTERSECTING_LINES_COMPLETE.tex`、`thm:scalar-quarter-intersecting-lines-complete`（blob `d72691c6d5daf071dd85e7fa34d84c4bcf43495b`）。各冒頭83行の定理・係数域・証明冒頭を確認し、追加四代表を両符号で右twist・全六関係により公開族へ厳密比較した。接線Pは行列Ore、残り三代表は内的Ore量子収縮へ移る。四代表はいずれも二変数Hamiltonian中心PBW族へ移る。統合定理 `thm:scalar-quarter-two-commutators-complete`（blob `40d7a36c81b2a65211f925a01dae3b6c2321ad44`）の四行を合わせ、全源像が量子60とOre62の和に入る。外部被覆の独立監査とはしない。再現操作は `prop:selected-two-commutator-component-cover`、非公開係数表は転載しない。
 
-次の一交換子統合定理 `research/proofs/SCALAR_QUARTER_ONE_COMMUTATOR_COMPLETE.tex`、`thm:scalar-quarter-one-commutator-complete`（blob `d3e38de27f00beac7d1d6d3a902b8137c1597070`）を全文、正次元基点の `SCALAR_QUARTER_POSITIVE_DIMENSIONAL_BASE_COMPLETE.tex`、`thm:scalar-quarter-positive-dimensional-base-complete`（blob `ba15a1f01c3bc873dd5067e1969f63d21409870a`）を冒頭85行取得した。一辺支持の `research/proofs/SCALAR_QUARTER_EDGE_COMPLETE.tex`、`thm:scalar-quarter-edge-complete`（blob `2740a55a4d62bbd00edefdff6d03b978256bb7a8`）を全文取得し、指定した行列族と追加類の直接定理へ進んだ。正次元統合定理は残る部分も確認し、全七行の像を既知成分へ含めた。次は有限基点の `research/proofs/SCALAR_QUARTER_FOUR_INDEPENDENT_POINTS_COMPLETE.tex`、`thm:scalar-quarter-four-independent-points-complete` を選択する（直接定理は未取得）。
+次の一交換子統合定理 `research/proofs/SCALAR_QUARTER_ONE_COMMUTATOR_COMPLETE.tex`、`thm:scalar-quarter-one-commutator-complete`（blob `d3e38de27f00beac7d1d6d3a902b8137c1597070`）を全文、正次元基点の `SCALAR_QUARTER_POSITIVE_DIMENSIONAL_BASE_COMPLETE.tex`、`thm:scalar-quarter-positive-dimensional-base-complete`（blob `ba15a1f01c3bc873dd5067e1969f63d21409870a`）を冒頭85行取得した。一辺支持の `research/proofs/SCALAR_QUARTER_EDGE_COMPLETE.tex`、`thm:scalar-quarter-edge-complete`（blob `2740a55a4d62bbd00edefdff6d03b978256bb7a8`）を全文取得し、指定した行列族と追加類の直接定理へ進んだ。正次元統合定理は残る部分も確認し、全七行の像を既知成分へ含めた。有限基点の統合定理 `research/proofs/SCALAR_QUARTER_FOUR_INDEPENDENT_POINTS_COMPLETE.tex`、`thm:scalar-quarter-four-independent-points-complete`（blob `d3ca92747e22ec94de90d1565594403de15747b2`）を全文確認した。隣接二辺・三角形・四角形通常族を既知成分へ含め、残る四角形追加類と五六辺族は四位置比較へ進む。
 
 ### 採用した滑らかなSklyaninの分裂族
 
