@@ -10,6 +10,8 @@ certifies the new top tensor's twisted rotation. All-degree AS is an
 external hypothesis and is never inferred from these finite calculations.
 Optional `contraction_weights` checks that simultaneous diagonal scaling
 of the generators has the constant commutator six-plane as its limit.
+`--contraction-only` performs only this check. Optional `unit_polynomials`
+also certifies that every coefficient is defined on the stated localization.
 In family mode, `modular_prime` additionally checks linear tensor ranks
 when the normalized top at the base point has rational coefficients.
 """
@@ -59,6 +61,18 @@ def polynomial_contraction(data):
     parameters=[sp.Symbol(v) for v in data.get('parameters',[])]
     relations=exact_matrix(data['relations'],parameters)
     assert relations.shape==(6,16)
+    if 'unit_polynomials' in data and parameters:
+        units=[sp.Poly(sp.sympify(v),*parameters,domain=K)
+               for v in data['unit_polynomials']]
+        assert all(not v.is_zero for v in units)
+        for value in relations:
+            denominator=sp.Poly(sp.denom(sp.cancel(value)),*parameters,domain=K)
+            for unit in units:
+                while True:
+                    common=denominator.gcd(unit)
+                    if common.total_degree()==0:break
+                    denominator=denominator.exquo(common)
+            assert denominator.total_degree()==0
     weights=data['contraction_weights']
     assert len(weights)==4 and all(isinstance(n,int) for n in weights)
     pair_weights=[weights[a]+weights[b] for a,b in product(range(4),repeat=2)]
@@ -80,6 +94,7 @@ def polynomial_contraction(data):
     same_rows(initial,commutators)
     return {'weights':weights,'row_orders':orders,
             'nonnegative_weight_excesses':sorted(excess),
+            'inverted_parameter_polynomials':data.get('unit_polynomials','not specified'),
             'constant_limit':'the commutator six-plane',
             'scope':'All parameters where input coefficients are defined; all-degree AS/flatness supplied separately.'}
 
@@ -157,8 +172,11 @@ def family_tangent(data):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',required=True)
+    parser.add_argument('--contraction-only',action='store_true')
     args=parser.parse_args();data=json.loads(Path(args.input).read_text())
-    result=family_tangent(data) if 'parameters' in data else alternating(data)
+    result=({'mode':'contraction_only'} if args.contraction_only else
+            family_tangent(data) if 'parameters' in data else alternating(data))
+    if args.contraction_only:assert 'contraction_weights' in data
     if 'contraction_weights' in data:
         result['polynomial_contraction']=polynomial_contraction(data)
     print(json.dumps({'status':'PASS','coefficient_field':'Q(i,sqrt(2))',**result},indent=2))

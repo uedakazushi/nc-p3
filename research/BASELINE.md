@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v143
+# 依存・一次文献・証明位置 — 2026-12-09 / v144
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1176,3 +1176,22 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 外部入力は既取得P^+_(2,3)の最高核で、新たな分類入力はない。verify_external_four_fixed_frame.py --input MOD_PATH --exact-input EXACT_PATH --i-residue 22は、Q(i)の最高係数を射影正規化してmod97入力と照合する。正二周期38・48係数枠14、固定関係空間11、P3xP3の全16射影層でちょうど四つの被約座標点を確認。Q(i)上の六変数局所商のm^2,m^3,m^4次元は(1,1,1),(1,1,1),(2,3,3),(2,3,3)。局所Nakayamaと対合の接線作用から長さ1,1,3,3、有限平坦点環のトレース4を得る。八固定点一般枠のトレース8との差は指定周期構造の枝を分けるが、CPとWalshの成分分離ではない。
 
 探索で使える失敗判定も保持する。P(2,1)有理境界はQ(i)最高核1だが全二次関係からの経路商が次数5で58となるので標準ASではない。Walsh量子点の同じ48係数表示は、既知の量子係数(i,i,-i,i,i,-i)をdiag(i,1,1,1)でZhang twistした(-1,-1,1,i,i,-i)で得る。この点の全接79・枠接19と、Pの全接76・枠接14を同一視しない。48語から作る両切断の対角合同重み系の有効階数は7であり、通常偶奇対角作用を超える収縮方向はない。これらは所属証明ではなく、同じ探索の反復を避けるための有限診断である。
+
+## 共有Segre一交換子の統一収縮と全十一射影の被覆
+
+固定commitは57f6b7e615d4b97135d688f11752f98841d9eb6f。以下はresearch/proofs/下の.tex。全域正規形・全次数AS性と被覆を採用し、内部の新しい軌道収縮を別途検証した。全源証明の独立監査ではない。
+
+| ファイル | blob | 取得範囲 |
+|---|---|---|
+| CY_ONE_COMMUTATOR_RANKFOUR_PROJECTIONS | a1b57ec4047c4b046f549ba01e9466ef0c97e208 | 全文、全16射影 |
+| CY_ONE_COMMUTATOR_SHARED_ONE_SQUARE_COMPLETE | 7e893ab7b3916fc25cf9ecc671d551a450ba21e7 | 全文、SOS1・全域PBW/Frobenius |
+| CY_ONE_COMMUTATOR_SHARED_TANGENT_PRODUCT_COMPLETE | 771b09bf0bd380e9f62e5d733bbbcb4fb7a9ca38 | 全文、STP1/STP14・全lambda |
+| CY_ONE_COMMUTATOR_SHARED_PARABOLIC_SQUARE_COMPLETE | 7b72c299be6a0630619d1aaa4a5cab44d3fdc38a | 1–75,150–末尾、SPQ1/SPQ2/SPQ16と全域PBW |
+| CY_ONE_COMMUTATOR_SHARED_PARABOLIC_TWO_SQUARES_COMPLETE | 9817bc50a0d1e4556fb233484b2c56364d2a1000 | 1–90,140–末尾、SPQ2の平方追加と全特殊値 |
+| CY_ONE_COMMUTATOR_SHARED_TANGENT_SQUARE_COMPLETE | 32466c1e8e2319042e983d1e657e8294349ffdd8 | 1–75,130–末尾、STS1と全h非零、h=-1/4も含む |
+| CY_ONE_COMMUTATOR_SHARED_TWO_SQUARES_COMPLETE | 7d47a283101ce8d70dc0f03c5efa2df0c8d49843 | 1–90,160–末尾、TWS1・全16射影の統合表 |
+| CY_ONE_COMMUTATOR_SPLIT_CONIC | c900b9d7f9aa3b08efccf9b3a7142bd28a9498de | 全文、SC両epsilon・座標順・全次数AS |
+
+再現時は各固定表示の六行を語順aa,ab,...,ddで外部JSONへ入れる。parametersは自由母数の文字列、unit_polynomialsはSPQ/SPTでt,t-1,t+1、STSでh、他は空。SPQ2とその平方追加では列ba,ca,da,cb,db,dcの逆行列で六行を正規化する。他は指定PBW行を用い、SCは原行順でよい。contraction_weightsは共有順で[0,-1,-2,-4]、SC出典順だけ[-1,-2,-4,0]。公開verify_external_relation_families.py --contraction-only --input PATHで全係数の分母と定数交換子極限を再生成できる。SPQのAjとC、SPTのC、SC二点、SOS、STP、STS、TWSの全九入力を厳密係数体で照合した。母数の点代入や有限体検査ではない。私有六関係・JSON・係数表は保存しない。
+
+全次数平坦性と最高交叉の延長はlem:weighted-commutator-contractionの公開証明による。七射影のAS点を通る全成分は多項式六成分に限られる。源閉包のAS境界ではその和への包含だけを主張し、追加通過成分を排除しない。既存のB/W接続と空二射影を合わせた全十一共有射影の被覆はthm:cy-shared-segre-component-cover。非共有五射影、零交換子の正次元群、全CY被覆は未完。

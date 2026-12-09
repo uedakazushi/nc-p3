@@ -1765,6 +1765,85 @@ $\overline{\mathcal B}$ に含まれる。
 全域の被覆はこの既約性と閉性から得るのであり、有限標本で全母数のAS性を推定していない。
 \end{proof}
 
+\subsection{共有Segre型の一交換子全域と多項式軌道収縮}
+\begin{theorem}[共有Segreの七射影の同時収縮と全十一射影の被覆]
+\label{thm:cy-shared-segre-component-cover}
+固定as4のCY一交換子分類の共有Segre表示
+\[
+ U_0=\langle a^2,ab,ac,bc\rangle,\qquad U=U_0+kq
+\]
+を用いる。$q$ が
+\[
+ ad,\quad ad+b^2,\quad ad+b^2+c^2,\quad bd,\quad bd+c^2,
+       \quad b^2,\quad b^2+c^2
+\]
+のいずれかである全標準AS対象は、固定した自身の軌道内から多項式窓へ収縮する。
+従ってこれらの点を通る全indexed成分は
+\[
+ \mathcal L,\quad\mathcal Q,\quad\mathcal N,\quad\mathcal P,
+             \quad S(2,3),\quad E(3)
+\]
+のいずれかである。各通常源の関係閉包の全標準AS境界も、この六成分の和に含まれる。
+
+残る四射影も含め、共有Segre型の全十一射影の標準AS像と各源の全標準AS境界は
+上の六成分と $\mathcal B,\mathcal W$ の和で覆われる。
+通常表示を持つこれらの点の最小周期は1である。
+この結論は、非共有型の五射影や全CY像の被覆を主張しない。
+\end{theorem}
+\begin{proof}
+固定出典の正規形と全次数AS定理を採用する。出典・係数域・読取範囲は
+\path{research/BASELINE.md}に固定する。新しい比較は次の一つの重みによる。
+共有座標順 $(a,b,c,d)$ では
+\[
+                   \omega=(0,-1,-2,-4)
+\]
+とする。六つの逆順語を列 $(ba,ca,da,cb,db,dc)$ とし、必要な場合は
+その六列の小行列で関係を正規化する。
+$q=ad$ の(SC)だけは出典の座標順が共有座標の $(b,c,d,a)$ なので、
+出典順で $\omega=(-1,-2,-4,0)$ を使う。
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+追加射影 & 固定表示 & 係数の全許容域\\
+\midrule
+$ad$ & SC & $\epsilon=0,1$\\
+$ad+b^2$ & SPQ1, SPQ2 & $j\in k$; $t(t-1)(t+1)\ne0$, $u,v\in k$\\
+$ad+b^2+c^2$ & SPT1 & 同じ $t,u,v$ の域\\
+$bd$ & STP14 & $\lambda\in k$\\
+$bd+c^2$ & STS1 & $h\ne0$, $\lambda\in k$\\
+$b^2$ & SOS1 & 一点\\
+$b^2+c^2$ & TWS1 & 一点\\
+\bottomrule
+\end{tabular}
+\end{center}
+SPTではSPQ2の第六関係へ指定の平方項を加えた表示を用いる。
+SPQ2とSPTの正規化小行列は $t,t-1,t+1$ のみを分母とし、
+$u,v$ や $3t-1,t-3$ による除算はない。
+従って $t=1/3,3$ の全特殊族を含む。STSでは $h$ のみを反転し、$h=-1/4$ も含む。
+
+\path{computations/verify_external_relation_families.py} の
+\path{--contraction-only} は、外部入力の六行について全有理関数係数を扱い、
+分母が指定した単元の積で除かれることと、最小重み六平面が定数の交換子空間であることを確認する。
+SC以外の行の最小重みは $(-1,-2,-4,-3,-5,-6)$、
+SCの出典行順では $(-1,-3,-2,-5,-4,-6)$ となる。
+全ての追加項の重み差は正の整数で、最大6である。
+これは一般値での階数計算ではなく、全許容母数で同じ六最小項を持つ恒等式である。
+補題\ref{lem:weighted-commutator-contraction}から、全次数平坦な軌道収縮と六成分への所属を得る。
+
+各既約通常源の全AS境界への包含は、系\ref{cor:cy-two-source-closures-image}の証明と同じ
+最高交叉の一次元開集合上の正則写像と閉性による。
+有限個の成分の和への包含を延ばしているので、先に六成分の一つを特定する必要はない。
+境界点を通る他の全成分までこの閉性だけで制限するのではない。
+
+固定\path{cor:cy-one-commutator-rankfour-complete}の全十一共有射影表で、
+$q=d^2,(b+c)d$ はAS点を持たない。
+残る $d^2+b^2,d^2+b^2+c^2$ は共有平方二源と四交差源に入り、
+定理\ref{thm:cy-shared-square-reversible-image}、
+定理\ref{thm:cy-cross-sources-in-walsh}の全AS閉包の包含を適用できる。
+これで全十一射影を尽くす。通常graded同型類の数をindexed成分数へ移していない。
+\end{proof}
+
 \subsection{CY一交換子の中央twistと対向対称化}
 \begin{theorem}[等方片外側源の全AS像]
 \label{thm:cy-isotropic-central-image}
