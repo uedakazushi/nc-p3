@@ -171,8 +171,90 @@ def binary_quadratic_field_identities():
             'nonempty_dense_three_line_chart_discriminant':1}
 
 
+def matrix_ore_contractions():
+    """Two universal Laurent-polynomial families, including r=-1 and r=1.
+
+    All ambiguities and all six generic change-of-generator identities are
+    checked over Q(r,kappa,alpha,beta,h,F), not at sample parameter values.
+    """
+    K,r,k,a,b,h,F=field('r,kappa,alpha,beta,h,F',sp.QQ)
+
+    def reducer(rules):
+        @lru_cache(None)
+        def normal(word):
+            for pos in range(len(word)-1):
+                pair=word[pos:pos+2]
+                if pair in rules:
+                    out=defaultdict(lambda:K.zero)
+                    for replacement,c in rules[pair].items():
+                        for w,v in normal(word[:pos]+replacement+word[pos+2:]).items():
+                            out[w]+=c*v
+                    return {w:v for w,v in out.items() if v}
+            return {word:K.one}
+        def reduce(poly):
+            out=defaultdict(lambda:K.zero)
+            for word,c in poly.items():
+                for w,v in normal(word).items():out[w]+=c*v
+            return {w:v for w,v in out.items() if v}
+        return reduce
+
+    def old_rules(f):
+        return {(1,0):{(0,1):K.one},(2,0):{(0,2):1/r},
+                (2,1):{(1,2):r},(3,0):{(0,3):r},
+                (3,1):{(1,3):1/r},(3,2):{(2,3):K.one,(1,1):f}}
+
+    J=old_rules(F)
+    J[3,0][0,2]=k*(1-r)/r
+    J[3,1][1,2]=k*(r-1)/r
+    C=-a*k/r-b
+    U={(1,0):{(0,1):K.one},
+       (2,0):{(0,2):1/r,(0,1):k/r},
+       (2,1):{(1,2):r,(1,1):-k},
+       (3,0):{(0,3):r,(0,2):-a*(r+1)/r,(0,1):C},
+       (3,1):{(1,3):1/r,(1,2):a*(r+1)/r,(1,1):(b-a*k)/r},
+       (3,2):{(2,3):K.one,(1,3):-k/r,(1,2):C,(1,1):h}}
+    e=r-1;B=2*a*k+b*e
+    f=h-k*B/(r*e**2)+k*C/e
+    changes=[([{0:K.one},{1:K.one},{2:K.one},{3:K.one,2:k/(r+1)}],J,F),
+             ([{0:K.one},{1:K.one},{2:K.one,1:k/e},
+               {3:K.one,2:a/e,1:B/e**2}],U,f)]
+    results=[]
+    for change,rules,old_f in changes:
+        reduce=reducer(rules)
+        for i,j,l in combinations(range(4),3):
+            assert reduce({pair+(i,):v for pair,v in rules[l,j].items()}) == \
+                   reduce({(l,)+pair:v for pair,v in rules[j,i].items()})
+        old_reduce=reducer(old_rules(old_f))
+        def expand_pair(pair):
+            return {(i,j):u*v for i,u in change[pair[0]].items()
+                    for j,v in change[pair[1]].items()}
+        for pair,replacements in rules.items():
+            error=defaultdict(lambda:K.zero,expand_pair(pair))
+            for replacement,c in replacements.items():
+                for w,v in expand_pair(replacement).items():error[w]-=c*v
+            assert old_reduce(error)=={}
+        # Only r is inverted in the final family; the contraction changes may
+        # have poles at r=+/-1, but the relations themselves do not.
+        for replacements in rules.values():
+            for c in replacements.values():
+                denominator=sp.denom(c.as_expr())
+                den_poly=sp.Poly(denominator,*map(sp.Symbol,
+                    ['r','kappa','alpha','beta','h','F']))
+                assert len(den_poly.monoms())==1
+                assert all(n==0 for n in den_poly.monoms()[0][1:])
+                assert denominator.subs(sp.Symbol('r'),1).is_number
+                assert denominator.subs(sp.Symbol('r'),-1).is_number
+                assert denominator.subs(sp.Symbol('r'),1)!=0
+                assert denominator.subs(sp.Symbol('r'),-1)!=0
+        results.append({'four_complete_PBW_ambiguities':'PASS',
+                        'six_generic_change_identities':'PASS',
+                        'coefficient_ring':'Q[r,r^-1,kappa,alpha,beta,h,F]'})
+    return dict(zip(('minus_one_contraction','plus_one_contraction'),results))
+
+
 if __name__=='__main__':
     print(json.dumps({'quantum':quantum_contraction(),'potential':potential_identities(),
                       'linear_fields':linear_field_identities(),
                       'binary_quadratic_fields':binary_quadratic_field_identities(),
+                      'matrix_ore_contractions':matrix_ore_contractions(),
                       'status':'PASS'},indent=2))

@@ -1,30 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1773,
+  "mathematical_version": 1774,
   "organization_revision": 6,
-  "scope": "全八係数の二変数二次場Ore族の量子包含、固定有限三点・二点層の全母数比較、一交換子全層と正交換子数全層の成分被覆。全indexed分類は未完。",
+  "scope": "行列Ore二合流族の全母数AS平坦包含、三変数二次導分全18係数のS(2,3)包含、固定零交換子正次元基点全五型の両符号比較。全indexed分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "d446a2fe2f69b4d48ca39bd90a85eaae8ebfe6af",
+  "source_baseline": "03d0fc7ca34860b35c3eaa84ec57c9dbd89c6c4a",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/ore_component_limits.tex:thm:binary-quadratic-field-quantum",
-      "research/notes/graded_image_fibers.tex:prop:selected-three-two-point-images",
-      "research/notes/graded_image_fibers.tex:cor:selected-one-commutator-component-cover",
-      "research/notes/graded_image_fibers.tex:cor:selected-positive-commutators-component-cover"
+      "sections/ore_component_limits.tex:thm:matrix-ore-two-contractions",
+      "sections/polynomial_pullback_component.tex:cor:all-quadratic-derivations-s23",
+      "research/notes/graded_image_fibers.tex:prop:selected-zero-positive-base-images"
     ],
-    "checked": "二元三次式と三不変直線、一般点での内的収縮への代入、全八係数族のPBW自由性と閉包延長を単独点検。三点の全h・二点の全p,q,r,sで自己同型、twist、単元小行列と全関係一致を両符号で再生成。三交換子の残る二類を公開二平方族へ直接比較し、指定源被覆定理へ統合。",
+    "checked": "二つの有理基底変更の全六恒等式、特殊r=±1での正則係数、第一Ore基底上の導分恒等式の延長、第二自己同型の逆を単独点検。全18係数の発散除去と十五係数束の閉包を既存証明へ接続。固定全五型の両符号を単元小行列で比較し、Q11閉境界排除と全正次元統合定理を区別。",
     "limits": "独立監査・形式証明・新規性確定ではない。外部の全AS性・分類網羅性は固定定理への依存。全AS被覆・全周囲成分・全忘却ファイバーは未決定。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/ore_component_limits.tex:thm:inner-ore-quantum-contraction",
-      "sections/ore_component_limits.tex:cor:symmetric-quotient-central-component",
-      "sections/global_component_coverage.tex:thm:quantum-two-square-component-bridge",
-      "sections/central_pbw_components.tex:lem:reversible-contains-all-ci-sharp"
+      "sections/central_pbw_components.tex:prop:central-pbw-matrix-ore-family",
+      "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+      "sections/polynomial_pullback_component.tex:thm:polynomial-pullback-branch-uniform-ore",
+      "sections/ore_component_limits.tex:cor:binary-hamiltonian-central-component"
     ],
-    "retained_not_reexecuted": "main1772の全2512結果と資産を保持。変更したOre検証器と関係twistの直接比較を実行。過去の四位置・全成分検算は一括再実行していない。",
+    "retained_not_reexecuted": "main1773の全2516結果と資産を保持。変更したOre検証器と両符号の関係twist比較を実行。全成分計算・巨大原稿全体は一括再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -35,10 +34,10 @@
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_QUARTER_ONE_COMMUTATOR_COMPLETE.tex",
-      "label": "thm:scalar-quarter-one-commutator-complete",
-      "blob": "d3e38de27f00beac7d1d6d3a902b8137c1597070",
-      "checked": "Pinned finite-three/two-point direct statements and Ore proof sections, three-commutator full statement, positive-commutator integration selectively read. Exact paths/blobs/ranges in BASELINE. Zero-commutator positive-base integration read as next input; its coefficient tables not yet adopted."
+      "path": "research/proofs/SCALAR_QUARTER_ZERO_COMMUTATORS_POSITIVE_BASE_COMPLETE.tex",
+      "label": "thm:scalar-quarter-zero-commutators-positive-base-complete",
+      "blob": "6bf94cba7a2484dfee17b88471479bc85c636df1",
+      "checked": "Pinned Q10 full statement/proof, Q11 full integration and Q11 open statement/automorphisms read selectively. Exact paths/blobs/ranges in BASELINE. Full source coverage and all-AS claims remain external inputs, not independently audited. Private coefficient tables were not copied."
     }
   },
   "primary_sources": {
@@ -76,32 +75,27 @@
     {
       "command": "python computations/verify_ore_component_limits.py",
       "result": "PASS",
-      "scope": "Existing universal identities retained and rerun; new binary quadratic three-line normalization, inner-limit parameters and nonzero discriminant1 checked exactly."
+      "scope": "Existing exact identities retained and rerun. Each new universal matrix-Ore family: all six generic-change identities, all four complete quadratic PBW overlaps and denominator ring checked over the full rational-function field. No finite parameter sampling."
     },
     {
-      "command": "python computations/verify_relation_symmetrizer.py",
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (eight private inputs)",
       "result": "PASS",
-      "scope": "Existing exact map and basis covariance self-check."
+      "scope": "Q_r,J,K,B_lambda in both signs: invertible source automorphism, exact target row spaces in both directions, constant minors1,1,±i. Q_r is symbolic inr; B symbolic inlambda. Fixed source completeness remains external."
     },
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (four private inputs)",
+      "command": "exact divergence and Hamiltonian identities",
       "result": "PASS",
-      "scope": "Q_h full symbolic h both signs: automorphism det−1, row minor1, all six twisted relations symmetric. Two-point full p,q,r,s both signs: det±i, row minors∓i,−1,−1; exact target binary-field Ore space. No source tables saved."
-    },
-    {
-      "command": "selected direct three-point Q0 and three-commutator comparisons",
-      "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "Q0 alternative twist gives central AS3 polynomial extension; three-commutator TC/CL six displayed relations compared to public bridge, three scalar identities evaluated inQ(i). All-AS source coverage remains external."
+      "scope": "B_lambda divergence vanishes identically; B0 equals the stated binary Hamiltonian differential extension in both signs."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Paths, JSON, expanded TeX inputs, labels and citations."
+      "scope": "Paths, JSON, tasks, expanded TeX inputs, labels and citations."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry roles, result references, queries and navigation."
+      "scope": "Entry bounds, result references, queries and navigation. Repeated plan summary shortened; proofs retained."
     },
     {
       "command": "git diff --check",
@@ -113,36 +107,37 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and global coverage scope26pages. New structural theorem page10 and source comparisons/coverage pages25–26 rendered and visually inspected; no clipping. A long parameter display was split into two lines; final scoped build has no overfull boxes. Command-option spacing corrected and rebuilt. Outside-scope references remain unresolved only in wrapper.",
+    "scope": "Research plan5pages and global coverage scope29pages. New matrix contraction pages11–12, all-derivation corollary page20, and source comparison pages28–29 rendered and visually inspected. No overfull boxes. Outside-scope references remain unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "research/plan_ja.tex": "7b169af98bc5205b0fb4686b9eacaf98c452ba47bf1b3c8052f92902f8cc77a8",
+      "research/plan_ja.tex": "9c858403ea7818bf0a8ad76e287453de57016d71bf8b706b9488d7d67c341bd8",
       "sections/global_component_coverage.tex": "6d9c4054bf27e3b3d79d065d5c36bfaf29889f7dc3266573772c530183fd1ef7",
-      "sections/ore_component_limits.tex": "4a2b653e19c397b41d7cce5f871d08fbecabbd25dcd214b5b13e81f60adbe343",
-      "research/notes/graded_image_fibers.tex": "e695178e8b1d60760d019d652a730b76bc132b8b7fa5dae20a5e06a1dccfee9b"
+      "sections/ore_component_limits.tex": "db8ceeba474e7b685e5d47151432bbb0679b58e1315059d724ae6e0e666b6f38",
+      "sections/polynomial_pullback_component.tex": "1ac48d1326eed9780da5bfaf11df5279092c9dd5d5cb3a044c25ab7840b5055c",
+      "research/notes/graded_image_fibers.tex": "777837a638a4892336348aad94b3ca4fe86c4c8c009ba5a33ce8613e64ad5d2e"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2516,
-    "current_description": "全2512既存結果と資産を保持。公開二次場包含定理、有限三点二点比較、全一交換子と全正交換子数の被覆を追加。"
+    "result_count": 2519,
+    "current_description": "全2516既存結果と資産を保持。二合流族、全三変数導分の成分包含、固定零交換子正次元基点全像の包含を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only main references for1772 updated at83a6f8f2caf0a816092f9d826c5c30f1c25b0e64 and exact readback verified; current1773 sync follows successful target save.",
+    "shared_hub": "Metadata-only main references for1773 updated at7685d21d8287a1bc6481bb0ad7c59053d96bffe7 and exact readback verified; current1774 sync follows successful target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
     "computations/verify_relation_symmetrizer.py": "36bc26710b52e2bdc4bc0b00bf29aaa3caf9a3508b149e9e93bedfbd39abaab6",
-    "computations/verify_ore_component_limits.py": "da55f65e510569b11fdd7dfb1c5addd373e63fb722e8c08021309ff29f6ea046"
+    "computations/verify_ore_component_limits.py": "ebf203e0684c3add6214df4e2e16780a82f19b7aa52cd17c98cd0262a8d42f9d"
   }
 }

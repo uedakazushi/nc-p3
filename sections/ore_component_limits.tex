@@ -152,6 +152,79 @@ $e\ne0$ では $z-w$ への変更で四変数量子代数になり、$e=0$ が�
 最高核直線と成分の閉性により包含が従う。
 \end{proof}
 
+\subsection{行列Ore族の二つの合流極限}
+\begin{theorem}\label{thm:matrix-ore-two-contractions}
+以下の二族は、記載した全係数で標準14641型quadratic Koszul左右AS正則であり、
+そのindexed窓はOre62次元成分 $\mathcal Q$ に属する。全点の最小周期は1である。
+いずれも $r\in k^\times$ とし、残りの母数は任意に取る。
+\begin{enumerate}
+\item 母数 $\kappa,F$ の族を
+\begin{align*}
+ ba&=ab,& ca&=r^{-1}ac,& cb&=rbc,\\
+ da&=rad+\kappa(1-r)r^{-1}ac,&
+ db&=r^{-1}bd+\kappa(r-1)r^{-1}bc,& dc&=cd+Fb^2
+\end{align*}
+で定める。特に $r=-1$ を除かない。
+\item 母数 $\kappa,\alpha,\beta,h$ に対して $C=-\alpha\kappa/r-\beta$ と置き、
+\begin{align*}
+ ba&=ab,& ca&=r^{-1}ac+\kappa r^{-1}ab,& cb&=rbc-\kappa b^2,\\
+ da&=rad-\alpha(r+1)r^{-1}ac+Cab,\\
+ db&=r^{-1}bd+\alpha(r+1)r^{-1}bc+(\beta-\alpha\kappa)r^{-1}b^2,\\
+ dc&=cd-\kappa r^{-1}bd+Cbc+hb^2
+\end{align*}
+で定める。特に $r=1$ を除かない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}[一般ファイバーでの基底変更]
+命題\ref{prop:central-pbw-matrix-ore-family}で
+$U=\langle a,b\rangle$, $\sigma=\operatorname{diag}(r^{-1},r)$ を選ぶ。
+残りの文字を $c_0,d_0$ とすると、$d_0c_0=c_0d_0+fb^2$ であり、
+$c_0$ は $\sigma$、$d_0$ は $\sigma^{-1}$ で $k[a,b]$ に作用する。
+第一族は $r\ne-1$ で
+\[
+       f=F,\qquad c=c_0,\qquad d=d_0+\frac{\kappa}{r+1}c_0
+\]
+とする。第二族は $e=r-1\ne0$, $B=2\alpha\kappa+\beta e$ とし、
+\[
+ f=h-\frac{\kappa B}{re^2}+\frac{\kappa C}{e},\qquad
+ c=c_0+\frac{\kappa}{e}b,\qquad
+ d=d_0+\frac{\alpha}{e}c_0+\frac{B}{e^2}b
+\]
+とする。六関係への代入で定理の式を得る。
+例えば第二族の $ab$ 補正は
+$[\alpha\kappa(r+1)/r-B]/e=C$ であり、$[d,c]$ の $b^2$ 係数は
+$f+\kappa B/(re^2)-\kappa C/e=h$ となる。極のある基底を特殊点へ代入するのではなく、
+分母が消えた六関係を全係数環上の族として用いる。
+\end{proof}
+\begin{proof}[全母数でのOre性と閉包包含]
+係数環は第一族で $k[r,r^{-1},\kappa,F]$、第二族で
+$k[r,r^{-1},\kappa,\alpha,\beta,h]$ とする。
+第一の三生成部分は $k[a,b][c;\sigma,\delta_c]$ である。
+第一族では $\delta_c=0$、第二族では
+$\delta_c(a)=\kappa r^{-1}ab$, $\delta_c(b)=-\kappa b^2$ で、
+$\delta_c(ba-ab)=0$ は直接成立する。
+第四文字のOre自己同型は、第一族では
+\[
+       \tau(a)=ra,\qquad \tau(b)=r^{-1}b,\qquad \tau(c)=c,
+\]
+第二族では最後の式を $\tau(c)=c-\kappa r^{-1}b$ と替える。
+後者の逆は $a\mapsto r^{-1}a$, $b\mapsto rb$, $c\mapsto c+\kappa b$ である。
+残りの補正項を $\delta_d$ とする。$\tau$ が三関係を保つことと
+$\delta_d$ の $\tau$-導分整合性は一般の $r$ で前段の同型から成立し、
+既に全係数環上で自由な三生成Ore基底を用いると、その係数恒等式は特殊点にも成立する。
+従って全域が反復Ore拡大であり、$a^ib^jc^kd^l$ が全次数の自由基底となる。
+自己同型の可逆性、二次PBW性と既知のOre拡大定理からKoszul性・左右AS性が従う。
+これは有限次数のHilbert級数確認による結論ではない。
+
+固定した残りの母数に対して $r$ だけを動かすと、各次数は自由であり全点がASである。
+最高Koszul交叉は各点で次元1なので、その核直線は基礎変換と可換に正則に動く。
+一般ファイバーは前段と行列Ore命題により $\mathcal Q$ に属するから、
+有限Frobenius開部分内での成分の閉性により $r=-1$ と $r=1$ の特殊点も属する。
+\path{computations/verify_ore_component_limits.py} は有理係数の全母数体上で、
+六つの基底変更恒等式と、順序 $a<b<c<d$ の全四つの三文字重なりを再現する。
+関係係数の分母は $r$ の冪だけなので、他の母数の零値や例外値を取り落とさない。
+\end{proof}
+
 \subsection{任意の巡回三次ポテンシャルからの中心PBW持上げ}
 二次式と三次式の完全対称化をそれぞれ $\operatorname{sym}_2,\operatorname{sym}_3$ と書く。
 例えば $\operatorname{sym}_2(xy)=(xy+yx)/2$ である。

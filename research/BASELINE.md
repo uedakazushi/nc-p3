@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v94
+# 依存・一次文献・証明位置 — 2026-12-09 / v95
 
 ## 共鳴二成分所属の構造的入力
 
@@ -100,7 +100,21 @@
 
 `prop:selected-three-two-point-images` の変換と列規約で、非公開RとGを `verify_relation_symmetrizer.py --twist PATH` に渡す。三点は行列式−1、六次小行列1で全hの対称性を検算。二点は自己同型行列式±i、元の小行列∓i、twist後と目標の小行列−1で全p,q,r,sを比較した。Q0の別twistは中心多項式拡大となる。三交換子の二非量子類は公開二平方族への三係数代入で六関係が一致する。全一交換子と全正交換子数の源被覆は、指定固定統合定理を採用する条件付きの結果であり、全外部証明の独立監査ではない。
 
-次の零交換子入力は `SCALAR_QUARTER_ZERO_COMMUTATORS_POSITIVE_BASE_COMPLETE.tex`（blob6bf94cba7a2484dfee17b88471479bc85c636df1、全文）で、Q10のQ_r,J,KとQ11のB0,B1を残す。各直接Q10/Q11係数はまだ未取得。全基点の入口 `SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex`（blobe5d7200e4f79fedca48d7b4e114789d1e29cd573、全文）と `SCALAR_QUARTER_ALL_BASES_COMPLETE.tex`（blobd73951095dc0373a2e904067098d53431ce00c62、全文）も読んだ。有限長4,3,2,1の全直接表示は未取得で、全零交換子像の被覆を主張しない。固定papers/as4-scalar-quarter.tex（blob90f18201e3713c23132df163039e0eefeb5bac62）の入力名を必要箇所だけ調べた。主原稿を一括読込・再計算していない。
+次の零交換子入力は `SCALAR_QUARTER_ZERO_COMMUTATORS_POSITIVE_BASE_COMPLETE.tex`（blob6bf94cba7a2484dfee17b88471479bc85c636df1、全文）である。Q10のQ_r,J,KとQ11のB0,B1の比較は次項で完了した。全基点の入口 `SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex`（blobe5d7200e4f79fedca48d7b4e114789d1e29cd573、全文）と `SCALAR_QUARTER_ALL_BASES_COMPLETE.tex`（blobd73951095dc0373a2e904067098d53431ce00c62、全文）も読んだ。有限長4,3,2,1の全直接表示は未取得で、全零交換子像の被覆を主張しない。固定papers/as4-scalar-quarter.tex（blob90f18201e3713c23132df163039e0eefeb5bac62）の入力名を必要箇所だけ調べた。主原稿を一括読込・再計算していない。
+
+## 行列Oreの合流と零交換子正次元基点の全像
+
+公開 `thm:matrix-ore-two-contractions` は行列Ore族の二つの三角基底変更を全係数で計算し、分母が消えた関係から全次数自由な反復Ore族を構成する。特殊r=−1,+1を含め全ASであり、最高核直線と成分閉性からOre62包含を得る。`cor:all-quadratic-derivations-s23` は既存の発散除去と発散零十五係数束の稠密性を明示的に全18係数へ適用する。外部の係数表に依存しない構造結果である。
+
+固定commitは引き続き57f6b7e615d4b97135d688f11752f98841d9eb6f。次の直接入力は全てresearch/proofs下である。
+
+| ファイル | blob | 読取範囲・用途 |
+|---|---|---|
+| SCALAR_QUARTER_ZERO_COMMUTATORS_LINE_Q10_COMPLETE.tex | 550d1338c74c5ecef579162ae654c2c31fbe2c38 | 全文、QM1/QM2と三型の全被覆・許容域 |
+| SCALAR_QUARTER_ZERO_COMMUTATORS_LINE_Q11_COMPLETE.tex | ae2df93ee199473ca0084ff23088a3f7a1ff59af | 全文、閉境界を含む全二類への帰着 |
+| SCALAR_QUARTER_ZERO_COMMUTATORS_LINE_Q11_OPEN_COMPLETE.tex | 6b0a3944974c44a3fe339d8bde19a8b4d000b204 | 1–90行、QL3/QL4と二類の全AS定理 |
+
+`prop:selected-zero-positive-base-images` のGamma、二つの公開合流族への代入と三変数導分を用いる。`verify_relation_symmetrizer.py --twist PATH` の元・目標・twistの列4,8,12,9,13,14は小行列式1,1,±iで、全rまたは全lambdaを両符号で厳密比較した。私有JSONは再生成可能な一時入力であり転載しない。必要な入力の仕様と全変換は公開証明に保存した。B0のHamiltonianと全lambdaの発散も直接恒等式で確認。固定源の全被覆・全AS入力の独立監査ではない。有限基点の全零交換子像と全indexed成分被覆は残る。
 
 ## 二後続の現行依存
 
