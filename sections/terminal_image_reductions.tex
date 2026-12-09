@@ -1504,3 +1504,120 @@ CY・符号像の全成分所属と全忘却ファイバーはなお未決定で
 これは源の全像の還元であって、全indexed成分の被覆や各成分の全AS点・同型・交叉の
 完全分類を達成したという主張ではない。
 \end{proof}
+
+
+\subsection{CY型の交換子三本以上と二つの源閉包の全AS像}
+以下では四つの生成空間を通常表示によって同一視し、
+$S=\operatorname{Sym}^2V$, $K=\bigwedge^2V$、
+$c(A)=\dim(R\cap K)$ とする。この整数は通常表示の不変量であり、
+同じindexed対象の全てのgraded表示で一致するとは仮定しない。
+
+\begin{lemma}[反巡回な混合テンソルの反対二位置対称性]
+\label{lem:cy-mixed-bisymmetric}
+四次テンソル $w$ が $\tau w=-w$、$\tau=(1234)$ を満たすとする。
+このとき次の条件は同値である。
+\[
+ w\in(S\otimes K)\oplus(K\otimes S),\qquad
+ (13)w=(24)w=w.
+\]
+従って、この形の最高テンソルを持つ標準AS代数のindexed像は
+反転74次元成分 $\mathcal B$ に属する。
+\end{lemma}
+\begin{proof}
+$s=(12)(34)$ とすると、左の直和は $s$ の固有値 $-1$ の空間である。
+置換恒等式 $\tau s=(13)$、$s\tau=(24)$ から、$sw=-w$ と反巡回性は
+二つの反対位置交換による不変性を与える。
+逆に $(13)w=w$ と $\tau w=-w$ から $sw=-w$ を得る。
+また $\tau^2w=w$ なので、混合表示は二文字ブロック交換について対称である。
+標準AS性と定理\ref{thm:all-bisymmetric-as-closure}、
+定理\ref{thm:elliptic-pencil-reconstruction}により $\mathcal B$ への包含が従う。
+反対階数の必要条件だけで所属を判定していない。
+
+\path{computations/verify_cy_mixed_reversal.py}は、外部分類表を使わず
+$\mathbb Q$ 上の全反巡回66次元空間からこの同値を再生成する。
+混合かつ反巡回な空間は45次元、$S\otimes S$ 射影が零となる空間は46次元で、
+後者の $K\otimes K$ 射影は交代体積の一次元である。
+これは普遍的な線型恒等式の検算であり、AS性の有限判定ではない。
+\end{proof}
+
+\begin{theorem}[CY三交換子以上の全indexed像]
+\label{thm:cy-at-least-three-component-cover}
+標準14641型quadratic Koszul左右AS正則な通常CY代数で $c(A)\ge3$ であるものの
+全indexed像は
+\[
+                    \mathcal B\cup\mathcal P\cup S(2,3)
+\]
+に含まれる。全係数・全特殊値を含み、全点の最小周期は1である。
+より詳しく、$c=3$ の非等方外積型は全て $\mathcal B$、中心型 $\alpha$ は
+$\mathcal P$、Ore型 $\beta$ は $S(2,3)$ に入る。
+$c\ge4$ の全体は $S(2,3)$、$c=4$ の全体はさらに $\mathcal P$ に入る。
+\end{theorem}
+\begin{proof}
+固定出典\path{CY_VERONESE_EXCLUSION.tex}の全域排除と
+\path{CY_THREE_COMMUTATORS_REDUCTION.tex}の構造帰着を用いる。
+$c=3$ の最高テンソルは
+\[
+ w=\gamma\Omega+\sum_{j=1}^3(q_j\otimes\omega_j+\omega_j\otimes q_j),
+ \qquad q_j\in S,\quad\omega_j\in K
+\]
+であり、両三組は独立である。$\gamma\ne0$ なら $W=\langle\omega_j\rangle$ は
+外積対に関して全等方で、最大等方の二型 $\alpha,\beta$ に限られる。
+従って非等方型では $\gamma=0$ であり、前補題を直接適用できる。
+外積制限階数1、2、3、非被約基点、鉛筆の全退化、自己同型群の次元増大も除かない。
+実際、$\gamma=0$ の全AS点は外積型によらず同じ補題で覆われる。
+
+$\alpha$ 型は全域で巡回三次ポテンシャルの正則中心持上げであり、
+固定\path{thm:cy-three-alpha}は、その三元商のAS性も結論として与える。
+従って定理\ref{thm:cubic-potential-central-component}が適用でき、
+全像は $\mathcal P$ に属する。$\gamma=0$ の部分は同時に $\mathcal B$ に属する。
+$\beta$ 型は固定\path{thm:cy-three-beta}による可換三変数環上の斉次二次導分Ore拡大である。
+系\ref{cor:all-quadratic-derivations-s23}は全導分を含むため、全像は $S(2,3)$ に属する。
+以上が五つの外積型を尽くす。
+
+$c=4$ は固定\path{thm:cy-four-commutators-structure}により、
+可換三変数環上の二変数Hamiltonian導分Ore拡大である。
+同じ導分包含と系\ref{cor:binary-hamiltonian-central-component}から
+$S(2,3)\cap\mathcal P$ に入る。
+$c=5,6$ は固定\path{thm:scalar-large-commutators}の三類で、いずれも
+可換三変数環上の二次導分Ore表示を持つため $S(2,3)$ に属する。
+この議論は源の通常同型分類の個数をtarget成分数へ移すものではない。
+通常単冪twistによる持上げにも同じindexed包含が適用できる。
+CYの $c=0,1,2$ と、全indexed対象の被覆はまだこの定理の外にある。
+\end{proof}
+
+\begin{corollary}[非等方CY源・中央源の全AS境界]
+\label{cor:cy-two-source-closures-image}
+固定as4の通常関係閉包 $Z_{\mathrm{cy},3}$ と $Z_{\rm ce}$ の
+全標準AS点のindexed像は、それぞれ $\mathcal B$ と $\mathcal P$ に含まれる。
+特殊点で $c(A)$ や自己同型群次元が増大してもよい。
+この結論では、その特殊点の通常表示が元の一般正規形を保つことや、
+$Z_{\rm ce}$ の特殊点に三次元AS商を指定できることを追加仮定にしない。
+特に、六関係が独立な中央三次ポテンシャル係数族のうち、対象自体が標準ASである全点は
+$\mathcal P$ に属する。
+\end{corollary}
+\begin{proof}
+固定\path{prop:moduli-cy-nonisotropic-incidence}は、非等方三交換子の
+稠密AS族の通常関係閉包を $Z_{\mathrm{cy},3}$ と同定する。
+固定\path{prop:moduli-central-terminal-ordinary}は、六関係独立な
+中央ポテンシャル係数族の飽和閉包を $Z_{\rm ce}$ と同定し、
+三次元AS商を持つ係数の部分族だけでも同じ閉包を与えるとする。
+前定理と定理\ref{thm:cubic-potential-central-component}により、
+それぞれの稠密な部分族の最高テンソル像は主張するtarget成分に入る。
+
+全AS境界へ延長する際の正則性を確認する。いずれの既約関係閉包 $Z$ でも
+\[
+ K_4(R)=(R\otimes V^{\otimes2})\cap(V\otimes R\otimes V)
+                    \cap(V^{\otimes2}\otimes R)
+\]
+は一般点で一次元であり、核次元の上半連続性から全点で少なくとも一次元である。
+従って次元がちょうど1となる $Z^\circ$ は開で、全標準AS点を含む。
+その核直線は直線束であり、$R\mapsto[K_4(R)]$ は $Z^\circ$ 上の正則射である。
+$\overline{\mathcal B}$ または $\overline{\mathcal P}$ の逆像は閉で、
+上の稠密像を含むから $Z^\circ$ 全体を含む。
+標準AS点へ制限し、四位置基底変更で飽和すれば結論を得る。
+全AS軌跡のZariski開性を仮定せず、有限次数検査から全次数AS性を推定していない。
+
+これにより、有限射影自己同型群を持つCY源の十四閉包のうち、
+三交換子の二閉包を全AS境界込みで接続した。
+残る十二閉包および $c\le2$ の非有限群部分、他の低位終端、全忘却ファイバーの分類は別義務である。
+\end{proof}

@@ -1,34 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1815,
+  "mathematical_version": 1816,
   "organization_revision": 6,
-  "scope": "十五AS成分と32/38終端の還元を保持。スカラー四分の一型の正反二終端を全域でCY・二対二符号像・Walsh75・反転74・中央67・負64・C65へ含めた。有限射影群、非スカラートーラス、残る単冪群の三場合で尽くす。単冪側の残存O二母数全域は位数四自己同型の最高指標によりCYとなり、Jordan4/22の排除入力も普遍線型計算で再生成した。源の部分層を未処理へ戻さない。残る六終端は二平面Xと共役を残す一終端、位数二四終端、CY一終端。大域全被覆・周期1非交叉成分・全AS点分類・全忘却ファイバーは未完。",
+  "scope": "十五AS成分と32/38終端の還元を保持。スカラー四分の一二終端は全域処理済み。CY型のc>=3全対象を反転74・中央67・多項式導分63へ含め、非等方CY源Zcy3と中央源Zceの全AS境界もそれぞれ反転74・中央67へ接続した。混合反巡回テンソルの置換恒等式で全退化層を一括処理し、源の成分数をtargetへ移さない。残る六終端は二平面Xと共役を残す一終端、位数二四終端、CY一終端。CYのc<=2、有限群側の残る十二源閉包、全indexed大域被覆・全AS点分類・全忘却ファイバーは未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "37ff73a587a6aadcafc736360a5e496dcc521b6c",
+  "source_baseline": "9983fa61f20988e8324078838e287b437d0fdf67",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:scalar-quarter-unipotent-cy",
-      "sections/terminal_image_reductions.tex:thm:scalar-quarter-complete-terminal-reduction"
+      "sections/terminal_image_reductions.tex:lem:cy-mixed-bisymmetric",
+      "sections/terminal_image_reductions.tex:thm:cy-at-least-three-component-cover",
+      "sections/terminal_image_reductions.tex:cor:cy-two-source-closures-image"
     ],
-    "checked": "線形代数群三分割、非半単純中山とその対数の中央化、解除後への全群保存、四Jordan型の全場合、Oの有限最高指標、全二終端の接合。",
-    "limits": "単独自己点検。固定全通常分類・全AS証明の独立再監査、残る六終端・大域全被覆・全ファイバー・全点分類は未完。"
+    "checked": "普遍置換恒等式、c>=3の全五外積型と大交換子層、既存全母数包含の仮定、二つの源閉包の全AS点を含む最高核定階数開。",
+    "limits": "単独自己点検。固定源全分類の独立再監査・残る低位像・大域全被覆・全ファイバーは未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned QUADRUPLE211_QUARTER_ORBITS and REGULARITY, full all-parameter groups and PBW/Frobenius AS criterion",
-      "Pinned QUADRUPLE31_QUARTER full two-family groups; QUADRUPLE22_QUARTER and MODULI_REGULAR_UNIPOTENT_TOP exclusions",
-      "Universal cyclic60-dimensional space and Jordan action reconstructed overQ(i); no private coefficient table",
-      "Whole polynomial O top overQ(i)[A,B], constant aubc coefficient1 and rank6 minor1",
-      "Retained finite-group and all-torus scalar-quarter image results"
+      "Pinned CY_VERONESE_EXCLUSION, CY_THREE_COMMUTATORS_REDUCTION, CY_FOUR_COMMUTATORS, SCALAR_LARGE_COMMUTATORS full structural source statements/proofs",
+      "Pinned central ordinary closure and fixed moduli1791–1962,2862–2908,3023–3048 selected closure/potential inputs",
+      "Retained all-bisymmetric AS closure, central-potential and all-quadratic-derivation component theorems",
+      "Universal rational anti-cyclic tensor space and slot permutation identities"
     ],
-    "retained_not_reexecuted": "全2611結果を保持。七源成分全像・トーラス・他終端の重い計算は再実行せず、変更した二命題と直接入力だけを検算。",
+    "retained_not_reexecuted": "全2613結果を保持。今回の三命題と直接依存のみを点検し、既存巨大計算を再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/QUADRUPLE211_QUARTER_ORBITS.tex",
-      "blob": "a1d46578f68df19176f6531de006d168ca32a013",
-      "scope": "Full normal forms, all exceptional parameter domains and full automorphism groups; all-degree AS from the direct REGULARITY proof."
+      "path": "research/proofs/CY_THREE_COMMUTATORS_REDUCTION.tex",
+      "blob": "17e6df7f4eab519ca805b3b3399f1ed122d7935d",
+      "scope": "Full structural reduction and alpha/beta recognition; the normal-form counts are not transferred to indexed components."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -68,26 +68,21 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_scalar_quarter_unipotent_exclusions.py",
+      "command": "python computations/verify_cy_mixed_reversal.py",
       "result": "PASS",
-      "scope": "Entire primitive cyclic eigenspace60 overQ(i), all nilpotent invariant weights; Jordan4 maximal weight5, Jordan22 highest6-dimensional space with Pfaffian quadratic span21. Conjugation includes the other sign."
-    },
-    {
-      "command": "python computations/verify_external_eighth_images.py --input PATH",
-      "result": "PASS",
-      "scope": "O wholeQ(i)[A,B] support44, H exponents[0,0,4,6] atorder8, top character2, inverse Nakayama source[2]*4, CY output. Constant coefficient1 and rank6 unit chart(1,2,3,6,7,11) independently checked during external reconstruction; no generic A!=0 restriction."
+      "scope": "FullQ anti-cyclic66, mixed45, both-opposite-symmetric45, noSS46, KKprojectionvolume1. No private tables."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Structure only; startup30709bytes, all current paths/labels/result links, diff whitespace."
+      "scope": "Structure only; bounded startup30788bytes, all paths/expanded labels/registry links and whitespace checks."
     }
   ],
   "tex": {
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal-image proof extension22pages, addedpages21–22 visually reviewed; currentplan5pages, changedpage2 visually reviewed. No overfull/underfull boxes.",
+    "scope": "Terminal-image wrapper24pages, newsectionpages22–24 visually reviewed; plan5pages, changedpage4 visually reviewed. No overfull/underfull boxes; references outside wrapper unresolved as declared.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
@@ -97,15 +92,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2613,
-    "current_description": "全2611結果を保持。単冪側の全CY像とスカラー正反二終端の全還元を追加。32/38へ更新し、残る六終端と大域全被覆を分離。"
+    "result_count": 2616,
+    "current_description": "全2613結果を保持。普遍対称性、CYc>=3全像、二源の全AS境界の三結果を追加。終端32/38と十五既知成分の数を変更しない。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target37ff73a5 synchronized in shared hubdf737dbd1a55a599192182cab0a7b8e3fa21f71e v1.171; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target9983fa61 synchronized in shared hub8f0ad27a47534fc7873be89cf8b567b1167976de v1.173; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

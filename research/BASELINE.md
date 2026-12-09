@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v136
+# 依存・一次文献・証明位置 — 2026-12-09 / v137
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1085,4 +1085,22 @@ verify_external_torus_reduction.pyにはunit_polynomialsを追加した。既定
 
 各自己同型は中山およびその単冪対数と可換するので、非半単純表示のトーラスは解除後へ残る。この事実と全群表により、O以外のJordan211および全Jordan31を、トーラスなしの残余から除く。有限群・トーラス・残る単冪の三場合で全スカラー±iを尽くし、32/38終端へ更新した。源の通常群とindexed群、全像還元と全AS対象被覆は区別する。
 
-次の低位像の入口MODULI_CY_FINITE_COMPLETE.tex（blob78c025e997f8cbee8fd1d1d7823918a6147f3c39）を全文取得した。有限射影群側の十四源閉包を述べるが、まだその十四行の新たな全係数入力は採用していない。c=3のZcy3/Zceから既存中央potential定理への接続を調べる。検索で発見した直接パスMODULI_CENTRAL_TERMINAL_ORDINARY.texと、c=0入口MODULI_CY_COLLIDING_POINTS.texはまだ固定版を取得していない。Pym六成分の可換窓近傍だけから全CY像を覆ったとはしない。
+## CY三交換子以上と二つの源閉包
+
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6f、research/proofs以下の直接入力は次の通り。全係数・全場合の構造結果を採用し、全通常軌道分類の独立再監査を主張しない。
+
+| ファイル | blob | 確認範囲・用途 |
+|---|---|---|
+| CY_VERONESE_EXCLUSION.tex | b7cb1adf01007344b79fba60cdfa62b039428444 | 全文、c>=3のSS成分排除 |
+| CY_THREE_COMMUTATORS_REDUCTION.tex | 17e6df7f4eab519ca805b3b3399f1ed122d7935d | 全文、五外積型、volume非零で最大等方、alpha商の全AS性、betaの全導分表示 |
+| CY_FOUR_COMMUTATORS.tex | c81b1767883d6295aa6c8c4673e101d8b408aa01 | 全文、全Hamiltonian導分表示を採用。全軌道表のtargetへの移植なし |
+| SCALAR_LARGE_COMMUTATORS.tex | 4d3888813f9294a752e6650444fce42695e09295 | 全文、c>=5の全三類のOre表示 |
+| MODULI_CENTRAL_TERMINAL_ORDINARY.tex | a7140ce9bba13b900119ec795d7976010e578786 | 全文、六関係独立な全係数域とAS商部分族の同じ通常閉包 |
+| MODULI_CY_FINITE_COMPLETE.tex | 78c025e997f8cbee8fd1d1d7823918a6147f3c39 | 全文、有限射影群側の十四源閉包入口 |
+| CY_COMPLETE.tex | c490fe1d09dae1ced2b7a4be19a85745cabb98c1 | 全文、全層の所在だけ。未取得のc0/1全表を採用済みとしない |
+
+固定papers/as4-moduli.tex（blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0）の1791–1962、2862–2908、3023–3048行を選択して読んだ。Zcy3の稠密四点AS族・非等方全源束の閉包、Zceの定義族と全potential係数の規約を確認した。新しいtarget包含には源23/22の成分数や接計算をtargetへ移さず、稠密源の像と最高核正則射を使う。CYの混合反巡回テンソルについて、s=(12)(34)、tau=(1234)の積が両反対交換になる恒等式は本repoの新しい接続証明である。verify_cy_mixed_reversal.pyが全256語から反巡回66、混合45、SS零46、KK射影volume1をQで再生成する。外部係数表を転記せず、AS性を有限計算から推定しない。
+
+c>=3全像はB74・P67・S23に入り、非等方Zcy3と中央Zceの全AS境界もそれぞれB74・P67へ延びる。後者は特殊点のAS商仮定を追加しない。二つの十四源閉包を処理したのであり、全CY・全indexed成分・全ファイバーを完成したものではない。
+
+次のc2入力MODULI_CY_SMALL_COMMUTATORS.tex（blob6d1ae5612221602c3feafa013f6f1d246d968acd）は全文、CY_TWO_COMMUTATORS_VERONESE_MIXED_RANKTWO.tex（blob8ca7ebbdea10290adba4704199f1cbe075ce4b34）は1–150行を読んだ。前者のthm:moduli-cy-two-ordinary-closureが全c2像を量子Q_qとVeronese A_t(0,0,0)の二通常閉包へ含める。VRはt(3t+1)(t-1)!=0、r全域がPBWで、一般r=0と全特別係数・等方I・VM1を同じ閉包へ結ぶ。これらのtarget所属は次手であり、未証明として保持する。量子側はLへの閉包延長、Veronese側は一般像の認証を先に行う。a,b共通拡大の可換極限だけから特定のPym成分へ入るとは推定しない。c0入口MODULI_CY_COLLIDING_POINTS.texは検索で発見済みだが未取得。Pym六成分の近傍定理を全CY被覆へ拡大しない。
