@@ -1,29 +1,28 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1781,
+  "mathematical_version": 1782,
   "organization_revision": 6,
-  "scope": "相異なる十三AS成分を認証済み。新しい65次元成分C65の零補正点は滑らかで、点曲線は次数7・種数5。内在的な楕円二重被覆から全射影安定群C8を証明し、一移動作用D→D^5により全gradedファイバーを四類で尽くした。C65は64次元の周期1 AS像Yを含み、一般周期は1または2。全成分被覆、一般周期の厳密値、C65の全AS点・同型・交叉は未決。",
+  "scope": "相異なる十三AS成分を認証済み。65次元成分C65の一般最小周期は2、一般射影安定群はC2と確定。零補正点はGIT安定かつ滑らかで、全安定群C8、全graded四類。全一移動の局所横断は四次元と二次元の二枝で、一次元で交わる。正の全台重みと飽和強エタール切片により全局所根を尽くした。全成分被覆、C65の全AS閉点・全同型・全交叉は未決。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "381ea545c9a857c3482e9b57f1e749a84f12d5ee",
+  "source_baseline": "1eeb20b90c12d2d4470aab6752e4a0974ad89e84",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/zero_witness_graded_fiber.tex:prop:zero-witness-intrinsic-curve",
-      "sections/zero_witness_graded_fiber.tex:thm:zero-witness-full-graded-fiber"
+      "sections/zero_witness_local_period.tex:prop:zero-witness-stability",
+      "sections/zero_witness_local_period.tex:thm:thirteenth-generic-period-two"
     ],
-    "checked": "全非零lambdaでHilbert-Burch高さ2・飽和・非混合性と稠密整アフィン部分から素性。五つの分岐点・三境界点の滑らかさ、次数と種数、唯一の線型シジジー点Pを確認。二重被覆とPの像固定による全群上界8、曲線グラフから全四位置群の単射、全一移動の捩れた四軌道と自己同型群の分裂を点検。",
-    "limits": "自己点検であり独立監査・形式証明・新規性確定ではない。全AS辺の一点性と固定基点の全次数AS性は従来の証明を保持し、全量再監査していない。C65一般周期の厳密値、全AS点・同型・交叉、大域被覆は未決。"
+    "checked": "全台の厳密正平衡、有限対角対称性から全Gramスカラー、有限安定群と極分解・一様凸性から閉軌道を直接証明。全八根の同時横断指標と固定空間を求め、巡回有限拡大の飽和強エタール切片で近傍の全根を尽くす。二枝の次元と交叉、一般周期2、全局所安定群型を点検。",
+    "limits": "自己点検で独立監査・形式証明・新規性確認ではない。Luna標準定理は既存原稿と同じ入力で、今回Numdamアクセス403のため一次原典を再読していない。全次数ASは従来の基点と一般点原理を保持し、全閉点AS条件は未認証。大域全被覆・全成分分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/alternating_graded_descent.tex:prop:zero-witness-alternating-period-one",
-      "sections/global_component_coverage.tex:thm:thirteenth-component-witness",
-      "sections/all_as_semistability.tex:thm:all-as-semistable",
-      "sections/four_window.tex:thm:finite-projective-graded-fiber",
-      "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      "sections/zero_witness_graded_fiber.tex:thm:zero-witness-full-graded-fiber",
+      "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component",
+      "sections/global_component_coverage.tex:thm:thirteenth-two-step-local-reduction",
+      "sections/walsh_full_component.tex:existing finite-extension Luna slice use"
     ],
-    "retained_not_reexecuted": "全2531既存結果と証明・計算資産を保持。新しいas4外部入力はなく、旧AS・点対応・有限化の依存を採用。独立全量監査ではない。",
+    "retained_not_reexecuted": "全2533既存結果を保持。基点全次数AS証明・点曲線全安定群・五次元滑らかさは既存認証を使用し、今回全再計算していない。固定as4のMODULI_COMPLETEだけを大域次手のため再読。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,19 +69,19 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_zero_witness_curve.py",
+      "command": "python computations/verify_external_zero_witness_period.py --input PATH (both signs)",
       "result": "PASS",
-      "scope": "All nonzero lambda, characteristic zero; exact public minors and syzygy, branch and boundary Jacobians, Hilbert polynomial, C8 preservation and four twisted classes."
+      "scope": "Q(i,sqrt2); top kernel, tangent66/orbit61/normal5, complete32-word support rank12 and strict balance minimum24/79. All8 fixed dimensions0,2,0,4,0,2,0,4; maximal fixed intersection1; full simultaneous character multiplicities."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Paths, JSON, tasks, expanded TeX references."
+      "scope": "Paths, JSON, tasks and expanded TeX labels."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry bounds and result navigation; condensed duplicate entry summaries."
+      "scope": "Entry roles and bounds, result navigation; condensed redundant navigation text."
     },
     {
       "command": "git diff --check",
@@ -94,7 +93,7 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Global coverage scope41pages and current plan5pages; new curve and full-fiber proof on pages9–11 rendered and visually inspected. No overfull boxes. Outside-scope references in the wrapper are not a whole-manuscript rebuild.",
+    "scope": "Global coverage wrapper refreshed to input the current section directly:33pages. New stability and local period proofs on pages16–18 rendered and visually inspected; current plan5pages compiled. No overfull boxes. External references in the limited wrapper remain outside scope.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
@@ -102,24 +101,25 @@
     "correction": "No TeX settings changed.",
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked.",
     "source_sha256": {
-      "research/plan_ja.tex": "f8ec8d7a7c7776f04d5fbaa8f908231c33c4b49e2adc9970c990f670b93344e0",
-      "sections/zero_witness_graded_fiber.tex": "c10ed4709d008ec62a7f8eece1f4130a7d98937aebd482aae836576ea7d780fb",
-      "sections/alternating_graded_descent.tex": "47a25a3bd8c4db39479ed86cb88ad96e2384c655620febe9b47dca536f829fd0",
-      "research/notes/graded_image_fibers.tex": "7c546d8ae011a527ce629761930e86d635b07401b2df08f4a9a006742525a6fa"
+      "research/plan_ja.tex": "cfa994613e6d0b4651d0b88b40b298ddf71fc9a9923c6b300c8abe386dd4a18f",
+      "sections/zero_witness_local_period.tex": "3c7dbe1abfd309e34b5f9953b81381791d3d7e73891a9bf2d2c8b5cbb05b99bd",
+      "sections/zero_witness_graded_fiber.tex": "a49469da8760ad4345ea3588433ff9304177a7e19149b38142498b9cdada6a8e",
+      "sections/two_step_smooth_component.tex": "37aaddeabcac83875c0675c48bc1b0a22cff2de7a3d238662a307060c3fa7efa",
+      "sections/global_component_coverage.tex": "bb5c53fb7b84f15874eabd624330dd2fd40d2ac164c1c7d210ebee860e088168"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2533,
-    "current_description": "全2531既存結果を保持し、内在点曲線と全gradedファイバーの二結果を追加。未認証の経路ノートを確定証明への参照と次の実際の障害に置換。"
+    "result_count": 2535,
+    "current_description": "全2533既存結果を保持し、安定性と全局所周期・一般周期2の二結果を追加。一般周期未決という現行入口の記述を更新。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Last confirmed shared checkpoint1e1ad3a5fefec8c492ae30aeefab4cb57f1d918f names target381ea545. Current proof will be synchronized after target save.",
+    "shared_hub": "Version1781 target1eeb20b9 was synchronized atae605d72eca8ce9d8db238e09eb1de99d283f996 and exact README content read back. Current proof will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
