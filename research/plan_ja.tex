@@ -6,12 +6,12 @@
 \usepackage{xurl}
 \title{nc-p3：現行研究方針と再開の入口}
 \author{}
-\date{2026年12月8日\quad 数学版1761・構成第5版}
+\date{2026年12月9日\quad 数学版1762・構成第6版}
 \begin{document}
 \maketitle
 
 \section{現在の実行状態と読む順序}
-\textbf{ユーザーの再開指示によりChatで数学研究を進めている。Cloud Codexは停止中である。}
+\textbf{Cloud Codexが研究全体を単独で担当し、従来のChatとの分担を解除する。}
 実行状態の正本は\path{research/STATE.json}、再開指示は\path{START_CODEX_ja.md}とする。
 主優先は\textbf{全対象の成分被覆とas4由来の周期1点への接続}である。
 \path{GLOBAL-005} / \path{as4-component-complement}から進み、
@@ -28,7 +28,7 @@ python3 scripts/research\_context.py task as4-component-complement
 を使う。必要な主張は\texttt{claim <ID>}、語句は\texttt{search <語句>}、
 ファイルは\texttt{sources <語句>}、定理は\texttt{label <ラベル>}から開く。
 課題に必要な仮定・結論・証明と直接依存を段階的に読む。
-STATEの全詳細、全ノート、主原稿の全入力、全計算、全Git履歴を起動時に一括で読まない。
+全原稿・全ノート・全計算の一括読込みは行わない。
 
 \section{研究固有の目標と達成基準}
 標数零の代数閉体上の標準14641型の四次元quadratic Koszul左右AS正則
@@ -139,8 +139,11 @@ Ore62次元成分$\mathcal Q$と既知の負64次元成分$\mathcal C_-$で被�
 一移動は$\theta\mapsto-\theta$、周期1は$\theta=0$と同値である。
 全$W_\theta$は負成分の滑らかな点で$\mathcal Q$の外にあり、
 $W_0$が一般周期2の負成分を周期1点へ接続する。
-次は二成分交叉と$CY=0$の全同型を決める。
-Chatは構造証明、Codex再開時は境界の四位置比較と所属の有限証明書を担当する。
+両成分への全点の所属と集合としての交叉は
+\path{thm:central-pbw-resonant-ore-membership}で決定した。
+三基準点への軌道極限により、$\mathcal Q$外の全点が負成分の滑らかな点と分かる。
+次は$CY=0$の全同型と大域被覆への接続を進める。
+保存後も完全分類へ寄与する次の課題を選ぶ。
 入力・完了条件は\path{as4-component-complement}を正本とする。
 
 \item \textbf{as4の系統との照合（AS4-IMAGE-013 / as4-image-atlas）。}
@@ -174,13 +177,11 @@ Chatは構造証明、Codex再開時は境界の四位置比較と所属の有�
 \path{research/classification_architecture.md}、文献とas4の限定した依存は
 \path{research/BASELINE.md}を参照する。外部as4全体を通常の起動で読まない。
 
-今回の検証対象は、共鳴二表示の全被覆・全AS性、周期上界と混合層の同型、
-Jordan族の成分交叉である。正確な八乗根係数体で、全35重量、両Schurイデアル、
-全横断接空間の二周期作用、全母数接階数192と四位置同型を検算した。
-既存の半安定性・純平方分類・対角2876台等の結果と検証範囲を保持するが、今回再実行はしていない。
-既存計算の一括再実行と全原稿の組版はしていない。
-変更節と本方針の組版は試みたが、今回の環境にLuaLaTeXのformatと日本語パッケージがなく、
-本文処理前に停止した。PDF生成と表示確認は未完である。
+今回の検証対象は、共鳴全ファイバーの二成分所属と集合としての交叉である。
+三基準点の正確な接階数191、全母数の対角軌道極限、行列Oreの六関係を検算し、
+滑らかな軌道極限からの全点排除と、既存の平坦Ore族による肯定的所属を自己点検した。
+既存の全被覆・全AS性・混合同型・Jordan接階数の検証は保持し、一括再実行していない。
+変更箇所と本方針を限定組版し、実施結果をvalidationに記す。主原稿全体の再組版は行わない。
 論理点検、厳密計算、構造検査、組版の実施結果は\path{research/validation.json}に分けて記録する。
 予定した検証を実施済みとせず、形式証明や人間の確認とも区別する。
 個別の再現コマンドは\texttt{research\_context.py commands <語句>}から選ぶ。

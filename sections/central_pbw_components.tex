@@ -3514,8 +3514,8 @@ $N$ は $-N$ になるが、$u\mapsto-u$ による再正規化で $\delta$ は�
 ここでは $a^4=-1$ とし、$i=a^2$ と置く。
 背景 $[w_a]$ の四面値は $(-1,1,1,-1)$ である。
 前小節の $a^8\ne1$ という仮定を外すと、変形方向だけでなく、
-成分所属と最小周期も変化する。以下の二表示は全ファイバーを覆うが、
-二表示間を含む全同型表と全点の成分所属を主張するものではない。
+成分所属と最小周期も変化する。以下の二表示は全ファイバーを覆い、末尾の所属定理で二成分への全点の所属を決める。
+二表示間を含む境界の全同型表は別の未解決課題である。
 
 語 $v_0v_1v_2v_3$ は純テンソルを表し、積による代数関係とは区別する。
 $R_a,S_a,F_j$ は前小節と同じものとし、新しい三方向を
@@ -4253,10 +4253,134 @@ $H^\circ$ の共役は二つの同じ冪零方向を共通倍率で変え、$s$ 
 通常の次数付きJordan--Ore代数から得た族なので最小周期は1である。
 \end{proof}
 
+\begin{lemma}[滑らかな軌道極限による成分の認識]
+\label{lem:smooth-orbit-limit-component}
+標数零の体上の有限型スキーム $F$ に連結代数群 $G$ が作用し、
+$z\in F(k)$ が滑らかで、通過する既約成分が $D$ 一つであるとする。
+ある射 $\gamma:\mathbb A^1\to F$ が
+$\gamma(0)=z$、$\gamma(e)\in G\cdot x$ ($e\ne0$) を満たすなら、
+$x$ も滑らかで、通過する既約成分は $D$ 一つである。
+特に $D$ と異なる既約成分には属さない。
+\end{lemma}
+\begin{proof}
+滑らかな軌跡は開かつ $G$ 不変なので、$\gamma^{-1}(F_{\rm sm})$ は0を含む開集合であり、
+非零の点を含む。従って $x$ は滑らかである。
+有限個の既約成分を連結群 $G$ はそれぞれ保つ。
+$x$ を通る成分 $E$ は $G\cdot x$ とその極限 $z$ を含むから $E=D$ である。
+\end{proof}
+
+\begin{theorem}[共鳴全ファイバーの二成分所属と交叉]
+\label{thm:central-pbw-resonant-ore-membership}
+$a^4=-1$ とし、定理\ref{thm:central-pbw-resonant-two-charts}の受理条件を課す。
+二つの既知成分への所属は、全母数で正確に次の条件である。
+\[
+\begin{array}{c|c|c|c}
+ &\mathcal Q&\mathcal C_-&\mathcal Q\cap\mathcal C_-\\\hline
+\mathrm A&X(A,B,C)=0&q=0&q=0,\ X(A,B,C)=0\\
+\mathrm B&C(X,Y,Z)=0&2q=CY&q=0,\ C(X,Y,Z)=0
+\end{array}
+\]
+ここで積と三つ組の等式は三つの積が全て零という意味である。
+$\mathcal Q$ の外の全点は周囲有限Frobenius候補の滑らかな点であり、
+通過する既約成分は $\mathcal C_-$ 一つである。
+$\mathcal Q$ に属する全点の最小周期は1である。
+
+特に表示Bの $C\ne0$ での必要条件 $Y=0,pXZ=0$ は十分でなく、
+正しい必要十分条件は $X=Y=Z=0$ である。
+表示Aの $q=0$ でも $pAX=0$ は十分でなく、
+正しい条件は $X=0$ または $A=B=C=0$ である。
+これらは当該商ファイバー上での集合としての所属と交叉であり、
+交叉スキームの冪零厚化や他の全商ファイバーを記述するものではない。
+\end{theorem}
+\begin{proof}[三つの滑らかな基準点と全母数への延長]
+$E_0,E_1,E_2$ を、表示Aで $p=q=0$, $X=1$ とし、
+$(A,B,C)$ をそれぞれ $(1,0,0),(0,1,0),(0,0,1)$ とした点とする。
+命題\ref{prop:central-pbw-resonant-negative-component}により全て $\mathcal C_-$ に属する。
+$K=\mathbb Q[a]/(a^4+1)$ 上で二隣接切断の六次主行列を取り、
+全200 Schur式を全256係数で微分すると、三点とも階数は191となる。
+従って射影接次元は64である。通過する既知成分の次元も64なので、
+局所環は正則であり、標数零より各点は滑らかである。
+この計算は三点それぞれの正確な係数体上で行い、一般行簡約の特異代入を使わない。
+
+以下、共通対角基底変更は背景の体積指標で規格化する。
+表示Aの $q=0$, $X\ne0$, $(A,B,C)\ne(0,0,0)$ を考える。
+文字順 $(u,x,y,t)$ で次の対角一径数群を用いる。
+\[
+\begin{array}{c|c|c}
+\text{条件}&\operatorname{diag}(u,x,y,t)&
+ (p,A,B,C,X)\text{ の像}\\\hline
+A\ne0&(1,e,e^{-1},e^2)&(e^2p,A,e^2B,e^4C,X)\\
+A=0,\ B\ne0&(e^{-1},1,1,e)&(e^2p,0,B,e^2C,X)\\
+A=B=0,\ C\ne0&(e^{-2},e^{-1},e,1)&(e^2p,0,0,C,X)
+\end{array}
+\]
+式\eqref{eq:central-pbw-resonant-chart-a}の非線型項も含めて、
+各行は全係数の恒等式である。規格化したテンソルの全係数に負冪はなく、
+$e=0$ へ有限Frobenius開部分内で延びる。
+極限の非零な $F_j$ 係数を $f$ とすると、
+$\operatorname{diag}(1,z,f/z,1)$、$z^2X=1$ によって極限は $E_j$ へ移る。
+代数閉体上なので必要な非零平方根を取れる。
+補題\ref{lem:smooth-orbit-limit-component}により、元の全点も滑らかで、
+通過する成分は $\mathcal C_-$ だけである。
+
+表示Bで $C\ne0$, $X\ne0$ の場合には $q=CY/2$ であり、
+同じ対角群 $(e^{-2},e^{-1},e,1)$ が
+\[
+ (p,q,C,X,Y,Z)\longmapsto
+ (e^2p,e^2q,C,X,e^2Y,e^4Z)
+\]
+を与える。極限は $E_2$ と同型なので、同じ結論を得る。
+$X=0$, $Y\ne0$, $Z=0$ の点は既存の $W_\theta$ と同型であり滑らかである。
+$Y\ne0$ で $Z\ne0$ なら式\eqref{eq:resonant-full-mixed-s}の交換と可逆な四位置剪断で
+$X\ne0$ の場合へ帰着する。
+$Y=0$, $Z\ne0$ の場合も同式の剪断が恒等となり、
+$(p,X,Z)\mapsto(-p,-iZ,iX)$ によって帰着する。
+従って $C\ne0$, $(X,Y,Z)\ne(0,0,0)$ の全点は同様に排除される。
+\end{proof}
+\begin{proof}[肯定的所属と負成分からの排除]
+表示Aの $q=X=0$ では、実際の二隣接関係空間は
+式\eqref{eq:central-pbw-two-unit-relations}の $q=0$ の六関係である。
+ここでは $a^8\ne1$ を仮定する全被覆定理を特殊化するのでなく、
+最高テンソルと六関係の係数恒等式を $K[p,A,B,C]$ 上で直接照合する。
+先頭語 $tu,xt,yt,xu,yu,yx$ の係数は単位行列をなし、
+両切断に母数に依存しない非零六次小行列式がある。
+従って命題\ref{prop:central-pbw-matrix-ore-family}の
+\[
+ \sigma(u)=au+a^2pt,\qquad \sigma(t)=at,\qquad
+ f=a^2(Au^2+But+Ct^2)
+\]
+という全母数Ore族そのものである。その命題の対角化可能な稠密開部分と
+PBW平坦族の閉包による証明から、全点の $\mathcal Q$ 所属と周期1が得られる。
+表示Aの $A=B=C=0$ は表示Bの $C=Y=Z=0$ と一致する。
+表示Bの $C=0$ は命題\ref{prop:central-pbw-resonant-czero-ore}の明示的な
+平坦Ore変形により全点が $\mathcal Q$ に属し、周期1である。
+表示Bの $X=Y=Z=0$, $C\ne0$ は $q=0$ であり、今の行列Ore族に入る。
+以上は排除条件を通ったという推論でなく、全て肯定的な所属の証明である。
+
+$\mathcal C_-$ について、Aの $q=0$ とBの $2q=CY$ は既証の所属である。
+残るBの $C=0$, $q\ne0$ では、対角群 $(1,e,e,1)$ が
+\[
+ (p,q,0,X,Y,Z)\longmapsto(p,q,0,e^2X,e^2Y,e^2Z)
+\]
+を与える。極限は命題\ref{prop:central-pbw-resonant-jordan-intersection}のJordan点であり、
+周囲局所次元は62なので64次元の $\mathcal C_-$ は通らない。
+$\mathcal C_-$ は $G$ 不変かつ閉なので元の点にも通らない。
+Aの $q\ne0$ は受理条件により $A=B=C=0$ であり、同じBの枝へ入る。
+これで両成分の所属と、その論理積である交叉の表が従う。
+
+三基準点の全Schur階数、全母数の対角恒等式、境界の交換、
+正規化と行列Oreの六関係は
+\path{computations/verify_resonant_component_membership.py}で再生成できる。
+有限個の点の接空間から全母数を推測せず、明示した全点の軌道極限が
+補題\ref{lem:smooth-orbit-limit-component}の仮定を満たすことを用いている。
+全次数AS性は既存の二表示被覆定理およびOre族の定理を入力とする。
+\end{proof}
+
 \begin{remark}[被覆と分類を区別する残余]
 二表示での全AS性・全被覆と周期上界は証明済みである。
-ただし表示AとBの重複を除いた全indexed同型表、全点の $\mathcal Q$ 所属、
-他成分の有無とJordan点の全完備局所環は残っている。
+二成分への全点の所属は定理\ref{thm:central-pbw-resonant-ore-membership}で確定した。
+ただし表示AとBの重複を除いた境界の全indexed同型表、
+交叉のスキーム構造、他成分の有無とJordan点の全完備局所環は残っている。
 第一位置から得た六つの二次関係だけを、四位置に同じ関係を持つ通常graded代数とみなしてはならない。
 新しい三方向は異なる回転固有値を持ち、式
 \eqref{eq:central-pbw-resonant-chart-a}、\eqref{eq:central-pbw-resonant-chart-b}の最高テンソルと
