@@ -498,6 +498,73 @@ $J_*$ がWalshに属すれば、その流入極限 $B_1$ も属すことにな�
 公開済みの行列Ore族と二平方族だけを入力とし、外部の係数表には依存しない。
 \end{proof}
 
+\subsection{行列Ore族の非半単純な円錐曲線極限}
+\begin{proposition}[一平方Ore族の平坦収縮]
+\label{prop:conic-ore-flat-contraction}
+$h=1-e/2,j=1+e/2,\lambda=j/h$ とし、$hj\ne0$, $\kappa\in k$ とする。
+次の四生成族 $F_{e,\kappa}$ は全母数で標準14641型quadratic Koszul左右AS正則で、
+係数環 $k[e,\kappa,(e^2-4)^{-1}]$ 上の各次数は自由である。
+\begin{equation}\label{eq:conic-ore-contraction}
+\begin{aligned}
+ cb&=bc,& dc&=\lambda cd+(e/h)b^2,\\
+ db&=(b+(\kappa/h)c)d+(\kappa/h)b^2,&&\\
+ xb&=(b-(\kappa/j)c)x,&xc&=\lambda^{-1}cx,\\
+ xd&=(\lambda d+(2\kappa/h)b-(\kappa^2/(hj))c)x.&&
+\end{aligned}
+\end{equation}
+全indexed像はOre62次元成分 $\mathcal Q$ に属し、最小周期1である。
+$e\ne0$ では $A_{\operatorname{diag}(\lambda,1),(\lambda-1)b_0^2}$ と
+通常graded同型である。$e=0,\kappa\ne0$ は一つのgraded類を与え、
+それもこの行列Ore族の平坦な特殊化として $\mathcal Q$ に属する。
+この一族で $\mathcal Q$ の全境界を覆うという主張ではない。
+\end{proposition}
+\begin{proof}[全次数の平坦性とAS性]
+$k[b,c]$ に $d$ をOre添加する自己同型と導分は
+\[
+ S(b)=b+(\kappa/h)c,\quad S(c)=\lambda c,
+ \qquad \delta(b)=(\kappa/h)b^2,\quad\delta(c)=(e/h)b^2
+\]
+である。$\det S=\lambda\ne0$ であり、
+$\delta(bc-cb)=0$ は $1-\lambda+e/h=0$ から従う。
+次に $x$ を、式\eqref{eq:conic-ore-contraction}の最後の三式に現れる
+線型作用 $T$ により添加する。$T$ の行列式は1である。
+$b<c<d<x$ の六つの降下規則について、四つの三文字曖昧性は
+係数環 $\mathbb Q[e,\kappa,h^{-1},j^{-1}]$ 上で恒等的に解消する。
+これは $T$ が直前の三関係を保つことも検証する。
+$T$ は一次空間で可逆なので、独立な三関係の空間をそれ自身へ移し、
+その逆も関係を保つ。従って二回の反復Ore構成であり、
+$b^mc^nd^px^q$ が係数環上の自由基底となる。
+二次PBW性からKoszul性、既存の可逆Ore拡大定理から左右AS次元4を得る。
+通常graded族なので一移動も全域に存在する。
+\end{proof}
+\begin{proof}[稠密な行列族と正則な極限]
+$e\ne0$ では
+\[
+ b_0=b-(\kappa/e)c,\qquad c_0=c,\qquad
+ d_0=d+(2\kappa/e)b-(\kappa^2/e^2)c
+\]
+と基底を変える。全六関係を代入すると
+\[
+ b_0c_0=c_0b_0,\quad d_0b_0=b_0d_0,\quad
+ d_0c_0=\lambda c_0d_0+(\lambda-1)b_0^2,
+\]
+および $xb_0=b_0x,xc_0=\lambda^{-1}c_0x,xd_0=\lambda d_0x$ を得る。
+これは可換な底 $(x,b_0)$、外側 $(c_0,d_0)$ の行列Ore表示そのものである。
+この基底変換には $e^{-1}$ が必要だが、変換前の六関係と全次数PBW基底には必要ない。
+従って最高テンソル直線は $e=0$ まで正則に延び、
+稠密開部分の $\mathcal Q$ 所属と成分の閉性から極限も属する。
+単に量子への軌道流入が存在することから所属を結論していない。
+
+共通基底変更 $c\mapsto zc,d\mapsto z^{-1}d$ は
+$(e,\kappa)\mapsto(e,\kappa/z)$ を与える。
+よって $e=0$ の全非零 $\kappa$ は一つのgraded類である。
+原点 $(e,\kappa)=(0,0)$ は可換多項式環になる。
+全四重複、二自己同型の行列式、六関係の基底比較と上の倍率作用は
+\path{computations/verify_conic_ore_contraction.py}で全係数環上に再生成する。
+構成は公開行列Ore族の一平方部分からの基底変換に基づき、
+外部の分類表を全次数認証や成分所属の仮定としていない。
+\end{proof}
+
 \subsection{固有な代表族と原始化の付値}
 \begin{proposition}[非 AS 代表への境界還元]
 \label{prop:proper-polystable-as-boundary-reduction}

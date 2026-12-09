@@ -1,28 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1767,
+  "mathematical_version": 1768,
   "organization_revision": 6,
-  "scope": "零導分行列Ore族の量子60・Ore62・負64の三成分所属と全indexed像を証明。固定Segre層の両符号・全母数・追加類を比較。全成分被覆は未完。",
+  "scope": "一平方Ore族の全次数平坦収縮と非半単純境界のOre62所属。固定外側円錐曲線層の両符号・全母数・追加類の既知成分被覆。大域全被覆は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "81cdaecf773c54b7820e73b7ff44ace3a0d2ffdb",
+  "source_baseline": "2e4601cb1921d69e4427fc0028820c63150e0a93",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:thm:matrix-ore-triple-incidence",
-      "research/notes/graded_image_fibers.tex:prop:selected-segre-indexed-image"
+      "sections/global_component_coverage.tex:prop:conic-ore-flat-contraction",
+      "research/notes/graded_image_fibers.tex:prop:selected-conic-outside-image"
     ],
-    "checked": "単独で行列Oreの全次数認証、二つの固定行列式ファイバーの既約性、稠密量子部分からの閉包包含、全24置換の必要十分性、Jordanの根のtwistと固定行列式平坦変形を点検。既存共鳴表で非量子性・安定群を比較。外部Segreの全代表・両符号を三角積と六関係の厳密twistで照合。",
-    "limits": "独立監査・形式証明ではない。外部層の全被覆は固定as4定理に依存。三成分の全交叉、全通過成分、大域被覆は未決定。"
+    "checked": "単独で二回のOre構成、可逆性、四重複、全次数自由基底、e非零での六関係基底比較とe=0への正則延長を点検。稠密行列Ore像と閉性から正の境界所属を証明。固定外部層の全母数・両符号・追加類を右twistで比較し、lambda=-1を収縮座標の外で直接処理。",
+    "limits": "外部分類の全被覆は固定定理への依存。独立監査・形式証明ではない。全Ore境界・全忘却ファイバー・全通過成分は未決定。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
       "sections/central_pbw_components.tex:prop:central-pbw-matrix-ore-family",
-      "sections/global_component_coverage.tex:thm:quantum-two-square-component-bridge",
-      "sections/resonant_fiber_classification.tex:thm:resonant-full-boundary-indexed-classes",
-      "sections/quantum_indexed.tex:thm:quantum-indexed-all"
+      "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one"
     ],
-    "retained_not_reexecuted": "main1766の全2496結果と再現資産を保持。今回の公開行列比較だけを厳密再生成し、旧巨大計算の全再実行はしない。",
+    "retained_not_reexecuted": "main1767の全2498結果と再現資産を保持。新しい収縮族の四重複・行列式・六関係比較だけを全係数で再生成。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -33,10 +31,10 @@
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_QUARTER_SEGRE_COMPLETE.tex",
-      "label": "thm:scalar-quarter-segre-complete",
-      "blob": "1d21ec809cd01741a5e76b0d204d5cb5972482c5",
-      "checked": "Full fixed statement/proof read; both signs, all quantum parameters and extra model compared exactly. Source completeness adopted conditionally, not independently audited. No private coefficient table or proof saved. Next conic-outside theorem first150lines read at blob23cc1c4e1d24e106678b807b21a92d1781ff5b1c; no component conclusion yet."
+      "path": "research/proofs/SCALAR_QUARTER_CONIC_OUTSIDE_COMPLETE.tex",
+      "label": "thm:scalar-quarter-conic-outside-complete",
+      "blob": "23cc1c4e1d24e106678b807b21a92d1781ff5b1c",
+      "checked": "Full fixed statement/proof read; both signs and all ordinary parameters plus extra model exactly compared by six-relation right twists. Completeness adopted externally, not independently audited. No private coefficient rows saved. Tangent-line and intersecting-lines first83lines each read; those comparisons remain pending."
     }
   },
   "primary_sources": {
@@ -72,24 +70,24 @@
   },
   "current_checks": [
     {
-      "command": "/workspace/nc-p3-venv/bin/python computations/verify_matrix_ore_triple_incidence.py",
+      "command": "/workspace/nc-p3-venv/bin/python computations/verify_conic_ore_contraction.py",
       "result": "PASS",
-      "scope": "Exact Q(t),Q(a,i),Q[a]/(a^4+1):24 permutations, bridge cocycle, four right twists and explicit Jordan deformation/contraction."
+      "scope": "All four PBW ambiguities, automorphism determinants, six generic matrix-Ore relation comparisons and kappa scaling over Q[e,kappa,1/(e-2),1/(e+2)]."
     },
     {
-      "command": "pinned Segre coefficient comparison (source retrieved via connector; no private rows saved)",
+      "command": "pinned conic-outside six-row right-twist comparison",
       "result": "PASS",
-      "scope": "Both Nakayama signs and all parameters; quantum triangle identities, excluded locus, all six twisted relation rows of the extra model. Reproduction procedure in the selected-Segre note."
+      "scope": "All ordinary parameters over Q(i,q), extra model over Q(i), both signs; fixed source retrieval and comparison procedure in note. Private rows not saved."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Current paths,JSON,tasks,TeX labels/citations."
+      "scope": "Current paths,JSON,tasks,expanded labels/citations."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Bounded entries30156bytes and current result/task navigation."
+      "scope": "Bounded entries and current results/task navigation."
     },
     {
       "command": "git diff --check",
@@ -101,32 +99,32 @@
     "result": "PASS_SCOPED_WITH_EXTERNAL_REFERENCE_WARNINGS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Updated plan and14-page global-component plus selected-comparison scope compiled. New matrix-family theorem/classification/proof on pages7-8 visually inspected. No overfull boxes. Out-of-scope references remain unresolved; repository full structural label check passed.",
+    "scope": "Plan5pages and updated global-component/selected-comparison scope15pages compiled. New contraction statement, six relations, Ore proof and closure argument on pages8-9 visually inspected. No overfull boxes. External references unresolved in scoped compilation; full source label check passed.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "papers/nc-p3.tex": "35089e25c62f38819cf7adc28770e0e17dea05a83a5203f213c7aa21467cf80a",
-      "sections/global_component_coverage.tex": "a2c9f87bb02c16904c64bdfbcdede7d72a9534244a9bf50a9bb67491646c4cf9",
-      "research/plan_ja.tex": "fe29682ee59f4ab43acf01aadbe80813741f00319b6798ec5dc04a78d0b905f8",
-      "research/notes/graded_image_fibers.tex": "c021e4167529b98cbba749aa8f2a582707c36f7f210ebce01dd541f69a6b76ac"
+      "papers/nc-p3.tex": "cdd0d6226608bbce44447834d843af20d11704120c4a8e2dbc9f71da0e446d65",
+      "sections/global_component_coverage.tex": "eec7297b0ba987091adc4783fe5aff535645ff0f9eb730532e493a5658003265",
+      "research/plan_ja.tex": "0635c163961f406a20daf5d609cd69f8037d0fe1e3db64a5a97c79943ea7453f",
+      "research/notes/graded_image_fibers.tex": "070765d56d86bcfaa67f063d83d67ee6967ded32619554380a0c0f306255142b"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2498,
-    "current_description": "全2496既存結果を保持し、公開行列三成分族と固定Segre像比較を追加。"
+    "result_count": 2500,
+    "current_description": "全2498既存結果を保持し、全次数Ore収縮と固定外側円錐曲線像を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only public saved references last updated for1766 at1f79f8275545556e369bd36d80aa417c8f0cffcc and read back. Next refresh only saved public references; preserve detailed-summary rejection and other projects.",
+    "shared_hub": "Metadata-only references last updated for1767 at69506e2e41462780557ee785336578b855281209 and read back. Refresh saved public references only; preserve detailed-summary rejection and other projects.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
