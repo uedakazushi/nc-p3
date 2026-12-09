@@ -23,6 +23,169 @@ from sympy.matrices.normalforms import smith_normal_form
 from sympy.polys.matrices import DomainMatrix
 
 
+def free_frame_jet(R, T, dRs, tensor, constants, prime):
+    p = prime
+    dim = T.ncols()
+    w = np.array(tensor, dtype=np.int64).reshape((4,) * 4)
+    # Solve local equations with original free coordinate u; record the second residual.
+    models = []
+    for c in (0, 1):
+        inds = [j for j in range(4) if j != c]
+        J = np.array(
+            [
+                [R[r, 4 * j + c] for j in inds] + [R[r, 4 * c + j] for j in inds]
+                for r in range(6)
+            ],
+            dtype=np.int64,
+        )
+        for free in range(6):
+            other = [j for j in range(6) if j != free]
+            tab, rank = nmod_mat(J[:, other].T.tolist(), p).rref()
+            if rank == 5:
+                rows = [next(k for k in range(6) if tab[j, k]) for j in range(5)]
+                break
+        omit = next(j for j in range(6) if j not in rows)
+        inv = np.array(
+            nmod_mat(J[np.ix_(rows, other)].tolist(), p).inv().table(), dtype=np.int64
+        )
+        v1 = np.zeros(6, dtype=np.int64)
+        v1[free] = 1
+        v1[other] = -inv @ J[rows, free] % p
+        h = np.array(
+            [
+                sum(
+                    R[r, 4 * a + b] * v1[j] * v1[3 + k]
+                    for j, a in enumerate(inds)
+                    for k, b in enumerate(inds)
+                )
+                % p
+                for r in range(6)
+            ],
+            dtype=np.int64,
+        )
+        v2 = np.zeros(6, dtype=np.int64)
+        v2[other] = -inv @ h[rows] % p
+        f2 = (J @ v2 + h)[omit] % p
+        assert f2
+        models.append((c, inds, J, free, other, rows, omit, inv, v1, f2))
+    constraints = nmod_mat(constants, p)
+    rhs = nmod_mat([[-int(m[-1])] for m in models] + [[0], [0]], p)
+    tab, rank = nmod_mat(
+        [list(a) + [int(rhs[j, 0])] for j, a in enumerate(constraints.table())], p
+    ).rref()
+    vector = [0] * dim
+    for j in range(rank):
+        pivot = next(k for k in range(dim) if tab[j, k])
+        vector[pivot] = int(tab[j, dim])
+    vector = nmod_mat([[x] for x in vector], p)
+    assert constraints * vector == rhs
+    pert = np.array((T * vector).table(), dtype=np.int64).reshape((4,) * 4)
+    dR = (
+        sum(
+            (int(vector[j, 0]) * dRs[j] for j in range(dim)),
+            np.zeros((6, 16), dtype=np.int64),
+        )
+        % p
+    )
+    pointcolumns = []
+    for c, inds, J, free, other, rows, omit, inv, v1, f2 in models:
+        vv = np.zeros((6, 4), dtype=np.int64)
+        vv[:, 1] = v1
+
+        def vals():
+            xx = np.zeros((4, 4), dtype=np.int64)
+            yy = xx.copy()
+            xx[c, 0] = yy[c, 0] = 1
+            xx[inds] = vv[:3]
+            yy[inds] = vv[3:]
+            ans = np.zeros((6, 4), dtype=np.int64)
+            for a, b in itertools.product(range(4), repeat=2):
+                product = np.convolve(xx[a], yy[b])[:4]
+                ans = (ans + R[:, 4 * a + b, None] * product) % p
+                ans[:, 2:] = (ans[:, 2:] + dR[:, 4 * a + b, None] * product[:2]) % p
+            return ans
+
+        for n in (2, 3):
+            vv[other, n] = -inv @ vals()[rows, n] % p
+        f3 = int(vals()[omit, 3])
+        alpha = -f3 * pow(int(2 * f2), -1, p) % p
+        vv[:, 2] = (vv[:, 2] + alpha * v1) % p
+        for sign in (1, -1):
+            even = np.zeros((3, 4), dtype=np.int64)
+            odd = even.copy()
+            even[0, c] = odd[0, c] = 1
+            even[1, inds] = sign * v1[:3] % p
+            odd[1, inds] = sign * v1[3:] % p
+            even[2, inds] = vv[:3, 2]
+            odd[2, inds] = vv[3:, 2]
+            pointcolumns.append((even, odd))
+    words = list(itertools.product(range(4), repeat=4))
+    index = {q: j for j, q in enumerate(words)}
+    exchange = (1, 0, 3, 2)
+    representatives = [
+        q
+        for q in words
+        if q < q[2:] + q[:2]
+        and not (
+            q[0] == q[1]
+            or q[2] == q[3]
+            or q[2] == exchange[q[1]]
+            or q[0] == exchange[q[3]]
+        )
+    ]
+    assert len(representatives) == 38
+    layers = []
+    even = np.stack([v[0] for v in pointcolumns], axis=2)
+    odd = np.stack([v[1] for v in pointcolumns], axis=2)
+    for n in range(3):
+        value = np.zeros((4,) * 4, dtype=np.int64)
+        for degrees in itertools.product(range(3), repeat=4):
+            if sum(degrees) == n:
+                value = (
+                    value
+                    + np.einsum(
+                        "ijkl,ia,jb,kc,ld->abcd",
+                        w,
+                        even[degrees[0]],
+                        odd[degrees[1]],
+                        even[degrees[2]],
+                        odd[degrees[3]],
+                        optimize=True,
+                    )
+                ) % p
+        if n == 2:
+            value = (
+                value
+                + np.einsum(
+                    "ijkl,ia,jb,kc,ld->abcd",
+                    pert,
+                    even[0],
+                    odd[0],
+                    even[0],
+                    odd[0],
+                    optimize=True,
+                )
+            ) % p
+        assert np.all((value + value.transpose(2, 3, 0, 1)) % p == 0)
+        assert all(
+            value[q] == 0
+            for q in words
+            if q[0] == q[1]
+            or q[2] == q[3]
+            or q[2] == exchange[q[1]]
+            or q[0] == exchange[q[3]]
+        )
+        layers.append(value)
+    for j, degree in zip((32, 4, 7, 11, 28), (1, 2, 1, 2, 1)):
+        assert int(layers[degree][representatives[j]]) != 0
+    return {
+        "coordinate_indices": [32, 4, 7, 11, 28],
+        "nonzero_modular_coefficient_degrees": [1, 2, 1, 2, 1],
+        "all_frame_zero_conditions_through_degree_two": True,
+        "scope": "Modular2-jet nonvanishing. A smooth characteristic-zero lift with the prescribed four local constant terms is required separately.",
+    }
+
+
 def certificate(D, p, i):
     assert len(D["tensor"]) == 256
     assert all(
@@ -55,6 +218,7 @@ def certificate(D, p, i):
     RR = RDM.extract(range(6), range(16)).to_Matrix()
     u = s.Symbol("u")
     exact_orders = []
+    tangent_pairs = []
     for c in range(4):
         inds = [j for j in range(4) if j != c]
         v = s.symbols("v:6")
@@ -71,6 +235,11 @@ def certificate(D, p, i):
         )
         J = eq.jacobian(v).subs(dict.fromkeys(v, 0))
         assert J.rank() == 5
+        direction = J.nullspace()[0]
+        left, right = s.zeros(4, 1), s.zeros(4, 1)
+        for j, k in enumerate(inds):
+            left[k], right[k] = direction[j], direction[3 + j]
+        tangent_pairs.append((left, right))
         for free in range(6):
             other = [j for j in range(6) if j != free]
             rows = list(J[:, other].T.rref()[1])
@@ -90,6 +259,15 @@ def certificate(D, p, i):
         order = next(n for n in range(1, 5) if s.expand(result.nth(n)) != 0)
         exact_orders.append(order)
     assert exact_orders == [2, 2, 4, 4]
+    for a, b in itertools.combinations(range(4), 2):
+        for position in range(2):
+            determinant = s.Matrix.hstack(
+                s.eye(4)[:, a],
+                tangent_pairs[a][position],
+                s.eye(4)[:, b],
+                tangent_pairs[b][position],
+            ).det()
+            assert s.expand(determinant) != 0
     assert s.isprime(p) and 3 < p < 1000000 and (i * i + 1) % p == 0
 
     def residue(a):
@@ -248,6 +426,7 @@ def certificate(D, p, i):
     assert orders == exact_orders
     assert nmod_mat(out, p).rank() == 6 and nmod_mat(constants, p).rank() == 4
 
+    frame_jet = free_frame_jet(R, T, dRs, w, constants, p)
     # Exact fixed-point scheme: R and its transpose span all off-diagonal words.
     reverse = s.Matrix(6, 16, lambda r, j: RR[r, 4 * (j % 4) + j // 4])
     assert RR.col_join(reverse).rank() == 12
@@ -314,6 +493,7 @@ def certificate(D, p, i):
         "prime": p,
         "i_residue": i,
         "exact_coordinate_local_lengths": exact_orders,
+        "all_six_pairs_of_tangent_lines_skew_in_both_projections": True,
         "exact_singular_support": "Only the four coordinate points, checked on all full affine charts",
         "fixed_two_step_scheme": "Four reduced coordinate pairs; R + R^op has rank12",
         "diagonal_stabilizer_smith_invariants": [1] * 12,
@@ -323,6 +503,7 @@ def certificate(D, p, i):
         "total_smoothing_rank": 6,
         "four_constant_terms_rank": 4,
         "smoothing_map_annihilates_orbit": True,
+        "common_quantum_frame_jet": frame_jet,
         "scope": "Exact local point data plus modular tangent certificate. The full indexed group, "
         "characteristic-zero versality, and generic reduced20/free involution conclusions "
         "require the separate smoothness, odd-group, and finite-flat arguments.",
