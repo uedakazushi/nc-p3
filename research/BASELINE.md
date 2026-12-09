@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v152
+# 依存・一次文献・証明位置 — 2026-12-09 / v153
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1360,8 +1360,8 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 | SCALAR_MINUS_TWO_MIXED_COMPLETE | 32071c76da8bfb24fca95131448ec338e3159960 | 非零反転奇部分・二交換子の全五型と残る三型の位置 |
 | SCALAR_MINUS_TWO_MIXED_STAR_ZERO_SQUARE | 5c29cffae453b27c630a2194ccadec9ee5a7e4bc | 全D+LDLᵗ=0とdet(I+L)≠0、全次数AS、最高ブロック。共鳴因子と全域CY twistを新たに証明 |
 | SCALAR_MINUS_TWO_MIXED_STAR_DEFORMATION | 5db2446daec67553f5105ecc0e0cecfea8513212 | 共通一点因子の唯一例とPBW。上記零自乗層のD=B=0に含まれる |
-| SCALAR_MINUS_TWO_MIXED_STAR_NONZERO_SQUARE | 2cc5f14e2717fea53f20428866a3d95e9bd38391 | 次手。全10方向ブロック、水平rank2全AS、rank3の階数一帰着。rank3のAS性は次行を別入力とする |
-| SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC | 79180f865806ce91fcc5e144dc94b7cb59ac66bc | 次手。h≠0,detA2=h²の全AS域、全局所化係数上の有限Koszul filtration。indexed所属は未決 |
+| SCALAR_MINUS_TWO_MIXED_STAR_NONZERO_SQUARE | 2cc5f14e2717fea53f20428866a3d95e9bd38391 | 全10方向ブロック、水平rank2全AS、rank3の階数一帰着。全rank2像は新しい量子流入でWalshへ接続 |
+| SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC | 79180f865806ce91fcc5e144dc94b7cb59ac66bc | h≠0,detA2=h²の全AS域、全局所化係数上の有限Koszul filtration。新しい共通AS族により全像をWalshへ接続 |
 | SCALAR_MINUS_TWO_NILPOTENT_TRANSVERSE_SQUARE | 48e8fe937314a42316ba9d8f42d6ae2db9b28b2d | 次手。全γ(ac-b²)≠0、双対の二正規二次式からの全AS証明と全群。indexed所属は未決 |
 
 verify_separated_plane_exchange.pyは外部表を使わず、任意の二行列X,Yとqの九独立係数で全四重なりを再生成する。混合規則はqI+X⊗Y、内部は可換。Yを三角化してMd=qI+dX,Mf=qI+fX、δ(u)=e(Xu)w0を得る。全次数AS性は二回の可逆Ore拡大定理を使い、有限次数の計算だけから推定しない。X+s diag(1,-1),Y+s diag(1,-1)の判別式は先頭4s²で、交換行列式の非消滅開は特殊点を含む。全係数環でPBW自由なので、実際の平坦AS族の一般点が量子となる。元の源の中山を変形中に固定する必要はない。
@@ -1373,3 +1373,8 @@ verify_separated_plane_exchange.pyは外部表を使わず、任意の二行列X
 RP2については指定した基準点で、位置2,3の単項基底変更の支持を全24²通り絞り、残る二支持の正負二回転式を可逆対角係数で飽和して解がないことを探索で確認した。任意基底による二周期化や所属の不存在を主張しない。c=0,k=−1/2の特殊AS点では単項二回転表示があり、反対rank8・Schur上界77である。この局所情報だけでは成分を識別できず、同じ探索を全被覆の必須経路としない。
 
 非零自乗の次手の基準点は、rank2でB=diag(1,1,0),m=(0,0,1),D=diag(2,3,0),α=5、rank3でB=I,m=(0,0,2),D=diag(0,3,3),α=3で、双方c=1。後者はA2=diag(1,4),detA2=h²を満たす。固定10方向ブロックをf,Q,k,eの16語ベクトルへ埋め、その列像から六関係を取り、全480交叉で一次元最高核を回収した。巡回不変も全256係数で確認。両点で97の隣接6,6・反対15、全Schur180・軌道61。これは接次元上界76であり、局所次元・滑らかさ・CP/Walsh所属を認証したものではない。
+
+
+非零自乗の二水平階数の新比較は thm:scalar-minus-star-nonzero-walsh。rank2ではD2=[[p,t],[t,r]],alpha=p+rを固定10方向ブロックへ代入し、16語へ埋めた列像を六関係とする。共通基底(v,x+iy,x-iy,z)で逆順六列[4,8,9,12,13,14]を単位行列にする。Q(i)[p,t,r]上で全分母は定数、重み(-1,-2,-2,-4)の全初期六平面の比は(-i,i,-1,i,1,1)、三角積(-i,i,-i,i)。verify_external_relation_families.pyのquantum_ratios、expected_triangle_ratios、unit_polynomials=[]、--contraction-onlyで再現できる。元の外部表・256係数は保持しない。三係数の全零点を含む。全最高係数でも最小重み-9の24語を検算した。
+共通AS族は本文のb,p,r,hと三つの3×3ブロックで再現する。F=h²-(1+bp)(1+br)に対して三行列式は-pF,-rF,F、二次小行列は-(1+bp),-(1+br),-1。h≠0の全域でrank6。b≠0の共通基底diag(sqrt(b),1,1,1/sqrt(b))は固定ANISOTROPICのA2=diag(1+bp,1+br)へ移す。全次数AS、一定Hilbert級数、被約滑らかな基底から平坦性を得る。rank2基準点の正のWalsh所属と既存のSchur180により初めて局所次元76・滑らかさ・唯一成分を認証した。上の旧接上界だけでの未判定状態を置き換える。rank3の全重根境界は既約係数域と最高直線の正則性で覆う。
+次手の冪零横断平方型では固定六関係を(f,v,x,y)順で入力し、gamma=1,a=2,b=1,c=3を取れば全480最高交叉は一次元、巡回不変な54支持となる。この表示ではfとv双方を含む語も四文字全異の語もない。従って同基底の共通対角流入を再探索せず、四位置変更または半単純源との実変形を使う。未認証の成分所属・滑らかさは主張しない。

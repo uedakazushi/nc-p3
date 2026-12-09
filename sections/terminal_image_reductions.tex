@@ -1624,6 +1624,96 @@ $(-1)^{-1}(-I)H^4=I$ となる。全整数の位置ごとの $H$ の冪で元の
 twistは全次数AS性を保つ。これで全域の肯定的なCY帰着を得る。
 \end{proof}
 
+\begin{theorem}[非零自乗の二水平階数のWalsh成分への合流]
+\label{thm:scalar-minus-star-nonzero-walsh}
+固定\path{SCALAR_MINUS_TWO_MIXED_STAR_NONZERO_SQUARE.tex}の水平階数二の全AS域と、
+固定\path{SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC.tex}の水平階数三の全AS域は、
+ともにWalsh75次元成分 $\mathcal W$ に入る。
+通常源の同型分類を同一視する主張ではなく、全点の最小周期は1である。
+前者の $D_2=\operatorname{diag}(2,3)$ の点は周囲で滑らかで、通過成分は $\mathcal W$ のみである。
+\end{theorem}
+\begin{proof}[階数二の全係数での量子流入]
+固定源の規格化 $c=1,m=z$ を使い、任意の対称二次行列を
+$D_2=\left(\begin{smallmatrix}p&t\\t&r\end{smallmatrix}\right)$ と書く。
+四基底を $(v,u,w,z)$、$u=x+iy$, $w=x-iy$ に取り、
+六関係を列 $4,8,9,12,13,14$（零から数えた辞書式二語）で規格化する。
+この六次小行列は1で、残る係数は $\mathbb Q(i)[p,t,r]$ に属する。
+共通一径数作用の重みを
+\[
+                         (-1,-2,-2,-4)
+\]
+と取る。各関係の最小重みは順に $-3,-3,-4,-5,-6,-6$、
+補正の重み差は $1,2,3$ のいずれかである。
+最小部分の六平面は、順序 $(v,u,w,z)$ で
+\[
+ (q_{01},q_{02},q_{03},q_{12},q_{13},q_{23})=(-i,i,-1,i,1,1)
+\]
+の量子関係 $x_a x_b=q_{ab}x_b x_a$ に等しい。
+\path{verify_external_relation_families.py} の
+\texttt{--contraction-only} と \texttt{quantum\_ratios} は
+全係数で六平面を比較する。母数による除算はなく、$D_2$ の零、重根、非半単純の場合も含む。
+全256最高係数でも最小重み $-9$ は相異なる四文字の24語だけである。
+源の全次数PBWとAS性は固定入力を用いるので、これは全次数平坦なRees族である。
+その三角積は $(-i,i,-i,i)$ で、定理\ref{thm:quantum-indexed-all}により唯一のWalsh量子類となる。
+定理\ref{thm:quantum-ore-incidence}の全一径数流入の結論を適用して、全階数二源が $\mathcal W$ に入る。
+極限の所属だけを一般的な逆特殊化原理として使ってはいない。
+
+$D_2=\operatorname{diag}(2,3)$、$\alpha=5$ の最高直線は全480交叉式で一次元と確認できる。
+有理数上のこのテンソルを良い素数97へ還元すると、隣接階数は6,6、
+全Schur微分の階数は180、アフィン軌道階数は61となる。
+従って周囲のアフィン接次元は76以下である。
+一方、今証明した所属から、76次元アフィン成分 $\widehat{\mathcal W}$ がこの点を通る。
+局所次元と接次元が一致するので滑らかであり、この成分が一意である。
+\end{proof}
+\begin{proof}[二水平階数を結ぶ実際のAS族]
+新しい係数 $b,p,r,h$ と
+\[
+ S=\Spec k[b,p,r,h,h^{-1}]/\bigl(h^2-(1+bp)(1+br)\bigr),
+ \qquad \alpha=p+r+bpr
+\]
+を取る。固定源の十方向ブロックへ代入する比較データを
+\[
+ B=\operatorname{diag}(1,1,b),\quad m=hz,\quad c=1,\quad
+ D=\operatorname{diag}(p,r,b\alpha)
+\]
+と定める。これは外部の原係数表とは別に構成した、二つの源を接続する族である。
+十方向の順を入れ替えれば、非零部分は次の三ブロックで、残る一方向は零となる：
+\[
+ \begin{pmatrix}p&1&0\\1&-b&h\\0&h&r-\alpha\end{pmatrix},\quad
+ \begin{pmatrix}r&1&0\\1&-b&-h\\0&-h&p-\alpha\end{pmatrix},\quad
+ \begin{pmatrix}b\alpha&h&1\\h&1&0\\1&0&-1\end{pmatrix}.
+\]
+$F=h^2-(1+bp)(1+br)$ とおけば、三つの行列式は $-pF,-rF,F$ である。
+初めの二つには $1+bp,1+br$ の符号倍の二次小行列があり、その積は単元 $h^2$、
+最後には小行列式 $-1$ がある。従って全 $S$ 上で階数は正確に6である。
+
+$b=0$ では $h=\pm1$ であり、水平階数二の全次数AS定理を適用する。
+$b\ne0$ では $\rho^2=b$ を取り、四文字への共通基底変更
+$\operatorname{diag}(\rho,1,1,\rho^{-1})$ により
+\[
+ B'=I,\quad c'=1,\quad m'=hz,\quad
+ D'=\operatorname{diag}(bp,br,b\alpha),\quad \alpha'=b\alpha=h^2-1
+\]
+となる。従って $A_2=\operatorname{diag}(1+bp,1+br)$、$\det A_2=h^2\ne0$ で、
+固定の非等方全AS定理が適用できる。
+全閉点で同じHilbert級数を持ち、$S$ は $2h$ が単元の滑らかな基底だから、
+各次数の有限表示加群は局所自由である。
+具体的には各局所基底の候補をNakayamaで持ち上げ、核を各既約成分の一般点で消し、
+基底の被約性でその係数を消せばよい。これで全次数の平坦性を得る。
+最高直線も正則に変化する。
+
+$(1+bp)(1+br)$ は $k(b,p,r)$ の平方でないので $S$ は既約である。
+$(b,p,r,h)=(0,2,3,1)$ の像は上の唯一の滑らかなWalsh点である。
+従って $S$ の像閉包全体が $\mathcal W$ に入る。
+$b=1$ では、全ての対角 $A_2=\operatorname{diag}(1+p,1+r)$、$\det A_2=h^2\ne0$ を得る。
+任意の相異なる固有値を持つ対称二次行列は $\mathrm{SO}_2$ で対角化できるので、
+階数三源の稠密開が覆われる。
+最後に $\det A_2=h^2$, $h\ne0$ の全係数域は既約で、
+重根・非半単純境界でも固定入力によりAS、最高直線は正則である。
+閉じた成分への包含は従って全域へ延びる。
+通常graded表示を保つので最小周期は全点で1である。
+\end{proof}
+
 \begin{theorem}[三つの符号付き通常成分は負成分へ合流する]
 \label{thm:signed-three-sources-negative-component}
 固定as4の\path{MODULI_SIGNED_FOUR_ODD.tex}と

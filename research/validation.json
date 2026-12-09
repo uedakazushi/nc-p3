@@ -1,33 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1831,
+  "mathematical_version": 1832,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆、SI4/SS1/DS1の負成分への合流を保持。スカラー負中山では全反転偶部分をB、三交換子奇部分を多項式類、二交換子混合階数4を量子Lへ接続した。分離交換作用素qI+X⊗Yの全可逆域に平坦な量子変形を構成した。二交換子・半単純混合階数3の零自乗層全域も、共鳴因子の線型還元と明示的自己同型twistでCY像へ接続した。残りは二交換子の非零自乗二型・冪零型、交換子一本以下、他の未還元終端。RP2、CP=Walsh、大域全被覆・全点分類は未完。",
+  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆、SI4/SS1/DS1の負成分への合流を保持。スカラー負型の反転偶部分はB、高交換子と混合階数4はB/L、半単純混合階数3の零自乗層はCY像へ接続済み。非零自乗の水平階数2・3も全AS域でWalsh75へ合流した。階数2には全係数の量子流入、階数3には一意な滑らかな階数2点を通る既約な全次数平坦AS族を使う。二交換子の残余は冪零横断平方型。交換子一本以下、RP2、三重符号、位数4のX、CP=Walsh、大域全被覆・全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v152",
+  "source_baseline": "research/BASELINE.md v153",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/ore_component_limits.tex:prop:separated-plane-quantum-closure",
-      "sections/terminal_image_reductions.tex:cor:scalar-minus-high-commutator-cover",
-      "sections/terminal_image_reductions.tex:prop:scalar-minus-star-zero-resonance"
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-star-nonzero-walsh"
     ],
-    "checked": "二可換平面の全四重なりと可逆二回Ore拡大、判別式を持つ全次数平坦量子変形、固定高交換子と混合階数4全表への適用、零自乗補正の全対称平方固有値と二つの明示的CY twist。",
-    "limits": "単独自己点検。固定源全ASと全回収の独立監査ではない。二交換子非零自乗・冪零型、一本以下、他終端、全成分被覆・全点分類は未完。"
+    "checked": "全対称D2での量子初期六平面と全24語、既存の全流入定理の適用、階数二点での正の所属と接上界の一致、三ブロックの全rank6、共通既約AS族の全次数平坦性、階数三の稠密対角化と全境界への閉包。",
+    "limits": "単独自己点検。固定全AS入力の独立監査ではない。冪零横断平方、一本以下、他終端、大域全被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing invertible Ore AS theorem and top-line specialization; new universal separated-exchange family",
-      "Pinned SCALAR_MINUS_THREE_MIXED and TWO_RANK_FOUR_MIXED complete recoveries",
-      "Pinned TWO_MIXED_STAR_ZERO_SQUARE whole domain and existing exact spectral twist formula"
+      "Quantum all-one-parameter-attraction theorem thm:quantum-ore-incidence, including its zero-weight normal-ideal proof",
+      "Pinned scalar-minus NONZERO_SQUARE and ANISOTROPIC full AS domains",
+      "Exact prior rank2 anchor full Schur180 over good reduction97; positive membership now proved"
     ],
-    "retained_not_reexecuted": "全2660結果と再現資産を保持。今回三結果と直接依存を検証。",
+    "retained_not_reexecuted": "全2663結果と再現資産を保持。新一結果と直接依存のみを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_MINUS_TWO_MIXED_STAR_ZERO_SQUARE.tex",
-      "blob": "5c29cffae453b27c630a2194ccadec9ee5a7e4bc",
-      "scope": "Full source read; complete coefficient conditions and all-degree PBW/AS proof adopted. Other complete source scopes and next three families in BASELINE."
+      "path": "research/proofs/SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC.tex",
+      "blob": "79180f865806ce91fcc5e144dc94b7cb59ac66bc",
+      "scope": "Full pinned source read; complete nonisotropic AS domain and finite Koszul filtration adopted. Rank2 and next nilpotent source anchors in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -67,14 +65,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_separated_plane_exchange.py",
+      "command": "python computations/verify_external_relation_families.py --input PATH --contraction-only",
       "result": "PASS",
-      "scope": "All four overlaps over nine independent coefficients, commuting Ore automorphisms and determinant factorization. AS and flat quantum closure use the structural proof."
-    },
-    {
-      "command": "python computations/verify_external_eighth_images.py --input PATH",
-      "result": "PASS",
-      "scope": "support_twist mode: complete64/36-word source support unions, order4, source Nakayama exponents2,2,2,2; weights2,0,0,0 or0,1,3,2; all target exponents0 and top character2. Both cyclotomic conjugates."
+      "scope": "All p,t,r, no inverted parameter; six quantum relations, weights and all four triangle ratios. Three new rank-block determinants checked symbolically moduloF."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -86,7 +79,7 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped Ore and terminal image sections,55pages; plan,5pages. New proof pages3,4,31,32 visually inspected. No overfull or underfull warnings.",
+    "scope": "Scoped Ore and terminal image sections,56pages; plan,5pages. New proof pages32,33 visually inspected. No overfull or underfull warnings.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -96,15 +89,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2663,
-    "current_description": "全2660結果を保持。分離交換の全量子変形、高交換子と混合階数4全像、零自乗層の全CY像を追加。"
+    "result_count": 2664,
+    "current_description": "全2663結果を保持。非零自乗二水平階数の全Walsh像と共通平坦AS族を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetcec5105062e1 synchronized in huba46db1766a81 v1.194; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous targetba35c5a4d923 synchronized in hubfd6bb6f81147 v1.196; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

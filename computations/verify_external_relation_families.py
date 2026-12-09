@@ -12,6 +12,9 @@ Optional `contraction_weights` checks that simultaneous diagonal scaling
 of the generators has the constant commutator six-plane as its limit.
 `--contraction-only` performs only this check. Optional `unit_polynomials`
 also certifies that every coefficient is defined on the stated localization.
+Optional `quantum_ratios` replaces the commutator limit by six nonzero
+constant quantum ratios in pair order01,02,03,12,13,23. The complete six-plane
+is compared and all four triangle ratios are returned.
 In family mode, `modular_prime` additionally checks linear tensor ranks
 when the normalized top at the base point has rational coefficients.
 """
@@ -87,15 +90,26 @@ def polynomial_contraction(data):
     # A fixed full-rank limit proves the statement at every parameter where
     # the supplied coefficients are defined, including all their zero loci.
     assert all(not value.free_symbols for value in initial)
-    commutators=sp.zeros(6,16);row=0
+    ratios=[sp.sympify(v)for v in data.get('quantum_ratios',['1']*6)]
+    assert len(ratios)==6 and all(v!=0 and not v.free_symbols and not v.has(sp.Float)for v in ratios)
+    for v in ratios:K.from_sympy(v)
+    commutators=sp.zeros(6,16);row=0;pair_ratios={}
     for a in range(4):
         for b in range(a+1,4):
-            commutators[row,4*a+b]=1;commutators[row,4*b+a]=-1;row+=1
+            pair_ratios[a,b]=ratios[row]
+            commutators[row,4*a+b]=1;commutators[row,4*b+a]=-ratios[row];row+=1
     same_rows(initial,commutators)
+    faces=[sp.simplify(pair_ratios[a,b]*pair_ratios[b,c]/pair_ratios[a,c])
+           for a in range(4)for b in range(a+1,4)for c in range(b+1,4)]
+    if 'expected_triangle_ratios' in data:
+        expected=[sp.sympify(v)for v in data['expected_triangle_ratios']]
+        assert len(expected)==4 and all(sp.simplify(a-b)==0 for a,b in zip(faces,expected))
     return {'weights':weights,'row_orders':orders,
             'nonnegative_weight_excesses':sorted(excess),
             'inverted_parameter_polynomials':data.get('unit_polynomials','not specified'),
-            'constant_limit':'the commutator six-plane',
+            'constant_limit':'the quantum six-plane' if 'quantum_ratios' in data else 'the commutator six-plane',
+            'quantum_ratios':list(map(str,ratios)),
+            'triangle_ratios':list(map(str,faces)),
             'scope':'All parameters where input coefficients are defined; all-degree AS/flatness supplied separately.'}
 
 
