@@ -2,8 +2,8 @@
 """First-order quartic-center lifting at an externally supplied tensor.
 
 Input: prime and 256 integer tensor coefficients. This certificate expects
-adjacent-rank tangent dimension 76, orbit dimension 61 and center dimension 5
-at the supplied modular point. It retains all 15 transverse directions,
+adjacent ranks six and center dimension five at the supplied modular point.
+It computes the tangent and orbit dimensions and retains every transverse direction,
 checks full first-order path-flatness in degrees 1--5, and projects the
 center derivative from its kernel to its cokernel. Orbit directions lift
 by covariance. No private coefficients are stored or printed.
@@ -31,11 +31,12 @@ def certificate(inp):
     for order in [(0,1,2,3),(1,2,3,0)]:
      M=fl(w.transpose(order).reshape(16,16));U,nu=M.transpose().nullspace();V,nv=M.nullspace();assert nu==nv==10
      for j,k in itertools.product(range(10),repeat=2):L.append([int(U[4*q[order[0]]+q[order[1]],j]*V[4*q[order[2]]+q[order[3]],k])for q in words])
-    N,n=fl(L).nullspace();assert n==76;N=ar(N)[:,:n]
+    N,n=fl(L).nullspace();tangent_dimension=n;N=ar(N)[:,:n]
     O=np.array([[int(w[q[:slot]+(b,)+q[slot+1:]])if q[slot]==a else 0 for slot,a,b in itertools.product(range(4),repeat=3)]for q in words],dtype=np.int64)
-    _,op=rr(O);O=O[:,op];assert O.shape==(256,61)
-    _,piv=rr(np.concatenate((O,N),axis=1));choose=[j-61 for j in piv if j>=61];assert len(choose)==15
-    D=N[:,choose].T.reshape((15,)+(4,)*4);n=15
+    _,op=rr(O);O=O[:,op];orbit_dimension=len(op)
+    _,piv=rr(np.concatenate((O,N),axis=1));choose=[j-orbit_dimension for j in piv if j>=orbit_dimension]
+    n=len(choose);assert n==tangent_dimension-orbit_dimension and n>0
+    D=N[:,choose].T.reshape((n,)+(4,)*4)
     assert not np.any(np.array(L,dtype=np.int64)@O%p)
     # Normalize with a fixed invertible minor and differentiate the full
     # row-space equations; the residual checks every unselected row too.
@@ -91,7 +92,7 @@ def certificate(inp):
     _,rows=rr(M.T);A=M[np.ix_(rows,piv)];Ai=ar(fl(A).inv());E=dM@N%p
     obstruction=(E-(M[:,piv]@((Ai@E[:,rows])%p))%p)%p
     rank=fl(obstruction.reshape(n,-1)).rank()
-    return {'prime':p,'ambient_tangent_dimension_mod_prime':76,'orbit_dimension_mod_prime':61,'transverse_dimension_mod_prime':15,'center_dimension_mod_prime':5,'center_lifting_obstruction_rank_mod_prime':rank,'degree_one_through_five_flat_first_order':True,'scope':'Modular first-order calculation only. Zero obstruction does not prove characteristic-zero vanishing, higher-order lifting, component membership, or all-degree AS regularity.'}
+    return {'prime':p,'ambient_tangent_dimension_mod_prime':tangent_dimension,'orbit_dimension_mod_prime':orbit_dimension,'transverse_dimension_mod_prime':n,'center_dimension_mod_prime':5,'center_lifting_obstruction_rank_mod_prime':rank,'five_center_tangent_dimension_mod_prime':tangent_dimension-rank,'degree_one_through_five_flat_first_order':True,'scope':'Modular first-order calculation only. Zero obstruction does not prove characteristic-zero vanishing, higher-order lifting, component membership, or all-degree AS regularity.'}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

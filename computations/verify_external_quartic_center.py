@@ -7,7 +7,7 @@ five. It neither proves all-degree AS regularity nor lifts modular central
 elements. For a separately certified flat AS lift, the modular kernel
 dimension is an UPPER bound for its characteristic-zero quartic center.
 With --graded-exact, the tensor entries are exact Q(i) expressions with
-primitive scalar cyclic rotation. Fourier decomposition of the four
+scalar cyclic rotation of order dividing four. Fourier decomposition of the four
 positions gives four exact 224-by-35 skew-center systems. Their kernels
 give the actual quartic center, not a modular bound. This mode also does
 not certify all-degree AS regularity. No external table is retained.
@@ -31,7 +31,7 @@ def graded_exact_certificate(data, return_model=False):
     words=list(product(range(4),repeat=4));index={w:j for j,w in enumerate(words)}
     first=next(j for j,v in enumerate(tensor)if v)
     w=words[first];phase=sp.cancel(tensor[index[w[1:]+w[:1]]]/tensor[first])
-    assert phase in (sp.I,-sp.I)
+    assert phase in (sp.S.One,sp.I,-sp.S.One,-sp.I)
     assert all(sp.expand(tensor[index[w[1:]+w[:1]]]-phase*v)==0
                for w,v in zip(words,tensor))
     def matrix(rows):
