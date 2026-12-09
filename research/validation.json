@@ -1,30 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1801,
+  "mathematical_version": 1802,
   "organization_revision": 6,
-  "scope": "共役な二つの射影60次元成分C_op^±を区別し、AS成分数の下界は十五となった。各成分の全半安定域=全AS域は二indexed類、合わせて四類で全て周期1。他成分とのAS交叉は空。中心直線の安定群恒等成分からindexed同型を三次元商のgraded同型へ還元し、巡回特性多項式(X²−1)(X±i)で共役基点を区別した。位数16の単純型と重複B型の全四終端の像は二閉類に尽きる。既存十三成分・I/Walshなどを保持。全38終端像・全成分被覆・周期1非交叉成分の排除・他成分の全AS分類は未完。",
+  "scope": "相異なる十五AS成分と共役C_op^±の全四AS類を保持。位数16の単純型/B型の全四終端像は二閉類に尽きる。A高支持RO2は全P非零・全円分共役で中央67へ含まれ、P=zeta^4では反転74にも入る。C高支持RO4は両符号・全円分共役が一つのindexed類K1に等しい。K_lambdaは量子平面と中心変数からの明示Ore族で、全lambdaに全次数ASと平坦性を証明した。K1の周囲成分、A/C低支持、他の終端像、周期1非交叉成分、全AS被覆は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "dd51f2d28c5e203d3b851ba2a29321517b766432",
+  "source_baseline": "43e9a98817c17610cca8117d71132b13b976437f",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:lem:central-line-indexed-cancellation",
-      "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
-      "sections/global_component_coverage.tex:prop:order-sixteen-clifford-images"
+      "sections/global_component_coverage.tex:prop:order-sixteen-a-central-image",
+      "sections/global_component_coverage.tex:prop:order-sixteen-c-single-image"
     ],
-    "checked": "両共役の全二AS軌道証明、中心化と内在的1+3固有空間分解、中心交換子による全位置行列の比例、三次巡回行列の基底共役不変性、二成分の相異性、OS1/RO3全根のtwistと源の低支持不存在を点検。",
-    "limits": "単独自己点検。A/C終端像・全成分被覆・他成分全AS域・非半安定境界・全gradedファイバーは未完。"
+    "checked": "円分体上の全母数自己同型・両方向の関係比較、全Laurent単元、A商のOre斜導分と全次数中央PBW包含、kappa=0の追加包含、C両符号の共通Ore構成と全lambda自由性を点検。",
+    "limits": "単独自己点検。K1の成分・A/C低支持・全終端像・周期1非交叉成分・全分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Both conjugate open-orbit component certificates and fixed all-degree AS anchors",
-      "Intrinsic connected stabilizer torus and central mixed relations",
-      "Exact central-twist ternary cubic rotation polynomials",
-      "Pinned full direct323 and direct325 proofs",
-      "All16 normalized exact source-to-anchor right-twist comparisons"
+      "Pinned direct325 RO2 and RO4 high-support source definitions",
+      "Exact cyclotomic Laurent-ring automorphism/target comparisons",
+      "Public arbitrary-cyclic-potential central PBW component theorem",
+      "Explicit ternary Ore quotient for all r nonzero",
+      "Public quantum-plane central extension and full K_lambda Ore family"
     ],
-    "retained_not_reexecuted": "全2567既存結果を保持。前版の両共役に適用する有限計算は再生成したが、全原稿・全計算・全源atlasの再監査ではない。",
+    "retained_not_reexecuted": "全2570既存結果・資産を保持。全原稿・全計算の再実行なし。既存twist検証のQ(i)モードを全16ケースで回帰確認した。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -71,14 +70,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_open_orbit_component.py --input PATH (both conjugate anchors)",
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (cyclotomic A and both C signs)",
       "result": "PASS",
-      "scope": "Full previous certificate plus exact central factorization and intrinsic ternary cubic polynomials."
+      "scope": "Exact Q(zeta16)(P) for all P nonzero, Q(zeta16) for both signs; all input denominators, automorphism determinant and three row charts are Laurent units; exact identities imply every conjugate."
     },
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (all16 normalized source cases)",
+      "command": "python computations/verify_relation_symmetrizer.py; same --twist mode on previous16 Q(i) cases",
       "result": "PASS",
-      "scope": "Both i signs, all4 rho roots, OS1/RO3; automorphism and two-sided target relation equality, all chart determinants nonzero."
+      "scope": "Existing universal linear-map self-check and prior16 ordinary-twist comparisons retained."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -90,29 +89,29 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "open-orbit-scope3 pages: both conjugate component classification and all16 source comparisons compiled; new pages2–3 rendered and visually checked, page1 retained from the previously checked theorem. Plan5 pages compiled. No overfull boxes; out-of-scope references in wrapper intentionally unresolved.",
+    "scope": "open-orbit-scope5 pages compiled, new A/C proofs on pages4–5 rendered and visually checked; earlier pages retained from previous checks. Current plan5 pages compiled. No overfull boxes; out-of-scope wrapper references intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/open-orbit-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/global_component_coverage.tex": "535c131ddcc2ae0e1d59cae549ed920ebda0565f522488973ffaf1cdca650a3c",
-      "research/plan_ja.tex": "bd2c952739a00d96dd079738d96624fd3a815d87594f31d923f6e43d03634d9d"
+      "sections/global_component_coverage.tex": "79cec346570f9e7bc8801d1ab81d7cd7c78fe3519b61aa24f7df51f47fe5a488",
+      "research/plan_ja.tex": "2eb052ea7088edef60c26b8f02ae6204ada0de70192c53220b92e984050ac3f9"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2570,
-    "current_description": "全2567結果・資産を保持。中心直線消去、第十五成分、位数16の単純/B型全像を追加。"
+    "result_count": 2572,
+    "current_description": "全2570結果・資産を保持。A高支持全域の中央67包含、C高支持の一類縮約と全lambda平坦AS Ore族を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetdd51f2d2 synchronized in shared hub78c66ab357a5b992371c44ecc1d16c6698fb3aa3 v1.157; full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target43e9a988 synchronized in shared hubfc10c5db4a4d140706f722ad86ca79da37445b85 v1.158; full-content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {

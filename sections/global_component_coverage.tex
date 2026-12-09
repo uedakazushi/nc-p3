@@ -900,6 +900,96 @@ RO3ではまず $b,c$ を交換してClifford三変数の順を揃え、同じ $
 固定出典によりB型に低支持の追加点はないので、その二終端の全像となる。
 \end{proof}
 
+\begin{proposition}[位数十六A型の全非零母数の中央成分所属]
+\label{prop:order-sixteen-a-central-image}
+固定as4のRO2の全 $P\in k^\times$ と全円分共役のindexed像は、
+中央PBWの67次元成分 $\mathcal P$ に含まれる。
+$P=\zeta^4$ では反転74次元成分 $\mathcal B$ にも含まれる。
+これはRO2の全域の主張であり、同じ参照スペクトルの低支持部分を含めてはいない。
+\end{proposition}
+\begin{proof}
+固定生成元順 $(a,b,c,d)$ において通常自己同型
+\[
+ H=\operatorname{diag}(\zeta^5,-\zeta,1,-\zeta^{-1})
+\]
+で右twistし、新生成元を $(a,b,\zeta^{-1}c,d)$ とする。
+第三生成元は中心になる。この表示は定理\ref{thm:cubic-potential-central-component}の
+$(x_0,x_1,x_2,t)=(a,b,d,\zeta^{-1}c)$ において
+\[
+ i=\zeta^4,\quad r=iP,\quad
+ \kappa=(1+r)/2,\quad f=(r-1)x_0x_1x_2-\frac{i}{3}x_2^3,
+ \quad N=0,\quad\beta=(1,0,0)
+\]
+としたものに正確に一致する。
+係数体 $\mathbb Q(\zeta)(P)$、$\zeta^8+1=0$ において、
+\path{computations/verify_relation_symmetrizer.py} の円分体モードが
+自己同型と両方向の全関係空間一致を検算する。
+三つの行列チャートの列はすべて $(1,2,3,6,7,11)$（零始まり）であり、
+行列式と全分母は $\mathbb Q(\zeta)[P,P^{-1}]$ の単元である。
+従って有限個の特殊 $P$ を除いた比較ではなく、全 $P\ne0$ の比較である。
+同一円分体上の恒等式なので、全円分共役にも成立する。
+
+商の三関係は
+\[
+ x_1x_2-rx_2x_1,\quad x_2x_0-rx_0x_2,\quad
+ x_0x_1-rx_1x_0+i x_2^2
+\]
+である。まず $x_2x_0=rx_0x_2$ の量子平面を取り、$x_1$ を
+\[
+ \sigma(x_0,x_2)=(r^{-1}x_0,rx_2),\qquad
+ \partial(x_0,x_2)=(ir^{-1}x_2^2,0)
+\]
+によるOre変数とすればよい。
+基底関係への導分の値は $ix_2^3-ix_2^3=0$ で、$\sigma$ は可逆である。
+従って全非零 $r$ で標準三次元quadratic Koszul左右AS正則となる。
+上記中心PBW定理が全次数AS性と $\mathcal P$ への包含を与える。
+$P=i$ なら $r=-1$、従って $\kappa=0$ であり、同定理の追加結論から $\mathcal B$ にも入る。
+原点の接次元や特殊点の有限計算をこの包含の根拠にしていない。
+\end{proof}
+
+\begin{proposition}[位数十六C型の一類への縮約と平坦Ore族]
+\label{prop:order-sixteen-c-single-image}
+$D=(k\langle b,c\rangle/(b^2+c^2))[t]$ とし、$t$ は中心とする。
+$D$ の自己同型と斜導分を
+\[
+ \sigma(b,c,t)=(b,-c,t),\qquad
+ \partial_\lambda(b,c,t)=(0,\lambda t^2,0)
+\]
+で定め、$K_\lambda=D[u;\sigma,\partial_\lambda]$ と置く。
+全 $\lambda\in k$ で標準14641型quadratic Koszul左右AS正則であり、
+全族は $k[\lambda]$ 上で次数ごとに自由である。
+全非零 $\lambda$ は同じgraded類となる。
+固定as4のRO4の両 $\epsilon$、全円分共役のindexed像は、すべて $\check K_1$ の一類に等しい。
+従って全高支持C型を一つの具体的な周期1 AS点に縮約できる。
+この命題だけでは、その点を通る周囲成分や低支持C型を決定していない。
+\end{proposition}
+\begin{proof}
+二変数基底は $b+ic,b-ic$ で量子平面へ移り、$D$ は三次元AS正則である。
+$\sigma$ は可逆で、$\partial_\lambda$ は $t$ の中心関係を保ち、
+\[
+ \partial_\lambda(b^2+c^2)=-\lambda ct^2+\lambda t^2c=0
+\]
+だから確かに斜導分となる。
+全係数環上のOre基底と通常の斉次Ore拡大定理が、自由性と全次数AS性を与える。
+$\lambda\ne0$ なら $u$ を $u/\lambda$ に変えれば $K_1$ となる。
+従って $\lambda=0$ もASである実際の平坦族が得られる。
+
+RO4に
+\[
+ H=\operatorname{diag}(\zeta^3,\epsilon\zeta^{-3},\zeta^{-3},1)
+\]
+の右twistを施す。$\omega^2=\epsilon$ を、$\epsilon=1$ では $\omega=1$、
+$\epsilon=-1$ では $\omega=\zeta^4$ と取り、新生成元を
+\[
+                 (u,b',c',t)=(\zeta a,\omega b,c,d)
+\]
+とすると、正確に $K_1$ の関係空間となる。
+同じ円分体検証器で両符号を確認し、三チャートの列は
+$(1,2,3,5,7,11)$、全行列式は非零定数である。
+目標には $\zeta,\epsilon$ が残らないので、全円分共役も同じ一類となる。
+通常twistと通常基底変換はindexed同型を与え、この比較はsourceの相異なるgraded類を同一視してよい理由を明示している。
+\end{proof}
+
 \subsection{二つの平方補正による負成分とWalsh成分の接続}
 \begin{theorem}[全母数Ore族と二成分の交叉]
 \label{thm:quantum-two-square-component-bridge}

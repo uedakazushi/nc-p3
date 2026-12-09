@@ -17,6 +17,12 @@ Optional `central_index`, `quotient_rows` and `quotient_columns` additionally
 certify a central generator and a rank-three symmetric ternary quotient.
 This linear certificate does not by itself prove that the central element
 is regular or that the quotient is AS regular.
+
+Optional cyclotomic_order and root_symbol in --twist input select exact
+Q(zeta_n)(symbols). In that mode all row charts are chosen canonically and
+checked to be units in the Laurent ring specified by unit_parameters;
+target_relations is required. This certifies the whole stated parameter
+domain, not only the function field. No external coefficient table is used.
 """
 import argparse
 import json
@@ -97,6 +103,8 @@ def certificate(path):
 
 def twist_certificate(path):
     data = json.loads(Path(path).read_text())
+    if 'cyclotomic_order' in data:
+        return cyclotomic_twist_certificate(data)
     symbols = tuple(sp.Symbol(name) for name in data.get('symbols', []))
     local = {str(x): x for x in symbols} | {'I': sp.I}
     parse = lambda x: sp.cancel(sp.sympify(x, locals=local))
@@ -146,6 +154,76 @@ def twist_certificate(path):
         conclusion+='; central generator and rank-three symmetric quotient certified'
     return {'automorphism_determinant': str(det), 'row_chart_determinants': determinants,
             'conclusion': conclusion, 'coefficient_field': 'Q(i) in the listed symbols'}
+
+
+def cyclotomic_twist_certificate(data):
+    order = data['cyclotomic_order']
+    assert isinstance(order, int) and order >= 3
+    X = sp.Symbol('_cyclotomic_X')
+    root = sp.CRootOf(sp.cyclotomic_poly(order, X), 0)
+    base = sp.QQ.algebraic_field(root)
+    symbols = tuple(sp.Symbol(name) for name in data.get('symbols', []))
+    domain = base.frac_field(*symbols) if symbols else base
+    names = {str(x): x for x in symbols} | {data['root_symbol']: root}
+    units = set(data.get('unit_parameters', []))
+    assert units <= {str(x) for x in symbols}
+    def monomial_unit(poly):
+        terms = poly.terms()
+        return len(terms) == 1 and all(
+            exponent == 0 or str(symbols[j]) in units
+            for j, exponent in enumerate(terms[0][0]))
+    def is_unit(value):
+        if not value:
+            return False
+        return (not symbols or
+                (monomial_unit(value.numer) and monomial_unit(value.denom)))
+    def matrix(rows):
+        result = []
+        for row in rows:
+            values = []
+            for item in row:
+                expression = sp.sympify(item, locals=names)
+                assert not expression.has(sp.Float)
+                value = domain.from_sympy(expression)
+                assert not symbols or monomial_unit(value.denom)
+                values.append(value)
+            result.append(values)
+        return DomainMatrix(result, (len(result), len(result[0])), domain)
+    R = matrix(data['relations'])
+    H = matrix(data['automorphism'])
+    T = matrix(data['target_relations'])
+    assert R.shape == T.shape == (6, 16) and H.shape == (4, 4)
+    assert is_unit(H.det())
+    def kron(A, B):
+        aa, bb = A.to_list(), B.to_list()
+        result = [
+            [aa[i][j]*bb[k][l] for j in range(A.shape[1])
+             for l in range(B.shape[1])]
+            for i in range(A.shape[0]) for k in range(B.shape[0])]
+        return DomainMatrix(result, (A.shape[0]*B.shape[0],
+                                     A.shape[1]*B.shape[1]), domain)
+    I = DomainMatrix.eye(4, domain)
+    moved = R*kron(I, H.inv()).transpose()
+    charts = []
+    def contains(source, target):
+        pivots = list(target.rref()[1])
+        assert len(pivots) == 6
+        minor = target.extract(range(6), pivots)
+        det = minor.det()
+        assert is_unit(det)
+        assert (source - source.extract(range(6), pivots)*minor.inv()*target).is_zero_matrix
+        charts.append(pivots)
+    contains(R*kron(H, H).transpose(), R)
+    contains(moved, T)
+    contains(T, moved)
+    return {'coefficient_field': 'Q(zeta_'+str(order)+')('+','.join(map(str, symbols))+')',
+            'unit_parameters': sorted(units),
+            'all_input_denominators_are_Laurent_units': True,
+            'automorphism_and_both_target_inclusions': True,
+            'all_three_row_charts_are_Laurent_units': True,
+            'row_chart_columns': charts,
+            'scope': 'All values with the specified parameters invertible. '
+                     'AS and component membership require the structural proof.'}
 
 
 if __name__ == "__main__":

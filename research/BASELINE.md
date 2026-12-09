@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v122
+# 依存・一次文献・証明位置 — 2026-12-09 / v123
 
 ## 共鳴二成分所属の構造的入力
 
@@ -858,3 +858,13 @@ J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans.
 OS1をa->zeta^5*aの右twistで規格化する。RO3はさらにb,cを交換しClifford文字順を揃える。i=zeta^4として、基点q_i（OS1）またはq_{-i}（RO3）にH_rho=diag(rho²,rho²,rho^{-1},1)の右twistを施し、新生成元をT_rho=diag(1,1,rho,rho)倍すれば目標となる。外部JSONは `relations`=基点六行、`automorphism`=H_rho、`target_relations`=規格化した源六行に(T_rho tensor T_rho)^tを掛けた行とする。三つのminor_columnsは各行列の辞書式ピボット列。`verify_relation_symmetrizer.py --twist PATH`で両符号×四根×二型の全16件を確認済み。初期zetaの規格化と巡回はzeta^8=-1、(zeta^5)^4=zeta^4の恒等式による。sourceの係数表・証明本文をrepoへ転記していない。
 
 位数16の残るRO2/RO4には中心化による縮約を検討中。有限剰余97、zeta=8の探査ではRO2のP=2,5でアフィン接上界68/軌道下界60、P=1で77/60、RO4両符号で66/60を得た。これは所属・局所次元の証明ではなく、以後の全母数中心化を選ぶ診断に限る。次手と必要な変換は課題カードに明記した。全38終端像、周期1非交叉成分、完全分類、独立監査は未完。
+
+## 位数十六Aの全域包含とCの一類縮約
+
+固定direct325の同じRO2/RO4を入力とし、`verify_relation_symmetrizer.py --twist PATH` に厳密円分体モードを追加した。外部JSONは `cyclotomic_order:16`, `root_symbol:z`, Aのみ `symbols:[P], unit_parameters:[P]`、六行 `relations`, 四次行列 `automorphism`, 基底変更を戻した六行 `target_relations` を持つ。Q(zeta16)(P)で全式を扱い、全係数分母・自己同型行列式・両向き比較の六次小行列を指定Laurent環の単元と確認する。関数体だけの比較ではない。既存Q(i)モードとその全16根比較も回帰確認した。
+
+AではH=diag(zeta^5,-zeta,1,-zeta^{-1})、新生成元(a,b,zeta^{-1}c,d)を使う。目標は公開の全巡回三次potentialモデルへr=iP、kappa=(1+r)/2、f=(r-1)abd-i*d^3/3、N=0、beta=(1,0,0)を代入する。全P非零で中央67、P=iではkappa=0により反転74にも含む。三次元商のAS性は本文の可逆Ore拡大から全r非零で証明した。
+
+CではH=diag(zeta^3,epsilon*zeta^{-3},zeta^{-3},1)、新生成元(zeta*a,omega*b,c,d)、omega=1またはzeta^4を使う。目標は公開Ore構成K1で、両符号・全円分共役で同一になる。K_lambdaの全次数平坦AS性は量子平面・中心変数・斜導分の恒等式から独立に証明した。K1の成分は未決。有限剰余97のK0/K1はアフィン接上界67/66、軌道下界59/60、対向階数10で、診断以上の結論に使わない。
+
+次手の範囲確認に固定 `research/proofs/SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE.tex` blob `17674d607642219cd4d855ee8177c776f52bc7d2`（指定1–150行）と `SEMISIMPLE_DIRECT333_FILTERED_BINARY_HYPERPLANES.tex` blob `af718b9011bc0dd0167c563eed81ae6fe8260131`（指定1–125行）の全文を読んだ。K1をこの源の特定表示へ照合したとはしていない。現行本文の新包含はこれら二源を数学的入力とせず、上記Ore構成と既存中央potential定理を用いる。独立監査・全低支持被覆・大域完全分類は未完。
