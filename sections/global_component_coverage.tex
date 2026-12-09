@@ -816,6 +816,90 @@ $q$ は射影的に多重安定である。ここで有限安定群は仮定し�
 全AS点が周囲の正則点であることから、他成分とのAS交叉も存在しない。
 \end{proof}
 
+\begin{lemma}[中心直線の剛性によるindexed同型の消去]
+\label{lem:central-line-indexed-cancellation}
+三次元quadratic AS代数 $B,B'$ の中心多項式拡大を $B[a],B'[a']$ とする。
+各最高四テンソルの四位置射影安定群の恒等成分が、
+各位置で $a$（または $a'$）だけを同じ倍率で変える一次元トーラスに等しいと仮定する。
+このとき両拡大がindexed同型であることと、$B,B'$ が通常graded同型であることは同値である。
+\end{lemma}
+\begin{proof}
+indexed同型は安定群の恒等成分を共役する。
+各位置のトーラス表現の固有空間の次元は1と3なので、同型は中心直線と三次元補空間を保つ。
+位置 $j$ での写像を $(\alpha_j,g_j)$ と書く。
+二次関係の中心直線と補空間の混合部分は交換子空間だけであるから、その保存は
+\[
+              \alpha_jg_{j+1}=\alpha_{j+1}g_j
+\]
+を意味する。従って $g_j/\alpha_j=g$ は位置によらず、
+補空間同士の二次関係の保存から $(g\otimes g)R_B=R_{B'}$ となる。
+これは通常graded同型である。逆は中心変数を対応させて拡張すればよい。
+\end{proof}
+
+\begin{corollary}[相異なる十五成分と共役側の全二類]
+\label{cor:fifteenth-conjugate-open-orbit-component}
+前定理を二つの根 $i,-i$ に適用して得る成分を
+$\mathcal C_{\mathrm{op}}^+,\mathcal C_{\mathrm{op}}^-$ とする。
+両者は異なる。従って標準AS成分は少なくとも十五個ある。
+両成分の全AS点を合わせると相異なる四つのindexed類であり、全て最小周期1である。
+各成分の閉類から非閉類への変形は前定理の直線で与えられ、
+両成分の間にもAS交叉は存在しない。
+\end{corollary}
+\begin{proof}
+基点を $q_+,q_-$ とする。各基点はアフィン軌道次元60、射影軌道次元59なので、
+射影安定群の恒等成分は前定理の明示的な一次元トーラスに等しい。
+各六関係に対し
+\[
+              H_\pm=\operatorname{diag}(1,1,\mp i,-1)
+\]
+は通常自己同型である。これで右twistすると中心多項式拡大 $B_\pm[a]$ となる。
+対角行列はトーラスと可換するため、四位置比較でこのトーラスの表示は変わらない。
+公開検証器は $H_\pm$ の全関係保存、三つの中心交換子、中心二次補正が零であること、
+三次元商の最高三次交叉が非退化な一次元であることを確認する。
+
+三次最高テンソルを $f_\pm$ とすると、捩れ巡回行列の特性多項式はそれぞれ
+\[
+        (X^2-1)(X+i),\qquad (X^2-1)(X-i).
+\]
+これは全三次交叉から $\mathbb Q(i)$ 上で直接計算され、
+非退化性により巡回行列は一意である。
+通常graded基底変換ではこの行列が共役されるため、二商はgraded同型ではない。
+前補題から $q_+,q_-$ はindexed同型でもない。
+両成分が同じなら、その半安定商の唯一の閉軌道が二つあることになり矛盾する。
+各成分の二類の相異性は前定理、成分間の相異性とAS交叉の空性はAS点の周囲正則性による。
+\end{proof}
+
+\begin{proposition}[位数十六の単純型と重複B型の全像]
+\label{prop:order-sixteen-clifford-images}
+固定as4のOS1とその全巡回表示、RO3の全表示は、
+二つの閉indexed類 $q_+,q_-$ のいずれかになる。
+$i=\zeta^4$ に対し、OS1の全四根と四巡回表示は $q_i$、
+RO3の全四根は $q_{-i}$ に写る。
+従って38終端表の位数16・単純型二行と重複B型二行の全像を覆う。
+他の位数16終端のA型・C型、低支持部分をこの命題に含めない。
+\end{proposition}
+\begin{proof}
+OS1で $a\mapsto\zeta^5a$ の右twistを行い、$\mathbb Q(i)$ 上へ移す。
+$q_i$ の固定表示に対し
+\[
+ H_\rho=\operatorname{diag}(\rho^2,\rho^2,\rho^{-1},1),\qquad
+ T_\rho=\operatorname{diag}(1,1,\rho,\rho),\qquad \rho^4=1
+\]
+を用いる。$H_\rho$ は通常自己同型で、その右twist後に新生成元を
+$T_\rho(a,b,c,d)^{\mathsf t}$ とすれば、正確に規格化したOS1となる。
+四根のどこでも行列式は非零である。
+巡回表示の操作 $\zeta\mapsto\zeta^5$ は $i$ を変えず、生成元の巡回は通常基底変換なので、
+全十六表示が同じindexed類に写る。
+RO3ではまず $b,c$ を交換してClifford三変数の順を揃え、同じ $a$ のtwistを行う。
+すると同じ二行列の比較で $q_{-i}$ から得られる。
+両符号・四根・二表示型の全16件について、既存の公開検証器
+\path{computations/verify_relation_symmetrizer.py} の \texttt{--twist PATH} が
+自己同型と両方向の関係空間一致を $\mathbb Q(i)$ 上で検算する。
+私有係数表は外部入力とし、基底変換後の目標行を入力する。
+円分共役は $i$ の二値と上記の巡回操作で扱われる。
+固定出典によりB型に低支持の追加点はないので、その二終端の全像となる。
+\end{proof}
+
 \subsection{二つの平方補正による負成分とWalsh成分の接続}
 \begin{theorem}[全母数Ore族と二成分の交叉]
 \label{thm:quantum-two-square-component-bridge}

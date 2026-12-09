@@ -1,29 +1,30 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1800,
+  "mathematical_version": 1801,
   "organization_revision": 6,
-  "scope": "位数16の固定終端OS1から、第十四の射影60次元AS成分C_opを構成した。厳密な横断直線と軌道で局所次元を証明し、全次数良還元・非零母数の推移性で全族ASを得た。Gram均衡による閉基点と滑らかな作用射、GIT商一点性により、この成分の全半安定域=全AS域は二つのindexed類で尽きる。両類は周期1、全AS点で他成分との交叉は空。H/IのWalsh、Cの反転、Wの中央所属など既存成果を保持。全成分被覆・全graded像・周期1に会わない成分の排除・他成分の全AS分類は未完。",
+  "scope": "共役な二つの射影60次元成分C_op^±を区別し、AS成分数の下界は十五となった。各成分の全半安定域=全AS域は二indexed類、合わせて四類で全て周期1。他成分とのAS交叉は空。中心直線の安定群恒等成分からindexed同型を三次元商のgraded同型へ還元し、巡回特性多項式(X²−1)(X±i)で共役基点を区別した。位数16の単純型と重複B型の全四終端の像は二閉類に尽きる。既存十三成分・I/Walshなどを保持。全38終端像・全成分被覆・周期1非交叉成分の排除・他成分の全AS分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "19be527156ba9e4b9a262031a50628be9d05fe02",
+  "source_baseline": "dd51f2d28c5e203d3b851ba2a29321517b766432",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component"
+      "sections/global_component_coverage.tex:lem:central-line-indexed-cancellation",
+      "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
+      "sections/global_component_coverage.tex:prop:order-sixteen-clifford-images"
     ],
-    "checked": "外部全次数AS基点とtwist、全母数直線、軌道外の横断方向と局所次元、非零母数の推移性、全次数良還元とk[t]自由性、四Gram均衡と閉軌道、滑らかな作用射の開像、GIT商一点の全半安定軌道被覆、周期1とAS交叉の空性を点検。",
-    "limits": "単独自己点検。全成分被覆・他成分の全AS分類・新成分の非半安定境界と全gradedファイバーは未完。"
+    "checked": "両共役の全二AS軌道証明、中心化と内在的1+3固有空間分解、中心交換子による全位置行列の比例、三次巡回行列の基底共役不変性、二成分の相異性、OS1/RO3全根のtwistと源の低支持不存在を点検。",
+    "limits": "単独自己点検。A/C終端像・全成分被覆・他成分全AS域・非半安定境界・全gradedファイバーは未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned as4 OS1 rho=1 all-degree Clifford–Ore proof and stated ordinary twist",
-      "Exact Q(i) highest tensor, full tangent and orbit",
-      "Exact Q(i)(t) transverse line and torus transitivity",
-      "All-degree unrestricted good reduction",
-      "Balanced Gram criterion for polystability and reductive projective GIT",
-      "Existing theorem that every AS window is semistable"
+      "Both conjugate open-orbit component certificates and fixed all-degree AS anchors",
+      "Intrinsic connected stabilizer torus and central mixed relations",
+      "Exact central-twist ternary cubic rotation polynomials",
+      "Pinned full direct323 and direct325 proofs",
+      "All16 normalized exact source-to-anchor right-twist comparisons"
     ],
-    "retained_not_reexecuted": "全2565既存結果・証明・再現資産を保持。全原稿・全計算を再実行していない。外部38終端被覆の定理とCSVを選択確認したが全証明の再監査ではない。",
+    "retained_not_reexecuted": "全2567既存結果を保持。前版の両共役に適用する有限計算は再生成したが、全原稿・全計算・全源atlasの再監査ではない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,9 +71,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_open_orbit_component.py --input PATH",
+      "command": "python computations/verify_external_open_orbit_component.py --input PATH (both conjugate anchors)",
       "result": "PASS",
-      "scope": "Exact Q(i), Q(i)(t), all480 top constraints,200 tangent constraints, orbit60/61, full line Schur equations and constant pivots, relation-image identity, rotation and balanced Gram."
+      "scope": "Full previous certificate plus exact central factorization and intrinsic ternary cubic polynomials."
+    },
+    {
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (all16 normalized source cases)",
+      "result": "PASS",
+      "scope": "Both i signs, all4 rho roots, OS1/RO3; automorphism and two-sided target relation equality, all chart determinants nonzero."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -84,29 +90,29 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "open-orbit-scope2 pages: new full theorem and all proof pages compiled, rendered and visually checked; plan5 pages compiled. No overfull boxes; out-of-scope references in wrapper intentionally unresolved.",
+    "scope": "open-orbit-scope3 pages: both conjugate component classification and all16 source comparisons compiled; new pages2–3 rendered and visually checked, page1 retained from the previously checked theorem. Plan5 pages compiled. No overfull boxes; out-of-scope references in wrapper intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/open-orbit-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/global_component_coverage.tex": "d26b876881e1c55155b4a456a5d47dad30a7e73227ee2b7fecaf928455019e97",
-      "research/plan_ja.tex": "65b8906e193a03a3ffbadb08325382af95c9b2f12f0b60e5adb077419b67f4ec"
+      "sections/global_component_coverage.tex": "535c131ddcc2ae0e1d59cae549ed920ebda0565f522488973ffaf1cdca650a3c",
+      "research/plan_ja.tex": "bd2c952739a00d96dd079738d96624fd3a815d87594f31d923f6e43d03634d9d"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2567,
-    "current_description": "全2565結果・資産を保持。第十四成分とその全二AS軌道・周期1・AS交叉空を追加。"
+    "result_count": 2570,
+    "current_description": "全2567結果・資産を保持。中心直線消去、第十五成分、位数16の単純/B型全像を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target19be5271 synchronized in shared hubb9f86d2479a9ad988e1241b6a6482e8cfe3de554 v1.156; full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous targetdd51f2d2 synchronized in shared hub78c66ab357a5b992371c44ecc1d16c6698fb3aa3 v1.157; full-content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {

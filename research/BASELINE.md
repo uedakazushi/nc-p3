@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v121
+# 依存・一次文献・証明位置 — 2026-12-09 / v122
 
 ## 共鳴二成分所属の構造的入力
 
@@ -850,3 +850,11 @@ J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans.
 次手の縮約に固定 `GLOBAL_CLASSIFICATION_ATLAS.tex` blob `77297186b69a9374ecba00dc3d3c93ae7355afd2` の1–160行と `research/CLASSIFICATION_ATLAS.csv` blob `e7936f57142f77f52b7d4fdd8619c95d42ecc6bb` の全39行を確認した。一回の通常自己同型twistで38終端に還元され、位数1,2,4,8,16の件数は1,4,14,11,8。全許容係数のAS性を含み、domain/noetherianを追加仮定しない。sourceの終端数・成分数をindexed成分数へ移さない。
 
 選択的に読んだ他入力は、同じ `research/proofs/` 以下の `SCALAR_MINUS_TERMINAL_COVER.tex`（blob `ff0553a0437dd5f8f6c67f63b2c0ff9a1fa334ba`、全文約40行）、`SEMISIMPLE_EIGHTH_ROOT_BINARY_PLANE_COMPLETE.tex`（blob `a1352804d57afa5f8513a1b9f4855f489ba91396`、1–90行）、`SEMISIMPLE_DIRECT325_REPEATED_ORDER16.tex`（blob `c1bedccfa4544422ac7213223633888bb59c10ba`、1–90行）。これら全終端のindexed像はまだ採用・証明し終えていない。新成分の直接AS入力は上記OS1 rho=1のみであり、全位数16系統を被覆したとはしない。
+
+## 共役成分の区別と位数十六の四終端全像
+
+同じ固定direct323の全文（指定取得1–150行）とdirect325の全文（1–160行）を読み、OS1の全rho/巡回表示とRO3の全rho・低支持追加点の不存在を確認した。前項と同じblobである。`verify_external_open_orbit_component.py` は両共役の全証明書に加え、H=diag(1,1,-i,-1)（共役側はiを反転）の通常自己同型・中心化、中心二次補正零、三次元商の全36交叉条件、巡回特性多項式(X²−1)(X±i)を厳密確認する。公開の中心直線消去補題により、これがindexed非同型と第十五成分を証明する。単なるgraded非同型からindexed非同型を推論していない。
+
+OS1をa->zeta^5*aの右twistで規格化する。RO3はさらにb,cを交換しClifford文字順を揃える。i=zeta^4として、基点q_i（OS1）またはq_{-i}（RO3）にH_rho=diag(rho²,rho²,rho^{-1},1)の右twistを施し、新生成元をT_rho=diag(1,1,rho,rho)倍すれば目標となる。外部JSONは `relations`=基点六行、`automorphism`=H_rho、`target_relations`=規格化した源六行に(T_rho tensor T_rho)^tを掛けた行とする。三つのminor_columnsは各行列の辞書式ピボット列。`verify_relation_symmetrizer.py --twist PATH`で両符号×四根×二型の全16件を確認済み。初期zetaの規格化と巡回はzeta^8=-1、(zeta^5)^4=zeta^4の恒等式による。sourceの係数表・証明本文をrepoへ転記していない。
+
+位数16の残るRO2/RO4には中心化による縮約を検討中。有限剰余97、zeta=8の探査ではRO2のP=2,5でアフィン接上界68/軌道下界60、P=1で77/60、RO4両符号で66/60を得た。これは所属・局所次元の証明ではなく、以後の全母数中心化を選ぶ診断に限る。次手と必要な変換は課題カードに明記した。全38終端像、周期1非交叉成分、完全分類、独立監査は未完。

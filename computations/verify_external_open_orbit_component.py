@@ -42,6 +42,46 @@ def orbit(vector):
                       for q in WORDS])
 
 
+def central_reduction(R, phases):
+    """Verify a central twist and the intrinsic cubic rotation spectrum."""
+    H = sp.diag(1, *[-sp.sympify(x) for x in phases[1:]])
+    assert dm(R.col_join(R*sp.kronecker_product(H, H).T)).rank() == 6
+    S = R*sp.kronecker_product(sp.eye(4), H.inv()).T
+    comm = sp.zeros(3, 16)
+    for j in range(1, 4):
+        comm[j-1, j] = 1
+        comm[j-1, 4*j] = -1
+    assert dm(S.col_join(comm)).rank() == 6
+    Q = S[:, [4*j+k for j, k in product(range(1, 4), repeat=2)]]
+    Q = Q[list(dm(Q.T).rref()[1]), :]
+    assert Q.shape == (3, 9)
+    # No central quadratic correction remains: it is a tensor product.
+    lift = sp.zeros(3, 16)
+    for n, col in enumerate([4*j+k for j, k in product(range(1, 4), repeat=2)]):
+        lift[:, col] = Q[:, n]
+    assert dm(S.col_join(lift)).rank() == 6
+    ann = dm(Q).nullspace().transpose().to_Matrix()
+    words = list(product(range(3), repeat=3))
+    index = {q: j for j, q in enumerate(words)}
+    equations = [[ann[3*q[p]+q[p+1], n]
+                  if q[2 if p == 0 else 0] == b else 0 for q in words]
+                 for p, b, n in product(range(2), range(3), range(6))]
+    f = dm(sp.Matrix(equations)).nullspace().transpose().to_Matrix()
+    assert f.shape == (27, 1) and dm(f.reshape(3, 9)).rank() == 3
+    rotation = []
+    for a in range(3):
+        j = next(j for j, q in enumerate(words) if q[0] == a and f[j])
+        value = sp.cancel(f[index[words[j][1:]+words[j][:1]]] / f[j])
+        assert all(sp.cancel(f[index[q[1:]+q[:1]]] - value*f[j]) == 0
+                   for j, q in enumerate(words) if q[0] == a)
+        rotation.append(value)
+    X = sp.Symbol('X')
+    return {'central_variable_after_twist': True,
+            'ternary_cubic_intersection_dimension': 1,
+            'ternary_cubic_rotation_characteristic_polynomial':
+                str(sp.expand(sp.prod(X-v for v in rotation)))}
+
+
 def certificate(data):
     R = sp.Matrix([[sp.sympify(x) for x in row]
                    for row in data['relations']])
@@ -147,6 +187,7 @@ def certificate(data):
             'support_size': len(support),
             'balanced_single_site_Gram_diagonal': [4, 4, 4, 4],
             'balanced_single_site_Gram_off_diagonal_zero': True,
+            **central_reduction(R, phases),
             'limits': 'Anchor AS is a fixed external input. All-degree flatness, '
                       'closed orbit, two AS orbits and component maximality '
                       'are the separate structural proof in the manuscript.'}
