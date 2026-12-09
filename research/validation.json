@@ -1,30 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1810,
+  "mathematical_version": 1811,
   "organization_revision": 6,
-  "scope": "十五AS成分と四単純位数4の全像・全restricted fiberを保持。位数4の重複度(2,1,1)八終端の全像をCY、Ore62、二つのopposite60成分へ還元した。FB1全48表示は既知四AS類へ合流し、各閉類のrestricted fiber16、各開類8。FB2全二母数は明示的な通常twistでOreの単一純平方補正全層へ移る。残るU^4なし全層は最高テンソルの(2,1,1)多重次数だけから一括してCYへ移り、全単冪twistも同じindexed像となる。全38終端中28の像を既知成分と低位像へ還元済み。残る位数4五終端、位数2四終端、CY、大域成分被覆・周期1非交叉成分・各成分全点分類は未完。",
+  "scope": "十五AS成分と全28終端の既知成分・低位像への還元を保持。位数4二平面終端の全被覆を点検し、純成分なし・一文字型と対角旗第一曲線をCY/符号像へ、対角旗の残る全層と非共鳴割線等を反転74へ、反対角旗・接線・全共鳴曲線と境界を負64へ、片側純二重補正をWalsh75へ含めた。正の定数基底変更・通常twist・Kleinコサイクル比較・全次数平坦特殊化を使用。残余は片側純対称形第四行の一表示Xと円分共役だけ。この二表示の所属は未証明であり二平面終端を完了数に加えない。残る10終端、大域全被覆、周期1非交叉成分、各成分全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "58bede85ddb7db2ccd7975076a5d5d80c1254d99",
+  "source_baseline": "98ab983f3bb923a120c4cc26344a8fdcde3fa5bc",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:fourth-binary-finite-images",
-      "sections/terminal_image_reductions.tex:prop:fourth-binary-pure-ore-image",
-      "sections/terminal_image_reductions.tex:thm:fourth-binary-all-terminal-images"
+      "sections/terminal_image_reductions.tex:prop:fourth-two-planes-low-and-reversible",
+      "sections/terminal_image_reductions.tex:prop:fourth-two-planes-negative-images",
+      "sections/terminal_image_reductions.tex:prop:fourth-two-planes-walsh-images",
+      "sections/terminal_image_reductions.tex:thm:fourth-two-planes-two-point-remainder"
     ],
-    "checked": "十スペクトル全被覆と全単冪持上げ、全48有限twist、FB1の両既知AS直線への全関係同定、FB2全二母数の正のOre比較、全最高次数によるCY還元、restricted fiber計数を点検。",
-    "limits": "単独自己点検。外部全支持消去は再実行せず固定全被覆入力を採用。残る10終端、全graded fiber、全成分被覆、周期1非交叉成分、全点分類は未完。"
+    "checked": "全二平面被覆と六参照先、全許容母数の対称化・Klein色階数・支持指標、共鳴二境界族の全次数平坦性、二重補正の量子流入を点検。",
+    "limits": "単独自己点検。外部全支持消去の独立再実行、Xと共役の所属、残る終端全像、大域全被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned complete fourth binary plane proof (ten reference spectra, eight atlas terminals), blob a4039d09f85cd237ef69e8eebd94cc2ab9f012de",
-      "Pinned semisimple211 theorem and full iterated Ore construction, blob d41edcba665f5c1bcb705fb2c64343440a9baaf5",
-      "48 exact finite twist comparisons and full FB2 two-parameter comparison",
-      "Both complete known opposite-component AS lines",
-      "Uniform highest degree(2,1,1) and top-character twist formula"
+      "Pinned complete fourth two-plane theorem and all six branch proofs; paths and blob hashes in BASELINE",
+      "All-parameter constant opposite symmetrizations, Klein cocycle comparisons and top-character identities",
+      "Three exact all480-equation quantum limits and retained full attracting theorem",
+      "Two positive resonant boundary curves, all source fibers standard AS",
+      "Retained full bisymmetric AS closure and Klein total-character1 color2211 irreducibility"
     ],
-    "retained_not_reexecuted": "全2594既存結果・資産を保持。両opposite直線checkerは新しい全関係族比較のため再実行。全原稿・全計算は再実行しない。",
+    "retained_not_reexecuted": "全2597結果・資産を保持。二つの既存外部checkerの変更に対応する旧位数8対称化・支持twistのみ回帰し、全原稿・全計算は再実行しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -71,14 +72,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (48 FB1 + 1 FB2 inputs)",
+      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
       "result": "PASS",
-      "scope": "Q(zeta16) on every finite root/sign and Q(zeta16)(x,y) on the whole nonzero parameter torus, all automorphism and bidirectional relation-space identities; Laurent units certified."
+      "scope": "Whole parameter fields, fixed pre-bases, optional standard Klein cocycle, all256 identities, constant invertibility, generic color profiles and whole-domain denominators. Actual special-fiber color ranks use source AS and sum6 in the proof."
     },
     {
-      "command": "python computations/verify_external_open_orbit_component.py --input PATH (two signs, comparison_relations)",
+      "command": "python computations/verify_external_eighth_images.py --input PATH",
       "result": "PASS",
-      "scope": "Full known AS-line reconstruction plus whole external relation-family equality, parameter_scale1 and constant determinant-1. No new source all-degree regularity inferred from finite tests."
+      "scope": "All support characters for pure-free and single-correction strata; three reconstructed quantum limits including both alternating roots; old support-mode regression."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -90,29 +91,29 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal-image proofs14pages and plan5pages; new proof pages12–14 visually reviewed, no overfull or underfull warnings. External wrapper references remain unresolved as stated.",
+    "scope": "Scoped terminal-image proofs16pages (new pages14–16 visually reviewed), current plan5pages; no overfull/underfull warnings. External wrapper references remain unresolved as stated.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/terminal_image_reductions.tex": "d681891a0c5d6c031879d2bab280b72522207b89ad4fe505d1570d92a6b04a5b",
-      "research/plan_ja.tex": "aaaf12e3251538e8880b7edd89a6c53d174359e8e495d239251355d5b7504794"
+      "sections/terminal_image_reductions.tex": "7f9e42fa50cbf88ab899f321feb97addce2787a4e700f3d08a44acaf79d876ea",
+      "research/plan_ja.tex": "bcc5a982c92c9d5372ee72f3f2ffbaa133629e2b37c2b51dafb532b139145409"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2597,
-    "current_description": "全2594結果・資産を保持。位数4二重固有平面の有限全四類、FB2全Ore像、全八終端の還元を追加。"
+    "result_count": 2601,
+    "current_description": "全2597結果を保持。二平面の低位/反転像、負像、Walsh像、二表示残余の四結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target58bede85 synchronized in shared hubae29da740363008510a7aba7e5a23084ba4f1474 v1.166; full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target98ab983f synchronized in shared hub7151273751b9544f5aa2ccfbd1d466b56b1baed2 v1.167; full-content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

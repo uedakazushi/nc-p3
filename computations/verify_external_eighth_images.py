@@ -13,6 +13,7 @@ AS regularity of the supplied source is an external input.
 """
 import argparse
 import json
+from functools import cache
 from itertools import product, combinations
 from pathlib import Path
 
@@ -29,27 +30,43 @@ def certificate(data):
         assert support and all(len(q) == 4 and set(q) <= set('abcd') for q in support)
         weights = data['twist_exponents']
         assert len(weights) == 4 and all(isinstance(n,int) for n in weights)
-        characters = {sum(weights['abcd'.index(c)] for c in q) % 16 for q in support}
-        assert characters == {2}
-        output = [(n+4*h-2) % 16 for n,h in zip([2,6,10,14],weights)]
+        order=data.get('cyclotomic_order',16)
+        source=data.get('nakayama_exponents',[2,6,10,14])
+        character=data.get('top_character_exponent',2)
+        assert isinstance(order,int) and order>0 and order%2==0
+        assert len(source)==4 and all(isinstance(n,int)for n in source)
+        assert isinstance(character,int)
+        characters = {sum(weights['abcd'.index(c)] for c in q) % order for q in support}
+        assert characters == {character%order}
+        output = [(n+4*h-character) % order for n,h in zip(source,weights)]
         assert output == data['expected_nakayama_exponents']
-        assert all(n in (0,8) for n in output)
-        return {'field': 'Q(zeta16), u=zeta16^2', 'support_size': len(support),
-                'top_character': 'u', 'twist_exponents': weights,
-                'new_nakayama_exponents_mod16': output,
+        assert all(n in (0,order//2) for n in output)
+        return {'field': 'Q(zeta%s)'%order, 'support_size': len(support),
+                'top_character_exponent':character%order, 'twist_exponents': weights,
+                'new_nakayama_exponents': output,
                 'all_nonzero_coefficients_and_cyclotomic_conjugates': True}
     root = None
     if 'cyclotomic_order' in data:
         x = sp.Symbol('_root_variable')
         root = sp.CRootOf(sp.cyclotomic_poly(data['cyclotomic_order'], x), 0)
         K = sp.QQ.algebraic_field(root)
-        names = {data['root_symbol']: root}
+        root_symbol=sp.Symbol(data['root_symbol'])
+        names = {data['root_symbol']: root_symbol}
     else:
         K = sp.QQ.algebraic_field(sp.I, sp.sqrt(2))
         names = {}
+    @cache
     def parse(v):
         expr = sp.sympify(v, locals=names)
         assert not expr.has(sp.Float)
+        if root is not None:
+            numerator,denominator=sp.fraction(sp.cancel(expr))
+            def evaluate(part):
+                answer=K.zero
+                for c in sp.Poly(part,root_symbol,domain=sp.QQ).all_coeffs():
+                    answer=answer*K.unit+K.convert(c)
+                return answer
+            return evaluate(numerator)/evaluate(denominator)
         return K.from_sympy(expr)
     def matrix(rows):
         return DM(rows, (len(rows), len(rows[0])), K).to_sparse()

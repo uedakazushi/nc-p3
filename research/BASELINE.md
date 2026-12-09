@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v131
+# 依存・一次文献・証明位置 — 2026-12-09 / v132
 
 ## 共鳴二成分所属の構造的入力
 
@@ -974,3 +974,28 @@ FB2は外部relationsを固定全(x,y)表、automorphism=diag(1,i,v,v^-1)とし�
 純U^4なしの層は個別係数表を再取得しなくても、全語の多重次数(2,1,1)を使って処理できる。H=diag(1,1,h,i/h),h^4=iでは全48語の最高指標がi、nu H^4/i=Iであり、全母数・全行列Jordan型に有効である。非半単純中山の持上げは固定源の通常単冪自己同型twistなので同じindexed像を持つ。全八終端の還元が完了し、計28/38終端を処理した。残るorder4五、order2四、CY一の10終端と、周期1非交叉成分の排除を区別する。次の固定SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_COMPLETE.texは全文取得済み、blob ac73ec5c62b18a7ead98484544fab523d3956704。純成分なし、純関係階数2の一方純・両旗、混合階数2の零隅・接線・割線の全被覆を読んだ。参照先の個別全域証明と全indexed像は未採用であり、次にそれらを選択取得する。
 
 計数は固定CLASSIFICATION_ATLAS.csv（blob e7936f57142f77f52b7d4fdd8619c95d42ecc6bb）全39行へ戻って確認した。二重固有平面の源ファイルは十参照スペクトルを扱うが、終端表に入るのはFB1の八つだけで、j=1とその共役は補助スペクトルである。したがって還元済みは19+1+8=28終端。未処理の位数4は二平面一つ、quarter signed hyperplaneの正反対二つ、scalar quarterの正反対二つ、計五つである。位数2四つとCY一つを加えて残り10。
+
+## 位数4二平面の全諸曲線と二つの残余表示
+
+固定commitは引き続き57f6b7e615d4b97135d688f11752f98841d9eb6f。二平面全被覆の本文に加え、次の六証明を全文読んだ。通常同型の表と全母数ASのPBW/Koszulフィルトレーション、純・混合階数の全被覆、特殊値と全単冪持上げを入力として採用する。外部の全支持消去・全イデアル分解は独立に再実行していない。
+
+| research/proofs/内の固定ファイル | blob |
+|---|---|
+| SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_SINGLE_PURE_COMPLETE.tex | ca423c82a1d47cdfcbbf32e536bbc85d9f60b0c5 |
+| SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_OPPOSITE_FLAG.tex | 5458dc2b121621f2194e4aa4409f2b9bf23f2bcf |
+| SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_DIAGONAL_FLAG.tex | b97b9663aad760b602706bf4eab3d19e83e97611 |
+| SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_ZERO_CORNER.tex | 71a0502bf220f1320e297fff21758e88c5e58633 |
+| SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_MIXED_PENCIL.tex | 4420e0b199cb5373e0ff3fc87252dca2ccd09cc2 |
+| SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_SECANT_CURVE.tex | 470be31eedef2ed2299f889035df8b741dbf393b |
+
+元テンソルの生成規約だけは固定code/semisimple_fourth_root_two_planes.py（blob d979b1da9b6a4830064ee0069296c47c9e3e93fc）とcode/semisimple_fourth_root_two_planes_mixed_rank.py（blob a2f153906eba292e75b03785ab3cc0e87f3d7a09）を読んだ。私有係数表を公開repoへ保存しない。必要時は各源の純六係数・K・GまたはCを外部で入力し、末尾中山固有値の負を掛ける右巡回で全256係数を生成する。UV順はac,ad,bc,bd、VU順はca,da,cb,db、純順はaa,ab,ba,bbおよびcc,cd,dc,dd。両純階数二のGは源のHから、片側純Gは源のLとQから、混合階数二は源のK,Cから復元する。今回この方法で全四次数の巡回整合を直接確認した。
+
+公開verify_external_opposite_symmetry.pyを有理母数、定数pre_basis、klein_cocycleへ拡張した。係数はQ(zeta16)、root_symbol=v,i=v^4,s=v^2。分母は指定unit_polynomialsの積の冪を割ることを多項式gcdで確認し、元トップに非零定数係数を要求する。非共鳴割線はunits[z]、対角曲線はunits[t]、共鳴曲線はunits[b*b-2]、反対角旗は空で全アフィン直線を含む。全256式、定数基底の可逆性、両隣接階数、反対階数の上界8を確認する。Kleinの場合は総文字1と四色2211または1122も確認する。特殊値の四色階数は全AS・和6と一般階数上界から証明し、一般計算だけで全点を認証しない。
+
+反転像のDは全表示でdiag(1,-1,i,-i)。対角旗第二列挙のx/y二表示、最後の全t曲線、t=2sでx=y=0とx=0,y=1、片側純量子孤立表示、零隅点、全非共鳴割線を検算した。円分共役が残る根・逆側を覆う。負像は反対角旗の全z、接線z=±iでD=diag(1,-1,1,-1)、共鳴z=±1の全bでは本文Eの逆をpre_basis、D=diag(1,-1,-1,1)、klein_cocycle=trueとする。後者の境界A=D=0,B=1も比較した。A=0,B=D=1の境界は二つの明示的な源母数曲線と閉性で処理し、個別比較の未実行を実行済みとしない。共鳴の新しいE,Dと変形は本研究の正の所属証明であり、源の通常同型分類と区別する。
+
+公開verify_external_eighth_images.pyのsupport_twistに任意の元中山指数・最高指標・円分位数を指定できるようにした。元指数[4,4,12,12]。純なしの全96語は[0,0,2,2]、片側純P=Z=0の全Q,Dは[0,4,0,0]、単一f/tは[0,4,2,14]、単一x/yは[0,4,14,2]、対角旗第一曲線は前者、割線交換型は[0,2,2,0]で確認する。最高指標は全て4。これらは支持だけの恒等式であり、関係階数・AS性は源に依存する。片側純対称/交代のf=y=1は、2|2行空間から六関係を回収してquantum_limitへ供給し、weights=[0,0,1,-2]で全480交叉・四切断・24語の量子関係空間・全四三角積・重量差0,1,3を確認した。対称形一根と交代形両根を実行し、円分共役を含む。
+
+円分係数の読取りは形式根の多項式をHorner評価するよう変更し、非零分母の逆を正確に取る。有理関数の生の表現比較では同値な分数が不一致となる場合があるため、巡回・対称の式は差の厳密零で判定する。これは検算の偽陰性の訂正であり、数学的包含の変更ではない。変更後、旧二重八乗根の有限全族・無限遠と旧四単純位数8のsupport_twistを回帰しPASSした。
+
+残るXは片側純対称形第四行とそのi共役だけであり、hの二根は源で同じ通常類である。この入力も既に全文取得済みなので再開時に周辺六証明を読み直す必要はない。探索mod97,i=22,sqrt2=14ではaffine接上界76、軌道下界61、対向下界14。Walsh階数14の唯一の周期1点への四位置比較を候補とするが、これらの数値から所属・次元・唯一成分を認定しない。既知のsym/alt f=y=1の量子流入はXにはまだ構成できていない。Xの純U四次を保つ四位置別三角変更と混合P/Z/D作用を先に検討し、通常graded自己同型群の小ささをindexed障害としない。全二平面終端は未完、処理済み終端数は28/38を保持する。
