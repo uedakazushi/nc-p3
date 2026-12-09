@@ -171,6 +171,37 @@ $H^{\otimes4}w=\chi w$ を一回適用した恒等式である。
 中山はこの巡回式から一意なので公式を得る。残りは通常twistの次数別同型による。
 \end{proof}
 
+\begin{lemma}[一変数トーラス上の最高指標は行列式]
+\label{lem:torus-top-character-determinant}
+標準14641型quadratic Koszul左右AS正則代数 $A$ に
+次数付き自己同型の一変数トーラスが作用するとする。
+$A_1$ の整数重みを $n_1,\ldots,n_4$ とすれば、最高テンソル直線の重みは
+$c=\sum_i n_i$ である。従ってこのトーラス上では $\chi(H)=\det(H|A_1)$ となる。
+任意の非連結な自己同型群全体についての等式を主張していない。
+\end{lemma}
+\begin{proof}
+六次元の二次関係の重みを $m_1,\ldots,m_6$ とする。
+Koszul双対の同変Frobenius対合により、三次のKoszul空間の重みは
+$c-n_1,\ldots,c-n_4$ である。従って同変最小分解のEuler等式は
+\[
+ H(z,t)^{-1}=1-\sum_i z^{n_i}t+\sum_j z^{m_j}t^2
+                 -\sum_i z^{c-n_i}t^3+z^ct^4=:P(z,t).
+\]
+$S=\sum_i n_i$, $T=\sum_j m_j$ と置くと、$P(1,t)=(1-t)^4$ および
+\[
+ \left.\partial_zH\right|_{z=1}
+ =-\frac{-St+Tt^2-(4c-S)t^3+ct^4}{(1-t)^8}.
+\]
+$A_d$ は $A_1^{\otimes d}$ の商だから、各重みの絶対値は
+$d\max_i|n_i|$ 以下であり、$\dim A_d=\binom{d+3}{3}$ である。
+左辺の $t^d$ 係数は整数として $O(d^4)$ となる。
+従って右辺の分子は $(1-t)^3$ で割り切れる。
+分子とその一階微分を $t=1$ で零と置けば
+$T=3c$ と $2S+2T-8c=0$ を得て、$c=S$ が従う。
+この議論は全次数のHilbert級数と実際の同変分解を用いており、
+有限次数の一致からAS性を推測していない。
+\end{proof}
+
 \begin{theorem}[三重八乗根の全像の低位スペクトルへの還元]
 \label{thm:triple-eighth-lower-image-reduction}
 固定as4の二つの三重八乗根終端、すなわち
@@ -440,4 +471,88 @@ $t\ne0$ では元の源と同型だから、各次数のHilbert次元が全点�
 固定ODDの十二表示は、前述の九支持と三孤立表示で尽くされる。
 全許容母数と全支持共役を前の三命題がそれぞれ覆うため、表示した包含を得る。
 既存の二重平面六終端と三重境界二終端の結果を合わせれば九終端となる。
+\end{proof}
+
+\subsection{二組の二重八乗根から低位像と四曲線への還元}
+\begin{proposition}[正次元射影トーラスを持つ二重八乗根の全還元]
+\label{prop:repeated-eighth-torus-reductions}
+固定REPEATED22の全パラメーターについて、
+$\mathcal F,\mathcal G,\mathcal J,\mathcal K,\mathcal M$ のindexed像は
+$\Phi_{(1,1,1,-1)}$ に含まれ、$\mathcal E,Q,V$ の像は
+$\Phi_{(1,-1,i,-i)}$ ($i^2=-1$) に含まれる。
+$\mathcal G$ の自己同型群が増大する値を含み、一般点に限定しない。
+さらに $Q_h,V_h$ の後者への包含は $h\ne0$ の全域で成立する。
+\end{proposition}
+\begin{proof}
+固定源の各表示の文字順を用い、次の一変数トーラスを取る。
+$H(s)=\operatorname{diag}(s^{n_1},\ldots,s^{n_4})$ と書く。
+\[
+\begin{array}{c|c|c|c|c}
+\text{源}&(n_1,n_2,n_3,n_4)&s&\chi(H)&\nu_{A^{H}}\\\hline
+\mathcal F,\mathcal G,\mathcal J,\mathcal K&(0,0,1,0)&a&a&(1,1,1,-1)\\
+\mathcal M&(0,2,1,0)&a^3&a&(1,1,1,-1)\\
+\mathcal E&(0,1,0,1)&s^2=a&a&(1,a^2,-1,-a^2)
+\end{array}
+\]
+ここで $a^4=-1$、$\mathcal F$ の文字順は固定FEの $(u_1,u_2,v_1,v_2)$、
+他は固定各表の $(X,Y,S,Z)$ である。
+源の六関係は各行の重みに関して同次であるため、全 $s\ne0$ で自己同型を与える。
+補題\ref{lem:torus-top-character-determinant}がトップ指標を計算する。
+全ての源で $\nu=\operatorname{diag}(a,a,-a,-a)$ なので、
+補題\ref{lem:top-character-spectral-twist}を代入すると表の結果を得る。
+$\mathcal M$ では $s^3=a^9=a$ で、$H^4=\operatorname{diag}(1,1,-1,1)$ である。
+$\mathcal E$ の出力は四つの相異なる四乗根である。
+
+$Q_h,V_h$ は元の表示でも、全 $h\ne0$ に対して二平面の独立倍率
+$H(s)=\operatorname{diag}(s,s,1,1)$ を持つ。
+両ブロック内で固有基底を取れば、中山は
+$(h^2,-h^2,i/h^2,-i/h^2)$ である。
+これは重複境界 $h^8=-1$ でも成立する。
+$s^2=h^{-2}$ とすれば $\chi(H)=s^2=h^{-2}$ なので
+\[
+ h^2\operatorname{diag}(h^2s^4,-h^2s^4,i/h^2,-i/h^2)
+             =\operatorname{diag}(1,-1,i,-i)
+\]
+を得る。固定DETMINUS1への基底変更も各 $h\ne0$ で可逆であり、
+一般スペクトルから境界へ分母が消える操作を用いていない。
+
+\path{computations/verify_external_torus_reduction.py} は、外部の六関係、文字重み、
+円分指数を入力として、全行の同次性、係数分母と階数六小行列式のLaurent単元性、
+出力スペクトルを厳密に確認する。係数の分子が消える特殊値でも同次性は保たれ、
+単元小行列式により階数も落ちない。$\mathbb Q(\zeta_{16})$ 上の恒等式と全符号分岐で
+全根・全母数を覆う。全次数AS性は固定源の証明を入力とし、通常twistがこれを保存する。
+\end{proof}
+
+\begin{corollary}[二重八乗根の残余を四つの全曲線に集約]
+\label{cor:repeated-eighth-four-curve-remainder}
+固定二重八乗根二終端の全indexed像は
+\[
+ \Phi_{(1,1,1,-1)}\ \cup\ \Phi_{(1,-1,i,-i)}
+ \ \cup\ \bigcup_{a^4=-1}\Phi\bigl(\widetilde A_{a,\lambda}\bigr),
+ \qquad \lambda\in\mathbb P^1\setminus\{3+2\sqrt2,3-2\sqrt2\}
+\]
+に含まれる。ここで $\widetilde A_{a,\lambda}=A_{a,\lambda}$ ($\lambda\ne1$)、
+$\widetilde A_{a,1}=\mathcal H_{-a}$ であり、各曲線は全点でASな族として接続する。
+この四つを相異なるindexed成分と数えていない。
+各曲線点の任意の一回の通常自己同型twistは $\nu'^4=-I$ を満たす。
+従ってこの方法だけでは中山の位数を4の約数へ下げられないが、
+indexed同型による他の表示や、既知成分への所属を排除する障害ではない。
+\end{corollary}
+\begin{proof}
+固定の全分類は前命題の八種と $\mathcal H_a,A_{a,\lambda}$ で尽き、
+非半単純中山も存在しない。固定MODULIの二重平面定理の係数比較は、
+有限 $\lambda$ のトップを $\lambda=1$ に特殊化すると $\mathcal H_{-a}$ に
+可逆な同一基底変更で一致することを与える。
+無限遠にも、$\lambda=t^{-2}$ と二文字の相反倍率による多項式族で接続する。
+源の全AS証明は $\lambda=0,-1,\infty$ を含む。
+各次数で有限表示された一変数基礎上の代数成分は全ファイバーで同じHilbert次元を持つので、
+局所PID上で自由であり、これらは全次数で平坦な接続となる。
+ここでは源の通常graded成分数・通過成分の唯一性をtargetへ移していない。
+
+固定源の全自己同型群より、$\mathcal H$ と全 $A_{a,\lambda}$ では、
+任意の自己同型は $H=\alpha g$、$g^4=I$ の形である。
+$g$ の最高指標を $\epsilon$ とすれば $\epsilon^4=1$、従って
+$H^4=\alpha^4I$、$\chi(H)^4=\alpha^{16}$ である。
+元の $\nu^4=-I$ とtwist公式から $\nu'^4=-I$ を得る。
+$\lambda=1$ には $\mathcal H$ の全自己同型群を使い、群の増大を見落とさない。
 \end{proof}

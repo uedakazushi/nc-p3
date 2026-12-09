@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v127
+# 依存・一次文献・証明位置 — 2026-12-09 / v128
 
 ## 共鳴二成分所属の構造的入力
 
@@ -907,4 +907,30 @@ CではH=diag(zeta^3,epsilon*zeta^{-3},zeta^{-3},1)、新生成元(zeta*a,omega*
 
 quantum_limitは固定m=4027をcyclotomic_order=16,root_symbol=vで入力する。固定源のu=v^2、平方根y=v^7により全根・全共役を尽くす。六関係は元の巡回表から全四次テンソルを構成し2|2行空間として回収する（右巡回係数は末尾の中山固有値の負を掛ける）。源の係数・元テンソルは公開しない。weights=[3,2,-3,-2]で最低重量零の全24係数を残すと、厳密に量子六関係となり三角積(i,-i,i,-i)を得る。source全ASと量子極限全ASによる次数ごとの平坦性、および既存quantum-ore-incidenceの全流入定理がWalsh所属を与える。prime=97,root_residue=8で両切断階数6と全200微分階数180を確認し、実在する75次元成分と合わせて唯一の滑らかな所属を証明した。有限体上界と局所次元下界を分離している。
 
-固定 `REPEATED22_COMPLETE.tex`（blob7a105ff84497e8598d314cd5671d85c9bdb86624、1–220行指定で全文）も集約定理と依存構造を確認した。次の像入力はrank-two部分のL_RESONANT22、平方超平面のSQUARE_HYPERPLANES33、量子比a^2の射影直線族である。GitHub検索は現行default branchからファイル名を発見するためだけに使い、数式・全条件の採用には必ず固定commitの全文または指定範囲を改めて読む。これら未読の直接表を全域認証済みとはしない。
+固定 `REPEATED22_COMPLETE.tex`（blob7a105ff84497e8598d314cd5671d85c9bdb86624、1–220行指定で全文）も集約定理と依存構造を確認した。次の像入力はrank-two部分のL_RESONANT22、平方超平面のSQUARE_HYPERPLANES33、量子比a^2の射影直線族である。GitHub検索は現行default branchからファイル名を発見するためだけに使い、数式・全条件の採用には必ず固定commitの全文または指定範囲を改めて読む。以下に直接入力の追加確認と採用範囲を記す。
+
+## 二重八乗根の全トーラス還元と四曲線の残余
+
+固定commitは上記57f6b7e615d4b97135d688f11752f98841d9eb6fのまま。源の非公開六関係・トップは転載せず、新しい変換と一般指標補題だけを正本へ記す。確認した直接入力は以下の通り。行範囲はツールへ指定した範囲で、短いファイルは全文を含む。
+
+| 固定research/proofs以下 | blob | 今回の確認範囲と採用 |
+|---|---|---|
+| L_RESONANT22.tex | f5970d6ffe46e3567580918adb7a712b9047e4a7 | 1–160、rank-two全族・母数被覆の定理と証明 |
+| FE_REPEATED_ISOMORPHISM.tex | 81efe247f20e1a94e43128f54339bb0f89ab0405 | 1–150、F全六関係・全非零母数・群 |
+| CLIFFORD_ORE_REPEATED.tex | b52897e804775f833a96e79aa2bcc4bf4abcc491 | 1–190、Gの両符号・全非零母数・AS・群増大 |
+| X_TWO_TERMS22.tex | 507e4c5393bdb94954477547874ee914141b2614 | 1–145、J全四q分岐・AS・全群 |
+| K_CLIFFORD22.tex | dee483776491aac945b2f8b03f8b338e219b5ba4 | 1–120、K両符号・AS・全群 |
+| L_LINE_I22.tex | 130bf663bc599bf3a03e1882b38061573e374edb | 1–120、M両符号・Ore AS証明・全群 |
+| SQUARE_HYPERPLANES33.tex | b76f3b4ec90958e91aa1378f70e5421c85f67867 | 1–160、Eの全平方超平面被覆・表示・群 |
+| DETMINUS1.tex | 3a9194ac4a21663ad78e124fb32e92fbe997c804 | 1–210、Q/Vの二平面表示と全非零母数で可逆な基底変更 |
+| Q_ISOMORPHISM.tex | 450ed7ae9c1fddeaf59c570028442f0e928ce9df | 1–140、全h非零、特に重複境界を含む群と中山 |
+| V_ISOMORPHISM.tex | 73ff1e652acbbbb27e4d86507eee8641ab8fb757 | 1–100、全s非零、特に重複境界を含む群と中山 |
+| H_FILTRATION22.tex | d5e2ac624431dc73333e78e371df0a0bc1867c82 | 1–160、H全AS・表示・全群 |
+| QUANTUM_I33_REDUCTION.tex | 5084c249a7e063a9335c218e9501cbd67d59707d | 1–180、射影直線の有限表・無限遠・同型条件 |
+| QUANTUM_I33_COMPLETE.tex | fc94c4a4983b5db44376760e613e318ff71fe1dc | 1–220、全AS域集約、-1と無限遠のKoszulフィルトレーション証明 |
+| MODULI_THREE_CYCLE_AND_TWENTY.tex | 55b88824ff019c447473e619aeb44eaab6648ef3 | 1–180、二重平面の全有限射影群・lambda=1でHへの正の同型・無限遠への多項式接続だけを採用。通常graded成分数・唯一性をindexed側へ移さない |
+| QUANTUM_I33_SKLYANIN.tex | 37321c05118a847109c20efe61ff71f9cac5c5d4 | 1–150、通常域の正規二次形式と商双対Sklyaninへの接続を次手として確認。これを四曲線のindexed成分所属とはしない |
+
+新しい一般補題は同変Koszul分解と全次数の重み成長から最高指標=detを一変数トーラス上で導く。公開 `verify_external_torus_reduction.py --input PATH` の入力は外部six relations、weights、parameters（非零）、nakayama_exponents、torus_parameter_exponent、expected_exponents。既定体Q(zeta16)、文字v。a=v^2としFのd、Gのtを変数として全Laurent域を確認する。F,G,J,Kのweightsは(0,0,1,0)、s=v^2。Mは(0,2,1,0)、s=v^6。Eは(0,1,0,1)、s=v。Jではq=a^j,j=1,3,5,7、G,K,M,Eは両符号。Q/Vでは固定DETMINUS1の基底を使いh=v、i=±v^4、weights=(1,1,0,0)、s=v^-1。全17ケースで全行同次性、係数分母とrank6小行列式のLaurent単元性、出力指数を確認した。これは特殊母数の欠落を防ぐ証明書であり、源の全AS性は固定の全次数証明を入力とする。Q/V全h非零への還元は全母数の二平面自己同型と中山公式から直接証明した。
+
+次手の源トップは固定QUANTUM_I33_REDUCTIONのA1,A2,B1,B2からSA1,ZA2,XB1,YB2を種に回収する。右巡回で末尾中山固有値の負を掛け、全480交叉と切断階数6を検査してから使う。Hの六関係による探索的mod97(i=22,sqrt2=14)計算はaffine接77、軌道61、対向階数8。同じmod97でlambda=0,-1,1,2,3,4,7,infinityの八点も全て同じ三数値となった。二隣接切断階数6は確認したが、これはまだ成分所属・局所次元・形式環の認証ではない。四曲線全域の所属が次の証明義務で、通常twistの障害だけで新成分としない。元係数・元テンソルは一時領域だけに置き、再開時はこの固定出典と変換規約から再生成する。

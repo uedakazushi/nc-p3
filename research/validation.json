@@ -1,33 +1,30 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1806,
+  "mathematical_version": 1807,
   "organization_revision": 6,
-  "scope": "十五AS成分と既存全点・全ファイバー定理を保持。位数16全像は既知成分と低位像へ還元済み。位数8の四単純終端も全像をCY・二対二符号型・Walsh75・Bell追加60へ含めた。九支持は最高指標twistで還元し、残る二孤立表示は同じBell追加b=1類に合流、PBW孤立表示は明示的量子流入からWalsh75の唯一の滑らかな点と証明した。位数8の十一終端のうち九終端の全像を処理し、残るのは二重固有値二組の二終端。低位像の全所属、周期1非交叉成分、各成分の全点分類、全AS被覆は未完。",
+  "scope": "十五AS成分と既存の全点・全ファイバー定理を保持。位数16全像と位数8九終端は既知成分または低位像へ還元済み。二重八乗根のF,G,J,K,M全域を三対一符号型へ、E,Q,V全域を四単純位数4へ還元した。最高指標=行列式を一変数トーラス上で証明し、全17符号・母数ケースをLaurent単元証明書で確認。残余Hと射影直線族はlambda=1で接続する四曲線に集約した。通常twistでの位数低下には障害があるが、indexed成分所属は未決定。低位像の全所属、周期1非交叉成分、全点分類、大域被覆は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "ae0c5220fd26e9c15d944c51f2b70fa72c3b600a",
+  "source_baseline": "87a067b92091f60945ac9f59ad73ceab54cc538a",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:eighth-odd-support-reductions",
-      "sections/terminal_image_reductions.tex:prop:eighth-odd-isolated-bell-image",
-      "sections/terminal_image_reductions.tex:prop:eighth-odd-isolated-walsh-image",
-      "sections/terminal_image_reductions.tex:cor:eighth-odd-full-image-reduction"
+      "sections/terminal_image_reductions.tex:lem:torus-top-character-determinant",
+      "sections/terminal_image_reductions.tex:prop:repeated-eighth-torus-reductions",
+      "sections/terminal_image_reductions.tex:cor:repeated-eighth-four-curve-remainder"
     ],
-    "checked": "固定ODD全十二表示を九支持・三孤立へ分け、全パラメーターで最高指標twistを証明。二孤立表示の全可逆分解条件とBell単純スペクトルを確認し全周期定理を適用。残る孤立表示の全量子極限・全流入定理・接上界と実成分下界を点検。通常twist障害をindexed非同型や非所属と混同しない。",
-    "limits": "単独自己点検。二対二八乗根二終端・低位像の全所属・全交叉・全忘却ファイバー・周期1非交叉成分・大域全分類・独立監査は未完。"
+    "checked": "同変分解の最高指標、全次数重み成長、八種の全母数・全符号トーラス、非零Laurent小行列式、H/射影直線の全自己同型と特殊値接続、nu四乗の通常twist障害を点検。",
+    "limits": "単独自己点検。残余四曲線・低位像の全所属、全忘却ファイバー、周期1非交叉成分、大域全分類、独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned ODD complete12-model source and all root/support conjugates",
-      "Exact integer support-character identities in Q(zeta16)",
-      "Exact full invertible splitting and Bell adjoint polynomial for both isolated models",
-      "Retained complete Bell simple-surface indexed classification and minimum-period theorem",
-      "Exact full quantum limit of the remaining isolated PBW model",
-      "Retained all-attracting-window quantum-Ore incidence theorem",
-      "Full modular Schur rank180 and actual Walsh75 component"
+      "Equivariant Koszul resolution and all-degree standard Hilbert series",
+      "Pinned repeated22 whole classification and all eight families/automorphism branches",
+      "Exact homogeneous-row and Laurent-unit certificates for17 cases",
+      "Pinned H/quantum-i33 full AS ranges and finite projective automorphism groups",
+      "Pinned lambda1 coefficient comparison to H and polynomial infinity chart"
     ],
-    "retained_not_reexecuted": "全2583既存結果・資産を保持。新しい全像還元の直接入力・成分包含・全周期定理を選択点検し、全原稿・全計算は再実行しない。",
+    "retained_not_reexecuted": "全2587既存結果・資産を保持。直接依存を選択点検し、全原稿・全計算は再実行しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -74,19 +71,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_eighth_images.py --input PATH (all9 support certificates)",
+      "command": "python computations/verify_external_torus_reduction.py --input PATH (all17 cases)",
       "result": "PASS",
-      "scope": "Exact integer characters for all coefficients and all primitive16 conjugates."
-    },
-    {
-      "command": "python computations/verify_external_eighth_images.py --input PATH (both isolated split inputs)",
-      "result": "PASS",
-      "scope": "Q(i,sqrt2), full480 top intersection, all4 color profiles, all8 invertible forms, both alternating cuts and simple trace-zero characteristic polynomial."
-    },
-    {
-      "command": "python computations/verify_external_eighth_images.py --input PATH (isolated quantum-limit input)",
-      "result": "PASS",
-      "scope": "Exact Q(zeta16) whole quantum row space, nonnegative weights and triangle pattern; mod97 full Schur rank180 with both cut ranks6. Every root/conjugate follows by field automorphism."
+      "scope": "Exact Q(zeta16) homogeneous rows, Laurent-unit coefficients and rank-six minors, complete sign/parameter/conjugate spectral outputs."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -98,32 +85,29 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal-image section7 pages compiled; all three changed pages5–7 rendered and visually checked. Current plan5 pages compiled. No overfull/underfull boxes. No whole-manuscript rebuild.",
+    "scope": "Scoped terminal-image section9 pages and current plan5 pages compiled. New proof pages3,8,9 rendered and visually checked. No overfull/underfull boxes. Whole-manuscript rebuild not rerun.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/terminal_image_reductions.tex": "1867b973b080d831e36d47ef0d0a6a70a9233feca60c52e714b3313113274819",
-      "research/plan_ja.tex": "0afdc9f0c525d9c6a0014e85afce843601167ccb558937b76a3bef02f9ff99bd"
+      "sections/terminal_image_reductions.tex": "0ceded9a178d4dff664e24a0219d24e05a57169a759fd38690bbccfa6389608e",
+      "research/plan_ja.tex": "ac862a367117620767ef678d8a76a7af33b9d47565058bb471ede1c7ad734873"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2587,
-    "current_description": "全2583結果・資産を保持。九支持一括還元、二孤立表示のBell合流、孤立PBW表示の唯一Walsh所属、四単純八乗根終端の全像包含を追加。"
+    "result_count": 2590,
+    "current_description": "全2587結果・資産を保持。トーラス指標補題、二重八乗根八種の全域低位還元、残余の四曲線集約と通常twist障害を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetae0c5220 synchronized in shared hub9a1198e396456f1b11f50ad196593840f179e6d5 v1.162; full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target87a067b9 synchronized in shared hub0023e0822d90ee9fe713419808b4d04e4361bb51 v1.163; full-content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
-  },
-  "exact_comparison_sha256": {
-    "computations/verify_external_two_step_smoothness.py": "dae9a19ac477e73b09ee2dd065728c7c0f5c9efb372315c271a110fc4a05eec4"
   }
 }
