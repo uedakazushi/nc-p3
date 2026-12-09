@@ -1,33 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1763,
+  "mathematical_version": 1764,
   "organization_revision": 6,
-  "scope": "共鳴全点の二成分所属・集合交叉・最小周期を決定。BのC≠0,Y=0境界は四離散類とA1族。A非零XとB C0の全同型・二表示重複、大域全被覆は未完。",
+  "scope": "共鳴全量子商ファイバーの全indexed同型・二表示重複・全安定群を確定。全成分被覆、交叉スキーム、境界間の全軌道閉包は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "2b60a6adfe3cf0b7e2112471a2219b07d318f24b",
+  "source_baseline": "256ff83007262cea9c3a85d262c2df4fc5eba0a1",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/central_pbw_components.tex:lem:smooth-orbit-limit-component",
-      "sections/central_pbw_components.tex:thm:central-pbw-resonant-ore-membership",
-      "sections/central_pbw_components.tex:prop:central-pbw-resonant-rank-one-boundary",
-      "sections/central_pbw_components.tex:thm:central-pbw-resonant-exact-period"
+      "sections/resonant_fiber_classification.tex:lem:resonant-common-equivariant-coordinates",
+      "sections/resonant_fiber_classification.tex:thm:resonant-full-boundary-indexed-classes",
+      "sections/resonant_fiber_classification.tex:cor:resonant-whole-fiber-indexed-classification"
     ],
-    "checked": "単独担当で、滑らかな軌道極限の補題、全母数を三アンカーへ運ぶ分岐、正則局所環の次元認証、matrix Oreの共鳴値での直接同定、C0の既存平坦変形、Jordanへの極限による負成分排除を自己点検。 B境界での同変座標の延長、残留トーラスと交換による軌道の必要十分性・層内閉包、Aの全母数一移動剪断を自己点検。",
-    "limits": "独立文脈での監査・形式証明ではない。既存の全AS被覆・成分定理・Jordan局所次元は直接入力として対象箇所を確認し、旧計算全体は再実行していない。境界全同型・大域被覆は未完。"
+    "checked": "単独担当で共通の同変最小座標、正重量による形式逆写像の有限多項式化と異なる正台の比較、全軌道正規形、外側交換と根の符号の連動、全特殊値の安定群等化子、混合開層との接合を自己点検。生の図式をH不変線型空間と仮定しない。",
+    "limits": "独立文脈の監査・形式証明ではない。既存の強エタール切片と全AS二表示定理は対象箇所を確認した直接入力で、旧計算全体は再実行していない。大域全被覆は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
       "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
       "sections/central_pbw_components.tex:thm:central-pbw-resonant-two-charts",
-      "sections/central_pbw_components.tex:prop:central-pbw-matrix-ore-family",
-      "sections/central_pbw_components.tex:prop:central-pbw-ore-single-face-layer",
-      "sections/central_pbw_components.tex:thm:central-pbw-support-one-ore-global-component",
-      "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
-      "sections/rectangle_unrestricted_components.tex:thm:rectangle-unrestricted-components"
+      "sections/central_pbw_components.tex:prop:central-pbw-resonant-mixed-period-two",
+      "sections/central_pbw_components.tex:prop:central-pbw-resonant-rank-one-boundary",
+      "sections/central_pbw_components.tex:thm:central-pbw-resonant-exact-period",
+      "sections/central_pbw_components.tex:thm:central-pbw-resonant-ore-membership"
     ],
-    "retained_not_reexecuted": "基準main1762の全2490結果と必要資産を保持。新しい二つの検算コードは今回実行し、旧計算一式は再実行していない。",
+    "retained_not_reexecuted": "main1763の全2492結果と資産を保持。今回の新しい全境界検算を実行。既存の成分所属・階数一境界・周期の検算は1762/1763で実行済みで、今回一括再実行はしない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,14 +68,9 @@
   },
   "current_checks": [
     {
-      "command": "source /workspace/nc-p3-tools/activate.sh && python computations/verify_resonant_rank_one_boundary.py",
+      "command": "/workspace/nc-p3-venv/bin/python computations/verify_resonant_boundary_classification.py",
       "result": "PASS",
-      "scope": "All symbolic B-boundary actions, stabilizer weights, cyclic identity and all-parameter A four-slot shear over Q[a]/(a4+1)."
-    },
-    {
-      "command": "source /workspace/nc-p3-tools/activate.sh && python computations/verify_resonant_component_membership.py",
-      "result": "PASS",
-      "scope": "Q[a]/(a4+1): three anchor Schur ranks191, all-parameter contractions, normalization, boundary swap and matrix Ore relation images. Sole-agent exact execution; no general-parameter inference from sampling."
+      "scope": "All-parameter four-slot shears, diagonal/swap, exhaustive coordinate monomials, all stabilizer ranks by field-unit pivots, including delta/eta/lambda zero."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -99,31 +92,32 @@
     "result": "PASS_SCOPED_WITH_EXTERNAL_REFERENCE_WARNINGS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Current plan and resonant subsection compiled. Updated subsection14pages; new boundary orbit theorem and exact period on pages5-6 visually inspected, previous membership theorem pages11-13 inspected at its first scoped build. External labels and bibliography outside the extracted subsection remain unresolved in this scoped PDF; repository-wide structural reference check passed.",
+    "scope": "Current plan5pages and resonant subsection17pages compiled. New common-coordinate proof and boundary tables on pages7-9 visually inspected. No overfull boxes. External references outside the extracted subsection remain unresolved; repository structural reference check passed.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/resonant-scope.tex"
     ],
-    "correction": "Added mathrsfs to the main preamble because an existing mathscr expression prevented the scoped build. Existing latexmk/editor settings unchanged.",
+    "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "papers/nc-p3.tex": "785c1b8157957ba1e8b726075b57e4f9f0a04babf97684081b1cac59dcafe297",
-      "sections/central_pbw_components.tex": "06420c2b43008a635764cb0a1e6153b32ed12cea5e7d6fa1e16626cc3db333e8",
-      "research/plan_ja.tex": "72b437fea7b541558e12f1acdc3268c940e869b68f1b6e47ca08aff4b3936bab"
+      "papers/nc-p3.tex": "30a5c35689eac680441add7f97576b7c1165f2139aa09f94b699a2a420266cf9",
+      "sections/central_pbw_components.tex": "cd7fde1656b978dc8b90afb09387211a1868ebabf3f3bb8e64e9df06838a13eb",
+      "sections/resonant_fiber_classification.tex": "1782744af2987f8eddcadbb3c4c92e817af399870bdedcf32cb0e6bcba5fdcb8",
+      "research/plan_ja.tex": "db543fd65b79e8be11296d536f3c2722d719dab91f0bffda44df3dbcd38fe3aa"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2492,
-    "current_description": "既存の全2490結果を保持し、B階数一境界の全同型と全共鳴最小周期の二結果を追加。"
+    "result_count": 2494,
+    "current_description": "全2492既存結果を保持し、全境界同型と全共鳴ファイバー接合の二結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Detailed research-summary write was rejected by automatic approval review. A reduced update containing only the public saved commit links and user-requested sole-Codex execution mode succeeded at65c4ae946f1f72d38554ca47e0a2d155c70527a9 and was read back. Refresh these links after the next target save.",
+    "shared_hub": "Detailed research-summary write previously rejected by automatic approval review. Metadata-only public saved commit links and sole-Codex execution status succeeded at03861ed859e0dc5cb5212f6d2eecb59cad8e3b94 and were read back. Refresh only these references after the target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
