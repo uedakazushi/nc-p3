@@ -1,29 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1780,
+  "mathematical_version": 1781,
   "organization_revision": 6,
-  "scope": "零補正点の五次元横断を14母数全21Schur式の標数零・単元消去で構成。全微分の階数66と接次元上界から滑らかさ、一意の65次元AS成分を証明し、十三成分を認証。全被覆・一般周期の厳密値・全AS閉点分類は未完。",
+  "scope": "相異なる十三AS成分を認証済み。新しい65次元成分C65の零補正点は滑らかで、点曲線は次数7・種数5。内在的な楕円二重被覆から全射影安定群C8を証明し、一移動作用D→D^5により全gradedファイバーを四類で尽くした。C65は64次元の周期1 AS像Yを含み、一般周期は1または2。全成分被覆、一般周期の厳密値、C65の全AS点・同型・交叉は未決。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "1e7c8a88d636e541046c1297391a287db0bf4bb0",
+  "source_baseline": "381ea545c9a857c3482e9b57f1e749a84f12d5ee",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component"
+      "sections/zero_witness_graded_fiber.tex:prop:zero-witness-intrinsic-curve",
+      "sections/zero_witness_graded_fiber.tex:thm:zero-witness-full-graded-fiber"
     ],
-    "checked": "二位置固定模型での基点の可逆正規化、固定奇ブロック二つのrank2、第一偶rank4の全母数多項式パラメータ化、第二偶rank4と21Schur式の同値を点検。八変数の消去は全て基点での単元を確認し、非単元因子や重複度を除かない。最後の六変数一式の非零微分で五次元族の滑らかさを証明。軌道61と五微分の階数66から像次元下界を得て、接上界66との一致から周囲の正則性・成分の一意性を結論。",
-    "limits": "自己点検であり独立監査・形式証明・新規性確定ではない。五母数族の全閉点AS性は認証していない。基点ASと既存の一般点原理からAS成分を得た。一般周期1/2の厳密値・全AS点・同型・交叉・大域全被覆は未決。",
-    "next_unverified_route": "The current note records the cubic Hilbert-Burch candidate and an elliptic-double-cover route to the full stabilizer C8 and four graded roots. Only the displayed minor/syzygy identities are directly checked here; saturation, smooth projective curve, full automorphism upper bound and root exhaustiveness remain next proof obligations. They are not used in the65-dimensional component theorem."
+    "checked": "全非零lambdaでHilbert-Burch高さ2・飽和・非混合性と稠密整アフィン部分から素性。五つの分岐点・三境界点の滑らかさ、次数と種数、唯一の線型シジジー点Pを確認。二重被覆とPの像固定による全群上界8、曲線グラフから全四位置群の単射、全一移動の捩れた四軌道と自己同型群の分裂を点検。",
+    "limits": "自己点検であり独立監査・形式証明・新規性確定ではない。全AS辺の一点性と固定基点の全次数AS性は従来の証明を保持し、全量再監査していない。C65一般周期の厳密値、全AS点・同型・交叉、大域被覆は未決。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
+      "sections/alternating_graded_descent.tex:prop:zero-witness-alternating-period-one",
       "sections/global_component_coverage.tex:thm:thirteenth-component-witness",
-      "sections/global_component_coverage.tex:prop:thirteenth-transverse-quadratic",
-      "sections/global_component_coverage.tex:thm:thirteenth-two-step-local-reduction",
-      "sections/global_component_coverage.tex:thm:thirteenth-four-parameter-graded-image",
-      "sections/global_component_coverage.tex:prop:as-components-generic-points"
+      "sections/all_as_semistability.tex:thm:all-as-semistable",
+      "sections/four_window.tex:thm:finite-projective-graded-fiber",
+      "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
     ],
-    "retained_not_reexecuted": "main1779の全2530結果と資産を保持。固定as4の直接AS証明・旧点幾何・十二成分排除の独立再監査は実施していない。新しい全次数AS外部入力を加えていない。",
+    "retained_not_reexecuted": "全2531既存結果と証明・計算資産を保持。新しいas4外部入力はなく、旧AS・点対応・有限化の依存を採用。独立全量監査ではない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,61 +70,56 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_two_step_smoothness.py --input PATH (both signs)",
+      "command": "python computations/verify_zero_witness_curve.py",
       "result": "PASS",
-      "scope": "Q(i,sqrt2), both signs: exact top and invertible normalization; polynomial14-parameter family, both full adjacent tensor block identities, odd ranks2, first even rank4 identically, second constant pivot and21 full Schur equations. Eight unit eliminations leave6 variables/1 equation with gradient rank1. Family tangent5 and affine orbit-plus-family differential66. Final verifier with full block-identity checks passed for both signs."
+      "scope": "All nonzero lambda, characteristic zero; exact public minors and syzygy, branch and boundary Jacobians, Hilbert polynomial, C8 preservation and four twisted classes."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Paths, JSON, tasks, TeX labels and citations."
+      "scope": "Paths, JSON, tasks, expanded TeX references."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry roles and bounds, result references and navigation. Repeated summaries shortened; all proofs preserved."
+      "scope": "Entry bounds and result navigation; condensed duplicate entry summaries."
     },
     {
       "command": "git diff --check",
       "result": "PASS",
       "scope": "Whitespace."
-    },
-    {
-      "command": "symbolic signed minors and linear syzygy of the displayed3x2 Hilbert-Burch candidate",
-      "result": "PASS",
-      "scope": "All lambda over characteristic zero; saturation, smooth curve and automorphism-group exhaustiveness remain unverified next obligations."
     }
   ],
   "tex": {
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and current global coverage scope39pages. New five-dimensional family, all-equation elimination and component proof on pages12–14 rendered and visually inspected. No overfull boxes. Outside-scope references unresolved only in wrapper. The one-page current-note route for the next full-fiber proof was compiled and visually inspected separately; its unproved geometric implications remain explicitly provisional.",
+    "scope": "Global coverage scope41pages and current plan5pages; new curve and full-fiber proof on pages9–11 rendered and visually inspected. No overfull boxes. Outside-scope references in the wrapper are not a whole-manuscript rebuild.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed.",
+    "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked.",
     "source_sha256": {
-      "research/plan_ja.tex": "81123932e1c1f79d8c7780ce9f3f3e65266cf09b22ff53a63af2421586e01959",
-      "sections/global_component_coverage.tex": "63b4591f195034811cbd575dd620c3fd504d520f1453e747bded624f2afc2c8b",
-      "sections/two_step_smooth_component.tex": "1280cb6feb880be6a4c8f3cbc1577b1d75851a90e2359d412f7e568fead94ca5",
-      "research/notes/graded_image_fibers.tex": "6d5e8aaeba453b149f6743952a2bd94415eb6fafa390af7e4e71136482382bb1"
-    },
-    "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
+      "research/plan_ja.tex": "f8ec8d7a7c7776f04d5fbaa8f908231c33c4b49e2adc9970c990f670b93344e0",
+      "sections/zero_witness_graded_fiber.tex": "c10ed4709d008ec62a7f8eece1f4130a7d98937aebd482aae836576ea7d780fb",
+      "sections/alternating_graded_descent.tex": "47a25a3bd8c4db39479ed86cb88ad96e2384c655620febe9b47dca536f829fd0",
+      "research/notes/graded_image_fibers.tex": "7c546d8ae011a527ce629761930e86d635b07401b2df08f4a9a006742525a6fa"
+    }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2531,
-    "current_description": "全2530既存結果と資産を保持し、一意の65次元AS成分と滑らかな五次元横断を追加。旧次元上下界を削除せず、現在の確定結果へ参照を更新。"
+    "result_count": 2533,
+    "current_description": "全2531既存結果を保持し、内在点曲線と全gradedファイバーの二結果を追加。未認証の経路ノートを確定証明への参照と次の実際の障害に置換。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "The1780 theorem checkpoint f3d83b15c9d0ae4823b492c7dcb591ed2acd3df4 was synchronized at939c8aa719f8492c4bb883d7dee8d5fae6b24a9c and exactly read back. The current source-note and concrete next-input checkpoint will be synchronized after target save.",
+    "shared_hub": "Last confirmed shared checkpoint1e1ad3a5fefec8c492ae30aeefab4cb57f1d918f names target381ea545. Current proof will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
