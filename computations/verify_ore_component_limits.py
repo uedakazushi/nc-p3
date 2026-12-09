@@ -175,9 +175,9 @@ def matrix_ore_contractions():
     """Two universal Laurent-polynomial families, including r=-1 and r=1.
 
     All ambiguities and all six generic change-of-generator identities are
-    checked over Q(r,kappa,alpha,beta,h,F), not at sample parameter values.
+    checked over Q(r,kappa,alpha,beta,h,F0,F1,F2), not at sample values.
     """
-    K,r,k,a,b,h,F=field('r,kappa,alpha,beta,h,F',sp.QQ)
+    K,r,k,a,b,h,F0,F1,F2=field('r,kappa,alpha,beta,h,F0,F1,F2',sp.QQ)
 
     def reducer(rules):
         @lru_cache(None)
@@ -199,11 +199,13 @@ def matrix_ore_contractions():
         return reduce
 
     def old_rules(f):
+        terms=f if isinstance(f,dict) else {(1,1):f}
         return {(1,0):{(0,1):K.one},(2,0):{(0,2):1/r},
                 (2,1):{(1,2):r},(3,0):{(0,3):r},
-                (3,1):{(1,3):1/r},(3,2):{(2,3):K.one,(1,1):f}}
+                (3,1):{(1,3):1/r},(3,2):{(2,3):K.one,**terms}}
 
-    J=old_rules(F)
+    quadratic={(0,0):F0,(0,1):F1,(1,1):F2}
+    J=old_rules(quadratic)
     J[3,0][0,2]=k*(1-r)/r
     J[3,1][1,2]=k*(r-1)/r
     C=-a*k/r-b
@@ -215,7 +217,7 @@ def matrix_ore_contractions():
        (3,2):{(2,3):K.one,(1,3):-k/r,(1,2):C,(1,1):h}}
     e=r-1;B=2*a*k+b*e
     f=h-k*B/(r*e**2)+k*C/e
-    changes=[([{0:K.one},{1:K.one},{2:K.one},{3:K.one,2:k/(r+1)}],J,F),
+    changes=[([{0:K.one},{1:K.one},{2:K.one},{3:K.one,2:k/(r+1)}],J,quadratic),
              ([{0:K.one},{1:K.one},{2:K.one,1:k/e},
                {3:K.one,2:a/e,1:B/e**2}],U,f)]
     results=[]
@@ -239,7 +241,7 @@ def matrix_ore_contractions():
             for c in replacements.values():
                 denominator=sp.denom(c.as_expr())
                 den_poly=sp.Poly(denominator,*map(sp.Symbol,
-                    ['r','kappa','alpha','beta','h','F']))
+                    ['r','kappa','alpha','beta','h','F0','F1','F2']))
                 assert len(den_poly.monoms())==1
                 assert all(n==0 for n in den_poly.monoms()[0][1:])
                 assert denominator.subs(sp.Symbol('r'),1).is_number
@@ -248,7 +250,7 @@ def matrix_ore_contractions():
                 assert denominator.subs(sp.Symbol('r'),-1)!=0
         results.append({'four_complete_PBW_ambiguities':'PASS',
                         'six_generic_change_identities':'PASS',
-                        'coefficient_ring':'Q[r,r^-1,kappa,alpha,beta,h,F]'})
+                        'coefficient_ring':'Q[r,r^-1,kappa,alpha,beta,h,F0,F1,F2]'})
     return dict(zip(('minus_one_contraction','plus_one_contraction'),results))
 
 

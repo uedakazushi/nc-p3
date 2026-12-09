@@ -1844,6 +1844,142 @@ $q=d^2,(b+c)d$ はAS点を持たない。
 これで全十一射影を尽くす。通常graded同型類の数をindexed成分数へ移していない。
 \end{proof}
 
+\subsection{非共有Segreの平方・二直線追加射影の全像}
+\begin{lemma}[四次元自己随伴平方方程式の半単純化]
+\label{lem:self-adjoint-square-smoothing}
+四次元の非退化対称空間上で $T^*=T$, $\operatorname{tr}T=0$, $T^2=\delta I$ とする。
+$\delta\ne0$ なら、平方根の選択後に $T$ は固有値 $\sqrt\delta,-\sqrt\delta$ を
+それぞれ二重に持ち、固定したこの標準形の $\operatorname{SO}_4$ 共役軌道に入る。
+$\delta=0$ の全解は、$T(s)^*=T(s)$, $\operatorname{tr}T(s)=0$,
+$T(s)^2=s^2I$ を満たす多項式曲線 $T(s)$ の $s=0$ の値となる。
+\end{lemma}
+\begin{proof}
+$\delta\ne0$ では最小多項式が相異なる二根を持ち、零トレースから両重複度は2である。
+二固有空間は直交かつ非退化なので、等長基底によって標準形へ移る。
+共役を行う直交行列の行列式が $-1$ の場合は、一つの固有空間内の反射を合成すればよい。
+この反射は標準形と可換なので、特殊直交群でも一軌道である。
+
+$T^2=0$ なら $\operatorname{im}T$ は全等方であり、$r=\operatorname{rank}T\le2$ である。
+自己随伴性より $\ker T=(\operatorname{im}T)^\perp$ である。
+誘導された非退化対称形式を対角化し、Witt基底 $u_i,v_i$ ($i=1,2$) を選べば
+$\langle u_i,v_j\rangle=\delta_{ij}$、$T(v_i)=u_i$ ($i\le r$)、
+その他の基底ベクトルの像は零となる。ここでは代数閉体上の平方根を用いる。
+$i\le r$ で
+\[
+ T(s)u_i=s^2v_i,\qquad T(s)v_i=u_i,
+\]
+$i>r$ で $T(s)u_i=sv_i$, $T(s)v_i=su_i$ と定めれば、
+全ての要求を恒等的に満たす。階数0,1,2と二つの最大等方平面の族を同時に含む。
+\end{proof}
+
+\begin{theorem}[非共有平方・二直線射影の全AS成分包含]
+\label{thm:cy-nonshared-square-split-cover}
+固定as4のCY一交換子分類で
+$U_0=\langle ac,ad,bc,bd\rangle$ とする。
+$U/U_0$ が平方または一方の二変数ブロック内の非退化二次式で生成される
+全標準AS対象、すなわち非共有表の $q=a^2,ab$ の全像は、
+多項式窓を通る六成分で覆われる。各通常源閉包の全標準AS境界も同じ和に含まれる。
+
+より正確には、両射影の内部交換子枝の全像はOre成分 $\mathcal Q$ に入り、
+$ab$ 射影の等方枝は中央成分 $\mathcal P$ に入る。
+同射影の非等方枝の量子部分は $\mathcal L$、残る $C_r,D_\rho,E$ は全て $\mathcal Q$ に入る。
+$a^2$ 射影の横断枝は、indexed同型な表示から多項式窓への軌道収縮を持つ。
+全点の最小周期は1である。非共有の残る三射影はこの主張に含めない。
+\end{theorem}
+\begin{proof}[内部枝の全半単純型と全冪零型]
+固定\path{CY_ONE_COMMUTATOR_SEGRE_SQUARE_INTERNAL.tex}の(I1),(I2)、
+および\path{CY_ONE_COMMUTATOR_SEGRE_SPLIT_INTERNAL.tex}を使う。
+追加二次式を $f$ と書き、その階数1,2を同時に扱う。
+内部表示を定める自己随伴行列 $T$ は前補題の条件を満たし、
+$\gamma=1/8-2\delta\ne0$ である。
+標準半単純パラメーターを $h$ とすると、
+\[
+ q=-\frac{1+4h}{1-4h},\qquad \gamma=\frac18-2h^2
+\]
+である。出典順 $(a,b,c,d)$ を公開行列Oreの $(u,t,x,y)$ とし、
+\[
+ \sigma=\operatorname{diag}(q,q^{-1}),\qquad F=\gamma^{-1}f
+\]
+を命題\ref{prop:central-pbw-matrix-ore-family}へ代入すると、六関係空間が一致する。
+任意の二次式 $f$ についての恒等式なので、各表の平方・非退化式の特殊配置を全て含む。
+\path{verify_relation_symmetrizer.py --twist PATH}で恒等自己同型を指定して比較すると、
+元の逆順六列の小行列式は $-(4h-1)^3(4h+1)^3/128$、目標は1である。
+分母は $1\pm4h$ のみで、$f$ の係数を反転しない。
+これで全半単純型の $\mathcal Q$ 包含を得る。
+
+$\delta=0$ の場合は $f$ を固定して前補題の $T(s)$ を用い、
+$\gamma(s)=1/8-2s^2$ とする。固定表示の六関係は $s=0$ で正則で、元の六関係に一致する。
+一般点の半単純化は二つの生成元ブロックの変更で実現できる。
+実際、テンソル積表現 $\mathrm{SL}_2\times\mathrm{SL}_2\to\mathrm{SO}_4$ は
+有限核を持つ同じ六次元の連結群の全射であり、前補題ではSO共役を選べる。
+従って一般点は前段の表示へ移り、変更された $f$ も同じ階数の任意の二次式として許される。
+固有基底が特殊点まで延びる必要はない。
+
+一般・特殊ファイバーの全Hilbert級数は $(1-z)^{-4}$ なので、必要な有限体拡大後の
+局所DVRで各次数が自由となる。最高交叉の一次元核も正則に延び、
+$\mathcal Q$ の閉性から全冪零型と零型が属する。
+これは一般点の所属から個々の特殊AS点への実際の平坦曲線であり、接次元の比較ではない。
+\end{proof}
+\begin{proof}[平方追加の横断枝と二直線追加の等方枝]
+固定平方横断表の $A_h,N,B_1,B_2$ では、
+\[
+                 J=\operatorname{diag}(1,1,-1,-1)
+\]
+は全値で次数付き自己同型である。
+右twistした六関係へ重み $(0,-1,0,-2)$ を付けると、最小六項は交換子となる。
+源の行順の重みは $(-1,0,-2,-2,-1,-3)$、追加項との重み差は正で最大3である。
+$h$ による除算はなく、$h=0,1,-1$ も含む。
+両関係六列の小行列式は単元 $\pm1$ である。
+補題\ref{lem:weighted-commutator-contraction}から多項式六成分への包含が従う。
+
+固定二直線等方表 $T_j(k)$ にも同じ $J$ を用いる。
+出典の離散係数 $(s_0,s_4)=(0,0),(1,0),(1,1)$ に対して
+\[
+ \rho=\frac{1+4k}{1-4k},\qquad
+ A=\frac{8s_4}{1+4k},\qquad B=\frac{8s_0}{1-4k}
+\]
+と置く。twist後は $c$ が中心となる。
+$(x_0,x_1,x_2,t)=(a,b,d,c)$、
+\[
+ \kappa=\frac{1+\rho^{-1}}2,\qquad
+ f_3=(\rho^{-1}-1)x_0x_1x_2,\qquad
+ N=\operatorname{diag}(-B/\rho,-A,0),\qquad\beta=0
+\]
+を定理\ref{thm:cubic-potential-central-component}へ代入した六関係空間と一致する。
+三生成商は可逆な係数量子多項式環なので、同定理の全次数AS仮定を満たす。
+比較は $k(4k-1)(4k+1)\ne0$ の全域で成立し、目標小行列式は
+$(4k-1)^2/(4k+1)^2$ である。従って全三型が $\mathcal P$ に属する。
+量子の $T_0$ を別のindexed成分と数えない。
+\end{proof}
+\begin{proof}[二直線追加の非等方枝と全AS境界]
+固定非等方表の量子部分はそのまま $\mathcal L$ に入る。
+$C_r$ には $H=\operatorname{diag}(1,-1,1,-1)$ の右twistを施す。
+公開行列Oreの $(u,t,x,y)=(a,b,c,d)$、
+$\sigma=\operatorname{diag}(r,-r^{-1})$、$F=-ab$ と全関係が一致し、$\mathcal Q$ に入る。
+$D_\rho$ はtwistせず、$(u,t,x,y)=(c,d,a,b)$ として
+\[
+ \sigma(c)=\rho^{-1}c,\qquad
+ \sigma(d)=\rho^{-1}d-\rho^{-2}c,\qquad F=0
+\]
+の行列Oreそのものである。Jordan型の $\sigma$ も既存命題が含む。
+
+孤立型 $E$ は $H=\operatorname{diag}(i,-i,1,1)$ による右twist後、
+定理\ref{thm:matrix-ore-two-contractions}の第一族の
+\[
+                     r=-1,\qquad\kappa=-i/2,\qquad F=iab
+\]
+に一致する。同定理で任意の二次補正 $F$ を許していることが必要である。
+この合流の六基底変更恒等式と四PBW曖昧性は
+\path{verify_ore_component_limits.py}の全三係数検証で照合できる。
+$C_r,D_\rho,E$ の六関係比較の小行列式は全て $\pm1,i$ で、
+$r^2=-1$ や $\rho^2=-1$ も失わない。共役の $i$ にも同じ恒等式が成立する。
+
+固定二つの全射影定理によれば、内部・横断、または内部・等方・非等方の区分で全AS点を尽くす。
+全源AS閉包への包含は、これまでと同じ最高核直線の正則写像と、有限個のtarget成分の閉性による。
+公開した比較の全有理係数恒等式と分母・小行列は既存の外部入力検証器で再現できる。
+通常源の全被覆・AS入力の独立監査や、六成分それぞれへの所属の必要十分性は主張しない。
+\end{proof}
+
 \subsection{CY一交換子の中央twistと対向対称化}
 \begin{theorem}[等方片外側源の全AS像]
 \label{thm:cy-isotropic-central-image}

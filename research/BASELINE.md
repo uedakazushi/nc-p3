@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v144
+# 依存・一次文献・証明位置 — 2026-12-09 / v145
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1195,3 +1195,23 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 再現時は各固定表示の六行を語順aa,ab,...,ddで外部JSONへ入れる。parametersは自由母数の文字列、unit_polynomialsはSPQ/SPTでt,t-1,t+1、STSでh、他は空。SPQ2とその平方追加では列ba,ca,da,cb,db,dcの逆行列で六行を正規化する。他は指定PBW行を用い、SCは原行順でよい。contraction_weightsは共有順で[0,-1,-2,-4]、SC出典順だけ[-1,-2,-4,0]。公開verify_external_relation_families.py --contraction-only --input PATHで全係数の分母と定数交換子極限を再生成できる。SPQのAjとC、SPTのC、SC二点、SOS、STP、STS、TWSの全九入力を厳密係数体で照合した。母数の点代入や有限体検査ではない。私有六関係・JSON・係数表は保存しない。
 
 全次数平坦性と最高交叉の延長はlem:weighted-commutator-contractionの公開証明による。七射影のAS点を通る全成分は多項式六成分に限られる。源閉包のAS境界ではその和への包含だけを主張し、追加通過成分を排除しない。既存のB/W接続と空二射影を合わせた全十一共有射影の被覆はthm:cy-shared-segre-component-cover。非共有五射影、零交換子の正次元群、全CY被覆は未完。
+
+## 非共有平方・二直線射影の全域被覆
+
+固定commitは57f6b7e615d4b97135d688f11752f98841d9eb6f。以下はresearch/proofs/下の.tex。元の全分類・全次数AS定理を採用し、新しいindexed成分包含と変形を独立に点検した。
+
+| ファイル | blob | 取得範囲 |
+|---|---|---|
+| CY_ONE_COMMUTATOR_SEGRE_SQUARE_INTERNAL | 55a6ceaaf6884fe8091a8a37fa8f138f2757a1f1 | 全文、I1/I2と全内部表、全平方射影系 |
+| CY_ONE_COMMUTATOR_SEGRE_SPLIT_INTERNAL | 6387a14b33b793ef8826c0c5f0a1a372c37b5d8c | 1–95、全内部表とPBW/Frobenius証明 |
+| CY_ONE_COMMUTATOR_SEGRE_SQUARE_TRANSVERSE | 094ec9be2fda1199ecdafd0eaeb05e73df3e264b | 1–75,125–末尾、全四型・全h・直接AS証明 |
+| CY_ONE_COMMUTATOR_SEGRE_SPLIT_ISOTROPIC | a9a7cb964bd0aa6457bcb3e5aa3b4be17fd8a500 | 1–85,98–末尾、全三型・全許容k・直接AS証明 |
+| CY_ONE_COMMUTATOR_SEGRE_SPLIT_NONISOTROPIC | 97f4900c65c99a7fc19e78a8d16d2508717a04cb | 1–85,105–末尾、量子/C/D/E・全AS・全射影系 |
+| CY_ONE_COMMUTATOR_SEGRE_TWO_SQUARES_EXTERNAL | a45e4d15dc11264e4e9b34176b070425fbb22d7a | 1–95、次のE1外側表。今回の二射影包含の入力ではない |
+| MODULI_CY_EXTERNAL_AND_DIAGONAL | 9d1e6f0615f860853cf22d0a0439247739d753af | 全文を再取得、次の三射影のDN1/Ziso閉包変形とDX1への入口 |
+
+公開の自己随伴平方方程式の補題は、各Witt対上の2行2列行列により階数0,1,2全体を半単純化する。内部表I1の任意の二次式fを固定してこの曲線を入れ、gamma=1/8-2s^2とする。一般SO4共役はSL2xSL2のテンソル積作用で実現し、行列Oreへ比較できる。全次数自由性は一般・特殊の全Hilbert級数から従う。
+
+再現はverify_relation_symmetrizer.py --twist PATH。内部半単純ではsymbols=(h,F0,F1,F2)、恒等automorphism、I1の六行と本文指定の行列Ore六行を入力する。語順はaa,ab,...,dd、三つのminor_columnsは全て[4,8,12,9,13,14]。源小行列は-(4h-1)^3(4h+1)^3/128、目標は1で、fの係数を反転しない。平方横断四型では本文のJを入れ、twist後の六行をverify_external_relation_families.py --contraction-onlyに重み[0,-1,0,-2]で渡す。全四入力が同じ定数交換子極限となる。
+
+等方全三型の中央ポテンシャル比較はk,s0,s4を記号として行い、非等方C,D,Eも本文のHまたは恒等行列と公開Oreの目標六行を使う。源・移動・目標の小行列は本文に記した単元であり、分母は許容域でのみ反転する。公開verify_ore_component_limits.pyのmatrix_ore_contractionsは第一合流のFを任意のF0*a^2+F1*a*b+F2*b^2へ拡張し、全係数体で四曖昧性と六基底変更恒等式を検証する。Eはr=-1,kappa=-i/2,F=iabで入り、混合項を平方項だけで置き換えていない。私有六関係・係数表・JSONは本repoへ転記しない。源の全分類の独立監査、全CY被覆、源境界を通る全成分の排除は未完。
