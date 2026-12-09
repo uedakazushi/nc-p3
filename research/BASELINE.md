@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v123
+# 依存・一次文献・証明位置 — 2026-12-09 / v124
 
 ## 共鳴二成分所属の構造的入力
 
@@ -865,6 +865,16 @@ OS1をa->zeta^5*aの右twistで規格化する。RO3はさらにb,cを交換しC
 
 AではH=diag(zeta^5,-zeta,1,-zeta^{-1})、新生成元(a,b,zeta^{-1}c,d)を使う。目標は公開の全巡回三次potentialモデルへr=iP、kappa=(1+r)/2、f=(r-1)abd-i*d^3/3、N=0、beta=(1,0,0)を代入する。全P非零で中央67、P=iではkappa=0により反転74にも含む。三次元商のAS性は本文の可逆Ore拡大から全r非零で証明した。
 
-CではH=diag(zeta^3,epsilon*zeta^{-3},zeta^{-3},1)、新生成元(zeta*a,omega*b,c,d)、omega=1またはzeta^4を使う。目標は公開Ore構成K1で、両符号・全円分共役で同一になる。K_lambdaの全次数平坦AS性は量子平面・中心変数・斜導分の恒等式から独立に証明した。K1の成分は未決。有限剰余97のK0/K1はアフィン接上界67/66、軌道下界59/60、対向階数10で、診断以上の結論に使わない。
+CではH=diag(zeta^3,epsilon*zeta^{-3},zeta^{-3},1)、新生成元(zeta*a,omega*b,c,d)、omega=1またはzeta^4を使う。目標は公開Ore構成K1で、両符号・全円分共役で同一になる。K_lambdaの全次数平坦AS性は量子平面・中心変数・斜導分の恒等式から独立に証明した。K1の成分は後掲のC型Ore境界定理で決定した。この段階の有限剰余97のK0/K1はアフィン接上界67/66、軌道下界59/60、対向階数10で、診断以上の結論に使わない。
 
 次手の範囲確認に固定 `research/proofs/SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE.tex` blob `17674d607642219cd4d855ee8177c776f52bc7d2`（指定1–150行）と `SEMISIMPLE_DIRECT333_FILTERED_BINARY_HYPERPLANES.tex` blob `af718b9011bc0dd0167c563eed81ae6fe8260131`（指定1–125行）の全文を読んだ。K1をこの源の特定表示へ照合したとはしていない。現行本文の新包含はこれら二源を数学的入力とせず、上記Ore構成と既存中央potential定理を用いる。独立監査・全低支持被覆・大域完全分類は未完。
+
+## C型Ore類の成分とBell境界
+
+`sections/c_ore_bell_boundary.tex` の公開族F_tauと、固定direct335 CN1負行の一点を比較した。既存固定commit・blob09036ddd227fe706b605dd1970efbe53925ac982の全係数AS証明を再利用する。epsilon=-1,h_CN=-i,m=i,a=2,D=4i*x^2-2*(xy+yx)（q=x^2+y^2を法とする）の点で、新文字(p,q,v,b)=(x+i*y,x-i*y,z+i*(x+i*y),t)を取る。公開検証器 `verify_c_ore_bell_boundary.py --cn-input PATH` は外部JSONの六行 `relations` と公開F1をこの基底で比較する。係数表・導出元テンソルは保存しない。全CN負像のC65所属は既存四母数像定理と固定mの可逆規格化から従う。
+
+固定 `papers/as4-moduli.tex` blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0の `prop:moduli-five-boundaries`（10554行からの命題・証明D1–D4）を選択的に再確認した。源の全277成分を対象側の成分数へ移さず、既知のindexed C65への所属だけを使う。
+
+新公開検証器は外部入力なしでもF_tauの全六Laurent恒等式、一定六行chartの行列式1、F0の右twistとK0の一致、Bell全256係数、K0全Schur一次条件と二次余核、Bell/Ore両曲線の法微分を厳密再構成する。Q(i,sqrt2)で法次元8、重み(-1,0),(-1,2),(0,-1),(0,0),(0,2),(1,1),(2,-1),(2,0)、障害7本z3*zj、法微分-i*e3/-e1を得る。K1は有理係数からmod97の接上界65を得る。全形式環の決定は、実在するC65の7次元法枝の高さ1因子が全二次初項を割るという本文の構造証明による。三次までの試行延長を実際の平坦族とはしていない。既知の全次数AS入力とOre特殊点によりF_tau全域を次数ごとに自由と証明する。
+
+これで高支持C全像はC65の唯一の滑らかな点となった。低支持A/C、全終端像、周期1と交わらない成分、大域完全分類・独立監査は未完。

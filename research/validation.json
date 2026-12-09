@@ -1,29 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1802,
+  "mathematical_version": 1803,
   "organization_revision": 6,
-  "scope": "相異なる十五AS成分と共役C_op^±の全四AS類を保持。位数16の単純型/B型の全四終端像は二閉類に尽きる。A高支持RO2は全P非零・全円分共役で中央67へ含まれ、P=zeta^4では反転74にも入る。C高支持RO4は両符号・全円分共役が一つのindexed類K1に等しい。K_lambdaは量子平面と中心変数からの明示Ore族で、全lambdaに全次数ASと平坦性を証明した。K1の周囲成分、A/C低支持、他の終端像、周期1非交叉成分、全AS被覆は未完。",
+  "scope": "相異なる十五AS成分と共役C_op^±の全四AS類を保持。位数16の単純/B型全像、A高支持の中央67所属に加え、C高支持全像K1の唯一の周囲成分がC65であると証明した。K0はBell片側反転a^2=-1と一致し、固定CN負点からの明示平坦AS変形でC65にも入る。法二次障害と実在する7次元枝・Bell曲線から、K0の全完備法環をk[[s,x1,...,x7]]/(s*x1,...,s*x7)と決定。非零K_lambdaはC65の滑らかな点で他成分に属さない。A/C低支持、他の終端像、周期1非交叉成分、全AS被覆は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "43e9a98817c17610cca8117d71132b13b976437f",
+  "source_baseline": "ef5404736b5abca20c40bf7933960eea8c2cccc5",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:prop:order-sixteen-a-central-image",
-      "sections/global_component_coverage.tex:prop:order-sixteen-c-single-image"
+      "sections/c_ore_bell_boundary.tex:prop:c-ore-bell-positive-incidence",
+      "sections/c_ore_bell_boundary.tex:lem:hyperplane-curve-quadratic-rigidity",
+      "sections/c_ore_bell_boundary.tex:thm:c-ore-sixty-five-component"
     ],
-    "checked": "円分体上の全母数自己同型・両方向の関係比較、全Laurent単元、A商のOre斜導分と全次数中央PBW包含、kappa=0の追加包含、C両符号の共通Ore構成と全lambda自由性を点検。",
-    "limits": "単独自己点検。K1の成分・A/C低支持・全終端像・周期1非交叉成分・全分類は未完。"
+    "checked": "CN負全像の既存C65包含と全非零mの規格化、正の重み付き族の全点AS・自由性、Bell単項比較、法二次障害と実在する高さ1枝による全形式因数分解、Ore曲線の非Bell方向、所属下界と有限剰余接上界によるK1滑らかさを点検。",
+    "limits": "単独自己点検。独立監査・形式証明・A/C低支持・全終端像・周期1非交叉成分・全分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned direct325 RO2 and RO4 high-support source definitions",
-      "Exact cyclotomic Laurent-ring automorphism/target comparisons",
-      "Public arbitrary-cyclic-potential central PBW component theorem",
-      "Explicit ternary Ore quotient for all r nonzero",
-      "Public quantum-plane central extension and full K_lambda Ore family"
+      "Retained pinned direct335 CN1 full AS input and existing negative CN image inside C65",
+      "Public K_lambda all-degree Ore family",
+      "Public F_tau all-parameter weighted degeneration and special-fiber twist",
+      "Exact Bell256-coefficient comparison and complete quadratic obstruction",
+      "Height-one formal factor plus actual transverse Bell curve",
+      "K1 rational lift and mod97 tangent upper bound"
     ],
-    "retained_not_reexecuted": "全2570既存結果・資産を保持。全原稿・全計算の再実行なし。既存twist検証のQ(i)モードを全16ケースで回帰確認した。",
+    "retained_not_reexecuted": "全2572既存結果・資産を保持。全原稿・全計算の再実行なし。変更依存のCN全域規格化と既存C65像を論理点検。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,14 +72,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (cyclotomic A and both C signs)",
+      "command": "python computations/verify_c_ore_bell_boundary.py --cn-input PATH",
       "result": "PASS",
-      "scope": "Exact Q(zeta16)(P) for all P nonzero, Q(zeta16) for both signs; all input denominators, automorphism determinant and three row charts are Laurent units; exact identities imply every conjugate."
-    },
-    {
-      "command": "python computations/verify_relation_symmetrizer.py; same --twist mode on previous16 Q(i) cases",
-      "result": "PASS",
-      "scope": "Existing universal linear-map self-check and prior16 ordinary-twist comparisons retained."
+      "scope": "All exact public checks and external CN point row comparison, normal weights8 and quadratic rank7, both curve derivatives, K1 mod97 tangent bound."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -89,29 +86,29 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "open-orbit-scope5 pages compiled, new A/C proofs on pages4–5 rendered and visually checked; earlier pages retained from previous checks. Current plan5 pages compiled. No overfull boxes; out-of-scope wrapper references intentionally unresolved.",
+    "scope": "New C Ore/Bell boundary scope3 pages compiled and all pages rendered/visually checked. Current plan5 pages compiled. No overfull boxes; out-of-scope references in the wrapper intentionally unresolved.",
     "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/open-orbit-scope.tex",
+      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/c-ore-boundary-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/global_component_coverage.tex": "79cec346570f9e7bc8801d1ab81d7cd7c78fe3519b61aa24f7df51f47fe5a488",
-      "research/plan_ja.tex": "2eb052ea7088edef60c26b8f02ae6204ada0de70192c53220b92e984050ac3f9"
+      "sections/c_ore_bell_boundary.tex": "b81fc6b879ea5e6e864d536c18979cad9a60ac68307859b75a3169ea590d137e",
+      "research/plan_ja.tex": "e2d4fdbb5ffe723e23bdaacc831f2955264c370ff2ef8245a1fa9b6f90629aef"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2572,
-    "current_description": "全2570結果・資産を保持。A高支持全域の中央67包含、C高支持の一類縮約と全lambda平坦AS Ore族を追加。"
+    "result_count": 2575,
+    "current_description": "全2572結果・資産を保持。C高支持全域の唯一C65所属と滑らかさ、Bell境界への正の平坦族、実在する枝からの全形式二枝を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target43e9a988 synchronized in shared hubfc10c5db4a4d140706f722ad86ca79da37445b85 v1.158; full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous targetef540473 synchronized in shared hub9f3ec0e43b0ae24c3d1d1ebd0cf94454fcf0fd59 v1.159; full-content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
