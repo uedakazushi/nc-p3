@@ -1,29 +1,30 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1772,
+  "mathematical_version": 1773,
   "organization_revision": 6,
-  "scope": "四角形追加類の量子B_i同定と四成分交叉、五六辺族の全域負64所属、固定四独立基点層の三成分被覆。大域分類は未完。",
+  "scope": "全八係数の二変数二次場Ore族の量子包含、固定有限三点・二点層の全母数比較、一交換子全層と正交換子数全層の成分被覆。全indexed分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "74c224c5165cbb582733aaab9a7b99a3828c41ed",
+  "source_baseline": "d446a2fe2f69b4d48ca39bd90a85eaae8ebfe6af",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "research/notes/graded_image_fibers.tex:prop:selected-cycle-extra-quantum",
-      "research/notes/graded_image_fibers.tex:prop:selected-six-edge-negative",
-      "research/notes/graded_image_fibers.tex:cor:selected-four-point-component-cover"
+      "sections/ore_component_limits.tex:thm:binary-quadratic-field-quantum",
+      "research/notes/graded_image_fibers.tex:prop:selected-three-two-point-images",
+      "research/notes/graded_image_fibers.tex:cor:selected-one-commutator-component-cover",
+      "research/notes/graded_image_fibers.tex:cor:selected-positive-commutators-component-cover"
     ],
-    "checked": "単独で四位置同型・量子三角積の既存交叉条件・反対核の閉条件・分裂被覆・コサイクルと単項変換の可換補正を点検。総文字1の両対称既約性を適用し、最高テンソルの全域正則性と閉性でx=-1へ所属を延長。全源被覆は固定外部入力と区別。",
+    "checked": "二元三次式と三不変直線、一般点での内的収縮への代入、全八係数族のPBW自由性と閉包延長を単独点検。三点の全h・二点の全p,q,r,sで自己同型、twist、単元小行列と全関係一致を両符号で再生成。三交換子の残る二類を公開二平方族へ直接比較し、指定源被覆定理へ統合。",
     "limits": "独立監査・形式証明・新規性確定ではない。外部の全AS性・分類網羅性は固定定理への依存。全AS被覆・全周囲成分・全忘却ファイバーは未決定。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/global_component_coverage.tex:thm:matrix-ore-triple-incidence",
-      "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
-      "sections/rectangle_unrestricted_components.tex:thm:rectangle-unrestricted-components",
-      "research/notes/graded_image_fibers.tex:prop:selected-finite-symmetric-images"
+      "sections/ore_component_limits.tex:thm:inner-ore-quantum-contraction",
+      "sections/ore_component_limits.tex:cor:symmetric-quotient-central-component",
+      "sections/global_component_coverage.tex:thm:quantum-two-square-component-bridge",
+      "sections/central_pbw_components.tex:lem:reversible-contains-all-ci-sharp"
     ],
-    "retained_not_reexecuted": "main1771の全2509結果と資産を保持。今回の直接入力と限定した四位置比較だけを再生成した。",
+    "retained_not_reexecuted": "main1772の全2512結果と資産を保持。変更したOre検証器と関係twistの直接比較を実行。過去の四位置・全成分検算は一括再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -34,10 +35,10 @@
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_QUARTER_FOUR_INDEPENDENT_POINTS_COMPLETE.tex",
-      "label": "thm:scalar-quarter-four-independent-points-complete",
-      "blob": "d3ca92747e22ec94de90d1565594403de15747b2",
-      "checked": "Integration read; direct statements, cycle two-twist proof and selected six-edge matrix generator retrieved with exact ranges in BASELINE. Old certificate404 bypassed by regenerating only the fixed matrix using canonical free columns; QSL5 invariants checked. Private classification completeness remains an external input."
+      "path": "research/proofs/SCALAR_QUARTER_ONE_COMMUTATOR_COMPLETE.tex",
+      "label": "thm:scalar-quarter-one-commutator-complete",
+      "blob": "d3e38de27f00beac7d1d6d3a902b8137c1597070",
+      "checked": "Pinned finite-three/two-point direct statements and Ore proof sections, three-commutator full statement, positive-commutator integration selectively read. Exact paths/blobs/ranges in BASELINE. Zero-commutator positive-base integration read as next input; its coefficient tables not yet adopted."
     }
   },
   "primary_sources": {
@@ -73,14 +74,24 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_four_position_comparison.py",
+      "command": "python computations/verify_ore_component_limits.py",
       "result": "PASS",
-      "scope": "All256 cocycle translation signs; public quantum adjacent swaps; B_i opposite symmetrizer rank16 minors2 and−1+i."
+      "scope": "Existing universal identities retained and rerun; new binary quadratic three-line normalization, inner-limit parameters and nonzero discriminant1 checked exactly."
     },
     {
-      "command": "python computations/verify_four_position_comparison.py --input PATH (two private inputs)",
+      "command": "python computations/verify_relation_symmetrizer.py",
       "result": "PASS",
-      "scope": "P all256 coefficient equality, scale(1+i)/4, four invertible changes; A_x overQ(i)(t), two full symmetries, total character1, color ranks2211, all six determinants nonzero. No private table saved."
+      "scope": "Existing exact map and basis covariance self-check."
+    },
+    {
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (four private inputs)",
+      "result": "PASS",
+      "scope": "Q_h full symbolic h both signs: automorphism det−1, row minor1, all six twisted relations symmetric. Two-point full p,q,r,s both signs: det±i, row minors∓i,−1,−1; exact target binary-field Ore space. No source tables saved."
+    },
+    {
+      "command": "selected direct three-point Q0 and three-commutator comparisons",
+      "result": "PASS_WITHIN_STATED_SCOPE",
+      "scope": "Q0 alternative twist gives central AS3 polynomial extension; three-commutator TC/CL six displayed relations compared to public bridge, three scalar identities evaluated inQ(i). All-AS source coverage remains external."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -102,33 +113,36 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and global coverage scope25pages. New four-position proofs and final cover on pages23–25 rendered and visually inspected; no clipping or overfull boxes. Source graph checked; references outside scoped wrapper remain unresolved only there.",
+    "scope": "Research plan5pages and global coverage scope26pages. New structural theorem page10 and source comparisons/coverage pages25–26 rendered and visually inspected; no clipping. A long parameter display was split into two lines; final scoped build has no overfull boxes. Command-option spacing corrected and rebuilt. Outside-scope references remain unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "research/plan_ja.tex": "fb64b0f0c1ce38eeee1d61b65b7d6d2d548aa01906867c5f5f13bc581515dc61",
+      "research/plan_ja.tex": "7b169af98bc5205b0fb4686b9eacaf98c452ba47bf1b3c8052f92902f8cc77a8",
       "sections/global_component_coverage.tex": "6d9c4054bf27e3b3d79d065d5c36bfaf29889f7dc3266573772c530183fd1ef7",
-      "sections/ore_component_limits.tex": "4b446ce7e94ebe492d58c10926aec4e9c463be77a04eda93a0f1c1ce3fef5045",
-      "research/notes/graded_image_fibers.tex": "069664be9a7475a27918fca646bc57a3879d681e9f2144d630d96f6ac2354a70"
+      "sections/ore_component_limits.tex": "4a2b653e19c397b41d7cce5f871d08fbecabbd25dcd214b5b13e81f60adbe343",
+      "research/notes/graded_image_fibers.tex": "e695178e8b1d60760d019d652a730b76bc132b8b7fa5dae20a5e06a1dccfee9b"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2512,
-    "current_description": "全2509既存結果と資産を保持。二つの四位置所属定理と固定七行の三成分被覆を追加。"
+    "result_count": 2516,
+    "current_description": "全2512既存結果と資産を保持。公開二次場包含定理、有限三点二点比較、全一交換子と全正交換子数の被覆を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only main references for1771 updated atbbf74d5df452202b13e020ef89f62c2ea03bd83b and exact readback verified; current1772 sync follows successful target save.",
+    "shared_hub": "Metadata-only main references for1772 updated at83a6f8f2caf0a816092f9d826c5c30f1c25b0e64 and exact readback verified; current1773 sync follows successful target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
-  "exact_comparison_sha256": "028d0d523845158c9eeff3ca120e5f8af32445d0346017e0599f19b1ac7a830b"
+  "exact_comparison_sha256": {
+    "computations/verify_relation_symmetrizer.py": "36bc26710b52e2bdc4bc0b00bf29aaa3caf9a3508b149e9e93bedfbd39abaab6",
+    "computations/verify_ore_component_limits.py": "da55f65e510569b11fdd7dfb1c5addd373e63fb722e8c08021309ff29f6ea046"
+  }
 }

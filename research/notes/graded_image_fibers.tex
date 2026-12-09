@@ -1413,3 +1413,93 @@ BASELINEで固定したscalar-quarter・一交換子・四独立基点層の両�
 源側の通常同型の行の分離をtarget側の成分の分離に移してはいない。
 四独立基点という仮定はこの源表示の条件であり、indexed不変量とも全AS対象の条件とも主張しない。
 \end{proof}
+
+\begin{proposition}[有限三点・二点層の全成分包含]
+\label{prop:selected-three-two-point-images}
+固定as4のscalar-quarter・一交換子層のうち、有限基点の被約支持が三点の二類は
+両符号とも反転成分 $\mathcal B$ に入る。その $Q_0$ は $\mathcal P$ にも入る。
+被約支持が二点の全三族は、全許容母数・両符号で量子成分 $\mathcal L$ に入る。
+全て最小周期1であり、非被約基点成分も除外しない。
+\end{proposition}
+\begin{proof}[三点の二類]
+固定(QTF1)の $Q_h$ に、生成元の順序 $(a,b,c,d)$ で
+\[
+ \gamma(a)=a,\quad \gamma(b)=ic,\quad \gamma(c)=ib,\quad
+ \gamma(d)=ha-d
+\]
+を施す。これは全 $h$ で次数付き自己同型で、行列式は $-1$ である。
+右twistの関係空間は $(1\otimes\gamma^{-1})R$ であり、全六関係が対称になる。
+この比較は $h=0,1$ に個別依存しない多項式恒等式である。
+元の六関係を(QTF1)の順、二語を辞書式で並べると、零から数えた列
+$0,1,6,12,13,14$ の小行列式は1となる。
+この単元小行列を使い、自己同型とtwist後の対称性を全域で確認する。
+AS4の全関係が対称であることから二次双対は可換四二次完全交叉となり、
+\path{lem:reversible-contains-all-ci-sharp}で $\mathcal B$ への包含を得る。
+
+$h=0$ では、別に $\gamma(d)=d$ とする同じ基底三文字の自己同型を取れる。
+この右twistは $d$ を中心化し、残りの三関係はやはり対称である。
+元の $Q_0$ は固定出典で証明された三生成AS商の自己同型Ore拡大なので、
+twist後の $d$ は正則であり、実際の中心多項式拡大になる。
+従って\path{cor:symmetric-quotient-central-component}により $\mathcal P$ にも入る。
+係数共役で負符号にも同じ議論が成立する。
+\end{proof}
+\begin{proof}[二点の全三族]
+固定(Q3OR2)の全四係数表示 $A(p,q,r,s)$、$pq-rs\ne0$ を用いる。
+生成元順を $(a,d,c,b)$ とし、$c$ だけを $i$ 倍する自己同型の右twistを取る。
+すると三生成部分 $a,d,c$ が可換となり、第四文字 $b$ は導分Ore作用を与える。
+この導分は $\langle a,d\rangle$ をその対称二乗へ送り、$D(c)$ は
+$c$ と $\langle a,d\rangle$ の一次式の積である。
+従って\path{thm:binary-quadratic-field-quantum}の全八係数族に入る。
+具体的な係数は、固定(Q3OR11)の $\delta|_{\langle a,d\rangle}$ と
+$\delta(c)/c$ をそのまま用いる。
+同型比較は $\mathbb Q(i)[p,q,r,s]$ 上の恒等式であり、$p,q,r,s$ や $pq-rs$ による除算をしない。
+全二語の列 $8,4,9,12,13,14$ を用いた元・twist後・目標関係の小行列式は非零定数である。
+従って $p=0$、$q=0$、$r=0$、$s=0$ の境界も全て含む。
+固定(Q3OR3)の三型はこの四係数域の部分なので、全 $PQ\ne1$、全 $h\ne0$、追加一類が覆われる。
+負符号では $i$ を $-i$ に替える。
+
+固定全被覆とAS性はBASELINEの指定定理を入力とする。
+公開検証器\path{computations/verify_relation_symmetrizer.py}に\texttt{--twist PATH}を指定すると、
+元の私有六関係と上記自己同型を入力とし、自己同型、単元小行列、目標関係との全係数一致を再生成する。
+非公開係数表はここへ転載しない。
+\end{proof}
+
+\begin{corollary}[固定一交換子層全体の四成分被覆]
+\label{cor:selected-one-commutator-component-cover}
+固定as4のscalar-quarter・一交換子層の全indexed像は、両中山符号・全許容母数で
+\[
+             \mathcal L\cup\mathcal P\cup\mathcal B\cup\mathcal C_-
+\]
+に属する。この源層にdomain、noetherian、PBW、基点被約性を追加仮定しない。
+\end{corollary}
+\begin{proof}
+固定\path{thm:scalar-quarter-one-commutator-complete}を用いる。
+正次元基点は\path{prop:selected-one-commutator-positive-cover}、
+有限四点以上は\path{cor:selected-four-point-component-cover}、
+有限三点・二点は直前の命題で尽くされる。有限一点の層は固定定理で空である。
+源側の各型の通常同型分類を、target側の同型類や成分の分離には用いていない。
+全忘却ファイバー、各成分の全点分類、scalar-quarter以外や零交換子層の被覆は別の義務として残る。
+\end{proof}
+
+\begin{corollary}[固定scalar-quarterの正交換子数の全被覆]
+\label{cor:selected-positive-commutators-component-cover}
+固定as4のスカラー中山 $\pm iI$ で実交換子次元が正の全対象のindexed像は
+\[
+          \mathcal L\cup\mathcal Q\cup\mathcal P\cup\mathcal B\cup\mathcal C_-
+\]
+に属する。これは零交換子層や全indexed対象の被覆ではない。
+\end{corollary}
+\begin{proof}
+一交換子は直前の系、二交換子は\path{prop:selected-two-commutator-component-cover}による。
+三交換子の固定全四類は、量子二類と(QR1),(QR2)の二類である。
+後二者は公開二平方族\path{thm:quantum-two-square-component-bridge}に、順に
+\[
+ (r,P,Q)=(-i,1+i,1-i),\qquad (-i,1+i,0)
+\]
+を代入したものと六関係が一致する。従って両者は $\mathcal C_-\cap\mathcal W$ に入り、
+量子二類は $\mathcal L$ に入る。負符号は全係数を共役する。
+四以上が空であることを含む源の被覆は、固定
+\path{cor:scalar-quarter-nonempty-complete}と指定した直接分類定理を入力とする。
+正の交換子次元という条件は通常graded源の表示に関するものであり、indexed不変量としては用いない。
+通常自己同型による右twistはindexed同型を保つので、この層から任意の右twistで得られる対象も同じ五成分へ入る。
+\end{proof}

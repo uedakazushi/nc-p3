@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v93
+# 依存・一次文献・証明位置 — 2026-12-09 / v94
 
 ## 共鳴二成分所属の構造的入力
 
@@ -83,6 +83,24 @@
 `prop:selected-six-edge-negative` は上記Z_x B_x Z_x^tを最高テンソルに用いる。r²=x,u²=x+1をr=(t²−1)/(2t),u=(t²+1)/(2t)で表示し、本文の四位置変更Cと位置0の文字1移動で総文字零にする。標準Kleinコサイクル後のH,Kにより総文字1の両対称テンソルとなり、四色階数は2211。Hは対角、Kは文字1移動型なので、逆捻りとのずれはE tensor E tensor EH tensor Kという基底変更になる。既存bisymmetric既約性により負64への正の所属を得る。原族はx!=0,1の全域で最高テンソル非零・rank6・全ASなので、閉包包含はx=-1へも延びる。
 
 再現は公開 `computations/verify_four_position_comparison.py`。既定実行は全256語のコサイクル移送と公開B_iの両反対核小行列を検証する。`--input PATH`には私有入力の256係数・四基底変更をJSONで渡す。量子モードではq=(1,1,1,i,-i,i)を、両対称モードではtと本文のH,Kを指定する。Q(i)およびQ(i)(t)上の全係数恒等式と全行列の非零行列式を再生成した。私有入力・変換後係数表は保存しない。固定全七行の三成分被覆は `cor:selected-four-point-component-cover` に記す。源の全AS性と網羅性は固定出典に依存し、独立監査・新規性・大域全被覆・全通過成分は未確定である。
+
+## 二変数二次場と正交換子数の全像
+
+公開 `thm:binary-quadratic-field-quantum` は二変数場の三不変直線を一般点で選び、既存の内的Ore収縮へ移す。三重根などでは基底を延長せず、全八係数族のPBW自由性・全AS性・最高核直線と閉性を使う。`verify_ore_component_limits.py` が三直線条件と収縮の全係数一致、一般チャートの非空性を再生成する。源の私有係数表はこの構造定理に不要である。
+
+同じ固定commitの新しい直接入力（全てresearch/proofs下）:
+
+| ファイル | blob | 読取範囲・用途 |
+|---|---|---|
+| SCALAR_QUARTER_THREE_POINT_FULL_TRANSVERSE_FLAG_EXCLUDED.tex | dcb26162e293c63782cb83f829d9896131131bbb | 1–45,125–225行、末尾cor:scalar-quarter-finite-three-point-completeの全被覆 |
+| SCALAR_QUARTER_THREE_POINT_TWO_COORDINATE_FLAG_COMPLETE.tex | 37d3992ebcb1a20d03b7e32bda4237f91d682a84 | 1–195行、QTF1と全二類・三生成AS商・Ore表示 |
+| SCALAR_QUARTER_TWO_POINT_COMPLETE.tex | 2436c92c7f3ca40480cb300a3554e0a649679b8d | 全文、全有限二点の三族被覆 |
+| SCALAR_QUARTER_TWO_POINT_THIRD_NET_ORE_MODEL_COMPLETE.tex | 22decd46e67c20886e78a3eba0ca103559b5ba99 | 1–135行、Q3OR2/Q3OR3/Q3OR11と全許容域のOre-AS証明 |
+| SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex | c7c6b58fcb0503c5cb60349352345b415d23d0d5 | 1–100行、全四類・両符号・全AS性の定理 |
+
+`prop:selected-three-two-point-images` の変換と列規約で、非公開RとGを `verify_relation_symmetrizer.py --twist PATH` に渡す。三点は行列式−1、六次小行列1で全hの対称性を検算。二点は自己同型行列式±i、元の小行列∓i、twist後と目標の小行列−1で全p,q,r,sを比較した。Q0の別twistは中心多項式拡大となる。三交換子の二非量子類は公開二平方族への三係数代入で六関係が一致する。全一交換子と全正交換子数の源被覆は、指定固定統合定理を採用する条件付きの結果であり、全外部証明の独立監査ではない。
+
+次の零交換子入力は `SCALAR_QUARTER_ZERO_COMMUTATORS_POSITIVE_BASE_COMPLETE.tex`（blob6bf94cba7a2484dfee17b88471479bc85c636df1、全文）で、Q10のQ_r,J,KとQ11のB0,B1を残す。各直接Q10/Q11係数はまだ未取得。全基点の入口 `SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex`（blobe5d7200e4f79fedca48d7b4e114789d1e29cd573、全文）と `SCALAR_QUARTER_ALL_BASES_COMPLETE.tex`（blobd73951095dc0373a2e904067098d53431ce00c62、全文）も読んだ。有限長4,3,2,1の全直接表示は未取得で、全零交換子像の被覆を主張しない。固定papers/as4-scalar-quarter.tex（blob90f18201e3713c23132df163039e0eefeb5bac62）の入力名を必要箇所だけ調べた。主原稿を一括読込・再計算していない。
 
 ## 二後続の現行依存
 

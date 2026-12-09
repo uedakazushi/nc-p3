@@ -150,7 +150,29 @@ def linear_field_identities():
             'quantum_Euler_inner_change':'PASS'}
 
 
+def binary_quadratic_field_identities():
+    x,y,c=sp.symbols('x y c')
+    a,b,d,e,f=sp.symbols('alpha beta delta epsilon zeta')
+    gamma=a-b+d
+    mu01,mu02,mu12=b-a,-e,-f
+    matrix=sp.Matrix([[0,-mu01,-mu02],[mu01,0,-mu12],[mu02,mu12,0]])
+    variables=[x,y,c];weights=[1,1,0];nu=[-a,-d,0]
+    actual=[variables[i]*sum(weights[j]*(matrix[j,i]-nu[i])*variables[j]
+                            for j in range(3)) for i in range(3)]
+    expected=[x*(a*x+b*y),y*(gamma*x+d*y),c*(e*x+f*y)]
+    assert all(sp.expand(u-v)==0 for u,v in zip(actual,expected))
+    assert sp.expand((expected[0]+expected[1]).subs(y,-x))==0
+    # Binary cubic yF(x)-xF(y) at F=(x^2,y^2): coefficients (0,1,-1,0).
+    A,B,C,D=map(sp.Integer,(0,1,-1,0))
+    discriminant=B*B*C*C-4*A*C**3-4*B**3*D-27*A*A*D*D+18*A*B*C*D
+    assert discriminant==1
+    return {'three_invariant_line_normal_form':'PASS',
+            'inner_contraction_parameter_identity':'PASS',
+            'nonempty_dense_three_line_chart_discriminant':1}
+
+
 if __name__=='__main__':
     print(json.dumps({'quantum':quantum_contraction(),'potential':potential_identities(),
                       'linear_fields':linear_field_identities(),
+                      'binary_quadratic_fields':binary_quadratic_field_identities(),
                       'status':'PASS'},indent=2))

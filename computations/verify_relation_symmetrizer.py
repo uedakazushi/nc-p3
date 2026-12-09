@@ -7,6 +7,12 @@ coefficients), optional `symbols`, and `minor_rows` (16 zero-based indices).
 An optional `expected_determinant` is checked exactly. Coefficients are exact
 expressions over Q(i) in the listed symbols. Relation/word order is fixed by
 the input; pair order is lexicographic. Source adapters stay outside this repo.
+
+--twist PATH instead checks an invertible `automorphism` on `relations`,
+using `minor_columns` as an exact row-space chart, and its ordinary right
+twist R(1 tensor G^-1)^t. By default the result must be symmetric; optional
+`target_relations` and `target_minor_columns` request exact row-space equality
+with a specified target. Printed determinants specify all chart restrictions.
 """
 import argparse
 import json
@@ -85,9 +91,46 @@ def certificate(path):
             "scope": "Exact minor; special points require its numerator nonzero and coefficients defined."}
 
 
+def twist_certificate(path):
+    data = json.loads(Path(path).read_text())
+    symbols = tuple(sp.Symbol(name) for name in data.get('symbols', []))
+    local = {str(x): x for x in symbols} | {'I': sp.I}
+    parse = lambda x: sp.cancel(sp.sympify(x, locals=local))
+    matrix = lambda rows: sp.Matrix([[parse(x) for x in row] for row in rows])
+    relations, change = matrix(data['relations']), matrix(data['automorphism'])
+    assert relations.cols == 16 and change.shape == (4, 4)
+    assert all(x.free_symbols <= set(symbols) and not x.has(sp.Float)
+               for x in list(relations)+list(change))
+    determinants = []
+    def contains(source, target, columns):
+        minor = target[:, columns]
+        det = sp.factor(minor.det())
+        assert det != 0
+        determinants.append(str(det))
+        error = source - source[:, columns]*minor.inv()*target
+        assert all(sp.cancel(v) == 0 for v in error)
+    det = sp.factor(change.det())
+    assert det != 0
+    contains(relations*sp.kronecker_product(change, change).T,
+             relations, data['minor_columns'])
+    moved = relations*sp.kronecker_product(sp.eye(4), change.inv()).T
+    if 'target_relations' in data:
+        target = matrix(data['target_relations'])
+        contains(moved, target, data['target_minor_columns'])
+        contains(target, moved, data['moved_minor_columns'])
+        conclusion = 'Exact target relation space'
+    else:
+        assert all(sp.cancel(v) == 0 for v in symmetry_matrix(moved)*sp.Matrix(list(sp.eye(4))))
+        conclusion = 'All relations symmetric'
+    return {'automorphism_determinant': str(det), 'row_chart_determinants': determinants,
+            'conclusion': conclusion, 'coefficient_field': 'Q(i) in the listed symbols'}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input")
+    parser.add_argument("--twist")
     args = parser.parse_args()
-    result = certificate(args.input) if args.input else self_check()
+    assert not (args.input and args.twist)
+    result = twist_certificate(args.twist) if args.twist else (certificate(args.input) if args.input else self_check())
     print(json.dumps({"status": "PASS", **result}, indent=2))
