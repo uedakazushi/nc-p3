@@ -1,28 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1775,
+  "mathematical_version": 1776,
   "organization_revision": 6,
-  "scope": "既知十二AS成分の外の周期1 AS点と少なくとも十三成分の存在。新成分は60〜65次元、一意性・正確な次元は未決。零交換子有限長4平面基点像のP∩B包含も検証。全indexed分類は未完。",
+  "scope": "新しい零補正AS点の標数零横断5次元・二次障害消滅・回転、および三母数三次多項式変形。新AS成分の少なくとも一つは63〜65次元。正確な次元、一意性、全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "598cbc5325b8bc153fd45ed06363eaaacc5f7c97",
+  "source_baseline": "5fbd0ae1b04c5262b7567648c8036c2cd94f507e",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:prop:outside-twelve-by-orbit-and-curve",
-      "sections/global_component_coverage.tex:thm:thirteenth-component-witness",
-      "research/notes/graded_image_fibers.tex:prop:selected-zero-planar-four-images"
+      "sections/global_component_coverage.tex:prop:thirteenth-transverse-quadratic",
+      "sections/global_component_coverage.tex:thm:thirteenth-three-parameter-family"
     ],
-    "checked": "軌道次元・二隣接階数接空間・対向階数・点曲線のHilbert入射で全十二成分を個別に排除。滑らかな三次上の非平方二重被覆から唯一の曲線の次数>4を証明。剰余階数の標数零への不等式方向とAS仮定を確認。平面長4の全母数で中央化・対称商と中心元の正則性を区別して証明。単独点検であり独立監査ではない。",
-    "limits": "独立監査・形式証明・新規性確定ではない。外部の全AS性・分類網羅性は固定定理への依存。全AS被覆・全周囲成分・全忘却ファイバーは未決定。"
+    "checked": "Q(i,sqrt2)上の全接行列・軌道・余核と全15二次単項式のSchur障害を計算。両符号の回転固有値を確認。三次までの補正後に、得られた多項式族の両切断を全有理関数体で行簡約して厳密な階数6を確認した。軌道と三微分の階数64、有限Frobenius開への制限と生成点AS性から成分下界63を導いた。二次消滅や有限jetを実変形の代用にしない。",
+    "limits": "独立監査・形式証明・新規性確定ではない。基点の全次数AS性は既に全文確認した固定外部証明を採用。三母数族の全閉点AS性、五母数実変形、成分の一意性・正確な次元・一般周期は未決。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
-      "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-opposite-rank",
-      "sections/ore_component_limits.tex:cor:symmetric-quotient-central-component"
+      "sections/global_component_coverage.tex:thm:thirteenth-component-witness",
+      "sections/global_component_coverage.tex:prop:as-components-generic-points",
+      "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
     ],
-    "retained_not_reexecuted": "main1774の全2519結果と証明・再現資産を保持。今回変更した比較器と新しい点幾何検証器を実行。巨大原稿全体・全成分計算は再実行していない。",
+    "retained_not_reexecuted": "main1775の全2522結果と証明・再現資産を保持。固定外部QUM2入力と既知の点幾何・十二成分排除は保持し、その全検証を再実行していない。巨大原稿全体は再組版していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -72,24 +71,19 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_relation_geometry.py --input PATH (both scalar signs)",
+      "command": "python computations/verify_external_relation_deformations.py --input PATH (both scalar signs)",
       "result": "PASS",
-      "scope": "Exact equality of a=1 point ideals over Q(i,sqrt(2)) in both directions using all15 maximal minors; all three boundary charts zero-dimensional. Prime97: top kernel1, adjacent ranks6,6, affine tangent upper66, affine orbit lower61, opposite ranks at least10. The all-degree standard Koszul AS input is an explicit external hypothesis."
-    },
-    {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH (twelve private inputs) and default self-check",
-      "result": "PASS",
-      "scope": "Four new planar inputs and eight retained positive-base inputs: exact row-space equality, all-parameter unit minors and invertible automorphism. Planar central_index=3, rank-three symmetric quotient checked; central regularity is a separate mathematical argument."
+      "scope": "Exact Q(i,sqrt(2)): affine tangent66, orbit61, quotient5, full10x15 quadratic obstruction zero, rotation characteristic polynomial and conjugate. Degree-three family using transverse columns1,2,3: exact adjacent ranks6,6 over K(t1,t2,t3), orbit-plus-family differential rank64. Source all-degree AS is an input hypothesis."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Paths, JSON, tasks, expanded TeX labels and citations."
+      "scope": "Paths, JSON, tasks, TeX labels and citations."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry bounds, references and navigation. Duplicate entry prose shortened; proofs retained."
+      "scope": "Entry roles and bounds, result references and navigation. Repeated summaries shortened; all proofs preserved."
     },
     {
       "command": "git diff --check",
@@ -101,15 +95,15 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and global coverage scope31pages. New exclusion criterion and thirteenth-component witness pages5–6, planar-source comparison page31 rendered and visually inspected. No overfull boxes. Outside-scope references unresolved only in wrapper.",
+    "scope": "Research plan5pages and global coverage scope32pages. New transverse and polynomial-family proofs on pages6–8 rendered and visually inspected. No overfull boxes. Wrapper now inputs the current global section directly; copied stale scope was replaced before verification. Outside-scope references remain unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "research/plan_ja.tex": "c6f7f0d46e23722dcd52e6793f72a85f56b76a15c8980be1c98db8688141be2d",
-      "sections/global_component_coverage.tex": "6b7075cf1e24367045fa674f0f328103487b79deecbd25a1be2e1540c68f8690",
+      "research/plan_ja.tex": "b74e9eb8edd4f300efd05cce4d4d81aaed1598d443a6158a634a22f465b880fe",
+      "sections/global_component_coverage.tex": "43fde282a4655d443b4adab68b6d618e3918b4dcd886094b9fd6e0f99dd0dc04",
       "sections/ore_component_limits.tex": "db8ceeba474e7b685e5d47151432bbb0679b58e1315059d724ae6e0e666b6f38",
       "sections/polynomial_pullback_component.tex": "1ac48d1326eed9780da5bfaf11df5279092c9dd5d5cb3a044c25ab7840b5055c",
       "research/notes/graded_image_fibers.tex": "844071ebb2ebed075e5a521d8c4bd5b5e435f412ef2501b60e206245f0774327"
@@ -119,19 +113,18 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2522,
-    "current_description": "全2519既存結果と資産を保持。有限長4平面基点像、十二成分排除判定、新しいAS成分の存在を追加。"
+    "result_count": 2524,
+    "current_description": "全2522既存結果と資産を保持。標数零横断・二次障害と三母数実変形・新成分の下界を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only main references for1774 updated at994ffd679185977ae11519afa79255ea6faac84b and exact readback verified; current1775 sync follows successful target save.",
+    "shared_hub": "Metadata-only main references for1775 updated at4d908223f2992b861a9a9d799b0c332f095926a9 and exact readback verified; current1776 sync follows successful target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
-    "computations/verify_relation_symmetrizer.py": "907f2ac4c8c8d9375da65166cec92b748ed1e0a14e5e68be11f5d333d41ddc92",
-    "computations/verify_external_relation_geometry.py": "c6e0c2fb6121ebdbb3bc3d179a4947998608d6ff5dcba2de16d78be745d1502b"
+    "computations/verify_external_relation_deformations.py": "d55c6a9b2851d95e71ccbfe40264fcce5ff15cfb04c3f7033432e33148d7c8a1"
   }
 }

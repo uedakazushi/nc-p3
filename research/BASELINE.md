@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v96
+# 依存・一次文献・証明位置 — 2026-12-09 / v97
 
 ## 共鳴二成分所属の構造的入力
 
@@ -130,6 +130,8 @@
 公開 `thm:thirteenth-component-witness` は固定QUM2を再入力し、a=1点イデアルをQ(i,sqrt2)上で全15小行列と両方向比較する。a=0の他3チャートは零次元。滑らかな三次と単純分岐を持つ二重被覆により唯一の曲線の次数>4を内部で証明した。剰余97、i=22または75、sqrt2=14で、最高核255、二切断接190、四位置作用61、対向10を再生成。AS入力と単元小行列による持上げを明記した。接次元上界65を局所次元や成分次元の等号としない。`prop:outside-twelve-by-orbit-and-curve` は既知の次元・一般軌道・閉な対向階数と、負成分に含まれる楕円四次の固有Hilbert入射を用いて全十二成分を排除する。少なくとも十三成分となり、十二成分による全被覆の探索は再開しない。
 
 再現は `verify_external_relation_geometry.py --input PATH`。非公開JSONにQUM2の六行（生成元a,b,c,d、辞書式16列）、prime97、sqrt_minus_one22/75、sqrt_two14、point_chart.index0と公開定理の二式を渡す。私有係数表は保存せず、固定出典と完全な入力仕様を保持する。有限計算は全次数AS性の代用ではない。平面四点は `verify_relation_symmetrizer.py --twist PATH` のcentral_index・商行/列の指定により中心化・対称商・単元小行列を全母数で比較し、正則性は公開比較証明のHilbert比または源PBWから得た。
+
+同じ六関係を `verify_external_relation_deformations.py --input PATH` に渡すと、Q(i,sqrt2)上で正規化した最高核、接66、軌道61、横断5、全二次障害0、回転の特性多項式を再生成する。零始まりの横断列1,2,3を既定値とし、次数2の五単項式・次数3の一単項式を補正する。得られた三母数三次多項式族を全有理関数体で行簡約し、両切断の厳密な階数6と軌道+三微分の階数64を確認した。両符号を実行済み。全閉点AS性、全五母数の障害消滅、滑らかさ・一意性はこの検証に含まない。再現時に非公開係数表や導出テンソルをrepoへ転記しない。
 
 今後の大域比較用に次も固定版を選択読込した。MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex（8084727f61431a7f4c64b62becffb804439ae340）、MODULI_PRIMITIVE_LENGTH_TWO.tex（1d17cba365a09a930b3e680f9ae6c97f746f46bc）、MODULI_QUARTER_LARGE_BASES.tex（754b68cd539783248b21ed9d163a73425694f4e0）、MODULI_TWO_REMAINING_FAMILIES.tex（1e91e046a824f08d6e9cbecbb486557e09037c09）、MODULI_QUARTER_FIRST_COMPONENT.tex（2e9f0598c628789e8c541011e2eb2059bb8fab07）、MODULI_COMPLETE.tex（3047ecc372e8478dedafa8763ca5a1079559f968）は全文。最後は源の277成分被覆と各符号の有限射影群の七担体H,I,C,W,六辺,平面四点,零補正を述べる。全277証明の独立監査・target成分数への移植は行わない。SCALAR_QUARTER_FAT4_GOR_EXCLUDED.tex（6854cf959c9ad1624dd3a7684a05b9a4aa458851）は末尾統合系だけ確認した。未取得の全有限基点係数表を確認済みとしない。
 
