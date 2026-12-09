@@ -1,27 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1776,
+  "mathematical_version": 1777,
   "organization_revision": 6,
-  "scope": "新しい零補正AS点の標数零横断5次元・二次障害消滅・回転、および三母数三次多項式変形。新AS成分の少なくとも一つは63〜65次元。正確な次元、一意性、全分類は未完。",
+  "scope": "有限対称性が横断接空間に自明に作用するときのetale局所保存と、新AS点の全局所変形の三対一偶奇縮約。成分の次元63〜65という既存下界・上界を保持。完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "5fbd0ae1b04c5262b7567648c8036c2cd94f507e",
+  "source_baseline": "0755dc25cb5e1c802e9bd41837cec2cffbd9e751",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:prop:thirteenth-transverse-quadratic",
-      "sections/global_component_coverage.tex:thm:thirteenth-three-parameter-family"
+      "sections/global_component_coverage.tex:lem:trivial-transverse-finite-symmetry",
+      "sections/global_component_coverage.tex:thm:thirteenth-parity-local-reduction"
     ],
-    "checked": "Q(i,sqrt2)上の全接行列・軌道・余核と全15二次単項式のSchur障害を計算。両符号の回転固有値を確認。三次までの補正後に、得られた多項式族の両切断を全有理関数体で行簡約して厳密な階数6を確認した。軌道と三微分の階数64、有限Frobenius開への制限と生成点AS性から成分下界63を導いた。二次消滅や有限jetを実変形の代用にしない。",
-    "limits": "独立監査・形式証明・新規性確定ではない。基点の全次数AS性は既に全文確認した固定外部証明を採用。三母数族の全閉点AS性、五母数実変形、成分の一意性・正確な次元・一般周期は未決。"
+    "checked": "有限群の完全可約性で群・周囲の同変補空間を選び、作用射をetale化。横断完成局所環の生成元を平均して有限群作用が環全体で自明と証明し、完成への単射で固定部分への包含を局所化した。非被約性を保持し、閉軌道を仮定していない。新点の偶奇次数と二ブロック階数、固定部分の完成局所因子61/37を点検。eta=0およびeta!=0の両Schur公式と適用域を区別。",
+    "limits": "独立監査・形式証明・新規性確定ではない。局所模型の縮約であり、Rの滑らかさ・被約性・一意性や全AS閉点条件を決めていない。別の周期1表示は課題カードの予備計算として保存し、今回の二定理の入力にしていない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/global_component_coverage.tex:thm:thirteenth-component-witness",
-      "sections/global_component_coverage.tex:prop:as-components-generic-points",
-      "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      "sections/global_component_coverage.tex:prop:thirteenth-transverse-quadratic",
+      "sections/global_component_coverage.tex:thm:thirteenth-three-parameter-family",
+      "sections/global_component_coverage.tex:thm:thirteenth-component-witness"
     ],
-    "retained_not_reexecuted": "main1775の全2522結果と証明・再現資産を保持。固定外部QUM2入力と既知の点幾何・十二成分排除は保持し、その全検証を再実行していない。巨大原稿全体は再組版していない。",
+    "retained_not_reexecuted": "main1776の全2524結果と資産を保持。新しい偶奇検証のため変形検証器を両符号で再実行した。固定as4の直接証明・点幾何・十二成分排除の全再監査、巨大原稿全体組版は実施していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -73,7 +73,7 @@
     {
       "command": "python computations/verify_external_relation_deformations.py --input PATH (both scalar signs)",
       "result": "PASS",
-      "scope": "Exact Q(i,sqrt(2)): affine tangent66, orbit61, quotient5, full10x15 quadratic obstruction zero, rotation characteristic polynomial and conjugate. Degree-three family using transverse columns1,2,3: exact adjacent ranks6,6 over K(t1,t2,t3), orbit-plus-family differential rank64. Source all-degree AS is an input hypothesis."
+      "scope": "Exact Q(i,sqrt(2)), both signs: all five transverse columns parity-even; ambient even/odd136/120, tangent42/24, orbit37/24; each adjacent even/odd block rank4/2. Existing exact tangent66, orbit61, zero quadratic obstruction and full three-parameter rational-function family checks also pass. No finite-jet inference of smoothness."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -95,15 +95,15 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and global coverage scope32pages. New transverse and polynomial-family proofs on pages6–8 rendered and visually inspected. No overfull boxes. Wrapper now inputs the current global section directly; copied stale scope was replaced before verification. Outside-scope references remain unresolved only in wrapper.",
+    "scope": "Research plan5pages and current global coverage scope34pages. New finite-symmetry lemma and full parity local model on pages8–9 rendered and visually inspected. No overfull boxes. Current global section is directly included. Outside-scope references unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
-    "correction": "No TeX settings changed. Existing mathrsfs input retained.",
+    "correction": "No TeX settings changed. A missing accent quote in the new etale sentence was caught by structure check and scoped compile, corrected, and rebuilt.",
     "source_sha256": {
-      "research/plan_ja.tex": "b74e9eb8edd4f300efd05cce4d4d81aaed1598d443a6158a634a22f465b880fe",
-      "sections/global_component_coverage.tex": "43fde282a4655d443b4adab68b6d618e3918b4dcd886094b9fd6e0f99dd0dc04",
+      "research/plan_ja.tex": "f6856390973dc5cc670b5624b7d9ca9492145422fae785887519b4ece46c4aec",
+      "sections/global_component_coverage.tex": "5278a503dca77510cd0fd22569f44aaacbe53436fc067b0f02ac8e25f8b52a80",
       "sections/ore_component_limits.tex": "db8ceeba474e7b685e5d47151432bbb0679b58e1315059d724ae6e0e666b6f38",
       "sections/polynomial_pullback_component.tex": "1ac48d1326eed9780da5bfaf11df5279092c9dd5d5cb3a044c25ab7840b5055c",
       "research/notes/graded_image_fibers.tex": "844071ebb2ebed075e5a521d8c4bd5b5e435f412ef2501b60e206245f0774327"
@@ -113,18 +113,18 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2524,
-    "current_description": "全2522既存結果と資産を保持。標数零横断・二次障害と三母数実変形・新成分の下界を追加。"
+    "result_count": 2526,
+    "current_description": "全2524既存結果と資産を保持。有限対称性の局所保存と全局所変形の偶奇縮約を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only main references for1775 updated at4d908223f2992b861a9a9d799b0c332f095926a9 and exact readback verified; current1776 sync follows successful target save.",
+    "shared_hub": "Metadata-only main references for1776 updated atd1cb706000082c345ba9e0053e6a8d48fa8bc22e and exact readback verified; current1777 sync follows successful target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
-    "computations/verify_external_relation_deformations.py": "d55c6a9b2851d95e71ccbfe40264fcce5ff15cfb04c3f7033432e33148d7c8a1"
+    "computations/verify_external_relation_deformations.py": "02fdd51d619924aabe91ab89557fc005a50cd3a6f028d0a20ba1760971731c44"
   }
 }

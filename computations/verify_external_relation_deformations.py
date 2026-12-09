@@ -130,6 +130,27 @@ def certificate(path, family_columns=(1, 2, 3), degree=3):
     Rot = sub(coeff, range(O.shape[1], B.shape[1]), range(S.shape[1]))
     rotation_polynomial = sp.factor(sum((K.to_sympy(c) * sp.Symbol('z') ** (S.shape[1] - j) for j, c in enumerate(Rot.charpoly()))), extension=sp.I)
     result = {'coefficient_field': 'Q(i,sqrt(2))', 'affine_tangent_dimension': T.shape[1], 'affine_orbit_dimension': O.shape[1], 'transverse_dimension': S.shape[1], 'quadratic_obstruction_rank': len(piv(Q)), 'normalized_rotation_characteristic_polynomial': str(rotation_polynomial)}
+    # The involution changes the sign of the specified one-dimensional summand.
+    split_index = data.get('split_index', 1)
+    assert split_index in range(4)
+    even = [j for j, word in enumerate(words) if word.count(split_index) % 2 == 0]
+    odd = [j for j in range(256) if j not in even]
+    assert all(w[j] == K.zero for j in odd)
+    assert sub(S, odd, range(S.shape[1])).is_zero_matrix
+    even_tangent = len(even) - len(piv(cols(L, even)))
+    odd_tangent = len(odd) - len(piv(cols(L, odd)))
+    even_orbit = len(piv(sub(O, even, range(O.shape[1]))))
+    odd_orbit = len(piv(sub(O, odd, range(O.shape[1]))))
+    pair_words = list(product(range(4), repeat=2))
+    even_pairs = [j for j, word in enumerate(pair_words) if word.count(split_index) % 2 == 0]
+    odd_pairs = [j for j in range(16) if j not in even_pairs]
+    block_ranks = []
+    for order, *_ in cuts:
+        matrix = flat(w, order)
+        assert sub(matrix, even_pairs, odd_pairs).is_zero_matrix
+        assert sub(matrix, odd_pairs, even_pairs).is_zero_matrix
+        block_ranks.append([len(piv(sub(matrix, rows, rows))) for rows in (even_pairs, odd_pairs)])
+    result['parity'] = {'split_index': split_index, 'ambient_even': len(even), 'ambient_odd': len(odd), 'tangent_even': even_tangent, 'tangent_odd': odd_tangent, 'orbit_even': even_orbit, 'orbit_odd': odd_orbit, 'all_transverse_columns_even': True, 'adjacent_even_odd_ranks': block_ranks}
     assert Q.is_zero_matrix and (L * O).is_zero_matrix
     assert all((0 <= j < S.shape[1] for j in family_columns))
     S = cols(S, family_columns)
