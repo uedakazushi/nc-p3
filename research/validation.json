@@ -1,28 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1782,
+  "mathematical_version": 1783,
   "organization_revision": 6,
-  "scope": "相異なる十三AS成分を認証済み。65次元成分C65の一般最小周期は2、一般射影安定群はC2と確定。零補正点はGIT安定かつ滑らかで、全安定群C8、全graded四類。全一移動の局所横断は四次元と二次元の二枝で、一次元で交わる。正の全台重みと飽和強エタール切片により全局所根を尽くした。全成分被覆、C65の全AS閉点・全同型・全交叉は未決。",
+  "scope": "相異なる十三AS成分を保持。C65の一般周期2・一般射影群C2と全局所周期1二枝は確定。新たに固定as4巡回三次縮約Hの各符号の全indexed像が、滑らかな点で一意に決まる75次元AS成分に含まれ、像自体は63次元と証明。有限点対応の構造的次元下界と接上界の一致を用いる。Hの二符号同士、および既知Walsh75成分との同一性は未決なので成分数を増やさない。全被覆と各成分全AS点の分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "1eeb20b90c12d2d4470aab6752e4a0974ad89e84",
+  "source_baseline": "16348bcac9661f161eaf0c2f6c45ed9e53395369",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/zero_witness_local_period.tex:prop:zero-witness-stability",
-      "sections/zero_witness_local_period.tex:thm:thirteenth-generic-period-two"
+      "sections/hesse_image_component.tex:prop:finite-window-smooth-seventy-five",
+      "sections/hesse_image_component.tex:thm:hesse-graded-image-component"
     ],
-    "checked": "全台の厳密正平衡、有限対角対称性から全Gramスカラー、有限安定群と極分解・一様凸性から閉軌道を直接証明。全八根の同時横断指標と固定空間を求め、巡回有限拡大の飽和強エタール切片で近傍の全根を尽くす。二枝の次元と交叉、一般周期2、全局所安定群型を点検。",
-    "limits": "自己点検で独立監査・形式証明・新規性確認ではない。Luna標準定理は既存原稿と同じ入力で、今回Numdamアクセス403のため一次原典を再読していない。全次数ASは従来の基点と一般点原理を保持し、全閉点AS条件は未認証。大域全被覆・全成分分類は未完。"
+    "checked": "全四座標層で有限台を確認し、射影族の上半連続性で標数零の有限性へ移した。全AS辺の一点性とgraded表示から全四辺有限。対向階数12の下界で両対称を排除し、既存の局所次元下界76と接上界76を合わせて正則性を証明。源既約性で全像を一成分に含め、有限全gradedファイバーで像63次元を得た。",
+    "limits": "単独自己点検で独立監査・形式証明・新規性確認ではない。源の全次数ASと既約性、有限点評価定理は固定既存証明を採用。二つのH成分と既知Walsh成分との一致・不一致は未決で、成分数を増やさない。全対象の完全分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/zero_witness_graded_fiber.tex:thm:zero-witness-full-graded-fiber",
-      "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component",
-      "sections/global_component_coverage.tex:thm:thirteenth-two-step-local-reduction",
-      "sections/walsh_full_component.tex:existing finite-extension Luna slice use"
+      "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+      "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
+      "sections/all_as_semistability.tex:thm:all-as-semistable",
+      "sections/four_window.tex:thm:finite-projective-graded-fiber",
+      "pinned AS4 MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex:thm:moduli-primitive-cyclic-contraction"
     ],
-    "retained_not_reexecuted": "全2533既存結果を保持。基点全次数AS証明・点曲線全安定群・五次元滑らかさは既存認証を使用し、今回全再計算していない。固定as4のMODULI_COMPLETEだけを大域次手のため再読。",
+    "retained_not_reexecuted": "全2535既存結果を保持。今回有限点対応の次元定理の証明を参照したが、全直接依存の再監査は行っていない。対向テンソル切断の階数と反対座標積の次元を区別し、既存定理との見かけの食い違いは解消した。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -69,31 +70,36 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_zero_witness_period.py --input PATH (both signs)",
+      "command": "python computations/verify_external_finite_window.py --input PATH (both signs)",
       "result": "PASS",
-      "scope": "Q(i,sqrt2); top kernel, tangent66/orbit61/normal5, complete32-word support rank12 and strict balance minimum24/79. All8 fixed dimensions0,2,0,4,0,2,0,4; maximal fixed intersection1; full simultaneous character multiplicities."
+      "scope": "Mod97: complete four-stratum finite left-point support, adjacent6,6; opposite12; tangent upper76; orbit lower61. No reducedness or length asserted from these charts."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Paths, JSON, tasks and expanded TeX labels."
+      "scope": "Paths, JSON, tasks and expanded references."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry roles and bounds, result navigation; condensed redundant navigation text."
+      "scope": "Entry bounds and result navigation; duplicate summaries removed while retaining proofs."
     },
     {
       "command": "git diff --check",
       "result": "PASS",
       "scope": "Whitespace."
+    },
+    {
+      "command": "exact lift polynomial and selected residue checks",
+      "result": "PASS",
+      "scope": "Irreducible cubic; root residue0, derivative2, Hesse smooth-open residue35 and unequal coefficient residue19 mod97."
     }
   ],
   "tex": {
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Global coverage wrapper refreshed to input the current section directly:33pages. New stability and local period proofs on pages16–18 rendered and visually inspected; current plan5pages compiled. No overfull boxes. External references in the limited wrapper remain outside scope.",
+    "scope": "Current global coverage section35pages and current plan5pages compiled. New finite-window and H-image proof pages18–19 rendered and visually inspected, including continuation page20. No overfull boxes. External references in the restricted wrapper are outside scope.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
@@ -101,25 +107,24 @@
     "correction": "No TeX settings changed.",
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked.",
     "source_sha256": {
-      "research/plan_ja.tex": "cfa994613e6d0b4651d0b88b40b298ddf71fc9a9923c6b300c8abe386dd4a18f",
-      "sections/zero_witness_local_period.tex": "3c7dbe1abfd309e34b5f9953b81381791d3d7e73891a9bf2d2c8b5cbb05b99bd",
-      "sections/zero_witness_graded_fiber.tex": "a49469da8760ad4345ea3588433ff9304177a7e19149b38142498b9cdada6a8e",
-      "sections/two_step_smooth_component.tex": "37aaddeabcac83875c0675c48bc1b0a22cff2de7a3d238662a307060c3fa7efa",
-      "sections/global_component_coverage.tex": "bb5c53fb7b84f15874eabd624330dd2fd40d2ac164c1c7d210ebee860e088168"
+      "research/plan_ja.tex": "ec9cd22b456c83e892f72237bf86ad773f8fdc249e53e7ec46cdbb196ad043f6",
+      "sections/hesse_image_component.tex": "62187088aa777a57642c7bfd469152814c9492a0c00e83f1963e48151cb314b2",
+      "sections/global_component_coverage.tex": "c3af20a78aab6cd6c15b3626c5dacd66e8bee95c059d4279fc6b60c1a45998c1",
+      "research/notes/graded_image_fibers.tex": "0ee047cf6cd7b26afe4fd4aef9e56ba812706416042d2d8935efa8baccb05da2"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2535,
-    "current_description": "全2533既存結果を保持し、安定性と全局所周期・一般周期2の二結果を追加。一般周期未決という現行入口の記述を更新。"
+    "result_count": 2537,
+    "current_description": "全2535既存結果を保持し、有限窓75次元認証とH全像63次元・一意の75次元通過成分の二結果を追加。新成分と既知成分の区別は未認証のまま明記。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Version1781 target1eeb20b9 was synchronized atae605d72eca8ce9d8db238e09eb1de99d283f996 and exact README content read back. Current proof will be synchronized after target save.",
+    "shared_hub": "Version1782 target16348bca was synchronized at08d3edf0fcec18d2799f970df8f9a2f000f47a94 and exact README read back. Current H proof will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {

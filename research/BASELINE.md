@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v103
+# 依存・一次文献・証明位置 — 2026-12-09 / v104
 
 ## 共鳴二成分所属の構造的入力
 
@@ -142,6 +142,8 @@
 零補正類の全gradedファイバーは `sections/zero_witness_graded_fiber.tex`。新しい外部as4入力はない。既存の公開点曲線式からHilbert–Burch表示、飽和素性、全境界の滑らかさ、内在点からの楕円二重被覆と全射影自己同型上界8を内部で証明した。全AS辺の一点性と有限四窓原理を接続し、全安定群C8・移動作用D→D^5・全graded四類を得る。再現は `python computations/verify_zero_witness_curve.py` で、全非零lambdaの多項式恒等式を確認する。有限候補列挙で上界を推定せず、全次数AS性もこの曲線計算からは推定しない。
 
 一般周期の再現は `verify_external_zero_witness_period.py --input PATH`。同じ固定六関係と、正符号では既定の `stabilizer_diagonal=[1,(1+I)/sqrt(2),-I,I]`、負符号ではその共役を使う。全最高核の非零台32・12重み・正平衡の最小24/79と、正規化した全八一移動の横断固定次元をQ(i,sqrt2)上で両符号確認した。本文の極分解の直接証明で閉軌道性を得た後、既存と同じLuna1973の強エタール切片定理を用いて全局所枝を尽くす。今回Numdam一次PDFへの接続は403で再読不能だったので、一次資料の新規再確認とは記録しない。先行研究の定理自体を新結果とはせず、今回のC65に対する具体的な全作用と周期の決定を分ける。MODULI_COMPLETEの固定blob3047ecc372e8478dedafa8763ca5a1079559f968を限定再読し、次の大域比較の七担体を確認した。
+
+巡回三次縮約Hの全像への直接入力は固定 `MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex`（blob8084727f61431a7f4c64b62becffb804439ae340、全文）と `code/verify_moduli_primitive_cyclic_contraction.py`（blobbc00a1a41b0dcf7b19eef6af0b16606243a10bf5、1–140行）である。前者のOreによる全次数AS、源既約18次元・通常商3次元・有限同型係数を採用。後者tangent()のP3、Q81、i22/75、三外側振幅1,2,3から外部で作った256剰余係数を `verify_external_finite_window.py --input PATH` のprime97とtensorに渡す。係数体はQ(i,theta)、3theta^3+26theta-3=0の指定素点。公開検証器は四層の有限台・二隣接階数・対向階数・接と軌道だけを再生成し、私有係数表・テンソルを保存しない。有限台を被約20点とは呼ばず、全次数ASをこの計算からは推定しない。有限窓の既存次元下界は主原稿のfinite_four_slot_evaluations節から採用し、今回その全依存を再監査したものではない。MODULI_QUARTER_LARGE_BASESは同固定blobの1–120行を次の系統比較用に再読した。
 
 ## 交互移動によるCN表示と四母数AS族
 
