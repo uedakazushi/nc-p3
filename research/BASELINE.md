@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v109
+# 依存・一次文献・証明位置 — 2026-12-09 / v110
 
 ## 共鳴二成分所属の構造的入力
 
@@ -170,6 +170,8 @@ Iの有理接点と付値障害の直接入力は固定 `MODULI_QUARTER_LARGE_BA
 Iの全gradedファイバー一類には、既存four_windowの全根模型と、固定MODULI_QUARTER_FIRST_COMPONENT.tex（blob2e9f0598c628789e8c541011e2eb2059bb8fab07、1–65行を再確認）の一般全自己同型Gm、および前記TEN_WEIGHT_TENSOR_ORBITSとTEN_WEIGHT_ALL_FROBENIUSのs1全群Gmを採用。群の濃度による推移性は本repoで証明する。通常源の成分が異なることをそのままtarget成分へ移さず、構成可能な63次元像閉包の相違だけを証明した。
 
 `verify_external_center_tangent.py --input PATH` の入力は有理I点をi22/75、prime97へ還元した256係数。二隣接Schurの全接空間76と軌道61から15補空間方向を選び、四位置の全次数1–5商の一次平坦性と896×140中心行列の核から余核への微分を計算する。両符号で中心5、微分階数0を得る。これは有限体上の探索証明書で、零の標数零持上げ・高次中心持上げ・Walsh所属・全次数AS認証には使わない。源の係数表を保存しない。
+
+Iの全形式中心持上げは新しい外部分類を入力しない。`prop:euler-central-open-criterion` は既存Euler持上げ、Artin基底上の全次数平坦性、中心自由性からの左右Koszul完全性を一般の成分へ整理したもの。`thm:i-component-central-open` の固定入力は前記Q(i)有理接点だけである。`verify_external_center_open.py --input PATH --prime 97 --i-residue 22` が正確な五中心の単元分母還元、四中心商の全位置・次数16、導分四系の全階数189、零中心ファイバーT4、非零ファイバー核4/trace64、平面四次切断の五値と全層滑らかさを確認する。既存AS Hilbert下界と中心自由性が非零因子を保証し、導分上界140を内135+Euler5の下界と合わせて全導分を決定する。Euler命題で全次数持上げが従う。中心・可除次数の証明はquartic_center_orderの同じ有限条件を再確認して適用。負符号は係数共役。単独自己点検であり独立監査・新規性確定・Walsh所属の証明ではない。
 
 ## 交互移動によるCN表示と四母数AS族
 

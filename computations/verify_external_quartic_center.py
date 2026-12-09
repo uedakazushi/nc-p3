@@ -23,7 +23,7 @@ import numpy as np
 import sympy as sp
 
 
-def graded_exact_certificate(data):
+def graded_exact_certificate(data, return_model=False):
     field=sp.QQ_I
     tensor=[sp.sympify(v)for v in data['tensor']]
     assert len(tensor)==256
@@ -77,12 +77,18 @@ def graded_exact_certificate(data):
         right.extend(matrix([[v[0]for v in image(w+(a,)).to_list()]for w in basis[4]]).transpose().to_list())
         left.extend(matrix([[v[0]for v in image((a,)+w).to_list()]for w in basis[4]]).transpose().to_list())
     right,left=matrix(right),matrix(left);assert right.shape==left.shape==(224,35)
-    kernels=[]
+    kernels=[];vectors=[]
     for scalar in (sp.S.One,sp.I,-sp.S.One,-sp.I):
         equations=right-left*field.from_sympy(scalar)
         kernel=equations.nullspace()
         assert (equations*kernel.transpose()).is_zero_matrix
         kernels.append({'scalar':str(scalar),'dimension':kernel.shape[0]})
+        for row in kernel.to_Matrix().tolist():
+            first=next(v for v in row if v)
+            vectors.append((scalar,[sp.cancel(v/first)for v in row]))
+    if return_model:
+        # Internal exact data for further certificates; never print private rows.
+        return relations,basis[4],vectors
     return {'coefficient_field':'Q(i)','rotation_scalar':str(phase),
             'path_dimensions_degrees_one_through_five':dimensions,
             'fourier_system_shape':[224,35],'skew_center_dimensions':kernels,

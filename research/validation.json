@@ -1,29 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1788,
+  "mathematical_version": 1789,
   "organization_revision": 6,
-  "scope": "相異なる十三AS成分を保持。HはWalsh75、Cは反転74、Wは中央67へ全像包含済み。Iの各63次元全像を含む75次元成分とWalshとの同定は未決。Iの有理接点と一般点では全gradedファイバーが一類で、I両符号の像閉包は互いにもH各符号の像閉包とも異なる。これは75次元成分の相違を意味しない。非退化正親対の全域で巡回縮約欠陥が単射となる普遍恒等式を証明。I接点の五中心一次持上げ障害はmod97で零だが、標数零・高次・成分所属は未確定。全被覆と完全分類は未完。",
+  "scope": "相異なる十三AS成分を保持。HはWalsh75、Cは反転74、Wは中央67へ全像包含済み。Iの各63次元全像を含む75次元成分は未同定だが、有理接点で五中心の全次数形式持上げを証明し、単一の中心自由AS開集合を構成した。一般の全中心は正規な四次超曲面、各隅の可除次数は4で、成分閉包の全AS点はs32を満たす。Iの一般全gradedファイバーは一類、両符号の63次元像閉包は相互にもH像とも異なる。これらは75次元成分の分離ではない。全被覆と完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "7d57beab20dd5c8b93a8ed2f5e7be81a706f4fc5",
+  "source_baseline": "fd0c1898d5b5ef7a3e90b11b8bcd2d0fad3cd954",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/four_window.tex:cor:scalar-aut-unique-graded-fiber",
-      "sections/hesse_image_component.tex:prop:positive-parent-excludes-cyclic-contraction",
-      "sections/hesse_image_component.tex:cor:i-unique-graded-fiber"
+      "sections/quartic_euler_lifting.tex:prop:euler-central-open-criterion",
+      "sections/hesse_image_component.tex:thm:i-component-central-open"
     ],
-    "checked": "正親対の普遍Pfaffian二式と四行小行列式から全域の縮約単射性を証明。全根模型の有限軌道計数でスカラー自己同型の場合の全ファイバー一類を証明し、Iの有理点・一般点へ適用。構成可能稠密像の交叉を用いて63次元像閉包だけを分離。中心一次障害零は有限体結果として限定。",
-    "limits": "単独自己点検。固定源の全自己同型・AS・既約性を採用。標数零の中心持上げ、高次条件、I/Walshの75次元成分同定、全分類は未完。"
+    "checked": "正確な五中心の単元還元と中心商有限性から中心自由性を証明。全導分のFourier四系の上界を内導分+Eulerの下界と一致させ、全形式次数の持上げと単一AS開を得た。中心全体の飽和性、平面切断と正則trace、射影加群階数整除性、全AS点へのPI特殊化を点検。",
+    "limits": "単独自己点検。固定源の有理接点の全次数ASを採用。I/Walsh成分の同定、全被覆、完全分類、独立監査・新規性確認は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/four_window.tex:thm:finite-projective-graded-fiber and cor:finite-fiber-twisted-conjugacy",
-      "pinned MODULI_QUARTER_FIRST_COMPONENT.tex:generic full automorphism group",
-      "pinned TEN_WEIGHT_TENSOR_ORBITS and TEN_WEIGHT_ALL_FROBENIUS:s1 full group",
-      "universal cyclic and four apolar linear relations"
+      "I rational anchor and its pinned all-degree AS certificate",
+      "sections/quartic_euler_lifting.tex:prop:euler-central-lifting",
+      "sections/unrestricted_doublet_deformations.tex:Artin-flatness paragraph",
+      "sections/klein_doublet_boundary.tex:thm:klein-rational-period-four",
+      "sections/quartic_center_order.tex:full center and division-corner arguments"
     ],
-    "retained_not_reexecuted": "全2544既存結果を保持。既存全根定理と外部被覆・ASの全再監査はしていない。",
+    "retained_not_reexecuted": "全2547既存結果を保持。全原稿・全計算・外部分類の一括再監査はしていない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,14 +70,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_parent_contraction_obstruction.py",
+      "command": "python computations/verify_external_center_open.py --input PATH --prime 97 --i-residue 22",
       "result": "PASS",
-      "scope": "Both signs, universal60-to20 cyclic parent kernel and three full polynomial identities."
+      "scope": "Exact Q(i) centers, all unit denominators, full four-position central quotient through16, all504x224 derivation blocks rank189, center fiber/trace, smooth plane quartic on every chart. Negative sign by coefficient conjugation."
     },
     {
-      "command": "python computations/verify_external_center_tangent.py --input PATH",
+      "command": "python computations/verify_external_quartic_center.py --graded-exact --input PATH",
       "result": "PASS",
-      "scope": "Both signed rational I points mod97, full15 transverse directions, all first-order path quotients through degree5, center5 and lifting rank0. No characteristic-zero vanishing conclusion."
+      "scope": "Regression after adding internal exact model access: negative I anchor, dimensions(2,0,2,1); positive exact center recomputed in the full new certificate."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -87,7 +87,7 @@
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry limits, result references and navigation."
+      "scope": "Bounded entries, retained result IDs, references and navigation."
     },
     {
       "command": "git diff --check",
@@ -99,32 +99,29 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Global coverage scope40pages, four-window scope9pages and plan5pages compiled. New parent obstruction and I-fiber separation on global page23, and scalar-aut unique-fiber criterion on four-window page8 rendered and visually inspected. No remaining overfull boxes. Cross-scope references are not a whole-manuscript check.",
+    "scope": "Euler-lifting and H/I component scope10pages, plan5pages. New criterion on page1 and I central-open/full-center proof on pages7–8 rendered and visually inspected. No overfull boxes.",
     "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex",
-      "source /workspace/nc-p3-tools/activate.sh && latexmk build/four-window-scope.tex",
-      "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex"
+      "source /workspace/nc-p3-tools/activate.sh && latexmk build/center-open-scope.tex research/plan_ja.tex"
     ],
-    "correction": "No TeX settings changed.",
-    "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked.",
+    "limitations": "Cross-scope references remain unresolved in the wrapper; expanded source labels passed. Full manuscript and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "research/plan_ja.tex": "e3109ba083b775d7e5a97dd8c11e61e43b2911014c0c7b053e427696e32a1f71",
-      "sections/hesse_image_component.tex": "5c99ff3b79aa9e833f17a93609729c8d8466e4b9d55ffcb67e17b9805dc4e3dd",
-      "sections/four_window.tex": "3084cbd566fc82f860fdb187870eb7fc5700918160350a9a6878a9eb6fd42f51"
+      "research/plan_ja.tex": "03ad43164a11c17f5ce3540dce5c5346f0beb220c6a4e049957d3c38fd6eaca9",
+      "sections/hesse_image_component.tex": "b8fac758a504836bff17f6ea14c1959a8a088dc9fec8a8f32ec686b6b399fdab",
+      "sections/quartic_euler_lifting.tex": "c4d256b3651c01234b2c5e14b2d31e848f9aff4ae8f10ef00c126d61bb56cc6d"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2547,
-    "current_description": "全2544結果を保持し、スカラー自己同型の全ファイバー一類・正親対縮約障害・Iの一意ファイバーと像閉包分離を追加。"
+    "result_count": 2549,
+    "current_description": "全2547結果を保持し、一般Euler-AS開判定とI成分の中心自由AS開・全中心・PI特殊化を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target7d57beab was synchronized in shared hub91c5f06185a7ae2018814238058c0a5fe87a3da9 v1.143 and fully read back. Current results will be synchronized after target save.",
+    "shared_hub": "Previous targetfd0c1898 was synchronized in shared hub0cfd4ff4cd9e4b3f8b4da8339e294b16183997ba v1.144 and fully read back. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
