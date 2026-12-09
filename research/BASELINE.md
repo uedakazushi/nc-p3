@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v151
+# 依存・一次文献・証明位置 — 2026-12-09 / v152
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1347,3 +1347,29 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 次のRP2基準点(k,A,c)=(1,5/2,6)も、上記固定RP2から六関係を再構成して全480交叉を確認した。全隣接6、反対16、97でSchur180・軌道61である。接次元上界76から所属や局所次元を推定しない。一般族の周期根、c=0の特殊AS点、DS2境界が具体的な次の入力である。私有JSONや基底係数の作業生成物は本repoに残さず、固定出典・回収手順・汎用検証器を保存する。
 
 続く三重符号終端の入口も固定refで確認済み：MODULI_TRIPLE_SIGNED_FINITE（91ae04c24abfa25d49c12e1583dbf53b55e631c0、全文）、SEMISIMPLE_DIRECT337_NEGATIVE_HYPERPLANE_COMPLETE（099ee2c7babb2f89787f903700bb7ffcc6c600ad、全文）、SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE（17674d607642219cd4d855ee8177c776f52bc7d2、全文）。これらの全源をindexed成分へ接続したとはしない。GitHubのcontentsディレクトリ一覧が先頭1000件で止まるため、そこにないファイルは検索でpathを確認して固定commitで読む。
+
+## 分離交換作用素とスカラー負型の層の一括還元
+
+固定as4は57f6b7e615d4b97135d688f11752f98841d9eb6f。以下はresearch/proofs/下の.texを全文確認した。非公開係数表・証明本文は転記せず、源の全回収・全AS性は外部入力として採用し、独立全監査と区別する。
+
+| ファイル | blob | 採用範囲 |
+|---|---|---|
+| SCALAR_MINUS_THREE_COMPLETE | 2e17c6f0d118541bd68df0662820e5d10dbd3f64 | 四内在型の全一覧。反転偶三型の細分を新たな入力にせず、既証の全m=0包含で一括処理 |
+| SCALAR_MINUS_THREE_MIXED | cf46b95ef12fc00bab32ff4c6f3a84d18e70a7cd | 非零奇部分の唯一量子星型への全回収、Jordan型の尽くし。符号twistによる多項式類への同定は本稿 |
+| SCALAR_MINUS_TWO_RANK_FOUR_MIXED | 885614cff1d0c92c7077787b6584b189f1567efb | Jordan22全排除と半単純22の全分離交換表示、例外の全冪零型。新しい量子平坦変形を全域へ適用 |
+| SCALAR_MINUS_TWO_MIXED_COMPLETE | 32071c76da8bfb24fca95131448ec338e3159960 | 非零反転奇部分・二交換子の全五型と残る三型の位置 |
+| SCALAR_MINUS_TWO_MIXED_STAR_ZERO_SQUARE | 5c29cffae453b27c630a2194ccadec9ee5a7e4bc | 全D+LDLᵗ=0とdet(I+L)≠0、全次数AS、最高ブロック。共鳴因子と全域CY twistを新たに証明 |
+| SCALAR_MINUS_TWO_MIXED_STAR_DEFORMATION | 5db2446daec67553f5105ecc0e0cecfea8513212 | 共通一点因子の唯一例とPBW。上記零自乗層のD=B=0に含まれる |
+| SCALAR_MINUS_TWO_MIXED_STAR_NONZERO_SQUARE | 2cc5f14e2717fea53f20428866a3d95e9bd38391 | 次手。全10方向ブロック、水平rank2全AS、rank3の階数一帰着。rank3のAS性は次行を別入力とする |
+| SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC | 79180f865806ce91fcc5e144dc94b7cb59ac66bc | 次手。h≠0,detA2=h²の全AS域、全局所化係数上の有限Koszul filtration。indexed所属は未決 |
+| SCALAR_MINUS_TWO_NILPOTENT_TRANSVERSE_SQUARE | 48e8fe937314a42316ba9d8f42d6ae2db9b28b2d | 次手。全γ(ac-b²)≠0、双対の二正規二次式からの全AS証明と全群。indexed所属は未決 |
+
+verify_separated_plane_exchange.pyは外部表を使わず、任意の二行列X,Yとqの九独立係数で全四重なりを再生成する。混合規則はqI+X⊗Y、内部は可換。Yを三角化してMd=qI+dX,Mf=qI+fX、δ(u)=e(Xu)w0を得る。全次数AS性は二回の可逆Ore拡大定理を使い、有限次数の計算だけから推定しない。X+s diag(1,-1),Y+s diag(1,-1)の判別式は先頭4s²で、交換行列式の非消滅開は特殊点を含む。全係数環でPBW自由なので、実際の平坦AS族の一般点が量子となる。元の源の中山を変形中に固定する必要はない。
+
+零自乗層ではLの特性式z(z²+d)から、対称補正の全作用素の固有値1,1,1,1+d,1-d,1-dを得る。d=0は冪零性で処理し、AS域d≠−1では非零補正がd=1の二固有平方方向だけとなる。D=0ではvの符号対合、d=1では固有基底(v,x,y,z)で重み(0,1,3,2)の四乗根自己同型を使う。最高指標は双方−1、四乗は恒等で、通常twist後の中山は恒等となる。非零補正だけを一般点として特別扱いせず、全D=0・追加平方・水平係数を含む。
+
+支持検算は、原典の反転奇部分と対称ブロックから全語の和集合を外部入力する。D=0の64語ではtwist_exponents=[2,0,0,0]、共鳴36語では[0,1,3,2]。verify_external_eighth_images.pyのsupport_twistモードへcyclotomic_order=4、nakayama_exponents=[2,2,2,2]、top_character_exponent=2、expected_nakayama_exponents=[0,0,0,0]を渡す。全係数の支持、両円分共役と全例外の零係数を包含する。支持和集合を作る際には、原典の対称ブロックSの曲率C_abcd=S_adbc−S_acbdと反転奇体積作用を用い、全256巡回式も記号的に確認した。全AS性は上記固定原典から別に採用している。
+
+RP2については指定した基準点で、位置2,3の単項基底変更の支持を全24²通り絞り、残る二支持の正負二回転式を可逆対角係数で飽和して解がないことを探索で確認した。任意基底による二周期化や所属の不存在を主張しない。c=0,k=−1/2の特殊AS点では単項二回転表示があり、反対rank8・Schur上界77である。この局所情報だけでは成分を識別できず、同じ探索を全被覆の必須経路としない。
+
+非零自乗の次手の基準点は、rank2でB=diag(1,1,0),m=(0,0,1),D=diag(2,3,0),α=5、rank3でB=I,m=(0,0,2),D=diag(0,3,3),α=3で、双方c=1。後者はA2=diag(1,4),detA2=h²を満たす。固定10方向ブロックをf,Q,k,eの16語ベクトルへ埋め、その列像から六関係を取り、全480交叉で一次元最高核を回収した。巡回不変も全256係数で確認。両点で97の隣接6,6・反対15、全Schur180・軌道61。これは接次元上界76であり、局所次元・滑らかさ・CP/Walsh所属を認証したものではない。

@@ -175,6 +175,64 @@ $M$ を $M_s=M+sD$ に変形し、$N_s=aI+bM_s$ とする。
 一方だけ非スカラーの場合も同じで、両者がスカラーなら初めから量子表示である。
 \end{proof}
 
+\begin{proposition}[二可換平面の分離交換作用素と量子成分]
+\label{prop:separated-plane-quantum-closure}
+$U,W$ を二次元空間、$q\in k$、$X\in\operatorname{End}(U)$、
+$Y\in\operatorname{End}(W)$ とし、$qI+X\otimes Y$ は可逆とする。
+二平面の内部を可換とし、異なる平面間の関係を
+\[
+                 wu=q\,uw+(Xu)(Yw)\qquad(u\in U,\ w\in W)
+\]
+で定める代数は、全許容値で標準14641型quadratic Koszul左右AS正則である。
+全indexed像は量子成分 $\mathcal L$ に含まれる。
+$q=0$、重複固有値、零作用素、一方または双方の冪零作用素も、表示した可逆条件の範囲で含む。
+\end{proposition}
+\begin{proof}
+$W$ の文字を $U$ の右へ動かし、各平面内も整列する。
+二種類の混合重なりを解くと、$wuu'$ は
+\[
+ q^2uu'w+q\bigl((Xu)u'+u(Xu')\bigr)(Yw)+(Xu)(Xu')(Y^2w),
+\]
+$ww'u$ は
+\[
+ q^2uww'+q(Xu)\bigl((Yw)w'+w(Yw')\bigr)+(X^2u)(Yw)(Yw')
+\]
+となる。それぞれ $u,u'$ または $w,w'$ の交換で不変である。
+整列系の全四重なりが尽くされ、二次PBW基底 $u_0^au_1^bw_0^cw_1^d$ を得る。
+降下には $u_0<u_1<w_0<w_1$ の次数辞書式順序を使い、固有値の仮定を使わない。
+従って任意の係数環上でも全次数自由であり、各体上でKoszul性と所要のHilbert級数を持つ。
+
+全次数AS性には反復Ore表示を与える。
+$Y$ を三角化し、$Yw_0=d w_0$, $Yw_1=e w_0+f w_1$ とする。
+$M_d=qI+dX$, $M_f=qI+fX$ は可換で、
+\[
+ \det(qI+X\otimes Y)=\det M_d\det M_f\ne0.
+\]
+従って最初の拡大は $B=\operatorname{Sym}(U)[w_0;M_d]$ である。
+$\sigma|_U=M_f$, $\sigma(w_0)=w_0$ とし、
+$\delta(u)=e(Xu)w_0$, $\delta(w_0)=0$ と置く。
+$M_d,M_f,X$ の可換性により $\sigma$ は $B$ の可逆自己同型であり、
+$\delta$ は $B$ の全関係を保つ $\sigma$-導分となる。
+例えば可換な $u,u'$ の関係への値は
+\[
+ e\bigl((Xu)M_du'+(M_fu)Xu'-(Xu')M_du-(M_fu')Xu\bigr)w_0=0;
+\]
+$w_0u-M_du\,w_0$ への値は $e(M_dX-XM_d)u\,w_0^2=0$ である。
+元の代数は $B[w_1;\sigma,\delta]$ なので、既存の可逆Ore拡大定理から左右AS次元4を得る。
+有限次数のPBW確認だけでAS性を結論してはいない。
+
+最後に、任意の固定基底で $D=\operatorname{diag}(1,-1)$ とし、
+$X_s=X+sD$, $Y_s=Y+sD$ と変形する。
+それぞれの特性多項式の判別式は $s$ に関して先頭係数4の二次式なので、
+一般点で両作用素は相異なる二固有値を持つ。
+交換作用素の行列式は $s=0$ で単元であるから、その非消滅開上で全てのファイバーが上のAS代数となる。
+PBW基底によりこの実族は平坦で、幾何学的一般点では両作用素を別々に対角化できる。
+その六関係は全交換係数が非零の量子多項式表示である。
+最高Koszul直線も正則に特殊化するので、元の全点は $\mathcal L$ の閉包に属する。
+\path{computations/verify_separated_plane_exchange.py} は九つの独立係数上の全四重なり、
+二つのOre行列の可換性と上の行列式因子分解を検算する。
+\end{proof}
+
 \begin{proposition}[二方向の平行移動による全係数Ore極限]
 \label{prop:two-sided-matrix-ore-contraction}
 任意の $\alpha,\beta,\kappa,\lambda\in k$、$F\in k[u,v]_2$ に対し、
