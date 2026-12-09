@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v149
+# 依存・一次文献・証明位置 — 2026-12-09 / v150
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1302,3 +1302,24 @@ TTEとTTFはdiag(1,1,-1,-1)による通常右twistと、本文の公開二方向
 DS-Aはa→a-b/(4l)の自己同型と公開の二可換行列M,N、qを比較する。列[4,8,9,12,13,14]で小行列式-(4l-1)^4(4l+1)^2/64、目標1。全分母はl,4l-1,4l+1のみ。M,Nは同じ冪零行列Jの一次式なので可換で、半単純化する実際の全次数平坦変形により量子成分へ入る。DS-Bはdiag(1,1,-I,I)で三変数可換環上の導分へ移る。列[1,2,3,9,13,14]、源i/8・移動後-1/8・目標1で、rは全域。D(b)=ib^2-4cd,D(c)=(4r-i)bc,D(d)=(-4r-i)bdを全六関係から確認した。
 
 この保存では二二・二一一全源の被覆を示した。各点を通る全成分、既知成分の全交叉、全AS対象の大域被覆は未決。長さ四一点型CF2/CF3（CY_ZERO_COMMUTATORS_CURVILINEAR_FOUR_COMPLETE、blobb03959f79a6b3a13ce6e952cdf8e4605e40137b5、1–110読取）は次の入力で、まだ成分所属の結論に用いない。外部全計算の一括再実行・独立監査・包括的新規性確認は未実施。
+
+## 最後の衝突型と通常CY像の全被覆
+
+固定as4 commitは57f6b7e615d4b97135d688f11752f98841d9eb6f。以下はresearch/proofs/下の.texであり、源の全係数・証明本文は転記しない。
+
+| ファイル | blob | 今回の確認範囲・使用箇所 |
+|---|---|---|
+| CY_ZERO_COMMUTATORS_CURVILINEAR_FOUR_COMPLETE | b03959f79a6b3a13ce6e952cdf8e4605e40137b5 | 全文。CF2/CF3六関係、CF14全次数Koszul filtrationとFrobenius、CF4/CF5全通常群 |
+| CY_ZERO_COMMUTATORS_CURVILINEAR_THREE_ONE_COMPLETE | 6654a321558279cbbc3432a7967622aacfc17732 | 全文。唯一CT2、CT18全次数AS、通常群がスカラーのみ |
+| MODULI_CY_COLLIDING_POINTS | caa26b6199c9dca46f0e9f0c2585bbf023c90540 | 全文再確認。V_hからCT2への明示的な正則衝突とSklyanin源閉包への包含を採用 |
+| CY_ZERO_COMMUTATORS_CI22_COMPLETE | 96ee3d2a177670cafc9b8b782a3968ddfae42fb4 | 全文再確認。七射影型の完全表と全許容域の尽くしを外部分類入力として採用 |
+| CY_ZERO_COMMUTATORS_DEGENERATE_CHART_SECOND_QUADRIC | 1d6fecfed71a49495b29a7e8c6f69bbf6243eb09 | 全文。退化接三平面から第二二次関係、全零交換子CY像がCI22である系を採用 |
+| MODULI_CY_FINITE_COMPLETE | 78c025e997f8cbee8fd1d1d7823918a6147f3c39 | 全文再確認。既存有限群部分の被覆と今回の七型の照合 |
+
+再現ではCF2/CF3の六関係を16語の行に取り、同固定源のQの対称行列Aでw=R^t A Rを外部生成する。公開verify_external_weighted_poisson.pyへのJSONはtensor256有理係数、weights=[0,1,2,3]、prime=97。第二表示だけquadrics=["a*d+b*c","2*b*d+c**2"]を加える。最小四次係数10/21,2、関係重量差1–5,1–4、全93x60 Jacobi/divergence行列階数46,43、第二のJacobian倍率−1/4、厳密対向階数14,8を確認する。二切断全Schur階数196,193、全軌道階数60,60は97上の良い小行列から標数零へ持ち上がる。CT2も同様に同源Qから作り、verify_external_finite_window.py --ranks-only --input PATHで6,6,8・Schur193・軌道61を確認する。有限点スキームの認証とはしない。
+
+新構造補題は、既存Pym形式量子化のHKR一次項と、Poisson方程式の斉次性を使う。実変形の形式像を最初のeの冪で割り、滑らかなPoisson点を通る唯一の成分を認識する。Jacobian鉛筆点はR22の17次元成分に属し接次元も17なので、第二表示の純平方所属を肯定的に証明する。第一は固定軌道の多項式極限と接次元60からE(3)となる。CTの閉包包含は上記固定源の明示式を採用し、その外部計算器全体の独立再実行とは記録しない。
+
+Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子化の一次交換子規約を用いる。今回PDF/HTMLの再取得はHTTP403で未了であり、新たな一次資料通読とは記録しない。六枝の既存証明の依存を保持し、特定量子化の解析収束を追加仮定しない。新規性の網羅確認、外部全分類の独立監査は未完。
+
+全零交換子CY像は九既知成分とCP、c=1,2,>=3の既存全域定理と合わせ全CY像は十一既知成分とCPへ還元した。CPは既知の75次元周囲成分であり、同次元のWalshとの同定だけが未定である。この被覆から、CY点を通る全成分や一般indexed対象を被覆したとはしない。

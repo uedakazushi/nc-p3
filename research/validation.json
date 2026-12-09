@@ -1,32 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1828,
+  "mathematical_version": 1829,
   "organization_revision": 6,
-  "scope": "十七既知AS成分と各周期1点、32/38終端還元を保持。新孤立三対一二成分では全AS点・全gradedファイバーまで決定済み。CY一交換子全域は九成分、零交換子四単純基点は七既知成分とP源CPで被覆済み。さらに基点長さ2+2の全族は反転・純平方・Ore、2+1+1の全族は反転・純平方・量子・S(2,3)で全許容値と全AS境界まで被覆した。二方向Ore平行移動と可換二行列の量子変形を構成した。長さ4一点の二表示、CP同定、残る終端、大域全被覆・各成分の全点分類は未完。",
+  "scope": "十七既知AS成分と各周期1点、32/38終端還元を保持。零交換子CY全域を九既知成分とCP、全通常CY像を十一既知成分とCPで被覆した。長さ四の二代表はE(3)と純平方N、三対一代表はNの滑らかな点で、通過成分は各一つ。三対一の全gradedファイバーも一類。滑らかなPoisson初項による成分認識を整備した。CPは射影75次元周囲成分であり、既知十七との比較で残るのはWalshとの一致。全CY像の被覆を全indexed対象の被覆や全点分類と混同しない。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v149",
+  "source_baseline": "research/BASELINE.md v150",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/ore_component_limits.tex:prop:commuting-matrix-quantum-closure",
-      "sections/ore_component_limits.tex:prop:two-sided-matrix-ore-contraction",
-      "sections/terminal_image_reductions.tex:thm:cy-colliding-two-two-double-simple-cover"
+      "sections/polynomial_window_poisson_components.tex:lem:smooth-poisson-leading-component",
+      "sections/terminal_image_reductions.tex:thm:cy-curvilinear-four-three-one-components",
+      "sections/terminal_image_reductions.tex:thm:cy-zero-full-component-cover",
+      "sections/terminal_image_reductions.tex:cor:all-cy-eleven-plus-p-cover"
     ],
-    "checked": "可換二行列の同時半単純化、二方向平行移動の全Ore族と全次数平坦性、二二型Cの全純平方比較・D極限、E/F全係数、二一一A/B/Pの肯定的包含と全表の尽くし。",
-    "limits": "単独自己点検。固定源の尽くし・全次数AS入力の独立監査ではない。長さ四一点型、CI22残部照合、P源CP、残る終端と大域全被覆は未完。"
+    "checked": "実CY弧とHKR一次項の形式比較、滑らかなPoisson方向からの枝認識、CF2/CF3の全重み収縮と次元上下界、CT2の既存Sklyanin衝突・全gradedファイバー、零交換子七射影型と全c別被覆の論理的接合。",
+    "limits": "単独自己点検。固定源の全排除・AS計算器の独立全監査ではない。Pym形式量子化とHKR一次項は既存量子化入力を使用し、一次PDFの今回の再取得はHTTP403で未了。CP=Walsh、大域全被覆、各成分の全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned TT full source proof, DT all parameter AS and DS theorem/table, existing complete CI22 inventory and finite-group source closures",
-      "Existing pure-square T=0 global component, all bisymmetric AS closure, matrix Ore and full quadratic-derivation component"
+      "Pinned full CF and CT source proofs, full CI22 inventory and zero-CY exclusion, explicit CT Sklyanin collision",
+      "Existing Pym formal quantization/HKR tangent normalization, six polynomial components and all-degree weighted contraction",
+      "Existing all c=1,2,>=3 CY source component covers and full finite-stabilizer graded-fiber theorem"
     ],
-    "retained_not_reexecuted": "全2651結果と再現資産を保持。今回三結果と直接依存を検証。",
+    "retained_not_reexecuted": "全2654結果と再現資産を保持。今回四結果と直接依存を検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/CY_ZERO_COMMUTATORS_CURVILINEAR_TWO_TWO_COMPLETE.tex",
-      "blob": "a8556940e798d10cd43c78543716ae808114b19d",
-      "scope": "Full theorem and proof, all parameter AS and C→D degeneration; other direct scopes in BASELINE."
+      "path": "research/proofs/CY_ZERO_COMMUTATORS_CURVILINEAR_FOUR_COMPLETE.tex",
+      "blob": "b03959f79a6b3a13ce6e952cdf8e4605e40137b5",
+      "scope": "Full theorem/proof read. CF14 filtration and full automorphism groups adopted. Other direct complete scopes in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -66,24 +68,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_two_sided_ore_contraction.py",
+      "command": "python computations/verify_external_weighted_poisson.py PATH",
       "result": "PASS",
-      "scope": "Full8parameter rational field, four complete PBW ambiguities, six generic basis changes, coefficient regularity and entire e=0 specialization."
+      "scope": "Both rational CF tensors; all256 polynomial leading identities, all6 relation excesses, Jacobi/divergence and whole93x60 tangent ranks46/43; CF3 Jacobian pencil factor -1/4; good97 fullSchur ranks196/193 and orbit60; exact opposite ranks14/8."
     },
     {
-      "command": "python computations/verify_external_pure_square_trace.py PATH",
+      "command": "python computations/verify_external_finite_window.py --ranks-only --input PATH",
       "result": "PASS",
-      "scope": "TTC all256coefficients, parameter equations, all source-domain denominators and normalization units."
-    },
-    {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH",
-      "result": "PASS",
-      "scope": "TTE,TTF,DSA,DSB full parameter relation planes and automorphisms. Chart determinants and units recorded in proof and BASELINE."
-    },
-    {
-      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
-      "result": "PASS",
-      "scope": "TTA,TTB,DSP all256identities and all cyclotomic conjugates; rank6,6,8."
+      "scope": "CT2 good97 ranks6,6,8, fullSchur193 and orbit61; no finite-point assertion."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -95,9 +87,9 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped Ore contraction and CY collision comparisons: 53 pages; plan: 5 pages. New proof pages 3,4,50,51 visually inspected. No overfull/underfull boxes. Expanded source labels checked; references outside wrapper remain unresolved.",
+    "scope": "Scoped polynomial Poisson criterion and complete CY image cover:49 pages; plan:5 pages. New proof pages5,46,47 visually inspected. No overfull/underfull boxes. Expanded source labels passed; external wrapper references unresolved.",
     "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-collision-scope.tex",
+      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-full-cover-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked."
@@ -105,15 +97,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2654,
-    "current_description": "全2651結果を保持。可換行列量子包含、二方向Ore平行移動、二二・二一一全源被覆の三結果を追加。"
+    "result_count": 2658,
+    "current_description": "全2654結果を保持。滑らかなPoisson初項、最後の三衝突型、零交換子全被覆、全CY像被覆の四結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target6923bec5789d synchronized in hub1ea22a376587 v1.190; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous targetb43bd91b8485 synchronized in huba304c24b1446 v1.191; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

@@ -2755,6 +2755,116 @@ $\mathcal B_r$ には $H=\operatorname{diag}(1,1,-i,i)$ を用いる。
 各包含は関係または最高テンソルの正則な族から得た閉成分への包含なので、各通常源の全AS境界にも延びる。
 \end{proof}
 
+\subsection{長さ四・三対一衝突とCY全域の被覆}
+\begin{theorem}[最後の三衝突代表の一意な成分]
+\label{thm:cy-curvilinear-four-three-one-components}
+固定as4の(CF2),(CF3),(CT2)の三つのCY表示のindexed像は、それぞれ
+$E(3),\mathcal N,\mathcal N$ の滑らかな点であり、各点を通る周囲既約成分はその一つだけである。
+三つのindexed類は相異なり、最小周期は全て1である。
+(CT2)の全gradedファイバーは、その通常表示の一同型類だけからなる。
+各源の全標準AS境界も、対応する成分に含まれる。
+\end{theorem}
+\begin{proof}[長さ四の二表示]
+全次数AS性には固定\path{CY_ZERO_COMMUTATORS_CURVILINEAR_FOUR_COMPLETE.tex}の
+有限Frobenius対合と(CF14)のKoszul filtrationを使う。
+両表示の六関係を列 $(ab,ac,ad,bc,bd,cd)$ で規格化すると、重み $(0,1,2,3)$ に関して
+各最小項は対応する交換子となる。
+残余項の重量差は第一で $1,2,3,4,5$、第二で $1,2,3,4$ である。
+最高テンソルの最低項は交代体積のそれぞれ $10/21,2$ 倍となる。
+従って補題\ref{lem:weighted-commutator-contraction}により、
+全次数平坦な固定軌道から多項式環への収縮が存在する。
+
+外部係数を公開\path{verify_external_weighted_poisson.py}へ与えると、
+これらの全恒等式、全256最高係数、反巡回性を $\mathbb Q$ 上で検査できる。
+さらに素数97で全二切断Schur微分 $L$ と全四位置軌道微分 $O$ を作ると
+\[
+\begin{array}{c|cc|c}
+ &\operatorname{rk}L&\operatorname{rk}O&\text{標数零の対向階数}\\\hline
+ \mathrm{CF2}&196&60&14\\
+ \mathrm{CF3}&193&60&8
+\end{array}
+\]
+を得る。分母と二隣接六次小行列は97で単元であるから、これらは標数零の階数下界である。
+(CF4)の加法群と三つの矢スカラーから両軌道のアフィン次元は高々60なので、正確に60である。
+第一点では局所次元が軌道次元60以上、接次元が60以下となり、周囲は滑らかである。
+多項式点を通る六成分のうちアフィン次元60なのは $E(3)$ だけなので、第一の所属が従う。
+
+第二点の実収縮の一次括弧を $\pi$ とする。
+\[
+ F=ad+bc,\qquad G=2bd+c^2,\qquad
+ \{f,g\}_{\pi}=-\frac14\det\frac{\partial(f,g,F,G)}{\partial(a,b,c,d)}
+\]
+が全六括弧で成立する。このJacobian鉛筆は $R(2,2)$ の17次元Poisson成分に属する。
+全六括弧に独立な二次式を置いた60変数で、全divergence式と全Jacobi式を微分する。
+零でない係数式を全て並べた $93\times60$ 行列の有理数体上の階数は43である。
+よって接次元は17であり、既存成分の次元17との一致からこのPoisson点は滑らかである。
+同検証器はJacobian鉛筆との一致と全行列階数を確認する。
+補題\ref{lem:smooth-poisson-leading-component}より第二点は $\mathcal N$ に属する。
+この成分のアフィン次元63と上記接次元上界63が一致するので、第二点も周囲で滑らかである。
+単なる一次括弧の類似や接次元だけで所属を推論したのではない。
+\end{proof}
+\begin{proof}[三対一型と全gradedファイバー]
+固定\path{MODULI_CY_COLLIDING_POINTS.tex}の最終衝突は、
+$\mathcal V_h$ の $h=1/t$ と $k^2=-1+t/16$ を用い、可逆基底変更後の対称・混合ブロックが
+原点で正則となって(CT2)へ一致することを示す。
+同源はSklyanin源 $\mathcal S$ の閉包に属するから、
+定理\ref{thm:cy-sklyanin-source-image}により(CT2)は $\mathcal N$ に入る。
+ここでは固定出典の明示的な閉包包含を採用し、源の成分数を移していない。
+全次数AS性は固定三対一分類の(CT18)のKoszul filtrationとFrobenius対合による。
+その有理最高テンソルに対し、97上の同じ全行列は
+$\operatorname{rk}L=193,\operatorname{rk}O=61$ となる。
+前段と同じ次元比較から周囲で滑らか、通過成分は $\mathcal N$ のみである。
+四位置の射影安定群は零次元であり、標数零では有限である。
+固定の全群定理は通常自己同型群を $k^\times$ とするので、
+系\ref{cor:scalar-aut-unique-graded-fiber}が全gradedファイバーの一意性を与える。
+
+第一と第二は対向階数14と8で区別され、第三はアフィン軌道次元61により他の60次元軌道と区別される。
+通常表示から最小周期1が従う。
+各通常軌道閉包の標準AS境界には最高核直線の正則射と成分の閉性を適用する。
+境界を通る他成分までこの議論で排除したとはしない。
+\end{proof}
+
+\begin{theorem}[零交換子CY全域の九既知成分とP源への還元]
+\label{thm:cy-zero-full-component-cover}
+通常CY表示で $c(A)=0$ となる全標準AS対象のindexed像は
+\[
+ \mathcal L\cup\mathcal Q\cup\mathcal N\cup S(2,3)\cup E(3)\cup\mathcal B
+ \cup\mathcal I_{\rm sp}\cup\mathcal I_{3,1}^+\cup\mathcal I_{3,1}^-\cup\mathcal C_P
+\]
+に含まれる。全許容母数と各源の全標準AS境界を含む。
+\end{theorem}
+\begin{proof}
+固定\path{cor:cy-zero-commutators-complete}は対称射影像の次数6,8を排除し、
+全対象をCI22の七射影型に帰着する。固定CI22分類の全係数域を入力として採用する。
+型 $D$ の二族は定理\ref{thm:cy-zero-four-reversible-sources}で $\mathcal B$、型 $L$ は空である。
+型 $4,31$ は前定理、$22,211$ は定理\ref{thm:cy-colliding-two-two-double-simple-cover}、
+$1111$ は系\ref{cor:cy-zero-four-point-remainder}で尽くされる。
+これら七行の合併が表示した和である。
+最高核直線の正則射を用いた既証の閉包包含も保持する。
+\end{proof}
+
+\begin{corollary}[全CY像の十一既知成分と一つの未同定成分による被覆]
+\label{cor:all-cy-eleven-plus-p-cover}
+全標準quadratic Koszul左右AS正則通常CY代数のindexed像は
+\[
+ \mathcal L\cup\mathcal Q\cup\mathcal N\cup\mathcal P\cup S(2,3)\cup E(3)
+ \cup\mathcal B\cup\mathcal W\cup\mathcal I_{\rm sp}
+ \cup\mathcal I_{3,1}^+\cup\mathcal I_{3,1}^-\cup\mathcal C_P
+\]
+で被覆される。最初の十一成分は既知で相異なる。
+$\mathcal C_P$ は既存の射影75次元周囲AS成分であり、既知十七成分のうち同次元なのは
+$\mathcal W$ だけだから、残る同定は $\mathcal C_P=\mathcal W$ か否かである。
+\end{corollary}
+\begin{proof}
+$c=0$ は前定理、$c=1$ は定理\ref{thm:cy-one-commutator-full-component-cover}、
+$c=2$ は定理\ref{thm:cy-two-commutator-image}、$c\ge3$ は
+定理\ref{thm:cy-at-least-three-component-cover}である。
+$\mathcal C_P$ の周囲成分性と次元は定理\ref{thm:cy-zero-p-unique-component}で証明済みである。
+\end{proof}
+この被覆は通常CY表示を持つ点に関するものであり、全通常graded像、
+全indexed AS成分、各点の成分所属の必要十分条件や全交叉を尽くしたとはしない。
+とりわけ、CY像と交わる別成分の存在を像の被覆だけで排除しない。
+
 \begin{corollary}[有限射影群CY全域の六通過成分への還元]
 \label{cor:cy-finite-eleven-source-cover}
 通常表示がCYで、その射影graded自己同型群が有限な全標準AS対象のindexed像は
