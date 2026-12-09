@@ -13,6 +13,10 @@ using `minor_columns` as an exact row-space chart, and its ordinary right
 twist R(1 tensor G^-1)^t. By default the result must be symmetric; optional
 `target_relations` and `target_minor_columns` request exact row-space equality
 with a specified target. Printed determinants specify all chart restrictions.
+Optional `central_index`, `quotient_rows` and `quotient_columns` additionally
+certify a central generator and a rank-three symmetric ternary quotient.
+This linear certificate does not by itself prove that the central element
+is regular or that the quotient is AS regular.
 """
 import argparse
 import json
@@ -119,9 +123,27 @@ def twist_certificate(path):
         contains(moved, target, data['target_minor_columns'])
         contains(target, moved, data['moved_minor_columns'])
         conclusion = 'Exact target relation space'
-    else:
+    elif 'central_index' not in data:
         assert all(sp.cancel(v) == 0 for v in symmetry_matrix(moved)*sp.Matrix(list(sp.eye(4))))
         conclusion = 'All relations symmetric'
+    else:
+        conclusion = 'Central generator and symmetric ternary quotient'
+    if 'central_index' in data:
+        t=data['central_index']
+        assert t in range(4)
+        others=[j for j in range(4) if j!=t]
+        central=sp.zeros(3,16)
+        for n,j in enumerate(others):
+            central[n,4*t+j]=1
+            central[n,4*j+t]=-1
+        contains(central,moved,data['moved_minor_columns'])
+        quotient=moved[:,[4*i+j for i in others for j in others]]
+        basis=quotient[data['quotient_rows'],:]
+        assert basis.rows==3 and len(data['quotient_columns'])==3
+        contains(quotient,basis,data['quotient_columns'])
+        assert all(sp.cancel(v)==0 for v in
+                   quotient-quotient[:,[3*j+i for i in range(3) for j in range(3)]])
+        conclusion+='; central generator and rank-three symmetric quotient certified'
     return {'automorphism_determinant': str(det), 'row_chart_determinants': determinants,
             'conclusion': conclusion, 'coefficient_field': 'Q(i) in the listed symbols'}
 

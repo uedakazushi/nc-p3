@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v95
+# 依存・一次文献・証明位置 — 2026-12-09 / v96
 
 ## 共鳴二成分所属の構造的入力
 
@@ -115,6 +115,23 @@
 | SCALAR_QUARTER_ZERO_COMMUTATORS_LINE_Q11_OPEN_COMPLETE.tex | 6b0a3944974c44a3fe339d8bde19a8b4d000b204 | 1–90行、QL3/QL4と二類の全AS定理 |
 
 `prop:selected-zero-positive-base-images` のGamma、二つの公開合流族への代入と三変数導分を用いる。`verify_relation_symmetrizer.py --twist PATH` の元・目標・twistの列4,8,12,9,13,14は小行列式1,1,±iで、全rまたは全lambdaを両符号で厳密比較した。私有JSONは再生成可能な一時入力であり転載しない。必要な入力の仕様と全変換は公開証明に保存した。B0のHamiltonianと全lambdaの発散も直接恒等式で確認。固定源の全被覆・全AS入力の独立監査ではない。有限基点の全零交換子像と全indexed成分被覆は残る。
+
+## 既知十二成分の外の零補正点と平面四点の比較
+
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fの直接入力（research/proofs下）を採用した。
+
+| ファイル | blob | 読取範囲・用途 |
+|---|---|---|
+| SCALAR_QUARTER_TWO_POINT_UNBALANCED_DOUBLE_MAIN_ZERO_COMPLETE.tex | 3322c70e3acde99460ef8e55dc034e96b65de5c1 | 全文、QUM2代表・全次数Koszul AS性。二正規二次元の重みPBW、双対降下、Frobeniusの証明を読んだ。32重なり等の外部再実行はしていない。 |
+| MODULI_QUARTER_TWO_POINT_RIGID.tex | 3ffd50d924c0f8344c64eafb1285479ee6d600c3 | 全文、同じ代表と通常側の剛性。通常側の接次元15をindexed側へ移さない。 |
+| SCALAR_QUARTER_PLANAR_SIMPLE4_COMPLETE.tex | fc82f00c71b9c824a7f4dc7e3974a1c809ce966f | 全文、全s、位数4自己同型、twist双対CI、長さ4統合 |
+| SCALAR_QUARTER_PLANAR_DOUBLE211_COMPLETE.tex | 908b0a39f509819228ade94c017faf0012c61f1b | 全文、全beta、PBW順序、位数4自己同型 |
+
+公開 `thm:thirteenth-component-witness` は固定QUM2を再入力し、a=1点イデアルをQ(i,sqrt2)上で全15小行列と両方向比較する。a=0の他3チャートは零次元。滑らかな三次と単純分岐を持つ二重被覆により唯一の曲線の次数>4を内部で証明した。剰余97、i=22または75、sqrt2=14で、最高核255、二切断接190、四位置作用61、対向10を再生成。AS入力と単元小行列による持上げを明記した。接次元上界65を局所次元や成分次元の等号としない。`prop:outside-twelve-by-orbit-and-curve` は既知の次元・一般軌道・閉な対向階数と、負成分に含まれる楕円四次の固有Hilbert入射を用いて全十二成分を排除する。少なくとも十三成分となり、十二成分による全被覆の探索は再開しない。
+
+再現は `verify_external_relation_geometry.py --input PATH`。非公開JSONにQUM2の六行（生成元a,b,c,d、辞書式16列）、prime97、sqrt_minus_one22/75、sqrt_two14、point_chart.index0と公開定理の二式を渡す。私有係数表は保存せず、固定出典と完全な入力仕様を保持する。有限計算は全次数AS性の代用ではない。平面四点は `verify_relation_symmetrizer.py --twist PATH` のcentral_index・商行/列の指定により中心化・対称商・単元小行列を全母数で比較し、正則性は公開比較証明のHilbert比または源PBWから得た。
+
+今後の大域比較用に次も固定版を選択読込した。MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex（8084727f61431a7f4c64b62becffb804439ae340）、MODULI_PRIMITIVE_LENGTH_TWO.tex（1d17cba365a09a930b3e680f9ae6c97f746f46bc）、MODULI_QUARTER_LARGE_BASES.tex（754b68cd539783248b21ed9d163a73425694f4e0）、MODULI_TWO_REMAINING_FAMILIES.tex（1e91e046a824f08d6e9cbecbb486557e09037c09）、MODULI_QUARTER_FIRST_COMPONENT.tex（2e9f0598c628789e8c541011e2eb2059bb8fab07）、MODULI_COMPLETE.tex（3047ecc372e8478dedafa8763ca5a1079559f968）は全文。最後は源の277成分被覆と各符号の有限射影群の七担体H,I,C,W,六辺,平面四点,零補正を述べる。全277証明の独立監査・target成分数への移植は行わない。SCALAR_QUARTER_FAT4_GOR_EXCLUDED.tex（6854cf959c9ad1624dd3a7684a05b9a4aa458851）は末尾統合系だけ確認した。未取得の全有限基点係数表を確認済みとしない。
 
 ## 二後続の現行依存
 

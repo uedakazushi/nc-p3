@@ -986,7 +986,8 @@ $nK\ne0$では
 \path{thm:twelve-distinct-as-components-period-one}は既存の成分定理を接合し、
 相異なる十二個と各周期1接点を与える。等次元の場合は一般商次元を比較し、
 商次元零の$E(3)$と孤立splitは多項式窓を含むか否かで区別する。
-これらの和$D_{12}$による全被覆は未証明である。
+\path{thm:thirteenth-component-witness}により、その和$D_{12}$による全被覆は偽である。
+零補正の周期1 AS点を通る新しい成分の決定が必要となる。
 二平方Ore族\path{thm:quantum-two-square-component-bridge}は、公開済み共鳴点
 $E_1^1$から出発する全母数の実変形を与える。全点が負成分に属し、
 Walsh成分への所属は$r^2=-1$と同値である。$PQ\ne0$の周囲接次元は
@@ -1561,4 +1562,60 @@ Q11の閉境界排除は \path{thm:scalar-quarter-zero-commutators-line-q11-comp
 \path{computations/verify_relation_symmetrizer.py}の\texttt{--twist PATH}へ、
 固定の私有六関係と上記行列・公開目標関係を渡すと、全自己同型・全六関係の一致を再現できる。
 源の通常同型分類をtargetの同型類の分離に転用せず、源の私有表も転載しない。
+\end{proof}
+
+\begin{proposition}[零交換子・平面内長さ四基点の全像]
+\label{prop:selected-zero-planar-four-images}
+固定as4のscalar-quarter・零交換子層で、対称射影の基点が有限長さ四かつ
+平面を張る全対象のindexed像は $\mathcal P\cap\mathcal B$ に属する。
+すなわち固定の $\mathcal P^4_s$ の全 $s\ne0$ と
+$\mathcal P^{211}_0,\mathcal P^{211}_1$、両中山符号を含む。
+全点の最小周期は1であり、$s^4=1$ の安定群増大点も除かない。
+源で異なる基点型や母数が、targetで同型かどうかはこの包含からは結論しない。
+\end{proposition}
+\begin{proof}[四単純点の全母数]
+固定\path{thm:scalar-quarter-planar-simple4-complete}の生成元 $(a,b,c,d)$ で
+$\Gamma=\operatorname{diag}(1,1,-1,i)$ を取る。
+同定理で明示された通常自己同型であり、その右twist後は $d$ が中心になる。
+$d$ を零にした三生成商の三関係は全て対称である。
+
+ここで中心性だけから正則性を仮定しない。
+固定定理の正則性証明中の基底 $(x,y,c,d)$ では、twistの二次双対は
+三変数可換二次完全交叉 $S$ 上のmonicな二次skew拡大で、$S\oplus SD$ と自由に分解する。
+従って $d$ を零にした商の二次双対は、まさにこの $S$ である。
+固定証明で三二次式の共通零点が無いことは全 $s\ne0$ で示されており、
+$S$ はKoszul Frobenius、Hilbert級数 $(1+t)^3$ である。
+ゆえに商は標準三次元ASでHilbert級数 $(1-t)^{-3}$ を持つ。
+twist全体のHilbert級数は $(1-t)^{-4}$ なので、$d$ の乗法の核のHilbert級数は
+\[
+ tH_{\operatorname{ann}(d)}
+       =H_{A/(d)}-(1-t)H_A=0
+\]
+となる。全次数で左正則であり、中心性により右正則でもある。
+\path{cor:symmetric-quotient-central-component}が適用でき、両成分への包含を得る。
+domain性や一般点だけでの正則性を追加していない。
+\end{proof}
+\begin{proof}[二重点と二単純点]
+固定\path{thm:scalar-quarter-planar-double211-complete}の全 $\beta$ で
+\[
+ \Gamma(a)=-a,\quad \Gamma(b)=c,\quad
+ \Gamma(c)=b,\quad \Gamma(d)=-id
+\]
+を用いる。これは固定された位数四写像の逆であり、$\beta=0$ でも自己同型である。
+右twist後は $d$ が中心で、三生成商の全関係が対称になる。
+源の全 $\beta$ でのPBW順序は $d<b<c<a$ だから、$d$ の左乗法は基底上で単射である。
+自己同型twist後もこの単射性は保たれる。従って中心化後は両側正則であり、
+同じ対称商の系から $\mathcal P\cap\mathcal B$ に入る。
+固定\path{cor:scalar-quarter-finite-length4-complete}の平面部分がこれらで尽くされることを用いる。
+非退化な長さ四基点の型は、この被覆には含めていない。
+
+全係数の自己同型・中心化・商の対称性は、公開
+\path{computations/verify_relation_symmetrizer.py}で再現する。
+\texttt{--twist PATH} の入力に \texttt{central\_index=3} を加え、
+四単純点では元・twistの列 $0,5,8,12,13,14$、二重点型では元の列 $1,2,9,3,7,11$ と
+twistの列 $1,2,5,3,7,11$ を使う（全て零始まり）。
+商は先頭三行を取り、三変数の二語列は順に $0,4,6$ と $1,2,4$ である。
+全小行列は非零定数なので、$s$ または $\beta$ の特殊値で比較の階数が落ちない。
+負符号は係数共役で同じ証明となる。線型証明書による中心性・対称性と、
+前段の全次数正則性の証明を区別する。
 \end{proof}
