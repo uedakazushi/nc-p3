@@ -1416,3 +1416,91 @@ $\mathsf X$ の他のgraded表示の不存在や、全gradedファイバーを�
 標数零の線形代数群の構造により、この残余は非自明な一変数単冪群を持つ。
 これは全成分被覆やCY・符号像自体の分類の完了ではない。
 \end{proof}
+
+\begin{proposition}[トーラスを持たない単冪側の全CY像]
+\label{prop:scalar-quarter-unipotent-cy}
+逆中山が $\sigma I$、$\sigma=\pm i$ の標準AS代数 $A$ の
+射影次数付き自己同型群が正次元で、非スカラートーラスを持たないとする。
+このとき $\check A\in\Phi_{\rm CY}$ である。
+\end{proposition}
+\begin{proof}[単冪標識による全場合の縮約]
+標数零の線形代数群の構造から、非零冪零導分 $D$ による
+一変数単冪群 $\exp(tD)$ が存在する。最高直線上の指標は自明なので、
+$B=A^{\exp(D)}$ の逆中山は $\sigma\exp(4D)$ である。
+全ての次数付き自己同型は中山と可換し、その単冪部の対数とも可換する。
+従って $B$ の自己同型は、半単純解除 $A$ の自己同型としても作用する。
+特に $B$ に非スカラートーラスがあれば仮定に反する。
+
+$D$ の四つの非零Jordan型を分ける。
+型 $(4)$ は固定\path{thm:moduli-regular-unipotent-top}により
+スカラー原始四乗根の半単純解除と両立せず、型 $(2,2)$ は固定
+\path{thm:quadruple22-quarter}により空である。
+型 $(3,1)$ の全二行は固定\path{thm:quadruple31-quarter}による全群に
+$\mathbb G_m^2$ を含むので、前段により排除される。
+型 $(2,1,1)$ では固定\path{thm:quadruple211-quarter-orbits}と
+\path{prop:quadruple211-quarter-aut}の全許容母数の群表示を用いる。
+G、I、J、Eの全行、およびOの $\varepsilon\delta=0$ の全行は
+非スカラートーラスを含む。従ってOの $\varepsilon=\delta=1$ の
+二母数全域だけが残る。
+この手順は一般点の群だけでなく、全特殊値の群表示を用いる。
+\end{proof}
+\begin{proof}[残る二母数全域の有限指標]
+正符号を扱い、固定源の順序を $(a,u,b,c)$ とする。
+Oの全二母数で、半単純解除後の代数にも
+\[
+                    H=\operatorname{diag}(1,1,-1,-i)
+\]
+が作用する。実際、固定源の全群表示の $r=-1,t=-i$ は
+$t^2/r=1,r^2=1$ を満たし、$H$ は標準剪断の対数とも可換する。
+解除後の最高テンソルの $aubc$ 係数は常に1である。
+$H$ が最高直線を保つことと、この一係数の倍率が $i$ であることから、
+全最高指標は正確に $\chi(H)=i$ となる。
+$H^4=I$ なので、通常twistの公式により $\nu_{A^H}=I$ となる。
+非連結自己同型群の指標を行列式で代用していない。
+負符号は全係数を共役すれば同じ結論である。
+
+係数を割らない確認として、固定源の巡回式と標準剪断不変式から
+最高テンソルを $\mathbb Q(i)[A,B]$ 上で再構成した。
+全44語の $H$ 指標は同じ $i$、$aubc$ 係数は1である。
+辞書式二語の行・列 $(1,2,3,6,7,11)$（零始まり）の六次小行列式は1なので、
+$A=0$ を含む全母数で同じ階数六チャートが使える。
+\path{computations/verify_external_eighth_images.py}の
+\texttt{support\_twist}で全支持の指標とCY出力を検算する。
+AS性は固定源の全下位係数のPBW・双対Frobenius証明を用い、
+この有限恒等式だけから推測しない。
+
+前段の二つの排除についても、公開
+\path{computations/verify_scalar_quarter_unipotent_exclusions.py}は
+外部の座標表を使わず、60次元の原始巡回空間と冪零作用から有限計算を再生成する。
+型 $(4)$ の不変空間の添字和は高々5で、重み6の次元は零である。
+型 $(2,2)$ の最高重み2の空間は6次元であり、
+両端 $4\times4$ と中央 $8\times8$ の交代ブロックの四次Pfaffianは
+六座標の全21二次単項式を張る。
+これらは固定排除証明の平方関係・指数増大による矛盾に使う有限入力の厳密確認であり、
+接次元や有限次数検査を全次数AS性と同一視していない。
+\end{proof}
+
+\begin{theorem}[スカラー四分の一二終端の全indexed像の還元]
+\label{thm:scalar-quarter-complete-terminal-reduction}
+スカラー逆中山 $\pm iI$ の二終端の全indexed像は
+\[
+ \Phi_{\rm CY}\cup\Phi_{(1,1,-1,-1)}\cup
+ \mathcal W\cup\mathcal B\cup\mathcal P\cup\mathcal C_-\cup\mathcal C_{65}
+\]
+に含まれる。全母数・全特殊値・通常単冪持上げを含み、全点の最小周期は1である。
+これで38終端のうち32を既知成分または低位像へ還元した。
+\end{theorem}
+\begin{proof}
+射影次数付き自己同型群は、有限、非スカラートーラスを含む、
+正次元で非スカラートーラスを含まない、の三場合で尽くされる。
+順に定理\ref{thm:scalar-quarter-finite-group-image}、
+定理\ref{thm:scalar-quarter-all-tori-image}、前命題を適用する。
+従って基点の長さや交換子数の各表示を再列挙する必要がない。
+通常単冪twistはindexed同型類を保つので、全持上げにも及ぶ。
+
+残る六終端は位数四二平面一終端、位数二の四終端、CY一終端である。
+二平面の未接続表示は $\mathsf X,\overline{\mathsf X}$ であり、
+CY・符号像の全成分所属と全忘却ファイバーはなお未決定である。
+これは源の全像の還元であって、全indexed成分の被覆や各成分の全AS点・同型・交叉の
+完全分類を達成したという主張ではない。
+\end{proof}

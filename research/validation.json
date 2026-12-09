@@ -1,34 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1814,
+  "mathematical_version": 1815,
   "organization_revision": 6,
-  "scope": "十五AS成分と30/38終端の還元を保持。スカラー四分の一型の有限射影群側は七源閉包の全AS像を五つの既知成分で覆う。非スカラートーラス側も任意の原始重みからCY・二対二符号像・反転74・負64・Walsh75へ一括還元した。重み和が4の倍数のときはトーラスを保つ二平面twistと未処理通常表示の有限群を用いる。正交換子数全体などの既存被覆を保持し、再開カードの未処理扱いを訂正。スカラー残余は非トーラス正次元射影群側。Xと共役、残る8終端、大域全被覆・周期1非交叉成分・全点分類は未完。",
+  "scope": "十五AS成分と32/38終端の還元を保持。スカラー四分の一型の正反二終端を全域でCY・二対二符号像・Walsh75・反転74・中央67・負64・C65へ含めた。有限射影群、非スカラートーラス、残る単冪群の三場合で尽くす。単冪側の残存O二母数全域は位数四自己同型の最高指標によりCYとなり、Jordan4/22の排除入力も普遍線型計算で再生成した。源の部分層を未処理へ戻さない。残る六終端は二平面Xと共役を残す一終端、位数二四終端、CY一終端。大域全被覆・周期1非交叉成分・全AS点分類・全忘却ファイバーは未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "cd5d5b7636f7bf1b25d7672469766da5d7fbbb0a",
+  "source_baseline": "37ff73a587a6aadcafc736360a5e496dcc521b6c",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:scalar-quarter-positive-base-cy",
-      "sections/terminal_image_reductions.tex:thm:scalar-quarter-finite-group-image",
-      "sections/terminal_image_reductions.tex:thm:scalar-quarter-all-tori-image"
+      "sections/terminal_image_reductions.tex:prop:scalar-quarter-unipotent-cy",
+      "sections/terminal_image_reductions.tex:thm:scalar-quarter-complete-terminal-reduction"
     ],
-    "checked": "全七行のCY表示のうちT以外、有限非連結自己同型の最高指標、単元局所化、既存正交換子全被覆の保持、七源閉包の全AS点への正則最高核射と閉性。 任意トーラスの八乗根twist、非スカラートーラスの保存、未処理通常二平面表示の有限射影群による除外。graded群次元をindexed不変量として使わない。",
-    "limits": "単独自己点検。固定外部分類・全消去・空基点排除の独立再監査は未完。スカラー非トーラス正次元群側、Xと共役、8終端、大域全被覆・全点分類は未完。"
+    "checked": "線形代数群三分割、非半単純中山とその対数の中央化、解除後への全群保存、四Jordan型の全場合、Oの有限最高指標、全二終端の接合。",
+    "limits": "単独自己点検。固定全通常分類・全AS証明の独立再監査、残る六終端・大域全被覆・全ファイバー・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned positive-dimensional scalar-quarter seven-row cover and direct conic/edge/line AS proofs",
-      "Pinned MODULI_COMPLETE finite-projective-group seven-carrier covering portion and MODULI_QUARTER_TWO_POINT_RIGID orbit closure",
-      "Retained whole H/I/C/W images, six-edge and planar-four comparisons, C65 smooth point",
-      "Regular highest-intersection line on source open containing all AS points, closed target containment"
+      "Pinned QUADRUPLE211_QUARTER_ORBITS and REGULARITY, full all-parameter groups and PBW/Frobenius AS criterion",
+      "Pinned QUADRUPLE31_QUARTER full two-family groups; QUADRUPLE22_QUARTER and MODULI_REGULAR_UNIPOTENT_TOP exclusions",
+      "Universal cyclic60-dimensional space and Jordan action reconstructed overQ(i); no private coefficient table",
+      "Whole polynomial O top overQ(i)[A,B], constant aubc coefficient1 and rank6 minor1",
+      "Retained finite-group and all-torus scalar-quarter image results"
     ],
-    "retained_not_reexecuted": "全2608結果と必要資産を保持。旧二交換子九件とrepeated Fを回帰。正交換子全被覆・零正次元・平面四点と七源像の既存証明を接合し、全計算の再実行とはしない。",
+    "retained_not_reexecuted": "全2611結果を保持。七源成分全像・トーラス・他終端の重い計算は再実行せず、変更した二命題と直接入力だけを検算。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/MODULI_COMPLETE.tex",
-      "blob": "3047ecc372e8478dedafa8763ca5a1079559f968",
-      "scope": "Adopt only the finite-projective scalar-quarter seven-carrier covering portion, with retained whole indexed image proofs. Independent audit of the complete external classification is not claimed."
+      "path": "research/proofs/QUADRUPLE211_QUARTER_ORBITS.tex",
+      "blob": "a1d46578f68df19176f6531de006d168ca32a013",
+      "scope": "Full normal forms, all exceptional parameter domains and full automorphism groups; all-degree AS from the direct REGULARITY proof."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -68,48 +68,44 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_torus_reduction.py --input PATH",
+      "command": "python computations/verify_scalar_quarter_unipotent_exclusions.py",
       "result": "PASS",
-      "scope": "Five new whole-domain inputs; empty unit_polynomials permits all affine values, B uses only M,N units. Nine scalar c2 inputs and old repeated F regressions passed."
+      "scope": "Entire primitive cyclic eigenspace60 overQ(i), all nilpotent invariant weights; Jordan4 maximal weight5, Jordan22 highest6-dimensional space with Pfaffian quadratic span21. Conjugation includes the other sign."
     },
     {
-      "command": "python computations/verify_external_opposite_symmetry.py --input PATH; python computations/verify_external_eighth_images.py --input PATH",
+      "command": "python computations/verify_external_eighth_images.py --input PATH",
       "result": "PASS",
-      "scope": "Two polynomial conic families all256 opposite identities and exact finite top characters; T full480 equations and complete quantum limit. These reconfirm existing B/W membership, not new component coverage."
+      "scope": "O wholeQ(i)[A,B] support44, H exponents[0,0,4,6] atorder8, top character2, inverse Nakayama source[2]*4, CY output. Constant coefficient1 and rank6 unit chart(1,2,3,6,7,11) independently checked during external reconstruction; no generic A!=0 restriction."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Structure only."
+      "scope": "Structure only; startup30709bytes, all current paths/labels/result links, diff whitespace."
     }
   ],
   "tex": {
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal proofs21pages; new pages19–21 visually reviewed. Current plan5pages. No overfull/underfull warnings; external wrapper references remain unresolved, expanded source labels passed.",
+    "scope": "Scoped terminal-image proof extension22pages, addedpages21–22 visually reviewed; currentplan5pages, changedpage2 visually reviewed. No overfull/underfull boxes.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
-    "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
-    "source_sha256": {
-      "sections/terminal_image_reductions.tex": "949485dfca19de7d6e94d3abfdbe09adfdc28e7c20af9795576a791398df127b",
-      "research/plan_ja.tex": "dc46c597d3c6995de82798fbeab97dcafa4566eff08f8aeddafd1e21af04b5cf"
-    }
+    "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2611,
-    "current_description": "全2608結果を保持。正次元一交換子のCY表示、有限射影群側の七源像接合、任意トーラス側の一括還元の三結果を追加。既存被覆を未処理扱いした再開カードを訂正。"
+    "result_count": 2613,
+    "current_description": "全2611結果を保持。単冪側の全CY像とスカラー正反二終端の全還元を追加。32/38へ更新し、残る六終端と大域全被覆を分離。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetcd5d5b76 synchronized in shared hubd5a48d9b605b10084d46a38aa201ccf2ab767a6c v1.170; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target37ff73a5 synchronized in shared hubdf737dbd1a55a599192182cab0a7b8e3fa21f71e v1.171; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
