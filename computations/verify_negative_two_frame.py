@@ -4,6 +4,8 @@
 This builds public universal Pfaffian equations, not a classification or
 an AS test. The quantum example has a separate known all-degree AS proof.
 Use --export PATH to save regenerable equations for further elimination.
+--fiber-export PATH writes an optional Singular diagnostic for one F_97
+linear fiber. Its factor degrees do not count geometric components.
 """
 
 import argparse
@@ -121,6 +123,63 @@ def build():
     jacobian = sp.Matrix(equations).jacobian(z).subs(values).applyfunc(sp.expand)
     rank = len(DomainMatrix.from_Matrix(jacobian).convert_to(sp.QQ_I).rref()[1])
     assert rank == 21
+
+    # At the quantum point the three directions transverse to the smooth
+    # five-center locus have torus weight zero. The weight-zero ambient
+    # coordinates are precisely the 24 permutation words. Verify that their
+    # tangent kernel consists of the ten diagonal-orbit directions and
+    # three quantum directions; no finite-field rank estimate is used here.
+    def exact_rank(matrix):
+        return len(DomainMatrix.from_Matrix(matrix.applyfunc(sp.expand)).convert_to(sp.QQ_I).rref()[1])
+
+    permutation_rows = [j for j, q in enumerate(words) if len(set(q)) == 4]
+    schur_zero_weight = []
+    negative_pairs = [(j, index[q[2:] + q[:2]]) for j, q in enumerate(words)
+                      if q < q[2:] + q[:2]]
+    assert len(negative_pairs) == 120
+    negative_schur = []
+    for axes in ((0, 1, 2, 3), (1, 2, 3, 0)):
+        order = [index[tuple(q[axes.index(j)] for j in range(4))] for q in words]
+        cut = DomainMatrix.from_Matrix(quantum[order, :].reshape(16, 16)).convert_to(sp.QQ_I)
+        left = cut.transpose().nullspace(divide_last=True).to_Matrix()
+        right = cut.nullspace(divide_last=True).to_Matrix()
+        assert left.rows == right.rows == 10
+        schur_zero_weight.extend(
+            [left[a, 4 * words[j][axes[0]] + words[j][axes[1]]]
+             * right[b, 4 * words[j][axes[2]] + words[j][axes[3]]]
+             for j in permutation_rows]
+            for a, b in product(range(10), repeat=2)
+        )
+        def coefficient(a, b, j):
+            q = words[j]
+            return left[a, 4 * q[axes[0]] + q[axes[1]]] * right[b, 4 * q[axes[2]] + q[axes[3]]]
+
+        negative_schur.extend(
+            [coefficient(a, b, j) - coefficient(a, b, k) for j, k in negative_pairs]
+            for a, b in product(range(10), repeat=2)
+        )
+    weight_zero_dimension = 24 - exact_rank(sp.Matrix(schur_zero_weight))
+    diagonal_orbit = sp.Matrix(
+        [[quantum[j] * int(words[j][slot] == letter)
+          for slot, letter in product(range(4), repeat=2)]
+         for j in permutation_rows]
+    )
+    diagonal_rank = exact_rank(diagonal_orbit)
+    assert (weight_zero_dimension, diagonal_rank) == (13, 10)
+
+    kernel = DomainMatrix.from_Matrix(jacobian).convert_to(sp.QQ_I).nullspace(divide_last=True).transpose().to_Matrix()
+    inverse_frame = sp.kronecker_product(even.T.inv(), odd.T.inv(), even.T.inv(), odd.T.inv())
+    projected = (inverse_frame * sp.Matrix(columns).T * kernel)[permutation_rows, :]
+    center_obstruction_rank = exact_rank(diagonal_orbit.row_join(projected)) - diagonal_rank
+    assert center_obstruction_rank == 1
+    negative_kernel = DomainMatrix.from_Matrix(sp.Matrix(negative_schur)).convert_to(sp.QQ_I).nullspace(divide_last=True).transpose().to_Matrix()
+    negative_dimension = negative_kernel.cols
+    negative_columns = sp.zeros(256, 120)
+    for a, (j, k) in enumerate(negative_pairs):
+        negative_columns[j, a], negative_columns[k, a] = 1, -1
+    negative_projected = (negative_columns * negative_kernel)[permutation_rows, :]
+    negative_center_rank = exact_rank(diagonal_orbit.row_join(negative_projected)) - diagonal_rank
+    assert (negative_dimension, negative_center_rank) == (43, 3)
     return {
         "variables": list(map(str, z)),
         "equations": list(map(str, equations)),
@@ -134,16 +193,48 @@ def build():
         "quartic_equation_count": 30,
         "quantum_point_jacobian_rank": rank,
         "quantum_frame_tangent_dimension": 38 - rank,
+        "quantum_weight_zero_tangent_dimension": weight_zero_dimension,
+        "quantum_diagonal_orbit_dimension": diagonal_rank,
+        "quantum_frame_five_center_obstruction_rank": center_obstruction_rank,
+        "quantum_frame_five_center_tangent_dimension": 38 - rank - center_obstruction_rank,
+        "quantum_negative_two_tangent_dimension": negative_dimension,
+        "quantum_negative_two_five_center_tangent_dimension": negative_dimension - negative_center_rank,
         "scope": "A rank-six chart on the stated nonzero Pfaffian open. No AS test, "
         "irreducibility, local dimension, or I/Walsh component identity.",
     }
 
 
+def export_diagnostic_fiber(equations, path):
+    """One reproducible finite-field slice, not a generic-flatness claim."""
+    z = sp.symbols("z:38")
+    fixed = {32:46, 4:4, 7:55, 11:9, 28:51, 9:51,
+             0:1, 8:4, 13:7, 18:10, 20:13, 30:16,
+             33:19, 34:22, 35:25, 36:28}
+    variables = ",".join(str(v) for j, v in enumerate(z) if j not in fixed)
+    subs = {z[j]: value for j, value in fixed.items()}
+    polynomials = [sp.expand(sp.sympify(f).subs(subs)) for f in equations["equations"]]
+    source = (
+        f"ring R=97,({variables}),dp;\noption(redSB);\nideal I="
+        + ",\n".join(str(f).replace("**", "^") for f in polynomials)
+        + ";\nideal G=slimgb(I);\nprint(\"dimension, length\");print(dim(G));print(vdim(G));\n"
+        + f"ring S=97,({variables}),lp;\nideal H=fglm(R,G);\n"
+        + "print(\"lex basis size\");print(size(H));\n"
+        + "list factors=factorize(H[1]);ideal fs=factors[1];\n"
+        + "print(\"univariate factor degrees, including constant\");\n"
+        + "int j;for(j=1;j<=size(fs);j++){print(deg(fs[j]));}\n"
+        + "print(\"factor multiplicities, including constant\");print(factors[2]);\nquit;\n"
+    )
+    path.write_text(source)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export", type=Path)
+    parser.add_argument("--fiber-export", type=Path)
     args = parser.parse_args()
     equations, result = build()
     if args.export:
         args.export.write_text(json.dumps(equations, indent=2) + "\n")
+    if args.fiber_export:
+        export_diagnostic_fiber(equations, args.fiber_export)
     print(json.dumps({"status": "PASS", **result}, indent=2))
