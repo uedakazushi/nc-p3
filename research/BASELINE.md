@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v134
+# 依存・一次文献・証明位置 — 2026-12-09 / v135
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1037,3 +1037,32 @@ Xのmod97,i=22,sqrt2=14では既存quartic_center checkerで五次までの経�
 次の一交換子層の入口も取得済み：SCALAR_QUARTER_ONE_COMMUTATOR_COMPLETE.tex（blob d3e38de27f00beac7d1d6d3a902b8137c1597070）、SCALAR_QUARTER_POSITIVE_DIMENSIONAL_BASE_COMPLETE.tex（blob ba15a1f01c3bc873dd5067e1969f63d21409870a）、SCALAR_QUARTER_FOUR_INDEPENDENT_POINTS_COMPLETE.tex（blob d3ca92747e22ec94de90d1565594403de15747b2）。後二つは1–170行指定で末尾まで取得した。各表示の個別全域分類をまだ一括採用していない。MODULI_PRIMITIVE_POSITIVE_COMMUTATORS.tex（blob3665b4713361e80c215707814a63b542eb684016）も全文読んだ。有限射影群の残余A_v,C_u,Q1,Qcon1を選択取得する入口として使い、通常graded成分の個数・次元・一意性をindexed側へ移さない。次は正次元または有限一交換子の一群を、独立倍率と原始トーラス判定でまとめて処理する。一・零交換子が残るので還元済み終端数は30/38のままである。
 
 直近の入力SCALAR_QUARTER_SMOOTH_CONIC_COMPLETE.tex（blob d304fcc81414c39299eba6320f51860b894b16e7）も全文取得した。全tauの反復Ore・PBW証明、二類の全被覆と全群を読んだ。有限自己同型H=diag(i,-1,-1,1)は全六関係を保つ。次は最高指標iを厳密検算してCY還元を完成する。非連結群の最高指標へトーラス補題を無条件に使わず、トップを直接比較する。
+
+## スカラー四分の一型の既存被覆接続と正次元CY表示
+
+正交換子数全体のAS4-POSITIVE-COMMUTATORS-COMPONENT-COVER、零交換子のAS4-ZERO-POSITIVE-BASE-IMAGES、AS4-ZERO-PLANAR-FOUR-IMAGESは既存の有効な結果である。再開カードの「次に一交換子全体」という指示はこの保持済み被覆と整合しなかったため訂正した。新しいCY表示は既存被覆の補強であり、円錐の反転74・TのWalsh75の再検算を新しい成分包含と数えない。
+
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6f、research/proofs下の直接入力：
+
+| ファイル | blob | 今回の範囲 |
+|---|---|---|
+| SCALAR_QUARTER_SMOOTH_CONIC_COMPLETE.tex | d304fcc81414c39299eba6320f51860b894b16e7 | 全文、全tauのAS表示 |
+| SCALAR_QUARTER_REDUCIBLE_CONIC_COMPLETE.tex | b066629d12839ab11073ba49b7b5dbfb5c9736f3 | 全文、全tauのAS表示 |
+| SCALAR_QUARTER_EDGE_COMPLETE.tex | 2740a55a4d62bbd00edefdff6d03b978256bb7a8 | 全文 |
+| SCALAR_QUARTER_EDGE_MATRIX_COMPONENT_COMPLETE.tex | c61b0614e1bd025fe0fd68d843aed68bb4fdefa2 | 全文、QEM10の全行列成分 |
+| SCALAR_QUARTER_EDGE_NONZERO_LINE_CHART_COMPLETE.tex | d356619bae83259a1aa43acea9071c67718b6af9 | 全文、Sの全AS性 |
+| SCALAR_QUARTER_LINE_DEGENERATE_PENCIL_COMPLETE.tex | da4791172f568b0eaec1dbed9d3f870aa4413edb | 1–95,166–203行、全域定理とOre証明 |
+| SCALAR_QUARTER_LINE_RANKTWO_BINARY_COMPLETE.tex | 75f2edeb68cc86794fe5928f086e02c115425d23 | 全文を再確認、全lambda,hとT |
+| SCALAR_QUARTER_LINE_RANKONE_BINARY_COMPLETE.tex | 9c657eb04ab39bc4d54043afa524cb03d9a1a70d | 1–95,141–158行、全etaとPBW証明 |
+
+verify_external_torus_reduction.pyにはunit_polynomialsを追加した。既定は従来どおり全parametersの逆元、空配列では全アフィン域を許す。分母と指定階数六minorの分子・分母は、許した多項式とのgcdを反復して定数に落ちることを確認する。一般RREFの余分な零点を全域条件に追加しない。五入力はorder8、v²=i、元指数[2]*4、出力[0]*4。本文の重みとtを用いる。A_Mはparameters=[m,n,p,q]、unit_polynomials=[]、rank_columns=[1,8,9,3,7,14]、源ASのdetM det(I-M) det(M-iI)(detM+i)≠0は別に保持。退化束はparameters=[t,p,q,r]、units=[]、列[4,12,13,8,11,9]。Bはparameters=[l,h]、units=[(1+i)l+1,(1+i)l+i]、列[4,12,13,8,9,11]、指数6、全hとlambda=-1も含む。Dは本文の一定基底変更後、QQ(i,sqrt2)(eta)上のRREFを供給し、units=[]。五件と旧二交換子九件・repeated Fの十回帰がPASS。
+
+円錐二族は全480交叉から最高核をQQ(i)(tau)上で作り、abcd係数1で正規化すると全係数が多項式となる。support_twistへorder16、H指数[4,8,8,0]、元指数[4]*4、最高指標4、出力[0]*4を渡し、全tauでPASS。非連結群に行列式指標補題を拡張しない。opposite_symmetryへD=[1,-1,-1,-1]を位置2,3に指定すると全256恒等式がPASSし、既存反転所属を再確認する。Tはweights=[0,0,-1,-1]、量子極限の全480式・全四切断・三角積をPASS。非公開入力や導出係数表は保存しない。
+
+有限射影群側の全像接合ではMODULI_COMPLETE.tex（blob3047ecc372e8478dedafa8763ca5a1079559f968）を全文再読し、七源閉包の全点被覆部分を外部分類入力として採用した。H/I/C/Wの既存全AS像定理と、五・六辺・平面四点・零補正の既存比較を接続する。最後の三行は最高核が直線となる源開部分上の正則射と閉性で全AS境界へ延ばす。MODULI_QUARTER_TWO_POINT_RIGID.tex（blob3ffd50d924c0f8344c64eafb1285479ee6d600c3）全文を再確認し、零補正源が単一軌道閉包であることを使用した。L21⊂L111⊂Iの固定源包含は外部入力であり、独立再実行とは記録しない。H/I/C/Wの大規模計算も今回再実行していない。MODULI_PRIMITIVE_CYCLIC_CONTRACTION、MODULI_PRIMITIVE_LENGTH_TWO、MODULI_QUARTER_LARGE_BASESの前掲固定blobも全文再読した。
+
+正次元群側の入口としてMODULI_TORUS_TOTAL.tex（blob51dcf7862be2ec9616fde437e1d1b571f50ac446）、MODULI_RESIDUAL_COUNT.tex（bloba96e81149a27bca2ef177405dfc730b3630eda84）、MODULI_STABILIZER_COVER.tex（blob562826c9544386b768cd518959fa092abe34c48e）、MODULI_TORUS_0112_COMPLETE.tex（blob587222f15ad517850ba7e5f587926d4e5b849167）、MODULI_SHORT_SCALAR_SPECTRA.tex（blobbd75c37dbcaeaafb41256a98004c0ab8c734582d）を全文取得した。検索はパス発見だけに用い、数学的入力は固定commitをfetchした。
+
+その後、全トーラス側は六重み表に依存しない内部の整数議論で縮約した。Dが4の倍数なら原始八乗根tでtwistし、固有値はsigma t^{-D}(-1)^{d_j}となる。奇重みはちょうど二つなので位数四二平面型で、元の非スカラートーラスはtwistと可換して残る。既存二平面の全通常表示の未処理二行は全群Gm×mu2であるため、正次元射影群のこの表示はそれらの通常同型類ではない。これをindexed不変量の比較と取り違えない。六重みの個別係数計算は不要になった。source0112の十二成分数やその係数表を新たな分類入力へ昇格していない。
+
+残余は非トーラス正次元射影群だけである。exp(sD) twistは全sでAS・indexed同型を保つ。固定SHORT_SCALAR_SPECTRAでは原始四乗根のJordan(2,2)は空、Jordan211のG/I/J/EとOのepsilon delta=0はトーラス側、Oのepsilon=delta=1だけ二母数の非トーラス成分Z211,sigmaを与える。次はその直接スペクトル表示と全AS証明、長鎖(4),(3,1)の原始四乗根の可能性を取得する。七単冪成分の全indexed像を採用したとはしない。

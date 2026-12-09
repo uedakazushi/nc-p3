@@ -2,13 +2,16 @@
 """Check a coefficient-independent torus reduction of external AS4 rows.
 
 Input: six `relations` of length16, `weights` on the four letters,
-`parameters` (all required nonzero), `nakayama_exponents`,
+`parameters`, `nakayama_exponents`,
 `torus_parameter_exponent`, `expected_exponents`, and optionally
 `cyclotomic_order` (default16), `root_symbol` (default v).
 Optional `rank_columns` chooses a fixed six-column chart when the generic
 RREF chart has extra zeros on the allowed domain.
-Every coefficient denominator and a selected rank-six minor must be
-Laurent units. Thus the certificate includes every permitted parameter,
+Optional `unit_polynomials` specifies the nonvanishing domain; by default
+all parameters are inverted, preserving the original Laurent mode. An
+empty list permits every affine parameter value. Every coefficient
+denominator and a selected rank-six minor must be units in this localization.
+Thus the certificate includes every permitted parameter,
 not just its generic point. The AS hypothesis is supplied separately;
 the top-character lemma then identifies its character with determinant.
 No external presentation or coefficient table is retained in this file.
@@ -35,24 +38,37 @@ def certificate(data):
         assert not expression.has(sp.Float)
         return field.from_sympy(expression)
 
-    def laurent_unit(value):
+    unit_strings=data.get('unit_polynomials',list(map(str,parameters)))
+    units=[parse(v) for v in unit_strings]
+    assert all(v and (not parameters or v.denom.is_ground) for v in units)
+
+    def polynomial_unit(poly):
+        if not poly:return False
+        for unit in units:
+            while True:
+                common=poly.gcd(unit.numer)
+                if common.is_ground:break
+                poly=poly.exquo(common)
+        return poly.is_ground
+
+    def localized_unit(value):
         if not value:
             return False
         if not parameters:
             return True
-        return len(value.numer.terms()) == len(value.denom.terms()) == 1
+        return polynomial_unit(value.numer) and polynomial_unit(value.denom)
 
     rows = [[parse(v) for v in row] for row in data['relations']]
     assert len(rows) == 6 and all(len(row) == 16 for row in rows)
     if parameters:
-        assert all(len(v.denom.terms()) == 1 for row in rows for v in row)
+        assert all(polynomial_unit(v.denom) for row in rows for v in row)
     matrix = DomainMatrix(rows, (6,16), field).to_sparse()
     _, pivots = matrix.rref()
     assert len(pivots) == 6
     chart=data.get('rank_columns',list(pivots))
     assert len(chart)==6 and len(set(chart))==6
     assert all(isinstance(j,int) and 0<=j<16 for j in chart)
-    assert laurent_unit(matrix.extract(range(6), chart).det())
+    assert localized_unit(matrix.extract(range(6), chart).det())
     weights = data['weights']
     assert len(weights) == 4 and all(isinstance(n,int) for n in weights)
     # Each supplied row is homogeneous. This survives any vanishing
@@ -70,7 +86,9 @@ def certificate(data):
     target = [(n+4*exponent*w-character) % order for n,w in zip(source,weights)]
     assert target == data['expected_exponents']
     assert all(4*n % order == 0 for n in target)
-    return {'field':str(field), 'nonzero_parameters':list(map(str,parameters)),
+    return {'field':str(field),
+            'nonzero_parameters':[str(p) for p in parameters if str(p) in unit_strings],
+            'inverted_parameter_polynomials':unit_strings,
             'all_parameter_rank_six_pivots':list(chart),
             'torus_weights':weights, 'relation_weights':row_weights,
             'top_weight_by_character_lemma':sum(weights),

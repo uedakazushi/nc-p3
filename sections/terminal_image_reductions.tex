@@ -1243,5 +1243,176 @@ $\mathrm{CH}$ は既に同じ三角積を持つ量子窓である。
 $\mathrm{CH}$ では重みを全て零に取る。
 源の全域AS証明と通常twistの次数別同型により、円分共役と単冪持上げにも結論が及ぶ。
 ここで源の通常同型の四類を、四つの相異なるindexed類と主張してはいない。
-一・零交換子層が残るため、スカラー二終端を処理済み終端数へ加えない。
+一交換子層の全成分被覆は既存の
+\path{AS4-ONE-COMMUTATOR-COMPONENT-COVER}を保持する。
+零交換子層の有限基点に残余があるため、スカラー二終端を処理済み終端数へ加えない。
+\end{proof}
+
+\begin{proposition}[正次元一交換子層のCY表示]
+\label{prop:scalar-quarter-positive-base-cy}
+固定スカラー中山 $\pm iI$ の一交換子層で、対称射影の基点集合が正次元であるとする。
+固定七行分類の孤立類 $T$ を除く全表示は、全許容母数でCY表示とindexed同型である。
+$T$ の既存の所属 $\mathcal C_-\cap\mathcal W$ と合わせ、全七行の像は
+$\Phi_{\rm CY}\cup(\mathcal C_-\cap\mathcal W)$ に入る。
+これは既存の三成分被覆を保った上でのCY表示の補強であり、
+新しい成分被覆や、異なる源の行のindexed非同型を主張しない。
+\end{proposition}
+\begin{proof}
+正符号を扱い、負符号には全係数を共役する。
+滑らかな円錐・可約円錐の全 $\tau$ 表示で
+\[
+ H=\operatorname{diag}(i,-1,-1,1)
+\]
+は次数付き自己同型である。全最高テンソルを六関係の交叉から再構成すると、
+その各非零四文字語の $H$ 倍率は $i$ であり、$H^{\otimes4}w=iw$ となる。
+ここで最高テンソルは $abcd$ 係数を1とする $\mathbb Q(i)[\tau]$ 上の多項式族に取れる。
+従って一般点だけでなく $\tau=0$ も含めて指標は $i$ であり、
+$H^4=I$ とtwist公式からCY表示を得る。
+この有限自己同型の指標を、非連結群上で行列式に等しいと仮定してはいない。
+
+他の表示には次の一変数トーラスを使う。文字の順序は固定源の順序であり、
+最後の行だけ $(a,b,u,v)$、$u=c+\sqrt2d,v=c-\sqrt2d$ とする。
+\[
+\begin{array}{c|c|c}
+ \text{表示}&\text{トーラス重み}&\text{選ぶ }t\\\hline
+ A_M&(0,0,1,0)&i\\
+ S&(1,0,0,0)&i\\
+ Q(t_0,p,q,r)&(0,1,0,0)&i\\
+ B_{\lambda,h}&(1,0,-1,-1)&-i\\
+ D_\eta&(0,0,1,0)&i
+\end{array}
+\]
+各六関係は表の重みについて斉次である。
+最初の三行と最後の行では一文字倍率の補題を適用する。
+$B$ 行では重み和が $-1$ なので最高指標は $t^{-1}=i$ となり、
+やはり $H^4=I$ からCYとなる。
+行列の個々の成分、$p,q,r,t_0,h,\eta$ による除算を用いない。
+$B$ 行の分母は固定源で非零の
+$M=(1+i)\lambda+1,N=(1+i)\lambda+i$ の積の因子だけである。
+従ってJordan・スカラー行列、$h=0,\lambda=-1$、全 $\eta$ を含む。
+$D_\eta$ の基底変更は一定で可逆であり、$\eta$ の特殊値を除かない。
+
+全許容域のAS性と七行の被覆は固定出典を用いる。
+\path{computations/verify_external_torus_reduction.py}で、係数分母と
+階数六の指定小行列が局所化係数環の単元であることも確認する。
+これにより一般RREFチャートの零点を偽の例外値に加えない。
+$T$ は既存の\path{AS4-ONE-COMMUTATOR-POSITIVE-COVER}において、
+公開二平方橋へ全六関係の比較で同定済みである。
+別途、重み $(0,0,-1,-1)$ による全24語のWalsh量子極限も検算でき、
+全流入定理と整合する。
+通常単冪twistによる持上げもindexed像を変えず、全点の最小周期は1である。
+\end{proof}
+
+\paragraph{既存被覆との接続と残余。}
+\path{research/notes/graded_image_fibers.tex}の
+\path{AS4-POSITIVE-COMMUTATORS-COMPONENT-COVER}は一交換子の有限基点も含め、
+正交換子数全体を既に五成分で覆っている。
+同じ正本の\path{AS4-ZERO-POSITIVE-BASE-IMAGES}と
+\path{AS4-ZERO-PLANAR-FOUR-IMAGES}は、零交換子の正次元基点と平面内長さ四も処理済みである。
+これらの全母数比較を再び未解決に戻さない。
+スカラー二終端の残余は零交換子の有限基点のうち未接続の表示である。
+空基点排除を含む固定源の全被覆の依存点検、全gradedファイバー、
+像と交わらない可能性のあるindexed成分はそれぞれ別の義務として保持する。
+
+\begin{theorem}[有限射影群を持つスカラー四分の一型の全像]
+\label{thm:scalar-quarter-finite-group-image}
+固定as4の\path{thm:moduli-complete}のうち、スカラー中山 $\pm iI$、
+有限射影次数付き自己同型群の全対象を七つの通常関係閉包で覆う部分を入力とする。
+その全indexed像は
+\[
+ \mathcal W\cup\mathcal B\cup\mathcal P\cup\mathcal C_-\cup\mathcal C_{65}
+\]
+に含まれる。七つの源閉包には、一般の有限群点だけでなく、その閉包内の全標準AS点に
+同じ包含が成立する。源の符号によって対象側の成分を倍増させない。
+\end{theorem}
+\begin{proof}
+固定源の七つの閉包と、既存の全像定理との対応は次の通りである。
+\[
+\begin{array}{c|c}
+ \text{源の閉包}&\text{対象側の包含}\\\hline
+ \mathrm H,\mathrm I&\mathcal W\\
+ \mathrm C&\mathcal B\\
+ \mathrm W&\mathcal P\\
+ \text{五・六辺}&\mathcal C_-\\
+ \text{平面長さ四}&\mathcal P\cap\mathcal B\\
+ \text{零補正}&\mathcal C_{65}
+\end{array}
+\]
+H、I、C、Wには順に系\ref{cor:hesse-image-in-walsh}、
+定理\ref{thm:i-carrier-image-in-walsh}、\ref{thm:c-carrier-image-in-reversible}、
+\ref{thm:w-carrier-image-in-central}を使う。
+これらは源閉包内の全標準AS点を既に含む。
+残る三行の直接入力は\path{prop:selected-six-edge-negative}、
+\path{prop:selected-zero-planar-four-images}、
+定理\ref{thm:thirteenth-smooth-sixty-five-component}である。
+最後の三行にも同じ閉包への延長を明記する。
+既約な通常関係閉包 $Z$ 上で、四次交叉核が一次元で有限Frobenius条件を満たす部分を
+$Z^\circ$ とする。一般点の最高核が一次元なので、核次元の上半連続性から
+この部分は $Z$ の開部分に取れ、全標準AS点を含む。
+核直線は $Z^\circ$ 上の直線束であるから、最高テンソルへの射
+\[
+                   \omega:Z^\circ\longrightarrow\mathbf P(V^{\otimes4})
+\]
+は正則である。既知成分の閉包 $\overline{\mathcal D}$ に対し、
+$\omega^{-1}(\overline{\mathcal D})$ は閉であり、稠密な表示族の全像を含めば
+$Z^\circ$ 全体を含む。AS点へ制限すると $\mathcal D$ への所属を得る。
+四位置基底群の飽和も既知成分を保つ。
+
+五・六辺では全 $x\ne0,1$ の稠密族、平面型では全 $s\ne0$ の稠密族への既存包含を使う。
+零補正の源閉包は固定零補正類の通常軌道閉包であり、稠密軌道のindexed像は
+既知の $[W_0]$ の軌道に含まれる。その両符号は同じindexed類である。
+従って上の閉性の議論を適用できる。
+
+固定源の全被覆で残される二つの閉集合 $L_{\eta,21},L_{\eta,111}$ も
+$L_{\eta,21}\subset L_{\eta,111}\subset Z_{\eta,\mathrm I}$ とされているため、
+そのAS点はI行に含まれ、別の残余を生じない。
+ここで採用するのは固定出典の全点被覆と包含であり、通常成分の個数・次元を
+indexed成分へ移しているわけではない。
+源の全消去・二つの包含の独立再監査を済ませたとは主張しない。
+全点の最小周期は1であり、通常単冪twistの持上げも同じ像に含まれる。
+スカラー二終端の残余は、これらの閉包に含められていない正次元射影自己同型群の対象である。
+トーラスを持つ場合と、スカラー以外のトーラスを持たず単冪群を持つ場合を区別する。
+\end{proof}
+
+\begin{theorem}[非スカラートーラスを持つスカラー四分の一型の一括還元]
+\label{thm:scalar-quarter-all-tori-image}
+逆中山が $\sigma I$、$\sigma=\pm i$ で、次数付き自己同型群が
+非スカラートーラスを持つ標準AS代数のindexed像は
+\[
+ \Phi_{\rm CY}\cup\Phi_{(1,1,-1,-1)}\cup
+ \mathcal B\cup\mathcal C_-\cup\mathcal W
+\]
+に含まれる。指定した重みの有限表やトーラス型ごとの関係分類を新たな仮定にしない。
+\end{theorem}
+\begin{proof}
+一変数部分群を取り、重みを $(0,d_1,d_2,d_3)$、$\gcd(d_1,d_2,d_3)=1$ に
+原始化する。$D=d_1+d_2+d_3$ が4で割り切れなければ
+補題\ref{lem:scalar-quarter-torus-parity}によりCYまたは二対二符号像へ入る。
+
+$4\mid D$ とする。原始八乗根 $t$ を選び、そのトーラス元 $H$ で通常twistする。
+最高指標は $t^D$ であり、新しい逆中山固有値は
+\[
+             \sigma t^{4d_j-D}=\sigma'(-1)^{d_j},
+ \qquad \sigma'=\sigma t^{-D}\in\{i,-i\},\quad d_0=0 .
+\]
+原始化により奇数の $d_j$ が少なくとも一つある。
+$D$ は偶数、$d_0=0$ なので奇数はちょうど二つである。
+従って新しい中山は半単純な二平面型 $(i,i,-i,-i)$ となる。
+元のトーラスの各元は $H$ と可換なので、twist後も次数付き自己同型として作用し、
+その射影像はなお正次元である。
+
+定理\ref{thm:fourth-two-planes-two-point-remainder}の証明に用いた
+\emph{通常表示}の全被覆を適用する。その未処理の通常表示は対称形第四行と共役だけで、
+両者の全次数付き自己同型群は $\mathbb G_m\times\mu_2$、射影群は有限である。
+従って今のtwist後の代数はこれらの通常表示と同型になれず、処理済みの行に属する。
+その全行の像の包含から主張を得る。
+ここでは異なるgraded表示の射影群次元をindexed不変量と主張していない。
+未処理の\emph{源の通常正規形}を除いて全被覆を適用しているのであり、
+$\mathsf X$ の他のgraded表示の不存在や、全gradedファイバーを推定したものではない。
+
+以上は全母数・円分共役・通常単冪持上げに適用できる。
+有限射影群側の前定理と合わせると、スカラー二終端で残るのは
+非スカラートーラスを持たない正次元射影群の対象だけである。
+標数零の線形代数群の構造により、この残余は非自明な一変数単冪群を持つ。
+これは全成分被覆やCY・符号像自体の分類の完了ではない。
 \end{proof}
