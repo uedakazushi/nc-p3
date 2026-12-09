@@ -1,27 +1,25 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1821,
+  "mathematical_version": 1822,
   "organization_revision": 6,
-  "scope": "十五既知AS成分と32/38終端の還元を保持。奇数長の固定点の全次数持上げと正二周期の整列変形を証明し、二つの四交差成分Cfd,CfsをWalshと同定した。有限射影graded群CY十四源の十三源の全AS閉包は純平方62・中央67・反転74・Walsh75へ接続済み。残るP源の全AS像は一意な75次元成分CPに入り、五中心の全次数持上げ・中心上自由な全AS開・PI16を持つが、CP=Walshは未決。正次元群CYc0/1、他の残余終端、大域全被覆・全AS点・全忘却ファイバーは未完。",
+  "scope": "十五既知AS成分と32/38終端の還元を保持。有限射影群CY十四源の十三源の全AS閉包は純平方62・中央67・反転74・Walsh75へ接続済み。残るP源のCPは五中心AS開とPI16を持つ。Pの二周期固定四点の局所長1,1,3,3、正二周期枝38・四固定点枠14・局所商7を証明した。対合トレース4は八固定点枠の8と異なり、この二周期構造を保つ既知枠への変形はできない。CPとWalshの同定は依然未決で、成分分離と混同しない。正次元群CYc0/1、他の残余終端、大域全被覆・全AS点・全忘却ファイバーは未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v142",
+  "source_baseline": "research/BASELINE.md v143",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/half_period_frame.tex:lem:odd-fixed-point-formal-section",
-      "sections/half_period_frame.tex:prop:positive-two-frame-deformation",
-      "sections/terminal_image_reductions.tex:thm:cy-cross-sources-in-walsh"
+      "sections/half_period_frame.tex:prop:positive-four-fixed-frame",
+      "sections/terminal_image_reductions.tex:prop:cy-p-four-fixed-branch"
     ],
-    "checked": "奇数長固定点の対合トレース、全次数固定切断、有限平坦点対応、滑らかな正二周期固定軌跡の枠整列、エタール座標の全形式曲線、有限Laurent先頭係数とWalsh閉包への包含。",
+    "checked": "四固定点の48係数表示、奇数固定点持上げによる38/14の滑らかさ、Pの全固定点と正確な局所長、有限平坦対合トレース4による指定周期枝の区別。",
     "limits": "単独自己点検。CPとWalshの同定、正次元群CY、他の残余終端、全大域被覆・全AS点・全忘却ファイバーは未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing exact highest kernels and unique smooth76 anchors for FDC3(2,1,2,3),FSC2(3,4)",
-      "Existing single all-AS opens on both carriers from center/Euler lifting",
-      "Finite-point scheme four-shift identity and half-period four-frame reconstruction",
-      "No additional private source coefficient input; new public checker accepts external tensors."
+      "Existing P anchor highest tensor and unique smooth76 component with a single AS open",
+      "Odd fixed-point formal section lemma and finite20 point-correspondence theorem",
+      "No new private classification input."
     ],
     "retained_not_reexecuted": "全2627結果を保持。四新結果と直接依存を点検。",
     "as4_fixed_input": {
@@ -68,9 +66,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_positive_two_frame.py --input PATH --odd-diagonal 1 1 -1 -1 [--exact-input EXACT_PATH --i-residue 22]",
+      "command": "python computations/verify_external_four_fixed_frame.py --input MOD_PATH --exact-input EXACT_PATH --i-residue 22",
       "result": "PASS",
-      "scope": "Both existing anchors: fixed-point charts and frame, tangent40/25, FS exact Q(i) local lengths3,16 Schur orders and tracked Laurent reconstruction. All-order existence is proved separately."
+      "scope": "P full16 fixed strata; positive tangent38, frame14; Q(i) local lengths1,1,3,3."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -82,7 +80,7 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped half-period frame, polynomial-window and terminal-image proofs40 pages; new pages3,4,39,40 visually checked; plan5 pages; no overfull/underfull boxes.",
+    "scope": "Scoped half-period and terminal-image proofs42 pages; new pages4,5,41,42 visually checked; plan5 pages. No overfull/underfull boxes. Outside references intentionally unresolved in the scope.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-low-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -92,15 +90,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2634,
-    "current_description": "全2631結果を保持。奇数固定点・正二周期変形・四交差二源Walsh同定の三結果を追加。"
+    "result_count": 2636,
+    "current_description": "全2634結果を保持。四固定点48係数枠、Pの7次元局所商と指定周期変形障害の二結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target7b000755 synchronized in hub3ed364a2e26ee3dcbf9b3375946ed9b8db5c4757 v1.181; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target6895f4f9 synchronized in hub3ba496693da58a872783374e7c24eeba73ced517 v1.182; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
