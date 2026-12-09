@@ -1,0 +1,76 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{交互の一移動と零補正点の別のgraded表示}
+\begin{lemma}[交互移動の全添字降下]
+\label{lem:alternating-graded-descent}
+$A=T(V)/(R)$ とし、$u,v\in\GL(V)$ が
+\[
+ (u\otimes v)R=R=(v\otimes u)R
+\]
+を満たすとする。$R'=(I\otimes u^{-1})R$、$B=T(V)/(R')$ と置くと
+$\check A\simeq\check B$ が添字保持同型である。
+特に $A$ が標準 quadratic Koszul 左右 AS 正則ならば $B$ もそうである。
+$u$ 自身が $A$ の次数付き自己同型であることは必要ない。
+\end{lemma}
+\begin{proof}
+全整数 $n$ に対し $d_n=u$（$n$ 偶数）、$d_n=v$（$n$ 奇数）とし、
+$f_0=I$, $f_{n+1}=f_nd_n^{-1}$ で可逆行列を両方向に定める。
+$(d_n^{-1}\otimes d_{n+1}^{-1})R=R$ だから
+\[
+ (f_{n+1}\otimes f_{n+2})R
+ =(f_n\otimes f_{n+1})(d_n^{-1}\otimes d_{n+1}^{-1})R
+ =(f_n\otimes f_{n+1})R=R'
+\]
+となる。従って各辺を $f_n$ で移す写像は、全二次関係を同じ $R'$ へ移し、
+全整数の頂点を固定した二次表示の同型を与える。
+標準線型解消、左右の双対解消と Hilbert 級数もこの同型で運ばれる。
+これは有限四窓だけの比較ではない。
+\end{proof}
+
+\begin{proposition}[両零補正点の合流と非スカラー周期一表示]
+\label{prop:zero-witness-alternating-period-one}
+固定 QUM2 の両符号の零補正点は同じ添字保持同型類である。
+その類は、真の中山がスカラー $\pm iI$ の表示のほかに、
+真の中山の固有値が $(1,1,1,-1)$ および $(-1,-1,-1,1)$ の通常graded表示を持つ。
+従ってこれらのgraded表示は相互にgraded同型ではない。
+非スカラー表示は、固定された非固有線三次族 CN1 の両符号に属する。
+\end{proposition}
+\begin{proof}
+固定生成元を $(a,b,c,d)$、$s^2=2$、$\zeta=(1+i)/s$ とし、
+\[
+ u=\operatorname{diag}(1,\zeta,-i,i),\qquad
+ v=\operatorname{diag}(1,-\zeta,-i,i),\qquad
+ h=\operatorname{diag}(1,-1,1,1)
+\]
+と置く。固定六関係の両方向の行空間比較により
+$(u\otimes v)R=R=(v\otimes u)R$ を得る。
+従って $(u^j,v^j)$ にも前補題を適用できる。
+$j=1,3$ の新しい関係空間を $R_j=(I\otimes u^{-j})R$ とする。
+$R+(u^j\otimes u^j)R$ の次元はいずれも9であり、これらの $u^j$ は元のgraded自己同型ではない。
+
+固定 CN1 の文字 $(x,y,z,t)$ から新しい表示への基底変更は
+\[
+\begin{array}{c|c|c|c|c}
+ j&(x,y,z,t)&\epsilon&m&h_{\rm CN}\\\hline
+1&(d,ic,a,(1-i)b)&1&s&-1\\
+3&(d,ic,a,sb)&-1&-s&-i
+\end{array}
+\]
+であり、CN1 の残りの係数は $a_{\rm CN}=0$, $D=0$ である。
+六関係の同値は $\mathbb Q(i,s)$ 上で両方向に確認できる。
+私有係数表は転載せず、CN1 の固定出典と入力仕様は BASELINE に置く。
+$j=1,3$ の最高交叉核は一次元で、$\rho(W)_{abcd}=W_{bcda}$ に対し
+\[
+ \rho(W_1)=(-h\otimes I^{\otimes3})W_1,
+ \qquad
+ \rho(W_3)=(h\otimes I^{\otimes3})W_3
+\]
+を満たす。固定 CN 分類の真の中山と一致し、上記二つの非スカラースペクトルとなる。
+中山はgraded同型で共役されるから、元のスカラー表示とも相互にもgraded同型でない。
+
+負符号は全式を $i\mapsto-i$ で共役する。
+$j=1$ の CN 側は $m=s$, $h_{\rm CN}=-1$, $a_{\rm CN}=D=0$ のまま変わらないので、
+両符号の元の対象は同じ通常 CN 表示を介してindexed同型となる。
+公開検証器 \path{computations/verify_external_relation_families.py} は
+四つの比較、最高核と全256係数の巡回等式を再生成する。
+全次数 AS 性は、元の固定 AS 入力と全添字同型からも従い、巡回等式だけからは推定しない。
+\end{proof}

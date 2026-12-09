@@ -1,19 +1,20 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1777,
+  "mathematical_version": 1778,
   "organization_revision": 6,
-  "scope": "有限対称性が横断接空間に自明に作用するときのetale局所保存と、新AS点の全局所変形の三対一偶奇縮約。成分の次元63〜65という既存下界・上界を保持。完全分類は未完。",
+  "scope": "交互移動の全整数indexed同型、両符号の零補正点の同定、非スカラー周期1表示、四母数全AS平坦族の四位置像の次元64。成分の少なくとも一つは64または65。完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "0755dc25cb5e1c802e9bd41837cec2cffbd9e751",
+  "source_baseline": "b37bdbe3c10c8d785a462e2cb874d1ce15e37fee",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:lem:trivial-transverse-finite-symmetry",
-      "sections/global_component_coverage.tex:thm:thirteenth-parity-local-reduction"
+      "sections/alternating_graded_descent.tex:lem:alternating-graded-descent",
+      "sections/alternating_graded_descent.tex:prop:zero-witness-alternating-period-one",
+      "sections/global_component_coverage.tex:thm:thirteenth-four-parameter-graded-image"
     ],
-    "checked": "有限群の完全可約性で群・周囲の同変補空間を選び、作用射をetale化。横断完成局所環の生成元を平均して有限群作用が環全体で自明と証明し、完成への単射で固定部分への包含を局所化した。非被約性を保持し、閉軌道を仮定していない。新点の偶奇次数と二ブロック階数、固定部分の完成局所因子61/37を点検。eta=0およびeta!=0の両Schur公式と適用域を区別。",
-    "limits": "独立監査・形式証明・新規性確定ではない。局所模型の縮約であり、Rの滑らかさ・被約性・一意性や全AS閉点条件を決めていない。別の周期1表示は課題カードの予備計算として保存し、今回の二定理の入力にしていない。"
+    "checked": "交互基底の全整数再帰、二つの交差行空間による関係の保存、両符号の同一CN正点への比較、四つの中山スペクトルの区別を点検。固定D3変形の全AS域1-au^2!=0とD4有限被覆を確認。全次数一定Hilbert級数と被約母数底から平坦性を証明。最高核の四微分を全480行で照合し、像の下界64と群次元からの上界64を区別。",
+    "limits": "自己点検であり独立監査・形式証明・新規性確定ではない。像Yの周囲成分性・全通過成分・一般周期は未決。固定CN/QH全次数AS証明を採用し、源の重なり計算の独立再実行はしていない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
@@ -21,7 +22,7 @@
       "sections/global_component_coverage.tex:thm:thirteenth-three-parameter-family",
       "sections/global_component_coverage.tex:thm:thirteenth-component-witness"
     ],
-    "retained_not_reexecuted": "main1776の全2524結果と資産を保持。新しい偶奇検証のため変形検証器を両符号で再実行した。固定as4の直接証明・点幾何・十二成分排除の全再監査、巨大原稿全体組版は実施していない。",
+    "retained_not_reexecuted": "main1777の全2526結果と資産を保持。旧点幾何・十二成分排除・偶奇横断・全既存証明を再監査していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -32,10 +33,7 @@
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_QUARTER_TWO_POINT_UNBALANCED_DOUBLE_MAIN_ZERO_COMPLETE.tex",
-      "label": "QUM2--QUM7",
-      "blob": "3322c70e3acde99460ef8e55dc034e96b65de5c1",
-      "checked": "Fixed direct all-degree AS proof read in full: two normal quadrics, weighted PBW, Koszul dual descent and Frobenius. Adopted as external input; 32 source overlaps not independently rerun. Rigid representative and both planar length-four source proofs also read in full; exact blobs and scopes in BASELINE. Source graded rigidity is not transferred to indexed deformations. No private relation tables or source proof text copied."
+      "scope": "BASELINEの交互移動/CN/QH表の5固定出典。335/337の全次数直接証明を採用、338は分類入口、336は1–85行の正規形。as4-moduliは10545–10670行の境界命題と証明だけを読取。全as4原稿を読んだとはしない。非公開係数表・証明本文を転載していない。"
     }
   },
   "primary_sources": {
@@ -71,9 +69,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_relation_deformations.py --input PATH (both scalar signs)",
+      "command": "python computations/verify_external_relation_families.py --input PATH (four alternating inputs and the four-parameter family)",
       "result": "PASS",
-      "scope": "Exact Q(i,sqrt(2)), both signs: all five transverse columns parity-even; ambient even/odd136/120, tangent42/24, orbit37/24; each adjacent even/odd block rank4/2. Existing exact tangent66, orbit61, zero quadratic obstruction and full three-parameter rational-function family checks also pass. No finite-jet inference of smoothness."
+      "scope": "Q(i,sqrt2): four crossed-space/graded-target comparisons, ordinary union rank9, top kernel1 and all256 twisted rotation coefficients. Family constant6-column minor2, top kernel1, affine orbit61 and orbit-plus-four-derivatives rank65; all480 derivative equations checked. All-AS is an external hypothesis."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -95,36 +93,35 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and current global coverage scope34pages. New finite-symmetry lemma and full parity local model on pages8–9 rendered and visually inspected. No overfull boxes. Current global section is directly included. Outside-scope references unresolved only in wrapper.",
+    "scope": "Research plan5pages and current global coverage scope36pages. New alternating descent and four-parameter family proofs on pages8–9 rendered and visually inspected. No overfull boxes. Outside-scope references unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
-    "correction": "No TeX settings changed. A missing accent quote in the new etale sentence was caught by structure check and scoped compile, corrected, and rebuilt.",
+    "correction": "No TeX settings changed. Long verifier path changed to breakable path markup and rebuilt.",
     "source_sha256": {
-      "research/plan_ja.tex": "f6856390973dc5cc670b5624b7d9ca9492145422fae785887519b4ece46c4aec",
-      "sections/global_component_coverage.tex": "5278a503dca77510cd0fd22569f44aaacbe53436fc067b0f02ac8e25f8b52a80",
-      "sections/ore_component_limits.tex": "db8ceeba474e7b685e5d47151432bbb0679b58e1315059d724ae6e0e666b6f38",
-      "sections/polynomial_pullback_component.tex": "1ac48d1326eed9780da5bfaf11df5279092c9dd5d5cb3a044c25ab7840b5055c",
-      "research/notes/graded_image_fibers.tex": "844071ebb2ebed075e5a521d8c4bd5b5e435f412ef2501b60e206245f0774327"
+      "research/plan_ja.tex": "2bff559a0ba485075799316975bedbdbf4ce7d8268ee68f55eb666f0fa8503ce",
+      "sections/global_component_coverage.tex": "9a179c382b6239226d70ae288ce8cd134c8b038e3d77061f0b806673422cf3b7",
+      "sections/alternating_graded_descent.tex": "4d0bf29a4d0d3d4e78ea6feae4c5656f2581f0af6c4b11046446c033b9774d14",
+      "research/notes/graded_image_fibers.tex": "765080174525f2aced2e01a5aba1ba732049d205544e12caa9c0dbd0a2ac5f8d"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2526,
-    "current_description": "全2524既存結果と資産を保持。有限対称性の局所保存と全局所変形の偶奇縮約を追加。"
+    "result_count": 2529,
+    "current_description": "全2526既存結果と資産を保持し、交互降下・両符号同定・四母数像を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only main references for1776 updated atd1cb706000082c345ba9e0053e6a8d48fa8bc22e and exact readback verified; current1777 sync follows successful target save.",
+    "shared_hub": "Metadata-only main references for1777 updated at763a158712a1b9556ddb448bb3863cd9c7c145e1 and exact readback verified; current1778 sync follows successful target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
-    "computations/verify_external_relation_deformations.py": "02fdd51d619924aabe91ab89557fc005a50cd3a6f028d0a20ba1760971731c44"
+    "computations/verify_external_relation_families.py": "a2e9e6233fd4eded973a2211d9940a33d87033bf6fe2a914c78794bac9009b0d"
   }
 }

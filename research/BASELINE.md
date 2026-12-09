@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v98
+# 依存・一次文献・証明位置 — 2026-12-09 / v99
 
 ## 共鳴二成分所属の構造的入力
 
@@ -134,6 +134,24 @@
 同じ六関係を `verify_external_relation_deformations.py --input PATH` に渡すと、Q(i,sqrt2)上で正規化した最高核、接66、軌道61、横断5、全二次障害0、回転の特性多項式を再生成する。零始まりの横断列1,2,3を既定値とし、次数2の五単項式・次数3の一単項式を補正する。得られた三母数三次多項式族を全有理関数体で行簡約し、両切断の厳密な階数6と軌道+三微分の階数64を確認した。両符号を実行済み。追加の偶奇検証はsplit_index=1（b）を用い、横断五列が全て偶、周囲136/120・接42/24・軌道37/24・二切断の偶奇階数4/2を再生成する。有限対称性による全局所縮約は内部の一般補題で証明し、固定源に追加の局所完全性を仮定しない。全閉点AS性、全五母数の障害消滅、滑らかさ・一意性はこの検証に含まない。再現時に非公開係数表や導出テンソルをrepoへ転記しない。
 
 今後の大域比較用に次も固定版を選択読込した。MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex（8084727f61431a7f4c64b62becffb804439ae340）、MODULI_PRIMITIVE_LENGTH_TWO.tex（1d17cba365a09a930b3e680f9ae6c97f746f46bc）、MODULI_QUARTER_LARGE_BASES.tex（754b68cd539783248b21ed9d163a73425694f4e0）、MODULI_TWO_REMAINING_FAMILIES.tex（1e91e046a824f08d6e9cbecbb486557e09037c09）、MODULI_QUARTER_FIRST_COMPONENT.tex（2e9f0598c628789e8c541011e2eb2059bb8fab07）、MODULI_COMPLETE.tex（3047ecc372e8478dedafa8763ca5a1079559f968）は全文。最後は源の277成分被覆と各符号の有限射影群の七担体H,I,C,W,六辺,平面四点,零補正を述べる。全277証明の独立監査・target成分数への移植は行わない。SCALAR_QUARTER_FAT4_GOR_EXCLUDED.tex（6854cf959c9ad1624dd3a7684a05b9a4aa458851）は末尾統合系だけ確認した。未取得の全有限基点係数表を確認済みとしない。
+
+## 交互移動によるCN表示と四母数AS族
+
+固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` を継続使用する。
+
+| path（research/proofs下、最終行を除く） | blob | 読取範囲・採用 |
+|---|---|---|
+| SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE.tex | 17674d607642219cd4d855ee8177c776f52bc7d2 | 全文。中山(1,1,1,-1)の分類入口とCNへの分岐。PH1の係数は今回不使用。 |
+| SEMISIMPLE_DIRECT335_CUBIC_NONNORMAL_HYPERPLANES.tex | 09036ddd227fe706b605dd1970efbe53925ac982 | 全文。CN1両符号・全許容母数の全次数AS証明を採用。三正規正則二次元、Ore二次拡大の融合積、Hilbert・Koszul・Frobeniusを確認。源の重なり計算を独立再実行していない。 |
+| SEMISIMPLE_DIRECT337_NEGATIVE_HYPERPLANE_COMPLETE.tex | 099ee2c7babb2f89787f903700bb7ffcc6c600ad | 全文。負三重中山のQH2五行被覆、全AS直接証明を確認。今回の族には第一行を採用。 |
+| SEMISIMPLE_DIRECT336_QUARTIC_HYPERPLANE_MODELS.tex | 7d88b411c26125ed85b4b4a98bb531f60354bbcb | 1–85行。QH2第一行の母数と正規形を確認。全AS性は337の直接証明を入力とする。 |
+| papers/as4-moduli.tex | 20ab871c28532d2cc0c2bba63bdf557d78eed6f0 | subsec:moduli-hyperplane-boundaries、prop:moduli-five-boundariesと証明のみ。D3第二変形のCN負行とD4基底変更を採用。全原稿を読んだとはしない。 |
+
+`sections/alternating_graded_descent.tex` に全整数の交互移動と公開基底変更を保存する。
+`verify_external_relation_families.py --input PATH` の入力は六行16列の `relations`、4行4列の `first` と `second`、比較先の `target_relations` と列基底の `target_basis`、四係数の `cyclic_diagonal`。
+QUM2の正負両符号とj=1,3を公開表の行列で指定する。CN1は表のepsilon,m,h_CN、a_CN=D=0を選ぶ。全四比較、交差行空間、通常作用の合併階数9、最高核1、巡回256等式と第一切断階数4を厳密に再生成する。
+
+母数モードはD3第二変形CN負行の六行を `relations` に、`parameters`=[u,a,d,ell] と各零の `point` を指定する。m=-sqrt(2),h_CN=-Iを固定し、Dの二係数をd,ellとする。全AS域は1-a*u**2!=0であり、域外を主張しない。生成元は(x,y,z,t)、列は辞書式の二文字で、係数はSymPyのI,sqrt(2)と母数で表す。一定小行列式2、最高核1、軌道61、四微分を加えた階数65を確認した。全母数AS性と平坦性は固定直接証明・D4の全係数比較・一定Hilbert級数からの本文の証明であり、微分計算だけからは推定しない。非公開の係数表・証明本文・導出テンソルを転載しない。
 
 ## 二後続の現行依存
 

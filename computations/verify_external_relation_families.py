@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Exact certificates for supplied alternating shifts and relation families.
+
+Input rows are six 16-entry relation vectors over Q(i,sqrt(2)). No external
+coefficient tables are stored. A `parameters` list selects the family mode;
+`point` supplies its exact base point. Otherwise `first` and `second` are
+invertible 4x4 matrices. Optional `target_relations` and `target_basis`
+verify a graded coordinate comparison after descent. `cyclic_diagonal`
+certifies the new top tensor's twisted rotation. All-degree AS is an
+external hypothesis and is never inferred from these finite calculations.
+"""
+import argparse
+from itertools import product
+import json
+from pathlib import Path
+
+import sympy as sp
+from verify_external_relation_deformations import K, mat, mk, null, piv, sub, cols, words, ix
+
+
+def exact_matrix(rows, parameters=()):
+    result=sp.Matrix([[sp.sympify(v) for v in row] for row in rows])
+    assert all(not v.has(sp.Float) for v in result)
+    domain=K.frac_field(*parameters) if parameters else K
+    for v in result:domain.from_sympy(v)
+    return result
+
+
+def top_equations(annihilator):
+    rows=[]
+    for position in range(3):
+        for column in range(10):
+            for outside in product(range(4),repeat=2):
+                row=[0]*256
+                for a,b in product(range(4),repeat=2):
+                    word=((a,b)+outside if position==0 else
+                          (outside[0],a,b,outside[1]) if position==1 else outside+(a,b))
+                    row[ix[word]]=annihilator[4*a+b,column]
+                rows.append(row)
+    return mat(rows)
+
+
+def orbit_matrix(top):
+    tensor=[r[0] for r in top.to_list()]
+    return mk([[tensor[ix[q[:slot]+(b,)+q[slot+1:]]] if q[slot]==a else K.zero
+                for slot,a,b in product(range(4),repeat=3)] for q in words])
+
+
+def same_rows(first,second):
+    a,b=mat(first.tolist()),mat(second.tolist())
+    assert len(piv(a))==len(piv(b))==len(piv(a.vstack(b)))==6
+
+
+def alternating(data):
+    relations=exact_matrix(data['relations']);assert relations.shape==(6,16)
+    u=exact_matrix(data['first']);v=exact_matrix(data['second'])
+    assert u.shape==v.shape==(4,4) and u.det()!=0 and v.det()!=0
+    for a,b in [(u,v),(v,u)]:
+        same_rows(relations,relations*sp.kronecker_product(a,b).T)
+    shifted=relations*sp.kronecker_product(sp.eye(4),u.inv()).T
+    source=mat(relations.tolist())
+    ordinary_rank=len(piv(source.vstack(mat((relations*sp.kronecker_product(u,u).T).tolist()))))
+    if 'target_relations' in data:
+        target=exact_matrix(data['target_relations']);basis=exact_matrix(data['target_basis'])
+        assert basis.shape==(4,4) and basis.det()!=0
+        same_rows(shifted,target*sp.kronecker_product(basis,basis).T)
+    annihilator=null(mat(shifted.tolist()));assert annihilator.shape==(16,10)
+    equations=top_equations(annihilator.to_Matrix());top=null(equations)
+    assert top.shape==(256,1)
+    tensor=[r[0] for r in top.to_list()]
+    diagonal=[K.from_sympy(sp.sympify(v)) for v in data['cyclic_diagonal']]
+    assert len(diagonal)==4
+    assert all(tensor[ix[q[1:]+q[:1]]]==diagonal[q[0]]*tensor[ix[q]] for q in words)
+    first_cut=mk([[tensor[ix[(a,)+q]] for q in product(range(4),repeat=3)]for a in range(4)])
+    assert len(piv(first_cut))==4
+    return {'mode':'alternating_shift','crossed_row_spaces':'equal in both orders',
+            'ordinary_first_map_union_rank':ordinary_rank,'top_kernel_dimension':1,
+            'twisted_rotation_diagonal':data['cyclic_diagonal'],
+            'graded_target_comparison':'verified' if 'target_relations' in data else 'not supplied'}
+
+
+def family_tangent(data):
+    parameters=[sp.Symbol(v) for v in data['parameters']]
+    point={t:sp.sympify(data['point'][str(t)]) for t in parameters}
+    relations=exact_matrix(data['relations'],parameters);assert relations.shape==(6,16)
+    base=mat(relations.subs(point).tolist());columns=piv(base);assert len(columns)==6
+    others=[j for j in range(16) if j not in columns]
+    block=relations[:,columns];determinant=sp.factor(block.det())
+    assert determinant.subs(point)!=0
+    annihilator=sp.zeros(16,10);sol=-block.inv()*relations[:,others]
+    for k,j in enumerate(others):annihilator[j,k]=1
+    for i,j in enumerate(columns):annihilator[j,:]=sol[i,:]
+    assert (relations*annihilator).applyfunc(sp.cancel)==sp.zeros(6,10)
+    equations=top_equations(annihilator.subs(point));top=null(equations)
+    assert top.shape==(256,1)
+    pivot_columns=piv(equations)
+    pivot_rows=piv(cols(equations,pivot_columns).transpose())
+    inverse=sub(equations,pivot_rows,pivot_columns).inv();derivatives=[]
+    for t in parameters:
+        right=-top_equations(annihilator.diff(t).subs(point))*top
+        solution=inverse*sub(right,pivot_rows,[0]);values=solution.to_list()
+        derivative=[[K.zero] for _ in range(256)]
+        for j,k in enumerate(pivot_columns):derivative[k][0]=values[j][0]
+        derivative=mk(derivative)
+        assert (equations*derivative-right).is_zero_matrix
+        derivatives.append(derivative)
+    orbit=orbit_matrix(top)
+    return {'mode':'family_tangent','relation_pivot_columns':columns,
+            'relation_pivot_determinant':str(determinant),'top_kernel_dimension':1,
+            'affine_orbit_dimension':len(piv(orbit)),
+            'affine_orbit_plus_parameter_differential_rank':len(piv(orbit.hstack(*derivatives))),
+            'parameter_count':len(parameters)}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input',required=True)
+    args=parser.parse_args();data=json.loads(Path(args.input).read_text())
+    result=family_tangent(data) if 'parameters' in data else alternating(data)
+    print(json.dumps({'status':'PASS','coefficient_field':'Q(i,sqrt(2))',**result},indent=2))
