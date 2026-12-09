@@ -1141,3 +1141,107 @@ $[\alpha:\delta]=[1:d]$ の全多項式族と無限遠 $[0:1]$ の両方で
 CY・符号像の成分所属、周期1に会わない可能性のある成分、および各成分全点の分類は
 別の証明義務であり、この終端像の還元を大域全被覆と同一視しない。
 \end{proof}
+
+\subsection{スカラー四分の一型の交換子層}
+\begin{lemma}[一変数トーラスによる符号還元の整数判定]
+\label{lem:scalar-quarter-torus-parity}
+$\nu=\sigma I$、$\sigma=\pm i$ の標準AS代数に、重み
+$(0,d_1,d_2,d_3)$、$\gcd(d_1,d_2,d_3)=1$ の一変数トーラスが作用するとする。
+$D=d_1+d_2+d_3$ と置く。
+このトーラスのある元による通常twistで逆中山の全固有値を $\{1,-1\}$ に
+できる必要十分条件は $D\not\equiv0\pmod4$ である。
+$D$ が奇数ならCY像へ、$D\equiv2\pmod4$ なら二対二符号像へ移せる。
+\end{lemma}
+\begin{proof}
+最高指標は $t^D$ なので、twist後の固有値は
+$\sigma t^{4d_j-D}$、$d_0=0$ である。
+$D$ が奇数なら $t^4=1,t^D=\sigma$ を、$D\equiv2\pmod4$ なら
+$t^8=1,t^D=\sigma$ を選べる。前者の出力は全て1であり、後者は
+$(-1)^{d_j}$ である。後者では奇数の $d_j$ がちょうど二つなので二対二となる。
+逆に出力が全て符号なら、その二乗の比から $t^{8d_j}=1$ である。
+最大公約数条件により $t^8=1$ が従う。
+$4\mid D$ なら $t^D=\pm1$ となり、最初の出力 $\sigma t^{-D}$ は符号でなく矛盾する。
+任意の非スカラー重みは共通重みを引き、差の最大公約数で割ってこの形にできる。
+共通スカラーはtwist中山を変えず、割った重みも各関係の斉次性を保つので自己同型を与える。
+この障害は指定トーラスによる通常twistだけについてのものであり、
+別の自己同型・一般のtwisting system・成分内変形からの還元を排除しない。
+\end{proof}
+
+\begin{lemma}[独立な一文字倍率によるCY像への還元]
+\label{lem:scalar-quarter-independent-letter}
+標準14641型quadratic Koszul左右AS正則代数 $A$ の逆中山が
+$\nu=\sigma I$、$\sigma^4=1$ であるとする。
+$A_1=kx\oplus U$ に関して、$x\mapsto tx$, $U$ 上恒等という全 $t\in k^*$ の
+作用が次数付き自己同型なら、$\check A\in\Phi_{\rm CY}$ である。
+この命題は $A/(x)$ のAS性やOre表示を仮定しない。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:torus-top-character-determinant}から最高指標は $t$ である。
+$H$ を $t=\sigma$ の自己同型とすると、$H^4=I$、$\chi(H)=\sigma$ なので
+補題\ref{lem:top-character-spectral-twist}により
+$\nu_{A^H}=\sigma^{-1}\sigma I=I$ となる。
+この通常twistは全次数AS性とindexed同型類を保つ。
+\end{proof}
+
+\begin{theorem}[スカラー四分の一・二交換子層の全CY像]
+\label{thm:scalar-quarter-two-commutator-image}
+固定スカラー中山 $\pm iI$ の二交換子層の全indexed像は
+$\Phi_{\rm CY}$ に含まれる。全三曲線、六追加類、全特殊値を含む。
+\end{theorem}
+\begin{proof}
+固定\path{SCALAR_QUARTER_TWO_COMMUTATORS_COMPLETE.tex}の全被覆と
+その四行の個別全域定理を入力とする。
+非公開係数表は転載せず、各表示で独立に倍率を変えられる文字を列挙する。
+\[
+\begin{array}{c|c|c}
+\text{対称射影の型}&\text{表示}&\text{独立倍率の文字}\\\hline
+\text{外側円錐曲線}&D_q,J&a\\
+\text{Segre}&Q_q,N&c\\
+\text{接する鉛筆}&P,J&b\\
+\text{交差二直線}&Q_q,T_0,T_1&a
+\end{array}
+\]
+指定文字の出現数で六関係を次数付けると各行は斉次である。
+これは母数を含む係数の値に依存しないため、一般点に限らず全許容点に適用できる。
+固定源の全母数PBW・Koszul--Frobenius証明による全次数AS性を用い、
+前補題を適用すれば主張を得る。
+
+\path{computations/verify_external_torus_reduction.py} は外部の六関係について
+指定文字の重み1・他の重み0、係数のLaurent分母と階数六の単元小行列を確認する。
+円錐曲線 $D_q$ では辞書式RREFの一般チャートを使わず、
+列 $(1,2,3,6,7,14)$（零始まり）を用いると行列式は非零定数となる。
+従って一般チャートの余分な零点を母数の除外条件に追加しない。
+円分体上の等式は両符号と $N$ の二根を含む。
+通常単冪自己同型twistによる持上げも同じindexed像なので包含を変えない。
+このCY還元をCY像全体の成分被覆とは混同しない。
+\end{proof}
+
+\begin{theorem}[スカラー四分の一・三交換子層の成分包含]
+\label{thm:scalar-quarter-three-commutator-image}
+固定スカラー中山 $\pm iI$ の三交換子層では、源の $\mathrm F$ は
+可換多項式窓とindexed同型であり、$\mathrm{TC},\mathrm{CL},\mathrm{CH}$ は
+Walsh75次元成分 $\mathcal W$ に含まれる。全点の最小周期は1である。
+\end{theorem}
+\begin{proof}
+固定\path{SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex}の四類の全被覆と
+全次数AS証明を用いる。$\mathrm F$ は三可換文字への一様スカラー斜拡大であり、
+その斜文字の倍率による通常twistで可換多項式代数となる。
+
+$\mathrm{TC},\mathrm{CL}$ の源の順序 $(a,b,c,d)$ について、
+重み $(-1,0,0,-1)$ の四位置共通一変数部分群を作用させる。
+最高テンソルの最小重みは $-2$、それとの差はそれぞれ
+$\{0,1,2\}$、$\{0,1\}$ であり、射影極限は全24個の相異なる四文字語を持つ量子窓である。
+この極限の全六関係の三角積は $(j,-j,j,-j)$、$j^2=-1$ である。
+$\mathrm{CH}$ は既に同じ三角積を持つ量子窓である。
+従って定理\ref{thm:quantum-indexed-all}により各極限はWalsh量子類であり、
+定理\ref{thm:quantum-ore-incidence}の全流入定理から三表示の所属を得る。
+極限の所属だけを根拠にしておらず、全流入定理を適用している。
+
+\path{computations/verify_external_eighth_images.py} の\texttt{quantum\_limit}は、
+源の六関係から全480交叉式を再構成し、最高直線の一意性、全四切断、
+全24語と量子関係空間の一致、全三角積を厳密に検算する。
+$\mathrm{CH}$ では重みを全て零に取る。
+源の全域AS証明と通常twistの次数別同型により、円分共役と単冪持上げにも結論が及ぶ。
+ここで源の通常同型の四類を、四つの相異なるindexed類と主張してはいない。
+一・零交換子層が残るため、スカラー二終端を処理済み終端数へ加えない。
+\end{proof}

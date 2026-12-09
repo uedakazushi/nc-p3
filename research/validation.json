@@ -1,29 +1,30 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1812,
+  "mathematical_version": 1813,
   "organization_revision": 6,
-  "scope": "十五AS成分を保持し、四分の一固有値・三重超平面の正反二終端を全域でCY・三対一符号像・反転74へ還元した。全フィルター型、全三次第一型、スカラー二類、反対角全曲線と無限遠を含む。これで30/38終端を既知成分または低位像へ還元済み。二平面残余Xと共役は対向核の行列式因子の重複度(2,1,1)により全Walsh階数14標準表示と非同型だが、Walsh成分全体への所属は未決定。残る8終端、大域全被覆、周期1非交叉成分、各成分全点分類は未完。",
+  "scope": "十五AS成分と30/38終端の還元を保持。スカラー四分の一型で、原始トーラス重み(0,d1,d2,d3)の和Dが4で割り切れないことを、そのトーラスによる符号還元の必要十分条件とした。一文字の独立倍率はCY像への還元を与え、全二交換子層（三曲線・六追加類）に適用できる。全三交換子層は多項式窓とWalsh75へ含まれる。全許容母数・円分共役・通常単冪持上げを含む。一・零交換子層、二平面残余Xと共役、残る8終端、大域全被覆・周期1非交叉成分・全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "3fd9ad66e21945d12a0632fda99cd8caa38169d8",
+  "source_baseline": "32cdc05bdf001e329f8f450ac750ccf22e348b4d",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:fourth-two-planes-residual-pencil",
-      "sections/terminal_image_reductions.tex:prop:quarter-hyperplane-sign-reduction",
-      "sections/terminal_image_reductions.tex:thm:quarter-hyperplane-full-image"
+      "sections/terminal_image_reductions.tex:lem:scalar-quarter-torus-parity",
+      "sections/terminal_image_reductions.tex:lem:scalar-quarter-independent-letter",
+      "sections/terminal_image_reductions.tex:thm:scalar-quarter-two-commutator-image",
+      "sections/terminal_image_reductions.tex:thm:scalar-quarter-three-commutator-image"
     ],
-    "checked": "固定超平面の全基底・全域AS・全自己同型を点検し、全支持指標・全曲線の両対称化・二核行列式不変量を確認。",
-    "limits": "単独自己点検。外部全消去の独立再実行、Xと共役の成分所属、残る8終端の全像、大域全被覆・全点分類は未完。"
+    "checked": "トーラス整数判定の両方向、一文字倍率の無商仮定、全二・三交換子像、固定全域AS証明、全量子流入定理の仮定。",
+    "limits": "単独自己点検。外部全消去の独立再実行、残る一・零交換子、Xと共役、8終端の全像、大域被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned quarter signed hyperplane structure and complete bases, paths and blob hashes in BASELINE",
-      "Seven exact support characters and whole antidiagonal affine chart plus infinity",
-      "Both opposite kernel-pencil divisors over Q(zeta16), retained complete Walsh-basis rank14 theorem",
-      "Retained all-bisymmetric-AS closure and elliptic reconstruction"
+      "Pinned scalar-quarter two/three-commutator complete theorems, zero symmetric block and four complete two-commutator branch proofs",
+      "Retained torus top-character determinant and ordinary twist formula",
+      "Nine whole-domain homogeneous relation certificates with Laurent unit minors",
+      "Three exact full480-equation quantum comparisons, retained full attracting theorem"
     ],
-    "retained_not_reexecuted": "全2601結果と必要資産を保持。変更節・直接依存を点検し、全原稿・全計算は再実行しない。",
+    "retained_not_reexecuted": "全2604結果と必要資産を保持。変更checkerの旧トーラス証明書一件を回帰し、全原稿・全計算は再実行しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,19 +71,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_opposite_pencils.py --input PATH",
+      "command": "python computations/verify_external_torus_reduction.py --input PATH",
       "result": "PASS",
-      "scope": "X and public Walsh period1 tensor: exact geometric multiplicities on both sides including infinity."
+      "scope": "Nine whole coefficient domains; optional fixed rank_columns avoids a generic RREF-chart zero. Old repeated-root F certificate regression passed."
     },
     {
-      "command": "python computations/verify_external_eighth_images.py --input PATH; python computations/verify_external_opposite_symmetry.py --input PATH",
+      "command": "python computations/verify_external_eighth_images.py --input PATH",
       "result": "PASS",
-      "scope": "Seven complete support character checks; antidiagonal all d and infinity with no inverted parameter. Source AS excludes alpha^2+i delta^2=0."
-    },
-    {
-      "command": "python computations/verify_external_quartic_center.py --input PATH; python computations/verify_external_center_tangent.py --input PATH",
-      "result": "PASS_MODULAR_ONLY",
-      "scope": "X at97: center5, all15 transverse first-order directions unobstructed; no exact lift or component membership inferred."
+      "scope": "TC/CL full quantum degenerations and CH exact Walsh quantum class, all480 equations and full relation spaces."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -94,29 +90,29 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal proofs17pages (new pages16–17 visually reviewed), current plan5pages; no overfull/underfull warnings. External wrapper references remain unresolved; expanded labels passed.",
+    "scope": "Scoped terminal proofs19pages (new pages17–19 visually reviewed), current plan5pages; no overfull/underfull warnings. External wrapper references remain unresolved; expanded labels passed.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/terminal_image_reductions.tex": "419766bd0bfc39caef0d09efb016fe33f07dcfdd8db526158d829ae0d1c1fd84",
-      "research/plan_ja.tex": "50c7dfc20d0cd740ce615fa762029b9268d40d6fb33ede1da007da0cf1157dc2"
+      "sections/terminal_image_reductions.tex": "d9a969e2f4e95d05b30f3709250ab1fffbef7a41780aed424a6d75f1a8d52664",
+      "research/plan_ja.tex": "1a01f33063c9874a464399595894029ec175afaf7a30b7b5c98553ab689d57b8"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2604,
-    "current_description": "全2601結果を保持。Xの非同型不変量、超平面の低位像・全像の三結果を追加。"
+    "result_count": 2608,
+    "current_description": "全2604結果を保持。トーラス整数判定、一文字倍率、二交換子全CY像、三交換子成分包含の四結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target3fd9ad66 synchronized in shared hubb12cc014be2d35ef58287d699c116ee453644e71 v1.168; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target32cdc05b synchronized in shared hub955f20578a12ca8a51d0328973287464e703e8be v1.169; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

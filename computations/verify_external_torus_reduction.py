@@ -5,6 +5,8 @@ Input: six `relations` of length16, `weights` on the four letters,
 `parameters` (all required nonzero), `nakayama_exponents`,
 `torus_parameter_exponent`, `expected_exponents`, and optionally
 `cyclotomic_order` (default16), `root_symbol` (default v).
+Optional `rank_columns` chooses a fixed six-column chart when the generic
+RREF chart has extra zeros on the allowed domain.
 Every coefficient denominator and a selected rank-six minor must be
 Laurent units. Thus the certificate includes every permitted parameter,
 not just its generic point. The AS hypothesis is supplied separately;
@@ -47,7 +49,10 @@ def certificate(data):
     matrix = DomainMatrix(rows, (6,16), field).to_sparse()
     _, pivots = matrix.rref()
     assert len(pivots) == 6
-    assert laurent_unit(matrix.extract(range(6), pivots).det())
+    chart=data.get('rank_columns',list(pivots))
+    assert len(chart)==6 and len(set(chart))==6
+    assert all(isinstance(j,int) and 0<=j<16 for j in chart)
+    assert laurent_unit(matrix.extract(range(6), chart).det())
     weights = data['weights']
     assert len(weights) == 4 and all(isinstance(n,int) for n in weights)
     # Each supplied row is homogeneous. This survives any vanishing
@@ -66,7 +71,7 @@ def certificate(data):
     assert target == data['expected_exponents']
     assert all(4*n % order == 0 for n in target)
     return {'field':str(field), 'nonzero_parameters':list(map(str,parameters)),
-            'all_parameter_rank_six_pivots':list(pivots),
+            'all_parameter_rank_six_pivots':list(chart),
             'torus_weights':weights, 'relation_weights':row_weights,
             'top_weight_by_character_lemma':sum(weights),
             'target_nakayama_exponents':target,

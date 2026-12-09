@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v133
+# 依存・一次文献・証明位置 — 2026-12-09 / v134
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1013,3 +1013,27 @@ Xのmod97,i=22,sqrt2=14では既存quartic_center checkerで五次までの経�
 三次第二型の反対角全曲線は、源のalpha=1,delta=dとalpha=0,delta=1の二チャートから全256係数を外部生成する。右巡回で末尾がx,y,zなら-i、tならiを掛ける。公開verify_external_opposite_symmetry.pyへ元指数[4,4,4,12]、opposite_diagonal=[1,1,-1,v^4]、母数[d]または空、unit_polynomials=[]を入力する。全256対称式、非零定数トップ係数、可逆定数D、両隣接6・対向8が両チャートでPASS。全AS域alpha²+i delta²≠0を保持し、除外点をASと認定しない。既存の全両対称AS閉包定理を適用して反転74への肯定的包含を証明する。これで正反二終端を加えて計30/38終端、残りは位数4二平面一・scalar quarter二・位数2四・CY一の八終端である。
 
 次の固定SCALAR_QUARTER_ALL_BASES_COMPLETE.tex（blob d73951095dc0373a2e904067098d53431ce00c62）は全入口を取得した。非空基底のcor:scalar-quarter-nonempty-completeが次の必要入力であり、その係数表・全域AS・空基底排除の依存はまだ採用していない。当該ラベルは固定SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex（blob e5d7200e4f79fedca48d7b4e114789d1e29cd573）にあり、その全文も取得した。交換子数1/2/3、基点正次元、有限長4/3/2/1の全参照を列挙するが、それぞれの分類・AS証明は未採用である。次に一層の直接依存を選択取得する。XのWalsh標準表示への直接比較は否定済みなので再試行せず、必要なら正の変形・一般核鉛筆構造に切り替える。新規性・独立監査は未確定である。
+
+## スカラー四分の一型の全二・三交換子像とトーラス判定
+
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fのresearch/proofs/から次を全文読んだ。二・三交換子の全被覆を外部分類入力とし、個別残存族の全域PBWとKoszul--FrobeniusによるAS証明を確認した。上流の全射影排除・全消去を独立に再実行したものではない。
+
+| 固定ファイル | blob |
+|---|---|
+| SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex | c7c6b58fcb0503c5cb60349352345b415d23d0d5 |
+| SCALAR_QUARTER_ZERO_SYMMETRIC_BLOCK.tex | 01e0c7c3594b45e4986a280a5da4c985c545f5e6 |
+| SCALAR_QUARTER_TWO_COMMUTATORS_COMPLETE.tex | 40d7a36c81b2a65211f925a01dae3b6c2321ad44 |
+| SCALAR_QUARTER_CONIC_OUTSIDE_COMPLETE.tex | 23cc1c4e1d24e106678b807b21a92d1781ff5b1c |
+| SCALAR_QUARTER_SEGRE_COMPLETE.tex | 1d21ec809cd01741a5e76b0d204d5cb5972482c5 |
+| SCALAR_QUARTER_TANGENT_LINE_COMPLETE.tex | fd9f0e01d23fd793ddcb744a9cb60782b420142b |
+| SCALAR_QUARTER_INTERSECTING_LINES_COMPLETE.tex | d72691c6d5daf071dd85e7fa34d84c4bcf43495b |
+
+一文字独立倍率の補題は商のAS性やOre表示を仮定せず、保持する全次数の最高指標=行列式を使う。本研究の原始トーラス整数判定はD mod4の必要十分性を証明し、D=0の障害を指定トーラスだけに限定する。固定TERMINAL_FAMILY_PRESENTATIONS.tex（blob90cb456b5a79ccdcdeb105978b7959f09ff8bb90）も全文取得した。同稿のTCに対する通常twistのCY/負CY障害とは矛盾しない：新判定ではTCの重み(0,1,2,3)、D=6は二対二符号像へ送るのであり、CYを与えない。本稿でのTCのWalsh所属は別の全量子流入定理による。
+
+二交換子の全九表示をverify_external_torus_reduction.pyへ外部入力する。cyclotomic_order=8,root_symbol=v, sigma=v²、元指数[2,2,2,2]、torus_parameter_exponent=2、出力全零。weightsは本文の独立文字だけ1とする。三曲線だけparameters=[q]、他は空、Segre Nの根はzeta=v。係数分母はqの冪だけで、固定源の除外母数は別途保持する。円錐Dだけrank_columns=[1,2,3,6,7,14]を使うと単元小行列が全q≠0で有効となる。この任意指定をcheckerへ追加し、旧repeated-root Fの入力も回帰してPASSした。指定なしの従来動作は変えない。全九件の斉次性・階数六・指標式が厳密PASSである。
+
+三交換子のFは既知の可換多項式環の通常twistである。TC/CLの固定六関係をverify_external_eighth_images.pyのquantum_limitへ供給し、weights=[-1,0,0,-1]とする。全480交叉・最高直線・全四切断・全24量子語と関係空間・全三角積をQ(i,sqrt2)上で確認した。重み差はTCが0,1,2、CLが0,1である。CHはweights=[0,0,0,0]で同じWalsh量子類を確認した。全AS性は固定源の全重なり解消とFrobenius双対を入力とし、有限計算を全次数証明へ置き換えない。源の係数表・元テンソルは公開repoに保存しない。
+
+次の一交換子層の入口も取得済み：SCALAR_QUARTER_ONE_COMMUTATOR_COMPLETE.tex（blob d3e38de27f00beac7d1d6d3a902b8137c1597070）、SCALAR_QUARTER_POSITIVE_DIMENSIONAL_BASE_COMPLETE.tex（blob ba15a1f01c3bc873dd5067e1969f63d21409870a）、SCALAR_QUARTER_FOUR_INDEPENDENT_POINTS_COMPLETE.tex（blob d3ca92747e22ec94de90d1565594403de15747b2）。後二つは1–170行指定で末尾まで取得した。各表示の個別全域分類をまだ一括採用していない。MODULI_PRIMITIVE_POSITIVE_COMMUTATORS.tex（blob3665b4713361e80c215707814a63b542eb684016）も全文読んだ。有限射影群の残余A_v,C_u,Q1,Qcon1を選択取得する入口として使い、通常graded成分の個数・次元・一意性をindexed側へ移さない。次は正次元または有限一交換子の一群を、独立倍率と原始トーラス判定でまとめて処理する。一・零交換子が残るので還元済み終端数は30/38のままである。
+
+直近の入力SCALAR_QUARTER_SMOOTH_CONIC_COMPLETE.tex（blob d304fcc81414c39299eba6320f51860b894b16e7）も全文取得した。全tauの反復Ore・PBW証明、二類の全被覆と全群を読んだ。有限自己同型H=diag(i,-1,-1,1)は全六関係を保つ。次は最高指標iを厳密検算してCY還元を完成する。非連結群の最高指標へトーラス補題を無条件に使わず、トップを直接比較する。
