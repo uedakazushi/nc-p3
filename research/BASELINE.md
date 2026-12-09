@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v128
+# 依存・一次文献・証明位置 — 2026-12-09 / v129
 
 ## 共鳴二成分所属の構造的入力
 
@@ -933,4 +933,14 @@ quantum_limitは固定m=4027をcyclotomic_order=16,root_symbol=vで入力する�
 
 新しい一般補題は同変Koszul分解と全次数の重み成長から最高指標=detを一変数トーラス上で導く。公開 `verify_external_torus_reduction.py --input PATH` の入力は外部six relations、weights、parameters（非零）、nakayama_exponents、torus_parameter_exponent、expected_exponents。既定体Q(zeta16)、文字v。a=v^2としFのd、Gのtを変数として全Laurent域を確認する。F,G,J,Kのweightsは(0,0,1,0)、s=v^2。Mは(0,2,1,0)、s=v^6。Eは(0,1,0,1)、s=v。Jではq=a^j,j=1,3,5,7、G,K,M,Eは両符号。Q/Vでは固定DETMINUS1の基底を使いh=v、i=±v^4、weights=(1,1,0,0)、s=v^-1。全17ケースで全行同次性、係数分母とrank6小行列式のLaurent単元性、出力指数を確認した。これは特殊母数の欠落を防ぐ証明書であり、源の全AS性は固定の全次数証明を入力とする。Q/V全h非零への還元は全母数の二平面自己同型と中山公式から直接証明した。
 
-次手の源トップは固定QUANTUM_I33_REDUCTIONのA1,A2,B1,B2からSA1,ZA2,XB1,YB2を種に回収する。右巡回で末尾中山固有値の負を掛け、全480交叉と切断階数6を検査してから使う。Hの六関係による探索的mod97(i=22,sqrt2=14)計算はaffine接77、軌道61、対向階数8。同じmod97でlambda=0,-1,1,2,3,4,7,infinityの八点も全て同じ三数値となった。二隣接切断階数6は確認したが、これはまだ成分所属・局所次元・形式環の認証ではない。四曲線全域の所属が次の証明義務で、通常twistの障害だけで新成分としない。元係数・元テンソルは一時領域だけに置き、再開時はこの固定出典と変換規約から再生成する。
+次手の源トップは固定QUANTUM_I33_REDUCTIONのA1,A2,B1,B2からSA1,ZA2,XB1,YB2を種に回収する。右巡回で末尾中山固有値の負を掛け、全480交叉と切断階数6を検査してから使う。Hの六関係による探索的mod97(i=22,sqrt2=14)計算はaffine接77、軌道61、対向階数8。同じmod97でlambda=0,-1,1,2,3,4,7,infinityの八点も全て同じ三数値となった。二隣接切断階数6は確認したが、これはまだ成分所属・局所次元・形式環の認証ではない。四曲線全域の所属は以下の肯定的比較で決定した。通常twistの障害を成分所属の障害にしない。元係数・元テンソルは一時領域だけに置き、再開時はこの固定出典と変換規約から再生成する。
+
+## 二重八乗根残余の全反転74像と全高位終端の還元
+
+新しい `thm:repeated-eighth-curves-reversible` は固定QUANTUM_I33の全有限表と無限遠表だけを外部入力とする。非公開係数を保存せず、公開 `verify_external_opposite_symmetry.py --input PATH` に256 tensor、parameters、opposite_diagonal、nakayama_exponentsを供給する。係数体はQ(a)(lambda), a^4=-1。有限表ではopposite_diagonal=(-a^2,a^2,-1,1)、無限遠では(a^2,-a^2,-1,1)。源の中山指数は(1,1,5,5)。全係数が母数の多項式で定数非零係数を持つこと、両位置2,3の変換が常に可逆なこと、元の全捻れ巡回式と変換後の二対向交換の全256恒等式を厳密確認した。一般切断階数(6,6,8)も確認したが、全特殊点のAS性は前項の固定全次数入力による。lambda=1のH、0,-1,infinityを捨てていない。
+
+採用した内部構造依存は `marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure` の仮定・証明全体と `elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction` の既約性・既知反転成分との一致であり、今回再読した。前者の長い印付きGram平滑化の全先行補題を独立に再監査したものではない。全AS両対称窓を楕円鉛筆閉包へ含めるので、接次元77や有限点対応に頼らずB所属を得る。四曲線の全同型・他成分との全交叉は別義務として残る。
+
+探索時のmod97二次障害はlambda=2の16次元横断で共通一次因子を持つ二二次式となったが、これを全形式環やWalshとの交叉の証明には採用していない。隣接関係の対称化核は零、対向像の対称化核は一線という区別が明示的変換の発見に寄与した。探索値の全再計算は新しい所属定理の再現には不要である。
+
+固定CLASSIFICATION_ATLAS.csv（blob e7936f57142f77f52b7d4fdd8619c95d42ecc6bb）の全39行を再確認した。位数1,2,4,8,16の件数は1,4,14,11,8。高位19終端は全域で既知成分または位数4以下へ還元済み。次は固定SEMISIMPLE_FOURTH_ROOT_SIMPLE.texの全像を取得する。源終端数・源成分数をtargetの成分数に移さず、全終端像被覆と周期1非交叉成分排除を分離する。

@@ -1,30 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1807,
+  "mathematical_version": 1808,
   "organization_revision": 6,
-  "scope": "十五AS成分と既存の全点・全ファイバー定理を保持。位数16全像と位数8九終端は既知成分または低位像へ還元済み。二重八乗根のF,G,J,K,M全域を三対一符号型へ、E,Q,V全域を四単純位数4へ還元した。最高指標=行列式を一変数トーラス上で証明し、全17符号・母数ケースをLaurent単元証明書で確認。残余Hと射影直線族はlambda=1で接続する四曲線に集約した。通常twistでの位数低下には障害があるが、indexed成分所属は未決定。低位像の全所属、周期1非交叉成分、全点分類、大域被覆は未完。",
+  "scope": "十五AS成分と既存全点・全ファイバー定理を保持。二重八乗根の四残余曲線は全域で反転74次元成分Bへ含めた。有限lambdaではD=diag(-a^2,a^2,-1,1)を位置2,3へ施すと両対向交換に対称、無限遠も符号を変えた同じ変換で成立する。全多項式恒等式と既存の全両対称AS閉包定理による肯定的包含であり、接次元による推測ではない。これで位数8の十一終端と位数16の八終端、計19高位終端の全像を既知成分と位数4以下の像へ還元した。残る19低位終端、周期1非交叉成分、各成分の全点分類、大域被覆は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "87a067b92091f60945ac9f59ad73ceab54cc538a",
+  "source_baseline": "0fb6f5b23b8ad950bedc398814888f95e7a4d7c5",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:lem:torus-top-character-determinant",
-      "sections/terminal_image_reductions.tex:prop:repeated-eighth-torus-reductions",
-      "sections/terminal_image_reductions.tex:cor:repeated-eighth-four-curve-remainder"
+      "sections/terminal_image_reductions.tex:thm:repeated-eighth-curves-reversible",
+      "sections/terminal_image_reductions.tex:cor:all-eighth-terminal-images"
     ],
-    "checked": "同変分解の最高指標、全次数重み成長、八種の全母数・全符号トーラス、非零Laurent小行列式、H/射影直線の全自己同型と特殊値接続、nu四乗の通常twist障害を点検。",
-    "limits": "単独自己点検。残余四曲線・低位像の全所属、全忘却ファイバー、周期1非交叉成分、大域全分類、独立監査は未完。"
+    "checked": "有限lambdaの全多項式恒等式・無限遠・全根共役・全AS入力・lambda1のH接続・全両対称AS閉包定理・楕円鉛筆の既知B成分同定・全終端計数を点検。",
+    "limits": "単独自己点検。長い既存平滑化依存の全独立監査、全低位像、全忘却ファイバー、全交叉、周期1非交叉成分、大域全分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Equivariant Koszul resolution and all-degree standard Hilbert series",
-      "Pinned repeated22 whole classification and all eight families/automorphism branches",
-      "Exact homogeneous-row and Laurent-unit certificates for17 cases",
-      "Pinned H/quantum-i33 full AS ranges and finite projective automorphism groups",
-      "Pinned lambda1 coefficient comparison to H and polynomial infinity chart"
+      "Pinned quantum-i33 polynomial finite and infinity top tensors",
+      "Exact constant opposite diagonal changes at positions2,3",
+      "Retained all-bisymmetric-AS elliptic-closure theorem",
+      "Retained elliptic-pencil reconstruction and reversible74 identification",
+      "Pinned entire38-terminal atlas count"
     ],
-    "retained_not_reexecuted": "全2587既存結果・資産を保持。直接依存を選択点検し、全原稿・全計算は再実行しない。",
+    "retained_not_reexecuted": "全2590既存結果・資産を保持。直接の構造依存を選択点検し、全原稿・全計算は再実行しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -71,9 +70,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_torus_reduction.py --input PATH (all17 cases)",
+      "command": "python computations/verify_external_opposite_symmetry.py --input PATH (finite and infinity)",
       "result": "PASS",
-      "scope": "Exact Q(zeta16) homogeneous rows, Laurent-unit coefficients and rank-six minors, complete sign/parameter/conjugate spectral outputs."
+      "scope": "Q(a)(lambda), a^4=-1, all polynomial coefficients and all conjugates. Exact two opposite symmetries, original twisted cyclic equation, constant invertible changes and nonzero top coefficient."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -85,29 +84,29 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal-image section9 pages and current plan5 pages compiled. New proof pages3,8,9 rendered and visually checked. No overfull/underfull boxes. Whole-manuscript rebuild not rerun.",
+    "scope": "Scoped terminal-image section9 pages and current plan5 pages compiled. New membership and full-cover page9 rendered and visually checked; prior torus pages3,8 were checked in version1807. No overfull/underfull boxes. No whole-manuscript rebuild.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/terminal_image_reductions.tex": "0ceded9a178d4dff664e24a0219d24e05a57169a759fd38690bbccfa6389608e",
-      "research/plan_ja.tex": "ac862a367117620767ef678d8a76a7af33b9d47565058bb471ede1c7ad734873"
+      "sections/terminal_image_reductions.tex": "096296f469477dbc03491fede3ec0ec5dd717817ee22f0a74c836d124911e633",
+      "research/plan_ja.tex": "7caca39877f318b84c79a1273b49604c330293d4eaa4c86b43eef7968176ab6d"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2590,
-    "current_description": "全2587結果・資産を保持。トーラス指標補題、二重八乗根八種の全域低位還元、残余の四曲線集約と通常twist障害を追加。"
+    "result_count": 2592,
+    "current_description": "全2590結果・資産を保持。二重八乗根残余の全B所属と全十一八乗根終端・全19高位終端像の還元を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target87a067b9 synchronized in shared hub0023e0822d90ee9fe713419808b4d04e4361bb51 v1.163; full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target0fb6f5b2 synchronized in shared hub0d27320166a875f7fdfe0a4514dfe3b94ba341bb v1.164; full-content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
