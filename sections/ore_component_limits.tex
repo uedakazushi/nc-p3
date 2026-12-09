@@ -1,0 +1,148 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{内的Ore作用の極限による量子成分への所属}
+\begin{theorem}[全母数の内的Ore収縮]
+\label{thm:inner-ore-quantum-contraction}
+$0\le i<j\le2$ の母数 $\mu_{ij}$、母数 $\nu_i,c_i,e$ を取り、
+$1+e\mu_{ij}$ と $s_i=1+e\nu_i$ は全て可逆とする。
+$Q_{ji}=1+e\mu_{ij},Q_{ij}=Q_{ji}^{-1},Q_{ii}=1$ と置く。
+三変数量子代数 $B_e$ の関係を $x_jx_i=Q_{ji}x_ix_j$ とし、
+\[
+ S(x_i)=s_ix_i,\qquad
+ \delta(x_i)=x_i\sum_{j=0}^2 c_j\frac{Q_{ji}-s_i}{e}x_j
+\]
+と定める。各商 $(Q_{ji}-s_i)/e$ は上の係数環上で正則であり、
+$e=0$ を除く必要はない。このデータは反復Ore族 $B_e[z;S,\delta]$ を与え、
+全点で標準14641型quadratic Koszul左右AS正則、各次数で自由である。
+全indexed像は量子60次元成分 $\mathcal L$ に属し、最小周期1である。
+
+$M_{ji}=\mu_{ij},M_{ij}=-\mu_{ij},M_{ii}=0$ と書けば、特殊ファイバーは
+可換多項式環上の二次導分Ore代数
+\begin{equation}\label{eq:inner-ore-special-derivation}
+ k[x_0,x_1,x_2][z;D],\qquad
+ D(x_i)=x_i\sum_j c_j(M_{ji}-\nu_i)x_j
+\end{equation}
+である。従ってこの形の全二次導分について量子成分への肯定的な所属証明書を得る。
+一般の二次導分全体をこの形で尽くすとは主張しない。
+\end{theorem}
+\begin{proof}
+$Q_{ji}$ と $s_i$ はともに $e=0$ で1になる。
+逆数を含む場合も、分子の $e$ を消せば分母は $1+e\mu_{ij}$ だけになる。
+従って表示は局所化した多項式係数環 $R$ 上で定義される。
+$B_e$ は全母数で量子PBW基底を持ち、$R$ 上自由である。
+$S$ は可逆な対角自己同型である。
+
+$e\ne0$ で $w=e^{-1}\sum_jc_jx_j$ と置けば
+\[
+ \delta(b)=wb-S(b)w
+\]
+である。この式は $S$-導分恒等式を満たし、関係も保つ。
+生成元上の値は既に $R$ 上で定義されているため、
+$B_e$ の $R$ 上の自由性から、これらの恒等式は $e$ を反転しなくても成立する。
+従って $B_e[z;S,\delta]$ は全域で存在する。
+順序 $x_0<x_1<x_2<z$ の二次規則は降下し、
+Ore整合性により全曖昧性が解消する。これで全次数自由性とKoszul性を得る。
+可逆な量子Ore拡大を三回用い、既存のOre全次数定理から左右AS次元4が従う。
+
+$e\ne0$ では $z'=z-w$ と変更すると $z'b=S(b)z'$ となり、
+四生成量子多項式代数そのものである。
+特殊値を含めて最高Koszul交叉の次元は1なので、その核直線は正則な族となる。
+稠密開部分の像が $\mathcal L$ に入り、この成分は閉であるため、全族が属する。
+最後に $e=0$ の係数を取ると式\eqref{eq:inner-ore-special-derivation}を得る。
+これは固定された一つの軌道の極限を仮定する議論ではなく、実際の平坦族である。
+\end{proof}
+
+\subsection{任意の対称三次形式からの中心PBW持上げ}
+二次式と三次式の完全対称化をそれぞれ $\operatorname{sym}_2,\operatorname{sym}_3$ と書く。
+例えば $\operatorname{sym}_2(xy)=(xy+yx)/2$ である。
+\begin{theorem}[三次ポテンシャルによる67次元成分への包含]
+\label{thm:cubic-potential-central-component}
+$f\in k[x_0,x_1,x_2]_3$ とし、巡回添字 $(i,j,k)$ に対して
+\[
+ r_i=[x_j,x_k]-\operatorname{sym}_2(\partial_i f),\qquad
+ S_f=T(k^3)/(r_0,r_1,r_2)
+\]
+と置く。$S_f$ が標準三次元quadratic Koszul左右AS正則であると仮定する。
+任意の対称行列 $N=(n_{ij})$ と任意の $\beta\in k^3$ に対し
+\[
+ A_{f,N,\beta}=
+ k\langle x_0,x_1,x_2,t\rangle/
+ ([t,x_i],\ r_i-t\sum_jn_{ij}x_j-\beta_it^2)
+\]
+は標準14641型quadratic Koszul左右AS正則である。
+そのindexed窓は中央PBWの67次元成分 $\mathcal P=R(1,3)$ に属し、最小周期1である。
+商 $S_f$ の点曲線の滑らかさは要求しない。
+一般の正規一次元を持つ全代数について、この対称表示の存在を仮定するものではない。
+\end{theorem}
+\begin{proof}[全次数AS性]
+$r_i$ の交代部分は $\bigwedge^2k^3$ の基底なので三関係は独立であり、
+\[
+ w_3=\sum_i x_i\otimes r_i=\sum_i r_i\otimes x_i
+       =\operatorname{Alt}(x_0x_1x_2)-3\operatorname{sym}_3(f)
+\]
+は非零である。$S_f$ の仮定から三次Koszul交叉は一次元であり、これを $w_3$ が生成する。
+持上げ $\alpha(r_i)=\sum_jn_{ij}x_j$ と $\beta(r_i)=\beta_i$ に対し、
+$N=N^t$ より $(\alpha\otimes1-1\otimes\alpha)w_3=0$、
+また $(\beta\otimes1-1\otimes\beta)w_3=0$ である。
+従って定理\ref{thm:regular-normal-linear}の全PBW条件が成立する。
+同定理のRees構成と正則中心元の比較が全次数Koszul・左右AS性を与える。
+\end{proof}
+\begin{proof}[一般Sklyaninからの特殊化]
+三次形式の空間で、$\mathrm{SL}_3$ によるHesse鉛筆
+$a(x_0^3+x_1^3+x_2^3)+b x_0x_1x_2$ の移動は稠密である。
+実際、$a=1,b=0$ での微分は、六つの $3x_i^2x_j$ ($i\ne j$)、
+二つの $3x_0^3-3x_2^3,3x_1^3-3x_2^3$、
+$x_0^3+x_1^3+x_2^3$ と $x_0x_1x_2$ からなり、三次式十次元全体を張る。
+この鉛筆の関係は通常のSklyanin表示で
+\[
+ (p,q,s)=(1-b/2,-1-b/2,-3a)
+\]
+に当たる。滑らかなSklyaninの許容開集合と交わり、その中は稠密である。
+例えば $(a,b)=(1,0)$ で三係数は非零で、既存のHesse判別条件も非零となる。
+従って一般の三次形式の $S_f$ は、代数閉拡大後に滑らかなSklyanin商となる。
+対称行列と定数欄も基底変更で同じ種類の欄へ移るので、
+一般点の $A_{f,N,\beta}$ は $\mathcal P$ に属する。
+
+指定された $f_0,N,\beta$ への包含を全次数で示す。
+独立変数 $u_\alpha$ を三次単項式ごとに取り、
+$K_0=k(u_\alpha)$、$D=K_0[[e]]$ 上で
+\[
+ f_e=f_0+e\sum_{|\alpha|=3}u_\alpha x^\alpha
+\]
+と置き、$N,\beta$ は固定する。
+幾何学的一般ファイバーは前段の許容開集合に入り、特殊ファイバーも仮定と前段のPBW証明でASである。
+各次数の有限 $D$ 加群は、一般階数と特殊ファイバーの次元がともに
+$\binom{n+3}{3}$ である。DVR上の有限加群の構造定理により、その次数片は自由である。
+これを全 $n$ に適用するので、有限次数だけの平坦性検査ではない。
+
+二次関係の商も自由であり、最高Koszul交叉を定める有限行列は一般・特殊の双方で核次元1である。
+階数255の単元小行列を用いれば、その核は基礎変換と可換な自由直線になる。
+従って最高テンソルの射影族は特殊点まで正則に延びる。
+$\mathcal P$ の閉性から特殊窓が属し、体拡大からの降下で元の $k$ 点も属する。
+AS軌跡全体の開性や一様有限AS認識を、この議論の仮定にしていない。
+\end{proof}
+
+\begin{corollary}[二変数Hamiltonianの全係数]
+\label{cor:binary-hamiltonian-central-component}
+任意の二変数三次式 $f(x,y)$、二次式 $g(x,y)$、一次式 $h(x,y)$ に対して
+\[
+ H=f+tg+t^2h,\qquad
+ A_H=k[x,y,t][z;D],\quad
+ D(x)=\partial_yH,\ D(y)=-\partial_xH,\ D(t)=0
+\]
+は全係数で標準14641型quadratic Koszul左右AS正則であり、
+そのindexed窓は $\mathcal P$ に属する。全点の最小周期は1である。
+\end{corollary}
+\begin{proof}
+表示は可換三変数環上の二次導分Ore拡大であり、全次数PBW・Koszul・AS性を持つ。
+$t=0$ の商も同じ二変数環上の導分Ore拡大で標準三次元ASとなる。
+前定理で三変数を $(x,y,z)$、三次形式を $f(x,y)$ とし、
+$N$ を $g$ のHessianに零の第三行・列を加えたもの、
+$\beta=(\partial_xh,\partial_yh,0)$ と取れば、正確にこの六関係になる。
+従って全係数の成分所属が従う。
+\end{proof}
+
+二つの構造証明の有限な恒等式部分は
+\path{computations/verify_ore_component_limits.py}が再生成する。
+内的収縮の四曖昧性は全十母数の有理関数体上で検算し、分母が $e=0$ で単元になることも確認する。
+三次式の全十係数での巡回恒等式、対称PBW条件、Hesse微分の十次行列式も厳密に検算する。
+これらの有限検算と、上記の全次数・全特殊点の構造証明を区別する。
