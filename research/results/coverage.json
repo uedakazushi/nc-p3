@@ -8540,7 +8540,7 @@
     },
     {
       "id": "ISOLATED-SPLIT-TWO-CY-PRESENTATIONS",
-      "statement": "The pinned zero-commutator exceptional N is the same indexed isolated split59 class as DX1. Over Q(beta), beta^2=-3, its scaled alternating operator 8 M^dagger M has discriminant -2^20*3^3 and e3^2-e1^2*e4=-2^10*beta, with all required split color ranks and pure blocks invertible. In the entire graded fiber A_t based on DX1, Nakayama=diag(t^-2,t^2,t^2,t^-2), so exactly t=+1,-1 are CY. The distinct actual commutator dimensions identify N with A_-1. Thus exactly two ordinary CY classes occur over this indexed class.",
+      "statement": "The pinned zero-commutator exceptional N is the same indexed isolated split59 class as DX1. Over Q(beta), beta^2=-3, its scaled alternating operator 8 M^dagger M has discriminant -2^20*3^3 and e3^2-e1^2*e4=-2^10*beta, with all required split color ranks and pure blocks invertible. In the entire graded fiber A_t based on DX1, the cyclic operator in lem:top-character-spectral-twist is diag(t^-2,t^2,t^2,t^-2), so exactly t=+1,-1 are CY. The distinct actual commutator dimensions identify N with A_-1. Thus exactly two ordinary CY classes occur over this indexed class.",
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/terminal_image_reductions.tex:thm:isolated-split-two-cy-presentations",
       "dependencies": [
@@ -8575,13 +8575,14 @@
     },
     {
       "id": "CY-ZERO-FOUR-POINT-REMAINDER",
-      "statement": "The indexed image of every standard zero-commutator CY source with four distinct symmetric base points is covered by L,Q,N,B,isolated split,CP and the two pinned AZ2 ordinary representatives L_omega^+ and L_omega^-. Only the last two representatives and CP remain unidentified against the known15 components in this statement. This does not assert that the two AZ2 representatives are distinct indexed classes, nor does it cover all colliding-base-point sources.",
+      "statement": "The indexed image of every standard zero-commutator CY source with four distinct symmetric base points is covered by the seven known components L,Q,N,B,isolated split and the two isolated3+1 components, together with CP. Only CP remains unidentified against the known17 components. The complete source table is covered; other colliding-base-point sources are a separate obligation.",
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/terminal_image_reductions.tex:cor:cy-zero-four-point-remainder",
       "dependencies": [
         "CY-ZERO-FOUR-POINT-ORE-GAUGES",
         "ISOLATED-SPLIT-TWO-CY-PRESENTATIONS",
-        "CY-ZERO-FOUR-POINT-BOUNDARY-FLOWS"
+        "CY-ZERO-FOUR-POINT-BOUNDARY-FLOWS",
+        "SEVENTEEN-DISTINCT-AS-COMPONENTS"
       ],
       "verification": [
         "Pinned complete four-point source table and all-source closure comparison"
@@ -8589,6 +8590,57 @@
       "dependency_review": {
         "date": "2026-12-09",
         "scope": "Sole-researcher proof review and exact characteristic-zero comparisons; pinned all-degree source AS and completeness inputs adopted, not independently audited in full."
+      }
+    },
+    {
+      "id": "CY-NORMAL-CUBIC-POLYSTABILITY",
+      "statement": "A standard CY four-tensor supported on words with exactly one distinguished z, with a top-fixing operator sigma on its three-dimensional complement having characteristic polynomial X^3-omega^eta for primitive cube root omega and eta=+/-1, is polystable under the full four-position group. In an eigenbasis only the three count types(2,0,1),(1,2,0),(0,1,2) or their reversal occur. AS semistability forces all three; positive diagonal scaling balances their squared norms, while distinct unit eigencharacters kill off-diagonal Gram entries.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/global_component_coverage.tex:lem:cy-normal-cubic-polystability",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "verification": [
+        "computations/verify_external_cy_normal_line.py PATH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-09",
+        "scope": "Sole-researcher structural proof review, exact characteristic-zero comparisons and rigorous good-prime rank bounds. Fixed source Koszul filtration and Frobenius proof adopted; no independent full audit."
+      }
+    },
+    {
+      "id": "SEVENTEEN-DISTINCT-AS-COMPONENTS",
+      "statement": "The pinned AZ2 exceptional CY representatives L_omega^+ and L_omega^- define two distinct projective59-dimensional irreducible components, both outside the previous15. Thus at least17 distinct AS components are certified, all meeting minimal period1. Each new component has exactly one semistable orbit, equal to its entire AS locus; all its AS points are smooth in the ambient two-cut locus and have no AS intersection with any other component. Exact normal-operator and central-extension comparison over Q(sqrt(-3)), good-prime tangent/orbit60=60, and polystability prove the assertions. The central ternary cubic rotation polynomials X^3-omega^(-eta) distinguish the two indexed classes via central-line cancellation. This is a lower bound, not global coverage.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
+      "dependencies": [
+        "CY-NORMAL-CUBIC-POLYSTABILITY",
+        "sections/global_component_coverage.tex:lem:central-line-indexed-cancellation",
+        "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component"
+      ],
+      "verification": [
+        "computations/verify_external_cy_normal_line.py PATH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-09",
+        "scope": "Sole-researcher structural proof review, exact characteristic-zero comparisons and rigorous good-prime rank bounds. Fixed source Koszul filtration and Frobenius proof adopted; no independent full audit."
+      }
+    },
+    {
+      "id": "ISOLATED-NORMAL-LINE-FULL-GRADED-FIBERS",
+      "statement": "Over each new isolated3+1 indexed class q_eta, the full ordinary graded fiber consists of A_eta^{h_(t,j)}, where h acts on U as sigma_eta^j and on z by t, j=0,1,2 and t in k*. These parameters are unique up to graded isomorphism. The graded automorphism group at every parameter is exactly {u h_(s,k):u,s in k*,k=0,1,2}, an abelian2-dimensional group with3 components and no special-value enlargement. Exact spectral support of the centralized ternary cubic gives Aut_gr(S)=Gm x mu3; full four-position stabilization and trivial twisted conjugacy give the full fiber. The original A_eta at(j,t)=(0,1) is its unique CY graded class.",
+      "status": "proved_under_stated_hypotheses",
+      "proof": "sections/global_component_coverage.tex:thm:isolated-normal-line-full-graded-fibers",
+      "dependencies": [
+        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
+        "sections/global_component_coverage.tex:lem:central-line-indexed-cancellation"
+      ],
+      "verification": [
+        "computations/verify_external_cy_normal_line.py PATH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-09",
+        "scope": "Sole-researcher structural proof review, exact characteristic-zero comparisons and rigorous good-prime rank bounds. Fixed source Koszul filtration and Frobenius proof adopted; no independent full audit."
       }
     }
   ]
