@@ -1275,3 +1275,141 @@ $A_x$ は(QSL1),(QSL2)の $R=(Z_xB_x)^{\mathsf t}$ の全十一行を使う。
 再現するのはこの一つの行列と上の小行列式だけでよく、全支持分類や全原稿の再計算は要らない。
 非公開係数表自体は転載しない。
 \end{proof}
+
+\begin{proposition}[四角形追加類の量子交叉への同定]
+\label{prop:selected-cycle-extra-quantum}
+固定as4の四角形追加類 $P_{\rm exc}$ の両中山符号は、添字保持同型によって
+同じ量子類 $B_i$ に一致する。従って
+\[
+ [P_{\rm exc}]\in\mathcal L\cap\mathcal Q\cap\mathcal C_-\cap\mathcal W,
+ \qquad [P_{\rm exc}]\notin\mathcal B .
+\]
+ここで四成分の射影次元は順に $60,62,64,75$、$\mathcal B$ は反転74成分である。
+最小周期は1である。通過する全成分がこの四つだけとは主張しない。
+\end{proposition}
+\begin{proof}
+正符号の固定六関係を行列 $R$ とする。$R^{\mathsf t}\otimes R^{\mathsf t}$ の像と
+固定出典の四巡回条件との交叉は一次元である。その標準自由列で規格化した元を $w$ とする。
+生成元順は固定出典の $(a,b,c,d)$、行列の列は基底ベクトルの像とする。
+次の共通基底変更と、$S e_j=e_{j+1}$（加法は四元群の排他的論理和）を用いる。
+\[
+ C=\frac12\begin{pmatrix}0&i&0&1\\0&-i&0&1\\i&0&1&0\\-i&0&1&0\end{pmatrix}.
+\]
+$C$ は二つの可換な射影対合の固有文字基底であり、四位置に施した後、位置1,3を $S$ で変更すると
+支持は四文字の24置換になる。さらに四位置の対角変更を
+\[
+ D_0=I,\quad D_1=\operatorname{diag}(1,1,-i,-1),\quad
+ D_2=\operatorname{diag}(1,1,1,-1),\quad
+ D_3=\operatorname{diag}(1,1,-i,1)
+\]
+とすれば、256係数の比較によって
+\[
+ (D_0C\otimes D_1SC\otimes D_2C\otimes D_3SC)w
+       =\frac{1+i}{4}w_{B_i}
+\]
+を得る。$w_{B_i}$ は0123係数を1とし、置換の逆転に $-q_{ji}$ を掛ける量子最高テンソルで、
+$(q_{01},q_{02},q_{03},q_{12},q_{13},q_{23})=(1,1,1,i,-i,i)$ である。
+四行列の行列式は $1/4,i/4,-1/4,-i/4$。
+全次数のindexed同型は四位置の最高テンソル比較定理から従い、次数付き同型は要求しない。
+負符号は共役によって $B_{-i}$ となり、既存の $B_t$ の $t\sim-t$ により同じ類に合流する。
+四成分所属は\path{thm:matrix-ore-triple-incidence}の $t=i$ による。
+
+反転成分の全閉包上では正の反対位置対称化核が非零である。
+実際、可逆な対称化行列を持つ稠密部分では対応する $256\times16$ 行列の
+全16次小行列式が消え、これは閉条件である。
+公開量子テンソル $w_{B_i}$ に対する両反対位置の係数行列は階数16である。
+語を辞書式・行番号を零から数え、02側の採用行を
+\[
+ 6,7,11,22,23,26,27,30,31,39,43,45,47,91,107,111
+\]
+とすれば行列式は2となる。従って $B_i\notin\mathcal B$。
+この公開小行列と上の四位置恒等式は
+\path{computations/verify_four_position_comparison.py}で厳密に再生成する。
+元の非公開六関係は入力ファイルにだけ置き、本repoには転載しない。
+\end{proof}
+
+\begin{proposition}[五・六辺族の全点の負成分所属]
+\label{prop:selected-six-edge-negative}
+固定as4の五・六辺族 $A_x$ の全 $x\ne0,1$ と両中山符号のindexed像は
+負64成分 $\mathcal C_-$ に属する。五辺値 $x=-1$ も含み、全て最小周期1である。
+これは全忘却ファイバーや全通過成分の決定ではない。
+\end{proposition}
+\begin{proof}[反対位置の同定と閉包への延長]
+正符号の最高テンソルは、固定(QSL1),(QSL2)の $Z_xB_xZ_x^{\mathsf t}$ を
+四語の順に展開したものとする。再生成規約はBASELINEに固定してある。
+まず関数体上で $r^2=x$, $u^2=x+1$ を加える。
+この有限分裂被覆は
+\[
+ r=(t^2-1)/(2t),\qquad u=(t^2+1)/(2t)
+\]
+と有理表示できる。四文字の共通変更を
+\[
+ C=\frac14\begin{pmatrix}
+ 1&r&u&ru\\1&r&-u&-ru\\1&-r&u&-ru\\1&-r&-u&ru
+ \end{pmatrix}
+\]
+とし、さらに位置0を $S e_j=e_{j+1}$ で変更したテンソルを $v$ とする。
+$C$ の行列式は $-r^2u^2/16$ なので一般点で可逆である。
+$v$ の総文字は零、両隣接切断の色階数は $(2,2,1,1)$ である。
+
+標準コサイクル操作を
+\[
+ (Tv)_{a_0a_1a_2a_3}
+   =(-1)^{\sum_{j<k}(a_j)_{\rm hi}(a_k)_{\rm lo}}v_{a_0a_1a_2a_3}
+\]
+とする。次の二行列を位置2,3へ施す。
+\[
+ H=\operatorname{diag}\left(-\frac{t+1}{t-1},\frac1t,
+                  \frac{t+1}{t(t-1)},1\right),\qquad
+ K=\begin{pmatrix}
+ 0&\frac{t-1}{t+1}&0&0\\-t&0&0&0\\
+ 0&0&0&\frac{t(t-1)}{t+1}\\0&0&1&0
+ \end{pmatrix}.
+\]
+$\det H=-(t+1)^2/(t^2(t-1)^2)$、$\det K=-t^2(t-1)^2/(t+1)^2$。
+有理関数体 $\mathbb Q(i)(t)$ 上の256係数恒等式により
+\[
+ b=(1\otimes1\otimes H\otimes K)Tv,\qquad
+ P_{02}b=b=P_{13}b
+\]
+となる。$b$ の総文字は1であり、
+$M_h(i,k)=b_{i,i+h,k,k+h+1}$ の階数は順に $2,2,1,1$ である。
+公開汎用検証器は原テンソルからこの全恒等式、可逆性と四色階数を再計算する。
+従って\path{thm:klein-bisymmetric-irreducible}により $Tb\in\mathcal C_-$。
+
+この結論を元の $v$ に戻す際に、コサイクル捻りをindexed同型と取り違えない。
+$H$ は対角、$K$ は文字1の平行移動型であるため、
+$E=\operatorname{diag}(1,1,-1,-1)$ と置けば、全語での符号比較から正確に
+\[
+ Tb=(E\otimes E\otimes EH\otimes K)v
+\]
+となる。右辺は四位置の可逆な基底変更そのものである。よって $A_x$ の幾何学的一般点が
+$\mathcal C_-$ に入る。上の分裂被覆は支配的であり、この所属は原関数体の幾何学的一般点への所属を与える。
+
+最後に固定出典の全許容域では $Z_xB_xZ_x^{\mathsf t}$ が正則な非零最高テンソルを与え、
+関係空間の階数は6、全Hilbert級数は $(1-z)^{-4}$ で一定である。
+従って $x\ne0,1$ から有限Frobenius表示空間への射が定まり、
+閉じた成分 $\mathcal C_-$ への一般点の所属が全域へ延びる。
+必要なら各閉点のDVR上で、各次数の有限表示加群の一般・特殊の次元一致から
+全次数自由性も得られる。特に固有枠の壊れる $x=-1$ を除外する必要はない。
+負符号は係数共役であり、$\lambda=-1$ の有理表示で定義された同じ成分を保つ。
+AS性はここでは固定された全母数の外部定理を入力とし、有限次数の検算から推定しない。
+最小周期1は各対象が通常graded代数から来ることによる。
+\end{proof}
+
+\begin{corollary}[固定四独立基点層の三成分被覆]
+\label{cor:selected-four-point-component-cover}
+BASELINEで固定したscalar-quarter・一交換子・四独立基点層の両符号の全indexed像は
+\[
+                  \mathcal L\cup\mathcal B\cup\mathcal C_-
+\]
+に入る。対称射影の基点スキームが被約であるとの追加仮定は不要である。
+\end{corollary}
+\begin{proof}
+固定統合定理\path{thm:scalar-quarter-four-independent-points-complete}の全七行を使う。
+一辺の行列族と追加類は\path{prop:selected-edge-indexed-image}により $\mathcal L$、
+隣接二辺・三角形・四角形通常族は\path{prop:selected-finite-symmetric-images}により $\mathcal B$、
+四角形追加類は上の量子同定、五・六辺族は上の全母数の包含で覆われる。
+源側の通常同型の行の分離をtarget側の成分の分離に移してはいない。
+四独立基点という仮定はこの源表示の条件であり、indexed不変量とも全AS対象の条件とも主張しない。
+\end{proof}
