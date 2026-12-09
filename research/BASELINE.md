@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v125
+# 依存・一次文献・証明位置 — 2026-12-09 / v126
 
 ## 共鳴二成分所属の構造的入力
 
@@ -887,4 +887,14 @@ CではH=diag(zeta^3,epsilon*zeta^{-3},zeta^{-3},1)、新生成元(zeta*a,omega*
 
 後者BA1は両epsilon・曲線全h非零・孤立点をそのまま外部入力にする。公開 `verify_external_bell_monomial.py --input PATH` のJSONは六行relations、曲線のみsymbols/unit_parameters=[h]、bell_parameter=I/h**4（孤立I）、四置換を持つ。曲線の置換はid,id,(01),(01)、孤立はid,(01),(01),id。全480交叉条件、全非零係数のLaurent単元、24語の指標Smith形を再構成する。非零対角は1が十個と2一個で、全13余核条件は恒等式となる。非零平方根の選択を単模逆変換で戻すことで、全点の正の対角基底変換を与える。private係数表・元テンソルは転載しない。全AS性は固定direct329の群次数付き積・Koszul解消・双対Frobeniusの全母数証明を入力とし、既存Bell同型則から全忘却ファイバーを導く。位数8の六つの(2,1,1)終端はこれで既知三成分へ入る。
 
-次手の固定入力として `TRIPLE31_EIGHTH_EXTENSION.tex`（blob604e0e28734ba6fee173a1af40e447ed28809f4b、1–125行で全文）、`TRIPLE31_EIGHTH_ORBITS.tex`（blob23c50a8f5451756fe60d489a9c02a33b2f472375、1–145行で全文）を読んだ。非零追加項のQ,D,J,S,H,X_aの全表は次の像比較の入力で、今回それらの全所属を認証したとはしていない。g=0は一文字規格化でCY像に入る。`SEMISIMPLE_DIRECT345_SECANT_SURFACE.tex`（blobc2f8833fcb08a9620264f02e1b24abef14d8cb7d）の1–100行も範囲確認したが、割線一領域を符号型(2,2)の全被覆とはみなさず、今回の新定理には採用しない。
+次手の固定入力として `TRIPLE31_EIGHTH_EXTENSION.tex`（blob604e0e28734ba6fee173a1af40e447ed28809f4b、1–125行で全文）、`TRIPLE31_EIGHTH_ORBITS.tex`（blob23c50a8f5451756fe60d489a9c02a33b2f472375、1–145行で全文）を読んだ。非零追加項のQ,D,J,S,H,X_aの全表を、下項の全像低位還元の入力とする。Q,Dの成分所属は確定し、残る低位像の全所属は未完である。g=0は一文字規格化でCY像に入る。`SEMISIMPLE_DIRECT345_SECANT_SURFACE.tex`（blobc2f8833fcb08a9620264f02e1b24abef14d8cb7d）の1–100行も範囲確認したが、割線一領域を符号型(2,2)の全被覆とはみなさず、今回の新定理には採用しない。
+
+## 三重八乗根全像の低位還元と量子・Dの全所属
+
+固定 `TRIPLE31_EIGHTH_REDUCTION.tex`（blob022f88190cf5193bc6cdd4e0da07524f941fe0e2、1–145行指定で全文）を読み、右収縮・全六関係・sigma=a*theta^-1の追加項を含む自己同型性を確認した。前項のEXTENSION全次数AS証明、ORBITS全被覆と全自己同型条件を合わせて採用する。新しい七つのcocharacterとX_aの有限元は本研究で構成し、四次指標1と四乗を本文で確認した。`verify_triple_image_reductions.py` は整数指標と全原始32乗根を検算する。これにより三重境界の全域をCYまたは二対二符号型の像へ還元するが、低位像の成分所属を完了扱いしない。
+
+量子二行とD行の中心化は既存 `verify_relation_symmetrizer.py --twist PATH` の外部JSONで再現する。根はa（実行入力ではz）、cyclotomic_order=8、非零母数は順に[p,r]、[p]、[b]。三行とも三次トップのxyz係数を1に規格化する。sourceのrelationsは固定還元の右収縮r_k=a^-1*g_k*t^2とt*u=a*theta^-1(u)*tから構成する。automorphismとtarget_relationsは新系 `cor:triple-eighth-quantum-d-components` の表示を用いる。全三チャート列[1,2,3,6,7,11]はLaurent単元で、全パラメーター・全円分共役で自己同型と両方向一致が成立する。三次トップの非零スカラーは追加項の対応も同時に規格化し、独立に固定しない。非公開係数表・証明・元テンソルは保存しない。
+
+公開の中心一平方補正A(P,R,C)は、eta^4=R/Pの通常twistで完成Ore全係数族へ移す。公開検算器はQ(P,eta,C)上の全関係一致とP,etaだけを可逆化するチャートを確認し、C=0や量子比の例外値を落とさない。量子二方向とDの中心商は固定三次元AS商の通常twistなので、既存の全三次ポテンシャル定理の全次数AS仮定を満たす。特殊比-1で反転74への包含も得るが、他成分との全交叉や全忘却ファイバーは未決定である。
+
+既存 `thm:zero-witness-full-graded-fiber` の全四中山スペクトルを照合し、孤立X_a,zはC65零補正類と非同型と分かった。旧次手の候補を撤回し、同じC8という抽象群からの推測を再利用しない。これはC65全体への非所属証明ではない。次の未読入力は固定 `REPEATED22_COMPLETE.tex` と `SEMISIMPLE_EIGHTH_ROOT_ODD_COMPLETE.tex` で、まだそれらの全条件を認証していない。

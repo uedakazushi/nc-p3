@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-09 / 数学版1804・構成第6版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの指示で研究を再開し、全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を単独で担当し、Chatとの従来の分担は解除しています。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-09 / 数学版1805・構成第6版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの指示で研究を再開し、全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を単独で担当し、Chatとの従来の分担は解除しています。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -40,7 +40,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 **全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。全graded根の特殊層と、全成分の被覆は別の未解決問題です。
 
-共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・全同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)では相異なる十五成分を認証し、二つの60次元成分の全AS域を各二類と決定しました。位数16の高支持全像の所属と、低支持全域のCY・符号型への還元を証明しました。[終端像の還元](sections/terminal_image_reductions.tex)では位数8の二重平面六終端を既知成分へ含め、均衡二平面族の全Bell像と忘却ファイバーを決定しています。[C型のBell境界](sections/c_ore_bell_boundary.tex)の全形式二枝も確定済みです。次は位数8の残る五終端を調べます。
+共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・全同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)では相異なる十五成分を認証し、二つの60次元成分の全AS域を各二類と決定しました。位数16の高支持全像の所属と、低支持全域のCY・符号型への還元を証明しました。[終端像の還元](sections/terminal_image_reductions.tex)では位数8の六終端を既知成分へ含め、三重境界二終端全体をCY・符号型の像へ還元しました。量子二行とD行の全成分所属も証明しています。[C型のBell境界](sections/c_ore_bell_boundary.tex)の全形式二枝も確定済みです。次は位数8の残る三終端を調べます。
 
 局所的な分類資産も保持します。支持数0では全初期イデアル、15形式枝・五大域成分とその交叉、実冪零根基の指数3・12生成元・全生成元積を決定済みです。**実socleは8次元、実付随素は22個**であり、その消滅や長さは未解決課題ではありません。残る全加群関係と単一の周囲AS開は、大域被覆への寄与に応じて扱います。
 
