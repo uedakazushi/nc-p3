@@ -1,27 +1,28 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1779,
+  "mathematical_version": 1780,
   "organization_revision": 6,
-  "scope": "有限対称性の局所保存を位置置換を含む正規化群へ拡張し、新点の全局所変形を二位置回転固定70係数模型へ縮約。近傍の全AS点と全通過成分の一般点の周期は1または2。四母数像64と成分64/65の既存範囲を保持。完全分類は未完。",
+  "scope": "零補正点の五次元横断を14母数全21Schur式の標数零・単元消去で構成。全微分の階数66と接次元上界から滑らかさ、一意の65次元AS成分を証明し、十三成分を認証。全被覆・一般周期の厳密値・全AS閉点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "5890acf45c33c3e0922be056fc64f6922013b94d",
+  "source_baseline": "1e7c8a88d636e541046c1297391a287db0bf4bb0",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:lem:trivial-transverse-finite-symmetry",
-      "sections/global_component_coverage.tex:thm:thirteenth-two-step-local-reduction"
+      "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component"
     ],
-    "checked": "位置置換と共役がI+eを保存するため有限正規化群にも同変etale横断を適用できることを確認。sigmaの位数4、二切断の保存、全横断への自明作用、固定模型の対称10次/交代6次表示、完成局所因子61/19を点検。最高テンソルからの関係縮約と既存の有限周期判定により、四周期モノドロミーを制限せず全AS点の周期2を割ることを証明。",
-    "limits": "自己点検であり独立監査・形式証明・新規性確定ではない。全局所性と周期の制限を得たが、成分の次元64/65のどちらか、一意性、一般周期が厳密に2か、全AS閉点条件は未決。"
+    "checked": "二位置固定模型での基点の可逆正規化、固定奇ブロック二つのrank2、第一偶rank4の全母数多項式パラメータ化、第二偶rank4と21Schur式の同値を点検。八変数の消去は全て基点での単元を確認し、非単元因子や重複度を除かない。最後の六変数一式の非零微分で五次元族の滑らかさを証明。軌道61と五微分の階数66から像次元下界を得て、接上界66との一致から周囲の正則性・成分の一意性を結論。",
+    "limits": "自己点検であり独立監査・形式証明・新規性確定ではない。五母数族の全閉点AS性は認証していない。基点ASと既存の一般点原理からAS成分を得た。一般周期1/2の厳密値・全AS点・同型・交叉・大域全被覆は未決。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/global_component_coverage.tex:thm:thirteenth-parity-local-reduction",
+      "sections/global_component_coverage.tex:thm:thirteenth-component-witness",
+      "sections/global_component_coverage.tex:prop:thirteenth-transverse-quadratic",
+      "sections/global_component_coverage.tex:thm:thirteenth-two-step-local-reduction",
       "sections/global_component_coverage.tex:thm:thirteenth-four-parameter-graded-image",
-      "sections/four_window.tex:thm:finite-period-test"
+      "sections/global_component_coverage.tex:prop:as-components-generic-points"
     ],
-    "retained_not_reexecuted": "main1778の全2529結果と資産を保持。四母数族の比較・旧点幾何・十二成分排除・全既存証明を再監査していない。新しい全次数AS外部入力を加えていない。",
+    "retained_not_reexecuted": "main1779の全2530結果と資産を保持。固定as4の直接AS証明・旧点幾何・十二成分排除の独立再監査は実施していない。新しい全次数AS外部入力を加えていない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -68,9 +69,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_relation_symmetries.py --input PATH (both signs)",
+      "command": "python computations/verify_external_two_step_smoothness.py --input PATH (both signs)",
       "result": "PASS",
-      "scope": "Exact Q(i,sqrt2), both signs: reconstruct top kernel1, full tangent66 and orbit61; sigma fixes top and induces identity on all five normal directions. Order4 on ambient, exact averaging fixed dimensions70/24/19, both adjacent even/odd block ranks4/2. No finite-jet inference."
+      "scope": "Q(i,sqrt2), both signs: exact top and invertible normalization; polynomial14-parameter family, both full adjacent tensor block identities, odd ranks2, first even rank4 identically, second constant pivot and21 full Schur equations. Eight unit eliminations leave6 variables/1 equation with gradient rank1. Family tangent5 and affine orbit-plus-family differential66. Final verifier with full block-identity checks passed for both signs."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -92,34 +93,34 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Research plan5pages and current global coverage scope37pages. New two-step local reduction and period proof on pages11–12 rendered and visually inspected. No overfull boxes. Outside-scope references unresolved only in wrapper.",
+    "scope": "Research plan5pages and current global coverage scope39pages. New five-dimensional family, all-equation elimination and component proof on pages12–14 rendered and visually inspected. No overfull boxes. Outside-scope references unresolved only in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed.",
     "source_sha256": {
-      "research/plan_ja.tex": "a91eb440aed55316bac724e381a59acff1a053336711d0d375cdbec79ef32acd",
-      "sections/global_component_coverage.tex": "acf91db3b5f9f7eef6173ac73e1b2bf2806315feaf2847934f080dcfc79099df",
-      "sections/alternating_graded_descent.tex": "4d0bf29a4d0d3d4e78ea6feae4c5656f2581f0af6c4b11046446c033b9774d14"
+      "research/plan_ja.tex": "81123932e1c1f79d8c7780ce9f3f3e65266cf09b22ff53a63af2421586e01959",
+      "sections/global_component_coverage.tex": "63b4591f195034811cbd575dd620c3fd504d520f1453e747bded624f2afc2c8b",
+      "sections/two_step_smooth_component.tex": "1280cb6feb880be6a4c8f3cbc1577b1d75851a90e2359d412f7e568fead94ca5"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2530,
-    "current_description": "全2529既存結果と資産を保持し、二位置回転による全局所縮約と周期1/2を追加。有限対称性補題の適用群を拡張した。"
+    "result_count": 2531,
+    "current_description": "全2530既存結果と資産を保持し、一意の65次元AS成分と滑らかな五次元横断を追加。旧次元上下界を削除せず、現在の確定結果へ参照を更新。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Metadata-only main references for1778 updated at9d180dc1c0834bf618148399d0cc72300b3296e5 and exact readback verified; current1779 sync follows successful target save.",
+    "shared_hub": "Metadata-only main references for1779 updated at0da7f3442a651f4ef489669d794974372573dc4c and exact readback verified; current1780 sync follows successful target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
-    "computations/verify_external_relation_symmetries.py": "09de7ce145fba984deb131727c5c39c0521f57c907b457603251f78fcfdc5aba"
+    "computations/verify_external_two_step_smoothness.py": "dae9a19ac477e73b09ee2dd065728c7c0f5c9efb372315c271a110fc4a05eec4"
   }
 }

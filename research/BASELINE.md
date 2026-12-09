@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v100
+# 依存・一次文献・証明位置 — 2026-12-09 / v101
 
 ## 共鳴二成分所属の構造的入力
 
@@ -136,6 +136,8 @@
 今後の大域比較用に次も固定版を選択読込した。MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex（8084727f61431a7f4c64b62becffb804439ae340）、MODULI_PRIMITIVE_LENGTH_TWO.tex（1d17cba365a09a930b3e680f9ae6c97f746f46bc）、MODULI_QUARTER_LARGE_BASES.tex（754b68cd539783248b21ed9d163a73425694f4e0）、MODULI_TWO_REMAINING_FAMILIES.tex（1e91e046a824f08d6e9cbecbb486557e09037c09）、MODULI_QUARTER_FIRST_COMPONENT.tex（2e9f0598c628789e8c541011e2eb2059bb8fab07）、MODULI_COMPLETE.tex（3047ecc372e8478dedafa8763ca5a1079559f968）は全文。最後は源の277成分被覆と各符号の有限射影群の七担体H,I,C,W,六辺,平面四点,零補正を述べる。全277証明の独立監査・target成分数への移植は行わない。SCALAR_QUARTER_FAT4_GOR_EXCLUDED.tex（6854cf959c9ad1624dd3a7684a05b9a4aa458851）は末尾統合系だけ確認した。未取得の全有限基点係数表を確認済みとしない。
 
 二位置回転の追加再現は `verify_external_relation_symmetries.py --input PATH`。同じQUM2六行から全接空間を再計算し、`two_step_diagonal`=[1,I,-1,-1]（負符号ではIを-I）と二位置回転の積を作用させる。全256係数で基点固定、全66接列で(sigma-I)Tが61次元軌道に含まれること、有限群平均で固定周囲70・接24・軌道19、二切断の偶奇4/2を両符号で確認した。固定模型の全局所性と全AS点の周期1/2は本文の構造証明を用い、線型計算だけからは結論しない。全次数ASの新しい外部入力は加えていない。
+
+新しい65次元成分の再現は `verify_external_two_step_smoothness.py --input PATH`。入力は同じ六関係と上記two_step_diagonalだけである。最高核を第一非零係数で正規化し、第三・第四位置へGamma、偶文字順(c,d,a)、原稿のP,Qを適用する。四つの基点係数alpha,beta,kappa,lambdaを内部で抽出し、14母数の多項式テンソル、可逆四次部分、全21Schur式を再生成する。非公開の関係や導出テンソル・方程式表はrepoへ保存しない。八変数の消去は基点で非零の係数・分母・座標因子だけを逆にし、x*q=0からx=0への置換でもqの非零値を確認する。全式を六変数一式へ変換し、非零微分と五次元接核を検証。軌道61と五つの微分の階数66から、接次元上界と合わせて滑らかさと一意の65次元成分を得る。有限jet・剰余体の消滅は証明入力ではない。固定基点のAS性を用いて生成点ASを得るが、候補族全閉点のAS性は認証していない。
 
 ## 交互移動によるCN表示と四母数AS族
 
