@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-08 / 数学版1757
+% 2026-12-09 / 数学版1765
 \section{大域被覆の有限証明書と周期一接続}
 \label{sec:global-component-coverage}
 
@@ -210,6 +210,87 @@ $q$ の上の一点で局所化する。得た離散付値環上の族には
 その補集合の逆像は所要の開近傍である。
 周期一の窓は必ずこの固定点集合へ写るので、この近傍には存在しない。
 \end{proof}
+
+\subsection{相異なる十二成分と周期一接点}
+\begin{theorem}[既知成分の下界と周期一接点]
+\label{thm:twelve-distinct-as-components-period-one}
+射影二隣接階数六軌跡の標準有限Frobenius開部分 $\mathcal F$ には、
+相異なる AS 成分が少なくとも十二個ある。
+次表はその十二個を列挙する。$d$ は $\mathcal F$ 内の射影表示次元、
+$m$ は一般 $G$ 軌道の有理商次元であり、二つを同一視しない。
+各行の最終欄は、その成分に属する最小周期一の AS 点を与える。
+\[
+\begin{array}{c|r|r|l}
+ \text{成分}&d&m&\text{周期一接点}\\\hline
+ L(1,1,1,1)&60&3&\text{多項式窓}\\
+ L(1,1,2)&62&3&\text{多項式窓}\\
+ R(2,2)&62&2&\text{多項式窓}\\
+ R(1,3)&67&7&\text{多項式窓}\\
+ S(2,3)&63&6&\text{多項式窓}\\
+ E(3)&59&0&\text{多項式窓}\\\hline
+ \text{Walsh を含む成分}&75&15&\text{前定理の量子点 }q\\
+ \text{反転成分 }\mathcal B&74&14&\text{対称CI trace }w_\sharp\\
+ \text{負成分 }\mathcal C_-&64&4&W^{(0)}_0\\
+ \text{Bell片側反転成分}&59&1&\text{半単純直線の }a=1\\
+ \text{Bell追加単純成分}&60&1&\text{追加単純族の }b=1\\
+ \text{孤立split成分}&59&0&\text{六次式の唯一の無印類}
+\end{array}
+\]
+上の六行の記号はPym族の四位置飽和成分を意味し、通常graded成分数の転記ではない。
+この表は成分数の下界であり、上界または全被覆を主張しない。
+全十二成分が周期一に会うことも、未知成分が周期一に会うことを含意しない。
+\end{theorem}
+\begin{proof}[成分と接点]
+最初の六成分とその射影次元は
+定理\ref{thm:polynomial-poisson-slice}および
+\ref{thm:polynomial-six-global-components-and-orbit-parameters}による。
+横断次元 $15,17,17,22,18,14$ に射影軌道次元45を足す。
+全て多項式窓を含むので有限Frobenius開部分との交叉は非空であり、
+既約成分として残る。一般軌道商次元も同定理による。
+
+Walsh成分は定理\ref{thm:walsh-component-period-one-anchor}による。
+反転成分は補題\ref{lem:reversible-contains-all-ci-sharp}と
+系\ref{cor:sharp-pbw-global-component-as-open}で全周囲成分として認証される。
+対称CI traceは一位置巡回で固定され、
+定理\ref{thm:symmetric-frobenius-chart}から全次数 AS であるから、周期一接点となる。
+負成分の次元と一般軌道商は定理\ref{thm:rectangle-unrestricted-components}、
+その $W^{(0)}_0$ 所属と周期一は
+命題\ref{prop:central-pbw-resonant-negative-component}と
+\ref{prop:central-pbw-resonant-mixed-period-two}による。
+
+片側反転成分の次元は定理\ref{thm:split-line-component-incidence}、
+全 $a\ne0$ の AS 性と周期一は定理\ref{thm:split-spectral-line-classification}による。
+追加単純成分は定理\ref{thm:split-simple-surface}の射影60次元成分であり、
+その一般安定群は一次元、従って $m=60-(60-1)=1$ である。
+$b=1$ は許容域 $b\ne0,-1$ 内で、同定理により周期一となる。
+孤立split成分の全主張は定理\ref{thm:isolated-split-component}による。
+いずれも AS 点を含むため、その幾何学的一般点は AS であり、
+命題\ref{prop:as-components-generic-points}により AS 部分の成分を与える。
+\end{proof}
+\begin{proof}[十二個の相異性]
+異なる射影次元を持つ二成分は等しくない。
+同次元62の二成分は $m=3,2$、同次元60の二成分は $m=3,1$ で区別される。
+次元59の片側反転成分は $m=1$ により残る二成分と異なる。
+最後に $E(3)$ と孤立split成分は、いずれも $m=0$ であるが等しくない。
+孤立split成分の半安定部分は唯一の閉軌道で尽きるのに対し、
+$E(3)$ 成分は半安定な多項式窓を含む。
+多項式窓の射影安定群は対角 $\mathrm{PGL}_4$ の15次元、
+孤立split点の射影安定群は一次元トーラスなので、両点は同型でない。
+従って $E(3)$ 成分は孤立split成分ではない。
+この区別は一般商次元零から一つの閉軌道を推論するものではない。
+\end{proof}
+
+\begin{remark}[表の外の残余とgraded像]
+\label{rem:twelve-component-coverage-residual}
+表の十二成分の和を $D_{12}\subset\mathcal F$ とする。これは閉集合であり、
+全被覆 $K\subset D_{12}$ は定理\ref{thm:constructible-cover-finite-certificate}により、
+ある有限次数 $N$ に対する $U_N\subset D_{12}$ と同値である。
+その $N$ または対応する根基包含証明書はまだ得られていない。
+as4の全graded像を $D_{12}$ に入れるだけでも、この証明書の代わりにはならない。
+未知成分が既知成分との交叉だけで周期一に会う可能性があるので、
+周期一像の被覆と、その各点を通る全周囲成分の決定を別に扱う必要がある。
+この表の作成は既存の成分定理の接合であり、新しいas4係数表を入力としていない。
+\end{remark}
 
 \subsection{固有な代表族と原始化の付値}
 \begin{proposition}[非 AS 代表への境界還元]

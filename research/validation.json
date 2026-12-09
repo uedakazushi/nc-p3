@@ -1,31 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1764,
+  "mathematical_version": 1765,
   "organization_revision": 6,
-  "scope": "共鳴全量子商ファイバーの全indexed同型・二表示重複・全安定群を確定。全成分被覆、交叉スキーム、境界間の全軌道閉包は未完。",
+  "scope": "相異なる十二個の周囲AS成分と全十二個の周期1接点を認証。共鳴全ファイバーの全同型分類を保持。十二成分による大域全被覆は未証明。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "256ff83007262cea9c3a85d262c2df4fc5eba0a1",
+  "source_baseline": "6a0bc1f80cace5d1c408ec46afd5cd5895fe85c0",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/resonant_fiber_classification.tex:lem:resonant-common-equivariant-coordinates",
-      "sections/resonant_fiber_classification.tex:thm:resonant-full-boundary-indexed-classes",
-      "sections/resonant_fiber_classification.tex:cor:resonant-whole-fiber-indexed-classification"
+      "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+      "sections/global_component_coverage.tex:rem:twelve-component-coverage-residual",
+      "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters"
     ],
-    "checked": "単独担当で共通の同変最小座標、正重量による形式逆写像の有限多項式化と異なる正台の比較、全軌道正規形、外側交換と根の符号の連動、全特殊値の安定群等化子、混合開層との接合を自己点検。生の図式をH不変線型空間と仮定しない。",
-    "limits": "独立文脈の監査・形式証明ではない。既存の強エタール切片と全AS二表示定理は対象箇所を確認した直接入力で、旧計算全体は再実行していない。大域全被覆は未完。"
+    "checked": "単独で成分定理と周期1接点の直接入力を選択的に照合。射影表示・アフィン錐・一般軌道商の各次元を区別し、等次元の成分を商次元または孤立splitの半安定軌道と多項式窓で分離した。旧Pym六成分の射影62/アフィン63の表記を明記。",
+    "limits": "既存証明の接合の自己点検であり、独立文脈の監査・形式証明ではない。旧成分計算の全再実行は行わない。十二個の下界と全被覆を混同しない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
-      "sections/central_pbw_components.tex:thm:central-pbw-resonant-two-charts",
-      "sections/central_pbw_components.tex:prop:central-pbw-resonant-mixed-period-two",
-      "sections/central_pbw_components.tex:prop:central-pbw-resonant-rank-one-boundary",
-      "sections/central_pbw_components.tex:thm:central-pbw-resonant-exact-period",
-      "sections/central_pbw_components.tex:thm:central-pbw-resonant-ore-membership"
+      "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+      "sections/global_component_coverage.tex:thm:walsh-component-period-one-anchor",
+      "sections/central_pbw_components.tex:lem:reversible-contains-all-ci-sharp",
+      "sections/central_pbw_components.tex:cor:sharp-pbw-global-component-as-open",
+      "sections/rectangle_unrestricted_components.tex:thm:rectangle-unrestricted-components",
+      "sections/central_pbw_components.tex:prop:central-pbw-resonant-negative-component",
+      "sections/split_line_component_incidence.tex:thm:split-line-component-incidence",
+      "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+      "sections/split_simple_surface.tex:thm:split-simple-surface",
+      "sections/isolated_split_component.tex:thm:isolated-split-component"
     ],
-    "retained_not_reexecuted": "main1763の全2492結果と資産を保持。今回の新しい全境界検算を実行。既存の成分所属・階数一境界・周期の検算は1762/1763で実行済みで、今回一括再実行はしない。",
+    "retained_not_reexecuted": "main1764の全2494結果と資産を保持。共鳴全境界の厳密検算は1764でPASS。今回は既存成分定理の接合で新しい係数計算を要しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -33,6 +37,12 @@
       "blob": "77297186b69a9374ecba00dc3d3c93ae7355afd2",
       "checked": "分類入口と指定定理を限定取得し、対象・全許容係数でのAS性・一回の通常右twistによる被覆・任意の標数零代数閉体への適用範囲を確認。全終端証明と全係数域は独立監査していない。",
       "dependency_limit": "今回の共鳴二成分被覆・核障害・全混合開層分類は外部as4係数表に依存しない。固定入力の確認範囲を保持。"
+    },
+    "selected_as4_followup": {
+      "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
+      "path": "research/proofs/SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex",
+      "label": "thm:scalar-quarter-three-commutators-complete",
+      "checked": "The selected theorem statement and initial proof were read via the fixed atlas. Follow-up input only: not used by the twelve-component lower bound, no full proof/all-degree audit, no private coefficient table copied."
     }
   },
   "primary_sources": {
@@ -68,11 +78,6 @@
   },
   "current_checks": [
     {
-      "command": "/workspace/nc-p3-venv/bin/python computations/verify_resonant_boundary_classification.py",
-      "result": "PASS",
-      "scope": "All-parameter four-slot shears, diagonal/swap, exhaustive coordinate monomials, all stabilizer ranks by field-unit pivots, including delta/eta/lambda zero."
-    },
-    {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
       "scope": "Paths, JSON, result references, expanded TeX labels and citations."
@@ -92,32 +97,32 @@
     "result": "PASS_SCOPED_WITH_EXTERNAL_REFERENCE_WARNINGS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Current plan5pages and resonant subsection17pages compiled. New common-coordinate proof and boundary tables on pages7-9 visually inspected. No overfull boxes. External references outside the extracted subsection remain unresolved; repository structural reference check passed.",
+    "scope": "Updated plan5pages and full global-component section10pages compiled. New twelve-component table and distinctness proof on pages4-5 visually inspected. No overfull boxes. External labels/citations outside the scoped section remain unresolved; structural reference check passed. Previous resonant subsection17pages and pages7-9 inspection retained from1764.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
-      "source /workspace/nc-p3-tools/activate.sh && latexmk build/resonant-scope.tex"
+      "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
     ],
     "correction": "No TeX settings changed. Existing mathrsfs input retained.",
     "source_sha256": {
-      "papers/nc-p3.tex": "30a5c35689eac680441add7f97576b7c1165f2139aa09f94b699a2a420266cf9",
-      "sections/central_pbw_components.tex": "cd7fde1656b978dc8b90afb09387211a1868ebabf3f3bb8e64e9df06838a13eb",
-      "sections/resonant_fiber_classification.tex": "1782744af2987f8eddcadbb3c4c92e817af399870bdedcf32cb0e6bcba5fdcb8",
-      "research/plan_ja.tex": "db543fd65b79e8be11296d536f3c2722d719dab91f0bffda44df3dbcd38fe3aa"
+      "papers/nc-p3.tex": "c6a8eb7254e586878d9fee78abb4d30ca5bf853f0f3123145820015744c3cb32",
+      "sections/global_component_coverage.tex": "1ef39a214d1affa1fd02b537836fd0d81f6576f031c2976d0bf4a79204726794",
+      "sections/polynomial_window_poisson_components.tex": "1efedb4a86165fba1b1029f87cf315bb82c2516c5806be09cb2e7f3966cd6c37",
+      "research/plan_ja.tex": "5dde2a22b2c9b83e661c99f2ba496b75b3f26e4c35a7bcb38658fa880a3e97cc"
     },
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2494,
-    "current_description": "全2492既存結果を保持し、全境界同型と全共鳴ファイバー接合の二結果を追加。"
+    "result_count": 2495,
+    "current_description": "全2494既存結果を保持し、十二成分の下界と周期1接点の接合を一結果追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Detailed research-summary write previously rejected by automatic approval review. Metadata-only public saved commit links and sole-Codex execution status succeeded at03861ed859e0dc5cb5212f6d2eecb59cad8e3b94 and were read back. Refresh only these references after the target save.",
+    "shared_hub": "Metadata-only public saved commit links and sole-Codex execution status updated after1764 atc4e0110ec92e0494c4948d171e4ca4430c353de2 and read back. The earlier detailed research-summary rejection remains respected; refresh only saved public references.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
