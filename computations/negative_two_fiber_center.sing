@@ -1,0 +1,88 @@
+// Helper for verify_negative_two_fiber.py, after its explicit finite field
+// and two relation matrices have been constructed. No AS recognition.
+// Reduced module bases give each quotient projection; every projection
+// is checked against all generating relations before forming the center.
+// Negative two-rotation makes the relation sequence two-periodic. The
+// +1 and -1 characters of two-shift exhaust the full four-position center.
+option(redSB);
+list relations=Q0,Q1;
+list bases; bases[1]=intvec(0);bases[2]=intvec(0);
+list prefix;
+proc pathimage(int p,int degidx,int word)
+{
+ if(degidx==0){matrix One[1][1]=1;return(One);}
+ int letter=word div (4^(degidx-1));int tail=word%(4^(degidx-1));
+ list maps=prefix[2*(degidx-1)+p+1];matrix P=maps[letter+1];
+ matrix v=pathimage(1-p,degidx-1,tail);return(P*v);
+}
+int degidx,p,r,tailidx,letter,b,k,h,widthout,width,relrank,col,first;
+intvec tails,small,free,pivot,newbasis;
+matrix E,Gm,P,v,B,current_rel;
+module G;vector leading;
+list maps;
+for(degidx=1;degidx<=5;degidx++){
+ for(p=0;p<2;p++){
+  tails=bases[2*(degidx-1)+(1-p)+1];width=size(tails);
+  free=intvec();pivot=intvec();newbasis=intvec();
+  if(degidx==1){
+   relrank=0;matrix Proj[4][4]=unitmat(4);free=1,2,3,4;
+  }else{
+   small=bases[2*(degidx-2)+p+1];current_rel=relations[p+1];
+   matrix D[4*width][6*size(small)];
+   for(r=0;r<6;r++){for(tailidx=1;tailidx<=size(small);tailidx++){
+    col=r*size(small)+tailidx;
+    for(letter=0;letter<4;letter++){for(b=0;b<4;b++){
+     if(current_rel[r+1,4*letter+b+1]!=0){
+      v=pathimage(1-p,degidx-1,b*4^(degidx-2)+small[tailidx]);
+      for(k=1;k<=width;k++){D[letter*width+k,col]=D[letter*width+k,col]+current_rel[r+1,4*letter+b+1]*v[k,1];}
+     }
+    }}
+   }}
+   G=D;G=interred(std(G));Gm=matrix(G);relrank=size(G);
+   for(k=1;k<=relrank;k++){leading=lead(G[k]);for(h=1;h<=4*width;h++){if(leading[h]!=0){pivot[k]=h;}}}
+   free=intvec();
+   for(k=1;k<=4*width;k++){
+    first=0;for(h=1;h<=relrank;h++){if(pivot[h]==k){first=1;}}
+    if(first==0){free[size(free)+1]=k;}
+   }
+   widthout=size(free);matrix Proj[widthout][4*width];
+   for(k=1;k<=widthout;k++){
+    Proj[k,free[k]]=1;
+    for(h=1;h<=relrank;h++){Proj[k,pivot[h]]=-Gm[free[k],h]/Gm[pivot[h],h];}
+   }
+   if(rk(Proj*D)!=0){ERROR("projection failed");quit;}
+   kill D;
+  }
+  widthout=size(free);print("path dimension");print(degidx);print(p);print(widthout);
+  maps=list();
+  for(letter=0;letter<4;letter++){
+   matrix block[widthout][width];
+   for(k=1;k<=widthout;k++){for(h=1;h<=width;h++){block[k,h]=Proj[k,letter*width+h];}}
+   maps[letter+1]=block;kill block;
+  }
+  prefix[2*(degidx-1)+p+1]=maps;
+  for(k=1;k<=widthout;k++){
+   first=free[k]-1;newbasis[k]=(first div width)*4^(degidx-1)+tails[first%width+1];
+  }
+  bases[2*degidx+p+1]=newbasis;kill Proj;
+ }
+}
+int sigma,aa,jj,rr;matrix left,right;intvec bp,bn;
+for(sigma=1;sigma>=-1;sigma=sigma-2){
+ matrix Central[448][70];
+ for(p=0;p<2;p++){
+  bp=bases[8+p+1];bn=bases[8+(1-p)+1];
+  for(aa=0;aa<4;aa++){
+   for(jj=1;jj<=35;jj++){
+    right=pathimage(p,5,4*bp[jj]+aa);left=pathimage(p,5,aa*256+bn[jj]);
+    for(rr=1;rr<=56;rr++){
+     Central[224*p+56*aa+rr,35*p+jj]=right[rr,1];
+     Central[224*p+56*aa+rr,35*(1-p)+jj]=-left[rr,1];
+     if(p==1){Central[224*p+56*aa+rr,jj]=sigma*Central[224*p+56*aa+rr,jj];}
+    }
+   }
+  }
+ }
+ print("center character and dimension");print(sigma);print(70-rk(Central));kill Central;
+}
+quit;

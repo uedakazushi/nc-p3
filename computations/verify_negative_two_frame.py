@@ -172,6 +172,15 @@ def build():
     projected = (inverse_frame * sp.Matrix(columns).T * kernel)[permutation_rows, :]
     center_obstruction_rank = exact_rank(diagonal_orbit.row_join(projected)) - diagonal_rank
     assert center_obstruction_rank == 1
+    annihilator = DomainMatrix.from_Matrix(diagonal_orbit.T).convert_to(sp.QQ_I).nullspace(divide_last=True).to_Matrix()
+    frame_to_weight_zero = (inverse_frame * sp.Matrix(columns).T)[permutation_rows, :]
+    center_rows = (annihilator * frame_to_weight_zero).applyfunc(sp.expand)
+    center_kernel = DomainMatrix.from_Matrix(jacobian.col_join(center_rows)).convert_to(sp.QQ_I).nullspace(divide_last=True).transpose().to_Matrix()
+    assert center_kernel.cols == 16
+    gauge_indices = (32, 4, 7, 11, 28, 9)
+    parameter_indices = (0, 8, 13, 18, 20, 30, 33, 34, 35, 36)
+    coordinate_rank = exact_rank(center_kernel[list(gauge_indices + parameter_indices), :])
+    assert coordinate_rank == 16
     negative_kernel = DomainMatrix.from_Matrix(sp.Matrix(negative_schur)).convert_to(sp.QQ_I).nullspace(divide_last=True).transpose().to_Matrix()
     negative_dimension = negative_kernel.cols
     negative_columns = sp.zeros(256, 120)
@@ -199,6 +208,8 @@ def build():
         "quantum_frame_five_center_tangent_dimension": 38 - rank - center_obstruction_rank,
         "quantum_negative_two_tangent_dimension": negative_dimension,
         "quantum_negative_two_five_center_tangent_dimension": negative_dimension - negative_center_rank,
+        "quantum_central_etale_coordinate_indices": gauge_indices + parameter_indices,
+        "quantum_central_coordinate_differential_rank": coordinate_rank,
         "scope": "A rank-six chart on the stated nonzero Pfaffian open. No AS test, "
         "irreducibility, local dimension, or I/Walsh component identity.",
     }
