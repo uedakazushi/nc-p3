@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v140
+# 依存・一次文献・証明位置 — 2026-12-09 / v141
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1147,4 +1147,18 @@ FDC3の点(p,m,z,v)=(2,1,2,3)でFRE4十一因子は順に3/2,1/2,-63/64,-15/64,2
 
 共有平方(SRQ1)の(h,ell,m,kappa,z)=(0,1/4,-1/4,i,0)を次の接続点として固定する。固定共有平方証明blob1030aca9f10181aa6090fb9af3998a670393dde6の152–207行も確認した。全域amalgamによるAS性と、MODULI_CY_SMALL_COMMUTATORSのh0全閉包→Zfdを用いる。全480最高交叉核をQ(i)上で再構成し、mod97,i22の巡回構成と一致させた。verify_external_finite_window.py --ranks-onlyで隣接6/6・対向8・接上界77・軌道61、verify_external_quartic_center.pyで中心行列階数135。verify_external_center_tangent.pyは接と軌道の次元を入力から計算する形に一般化し、残る全16方向の次数1–5一次平坦性と中心核→余核写像の階数1を確認した。五中心接次元76が標数零へ上界として持ち上がり、既知Cfdの次元下界と一致するため五中心局所枝は一意となる。Walshがこの点を含むとの証明は未取得である。近接のmod97試験点(kappa,z,ell)=(0,0,1/4),(3,0,1/4),(3,5,1/4)でも線型階数は同じだが、これを全域の主張としない。
 
-一般graded群はスカラーだけで、有限四窓群の非空開では全gradedファイバーが一類となる。従って一般点の別graded表示の探索は繰り返さず、上の五中心局所一意性と実変形を使う。c0入口MODULI_CY_COLLIDING_POINTS.texは未取得。有限群十四CY源の六源は既知成分へ接続済み、残る八源と正次元群c0/1は未被覆である。
+一般graded群はスカラーだけで、有限四窓群の非空開では全gradedファイバーが一類となる。従って一般点の別graded表示の探索は繰り返さず、上の五中心局所一意性と実変形を使う。c0の取得と接続は次項。有限群十四源の十一源を既知成分へ含め、残る三つの75次元通過成分と正次元群c0/1を区別して進める。
+
+## CY零交換子六源と有限群十四源の現行還元
+
+固定MODULI_CY_ZERO_FOUR_POINTS.tex（blob1454b8882b1af51d04d53e1b4c96ee76531696eb）とMODULI_CY_COLLIDING_POINTS.tex（blobcaa26b6199c9dca46f0e9f0c2585bbf023c90540）は全文確認。四単純基点のS,H,P,Rと二重被覆A_I,A_IIの六既約源、全基点衝突の包含を採用した。MODULI_CY_FINITE_COMPLETE.tex（blob78c025e997f8cbee8fd1d1d7823918a6147f3c39）は既確認全文に加え1–100行を再照合し、有限射影群CY十四源の被覆を用いる。係数表・証明本文は転載しない。
+
+直接AS入力はCY_ZERO_COMMUTATORS_DOUBLE_COVER_COMPLETE.tex（blob8c2d438e096bfda3182151c38c8234b50c675c56、全文、DCC14全域filtration）、CY_ZERO_COMMUTATORS_FOUR_SIMPLE_SECOND_SHARED_OPEN_COMPLETE.tex（blobde30a0a76cdc8d86dcb36f0aa9dfe54ca734c09c、全文、FO6八イデアル）、同GENERAL_BOUNDARY_COMPLETE.tex（blobeb3e34a44910f238c255e50bab4571b1ec120617、1–230行、FG6twist・FG10正規正則列と双対降下）、同FULL_SHARED_ALL_REGULAR.tex（blobddfba5ae36df406dcdbeaa7b61a5a04f0d11a49d、全文、apolar有限Frobenius代数の全域filtration）である。FIRST_SHARED_COMPLETE.tex（blobfc7e8316ad80de8ecfcc2afb882b7ee1a5aab79d）も全文読んだが、H一般点の直接入力はSECOND_SHAREDの方である。Sklyanin源は固定源の標準関係への同定と、nc-p3既存の均衡純平方表示を直接比較し、三対角指標の全射性により一般点を含める。全AS境界の包含は最高核正則射による。
+
+構成入力はcode/verify_moduli_cy_zero_four_points.py（blobea7d000008f91163172b207691893e7338939147、全文）、verify_cy_zero_commutators_four_simple_diagonal_open_complete.py（blob9ce7c1a18545586bffb57673747667ab99f604ce、1–110行）、同full_shared_invertible_reduction.py（blob060402882a5c5bea0d5e5ae45ec27dfd5100a20f、1–90行）。H(2,5),R(2),P(2,3),A_I(2),A_II(2)の全480最高核をQ(i)で再構成し全て核1、外部の巡回構成と一致。mod97,i22の対向階数は8,8,16,6,8、接上界75,77,76,76,77、全軌道61。H等の所属にはこの点検を代用せず、全母数対称化を用いた。
+
+verify_external_opposite_symmetry.pyへ、Hはparameters=[l,p]とunits=[l,l+1,p-1]、Rは[l]と[l,l+1]、二重被覆は[h]と[h]を渡す。cyclotomic_order=4、root_symbol=z、Nakayama指数は全0。位置2,3の対角行列はH,R,A_IIが(1,-1,-1,1)、A_Iが(1,-1,1,-1)。全256係数恒等式、分母所在、一定非零トップ、両対向対称化がPASS。反転成分の全両対称AS閉包定理から四源全AS閉包が入る。Rの負符号は共役、hの零境界はAS点に限って正則最高核写像で含める。
+
+P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_window.pyの全四層の基底次数は(12,12,13),(1,1),(1),一点、Schur180・対向16・軌道61。有限点強制から一意な75次元成分CPを得る。verify_external_quartic_center.py --graded-exactはQ(i)上で(1,1,2,1)、合計5。verify_external_center_open.py --prime 97 --i-residue 22は五切断の整還元、四中心商の同じHilbertベクトル、全四位置次数16、全導分四系189、中心ファイバーと全射影層の平面四次滑らかさがPASS。前項の中心AS開の証明がそのまま適用できる。CPとCfd,Cfs,Walshの同定は未決定で、成分数を増やさない。
+
+量子境界探索で固定CY_ONE_COMMUTATOR_SEGRE_SPLIT_INTERNAL.tex（blob6387a14b33b793ef8826c0c5f0a1a372c37b5d8c）、同ISOTROPIC.tex（bloba9a7cb964bd0aa6457bcb3e5aa3b4be17fd8a500）、同NONISOTROPIC.tex（blob97f4900c65c99a7fc19e78a8d16d2508717a04cb）の各1–90行を取得した。これらの全像包含は今回証明していない。FDC曲線の非AS極限と正二周期枠の階数2障害は現行graded_image_fibersノートを参照し、同じ探索を繰り返さない。

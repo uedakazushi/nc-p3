@@ -2031,3 +2031,136 @@ Walsh成分がこの点を含むことは、ここではまだ主張しない。
 従って接次元と局所次元がともに76で、局所環は正則かつ成分は一意である。
 最後の同定判定はこの局所一意性と既約成分の次元から従う。
 \end{proof}
+
+\subsection{CY零交換子の六源と有限射影群部分の被覆}
+\begin{theorem}[Sklyanin源の全AS閉包と純平方成分]
+\label{thm:cy-sklyanin-source-image}
+固定as4の零交換子CY源 $\mathcal S$ の通常関係閉包の全標準AS点は、
+indexed側の純平方62次元成分 $\mathcal N$ へ写る。
+四単純基点表示の特殊母数だけでなく、基点衝突による全AS境界も含む。
+\end{theorem}
+\begin{proof}
+固定\path{MODULI_CY_ZERO_FOUR_POINTS.tex}は、この源の稠密開を標準Sklyanin族に同定する。
+この開の関係を、$(i,j,k)$ を $(1,2,3)$ の巡回順として
+\[
+ [x_0,x_i]=u_i\{x_j,x_k\},\qquad
+ \{x_0,x_i\}=v_i[x_j,x_k],\qquad u_iv_i\ne0
+\]
+と書く。$\alpha_i=u_i/v_i$ は
+$\alpha_1+\alpha_2+\alpha_3+\alpha_1\alpha_2\alpha_3=0$ を満たす。
+代数閉体上で $r_i^2=(u_iv_i)^{-1}$ を選ぶ。
+三つの指標 $d_jd_k/d_i$ の指数行列の行列式は4なので、
+対角基底変更 $\operatorname{diag}(1,d_1,d_2,d_3)$ でその値を $r_i$ にできる。
+これは全四位置共通の通常基底変更である。
+新しい二係数の積は1で、$a_i=u_ir_i$ と置けば関係は
+\[
+ [x_0,x_i]=a_i\{x_j,x_k\},\qquad
+ [x_j,x_k]=a_i\{x_0,x_i\},\qquad
+ a_1^2+a_2^2+a_3^2+a_1^2a_2^2a_3^2=0
+\]
+となる。これは定理\ref{thm:central-pbw-pure-square-commutative-graph}の
+純平方成分を与える均衡表示である。
+従って稠密な通常像は $\mathcal N$ に入り、最高核直線の正則射と閉性により
+源閉包の全標準AS点も入る。源の成分数を標的に転記したのではない。
+\end{proof}
+
+\begin{theorem}[零交換子の四源の反転成分への合流]
+\label{thm:cy-zero-four-reversible-sources}
+固定as4の四つの通常源 $H,R,\mathcal A_{\rm I},\mathcal A_{\rm II}$ の
+関係閉包の全標準AS点のindexed像は、反転74次元成分 $\mathcal B$ に含まれる。
+$R$ の正負両表示、全特殊自己同型母数、基点衝突の全AS境界を含む。
+四つの像集合自体の一致や、境界の全gradedファイバーの同定は主張しない。
+\end{theorem}
+\begin{proof}
+固定の(FO2),(FG2),(DCC1)の最高テンソルを $w$ とする。
+各係数環と、位置2,3へ同時に作用させる一定可逆行列 $E$ は次の通りである。
+\[
+\begin{array}{c|c|c}
+ \text{源}&\mathbb Q(i)\text{上の係数環}&E\\\hline
+ H&k[\lambda,p,1/(\lambda(\lambda+1)(p-1))]&\operatorname{diag}(1,-1,-1,1)\\
+ R&k[\lambda,1/(\lambda(\lambda+1))]&\operatorname{diag}(1,-1,-1,1)\\
+ \mathcal A_{\rm I}&k[h,h^{-1}]&\operatorname{diag}(1,-1,1,-1)\\
+ \mathcal A_{\rm II}&k[h,h^{-1}]&\operatorname{diag}(1,-1,-1,1)
+\end{array}
+\]
+表の $k$ はこの計算では $\mathbb Q(i)$ と読む。
+全四族で $b=(I\otimes I\otimes E\otimes E)w$ は
+$P_{02}b=b=P_{13}b$ を満たす。
+\path{verify_external_opposite_symmetry.py} は各関数体と指定局所化で
+全256係数の恒等式、分母、一定非零係数を確認する。
+一般切断階数は順に $(6,6,8),(6,6,8),(6,6,6),(6,6,8)$ である。
+$R^-$ は係数共役であり、実係数の $E$ がそのまま使える。
+
+全許容値のAS性は、$H$ では八イデアルのKoszul filtration、
+$R$ では(FG10)の正規正則二次列と双対のKoszul性、
+二重被覆二族では(DCC14)の全域Koszul filtrationを用いる。
+従って特殊値のAS性を一般階数から推測していない。
+定理\ref{thm:all-bisymmetric-as-closure}により、全表示像が $\mathcal B$ に入る。
+固定\path{MODULI_CY_ZERO_FOUR_POINTS.tex}と
+\path{MODULI_CY_COLLIDING_POINTS.tex}は通常源の既約閉包と衝突境界を与える。
+最高核直線の正則射で、源閉包の全標準AS境界へ包含を延長する。
+\end{proof}
+
+\begin{theorem}[零交換子P源の一意な通過成分と中心]
+\label{thm:cy-zero-p-unique-component}
+通常源 $P$ の関係閉包の全標準AS点のindexed像を含む、
+一意な射影75次元AS成分 $\mathcal C_P$ がある。
+四位置飽和像閉包の次元は62で、一般点の全gradedファイバーは一同型類である。
+この成分は固定点 $P^+_{2,3}$ を含む全AS開を持ち、その上で五中心、
+中心四変数上の各始点の自由階数256、幾何学的に整正規な四次全中心、PI次数16を持つ。
+五中心は固定点の全形式変形へ持ち上がり、成分閉包の全標準AS点は $s_{32}=0$ を満たす。
+$\mathcal C_P,\mathcal C_{\rm fd},\mathcal C_{\rm fs},\mathcal W$ の相互同定は未決定である。
+\end{theorem}
+\begin{proof}
+固定\path{CY_ZERO_COMMUTATORS_FOUR_SIMPLE_FULL_SHARED_ALL_REGULAR.tex}は
+全許容域のapolar有限Frobenius代数にKoszul filtrationを構成する。
+選んだ $(\lambda,r)=(2,3)$ では、その正則性因子
+$\lambda(\lambda+1)(r-1)a_0d_0$ は非零である。
+$\mathbb Q(i)$ 上で六関係の全480最高交叉式の核は一次元となる。
+97上、$i=22$ で隣接階数 $(6,6)$、対向階数16、軌道階数61、
+二隣接Schur階数180を得る。
+点イデアルの四射影層のGroebner基底次数は
+$(12,12,13),(1,1),(1),\text{一点}$ であり、全四層が零次元である。
+\path{verify_external_finite_window.py} が全十五小行列と全四層を検算する。
+固有性と単元小行列による標数零への持上げ、および
+命題\ref{prop:finite-window-smooth-seventy-five}により、滑らかな75次元通過成分は一意である。
+源の既約性と最高核直線の射で全AS閉包を含める。
+一般通常自己同型群がスカラーだけなので、
+系\ref{cor:scalar-aut-unique-graded-fiber}により全gradedファイバーは一類、
+通常同型母数2と射影軌道60から飽和像次元は62となる。
+
+同じ固定点の正確な四次中心は、$\zeta=1,i,-1,-i$ の順に
+\[
+                            (1,1,2,1)
+\]
+である。\path{verify_external_quartic_center.py} の正確なFourier計算を用いる。
+\path{verify_external_center_open.py} の全中心証明書も同じ素点で成立する。
+四中心商のHilbertベクトルは定理\ref{thm:cy-cross-components-central-open}と同じで、
+全四位置の次数16までを確認した。全導分の四つの504行224列の階数も全て189である。
+零ファイバーの第五中心の最小多項式は $T^4$、非零ファイバーは中心次元4・trace階数64を持ち、
+四次式は平方自由で、その平面切断は全射影層で滑らかである。
+従って同定理と系\ref{cor:cy-cross-components-center-order}の証明を適用し、
+中心の全次数持上げ、全AS開、全中心とPI特殊化を得る。
+Fourier次元は選んだ一移動構造にも依存し、四交差二源との相違を成分の分離には用いない。
+\end{proof}
+
+\begin{corollary}[有限射影群CY全域の六通過成分への還元]
+\label{cor:cy-finite-eleven-source-cover}
+通常表示がCYで、その射影graded自己同型群が有限な全標準AS対象のindexed像は
+\[
+ \mathcal N\cup\mathcal P\cup\mathcal B\cup
+ \mathcal C_{\rm fd}\cup\mathcal C_{\rm fs}\cup\mathcal C_P
+\]
+に含まれる。固定as4の十四通常源のうち十一源は既知の三成分へ接続され、
+残る三源もそれぞれ一意な75次元成分に含まれる。
+この六つの通過成分を相異なる六成分と数えることはしない。
+正次元の射影graded群を持つCY表示、他の低位終端、大域全AS被覆は別の残余である。
+\end{corollary}
+\begin{proof}
+固定\path{MODULI_CY_FINITE_COMPLETE.tex}の全十四源を用いる。
+$Z_{{\rm cy},3},Z_{{\rm sq},\pm},Z_{\rm dd}$ は既出の $\mathcal B$ 包含、
+$Z_{\rm ce},Z_{\rm iso}$ は既出の $\mathcal P$ 包含による。
+零交換子六源のうち五源を上の二定理で、残る $P$ を前定理で処理する。
+四交差二源は定理\ref{thm:cy-cross-source-unique-components}による。
+各包含は通常源の全標準AS境界まで成立しているので、基点衝突や特殊群の再列挙を必要としない。
+\end{proof}
