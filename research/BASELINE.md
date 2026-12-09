@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v120
+# 依存・一次文献・証明位置 — 2026-12-09 / v121
 
 ## 共鳴二成分所属の構造的入力
 
@@ -840,3 +840,13 @@ J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans.
 `lem:central-pbw-support-one-known-branch-incidences` は実PBW八母数族の両対称性と、Ore実表示の3/2母数交叉を使う。埋込次元との一致からscheme交叉を確定し、初期イデアルの和の等号・Tor/NakayamaでRees交叉へ移す。`lem:central-pbw-four-branch-straightening` は二つの混合graphを順に差し引き、先に直した枝を保つ。既知のexcellent被約完成と全5枝の尽性から `prop:central-pbw-support-one-vzero-reduced-arrangement` の全被約環を得る。全nil厚化やH作用の標準形は主張しない。
 
 `computations/verify_central_pbw_support_one_ore_weights.py` は既存のtrace・Schur核を再利用し、六重みの40/24/8次法行列、単元pivot、小Schur行列、行列式、明示直和操作を有理式で再生成する。s,hの逆元を使わず、主担当の独立出力も一致した。既存の±2/mixed検算コードは変更していない。一次法加群の分解を全高次方程式へ自動的に延長せず、全冪零厚化を次の証明義務として分ける。新規性は未確定である。
+
+## 位数十六の第十四成分と全二AS軌道
+
+固定as4 commitは `57f6b7e615d4b97135d688f11752f98841d9eb6f`。`research/proofs/SEMISIMPLE_DIRECT323_SIMPLE_ORDER16.tex`、`thm:direct323-simple-order16`、blob `66e2371a68e6e114a537588a336fd5c1a8e5a095` の1–90行を読み、OS1 rho=1の全次数Clifford–Ore証明を入力とした。原始十六乗根zetaに対して通常自己同型diag(zeta^5,1,1,1)で右twistする。係数列に作用する行列は I tensor g^{-1} の転置。i=zeta^4とすると六関係はQ(i)上となる。外部JSONに `relations` として六行各16係数を置き、`python computations/verify_external_open_orbit_component.py --input PATH` で全計算を再生成できる。私有六関係・最高テンソル表はrepoに保存しない。
+
+最高交叉1、アフィン接61・軌道60、count-a=3の横断核1、全Q(i)(t)直線のSchur零・定数六次ピボット、連続関係像一致、同一捩れ巡回、非零点軌道61、全28語の正のGram均衡を厳密計算した。全次数ASと平坦性は既存良還元と母数の推移性による。新しい成分の最大性は実変形と接上界の一致、全二軌道は閉基点・滑らかな作用射・GIT商一点性・全AS半安定性による。Kempf–Ness最小ノルム判定と還元群の商の閉軌道一意性は既存の標準入力を再利用し、新定理や今回の原典再監査とはしない。非半安定境界の全交叉・全gradedファイバー・完全分類・独立監査・新規性確定は未完。
+
+次手の縮約に固定 `GLOBAL_CLASSIFICATION_ATLAS.tex` blob `77297186b69a9374ecba00dc3d3c93ae7355afd2` の1–160行と `research/CLASSIFICATION_ATLAS.csv` blob `e7936f57142f77f52b7d4fdd8619c95d42ecc6bb` の全39行を確認した。一回の通常自己同型twistで38終端に還元され、位数1,2,4,8,16の件数は1,4,14,11,8。全許容係数のAS性を含み、domain/noetherianを追加仮定しない。sourceの終端数・成分数をindexed成分数へ移さない。
+
+選択的に読んだ他入力は、同じ `research/proofs/` 以下の `SCALAR_MINUS_TERMINAL_COVER.tex`（blob `ff0553a0437dd5f8f6c67f63b2c0ff9a1fa334ba`、全文約40行）、`SEMISIMPLE_EIGHTH_ROOT_BINARY_PLANE_COMPLETE.tex`（blob `a1352804d57afa5f8513a1b9f4855f489ba91396`、1–90行）、`SEMISIMPLE_DIRECT325_REPEATED_ORDER16.tex`（blob `c1bedccfa4544422ac7213223633888bb59c10ba`、1–90行）。これら全終端のindexed像はまだ採用・証明し終えていない。新成分の直接AS入力は上記OS1 rho=1のみであり、全位数16系統を被覆したとはしない。
