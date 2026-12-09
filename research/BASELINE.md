@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v146
+# 依存・一次文献・証明位置 — 2026-12-09 / v147
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1239,3 +1239,30 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 DXは出典DX1の係数を同出典DE1と既読のrankfour-projectionsの埋込み行列へ入れ、256最高係数を外部JSONのtensorへ語順辞書式で格納する。verify_external_split_isolated.py PATHはQ(sqrt(-3))へ全係数を厳密変換し、分解[0,3]/[1,2]の全重み、全四色階数、一文字階数、純因子行列式、二交代切断の可逆性、72 M^dagger Mの特性多項式を検査する。判別式-2^20*3^3、e3^2-e1^2*e4=2^10*sqrt(-3)は両共役で非零。比較先のBell曲面・直線を構造的に排除し、既存の全分類から孤立類を同定する。有限体接次元だけから成分同一性を結論しない。全gradedファイバーは既存の孤立split全根定理を移して得る。
 
 rank5除外の直接依存を本文で確認したが、外部計算器の全再実行や独立監査は未実施。新しい被覆は全CY一交換子と各源の全AS境界に限る。零交換子の正次元群、全CY終端、全AS成分被覆、全点の成分所属条件と交叉は残る。具体的新規性の網羅確認も未実施。
+
+## CY零交換子四単純基点の全域比較
+
+固定commitは57f6b7e615d4b97135d688f11752f98841d9eb6f。下表はresearch/proofs/下の.tex。源の尽くしと全次数AS入力を採用し、係数表は転記しない。
+
+| ファイル | blob | 確認範囲と用途 |
+|---|---|---|
+| CY_ZERO_COMMUTATORS_CI22_COMPLETE | 96ee3d2a177670cafc9b8b782a3968ddfae42fb4 | 全文。七射影型、四単純基点の全一覧、同型比較の範囲 |
+| MODULI_CY_ZERO_FOUR_POINTS | 1454b8882b1af51d04d53e1b4c96ee76531696eb | 全文。H1→S、F1/G1/M1→H、J/T→P、有限群条件で除かれた正次元群族 |
+| MODULI_CY_COLLIDING_POINTS | caa26b6199c9dca46f0e9f0c2585bbf023c90540 | 全文。衝突基点の有限群側の閉包、次手の正次元群の所在 |
+| CY_ZERO_COMMUTATORS_FOUR_SIMPLE_SHARED_ZERO_COMPLETE | 84c2b563284c820626ebc91b5c2055ff05c0ebee | 1–100、150–末尾。Q/O/H0/H1と全域AS、FZ4全許容域 |
+| CY_ZERO_COMMUTATORS_FOUR_SIMPLE_FIRST_SHARED_COMPLETE | fc7e8316ad80de8ecfcc2afb882b7ee1a5aab79d | 1–105。FN2共通族、全域の分類定理。L/MのASは新しいOre比較からも従う |
+| CY_ZERO_COMMUTATORS_FOUR_SIMPLE_ZERO_FIFTH_OPEN_COMPLETE | 8f0237cbc1fa25226c02d54b17f0dadffa5440fc | 1–155。M0/M1、N、全AS証明のKoszul flag |
+| CY_ZERO_COMMUTATORS_FOUR_SIMPLE_ZERO_FIFTH_BOUNDARY_COMPLETE | e7cdfdbe30e7b3494f3a20c2753772331afb8684 | 1–90、130–195。C、T_rからR_1への同型とr=0、CのKoszul flag |
+| CY_ZERO_COMMUTATORS_FOUR_SIMPLE_ADJACENT_SHARED_ZERO_CORNER_COMPLETE | 8159e4d4562b421ab4a4aa403a59046fcf847f2e | 1–105。残余AZ2二通常代表の定理と群。詳細AS証明は次手で確認 |
+
+再現入力の構成は既読のFOUR_SIMPLE_PROJECTION_KERNELS(FS1/FS2)と各表の表示に従う。源の六関係を標準語順aa,ab,...,ddの外部JSONへ入れる。OはFZ4、H=diag(1,-1,1,-1)と本文の行列Ore六関係、列[4,8,12,9,13,14]をverify_relation_symmetrizer.py --twist PATHで比較する。全小行列式・分母の因子はFZ4の許容域で単元であることを別途式で照合した。
+
+L/MはFN2のlambda=1,e=r=0、x5=fの共通族で、源パラメータをhとする。symbols=[h,f]、unit_polynomials=[4*h-1,4*h+1]、generator_changesは本文のG0,G1,G2,G3、minor_columns=[12,4,7,8,11,9]とする。目標は本文のU=(a,d),x=b,y=cの行列Ore関係。verify_relation_symmetrizer.py --gauge PATHは全入力分母・全基底行列式・全辺チャートの単元性と四行空間一致を検証する。四周期反復が全整数位置の同型を与える。通常自己同型twistへの還元は仮定しない。
+
+NはZERO_FIFTH_OPEN(FZ3)、beta^2=-3の最高256係数を外部tensorへ入れ、verify_external_split_isolated.py PATH --scale 8を実行する。全split条件と特性多項式・判別式・排除不変量をQ(beta)で確認した。二共役は同じ非零条件を満たす。全CYファイバー二点の結論は、既存の全gradedファイバーと通常twistの中山公式から証明する。
+
+五つの軌道極限は本文の表に従い、tensor、target_tensor、weights、symbols、unit_polynomialsをverify_external_tensor_orbit_limit.py PATHへ渡す。F0/G0/Kは既読のCY_ZERO_COMMUTATORS_FOUR_SIMPLE_FIRST_SHARED_ONE_ZERO_COMPLETEのF/G表、他は上表。各族の自由係数を1から0に変えた両最高テンソルを入力し、全256係数の余重み0/2と極限一致を検査した。非定数分母はlambda,lambda+1またはp-1。定数族では補助変数一個を置いても式はそれに依存しない。ASは有限計算から推測せず、源の全次数定理を用いる。
+
+CはFB2の最高テンソルとopposite_diagonal=[1,-1,-1,1]を既存のverify_external_opposite_symmetry.pyへ与え、円分次数4の両共役で対向対称化と階数6,6,8を確認した。肯定的所属には本文のT曲線によるR閉包包含も示した。
+
+AZ2二代表の相互indexed同型と既知成分所属、衝突基点の正次元群、CPの同定は未完。新しい有限体接空間探索をこの版の成分定理には用いない。外部全分類・AS証明の独立監査、全源の計算再実行、網羅的新規性調査は未実施。

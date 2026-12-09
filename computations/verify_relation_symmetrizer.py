@@ -23,6 +23,12 @@ Q(zeta_n)(symbols). In that mode all row charts are chosen canonically and
 checked to be units in the Laurent ring specified by unit_parameters;
 target_relations is required. This certifies the whole stated parameter
 domain, not only the function field. No external coefficient table is used.
+
+--gauge PATH checks four invertible generator_changes, repeated with period4,
+against a constant target_relations space. These need not be automorphisms.
+The exact row charts and all input denominators must be units in the ring
+localized at unit_polynomials. This certifies an indexed isomorphism over
+that entire domain, including all special values allowed by those units.
 """
 import argparse
 import json
@@ -226,11 +232,76 @@ def cyclotomic_twist_certificate(data):
                      'AS and component membership require the structural proof.'}
 
 
+def gauge_certificate(path):
+    data = json.loads(Path(path).read_text())
+    symbols = tuple(sp.Symbol(name) for name in data.get('symbols', []))
+    local = {str(x): x for x in symbols} | {'I': sp.I}
+
+    def parse(value):
+        value = sp.cancel(sp.sympify(value, locals=local))
+        assert value.free_symbols <= set(symbols) and not value.has(sp.Float)
+        return value
+
+    units = [sp.Poly(parse(v), *symbols, domain=sp.QQ_I)
+             for v in data.get('unit_polynomials', [])]
+    assert symbols and all(not p.is_zero for p in units)
+
+    def polynomial_unit(value):
+        p = sp.Poly(value, *symbols, domain=sp.QQ_I)
+        if p.is_zero:
+            return False
+        for unit in units:
+            while True:
+                common = p.gcd(unit)
+                if common.total_degree() == 0:
+                    break
+                p = p.exquo(common)
+        return p.total_degree() == 0
+
+    def unit(value):
+        numerator, denominator = sp.fraction(sp.cancel(value))
+        return polynomial_unit(numerator) and polynomial_unit(denominator)
+
+    def matrix(rows):
+        result = sp.Matrix([[parse(v) for v in row] for row in rows])
+        assert all(polynomial_unit(sp.fraction(v)[1]) for v in result)
+        return result
+
+    relations = matrix(data['relations'])
+    target = matrix(data['target_relations'])
+    changes = [matrix(m) for m in data['generator_changes']]
+    assert relations.shape == target.shape == (6, 16)
+    assert len(changes) == 4 and all(m.shape == (4, 4) and unit(m.det()) for m in changes)
+    columns = data['minor_columns']
+    assert len(columns) == len(set(columns)) == 6 and all(0 <= j < 16 for j in columns)
+    target_minor = target[:, columns]
+    determinant = sp.factor(target_minor.det())
+    assert unit(determinant)
+    normalized = target_minor.inv() * target
+    determinants = []
+    for position in range(4):
+        moved = relations * sp.kronecker_product(changes[position], changes[(position + 1) % 4]).T
+        minor = moved[:, columns]
+        determinant = sp.factor(minor.det())
+        assert unit(determinant)
+        assert all(sp.cancel(v) == 0 for v in minor.inv() * moved - normalized)
+        determinants.append(str(determinant))
+    return {'coefficient_field': 'Q(i) in the listed symbols',
+            'unit_polynomials': data.get('unit_polynomials', []),
+            'all_input_denominators_and_chart_determinants_are_units': True,
+            'four_edge_chart_determinants': determinants,
+            'conclusion': 'Period4 generator changes give the same target relation plane at every integer edge.'}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input")
     parser.add_argument("--twist")
+    parser.add_argument("--gauge")
     args = parser.parse_args()
-    assert not (args.input and args.twist)
-    result = twist_certificate(args.twist) if args.twist else (certificate(args.input) if args.input else self_check())
+    assert sum(bool(v) for v in (args.input, args.twist, args.gauge)) <= 1
+    if args.gauge:
+        result = gauge_certificate(args.gauge)
+    else:
+        result = twist_certificate(args.twist) if args.twist else (certificate(args.input) if args.input else self_check())
     print(json.dumps({"status": "PASS", **result}, indent=2))

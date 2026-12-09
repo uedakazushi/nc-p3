@@ -2513,6 +2513,160 @@ $(12,12,13),(1,1),(1),\text{一点}$ であり、全四層が零次元である�
 Fourier次元は選んだ一移動構造にも依存し、四交差二源との相違を成分の分離には用いない。
 \end{proof}
 
+\subsection{零交換子四基点の周期的基底比較と残余の集約}
+\begin{proposition}[四周期の基底変更によるOre表示]
+\label{prop:cy-zero-four-point-ore-gauges}
+固定as4の四単純基点表の $\mathcal O_{\lambda,A},L_h,M_h$ は、
+全許容母数でOre62次元成分 $\mathcal Q$ に属する。
+$L_h$ の $h=0$、$M_h$ の $h=0$ へのAS延長も含む。
+\end{proposition}
+\begin{proof}
+$\mathcal O$ には通常右twist
+$H=\operatorname{diag}(1,-1,1,-1)$ を用いる。
+命題\ref{prop:central-pbw-matrix-ore-family}に対し
+\[
+ \begin{gathered}
+ U=\langle a,b\rangle,\quad x=c,\quad y=d,\\
+ \sigma=\operatorname{diag}\left(
+ -\frac{4A+\lambda+1}{4A-\lambda-1},
+ \frac{4A-\lambda}{4A+\lambda}\right),\qquad
+ f=-\frac{32A}{(4A+\lambda)(4A-\lambda-1)}ab
+ \end{gathered}
+\]
+と取ると六関係が一致する。$H$ は源の全域で自己同型である。
+\path{verify_relation_symmetrizer.py --twist PATH}が関係保存と両包含を検査する。
+列 $(ba,ca,da,cb,db,dc)$ の源小行列式は
+\[
+ \frac{(4A-\lambda)(4A+\lambda)^2(4A-\lambda-1)^2(4A+\lambda+1)}
+ {4096A^3\lambda(\lambda+1)}
+\]
+で、目標は $-1$。全分母と小行列式は出典(FZ4)の全許容域で単元である。
+
+$L_h,M_h$ は(FN2)の $\lambda=1,e=r=0$、$x_5=f$ の同じ族として扱う。
+$h\ne\pm1/4$、$f\in k$ とし、各整数位置 $n$ で生成元へ
+\[
+ G_n=\operatorname{diag}
+ \bigl(1,(-1)^{n(n-1)/2},(-1)^{n(n-1)/2},(-1)^n\bigr)
+\]
+を作用させる。$G_{n+4}=G_n$ である。
+移した各辺の関係は、全 $n$ で同じ行列Ore表示となる。そのパラメータは
+\[
+ U=\langle a,d\rangle,\quad x=b,\quad y=c,\quad
+ \sigma=\begin{pmatrix}0&(4h+1)/4\\-4/(4h-1)&0\end{pmatrix},
+ \qquad f_{\rm Ore}=\frac{4f}{4h-1}ad.
+\]
+源のパラメータを $h$ と書き、生成元 $c$ と区別した。
+四隣接辺を\path{verify_relation_symmetrizer.py --gauge PATH}で比較する。
+列 $(da,ba,bd,ca,cd,cb)$ の四小行列式は全て
+$-(4h-1)^2(4h+1)/16$、目標は1である。
+従って $h=0$ と $f=0$ を含む全域で比較が成立する。
+
+各 $G_n$ は可逆であり、四辺の一致を整数位置へ周期的に反復すれば、
+自由経路代数の基底変更が二次関係イデアルを同型に運ぶ。
+これは各 $G_n$ が通常の自己同型であるという主張ではなく、全整数添字の同型を直接構成する議論である。
+比較先は全母数の行列Ore定理を満たすので、全次数の標準AS性も保たれる。
+各通常源の全標準AS境界にも、最高核直線の正則射と $\mathcal Q$ の閉性により包含が延びる。
+\end{proof}
+
+\begin{theorem}[孤立split類上の二つのCY表示]
+\label{thm:isolated-split-two-cy-presentations}
+固定as4の四単純基点・第五係数零表の例外点 $N$ は、
+定理\ref{thm:cy-dx-isolated-split-image}の(DX1)と添字保持同型である。
+このindexed類の全gradedファイバーのうち、CY表示は正確に二つで、
+通常graded同型を除いて(DX1)と $N$ である。
+(DX1)を基準とした同定では $N\simeq_{\rm gr} A_{-1}$ となる。
+\end{theorem}
+\begin{proof}
+$\beta^2=-3$ とし、$N$ の固定(FZ3)最高テンソルを用いる。
+$X=\langle a,d\rangle$, $Y=\langle b,c\rangle$ とすると、四隣接色階数は $(1,4,1)$、
+全一文字階数は4、四つの純二対因子は全て可逆である。
+交代成分の二切断行列式は $(-1-\beta)/32,(-1+\beta)/32$ となる。
+$C=8M^\dagger M$ には
+\[
+ \begin{split}
+ \chi_C(u)&=u^4-8u^3+12(1+\beta)u^2+16(1-\beta)u-8(1-\beta),\\
+ \operatorname{disc}\chi_C&=-2^{20}3^3,\qquad
+ e_3^2-e_1^2e_4=-2^{10}\beta
+ \end{split}
+\]
+を得る。\path{verify_external_split_isolated.py PATH --scale 8}が
+全てを $\mathbb Q(\beta)$ 上で検査する。
+系\ref{cor:split-isolated-spectral-test}により既知の孤立類に属する。
+
+全graded表示は前記の $A_t$, $t\ne0$ で尽くされる。
+分解トーラスの最高指標は $t^2$ なので、通常twistの中山公式は
+\[
+              \nu_{A_t}=\operatorname{diag}(t^{-2},t^2,t^2,t^{-2})
+\]
+を与える。従ってCYである必要十分条件は $t=\pm1$ である。
+$N$ の実交換子次元は0、(DX1)では1であり、この次元は通常graded同型で保存される。
+従って $N$ は $A_1$ には同型でなく、全ファイバーの尽くしから $A_{-1}$ と同型である。
+二つの表示の相違をindexed成分の相違として数えない。
+\end{proof}
+
+\begin{proposition}[五つの境界族の一様な軌道収縮]
+\label{prop:cy-zero-four-point-boundary-flows}
+四単純基点表の $\mathcal H^0_\lambda$ は純平方成分 $\mathcal N$ に入り、
+$F^0_\lambda,G^0,K,M^0_p,C$ は反転成分 $\mathcal B$ に入る。
+全許容母数と群が増大する値を含む。
+\end{proposition}
+\begin{proof}
+次表の右欄の通常表から、同じ文字の基底を全位置で重み $\omega$ に沿って変更する。
+最高テンソルを $t^{\sum\omega_i}$ で割れば、極限は左欄となる。
+\[
+\begin{array}{c|c|c}
+ \text{極限}&\omega&\text{固定した一般軌道の表示}\\\hline
+ \mathcal H^0_\lambda&(0,0,1,1)&\mathcal H^1_\lambda\\
+ F^0_\lambda&(0,-1,1,0)&F^1_\lambda\\
+ G^0&(0,-1,1,0)&G^1\\
+ K&(0,1,1,0)&G^1\\
+ M^0_p&(0,1,1,0)&M^1_p
+\end{array}
+\]
+最後の行の二つの $M$ は第五係数零表の記号であり、前命題の $M_c$ とは異なる。
+全五行で、残る項の余重みは0、消える項の余重みは2である。
+\path{verify_external_tensor_orbit_limit.py}で全256係数の恒等式と分母を検査する。
+分母の非定数単元は $\lambda,\lambda+1$ または $p-1$ だけであり、
+$\lambda=1,-1/2$ や $p=0$ を除外していない。
+
+固定\path{MODULI_CY_ZERO_FOUR_POINTS.tex}は
+$\mathcal H^1$ を通常Sklyanin源 $\mathcal S$ の閉包、
+$F^1,G^1,M^1$ を $H$ の閉包へ含める。
+既証の $\mathcal S\to\mathcal N$、$H\to\mathcal B$ と成分の閉性を用いる。
+各極限の全次数AS性は固定源の全許容域定理による。
+全ファイバーが同じHilbert級数を持つので、各次数の一変数局所環上の加群は自由であり、
+これらは全次数で平坦な軌道収縮である。
+
+$C$ は固定\path{CY_ZERO_COMMUTATORS_FOUR_SIMPLE_ZERO_FIFTH_BOUNDARY_COMPLETE.tex}の
+$T_r^\pm$ において $r=0$ とした点で、$r\ne0$ は $R_1^\pm$ と同型である。
+よって $R\to\mathcal B$ の全AS閉包包含を適用できる。
+独立に、$E=\operatorname{diag}(1,-1,-1,1)$ とすると
+$(I\otimes I\otimes E\otimes E)w_C$ は両対向交換で不変となる。
+\path{verify_external_opposite_symmetry.py}が両円分共役で全恒等式と階数 $(6,6,8)$ を検算する。
+\end{proof}
+
+\begin{corollary}[四単純基点の残余は二通常代表とP源]
+\label{cor:cy-zero-four-point-remainder}
+零交換子CY表示のうち、対称射影の基点が相異なる四点である全標準AS対象のindexed像は
+\[
+ \mathcal L\cup\mathcal Q\cup\mathcal N\cup\mathcal B\cup\mathcal I_{\rm sp}
+       \cup\mathcal C_P\cup\Phi(L^+_\omega)\cup\Phi(L^-_\omega)
+\]
+に含まれる。最後の二代表は固定隣接共有係数角の(AZ2)で、$\omega^2+\omega+1=0$ とする。
+この二つが異なるindexed類か、どの成分へ入るかはここでは未決定である。
+$\mathcal C_P$ も既知十五成分との同定を残す。
+\end{corollary}
+\begin{proof}
+固定\path{CY_ZERO_COMMUTATORS_CI22_COMPLETE.tex}の四単純基点の全一覧を照合する。
+有限射影群側の $\mathcal S,H,P,R,J,T$ は既証の全源閉包により
+$\mathcal N,\mathcal B,\mathcal C_P$ に入る。
+残る正次元群側では、量子型 $\mathcal Q_{\lambda,A,B,C}$ は量子成分 $\mathcal L$、
+$\mathcal O,L_c,M_c$ は上のOre比較、$N$ は孤立split認識、
+$\mathcal H^0,F^0,G^0,K,M^0,C$ は前命題で処理される。
+残る一覧の通常代表は $L_\omega^\pm$ だけである。
+源の全AS境界への既証包含を保持するが、基点衝突の他源をこの一覧から自動的に被覆したとはしない。
+\end{proof}
+
 \begin{corollary}[有限射影群CY全域の六通過成分への還元]
 \label{cor:cy-finite-eleven-source-cover}
 通常表示がCYで、その射影graded自己同型群が有限な全標準AS対象のindexed像は

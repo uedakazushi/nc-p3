@@ -1,33 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1825,
+  "mathematical_version": 1826,
   "organization_revision": 6,
-  "scope": "十五既知AS成分と32/38終端の還元を保持。CY一交換子全域と各通常源の全AS境界を九既知成分で被覆した。DN/SN全非等方外側族は行列Ore62、DX1はスペクトル判定で既存の孤立split59と同定し、全gradedファイバーもk*と確定した。対称階数5の全除外と階数4の十六射影の尽くしは固定as4入力による。有限群CY十四源の十三源は四既知成分へ接続済み。残るP源CPの同定、零交換子正次元群CY、他の残余終端、大域全被覆・全AS点・全忘却ファイバーは未完。Pのトレース4障害は指定二周期構造に限る。",
+  "scope": "十五既知AS成分と32/38終端を保持。CY一交換子全域は九既知成分で被覆済み。零交換子四単純基点ではOとL/M全族をOre62へ運び、五軌道収縮とCの閉包包含を証明し、Nを既存孤立split59と同定した。同類の全CY graded表示はDX1とNの二つ。四単純基点の未同定像はAZ2の二通常代表とP源CPへ集約した。基点衝突の正次元群領域、残る6終端、大域全被覆・全AS点・全忘却ファイバーは未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v146",
+  "source_baseline": "research/BASELINE.md v147",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/split_bell_locus.tex:cor:split-isolated-spectral-test",
-      "sections/terminal_image_reductions.tex:prop:cy-external-matrix-ore-image",
-      "sections/terminal_image_reductions.tex:thm:cy-dx-isolated-split-image",
-      "sections/terminal_image_reductions.tex:thm:cy-one-commutator-full-component-cover"
+      "sections/terminal_image_reductions.tex:prop:cy-zero-four-point-ore-gauges",
+      "sections/terminal_image_reductions.tex:thm:isolated-split-two-cy-presentations",
+      "sections/terminal_image_reductions.tex:prop:cy-zero-four-point-boundary-flows",
+      "sections/terminal_image_reductions.tex:cor:cy-zero-four-point-remainder"
     ],
-    "checked": "全DN/SN行列Ore比較、DXの全split条件とスペクトル排除、全gradedファイバーへの移送、階数5全除外の直接依存、全16射影の閉包包含。",
-    "limits": "単独自己点検。固定源の分類・AS証明の独立監査ではない。全CY一交換子の被覆と全成分所属条件を区別する。零交換子正次元群、P通過成分の同定、全大域被覆と全ファイバーは未完。"
+    "checked": "全O twist・L/M四周期基底比較、五本の全係数軌道収縮、Nの全split条件とスペクトル排除、全ファイバーCY二点、四単純基点全表との照合。",
+    "limits": "単独自己点検。固定源の分類・全次数AS証明の独立監査ではない。AZ2二代表、衝突基点正次元群、P通過成分の同定、全大域被覆と全ファイバーは未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned DN/SN, DX, complete16-projection and rank5 exclusion sources; exact blobs/scopes in BASELINE",
-      "Existing matrix-Ore component, complete Bell split classification, isolated split component and full graded fiber, previous CY closure inclusions"
+      "Pinned four-simple-base-point tables, full CI22 inventory and moduli closure inclusions; exact blobs and scopes in BASELINE",
+      "Existing matrix-Ore, isolated split full graded fiber, source closure-to-component comparisons"
     ],
-    "retained_not_reexecuted": "全2640結果と再現資産を保持。今回の四結果と直接依存を検証。",
+    "retained_not_reexecuted": "全2644結果と再現資産を保持。今回の四結果と直接依存を検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/FIVE_QUADRICS_RANKFIVE_CONIC_CLASSIFICATION.tex",
-      "blob": "0e6c79b9b8d99bcc0b495d857e151c26b2f0449b",
-      "scope": "Full rank5 classification and exclusion corollary, with all current direct source scopes in BASELINE."
+      "path": "research/proofs/CY_ZERO_COMMUTATORS_CI22_COMPLETE.tex",
+      "blob": "96ee3d2a177670cafc9b8b782a3968ddfae42fb4",
+      "scope": "Full CI22 branch inventory, especially entire four-simple-point table; direct coefficient scopes in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -67,14 +67,24 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH",
+      "command": "python computations/verify_relation_symmetrizer.py --gauge PATH and --twist PATH",
       "result": "PASS",
-      "scope": "DN and SN universal source relations compared to matrix Ore over full Q(p,q,r,s), all chart denominators unit on source domain."
+      "scope": "L/M all4 edge charts in full Q(c,f) localized at4c+-1; O universal right-twist row comparison, source unit factors reviewed."
     },
     {
-      "command": "python computations/verify_external_split_isolated.py PATH",
+      "command": "python computations/verify_external_split_isolated.py PATH --scale 8",
       "result": "PASS",
-      "scope": "DX exact Q(sqrt(-3)), all four cuts and color ranks, pure factors and simple spectrum, surface exclusion invariant."
+      "scope": "N exact Q(sqrt(-3)), all4cuts and pure factors, discriminant and exclusion invariant."
+    },
+    {
+      "command": "python computations/verify_external_tensor_orbit_limit.py PATH",
+      "result": "PASS",
+      "scope": "Five full-parameter orbit limits, all256coefficients, denominators units, all excess weights0or2."
+    },
+    {
+      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
+      "result": "PASS",
+      "scope": "C all cyclotomic conjugates, exact opposite symmetry and ranks6,6,8."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -86,7 +96,7 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped split inverse/Bell/isolated component, half-period frame, polynomial attractor and terminal reductions:54 pages; plan5 pages. New pages4,49,50 visually checked. No overfull or underfull boxes. References outside scoped inputs remain unresolved; full expanded-label checker passed. Full manuscript not rebuilt.",
+    "scope": "Scoped CY/split document56pages and plan5pages. New pages52,54 visually checked; no overfull/underfull warnings. References outside scoped inputs remain undefined as expected; expanded full-manuscript label/citation structure passed.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-low-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -96,15 +106,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2644,
-    "current_description": "全2640結果を保持。孤立splitスペクトル認識、外側Ore比較、DX同定と全ファイバー、CY一交換子全被覆の四結果を追加。"
+    "result_count": 2648,
+    "current_description": "全2644結果を保持。全周期Ore比較、孤立類CY二表示、五軌道収縮とC、四単純基点残余集約の四結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targete9eb52f0d675 synchronized in hubf78c9b79d5ef5b341cd5998a5e60f7ea9f2e61b7 v1.186; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target3d88120200db synchronized in hub6ead4a60b926 v1.187; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
