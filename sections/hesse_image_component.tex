@@ -199,6 +199,96 @@ AS辺の射影の一点性とgraded表示から、四辺の対応が全て有限
 源でHとIが異なるという固定入力から、標的成分の相違を推論してはいない。
 \end{proof}
 
+\begin{lemma}[周期四中心のFourier分解]
+\label{lem:graded-fourier-quartic-center}
+四移動を通常の反復で固定したgraded表示 $\check A$ に対し、
+$N_\zeta(A)=\{z\in A_4:zx=\zeta xz\ (x\in A_1)\}$ と置く。
+標数が2と異なり四乗根を含む体上で
+\[
+ Z_4(\check A)\cong\bigoplus_{\zeta^4=1}N_\zeta(A),\qquad
+ z\longmapsto(z,\zeta z,\zeta^2z,\zeta^3z)
+\]
+である。$A$ が標準ASなら、各直和因子は224行35列の線型系の核として厳密に得られる。
+\end{lemma}
+\begin{proof}
+四位置中心の条件は $z_p x=xz_{p+1}$（$p$ は法4）であり、
+この線型系は位置の巡回置換と可換である。巡回置換は半単純なので、
+$z_p=\zeta^p z$ の固有空間に分解すれば表示式となる。
+次数一の生成元との交換で全語との交換が従う。
+標準型では $\dim A_4=35$, $\dim A_5=56$ だから、四生成元についての系は
+$4\cdot56$ 行35列である。これは既知のAS代数の一つの次数の中心を決める主張であり、
+低次数のHilbert値から全次数AS性を認証する主張ではない。
+\end{proof}
+
+\begin{proposition}[I成分の有理接点と対角量子極限の障害]
+\label{prop:i-rational-anchor-and-obstruction}
+固定as4の九・十反復曲線の係数 $s=1$ の点を $P_i$、係数共役を $P_{-i}$ とする。
+両点は $\mathbb Q(i)$ 上で定義され、各 $Z_{\pm i,\mathrm I}$ のindexed像の中で
+一意の75次元AS成分上の滑らかな点である。四次中心は標数零で正確に5次元であり、
+$(\zeta=1,i,-1,-i)$ の順の前補題の次元はそれぞれ
+\[
+ (2,1,2,0),\qquad(2,0,2,1)
+\]
+である。
+一方、この九・十反復曲線で母数を任意の付値環上で動かし、元の四独立点基底において
+四位置で独立な対角基底変更と全体倍率を施しても、24個の置換語が全て非零で
+他の語が零となる量子テンソルを極限にすることはできない。
+この障害は非対角基底変更を排除せず、Iの通過成分とWalshとの同定も未決のままである。
+\end{proposition}
+\begin{proof}[接点と中心]
+固定入力は \path{MODULI_QUARTER_LARGE_BASES.tex} の
+\path{cor:moduli-quarter-large-base-carriers} と、同固定コードの
+\texttt{large\_base\_witnesses()} にある九・十反復の係数1の行である。
+後者の \texttt{wedge\_kernel} を平方自由対称六形式と交代六形式の枠に適用し、
+指定された18座標から最高テンソルを復元する。源Iへの包含は固定横断親認識から採用する。
+全次数のKoszul AS性は固定 \path{SCALAR_QUARTER_CUBIC_EXTENSION_REGULARITY.tex} の
+\path{thm:scalar-quarter-nine-ten-regular} に依存する。
+そこでは三次T31部分代数上の両側自由性、節点商に対するchange-of-ringsの議論、
+全許容母数での有限Frobenius双対を組み合わせており、今回の有限次数検算へ置き換えていない。
+私有の係数表は本稿に転記しない。
+
+97上で $i=22,75$ とすると、二隣接階数は6、対向階数は12、
+アフィン接上界は76、軌道下界は61である。
+最初の非零座標による四層の点台は全て有限で、Groebner基底の全次数は順に
+$(9,9,10)$、$(1,1)$、$(1)$、最後は一点である。
+命題\ref{prop:finite-window-smooth-seventy-five}により両点の正則性と成分一意性を得る。
+定理\ref{thm:first-form-graded-image-component}と源の既約性により、
+これは既にIの全像を含めた成分と同じ成分である。
+
+中心については \path{verify_external_quartic_center.py} の \texttt{--graded-exact --input PATH} が
+$\mathbb Q(i)$ 上で六関係から次数5までの全商を逐次作り、前補題の四つの線型系を解く。
+各段階で既に得た右側の全関係を商に取り、先頭二文字の六関係を加えるので、
+語を省いた部分的な交換検査ではない。得られた核が全交換行列で零になることも確認する。
+全次数AS性は上記の別入力であり、この計算が証明するのは表示した正確な中心次元である。
+五中心の存在だけからWalsh所属を推論しない。
+\end{proof}
+\begin{proof}[母数を動かしても残る付値障害]
+一般に、テンソル族の24個の置換語の係数が全て $f$ の非零定数倍で、
+二つの反復語 $u,v$ の多重次数が $\mathbf1+e_a-e_b$, $\mathbf1-e_a+e_b$、
+かつ $c_uc_v/f^2$ が非零定数とする。
+四位置の対角倍率の付値を $m_{pj}$ と書く。
+全置換語を非零に残す極限では、その係数の付値が全て等しいため、
+置換の二文字を交換して比べると
+\[
+ m_{pa}+m_{qb}=m_{pb}+m_{qa}\quad(p\ne q,\ a\ne b)
+\]
+を得る。従って $m_{pj}=r_p+h_j$ である。
+置換語の付値を零にする全体倍率を施すと、二つの反復語の付値の和は
+\[
+ \nu(c_uc_v)-2\nu(f)=0
+\]
+となる。反復語をともに極限で消すには両付値が正でなければならず、矛盾する。
+これは有限分岐や非単項式の対角倍率にもそのまま適用できる。
+
+固定曲線の全係数を \path{SCALAR_QUARTER_ZERO_COMMUTATOR_HIGHER_WEIGHTS.tex} の
+十反復表示で復元すると、24係数は同じ非零有理関数の定数倍となる。
+反復多重次数 $(2,0,1,1)$ と $(0,2,1,1)$ の係数の積は、その関数の二乗の非零定数倍である。
+\path{verify_external_graded_image.py} の \texttt{diagonal\_quantum\_obstruction} が
+$\mathbb Q(i)(s)$ 上のこの恒等式を検証する。九反復境界を含む任意の許容母数弧に適用でき、
+他の閉じた母数値へ向かう弧も一般点が定義域にあれば同じ付値計算となる。
+量子点への全ての基底変更や、成分内の他の族による接続を排除したのではない。
+\end{proof}
+
 \begin{theorem}[長さ二のC系統の全像は反転成分へ入る]
 \label{thm:c-carrier-image-in-reversible}
 固定as4の原始四乗根成分 $Z_{\eta,\mathrm C}$（$\eta=\pm i$）の標準AS点のindexed像は、

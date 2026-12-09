@@ -14,6 +14,11 @@ not an AS test or proof that a supplied family dominates an external source.
 mode=cyclic_tangent: prime/tensor, fixed primitive-scalar tangent bound.
 mode=diagonal_stabilizer: exact Q(i) tensor, character-lattice Smith invariants
 of the diagonal subgroup in the supplied bases, not the full stabilizer.
+mode=diagonal_quantum_obstruction: a rational tensor family whose 24
+permutation coefficients have constant nonzero ratios and two opposite
+repeated multidegrees have constant nonzero product relative to their
+square. Certifies the valuative obstruction in the manuscript, not the
+absence of arbitrary changes of bases or component incidence.
 No private coefficient tables are stored or printed.
 """
 import argparse
@@ -150,9 +155,39 @@ def diagonal_stabilizer(data):
             'scope':'Diagonal subgroup in these fixed four bases only; not the full indexed stabilizer.'}
 
 
+def diagonal_quantum_obstruction(data):
+    symbols=[sp.Symbol(z)for z in data['symbols']]
+    field=sp.QQ_I.frac_field(*symbols)
+    w=[sp.sympify(v,locals={str(z):z for z in symbols})for v in data['tensor']]
+    assert len(w)==256 and all(not v.has(sp.Float) and v.free_symbols<=set(symbols)for v in w)
+    for v in w:field.from_sympy(v)
+    words=list(product(range(4),repeat=4))
+    reference=w[words.index((0,1,2,3))];assert reference!=0
+    def nonzero_constant(expression):
+        value=sp.cancel(expression)
+        return value!=0 and not value.free_symbols
+    permutations=[j for j,q in enumerate(words)if len(set(q))==4]
+    assert len(permutations)==24
+    assert all(nonzero_constant(w[j]/reference)for j in permutations)
+    repeated=[j for j,q in enumerate(words)if w[j]!=0 and sorted(q.count(a)for a in range(4))==[0,1,1,2]]
+    witness=None
+    for a in repeated:
+        for b in repeated:
+            if all(words[a].count(j)+words[b].count(j)==2 for j in range(4)) and nonzero_constant(w[a]*w[b]/reference**2):
+                witness=(words[a],words[b]);break
+        if witness:break
+    assert witness is not None
+    return {'mode':'diagonal_quantum_obstruction','coefficient_field':str(field),
+            'nonzero_proportional_permutation_coefficients':24,
+            'opposite_repeated_multidegrees':[[q.count(a)for a in range(4)]for q in witness],
+            'normalized_product':'nonzero constant, exact',
+            'scope':'No parameter arc plus four diagonal changes in these bases can limit to a full permutation-support quantum tensor. Non-diagonal changes and component incidence remain open.'}
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--input',required=True)
     args=parser.parse_args();data=json.loads(Path(args.input).read_text())
     method={'central_potential':central_potential,'tensor_family':tensor_family,'cyclic_tangent':cyclic_tangent,
-            'diagonal_stabilizer':diagonal_stabilizer}[data['mode']]
+            'diagonal_stabilizer':diagonal_stabilizer,
+            'diagonal_quantum_obstruction':diagonal_quantum_obstruction}[data['mode']]
     print(json.dumps({'status':'PASS',**method(data)},indent=2))

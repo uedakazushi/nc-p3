@@ -6,7 +6,11 @@ The construction uses all quadratic relations and all words through degree
 five. It neither proves all-degree AS regularity nor lifts modular central
 elements. For a separately certified flat AS lift, the modular kernel
 dimension is an UPPER bound for its characteristic-zero quartic center.
-No external coefficient table is retained.
+With --graded-exact, the tensor entries are exact Q(i) expressions with
+primitive scalar cyclic rotation. Fourier decomposition of the four
+positions gives four exact 224-by-35 skew-center systems. Their kernels
+give the actual quartic center, not a modular bound. This mode also does
+not certify all-degree AS regularity. No external table is retained.
 """
 import argparse
 from functools import cache
@@ -14,8 +18,76 @@ from itertools import product
 import json
 from pathlib import Path
 from flint import nmod_mat
+from sympy.polys.matrices import DomainMatrix
 import numpy as np
 import sympy as sp
+
+
+def graded_exact_certificate(data):
+    field=sp.QQ_I
+    tensor=[sp.sympify(v)for v in data['tensor']]
+    assert len(tensor)==256
+    assert all(not v.free_symbols and not v.has(sp.Float)for v in tensor)
+    words=list(product(range(4),repeat=4));index={w:j for j,w in enumerate(words)}
+    first=next(j for j,v in enumerate(tensor)if v)
+    w=words[first];phase=sp.cancel(tensor[index[w[1:]+w[:1]]]/tensor[first])
+    assert phase in (sp.I,-sp.I)
+    assert all(sp.expand(tensor[index[w[1:]+w[:1]]]-phase*v)==0
+               for w,v in zip(words,tensor))
+    def matrix(rows):
+        return DomainMatrix(rows,(len(rows),len(rows[0])),field)
+    cut=matrix([[field.from_sympy(v)for v in tensor[16*j:16*j+16]]for j in range(16)])
+    table,pivots=cut.transpose().rref();assert len(pivots)==6
+    relations=table.extract(range(6),range(16)).to_list()
+    basis={0:[()]};prefix={};dimensions=[]
+    @cache
+    def image(word):
+        if not word:return matrix([[field.one]])
+        return prefix[len(word),word[0]]*image(word[1:])
+    for degree in range(1,6):
+        tails=basis[degree-1];width=len(tails)
+        words=[(a,)+w for a in range(4)for w in tails];rows=[]
+        if degree>=2:
+            for relation in relations:
+                for tail in basis[degree-2]:
+                    row=[]
+                    for a in range(4):
+                        block=[field.zero]*width
+                        for b in range(4):
+                            coefficient=relation[4*a+b]
+                            if coefficient:
+                                for j,value in enumerate(image((b,)+tail).to_list()):
+                                    block[j]+=coefficient*value[0]
+                        row.extend(block)
+                    rows.append(row)
+        if rows:
+            table,pivots=matrix(rows).rref();table=table.to_list()
+        else:table=[];pivots=[]
+        free=[j for j in range(len(words))if j not in pivots]
+        assert len(free)==int(sp.binomial(degree+3,3))
+        projection=[[field.zero]*len(words)for _ in free]
+        for j,f in enumerate(free):projection[j][f]=field.one
+        for row,p in enumerate(pivots):
+            for j,f in enumerate(free):projection[j][p]=-table[row][f]
+        projection=matrix(projection)
+        basis[degree]=[words[f]for f in free];dimensions.append(len(free))
+        for a in range(4):prefix[degree,a]=projection.extract(range(len(free)),range(a*width,(a+1)*width))
+    right=[];left=[]
+    for a in range(4):
+        right.extend(matrix([[v[0]for v in image(w+(a,)).to_list()]for w in basis[4]]).transpose().to_list())
+        left.extend(matrix([[v[0]for v in image((a,)+w).to_list()]for w in basis[4]]).transpose().to_list())
+    right,left=matrix(right),matrix(left);assert right.shape==left.shape==(224,35)
+    kernels=[]
+    for scalar in (sp.S.One,sp.I,-sp.S.One,-sp.I):
+        equations=right-left*field.from_sympy(scalar)
+        kernel=equations.nullspace()
+        assert (equations*kernel.transpose()).is_zero_matrix
+        kernels.append({'scalar':str(scalar),'dimension':kernel.shape[0]})
+    return {'coefficient_field':'Q(i)','rotation_scalar':str(phase),
+            'path_dimensions_degrees_one_through_five':dimensions,
+            'fourier_system_shape':[224,35],'skew_center_dimensions':kernels,
+            'quartic_center_dimension_exact':sum(k['dimension']for k in kernels),
+            'scope':'Exact degree-four center of the repeated graded window; no all-degree AS conclusion.'}
 
 
 def certificate(data):
@@ -71,5 +143,7 @@ def certificate(data):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--input',required=True)
+    parser.add_argument('--graded-exact',action='store_true')
     args=parser.parse_args()
-    print(json.dumps({'status':'PASS',**certificate(json.loads(Path(args.input).read_text()))},indent=2))
+    check=graded_exact_certificate if args.graded_exact else certificate
+    print(json.dumps({'status':'PASS',**check(json.loads(Path(args.input).read_text()))},indent=2))

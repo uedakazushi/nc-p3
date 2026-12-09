@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v107
+# 依存・一次文献・証明位置 — 2026-12-09 / v108
 
 ## 共鳴二成分所属の構造的入力
 
@@ -158,6 +158,12 @@ C/Wの全像には固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex`（blob1d17cba365a09a9
 I/H境界の次手を絞るため、固定 `code/verify_moduli_quarter_balanced_boundaries.py`（blob3ae013609486afb68b2788374e065dfd0567e31b、全文）を取得。tensor_quadの正規化は `code/verify_cy_three_commutators_reduction.py`（blob1b5c665f70a8ba4cfbe7daf4068a82f6ab87aead、1–55行）、交代枠は `code/verify_scalar_large_commutators.py`（blob2bea232dd16d7521b35b4ec248aad98878ba152f、1–55行）で確認した。balanced()で第二表示のy=0,1,2（main()のmarkedのy項と射影のyを同時に変更）とfourth_form()の第四表示を再構成する。256整数とprime97をcyclic_tangentモードへ渡すと、固定巡回固有空間の接上界19・ordinary軌道下界16を得る。源Hのアフィン次元19が下界なので、これらの表示されたgraded点で源H成分は一意となり、Iとの直接交点探索には使えない。indexed全根の排除ではない。
 
 同じ正確なQQ_I係数256式をdiagonal_stabilizerモードへ渡すと、四位置ごとに最後の基底尺度を除いた12文字の差格子のSmith形を計算する。第二y0の非単元不変因子は3、第二y1/y2と第四は全て1である。非対角安定群・全gradedファイバーは未計算。これらの補助検算は通常接19とindexed接76を区別し、固定基底の対角群を全群としない。ordinary thetaの外部依存検算や全係数域の再監査は実行していない。
+
+Iの有理接点と付値障害の直接入力は固定 `MODULI_QUARTER_LARGE_BASES.tex`（blob754b68cd539783248b21ed9d163a73425694f4e0、全文）と `code/verify_moduli_quarter_large_bases.py`（blob5e95b66a8ff0d63a2fadeb027dd247bb8e4c03aa、wedge_kernel/classified_point/large_base_witnessesの94–148行）。平方自由対称六形式とi倍交換子六形式の枠でwedge_kernelを取り、large_base_witnessesのten配列を代入した256係数が正符号のs=1入力、係数共役が負符号である。源I認識と源既約性は固定定理を採用。全次数ASの直接依存 `SCALAR_QUARTER_CUBIC_EXTENSION_REGULARITY.tex`（blobab48d5a2b1205fd1058bd5a642783520c5d5e330、全文）を読んだ。T31文献依存・十三規則の全重なり・普遍両側自由性・節点商のスペクトル系列・全母数Frobeniusという証明を採用し、これらの外部計算やT31原典は今回独立再監査していない。
+
+`verify_external_quartic_center.py --graded-exact --input PATH` は上記の256個のQ(i)式をtensorとして取り、原始スカラー巡回性、次数1–5の全商、四つの224×35交換核を厳密計算する。正符号は(2,1,2,0)、負符号は(2,0,2,1)。mod97全四位置896×140検算とも中心5で一致する。有限窓も両符号で全四層有限・接76・軌道61・対向12を認証。有限台を被約20点とは呼ばない。全I点の中心5やWalsh所属はこの一点の計算から主張しない。
+
+付値障害の曲線入力は `SCALAR_QUARTER_ZERO_COMMUTATOR_HIGHER_WEIGHTS.tex`（blobbfad787a70ba593b9e0f828d83a0b6825795b450、全文）の十反復座標を同じ正規化巡回核へ代入する。`verify_external_graded_image.py` のmode=diagonal_quantum_obstruction、symbols=[s]、tensorの全256式で、全置換係数の非零定数比と反対反復多重次数の積恒等式をQ(i)(s)上で確認する。`SCALAR_QUARTER_TEN_WEIGHT_ALL_FROBENIUS.tex`（blobd288bc0ea6bf2236e5de26297c24fe48162e8d75、全文）と `SCALAR_QUARTER_ZERO_COMMUTATOR_TEN_WEIGHT_TENSOR_ORBITS.tex`（blob3bf48e84b8c7156a8d200c19bce79aee47635645、全文）も係数域・九反復境界・源の同型条件の確認に限定して読んだ。源の通常同型条件をindexedへ移していない。私有係数表・変換後表は本repoへ保存しない。
 
 ## 交互移動によるCN表示と四母数AS族
 
