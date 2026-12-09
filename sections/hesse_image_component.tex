@@ -289,6 +289,68 @@ $\mathbb Q(i)(s)$ 上のこの恒等式を検証する。九反復境界を含�
 量子点への全ての基底変更や、成分内の他の族による接続を排除したのではない。
 \end{proof}
 
+\begin{proposition}[非退化な正親対には巡回縮約がない]
+\label{prop:positive-parent-excludes-cyclic-contraction}
+$\eta^2=-1$ とし、原始巡回テンソル $w$ の中間行列が階数6であるとする。
+そのapolar双対に基底 $(u,v,s,t)$ を取り、
+$u^2=s^2=0$, $uv=\eta vu$, $st=\eta ts$ を仮定する。
+六語 $(us,ut,su,sv,uv,st)$ の四次対合が非退化なら、
+\[
+ D_w:V^*\longrightarrow V^{\otimes3},\qquad
+ (D_w h)_{abc}=\sum_jh_j(w_{jabc}-w_{jcab})
+\]
+は単射である。従って、この印付き開領域のどの点も
+非零の巡回三次縮約を持たず、固定H成分の閉包には属さない。
+これは四位置独立の基底変更で得る別のgraded表示を排除する主張ではない。
+\end{proposition}
+\begin{proof}
+$\alpha=w_{usut}$, $\beta=w_{uvvs}$, $\chi=w_{usvs}$,
+$\gamma=w_{uvst}/\eta$, $\delta=w_{utts}$ と置く。
+中間行列は巡回性から交代的である。四つのapolar関係と巡回性だけで、
+順序付き六語のPfaffianと、そこへ $(vs,tu)$ を加えた八語のPfaffianは
+\[
+ \operatorname{Pf}_6=\alpha\chi\gamma,\qquad
+ \operatorname{Pf}_8=2\alpha\chi(\delta\beta-\gamma^2)
+\]
+となる。前者が非零で後者が階数6により零なので、$\alpha\beta\ne0$ である。
+$D_w$ の行 $(uvv)$、$(uvs)$、$(usu)$、$(ust)$、全四列による小行列式は
+\[
+                       -2\alpha^2\beta^2
+\]
+であり、単射性が従う。
+\path{verify_parent_contraction_obstruction.py} は外部係数表を用いず、
+全60巡回語軌道から四apolar関係を課した20次元線型空間を再構成し、
+三恒等式を $\mathbb Q(i)$ 上で両符号について展開確認する。
+階数6とPfaffianの非零性以外の母数条件は使わないため、全特殊値にも適用できる。
+H閉包は $\operatorname{rank}D_w\le3$ という閉条件に含まれる。
+\end{proof}
+
+\begin{corollary}[Iの一意なgraded表示と像閉包の分離]
+\label{cor:i-unique-graded-fiber}
+有理接点 $P_{\pm i}$ の全gradedファイバーは、それぞれ元の一同型類だけである。
+各符号のI像の稠密な構成可能部分でも同じ結論が成り立つ。
+従ってIの両符号の63次元飽和像閉包は互いに異なり、
+いずれもHの各符号の63次元飽和像閉包とは異なる。
+それらを含む75次元成分が同じかどうかは、これらの像閉包の分離からは決まらない。
+\end{corollary}
+\begin{proof}
+固定as4の十反復テンソル軌道定理と全母数Frobenius定理により、
+$s=1$ の全graded自己同型群は $\mathbb G_m$ である。
+命題\ref{prop:i-rational-anchor-and-obstruction}の軌道階数61から、
+全射影四窓群は零次元、従って有限である。
+系\ref{cor:scalar-aut-unique-graded-fiber}が適用できる。
+一般I点の全graded自己同型群も、固定第一形式成分定理により $\mathbb G_m$ である。
+四窓群の有限性は軌道階数61の非空開条件であり、源の既約性から一般点で保たれる。
+
+各源の固定AS母数族の稠密部分と四位置基底群の作用を使えば、その像は構成可能である。
+Iの一般点では $\operatorname{rank}D_w=4$、Hでは高々3なので、両源は通常graded同型ではない。
+Iの異符号も真の中山自己同型 $\pm iI$ により通常graded同型でない。
+もし二つの飽和像閉包が等しければ、その既約閉包の中で両方の構成可能な稠密像が
+共通の非空開部分を持つ。I側で上の一意性が成り立つ部分も取れば、
+同じindexed点に非同型な二つのgraded表示を得て矛盾する。
+この議論は同じ次元の像閉包の相違を述べるもので、より大きい周囲成分の相違ではない。
+\end{proof}
+
 \begin{theorem}[長さ二のC系統の全像は反転成分へ入る]
 \label{thm:c-carrier-image-in-reversible}
 固定as4の原始四乗根成分 $Z_{\eta,\mathrm C}$（$\eta=\pm i$）の標準AS点のindexed像は、

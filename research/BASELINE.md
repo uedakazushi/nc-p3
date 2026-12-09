@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v108
+# 依存・一次文献・証明位置 — 2026-12-09 / v109
 
 ## 共鳴二成分所属の構造的入力
 
@@ -164,6 +164,12 @@ Iの有理接点と付値障害の直接入力は固定 `MODULI_QUARTER_LARGE_BA
 `verify_external_quartic_center.py --graded-exact --input PATH` は上記の256個のQ(i)式をtensorとして取り、原始スカラー巡回性、次数1–5の全商、四つの224×35交換核を厳密計算する。正符号は(2,1,2,0)、負符号は(2,0,2,1)。mod97全四位置896×140検算とも中心5で一致する。有限窓も両符号で全四層有限・接76・軌道61・対向12を認証。有限台を被約20点とは呼ばない。全I点の中心5やWalsh所属はこの一点の計算から主張しない。
 
 付値障害の曲線入力は `SCALAR_QUARTER_ZERO_COMMUTATOR_HIGHER_WEIGHTS.tex`（blobbfad787a70ba593b9e0f828d83a0b6825795b450、全文）の十反復座標を同じ正規化巡回核へ代入する。`verify_external_graded_image.py` のmode=diagonal_quantum_obstruction、symbols=[s]、tensorの全256式で、全置換係数の非零定数比と反対反復多重次数の積恒等式をQ(i)(s)上で確認する。`SCALAR_QUARTER_TEN_WEIGHT_ALL_FROBENIUS.tex`（blobd288bc0ea6bf2236e5de26297c24fe48162e8d75、全文）と `SCALAR_QUARTER_ZERO_COMMUTATOR_TEN_WEIGHT_TENSOR_ORBITS.tex`（blob3bf48e84b8c7156a8d200c19bce79aee47635645、全文）も係数域・九反復境界・源の同型条件の確認に限定して読んだ。源の通常同型条件をindexedへ移していない。私有係数表・変換後表は本repoへ保存しない。
+
+正親対の縮約障害の背景には固定 `MODULI_QUARTER_TRANSVERSE_PARENTS.tex`（blobca54f212ddf0fba36192d56f3abfea538de0fcae、全文）と `code/verify_moduli_quarter_transverse_parents.py`（blobfc6bd23503675f1d39e4f6786a4ba07a2d7c4d13、全文）を選択取得した。巡回軌道規約は `code/verify_moduli_scalar_sections.py`（blobc7fc449c8d10a2656d82ef91b75653f9ff6c969d、1–75行）。公開verify_parent_contraction_obstruction.pyは私有五母数グラフを使わず、60巡回軌道と四apolar関係から全線型空間を構成し、三恒等式を全係数・両符号で厳密検証する。全グラフ境界を分類したとの主張はしない。
+
+Iの全gradedファイバー一類には、既存four_windowの全根模型と、固定MODULI_QUARTER_FIRST_COMPONENT.tex（blob2e9f0598c628789e8c541011e2eb2059bb8fab07、1–65行を再確認）の一般全自己同型Gm、および前記TEN_WEIGHT_TENSOR_ORBITSとTEN_WEIGHT_ALL_FROBENIUSのs1全群Gmを採用。群の濃度による推移性は本repoで証明する。通常源の成分が異なることをそのままtarget成分へ移さず、構成可能な63次元像閉包の相違だけを証明した。
+
+`verify_external_center_tangent.py --input PATH` の入力は有理I点をi22/75、prime97へ還元した256係数。二隣接Schurの全接空間76と軌道61から15補空間方向を選び、四位置の全次数1–5商の一次平坦性と896×140中心行列の核から余核への微分を計算する。両符号で中心5、微分階数0を得る。これは有限体上の探索証明書で、零の標数零持上げ・高次中心持上げ・Walsh所属・全次数AS認証には使わない。源の係数表を保存しない。
 
 ## 交互移動によるCN表示と四母数AS族
 
