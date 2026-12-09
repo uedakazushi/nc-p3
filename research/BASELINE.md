@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v106
+# 依存・一次文献・証明位置 — 2026-12-09 / v107
 
 ## 共鳴二成分所属の構造的入力
 
@@ -150,6 +150,10 @@ HとWalshの同定は `verify_cyclic_square_ore.py` で外部係数表なしに�
 Iの全像への直接入力は固定 `MODULI_QUARTER_FIRST_COMPONENT.tex`（blob2e9f0598c628789e8c541011e2eb2059bb8fab07、全文）と `code/verify_moduli_quarter_first_component.py`（blobdcd4825dadbbe9045f03a59ceb8e6bb736e522fc、全文）。既約18次元・通常商3次元・有限同型・選択点の全次数AS性を採用し、通常側のtheta階数検査は今回再実行しない。smooth_point()の巡回核再構成部分を用い、t3,f1、mod97でi22/75,w93,U12,s53,r69を選び、返す16×16 topを辞書式256整数として `verify_external_finite_window.py --input PATH` に入力する。標数零の係数体Q(i,w,U)は2w²+39w+27=0,U²=10+15w、s=(U−3)/2,r=w−2Uで指定する。両符号で全四層が有限、隣接6/6、対向12、接上界76、軌道下界61を得た。源の全同型分類・全AS証明の独立監査はしていない。私有関係・テンソル表は保存しない。
 
 補助検算 `verify_external_quartic_center.py --input PATH` は同じ入力で全四位置の次数1–5の経路商と896×140中心交換行列を生成する。Iと既存Hの選択点でmod97中心次元5を得た。これは標数零の中心次元の上界だけで、五つの中心の持上げやWalsh所属を認証しない。次の接続用に固定 `MODULI_QUARTER_TRANSVERSE_PARENTS.tex`（blobca54f212ddf0fba36192d56f3abfea538de0fcae）と `MODULI_QUARTER_BALANCED_BOUNDARIES.tex`（blobde0062eae07a002200726913286e3ed4dd394979）を全文確認した。前者は双対平方零二点・正比率横断親・六語非退化によるI認識であり、今回の75成分の認証には不要。C/W用の固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex` は1–150行を再読した。
+
+C/Wの全像には固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex`（blob1d17cba365a09a930b3e680f9ae6c97f746f46bc、1–150行）と `code/verify_moduli_primitive_length_two.py`（blobc4cf8eb6788402c29fd62b381073ac26a9aad8f2、全文）を使用。源C/Wの既約18/16次元・通常商3/1次元・C選択点AS・B1全五行包含を採用。コードのflat/orbit/topとW分裂曲線だけを外部で再構成し、ordinary theta階数・B1全表は今回再検算しない。Cはtop('C',1,3,2)、Wはtop('W',0,0,0)とその共役を使う。mod97のi22/75でC有限四層・接75・軌道61、W接68・軌道60を認証。Wに有限台検査を適用せず `--ranks-only` を使う。Cの所属は有限窓の構造的次元下界と既存の全両対称AS閉包定理から得る。
+
+`verify_external_graded_image.py --input PATH` のcentral_potential入力はmode,relations（六行16列）、automorphism（正符号diag(i,1,−i,i)と負符号の共役）,central_index1,ore_index3。Wトップの転置の行簡約から六関係を得る。QQ_I上でgraded自己同型・右twist・中心y・可換二平面上のOre商・発散零・三次核の巡回性・対称中心補正（この点では零）を全行比較する。全次数正則性と中央67所属は既存のOre/PBWおよびcubic-potential-central-component定理から証明し、外部AS入力の有限検査への置換ではない。tensor_family入力は同固定コードtangent_and_w_curve()のW分裂族を256式とsymbols[t],point{t:0}で与える。QQ_I(t)で軌道61・微分追加62、t0で軌道60・微分追加61を両符号認証。私有係数・テンソルを公開保存しない。有限窓検証器の分離した線型部はC両符号とI正符号で回帰確認した。
 
 ## 交互移動によるCN表示と四母数AS族
 

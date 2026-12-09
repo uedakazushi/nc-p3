@@ -15,7 +15,7 @@ from flint import nmod_mat
 import sympy as sp
 
 
-def certificate(data):
+def linear_certificate(data):
     prime=data['prime'];assert sp.isprime(prime) and prime>3
     w=data['tensor'];assert len(w)==256 and all(isinstance(x,int)for x in w)
     words=list(product(range(4),repeat=4));ix={w:j for j,w in enumerate(words)}
@@ -31,6 +31,13 @@ def certificate(data):
     O=nmod_mat([[w[ix[q[:slot]+(b,)+q[slot+1:]]]if q[slot]==a else 0
                  for slot,a,b in product(range(4),repeat=3)]for q in words],prime)
     L=nmod_mat(tangent,prime);assert L*O==nmod_mat(L.nrows(),O.ncols(),prime)
+    return {'prime':prime,'adjacent_ranks':ranks[:2],'opposite_rank_lower_bound':ranks[2],
+            'affine_tangent_dimension_upper_bound':256-L.rank(),
+            'affine_orbit_dimension_lower_bound':O.rank()}
+
+
+def certificate(data):
+    linear=linear_certificate(data);prime=data['prime'];w=data['tensor']
     first=nmod_mat(16,16,w,prime);rref,rank=first.transpose().rref();assert rank==6
     rows=[[int(rref[j,k])for k in range(16)]for j in range(6)]
     x=sp.symbols('x0:4')
@@ -48,12 +55,14 @@ def certificate(data):
         empty=list(G)==[1];assert empty or G.is_zero_dimensional
         charts.append({'leading_nonzero_coordinate':j,'empty':empty,'dimension_at_most':0,
                        'groebner_degrees':[sp.Poly(f,*variables).total_degree()for f in G]})
-    return {'prime':prime,'adjacent_ranks':ranks[:2],'opposite_rank_lower_bound':ranks[2],
-            'affine_tangent_dimension_upper_bound':256-L.rank(),
-            'affine_orbit_dimension_lower_bound':O.rank(),'finite_left_point_support':charts,
+    return {**linear,'finite_left_point_support':charts,
             'scope':'Upper bounds after the separately certified AS lift. Charts prove dimension zero, not reducedness or point-scheme length.'}
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--input',required=True)
-    args=parser.parse_args();print(json.dumps({'status':'PASS',**certificate(json.loads(Path(args.input).read_text()))},indent=2))
+    parser.add_argument('--ranks-only',action='store_true',help='Do not inspect the point support; no finiteness conclusion.')
+    args=parser.parse_args();data=json.loads(Path(args.input).read_text())
+    result=linear_certificate(data) if args.ranks_only else certificate(data)
+    if args.ranks_only:result['scope']='Linear ranks only; no point-support or all-degree AS conclusion.'
+    print(json.dumps({'status':'PASS',**result},indent=2))

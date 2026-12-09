@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Exact structural certificates for externally supplied graded images.
+
+mode=central_potential: six relation rows, a graded automorphism matrix,
+central_index and ore_index. Verify the right twist, a central generator,
+a ternary Ore quotient over a commutative plane, a cyclic cubic top, and
+symmetric central PBW correction. The manuscript supplies the all-degree
+Ore/PBW theorem and target-component inclusion.
+
+mode=tensor_family: symbols and 256 tensor expressions. Compute the full
+four-position orbit rank and the rank after adjoining every family
+partial derivative over Q(i)(symbols). Optional point checks the special ranks. This is an image-rank certificate,
+not an AS test or proof that a supplied family dominates an external source.
+No private coefficient tables are stored or printed.
+"""
+import argparse
+from itertools import product
+import json
+from pathlib import Path
+import sympy as sp
+
+
+def parse_matrix(rows):
+    m=sp.Matrix([[sp.sympify(v)for v in row]for row in rows])
+    assert all(not v.has(sp.Float)for v in m)
+    return m
+
+
+def rank(m,field=sp.QQ_I):return m.to_DM().convert_to(field).rank()
+
+
+def same_rows(a,b):
+    assert rank(a)==rank(b)==rank(a.col_join(b))
+
+
+def central_potential(data):
+    R=parse_matrix(data['relations']);g=parse_matrix(data['automorphism'])
+    assert R.shape==(6,16) and g.shape==(4,4) and rank(R)==6 and g.det()!=0
+    same_rows(R,R*sp.kronecker_product(g,g).T)
+    R=R*sp.kronecker_product(sp.eye(4),g.inv()).T
+    c=data['central_index'];a=data['ore_index'];assert c!=a and c in range(4) and a in range(4)
+    ternary=[j for j in range(4)if j!=c];plane=[j for j in ternary if j!=a]
+    comm=sp.zeros(3,16)
+    for n,j in enumerate(ternary):comm[n,4*c+j]=1;comm[n,4*j+c]=-1
+    assert rank(R.col_join(comm))==6
+    # Reduce central mixed words to x_j*c, retaining all central corrections.
+    compressed=sp.zeros(6,13)
+    for row in range(6):
+        for j,k in product(range(4),repeat=2):
+            column=(12 if j==k==c else 9+ternary.index(k if j==c else j)
+                    if c in (j,k) else 3*ternary.index(j)+ternary.index(k))
+            compressed[row,column]+=R[row,4*j+k]
+    assert rank(compressed)==3
+    basis=list(compressed.T.rref()[1]);lift=compressed[basis,:];Q=lift[:,:9]
+    assert rank(Q)==3
+    u,v=map(ternary.index,plane);o=ternary.index(a)
+    pivots=[3*v+u,3*o+u,3*o+v];monic=Q[:,pivots].inv()*Q
+    expected=sp.zeros(1,9);expected[0,3*v+u]=1;expected[0,3*u+v]=-1
+    assert monic[0,:]==expected
+    variables=sp.symbols('p q');derivations=[]
+    for n,j in enumerate([u,v],1):
+        row=monic[n,:].copy();row[3*o+j]-=1;row[3*j+o]+=1
+        assert all(row[3*b+d]==0 for b,d in product(range(3),repeat=2)if o in (b,d))
+        F=-sum(row[3*b+d]*variables[[u,v].index(b)]*variables[[u,v].index(d)]for b,d in product([u,v],repeat=2))
+        derivations.append(sp.expand(F))
+    divergence=sp.expand(sum(sp.diff(F,x)for F,x in zip(derivations,variables)));assert divergence==0
+    # Compute the actual cubic intersection, using every annihilator equation.
+    annihilator=sp.Matrix.hstack(*Q.nullspace());assert annihilator.shape==(9,6)
+    words=list(product(range(3),repeat=3));equations=[]
+    for position,column,outside in product(range(2),range(6),range(3)):
+        equations.append([annihilator[3*w[position]+w[position+1],column]if w[2 if position==0 else 0]==outside else 0 for w in words])
+    kernel=sp.Matrix(equations).nullspace();assert len(kernel)==1
+    w=kernel[0];index={q:j for j,q in enumerate(words)}
+    assert all(w[index[q]]==w[index[q[1:]+q[:1]]]for q in words)
+    cyclic_rows=w.reshape(3,9);assert rank(cyclic_rows)==3
+    qcols=list(Q.rref()[1]);coefficient=cyclic_rows[:,qcols]*Q[:,qcols].inv()
+    assert coefficient*Q==cyclic_rows
+    moved=coefficient*lift;N=-moved[:,9:12]
+    assert N==N.T
+    return {'mode':'central_potential','coefficient_field':'Q(i)',
+            'graded_automorphism':'verified','central_twist':'verified',
+            'ternary_quotient':'Ore extension of a commutative polynomial plane',
+            'derivation_divergence':0,'cyclic_cubic_kernel_dimension':1,
+            'central_PBW_linear_matrix_symmetric':True,
+            'central_PBW_linear_matrix_zero':N==sp.zeros(3)}
+
+
+def tensor_family(data):
+    symbols=tuple(sp.Symbol(x)for x in data['symbols']);assert symbols
+    w=[sp.sympify(v,locals={str(x):x for x in symbols})for v in data['tensor']]
+    assert len(w)==256 and all(not v.has(sp.Float) and v.free_symbols<=set(symbols)for v in w)
+    field=sp.QQ_I.frac_field(*symbols);words=list(product(range(4),repeat=4));index={q:j for j,q in enumerate(words)}
+    orbit=sp.Matrix([[w[index[q[:slot]+(b,)+q[slot+1:]]]if q[slot]==a else 0
+                      for slot,a,b in product(range(4),repeat=3)]for q in words])
+    derivatives=sp.Matrix(w).jacobian(symbols)
+    result={'mode':'tensor_family','coefficient_field':str(field),'affine_orbit_rank':rank(orbit,field),
+            'affine_orbit_and_family_rank':rank(orbit.row_join(derivatives),field)}
+    if 'point' in data:
+        point={x:sp.sympify(data['point'][str(x)])for x in symbols}
+        result['special_affine_orbit_rank']=rank(orbit.subs(point))
+        result['special_affine_orbit_and_family_rank']=rank(orbit.row_join(derivatives).subs(point))
+    return result
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--input',required=True)
+    args=parser.parse_args();data=json.loads(Path(args.input).read_text())
+    method={'central_potential':central_potential,'tensor_family':tensor_family}[data['mode']]
+    print(json.dumps({'status':'PASS',**method(data)},indent=2))

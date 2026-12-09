@@ -18,6 +18,21 @@
 後者に関する $10/16$ の定理を前者に直接適用していない。
 \end{proof}
 
+\begin{proposition}[有限窓の七十四次元成分の強制]
+\label{prop:finite-window-forces-reversible}
+標準14641型AS窓の四辺の点対応が有限で、二隣接階数6軌跡のアフィン接次元が75以下なら、
+その点は両方の反対位置の交換で対称化できる。
+その点は滑らかで、通過する成分は既知の反転74次元成分 $\mathcal B$ 一つに限る。
+\end{proposition}
+\begin{proof}
+系\ref{cor:finite-component-dimension-bound}により、通過する各アフィン成分の次元は75以上である。
+従って局所次元と接次元はともに75で、局所環は正則である。
+もし両対称でなければ同じ系の下界は76となり、矛盾する。
+定理\ref{thm:all-bisymmetric-as-closure}がこのAS窓を滑らかな楕円鉛筆の閉包に含める。
+この閉包は既知の $\mathcal B$ に属するので、正則性による成分の一意性から結論を得る。
+この判定では、反対切断階数8という必要条件だけから対称化可能性を推定していない。
+\end{proof}
+
 \begin{theorem}[巡回三次縮約族の全像を含む一意の成分]
 \label{thm:hesse-graded-image-component}
 固定as4の原始四乗根型巡回三次縮約成分 $Z_{\eta,\mathrm H}$（$\eta=\pm i$）の
@@ -182,4 +197,92 @@ AS辺の射影の一点性とgraded表示から、四辺の対応が全て有限
 定理\ref{thm:finite-projective-graded-fiber}によりそこでgradedファイバーは有限なので、
 飽和像の次元は $3+60=63$ である。
 源でHとIが異なるという固定入力から、標的成分の相違を推論してはいない。
+\end{proof}
+
+\begin{theorem}[長さ二のC系統の全像は反転成分へ入る]
+\label{thm:c-carrier-image-in-reversible}
+固定as4の原始四乗根成分 $Z_{\eta,\mathrm C}$（$\eta=\pm i$）の標準AS点のindexed像は、
+両符号とも既知の反転74次元成分 $\mathcal B$ に含まれる。
+各符号の $G$ 飽和像閉包は既約な63次元閉集合であり、$\mathcal B$ の滑らかな点を含む。
+固定源の長さ二C族と、同源の $\mathrm B_1$ 全五行の許容された境界もこの包含に含まれる。
+\end{theorem}
+\begin{proof}
+固定入力は \path{research/proofs/MODULI_PRIMITIVE_LENGTH_TWO.tex} の
+\path{thm:moduli-primitive-double-components} と \path{cor:moduli-primitive-b1} である。
+前者の源の既約性・通常関係次元18・通常同型三母数、および選択点の全次数AS性を採用する。
+対応する \path{code/verify_moduli_primitive_length_two.py} の
+\texttt{top('C',1,3,2)} を $\mathbb Q(i)$ 上で再構成する。
+負符号は全係数の共役とする。非公開の関係・テンソル表は転載しない。
+
+\path{computations/verify_external_finite_window.py} の97上の検算では、両符号で
+二隣接階数 $(6,6)$、対向階数8、アフィン接上界75、アフィン軌道下界61を得る。
+左点スキームの最初の非零座標による四層のうち、第一層は全次数 $6,5,6$ の
+零次元Groebner基底、第二・第三層は空、第四層は一点である。
+従って、非被約性を除外せず全台が有限である。
+射影的入射とAS辺の一点性により、標数零の四辺も有限になる。
+単元六次小行列によって接次元上界を持ち上げ、前命題を適用する。
+よってこの点は $\mathcal B$ の滑らかな点で、他の成分を通らない。
+
+源の全AS点を含む最高核直線の定義開上で、源既約性と正則なテンソル写像を用いる。
+像が一意成分の点を通るので、全 $G$ 飽和像は $\mathcal B$ に入る。
+軌道階数61は標数零でも成立するため、一般に射影indexed群は有限である。
+有限gradedファイバー定理と通常三母数から、像次元は $60+3=63$ となる。
+$\mathrm B_1$ の全五行が同じ源閉包に属することは、固定系の全母数の包含を採用する。
+各行の境界を別個の有限個の標本で置き換えたものではない。
+\end{proof}
+
+\begin{theorem}[長さ二のW系統の全像は中央PBW成分へ入る]
+\label{thm:w-carrier-image-in-central}
+固定as4の原始四乗根成分 $Z_{\eta,\mathrm W}$（$\eta=\pm i$）の標準AS点のindexed像は、
+両符号とも既知の中央PBW67次元成分 $\mathcal P$ に含まれる。
+各符号の $G$ 飽和像閉包は既約な61次元閉集合であり、$\mathcal P$ の滑らかな点を含む。
+この結論はsource Wの二重点だけでなく、二点に分裂した一般像と全AS境界に及ぶ。
+\end{theorem}
+\begin{proof}[共通点と全次数の認証]
+前定理と同じ固定出典のW点を用いる。生成元の順序を $(x,y,z,a)$ とし、
+正符号で
+\[
+             \gamma=\operatorname{diag}(i,1,-i,i)
+\]
+を取る。これはgraded自己同型である。
+六関係空間を $R$ とすれば、右twistの関係は
+$R'=R(1\otimes\gamma^{-1})^{\mathsf t}$ であり、この表示では $y$ が中心となる。
+負符号には係数と $\gamma$ の共役を用いる。
+これらは \path{computations/verify_external_graded_image.py} の
+\texttt{central\_potential} モードで、元の六行の全行空間を比較して確認する。
+
+同じ検証器で $y$ を零にした三生成商を調べる。
+商の三関係は、可換二変数環 $k[x,z]$ 上の
+$k[x,z][a;D]$ の表示にでき、$D(x),D(z)$ は二次式で、
+$\partial_xD(x)+\partial_zD(z)=0$ である。
+これは実際の多項式環の導分なので、商は二次PBW、全次数で三次元Koszul左右AS正則となる。
+商の二十七語から全三次交叉核を計算すると、一次元で巡回不変である。
+その三縮約を関係の基底に取り、元の中心持上げをこの基底で比較する。
+$y$ に一次の補正行列は零、$y^2$ の補正は定数欄となる。
+従って定理\ref{thm:cubic-potential-central-component}の対称中心PBW表示に入る。
+同定理は商の点曲線の滑らかさを要求せず、全次数AS性と $\mathcal P$ への所属を与える。
+ここでは単に中心一次元があることだけから所属を推論していない。
+
+twistは裸のindexed対象を変えない。
+元のテンソルの二隣接Schur微分を97上で計算すると階数188で、
+アフィン接次元は標数零で68以下である。
+上で実際の $\mathcal P$ 所属を証明し、そのアフィン次元は68なので、
+局所環は68次元正則で、通過する成分は $\mathcal P$ 一つとなる。
+この段階では点対応の有限性を仮定しない。
+\end{proof}
+\begin{proof}[全源像と像次元]
+固定源の定理は $Z_{\eta,\mathrm W}$ の既約性、通常関係次元16、通常同型商次元1を与える。
+選んだ正則点を通ることから、Cと同じ源既約性の議論で全AS像を $\mathcal P$ に含める。
+像次元について、固定コードの \texttt{tangent\_and\_w\_curve()} にある
+二重点を分裂させる一母数テンソル族を用いる。
+その通常飽和像は源の16次元成分に稠密であることを固定証明から採用する。
+\texttt{tensor\_family} モードで $\mathbb Q(i)(t)$ 上の四位置軌道行列を作ると階数61、
+族の $t$ 微分を加えると階数62となる。両符号で同じである。
+アフィン全体倍率を除くと、$G$ 飽和像の次元は $62-1=61$ となる。
+特に一般のindexed射影群は有限で、通常一母数と有限gradedファイバーを用いる計算とも一致する。
+
+選択した二重点自体のアフィン軌道階数は60である。
+この特殊点の正次元indexed群を一般点へ移したり、通常graded群の有限性から
+その点のindexed群も有限だと推定したりしていない。
+二つの符号の61次元像そのものの一致や、$\mathcal P$ の全AS閉点の分類は別の義務である。
 \end{proof}
