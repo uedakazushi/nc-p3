@@ -205,6 +205,19 @@ def free_frame_jet(R, T, dRs, tensor, constants, prime):
         if base_minor:
             break
     assert base_minor is not None
+    # The same arc enters the Grassmann base chart: z9,z37 start in
+    # degree1, and delta=z7*z28-z11*z16 has nonzero degree2 since
+    # z7,z28 start in degree1 whereas z11 starts in degree2.
+    for j in (9,37):
+        assert int(layers[1][representatives[j]]) != 0
+    assert int(layers[1][representatives[11]]) == 0
+    delta = (
+        nmod_poly([int(v[representatives[7]]) for v in layers],p)
+        * nmod_poly([int(v[representatives[28]]) for v in layers],p)
+        - nmod_poly([int(v[representatives[11]]) for v in layers],p)
+        * nmod_poly([int(v[representatives[16]]) for v in layers],p)
+    )
+    assert delta[2] != 0
     return {
         "coordinate_indices": [32, 4, 7, 11, 28],
         "nonzero_modular_coefficient_degrees": [1, 2, 1, 2, 1],
@@ -212,6 +225,9 @@ def free_frame_jet(R, T, dRs, tensor, constants, prime):
         "all_constant_frame_coefficients_zero": True,
         "neutral_base_six_pfaffian_rows": list(base_minor[0]),
         "neutral_base_nonzero_coefficient_degree": base_minor[1],
+        "grassmann_chart_coordinate_indices": [9,37],
+        "grassmann_chart_coordinate_degrees": [1,1],
+        "grassmann_chart_delta_degree": 2,
         "scope": "Modular2-jet nonvanishing. A smooth characteristic-zero lift with the prescribed four local constant terms is required separately.",
     }
 

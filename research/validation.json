@@ -1,28 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1795,
+  "mathematical_version": 1796,
   "organization_revision": 6,
-  "scope": "相異なる十三AS成分を保持。HはWalsh75、Cは反転74、Wは中央67へ全像包含済み。Iの75次元成分は未同定だが、中心自由AS開・一般周期4・局所周期1/2の3/9次元枝が確定。Iと量子点の共通38係数開を、十九係数の底と19未知数の線型核上の三二次式へ縮約した。量子五中心枠は全階数軌跡の16次元成分で、明示エタール座標を持つ。八次元の同時対角合同トーラスは各枠成分を保つが、indexed同型群ではない。Iの稠密開も底の階数6部分に入る。底と線型核の成分分解、I/Walsh同定、大域被覆と完全分類は未完。",
+  "scope": "相異なる十三AS成分を保持。HはWalsh75、Cは反転74、Wは中央67へ全像包含済み。Iの75次元成分は未同定だが、中心自由AS開・一般周期4・局所周期1/2の3/9次元枝が確定。Iと量子点の共通38係数開を十九係数底と線型核・三二次式へ縮約し、共通底開を九次元開とGrassmann錐の非零部分の積と同定した。底は滑らかな既約16次元だが、実際の枠は線型写像の階数18以下の真の閉部分上に載る。量子底上の全ファイバーはA3×Gmで、全点のAS性・五中心・Walsh所属を正重み収縮と形式局所環から証明した。決定因子支持の成分、I/Walsh同定、大域被覆と完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "cbe5f994fc2ec5a89091814543e30230e9af252d",
+  "source_baseline": "a6b1ec60bfd7374a1bcabf2a2edfc174bd31c001",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/half_period_components.tex:prop:negative-two-common-congruence-torus",
-      "sections/half_period_components.tex:cor:negative-two-linear-fibration; sections/hesse_image_component.tex:cor:i-free-pair-frame-open"
+      "sections/half_period_components.tex:prop:negative-two-grassmann-base; sections/hesse_image_component.tex:cor:i-free-pair-frame-open",
+      "sections/half_period_components.tex:cor:negative-two-quantum-base-fiber"
     ],
-    "checked": "量子曲線による局所次元上界、五中心枝の成分性、同時合同の整数重みと次元、連結作用による各成分保存、19+19ブロックと核上のSchur恒等式、I六次Pfaffianの非零四次係数と高次項の非寄与・単元持上げを点検。",
-    "limits": "単独自己点検。線型核の次元跳躍と底の成分分解、rank U<=4境界、I/Walsh同定、完全分類は未完。追加トーラスをindexed同型群としない。"
+    "checked": "Grassmannの相互逆座標とSchurイデアル、真の決定因子支持、量子底の全線型核・二次式・可逆条件を点検。ASの全次数良還元と、五中心の接余次元1・正則商から不変主イデアルを得る完備局所環の議論、正重み収縮による全点Walsh所属、中心次元の上半連続性を点検。",
+    "limits": "単独自己点検。決定因子支持の成分分解、Omega=0/rank U<=4境界、I/Walsh同定、完全分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Quantum central16 smooth branch and tangent17 full frame",
-      "Public quantum curve and exact diagonal weight matrices",
-      "Schur complement identities on all nonzero minor opens",
-      "Existing I full2-jet and smooth characteristic-zero integration"
+      "19+19 linear fibration and torus action",
+      "Nonzero rank2 Pluecker cone over Gr(2,5)",
+      "Quantum five-center smooth16 branch with trivial1-dimensional tangent quotient",
+      "Unrestricted all-degree good reduction",
+      "I full2-jet and smooth characteristic-zero lifting"
     ],
-    "retained_not_reexecuted": "全2556既存結果を保持。前版の有限切断37と全拡大有限体の中心計算は変更せず保持し、再実行していない。外部係数表・全原稿・全計算を一括再監査していない。",
+    "retained_not_reexecuted": "全2558既存結果を保持。前版の全フレーム・有限切断・外部係数表の一括再検算は行っていない。新たな外部分類入力なし。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -69,49 +70,49 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_negative_two_frame.py",
+      "command": "python computations/verify_negative_two_base.py",
       "result": "PASS",
-      "scope": "Q/Q(i)(u) universal torus/block and curve identities; Q(i) rank29 at u=2, orbit ranks7/8/6/6, block dimensions19+19, nonzero D minor and quantum base rank6; previous local tangent and etale checks also run."
+      "scope": "Universal Q inverse identities; exact rational L rank19; Q(i) quantum L rank14, kernel5, quadrics(i*a*r,0,0), nonzero r condition and physical weight0,1,1,2."
     },
     {
       "command": "python computations/verify_external_point_smoothing.py --input PATH --prime 97 --i-residue 22",
       "result": "PASS",
-      "scope": "Both signs I: prior point/smoothing data plus all constant frame coefficients zero and neutral6-Pfaffian nonzero degree4. Finite-field computation supports the separate characteristic-zero unit lifting and smooth integration proof."
+      "scope": "Both signs: all prior point/2-jet checks plus z9,z37 first-order nonzero and Delta second-order nonzero. Characteristic-zero conclusions use separate unit lifting."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, registry and entry structure, not formal mathematics."
+      "scope": "Structure only, not formal mathematics."
     }
   ],
   "tex": {
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "negative-frame-scope19 pages and plan5 pages compiled. Pages4,5,17 visually checked for the new torus, block reduction and strengthened I statement. No overfull boxes; references outside scoped wrappers intentionally unresolved.",
+    "scope": "negative-frame-scope21 pages and plan5 pages compiled. New base/fiber/formal proof pages6,7,8 visually checked. No overfull boxes; external-wrapper references intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/negative-frame-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "source_sha256": {
-      "sections/half_period_components.tex": "657d47d7415e50bd24630473c026badf28ed1357ca4a5c65017f27367750ffc9",
-      "sections/hesse_image_component.tex": "8856450e06d33f880dcff04e06863ce38c0671e1f63ad1fa811248c4538affbe",
-      "research/plan_ja.tex": "bd3ceaf84771215a5428ed349e07584f476661c54abbb0c04dc07321e4ca21e0"
+      "sections/half_period_components.tex": "4be61617769ac4ffcd6bbc1e02d2206d97849a6db7953ce4d9061a07bd2a82d4",
+      "sections/hesse_image_component.tex": "89c0e9781494335d795ac6e0f902a22c7b00f4c34b50f04a7bd60e636e55da58",
+      "research/plan_ja.tex": "7c1feb96e0fb98dfedcf51b8da9f97255455839bc5a8a00a575c717cd638fe29"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2558,
-    "current_description": "全2556結果と証明・再現資産を保持し、同時合同トーラスと十九係数底への全パラメータ縮約を追加。I稠密開の主張を同じ底階数6へ強化。"
+    "result_count": 2560,
+    "current_description": "全2558結果と証明・再現資産を保持。共通Grassmann底の厳密同定と量子底の全ASファイバー・Walsh所属を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetcbe5f994 synchronized in shared hub2aaf0b35c765704ea9ed5bba611742f1f5594f4e v1.151, full-content readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous targeta6b1ec60 synchronized in shared hub625700df7759dc6ebbb26e6805a8424109b5be80 v1.152; complete content readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {
