@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-% 2026-12-09 / 数学版1765
+% 2026-12-09 / 数学版1766
 \section{大域被覆の有限証明書と周期一接続}
 \label{sec:global-component-coverage}
 
@@ -291,6 +291,112 @@ as4の全graded像を $D_{12}$ に入れるだけでも、この証明書の代�
 周期一像の被覆と、その各点を通る全周囲成分の決定を別に扱う必要がある。
 この表の作成は既存の成分定理の接合であり、新しいas4係数表を入力としていない。
 \end{remark}
+
+\subsection{二つの平方補正による負成分とWalsh成分の接続}
+\begin{theorem}[全母数Ore族と二成分の交叉]
+\label{thm:quantum-two-square-component-bridge}
+$r\in k^\times$, $P,Q\in k$ とし、四生成元 $a,b,c,d$ の二次代数を
+\begin{equation}\label{eq:quantum-two-square-bridge-relations}
+\begin{gathered}
+ ba=ab,\qquad cb=bc,\qquad dc=cd,\\
+ ca=rac+Pb^2,\qquad db=-rbd+Qc^2,\qquad
+ da=r^2ad+PQbc
+\end{gathered}
+\end{equation}
+で定め、$A(r,P,Q)$ と書く。
+この族は $\operatorname{Spec}k[r,r^{-1},P,Q]$ 上で各次数が自由な
+標準14641型quadratic Koszul左右AS正則族であり、全点の最小周期は1である。
+そのindexed窓は全て負64次元成分 $\mathcal C_-$ に属する。
+Walshを含む75次元成分を $\mathcal W$ とすると、全母数で
+\begin{equation}\label{eq:quantum-two-square-walsh-membership}
+ [\check A(r,P,Q)]\in\mathcal W\quad\Longleftrightarrow\quad r^2=-1.
+\end{equation}
+従ってこの族内の $\mathcal C_-\cap\mathcal W$ の集合としての逆像は
+正確に $V(r^2+1)$ である。全成分交叉の記述や交叉のスキーム構造ではない。
+
+$PQ\ne0$ の部分では、周囲射影二切断階数スキームの接次元は
+$r^2+1\ne0$ なら64、$r^2+1=0$ なら76である。
+前者の全点は周囲で滑らかで、その点を通る唯一の成分は $\mathcal C_-$ である。
+後者の全点は相異なる二成分 $\mathcal C_-,\mathcal W$ を通るため特異である。
+後者を通る成分がこの二つだけだとは主張しない。
+\end{theorem}
+\begin{proof}[全次数AS性と正の流入]
+最初に $k[b,a]$ から $c$ をOre添加し、
+$\sigma_c(a)=ra,\sigma_c(b)=b$, $\delta_c(a)=Pb^2,\delta_c(b)=0$ とする。
+次にその三生成代数へ $d$ を添加し、
+\[
+ \sigma_d(a)=r^2a,\quad\sigma_d(b)=-rb,\quad\sigma_d(c)=c,
+ \qquad
+ \delta_d(a)=PQbc,\quad\delta_d(b)=Qc^2,\quad\delta_d(c)=0
+\]
+と取る。前の三関係に代入すれば $\sigma_d$ は自己同型で、
+$\delta_d$ はその捩れた導分である。
+同じ検査を降下語順 $a<b<c<d$ の四つの三文字曖昧性で行うと、
+全て係数環 $\mathbb Q[r,P,Q]$ 上で恒等的に解消する。
+従って $a^ib^jc^kd^\ell$ が全母数で基底となり、二次PBW性からKoszul性を得る。
+二回のOre自己同型は $r\ne0$ で可逆であり、
+\cite[Theorem~3.3, Lemma~1.3]{LiuWangWuOre}による既存のOre全次数認証から
+左右AS正則性と次元4を得る。通常graded表示そのものが一移動を与える。
+
+共通基底変更 $\operatorname{diag}(1,t,t,1)$ は
+$(P,Q)\mapsto(tP,tQ)$ と作用する。
+最高テンソルの $abcd$ 係数を1とすれば、全係数は
+$\mathbb Q[r,r^{-1},P,Q]$ に属し、上の作用を背景の重量 $t^2$ で割った式は
+$t=0$ まで正則に延びる。これは単に有限次数の平坦性を仮定する操作ではなく、
+上の全次数Ore族の実際の基底変更である。
+従って各窓は次の量子背景へ一径数で流入する：
+\[
+ (q_{01},q_{02},q_{03},q_{12},q_{13},q_{23})
+   =(1,r^{-1},r^{-2},1,-r^{-1},1).
+\]
+その四三角積は順に $(r,-r,r,-r)$ である。
+\end{proof}
+\begin{proof}[負成分の滑らかな点との厳密比較]
+$r=P=Q=1$ の最高テンソルを上の係数で規格化する。
+$\zeta^4=-1$ を選び、文字を $(a,b,c,d)\mapsto(u,x,t,y)$ と対応させる。
+その後、標準順 $(u,x,y,t)$ で四位置に次の対角行列を施す：
+\[
+ D_n=\operatorname{diag}(\zeta^{e_{n0}},\zeta^{e_{n1}},
+                        \zeta^{e_{n2}},\zeta^{e_{n3}}),\qquad
+ (e_{nj})=\begin{pmatrix}4&7&0&5\\7&3&2&0\\7&4&1&0\\7&5&0&0\end{pmatrix}.
+\]
+得られるテンソルは、共鳴表示Aの
+$p=q=A=B=0,C=X=1$ と全256係数で一致する。
+これは $E_1^1$ であり、定理\ref{thm:central-pbw-resonant-ore-membership}により
+周囲で滑らかで、通る成分は $\mathcal C_-$ のみである。
+族の基底 $\mathbb G_m\times\mathbb A^2$ は既約であり、
+その像閉包を含む周囲成分はこの一点での一意性により $\mathcal C_-$ となる。
+従って全母数の所属が従う。接次元を成分次元の代用にしていない。
+\end{proof}
+\begin{proof}[Walsh成分との交叉]
+定理\ref{thm:quantum-component-intersection}により、$\mathcal W$ に属する量子背景は
+定理\ref{thm:walsh-component-period-one-anchor}の一つのindexed類だけである。
+その全三角積は $\pm i$ であり、置換による比較から必要条件は $r^2=-1$ となる。
+実際、族の点が $\mathcal W$ に属すれば、正の流入による量子極限もこの成分に属する。
+逆に $r=i,-i$ のどちらでも、量子同型判定
+（定理\ref{thm:quantum-indexed-all}）で同じ量子類になる。
+定理\ref{thm:quantum-ore-incidence}はこの量子点へ流入する全窓を $\mathcal W$ に含めるので、
+$P,Q$ の零を含む十分性が従う。
+\end{proof}
+\begin{proof}[全母数の接次元]
+$PQ\ne0$ なら共通対角変更 $\operatorname{diag}(P,1,1,Q)$ で $P=Q=1$ へ直せる。
+この最高テンソルは文字重量 $(3,2,1,0)$ に関して斉次重量6である。
+二切断の、昇順二文字六組を行・列とする主行列式は $-r^{-8},-r^{-18}$ である。
+従ってSchur微分200行を $\mathbb Q[r,r^{-1}]$ 上でそのまま比較できる。
+全256語を重量で分けると、非零ブロックの階数は重量 $0,\ldots,12$ の順に
+\[
+ 1,4,9,16,22,28,31,28,22,16,9,4,1
+\]
+で、合計191となる。各行の $r$ の冪分母だけを払い、$\mathbb Q[r]$ 上のSmith形を取ると、
+非零不変因子の素因子は $r$ と $r^2+1$ のみである。
+$r^2+1$ を含む不変因子は全体で12個、各根ではその12個が零になる。
+よって全非零 $r$ で微分階数は $191$ または $179$、射影接次元は $64$ または $76$ である。
+前者では既知64次元成分による局所次元下界と一致し、正則局所環となる。
+後者の特異性は前段で認証した相異なる二成分から従う。
+PBWの全曖昧性、最高テンソルの再生成、流入、四位置比較、三角積と全Smith因子は
+\path{computations/verify_quantum_two_square_bridge.py}で再現できる。
+有限係数検査から全次数AS性を推論するものではない。
+\end{proof}
 
 \subsection{固有な代表族と原始化の付値}
 \begin{proposition}[非 AS 代表への境界還元]

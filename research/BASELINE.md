@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v86
+# 依存・一次文献・証明位置 — 2026-12-09 / v87
 
 ## 共鳴二成分所属の構造的入力
 
@@ -16,6 +16,10 @@
 ## 十二成分の相異性と周期1接点
 
 `sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one` は既存のPym六成分、Walsh、反転、負、Bell片側反転、追加単純、孤立splitの周囲成分定理を接合する。射影次元と一般軌道商次元を分け、商次元でも区別できないE(3)と孤立splitは多項式半安定軌道の所属で区別する。2026-12-09に直接入力の定理と必要な証明部分を単独で照合。従来の重い計算は再実行していない。十二個は下界であり、全被覆ではない。Pym六成分証明中の「次元六十三」はアフィン錐次元であると明記し、射影62との表記の混同を訂正した。数学的な次元値は変更していない。
+
+## 二平方Ore族による成分接続
+
+`thm:quantum-two-square-component-bridge` は公開済みの共鳴点E1^1と既知の量子流入定理を直接入力とし、全母数の二回Ore拡大を構成する。全次数AS性には既確認のLiu–Wang–Wu Theorem3.3とLemma1.3を使う。`verify_quantum_two_square_bridge.py` が四曖昧性、最高テンソル、四位置アンカー比較、量子三角積、Q[r]上の13重量ブロックのSmith形を全再生成する。rを除く唯一の例外因子はr²+1で、191/179の階数を全域で与える。2026-12-09に単独で構造証明・例外域・厳密計算と変更節組版を点検。接次元だけで成分を構成せず、既知の滑らかな点への実同型から全族の所属を証明する。私有as4係数表はこの定理と検算の入力ではなく、転載していない。新規性・独立監査・全成分交叉は未確定。
 
 ## 二後続の現行依存
 
@@ -357,7 +361,9 @@ as4はアクセス権を要する外部入力であり、非公開の係数表�
 
 ### 十二成分の外を調べる選択入力
 
-2026-12-09に固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` のatlas先頭行から `research/proofs/SCALAR_QUARTER_ALL_BASES_COMPLETE.tex`、`SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex` の帰着範囲を限定取得した。次の直接対象は `research/proofs/SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex`、`thm:scalar-quarter-three-commutators-complete`。スカラー中山の原始四乗根と指定交換子次元の全graded表示に関する定理文・証明冒頭を確認した段階で、全証明・全次数AS入力の独立監査ではない。indexed像の十二成分への所属は未判定で、私有の係数表は本repoへ転載しない。新しい十二成分下界の証明はこの入力に依存しない。検索が示す新しいas4先端は採用せず、取得は上記固定版を用いた。
+2026-12-09に固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` のatlas先頭行から `research/proofs/SCALAR_QUARTER_ALL_BASES_COMPLETE.tex`、`SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex` の帰着範囲を限定取得した。次の直接対象は `research/proofs/SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex`、`thm:scalar-quarter-three-commutators-complete`。スカラー中山の原始四乗根と指定交換子次元の全graded表示に関する定理文・証明冒頭を確認した段階で、全証明・全次数AS入力の独立監査ではない。選択表示を量子部分または二平方Ore族の原始四乗根値と照合し、そのindexed像が既知成分に入ることを確認した。外部分類の全被覆の独立監査とは区別し、私有係数表は本repoへ転載しない。新しい十二成分下界の証明はこの入力に依存しない。検索が示す新しいas4先端は採用せず、取得は上記固定版を用いた。
+
+次の限定入力は同固定版の `research/proofs/SCALAR_QUARTER_TWO_COMMUTATORS_COMPLETE.tex`、`thm:scalar-quarter-two-commutators-complete`。定理文と分岐概要を読んでSegre層を選んだ。直接係数先 `research/proofs/SCALAR_QUARTER_SEGRE_COMPLETE.tex`、`thm:scalar-quarter-segre-complete` は次回取得し、既存invertible-split atlasへの同定を検証する。Segre全母数の所属は未判定である。
 
 ### 採用した滑らかなSklyaninの分裂族
 
