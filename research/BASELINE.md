@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v124
+# 依存・一次文献・証明位置 — 2026-12-09 / v125
 
 ## 共鳴二成分所属の構造的入力
 
@@ -878,3 +878,13 @@ CではH=diag(zeta^3,epsilon*zeta^{-3},zeta^{-3},1)、新生成元(zeta*a,omega*
 新公開検証器は外部入力なしでもF_tauの全六Laurent恒等式、一定六行chartの行列式1、F0の右twistとK0の一致、Bell全256係数、K0全Schur一次条件と二次余核、Bell/Ore両曲線の法微分を厳密再構成する。Q(i,sqrt2)で法次元8、重み(-1,0),(-1,2),(0,-1),(0,0),(0,2),(1,1),(2,-1),(2,0)、障害7本z3*zj、法微分-i*e3/-e1を得る。K1は有理係数からmod97の接上界65を得る。全形式環の決定は、実在するC65の7次元法枝の高さ1因子が全二次初項を割るという本文の構造証明による。三次までの試行延長を実際の平坦族とはしていない。既知の全次数AS入力とOre特殊点によりF_tau全域を次数ごとに自由と証明する。
 
 これで高支持C全像はC65の唯一の滑らかな点となった。低支持A/C、全終端像、周期1と交わらない成分、大域完全分類・独立監査は未完。
+
+## 一文字規格化と位数八の二重平面全像
+
+固定direct325の全文を再確認し、低支持の反射標識・三次トップ符号・全実支持条件を入力とする。新しく固定 `SEMISIMPLE_DIRECT324_SINGLE_LETTER_ORE.tex`（blob052b5685953867b53b51512ddf7838776789a96b、指定1–160行で全文）を読み、SL1と全次数還元の証明を確認した。変数tだけをc倍する右twistから、M'=c^-1*M, delta'=c^3*deltaを本文で直接導いた。位数16低支持のCY・二符号型への包含は、これら低位像の全成分所属の完了を意味しない。
+
+固定 `SEMISIMPLE_EIGHTH_ROOT_BINARY_PLANE_COMPLETE.tex`（bloba1352804d57afa5f8513a1b9f4855f489ba91396、1–150行で全文）と `SEMISIMPLE_DIRECT329_BALANCED_BINARY_PLANES.tex`（blob80900582ef7c4c5a3bf5f9e399346e544e68cb51、1–115行で全文）を確認した。前者EB1 A/Cの全根はH=diag(-u,rho^2,rho,1)、新文字(a,rho*d,c,b)で既知閉類の位相-delta/uへ移る。既存円分体検証器にcyclotomic_order=8,root_symbol=uを渡し、delta=u^3,u^7とrho=u^(2j)の全八比較を厳密に再生成した。全行列チャートは非零定数で、全円分共役も成立する。
+
+後者BA1は両epsilon・曲線全h非零・孤立点をそのまま外部入力にする。公開 `verify_external_bell_monomial.py --input PATH` のJSONは六行relations、曲線のみsymbols/unit_parameters=[h]、bell_parameter=I/h**4（孤立I）、四置換を持つ。曲線の置換はid,id,(01),(01)、孤立はid,(01),(01),id。全480交叉条件、全非零係数のLaurent単元、24語の指標Smith形を再構成する。非零対角は1が十個と2一個で、全13余核条件は恒等式となる。非零平方根の選択を単模逆変換で戻すことで、全点の正の対角基底変換を与える。private係数表・元テンソルは転載しない。全AS性は固定direct329の群次数付き積・Koszul解消・双対Frobeniusの全母数証明を入力とし、既存Bell同型則から全忘却ファイバーを導く。位数8の六つの(2,1,1)終端はこれで既知三成分へ入る。
+
+次手の固定入力として `TRIPLE31_EIGHTH_EXTENSION.tex`（blob604e0e28734ba6fee173a1af40e447ed28809f4b、1–125行で全文）、`TRIPLE31_EIGHTH_ORBITS.tex`（blob23c50a8f5451756fe60d489a9c02a33b2f472375、1–145行で全文）を読んだ。非零追加項のQ,D,J,S,H,X_aの全表は次の像比較の入力で、今回それらの全所属を認証したとはしていない。g=0は一文字規格化でCY像に入る。`SEMISIMPLE_DIRECT345_SECANT_SURFACE.tex`（blobc2f8833fcb08a9620264f02e1b24abef14d8cb7d）の1–100行も範囲確認したが、割線一領域を符号型(2,2)の全被覆とはみなさず、今回の新定理には採用しない。

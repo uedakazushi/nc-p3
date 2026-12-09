@@ -1,0 +1,149 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{一文字斜拡大のスペクトル次数と高位終端の冗長性}
+\begin{proposition}[一文字変数の倍率による中山の規格化]
+\label{prop:single-letter-spectral-normalization}
+$B$ を三生成元の標準三次元quadratic Koszul左右AS正則代数、
+$A=B[t;\sigma]$ を自己同型型の斜多項式拡大とする。
+$B$ の最高三次テンソルを $f$、その巡回作用を $\theta_B$ とし、
+固定入力SL1の規約で $\nu_A=M\oplus\delta$, $M=\sigma\theta_B$ と書く。
+任意の $c\ne0$ に対して $B_1$ を固定し $t$ を $ct$ にする自己同型の右twistは
+\[
+ A'=B[t;c^{-1}\sigma],\qquad
+ \nu_{A'}=(c^{-1}M)\oplus(c^3\delta)
+\]
+であり、$\check A'\simeq\check A$ である。
+特に $M=cJ$, $J^r=I$, $J^{\otimes3}f=\chi f$ ならば
+\[
+                 \nu_{A'}=J\oplus\chi^{-1},\qquad \nu_{A'}^r=I.
+\]
+従って一文字斜拡大のindexed像には、$M$ の射影位数を超える中山の位数は不要である。
+$M$ がスカラーならその像は通常graded CY像に含まれる。
+\end{proposition}
+\begin{proof}
+$t$ の倍率は斜多項式表示の自己同型である。
+$(I\otimes H^{-1})$ による右twistは $B$ の関係を変えず、
+$tx-\sigma(x)t$ を $tx-c^{-1}\sigma(x)t$ に移す。
+固定direct324のSL1をこの新しい表示に適用すると
+$M'=c^{-1}M$ である。さらに $M^{\otimes3}f=\delta^{-1}f$ より
+$(M')^{\otimes3}f=c^{-3}\delta^{-1}f$ だから $\delta'=c^3\delta$ となる。
+$M=cJ$ の場合は $c^3\chi=\delta^{-1}$、従って $\delta'=\chi^{-1}$ であり、
+$J^r=I$ は $\chi^r=1$ を与える。
+全整数の次数別の冪 $H^n$ による通常twist同型が添字保持同型を与え、全次数AS性も保つ。
+この操作は基底や係数の一般性を仮定せず、全対象で定義される。
+\end{proof}
+
+\begin{corollary}[位数十六の全低支持像の低位スペクトルへの包含]
+\label{cor:order-sixteen-low-support-image-reduction}
+固定direct325の低支持A型はCY像と符号スペクトル $(1,1,-1,-1)$ の像で覆われる。
+低支持C型は符号スペクトル $(1,1,1,-1)$ の像に含まれる。
+従って固定八個の位数16終端の全indexed像は、
+\[
+ \mathcal P_{67}\ \cup\ \mathcal C_{65}\ \cup\
+ \mathcal C_{\mathrm{op}}^+\ \cup\ \mathcal C_{\mathrm{op}}^-
+ \ \cup\ \Phi_{\rm CY}\ \cup\ \Phi_{(1,1,-1,-1)}
+ \ \cup\ \Phi_{(1,1,1,-1)}
+\]
+に含まれる。$\Phi$ は指定した通常graded中山スペクトルの全indexed像を表す。
+この包含を、残る三つの低位像の全成分所属の決定と混同しない。
+\end{corollary}
+\begin{proof}
+固定direct325の実支持被覆は、B型の低支持には対象がなく、A型の一部が通常CY代数の
+自己同型twistであることを与える。A型の残りとC型の全低支持では
+一つの文字が最高四次テンソルに必ず一度だけ現れる。
+固定direct324により $B[t;\sigma]$ となり、$M=zJ$、
+$J$ の固有値は $(1,1,-1)$ である。
+三次トップ上の指標 $\chi$ はAで $-1$、Cで $1$ である。
+前命題を $c=z$ に適用すれば、順に $J\oplus(-1)$ と $J\oplus1$ を得る。
+実支持の双方が非零であるという源の条件を弱めて存在を増やしたのではなく、
+元の全対象をより大きい低位の像へ包含した。
+全円分共役でも同じ操作が成立する。
+高支持A/Cと単純/B型には既存の全像同定を適用すれば、表示した全八終端の包含になる。
+\end{proof}
+
+\subsection{位数八の二重平面終端の像}
+\begin{proposition}[Clifford二型の全像]
+\label{prop:order-eight-clifford-images}
+固定EB1のA/C両型は、全四根 $\rho$ と全円分共役を通じて、
+既知の二つの閉類 $q_+,q_-$ だけを与える。
+これらは $\mathcal C_{\mathrm{op}}^+,\mathcal C_{\mathrm{op}}^-$ の閉AS軌道であり、
+各点の唯一の通過成分もそれぞれこの成分である。
+\end{proposition}
+\begin{proof}
+固定原始八乗根を $u$、EB1の残る固有値を $\delta=u^3$ または $u^7$ とする。
+自己同型
+\[
+             H=\operatorname{diag}(-u,\rho^2,\rho,1)
+\]
+で右twistし、新生成元を $(a,b',c,d')=(a,\rho d,c,b)$ と取る。
+結果は既知の閉類 $q_\eta$ の関係空間で、$\eta=-\delta/u\in\{i,-i\}$ である。
+非公開のEB1係数表は転載しない。
+\path{computations/verify_relation_symmetrizer.py} の円分体モードで
+$\mathbb Q(u)$、$u^4+1=0$ 上の八比較を行い、自己同型性と全関係空間の両方向一致を確認する。
+全三チャートの列は $(1,2,3,5,6,7)$ で、行列式は非零定数である。
+全四 $\rho=u^{2j}$ を尽くし、円分体恒等式は共役にも成立する。
+既存の $q_+,q_-$ の非同型性・滑らかさ・唯一の成分の定理により結論を得る。
+\end{proof}
+
+\begin{theorem}[均衡二平面族の全Bell像と忘却ファイバー]
+\label{thm:balanced-binary-bell-image}
+固定direct329の均衡二平面族を、符号 $\epsilon=\pm1$ ごとに
+$B_\epsilon(h)$ ($h\in k^\times$) と孤立graded類 $B_\epsilon(*)$ と書く。
+そのindexed像は
+\[
+ \check B_\epsilon(h)\simeq\operatorname{Bell}_{\rm mixed}(i h^{-4}),
+ \qquad
+ \check B_\epsilon(*)\simeq\operatorname{Bell}_{\rm mixed}(i)\simeq\check K_0
+\]
+である。従って両符号の全像はいずれもBell片側反転族の全体となる。
+$\epsilon$ に関係なく、二つの曲線点がindexed同型となる必要十分条件は
+\[
+                 h'\in\mu_8 h\ \cup\ \mu_8 h^{-1}
+\]
+である。二つの孤立graded類は相互にindexed同型で、曲線点と同型なのは $h^8=1$ のときだけである。
+全点の最小周期は1である。これは指定した均衡源全体の忘却ファイバーであり、
+同じindexed類の全graded表示を尽くすとはしていない。
+
+固定の位数8終端のうち、重複度 $(2,1,1)$ の六終端の全像は
+$\mathcal C_{\mathrm{op}}^+\cup\mathcal C_{\mathrm{op}}^-\cup\mathcal M$ に含まれる。
+位数8の残る $(3,1),(2,2),(1,1,1,1)$ の五終端は別の証明義務である。
+\end{theorem}
+\begin{proof}
+固定BA1の六関係を全許容母数で入力する。
+その最高核は一次元で、辞書式の最初の非零係数を1に規格化する。
+二つの目標は既存Bellの $s=i$、$L=T(a,1)A$ で、
+$a=ih^{-4}$ と $a=i$ をそれぞれ取る。
+位置0から順に、曲線の場合の文字置換を
+\[
+                (1,1,(01),(01))
+\]
+とし、孤立点では $(1,(01),(01),1)$ とする。文字2,3は固定する。
+各置換後の24語の台はBellの台と一致する。
+各語 $q$ に対して目標係数と元係数の比を $r_q$ とする。
+四位置の対角倍率は位置ごとに文字3の倍率を1に規格化でき、共通のテンソル倍率を含めた
+13変数の指標行列を
+\[
+ E_{q,(j,b)}=\boldsymbol1_{q_j=b}\quad(0\le j\le3,\ 0\le b\le2),
+ \qquad E_{q,12}=-1
+\]
+とする。両符号・両型で $E$ のSmith非零対角は $1$ が十個と $2$ が一個である。
+$U E V=D$ の単模変換を用い、$r'_j=\prod_q r_q^{U_{jq}}$ とすると、
+全ての零行で厳密に $r'_j=1$ となる。
+非零行で $b_j^{D_{jj}}=r'_j$ を取り、残りの $b_j=1$ として
+$d_\ell=\prod_j b_j^{V_{\ell j}}$ とすれば、求める全対角倍率と共通倍率を得る。
+代数閉体上で非零の平方根が取れ、これが全256係数の正の基底比較である。
+
+\path{computations/verify_external_bell_monomial.py} は全480交叉条件から最高核を再構成し、
+上の全指標恒等式を検算する。曲線では $\mathbb Q(i,\sqrt2)(h)$ を使い、
+関係チャート、最高テンソルの全非零係数と比の分母・分子が
+$\mathbb Q(i,\sqrt2)[h,h^{-1}]$ の単元であることも確認する。
+従って一般 $h$ だけの比較ではなく、全 $h\ne0$ で同じ比較が成立する。
+源の全点AS性は固定direct329の全次数証明による。
+源・目標がASなので比較した最高直線から各二次関係も回収できる。
+
+既存のBell同型則 $a\sim-a\sim a^{-1}$ を代入すると、
+$h'^4=\pm h^4$ または $h'^4=\pm h^{-4}$ であり、表示した必要十分条件を得る。
+孤立点との一致は $ih^{-4}\in\{i,-i\}$、すなわち $h^8=1$ である。
+$h\mapsto ih^{-4}$ は全射なので像も正確に全Bell片側反転族となる。
+最後に固定EBのB型は全域で $\epsilon=1$ の均衡族の通常自己同型twistである。
+その円分共役を含む二終端と、前命題のA/Cの四終端を合わせれば六終端の包含を得る。
+\end{proof}
