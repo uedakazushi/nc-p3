@@ -178,10 +178,40 @@ def free_frame_jet(R, T, dRs, tensor, constants, prime):
         layers.append(value)
     for j, degree in zip((32, 4, 7, 11, 28), (1, 2, 1, 2, 1)):
         assert int(layers[degree][representatives[j]]) != 0
+    # The neutral9x9 base in the common-congruence reduction has rank6
+    # along this same arc. All constant terms vanish, so the coefficients
+    # through degree4 of its cubic6-Pfaffians are determined by the2-jet:
+    # an unknown order3 entry could first contribute in degree5.
+    from flint import nmod_poly
+    assert np.all(layers[0] == 0)
+    matrices = [value.reshape(16,16) for value in layers]
+    rest = (1,2,3,4,6,8,12,13,14)
+    def pfaffian_jet(indices):
+        if not indices:
+            return nmod_poly([1],p)
+        total = nmod_poly([],p)
+        for j in range(1,len(indices)):
+            entry = nmod_poly([int(matrix[indices[0],indices[j]]) for matrix in matrices],p)
+            remaining = indices[1:j]+indices[j+1:]
+            total += (-1)**(j+1)*entry*pfaffian_jet(remaining)
+        return total
+    base_minor = None
+    for selected in itertools.combinations(rest,6):
+        polynomial = pfaffian_jet(selected)
+        for degree in (3,4):
+            if polynomial[degree]:
+                base_minor = (selected,degree)
+                break
+        if base_minor:
+            break
+    assert base_minor is not None
     return {
         "coordinate_indices": [32, 4, 7, 11, 28],
         "nonzero_modular_coefficient_degrees": [1, 2, 1, 2, 1],
         "all_frame_zero_conditions_through_degree_two": True,
+        "all_constant_frame_coefficients_zero": True,
+        "neutral_base_six_pfaffian_rows": list(base_minor[0]),
+        "neutral_base_nonzero_coefficient_degree": base_minor[1],
         "scope": "Modular2-jet nonvanishing. A smooth characteristic-zero lift with the prescribed four local constant terms is required separately.",
     }
 
