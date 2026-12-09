@@ -1,29 +1,28 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1783,
+  "mathematical_version": 1784,
   "organization_revision": 6,
-  "scope": "相異なる十三AS成分を保持。C65の一般周期2・一般射影群C2と全局所周期1二枝は確定。新たに固定as4巡回三次縮約Hの各符号の全indexed像が、滑らかな点で一意に決まる75次元AS成分に含まれ、像自体は63次元と証明。有限点対応の構造的次元下界と接上界の一致を用いる。Hの二符号同士、および既知Walsh75成分との同一性は未決なので成分数を増やさない。全被覆と各成分全AS点の分類は未完。",
+  "scope": "相異なる十三AS成分を保持。C65の一般周期2・一般射影群C2と全局所周期1二枝は確定。固定as4の巡回三次縮約Hの両符号の全indexed像が、既知Walsh75成分へ入ることを証明。公開の三平方巡回Ore点がHとWalshの両方に属し、その点の滑らかさ・成分一意性により全H像へ包含を延ばす。各符号の像は63次元で、像同士の一致は主張しない。全被覆と各成分全AS点の分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "16348bcac9661f161eaf0c2f6c45ed9e53395369",
+  "source_baseline": "3475cfb83a51c69d3664fdeb9442edfa52fe717e",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/hesse_image_component.tex:prop:finite-window-smooth-seventy-five",
-      "sections/hesse_image_component.tex:thm:hesse-graded-image-component"
+      "sections/hesse_image_component.tex:cor:hesse-image-in-walsh"
     ],
-    "checked": "全四座標層で有限台を確認し、射影族の上半連続性で標数零の有限性へ移した。全AS辺の一点性とgraded表示から全四辺有限。対向階数12の下界で両対称を排除し、既存の局所次元下界76と接上界76を合わせて正則性を証明。源既約性で全像を一成分に含め、有限全gradedファイバーで像63次元を得た。",
-    "limits": "単独自己点検で独立監査・形式証明・新規性確認ではない。源の全次数ASと既約性、有限点評価定理は固定既存証明を採用。二つのH成分と既知Walsh成分との一致・不一致は未決で、成分数を増やさない。全対象の完全分類は未完。"
+    "checked": "量子三空間上の三歪導分恒等式と可逆Ore拡大による全次数AS、最高核のa次数上限1と非零巡回縮約、有限indexed群から有限graded群への包含を確認。源Hの内在認識と量子背景の原始四乗根規格化、全Ore所属定理により共通点を得る。有限窓の下界と接上界により共通点で成分が一意となり、前定理の全源像に包含を延ばす。",
+    "limits": "単独自己点検で独立監査・形式証明・新規性確認ではない。源H認識・量子Ore所属・有限窓次元下界は既存証明を採用。二つのH像の全重複や全gradedファイバー、Walsh全AS閉点、大域完全分類は未決。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
-      "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
-      "sections/all_as_semistability.tex:thm:all-as-semistable",
-      "sections/four_window.tex:thm:finite-projective-graded-fiber",
+      "sections/hesse_image_component.tex:thm:hesse-graded-image-component",
+      "sections/hesse_image_component.tex:prop:finite-window-smooth-seventy-five",
+      "sections/quantum_ore_component_incidence.tex:thm:quantum-ore-incidence",
+      "sections/quantum_component_intersection.tex:thm:quantum-component-intersection",
       "pinned AS4 MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex:thm:moduli-primitive-cyclic-contraction"
     ],
-    "retained_not_reexecuted": "全2535既存結果を保持。今回有限点対応の次元定理の証明を参照したが、全直接依存の再監査は行っていない。対向テンソル切断の階数と反対座標積の次元を区別し、既存定理との見かけの食い違いは解消した。",
+    "retained_not_reexecuted": "全2537既存結果を保持。新しい外部as4係数表・全次数AS入力はない。公開Ore点を独立に構成し、H認識に固定定理を用いた。既存量子Ore定理と有限窓下界の全計算は再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex",
@@ -70,36 +69,31 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_finite_window.py --input PATH (both signs)",
+      "command": "python computations/verify_cyclic_square_ore.py",
       "result": "PASS",
-      "scope": "Mod97: complete four-stratum finite left-point support, adjacent6,6; opposite12; tangent upper76; orbit lower61. No reducedness or length asserted from these charts."
+      "scope": "Both signs: exact skew-derivation identities, Q(i) top line and primitive-fourth-root rotation, nonzero cyclic cubic contraction, no two Ore letters. Mod97 all four point-support strata finite, adjacent6,6; opposite12; tangent upper76; orbit lower61."
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Paths, JSON, tasks and expanded references."
+      "scope": "Paths, JSON, tasks and expanded TeX labels."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Entry bounds and result navigation; duplicate summaries removed while retaining proofs."
+      "scope": "Entry bounds, result counts and navigation."
     },
     {
       "command": "git diff --check",
       "result": "PASS",
       "scope": "Whitespace."
-    },
-    {
-      "command": "exact lift polynomial and selected residue checks",
-      "result": "PASS",
-      "scope": "Irreducible cubic; root residue0, derivative2, Hesse smooth-open residue35 and unequal coefficient residue19 mod97."
     }
   ],
   "tex": {
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Current global coverage section35pages and current plan5pages compiled. New finite-window and H-image proof pages18–19 rendered and visually inspected, including continuation page20. No overfull boxes. External references in the restricted wrapper are outside scope.",
+    "scope": "Current global coverage section35pages and plan5pages compiled. New H-to-Walsh proof on pages19–20 rendered and visually inspected. No overfull boxes. Outside-scope references in the wrapper are not a whole-manuscript rebuild.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk research/plan_ja.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk build/global-coverage-scope.tex"
@@ -107,24 +101,23 @@
     "correction": "No TeX settings changed.",
     "limitations": "Full manuscript PDF and all-page visual audit not rerun. Generated PDFs and scoped wrapper are untracked.",
     "source_sha256": {
-      "research/plan_ja.tex": "ec9cd22b456c83e892f72237bf86ad773f8fdc249e53e7ec46cdbb196ad043f6",
-      "sections/hesse_image_component.tex": "62187088aa777a57642c7bfd469152814c9492a0c00e83f1963e48151cb314b2",
-      "sections/global_component_coverage.tex": "c3af20a78aab6cd6c15b3626c5dacd66e8bee95c059d4279fc6b60c1a45998c1",
-      "research/notes/graded_image_fibers.tex": "0ee047cf6cd7b26afe4fd4aef9e56ba812706416042d2d8935efa8baccb05da2"
+      "research/plan_ja.tex": "bd35041b6d09f40e636ab23768d3c62fafb0f8bb55dae6e25f65f03b27fdceee",
+      "sections/hesse_image_component.tex": "3c84fe434a12d7c0d7ad8207f5af692d421ec63db3e9f260d795ea4ab5f71884",
+      "research/notes/graded_image_fibers.tex": "42c25b74083ef7577a5c0f846ceefa80977e7d44fb99668aceee0b3b1c3759aa"
     }
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2537,
-    "current_description": "全2535既存結果を保持し、有限窓75次元認証とH全像63次元・一意の75次元通過成分の二結果を追加。新成分と既知成分の区別は未認証のまま明記。"
+    "result_count": 2538,
+    "current_description": "全2537既存結果を保持し、Hの両符号の全像が既知Walsh75へ入る証明を追加。前版の成分同一性未決を解消し、像自体の重複は別義務として保持。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Version1782 target16348bca was synchronized at08d3edf0fcec18d2799f970df8f9a2f000f47a94 and exact README read back. Current H proof will be synchronized after target save.",
+    "shared_hub": "Version1783 target3475cfb8 was synchronized ateb3d16c720019dff326e4d2d1aaba7ba76e6a7eb and exact README content read back. Current H/Walsh proof will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "exact_comparison_sha256": {

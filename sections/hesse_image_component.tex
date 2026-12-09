@@ -24,8 +24,8 @@
 標準AS点のindexed像の $G$ 飽和閉包は、各符号について既約な63次元閉集合であり、
 一つの射影75次元AS成分 $\mathcal C_{\mathrm H}^{\eta}$ に含まれる。
 この成分には、その像上の滑らかな点がある。
-二つの符号の成分の同一性、および既知のWalshを含む75次元成分との同一性は、まだ主張しない。
-従って相異なる成分数の下界を、この定理だけで十三から増やさない。
+両符号の通過成分は、後の系\ref{cor:hesse-image-in-walsh}により既知のWalshを含む75次元成分に一致する。
+これは二つの63次元像そのものが一致するという主張ではない。
 \end{theorem}
 \begin{proof}[固定入力と選んだ点の認証]
 固定出典は BASELINE の
@@ -62,6 +62,7 @@ AS辺の両射影の一点性と、元の表示がgradedであることにより
 よって選んだ点は一意の75次元成分の滑らかな点である。
 アフィン軌道階数61も上下界が一致し、射影四位置安定群は有限である。
 \end{proof}
+
 \begin{proof}[源の全像と像次元]
 源の既約な通常関係閉包で、最高交叉核が一次元かつ四テンソルの有限Frobenius条件を満たす開を取る。
 これは全ての源AS点を含み、最高核の直線はここで正則に動く。
@@ -76,4 +77,54 @@ AS辺の両射影の一点性と、元の表示がgradedであることにより
 定理\ref{thm:finite-projective-graded-fiber}により、そこで一つのindexed類の全gradedファイバーも有限である。
 従って三母数と $G$ の60方向を合わせた射の一般ファイバーは有限であり、像次元は $3+60=63$ である。
 源の通常関係成分の次元18や成分数を標的へそのまま移したものではない。
+\end{proof}
+
+\begin{corollary}[巡回三次縮約の両符号は既知の75次元成分へ合流する]
+\label{cor:hesse-image-in-walsh}
+前定理の二つの通過成分 $\mathcal C_{\mathrm H}^{i},\mathcal C_{\mathrm H}^{-i}$ は、
+いずれも定理\ref{thm:full-fifteen-component}のWalshを含む75次元成分 $\mathcal W$ に等しい。
+従って固定源の全巡回三次縮約AS像は両符号とも $\mathcal W$ に含まれる。
+この包含は全Hesse母数と許容された特異三次の境界に及ぶ。
+全gradedファイバー、二つの63次元像同士の重複、$\mathcal W$ の全AS閉点の被覆は別の問題である。
+\end{corollary}
+\begin{proof}
+$\epsilon^2=-1$ とし、添字 $j$ を法3で読む。次の公開Ore表示を接続点に使う。
+\[
+ x_jx_{j+1}+\epsilon x_{j+1}x_j=0,\qquad
+ a x_j=\epsilon x_j a+x_{j+1}^2\qquad(j=0,1,2).
+\]
+量子三空間 $B$ 上で $\sigma(x_j)=\epsilon x_j$、$\delta(x_j)=x_{j+1}^2$ と置く。
+基底関係 $r_j=x_jx_{j+1}+\epsilon x_{j+1}x_j$ に歪Leibniz則を適用すると
+\[
+ \delta(r_j)=\epsilon\bigl(x_jx_{j+2}^2+x_{j+2}^2x_j\bigr)=0
+\]
+となる。最後の等式は $x_jx_{j+2}=\epsilon x_{j+2}x_j$ による。
+従って表示した代数は $B[a;\sigma,\delta]$ である。
+可逆な次数保存自己同型によるOre拡大の全次数AS定理により左右AS正則であり、
+二次PBW表示からKoszul、Hilbert級数は $(1-t)^{-4}$ となる。
+
+\path{computations/verify_cyclic_square_ore.py} は、この六関係を外部係数表なしで生成し、
+$\mathbb Q(i)$ 上で最高交叉核を厳密に求める。
+最高テンソルには $a$ が二回以上現れず、$a$ による縮約は非零かつ三位置巡回不変である。
+四位置巡回の固有値は両符号で $\pm i$ である。
+また97上の全有限点台検査、対向階数12、アフィン接上界76と軌道下界61を両符号で得る。
+前命題によってこの点は周囲で滑らかな75次元点であり、射影indexed群、従って射影graded群も有限である。
+よって固定源H定理の内在条件 $\operatorname{rank}D_w<4$ を満たし、該当する符号のH像に属する。
+
+一方、補正三項を零にした量子背景では、$a$ のみを $\epsilon$ 倍するgraded自己同型で右twistすると、
+$a$ と三文字が可換となり、純三文字の巡回量子係数は $-\epsilon$ のままである。
+順序を $(a,x_0,x_1,x_2)$ とすると、規格化係数は
+\[
+ q_{0j}=1,\qquad(q_{12},q_{13},q_{23})=(-\epsilon,\epsilon,-\epsilon).
+\]
+これは定理\ref{thm:quantum-component-intersection}の唯一の原始四乗根量子類である。
+定理\ref{thm:quantum-ore-incidence}の対角量子Ore表示に対する必要十分条件により、
+補正を持つ上の代数自体も $\mathcal W$ に属する。
+ここでは背景上の自己同型を補正後のgraded自己同型と仮定していない。
+
+この点を通る周囲成分は一意であり、既に $\mathcal W$ が通るので、
+前定理の $\mathcal C_{\mathrm H}^{\eta}$ は $\mathcal W$ と一致する。
+両符号で同じ論証が成立する。源全体への包含は前定理の既約性による包含から従う。
+量子極限を共有するという事実だけで成分を同定したのではなく、
+Ore表示の実際の所属と非零補正点の正則性を併用している。
 \end{proof}
