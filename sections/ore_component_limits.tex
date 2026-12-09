@@ -51,35 +51,94 @@ $e\ne0$ では $z'=z-w$ と変更すると $z'b=S(b)z'$ となり、
 これは固定された一つの軌道の極限を仮定する議論ではなく、実際の平坦族である。
 \end{proof}
 
-\subsection{任意の対称三次形式からの中心PBW持上げ}
+\begin{proposition}[線型場から作る二つの量子包含族]
+\label{prop:linear-field-quantum-inclusions}
+次の二族は全母数で標準14641型quadratic Koszul左右AS正則であり、
+全indexed像は $\mathcal L$ に属する。全点の最小周期は1である。
+\begin{enumerate}
+\item 二次元空間 $V$、$K\in\operatorname{End}(V)$、$\ell\in V$ を任意に取る。
+可換三変数環 $B=\operatorname{Sym}(V\oplus kb)$ 上の二次導分を
+\[
+ D(v)=\ell K(v)\quad(v\in V),\qquad
+ D(b)=-b\big((\operatorname{tr}K)\ell+K(\ell)\big)
+\]
+とすると、$B[z;D]$ が該当する。非半単純行列や $\ell=0$ も含む。
+\item $q\in k^\times$、$\alpha,\beta,\gamma\in k$ を任意に取る。
+$B_q=k\langle x,u,v\rangle/([x,u],[x,v],vu-quv)$ とし、
+\[
+ D(x)=\alpha x^2,\qquad D(u)=\beta xu,\qquad D(v)=\gamma xv
+\]
+とすれば、$B_q[z;D]$ が該当する。$q=-1$ も含む。
+\end{enumerate}
+\end{proposition}
+\begin{proof}[二次元線型場]
+表示した任意の三つの二次式は可換多項式環上の導分を一意に定める。
+従って全係数環上でOre基底が存在し、全次数自由性・Koszul性・左右AS性が従う。
+$K$ が相異なる固有値 $\lambda,\mu$ を持つ開集合で固有基底 $x,y$ を選び、
+$\ell=A x+B y$ と書くと
+\[
+ D(x)=\lambda x(Ax+By),\quad D(y)=\mu y(Ax+By),\quad
+ D(b)=-b\big(A(2\lambda+\mu)x+B(\lambda+2\mu)y\big).
+\]
+これは定理\ref{thm:inner-ore-quantum-contraction}の特殊ファイバーに
+\[
+ (x_0,x_1,x_2)=(x,y,b),\quad c=(A,B,0),\quad
+ \nu=(-\lambda,-\mu,0),\quad
+ (\mu_{01},\mu_{02},\mu_{12})=(0,2\lambda+\mu,\lambda+2\mu)
+\]
+を代入したものに一致する。
+行列と $\ell$ の全係数空間は既約で、この開集合は稠密である。
+全域が既にASで最高核直線が正則に動くため、$\mathcal L$ の閉性から全特殊行列にも包含が延びる。
+固有基底がJordan点で正則に延びるとは仮定しない。
+\end{proof}
+\begin{proof}[量子二平面に沿うEuler導分]
+$x$ が中心であるため、$D$ は $B_q$ の三関係を保つ。
+新母数 $e$ を導入し、$1-e\alpha,1-e\beta,1-e\gamma$ を反転する。
+$S_e$ をそれぞれこの三数による対角自己同型とし、生成元上の $\delta_e$ を上記 $D$ と同じ値に取る。
+$e\ne0$ で $w=x/e$ と置くと
+\[
+ \delta_e(a)=wa-S_e(a)w
+\]
+である。生成元の表示では分母が消えているため、$B_q$ の自由性により
+$S_e$-導分恒等式は $e=0$ にも成立する。
+従って $B_q[z;S_e,\delta_e]$ は各次数自由で全点ASとなる。
+$e\ne0$ では $z-w$ への変更で四変数量子代数になり、$e=0$ が所望の族である。
+最高核直線と成分の閉性により包含が従う。
+\end{proof}
+
+\subsection{任意の巡回三次ポテンシャルからの中心PBW持上げ}
 二次式と三次式の完全対称化をそれぞれ $\operatorname{sym}_2,\operatorname{sym}_3$ と書く。
 例えば $\operatorname{sym}_2(xy)=(xy+yx)/2$ である。
 \begin{theorem}[三次ポテンシャルによる67次元成分への包含]
 \label{thm:cubic-potential-central-component}
-$f\in k[x_0,x_1,x_2]_3$ とし、巡回添字 $(i,j,k)$ に対して
+$\kappa\in k$ と $f\in k[x_0,x_1,x_2]_3$ を取り、巡回添字 $(i,j,k)$ に対して
 \[
- r_i=[x_j,x_k]-\operatorname{sym}_2(\partial_i f),\qquad
- S_f=T(k^3)/(r_0,r_1,r_2)
+ r_i=\kappa[x_j,x_k]-\operatorname{sym}_2(\partial_i f),\qquad
+ S_{\kappa,f}=T(k^3)/(r_0,r_1,r_2)
 \]
-と置く。$S_f$ が標準三次元quadratic Koszul左右AS正則であると仮定する。
+と置く。$S_{\kappa,f}$ が標準三次元quadratic Koszul左右AS正則であると仮定する。
 任意の対称行列 $N=(n_{ij})$ と任意の $\beta\in k^3$ に対し
 \[
- A_{f,N,\beta}=
+ A_{\kappa,f,N,\beta}=
  k\langle x_0,x_1,x_2,t\rangle/
  ([t,x_i],\ r_i-t\sum_jn_{ij}x_j-\beta_it^2)
 \]
 は標準14641型quadratic Koszul左右AS正則である。
 そのindexed窓は中央PBWの67次元成分 $\mathcal P=R(1,3)$ に属し、最小周期1である。
-商 $S_f$ の点曲線の滑らかさは要求しない。
+商の点曲線の滑らかさや $\kappa\ne0$ は要求しない。
+三次巡回不変テンソルの空間は $\bigwedge^3k^3\oplus\operatorname{Sym}^3k^3$ なので、
+この形は巡回三次ポテンシャルを全て含む。
 一般の正規一次元を持つ全代数について、この対称表示の存在を仮定するものではない。
 \end{theorem}
 \begin{proof}[全次数AS性]
-$r_i$ の交代部分は $\bigwedge^2k^3$ の基底なので三関係は独立であり、
+$S_{\kappa,f}$ の次数二の次元が6なので三関係は独立であり、
 \[
  w_3=\sum_i x_i\otimes r_i=\sum_i r_i\otimes x_i
-       =\operatorname{Alt}(x_0x_1x_2)-3\operatorname{sym}_3(f)
+       =\kappa\operatorname{Alt}(x_0x_1x_2)-3\operatorname{sym}_3(f)
 \]
-は非零である。$S_f$ の仮定から三次Koszul交叉は一次元であり、これを $w_3$ が生成する。
+は非零である。商の仮定から三次Koszul交叉は一次元であり、これを $w_3$ が生成する。
+巡回不変空間の上記直和は、完全対称化と完全交代化から従う。
+両者の次元の和は11で、三巡回の軌道数 $(27+3+3)/3=11$ に等しい。
 持上げ $\alpha(r_i)=\sum_jn_{ij}x_j$ と $\beta(r_i)=\beta_i$ に対し、
 $N=N^t$ より $(\alpha\otimes1-1\otimes\alpha)w_3=0$、
 また $(\beta\otimes1-1\otimes\beta)w_3=0$ である。
@@ -100,16 +159,20 @@ $x_0^3+x_1^3+x_2^3$ と $x_0x_1x_2$ からなり、三次式十次元全体を�
 例えば $(a,b)=(1,0)$ で三係数は非零で、既存のHesse判別条件も非零となる。
 従って一般の三次形式の $S_f$ は、代数閉拡大後に滑らかなSklyanin商となる。
 対称行列と定数欄も基底変更で同じ種類の欄へ移るので、
-一般点の $A_{f,N,\beta}$ は $\mathcal P$ に属する。
+一般点の $A_{1,f,N,\beta}$ は $\mathcal P$ に属する。
+$\kappa\ne0$ のときは全三関係を $\kappa$ で割り、
+$(f,N,\beta)$ も $\kappa$ で割ることで同じ結論を得る。
 
-指定された $f_0,N,\beta$ への包含を全次数で示す。
-独立変数 $u_\alpha$ を三次単項式ごとに取り、
-$K_0=k(u_\alpha)$、$D=K_0[[e]]$ 上で
+指定された $\kappa_0,f_0,N,\beta$ への包含を全次数で示す。
+独立変数 $v,u_\alpha$ を三次単項式ごとに取り、
+$K_0=k(v,u_\alpha)$、$D=K_0[[e]]$ 上で
 \[
- f_e=f_0+e\sum_{|\alpha|=3}u_\alpha x^\alpha
+ \kappa_e=\kappa_0+ev,\qquad f_e=f_0+e\sum_{|\alpha|=3}u_\alpha x^\alpha
 \]
 と置き、$N,\beta$ は固定する。
-幾何学的一般ファイバーは前段の許容開集合に入り、特殊ファイバーも仮定と前段のPBW証明でASである。
+一般ファイバーで $\kappa_e\ne0$ であり、$f_e/\kappa_e$ は三次形式空間の一般点を与える。
+従って幾何学的一般ファイバーは前段の許容開集合に入り、
+特殊ファイバーも仮定と前段のPBW証明でASである。
 各次数の有限 $D$ 加群は、一般階数と特殊ファイバーの次元がともに
 $\binom{n+3}{3}$ である。DVR上の有限加群の構造定理により、その次数片は自由である。
 これを全 $n$ に適用するので、有限次数だけの平坦性検査ではない。
@@ -119,6 +182,24 @@ $\binom{n+3}{3}$ である。DVR上の有限加群の構造定理により、そ
 従って最高テンソルの射影族は特殊点まで正則に延びる。
 $\mathcal P$ の閉性から特殊窓が属し、体拡大からの降下で元の $k$ 点も属する。
 AS軌跡全体の開性や一様有限AS認識を、この議論の仮定にしていない。
+\end{proof}
+
+\begin{corollary}[独立三平方商の全対称持上げの成分所属]
+\label{cor:independent-squares-central-component}
+補題\ref{lem:central-pbw-independent-squares-as}の全族は $\mathcal P$ に属する。
+すなわち $pq\ne0$、三数 $p^3,q^3,s_0s_1s_2$ が全て等しくない全値で、
+$r_i=p x_jx_k+q x_kx_j+s_i x_i^2$ の任意の対称線型・任意の定数中心PBW持上げが属する。
+$p=q$、各 $s_i=0$、商の特異な点曲線も除かない。
+\end{corollary}
+\begin{proof}
+商の全次数AS性は指定した補題による。
+前定理に
+\[
+ \kappa=(p-q)/2,\qquad
+ f=-(p+q)x_0x_1x_2-\tfrac13\sum_i s_i x_i^3
+\]
+を代入すると、三つの $r_i$ が係数を含めて一致する。
+従って全域の正の所属証明書を得る。
 \end{proof}
 
 \begin{corollary}[二変数Hamiltonianの全係数]
@@ -135,14 +216,16 @@ AS軌跡全体の開性や一様有限AS認識を、この議論の仮定にし�
 \begin{proof}
 表示は可換三変数環上の二次導分Ore拡大であり、全次数PBW・Koszul・AS性を持つ。
 $t=0$ の商も同じ二変数環上の導分Ore拡大で標準三次元ASとなる。
-前定理で三変数を $(x,y,z)$、三次形式を $f(x,y)$ とし、
+定理で $\kappa=1$、三変数を $(x,y,z)$、三次形式を $f(x,y)$ とし、
 $N$ を $g$ のHessianに零の第三行・列を加えたもの、
 $\beta=(\partial_xh,\partial_yh,0)$ と取れば、正確にこの六関係になる。
 従って全係数の成分所属が従う。
 \end{proof}
 
-二つの構造証明の有限な恒等式部分は
+以上の構造証明の有限な恒等式部分は
 \path{computations/verify_ore_component_limits.py}が再生成する。
 内的収縮の四曖昧性は全十母数の有理関数体上で検算し、分母が $e=0$ で単元になることも確認する。
-三次式の全十係数での巡回恒等式、対称PBW条件、Hesse微分の十次行列式も厳密に検算する。
+二次元線型場の対角表示、量子Euler族の全四曖昧性と内的基底変更も全係数で確認する。
+巡回ポテンシャルの全十一係数の恒等式、独立三平方表示への代入、対称PBW条件、
+Hesse微分の十次行列式も厳密に検算する。
 これらの有限検算と、上記の全次数・全特殊点の構造証明を区別する。

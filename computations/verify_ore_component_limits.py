@@ -74,15 +74,25 @@ def potential_identities():
     monomials=[x**i*y**j*z**(3-i-j) for i in range(4) for j in range(4-i)]
     coeffs=sp.symbols('f0:10')
     f=sum(a*b for a,b in zip(coeffs,monomials))
+    kappa=sp.Symbol('kappa')
     relations=[]
     for i,j,k in ((0,1,2),(1,2,0),(2,0,1)):
-        row=defaultdict(lambda:sp.S.Zero,{(j,k):sp.S.One,(k,j):-sp.S.One})
+        row=defaultdict(lambda:sp.S.Zero,{(j,k):kappa,(k,j):-kappa})
         for word,v in symmetric_tensor(sp.diff(f,xyz[i]),xyz).items():row[word]-=v
         relations.append(dict(row))
     left=defaultdict(lambda:sp.S.Zero);right=defaultdict(lambda:sp.S.Zero)
     for i,r in enumerate(relations):
         for word,v in r.items():left[(i,)+word]+=v;right[word+(i,)]+=v
     assert all(sp.expand(left[w]-right[w])==0 for w in product(range(3),repeat=3))
+    p,q=sp.symbols('p q');squares=sp.symbols('s0:3')
+    fsq=-(p+q)*x*y*z-sum(a*b**3/3 for a,b in zip(squares,xyz))
+    substitution={kappa:(p-q)/2,**{a:sp.Poly(fsq,*xyz).coeff_monomial(m)
+                                  for a,m in zip(coeffs,monomials)}}
+    for i,j,k in ((0,1,2),(1,2,0),(2,0,1)):
+        expected={(j,k):p,(k,j):q,(i,i):squares[i]}
+        for word in product(range(3),repeat=2):
+            assert sp.expand(relations[i].get(word,0).subs(substitution)
+                             -expected.get(word,0))==0
     m=sp.Matrix(3,3,lambda i,j:sp.Symbol('m'+str(min(i,j))+str(max(i,j))))
     assert m==m.T
     bg=sp.zeros(3)
@@ -95,10 +105,52 @@ def potential_identities():
     jac=sp.Matrix([[sp.Poly(v,*xyz).coeff_monomial(monomial) for v in directions]
                    for monomial in monomials])
     determinant=jac.det();assert determinant!=0
-    return {'all_ten_cubic_coefficients_cyclic_identity':'PASS',
+    return {'all_eleven_cyclic_coefficients_identity':'PASS',
+            'independent_three_square_substitution':'PASS',
             'symmetric_PBW_matrix_identity':'PASS','Hesse_dominance_Jacobian_det':str(determinant)}
+
+
+def linear_field_identities():
+    x,y,b=sp.symbols('x y b')
+    A,B,lam,mu=sp.symbols('A B lambda mu')
+    xs=[x,y,b];cs=[A,B,0];ns=[-lam,-mu,0]
+    skew=sp.Matrix([[0,0,-2*lam-mu],[0,0,-lam-2*mu],
+                    [2*lam+mu,lam+2*mu,0]])
+    special=[xs[i]*sum(cs[j]*(skew[j,i]-ns[i])*xs[j] for j in range(3))
+             for i in range(3)]
+    target=[lam*x*(A*x+B*y),mu*y*(A*x+B*y),
+            -b*(A*(2*lam+mu)*x+B*(lam+2*mu)*y)]
+    assert all(sp.expand(v-w)==0 for v,w in zip(special,target))
+    K,e,q,a,beta,gamma=field('e,q,alpha,beta,gamma',sp.QQ)
+    params=[a,beta,gamma]
+    rules={(1,0):{(0,1):K.one},(2,0):{(0,2):K.one},(2,1):{(1,2):q}}
+    for i,c in enumerate(params):rules[3,i]={(i,3):1-e*c,(0,i):c}
+    @lru_cache(None)
+    def normal(word):
+        for pos in range(len(word)-1):
+            if word[pos:pos+2] in rules:
+                out=defaultdict(lambda:K.zero)
+                for replacement,c in rules[word[pos:pos+2]].items():
+                    for w,v in normal(word[:pos]+replacement+word[pos+2:]).items():out[w]+=c*v
+                return {w:v for w,v in out.items() if v}
+        return {word:K.one}
+    def reduce(poly):
+        out=defaultdict(lambda:K.zero)
+        for word,c in poly.items():
+            for w,v in normal(word).items():out[w]+=c*v
+        return {w:v for w,v in out.items() if v}
+    for i,j,k in combinations(range(4),3):
+        assert reduce({pair+(i,):c for pair,c in rules[k,j].items()}) == \
+               reduce({(k,)+pair:c for pair,c in rules[j,i].items()})
+    for i,c in enumerate(params):
+        # z' = z-x/e: subtracting the inner term removes exactly the correction.
+        assert c-(1-(1-e*c))/e==0
+    return {'binary_linear_field_to_inner_limit':'PASS',
+            'quantum_Euler_all_four_ambiguities':'PASS',
+            'quantum_Euler_inner_change':'PASS'}
 
 
 if __name__=='__main__':
     print(json.dumps({'quantum':quantum_contraction(),'potential':potential_identities(),
+                      'linear_fields':linear_field_identities(),
                       'status':'PASS'},indent=2))
