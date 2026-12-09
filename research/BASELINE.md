@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v87
+# 依存・一次文献・証明位置 — 2026-12-09 / v88
 
 ## 共鳴二成分所属の構造的入力
 
@@ -20,6 +20,10 @@
 ## 二平方Ore族による成分接続
 
 `thm:quantum-two-square-component-bridge` は公開済みの共鳴点E1^1と既知の量子流入定理を直接入力とし、全母数の二回Ore拡大を構成する。全次数AS性には既確認のLiu–Wang–Wu Theorem3.3とLemma1.3を使う。`verify_quantum_two_square_bridge.py` が四曖昧性、最高テンソル、四位置アンカー比較、量子三角積、Q[r]上の13重量ブロックのSmith形を全再生成する。rを除く唯一の例外因子はr²+1で、191/179の階数を全域で与える。2026-12-09に単独で構造証明・例外域・厳密計算と変更節組版を点検。接次元だけで成分を構成せず、既知の滑らかな点への実同型から全族の所属を証明する。私有as4係数表はこの定理と検算の入力ではなく、転載していない。新規性・独立監査・全成分交叉は未確定。
+
+## 行列Ore族の三成分所属とSegre比較
+
+`thm:matrix-ore-triple-incidence` は公開行列Ore定理・二平方族・共鳴同型表だけから証明する。相異なる固有値の稠密性と最高交叉の核直線の正則性により閉包包含を全行列へ延ばす。行列式の二つの既約ファイバーを別々に扱う。`verify_matrix_ore_triple_incidence.py` はQ(t)、Q(a,i)、Q[a]/(a^4+1)上で全24置換、六係数cocycle、四つの根のtwist、固定行列式の平坦変形を検算する。2026-12-09単独で自己点検。全交叉・全通過成分・独立監査・新規性は未確定。
 
 ## 二後続の現行依存
 
@@ -363,7 +367,9 @@ as4はアクセス権を要する外部入力であり、非公開の係数表�
 
 2026-12-09に固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` のatlas先頭行から `research/proofs/SCALAR_QUARTER_ALL_BASES_COMPLETE.tex`、`SCALAR_QUARTER_NONEMPTY_AND_THREE_BASE_SPECTRA.tex` の帰着範囲を限定取得した。次の直接対象は `research/proofs/SCALAR_QUARTER_THREE_COMMUTATORS_COMPLETE.tex`、`thm:scalar-quarter-three-commutators-complete`。スカラー中山の原始四乗根と指定交換子次元の全graded表示に関する定理文・証明冒頭を確認した段階で、全証明・全次数AS入力の独立監査ではない。選択表示を量子部分または二平方Ore族の原始四乗根値と照合し、そのindexed像が既知成分に入ることを確認した。外部分類の全被覆の独立監査とは区別し、私有係数表は本repoへ転載しない。新しい十二成分下界の証明はこの入力に依存しない。検索が示す新しいas4先端は採用せず、取得は上記固定版を用いた。
 
-次の限定入力は同固定版の `research/proofs/SCALAR_QUARTER_TWO_COMMUTATORS_COMPLETE.tex`、`thm:scalar-quarter-two-commutators-complete`。定理文と分岐概要を読んでSegre層を選んだ。直接係数先 `research/proofs/SCALAR_QUARTER_SEGRE_COMPLETE.tex`、`thm:scalar-quarter-segre-complete` は次回取得し、既存invertible-split atlasへの同定を検証する。Segre全母数の所属は未判定である。
+次の限定入力は同固定版の `research/proofs/SCALAR_QUARTER_TWO_COMMUTATORS_COMPLETE.tex`、`thm:scalar-quarter-two-commutators-complete`。定理文と分岐概要を読んでSegre層を選んだ。直接係数先 `research/proofs/SCALAR_QUARTER_SEGRE_COMPLETE.tex`、`thm:scalar-quarter-segre-complete`（blob `1d21ec809cd01741a5e76b0d204d5cb5972482c5`）を全文取得し、全量子パラメータの三角積と追加代表の六関係に対する右twistを厳密比較した。両符号は同じindexed像へ移り、公開行列Ore三成分族のWalsh外部分をちょうど与える。外部層の被覆自体は固定定理を採用し、独立監査とはしない。非公開の係数表・証明は転載しない。再現操作と依存境界は `research/notes/graded_image_fibers.tex:prop:selected-segre-indexed-image` に記す。
+
+次の限定入力は同固定版の `research/proofs/SCALAR_QUARTER_CONIC_OUTSIDE_COMPLETE.tex`、`thm:scalar-quarter-conic-outside-complete`（blob `23cc1c4e1d24e106678b807b21a92d1781ff5b1c`）。定理と冒頭150行を確認済み。通常族の行列Oreへのtwist候補、追加Jordan類の正規一次生成元を起点に、全母数の成分所属を次に検証する。
 
 ### 採用した滑らかなSklyaninの分裂族
 
