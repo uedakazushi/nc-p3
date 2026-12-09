@@ -1,32 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1827,
+  "mathematical_version": 1828,
   "organization_revision": 6,
-  "scope": "相異なるAS成分は少なくとも十七個で、各々に周期1点がある。AZ2の二通常代表は既知十五成分の外にある二つの孤立59次元成分を与える。各新成分の全AS点は一indexed類、他成分とのAS交叉は空、全gradedファイバーは三つのk*でCY表示は一つ。CY一交換子全域の九成分被覆と32/38終端還元を保持。零交換子四単純基点の全像は七既知成分とP源CPで被覆された。CPの同定、基点衝突の正次元群、残る6終端、大域全被覆・各既知成分の全AS点・全忘却ファイバーは未完。",
+  "scope": "十七既知AS成分と各周期1点、32/38終端還元を保持。新孤立三対一二成分では全AS点・全gradedファイバーまで決定済み。CY一交換子全域は九成分、零交換子四単純基点は七既知成分とP源CPで被覆済み。さらに基点長さ2+2の全族は反転・純平方・Ore、2+1+1の全族は反転・純平方・量子・S(2,3)で全許容値と全AS境界まで被覆した。二方向Ore平行移動と可換二行列の量子変形を構成した。長さ4一点の二表示、CP同定、残る終端、大域全被覆・各成分の全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v148",
+  "source_baseline": "research/BASELINE.md v149",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_component_coverage.tex:lem:cy-normal-cubic-polystability",
-      "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
-      "sections/global_component_coverage.tex:thm:isolated-normal-line-full-graded-fibers"
+      "sections/ore_component_limits.tex:prop:commuting-matrix-quantum-closure",
+      "sections/ore_component_limits.tex:prop:two-sided-matrix-ore-contraction",
+      "sections/terminal_image_reductions.tex:thm:cy-colliding-two-two-double-simple-cover"
     ],
-    "checked": "三対一CYの原始三乗作用からの閉軌道性、二切断全接空間・軌道の標数零上下界、全半安定/AS点、中心化した三次巡回作用による二類の相異性、既知十五成分との区別、全安定群と全gradedファイバー・唯一CY表示。",
-    "limits": "単独自己点検。固定源AS証明の独立監査ではない。十七は成分数の下界で、P源CP、衝突基点正次元群、残る終端と大域全被覆は未完。"
+    "checked": "可換二行列の同時半単純化、二方向平行移動の全Ore族と全次数平坦性、二二型Cの全純平方比較・D極限、E/F全係数、二一一A/B/Pの肯定的包含と全表の尽くし。",
+    "limits": "単独自己点検。固定源の尽くし・全次数AS入力の独立監査ではない。長さ四一点型、CI22残部照合、P源CP、残る終端と大域全被覆は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned AZ2 full theorem and proof, Koszul filtration(AZ13/AZ14), Frobenius and all-degree AS input",
-      "Existing all-AS semistability, normal centralization, central-line cancellation, full-root twisted-conjugacy and Kempf-Ness criteria"
+      "Pinned TT full source proof, DT all parameter AS and DS theorem/table, existing complete CI22 inventory and finite-group source closures",
+      "Existing pure-square T=0 global component, all bisymmetric AS closure, matrix Ore and full quadratic-derivation component"
     ],
-    "retained_not_reexecuted": "全2648結果と再現資産を保持。新三結果と四単純基点被覆の更新を点検。",
+    "retained_not_reexecuted": "全2651結果と再現資産を保持。今回三結果と直接依存を検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/CY_ZERO_COMMUTATORS_FOUR_SIMPLE_ADJACENT_SHARED_ZERO_CORNER_COMPLETE.tex",
-      "blob": "8159e4d4562b421ab4a4aa403a59046fcf847f2e",
-      "scope": "Full theorem and proof, in particular all-degree Koszul filtration and Frobenius. Full external checker suite not reexecuted."
+      "path": "research/proofs/CY_ZERO_COMMUTATORS_CURVILINEAR_TWO_TWO_COMPLETE.tex",
+      "blob": "a8556940e798d10cd43c78543716ae808114b19d",
+      "scope": "Full theorem and proof, all parameter AS and C→D degeneration; other direct scopes in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -66,9 +66,24 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_cy_normal_line.py PATH",
+      "command": "python computations/verify_two_sided_ore_contraction.py",
       "result": "PASS",
-      "scope": "Both AZ2 signs, exact Q(sqrt(-3)) normal action and central6relation planes, intrinsic cubic rotation, Q(zeta9) full27spectral support; good-prime97 completeSchur196 and orbit60 ranks."
+      "scope": "Full8parameter rational field, four complete PBW ambiguities, six generic basis changes, coefficient regularity and entire e=0 specialization."
+    },
+    {
+      "command": "python computations/verify_external_pure_square_trace.py PATH",
+      "result": "PASS",
+      "scope": "TTC all256coefficients, parameter equations, all source-domain denominators and normalization units."
+    },
+    {
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH",
+      "result": "PASS",
+      "scope": "TTE,TTF,DSA,DSB full parameter relation planes and automorphisms. Chart determinants and units recorded in proof and BASELINE."
+    },
+    {
+      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
+      "result": "PASS",
+      "scope": "TTA,TTB,DSP all256identities and all cyclotomic conjugates; rank6,6,8."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -80,9 +95,9 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped global/CY/split document155pages and plan5pages. New proof pages51–53 and adjoining54 visually checked. No overfull/underfull warnings. References outside scoped inputs remain undefined; expanded full-source label/citation check passed.",
+    "scope": "Scoped Ore contraction and CY collision comparisons: 53 pages; plan: 5 pages. New proof pages 3,4,50,51 visually inspected. No overfull/underfull boxes. Expanded source labels checked; references outside wrapper remain unresolved.",
     "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-normal-scope.tex",
+      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-collision-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked."
@@ -90,15 +105,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2651,
-    "current_description": "全2648結果を保持。原始三乗による多重安定性、十七成分の下界と新二成分の全AS点、全gradedファイバーの三結果を追加。四単純基点の全被覆を更新。"
+    "result_count": 2654,
+    "current_description": "全2651結果を保持。可換行列量子包含、二方向Ore平行移動、二二・二一一全源被覆の三結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetc11cf0e67828 synchronized in hubb890c1237930 v1.188; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target6923bec5789d synchronized in hub1ea22a376587 v1.190; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

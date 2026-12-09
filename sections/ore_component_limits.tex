@@ -152,6 +152,73 @@ $e\ne0$ では $z-w$ への変更で四変数量子代数になり、$e=0$ が�
 最高核直線と成分の閉性により包含が従う。
 \end{proof}
 
+\subsection{可換行列の量子化と二方向のOre平行移動}
+\begin{proposition}[可換行列作用の量子成分包含]
+\label{prop:commuting-matrix-quantum-closure}
+$U$ を二次元、$M,N\in\GL(U)$ を可換、$q\in k^\times$ とする。
+$B=\operatorname{Sym}(U)$ 上の表示
+\[
+ x u=M(u)x,\qquad y u=N(u)y\quad(u\in U),\qquad yx=qxy
+\]
+は全て標準Koszul左右AS正則であり、そのindexed像は量子60次元成分 $\mathcal L$ に属する。
+非半単純な $M,N$ と両者がスカラーの場合も含む。
+\end{proposition}
+\begin{proof}
+$B[x;M][y;\tau]$、$\tau|_B=N,\tau(x)=qx$ という可逆Ore拡大である。
+$MN=NM$ がその整合性を与え、全次数の自由基底と標準AS性を得る。
+どちらか、例えば $M$ が非スカラーなら、その中心化環は $kI+kM$ なので $N=aI+bM$ と書ける。
+$M$ を $M_s=M+sD$ に変形し、$N_s=aI+bM_s$ とする。
+一般の $D$ を取れば、$s\ne0$ の一般点で $M_s$ は単純スペクトルを持つ。
+行列式非零の開部分に制限し、$s=0$ を保持する。
+両行列は同時対角化できるので、一般ファイバーは四生成量子多項式代数である。
+特殊点まで全次数Ore基底が自由で、最高核直線は正則に動くから、成分の閉性により所要の包含を得る。
+一方だけ非スカラーの場合も同じで、両者がスカラーなら初めから量子表示である。
+\end{proof}
+
+\begin{proposition}[二方向の平行移動による全係数Ore極限]
+\label{prop:two-sided-matrix-ore-contraction}
+任意の $\alpha,\beta,\kappa,\lambda\in k$、$F\in k[u,v]_2$ に対し、
+\[
+\begin{aligned}
+ vu&=uv,& xu&=ux-\kappa\alpha uv,& xv&=vx-\kappa\beta v^2,\\
+ yu&=uy+\lambda\alpha u^2,& yv&=vy+\lambda\beta uv,\\
+ yx&=xy-\kappa(\alpha+2\beta)vy-\lambda(2\alpha+\beta)ux+F
+\end{aligned}
+\]
+は標準Koszul左右AS正則であり、全係数域のindexed像はOre62次元成分 $\mathcal Q$ に属する。
+いずれの係数の零値も除かない。
+\end{proposition}
+\begin{proof}
+$e$ を加え、$r=1+e\alpha,s=1+e\beta$ を可逆とする。
+行列Ore族の $\sigma=\operatorname{diag}(r,s)$ と旧文字 $X,Y$ を用い、$e\ne0$ で
+\[
+ x=X+\kappa e^{-1}v,\quad y=Y+\lambda e^{-1}u,\qquad
+ f=F-\kappa\lambda e^{-2}(r^2s-s^{-1})uv
+\]
+と置く。六関係は
+\[
+\begin{aligned}
+ vu&=uv,\\
+ xu&=rux+\kappa(1-r)e^{-1}uv,&
+ xv&=svx+\kappa(1-s)e^{-1}v^2,\\
+ yu&=r^{-1}uy+\lambda(1-r^{-1})e^{-1}u^2,&
+ yv&=s^{-1}vy+\lambda(1-s^{-1})e^{-1}uv,\\
+ yx&=rsxy+\kappa(s^{-1}-rs)e^{-1}vy
+             +\lambda(1-r^2s)e^{-1}ux+F
+\end{aligned}
+\]
+となる。表示した全ての一重商は $e=0$ でも正則である。
+最初の三変数は $k[u,v]$ のOre拡大である。
+最後の自己同型は $u\mapsto r^{-1}u,v\mapsto s^{-1}v$、
+$x\mapsto rsx+\kappa(s^{-1}-rs)e^{-1}v$ で、可逆である。
+導分の整合性は $e\ne0$ の既存Ore表示で成立し、自由な三変数基底と係数環の整性から全域へ延びる。
+従って全域で $u^iv^jx^ky^\ell$ が自由基底となり、可逆Ore拡大定理から全次数のAS性を得る。
+$e=0$ を代入すると命題の式となる。
+一般点は行列Ore成分に属し、最高核直線が正則に延びるため特殊点も $\mathcal Q$ に属する。
+\path{verify_two_sided_ore_contraction.py}は全八母数の有理関数体上で六基底変換、
+全四つの三文字重なり、全係数の零点での正則性と特殊化を検査する。
+\end{proof}
+
 \subsection{行列Ore族の二つの合流極限}
 \begin{theorem}\label{thm:matrix-ore-two-contractions}
 以下の二族は、記載した全係数で標準14641型quadratic Koszul左右AS正則であり、

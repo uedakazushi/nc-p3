@@ -2666,6 +2666,95 @@ $\mathcal H^0,F^0,G^0,K,M^0,C$ は前命題で処理される。
 源の全AS境界への既証包含を保持するが、基点衝突の他源をこの一覧から自動的に被覆したとはしない。
 \end{proof}
 
+\subsection{衝突基点の二二型と二一一型の全被覆}
+\begin{theorem}[二二型と二一一型の全AS源の成分包含]
+\label{thm:cy-colliding-two-two-double-simple-cover}
+固定as4の零交換子CY・基点長さ $2+2$ の全源は
+$\mathcal B\cup\mathcal N\cup\mathcal Q$ で被覆される。
+基点長さ $2+1+1$ の全源は
+$\mathcal B\cup\mathcal N\cup\mathcal L\cup S(2,3)$ で被覆される。
+各族の全許容母数、群が増大する値、および各通常源の全標準AS境界を含む。
+これは源の全被覆であり、各点を通る全成分の列挙や全交叉条件ではない。
+\end{theorem}
+\begin{proof}[二二型の対向対称化と純平方比較]
+固定\path{CY_ZERO_COMMUTATORS_CURVILINEAR_TWO_TWO_COMPLETE.tex}の全表(TT3)を用いる。
+$\mathcal A,\mathcal B$ の最高テンソルは
+$E=\operatorname{diag}(1,1,-1,-1)$ を後半二位置へ施すと両対向交換で不変となる。
+公開\path{verify_external_opposite_symmetry.py}の全係数比較と
+定理\ref{thm:all-bisymmetric-as-closure}から反転成分 $\mathcal B$ に入る。
+記号 $\mathcal B$ の左辺は源の個別代表、右辺は対象側74次元成分を意味する。
+
+$\mathcal C_r$ は全 $r\ne0,\pm1/4$ で純平方成分 $\mathcal N$ に入る。
+通常自己同型 $H=\operatorname{diag}(1,-1,-i,i)$ による右twistの最高テンソル
+$(I,H^{-1},H^{-2},H^{-3})w$ を作り、旧文字 $(a,b,c,d)$ を新番号 $(0,3,1,2)$ に移す。
+語0123の係数 $i(16r^2-1)/8$ で規格化すると、
+定理\ref{thm:central-pbw-support-zero-pure-square-family}の公開族に全256係数で一致する。
+そのパラメータは
+\[
+ \begin{gathered}
+ (H_0,H_1,H_2,H_3)=\left(0,0,-\frac i2,-\frac{8i}{16r^2-1}\right),\quad
+ E=-\frac{i(16r^2-1)}{8r},\\
+ p=-\frac{i(4r-1)}{4r+1},\qquad q=\frac{i(4r+1)}{4r-1},\qquad T=0.
+ \end{gathered}
+\]
+$E(p+q)=2,pq+TE^2=1+T$ が成立し、
+全ての分母と規格化係数は出典の許容域で単元である。
+\path{verify_external_pure_square_trace.py}が全係数・二方程式・単元性を検査する。
+純平方族と $\mathcal N$ の既存同定、およびその積零AS境界の定理を適用する。
+$\mathcal D$ は固定源の $N(-1/(32r),1/(2r))\mathcal C_r$ の $r\to0$ 極限である。
+源で全関係係数が正則に延び、極限もASであるので、最高核直線の延長と閉性により $\mathcal D\in\mathcal N$ となる。
+\end{proof}
+\begin{proof}[二二型の残る全二族]
+$\mathcal E_t$、$t\ne0,-2$ と $\mathcal F_h$、$h\in k$ には
+通常右twist $H=\operatorname{diag}(1,1,-1,-1)$ を施す。
+命題\ref{prop:two-sided-matrix-ore-contraction}で $(u,v,x,y)=(d,b,a,c)$ とし、
+\[
+\begin{array}{c|ccccc}
+ &\alpha&\beta&\kappa&\lambda&F\\\hline
+ \mathcal E_t&-1/2&-1/t&1&-8t&(8/t-2t)uv\\
+ \mathcal F_h&-1/2&1/2&1&16&-8huv
+\end{array}
+\]
+とすれば六関係が一致する。
+\path{verify_relation_symmetrizer.py --twist PATH}で自己同型性と両包含を確認する。
+列 $(db,ad,ab,cd,cb,ca)$ の源と移動後の小行列式は $-1/64$、目標は $-1$ である。
+全域で追加除外はなく、$t=2$ と $h=0$ も含む。
+上の明示的な平坦Ore変形から全域が $\mathcal Q$ に属する。
+\end{proof}
+\begin{proof}[二一一型の残る正次元群部分]
+固定全表の非零層では、有限群側の $\mathcal L_{\pm i/4},\mathcal T_h,
+\mathcal U_u,\mathcal V_h$ は既証の通常源閉包により反転または純平方へ入る。
+残る個別代表 $\mathcal P$ は、前段と同じ $E$ による両対向対称化から $\mathcal B$ に入る。
+ここでいう $\mathcal P$ は二一一表の個別代表であり、四単純基点の未同定なP源とは異なる。
+
+第二不変層の二族は固定\path{CY_ZERO_COMMUTATORS_DOUBLE_SIMPLE_SECOND_COMPLETE.tex}の(DT1)による。
+$\mathcal A_{l,r}$、$l\ne0,\pm1/4$ では $a\mapsto a-b/(4l)$、他の文字を固定する
+通常自己同型で右twistする。
+$U=\langle a,b\rangle,x=c,y=d$ として命題\ref{prop:commuting-matrix-quantum-closure}の表示を得る。
+$J=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ と置くと
+\[
+\begin{gathered}
+ \mu=\frac{4l+1}{4l-1},\quad q=\mu^2,\\
+ M=\mu I-\frac{16l^2-32lr-3}{4l(4l-1)^2}J,\qquad
+ N=\mu^{-1}I-\frac{48l^2+32lr-1}{4l(4l+1)^2}J.
+\end{gathered}
+\]
+両者は可換かつ可逆で、全域が量子成分に入る。
+列 $(ba,ca,cb,da,db,dc)$ の比較小行列式は
+$-(4l-1)^4(4l+1)^2/64$、目標は1である。
+$r$ に追加条件はなく、いずれかの非対角係数が零になる場合も含む。
+
+$\mathcal B_r$ には $H=\operatorname{diag}(1,1,-i,i)$ を用いる。
+右twist後は $k[b,c,d][a;D]$ となり、
+\[
+ D(b)=ib^2-4cd,\qquad D(c)=(4r-i)bc,\qquad D(d)=(-4r-i)bd
+\]
+である。全六関係と三変数可換性は同じ公開行空間比較で検査する。
+系\ref{cor:all-quadratic-derivations-s23}より全 $r$ で $S(2,3)$ に属する。
+全二一一型の一覧を尽くすことは固定CI22完全分類の入力による。
+各包含は関係または最高テンソルの正則な族から得た閉成分への包含なので、各通常源の全AS境界にも延びる。
+\end{proof}
+
 \begin{corollary}[有限射影群CY全域の六通過成分への還元]
 \label{cor:cy-finite-eleven-source-cover}
 通常表示がCYで、その射影graded自己同型群が有限な全標準AS対象のindexed像は

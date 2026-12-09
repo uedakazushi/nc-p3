@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v148
+# 依存・一次文献・証明位置 — 2026-12-09 / v149
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1278,3 +1278,27 @@ AZ2二代表の相互indexed同型と既知成分所属、衝突基点の正次�
 新しい構造証明は、三対一支持と原始三乗固有値からの多重安定性、軌道閉包の周囲成分性、全半安定点＝全AS点＝一軌道、中央三次元商の巡回不変量による二類の区別である。既知十五成分とは次元・一般商・恒等安定群の表現重複度・多項式窓の存在を用いて区別した。各全gradedファイバーは全安定群と全根の捩れ共役定理から三つのk*と決定し、群の増大がないことと唯一のCY表示も証明した。既存のKempf–Ness、全AS半安定性、中心直線の同型消去、全根定理を用い、これらの原典の新たな網羅監査とはしない。
 
 十七成分は下界であり、大域全被覆は未証明である。四単純基点の全像は七既知成分とCPで覆われたが、衝突基点の正次元群、CPの既知成分との同定、六残余終端、他成分の全AS点・全ファイバーは残る。今回の新しい二成分については全AS点と全gradedファイバーを決定したが、非半安定な射影境界全体の分類を主張しない。新規性の包括確認と独立監査は未実施。
+
+## 衝突基点二二・二一一型の全域包含
+
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fのresearch/proofs/から次を確認した。全一覧と各族の全AS条件を採用し、通常同型条件をindexed条件へ転記しない。
+
+| ファイル | blob | 確認範囲 |
+|---|---|---|
+| CY_ZERO_COMMUTATORS_CURVILINEAR_TWO_TWO_COMPLETE | a8556940e798d10cd43c78543716ae808114b19d | 全文。TT1–TT3、全許容域、Koszul filtrationと全Frobenius行列式、Fの独立Ore証明、全群、C→Dの正則極限 |
+| CY_ZERO_COMMUTATORS_DOUBLE_SIMPLE_NONZERO_COMPLETE | 8e5698091e3ce9f3e6792215788faeb49ea38265 | 1–115。DS1/DS2、全族表、全AS・全群定理、個別Pの入力。Pの詳細AS証明の独立監査は未実施 |
+| CY_ZERO_COMMUTATORS_DOUBLE_SIMPLE_SECOND_COMPLETE | 609c6cb54b24018db982f45c0df088ed0db4cd18 | 1–190。全DT二族、全残余排除、許容環上のKoszul filtration、全Frobenius行列式、群作用 |
+| MODULI_CY_COLLIDING_POINTS | caa26b6199c9dca46f0e9f0c2585bbf023c90540 | 既読全文。有限群側の全通常源閉包包含を再利用 |
+| CY_ZERO_COMMUTATORS_CI22_COMPLETE | 96ee3d2a177670cafc9b8b782a3968ddfae42fb4 | 既読全文の完全分類定理と一覧。二一一型にこれ以外のAS層がないという外部入力を採用 |
+
+二二型の全関係RはTT1/TT2、二一一型はDS1/DS2の固定基底から作る。最高係数は16行6列の関係行列に対するF=RAR^tを語順辞書式に並べる。係数表を本repoに複写せず、外部JSONで入力する。
+
+TTA/TTB/DS-Pのtensorに、円分次数4、root_symbol=z、opposite_diagonal=[1,1,-1,-1]、nakayama_exponents=[0,0,0,0]を付け、verify_external_opposite_symmetry.pyへ渡す。両円分共役で全256対向対称式と階数6,6,8がPASSした。全AS性は出典定理による。
+
+TTCはsymbols=[r]、unit_polynomials=[r,4*r-1,4*r+1]、twist_diagonal=[1,-1,-I,I]、letter_permutation=[0,3,1,2]をverify_external_pure_square_trace.pyへ渡す。最高指標-1、規格化係数i(16r^2-1)/8、本文のH0,H1,H2,H3,E,p,qへの全256係数一致、E(p+q)=2、pq+TE^2=1+Tを全有理関数体で検査した。各除算は全許容域の単元であり、rの特殊値を追加除外しない。Dへの極限は固定出典末尾の明示的な基底変更を用いる。
+
+TTEとTTFはdiag(1,1,-1,-1)による通常右twistと、本文の公開二方向Ore極限を比較する。verify_relation_symmetrizer.py --twist PATHへ、列[13,3,1,11,9,8]を入れる。源・移動後の小行列式-1/64、目標-1で、t以外の分母を反転しない。t=2,h=0も含む。新しい公開verify_two_sided_ore_contraction.pyは全八母数の有理関数体で全四PBW曖昧さ・六基底変更・e=0での正則性と特殊化を再現する。全次数AS・平坦性は本文の可逆Ore表示から証明し、有限次数の一致から推測しない。
+
+DS-Aはa→a-b/(4l)の自己同型と公開の二可換行列M,N、qを比較する。列[4,8,9,12,13,14]で小行列式-(4l-1)^4(4l+1)^2/64、目標1。全分母はl,4l-1,4l+1のみ。M,Nは同じ冪零行列Jの一次式なので可換で、半単純化する実際の全次数平坦変形により量子成分へ入る。DS-Bはdiag(1,1,-I,I)で三変数可換環上の導分へ移る。列[1,2,3,9,13,14]、源i/8・移動後-1/8・目標1で、rは全域。D(b)=ib^2-4cd,D(c)=(4r-i)bc,D(d)=(-4r-i)bdを全六関係から確認した。
+
+この保存では二二・二一一全源の被覆を示した。各点を通る全成分、既知成分の全交叉、全AS対象の大域被覆は未決。長さ四一点型CF2/CF3（CY_ZERO_COMMUTATORS_CURVILINEAR_FOUR_COMPLETE、blobb03959f79a6b3a13ce6e952cdf8e4605e40137b5、1–110読取）は次の入力で、まだ成分所属の結論に用いない。外部全計算の一括再実行・独立監査・包括的新規性確認は未実施。
