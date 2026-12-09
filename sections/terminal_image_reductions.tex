@@ -1621,3 +1621,146 @@ $\overline{\mathcal B}$ または $\overline{\mathcal P}$ の逆像は閉で、
 三交換子の二閉包を全AS境界込みで接続した。
 残る十二閉包および $c\le2$ の非有限群部分、他の低位終端、全忘却ファイバーの分類は別義務である。
 \end{proof}
+
+
+\subsection{CY二交換子の二つの源閉包と全特殊値}
+\begin{theorem}[CY二交換子全域の量子・Ore成分包含]
+\label{thm:cy-two-commutator-image}
+通常CY表示で $c(A)=2$ となる全標準AS対象のindexed像は
+$\mathcal L\cup\mathcal Q$ に含まれる。
+固定as4の量子 $Q_q$ 源の通常閉包の全標準AS点は $\mathcal L$、
+Veronese $A_t(0,0,0)$ 源の通常閉包の全標準AS点はOre62次元成分 $\mathcal Q$ に入る。
+後者には特殊 $t$ の全追加係数、等方孤立型 $I$、混合階数一の $\mathrm{VM1}$ を含む。
+全点の最小周期は1である。
+\end{theorem}
+\begin{proof}[全源の縮約と多項式窓への正の接続]
+固定\path{MODULI_CY_SMALL_COMMUTATORS.tex}の
+\path{thm:moduli-cy-two-ordinary-closure}によれば、全通常像は
+量子 $Q_q$ と $A_t(0,0,0)$ の二つの既約な通常関係閉包で覆われる。
+前者の稠密族は量子多項式そのものなので $\mathcal L$ に入る。
+後者の固定\path{CY_TWO_COMMUTATORS_VERONESE_MIXED_RANKTWO.tex}の
+表示(VR)は $t(3t+1)(t-1)\ne0$ の全域でPBW・Koszul・左右ASである。
+三追加係数も全て許されるが、源閉包を認証するため、まずそれらを零とする。
+
+源順 $(a,b,c,d)$ の同時基底変更を
+$\operatorname{diag}(e,e,1,1)$ とし、各関係を最小重みで割る。
+六関係の最小重みは $(2,1,1,1,1,0)$ であり、最小項は六つの交換子である。
+それ以外の項の重み差は1または2である。
+従って全係数は $e=0$ で正則となり、特殊関係は正確に可換多項式環の六平面となる。
+$e\ne0$ では固定した元の代数の基底変更、$e=0$ では多項式環である。
+各次数の一般・特殊次元が等しいため、局所DVR上で各次数が自由となる。
+最高Koszul交叉も全点で一次元なので、その射影直線は特殊点まで正則に延びる。
+これは実際の全次数平坦AS族による\emph{軌道}収縮である。
+
+補題\ref{lem:polynomial-orbit-attractor-six}により、この全曲線のindexed像は
+多項式窓を通る六成分の和に含まれる。
+一母数源と連結基底群の積は既約なので、その飽和像閉包 $Y$ は
+六つのうち少なくとも一つに含まれる。
+ここから特定の成分への所属を判定する。
+\end{proof}
+\begin{proof}[五つの候補の排除とOre成分への肯定的な包含]
+$t=2$ を取り、最高テンソルを一係数で正規化する。
+全480本の最高交叉式からその核と $t$ 微分を回収すると、標数零で
+\[
+ \dim T_{\rm affine}(G W)=59,\qquad
+ \operatorname{rank}(O,\partial_tW)=60
+\]
+を得る。さらに素数97で、両隣接階数は6、対向階数は12、
+二隣接Schur微分の階数は190である。
+全分母と使用する小行列はこの素点で単元なので、標数零で
+\[
+                 \rho(W)\ge12,\qquad \dim T_W\widehat Z\le66
+\]
+となる。後者を局所次元の等号とみなさない。
+これらは\path{computations/verify_external_relation_families.py}へ固定(VR)から
+外部生成した入力を与えて再現する。非公開係数表や最高テンソルを本repoへ転記しない。
+
+中央 $\mathcal P$ のアフィン次元は68なので、接次元上界66によりこの点を通らない。
+純平方 $\mathcal N$ の全閉包は対向階数8以下なので除かれる。
+量子 $\mathcal L$ と導分 $S(2,3)$ の一般アフィン軌道次元は共に58であり、
+軌道次元の下半連続性から全点で58以下である。従って軌道次元59のこの点を含まない。
+これで残る候補は $\mathcal Q$ と例外 $E(3)$ だけとなる。
+
+例外成分も除くため、一母数族の全群を用いる。
+固定\path{prop:cy-veronese-mixed-ranktwo-all-aut}により、一般 $t$ の
+次数付き自己同型群は次元3である。共通スカラーを除く次元2の群が
+四位置射影安定化群に入るので、この族のアフィン軌道次元は59以下である。
+基底変更で飽和した構成可能像でも同じ上界を持つ。
+一方、上の微分階数60から $\dim Y\ge59$（射影次元）である。
+$Y\subset E(3)$ なら $\dim E(3)=59$ より $Y=E(3)$ となり、
+構成可能な稠密像はその非空開部分を含む。
+しかし $E(3)$ の稠密開軌道はアフィン次元60であり、上界59と矛盾する。
+従って $Y\not\subset E(3)$ である。
+有限六成分の全被覆、$Y$ の既約性、五候補の排除を合わせると
+\emph{肯定的に} $Y\subset\overline{\mathcal Q}$ を得る。
+量子極限への所属だけ、または接次元だけから $\mathcal Q$ を認定しているのではない。
+\end{proof}
+\begin{proof}[全AS境界への延長]
+固定源の全閉包定理は、特殊値 $t=3,-1$ の残存係数の任意値、
+$t=1/3$、等方型 $I$、$\mathrm{VM1}$ も同じVeronese源閉包へ含める。
+最高交叉直線が正則となる開部分は、その閉包の全標準AS点を含む。
+系\ref{cor:cy-two-source-closures-image}の証明と同じ閉逆像の議論を
+$\overline{\mathcal Q}$ に適用すると、全AS境界に包含が延びる。
+量子源閉包にも $\overline{\mathcal L}$ を用いて同じ議論が適用できる。
+従って源の全二交換子被覆から所要の全域包含が従う。
+特定の一般点だけの分類や、通常の源二成分がtargetでも二成分となるとの推測ではない。
+全忘却ファイバーや、この二成分の全AS点の同型分類は別に残る。
+\end{proof}
+
+\begin{corollary}[CYの二本以上の交換子を持つ全域]
+\label{cor:cy-at-least-two-five-component-cover}
+通常CY表示で $c(A)\ge2$ となる全標準AS対象のindexed像は
+\[
+               \mathcal L\cup\mathcal Q\cup\mathcal P\cup S(2,3)\cup\mathcal B
+\]
+に含まれる。CY終端の残る部分は $c=0,1$ であり、全終端還元数は32/38のままである。
+\end{corollary}
+\begin{proof}
+前定理と定理\ref{thm:cy-at-least-three-component-cover}を合わせる。
+$c(A)$ は選んだ通常表示で測っており、indexed不変量だとは仮定しない。
+\end{proof}
+
+
+\subsection{CY一交換子の共有平方二源の全AS像}
+\begin{theorem}[共有平方の二つの通常源成分の合流]
+\label{thm:cy-shared-square-reversible-image}
+固定as4のCY一交換子の二つの通常関係成分
+$Z_{\mathrm{sq},+},Z_{\mathrm{sq},-}$ の全標準AS点のindexed像は、
+同じ反転74次元成分 $\mathcal B$ に含まれる。
+源の全二母数、特殊自己同型群、共有階数二平方射影への境界、
+およびこれらの源閉包の他のAS境界を含む。
+通常の二成分を二つのindexed成分と数えることはできない。
+これは二つの像集合そのものの一致や全忘却ファイバーの決定を主張しない。
+\end{theorem}
+\begin{proof}
+固定\path{MODULI_CY_SMALL_COMMUTATORS.tex}の
+\path{thm:moduli-cy-shared-square}の二つの既約源を用いる。
+直接の全母数AS入力は固定
+\path{CY_ONE_COMMUTATOR_SHARED_RANKTHREE_SQUARE_COMPLETE.tex}の(SRQ1)--(SRQ5)であり、
+$h=\pm i/4$、$\ell=m=0$、$\kappa^2\ne1$、$z$ は任意である。
+全次数十分性は同出典の共有平方融合積の証明による。
+二因子への埋込みと左右の自由基底、二つの独立性の行列式
+$4(1-\kappa^2)$、$1-\kappa^2$ を用いるため、
+$\kappa=0$、$\kappa^2=-1$、$z=0$ も含む。
+
+各符号で $(\kappa,z)=(3,5)$ を選ぶ。
+全480本の最高交叉式を $\mathbb Q(i)$ 上で解くと核は一次元である。
+素数97で $i=22,75$ の両素点において、両隣接階数は6、対向階数は8、
+アフィン軌道階数は61、二隣接Schur微分階数は181である。
+全分母と階数六の小行列が単元であるため、標数零のアフィン接次元は75以下となる。
+さらに第一辺の全十五四次小行列式を射影四層で調べると、
+各層のGroebner基底の次数列は順に $(1,3,1),(3,4),(2)$、最後は一点となる。
+従って両素点で点対応の台は有限である。
+\path{computations/verify_external_finite_window.py}がこの全検査を行う。
+ここでは被約性や点の個数は推定しない。
+
+射影的な点スキームのファイバー次元の上半連続性により、標数零でも有限である。
+元の表示は通常gradedであり、AS点対応の両射影の一点性から四辺全てが有限となる。
+命題\ref{prop:finite-window-forces-reversible}が適用でき、この点は
+$\mathcal B$ の滑らかな点で、通過する成分は一つに限られる。
+各源の四位置飽和像閉包は既約でこの点を通るので、その全体が
+$\overline{\mathcal B}$ に含まれる。
+最高核直線の正則射を使う系\ref{cor:cy-two-source-closures-image}の議論により、
+源閉包の全標準AS境界にも包含が延びる。
+全域の被覆はこの既約性と閉性から得るのであり、有限標本で全母数のAS性を推定していない。
+\end{proof}

@@ -1,34 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-09",
-  "mathematical_version": 1816,
+  "mathematical_version": 1817,
   "organization_revision": 6,
-  "scope": "十五AS成分と32/38終端の還元を保持。スカラー四分の一二終端は全域処理済み。CY型のc>=3全対象を反転74・中央67・多項式導分63へ含め、非等方CY源Zcy3と中央源Zceの全AS境界もそれぞれ反転74・中央67へ接続した。混合反巡回テンソルの置換恒等式で全退化層を一括処理し、源の成分数をtargetへ移さない。残る六終端は二平面Xと共役を残す一終端、位数二四終端、CY一終端。CYのc<=2、有限群側の残る十二源閉包、全indexed大域被覆・全AS点分類・全忘却ファイバーは未完。",
+  "scope": "十五AS成分と32/38終端の還元を保持。CYのc>=2全対象を量子60・Ore62・中央67・導分63・反転74へ被覆した。二交換子Veroneseの全AS閉包はOre62、量子源は量子60である。一交換子の共有平方二源Zsq±の全AS境界も反転74へ合流させ、有限射影群CYの十四源のうち四源を接続済み。残るCYはc=0,1、有限群側の十源閉包とその外の正次元群部分である。六低位終端・全indexed大域被覆・各成分全AS点分類・全忘却ファイバーは未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "9983fa61f20988e8324078838e287b437d0fdf67",
+  "source_baseline": "b106c4cf0e9c311a5ce034018c58a769ff1539ff",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:lem:cy-mixed-bisymmetric",
-      "sections/terminal_image_reductions.tex:thm:cy-at-least-three-component-cover",
-      "sections/terminal_image_reductions.tex:cor:cy-two-source-closures-image"
+      "sections/polynomial_window_poisson_components.tex:lem:polynomial-orbit-attractor-six",
+      "sections/terminal_image_reductions.tex:thm:cy-two-commutator-image",
+      "sections/terminal_image_reductions.tex:cor:cy-at-least-two-five-component-cover",
+      "sections/terminal_image_reductions.tex:thm:cy-shared-square-reversible-image"
     ],
-    "checked": "普遍置換恒等式、c>=3の全五外積型と大交換子層、既存全母数包含の仮定、二つの源閉包の全AS点を含む最高核定階数開。",
-    "limits": "単独自己点検。固定源全分類の独立再監査・残る低位像・大域全被覆・全ファイバーは未完。"
+    "checked": "連結群による全成分保存、可換窓の全六成分、Veronese平坦軌道収縮、五候補の排除、E3の開軌道と微分下界、共有平方の有限点認証、最高核正則射での全AS境界延長。",
+    "limits": "単独自己点検。固定源全分類の独立再監査・残るc0/1・他低位像・全indexed大域被覆・全ファイバーは未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned CY_VERONESE_EXCLUSION, CY_THREE_COMMUTATORS_REDUCTION, CY_FOUR_COMMUTATORS, SCALAR_LARGE_COMMUTATORS full structural source statements/proofs",
-      "Pinned central ordinary closure and fixed moduli1791–1962,2862–2908,3023–3048 selected closure/potential inputs",
-      "Retained all-bisymmetric AS closure, central-potential and all-quadratic-derivation component theorems",
-      "Universal rational anti-cyclic tensor space and slot permutation identities"
+      "Pinned full CY Veronese mixed-ranktwo source and moduli two-closure theorem",
+      "Retained complete six global components through the polynomial window, generic orbit dimensions and full pure-square rank upper8",
+      "Pinned shared-square full parameter theorem and AS amalgam proof; full480 QQ(i) top reconstructed at both conjugate points",
+      "Existing finite-point/tangent-upper75 reversible-component recognition"
     ],
-    "retained_not_reexecuted": "全2613結果を保持。今回の三命題と直接依存のみを点検し、既存巨大計算を再実行していない。",
+    "retained_not_reexecuted": "全2616結果を保持。新四結果と直接依存だけを確認し、既存巨大計算を再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/CY_THREE_COMMUTATORS_REDUCTION.tex",
-      "blob": "17e6df7f4eab519ca805b3b3399f1ed122d7935d",
-      "scope": "Full structural reduction and alpha/beta recognition; the normal-form counts are not transferred to indexed components."
+      "path": "research/proofs/CY_TWO_COMMUTATORS_VERONESE_MIXED_RANKTWO.tex",
+      "blob": "8ca7ebbdea10290adba4704199f1cbe075ce4b34",
+      "scope": "Full source, all exceptional parameters, PBW/AS proof and complete groups."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -68,23 +69,28 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_cy_mixed_reversal.py",
+      "command": "python computations/verify_external_relation_families.py --input PATH",
       "result": "PASS",
-      "scope": "FullQ anti-cyclic66, mixed45, both-opposite-symmetric45, noSS46, KKprojectionvolume1. No private tables."
+      "scope": "Fixed VR r0=0 input t=2 overQ inside exactQ(i,sqrt2): full480 kernel1, orbit59, orbit-plus-t60. Entire rational curve weights[1,1,0,0], roworders[2,1,1,1,1,0], constant commutator limit and excesses0/1/2. Mod97: adjacent6/6, opposite12, tangentupper66. The chosen pivot chart is local at2; no exclusion of t=-1 or1/3 from the all-AS closure theorem."
+    },
+    {
+      "command": "python computations/verify_external_finite_window.py --input PATH",
+      "result": "PASS",
+      "scope": "SRQ1 kappa3,z5,h=+/-i/4; exact full480 QQ(i) kernel1 independently reconstructed, both reductionsi22/75 agree. Mod97 adjacent6/6, opposite8, orbit61, tangentupper75. All four projective strata finite with degree lists(1,3,1),(3,4),(2),point; no reducedness/count inference."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Structure only; bounded startup30788bytes, all paths/expanded labels/registry links and whitespace checks."
+      "scope": "Structure only."
     }
   ],
   "tex": {
-    "result": "PASS_SCOPED",
+    "result": "PASS_WITH_SCOPED_EXTERNAL_REFERENCE_LIMIT",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Terminal-image wrapper24pages, newsectionpages22–24 visually reviewed; plan5pages, changedpage4 visually reviewed. No overfull/underfull boxes; references outside wrapper unresolved as declared.",
+    "scope": "Combined polynomial-window and terminal-image wrapper30 pages; changed pages5,28–30 visually reviewed. Current plan5 pages. No overfull or underfull boxes in combined wrapper.",
     "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/terminal-image-scope.tex",
+      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/cy-low-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=../build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked."
@@ -92,15 +98,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2616,
-    "current_description": "全2613結果を保持。普遍対称性、CYc>=3全像、二源の全AS境界の三結果を追加。終端32/38と十五既知成分の数を変更しない。"
+    "result_count": 2620,
+    "current_description": "全2616結果を保持。軌道流入六成分、CYc2全像、CYc>=2被覆、共有平方二源全AS像の四結果を追加。十五成分と32/38終端の数を維持。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target9983fa61 synchronized in shared hub8f0ad27a47534fc7873be89cf8b567b1167976de v1.173; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous targetb106c4cf synchronized in shared hub041de89e0bfde83fe5345ba2d8c192ae26a5faa2 v1.175; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

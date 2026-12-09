@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v137
+# 依存・一次文献・証明位置 — 2026-12-09 / v138
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1103,4 +1103,18 @@ verify_external_torus_reduction.pyにはunit_polynomialsを追加した。既定
 
 c>=3全像はB74・P67・S23に入り、非等方Zcy3と中央Zceの全AS境界もそれぞれB74・P67へ延びる。後者は特殊点のAS商仮定を追加しない。二つの十四源閉包を処理したのであり、全CY・全indexed成分・全ファイバーを完成したものではない。
 
-次のc2入力MODULI_CY_SMALL_COMMUTATORS.tex（blob6d1ae5612221602c3feafa013f6f1d246d968acd）は全文、CY_TWO_COMMUTATORS_VERONESE_MIXED_RANKTWO.tex（blob8ca7ebbdea10290adba4704199f1cbe075ce4b34）は1–150行を読んだ。前者のthm:moduli-cy-two-ordinary-closureが全c2像を量子Q_qとVeronese A_t(0,0,0)の二通常閉包へ含める。VRはt(3t+1)(t-1)!=0、r全域がPBWで、一般r=0と全特別係数・等方I・VM1を同じ閉包へ結ぶ。これらのtarget所属は次手であり、未証明として保持する。量子側はLへの閉包延長、Veronese側は一般像の認証を先に行う。a,b共通拡大の可換極限だけから特定のPym成分へ入るとは推定しない。c0入口MODULI_CY_COLLIDING_POINTS.texは検索で発見済みだが未取得。Pym六成分の近傍定理を全CY被覆へ拡大しない。
+## CY二交換子全域の量子・Ore成分と共有平方二源
+
+固定MODULI_CY_SMALL_COMMUTATORS.tex（blob6d1ae5612221602c3feafa013f6f1d246d968acd）は全文、CY_TWO_COMMUTATORS_VERONESE_MIXED_RANKTWO.tex（blob8ca7ebbdea10290adba4704199f1cbe075ce4b34）も今回151–264行を加えて全文確認した。全c2通常像が量子Q_qとVeroneseの二閉包に入り、VR全t(3t+1)(t-1)!=0と全rがPBW・ASであること、全特殊群と追加係数・I・VM1の包含を採用する。
+
+新しい軌道流入補題は、連結四位置群が各成分を保つことと、多項式窓を通る全六成分の決定を組み合わせる。固定対象の軌道閉包が多項式窓を含むなら、その対象を通る全成分も多項式窓を含む。一般対象の同型類が動く任意の変形から同じ結論を出してはいけない。
+
+再現入力は固定VRでr=(0,0,0)、parameters=[t]、point={t:2}の六行16列、contraction_weights=[1,1,0,0]、modular_prime=97をverify_external_relation_families.pyへ渡す。元係数表・テンソルは本repoへ保存しない。全480核を点で解き、同じ255階数チャートでt微分を解く。係数はQ(t)、計算器は既定Q(i,sqrt2)で厳密に処理する。軌道59・軌道+微分60、97上隣接6/6・対向12・接上界66がPASS。初期六行は全母数で一定の交換子、最小重み(2,1,1,1,1,0)、補正重み差0/1/2。一点のpivot determinantは(t+1)(3t-1)(3t+1)^2/[32t^3(t-1)^3]であり、これはt=2での微分計算だけのチャートである。t=-1,1/3を全像から除外しない。
+
+中央Pは接上界、純平方Nは対向階数、量子Lと導分S23は一般軌道上界58で除く。E3は射影次元59・開アフィン軌道60だが、Veronese源は一般gradedAut次元3から全飽和像の一般アフィン軌道が59以下である。飽和像の微分下界60と合わせE3包含を除く。全六成分被覆と既約性により肯定的にQ62へ入れ、その後全AS境界へ最高核直線の正則射で延長する。量子源には同じ延長でL60。これでCYc>=2を五既知成分で被覆した。
+
+共有平方二源の直接出典CY_ONE_COMMUTATOR_SHARED_RANKTHREE_SQUARE_COMPLETE.tex（blob1030aca9f10181aa6090fb9af3998a670393dde6）は1–100、143–164行を確認。SRQ1–5の全母数と特殊群、AS性の二つの独立性因子1-kappa²を採用。固定papers/sections/spectra-opening.tex（blobf804fd1f1f3f1f15dc4cf8e363fca9adb28f3e27）1–176行を読み、rank-two-amalgamとshared-square-amalgamの全次数証明・左右自由基底・埋込みの条件を確認した。新しいtarget包含はその外部AS性と有限窓の滑らか認証を組み合わせる。
+
+SRQ1へkappa=3,z=5,h=±i/4,ell=m=0を入れ、Q(i)上の全480最高交叉核から最高テンソルを再構成する。核1、i=22/75 modulo97で両方の隣接6/6・対向8・軌道61・Schur階数181（接上界75）を得る。verify_external_finite_window.pyへprime97と256剰余係数を外部入力すると、射影四層は基底次数(1,3,1),(3,4),(2),一点で全て有限。有限台と接上界75から既存命題が一意の滑らかなB74点を認証し、二源の全AS境界も同じBへ入る。非被約性・点数を推測しない。二つのsource成分を二つのtarget成分として数えず、全forgetful fiberは未決定のまま維持する。
+
+次のZfd入力は固定code/verify_moduli_cy_full_cross_component.py（blob78645e5f7cff04342c9a4cf074c93a66c34a1ac4）1–115行。coefficients(p,m,z,v)と点(2,1,2,3)、全FRE因子の生成を確認した。直接構成鎖code/verify_cy_one_commutator_double_split_cross_triple_reduction.py（blobce8cb506f474608fa39c84396de868bd6428ff0d、全文50行）、external_both.py（blob87d527f282c8a3ff1501c83bea75394da5680b7f、全文）、segre_two_squares_external.py（blob91c8f23ac6402e67ce82c4efc2d0a87d85364117、1–100行）、rankfour_projections.py（blob883a4559c74bbf4693bc65e2580aa239eda79aa1、全文）を取得した。後三者の共通prefixはverify_cy_one_commutator_である。A,C,J,B,U,Kの構成を確認済み、次はFDC3の全AS入力を確認する。FDC3全AS証明も必要範囲を確認してからtarget認証に進む。h=0共有平方の18次元源は既にZfd内なので独立に再分類しない。有限群十四CY源のうち四源を処理済みで、残る十源と正次元群c0/1が次手。c0入口MODULI_CY_COLLIDING_POINTS.texは発見済み・未取得。Pym六成分の近傍定理を全CY被覆と仮定しない。

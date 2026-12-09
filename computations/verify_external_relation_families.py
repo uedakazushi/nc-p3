@@ -8,6 +8,10 @@ invertible 4x4 matrices. Optional `target_relations` and `target_basis`
 verify a graded coordinate comparison after descent. `cyclic_diagonal`
 certifies the new top tensor's twisted rotation. All-degree AS is an
 external hypothesis and is never inferred from these finite calculations.
+Optional `contraction_weights` checks that simultaneous diagonal scaling
+of the generators has the constant commutator six-plane as its limit.
+In family mode, `modular_prime` additionally checks linear tensor ranks
+when the normalized top at the base point has rational coefficients.
 """
 import argparse
 from itertools import product
@@ -49,6 +53,35 @@ def orbit_matrix(top):
 def same_rows(first,second):
     a,b=mat(first.tolist()),mat(second.tolist())
     assert len(piv(a))==len(piv(b))==len(piv(a.vstack(b)))==6
+
+
+def polynomial_contraction(data):
+    parameters=[sp.Symbol(v) for v in data.get('parameters',[])]
+    relations=exact_matrix(data['relations'],parameters)
+    assert relations.shape==(6,16)
+    weights=data['contraction_weights']
+    assert len(weights)==4 and all(isinstance(n,int) for n in weights)
+    pair_weights=[weights[a]+weights[b] for a,b in product(range(4),repeat=2)]
+    initial=sp.zeros(6,16);orders=[];excess=set()
+    for j in range(6):
+        support=[h for h in range(16) if sp.cancel(relations[j,h])!=0]
+        assert support
+        order=min(pair_weights[h] for h in support);orders.append(order)
+        for h in support:
+            excess.add(pair_weights[h]-order)
+            if pair_weights[h]==order:initial[j,h]=sp.cancel(relations[j,h])
+    # A fixed full-rank limit proves the statement at every parameter where
+    # the supplied coefficients are defined, including all their zero loci.
+    assert all(not value.free_symbols for value in initial)
+    commutators=sp.zeros(6,16);row=0
+    for a in range(4):
+        for b in range(a+1,4):
+            commutators[row,4*a+b]=1;commutators[row,4*b+a]=-1;row+=1
+    same_rows(initial,commutators)
+    return {'weights':weights,'row_orders':orders,
+            'nonnegative_weight_excesses':sorted(excess),
+            'constant_limit':'the commutator six-plane',
+            'scope':'All parameters where input coefficients are defined; all-degree AS/flatness supplied separately.'}
 
 
 def alternating(data):
@@ -105,11 +138,20 @@ def family_tangent(data):
         assert (equations*derivative-right).is_zero_matrix
         derivatives.append(derivative)
     orbit=orbit_matrix(top)
-    return {'mode':'family_tangent','relation_pivot_columns':columns,
+    result={'mode':'family_tangent','relation_pivot_columns':columns,
             'relation_pivot_determinant':str(determinant),'top_kernel_dimension':1,
             'affine_orbit_dimension':len(piv(orbit)),
             'affine_orbit_plus_parameter_differential_rank':len(piv(orbit.hstack(*derivatives))),
             'parameter_count':len(parameters)}
+    if 'modular_prime' in data:
+        from verify_external_finite_window import linear_certificate
+        prime=data['modular_prime'];assert sp.isprime(prime) and prime>3
+        rational=[sp.cancel(K.to_sympy(row[0])) for row in top.to_list()]
+        assert all(value.is_Rational for value in rational)
+        residues=[int(sp.numer(value))*pow(int(sp.denom(value)),-1,prime)%prime
+                  for value in rational]
+        result['modular_linear_ranks']=linear_certificate({'prime':prime,'tensor':residues})
+    return result
 
 
 if __name__=='__main__':
@@ -117,4 +159,6 @@ if __name__=='__main__':
     parser.add_argument('--input',required=True)
     args=parser.parse_args();data=json.loads(Path(args.input).read_text())
     result=family_tangent(data) if 'parameters' in data else alternating(data)
+    if 'contraction_weights' in data:
+        result['polynomial_contraction']=polynomial_contraction(data)
     print(json.dumps({'status':'PASS','coefficient_field':'Q(i,sqrt(2))',**result},indent=2))
