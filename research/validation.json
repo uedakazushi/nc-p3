@@ -1,25 +1,25 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1866,
+  "mathematical_version": 1867,
   "organization_revision": 6,
-  "scope": "有限・片側対称・反対階数10の全AS窓をWalsh Wに含めた。楕円八次曲線による既存の既約復元と、既知W点の周囲正則性を用いる。単重み曲面の(2,1)はその層に属し全接次元76なのでT0123=Wと確定。全許容母数と正次元点対応の境界を含む。共通周期1点の全二枝はWとBであり、既知相異成分数は十七のまま。有限非安定窓の全通過成分、安定補集合、全indexed分類は未完。",
+  "scope": "T0123=Walshの同定を保持。単重み曲面の全許容母数で接次元76、唯一の例外(1/2,1)で77と証明し、全周囲成分は通常W一つ、例外でW/Bの二つと決定した。中央二重曲線は有限な全母数で接次元75・唯一成分B。従って閉極限も有限な全非安定窓はW/Bで被覆され、全通過成分もこの二つに限る。非有限な閉極限への流入、安定補集合、全indexed分類は残る。中央二重alpha=-1は非有限で接次元78、全成分未決。相異なる既知成分数は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_quartic_grassmann_windows.tex:cor:finite-rank-ten-as-in-walsh",
-      "sections/simple_weight_finite_windows.tex:thm:simple-weight-surface-in-walsh"
+      "sections/finite_torus_slices.tex:thm:finite-torus-all-component-germs",
+      "sections/finite_torus_slices.tex:cor:finite-closed-limit-component-cover"
     ],
-    "checked": "既約楕円八次パラメータと枠束、既知点rの一意なW成分、Walsh表示の移動不変性を接合。(2,1)のQ上の全係数対称化、階数10、判別式17、全256接変分を検算。局所次元と接次元の一致、既約像の包含を用いる。",
-    "limits": "単独自己点検。有限非安定の全通過成分、全indexed被覆、既存全依存の再監査、独立監査は未完。"
+    "checked": "全母数の接階数と単元規約、重み反転、特殊点の直接検算、周囲局所次元との一致を確認。有限トーラス分類から全閉点の通過成分へ移り、G不変成分は軌道閉包を含むことにより有限閉極限を持つ全非安定窓を被覆。閉極限が非有限となる場合を明示的に分離。",
+    "limits": "単独自己点検。非有限閉極限への全流入、安定補集合、全indexed被覆、既存全依存の再監査、独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing public elliptic-octic reconstruction and irreducibility, rank10 nonbundle boundary exclusion, unique component at r, Walsh presentation shift, and simple-weight PBW chart. No new external input."
+      "Public monomial/simple-weight and double-middle exact normal forms, existing PBW AS, finite torus profile classification, component W/B dimensions and exact crossing germ, finite-window semistability theorem. No new external source."
     ],
-    "retained_not_reexecuted": "全2732結果と再現資産を保持。新しい全階数十所属系と単重み曲面成分の同定を追加。",
+    "retained_not_reexecuted": "全2734結果と再現資産を保持。全トーラス母数の周囲成分と有限閉極限を持つ非安定被覆を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -64,44 +64,44 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_simple_weight_curve_all_tangents.py",
+      "command": "python computations/verify_finite_torus_all_tangents.py",
       "result": "PASS",
-      "scope": "Existing all-parameter curve/center checks plus exact Q (2,1) symmetry, rank10, finite discriminant17, all200 Schur rows and256 variables, affine tangent76."
+      "scope": "Full200 Schur rows and256 variables; Q(b,c) minors and all-coefficient unit reversal, Q(a) all-parameter minors, exceptional points over Q."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Current paths, expanded TeX labels, JSON references and entry structure."
+      "scope": "Paths, references, version/count consistency, bounded entry structure."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/simple-weight-walsh-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/finite-torus-germs-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "New statements, elliptic-octic reconstruction, simple-weight theorem and crossing."
+      "scope": "Full new statements/proofs with torus slice and simple-weight component inputs."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "pages": {
-      "scoped_wrapper": 7,
+      "scoped_wrapper": 8,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "範囲組版の新しい系と定理・証明を含む2,3,5,6頁を画像表示して確認。",
-    "limitations": "References outside scoped wrapper remain unresolved; expanded manuscript labels pass. Full manuscript rebuild and independent all-proof audit not rerun. Generated assets untracked."
+    "visual_review": "新しい全母数定理と全証明、流入系を含む範囲組版6–7頁を画像表示して確認。",
+    "limitations": "External references outside scoped wrapper unresolved; expanded manuscript labels pass. Whole-manuscript build, all previous computations and independent proof audit not rerun. Generated assets untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2734,
-    "current_description": "全2732結果と証明・再現資産を保持し二件追加。"
+    "result_count": 2736,
+    "current_description": "全2734結果と証明・再現資産を保持し二件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target2263d075855a synchronized in hubfe840619a950 v1.240; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target82294fbeab7d synchronized in hub32db6f4405ac v1.241; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
