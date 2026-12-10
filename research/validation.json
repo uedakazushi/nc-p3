@@ -1,26 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1850,
+  "mathematical_version": 1851,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像と負型の既処理域、二対二符号のOC1反射以外を被覆または低位像閉包へ還元。三重負四次の第一〜第四はC65、第五と正PH1八点はB。正三成分C+/C-/Nの全AS閉包と両符号の全三次境界もC65。残る三重符号はFH1の例外一係数行と追加剛性二軌道等。C5bal/CP同定、OC1反射、位数4X、全indexed大域被覆・全点分類は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点を保持し、終端像還元は34/38。三重符号二終端の全像をM∪C65∪Bで被覆し、全FH1例外・三次・四次・単冪持上げを含めた。正負追加剛性表示は同じC65の滑らかなindexed類。残る四終端の障害はCYのCP同定、スカラー負型のC5bal同定、二対二符号のOC1反射、位数四のXと共役。全indexed大域成分被覆・全点分類・全周期・全交叉は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v171",
+  "source_baseline": "research/BASELINE.md v172",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:positive-triple-three-sixty-five-image"
+      "sections/terminal_image_reductions.tex:lem:triple-filtered-exceptional-images",
+      "sections/terminal_image_reductions.tex:thm:triple-signed-full-image"
     ],
-    "checked": "Nの既存滑らかな零補正点、C_h両零点の自己同型twist・負CH行への厳密比較・既知C65所属、良97接上界66と下界66、一意性と源既約性による全AS境界への延長。三次全分岐の被覆とFH1未処理行を分離。",
-    "limits": "単独自己点検。固定AS・源既約性・通常境界包含は採用入力。全AS点同型、FH1残余、全indexed被覆は未完。"
+    "checked": "FH1全八例外行と補正なし全域の漏れのない分割、非零指標軌道と全AS零境界、二剛性表示の全480・32支持・全256明示同型・19Smith零行、正のC65所属と接上界による滑らかさ、全三重符号二終端の被覆。",
+    "limits": "単独自己点検。固定全次数AS・全源被覆・単冪終端還元は採用入力。全indexed被覆と各成分全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned DIRECT333/334/335 and positive-source irreducibility",
-      "Smooth C65 zero-correction class and its positive CN graded presentation",
-      "Full negative Q1/Q4 images and fixed five-boundary inclusions"
+      "Pinned DIRECT333–338 and existing ordinary unipotent terminal reduction",
+      "All-AS Q1/Q2/Q4, positive C+/C-/N, Q5 and PH1 images",
+      "Full BA1 Bell comparison"
     ],
-    "retained_not_reexecuted": "全2709結果を保持。一統合結果を追加。直接依存だけを選択検証。",
+    "retained_not_reexecuted": "全2710結果を保持。二結果を追加。旧二要約の古い残余数を現行の全終端定理へ参照化した。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,14 +66,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist EXTERNAL_CH_ANCHOR.json",
+      "command": "python computations/verify_external_bell_monomial.py --input EXTERNAL_ISOLATED_PAIR.json",
       "result": "PASS",
-      "scope": "Both h=±1; Q(zeta8), source automorphism, common basis and both target inclusions. All three charts use columns1,2,3,5,6,7."
+      "scope": "Two full480 kernels, all256 explicit monomial identities, Smith rank13 and all19 zero-row identities over Q(i,sqrt2). Old Bell mode also passes24-support regression."
     },
     {
-      "command": "python computations/verify_external_finite_window.py --input EXTERNAL_CH_ANCHOR_97.json --ranks-only",
+      "command": "python computations/verify_relation_symmetrizer.py --twist EXTERNAL_FH_COMPARISON.json",
       "result": "PASS",
-      "scope": "Both exact full480 tops, good97 adjacent6,6, opposite lower10, tangent upper66, orbit lower60. No point-finiteness or all-degree AS inference."
+      "scope": "Positive h=i to h=-1; positive h=i to all four negative eighth roots; negative h=1 rigid point to h=-1. AS-family torus normalization and closure cover all correction values."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -84,7 +85,7 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Terminal/Ore/half-period scoped wrapper86 pages; plan5 pages. New theorem pages45–46 visually checked; no overfull/underfull boxes. Scope-external references remain unresolved as documented.",
+    "scope": "Terminal/Ore/half-period scoped wrapper87 pages; plan5 pages. New results pages46–48 visually checked; no overfull/underfull boxes. Scope-external references remain unresolved as documented.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -94,15 +95,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2710,
-    "current_description": "全2709結果を保持。正三源・両符号全三次境界のC65像を一統合結果として追加。"
+    "result_count": 2712,
+    "current_description": "全2710結果を保持。FH1全例外と三重符号二終端の全像被覆を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target9f94eb3477b3 synchronized in hub00094558a4f2 v1.217; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target1b2ca219a2c6 synchronized in hub602e0ea251e4 v1.220; full readback equality verified after preserving concurrent hub updates. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

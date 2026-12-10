@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Verify an all-parameter Bell comparison from external six relation rows.
+"""Verify an all-parameter monomial comparison from external relation rows.
 
-Input: relations, symbols, unit_parameters, bell_parameter, permutations.
-The source is assumed standard AS over its entire allowed parameter locus.
+Input: relations, symbols, unit_parameters, permutations. Supply either
+bell_parameter or target_relations. The latter rebuilds both highest lines
+from all480 equations before comparing them; no target coefficients are
+stored in this file.
+Optional diagonal_base, diagonal_exponents (four rows of four integers),
+and tensor_scalar additionally check explicit monomial basis matrices.
+The source and any external target are assumed standard AS over their
+entire allowed parameter loci.
 Its top tensor is rebuilt from all480 intersection equations. A Smith
 normal form solves the diagonal-torus comparison after the supplied four
 permutations. Every denominator and nonzero coefficient must be a Laurent
@@ -54,35 +60,44 @@ def certificate(path):
     def domain(matrix):
         return DM.from_Matrix(matrix).convert_to(field)
 
-    relations = sp.Matrix([[parse(x) for x in row] for row in data['relations']])
-    assert relations.shape == (6, 16)
-    pivots = list(domain(relations).rref()[1])
-    assert len(pivots) == 6
-    unit(relations[:, pivots].det())
-    for x in relations:
-        unit(sp.fraction(sp.cancel(x))[1])
-    annihilator = domain(relations).nullspace().transpose().to_Matrix()
-    assert annihilator.shape == (16, 10)
-    equations = []
-    for position in range(3):
-        outside = [j for j in range(4) if j not in (position, position+1)]
-        for pair in product(range(4), repeat=2):
-            for column in range(10):
-                equations.append([
-                    annihilator[4*q[position]+q[position+1], column]
-                    if tuple(q[j] for j in outside) == pair else 0 for q in WORDS
-                ])
-    E = domain(sp.Matrix(equations))
-    W = E.nullspace().transpose().to_Matrix()
-    assert W.shape == (256, 1)
-    W = (W/next(x for x in W if x != 0)).applyfunc(sp.cancel)
-    assert (E*domain(W)).is_zero_matrix
-    source = {q: x for q, x in zip(WORDS, W) if x != 0}
-    for x in source.values():
-        unit(x)
-    parameter = parse(data['bell_parameter'])
-    unit(parameter)
-    target = line_tensor(sp.I, multiply(torus(parameter, sp.Integer(1)), A))
+    def recover(rows):
+        relations = sp.Matrix([[parse(x) for x in row] for row in rows])
+        assert relations.shape == (6, 16)
+        pivots = list(domain(relations).rref()[1])
+        assert len(pivots) == 6
+        unit(relations[:, pivots].det())
+        for x in relations:
+            unit(sp.fraction(sp.cancel(x))[1])
+        annihilator = domain(relations).nullspace().transpose().to_Matrix()
+        assert annihilator.shape == (16, 10)
+        equations = []
+        for position in range(3):
+            outside = [j for j in range(4) if j not in (position, position+1)]
+            for pair in product(range(4), repeat=2):
+                for column in range(10):
+                    equations.append([
+                        annihilator[4*q[position]+q[position+1], column]
+                        if tuple(q[j] for j in outside) == pair else 0 for q in WORDS
+                    ])
+        E = domain(sp.Matrix(equations))
+        W = E.nullspace().transpose().to_Matrix()
+        assert W.shape == (256, 1)
+        W = (W/next(x for x in W if x != 0)).applyfunc(sp.cancel)
+        assert (E*domain(W)).is_zero_matrix
+        source = {q: x for q, x in zip(WORDS, W) if x != 0}
+        for x in source.values():
+            unit(x)
+        return source, pivots
+
+    source, pivots = recover(data['relations'])
+    if 'target_relations' in data:
+        target, target_pivots = recover(data['target_relations'])
+        parameter = None
+    else:
+        parameter = parse(data['bell_parameter'])
+        unit(parameter)
+        target = line_tensor(sp.I, multiply(torus(parameter, sp.Integer(1)), A))
+        target_pivots = None
     permutations = data['permutations']
     assert len(permutations) == 4
     assert all(sorted(p) == list(range(4)) for p in permutations)
@@ -104,12 +119,27 @@ def certificate(path):
     transformed = [sp.cancel(sp.prod(ratio**int(left[j, k]) for k, ratio in enumerate(ratios)))
                    for j in range(len(support))]
     assert all(x == 1 for x in transformed[rank:])
+    explicit = 'diagonal_exponents' in data
+    if explicit:
+        base = parse(data['diagonal_base'])
+        scalar = parse(data['tensor_scalar'])
+        unit(base)
+        unit(scalar)
+        exponents = data['diagonal_exponents']
+        assert len(exponents) == 4 and all(len(row) == 4 for row in exponents)
+        assert all(isinstance(e, int) for row in exponents for e in row)
+        for q, p in zip(support, moved):
+            exponent = sum(exponents[j][q[j]] for j in range(4))
+            assert not field.from_sympy(base**exponent*source[q]-scalar*target[p])
     return {'field': str(field), 'all_allowed_parameters': True,
             'source_top_kernel_dimension': 1, 'support_size': len(support),
             'relation_chart': pivots, 'character_rank': rank,
             'Smith_nonzero_diagonal': [int(diagonal[j, j]) for j in range(rank)],
             'all_256_coefficients_via_torus_characters': True,
-            'Bell_parameter': str(parameter),
+            'Bell_parameter': str(parameter) if parameter is not None else None,
+            'target_top_kernel_dimension': 1 if target_pivots is not None else None,
+            'target_relation_chart': target_pivots,
+            'explicit_monomial_matrices_checked': explicit,
             'scope': 'Positive monomial comparison on every allowed AS fiber; no all-degree AS or component theorem is inferred from finite equations.'}
 
 

@@ -1488,7 +1488,8 @@ AS性は固定源の全下位係数のPBW・双対Frobenius証明を用い、
  \mathcal W\cup\mathcal B\cup\mathcal P\cup\mathcal C_-\cup\mathcal C_{65}
 \]
 に含まれる。全母数・全特殊値・通常単冪持上げを含み、全点の最小周期は1である。
-これで38終端のうち32を既知成分または低位像へ還元した。
+本定理は二つのスカラー四分の一終端を処理する。全終端の現行到達点は
+定理\ref{thm:triple-signed-full-image}にまとめる。
 \end{theorem}
 \begin{proof}
 射影次数付き自己同型群は、有限、非スカラートーラスを含む、
@@ -1498,9 +1499,8 @@ AS性は固定源の全下位係数のPBW・双対Frobenius証明を用い、
 従って基点の長さや交換子数の各表示を再列挙する必要がない。
 通常単冪twistはindexed同型類を保つので、全持上げにも及ぶ。
 
-残る六終端は位数四二平面一終端、位数二の四終端、CY一終端である。
-二平面の未接続表示は $\mathsf X,\overline{\mathsf X}$ であり、
-CY・符号像の全成分所属と全忘却ファイバーはなお未決定である。
+位数四二平面の未接続表示は $\mathsf X,\overline{\mathsf X}$ であり、
+CY・スカラー負型・二対二符号の残余所属と全忘却ファイバーはなお未決定である。
 これは源の全像の還元であって、全indexed成分の被覆や各成分の全AS点・同型・交叉の
 完全分類を達成したという主張ではない。
 \end{proof}
@@ -2608,6 +2608,128 @@ DIRECT334/335が三次境界の両分岐を尽くすので、これで全係数�
 全像は通常表示を持つので最小周期1であるが、全indexed同型分類は別に残る。
 \end{proof}
 
+\begin{lemma}[フィルター二次の全例外と二剛性表示の合流]
+\label{lem:triple-filtered-exceptional-images}
+固定DIRECT333の(FH1)で追加座標を持つ全八行のindexed像は、
+零座標と全AS境界を含めて $\mathcal C_{65}$ に入る。
+特に固定\path{MODULI_TRIPLE_SIGNED_FINITE.tex}の追加正・負剛性表示は
+相互にindexed同型であり、その共通類は $\mathcal C_{65}$ の滑らかな点で、
+この成分だけに属する。
+補正のない他の全 $h$ と均衡孤立表示の像は、既存のBell片側反転族に入る。
+\end{lemma}
+\begin{proof}
+正側 $h=\pm1$ の全係数行は定理\ref{thm:positive-triple-three-sixty-five-image}、
+負側 $h=-1$ と負孤立型の全係数行は、それぞれ
+定理\ref{thm:negative-hyperplane-first-sixty-five-image}と
+定理\ref{thm:negative-hyperplane-second-sixty-five-image}で既に含めてある。
+残る四種類だけを扱う。以下は原典の文字順 $(x,y,z,t)$ とする。
+
+\paragraph{対角型の一係数行}
+正 $h^2=-1$ の行で $H_i=\operatorname{diag}(i,-i,1,1)$ を取る。
+これは原典の三次補正が零の一係数族の自己同型である。
+右twistは $h$ を $ih\in\{1,-1\}$ に移し、残る二次補正の係数を $i$ 倍にする。
+従って既処理の正二行へ入る。
+この比較は、非零補正の代表で\path{verify_relation_symmetrizer.py --twist}により
+$\mathbb Q(i)$ 上で六関係空間の両向き包含を確認できる。
+補正の指標 $AB$ は全射なので、非零係数は全て通常同型である。
+零係数も全点ASのアフィン直線の特殊化として、閉な $\mathcal C_{65}$ に入る。
+
+負 $h^4=-1$ の四根には、正側の $h=i$ から
+\[
+              H_\lambda=\operatorname{diag}(\lambda,\lambda^{-1},1,1),
+              \qquad \lambda^4=-1
+\]
+で右twistし、その後 $z,t$ を交換する。
+結果は負側の $h'=i\lambda$ で、補正係数は $-\lambda$ 倍となる。
+$\lambda$ の四根が負の四つの $h'$ を尽くし、倍率はいずれも非零である。
+原始八乗根 $\alpha$ で $\lambda=\alpha$ として全六関係を比較すれば、
+$\mathbb Q(\alpha)$ の四共役により全根を含む。
+両比較の三つの六列チャートは $(1,2,3,4,6,7)$ で可逆である。
+指標 $AB$ と同じ閉包議論から、四根それぞれの全係数を含める。
+有限点の一致だけで全パラメーター域を推定したのではない。
+
+\paragraph{負 $h=1$ の二係数行}
+$H_- =\operatorname{diag}(-1,-1,1,1)$ は全係数で自己同型である。
+右twistは $h=1$ を $h=-1$ に移し、二つの四次補正座標を同時に反転する。
+移った先の三次補正はともに零である。
+従って全域が既処理の負 $h=-1$ 行へ入り、肯定的に $\mathcal C_{65}$ に属する。
+二座標を一に規格化した稠密軌道が原典の負剛性表示である。
+\path{verify_relation_symmetrizer.py --twist}で、この代表の全三チャート
+$(0,1,2,3,6,7)$ における等式も確認する。
+係数反転の恒等式は二座標の零値にも成立する。
+
+\paragraph{正孤立行と二剛性表示の実同型}
+正孤立行の追加座標の指標は $A^2$ であり、全ての非零値は原典の正剛性表示になる。
+その最高と負剛性表示の最高を、辞書式最初の非零係数を1として $w_+,w_-$ とする。
+原始八乗根 $\alpha$、位置番号 $j=0,1,2,3$ に対し
+\[
+ G_j e_r=\alpha^{e_{jr}}e_{\sigma_j(r)},\qquad
+ \begin{array}{c|c|rrrr}
+ j&\sigma_j&e_{jx}&e_{jy}&e_{jz}&e_{jt}\\\hline
+ 0&1&4&6&5&0\\
+ 1&(xy)&6&4&3&0\\
+ 2&1&0&2&5&0\\
+ 3&(xy)&2&0&3&0
+ \end{array}
+\]
+と置くと、全256係数について
+\[
+                 (G_0\otimes G_1\otimes G_2\otimes G_3)w_+
+                          =\alpha^2w_-
+\]
+となる。各 $G_j$ は可逆である。
+\path{computations/verify_external_bell_monomial.py}の
+\texttt{target\_relations}指定は、両側の六関係から全480式の一次元核を別々に回収する。
+両核は32非零語を持ち、四位置置換後の台が一致する。
+対角倍率と共通倍率の指標行列のSmith非零対角は $1$ が十個、$2$ が三個である。
+全19零行の乗法恒等式と、上表の明示倍率も正確に検証する。
+源・標的がASなので、最高直線の比較から全添字同型を得る。
+通常graded同型であるとは主張しない。
+良素数97で両表示の隣接階数は6、Schur微分階数は190であり、
+接上界66と肯定的所属による錐の下界66が一致する。
+従って共通類は周囲で滑らかで、通過成分は一つである。
+
+これで正孤立行の非零部分も $\mathcal C_{65}$ に入る。
+原典の全点ASのアフィン一係数族と最高直線の正則性により、その零値も入る。
+最後に、追加座標を持たない全 $h$ は均衡表示そのものであり、
+定理\ref{thm:balanced-binary-bell-image}が全許容 $h$ と両孤立表示を覆う。
+全AS性には固定DIRECT333のフィルター付きPBW証明を使い、
+今回の最高核・巡回式・有限接計算だけから全次数の性質を推定しない。
+\end{proof}
+
+\begin{theorem}[三重符号二終端の全indexed像]
+\label{thm:triple-signed-full-image}
+真の中山の半単純部が $(\epsilon I_3)\oplus(-\epsilon)$、$\epsilon=\pm1$ である
+標準14641型通常AS表示の全indexed像は
+\[
+                       \mathcal M\ \cup\ \mathcal C_{65}\ \cup\ \mathcal B
+\]
+に含まれる。通常単冪自己同型twistによる全持上げ、全例外値と全AS境界を含む。
+従って両三重符号終端の像還元が完了し、既処理の終端と合わせて34/38となる。
+これは三成分の全点が当該像に属するとの主張ではなく、
+全indexed成分の被覆、全忘却ファイバー、全点同型・周期・交叉の分類も別に残る。
+\end{theorem}
+\begin{proof}
+固定DIRECT337/338の全被覆を補方向の次数で用いる。
+負側の四次五表示では第一〜第四が $\mathcal C_{65}$、第五が $\mathcal B$ に入る。
+正側の $t^4$ 非零部分はPH1八対象で、全て $\mathcal B$ に入る。
+残る両符号の補方向三次部分は
+定理\ref{thm:positive-triple-three-sixty-five-image}により全て $\mathcal C_{65}$ に入る。
+二次以下は前補題によって、全追加座標行が $\mathcal C_{65}$、
+残る均衡域がBell片側反転成分 $\mathcal M$ に入る。
+この分岐は全係数域を尽くし、有限射影群の仮定を付けていない。
+
+各通常閉包の全標準AS点には、最高核が一次元となる開からの正則射を用いる。
+閉な三成分の有限和の逆像は定義域の稠密部分を含むので、各既約源の全AS境界へ包含が延びる。
+固定終端還元の非半単純持上げは通常単冪自己同型twistであり、
+全整数次数で同じindexed対象になるから追加の像を生まない。
+全像の最小周期は通常表示があるため1である。
+残る四終端はCY、スカラー負型、二対二符号、位数四二平面である。
+それぞれの現在の障害は $\mathcal C_P$ の同定、五混合釣り合い型の同定、
+OC1反射型、$\mathsf X,\overline{\mathsf X}$ の成分所属であり、
+三重符号の達成と混同しない。
+\end{proof}
+
 \begin{theorem}[Jordan四成分の全65次元像と共通滑らかな接点]
 \label{thm:scalar-minus-five-jordan-sixty-five-image}
 固定as4の\path{thm:moduli-qh3-four-components}における四つの通常成分
@@ -3550,7 +3672,8 @@ $\overline{\mathcal Q}$ に適用すると、全AS境界に包含が延びる。
 \[
                \mathcal L\cup\mathcal Q\cup\mathcal P\cup S(2,3)\cup\mathcal B
 \]
-に含まれる。CY終端の残る部分は $c=0,1$ であり、全終端還元数は32/38のままである。
+に含まれる。本系は通常表示で $c\ge2$ の部分の被覆であり、
+$c=0,1$ の被覆は後続の源比較定理で扱う。
 \end{corollary}
 \begin{proof}
 前定理と定理\ref{thm:cy-at-least-three-component-cover}を合わせる。

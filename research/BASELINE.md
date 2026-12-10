@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v171
+# 依存・一次文献・証明位置 — 2026-12-09 / v172
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1579,3 +1579,12 @@ PH1八根にもopposite_diagonal=[1,-1,1,-a²]を使う。前節の二符号入�
 主稿thm:positive-triple-three-sixty-five-imageの再現：MCのh=±1、(a,b,c;d0,d1,d2)=(0,0,1;0,0,0)を外部六関係入力とする。verify_relation_symmetrizer.py --twistへautomorphism=diag(-1,-1,1,alpha²)、common_basis=diag(1,1,1,alpha^-1)、cyclotomic_order=8,root_symbol=alpha,symbols=[],unit_parameters=[]を指定する。target_relationsはCH2の(epsilon,delta,hprime,a,b,c,D)=(-1,1,h alpha²,0,0,-1,0)。三つの列チャート[1,2,3,5,6,7]で両hともPASS。全480最高核をQ上で回収して辞書式最初の非零係数を1とし、prime97のverify_external_finite_window.py --ranks-onlyで隣接6,6・対向下界10・接上界66・軌道下界60。非公開係数表や最高テンソルは本repoに転記しない。全次数AS性と境界包含は固定入力であり、今回の新しい部分は正の所属と一意接点からの全源像への延長である。
 
 Nは既存の正CN零補正表示を通常倍率でN(0,0)へ移せるため、既存の滑らかさ定理から全源AS閉包がC65に入る。C_hも固定の負CH交代行→Q4包含と既存Q4全像定理を通りC65へ接続。三次全域の両符号はCH/CNの全分岐と固定五境界包含で尽くす。FH1の正h=±1全行は固定の明示的通常変形でC_hへ入り、有限射影群の仮定をこの全係数包含へ追加しない。
+
+### 三重符号二終端の全像と追加剛性表示の同型
+固定333–338と既存終端還元を継続採用する。FH1の追加座標全八行をC65へ含め、補正なしの残りは既存BA1→Bell全像を使う。負四次、正PH1、全三次と合わせ、二終端の全像がM∪C65∪Bに入る。全終端還元数34/38と全indexed被覆を区別する。
+
+一係数行の再現ではFH1正h=i、三次補正0、四次AB座標非零を一に規格化する。verify_relation_symmetrizer.py --twistにH=diag(i,-i,1,1)を与えると正h=-1・残存二次補正iへ移る。六関係全三チャート[1,2,3,4,6,7]でPASS。もう一つはH=diag(alpha,alpha^-1,1,1),alpha^4=-1の後に共通基底でz,tを交換し、負h'=i alpha・補正-alphaへ移す。Q(zeta8)の四共役が負の四根を尽くす。FH1指標ABの非零軌道は一つで、零値は全点ASのアフィン直線の閉包で含める。負h=1の二座標にはH=diag(-1,-1,1,1)を用い、負h=-1・三次補正0・四次二座標の同時反転へ移す。これは全二座標での恒等式で、追加負剛性代表の六関係チャート[0,1,2,3,6,7]でもPASS。
+
+追加正負剛性表示は固定MODULI_TRIPLE_SIGNED_FINITEの最初の二行を外部入力する。verify_external_bell_monomial.pyにrelations=正側六行,target_relations=負側六行,symbols=[],unit_parameters=[],permutations=[id,(01),id,(01)]を渡す。両480核一次元、32支持、Smith非零対角1が10個・2が3個、19零行の全乗法恒等式を確認。diagonal_base=(1+I)/sqrt(2),tensor_scalar=I,diagonal_exponents=[[4,6,5,0],[6,4,3,0],[0,2,5,0],[2,0,3,0]]で明示全256式もPASS。両最高は辞書式最初の非零係数を1とする。良97のSchur190と既知C65の下界66から共通点の滑らかさと一意性を得る。非公開源表や最高係数は保存しない。旧Bellモードの回帰はFH1正h=iの補正零、bell_parameter=I、置換[id,id,(01),(01)]で全480・24支持・Smith1が10個と2が1個を再確認した。
+
+ここで通常同型の源成分・剛性表示をindexed成分へそのまま移していない。FH1正孤立の非零A²軌道は追加正剛性点で、零値も全AS直線の閉包としてC65に入る。負孤立型は既存Q2への全係数包含、正h=±1と負h=-1は既存C_h/Q1への全係数包含を用いる。DIRECT337/338の分岐は全点を尽くし、有限射影群の条件を加えていない。残る四終端はCYのCP、負型C5bal、二対二OC1反射、位数四Xと共役であり、次手は課題カードに一元化した。
