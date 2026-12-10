@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v161
+# 依存・一次文献・証明位置 — 2026-12-09 / v162
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1468,7 +1468,7 @@ m3のYに含まれる三平方源T3は固定as4-moduli.tex6165–6515の全AS証
 
 
 ### 全混合階数四のindexed被覆
-同じ固定as4-moduli.tex（blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0）から1391–1512、1539–1610、2496–2580、9491–9580、9989–10108を選択読取。Z∞の全twist表示とSklyanin係数全射、Zaxの既約源、CBII定義源と全境界包含を採用した。QH3の四通常閉包は全λ AS入力を確認したがindexed像は未決。8984行はZaxではなく別のトーラス成分であり、Zaxの入口を9555行へ訂正した。
+同じ固定as4-moduli.tex（blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0）から1391–1512、1539–1610、2496–2580、9491–9580、9989–10108を選択読取。Z∞の全twist表示とSklyanin係数全射、Zaxの既約源、CBII定義源と全境界包含を採用した。QH3の四通常閉包の全λ AS入力を採用。全indexed像のC65包含は末尾のJordan橋で確認した。8984行はZaxではなく別のトーラス成分であり、Zaxの入口を9555行へ訂正した。
 
 Zaxの比較点は固定MODULI_MIXED_FOUR_CLOSURE冒頭のN22、(A,B,S,T,L,xi)=(2/5,3/7,-1,-2/3,11,i)。元の六関係から全480交叉式の最高核を回収し、外部JSONにopposite_diagonal=[-1,1,-1,1],cyclotomic_order=4,root_symbol=i,nakayama_exponents=[2,2,2,2]を付けてverify_external_opposite_symmetry.pyへ渡す。全256恒等式と階数(6,6,8)をQQ(i)で確認。分母の単元性を確かめて97,i→22へ還元しverify_external_finite_window.py --ranks-onlyへ渡すとSchur階数181・affT<=75・orbit61。既知B所属の下界75と合わせて初めて局所正則性・一意性を得る。L=0の同じ係数はaffT<=76、opp6で一意性を与えない。
 
@@ -1484,7 +1484,7 @@ Zxpの再現では固定六関係の文字順x,w,q,pでd=-1/(ell³*v*eta⁴)を�
 
 Weyl源は固定七係数表示のdetT=i切断。Tを対角化しFの両平方を1に規格化するとT=diag(a,i/a),F=[[1,b],[b,1]]となる。外部六関係から対称Gramを全巡回式・abcd係数1で回収し、verify_external_character_gram.pyへparameters=[a,b],units=[a,b,b²-1],pivot_columns=[2,3,6,7,1,4],twist_exponents=[1,-1,0,0],top_character_exponent=0を渡す。全60支持・全256巡回式・単元六次行列式を確認。次に元の最高をverify_external_opposite_symmetry.pyへ渡し、cyclotomic_order=8,root_symbol=zeta8,nakayama_exponents=[4,4,4,4],klein_cocycle=true,opposite_diagonal=[1,1,1,1],units=[a,b]を指定する。slot_bases[j]=B^(-1)H^(-j)、H=diag(eta,eta^-1,1,1),B=diag([[1,1],[1,-1]],[[1,1],[a/eta,-a/eta]]、eta=zeta8。原最高から四基底の正則性・単元行列式、全総文字1、全対向恒等式、四色階数1122と隣接/対向6,6,8を直接確認した。新しいslot_bases分岐と既存N22の定数基底分岐の双方を実行した。中間ASを有限検査から推論せず、全源ASと全閉包は固定入力で扱う。
 
-残余の観測：WoppのEVEN_ZERO_SELF第三行(ξ,y0,α,β)=(3,1,1,2)はQ上のAS点でopp12,affT<=63,orbit60。QH3のη=(1+i)/sqrt2,λ=0,1はQ(i,sqrt2)上で全最高回収を行い、良97,i22,sqrt2→14でopp10/12,affT<=66,orbit61。いずれも所属証明は未決である。
+残余の観測：WoppのEVEN_ZERO_SELF第三行(ξ,y0,α,β)=(3,1,1,2)はQ上のAS点でopp12,affT<=63,orbit60。QH3のη=(1+i)/sqrt2,λ=0,1はQ(i,sqrt2)上で全最高回収を行い、良97,i22,sqrt2→14でopp10/12,affT<=66,orbit61。Wopp全Q所属とQH3全C65所属は後述の肯定的比較で確認した。
 
 次手の固定取得：MODULI_MIXED_FIVE_TWO_SQUARES_CLOSURE.tex（blobdb1f436fc5f9c68e9a3dbe488ceb14c82c06c678）の1–221行を読み、全二平方境界、Z5balの認証点(2,4,3,5)、全balanced閉包とJordan衝突の入口を確認。末尾の衝突証明は未読。SCALAR_MINUS_ZERO_RANK_FIVE_FOUR_BOTH_BALANCED_RATIONAL_BASE.tex（blob6848ca0d9708ceea8078d71a4bff944d98653ec3）は全文読取。code/verify_moduli_mixed_five_two_squares_closure.py（blob88fb0826c7c2de4dcb1bf3b7ea84de2e11d762ac）はimportsとverify_three_eigenvaluesだけを読んだ。MODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）は取得のみ。既存固定MODULI_SIGNED_FOUR_ODD（blobb6573fb1b0a3525129be0cc8061b24c4a92938ca）も全証明を再読し、有限射影群の仮定を正次元群へ無条件に使わないことを確認した。
 
@@ -1504,3 +1504,13 @@ Z5balの認証点(R,V,H,U)=(2,4,3,5)は固定TWO_SQUARES_CLOSUREの全次数入�
 native_tensorはcode/verify_scalar_minus_zero_rank_five_complement_rank_one.py（blob456f44f13122f391b1a7baf7d5bbe77a3813feed、全文）。off行列はcode/verify_scalar_minus_zero_rank_five_four_negative_mixed_primitive.py（blob12ab6b4c4c9ef2131b55380b22e2e8e12e29360b、全文）。cross・Gram変数順と交代符号はcode/verify_scalar_minus_zero_rank_five_complement_jordan_final.py（blobdfa053282a49b4fe5a4f8e26531409bfc3da52cc、冒頭60行）、code/verify_scalar_minus_one_odd_remaining_rank_five.py（blob816c2f6f18296d148da9ca1d5459836e6f7ff7e3、冒頭60行）。固定MODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）は1–140行の三支持・二支持の肯定的包含を読取。残りは未読。
 
 回収した有理16x16最高は巡回、階数6で、その六列から全480交叉式の一次元核を再計算し元最高と比例一致した。verify_external_finite_window.py --ranks-onlyへの良97還元で隣接6,6、opp16、affT<=76、orbit61を得た。これは滑らかさ・成分所属の証明ではない。二回転表示の差H=M-P02Mを二つの外積空間で読み、Klein対合Jに対してH^t J^-1 HはJの倍でないことをQ上で確認した。今の二移動を直接体積整列する方法の障害であり、別の二移動やWalsh成分への所属を否定しない。QH3の中山-Iは既知零補正C65点の全graded fiberの四スペクトルにないため、同一点への直接同型も次手から除いた。
+
+
+### 三重負第一成分とJordan四閉包の全65次元像
+固定commitは57f6b7e615d4b97135d688f11752f98841d9eb6f。papers/as4-moduli.tex（blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0）の2496–2580行(NJ), thm:moduli-qh3-four-components と10545–10670行prop:moduli-five-boundariesを再読。四根の全AS入力、通常閉包の既約性、D1–D4の全係数境界包含を採用した。research/proofs/SEMISIMPLE_DIRECT336_QUARTIC_HYPERPLANE_MODELS.tex（blob7d88b411c26125ed85b4b4a98bb531f60354bbcb）の全85行を再読してQH2第一・第三行の許容域を確認。SEMISIMPLE_DIRECT337_NEGATIVE_HYPERPLANE_COMPLETE.tex（blob099ee2c7babb2f89787f903700bb7ffcc6c600ad）の1–105行の全次数AS証明を再確認した。残部は既読の固定採用入力であり今回の再監査ではない。
+
+新規の優越性逆変換と閉包証明はthm:negative-hyperplane-first-sixty-five-imageを正本とする。固定D3のm=-sqrt2から全AM!=0のQH2第一行へ達する逆変換は、非零平方根u²=2M/(mA)を選ぶだけで、1-au²=-r²u²は自動的に非零である。源のAS条件やD1–D4そのものを新規結果とはしない。
+
+再現：外部(NJ)にλ=0,η=zetaを代入して六行relationsを用意する。verify_relation_symmetrizer.py --twistへcyclotomic_order=8,root_symbol=zeta,automorphism=diag(1,zeta²,-1,zeta^-1),common_basis=diag(1,1,1,zeta²)、外部QH2第三行h=-1,a=d=ell=0,m=1のtarget_relationsを与える。全通常自己同型式と両行包含がQ[zeta]/(zeta^4+1)でPASS、三つの列チャートは[0,1,2,3,6,7]。この恒等式は四つの根を一度に扱う。
+
+同じrelationsからverify_external_eighth_images.pyへmode=recovered_support_twist,cyclotomic_order=8,root_symbol=zeta,nakayama_exponents=[4,4,4,4],twist_exponents=[0,2,4,7],top_character_exponent=0,expected_nakayama_exponents=[4,4,4,0],prime=97,root_residue=64を渡す。全480交叉式の一次元核、全四隣接階数6、全256回転式、全33支持の指標1、良還元自体を正確に確認。二隣接Schur微分階数190、affT<=66、orbit>=61、opp>=10を得る。正のC65所属と錐次元66を先に証明してから滑らかさと唯一成分を結論する。全AS境界へは最高直線の閉逆像で延長する。自己同型Hが非零λで保たれるとは主張しない。係数表・最高係数は非公開一時入力に置き、本repoには保存しない。

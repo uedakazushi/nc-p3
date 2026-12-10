@@ -1,34 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1840,
+  "mathematical_version": 1841,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆を保持。スカラー負型は全反転偶部分、全正交換子域、全m4,m6を被覆済み。零交換子m3は冪零全B・Zzb全P。m5は全ZxpとWdiagがQ、全Z5WeylとWWeylがC-。新たに全Z5oppとWoppを四周期基底でQ、全Z5offを有限指標twistでCY像、全Z5Pを両対向対称化でBへ含めた。全AS境界を含む。残りはm3の通常Y、m5のZ5balとQH3四閉包、RP2、三重符号、位数4X、CP=Walsh、大域全被覆・各成分全点分類。",
+  "scope": "十七既知AS成分・各周期1点・32/38終端還元を保持。全CY像、スカラー負型の全正交換子域・m4・m6、零交換子m3の冪零型とZzbを被覆済み。m5は対角・反対型がQ、WeylがC-、非対角補正がCY像、純補面がB。新たに三重負四次第一成分ZQ1とその既知境界、Jordan四通常成分の全AS点がC65へ入ることを証明。四零点は同じ滑らかなindexed点。m5はZ5balだけが残る。m3の通常Y、RP2、三重符号の残部、位数4X、CP=Walsh、大域全被覆・各成分全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v161",
+  "source_baseline": "research/BASELINE.md v162",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-opposite-ore-image",
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-off-cy-image",
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-pure-reversible-image"
+      "sections/terminal_image_reductions.tex:thm:negative-hyperplane-first-sixty-five-image",
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-jordan-sixty-five-image"
     ],
-    "checked": "反対型の全四辺Ore比較、非対角補正の全最高指標とCYtwist、純補面の全対向対称化、三源の全AS閉包への延長。",
-    "limits": "単独自己点検。全源ASと尽性・既約閉包は採用入力で全独立監査ではない。残る釣り合い型・QH3四閉包、通常Y、他終端、大域被覆・全点分類は未完。"
+    "checked": "既知四母数族の全稠密QH1への優越性、三重負境界の全C65包含、Jordan四根の共通零点twist、正確な最高回収・良還元・接次元、唯一成分から全AS閉包への延長。",
+    "limits": "単独自己点検。全源AS・既約閉包・外部境界は固定採用入力で全独立監査ではない。Z5bal、通常Y、他終端、大域被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned EVEN_ZERO_SELF whole-source and carrier closure theorems",
-      "Four-periodic indexed relation gauge to the completed Ore family",
-      "Full rational-function-field Gram, finite character and opposite symmetry identities",
-      "Pinned balanced AS point with exact highest-line recovery and separate modular rank bounds"
+      "Existing four-parameter C65 image and pinned D4 with new dominant inverse",
+      "Pinned QH2-third-row ordinary closure in ZQ1 and all-degree AS",
+      "Pinned four Jordan source components and all-lambda AS",
+      "New exact cyclotomic order8 twist, full highest-line recovery, checked good97 tangent bound"
     ],
-    "retained_not_reexecuted": "全2686結果と資産を保持。三結果と直接依存のみを検証。",
+    "retained_not_reexecuted": "全2689結果と資産を保持。二結果と直接依存のみを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex",
-      "blob": "b051f21aae393b21b9c70468f169aa28ee1e464e",
-      "scope": "Full proof adopted. Fixed code inputs and balanced restart point in BASELINE; no source writes or private coefficient tables retained in target."
+      "path": "papers/as4-moduli.tex",
+      "blob": "20ab871c28532d2cc0c2bba63bdf557d78eed6f0",
+      "scope": "NJ theorem2496–2580 and boundary proof10545–10670 selectively reread. QH2 and all-degree dependencies in BASELINE. No source writes or private coefficient tables in target."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -68,24 +67,19 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_opposite_carrier_ore.py --input PATH",
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH",
       "result": "PASS",
-      "scope": "Q(rho,A,f,h), onlyrho*A inverted, allfour edges, allsix rows, every basis and row determinant a unit; includeszero square coefficients."
+      "scope": "Q(zeta8), full automorphism and two target inclusions after common basis; allfour conjugate roots."
     },
     {
-      "command": "python computations/verify_external_character_gram.py --input PATH",
+      "command": "python computations/verify_external_eighth_images.py --input PATH",
       "result": "PASS",
-      "scope": "Off fullfive-parameter top and character-1 withr-1,r-i,r+i units. Pure fullfour-parameter polynomial top, constant unit pivots/Gram; all256 cyclic identities."
+      "scope": "recovered_support_twist: full480 highest recovery, 256 rotation identities, 33-support character1, allfour adjacent ranks6, checked97 reductioneta64, affine tangent upper66/orbit lower61/opposite lower10."
     },
     {
-      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
+      "command": "Exact six rational dominance identities modulo u^2-2M/(mA); default symmetrizer and previous support_twist modes",
       "result": "PASS",
-      "scope": "Pure fullfour-parameter polynomial top, bothopposite swaps, all256 identities, generic6,6,8 ranks."
-    },
-    {
-      "command": "python computations/verify_external_finite_window.py --ranks-only --input PATH",
-      "result": "PASS",
-      "scope": "Balanced fixedAS point good97: adjacent6,6,opposite16,affT<=76,orbit61. Onlylinear bounds, notsmoothness or component membership."
+      "scope": "All inverse identities; common-basis extension retains the existing modes."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -97,7 +91,7 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore wrapper:69 pages; the three new theorems and adjacent proofs onpages42–44 visually inspected. Plan:5 pages. Both LuaLaTeX builds passed, no Overfull/Underfull/errors; external scoped references remain intentionally unresolved.",
+    "scope": "Scoped terminal/Ore wrapper70 pages; both new theorems onpages42–43 visually inspected. Plan5 pages. Both LuaLaTeX builds passed, noOverfull/Underfull/errors. External scoped references intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -107,15 +101,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2689,
-    "current_description": "全2686結果を保持。反対型全Q・非対角補正全CY像・純補面全Bの三包含を追加。"
+    "result_count": 2691,
+    "current_description": "全2689結果を保持。三重負第一成分全C65像とJordan四通常成分全C65像を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetde54b16d6ce8 synchronized in hub45dc5dd1c742 v1.204; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetdd42d5bfc1cb synchronized in hubfdaa3c6a5f27 v1.205; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

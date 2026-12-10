@@ -9,6 +9,9 @@ spectrum. mode=quantum_limit checks a nonnegative diagonal degeneration,
 all24 quantum coefficients, triangle values and an optional modular tangent
 upper bound. mode=support_twist checks a diagonal character from supplied
 nonzero cyclic words and integer exponents, uniformly in their coefficients.
+mode=recovered_support_twist first recovers the entire highest line from
+the supplied six relations and verifies its twisted rotation. Optional
+prime/root_residue gives a checked reduction and linear tangent bounds.
 mode=walsh14_anchor checks four supplied invertible bases against the public
 rank-fourteen Walsh representative R=1,Q=sqrt(2),N=0, including all256
 coefficients. Optional prime certifies the rational source tangent bound.
@@ -150,7 +153,33 @@ def certificate(data):
                for j in range(4))
     result = {'field': str(K), 'top_intersection_dimension': 1,
               'all_four_adjacent_ranks': [6]*4}
-    if data['mode'] == 'walsh14_anchor':
+    if data['mode'] == 'recovered_support_twist':
+        assert root is not None
+        order = data['cyclotomic_order']
+        source = data['nakayama_exponents']
+        assert len(source) == 4 and all(isinstance(n, int) for n in source)
+        assert all(W[INDEX[q[-1:]+q[:-1]]] == -K.unit**source[q[-1]]*v
+                   for q, v in zip(WORDS, W))
+        support = [''.join('abcd'[j] for j in q)
+                   for q, v in zip(WORDS, W) if v]
+        result['recovered_character'] = certificate({**data,
+            'mode': 'support_twist', 'support': support})
+        result['all_256_twisted_rotation_identities'] = True
+        if 'prime' in data:
+            from verify_external_finite_window import linear_certificate
+            p, residue = data['prime'], data['root_residue']
+            assert sp.isprime(p) and p > 3 and isinstance(residue, int)
+            assert int(sp.cyclotomic_poly(order, x).subs(x, residue)) % p == 0
+            reduced = []
+            for value in W:
+                v = 0
+                for coefficient in value.to_list():
+                    rational = sp.Rational(coefficient)
+                    v = (v*residue + int(rational.p)*pow(int(rational.q), -1, p)) % p
+                reduced.append(v)
+            result['checked_reduction_linear_certificate'] = linear_certificate(
+                {'prime': p, 'tensor': reduced})
+    elif data['mode'] == 'walsh14_anchor':
         from verify_walsh_rank_fourteen_orbits import framed_tensor
         bases = [matrix([[parse(v) for v in row] for row in rows])
                  for rows in data['bases']]

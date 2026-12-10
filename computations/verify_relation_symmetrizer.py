@@ -23,6 +23,8 @@ Q(zeta_n)(symbols). In that mode all row charts are chosen canonically and
 checked to be units in the Laurent ring specified by unit_parameters;
 target_relations is required. This certifies the whole stated parameter
 domain, not only the function field. No external coefficient table is used.
+Optional common_basis applies a common generator basis after the right
+twist; its determinant is also checked to be a Laurent unit.
 
 --gauge PATH checks four invertible generator_changes, repeated with period4,
 against a constant target_relations space. These need not be automorphisms.
@@ -210,6 +212,10 @@ def cyclotomic_twist_certificate(data):
                                      A.shape[1]*B.shape[1]), domain)
     I = DomainMatrix.eye(4, domain)
     moved = R*kron(I, H.inv()).transpose()
+    if 'common_basis' in data:
+        B = matrix(data['common_basis'])
+        assert B.shape == (4, 4) and is_unit(B.det())
+        moved = moved*kron(B, B).transpose()
     charts = []
     def contains(source, target):
         pivots = list(target.rref()[1])
@@ -226,6 +232,7 @@ def cyclotomic_twist_certificate(data):
             'unit_parameters': sorted(units),
             'all_input_denominators_are_Laurent_units': True,
             'automorphism_and_both_target_inclusions': True,
+            'common_basis_checked': 'common_basis' in data,
             'all_three_row_charts_are_Laurent_units': True,
             'row_chart_columns': charts,
             'scope': 'All values with the specified parameters invertible. '

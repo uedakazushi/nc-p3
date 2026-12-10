@@ -2302,6 +2302,102 @@ $Z_{22},W_2$ は一交換子・二交換子の既決範囲であり、
 通常の五閉包を五つのindexed成分として数えてはいない。
 \end{proof}
 
+\begin{theorem}[三重負四次第一成分の全65次元像]
+\label{thm:negative-hyperplane-first-sixty-five-image}
+固定as4の通常成分 $Z_{\mathsf Q_1}$ の全標準AS点のindexed像は
+$\mathcal C_{65}$ に含まれる。
+従って同原典の全係数族 $\mathrm{CN}_{-},\mathrm{CH}_{-s}$ と
+四次表(QH2)第三行、およびそれらの通常閉包の全AS点も含まれる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:thirteenth-four-parameter-graded-image}の四母数族の全像は
+既に $\mathcal C_{65}$ に入る。固定定数を $m=-\sqrt2,h_{\rm CN}=-i$ とする。
+この族の母数は $(u,a,d,\ell)$、許容域は $1-au^2\ne0$ である。
+固定as4の\path{prop:moduli-five-boundaries}の基底変更(D4)が、
+$u\ne0$ の部分を(QH2)第一行の係数 $(A,M,D,L)$ へ移す。
+ここで $M\ne0$ であり、第一行の他の三係数は任意である。
+この写像は稠密開 $AM\ne0$ を全射的に覆う。実際、任意のそのような四係数に対して
+\[
+ u^2=\frac{2M}{mA},\qquad r=-\frac2{uA},\qquad
+ a=r^2+u^{-2},\qquad d=-\frac{Dr^2}{u},\qquad
+ \ell=\frac{m-Lr^2}{u}
+\]
+と選べば、$r^2=a-u^{-2}$ かつ
+\[
+ -\frac2{ur}=A,\quad -\frac{mu}{r}=M,\quad
+ -\frac{ud}{r^2}=D,\quad \frac{m-u\ell}{r^2}=L,
+ \qquad 1-au^2=-r^2u^2\ne0
+\]
+となる。代数閉性により非零平方根 $u$ と(D4)の最後の文字倍率を選べる。
+$h_{\rm CN}$ の反対符号は原典の通常基底変更で同じ族へ移る。
+従って $Z_{\mathsf Q_1}$ の稠密定義源が $\mathcal C_{65}$ に入る。
+
+この通常関係閉包のうち最高交叉核が一次元で各隣接収縮が六次元となる開 $U$ は、
+全標準AS点を含む既約開である。最高直線の正則射 $U\to\mathcal F$ による
+閉成分 $\overline{\mathcal C_{65}}$ の逆像は稠密部分を含み、ゆえに $U$ 全体となる。
+$A=0$ を含む全特殊AS値もこの議論で含めており、平方根表示の延長は要求しない。
+固定\path{prop:moduli-five-boundaries}の全係数閉包包含を合わせると、
+残り三族についても結論が従う。
+外部の全次数AS性と境界包含はBASELINEの固定直接証明を採用している。
+本証明の新しい部分は、既知の四母数indexed像から通常第一成分全体への優越性である。
+\end{proof}
+
+\begin{theorem}[Jordan四成分の全65次元像と共通滑らかな接点]
+\label{thm:scalar-minus-five-jordan-sixty-five-image}
+固定as4の\path{thm:moduli-qh3-four-components}における四つの通常成分
+$Z_{\mathrm J,\eta}$、$\eta^4=-1$ の全標準AS点は、indexed側で
+$\mathcal C_{65}$ に入る。
+定義族(NJ)の四つの零母数点 $\mathsf J_\eta(0)$ は全てindexed同型であり、
+その共通点は周囲の射影階数六軌跡で滑らかな65次元点である。
+ここでの通常成分の相違は、indexed成分の相違にはならない。
+\end{theorem}
+\begin{proof}
+(NJ)の文字順 $(x,y,z,t)$ で
+\[
+ H_\eta=\operatorname{diag}(1,\eta^2,-1,\eta^{-1}),\qquad
+ B_\eta=\operatorname{diag}(1,1,1,\eta^2)
+\]
+とする。母数零の六関係空間 $R_\eta$ は $H_\eta\otimes H_\eta$ で保たれ、
+$H_\eta^8=I$ である。右twistの後に共通基底 $B_\eta$ を施すと
+\[
+ R_\eta(I\otimes H_\eta^{-1})^{\mathsf t}
+                 (B_\eta\otimes B_\eta)^{\mathsf t}
+       =R_* .
+\]
+$R_*$ は固定四次表(QH2)第三行の
+$h=-1,a=d=\ell=0,m=1$ の六平面で、$\eta$ に依存しない。
+表の第三行とスカラー負型の(NJ)を同じ名称の族として扱ってはいない。
+この等式は\path{computations/verify_relation_symmetrizer.py}へ外部の両六平面と
+上の行列を渡し、$\mathbb Q[\eta]/(\eta^4+1)$ 上で通常自己同型性と
+両向きの行空間包含を確認する。全三行チャートの列は零始まりで
+$(0,1,2,3,6,7)$、行列式はいずれも非零である。
+最小多項式全体での等式なので四つの根全てに成立する。
+通常自己同型の整数冪が全整数辺にindexed同型を与える。
+従って前定理の肯定的境界包含により、四零点は $\mathcal C_{65}$ に入る。
+
+最高直線も独立に回収する。
+\path{computations/verify_external_eighth_images.py}の
+\texttt{recovered\_support\_twist}は、六関係から全480交叉式を作り、
+その一次元核と全四隣接階数6を $\mathbb Q(\eta)$ 上で検証する。
+全33非零支持の $H_\eta$ 指標は1であり、
+$\nu=-I$, $H_\eta^4=\operatorname{diag}(1,1,1,-1)$ から
+twist後の中山は $(-1,-1,-1,1)$ となる。全256回転式も確認する。
+良素数97、$\eta\mapsto64$ で、回収した最高の二隣接階数は6を保ち、
+両Schur微分を合わせた階数は190である。
+従って標数零のアフィン接次元は $256-190=66$ 以下である。
+既知の $\mathcal C_{65}$ の錐は66次元なので、局所次元と接次元が一致する。
+この点は全周囲軌跡で滑らかであり、通過成分は $\mathcal C_{65}$ だけである。
+軌道微分の階数61や対向階数10を成分次元の代用にはしていない。
+有限計算はAS性を判定せず、源の全次数AS性は固定定理から取る。
+
+各 $Z_{\mathrm J,\eta}$ は全母数(NJ)の通常飽和閉包で既約である。
+最高直線の正則開 $U_\eta$ はその零母数点と全標準AS点を含む。
+零点の周囲で唯一の成分が $\mathcal C_{65}$ なので、$U_\eta$ の非空開がこの成分へ写る。
+その閉逆像は既約な $U_\eta$ 全体となり、全母数と全AS境界の包含が従う。
+特殊点の自己同型 $H_\eta$ が非零母数でも自己同型であるとは仮定していない。
+これにより、混合階数五の固定十閉包のうち未処理なのは $Z_{5,\mathrm{bal}}$ だけとなる。
+\end{proof}
+
 \begin{theorem}[混合階数五の対角Ore閉包の全所属]
 \label{thm:scalar-minus-five-diagonal-ore-image}
 固定as4の\path{MODULI_MIXED_FIVE_XP_CLOSURE.tex}における通常成分 $Z_{xp}$ の
