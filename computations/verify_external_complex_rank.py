@@ -17,6 +17,9 @@ Optional row_combinations contains column, terms=[{row, coefficient:[a,b,d]}]
 and optional replace_row. Each complete row identity is checked by polynomial
 cross multiplication. Replacement requires a unit coefficient on that row;
 otherwise a dependent row is appended. The indicated entry must have unit norm.
+Optional max_whole_pivots stops after that many certified whole pivots and
+exports the exact residual. Reaching this limit says nothing about further
+unit pivots; it never changes the meaning of expected_rank.
 
 Output stores the remaining complex matrix and exact complex/realification
 rank offsets. For rational source relations the realification is the middle
@@ -214,6 +217,8 @@ for combination in data.get('row_combinations', []):
 variable = data.get('pencil_variable')
 xi_index = data['parameters'].index(variable) if variable else None
 pivots = []
+pivot_limit = data.get('max_whole_pivots')
+assert pivot_limit is None or (isinstance(pivot_limit, int) and pivot_limit >= 0)
 t0 = time.monotonic()
 stages = []
 
@@ -230,11 +235,11 @@ def leading(v):
 def save(suffix):
     cols = sorted({j for row in rows.values() for j in row})
     mat = [[row.get(j, C()).text() for j in cols] for row in rows.values()]
-    Path(args.output + suffix).write_text(json.dumps(dict(parameters=data['parameters'], unit_polynomials=data['unit_polynomials'], complex_pivots=pivots, matrix=mat, shape=[len(mat), len(cols)], needed_rank=max(0, data['expected_rank'] - len(pivots)), leading_stages=stages, field='Q(i)', source_kind=source_kind, complex_rank_offset=len(pivots), realification_rank_offset=2 * len(pivots), row_combinations_verified=verified_combinations, limits='Offsets concern only this supplied matrix or Fourier block; no AS or full-indexed smoothness assertion.')))
+    Path(args.output + suffix).write_text(json.dumps(dict(parameters=data['parameters'], unit_polynomials=data['unit_polynomials'], complex_pivots=pivots, matrix=mat, shape=[len(mat), len(cols)], needed_rank=max(0, data['expected_rank'] - len(pivots)), leading_stages=stages, field='Q(i)', source_kind=source_kind, complex_rank_offset=len(pivots), realification_rank_offset=2 * len(pivots), row_combinations_verified=verified_combinations, whole_pivot_limit=pivot_limit, stopped_at_pivot_limit=bool(rows) and pivot_limit is not None and len(pivots) >= pivot_limit, limits='Offsets concern only this supplied matrix or Fourier block; no AS or full-indexed smoothness assertion. A pivot limit does not exclude additional unit pivots.')))
 
 def whole(preserve=True):
     count = 0
-    while rows:
+    while rows and (pivot_limit is None or len(pivots) < pivot_limit):
         counts = {}
         for row in rows.values():
             for j in row:
@@ -266,9 +271,11 @@ def whole(preserve=True):
         pivots.append([i, j])
         print('whole pivot', len(pivots), 'rows', len(rows), 'sec', round(time.monotonic() - t0, 1), flush=True)
     return count
-while rows and variable:
+while rows and variable and (pivot_limit is None or len(pivots) < pivot_limit):
     whole()
     save('.checkpoint')
+    if pivot_limit is not None and len(pivots) >= pivot_limit:
+        break
     used_rows = set()
     used_cols = set()
     lp = []

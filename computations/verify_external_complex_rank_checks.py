@@ -24,6 +24,12 @@ def check():
         dict(row=0, coefficient=['1','0','1']), dict(row=1, coefficient=['-1','0','1'])])
     cases.append((common | dict(matrix=real([['p'],['p-1']]), expected_rank=1,
                                row_combinations=[combination]), 1))
+    for pencil in (False, True):
+        limited = common | dict(matrix=real([['1', '0'], ['0', '1']]), max_whole_pivots=1)
+        if not pencil:
+            limited.pop('pencil_variable')
+        cases.append((limited, 1))
+    cases.append((common | dict(matrix=real([['1']]), max_whole_pivots=0, expected_rank=1), 0))
     with tempfile.TemporaryDirectory(prefix='nc-p3-complex-checks-') as directory:
         src, dst = (Path(directory) / 'input.json', Path(directory) / 'output.json')
         for data, expected in cases:
@@ -34,6 +40,9 @@ def check():
             assert answer['realification_rank_offset'] == 2 * expected
             assert answer['needed_rank'] == data['expected_rank'] - expected
             assert answer['row_combinations_verified'] == len(data.get('row_combinations', []))
+            if 'max_whole_pivots' in data:
+                assert answer['stopped_at_pivot_limit']
+                assert answer['whole_pivot_limit'] == data['max_whole_pivots']
         bad = common | dict(matrix=[[['0', '0', '0']]])
         src.write_text(json.dumps(bad))
         run = subprocess.run([sys.executable, str(script), '--input', str(src), '--output', str(dst)], capture_output=True, text=True)
@@ -45,6 +54,6 @@ def check():
         src.write_text(json.dumps(bad))
         run = subprocess.run([sys.executable, str(script), '--input', str(src), '--output', str(dst)], capture_output=True, text=True)
         assert run.returncode != 0  # The displayed combination is1, but its replacement coefficient p is not a unit.
-    return 'PASS: known determinant and character ranks, norm units, full row combination, invalid replacement and zero-denominator rejection.'
+    return 'PASS: known ranks, norm units, full row combination, rejected invalid denominators/replacements, and exact residuals at pivot limits0/1.'
 if __name__ == '__main__':
     print(check())

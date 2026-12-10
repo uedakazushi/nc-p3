@@ -1,18 +1,18 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1902,
+  "mathematical_version": 1903,
   "organization_revision": 6,
-  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三の全AS点認証を保持。基礎単元64ellを作る明示的列恒等式から53複素pivot、7x41残余L、全特殊化でrankN=106+rank(realification(L))を認証した。残る必要複素階数は4。全287要素はxi次数3以下、各4次小行列式はSchurの8次小行列式恒等式により次数8以下である。個別小行列式と二項和のノルムによる両指標階数の全幾何点判定も証明。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
+  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三の全AS点認証を保持。二枝T=±1でのノルム単元値から全基礎のBezout恒等式を構成し、54複素pivot、6x41残余M、全特殊化でrankN=108+rank(realification(M))を認証した。残る必要複素階数は3。全246要素はxi次数3以下、各3次小行列式は一次表示の8次小行列式へ戻せる。個別及び二項和のノルムによる両指標判定を保持。T=-1の閉枝は全点で残余階数2を認証し、全AS点がindexed滑らか・唯一のWalsh通過成分と確定した。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v202",
+  "source_baseline": "research/BASELINE.md v203",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
       "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks",
       "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test"
     ],
-    "checked": "基礎ノルム単元による二列恒等式と、その全8行の交差積を検査。転置の可逆操作と1 pivotの完了出力から53/106を合成した。全287要素の次数を確認し、四pivot後のSchur小行列式による次数8評価を直接点検。ノルムと二項和ノルムの両指標階数判定を、分裂幾何点の二座標によって証明した。",
+    "checked": "二枝T=±1のGのノルム単元値、補間Wと正確な多項式商V、VF+WG=1を直接検査。公開生成器の全入力・両係数を完了した全7行検証と照合。上限1での正確なpivot後残余を用い、未完の一般探索の途中計数を使わない。従属列追加が階数を変えず、一次表示への持上げと5+3=8のSchur次数上界を保つことを自己点検。 T=-1閉枝の574実虚要素の有理引戻し、追加2 pivot、選択36個の複素2次小行列式、8因子の積と唯一の極小7因子集合、Uの一次所属のlift恒等式を確認。全FDCの既認証第一・第三とWalsh局所次元下界を合わせ、全閉枝の接76・滑らかさ・唯一成分を自己点検した。",
     "limits": "単独自己点検。FDC中央全点階数114・全indexed滑らかさ・全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
@@ -67,7 +67,7 @@
     {
       "command": "python computations/verify_external_complex_rank_checks.py",
       "result": "PASS",
-      "scope": "det1/detxi real pencils, imaginary det-1, allowed and forbidden p+i norm, polynomial-ring imaginary ranks60/60, zero-denominator rejection. Full row-combination replay, specified entry and rejection of a nonunit replacement coefficient."
+      "scope": "det1/detxi real pencils, imaginary det-1, allowed and forbidden p+i norm, polynomial-ring imaginary ranks60/60, zero-denominator rejection. Full row-combination replay, specified entry and rejection of a nonunit replacement coefficient. Exact remaining matrices with pivot limits0/1 in general and affine modes; reaching a limit makes no maximality claim."
     },
     {
       "command": "verify_external_complex_rank.py on original global FDC xi relations withDelta inverted",
@@ -83,6 +83,21 @@
       "command": "Second and third full unit-row replacements, followed by public exact paired elimination",
       "result": "PASS_REDUCTION_ONLY",
       "scope": "1+2 additional whole pivots; intermediate10x44 degree2 and intermediate8x42 degree3; all denominators base units. Total52 complex/104 rational. This intermediate remaining complex rank5 was not certified at that stage; the following column identity reduces it to4."
+    },
+    {
+      "command": "prepare_external_fdc_two_branch_pivot.py and completed full paired verifier with max_whole_pivots=1",
+      "result": "PASS_REDUCTION_ONLY",
+      "scope": "Exact F,G, both branch values, division without a new F pole, all7-entry dependent-row replay. One completed pivot[41,2],41x6 output, final6x41 requiring rank3; all246 entries have xi degree at most3 and denominator degree0. The public prepared weights and matrix exactly match the completed verifier input."
+    },
+    {
+      "command": "Real/imaginary rational pullbacks to both T=+/-1 graphs and paired exact reductions",
+      "result": "PASS_REDUCTION_ONLY",
+      "scope": "Each graph:574 rational entries and full allowed-open inverse image checked. Starting at53, plus adds2 pivots and gives5x38 rank2 residual; minus adds2 and gives5x39 rank2 residual. The f-open adds1 and gives6x40 rank3 residual. The separate global54-pivot count is not added."
+    },
+    {
+      "command": "Selected36 complex2-minors and factor cover on the entire T=-1 branch",
+      "result": "CERTIFIED_COVER",
+      "scope": "8 exact nonunit norm factors; sole minimal transversal[0,1,2,3,4,6,7]. Its ideal contains the allowed-unit product with power1, checked by explicit polynomial lift. Central rank114 and indexed smoothness follow at every geometric AS point of this branch. The T=+1 cover is still pending."
     },
     {
       "command": "Exact new two-column identity, full8-entry replay and completed paired elimination",
@@ -123,11 +138,11 @@
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 16,
+    "scope_pages": 17,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Rational-block lemma and norm-polarization proof page2, central criterion and new column identity with Schur bound pages15–16, and plan page1 visually reviewed; zero overfull/underfull boxes.",
+    "visual_review": "New two-branch normalization, both branch values, exact polynomial Bezout division, dependent-column pivot and Schur degree bound on page16 visually reviewed; immediate context page17 and plan page1 also reviewed. Zero overfull/underfull boxes. Final page17 containing the complete T=-1 branch proof and adjacent statement visually reviewed after the final build.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -140,14 +155,14 @@
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
     "result_count": 2785,
-    "current_description": "全2785既存結果を保持。53複素pivotの列恒等式と、ノルム及び二項和による正確な両指標判定へ強化。"
+    "current_description": "全2785既存結果と外部認識ノートを保持。中央を全基礎54複素pivotへ強化し、二枝の正確な入力生成と上限付き残余出力を再現資産に追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targeta54a5e3357c1 synchronized in hub353bc2ee7763 v1.277; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous integrated target30fb6a09fdd2 synchronized in hub1901e7a1cc6b v1.279; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
