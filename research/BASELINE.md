@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v169
+# 依存・一次文献・証明位置 — 2026-12-09 / v170
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1565,3 +1565,10 @@ Q2再現：原典QH2第二行のh=i,ell=0、任意m!=0,dの六関係をrelations
 PH1再現：gammaを原始八乗根としてp=gamma²,h=gamma^-1,zeta=epsilon gamma²、epsilon=±1を固定表へ入れる。verify_external_eighth_images.pyのmode=recovered_support_twistへrelations,cyclotomic_order=8,root_symbol=a,nakayama_exponents=[0,0,0,4],twist_exponents=[4,6,0,1],top_character_exponent=4,expected_nakayama_exponents=[4,4,4,4]を渡す。両符号で全480核一次元、全256巡回、全四隣接6、非零33語の指標gamma4がPASS。四円分共役が全八点を覆う。prime=97,root_residue=64の追加探索では対向8/6・接上界77/76であり、これらだけで特定成分や滑らかさを主張しない。係数表・最高JSONは外部一時入力だけに置く。
 
 追加の正負剛性二軌道（同MODULI_TRIPLE_SIGNED_FINITE冒頭）の最高も全480核から回収した。良97で双方とも対向下界10・接上界66・軌道下界61だが、肯定的成分所属は未証明。固定対角基底で位数8の通常twistだけを調べた範囲にはスカラー/二対二符号への帰着はなかった。別の四位置基底や成分内変形を排除する結果ではない。
+
+### 三重負四次全表示の接続とPH1反転像
+固定DIRECT336/337とas4-moduliの同既約性命題を継続採用。Q4,h=iの(m,a)=(1,0)からQH2第三行の(h,m,a,d,ell)=(-1,1,0,0,0)へ、主稿thm:negative-hyperplane-fourth-sixty-five-imageの四対角基底が全四辺を移す。verify_relation_symmetrizer.py --gaugeへ外部六関係・比較先六関係・四generator_changes、minor_columns=[0,1,3,5,6,7]を渡す。係数はQ(i)の定数なのでsymbolsに未使用の一変数を置きunit_polynomials=[]とする。全行列式-iでPASS。全480最高回収、良97のSchur190・軌道61・対向下界10。既知C65包含と下界66から一意成分を得て両hの全源AS閉包へ延ばした。
+
+Q5全域の再現：p=a²,h=a、aは原始八乗根、原典QH2第五行の任意m!=0,dを用いる。最高のw_zzzz=1で正規化し、六点(1,0),(-1,0),(2,0),(1,1),(-1,1),(1,2)の全480核から1,m,d,m²,md,d²の候補を補間する。次数上界を未証明で仮定するのではなく、候補に全係数で巡回と全480所属式を検証し、固定AS入力の最高一次元性から真の最高と一致させる。verify_external_opposite_symmetry.pyへrelations,tensor,parameters=[m,d],unit_polynomials=[m],cyclotomic_order=8,root_symbol=a,nakayama_exponents=[4,4,4,0],opposite_diagonal=[1,-1,1,a²],relation_membership_only=trueを渡す。全480所属・全256二交換・定数非零係数・全係数の正則性がPASS。一般隣接6,6・対向8だが、特殊階数とASは別の源入力。全四根は円分共役で覆う。二母数有理関数体で36Gram変数を直接消去する方法は式が増大するため中止し、この短い候補生成と全恒等式確認へ置き換えた。
+
+PH1八根にもopposite_diagonal=[1,-1,1,-a²]を使う。前節の二符号入力に元最高を加えて同checkerへ渡すと、全480核一次元、全256反対位置式、対向階数8/6がPASS。従って八点全てのB所属が得られる。低い対向階数と有限点台から75次元成分を推論していない。Q5のd0点も対向6で有限点台を持つが、既存の有限窓75次元判定は対向>10を要求し適用外である。Q5のB所属は全母数の実対称化で証明した。

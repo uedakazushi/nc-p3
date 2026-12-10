@@ -2442,9 +2442,78 @@ $\mathbb G_m\times\mathbb A^2$ の飽和像閉包で既約である。
 全graded忘却ファイバーの決定はこの包含とは別である。
 \end{proof}
 
-\begin{proposition}[純反転四次の孤立八対象のスカラー負型表示]
+\begin{theorem}[三重負第四族の両根の全65次元像]
+\label{thm:negative-hyperplane-fourth-sixty-five-image}
+固定as4の二つの通常成分 $Z_{\mathsf Q_{4,h}}$、$h=\pm i$ の全標準AS像は
+$\mathcal C_{65}$ に含まれる。二つの源成分も第一・第二源と同じindexed成分へ合流する。
+\end{theorem}
+\begin{proof}
+$h=i,(m,a)=(1,0)$ を取る。原典の文字順に対し、四位置の係数作用を
+\[
+\begin{aligned}
+ G_0&=\operatorname{diag}(i,-1,i,1),&G_1&=\operatorname{diag}(-1,i,-1,1),\\
+ G_2&=\operatorname{diag}(-i,1,-i,1),&G_3&=\operatorname{diag}(1,-i,1,1)
+\end{aligned}
+\]
+とする。この四周期基底は全整数辺の関係を、QH2第三行の
+$(h,m,a,d,\ell)=(-1,1,0,0,0)$ の六関係へ移す。
+\path{verify_relation_symmetrizer.py --gauge}で $\mathbb Q(i)$ 上の四辺を比較し、
+六列 $(0,1,3,5,6,7)$ の各行列式が $-i$ であることを確認する。
+第三行の全AS像は定理\ref{thm:negative-hyperplane-first-sixty-five-image}により
+$\mathcal C_{65}$ に含まれる。
+
+元の六関係から回収した全480最高交叉核は一次元であり、97上の $i=22$ で
+隣接階数6、対向階数下界10、Schur微分階数190、軌道階数61となる。
+従って接上界66と既知の成分下界66が一致し、この点は滑らかで通過成分も一つである。
+固定命題\path{prop:moduli-negative-triple-components}の
+$\mathbb G_m\times\mathbb A^1$ という既約源と最高直線の正則射を使えば、
+全 $(m,a)$ と通常閉包の全AS点へ包含が延びる。
+$h=-i$ は全恒等式の円分共役で、比較先の第三行は有理係数の同じ点である。
+従って両根について同じ $\mathcal C_{65}$ を得る。
+全次数AS性には固定DIRECT337を用いる。通常表示があるので全像の最小周期は1である。
+\end{proof}
+
+\begin{theorem}[三重負第五族の四根の全反転像]
+\label{thm:negative-hyperplane-fifth-bisymmetric-image}
+固定as4の四つの通常成分 $Z_{\mathsf Q_{5,p,h}}$、$p^2=-1,ph^2=-1$ の
+全標準AS像は反転74次元成分 $\mathcal B$ に含まれる。
+\end{theorem}
+\begin{proof}
+原始八乗根 $a$ に対して $p=a^2,h=a$ とする。
+固定QH2第五行の全域は $m\ne0,d\in k$ であり、最高を $w_{zzzz}=1$ と規格化する。
+原典の文字順で
+\[
+                   D=\operatorname{diag}(1,-1,1,p)
+\]
+と置く。全母数で
+\[
+       b=(I\otimes I\otimes D\otimes D)w,
+       \qquad b_{ijkl}=b_{kjil}=b_{ilkj}
+\]
+が成立する。$D$ は一定可逆なので、これは四位置の実同型である。
+
+検算では $\mathbb Q(a)[m,d]$ 上の二次多項式候補を作り、全巡回式と
+六関係への全480所属式を恒等的に確認する。
+候補の構成には $(m,d)=(1,0),(-1,0),(2,0),(1,1),(-1,1),(1,2)$ の六点で最高を回収し、
+$1,m,d,m^2,md,d^2$ で補間すればよい。
+補間の有限点一致を証明とはしない。得た候補が全480式を満たし、$w_{zzzz}=1$ であることと、
+固定全次数AS入力による最高核の一次元性が、各許容点で実際の最高との一致を与える。
+\path{computations/verify_external_opposite_symmetry.py}の
+\texttt{relation\_membership\_only}指定はこの480式を照合し、核次元を再計算したとは報告しない。
+その後の全256係数の二対向恒等式も、同じ数体の関数体で正確に検証する。
+逆元にする非定数式は $m$ だけであり、$d=0$ や特殊な非零 $m$ を除かない。
+
+定理\ref{thm:all-bisymmetric-as-closure}により、この全AS族は $\mathcal B$ に含まれる。
+四円分共役が四つの $(p,h)$ を尽くすので全根について成立する。
+最高直線の正則射による閉逆像を使えば、四つの通常源閉包の全標準AS境界も含む。
+一般対向階数8から特殊点のAS性を推定せず、原典DIRECT337の全次数証明を使っている。
+全像の最小周期は通常表示から1である。
+\end{proof}
+
+\begin{proposition}[純反転四次の孤立八対象の負型表示と反転像]
 \label{prop:positive-hyperplane-eight-scalar-minus}
 固定DIRECT338のPH1の八対象は全て、スカラー負型の通常AS表示を持つindexed対象である。
+さらに八対象のindexed像は全て反転成分 $\mathcal B$ に属する。
 \end{proposition}
 \begin{proof}
 原始八乗根 $\gamma$ を選ぶ。原典の全群に属する
@@ -2463,7 +2532,11 @@ $\mathbb Q(\gamma)$ の四共役と二符号が八対象を尽くす。
 両符号とも最高の非零33語の $H$ 指標は全て $\gamma^4$ である。
 新中山の四指数は全て4となり、同じ数体での恒等式が全共役を含む。
 PH1の全次数AS性は固定出典の正規正則元と二次Ore拡大の証明を入力とする。
-ここではスカラー負型への正の帰着を示し、その像閉包の全成分同定を追加では主張しない。
+さらに、元のPH1最高に対し $D=\operatorname{diag}(1,-1,1,-p)$ と取ると、
+$(I\otimes I\otimes D\otimes D)w$ は両反対位置交換で不変となる。
+同じ二符号を\path{verify_external_opposite_symmetry.py}へ渡し、全480最高交叉と
+全256係数の二対向式を数体上で照合した。対向階数は二符号で8と6である。
+定理\ref{thm:all-bisymmetric-as-closure}により、全八根の肯定的な $\mathcal B$ 所属を得る。
 \end{proof}
 
 \begin{theorem}[Jordan四成分の全65次元像と共通滑らかな接点]

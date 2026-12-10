@@ -1,27 +1,28 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1848,
+  "mathematical_version": 1849,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の正交換子域・m4・m6とm5九閉包を接続済み。Y・RP2はWalsh。二対二符号は二奇関係全域を被覆、四奇関係もOC1反射型以外を低位像閉包へ還元。三重負Q2全AS閉包もQ1と同じC65へ入り、正三重PH1八点はスカラー負型へ還元。C5bal/CPとWalshの同定、OC1反射、三重符号残部、位数4X、全indexed大域被覆・全点分類は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の正交換子域・m4・m6とm5九閉包を接続済み。Y・RP2はWalsh。二対二符号はOC1反射型以外を被覆または低位像閉包へ還元。三重負の四次五表示全域は第一〜第四がC65、第五がB。正三重PH1八点もB。C5bal/CPとWalshの同定、OC1反射、三重符号の三次以下と追加剛性二点、位数4X、全indexed大域被覆・全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v169",
+  "source_baseline": "research/BASELINE.md v170",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:negative-hyperplane-second-sixty-five-image",
+      "sections/terminal_image_reductions.tex:thm:negative-hyperplane-fourth-sixty-five-image",
+      "sections/terminal_image_reductions.tex:thm:negative-hyperplane-fifth-bisymmetric-image",
       "sections/terminal_image_reductions.tex:prop:positive-hyperplane-eight-scalar-minus"
     ],
-    "checked": "Q2の二周期係数作用の向き、全母数で六列行列式-m²、一意接点の正の所属と次元下界、既約源への延長。PH1の最高指標を含めたtwistと二符号・四共役の尽性。",
-    "limits": "単独自己点検。固定as4の全次数AS・源既約性・FH2境界包含は採用入力。全外部コードを独立再実行していない。正負剛性二点、OC1反射、低位像閉包同定、全indexed分類は未完。"
+    "checked": "Q4四周期の全辺一致と一意接点。Q5二次候補の全480所属と定数非零正規化、全対向式と円分全根、AS入力に基づく全点最高一意性。PH1二符号のB所属。有限点台だけで75次元下界を使わないことを確認。",
+    "limits": "単独自己点検。固定as4の全次数ASと源既約性は採用入力。Q5全族では核次元再計算を省きAS定理の一次元性を用いる。残る三重符号低次数、追加二剛性点、OC1反射、全indexed分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned DIRECT336/337/338 and MODULI_TRIPLE_SIGNED_FINITE",
-      "Pinned as4-moduli prop:moduli-negative-triple-components",
-      "Existing full Q1 image in C65 and top-character twist formula"
+      "Pinned DIRECT336/337/338 and ordinary source irreducibility",
+      "All-AS bisymmetric closure theorem",
+      "Full QH2 third-row image in C65"
     ],
-    "retained_not_reexecuted": "全2705結果と資産を保持。二結果と直接依存を選択検証。",
+    "retained_not_reexecuted": "全2707結果を保持。二結果を追加し既存PH1結果を強化。直接依存を選択検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -66,19 +67,19 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_relation_symmetrizer.py --gauge EXTERNAL_Q2_TO_Q1.json",
+      "command": "python computations/verify_relation_symmetrizer.py --gauge EXTERNAL_Q4_TO_Q3.json",
       "result": "PASS",
-      "scope": "Whole Q(i,sqrt2)[m,m^-1,d], all four edge inclusions, chart determinants-m². Default Q(i) behavior rechecked on the existing CY zero-LM whole-family gauge."
+      "scope": "Four constant invertible matrices, every edge minor-i; good97 source tangent upper66."
     },
     {
-      "command": "Q2 anchor: full480 highest recovery, exact opposite rank, verify_external_finite_window.py --ranks-only",
+      "command": "python computations/verify_external_opposite_symmetry.py --input EXTERNAL_Q5_FAMILY.json",
       "result": "PASS",
-      "scope": "m1,d2,ell0, exact opposite10 and good97 tangent upper66, orbit61."
+      "scope": "Q(zeta8)(m,d), all480 membership only, all256 swaps, m as sole inverted parameter. Top dimension1 is an adopted source-AS consequence."
     },
     {
-      "command": "python computations/verify_external_eighth_images.py --input EXTERNAL_PH1_SIGN.json",
+      "command": "python computations/verify_external_opposite_symmetry.py --input EXTERNAL_PH1_SIGN.json",
       "result": "PASS",
-      "scope": "Both epsilon signs over Q(zeta8), full480, all256 rotation, 33 top weights and all Galois conjugates."
+      "scope": "Both signs, full480 dimension1 and all256 swaps, all eight conjugate parameters. Existing separated-two full480 mode also rerun successfully."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -87,10 +88,10 @@
     }
   ],
   "tex": {
-    "result": "PASS_SCOPED",
+    "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper84pages and plan5pages; new proof pages43–44 visually inspected; no overfull/underfull or fatal errors.",
+    "scope": "Terminal/Ore/half-period scoped wrapper85 pages; plan5 pages. New pages44–45 visually checked; no overfull/underfull boxes. Scope-external references remain unresolved as documented.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -100,15 +101,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2707,
-    "current_description": "全2705結果を保持。Q2全AS閉包のC65像とPH1八対象のスカラー負型表示を追加。"
+    "result_count": 2709,
+    "current_description": "全2707結果を保持。Q4両根のC65像・Q5四根のB像を追加し、PH1八点のB所属を既存結果に統合。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetc97b8cc26077 synchronized in hub7becb3d589a3 v1.214; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetbf3e8e0d7040 synchronized in hubf41deca332a3 v1.215; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

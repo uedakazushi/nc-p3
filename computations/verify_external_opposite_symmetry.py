@@ -8,7 +8,9 @@ matrices regular and invertible on the declared localization. Optional klein_coc
 standard nontrivial Klein cocycle and verifies total character1 and color
 ranks2211 or1122. unit_polynomials specifies the open parameter domain.
 Optional relations supplies six quadratic rows and certifies the full480
-highest intersection line before any basis change. Default coefficient
+highest intersection line before any basis change. If relation_membership_only
+is true, check all480 equations without recomputing kernel dimension; the
+one-dimensional top then remains an explicit source-AS hypothesis. Default coefficient
 field Q(a), a primitive eighth root. Source AS over its stated whole domain
 is an external hypothesis. Polynomial identities include special values;
 generic ranks do not certify AS or special-fiber ranks. No source table is
@@ -63,6 +65,7 @@ def certificate(data):
     words=list(product(range(4),repeat=4));index={q:j for j,q in enumerate(words)}
     w=list(map(parse,data['tensor']));assert len(w)==256
     recovered=False
+    membership=False
     if 'relations' in data:
         R=DomainMatrix([list(map(parse,row))for row in data['relations']],(6,16),field)
         assert R.rank()==6
@@ -75,9 +78,11 @@ def certificate(data):
                     equations.append([ann[4*q[pos]+q[pos+1]][j]
                         if tuple(q[k]for k in rest)==outside else field.zero for q in words])
         E=DomainMatrix(equations,(480,256),field)
-        assert E.rank()==255
         assert (E*DomainMatrix([[v]for v in w],(256,1),field)).is_zero_matrix
-        recovered=True
+        membership=True
+        if not data.get('relation_membership_only',False):
+            assert E.rank()==255
+            recovered=True
     if parameters:
         assert all(localized_unit(v.denom)for v in w)
     assert any(v and constant(v) for v in w)
@@ -127,6 +132,7 @@ def certificate(data):
         assert colors in ([2,2,1,1],[1,1,2,2])
     return {'field':str(field),'polynomial_family':not units,'constant_nonzero_top_coefficient':True,
             'supplied_relations_full_480_top_line_checked':recovered,
+            'supplied_relations_all_480_membership_checked':membership,
             'inverted_parameter_polynomials':data.get('unit_polynomials',[]),
             'common_constant_pre_basis':'pre_basis' in data,
             'regular_invertible_four_position_bases':'slot_bases' in data,
