@@ -12,6 +12,76 @@ import sympy as sp
 from sympy.polys.rings import PolyElement
 
 
+def flint_determinant(matrix):
+    """Exact Q-polynomial determinant by content extraction and Bareiss.
+
+    Nonunit contents are multiplied back. Every Bareiss division is checked
+    for zero remainder: it computes a polynomial identity and does not remove
+    parameter points where an intermediate pivot vanishes.
+    """
+    from flint import fmpq_mpoly_ctx
+
+    size = len(matrix)
+    assert size and all(len(row) == size for row in matrix)
+    ring = matrix[0][0].ring
+    assert ring.domain == sp.QQ and all(value.ring == ring for row in matrix for value in row)
+    ctx = fmpq_mpoly_ctx.get([str(g) for g in ring.gens], ordering='lex')
+    original = [[ctx.from_dict(dict(value)) for value in row] for row in matrix]
+    work = [row[:] for row in original]
+    row_scale, column_scale = [ctx.constant(1)]*size, [ctx.constant(1)]*size
+    for i in range(size):
+        nonzero = [value for value in work[i] if value]
+        if not nonzero:
+            return ring.zero
+        common = nonzero[0]
+        for value in nonzero[1:]:
+            common = common.gcd(value)
+        row_scale[i] = common
+        for j in range(size):
+            work[i][j], remainder = divmod(work[i][j], common)
+            assert not remainder
+    for j in range(size):
+        nonzero = [work[i][j] for i in range(size) if work[i][j]]
+        if not nonzero:
+            return ring.zero
+        common = nonzero[0]
+        for value in nonzero[1:]:
+            common = common.gcd(value)
+        column_scale[j] = common
+        for i in range(size):
+            work[i][j], remainder = divmod(work[i][j], common)
+            assert not remainder
+    assert all(original[i][j] == row_scale[i]*work[i][j]*column_scale[j]
+               for i in range(size) for j in range(size))
+    previous, sign = ctx.constant(1), 1
+    for k in range(size-1):
+        choices = [(len(work[i][j].to_dict()), i, j)
+                   for i in range(k, size) for j in range(k, size) if work[i][j]]
+        if not choices:
+            return ring.zero
+        _, i, j = min(choices)
+        if i != k:
+            work[k], work[i] = work[i], work[k]
+            sign = -sign
+        if j != k:
+            for row in work:
+                row[k], row[j] = row[j], row[k]
+            sign = -sign
+        pivot = work[k][k]
+        for i in range(k+1, size):
+            for j in range(k+1, size):
+                numerator = pivot*work[i][j]-work[i][k]*work[k][j]
+                work[i][j], remainder = divmod(numerator, previous)
+                assert not remainder
+            work[i][k] = ctx.constant(0)
+        previous = pivot
+    determinant = sign*work[-1][-1]
+    for value in row_scale+column_scale:
+        determinant *= value
+    return ring.from_dict({tuple(int(e) for e in powers): coefficient
+                           for powers, coefficient in determinant.to_dict().items()})
+
+
 @contextmanager
 def flint_polynomials():
     from flint import fmpq_mpoly_ctx, fmpz_mpoly_ctx

@@ -29,6 +29,15 @@ Optional `pencil_general_finish` follows the pencil reduction by unrestricted
 allowed-unit elimination and any requested Bezout search. The last matrix
 may then have higher degree; its actual degree is reported. This can reduce
 the size of the remaining minors without claiming an affine remainder.
+Optional `fractional_residue` keeps allowed-unit denominators until a minor
+is selected, instead of clearing denominators across every remaining column.
+It requires localized arithmetic and supports unit-only or selected-minor
+certificates. `normalize_selected_minors` additionally removes common allowed
+row and column factors, checking the exact diagonal scaling identity.
+Optional `native_determinants` computes selected rational-block determinants
+by exact FLINT Bareiss elimination, retaining every nonunit content factor.
+Only proven allowed units are then stripped. Singular handles the remaining
+ideal certificate over Q; finite samples still only select minors.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -78,6 +87,36 @@ import tempfile
 
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
+
+
+def normalize_unit_minor(matrix, factors):
+    """Remove only supplied polynomial factors and check both diagonal scales."""
+    size = len(matrix)
+    assert size and all(len(row) == size for row in matrix)
+    ring = matrix[0][0].ring
+    original = [row[:] for row in matrix]
+    matrix = [row[:] for row in matrix]
+    row_scale, column_scale = [ring.one]*size, [ring.one]*size
+    for factor in factors:
+        assert factor.ring == ring and factor and not factor.is_ground
+        for i in range(size):
+            while any(matrix[i]):
+                divisions = [value.div(factor) for value in matrix[i]]
+                if any(remainder for _, remainder in divisions):
+                    break
+                matrix[i] = [quotient for quotient, _ in divisions]
+                row_scale[i] *= factor
+        for j in range(size):
+            while any(matrix[i][j] for i in range(size)):
+                divisions = [matrix[i][j].div(factor) for i in range(size)]
+                if any(remainder for _, remainder in divisions):
+                    break
+                for i, (quotient, _) in enumerate(divisions):
+                    matrix[i][j] = quotient
+                column_scale[j] *= factor
+    assert all(original[i][j] == row_scale[i]*matrix[i][j]*column_scale[j]
+               for i in range(size) for j in range(size))
+    return matrix, row_scale, column_scale
 
 
 def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
@@ -359,6 +398,10 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
 
     localized_arithmetic = data.get('localized_unit_arithmetic', False)
     assert not localized_arithmetic or (rational_blocks and unit_factors is not None)
+    fractional_residue = data.get('fractional_residue', False)
+    assert not fractional_residue or (localized_arithmetic
+                                     and not data.get('univariate_module_certificate', False)
+                                     and not data.get('all_residual_minors', False))
     zero_powers = (0,)*len(unit_factors or [])
     monomials = {zero_powers: ring.one}
     profiles = {ring.one: (ground.one, zero_powers)}
@@ -587,6 +630,9 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
         matrix = []
         for i in ids:
             row = [rows[i].get(j, field.zero) for j in columns]
+            if fractional_residue:
+                matrix.append(row)
+                continue
             if localized_arithmetic:
                 powers = tuple(max(unit_profile(v.denom)[1][j] for v in row)
                                for j in range(len(unit_factors)))
@@ -617,7 +663,9 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
             assert polynomial_unit(divisor)
             matrix.append([v.exquo(divisor) for v in row])
         if preserving:
-            assert all(v.degree(pencil_index) <= 1 for row in matrix for v in row)
+            assert all((v.numer.degree(pencil_index) <= 1 and v.denom.degree(pencil_index) <= 0)
+                       if fractional_residue else v.degree(pencil_index) <= 1
+                       for row in matrix for v in row)
         return pivots, combinations, matrix
 
     prime, imag = data['prime'], data['sqrt_minus_one']
@@ -634,6 +682,31 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                 term = term*pow(a, e, prime) % prime
             answer += term
         return answer % prime
+
+    def evaluate_entry(value, values):
+        if not fractional_residue:
+            return evaluate(value, values)
+        return evaluate(value.numer, values)*pow(evaluate(value.denom, values), -1, prime) % prime
+
+    def prepare_minor(matrix):
+        if fractional_residue:
+            cleared = []
+            for row in matrix:
+                powers = tuple(max(unit_profile(value.denom)[1][j] for value in row)
+                               for j in range(len(unit_factors)))
+                denominator = unit_monomial(powers)
+                new_row = [value.numer.quo_ground(unit_profile(value.denom)[0])
+                           *unit_monomial(tuple(a-b for a,b in zip(powers,unit_profile(value.denom)[1])))
+                           for value in row]
+                assert all(a*value.denom == value.numer*denominator for a,value in zip(new_row,row))
+                cleared.append(new_row)
+            matrix = cleared
+        terms_before = sum(len(value) for row in matrix for value in row)
+        if data.get('normalize_selected_minors', False):
+            assert unit_factors is not None
+            matrix, _, _ = normalize_unit_minor(matrix, unit_factors)
+        return matrix, {'terms_before_unit_normalization': terms_before,
+                        'terms_after_unit_normalization': sum(len(value) for row in matrix for value in row)}
 
     def rank_chart(matrix):
         matrix = [row[:] for row in matrix]
@@ -691,10 +764,16 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
         leading_history = []
         pivots, combinations, matrix = unit_elimination(rows)
         if pencil_index is not None:
+            numerator_degree = max((int(value.numer.degree(pencil_index) if fractional_residue
+                                        else value.degree(pencil_index)) for row in matrix
+                                    for value in row if value), default=0)
+            denominator_degree = max((int(value.denom.degree(pencil_index)) for row in matrix
+                                      for value in row if value), default=0) if fractional_residue else 0
             pencil_records.append({'sector': sector, 'unit_pivots': pivots,
                                    'rows': len(matrix), 'columns': len(matrix[0]) if matrix else 0,
-                                   'degree_bound': max((int(value.degree(pencil_index)) for row in matrix
-                                                        for value in row if value), default=0),
+                                   'degree_bound': numerator_degree if denominator_degree == 0 else None,
+                                   'numerator_degree': numerator_degree, 'denominator_degree': denominator_degree,
+                                   'matrix_representation': 'rational_functions' if fractional_residue else 'polynomials',
                                    'target_residual_rank': max(expected[sector]-pivots, 0),
                                    'leading_stages': leading_history})
             if save_pencil:
@@ -770,12 +849,16 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                               'rank_lower_bound': expected[sector], 'result': 'PASS'}), flush=True)
             continue
         localized_elimination = data.get('localized_elimination_certificate', False)
+        native_determinants = data.get('native_determinants', False)
+        assert not native_determinants or rational_blocks
+        coefficients = '0' if native_determinants else '(0,i)'
+        extension = '' if native_determinants else 'minpoly=i^2+1;'
         if localized_elimination:
             variables = ','.join(f'p{j}' for j in reversed(range(len(parameters))))
-            script = f'ring base=(0,i),({variables}),lp; minpoly=i^2+1;\nideal cert=0;\n'
+            script = f'ring base={coefficients},({variables}),lp; {extension}\nideal cert=0;\n'
         else:
-            script = ('ring base=(0,i),('+','.join(f'p{j}' for j in range(len(parameters)))
-                      +',u),dp; minpoly=i^2+1;\n'
+            script = (f'ring base={coefficients},('+','.join(f'p{j}' for j in range(len(parameters)))
+                      +f',u),dp; {extension}\n'
                       +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')
         minors = []
         for k, sample in enumerate([] if data.get('all_residual_minors', False) else data['samples']):
@@ -786,16 +869,27 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
             if 'shuffle_seed' in sample:
                 random.Random(sample['shuffle_seed']).shuffle(ii)
                 random.Random(sample['shuffle_seed']+25).shuffle(jj)
-            a, b = rank_chart([[evaluate(matrix[i][j], values) for j in jj] for i in ii])
+            a, b = rank_chart([[evaluate_entry(matrix[i][j], values) for j in jj] for i in ii])
             assert len(b) == residual
             a, b = [ii[i] for i in a], [jj[j] for j in b]
-            entries = [singular_poly(matrix[i][j]) for i in a for j in b]
-            script += f'matrix N{k}[{residual}][{residual}]='+','.join(entries)+';\n'
-            script += (f'poly d{k}=det(N{k}); poly h{k}=gcd(d{k},('+singular_poly(unit_product)+')); '
-                       f'while(deg(h{k})>0){{d{k}=d{k}/h{k};h{k}=gcd(d{k},('
-                       +singular_poly(unit_product)+'));} '
-                       f'cert=cert,d{k};\n')
-            minors.append({'rows': a, 'columns': b})
+            selected_matrix, normalization = prepare_minor([[matrix[i][j] for j in b] for i in a])
+            if native_determinants:
+                from exact_mpoly_backend import flint_determinant
+                determinant = flint_determinant(selected_matrix)
+                assert determinant
+                normalization['determinant_terms'] = len(determinant)
+                determinant, _ = strip_unit_factors(determinant)
+                normalization['stripped_determinant_terms'] = len(determinant)
+                script += f'poly d{k}='+singular_poly(determinant)+f';\ncert=cert,d{k};\n'
+            else:
+                entries = [singular_poly(value) for row in selected_matrix for value in row]
+                script += f'matrix N{k}[{residual}][{residual}]='+','.join(entries)+';\n'
+                script += (f'poly d{k}=det(N{k}); poly h{k}=gcd(d{k},('+singular_poly(unit_product)+')); '
+                           f'while(deg(h{k})>0){{d{k}=d{k}/h{k};h{k}=gcd(d{k},('
+                           +singular_poly(unit_product)+'));} '
+                           f'cert=cert,d{k};\n')
+            minors.append({'rows': a, 'columns': b, **normalization})
+            print(json.dumps({'sector': sector, 'selected_minor': k, **normalization}), flush=True)
         all_minor_count = 0
         if data.get('all_residual_minors', False):
             all_minor_count = comb(len(matrix), residual)*comb(len(matrix[0]), residual)

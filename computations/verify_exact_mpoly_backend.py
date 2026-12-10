@@ -11,7 +11,31 @@ import random
 import sympy as sp
 from sympy.polys.rings import PolyElement, ring
 
-from exact_mpoly_backend import flint_polynomials
+from exact_mpoly_backend import flint_determinant, flint_polynomials
+
+
+def verify_determinants():
+    rr, x, y = ring('x,y', sp.QQ)
+    rng = random.Random(1893)
+    cases = [[[rr.zero]], [[x+y]], [[rr.zero, x], [y, rr.zero]]]
+    for size in (2, 3, 4):
+        for _ in range(4):
+            matrix = [[sum((sp.QQ(rng.randrange(-3, 4), rng.randrange(1, 4))
+                            *x**rng.randrange(2)*y**rng.randrange(2)
+                            for _ in range(3)), rr.zero)
+                       for _ in range(size)] for _ in range(size)]
+            cases.append(matrix)
+            # Nonunit contents have zeros and must be multiplied back.
+            cases.append([[(x+1)**i*value*(y-1)**j for j, value in enumerate(row)]
+                          for i, row in enumerate(matrix)])
+            cases.append([matrix[0][:] for _ in range(size)])
+            cases.append([[rr.zero]*size]+matrix[1:])
+    for matrix in cases:
+        expected = sp.Matrix([[v.as_expr() for v in row] for row in matrix]).det(method='berkowitz')
+        actual = flint_determinant(matrix)
+        assert actual == rr.from_expr(expected)
+        assert all(type(e) is int for powers in actual for e in powers)
+    return len(cases)
 
 
 def verify():
@@ -67,7 +91,9 @@ def verify():
                 reconstructed += term
             assert reconstructed == field.field.new(poly)
     assert all(getattr(PolyElement, name) is method for name, method in originals.items())
+    determinant_count = verify_determinants()
     return {'operation_comparisons': 4*len(cases), 'native_exponents': 'PASS',
+            'independent_berkowitz_determinants': determinant_count,
             'rational_power_reconstruction': 'PASS', 'method_restoration': 'PASS',
             'result': 'PASS'}
 

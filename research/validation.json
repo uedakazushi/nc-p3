@@ -1,26 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1892,
+  "mathematical_version": 1893,
   "organization_revision": 6,
-  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域で一次係数を使う段階消去を認証し、第一・第三の残余階数を9/17へ改善した。中央の既認証84と合わせ、全特異ファイバー以外の特異AS点数上界は110、通常CYでは9。全AS直線の滑らかさは三母数基礎上の37/337/69行の有限階数条件に同値。新経路は全同型な量子一次族でも検証した。全残余階数・全基礎判定・全target被覆・全同型・全交叉・完全分類は未完。",
+  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域の三ブロックを一次行列へ段階縮約し、必要な残余階数9/16/17を認証した。全特異ファイバー以外の特異AS点数上界は42、通常CYでは9。全AS直線の滑らかさは三母数基礎上の37/65/69行の有限階数条件に同値。選択小行列式は非単元因子を保持する厳密Bareiss法でも計算できる。全残余階数・全基礎判定・全target被覆・全同型・全交叉・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v192",
+  "source_baseline": "research/BASELINE.md v193",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
       "sections/terminal_image_reductions.tex:prop:fdc-global-reduced-pencils",
       "sections/terminal_image_reductions.tex:cor:fdc-full-pencil-finite-base-test"
     ],
-    "checked": "一次係数の可逆操作と全行列の階数消去を区別し、全基礎の単元性・各段階の一次性・成功時だけ反復する有限停止を点検。新しい残余階数から110/9の点数上界と37/337/69行の有限基礎判定へ接続。",
-    "limits": "単独自己点検。中央の強い段階消去と第一の6次小行列式被覆は未完。全残余階数・全基礎判定・全target被覆・完全分類・独立監査・新規性は未完。"
+    "checked": "中央の段階縮約が全基礎単元だけを使い、98個の全行列pivotを分離すること、全残余要素のxi分子次数<=1・分母次数0を点検。残余階数9/16/17から42/9の点数上界と37/65/69行の有限基礎判定へ接続。Bareiss途中除算と幾何学的局所化を区別。",
+    "limits": "単独自己点検。第一の6次小行列式被覆は未完。全残余階数・全基礎判定・全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
       "No new external source. Previously certified global FDC relation pencil, all-domain AS conditions, rank-drop gate and bounded-Bezout criterion.",
       "Leading coefficient normalization by allowed base units; exact constant pivot staircase, keeping rank contributions distinct."
     ],
-    "retained_not_reexecuted": "全2777結果と証明・再現資産を保持し、既存二結果の上界を強化。中央の基本縮約と旧全族認証は保持し、一括再計算はしない。",
+    "retained_not_reexecuted": "全2777結果と証明・再現資産を保持し、既存二結果の上界を強化。第一・第三の全域段階縮約と旧全族認証を保持し、一括再計算はしない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -65,29 +65,24 @@
   },
   "current_checks": [
     {
-      "command": "Public Fourier verifier with pencil_staircase=true, --flint, --sector 0 and --sector 2",
+      "command": "Public Fourier verifier with pencil_staircase=true, fractional_residue=true, --flint, --sector 1",
       "result": "PASS_REDUCTION_ONLY",
-      "scope": "First: leading stages13/2/2, full pivots51/1/0, total52, affine14x41 with required rank9. Third: leading stages16/2, full pivots44/0, affine22x51 with required rank17. Both full-rank verdicts remain PARTIAL."
+      "scope": "Full matrix pivots98/0; leading pivots30/0. Remainder22x87, required rank16, xi numerator degree1 and denominator degree0. Entire original base; no extra localization. Full-rank verdict remains PARTIAL."
     },
     {
-      "command": "Generic CY quantum family under G=I+t E_01, new staircase mode on all t",
+      "command": "python computations/verify_exact_mpoly_backend.py",
       "result": "PASS",
-      "scope": "Exact three ranks65/120/66 and cyclic quotient5 over Q[t], no parameter exclusions. This is an independently known invertible generator change of a constant quantum point."
+      "scope": "328 QQ/ZZ comparisons and51 independent Berkowitz determinant comparisons including singular matrices, row/column swaps and nonunit contents. All exponent types and method restoration checked."
     },
     {
-      "command": "Original Fourier path at the fixed FDC point after refactoring",
+      "command": "Selected6-minor native exact computation",
+      "result": "PARTIAL_NOT_FULL_COVER",
+      "scope": "All ten selected determinants computed exactly; selected-row denominator cross identities and allowed row/column factor identities checked. Bareiss divisions have zero remainder and nonunit contents are multiplied back. First determinant136654 terms; stripped30086. Full ideal certificate unfinished."
+    },
+    {
+      "command": "Exact original four-character ranks at(p,m,eta,xi)=(3/20,0,4/5,1)",
       "result": "PASS",
-      "scope": "Four ranks61/57/61/57 and quotient20, preserving the existing mode."
-    },
-    {
-      "command": "First-block unrestricted unit finish and degree-one bounded Bezout experiment",
-      "result": "PARTIAL_NOT_FULL_RANK",
-      "scope": "Public optional general finish:55 full-matrix pivots, remaining rank6 on11x38, maximum xi degree3. Separate degree-one bounded Bezout search adds no row. Selected6-minor cover is unfinished and is not a proof."
-    },
-    {
-      "command": "Middle-block staircase",
-      "result": "UNFINISHED_NOT_A_PROOF",
-      "scope": "Use the previously certified basic middle block, with30 pivots and residual rank84. Do not substitute unfinished pivot counts."
+      "scope": "All AS units nonzero; Delta=0 but ranks61/57/61/57 and quotient20. A selected minor divisor is not a singularity condition."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -107,7 +102,7 @@
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Changed scope pages6–8 and plan page4 viewed; formulas, option strings and Japanese text legible.",
+    "visual_review": "Changed scope pages6–8 and plan page4 viewed; strengthened98-pivot identity,42 bound and65-row condition legible. No overfull or underfull boxes.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -127,7 +122,7 @@
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetfaae0f071d68 synchronized in hub79255964cc27 v1.266; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targeta0e31a2726eb synchronized in hub59ac444a1515 v1.267; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
