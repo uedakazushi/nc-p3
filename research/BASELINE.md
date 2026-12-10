@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v184
+# 依存・一次文献・証明位置 — 2026-12-10 / v185
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1170,6 +1170,34 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 公開verify_external_positive_two_frame.pyへ既存mod97入力と--odd-diagonal 1 1 -1 -1を渡す。FSにはさらに--exact-input PATH（既存Q(i)最高テンソル、tensorの256文字列）--i-residue 22を渡す。入力は恒等比例で正規化し還元との一致を確認する。全点層・Jacobi小行列、正二周期接40・整列接25、全200 Schur式の16次までの係数を検算する。76次単元Jacobi小行列と自由座標の整数持上げが標数零の全形式曲線を定める。FD/FSともSS三次小行列付値1、q行列式2、Y評価行列式は-2/0、固有値判別式は0。誤差追跡後の判別式精度はO(t^12)/O(t^10)。有限無矛盾性そのものを全次数の証明には使わない。五中心AS開と全軌跡の滑らかさは既証を用いる。
 
 結果はCfd=Cfs=Walshで、通常源の全AS境界と共有平方境界の五中心枝も含む。有限群十四CY源の十三源が既知四成分へ接続済み。残るP源のCPとWalshの関係は未決定であり、Pの一つの周期構造での非Klein性を成分分離としない。
+
+## 非分解四交差源の全表示点の接空間
+
+非分解四交差FSCの全表示点に関する認証候補は、固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の全AS入力と既存の全源像W所属を使う。非分解四交差全正則証明 `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_NONDECOMPOSABLE_REGULAR.tex`（blob `a888bbaea62841b553d28e2993b58699ec8202f9`、全179行）を再読し、r!=0,1、W任意の全次数Koszul/CYと、W=1の自己同型群増大を確認した。`MODULI_CY_SMALL_COMMUTATORS.tex`（blob `6d1ae5612221602c3feafa013f6f1d246d968acd`、330–394行）の全源被覆・通常同型W↔2-Wを確認した。源の全像包含と全通過target成分を区別する。新規性・独立監査は未確定である。
+
+全母数入力の再構成に確認した同一固定commitのファイルは次の通り。`code/`を省略した行はその直下である。
+
+| 固定入力 | blob | 確認箇所 |
+|---|---|---|
+| research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_SYMMETRIC_CANDIDATES.tex | 4ee523a2db4adb620501560407052b473c5d0c07 | 1–95行、FSC1/FSC2 |
+| verify_cy_one_commutator_double_split_full_symmetric_candidates.py | 7b1ca8a25a6ddc3a8772051e0f17574c3f6d5efe | 1–95行、normal() |
+| verify_cy_one_commutator_double_split_full_zero_external.py | aaf771b050bb2c7e883e3b6fdf09ee85454fec55 | 1–82行、R/Fの入力経路 |
+| verify_cy_one_commutator_double_split_cross_triple_reduction.py | ce8cb506f474608fa39c84396de868bd6428ff0d | 全50行、11行のR |
+| verify_cy_one_commutator_double_split_external_both.py | 87d527f282c8a3ff1501c83bea75394da5680b7f | 1–65行、B/D/F |
+| verify_cy_one_commutator_segre_two_squares_external.py | 91c8f23ac6402e67ce82c4efc2d0a87d85364117 | 1–60行、A/AA/J/C |
+| verify_cy_one_commutator_rankfour_projections.py | 883a4559c74bbf4693bc65e2580aa239eda79aa1 | 1–55行、S4_22のU |
+| verify_cy_three_commutators_reduction.py | 1b5c665f70a8ba4cfbe7daf4068a82f6ab87aead | 1–32行、対称テンソルの1/2規約 |
+| verify_scalar_large_commutators.py | 2bea232dd16d7521b35b4ec248aad98878ba152f | 1–34行、標準交代基底と巡回規約 |
+
+再現には `normal()` の置換を、cross_triple_reduction.py のRと external_both.py のFへ適用する。関係はRの六列を転置してJSON `relations` に渡す。外部コードはトップレベルに特殊化計算を含むため、定義と上記依存だけを抽出する。全係数表・外部証明・入力JSONを公開repoへ保存しない。原座標で選択行1,2,3,4,6,7（零始まり）の行列式は-i(r-1)/64。全256係数の反巡回性と im(F)⊂im(R) をQ(i)(r,W)上で再検算し、(3,4)でtop階数6も確認した。全域の階数6とAS性は固定全正則定理を入力とする。
+
+公開 `computations/verify_external_fourier_rank_cover.py --input INPUT.json` には `parameters=[r,W]`、`unit_polynomials=[r,r-1]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`bounded_bezout_degree=2`、`prime=97`、`sqrt_minus_one=22` を渡す。`samples` は values=(3,4),(2,0),(2,2),(2,1),(-1,0),(4,1),(3,-1),(4,2)、後五点の shuffle_seed=3,4,5,6,7 とする。これらは残余小行列の選択だけに使う。四頂点を同一頂点へ潰さず、文字の巡回指標を分ける。単元消去、Bézout行追加、残余小行列式の共通零点の空性をQ(i)[r,W,1/(r(r-1))]上で検証する。第一指標の階数63は全域認証済みだが、残る三指標の小行列式被覆は認証中であり、FSC全表示点の滑らかさは未証明である。標本点だけから全母数の階数を結論しない。全AS源のW包含が接次元の下界76を与えるので、残る階数下界57/59/57が得られれば全表示点の唯一の通過成分Wを結論できる。表示外の源境界は別問題である。探索した行結合は --save-bezout PATH で外部保存でき、入力の bezout_certificate で再生すると各係数分母と行の恒等式を再検算する。再生係数を無検査で信頼しない。多変数の任意共通因子や平方因子の分解を必要とせず、明示的な単元r,r-1の因子だけを取り除く。
+
+## 非分解三交差境界の全表示点
+
+固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex`（blob `7d7df0b5bcdfaa7a054316381c83ff47b0e0134b`、全79行）を読取。`thm:cy-double-split-triple-eighth-nonisotropic-complete` のTN1、全vでのPBW/Koszul/CY、graded同型v'=v、全graded群Gmを入力とする。`MODULI_CY_SMALL_COMMUTATORS.tex` の上記固定blobの339–394行ではFSCのW=2+r+Ar^2とFBO基底変換によるTN1への全v=-8iAの特殊化を確認した。`code/verify_moduli_cy_cross_support.py`（blob `62a6d4f1cd9f6082ec9eaf75135bc5dfbec329a0`、1–45行）は構成依存経路のみ確認し、このファイル全体の実行はしていない。
+
+TN1の十五係数とgamma=1/8を、上記固定cross_triple_reductionのRへ代入し、六列を転置して公開 `verify_external_fourier_rank_cover.py` へ渡す。`parameters=[v]`、`unit_polynomials=[]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`prime=97`、`sqrt_minus_one=22`。サンプル欄は任意でよく、実行ではvalues=0,1,-1,2,3,4,22,-22、後七点にshuffle_seed=1,...,7を用意したが、実際の証明は全指標で定数単元Gaussian消去だけで完了し、サンプル選択には到達しない。関係小行列式はi/64。全256係数の反巡回性、F=RHR^t、det(H)=-1/16もQ(i)[v]上で直接再検算した。全vでの巡回商20と、既存の全源W所属による局所次元下界76を合わせ、`thm:tn-all-parameter-smooth-walsh` の全表示点の滑らかさ・唯一の通過成分Wを得る。原係数表・入力JSONは公開repoへ保存しない。全FSC閉包・全indexed成分の被覆ではない。
 
 ## P源の四固定点と周期構造付きの変形障害
 

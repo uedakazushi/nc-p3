@@ -1,33 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1884,
+  "mathematical_version": 1885,
   "organization_revision": 6,
-  "scope": "全非安定有限窓のW/B被覆と一般Wの安定AS・四辺Gram零を保持。K3補完では24座標Koszul複体と56個の階数5超平面に加え、固定因子の稠密開集合上で全残余鉛筆の法線階数13を同時認証した。二つの全三次小行列式が56/165次元の三次式空間を張り、全鉛筆を標本検査なしで処理する。一般切断の固定l境界の階数5表示は正確に56点×Gr(2,4)である。残余補完の全像と任意未知成分のK3切断は未証明。大域優先に戻り、追加成分の周期1接点を調べる。完全分類・非有限AS被覆・全同型と交叉は未完。既知成分は十七。",
+  "scope": "全非安定有限窓のW/B被覆、一般Wの安定AS・四辺Gram零、K3固定因子境界の全残余鉛筆認証を保持。周期一接点では非分解三交差境界TN1の全vで四次巡回商20、接次元76、唯一の通過成分Wを証明した。有限辺・被約性を仮定せず、全次数AS性は固定as4の全母数PBW定理による。四指標への縮約を一般補題として証明し、FSC四交差族の全域認証も進めているが、残り三指標の小行列式被覆は未了。全source像の所属と全通過target成分を区別する。全大域被覆・全同型・全交叉・完全分類は未完。既知成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v184",
+  "source_baseline": "research/BASELINE.md v185",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_determinantal_marked_slice.tex:thm:k3-boundary-all-pencil-open"
+      "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-fourier-quotient",
+      "sections/terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh"
     ],
-    "checked": "全残余鉛筆を二つの低階数軌跡の空性へ還元し、R8/Gamma3と法線階数16-3を点検。全三次式係数の全階数による代数閉包上の空性、標数零への開条件持上げ、固定因子に依存しないrank等式を点検した。",
-    "limits": "単独自己点検。全固定因子のnormal13は未主張。残余補完像、AS性、大域被覆・全分類・新規性・独立監査は未完。"
+    "checked": "四頂点巡回商の四指標分解、TN1全vでの定数単元消去による巡回商上界20、既知Wの局所次元下界76との一致を点検。全AS性は固定全母数PBW定理を入力とし、有限計算とは区別した。",
+    "limits": "単独自己点検。FSC全表示域の滑らかさは未証明。全源境界・全大域被覆・完全分類・独立監査・新規性確定は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The24-coordinate Koszul model, the same rational K3 slice and marked plane quartic, all coefficient spaces of the224 cubic minors, and the exact determinantal tangent formula. No new as4 coefficient input."
+      "Fixed TN1 all-v PBW/Koszul/CY theorem, explicit FSC-to-TN1 specialization, and exact R/F construction pinned in BASELINE; existing whole-source Walsh inclusion; new four-character cyclic quotient formula."
     ],
-    "retained_not_reexecuted": "全2761結果と証明・再現資産を保持。新しい全鉛筆係数検証器を実行し、旧全56点Groebner計算や非安定流入の全族は反復していない。",
+    "retained_not_reexecuted": "全2762結果と証明・再現資産を保持。変更した巡回商とTN1全域認証を実行し、K3全計算や既存全族は反復していない。FSCの全域認証は継続中で、未了部分を結果へ格上げしない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "papers/as4-moduli.tex",
-      "blob": "20ab871c28532d2cc0c2bba63bdf557d78eed6f0",
-      "scope": "Y theorem and RZ10/T3 inclusion selectively reread; balanced component proof105–138 rechecked. Existing fixed blobs and precise reproduction in BASELINE."
+      "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
+      "blob": "7d7df0b5bcdfaa7a054316381c83ff47b0e0134b",
+      "scope": "All79 lines read: TN1 all-v PBW/Koszul/CY and graded classification. The PBW proof is a fixed external input, not rerun as an independent audit."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "scope": "BASELINEの交互移動/CN/QH表の5固定出典。335/337の全次数直接証明を採用、338は分類入口、336は1–85行の正規形。as4-moduliは10545–10670行の境界命題と証明だけを読取。全as4原稿を読んだとはしない。非公開係数表・証明本文を転載していない。"
+      "scope": "FSC candidate and regularity inputs plus R/F construction dependencies selectively read and pinned in BASELINE. MODULI_CY_SMALL_COMMUTATORS lines330–394 used for source membership and explicit TN1 specialization. No private coefficient tables copied."
     }
   },
   "primary_sources": {
@@ -63,43 +64,54 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_k3_boundary_all_pencils.py",
+      "command": "python computations/verify_external_fourier_rank_cover.py --input EXTERNAL_TN1_JSON",
       "result": "PASS",
-      "scope": "F1009: smooth K3 and marked quartic, R8, Gamma3, common kernel3; full cubic coefficient ranks56 and165 for the224 minors, covering every residual pencil over the marked fixed factor."
+      "scope": "Q(i)[v]: constant relation minor i/64 and constant-unit pivot ranks63/57/59/57; no parameter inversions, Bezout additions or residual minor sampling."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, new task card, references and bounded entries."
+      "scope": "Paths, labels, result references, counts and bounded entries."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/k3-common-pencil-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/tn-all-germs-scope.tex; same for research/plan_ja.tex",
+      "result": "PASS_SCOPED_WITH_EXTERNAL_REFERENCES",
+      "scope": "New theorem and lemma with direct tangent/source inputs, and plan."
+    },
+    {
+      "command": "Exact TN1 input identity check over Q(i)[v]",
       "result": "PASS",
-      "scope": "Changed K3 section with direct inputs, and plan."
+      "scope": "All256 anti-cyclic coefficient identities, F=RHR^t and det(H)=-1/16; no special-parameter division."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
-    "scope_pages": 7,
+    "scope_pages": 3,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New theorem and proof on pages5,6,7 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
+    "visual_review": "All3 scoped pages and changed plan page4 viewed; formulas and Japanese text legible.",
+    "external_references_unresolved_in_scope": [
+      "cor:finite-component-dimension-bound",
+      "thm:cy-cross-components-central-open",
+      "thm:cy-cross-source-unique-components",
+      "thm:cy-zero-p-in-walsh"
+    ],
+    "limitations": "References to omitted unchanged dependencies remain unresolved only in the scoped wrapper; repository labels and citations pass check_project. Whole-manuscript build and independent all-proof audit not rerun."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2762,
-    "current_description": "全2761結果と証明・再現資産を保持し一件追加。"
+    "result_count": 2764,
+    "current_description": "全2762結果と証明・再現資産を保持し二件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target3ae2eb0eef63 synchronized in hubcaa982071fbd v1.258; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target0319d4a54791 synchronized in huba2fa49e70f79 v1.259; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

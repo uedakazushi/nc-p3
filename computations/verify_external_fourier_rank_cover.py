@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Uniform four-character rank bounds for externally supplied graded relations.
+
+Input JSON: six length-16 `relations` over Q(i)(parameters), `parameters`,
+`unit_polynomials`, a universally invertible six-column `rank_columns`,
+four `expected_ranks` in character order 1,i,-1,-i, `prime`,
+`sqrt_minus_one`, and `samples` (parameter values and optional shuffle seed).
+Only the explicitly inverted polynomials may occur in denominators.
+Optional `bounded_bezout_degree` (0 through3) searches polynomial row
+combinations of bounded degree after removing unit factors from each entry.
+Every successful combination is rechecked exactly before adding its row.
+
+Unit Gaussian elimination is valid over the whole localized ring. Samples
+choose minors only. Singular recomputes these minors in characteristic zero
+and verifies that these minors, together with u*units-1, generate
+the unit ideal. Thus the result is a uniform lower bound, not extrapolation
+from samples. AS regularity, cyclic identification of the four relations,
+and geometric dimension lower bounds must be supplied separately.
+No external presentation or private coefficient table is stored here.
+"""
+import argparse
+from itertools import product
+import json
+from pathlib import Path
+import random
+import subprocess
+import tempfile
+
+import sympy as sp
+from sympy.polys.matrices import DomainMatrix
+
+
+def certificate(data, save_bezout=None):
+    parameters = tuple(sp.Symbol(p) for p in data['parameters'])
+    assert parameters and len(set(parameters)) == len(parameters)
+    field = sp.QQ_I.frac_field(*parameters)
+    ring = field.field.ring
+    names = {str(p): p for p in parameters} | {'I': sp.I}
+
+    def parse(value):
+        expression = sp.sympify(value, locals=names)
+        assert not expression.has(sp.Float)
+        return field.from_sympy(expression)
+
+    units = [parse(v) for v in data['unit_polynomials']]
+    assert all(v and v.denom.is_ground for v in units)
+    absent_variables = [j for j in range(len(parameters))
+                        if all(v.numer.degree(j) <= 0 for v in units)]
+
+    def strip_unit_factors(poly):
+        removed = ring.one
+        for value in units:
+            while True:
+                if max(map(sum, value.numer)) == 1:
+                    quotient, remainder = poly.div(value.numer)
+                    if remainder:
+                        break
+                    poly = quotient
+                    removed *= value.numer
+                    continue
+                common = poly.gcd(value.numer)
+                if common.is_ground:
+                    break
+                poly = poly.exquo(common)
+                removed *= common
+        return poly, removed
+
+    def polynomial_unit(poly):
+        if not poly:
+            return False
+        if any(poly.degree(j) > 0 for j in absent_variables):
+            return False
+        return strip_unit_factors(poly)[0].is_ground
+
+    unit_cache = {}
+    replay_queue = None
+    recorded_combinations = []
+
+    def localized_unit(value):
+        if value not in unit_cache:
+            unit_cache[value] = (polynomial_unit(value.numer)
+                                 and polynomial_unit(value.denom))
+        return unit_cache[value]
+
+    relations = [[parse(v) for v in row] for row in data['relations']]
+    assert len(relations) == 6 and all(len(row) == 16 for row in relations)
+    assert all(polynomial_unit(v.denom) for row in relations for v in row)
+    chart = data['rank_columns']
+    assert len(chart) == len(set(chart)) == 6 and all(0 <= j < 16 for j in chart)
+    relation_matrix = DomainMatrix(relations, (6, 16), field)
+    assert localized_unit(relation_matrix.extract(range(6), chart).det())
+    words = list(product(range(4), repeat=4))
+    seen, orbits = set(), []
+    for word in words:
+        if word in seen:
+            continue
+        orbit, current = [], word
+        while current not in orbit:
+            orbit.append(current)
+            seen.add(current)
+            current = current[1:]+current[:1]
+        orbits.append(orbit)
+
+    def fourier(zeta):
+        basis = [orb for orb in orbits if zeta**len(orb) == field.one]
+        index = {word: (i, j) for i, orb in enumerate(basis) for j, word in enumerate(orb)}
+        rows = {i: {} for i in range(len(basis))}
+        for a, b, c, d in words:
+            if (a, b, c, d) not in index:
+                continue
+            i, j = index[a, b, c, d]
+            for ell in range(6):
+                col = 16*ell+4*c+d
+                rows[i][col] = rows[i].get(col, field.zero)+zeta**j*relations[ell][4*a+b]
+        return {i: {j: v for j, v in row.items() if v} for i, row in rows.items()}, len(basis)
+
+    def bounded_combination(rows, active):
+        if replay_queue is not None:
+            if not replay_queue:
+                return None
+            record = replay_queue.pop(0)
+            j, _, coefficients = record
+            row = {}
+            for i, text in coefficients:
+                assert i in active
+                multiplier = parse(text)
+                assert polynomial_unit(multiplier.denom)
+                for col, value in rows[i].items():
+                    row[col] = row.get(col, field.zero)+multiplier*value
+            row = {col: value for col, value in row.items() if value}
+            assert row[j] == field.one
+            recorded_combinations.append(record)
+            return row
+        bound = data.get('bounded_bezout_degree')
+        if bound is None:
+            return None
+        assert isinstance(bound, int) and 0 <= bound <= 3
+        candidates = []
+        for j in sorted({j for i in active for j in rows[i]}):
+            ids = sorted(i for i in active if j in rows[i])
+            entries = []
+            for i in ids:
+                poly, removed = strip_unit_factors(rows[i][j].numer)
+                multiplier = field.new(rows[i][j].denom)/field.new(removed)
+                assert polynomial_unit(multiplier.denom)
+                entries.append((poly, multiplier))
+            candidates.append((max(sum(e) for poly, _ in entries for e in poly),
+                               sum(len(poly) for poly, _ in entries), j, ids, entries))
+        zero = (0,)*len(parameters)
+        for degree in range(bound+1):
+            monomials = [e for e in product(range(degree+1), repeat=len(parameters)) if sum(e) <= degree]
+            for _, _, j, ids, entries in sorted(candidates):
+                polynomials = [poly.mul_monom(e) for poly, _ in entries for e in monomials]
+                exponents = sorted({zero} | {e for poly in polynomials for e in poly})
+                index = {e: k for k, e in enumerate(exponents)}
+                n = len(polynomials)
+                coefficients = {k: {} for k in range(len(index))}
+                for col, poly in enumerate(polynomials):
+                    for e, value in poly.items():
+                        coefficients[index[e]][col] = value
+                coefficients[index[zero]][n] = sp.QQ_I.one
+                matrix = DomainMatrix.from_dod(coefficients, (len(index), n+1), sp.QQ_I)
+                reduced, pivots = matrix.rref()
+                if n in pivots:
+                    continue
+                result, row, record = reduced.to_dod(), {}, []
+                for k, col in enumerate(pivots):
+                    value = result.get(k, {}).get(n, sp.QQ_I.zero)
+                    if not value:
+                        continue
+                    entry, power = divmod(col, len(monomials))
+                    poly = ring.from_dict({monomials[power]: value})
+                    multiplier = field.new(poly)*entries[entry][1]
+                    record.append([ids[entry], str(field.to_sympy(multiplier))])
+                    for col, value in rows[ids[entry]].items():
+                        row[col] = row.get(col, field.zero)+multiplier*value
+                row = {col: value for col, value in row.items() if value}
+                assert row[j] == field.one
+                recorded_combinations.append([j, degree, record])
+                return row
+        return None
+
+    def unit_elimination(rows):
+        rows = {i: dict(row) for i, row in rows.items() if row}
+        active = set(rows)
+        pivots, combinations = 0, 0
+        while active:
+            columns = {j for i in active for j in rows[i]}
+            counts = {j: sum(j in rows[i] for i in active) for j in columns}
+            choices = [((len(rows[i])-1)*(counts[j]-1), len(v.numer)+len(v.denom), i, j)
+                       for i in active for j, v in rows[i].items() if localized_unit(v)]
+            if not choices:
+                row = bounded_combination(rows, active)
+                if row is None:
+                    break
+                new_index = max(rows, default=-1)+1
+                rows[new_index] = row
+                active.add(new_index)
+                combinations += 1
+                continue
+            _, _, i, j = min(choices)
+            pivot = rows[i][j]
+            row = {k: v/pivot for k, v in rows[i].items() if k != j}
+            active.remove(i)
+            pivots += 1
+            for a in list(active):
+                factor = rows[a].pop(j, None)
+                if factor is None:
+                    continue
+                for k, v in row.items():
+                    new = rows[a].get(k, field.zero)-factor*v
+                    if new:
+                        rows[a][k] = new
+                    else:
+                        rows[a].pop(k, None)
+                if not rows[a]:
+                    active.remove(a)
+        ids = sorted(active)
+        columns = sorted({j for i in ids for j in rows[i]})
+        matrix = []
+        for i in ids:
+            row = [rows[i].get(j, field.zero) for j in columns]
+            denominator = ring.one
+            for value in row:
+                assert polynomial_unit(value.denom)
+                denominator = denominator.lcm(value.denom)
+            row = [v.numer*denominator.exquo(v.denom) for v in row]
+            # Remove only common units, preserving every allowed fiber.
+            _, divisor = strip_unit_factors(next(v for v in row if v))
+            for value in row:
+                if divisor.is_ground:
+                    break
+                if value:
+                    divisor = divisor.gcd(value)
+            assert polynomial_unit(divisor)
+            matrix.append([v.exquo(divisor) for v in row])
+        return pivots, combinations, matrix
+
+    prime, imag = data['prime'], data['sqrt_minus_one']
+    assert sp.isprime(prime) and prime > 3 and (imag*imag+1) % prime == 0
+
+    def scalar_mod(value):
+        return int(value.numerator)*pow(int(value.denominator), -1, prime) % prime
+
+    def evaluate(poly, values):
+        answer = 0
+        for powers, c in poly.items():
+            term = (scalar_mod(c.x)+imag*scalar_mod(c.y)) % prime
+            for a, e in zip(values, powers):
+                term = term*pow(a, e, prime) % prime
+            answer += term
+        return answer % prime
+
+    def rank_chart(matrix):
+        matrix = [row[:] for row in matrix]
+        ids = list(range(len(matrix)))
+        rows, columns = [], []
+        n = 0
+        for j in range(len(matrix[0])):
+            i = next((i for i in range(n, len(matrix)) if matrix[i][j]), None)
+            if i is None:
+                continue
+            matrix[n], matrix[i] = matrix[i], matrix[n]
+            ids[n], ids[i] = ids[i], ids[n]
+            rows.append(ids[n])
+            columns.append(j)
+            inverse = pow(matrix[n][j], -1, prime)
+            matrix[n] = [a*inverse % prime for a in matrix[n]]
+            for k in range(n+1, len(matrix)):
+                value = matrix[k][j]
+                if value:
+                    matrix[k] = [(a-value*b) % prime for a, b in zip(matrix[k], matrix[n])]
+            n += 1
+            if n == len(matrix):
+                break
+        return rows, columns
+
+    def singular_poly(poly):
+        terms = []
+        for powers, c in sorted(poly.items()):
+            term = '('+str(c.x)+'+('+str(c.y)+')*i)'
+            for j, e in enumerate(powers):
+                if e:
+                    term += f'*(p{j}^{e})'
+            terms.append(term)
+        return '+'.join(terms) or '0'
+
+    unit_product = ring.one
+    for value in units:
+        unit_product *= value.numer
+    expected = data['expected_ranks']
+    assert len(expected) == 4
+    results = []
+    recorded_by_sector = {}
+    for sector, zeta in enumerate([field.one, parse('I'), -field.one, parse('-I')]):
+        replay_queue = (list(data['bezout_certificate'][str(sector)])
+                        if 'bezout_certificate' in data else None)
+        recorded_combinations = []
+        rows, dimension = fourier(zeta)
+        pivots, combinations, matrix = unit_elimination(rows)
+        assert replay_queue is None or not replay_queue
+        recorded_by_sector[str(sector)] = recorded_combinations
+        residual = expected[sector]-pivots
+        if residual == 0:
+            results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
+                            'unit_pivots': pivots, 'bezout_combinations': combinations,
+                            'rank_lower_bound': pivots, 'residual_minor_size': 0,
+                            'minor_cover': []})
+            print(json.dumps({'sector': sector, 'unit_pivots': pivots,
+                              'bezout_combinations': combinations, 'result': 'PASS'}), flush=True)
+            continue
+        assert 0 < residual <= min(len(matrix), len(matrix[0]))
+        script = ('ring base=(0,i),('+','.join(f'p{j}' for j in range(len(parameters)))
+                  +',u),dp; minpoly=i^2+1;\n'
+                  +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')
+        minors = []
+        for k, sample in enumerate(data['samples']):
+            values = sample['values']
+            assert len(values) == len(parameters)
+            assert evaluate(unit_product, values)
+            ii, jj = list(range(len(matrix))), list(range(len(matrix[0])))
+            if 'shuffle_seed' in sample:
+                random.Random(sample['shuffle_seed']).shuffle(ii)
+                random.Random(sample['shuffle_seed']+25).shuffle(jj)
+            a, b = rank_chart([[evaluate(matrix[i][j], values) for j in jj] for i in ii])
+            assert len(b) == residual
+            a, b = [ii[i] for i in a], [jj[j] for j in b]
+            entries = [singular_poly(matrix[i][j]) for i in a for j in b]
+            script += f'matrix N{k}[{residual}][{residual}]='+','.join(entries)+';\n'
+            script += (f'poly d{k}=det(N{k}); poly h{k}=gcd(d{k},('+singular_poly(unit_product)+')); '
+                       f'while(deg(h{k})>0){{d{k}=d{k}/h{k};h{k}=gcd(d{k},('
+                       +singular_poly(unit_product)+'));} '
+                       f'cert=cert,d{k};\n')
+            minors.append({'rows': a, 'columns': b})
+        script += ('ideal covered=std(cert);if(size(covered)==1 && covered[1]==1)'
+                   +f'{{print("CERTIFIED {len(minors)}");exit;}}'
+                   +'print("UNCERTIFIED");exit;\n')
+        print(json.dumps({'sector': sector, 'unit_pivots': pivots,
+                          'bezout_combinations': combinations,
+                          'residual_minor_size': residual, 'stage': 'exact_minor_cover'}), flush=True)
+        with tempfile.TemporaryDirectory(prefix='nc-p3-fourier-') as temporary:
+            path = Path(temporary)/'certificate.sing'
+            path.write_text(script)
+            result = subprocess.run(['Singular', '-q', str(path)], capture_output=True, text=True, check=True)
+        assert '?' not in result.stdout and 'UNCERTIFIED' not in result.stdout, result.stdout
+        markers = [line for line in result.stdout.splitlines() if line.startswith('CERTIFIED ')]
+        assert len(markers) == 1, result.stdout+result.stderr
+        count = int(markers[0].split()[1])
+        results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
+                        'unit_pivots': pivots, 'rank_lower_bound': expected[sector],
+                        'bezout_combinations': combinations,
+                        'residual_minor_size': residual, 'minor_cover': minors[:count]})
+        print(json.dumps({'sector': sector, 'minor_count': count, 'result': 'PASS'}), flush=True)
+    upper = 256-sum(expected)
+    if save_bezout:
+        Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
+    return {'field': 'Q(i)', 'parameters': data['parameters'],
+            'unit_polynomials': data['unit_polynomials'], 'character_certificates': results,
+            'four_vertex_cyclic_quotient_dimension_upper_bound': upper,
+            'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
+            'result': 'PASS'}
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', required=True)
+    parser.add_argument('--save-bezout', help='Write optional exact row-combination replay data outside the repository.')
+    args = parser.parse_args()
+    print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout), indent=2))
