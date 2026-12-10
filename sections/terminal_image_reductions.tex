@@ -2195,6 +2195,79 @@ $\overline{\mathcal P}$ の逆像は閉で上の稠密源を含むので、こ�
 源の十九次元という次元をtarget成分の次元に移してはいない。
 \end{proof}
 
+\begin{theorem}[最大混合階数の三固有値族の全二単位面表示]
+\label{thm:scalar-minus-maximal-three-two-unit-image}
+固定\path{SCALAR_MINUS_ZERO_THREE_EIGENVALUES.tex}の全三固有値AS族について、
+固有値係数を $\alpha$、残る係数を $p,w$ とし、
+\[
+ \alpha(\alpha^2-1)(\alpha^2+1)\ne0,\qquad
+ \Delta=\alpha^4+6\alpha^2+1,\qquad w\Delta=0
+\]
+とする。$\Delta\ne0$ の全indexed像は量子成分 $\mathcal L$ に属する。
+$\Delta=0$ の全像はOre成分 $\mathcal Q$ に入り、さらに $w=0$ なら
+$\mathcal Q\cap\mathcal L$ に入る。$p$ の零値や全円分共役を除かない。
+\end{theorem}
+\begin{proof}
+源の規格化では非零 $w$ を1に取るが、同じ族を任意の $w$ に延長する。
+非零値は基底倍率で1へ戻り、零値も固定全AS定理に含まれるので、全許容域でASである。
+源の文字順 $(b_0,b_1,c,d)$ で
+\[
+ H=\operatorname{diag}(1,1,i,i),\quad
+ \beta=-i\frac{\alpha-1}{\alpha+1},\quad
+ \kappa=i(\alpha-1)^2
+\]
+とする。位置 $j=0,1,2,3$ で $H^{-j}$ を作用させ、次いで文字順を
+$(u,x,y,t)=(b_0,c,d,b_1)$ に直す。源の最高テンソルは、全256係数で
+\[
+ \kappa\bigl(w_\beta+P R_\beta+Q S_\beta+Y G_m\bigr)
+\]
+に等しくなる。ここで
+\[
+ P=-i\frac{\alpha^2+2\alpha p+1}{\alpha(\alpha-1)^2},\quad
+ Q=\frac{(\alpha+1)^2}{\alpha(\alpha-1)^2},\quad
+ Y=-2iw\frac{(\alpha+1)^2}{(\alpha-1)^4},
+\]
+$G_m=\beta^2(xyxy+yxyx)$ と書いた。この恒等式自体は
+$w\Delta=0$ を代入する前の三独立係数上で成立する。
+比較先は式\eqref{eq:central-pbw-two-unit-relations}と
+式\eqref{eq:central-pbw-resonant-chart-b}の公開テンソルである。
+\path{computations/verify_external_two_unit_gauge.py}は外部最高係数を入力として、
+$\mathbb Q(i)(\alpha,p,w)$ 上の全係数、巡回性、分母の全許容域を検算する。
+すべての基底行列と $\kappa$ はこの全域で可逆である。
+共鳴 $w\ne0$ では $H$ が通常自己同型であるとは主張せず、実際の四位置変更を用いる。
+
+母数域の比較は
+\[
+ \beta^4+1=\frac{2\Delta}{(\alpha+1)^4},\qquad
+ \beta^8-1=-\frac{16\alpha(\alpha^2+1)\Delta}{(\alpha+1)^8}
+\]
+による。非共鳴では $w=0$、$Q\ne0$ なので、二単位面の全所属定理が
+$\mathcal L$ への包含を与える。
+共鳴では表示Bの $(p,q,C,X,Y,Z)=(P,Q,0,0,Y,0)$ そのものであり、
+命題\ref{prop:central-pbw-resonant-czero-ore}により全域が $\mathcal Q$ に入る。
+$w=0$ では $Q\ne0$ のJordan族となり、
+命題\ref{prop:central-pbw-resonant-jordan-intersection}によって $\mathcal L$ にも属する。
+この包含は必要不変量や有限次数だけの検査によるものではない。
+\end{proof}
+
+\begin{corollary}[スカラー負型の全最大混合階数]
+\label{cor:scalar-minus-mixed-six-cover}
+スカラー中山 $-I$、反転奇混合階数6の全標準AS対象のindexed像は、
+系\ref{cor:all-cy-eleven-plus-p-cover}の十一既知成分と $\mathcal C_P$ の和に入る。
+\end{corollary}
+\begin{proof}
+固定\path{MODULI_MINUS_HIGH_MIXED_TOTAL.tex}の全域トーラス被覆を使う。
+四単根の全支持、二つの二次Jordanブロック、および三固有値型の補正零部分では、
+最高指標の重みがそれぞれ1または2となる $0001$ または $0011$ のトーラスを選べる。
+補題\ref{lem:torus-top-character-determinant}により最高指標は重み和である。
+前者で $t=-1$、後者で $t=i$ と取ると、最高指標はともに $-1$、
+作用の四乗は恒等である。従って補題\ref{lem:top-character-spectral-twist}が
+全域でCY表示を与える。
+残る $0112$ 型は、同じ固定被覆の証明における三固有値族の非零共鳴補正であり、
+前定理により $\mathcal Q$ に入る。空とされたJordan型を再び加える必要はない。
+これで全係数域を尽くす。通常源の有限射影群成分数はこの証明に用いていない。
+\end{proof}
+
 \begin{theorem}[三つの符号付き通常成分は負成分へ合流する]
 \label{thm:signed-three-sources-negative-component}
 固定as4の\path{MODULI_SIGNED_FOUR_ODD.tex}と
