@@ -29,3 +29,5 @@
 楕円曲線の例外パラメータを具体的に扱う段階で、[elliptic_octic_curve_determinant_pencil.tex](../../sections/elliptic_octic_curve_determinant_pencil.tex)を追加する。曲線の復元や既知鉛筆の認証を使う場合は、それぞれの正本へ進む。この例は読込の開始範囲であり、完全な依存閉包ではない。
 
 全体の枝の現状は機械可読の枝レコードを検索する。ファイル名によるモジュール分けを、数学的な分類木と混同しない。
+
+滑らかな三文字切断からの補完は [finite_determinantal_marked_slice.tex](../../sections/finite_determinantal_marked_slice.tex) の `thm:k3-common-pencil-lagrangian-boundary` を入口とする。共通鉛筆はHilbertスキーム内のLagrange交叉で、非被約基底にも形式的臨界表示がある。最小Picard格子の非有限基底は固定因子l/hの二つの七次元像で尽き、固定l像は全点で退化行列の階数6/5となる。未除去の期待余次元を補完の有限性に使わない。有限基底を持つ交叉からのFrobenius認識、AS性、全補完像の既約性、未知成分での一般切断の滑らかさは別の義務である。

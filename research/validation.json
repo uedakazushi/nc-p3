@@ -1,24 +1,24 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1881,
+  "mathematical_version": 1882,
   "organization_revision": 6,
-  "scope": "全非安定四辺有限窓のW/B被覆を保持。全四辺の二重交代化Gram核が零の有理有限AS点を認証し、Wの幾何学的一般点も安定・最小周期4・全四Gram零と確認した。非零Gramだけの認識路線は安定AS域を尽くさない。有限域の未知AS点は安定域に残り、被約性・Gram非零を仮定で追加しない。非有限AS大域被覆、全同型・周期・交叉は未完。既知相異成分は十七。",
+  "scope": "全非安定四辺有限窓のW/B被覆と、一般Wの安定AS・四辺Gram零を保持。滑らかな三文字K3切断の共通鉛筆をHilbertスキーム内の二つの二十次元Lagrange部分の交叉へ還元し、非被約基底も含む形式的臨界軌跡を得た。最小Picard格子では固定因子の全境界を二つの七次元像に分類し、一方は全点で八列十六行行列の階数6以下となると証明。期待余次元による補完数の推測を排した。安定有限AS全被覆、非有限AS大域被覆、全同型・周期・交叉は未完。既知相異成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/submaximal_curve_double_quartics.tex:prop:finite-as-all-edge-gram-zero"
+      "sections/finite_determinantal_marked_slice.tex:thm:k3-common-pencil-lagrangian-boundary"
     ],
-    "checked": "有理AS接点の四つの二重交代化写像を元の関係行列から作り、全列階数21を非零小行列で認証。既約W上の単射性の開条件と既知の一般点のAS・安定性・周期を結合。AS軌跡全体の開性は使っていない。",
-    "limits": "単独自己点検。安定有限AS全被覆、非有限AS大域被覆、全同型・周期・交叉は未完。"
+    "checked": "有限基底の族の関手によるHilbert埋込み、完全交叉留数と形式Darboux、固定因子の全格子分類、全固定l境界でのH1写像の8→6→16分解と階数6/5の必要十分条件を直接点検した。",
+    "limits": "単独自己点検。一般K3切断を任意の未知成分へ仮定していない。大域既約性・全AS認識・完全分類と新規性・独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The existing rational anchor and all-order AS proof; exact double-alternation map at each edge; irreducibility and known generic properties of W. The contact-quartic derivative-filter theorem and proof were selectively read for the next structural problem; no complete stable cover inferred."
+      "Smooth trilinear K3 slice with lattice l^2=h^2=4, lh=6, r=3h-l; the existing two-pencil reconstruction and8-to16 cohomological matrix; complete-intersection duality/residue, K3 Hilbert symplectic geometry and the formal relative Darboux argument. The proof treats geometric tools as known methods, not a novelty claim."
     ],
-    "retained_not_reexecuted": "全2758結果と証明・再現資産を保持。新Gram検証器は有理接点を直接再構成して検算。等比全流入を含む旧全族の検算は反復していない。",
+    "retained_not_reexecuted": "全2759結果と証明・再現資産を保持。今回のK3入力の既存検証器のみ再実行し、非安定流入や四辺Gramの旧計算は反復していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -63,9 +63,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_double_middle_gram_zero.py",
+      "command": "python computations/verify_determinantal_marked_slice.py",
       "result": "PASS",
-      "scope": "Public rational anchor reconstruction, nonlinear identities, all64 Q edge charts, symmetry, tangent76 and four original full-column-rank Gram minors."
+      "scope": "Existing rational slice: three quartic Jacobian ranks220, cut tangent76, slice differential64. This validates the existing concrete K3 input, not the all-parameter geometric proof by sampling."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -73,33 +73,33 @@
       "scope": "Paths, labels, references and bounded entries."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/middle-gram-zero-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/k3-common-pencil-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed Gram section with its direct double-middle proof inputs and plan."
+      "scope": "Changed K3 section including its direct two-pencil input, and plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
     "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
-    "scope_pages": 20,
+    "scope_pages": 4,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New Gram proof pages19,20 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
+    "visual_review": "New theorem and proof on pages2,3 and adjacent input on page4 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2759,
-    "current_description": "全2758結果と証明・再現資産を保持し一件追加。"
+    "result_count": 2760,
+    "current_description": "全2759結果と証明・再現資産を保持し一件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target171a5af2c8c3 synchronized in hubc2d1abeab6dc v1.255; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target9dad45816682 synchronized in hub43befece9617 v1.256; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
