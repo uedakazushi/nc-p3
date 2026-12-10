@@ -219,3 +219,67 @@ $w$ を通る任意の成分 $T$ は連結基底変更群に保たれ、その�
 系\ref{cor:finite-as-minimal-component-unique}により $T=\mathcal B$ である。
 これは有限窓からの全流入の所属であり、この接計算だけで全非有限流入の所属を主張していない。
 \end{proof}
+
+\begin{proposition}[正重根族の全母数縮約と極端重量の例外]
+\label{prop:double-middle-positive-extreme-weights}
+重根型 $\beta=1$ の全表示を $C=\left(\begin{smallmatrix}p&q\\r&t\end{smallmatrix}\right)$、
+$\Delta=pt-qr\ne0$ で表し、
+\[
+                         F=2pt-q^2+qt-r^2-rt
+\]
+と置く。全アフィン接空間の総文字重み1と7の部分は、$F\ne0$ ではともに零、
+$F=0$ ではともに二次元である。
+これらは基底変更の接空間に含まれない変分である。
+
+さらに許された基底変更だけで、全表示は次の三チャートで被覆される。
+\[
+\begin{array}{c|c|c}
+\text{元の条件}&C\text{ の表示}&\text{許容域}\\\hline
+ t\ne0&\left(\begin{smallmatrix}v&z\\-z&1\end{smallmatrix}\right)&v+z^2\ne0\\
+ t=0,\ q+r\ne0&\left(\begin{smallmatrix}0&z\\1&0\end{smallmatrix}\right)&z\ne0,-1\\
+ t=0,\ q+r=0&\left(\begin{smallmatrix}v&-1\\1&0\end{smallmatrix}\right)&v\in k
+\end{array}
+\]
+従って例外 $F=0$ は第一チャートの曲線 $v=z^2-z$、$z(2z-1)\ne0$ と、
+第二チャートの $z=\pm\sqrt{-1}$ の二表示で被覆される。
+これは表示の被覆であり、無印同型の必要十分条件ではない。
+全接次元、有限流入の成分所属、他の重量での例外はまだこの命題からは決まらない。
+\end{proposition}
+\begin{proof}[全母数での二つの接ブロック]
+係数環 $R=\mathbb Q[p,q,r,t,1/\Delta]$ で全テンソルを再構成する。
+\path{computations/verify_double_middle_positive_weights.py}は二つの単元六次小行列を選び、
+全200本のSchur一次式と全256変分を重み別に分ける。
+重み1と7ではともに八次正方行列となり、明記した六行六列の小行列式は $\Delta^2$ である。
+そのSchur補は両方とも $FN$ であり、
+\[
+ N=\Delta^{-1}
+ \begin{pmatrix}
+ pt-r^2-rt & pq-pr-qr\\
+ -t(q-r-t)&pt-q^2+qt
+ \end{pmatrix},\qquad \det N=1.
+\]
+従って全域で階数は $F\ne0$ の8と $F=0$ の6に正確に分かれる。
+元のテンソルの重みは4、基底変更の文字重量差は $-2$ 以上2以下なので、
+総重量1と7には軌道接方向がない。
+これは全有理関数の恒等式と単元小行列による検算である。
+\end{proof}
+\begin{proof}[有限個の全母数チャート]
+$U(s)=\left(\begin{smallmatrix}1&s\\0&1\end{smallmatrix}\right)$ とする。
+中央位置0,2に $U(-s)$、位置1,3に $U(s)$ を作用させると、
+中央四文字の重根テンソルは四平行移動の和が零なので保たれる。
+各隣接二行列も $\left(\begin{smallmatrix}a&b\\b&0\end{smallmatrix}\right)$ 型なので、
+両側の逆向き平行移動で保たれる。さらに極文字の交互倍率により、任意の $h\ne0$ を用いた
+\[
+                             C\longmapsto hU(s)CU(s)^{\mathsf t}
+\]
+を実現できる。具体的には偶位置の $x$ を $h$ 倍、奇位置の $z$ を $h^{-1}$ 倍し、他の極文字を保つ。
+混合隣接係数と両極交互語は変わらず、$C_0$ が $h$ 倍される。
+
+$t\ne0$ なら $s=-(q+r)/(2t),h=t^{-1}$ とし、
+$z=(q-r)/(2t)$、$v=(pt-(q+r)^2/4)/t^2$ を得る。
+このとき $F/t^2=2(v-z^2+z)$、$\Delta/t^2=v+z^2$ である。
+$t=0,q+r\ne0$ なら $s=-p/(q+r),h=r^{-1}$ とし、$z=q/r$ を得る。
+残る場合は $h=r^{-1}$ だけで第三表示になる。
+$t=0$ では $q,r$ は非零であり、全場合を覆っている。
+最後の例外曲線と二表示は、これらの式に $F=0$ を代入して得る。
+\end{proof}

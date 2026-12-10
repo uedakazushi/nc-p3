@@ -1,25 +1,24 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1874,
+  "mathematical_version": 1875,
   "organization_revision": 6,
-  "scope": "三次元接点・量子閉極限・二平面型・0123型の全有限流入被覆を保持。0112型の零中央枝P=0は、固定トーラス中心化群の閉軌道補題と明示退化により閉極限から一括排除した。重根beta=-1の唯一の表示は接次元75で、全有限流入を最小次元成分Bへ含めた。非量子非安定の未被覆閉極限は二点beta=alphaと重根beta=1の全可逆Cに残る。安定補集合・全indexed分類も未完。既知相異成分は十七。",
+  "scope": "三次元接点・量子閉極限・二平面型・0123型と中央二重相反・負重根枝の有限流入被覆、零中央枝の閉軌道排除を保持。未被覆非量子非安定閉極限は等比二点族と正重根族。正重根族は三チャートへ全母数縮約し、極端重量1,7の接核はF=2pt-q^2+qt-r^2-rtが非零なら0、零なら各2と証明した。全接次元と流入所属は未決。安定補集合・全indexed分類も未完。既知相異成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_torus_slices.tex:lem:closed-orbit-torus-centralizer",
-      "sections/double_middle_finite_windows.tex:thm:double-middle-closed-boundary-gates"
+      "sections/double_middle_finite_windows.tex:prop:double-middle-positive-extreme-weights"
     ],
-    "checked": "固定トーラス中心化群の全閉軌道補題を微分と形式座標で直接証明。零中央枝の全母数を同じ支持収縮で排除。負重根の唯一の表示の全200一次式・256変分の接次元75と最小成分Bへの有限流入を確認。",
-    "limits": "単独自己点検。等比二点族・正重根族の全母数、非有限流入、安定補集合、全同型・周期は未完。"
+    "checked": "全4変数で重量1,7の8次行列と単元6次小行列を再構成し、残りがF倍の行列式1の2次行列であることを確認。位置別の中央平行移動・極倍率が許された基底操作であることと、t=0を落とさない三チャート被覆を確認。",
+    "limits": "単独自己点検。全接次元、二残余族の全流入、安定補集合、全同型・周期は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing double-middle full coefficient atlas, all-degree PBW and good reduction, finite local dimension lower bound and unique affine75 finite-AS component. No new external input."
+      "Public double-middle coefficient recurrence, full Schur tangent reconstruction and explicitly described residual basis changes. No new external input."
     ],
-    "retained_not_reexecuted": "全2748結果と再現資産を保持。負重根の唯一の表示と零中央の支持を新たに検算。一般Cの数点の接計算は探索だけであり、全母数認証として用いていない。",
+    "retained_not_reexecuted": "全2750結果と再現資産を保持。正重根の全母数で二つの極端重量と三チャートを新たに検算。残りの重量の途中消去・有理例は全母数認証として用いていない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -64,9 +63,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_double_middle_closed_gates.py",
+      "command": "python computations/verify_double_middle_positive_weights.py",
       "result": "PASS",
-      "scope": "Unique negative-root normal form over Q: four cut ranks6, four one-letter ranks4, all200 Schur rows and256 variations,9 weight kernels sum75. Uniform zero-central support contraction."
+      "scope": "All four parameters, exact unit six-minors and F N complements in weights1,7; full three-chart coverage including t=0."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -76,31 +75,31 @@
     {
       "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/middle-boundary-gates-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed centralizer lemma and double-middle section, plus plan."
+      "scope": "Changed double-middle section and plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
     "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
-    "scope_pages": 9,
+    "scope_pages": 10,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New proof pages5,8,9 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
+    "visual_review": "New proof pages9,10 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2750,
-    "current_description": "全2748結果と証明・再現資産を保持し二件追加。"
+    "result_count": 2751,
+    "current_description": "全2750結果と証明・再現資産を保持し一件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetd6ee98cb46a9 synchronized in hub8d854d26aa90 v1.248; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetc4b6c6ed8b79 synchronized in hub940434e98b14 v1.249; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
