@@ -9,6 +9,14 @@ Only the explicitly inverted polynomials may occur in denominators.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
+Optional `univariate_bezout_variable` and `univariate_bezout_degree` first
+eliminate the other variables by exact coefficient linear algebra, then use
+univariate gcdex to produce a localized-unit row entry. Its full row identity
+and all multiplier denominators are checked just as for the bounded search.
+Optional `univariate_module_certificate` uses all columns of selected row
+projections over Q(i)[t]. For each projection N it verifies N*C=B exactly,
+with B square. The gcd of det(B) over the projections must be a localized
+unit. No assertion that C is invertible is needed for this rank lower bound.
 
 Unit Gaussian elimination is valid over the whole localized ring. Samples
 choose minors only. Singular recomputes these minors in characteristic zero
@@ -114,6 +122,71 @@ def certificate(data, save_bezout=None):
                 rows[i][col] = rows[i].get(col, field.zero)+zeta**j*relations[ell][4*a+b]
         return {i: {j: v for j, v in row.items() if v} for i, row in rows.items()}, len(basis)
 
+    def univariate_combination(rows, candidates):
+        variable = parameters.index(sp.Symbol(data['univariate_bezout_variable']))
+        bound = data.get('univariate_bezout_degree', 1)
+        assert isinstance(bound, int) and 0 <= bound <= 3
+        for degree in range(bound+1):
+            powers = [tuple(a if j == variable else 0 for j in range(len(parameters)))
+                      for a in range(degree+1)]
+            for _, _, column, ids, entries in sorted(candidates):
+                polynomials = [poly.mul_monom(e) for poly, _ in entries for e in powers]
+                def pure(e):
+                    return all(v == 0 for j, v in enumerate(e) if j != variable)
+                exponents = sorted({e for poly in polynomials for e in poly},
+                                   key=lambda e: (pure(e), tuple(v for j, v in enumerate(e)
+                                                                 if j != variable), e[variable]))
+                index = {e: k for k, e in enumerate(exponents)}
+                n, d = len(polynomials), len(index)
+                coefficients = {k: {index[e]: v for e, v in poly.items()}
+                                for k, poly in enumerate(polynomials)}
+                for k in range(n):
+                    coefficients[k][d+k] = sp.QQ_I.one
+                matrix = DomainMatrix.from_dod(coefficients, (n, d+n), sp.QQ_I)
+                reduced, pivots = matrix.rref()
+                coefficients = reduced.to_dod()
+                gcd, weights = sp.Poly(0, parameters[variable], domain=sp.QQ_I), {}
+                for k, pivot in enumerate(pivots):
+                    if pivot >= d:
+                        continue
+                    values = coefficients.get(k, {})
+                    poly = ring.from_dict({e: values[index[e]] for e in exponents
+                                           if values.get(index[e])})
+                    if any(not pure(e) for e in poly):
+                        continue
+                    provenance = {q: values[d+q] for q in range(n) if values.get(d+q)}
+                    polynomial = sp.Poly(poly.as_expr(), parameters[variable], domain=sp.QQ_I)
+                    if not gcd:
+                        gcd = polynomial
+                        weights = {q: parse(sp.QQ_I.to_sympy(v)) for q, v in provenance.items()}
+                    else:
+                        aa, bb, gcd = sp.gcdex(gcd, polynomial)
+                        aa, bb = parse(aa.as_expr()), parse(bb.as_expr())
+                        weights = {q: aa*v for q, v in weights.items()}
+                        for q, value in provenance.items():
+                            weights[q] = weights.get(q, field.zero)+bb*parse(sp.QQ_I.to_sympy(value))
+                    if localized_unit(parse(gcd.as_expr())):
+                        break
+                divisor = parse(gcd.as_expr())
+                if not localized_unit(divisor):
+                    continue
+                row, record = {}, []
+                for q, value in weights.items():
+                    if not value:
+                        continue
+                    source, power = divmod(q, len(powers))
+                    monomial = field.new(ring.from_dict({powers[power]: sp.QQ_I.one}))
+                    multiplier = value/divisor*monomial*entries[source][1]
+                    assert polynomial_unit(multiplier.denom)
+                    record.append([ids[source], str(field.to_sympy(multiplier))])
+                    for col, value in rows[ids[source]].items():
+                        row[col] = row.get(col, field.zero)+multiplier*value
+                row = {col: value for col, value in row.items() if value}
+                assert row[column] == field.one
+                recorded_combinations.append([column, degree, record])
+                return row
+        return None
+
     def bounded_combination(rows, active):
         if replay_queue is not None:
             if not replay_queue:
@@ -132,9 +205,9 @@ def certificate(data, save_bezout=None):
             recorded_combinations.append(record)
             return row
         bound = data.get('bounded_bezout_degree')
-        if bound is None:
+        if bound is None and 'univariate_bezout_variable' not in data:
             return None
-        assert isinstance(bound, int) and 0 <= bound <= 3
+        assert bound is None or (isinstance(bound, int) and 0 <= bound <= 3)
         candidates = []
         for j in sorted({j for i in active for j in rows[i]}):
             ids = sorted(i for i in active if j in rows[i])
@@ -146,6 +219,8 @@ def certificate(data, save_bezout=None):
                 entries.append((poly, multiplier))
             candidates.append((max(sum(e) for poly, _ in entries for e in poly),
                                sum(len(poly) for poly, _ in entries), j, ids, entries))
+        if 'univariate_bezout_variable' in data:
+            return univariate_combination(rows, candidates)
         zero = (0,)*len(parameters)
         for degree in range(bound+1):
             monomials = [e for e in product(range(degree+1), repeat=len(parameters)) if sum(e) <= degree]
@@ -310,6 +385,59 @@ def certificate(data, save_bezout=None):
                               'bezout_combinations': combinations, 'result': 'PASS'}), flush=True)
             continue
         assert 0 < residual <= min(len(matrix), len(matrix[0]))
+        if data.get('univariate_module_certificate', False):
+            assert len(parameters) == 1
+            script = ('ring base=(0,i),(p0),dp; minpoly=i^2+1; option(redSB);\n'
+                      + 'poly certificate_gcd=0;\n')
+            projections = []
+            for k, sample in enumerate(data['samples']):
+                values = sample['values']
+                assert len(values) == 1 and evaluate(unit_product, values)
+                ii = list(range(len(matrix)))
+                if 'shuffle_seed' in sample:
+                    random.Random(sample['shuffle_seed']).shuffle(ii)
+                a, b = rank_chart([[evaluate(matrix[i][j], values)
+                                   for j in range(len(matrix[0]))] for i in ii])
+                assert len(b) == residual
+                a = [ii[i] for i in a]
+                entries = [singular_poly(matrix[i][j]) for i in a
+                           for j in range(len(matrix[0]))]
+                script += f'matrix N{k}[{residual}][{len(matrix[0])}]='+','.join(entries)+';\n'
+                script += (f'module M{k}=N{k}; module B{k}=std(M{k});\n'
+                           f'if(size(B{k})!={residual}){{print("UNCERTIFIED basis size");exit;}}\n'
+                           f'matrix C{k}=lift(M{k},B{k}); matrix E{k}=N{k}*C{k}-matrix(B{k});\n'
+                           f'ideal J{k}=ideal(E{k});'
+                           f'if(size(J{k})!=0){{print("UNCERTIFIED product identity");exit;}}\n'
+                           f'poly d{k}=det(matrix(B{k}));'
+                           f'certificate_gcd=gcd(certificate_gcd,d{k});\n'
+                           'poly unit_common=gcd(certificate_gcd,('
+                           + singular_poly(unit_product)+'));\n'
+                           'while(deg(unit_common)>0){certificate_gcd=certificate_gcd/unit_common;'
+                           'unit_common=gcd(certificate_gcd,('+singular_poly(unit_product)+'));}\n'
+                           f'if(deg(certificate_gcd)==0 && certificate_gcd!=0)'
+                           f'{{print("CERTIFIED {k+1}");exit;}}\n'
+                           'kill unit_common;\n')
+                projections.append(a)
+            script += 'print("UNCERTIFIED");exit;\n'
+            print(json.dumps({'sector': sector, 'unit_pivots': pivots,
+                              'residual_rank': residual, 'stage': 'univariate_module_cover'}), flush=True)
+            with tempfile.TemporaryDirectory(prefix='nc-p3-fourier-module-') as temporary:
+                path = Path(temporary)/'certificate.sing'
+                path.write_text(script)
+                result = subprocess.run(['Singular', '-q', str(path)], capture_output=True,
+                                        text=True, check=True)
+            assert '?' not in result.stdout and 'UNCERTIFIED' not in result.stdout, result.stdout
+            markers = [line for line in result.stdout.splitlines() if line.startswith('CERTIFIED ')]
+            assert len(markers) == 1, result.stdout+result.stderr
+            count = int(markers[0].split()[1])
+            results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
+                            'unit_pivots': pivots, 'bezout_combinations': combinations,
+                            'rank_lower_bound': expected[sector],
+                            'module_product_identities': True,
+                            'univariate_module_cover': projections[:count]})
+            print(json.dumps({'sector': sector, 'module_count': count,
+                              'rank_lower_bound': expected[sector], 'result': 'PASS'}), flush=True)
+            continue
         script = ('ring base=(0,i),('+','.join(f'p{j}' for j in range(len(parameters)))
                   +',u),dp; minpoly=i^2+1;\n'
                   +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')

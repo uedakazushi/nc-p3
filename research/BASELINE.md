@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-10 / v185
+# 依存・一次文献・証明位置 — 2026-12-10 / v186
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1191,13 +1191,19 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 
 再現には `normal()` の置換を、cross_triple_reduction.py のRと external_both.py のFへ適用する。関係はRの六列を転置してJSON `relations` に渡す。外部コードはトップレベルに特殊化計算を含むため、定義と上記依存だけを抽出する。全係数表・外部証明・入力JSONを公開repoへ保存しない。原座標で選択行1,2,3,4,6,7（零始まり）の行列式は-i(r-1)/64。全256係数の反巡回性と im(F)⊂im(R) をQ(i)(r,W)上で再検算し、(3,4)でtop階数6も確認した。全域の階数6とAS性は固定全正則定理を入力とする。
 
-公開 `computations/verify_external_fourier_rank_cover.py --input INPUT.json` には `parameters=[r,W]`、`unit_polynomials=[r,r-1]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`bounded_bezout_degree=2`、`prime=97`、`sqrt_minus_one=22` を渡す。`samples` は values=(3,4),(2,0),(2,2),(2,1),(-1,0),(4,1),(3,-1),(4,2)、後五点の shuffle_seed=3,4,5,6,7 とする。これらは残余小行列の選択だけに使う。四頂点を同一頂点へ潰さず、文字の巡回指標を分ける。単元消去、Bézout行追加、残余小行列式の共通零点の空性をQ(i)[r,W,1/(r(r-1))]上で検証する。第一指標の階数63は全域認証済みだが、残る三指標の小行列式被覆は認証中であり、FSC全表示点の滑らかさは未証明である。標本点だけから全母数の階数を結論しない。全AS源のW包含が接次元の下界76を与えるので、残る階数下界57/59/57が得られれば全表示点の唯一の通過成分Wを結論できる。表示外の源境界は別問題である。探索した行結合は --save-bezout PATH で外部保存でき、入力の bezout_certificate で再生すると各係数分母と行の恒等式を再検算する。再生係数を無検査で信頼しない。多変数の任意共通因子や平方因子の分解を必要とせず、明示的な単元r,r-1の因子だけを取り除く。
+公開 `computations/verify_external_fourier_rank_cover.py --input INPUT.json` には `parameters=[r,W]`、`unit_polynomials=[r,r-1]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`univariate_bezout_variable=r`、`univariate_bezout_degree=1`、`prime=97`、`sqrt_minus_one=22` を渡す。samplesは values=(3,4),(2,0),(2,2),(2,1),(-1,0),(4,1),(3,-1),(4,2)、後五点のshuffle_seed=3,...,7。さらにr=-2でW=0,1,-1,2,3,4,22,-22の八点をshuffle_seed=8,...,15で加える。全16点は残余小行列の選択だけに使う。行結合の探索は係数線型代数でWを消し、Q(i)[r]のgcdexにより単元係数を作る。全行恒等式と全乗数の分母を検算するため、新しい母数の反転はない。単元pivot数61/52/54/55、追加行数9/9/9/11、残余階数2/5/5/2。選択小行列式とur(r-1)-1の単位イデアルを標数零で検査する。第一・第二指標は全域認証済み、残る二指標は検証中であり、FSC全表示域の滑らかさは未証明。第三指標の有限体1009での単位イデアル診断を標数零の証明へ流用しない。元の八小行列式だけでは第二指標の被覆が不足するので、全16選択を保持する。探索行結合は --save-bezout PATH で外部保存でき、bezout_certificateで再生する際も各分母と全行恒等式を再検算する。外部係数表と入力JSONは転載しない。全AS源のW所属による局所次元下界76と、四指標の階数下界を合わせるのが残る証明義務である。
 
 ## 非分解三交差境界の全表示点
 
 固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex`（blob `7d7df0b5bcdfaa7a054316381c83ff47b0e0134b`、全79行）を読取。`thm:cy-double-split-triple-eighth-nonisotropic-complete` のTN1、全vでのPBW/Koszul/CY、graded同型v'=v、全graded群Gmを入力とする。`MODULI_CY_SMALL_COMMUTATORS.tex` の上記固定blobの339–394行ではFSCのW=2+r+Ar^2とFBO基底変換によるTN1への全v=-8iAの特殊化を確認した。`code/verify_moduli_cy_cross_support.py`（blob `62a6d4f1cd9f6082ec9eaf75135bc5dfbec329a0`、1–45行）は構成依存経路のみ確認し、このファイル全体の実行はしていない。
 
 TN1の十五係数とgamma=1/8を、上記固定cross_triple_reductionのRへ代入し、六列を転置して公開 `verify_external_fourier_rank_cover.py` へ渡す。`parameters=[v]`、`unit_polynomials=[]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`prime=97`、`sqrt_minus_one=22`。サンプル欄は任意でよく、実行ではvalues=0,1,-1,2,3,4,22,-22、後七点にshuffle_seed=1,...,7を用意したが、実際の証明は全指標で定数単元Gaussian消去だけで完了し、サンプル選択には到達しない。関係小行列式はi/64。全256係数の反巡回性、F=RHR^t、det(H)=-1/16もQ(i)[v]上で直接再検算した。全vでの巡回商20と、既存の全源W所属による局所次元下界76を合わせ、`thm:tn-all-parameter-smooth-walsh` の全表示点の滑らかさ・唯一の通過成分Wを得る。原係数表・入力JSONは公開repoへ保存しない。全FSC閉包・全indexed成分の被覆ではない。
+
+## 非分解対角二交差境界の全表示点
+
+固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_EIGHTH_NONISOTROPIC.tex`（blob `5bddba341231c123d7c60771f99f386b97b8398d`、全120行）を読取。`thm:cy-double-split-eighth-nonisotropic-complete` のEN2全zとEN3のepsilon=0,1、全次数Koszul/CYを入力とする。一般域のKoszul filtration、両端点と孤立表示のPBW、端点交換同型を確認。graded同型と安定群増大の記載はindexed全同型の結論に流用しない。上記固定 `MODULI_CY_SMALL_COMMUTATORS.tex` の339–394行のFSCからの特殊化により、全EN表示点の既知Walsh所属を使う。FSC全表示域の滑らかさには依存しない。
+
+EN2またはEN3の十五係数とgamma=1/8を、上記固定cross_triple_reductionのRおよびexternal_bothのFへ代入する。Rの六列を転置して公開検証器へ渡す。`parameters=[z]`、`unit_polynomials=[]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`prime=97`、`sqrt_minus_one=22`。EN2では `univariate_module_certificate=true` とし、Bézout探索を指定しない。samplesは values=0,1,-1,2,3,4,22,-22、後七点のshuffle_seed=1,...,7とする。定数単元pivot数50/39/43/39、残余階数13/18/16/18、必要な行射影数4/1/4/1。各射影は全列を残し、Q(i)[z]上でN*C=Bとdet(B)の最大公約数1を厳密に検証した。EN3両表示は定数単元pivot63/57/59/57で完了する。全256係数の反巡回性、F=RHR^t、det(H)=-1/16、関係chart小行列式i/64を各表示で再検算した。全パラメーター・代数閉包上の認証であり、有限標本からの推測ではない。全点滑らかなWalsh所属の結論は `thm:en-all-parameter-smooth-walsh`。外部係数表・入力JSONは転載しない。
 
 ## P源の四固定点と周期構造付きの変形障害
 

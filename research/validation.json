@@ -1,25 +1,24 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1885,
+  "mathematical_version": 1886,
   "organization_revision": 6,
-  "scope": "全非安定有限窓のW/B被覆、一般Wの安定AS・四辺Gram零、K3固定因子境界の全残余鉛筆認証を保持。周期一接点では非分解三交差境界TN1の全vで四次巡回商20、接次元76、唯一の通過成分Wを証明した。有限辺・被約性を仮定せず、全次数AS性は固定as4の全母数PBW定理による。四指標への縮約を一般補題として証明し、FSC四交差族の全域認証も進めているが、残り三指標の小行列式被覆は未了。全source像の所属と全通過target成分を区別する。全大域被覆・全同型・全交叉・完全分類は未完。既知成分は十七。",
+  "scope": "全非安定有限窓のW/B被覆、一般Wの安定AS・四辺Gram零、K3固定因子境界の全残余鉛筆認証を保持。周期一接点では非分解三交差TN1の全vに加え、非分解対角二交差EN2の全zとEN3両孤立表示を、巡回商20・接次元76の滑らかなWalsh点と認証した。有限辺・被約性を仮定しない。全次数AS性は固定as4の全母数定理、肯定的所属は明示的特殊化による。FSC全域は第一・第二指標を認証し、残る二指標を検証中。全source像の所属と全通過target成分を区別する。全大域被覆・全同型・全交叉・完全分類は未完。既知成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v185",
+  "source_baseline": "research/BASELINE.md v186",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-fourier-quotient",
-      "sections/terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh"
+      "sections/terminal_image_reductions.tex:thm:en-all-parameter-smooth-walsh"
     ],
-    "checked": "四頂点巡回商の四指標分解、TN1全vでの定数単元消去による巡回商上界20、既知Wの局所次元下界76との一致を点検。全AS性は固定全母数PBW定理を入力とし、有限計算とは区別した。",
-    "limits": "単独自己点検。FSC全表示域の滑らかさは未証明。全源境界・全大域被覆・完全分類・独立監査・新規性確定は未完。"
+    "checked": "EN2全z・EN3両表示の明示的Walsh特殊化、全母数AS入力、四指標階数証明を点検。EN2は各行射影の全列から多項式積恒等式N*C=Bを検算し、det(B)の最大公約数1から全幾何点の階数を得た。",
+    "limits": "単独自己点検。FSC全域の滑らかさ、全源境界・全大域被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Fixed TN1 all-v PBW/Koszul/CY theorem, explicit FSC-to-TN1 specialization, and exact R/F construction pinned in BASELINE; existing whole-source Walsh inclusion; new four-character cyclic quotient formula."
+      "Fixed EN2/EN3 all-parameter Koszul/CY theorem, explicit FSC specializations and R/F construction pinned in BASELINE; existing whole-source Walsh inclusion and four-character cyclic quotient formula."
     ],
-    "retained_not_reexecuted": "全2762結果と証明・再現資産を保持。変更した巡回商とTN1全域認証を実行し、K3全計算や既存全族は反復していない。FSCの全域認証は継続中で、未了部分を結果へ格上げしない。",
+    "retained_not_reexecuted": "全2764結果と証明・再現資産を保持。EN2/EN3の全域認証と入力恒等式を検算し、既存全族・K3全計算は反復していない。FSC全域認証は継続中。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -64,34 +63,34 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_fourier_rank_cover.py --input EXTERNAL_TN1_JSON",
+      "command": "python computations/verify_external_fourier_rank_cover.py --input EXTERNAL_EN2_MODULE_JSON; corresponding EN3_0 and EN3_1 inputs",
       "result": "PASS",
-      "scope": "Q(i)[v]: constant relation minor i/64 and constant-unit pivot ranks63/57/59/57; no parameter inversions, Bezout additions or residual minor sampling."
+      "scope": "Q(i)[z]: EN2 constant-unit pivots50/39/43/39, module ranks13/18/16/18, projection counts4/1/4/1. EN3 both constant-unit ranks63/57/59/57."
+    },
+    {
+      "command": "Exact EN2/EN3 input identity checks",
+      "result": "PASS",
+      "scope": "All256 anti-cyclic coefficient identities, F=RHR^t, chart minor i/64 and det(H)=-1/16 for all three displays."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, result references, counts and bounded entries."
+      "scope": "Labels, paths, counts, references and bounded entries."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/tn-all-germs-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/en-all-germs-scope.tex; same for research/plan_ja.tex",
       "result": "PASS_SCOPED_WITH_EXTERNAL_REFERENCES",
-      "scope": "New theorem and lemma with direct tangent/source inputs, and plan."
-    },
-    {
-      "command": "Exact TN1 input identity check over Q(i)[v]",
-      "result": "PASS",
-      "scope": "All256 anti-cyclic coefficient identities, F=RHR^t and det(H)=-1/16; no special-parameter division."
+      "scope": "Changed theorem and direct tangent/source inputs, plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 3,
+    "scope_pages": 4,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "All3 scoped pages and changed plan page4 viewed; formulas and Japanese text legible.",
+    "visual_review": "Changed EN theorem/proof on scoped pages3–4 and changed plan page4 viewed; formulas and Japanese text legible.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-components-central-open",
@@ -103,15 +102,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2764,
-    "current_description": "全2762結果と証明・再現資産を保持し二件追加。"
+    "result_count": 2765,
+    "current_description": "全2764結果と証明・再現資産を保持し一件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target0319d4a54791 synchronized in huba2fa49e70f79 v1.259; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target46c2c59518ce synchronized in hub8b3f6371983a v1.260; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

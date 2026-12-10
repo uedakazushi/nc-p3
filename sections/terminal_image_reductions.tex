@@ -4317,9 +4317,63 @@ $\mathcal W$ による局所次元下界76と合わせれば、局所環は正�
 四位置群は連結で各成分を保ち、その作用は $Z$ の自己同型なので、基底変更像にも結論が移る。
 \end{proof}
 
+\begin{theorem}[非分解対角二交差境界の全点での一意な通過成分]
+\label{thm:en-all-parameter-smooth-walsh}
+固定as4の非分解対角二交差表示(EN2)の全 $z\in k$、および(EN3)の
+$\varepsilon=0,1$ とその四位置基底変更像は、二隣接階数六以下の
+アフィンスキーム $Z$ の次元76の滑らかな点である。
+通過成分は $\mathcal W$ だけで、四次巡回商の指標次元は $7,3,7,3$ である。
+(EN2)の両端点 $z=0,-i/256$ と自己同型群増大点 $z=-i/512$ も含む。
+有限辺・被約性は仮定しない。
+\end{theorem}
+\begin{proof}
+固定\path{CY_ONE_COMMUTATOR_DOUBLE_SPLIT_EIGHTH_NONISOTROPIC.tex}の全分類定理は、
+(EN2)の一般域をKoszul filtration、両端点と(EN3)をPBW計算と実同型で扱い、
+表示域の全点がKoszulかつCYであることを与える。
+固定\path{MODULI_CY_SMALL_COMMUTATORS.tex}の明示的特殊化を使うと、
+(FSC2)へ対角基底変更 $\operatorname{diag}(\lambda,1,1,\lambda)$ を施し、
+$\lambda=r$、$W=2-512iz$、$r\to0$ とすれば(EN2)へ延びる。
+$r=\tau^2$、$\lambda=\tau^3$、$W=2+(1-512i\varepsilon)\tau^2$、$\tau\to0$ は(EN3)を与える。
+六独立関係列と標準AS最高核直線が延びるので、既存の全FSC像のWalsh所属から
+これら全点も $\mathcal W$ に入る。この所属に全FSC表示点の滑らかさは不要である。
+
+全関係を $\mathbb Q(i)[z]$ 上で構成する。(EN3)では定数行列である。
+零始まりの関係行 $1,2,3,4,6,7$ の小行列式は全て $i/64$ となる。
+最高テンソルの反巡回性と $F=RHR^{\mathsf T}$、$\det H=-1/16$ も全係数で検算できる。
+四指標行列を補題\ref{lem:four-cycle-fourier-quotient}により作る。
+(EN3)は定数単元消去だけで階数 $63,57,59,57$ を得る。
+(EN2)では次の一変数加群証明書を用いる。
+\[
+\begin{array}{c|rrrr}
+\zeta&1&i&-1&-i\\\hline
+\text{定数単元pivot数}&50&39&43&39\\
+\text{残余に必要な階数 }s&13&18&16&18\\
+\text{使用する行射影の個数}&4&1&4&1\\
+\text{全域での階数下界}&63&57&59&57
+\end{array}
+\]
+残余行列の $s$ 行を選び、全列を残した行列を $N_j$ とする。
+$\mathbb Q(i)[z]$ 上でその列加群の標準基底を計算し、$s$ 本の基底からなる
+正方行列 $B_j$ と多項式行列 $C_j$ に対して
+\[
+                 N_jC_j=B_j,\qquad \gcd_j\det(B_j)=1
+\]
+を直接検証する。前の恒等式だけから $\det B_j\ne0$ の点で
+$\operatorname{rk}N_j=s$ が従い、後の等式により全幾何点が覆われる。
+$C_j$ の可逆性や数値標本からの階数の外挿は不要である。
+公開検証器\path{computations/verify_external_fourier_rank_cover.py}が
+係数・分母・全行列積・一変数最大公約数を標数零で再計算する。
+固定入力と行射影の再現規則は\path{research/BASELINE.md}に置く。
+
+従って全表示点で $c_4\le20$、$\dim T_wZ\le76$ であり、
+既知の所属による局所次元下界76と一致する。局所環は正則で、
+唯一の成分は $\mathcal W$ である。各指標の階数下界も全て等号になる。
+四位置基底群は連結で各成分を保ち、作用は $Z$ の自己同型なので飽和像にも結論が移る。
+\end{proof}
+
 \begin{corollary}[四交差像の次元と一般の全gradedファイバー]
 \label{cor:cy-cross-generic-graded-fibers}
-前定理の二源の四位置飽和像閉包の次元はそれぞれ64と62である。
+定理\ref{thm:cy-cross-source-unique-components}の二源の四位置飽和像閉包の次元はそれぞれ64と62である。
 それぞれの一般indexed点の全gradedファイバーは、元の通常表示の一同型類だけからなる。
 全表示点の最小周期は1である。
 二つの像閉包は次元が異なるが、このことから周囲成分の相違は従わない。

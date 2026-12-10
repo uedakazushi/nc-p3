@@ -36,4 +36,4 @@
 
 同節 `thm:k3-boundary-all-pencil-open` は一般固定因子上の全残余鉛筆を同時にnormal13とする。`verify_k3_boundary_all_pencils.py` は二つの全三次小行列式係数行列224×56、224×165の全列階数を認証する。第一の条件は固定因子に依存せず、一般切断の全固定l境界のrank5表示は56点×Gr(2,4)と分かる。残余補完像の課題は `k3-common-pencil-residual` に保存し、全未知成分のK3切断を仮定しない。
 
-周期1接点では `terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh` が非分解三交差TN1の全vを滑らかなWalsh点とする。`four_cycle_quantum_component_germs.tex:lem:four-cycle-fourier-quotient` と外部入力検証器は四次巡回商を70/60/66/60行の四指標へ分ける。TN1は定数単元消去だけで余核7/3/7/3を得る。有限辺・被約性は不要。FSC全表示域の残り三指標の被覆は未了。固定出典と入力再構成はBASELINEの対応二節。
+周期1接点では `terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh` が非分解三交差TN1の全vを滑らかなWalsh点とする。`four_cycle_quantum_component_germs.tex:lem:four-cycle-fourier-quotient` と外部入力検証器は四次巡回商を70/60/66/60行の四指標へ分ける。TN1は定数単元消去だけで余核7/3/7/3を得る。有限辺・被約性は不要。`terminal_image_reductions.tex:thm:en-all-parameter-smooth-walsh` はEN2全zとEN3両表示も含め、全点で唯一の通過成分Wを与える。EN2は一変数加群の積恒等式と行列式の最大公約数1で全特殊値を含む。FSC全表示域の残る二指標の被覆は未了。固定出典と入力再構成はBASELINEの対応二節。
