@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-10 / v197
+# 依存・一次文献・証明位置 — 2026-12-10 / v198
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1237,9 +1237,23 @@ Delta=16p^2-16m^2*eta^2+eta^2-1の零点層は、g=p-m*etaを用いて全域でp
 
 次に同じ公開検証器へ `--flint --sector 0 --input RANK2.json --triangular-rows 0 1 4 --triangular-columns 1 2 4 14 15 18 --triangular-values 2 1 1 1` を渡す。全域の右上零配置を検査し、対角3x6と4x16の全18/64要素の許容単元因子だけを除く。Q[p,m,eta,xi]の逆変数順lex標準基底から許容単元多項式を各々見つけ、次数14/8の二式について元の全生成元からのlift線型結合を多項式恒等式として確認した。零生成元も含むlift行列の全行を検査する。標本は許容域の検算にしか使わず、明示行列式を厳密計算する。二つの対角部分が各点で非零なら、それらの要素を対角に持つ二次三角小行列式が非零であり、必要階数2が全点で成り立つ。Delta0の既認証第一階数61と合わせ、全FDC域でc1=9、通常CY表示アフィン20・射影19次元の滑らかさと唯一通常CY成分を得る。
 
-`cor:fdc-indexed-two-block-test` によりindexed残余はJ2,J3だけである。Delta0は全indexed滑らか、補集合の全ファイバー判定は65/49行の二条件だけで、全indexed特異ファイバー外の非滑らかAS点数は高々28。通常CY特異AS点は全ファイバーで不在。indexed全域滑らかさとは区別する。第三は49 pivot後の17x47を同様の供給行列モードへsector2・expected_ranks=[0,0,12]で渡すと、さらに6 pivot、残余11x38・必要階数6・分子xi次数2・分母次数0となる。元行列の合計pivotは55で、全点階数61の証明はまだない。中央の補集合追加段階消去は完了していないので、既認証の全域98 pivotと必要階数16を使う。
+`cor:fdc-indexed-two-block-test` によりindexed残余はJ2,J3だけである。Delta0は全indexed滑らか、補集合の全ファイバー判定は、下記の追加行差を用いると65/41行の二条件だけで、全indexed特異ファイバー外の非滑らかAS点数は高々26。通常CY特異AS点は全ファイバーで不在。indexed全域滑らかさとは区別する。第三は49 pivot後の17x47を同様の供給行列モードへsector2・expected_ranks=[0,0,12]で渡すと、さらに6 pivot、残余11x38・必要階数6・分子xi次数2・分母次数0となる。元行列の合計pivotは55で、全点階数61の証明はまだない。中央の元行列からの補集合追加段階消去は未認証のまま停止した。以後は既認証の全域98 pivot後の22x87残余を再利用し、unit_polynomialsにDeltaを追加、sector1・expected_ranks=[0,16,0]・general_elimination_from_start=true・native_rational_input=true・fractional_residue=true・pencil_preserving_variable=xi・pair_unit_terms=80で一般消去する。元の巨大な段階消去を重複再開しない。
 
 供給行列モードは元のFourier行列との関係を仮定として明示し、四点巡回商次元を返さない。native_rational_inputは整数/有理多項式比をFLINTで正確に読み、小数と非許容分母を拒否する。`verify_external_rank_matrix_mode.py` は両parser、x=1で実際に階数が落ちる行列、元の可換多項式環の独立既知階数35/120/66、三角零配置と正しいlift恒等式、誤った零配置の拒否を検査する。
+
+### 第三ブロックの単元行差と三角残余
+
+第三の55 pivot後の11x38行列Bでは、B[4,37]-B[8,37]=1が全域恒等式である。二要素の表示は `cor:fdc-indexed-two-block-test`。この出力をinput_reduced_blocksのsector2へ渡し、expected_ranks=[0,0,6]、general_elimination_from_start=true、pencil_preserving_variable=xi、fractional_residue=true、native_rational_input=true、unit_elimination_only=true、bezout_certificate={"2":[[37,0,[[4,"1"],[8,"-1"]]]]}とする。他の許容単元・体・局所化算術設定は保持する。`--sector 2 --flint --save-pencil THIRD5.json --save-bezout ROW.json` で全行結合を恒等検査し、さらに一pivot、11x37・必要階数5・分子次数2・分母次数0を得る。合計56 pivotであり、二次5次小行列式のxi次数は高々10となる。中央の次数16と合わせて根数上界26、係数行数65/41を得る。general_elimination_from_startは高次残余を再利用し、一次行列だと仮定しない。
+
+THIRD5.jsonの行I=[0,1,2,9,10]、列S=[0,4,16,23,26,33]（0始まり）では右上部分が恒等零となる。上側5x6の階数3と下側6x31の階数2を全域認証できれば、三角小行列式により必要階数5が従う。ただしこれは十分条件であり、片方の階数低下だけでは元の第三ブロックの階数低下を結論しない。
+
+上側では全C(5,3)C(6,3)=200組を辞書順にexplicit samplesのrows,columnsへ与え、values=[2,1,1,1]とする。native_determinants=true、fractional_residue=true、normalize_selected_minors=true、compute_selected_minors_only=true、unit_elimination_only=falseで、全158個の恒等零と42個の非零3次小行列式を厳密確認した。恒等零は明示選択の場合だけ安全に飛ばす。必要な行列式全体を生成済みだが、42式の許容局所化イデアルの単位性は未認証であり、許容単元積Uの一次所属だけの検査はUNKNOWNだった。
+
+下側ではprime97、values=[2,1,1,1]で非零となる二次小行列式を選ぶ。各候補の文字列長の合計をコストとし、(コスト,行組,列組)の昇順の最初24組を厳密計算した。全式のgcdはH_plus=4p-4m*eta-eta-1である。一方、許容有理点(p,m,eta,xi)=(2,1,7/5,1)ではH_plus=0でも、元の11x37の階数は5、上側3、下側2である。従ってこの選択式だけの不成立は実階数低下ではない。追加は良97でvalues=[2,1,79,1]を使い、下側の(行組;列組)を([0,2];[11,12]),([2,3];[11,12]),([2,4];[11,12]),([0,2];[12,18]),([0,2];[10,12]),([2,3];[10,12]),([2,4];[10,12]),([2,3];[12,18])とする。全8式の厳密行列式を保存し、32式の単位性を検査中である。
+
+上側42式・下側32式の重いlex検査は未認証のまま停止し、厳密小行列式を保持した。以後はそのdegree順の所属検証へ切り替える。
+
+保存済み小行列式の再利用には `verify_external_factor_exclusions.py` のparameters、unit_polynomials、ideals=[[全生成元]]、native_polynomials=true、max_power=1,...,4を使う。逆変数順degree順序の標準基底でUの累乗を逐次還元し、零になった場合だけlift全係数からU^nを正確に再構成する。UNKNOWNを非空・特異性に格上げしない。旧pair入力も保持する。`verify_external_rank_matrix_mode.py` は旧pair/新ideal、両parser、零生成元を含むlift、高次残余からの行結合再生、許容単元となる二要素和、恒等零の明示小行列式を検証する。pair_unit_terms=80は小さい二要素の和差から単元行を探索するが、上の単元行差の後には追加を得なかった。この探索失敗はイデアルの非単位性を意味しない。
 
 ### 削除二点による全基礎の分数線形座標
 

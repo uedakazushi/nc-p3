@@ -8,6 +8,7 @@ four `expected_ranks` in character order 1,i,-1,-i, `prime`,
 `sqrt_minus_one`, and `samples` (parameter values and optional shuffle seed).
 Each sample may instead specify explicit `rows` and `columns` for its minor;
 the exact determinant, not its value at the sample, supplies the certificate.
+Explicit minors that are identically zero are checked and skipped.
 Only the explicitly inverted polynomials may occur in denominators.
 Optional `rational_character_blocks` requires rational coefficients and uses
 three blocks in order 1,{i,-i},-1 with dimensions70,120,66 and column counts
@@ -31,6 +32,9 @@ Optional `pencil_general_finish` follows the pencil reduction by unrestricted
 allowed-unit elimination and any requested Bezout search. The last matrix
 may then have higher degree; its actual degree is reported. This can reduce
 the size of the remaining minors without claiming an affine remainder.
+`general_elimination_from_start` applies unrestricted unit elimination
+immediately, allowing a previously exported higher-degree matrix to be reused
+while still reporting degrees in the specified pencil variable.
 Optional `fractional_residue` keeps allowed-unit denominators until a minor
 is selected, instead of clearing denominators across every remaining column.
 It requires localized arithmetic and supports unit-only or selected-minor
@@ -65,6 +69,10 @@ decimal literals and does not change the allowed-unit or rank checks.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
+Optional `pair_unit_terms` first searches sums and differences of pairs of
+normalized entries whose numerators have at most that many terms. A found
+allowed unit yields an explicitly checked localized row combination; failure
+of this bounded search asserts nothing about the entry ideal.
 Optional `univariate_bezout_variable` and `univariate_bezout_degree` first
 eliminate the other variables by exact coefficient linear algebra, then use
 univariate gcdex to produce a localized-unit row entry. Its full row identity
@@ -171,8 +179,8 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
         input_context = fmpq_mpoly_ctx.get([str(p) for p in parameters], ordering='lex')
 
     def parse(value):
-        if native_input:
-            assert isinstance(value, str) and '.' not in value
+        if native_input and isinstance(value, str):
+            assert '.' not in value
             parts = value.replace('**', '^').split('/')
             assert len(parts) <= 2
             polys = [ring.from_dict(fmpq_mpoly(part, input_context).to_dict()) for part in parts]
@@ -400,6 +408,35 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
             recorded_combinations.append(record)
             return row
         bound = data.get('bounded_bezout_degree')
+        pair_limit = data.get('pair_unit_terms', 0)
+        assert isinstance(pair_limit, int) and 0 <= pair_limit <= 500
+        if pair_limit:
+            for j in sorted({j for i in active for j in rows[i]}):
+                ids = sorted(i for i in active if j in rows[i] and len(rows[i][j].numer) <= pair_limit)
+                entries = []
+                for i in ids:
+                    value = rows[i][j]
+                    poly, removed = strip_unit_factors(value.numer)
+                    multiplier = field.new(value.denom)/field.new(removed)/field.convert(poly.LC)
+                    entries.append((i, poly.monic(), multiplier))
+                for a in range(len(entries)):
+                    for b in range(a):
+                        ia, pa, ma = entries[a]
+                        ib, pb, mb = entries[b]
+                        for sign in (-1, 1):
+                            unit = pa+sign*pb
+                            if not polynomial_unit(unit):
+                                continue
+                            aa, bb = ma/field.new(unit), sign*mb/field.new(unit)
+                            assert polynomial_unit(aa.denom) and polynomial_unit(bb.denom)
+                            row = {col: aa*rows[ia].get(col, field.zero)+bb*rows[ib].get(col, field.zero)
+                                   for col in set(rows[ia]) | set(rows[ib])}
+                            row = {col: value for col, value in row.items() if value}
+                            assert row[j] == field.one
+                            record = [j, 0, [[ia, str(field.to_sympy(aa))], [ib, str(field.to_sympy(bb))]]]
+                            recorded_combinations.append(record)
+                            print(json.dumps({'sector': sector, 'stage': 'pair_unit_row', 'column': j}), flush=True)
+                            return row
         if bound is None and 'univariate_bezout_variable' not in data:
             return None
         assert bound is None or (isinstance(bound, int) and 0 <= bound <= 3)
@@ -825,7 +862,8 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
                     for i, row in enumerate(supplied)}
             dimension = len(supplied)
         leading_history = []
-        pivots, combinations, matrix = unit_elimination(rows)
+        pivots, combinations, matrix = unit_elimination(
+            rows, general_finish=data.get('general_elimination_from_start', False))
         if pencil_index is not None:
             numerator_degree = max((int(value.numer.degree(pencil_index) if fractional_residue
                                         else value.degree(pencil_index)) for row in matrix
@@ -973,7 +1011,10 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
             if native_determinants:
                 from exact_mpoly_backend import flint_determinant
                 determinant = flint_determinant(selected_matrix)
-                assert determinant
+                if not determinant:
+                    assert 'rows' in sample and 'columns' in sample
+                    print(json.dumps({'sector': sector, 'identically_zero_explicit_minor': k}), flush=True)
+                    continue
                 normalization['determinant_terms'] = len(determinant)
                 determinant, _ = strip_unit_factors(determinant)
                 normalization['stripped_determinant_terms'] = len(determinant)

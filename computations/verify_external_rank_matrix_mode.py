@@ -12,6 +12,7 @@ from io import StringIO
 
 from exact_mpoly_backend import flint_polynomials
 from verify_external_fourier_rank_cover import certificate, triangular_rank_two
+from verify_external_factor_exclusions import verify as verify_ideals
 
 
 def run(data):
@@ -74,6 +75,40 @@ def verify():
         pass
     else:
         raise AssertionError('Invalid triangular zero pattern accepted')
+    higher = common | dict(unit_polynomials=[], expected_ranks=[1, 0, 0],
+                           input_reduced_blocks=[{'sector': 0, 'matrix': [['x**2'], ['x**2-1']]}],
+                           native_rational_input=True, pencil_preserving_variable='x',
+                           general_elimination_from_start=True,
+                           bezout_certificate={'0': [[0, 2, [[0, '1'], [1, '-1']]]]})
+    with redirect_stdout(StringIO()):
+        answer = certificate(higher, sectors=[0])
+    assert answer['result'] == 'PASS'
+    assert answer['character_certificates'][0]['bezout_combinations'] == 1
+    pair = common | dict(parameters=['x', 'y'], expected_ranks=[1, 0, 0],
+                         input_reduced_blocks=[{'sector': 0, 'matrix': [['x+y'], ['x-y']]}],
+                         native_rational_input=True, pair_unit_terms=10)
+    with redirect_stdout(StringIO()):
+        answer = certificate(pair, sectors=[0])
+    assert answer['result'] == 'PASS'
+    assert answer['character_certificates'][0]['bezout_combinations'] == 1
+    for native in (False, True):
+        answer = verify_ideals(dict(parameters=['x', 'y'], unit_polynomials=['x'],
+                                    ideals=[['0', 'x+y', 'x-y']], native_polynomials=native))
+        assert answer['ideals'][0]['unit_product_power'] == 1
+        answer = verify_ideals(dict(parameters=['x', 'y'], unit_polynomials=['x+y'],
+                                    factors=['x', 'y', 'x**2', 'y**2'], pairs=[[0, 1], [2, 3]],
+                                    max_power=3, native_polynomials=native))
+        assert [r['unit_product_power'] for r in answer['pairs']] == [1, 3]
+    zero_minor = common | dict(parameters=['x', 'y'], expected_ranks=[2, 0, 0],
+                              input_reduced_blocks=[{'sector': 0,
+                                  'matrix': [['x+y', 'x+y'], ['x-y', 'x-y']]}],
+                              unit_elimination_only=False, native_rational_input=True,
+                              native_determinants=True, compute_selected_minors_only=True,
+                              samples=[{'values': [2, 1], 'rows': [0, 1], 'columns': [0, 1]}])
+    with redirect_stdout(StringIO()):
+        answer = certificate(zero_minor, sectors=[0])
+    assert answer['result'] == 'PARTIAL'
+    assert answer['character_certificates'][0]['selected_minors'] == []
     return 'PASS: both parsers, retained rank-drop boundary, original polynomial-ring ranks35/120/66.'
 
 
