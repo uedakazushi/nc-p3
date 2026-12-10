@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v159
+# 依存・一次文献・証明位置 — 2026-12-09 / v160
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1475,3 +1475,15 @@ Zaxの比較点は固定MODULI_MIXED_FOUR_CLOSURE冒頭のN22、(A,B,S,T,L,xi)=(
 CBIIは全域z(z⁴−1)≠0、f,g任意、r=(z+1/z)/2,lambda=(z−1/z)/2を使う。外部の六関係Rと、R^T C Rが最高となる対称Gram Cをverify_external_character_gram.pyへ渡す。parameters=[z,f,g],unit_polynomials=[z,z**4-1],pivot_columns=[11,1,13,9,12,8],cyclotomic_order=4,twist_exponents=[0,2,1,3],top_character_exponent=2。Cは六関係の積に対する全巡回方程式とabcd係数1で一意に回収できる。全隣接rank6を保証する単元二行列式、全256巡回式、40支持の最高指標-1を検算。全f,gの零値を除かない。全次数ASは固定源入力、全AS境界は正則な最高直線と有限和の閉性から別途証明する。非公開の関係表・最高係数は保存しない。
 
 次手の固定入力も選択取得した。MODULI_MIXED_FIVE_EVEN_WEYL.tex（blobd5d68d4fa61ad34bc12a1400fe85125ad4a423b3）は全文読取、全七係数一般化Weyl閉包とJordan補面包含を採用。MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex（blobb051f21aae393b21b9c70468f169aa28ee1e464e）とMODULI_MIXED_FIVE_XP_CLOSURE.tex（blob364372e9716cb9cc0b336da4adadada62e54517e）も全文読取。全零自己対合三行、純補面二閉包、量子空間上の全Ore表示とJordan境界包含を次手の入力とする。固定QH3のη=(1+i)/sqrt(2),λ=0,1から回収した最高はdiag(1,-1,1,i)の指標+1であり、CY帰着の証明ではない。
+
+
+### 混合階数五の二つの全carrier像
+固定MODULI_MIXED_FIVE_XP_CLOSURE（blob364372e9716cb9cc0b336da4adadada62e54517e）とEVEN_WEYL（blobd5d68d4fa61ad34bc12a1400fe85125ad4a423b3）の全通常carrier・全twist閉包を採用し、全Zxp→Qと全Z5Weyl→C-を新たに証明した。元の混合階数五ではWdiag,WWeylおよび既述Jordan境界を含む。
+
+Zxpの再現では固定六関係の文字順x,w,q,pでd=-1/(ell³*v*eta⁴)を代入し、外部JSONのparameters=[ell,v,eta,f,h]とrelationsをverify_external_ore_carrier_twist.pyへ渡す。全域ell*v*eta≠0、f,h任意。H=diag(1,ell*eta,-1,1/(ell*eta))、公開順序(q,w,p,x)の係数alpha=-1/(ell*v*eta),beta=1/eta,C=(ell*eta*f,0,-ell*eta*h)を全六行で比較し、行変換行列式が単元であることを検証した。四乗根被覆は元の全非零dに全射である。別途scalar-minus切断d=-ell/vの全四係数Gramでも、qの符号の最高指標-1と全隣接rank6を確認したが、Q所属の証明にはより強い実比較を用いる。
+
+Weyl源は固定七係数表示のdetT=i切断。Tを対角化しFの両平方を1に規格化するとT=diag(a,i/a),F=[[1,b],[b,1]]となる。外部六関係から対称Gramを全巡回式・abcd係数1で回収し、verify_external_character_gram.pyへparameters=[a,b],units=[a,b,b²-1],pivot_columns=[2,3,6,7,1,4],twist_exponents=[1,-1,0,0],top_character_exponent=0を渡す。全60支持・全256巡回式・単元六次行列式を確認。次に元の最高をverify_external_opposite_symmetry.pyへ渡し、cyclotomic_order=8,root_symbol=zeta8,nakayama_exponents=[4,4,4,4],klein_cocycle=true,opposite_diagonal=[1,1,1,1],units=[a,b]を指定する。slot_bases[j]=B^(-1)H^(-j)、H=diag(eta,eta^-1,1,1),B=diag([[1,1],[1,-1]],[[1,1],[a/eta,-a/eta]]、eta=zeta8。原最高から四基底の正則性・単元行列式、全総文字1、全対向恒等式、四色階数1122と隣接/対向6,6,8を直接確認した。新しいslot_bases分岐と既存N22の定数基底分岐の双方を実行した。中間ASを有限検査から推論せず、全源ASと全閉包は固定入力で扱う。
+
+残余の観測：WoppのEVEN_ZERO_SELF第三行(ξ,y0,α,β)=(3,1,1,2)はQ上のAS点でopp12,affT<=63,orbit60。QH3のη=(1+i)/sqrt2,λ=0,1はQ(i,sqrt2)上で全最高回収を行い、良97,i22,sqrt2→14でopp10/12,affT<=66,orbit61。いずれも所属証明は未決である。
+
+次手の固定取得：MODULI_MIXED_FIVE_TWO_SQUARES_CLOSURE.tex（blobdb1f436fc5f9c68e9a3dbe488ceb14c82c06c678）の1–221行を読み、全二平方境界、Z5balの認証点(2,4,3,5)、全balanced閉包とJordan衝突の入口を確認。末尾の衝突証明は未読。SCALAR_MINUS_ZERO_RANK_FIVE_FOUR_BOTH_BALANCED_RATIONAL_BASE.tex（blob6848ca0d9708ceea8078d71a4bff944d98653ec3）は全文読取。code/verify_moduli_mixed_five_two_squares_closure.py（blob88fb0826c7c2de4dcb1bf3b7ea84de2e11d762ac）はimportsとverify_three_eigenvaluesだけを読んだ。MODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）は取得のみ。既存固定MODULI_SIGNED_FOUR_ODD（blobb6573fb1b0a3525129be0cc8061b24c4a92938ca）も全証明を再読し、有限射影群の仮定を正次元群へ無条件に使わないことを確認した。

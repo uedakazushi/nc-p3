@@ -3,7 +3,8 @@
 
 JSON: tensor (256 coefficients), parameters, opposite_diagonal (four
 nonzero constants), nakayama_exponents (four integers). Optional pre_basis
-is a constant common basis change. Optional klein_cocycle applies the
+is a constant common basis change. Optional slot_bases supplies four
+matrices regular and invertible on the declared localization. Optional klein_cocycle applies the
 standard nontrivial Klein cocycle and verifies total character1 and color
 ranks2211 or1122. unit_polynomials specifies the open parameter domain.
 Default coefficient
@@ -76,6 +77,18 @@ def certificate(data):
         for slot in range(4):
             w=[sum((B[q[slot]][a]*w[index[q[:slot]+(a,)+q[slot+1:]]]
                     for a in range(4)),field.zero)for q in words]
+    if 'slot_bases' in data:
+        assert len(data['slot_bases'])==4
+        for slot,rows in enumerate(data['slot_bases']):
+            B=[list(map(parse,row))for row in rows]
+            assert len(B)==4 and all(len(row)==4 for row in B)
+            det=DomainMatrix(B,(4,4),field).det()
+            assert det
+            if parameters:
+                assert all(localized_unit(v.denom)for row in B for v in row)
+                assert localized_unit(det.numer) and localized_unit(det.denom)
+            w=[sum((B[q[slot]][a]*w[index[q[:slot]+(a,)+q[slot+1:]]]
+                    for a in range(4)),field.zero)for q in words]
     colors=None
     if data.get('klein_cocycle'):
         assert all(not v or q[0]^q[1]^q[2]^q[3]==1 for q,v in zip(words,w))
@@ -98,6 +111,7 @@ def certificate(data):
     return {'field':str(field),'polynomial_family':not units,'constant_nonzero_top_coefficient':True,
             'inverted_parameter_polynomials':data.get('unit_polynomials',[]),
             'common_constant_pre_basis':'pre_basis' in data,
+            'regular_invertible_four_position_bases':'slot_bases' in data,
             'klein_cocycle':bool(data.get('klein_cocycle')),'generic_color_ranks':colors,
             'invertible_constant_changes_at_positions':[2,3],
             'all_256_coefficients_fixed_by_both_opposite_swaps':True,

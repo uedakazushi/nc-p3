@@ -2302,6 +2302,104 @@ $Z_{22},W_2$ は一交換子・二交換子の既決範囲であり、
 通常の五閉包を五つのindexed成分として数えてはいない。
 \end{proof}
 
+\begin{theorem}[混合階数五の対角Ore閉包の全所属]
+\label{thm:scalar-minus-five-diagonal-ore-image}
+固定as4の\path{MODULI_MIXED_FIVE_XP_CLOSURE.tex}における通常成分 $Z_{xp}$ の
+全標準AS点のindexed像は、Ore62次元成分 $\mathcal Q$ に含まれる。
+従って全混合階数五の被覆に現れる $W_{\rm diag}$ と、その全AS境界・Jordan衝突像も含む。
+\end{theorem}
+\begin{proof}
+源の文字順 $(x,w,q,p_0)$ と係数 $(\ell,v,d,f,h)$ を使い、
+$\ell vd\ne0$、平方補正は $fx^2+hq^2$ とする。
+代数閉体上で
+\[
+ \eta^4=-\frac1{d\ell^3v},\qquad
+ H=\operatorname{diag}(1,\ell\eta,-1,(\ell\eta)^{-1})
+\]
+を選ぶ。これは元の全六関係をそれぞれ非零倍率で保つ通常自己同型である。
+特に最後の補正では $x^2,q^2,p_0w,wp_0$ の倍率が全て1なので、
+$f,h$ の零値による除外はない。
+右twist後の文字順を $(u,X,Y,t)=(q,w,p_0,x)$ とすると、
+命題\ref{prop:central-pbw-ore-single-face-layer}の公開完成Ore表示に一致し、その係数は
+\[
+ \alpha=-\frac1{\ell v\eta},\qquad \beta=\eta^{-1},\qquad
+ (C_0,C_1,C_2)=(\ell\eta f,0,-\ell\eta h)
+\]
+である。実際、二つの交換比はそれぞれ $\alpha,\beta$ とその逆であり、
+最後の式は
+\[
+ YX=d\ell^2\eta^2XY+\ell\eta f t^2-\ell\eta h u^2,
+ \qquad d\ell^2\eta^2=\alpha\beta
+\]
+となる。$u,t$ は可換である。
+\path{computations/verify_external_ore_carrier_twist.py}は元の外部六関係から、
+$\mathbb Q(\ell,v,\eta,f,h)$ 上で行空間の一致と行変換の単元行列式を検証する。
+反転する母数は $\ell,v,\eta$ だけであり、四乗根の全選択を含む。
+完成Ore表示の全係数定理が正の $\mathcal Q$ 所属を与える。
+源の全次数AS性も固定Ore定理により既知である。
+
+$Z_{xp}$ はこの全係数源の既約な飽和閉包である。
+最高核直線の正則な開と閉逆像によって、同じ包含は全標準AS境界へ延びる。
+固定\path{MODULI_MIXED_FIVE_COMPLETE.tex}が与える $W_{\rm diag}$ と
+$W_{xp}$ の包含を合わせれば、記載した混合階数五の全範囲が従う。
+\end{proof}
+
+\begin{theorem}[一般化Weyl源の全負成分像]
+\label{thm:scalar-minus-five-weyl-negative-image}
+固定as4の\path{MODULI_MIXED_FIVE_EVEN_WEYL.tex}の通常成分
+$Z_{5,\mathrm{Weyl}}$ の全標準AS点のindexed像は、負64次元成分
+$\mathcal C_-$ に含まれる。特に $W_{\rm Weyl}$ の全AS点、Jordan補面の全表と
+それらのAS境界を含む。
+\end{theorem}
+\begin{proof}
+固定\path{MODULI_MIXED_FIVE_COMPLETE.tex}により、$W_{\rm Weyl}$ は
+二次元補面の可逆行列 $T$ と対称二次形式 $F$ の源で $\det T=i$ を課した飽和閉包である。
+符号 $-i$ の切断は通常基底変更で同じ閉包を持つ。
+稠密開で $T$ を対角化し、二本の固有軸の倍率で $F$ の二つの平方係数を1にする。
+この操作は代数閉体上で可能であり、源を稠密に覆う正規化は
+\[
+ T=\operatorname{diag}(a,i/a),\qquad
+ F=\begin{pmatrix}1&b\\ b&1\end{pmatrix}
+\]
+となる。計算には $ab(b^2-1)(a^2-i)\ne0$ の開だけを用い、
+除いたAS値は最後の閉包議論で扱う。
+元の文字順を $(x,y,p,q)$ とし、$\eta^2=i$ を選ぶ。
+\[
+ H=\operatorname{diag}(\eta,\eta^{-1},1,1),\qquad
+ B=\begin{pmatrix}1&1&0&0\\1&-1&0&0\\0&0&1&1\\0&0&a/\eta&-a/\eta\end{pmatrix}
+\]
+とする。$H$ は源の逆倍率トーラスに属し、最高指標は1である。
+右twist後に $B^{-1}$ を全位置で作用させる。すなわち元の最高テンソルには
+位置 $j$ ごとに $B^{-1}H^{-j}$ を施す。
+これらは記載した開上で可逆で、最高の中山は $(1,1,-1,-1)$ になる。
+
+新基底を文字 $0,1,2,3\in(\mathbb Z/2)^2$ で番号付けする。
+全非零語の総文字は1である。標準コサイクル
+$\mu(g,h)=(-1)^{g_1h_0}$ の逆捻りを施したテンソル $c$ は
+\[
+ c_{abcd}=c_{cbad}=c_{adcb}
+\]
+を全256係数で満たす。色別隣接階数は $(1,1,2,2)$ である。
+定理\ref{thm:klein-bisymmetric-irreducible}で色の平行移動を用いれば、
+コサイクルを戻した元のindexed像は $\mathcal C_-$ に入る。
+コサイクル捻りそのものをindexed同型と主張してはいない。
+
+厳密計算では六関係の対称Gramから最高交叉を回収し、
+\path{computations/verify_external_character_gram.py}で全巡回式と単元六次行列式を確認する。
+係数体は $\mathbb Q(i)(a,b)$、反転域は $ab(b^2-1)\ne0$ である。
+次に\path{computations/verify_external_opposite_symmetry.py}へ原最高と上の四基底を渡す。
+$\mathbb Q(\eta)(a,b)$ 上で、各基底の正則性・可逆性、総文字、二つの対向対称性、
+隣接階数と全四色階数を確認する。後者の四基底と係数恒等式に必要な分母は $a,b$ のみである。
+これら有限恒等式は、源の全次数AS入力や全被覆を代行しない。
+
+既約な $W_{\rm Weyl}$ の最高核直線の正則開で閉逆像を取ると、
+稠密な正規化源の包含は全標準AS境界へ延びる。
+固定\path{MODULI_MIXED_FIVE_EVEN_WEYL.tex}によれば、$Z_{5,\mathrm{Weyl}}$ は
+この源の逆倍率トーラスによる通常twistの飽和閉包である。
+それらのtwistもindexed類を保つので、同じ閉逆像の議論でその全AS点も含まれる。
+Jordan補面の全係数は固定源の肯定的包含で既にこの閉包に入る。
+\end{proof}
+
 \begin{theorem}[最大混合階数の三固有値族の全二単位面表示]
 \label{thm:scalar-minus-maximal-three-two-unit-image}
 固定\path{SCALAR_MINUS_ZERO_THREE_EIGENVALUES.tex}の全三固有値AS族について、
