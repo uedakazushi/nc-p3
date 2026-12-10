@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-10 / 数学版1900・構成第6版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの指示で研究を再開し、全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-10 / 数学版1901・構成第6版。正本は GitHub `main`。**完全分類は未完成です。ユーザーの指示で研究を再開し、全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -18,7 +18,7 @@ python3 scripts/research_context.py task GLOBAL-005
 python3 scripts/research_context.py task as4-component-complement
 ```
 
-`task` の候補・到達点は研究の入力です。古い候補の全件読込や一括実行を求めるものではありません。具体的な次の一手と実行状態は [STATE](research/STATE.json) とそこから指す課題レコードを正本とし、READMEや方針へ詳しく複写しません。
+次の操作・実行状態は [STATE](research/STATE.json) と課題カードを正本とします。必要な候補と依存だけを取得し、全件の読込み・一括実行を避けます。
 
 ## 研究対象と完成条件
 
@@ -40,7 +40,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[終端像の還元](sections/terminal_image_reductions.tex)ではCP=Walshを幾何学的整な完成曲線と正則なテンソル極限で証明し、固定as4の38終端の全indexed像を十七既知成分で被覆しました。全通常CY像は十一既知成分に入ります。全indexed成分の被覆、周期1部分と交わらない成分の可能性、各成分全AS点の同型・最小周期・交叉は未完です。全source像の被覆と全target成分の決定を区別し、次手は課題カードを正本とします。
 
-被覆・残件は [課題別入口](research/modules/coverage.md) を参照。FSC・TN1・EN2/EN3とFDCのΔ=0は滑らかなWalsh点です。FDC全域の通常CY表示は滑らかで、indexed側は中央・第三ブロックが未決です。
+被覆・残件は [課題別入口](research/modules/coverage.md) を参照。FSC・TN1・EN2/EN3とFDCのΔ=0は滑らかなWalsh点です。FDC全域の通常CY表示は滑らかで、indexed側は中央ブロックの階数5条件が残ります。
 
 局所的な分類資産も保持します。支持数0では全初期イデアル、15形式枝・五大域成分とその交叉、実冪零根基の指数3・12生成元・全生成元積を決定済みです。**実socleは8次元、実付随素は22個**であり、その消滅や長さは未解決課題ではありません。残る全加群関係と単一の周囲AS開は、大域被覆への寄与に応じて扱います。
 

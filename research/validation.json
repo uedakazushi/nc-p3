@@ -1,18 +1,18 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1900,
+  "mathematical_version": 1901,
   "organization_revision": 6,
-  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三の全AS点認証を保持。indexed残余は中央Nの階数114だけで、全ファイバー判定65行・全特異ファイバー外の点数上界16である。ノルム単元操作と明示的な単元行恒等式から49複素pivot、11x45一次残余H、全特殊化でrankN=98+rank(realification(H))を認証した。残る必要複素階数は8。既存の有理98 pivotは別表示として保持し、二経路のpivot数を加算しない。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
+  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三の全AS点認証を保持。中央の追加二行恒等式から52複素pivot、8x42残余K、全特殊化でrankN=104+rank(realification(K))を認証した。残る必要複素階数は5。全336要素はxi次数3以下だが、消去前の一次行列のSchur小行列式恒等式により5次小行列式は次数8以下、ノルムは16以下である。65行の全ファイバー判定と特異点数上界16を保持。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v200",
+  "source_baseline": "research/BASELINE.md v201",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
       "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks",
       "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test"
     ],
-    "checked": "A[t]/(t^2+1)の自由二次表示、ノルム単元の二次ブロック基本操作、全特殊化でのrankN=2r+rank(realification(H_residual))を自己点検。Aがiを含む場合の分裂も含め、点ごとの二指標階数一致を仮定しない。全行列pivotと先頭係数pivotを分離した。 第一単元行恒等式の値1、行置換係数のノルム単元性、全48列の交差積、追加3 pivotと最終495要素の次数も検査した。",
+    "checked": "全二行置換の45列・44列の交差積、係数のノルム単元性、後三pivotの基礎単元値、全336残余要素の次数を厳密確認。各段の認証済み階数恒等式から52/104を合成。後二行変換を一次Hへ持ち上げ、Schurの5次/8次小行列式恒等式と全選択の次数8上界を直接証明・自己点検。",
     "limits": "単独自己点検。FDC中央全点階数114・全indexed滑らかさ・全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
@@ -80,6 +80,21 @@
       "scope": "-i*g/(eta*ell)*H0[2,19]+i*g^2/(eta*ell^2)*H0[8,19]=1. Whole48-column replacement checked. Three additional whole pivots,11x45,required8; all495 entries xi numerator degree1 and denominator degree0. Total paired offset49/real98 is composed, never silently imported."
     },
     {
+      "command": "Second and third full unit-row replacements, followed by public exact paired elimination",
+      "result": "PASS_REDUCTION_ONLY",
+      "scope": "1+2 additional whole pivots; intermediate10x44 degree2 and final8x42 degree3; all denominators base units. Total52 complex/104 rational. Final remaining complex rank5 is not certified."
+    },
+    {
+      "command": "Exact scalar replay for the three new pivots",
+      "result": "PASS",
+      "scope": "2g,2g,i*(4p-1)*ell/(8*g^2); all base norm-units. The earlier49-pivot input is affine, so all final5-minors have degree at most8."
+    },
+    {
+      "command": "Bounded pair and300 selected2-minor search on final8x42",
+      "result": "NO_UNIT_FOUND_NOT_A_SINGULARITY_CERTIFICATE",
+      "scope": "No pair among normalized entries with at most180 terms. The selected minors contain299 nonzero and1 zero; none individually has allowed-unit norm."
+    },
+    {
       "command": "Same verifier in supplied-matrix general mode on completed14x48 residual",
       "result": "PASS_NO_ADDITIONAL_PIVOT",
       "scope": "Completed with zero additional unit pivots. This is not a nonunit-ideal, singularity or nonempty rank-drop certificate."
@@ -88,11 +103,6 @@
       "command": "Earlier giant rational residual and direct unstructured complex elimination",
       "result": "STOPPED_UNCERTIFIED",
       "scope": "No completed mathematical certificate; no intermediate counts adopted. Certified source matrices and public paired route retained."
-    },
-    {
-      "command": "Second unit combination on11x45 and following reduction",
-      "result": "IN_PROGRESS_NOT_A_PROOF",
-      "scope": "Rows0,1,column8 yield2g with base-unit coefficients. Full row replacement and subsequent general finish are active; no further pivot count or affine degree adopted."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -112,7 +122,7 @@
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Rational-block lemma page2, updated central criterion and full unit-row identity page15, and current plan page1 visually reviewed. Matrices, fractions and Japanese text legible; zero overfull/underfull boxes.",
+    "visual_review": "Expanded central criterion, both new full-row identities and Schur-minor degree bound on scoped pages15–16 visually reviewed. Plan has5 pages; no overfull/underfull boxes.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -125,14 +135,14 @@
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
     "result_count": 2785,
-    "current_description": "全2785既存結果を保持。有理三ブロック補題に全特殊化で有効なノルム単元消去を明示し、再現可能な計算方法を追加。"
+    "current_description": "全2785既存結果と再現資産を保持。中央判定を二つの全行恒等式・52複素pivotと全小行列式の次数上界へ強化。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target62c783d1dbe2 synchronized in hub348cbdb1bdf5 v1.275; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target4fa6e97b5a2c synchronized in hub49b3c6d3a0fd v1.276; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
