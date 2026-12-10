@@ -1,25 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1879,
+  "mathematical_version": 1880,
   "organization_revision": 6,
-  "scope": "二つの例外底を全母数でWへ含め、正重根F=0への全GITファイバーもWへ含めた。正負流入は全F=0底上で局所的に相対アフィン27空間。二点型から重根型への明示的鉛筆退化と全次数持上げにより二つの特殊表示も処理した。非量子非安定の未被覆有限流入は等比G=0だけに残る。その底のW所属は済み、全流入は未完。安定補集合・全AS域・全indexed分類も別義務として未完。既知相異成分は十七。",
+  "scope": "等比例外曲面への全GITファイバーを、二直線と接次元78の点も含めてWへ含めた。正負流入は全底上で局所的に相対アフィン27空間。これで四辺有限な全非安定標準Frobenius窓はAS正則かつWまたはBに属する（量子閉極限では固定as4像被覆を使用）。有限域の未知AS点は安定域だけに残る。安定性はAS認識の十分条件ではなく、非有限点対応を含む大域被覆・全同型・周期・交叉も未完。既知相異成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/double_middle_finite_windows.tex:thm:double-middle-exceptional-bases-in-walsh",
-      "sections/double_middle_finite_windows.tex:thm:double-middle-positive-full-fibers"
+      "sections/double_middle_finite_windows.tex:thm:double-middle-equal-full-fibers",
+      "sections/double_middle_finite_windows.tex:cor:all-nonstable-finite-two-component-cover"
     ],
-    "checked": "関数体上の実際の非線型変形と一意成分接点からの閉包包含、二点型から重根型へのCartier平坦退化、線型簡約な反転部分群の形式高さ一方程式、全重量の一定階数からの27変数持上げ、極大トーラスと全GITファイバーの尽性を区別して点検。",
-    "limits": "単独自己点検。等比例外底への全流入、安定補集合、全AS成分・全同型・周期は未完。"
+    "checked": "等比例外底の非零重量の全母数一定性と、稠密開だけで足りる零重量・反転を区別。線型簡約部分群の高さ一形式イデアルから一般流入の全次数無障害性を導き、全底の一定階数で延長。全非安定有限域の三型と例外を照合。",
+    "limits": "単独自己点検。安定有限AS補集合、非有限AS大域被覆、全同型・周期・交叉は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing full positive-root tangent ranks and PBW/good reduction; finite positive-symmetric rank10 membership; exact all200 nonlinear Schur equations; height-one invariant formal ideal and positive-weight lifting lemmas. No new as4 coefficient input."
+      "Existing exceptional-base W membership and all-order lifting lemmas; all closed-limit cases in the nonstable finite reduction. Generic exact elimination and saturated integer characters; seven full rational curve checks and two full Q(i)-lines. No new as4 coefficient input.",
+      "For the next stable-locus problem, the reduced-edge Gram theorem and the elliptic quartic-pencil theorem were selectively read. They do not prove Gram nonvanishing or recognize an arbitrary edge as elliptic; no such inference adopted."
     ],
-    "retained_not_reexecuted": "全2754結果と証明・再現資産を保持。現行新検証器の全関数体・Q・Q(i)計算を実行。他の全族・全as4入力は一括再実行していない。",
+    "retained_not_reexecuted": "全2756結果と証明・再現資産を保持。等比流入の新検証器を全指定域で実行。旧全族・全as4入力は一括再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -64,43 +65,43 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_double_middle_exceptional_membership.py",
+      "command": "python computations/verify_double_middle_equal_full_fibers.py",
       "result": "PASS",
-      "scope": "All200 rational nonlinear identities, regular anchor pivots, four edges over all64 Q affine charts, positive symmetry, tangent76, flat pencil recurrence, full reversal and centralizer ranks."
+      "scope": "Generic exact elimination; original minors; seven all-parameter curve restrictions; both Q(i)-lines; saturated character kernel; uniform maximal-torus minor."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, result references and bounded entries."
+      "scope": "Paths, labels, references and bounded entries."
     },
     {
       "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/middle-boundary-gates-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed section and plan."
+      "scope": "Changed double-middle section and plan. The short global-coverage cross-reference paragraph is checked structurally; its entire large section is not rebuilt."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
     "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
-    "scope_pages": 15,
+    "scope_pages": 17,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New proof pages13–15 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
+    "visual_review": "New proof pages15–17 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2756,
-    "current_description": "全2754結果と証明・再現資産を保持し二件追加。"
+    "result_count": 2758,
+    "current_description": "全2756結果と証明・再現資産を保持し二件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target09f1db4ed6a5 synchronized in hube60178ea2fa9 v1.253; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target41203b0e8689 synchronized in hub45e977f0b018 v1.254; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
