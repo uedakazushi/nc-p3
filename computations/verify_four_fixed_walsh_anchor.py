@@ -55,8 +55,8 @@ def tensor():
     return w, signed
 
 
-def certificate():
-    w, signed = tensor()
+def positive_fold(w):
+    """A usual positive-cyclic presentation (Nakayama -I, not CY)."""
     permutations = [(0, 1, 2, 3), (0, 1, 3, 2)]*2
     scales = [[-s.sqrt(6)/2, s.sqrt(6)/2, -s.Rational(3, 2), 1],
               [1, -1, -1, 1],
@@ -65,6 +65,12 @@ def certificate():
     folded = [s.simplify(w[INDEX[tuple(permutations[j][q[j]] for j in range(4))]]
                         * s.prod(scales[j][q[j]] for j in range(4))) for q in WORDS]
     assert all(folded[INDEX[q]] == folded[INDEX[q[1:]+q[:1]]] for q in WORDS)
+    return folded
+
+
+def certificate():
+    w, signed = tensor()
+    positive_fold(w)
     prime = 97
     reduced = [int(s.numer(v))*pow(int(s.denom(v)), -1, prime) % prime for v in w]
     data = {'prime': prime, 'tensor': reduced}

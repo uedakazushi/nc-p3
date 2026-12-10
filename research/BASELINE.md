@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v178
+# 依存・一次文献・証明位置 — 2026-12-09 / v179
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1617,3 +1617,8 @@ checkerはU={0,1}重み1、V={2,3}重み0で、全係数の重みが2,4、w2の�
 ### P完成被覆の幾何学的整性
 新たな外部入力はない。verify_four_fixed_p_curve.pyの普遍式から、H上のq=(-1/25,5)でa=-14,b=34/5,detQ=-36を得る。H_s=-598752/625、ds/dr=3125/154、da/dr=125/22、beta=0、d beta/dr=-500/77をQ上で微分する。平方z²の単純極の留数231/500は、代数閉定数体上でも非平方である証明となる。正規化上u=1/zの分岐指数は2。
 全位置の文字0をz倍、最高をz^-2倍する正則ブロック表示から、qでの両対称rank6極限を普遍式だけで生成する。二辺の全六関係の3次挿入48x64をQ上で取り、両始点でrank43、h3=21を確認する。これは全次数AS性の否定であり有限次数からの肯定判定ではない。非公開源最高・表を新規保存していない。PのAS開・全像CP所属は既存定理と被覆整性を用い、Walsh接続は未決。
+
+### 釣り合い型とWalshの接点
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fのMODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）を全文確認し、prop:moduli-mixed-five-even-zero-cross-confluenceとthm:moduli-mixed-five-three-entry-completeを採用した。前者は四混合対合零・自己対合非零・pq交差対合零の全AS二族の、三対合像閉包への肯定的包含を証明する。後者はその閉包をZ5balへ含める。非公開の変形係数・証明本文は転載しない。
+MODULI_MIXED_FIVE_COMPLETE.tex（blob26eeacebe18ab26b5f277ace7b2bc977e14fbd47）、MODULI_MIXED_FIVE_TWO_SQUARES_CLOSURE.tex（blobdb1f436fc5f9c68e9a3dbe488ceb14c82c06c678、1–221）、EVEN_ZERO_SELF.tex（blobb051f21aae393b21b9c70468f169aa28ee1e464e）を選択再照合した。native_tensorの符号・Gram規約は既存code/verify_scalar_minus_zero_rank_five_complement_rank_one.py（blob456f44f13122f391b1a7baf7d5bbe77a3813feed、1–140）で再確認。周辺のCY零交換子CI22とMODULI_CY_ZERO_FOUR_POINTSも既存固定範囲を再照合したが、新定理の直接入力ではない。
+新規比較は公開Walsh式だけから構成した。verify_walsh_balanced_contact.pyはQ(sqrt6)上で正巡回、階数6、零交換子、混合階数5、比R=-3、Q6二ブロックdet(-6,1)、(四混合,pq交差,自己)=(0,0,1/8)と全256再構成を検証する。原稿のGram行列はこの公開式から新たに導出したもの。全次数AS性と一意なWalsh通過成分は既存公開接点定理による。通常像次元64と周囲成分75を区別し、CP同定と全indexed被覆は未決。
