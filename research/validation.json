@@ -1,26 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1861,
+  "mathematical_version": 1862,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点と37/38終端の還元を保持。C5bal=Walshは完了、CYのCP同定と全indexed被覆は未完。零完成基底の全ファイバーは直線または平面で、全AS点はOre成分Q・周期1。さらにtheta=5ではその全AS点がCPにもWalshにも属さない。負巡回最高から通常Oreをcanonical折り畳みに埋め込み、s32による自己同型の位数≤16と全1496固有値候補の円分剰余計算で排除した。",
+  "scope": "十七既知AS成分・各周期1点と37/38終端を保持。C5bal=Walshは完了、CP同定と全indexed被覆は未完。theta(theta²-1)≠0の全域で固定対角Qの全二完成をWalsh ASと認証し、theta=5の滑らかな76次元接点を得た。theta=5の線型rank≤17軌跡に、P基底曲線とこのWalsh基底を含む六次の幾何学的整な有理超曲面Hを同定。特定開で階数降下はH=0と必要十分。二次完成条件とAS成分の同定はなお別問題。零完成基底theta=5の全域PI排除も保持。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v182",
+  "source_baseline": "research/BASELINE.md v183",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:cor:four-fixed-zero-base-pi-exclusion",
-      "sections/terminal_image_reductions.tex:lem:skew-polynomial-bounded-orbits"
+      "sections/terminal_image_reductions.tex:prop:four-fixed-walsh-diagonal-family",
+      "sections/terminal_image_reductions.tex:prop:four-fixed-linear-rational-hypersurface"
     ],
-    "checked": "有界標準多項式から有限位数を導く行列単位証明、負巡回最高とcanonical折り畳みの比較、全円分組によるtheta=5零完成基底全域の排除。",
-    "limits": "単独自己点検。CP/Walshの同定・全成分被覆は未完。一般thetaの有限円分条件は必要条件だけ。"
+    "checked": "全thetaの対角完成二点のWalsh表示と全AS性、theta5接点の滑らかさ、六次Hの絶対既約性・有理性・線型rank降下成分性と指定開での必要十分性。",
+    "limits": "単独自己点検。線型核の基底を扱い、残る二次完成とCP/Walsh同定は未完。全indexed被覆も未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public full zero-completion fiber/Ore theorem",
-      "Existing s32 identities on all AS points of CP and Walsh"
+      "Public universal four-fixed completion and Walsh signed-square criterion",
+      "Existing public P base curve; exact polynomial minors in Singular"
     ],
-    "retained_not_reexecuted": "全2724結果を保持。theta=5の全零完成基底のPI排除を追加。",
+    "retained_not_reexecuted": "全2725結果を保持。公開Walsh全theta族と六次線型成分を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,9 +65,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_four_fixed_zero_completion.py",
+      "command": "python computations/verify_four_fixed_walsh_diagonal.py",
       "result": "PASS",
-      "scope": "All previous full-fiber and Ore identities, full negative cyclicity, trace/determinant formula, and all1496 cyclotomic pairs."
+      "scope": "All-parameter kernel, entire completion fiber and full Walsh gauge; finite-window and frame at theta5."
+    },
+    {
+      "command": "python computations/verify_four_fixed_linear_hypersurface.py",
+      "result": "PASS",
+      "scope": "Exact Singular18-minors, H primitive linear coefficients, generic ranks, P curve and Walsh base."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -79,32 +84,32 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper100 pages and plan5 pages. Bounded-orbit lemma and zero-base PI exclusion on pages91–92. Zero overfull/underfull boxes.",
+    "scope": "Scoped terminal/Ore/half-period wrapper and plan; Walsh diagonal family and rational linear hypersurface.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "pages": {
-      "scoped_wrapper": 100,
+      "scoped_wrapper": 102,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "有界斜軌道補題と零完成基底のPI排除の91–92頁をPNG表示確認。外部参照の未解決表示は範囲組版に固有で、全TeXラベル構造検査はPASS。"
+    "visual_review": "共鳴Walsh全パラメータ族と六次線型退化成分の92–94頁をPNG表示確認。外部参照の未解決表示は範囲組版に固有で、全TeXラベル構造検査はPASS。"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2725,
-    "current_description": "全2724結果と再現資産を保持。零完成基底theta=5の全域排除を追加。"
+    "result_count": 2727,
+    "current_description": "全2725結果と再現資産を保持。全thetaのWalsh二完成と六次線型成分Hを追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetd59433a10ceb synchronized in hube9d698f5d05b v1.234; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targeta6a8db215797 synchronized in hub904b9d314e1c v1.235; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

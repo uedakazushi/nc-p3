@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v182
+# 依存・一次文献・証明位置 — 2026-12-09 / v183
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1632,3 +1632,6 @@ MODULI_MIXED_FIVE_COMPLETE.tex（blob26eeacebe18ab26b5f277ace7b2bc977e14fbd47）
 
 ### 有界斜軌道による零完成基底のPI排除
 新しい外部入力はない。既存CP/Walshのcanonical折り畳みにおけるs32恒等式を用いる。通常Ore部分環への移行は全256係数の負巡回恒等式と四頂点への対角埋込みを明示する。verify_four_fixed_zero_completion.pyはn=1,...,16、0≤i,j<nの全1496円分剰余をQ上で計算し、theta=5に残る16組が全て禁止されたdet=-1であると確認する。位数上界は本文の行列単位による自足的証明であり、PI環の一般定理や近似根には依存しない。
+
+### 共通差係数のWalsh族と六次線型退化成分
+新しい外部入力はない。公開の普遍四固定点式とWalsh全点判定を用いる。verify_four_fixed_walsh_diagonal.pyは全theta域の単元16次小行列・全二次ideal・四位置Walshゲージを検算し、theta5だけ有限点・接次元・固定局所長を確認する。verify_four_fixed_linear_hypersurface.pyはSingularをPATHに要求し、三つの18次行列式の因数恒等式またはHでの剰余零を全係数で検算する。Hの絶対既約性はalphaについての一次性と係数gcd=1による。線型基底の成分をAS成分と混同しない。

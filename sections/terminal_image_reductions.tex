@@ -5769,6 +5769,168 @@ $(i,j)=(0,n/2),(n/2,0)$ の計16組だけである。
 これで零完成基底の全AS点を一度に排除する。
 \end{proof}
 
+\begin{proposition}[差係数を動かせる対角Walsh完成族]
+\label{prop:four-fixed-walsh-diagonal-family}
+$\theta(\theta^2-1)\ne0$ とし、差係数を $(\theta,1,1,1,1,\theta)$、
+$Q=\operatorname{diag}(1,1,-1,1,-1,1)$ とする。
+この固定 $(Q,h)$ の全完成スキームは相異なる二つの被約点であり、
+両方がWalsh成分の標準14641型quadratic Koszul左右AS点である。
+特に $\theta^2=-1$ も除かない。
+$\theta=5$ の二点は全軌跡の滑らかなアフィン76次元点で、
+正二周期固定部分は38次元、四固定点枠は14次元である。
+従ってP点と同じ差係数を持つWalsh接点がこの全係数域の族に含まれる。
+\end{proposition}
+\begin{proof}[全ファイバーとWalsh表示]
+\[
+ U=\begin{pmatrix}
+ 0&0&0&-\theta&0&-\theta\\
+ 0&1&0&0&-\theta&0\\
+ 1&0&-\theta&0&0&0\\
+ 0&0&0&-\theta&0&-\theta\\
+ 0&-\theta&0&0&1&0\\
+ -\theta&0&1&0&0&0
+ \end{pmatrix},\qquad
+ V=\begin{pmatrix}
+ 0&0&0&0&0&0\\
+ -1&0&0&0&0&0\\
+ 0&1&0&0&0&0\\
+ 0&0&0&0&0&0\\
+ 0&0&1&0&0&0\\
+ 0&0&0&0&-1&0
+ \end{pmatrix}
+\]
+とする。両行列は $\mathscr L$ の独立な核元であり、16次小行列
+$8\theta^3(\theta^2-1)^3$ により全域で核を張る。
+$Z=uU+vV$ を完成式へ代入すると、非零な式は重複を除き
+\[
+               2\theta uv=0,\qquad 2\theta^2u^2-\tfrac12=0
+\]
+だけである。$2\theta u$ 倍の第一式から $2v$ 倍の第二式を引けば $v$ となるので、
+全idealは $(v,u^2-1/(4\theta^2))$ である。
+
+正の根 $Z=U/(2\theta)$ について
+\[
+ \gamma=\frac{\theta^2-1}{2\theta},\qquad
+ \eta=\frac{\theta^2+1}{2\theta},\qquad \rho^2=\gamma,
+ \qquad
+ m=\begin{pmatrix}i/\gamma&-1/\gamma&0\\0&-1&-1\\
+                   i/\gamma&\eta/\gamma&1\end{pmatrix}
+\]
+と置く。四位置の対角倍率を
+\[
+ \begin{array}{c|rrrr}
+ 0&-i/\rho&-i/\rho^3&i/\rho^2&i/\rho^2\\
+ 1&i\rho&-i/\rho&-1&1\\
+ 2&-i\rho&-i/\rho&1&1\\
+ 3&-\rho&1/\rho&-1&1
+ \end{array}
+\]
+とすれば、定理\ref{thm:four-fixed-walsh-anchor}と同じWalsh公式から
+復元した全256係数がこの完成の最高テンソルと一致する。
+\path{verify_four_fixed_walsh_diagonal.py}は各語の $\rho$ 指数が偶数であることを使い、
+$\mathbb Q(i)(\theta)$ 上の有理式としてこの恒等式を検算する。
+符号付き平方行列は
+\[
+ \begin{pmatrix}
+ -\gamma^{-2}&\gamma^{-2}&0\\0&1&-1\\
+ \gamma^{-2}&-\eta^2\gamma^{-2}&1
+ \end{pmatrix}
+\]
+である。$\eta^2-\gamma^2=1$ より全行和・列和は零で、
+指定二次小行列 $\gamma^{-2}$ が単元なので階数は常に2である。
+全三行・三列も非零だから、既存のWalsh全点判定が全次数AS性と所属を与える。
+
+他方の根は $g^{\otimes4}(02)$、$g=\operatorname{diag}(-1,1,1,1)$ で得られる。
+Walsh式で $(02)$ は係数行列を
+\[
+ m_{be}\longmapsto (-1)^{(b+e)_1(b+e)_0}m_{eb}
+\]
+へ移し、四位置の倍率も並べ替える。符号付き平方行列は転置されるだけなので、
+この根もWalsh族に属する。元の点との添字保持同型はここでは主張しない。
+\end{proof}
+\begin{proof}[$\theta=5$ の接点]
+正の根の係数は全て有理数である。
+同検証器は素数97で隣接階数6、対向階数16、軌道階数61、
+全Schur接次元上界76と有限点対応を確認する。
+既知のWalsh成分のアフィン次元76が下界を与えるので、この点は滑らかで通過成分は一意である。
+正二周期の接次元上界38と四固定点枠の接次元上界14も得る。
+四固定点の元の点対応での局所環は、$\mathfrak m^2,\mathfrak m^3,\mathfrak m^4$ 商が
+全て $(1,1,1)$ であることを $\mathbb Q$ 上で確認する。
+既存の奇数長持上げと固定部分の滑らかさを適用すれば、
+定理\ref{thm:four-fixed-walsh-anchor}と同じ議論で記載した局所次元となる。
+負の根は全階数軌跡の線型自己同型である上の反転から同じ結論を得る。
+この有限検算は全母数のAS性の証明の代用ではない。
+\end{proof}
+
+\begin{proposition}[PとWalshの比較を含む六次の線型退化成分]
+\label{prop:four-fixed-linear-rational-hypersurface}
+差係数を $(5,1,1,1,1,5)$ に固定し、
+\[
+ Q=\operatorname{diag}(S,T),\qquad
+ S=\begin{pmatrix}a&b&c\\b&d&e\\c&e&f\end{pmatrix},\quad
+ T=\begin{pmatrix}\alpha&\beta&\gamma\\\beta&\delta&\epsilon\\
+                    \gamma&\epsilon&\phi\end{pmatrix}
+\]
+とする。添字は零始まりとし、$s_{ij}=(\operatorname{adj}S)_{ij}$、
+$t_{ij}=(\operatorname{adj}T)_{ij}$ と置く。
+六次式
+\[
+ H=s_{02}t_{02}\{5(f\alpha+a\phi)-26c\gamma\}
+   -s_{01}t_{01}\{5(d\alpha+a\delta)-26b\beta\}
+\]
+の零超曲面は幾何学的に整かつ有理的であり、
+$\operatorname{rank}\mathscr L\le17$ の既約成分をなす。その一般階数は17である。
+これは $\det S\det T\ne0$ の開でも成立する。
+さらに
+\[
+\begin{split}
+ G={}&f(-s_{12}t_{02}+s_{22}t_{01})\\
+ &+\phi\{a(s_{00}\beta+5s_{01}\delta+5s_{02}\epsilon)
+          -5b(s_{00}\alpha+5s_{01}\beta+5s_{02}\gamma)\}
+\end{split}
+\]
+とすると、$\det S\det T\,\phi G\ne0$ では
+$\operatorname{rank}\mathscr L\le17$ と $H=0$ が同値である。
+既存のP通過基底曲線と、前命題の $\theta=5$ のWalsh基底点はともに $H=0$ に入る。
+P基底曲線の一般点はこの $\phi G$ 非零開に入る。
+
+これは\emph{線型核が存在する基底}の成分である。
+残る九つの完成二次式、AS開、完成被覆の既約性、$\mathcal C_P=\mathcal W$ は
+この結果だけでは従わない。
+\end{proposition}
+\begin{proof}
+$H$ は $\alpha$ に関して一次で、その一次係数と定数係数の多項式gcdは1である。
+\path{verify_four_fixed_linear_hypersurface.py}はこれを $\mathbb Q$ 上で検算する。
+共通因子の不在は代数閉体への拡大でも保たれるので、Gaussの補題から $H$ は絶対既約である。
+一次係数が非零の開で $\alpha$ を他の十一係数の有理式として解けるので有理的である。
+
+$\mathscr L$ の上三角21行を行順に取り、基底は
+\path{universal\_cross\_space}の18列を使う。
+最初の17行に行 $j$ を加えた18次行列を $M_j$、$j=17,18,19$ と書く。
+同検証器はSingularで全係数の多項式行列式を計算し、
+\[
+ \det M_{17}=-26542080\det S\det T\,\phi GH,
+ \qquad H\mid\det M_{18},\quad H\mid\det M_{19}
+\]
+を確認する。残る行20は $-\text{行15}-2\,\text{行17}$ なので新条件を与えない。
+\[
+ (a,b,c,d,e,f)=(2,3,5,7,11,13),\qquad
+ (\alpha,\beta,\gamma,\delta,\epsilon,\phi)
+      =(10900/227,19,23,29,31,37)
+\]
+では $H=0$、$\det S\det T\ne0$ で、最初の17行の最初の17列の行列式が非零である。
+従って $H$ の一般点ではこの17行は独立であり、三つの行列式恒等式から全階数は17となる。
+小行列式の閉性により $H$ 全域で階数は17以下である。
+上の $\alpha$ を17に変更した点では階数18なので、階数降下軌跡は真の閉集合である。
+既約超曲面 $H=0$ は従ってその既約成分をなす。
+表示した開集合での逆含意は $\det M_{17}$ の因数式そのものである。
+
+P基底曲線の公開式を $H$ へ代入すると恒等零となる。
+同曲線の既存の良97点 $(a,D,F)=(1,39,20)$ では $G=1$、$F=20$ へ還元されるので、
+$\phi G$ は曲線上で恒等零ではない。前命題のWalsh基底では $S,T$ が対角なので $H=0$ である。
+全小行列式の共通零点集合を一超曲面だけと断定したり、二次完成条件を省略したりはしていない。
+\end{proof}
+
 \begin{corollary}[有限完成ファイバーの偶数長と階数十七域]
 \label{cor:four-fixed-finite-completions-even}
 前命題の係数域で、非空な零次元完成ファイバーは $Z=0$ を含まず、
