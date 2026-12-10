@@ -44,4 +44,4 @@
 
 `terminal_image_reductions.tex:thm:fdc-global-as-pencil` は全FDC域を失わない一次ペンシルを与える。同節 `cor:fdc-entire-singular-pencil-base` は全特異ファイバーの基礎を真の閉集合に限定し、その外の特異点数を236以下にする。`prop:fdc-smooth-entire-pencil` は基礎(2,1,1)の全AS直線を滑らかなWalsh点と認証する。全基礎の特異点不在は未証明。
 
-同節 `prop:fdc-global-reduced-pencils` は全域の残余階数を30/84/45へ縮約する。`lem:univariate-localized-bounded-bezout` と `cor:fdc-full-pencil-finite-base-test` は全AS直線の滑らかさを121/337/181行の基礎係数行列の階数条件へ移す。全基礎での根基包含は未決であり、一本の全点認証を基礎開近傍へ自動延長しない。
+同節 `prop:fdc-global-reduced-pencils` は全域の残余階数を9/84/17へ縮約する。`lem:univariate-localized-bounded-bezout` と `cor:fdc-full-pencil-finite-base-test` は全AS直線の滑らかさを37/337/69行の基礎係数行列の階数条件へ移す。全基礎での根基包含は未決であり、一本の全点認証を基礎開近傍へ自動延長しない。

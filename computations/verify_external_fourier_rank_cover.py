@@ -20,6 +20,15 @@ units are inverted. No extra Bezout rows are searched in this mode. The exact
 rank identity with the remaining affine matrix holds on the entire allowed
 domain, even when the requested full rank is not yet certified. Optional
 --save-pencil exports that reduced matrix to an external temporary file.
+Optional `pencil_staircase` additionally uses allowed constant row and column
+operations to reduce the leading coefficient before each elimination round.
+It repeats only after at least one full-matrix pivot has been removed, so it
+terminates without assuming full rank of the leading coefficient. This option
+requires rational blocks and localized unit arithmetic.
+Optional `pencil_general_finish` follows the pencil reduction by unrestricted
+allowed-unit elimination and any requested Bezout search. The last matrix
+may then have higher degree; its actual degree is reported. This can reduce
+the size of the remaining minors without claiming an affine remainder.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -424,18 +433,96 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                      -left.numer.quo_ground(lc)*right.numer.quo_ground(rc)*unit_monomial(tuple(a-b for a,b in zip(powers,pp))))
         return unit_fraction(numerator,powers)
 
-    def unit_elimination(rows):
-        if pencil_index is not None:
+    def leading_coefficient(value):
+        numerator = ring.from_dict({powers[:pencil_index]+(0,)+powers[pencil_index+1:]: coefficient
+                                    for powers, coefficient in value.numer.items()
+                                    if powers[pencil_index] == 1})
+        return (prepare_fraction(field.field.raw_new(numerator, value.denom))
+                if numerator else field.zero)
+
+    def reduce_leading_coefficient(rows, depth):
+        active_rows = set(rows)
+        active_columns = {j for row in rows.values() for j in row}
+        count = 0
+        while active_rows and active_columns:
+            leading = {}
+            for i in active_rows:
+                leading[i] = {}
+                for j, value in rows[i].items():
+                    if j in active_columns:
+                        coefficient = leading_coefficient(value)
+                        if coefficient:
+                            leading[i][j] = coefficient
+            columns = {j for row in leading.values() for j in row}
+            counts = {j: sum(j in row for row in leading.values()) for j in columns}
+            choices = sorted(((len(leading[i])-1)*(counts[j]-1), len(v.numer)+len(v.denom), i, j)
+                             for i in active_rows for j, v in leading[i].items())
+            choice = next((entry for entry in choices
+                           if localized_unit(leading[entry[2]][entry[3]])), None)
+            if choice is None:
+                break
+            _, _, i, j = choice
+            pivot = leading[i][j]
+            rows[i] = {k: divide_by_unit(value, pivot) for k, value in rows[i].items()}
+            assert leading_coefficient(rows[i][j]) == field.one
+            for a in list(rows):
+                if a == i:
+                    continue
+                factor = leading_coefficient(rows[a].get(j, field.zero))
+                if not factor:
+                    continue
+                for k, value in rows[i].items():
+                    new = subtract_product(rows[a].get(k, field.zero), factor, value)
+                    if new:
+                        rows[a][k] = new
+                    else:
+                        rows[a].pop(k, None)
+            column_factors = {k: leading_coefficient(value) for k, value in rows[i].items()
+                              if k != j and leading_coefficient(value)}
+            for a in list(rows):
+                value = rows[a].get(j, field.zero)
+                if not value:
+                    continue
+                for k, factor in column_factors.items():
+                    new = subtract_product(rows[a].get(k, field.zero), value, factor)
+                    if new:
+                        rows[a][k] = new
+                    else:
+                        rows[a].pop(k, None)
+            assert all(leading_coefficient(rows[a].get(j, field.zero)) ==
+                       (field.one if a == i else field.zero) for a in rows)
+            assert all(leading_coefficient(value) == (field.one if k == j else field.zero)
+                       for k, value in rows[i].items())
+            active_rows.remove(i)
+            active_columns.remove(j)
+            count += 1
+        assert all(v.numer.degree(pencil_index) <= 1 and v.denom.degree(pencil_index) <= 0
+                   for row in rows.values() for v in row.values())
+        remaining = sum(bool(leading_coefficient(rows[i].get(j, field.zero)))
+                        for i in active_rows for j in active_columns)
+        leading_history.append({'round': depth, 'leading_unit_pivots': count,
+                                'remaining_leading_entries': remaining})
+        print(json.dumps({'sector': sector, 'stage': 'pencil_leading_reduction',
+                          **leading_history[-1]}), flush=True)
+        return rows
+
+    def unit_elimination(rows, staircase_depth=0, general_finish=False):
+        preserving = pencil_index is not None and not general_finish
+        if preserving:
             assert all(v.numer.degree(pencil_index) <= 1 and v.denom.degree(pencil_index) <= 0
                        for row in rows.values() for v in row.values())
         rows = {i: {j: prepare_fraction(v) if localized_arithmetic else v
                     for j,v in row.items()} for i,row in rows.items() if row}
+        if data.get('pencil_staircase', False) and not general_finish:
+            assert pencil_index is not None and rational_blocks and localized_arithmetic
+            rows = reduce_leading_coefficient(rows, staircase_depth)
+            rows = {i: row for i, row in rows.items() if row}
         active = set(rows)
         pivots, combinations = 0, 0
         while active:
             columns = {j for i in active for j in rows[i]}
             counts = {j: sum(j in rows[i] for i in active) for j in columns}
-            if pencil_index is not None:
+            if preserving:
                 constant_rows = {i for i in active
                                  if all(v.numer.degree(pencil_index) <= 0 for v in rows[i].values())}
                 constant_columns = {j for j in columns
@@ -443,14 +530,14 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                                            for i in active if j in rows[i])}
             choices = sorted(((len(rows[i])-1)*(counts[j]-1), len(v.numer)+len(v.denom), i, j)
                              for i in active for j, v in rows[i].items()
-                             if pencil_index is None or
+                             if not preserving or
                              (v.numer.degree(pencil_index) <= 0
                               and (i in constant_rows or j in constant_columns)))
             # Scan in the same pivot order, stopping at the first certified unit.
             choice = next((item for item in choices
                            if localized_unit(rows[item[2]][item[3]])), None)
             if choice is None:
-                if pencil_index is not None:
+                if preserving:
                     break
                 row = bounded_combination(rows, active)
                 if row is None:
@@ -474,7 +561,7 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                 for k, v in row.items():
                     old = rows[a].get(k, field.zero)
                     new = subtract_product(old,factor,v) if localized_arithmetic else old-factor*v
-                    if pencil_index is not None:
+                    if preserving:
                         assert new.numer.degree(pencil_index) <= 1 and new.denom.degree(pencil_index) <= 0
                     if new:
                         rows[a][k] = new
@@ -482,7 +569,20 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                         rows[a].pop(k, None)
                 if not rows[a]:
                     active.remove(a)
-        ids = sorted(active)
+        if data.get('pencil_staircase', False):
+            print(json.dumps({'sector': sector, 'stage': 'general_unit_finish' if general_finish
+                              else 'pencil_constant_reduction',
+                              'round': staircase_depth, 'removed_unit_pivots': pivots}), flush=True)
+        if data.get('pencil_staircase', False) and pivots and active and not general_finish:
+            next_pivots, next_combinations, matrix = unit_elimination(
+                {i: rows[i] for i in active}, staircase_depth+1)
+            return pivots+next_pivots, combinations+next_combinations, matrix
+        if data.get('pencil_general_finish', False) and active and not general_finish:
+            assert pencil_index is not None
+            next_pivots, next_combinations, matrix = unit_elimination(
+                {i: rows[i] for i in active}, staircase_depth+1, True)
+            return pivots+next_pivots, combinations+next_combinations, matrix
+        ids = [i for i in sorted(active) if rows[i]]
         columns = sorted({j for i in ids for j in rows[i]})
         matrix = []
         for i in ids:
@@ -516,7 +616,7 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                     divisor = divisor.gcd(value)
             assert polynomial_unit(divisor)
             matrix.append([v.exquo(divisor) for v in row])
-        if pencil_index is not None:
+        if preserving:
             assert all(v.degree(pencil_index) <= 1 for row in matrix for v in row)
         return pivots, combinations, matrix
 
@@ -588,14 +688,18 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
         recorded_combinations = []
         character_label = '{i,-i}' if zeta is None else str(field.to_sympy(zeta))
         rows, dimension = fourier(zeta)
+        leading_history = []
         pivots, combinations, matrix = unit_elimination(rows)
         if pencil_index is not None:
             pencil_records.append({'sector': sector, 'unit_pivots': pivots,
                                    'rows': len(matrix), 'columns': len(matrix[0]) if matrix else 0,
-                                   'degree_bound': 1, 'target_residual_rank': max(expected[sector]-pivots, 0)})
+                                   'degree_bound': max((int(value.degree(pencil_index)) for row in matrix
+                                                        for value in row if value), default=0),
+                                   'target_residual_rank': max(expected[sector]-pivots, 0),
+                                   'leading_stages': leading_history})
             if save_pencil:
                 pencil_exports.append(pencil_records[-1] | {
-                    'matrix': [[str(value.as_expr()) for value in row] for row in matrix]})
+                    'matrix': [[str(value) for value in row] for row in matrix]})
         assert replay_queue is None or not replay_queue
         recorded_by_sector[str(sector)] = recorded_combinations
         if save_bezout:

@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-10 / v191
+# 依存・一次文献・証明位置 — 2026-12-10 / v192
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1209,13 +1209,19 @@ FDC全許容域の滑らかさは未証明。有限体97の許容136標本で余
 
 ## FDC縮約ペンシルと全基礎の有限判定
 
-`prop:fdc-global-reduced-pencils` は上記PENCIL.jsonに `pencil_preserving_variable=xi` を追加し、`unit_elimination_only=true` として `python computations/verify_external_fourier_rank_cover.py --flint --input PENCIL.json --save-pencil REDUCED.json` で再現する。pivot自体がxiに依存せず、その行または列の全係数もxiに依存しない場合だけ許容単元消去を行う。全分母と各操作後の一次性を検証し、31/30/16本のpivotを分離する。零行・零列を除いた行列は35x62、90x160、50x80で、元行列の階数はpivot数と残余階数の和となる。全点で必要な残余階数は30/84/45。出力PARTIALはこの残余階数が未認証であることを正しく表すが、全域の縮約と階数恒等式は認証済みである。追加の基礎因子を反転しない。REDUCED.jsonは非公開係数から生成される外部一時資産とし、公開repoへ保存しない。
+`prop:fdc-global-reduced-pencils` の基本段階は、上記PENCIL.jsonに `pencil_preserving_variable=xi` を追加し、`unit_elimination_only=true` として `python computations/verify_external_fourier_rank_cover.py --flint --input PENCIL.json --save-pencil REDUCED.json` で再現する。pivot自体がxiに依存せず、その行または列の全係数もxiに依存しない場合だけ許容単元消去を行う。全分母と各操作後の一次性を検証し、31/30/16本のpivotを分離する。零行・零列を除いた行列は35x62、90x160、50x80で、元行列の階数はpivot数と残余階数の和となる。全点で必要な残余階数は30/84/45。出力PARTIALはこの残余階数が未認証であることを正しく表すが、全域の縮約と階数恒等式は認証済みである。追加の基礎因子を反転しない。REDUCED.jsonは非公開係数から生成される外部一時資産とし、公開repoへ保存しない。
 
-全特異ファイバー以外の各直線の特異AS点数は159以下、通常CYでは30以下へ改善する。`lem:univariate-localized-bounded-bezout` は次数D以下の全判定多項式f_jと非零の削除多項式F（次数c以下）に対し、局所化イデアルが単位であることを、F^D=sum(a_j*f_j)、deg(a_j)<=cDの存在と同値にする。gcdの重複度がD以下であることと、非零生成元での剰余計算から係数次数を証明する。全零生成元、次数低下、定数F、重複した削除根も含む。
+第一・第三へ `pencil_staircase=true` を追加し、`--sector 0`、`--sector 2` を別々に実行すると、一次係数の許容単元行・列操作から定数行・定数列を作れる。第一の一次係数pivotは各段階13/2/2、全行列から除くpivotは51/1/0で、残余は14x41・必要階数9。第三の一次係数pivotは16/2、全行列のpivotは44/0で、残余は22x51・必要階数17。一次係数pivotを全行列の階数へ加算しない。中央には認証済みの基本操作30 pivot・残余90x160・必要階数84を使う。強い中央段階消去の未完結果は採用しない。全特異ファイバー以外の各直線の特異AS点数は110以下、通常CYでは9以下となる。`lem:univariate-localized-bounded-bezout` は次数D以下の全判定多項式f_jと非零の削除多項式F（次数c以下）に対し、局所化イデアルが単位であることを、F^D=sum(a_j*f_j)、deg(a_j)<=cDの存在と同値にする。gcdの重複度がD以下であることと、非零生成元での剰余計算から係数次数を証明する。全零生成元、次数低下、定数F、重複した削除根も含む。
 
-`cor:fdc-full-pencil-finite-base-test` ではD=30,84,45、F=xi*P_plus*P_minus、c=3とする。全D次小行列式にxi^q（0<=q<=3D）を掛け、次数0,...,4Dの係数列を並べたLと、F^Dの係数列vを作る。全ASファイバーの滑らかさはrank(L)=rank([L|v])と同値で、行数は121/337/181。全基礎では各qについてI_q([L|v])がradical(I_q(L))に入ることと同値となり、xiの存在量化を三母数の基礎上の有限代数判定へ除去する。全小行列式を用いるので必要十分であり、一部の選択だけの不成立は特異性を意味しない。行数の上界は列数や実計算量の小ささを意味しない。
+`cor:fdc-full-pencil-finite-base-test` ではD=9,84,17、F=xi*P_plus*P_minus、c=3とする。全D次小行列式にxi^q（0<=q<=3D）を掛け、次数0,...,4Dの係数列を並べたLと、F^Dの係数列vを作る。全ASファイバーの滑らかさはrank(L)=rank([L|v])と同値で、行数は37/337/69。全基礎では各qについてI_q([L|v])がradical(I_q(L))に入ることと同値となり、xiの存在量化を三母数の基礎上の有限代数判定へ除去する。全小行列式を用いるので必要十分であり、一部の選択だけの不成立は特異性を意味しない。行数の上界は列数や実計算量の小ささを意味しない。
 
-この根基包含の具体的な全基礎判定は未完。次の行列縮約候補は一次係数行列の核から定数行・定数列を作る段階消去であり、一般基礎で新しい分母が現れた場合にはその零点を別に扱う。一本の全AS直線の滑らかさから、基礎の開近傍で全ファイバーが滑らかとは結論しない。一般の反例f=a*x-1、F=xでは、a=0だけに許容零点がない。旧全域証明のないGaussian途中値を完成した証明書にしない。
+この根基包含の具体的な全基礎判定は未完。段階消去は全域で許容単元だけを用い、定数pivotを少なくとも一つ除けた場合に限って反復する。一次係数の操作後の零行は除き、全零行の共通因子除算を行わない。一般基礎だけで新しい分母を使う場合には、その零点を別に扱う。一本の全AS直線の滑らかさから、基礎の開近傍で全ファイバーが滑らかとは結論しない。一般の反例f=a*x-1、F=xでは、a=0だけに許容零点がない。旧全域証明のないGaussian途中値を完成した証明書にしない。
+
+新しい段階消去の独立な既知例として、q=(2,3,1/6,5,2/5,15)の量子関係へG=I+t E_01を全文字位置で作用させる。Rを(G⊗G)R、rank_projectionをP(G^-1⊗G^-1)へ移し、parameters=[t]、unit_polynomials=[]、expected_ranks=[65,120,66]、rational_character_blocks=true、factor_unit_polynomials=true、localized_unit_arithmetic=true、pencil_preserving_variable=t、pencil_staircase=true、unit_elimination_only=trueとする。det(G)=1で全tが同じ代数に同型であり、全三階数と巡回商5を新経路で厳密認証した。
+
+第一ブロックにpencil_general_finish=trueを加えると、一次性を保つ段階消去の後で通常の許容単元消去を続ける。さらに3 pivot、合計55となり、11x38行列の必要階数6へ移る。この残余のxi次数は3であり、一次ペンシルの次数上界9と、6次小行列式の計算を区別する。出力degree_boundに実際の次数を記録する。bounded_bezout_degree=1の定数目標探索では追加行を得なかった。全AS域の6階数認証は未完である。
+
+6次小行列式の被覆を試す場合は、同じ全入力でunit_elimination_only=false、pencil_general_finish=true、--sector 0、--flintを使う。prime=97、sqrt_minus_one=22で、samplesのvaluesを次の順にし、shuffle_seed=0,...,9とする：[[2, 1, 1, 1], [3, 0, -1, 1], [-1, 0, 3, 3], [4, -2, 1, 2], [2, 1, -1, 1], [2, 0, -1, 2], [2, 0, -1, 3], [-1, -2, 1, 3], [3, -2, 1, 2], [-1, 0, -1, 1]]。有限標本は行・列の選択だけに用い、証明にはQ上の小行列式と局所化Groebner証明書を要する。この全域被覆計算は未完で、再開時には既存プロセスと完了出力を確認する。式が増大する場合には、選択小行列の行・列の共通許容因子を先に除くことや、低次数ペンシル側の全基礎判定へ戻る方法を比較し、同じ巨大展開を繰り返さない。
 
 ## 非分解四交差源の全表示点の接空間
 
