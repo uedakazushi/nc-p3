@@ -1,26 +1,24 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1880,
+  "mathematical_version": 1881,
   "organization_revision": 6,
-  "scope": "等比例外曲面への全GITファイバーを、二直線と接次元78の点も含めてWへ含めた。正負流入は全底上で局所的に相対アフィン27空間。これで四辺有限な全非安定標準Frobenius窓はAS正則かつWまたはBに属する（量子閉極限では固定as4像被覆を使用）。有限域の未知AS点は安定域だけに残る。安定性はAS認識の十分条件ではなく、非有限点対応を含む大域被覆・全同型・周期・交叉も未完。既知相異成分は十七。",
+  "scope": "全非安定四辺有限窓のW/B被覆を保持。全四辺の二重交代化Gram核が零の有理有限AS点を認証し、Wの幾何学的一般点も安定・最小周期4・全四Gram零と確認した。非零Gramだけの認識路線は安定AS域を尽くさない。有限域の未知AS点は安定域に残り、被約性・Gram非零を仮定で追加しない。非有限AS大域被覆、全同型・周期・交叉は未完。既知相異成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/double_middle_finite_windows.tex:thm:double-middle-equal-full-fibers",
-      "sections/double_middle_finite_windows.tex:cor:all-nonstable-finite-two-component-cover"
+      "sections/submaximal_curve_double_quartics.tex:prop:finite-as-all-edge-gram-zero"
     ],
-    "checked": "等比例外底の非零重量の全母数一定性と、稠密開だけで足りる零重量・反転を区別。線型簡約部分群の高さ一形式イデアルから一般流入の全次数無障害性を導き、全底の一定階数で延長。全非安定有限域の三型と例外を照合。",
-    "limits": "単独自己点検。安定有限AS補集合、非有限AS大域被覆、全同型・周期・交叉は未完。"
+    "checked": "有理AS接点の四つの二重交代化写像を元の関係行列から作り、全列階数21を非零小行列で認証。既約W上の単射性の開条件と既知の一般点のAS・安定性・周期を結合。AS軌跡全体の開性は使っていない。",
+    "limits": "単独自己点検。安定有限AS全被覆、非有限AS大域被覆、全同型・周期・交叉は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing exceptional-base W membership and all-order lifting lemmas; all closed-limit cases in the nonstable finite reduction. Generic exact elimination and saturated integer characters; seven full rational curve checks and two full Q(i)-lines. No new as4 coefficient input.",
-      "For the next stable-locus problem, the reduced-edge Gram theorem and the elliptic quartic-pencil theorem were selectively read. They do not prove Gram nonvanishing or recognize an arbitrary edge as elliptic; no such inference adopted."
+      "The existing rational anchor and all-order AS proof; exact double-alternation map at each edge; irreducibility and known generic properties of W. The contact-quartic derivative-filter theorem and proof were selectively read for the next structural problem; no complete stable cover inferred."
     ],
-    "retained_not_reexecuted": "全2756結果と証明・再現資産を保持。等比流入の新検証器を全指定域で実行。旧全族・全as4入力は一括再実行していない。",
+    "retained_not_reexecuted": "全2758結果と証明・再現資産を保持。新Gram検証器は有理接点を直接再構成して検算。等比全流入を含む旧全族の検算は反復していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,9 +63,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_double_middle_equal_full_fibers.py",
+      "command": "python computations/verify_double_middle_gram_zero.py",
       "result": "PASS",
-      "scope": "Generic exact elimination; original minors; seven all-parameter curve restrictions; both Q(i)-lines; saturated character kernel; uniform maximal-torus minor."
+      "scope": "Public rational anchor reconstruction, nonlinear identities, all64 Q edge charts, symmetry, tangent76 and four original full-column-rank Gram minors."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -75,33 +73,33 @@
       "scope": "Paths, labels, references and bounded entries."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/middle-boundary-gates-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/middle-gram-zero-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed double-middle section and plan. The short global-coverage cross-reference paragraph is checked structurally; its entire large section is not rebuilt."
+      "scope": "Changed Gram section with its direct double-middle proof inputs and plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
     "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
-    "scope_pages": 17,
+    "scope_pages": 20,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New proof pages15–17 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
+    "visual_review": "New Gram proof pages19,20 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2758,
-    "current_description": "全2756結果と証明・再現資産を保持し二件追加。"
+    "result_count": 2759,
+    "current_description": "全2758結果と証明・再現資産を保持し一件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target41203b0e8689 synchronized in hub45e977f0b018 v1.254; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target171a5af2c8c3 synchronized in hubc2d1abeab6dc v1.255; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

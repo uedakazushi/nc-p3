@@ -116,11 +116,13 @@ def linear_rows(base):
     return result
 
 
-def rational_path():
+def rational_path(specialize=False):
     q,r = sp.symbols('q r')
     alpha = -(q*q+1)/(r*r+1)
     base = double_middle_display('diagonal',alpha,alpha,sp.Matrix([[1,q],[r,1]]))
     point = {q:2,r:2}
+    if specialize:
+        base = {word:sp.cancel(sp.sympify(value).subs(point)) for word,value in base.items()}
     linear = linear_rows(base)
     tensor, certificates = dict(base), []
     for weight in range(5,9):
