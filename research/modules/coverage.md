@@ -20,7 +20,7 @@
 
 ## 現行課題を小さく始める例
 
-主課題と具体的次手は `GLOBAL-005` / `as4-component-complement` から取得する。全graded像は十七成分で被覆済み。四辺有限領域の既知被覆はWalshと反転Bに還元され、追加成分の有限辺周期1接点には巡回四次商次元21以上が必要である。正本は大域成分節の `thm:finite-seventeen-two-component-filter` とその系。
+主課題と具体的次手は `GLOBAL-005` / `as4-component-complement` から取得する。全graded像と四辺有限の既知被覆を入力に追加成分を調べる。単重み曲線の全母数の通過成分は `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。例外接点の大きい枝T0123とWalshの同定を次の比較にする。
 
 非零Gramを持つ非両対称有限辺について、既知表示以外の補完が存在するかを一問にする。まず上のGramの定理と、同じ節の `cor:edge-double-curve-quartic-pencil`、補完表示の定理を読む。仮定が一致することを確認してから、自分が証明する残りの部分を定める。
 

@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "四辺有限での既知被覆D_fin=W∪Bを入力に、追加成分の接点を絞る。有限辺・周期1のAS点でc4≤20なら追加成分は通らない。まず既存の重み(0,1,2,3)有限PBW族の周期1部分について、公開テンソルからc4と全接空間を厳密計算し、c4≥21の例外と局所成分を調べる。全パラメータ・有限性の例外を保持し、一般点だけで境界を落とさない。並行研究者は使わず、安定有限候補のW/B外の認識も必要に応じて選ぶ。厳密半安定候補のAS性は既知だがW/B所属は別証明である。"
+      "next_action": "重み0123曲面の全周囲成分T0123（射影75次元）をWalsh Wと比較する。公開入力はverify_simple_weight_torus.pyのmain=solve_chart(monomial_chart()[0])[0]、一般点(b,c)=(2,3)、周期1接点(1/2,1)。接点の全環はtorus_component_crossingで二枝（T0123とB）と既知。単重み周期1曲線の他全母数は新命題で滑らかなBだけなので再探索しない。T0123=Wには正則な族による包含または既知W点への明示的接続が必要。同次元・同じBとの交叉・五中心の必要条件だけでは同定しない。異なれば第十八成分となるが、未同定を相異性としない。全graded像被覆と有限辺次元下界を保持し、固定主成分外の認識も必要に応じて選ぶ。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -267,23 +267,23 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "全graded像被覆後のindexed大域補集合",
       "objective": "全graded像の十七成分被覆を入力に、追加target成分と周期1非交叉成分の存在・不存在を決定する。",
-      "first_action": "四辺有限での既知被覆D_fin=W∪Bを入力に、追加成分の接点を絞る。有限辺・周期1のAS点でc4≤20なら追加成分は通らない。まず既存の重み(0,1,2,3)有限PBW族の周期1部分について、公開テンソルからc4と全接空間を厳密計算し、c4≥21の例外と局所成分を調べる。全パラメータ・有限性の例外を保持し、一般点だけで境界を落とさない。並行研究者は使わず、安定有限候補のW/B外の認識も必要に応じて選ぶ。厳密半安定候補のAS性は既知だがW/B所属は別証明である。",
+      "first_action": "重み0123曲面の全周囲成分T0123（射影75次元）をWalsh Wと比較する。公開入力はverify_simple_weight_torus.pyのmain=solve_chart(monomial_chart()[0])[0]、一般点(b,c)=(2,3)、周期1接点(1/2,1)。接点の全環はtorus_component_crossingで二枝（T0123とB）と既知。単重み周期1曲線の他全母数は新命題で滑らかなBだけなので再探索しない。T0123=Wには正則な族による包含または既知W点への明示的接続が必要。同次元・同じBとの交叉・五中心の必要条件だけでは同定しない。異なれば第十八成分となるが、未同定を相異性としない。全graded像被覆と有限辺次元下界を保持し、固定主成分外の認識も必要に応じて選ぶ。",
       "seed_sources": [
+        {
+          "path": "sections/simple_weight_finite_windows.tex",
+          "label": "prop:simple-weight-curve-all-component-germs"
+        },
+        {
+          "path": "sections/torus_component_crossing.tex",
+          "label": "thm:torus-component-crossing"
+        },
+        {
+          "path": "sections/finite_torus_slices.tex",
+          "label": "thm:finite-torus-slices"
+        },
         {
           "path": "sections/global_component_coverage.tex",
           "label": "thm:finite-seventeen-two-component-filter"
-        },
-        {
-          "path": "sections/global_component_coverage.tex",
-          "label": "cor:extra-finite-component-period-one-trace-gate"
-        },
-        {
-          "path": "sections/simple_weight_finite_windows.tex",
-          "label": "thm:simple-weight-finite-windows"
-        },
-        {
-          "path": "sections/four_cycle_quantum_component_germs.tex",
-          "label": "thm:four-cycle-cotangent-traces"
         }
       ],
       "assumptions": [
@@ -293,8 +293,8 @@
       ],
       "completion_condition": "全AS既約成分を決定し、各成分の周期1部分との交叉または非交叉を証明する。共鳴一ファイバーの全分類を大域全被覆と混同しない。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "固定as4の38終端の全indexed像は十七既知成分で被覆済み。四辺有限な有限Frobenius領域では、その十七成分の和はWalshと反転Bの和に等しい。他十五成分は特殊点も含めて交わらない。追加の有限辺AS成分は射影次元75以上で、有限辺の周期1接点があればWalsh/B上の特異点かつ巡回四次商次元c4が21以上。全indexed被覆、周期1非交叉成分、全点AS条件・同型・周期・交叉は未完。",
-      "verification": "四辺有限での既知二成分還元と追加周期1接点のc4≥21条件を論理点検。全被覆ではない。",
+      "dependency_state": "全graded像の十七成分被覆と、四辺有限での既知被覆W∪Bを保持。追加有限成分の周期1接点にはc4≥21が必要。重み0123の周期1曲線では全b≠0,1,1/2で接次元75、唯一の通過成分Bを証明した。正次元点対応となる二母数も含む。唯一の例外b=1/2では接次元77で、全局所枝はBと射影75次元T0123の二つ。T0123=Walshは未同定であり、既存の局所成分を自動的に十七成分へ数え込まない。全分類は未完。",
+      "verification": "Q(b)上の全十三重みブロックと全域非消失小行列式を計算し、b=1/2をQ上で別検算。局所次元75との一致でBの全点滑らかさを証明。 同検証器で曲面点(2,3)の四次中心を全矢交換式から計算すると重み0,4,6,8,12に各一次元。五中心はW所属の必要条件と両立するが同定には不十分。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
