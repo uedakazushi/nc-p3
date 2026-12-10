@@ -4543,6 +4543,164 @@ $Y$ が滑らかであることは接次元が20であることと同値とな�
 非滑らかな集合の等式から、特異スキームのイデアルの一致までは主張しない。
 \end{proof}
 
+\begin{theorem}[分解四交差全AS域の大域的な関係ペンシル]
+\label{thm:fdc-global-as-pencil}
+固定表示(FD2)の $s,t,h,k,p,m$ を用い、新しい母数を $\eta,\xi$ とする。
+従って $s=(p+m)/2$、$t=(p-m)/2$、
+$h=(1-16p^2)/64$、$k=(1-16m^2)/64$ である。
+\[
+ g=p-m\eta,\qquad \ell=mh-kp\eta,\qquad
+ B_\varepsilon=4m+\varepsilon,\quad
+ \theta_\varepsilon=4p-\varepsilon,\quad
+ H_\varepsilon=\theta_\varepsilon-B_\varepsilon\eta
+\]
+および
+\[
+ P_\varepsilon(\xi)=tH_\varepsilon^2\xi+
+ \varepsilon B_\varepsilon g
+       (k\theta_\varepsilon H_\varepsilon-4B_\varepsilon\ell),
+ \qquad \varepsilon=\pm1
+\]
+と置く。三次元の基礎空間
+\[
+ T=\operatorname{Spec}k[p,m,\eta,(sthkp\eta g\ell)^{-1}]
+\]
+上で、FDC全(FRE4)許容域は
+\[
+ S' =\operatorname{Spec}\mathcal O(T)
+       [\xi,(\xi P_+(\xi)P_-(\xi))^{-1}]
+\]
+と同型である。元の母数との対応と逆は
+\[
+ z=\frac{\xi+k}{s},\qquad
+ v=\frac{\xi\ell/g-k^2}{s},\qquad
+ \eta=J/d,\quad\xi=sz-k
+\]
+で与えられる。ここで $J,d$ は固定(FRE1)の式である。
+この同型は全AS域を保ち、追加の例外値を除かない。
+
+各幾何学的ファイバー $S'_b$ はアフィン直線から高々三点を除いた非空開集合である。
+この表示における標準AS代数族は平坦である。
+さらに、全基礎空間 $T$ 上で定義された関係基底を選び、六関係を全て $\xi$ の一次式にできる。
+従って命題\ref{prop:fdc-full-domain-rank-drop-gate}の三行列は
+$\mathcal O(T)$ 上の行列ペンシルであり、その判定小行列式の $\xi$ 次数は
+それぞれ61、114、61以下となる。
+\end{theorem}
+\begin{proof}
+元の(FRE4)域で $A=sz-k$、$\eta=J/d$ と置く。
+固定(FD2)、(FRE1)--(FRE3)の恒等式を整理すると
+\[
+ p-m\eta=\frac{tA}{16d},\qquad
+ e=\frac{A(mh-kp\eta)}{s(p-m\eta)},\qquad
+ C=-\frac{2tA\eta}{p-m\eta}
+\]
+となる。従って $g,\ell,\eta$ は全AS域で非零である。
+$\xi=A$ とすれば表示した $z,v$ を得る。逆に新座標から代入すると
+\[
+ A=\xi,\quad d=\frac{t\xi}{16g},\quad
+ e=\frac{\xi\ell}{sg},\quad J=\eta d,\quad
+ C=-\frac{2t\xi\eta}{g},\quad
+ G_\varepsilon=\frac{4t\xi}{sg^2}P_\varepsilon(\xi)
+\]
+を満たす。全分母は対応する表示域の単元である。
+このため二つの写像は座標環の互いに逆な準同型を与え、
+十一因子の非消失条件も新しい表示条件と同値になる。
+全AS性と必要性には固定FDC全分類定理を用いる。
+
+$P_\varepsilon$ の一次係数は $tH_\varepsilon^2$ である。
+これが零なら $H_\varepsilon=0$ で、その定数項は
+$-4\varepsilon B_\varepsilon^2g\ell\ne0$ となる。
+実際、$k\ne0$ から $B_\varepsilon\ne0$ である。
+よってどの基礎点でも $P_\varepsilon$ は零多項式にならず、
+削除される点は $\xi=0$ と両一次式の零点、計高々三点である。
+標数零の代数閉体は無限なのでファイバーは非空である。
+
+固定六関係の列を $r_0,\ldots,r_5$ とする。
+新座標で $r_0,\ldots,r_3$ は $\xi$ の一次式、$r_4$ は定数となる。
+残る列に対して
+\[
+ r_5\longmapsto r_5-
+ \frac{(r_5)_{bd}-(r_5)_{db}}{(r_4)_{bd}-(r_4)_{db}}r_4
+\]
+を施す。分母は $2k$ であり、全基礎空間上の単元である。
+この列の二次係数も消え、六列全てが一次式となる。
+この最後の主張は固定入力の96係数を用いる有理関数恒等式である。
+公開検証器\path{computations/verify_external_fdc_pencil.py}は、
+元の関係からの座標置換、上の単元基底変更、全96式の $\xi$ 次数と
+分母が $sthkp\eta g\ell$ の因子だけからなることを標数零で検算する。
+定数射影による関係行列式 $-2$ も保たれる。
+固定入力と再構成は\path{research/BASELINE.md}に置き、外部係数表は転載しない。
+従ってこれらの恒等式は一般点だけでなく $T$ の全幾何点に有効である。
+
+$S'$ は被約で、各次数の関係挿入行列は有限な行列である。
+全幾何点の標準AS Hilbert関数が同じなので、その階数は一定である。
+単元小行列ごとの表示から各次数の商は局所自由となり、次数付き代数族は平坦である。
+ここでは有限次数の一致からAS性を推測せず、固定全AS定理を先に用いた。
+最後に四文字の指標射影と巡回は定数線型作用なので、三行列も $\xi$ の一次式となる。
+小行列式の次数上界はその大きさから従う。
+\end{proof}
+
+\begin{corollary}[全てのAS点が特異となるペンシルの基礎軌跡]
+\label{cor:fdc-entire-singular-pencil-base}
+前定理の基礎空間 $T$ 上で、三判定イデアルの全小行列式を $\xi$ の多項式として展開し、
+その全係数が生成するイデアルを $K_1,K_2,K_3$ とする。
+ファイバー $S'_b$ がindexed表示スキームの滑らかなAS点を一つも含まないための
+必要十分条件は
+\[
+                    b\in V_T(K_1K_2K_3)
+\]
+である。これは $T$ の真の閉部分集合である。その外側では、一ファイバー内の
+indexed特異AS点は高々236点である。
+通常CY表示だけについては同じ判定を $V_T(K_1)$ とし、その外側の特異AS点は高々61点となる。
+閉部分集合の具体的な決定、各ファイバーでの特異点の有無や通過成分は、これだけでは決まらない。
+\end{corollary}
+\begin{proof}
+ある $K_j$ が $b$ で零なら、そのブロックの全判定小行列式は $\xi$ の零多項式となり、
+命題\ref{prop:fdc-full-domain-rank-drop-gate}によりファイバーの全AS点が特異となる。
+逆に各 $K_j$ が零でなければ、各ブロックから非零の判定小行列式 $f_j(\xi)$ を一つ選べる。
+\[
+              \xi P_+(\xi)P_-(\xi)f_1(\xi)f_2(\xi)f_3(\xi)
+\]
+は零多項式でないので、その非零点はASで三階数が最大、従ってindexed表示が滑らかである。
+既知の滑らかなFDC点の像が閉部分集合の外にあるので、この閉部分集合は真である。
+特異AS点は $f_1f_2f_3$ の零点に含まれ、その次数は $61+114+61=236$ 以下である。
+通常CYの場合は第一ブロックだけを用いる。
+根の重複や二つの削除点の一致は、これらの上界と存在の証明に影響しない。
+\end{proof}
+
+\begin{proposition}[分解四交差の滑らかな全ASペンシル]
+\label{prop:fdc-smooth-entire-pencil}
+定理\ref{thm:fdc-global-as-pencil}で $(p,m,\eta)=(2,1,1)$ と固定する。
+このペンシルの全AS域は
+\[
+ \xi\in\mathbb A^1\setminus\{0,-1125/64,-69/64\},\qquad
+ z=\frac{2\xi}{3}-\frac5{32},\quad
+ v=-\frac{11\xi}{32}-\frac{75}{2048}
+\]
+である。その全点および四位置基底変更像は、indexed表示スキームの
+次元76の滑らかな点で、唯一の通過成分はWalshである。
+通常CY表示も全点で滑らかで、アフィン次元20、射影次元19である。
+\end{proposition}
+\begin{proof}
+この基礎点では $g=1$、$\ell=-33/64$ で、基礎の全単元は非零である。
+二つの一次式を代入すると表示した削除点を得る。
+三つの有理指標ブロックを
+$\QQ[\xi,\{\xi(64\xi+1125)(64\xi+69)\}^{-1}]$ 上で扱う。
+公開検証器\path{computations/verify_external_fourier_rank_cover.py}の
+単元消去で43、79、35本のpivotを得る。残余階数18、35、26に対して、
+それぞれ8、2、16個の行射影から一変数加群の証明書を作る。
+各証明書は多項式行列の恒等式 $N C=B$ と正方行列 $B$ の行列式であり、
+その行列式の最大公約数は許容単元を除くと定数となる。
+この恒等式と最大公約数を $\QQ(i)[\xi]$ 上で厳密に検算するので、
+三階数61、114、61の下界は全許容点で成立する。
+標本は行を選ぶためだけに使う。固定入力・全選択値・再現設定は
+\path{research/BASELINE.md}に置く。
+命題\ref{prop:fdc-full-domain-rank-drop-gate}から三階数は最大値に等しく、
+全点でindexed表示が滑らかとなる。全源のWalsh所属により通過成分も一意である。
+通常CYの主張は同命題と系\ref{cor:cross-ordinary-cy-smooth-germs}の次元公式から従う。
+四位置基底群の作用はindexed表示スキームの同型なので、その滑らかさを保つ。
+\end{proof}
+
 \begin{theorem}[四交差の通過成分における中心と全次数AS開]
 \label{thm:cy-cross-components-central-open}
 定理\ref{thm:cy-cross-source-unique-components}の二つの固定点をそれぞれ

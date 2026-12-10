@@ -41,3 +41,5 @@
 `four_cycle_quantum_component_germs.tex:prop:four-cycle-character-tangent` は通常CY接次元11+c1を与える。同節 `cor:cy-character-separation` は滑らかなCY領域の指標を局所定数とし、異なる指標を持つ源の通常テンソル閉包交点をindexed特異点に限定する。`terminal_image_reductions.tex:cor:cross-ordinary-cy-smooth-germs` により非分解全表示域は通常18次元、FDC試験点は20次元で、双方のindexed周囲成分は76次元Walshとなる。FDC全AS域の滑らかさは未了。
 
 `four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks` は有理係数の指標i,-iを120行192列へまとめる。`terminal_image_reductions.tex:prop:fdc-full-domain-rank-drop-gate` はFDC全域の四余核下界9/3/5/3と、indexed特異集合V(J1J2J3)、通常CY特異集合V(J1)を決定する。J1=J2=J3=(1)自体は未証明であり、滑らかさの判定への還元と判定の完了を区別する。
+
+`terminal_image_reductions.tex:thm:fdc-global-as-pencil` は全FDC域を失わない一次ペンシルを与える。同節 `cor:fdc-entire-singular-pencil-base` は全特異ファイバーの基礎を真の閉集合に限定し、その外の特異点数を236以下にする。`prop:fdc-smooth-entire-pencil` は基礎(2,1,1)の全AS直線を滑らかなWalsh点と認証する。全基礎の特異点不在は未証明。

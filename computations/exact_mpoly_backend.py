@@ -33,6 +33,12 @@ def flint_polynomials():
             return None
         return ctx.from_dict(dict(a)), ctx.from_dict(dict(b))
 
+    def decode(ring, poly):
+        # FLINT returns fmpz exponents; SymPy's polynomial/field power methods
+        # require Python ints even when the numerical values are identical.
+        return ring.from_dict({tuple(int(e) for e in powers): coefficient
+                               for powers, coefficient in poly.to_dict().items()})
+
     def gcd_cofactors(a, b):
         values = pair(a, b)
         if values is None:
@@ -41,8 +47,7 @@ def flint_polynomials():
         common = aa.gcd(bb)
         if not common:
             return (a.ring.zero,)*3
-        return tuple(a.ring.from_dict(p.to_dict())
-                     for p in (common, aa/common, bb/common))
+        return tuple(decode(a.ring, p) for p in (common, aa/common, bb/common))
 
     def divide(a, b):
         values = pair(a, b)
@@ -54,19 +59,19 @@ def flint_polynomials():
         # SymPy's remainder convention for its callers.
         if a.ring.domain == sp.ZZ and remainder:
             return originals['div'](a, b)
-        return tuple(a.ring.from_dict(p.to_dict()) for p in (quotient, remainder))
+        return tuple(decode(a.ring, p) for p in (quotient, remainder))
 
     def multiply(a, b):
         values = pair(a, b)
         if values is None:
             return originals['__mul__'](a, b)
-        return a.ring.from_dict((values[0]*values[1]).to_dict())
+        return decode(a.ring, values[0]*values[1])
 
     def power(a, exponent):
         ctx = context(a.ring)
         if ctx is None or not isinstance(exponent, int) or exponent < 0:
             return originals['__pow__'](a, exponent)
-        return a.ring.from_dict((ctx.from_dict(dict(a))**exponent).to_dict())
+        return decode(a.ring, ctx.from_dict(dict(a))**exponent)
 
     try:
         PolyElement._gcd = gcd_cofactors
