@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v167
+# 依存・一次文献・証明位置 — 2026-12-09 / v168
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1551,4 +1551,8 @@ verify_four_fixed_walsh_anchor.pyは外部入力なし。色1,2,3の公開mの�
 
 再現：DIRECT339の(k,a,d,c)=(i,0,0,sqrt(-2))の六関係とその480交叉の最高256係数を外部JSONへ置く。verify_external_opposite_symmetry.pyにrelations,tensor,cyclotomic_order=8,root_symbol=a,nakayama_exponents=[0,0,4,4],klein_cocycle=trueを渡す。i=a²,sqrt(-2)=a+a³、slot_basesは主稿prop:signed-separated-two-negativeの四行列、opposite_diagonal=[1,-1,a²,-a²]。全480式と核次元1、巡回・両反対位置交換の全256係数、色階数2211、隣接6と逆捻り対向6が正確にPASS。aを-aへ替える共役で他方も覆う。元最高を97のi=22,sqrt2=14へ良還元しverify_external_finite_window.py --ranks-onlyへ渡すと対向12、接上界65、軌道下界59。ASは原典のKoszulフィルトレーションから、所属は疎な全台を含むKlein既約性から先に得るため、有限計算だけでASや所属を推定しない。係数表・最高自体は転載しない。
 
-次の四奇関係用にDIRECT330_BALANCED_INVOLUTION22（c044442fe516f8657a2e376f030e229c9a28c435）、DIRECT331_ONE_PURE_INVOLUTION22（8c69274bd4d50cacdf07f59b50a2badf3a8fe99b）、DIRECT341_ONE_COMPLEMENT_TWO_PLANES（70deee6fc130500c9da8787fd37d4ea6ff13f7b2）、DIRECT343_PURE_SQUARE_PENCIL（9f3da4f80860e4d019bbc16a15f909485ab1f186）、DIRECT344_BOTH_PURE_NONDEGENERATE_FACTOR（d3739990932438c2c43b6d4bd68038e505fc1772）も全文読取。各ファイル名にはSEMISIMPLE_を付け末尾.tex、同固定research/proofs/下。まだ全像被覆として採用していない。独立一平面トーラスは行列式1なので最高指標も1で、四乗によりCY/負型へ帰着する見込み。OC1の反射型とBI1/OP1のJordan境界は別途変形の証明が必要である。
+次の四奇関係用にDIRECT330_BALANCED_INVOLUTION22（c044442fe516f8657a2e376f030e229c9a28c435）、DIRECT331_ONE_PURE_INVOLUTION22（8c69274bd4d50cacdf07f59b50a2badf3a8fe99b）、DIRECT341_ONE_COMPLEMENT_TWO_PLANES（70deee6fc130500c9da8787fd37d4ea6ff13f7b2）、DIRECT343_PURE_SQUARE_PENCIL（9f3da4f80860e4d019bbc16a15f909485ab1f186）、DIRECT344_BOTH_PURE_NONDEGENERATE_FACTOR（d3739990932438c2c43b6d4bd68038e505fc1772）も全文読取。各ファイル名にはSEMISIMPLE_を付け末尾.tex、同固定research/proofs/下。これらの全係数AS性と尽性を新三結果の外部入力として採用する。全付属コードの独立再実行ではない。独立一平面トーラスは行列式1なので最高指標も1で、四乗によりCY/負型へ帰着する。BI1/OP1のJordan境界と特異対称形式は代数的AS変形で低位像閉包へ含めた。四奇関係の残余はOC1反射型である。
+
+新しい構造的変形の再現：主稿のQ_s=diag(-s,1),S_s=Q_s+lambda J、N_s=JS_sまたはJS_s^tに対し、N_s^t Q_s N_s=det(N_s)Q_sをQ[s,lambda]で展開照合した。B=(u,sv;v,u)についてB Q_s B^t=(u²-sv²)Q_s、BJB^t=(u²-sv²)J、detB=u²-sv²も同じ多項式環で確認。ノルム1部分が非退化sで必要なトーラスを与える。行列式差の保持は他側の可逆形式を倍率rで変え、端点r=1の平方根を有限エタール曲線で選ぶ代数的証明による。局所微分だけで族の存在を推測していない。両内部関係対称のb=-1源はuv-zw=d!=0の既約性と自由な純追加から、有限群の稠密開のSI4閉包包含を全点へ延ばした。
+
+OC1反射残余の再現は同固定DIRECT341のOC1/OC2でK=I,W=diag(1,-1)、Lを跡零対称行列の対角係数l・非対角係数mで取り、OC1からbetaを決める。原典の六関係から全480最高交叉の核を正確に回収し、verify_external_finite_window.py --ranks-onlyへ97還元を渡す。(l,m)=(1,2),(1,0),(0,1),(0,0)の接上界は65,65,65,66、軌道下界60,60,59,58、対向階数下界14,12,14,12。AS性は外部Ore証明による。これらは探索値であり、負成分所属や滑らかさは未証明。必要な四位置変形が見つからなければ三重符号残余へ進み、この同じ探索を繰り返さない。
