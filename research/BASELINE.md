@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v158
+# 依存・一次文献・証明位置 — 2026-12-09 / v159
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1465,3 +1465,13 @@ Y曲線のs=1は固定AS認証済み。六関係からQ(i)で全480最高交叉�
 三固有値比較は外部JSONにparameters=[A,p,w]と固定源の全最高256係数（文字順b0,b1,c,d、固定対称・交代分解の規格化）を与え、`python computations/verify_external_two_unit_gauge.py --input PATH`で再現する。全係数は公開repoへ写さない。係数体Q(i)(A,p,w)、全域A(A²−1)(A²+1)≠0、源制約w(A⁴+6A²+1)=0。四位置H^(−j),H=diag(1,1,i,i)と並べ替え(0,3,1,2)、尺度i(A−1)²、公開母数beta=−i(A−1)/(A+1),P=−i(A²+2Ap+1)/(A(A−1)²),Q=(A+1)²/(A(A−1)²),Y=−2iw(A+1)²/(A−1)⁴を比較する。恒等式は源制約を課す前に成立し、全分母とbetaの共鳴因子も検証した。共鳴非零補正ではHを通常自己同型と見なさない。全次数AS・源被覆は採用入力で、全独立監査とは区別する。
 
 m3のYに含まれる三平方源T3は固定as4-moduli.tex6165–6515の全AS証明を選択読取。RZ3対角六点(0,0,0),(1,1,1),(3,3,3),(0,1,2),(0,0,1),(-2,-2,-2)のSchur上界は76、軌道61。全1点の対向核二次元束は共通核を持ち恒等的に特異であり、既知Walsh階数14正常形へ単純比較できない。他点のopp16は成分分離を意味しない。これらは探索結果でY所属の証明ではない。
+
+
+### 全混合階数四のindexed被覆
+同じ固定as4-moduli.tex（blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0）から1391–1512、1539–1610、2496–2580、9491–9580、9989–10108を選択読取。Z∞の全twist表示とSklyanin係数全射、Zaxの既約源、CBII定義源と全境界包含を採用した。QH3の四通常閉包は全λ AS入力を確認したがindexed像は未決。8984行はZaxではなく別のトーラス成分であり、Zaxの入口を9555行へ訂正した。
+
+Zaxの比較点は固定MODULI_MIXED_FOUR_CLOSURE冒頭のN22、(A,B,S,T,L,xi)=(2/5,3/7,-1,-2/3,11,i)。元の六関係から全480交叉式の最高核を回収し、外部JSONにopposite_diagonal=[-1,1,-1,1],cyclotomic_order=4,root_symbol=i,nakayama_exponents=[2,2,2,2]を付けてverify_external_opposite_symmetry.pyへ渡す。全256恒等式と階数(6,6,8)をQQ(i)で確認。分母の単元性を確かめて97,i→22へ還元しverify_external_finite_window.py --ranks-onlyへ渡すとSchur階数181・affT<=75・orbit61。既知B所属の下界75と合わせて初めて局所正則性・一意性を得る。L=0の同じ係数はaffT<=76、opp6で一意性を与えない。
+
+CBIIは全域z(z⁴−1)≠0、f,g任意、r=(z+1/z)/2,lambda=(z−1/z)/2を使う。外部の六関係Rと、R^T C Rが最高となる対称Gram Cをverify_external_character_gram.pyへ渡す。parameters=[z,f,g],unit_polynomials=[z,z**4-1],pivot_columns=[11,1,13,9,12,8],cyclotomic_order=4,twist_exponents=[0,2,1,3],top_character_exponent=2。Cは六関係の積に対する全巡回方程式とabcd係数1で一意に回収できる。全隣接rank6を保証する単元二行列式、全256巡回式、40支持の最高指標-1を検算。全f,gの零値を除かない。全次数ASは固定源入力、全AS境界は正則な最高直線と有限和の閉性から別途証明する。非公開の関係表・最高係数は保存しない。
+
+次手の固定入力も選択取得した。MODULI_MIXED_FIVE_EVEN_WEYL.tex（blobd5d68d4fa61ad34bc12a1400fe85125ad4a423b3）は全文読取、全七係数一般化Weyl閉包とJordan補面包含を採用。MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex（blobb051f21aae393b21b9c70468f169aa28ee1e464e）とMODULI_MIXED_FIVE_XP_CLOSURE.tex（blob364372e9716cb9cc0b336da4adadada62e54517e）も全文読取。全零自己対合三行、純補面二閉包、量子空間上の全Ore表示とJordan境界包含を次手の入力とする。固定QH3のη=(1+i)/sqrt(2),λ=0,1から回収した最高はdiag(1,-1,1,i)の指標+1であり、CY帰着の証明ではない。

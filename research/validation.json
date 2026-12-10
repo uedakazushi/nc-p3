@@ -1,32 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1837,
+  "mathematical_version": 1838,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆を保持。スカラー負型は全反転偶部分、全正交換子域、全最大混合階数m6を同じ有限和で被覆した。m6三固有値の全係数は明示四位置変換で二単位面に入り、非共鳴はL、共鳴はQ、共鳴補正零はQ∩Lとなる。他のm6型は最高指標トーラスでCYへ帰着する。零交換子m3の全冪零型はB、Zzbの全AS境界はP。残りは零交換子m3の通常成分Yとm4,m5、RP2、三重符号、位数4X、CP=Walsh、大域全被覆・各成分全点分類。",
+  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆を保持。スカラー負型は全反転偶部分、全正交換子域、全混合階数m4,m6を同じ有限和で被覆した。m4のZaxは冪零二ブロックの明示B点と唯一滑らかな通過成分から全B像、Z∞はSklyanin twistから全N像、Zcbは全係数CY twistと閉性で被覆した。零交換子m3の全冪零型はB、Zzb全AS境界はP。残りは零交換子m3の通常成分Yとm5、RP2、三重符号、位数4X、CP=Walsh、大域全被覆・各成分全点分類。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v158",
+  "source_baseline": "research/BASELINE.md v159",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-maximal-three-two-unit-image",
-      "sections/terminal_image_reductions.tex:cor:scalar-minus-mixed-six-cover"
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-matching-axes-reversal",
+      "sections/terminal_image_reductions.tex:prop:scalar-minus-infinity-pure-square",
+      "sections/terminal_image_reductions.tex:prop:scalar-minus-central-binary-cy",
+      "sections/terminal_image_reductions.tex:cor:scalar-minus-mixed-four-cover"
     ],
-    "checked": "全m6三固有値の四位置比較、単元域、非共鳴L・共鳴Q・補正零交叉の十分性。固定全トーラス被覆から全m6を帰着。",
-    "limits": "単独自己点検。全源回収・全次数ASは採用入力で全独立監査ではない。通常Y全像、零交換子m4,m5、他終端、大域被覆・全点分類は未完。"
+    "checked": "全m4三残余閉包の肯定的包含。N22の非零L点における全反転式と接上界から唯一成分、Z∞の既存twist同定、CBII全係数CY指標と全AS境界の閉逆像。",
+    "limits": "単独自己点検。全源回収・閉包・全次数ASは採用入力で全独立監査ではない。通常Y全像、零交換子m5、他終端、大域被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned maximal-mixed-rank exhaustive torus cover, with source-specific distinction of0112",
-      "Pinned three-eigenvalue whole source, resonance and all-degreeAS theorem",
-      "Exact full256 four-position comparison with public two-unit family and whole resonant C=0 component theorem"
+      "Pinned exhaustive five-closure m4 theorem and N22 inclusion into irreducible Zax",
+      "New exact N22 anchor opposite gauge and good97 tangent bound75",
+      "Pinned Sklyanin order-four twist identification",
+      "CBII full three-parameter Gram with top-character-1, all-degree sourceAS and closure input"
     ],
-    "retained_not_reexecuted": "全2678結果と資産を保持。二結果と直接依存のみを検証。",
+    "retained_not_reexecuted": "全2680結果と資産を保持。四結果と直接依存のみを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/MODULI_MINUS_HIGH_MIXED_TOTAL.tex",
-      "blob": "6610b6ad847f21075a60749feeb7ca4f7534df23",
-      "scope": "Full maximal-rank exhaustive torus proof read/adopted; full three-eigenvalue source and next m4,m5 closure inputs listed in BASELINE."
+      "path": "research/proofs/MODULI_MIXED_FOUR_CLOSURE.tex",
+      "blob": "57f31ad340ea37fd4ccce84a658084341bc4287d",
+      "scope": "Full five-closure m4 exhaustion and N22 positive inclusion. Additional fixed source labels/ranges and exact reproduction in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -66,9 +69,19 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_two_unit_gauge.py --input PATH",
+      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
       "result": "PASS",
-      "scope": "Q(i)(alpha,p,w), full256 identity before source constraint, cyclicity, all denominator loci, both resonance factors. All-degree AS and component membership remain separate inputs."
+      "scope": "N22 stated L=11 AS anchor, Q(i), full256 opposite identities and ranks6,6,8."
+    },
+    {
+      "command": "python computations/verify_external_finite_window.py --input PATH --ranks-only",
+      "result": "PASS",
+      "scope": "N22 anchor good97,i22, Schur rank181, affine tangent upper75, orbit61. PositiveB membership supplies lower dimension."
+    },
+    {
+      "command": "python computations/verify_external_character_gram.py --input PATH && python computations/verify_external_eighth_images.py --input PATH",
+      "result": "PASS",
+      "scope": "CBII Q(i)(z,f,g), unit Gram and relation pivots, all256 cyclic coefficients, full40-word character-1. Includes f,g zeros."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -80,7 +93,7 @@
     "result": "PASS_WITHIN_STATED_SCOPE",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped Ore/terminal wrapper64 pages; two new results on pages40,41 visually inspected. Plan5 pages. No overfull, underfull or errors in scoped logs. Outside-wrapper references remain unresolved as declared.",
+    "scope": "Scoped Ore/terminal wrapper66 pages; four new results on pages40,41,42 visually inspected. Plan5 pages. No overfull, underfull or errors in scoped logs. Outside-wrapper references remain unresolved as declared.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -90,15 +103,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2680,
-    "current_description": "全2678結果を保持。全最大混合階数m6と三固有値の全二単位面表示を追加。"
+    "result_count": 2684,
+    "current_description": "全2680結果を保持。m4のZax全B像・Z∞全N像・Zcb全CY帰着と全m4被覆を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetee0f9637cbb5 synchronized in hub0fad7443ecd2 v1.201; full readback verified. Current result synchronization follows target save.",
+    "shared_hub": "Previous target64d1c6f7f292 synchronized in hubcd155420df21 v1.202; full readback verified. Current result synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

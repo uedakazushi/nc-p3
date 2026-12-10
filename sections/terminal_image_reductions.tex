@@ -2195,6 +2195,113 @@ $\overline{\mathcal P}$ の逆像は閉で上の稠密源を含むので、こ�
 源の十九次元という次元をtarget成分の次元に移してはいない。
 \end{proof}
 
+\begin{theorem}[一致軸成分の全AS像は反転成分に入る]
+\label{thm:scalar-minus-matching-axes-reversal}
+固定as4の通常成分 $Z_{\rm ax}$ の関係閉包内の全標準AS点は、
+indexed側の反転74次元成分 $\mathcal B$ に写る。
+これは冪零二ブロックの全係数を含み、特殊自己同型を持つ部分だけの包含ではない。
+\end{theorem}
+\begin{proof}
+固定\path{MODULI_MIXED_FOUR_CLOSURE.tex}の
+\path{prop:moduli-nil22-matching-axes}により、冪零二ブロックの全AS源は
+既約通常成分 $Z_{\rm ax}$ に含まれる。原典の文字順 $(a,b,c,d)$ で
+\[
+ (A,B,S,T,L,\xi)=(2/5,3/7,-1,-2/3,11,i)
+\]
+を選ぶ。この点のAS性は固定源の全次数定理から取る。
+六関係から全480交叉式の一次元核 $kw$ を回収し、
+\[
+ E=\operatorname{diag}(-1,1,-1,1),\qquad
+ b=(I\otimes I\otimes E\otimes E)w
+\]
+とする。$\mathbb Q(i)$ 上で全256係数について
+$b_{abcd}=b_{cbad}=b_{adcb}$ が成り立ち、隣接・対向階数は $(6,6,8)$ である。
+従って定理\ref{thm:all-bisymmetric-as-closure}により $[w]\in\mathcal B$ である。
+$L=11\ne0$ での実際の四位置変更を用いており、$L=0$ にだけ存在する通常twistを
+$L\ne0$ へ延長した議論ではない。
+
+さらに良素数97、$i\mapsto22$ で、二つの隣接階数条件のSchur微分は階数181、
+四位置基底軌道の微分は階数61となる。
+係数の分母はこの素数で単元で、両隣接階数も6を保つ。
+従って標数零でアフィン接次元は $256-181=75$ 以下である。
+既に認定した $\mathcal B$ のアフィン錐の次元が75なので、局所次元と接次元が一致する。
+この点は周囲で滑らかであり、通過成分は $\mathcal B$ だけである。
+厳密な対称性は\path{computations/verify_external_opposite_symmetry.py}、
+Schur上界は\path{computations/verify_external_finite_window.py}の
+\texttt{--ranks-only}へ外部最高係数を与えて再現する。有限検査からAS性を推論しない。
+
+$Z_{\rm ax}$ のうち最高交叉核が一次元、隣接収縮が六次元となる開部分 $U$ は
+既約で、全標準AS点と今の点を含む。最高直線への射 $U\to\mathcal F$ は正則である。
+今の点の近傍では $\mathcal F$ の成分は $\overline{\mathcal B}$ 一つなので、
+その逆像の非空開は $\overline{\mathcal B}$ に写る。
+閉逆像は既約な $U$ の稠密開を含むから $U$ 全体となる。
+これが全AS境界への肯定的な包含を与える。
+\end{proof}
+
+\begin{proposition}[$S_\infty$通常閉包の全純平方像]
+\label{prop:scalar-minus-infinity-pure-square}
+固定as4の $Z_\infty$ に含まれる全標準AS点のindexed像は、
+純平方62次元成分 $\mathcal N$ に含まれる。
+\end{proposition}
+\begin{proof}
+固定\path{papers/as4-moduli.tex}の
+\path{lem:moduli-sklyanin-infinity}と\path{thm:moduli-infinity-component}を使う。
+$Z_\infty$ は、標準Sklyanin源の位数四自己同型による通常twistの飽和閉包である。
+同補題は基底変更の可逆性と係数写像の全射性を含む。
+通常twistはindexed同型類を保ち、定理\ref{thm:cy-sklyanin-source-image}が
+元のSklyanin源を全て $\mathcal N$ に入れる。
+従って定義源は $\mathcal N$ に写る。最高核直線の正則な開と閉逆像を使う
+系\ref{cor:cy-two-source-closures-image}の議論で、全AS境界にも包含が延びる。
+境界で自己同型やSklyanin表示そのものが延長することは必要ない。
+\end{proof}
+
+\begin{proposition}[中心二元核の全CY帰着]
+\label{prop:scalar-minus-central-binary-cy}
+固定as4の第二中心二元核成分 $Z_{\rm cb}$ の全標準AS点のindexed像は、
+系\ref{cor:all-cy-eleven-plus-p-cover}の十一既知成分と $\mathcal C_P$ の和に入る。
+定義源の全係数では実際にCY表示を持つ。
+\end{proposition}
+\begin{proof}
+固定\path{papers/as4-moduli.tex}の(CBII1)--(CBII2)の文字順 $(a,b,c,d)$ を使う。
+全係数で
+\[
+ H=\operatorname{diag}(1,-1,i,-i),\qquad H^4=I
+\]
+が通常自己同型である。元の六関係に作用した倍率は順に
+$1,-1,i,-i,-i,i$ となる。この関係比較は補正係数 $f,g$ の零値も含む。
+$r=(z+z^{-1})/2$, $\lambda=(z-z^{-1})/2$ として最高テンソルを回収すると、
+$abcd$ 係数を1に規格化でき、その全支持で四文字の $H$ 倍率の積は $-1$ となる。
+これは $\mathbb Q(i)(z,f,g)$ 上の恒等式で、分母は $z$ の冪だけである。
+\path{computations/verify_external_character_gram.py}が六関係と対称Gramから全256巡回式、
+関係ピボットとGram行列式の単元性を確認する。全40支持の指標は\path{computations/verify_external_eighth_images.py}の
+\texttt{support\_twist}で検証する。
+元の全AS入力の域は $z(z^4-1)\ne0$ であり、$f,g$ は任意である。
+最高直線の指標は $\chi(H)=-1$ なので、
+補題\ref{lem:top-character-spectral-twist}から $\nu_{A^H}=I$ を得る。
+非連結群上で $\chi=\det$ を一般に仮定したのではない。
+
+定義源は全次数ASで、固定\path{thm:moduli-central-binary-second-component}により
+その通常飽和閉包は既約な $Z_{\rm cb}$ である。
+したがってCY像の既知の閉な有限和への包含は、最高直線の正則射を介して
+全標準AS境界へ延びる。特に原典の $1+\lambda^2=0$ の非零冪零境界も含む。
+境界自身がCY表示を持つという、閉性からは従わない主張は加えない。
+\end{proof}
+
+\begin{corollary}[スカラー負型の全混合階数四]
+\label{cor:scalar-minus-mixed-four-cover}
+スカラー中山 $-I$、混合階数4の全標準AS対象のindexed像は、
+十一既知成分と $\mathcal C_P$ の和に含まれる。
+\end{corollary}
+\begin{proof}
+固定\path{MODULI_MIXED_FOUR_CLOSURE.tex}の全被覆では、通常像は
+$Z_{\rm ax},Z_{22},Z_\infty,Z_{\rm cb},W_2$ の五閉包で尽くされる。
+$Z_{22},W_2$ は一交換子・二交換子の既決範囲であり、
+系\ref{cor:scalar-minus-positive-commutator-cover}の証明と同じ閉包議論で扱える。
+零交換子の残る三閉包は直前の三結果で全AS境界込みで被覆した。
+冪零二ブロックも $Z_{\rm ax}$ に含まれるため、追加の未処理枝はない。
+通常の五閉包を五つのindexed成分として数えてはいない。
+\end{proof}
+
 \begin{theorem}[最大混合階数の三固有値族の全二単位面表示]
 \label{thm:scalar-minus-maximal-three-two-unit-image}
 固定\path{SCALAR_MINUS_ZERO_THREE_EIGENVALUES.tex}の全三固有値AS族について、
