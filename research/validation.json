@@ -1,33 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1841,
+  "mathematical_version": 1842,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点・32/38終端還元を保持。全CY像、スカラー負型の全正交換子域・m4・m6、零交換子m3の冪零型とZzbを被覆済み。m5は対角・反対型がQ、WeylがC-、非対角補正がCY像、純補面がB。新たに三重負四次第一成分ZQ1とその既知境界、Jordan四通常成分の全AS点がC65へ入ることを証明。四零点は同じ滑らかなindexed点。m5はZ5balだけが残る。m3の通常Y、RP2、三重符号の残部、位数4X、CP=Walsh、大域全被覆・各成分全点分類は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の全正交換子域・m4・m6、m5の九閉包を既知成分へ接続済み。新たに零交換子m3の通常Y全AS閉包を四直線枠との正確な比較でWalshへ含めた。最後のm5釣り合い型は全AS閉包が一意な75次元成分C5balに入ると認証し、像次元64・一般全gradedファイバー一類を得た。C5balとWalsh/CPの同定は未完で、新たな相異なる成分として数えない。四固定点枠の差行列を六係数・三積の階数12/10/6へ縮約した。RP2、三重符号残部、位数4X、大域被覆・全点分類も未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v162",
+  "source_baseline": "research/BASELINE.md v163",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:negative-hyperplane-first-sixty-five-image",
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-jordan-sixty-five-image"
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-y-full-walsh-image",
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-balanced-unique-component",
+      "sections/terminal_image_reductions.tex:prop:four-fixed-difference-trichotomy"
     ],
-    "checked": "既知四母数族の全稠密QH1への優越性、三重負境界の全C65包含、Jordan四根の共通零点twist、正確な最高回収・良還元・接次元、唯一成分から全AS閉包への延長。",
-    "limits": "単独自己点検。全源AS・既約閉包・外部境界は固定採用入力で全独立監査ではない。Z5bal、通常Y、他終端、大域被覆・全点分類は未完。"
+    "checked": "Yの全四直線枠比較と全AS閉包Walsh包含。釣り合い型の全有限台からの一意75成分。両像次元と一般gradedファイバー。四固定点48枠の普遍差行列とrank10核正規化。",
+    "limits": "単独自己点検。全源AS・既約性・同型商は固定採用入力。C5bal/CP/Walsh同定、残る終端・大域被覆・全点分類は未完。8次jetの一致は同一成分や恒等消滅の証明に使わない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing four-parameter C65 image and pinned D4 with new dominant inverse",
-      "Pinned QH2-third-row ordinary closure in ZQ1 and all-degree AS",
-      "Pinned four Jordan source components and all-lambda AS",
-      "New exact cyclotomic order8 twist, full highest-line recovery, checked good97 tangent bound"
+      "Pinned RZ10 AS point and T3 inclusion in ordinary Y",
+      "Public half-period frame inverse construction and finite-window dimension theorem",
+      "Pinned balanced all-degree AS point and four-dimensional quotient",
+      "Universal48-coordinate four-fixed frame and six-coefficient difference"
     ],
-    "retained_not_reexecuted": "全2689結果と資産を保持。二結果と直接依存のみを検証。",
+    "retained_not_reexecuted": "全2691結果と資産を保持。三結果と直接依存のみを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
       "blob": "20ab871c28532d2cc0c2bba63bdf557d78eed6f0",
-      "scope": "NJ theorem2496–2580 and boundary proof10545–10670 selectively reread. QH2 and all-degree dependencies in BASELINE. No source writes or private coefficient tables in target."
+      "scope": "Y theorem and RZ10/T3 inclusion selectively reread; balanced component proof105–138 rechecked. Existing fixed blobs and precise reproduction in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -67,31 +68,26 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_relation_symmetrizer.py --twist PATH",
-      "result": "PASS",
-      "scope": "Q(zeta8), full automorphism and two target inclusions after common basis; allfour conjugate roots."
-    },
-    {
       "command": "python computations/verify_external_eighth_images.py --input PATH",
       "result": "PASS",
-      "scope": "recovered_support_twist: full480 highest recovery, 256 rotation identities, 33-support character1, allfour adjacent ranks6, checked97 reductioneta64, affine tangent upper66/orbit lower61/opposite lower10."
+      "scope": "Y half_period_orthogonal_frame: full480 top and256 exact coefficients, multiplier2; qI and weights(1,1/2,1/3,-5/6). Both Y and balanced recovered_support_twist+finite_points: exact tops, good97 reduction, allfour finite point strata, adjacent6,opp16,T<=76,orbit>=61."
     },
     {
-      "command": "Exact six rational dominance identities modulo u^2-2M/(mA); default symmetrizer and previous support_twist modes",
+      "command": "python computations/verify_four_fixed_difference.py",
       "result": "PASS",
-      "scope": "All inverse identities; common-basis extension retains the existing modes."
+      "scope": "External-input-free48-coordinate space, six independent coefficients, all256 difference identities, three block determinants, generic normalized rank10 kernel."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Project/structure checks only."
+      "scope": "Project/structure only."
     }
   ],
   "tex": {
-    "result": "PASS",
+    "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore wrapper70 pages; both new theorems onpages42–43 visually inspected. Plan5 pages. Both LuaLaTeX builds passed, noOverfull/Underfull/errors. External scoped references intentionally unresolved.",
+    "scope": "Scoped terminal/Ore wrapper72pages and plan5pages compiled. New results on pages40–41,44–45,72 visually checked; no clipping or formula overlap, no overfull/underfull boxes. External references intentionally unresolved in wrapper.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -101,15 +97,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2691,
-    "current_description": "全2689結果を保持。三重負第一成分全C65像とJordan四通常成分全C65像を追加。"
+    "result_count": 2694,
+    "current_description": "全2691結果を保持。Y全Walsh、一意C5bal、四固定点差行列の三結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetdd42d5bfc1cb synchronized in hubfdaa3c6a5f27 v1.205; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target364d0d89c9c2 synchronized in hubbc5c37cf9975 v1.206; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

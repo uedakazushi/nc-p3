@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v162
+# 依存・一次文献・証明位置 — 2026-12-09 / v163
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1503,7 +1503,7 @@ Z5balの認証点(R,V,H,U)=(2,4,3,5)は固定TWO_SQUARES_CLOSUREの全次数入�
 
 native_tensorはcode/verify_scalar_minus_zero_rank_five_complement_rank_one.py（blob456f44f13122f391b1a7baf7d5bbe77a3813feed、全文）。off行列はcode/verify_scalar_minus_zero_rank_five_four_negative_mixed_primitive.py（blob12ab6b4c4c9ef2131b55380b22e2e8e12e29360b、全文）。cross・Gram変数順と交代符号はcode/verify_scalar_minus_zero_rank_five_complement_jordan_final.py（blobdfa053282a49b4fe5a4f8e26531409bfc3da52cc、冒頭60行）、code/verify_scalar_minus_one_odd_remaining_rank_five.py（blob816c2f6f18296d148da9ca1d5459836e6f7ff7e3、冒頭60行）。固定MODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）は1–140行の三支持・二支持の肯定的包含を読取。残りは未読。
 
-回収した有理16x16最高は巡回、階数6で、その六列から全480交叉式の一次元核を再計算し元最高と比例一致した。verify_external_finite_window.py --ranks-onlyへの良97還元で隣接6,6、opp16、affT<=76、orbit61を得た。これは滑らかさ・成分所属の証明ではない。二回転表示の差H=M-P02Mを二つの外積空間で読み、Klein対合Jに対してH^t J^-1 HはJの倍でないことをQ上で確認した。今の二移動を直接体積整列する方法の障害であり、別の二移動やWalsh成分への所属を否定しない。QH3の中山-Iは既知零補正C65点の全graded fiberの四スペクトルにないため、同一点への直接同型も次手から除いた。
+回収した有理16x16最高は巡回、階数6で、その六列から全480交叉式の一次元核を再計算し元最高と比例一致した。verify_external_finite_window.py --ranks-onlyへの良97還元で隣接6,6、opp16、affT<=76、orbit61を得た。この接上界単独では滑らかさ・成分所属を与えないが、下記の全有限台検査で唯一75次元成分を認証した。二回転表示の差H=M-P02Mを二つの外積空間で読み、Klein対合Jに対してH^t J^-1 HはJの倍でないことをQ上で確認した。今の二移動を直接体積整列する方法の障害であり、別の二移動やWalsh成分への所属を否定しない。QH3の中山-Iは既知零補正C65点の全graded fiberの四スペクトルにないため、同一点への直接同型も次手から除いた。
 
 
 ### 三重負第一成分とJordan四閉包の全65次元像
@@ -1514,3 +1514,20 @@ native_tensorはcode/verify_scalar_minus_zero_rank_five_complement_rank_one.py�
 再現：外部(NJ)にλ=0,η=zetaを代入して六行relationsを用意する。verify_relation_symmetrizer.py --twistへcyclotomic_order=8,root_symbol=zeta,automorphism=diag(1,zeta²,-1,zeta^-1),common_basis=diag(1,1,1,zeta²)、外部QH2第三行h=-1,a=d=ell=0,m=1のtarget_relationsを与える。全通常自己同型式と両行包含がQ[zeta]/(zeta^4+1)でPASS、三つの列チャートは[0,1,2,3,6,7]。この恒等式は四つの根を一度に扱う。
 
 同じrelationsからverify_external_eighth_images.pyへmode=recovered_support_twist,cyclotomic_order=8,root_symbol=zeta,nakayama_exponents=[4,4,4,4],twist_exponents=[0,2,4,7],top_character_exponent=0,expected_nakayama_exponents=[4,4,4,0],prime=97,root_residue=64を渡す。全480交叉式の一次元核、全四隣接階数6、全256回転式、全33支持の指標1、良還元自体を正確に確認。二隣接Schur微分階数190、affT<=66、orbit>=61、opp>=10を得る。正のC65所属と錐次元66を先に証明してから滑らかさと唯一成分を結論する。全AS境界へは最高直線の閉逆像で延長する。自己同型Hが非零λで保たれるとは主張しない。係数表・最高係数は非公開一時入力に置き、本repoには保存しない。
+
+
+### Yの全Walsh像と釣り合い型の一意75次元成分
+同じ固定as4-moduli.texの4240–4253行thm:moduli-semisimple-zero-component、6180–6190行prop:moduli-three-square-boundary、6341–6412と6478–6510行prop:moduli-singular-rank-zero-in-yのRZ3,RZ10–RZ12を再確認した。三平方全AS入力とT3⊂Y、Yの既約性・通常同型商次元6を採用する。既読の全証明を再び全監査したとはしない。RZ10の(a0,a1,a2)=(0,1,2)ではdetG=-5、b=(1,2,3)で、固定可逆比較から全次数ASが従う。
+
+Y再現：RZ10の六関係を文字(x0,x1,x2,v)で取り、verify_external_eighth_images.pyのmode=half_period_orthogonal_frameへ、weights=[1,1/2,1/3,-5/6]とslot_bases=[I,D,I,D],D=diag(1,1,1,-1)を渡す。全480最高回収、全256係数の公開q=I四直線枠との倍率2の一致がPASS。原典の係数表・最高テンソル自体は転載しない。
+
+Yと釣り合い型の両方について、同じcheckerのmode=recovered_support_twistへrelations、cyclotomic_order=4,root_symbol=zeta,nakayama_exponents=[2,2,2,2],twist_exponents=[0,0,0,0],top_character_exponent=0,expected_nakayama_exponents=[2,2,2,2],prime=97,root_residue=22,finite_points=trueを渡す。回収した最高そのものを良還元し、全四隣接階数6、対向16、affT<=76、orbit>=61と全四点射影層の有限性を確認。最高支持はYで63、釣り合い型で162。台の有限性と既知の有限窓次元定理を合わせて滑らかさ・唯一成分を証明し、AS性を有限計算から推論していない。Yの非空層のGB次数は(4,3,4,4,3,3,4,5),(2,2,3),(2)、釣り合い型は(16,16,17),(1,1),(2)、両方最終層は空。
+
+釣り合い型の固定入力は既出MODULI_MIXED_FIVE_TWO_SQUARES_CLOSURE.texの105–138行thm:moduli-mixed-five-balanced-componentで再確認した。全次数AS判定と点(2,4,3,5)の非零三因子、既約性、一般Aut=Gm、通常同型商次元4を採用。全AS閉包は一意C5balに入るが、WalshまたはCPとの同定は残る。一般の全gradedファイバー一類と像次元64は有限四位置群・固定全Autの比較から従う。
+
+### 四固定点の共通差行列と次の縮約
+verify_four_fixed_difference.pyは外部入力なしで48次元線型枠を生成し、差K=M-P02Mの全256恒等式と六係数、三相補ブロックを検算する。全h非零で、三積x,y,zの一致型がrankK=12,10,6を正確に定める。rank10かつ合わせた関係階数11の共通核正規化は原稿prop:four-fixed-difference-trichotomyの線型代数証明による。
+
+釣り合い型の元の六関係から、交代射影核がpqであること、対角点がx,y軸だけであることをQ上で計算した。p,q上の対の式はyz=-353/452,y+z=0、従って二対は(p+cq,p-cq)とその逆、c²=353/452である。元座標列をP_even=(x,y,p+cq,p-cq)、P_odd=(x,y,p-cq,p+cq)とし、最高へ(P_even^t,P_odd^t,P_even^t,P_odd^t)を作用させると四固定点枠となる。良97ではc=2を選べる。CPの既存P+_(2,3)と両点で、全48枠のSchur接核14、二周期136枠の接核38、rankK10、合わせた関係階数11を確認した。これらの一致から同一成分とは結論していない。
+
+探索の再現：48係数から二切断の全200 Schur式を作り、34次単元Jacobi小行列を選ぶ。剰余核の第j列へ重みj+1を付け、自由14座標をその一次式に固定して8次まで解く。両点で退化Kブロックの行列式は8次まで零だった。これは有限jetの観測であり、恒等式や同一成分の証明ではない。次はtheta一母数と共通核の正規化後に残るrank6枝の構造を調べる。元の対向核や一つの二移動の非相似性を周囲成分の分離に使わない。

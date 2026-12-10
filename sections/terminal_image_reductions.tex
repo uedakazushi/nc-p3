@@ -2195,6 +2195,65 @@ $\overline{\mathcal P}$ の逆像は閉で上の稠密源を含むので、こ�
 源の十九次元という次元をtarget成分の次元に移してはいない。
 \end{proof}
 
+\begin{theorem}[半単純三対一源の全Walsh像]
+\label{thm:scalar-minus-y-full-walsh-image}
+固定as4の\path{thm:moduli-semisimple-zero-component}の通常成分
+$\mathcal Y$ の全標準AS点のindexed像はWalsh成分 $\mathcal W$ に入る。
+その四位置飽和像閉包は66次元である。
+\end{theorem}
+\begin{proof}
+固定\path{prop:moduli-singular-rank-zero-in-y}の(RZ3),(RZ10)で
+$(a_0,a_1,a_2)=(0,1,2)$ を選び、文字順を $(x_0,x_1,x_2,v)$ とする。
+この点では $\det G=-5$、$b_i=a_i+1$ は全て非零である。
+固定(RZ11)--(RZ12)の可逆基底変更により、許容された三平方AS族へ移る。
+全次数Koszul左右AS性と $T_3\subset\mathcal Y$ は同原典の直接証明を採用する。
+
+六関係から回収した最高を $w$ とし、奇数位置1,3へ
+$D=\operatorname{diag}(1,1,1,-1)$ を作用させる。
+得られる最高は、定理\ref{thm:half-period-frame}の四直線枠の次の点の2倍である：
+\[
+ q=I_4,\qquad p_j=e_j\otimes e_j,\qquad
+ (\omega_0,\omega_1,\omega_2,\omega_3)
+       =(1,\tfrac12,\tfrac13,-\tfrac56),\qquad h=1,\quad c=-1.
+\]
+全重みは非零で和は1である。具体的には、$\mathbf q=\sum p_j$、
+$G_{ab,cd}=\delta_{ac}\delta_{bd}-\delta_{ad}\delta_{bc}$ として
+\[
+ Y=-\frac12\sum_j\frac{p_j\otimes p_j}{\omega_j},\quad
+ X=Y+\frac12\mathbf q\otimes\mathbf q,\quad
+ M_*=X+\frac12(\epsilon-G)
+\]
+を作ると、$(I,D,I,D)w=2M_*$ である。
+\path{verify_external_eighth_images.py}の
+\texttt{half\_period\_orthogonal\_frame}が、外部六関係から全480交叉式の
+一次元核を求め、この全256係数の等式を正確に検証する。
+これは通常自己同型twistを仮定せず、可逆な四位置基底を用いる比較である。
+四直線枠の逆構成は既約な許容母数域で正則で、その稠密像がWalshの九次元半周期枝である。
+従ってこの特殊な直交枠の点も閉成分 $\mathcal W$ に入る。
+
+同じ最高を良素数97へ還元すると、隣接階数は6、対向階数は16、
+二隣接Schur微分の階数は180、軌道微分の階数は61となる。
+全十五点評価最大小行列式の四射影層は全て零次元または空であり、
+非空三層のGroebner基底次数は
+\[
+ (4,3,4,4,3,3,4,5),\qquad(2,2,3),\qquad(2)
+\]
+である。最高の回収と良還元、全有限台検査は同検証器の
+\texttt{recovered\_support\_twist}に恒等twistと
+\texttt{finite\_points=true}を与えて一続きに検算する。
+固有性から有限台は標数零へ持ち上がり、graded表示とAS辺の一点性が四辺の有限性を与える。
+命題\ref{prop:finite-window-smooth-seventy-five}より周囲はこの点で滑らかであり、
+通過成分は既に所属を証明した $\mathcal W$ だけである。
+既約な通常源 $\mathcal Y$ の最高直線の正則開で閉逆像を取れば、
+この非空開での包含が全標準AS境界へ延びる。
+
+源の通常有理同型商次元は固定定理により6である。
+軌道階数61により射影四位置群は源の非空開で有限なので、
+定理\ref{thm:finite-projective-graded-fiber}が一般gradedファイバーの有限性を与える。
+60次元の四位置射影軌道を加えて、飽和像閉包の次元は $6+60=66$ となる。
+この像閉包を75次元の周囲Walsh成分そのものと同一視してはいない。
+\end{proof}
+
 \begin{theorem}[一致軸成分の全AS像は反転成分に入る]
 \label{thm:scalar-minus-matching-axes-reversal}
 固定as4の通常成分 $Z_{\rm ax}$ の関係閉包内の全標準AS点は、
@@ -2396,6 +2455,48 @@ twist後の中山は $(-1,-1,-1,1)$ となる。全256回転式も確認する�
 その閉逆像は既約な $U_\eta$ 全体となり、全母数と全AS境界の包含が従う。
 特殊点の自己同型 $H_\eta$ が非零母数でも自己同型であるとは仮定していない。
 これにより、混合階数五の固定十閉包のうち未処理なのは $Z_{5,\mathrm{bal}}$ だけとなる。
+\end{proof}
+
+\begin{theorem}[釣り合い型の全像を含む一意な75次元成分]
+\label{thm:scalar-minus-five-balanced-unique-component}
+固定as4の通常成分 $Z_{5,\mathrm{bal}}$ の全標準AS点のindexed像を含む、
+一意な射影75次元AS成分 $\mathcal C_{5,\mathrm{bal}}$ がある。
+四位置飽和像閉包は64次元で、その一般点の全gradedファイバーは一同型類である。
+$\mathcal C_{5,\mathrm{bal}}$ と $\mathcal W,\mathcal C_P$ との一致・相違は未決定であり、
+ここで既知成分数を一つ増やすことはしない。
+\end{theorem}
+\begin{proof}
+固定\path{thm:moduli-mixed-five-balanced-component}が選ぶ
+有理母数 $(R,V,H,U)=(2,4,3,5)$ を使う。
+同原典の全次数判定に必要な三因子は
+\[
+ (F_x,F_y,\Psi)=(126/5,198/5,3494324196/15625)
+\]
+で非零だから、この点は標準Koszul左右AS正則である。
+BASELINEの固定復元式から六関係を取り、全480最高交叉式を解く。
+その核は一次元で、最高は有理数係数、全四隣接階数は6である。
+良素数97への還元で対向階数16、二隣接Schur微分階数180、軌道微分階数61を得る。
+さらに点評価の全十五最大小行列式を全四射影層で検査すると、
+Groebner基底次数は順に
+\[
+                 (16,16,17),\qquad(1,1),\qquad(2),\qquad\text{空}
+\]
+となる。公開\path{verify_external_eighth_images.py}の
+\texttt{recovered\_support\_twist}へ恒等twist、
+\texttt{prime=97},\texttt{finite\_points=true}を与えて、
+最高回収・良還元・全有限台を一つの入力から検証する。
+
+点スキームの固有性とAS辺の一点性から四辺の点対応は標数零でも有限である。
+接次元上界76に命題\ref{prop:finite-window-smooth-seventy-five}の局所次元下界を合わせると、
+この点は一意な75次元成分の滑らかな点となる。これを $\mathcal C_{5,\mathrm{bal}}$ とする。
+既約な通常源の最高直線の正則開と閉逆像により、その全標準AS境界も同じ成分へ入る。
+この開は指定した点を含むため、全像を含む周囲成分の一意性も従う。
+
+固定源は一般自己同型群が次数倍率だけで、通常有理同型母数が四次元である。
+四位置射影安定群も源の非空開で有限なので、
+系\ref{cor:scalar-aut-unique-graded-fiber}により一般の全gradedファイバーは一類である。
+従って飽和像次元は $4+60=64$ となる。
+全次数AS入力、有限台からの局所次元下界、接次元上界、他成分との同定を区別している。
 \end{proof}
 
 \begin{theorem}[混合階数五の対角Ore閉包の全所属]
@@ -4240,4 +4341,68 @@ $(a,b)\in\mathbb P^3\times\mathbb P^3$ の全十六射影層に対してこの�
 トレースは8である。もしその正二周期表示の閉包がこの点を含めば、
 有限AS開の上で同じトレースが4と8になって矛盾する。
 この議論は指定二移動を保つ変形に限られ、全四位置変形の成分分離には使っていない。
+\end{proof}
+
+\begin{proposition}[四固定点枠の差行列の三つの階数]
+\label{prop:four-fixed-difference-trichotomy}
+標数零で $w_{abcd}=w_{cdab}$ とし、四つの固定点対を座標点対へ送った枠で
+$w$ は隣接する二文字が等しければ零であるとする。
+$M_{ab,cd}=w_{abcd}$、$N_{ab,cd}=w_{cbad}$、$K=M-N$ と置く。
+この正二周期の線型空間は48次元で、$K$ は六係数 $h_e$（$e\subset\{0,1,2,3\}$、$|e|=2$）だけで決まる：
+\[
+ K_{ab,cd}=\epsilon_{abcd}h_{\{a,c\}}
+ \quad\text{（四文字が全て異なる場合）},
+ \qquad K_{ab,cd}=0\quad\text{（その他）}.
+\]
+全 $h_e\ne0$ の開で
+\[
+ x=h_{01}h_{23},\qquad y=h_{02}h_{13},\qquad z=h_{03}h_{12}
+\]
+と置くと、$K$ の階数は三値が相異なる場合12、ちょうど二値が等しい場合10、
+全て等しい場合6である。
+
+$y=z\ne x$ なら、偶奇それぞれで共通の対角基底変更を行うことで
+\[
+ (h_{01},h_{02},h_{03},h_{12},h_{13},h_{23})
+       =(\theta,1,1,1,1,\theta),\qquad \theta^2=x/y\ne1
+\]
+にできる。$K$ の核は四つの対角語と $01+10,23+32$ で張られる。
+さらに $\operatorname{rank}M=\operatorname{rank}N=6$ なら
+$\operatorname{rank}[M;N]\le11$ である。
+等号で、$w_{0101}w_{2323}\ne0$ なら、四対角語を除いた共通核は
+$01+10+\lambda(23+32)$、$\lambda\ne0$ で生成され、
+$h$ を保つ共通対角基底で $\lambda=1$ にできる。
+\end{proposition}
+\begin{proof}
+正二周期の語を二回転で割り、隣接同字を省くと48軌道となる。
+$K$ は対向二位置の各交換に交代的である。
+文字が重なれば隣接同字または交代性により零になり、全相異なる場合だけ上の六係数が残る。
+対角語を省いた十二空間を、相補な無向辺の組
+$\{01,23\},\{02,13\},\{03,12\}$ に分ける。
+$K$ は各四空間で
+$\left(\begin{smallmatrix}0&A_e\\A_e^{\mathsf t}&0\end{smallmatrix}\right)$
+となり、二次ブロックの行列式は順に $y-z,x-z,x-y$ である。
+各成分が非零なので、行列式零の二次ブロックも階数は1である。
+これが三つの階数を与える。
+\path{computations/verify_four_fixed_difference.py}は48軌道から全256恒等式を生成し、
+六係数の独立性と三ブロック式を外部入力なしで検証する。
+
+$y=z$ のとき、まず偶位置0,2で
+$E=\operatorname{diag}(1,h_{02}/h_{12},h_{02}^{-1},h_{03}^{-1})$ を使う。
+四つの交差係数が1となり、残る二係数を $A,B$ とすると $AB=x/y$ である。
+さらに偶位置で $\operatorname{diag}(r,r,r^{-1},r^{-1})$、$r^4=B/A$ を使えば両係数が一致する。
+$\theta^2\ne1$ なので相補二ブロックが可逆で、残るブロックから記載した核を得る。
+
+一般に二つの対称行列の差について
+\[
+ \ker(M-N)/(\ker M\cap\ker N)\longrightarrow\operatorname{im}M\cap\operatorname{im}N,
+ \qquad[v]\longmapsto Mv
+\]
+は単射である。$r=\operatorname{rank}[M;N]$ とすると左辺の次元は $r-10$、
+右辺の次元は $12-r$ なので $r\le11$ となる。
+等号なら共通核は五次元で、四対角語に加わる直線は上の二次元核にある。
+$w_{0101}w_{2323}\ne0$ はその二係数が共に非零であることを保証する。
+全位置に $\operatorname{diag}(s,1,s^{-1},1)$ を使えば $h$ は保たれ、
+$\lambda$ は $\lambda s^2$ となるので、$s^2=\lambda^{-1}$ と選べる。
+これは二周期構造を固定した正規化であり、異なる二周期構造や周囲成分の相違を結論しない。
 \end{proof}

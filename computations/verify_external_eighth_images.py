@@ -12,6 +12,12 @@ nonzero cyclic words and integer exponents, uniformly in their coefficients.
 mode=recovered_support_twist first recovers the entire highest line from
 the supplied six relations and verifies its twisted rotation. Optional
 prime/root_residue gives a checked reduction and linear tangent bounds.
+Set finite_points=true to check all four projective point-support strata
+on that same reduction as well; no all-degree AS assertion follows.
+mode=half_period_orthogonal_frame compares the recovered top, after four
+supplied invertible slot_bases, with the public q=I half-period frame and
+four supplied nonzero weights summing to one. Its volume and wedge signs
+are fixed as H=epsilon,c=-1. This is a coefficient comparison, not AS recognition.
 mode=walsh14_anchor checks four supplied invertible bases against the public
 rank-fourteen Walsh representative R=1,Q=sqrt(2),N=0, including all256
 coefficients. Optional prime certifies the rational source tangent bound.
@@ -166,7 +172,7 @@ def certificate(data):
             'mode': 'support_twist', 'support': support})
         result['all_256_twisted_rotation_identities'] = True
         if 'prime' in data:
-            from verify_external_finite_window import linear_certificate
+            from verify_external_finite_window import linear_certificate, certificate as finite_certificate
             p, residue = data['prime'], data['root_residue']
             assert sp.isprime(p) and p > 3 and isinstance(residue, int)
             assert int(sp.cyclotomic_poly(order, x).subs(x, residue)) % p == 0
@@ -177,8 +183,40 @@ def certificate(data):
                     rational = sp.Rational(coefficient)
                     v = (v*residue + int(rational.p)*pow(int(rational.q), -1, p)) % p
                 reduced.append(v)
-            result['checked_reduction_linear_certificate'] = linear_certificate(
+            check = finite_certificate if data.get('finite_points', False) else linear_certificate
+            result['checked_reduction_linear_certificate'] = check(
                 {'prime': p, 'tensor': reduced})
+    elif data['mode'] == 'half_period_orthogonal_frame':
+        weights = [parse(v) for v in data['weights']]
+        assert len(weights) == 4 and all(weights) and sum(weights, K.zero) == K.one
+        bases = [matrix([[parse(v) for v in row] for row in rows])
+                 for rows in data['slot_bases']]
+        assert len(bases) == 4 and all(B.shape == (4, 4) and B.det() for B in bases)
+        moved = W[:]
+        for slot, B in enumerate(bases):
+            rows = B.to_list()
+            out = [K.zero]*256
+            for q, value in zip(WORDS, moved):
+                for a in range(4):
+                    out[INDEX[q[:slot]+(a,)+q[slot+1:]]] += rows[a][q[slot]]*value
+            moved = out
+        half = K.one/K.convert(2)
+        target = []
+        for a, b, c, d in WORDS:
+            value = -half/weights[a] if a == b == c == d else K.zero
+            value += half*K.convert(int(a == b and c == d))
+            value += half*K.convert(int(sp.LeviCivita(a, b, c, d)))
+            value -= half*K.convert(int(a == c and b == d)-int(a == d and b == c))
+            target.append(value)
+        pivot = next(j for j, v in enumerate(target) if v)
+        scalar = moved[pivot]/target[pivot]
+        assert scalar and all(a == scalar*b for a, b in zip(moved, target))
+        assert all(flatten(target, (j, (j+1) % 4, (j+2) % 4, (j+3) % 4)).rank() == 6
+                   for j in range(4))
+        result.update(mode='half_period_orthogonal_frame',
+            four_invertible_bases=True, all_256_coefficients_match=True,
+            frame_q='identity4', weights=data['weights'],
+            multiplier=str(K.to_sympy(scalar)))
     elif data['mode'] == 'walsh14_anchor':
         from verify_walsh_rank_fourteen_orbits import framed_tensor
         bases = [matrix([[parse(v) for v in row] for row in rows])
