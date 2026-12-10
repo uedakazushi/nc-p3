@@ -1,24 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1871,
+  "mathematical_version": 1872,
   "organization_revision": 6,
-  "scope": "三次元接点の全有限窓・量子閉極限の全有限ファイバーのW/B被覆、中央二重相反曲線の非有限境界を含む全流入のB被覆を保持。三次元接点なしのHM等号方向ではg>dの全領域を明示的な平方補正収縮で量子へ還元した。残る非量子閉極限はg=dの一辺で、0112型・0123型・二次元トーラスを持つ2+2可逆型の三入口に限られる。各型の非有限閉極限への全流入と安定補集合、全indexed分類は未完。十七は既知相異成分数であり全数とはしない。",
+  "scope": "三次元接点・量子閉極限の全有限窓と中央二重相反曲線の全流入被覆を保持。非量子三型のうち二平面型も全有限流入をWalshへ含めた。反転Bell重複曲面の全接次元はc^2!=1で65、c=±1で77。前者の有限流入を排除し、後者は余接次元差一とトーラス反転の形式補題で全GITファイバーをWalshへ含めた。非量子0112/0123閉極限への残余流入、安定補集合、全indexed分類は未完。既知相異成分数は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_window_semistability.tex:thm:finite-nonquantum-closed-limit-reduction"
+      "sections/split_repeated_surface.tex:thm:split-repeated-all-tangent-finite-gate",
+      "sections/split_repeated_surface.tex:cor:finite-simple-rank-two-closed-gate",
+      "sections/finite_torus_slices.tex:lem:codimension-one-inversion-attraction",
+      "sections/split_repeated_surface.tex:thm:split-repeated-exceptional-full-fibers"
     ],
-    "checked": "HM等号の全母数、六関係の全支持と例外二辺・交点、0359による明示収縮、全PBW重複の多項式恒等性と次数別自由性、位置別量子係数の一定化、残る2+2可逆性と独立なトーラスを確認。",
-    "limits": "単独自己点検。三型の非有限閉極限への全流入と全同型、安定補集合、全大域成分は未完。"
+    "checked": "全母数接階数65/77、全Bell表と極大トーラス指標の比較、有限流入の次元排除、両符号の整数核によるT反転、形式主イデアルの生成指標零と全軌道弧での消滅を確認。被約・同次元完備化は既確認Stacks入力に依存。",
+    "limits": "単独自己点検。全周囲成分、全同型・周期、0112/0123残余、安定補集合は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "HM equality and PBW proof in finite_window_semistability, quantum full finite-fiber cover, split inverse regularity and transporter. No new external source input."
+      "Complete public Bell tables, repeated-surface Walsh incidence, full tangent reconstruction, finite local dimension bound and good reduction. Previously checked Stacks completion inputs reused. No new as4 input."
     ],
-    "retained_not_reexecuted": "全2741結果と再現資産を保持。旧全母数再帰や全トーラス接計算を再実行していない。",
+    "retained_not_reexecuted": "全2742結果と再現資産を保持。重複反転曲面の三チャートと反転整数核だけを新たに検算し、旧Bell全分類を一括再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -63,9 +66,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_hm_closed_limit_weights.py",
+      "command": "python computations/verify_split_repeated_all_tangents.py",
       "result": "PASS",
-      "scope": "All96 symbolic pair-weight comparisons, three nonnegative cone coordinates and complete face conditions; both contraction weights equal1."
+      "scope": "Four unit six-minors, all200 Schur rows and256 variables in25 characters, full maximal unit minors on c^2!=1 and c=±1; all saturated integer-kernel ratios for the torus inversion."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -73,34 +76,33 @@
       "scope": "Paths, expanded labels, JSON references and bounded entry structure."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/hm-closed-limits-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/repeated-full-fibers-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed HM section and plan."
+      "scope": "Changed repeated-surface and torus-flow sections plus plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
-    "pages": {
-      "scoped_wrapper": 4,
-      "plan": 5
-    },
+    "status": "PASS_SCOPED",
+    "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
+    "scope_pages": 9,
+    "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "新定理、全支持表と全証明を含む範囲組版3、4頁を画像表示して確認。",
-    "limitations": "References outside scoped wrapper unresolved; expanded manuscript labels pass. Whole-manuscript build and all prior calculations not rerun. No independent all-proof audit. Generated assets untracked."
+    "visual_review": "New proof pages5,7,8,9 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2742,
-    "current_description": "全2741結果と証明・再現資産を保持し一件追加。"
+    "result_count": 2746,
+    "current_description": "全2742結果と証明・再現資産を保持し四件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target5e03103a1232 synchronized in hub0f35620b64db v1.245; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target50db40085b8e synchronized in huba055c80345a8 v1.246; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
