@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v172
+# 依存・一次文献・証明位置 — 2026-12-09 / v173
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1588,3 +1588,10 @@ Nは既存の正CN零補正表示を通常倍率でN(0,0)へ移せるため、�
 追加正負剛性表示は固定MODULI_TRIPLE_SIGNED_FINITEの最初の二行を外部入力する。verify_external_bell_monomial.pyにrelations=正側六行,target_relations=負側六行,symbols=[],unit_parameters=[],permutations=[id,(01),id,(01)]を渡す。両480核一次元、32支持、Smith非零対角1が10個・2が3個、19零行の全乗法恒等式を確認。diagonal_base=(1+I)/sqrt(2),tensor_scalar=I,diagonal_exponents=[[4,6,5,0],[6,4,3,0],[0,2,5,0],[2,0,3,0]]で明示全256式もPASS。両最高は辞書式最初の非零係数を1とする。良97のSchur190と既知C65の下界66から共通点の滑らかさと一意性を得る。非公開源表や最高係数は保存しない。旧Bellモードの回帰はFH1正h=iの補正零、bell_parameter=I、置換[id,id,(01),(01)]で全480・24支持・Smith1が10個と2が1個を再確認した。
 
 ここで通常同型の源成分・剛性表示をindexed成分へそのまま移していない。FH1正孤立の非零A²軌道は追加正剛性点で、零値も全AS直線の閉包としてC65に入る。負孤立型は既存Q2への全係数包含、正h=±1と負h=-1は既存C_h/Q1への全係数包含を用いる。DIRECT337/338の分岐は全点を尽くし、有限射影群の条件を加えていない。残る四終端はCYのCP、負型C5bal、二対二OC1反射、位数四Xと共役であり、次手は課題カードに一元化した。
+
+### OC1反射型の全負像と二対二符号終端
+固定DIRECT341_ONE_COMPLEMENT_TWO_PLANES（blob70deee6fc130500c9da8787fd37d4ea6ff13f7b2）を全文再確認。OC1/OC2の全係数Ore AS証明、通常合同と反射型の正規化を採用した。対称K=I、detW=-1は直交共役によりW=diag(1,-1)、L=[[l,m],[m,-l]],beta=m,(l,m)nonzero。源は穿孔アフィン二空間で既約。直接の次数付き成分数をindexed側へ移していない。
+
+(l,m)=(0,1)の六関係をOC2の四混合列像と二偶行から作り、全480最高交叉の一次元核をQ上で回収する。verify_external_opposite_symmetry.pyへrelations,tensor,nakayama_exponents=[0,0,2,2],cyclotomic_order=4,root_symbol=a,parameters=[],unit_polynomials=[],klein_cocycle=trueを渡す。Pは文字q→q XOR2の置換行列とし、slot_bases=[I,P,I,P]、opposite_diagonal=[1,-1,1,-1]を使う。全480所属・核次元1・全256巡回式と二反対位置式、総文字1、色階数2211、捻り後の隣接6,6・対向6でPASS。置換なしでは1122なので、本文では既存klein-bisymmetric-irreducible定理にそのまま適用できる2211規約へ移した。元の最高をprime97でverify_external_finite_window.py --ranks-onlyに渡すとSchur191・接上界65・対向下界14・軌道59。肯定的Cminus所属と下界65から滑らかさと一意成分を得る。点台有限性は使わない。
+
+全反射族と通常飽和閉包の全AS境界は、既約性と正則最高射の閉逆像で含める。L=0をOC1源に加えてASと主張してはいない。二対二符号の奇関係次元は交代ブロックから偶数、0と6は指数増大を生むので2か4。既存の二奇全域、両純非零の全分岐、片側純零の全域と合わせて全終端を還元し、到達点35/38となった。固定全AS・源の全分岐は採用入力で、全indexed成分被覆やCP/C5balの同定は残る。
