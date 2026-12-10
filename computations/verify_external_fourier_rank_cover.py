@@ -13,6 +13,13 @@ three blocks in order 1,{i,-i},-1 with dimensions70,120,66 and column counts
 `expected_ranks` then has length3, and --sector uses indices0,1,2.
 The middle block uses the rational action of rotation on the sigma^2=-1 space;
 it does not assume equal i and -i ranks at each complex parameter point.
+Optional `pencil_preserving_variable` names one parameter. Entries must be
+affine in it with independent denominators. A pivot must be constant in that
+variable and have either a constant row or a constant column. Only allowed
+units are inverted. No extra Bezout rows are searched in this mode. The exact
+rank identity with the remaining affine matrix holds on the entire allowed
+domain, even when the requested full rank is not yet certified. Optional
+--save-pencil exports that reduced matrix to an external temporary file.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -64,13 +71,16 @@ import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
 
-def certificate(data, save_bezout=None, sectors=None):
+def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
     rational_blocks = data.get('rational_character_blocks', False)
     number_of_blocks = 3 if rational_blocks else 4
     selected = set(range(number_of_blocks)) if sectors is None else set(sectors)
     assert selected and selected <= set(range(number_of_blocks))
     parameters = tuple(sp.Symbol(p) for p in data['parameters'])
     assert parameters and len(set(parameters)) == len(parameters)
+    pencil_name = data.get('pencil_preserving_variable')
+    pencil_index = None if pencil_name is None else data['parameters'].index(pencil_name)
+    assert save_pencil is None or pencil_index is not None
     ground = sp.QQ if rational_blocks else sp.QQ_I
     field = ground.frac_field(*parameters)
     ring = field.field.ring
@@ -415,6 +425,9 @@ def certificate(data, save_bezout=None, sectors=None):
         return unit_fraction(numerator,powers)
 
     def unit_elimination(rows):
+        if pencil_index is not None:
+            assert all(v.numer.degree(pencil_index) <= 1 and v.denom.degree(pencil_index) <= 0
+                       for row in rows.values() for v in row.values())
         rows = {i: {j: prepare_fraction(v) if localized_arithmetic else v
                     for j,v in row.items()} for i,row in rows.items() if row}
         active = set(rows)
@@ -422,12 +435,23 @@ def certificate(data, save_bezout=None, sectors=None):
         while active:
             columns = {j for i in active for j in rows[i]}
             counts = {j: sum(j in rows[i] for i in active) for j in columns}
+            if pencil_index is not None:
+                constant_rows = {i for i in active
+                                 if all(v.numer.degree(pencil_index) <= 0 for v in rows[i].values())}
+                constant_columns = {j for j in columns
+                                    if all(rows[i][j].numer.degree(pencil_index) <= 0
+                                           for i in active if j in rows[i])}
             choices = sorted(((len(rows[i])-1)*(counts[j]-1), len(v.numer)+len(v.denom), i, j)
-                             for i in active for j, v in rows[i].items())
+                             for i in active for j, v in rows[i].items()
+                             if pencil_index is None or
+                             (v.numer.degree(pencil_index) <= 0
+                              and (i in constant_rows or j in constant_columns)))
             # Scan in the same pivot order, stopping at the first certified unit.
             choice = next((item for item in choices
                            if localized_unit(rows[item[2]][item[3]])), None)
             if choice is None:
+                if pencil_index is not None:
+                    break
                 row = bounded_combination(rows, active)
                 if row is None:
                     break
@@ -450,6 +474,8 @@ def certificate(data, save_bezout=None, sectors=None):
                 for k, v in row.items():
                     old = rows[a].get(k, field.zero)
                     new = subtract_product(old,factor,v) if localized_arithmetic else old-factor*v
+                    if pencil_index is not None:
+                        assert new.numer.degree(pencil_index) <= 1 and new.denom.degree(pencil_index) <= 0
                     if new:
                         rows[a][k] = new
                     else:
@@ -490,6 +516,8 @@ def certificate(data, save_bezout=None, sectors=None):
                     divisor = divisor.gcd(value)
             assert polynomial_unit(divisor)
             matrix.append([v.exquo(divisor) for v in row])
+        if pencil_index is not None:
+            assert all(v.degree(pencil_index) <= 1 for row in matrix for v in row)
         return pivots, combinations, matrix
 
     prime, imag = data['prime'], data['sqrt_minus_one']
@@ -547,6 +575,8 @@ def certificate(data, save_bezout=None, sectors=None):
     expected = data['expected_ranks']
     assert len(expected) == number_of_blocks
     results = []
+    pencil_records = []
+    pencil_exports = []
     recorded_by_sector = {}
     characters = ([field.one, None, -field.one] if rational_blocks
                   else [field.one, parse('I'), -field.one, parse('-I')])
@@ -559,6 +589,13 @@ def certificate(data, save_bezout=None, sectors=None):
         character_label = '{i,-i}' if zeta is None else str(field.to_sympy(zeta))
         rows, dimension = fourier(zeta)
         pivots, combinations, matrix = unit_elimination(rows)
+        if pencil_index is not None:
+            pencil_records.append({'sector': sector, 'unit_pivots': pivots,
+                                   'rows': len(matrix), 'columns': len(matrix[0]) if matrix else 0,
+                                   'degree_bound': 1, 'target_residual_rank': max(expected[sector]-pivots, 0)})
+            if save_pencil:
+                pencil_exports.append(pencil_records[-1] | {
+                    'matrix': [[str(value.as_expr()) for value in row] for row in matrix]})
         assert replay_queue is None or not replay_queue
         recorded_by_sector[str(sector)] = recorded_combinations
         if save_bezout:
@@ -699,9 +736,16 @@ def certificate(data, save_bezout=None, sectors=None):
                    for sector, record in zip(sorted(selected), results))
     if save_bezout:
         Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
+    if save_pencil:
+        Path(save_pencil).write_text(json.dumps({
+            'parameters': data['parameters'], 'unit_polynomials': data['unit_polynomials'],
+            'pencil_variable': pencil_name, 'blocks': pencil_exports,
+            'identity': 'rank(original)=unit_pivots+rank(matrix) on the entire allowed domain',
+            'limits': 'Target residual ranks are required ranks, not certified ranks.'}, indent=2)+'\n')
     return {'field': 'Q' if rational_blocks else 'Q(i)', 'parameters': data['parameters'],
             'unit_polynomials': data['unit_polynomials'], 'character_certificates': results,
             'certified_sectors': sorted(selected),
+            'pencil_reduction': pencil_records,
             'four_vertex_cyclic_quotient_dimension_upper_bound': upper if len(selected) == number_of_blocks else None,
             'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
             'result': 'PASS' if complete else 'PARTIAL'}
@@ -711,6 +755,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True)
     parser.add_argument('--save-bezout', help='Write optional exact row-combination replay data outside the repository.')
+    parser.add_argument('--save-pencil', help='Write checked reduced pencils to an external temporary file.')
     parser.add_argument('--sector', action='append', type=int, choices=range(4),
                         help='Verify only this character, repeatable; partial runs assert no total quotient bound.')
     parser.add_argument('--flint', action='store_true',
@@ -719,4 +764,5 @@ if __name__ == '__main__':
     if args.flint:
         from exact_mpoly_backend import flint_polynomials
     with flint_polynomials() if args.flint else nullcontext():
-        print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout, args.sector), indent=2))
+        print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout,
+                                     args.sector, args.save_pencil), indent=2))

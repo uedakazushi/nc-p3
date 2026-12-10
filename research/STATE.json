@@ -2,7 +2,7 @@
   "schema_version": 4,
   "project_id": "nc-p3",
   "date": "2026-12-10",
-  "version": 1890,
+  "version": 1891,
   "organization_revision": 6,
   "canonical": "github:uedakazushi/nc-p3/main",
   "status": "classification_incomplete",
@@ -12,13 +12,13 @@
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域を三次元基礎上のアフィン直線から高々三点を除いた平坦族へ大域的に変換し、三指標行列を一次ペンシルにした。全AS点が特異となる基礎軌跡は真の閉集合で、その外の各直線の特異AS点は高々236点。基礎点(p,m,eta)=(2,1,1)では全AS直線が滑らかなWalsh点であることを厳密認証した。全FDC域の特異点の有無、全target被覆・全同型・全交叉・完全分類は未完。"
+    "note": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域の大域ペンシルを追加除外なしに35x62、90x160、50x80へ縮約し、残る階数を30/84/45とした。全特異ファイバー以外の特異AS点数上界は159、通常CYでは30。全AS直線の滑らかさは次数を制限したBezout恒等式と、三母数基礎上の121/337/181行の有限階数条件に同値となる。一本の全AS直線は認証済みだが、全基礎の判定・全target被覆・全同型・全交叉・完全分類は未完。"
   },
   "resume_point": {
     "mode": "active",
     "candidate_task_id": "GLOBAL-005",
     "candidate_work_card": "as4-component-complement",
-    "next_action": "FDC全域の残件は新しい大域座標(p,m,eta,xi)上での三小行列式イデアルJ1,J2,J3の単位判定。thm:fdc-global-as-pencil と公開verify_external_fdc_pencil.pyから、全AS域を失わない一次関係ペンシルを再構成する。基礎単元はs,t,h,k,p,eta,g,ell、直線上の削除因子はxi*P_plus*P_minus。旧四母数の巨大分数Gaussianは再開しない。三ブロックは61/114/61小行列式で、xi次数上界も同じ。次は一変数のSmith/Kronecker形またはBezout係数条件で全基礎の階数低下を決定し、現れる追加分母の零点も扱う。基礎(2,1,1)の全直線は既に認証済み。選択小行列の残余因子(64xi+25)(832xi-75)の二根も厳密に滑らかで、特異反例ではない。BASELINEに全再現設定を置く。全基礎の特異点不在は未証明で、特異点があっても追加AS成分とは限らない。非有限AS域と周期一非交叉成分も未解決。",
+    "next_action": "FDC全基礎の残件は縮約ペンシルN1,N2,N3の30/84/45階数判定。thm:fdc-global-as-pencil で全AS域を再構成し、verify_external_fourier_rank_cover.pyへpencil_preserving_variable=xiと--save-pencilを指定すると31/30/16単元pivot後の35x62、90x160、50x80行列を厳密出力できる。これは全階数認証ではない。cor:fdc-full-pencil-finite-base-test により、全小行列式fとF=xi*P_plus*P_minusについてF^D=sum(a*f),deg(a)<=3Dの可解性が必要十分。121/337/181行の係数行列の階数等式、または基礎上の根基包含へ進む。次の縮約候補は一次係数行列の単元行列操作で定数行・定数列を作るKronecker型の段階消去。元の低次数ペンシルから行い、分母払い後の巨大な式を反復展開しない。一般基礎のSmith形では追加分母の零点を別に扱う。基礎(2,1,1)の全AS直線は認証済みだが、全ファイバーの滑らかさは一般に開条件ではない。全基礎判定と追加AS成分の不存在は別義務。",
     "candidate_details": "research/results/tasks.json",
     "startup_reading": "python scripts/research_context.py status"
   },
@@ -27,7 +27,7 @@
     "tasks": "research/results/tasks.json",
     "documents": "research/results/documents.json",
     "classification": "research/classification_branches.json",
-    "result_count": 2774,
+    "result_count": 2777,
     "modules": [
       {
         "id": "foundations",
@@ -45,7 +45,7 @@
         "id": "coverage",
         "title": "被覆の構造と有限辺の補完",
         "path": "research/results/coverage.json",
-        "count": 930
+        "count": 933
       },
       {
         "id": "residual-geometry",

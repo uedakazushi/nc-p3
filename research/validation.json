@@ -1,27 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1890,
+  "mathematical_version": 1891,
   "organization_revision": 6,
-  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域を三次元基礎上のアフィン直線から高々三点を除いた平坦族へ大域的に変換し、三指標行列を一次ペンシルにした。全AS点が特異となる基礎軌跡は真の閉集合で、その外の各直線の特異AS点は高々236点。基礎点(p,m,eta)=(2,1,1)では全AS直線が滑らかなWalsh点であることを厳密認証した。全FDC域の特異点の有無、全target被覆・全同型・全交叉・完全分類は未完。",
+  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域の大域ペンシルを追加除外なしに35x62、90x160、50x80へ縮約し、残る階数を30/84/45とした。全特異ファイバー以外の特異AS点数上界は159、通常CYでは30。全AS直線の滑らかさは次数を制限したBezout恒等式と、三母数基礎上の121/337/181行の有限階数条件に同値となる。一本の全AS直線は認証済みだが、全基礎の判定・全target被覆・全同型・全交叉・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v190",
+  "source_baseline": "research/BASELINE.md v191",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:fdc-global-as-pencil",
-      "sections/terminal_image_reductions.tex:cor:fdc-entire-singular-pencil-base",
-      "sections/terminal_image_reductions.tex:prop:fdc-smooth-entire-pencil"
+      "sections/terminal_image_reductions.tex:prop:fdc-global-reduced-pencils",
+      "sections/terminal_image_reductions.tex:lem:univariate-localized-bounded-bezout",
+      "sections/terminal_image_reductions.tex:cor:fdc-full-pencil-finite-base-test"
     ],
-    "checked": "全AS域の座標環同型、全基礎点で削除一次式が零多項式にならないこと、既知全AS性からの次数別平坦性、関係ペンシルと小行列式次数、全特異ファイバーの閉条件、全一本の階数証明書を点検。",
-    "limits": "単独自己点検。全FDC基礎の特異点の有無、全target被覆・完全分類・独立監査・新規性は未完。"
+    "checked": "単元pivotの行または列が定数ならSchur補が一次性を保つこと、全許容点の階数恒等式、小行列式次数からの159/30上界、一変数gcdの重複度と係数次数3D、全基礎での有限階数条件・根基包含を点検。全零生成元・定数F・次数低下・削除点の重複を含む。",
+    "limits": "単独自己点検。全残余階数・全基礎の根基包含・全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Existing fixed FDC COMPLETE/FRE4 domain and relation/tensor reconstruction. No new external classification input.",
-      "Global coordinates eta=J/d,xi=sz-k and unipotent relation-basis change, checked over Q(p,m,eta,xi)."
+      "No new external input. Previously checked global FDC relation pencil and fixed all-domain AS theorem.",
+      "Pencil-preserving unit Schur operations, univariate principal ideals and bounded Bezout coefficients, coefficient-matrix ranks and Nullstellensatz over localized finite-type base."
     ],
-    "retained_not_reexecuted": "全2771結果と証明・再現資産を保持。変更箇所とその直接依存を検算し、既存全族・K3全計算は反復していない。",
+    "retained_not_reexecuted": "全2774結果と証明・再現資産を保持。今回変更した消去経路と直接依存を点検し、既存の全計算は反復していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -66,44 +66,39 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_fdc_pencil.py --input EXTERNAL.json --pencil-output EXTERNAL_PENCIL.json",
-      "result": "PASS",
-      "scope": "Inverse coordinate maps, AS divisor identities, all96 relation coefficients affine in xi with only allowed base denominators, rank projection determinant -2."
+      "command": "python computations/verify_external_fourier_rank_cover.py --flint --input EXTERNAL_PENCIL.json --save-pencil EXTERNAL_REDUCED.json",
+      "result": "PASS_REDUCTION_ONLY",
+      "scope": "pencil_preserving_variable=xi. Exact allowed-unit pivots31/30/16, residual matrices35x62,90x160,50x80, all entries affine. Overall rank-cover result is correctly PARTIAL, with target ranks30/84/45 still unproved."
     },
     {
-      "command": "python computations/verify_external_fourier_rank_cover.py --input EXTERNAL_LINE.json",
+      "command": "Existing exact FDC point through the unchanged ordinary Fourier mode",
       "result": "PASS",
-      "scope": "Base(2,1,1), entire AS line. Unit pivots43/79/35; module ranks18/35/26; verified module projections8/2/16 give61/114/61."
-    },
-    {
-      "command": "Exact full Fourier ranks and independent200-conormal tangent calculation at xi=-25/64,75/832",
-      "result": "PASS",
-      "scope": "Both are smooth AS points, not counterexamples: c=(9,3,5,3), tangent characters20/18/20/18, total76. Residual factors from a smaller selected cover were not actual singularities."
+      "scope": "Four ranks61/57/61/57 and quotient upper bound20."
     },
     {
       "command": "python computations/verify_exact_mpoly_backend.py",
       "result": "PASS",
-      "scope": "328 Q/ZZ comparisons, native integer exponents, rational-power reconstruction and method restoration. Corrected FLINT fmpz exponent decoding to Python int; the old representation could raise a runtime TypeError in later substitution. No completed mathematical certificate is shown false."
+      "scope": "328 comparisons, native exponent types, rational substitution and method restoration."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, counts, references and bounded entries."
+      "scope": "Paths, labels, result counts and bounded entries."
     },
     {
-      "command": "Scoped LuaLaTeX build of FDC pencil results and direct dependencies; research/plan_ja.tex",
+      "command": "Scoped LuaLaTeX of reduced-pencil and bounded-Bezout results, plus research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed mathematics only; full manuscript not rerun."
+      "scope": "Changed results and direct dependencies only."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 7,
+    "scope_pages": 9,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Changed scope pages4–7 and plan page4 viewed; Japanese text and formulas legible.",
+    "visual_review": "Changed scope pages6–9 and plan page4 viewed; long option string wrapped and corrected page7 rechecked.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -115,15 +110,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2774,
-    "current_description": "全2771結果と証明・再現資産を保持し三件追加。"
+    "result_count": 2777,
+    "current_description": "全2774結果と証明・再現資産を保持し三件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target4b0487c0738c synchronized in hub7bb55b35ee5f v1.264; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target51ee3dbbabab synchronized in hub6a2dc82cd781 v1.265; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
