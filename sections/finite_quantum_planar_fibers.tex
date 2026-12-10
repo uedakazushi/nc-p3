@@ -118,3 +118,53 @@ $F(t,1,0)$ の二次の先頭係数は非零定数で $G(t,1,0)$ の零点は $r
 次数7でさらに $c^3$ が加わり、次数8で変わらない。有限点の条件の下で
 これらの消失を順に読めば表になる。$-1$ 型はアフィン長8と全長20から直ちに従う。
 \end{proof}
+
+\begin{theorem}[三つの量子平面ファイバーの全像の所属]
+\label{thm:finite-quantum-planar-components}
+共通面値 $\zeta=-1$ の六次元正規形の全体は反転成分 $\mathcal B$ に属する。
+採用した固定as4の全graded像被覆の下で、$\zeta=i,-i$ の二つの六次元正規形の
+全体はWalsh成分 $\mathcal W$ に属する。
+後者は有限辺条件で除いた直線 $b=c=d=e=f=0$ も含む。
+特に四辺有限・量子閉極限・三次元接点なし、という枝の全点は $\mathcal B\cup\mathcal W$ に入る。
+各族の同型・周期は定理\ref{thm:finite-quantum-planar-fibers}のままであり、
+この所属は各特殊点での全通過成分の決定ではない。
+\end{theorem}
+\begin{proof}
+六座標 $(a,b,c,d,e,f)$ で次の二点を取る。
+\[
+       p_{-1}=(1,0,0,2,3,0),\qquad p_i=p_{-i}=(0,0,0,1,2,0).
+\]
+各点は有限辺条件を満たし、全次数AS性は既存の正規形定理による。
+同定理の一移動の倍率から全て最小周期1である。
+\path{computations/verify_finite_quantum_fiber_components.py}は公開Schur再帰から
+それぞれ $\mathbb Q,\mathbb Q(i)$ 上の全係数を再構成する。
+$-i$ 側は $i$ 側の共役を使う。両隣接階数6と全係数の一移動同型を厳密に確認する。
+素数97、$i\mapsto22$ で全200接方程式・256変分を検査した結果は
+\[
+\begin{array}{c|ccc}
+ &\rho\text{ の下界}&\dim T_pZ\text{ の上界}&\text{アフィン軌道次元の下界}\\\hline
+p_{-1}&8&75&61\\
+p_i,p_{-i}&15&76&61
+\end{array}
+\]
+である。係数の全分母はこの剰余写像で単元であり、両切断は剰余でも階数6なので、
+核の単元主元を持ち上げたSchur接写像により、この階数下界と接次元上界が標数零にも成立する。
+有限体上の検査から全次数AS性を導いてはいない。
+
+系\ref{cor:finite-component-dimension-bound}によって $p_{-1}$ の局所次元は75以上である。
+従ってその周囲局所環は正則な75次元で、通過成分は一つである。
+系\ref{cor:finite-as-minimal-component-unique}によりそれは $\mathcal B$ である。
+
+他方 $p_i,p_{-i}$ は周期1なので、系\ref{cor:all-graded-image-seventeen-cover}と
+定理\ref{thm:finite-seventeen-two-component-filter}から $\mathcal W\cup\mathcal B$ に属する。
+$\mathcal B$ 上の有限AS点は両対称で反対階数が8以下なので、表示の下界15は
+$\mathcal B$ への所属を排除する。よって両点は $\mathcal W$ に属する。
+そのアフィン次元は76であり、接次元上界と一致するので両点とも周囲正則で、通過成分は $\mathcal W$ 一つである。
+
+各正規形の全六次元アフィン空間からのテンソル射は、固定定数を分母とする多項式射である。
+全表示は有限辺の例外直線も含めて標準ASであり、その像の閉包は既約である。
+各閉包は上の周囲正則点を含むため、そこでの一意な成分に全体が含まれる。
+これで一般点だけでなく全母数での所属を得る。
+graded像の被覆を使うのは二つの具体的な周期1接点であり、
+通常graded成分数をindexed成分数へ移してはいない。
+\end{proof}

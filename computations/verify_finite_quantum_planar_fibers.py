@@ -31,7 +31,7 @@ def character(word):
     return tuple(word.count(i)-1 for i in K)
 
 
-def normalized_tensor(zeta):
+def normalized_tensor(zeta, parameters=PARAMS):
     crossing = {(1,2): zeta, (1,3): 1/zeta, (2,3): zeta}
     volume = {q: sp.LeviCivita(*q)*sp.prod(crossing.get((b,a),1)
               for i,a in enumerate(q) for b in q[i+1:] if a>b) for q in words(0)}
@@ -42,7 +42,8 @@ def normalized_tensor(zeta):
         left = sp.Matrix.hstack(*m.T.nullspace()).T
         right = sp.Matrix.hstack(*m.nullspace())
         pieces.append((shift,left,right,{0:m[P,P].inv()},{0:m}))
-    free = dict(zip(FREE,PARAMS))
+    assert len(parameters) == 6
+    free = dict(zip(FREE,parameters))
     if zeta == sp.I:
         for j,offset in zip((3,4),OFFSETS):
             free[FREE[j]] += offset

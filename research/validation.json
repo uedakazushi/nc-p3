@@ -1,25 +1,24 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1867,
+  "mathematical_version": 1868,
   "organization_revision": 6,
-  "scope": "T0123=Walshの同定を保持。単重み曲面の全許容母数で接次元76、唯一の例外(1/2,1)で77と証明し、全周囲成分は通常W一つ、例外でW/Bの二つと決定した。中央二重曲線は有限な全母数で接次元75・唯一成分B。従って閉極限も有限な全非安定窓はW/Bで被覆され、全通過成分もこの二つに限る。非有限な閉極限への流入、安定補集合、全indexed分類は残る。中央二重alpha=-1は非有限で接次元78、全成分未決。相異なる既知成分数は十七。",
+  "scope": "有限トーラス窓の全通過成分と、閉極限も有限な全非安定窓のW/B被覆を保持。量子閉極限・三次元接点なしの全三六次元族も、-1型はB、±i型はWへ含めた。後者は非有限境界直線も含み、固定as4全graded像被覆を二つの周期1接点で使う。全係数の周期1同型と97での全接階数を検算。残る三次元接点の枝、その他の非有限閉極限への流入、安定補集合、全indexed分類は未完。既知相異成分数は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_torus_slices.tex:thm:finite-torus-all-component-germs",
-      "sections/finite_torus_slices.tex:cor:finite-closed-limit-component-cover"
+      "sections/finite_quantum_planar_fibers.tex:thm:finite-quantum-planar-components"
     ],
-    "checked": "全母数の接階数と単元規約、重み反転、特殊点の直接検算、周囲局所次元との一致を確認。有限トーラス分類から全閉点の通過成分へ移り、G不変成分は軌道閉包を含むことにより有限閉極限を持つ全非安定窓を被覆。閉極限が非有限となる場合を明示的に分離。",
-    "limits": "単独自己点検。非有限閉極限への全流入、安定補集合、全indexed被覆、既存全依存の再監査、独立監査は未完。"
+    "checked": "三具体的周期1点の有限条件、全係数移動、剰余接計算の上下界、既知B/Wの識別、全パラメータ射の既約性を確認。±iは既存の固定as4像被覆への依存を明記。",
+    "limits": "単独自己点検。三次元接点の成分所属、残る非有限閉極限と安定補集合、既存全依存の独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public monomial/simple-weight and double-middle exact normal forms, existing PBW AS, finite torus profile classification, component W/B dimensions and exact crossing germ, finite-window semistability theorem. No new external source."
+      "Public six-coordinate Schur reconstruction and full quantum planar classification; finite dimension and unique minimum B component; adopted fixed as4 image cover via existing theorem. No new external coefficient table."
     ],
-    "retained_not_reexecuted": "全2734結果と再現資産を保持。全トーラス母数の周囲成分と有限閉極限を持つ非安定被覆を追加。",
+    "retained_not_reexecuted": "全2736結果と再現資産を保持。旧六母数再帰は既定引数を保って数値母数指定を追加した。旧全母数の正則性・有限性検算の再実行とはしない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -64,44 +63,44 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_finite_torus_all_tangents.py",
+      "command": "python computations/verify_finite_quantum_fiber_components.py",
       "result": "PASS",
-      "scope": "Full200 Schur rows and256 variables; Q(b,c) minors and all-coefficient unit reversal, Q(a) all-parameter minors, exceptional points over Q."
+      "scope": "Three exact Q/Q(i) reconstructions, exact adjacent ranks and full period-one identities. Unit-denominator modulo97 ranks for all200 Schur equations and256 variations."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, references, version/count consistency, bounded entry structure."
+      "scope": "Paths, expanded labels, JSON references and bounded entry structure."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/finite-torus-germs-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/finite-quantum-components-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Full new statements/proofs with torus slice and simple-weight component inputs."
+      "scope": "New theorem and its public all-family classification input."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "pages": {
-      "scoped_wrapper": 8,
+      "scoped_wrapper": 3,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "新しい全母数定理と全証明、流入系を含む範囲組版6–7頁を画像表示して確認。",
-    "limitations": "External references outside scoped wrapper unresolved; expanded manuscript labels pass. Whole-manuscript build, all previous computations and independent proof audit not rerun. Generated assets untracked."
+    "visual_review": "新定理と全証明・検算表を含む範囲組版3頁を画像表示して確認。",
+    "limitations": "References outside scoped wrapper unresolved; expanded manuscript labels pass. Whole-manuscript build and all prior calculations not rerun. No independent all-proof audit. Generated assets untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2736,
-    "current_description": "全2734結果と証明・再現資産を保持し二件追加。"
+    "result_count": 2737,
+    "current_description": "全2736結果と証明・再現資産を保持し一件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target82294fbeab7d synchronized in hub32db6f4405ac v1.241; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target93543de58aaa synchronized in hubb1b72b9bf69f v1.242; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
