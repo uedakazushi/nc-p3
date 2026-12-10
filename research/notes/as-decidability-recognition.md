@@ -1,36 +1,44 @@
-# 外部入力：共通数値類の切断認識と純平方窓の別証明
+# 外部入力：逐次正規切断による有限認識と純平方窓への適用
 
-2026-12-11 / v2
+2026-12-11 / v3
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
 ## 結論と適用範囲
 
-商の曲線が二次完全交叉で、実際の同型グラフが**被約既約成分ごとの埋込み次数を保存する**なら、商の全次数 Koszul 性を曲線型ごとに証明し直す必要はない。as-decidability の `uec-koszul-section-algebra` は非被約曲線を含む共通数値類の任意束列を扱い、`rec-balance-square-test` はその次数保存を被約グラフ上の有限な層計算に置き換える。二正規切断の有限 incidence `gic-effective-incidence` は、この入力を任意の二次完全交叉について使う。
+四周期の二次候補について、有限14641型 Frobenius 双対、第一の二次族の幅1正規性、第一の商における第二の二次族の幅1正規性、および独立に認証した最終商の Koszul 性と Hilbert 級数があれば、`snr-sequential-recognition` により全次数の左右正則性と四次元の左右 AS 正則性が従う。**共通対合の準備、正規化自己同型の事前入力、第二の元のambient正規性は不要**である。
 
-具体的な既存適用は、nc-p3 の**非量子・対向階数8の等係数純平方窓**である。第二の二次族を位置ごとに符号変更すれば二つの正規化作用が共通化し、既存の14641型 Frobenius 双対と楕円グラフから、二正規列の全次数正則性と左右 AS 正則性へ進める。以下にこの別証明を保持する。
+商の曲線が二次完全交叉で、実際の同型グラフが被約既約成分ごとの埋込み次数を保存するなら、商の全次数 Koszul 性を曲線型ごとに証明し直す必要もない。`uec-koszul-section-algebra` は非被約曲線を含む共通数値類の任意束列を扱う。さらに**非被約な二次完全交叉では成分次数保存は自動**である。被約枝では `rec-balance-square-test` の有限な層計算を使え、三成分を巡回する例は速いminor条件19/20と exact graph を満たしても非Koszulとなる。
 
-純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。今回の還元は**一般の商認証と既存領域の証明義務を削減する**ものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。共通数値類の仮定を外すと exact graph でも非Koszulとなる具体例があるため、この仮定は明示して使う。
+具体的な既存適用は、nc-p3 の非量子・対向階数8の等係数純平方窓である。二つの正規化作用を共通化せず、既存の14641型 Frobenius 双対と楕円グラフから認証できる。既存の位置別符号変更による共通対合の表示も、有効な補助証明書として保持する。
+
+純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。本ノートは一般の商認証と既存領域の証明義務を削減するものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。
 
 ## 出典と確認状態
 
 ### as-decidability 側
 
-以下は [as-decidability の固定 commit][as25] における相対 path と定理ラベルである。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
+以下は [as-decidability の固定 commit][as26] における相対 path と定理ラベルである。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
 | 正本の path | ラベル | 用いる内容 |
 |---|---|---|
-| `papers/sections/elliptic-normal-recognition.tex` | `enr-automatic-low-injections`、`enr-two-normal-criterion` | 14641型二次 Frobenius 双対、共通対合で正規化される二次二族、独立に認証された Koszul 商と行 Hilbert 級数から、正規正則列と四次元 AS 性を得る。低次数乗法単射性の別入力は不要。 |
+| `papers/sections/sequential-normal-recognition.tex` | `snr-sequential-recognition`、`snr-normal-depth-two`、`snr-jordan-example`、`snr-general-regularity-depth` | 幅1逐次正規性からの四次元認識、Rees変環による左右深さ、商で初めて正規になるJordan例。一般次元では全正則性・標準 Hilbert 級数・深さまでを結論する。 |
+| `papers/sections/elliptic-normal-recognition.tex` | `enr-automatic-low-injections`、`enr-two-normal-criterion` | 共通対合を持つ有効な特例。保持する純平方の符号変換もこの特例に接続する。 |
 | `papers/sections/uniform-elliptic-certificates.tex` | `uec-koszul-section-algebra`、`uec-evaluation-recursion` | 種数一 Gorenstein 曲線上の共通数値類の任意束列。非被約も含み、二次・左右 Koszul 性と全最小線型分解を与える。 |
 | `papers/sections/reduced-elliptic-certificates.tex` | `rec-koszul-section-algebra`、`rec-balance-square-test`、`rec-support-incidence` | 被約の場合の評価核 filtration による別証明と、全二次完全交叉での成分次数保存の有限判定。 |
 | `papers/sections/geometric-incidence.tex` | `gic-effective-incidence`、`gic-effective-coverage`、`gic-unbalanced-exact-graph` | 有限群・コサイクルの有限リスト、任意の二次完全交叉、全同型グラフと次数保存を持つ証拠空間、その有効可構成像。次数保存を外した非Koszul反例も記す。 |
+| `papers/sections/unbalanced-graph-obstructions.tex` | `ugo-nonreduced-automatic-balance`、`ugo-exact-fast-graph`、`ugo-non-koszul-cycle`、`ugo-first-obstruction` | 非被約枝での成分次数保存の自動性。被約三成分の exact graph・速い19/20条件を通過する明示的な非Koszul障害。 |
+| `papers/sections/fourfold-normal-lifts.tex` | `fnl-shift-two-locus`、`fnl-pencil-preserving-obstruction` | 四重直線商の二周期 locus と、pencilのイデアルを保つ二頂点移動作用に対する必要条件。逐次正規列一般の必要条件とはしない。 |
 | `code/verify_balanced_curve_certificates.py` | 具体模型の厳密再現コード | 非被約入力のグラフ、非定常係数の二次重なり、次数を交換する exact graph と二次双対の有限次数計算。一般切断定理や一般消去算法の実装とは区別する。 |
+| `code/verify_sequential_normal_recognition.py`、`code/verify_unbalanced_cycle_obstructions.py`、`code/verify_fourfold_normal_lifts.py` | 各具体例の厳密再現コード | Jordan例の普遍恒等式・全対合と有理数上の混合核、三成分例の全minorと最初のKoszul障害、四重直線商の周期条件。定理の全次数の証明と有限計算を区別する。 |
 
 外部入力は D. Hernández Ruipérez, A. C. López Martín, D. Sánchez Gómez, C. Tejero Prieto, *Moduli Spaces of Semistable Sheaves on Singular Genus One Curves*, IMRN 2009, no. 23, 4428–4462, [arXiv:0806.2034v2](https://arxiv.org/abs/0806.2034v2), [DOI:10.1093/imrn/rnp094](https://doi.org/10.1093/imrn/rnp094)（HRLST09）の Proposition 1.13 と Theorem 1.20 である。対角イデアルによる Fourier–Mukai 変換の WIT 条件と Simpson 半安定性保存を用いる。任意束列の切断代数の Koszul 性はこの既知定理から導く系であり、HRLST09 自体の定理文とは区別する。一次資料の適用仮定の確認先は as-decidability の `research/LITERATURE.md` と上記一般切断節であり、この系および具体反例の新規性は未確認である。
 
+逐次認識の左右深さには、K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rings*, J. Pure Appl. Algebra 140 (1999), 1–21, [原著PDF](https://sites.math.washington.edu/~smith/Research/ASZ2.pdf), Lemmas 1.1–1.2 のRees変環原理を用いる。出典の `snr-normal-depth-two` は必要な片側捩りを明記し、Noether性を使わない形で直接証明している。
+
 ### nc-p3 側
 
-確認対象の main は `30fb6a09fdd2931a20f8bc82616e7df86d001efb`（数学版1902）。AGENTS、研究方針、現行 STATE の入口を確認した。下記ファイルは既存の論理点検時の版と blob が同じであることを照合した。環状・加法境界の評価核 filtration は該当する証明を読み直した。
+確認対象の main は `43483430936400bcf679771cfa0cb490bb8bce1e`（数学版1904）。AGENTS、研究方針、`scripts/research_context.py status` を確認した。下記ファイルは既存の論理点検時の固定版と内容が同一であることを照合した。分類主担当はFDCの残る開層を継続中であり、そのSTATE・課題・計算には介入していない。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
@@ -42,6 +50,28 @@
 | [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
 
 確認済みの数学的入力は、定理本文・直接証明の該当箇所と一般認識への仮定対応である。保持する純平方の符号変換、共通数値類から評価核の帰納が閉じること、次数保存の平方判定、下記反例の支持部分空間による論証を点検した。nc-p3 の全係数計算・全依存証明の再監査や形式証明は行っていない。
+
+## 幅1の逐次正規性だけを入力にする
+
+二次族 q₀,q₁ と B=A/(q₀)、C=B/(q̄₁) を取り、四周期foldの次数一部分について
+
+$$
+q_0A_1=A_1q_0,\qquad \bar q_1B_1=B_1\bar q_1
+$$
+
+を課す。始点ごとの二つの乗法行列と連結行列の階数を比較すれば、この入力は有限に検査できる。第二式は第一の商で計算する。正規化自己同型の行列、共通性、有限位数を先に構成する必要はない。
+
+有限146410型 Frobenius 双対と、独立に認証した C の Koszul 性および H_C(t)=(1+t)²/(1−t)² を合わせると、`snr-sequential-recognition` が適用できる。低次数単射性は、A₄≥35 と C₄=16、および混合核 (uᵢ,−q₀,ᵢ₊₂) の比較で自動的に従う。uᵢ の非零性を事前には仮定せず、核の第二成分が非零であることを使う。有限正規化補題をその後に適用して自己同型を構成し、最後の商から逆向きに全正則性を得る。左右の深さ二はReesの補題から従い、有限Frobenius条件と全 Hilbert 級数がKoszul性と左右AS性を与える。
+
+この条件が実際に許容データを拡げる例は、Jordan平面と k[z,w] の積
+
+$$
+A_\lambda=k\langle x,y,z,w\rangle/(yx-xy-\lambda x^2,\ [z,x],[z,y],[w,x],[w,y],[w,z])
+$$
+
+における q₀=x²、q₁=y² である。q₀ の正規化は σ₀(y)=y+2λx、他の三生成元は固定で、λ≠0 では無限位数である。B=k[x,y,z,w]/(x²) では q̄₁ が中心となり、C=k[x,y,z,w]/(x²,y²) は四重直線の認証済みKoszul商である。指定pencil αx²+βy² では λβ≠0 の元はambientで正規でなく、σ₀(y²)=y²+4λxy+6λ²x² はpencilの外に出る。したがって第二の元のambient正規性もpencil保存も不要である。別のpencilを選ぶ旧証明書を排除したわけではなく、旧認証像全体の真包含を示す例とはしない。
+
+四次元では最初の正則二次族から A≅A(2) が従うため、最小周期4の対象はこの認識経路では覆えない。一般次元の `snr-general-regularity-depth` は、d≥3、1≤c≤d、二次双対の次数0〜4の二項係数次元、c個の逐次二次族と最終Koszul商 H_C=(1−t²)^c/(1−t)^d から、全段の正則性、H_Bʲ=(1−t²)^j/(1−t)^d、左右深さ≥cを与える。**一般dのKoszul性・AS性は同命題の結論ではない。**
 
 ## 共通数値類の一般切断定理が担う証明義務
 
@@ -69,11 +99,15 @@ $$
 
 を与える。評価核 Mₙ の階数と Euler 標数は (2n+1,−4n)。次の評価束 Mₙ⊗Lᵢ₊ₙ は H に関して Simpson 半安定で、傾き (n+1)/(2n+1)>1/2 を持つ。HRLST09 の閾値 1/4 を超えるため評価は全射、H¹ は零で、次の核も半安定になる。正長 tail を掛けた核の H¹ 消滅を全 n で得て、実際の加群の最小線型分解を接続する。有限次数の Hilbert 数だけを全次数へ外挿する証明ではない。
 
-任意の (2,2) 完全交叉 E⊂P³ は、被約性によらず随伴公式と構造層の Koszul 列から上の曲線条件を満たし、H=O_E(1) の次数は四である。従って、商の曲線型を node、cusp、tacnode、複数成分、ribbon、さらに他の非被約型へ分けて、それぞれに全 syzygy の消滅を証明する義務は、この一般定理へ置き換えられる。曲線・グラフの実際の定義式と成分次数保存は依然として必要である。
+任意の (2,2) 完全交叉 E⊂P³ は、被約性によらず随伴公式と構造層の Koszul 列から上の曲線条件を満たし、H=O_E(1) の次数は四である。従って、商の曲線型を node、cusp、tacnode、複数成分、ribbon、さらに他の非被約型へ分けて、それぞれに全 syzygy の消滅を証明する義務は、この一般定理へ置き換えられる。曲線・グラフの実際の定義式は依然として必要である。成分次数保存は非被約枝では次の補題により自動で、被約枝では別に認証する。
 
-## 成分次数保存を有限に検査する
+## 成分次数保存：非被約での自動性と被約での有限検査
 
-八双線型関係の零スキームが τ:E→E′ の同型グラフ Γ であることを、**元の非被約スキームについて**認証する。その上で F=Γ_red、B=O(−2,2)|_F と置くと、`rec-balance-square-test` は
+`ugo-nonreduced-automatic-balance` によれば、純一次元の非被約 Cohen–Macaulay 曲線上では、次数四の任意の二つの豊富な直線束は全被約既約成分で同じ次数を持つ。generic multiplicity を m_Z、制限次数を d_Z とすると、豊富性から d_Z は正整数で、∑m_Zd_Z=4 である。非被約性と Cohen–Macaulay 性から少なくとも一つの m_Z≥2 があり、可能な重複度列 (2)、(4)、(2,1)、(3,1)、(2,2)、(2,1,1) のそれぞれについて正整数解の次数列は一意である。
+
+従って、**非被約二次完全交叉の同型グラフについては成分次数保存の層計算を省ける**。これはグラフのスキーム論的な認証まで省けるという意味ではない。被約曲線への一般化は成り立たず、下記の三成分例が障害となる。
+
+八双線型関係の零スキームが τ:E→E′ の同型グラフ Γ であることを、被約化に置き換えず元のスキームについて認証する。その上で F=Γ_red、B=O(−2,2)|_F と置くと、`rec-balance-square-test` は
 
 $$
 \deg(\tau^*\mathcal O_{E'}(1)|_Z)
@@ -91,11 +125,33 @@ $$
 
 非被約の場合の総次数は generic multiplicity m_Z による重み付き次数である。K=O(−1,1)|_Γ について ∑m_Z deg(K|_Z)=0 となるのは、両超平面束の次数がともに四だからであり、K|_F の重みなし総次数零は仮定しない。
 
-この検査には被約台を表す有限 incidence を使える。非被約な四次完全交叉の被約台は次数三以下で、相異なる直線と滑らかな二次曲線の有限型の候補で尽くされる。候補 F の根基イデアルを成分のイデアルの交叉で作り、四標準 affine chart で I_E⊂I_F と I_F⁴⊂I_E を課すと、F=E_red を正確に認識できる。指数四は generic Artin length≤4 と O_E の純性から従う。被約枝は Jacobian の特異部分が射影次元零以下である条件で認識する。有限層上のコホモロジーと評価写像を計算して補助変数を消去するため、成分を全 fiber であらかじめ標識する必要はない。
+この一般的な検査には被約台を表す有限 incidence を使える。非被約枝では上の自動性で省略できるが、既存の被約台の認証法自体も有効である。非被約な四次完全交叉の被約台は次数三以下で、相異なる直線と滑らかな二次曲線の有限型の候補で尽くされる。候補 F の根基イデアルを成分のイデアルの交叉で作り、四標準 affine chart で I_E⊂I_F と I_F⁴⊂I_E を課すと、F=E_red を正確に認識できる。指数四は generic Artin length≤4 と O_E の純性から従う。被約枝は Jacobian の特異部分が射影次元零以下である条件で認識する。有限層上のコホモロジーと評価写像を計算して補助変数を消去するため、成分を全 fiber であらかじめ標識する必要はない。
 
 被約化はこの次数検査に限って用いる。グラフの認識を被約台上だけで済ませることや、全族を一度だけ被約化して各 fiber の被約化と同一視することは認証にならない。被約台の候補の交叉イデアルも、各 fiber で正しくなる comprehensive Gröbner 分割を用いる。
 
-## exact graph だけでは足りない具体反例
+## 速いminor条件を含む exact graph だけでは足りない
+
+### 三成分を巡回する例：19/20条件を通過する
+
+三本の P¹ を環状に貼った曲線 C 上で、多重次数 (2,1,1) の束 L を取り、三成分を巡回する自己同型 τ に沿って Lᵢ=(τⁱ)*L とする。`ugo-cycle-section-ring` の基底 (a,b,c,x) では、二積の核は
+
+```text
+ax, cc−ab, ca−bx, cx−bb, xc−aa, xa−bc, xb, xx
+```
+
+であり、埋込み像は E=V(ab−x²,cx)⊂P³、すなわち二次曲線と二直線からなる三角形である。`ugo-exact-fast-graph` は、八関係の全双線型零スキームがτの同型グラフであり、**両射影で三次minorの線型包が20次元、四次minorの線型包がCIイデアルの四次部分の19次元**であることを証明する。したがって速いminor条件の追加も次数保存の代わりにならない。
+
+切断環 S は次数一で生成され、dim Sₙ=4n (n>0) を持つが、`ugo-non-koszul-cycle` は右Koszul複体の H₃,₅ に明示的な非零類を与える。二次核から作る K₃ の元を
+
+```text
+κ=abc−axa−bxb+cab−ccc,  u=axx,  v=bxx−cax
+```
+
+とすれば、κ⊗ab+u⊗cb+v⊗ac がcycleとなる。abcのテンソル係数と、S₂のab,ccに値1を取る汎函数の積は、このcycleに値1を取り、全境界を消す。従って非Koszul性は有限次元表の推測ではなく、非境界cycleで証明されている。
+
+有理数上の独立な全関係挿入計算では、二次提示 T と S は次数五以下で一致し、Tの次数0〜5は (1,4,8,12,16,20)、双対は (1,4,8,12,16,21) となる。右Koszul複体は内部次数四以下で完全で、最初の障害は H₃,₅≅k である（`ugo-first-obstruction`）。T→S の全次数での同型は仮定していない。貼合せと成分内スケールを変える全非零パラメータの拡張は `ugo-universal-scaled-cycle` に置く。
+
+### 二成分を交換する例：四次minorの階数18
 
 二本の P¹ のそれぞれの零点と無限遠点を貼り合わせた曲線 E 上で、節点の貼合せ係数を一とし、多重次数 (1,3) の L と (3,1) の M を交互に並べる。両完全線型系の像は
 
@@ -113,7 +169,26 @@ as-decidability 側の有理数上の厳密計算では、二次提示の次数0
 
 この例は「総次数四と exact graph があれば商は Koszul」という一般化を反証する。**次数保存しない全ての束列が非Koszulであるとは主張しない。** また、別途の正則性の入力なしに、この商から ambient の非AS性を推論しない。反例の正本と全データは `gic-unbalanced-exact-graph` と上記再現コードに置く。
 
-## 具体的適用：純平方の二つの正規化作用を共通化する
+## 四重直線商の周期障害を使える範囲
+
+四重直線商の標準八関係で、zwの交換に係数δᵢxyが現れる四周期表示を S(δ) とする。`fnl-shift-two-locus` は
+
+$$
+S(\delta)\simeq S(\delta)(2)
+\quad\Longleftrightarrow\quad
+\delta\in P_+\cup P_-,
+$$
+
+$$
+P_+=V(\delta_2-\delta_0,\delta_3-\delta_1),\qquad
+P_-=V(\delta_2+\delta_0,\delta_3+\delta_1)
+$$
+
+を与える。したがって、ambientの二頂点移動自己同型がpencilのイデアル (q₀,q₁) を保ち、商に降りる場合には、この二平面への所属が必要である（`fnl-pencil-preserving-obstruction`）。共通対合付きの既存認識はこの仮定を満たす。
+
+**幅1逐次正規性だけでは、σ₀が第二の元のイデアルを保つとは限らない。** Jordan例でも指定pencilは保存されない。従って P₊∪P₋ の外側を任意の逐次正規持上げの不存在へ読み替えたり、同条件を `snr-sequential-recognition` の追加必要条件としたりしてはならない。二平面上でも、商の周期同型のambientへの持上げと有限Frobenius条件は別に必要である。
+
+## 具体的適用：純平方窓へそのまま適用する
 
 標数零の代数閉体上で、既存 `surface-all-degree` の非量子・対向階数8領域 U を取る。すなわち同節の母数チャートにおける
 `h ≠ 0, p ≠ q, h^4 ≠ 1, h^4 ≠ x^4`
@@ -128,7 +203,9 @@ as-decidability 側の有理数上の厳密計算では、二次提示の次数0
    を与える。両元は可換で、二つの符号自己同型は両 Q に自明に作用する。
 3. `exception-quotient` のグラフ部分と `surface-all-degree` の前半は、商 C=A/(Q₀,Q₁) の八関係が、指定の滑らかな楕円四次曲線上の自己同型グラフで消えることを与える。例外代表では小行列式・階数3の計算、全 U への延長では滑らかな固有曲線の良い還元を使用している。この幾何入力自体は省略しない。
 
-一般認識の共通自己同型条件は、次数付き表示で二つの符号を同一視するだけでは満たされない。四周期に折り畳んだ indexed 表示を使い、X_{j,i} を位置 i から i+1 の j 番目の矢として
+`snr-sequential-recognition` へは、q₀,ᵢ=Q₀、q₁,ᵢ=Q₁ として直接入力できる。Q₀の正規性は既知であり、Q₁はambientで正規なので第一の商でも幅1正規性を持つ。二つの符号作用を共通化する必要はない。
+
+以下の位置別符号変更は、旧共通対合の認識にも接続する任意の補助表示として保持する。次数付き表示で二つの符号を単に同一視するだけでは共通自己同型にならないため、四周期に折り畳んだ indexed 表示を使う。X_{j,i} を位置 i から i+1 の j 番目の矢として
 
 - q₀,ᵢ = Q₀、
 - q₁,ᵢ = (−1)^i Q₁、
@@ -161,18 +238,19 @@ H_C(t) = (1+t)^2 / (1−t)^2.
 
 滑らかな曲線上の次数4束 L,M と点 P に対し、U=H⁰(L(−P))、V=H⁰(M(−P)) と置く。積 UV は H⁰(LM(−2P)) 全体を張る。実際、L≠M なら次数3の L(−P) の基点自由鉛筆と非自明な次数零束の H¹ 消滅による。L=M なら次数3束の平面三次埋込みに二次関係がないことによる。従ってこの積の像は6次元である。八双線型式の零スキームの P での接ベクトルは、積の双対から来るテンソルで UV を消すものを、点評価の直線で割った空間となる。その次元は 8−6−1=1 である。零スキームは滑らかなグラフを含み、全幾何点がその上にあるので、全ての閉点で1次元正則局所環を持ち、グラフとのスキーム論的一致が従う。これは今回の仮定対応で補った論理点検であり、元の A の AS 性や nc-p3 の新たな計算を用いない。
 
-以上により `enr-automatic-low-injections` が適用でき、q₀,q₁ の左右正規正則性と A の標準14641型 Koszul・左右 AS 正則性が従う。ここではコサイクル捩りを使わず、`gic-effective-incidence` の群リストには自明群だけで足りる。
+以上により `snr-sequential-recognition` が適用でき、q₀と第一の商のq̄₁の左右正規正則性、および A の標準14641型 Koszul・左右 AS 正則性が従う。位置別符号変更を用いれば `enr-automatic-low-injections` の特例にも接続する。ここではコサイクル捩りを使わず、`gic-effective-incidence` の群リストには自明群だけで足りる。
 
 ## 減る証明義務と残る入力
 
 この経路で新たに仮定・計算する必要がなくなるのは、次の項目である。
 
 - Q₀ と Q₁ mod Q₀ の出力次数6までの左右乗法単射性。
+- 二つの正規化自己同型の共通化、対合性、pencil保存のための位置別符号変更。この純平方例の既存変換は有効だが、認識の準備条件ではない。
 - A と途中商の次数4・5・6の Hilbert 数を、正規性の全次数化のための追加入力として別々に確認すること。
 - この対象の認証に限れば、二段のコサイクル中心化、双対中心元、零化加群の Hilbert 級数比較による既存 `exception-all-degree` の後半の議論。
 - 下記 Serre 判定のために、全反復を一つずつ計算すること。
 
-必要なまま残るのは、有限 Frobenius 双対、次数3での正規化恒等式、八関係の実際のグラフへの消滅と曲線・グラフのスキーム論的認証である。この純平方領域の商曲線は滑らかで一成分なので、一般定理の成分次数保存は総次数四から自動的に満たされる。特に、点集合としての曲線一致だけでは証明書にならない。例外代表の幾何計算と、一般母数域でグラフが延長するという既存証明は依然として入力である。
+必要なまま残るのは、有限 Frobenius 双対、各段の幅1正規性を表す出力次数3の乗法像の一致、八関係の実際のグラフへの消滅と曲線・グラフのスキーム論的認証である。この純平方領域の商曲線は滑らかで一成分なので、一般定理の成分次数保存は総次数四から自動的に満たされる。特に、点集合としての曲線一致だけでは証明書にならない。例外代表の幾何計算と、一般母数域でグラフが延長するという既存証明は依然として入力である。
 
 既存の次数6までの計算は他の結果、中心の確認、有限体からの持上げなどにも使われる。ここで認識の追加入力から外れたことを理由に、計算資産や他の依存を削除しない。
 
@@ -202,23 +280,23 @@ nc-p3 の `prop:elliptic-pencil-polygons` は、環状有理曲線上で共通�
 
 `gic-effective-incidence` は四周期の14641型 Frobenius 候補上で、次の有限データを同時に記録する。
 
-1. 独立な二次二族、共通対合による次数三の正規化恒等式、対合による二族の不変性。
+1. 二次二族と、ambientおよび第一の商における幅1の逐次正規性。正規化行列は補助証明変数として保持してもよいが、共通対合やpencil保存を課す必要はない。
 2. 指定した有限リスト内の有限群次数付けと実際のコサイクル捩り。自明群を含めてよい。
 3. 各位置の任意の二次完全交叉と、八関係による全八方向のスキーム論的同型グラフ。
-4. 各グラフについて上記の成分次数保存の有限条件。
+4. 被約枝の各グラフについて上記の成分次数保存の有限条件。非被約枝では保存は自動である。
 
-この入力から商の二次・左右 Koszul 性と行 Hilbert 級数が得られ、`enr-automatic-low-injections` によって二正規族の左右正則性と ambient の標準 AS 性へ進む。商曲線の型ごとの全次数証明、A と途中商の低次数単射性の追加検算は、この認証経路では独立の義務でなくなる。有限 Frobenius 性、二正規族・共通対合の存在、実際のグラフ、次数保存は残る。
+この入力から商の二次・左右 Koszul 性と行 Hilbert 級数が得られ、`snr-sequential-recognition` によって逐次二族の左右正則性と ambient の標準 AS 性へ進む。商曲線の型ごとの全次数証明、A と途中商の低次数単射性の追加検算は、この認証経路では独立の義務でなくなる。有限 Frobenius 性、幅1逐次正規二族の存在、実際のグラフ、被約枝での次数保存は残る。
 
 像を C_geom とすれば、C_geom は有効可構成で C_geom⊂K_AS である。nc-p3 の有限 Frobenius atlas に基底変更を含めて引き戻し、`thm:constructible-cover-finite-certificate` と `prop:bar-minor-cover-certificate` の被覆候補 D に加えられる。具体的な候補族 Y について Y⊂C_geom かどうかは、指定証明書の存在という意味で有限消去に帰着する。
 
-残るのは、新しい Y または全成分の一般点でその入力を構成することと、認証域の外側の AS 性・排除である。全成分での二正規族の存在、有限群リストの十分性、最小周期四の全対象被覆、C_geom の補集合の非AS性は結論しない。一般消去算法全体や新しい nc-p3 母数族への消去を実装・実行したともしていない。
+残るのは、新しい Y または全成分の一般点でその入力を構成することと、認証域の外側の AS 性・排除である。全成分での逐次正規二族の存在、有限群リストの十分性、最小周期四の全対象被覆、C_geom の補集合の非AS性は結論しない。一般消去算法全体や新しい nc-p3 母数族への消去を実装・実行したともしていない。
 
 ## 検証状態と利用方法
 
-数学的な確認は、一般定理への仮定対応、保持する符号恒等式、次数保存判定の証明、反例の支持部分空間による非Koszul論証の読解である。HRLST09 の原典確認と as-decidability の具体模型の有理数上の計算は、同 repo の `research/LITERATURE.md`、`research/VALIDATION.md`、再現コードに分けて記録する。nc-p3 側では新しい係数計算、全依存監査、形式証明、TeX 本文の変更や再組版はしていない。新規性は未確認である。
+数学的な確認は、逐次認識への仮定対応、保持する符号恒等式、非被約枝の成分次数の一意性、次数保存の平方判定、三成分例の非境界cycle、四重直線商の周期障害がpencil保存を要することの読解である。共通数値類の一般切断定理、純平方窓の既存適用、二成分例の支持部分空間による非Koszul論証も保持する。HRLST09 とRees補題の原典確認、as-decidability の具体模型の厳密計算は、同 repo の `research/LITERATURE.md`、`research/VALIDATION.md`、再現コードに分けて記録する。nc-p3 側では新しい係数計算、全依存監査、形式証明、TeX 本文の変更や再組版はしていない。新規性は未確認である。
 
 本ノートの構成検査として `python3 scripts/check_project.py`、`python3 scripts/check_research_structure.py`、`git diff --check` はPASS。これは入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
 
 本ノートと認識モジュールの閲覧リンクだけを更新し、現行 STATE、課題カード、主担当の残余階数計算、TeX 本文、計算コードには介入しない。分類主担当は通常の再開時に必要な範囲で採用でき、外部入力の受領待ち・承認待ちを設ける必要はない。
 
-[as25]: https://github.com/uedakazushi/as-decidability/tree/aa7043117bb239e1bd00b6a823496591e6e9b600
+[as26]: https://github.com/uedakazushi/as-decidability/tree/78b81a6b1f143b3f04ea11835c0575529bebe738
