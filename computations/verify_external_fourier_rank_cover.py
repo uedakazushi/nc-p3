@@ -7,6 +7,12 @@ Input JSON: six length-16 `relations` over Q(i)(parameters), `parameters`,
 four `expected_ranks` in character order 1,i,-1,-i, `prime`,
 `sqrt_minus_one`, and `samples` (parameter values and optional shuffle seed).
 Only the explicitly inverted polynomials may occur in denominators.
+Optional `rational_character_blocks` requires rational coefficients and uses
+three blocks in order 1,{i,-i},-1 with dimensions70,120,66 and column counts
+96,192,96. Their ranks sum to the full relation-span rank after any base change.
+`expected_ranks` then has length3, and --sector uses indices0,1,2.
+The middle block uses the rational action of rotation on the sigma^2=-1 space;
+it does not assume equal i and -i ranks at each complex parameter point.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -35,14 +41,19 @@ no sampling is used for that residual certificate.
 Optional `factor_unit_polynomials` factors the allowed units once, verifies
 all factor-product identities, and uses exact divisions to strip their factors.
 This avoids repeated multivariate gcds without enlarging the allowed domain.
+Optional `localized_unit_arithmetic` requires rational_character_blocks and
+factor_unit_polynomials. Gaussian arithmetic then tracks only the allowed
+irreducible denominator factors and restores the canonical primitive rational
+fraction after each step. No general multivariate gcd is needed in these steps.
 Optional `unit_elimination_only` stops after the uniformly valid row steps.
 It reports the actual lower bounds and PARTIAL if the requested bounds are
 not reached; it never substitutes the requested ranks into the quotient bound.
 No external presentation or private coefficient table is stored here.
 """
 import argparse
+from contextlib import nullcontext
 from itertools import product
-from math import comb
+from math import comb, gcd
 import json
 from pathlib import Path
 import random
@@ -54,11 +65,14 @@ from sympy.polys.matrices import DomainMatrix
 
 
 def certificate(data, save_bezout=None, sectors=None):
-    selected = set(range(4)) if sectors is None else set(sectors)
-    assert selected and selected <= set(range(4))
+    rational_blocks = data.get('rational_character_blocks', False)
+    number_of_blocks = 3 if rational_blocks else 4
+    selected = set(range(number_of_blocks)) if sectors is None else set(sectors)
+    assert selected and selected <= set(range(number_of_blocks))
     parameters = tuple(sp.Symbol(p) for p in data['parameters'])
     assert parameters and len(set(parameters)) == len(parameters)
-    field = sp.QQ_I.frac_field(*parameters)
+    ground = sp.QQ if rational_blocks else sp.QQ_I
+    field = ground.frac_field(*parameters)
     ring = field.field.ring
     names = {str(p): p for p in parameters} | {'I': sp.I}
 
@@ -158,6 +172,25 @@ def certificate(data, save_bezout=None, sectors=None):
         orbits.append(orbit)
 
     def fourier(zeta):
+        if zeta is None:
+            basis = [orbit for orbit in orbits if len(orbit) == 4]
+            index = {word: (2*i+j % 2, (-1)**(j//2))
+                     for i, orbit in enumerate(basis) for j, word in enumerate(orbit)}
+            rows = {i: {} for i in range(2*len(basis))}
+            for a, b, c, d in words:
+                if (a, b, c, d) not in index:
+                    continue
+                i, sign = index[a, b, c, d]
+                for ell in range(6):
+                    col = 16*ell+4*c+d
+                    rows[i][col] = rows[i].get(col, field.zero)+sign*relations[ell][4*a+b]
+            # Add sigma times the first96 columns: e0 maps to e1, e1 to -e0.
+            for i in range(0, len(rows), 2):
+                even, odd = dict(rows[i]), dict(rows[i+1])
+                rows[i].update({96+j: -v for j, v in odd.items()})
+                rows[i+1].update({96+j: v for j, v in even.items()})
+            return {i: {j: v for j, v in row.items() if v}
+                    for i, row in rows.items()}, 2*len(basis)
         basis = [orb for orb in orbits if zeta**len(orb) == field.one]
         index = {word: (i, j) for i, orb in enumerate(basis) for j, word in enumerate(orb)}
         rows = {i: {} for i in range(len(basis))}
@@ -189,11 +222,11 @@ def certificate(data, save_bezout=None, sectors=None):
                 coefficients = {k: {index[e]: v for e, v in poly.items()}
                                 for k, poly in enumerate(polynomials)}
                 for k in range(n):
-                    coefficients[k][d+k] = sp.QQ_I.one
-                matrix = DomainMatrix.from_dod(coefficients, (n, d+n), sp.QQ_I)
+                    coefficients[k][d+k] = ground.one
+                matrix = DomainMatrix.from_dod(coefficients, (n, d+n), ground)
                 reduced, pivots = matrix.rref()
                 coefficients = reduced.to_dod()
-                gcd, weights = sp.Poly(0, parameters[variable], domain=sp.QQ_I), {}
+                gcd, weights = sp.Poly(0, parameters[variable], domain=ground), {}
                 for k, pivot in enumerate(pivots):
                     if pivot >= d:
                         continue
@@ -203,16 +236,16 @@ def certificate(data, save_bezout=None, sectors=None):
                     if any(not pure(e) for e in poly):
                         continue
                     provenance = {q: values[d+q] for q in range(n) if values.get(d+q)}
-                    polynomial = sp.Poly(poly.as_expr(), parameters[variable], domain=sp.QQ_I)
+                    polynomial = sp.Poly(poly.as_expr(), parameters[variable], domain=ground)
                     if not gcd:
                         gcd = polynomial
-                        weights = {q: parse(sp.QQ_I.to_sympy(v)) for q, v in provenance.items()}
+                        weights = {q: parse(ground.to_sympy(v)) for q, v in provenance.items()}
                     else:
                         aa, bb, gcd = sp.gcdex(gcd, polynomial)
                         aa, bb = parse(aa.as_expr()), parse(bb.as_expr())
                         weights = {q: aa*v for q, v in weights.items()}
                         for q, value in provenance.items():
-                            weights[q] = weights.get(q, field.zero)+bb*parse(sp.QQ_I.to_sympy(value))
+                            weights[q] = weights.get(q, field.zero)+bb*parse(ground.to_sympy(value))
                     if localized_unit(parse(gcd.as_expr())):
                         break
                 divisor = parse(gcd.as_expr())
@@ -223,7 +256,7 @@ def certificate(data, save_bezout=None, sectors=None):
                     if not value:
                         continue
                     source, power = divmod(q, len(powers))
-                    monomial = field.new(ring.from_dict({powers[power]: sp.QQ_I.one}))
+                    monomial = field.new(ring.from_dict({powers[power]: ground.one}))
                     multiplier = value/divisor*monomial*entries[source][1]
                     assert polynomial_unit(multiplier.denom)
                     record.append([ids[source], str(field.to_sympy(multiplier))])
@@ -283,14 +316,14 @@ def certificate(data, save_bezout=None, sectors=None):
                 for col, poly in enumerate(polynomials):
                     for e, value in poly.items():
                         coefficients[index[e]][col] = value
-                coefficients[index[zero]][n] = sp.QQ_I.one
-                matrix = DomainMatrix.from_dod(coefficients, (len(index), n+1), sp.QQ_I)
+                coefficients[index[zero]][n] = ground.one
+                matrix = DomainMatrix.from_dod(coefficients, (len(index), n+1), ground)
                 reduced, pivots = matrix.rref()
                 if n in pivots:
                     continue
                 result, row, record = reduced.to_dod(), {}, []
                 for k, col in enumerate(pivots):
-                    value = result.get(k, {}).get(n, sp.QQ_I.zero)
+                    value = result.get(k, {}).get(n, ground.zero)
                     if not value:
                         continue
                     entry, power = divmod(col, len(monomials))
@@ -305,27 +338,109 @@ def certificate(data, save_bezout=None, sectors=None):
                 return row
         return None
 
+    localized_arithmetic = data.get('localized_unit_arithmetic', False)
+    assert not localized_arithmetic or (rational_blocks and unit_factors is not None)
+    zero_powers = (0,)*len(unit_factors or [])
+    monomials = {zero_powers: ring.one}
+    profiles = {ring.one: (ground.one, zero_powers)}
+    def unit_monomial(powers):
+        if powers not in monomials:
+            value = ring.one
+            for factor, exponent in zip(unit_factors, powers):
+                assert exponent >= 0
+                value *= factor**exponent
+            monomials[powers] = value
+            profiles[value] = (ground.one, powers)
+        return monomials[powers]
+    def unit_profile(poly):
+        if poly not in profiles:
+            coefficient = poly.LC
+            value = poly.quo_ground(coefficient)
+            powers = []
+            for factor in unit_factors:
+                exponent = 0
+                while True:
+                    q,r = value.div(factor)
+                    if r:
+                        break
+                    value = q
+                    exponent += 1
+                powers.append(exponent)
+            assert value == ring.one
+            profiles[poly] = (coefficient, tuple(powers))
+        return profiles[poly]
+    def unit_fraction(numerator, powers):
+        if not numerator:
+            return field.zero
+        powers = list(powers)
+        for j,factor in enumerate(unit_factors):
+            while powers[j]:
+                q,r = numerator.div(factor)
+                if r:
+                    break
+                numerator = q
+                powers[j] -= 1
+        denominator = unit_monomial(tuple(powers))
+        # Restore the ordinary Q-fraction normal form: primitive integral pair.
+        cn, numerator = numerator.clear_denoms()
+        cd, denominator = denominator.clear_denoms()
+        numerator = numerator.mul_ground(cd)
+        denominator = denominator.mul_ground(cn)
+        common = gcd(int(numerator.content()), int(denominator.content()))
+        numerator = numerator.quo_ground(common)
+        denominator = denominator.quo_ground(common)
+        if denominator.LC < 0:
+            numerator, denominator = -numerator, -denominator
+        profiles[denominator] = (denominator.LC, tuple(powers))
+        return field.field.raw_new(numerator, denominator)
+    def prepare_fraction(value):
+        coefficient, powers = unit_profile(value.denom)
+        return unit_fraction(value.numer.quo_ground(coefficient), powers)
+    def divide_by_unit(value, unit):
+        vc,vp = unit_profile(value.denom)
+        dc,dp = unit_profile(unit.denom)
+        nc,np = unit_profile(unit.numer)
+        powers = tuple(a+b-c for a,b,c in zip(vp,np,dp))
+        numerator = value.numer.mul_ground(dc/(vc*nc))
+        numerator *= unit_monomial(tuple(max(-e,0) for e in powers))
+        return unit_fraction(numerator,tuple(max(e,0) for e in powers))
+    def subtract_product(value, left, right):
+        vc,vp = unit_profile(value.denom)
+        lc,lp = unit_profile(left.denom)
+        rc,rp = unit_profile(right.denom)
+        pp = tuple(a+b for a,b in zip(lp,rp))
+        powers = tuple(max(a,b) for a,b in zip(vp,pp))
+        numerator = (value.numer.quo_ground(vc)*unit_monomial(tuple(a-b for a,b in zip(powers,vp)))
+                     -left.numer.quo_ground(lc)*right.numer.quo_ground(rc)*unit_monomial(tuple(a-b for a,b in zip(powers,pp))))
+        return unit_fraction(numerator,powers)
+
     def unit_elimination(rows):
-        rows = {i: dict(row) for i, row in rows.items() if row}
+        rows = {i: {j: prepare_fraction(v) if localized_arithmetic else v
+                    for j,v in row.items()} for i,row in rows.items() if row}
         active = set(rows)
         pivots, combinations = 0, 0
         while active:
             columns = {j for i in active for j in rows[i]}
             counts = {j: sum(j in rows[i] for i in active) for j in columns}
-            choices = [((len(rows[i])-1)*(counts[j]-1), len(v.numer)+len(v.denom), i, j)
-                       for i in active for j, v in rows[i].items() if localized_unit(v)]
-            if not choices:
+            choices = sorted(((len(rows[i])-1)*(counts[j]-1), len(v.numer)+len(v.denom), i, j)
+                             for i in active for j, v in rows[i].items())
+            # Scan in the same pivot order, stopping at the first certified unit.
+            choice = next((item for item in choices
+                           if localized_unit(rows[item[2]][item[3]])), None)
+            if choice is None:
                 row = bounded_combination(rows, active)
                 if row is None:
                     break
                 new_index = max(rows, default=-1)+1
-                rows[new_index] = row
+                rows[new_index] = ({j: prepare_fraction(v) for j,v in row.items()}
+                                   if localized_arithmetic else row)
                 active.add(new_index)
                 combinations += 1
                 continue
-            _, _, i, j = min(choices)
+            _, _, i, j = choice
             pivot = rows[i][j]
-            row = {k: v/pivot for k, v in rows[i].items() if k != j}
+            row = {k: divide_by_unit(v,pivot) if localized_arithmetic else v/pivot
+                   for k,v in rows[i].items() if k != j}
             active.remove(i)
             pivots += 1
             for a in list(active):
@@ -333,7 +448,8 @@ def certificate(data, save_bezout=None, sectors=None):
                 if factor is None:
                     continue
                 for k, v in row.items():
-                    new = rows[a].get(k, field.zero)-factor*v
+                    old = rows[a].get(k, field.zero)
+                    new = subtract_product(old,factor,v) if localized_arithmetic else old-factor*v
                     if new:
                         rows[a][k] = new
                     else:
@@ -345,6 +461,21 @@ def certificate(data, save_bezout=None, sectors=None):
         matrix = []
         for i in ids:
             row = [rows[i].get(j, field.zero) for j in columns]
+            if localized_arithmetic:
+                powers = tuple(max(unit_profile(v.denom)[1][j] for v in row)
+                               for j in range(len(unit_factors)))
+                denominator = unit_monomial(powers)
+                row = [v.numer.quo_ground(unit_profile(v.denom)[0])
+                       *unit_monomial(tuple(a-b for a,b in zip(powers,unit_profile(v.denom)[1])))
+                       for v in row]
+                for factor in unit_factors:
+                    while True:
+                        divisions = [v.div(factor) for v in row]
+                        if any(remainder for _,remainder in divisions):
+                            break
+                        row = [q for q,_ in divisions]
+                matrix.append(row)
+                continue
             denominator = ring.one
             for value in row:
                 assert polynomial_unit(value.denom)
@@ -370,7 +501,7 @@ def certificate(data, save_bezout=None, sectors=None):
     def evaluate(poly, values):
         answer = 0
         for powers, c in poly.items():
-            term = (scalar_mod(c.x)+imag*scalar_mod(c.y)) % prime
+            term = scalar_mod(c) if rational_blocks else (scalar_mod(c.x)+imag*scalar_mod(c.y)) % prime
             for a, e in zip(values, powers):
                 term = term*pow(a, e, prime) % prime
             answer += term
@@ -403,7 +534,7 @@ def certificate(data, save_bezout=None, sectors=None):
     def singular_poly(poly):
         terms = []
         for powers, c in sorted(poly.items()):
-            term = '('+str(c.x)+'+('+str(c.y)+')*i)'
+            term = '('+str(c)+')' if rational_blocks else '('+str(c.x)+'+('+str(c.y)+')*i)'
             for j, e in enumerate(powers):
                 if e:
                     term += f'*(p{j}^{e})'
@@ -414,15 +545,18 @@ def certificate(data, save_bezout=None, sectors=None):
     for value in units:
         unit_product *= value.numer
     expected = data['expected_ranks']
-    assert len(expected) == 4
+    assert len(expected) == number_of_blocks
     results = []
     recorded_by_sector = {}
-    for sector, zeta in enumerate([field.one, parse('I'), -field.one, parse('-I')]):
+    characters = ([field.one, None, -field.one] if rational_blocks
+                  else [field.one, parse('I'), -field.one, parse('-I')])
+    for sector, zeta in enumerate(characters):
         if sector not in selected:
             continue
         replay_queue = (list(data['bezout_certificate'][str(sector)])
                         if 'bezout_certificate' in data else None)
         recorded_combinations = []
+        character_label = '{i,-i}' if zeta is None else str(field.to_sympy(zeta))
         rows, dimension = fourier(zeta)
         pivots, combinations, matrix = unit_elimination(rows)
         assert replay_queue is None or not replay_queue
@@ -431,7 +565,7 @@ def certificate(data, save_bezout=None, sectors=None):
             Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
         residual = expected[sector]-pivots
         if residual == 0 or data.get('unit_elimination_only', False):
-            results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
+            results.append({'character': character_label, 'dimension': dimension,
                             'unit_pivots': pivots, 'bezout_combinations': combinations,
                             'rank_lower_bound': pivots, 'residual_minor_size': max(residual, 0),
                             'minor_cover': []})
@@ -486,7 +620,7 @@ def certificate(data, save_bezout=None, sectors=None):
             markers = [line for line in result.stdout.splitlines() if line.startswith('CERTIFIED ')]
             assert len(markers) == 1, result.stdout+result.stderr
             count = int(markers[0].split()[1])
-            results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
+            results.append({'character': character_label, 'dimension': dimension,
                             'unit_pivots': pivots, 'bezout_combinations': combinations,
                             'rank_lower_bound': expected[sector],
                             'module_product_identities': True,
@@ -551,7 +685,7 @@ def certificate(data, save_bezout=None, sectors=None):
         markers = [line for line in result.stdout.splitlines() if line.startswith('CERTIFIED ')]
         assert len(markers) == 1, result.stdout+result.stderr
         count = int(markers[0].split()[1])
-        results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
+        results.append({'character': character_label, 'dimension': dimension,
                         'unit_pivots': pivots, 'rank_lower_bound': expected[sector],
                         'bezout_combinations': combinations,
                         'residual_minor_size': residual, 'minor_cover': minors[:count],
@@ -565,10 +699,10 @@ def certificate(data, save_bezout=None, sectors=None):
                    for sector, record in zip(sorted(selected), results))
     if save_bezout:
         Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
-    return {'field': 'Q(i)', 'parameters': data['parameters'],
+    return {'field': 'Q' if rational_blocks else 'Q(i)', 'parameters': data['parameters'],
             'unit_polynomials': data['unit_polynomials'], 'character_certificates': results,
             'certified_sectors': sorted(selected),
-            'four_vertex_cyclic_quotient_dimension_upper_bound': upper if len(selected) == 4 else None,
+            'four_vertex_cyclic_quotient_dimension_upper_bound': upper if len(selected) == number_of_blocks else None,
             'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
             'result': 'PASS' if complete else 'PARTIAL'}
 
@@ -579,5 +713,10 @@ if __name__ == '__main__':
     parser.add_argument('--save-bezout', help='Write optional exact row-combination replay data outside the repository.')
     parser.add_argument('--sector', action='append', type=int, choices=range(4),
                         help='Verify only this character, repeatable; partial runs assert no total quotient bound.')
+    parser.add_argument('--flint', action='store_true',
+                        help='Use exact FLINT multivariate Q/ZZ polynomial arithmetic (optional dependency).')
     args = parser.parse_args()
-    print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout, args.sector), indent=2))
+    if args.flint:
+        from exact_mpoly_backend import flint_polynomials
+    with flint_polynomials() if args.flint else nullcontext():
+        print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout, args.sector), indent=2))
