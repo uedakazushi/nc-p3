@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v183
+# 依存・一次文献・証明位置 — 2026-12-09 / v184
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1635,3 +1635,6 @@ MODULI_MIXED_FIVE_COMPLETE.tex（blob26eeacebe18ab26b5f277ace7b2bc977e14fbd47）
 
 ### 共通差係数のWalsh族と六次線型退化成分
 新しい外部入力はない。公開の普遍四固定点式とWalsh全点判定を用いる。verify_four_fixed_walsh_diagonal.pyは全theta域の単元16次小行列・全二次ideal・四位置Walshゲージを検算し、theta5だけ有限点・接次元・固定局所長を確認する。verify_four_fixed_linear_hypersurface.pyはSingularをPATHに要求し、三つの18次行列式の因数恒等式またはHでの剰余零を全係数で検算する。Hの絶対既約性はalphaについての一次性と係数gcd=1による。線型基底の成分をAS成分と混同しない。
+
+### P源のWalsh同定と全graded像被覆
+`thm:cy-zero-p-in-walsh` は公開の普遍完成式・P完成曲線・theta5 Walsh接点だけを入力とする。新しい外部係数表は用いない。`verify_four_fixed_p_walsh_bridge.py` はQ(a,F)の二次元核、単元16次小行列、(5,6)曲線Hの正確な既約因数分解、全九完成式のH剰余零、P枝とWalsh無限遠枝の先頭係数・全行列比較を検算する。形式枝の全次数存在は単元陰関数微分による。平方根被覆自体の既約性は仮定せず、各成分がPの二符号のいずれかを通り、両符号がCPに属する既存結果を使う。成分所属・全AS性は既存のAS開と一意成分定理による。全38終端像被覆は既採用の固定as4分類と各全域包含の合成で、全target成分被覆や外部分類全証明の再監査ではない。
