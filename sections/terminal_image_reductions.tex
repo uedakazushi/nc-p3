@@ -4406,3 +4406,106 @@ $w_{0101}w_{2323}\ne0$ はその二係数が共に非零であることを保証
 $\lambda$ は $\lambda s^2$ となるので、$s^2=\lambda^{-1}$ と選べる。
 これは二周期構造を固定した正規化であり、異なる二周期構造や周囲成分の相違を結論しない。
 \end{proof}
+
+\begin{proposition}[四固定点枠の向きと差行列の階数]
+\label{prop:four-fixed-orientation-dichotomy}
+前命題の四固定点枠で、対角語を除いた十二語を
+\[
+ A=(01,02,03,10,20,30),\qquad
+ B=(12,13,21,23,31,32)
+\]
+に分ける。$M,N$ の階数を共に6とし、共通主ブロック $D=M_{AA}$ が可逆とする。
+$C=M_{AB}$、$F=N_{AB}$ と置くと、この階数条件のスキーム上で
+\[
+       (\det C-\det F)(\det C+\det F)=0.                 \tag{O}
+\]
+$C$ も可逆の開では $O=FC^{-1}$ は $D^{-1}$ に関する直交変換であり、
+$\det O=\pm1$ が局所一定となる。$\det O=-1$ の部分では
+$\operatorname{rank}(M-N)\le10$ である。
+特に、既約な被約族で $\det F=-\det C$、$\det C$ が恒等零でなければ、
+その全域で差行列の階数は10以下である。
+
+滑らかな点で $\det C=\det F=0$ であっても、
+$d(\det C-\det F)$ が接空間上で非零なら、
+その点の一意な局所枝で $\det C+\det F=0$ となる。
+この枝で $\det C=0$ はその点を通る滑らかな因子である。
+\end{proposition}
+\begin{proof}
+差行列の非零成分は四文字が全て異なる場合だけなので、
+$K_{AA}=K_{BB}=0$ である。従って
+\[
+ M=\begin{pmatrix}D&C\\C^{\mathsf t}&E\end{pmatrix},\qquad
+ N=\begin{pmatrix}D&F\\F^{\mathsf t}&E\end{pmatrix}.
+\]
+階数六の小行列式idealを $\det D$ で局所化するとSchur式から
+$E=C^{\mathsf t}D^{-1}C=F^{\mathsf t}D^{-1}F$ となる。
+行列式を取れば (O) を得る。$C$ が可逆なら
+$O^{\mathsf t}D^{-1}O=D^{-1}$ であり、二つの符号は標数零で分離する。
+六次直交行列で $\det O=-1$ の場合、
+\[
+ \det(I-O)=\det O\det(O^{-1}-I)
+          =-\det(I-O^{-1})=-\det(I-O)
+\]
+だから $\det(I-O)=0$ である。最後の等号には $O^{-1}$ が $O^{\mathsf t}$ と相似なことを使った。
+従って $C-F=(I-O)C$ の階数は5以下であり、
+$K=\left(\begin{smallmatrix}0&C-F\\(C-F)^{\mathsf t}&0\end{smallmatrix}\right)$ の階数は10以下となる。
+小行列式の閉条件により既約族の残りの点にも延びる。
+
+最後の場合、滑らかな点の局所環は整域である。
+$d(\det C-\det F)\ne0$ ならこの因子は零元ではないので、(O) から他方の因子が零元になる。
+そこで $\det C=(\det C-\det F)/2$ の微分も非零であり、滑らかな因子を定める。
+\end{proof}
+
+\begin{corollary}[P点と釣り合い型点の全四固定点変形での階数十]
+\label{cor:four-fixed-balanced-p-orientation}
+$P^+_{2,3}$ の既存四固定点表示、および釣り合い型の点
+$(R,V,H,U)=(2,4,3,5)$ を四固定点枠へ移した表示では、
+前命題の負の向きが成立する。
+各点を通る四固定点枠の局所既約枝上で
+\[
+ h_{02}h_{13}=h_{03}h_{12}\ne h_{01}h_{23},\qquad
+                  \operatorname{rank}K=10
+\]
+が近傍全体で保たれる。P点では $\det C=0$ が滑らかな因子、
+釣り合い型点では $\det C\ne0$ である。
+従って差行列の階数十二の枝へ両点の指定局所枝から変形することはできない。
+この結論は二つの局所枝が同じ大域成分にあること、
+または周囲成分 $\mathcal C_P,\mathcal C_{5,\mathrm{bal}},\mathcal W$ が相異なることを主張しない。
+\end{corollary}
+\begin{proof}
+釣り合い型では $c^2=353/452$ とし、四位置へ順に
+$(P_e^{\mathsf t},P_o^{\mathsf t},P_e^{\mathsf t},P_o^{\mathsf t})$ を作用させる。ただし列を
+\[
+ P_e=(x,y,p+cq,p-cq),\qquad P_o=(x,y,p-cq,p+cq)
+\]
+とする。固定外部入力の最高を用いて、全256係数について隣接同字の消滅、
+正二周期性、両切断の階数六とSchur式を正確に確認する。
+\path{computations/verify_external_four_fixed_orientation.py}は、P点で $\mathbb Q(i)$、
+釣り合い型で $\mathbb Q(\sqrt{39889})$ を使い、$\det C+\det F=0$ を厳密に照合する。
+後者では $c=\sqrt{39889}/226$ である。素数97でそれぞれ $i=22$、$\sqrt{39889}=64$ を選び、
+係数の良還元を確認すると
+\[
+\begin{array}{c|ccc|ccc}
+ &\det D&\det C&\det F&\operatorname{rank}J&
+ \operatorname{rank}\binom{J}{d(\det C-\det F)}&
+ \operatorname{rank}\binom{J}{d(\det C+\det F)}\\\hline
+ P&62&0&0&34&35&34\\
+ \mathrm{bal}&2&74&23&34&35&34
+\end{array}
+\]
+を得る。$J$ は48係数の枠に制限した二切断の全Schur微分であり、
+行列式の微分は全余因子から作る。
+P点の枠が滑らかな14次元であることは命題\ref{prop:cy-p-four-fixed-branch}による。
+従って $J$ の階数は標数零でも34で、指定単元小行列により接核は良還元と可換する。
+表示した増大階数35から、標数零の接空間でも差の微分は非零である。
+前命題をP点の整局所環へ適用する。釣り合い型では $\det C$ が既に単元なので、
+その点の近傍の階数六スキーム自体が負の向きに属する。
+
+両点で六つの $h$ は全て単元である。三相補ブロックの行列式の還元は順に
+$(0,50,50)$ と $(0,27,27)$ である。
+前命題で $\operatorname{rank}K\le10$ となるので、
+命題\ref{prop:four-fixed-difference-trichotomy}の三積の少なくとも二つが等しい。
+後二つの差は近傍で単元だから、等しい二積は常に最初の組である。
+階数十の小行列式も単元であり、階数は正確に10となる。
+これは全次数の局所恒等式の証明であり、有限jetの消滅を恒等消滅へ昇格させたものではない。
+\end{proof}
