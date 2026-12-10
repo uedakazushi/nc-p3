@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v156
+# 依存・一次文献・証明位置 — 2026-12-09 / v157
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1407,7 +1407,7 @@ RP2については指定した基準点で、位置2,3の単項基底変更の�
 | 固定ファイル（.tex） | blob | 採用範囲 |
 | --- | --- | --- |
 | SCALAR_MINUS_ONE_ODD_STAR_FOUR_HORIZONTAL_POINTS | d45a4a0dd149f7c21af8932f971dec35fc782a74 | 全h(h²(N+1)-1)≠0、全AS Koszul filtration、全同型。共通Gと階数族で全Walsh像を新たに証明 |
-| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_UNCOUPLED_COMPLETE | 7ada3f700382ae1bf8a0ac00c57a257d0e2b5ab3 | 次手。V=0全候補GT、自由基底と全次数Hilbert、12次までの有限必要十分AS判定、認証点(1,0,1)、全群。indexed所属は未決 |
+| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_UNCOUPLED_COMPLETE | 7ada3f700382ae1bf8a0ac00c57a257d0e2b5ab3 | 全AS像をWalshへ帰着済み。V=0全候補GT、自由基底と全次数Hilbert、12次までの有限必要十分AS判定、認証点(1,0,1)、全群。全所属は後掲の固定全閉包包含による |
 
 水平比較族の再現は原稿のA,V,Cを固定源の対称・曲率・奇作用素構成に入れ、u=(1+rb²)/(1-rb²),v=2b/(1-rb²)を代入する。公開checkerのmode=rank_six_family、parameters=[r,b,M]、unit_polynomials=[1-rb²,1+rb²]、minor_rows=minor_columns=[1,2,3,4,5,7]、point=(0,0,0)、bases=原稿F0..F3、prime=97とする。全分母と小行列式の単元性、全Schur零、巡回、特殊点の全四位置Walsh比較を検査する。中間ASは検証も主張もしない。独立に四単点源の原五方向行列から最高を構成し、全480交叉と共通G後の全256係数一致をQ(i)(h,N)で確認した。Gでの係数比較はr=1,u=i(h-h^-1)/2,v=i(h+h^-1)/2,M=-(h²-1)N/4、交差束係数=-(h²+1)N/4。u=0,-1は稠密開からの全AS閉包で扱い、N=0を除外しない。
 
@@ -1424,9 +1424,29 @@ RP2については指定した基準点で、位置2,3の単項基底変更の�
 | SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SINGULAR_PENCIL | a430b10405aecb0f6492d70b9f027bd38e6a9d98 | 恒等特異な水平束、共通二元支持、A0=0の全同値 |
 | SCALAR_MINUS_ONE_ODD_STAR_GRAPH_INVERTIBLE_ORBITS | d057689339c740f84d86beb5a07960904fcbd9e5 | ID/IA全係数と群、例外g直線の全g≠0,1 AS。g=1を水平二重点へ接続 |
 | MODULI_ONE_COMMUTATOR_GRAPH | 4ecdb876a738c9f0c690c2bb9f06f552920c20cc | 全二方向結合の既約19次元源、ID/IA/TN/TI全AS境界包含。全indexed像をWalshへ新たに同定 |
-| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SQUARE_SINGULAR | 9295abdce06a00265eed1a759588e675e392c94e | 次手GS。全lambda≠0 AS、正規語とTor上界、全群。indexed所属未決 |
-| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SQUARE_SMOOTH | 3d4fd818ed664489aa0678a815cadf51757d2f57 | 次手GQ。排除・全候補と同型。本文は全AS域を指定せず、TRANSVERSE_REGULARの全入力は未取得 |
+| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SQUARE_SINGULAR | 9295abdce06a00265eed1a759588e675e392c94e | 全lambda≠0 AS、正規語とTor上界、全群。後掲全閉包包含で全Walsh像 |
+| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SQUARE_SMOOTH | 3d4fd818ed664489aa0678a815cadf51757d2f57 | 排除・全候補と同型。全AS域は後掲TRANSVERSE_REGULARで取得。全AS像はWalshへ帰着 |
 
 全零ブロックCY比較はQ0,Q1の六係数とlambdaを独立とし、原稿の導分Ore六関係をverify_relation_symmetrizer.pyのtarget_relationsへ置く。元の三源を統合するsigned六関係を外部入力とし、automorphism=diag(1,1,1,-1)、三つのminor_columns=[1,2,3,6,7,11]で全七係数を比較する。三detは-1,-1,1。曲率の二対{xt}とQ0、{yt}とQ1+lambda*t²、および星型奇体積から最高を作り、全480交叉・巡回・定数非零係数・奇t支持を確認した。support_twistには全120奇t語、order2、weights[0,0,0,1]、元Nakayama指数[1,1,1,1]、character1を渡す。全零係数も計算から除かない。
 全rank2包含はINVERTIBLE_ORBITSのg直線の六関係をそのまま再生成する。g=1のtargetは既存水平二重点(v,m)=(0,1)、恒等automorphismと三minor_columns=[1,2,3,4,5,7]で全六平面一致を確認する。family checkerにはparameters=[g]、point g=1または2、modular_prime=97。関係det-1、最高核1、Schur上界76、軌道61、軌道+母数微分62を両点で確認。対向階数は順に15,16。正のWalsh所属・局所次元76は原稿の別論証であり、計算値のみから推定しない。
-次手GTの素朴なt縮小境界（scaled n=o=g=1,t²係数0）は最高交叉次元4で失敗する。GSでは元の五対称方向とJ=diag(0,1)、V=(y,0)、A0=diag(-1,1,1)、lambda自由から全最高を構成し全480交叉を確認。両対向核の行列はXZ+ZX、rank2。lambda=±1,±2でopp15,affT<=76,orbit61（97）。Walsh正常形の核は可逆なので直接同型とはしない。これら私的入力は公開repoへ保存しない。
+GTの素朴なt縮小境界（scaled n=o=g=1,t²係数0）は最高交叉次元4で失敗する。GSでは元の五対称方向とJ=diag(0,1)、V=(y,0)、A0=diag(-1,1,1)、lambda自由から全最高を構成し全480交叉を確認。両対向核の行列はXZ+ZX、rank2。lambda=±1,±2でopp15,affT<=76,orbit61（97）。Walsh正常形の核は可逆なので直接同型とはしない。これら私的入力は公開repoへ保存しない。
+
+
+### 全正交換子域の完了と零交換子冪零像
+2026-12-10、固定57f6b7e615d4b97135d688f11752f98841d9eb6fから以下を確認した。
+
+| 固定入力 | blob | 読取・採用範囲 |
+| --- | --- | --- |
+| research/proofs/MODULI_STAR_GRAPH_BOUNDARIES.tex | db3fa3c0ad33477a46d02330d0e93b004c3b760d | 全文。六rank1表・GTの肯定的全閉包包含と一交換子m3の全被覆。通常成分数はtargetへ移さない |
+| research/proofs/SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SQUARE_TRANSVERSE_REGULAR.tex | e175a4d09161045179afcc6e7a62102fbed45af8 | 全文。GQの全閉点で次数3–10の八階数がAS必要十分、(1,0)の認証。候補全域ASとはしない |
+| code/verify_moduli_star_graph_boundaries.py | f1d2476697986c424532de537839db0bde958ba2 | 全文読取。二段有理極限を独立に再検算。十点の通常接行列全再実行はしていない |
+| research/proofs/MODULI_MINUS_MIXED_THREE_ZERO.tex | cfbc38447d303f1271d3f44885ad645ccf597fe3 | 全文。c0m3の全Y/Zzb被覆、冪零NZ1全回収。後者を新たに全Bへ帰着 |
+| papers/as4-moduli.tex | 20ab871c28532d2cc0c2bba63bdf557d78eed6f0 | 3660–3935のうちNZ1定義・全係数AS証明・PH点、4190–4385のY成分・曲線を選択読取。全稿を読んだとはしない |
+
+GQは元の六関係を外部JSONへ置き、parameters=[p,Kq],point={p:1,Kq:0},modular_prime=97をverify_external_relation_families.pyへ渡す。pivot列[0,1,2,3,5,6]、det=p²、最高核1、affT<=76、orbit61、orbit+母数63、対向15。これは正の源全閉包包含を代用しない。
+零交換子冪零の全対称性は新しいverify_nil_zero_opposite.pyがZ上で21独立基底の全256係数を検証する。源の数表は不要で、ASは固定NZ1の全次数証明から取る。固定PHのNZ5と、対称Fの辞書順十係数(1,2,3,5,7,11,13,17,19,23),a=1,B=Iの有理AS点で、外部最高をverify_external_opposite_symmetry.pyに渡して二位置E=diag(1,1,1,-1)の全恒等式と(6,6,8)を確認した。後者のapolar三二次式のGroebner基底は零次元、Cdet=-168,dF=5/28。両点のSchur上界77は通過成分の一意性を与えず、Y全像は未決。非公開最高係数は保存しない。
+
+同じ固定as4-moduli.texの4385–4470、4520–4745、5040–5138、8000–8115を追加選択読取。Zzb定義源・全次数正規拡大AS・全境界閉包を採用し、新たに全indexed像をPへ送った。全十四係数で元関係行列RにI⊗diag(1,1,1,-1)を掛けた行列と中央targetの行が項ごとに一致。自己同型は六行の符号(-1,-1,-1,1,1,1)で確認。水平交代係数ブロック2lambda Iと垂直単位ブロックにより全lambda非零で独立。奇v最高指標の普遍120語検査は既検証を再利用した。
+Y曲線のs=1は固定AS認証済み。六関係からQ(i)で全480最高交叉の唯一線を再生成し、97でi=22としてopp16,affT<=76,orbit61を確認した。正のWalsh/CP所属はまだ未証明であり、対向16から成分を分離しない。非公開源の曲線・最高は外部入力としてのみ保持する。
+
+同固定稿6165–6515も選択読取。三平方源T3の全AS完全交叉証明と全Y包含、RZ3/RZ10表示を確認。次手の六標本では(1,1,1)の対向核束が共通核を持ち、Walshrank14正常形との同型は除外されるが、成分所属は未決。全六点の良素数97上界76を独立に確認した。
