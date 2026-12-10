@@ -1,6 +1,6 @@
 # 全次数AS認識と証明書
 
-2026-12-11 / v4。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
+2026-12-11 / v5。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
 
 ## 扱う問い
 
@@ -11,9 +11,10 @@
 | 切断代数とSerre反復の基準 | [cut_serre_criterion.tex](../../sections/cut_serre_criterion.tex)、`thm:cut-serre` |
 | 全矢の二錐を使う認証 | [complete_arrow_return_test.tex](../../sections/complete_arrow_return_test.tex)、`thm:two-full-arrow-cones-all-windows` |
 | 入力のhead前処理 | [head_linear_resolutions.tex](../../sections/head_linear_resolutions.tex) |
-| 逐次正規切断の有限認識と純平方窓への適用 | [as-decidability認識ノート](../notes/as-decidability-recognition.md)。幅1逐次正規性だけを入力とし、共通対合の準備を省く。非被約CIでは成分次数保存が自動、被約枝では有限な平方判定を使う。純平方の既存適用と任意の補助符号変換を保持する。新しい全成分被覆ではない |
+| 任意次元の逐次正規認識と純平方窓への適用 | [as-decidability認識ノート](../notes/as-decidability-recognition.md)。全二項係数型Frobenius双対、各途中商の幅1正規性、独立な最終Koszul商と標準級数から、全段のKoszul性・正則性とambientのAS性を得る。非被約CIの次数保存は自動、被約枝には平方判定を使う。純平方の既存適用を保持し、新しい全成分被覆とはしない |
+| 四重直線商の逐次正規持上げと横断chart | 同ノート。最終段の正規化により全逐次正規正則商は二移動周期を持ち、S(δ)にはP₊∪P₋が必要。固定平方空間と横断する全六関係持上げは三次元数20から全係数が定常となり、AS存在域は対角。非横断での二平面上の対角外は未分類 |
 
-被約三成分を巡回する例は、exact graphと両射影の速いminor条件19/20を満たしてもH₃,₅≠0となる。四重直線商のP₊∪P₋条件は、ambientの二頂点移動作用がpencilのイデアルを保つ場合の必要条件であり、逐次正規列一般へ適用しない。一般dへの拡張は全正則性・Hilbert級数・深さまでで、AS性を結論しない。一般定理の正本・再現コードは as-decidability 側に置き、具体的な未決定母数の追加認証とは扱わない。
+被約三成分を巡回する例は、exact graphと両射影の速いminor条件19/20を満たしてもH₃,₅≠0となる。一般dの認識では幅1単射性は三次の商次元から自動で、双対の逆順正規列と全Hilbert等式がKoszul持上げを支える。双対の次数四以下だけを入力する旧弱形式は、単独では一般dのAS性を結論しない。四重直線S(0)には非横断のAS持上げが実在するので、横断chartの排除を全持上げへ広げない。一般定理の正本・再現コードは as-decidability 側に置き、具体的な未決定母数の追加認証とは扱わない。
 
 定理の仮定・結論と、使用する計算の入力条件を正本で確認する。有限型性や4周期性だけから、一様な有限判定次数を仮定しない。
 
