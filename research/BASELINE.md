@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v170
+# 依存・一次文献・証明位置 — 2026-12-09 / v171
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1572,3 +1572,10 @@ PH1再現：gammaを原始八乗根としてp=gamma²,h=gamma^-1,zeta=epsilon ga
 Q5全域の再現：p=a²,h=a、aは原始八乗根、原典QH2第五行の任意m!=0,dを用いる。最高のw_zzzz=1で正規化し、六点(1,0),(-1,0),(2,0),(1,1),(-1,1),(1,2)の全480核から1,m,d,m²,md,d²の候補を補間する。次数上界を未証明で仮定するのではなく、候補に全係数で巡回と全480所属式を検証し、固定AS入力の最高一次元性から真の最高と一致させる。verify_external_opposite_symmetry.pyへrelations,tensor,parameters=[m,d],unit_polynomials=[m],cyclotomic_order=8,root_symbol=a,nakayama_exponents=[4,4,4,0],opposite_diagonal=[1,-1,1,a²],relation_membership_only=trueを渡す。全480所属・全256二交換・定数非零係数・全係数の正則性がPASS。一般隣接6,6・対向8だが、特殊階数とASは別の源入力。全四根は円分共役で覆う。二母数有理関数体で36Gram変数を直接消去する方法は式が増大するため中止し、この短い候補生成と全恒等式確認へ置き換えた。
 
 PH1八根にもopposite_diagonal=[1,-1,1,-a²]を使う。前節の二符号入力に元最高を加えて同checkerへ渡すと、全480核一次元、全256反対位置式、対向階数8/6がPASS。従って八点全てのB所属が得られる。低い対向階数と有限点台から75次元成分を推論していない。Q5のd0点も対向6で有限点台を持つが、既存の有限窓75次元判定は対向>10を要求し適用外である。Q5のB所属は全母数の実対称化で証明した。
+
+### 正三源の全像と三次境界の接続
+固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fを継続使用。DIRECT333_FILTERED_BINARY_HYPERPLANES（blobaf718b9011bc0dd0167c563eed81ae6fe8260131）、DIRECT334_CUBIC_NORMAL_HYPERPLANES（blob565a8f8dd5e967fffb1e39d962f2c2c9eac5c96a）、DIRECT335_CUBIC_NONNORMAL_HYPERPLANES（blob09036ddd227fe706b605dd1970efbe53925ac982）の全文を確認。FH1の全補正行、CH1/CH2とCN1の尽性・全係数AS性を採用する。固定as4-moduli（blob20ab871c28532d2cc0c2bba63bdf557d78eed6f0）の10381–10440行のMC/MNとprop:moduli-positive-triple-components、MODULI_TRIPLE_SIGNED_FINITE（blob91ae04c24abfa25d49c12e1583dbf53b55e631c0）の全文を選択再確認。DIRECT329（blob80900582ef7c4c5a3bf5f9e399346e544e68cb51）は全文を再確認したが既存のBell全像定理を使い、元の比較計算を再実行していない。
+
+主稿thm:positive-triple-three-sixty-five-imageの再現：MCのh=±1、(a,b,c;d0,d1,d2)=(0,0,1;0,0,0)を外部六関係入力とする。verify_relation_symmetrizer.py --twistへautomorphism=diag(-1,-1,1,alpha²)、common_basis=diag(1,1,1,alpha^-1)、cyclotomic_order=8,root_symbol=alpha,symbols=[],unit_parameters=[]を指定する。target_relationsはCH2の(epsilon,delta,hprime,a,b,c,D)=(-1,1,h alpha²,0,0,-1,0)。三つの列チャート[1,2,3,5,6,7]で両hともPASS。全480最高核をQ上で回収して辞書式最初の非零係数を1とし、prime97のverify_external_finite_window.py --ranks-onlyで隣接6,6・対向下界10・接上界66・軌道下界60。非公開係数表や最高テンソルは本repoに転記しない。全次数AS性と境界包含は固定入力であり、今回の新しい部分は正の所属と一意接点からの全源像への延長である。
+
+Nは既存の正CN零補正表示を通常倍率でN(0,0)へ移せるため、既存の滑らかさ定理から全源AS閉包がC65に入る。C_hも固定の負CH交代行→Q4包含と既存Q4全像定理を通りC65へ接続。三次全域の両符号はCH/CNの全分岐と固定五境界包含で尽くす。FH1の正h=±1全行は固定の明示的通常変形でC_hへ入り、有限射影群の仮定をこの全係数包含へ追加しない。
