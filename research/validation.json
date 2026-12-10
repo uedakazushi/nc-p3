@@ -1,24 +1,24 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1883,
+  "mathematical_version": 1884,
   "organization_revision": 6,
-  "scope": "全非安定有限窓のW/B被覆、一般Wの安定AS・四辺Gram零、K3共通鉛筆のLagrange交叉を保持。滑らかな三文字切断の補完行列を24座標のKoszul複体から構成し、最小Picard仮定なしに固定l境界の包含を証明した。一般境界点は接次元=局所次元7で境界自身の成分となる。一般切断で階数5の固定超平面は全56被約点と証明し、全小行列式のGroebner計算と標数零への有限エタール持上げを検証した。境界を除いた全補完像、未知成分の滑らかなK3切断、非有限AS域、全同型・周期・交叉は未完。既知成分は十七。",
+  "scope": "全非安定有限窓のW/B被覆と一般Wの安定AS・四辺Gram零を保持。K3補完では24座標Koszul複体と56個の階数5超平面に加え、固定因子の稠密開集合上で全残余鉛筆の法線階数13を同時認証した。二つの全三次小行列式が56/165次元の三次式空間を張り、全鉛筆を標本検査なしで処理する。一般切断の固定l境界の階数5表示は正確に56点×Gr(2,4)である。残余補完の全像と任意未知成分のK3切断は未証明。大域優先に戻り、追加成分の周期1接点を調べる。完全分類・非有限AS被覆・全同型と交叉は未完。既知成分は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_determinantal_marked_slice.tex:thm:k3-pencil-koszul-boundary-discriminant"
+      "sections/finite_determinantal_marked_slice.tex:thm:k3-boundary-all-pencil-open"
     ],
-    "checked": "全パラメータのKoszulコホモロジー表示、境界の法線微分と局所次元7、rank5全小行列式の完全性、射影性・期待余次元・CM性による有限平坦とエタール持上げを直接点検した。",
-    "limits": "単独自己点検。一般点の結論を全点へ拡張しない。残余全成分の被覆・AS性・全分類・新規性・独立監査は未完。"
+    "checked": "全残余鉛筆を二つの低階数軌跡の空性へ還元し、R8/Gamma3と法線階数16-3を点検。全三次式係数の全階数による代数閉包上の空性、標数零への開条件持上げ、固定因子に依存しないrank等式を点検した。",
+    "limits": "単独自己点検。全固定因子のnormal13は未主張。残余補完像、AS性、大域被覆・全分類・新規性・独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The bilinear complete-intersection Koszul resolution on P3 x P3; the same public rational trilinear slice; the fixed-divisor theorem and its curve cohomology; Eagon-Northcott perfectness at expected codimension, finite-flat miracle flatness and etale openness. No new as4 coefficient input."
+      "The24-coordinate Koszul model, the same rational K3 slice and marked plane quartic, all coefficient spaces of the224 cubic minors, and the exact determinantal tangent formula. No new as4 coefficient input."
     ],
-    "retained_not_reexecuted": "全2760結果と証明・再現資産を保持。新検証器で同じK3接点と新しい全境界証明書を検算し、非安定全流入などの旧全族は反復しない。",
+    "retained_not_reexecuted": "全2761結果と証明・再現資産を保持。新しい全鉛筆係数検証器を実行し、旧全56点Groebner計算や非安定流入の全族は反復していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -63,43 +63,43 @@
   },
   "current_checks": [
     {
-      "command": "source /workspace/nc-p3-tools/activate.sh; python computations/verify_k3_common_pencil_boundary.py",
+      "command": "python computations/verify_k3_boundary_all_pencils.py",
       "result": "PASS",
-      "scope": "F1009: three quartic Jacobian ranks220, Koszul ranks16, marked curve Jacobian36, finite residual pencil, boundary rank6 and normal rank13 with13-minor640, full homogeneous rank-five ideal dimension1 degree56, no projective infinity, affine length56, lex leads x3^56/x2/x1 and gcd1."
+      "scope": "F1009: smooth K3 and marked quartic, R8, Gamma3, common kernel3; full cubic coefficient ranks56 and165 for the224 minors, covering every residual pencil over the marked fixed factor."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, references and bounded entries."
+      "scope": "Paths, labels, new task card, references and bounded entries."
     },
     {
       "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/k3-common-pencil-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Changed K3 section with its direct inputs, and plan."
+      "scope": "Changed K3 section with direct inputs, and plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
     "limitations": "Scoped build only; whole-manuscript build and independent all-proof audit not rerun.",
-    "scope_pages": 6,
+    "scope_pages": 7,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New Koszul theorem/proof and adjacent input on pages4,5,6 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
+    "visual_review": "New theorem and proof on pages5,6,7 inspected; no clipping or overlap. Undefined references outside the scoped wrapper are expected."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2761,
-    "current_description": "全2760結果と証明・再現資産を保持し一件追加。"
+    "result_count": 2762,
+    "current_description": "全2761結果と証明・再現資産を保持し一件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targete725a9fdf0a2 synchronized in hubb64daaaf2961 v1.257; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target3ae2eb0eef63 synchronized in hubcaa982071fbd v1.258; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

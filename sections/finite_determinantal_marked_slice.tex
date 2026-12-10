@@ -315,6 +315,114 @@ $c_3(\mathcal O(1)^8)=\binom83 H^3=56H^3$ とも一致する。
 この証明書は境界成分とその階数退化を認証し、有限基底の残余全像を分類するものではない。
 \end{proof}
 
+\begin{theorem}[全残余鉛筆を同時に扱う法線判定]
+\label{thm:k3-boundary-all-pencil-open}
+滑らかな三文字切断と $s\in|l|$ の対の非空開集合が存在し、
+その上では\emph{全ての}残余鉛筆 $\Lambda\in\Gr(2,H^0(h))$ に対して
+$s\Lambda$ における $\mathcal M$ の階数は6、法線写像の階数は13である。
+従って $D_6$ は各 $s\Lambda$ で滑らかな七次元となり、
+その局所スキームは固定因子境界 $\mathcal B_l$ と一致する。
+最小Picard格子は仮定しない。
+
+また一般の切断 $T$ では、全ての $s\in|l|$ と全ての残余鉛筆について
+$\operatorname{rank}\mathcal M_{s\Lambda}=\operatorname{rank}K_s$ である。
+従って積の表示空間 $|l|\times\Gr(2,H^0(h))$ 上の階数5部分は、
+前定理の五十六点とGrassmann多様体との積そのものであり、階数4以下の部分はない。
+
+特に一般の切断 $T$ ごとに、$|l|\simeq\mathbb P^3$ の真の閉集合
+$E_T$ を取り、$\mathcal B_l$ 以外の成分と $\mathcal B_l$ との交叉を
+$E_T\times\Gr(2,H^0(h))$ の像の中に含められる。
+$E_T$ の次元は高々2であるが、$E_T$ が前定理の五十六点だけであるとは主張しない。
+\end{theorem}
+
+\begin{proof}[鉛筆を除いた二つの低階数問題]
+前定理の $K,C$ を用い、$H=\bigwedge^2U$ と置く。
+$K_s:K\to H$ が全射で、$N=\ker K_s$ が二次元である部分を考える。
+$y\in W$ に対して $H_y:H\to C$ を $a\mapsto[y\otimes a]$ と書く。
+$F=\operatorname{Hom}(N,C)$ は十六次元である。
+全 $A$ 切断の乗法を $N$ に制限した像を $R\subset F$ とする。
+$sW$ はこの制限で消えるので $\dim R\le8$ である。
+また固定因子を動かす三接方向は
+\[
+ \Gamma=\{K_{\dot s}|_N:\dot s\in V/ks\}
+          \subset\operatorname{Hom}(N,H)
+\]
+を与える。
+$\dim R=8$, $\dim\Gamma=3$ と仮定し、
+\[
+ J_y:\operatorname{Hom}(N,H)/\Gamma\longrightarrow F/R,
+       \qquad [f]\longmapsto[H_yf]
+\]
+と定める。これは定義できる。
+実際 $H_yK_{\dot s}|_N$ は切断 $\dot s\,y$ の乗法の制限であり $R$ に入る。
+始域は九次元、終域は八次元である。
+
+次の二条件を課す。
+\[
+ \begin{array}{ll}
+ 0\ne u\in H:& \operatorname{rank}[W\to C,\ y\mapsto H_yu]\ge3,\\
+ 0\ne f\in\operatorname{Hom}(N,H)/\Gamma:&
+       \operatorname{rank}[W\to F/R,\ y\mapsto J_yf]\ge3.
+ \end{array}
+\]
+すると任意の二平面 $\Lambda\subset W$ で、
+$H_\Lambda:H\to C\otimes\Lambda^*$ と
+$J_\Lambda:\operatorname{Hom}(N,H)/\Gamma\to(F/R)\otimes\Lambda^*$
+は単射である。非零元が核にあれば対応する $W$ 上の写像が二平面を消し、階数が2以下になるからである。
+従って $\mathcal M=H_\Lambda K_s$ の核は $N$、像は六次元である。
+
+Grassmannの接方向から得る乗法微分を $N$ へ制限すると、その像は
+$R\otimes\Lambda^*$ という十六次元空間である。
+法線写像はこれを $\operatorname{Hom}(N,\operatorname{im}H_\Lambda)$ を法として読む。
+この十二次元空間と $R\otimes\Lambda^*$ の交叉は $J_\Lambda$ の核であり、
+商を取る前の $\Gamma$ に等しいので次元3である。
+従って法線階数は $16-3=13$ となる。
+鉛筆の基底変更に相当する四方向はもともと法線で消え、
+この計算は $\Gr(2,12)$ の二十次元の接空間上の計算である。
+\end{proof}
+
+\begin{proof}[有限の係数証明書による全鉛筆の認証]
+上の二つの $W$ 上の写像は、六変数および九変数の一次式を成分とする八行四列の行列である。
+それぞれの全三次小行列式が全三次式空間を張れば、
+代数閉包を含む任意の体拡大の上で射影低階数軌跡は空である。
+これは全鉛筆に対する十分条件であり、鉛筆を有限個選ぶ標本検査ではない。
+
+\path{computations/verify_k3_boundary_all_pencils.py}は前定理と同じ有理切断と $s=x_0$ で、
+$\mathbb F_{1009}$ 上の次の完全な係数行列を作る。
+\[
+\begin{array}{c|c|c}
+ \text{変数の数}&\text{全三次小行列式の係数行列}&\text{階数}\\\hline
+ 6&224\times56&56\\
+ 9&224\times165&165
+\end{array}
+\]
+二百二十四行は全ての三行と三列の選択であり、列は次数3の全単項式である。
+同時に $\dim R=8$、$\dim\Gamma=3$、四つの $J_y$ に共通する核がちょうど
+$\Gamma$ であることを確認する。
+三方向のK3曲面と $L=(s=0)$ の滑らかさも同じ入力で検証する。
+全て単元小行列による条件なので、標数零の非空開集合へ持ち上がる。
+前半の線型代数により、そこで全ての残余鉛筆について同時に階数6と法線階数13を得る。
+第一の六変数の行列は $C$ と $W$ だけから作られ、固定因子 $s$ には依存しない。
+従って一般の切断で $H_\Lambda$ は全ての残余鉛筆に対して単射であり、
+全ての $s$ について $\operatorname{rank}(H_\Lambda K_s)=\operatorname{rank}K_s$ となる。
+前定理の五十六点の結果も同じ切断で認証されているので、階数5部分の全表示が従う。
+
+$L$ が滑らかなこの開集合上では、固定因子の積表示は全ての残余鉛筆で局所閉埋込みである。
+実際 $h-l$ は豊富な $h$ と負に交わるため有効でなく、
+残余切断の $L$ への制限は単射である。
+積表示の微分を $L$ 上へ制限すれば、固定因子の微分が元の切断の倍になることが従い、
+その後に残余鉛筆の微分も消える。
+別の固定 $l$ 因子による表示も、$A-2l=h-l$ が有効でないことから存在しない。
+よって $D_6$ の局所次元は7以上で、上の法線階数から接次元は7である。
+従って正則な局所環となり、通過する成分は境界だけである。
+
+以上の条件は切断と固定因子の対に対する開条件である。
+三文字切断の既約な開集合の上で非空なので、一般の切断の $|l|$ では稠密開部分を与える。
+その補集合を $E_T$ とすれば最後の包含が従う。
+この証明は固定因子の例外を全て消すものではなく、
+有限基底の残余像の既約性やAS性、全AS成分の滑らかなK3切断への帰着を仮定しない。
+\end{proof}
+
 \begin{theorem}\label{thm:dominant-four-by-four-by-four-slice}
 十五次元混合成分に一般の $x$ を印し三文字へ縮約すると、
 \emph{一般の全ての}四行四列四層テンソルの射影同値類に達し、
