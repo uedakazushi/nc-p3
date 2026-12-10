@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "全graded像被覆後は四辺有限領域X_finから全indexed補集合を調べる。既知17成分の一般点の四つの点対応次元を、各成分の現行幾何定理から表にする。一つでも正次元なら射影族の次元上半連続性でその成分全体がX_finと交わらないため、一括除外できる。Walshに加えて反転Bにも有限二十点のAS一般点がある（thm:reversible-component）ので、Walshだけに帰着すると仮定しない。残る既知成分の和D_finを確定し、X_finの安定候補のうちD_fin外の最上位層を選んで有限bar排除または新AS成分の構造認識へ進む。分類の所在はclassification_architectureではなくguides/classification-methodsの「定理に基づく現在の被覆」とclassification_branchesを使う。P/Walsh同定は再探索しない。"
+      "next_action": "四辺有限での既知被覆D_fin=W∪Bを入力に、追加成分の接点を絞る。有限辺・周期1のAS点でc4≤20なら追加成分は通らない。まず既存の重み(0,1,2,3)有限PBW族の周期1部分について、公開テンソルからc4と全接空間を厳密計算し、c4≥21の例外と局所成分を調べる。全パラメータ・有限性の例外を保持し、一般点だけで境界を落とさない。並行研究者は使わず、安定有限候補のW/B外の認識も必要に応じて選ぶ。厳密半安定候補のAS性は既知だがW/B所属は別証明である。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -267,23 +267,23 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "全graded像被覆後のindexed大域補集合",
       "objective": "全graded像の十七成分被覆を入力に、追加target成分と周期1非交叉成分の存在・不存在を決定する。",
-      "first_action": "全graded像被覆後は四辺有限領域X_finから全indexed補集合を調べる。既知17成分の一般点の四つの点対応次元を、各成分の現行幾何定理から表にする。一つでも正次元なら射影族の次元上半連続性でその成分全体がX_finと交わらないため、一括除外できる。Walshに加えて反転Bにも有限二十点のAS一般点がある（thm:reversible-component）ので、Walshだけに帰着すると仮定しない。残る既知成分の和D_finを確定し、X_finの安定候補のうちD_fin外の最上位層を選んで有限bar排除または新AS成分の構造認識へ進む。分類の所在はclassification_architectureではなくguides/classification-methodsの「定理に基づく現在の被覆」とclassification_branchesを使う。P/Walsh同定は再探索しない。",
+      "first_action": "四辺有限での既知被覆D_fin=W∪Bを入力に、追加成分の接点を絞る。有限辺・周期1のAS点でc4≤20なら追加成分は通らない。まず既存の重み(0,1,2,3)有限PBW族の周期1部分について、公開テンソルからc4と全接空間を厳密計算し、c4≥21の例外と局所成分を調べる。全パラメータ・有限性の例外を保持し、一般点だけで境界を落とさない。並行研究者は使わず、安定有限候補のW/B外の認識も必要に応じて選ぶ。厳密半安定候補のAS性は既知だがW/B所属は別証明である。",
       "seed_sources": [
         {
-          "path": "sections/terminal_image_reductions.tex",
-          "label": "cor:all-graded-image-seventeen-cover"
+          "path": "sections/global_component_coverage.tex",
+          "label": "thm:finite-seventeen-two-component-filter"
         },
         {
           "path": "sections/global_component_coverage.tex",
-          "label": "thm:seventeen-distinct-as-components"
+          "label": "cor:extra-finite-component-period-one-trace-gate"
         },
         {
-          "path": "sections/reversible_component.tex",
-          "label": "thm:reversible-component"
+          "path": "sections/simple_weight_finite_windows.tex",
+          "label": "thm:simple-weight-finite-windows"
         },
         {
-          "path": "sections/finite_window_semistability.tex",
-          "label": "thm:all-finite-windows-semistable"
+          "path": "sections/four_cycle_quantum_component_germs.tex",
+          "label": "thm:four-cycle-cotangent-traces"
         }
       ],
       "assumptions": [
@@ -293,15 +293,15 @@
       ],
       "completion_condition": "全AS既約成分を決定し、各成分の周期1部分との交叉または非交叉を証明する。共鳴一ファイバーの全分類を大域全被覆と混同しない。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "十七既知AS成分と各周期1接点を保持。階数16の幾何学的整な完成基底曲線を用い、PのAS枝と滑らかなWalsh接点を結びCP=Walshを証明した。固定as4の38/38終端の全indexed像を既知十七成分で被覆し、全通常CY像は十一既知成分で被覆する。全indexed対象の被覆、graded像の境界を通る追加成分、周期1非交叉成分の存在・不存在、各成分全AS点・同型・最小周期・交叉は未完。source像被覆をtarget全成分被覆と混同しない。",
-      "verification": "CP=Walshと38/38終端の全像被覆を証明・厳密検算。全target成分被覆とは区別する。",
+      "dependency_state": "固定as4の38終端の全indexed像は十七既知成分で被覆済み。四辺有限な有限Frobenius領域では、その十七成分の和はWalshと反転Bの和に等しい。他十五成分は特殊点も含めて交わらない。追加の有限辺AS成分は射影次元75以上で、有限辺の周期1接点があればWalsh/B上の特異点かつ巡回四次商次元c4が21以上。全indexed被覆、周期1非交叉成分、全点AS条件・同型・周期・交叉は未完。",
+      "verification": "四辺有限での既知二成分還元と追加周期1接点のc4≥21条件を論理点検。全被覆ではない。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
         "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
         "path": "research/proofs/MODULI_MIXED_FIVE_COMPLETE.tex",
         "blob": "26eeacebe18ab26b5f277ace7b2bc977e14fbd47",
-        "scope": "C5bal同定は完了。次は固定CY零交換子P源の必要な入力のみ。零交差対合の肯定的閉包包含はBASELINE v179。"
+        "scope": "固定as4の全38終端像被覆は完了。今回の有限辺還元は既存の公開成分定理だけを用い、新規の非公開係数入力は不要。"
       }
     },
     {

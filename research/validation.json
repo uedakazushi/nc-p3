@@ -1,26 +1,25 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1863,
+  "mathematical_version": 1864,
   "organization_revision": 6,
-  "scope": "十七既知AS成分と各周期1接点を保持。階数16の幾何学的整な完成基底曲線を用い、PのAS枝と滑らかなWalsh接点を結びCP=Walshを証明した。固定as4の38/38終端の全indexed像を既知十七成分で被覆し、全通常CY像は十一既知成分で被覆する。全indexed対象の被覆、graded像の境界を通る追加成分、周期1非交叉成分の存在・不存在、各成分全AS点・同型・最小周期・交叉は未完。source像被覆をtarget全成分被覆と混同しない。",
+  "scope": "固定as4の38終端の全indexed像は十七既知成分で被覆済み。四辺有限な有限Frobenius領域では、その十七成分の和はWalshと反転Bの和に等しい。他十五成分は特殊点も含めて交わらない。追加の有限辺AS成分は射影次元75以上で、有限辺の周期1接点があればWalsh/B上の特異点かつ巡回四次商次元c4が21以上。全indexed被覆、周期1非交叉成分、全点AS条件・同型・周期・交叉は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:cy-zero-p-in-walsh",
-      "sections/terminal_image_reductions.tex:cor:all-graded-image-seventeen-cover"
+      "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter",
+      "sections/global_component_coverage.tex:cor:extra-finite-component-period-one-trace-gate"
     ],
-    "checked": "整な階数16基底曲線の全九完成恒等式、P節点のAS枝選択、Walsh無限遠点の全テンソル正則極限、平方根被覆の各成分のCP包含、滑らかなWalsh点からの成分同定、固定38終端像被覆への合成。",
-    "limits": "単独自己点検。固定as4の全証明再監査・全indexed被覆・全点分類・形式証明は未完。"
+    "checked": "全通過成分への有限辺次元下界、十七成分の射影次元、有限Frobenius開制限、最小成分Bの一意性、全graded像被覆、二つの極小素による非正則性、接次元56+c4の正確な等式。",
+    "limits": "単独自己点検。新しい有限係数計算は不要。既存定理の全依存再監査、独立監査、全indexed被覆は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public universal completion, P source unique component and both AS signs, theta5 smooth Walsh anchor",
-      "Existing fixed as4 terminal-image reductions; no new external input"
+      "Existing public finite-edge dimension bound,17 component dimensions, unique minimal B, complete adopted graded-image cover and exact quartic cyclic tangent formula. No new external input."
     ],
-    "retained_not_reexecuted": "全2727結果と再現資産を保持。P/Walsh同定と全graded像被覆を追加。",
+    "retained_not_reexecuted": "全2729結果と再現資産を保持。有限辺成分選別と追加周期1接点の必要条件を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,46 +64,39 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_four_fixed_p_walsh_bridge.py",
+      "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Exact kernel/minor, rational identities on integral H, P AS branch, full Walsh gauge limit."
+      "scope": "Expanded TeX paths and labels, JSON references and entry size. README summary shortened without changing proofs."
     },
     {
-      "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/finite-cover-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Project and structure."
+      "scope": "Current theorem and direct dimension/tangent dependencies, plus research plan. No new mathematical finite computation required."
     }
   ],
   "tex": {
-    "result": "PASS",
-    "settings_changed": false,
-    "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper and plan; P-Walsh bridge and all38 terminal-image cover.",
-    "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
-    ],
-    "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
+    "engine": "LuaLaTeX via existing activation and latexmk settings",
     "pages": {
-      "scoped_wrapper": 105,
+      "scoped_wrapper": 3,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "P/Walsh同定と全38終端像被覆の100–102頁をPNG表示確認。数式内の組版誤記を訂正。外部参照の未解決表示は範囲組版に固有で、全TeXラベル構造検査はPASS。"
+    "visual_review": "新しい定理・系を含む範囲組版の2–3頁を画像表示して確認。",
+    "limitations": "External references omitted from scoped wrapper remain unresolved; expanded manuscript label check passes. Full manuscript rebuild and full-page audit not rerun. Generated assets are untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2729,
-    "current_description": "全2727結果と再現資産を保持。CP=Walshと全38終端像被覆を追加。"
+    "result_count": 2731,
+    "current_description": "全2729結果を保持し、二つの論理的帰結を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targeta75dbf5bceaa synchronized in hub9866976ff23d v1.236; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target9af85d50ab81 synchronized in hub6e03938b9afc v1.238; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

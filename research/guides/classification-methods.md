@@ -25,6 +25,7 @@
 
 | 対象領域・義務 | 現在使える結果 | 残る義務との境界 |
 |---|---|---|
+| 四辺有限領域と十七既知成分の交叉 | `global_component_coverage.tex:thm:finite-seventeen-two-component-filter` によりWalshと反転Bだけ | 全有限辺ASの被覆ではない。追加成分の有限辺周期1接点には同節の系によりc4≥21が必要 |
 | 一つでも点射影が正次元の標準有限Frobenius候補 | `unrestricted_corridor_exclusion.tex:cor:all-positive-dimensional-window-decision` に全次数正則性と正則対象間の同型の有限判定 | 全成分の交差・特殊化の一覧とは別 |
 | 四辺有限な標準AS対象間の同型・最小周期 | `planar_point_flags.tex:thm:finite-all-window-keys`。非被約点も含む | 未認証候補のAS性は判定しない |
 | 十五次元成分閉包内の四辺有限候補 | `main_regular_specialization.tex:thm:main-regular-specialization`。経路14・中心剰余13・複体16までの必要十分検査 | 任意の候補がこの閉包に入るとはいわない |

@@ -1149,6 +1149,80 @@ $(1,2,3,5,7,11)$、全行列式は非零定数である。
 \input{../sections/c_ore_bell_boundary}
 \input{../sections/terminal_image_reductions}
 
+\subsection{四辺有限領域における既知被覆と追加成分の接点}
+\begin{theorem}[十七成分から二成分への有限辺還元]
+\label{thm:finite-seventeen-two-component-filter}
+$\mathcal F$ を射影的な標準有限Frobenius atlas、
+$\mathcal F_{\rm fin}$ を四つの点対応が有限な開部分とし、
+$D_{17}$ を既知十七成分の和とする。Walsh成分を $\mathcal W$、反転成分を $\mathcal B$ と書くと
+\[
+ D_{17}\cap\mathcal F_{\rm fin}
+       =(\mathcal W\cup\mathcal B)\cap\mathcal F_{\rm fin}.
+\]
+両辺は有限Frobenius候補の集合としての等号であり、AS性や点スキームの被約性を仮定しない。
+残る十五成分はその特殊点も含めて $\mathcal F_{\rm fin}$ と交わらない。
+$\mathcal W,\mathcal B$ はともに被約二十点のAS窓を持ち、有限辺部分は各成分で非空開である。
+
+固定as4の分類を採用すると、最小周期一の全AS点について
+\[
+ \mathcal K\cap\mathcal F_{\rm fin}\cap\Per_1
+                  \subset\mathcal W\cup\mathcal B
+\]
+となる。従ってこの二成分の外に有限辺AS点があれば、その点は両対称でなく、最小周期一でもない。
+これは有限辺AS全体を二成分で被覆するという主張ではない。
+\end{theorem}
+\begin{proof}
+系\ref{cor:finite-component-dimension-bound}は、四辺有限な有限Frobenius点を通る
+\emph{各}アフィン成分の次元を75以上とする。非零テンソルの倍率を除けば射影次元は74以上である。
+既知十七成分のうち $\mathcal W,\mathcal B$ の次元は75,74であり、残りの最大値は67である。
+十二成分の表、定理\ref{thm:thirteenth-smooth-sixty-five-component}、
+定理\ref{thm:fourteenth-open-orbit-component}とその共役、
+定理\ref{thm:seventeen-distinct-as-components}の次元を使っている。
+有限Frobenius条件は開なので、そこへ制限しても通過する成分の次元は変わらない。
+従って十五成分の任意の点で四辺有限性が否定され、等号を得る。
+一般点の曲線から特殊点へ議論を延ばす必要はない。
+両成分の被約有限AS点は定理\ref{thm:walsh-full-component}、
+\ref{thm:reversible-component}の認証済みの点である。
+点対応は射影族なので有限性は開である。
+
+最小周期一のAS対象は通常graded表示を持つ。
+系\ref{cor:all-graded-image-seventeen-cover}と上の等号が第二の包含を与える。
+有限辺AS点が両対称なら系\ref{cor:finite-as-minimal-component-unique}により
+$\mathcal B$ に入るため、最後の主張も従う。
+\end{proof}
+
+\begin{corollary}[追加有限成分の周期一接点に必要な巡回四次元数]
+\label{cor:extra-finite-component-period-one-trace-gate}
+$T$ を既知十七成分と異なる $\mathcal F$ の既約成分とし、有限辺AS点を一つ含むとする。
+その幾何学的一般点は有限辺ASで、射影次元は75以上、一般の同型類の次元は15以上である。
+$[w]\in T\cap\mathcal F_{\rm fin}$ が最小周期一のAS点なら、
+その点は $\mathcal W\cup\mathcal B$ に属し、全二隣接階数六スキームの特異点である。
+四頂点の関係代数を $A(w)$ とし、巡回四次商の次元を
+\[
+ c_4(w)=\dim_k\bigl(A(w)/[A(w),A(w)]\bigr)_4
+\]
+と置けば、必ず $c_4(w)\ge21$ である。
+特に有限辺・周期一のAS点で $c_4(w)\le20$ なら、そこを通る全成分は
+$\mathcal W,\mathcal B$ のうちその点を含むものに限られる。
+\end{corollary}
+\begin{proof}
+系\ref{cor:finite-as-minimal-component-unique}が、一般点の有限辺AS性と、
+$\mathcal B$ 以外の成分のアフィン次元76以上を与える。
+射影化し、四位置の射影基底群の次元60を引いて二つの下界を得る。
+前定理により指定した周期一点は別成分 $\mathcal W$ または $\mathcal B$ にも入る。
+従ってその局所環には異なる二つの極小素があり、正則局所環ではない。
+アフィン錐上での局所次元は $T$ によって76以上であり、非正則性から接次元は77以上となる。
+定理\ref{thm:four-cycle-cotangent-traces}の正確な等式
+$\dim T_w Z=56+c_4(w)$ が $c_4(w)\ge21$ を与える。
+これは接次元を成分次元と同一視する議論ではなく、異なる通過成分による非正則性を用いている。
+\end{proof}
+
+この還元の後にも、有限辺を持たないAS成分、既知二成分の外の有限辺AS点、
+および $c_4\ge21$ の周期一特殊点を通る追加成分は残る。
+厳密半安定な有限Frobenius候補の全次数AS性は定理\ref{thm:all-finite-windows-semistable}で既知だが、
+その定理だけでは二成分への所属を結論しない。
+逆に安定な候補にも非AS例があるので、安定性をAS認識に代用しない。
+
 \subsection{二つの平方補正による負成分とWalsh成分の接続}
 \begin{theorem}[全母数Ore族と二成分の交叉]
 \label{thm:quantum-two-square-component-bridge}
