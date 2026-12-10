@@ -2344,6 +2344,116 @@ $Z_{xp}$ はこの全係数源の既約な飽和閉包である。
 $W_{xp}$ の包含を合わせれば、記載した混合階数五の全範囲が従う。
 \end{proof}
 
+\begin{theorem}[反対型の四周期基底と全Ore像]
+\label{thm:scalar-minus-five-opposite-ore-image}
+固定as4の\path{MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex}における通常成分
+$Z_{5,\mathrm{opp}}$ の全標準AS点のindexed像は、Ore成分 $\mathcal Q$ に入る。
+特にスカラー負型の $W_{\rm opp}$ の全係数と全AS境界を含む。
+\end{theorem}
+\begin{proof}
+固定表の文字順を $(x,y,p,q)$ とし、補面上の作用を $T$、
+$yx$ の補正を $fp^2+hq^2$ と書く。$T$ は非対角、$T^2=-dI_2$ で、
+$d\ne0$ は $xy$ の係数である。代数閉体上で $\rho^2=d$ を選び、
+$A=T_{12}\ne0$ とする。従って $T_{21}=-\rho^2/A$ である。
+各整数位置 $j$ で、まず
+\[
+ S_j=\operatorname{diag}\bigl((-1)^{j(j-1)/2},
+                  (-1)^{j(j+1)/2},1,(-1)^j\bigr)
+\]
+を作用させる。$S_{j+4}=S_j$ であり、全ての辺で補面は可換となる。
+補面上の $D=\operatorname{diag}(1,-1)$ に対し、二つの交差作用は
+$TD$ と $(TD)^{-1}$ に、$xy$ の係数は $-d$ に変わる。
+平方補正は $fp^2-hq^2$ となり、位置 $j$ に依存しない。
+実際 $DT=-TD$ と $T^2=-dI_2$ が、交差式の交互符号を消す。
+
+次に全位置で
+\[
+ B=\operatorname{diag}\left(I_2,
+            \begin{pmatrix}1&-A/\rho\\1&A/\rho\end{pmatrix}\right)
+\]
+を作用させ、文字順を $(u,X,Y,t)$ に並べ替える。
+後半ブロックは $TD$ を $\operatorname{diag}(\rho,-\rho)$ に対角化する。
+得られる公開完成Ore表示の係数は
+\[
+ \alpha=\rho,\quad\beta=-\rho,\qquad
+ (C_0,C_1,C_2)=
+ \left(f-\frac{A^2h}{\rho^2},\ 2f+\frac{2A^2h}{\rho^2},\
+             f-\frac{A^2h}{\rho^2}\right).
+\]
+特に $YX=\alpha\beta XY+C_0t^2+C_1ut+C_2u^2$ である。
+全四辺の六関係の一致と行変換の単元性は
+\path{computations/verify_external_opposite_carrier_ore.py}で
+$\mathbb Q(\rho,A,f,h)$ 上、$\rho A$ だけを反転して検証する。
+全 $f,h$ と両平方根を含み、母数の零値を一般点の計算で除外していない。
+四周期の可逆基底を整数位置へ反復すると、二次関係イデアルそのものが同型に移る。
+各 $S_j$ が通常自己同型であることは用いない。
+命題\ref{prop:central-pbw-ore-single-face-layer}の全係数定理から $\mathcal Q$ に属する。
+
+固定表の $W_{\rm opp}$ は上の表示で尽くされる。
+$Z_{5,\mathrm{opp}}$ はその逆倍率トーラスによる通常twistの飽和閉包である。
+twistはindexed類を変えず、最高核直線の正則射と閉逆像により、
+その閉包の全標準AS境界にも同じ包含が延びる。
+\end{proof}
+
+\begin{theorem}[非対角補正成分の全CY像への包含]
+\label{thm:scalar-minus-five-off-cy-image}
+固定as4の\path{MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex}の通常成分
+$Z_{5,\mathrm{off}}$ の全標準AS点のindexed像は、十一既知成分と
+$\mathcal C_P$ の和に含まれる。
+\end{theorem}
+\begin{proof}
+同定理の第二行を、原典の文字順 $(x,y,p,q)$ と
+$\xi=i$、係数 $(r,y_1,y_2,\alpha,\beta)$ で取る。
+$H=\operatorname{diag}(1,-1,i,-i)$ はその通常自己同型で、
+最高交叉直線への指標は $-1$ である。
+これを非連結自己同型群の行列式から推測するのではなく、全係数で検査する。
+外部六関係を $R$ とし、対称六次行列 $C$ を用いて最高を $R^{\mathsf t}CR$ と回収する。
+\path{computations/verify_external_character_gram.py}は
+$\mathbb Q(i)(r,y_1,y_2,\alpha,\beta)$ 上で全256巡回等式、
+六行ピボットと $\det C$ の単元性を確認する。
+反転する非定数式は $(r-1)(r-i)(r+i)$ の因子だけである。
+全36支持で $H$ の四文字の倍率の積は $-1$ である。
+隣接像が六次元なので、この最高の指標恒等式からも $H$ の全関係保存が従う。
+
+$H^4=I$、元の中山が $-I$ なので、補題\ref{lem:top-character-spectral-twist}から
+右twistの中山は恒等となる。twistはindexed類を保ち、
+系\ref{cor:all-cy-eleven-plus-p-cover}が所定の閉な有限和への所属を与える。
+係数の零値や特殊 $r$ を接次元から排除してはいない。
+固定源はこの正規化の既約な飽和閉包であり、上の開は非空で稠密である。
+最高直線の正則開上の閉逆像を用いれば、全標準AS境界へ包含が延びる。
+境界点自身にも同じ通常自己同型が残るとは主張しない。
+\end{proof}
+
+\begin{theorem}[純補面成分の全反転像]
+\label{thm:scalar-minus-five-pure-reversible-image}
+固定as4の同ファイルにおける純補面の通常成分 $Z_{5,P}$ の
+全標準AS点のindexed像は、反転74次元成分 $\mathcal B$ に含まれる。
+\end{theorem}
+\begin{proof}
+固定\path{thm:moduli-mixed-five-pure-complement}の稠密表示を用いる。
+原典の $r=-1$、$Y=yD,Z=zD$、$X_{12}=1,X_{21}=yz-1$ とし、
+残る平方補正を $(\alpha,\beta)$ と書く。文字順は $(x,y,p,q)$ である。
+六関係から対称Gramを用いて最高 $w$ を回収し、
+\[
+ E=\operatorname{diag}(-1,-1,1,1),\qquad
+                 b=(I\otimes I\otimes E\otimes E)w
+\]
+とする。$\mathbb Q(y,z,\alpha,\beta)$ 上で
+$b_{abcd}=b_{cbad}=b_{adcb}$ が全256語について成立する。
+この四母数族では最高の係数、関係の六次ピボット、Gramの行列式に
+非定数分母や零因子の除外は必要ない。
+\path{computations/verify_external_character_gram.py}は全巡回式と単元階数6を、
+\path{computations/verify_external_opposite_symmetry.py}は全対向恒等式と
+一般階数 $(6,6,8)$ を検証する。有限計算からAS性を結論してはいない。
+
+元の全AS域は固定源の全次数定理による。
+$E$ は可逆なので実際の四位置同型であり、
+定理\ref{thm:all-bisymmetric-as-closure}から全AS表示像は $\mathcal B$ に入る。
+固定源の全係数空間は既約で、$W^2=0$ の上に垂直成分はないことも原典で示されている。
+従ってこの稠密表示と最高直線の正則射への閉逆像により、
+省いた基底正規化の境界を含む $Z_{5,P}$ の全標準AS点へ包含が延びる。
+\end{proof}
+
 \begin{theorem}[一般化Weyl源の全負成分像]
 \label{thm:scalar-minus-five-weyl-negative-image}
 固定as4の\path{MODULI_MIXED_FIVE_EVEN_WEYL.tex}の通常成分

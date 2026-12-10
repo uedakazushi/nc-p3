@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v160
+# 依存・一次文献・証明位置 — 2026-12-09 / v161
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1487,3 +1487,20 @@ Weyl源は固定七係数表示のdetT=i切断。Tを対角化しFの両平方�
 残余の観測：WoppのEVEN_ZERO_SELF第三行(ξ,y0,α,β)=(3,1,1,2)はQ上のAS点でopp12,affT<=63,orbit60。QH3のη=(1+i)/sqrt2,λ=0,1はQ(i,sqrt2)上で全最高回収を行い、良97,i22,sqrt2→14でopp10/12,affT<=66,orbit61。いずれも所属証明は未決である。
 
 次手の固定取得：MODULI_MIXED_FIVE_TWO_SQUARES_CLOSURE.tex（blobdb1f436fc5f9c68e9a3dbe488ceb14c82c06c678）の1–221行を読み、全二平方境界、Z5balの認証点(2,4,3,5)、全balanced閉包とJordan衝突の入口を確認。末尾の衝突証明は未読。SCALAR_MINUS_ZERO_RANK_FIVE_FOUR_BOTH_BALANCED_RATIONAL_BASE.tex（blob6848ca0d9708ceea8078d71a4bff944d98653ec3）は全文読取。code/verify_moduli_mixed_five_two_squares_closure.py（blob88fb0826c7c2de4dcb1bf3b7ea84de2e11d762ac）はimportsとverify_three_eigenvaluesだけを読んだ。MODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）は取得のみ。既存固定MODULI_SIGNED_FOUR_ODD（blobb6573fb1b0a3525129be0cc8061b24c4a92938ca）も全証明を再読し、有限射影群の仮定を正次元群へ無条件に使わないことを確認した。
+
+
+### 混合階数五の反対型・非対角補正・純補面の全像
+固定MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex（blobb051f21aae393b21b9c70468f169aa28ee1e464e）の全証明を読み、全AS域、三つの自己対合零閉包、Z5oppの通常torus-twist閉包、純補面Z5Pの既約性と全境界包含を採用した。新規比較は原稿の三定理SCALAR-MINUS-FIVE-OPPOSITE-ORE-IMAGE / OFF-CY-IMAGE / PURE-REVERSIBLE-IMAGEである。外部AS性・被覆と内部の全係数恒等式を区別する。
+
+反対型の再現：同原典第三行の六関係を文字x,y,p,qで取り、d=rho²,T12=A,T21=-rho²/Aを代入する。parameters=[rho,A,f,h]とrelationsをverify_external_opposite_carrier_ore.pyへ渡す。rho*Aだけを反転した有理係数環で、原稿の四周期S_jと共通B、公開順序(u,X,Y,t)への置換による全四辺の行空間一致と単元行変換を確認。f,hの零値を含む。最高の個別標本や接次元による所属判定ではない。
+
+他二族は固定code/verify_moduli_mixed_five_even_zero_self.py（blob4f63be4cc68d27f88dd9067aaad761817bbc837b）を全文読取り、chart('off')とchart('pure opposite')の六列を使う。Jの定義だけをcode/verify_scalar_minus_zero_rank_five_complement_pure.py（blobd5ca3020ff61920664e08eba63e8cfa37f9f730f、冒頭55行）とcode/verify_scalar_minus_one_odd_three_eigenvalues.py（blobff0cd3ab6b67489891b8431596711355dd836370、冒頭35行）から取得。係数表自体は本repoへ保存しない。
+
+各六列を転置してRとし、Cを対称6x6の21変数として全256巡回式を解く。一意のGram直線を最初の非零最高係数1で規格化する。verify_external_character_gram.pyへoffはparameters=[r,y,z,alpha,beta],units=[r-1,r-I,r+I],pivot_columns=[1,2,3,6,7,11],order4,weights[0,2,1,3],character2を渡す。全36支持と単元階数6を確認。pure oppositeはparameters=[y,z,alpha,beta],units=[1],同pivot、恒等weightsで全40支持の巡回Gramを確認した。次にpureの最高をverify_external_opposite_symmetry.pyへ、order4,root_symbol=zeta,nakayama_exponents=[2,2,2,2],opposite_diagonal=[-1,-1,1,1],units=[]で渡し、全256対向等式と一般階数6,6,8を確認。全四母数は多項式で、非定数の除算・行列式除外を要しない。offのCY比較に除外した源のAS値や純補面の基底正規化境界は、固定既約源と最高直線の閉逆像で全て含める。
+
+### 残る釣り合い型の固定AS点と再開入力
+Z5balの認証点(R,V,H,U)=(2,4,3,5)は固定TWO_SQUARES_CLOSUREの全次数入力を採用。以下のcodeは同じ固定commitの読み取りだけで用いた：RATIONAL_BASEと同名code（blob43b6e73a5cd05d67539c68aed49e6d36efb0101a、全文）、BALANCED_CONICSと同名code（blob465d6600e1d5bcf871524915a490a3f06a2392dc、全文）、BALANCED_REGULARと同名code（blobd1f89f6ff987af7397f68ceb757b0fafefe21417、1–95行）。全てcode/verify_scalar_minus_zero_rank_five_four_both_balanced_から始まる.pyである。coefficients(2,4,3,5)からgeneral()の七係数を復元し、native_tensorを用いる。
+
+native_tensorはcode/verify_scalar_minus_zero_rank_five_complement_rank_one.py（blob456f44f13122f391b1a7baf7d5bbe77a3813feed、全文）。off行列はcode/verify_scalar_minus_zero_rank_five_four_negative_mixed_primitive.py（blob12ab6b4c4c9ef2131b55380b22e2e8e12e29360b、全文）。cross・Gram変数順と交代符号はcode/verify_scalar_minus_zero_rank_five_complement_jordan_final.py（blobdfa053282a49b4fe5a4f8e26531409bfc3da52cc、冒頭60行）、code/verify_scalar_minus_one_odd_remaining_rank_five.py（blob816c2f6f18296d148da9ca1d5459836e6f7ff7e3、冒頭60行）。固定MODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）は1–140行の三支持・二支持の肯定的包含を読取。残りは未読。
+
+回収した有理16x16最高は巡回、階数6で、その六列から全480交叉式の一次元核を再計算し元最高と比例一致した。verify_external_finite_window.py --ranks-onlyへの良97還元で隣接6,6、opp16、affT<=76、orbit61を得た。これは滑らかさ・成分所属の証明ではない。二回転表示の差H=M-P02Mを二つの外積空間で読み、Klein対合Jに対してH^t J^-1 HはJの倍でないことをQ上で確認した。今の二移動を直接体積整列する方法の障害であり、別の二移動やWalsh成分への所属を否定しない。QH3の中山-Iは既知零補正C65点の全graded fiberの四スペクトルにないため、同一点への直接同型も次手から除いた。

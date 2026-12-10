@@ -1,33 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1839,
+  "mathematical_version": 1840,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆を保持。スカラー負型は全反転偶部分、全正交換子域、全m4,m6を被覆済み。零交換子m3は冪零全B・Zzb全P。m5は全ZxpとWdiagが明示四乗根twistでQ、全Z5WeylとWWeylが四位置指標基底とKlein逆捻りで負成分C-へ入る。全AS境界・Jordan補面も含む。残りはm3の通常Y、m5のZ5bal,Z5off,Z5P,Wopp,QH3四閉包、RP2、三重符号、位数4X、CP=Walsh、大域全被覆・各成分全点分類。",
+  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆を保持。スカラー負型は全反転偶部分、全正交換子域、全m4,m6を被覆済み。零交換子m3は冪零全B・Zzb全P。m5は全ZxpとWdiagがQ、全Z5WeylとWWeylがC-。新たに全Z5oppとWoppを四周期基底でQ、全Z5offを有限指標twistでCY像、全Z5Pを両対向対称化でBへ含めた。全AS境界を含む。残りはm3の通常Y、m5のZ5balとQH3四閉包、RP2、三重符号、位数4X、CP=Walsh、大域全被覆・各成分全点分類。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v160",
+  "source_baseline": "research/BASELINE.md v161",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-diagonal-ore-image",
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-weyl-negative-image"
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-opposite-ore-image",
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-off-cy-image",
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-five-pure-reversible-image"
     ],
-    "checked": "全Zxpの直接完成Ore表示、全Weyl源の指標基底とKlein逆捻り、全AS carrier閉包への延長。通常twistとコサイクル操作を区別。",
-    "limits": "単独自己点検。全源被覆・閉包・全次数ASは採用入力で全独立監査ではない。m5残る八閉包、通常Y全像、他終端、大域被覆・全点分類は未完。"
+    "checked": "反対型の全四辺Ore比較、非対角補正の全最高指標とCYtwist、純補面の全対向対称化、三源の全AS閉包への延長。",
+    "limits": "単独自己点検。全源ASと尽性・既約閉包は採用入力で全独立監査ではない。残る釣り合い型・QH3四閉包、通常Y、他終端、大域被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned whole Zxp Ore carrier and Wdiag/Jordan closure inclusions",
-      "Pinned determinant-i generalized-Weyl source and its torus-twist carrier",
-      "Exact full-domain completed-Ore relation comparison",
-      "Exact highest Gram and four-position character gauge before Klein untwist, all256 coefficients and color ranks"
+      "Pinned EVEN_ZERO_SELF whole-source and carrier closure theorems",
+      "Four-periodic indexed relation gauge to the completed Ore family",
+      "Full rational-function-field Gram, finite character and opposite symmetry identities",
+      "Pinned balanced AS point with exact highest-line recovery and separate modular rank bounds"
     ],
-    "retained_not_reexecuted": "全2684結果と資産を保持。二結果と直接依存のみを検証。",
+    "retained_not_reexecuted": "全2686結果と資産を保持。三結果と直接依存のみを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/MODULI_MIXED_FIVE_EVEN_WEYL.tex",
-      "blob": "d5d68d4fa61ad34bc12a1400fe85125ad4a423b3",
-      "scope": "Full source and carrier proof read; XP_CLOSURE and COMPLETE also adopted. Next source ranges and concrete points listed in BASELINE."
+      "path": "research/proofs/MODULI_MIXED_FIVE_EVEN_ZERO_SELF.tex",
+      "blob": "b051f21aae393b21b9c70468f169aa28ee1e464e",
+      "scope": "Full proof adopted. Fixed code inputs and balanced restart point in BASELINE; no source writes or private coefficient tables retained in target."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -67,31 +68,36 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_ore_carrier_twist.py --input PATH",
+      "command": "python computations/verify_external_opposite_carrier_ore.py --input PATH",
       "result": "PASS",
-      "scope": "All five parameters, ell*v*eta localization, source fourth-root cover, all six rows and unit row change. Includes f,h zeros."
+      "scope": "Q(rho,A,f,h), onlyrho*A inverted, allfour edges, allsix rows, every basis and row determinant a unit; includeszero square coefficients."
     },
     {
       "command": "python computations/verify_external_character_gram.py --input PATH",
       "result": "PASS",
-      "scope": "Weyl full cyclic Gram overQ(i)(a,b), unit pivots offab(b²-1); additional diagonal scalar-minus full four-parameter character checked."
+      "scope": "Off fullfive-parameter top and character-1 withr-1,r-i,r+i units. Pure fullfour-parameter polynomial top, constant unit pivots/Gram; all256 cyclic identities."
     },
     {
       "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
       "result": "PASS",
-      "scope": "Weyl original top, four rational slot bases, Q(zeta8)(a,b), all256 identities, totalKlein character1, colors1122. Existing N22 constant-base mode also passes."
+      "scope": "Pure fullfour-parameter polynomial top, bothopposite swaps, all256 identities, generic6,6,8 ranks."
+    },
+    {
+      "command": "python computations/verify_external_finite_window.py --ranks-only --input PATH",
+      "result": "PASS",
+      "scope": "Balanced fixedAS point good97: adjacent6,6,opposite16,affT<=76,orbit61. Onlylinear bounds, notsmoothness or component membership."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Project and research-structure checks plus git diff --check; no mathematical exhaustiveness inferred."
+      "scope": "Project/structure checks only."
     }
   ],
   "tex": {
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore wrapper: 67 pages; new carrier theorems and adjacent dependencies on pages 42–44 visually inspected. Plan: 5 pages. Both LuaLaTeX builds passed; no Overfull/Underfull/error diagnostics.",
+    "scope": "Scoped terminal/Ore wrapper:69 pages; the three new theorems and adjacent proofs onpages42–44 visually inspected. Plan:5 pages. Both LuaLaTeX builds passed, no Overfull/Underfull/errors; external scoped references remain intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -101,15 +107,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2686,
-    "current_description": "全2684結果を保持。全ZxpのQ像と全Z5WeylのC-像を追加。"
+    "result_count": 2689,
+    "current_description": "全2686結果を保持。反対型全Q・非対角補正全CY像・純補面全Bの三包含を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetba04e00a58b7 synchronized in hubc0053526faef v1.203; full readback verified. Current result synchronization follows target save.",
+    "shared_hub": "Previous targetde54b16d6ce8 synchronized in hub45dc5dd1c742 v1.204; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
