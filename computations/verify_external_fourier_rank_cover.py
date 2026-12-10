@@ -47,6 +47,11 @@ Optional `minor_zero_witness`, a list of rational parameter values, verifies
 that every selected minor vanishes there while every allowed unit is nonzero.
 It uses exact specialized rational matrices, independently of expanded
 polynomial determinants. This option requires native determinants.
+Optional `compute_selected_minors_only` stops after exact native determinants
+without attempting a covering ideal. `--save-minors` exports their checked
+polynomials to an external temporary file, allowing subsequent ideal and
+factor calculations to reuse them. Such output alone is not a full-rank
+certificate; only the actual unit-pivot rank bound is reported.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -128,11 +133,12 @@ def normalize_unit_minor(matrix, factors):
     return matrix, row_scale, column_scale
 
 
-def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
+def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_minors=None):
     rational_blocks = data.get('rational_character_blocks', False)
     number_of_blocks = 3 if rational_blocks else 4
     selected = set(range(number_of_blocks)) if sectors is None else set(sectors)
     assert selected and selected <= set(range(number_of_blocks))
+    assert save_minors is None or data.get('native_determinants', False)
     parameters = tuple(sp.Symbol(p) for p in data['parameters'])
     assert parameters and len(set(parameters)) == len(parameters)
     pencil_name = data.get('pencil_preserving_variable')
@@ -759,6 +765,7 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
     results = []
     pencil_records = []
     pencil_exports = []
+    minor_exports = []
     recorded_by_sector = {}
     characters = ([field.one, None, -field.one] if rational_blocks
                   else [field.one, parse('I'), -field.one, parse('-I')])
@@ -863,6 +870,10 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
         divisorial_only = data.get('divisorial_rank_drop_only', False)
         assert not divisorial_only or (native_determinants
                                       and not data.get('all_residual_minors', False))
+        compute_minors_only = data.get('compute_selected_minors_only', False)
+        assert not compute_minors_only or (native_determinants
+                                          and not data.get('all_residual_minors', False)
+                                          and not divisorial_only)
         zero_witness = data.get('minor_zero_witness')
         if zero_witness is not None:
             assert native_determinants and len(zero_witness) == len(parameters)
@@ -887,6 +898,7 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                       +f',u),dp; {extension}\n'
                       +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')
         minors = []
+        exported_polynomials = []
         determinant_gcd = None
         for k, sample in enumerate([] if data.get('all_residual_minors', False) else data['samples']):
             values = sample['values']
@@ -912,6 +924,9 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                 normalization['determinant_terms'] = len(determinant)
                 determinant, _ = strip_unit_factors(determinant)
                 normalization['stripped_determinant_terms'] = len(determinant)
+                if save_minors:
+                    exported_polynomials.append({'rows': a, 'columns': b,
+                                                 'polynomial': str(determinant)})
                 if divisorial_only:
                     determinant_gcd = (determinant if determinant_gcd is None
                                        else determinant_gcd.gcd(determinant))
@@ -928,6 +943,22 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
             print(json.dumps({'sector': sector, 'selected_minor': k, **normalization}), flush=True)
             if divisorial_only and determinant_gcd.is_ground:
                 break
+        if save_minors:
+            minor_exports.append({'sector': sector, 'unit_pivots': pivots,
+                                  'required_residual_rank': residual,
+                                  'minors': exported_polynomials})
+            Path(save_minors).write_text(json.dumps({
+                'parameters': data['parameters'], 'unit_polynomials': data['unit_polynomials'],
+                'blocks': minor_exports,
+                'limits': 'Exact selected determinants up to allowed units; no full covering claim.'}, indent=2)+'\n')
+        if compute_minors_only:
+            results.append({'character': character_label, 'dimension': dimension,
+                            'unit_pivots': pivots, 'rank_lower_bound': pivots,
+                            'residual_minor_size': residual, 'selected_minors': minors,
+                            'full_rank_at_every_point': 'not_certified'})
+            print(json.dumps({'sector': sector, 'selected_minor_count': len(minors),
+                              'result': 'PARTIAL_SELECTED_MINORS'}), flush=True)
+            continue
         if divisorial_only:
             assert determinant_gcd is not None and determinant_gcd.is_ground and determinant_gcd
             results.append({'character': character_label, 'dimension': dimension,
@@ -1006,6 +1037,7 @@ if __name__ == '__main__':
     parser.add_argument('--input', required=True)
     parser.add_argument('--save-bezout', help='Write optional exact row-combination replay data outside the repository.')
     parser.add_argument('--save-pencil', help='Write checked reduced pencils to an external temporary file.')
+    parser.add_argument('--save-minors', help='Write checked native selected determinants to an external temporary file.')
     parser.add_argument('--sector', action='append', type=int, choices=range(4),
                         help='Verify only this character, repeatable; partial runs assert no total quotient bound.')
     parser.add_argument('--flint', action='store_true',
@@ -1015,4 +1047,4 @@ if __name__ == '__main__':
         from exact_mpoly_backend import flint_polynomials
     with flint_polynomials() if args.flint else nullcontext():
         print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout,
-                                     args.sector, args.save_pencil), indent=2))
+                                     args.sector, args.save_pencil, args.save_minors), indent=2))

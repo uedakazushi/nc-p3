@@ -2,7 +2,7 @@
   "schema_version": 4,
   "project_id": "nc-p3",
   "date": "2026-12-10",
-  "version": 1894,
+  "version": 1895,
   "organization_revision": 6,
   "canonical": "github:uedakazushi/nc-p3/main",
   "status": "classification_incomplete",
@@ -12,13 +12,13 @@
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全域の残余階数9/16/17と42/9の特異点数上界を保持し、通常CY特異逆像の次元を高々2と証明した。一般の三母数基礎上ではAS直線全体が通常CY滑らかで、全点が通常CY特異となる基礎の閉集合は次元高々1。四小行列式の厳密gcd=1を認証。一方、選択10式すべてが消える滑らかなAS点を得たので、この10式の全域被覆計算は不成立として停止した。全indexed特異軌跡・全基礎・全target被覆・完全分類は未完。"
+    "note": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC通常CY特異逆像は次元<=2、一般基礎の全AS直線は通常CY滑らか。一次残余9/16/17と全特異ファイバー外の42/9上界を保持する。第三の一般単元消去は47 pivot・19x48・必要階数14まで認証したが残余は三次。旧10式の許容共通零点を拾う新しい6次小行列式を厳密に得た。二因子の同時消失16候補のうち5候補は許容単元積の明示的イデアル所属で排除。残り11候補は未決。全indexed特異軌跡・全基礎・全target被覆・完全分類は未完。"
   },
   "resume_point": {
     "mode": "active",
     "candidate_task_id": "GLOBAL-005",
     "candidate_work_card": "as4-component-complement",
-    "next_action": "FDC通常CY特異逆像は四母数上で余次元>=2、一般基礎の全AS直線は通常CY滑らかと確定。次は残る余次元>=2の領域を、追加小行列式と因子構造で覆う。既存10式は(p,m,eta,xi)=(3/20,0,4/5,-5/128)で全部零だが、元の四階数は61/57/61/57で滑らか。この10式だけの単位イデアル計算を再実行しない。新しい標本をこの点へ合わせ、良97なら[5,0,59,28]を候補とし、全許容単元を再確認して別chartを得る。公開Fourier検証器のnative_determinantsとdivisorial_rank_drop_onlyは四小行列式でgcd=1を再現し、全点階数とは区別する。minor_zero_witnessで選択式の許容零点を厳密確認できる。低次数の全基礎判定には9/16/17次、37/65/69行の条件を使う。中央縮約はfractional_residue=true、98 pivot・22x87。全indexed特異性には中央と第三も必要で、通常CYの結論を転用しない。BASELINEの固定入力から再開し、巨大な選択式イデアルの展開を反復せず、低次因子や全残余行空間から幾何学的に縮約する。",
+    "next_action": "FDCの残る余次元>=2領域を因子構造と全残余行空間で覆う。旧10小行列式だけの全域単位イデアル計算は不成立なので再実行しない。良97の[5,0,59,28]・shuffle_seed=10から追加6小行列を選ぶと、55 pivot後の行[5,3,2,1,8,10]・列[4,33,19,6,15,0]となり、旧共通零点(3/20,0,4/5,-5/128)で非零。公開compute_selected_minors_onlyと--save-minorsで厳密多項式を外部保存し、以後の因子・イデアル計算は再利用する。旧10式の33因子から二因子で全10積を零にする16組を抽出すると5組はAS単元積の所属で排除される。公開verify_external_factor_exclusions.pyは成功時にlift係数の恒等式も確認し、残りはUNKNOWNとする。BASELINEの正規化と再現設定を使う。第三は一般消去で19x48・必要階数14、xi次数3。中央は一次22x87・必要階数16を保持。全indexed特異性には三指標すべてが必要であり、通常CYの結論を転用しない。大量の小行列式を作る前に、AS条件と因子の両立性や低次数の残余表示で縮約する。",
     "candidate_details": "research/results/tasks.json",
     "startup_reading": "python scripts/research_context.py status"
   },

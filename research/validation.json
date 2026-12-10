@@ -1,25 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1894,
+  "mathematical_version": 1895,
   "organization_revision": 6,
-  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全域の残余階数9/16/17と42/9の特異点数上界を保持し、通常CY特異逆像の次元を高々2と証明した。一般の三母数基礎上ではAS直線全体が通常CY滑らかで、全点が通常CY特異となる基礎の閉集合は次元高々1。四小行列式の厳密gcd=1を認証。一方、選択10式すべてが消える滑らかなAS点を得たので、この10式の全域被覆計算は不成立として停止した。全indexed特異軌跡・全基礎・全target被覆・完全分類は未完。",
+  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC通常CY特異逆像は次元<=2、一般基礎の全AS直線は通常CY滑らか。一次残余9/16/17と全特異ファイバー外の42/9上界を保持する。第三の一般単元消去は47 pivot・19x48・必要階数14まで認証したが残余は三次。旧10式の許容共通零点を拾う新しい6次小行列式を厳密に得た。二因子の同時消失16候補のうち5候補は許容単元積の明示的イデアル所属で排除。残り11候補は未決。全indexed特異軌跡・全基礎・全target被覆・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v194",
+  "source_baseline": "research/BASELINE.md v195",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
+      "sections/terminal_image_reductions.tex:prop:fdc-global-reduced-pencils",
       "sections/terminal_image_reductions.tex:prop:fdc-cy-singular-codimension"
     ],
-    "checked": "四つの選択小行列式のgcd=1から、四変数UFD上の共通零点次元<=2を導き、体拡大・許容局所化・通常CY特異逆像へ適用。構成可能像の次元と全ファイバー相対次元1により、一般基礎の全AS通常CY滑らかさと全通常CY特異基礎の次元<=1を点検。選択10式の許容共通零点と実際の滑らかさを区別。",
-    "limits": "単独自己点検。gcd=1は単位イデアルとは異なる。全indexed特異軌跡・全基礎・全target被覆・完全分類・独立監査・新規性は未完。"
+    "checked": "第三指標の一般単元消去で追加3 pivotと全域階数恒等式を点検。残余は三次なので一次ペンシルの点数上界と区別。新小行列式は旧許容共通零点で非零だが全被覆とはしない。5因子対のAS排除はU=a*f+b*gの明示的多項式恒等式に基づく。",
+    "limits": "単独自己点検。残り11因子対はUNKNOWNで非空とはしない。全indexed特異軌跡・全基礎・全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
       "No new external source. Previously certified global FDC relation pencil, all-domain AS conditions, rank-drop gate and bounded-Bezout criterion.",
       "Leading coefficient normalization by allowed base units; exact constant pivot staircase, keeping rank contributions distinct."
     ],
-    "retained_not_reexecuted": "全2777既存結果と証明・再現資産を保持し、新規一結果を追加。全域三ブロック縮約と旧全族認証を保持し、一括再計算はしない。",
+    "retained_not_reexecuted": "全2778既存結果と証明・再現資産を保持し、既存縮約命題へ第三の一般消去を追加。通常CY余次元結果と旧全族認証は保持し、一括再計算はしない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -64,24 +65,24 @@
   },
   "current_checks": [
     {
-      "command": "Public Fourier verifier --flint --sector0, native_determinants=true, divisorial_rank_drop_only=true on the first four samples",
-      "result": "PASS_NO_DIVISOR",
-      "scope": "55 allowed pivots; four6-minors computed exactly. Stripped determinant gcd term counts30086,2255,48,1. Full rank at every point is explicitly not certified."
+      "command": "Public Fourier verifier --flint --sector2, pencil_staircase, fractional_residue and pencil_general_finish",
+      "result": "PASS_REDUCTION_ONLY",
+      "scope": "44+3 pivots, residual19x48 of required rank14. Every xi numerator degree<=3 and denominator degree0. Full residual rank remains PARTIAL."
     },
     {
-      "command": "Exact factorization identities and rational evaluation of all ten selected determinants",
-      "result": "PASS",
-      "scope": "All factor products checked over Q; all ten vanish at(3/20,0,4/5,-5/128), where every original AS unit is nonzero. The selected ideal cannot be a unit; unfinished Singular computation stopped."
+      "command": "Public native selected-minor-only mode with --save-minors at good97 sample[5,0,59,28], seed10",
+      "result": "PASS_EXACT_MINOR_ONLY",
+      "scope": "Rows[5,3,2,1,8,10], columns[4,33,19,6,15,0]. Stripped polynomial28603 terms; agrees up to a nonzero rational scalar with independent construction from the polynomial remainder; nonzero at(3/20,0,4/5,-5/128). Full covering remains PARTIAL."
     },
     {
-      "command": "Original four-character verifier at the selected-minor zero witness",
-      "result": "PASS",
-      "scope": "Exact Q(i) ranks61/57/61/57, quotient20; the witness is indexed smooth by the retained dimension lower bound."
+      "command": "python computations/verify_external_factor_exclusions.py on16 pairs, max_power=1",
+      "result": "PASS_FIVE_EXCLUSIONS",
+      "scope": "Five unit-product membership certificates with explicit polynomial lift identities. Eleven UNKNOWN, with no nonemptiness or dimension claim."
     },
     {
-      "command": "Public selected-minor zero-witness mode",
+      "command": "Synthetic factor-exclusion inputs with U=x+y and ideals(x,y),(x^2,y^2)",
       "result": "PASS",
-      "scope": "Allowed-unit nonzero and independently specialized rational6x6 determinants checked at the witness."
+      "scope": "At power bound1 the results are1/UNKNOWN; at bound3 they are1/3. All successful polynomial identities checked."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -89,7 +90,7 @@
       "scope": "Paths, labels, old result preservation and bounded entries."
     },
     {
-      "command": "Scoped LuaLaTeX of codimension theorem and direct dependencies; research/plan_ja.tex",
+      "command": "Scoped LuaLaTeX of strengthened third-block reduction and direct dependencies; research/plan_ja.tex",
       "result": "PASS",
       "scope": "Changed mathematics and direct dependencies."
     }
@@ -101,7 +102,7 @@
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Changed scope pages8–10 and plan page4 viewed; codimension theorem, proof, distinction from the selected ideal and Japanese text legible. No overfull or underfull boxes.",
+    "visual_review": "Changed scope pages6–8 and plan page1 viewed; additional third-block rank identity and proof legible. No overfull or underfull boxes.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -114,14 +115,14 @@
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
     "result_count": 2778,
-    "current_description": "全2777既存結果を保持し、FDC通常CY特異逆像の余次元を一結果として追加。"
+    "current_description": "全2778既存結果を保持し、既存縮約命題と再現資産を強化。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetc10f5616490e synchronized in hub9a22c7904e3b v1.268; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target1608779fb986 synchronized in hubc4e134716439 v1.270; full readback equality verified. Concurrent changes to other rows and the hub date were preserved. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
