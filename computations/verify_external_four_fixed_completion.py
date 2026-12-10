@@ -7,11 +7,12 @@ No external coefficient table is included. AS regularity and ambient
 component membership are NOT inferred from these rank-six equations.
 """
 import argparse
-from itertools import product
+from itertools import product, combinations
 import json
 from pathlib import Path
 
 import sympy as s
+from flint import fmpq_mat
 from sympy.polys.matrices import DomainMatrix as DM
 
 WORDS = list(product(range(4), repeat=4))
@@ -45,7 +46,37 @@ def universal_cross_space():
     return cross_basis, zero_positions
 
 
-def certificate(data, expected_degree=None):
+def rational_hilbert_prefix(w):
+    """Exact quadratic quotient dimensions through degree five, at both parities."""
+    relations = []
+    for shift in range(2):
+        order = tuple((shift+j) % 4 for j in range(4))
+        cut = s.Matrix(16, 16, [w[INDEX[tuple(q[order.index(j)] for j in range(4))]]
+                                for q in WORDS])
+        rows = cut.rref()[0][:6, :]
+        assert all(z.is_Rational for z in rows)
+        relations.append([[str(z) for z in row] for row in rows.tolist()])
+    prefixes = []
+    for parity in range(2):
+        dimensions = [1, 4, 10]
+        for degree in (3, 4, 5):
+            words = list(product(range(4), repeat=degree))
+            index = {q: j for j, q in enumerate(words)}
+            rows = []
+            for slot in range(degree-1):
+                for relation in relations[(parity+slot) % 2]:
+                    for other in product(range(4), repeat=degree-2):
+                        row = [0]*len(words)
+                        for a, b in product(range(4), repeat=2):
+                            row[index[other[:slot]+(a, b)+other[slot:]]] = relation[4*a+b]
+                        rows.append(row)
+            _, rank = fmpq_mat(rows).rref()
+            dimensions.append(len(words)-rank)
+        prefixes.append(dimensions)
+    return prefixes
+
+
+def certificate(data, expected_degree=None, hilbert_obstruction=False):
     extensions = [s.sympify(z) for z in data.get('extensions', ['I'])]
     field = s.QQ.algebraic_field(*extensions)
 
@@ -113,6 +144,7 @@ def certificate(data, expected_degree=None):
         assert degree == expected_degree
     actual = (m.extract(A, B)-k/2).applyfunc(normal)
     completed = []
+    excluded = []
     for point in points:
         zz = sum((t*b for t, b in zip(point, basis)), s.zeros(6)).applyfunc(normal)
         cc = (k/2+zz).applyfunc(normal)
@@ -121,10 +153,37 @@ def certificate(data, expected_degree=None):
         assert all(normal(x) == 0 for x in ee-ff.T*q*ff)
         assert all(not ee[i, j] for i, j in zero_positions)
         completed.append(zz)
+        if hilbert_obstruction:
+            full = s.zeros(16)
+            for ii, i in enumerate(A):
+                for jj, j in enumerate(A):
+                    full[i, j] = d.to_Matrix()[ii, jj]
+                for jj, j in enumerate(B):
+                    full[i, j] = full[j, i] = cc[ii, jj]
+            for ii, i in enumerate(B):
+                for jj, j in enumerate(B):
+                    full[i, j] = ee[ii, jj]
+            tensor = list(full)
+            corners = []
+            for shift in range(2):
+                for left in combinations(range(4), 2):
+                    for right in combinations(range(4), 2):
+                        if all(not normal(value) for word, value in zip(WORDS, tensor)
+                               if word[shift] in left and word[shift+1] in right):
+                            corners.append({'edge_parity': shift,
+                                            'left': list(left), 'right': list(right)})
+            if corners:
+                assert zz != actual and zz != -actual
+                prefix = rational_hilbert_prefix(tensor)
+                assert prefix == [[1, 4, 10, 20, 35, 64]]*2
+                excluded.append({'zero_relation_corners': corners,
+                                 'exact_hilbert_prefixes': prefix})
     assert actual in completed
+    if hilbert_obstruction:
+        assert degree == 4 and len(excluded) == degree-2
     # Equality of dimension and the number of distinct field-rational points
     # proves the entire zero-dimensional algebra is reduced; no sample test.
-    return {'status': 'PASS', 'field': str(field),
+    result = {'status': 'PASS', 'field': str(field),
             'cross_difference_zero_space_dimension': 18,
             'linear_rank': 18-dimension, 'linear_kernel_dimension': dimension,
             'scheme_length': degree, 'distinct_exact_points': degree,
@@ -133,6 +192,11 @@ def certificate(data, expected_degree=None):
             'central_involution': 'Z -> -Z', 'involution_orbits': degree//2,
             'groebner_total_degrees': [p.total_degree() for p in gb.polys],
             'scope': 'Entire fixed-D,h rank-six fiber only; no AS or ambient-component inference.'}
+    if hilbert_obstruction:
+        result['excluded_completions'] = excluded
+        result['scope'] = ('Entire rank-six fiber and exact degree-five exclusion of its extra pair. '
+                           'All-degree AS of the retained pair uses the given source and reversal separately.')
+    return result
 
 
 if __name__ == '__main__':
@@ -141,10 +205,12 @@ if __name__ == '__main__':
     source.add_argument('--input', type=Path)
     source.add_argument('--walsh', action='store_true')
     parser.add_argument('--expected-degree', type=int)
+    parser.add_argument('--hilbert-obstruction', action='store_true',
+                        help='Certify the P fiber extra pair by exact rational degree-five ranks.')
     args = parser.parse_args()
     if args.walsh:
         from verify_four_fixed_walsh_anchor import tensor
         data = {'tensor': list(map(str, tensor()[0]))}
     else:
         data = json.loads(args.input.read_text())
-    print(json.dumps(certificate(data, args.expected_degree), indent=2))
+    print(json.dumps(certificate(data, args.expected_degree, args.hilbert_obstruction), indent=2))
