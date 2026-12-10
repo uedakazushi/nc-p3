@@ -38,6 +38,15 @@ Optional `native_determinants` computes selected rational-block determinants
 by exact FLINT Bareiss elimination, retaining every nonunit content factor.
 Only proven allowed units are then stripped. Singular handles the remaining
 ideal certificate over Q; finite samples still only select minors.
+Optional `divisorial_rank_drop_only` instead checks that selected native
+determinants have constant polynomial gcd, stopping once this holds. This
+excludes a codimension-one rank-drop locus in the open parameter affine
+space, even after extending the characteristic-zero field. It does not
+certify the required rank at all points or a total quotient dimension.
+Optional `minor_zero_witness`, a list of rational parameter values, verifies
+that every selected minor vanishes there while every allowed unit is nonzero.
+It uses exact specialized rational matrices, independently of expanded
+polynomial determinants. This option requires native determinants.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -851,6 +860,23 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
         localized_elimination = data.get('localized_elimination_certificate', False)
         native_determinants = data.get('native_determinants', False)
         assert not native_determinants or rational_blocks
+        divisorial_only = data.get('divisorial_rank_drop_only', False)
+        assert not divisorial_only or (native_determinants
+                                      and not data.get('all_residual_minors', False))
+        zero_witness = data.get('minor_zero_witness')
+        if zero_witness is not None:
+            assert native_determinants and len(zero_witness) == len(parameters)
+            from flint import fmpq, fmpq_mat, fmpq_mpoly_ctx
+            witness_context = fmpq_mpoly_ctx.get([str(g) for g in ring.gens], ordering='lex')
+            witness_values = {j: fmpq(str(sp.Rational(value)))
+                              for j, value in enumerate(zero_witness)}
+
+            def at_witness(poly):
+                specialized = witness_context.from_dict(dict(poly)).subs(witness_values).to_dict()
+                assert all(not any(powers) for powers in specialized)
+                return specialized.get((0,)*len(parameters), fmpq(0))
+
+            assert all(at_witness(unit.numer) for unit in units)
         coefficients = '0' if native_determinants else '(0,i)'
         extension = '' if native_determinants else 'minpoly=i^2+1;'
         if localized_elimination:
@@ -861,6 +887,7 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                       +f',u),dp; {extension}\n'
                       +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')
         minors = []
+        determinant_gcd = None
         for k, sample in enumerate([] if data.get('all_residual_minors', False) else data['samples']):
             values = sample['values']
             assert len(values) == len(parameters)
@@ -873,6 +900,11 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
             assert len(b) == residual
             a, b = [ii[i] for i in a], [jj[j] for j in b]
             selected_matrix, normalization = prepare_minor([[matrix[i][j] for j in b] for i in a])
+            if zero_witness is not None:
+                specialized_matrix = fmpq_mat([[at_witness(value) for value in row]
+                                              for row in selected_matrix])
+                assert specialized_matrix.det() == 0
+                normalization['allowed_zero_witness'] = zero_witness
             if native_determinants:
                 from exact_mpoly_backend import flint_determinant
                 determinant = flint_determinant(selected_matrix)
@@ -880,6 +912,10 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                 normalization['determinant_terms'] = len(determinant)
                 determinant, _ = strip_unit_factors(determinant)
                 normalization['stripped_determinant_terms'] = len(determinant)
+                if divisorial_only:
+                    determinant_gcd = (determinant if determinant_gcd is None
+                                       else determinant_gcd.gcd(determinant))
+                    normalization['determinant_gcd_terms'] = len(determinant_gcd)
                 script += f'poly d{k}='+singular_poly(determinant)+f';\ncert=cert,d{k};\n'
             else:
                 entries = [singular_poly(value) for row in selected_matrix for value in row]
@@ -890,6 +926,18 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
                            f'cert=cert,d{k};\n')
             minors.append({'rows': a, 'columns': b, **normalization})
             print(json.dumps({'sector': sector, 'selected_minor': k, **normalization}), flush=True)
+            if divisorial_only and determinant_gcd.is_ground:
+                break
+        if divisorial_only:
+            assert determinant_gcd is not None and determinant_gcd.is_ground and determinant_gcd
+            results.append({'character': character_label, 'dimension': dimension,
+                            'unit_pivots': pivots, 'rank_lower_bound': pivots,
+                            'residual_minor_size': residual, 'selected_minors': minors,
+                            'divisorial_rank_drop_excluded': True,
+                            'full_rank_at_every_point': 'not_certified'})
+            print(json.dumps({'sector': sector, 'selected_minor_count': len(minors),
+                              'result': 'PASS_NO_DIVISOR'}), flush=True)
+            continue
         all_minor_count = 0
         if data.get('all_residual_minors', False):
             all_minor_count = comb(len(matrix), residual)*comb(len(matrix[0]), residual)
@@ -932,6 +980,9 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
     upper = 256-sum(record['rank_lower_bound'] for record in results)
     complete = all(record['rank_lower_bound'] >= expected[sector]
                    for sector, record in zip(sorted(selected), results))
+    no_divisor = all(record['rank_lower_bound'] >= expected[sector]
+                     or record.get('divisorial_rank_drop_excluded', False)
+                     for sector, record in zip(sorted(selected), results))
     if save_bezout:
         Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
     if save_pencil:
@@ -944,9 +995,10 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None):
             'unit_polynomials': data['unit_polynomials'], 'character_certificates': results,
             'certified_sectors': sorted(selected),
             'pencil_reduction': pencil_records,
-            'four_vertex_cyclic_quotient_dimension_upper_bound': upper if len(selected) == number_of_blocks else None,
+            'four_vertex_cyclic_quotient_dimension_upper_bound': upper
+            if len(selected) == number_of_blocks and not data.get('divisorial_rank_drop_only', False) else None,
             'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
-            'result': 'PASS' if complete else 'PARTIAL'}
+            'result': 'PASS' if complete else ('PASS_NO_DIVISOR' if no_divisor else 'PARTIAL')}
 
 
 if __name__ == '__main__':
