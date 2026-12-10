@@ -10939,13 +10939,15 @@
     },
     {
       "id": "FOUR-CYCLE-RATIONAL-BLOCKS",
-      "statement": "For relations defined over a Q-algebra, the four-character cyclic quotient is computed by rational blocks of sizes70x96,120x192,66x96 for characters1,{i,-i},-1. The middle block is the relation projection to sigma^2=-1 together with its sigma image. After every geometric specialization its rank is rank(M_i)+rank(M_-i); pointwise equality of these two ranks is not assumed.",
+      "statement": "For relations defined over a Q-algebra, the four-character cyclic quotient is computed by rational blocks of sizes70x96,120x192,66x96 for characters1,{i,-i},-1. The middle block is the relation projection to sigma^2=-1 together with its sigma image. After every geometric specialization its rank is rank(M_i)+rank(M_-i); pointwise equality of these two ranks is not assumed. Over the quadratic etale algebra A[t]/(t^2+1), write H=E+iota O; the middle block is its realification [[E,-O],[O,E]] up to constant permutations. Each pivot with norm a unit gives two whole rational pivots. A reduction by r such pivots leaves the exact all-specialization rank identity rankN=2r+rank(realification(H_residual)).",
       "proof": "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks",
       "dependencies": [
         "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-fourier-quotient"
       ],
       "verification": [
-        "computations/verify_external_fourier_rank_cover.py"
+        "computations/verify_external_fourier_rank_cover.py",
+        "computations/verify_external_complex_rank.py",
+        "computations/verify_external_complex_rank_checks.py"
       ],
       "status": "proved_under_stated_hypotheses"
     },
@@ -11142,16 +11144,19 @@
     },
     {
       "id": "FDC-INDEXED-TWO-BLOCK-TEST",
-      "statement": "The indexed nonsmooth pullback over all FDC equals V(J2): J1 and J3 are unit everywhere, and Delta0 has no indexed nonsmooth points. Whole-fiber indexed smoothness is equivalent to the single middle coefficient-rank equality with65 rows, using the certified98-pivot22x87 affine residual and its16-minors. The corresponding full-base radical inclusions remain undecided. Outside the entirely indexed-singular base each AS fiber has at most16 indexed nonsmooth points; ordinary CY nonsmooth points are absent in all fibers.",
+      "statement": "The indexed nonsmooth pullback over all FDC equals V(J2): J1 and J3 are unit everywhere, and Delta0 has no indexed nonsmooth points. Whole-fiber indexed smoothness is equivalent to the single middle coefficient-rank equality with65 rows, using the certified98-pivot22x87 affine residual and its16-minors. The corresponding full-base radical inclusions remain undecided. Outside the entirely indexed-singular base each AS fiber has at most16 indexed nonsmooth points; ordinary CY nonsmooth points are absent in all fibers. OffDelta, a second exact presentation over the quadratic etale algebra has49 norm-unit complex pivots and an11x45 affine residual H with base-unit denominators, giving rankN=98+rank(realification(H)) at every geometric point. After46 pivots an explicit unit linear combination of rows2 and8 in column19 permits3 more whole pivots. These offsets are not added to the independently obtained rational98-pivot reduction.",
       "proof": "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test",
       "dependencies": [
         "sections/terminal_image_reductions.tex:thm:fdc-all-ordinary-cy-smooth",
         "sections/terminal_image_reductions.tex:thm:fdc-all-third-block-maximal",
-        "sections/terminal_image_reductions.tex:cor:fdc-delta-open-closed-test"
+        "sections/terminal_image_reductions.tex:cor:fdc-delta-open-closed-test",
+        "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks"
       ],
       "verification": [
         "computations/verify_external_fourier_rank_cover.py",
-        "computations/verify_external_rank_matrix_mode.py"
+        "computations/verify_external_rank_matrix_mode.py",
+        "computations/verify_external_complex_rank.py",
+        "computations/verify_external_complex_rank_checks.py"
       ],
       "status": "proved_under_stated_hypotheses"
     }
