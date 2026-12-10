@@ -1,18 +1,18 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1903,
+  "mathematical_version": 1904,
   "organization_revision": 6,
-  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三の全AS点認証を保持。二枝T=±1でのノルム単元値から全基礎のBezout恒等式を構成し、54複素pivot、6x41残余M、全特殊化でrankN=108+rank(realification(M))を認証した。残る必要複素階数は3。全246要素はxi次数3以下、各3次小行列式は一次表示の8次小行列式へ戻せる。個別及び二項和のノルムによる両指標判定を保持。T=-1の閉枝は全点で残余階数2を認証し、全AS点がindexed滑らか・唯一のWalsh通過成分と確定した。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
+  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三の全AS点認証を保持。二枝T=±1でのノルム単元値から全基礎のBezout恒等式を構成し、54複素pivot、6x41残余M、全特殊化でrankN=108+rank(realification(M))を認証した。残る必要複素階数は3。全246要素はxi次数3以下、各3次小行列式は一次表示の8次小行列式へ戻せる。個別及び二項和のノルムによる両指標判定を保持。T=±1の両閉枝は全点で残余階数2を認証し、全AS点がindexed滑らか・接次元76・唯一のWalsh通過成分と確定した。正閉枝は31個の複素小行列式の単元イデアル証明を用い、実虚多項式対でliftと共役を独立に掛け戻した。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v203",
+  "source_baseline": "research/BASELINE.md v204",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
       "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks",
       "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test"
     ],
-    "checked": "二枝T=±1のGのノルム単元値、補間Wと正確な多項式商V、VF+WG=1を直接検査。公開生成器の全入力・両係数を完了した全7行検証と照合。上限1での正確なpivot後残余を用い、未完の一般探索の途中計数を使わない。従属列追加が階数を変えず、一次表示への持上げと5+3=8のSchur次数上界を保つことを自己点検。 T=-1閉枝の574実虚要素の有理引戻し、追加2 pivot、選択36個の複素2次小行列式、8因子の積と唯一の極小7因子集合、Uの一次所属のlift恒等式を確認。全FDCの既認証第一・第三とWalsh局所次元下界を合わせ、全閉枝の接76・滑らかさ・唯一成分を自己点検した。",
+    "checked": "二枝T=±1のGのノルム単元値、補間Wと正確な多項式商V、VF+WG=1を直接検査。公開生成器の全入力・両係数を完了した全7行検証と照合。上限1での正確なpivot後残余を用い、未完の一般探索の途中計数を使わない。従属列追加が階数を変えず、一次表示への持上げと5+3=8のSchur次数上界を保つことを自己点検。 T=-1閉枝の574実虚要素の有理引戻し、追加2 pivot、選択36個の複素2次小行列式、8因子の積と唯一の極小7因子集合、Uの一次所属のlift恒等式を確認。全FDCの既認証第一・第三とWalsh局所次元下界を合わせ、全閉枝の接76・滑らかさ・唯一成分を自己点検した。 正閉枝31小行列式を23複素生成元へ単元だけで正規化し、Q(i)上でUの一次所属を得た。全lift係数をQの実虚対へ輸出し、FLINTで元及び共役恒等式を独立に検算した。両指標を同一点で同階数と仮定せず、別々の恒等式で認証する。",
     "limits": "単独自己点検。FDC中央全点階数114・全indexed滑らかさ・全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
@@ -64,6 +64,16 @@
     "current_checked": []
   },
   "current_checks": [
+    {
+      "command": "verify_external_complex_ideal.py on all31 selected positive-branch minors",
+      "result": "PASS",
+      "scope": "Allowed denominators and common-factor identities,23 normalized generators,U^1 lift, independent rational-pair multiplication and conjugate identity."
+    },
+    {
+      "command": "verify_external_complex_ideal_checks.py",
+      "result": "PASS",
+      "scope": "Single proper complex ideal versus mixed norm roots, allowed cancellations, higher unit-product powers, invalid denominators and floats."
+    },
     {
       "command": "python computations/verify_external_complex_rank_checks.py",
       "result": "PASS",
@@ -138,11 +148,11 @@
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 17,
+    "scope_pages": 18,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "New two-branch normalization, both branch values, exact polynomial Bezout division, dependent-column pivot and Schur degree bound on page16 visually reviewed; immediate context page17 and plan page1 also reviewed. Zero overfull/underfull boxes. Final page17 containing the complete T=-1 branch proof and adjacent statement visually reviewed after the final build.",
+    "visual_review": "Added complex-ideal criterion and proof on scope pages2-3, full positive/negative closed-branch proof on page17, and current plan page4 visually reviewed. Zero overfull/underfull boxes.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -155,14 +165,14 @@
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
     "result_count": 2785,
-    "current_description": "全2785既存結果と外部認識ノートを保持。中央を全基礎54複素pivotへ強化し、二枝の正確な入力生成と上限付き残余出力を再現資産に追加。"
+    "current_description": "全2785結果と外部認識ノートを保持。両閉枝の全点認証へ強化し、複素イデアルの独立実虚対検証器を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous integrated target30fb6a09fdd2 synchronized in hub1901e7a1cc6b v1.279; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetd9dc39ba8557 and hub5f7122c58181 v1.281 synchronized with full readback equality; current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
