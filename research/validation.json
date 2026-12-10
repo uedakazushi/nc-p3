@@ -1,27 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1854,
+  "mathematical_version": 1855,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点と35/38終端の還元を保持。四固定点のP完成4点のうち追加一対は、両始点の5次Hilbert値64(標準値56)により排除した。P・釣り合い型・Walshの三固定ファイバーの全AS完成は各2点。三つの滑らかな14次元枝は全て線型階数17開へ移り、その基底チャート上の全完成を平方根二重被覆へ還元した。基底の既約性・CP/C5bal/Walsh同定、Xと共役、全indexed被覆・全点分類・全周期・全交叉は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点と35/38終端の還元を保持。三四固定点枝の階数17開と三全AS完成二点は証明済み。P点を通る幾何学的既約な八次基底曲線を明示し、全九完成式と源Pとの基底比較を有理数上で検証した。その被覆のP通過成分はCP内に入り、非空AS開を持つ。一つの境界には基底座標の極があり、Walsh接続を結論しない。CP/C5bal/Walsh同定、Xと共役、全indexed被覆・全点分類・全周期・全交叉は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v175",
+  "source_baseline": "research/BASELINE.md v176",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:cor:four-fixed-p-completion-as-exclusion",
-      "sections/terminal_image_reductions.tex:prop:four-fixed-three-rank-seventeen-open"
+      "sections/terminal_image_reductions.tex:prop:four-fixed-p-base-curve"
     ],
-    "checked": "全四完成のうち余剰二点のh5=64を全有理数関係行列で検証し、全AS完成二点を源ASと反転保存で認証。三局所枝のrank17非零jetを滑らかな形式枝へ持ち上げ、核直線上の平方消去から全完成のエタール二重被覆を得る。",
-    "limits": "単独自己点検。三周囲成分の同定、基底と全二重被覆の既約性、個々の枝の射影次数は未決。17成分・35/38終端を維持。"
+    "checked": "幾何学的既約曲線H、全九完成式、一般階数17、既知P点との全係数比較と一意なCPへの包含。境界の基底極をAS特殊化と区別。",
+    "limits": "単独自己点検。曲線上の全点AS、被覆全体の既約性、Walshとの接続、全大域被覆は未決。17成分・35/38終端を維持。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Exact three completion fibers and their smooth14 frames",
-      "Complete degree3–5 quadratic relation spaces over Q",
-      "Good97 nonzero rank17-minor jets and formal implicit-function argument"
+      "Universal four-fixed frame and rank17 completion model",
+      "Explicit rational H-curve and exact polynomial divisibility",
+      "Existing external P anchor and the all-degree AS open in CP"
     ],
-    "retained_not_reexecuted": "全2716結果を保持。全AS完成と三枝の階数17開の二結果を追加。",
+    "retained_not_reexecuted": "全2718結果を保持。既約P基底曲線の一結果を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -66,14 +65,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_four_fixed_completion.py --input EXTERNAL_P --expected-degree 4 --hilbert-obstruction",
+      "command": "python computations/verify_four_fixed_p_curve.py --input EXTERNAL_P_ORIENTATION",
       "result": "PASS",
-      "scope": "All four exact completions, two zero relation corners, both rational Hilbert prefixes through degree5; all1536 relation rows included."
-    },
-    {
-      "command": "python computations/verify_external_completion_rank_open.py --walsh; same with EXTERNAL_P and EXTERNAL_BALANCED",
-      "result": "PASS",
-      "scope": "Exact base ranks16/16/17; frame Jacobian34, full200 equations through3; nonzero L-Schur coefficients at orders3/1."
+      "scope": "Exact Q polynomial identities, irreducibility, smooth rational point, rank17 witness, complete external anchor comparison and base-pole derivative."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -85,7 +79,7 @@
     "result": "PASS_WITHIN_SCOPED_BUILD",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper92 pages; changed proof pages87–89 visually checked. Plan5 pages. Both builds exit0 with zero overfull/underfull boxes. External-wrapper references remain unresolved as stated below.",
+    "scope": "Scoped terminal/Ore/half-period wrapper93 pages; new curve proposition pages89–90 visually checked. Plan5 pages. Both builds exit0 with zero overfull/underfull boxes. External-wrapper references remain unresolved as stated below.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -95,15 +89,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2718,
-    "current_description": "全2716結果と再現資産を保持。全AS完成二点と三枝の階数17開を追加、終端数35/38は変更しない。"
+    "result_count": 2719,
+    "current_description": "全2718結果と再現資産を保持。既約P基底曲線を追加、終端数35/38を維持。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target9b325a7b5444 synchronized in hub0bc4656269af v1.224; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetdc83295ea886 synchronized in hub4e2b300a2d9e v1.225; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
