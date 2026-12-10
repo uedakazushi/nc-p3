@@ -4730,6 +4730,117 @@ Schur補行列の補正は二つの要素の積をpivotで割ったもので、�
 ここでも除いた因子は許容単元だけなので、全AS域で階数恒等式が成立する。
 \end{proof}
 
+\begin{lemma}[残余基礎因子層の大域座標と標識直線族]
+\label{lem:fdc-delta-divisor-coordinates}
+FDCの基礎 $T$ において
+\[
+ \Delta=16p^2-16m^2\eta^2+\eta^2-1,\qquad T_\Delta=V_T(\Delta)
+\]
+とおく。$g=p-m\eta$、$L_{\sigma\tau}=4g+\sigma\eta+\tau$ とし、
+\[
+ U_\Delta=g\eta(\eta^2-1)(16g^2-\eta^2+1)
+                  \prod_{\sigma,\tau\in\{1,-1\}}L_{\sigma\tau}
+\]
+とおくと、全基礎上の同型
+\[
+ T_\Delta\simeq\Spec k[g,\eta,U_\Delta^{-1}],\qquad
+ p=\frac{16g^2+1-\eta^2}{32g},\quad
+ m=\frac{1-\eta^2-16g^2}{32g\eta}
+\]
+が成立する。従ってこの閉層は滑らかで既約な二次元の基礎である。
+その上の全AS族 $S'_\Delta=S'\times_T T_\Delta$ は、基礎上で
+\[
+ \Spec\mathcal O(T_\Delta)
+       [\tau,\{\tau(\tau-1)(\tau-\lambda)\}^{-1}],\qquad
+ \lambda=\frac{(\eta+4g-1)(\eta^2+4\eta g-12g-1)}{16g(\eta-1)^2}
+\]
+と同型である。$\lambda=0,1$ を追加で除外しない。
+これらは三削除点のうち二点が重なる場合で、許容基礎に実際に存在する。
+\end{lemma}
+\begin{proof}
+$g$ と $\eta$ は元の基礎で単元である。
+$\Delta=16g(p+m\eta)+\eta^2-1$ から表示した逆写像を得る。
+逆写像を元の $p,m$ へ戻した差は、それぞれ
+$-\Delta/(32g)$、$-\Delta/(32g\eta)$ であるため、商環の同型である。
+元の基礎の可逆性条件も全て保持される。実際、
+\[
+ \begin{gathered}
+ s=\frac{(\eta-1)L_{--}L_{++}}{64g\eta},\qquad
+ t=\frac{(\eta+1)L_{-+}L_{+-}}{64g\eta},\\
+ k=-\frac{L_{--}L_{-+}L_{+-}L_{++}}{4096g^2\eta^2},
+ \qquad h=k\eta^2,\qquad\ell=-k\eta g.
+ \end{gathered}
+\]
+従って $s,t,h,k,p,\eta,g,\ell$ の可逆性は、ちょうど $U_\Delta$ の可逆性と同値である。
+非空性は例えば $(g,\eta)=(3/20,4/5)$ から分かる。
+
+この座標では $H_+=L_{--}$、$H_-=L_{++}$ が単元であり、
+元の削除多項式は $P_\pm=tH_\pm^2(\xi-\rho_\pm)$ と書ける。
+$Q_-=\eta^2+4\eta g-12g-1$ として
+\[
+ \rho_-=-\frac{L_{--}L_{+-}L_{++}Q_-}{4096\eta^2g^2(\eta+1)},\qquad
+ d:=\rho_+-\rho_-=
+       \frac{(\eta-1)^2L_{--}L_{++}}{256\eta^2g(\eta+1)}
+\]
+を得る。$d$ は全基礎で単元である。
+従って $\tau=(\xi-\rho_-)/d$ は基礎上の可逆アフィン座標変換で、
+$\xi=d(\tau-\lambda)$、$\xi-\rho_-=d\tau$、
+$\xi-\rho_+=d(\tau-1)$ となる。
+全AS条件 $\xi P_+P_-\ne0$ が、表示した三因子の非零条件と一致する。
+$(g,\eta)=(-15/4,4),(15/4,4)$ はともに許容基礎点で、
+それぞれ $\lambda=0,1$ となる。これらも同じ同型に含まれる。
+全恒等式は\path{computations/verify_external_fdc_divisor.py}でも有理数上で確認する。
+\end{proof}
+
+\begin{theorem}[残余基礎因子層の全AS点の滑らかさ]
+\label{thm:fdc-delta-divisor-smooth}
+$\Delta=0$ を満たすFDCの全AS表示点と、その四位置基底変更による像は、
+indexed表示スキーム $Z$ の滑らかなアフィン76次元の点であり、
+そこを通る既約成分はWalsh成分だけである。
+通常CYの表示点自体は、通常CYテンソル表示スキームにおいて
+アフィン20次元、射影19次元で滑らかである。
+この主張は $\lambda=0,1$、$m=0$ を含む全許容域で成立する。
+$\Delta\ne0$ の補集合についての全点認証は別に必要である。
+\end{theorem}
+\begin{proof}
+前補題の座標へ全FDC関係ペンシルを移す。
+公開検証器\path{computations/verify_external_fdc_divisor.py}は、
+全96関係係数の分母が表示した基礎単元だけを因子に持ち、
+$\xi$ 次数が高々1であることを有理数上で確認する。
+固定射影の関係小行列式は $-2$ のままである。
+元の全AS条件との同値は前補題と定理\ref{thm:fdc-global-as-pencil}によるものであり、
+有限次数検査からAS性を推測していない。
+
+同じ全域入力に公開Fourier検証器の一次係数を使う段階消去を適用する。
+中央有理ブロックでは110、4個、第三ブロックでは56、4、1個の
+全行列pivotを許容単元として分離し、両方とも残余は零となる。
+従ってこれらの階数は全点で114、61である。
+第一ブロックでは47、13個を分離し、六行一列の一次残余が得られる。
+その二つの要素は、それぞれ基礎単元を掛けた
+\[
+ A=\eta^2+16g^2-1,\qquad
+ B=(4g+1)(\eta^2-1)+16\eta g^2
+\]
+である。これらについて
+\[
+                 B-(4g+1)A=-16g^2(4g-\eta+1)
+\]
+は許容単元なので、両方が消えることはない。
+第一ブロックの階数は全点で $60+1=61$ となる。
+二要素の単元倍の確認とこの恒等式は上の新検証器で確認し、
+六要素全部の局所化イデアルによる別の厳密計算も単位イデアルを与える。
+固定外部入力と全有理係数での再現手順は\path{research/BASELINE.md}に置く。
+
+従って四頂点巡回商の次元は $256-61-114-61=20$ である。
+全FDC像のWalsh所属と同成分の次元下界を、
+定理\ref{thm:four-cycle-cotangent-traces}の接次元 $56+20=76$ と合わせると、
+$Z$ の滑らかさと唯一通過成分Walshを得る。
+基底群の作用は $Z$ の自己同型なので、四位置基底変更の全像でも同じ結論が成立する。
+第一指標余核次元は $70-61=9$ であり、
+命題\ref{prop:four-cycle-character-tangent}の固定部分スキームの議論により、
+通常CY表示は次元 $11+9=20$ で滑らかである。
+\end{proof}
+
 \begin{lemma}[一変数局所化イデアルの一様次数証明書]
 \label{lem:univariate-localized-bounded-bezout}
 $K$ を無限体、$f_1,\ldots,f_N\in K[x]$ の次数を高々 $D\ge1$、
@@ -4816,6 +4927,49 @@ $a\ne0$ では許容零点 $x=a^{-1}$ が存在する。
 上の有限階数条件はこれらを含み、一般基礎でのSmith形だけを全基礎へ延長しない。
 \end{remark}
 
+\begin{corollary}[残余因子の開閉被覆による有限判定]
+\label{cor:fdc-delta-open-closed-test}
+$T^\times=T\setminus V(\Delta)$ とする。この開基礎では第一・第三指標行列をさらに縮約でき、
+\[
+ \rk M_1=55+\rk N_1^\times,\qquad
+ \rk M_{-1}=49+\rk N_3^\times
+\]
+となる $\mathcal O(T^\times)[\xi]$ 上の一次行列が存在する。
+それぞれ11行26列・必要階数6、17行47列・必要階数12である。
+中央には命題\ref{prop:fdc-global-reduced-pencils}の一次行列を用いる。
+従ってindexed全特異ファイバー以外では、各ファイバーのindexed特異AS点数は高々34、
+通常CY全特異ファイバー以外では通常CY特異AS点数は高々6である。
+
+全ASファイバーのindexed滑らかさは、基礎点 $b$ で次のいずれかが成立することと同値である。
+\begin{enumerate}
+\item $\Delta(b)=0$。
+\item $\Delta(b)\ne0$ で、上の第一・第三行列と既存中央行列に対し、
+$D_1=6,D_2=16,D_3=12$、$F=\xi P_+P_-$ を使う係数行列の階数等式
+$\rk L_j(b)=\rk[L_j(b)\mid v_j(b)]$ が三つとも成立する。
+\end{enumerate}
+後者の行数は25、65、49であり、通常CYだけの判定には後者の三階数条件のうち第一指標だけを用いる。
+全基礎の判定は、この開基礎の三つの有限根基包含へ還元されるが、
+その成立・不成立自体はここでは決定しない。
+\end{corollary}
+\begin{proof}
+元の全域入力の許容単元へ $\Delta$ を一つ追加し、
+第一・第三ブロックで一次係数を使う段階消去を行う。
+全操作は $T^\times$ 上でのみ用いるものとし、
+表示したpivot数、残余の大きさ、全分母の基礎単元性、$\xi$ 次数1を厳密に確認する。
+$\Delta=0$ を消去の途中で落としたのではなく、
+定理\ref{thm:fdc-delta-divisor-smooth}でその全AS域を別途認証済みである。
+
+$T^\times$ の各ファイバーで全判定小行列式の次数は6、16、12以下なので、
+系\ref{cor:fdc-entire-singular-pencil-base}と同じ根数の議論から $6+16+12=34$ を得る。
+通常CYには第一ブロックを用い、残る閉基礎のファイバーには特異点がない。
+全ファイバー条件については、補題\ref{lem:univariate-localized-bounded-bezout}を
+$c=3$ で適用し、系\ref{cor:fdc-full-pencil-finite-base-test}と同じ係数比較を行う。
+体拡大、次数低下、削除根の重複も含めて同値であり、
+各行数は $4D_j+1$ となる。
+全基礎条件は $\mathcal O(T^\times)$ 上の
+$I_q([L_j\mid v_j])\subseteq\sqrt{I_q(L_j)}$（全 $j,q$）と同値である。
+\end{proof}
+
 \begin{proposition}[FDC通常CY特異軌跡の余次元と一般全ファイバー]
 \label{prop:fdc-cy-singular-codimension}
 定理\ref{thm:fdc-global-as-pencil}の四次元パラメーター空間 $S'$ と三次元基礎 $T$ を使う。
@@ -4828,6 +4982,7 @@ $a\ne0$ では許容零点 $x=a^{-1}$ が存在する。
 全点で通常CY表示において滑らかである。
 全AS点が通常CY特異となるファイバーの基礎軌跡 $B_{\mathrm{CY}}$ は閉で、
 空でなければ $\dim B_{\mathrm{CY}}\le1$ である。
+さらに $E_{\mathrm{CY}}$ は $\Delta=0$ と交わらない。
 これらは通常CY表示についての主張であり、indexed表示の全特異軌跡、
 $E_{\mathrm{CY}}$ の空性、全 $T$ 上の滑らかさは決定しない。
 \end{proposition}
@@ -4860,6 +5015,7 @@ $E_{\mathrm{CY}}$ は $A$ の全6次小行列式の共通零点である。
 許容域への局所化は上界を増やさず、
 $E_{\mathrm{CY}}\subseteq V(d_0,d_1,d_2,d_3)\cap S'$ より最初の結論を得る。
 この議論は四多項式が単位イデアルを生成することを要しない。
+$\Delta=0$ との非交叉は定理\ref{thm:fdc-delta-divisor-smooth}による。
 
 射影 $\pi:S'\to T$ による $E_{\mathrm{CY}}$ の像は構成可能で次元高々2、
 従ってその閉包は三次元の $T$ の真の閉部分集合である。
@@ -4875,7 +5031,8 @@ $\dim\pi^{-1}(B_{\mathrm{CY}})=\dim B_{\mathrm{CY}}+1$ である。
 例えば $(p,m,\eta,\xi)=(3/20,0,4/5,-5/128)$ では全10式が消えるが、
 元の四指標行列の階数は $61,57,61,57$ であり、この点はindexed表示でも滑らかである。
 従って互いに素な小行列式を得たことを、単位イデアルによる全域認証と混同しない。
-この点を含む残余を調べるには、別の小行列式または全小行列式の条件を用いる必要がある。
+この点を含む $\Delta=0$ 層は定理\ref{thm:fdc-delta-divisor-smooth}で全域認証した。
+選択式だけで被覆する場合には、別の小行列式を加える必要がある。
 \end{remark}
 
 \begin{proposition}[分解四交差の滑らかな全ASペンシル]

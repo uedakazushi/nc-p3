@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "FDCの残る余次元>=2領域を因子構造と全残余行空間で覆う。旧10小行列式だけの全域単位イデアル計算は不成立なので再実行しない。良97の[5,0,59,28]・shuffle_seed=10から追加6小行列を選ぶと、55 pivot後の行[5,3,2,1,8,10]・列[4,33,19,6,15,0]となり、旧共通零点(3/20,0,4/5,-5/128)で非零。公開compute_selected_minors_onlyと--save-minorsで厳密多項式を外部保存し、以後の因子・イデアル計算は再利用する。旧10式の33因子から二因子で全10積を零にする16組を抽出すると5組はAS単元積の所属で排除される。公開verify_external_factor_exclusions.pyは成功時にlift係数の恒等式も確認し、残りはUNKNOWNとする。BASELINEの正規化と再現設定を使う。第三は一般消去で19x48・必要階数14、xi次数3。中央は一次22x87・必要階数16を保持。全indexed特異性には三指標すべてが必要であり、通常CYの結論を転用しない。大量の小行列式を作る前に、AS条件と因子の両立性や低次数の残余表示で縮約する。"
+      "next_action": "FDCのDelta=0全域は完了。次はDelta非零の全AS域で三指標の残余階数を認証する。元の全ペンシル入力のunit_polynomialsへDelta=16*p**2-16*m**2*eta**2+eta**2-1を加え、pencil_staircase=true、fractional_residue=true、pencil_preserving_variable=xiを使う。第一は55 pivot・11x26・必要階数6、第三は49 pivot・17x47・必要階数12まで一次性を保つ。中央には既認証の全域98 pivot・22x87・必要階数16を使える。補集合中央の追加消去が進行中なら、その出力を先に確認し、同じ計算を重複起動しない。全ファイバーの滑らかさはこの開基礎上の25/65/49行の係数階数条件に同値で、閉層は自動的に合格。AS全域の被覆には追加局所化の零点を別途認証するという同じ原理を使う。厳密小行列式は--save-minorsで外部保存して再利用し、因子両立性と低次数残余で先に縮約する。旧10式だけの全域単位イデアル計算は再開しない。Delta層の再現はverify_external_fdc_divisor.pyとBASELINE。全target被覆は別義務。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "FDCの残る余次元>=2領域を因子構造と全残余行空間で覆う。旧10小行列式だけの全域単位イデアル計算は不成立なので再実行しない。良97の[5,0,59,28]・shuffle_seed=10から追加6小行列を選ぶと、55 pivot後の行[5,3,2,1,8,10]・列[4,33,19,6,15,0]となり、旧共通零点(3/20,0,4/5,-5/128)で非零。公開compute_selected_minors_onlyと--save-minorsで厳密多項式を外部保存し、以後の因子・イデアル計算は再利用する。旧10式の33因子から二因子で全10積を零にする16組を抽出すると5組はAS単元積の所属で排除される。公開verify_external_factor_exclusions.pyは成功時にlift係数の恒等式も確認し、残りはUNKNOWNとする。BASELINEの正規化と再現設定を使う。第三は一般消去で19x48・必要階数14、xi次数3。中央は一次22x87・必要階数16を保持。全indexed特異性には三指標すべてが必要であり、通常CYの結論を転用しない。大量の小行列式を作る前に、AS条件と因子の両立性や低次数の残余表示で縮約する。"
+      "next_action": "FDCのDelta=0全域は完了。次はDelta非零の全AS域で三指標の残余階数を認証する。元の全ペンシル入力のunit_polynomialsへDelta=16*p**2-16*m**2*eta**2+eta**2-1を加え、pencil_staircase=true、fractional_residue=true、pencil_preserving_variable=xiを使う。第一は55 pivot・11x26・必要階数6、第三は49 pivot・17x47・必要階数12まで一次性を保つ。中央には既認証の全域98 pivot・22x87・必要階数16を使える。補集合中央の追加消去が進行中なら、その出力を先に確認し、同じ計算を重複起動しない。全ファイバーの滑らかさはこの開基礎上の25/65/49行の係数階数条件に同値で、閉層は自動的に合格。AS全域の被覆には追加局所化の零点を別途認証するという同じ原理を使う。厳密小行列式は--save-minorsで外部保存して再利用し、因子両立性と低次数残余で先に縮約する。旧10式だけの全域単位イデアル計算は再開しない。Delta層の再現はverify_external_fdc_divisor.pyとBASELINE。全target被覆は別義務。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -267,23 +267,19 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "全graded像被覆後のindexed大域補集合",
       "objective": "全graded像の十七成分被覆を入力に、追加target成分と周期1非交叉成分の存在・不存在を決定する。",
-      "first_action": "FDCの残る余次元>=2領域を因子構造と全残余行空間で覆う。旧10小行列式だけの全域単位イデアル計算は不成立なので再実行しない。良97の[5,0,59,28]・shuffle_seed=10から追加6小行列を選ぶと、55 pivot後の行[5,3,2,1,8,10]・列[4,33,19,6,15,0]となり、旧共通零点(3/20,0,4/5,-5/128)で非零。公開compute_selected_minors_onlyと--save-minorsで厳密多項式を外部保存し、以後の因子・イデアル計算は再利用する。旧10式の33因子から二因子で全10積を零にする16組を抽出すると5組はAS単元積の所属で排除される。公開verify_external_factor_exclusions.pyは成功時にlift係数の恒等式も確認し、残りはUNKNOWNとする。BASELINEの正規化と再現設定を使う。第三は一般消去で19x48・必要階数14、xi次数3。中央は一次22x87・必要階数16を保持。全indexed特異性には三指標すべてが必要であり、通常CYの結論を転用しない。大量の小行列式を作る前に、AS条件と因子の両立性や低次数の残余表示で縮約する。",
+      "first_action": "FDCのDelta=0全域は完了。次はDelta非零の全AS域で三指標の残余階数を認証する。元の全ペンシル入力のunit_polynomialsへDelta=16*p**2-16*m**2*eta**2+eta**2-1を加え、pencil_staircase=true、fractional_residue=true、pencil_preserving_variable=xiを使う。第一は55 pivot・11x26・必要階数6、第三は49 pivot・17x47・必要階数12まで一次性を保つ。中央には既認証の全域98 pivot・22x87・必要階数16を使える。補集合中央の追加消去が進行中なら、その出力を先に確認し、同じ計算を重複起動しない。全ファイバーの滑らかさはこの開基礎上の25/65/49行の係数階数条件に同値で、閉層は自動的に合格。AS全域の被覆には追加局所化の零点を別途認証するという同じ原理を使う。厳密小行列式は--save-minorsで外部保存して再利用し、因子両立性と低次数残余で先に縮約する。旧10式だけの全域単位イデアル計算は再開しない。Delta層の再現はverify_external_fdc_divisor.pyとBASELINE。全target被覆は別義務。",
       "seed_sources": [
         {
           "path": "sections/terminal_image_reductions.tex",
-          "label": "prop:fdc-cy-singular-codimension"
+          "label": "thm:fdc-delta-divisor-smooth"
         },
         {
           "path": "sections/terminal_image_reductions.tex",
-          "label": "prop:fdc-global-reduced-pencils"
+          "label": "cor:fdc-delta-open-closed-test"
         },
         {
           "path": "sections/terminal_image_reductions.tex",
-          "label": "cor:fdc-full-pencil-finite-base-test"
-        },
-        {
-          "path": "sections/terminal_image_reductions.tex",
-          "label": "thm:fdc-global-as-pencil"
+          "label": "lem:fdc-delta-divisor-coordinates"
         }
       ],
       "assumptions": [
@@ -293,8 +289,8 @@
       ],
       "completion_condition": "全AS既約成分を決定し、各成分の周期1部分との交叉または非交叉を証明する。共鳴一ファイバーの全分類を大域全被覆と混同しない。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC通常CY特異逆像は次元<=2、一般基礎の全AS直線は通常CY滑らか。一次残余9/16/17と全特異ファイバー外の42/9上界を保持する。第三の一般単元消去は47 pivot・19x48・必要階数14まで認証したが残余は三次。旧10式の許容共通零点を拾う新しい6次小行列式を厳密に得た。二因子の同時消失16候補のうち5候補は許容単元積の明示的イデアル所属で排除。残り11候補は未決。全indexed特異軌跡・全基礎・全target被覆・完全分類は未完。",
-      "verification": "第三の全域一般消去47 pivot・19x48・必要階数14と三次残余を公開検証器で認証。訂正chartの6次小行列式28603項は旧共通零点で非零。二因子16組の5除外はQ上の単元積所属と明示的lift恒等式を確認。残り11はUNKNOWNであり非空とはしない。",
+      "dependency_state": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDCのDelta=0全AS域を滑らかなWalsh点として認証し、全通過成分をWalshだけと決定した。二変数の全基礎座標と、0,1,lambdaを除く直線族への大域同型を得て、lambda=0,1も保持。三階数61/114/61を全域で厳密証明した。Delta非零の補集合は一次残余6/16/12へ縮約でき、全特異ファイバー外の上界はindexed34、通常CY6、有限基礎判定は25/65/49行となる。補集合の全点階数・全target被覆・完全分類は未完。",
+      "verification": "Delta=0の全域座標・許容単元・削除根正規化と全96関係係数を厳密確認。三有理階数61/114/61を認証し、第一の二要素の明示的単元恒等式と全6要素イデアルの独立経路が一致。補集合第一・第三の55/49 pivotと一次残余を認証。中央の補集合追加消去は未完。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

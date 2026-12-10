@@ -11041,12 +11041,54 @@
     },
     {
       "id": "FDC-CY-SINGULAR-CODIMENSION",
-      "statement": "On the entire four-dimensional FDC AS parameter space S_prime, the pullback of the ordinary CY tensor singular locus has dimension at most2. A dense open subset of the three-dimensional base has entirely ordinary-CY-smooth AS fibers. The closed base locus of entirely ordinary-CY-singular fibers has dimension at most1 if nonempty. Four exact selected6-minors after55 allowed pivots have polynomial gcd1 over Q; dimension bounds persist over every algebraically closed characteristic-zero field. This does not decide the indexed singular locus or full-base smoothness. The selected ten minors all vanish at the allowed point(3/20,0,4/5,-5/128), where exact four ranks61/57/61/57 prove indexed smoothness; their ideal cannot certify the full domain.",
+      "statement": "On the entire four-dimensional FDC AS parameter space S_prime, the pullback of the ordinary CY tensor singular locus has dimension at most2. A dense open subset of the three-dimensional base has entirely ordinary-CY-smooth AS fibers. The closed base locus of entirely ordinary-CY-singular fibers has dimension at most1 if nonempty. Four exact selected6-minors after55 allowed pivots have polynomial gcd1 over Q; dimension bounds persist over every algebraically closed characteristic-zero field. This does not decide the indexed singular locus or full-base smoothness. The selected ten minors all vanish at the allowed point(3/20,0,4/5,-5/128), where exact four ranks61/57/61/57 prove indexed smoothness; their ideal cannot certify the full domain. Its singular pullback is now also known to avoid Delta=0 by FDC-DELTA-DIVISOR-SMOOTH.",
       "proof": "sections/terminal_image_reductions.tex:prop:fdc-cy-singular-codimension",
       "dependencies": [
         "sections/terminal_image_reductions.tex:prop:fdc-full-domain-rank-drop-gate",
         "sections/terminal_image_reductions.tex:prop:fdc-global-reduced-pencils",
         "sections/terminal_image_reductions.tex:cor:fdc-entire-singular-pencil-base"
+      ],
+      "verification": [
+        "computations/verify_external_fourier_rank_cover.py"
+      ],
+      "status": "proved_under_stated_hypotheses"
+    },
+    {
+      "id": "FDC-DELTA-DIVISOR-COORDINATES",
+      "statement": "On the entire FDC base divisor Delta=16p^2-16m^2*eta^2+eta^2-1=0, g=p-m*eta and eta give a scheme isomorphism to the smooth irreducible two-dimensional open Spec k[g,eta,1/U_Delta], with p=(16g^2+1-eta^2)/(32g) and m=(1-eta^2-16g^2)/(32g*eta). The two P roots have a difference that is a base unit; the entire AS pencil is globally the affine line minus0,1,lambda. Lambda0 and1 are allowed and occur; no collision fiber is discarded. All inverse, unit-locus and deleted-root identities hold over Q and hence in characteristic zero.",
+      "proof": "sections/terminal_image_reductions.tex:lem:fdc-delta-divisor-coordinates",
+      "dependencies": [
+        "sections/terminal_image_reductions.tex:thm:fdc-global-as-pencil"
+      ],
+      "verification": [
+        "computations/verify_external_fdc_divisor.py"
+      ],
+      "status": "proved_under_stated_hypotheses"
+    },
+    {
+      "id": "FDC-DELTA-DIVISOR-SMOOTH",
+      "statement": "Every FDC AS point with Delta=0 and every four-position basis-change image is indexed smooth of affine dimension76, with unique component Walsh. Ordinary CY display points are smooth of affine dimension20 and projective dimension19. Exact rational-block ranks are61,114,61 on the entire allowed divisor: the middle and third reduce completely by114 and61 unit pivots; the first has60 pivots and a6x1 remainder with two unit-scaled entries A=eta^2+16g^2-1 and B=(4g+1)(eta^2-1)+16eta*g^2 satisfying B-(4g+1)A=-16g^2(4g-eta+1), a unit. Lambda0/1 and m0 are included. The Delta-nonzero complement still needs certification.",
+      "proof": "sections/terminal_image_reductions.tex:thm:fdc-delta-divisor-smooth",
+      "dependencies": [
+        "sections/terminal_image_reductions.tex:lem:fdc-delta-divisor-coordinates",
+        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces",
+        "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-character-tangent",
+        "sections/terminal_image_reductions.tex:thm:cy-cross-sources-in-walsh"
+      ],
+      "verification": [
+        "computations/verify_external_fdc_divisor.py",
+        "computations/verify_external_fourier_rank_cover.py"
+      ],
+      "status": "proved_under_stated_hypotheses"
+    },
+    {
+      "id": "FDC-DELTA-OPEN-CLOSED-TEST",
+      "statement": "On Delta nonzero the first and third FDC rational blocks admit affine reductions with55 and49 unit pivots, shapes11x26 and17x47, and required ranks6 and12. Using the existing middle remainder of rank16, all fibers outside the entirely indexed-singular base have at most34 indexed singular AS points; the ordinary CY bound outside its own entirely singular base is6. Whole-fiber smoothness holds automatically on Delta0 and is equivalent off Delta to three coefficient-matrix rank equalities with25,65,49 rows. Full-base smoothness reduces to finite radical inclusions on this open base; these have not been decided. The closed divisor is positively certified, not silently omitted.",
+      "proof": "sections/terminal_image_reductions.tex:cor:fdc-delta-open-closed-test",
+      "dependencies": [
+        "sections/terminal_image_reductions.tex:thm:fdc-delta-divisor-smooth",
+        "sections/terminal_image_reductions.tex:prop:fdc-global-reduced-pencils",
+        "sections/terminal_image_reductions.tex:lem:univariate-localized-bounded-bezout"
       ],
       "verification": [
         "computations/verify_external_fourier_rank_cover.py"

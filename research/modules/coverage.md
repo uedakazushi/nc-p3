@@ -47,3 +47,5 @@
 同節 `prop:fdc-global-reduced-pencils` は全域の残余階数を9/16/17へ縮約する。`lem:univariate-localized-bounded-bezout` と `cor:fdc-full-pencil-finite-base-test` は全AS直線の滑らかさを37/65/69行の基礎係数行列の階数条件へ移す。全基礎での根基包含は未決であり、一本の全点認証を基礎開近傍へ自動延長しない。
 
 `prop:fdc-cy-singular-codimension` はFDC通常CY特異逆像の余次元>=2と一般基礎の全AS直線の通常CY滑らかさを与える。全indexed特異性とは別である。選択10小行列式だけの被覆には滑らかな許容共通零点があるため、同じ単位イデアル計算を再開せず課題カードの追加chartへ進む。
+
+`lem:fdc-delta-divisor-coordinates` と `thm:fdc-delta-divisor-smooth` によりFDCのDelta=0全AS域と四位置飽和像は滑らかなWalsh点と確定した。補集合の第一・第三をさらに縮約し、`cor:fdc-delta-open-closed-test` の全ファイバー判定は25/65/49行、特異点数上界は34/6となる。残る主計算はDelta非零の全点認証である。
