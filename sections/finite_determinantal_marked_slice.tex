@@ -195,6 +195,126 @@ $X\subset Y$ は同じ長さ20の有限平坦スキーム間の包含である�
 $\mathcal B_h$ 内の退化条件、固定因子境界を除いた残余の次元・既約性はここでは決定しない。
 \end{proof}
 
+\begin{theorem}[Koszul線型表示と五十六個の境界超平面]
+\label{thm:k3-pencil-koszul-boundary-discriminant}
+滑らかな三文字K3切断を、$\mathbb P(V^*)\times\mathbb P(W^*)$ 内の
+四つの双線型式 $q_i$ の完全交叉として読む。
+$V=H^0(l)$、$W=H^0(h)$、式の空間を基底 $e_i$ を持つ $U$ とする。
+次の二つのKoszul微分を用いる。
+\[
+ \begin{split}
+ d_2:V^*\otimes\bigwedge^2U&\longrightarrow W\otimes U,\\
+ d_3:V^*\otimes\bigwedge^3U&\longrightarrow W\otimes\bigwedge^2U,\\
+ d_j(v\otimes e_{i_1}\wedge\cdots\wedge e_{i_j})
+ &=\sum_{a=1}^j(-1)^{a-1}q_{i_a}(v)\otimes
+      e_{i_1}\wedge\cdots\widehat{e_{i_a}}\cdots\wedge e_{i_j}.
+ \end{split}
+\]
+両微分の階数は16である。$K=\ker d_2$、$C=\operatorname{coker}d_3$ は各八次元で、
+$s\in V\otimes W$ の乗法は
+\[
+ K\longrightarrow C,\qquad v\otimes\alpha\longmapsto s(v)\otimes\alpha
+\]
+で与えられる。この写像は $s$ の $\langle q_i\rangle$ を法とする類だけに依存し、
+前定理の $\mathcal M$ を直接構成する。
+
+$s\in\mathbb P(V)$ ごとに
+\[
+        K_s:K\longrightarrow\bigwedge^2U,
+           \qquad v\otimes\alpha\longmapsto v(s)\alpha
+\]
+と置く。次が成り立つ。
+\begin{enumerate}
+\item $\mathcal B_l\subset D_6$ は最小Picard格子の仮定なしに成立する。
+滑らかな三文字切断全体の非空開集合上で、$\mathcal B_l$ の一般点における
+$D_6$ は滑らかな七次元であり、その局所スキームは $\mathcal B_l$ と一致する。
+従ってその一般点に有限基底を持つ別の補完枝は通らない。
+\item 一般の滑らかな三文字切断では
+\[
+       \Delta_l=\{s\in\mathbb P(V):\operatorname{rank}K_s\le5\}
+\]
+は被約な五十六点であり、全点で階数はちょうど5である。
+最小Picard格子なら、これは
+$\mathcal O_L(3l-2h)\simeq\mathcal O_L$ を満たす
+$L\in|l|$ の全てである。各超平面上の残余 $h$ 鉛筆全体は四次元である。
+\end{enumerate}
+一般性を外したときの $\Delta_l$ の有限性・被約性や、
+その五十六点から出る有限基底の補完枝の存在は主張しない。
+\end{theorem}
+
+\begin{proof}[二十四座標の線型複体]
+積空間で四本の $(1,1)$ 式のKoszul解消を使う。
+$E_0=-3l+2h$ を捩ると、非零コホモロジーを持つ項は
+\[
+ H^3(\mathcal O(-5,0))\otimes\bigwedge^2U\longrightarrow
+ H^3(\mathcal O(-4,1))\otimes U
+\]
+だけであり、次元は24から16となる。
+体積因子を選べばこれは $d_2$ で、全次数1の核が $H^1(E_0)$ である。
+$D_0=-2l+3h$ では同様に
+\[
+ H^3(\mathcal O(-5,0))\otimes\bigwedge^3U\longrightarrow
+ H^3(\mathcal O(-4,1))\otimes\bigwedge^2U
+\]
+の16から24の写像 $d_3$ だけが残り、その余核が $H^1(D_0)$ となる。
+$E_0$ は豊富な $l$ に直交し、$D_0$ は豊富な $h$ に直交する非零類なので、
+どちらの符号も有効でない。この消滅とRiemann--Rochから両微分の階数16を得る。
+$2h-2l$ では $H^3(\mathcal O(-4,0))\otimes\bigwedge^2U$ の六次元だけが残る。
+従って切断 $s\in V$ の乗法はちょうど $K_s$ であり、
+$s\Lambda$ の二つの乗法はこの六次元を通る。これが全滑らかな切断での境界包含を証明する。
+
+$(1,1)$ 切断の乗法は上記の二十四座標で縮約 $v\mapsto s(v)$ になる。
+$s=q_i$ なら、$e_i$ との外積のKoszulホモトピーにより $K$ の像は
+$\operatorname{im}d_3$ に入る。従って $H^0(A)=(V\otimes W)/\langle q_i\rangle$
+上の所要の乗法である。
+\end{proof}
+
+\begin{proof}[厳密証明書と一般点への持上げ]
+\path{computations/verify_k3_common_pencil_boundary.py}は
+既存の有理点 \texttt{rational\_example} を $(1,2,3,5)$ で縮約した切断を用いる。
+係数は $\mathbb Z_{(1009)}$ にあり、以下は全て $\mathbb F_{1009}$ 上の厳密計算である。
+三方向の四次曲面のJacobian検査の階数は各220、$d_2,d_3$ の階数は各16である。
+固定因子を $s=x_0$、残余鉛筆を $\langle y_0,y_1\rangle$ と取る。
+$L$ の平面四次式のJacobian検査の階数は36で、$L$ は滑らかである。
+残余鉛筆の基底も有限で、二つを掛けた $\mathcal M$ の階数は6である。
+
+Grassmannの二十接方向を $\dot{\mathcal M}$ に代入し、
+\[
+ T_\Lambda\Gr(2,12)\longrightarrow
+ \operatorname{Hom}(\ker\mathcal M,\operatorname{coker}\mathcal M),\quad
+             \dot{\mathcal M}\longmapsto[\dot{\mathcal M}|_{\ker\mathcal M}]
+\]
+の二十行二十列の行列を作る。その階数は13であり、元の行列の非零な十三次小行列も記録する。
+固定因子の積表示はこの点で七次元の滑らかな局所閉部分を与える。
+実際その微分が零なら、$L$ 上で固定切断の微分と残余二切断の積が零となる。
+$L$ は整で、残余二切断は一般点で同時に消えないので、固定切断の微分は元の切断の倍である。
+その後は残余鉛筆の微分も零となる。よって積表示の微分は単射である。
+境界包含により局所次元は7以上、一方この小行列により接次元は7以下となる。
+従って $D_6$ はここで滑らかで、局所スキームは境界自身である。
+これは標数零にも持ち上がる単元小行列の条件である。
+滑らかな三文字テンソルの開集合と $\mathbb P(V)\times\Gr(2,W)$ は既約なので、
+一般の切断の一般の境界点で同じ結論が成り立つ。
+
+同じ八次元の $K$ の基底から、$K_s$ の六行八列の一次式行列を作る。
+二十八個の六次小行列式の全イデアルについて、射影零点は次元0・長さ56であり、
+$x_0=0$ には零点がないことをGroebner基底で確認する。
+$x_0=1$ の辞書式基底は三生成元で先頭単項式が
+$x_3^{56},x_2,x_1$、第一生成元とその導関数の最大公約数は1である。
+よって全幾何学的零点が相異なる五十六点であり、有限個の候補の標本検査ではない。
+階数4以下なら全六次小行列式の一次微分が零になるので、この被約零次元軌跡上には存在しない。
+
+この退化軌跡は $\mathbb P^3$ 内で射影的である。
+有限な特殊ファイバーを持つ基底の近傍では有限となり、
+六行八列の極大小行列式の期待余次元3が成立する。
+Eagon--Northcott解消によりCohen--Macaulayであり、正則な係数基底上の奇跡的平坦性から有限平坦となる。
+特殊ファイバーが被約なので、さらに近傍を縮めれば有限エタールである。
+従って上の整数係数の切断の標数零ファイバー、および一般の三文字切断でも全五十六点を得る。
+個数は転置写像 $\mathcal O^6\to\mathcal O(1)^8$ の極大退化類
+$c_3(\mathcal O(1)^8)=\binom83 H^3=56H^3$ とも一致する。
+最後の線束による必要十分条件は前定理の全境界でのコホモロジー計算による。
+この証明書は境界成分とその階数退化を認証し、有限基底の残余全像を分類するものではない。
+\end{proof}
+
 \begin{theorem}\label{thm:dominant-four-by-four-by-four-slice}
 十五次元混合成分に一般の $x$ を印し三文字へ縮約すると、
 \emph{一般の全ての}四行四列四層テンソルの射影同値類に達し、
