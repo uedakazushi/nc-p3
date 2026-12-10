@@ -2,7 +2,8 @@
 """Uniform four-character rank bounds for externally supplied graded relations.
 
 Input JSON: six length-16 `relations` over Q(i)(parameters), `parameters`,
-`unit_polynomials`, a universally invertible six-column `rank_columns`,
+`unit_polynomials`, a universally invertible six-column `rank_columns`
+(or a 6-by-16 `rank_projection` whose pairing with the relations is a unit),
 four `expected_ranks` in character order 1,i,-1,-i, `prime`,
 `sqrt_minus_one`, and `samples` (parameter values and optional shuffle seed).
 Only the explicitly inverted polynomials may occur in denominators.
@@ -31,6 +32,12 @@ constant after removing factors of the explicitly allowed units.
 Optional `all_residual_minors` forms every minor of the requested residual
 size, with the exact combinatorial count capped at 50000;
 no sampling is used for that residual certificate.
+Optional `factor_unit_polynomials` factors the allowed units once, verifies
+all factor-product identities, and uses exact divisions to strip their factors.
+This avoids repeated multivariate gcds without enlarging the allowed domain.
+Optional `unit_elimination_only` stops after the uniformly valid row steps.
+It reports the actual lower bounds and PARTIAL if the requested bounds are
+not reached; it never substitutes the requested ranks into the quotient bound.
 No external presentation or private coefficient table is stored here.
 """
 import argparse
@@ -65,8 +72,32 @@ def certificate(data, save_bezout=None, sectors=None):
     absent_variables = [j for j in range(len(parameters))
                         if all(v.numer.degree(j) <= 0 for v in units)]
 
+    unit_factors = None
+    if data.get('factor_unit_polynomials', False):
+        unit_factors = set()
+        for value in units:
+            coefficient, factors = value.numer.factor_list()
+            factor_product = ring.ground_new(coefficient)
+            for factor, exponent in factors:
+                factor_product *= factor**exponent
+                if not factor.is_ground:
+                    unit_factors.add(factor.monic())
+            assert factor_product == value.numer
+        unit_factors = sorted(unit_factors, key=str)
+
     def strip_unit_factors(poly):
+        if not poly:
+            return poly, ring.one
         removed = ring.one
+        if unit_factors is not None:
+            for factor in unit_factors:
+                while True:
+                    quotient, remainder = poly.div(factor)
+                    if remainder:
+                        break
+                    poly = quotient
+                    removed *= factor
+            return poly, removed
         for value in units:
             while True:
                 if max(map(sum, value.numer)) == 1:
@@ -103,10 +134,17 @@ def certificate(data, save_bezout=None, sectors=None):
     relations = [[parse(v) for v in row] for row in data['relations']]
     assert len(relations) == 6 and all(len(row) == 16 for row in relations)
     assert all(polynomial_unit(v.denom) for row in relations for v in row)
-    chart = data['rank_columns']
-    assert len(chart) == len(set(chart)) == 6 and all(0 <= j < 16 for j in chart)
     relation_matrix = DomainMatrix(relations, (6, 16), field)
-    assert localized_unit(relation_matrix.extract(range(6), chart).det())
+    if 'rank_projection' in data:
+        projection = [[parse(v) for v in row] for row in data['rank_projection']]
+        assert len(projection) == 6 and all(len(row) == 16 for row in projection)
+        assert all(polynomial_unit(v.denom) for row in projection for v in row)
+        projection = DomainMatrix(projection, (6, 16), field)
+        assert localized_unit((relation_matrix*projection.transpose()).det())
+    else:
+        chart = data['rank_columns']
+        assert len(chart) == len(set(chart)) == 6 and all(0 <= j < 16 for j in chart)
+        assert localized_unit(relation_matrix.extract(range(6), chart).det())
     words = list(product(range(4), repeat=4))
     seen, orbits = set(), []
     for word in words:
@@ -392,13 +430,15 @@ def certificate(data, save_bezout=None, sectors=None):
         if save_bezout:
             Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
         residual = expected[sector]-pivots
-        if residual == 0:
+        if residual == 0 or data.get('unit_elimination_only', False):
             results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
                             'unit_pivots': pivots, 'bezout_combinations': combinations,
-                            'rank_lower_bound': pivots, 'residual_minor_size': 0,
+                            'rank_lower_bound': pivots, 'residual_minor_size': max(residual, 0),
                             'minor_cover': []})
             print(json.dumps({'sector': sector, 'unit_pivots': pivots,
-                              'bezout_combinations': combinations, 'result': 'PASS'}), flush=True)
+                              'bezout_combinations': combinations,
+                              'remaining_rank': max(residual, 0),
+                              'result': 'PASS' if residual <= 0 else 'PARTIAL'}), flush=True)
             continue
         assert 0 < residual <= min(len(matrix), len(matrix[0]))
         if data.get('univariate_module_certificate', False):
@@ -520,7 +560,9 @@ def certificate(data, save_bezout=None, sectors=None):
                         if localized_elimination else None})
         print(json.dumps({'sector': sector, 'selected_minor_count': count,
                           'all_minor_count_upper_bound': all_minor_count, 'result': 'PASS'}), flush=True)
-    upper = 256-sum(expected)
+    upper = 256-sum(record['rank_lower_bound'] for record in results)
+    complete = all(record['rank_lower_bound'] >= expected[sector]
+                   for sector, record in zip(sorted(selected), results))
     if save_bezout:
         Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
     return {'field': 'Q(i)', 'parameters': data['parameters'],
@@ -528,7 +570,7 @@ def certificate(data, save_bezout=None, sectors=None):
             'certified_sectors': sorted(selected),
             'four_vertex_cyclic_quotient_dimension_upper_bound': upper if len(selected) == 4 else None,
             'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
-            'result': 'PASS'}
+            'result': 'PASS' if complete else 'PARTIAL'}
 
 
 if __name__ == '__main__':

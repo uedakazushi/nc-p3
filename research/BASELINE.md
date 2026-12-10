@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-10 / v187
+# 依存・一次文献・証明位置 — 2026-12-10 / v188
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1175,7 +1175,13 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 
 固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_DECOMPOSABLE_COMPLETE.tex`（blob `a31a9eca9b06c0c5edb19631abfd165684b375c2`、全文）を確認した。`prop:cy-double-split-full-decomposable-complete` により、標識対S4,22・四交差・外側両非零・実交換子分解可能という指定層の全AS点は、生成元変換でp!=0、ed!=0のFDC3チャートへ移り、FRE4の十一因子の非消失が必要十分となる。固定OPEN_REGULAR（blob `1dc2beebb7cca85dcd976ca80334cdf952146847`）とREGULAR_EXTENSION（blob `b0b0c4b80d33e74639f24cda519418a6499732ee`）も全文を再確認し、Frobenius入力、四軸・四平面・超平面族のKoszul filtrationを確認した。後二命題単独では十分性だけなので、必要性・主チャートへの全点移動にはCOMPLETEを用いる。七次の一様障害と各既約境界への恒等式の延長が必要性を与える。既存外部コードの全再実行・独立監査はしていない。
 
-これは次のFDC全域の巡回商計算の入力であり、その滑らかさはまだ主張しない。まずQ(p,m,z,v)上のR/Fを再構成し、FRE4だけを反転する。i,-i指標の共役関係と、全域の次数4基底による巡回関係の縮約を調べる。FDC3で証明した内容を、三交差TD・対角二交差EBや表示外の全源境界へ無条件に延ばさない。
+同じ固定commitの `code/verify_moduli_cy_full_cross_component.py`（blob `78645e5f7cff04342c9a4cf074c93a66c34a1ac4`、1–110行）の `coefficients(p,m,z,v)` と構成経路を確認した。この関数の十五係数を、次節の固定cross_triple_reductionのR、external_bothのFへ代入する。定義だけを取り、外部コードのトップレベル計算は実行しない。Q(p,m,z,v)上で全256反巡回式、F=RHR^t、det(H)=-1/16を直接検算した。元の座標chartは恒等的に零になるため、六行の定数射影Pを用いる。文字をa,b,c,dとし、最初の五行は順にac+ca,ad+da,bc+cb,bd+db,ab+baの係数を取り、最後はac-caの係数を取る。全域でdet(PR)=-2となる。これは関係空間の階数証明であり、テンソルの文字を変更する操作ではない。R(PR)^-1は係数式を増大させるので、計算には原Rを使う。
+
+公開 `verify_external_fourier_rank_cover.py` へRの六列を転置してrelations、parameters=[p,m,z,v]、unit_polynomialsにFRE4十一因子のQ上の分子、rank_projectionにP、expected_ranks=[61,57,61,57]を渡す。FSCの指標別期待階数を流用しない。定数点(2,1,2,3)ではparameters=[t]のダミー変数・unit_polynomials=[]とし、Q(i)上の定数単元消去で四階数61/57/61/57、余核9/3/5/3を認証した。全母数の反巡回式と階数6の認証を、全母数の巡回商20の証明と混同しない。
+
+`verify_external_cy_tangent.py --input INPUT.json` は同じ定数relationsだけを使い、Rの零化空間Qの二つの積Q⊗Qとその巡回から200本の余法方程式を作る。四文字巡回の各固有基底へ直接制限し、Q(i)上で階数を求める。FDC点では接指標20/18/20/18、TN1のv=0では22/18/18/18を認証し、指標商からの公式と別の線型計算で照合した。必要ならexpected_tangent_charactersへ四値を指定する。新しい一般証明は余法和の核の符号twistと有限群固定点の正則性による。指標束の局所定数性から、異なる通常CY源の閉包の交点は階数6ならindexed特異点となる。通常閉包と四位置基底群による飽和閉包を区別する。
+
+FDC全許容域の滑らかさは未証明。有限体97の許容136標本で余核9/3/5/3だったが証明には使わない。まずunit_elimination_only=trueで許容単元だけの全域消去の実際の下界を取る。未達ならPARTIALと出力し、期待階数で上界を置き換えない。factor_unit_polynomials=trueは十一許容多項式を一度因数分解し全積を検証してから、反復gcdを完全除算へ置き換える。因子の積の恒等式から、許容域を拡張しない。Q有理係数の全域証明書はiと-iの共役で移せるが、任意複素点で二階数が等しいとはこの理由だけでは言えない。次はKoszul filtrationの次数4基底か分解交換子の生成元変換による縮約を比較する。三交差TD・対角二交差EBや表示外の全源境界へ無条件に延ばさない。入力JSON・外部係数表・大量の生成物は公開repoへ保存しない。
 
 ## 非分解四交差源の全表示点の接空間
 

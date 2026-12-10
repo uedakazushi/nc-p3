@@ -1,25 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1887,
+  "mathematical_version": 1888,
   "organization_revision": 6,
-  "scope": "全非安定有限窓のW/B被覆、一般Wの安定AS・四辺Gram零、K3固定因子境界の認証を保持。周期一接点では非分解四交差FSCの全r!=0,1・全Wも、TN1全vとEN2/EN3全域と同じく、巡回商20・接次元76の滑らかなWalsh点と証明した。有限辺・被約性を仮定せず、全次数AS性は固定as4入力、肯定的所属は既存の全源像包含と明示的特殊化による。全表示域の唯一の通過成分と、表示外の全源境界・全target成分の被覆を区別する。完全分類・全大域被覆・全同型・全交叉は未完。既知成分は十七。",
+  "scope": "十七既知成分、固定as4全38終端のindexed像被覆、FSC/TN1/EN2/EN3全域の一意な滑らかWalsh所属を保持。巡回指標別の接空間公式を証明し、通常CY表示の接次元を11+c1と決定した。滑らかなCY領域の指標は局所定数で、分解・非分解四交差の通常CY閉包の交点は、階数6なら巡回商21以上のindexed特異点に限られる。通常CYの次元18/20が同じindexed76次元成分へ入る機構を分離した。FDC全許容域の滑らかさ、表示外の全AS境界、全target被覆・全同型・全交叉・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v187",
+  "source_baseline": "research/BASELINE.md v188",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:fsc-all-parameter-smooth-walsh"
+      "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-character-tangent",
+      "sections/four_cycle_quantum_component_germs.tex:cor:cy-character-separation",
+      "sections/terminal_image_reductions.tex:cor:cross-ordinary-cy-smooth-germs"
     ],
-    "checked": "FSC全許容域の四指標階数、全単元行操作とBézout恒等式、第三指標の二変数消去、最後の全5950小行列式を点検。全源Walsh所属の局所次元下界76と接上界76の一致から正則局所環を得る。",
-    "limits": "単独自己点検。表示外の全源境界、全大域被覆・完全分類・独立監査・新規性は未完。"
+    "checked": "余法和の核の符号twist、双対指標、有限群固定点の滑らかさ、指標束の局所定数性と通常閉包交点の特異性を点検。通常表示空間と基底群による商、通常閉包と四位置飽和閉包を区別した。",
+    "limits": "単独自己点検。FDC全許容域、全source境界、全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Fixed FSC full r!=0,1 and arbitrary W Koszul/CY theorem, pinned R/F construction, existing whole-source Walsh inclusion and four-character quotient formula.",
-      "Next-task input only: fixed FDC COMPLETE theorem and supporting OPEN_REGULAR/REGULAR_EXTENSION selectively reviewed as recorded in BASELINE; no FDC all-germ theorem claimed."
+      "Existing four-cycle conormal and quotient formulas; full FSC/TN1/EN2/EN3 smooth-Walsh theorems; fixed FDC point and source closure membership.",
+      "Fixed FDC COMPLETE/FRE4 classification and coefficients construction, pinned in BASELINE; rational-function identities checked but all-domain tangent ranks remain unproved."
     ],
-    "retained_not_reexecuted": "全2765結果と証明・再現資産を保持。FSC全域の指標別認証を完了し、変更した検証器のEN2加群経路も再実行。既存全族・K3全計算は反復していない。",
+    "retained_not_reexecuted": "全2766結果と証明・再現資産を保持。今回の一般指標証明・定数点の直接余法計算と検証器変更を中心に検算し、既存全族・K3全計算は反復していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -28,7 +30,7 @@
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "scope": "FSC candidate and regularity inputs plus R/F construction dependencies selectively read and pinned in BASELINE. MODULI_CY_SMALL_COMMUTATORS lines330–394 used for source membership and explicit TN1 specialization. No private coefficient tables copied."
+      "scope": "FDC coefficient function and dependence construction in code/verify_moduli_cy_full_cross_component.py, blob78645e5f7cff04342c9a4cf074c93a66c34a1ac4, lines1–110 selectively read. No private coefficient table copied."
     }
   },
   "primary_sources": {
@@ -64,24 +66,24 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_fourier_rank_cover.py --input EXTERNAL_FSC_JSON (first two blocks of all-sector runs)",
+      "command": "FDC rational reconstruction using fixed coefficients and R/F constructors",
       "result": "PASS",
-      "scope": "Q(i)[r,W,1/(r(r-1))], checked univariate Bezout row combinations; pivots61/52, residual ranks2/5 and16 selected minors each."
+      "scope": "Q(p,m,z,v): all256 anti-cyclic identities, F=RHR^t, det(H)=-1/16, constant projection det(PR)=-2. This is not an all-domain tangent or AS certificate."
     },
     {
-      "command": "same verifier with localized_elimination_certificate=true --sector 2",
+      "command": "python computations/verify_external_fourier_rank_cover.py --input EXTERNAL_FDC_POINT_JSON",
       "result": "PASS",
-      "scope": "Pivots54 and residual rank5; actual lex standard basis in Q(i)[W,r] contains a degree4 localized unit. Full original-relation replay and final public verifier PASS."
+      "scope": "Q(i), point(2,1,2,3): ranks61/57/61/57 and quotient upper20; global linear rank projection path."
     },
     {
-      "command": "same verifier with all_residual_minors=true --sector 3",
+      "command": "python computations/verify_external_cy_tangent.py --input EXTERNAL_POINT_JSON",
       "result": "PASS",
-      "scope": "Pivots55; all5950 two-minors of the5x35 residual matrix; original-relation replay and final public interface PASS."
+      "scope": "Direct200 conormal equations, without quotient formula: FDC20/18/20/18; TN1 v=0 gives22/18/18/18."
     },
     {
-      "command": "EN2 univariate module path after verifier interface changes",
+      "command": "Fourier checker factored-unit and unit-elimination-only diagnostic",
       "result": "PASS",
-      "scope": "Preserve exact N*C=B and gcd certificates of mathematical version1886."
+      "scope": "Check exact factor products and actual bounds; incomplete targets must return PARTIAL and no substituted expected-rank bound."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -89,39 +91,38 @@
       "scope": "Paths, labels, counts, references and bounded entries."
     },
     {
-      "command": "Scoped LuaLaTeX build of new FSC theorem and direct dependencies; research/plan_ja.tex",
+      "command": "Scoped LuaLaTeX build of character tangent results and direct dependencies; research/plan_ja.tex",
       "result": "PASS_SCOPED_WITH_EXTERNAL_REFERENCES",
-      "scope": "Changed content only."
+      "scope": "Changed mathematical content and plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 4,
+    "scope_pages": 5,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Changed FSC theorem/proof on scoped pages2–3 and changed plan page4 viewed; formulas and Japanese text legible.",
+    "visual_review": "New proposition, character separation and ordinary CY corollary on scoped pages1,2,5 viewed; formulas and Japanese text legible. Plan page4 checked separately.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
-      "thm:cy-cross-components-central-open",
       "thm:cy-cross-source-unique-components",
-      "thm:cy-zero-p-in-walsh"
+      "thm:cy-cross-sources-in-walsh"
     ],
-    "limitations": "References to omitted unchanged dependencies remain unresolved only in the scoped wrapper; repository labels and citations pass check_project. Whole-manuscript build and independent all-proof audit not rerun."
+    "limitations": "Only unchanged external dependencies omitted from the wrapper are unresolved; labels and citations pass check_project. Whole-manuscript build and independent all-proof audit not rerun."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2766,
-    "current_description": "全2765結果と証明・再現資産を保持し一件追加。"
+    "result_count": 2769,
+    "current_description": "全2766結果と証明・再現資産を保持し三件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target6917e16be72b synchronized in hub20945ec9dc05 v1.261; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target0eb4d933e0cd synchronized in hubca04e72261ed v1.262; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
