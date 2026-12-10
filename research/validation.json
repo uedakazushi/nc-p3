@@ -1,28 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1843,
+  "mathematical_version": 1844,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の全正交換子域・m4・m6とm5九閉包を既知成分へ接続済み。Y全AS閉包はWalsh。最後のm5釣り合い型全AS閉包は一意75次元成分C5bal、像次元64。C5bal/CP/Walshの同定は未完で、相異なる成分を増やさない。四固定点枠の共通Schurブロックから向き±を定義し、負の向きでは差階数<=10を証明。P点と釣り合い型点の指定局所枝では全変形で差階数10が保たれる。P点の交差行列式零は滑らかな因子で、釣り合い型では非零。RP2、三重符号残部、位数4X、大域被覆・全点分類も未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の全正交換子域・m4・m6とm5九閉包を既知成分へ接続済み。Y全AS閉包はWalsh。m5釣り合い型の全AS閉包は一意75次元成分C5balだがCP/Walshとの同定は未完。四固定点の負向きは差階数10を保つ。公開Walsh式から同じ四固定点・差階数10・二周期局所商次元7を持つ滑らかなAS点を構成し、通常表示も示した。これらの局所型でWalshを排除できない。RP2、三重符号残部、位数4X、大域被覆・各成分全点分類も未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v164",
+  "source_baseline": "research/BASELINE.md v165",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:four-fixed-orientation-dichotomy",
-      "sections/terminal_image_reductions.tex:cor:four-fixed-balanced-p-orientation"
+      "sections/terminal_image_reductions.tex:thm:four-fixed-walsh-anchor"
     ],
-    "checked": "共通Schurブロックの行列式因子分解、負向き直交行列の固有値1、差階数上界10、P整局所環と非零微分で特異C境界を含む負向き。両基点の全局所変形で正確な階数10。",
-    "limits": "単独自己点検。既存P枠の滑らかさと全ASは依存入力。C5bal/CP/Walshの大域同定は未完。両点の負向きの一致だけでは同一成分とはしない。"
+    "checked": "公開Walsh式・全点AS判定・正確な四位置基底・通常fold。有限点台から全滑らかさ、正負接38、四単純固定点から枠14と指定局所商7。",
+    "limits": "単独自己点検。C5bal/CPと新Walsh接点の同一枝性は未証明。指定二周期局所商7を無指定大域固定成分として数えない。衝突二極限のAS性・所属は未主張。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Universal four-fixed difference and its three pair-products",
-      "Existing smooth fourteen-dimensional P four-fixed local branch",
-      "Pinned P and balanced anchors, already certified all-degree AS",
-      "Exact number-field and checked97 orientation/tangent certificate"
+      "Public Walsh all-point rank-two AS theorem",
+      "Public explicit Walsh matrix and four diagonal gauges",
+      "Finite-window dimension theorem and positive-four-fixed-frame proposition"
     ],
-    "retained_not_reexecuted": "全2694結果と資産を保持。二結果と直接依存だけを検証。",
+    "retained_not_reexecuted": "全2696結果と資産を保持。一結果と直接依存だけを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -67,9 +65,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_four_fixed_orientation.py --input PATH",
+      "command": "python computations/verify_four_fixed_walsh_anchor.py",
       "result": "PASS",
-      "scope": "P overQ(i), balanced overQ(sqrt39889): exact full frame, ranks6, both Schur identities, orientation determinant. Checked97 all48 tangent equations rank34 and minus/plus augmented35/34, allh units, difference block determinants."
+      "scope": "No external input. Exact rational tensor, signed-square rank2, full256 cyclicfold, h and ranks; all97 finite support strata, fixed-point strata/local lengths, positive/negative tangent split."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -81,7 +79,7 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore wrapper74pages and plan5pages compiled. Changed pages72–74 visually checked, no clipping or formula overlap; no overfull/underfull boxes. External references outside wrapper intentionally unresolved.",
+    "scope": "Scoped terminal/Ore wrapper75pages and plan5pages compiled. New theorem pages74–75 visually checked; no clipping, formula overlap, overfull or underfull boxes. Outside-wrapper references remain intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -91,15 +89,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2696,
-    "current_description": "全2694結果を保持。四固定点の向きと二基点の全局所rank10を追加。"
+    "result_count": 2697,
+    "current_description": "全2696結果を保持。公開Walsh四固定点AS接点を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target65b3d3afb755 synchronized in hub7c0e119c8e6f v1.207; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetb7e4e7cceeef synchronized in hubde97e9a71535 v1.208; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
