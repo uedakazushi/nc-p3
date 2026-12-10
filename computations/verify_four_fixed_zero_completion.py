@@ -10,7 +10,7 @@ from itertools import combinations
 import sympy as s
 
 from verify_external_four_fixed_completion import (
-    WORDS, A, B, universal_cross_space)
+    WORDS, INDEX, A, B, universal_cross_space)
 
 
 def certificate():
@@ -119,6 +119,18 @@ def whole_fibers(q, k, cross, zeros, zstar, theta, u, b, c, d):
     zz = r*z0+h*z1
     ee = k.T*qe*k/4+zz.T*qe*zz
     assert all(s.expand(ee[i, j]) == 0 for i, j in zeros)
+    # Negative cyclicity identifies the canonical trace fold with the
+    # untwisted four-vertex fold of the usual Ore presentation.
+    mm = s.zeros(16)
+    cc = k/2+zz
+    for rows, cols, data in [(A, A, qe.inv()), (A, B, cc),
+                             (B, A, cc.T), (B, B, ee)]:
+        for i, row in enumerate(rows):
+            for j, col in enumerate(cols):
+                mm[row, col] = data[i, j]
+    top = list(mm)
+    assert all(s.expand(value+top[INDEX[word[1:]+word[:1]]]) == 0
+               for word, value in zip(WORDS, top))
 
     def relations(qq, z):
         result = []
@@ -160,6 +172,7 @@ def whole_fibers(q, k, cross, zeros, zstar, theta, u, b, c, d):
                         [-1/c, r-theta/2]])/(h-s.Rational(1, 2))
     det = -(h-s.Rational(1, 2))/(h+s.Rational(1, 2))
     assert s.cancel(sigma.det()-det) == 0
+    assert s.cancel(s.trace(sigma)-theta*(1+det)) == 0
     assert (sigma*inverse-s.eye(2)).applyfunc(s.cancel) == s.zeros(2)
     ore = s.zeros(6, 16)
     ore[0, 1], ore[0, 4] = 1, -1
@@ -188,7 +201,33 @@ def whole_fibers(q, k, cross, zeros, zstar, theta, u, b, c, d):
             'both_parities_same_relations': True,
             'plane_AS_condition': 'h^2 != 1/4',
             'line_all_AS_via_diagonalization': True,
-            'exact_matrix_Ore_relation_comparison': True}
+            'exact_matrix_Ore_relation_comparison': True,
+            'whole_plane_negative_cyclic': True,
+            'theta5_torsion_obstruction': torsion_obstruction()}
+
+
+def torsion_obstruction():
+    """Exhaust all eigenvalue pairs of a matrix of order at most 16, over Q."""
+    x = s.Symbol('x')
+    checked, excluded = 0, []
+    for order in range(1, 17):
+        cyclotomic = s.Poly(s.cyclotomic_poly(order, x), x, domain=s.QQ)
+        for i in range(order):
+            for j in range(order):
+                checked += 1
+                relation = s.Poly(x**i+x**j-5*(1+x**(i+j)), x, domain=s.QQ)
+                if relation.rem(cyclotomic).is_zero:
+                    # These are exactly {1,-1}; det=-1 is impossible in the
+                    # displayed Ore plane, since 1+det=1/(h+1/2).
+                    assert order % 2 == 0 and sorted([i, j]) == [0, order//2]
+                    assert s.Poly(1+x**(i+j), x, domain=s.QQ).rem(cyclotomic).is_zero
+                    excluded.append([order, i, j])
+    assert checked == 1496 and len(excluded) == 16
+    return {'field': 'Q via cyclotomic remainders', 'all_pairs_checked': checked,
+            'only_solutions': 'ordered pairs {1,-1}, with forbidden determinant -1',
+            'admissible_pairs': 0,
+            'scope': 'The manuscript supplies the s32-to-order<=16 argument. '
+                     'This computation is exact and exhaustive, not a root approximation.'}
 
 
 if __name__ == '__main__':

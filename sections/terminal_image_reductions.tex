@@ -5686,6 +5686,89 @@ $s=0$ は常に正則開に入るので、直線型の全点についても肯�
 この基底変換は通常graded同型を与えるため、添字保持同型も与える。
 \end{proof}
 
+\begin{lemma}[斜多項式部分環の有界行列恒等式による位数制約]
+\label{lem:skew-polynomial-bounded-orbits}
+$R=k[t_1,\ldots,t_m]$、$\sigma\in\mathrm{GL}_m(k)$ とする。
+$R[x;\sigma]$ が標準多項式恒等式 $s_{2N}=0$ を満たすなら、
+ある $1\le n\le N$ について $\sigma^n=I$ である。
+\end{lemma}
+\begin{proof}
+双対アフィン空間に相異なる連続軌道点 $p_0,\ldots,p_N$ があれば、
+$R$ を $\operatorname{diag}(f(p_0),\ldots,f(p_N))$、
+$x$ を $\sum_{j=0}^{N-1}E_{j,j+1}$ で表す。
+$p_{j+1}=p_j\circ\sigma$ と選ぶことで $xf=\sigma(f)x$ が成立する。
+相異なる有限個のアフィン点での多項式補間から像は全対角単位を含み、
+従って全 $E_{j,j+1}$ も含む。
+$s_{2N}$ へ
+\[
+ E_{00},E_{01},E_{11},E_{12},\ldots,E_{N-1,N-1},E_{N-1,N}
+\]
+を代入すると、非零の積はこの順序のものだけで、値は $E_{0N}$ となる。
+これは恒等式に反する。よって全軌道は長さ高々 $N$ の周期軌道である。
+アフィン空間は閉部分空間 $\bigcup_{n=1}^N\ker((\sigma^*)^n-I)$ で覆われる。
+既約性からその一つが全空間なので、主張が従う。
+\end{proof}
+
+\begin{corollary}[P点の差係数における零完成基底全体の排除]
+\label{cor:four-fixed-zero-base-pi-exclusion}
+定理\ref{thm:four-fixed-zero-base-ore}の全零完成基底で $\theta=5$ とする。
+この基底上の全AS点は $\mathcal C_P$ にもWalsh成分 $\mathcal W$ にも属さない。
+従って、差係数 $(5,1,1,1,1,5)$ を固定したP成分のAS変形が、
+この零完成基底に到達することはない。
+これはOre所属だけからの成分分離ではなく、全係数でのPI障害である。
+
+より一般に、零完成基底のAS点がこれら二成分のいずれかに属するには、
+前定理の例外平面表示の $(\theta,s)$ が、ある $1\le n\le16$、
+$n$ 乗根 $\alpha,\beta$ に対して
+\[
+ \alpha\ne\beta,\quad 1+\alpha\beta\ne0,\qquad
+ \theta=\frac{\alpha+\beta}{1+\alpha\beta},\qquad
+ s=\frac{1-\alpha\beta}{2(1+\alpha\beta)}
+\]
+を満たす必要がある。これは必要条件であり、所属の十分条件ではない。
+直線型には前定理の $s=0$ の表示を用いる。
+\end{corollary}
+\begin{proof}
+例外平面の復元された最高テンソルは、全母数で
+$w_{abcd}=-w_{bcda}$ を満たす。
+\path{verify_four_fixed_zero_completion.py} は全256係数の多項式恒等式として照合する。
+従って、ここでの標準trace折り畳みは、得られた通常Ore表示の
+捻りのない四頂点折り畳みである。
+通常代数からこの折り畳みへの、各文字を四頂点の対応する矢の和へ送る写像は単射である。
+実際、各次数では同じ通常経路空間の四つの始点成分への対角埋込みになる。
+通常表示の任意のtwistでPI性が保たれると仮定してはいない。
+
+$\mathcal C_P$ の全AS点での $s_{32}=0$ は
+定理\ref{thm:cy-zero-p-unique-component}による。
+$\mathcal W$ については定理\ref{thm:pi-periodic-point-paths}の恒等式を用いる。
+従って所属すれば通常Ore代数の部分環 $\operatorname{Sym}(U)[x;\sigma]$ も
+$s_{32}=0$ を満たす。前補題から $\sigma^n=I$、$n\le16$ となる。
+標数零なので $\sigma$ は半単純で、二つの固有値は $n$ 乗根である。
+その非対角成分 $-1/(c(s+1/2))$ は非零なので、固有値が一致する場合は許されない。
+また前定理の明示式から
+\[
+ \det\sigma=-\frac{s-1/2}{s+1/2},\qquad
+ 1+\det\sigma=\frac1{s+1/2},\qquad
+ \operatorname{tr}\sigma=\theta(1+\det\sigma)
+\]
+である。固有値を $\alpha,\beta$ と書けば表示した二式を得る。
+
+$\theta=5$ の排除は正確な有限計算で確認できる。
+各 $1\le n\le16$ と $0\le i,j<n$ に対し、
+\[
+ X^i+X^j-5(1+X^{i+j})
+\]
+を $\mathbb Q[X]$ 上で円分多項式 $\Phi_n(X)$ により割る。
+全1496組のうち剰余零となるのは、$n$ が偶数で
+$(i,j)=(0,n/2),(n/2,0)$ の計16組だけである。
+これらは $\{\alpha,\beta\}=\{1,-1\}$ なので $1+\alpha\beta=0$ となり、
+上の単元条件に反する。同検証器は全組を列挙し、正確な剰余とこの排除を検査する。
+全 $n$ 乗根は一つの原始 $n$ 乗根の冪であり、$\Phi_n$ は標数零でその最小多項式なので、
+この計算は係数体の選択や数値近似で根を失わない。
+最後に直線型は、$\theta$ を変えない共通文字基底変換で例外平面の $s=0$ へ移る。
+これで零完成基底の全AS点を一度に排除する。
+\end{proof}
+
 \begin{corollary}[有限完成ファイバーの偶数長と階数十七域]
 \label{cor:four-fixed-finite-completions-even}
 前命題の係数域で、非空な零次元完成ファイバーは $Z=0$ を含まず、
