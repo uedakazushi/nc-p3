@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v166
+# 依存・一次文献・証明位置 — 2026-12-09 / v167
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1545,3 +1545,10 @@ verify_four_fixed_walsh_anchor.pyは外部入力なし。色1,2,3の公開mの�
 同checkerは全256通常正巡回fold、h=(2,1,1,1,1,2)、二切断rank6、共通rank11、良97で対向16・全接上界76・軌道61を検証する。全四点射影層の有限性、全十六固定点対の射影層、四固定点の正確な局所商次元(1,1,1)、正負二回転接上界38/38も確認。Walsh所属・AS性・有限窓下界を先に使って滑らかさと枠14を得た。指定局所商は7次元、trace4。二周期指定を忘れた全固定軌跡の新しい既約成分数は主張しない。C5bal/CPの枠14枝との既約性・明示的変形が残る。
 
 釣り合い型R=1衝突の既試行を区別しておく。固定有理チャート(R,V,H,U)で(1+s²,4,3,5)、全位置diag(s,s,1,1)と最高のs^-2倍の極限は、全係数正則だが対向rank6・良97接上界94へ落ちた。(1+s,4,s,2+5s)の無基底変更極限も全係数正則、対向rank6・接上界82である。どちらもrank6最高だがAS性・一意成分は未主張で、Walshへの滑らかな接続には使っていない。再現は同固定RATIONAL_BASEのnative_tensor全係数から一変数Q(s)の正確な付値を取り、verify_external_finite_window.pyのranks-onlyへ良97還元を渡す。大きなSympy未約分式は不要で、既存flint_rational_functionの一変数体で計算できる。RP2は上記の共鳴閉包法で解決済みで、次は二対二正次元群と三重符号残余である。
+
+### 二対二符号の二奇関係全域
+固定commitは上記57f6b7e。research/proofs/以下のDIRECT332（SEMISIMPLE_DIRECT332_ONE_PURE_ODD_TWO_EMPTY, blob fa8aa4b8fd6c0fa8e4da223ceb21bb70ccd65dfb）、DIRECT339（SEMISIMPLE_DIRECT339_SEPARATED_MIXED_FULL_PLANES, a3123f804b5484ef796d55e421518a74196097b7）、DIRECT340（SEMISIMPLE_DIRECT340_SEPARATED_MIXED_COMPLETE, 84c7d104744bf1cf23b0e2871551d283322afd89）、DIRECT346（SEMISIMPLE_DIRECT346_TANGENT_DROP, ac811741d2da432d8ec3f80402a1ea32a69d5321）、DIRECT347（SEMISIMPLE_DIRECT347_SPARSE_SECANTS, 4b10d574395ff06aafa20bd10535aa865b9aa674）、DIRECT348（SEMISIMPLE_DIRECT348_DIAGONAL_SECANT_FILTRATION, f96144987b8bce3c9ed727b93ca6b4917d999305）、DIRECT349（SEMISIMPLE_DIRECT349_TANGENT_FILTRATION, 4a06b0cf01f7f48ec05b44a0452a4afd4742eebb）の全文を読んだ。全係数のAS判定・分離三対象・Segre鉛筆の尽性を採用し、全付属検算器の独立再実行とはしない。
+
+再現：DIRECT339の(k,a,d,c)=(i,0,0,sqrt(-2))の六関係とその480交叉の最高256係数を外部JSONへ置く。verify_external_opposite_symmetry.pyにrelations,tensor,cyclotomic_order=8,root_symbol=a,nakayama_exponents=[0,0,4,4],klein_cocycle=trueを渡す。i=a²,sqrt(-2)=a+a³、slot_basesは主稿prop:signed-separated-two-negativeの四行列、opposite_diagonal=[1,-1,a²,-a²]。全480式と核次元1、巡回・両反対位置交換の全256係数、色階数2211、隣接6と逆捻り対向6が正確にPASS。aを-aへ替える共役で他方も覆う。元最高を97のi=22,sqrt2=14へ良還元しverify_external_finite_window.py --ranks-onlyへ渡すと対向12、接上界65、軌道下界59。ASは原典のKoszulフィルトレーションから、所属は疎な全台を含むKlein既約性から先に得るため、有限計算だけでASや所属を推定しない。係数表・最高自体は転載しない。
+
+次の四奇関係用にDIRECT330_BALANCED_INVOLUTION22（c044442fe516f8657a2e376f030e229c9a28c435）、DIRECT331_ONE_PURE_INVOLUTION22（8c69274bd4d50cacdf07f59b50a2badf3a8fe99b）、DIRECT341_ONE_COMPLEMENT_TWO_PLANES（70deee6fc130500c9da8787fd37d4ea6ff13f7b2）、DIRECT343_PURE_SQUARE_PENCIL（9f3da4f80860e4d019bbc16a15f909485ab1f186）、DIRECT344_BOTH_PURE_NONDEGENERATE_FACTOR（d3739990932438c2c43b6d4bd68038e505fc1772）も全文読取。各ファイル名にはSEMISIMPLE_を付け末尾.tex、同固定research/proofs/下。まだ全像被覆として採用していない。独立一平面トーラスは行列式1なので最高指標も1で、四乗によりCY/負型へ帰着する見込み。OC1の反射型とBI1/OP1のJordan境界は別途変形の証明が必要である。

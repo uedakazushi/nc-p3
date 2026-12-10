@@ -1,28 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1845,
+  "mathematical_version": 1846,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の全正交換子域・m4・m6とm5九閉包を接続済み。Y全AS閉包はWalsh。RP2の共鳴点から位数4半周期族への滑らかな相対変形を構成し、可逆割線・接線の全AS閉包をWalshへ含めた。二対二符号の有限群四源はC-とWalshの二成分で被覆。C5bal/CPとWalshの同定、二対二の任意正次元群、三重符号残部、位数4X、全indexed大域被覆・各成分全点分類は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の正交換子域・m4・m6とm5九閉包を接続済み。Y・RP2の全AS閉包はWalsh。二対二符号の二奇関係全域は、正次元群の分離二対象も含め負成分とWalshで被覆した。四奇関係は有限群源の全AS閉包を被覆済み。C5bal/CPとWalshの同定、四奇関係の正次元群残余、三重符号、位数4X、全indexed大域被覆・各成分全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v166",
+  "source_baseline": "research/BASELINE.md v167",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/half_period_two_quadrics.tex:prop:half-period-resonant-closure",
-      "sections/terminal_image_reductions.tex:thm:signed-invertible-pencils-walsh",
-      "sections/terminal_image_reductions.tex:cor:balanced-signed-finite-image-cover"
+      "sections/terminal_image_reductions.tex:prop:signed-separated-two-negative",
+      "sections/terminal_image_reductions.tex:thm:balanced-signed-two-odd-full-image"
     ],
-    "checked": "共鳴点のF固有束と相対Gr(2,4)、deltaTの横断性、一般二次式比較の逆向き、全局所閉包からWalsh所属、有限窓一意性から全源AS境界。四有限群源被覆の固定証明を再読。",
-    "limits": "単独自己点検。as4全係数AS証明・閉包尽性は採用入力で、全検算器を独立再実行していない。任意正次元群、indexed同型・全gradedファイバー、大域被覆は未完。"
+    "checked": "Klein文字枠、対角変換との可換性、疎な台を含む既約性からの肯定的所属。接上界と既知成分下界の一致。二奇関係の全Segre分岐と分離三対象。",
+    "limits": "単独自己点検。外部全次数AS・全パラメータ尽性は採用入力で全検算器を独立再実行していない。四奇関係正次元群、全indexed同型・gradedファイバー、大域被覆は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Fixed as4 RP2 and signed finite-group proofs at pinned commit",
-      "Public half-period two-quadrics reconstruction and generic irreducibility",
-      "Finite-window smooth seventy-five theorem"
+      "Fixed as4 DIRECT332/339/340/345–349 whole-parameter classification",
+      "Full sparse Klein-bisymmetric irreducibility",
+      "Previously proved signed finite-source and RP2 full-AS image inclusions"
     ],
-    "retained_not_reexecuted": "全2697結果と資産を保持。三結果と直接依存を選択検証。",
+    "retained_not_reexecuted": "全2700結果と資産を保持。二結果と直接依存を選択検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -67,14 +66,14 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_resonant_half_period.py --input EXTERNAL_RP2_RELATIONS.json",
+      "command": "python computations/verify_external_opposite_symmetry.py --input EXTERNAL_SEPARATED_TWO.json",
       "result": "PASS",
-      "scope": "QQ full480 top recovery, all256 rotation, exact resonant chart and nonzero relative derivative; universal rational involution identities and complete97 finite support."
+      "scope": "Q(zeta8), full480 intersection and one-dimensional kernel; all256 cyclic and opposite identities; four invertible bases; color2211 and adjacent6."
     },
     {
-      "command": "python computations/verify_half_period_two_quadrics.py",
+      "command": "python computations/verify_external_finite_window.py --input EXTERNAL_SEPARATED_TWO_97.json --ranks-only",
       "result": "PASS",
-      "scope": "Generic reconstruction, transfer and two-quadric reciprocity."
+      "scope": "Good97 adjacent6, opposite12, affine tangent upper65 and orbit lower59. No finite-support or all-degree AS inference."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -86,25 +85,25 @@
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore plus half-period two-quadrics wrapper80pages and plan5pages compiled. New results pages50–51 and79–80 visually checked; no clipping or formula overlap, no overfull/underfull. Outside-wrapper references intentionally unresolved.",
+    "scope": "Scoped terminal/Ore/half-period wrapper81pages and plan5pages; new proof pages51–52 visually inspected; no overfull/underfull or fatal errors.",
     "commands": [
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
-      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
+      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build build/scalar-minus-scope.tex",
+      "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2700,
-    "current_description": "全2697結果を保持。共鳴閉包判定・RP2全Walsh像・有限二対二符号の二成分被覆を追加。"
+    "result_count": 2702,
+    "current_description": "全2700結果を保持。分離二対象の負成分所属と二奇関係全域の二成分被覆を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target90dcec55179b synchronized in hubfebc83742e95 v1.210; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetcecf75879078 synchronized in hubaa162a72c726 v1.211; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

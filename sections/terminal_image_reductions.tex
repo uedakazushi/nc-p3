@@ -2933,6 +2933,90 @@ SS1、DS1、SI4の全AS閉包は $\mathcal C_-$、RP2の全AS閉包は $\mathcal
 四源に含まれるとは主張しない。源の四成分がtargetの四成分を与えるという数え方も用いない。
 \end{proof}
 
+\begin{proposition}[分離型の正次元群二対象の負成分への包含]
+\label{prop:signed-separated-two-negative}
+固定\path{SEMISIMPLE_DIRECT339_SEPARATED_MIXED_FULL_PLANES.tex}の
+$(k,a,d,c)=(i,0,0,\pm\sqrt{-2})$ の二対象のindexed像は
+負成分 $\mathcal C_-$ に含まれる。
+両点の全階数六軌跡は滑らかなアフィン65次元で、通過成分は $\mathcal C_-$ 一つである。
+全点の最小周期は1である。
+\end{proposition}
+\begin{proof}
+固定出典の全次数KoszulフィルトレーションとFrobenius証明をAS入力とする。
+源の文字順を $(x,y,z,w)$ とし、$i^2=-1$ とする。
+二文字の添字は零始まりとし、行列
+\[
+ B(a,c)=\begin{pmatrix}
+ 1&0&a&0\\1&0&-a&0\\0&1&0&c\\0&1&0&-c
+ \end{pmatrix}
+\]
+を四位置で順に
+\[
+        B(i,-1),\quad B(i,-i),\quad B(1,-i),\quad B(1,1)
+\]
+と取る。これらは係数への作用、すなわち新係数の第 $q_j$ 成分を
+行 $q_j$ と旧係数で縮約する規約であり、全て可逆である。
+新しい文字を順に $\mathbb F_2^2$ の $0,1,2,3$ とすると、最高の全支持の総文字は1となる。
+非自明Kleinコサイクルの四次符号
+\[
+                    (-1)^{\sum_{r<t}(q_r)_1(q_t)_0}
+\]
+を掛け、その後に位置2,3で共に $\operatorname{diag}(1,-1,i,-i)$ を掛けると、
+全テンソルは両反対位置交換で不変となる。
+色順の第一切断階数は $(2,2,1,1)$、全隣接階数は6、逆捻り後の対向階数は6である。
+定理\ref{thm:klein-bisymmetric-irreducible}の疎な台を含む全域の閉包定理を適用し、
+逆捻りを戻した元のindexed像が $\mathcal C_-$ に入る。
+最後の対角変換はコサイクル符号作用と可換なので、元の最高は負成分の点の四位置基底変換である。
+
+再現では原典の六関係から480本の最高交叉式を作り、一次元核の全係数を回収する。
+\path{computations/verify_external_opposite_symmetry.py}に六関係と最高の両方を渡すと、
+全480式・核次元1・全256巡回式を確認してから、上記の基底・符号・二交換式を照合する。
+係数体は $\mathbb Q(\zeta_8)$ で、$i=\zeta_8^2$、
+$\sqrt{-2}=\zeta_8+\zeta_8^3$ と取る。
+$\zeta_8\mapsto-\zeta_8$ は $i$ を固定し平方根の符号を替えるため、二対象を同時に証明する。
+
+元の最高を97で $i=22,\sqrt2=14$ に還元すると、対向階数は12、
+二切断のSchur微分階数は191である。
+従って標数零でアフィン接次元は65以下。
+先に示した $\mathcal C_-$ の錐の次元65による下界と一致するので、
+周囲局所環は65次元正則で通過成分も一意となる。
+有限点台を仮定しておらず、接上界だけから所属を推定してもいない。
+最小周期1は元の通常表示から従う。
+\end{proof}
+
+\begin{theorem}[二対二符号型の二奇関係全域の被覆]
+\label{thm:balanced-signed-two-odd-full-image}
+中山が $(1,1,-1,-1)$ で奇二次関係が二次元の全標準AS通常対象のindexed像は
+$\mathcal C_-\cup\mathcal W$ に含まれる。射影graded群の有限性を仮定しない。
+全許容係数、特殊値、通常単冪自己同型による持上げを含む。
+\end{theorem}
+\begin{proof}
+固定\path{SEMISIMPLE_DIRECT332_ONE_PURE_ODD_TWO_EMPTY.tex}により、両純四次は非零である。
+交代語 $UVUV$ が零なら、同\path{DIRECT340}の全退化排除により
+\path{DIRECT339}の三対象に尽きる。有限群の一対象はRP2閉包に入りWalsh、
+残る正次元群の二対象は前命題で負成分に入る。
+
+交代語が非零なら、固定\path{DIRECT345}のSegre鉛筆による全分岐を用いる。
+母線は排除され、残る全場合は次表で尽きる。
+\[
+ \begin{array}{c|c|c}
+ \text{鉛筆と隣接行列}&\text{全許容表示}&\text{包含先}\\\hline
+ \text{可逆な割線・接線}&\mathrm{RP2}\text{とその接線境界}&\mathcal W\\
+ \text{特異な接線}&\mathrm{TD1}\text{の両符号全域}&\mathcal C_-\\
+ \text{特異な割線}&\mathrm{SS1},\mathrm{DS1}&\mathcal C_-\\
+ \text{特異な割線}&\mathrm{DS2}&\mathcal W
+ \end{array}
+\]
+特異接線の尽性は\path{DIRECT346}、割線の三成分排除と反対角の全域は
+\path{DIRECT347}、対角の全域は\path{DIRECT348}、接線の全許容係数と二除外点は
+\path{DIRECT349}による。これらを外部の全係数分類入力として採用する。
+包含先は定理\ref{thm:signed-three-sources-negative-component}、
+定理\ref{thm:signed-invertible-pencils-walsh}および
+系\ref{cor:balanced-signed-finite-image-cover}で既に全AS境界まで証明した。
+通常自己同型twistはindexed同型類を保つので、単冪持上げも同じ被覆に入る。
+四奇関係の正次元群残余、源をまたぐindexed同型、全gradedファイバーは本定理とは別の義務である。
+\end{proof}
+
 \subsection{CY型の交換子三本以上と二つの源閉包の全AS像}
 以下では四つの生成空間を通常表示によって同一視し、
 $S=\operatorname{Sym}^2V$, $K=\bigwedge^2V$、
