@@ -6,6 +6,8 @@ Input JSON: six length-16 `relations` over Q(i)(parameters), `parameters`,
 (or a 6-by-16 `rank_projection` whose pairing with the relations is a unit),
 four `expected_ranks` in character order 1,i,-1,-i, `prime`,
 `sqrt_minus_one`, and `samples` (parameter values and optional shuffle seed).
+Each sample may instead specify explicit `rows` and `columns` for its minor;
+the exact determinant, not its value at the sample, supplies the certificate.
 Only the explicitly inverted polynomials may occur in denominators.
 Optional `rational_character_blocks` requires rational coefficients and uses
 three blocks in order 1,{i,-i},-1 with dimensions70,120,66 and column counts
@@ -52,6 +54,14 @@ without attempting a covering ideal. `--save-minors` exports their checked
 polynomials to an external temporary file, allowing subsequent ideal and
 factor calculations to reuse them. Such output alone is not a full-rank
 certificate; only the actual unit-pivot rank bound is reported.
+Optional `input_reduced_blocks` supplies a list of {sector, matrix} records
+instead of relations. All ranks and pivots then refer ONLY to those input
+matrices; no prior pivot count is imported and no cyclic quotient dimension
+is returned. A prior certificate connecting these matrices to relations is
+a separate hypothesis. This permits reuse of already certified reductions.
+For these large rational exports, `native_rational_input` uses FLINT to parse
+polynomials or a single ratio of polynomials directly over Q. It rejects
+decimal literals and does not change the allowed-unit or rank checks.
 Optional `bounded_bezout_degree` (0 through3) searches polynomial row
 combinations of bounded degree after removing unit factors from each entry.
 Every successful combination is rechecked exactly before adding its row.
@@ -74,6 +84,8 @@ Optional `localized_elimination_certificate` computes a standard basis in
 reverse parameter order with lex order, without an auxiliary inverse variable.
 It certifies coverage only when a computed basis element becomes a nonzero
 constant after removing factors of the explicitly allowed units.
+With `verify_localized_lift`, an explicit polynomial ideal-membership lift
+is also reconstructed and checked before accepting that basis element.
 Optional `all_residual_minors` forms every minor of the requested residual
 size, with the exact combinatorial count capped at 50000;
 no sampling is used for that residual certificate.
@@ -88,6 +100,10 @@ Optional `unit_elimination_only` stops after the uniformly valid row steps.
 It reports the actual lower bounds and PARTIAL if the requested bounds are
 not reached; it never substitutes the requested ranks into the quotient bound.
 No external presentation or private coefficient table is stored here.
+The --triangular-rows/--triangular-columns mode accepts a previously exported
+residual matrix. It checks its upper-right zero block and certifies that each
+diagonal block has a unit entry ideal. The resulting rank lower bound is two
+for that residual matrix only; its prior reduction is a separate dependency.
 """
 import argparse
 from contextlib import nullcontext
@@ -148,8 +164,20 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
     field = ground.frac_field(*parameters)
     ring = field.field.ring
     names = {str(p): p for p in parameters} | {'I': sp.I}
+    native_input = data.get('native_rational_input', False)
+    if native_input:
+        assert rational_blocks
+        from flint import fmpq_mpoly, fmpq_mpoly_ctx
+        input_context = fmpq_mpoly_ctx.get([str(p) for p in parameters], ordering='lex')
 
     def parse(value):
+        if native_input:
+            assert isinstance(value, str) and '.' not in value
+            parts = value.replace('**', '^').split('/')
+            assert len(parts) <= 2
+            polys = [ring.from_dict(fmpq_mpoly(part, input_context).to_dict()) for part in parts]
+            assert len(polys) == 1 or polys[1]
+            return field.field.new(polys[0], polys[1] if len(polys) == 2 else ring.one)
         expression = sp.sympify(value, locals=names)
         assert not expression.has(sp.Float)
         return field.from_sympy(expression)
@@ -218,20 +246,33 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
                                  and polynomial_unit(value.denom))
         return unit_cache[value]
 
-    relations = [[parse(v) for v in row] for row in data['relations']]
-    assert len(relations) == 6 and all(len(row) == 16 for row in relations)
-    assert all(polynomial_unit(v.denom) for row in relations for v in row)
-    relation_matrix = DomainMatrix(relations, (6, 16), field)
-    if 'rank_projection' in data:
-        projection = [[parse(v) for v in row] for row in data['rank_projection']]
-        assert len(projection) == 6 and all(len(row) == 16 for row in projection)
-        assert all(polynomial_unit(v.denom) for row in projection for v in row)
-        projection = DomainMatrix(projection, (6, 16), field)
-        assert localized_unit((relation_matrix*projection.transpose()).det())
+    supplied_blocks = data.get('input_reduced_blocks')
+    reduced_matrices = {}
+    if supplied_blocks is not None:
+        assert 'relations' not in data and supplied_blocks
+        for block in supplied_blocks:
+            sector = block['sector']
+            assert sector in range(number_of_blocks) and sector not in reduced_matrices
+            matrix = [[parse(v) for v in row] for row in block['matrix']]
+            assert matrix and matrix[0] and all(len(row) == len(matrix[0]) for row in matrix)
+            assert all(polynomial_unit(v.denom) for row in matrix for v in row)
+            reduced_matrices[sector] = matrix
+        assert selected <= set(reduced_matrices)
     else:
-        chart = data['rank_columns']
-        assert len(chart) == len(set(chart)) == 6 and all(0 <= j < 16 for j in chart)
-        assert localized_unit(relation_matrix.extract(range(6), chart).det())
+        relations = [[parse(v) for v in row] for row in data['relations']]
+        assert len(relations) == 6 and all(len(row) == 16 for row in relations)
+        assert all(polynomial_unit(v.denom) for row in relations for v in row)
+        relation_matrix = DomainMatrix(relations, (6, 16), field)
+        if 'rank_projection' in data:
+            projection = [[parse(v) for v in row] for row in data['rank_projection']]
+            assert len(projection) == 6 and all(len(row) == 16 for row in projection)
+            assert all(polynomial_unit(v.denom) for row in projection for v in row)
+            projection = DomainMatrix(projection, (6, 16), field)
+            assert localized_unit((relation_matrix*projection.transpose()).det())
+        else:
+            chart = data['rank_columns']
+            assert len(chart) == len(set(chart)) == 6 and all(0 <= j < 16 for j in chart)
+            assert localized_unit(relation_matrix.extract(range(6), chart).det())
     words = list(product(range(4), repeat=4))
     seen, orbits = set(), []
     for word in words:
@@ -776,7 +817,13 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
                         if 'bezout_certificate' in data else None)
         recorded_combinations = []
         character_label = '{i,-i}' if zeta is None else str(field.to_sympy(zeta))
-        rows, dimension = fourier(zeta)
+        if supplied_blocks is None:
+            rows, dimension = fourier(zeta)
+        else:
+            supplied = reduced_matrices[sector]
+            rows = {i: {j: value for j, value in enumerate(row) if value}
+                    for i, row in enumerate(supplied)}
+            dimension = len(supplied)
         leading_history = []
         pivots, combinations, matrix = unit_elimination(rows)
         if pencil_index is not None:
@@ -800,7 +847,7 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
         if save_bezout:
             Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
         residual = expected[sector]-pivots
-        if residual == 0 or data.get('unit_elimination_only', False):
+        if residual <= 0 or data.get('unit_elimination_only', False):
             results.append({'character': character_label, 'dimension': dimension,
                             'unit_pivots': pivots, 'bezout_combinations': combinations,
                             'rank_lower_bound': pivots, 'residual_minor_size': max(residual, 0),
@@ -904,13 +951,19 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
             values = sample['values']
             assert len(values) == len(parameters)
             assert evaluate(unit_product, values)
-            ii, jj = list(range(len(matrix))), list(range(len(matrix[0])))
-            if 'shuffle_seed' in sample:
-                random.Random(sample['shuffle_seed']).shuffle(ii)
-                random.Random(sample['shuffle_seed']+25).shuffle(jj)
-            a, b = rank_chart([[evaluate_entry(matrix[i][j], values) for j in jj] for i in ii])
-            assert len(b) == residual
-            a, b = [ii[i] for i in a], [jj[j] for j in b]
+            if 'rows' in sample or 'columns' in sample:
+                a, b = sample['rows'], sample['columns']
+                assert len(a) == len(set(a)) == len(b) == len(set(b)) == residual
+                assert all(0 <= i < len(matrix) for i in a)
+                assert all(0 <= j < len(matrix[0]) for j in b)
+            else:
+                ii, jj = list(range(len(matrix))), list(range(len(matrix[0])))
+                if 'shuffle_seed' in sample:
+                    random.Random(sample['shuffle_seed']).shuffle(ii)
+                    random.Random(sample['shuffle_seed']+25).shuffle(jj)
+                a, b = rank_chart([[evaluate_entry(matrix[i][j], values) for j in jj] for i in ii])
+                assert len(b) == residual
+                a, b = [ii[i] for i in a], [jj[j] for j in b]
             selected_matrix, normalization = prepare_minor([[matrix[i][j] for j in b] for i in a])
             if zero_witness is not None:
                 specialized_matrix = fmpq_mat([[at_witness(value) for value in row]
@@ -977,12 +1030,17 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
             script += f'matrix allN[{len(matrix)}][{len(matrix[0])}]='+','.join(entries)+';\n'
             script += f'ideal allMinors=minor(allN,{residual}); cert=cert+allMinors;\n'
         if localized_elimination:
+            lift_check = ''
+            if data.get('verify_localized_lift', False):
+                lift_check = ('matrix witness=lift(cert,ideal(covered[j])); poly reconstructed=0; int q;'
+                              'for(q=1;q<=nrows(witness);q++){reconstructed=reconstructed+cert[q]*witness[q,1];}'
+                              'if(reconstructed!=covered[j]){print("UNCERTIFIED lift identity");exit;}')
             script += ('ideal covered=std(cert); int j; poly g; poly factor;\n'
                        'for(j=1;j<=size(covered);j++){g=covered[j];if(g==0){continue;}\n'
                        'factor=gcd(g,('+singular_poly(unit_product)+'));\n'
                        'while(deg(factor)>0){g=g/factor;factor=gcd(g,('
                        +singular_poly(unit_product)+'));}\n'
-                       f'if(deg(g)==0){{print("CERTIFIED {len(minors)} LOCALIZED "+string(deg(covered[j])));exit;}}}}\n'
+                       f'if(deg(g)==0){{{lift_check}print("CERTIFIED {len(minors)} LOCALIZED "+string(deg(covered[j])));exit;}}}}\n'
                        'print("UNCERTIFIED");exit;\n')
         else:
             script += ('ideal covered=std(cert);if(size(covered)==1 && covered[1]==1)'
@@ -1005,7 +1063,9 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
                         'residual_minor_size': residual, 'minor_cover': minors[:count],
                         'all_residual_minor_count_upper_bound': all_minor_count,
                         'localized_basis_unit_degree': int(markers[0].split()[3])
-                        if localized_elimination else None})
+                        if localized_elimination else None,
+                        'localized_lift_identity': bool(localized_elimination
+                                                       and data.get('verify_localized_lift', False))})
         print(json.dumps({'sector': sector, 'selected_minor_count': count,
                           'all_minor_count_upper_bound': all_minor_count, 'result': 'PASS'}), flush=True)
     upper = 256-sum(record['rank_lower_bound'] for record in results)
@@ -1020,16 +1080,60 @@ def certificate(data, save_bezout=None, sectors=None, save_pencil=None, save_min
         Path(save_pencil).write_text(json.dumps({
             'parameters': data['parameters'], 'unit_polynomials': data['unit_polynomials'],
             'pencil_variable': pencil_name, 'blocks': pencil_exports,
-            'identity': 'rank(original)=unit_pivots+rank(matrix) on the entire allowed domain',
+            'identity': 'rank(input)=unit_pivots+rank(matrix) on the entire allowed domain',
+            'input_kind': 'supplied_matrix' if supplied_blocks is not None else 'relation_fourier_block',
             'limits': 'Target residual ranks are required ranks, not certified ranks.'}, indent=2)+'\n')
     return {'field': 'Q' if rational_blocks else 'Q(i)', 'parameters': data['parameters'],
             'unit_polynomials': data['unit_polynomials'], 'character_certificates': results,
             'certified_sectors': sorted(selected),
             'pencil_reduction': pencil_records,
             'four_vertex_cyclic_quotient_dimension_upper_bound': upper
-            if len(selected) == number_of_blocks and not data.get('divisorial_rank_drop_only', False) else None,
+            if supplied_blocks is None and len(selected) == number_of_blocks
+            and not data.get('divisorial_rank_drop_only', False) else None,
+            'input_kind': 'supplied_matrix' if supplied_blocks is not None else 'relation_fourier_block',
             'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
             'result': 'PASS' if complete else ('PASS_NO_DIVISOR' if no_divisor else 'PARTIAL')}
+
+
+def triangular_rank_two(data, sector, upper_rows, upper_columns, values):
+    blocks = [b for b in data['blocks'] if b['sector'] == sector]
+    assert len(blocks) == 1
+    matrix = blocks[0]['matrix']
+    assert matrix and matrix[0] and all(len(row) == len(matrix[0]) for row in matrix)
+    upper_rows, upper_columns = sorted(set(upper_rows)), sorted(set(upper_columns))
+    assert upper_rows and all(0 <= i < len(matrix) for i in upper_rows)
+    assert upper_columns and all(0 <= j < len(matrix[0]) for j in upper_columns)
+    lower_rows = [i for i in range(len(matrix)) if i not in upper_rows]
+    lower_columns = [j for j in range(len(matrix[0])) if j not in upper_columns]
+    assert lower_rows and lower_columns
+    assert all(matrix[i][j] == '0' for i in upper_rows for j in lower_columns)
+    records = []
+    for name, rows, columns in [('upper', upper_rows, upper_columns),
+                                ('lower', lower_rows, lower_columns)]:
+        rows = [i for i in rows if any(matrix[i][j] != '0' for j in columns)]
+        columns = [j for j in columns if any(matrix[i][j] != '0' for i in rows)]
+        small = [[matrix[i][j] for j in columns] for i in rows]
+        assert small and small[0]
+        samples = [{'values': values, 'rows': [i], 'columns': [j]}
+                   for i, row in enumerate(small) for j, value in enumerate(row) if value != '0']
+        request = dict(parameters=data['parameters'], unit_polynomials=data['unit_polynomials'],
+                       input_reduced_blocks=[{'sector': 0, 'matrix': small}], expected_ranks=[1, 0, 0],
+                       rational_character_blocks=True, factor_unit_polynomials=True,
+                       localized_unit_arithmetic=True, fractional_residue=True,
+                       native_rational_input=True, native_determinants=True,
+                       normalize_selected_minors=True, localized_elimination_certificate=True,
+                       verify_localized_lift=True, prime=97, sqrt_minus_one=22, samples=samples)
+        answer = certificate(request, sectors=[0])
+        assert answer['result'] == 'PASS'
+        record = answer['character_certificates'][0]
+        records.append({'block': name, 'rows': rows, 'columns': columns,
+                        'rank_lower_bound': record['rank_lower_bound'],
+                        'unit_pivots': record['unit_pivots'],
+                        'localized_basis_unit_degree': record.get('localized_basis_unit_degree'),
+                        'localized_lift_identity': record.get('localized_lift_identity', False)})
+    return {'result': 'PASS', 'input_sector': sector, 'zero_block': 'PASS',
+            'supplied_residual_rank_lower_bound': 2, 'blocks': records,
+            'limits': 'Prior reduction is a separate dependency; no AS or original quotient inference.'}
 
 
 if __name__ == '__main__':
@@ -1042,9 +1146,21 @@ if __name__ == '__main__':
                         help='Verify only this character, repeatable; partial runs assert no total quotient bound.')
     parser.add_argument('--flint', action='store_true',
                         help='Use exact FLINT multivariate Q/ZZ polynomial arithmetic (optional dependency).')
+    parser.add_argument('--triangular-rows', nargs='+', type=int)
+    parser.add_argument('--triangular-columns', nargs='+', type=int)
+    parser.add_argument('--triangular-values', nargs='+', type=int)
     args = parser.parse_args()
     if args.flint:
         from exact_mpoly_backend import flint_polynomials
     with flint_polynomials() if args.flint else nullcontext():
-        print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout,
-                                     args.sector, args.save_pencil, args.save_minors), indent=2))
+        data = json.loads(Path(args.input).read_text())
+        if args.triangular_rows is not None:
+            assert args.sector is not None and len(args.sector) == 1
+            assert args.triangular_columns is not None and args.triangular_values is not None
+            assert not (args.save_bezout or args.save_pencil or args.save_minors)
+            answer = triangular_rank_two(data, args.sector[0], args.triangular_rows,
+                                         args.triangular_columns, args.triangular_values)
+        else:
+            assert args.triangular_columns is None and args.triangular_values is None
+            answer = certificate(data, args.save_bezout, args.sector, args.save_pencil, args.save_minors)
+        print(json.dumps(answer, indent=2))

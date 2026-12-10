@@ -1,27 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1896,
+  "mathematical_version": 1897,
   "organization_revision": 6,
-  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDCのDelta=0全AS域を滑らかなWalsh点として認証し、全通過成分をWalshだけと決定した。二変数の全基礎座標と、0,1,lambdaを除く直線族への大域同型を得て、lambda=0,1も保持。三階数61/114/61を全域で厳密証明した。Delta非零の補集合は一次残余6/16/12へ縮約でき、全特異ファイバー外の上界はindexed34、通常CY6、有限基礎判定は25/65/49行となる。補集合の全点階数・全target被覆・完全分類は未完。",
+  "scope": "十七既知成分と固定as4全38終端のindexed像被覆を保持。FDC全AS域で第一有理階数61を証明し、通常CY表示は全点アフィン20・射影19次元で滑らか、唯一の通常CY通過成分も確定した。Delta非零では59 pivot後の7x22残余を三角二ブロックに分け、全18/64要素イデアルの単元所属恒等式を認証した。Delta=0の全indexed滑らかさと合わせ、indexed残余は中央・第三の二判定、全特異ファイバー外の点数上界28となる。削除二点を用いる全基礎トーラス座標も得た。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v196",
+  "source_baseline": "research/BASELINE.md v197",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:lem:fdc-delta-divisor-coordinates",
-      "sections/terminal_image_reductions.tex:thm:fdc-delta-divisor-smooth",
-      "sections/terminal_image_reductions.tex:cor:fdc-delta-open-closed-test"
+      "sections/terminal_image_reductions.tex:cor:fdc-global-torus-coordinate",
+      "sections/terminal_image_reductions.tex:thm:fdc-all-ordinary-cy-smooth",
+      "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test"
     ],
-    "checked": "Delta=0商環の大域逆写像、基礎の9単元因子の同値、削除根差の単元性、lambda0/1を含む標識直線族を点検。三階数61/114/61、第一残余二要素の単元倍と明示的Bezout恒等式から全域の接次元76とWalsh一意性を確認。補集合第一・第三の一次縮約と認証済み閉層を合わせ、34/6の根数上界と25/65/49行の必要十分条件を導く。",
-    "limits": "単独自己点検。補集合中央の追加縮約・補集合の全点階数・全FDC滑らかさ・全target被覆・完全分類・独立監査・新規性は未完。有限計算からAS性を推論せず、既存全AS入力を使う。"
+    "checked": "全基礎の削除二切断の行列式単元と局所化環の逆同型を点検。開層第一の追加4 pivot、7x22の右上零配置、対角18/64要素の単元イデアルとlift恒等式から全域第一階数61を認証。既認証閉層と合わせ全通常CY滑らかさを証明し、indexed二ブロック判定と根数上界28を導いた。",
+    "limits": "単独自己点検。中央の補集合追加縮約・中央と第三の全点階数・全FDC indexed滑らかさ・全target被覆・完全分類・独立監査・新規性は未完。有限計算からAS性を推論しない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
       "No new external source. Previously certified global FDC relation pencil, all-domain AS conditions, rank-drop gate and bounded-Bezout criterion.",
       "Leading coefficient normalization by allowed base units; exact constant pivot staircase, keeping rank contributions distinct."
     ],
-    "retained_not_reexecuted": "全2778既存結果と証明・再現資産を保持し、新規三結果を追加。全FDC AS性・Walsh所属・接次元定理と中央の全域98 pivotを保持し、旧計算の一括再実行はしない。",
+    "retained_not_reexecuted": "全2781既存結果と証明・再現資産を保持し、新規三結果を追加。全FDC AS性・Walsh所属・接次元定理・Delta0全域認証と中央の全域98 pivotを保持し、一括再実行しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -66,29 +66,29 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_fdc_divisor.py, with and without external --input; optional --residual-first",
+      "command": "verify_external_fdc_pencil.py --torus-coordinates, optionally --torus-reduced-input",
       "result": "PASS",
-      "scope": "Global inverse moduloDelta, equality of9 base-unit factors, deleted-root normalization and allowed lambda0/1 examples. All96 pulled-back relation entries affine inxi with allowed base poles; rank projection determinant-2,690 numerator terms. Public output exactly equals the input used for the three rank calculations."
+      "scope": "Global determinantOmega=1024*t*s^2*g*ell and both inverse maps, including coefficient degree drops. All coefficients of the first11x26 open residual transformed affinely with allowed base poles."
     },
     {
-      "command": "Public Fourier verifier on Delta=0, --flint --sector0/1/2, staircase and fractional residues",
-      "result": "PASS_FULL_DIVISOR_WITH_FIRST_UNIT_IDENTITY",
-      "scope": "First60 pivots and6x1 remainder; middle110+4 pivots with zero remainder; third56+4+1 pivots with zero remainder. First row3 androw1 are unit-scaled A,B with B-(4g+1)A=-16g^2(4g-eta+1), a base unit. Exact rational-block ranks61/114/61 on the entire allowed divisor."
-    },
-    {
-      "command": "Independent all-six-entry localized ideal certificate for the first Delta block",
-      "result": "PASS",
-      "scope": "fractional_residue=false, all_residual_minors=true, unit_elimination_only=false. Singular computes the unit ideal over Q(i); no finite-sample extrapolation."
-    },
-    {
-      "command": "Public staircase with Delta added as an allowed unit, sectors0 and2",
+      "command": "Fourier verifier input_reduced_blocks, general finish of Delta-open sectors0 and2",
       "result": "PASS_REDUCTION_ONLY",
-      "scope": "First55 pivots,11x26, required rank6; third49 pivots,17x47, required rank12. Every xi numerator degree<=1 and denominator degree0. These reductions apply only on Delta nonzero."
+      "scope": "First additional4 pivots,7x22,target2,numerator degree3. Third additional6 pivots,11x38,target6,degree2. All denominators independent ofxi and allowed. No prior pivots imported by the reused-matrix interface."
+    },
+    {
+      "command": "Fourier verifier --triangular-rows 0 1 4 --triangular-columns 1 2 4 14 15 18 --triangular-values 2 1 1 1",
+      "result": "PASS",
+      "scope": "Whole7x22 upper-right zero block, all18 and64 diagonal entries, exact QQ localized ideal certificates. Unit basis polynomials of total degrees14/8 with both complete lift identities rechecked; rank of supplied residual at least2 everywhere."
+    },
+    {
+      "command": "python computations/verify_external_rank_matrix_mode.py",
+      "result": "PASS",
+      "scope": "Both rational parsers, retained genuine rank drop, rejection of decimal literals and forbidden poles, original polynomial-ring Fourier ranks35/120/66, triangular unit-ideal lift and invalid zero-pattern rejection."
     },
     {
       "command": "Additional middle-block staircase on Delta nonzero",
       "result": "UNFINISHED_NOT_A_PROOF",
-      "scope": "Use the retained whole-domain98 pivots and residual rank16. No intermediate count is adopted."
+      "scope": "Retained whole-domain98 pivots,rank16. Intermediate progress is not adopted. Check the existing process before repeating."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -96,7 +96,7 @@
       "scope": "Paths, labels, old result preservation and bounded entries."
     },
     {
-      "command": "Scoped LuaLaTeX of divisor coordinates, full-divisor smoothness and stratified criterion; research/plan_ja.tex",
+      "command": "Scoped LuaLaTeX of FDC torus coordinates, full ordinary CY smoothness, two-block indexed criterion; research/plan_ja.tex",
       "result": "PASS",
       "scope": "Changed mathematics and direct dependencies."
     }
@@ -104,11 +104,11 @@
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 12,
+    "scope_pages": 14,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Changed scope pages7–12 and plan page4 viewed. Global divisor coordinates, full-divisor smoothness and open/closed criterion legible. No overfull or underfull boxes.",
+    "visual_review": "Changed scope pages6,12,13 and plan page4 viewed. Global torus coordinate, full ordinary CY smoothness proof and two-block indexed criterion legible. No overfull or underfull boxes.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -120,15 +120,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2781,
-    "current_description": "全2778既存結果を保持し、残余基礎因子層の座標・全域滑らかさ・開閉有限判定を三結果として追加。"
+    "result_count": 2784,
+    "current_description": "全2781既存結果を保持し、全基礎トーラス座標・全通常CY滑らかさ・indexed二ブロック判定を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target3eeaaaa43432 synchronized in hub4af49a822527 v1.271; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targeta1f9cd03c0ed synchronized in hubf39f59637078 v1.272; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

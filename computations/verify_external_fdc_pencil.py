@@ -7,6 +7,10 @@ No external coefficient table is stored here. The fixed all-domain AS theorem
 is a separate input. All checks below are characteristic-zero identities.
 Optional --pencil-output writes the checked relation pencil to an external
 temporary input for verify_external_fourier_rank_cover.py.
+With --torus-coordinates, check the global fractional-linear coordinate
+w=P_plus/P_minus, including degree-drop fibers, without external input.
+Optional --torus-reduced-input pulls back previously certified affine
+residual matrices; --pencil-output exports them for further rank reduction.
 """
 import argparse
 from functools import lru_cache
@@ -132,10 +136,130 @@ def verify(data, output=None):
             'limits': 'No all-domain Fourier rank certificate; fixed AS theorem is a separate input.'}
 
 
+def verify_torus(data=None, output=None):
+    field = sp.QQ.frac_field('p', 'm', 'eta', 'w')
+    p, m, eta, w = field.gens
+    s, t = (p+m)/2, (p-m)/2
+    h, k = (1-16*p*p)/64, (1-16*m*m)/64
+    g, ell = p-m*eta, m*h-k*p*eta
+    aa, bb = [], []
+    for epsilon in (1, -1):
+        beta, theta = 4*m+epsilon, 4*p-epsilon
+        hh = theta-beta*eta
+        aa.append(t*hh*hh)
+        bb.append(epsilon*beta*g*(k*theta*hh-4*beta*ell))
+    omega = aa[0]*bb[1]-aa[1]*bb[0]
+    assert omega == 1024*t*s*s*g*ell
+    dd, nn = aa[0]-w*aa[1], w*bb[1]-bb[0]
+    xx = nn/dd
+    assert aa[0]*xx+bb[0] == w*omega/dd
+    assert aa[1]*xx+bb[1] == omega/dd
+    # The two inverse formulas also hold as polynomial identities.
+    assert aa[1]*nn+bb[1]*dd == omega
+    assert aa[0]*nn+bb[0]*dd == w*omega
+    original_ratio = (aa[0]*w+bb[0])/(aa[1]*w+bb[1])
+    assert (original_ratio*bb[1]-bb[0])/(aa[0]-original_ratio*aa[1]) == w
+    result = {'pencil_coefficient_determinant': '1024*t*s^2*g*ell',
+              'global_inverse': 'PASS', 'degree_drop_fibers': 'included',
+              'torus_domain': 'w*(A_plus-w*A_minus)*(w*B_minus-B_plus) != 0',
+              'limits': 'Coordinate and rank equivalence only, not a full-rank certificate.'}
+    if data is None:
+        return result
+    assert data['parameters'] == ['p', 'm', 'eta', 'xi']
+    assert data['pencil_variable'] == 'xi'
+    from flint import fmpq_mpoly, fmpq_mpoly_ctx
+    context = fmpq_mpoly_ctx.get(data['parameters'], ordering='lex')
+
+    def parse(text):
+        assert isinstance(text, str) and '.' not in text
+        parts = text.replace('**', '^').split('/')
+        assert len(parts) <= 2
+        polynomials = [field.field.ring.from_dict(fmpq_mpoly(v, context).to_dict()) for v in parts]
+        assert len(polynomials) == 1 or polynomials[1]
+        return field.field.new(polynomials[0], polynomials[1] if len(parts) == 2 else None)
+
+    units = [parse(v) for v in data['unit_polynomials']]
+    assert len(units) >= 11 and units[8] == w
+    base_units = units[:8]+units[11:]
+    assert all(v and v.numer.degree(3) <= 0 and v.denom.is_ground for v in base_units)
+    factors = set()
+    for unit in base_units:
+        coefficient, decomposition = unit.numer.factor_list()
+        product = field.field.ring.ground_new(coefficient)
+        for factor, exponent in decomposition:
+            product *= factor**exponent
+            if not factor.is_ground:
+                factors.add(factor.monic())
+        assert product == unit.numer
+
+    def unit_polynomial(poly):
+        if not poly:
+            return False
+        for factor in factors:
+            while True:
+                quotient, remainder = poly.div(factor)
+                if remainder:
+                    break
+                poly = quotient
+        return poly.is_ground
+
+    def base_unit(value):
+        return unit_polynomial(value.numer) and unit_polynomial(value.denom)
+
+    assert all(base_unit(v) for v in (s, t, h, k, p, eta, g, ell, omega))
+    assert all(base_unit(units[j+9]/(aa[j]*w+bb[j])) for j in range(2))
+    blocks, descriptions, expected = [], [], [0, 0, 0]
+    for block in data['blocks']:
+        matrix = [[parse(v) for v in row] for row in block['matrix']]
+        assert matrix and matrix[0] and all(len(row) == len(matrix[0]) for row in matrix)
+        transformed = []
+        for row in matrix:
+            new_row = []
+            for value in row:
+                assert value.numer.degree(3) <= 1 and value.denom.degree(3) <= 0
+                assert unit_polynomial(value.denom)
+                coefficients = [field.field.ring.from_dict({powers[:3]+(0,): coefficient
+                                for powers, coefficient in value.numer.items() if powers[3] == j})
+                                for j in range(2)]
+                new = (dd*field.field.new(coefficients[0])+nn*field.field.new(coefficients[1])) \
+                    /field.field.new(value.denom)
+                assert new.numer.degree(3) <= 1 and new.denom.degree(3) <= 0
+                assert unit_polynomial(new.denom)
+                new_row.append(str(new))
+            transformed.append(new_row)
+        sector = block['sector']
+        assert sector in (0, 1, 2) and not any(v['sector'] == sector for v in blocks)
+        expected[sector] = block['target_residual_rank']
+        blocks.append({'sector': sector, 'matrix': transformed})
+        descriptions.append({'sector': sector, 'rows': len(matrix), 'columns': len(matrix[0]),
+                             'required_rank': expected[sector], 'affine_in_w': True})
+    if output:
+        assert dd.denom.is_ground and nn.denom.is_ground
+        exported = dict(parameters=['p', 'm', 'eta', 'w'], input_reduced_blocks=blocks,
+                        unit_polynomials=[str(v.numer) for v in base_units+[w, dd, nn]],
+                        expected_ranks=expected, rational_character_blocks=True,
+                        factor_unit_polynomials=True, localized_unit_arithmetic=True,
+                        fractional_residue=True, native_rational_input=True,
+                        pencil_preserving_variable='w', pencil_staircase=True,
+                        unit_elimination_only=True, prime=97, sqrt_minus_one=22, samples=[])
+        Path(output).write_text(json.dumps(exported, indent=2)+'\n')
+    return result | {'residual_pullback': 'PASS', 'blocks': descriptions,
+                     'rank_identity': 'rank(source residual)=rank(D*source residual(N/D))'}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', required=True)
+    parser.add_argument('--input')
     parser.add_argument('--pencil-output', help='External temporary path for the checked pencil input.')
+    parser.add_argument('--torus-coordinates', action='store_true')
+    parser.add_argument('--torus-reduced-input', help='External, previously certified affine residual matrices.')
     args = parser.parse_args()
     with flint_polynomials():
-        print(json.dumps(verify(json.loads(Path(args.input).read_text()), args.pencil_output), indent=2))
+        if args.torus_coordinates:
+            assert args.input is None
+            reduced = json.loads(Path(args.torus_reduced_input).read_text()) if args.torus_reduced_input else None
+            answer = verify_torus(reduced, args.pencil_output)
+        else:
+            assert args.input and args.torus_reduced_input is None
+            answer = verify(json.loads(Path(args.input).read_text()), args.pencil_output)
+        print(json.dumps(answer, indent=2))

@@ -38,9 +38,9 @@
 
 周期1接点では `terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh` が非分解三交差TN1の全vを滑らかなWalsh点とする。`four_cycle_quantum_component_germs.tex:lem:four-cycle-fourier-quotient` と外部入力検証器は四次巡回商を70/60/66/60行の四指標へ分ける。TN1は定数単元消去だけで余核7/3/7/3を得る。有限辺・被約性は不要。`terminal_image_reductions.tex:thm:en-all-parameter-smooth-walsh` はEN2全zとEN3両表示も含め、全点で唯一の通過成分Wを与える。EN2は一変数加群の積恒等式と行列式の最大公約数1で全特殊値を含む。`terminal_image_reductions.tex:thm:fsc-all-parameter-smooth-walsh` はFSCの全r!=0,1・全Wを同じ結論へ加える。単元消去後の第三指標は二変数辞書式消去、最後の指標は全5950二次小行列式で認証する。表示外の全AS境界は別義務。固定出典と入力再構成はBASELINEの対応二節。
 
-`four_cycle_quantum_component_germs.tex:prop:four-cycle-character-tangent` は通常CY接次元11+c1を与える。同節 `cor:cy-character-separation` は滑らかなCY領域の指標を局所定数とし、異なる指標を持つ源の通常テンソル閉包交点をindexed特異点に限定する。`terminal_image_reductions.tex:cor:cross-ordinary-cy-smooth-germs` により非分解全表示域は通常18次元、FDC試験点は20次元で、双方のindexed周囲成分は76次元Walshとなる。FDC全AS域の滑らかさは未了。
+`four_cycle_quantum_component_germs.tex:prop:four-cycle-character-tangent` は通常CY接次元11+c1を与える。同節 `cor:cy-character-separation` は滑らかなCY領域の指標を局所定数とし、異なる指標を持つ源の通常テンソル閉包交点をindexed特異点に限定する。`terminal_image_reductions.tex:cor:cross-ordinary-cy-smooth-germs` により非分解全表示域は通常18次元、FDC試験点は20次元で、双方のindexed周囲成分は76次元Walshとなる。FDC全AS域の通常CY滑らかさは下記で確定し、indexed滑らかさは未了。
 
-`four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks` は有理係数の指標i,-iを120行192列へまとめる。`terminal_image_reductions.tex:prop:fdc-full-domain-rank-drop-gate` はFDC全域の四余核下界9/3/5/3と、indexed特異集合V(J1J2J3)、通常CY特異集合V(J1)を決定する。J1=J2=J3=(1)自体は未証明であり、滑らかさの判定への還元と判定の完了を区別する。
+`four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks` は有理係数の指標i,-iを120行192列へまとめる。`terminal_image_reductions.tex:prop:fdc-full-domain-rank-drop-gate` はFDC全域の四余核下界9/3/5/3と、indexed特異集合V(J1J2J3)、通常CY特異集合V(J1)を決定する。J1=(1)は下記で証明し、J2=J3=(1)は未証明であり、滑らかさの判定への還元と判定の完了を区別する。
 
 `terminal_image_reductions.tex:thm:fdc-global-as-pencil` は全FDC域を失わない一次ペンシルを与える。同節 `cor:fdc-entire-singular-pencil-base` は全特異ファイバーの基礎を真の閉集合に限定し、その外の特異点数を236以下にする。`prop:fdc-smooth-entire-pencil` は基礎(2,1,1)の全AS直線を滑らかなWalsh点と認証する。全基礎の特異点不在は未証明。
 
@@ -48,4 +48,6 @@
 
 `prop:fdc-cy-singular-codimension` はFDC通常CY特異逆像の余次元>=2と一般基礎の全AS直線の通常CY滑らかさを与える。全indexed特異性とは別である。選択10小行列式だけの被覆には滑らかな許容共通零点があるため、同じ単位イデアル計算を再開せず課題カードの追加chartへ進む。
 
-`lem:fdc-delta-divisor-coordinates` と `thm:fdc-delta-divisor-smooth` によりFDCのDelta=0全AS域と四位置飽和像は滑らかなWalsh点と確定した。補集合の第一・第三をさらに縮約し、`cor:fdc-delta-open-closed-test` の全ファイバー判定は25/65/49行、特異点数上界は34/6となる。残る主計算はDelta非零の全点認証である。
+`lem:fdc-delta-divisor-coordinates` と `thm:fdc-delta-divisor-smooth` によりFDCのDelta=0全AS域と四位置飽和像は滑らかなWalsh点と確定した。補集合の第一・第三をさらに縮約し、`cor:fdc-delta-open-closed-test` の全ファイバー判定は25/65/49行、特異点数上界は34/6となる。この三判定の第一は下記で完了する。
+
+`cor:fdc-global-torus-coordinate` は削除二点による全基礎の座標同型を与える。`thm:fdc-all-ordinary-cy-smooth` はFDC全域の第一階数61と通常CYの滑らかさ・唯一成分を認証する。`cor:fdc-indexed-two-block-test` により、indexed側は中央・第三の二条件だけが残り、全特異ファイバー外の点数上界は28となる。全target被覆と区別する。

@@ -4640,6 +4640,44 @@ $S'$ は被約で、各次数の関係挿入行列は有限な行列である。
 小行列式の次数上界はその大きさから従う。
 \end{proof}
 
+\begin{corollary}[削除二点による全基礎上のトーラス座標]
+\label{cor:fdc-global-torus-coordinate}
+前定理で $P_\pm(\xi)=a_\pm\xi+b_\pm$ と書くと、
+\[
+ \Omega=a_+b_--a_-b_+=1024ts^2g\ell\in\mathcal O(T)^\times
+\]
+である。従って $P_+=0$ と $P_-=0$ は $\mathbb P^1_T$ の互いに交わらない二切断を定める。
+どちらかの一次係数が零になる基礎点も含めて、
+\[
+ w=\frac{P_+}{P_-},\qquad D=a_+-wa_-,\qquad N=wb_--b_+
+\]
+により全AS域の $T$ 上の同型
+\[
+ S'\simeq\operatorname{Spec}\mathcal O(T)[w,w^{-1},D^{-1},N^{-1}],
+ \qquad \xi=N/D
+\]
+が得られる。$D=0$ と $N=0$ も $\mathbb P^1_T$ の交わらない二切断である。
+$A(\xi)=A_0+\xi A_1$ が基礎上の一次行列なら、
+$D A_0+N A_1$ は $w$ の一次行列で、対応する全許容点で $A$ と同じ階数を持つ。
+\end{corollary}
+\begin{proof}
+$a_\varepsilon=tH_\varepsilon^2$ と前定理の定数項を代入して行列式を展開すると
+表示した $\Omega$ を得る。その全因子は基礎単元なので、二つの斉次一次式は全基礎上で基底を成す。
+恒等式
+\[
+ a_-N+b_-D=\Omega,\qquad a_+N+b_+D=w\Omega
+\]
+により、逆写像で $P_-=\Omega/D$, $P_+=w\Omega/D$ となる。
+順写像では $D=\Omega/P_-$, $N=\xi\Omega/P_-$ であり、各局所化条件がちょうど一致する。
+同じ行列式から $D,N$ の斉次零点も交わらない。
+最後は行列全体に単元 $D$ を掛けた恒等式である。
+公開検証器\path{computations/verify_external_fdc_pencil.py}の
+\texttt{--torus-coordinates}が全恒等式を検算する。
+追加で認証済み一次残余行列を与えれば、全係数をこの座標へ移し、
+基礎単元だけの分母と一次性を確認して外部ファイルへ出力できる。
+この座標同型だけから、行列の最大階数は結論しない。
+\end{proof}
+
 \begin{corollary}[全てのAS点が特異となるペンシルの基礎軌跡]
 \label{cor:fdc-entire-singular-pencil-base}
 前定理の基礎空間 $T$ 上で、三判定イデアルの全小行列式を $\xi$ の多項式として展開し、
@@ -5034,6 +5072,77 @@ $\dim\pi^{-1}(B_{\mathrm{CY}})=\dim B_{\mathrm{CY}}+1$ である。
 この点を含む $\Delta=0$ 層は定理\ref{thm:fdc-delta-divisor-smooth}で全域認証した。
 選択式だけで被覆する場合には、別の小行列式を加える必要がある。
 \end{remark}
+
+\begin{theorem}[FDC全AS域の通常CY表示の滑らかさ]
+\label{thm:fdc-all-ordinary-cy-smooth}
+固定FDC全許容域の各点で
+\[
+ \operatorname{rk}M_1=61,\qquad c_1=9,\qquad J_1=(1)
+\]
+である。通常CYテンソル表示スキーム $Y$ は全てのFDC表示点で滑らかで、
+アフィン局所次元20、射影局所次元19を持つ。
+各点を通る $Y$ の既約成分は、FDC源の最高テンソル像の閉包だけである。
+この主張は通常の共通基底変更と非零の最高テンソル倍率にも保たれる。
+indexed表示の全域滑らかさ、および任意の四位置変更が通常CY表示を保つことは主張しない。
+\end{theorem}
+\begin{proof}
+$\Delta=0$ は定理\ref{thm:fdc-delta-divisor-smooth}による。
+$\Delta\ne0$ では系\ref{cor:fdc-delta-open-closed-test}の第一残余
+$11$ 行 $26$ 列に、一次性を課さない許容単元消去を施す。
+さらに四個のpivotが分離し、全許容点で
+\[
+ \operatorname{rk}M_1=59+\operatorname{rk}A
+\]
+となる $7$ 行 $22$ 列の行列 $A$ を得る。
+分母は基礎単元だけであり、分子の $\xi$ 次数は高々3である。
+ここでは階数と次数の二つの主張を区別する。
+
+行と列を0から数え、
+\[
+ I=\{0,1,4\},\qquad S=\{1,2,4,14,15,18\}
+\]
+とすると $A_{I,S^c}=0$ が恒等的に成り立つ。
+二つの対角部分 $A_{I,S}$ と $A_{I^c,S^c}$ は、それぞれ $3$ 行 $6$ 列と
+$4$ 行 $16$ 列である。その全18要素、全64要素から許容単元因子だけを除いて生成した
+イデアルは、どちらも全許容域の座標環で単位イデアルになる。
+従って各幾何点で両方の対角部分に非零要素が存在する。
+その二要素を対角とする三角形の二次小行列式は非零なので、$\operatorname{rk}A\ge2$ である。
+
+この単位イデアル主張の有限認証は次のとおりである。
+公開検証器\path{computations/verify_external_fourier_rank_cover.py}で、
+各要素の分母と除く因子が許容単元であることを正確な除算で検査する。
+$\mathbb Q[p,m,\eta,\xi]$ の逆変数順lex標準基底から、
+それぞれ全次数14と8の許容単元多項式を得る。
+その単元判定だけでなく、元の18個または64個の生成元からの
+\texttt{lift}係数を計算し、その線型結合が当該多項式に等しいことも恒等検査する。
+従って一般点や有限体の標本からの外挿ではない。
+入力の再構成、全行列の再利用と零配置検査、二恒等式の再現は
+\path{research/BASELINE.md}に記す。外部係数表はここへ転載しない。
+
+命題\ref{prop:fdc-full-domain-rank-drop-gate}の全域上界61と合わせて階数61を得る。
+開閉二層を合わせれば全FDC域で $c_1=9$ であり、
+同命題から $Y$ の滑らかさと局所次元20が従う。
+全FDC表示を含む既約20次元錐は既に $Y$ の成分なので、滑らかな点での一意性も得る。
+全域の小行列式イデアル $J_1$ の単位性はHilbert零点定理、
+共通基底変更と倍率については $Y$ の自己同型作用による。
+\end{proof}
+
+\begin{corollary}[FDCのindexed残余を二ブロックに限定する判定]
+\label{cor:fdc-indexed-two-block-test}
+全FDC域でindexed非滑らか軌跡の逆像は $V(J_2J_3)$ である。
+$\Delta=0$ では空であり、$T^\times=T\setminus V(\Delta)$ の各幾何点の
+全ASファイバーがindexed表示で滑らかであるための必要十分条件は、
+系\ref{cor:fdc-delta-open-closed-test}の中央と第三の二係数階数条件だけである。
+それらの行数は65と49で、全基礎上の成立は対応する有限個の根基包含と同値になる。
+全AS点がindexed非滑らかとなるファイバーを除けば、各ファイバーの非滑らかなAS点は高々28点である。
+通常CY表示の非滑らかなAS点は、どのファイバーにもない。
+\end{corollary}
+\begin{proof}
+前定理により第一判定は全点で自動的に成立する。
+閉層の全indexed滑らかさと、開層の残余次数上界16、12を用い、
+既存の有界Bezout判定と根数評価を適用する。根数上界は $16+12=28$ である。
+二つの根基包含が全基礎上で実際に成立することは、まだ証明していない。
+\end{proof}
 
 \begin{proposition}[分解四交差の滑らかな全ASペンシル]
 \label{prop:fdc-smooth-entire-pencil}
