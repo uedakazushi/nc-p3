@@ -1,31 +1,36 @@
 {
   "schema_version": 3,
-  "date": "2026-12-09",
-  "mathematical_version": 1832,
+  "date": "2026-12-10",
+  "mathematical_version": 1833,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆、SI4/SS1/DS1の負成分への合流を保持。スカラー負型の反転偶部分はB、高交換子と混合階数4はB/L、半単純混合階数3の零自乗層はCY像へ接続済み。非零自乗の水平階数2・3も全AS域でWalsh75へ合流した。階数2には全係数の量子流入、階数3には一意な滑らかな階数2点を通る既約な全次数平坦AS族を使う。二交換子の残余は冪零横断平方型。交換子一本以下、RP2、三重符号、位数4のX、CP=Walsh、大域全被覆・全点分類は未完。",
+  "scope": "十七既知AS成分・各周期1点・32/38終端還元、全CY像の十一既知成分とCPによる被覆、三符号源の負成分への合流を保持。スカラー負型では全反転偶部分と交換子次元2以上を被覆した。二交換子冪零型は一定二位置符号でBへ入る。一交換子も混合階数4の全域をBへ、階数5全域をCY像とその既知有限成分閉包へ接続した。後者の非半単純共鳴境界ではCY表示そのものを主張せず、閉包所属を証明する。一交換子混合階数3でも冪零旗全域はB、水平二元場全域はLへ接続した。残りは同階数の水平二重点・四単点とグラフ束、零交換子の反転奇非零域、RP2、三重符号、位数4X、CP=Walsh、大域全被覆・全点分類。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v153",
+  "source_baseline": "research/BASELINE.md v154",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:scalar-minus-star-nonzero-walsh"
+      "sections/terminal_image_reductions.tex:prop:scalar-minus-nilpotent-transverse-bisymmetric",
+      "sections/terminal_image_reductions.tex:cor:scalar-minus-at-least-two-cover",
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-one-rank-five-cover",
+      "sections/terminal_image_reductions.tex:thm:scalar-minus-one-rank-four-bisymmetric",
+      "sections/terminal_image_reductions.tex:prop:scalar-minus-one-nil-flag-bisymmetric",
+      "sections/terminal_image_reductions.tex:prop:scalar-minus-one-horizontal-binary-quantum"
     ],
-    "checked": "全対称D2での量子初期六平面と全24語、既存の全流入定理の適用、階数二点での正の所属と接上界の一致、三ブロックの全rank6、共通既約AS族の全次数平坦性、階数三の稠密対角化と全境界への閉包。",
-    "limits": "単独自己点検。固定全AS入力の独立監査ではない。冪零横断平方、一本以下、他終端、大域全被覆・全点分類は未完。"
+    "checked": "冪零横断型の全二対向恒等式、c>=2全表、一交換子m5の全96/30支持指標・共鳴境界の既約性、一交換子m4全二表の対向恒等式・alpha=0全境界。 冪零旗の可逆係数取り直し・全恒等式とf=0延長、水平二元場の全係数twistと量子収縮適用。",
+    "limits": "単独自己点検。固定全AS・排除の全独立監査ではない。c=1,m3の半単純束残余、c=0反転奇域、他終端、大域被覆・全点分類は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Quantum all-one-parameter-attraction theorem thm:quantum-ore-incidence, including its zero-weight normal-ideal proof",
-      "Pinned scalar-minus NONZERO_SQUARE and ANISOTROPIC full AS domains",
-      "Exact prior rank2 anchor full Schur180 over good reduction97; positive membership now proved"
+      "Pinned nilpotent transverse-square and one-commutator rank4/rank5 full tables, AS and exclusions",
+      "Existing all-bisymmetric AS closure and exact top-character twist formula",
+      "Existing eleven-known-plus-CP full CY cover and regular highest-line specialization"
     ],
-    "retained_not_reexecuted": "全2663結果と再現資産を保持。新一結果と直接依存のみを検証。",
+    "retained_not_reexecuted": "全2664結果と再現資産を保持。今回六結果と直接依存のみを検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
-      "path": "research/proofs/SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC.tex",
-      "blob": "79180f865806ce91fcc5e144dc94b7cb59ac66bc",
-      "scope": "Full pinned source read; complete nonisotropic AS domain and finite Koszul filtration adopted. Rank2 and next nilpotent source anchors in BASELINE."
+      "path": "research/proofs/SCALAR_MINUS_ONE_ODD_RANK_FOUR_SEMISIMPLE.tex",
+      "blob": "ed8e0c47c3dc91d0c7233dc9348d5a6e4546ea83",
+      "scope": "Full source read: two entire AS coefficient tables and Koszul filtration. Additional rank5, exclusions and next rank3 full inputs listed in BASELINE."
     },
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
@@ -65,9 +70,19 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_relation_families.py --input PATH --contraction-only",
+      "command": "python computations/verify_external_opposite_symmetry.py --input PATH",
       "result": "PASS",
-      "scope": "All p,t,r, no inverted parameter; six quantum relations, weights and all four triangle ratios. Three new rank-block determinants checked symbolically moduloF."
+      "scope": "Three whole rational families: nilpotent transverse-square and both rank4 charts. All256 identities; generic6,6,8; actual source AS and closure separately proved. Nilpotent-flag rational family also PASS; f=0 covered by regular highest-line closure."
+    },
+    {
+      "command": "python computations/verify_external_eighth_images.py --input PATH",
+      "result": "PASS",
+      "scope": "support_twist: complete96 and30-word unions overQ(zeta4), top character2, output Nakayama exponents all0. Both conjugates and all coefficients."
+    },
+    {
+      "command": "python computations/verify_relation_symmetrizer.py --twist PATH",
+      "result": "PASS",
+      "scope": "Horizontal binary-field whole six-coefficient relation space; automorphism determinant-1, row charts-1,-1,1; no excluded specialization."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -79,7 +94,7 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped Ore and terminal image sections,56pages; plan,5pages. New proof pages32,33 visually inspected. No overfull or underfull warnings.",
+    "scope": "Scoped Ore and terminal image sections:59 pages; six new results on pages33–36 visually inspected. Plan5 pages. No overfull/underfull warnings.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -89,15 +104,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2664,
-    "current_description": "全2663結果を保持。非零自乗二水平階数の全Walsh像と共通平坦AS族を追加。"
+    "result_count": 2670,
+    "current_description": "全2664結果を保持。二交換子完了、一交換子m4,m5全被覆とm3冪零旗・水平二元場を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetba35c5a4d923 synchronized in hubfd6bb6f81147 v1.196; full readback verified. Current result will be synchronized after target save.",
+    "shared_hub": "Previous target1b51008d5ecf synchronized in hub6f34b48dc1ff v1.197; full readback verified. Current result will be synchronized after target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

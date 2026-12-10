@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v153
+# 依存・一次文献・証明位置 — 2026-12-09 / v154
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1331,7 +1331,7 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 | ファイル | blob | 確認範囲と採用状態 |
 |---|---|---|
 | SCALAR_MINUS_FOUR_COMMUTATORS | 2c09fa878dc90c69611c46b9c69d980d04a1603f | 全文。混合15次元と階数下界を照合。本稿では構造証明と全有理線型計算を再構成し、全m=0領域の成分包含へ用いる |
-| SCALAR_MINUS_TERMINAL_COVER | ff0553a0437dd5f8f6c67f63b2c0ff9a1fa334ba | 全文。c,mの残余区分。m>0の全像は未処理 |
+| SCALAR_MINUS_TERMINAL_COVER | ff0553a0437dd5f8f6c67f63b2c0ff9a1fa334ba | 全文。c,mの全残余区分。現在c>=2とc=1,m=4,5の全像を処理済み |
 | MODULI_SIGNED_FOUR_ODD | b6573fb1b0a3525129be0cc8061b24c4a92938ca | 全文。SI4既約性、PBW基準点、全有限群四奇関係とその全AS境界のSI4閉包への包含を採用 |
 | MODULI_SIGNED_TWO_ODD | e75bab14705aeb5d53a5a7c7b03d0eec65583a | 全文。SS1の全E≠0、DS1の全t≠0のAS性、両TD1の全係数閉包、RP2を含む有限群二奇関係の三源全被覆を採用 |
 | MODULI_SIGNED_INVERTIBLE_PENCILS | 5326101d78bd69946b9b1a71edf539f33f204cdb | 全文。次のRP2源の既約性と全接線AS閉包。indexed所属は未決 |
@@ -1362,7 +1362,7 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 | SCALAR_MINUS_TWO_MIXED_STAR_DEFORMATION | 5db2446daec67553f5105ecc0e0cecfea8513212 | 共通一点因子の唯一例とPBW。上記零自乗層のD=B=0に含まれる |
 | SCALAR_MINUS_TWO_MIXED_STAR_NONZERO_SQUARE | 2cc5f14e2717fea53f20428866a3d95e9bd38391 | 全10方向ブロック、水平rank2全AS、rank3の階数一帰着。全rank2像は新しい量子流入でWalshへ接続 |
 | SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC | 79180f865806ce91fcc5e144dc94b7cb59ac66bc | h≠0,detA2=h²の全AS域、全局所化係数上の有限Koszul filtration。新しい共通AS族により全像をWalshへ接続 |
-| SCALAR_MINUS_TWO_NILPOTENT_TRANSVERSE_SQUARE | 48e8fe937314a42316ba9d8f42d6ae2db9b28b2d | 次手。全γ(ac-b²)≠0、双対の二正規二次式からの全AS証明と全群。indexed所属は未決 |
+| SCALAR_MINUS_TWO_NILPOTENT_TRANSVERSE_SQUARE | 48e8fe937314a42316ba9d8f42d6ae2db9b28b2d | 全γ(ac-b²)≠0、双対の二正規二次式からの全AS証明と全群。一定二位置符号で全B像を新たに証明 |
 
 verify_separated_plane_exchange.pyは外部表を使わず、任意の二行列X,Yとqの九独立係数で全四重なりを再生成する。混合規則はqI+X⊗Y、内部は可換。Yを三角化してMd=qI+dX,Mf=qI+fX、δ(u)=e(Xu)w0を得る。全次数AS性は二回の可逆Ore拡大定理を使い、有限次数の計算だけから推定しない。X+s diag(1,-1),Y+s diag(1,-1)の判別式は先頭4s²で、交換行列式の非消滅開は特殊点を含む。全係数環でPBW自由なので、実際の平坦AS族の一般点が量子となる。元の源の中山を変形中に固定する必要はない。
 
@@ -1378,3 +1378,25 @@ RP2については指定した基準点で、位置2,3の単項基底変更の�
 非零自乗の二水平階数の新比較は thm:scalar-minus-star-nonzero-walsh。rank2ではD2=[[p,t],[t,r]],alpha=p+rを固定10方向ブロックへ代入し、16語へ埋めた列像を六関係とする。共通基底(v,x+iy,x-iy,z)で逆順六列[4,8,9,12,13,14]を単位行列にする。Q(i)[p,t,r]上で全分母は定数、重み(-1,-2,-2,-4)の全初期六平面の比は(-i,i,-1,i,1,1)、三角積(-i,i,-i,i)。verify_external_relation_families.pyのquantum_ratios、expected_triangle_ratios、unit_polynomials=[]、--contraction-onlyで再現できる。元の外部表・256係数は保持しない。三係数の全零点を含む。全最高係数でも最小重み-9の24語を検算した。
 共通AS族は本文のb,p,r,hと三つの3×3ブロックで再現する。F=h²-(1+bp)(1+br)に対して三行列式は-pF,-rF,F、二次小行列は-(1+bp),-(1+br),-1。h≠0の全域でrank6。b≠0の共通基底diag(sqrt(b),1,1,1/sqrt(b))は固定ANISOTROPICのA2=diag(1+bp,1+br)へ移す。全次数AS、一定Hilbert級数、被約滑らかな基底から平坦性を得る。rank2基準点の正のWalsh所属と既存のSchur180により初めて局所次元76・滑らかさ・唯一成分を認証した。上の旧接上界だけでの未判定状態を置き換える。rank3の全重根境界は既約係数域と最高直線の正則性で覆う。
 次手の冪零横断平方型では固定六関係を(f,v,x,y)順で入力し、gamma=1,a=2,b=1,c=3を取れば全480最高交叉は一次元、巡回不変な54支持となる。この表示ではfとv双方を含む語も四文字全異の語もない。従って同基底の共通対角流入を再探索せず、四位置変更または半単純源との実変形を使う。未認証の成分所属・滑らかさは主張しない。
+
+
+### スカラー負型の二交換子完了と一交換子の上位混合階数
+2026-12-10、単独担当が次の固定57f6b7e615d4b97135d688f11752f98841d9eb6fのresearch/proofs以下を全文確認した。全表・全AS・排除は外部入力であり、全独立監査ではない。
+
+| 固定ファイル（.tex） | blob | 採用範囲 |
+| --- | --- | --- |
+| SCALAR_MINUS_ONE_ODD_THREE_EIGENVALUES | 6fd07104df9a2a2e5c63240958c5b1aea503b85a | 一交換子m5の全係数、三共鳴、全AS。t=0全域とt非零半単純域にCY twist、残る境界に閉包を適用 |
+| SCALAR_MINUS_ONE_ODD_COMPLEMENTARY_JORDAN | 2e54244b883253dec94464497364d043080aa261 | 補空間Jordanの全AS類。全二次数(2,2)からCYへ |
+| SCALAR_MINUS_ONE_ODD_REMAINING_RANK_FIVE | 7cc4bdd7ad6c4a6ded5baa2f6bd9704df224569b | 残る(21)|(1)、(31)の全排除 |
+| SCALAR_MINUS_ONE_ODD_RANK_FOUR_SEMISIMPLE | ed8e0c47c3dc91d0c7233dc9348d5a6e4546ea83 | 一交換子m4の全二表と全AS Koszul filtration。全域をBへ接続 |
+| SCALAR_MINUS_ONE_ODD_RANK_FOUR_NIL | c7e79ecea626da81f5729dfa2d1e1bbbd1533096 | Jordan22の全排除 |
+| SCALAR_MINUS_ONE_ODD_NIL_FLAG_COMPLETE | 8eb41ede487c0f6f6ad3efe8e5b9f37554831419 | 全六関係、全AS、cor:minus-one-rank-three-coverage。全域Bへ接続 |
+| SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE | c87aa500470f390c08e1efbfad79c0ec7a3c1c7e | 全水平束の二追加族と四単点族への依存。全ASと全群を全文確認。第一族はLへ接続、第二族は未決 |
+
+二交換子冪零型の再現は(f,v,x,y)順の全六関係から最高核を取り、verify_external_opposite_symmetry.pyへopposite_diagonal=[1,-1,1,1]、cyclotomic_order=4、nakayama_exponents=[2,2,2,2]を渡す。Q(i)(a,b,c,gamma)の全最高係数はffff=1で規格化し、全480交叉も確認した。分母はgammaの冪、一般階数6,6,8。全a,b,cの零値は外さず、最高直線の正則性と固定全ASにより全域Bを得る。
+一交換子m5ではsupport_twistの入力を全二次数(2,2)96語、重み(0,0,1,1)、または全異24語とppqq全6語、重み(0,1,0,1)とする。全指標2、元中山指数2、四乗根なので新指数0。前者はt=0と補空間Jordanの全域、後者はt非零でXを対角化できる稠密開。三固有値の原11方向行列でも、Y=Z=0,X対角にした全256最高係数の30語支持と巡回を恒等検算した。X²=0境界には別の既約quadric閉包証明を用い、CY twistの全点延長を主張しない。
+一交換子m4は原対称五方向・曲率・奇作用素T=diag(0,0,1,1)から最高テンソルを構成する。原偶部分の七係数を独立にした段階でE=diag(1,-1,-1,1)の二対向恒等式を全256係数で確認した。第一表のalpha非零局所化Q(alpha,C,t,u,v)と第二表Q(A,C,u,v)を公開opposite checkerでも確認、双方一般6,6,8。第一表の全域はalpha gamma=1+(t-uv/t)^2の既約開なのでalpha=0、特に両方零のlambda=+-iも含む。原表と最高係数は外部入力のままとし公開repoへ保存しない。
+
+冪零旗は元の最高交叉から再構成し、(x,y,z,t)でopposite_diagonal=[-1,1,1,1]を用いる。全域を(C²-AZ²)(mu²-A lambda²)≠0,fj-g²=1へ可逆に置換し、f≠0でjを消去する。対称五方向x²,Qxy,Qxz,元の二純対称式のブロック係数七個を未定にした曲率と奇作用素x⊗t*から全160交叉式を解き、巡回から全480式を保証する。58支持の全二対向恒等式を公開checkerで確認。f=0は既約性と最高直線の正則性で別途含める。
+水平二元場は元の六関係と、原稿の導分Oreの六関係をverify_relation_symmetrizer.pyの--twistへ渡す。symbolsは六係数、automorphismはdiag(1,1,1,-1)、三つのminor_columnsは全て[1,2,3,6,7,11]。自己同型性と両包含が恒等成立し、三小行列式は-1,-1,1。全例外値にも同じ証明が適用される。
+水平二重点の次手を再現するには、固定第二族(v,m)=(0,0)と(1,2)の六関係から最高核を取り、verify_external_finite_window.pyの線型証明器を用いる。前者はopp14,affT<=76,orbit60、後者はopp15,affT<=76,orbit61（good prime97）。前者の両対向核の二次元束のdetは定数倍s²t²、各根階数2である。Walshのz=0標準点に対する全四位置比較は未了。この値の一致を所属・同型の証明としない。

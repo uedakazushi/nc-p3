@@ -1714,6 +1714,187 @@ $b=1$ では、全ての対角 $A_2=\operatorname{diag}(1+p,1+r)$、$\det A_2=h^
 通常graded表示を保つので最小周期は全点で1である。
 \end{proof}
 
+\begin{proposition}[冪零横断平方型の全反転像]
+\label{prop:scalar-minus-nilpotent-transverse-bisymmetric}
+固定\path{SCALAR_MINUS_TWO_NILPOTENT_TRANSVERSE_SQUARE.tex}の
+全許容域 $\gamma(ac-b^2)\ne0$ は、反転74次元成分 $\mathcal B$ に入る。
+\end{proposition}
+\begin{proof}
+源の文字順を $(f,v,x,y)$、最高テンソルを $w$ とし、
+$E=\operatorname{diag}(1,-1,1,1)$ と置く。
+全係数で $b=(I\otimes I\otimes E\otimes E)w$ は
+\[
+                         P_{02}b=b=P_{13}b
+\]
+を満たす。検算は $\mathbb Q(i)[a,b,c,\gamma,\gamma^{-1},(ac-b^2)^{-1}]$ で行う。
+元の六関係の最高交叉全480式へ代入して最高直線を確認し、
+\path{verify_external_opposite_symmetry.py} で全256係数の二恒等式を検算する。
+元の最高係数 $w_{ffff}=1$ は全域で非零で、他の分母は $\gamma$ の冪だけである。
+特に $a=0$、$b=0$、$c=0$ やそれらの交叉を除いていない。
+一般の隣接・対向階数は $(6,6,8)$ だが、特殊点のAS性はこの一般階数から推定せず、
+固定入力の双対の二つの正規二次正則元による全次数証明を用いる。
+$E$ は全点で可逆であるから、これは四位置の実際の基底変更である。
+定理\ref{thm:all-bisymmetric-as-closure}により全点の所属が従う。
+\end{proof}
+
+\begin{corollary}[スカラー負型の交換子次元二以上の被覆]
+\label{cor:scalar-minus-at-least-two-cover}
+スカラー中山 $-I$、交換子次元二以上の全標準AS対象のindexed像は、
+系\ref{cor:all-cy-eleven-plus-p-cover}の十一既知成分と $\mathcal C_P$ の和に入る。
+同じ中山型の未処理域は、反転奇部分が非零で交換子次元が0または1の部分だけである。
+\end{corollary}
+\begin{proof}
+全反転偶部分と交換子三本以上は既に被覆した。
+固定の二交換子混合完全表の五行では、混合階数四は $\mathcal L$、
+半単純零自乗は全CY像、非零自乗の二水平階数は $\mathcal W$、
+残る冪零型は上の $\mathcal B$ に入る。
+$\mathcal L,\mathcal W,\mathcal B$ はいずれも指定十一成分に含まれる。
+この源像の被覆を、全indexed対象の被覆や全通過成分の決定とは同一視しない。
+\end{proof}
+
+\begin{theorem}[一交換子・混合階数五の全既知像被覆]
+\label{thm:scalar-minus-one-rank-five-cover}
+スカラー中山 $-I$、交換子次元1、反転奇作用素の混合階数5の全標準AS対象のindexed像は、
+系\ref{cor:all-cy-eleven-plus-p-cover}の十一既知成分と $\mathcal C_P$ の和に入る。
+補空間Jordan型の全域、および三固有値型の内部補正 $t=0$ の全域は実際にCY表示を持つ。
+$t\ne0$ の非半単純境界については、この定理では閉包所属を結論する。
+\end{theorem}
+\begin{proof}
+固定\path{SCALAR_MINUS_ONE_ODD_REMAINING_RANK_FIVE.tex}は
+$(21)|(1)$ と $(31)$ の二型を全て排除する。
+従って固定\path{SCALAR_MINUS_ONE_ODD_THREE_EIGENVALUES.tex}と
+\path{SCALAR_MINUS_ONE_ODD_COMPLEMENTARY_JORDAN.tex}の全許容域を扱えばよい。
+これら全AS証明と全被覆を外部入力とする。
+
+$V=U\oplus P$、$\dim U=\dim P=2$ とする。
+スカラー負中山の最高テンソルが二次数 $(2,2)$ だけを持てば、
+$H|_U=I,H|_P=iI$ に対して $H^{\otimes4}w=-w$、$H^4=I$ となる。
+最高テンソルからの関係回収により $H$ は通常自己同型で、
+補題\ref{lem:top-character-spectral-twist}からそのtwistはCYとなる。
+この議論は96個の全二次数語についての指標恒等式であり、係数やJordan型に依存しない。
+補空間Jordan型は全域で二次数 $(2,2)$、三固有値型も $t=0$ でそうなる。
+後者の共鳴 $Y,Z$、非可換な行列の例外域を除く必要はない。
+
+三固有値型で $t\ne0$ とする。固定条件より
+$4h^2=-(\mu-\nu)^2$、$\mu\nu(\mu-\nu)\ne0$ である。
+$Y,Z$ が許される共鳴 $4h^2=-(\mu+\nu)^2$ とは交わらないので $Y=Z=0$。
+$X^2=(\mu\nu+h^2)I$ が非零スカラーの場合、$U$ の基底を $X$ の二固有方向 $(x,y)$ とする。
+$P$ の固有基底を $(p,q)$ とすれば、最高テンソルの支持は、
+相異なる四文字の24語と、$p,p,q,q$ の6語の和集合に含まれる。
+従って
+\[
+                   H(x,y,p,q)=(x,iy,p,iq)
+\]
+はここでも最高指標 $-1$、四乗恒等を持ち、CYへのtwistを与える。
+\path{verify_external_eighth_images.py} の \texttt{support\_twist} は
+96語の重み $(0,0,1,1)$ と30語の重み $(0,1,0,1)$ をともに検査し、
+全係数・四乗根の両共役で新しい中山指数が全て0となることを確認する。
+
+残る $X^2=0$ の全境界は次の実際の係数族で覆う。
+$X=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)$ と書き、
+$h=\varepsilon i(\mu-\nu)/2$、$\varepsilon=\pm1$ をそれぞれ固定する。
+全方程式は
+\[
+                a^2+bc=\frac{6\mu\nu-\mu^2-\nu^2}{4},
+ \qquad \mu\nu(\mu-\nu)t\ne0
+\]
+である。この二次超曲面は既約で、右辺が非零の部分は非空な稠密開である。
+全閉点のAS性は固定入力が保証し、最高核直線は全域で正則に変わる。
+従って稠密開のCY像を含む指定有限個の閉成分の和が、$X=0$ と非零冪零 $X$ の双方を含む全域を覆う。
+これは閉包所属の証明であり、特殊点に同じ固有基底やCY自己同型が延びるとは主張しない。
+\end{proof}
+
+\begin{theorem}[一交換子・混合階数四の全反転像]
+\label{thm:scalar-minus-one-rank-four-bisymmetric}
+スカラー中山 $-I$、交換子次元1、混合階数4の全標準AS対象のindexed像は、
+反転74次元成分 $\mathcal B$ に入る。
+\end{theorem}
+\begin{proof}
+固定\path{SCALAR_MINUS_ONE_ODD_RANK_FOUR_NIL.tex}によりJordan $(2,2)$ は全て空である。
+固定\path{SCALAR_MINUS_ONE_ODD_RANK_FOUR_SEMISIMPLE.tex}の二表示を、
+源の順序 $(x,y,p,q)$ のまま使い、$E=\operatorname{diag}(1,-1,-1,1)$ と置く。
+最高テンソル $w$ は両表示の全域で
+\[
+ b=(I\otimes I\otimes E\otimes E)w,\qquad P_{02}b=b=P_{13}b
+\]
+を満たす。
+第一表示では $\lambda=t-uv/t$、$\alpha\gamma=1+\lambda^2$ とし、
+$\alpha\ne0$ の開で $\gamma$ を消去すると、係数環は
+\[
+ \mathbb Q[\alpha,C,t,u,v,1/(\alpha Ct(t^2-uv))]
+\]
+となる。第二表示は $\mathbb Q[A,C,u,v,1/(Cuv)]$ 上で直接計算する。
+\path{verify_external_opposite_symmetry.py}は両域の全256係数で二恒等式を確認し、
+一般の隣接・対向階数は双方 $(6,6,8)$ となる。
+さらに元の偶部分の七係数を独立にした曲率式でも二恒等式が成立するので、
+$\alpha$ による除算は対称性そのものに必要ない。
+
+第一表示の全係数域は $\alpha\gamma=1+(t-uv/t)^2$ の既約超曲面の開であり、
+$\alpha\ne0$ は稠密である。元の最高直線は $\alpha=0$ でも正則、
+$E$ は一定可逆なので、二つの線型対称性は全域へ延びる。
+$\alpha=\gamma=0$ となる $\lambda=\pm i$ もこの議論に含まれる。
+全係数のAS性には、固定源の有限Koszul filtrationによる十分性を使う。
+二対向対称なAS窓の全閉包定理\ref{thm:all-bisymmetric-as-closure}を適用すれば主張を得る。
+\end{proof}
+
+\begin{proposition}[一交換子冪零旗の全反転像]
+\label{prop:scalar-minus-one-nil-flag-bisymmetric}
+固定\path{SCALAR_MINUS_ONE_ODD_NIL_FLAG_COMPLETE.tex}の全AS対象のindexed像は、
+反転74次元成分 $\mathcal B$ に入る。
+\end{proposition}
+\begin{proof}
+固定源の文字順 $(x,y,z,t)$ を用い、$E=\operatorname{diag}(-1,1,1,1)$ とする。
+源の係数を $A,C,Z,\lambda,\mu,f,g,j$ で書くと、全許容域は
+\[
+ (C^2-AZ^2)(\mu^2-A\lambda^2)\ne0,\qquad fj-g^2=1
+\]
+となる。この取り直しは全域で可逆である。実際 $d=\mu^2-A\lambda^2$ とすると、
+元の $\Delta,v,w$ は $\Delta=4/d$, $v=2\lambda/d$, $w=2\mu/d$ で復元でき、
+元の $m,n$ は行列 $\left(\begin{smallmatrix}C&Z\\AZ&C\end{smallmatrix}\right)$
+で $(m,n)^{\mathsf T}$ を $(v,w)^{\mathsf T}$ に送る式から一意に戻る。
+元の $\det J\ne0$ とも同値である。
+
+$f\ne0$ の開では $j=(1+g^2)/f$ と消去する。
+六関係の最高交叉から得る $w$ に対して
+\[
+ b=(I\otimes I\otimes E\otimes E)w,\qquad P_{02}b=b=P_{13}b
+\]
+が $\mathbb Q(A,C,Z,\lambda,\mu,f,g)$ 上の恒等式として成立する。
+最高交叉の一隣接窓の全160式と巡回性を検査して三窓の全480式を保証し、
+\path{verify_external_opposite_symmetry.py}で全256係数の二対向恒等式を確認する。
+源の全次数AS定理から最高交叉は一次元であるので、これは実際の最高直線である。
+一般階数 $(6,6,8)$ のみから特殊係数のAS性を推定してはいない。
+
+上の全係数空間は既約な二次曲面 $fj-g^2=1$ と開集合の積であり、$f\ne0$ は稠密である。
+全域で源はAS、最高直線は正則、$E$ は一定可逆であるから、二つの線型対称性は
+$f=0$、すなわち $g=\pm i$ と任意の $j$ にも延びる。
+$\lambda=0$ または $\mu=0$ も、指定した二単元が非零である限り除外しない。
+定理\ref{thm:all-bisymmetric-as-closure}を適用する。
+\end{proof}
+
+\begin{proposition}[一交換子水平二元場の全量子像]
+\label{prop:scalar-minus-one-horizontal-binary-quantum}
+固定\path{SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE.tex}の第一族の全indexed像は、
+量子成分 $\mathcal L$ に入る。
+\end{proposition}
+\begin{proof}
+源の $(x,y,z,t)$ で $\sigma=\operatorname{diag}(1,1,1,-1)$ は通常自己同型である。
+その右twistの関係空間は、可換環 $k[x,y,t]$ 上の導分Ore拡大 $k[x,y,t][z;D]$ のものと一致する。
+源の二元形式の記号 $Q_1,Q_2$ と係数 $B,C,D_0,E$ を用いると、この導分は
+\[
+ D(x)=Q_2,\qquad D(y)=-Q_1,\qquad
+ D(t)=2t\big((B-D_0)x+(C-E)y\big)
+\]
+である。\path{verify_relation_symmetrizer.py --twist PATH}は
+六係数の有理関数体で自己同型性と両関係空間の両包含を確認する。
+用いる三つの行座標小行列式は定数 $-1,-1,1$ で、全係数へ特殊化できる。
+従ってここに例外値や一般位置の制約はない。
+定理\ref{thm:binary-quadratic-field-quantum}の全二変数二次場と $D(t)=t\ell$ に一致し、
+同定した全族は実際の量子平坦収縮の閉包に入る。
+源で要求される $Q_1,Q_2$ の独立性以外に、判別式・共通因子・零係数の条件は追加しない。
+通常twistはindexed同型を与えるので元の全族も $\mathcal L$ に属する。
+\end{proof}
+
 \begin{theorem}[三つの符号付き通常成分は負成分へ合流する]
 \label{thm:signed-three-sources-negative-component}
 固定as4の\path{MODULI_SIGNED_FOUR_ODD.tex}と
