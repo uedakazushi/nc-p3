@@ -20,7 +20,7 @@
 
 ## 現行課題を小さく始める例
 
-主課題と具体的次手は `GLOBAL-005` / `as4-component-complement` から取得する。全graded像と四辺有限の既知被覆を入力に追加成分を調べる。単重み曲線の全母数の通過成分は `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。例外接点の大きい枝T0123とWalshの同定を次の比較にする。
+主課題と具体的次手は `GLOBAL-005` / `as4-component-complement` から取得する。全graded像と四辺有限の既知被覆を入力に追加成分を調べる。単重み曲線の全母数の通過成分は `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。T0123=Walshは同節 `thm:simple-weight-surface-in-walsh` で同定済み。有限な片側対称階数10の全AS所属は `finite_quartic_grassmann_windows.tex:cor:finite-rank-ten-as-in-walsh`。残る有限非安定の全通過成分と安定補集合は課題カードを参照する。
 
 非零Gramを持つ非両対称有限辺について、既知表示以外の補完が存在するかを一問にする。まず上のGramの定理と、同じ節の `cor:edge-double-curve-quartic-pencil`、補完表示の定理を読む。仮定が一致することを確認してから、自分が証明する残りの部分を定める。
 

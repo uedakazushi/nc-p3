@@ -3,7 +3,9 @@
 Work over Q[b,1/(b(b-1))], not at sampled parameter values.  The old public
 monomial chart supplies every tensor coefficient.  Weight blocks exhaust all
 256 variations; a full-rank minor in each block controls every specialization.
-Only b=1/2 is exceptional, and it is checked over Q.  AS regularity is an input
+Only b=1/2 is exceptional, and it is checked over Q.  The surface point (2,1)
+also supplies an exact rank-ten symmetric, smooth witness for its component.
+AS regularity is an input
 from the existing PBW theorem, not a conclusion from these tangent ranks.
 """
 import json
@@ -134,6 +136,37 @@ def surface_center_witness():
             'component_identification': 'not established by this necessary test'}
 
 
+def surface_walsh_witness():
+    """Exact hypotheses for the geometric Walsh-containment argument, over Q."""
+    main, _ = solve_chart(monomial_chart()[0])
+    tensor = {q: v.subs({B: 2, C: 1}) for q, v in main.items()}
+    opposite = sp.Matrix(16, 16, lambda i, j:
+                         tensor.get((PAIRS[i][0], PAIRS[j][0],
+                                     PAIRS[i][1], PAIRS[j][1]), 0))
+    assert opposite.rank() == 10
+    diagonal = (2, 1, 1, 1)
+    for q in WORDS:
+        exchanged = (q[2], q[1], q[0], q[3])
+        assert diagonal[q[0]] * tensor.get(q, 0) == (
+            diagonal[q[2]] * tensor.get(exchanged, 0))
+    # Existing all-parameter finite-edge criterion, u=b, v=1-b/c.
+    u, v = sp.Integer(2), sp.Integer(-1)
+    discriminant = 4*u*u-4*u+4*v*v-4*v+1
+    assert discriminant == 17
+    blocks = tangent_blocks(tensor)
+    dimensions = [m.cols - m.rank() for m in blocks.values()]
+    assert sum(m.cols for m in blocks.values()) == 256
+    assert sum(m.rows for m in blocks.values()) == 200
+    assert dimensions == [0, 1, 2, 6, 9, 13, 14, 13, 9, 6, 2, 1, 0]
+    assert sum(dimensions) == 76
+    return {'parameters': [2, 1], 'opposite_rank': 10,
+            'position_zero_symmetrizer': list(diagonal),
+            'finite_edge_discriminant': int(discriminant),
+            'tangent_by_weight': dimensions, 'affine_tangent': 76,
+            'proof_inputs': 'Existing PBW AS theorem, rank-ten irreducible closure '
+                            'in Walsh, and independent finite-edge dimension bound'}
+
+
 def verify():
     _, tensor = solve_chart(monomial_chart()[0])
     blocks = tangent_blocks(tensor)
@@ -161,7 +194,8 @@ def verify():
     return {'field': 'Q(b); specialization over Q', 'domain': 'b*(b-1) != 0',
             'blocks': output, 'affine_tangent': 75, 'exceptional_b': '1/2',
             'exceptional_affine_tangent': 77, 'cyclic_degree4': [19, 21],
-            'surface_center_witness': surface_center_witness()}
+            'surface_center_witness': surface_center_witness(),
+            'surface_walsh_witness': surface_walsh_witness()}
 
 
 if __name__ == '__main__':

@@ -1,24 +1,25 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1865,
+  "mathematical_version": 1866,
   "organization_revision": 6,
-  "scope": "全graded像の十七成分被覆と、四辺有限での既知被覆W∪Bを保持。追加有限成分の周期1接点にはc4≥21が必要。重み0123の周期1曲線では全b≠0,1,1/2で接次元75、唯一の通過成分Bを証明した。正次元点対応となる二母数も含む。唯一の例外b=1/2では接次元77で、全局所枝はBと射影75次元T0123の二つ。T0123=Walshは未同定であり、既存の局所成分を自動的に十七成分へ数え込まない。全分類は未完。",
+  "scope": "有限・片側対称・反対階数10の全AS窓をWalsh Wに含めた。楕円八次曲線による既存の既約復元と、既知W点の周囲正則性を用いる。単重み曲面の(2,1)はその層に属し全接次元76なのでT0123=Wと確定。全許容母数と正次元点対応の境界を含む。共通周期1点の全二枝はWとBであり、既知相異成分数は十七のまま。有限非安定窓の全通過成分、安定補集合、全indexed分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs"
+      "sections/finite_quartic_grassmann_windows.tex:cor:finite-rank-ten-as-in-walsh",
+      "sections/simple_weight_finite_windows.tex:thm:simple-weight-surface-in-walsh"
     ],
-    "checked": "Q[b,1/(b(b-1))]上の単元ピボット、全200Schur一次式の十三重みへの分解、全256変分、各最大小行列式、唯一の例外1/2の有理数上検査。既存PBW・B次元・正則局所環・G不変開集合・共通点の全形式環を区別して接合。",
-    "limits": "単独自己点検。T0123とWalshの同定、全indexed被覆、既存全依存の再監査、独立監査は未完。"
+    "checked": "既約楕円八次パラメータと枠束、既知点rの一意なW成分、Walsh表示の移動不変性を接合。(2,1)のQ上の全係数対称化、階数10、判別式17、全256接変分を検算。局所次元と接次元の一致、既約像の包含を用いる。",
+    "limits": "単独自己点検。有限非安定の全通過成分、全indexed被覆、既存全依存の再監査、独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public simple-weight monomial chart and PBW theorem, exact old torus crossing germ and reversible component dimension. No new external input."
+      "Existing public elliptic-octic reconstruction and irreducibility, rank10 nonbundle boundary exclusion, unique component at r, Walsh presentation shift, and simple-weight PBW chart. No new external input."
     ],
-    "retained_not_reexecuted": "全2731結果と再現資産を保持。単重み曲線の全母数での滑らかさと成分認証を追加。",
+    "retained_not_reexecuted": "全2732結果と再現資産を保持。新しい全階数十所属系と単重み曲面成分の同定を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,7 +66,7 @@
     {
       "command": "python computations/verify_simple_weight_curve_all_tangents.py",
       "result": "PASS",
-      "scope": "All parameter values by rational-function rank and exact maximal minors; exceptional rational point separately. The surface point(2,3) has exactly five degree4 central sections in weights0,4,6,8,12; all indexed PBW critical overlaps checked. This does not identify T0123."
+      "scope": "Existing all-parameter curve/center checks plus exact Q (2,1) symmetry, rank10, finite discriminant17, all200 Schur rows and256 variables, affine tangent76."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -73,34 +74,34 @@
       "scope": "Current paths, expanded TeX labels, JSON references and entry structure."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/simple-weight-curve-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/simple-weight-walsh-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "Curve theorem with old PBW source and exact torus crossing germ; plan."
+      "scope": "New statements, elliptic-octic reconstruction, simple-weight theorem and crossing."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "pages": {
-      "scoped_wrapper": 5,
+      "scoped_wrapper": 7,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "新命題の範囲組版2–3頁を画像表示。中心比較の追記後も3頁を再表示。",
-    "limitations": "External references outside scoped wrapper remain unresolved; expanded manuscript labels pass. Full manuscript rebuild and all-page audit not rerun. Generated assets untracked."
+    "visual_review": "範囲組版の新しい系と定理・証明を含む2,3,5,6頁を画像表示して確認。",
+    "limitations": "References outside scoped wrapper remain unresolved; expanded manuscript labels pass. Full manuscript rebuild and independent all-proof audit not rerun. Generated assets untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2732,
-    "current_description": "全2731結果と証明・再現資産を保持。全母数の通過成分命題を一件追加。"
+    "result_count": 2734,
+    "current_description": "全2732結果と証明・再現資産を保持し二件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetf53a32703de9 synchronized in hub1a6149ecd6a9 v1.239; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target2263d075855a synchronized in hubfe840619a950 v1.240; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

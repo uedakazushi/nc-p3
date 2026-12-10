@@ -115,7 +115,7 @@ $2A-A+C+D=0$ なので各追加語に十分小さい正の重みを与えて列�
 
 共通点 $w_{1/2}=w_*$ を通る成分はちょうど二つで、一方は $\mathcal B$、
 他方は上の第一族を含む射影75次元成分 $\mathcal T_{0123}$ である。
-この命題だけでは $\mathcal T_{0123}=\mathcal W$ を結論しない。
+この局所計算だけでは $\mathcal T_{0123}=\mathcal W$ を結論しないが、次定理で同定する。
 \end{proposition}
 \begin{proof}[全母数を覆う十三の小行列式]
 \path{computations/verify_simple_weight_curve_all_tangents.py}は既存の
@@ -169,7 +169,37 @@ $k[[u,v,z,t_1,\ldots,t_{14},s_1,\ldots,s_{60}]]/(uv,uz)$ と与える。
 同検証器は全四始点のPBW書換えと全三文字重なりを検査し、
 四次経路の140係数に対する全矢との交換式を有理数上で解く。
 この五次元という値はWalsh所属の必要条件と両立し、成分を区別しない。
-中心の次元だけで $\mathcal T_{0123}=\mathcal W$ と結論してはいけない。
+中心の次元だけでは、次の成分同定の証明を代用しない。
+
+\begin{theorem}[単重み曲面の全周囲成分はWalsh成分]
+\label{thm:simple-weight-surface-in-walsh}
+上の第一族の一般点を通る全周囲成分は $\mathcal T_{0123}=\mathcal W$ である。
+従って第一族の全許容母数 $bc(b-1)(b-c)\ne0$ の窓は $\mathcal W$ に属する。
+点対応が正次元になる判別式零の母数も含む。
+共通点 $w_*$ を通る全成分は $\mathcal W,\mathcal B$ のちょうど二つである。
+\end{theorem}
+\begin{proof}
+第一族の $(b,c)=(2,1)$ の窓を $p$ とする。
+\path{computations/verify_simple_weight_curve_all_tangents.py}は公開正規形から
+その全係数を有理数上で作り、位置0に $\operatorname{diag}(2,1,1,1)$ を作用させると
+位置0と2の交換が対称になることを全256語で確認する。
+反対切断の階数は10である。$u=2,v=-1$ なので有限辺判別式は17であり、
+全次数AS性は上のPBW証明による。
+系\ref{cor:finite-rank-ten-as-in-walsh}から $p\in\mathcal W$ を得る。
+
+同じ検証器は全200本のSchur一次式を十三の語重みへ分け、核次元を
+\[
+             (0,1,2,6,9,13,14,13,9,6,2,1,0)
+\]
+と計算する。全256変分を含み、その和は76である。
+$\mathcal W$ のアフィン錐の次元も76なので、$p$ の周囲局所環は正則で、
+通過成分は $\mathcal W$ 一つである。
+第一族の全母数域は既約であり、全係数はそこで正則である。
+その像の閉包は $p$ を含む既約集合なので $\mathcal W$ に含まれる。
+さらに $(b,c)=(2,3)$ で既に全周囲成分が一意な射影75次元成分と分かっているため、
+その成分 $\mathcal T_{0123}$ は $\mathcal W$ に一致する。
+最後の主張は前命題の全完備局所環による二枝の同定である。
+\end{proof}
 
 \begin{proposition}\label{prop:double-middle-finite-pbw}
 有限点グラフのもう一方の重み $0,1,1,2$ でも、前定理の関係重複度と端点の評価、
