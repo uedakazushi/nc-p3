@@ -1,6 +1,6 @@
 # 全次数AS認識と証明書
 
-2026-12-11 / v2。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
+2026-12-11 / v3。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
 
 ## 扱う問い
 
@@ -11,7 +11,9 @@
 | 切断代数とSerre反復の基準 | [cut_serre_criterion.tex](../../sections/cut_serre_criterion.tex)、`thm:cut-serre` |
 | 全矢の二錐を使う認証 | [complete_arrow_return_test.tex](../../sections/complete_arrow_return_test.tex)、`thm:two-full-arrow-cones-all-windows` |
 | 入力のhead前処理 | [head_linear_resolutions.tex](../../sections/head_linear_resolutions.tex) |
-| 二正規切断の有限認識と純平方窓への実適用 | [as-decidability認識ノート](../notes/as-decidability-recognition.md)。位置別符号変更で共通対合を構成し、既認証領域の証明入力を削減する。新しい全成分被覆ではない |
+| 共通数値類の切断認識と純平方窓の別証明 | [as-decidability認識ノート](../notes/as-decidability-recognition.md)。非被約を含む任意の二次完全交叉を共通数値類で認証し、被約グラフ上の有限な平方判定で次数保存を検査する。既存の位置別符号変更と純平方適用を保持する。新しい全成分被覆ではない |
+
+次数保存を外すと、直線と三次曲線を交換する exact graph でも切断代数は非Koszulとなる。ノートはこの具体反例と、一般切断定理が減らす商の曲線型別の証明義務を区別する。一般定理の正本・再現コードは as-decidability 側に置き、具体的な未決定母数の追加認証とは扱わない。
 
 定理の仮定・結論と、使用する計算の入力条件を正本で確認する。有限型性や4周期性だけから、一様な有限判定次数を仮定しない。
 

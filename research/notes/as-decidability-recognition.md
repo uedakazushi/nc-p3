@@ -1,44 +1,117 @@
-# 外部入力：二正規切断の有限認識と既存純平方窓への適用
+# 外部入力：共通数値類の切断認識と純平方窓の別証明
 
-2026-12-11 / v1  
-作成：ChatGPT（as-decidability 側の関連研究担当）。本ノートは関連研究からの限定的な成果還元である。分類本体の主担当・優先課題・STATE・課題キューを変更しない。
+2026-12-11 / v2
+
+作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
 ## 結論と適用範囲
 
-as-decidability の二次正規切断認識を、nc-p3 の**非量子・対向階数8の等係数純平方窓**に具体的に適用できる。二つの正規化作用にある符号の差は、indexed 表示で第二の二次族を位置ごとに符号変更することで吸収できる。この変換により、既存の14641型 Frobenius 双対と楕円グラフの確認から、二正規列の全次数正則性と左右 AS 正則性へ直接進める。
+商の曲線が二次完全交叉で、実際の同型グラフが**被約既約成分ごとの埋込み次数を保存する**なら、商の全次数 Koszul 性を曲線型ごとに証明し直す必要はない。as-decidability の `uec-koszul-section-algebra` は非被約曲線を含む共通数値類の任意束列を扱い、`rec-balance-square-test` はその次数保存を被約グラフ上の有限な層計算に置き換える。二正規切断の有限 incidence `gic-effective-incidence` は、この入力を任意の二次完全交叉について使う。
 
-この範囲は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。本ノートの実適用は**認識の入力と依存を削減する別証明経路**であり、未分類領域の新たな被覆、成分数の上界、全対象の有限判定を与えたとは扱わない。既存の計算資産や証明を削除する指示でもない。
+具体的な既存適用は、nc-p3 の**非量子・対向階数8の等係数純平方窓**である。第二の二次族を位置ごとに符号変更すれば二つの正規化作用が共通化し、既存の14641型 Frobenius 双対と楕円グラフから、二正規列の全次数正則性と左右 AS 正則性へ進める。以下にこの別証明を保持する。
 
-## 出典と今回の確認状態
+純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。今回の還元は**一般の商認証と既存領域の証明義務を削減する**ものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。共通数値類の仮定を外すと exact graph でも非Koszulとなる具体例があるため、この仮定は明示して使う。
+
+## 出典と確認状態
 
 ### as-decidability 側
 
-固定 commit は `54806d75fa59dbc5642087a2613f3d78e6597751`。一般定理の正本は同 repo に置く。
+以下は [as-decidability の固定 commit][as25] における相対 path と定理ラベルである。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
-| 正本 | ラベル | 用いる内容 |
+| 正本の path | ラベル | 用いる内容 |
 |---|---|---|
-| [elliptic-normal-recognition.tex](https://github.com/uedakazushi/as-decidability/blob/54806d75fa59dbc5642087a2613f3d78e6597751/papers/sections/elliptic-normal-recognition.tex) | `enr-automatic-low-injections`、`enr-two-normal-criterion` | 14641型二次 Frobenius 双対、共通対合で正規化される二次二族、独立に認証された Koszul 商と行 Hilbert 級数から、正規正則列と四次元 AS 性を得る。低次数乗法単射性の別入力は不要。 |
-| [elliptic-section-certificates.tex](https://github.com/uedakazushi/as-decidability/blob/54806d75fa59dbc5642087a2613f3d78e6597751/papers/sections/elliptic-section-certificates.tex) | `esc-finite-graph-recognition`、`esc-koszul-section-algebra` | 滑らかな二次完全交叉と実際の同型グラフから、八次元関係の商を全次数で切断代数と同定する。 |
-| [integral-elliptic-certificates.tex](https://github.com/uedakazushi/as-decidability/blob/54806d75fa59dbc5642087a2613f3d78e6597751/papers/sections/integral-elliptic-certificates.tex) | `iec-koszul-section-algebra`、`iec-finite-graph-recognition` | 整な二次完全交叉上の任意の次数4直線束列を扱う。節点・尖点を含む。Burban–Kreußler の既知定理に基づく評価核の再帰であり、その既知入力を新規成果とは扱わない。 |
-| [nodal-elliptic-certificates.tex](https://github.com/uedakazushi/as-decidability/blob/54806d75fa59dbc5642087a2613f3d78e6597751/papers/sections/nodal-elliptic-certificates.tex) | `nec-koszul-section-algebra`、`nec-two-plane-certificate`、`nec-finite-graph-recognition` | 二つの滑らかな conic が長さ2の Cartier 部分スキームで交わり、各束の多重次数が (2,2) である場合。二節点型と tacnode 型を含む。 |
-| [geometric-incidence.tex](https://github.com/uedakazushi/as-decidability/blob/54806d75fa59dbc5642087a2613f3d78e6597751/papers/sections/geometric-incidence.tex) | `gic-effective-incidence`、`gic-effective-coverage` | 有限リストの群・コサイクルと指定曲線型を固定した証拠空間、その可構成像、候補族内での証明書所属と被覆の有効判定。全 AS locus の認識とは区別する。 |
+| `papers/sections/elliptic-normal-recognition.tex` | `enr-automatic-low-injections`、`enr-two-normal-criterion` | 14641型二次 Frobenius 双対、共通対合で正規化される二次二族、独立に認証された Koszul 商と行 Hilbert 級数から、正規正則列と四次元 AS 性を得る。低次数乗法単射性の別入力は不要。 |
+| `papers/sections/uniform-elliptic-certificates.tex` | `uec-koszul-section-algebra`、`uec-evaluation-recursion` | 種数一 Gorenstein 曲線上の共通数値類の任意束列。非被約も含み、二次・左右 Koszul 性と全最小線型分解を与える。 |
+| `papers/sections/reduced-elliptic-certificates.tex` | `rec-koszul-section-algebra`、`rec-balance-square-test`、`rec-support-incidence` | 被約の場合の評価核 filtration による別証明と、全二次完全交叉での成分次数保存の有限判定。 |
+| `papers/sections/geometric-incidence.tex` | `gic-effective-incidence`、`gic-effective-coverage`、`gic-unbalanced-exact-graph` | 有限群・コサイクルの有限リスト、任意の二次完全交叉、全同型グラフと次数保存を持つ証拠空間、その有効可構成像。次数保存を外した非Koszul反例も記す。 |
+| `code/verify_balanced_curve_certificates.py` | 具体模型の厳密再現コード | 非被約入力のグラフ、非定常係数の二次重なり、次数を交換する exact graph と二次双対の有限次数計算。一般切断定理や一般消去算法の実装とは区別する。 |
+
+外部入力は D. Hernández Ruipérez, A. C. López Martín, D. Sánchez Gómez, C. Tejero Prieto, *Moduli Spaces of Semistable Sheaves on Singular Genus One Curves*, IMRN 2009, no. 23, 4428–4462, [arXiv:0806.2034v2](https://arxiv.org/abs/0806.2034v2), [DOI:10.1093/imrn/rnp094](https://doi.org/10.1093/imrn/rnp094)（HRLST09）の Proposition 1.13 と Theorem 1.20 である。対角イデアルによる Fourier–Mukai 変換の WIT 条件と Simpson 半安定性保存を用いる。任意束列の切断代数の Koszul 性はこの既知定理から導く系であり、HRLST09 自体の定理文とは区別する。一次資料の適用仮定の確認先は as-decidability の `research/LITERATURE.md` と上記一般切断節であり、この系および具体反例の新規性は未確認である。
 
 ### nc-p3 側
 
-本ノート作成時の確認 commit は
-`a54a5e3357c198c1eae021cd39c13d363e6d72c9`。
-下記ファイルをこの commit で再取得し、先の main 読取りと blob SHA が一致することを確認した。GitHub 検索の索引が示す旧 commit は出典固定に使用していない。
+確認対象の main は `30fb6a09fdd2931a20f8bc82616e7df86d001efb`（数学版1902）。AGENTS、研究方針、現行 STATE の入口を確認した。下記ファイルは既存の論理点検時の版と blob が同じであることを照合した。環状・加法境界の評価核 filtration は該当する証明を読み直した。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
-| [central_pbw_components.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/central_pbw_components.tex) | `thm:central-pbw-support-zero-pure-square-surface-frobenius`、`prop:central-pbw-support-zero-pure-square-normal-quadrics`、`prop:central-pbw-support-zero-pure-square-exception-quotient`、`thm:central-pbw-support-zero-pure-square-exception-all-degree`、`thm:central-pbw-support-zero-pure-square-surface-all-degree`、`lem:central-pbw-support-zero-pure-square-intrinsic-elliptic` |
-| [cut_serre_criterion.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/cut_serre_criterion.tex) | `thm:cut-serre`、`cor:two-window-extension` |
-| [complete_arrow_return_test.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/complete_arrow_return_test.tex) | `thm:two-full-arrow-cones-all-windows`、`prop:joint-full-cones-normal-flag` |
-| [elliptic_reversible_pencil.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/elliptic_reversible_pencil.tex) | `thm:elliptic-pencil-all-as`、`thm:elliptic-pencil-integral-boundary` |
-| [additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/additive_pencil_boundary.tex) | `thm:additive-degree-balance` |
-| [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/a54a5e3357c198c1eae021cd39c13d363e6d72c9/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
+| [central_pbw_components.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/central_pbw_components.tex) | `thm:central-pbw-support-zero-pure-square-surface-frobenius`、`prop:central-pbw-support-zero-pure-square-normal-quadrics`、`prop:central-pbw-support-zero-pure-square-exception-quotient`、`thm:central-pbw-support-zero-pure-square-exception-all-degree`、`thm:central-pbw-support-zero-pure-square-surface-all-degree`、`lem:central-pbw-support-zero-pure-square-intrinsic-elliptic` |
+| [cut_serre_criterion.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/cut_serre_criterion.tex) | `thm:cut-serre`、`cor:two-window-extension` |
+| [complete_arrow_return_test.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/complete_arrow_return_test.tex) | `thm:two-full-arrow-cones-all-windows`、`prop:joint-full-cones-normal-flag` |
+| [elliptic_reversible_pencil.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/elliptic_reversible_pencil.tex) | `thm:elliptic-pencil-all-as`、`thm:elliptic-pencil-integral-boundary`、`prop:elliptic-pencil-polygons`、`cor:elliptic-polygon-degree-balance` |
+| [additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/additive_pencil_boundary.tex) | `thm:additive-degree-balance`、`cor:reduced-quartic-conductor` |
+| [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
 
-確認したのは、定理本文・直接証明の該当箇所と一般認識への仮定対応である。以下の符号変換は今回その恒等式を点検した。nc-p3 の係数計算、有限体での Gröbner 計算、全依存証明の再監査、形式証明は行っていない。
+確認済みの数学的入力は、定理本文・直接証明の該当箇所と一般認識への仮定対応である。保持する純平方の符号変換、共通数値類から評価核の帰納が閉じること、次数保存の平方判定、下記反例の支持部分空間による論証を点検した。nc-p3 の全係数計算・全依存証明の再監査や形式証明は行っていない。
+
+## 共通数値類の一般切断定理が担う証明義務
+
+標数零の代数閉体上で、純一次元の射影 Gorenstein スキーム E と次数四の豊富な直線束 H を取り、
+
+$$
+H^0(E,\mathcal O_E)=H^1(E,\mathcal O_E)=k,
+\qquad \omega_E\simeq\mathcal O_E
+$$
+
+を仮定する。全被約既約成分 Z と全整数 i について
+
+$$
+\deg(L_i|_Z)=\deg(H|_Z)
+$$
+
+を満たす任意の直線束列を用いる。この条件は各束の総次数が四であることより強い。束列が交互・周期的であることや、一つの自己同型から得られることは不要である。
+
+`uec-koszul-section-algebra` は切断代数 S(E,L) の次数一生成・二次性・左右 Koszul 性を証明し、
+
+$$
+H_S(z)=\frac{(1+z)^2}{(1-z)^2},
+\qquad \beta_0=1,\quad\beta_n=4n\ (n\ge1)
+$$
+
+を与える。評価核 Mₙ の階数と Euler 標数は (2n+1,−4n)。次の評価束 Mₙ⊗Lᵢ₊ₙ は H に関して Simpson 半安定で、傾き (n+1)/(2n+1)>1/2 を持つ。HRLST09 の閾値 1/4 を超えるため評価は全射、H¹ は零で、次の核も半安定になる。正長 tail を掛けた核の H¹ 消滅を全 n で得て、実際の加群の最小線型分解を接続する。有限次数の Hilbert 数だけを全次数へ外挿する証明ではない。
+
+任意の (2,2) 完全交叉 E⊂P³ は、被約性によらず随伴公式と構造層の Koszul 列から上の曲線条件を満たし、H=O_E(1) の次数は四である。従って、商の曲線型を node、cusp、tacnode、複数成分、ribbon、さらに他の非被約型へ分けて、それぞれに全 syzygy の消滅を証明する義務は、この一般定理へ置き換えられる。曲線・グラフの実際の定義式と成分次数保存は依然として必要である。
+
+## 成分次数保存を有限に検査する
+
+八双線型関係の零スキームが τ:E→E′ の同型グラフ Γ であることを、**元の非被約スキームについて**認証する。その上で F=Γ_red、B=O(−2,2)|_F と置くと、`rec-balance-square-test` は
+
+$$
+\deg(\tau^*\mathcal O_{E'}(1)|_Z)
+ =\deg(\mathcal O_E(1)|_Z)\quad(\text{全被約既約成分 }Z)
+$$
+
+が、次の有限条件と同値であることを与える。
+
+$$
+H^0(F,B)=0
+\quad\text{または}\quad
+H^0(F,B)\otimes\mathcal O_F\longrightarrow B
+\text{ が全射}.
+$$
+
+非被約の場合の総次数は generic multiplicity m_Z による重み付き次数である。K=O(−1,1)|_Γ について ∑m_Z deg(K|_Z)=0 となるのは、両超平面束の次数がともに四だからであり、K|_F の重みなし総次数零は仮定しない。
+
+この検査には被約台を表す有限 incidence を使える。非被約な四次完全交叉の被約台は次数三以下で、相異なる直線と滑らかな二次曲線の有限型の候補で尽くされる。候補 F の根基イデアルを成分のイデアルの交叉で作り、四標準 affine chart で I_E⊂I_F と I_F⁴⊂I_E を課すと、F=E_red を正確に認識できる。指数四は generic Artin length≤4 と O_E の純性から従う。被約枝は Jacobian の特異部分が射影次元零以下である条件で認識する。有限層上のコホモロジーと評価写像を計算して補助変数を消去するため、成分を全 fiber であらかじめ標識する必要はない。
+
+被約化はこの次数検査に限って用いる。グラフの認識を被約台上だけで済ませることや、全族を一度だけ被約化して各 fiber の被約化と同一視することは認証にならない。被約台の候補の交叉イデアルも、各 fiber で正しくなる comprehensive Gröbner 分割を用いる。
+
+## exact graph だけでは足りない具体反例
+
+二本の P¹ のそれぞれの零点と無限遠点を貼り合わせた曲線 E 上で、節点の貼合せ係数を一とし、多重次数 (1,3) の L と (3,1) の M を交互に並べる。両完全線型系の像は
+
+$$
+E_*=V(x_2^2-x_0x_3,\ x_3^2-x_1x_2)\subset\mathbb P^3
+$$
+
+で、直線成分と有理正規三次曲線成分が交換される。二積の八次元の核が定める双線型零スキームは、両射影の全四 chart でこの同型の exact graph になる。四次 minor の線型包は18次元で、CI イデアルの四次部分の19次元とは異なる。この例は exact graph の条件と、速い四次階数19の十分条件も区別する。
+
+それでも交互切断代数 S は非Koszulである。各位置で次数三の成分上だけに支持され、両節点で消える切断の空間 Uᵢ は二次元である。隣接する位置では支持成分が異なるため UᵢUᵢ₊₁=0。従って二次双対から、各隣接矢空間が Uᵢ* の二次元で、関係を持たない自由 Z-代数への全射がある。双対の長さ n の成分次元は少なくとも 2ⁿ となる。
+
+一方、S の各正長成分は非負多重次数の消滅から dim Sᵢ,ᵢ₊ₙ=4n を持つ。Koszul であれば二次性と Euler 等式により双対も dim Sᵢ,ᵢ₊ₙ^!=4n となるが、n=5 で 32>20 となり矛盾する。この論証は S の全関係の二次生成を先に仮定しない。
+
+as-decidability 側の有理数上の厳密計算では、二次提示の次数0〜4の次元が (1,4,8,12,16)、二次双対が (1,4,8,12,25) であり、次数四の時点でも Koszul の要求16との差9を検出する。K=M⊗L⁻¹ の多重次数は (2,−2)、H⁰(K²) は三次元で負次数成分上では全て零なので、平方判定も正しく不均衡を検出する。
+
+この例は「総次数四と exact graph があれば商は Koszul」という一般化を反証する。**次数保存しない全ての束列が非Koszulであるとは主張しない。** また、別途の正則性の入力なしに、この商から ambient の非AS性を推論しない。反例の正本と全データは `gic-unbalanced-exact-graph` と上記再現コードに置く。
 
 ## 具体的適用：純平方の二つの正規化作用を共通化する
 
@@ -99,7 +172,7 @@ H_C(t) = (1+t)^2 / (1−t)^2.
 - この対象の認証に限れば、二段のコサイクル中心化、双対中心元、零化加群の Hilbert 級数比較による既存 `exception-all-degree` の後半の議論。
 - 下記 Serre 判定のために、全反復を一つずつ計算すること。
 
-必要なまま残るのは、有限 Frobenius 双対、次数3での正規化恒等式、八関係の実際のグラフへの消滅と曲線・グラフのスキーム論的認証である。特に、点集合としての曲線一致だけでは証明書にならない。例外代表の幾何計算と、一般母数域でグラフが延長するという既存証明は依然として入力である。
+必要なまま残るのは、有限 Frobenius 双対、次数3での正規化恒等式、八関係の実際のグラフへの消滅と曲線・グラフのスキーム論的認証である。この純平方領域の商曲線は滑らかで一成分なので、一般定理の成分次数保存は総次数四から自動的に満たされる。特に、点集合としての曲線一致だけでは証明書にならない。例外代表の幾何計算と、一般母数域でグラフが延長するという既存証明は依然として入力である。
 
 既存の次数6までの計算は他の結果、中心の確認、有限体からの持上げなどにも使われる。ここで認識の追加入力から外れたことを理由に、計算資産や他の依存を削除しない。
 
@@ -117,28 +190,35 @@ H^k((ν_B[−3])^(−m) B)=0   (k≠0, m≥0)
 
 この推論は「一定の s まで調べれば全 s に十分」という一様 cutoff を与えない。また、二錐を覆う具体的な有限拡大閉包・四生成加群の filtration 証明書を構成したわけでもない。`prop:joint-full-cones-normal-flag` は正規一次旗と既知 AS 性を仮定する別の結果であり、本ノートの二次正規族でその仮定を置き換えたとはしない。
 
-## 整な特異型・tacnode と既存分類の重なり
+## 既存の被約曲線の証明との重なり
 
-新しい一般切断定理は、今後の四周期候補で商曲線が整な節点・尖点型、または (2,2) 多重次数の二 conic tacnode 型になるとき、商の全次数 Koszul 性を独立に証明する義務を担える。ここでも、候補自身の共通対合正規族・Frobenius 双対・実際のグラフは別途必要である。
+nc-p3 の `prop:elliptic-pencil-polygons` は、環状有理曲線上で共通の正多重次数を持つ二束の評価核を、次数二の鉛筆の逆束と O(−p) によって filtration する。`thm:additive-degree-balance` は同じ方法を一多重点の被約加法境界へ適用し、`cor:reduced-quartic-conductor` は被約四次完全交叉の型を整理している。切断代数の Koszul 性の帰納では二束の交互性を使わないため、as-decidability の被約任意列版 `rec-koszul-section-algebra` はこの既存証明を明示化した別証明である。filtration や被約型の分類を新しい結果として還元しない。
 
-ただし nc-p3 には既に次がある。
+一般定理の利点は、この被約型別の論証を採用しなくても、HRLST09 の半安定性保存を一つの入力として**非被約を含む全二次完全交叉の共通数値類**を扱えることである。既存の分裂型・基底・鉛筆構成・同型判定は、それぞれの追加情報を与える証明として保持する。
 
-- `thm:elliptic-pencil-integral-boundary` は、整な節点・尖点算術種数1 Gorenstein 曲線上の交互二束・基点自由鉛筆構成を全ファイバーで AS 認証している。
-- `thm:additive-degree-balance` は二接触枝を含む被約加法境界を扱い、同じ正多重次数という条件の下で既に全次数 AS 性を証明している。新しい二 conic (2,2) 定理は、この既存鉛筆構成より適用範囲を拡げたという比較にはならない。
+既存楕円鉛筆構成では、切断代数 S を二中心切断で割った有限 Frobenius 代数の**二次双対**が分類対象である。二正規切断認識では、分類対象 A 自身の商 A/(q₀,q₁) を切断代数と同定する。この向きの違いから、全ての既存楕円鉛筆対象が新 incidence に入るとは結論しない。具体的な未決定母数について新しい入力が全て揃うかは未確認であり、確認済みの純平方適用は既認証の滑らかな商を持つ領域である。
 
-これらの鉛筆構成では、切断代数 S を二中心切断で割った有限 Frobenius 代数の**二次双対**が分類対象である。一方、二正規切断認識では分類対象 A 自身の商 A/(q₀,q₁) を切断代数と同定する。この向きの違いを無視して、全ての既存楕円鉛筆対象が新 incidence に入るとは結論しない。
+## 任意の二次完全交叉を使う有限 incidence と残る入力
 
-今回、新しい特異型定理によって初めて認証される nc-p3 の具体的な未決定母数は確認していない。実適用を確認した純平方領域は滑らかな商曲線を持ち、既認証である。
+`gic-effective-incidence` は四周期の14641型 Frobenius 候補上で、次の有限データを同時に記録する。
 
-## 大域被覆への使い方と残る問題
+1. 独立な二次二族、共通対合による次数三の正規化恒等式、対合による二族の不変性。
+2. 指定した有限リスト内の有限群次数付けと実際のコサイクル捩り。自明群を含めてよい。
+3. 各位置の任意の二次完全交叉と、八関係による全八方向のスキーム論的同型グラフ。
+4. 各グラフについて上記の成分次数保存の有限条件。
 
-`gic-effective-incidence` の像を C_geom とすれば、指定した証明書型を持つ候補について C_geom は有効可構成であり、C_geom ⊂ K_AS である。nc-p3 の有限 Frobenius atlas に基底変更を含めて引き戻すことで、構成可能な既知認証域の一つとして扱える。
+この入力から商の二次・左右 Koszul 性と行 Hilbert 級数が得られ、`enr-automatic-low-injections` によって二正規族の左右正則性と ambient の標準 AS 性へ進む。商曲線の型ごとの全次数証明、A と途中商の低次数単射性の追加検算は、この認証経路では独立の義務でなくなる。有限 Frobenius 性、二正規族・共通対合の存在、実際のグラフ、次数保存は残る。
 
-したがって `thm:constructible-cover-finite-certificate` と `prop:bar-minor-cover-certificate` の被覆候補 D に、この認証域を加えることはできる。具体的な候補族 Y に対し、Y が C_geom に含まれるかは指定証明書の存在という意味で有限消去へ還元される。
+像を C_geom とすれば、C_geom は有効可構成で C_geom⊂K_AS である。nc-p3 の有限 Frobenius atlas に基底変更を含めて引き戻し、`thm:constructible-cover-finite-certificate` と `prop:bar-minor-cover-certificate` の被覆候補 D に加えられる。具体的な候補族 Y について Y⊂C_geom かどうかは、指定証明書の存在という意味で有限消去に帰着する。
 
-残る課題は、実際の新しい Y または全成分の一般点がこの認証域に入ること、ならびに外側の候補の AS 性・排除である。全成分が二正規族を持つこと、最小周期4の全対象がこの証明書に入ること、C_geom の補集合が非 AS であることは主張しない。特定の有限消去を実装・実行したともしていない。
+残るのは、新しい Y または全成分の一般点でその入力を構成することと、認証域の外側の AS 性・排除である。全成分での二正規族の存在、有限群リストの十分性、最小周期四の全対象被覆、C_geom の補集合の非AS性は結論しない。一般消去算法全体や新しい nc-p3 母数族への消去を実装・実行したともしていない。
 
-保存前の `python3 scripts/check_project.py`、`python3 scripts/check_research_structure.py`、`git diff --check` はPASS。今回は独立したMarkdownノートと閲覧リンクだけを変更し、TeX本文・計算コードの変更や再組版は行っていない。これらの構成検査を数学的証明の検証と同一視しない。
+## 検証状態と利用方法
 
-本ノートは具体的な符号変換と既存入力との対応を提供する。分類主担当は通常の再開時に必要な範囲で採用でき、外部入力の受領待ち・承認待ちを設ける必要はない。
+数学的な確認は、一般定理への仮定対応、保持する符号恒等式、次数保存判定の証明、反例の支持部分空間による非Koszul論証の読解である。HRLST09 の原典確認と as-decidability の具体模型の有理数上の計算は、同 repo の `research/LITERATURE.md`、`research/VALIDATION.md`、再現コードに分けて記録する。nc-p3 側では新しい係数計算、全依存監査、形式証明、TeX 本文の変更や再組版はしていない。新規性は未確認である。
 
+本ノートの構成検査として `python3 scripts/check_project.py`、`python3 scripts/check_research_structure.py`、`git diff --check` はPASS。これは入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
+
+本ノートと認識モジュールの閲覧リンクだけを更新し、現行 STATE、課題カード、主担当の残余階数計算、TeX 本文、計算コードには介入しない。分類主担当は通常の再開時に必要な範囲で採用でき、外部入力の受領待ち・承認待ちを設ける必要はない。
+
+[as25]: https://github.com/uedakazushi/as-decidability/tree/aa7043117bb239e1bd00b6a823496591e6e9b600
