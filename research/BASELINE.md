@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-10 / v186
+# 依存・一次文献・証明位置 — 2026-12-10 / v187
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1171,9 +1171,15 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 
 結果はCfd=Cfs=Walshで、通常源の全AS境界と共有平方境界の五中心枝も含む。有限群十四CY源の十三源が既知四成分へ接続済み。残るP源のCPとWalshの関係は未決定であり、Pの一つの周期構造での非Klein性を成分分離としない。
 
+## 分解四交差全AS層の次の接点課題
+
+固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_DECOMPOSABLE_COMPLETE.tex`（blob `a31a9eca9b06c0c5edb19631abfd165684b375c2`、全文）を確認した。`prop:cy-double-split-full-decomposable-complete` により、標識対S4,22・四交差・外側両非零・実交換子分解可能という指定層の全AS点は、生成元変換でp!=0、ed!=0のFDC3チャートへ移り、FRE4の十一因子の非消失が必要十分となる。固定OPEN_REGULAR（blob `1dc2beebb7cca85dcd976ca80334cdf952146847`）とREGULAR_EXTENSION（blob `b0b0c4b80d33e74639f24cda519418a6499732ee`）も全文を再確認し、Frobenius入力、四軸・四平面・超平面族のKoszul filtrationを確認した。後二命題単独では十分性だけなので、必要性・主チャートへの全点移動にはCOMPLETEを用いる。七次の一様障害と各既約境界への恒等式の延長が必要性を与える。既存外部コードの全再実行・独立監査はしていない。
+
+これは次のFDC全域の巡回商計算の入力であり、その滑らかさはまだ主張しない。まずQ(p,m,z,v)上のR/Fを再構成し、FRE4だけを反転する。i,-i指標の共役関係と、全域の次数4基底による巡回関係の縮約を調べる。FDC3で証明した内容を、三交差TD・対角二交差EBや表示外の全源境界へ無条件に延ばさない。
+
 ## 非分解四交差源の全表示点の接空間
 
-非分解四交差FSCの全表示点に関する認証候補は、固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の全AS入力と既存の全源像W所属を使う。非分解四交差全正則証明 `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_NONDECOMPOSABLE_REGULAR.tex`（blob `a888bbaea62841b553d28e2993b58699ec8202f9`、全179行）を再読し、r!=0,1、W任意の全次数Koszul/CYと、W=1の自己同型群増大を確認した。`MODULI_CY_SMALL_COMMUTATORS.tex`（blob `6d1ae5612221602c3feafa013f6f1d246d968acd`、330–394行）の全源被覆・通常同型W↔2-Wを確認した。源の全像包含と全通過target成分を区別する。新規性・独立監査は未確定である。
+非分解四交差FSCの全表示点の認証は、固定commit `57f6b7e615d4b97135d688f11752f98841d9eb6f` の全AS入力と既存の全源像W所属を使う。非分解四交差全正則証明 `research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_FULL_NONDECOMPOSABLE_REGULAR.tex`（blob `a888bbaea62841b553d28e2993b58699ec8202f9`、全179行）を再読し、r!=0,1、W任意の全次数Koszul/CYと、W=1の自己同型群増大を確認した。`MODULI_CY_SMALL_COMMUTATORS.tex`（blob `6d1ae5612221602c3feafa013f6f1d246d968acd`、330–394行）の全源被覆・通常同型W↔2-Wを確認した。源の全像包含と全通過target成分を区別する。新規性・独立監査は未確定である。
 
 全母数入力の再構成に確認した同一固定commitのファイルは次の通り。`code/`を省略した行はその直下である。
 
@@ -1191,7 +1197,11 @@ P^+の(lambda,r)=(2,3)では正則域因子a0=13,d0=-2。verify_external_finite_
 
 再現には `normal()` の置換を、cross_triple_reduction.py のRと external_both.py のFへ適用する。関係はRの六列を転置してJSON `relations` に渡す。外部コードはトップレベルに特殊化計算を含むため、定義と上記依存だけを抽出する。全係数表・外部証明・入力JSONを公開repoへ保存しない。原座標で選択行1,2,3,4,6,7（零始まり）の行列式は-i(r-1)/64。全256係数の反巡回性と im(F)⊂im(R) をQ(i)(r,W)上で再検算し、(3,4)でtop階数6も確認した。全域の階数6とAS性は固定全正則定理を入力とする。
 
-公開 `computations/verify_external_fourier_rank_cover.py --input INPUT.json` には `parameters=[r,W]`、`unit_polynomials=[r,r-1]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`univariate_bezout_variable=r`、`univariate_bezout_degree=1`、`prime=97`、`sqrt_minus_one=22` を渡す。samplesは values=(3,4),(2,0),(2,2),(2,1),(-1,0),(4,1),(3,-1),(4,2)、後五点のshuffle_seed=3,...,7。さらにr=-2でW=0,1,-1,2,3,4,22,-22の八点をshuffle_seed=8,...,15で加える。全16点は残余小行列の選択だけに使う。行結合の探索は係数線型代数でWを消し、Q(i)[r]のgcdexにより単元係数を作る。全行恒等式と全乗数の分母を検算するため、新しい母数の反転はない。単元pivot数61/52/54/55、追加行数9/9/9/11、残余階数2/5/5/2。選択小行列式とur(r-1)-1の単位イデアルを標数零で検査する。第一・第二指標は全域認証済み、残る二指標は検証中であり、FSC全表示域の滑らかさは未証明。第三指標の有限体1009での単位イデアル診断を標数零の証明へ流用しない。元の八小行列式だけでは第二指標の被覆が不足するので、全16選択を保持する。探索行結合は --save-bezout PATH で外部保存でき、bezout_certificateで再生する際も各分母と全行恒等式を再検算する。外部係数表と入力JSONは転載しない。全AS源のW所属による局所次元下界76と、四指標の階数下界を合わせるのが残る証明義務である。
+公開 `computations/verify_external_fourier_rank_cover.py --input INPUT.json` には `parameters=[r,W]`、`unit_polynomials=[r,r-1]`、`rank_columns=[1,2,3,4,6,7]`、`expected_ranks=[63,57,59,57]`、`univariate_bezout_variable=r`、`univariate_bezout_degree=1`、`prime=97`、`sqrt_minus_one=22` を渡す。samplesは values=(3,4),(2,0),(2,2),(2,1),(-1,0),(4,1),(3,-1),(4,2)、後五点のshuffle_seed=3,...,7。さらにr=-2でW=0,1,-1,2,3,4,22,-22の八点をshuffle_seed=8,...,15で加える。最初の三指標では全16点を小行列の選択だけに使う。行結合は係数線型代数でWを消し、Q(i)[r]のgcdexにより単元係数を作る。全行恒等式と全乗数の分母を再検算する。単元pivot数61/52/54/55、追加行数9/9/9/11、残余階数2/5/5/2である。
+
+指標番号は1,i,-1,-iの順で0,1,2,3。`--sector 0 --sector 1` は標準指定のままで、16小行列式とur(r-1)-1の単位イデアルを標数零で認証する。`--sector 2` は `localized_elimination_certificate=true` とし、Q(i)[W,r]、辞書式W>rで小行列式イデアルの標準基底を実計算する。その基底元の一つがr,r-1の因子だけを除くと非零定数となり、許容域を全て覆う。`--sector 3` は `all_residual_minors=true` とし、補助変数を用いる標準指定で実行する。残余5行35列の全5950個の二次小行列式による単位イデアルを認証する。部分実行は全巡回商の上界を出力せず、四証明書を揃えて上界20を結論する。全四指標が標数零で認証され、`thm:fsc-all-parameter-smooth-walsh` により全表示点は滑らかなWalsh点となる。W=1の安定群増大値も含む。表示外の全源境界の通過成分は別問題である。
+
+探索行結合は --save-bezout PATH で指標ごとに外部保存でき、bezout_certificateで再生する際も各分母と全行恒等式を再検算する。原係数表・入力JSON・大量の生成行列は転載しない。再開時は上の指標別手順を用いる。第三指標で補助変数を追加した多変数計算や、最後の指標の選択16小行列式だけを反復しない。modStdの候補やsystem("verifyGB")の応答だけを確定判定に使わない。採用した証明書はいずれも標数零の標準基底の実計算と許容単元の検査による。
 
 ## 非分解三交差境界の全表示点
 

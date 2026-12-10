@@ -24,10 +24,18 @@ and verifies that these minors, together with u*units-1, generate
 the unit ideal. Thus the result is a uniform lower bound, not extrapolation
 from samples. AS regularity, cyclic identification of the four relations,
 and geometric dimension lower bounds must be supplied separately.
+Optional `localized_elimination_certificate` computes a standard basis in
+reverse parameter order with lex order, without an auxiliary inverse variable.
+It certifies coverage only when a computed basis element becomes a nonzero
+constant after removing factors of the explicitly allowed units.
+Optional `all_residual_minors` forms every minor of the requested residual
+size, with the exact combinatorial count capped at 50000;
+no sampling is used for that residual certificate.
 No external presentation or private coefficient table is stored here.
 """
 import argparse
 from itertools import product
+from math import comb
 import json
 from pathlib import Path
 import random
@@ -38,7 +46,9 @@ import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
 
-def certificate(data, save_bezout=None):
+def certificate(data, save_bezout=None, sectors=None):
+    selected = set(range(4)) if sectors is None else set(sectors)
+    assert selected and selected <= set(range(4))
     parameters = tuple(sp.Symbol(p) for p in data['parameters'])
     assert parameters and len(set(parameters)) == len(parameters)
     field = sp.QQ_I.frac_field(*parameters)
@@ -220,7 +230,9 @@ def certificate(data, save_bezout=None):
             candidates.append((max(sum(e) for poly, _ in entries for e in poly),
                                sum(len(poly) for poly, _ in entries), j, ids, entries))
         if 'univariate_bezout_variable' in data:
-            return univariate_combination(rows, candidates)
+            row = univariate_combination(rows, candidates)
+            if row is not None or bound is None:
+                return row
         zero = (0,)*len(parameters)
         for degree in range(bound+1):
             monomials = [e for e in product(range(degree+1), repeat=len(parameters)) if sum(e) <= degree]
@@ -368,6 +380,8 @@ def certificate(data, save_bezout=None):
     results = []
     recorded_by_sector = {}
     for sector, zeta in enumerate([field.one, parse('I'), -field.one, parse('-I')]):
+        if sector not in selected:
+            continue
         replay_queue = (list(data['bezout_certificate'][str(sector)])
                         if 'bezout_certificate' in data else None)
         recorded_combinations = []
@@ -375,6 +389,8 @@ def certificate(data, save_bezout=None):
         pivots, combinations, matrix = unit_elimination(rows)
         assert replay_queue is None or not replay_queue
         recorded_by_sector[str(sector)] = recorded_combinations
+        if save_bezout:
+            Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
         residual = expected[sector]-pivots
         if residual == 0:
             results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
@@ -438,11 +454,16 @@ def certificate(data, save_bezout=None):
             print(json.dumps({'sector': sector, 'module_count': count,
                               'rank_lower_bound': expected[sector], 'result': 'PASS'}), flush=True)
             continue
-        script = ('ring base=(0,i),('+','.join(f'p{j}' for j in range(len(parameters)))
-                  +',u),dp; minpoly=i^2+1;\n'
-                  +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')
+        localized_elimination = data.get('localized_elimination_certificate', False)
+        if localized_elimination:
+            variables = ','.join(f'p{j}' for j in reversed(range(len(parameters))))
+            script = f'ring base=(0,i),({variables}),lp; minpoly=i^2+1;\nideal cert=0;\n'
+        else:
+            script = ('ring base=(0,i),('+','.join(f'p{j}' for j in range(len(parameters)))
+                      +',u),dp; minpoly=i^2+1;\n'
+                      +'ideal cert=u*('+singular_poly(unit_product)+')-1;\n')
         minors = []
-        for k, sample in enumerate(data['samples']):
+        for k, sample in enumerate([] if data.get('all_residual_minors', False) else data['samples']):
             values = sample['values']
             assert len(values) == len(parameters)
             assert evaluate(unit_product, values)
@@ -460,9 +481,25 @@ def certificate(data, save_bezout=None):
                        +singular_poly(unit_product)+'));} '
                        f'cert=cert,d{k};\n')
             minors.append({'rows': a, 'columns': b})
-        script += ('ideal covered=std(cert);if(size(covered)==1 && covered[1]==1)'
-                   +f'{{print("CERTIFIED {len(minors)}");exit;}}'
-                   +'print("UNCERTIFIED");exit;\n')
+        all_minor_count = 0
+        if data.get('all_residual_minors', False):
+            all_minor_count = comb(len(matrix), residual)*comb(len(matrix[0]), residual)
+            assert all_minor_count <= 50000
+            entries = [singular_poly(value) for row in matrix for value in row]
+            script += f'matrix allN[{len(matrix)}][{len(matrix[0])}]='+','.join(entries)+';\n'
+            script += f'ideal allMinors=minor(allN,{residual}); cert=cert+allMinors;\n'
+        if localized_elimination:
+            script += ('ideal covered=std(cert); int j; poly g; poly factor;\n'
+                       'for(j=1;j<=size(covered);j++){g=covered[j];if(g==0){continue;}\n'
+                       'factor=gcd(g,('+singular_poly(unit_product)+'));\n'
+                       'while(deg(factor)>0){g=g/factor;factor=gcd(g,('
+                       +singular_poly(unit_product)+'));}\n'
+                       f'if(deg(g)==0){{print("CERTIFIED {len(minors)} LOCALIZED "+string(deg(covered[j])));exit;}}}}\n'
+                       'print("UNCERTIFIED");exit;\n')
+        else:
+            script += ('ideal covered=std(cert);if(size(covered)==1 && covered[1]==1)'
+                       +f'{{print("CERTIFIED {len(minors)}");exit;}}'
+                       +'print("UNCERTIFIED");exit;\n')
         print(json.dumps({'sector': sector, 'unit_pivots': pivots,
                           'bezout_combinations': combinations,
                           'residual_minor_size': residual, 'stage': 'exact_minor_cover'}), flush=True)
@@ -477,14 +514,19 @@ def certificate(data, save_bezout=None):
         results.append({'character': str(field.to_sympy(zeta)), 'dimension': dimension,
                         'unit_pivots': pivots, 'rank_lower_bound': expected[sector],
                         'bezout_combinations': combinations,
-                        'residual_minor_size': residual, 'minor_cover': minors[:count]})
-        print(json.dumps({'sector': sector, 'minor_count': count, 'result': 'PASS'}), flush=True)
+                        'residual_minor_size': residual, 'minor_cover': minors[:count],
+                        'all_residual_minor_count_upper_bound': all_minor_count,
+                        'localized_basis_unit_degree': int(markers[0].split()[3])
+                        if localized_elimination else None})
+        print(json.dumps({'sector': sector, 'selected_minor_count': count,
+                          'all_minor_count_upper_bound': all_minor_count, 'result': 'PASS'}), flush=True)
     upper = 256-sum(expected)
     if save_bezout:
         Path(save_bezout).write_text(json.dumps(recorded_by_sector, indent=2)+'\n')
     return {'field': 'Q(i)', 'parameters': data['parameters'],
             'unit_polynomials': data['unit_polynomials'], 'character_certificates': results,
-            'four_vertex_cyclic_quotient_dimension_upper_bound': upper,
+            'certified_sectors': sorted(selected),
+            'four_vertex_cyclic_quotient_dimension_upper_bound': upper if len(selected) == 4 else None,
             'limits': 'Rank lower bounds only; no AS or component membership inferred from finite calculations.',
             'result': 'PASS'}
 
@@ -493,5 +535,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True)
     parser.add_argument('--save-bezout', help='Write optional exact row-combination replay data outside the repository.')
+    parser.add_argument('--sector', action='append', type=int, choices=range(4),
+                        help='Verify only this character, repeatable; partial runs assert no total quotient bound.')
     args = parser.parse_args()
-    print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout), indent=2))
+    print(json.dumps(certificate(json.loads(Path(args.input).read_text()), args.save_bezout, args.sector), indent=2))
