@@ -1,24 +1,25 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1868,
+  "mathematical_version": 1869,
   "organization_revision": 6,
-  "scope": "有限トーラス窓の全通過成分と、閉極限も有限な全非安定窓のW/B被覆を保持。量子閉極限・三次元接点なしの全三六次元族も、-1型はB、±i型はWへ含めた。後者は非有限境界直線も含み、固定as4全graded像被覆を二つの周期1接点で使う。全係数の周期1同型と97での全接階数を検算。残る三次元接点の枝、その他の非有限閉極限への流入、安定補集合、全indexed分類は未完。既知相異成分数は十七。",
+  "scope": "有限トーラス窓の全通過成分、閉極限も有限な全非安定窓、量子平面三族のW/B被覆を保持。三次元接点を持つ二九次元族と全特異有限境界も、位数2はB、位数4はWへ含めた。これにより量子閉極限を持つ全有限窓は面値-1ならB、原始四乗根ならWに属する。W所属は固定as4全graded像被覆を使用。その他の非有限閉極限への流入、安定補集合、全indexed分類は未完。既知相異成分数は十七。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
   "source_baseline": "research/BASELINE.md v184",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_quantum_planar_fibers.tex:thm:finite-quantum-planar-components"
+      "sections/elliptic_tangent_windows.tex:thm:maximal-tangent-global-components",
+      "sections/finite_quantum_planar_fibers.tex:cor:finite-quantum-full-fiber-components"
     ],
-    "checked": "三具体的周期1点の有限条件、全係数移動、剰余接計算の上下界、既知B/Wの識別、全パラメータ射の既約性を確認。±iは既存の固定as4像被覆への依存を明記。",
-    "limits": "単独自己点検。三次元接点の成分所属、残る非有限閉極限と安定補集合、既存全依存の独立監査は未完。"
+    "checked": "Hesse二点の非零補正、周期1、剰余接計算と次元下界、既約族、全特異補正の平坦持上げを確認。三次元接点の有無による量子有限ファイバー被覆を接合。位数4は固定as4像被覆への依存を明記。",
+    "limits": "単独自己点検。非量子・非有限閉極限と安定補集合、全特殊点の通過成分、既存全依存の独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public six-coordinate Schur reconstruction and full quantum planar classification; finite dimension and unique minimum B component; adopted fixed as4 image cover via existing theorem. No new external coefficient table."
+      "Public Hesse torsion families, ternary Ore pencil, full singular correction smoothing, maximal-tangent completeness and quantum closed-limit alternatives. No new external coefficient table."
     ],
-    "retained_not_reexecuted": "全2736結果と再現資産を保持。旧六母数再帰は既定引数を保って数値母数指定を追加した。旧全母数の正則性・有限性検算の再実行とはしない。",
+    "retained_not_reexecuted": "全2737結果と再現資産を保持。既存全次数Ore証明と全特異平滑化の証明を選択的に点検。旧全母数の計算の再実行とはしない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -63,9 +64,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_finite_quantum_fiber_components.py",
+      "command": "python computations/verify_elliptic_tangent_components.py",
       "result": "PASS",
-      "scope": "Three exact Q/Q(i) reconstructions, exact adjacent ranks and full period-one identities. Unit-denominator modulo97 ranks for all200 Schur equations and256 variations."
+      "scope": "Two exact rational Hesse pencils, nonzero correction classes,480 top equations, all256 cyclic coefficients; modulo97 full tangent and orbit ranks."
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
@@ -73,34 +74,34 @@
       "scope": "Paths, expanded labels, JSON references and bounded entry structure."
     },
     {
-      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/finite-quantum-components-scope.tex; same for research/plan_ja.tex",
+      "command": "latexmk -lualatex -interaction=nonstopmode -halt-on-error build/maximal-tangent-components-scope.tex; same for research/plan_ja.tex",
       "result": "PASS",
-      "scope": "New theorem and its public all-family classification input."
+      "scope": "Changed elliptic and quantum fiber sections plus plan."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "pages": {
-      "scoped_wrapper": 3,
+      "scoped_wrapper": 7,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "新定理と全証明・検算表を含む範囲組版3頁を画像表示して確認。",
+    "visual_review": "新定理・全証明と新系を含む範囲組版4、7頁を画像表示して確認。",
     "limitations": "References outside scoped wrapper unresolved; expanded manuscript labels pass. Whole-manuscript build and all prior calculations not rerun. No independent all-proof audit. Generated assets untracked."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2737,
-    "current_description": "全2736結果と証明・再現資産を保持し一件追加。"
+    "result_count": 2739,
+    "current_description": "全2737結果と証明・再現資産を保持し二件追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target93543de58aaa synchronized in hubb1b72b9bf69f v1.242; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetad409153ba19 synchronized in hub9c376168ee51 v1.243; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
