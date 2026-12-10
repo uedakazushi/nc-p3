@@ -24,6 +24,15 @@ def check():
                          generators=[['x*x', '0', 'x'], ['0', '0', '1']]))
     assert result['result'] == 'CERTIFIED_UNIT_IDEAL'
     assert result['normalized_generators'] == 1
+    for exponent, expected in [(1, 'UNKNOWN'), (2, 'CERTIFIED_TARGET_MEMBERSHIP')]:
+        result = certificate(common | dict(generators=[['x*x', '0', '1']],
+                             complex_target=['x', '0'], target_power=exponent))
+        assert result['result'] == expected
+    result = certificate(common | dict(generators=[['x', '1', '1']],
+                         complex_target=['x', '1'], include_witness=True))
+    assert result['result'] == 'CERTIFIED_TARGET_MEMBERSHIP'
+    assert result['conjugate_identity'] == 'PASS'
+    assert len(result['witness_coefficients']) == len(result['normalized_generator_polynomials']) == 1
     for triple in [['1', '0', 'x'], ['1', '0', '0'], ['0.5', '0', '1']]:
         try:
             certificate(common | dict(generators=[triple]))
@@ -31,7 +40,7 @@ def check():
             pass
         else:
             raise AssertionError('Invalid denominator or inexact coefficient accepted')
-    return 'PASS: mixed norm roots, proper complex ideal, exact lifts and conjugates, allowed cancellations, rejected denominators/floats.'
+    return 'PASS: mixed norm roots, proper ideals, exact lifts and conjugates, target membership/powers, witness export and rejected invalid inputs.'
 
 
 if __name__ == '__main__':
