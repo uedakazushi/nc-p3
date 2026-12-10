@@ -20,7 +20,7 @@
 
 ## 現行課題を小さく始める例
 
-主課題と具体的次手は `GLOBAL-005` / `as4-component-complement` から取得する。全graded像と四辺有限の既知被覆を入力に追加成分を調べる。単重み曲線の全母数の通過成分は `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。T0123=Walshは同節 `thm:simple-weight-surface-in-walsh` で同定済み。有限な片側対称階数10の全AS所属は `finite_quartic_grassmann_windows.tex:cor:finite-rank-ten-as-in-walsh`。有限トーラス窓の全通過成分と、閉極限も有限な全非安定窓の被覆は `finite_torus_slices.tex:thm:finite-torus-all-component-germs` とその系。三次元接点の全族は `elliptic_tangent_windows.tex:thm:maximal-tangent-global-components`、量子閉極限の全有限窓は `finite_quantum_planar_fibers.tex:cor:finite-quantum-full-fiber-components`。非量子・非有限閉極限と安定補集合は課題カードを参照する。
+主課題と具体的次手は `GLOBAL-005` / `as4-component-complement` から取得する。全graded像と四辺有限の既知被覆を入力に追加成分を調べる。単重み曲線の全母数の通過成分は `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。T0123=Walshは同節 `thm:simple-weight-surface-in-walsh` で同定済み。有限な片側対称階数10の全AS所属は `finite_quartic_grassmann_windows.tex:cor:finite-rank-ten-as-in-walsh`。有限トーラス窓の全通過成分と、閉極限も有限な全非安定窓の被覆は `finite_torus_slices.tex:thm:finite-torus-all-component-germs` とその系。三次元接点の全族は `elliptic_tangent_windows.tex:thm:maximal-tangent-global-components`、量子閉極限の全有限窓は `finite_quantum_planar_fibers.tex:cor:finite-quantum-full-fiber-components`。中央二重曲線の非有限境界を含む全流入は `finite_torus_slices.tex:thm:double-middle-full-orbit-fibers`。その他の非量子・非有限閉極限と安定補集合は課題カードを参照する。
 
 非零Gramを持つ非両対称有限辺について、既知表示以外の補完が存在するかを一問にする。まず上のGramの定理と、同じ節の `cor:edge-double-curve-quartic-pencil`、補完表示の定理を読む。仮定が一致することを確認してから、自分が証明する残りの部分を定める。
 
