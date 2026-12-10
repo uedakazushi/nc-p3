@@ -35,6 +35,10 @@ def check():
     norm = common | dict(matrix=[[['x', '1', '1']]])
     record = certificate(norm)['selected_minors'][0]
     assert not record['zero'] and record['nonunit_norm_factors'] == [dict(polynomial='x^2 + 1', exponent=1)]
+    unfactored = certificate(norm | dict(factor_norms=False))['selected_minors'][0]
+    assert unfactored['determinant_parts'] == record['determinant_parts']
+    assert unfactored['nonunit_norm_factors'] is None
+    assert unfactored['factor_product_identities'] == 'NOT_REQUESTED'
     assert not certificate(norm | {'unit_polynomials': ['x^2+1']})['selected_minors'][0]['nonunit_norm_factors']
     content = common | dict(matrix=[[['x', '0', '1'], ['0', '0', '1']],
                                     [['0', '0', '1'], ['x', '0', '1']]],

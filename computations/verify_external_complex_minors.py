@@ -8,6 +8,9 @@ Bareiss division is checked for zero remainder; its temporary pivots need not
 be units. Row/column contents are retained in a separate exact scale, never
 discarded. Norm factorization is checked by multiplication before allowed
 unit factors are removed. No finite sample, AS or full-rank claim is inferred.
+Set factor_norms=false when the complex determinants themselves are needed:
+their exact contents remain present, but norm factors are returned as null
+with NOT_REQUESTED status, never as an empty list asserting a unit norm.
 """
 import argparse
 import json
@@ -93,6 +96,8 @@ def certificate(data):
     assert names and len(names) == len(set(names))
     context = fmpq_mpoly_ctx.get(names, ordering='lex')
     one = context.constant(1)
+    factor_norms = data.get('factor_norms', True)
+    assert isinstance(factor_norms, bool)
 
     def polynomial(text):
         assert isinstance(text, str) and '.' not in text
@@ -154,9 +159,9 @@ def certificate(data):
                 cleared.append((a*quotient, b*quotient))
             matrix.append(cleared)
         a, b, scale = determinant_parts(matrix, context)
-        norm = a*a+b*b
-        factors = []
-        if norm:
+        norm = a*a+b*b if factor_norms else None
+        factors = [] if factor_norms else None
+        if norm and factor_norms:
             for value, power in [(scale, 2), (norm, 1)]:
                 for f, exponent in factor(value):
                     if unit(f):
@@ -169,12 +174,14 @@ def certificate(data):
                         factors.append({'polynomial': str(f), 'exponent': power*int(exponent)})
         record = dict(rows=rows, columns=columns, clearing_denominators=denominators,
                       determinant_parts=[str(a), str(b), str(scale)],
-                      zero=not bool(norm), nonunit_norm_factors=factors,
-                      polynomial_divisions='EXACT', factor_product_identities='PASS')
+                      zero=not bool(a or b), nonunit_norm_factors=factors,
+                      polynomial_divisions='EXACT',
+                      factor_product_identities='PASS' if factor_norms else 'NOT_REQUESTED')
         records.append(record)
     return dict(field='Q(i)', parameters=names, unit_polynomials=data['unit_polynomials'],
                 selected_minors=records,
-                limits='Only the selected minors and norm factorizations are certified; no rank-cover or AS assertion.')
+                norm_factorization_requested=factor_norms,
+                limits='Only selected minors and requested norm factorizations; no rank-cover or AS assertion.')
 
 
 if __name__ == '__main__':
