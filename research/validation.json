@@ -1,26 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1855,
+  "mathematical_version": 1856,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点と35/38終端の還元を保持。三四固定点枝の階数17開と三全AS完成二点は証明済み。P点を通る幾何学的既約な八次基底曲線を明示し、全九完成式と源Pとの基底比較を有理数上で検証した。その被覆のP通過成分はCP内に入り、非空AS開を持つ。一つの境界には基底座標の極があり、Walsh接続を結論しない。CP/C5bal/Walsh同定、Xと共役、全indexed被覆・全点分類・全周期・全交叉は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点を保持。Xと共役は全AS平坦分解極限を介してWalshの滑らかな一意成分点に入る。位数四二平面終端を完了し、終端還元は36/38。残る二終端はCP/C5balの成分同定。三四固定点枝の階数17開・全AS完成二点とP通過既約八次基底曲線は証明済みだが、Walshへの接続は未決。全indexed被覆・各成分全点分類・全周期・全交叉は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v176",
+  "source_baseline": "research/BASELINE.md v177",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:prop:four-fixed-p-base-curve"
+      "sections/terminal_image_reductions.tex:prop:fourth-two-planes-x-walsh-attraction"
     ],
-    "checked": "幾何学的既約曲線H、全九完成式、一般階数17、既知P点との全係数比較と一意なCPへの包含。境界の基底極をAS特殊化と区別。",
-    "limits": "単独自己点検。曲線上の全点AS、被覆全体の既約性、Walshとの接続、全大域被覆は未決。17成分・35/38終端を維持。"
+    "checked": "全AS分解極限、半単純Bell重複型、安定群での反転排除、既知成分下界と接上界による一意性、開性によるXへの移送。",
+    "limits": "単独自己点検。Xと共役の相互同型、CP/C5bal/Walsh同定、全大域被覆は未決。17成分・36/38終端。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Universal four-fixed frame and rank17 completion model",
-      "Explicit rational H-curve and exact polynomial divisibility",
-      "Existing external P anchor and the all-degree AS open in CP"
+      "Fixed external residual X source and all-degree AS proof",
+      "Split invertible-window PBW theorem and repeated Bell classification",
+      "Good97 full tangent and orbit ranks"
     ],
-    "retained_not_reexecuted": "全2718結果を保持。既約P基底曲線の一結果を追加。",
+    "retained_not_reexecuted": "全2719結果を保持。Xと共役のWalsh所属を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,9 +65,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_four_fixed_p_curve.py --input EXTERNAL_P_ORIENTATION",
+      "command": "python computations/verify_external_split_attraction.py --input EXTERNAL_X_TOP",
       "result": "PASS",
-      "scope": "Exact Q polynomial identities, irreducibility, smooth rational point, rank17 witness, complete external anchor comparison and base-pole derivative."
+      "scope": "Exact Q(i,sqrt2) split hypotheses and spectrum, good97 tangent upper76/orbit lower60; source all-degree AS external."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -76,28 +76,35 @@
     }
   ],
   "tex": {
-    "result": "PASS_WITHIN_SCOPED_BUILD",
+    "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper93 pages; new curve proposition pages89–90 visually checked. Plan5 pages. Both builds exit0 with zero overfull/underfull boxes. External-wrapper references remain unresolved as stated below.",
+    "scope": "Scoped terminal/Ore/half-period wrapper and plan; new X attraction proposition pages.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
     ],
-    "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked."
+    "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
+    "pages": {
+      "scoped_wrapper": 94,
+      "plan": 5
+    },
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "visual_review": "新命題の24–25頁をPNGで表示確認。外部節参照の未解決表示は範囲組版に固有で、全TeXラベル構造検査はPASS。"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2719,
-    "current_description": "全2718結果と再現資産を保持。既約P基底曲線を追加、終端数35/38を維持。"
+    "result_count": 2720,
+    "current_description": "全2719結果と再現資産を保持。Xと共役のWalsh所属で終端数36/38。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetdc83295ea886 synchronized in hub4e2b300a2d9e v1.225; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target76329904f44e synchronized in huba17210d36699 v1.227; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
