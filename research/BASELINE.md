@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-10 / v206
+# 依存・一次文献・証明位置 — 2026-12-10 / v207
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1185,7 +1185,7 @@ FDC全許容域のindexed滑らかさは未証明。通常CYの全域滑らか�
 
 ## FDC特異性の全域判定と有理係数の計算経路
 
-新しい外部分類入力はない。`lem:four-cycle-rational-blocks` はQ上の三直和1,{i,-i},-1を用い、任意の幾何点で120行ブロックの階数を二複素指標の階数の和と同定する。`prop:fdc-full-domain-rank-drop-gate` は全FDC域の既約性、全W所属、既知点の四余核、固定通常源の射影次元19を使う。一般点で四余核の和20が下界と一致するため、全域の成分別下界9/3/5/3が得られる。三行列の61/114/61小行列式イデアルの零点の和がindexed特異集合、第一イデアルの零点が通常CY特異集合となる。特異集合と特異スキーム、特異点と追加AS成分を区別する。第一イデアルは下記で全域単位と証明した。中央・第三の全域単位認証は未完。
+新しい外部分類入力はない。`lem:four-cycle-rational-blocks` はQ上の三直和1,{i,-i},-1を用い、任意の幾何点で120行ブロックの階数を二複素指標の階数の和と同定する。`prop:fdc-full-domain-rank-drop-gate` は全FDC域の既約性、全W所属、既知点の四余核、固定通常源の射影次元19を使う。一般点で四余核の和20が下界と一致するため、全域の成分別下界9/3/5/3が得られる。三行列の61/114/61小行列式イデアルの零点の和がindexed特異集合、第一イデアルの零点が通常CY特異集合となる。特異集合と特異スキーム、特異点と追加AS成分を区別する。第一イデアルは下記で全域単位と証明した。中央・第三も下記の全域証明で認証済みである。
 
 公開検証器に `rational_character_blocks=true` と `expected_ranks=[61,114,61]` を指定する。指標番号0,1,2は1,{i,-i},-1で、行列は70×96、120×192、66×96。全点のQ(i)係数演算をQ演算に移せる。入力は前節と同じR/Fを使い、必要なら零始まり列5から列4の倍数を引いて、bd-db成分を零にする。倍率はその二列のbd-db成分の比であり、分母はFRE4の許容単元。これは行列式1の関係基底変更で、固定Pによるdet(PR)=-2を保つ。列5の分子・分母の単項式数合計は2896から1040へ減る。全六列を規格化する操作や分解交換子のDarboux生成元変更は、今回の係数表示では式を増大させるため既定経路にしない。
 
@@ -1205,7 +1205,7 @@ FDC全許容域のindexed滑らかさは未証明。通常CYの全域滑らか�
 
 この全直線の削除点は0,-1125/64,-69/64。少ない射影に残る二次因子(64xi+25)(832xi-75)は特異反例ではない。二根xi=-25/64,75/832を代入すると、元の(p,m,z,v)は(2,1,-5/12,25/256)、(2,1,-5/52,-225/3328)。全四指標の厳密階数61/57/61/57と、別経路の200余法方程式による接指標20/18/20/18を確認した。未認証の選択小行列の零点と真の階数低下を混同しない。
 
-全FDC基礎の中央・第三イデアルが単位かどうかは未解決。第一は下記の全域定理で単位と確定した。`cor:fdc-entire-singular-pencil-base` は、全AS点が特異となる基礎の閉条件と、その外の各直線の特異点数上界236を与える。旧四母数の巨大分数Gaussianを再実行せず、低次数ペンシルのSmith/Kronecker形や一変数Bezout条件へ進む。一般基礎で認証できても、追加分母の零点を落とさず別途扱う。
+全FDC基礎の三イデアルは下記の全域証明で単位と認証済みである。`cor:fdc-entire-singular-pencil-base` は、全AS点が特異となる基礎の閉条件と、その外の各直線の特異点数上界236を与える。旧四母数の巨大分数Gaussianを再実行せず、低次数ペンシルのSmith/Kronecker形や一変数Bezout条件へ進む。一般基礎で認証できても、追加分母の零点を落とさず別途扱う。
 
 ## FDC縮約ペンシルと全基礎の有限判定
 
@@ -1243,7 +1243,7 @@ Delta=16p^2-16m^2*eta^2+eta^2-1の零点層は、g=p-m*etaを用いて全域でp
 
 ### 第三ブロックの全点認証と四グラフ被覆
 
-`thm:fdc-all-third-block-maximal` が全FDCで第三階数61・c_-1=5を認証する。第一の全域認証と合わせ、indexed非滑らか軌跡は中央J2だけである。全ASファイバーの判定は65行一条件、全特異ファイバー外の非滑らか点数は高々16となる。中央の全点階数114と全target被覆は未証明。
+`thm:fdc-all-third-block-maximal` が全FDCで第三階数61・c_-1=5を認証する。第一の全域認証と合わせ、indexed非滑らか軌跡は中央J2だけである。全ASファイバーの判定は65行一条件、全特異ファイバー外の非滑らか点数は高々16となる。中央の全点階数114はcor:fdc-all-indexed-smoothで認証済みである。全target被覆は別に未証明。
 
 第三の55 pivot後の11x38行列Bでは、B[4,37]-B[8,37]=1が全域恒等式である。この出力をinput_reduced_blocksのsector2へ渡し、expected_ranks=[0,0,6]、general_elimination_from_start=true、pencil_preserving_variable=xi、fractional_residue=true、native_rational_input=true、unit_elimination_only=true、bezout_certificate={"2":[[37,0,[[4,"1"],[8,"-1"]]]]}とする。他の許容単元・体・局所化算術設定は保持する。`--sector 2 --flint --save-pencil THIRD5.json --save-bezout ROW.json` で全行結合を恒等検査し、さらに一pivot、11x37・必要階数5・分子次数2・分母次数0を得る。元の合計56 pivotと供給行列だけの追加pivotを区別する。
 
@@ -1329,7 +1329,11 @@ T=+1の固定二次小行列式（行組;列組、全て0始まり）：([0, 1];
 
 row_ideal_inputにpencil_variable=xiを加え、prepare_external_monic_graph.py --input ROW.json --output GRAPH.jsonへ渡す。10個のxi一次生成元の最高係数を三基礎変数へ移すと、9個の正規化生成元が基礎単元積Uの一次冪を含む。include_witness=trueで輸出した係数・元入力との単元倍から、全基礎でF=xi+aを行因子の結合として作る。aの実虚分子・共通分母は合計22項、分母はp*eta*(p-m)*(p+1/4)である。全20式についてu_I=q_I*F+r_Iを交差積で検算し、全分母が基礎単元であることを確認する。元のxi,P_plus,P_minusの3単元をxi=-aへ同時に引き戻す。各引戻しを元多項式との差がFの倍となる恒等式でも検証し、積から許容共通因子と分母を除いたHを得る。Hは実虚分子の合計681項である。
 
-GRAPH.jsonのtarget_inputはparameters=[p,m,eta]、元の10基礎単元、20剰余式、complex_target=[H_real,H_imaginary]を持つ。この入力は現在の標的所属検証の入力に厳密一致する。verify_external_complex_ideal.py --input TARGET.jsonで、U_base^n*H^mの所属を検証する。max_powerはn、target_powerはm（既定1）を指定する。成功はCERTIFIED_TARGET_MEMBERSHIPであり、基礎全体の単位イデアルとは区別する。基礎単元だけでのU^1所属はUNKNOWNだったが、これは非空・反例の証明ではない。S(-a)による局所化を保つlem:four-cycle-monic-graph-coverにより、標的所属が得られれば元のAS開上の行イデアルは単位になる。Hの所属自体は未完である。
+GRAPH.jsonのtarget_inputはparameters=[p,m,eta]、元の10基礎単元、20剰余式、complex_target=[H_real,H_imaginary]を持つ。これをprepare_external_localized_ideal.py --input TARGET.json --output REDUCED.jsonへ渡す。gを(g-q*h)/uへ替えてhを保持する初等操作は、uが許容単元である限り局所化イデアルを変えない。Gaussian定数の規格化、零と重複の除去も行い、全57回の恒等式と単元をQ多項式対で検証して12生成元を得た。REDUCED.jsonのoutputをverify_external_complex_ideal_chain.py --input INPUT.jsonへ渡す。出力はinput_generators=normalized_generators=12、basis_generators=20、verified_divisions=14、target_factors=4、unit_product_power=target_power=1、CERTIFIED_TARGET_MEMBERSHIPである。独立な基底所属・除法列・標的因子積・係数共役は全てPASSである。
+
+chain検証器はliftstdで補助生成元を元の12式の結合として求め、その全20恒等式をQ上のFLINT実虚対で掛け戻す。標的の定数を含む四因子も積を検算する。1から始め、元の10単元と標的四因子を順に掛け、Singularと同じ逆変数順序のdegrevlexによる明示的な多項式除法を行う。各剰余恒等式とその共役を独立に掛け戻し、最後の剰余が零であることからU*H所属を得る。基底の完全性・因子分解の完全性・有限体の推定に依存しない。単元積の冪と標的の冪はmax_power/target_power（既定1）で指定できる。基礎全体の単位性ではなく、元のグラフAS開を保ったlem:four-cycle-monic-graph-coverにより行イデアルが単位になる。列単位性とPlucker恒等式から両残余階数3、中央階数114を得る。既認証のDelta=0、T=±1と合わせ、cor:fdc-all-indexed-smoothが全域で成立する。
+
+大きなUHの一括lift、同じ展開標的を用いた除法、S対の無差別追加は完了証明書を得ず停止した。基底だけの計算は短時間で完了し、重い段階は巨大な標的表示だった。再開は上の因子別chainを使い、停止した一括表示を再起動しない。基礎単元だけの旧UNKNOWNは非空の証明ではない。chainの小例検査では直接検証器と単元・標的の必要冪、複素係数、真のイデアル、因子積、許容外分母の拒否が一致する。局所化縮約の検査では非単元零点を保持し、許容単元の除去だけで結論が変わる例を確認した。
 
 複素イデアル検証器はSingularから輸出した係数を、補助変数ciを持つQのFLINT多項式へ直接読込み、ci^2=-1で実虚対へ戻す。全恒等式と共役の独立掛け戻しを保持し、巨大な中間Sympy式を作らない。従来の正閉枝31式と列因子11式の出力が旧経路と一致することも確認した。target_powerとUNKNOWNの区別、複素標的の虚部、include_witnessの正確な正規化情報を検査した。新しいPlucker検査は非単元の基準pivotを持つ外積行列を全点で扱い、非単元の列因子分母を拒否する。モニック検査は基礎では残るが元のxi開条件で排除される二点、空グラフ、未認証の一次係数イデアルを区別する。
 

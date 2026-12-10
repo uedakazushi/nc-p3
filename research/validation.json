@@ -1,19 +1,20 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1906,
+  "mathematical_version": 1907,
   "organization_revision": 6,
-  "scope": "十七既知成分・固定as4全38終端像被覆、FDC第一・第三全域、中央の全基礎54複素pivotと両閉層T=±1の全点滑らかさを保持。残るf=T^2-1可逆開ではPlucker恒等式から20行因子と11列因子へ分離し、列イデアルの単位性を正確に認証した。10個の行一次係数の単位恒等式からモニックなF=xi+aを作り、全20行因子を三変数の剰余へ移した。元のxi依存AS開をグラフへ引き戻し、その分子Hの根基所属が全域滑らかさの十分条件となる。全除算・積・モニック結合・剰余・開条件恒等式を公開検証器で再生済み。Hの所属認証は未完。固定57式・追加8式の不足は二つの正確なQ(i)点で確認し、行列の特異点と区別した。全FDC indexed滑らかさ・全target被覆・完全分類は未完。",
+  "scope": "十七既知AS成分と固定as4全38終端のindexed像被覆を保持。全FDCの許容AS域と四位置飽和像で、四指標余核9/3/5/3、c4=20、アフィン接次元76、indexed滑らかさと唯一のWalsh通過成分を認証した。残る開層はPlucker行列式分離、モニックグラフ、57回の局所化初等操作を経て12剰余へ縮約し、20補助生成元の所属と14段の因子別除法からU*Hの所属を有理多項式対・係数共役で検証。Delta=0とT=±1の既認証閉層と合わせ全域を覆う。固定57/65小行列式の不足の反例は保持する。全targetの成分被覆、全成分の周期1接点、既知成分全AS点の同型・最小周期・交叉、完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v206",
+  "source_baseline": "research/BASELINE.md v207",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
       "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks",
-      "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test"
+      "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test",
+      "sections/terminal_image_reductions.tex:cor:fdc-all-indexed-smooth"
     ],
-    "checked": "Plucker交差恒等式を整域で約した後に全点へ特殊化できること、因子の零点を除かないこと、有限gridの十分条件と全行列階数の必要条件を区別して点検した。基礎一般点でのみ共役階数一致を使って全4次小行列式の消滅を導く。20行・11列因子の全積と許容分母、列単位証明、10一次係数の単位証明、モニック結合と全20除法、3AS開条件のグラフ制限を検算。公開再生出力が完了証明と実行中標的入力に厳密一致することを確認した。三変数標的所属は未認証。",
-    "limits": "単独自己点検。FDC中央全点階数114・全indexed滑らかさ・全target被覆・完全分類・独立監査・新規性は未完。"
+    "checked": "局所化初等操作のイデアル等号、Plucker分離とモニックグラフの接続、全57操作、全20補助生成元所属、四標的因子積、全14除法と共役をQ多項式対で検証。U*H所属を元のAS開条件へ戻し、両閉層・Delta=0・第一第三全域と合わせて全indexed接76と唯一Walsh成分を自己点検。基底完全性を所属証明の仮定にしない。",
+    "limits": "単独自己点検。全target被覆・完全分類・独立監査・新規性は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
@@ -65,6 +66,16 @@
   },
   "current_checks": [
     {
+      "command": "prepare_external_localized_ideal.py and checks",
+      "result": "PASS",
+      "scope": "57 exact elementary operations;12 generators; full public/private output equality; nonunit zeros retained."
+    },
+    {
+      "command": "verify_external_complex_ideal_chain.py and checks",
+      "result": "CERTIFIED_TARGET_MEMBERSHIP",
+      "scope": "12 generators,20 exact basis memberships,4 target factors,14 exact divisions,U^1 H^1 membership and conjugates. Direct/chain agreement on six small ideals including proper ideals and necessary powers."
+    },
+    {
       "command": "prepare_external_plucker_ideals.py and column_ideal_input certificate",
       "result": "PASS_FACTORIZATION_AND_COLUMNS",
       "scope": "20 row and11 column factors; all unit multipliers, exact divisions and regular denominators;7 normalized column generators,U^1 lift and conjugate, independent FLINT replay."
@@ -72,7 +83,7 @@
     {
       "command": "prepare_external_monic_graph.py",
       "result": "PASS_REDUCTION_ONLY",
-      "scope": "10 linear leading coefficients,9 normalized generators,U^1 certificate and exported weights; all20 monic divisions and3 graph-open identities. Public target_input equals the running three-variable input exactly. Final target membership remains pending."
+      "scope": "10 linear coefficients, exact monic combination,20 divisions and3 graph-open identities; final target membership is certified by the separate chain."
     },
     {
       "command": "prepare_external_plucker_ideals_checks.py, prepare_external_monic_graph_checks.py, verify_external_complex_ideal_checks.py",
@@ -188,11 +199,11 @@
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 19,
+    "scope_pages": 20,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Plucker and monic graph lemmas on page3, FDC application on page18, both exact counterpoints on page19 and current plan page1 visually reviewed. Zero overfull/underfull boxes.",
+    "visual_review": "Full FDC corollary and proof on scope pages18-19 and current plan page1 visually reviewed. Zero overfull/underfull boxes. The five external references are intentionally outside this scoped build; project label validation passes.",
     "external_references_unresolved_in_scope": [
       "cor:finite-component-dimension-bound",
       "thm:cy-cross-source-unique-components",
@@ -205,14 +216,14 @@
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
     "result_count": 2785,
-    "current_description": "全2785結果と外部認識ノートを保持。個別chart探索を行列式分離と正確なモニックグラフへ縮約し、元のAS開を保持する再現資産を追加。 外部認識ノートv4・認識モジュールv5をcommit1eb8f61a0ffeb99da0ed6590d9cf7b16dfaabf15から通常fast-forwardで保持。FDC証明の未監査依存には追加していない。"
+    "current_description": "全2785結果と外部認識ノートv4・モジュールv5を保持。FDC全域認証と小さな所属証明へ再現先を更新。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetb6f41219f706 and hubf57e89c66cd0 v1.284 synchronized with full readback equality; current synchronization follows target save.",
+    "shared_hub": "Previous targetd11d54e9ae92 and hubdb73de7a70ac v1.286 synchronized with full readback equality; current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
