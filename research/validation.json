@@ -1,27 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1852,
+  "mathematical_version": 1853,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点を保持し、終端像還元は35/38。三重符号二終端の全像はM∪C65∪B。二対二符号の最後のOC1反射型も全AS閉包がCminusへ入り、同終端全体をCminus・Walsh・CY/負型の像閉包へ還元した。残る三終端の障害はCYのCP同定、スカラー負型のC5bal同定、位数四のXと共役。全indexed大域成分被覆・全点分類・全周期・全交叉は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点と35/38終端の還元を保持。残るCP/C5balとWalshの比較に、四固定点枠の全完成を18変数の線型核と二次Veronese逆像へ縮約した。固定(D,h)の全ファイバーはP接点で被約4点、釣り合い型とWalshで被約2点。Pの追加一対のAS性・成分所属は未確認。残る三終端はCYのCP、負型C5bal、位数四Xと共役。全indexed被覆・全点分類・全周期・全交叉は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v173",
+  "source_baseline": "research/BASELINE.md v174",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:signed-oc1-reflection-negative-image",
-      "sections/terminal_image_reductions.tex:thm:balanced-signed-full-image"
+      "sections/terminal_image_reductions.tex:prop:four-fixed-veronese-completion",
+      "sections/terminal_image_reductions.tex:cor:four-fixed-three-completion-fibers"
     ],
-    "checked": "OC1反射の全正規化と源既約性、(0,1)の全480核と全256Klein比較・2211色階数、正の負成分所属と良97接上界65、全AS閉包への延長。奇関係次元0/6の増大矛盾と2/4の全分岐により二対二符号終端を還元。",
-    "limits": "単独自己点検。固定全次数ASと全分岐は採用入力。L=0のAS性は未推定。CP/C5bal/Xの同定と全indexed被覆・全点分類は未完。"
+    "checked": "全48枠の24→6差写像と18核、detD開でのスキーム論的Schur消去、中心化後の二次Veronese逆像。三固定ファイバーの正確なGroebner商次元と全相異なる解、被約性・対合・不分岐性。",
+    "limits": "単独自己点検。追加P完成のAS性や成分所属は未確認。完成数で成分を分離せず、35/38終端と17成分の計数を維持。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pinned DIRECT341 complete Ore theorem",
-      "Full sparse Klein-bisymmetric color2211 irreducibility theorem",
-      "Previous two-odd and four-odd complete source reductions"
+      "Universal48-coordinate four-fixed frame",
+      "Existing P and balanced orientation inputs over exact number fields",
+      "Public four-fixed Walsh anchor"
     ],
-    "retained_not_reexecuted": "全2712結果を保持。OC1全反射像と二対二全終端の二結果を追加。",
+    "retained_not_reexecuted": "全2714結果を保持。全完成模型と三全ファイバーの二結果を追加。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -66,14 +66,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_external_opposite_symmetry.py --input EXTERNAL_OC1_REFLECTION.json",
+      "command": "python computations/verify_external_four_fixed_completion.py --walsh --expected-degree 2; external P --expected-degree 4; external balanced --expected-degree 2",
       "result": "PASS",
-      "scope": "Exact full480 top, all256 cyclic and opposite identities, slots[I,P,I,P], finalD=(1,-1,1,-1), color2211 after nontrivial Klein cocycle."
-    },
-    {
-      "command": "python computations/verify_external_finite_window.py --input EXTERNAL_OC1_REFLECTION_97.json --ranks-only",
-      "result": "PASS",
-      "scope": "Good97 Schur191,tangent upper65,adjacent6,6,opposite lower14,orbit59. Positive membership and affine65 lower bound used separately."
+      "scope": "Exact full fibers and reducedness over number fields; no AS inference."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -85,7 +80,7 @@
     "result": "PASS_WITHIN_SCOPED_BUILD",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper88 pages and plan5 pages; changed proof pages59–60 visually checked. Both builds exited0, zero overfull/underfull boxes. External-wrapper references remain unresolved as stated below.",
+    "scope": "Scoped terminal/Ore/half-period wrapper90 pages; changed proof pages85–87 visually checked. Plan5 pages. Both builds exit0 with zero overfull/underfull boxes. External-wrapper references remain unresolved as stated below.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -95,15 +90,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2714,
-    "current_description": "全2712結果を保持。OC1反射全域と二対二終端の被覆を追加、現行終端数35/38。"
+    "result_count": 2716,
+    "current_description": "全2714結果と証明資産を保持。全完成模型と三ファイバーを追加、終端数35/38は変更しない。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target456f641b2b41 synchronized in hubefd8c4f54d12 v1.221; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target4bcfcbcb154cc synchronized in hub64afaeaeb3d73 v1.222; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
