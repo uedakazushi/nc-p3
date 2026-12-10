@@ -2850,6 +2850,89 @@ SI4の二交換式は、$u=v$ とした後は二次階数条件を課す前に�
 先に証明した正の所属と既知の成分次元を用いている。
 \end{proof}
 
+\begin{theorem}[可逆な割線・接線源の全AS像はWalshに属する]
+\label{thm:signed-invertible-pencils-walsh}
+固定as4の $Z_{\pm,\mathrm{inv}}$、すなわち中山 $(1,1,-1,-1)$、二奇関係、
+可逆な隣接行列を持つ割線RP2源の関係閉包内の全標準AS点のindexed像は
+Walsh成分 $\mathcal W$ に含まれる。可逆接線の全AS域も含む。
+これらの点の最小周期は1である。RP2の点 $(k,A,c)=(1,5/2,6)$ は
+全階数六軌跡で滑らかなアフィン76次元点であり、通過する成分は $\mathcal W$ 一つである。
+源全体の通常同型分類をindexed同型分類へ移す主張ではない。
+\end{theorem}
+\begin{proof}[共鳴点の肯定的な所属]
+固定入力はBASELINE記載の
+\path{MODULI_SIGNED_INVERTIBLE_PENCILS.tex}、
+\path{SEMISIMPLE_DIRECT345_MIXED_RANK_TWO_PENCILS.tex}、
+\path{SEMISIMPLE_DIRECT345_SECANT_SURFACE.tex}である。
+これらから源の既約性、基準点の全次数Koszul左右AS性、全可逆接線AS点の源閉包への包含を採用する。
+外部の全係数検算器を独立に再実行したとはしない。
+
+基準点の六関係を原典のRP2式から取り、480本の関係挿入方程式で最高直線を回収する。
+最初の非零係数を1とし、位置1,3だけ二文字 $0,1$ を交換する。
+その全テンソルは命題\ref{prop:half-period-pencils}の位数4枠に入り、
+二切断の対称・交代部分の階数は各々 $(4,2)$ となる。
+二つの交代鉛筆は $00,11$ の二単根を持つ。
+二つの対称対角ブロックを $S,T$ とすると、正確な有理数不変量は
+\[
+ \alpha\beta=-\frac4{25},\qquad \delta(S)=\frac45,\qquad
+ \delta(T)=h_{00}h_{11}-j_{00}j_{11}=0,\qquad
+ \det S=\det S^\Gamma=-\frac{208}{625}.
+\]
+全交叉重みは非零であり、両Schur等式が成り立つ。
+従って基準点は倍率差が零の共鳴境界にある。
+定理\ref{thm:half-period-two-quadrics}の $t\ne0$ という開条件を省略して適用してはいない。
+
+命題\ref{prop:half-period-resonant-closure}の対合 $F$ はグラフ上で固有次元 $(2,2)$ を持つ。
+相対不変Lagrangeグラフの接空間は四次元で、
+対称行列の十係数を辞書式に並べて求めた核基底に関する $d\delta(T)$ の値は
+\[
+                         (-30/13,\ 0,\ -15/13,\ 24/13).
+\]
+特に非零であり、同命題から基準点のWalsh所属が従う。
+この包含は二倍率上の滑らかな相対三次元族によって与えられる。
+第一規格化条件の微分はこの共鳴点で零となるため、第二条件を使うことが本質的である。
+
+\path{computations/verify_external_resonant_half_period.py}は、係数表を保持せず六関係を入力とし、
+最高直線・全256巡回式・四位置置換・両Schur式・固有次元・相対微分を有理数上で確認する。
+行列式を保つ二つの独立母数について、対合と反シンプレクティック性も
+二変数有理関数として恒等的に検算する。有限jetから全次数変形を推定していない。
+\end{proof}
+\begin{proof}[一意成分と全AS閉包への延長]
+同じ検証器は正確に回収した最高を97へ還元し、反対切断階数16、
+アフィン接次元上界76、四位置軌道階数61を確認する。
+点台の四射影層は全て有限であり、非定数層のGroebner次数列は
+$(16,15,17),(1,1),(1)$ である。
+AS窓の点対応の同型性により全四辺が有限となる。
+命題\ref{prop:finite-window-smooth-seventy-five}から、
+基準点の周囲局所環は76次元正則で、通過成分は既に包含を示したWalshだけである。
+
+既約な通常源から最高直線への射は、四次交叉が一次元である開部分上で正則である。
+全標準AS点はその部分に入る。源の像閉包は既約で基準点を含むため、
+一意性により全体がWalshに含まれる。
+これは一般割線だけでなく、源閉包内の全AS特殊値、安定群増大点、
+原典で全係数の包含を証明された可逆接線も含む。
+各像は通常表示を持つので最小周期は1である。
+ここから全Walsh点のAS条件や全graded忘却ファイバーの分類は結論しない。
+\end{proof}
+
+\begin{corollary}[二対二符号型の有限群源の二成分被覆]
+\label{cor:balanced-signed-finite-image-cover}
+中山が $(1,1,-1,-1)$ で射影graded自己同型群が有限な通常AS対象の
+indexed像、およびこれら四通常源閉包内の全標準AS点の像は
+$\mathcal C_-\cup\mathcal W$ に含まれる。
+SS1、DS1、SI4の全AS閉包は $\mathcal C_-$、RP2の全AS閉包は $\mathcal W$ に入る。
+特に第二対角割線DS2の全域と交代語零の有限群軌道もWalshに含まれる。
+\end{corollary}
+\begin{proof}
+固定入力 \path{MODULI_SIGNED_TWO_ODD.tex} の全被覆と
+\path{MODULI_SIGNED_FOUR_ODD.tex} の系\path{cor:moduli-signed-balanced-complete}を用いる。
+そこで四源の尽性、DS2全係数と交代語零の有限軌道のRP2閉包への包含が証明されている。
+これらを定理\ref{thm:signed-three-sources-negative-component}と
+定理\ref{thm:signed-invertible-pencils-walsh}に適用する。
+有限群源の境界に正次元群の点が生じることは許しているが、任意の正次元群対象が
+四源に含まれるとは主張しない。源の四成分がtargetの四成分を与えるという数え方も用いない。
+\end{proof}
+
 \subsection{CY型の交換子三本以上と二つの源閉包の全AS像}
 以下では四つの生成空間を通常表示によって同一視し、
 $S=\operatorname{Sym}^2V$, $K=\bigwedge^2V$、

@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v165
+# 依存・一次文献・証明位置 — 2026-12-09 / v166
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1333,9 +1333,9 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 | SCALAR_MINUS_FOUR_COMMUTATORS | 2c09fa878dc90c69611c46b9c69d980d04a1603f | 全文。混合15次元と階数下界を照合。本稿では構造証明と全有理線型計算を再構成し、全m=0領域の成分包含へ用いる |
 | SCALAR_MINUS_TERMINAL_COVER | ff0553a0437dd5f8f6c67f63b2c0ff9a1fa334ba | 全文。c,mの全残余区分。現在c>=2とc=1,m=4,5の全像を処理済み |
 | MODULI_SIGNED_FOUR_ODD | b6573fb1b0a3525129be0cc8061b24c4a92938ca | 全文。SI4既約性、PBW基準点、全有限群四奇関係とその全AS境界のSI4閉包への包含を採用 |
-| MODULI_SIGNED_TWO_ODD | e75bab14705aeb5d53a5a7c7b03d0eec65583a | 全文。SS1の全E≠0、DS1の全t≠0のAS性、両TD1の全係数閉包、RP2を含む有限群二奇関係の三源全被覆を採用 |
-| MODULI_SIGNED_INVERTIBLE_PENCILS | 5326101d78bd69946b9b1a71edf539f33f204cdb | 全文。次のRP2源の既約性と全接線AS閉包。indexed所属は未決 |
-| SEMISIMPLE_DIRECT345_MIXED_RANK_TWO_PENCILS | 99f86f9d293ce513b9800e4f8bf6314198a0d6fe | 全文。RP2行列規約と六関係、全係数域。次の再構成入力 |
+| MODULI_SIGNED_TWO_ODD | e75bab14705aeb5d53a5a7c7c7b03d0eec65583a | 全文。SS1の全E≠0、DS1の全t≠0のAS性、両TD1の全係数閉包、RP2を含む有限群二奇関係の三源全被覆を採用 |
+| MODULI_SIGNED_INVERTIBLE_PENCILS | 5326101d78bd69946b9b1a71edf539f33f204cdb | 全文再読。RP2源の既約性と全接線AS閉包を採用。indexed全AS像は新定理でWalsh |
+| SEMISIMPLE_DIRECT345_MIXED_RANK_TWO_PENCILS | 99f86f9d293ce513b9800e4f8bf6314198a0d6fe | 全文再読。RP2行列規約と六関係、全係数域を再構成に使用 |
 | SEMISIMPLE_DIRECT345_SECANT_SURFACE | c2f8833fcb08a9620264f02e1b24abef14d8cb7d | 全文。RP2全AS域と群、全閉点Koszul証明を読取・採用。外部検算器の独立全再実行ではない |
 
 反転偶部分についてはverify_scalar_minus_reversal.pyだけで70=55+15、体積への全16作用素の像と核、二つの反対交換を再現できる。非スカラー混合写像の階数3下界は本文の全ベクトル証明であり、有限標本の帰納ではない。全m=0（特にc≥4）のB所属は、既存の全両対称AS閉包定理を使う。
@@ -1344,7 +1344,9 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 
 三基準点の元の六関係を480交叉方程式へ入れると最高核は一次元で、四つの隣接切断が有理数上で全て6となる。全二切断Schur行列と全四位置軌道をverify_external_finite_window.py --ranks-only --input PATHへ渡すと、97で階数191と60/61/61を得る。源の全AS性、先に得たC-所属と既知次元65を合わせて初めて周囲の滑らかさ・一意性が従う。独立監査・全成分交叉・全gradedファイバーは未実施。
 
-次のRP2基準点(k,A,c)=(1,5/2,6)も、上記固定RP2から六関係を再構成して全480交叉を確認した。全隣接6、反対16、97でSchur180・軌道61である。接次元上界76から所属や局所次元を推定しない。一般族の周期根、c=0の特殊AS点、DS2境界が具体的な次の入力である。私有JSONや基底係数の作業生成物は本repoに残さず、固定出典・回収手順・汎用検証器を保存する。
+RP2基準点(k,A,c)=(1,5/2,6)の六関係を固定RP2式から16語順に組み、外部JSONのrelationsへ渡す。verify_external_resonant_half_period.py --input PATHは全480交叉の最高核一次元、全256巡回、隣接6、反対16、97でSchur180・軌道61、全四射影層の有限点台を検証する。奇位置の(01)置換だけで位数4枠へ移り、s=deltaS=4/5,q=alpha beta=-4/25,deltaT=Delta=0,detS=detSgamma=-208/625を得る。F不変Lagrangeグラフの相対接空間は4次元、d(deltaT)は(-30/13,0,-15/13,24/13)。任意のh0,h1,h2,j0,j1,j2,q,sで行列式をqに保った普遍反シンプレクティック対合と、基準点から二倍率を独立に動かす恒等式を正確な有理関数体で確認する。deltaS側の微分消滅に依存せず、deltaT=tの相対滑らかさで共鳴点を五次元半周期族の閉包へ含めた。有限窓下界により唯一成分Walshとなり、既約源の全AS境界へ延長する。旧正負二周期探索・c=0,k=-1/2の局所精密化は不要になった。私有係数表・最高JSONは保存せず、固定出典と汎用検証器だけを保持する。
+
+MODULI_SIGNED_TWO_ODD/FOUR_ODDも全文再読。RP2へのDS2全係数・交代語零の唯一有限軌道の包含、有限群全体がSI4/SS1/DS1/RP2の四源に尽きることを採用した。全外部計算器の独立再実行とはしない。新系でこの全通常像と四源の全AS境界はC-とWalshに入る。任意の正次元群対象への被覆を含意しない。MODULI_TRIPLE_SIGNED_FINITEも次の残余入力として全文再読したが、今回そこから新たな包含は主張していない。
 
 続く三重符号終端の入口も固定refで確認済み：MODULI_TRIPLE_SIGNED_FINITE（91ae04c24abfa25d49c12e1583dbf53b55e631c0、全文）、SEMISIMPLE_DIRECT337_NEGATIVE_HYPERPLANE_COMPLETE（099ee2c7babb2f89787f903700bb7ffcc6c600ad、全文）、SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE（17674d607642219cd4d855ee8177c776f52bc7d2、全文）。これらの全源をindexed成分へ接続したとはしない。GitHubのcontentsディレクトリ一覧が先頭1000件で止まるため、そこにないファイルは検索でpathを確認して固定commitで読む。
 
@@ -1542,4 +1544,4 @@ verify_four_fixed_walsh_anchor.pyは外部入力なし。色1,2,3の公開mの�
 
 同checkerは全256通常正巡回fold、h=(2,1,1,1,1,2)、二切断rank6、共通rank11、良97で対向16・全接上界76・軌道61を検証する。全四点射影層の有限性、全十六固定点対の射影層、四固定点の正確な局所商次元(1,1,1)、正負二回転接上界38/38も確認。Walsh所属・AS性・有限窓下界を先に使って滑らかさと枠14を得た。指定局所商は7次元、trace4。二周期指定を忘れた全固定軌跡の新しい既約成分数は主張しない。C5bal/CPの枠14枝との既約性・明示的変形が残る。
 
-釣り合い型R=1衝突の既試行を区別しておく。固定有理チャート(R,V,H,U)で(1+s²,4,3,5)、全位置diag(s,s,1,1)と最高のs^-2倍の極限は、全係数正則だが対向rank6・良97接上界94へ落ちた。(1+s,4,s,2+5s)の無基底変更極限も全係数正則、対向rank6・接上界82である。どちらもrank6最高だがAS性・一意成分は未主張で、Walshへの滑らかな接続には使っていない。再現は同固定RATIONAL_BASEのnative_tensor全係数から一変数Q(s)の正確な付値を取り、verify_external_finite_window.pyのranks-onlyへ良97還元を渡す。大きなSympy未約分式は不要で、既存flint_rational_functionの一変数体で計算できる。次の独立した大域残余は上記固定RP2である。
+釣り合い型R=1衝突の既試行を区別しておく。固定有理チャート(R,V,H,U)で(1+s²,4,3,5)、全位置diag(s,s,1,1)と最高のs^-2倍の極限は、全係数正則だが対向rank6・良97接上界94へ落ちた。(1+s,4,s,2+5s)の無基底変更極限も全係数正則、対向rank6・接上界82である。どちらもrank6最高だがAS性・一意成分は未主張で、Walshへの滑らかな接続には使っていない。再現は同固定RATIONAL_BASEのnative_tensor全係数から一変数Q(s)の正確な付値を取り、verify_external_finite_window.pyのranks-onlyへ良97還元を渡す。大きなSympy未約分式は不要で、既存flint_rational_functionの一変数体で計算できる。RP2は上記の共鳴閉包法で解決済みで、次は二対二正次元群と三重符号残余である。

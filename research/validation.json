@@ -1,26 +1,28 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1844,
+  "mathematical_version": 1845,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の全正交換子域・m4・m6とm5九閉包を既知成分へ接続済み。Y全AS閉包はWalsh。m5釣り合い型の全AS閉包は一意75次元成分C5balだがCP/Walshとの同定は未完。四固定点の負向きは差階数10を保つ。公開Walsh式から同じ四固定点・差階数10・二周期局所商次元7を持つ滑らかなAS点を構成し、通常表示も示した。これらの局所型でWalshを排除できない。RP2、三重符号残部、位数4X、大域被覆・各成分全点分類も未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点・32/38終端還元を保持。全CY像、負型の全正交換子域・m4・m6とm5九閉包を接続済み。Y全AS閉包はWalsh。RP2の共鳴点から位数4半周期族への滑らかな相対変形を構成し、可逆割線・接線の全AS閉包をWalshへ含めた。二対二符号の有限群四源はC-とWalshの二成分で被覆。C5bal/CPとWalshの同定、二対二の任意正次元群、三重符号残部、位数4X、全indexed大域被覆・各成分全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v165",
+  "source_baseline": "research/BASELINE.md v166",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:four-fixed-walsh-anchor"
+      "sections/half_period_two_quadrics.tex:prop:half-period-resonant-closure",
+      "sections/terminal_image_reductions.tex:thm:signed-invertible-pencils-walsh",
+      "sections/terminal_image_reductions.tex:cor:balanced-signed-finite-image-cover"
     ],
-    "checked": "公開Walsh式・全点AS判定・正確な四位置基底・通常fold。有限点台から全滑らかさ、正負接38、四単純固定点から枠14と指定局所商7。",
-    "limits": "単独自己点検。C5bal/CPと新Walsh接点の同一枝性は未証明。指定二周期局所商7を無指定大域固定成分として数えない。衝突二極限のAS性・所属は未主張。"
+    "checked": "共鳴点のF固有束と相対Gr(2,4)、deltaTの横断性、一般二次式比較の逆向き、全局所閉包からWalsh所属、有限窓一意性から全源AS境界。四有限群源被覆の固定証明を再読。",
+    "limits": "単独自己点検。as4全係数AS証明・閉包尽性は採用入力で、全検算器を独立再実行していない。任意正次元群、indexed同型・全gradedファイバー、大域被覆は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public Walsh all-point rank-two AS theorem",
-      "Public explicit Walsh matrix and four diagonal gauges",
-      "Finite-window dimension theorem and positive-four-fixed-frame proposition"
+      "Fixed as4 RP2 and signed finite-group proofs at pinned commit",
+      "Public half-period two-quadrics reconstruction and generic irreducibility",
+      "Finite-window smooth seventy-five theorem"
     ],
-    "retained_not_reexecuted": "全2696結果と資産を保持。一結果と直接依存だけを検証。",
+    "retained_not_reexecuted": "全2697結果と資産を保持。三結果と直接依存を選択検証。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,21 +67,26 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_four_fixed_walsh_anchor.py",
+      "command": "python computations/verify_external_resonant_half_period.py --input EXTERNAL_RP2_RELATIONS.json",
       "result": "PASS",
-      "scope": "No external input. Exact rational tensor, signed-square rank2, full256 cyclicfold, h and ranks; all97 finite support strata, fixed-point strata/local lengths, positive/negative tangent split."
+      "scope": "QQ full480 top recovery, all256 rotation, exact resonant chart and nonzero relative derivative; universal rational involution identities and complete97 finite support."
+    },
+    {
+      "command": "python computations/verify_half_period_two_quadrics.py",
+      "result": "PASS",
+      "scope": "Generic reconstruction, transfer and two-quadric reciprocity."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
       "result": "PASS",
-      "scope": "Project/structure only."
+      "scope": "Project and structure only."
     }
   ],
   "tex": {
     "result": "PASS_SCOPED",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore wrapper75pages and plan5pages compiled. New theorem pages74–75 visually checked; no clipping, formula overlap, overfull or underfull boxes. Outside-wrapper references remain intentionally unresolved.",
+    "scope": "Scoped terminal/Ore plus half-period two-quadrics wrapper80pages and plan5pages compiled. New results pages50–51 and79–80 visually checked; no clipping or formula overlap, no overfull/underfull. Outside-wrapper references intentionally unresolved.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
@@ -89,15 +96,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2697,
-    "current_description": "全2696結果を保持。公開Walsh四固定点AS接点を追加。"
+    "result_count": 2700,
+    "current_description": "全2697結果を保持。共鳴閉包判定・RP2全Walsh像・有限二対二符号の二成分被覆を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetb7e4e7cceeef synchronized in hubde97e9a71535 v1.208; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target90dcec55179b synchronized in hubfebc83742e95 v1.210; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
