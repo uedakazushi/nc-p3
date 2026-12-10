@@ -31,6 +31,8 @@ against a constant target_relations space. These need not be automorphisms.
 The exact row charts and all input denominators must be units in the ring
 localized at unit_polynomials. This certifies an indexed isomorphism over
 that entire domain, including all special values allowed by those units.
+Optional extensions selects an exact algebraic number field for --gauge;
+the default remains Q(i).
 """
 import argparse
 import json
@@ -243,18 +245,21 @@ def gauge_certificate(path):
     data = json.loads(Path(path).read_text())
     symbols = tuple(sp.Symbol(name) for name in data.get('symbols', []))
     local = {str(x): x for x in symbols} | {'I': sp.I}
+    extensions = [sp.sympify(v) for v in data.get('extensions', ['I'])]
+    assert all(not v.free_symbols and not v.has(sp.Float) and v.is_algebraic for v in extensions)
+    coefficient_field = sp.QQ.algebraic_field(*extensions)
 
     def parse(value):
         value = sp.cancel(sp.sympify(value, locals=local))
         assert value.free_symbols <= set(symbols) and not value.has(sp.Float)
         return value
 
-    units = [sp.Poly(parse(v), *symbols, domain=sp.QQ_I)
+    units = [sp.Poly(parse(v), *symbols, domain=coefficient_field)
              for v in data.get('unit_polynomials', [])]
     assert symbols and all(not p.is_zero for p in units)
 
     def polynomial_unit(value):
-        p = sp.Poly(value, *symbols, domain=sp.QQ_I)
+        p = sp.Poly(value, *symbols, domain=coefficient_field)
         if p.is_zero:
             return False
         for unit in units:
@@ -293,7 +298,7 @@ def gauge_certificate(path):
         assert unit(determinant)
         assert all(sp.cancel(v) == 0 for v in minor.inv() * moved - normalized)
         determinants.append(str(determinant))
-    return {'coefficient_field': 'Q(i) in the listed symbols',
+    return {'coefficient_field': str(coefficient_field) + ' in the listed symbols',
             'unit_polynomials': data.get('unit_polynomials', []),
             'all_input_denominators_and_chart_determinants_are_units': True,
             'four_edge_chart_determinants': determinants,

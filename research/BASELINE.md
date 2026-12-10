@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v168
+# 依存・一次文献・証明位置 — 2026-12-09 / v169
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1556,3 +1556,12 @@ verify_four_fixed_walsh_anchor.pyは外部入力なし。色1,2,3の公開mの�
 新しい構造的変形の再現：主稿のQ_s=diag(-s,1),S_s=Q_s+lambda J、N_s=JS_sまたはJS_s^tに対し、N_s^t Q_s N_s=det(N_s)Q_sをQ[s,lambda]で展開照合した。B=(u,sv;v,u)についてB Q_s B^t=(u²-sv²)Q_s、BJB^t=(u²-sv²)J、detB=u²-sv²も同じ多項式環で確認。ノルム1部分が非退化sで必要なトーラスを与える。行列式差の保持は他側の可逆形式を倍率rで変え、端点r=1の平方根を有限エタール曲線で選ぶ代数的証明による。局所微分だけで族の存在を推測していない。両内部関係対称のb=-1源はuv-zw=d!=0の既約性と自由な純追加から、有限群の稠密開のSI4閉包包含を全点へ延ばした。
 
 OC1反射残余の再現は同固定DIRECT341のOC1/OC2でK=I,W=diag(1,-1)、Lを跡零対称行列の対角係数l・非対角係数mで取り、OC1からbetaを決める。原典の六関係から全480最高交叉の核を正確に回収し、verify_external_finite_window.py --ranks-onlyへ97還元を渡す。(l,m)=(1,2),(1,0),(0,1),(0,0)の接上界は65,65,65,66、軌道下界60,60,59,58、対向階数下界14,12,14,12。AS性は外部Ore証明による。これらは探索値であり、負成分所属や滑らかさは未証明。必要な四位置変形が見つからなければ三重符号残余へ進み、この同じ探索を繰り返さない。
+
+### 三重負第二源と正三重の純反転八点
+同固定commitのDIRECT336_QUARTIC_HYPERPLANE_MODELS（blob7d88b411c26125ed85b4b4a98bb531f60354bbcb）とDIRECT338_POSITIVE_HYPERPLANE_COMPLETE（17674d607642219cd4d855ee8177c776f52bc7d2）は全文再読。DIRECT337_NEGATIVE_HYPERPLANE_COMPLETE（099ee2c7babb2f89787f903700bb7ffcc6c600ad）は1–110行を再読し、QH2第二行の全次数Ore自由合併・正規正則列・Koszul証明を採用した。各ファイルはSEMISIMPLE_接頭辞と.texを付ける。papers/as4-moduli.tex（20ab871c28532d2cc0c2bba63bdf557d78eed6f0）の10443–10554行でMQ1/MQ2の規約とprop:moduli-negative-triple-componentsの第二源既約性を確認。MODULI_TRIPLE_SIGNED_FINITE（91ae04c24abfa25d49c12e1583dbf53b55e631c0）の負孤立型全係数のQ2閉包包含も全文再読。全付属コードの独立再実行とはしない。
+
+Q2再現：原典QH2第二行のh=i,ell=0、任意m!=0,dの六関係をrelations、第一行の(h,a,m,d,ell)=(-i,0,-im,d,0)をtarget_relationsにする。verify_relation_symmetrizer.py --gaugeへsymbols=[m,d],unit_polynomials=[m],extensions=[I,sqrt(2)],minor_columns=[0,1,3,5,6,7]を渡す。generator_changesは主稿の二周期対角Gを四位置まで反復する。全四辺の行列式は-m²、全域の一致PASS。m1,d2,ell0では六関係から全480最高核一次元を回収し、i=22の97還元で隣接6・対向10・Schur190・軌道61。対向10は数体でも正確に確認。正のC65所属と下界66を先に得て滑らかさ・一意成分を証明し、源の全AS閉包へ延ばす。
+
+PH1再現：gammaを原始八乗根としてp=gamma²,h=gamma^-1,zeta=epsilon gamma²、epsilon=±1を固定表へ入れる。verify_external_eighth_images.pyのmode=recovered_support_twistへrelations,cyclotomic_order=8,root_symbol=a,nakayama_exponents=[0,0,0,4],twist_exponents=[4,6,0,1],top_character_exponent=4,expected_nakayama_exponents=[4,4,4,4]を渡す。両符号で全480核一次元、全256巡回、全四隣接6、非零33語の指標gamma4がPASS。四円分共役が全八点を覆う。prime=97,root_residue=64の追加探索では対向8/6・接上界77/76であり、これらだけで特定成分や滑らかさを主張しない。係数表・最高JSONは外部一時入力だけに置く。
+
+追加の正負剛性二軌道（同MODULI_TRIPLE_SIGNED_FINITE冒頭）の最高も全480核から回収した。良97で双方とも対向下界10・接上界66・軌道下界61だが、肯定的成分所属は未証明。固定対角基底で位数8の通常twistだけを調べた範囲にはスカラー/二対二符号への帰着はなかった。別の四位置基底や成分内変形を排除する結果ではない。
