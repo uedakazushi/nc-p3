@@ -5517,6 +5517,71 @@ $g=\operatorname{diag}(-1,1,1,1)$ とすると、
 無限遠の点や非被約点を捨てて数えた上界ではない。
 \end{proof}
 
+\begin{proposition}[零完成層の全域表示と線型階数降下]
+\label{prop:four-fixed-zero-completion-rank-drop}
+前命題で $h=(\theta,1,1,1,1,\theta)$、$\theta(\theta^2-1)\ne0$ とする。
+$Z=0$ が完成条件を満たすための必要十分条件は
+\[
+ Q=\operatorname{diag}(-S,S),\qquad
+ S=\begin{pmatrix}u&0&0\\0&b&c\\0&c&d\end{pmatrix},
+ \qquad u(bd-c^2)\ne0
+\]
+である。この全四母数域で
+\[
+ Z_* =\begin{pmatrix}
+ 0&0&0&0&0&0\\-d&c&0&0&0&0\\c&-b&0&0&0&0\\
+ 0&0&0&0&0&0\\0&0&d&0&-c&0\\0&0&-c&0&b&0
+ \end{pmatrix}
+\]
+は $\mathscr V$ の非零元であり、$Z=zZ_*$、$z\in k$ の全直線が完成を与える。
+従って、固定 $(D,h)$ で完成が一つでも存在すれば、常に
+\[
+                      \operatorname{rank}\mathscr L_{D,h}\le17
+\]
+である。これはAS点だけでなく、この枠内の全階数六候補について成り立つ。
+\end{proposition}
+\begin{proof}
+$Q$ の二つの対称三次ブロックの上三角係数を、行順に $q_0,\ldots,q_{11}$ とする。
+$Z=0$ の九条件は $Q$ の係数に線型であり、表示した四次元空間を含む。
+九行の順を $\mathscr E_0$ の表示順とし、行 $(0,1,2,4,5,6,7,8)$ と
+列 $(0,1,2,3,4,5,7,8)$ の八次小行列式を取ると
+\[
+                   -\frac{\theta^3(\theta^2-1)^2}{65536}
+\]
+である。仮定の全域で単元だから核は正確に四次元であり、必要性も従う。
+$\det Q=-u^2(bd-c^2)^2$ が可逆性の条件を与える。
+
+表示した $Z_*$ は普遍交差空間に属し、直接計算で
+\[
+ K_0^{\mathsf t}QZ_*+Z_*^{\mathsf t}QK_0=0,\qquad
+ (Z_*^{\mathsf t}QZ_*)_{ij}=0\quad((i,j)\in\mathscr E_0)
+\]
+となる。$Z_*$ の行 $(1,2)$、列 $(0,1)$ の小行列式は $bd-c^2$ なので非零である。
+前命題の復元式が全 $z$ で完成を与え、$D$ が可逆なままなので両隣接階数は正確に6である。
+\path{verify_four_fixed_zero_completion.py}は、これらの多項式恒等式と
+全テンソルのブロック復元を外部入力なしで検算する。$\theta^2=-1$ も除外していない。
+
+最後に、$Z\ne0$ の完成があればそれ自体が $\mathscr L$ の非零核元である。
+$Z=0$ の場合にも上の $Z_*$ がある。定義域は18次元だから階数上界を得る。
+全次数AS性や、この直線が特殊ファイバー全体を尽くすことは主張しない。
+\end{proof}
+
+\begin{corollary}[有限完成ファイバーの偶数長と階数十七域]
+\label{cor:four-fixed-finite-completions-even}
+前命題の係数域で、非空な零次元完成ファイバーは $Z=0$ を含まず、
+$Z\mapsto-Z$ による自由な対をなし、そのスキーム長は偶数である。
+特に $\operatorname{rank}\mathscr L=17$ なら、非空な有限ファイバーは
+必ず相異なる二つの被約点である。
+\end{corollary}
+\begin{proof}
+$Z=0$ を含むファイバーには前命題の非定数直線が含まれる。
+従って零次元の場合には原点がなく、標数零なので対合に固定閉点がない。
+局所Artin環も同型な二つずつに組になるから全スキーム長は偶数である。
+階数17では核は一次元である。方程式は $a_j+b_jz^2=0$ で、
+有限ならある $b_j$ が非零、非空なら解 $z$ も非零である。
+その式の微分 $2b_jz$ は非零なので、二つの解はいずれも被約である。
+\end{proof}
+
 \begin{corollary}[三接点の全完成ファイバーと射影の不分岐性]
 \label{cor:four-fixed-three-completion-fibers}
 既存のP点、釣り合い型点、および定理\ref{thm:four-fixed-walsh-anchor}のWalsh点で

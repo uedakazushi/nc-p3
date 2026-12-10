@@ -1,26 +1,26 @@
 {
   "schema_version": 3,
   "date": "2026-12-10",
-  "mathematical_version": 1858,
+  "mathematical_version": 1859,
   "organization_revision": 6,
-  "scope": "十七相異なる既知AS成分と各周期1点を保持。公開Walsh点の負恒等中山表示を零交差対合型へ厳密に移し、固定as4の全域閉包包含と滑らかな一意接点からC5bal=Walshを証明した。全Z5balのAS像・境界がWalshへ入り、38終端中37を還元済み。残る終端はCYのCP同定。全通常CY像は十一既知成分とCPで被覆し、P完成被覆の幾何学的整性も保持。全indexed被覆・各成分全点分類・全周期・全交叉は未完。",
+  "scope": "十七相異なる既知AS成分・各周期1点と37/38終端の還元を保持。C5bal=Walshは全AS像・境界込みで証明済み。残る終端はCYのCP同定。四固定点枠h=(theta,1,1,1,1,theta)、theta(theta²-1)≠0で、Z=0完成の全基底を4母数で決定した。この例外にも完成直線があり、全完成の線型階数≤17、全有限ファイバーの偶数長、rank17非空有限ファイバーの被約二点性が従う。全次数AS性と大域成分同定は別義務。全indexed被覆・各成分全点分類・全周期・全交叉は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v179",
+  "source_baseline": "research/BASELINE.md v180",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/terminal_image_reductions.tex:thm:five-balanced-in-walsh"
+      "sections/terminal_image_reductions.tex:prop:four-fixed-zero-completion-rank-drop",
+      "sections/terminal_image_reductions.tex:cor:four-fixed-finite-completions-even"
     ],
-    "checked": "公開Walsh式からの全256比較、正巡回と中山-I、零交差対合型の厳密認識、固定全域閉包包含、滑らかな一意接点によるC5bal=Walsh。",
-    "limits": "単独自己点検。固定as4の閉包定理を入力として採用。CP同定、全indexed被覆、全点分類は未決。17成分・37/38終端。"
+    "checked": "零完成基底の全係数での必要十分条件、非零普遍核元、全完成幾何点rank≤17、有限ファイバーの偶数長とrank17被約二点。",
+    "limits": "単独自己点検。新しい全AS判定やCP同定は主張しない。17成分・37/38終端とC5bal=Walshを保持。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Public Walsh anchor all-degree AS and smooth unique ambient component",
-      "Exact Q(sqrt6) recognition in the scalar-minus zero-cross locus",
-      "Fixed as4 MODULI_MIXED_FIVE_THREE_ENTRY full proof of zero-cross confluence and three-entry inclusion"
+      "Public universal four-fixed completion model and its sign involution",
+      "Exact unit8-minor and polynomial completion line"
     ],
-    "retained_not_reexecuted": "全2721結果を保持。釣り合い型のWalsh同定を追加。",
+    "retained_not_reexecuted": "全2722結果を保持。零完成の例外を統一し、既存C5bal結果の比較文言を現行同定に整合させた。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "papers/as4-moduli.tex",
@@ -65,14 +65,9 @@
   },
   "current_checks": [
     {
-      "command": "python computations/verify_walsh_balanced_contact.py",
+      "command": "python computations/verify_four_fixed_zero_completion.py",
       "result": "PASS",
-      "scope": "Exact public-source tensor comparison and all256 reconstruction identities; no external coefficient table."
-    },
-    {
-      "command": "python computations/verify_four_fixed_walsh_anchor.py",
-      "result": "PASS",
-      "scope": "Retained public anchor and its extracted positive_fold helper, exact and good-prime finite-window checks."
+      "scope": "Universal zero-completion linear equations, exhaustive unit8-minor, nonzero kernel, polynomial quadratic identities and exact block reconstruction."
     },
     {
       "command": "python scripts/check_project.py && python scripts/check_research_structure.py && git diff --check",
@@ -84,32 +79,32 @@
     "result": "PASS",
     "settings_changed": false,
     "full_manuscript_rebuild": false,
-    "scope": "Scoped terminal/Ore/half-period wrapper97 pages and plan5 pages; new theorem pages50–51 visually inspected. Zero overfull/underfull boxes. External references omitted by the scope wrapper; full-source label check passes.",
+    "scope": "Scoped terminal/Ore/half-period wrapper98 pages and plan5 pages; zero-completion proposition and corollary pages89–90. Zero overfull/underfull boxes. External references omitted by the scope wrapper; full-source label check passes.",
     "commands": [
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error build/scalar-minus-scope.tex",
       "source /workspace/nc-p3-tools/activate.sh && latexmk -lualatex -interaction=nonstopmode -halt-on-error research/plan_ja.tex"
     ],
     "limitations": "References outside scoped wrappers remain unresolved; expanded source labels passed. Full manuscript rebuild and all-page audit not rerun. Generated files untracked.",
     "pages": {
-      "scoped_wrapper": 95,
+      "scoped_wrapper": 98,
       "plan": 5
     },
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "新系の92頁をPNGで表示確認。外部節参照の未解決表示は範囲組版に固有で、全TeXラベル構造検査はPASS。"
+    "visual_review": "新命題と系の89–90頁をPNGで表示確認。外部節参照の未解決表示は範囲組版に固有で、全TeXラベル構造検査はPASS。"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2722,
-    "current_description": "全2721結果と再現資産を保持。C5bal=Walshを追加、37/38終端に更新。"
+    "result_count": 2723,
+    "current_description": "全2722結果と再現資産を保持。零完成基底と普遍rank≤17を追加、37/38終端を保持。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target9cf1a65a747d synchronized in hubb9f995750f12 v1.230; full readback equality verified. Current synchronization follows target save.",
+    "shared_hub": "Previous target0189c2ebb1c4 synchronized in hube9debbd2afa4 v1.231; full readback equality verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

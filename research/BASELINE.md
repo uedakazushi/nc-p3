@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v179
+# 依存・一次文献・証明位置 — 2026-12-09 / v180
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1622,3 +1622,7 @@ checkerはU={0,1}重み1、V={2,3}重み0で、全係数の重みが2,4、w2の�
 固定commit57f6b7e615d4b97135d688f11752f98841d9eb6fのMODULI_MIXED_FIVE_THREE_ENTRY.tex（blob73cd558d4898679d78e22d06814b65f2b20f34ea）を全文確認し、prop:moduli-mixed-five-even-zero-cross-confluenceとthm:moduli-mixed-five-three-entry-completeを採用した。前者は四混合対合零・自己対合非零・pq交差対合零の全AS二族の、三対合像閉包への肯定的包含を証明する。後者はその閉包をZ5balへ含める。非公開の変形係数・証明本文は転載しない。
 MODULI_MIXED_FIVE_COMPLETE.tex（blob26eeacebe18ab26b5f277ace7b2bc977e14fbd47）、MODULI_MIXED_FIVE_TWO_SQUARES_CLOSURE.tex（blobdb1f436fc5f9c68e9a3dbe488ceb14c82c06c678、1–221）、EVEN_ZERO_SELF.tex（blobb051f21aae393b21b9c70468f169aa28ee1e464e）を選択再照合した。native_tensorの符号・Gram規約は既存code/verify_scalar_minus_zero_rank_five_complement_rank_one.py（blob456f44f13122f391b1a7baf7d5bbe77a3813feed、1–140）で再確認。周辺のCY零交換子CI22とMODULI_CY_ZERO_FOUR_POINTSも既存固定範囲を再照合したが、新定理の直接入力ではない。
 新規比較は公開Walsh式だけから構成した。verify_walsh_balanced_contact.pyはQ(sqrt6)上で正巡回、階数6、零交換子、混合階数5、比R=-3、Q6二ブロックdet(-6,1)、(四混合,pq交差,自己)=(0,0,1/8)と全256再構成を検証する。原稿のGram行列はこの公開式から新たに導出したもの。全次数AS性と一意なWalsh通過成分は既存公開接点定理による。通常像次元64と周囲成分75を区別し、CP同定と全indexed被覆は未決。
+
+### 四固定点枠の零完成層と普遍階数上界
+新定理に新しい外部入力はない。verify_four_fixed_zero_completion.pyは48語軌道からの普遍交差空間を用い、Qの12係数の線型9式を生成する。全theta(theta²-1)≠0で単元となる8次小行列により零完成基底を4母数で尽くし、Zstarの非零2次小行列bd-c²、全zZstarのSchur式と反対交換した全ブロックをQ上で確認する。有限ファイバーの偶数長とrank17時の被約二点は本文の代数的証明による。全AS性を主張していない。
+次手用に固定CY_ZERO_COMMUTATORS_FOUR_SIMPLE_FULL_SHARED_INVERTIBLE_REDUCTION.tex（blob78284d3ff4a4a3d78a84aefc9c8e2621be737258、1–145）とIMAGINARY_BOUNDARY_COMPLETE.tex（blobfc35d01c7a4c022f5fd0950293a484077967394e、1–130）を選択再確認した。全許容P開域と全J_hの通常Aut=Gmを採用する。後者の全次数証明は既存の固定入力。これだけで全四位置群の有限性や全gradedファイバーの一意性は主張しない。
