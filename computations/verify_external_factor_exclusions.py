@@ -10,6 +10,9 @@ Failure within the given power bound is UNKNOWN, not a nonemptiness result.
 Alternatively, `ideals` is a list of polynomial-generator lists, replacing
 factors and pairs. This reuses exact exported minors without recomputing them.
 Optional `native_polynomials` parses rational polynomials directly with FLINT.
+With `product_generators`, factor the supplied polynomials exactly and test all
+minimal factor transversals. This proves a cover only if every transversal is
+excluded. Zero generators, powers and repeated factors are handled exactly.
 No external mathematical coefficients or private tables are stored here.
 """
 import argparse
@@ -21,7 +24,67 @@ import tempfile
 import sympy as sp
 
 
+def factor_cover(data):
+    from flint import fmpq_mpoly, fmpq_mpoly_ctx
+    assert not any(key in data for key in ('ideals', 'factors', 'pairs'))
+    names = data['parameters']
+    assert names and len(names) == len(set(names))
+    context = fmpq_mpoly_ctx.get(names, ordering='lex')
+    factors, supports, zero_count = [], [], 0
+    for text in data['product_generators']:
+        assert isinstance(text, str) and '.' not in text
+        polynomial = fmpq_mpoly(text.replace('**', '^'), context)
+        if not polynomial:
+            zero_count += 1
+            continue
+        coefficient, decomposition = polynomial.factor()
+        reconstructed, support = context.constant(coefficient), set()
+        for factor, exponent in decomposition:
+            reconstructed *= factor**exponent
+            factor = factor / factor.leading_coefficient()
+            if factor not in factors:
+                factors.append(factor)
+            support.add(factors.index(factor))
+        assert reconstructed == polynomial
+        supports.append(frozenset(support))
+    assert supports, 'All supplied generators vanish identically'
+    bound = data.get('max_transversals', 4096)
+    assert isinstance(bound, int) and 1 <= bound <= 10000
+    transversals = [frozenset()]
+    for support in supports:
+        candidates = set()
+        for subset in transversals:
+            if subset & support:
+                candidates.add(subset)
+            else:
+                candidates.update(subset | {factor} for factor in support)
+        transversals = []
+        for subset in sorted(candidates, key=lambda v: (len(v), tuple(sorted(v)))):
+            if not any(previous <= subset for previous in transversals):
+                transversals.append(subset)
+        assert len(transversals) <= bound, 'Transversal budget exceeded; no cover asserted'
+    for subset in transversals:
+        assert all(subset & support for support in supports)
+        assert all(any(not ((subset - {factor}) & support) for support in supports)
+                   for factor in subset)
+    reduced = {key: value for key, value in data.items() if key != 'product_generators'}
+    reduced['ideals'] = [[str(factors[i]) for i in sorted(subset)] for subset in transversals]
+    reduced['native_polynomials'] = True
+    result = verify(reduced) if transversals else {'ideals': [],
+        'explicit_membership_identities': 'PASS_CONSTANT_GENERATOR'}
+    return {'field': 'Q', 'nonzero_generators': len(supports), 'zero_generators': zero_count,
+            'factor_count': len(factors), 'factor_product_identities': 'PASS',
+            'supports': [sorted(v) for v in supports],
+            'minimal_transversals': [sorted(v) for v in transversals],
+            'exclusions': result,
+            'result': ('CERTIFIED_COVER' if all(r['result'] == 'CERTIFIED_EXCLUSION'
+                        for r in result['ideals']) else 'UNKNOWN'),
+            'limits': 'A cover concerns only the supplied polynomial ideal and allowed open set.'}
+
+
 def verify(data):
+    if 'product_generators' in data:
+        return factor_cover(data)
     names = data['parameters']
     assert names and len(names) == len(set(names))
     parameters = tuple(sp.Symbol(name) for name in names)

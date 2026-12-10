@@ -13,6 +13,7 @@ from io import StringIO
 from exact_mpoly_backend import flint_polynomials
 from verify_external_fourier_rank_cover import certificate, triangular_rank_two
 from verify_external_factor_exclusions import verify as verify_ideals
+from verify_external_matrix_pullback import pullback
 
 
 def run(data):
@@ -99,6 +100,32 @@ def verify():
                                     factors=['x', 'y', 'x**2', 'y**2'], pairs=[[0, 1], [2, 3]],
                                     max_power=3, native_polynomials=native))
         assert [r['unit_product_power'] for r in answer['pairs']] == [1, 3]
+    cover = dict(parameters=['x', 'y'], unit_polynomials=['1'],
+                 product_generators=['0', 'x*y**2', '(x-1)*y', 'y-1'])
+    answer = verify_ideals(cover)
+    assert answer['result'] == 'CERTIFIED_COVER'
+    assert answer['zero_generators'] == 1 and len(answer['minimal_transversals']) == 2
+    answer = verify_ideals(cover | {'product_generators': ['x*y', 'x*(y-1)']})
+    assert answer['result'] == 'UNKNOWN'
+    assert len(answer['minimal_transversals']) == 2
+    answer = verify_ideals(cover | {'product_generators': ['x', '2']})
+    assert answer['result'] == 'CERTIFIED_COVER' and not answer['minimal_transversals']
+    import sympy as sp
+    image = pullback(dict(parameters=['x', 'y'], unit_polynomials=['x', 'y'],
+                         blocks=[{'sector': 0, 'matrix': [['x', 'x*y-1'],
+                             ['1/(x*y)', '1/x']]}]), 'x', '1', 'y')
+    y = sp.Symbol('y')
+    expected = [[1/y, 0], [1, y]]
+    for row, correct in zip(image['blocks'][0]['matrix'], expected):
+        assert all(sp.cancel(sp.sympify(v.replace('^', '**'))-w) == 0
+                   for v, w in zip(row, correct))
+    try:
+        pullback(dict(parameters=['x', 'y'], unit_polynomials=['x*y-1'],
+                      blocks=[]), 'x', '1', 'y')
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('Empty inverse image accepted')
     zero_minor = common | dict(parameters=['x', 'y'], expected_ranks=[2, 0, 0],
                               input_reduced_blocks=[{'sector': 0,
                                   'matrix': [['x+y', 'x+y'], ['x-y', 'x-y']]}],

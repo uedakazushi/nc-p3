@@ -50,4 +50,4 @@
 
 `lem:fdc-delta-divisor-coordinates` と `thm:fdc-delta-divisor-smooth` によりFDCのDelta=0全AS域と四位置飽和像は滑らかなWalsh点と確定した。補集合の第一・第三をさらに縮約し、`cor:fdc-delta-open-closed-test` の全ファイバー判定は25/65/49行、特異点数上界は34/6となる。この三判定の第一は下記で完了する。
 
-`cor:fdc-global-torus-coordinate` は削除二点による全基礎の座標同型を与える。`thm:fdc-all-ordinary-cy-smooth` はFDC全域の第一階数61と通常CYの滑らかさ・唯一成分を認証する。`cor:fdc-indexed-two-block-test` により、indexed側は中央・第三の二条件だけが残り、第三の単元行差による56 pivot・必要階数5への縮約で、全特異ファイバー外の点数上界は26となる。全target被覆と区別する。
+`cor:fdc-global-torus-coordinate` は削除二点による全基礎の座標同型を与える。`thm:fdc-all-ordinary-cy-smooth` はFDC全域の第一階数61と通常CYの滑らかさ・唯一成分を認証する。`thm:fdc-all-third-block-maximal` は因子集合排除と四つの例外グラフの階数認証から第三階数61を全点で証明する。`cor:fdc-indexed-two-block-test` の現行判定では中央の65行一条件だけが残り、全特異ファイバー外の点数上界は16である。全target被覆と区別する。
