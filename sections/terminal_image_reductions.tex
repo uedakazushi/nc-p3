@@ -1872,6 +1872,47 @@ $\lambda=0$ または $\mu=0$ も、指定した二単元が非零である限�
 定理\ref{thm:all-bisymmetric-as-closure}を適用する。
 \end{proof}
 
+\begin{theorem}[単根平方束と零混合ブロックの全CY像]
+\label{thm:scalar-minus-star-zero-block-cy}
+スカラー負中山・一交換子・半単純混合階数3の単根平方束の全域、および
+非水平束で混合対称方向同士のブロック $A_0$ が零となる全域は、実際にCY表示を持つ。
+従って系\ref{cor:all-cy-eleven-plus-p-cover}の十一既知成分と $\mathcal C_P$ の和に入る。
+水平二元場も含めた、同じ半単純型の全 $A_0=0$ 域をこの結論で覆う。
+非水平束では、水平二次束の行列式が恒等的に零である全域もこれに等しい。
+\end{theorem}
+\begin{proof}
+固定\path{SCALAR_MINUS_ONE_ODD_STAR_SQUARE_PENCIL.tex}と
+\path{SCALAR_MINUS_ONE_ODD_STAR_GRAPH_ZERO_BLOCK.tex}の全回収を用いる。
+二元二次形式 $Q_0,Q_1$ とスカラー $\lambda$ を任意に取り、可換環 $k[x,y,t]$ 上で
+\[
+ D(x)=Q_1-\lambda t^2,\qquad D(y)=-Q_0,\qquad
+ D(t)=t(\partial_yQ_0-\partial_xQ_1)
+\]
+とする。これは全七係数で実際の二次導分であり、
+$k[x,y,t][z;D]$ は全域で二次PBW・Koszul・左右AS正則である。
+元の源の $(x,y,z,t)$ に対する $\sigma=\operatorname{diag}(1,1,1,-1)$ の右twistが、
+このOre表示に一致する。単根平方束は $Q_1=0,\lambda=1,Q_0\ne0$、
+非水平零ブロックは $\lambda=1$ と独立な $Q_0,Q_1$、水平二元場は $\lambda=0$ である。
+全七係数の比較は\path{verify_relation_symmetrizer.py --twist PATH}により、
+定数小行列式 $-1,-1,1$ の三行座標で自己同型性と関係空間の両包含を検査する。
+形式の階数、重根、零係数に追加の制約はない。
+
+CY性は最高指標から直接確認できる。源の対称・曲率構成の偶部分は
+$\{x,t\}$ と $Q_0$、$\{y,t\}$ と $Q_1+\lambda t^2$ の対からなり、
+奇部分は指定星型の体積項である。従って最高テンソルの各語に現れる $t$ の個数は1または3である。
+全480交叉式と巡回性を七係数の多項式恒等式として確認でき、四文字相異なる語の係数は定数非零である。
+この非零最高テンソルに対し $\sigma^{\otimes4}w=-w$, $\sigma^4=I$。
+補題\ref{lem:top-character-spectral-twist}により、元の中山 $-I$ はtwist後に $I$ となる。
+\path{verify_external_eighth_images.py}の\texttt{support\_twist}でも、
+$t$ の個数が奇数である全120語について、位数2、重み $(0,0,0,1)$、最高指標1から
+新しい中山指数が全て0となることを検査する。
+このCY表示は稠密開だけでなく、掲げた全許容係数で成立する。
+三種の対称射影の全回収によって $A_0=0$ の主張も尽くされる。
+固定\path{SCALAR_MINUS_ONE_ODD_STAR_GRAPH_SINGULAR_PENCIL.tex}の同値定理により、
+非水平束で水平二次束が恒等的に特異であることは $A_0=0$ と同値である。
+水平二元場については、次の命題で $\mathcal L$ へのより精密な所属を保持する。
+\end{proof}
+
 \begin{proposition}[一交換子水平二元場の全量子像]
 \label{prop:scalar-minus-one-horizontal-binary-quantum}
 固定\path{SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE.tex}の第一族の全indexed像は、
@@ -1990,6 +2031,48 @@ $\mathbb Q(i)(h,N)$ で確認する。
 全源の係数域 $h(h^2(N+1)-1)\ne0$ は既約であり、
 除外した有限個の $h$ や $N=0$ でも固定入力のKoszul filtrationによりAS、最高直線は正則である。
 閉包への包含により全AS域を得る。三源とも通常graded表示を持つので全点の最小周期は1である。
+\end{proof}
+
+\begin{theorem}[非水平二方向結合の全Walsh像]
+\label{thm:scalar-minus-star-rank-two-graph-walsh}
+スカラー負中山・一交換子・半単純混合階数3の非水平束で、
+水平束に非退化な形式があり、結合 $V$ が階数2である全AS対象のindexed像は
+Walsh75次元成分 $\mathcal W$ に入る。
+可逆束係数の対角・反対角両表、特異束係数の両表、およびその全AS特殊値を含む。
+\end{theorem}
+\begin{proof}
+固定\path{MODULI_ONE_COMMUTATOR_GRAPH.tex}の
+\texttt{thm:moduli-one-commutator-graph}を源の既約閉包の入力とする。
+同定理は、指定された全通常像が一つの既約19次元関係成分 $Z_{\mathrm{star},1}$ に入り、
+対角表 (ID) の全AS境界、反対角表 (IA)、特異表 (TN),(TI) も同じ閉包に入ることを与える。
+この通常源の次元や成分数をindexed側へ移してはいない。
+
+固定\path{SCALAR_MINUS_ONE_ODD_STAR_GRAPH_INVERTIBLE_ORBITS.tex}の
+\texttt{thm:minus-star-graph-invertible-line}の直線を使う。
+その源係数は $A=B=D=0,C=1,j=1-g,k=0$ であり、全 $g\ne0,1$ がASである。
+$g=1$ でも同じ六関係を取ると、水平二重点族の $(v,m)=(0,1)$ の六平面に一致する。
+従ってここもASであり、定理\ref{thm:scalar-minus-horizontal-double-walsh}によって $\mathcal W$ に属する。
+\path{verify_relation_symmetrizer.py --twist PATH}で恒等自己同型を指定し、六関係空間の一致を確認する。
+全 $g$ で語列 $1,2,3,4,5,7$ の小行列式は $-1$ で、
+$\mathbb G_m$ 上の実際の関係族と最高直線が得られる。
+全ファイバーがASでHilbert級数も一定だから、この族は全次数で平坦である。
+
+\path{verify_external_relation_families.py}を $g=1,2$ で用いると、
+各最高交叉は一次元、良素数97で隣接階数はともに $(6,6)$、
+全Schur微分の階数はともに180となる。
+対向階数はそれぞれ15と16、軌道次元は両方61である。
+$g=1$ では既に肯定的なWalsh所属を得ているので、
+局所次元と接空間次元はともに76、通過成分は $\mathcal W$ だけである。
+既約な全 $\mathbb G_m$ の像はこの成分に入り、とくに $g=2$ も属する。
+そこでの同じ接空間上界により、$g=2$ も唯一の滑らかなWalsh点となる。
+
+$g=2$ は元の非水平な (ID) の全AS域の点である。
+$Z_{\mathrm{star},1}$ のうち最高交叉が一次元かつ有限Frobenius条件を満たす開は、
+全ての源AS点を含む既約な開であり、最高直線への写像は正則である。
+その像閉包は $g=2$ を通る一つの周囲成分に含まれるから、全て $\mathcal W$ に入る。
+源の閉包定理により (IA),(TN),(TI) と対角表の全AS特殊値も同時に覆われる。
+これらは通常graded表示を持つので、全点の最小周期は1である。
+結合階数0または1の全像は、本定理からは結論しない。
 \end{proof}
 
 \begin{theorem}[三つの符号付き通常成分は負成分へ合流する]
