@@ -7,7 +7,7 @@ its P anchor against an external orientation input. Generic AS and component
 membership use the existing AS open at P, not these finite identities.
 """
 import argparse
-from itertools import combinations
+from itertools import combinations, product
 import json
 from pathlib import Path
 
@@ -128,6 +128,63 @@ def certificate(external=None):
     assert den.subs(boundary) == 0 and den_derivative != 0
     residue = s.cancel(n.subs(boundary)/den_derivative)
     assert tangent == s.Rational(27, 17) and residue == -s.Rational(136, 5)
+    # A geometric discrete valuation detects that the completion square is
+    # not a square, even after extending the constant field to Qbar.
+    ramification = {x: -14, d: -s.Rational(1, 25), f: 5}
+    assert H.subs(ramification) == 0
+    assert parameter.subs(ramification) == -14
+    assert s.denom(parameter).subs(ramification) == -4860
+    assert s.diff(H, f).subs(ramification) == -s.Rational(598752, 625)
+    f_derivative = -s.diff(H, d).subs(ramification)/s.diff(H, f).subs(ramification)
+    a_derivative = s.cancel((s.diff(parameter, d)
+                           +f_derivative*s.diff(parameter, f)).subs(ramification))
+    assert f_derivative == s.Rational(3125, 154)
+    assert a_derivative == s.Rational(125, 22)
+    b_derivative = s.cancel((s.diff(bb[1], d)+f_derivative*s.diff(bb[1], f)
+                            +a_derivative*s.diff(bb[1], x)).subs(ramification))
+    assert bb[1].subs(ramification) == 0 and b_derivative == -s.Rational(500, 77)
+    # Hence ord(z^2)=-1, with residue231/500 in the uniformizer D+1/25.
+    assert -3/b_derivative == s.Rational(231, 500)
+    qq, zz = q.subs(ramification), z.subs(ramification)
+    assert qq.det() == -36
+    assert not any(value.has(s.zoo, s.nan) for value in zz)
+    # After scaling x0 by z and the top by z^-2, the ramification limit is
+    # an actual rank-six bisymmetric tensor. It is not an AS boundary.
+    dd, ee = qq.inv(), zz.T*qq*zz
+    mm = s.zeros(16)
+    for ii, i in enumerate(A):
+        for jj, j in enumerate(A):
+            mm[i, j] = dd[ii, jj]
+        for jj, j in enumerate(B):
+            mm[i, j] = mm[j, i] = zz[ii, jj]
+    for ii, i in enumerate(B):
+        for jj, j in enumerate(B):
+            mm[i, j] = ee[ii, jj]
+    top = list(mm)
+    assert all(top[INDEX[a, b, c, e]] == top[INDEX[c, b, a, e]]
+               for a, b, c, e in WORDS)
+    relations = []
+    for shift in range(2):
+        values = [top[INDEX[word[-shift:]+word[:-shift] if shift else word]]
+                  for word in WORDS]
+        cut = DM.from_Matrix(s.Matrix(16, 16, values)).convert_to(s.QQ)
+        reduced, pivots = cut.rref()
+        assert len(pivots) == 6
+        relations.append(reduced.to_Matrix()[:6, :])
+    triples = list(product(range(4), repeat=3))
+    cubic_dimensions = []
+    for parity in range(2):
+        rows = []
+        for slot in range(2):
+            rr = relations[(parity+slot) % 2]
+            for relation in range(6):
+                for outside in range(4):
+                    rows.append([rr[relation, 4*word[slot]+word[slot+1]]
+                                 if word[2 if slot == 0 else 0] == outside else 0
+                                 for word in triples])
+        rank = DM.from_Matrix(s.Matrix(rows)).convert_to(s.QQ).rank()
+        cubic_dimensions.append(64-rank)
+    assert cubic_dimensions == [21, 21]
     return {'status': 'PASS', 'field': 'Q(D,F)/(H), with quadratic z extension',
             'base_total_degree': 8, 'base_bidegree': [4, 4],
             'irreducible_over_Q': True, 'smooth_rational_point_gradient': list(map(int, gradient)),
@@ -136,7 +193,11 @@ def certificate(external=None):
             'anchor': [-26, -1, 1], 'anchor_det_inverse_principal_block': -324,
             'anchor_square': '-9/16', 'external_comparison': comparison,
             'boundary_base_pole_residue': '-136/5',
-            'scope': 'Exact curve and selected completion cover. AS near P uses the known AS open. No Walsh connection or global coverage.'}
+            'completion_cover_geometrically_integral': True,
+            'ramification_base_point': ['-1/25', '5'],
+            'completion_square_pole_order': 1, 'completion_square_residue': '231/500',
+            'ramification_rank_six_limit_cubic_dimensions': cubic_dimensions,
+            'scope': 'Geometrically integral curve and selected completion cover, with a non-AS ramification limit. AS near P uses the known AS open. No Walsh connection or global coverage.'}
 
 
 if __name__ == '__main__':
