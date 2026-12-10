@@ -9,6 +9,13 @@ spectrum. mode=quantum_limit checks a nonnegative diagonal degeneration,
 all24 quantum coefficients, triangle values and an optional modular tangent
 upper bound. mode=support_twist checks a diagonal character from supplied
 nonzero cyclic words and integer exponents, uniformly in their coefficients.
+mode=walsh14_anchor checks four supplied invertible bases against the public
+rank-fourteen Walsh representative R=1,Q=sqrt(2),N=0, including all256
+coefficients. Optional prime certifies the rational source tangent bound.
+mode=rank_six_family checks a cyclic rational tensor family on a declared
+localization: all coefficients are regular, a specified six-minor is a unit,
+and every Schur remainder vanishes. Its supplied point is checked by the
+walsh14_anchor certificate. No AS assertion is made for intermediate fibers.
 AS regularity of the supplied source is an external input.
 """
 import argparse
@@ -25,6 +32,53 @@ INDEX = {q: j for j, q in enumerate(WORDS)}
 
 
 def certificate(data):
+    if data['mode'] == 'rank_six_family':
+        parameters = tuple(sp.Symbol(v) for v in data['parameters'])
+        assert parameters
+        names = {str(v):v for v in parameters}
+        field = sp.QQ_I.frac_field(*parameters)
+        def expr(value):
+            v = sp.sympify(value,locals=names)
+            assert not v.has(sp.Float) and v.free_symbols <= set(parameters)
+            return sp.cancel(v)
+        units = [sp.Poly(expr(v),*parameters,domain=sp.QQ_I)
+                 for v in data['unit_polynomials']]
+        assert units and all(not v.is_zero for v in units)
+        def is_unit_polynomial(v):
+            p = sp.Poly(v,*parameters,domain=sp.QQ_I)
+            assert not p.is_zero
+            for unit in units:
+                while True:
+                    common = p.gcd(unit)
+                    if common.total_degree() == 0:
+                        break
+                    p = p.exquo(common)
+            return p.total_degree() == 0
+        w = [expr(v) for v in data['tensor']]
+        assert len(w) == 256
+        assert all(is_unit_polynomial(sp.denom(v)) for v in w)
+        assert all(w[INDEX[q]] == w[INDEX[q[1:]+q[:1]]] for q in WORDS)
+        cut = DM.from_Matrix(sp.Matrix(16,16,w)).convert_to(field)
+        rows,columns = data['minor_rows'],data['minor_columns']
+        assert len(rows) == len(columns) == len(set(rows)) == len(set(columns)) == 6
+        assert all(j in range(16) for j in rows+columns)
+        pivot = cut.extract(rows,columns)
+        det = field.to_sympy(pivot.det())
+        assert all(is_unit_polynomial(v) for v in sp.fraction(sp.cancel(det)))
+        assert (cut-cut.extract(range(16),columns)*pivot.inv()
+                *cut.extract(rows,range(16))).is_zero_matrix
+        point = {p:sp.sympify(data['point'][str(p)]) for p in parameters}
+        assert all(not v.free_symbols and not v.has(sp.Float) for v in point.values())
+        assert all(unit.as_expr().subs(point) != 0 for unit in units)
+        special = sp.Matrix(16,16,w).subs(point)
+        anchor = certificate({'mode':'walsh14_anchor',
+            'relations':[[str(v) for v in row] for row in special[rows,:].tolist()],
+            'bases':data['bases'],'prime':data['prime']})
+        return {'mode':'rank_six_family','field':str(field),
+            'regular_on_declared_localization':True,'six_minor_is_unit':True,
+            'all_schur_remainders_zero':True,'all_four_adjacent_ranks':[6]*4,
+            'special_anchor':anchor,
+            'scope':'Actual irreducible rank-six tensor family through the certified Walsh anchor. Intermediate AS regularity is not asserted.'}
     if data['mode'] == 'support_twist':
         support = data['support']
         assert support and all(len(q) == 4 and set(q) <= set('abcd') for q in support)
@@ -96,7 +150,40 @@ def certificate(data):
                for j in range(4))
     result = {'field': str(K), 'top_intersection_dimension': 1,
               'all_four_adjacent_ranks': [6]*4}
-    if data['mode'] == 'split':
+    if data['mode'] == 'walsh14_anchor':
+        from verify_walsh_rank_fourteen_orbits import framed_tensor
+        bases = [matrix([[parse(v) for v in row] for row in rows])
+                 for rows in data['bases']]
+        assert len(bases) == 4 and all(B.shape == (4,4) and B.det() for B in bases)
+        moved = W[:]
+        for slot, B in enumerate(bases):
+            rows = B.to_list(); out = [K.zero]*256
+            for q, value in zip(WORDS,moved):
+                if value:
+                    for a in range(4):
+                        out[INDEX[q[:slot]+(a,)+q[slot+1:]]] += rows[a][q[slot]]*value
+            moved = out
+        target = [K.zero]*256
+        atoms = [K.one,K.one,parse('sqrt(2)'),K.zero]
+        for q,(exponent,atom) in framed_tensor(False).items():
+            target[INDEX[q]] = parse('I')**exponent*atoms[atom]
+        first = next(j for j,v in enumerate(target) if v)
+        multiplier = moved[first]/target[first]
+        assert multiplier and all(a == multiplier*b for a,b in zip(moved,target))
+        assert flatten(target,(0,2,1,3)).rank() == 14
+        result.update(mode='walsh14_anchor', four_invertible_bases=True,
+            all_256_coefficients_match=True, walsh_coordinate_z=0,
+            target_opposite_rank=14)
+        if 'prime' in data:
+            from verify_external_finite_window import linear_certificate
+            p = data['prime']; values = []
+            for value in W:
+                a = sp.Rational(K.to_sympy(value))
+                values.append(int(a.p)*pow(int(a.q),-1,p)%p)
+            bound = linear_certificate({'prime':p,'tensor':values})
+            assert bound['affine_tangent_dimension_upper_bound'] == 76
+            result['rational_source_linear_certificate'] = bound
+    elif data['mode'] == 'split':
         permutations = data['permutations']
         assert len(permutations) == 4
         assert all(sorted(p) == list(range(4)) for p in permutations)

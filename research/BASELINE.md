@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v154
+# 依存・一次文献・証明位置 — 2026-12-09 / v155
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1391,7 +1391,7 @@ RP2については指定した基準点で、位置2,3の単項基底変更の�
 | SCALAR_MINUS_ONE_ODD_RANK_FOUR_SEMISIMPLE | ed8e0c47c3dc91d0c7233dc9348d5a6e4546ea83 | 一交換子m4の全二表と全AS Koszul filtration。全域をBへ接続 |
 | SCALAR_MINUS_ONE_ODD_RANK_FOUR_NIL | c7e79ecea626da81f5729dfa2d1e1bbbd1533096 | Jordan22の全排除 |
 | SCALAR_MINUS_ONE_ODD_NIL_FLAG_COMPLETE | 8eb41ede487c0f6f6ad3efe8e5b9f37554831419 | 全六関係、全AS、cor:minus-one-rank-three-coverage。全域Bへ接続 |
-| SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE | c87aa500470f390c08e1efbfad79c0ec7a3c1c7e | 全水平束の二追加族と四単点族への依存。全ASと全群を全文確認。第一族はLへ接続、第二族は未決 |
+| SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE | c87aa500470f390c08e1efbfad79c0ec7a3c1c7e | 全水平束の二追加族と四単点族への依存。全ASと全群を全文確認。第一族はL、第二族はWalshへ接続 |
 
 二交換子冪零型の再現は(f,v,x,y)順の全六関係から最高核を取り、verify_external_opposite_symmetry.pyへopposite_diagonal=[1,-1,1,1]、cyclotomic_order=4、nakayama_exponents=[2,2,2,2]を渡す。Q(i)(a,b,c,gamma)の全最高係数はffff=1で規格化し、全480交叉も確認した。分母はgammaの冪、一般階数6,6,8。全a,b,cの零値は外さず、最高直線の正則性と固定全ASにより全域Bを得る。
 一交換子m5ではsupport_twistの入力を全二次数(2,2)96語、重み(0,0,1,1)、または全異24語とppqq全6語、重み(0,1,0,1)とする。全指標2、元中山指数2、四乗根なので新指数0。前者はt=0と補空間Jordanの全域、後者はt非零でXを対角化できる稠密開。三固有値の原11方向行列でも、Y=Z=0,X対角にした全256最高係数の30語支持と巡回を恒等検算した。X²=0境界には別の既約quadric閉包証明を用い、CY twistの全点延長を主張しない。
@@ -1399,4 +1399,16 @@ RP2については指定した基準点で、位置2,3の単項基底変更の�
 
 冪零旗は元の最高交叉から再構成し、(x,y,z,t)でopposite_diagonal=[-1,1,1,1]を用いる。全域を(C²-AZ²)(mu²-A lambda²)≠0,fj-g²=1へ可逆に置換し、f≠0でjを消去する。対称五方向x²,Qxy,Qxz,元の二純対称式のブロック係数七個を未定にした曲率と奇作用素x⊗t*から全160交叉式を解き、巡回から全480式を保証する。58支持の全二対向恒等式を公開checkerで確認。f=0は既約性と最高直線の正則性で別途含める。
 水平二元場は元の六関係と、原稿の導分Oreの六関係をverify_relation_symmetrizer.pyの--twistへ渡す。symbolsは六係数、automorphismはdiag(1,1,1,-1)、三つのminor_columnsは全て[1,2,3,6,7,11]。自己同型性と両包含が恒等成立し、三小行列式は-1,-1,1。全例外値にも同じ証明が適用される。
-水平二重点の次手を再現するには、固定第二族(v,m)=(0,0)と(1,2)の六関係から最高核を取り、verify_external_finite_window.pyの線型証明器を用いる。前者はopp14,affT<=76,orbit60、後者はopp15,affT<=76,orbit61（good prime97）。前者の両対向核の二次元束のdetは定数倍s²t²、各根階数2である。Walshのz=0標準点に対する全四位置比較は未了。この値の一致を所属・同型の証明としない。
+水平二重点の零点は原稿のF0,F1,F2,F3でWalsh階数14のR=1,Q=sqrt2,N=0に送れる。公開verify_external_eighth_images.pyのmode=walsh14_anchorへ固定第二族(v,m)=(0,0)の六関係、原稿のbases、prime=97を渡す。全480交叉から最高を回収し、全256係数と隣接6・対向14、Schur接空間上界76・軌道60を確認する。Walsh所属と次元76から初めて局所次元76・唯一成分を結論する。
+
+### 一交換子半単純m3の全水平被覆と非水平の次入力
+2026-12-10、固定57f6b7e615d4b97135d688f11752f98841d9eb6fのresearch/proofs以下を単独担当が全文確認した。
+
+| 固定ファイル（.tex） | blob | 採用範囲 |
+| --- | --- | --- |
+| SCALAR_MINUS_ONE_ODD_STAR_FOUR_HORIZONTAL_POINTS | d45a4a0dd149f7c21af8932f971dec35fc782a74 | 全h(h²(N+1)-1)≠0、全AS Koszul filtration、全同型。共通Gと階数族で全Walsh像を新たに証明 |
+| SCALAR_MINUS_ONE_ODD_STAR_GRAPH_UNCOUPLED_COMPLETE | 7ada3f700382ae1bf8a0ac00c57a257d0e2b5ab3 | 次手。V=0全候補GT、自由基底と全次数Hilbert、12次までの有限必要十分AS判定、認証点(1,0,1)、全群。indexed所属は未決 |
+
+水平比較族の再現は原稿のA,V,Cを固定源の対称・曲率・奇作用素構成に入れ、u=(1+rb²)/(1-rb²),v=2b/(1-rb²)を代入する。公開checkerのmode=rank_six_family、parameters=[r,b,M]、unit_polynomials=[1-rb²,1+rb²]、minor_rows=minor_columns=[1,2,3,4,5,7]、point=(0,0,0)、bases=原稿F0..F3、prime=97とする。全分母と小行列式の単元性、全Schur零、巡回、特殊点の全四位置Walsh比較を検査する。中間ASは検証も主張もしない。独立に四単点源の原五方向行列から最高を構成し、全480交叉と共通G後の全256係数一致をQ(i)(h,N)で確認した。Gでの係数比較はr=1,u=i(h-h^-1)/2,v=i(h+h^-1)/2,M=-(h²-1)N/4、交差束係数=-(h²+1)N/4。u=0,-1は稠密開からの全AS閉包で扱い、N=0を除外しない。
+
+統合入口SCALAR_MINUS_ONE_ODD_STAR_GRAPH_DIAGONAL_NONZERO.tex（固定同commit、blob01d5cf7dd11cf923a307dc921593621c25e1955b）を全文確認した。二つの対角表の全AS判定と末尾cor:minus-star-semisimple-rank-three-coverageを読取。全半単純m3は単根平方束、水平束、graph束で尽きる。平方束も未処理でありgraphだけが残るとはしない。graphは恒等特異水平束、結合rank0,1,2の完全表を必要に応じ選択取得する。GT認証点(1,0,1)はopp14,affT<=76,orbit61、一般候補(5/4,3/4,2)はopp16,affT<=76,orbit61、双方good97。対角二位置符号は両点で失敗したが、任意基底での所属・非所属は未決。一般候補のASは別途必要十分条件を検査する必要がある。

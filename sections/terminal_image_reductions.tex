@@ -1895,6 +1895,103 @@ $\lambda=0$ または $\mu=0$ も、指定した二単元が非零である限�
 通常twistはindexed同型を与えるので元の全族も $\mathcal L$ に属する。
 \end{proof}
 
+\begin{theorem}[水平二重点族の全Walsh像]
+\label{thm:scalar-minus-horizontal-double-walsh}
+固定\path{SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE.tex}の第二族の
+全 $(v,m)\in\mathbb A^2$ は、Walsh75次元成分 $\mathcal W$ に入る。
+$(v,m)=(0,0)$ は定理\ref{thm:walsh-rank-fourteen-orbits}の座標 $z=0$、
+すなわち階数14の唯一の最小周期1類であり、周囲の窓空間で滑らかである。
+従ってこの点を通る成分は $\mathcal W$ だけである。
+\end{theorem}
+\begin{proof}
+源の文字順 $(x,y,z,t)$、$i^2=-1$、$\zeta=(1+i)/\sqrt2$ を用いる。
+零点での四位置の基底変換を次の列作用行列で与える。
+\[
+\begin{split}
+ F_0&=\begin{pmatrix}0&1&i&0\\-\zeta&0&0&\zeta^{-1}\\0&i&1&0\\i&0&0&1\end{pmatrix},\qquad
+ F_1=\begin{pmatrix}1&0&0&i\\0&i\zeta&\zeta&0\\i\zeta&0&0&\zeta\\0&\zeta^{-1}&\zeta&0\end{pmatrix},\\
+ F_2&=\begin{pmatrix}0&i&-1&0\\\zeta^{-1}&0&0&i\zeta^{-1}\\0&-1&i&0\\1&0&0&-i\end{pmatrix},\qquad
+ F_3=\begin{pmatrix}-\zeta&0&0&\zeta^{-1}\\0&1&-i&0\\1&0&0&-i\\0&1&i&0\end{pmatrix}.
+\end{split}
+\]
+四行列は全て可逆である。最高テンソルを $w$ とすると
+$(F_0\otimes F_1\otimes F_2\otimes F_3)w$ は、
+定理\ref{thm:walsh-rank-fourteen-orbits}の四直線基底における
+$R=1,Q=\sqrt2,N=0$ の表示の非零スカラー倍となる。
+\path{verify_external_eighth_images.py}の\texttt{walsh14\_anchor}は、
+元の六関係から全480式の最高核を取り、四行列の可逆性と全256係数の一致を
+$\mathbb Q(i,\sqrt2)$ 上で検査する。両隣接階数は6、対向階数は14である。
+これは対向核束やその固有値だけの比較でなく、四位置の実際の同型である。
+
+同じ有理最高テンソルを良素数97で還元すると、二隣接切断はともに階数6であり、
+全Schur微分200行の階数は180である。従って標数零のアフィン接空間次元は高々76。
+上で肯定的に同定した $\mathcal W$ のアフィン次元は76なので、局所次元も接空間次元も76である。
+この上界はAS性を追加しない二隣接階数条件の局所スキームにも適用される。
+局所環は正則となり、通過成分は一つである。軌道次元60は別の値であり、この次元論に代用しない。
+
+全係数平面のAS性には固定源の全域PBW証明を用いる。
+各次数の次元は一定なので、各次数の有限表示加群はこの被約基底上で局所自由であり、
+実際の全次数平坦族となる。最高核直線も全域で正則に変わる。
+その既約な像閉包は零点を通る一つの成分に含まれるため、全平面が $\mathcal W$ に属する。
+非零点での対向階数や安定群が一定であるとは仮定しない。
+源は通常gradedなので全点の最小周期は1である。
+\end{proof}
+
+\begin{theorem}[一交換子の全水平束の被覆]
+\label{thm:scalar-minus-horizontal-cover}
+スカラー負中山・一交換子・半単純混合階数3で、対称射影が水平束となる全AS対象は
+$\mathcal L\cup\mathcal W$ に入る。二元場族は $\mathcal L$、
+二重点族と四単点族はともに $\mathcal W$ に入る。
+\end{theorem}
+\begin{proof}
+固定\path{SCALAR_MINUS_ONE_ODD_STAR_HORIZONTAL_COMPLETE.tex}はこの三族による全被覆を与える。
+前二族は上の結果によるので、固定\path{SCALAR_MINUS_ONE_ODD_STAR_FOUR_HORIZONTAL_POINTS.tex}の
+全 $h\ne0$, $N\in k$, $h^2(N+1)-1\ne0$ を扱う。
+
+二重点から四単点へ動く比較族を作る。新しい母数 $r,b,M$ に対し
+\[
+ u=\frac{1+rb^2}{1-rb^2},\qquad v=\frac{2b}{1-rb^2},\qquad
+ u^2-rv^2=1,\qquad (1-rb^2)(1+rb^2)\ne0
+\]
+とする。水平形式の束を $r x^2+y^2+z^2,\{x,y\}$ とし、
+固定源の対称五方向と曲率による構成で、三対称混合方向のブロック、交差ブロック、束のブロックを
+それぞれ次の比較データで指定する。
+\[
+ A=\operatorname{diag}(0,0,1),\quad
+ V=\begin{pmatrix}u&rv\\v&u\\0&0\end{pmatrix},\quad
+ C=\begin{pmatrix}M&Mr v/u\\Mr v/u&1+Mr\end{pmatrix}.
+\]
+奇作用素は $\operatorname{diag}(0,0,0,1)$ のままとする。
+係数は $k[r,b,M,1/((1-rb^2)(1+rb^2))]$ 上で正則である。
+最高四テンソルの $01|23$ 行列で、行・列をともに $1,2,3,4,5,7$（語の零始まり辞書順）に取ると、
+六次小行列式は $4u^2$、全Schur余りは零である。
+テンソルは巡回するので四つの隣接切断は全域で階数6を保つ。
+\path{verify_external_eighth_images.py}の\texttt{rank\_six\_family}は全係数の分母、
+この小行列式の単元性、全Schur恒等式を検査し、$(r,b,M)=(0,0,0)$ を
+前定理のWalsh零点に同定する。
+基底は既約で、零点を通る二階数条件の周囲の成分は唯一だから、全比較族の像は $\mathcal W$ に入る。
+ここでは比較族の全中間ファイバーがASであるとは主張しない。
+実際に必要なのは、この有限型階数スキームへの正則写像と肯定的な滑らか点である。
+
+四単点の源をこの族へ送る共通基底変換は、源の順序 $(x,y,z,t)$ で
+\[
+ G=\begin{pmatrix}0&1&i&0\\0&1&-i&0\\1&0&0&0\\0&0&0&-2i\end{pmatrix},\quad
+ \det G=-4
+\]
+である。全体倍率 $-1/4$ を施すと、上のデータで
+\[
+ r=1,\qquad u=\frac{i(h-h^{-1})}{2},\qquad
+ v=\frac{i(h+h^{-1})}{2},\qquad M=-\frac{(h^2-1)N}{4}
+\]
+となる。$u\ne0,-1$ なら $b=v/(u+1)$ と戻せる。
+元の六関係からの最高交叉全480式と、共通基底変換後の全256係数の一致を
+$\mathbb Q(i)(h,N)$ で確認する。
+これで四単点源の稠密開が $\mathcal W$ に入る。
+全源の係数域 $h(h^2(N+1)-1)\ne0$ は既約であり、
+除外した有限個の $h$ や $N=0$ でも固定入力のKoszul filtrationによりAS、最高直線は正則である。
+閉包への包含により全AS域を得る。三源とも通常graded表示を持つので全点の最小周期は1である。
+\end{proof}
+
 \begin{theorem}[三つの符号付き通常成分は負成分へ合流する]
 \label{thm:signed-three-sources-negative-component}
 固定as4の\path{MODULI_SIGNED_FOUR_ODD.tex}と
