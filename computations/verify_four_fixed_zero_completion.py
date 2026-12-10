@@ -74,14 +74,121 @@ def certificate():
     assert all(m[4*word[0]+word[1], 4*word[2]+word[3]] == 0
                for word in WORDS
                if any(word[j] == word[(j+1) % 4] for j in range(4)))
+    fibers = whole_fibers(q0, k, cross, zeros, z0, theta, u, b, c, d)
     return {'status': 'PASS', 'coefficient_ring': 'Q[theta,u,b,c,d,z]',
             'units': 'theta*(theta^2-1)*u*(b*d-c^2)',
             'zero_completion_base_dimension': 4,
             'exhaustive_linear_minor': str(minor),
             'Q_determinant': str(q0.det()),
             'nonzero_kernel_vector': True, 'whole_affine_line_of_completions': True,
-            'scope': 'All rank-six candidates in this frame satisfy rank(L)<=17. '
-                     'The displayed line is not claimed to exhaust special fibers or to be all AS.'}
+            'whole_zero_base_fibers': fibers,
+            'scope': 'Every geometric fiber over the zero-completion base is an affine line '
+                     'or the exceptional affine plane. The manuscript proves its full AS '
+                     'criterion and Ore membership from the exact relation comparison.'}
+
+
+def whole_fibers(q, k, cross, zeros, zstar, theta, u, b, c, d):
+    pairs = [(i, j) for i in range(6) for j in range(i, 6)]
+    linear = s.Matrix.hstack(*(s.Matrix([(k.T*q*v+v.T*q*k)[i, j]
+                                        for i, j in pairs]) for v in cross))
+    rows_d = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 19]
+    cols_d = list(range(17))
+    rows_b = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 19]
+    cols_b = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17]
+    factor = 32*theta**3*u**5*(theta**2-1)**3*(b*d-c**2)**5
+    for rows, cols, extra in [(rows_d, cols_d, d*d), (rows_b, cols_b, b*b)]:
+        assert s.expand(linear.extract(rows, cols).det(method='domain-ge')
+                        - factor*extra) == 0
+    # The remaining stratum has b=d=0 and c a unit. Its kernel has dimension 2.
+    qe = q.subs({b: 0, d: 0})
+    le = linear.subs({b: 0, d: 0})
+    rows_e = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 19]
+    cols_e = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 17]
+    minor_e = 8*c**11*theta**3*u**5*(theta**2-1)**2
+    assert s.expand(le.extract(rows_e, cols_e).det(method='domain-ge')-minor_e) == 0
+    z0 = zstar.subs({b: 0, d: 0})/c
+    z1 = s.Matrix([[0, 0, 0, -1, 0, -1], [0, 0, 0, 0, -1, 0],
+                   [0, 0, -1, 0, 0, 0], [0, 0, 0, 1, 0, 1],
+                   [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0]])
+    vmat = s.Matrix.hstack(*(s.Matrix(list(v)) for v in cross))
+    for v in [z0, z1]:
+        assert s.linsolve((vmat, s.Matrix(list(v)))) != s.EmptySet
+        assert (k.T*qe*v+v.T*qe*k).applyfunc(s.expand) == s.zeros(6)
+    assert z0[1, 1] == z1[5, 0] == 1 and z0[5, 0] == z1[1, 1] == 0
+    r, h = s.symbols('r h')
+    zz = r*z0+h*z1
+    ee = k.T*qe*k/4+zz.T*qe*zz
+    assert all(s.expand(ee[i, j]) == 0 for i, j in zeros)
+
+    def relations(qq, z):
+        result = []
+        for reverse, cc in [(False, k/2+z), (True, -k/2+z)]:
+            rr = s.zeros(6, 16)
+            for i in range(6):
+                rr[i, A[i]] = 1
+                for j in range(6):
+                    rr[i, B[j]] = (qq*cc)[i, j]
+            if reverse:
+                rr = rr.extract([3, 4, 5, 0, 1, 2],
+                                [4*(j % 4)+j//4 for j in range(16)])
+            result.append(rr)
+        assert (result[0]-result[1]).applyfunc(s.expand) == s.zeros(6, 16)
+        return result[0]
+
+    z = s.Symbol('z')
+    line = relations(q, z*zstar)
+    plane = relations(qe, zz)
+    # The line's two-dimensional letter block has square -det(B).
+    j = s.Matrix([[c, -b], [d, -c]])
+    assert j*j == -(b*d-c*c)*s.eye(2)
+    # Explicit coefficient identities used by the diagonalization argument.
+    for i in range(2):
+        assert s.expand(line[1+i, 4+2+i] - ((b*d-c*c)*z-theta*j[i, i]/2)) == 0
+        assert s.expand(line[4+i, 4*(2+i)+1] - ((b*d-c*c)*z+theta*j[i, i]/2)) == 0
+        for j0 in range(2):
+            if j0 != i:
+                assert s.expand(line[1+i, 4+2+j0]+theta*j[i, j0]/2) == 0
+                assert s.expand(line[4+i, 4*(2+j0)+1]-theta*j[i, j0]/2) == 0
+            assert s.expand(line[1+i, 4*(2+j0)+1]-j[i, j0]/2) == 0
+            assert s.expand(line[4+i, 4+2+j0]+j[i, j0]/2) == 0
+    for i in [0, 3]:
+        assert line[i, 11] == -u/2 and line[i, 14] == u/2
+
+    sigma = s.Matrix([[-(r-theta/2), c*(r*r-theta*theta/4-h*h+s.Rational(1, 4))],
+                      [-1/c, r+theta/2]])/(h+s.Rational(1, 2))
+    inverse = s.Matrix([[-(r+theta/2), c*(r*r-theta*theta/4-h*h+s.Rational(1, 4))],
+                        [-1/c, r-theta/2]])/(h-s.Rational(1, 2))
+    det = -(h-s.Rational(1, 2))/(h+s.Rational(1, 2))
+    assert s.cancel(sigma.det()-det) == 0
+    assert (sigma*inverse-s.eye(2)).applyfunc(s.cancel) == s.zeros(2)
+    ore = s.zeros(6, 16)
+    ore[0, 1], ore[0, 4] = 1, -1
+    for row, letter, action in [(1, 2, sigma), (3, 3, inverse)]:
+        for i in range(2):
+            ore[row+i, 4*letter+i] = 1
+            for j0 in range(2):
+                ore[row+i, 4*j0+letter] = -action[i, j0]
+    ore[5, 14], ore[5, 11] = 1, -det
+    ore[5, 1] = 1/(u*(h+s.Rational(1, 2)))
+    change = ore.extract(range(6), A)
+    assert (ore-change*plane).applyfunc(s.cancel) == s.zeros(6, 16)
+    assert s.cancel(change.det()+1/(c*c*u*(h-s.Rational(1, 2))
+                                         *(h+s.Rational(1, 2))**2)) == 0
+    # On the two excluded lines, a displayed relation is a nonzero pure tensor.
+    for value, row, letter in [(s.Rational(1, 2), 2, 3),
+                               (-s.Rational(1, 2), 1, 2)]:
+        rr = plane[row, :].subs(h, value)
+        assert rr[letter] == 1
+        assert all(not s.expand(rr[j0]) for j0 in range(16)
+                   if j0 not in [letter, 4+letter])
+    return {'line_rank': 17, 'plane_rank': 16,
+            'line_minor_common_factor': str(s.factor(factor)),
+            'plane_minor': str(s.factor(minor_e)),
+            'plane_kernel_dimension': 2, 'entire_plane_completes': True,
+            'both_parities_same_relations': True,
+            'plane_AS_condition': 'h^2 != 1/4',
+            'line_all_AS_via_diagonalization': True,
+            'exact_matrix_Ore_relation_comparison': True}
 
 
 if __name__ == '__main__':

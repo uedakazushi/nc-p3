@@ -5566,6 +5566,126 @@ $Z=0$ の場合にも上の $Z_*$ がある。定義域は18次元だから階�
 全次数AS性や、この直線が特殊ファイバー全体を尽くすことは主張しない。
 \end{proof}
 
+\begin{theorem}[零完成基底の全ファイバーと全AS点のOre所属]
+\label{thm:four-fixed-zero-base-ore}
+命題\ref{prop:four-fixed-zero-completion-rank-drop}の記号で
+$\Delta=bd-c^2$ と置く。各固定 $(Q,h)$ の全完成スキームは次の通りである。
+\begin{enumerate}
+\item $(b,d)\ne(0,0)$ なら $\mathscr L$ の階数は17であり、
+完成スキームは正確に $Z=zZ_*$、$z\in\mathbb A^1$ である。
+全ての点が標準14641型quadratic Koszul左右AS正則である。
+\item $b=d=0$ なら $c\ne0$ であり、$\mathscr L$ の階数は16である。
+$Z_0=Z_*/c$ とし
+\[
+ Z_1=\begin{pmatrix}
+ 0&0&0&-1&0&-1\\
+ 0&0&0&0&-1&0\\
+ 0&0&-1&0&0&0\\
+ 0&0&0&1&0&1\\
+ 0&1&0&0&0&0\\
+ 1&0&0&0&0&0
+ \end{pmatrix}
+\]
+と置くと、完成スキームは正確に $Z=rZ_0+sZ_1$、$(r,s)\in\mathbb A^2$ である。
+そのAS条件は $s^2\ne1/4$ と同値である。
+\end{enumerate}
+この全零完成基底の全AS点はOre成分 $\mathcal Q$ に属し、最小周期は1である。
+各ファイバーは被約であるが、基底全体上の完成族の平坦性は主張しない。
+また、一般の完成基底や $\mathcal C_P$ の被覆・同定をこの定理で結論しない。
+\end{theorem}
+\begin{proof}[全完成ファイバー]
+$\mathscr L(Z)$ の上三角21成分を行順に取り、
+\path{universal\_cross\_space}の18基底を列順に取る。
+\path{verify_four_fixed_zero_completion.py} は二つの17次小行列として
+\[
+ 32d^2\theta^3u^5(\theta^2-1)^3\Delta^5,
+ \qquad
+ 32b^2\theta^3u^5(\theta^2-1)^3\Delta^5
+\]
+を正確に検算する。前命題の非零核元と合わせ、$(b,d)\ne(0,0)$ で核は
+ちょうど $kZ_*$ となる。全 $zZ_*$ が完成することは既証である。
+
+$b=d=0$ では同検証器の16次小行列は
+$8c^{11}\theta^3u^5(\theta^2-1)^2$ で、全許容域で単元である。
+表示した二行列は独立な核元で、$Z=rZ_0+sZ_1$ を
+\eqref{eq:four-fixed-completion-quadrics}へ代入すると九式が全て恒等零となる。
+これで核の尽性と全二次条件の消滅が全母数で従う。
+元の階数小行列式スキームとの同型は命題\ref{prop:four-fixed-veronese-completion}によるので、
+閉点の個数だけでなく、各全ファイバーのスキームが直線または平面である。
+\end{proof}
+\begin{proof}[例外平面の必要十分AS条件と肯定的所属]
+文字を $(a,v,x,y)=(x_0,x_1,x_2,x_3)$ と書く。
+二隣接切断の六関係空間は同一であり、例外平面では次の通常関係となる：
+\[
+\begin{aligned}
+ av=va&=-u\bigl((s-\tfrac12)xy+(s+\tfrac12)yx\bigr),\\
+ ax&=c(r+\tfrac\theta2)vx-c(s+\tfrac12)xv,\\
+ xa&=-c(s-\tfrac12)vx+c(r-\tfrac\theta2)xv,\\
+ ay&=c(r-\tfrac\theta2)vy-c(s-\tfrac12)yv,\\
+ ya&=-c(s+\tfrac12)vy+c(r+\tfrac\theta2)yv.
+\end{aligned}
+\]
+この表示は $R_0$ を $[I,Q(K_0/2+Z)]$ で、$R_1$ を
+$[I,Q(-K_0/2+Z)]$ の語の反転で回収すれば、全係数で直接得られる。
+四位置のうち二つだけの一致から通常表示を推測してはいない。
+正二周期性により残る二辺も同じである。
+
+$s^2\ne1/4$ とする。$U=ka\oplus kv$ 上の自己同型を
+\[
+ \begin{pmatrix}\sigma(a)\\\sigma(v)\end{pmatrix}
+ =\frac1{s+1/2}
+ \begin{pmatrix}
+ -(r-\theta/2)&c(r^2-\theta^2/4-s^2+1/4)\\
+ -1/c&r+\theta/2
+ \end{pmatrix}
+ \begin{pmatrix}a\\v\end{pmatrix}
+\]
+と取ると
+\[
+ \det\sigma=-\frac{s-1/2}{s+1/2},\qquad
+ f=-\frac{av}{u(s+1/2)}
+\]
+であり、六関係は正確に
+$\operatorname{Sym}(U)[x;\sigma][y;\tau,\delta]$ の関係である。
+ここで $\tau|_U=\sigma^{-1}$、$\tau(x)=(\det\sigma)x$、
+$\delta|_U=0$、$\delta(x)=f$ とする。
+元の六関係基底からこのOre関係基底への変換の行列式は
+\[
+       -\frac1{c^2u(s-1/2)(s+1/2)^2}
+\]
+なので、比較に追加の例外値はない。
+命題\ref{prop:central-pbw-matrix-ore-family}により、全次数AS性、PBW・Koszul性、
+$\mathcal Q$ への所属と最小周期1を得る。$\sigma$ の重根・Jordan型も除かない。
+
+$s=1/2$ では $(a-c(r-\theta/2)v)y$ が、
+$s=-1/2$ では $(a-c(r+\theta/2)v)x$ が非零純テンソル関係である。
+定理\ref{thm:all-as-semistable}の必要条件から、これらの全点は標準ASではない。
+従って上の開条件は必要でも十分でもある。
+\end{proof}
+\begin{proof}[直線型の全点を例外平面へ移す基底変換]
+一般の $b,c,d$ に対し
+\[
+ J=\begin{pmatrix}c&-b\\d&-c\end{pmatrix},\qquad J^2=-\Delta I,
+ \qquad X=\begin{pmatrix}x\\y\end{pmatrix}
+\]
+と置く。$Z=zZ_*$ の二つの関係空間はやはり一致し、六関係は
+\[
+ av=va=\frac u2(xy-yx),\qquad
+ aX=-\Delta z\,vX+\frac\theta2JvX-\frac12JXv,\qquad
+ Xa=\frac12JvX-\Delta z\,Xv-\frac\theta2JXv
+\]
+である。$\Delta\ne0$ なので、$k^2=-\Delta$ を選び、
+$PJP^{-1}=\operatorname{diag}(k,-k)$ となる $P\in\mathrm{GL}_2$ が存在する。
+全位置で文字 $X$ を $PX$ に変えると、
+これは先の例外平面の
+\[
+              c'=k,\qquad u'=u/\det P,\qquad r=kz,\qquad s=0
+\]
+の六関係に一致する。$[ (PX)_1,(PX)_2]=\det(P)[x,y]$ も用いた。
+$s=0$ は常に正則開に入るので、直線型の全点についても肯定的なOre所属が従う。
+この基底変換は通常graded同型を与えるため、添字保持同型も与える。
+\end{proof}
+
 \begin{corollary}[有限完成ファイバーの偶数長と階数十七域]
 \label{cor:four-fixed-finite-completions-even}
 前命題の係数域で、非空な零次元完成ファイバーは $Z=0$ を含まず、

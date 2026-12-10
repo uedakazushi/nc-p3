@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-09 / v180
+# 依存・一次文献・証明位置 — 2026-12-09 / v181
 
 ## 共鳴二成分所属の構造的入力
 
@@ -1626,3 +1626,6 @@ MODULI_MIXED_FIVE_COMPLETE.tex（blob26eeacebe18ab26b5f277ace7b2bc977e14fbd47）
 ### 四固定点枠の零完成層と普遍階数上界
 新定理に新しい外部入力はない。verify_four_fixed_zero_completion.pyは48語軌道からの普遍交差空間を用い、Qの12係数の線型9式を生成する。全theta(theta²-1)≠0で単元となる8次小行列により零完成基底を4母数で尽くし、Zstarの非零2次小行列bd-c²、全zZstarのSchur式と反対交換した全ブロックをQ上で確認する。有限ファイバーの偶数長とrank17時の被約二点は本文の代数的証明による。全AS性を主張していない。
 次手用に固定CY_ZERO_COMMUTATORS_FOUR_SIMPLE_FULL_SHARED_INVERTIBLE_REDUCTION.tex（blob78284d3ff4a4a3d78a84aefc9c8e2621be737258、1–145）とIMAGINARY_BOUNDARY_COMPLETE.tex（blobfc35d01c7a4c022f5fd0950293a484077967394e、1–130）を選択再確認した。全許容P開域と全J_hの通常Aut=Gmを採用する。後者の全次数証明は既存の固定入力。これだけで全四位置群の有限性や全gradedファイバーの一意性は主張しない。
+
+### 零完成基底の全ファイバーと行列Oreへの帰着
+新しい外部入力はない。既存の行列Ore全母数定理と全標準ASの純関係不在を用いる。verify_four_fixed_zero_completion.pyを拡張し、b²/d²を因子に持つ17次小行列とb=d=0で単元の16次小行列、例外核二基底、全二次式、二辺関係の一致、Ore六関係の基底変換行列式をQ上で検証した。全AS性は既存OreのPBW・Liu–Wang–Wu入力による。有限次数検査を全AS性へ昇格していない。
