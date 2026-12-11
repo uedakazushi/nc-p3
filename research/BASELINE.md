@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v215
+# 依存・一次文献・証明位置 — 2026-12-11 / v216
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -39,6 +39,10 @@
 `prop:finite-two-neighbor-four-cycles` は全ファイバーが被約二点の各頂点で、別の辺を選び反転する部分操作Tを定める。多重辺と自己辺がないのでT4=cは相異なる四頂点の一意な四角形を与える。テンソル復元の有限検査・全次数AS認証を別に課し、この範囲の同型と周期だけを第一辺のS20軌道へ還元する。四位置の正規な唯一の八次式は十分な範囲条件で、全AS点に仮定しない。系 `cor:two-window-extension` の本文・証明を再読し、点ごとの交叉テンソル復元には三文字評価同型が不要なことを確認した。従って階数19もこの四角形判定に含むが、既存の形式局所モデルを階数19へ拡張してはいない。
 
 `computations/verify_finite_edge_projection_examples.py` は有理数上の二つの既知辺について、固定平方根接次元と反転三次交叉次元を両向きで再現する。入力は既存 `verify_finite_square_tangent_instantons.py:edge` の電荷4モナド辺、および `verify_reversible_edge_contact_threshold.py:elliptic_edge_basis` と同じ有理Gram入力（法pへ落とす前のもの）。結果はそれぞれ(1,4)/(0,0)、(0,4)/(0,4)。今回の新検算は線型代数のみで、有限辺・AS認証や既存Gröbner計算の再実行ではない。全域への推論には使わない。
+
+`prop:contact-quartic-root-quasifinite` は、三文字評価同型の有限窓で第一辺を固定した補完の開部分を、pの全ファイバーの開部分として使う。固定辺の二文字の基底・点標識を保つと、第三位置の異なるC点は新しい二基底変更で異なる補完となる。`sections/finite_edge_contact_quartic.tex:cor:one-contact-quartic-unconditional-two-completions` と直前の `thm:contact-quartic-exceptional-divisor-rigidity` の本文・証明を選択読取した。固定四次式で高々二表示なので、共通四次式一本なら補完の開部分は零次元、相手辺は準有限となる。非被約厚み・接次元零を結論していない。
+
+`sections/finite_edge_contact_tangent_bound.tex:thm:multiple-contact-quartic-derivative-filter` と `cor:contact-pencil-finite-fibre-count` の本文・証明も選択読取。全三文字評価が同型の二辺では反対位置が異なり、非両対称の微分条件rank D_F≤b+14を使える。補完の開部分から射影行列式を取る射は、各四次式で高々二表示なので準有限である。従ってファイバー局所次元≤dim Theta≤b−1を得て、Thetaが零次元なら準有限性が従う。正次元ファイバーはdim Theta≥1を強制し、b=2では射影直線全体となるため全17次小行列式が鉛筆の二係数について恒等零であり、正次元ファイバー局所次元はちょうど1である。これは必要条件だけであり、実現性・AS性・正次元性の十分条件ではない。三文字階数19では補完がファイバーの開部分になることが未確認なので適用しない。新しい数値計算・外部一次資料読取はない。
 
 ## 共鳴二成分所属の構造的入力
 
