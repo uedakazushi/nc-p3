@@ -1,6 +1,6 @@
-# 外部入力：逐次正規切断による有限認識と純平方窓への適用
+# 外部入力：四重直線の有限Frobenius認識と逐次正規切断
 
-2026-12-11 / v5
+2026-12-11 / v6
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -12,7 +12,9 @@
 
 具体的な既存適用は、nc-p3 の非量子・対向階数8の等係数純平方窓である。二つの正規化作用を共通化せず、既存の14641型 Frobenius 双対と楕円グラフから認証できる。既存の位置別符号変更による共通対合の表示も、有効な補助証明書として保持する。
 
-四重直線商 S(δ) については、**逐次正規正則な二次二族による四次元AS持上げが存在する必要十分条件は、全δᵢが等しいこと**である。任意の両側無限列を扱い、δ、持上げの関係表示、切断列のいずれにも周期性を仮定しない。固定平方空間への横断性も仮定せず、有限双対と逆順の双対正規二切断から純二変数関係が一本であることを自動的に得て、三次剛性へ接続する。四周期では商自身の二移動周期条件 P₊∪P₋ より強い完全な存在判定となる。ただし、二次核が逐次正規列を持つとは仮定しない任意のAS持上げ全体は未分類である。
+四重直線商 S(δ) の八関係空間 Qᵢ に含まれる**全ての六関係候補 Rᵢ⊂Qᵢ では、二次双対の146410型Frobenius条件が、PBW・左右Koszul性を伴う四次元二項係数型AS正則性と同値**である。核の正規性、横断性、δや関係の周期性は入力に要らない。従って任意の両側δ列について、AS持上げが存在する必要十分条件は全δᵢが等しいことであり、全てのAS持上げの最小indexed周期は1である。高い二変数関係階数や一次零因子を持つ層は、この商クラスの未解決残余ではなくなる。
+
+明示二母数族 A(d,η) のindexed同型類と一周期graded模型のgraded同型類は、それぞれ集合として P¹⊔{*} に分類できる。これは四重直線への全持上げの同型分類でも、一般のAS4全分類でもない。nc-p3側の内部証明による四重直線の存在域・一周期性・既知十七成分被覆は保持し、新しい外部認識はその長い全AS純テンソル排除を入力としない独立な経路として位置付ける。
 
 純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。本ノートは一般の商認証と既存領域の証明義務を削減するものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。
 
@@ -20,7 +22,7 @@
 
 ### as-decidability 側
 
-以下は [as-decidability の固定 commit][as28] における相対 path と定理ラベルである。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
+以下は [as-decidability の固定 commit][as29] における相対 path と定理ラベルである。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
 | 正本の path | ラベル | 用いる内容 |
 |---|---|---|
@@ -36,9 +38,13 @@
 | `papers/sections/fourfold-dual-normal-obstruction.tex` | `fdno-binary-normal-family`、`fdno-two-normal-images`、`fdno-normal-lift-binary-rank` | 双対の二変数量子平面への射影。有限双対と逆順の双対正規二切断から全位置で dim(Rᵢ∩Tᵢ)=1 を得る。元の代数の整域性・Noether性や周期性は使わない。 |
 | 同上 | `fdno-complete-normal-lift-locus`、`fdno-finite-recognition-locus` | 任意の両側δ列に対する全逐次正規正則AS持上げの存在判定と、四周期の有限Frobenius・幅1逐次正規認識入力の存在域。いずれもδ一定が必要十分。 |
 | `papers/sections/fourfold-binary-rigidity.tex` | `fbr-rank-five-rigidity`、`fbr-rank-five-lift-locus`、`fbr-alternating-as-family` | 純二変数関係が一本の全層の三次剛性と、全逐次正規正則持上げへの適用。対称rank2では交代する交換子補正が残り得るが、商のδは一定となる。 |
+| `papers/sections/fourfold-dual-frobenius.tex` | `fdf-frobenius-binary-rank`、`fdf-binary-nondegenerate` | 正規性を仮定せず、有限146410型Frobenius双対だけから全位置の dim(Rᵢ∩Tᵢ)=1 と、その二変数関係の非退化性を得る。周期性や一般AS代数の整域性を使わない。 |
+| `papers/sections/fourfold-frobenius-pbw.tex` | `ffp-triangular-pbw`、`ffp-finite-frobenius-as`、`ffp-composable-domain`、`ffp-complete-lift-locus`、`ffp-effective-finite-test` | 四つの三次重なりによるPBW・Koszul認識。全六関係候補の有限Frobenius条件とAS性の同値、非零合成可能積の非消滅、全AS持上げの存在域δ一定、固定有限周期の有効な幅5判定。 |
+| `papers/sections/fourfold-lift-isomorphisms.tex` | `fli-one-period-model`、`fli-all-fourfold-lifts-one-period`、`fli-indexed-classification`、`fli-graded-classification`、`fli-marked-isomorphisms` | 全AS持上げの一周期化。明示族 A(d,η) の同型類集合 P¹⊔{*}、商の核を標識する同型と商写像を恒等で保つ同型の区別。全持上げの母数分類とはしない。 |
 | `code/verify_balanced_curve_certificates.py` | 具体模型の厳密再現コード | 非被約入力のグラフ、非定常係数の二次重なり、次数を交換する exact graph と二次双対の有限次数計算。一般切断定理や一般消去算法の実装とは区別する。 |
 | `code/verify_sequential_normal_recognition.py`、`code/verify_unbalanced_cycle_obstructions.py`、`code/verify_fourfold_normal_lifts.py` | 各具体例の厳密再現コード | Jordan例の普遍恒等式・全対合と有理数上の混合核、三成分例の全minorと最初のKoszul障害、四重直線商の周期条件と横断 chart の普遍三次恒等式。定理の全次数の証明と有限計算を区別する。 |
 | `code/verify_fourfold_dual_normal_obstruction.py`、`code/verify_fourfold_binary_rigidity.py` | 四重直線の射影・剛性・交代AS族の厳密再現コード | 双対射影と符号変換、重根を含む正規商の例、階数公式、交代族の重なりと双対対合を検算する。全位置の零の伝播・全次数の存在判定は数学的証明による。 |
+| `code/verify_fourfold_dual_frobenius.py`、`code/verify_fourfold_frobenius_pbw.py`、`code/verify_fourfold_lift_isomorphisms.py` | 有限認識・一周期化・同型式の厳密再現コード | 独立な位置別δによる双対の重なり、η=WZの正規性と混合対合、普遍四重なりと三次の20正規語、一周期化・内導分除去・同型の母数変換式を検算する。任意indexed列の全証明・同型の尽くし上げとは区別する。 |
 
 外部入力は D. Hernández Ruipérez, A. C. López Martín, D. Sánchez Gómez, C. Tejero Prieto, *Moduli Spaces of Semistable Sheaves on Singular Genus One Curves*, IMRN 2009, no. 23, 4428–4462, [arXiv:0806.2034v2](https://arxiv.org/abs/0806.2034v2), [DOI:10.1093/imrn/rnp094](https://doi.org/10.1093/imrn/rnp094)（HRLST09）の Proposition 1.13 と Theorem 1.20 である。対角イデアルによる Fourier–Mukai 変換の WIT 条件と Simpson 半安定性保存を用いる。任意束列の切断代数の Koszul 性はこの既知定理から導く系であり、HRLST09 自体の定理文とは区別する。一次資料の適用仮定の確認先は as-decidability の `research/LITERATURE.md` と上記一般切断節であり、この系および具体反例の新規性は未確認である。
 
@@ -46,7 +52,7 @@
 
 ### nc-p3 側
 
-確認対象の main は `628f21fedbb199a78334011e4e4744482129dbbf`（数学版1922）。AGENTS、研究方針、`scripts/research_context.py status` を確認した。既存適用の証明位置は以下の固定版を参照する。分類主担当は有限辺の補完incidenceとW/Bの成分比較を継続中であり、そのSTATE・課題・計算には介入していない。
+確認対象の main は `5be1565c64698bb33771fc9ec7e746e292f54551`（数学版1926）。最新mainへ安全にfast-forwardし、AGENTS、研究方針、STATE、`scripts/research_context.py status` を確認した。この版では内部の全AS純関係排除と外部のrank 5剛性から、四重直線への全AS持上げの存在域・一周期性・既知十七成分被覆が既に証明されている。本ノートはそれを保持し、外部の有限Frobenius認識と明示族の同型分類を追加の入力として整理する。分類主担当の有限辺の補完incidenceとW/Bの成分比較、そのSTATE・課題・計算には介入しない。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
@@ -56,6 +62,7 @@
 | [elliptic_reversible_pencil.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/elliptic_reversible_pencil.tex) | `thm:elliptic-pencil-all-as`、`thm:elliptic-pencil-integral-boundary`、`prop:elliptic-pencil-polygons`、`cor:elliptic-polygon-degree-balance` |
 | [additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/additive_pencil_boundary.tex) | `thm:additive-degree-balance`、`cor:reduced-quartic-conductor` |
 | [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
+| [global_component_coverage.tex（確認時のmain）](https://github.com/uedakazushi/nc-p3/blob/5be1565c64698bb33771fc9ec7e746e292f54551/sections/global_component_coverage.tex) | `thm:fourfold-line-all-as-lifts-period-one`。内部の全AS純関係排除を使う全AS持上げの存在域・一周期性と、固定graded分類を追加した既知十七成分被覆。 |
 
 確認済みの数学的入力は、定理本文・直接証明の該当箇所と一般認識への仮定対応である。保持する純平方の符号変換、共通数値類から評価核の帰納が閉じること、次数保存の平方判定、下記反例の支持部分空間による論証を点検した。nc-p3 の全係数計算・全依存証明の再監査や形式証明は行っていない。
 
@@ -206,57 +213,95 @@ as-decidability 側の有理数上の厳密計算では、二次提示の次数0
 
 この例は「総次数四と exact graph があれば商は Koszul」という一般化を反証する。**次数保存しない全ての束列が非Koszulであるとは主張しない。** また、別途の正則性の入力なしに、この商から ambient の非AS性を推論しない。反例の正本と全データは `gic-unbalanced-exact-graph` と上記再現コードに置く。
 
-## 四重直線商：全逐次正規正則持上げの存在域
+## 四重直線商：全六関係候補の有限Frobenius認識
 
-### 正確な結論と有限認識への適用
+### 入力、同値条件、存在域
 
-任意の両側無限列 δ=(δᵢ) に対し、標準八関係
+この節では標数零の代数閉体上で、任意の両側無限列 δ=(δᵢ) を取る。標準八関係
 
 ```text
 xx, yy, xy−yx, xw−wx, yw−wy, xz−zx, yz−zy, zw−wz+δᵢxy
 ```
 
-を持つ二次Z代数を S(δ) とする。`fdno-complete-normal-lift-locus` は、四次元二項係数型AS正則 A と左右正則な逐次正規二次族 q₀,q₁ によって A/(q₀,q₁)≅S(δ) と表せることが、**全δᵢが等しいことと同値**であると証明する。δ、持上げの関係表示、切断族のどれにも周期性を仮定しない。指定平方対への横断性や、最初の正規化によるpencil保存も不要である。
+の空間を Qᵢ とし、その二次Z代数を S(δ) とする。全位置の六次元部分空間 Rᵢ⊂Qᵢ から A=T(V)/(R) と E=A! を作る。これは A→S(δ) が次数一で同型となる全六関係候補を、商の指定生成矢に沿って表示したものである。
 
-四周期の有限認識入力については `fdno-finite-recognition-locus` が直接使える。全位置の146410型Frobenius双対、A上のq₀と第一の商上のq̄₁の幅1正規性、実際の商 A/(q₀,q₁)≅S(δ) を満たす四周期候補が存在するための必要十分条件は
+`ffp-finite-frobenius-as` は、この候補クラスで次の二条件が同値であることを証明する。
 
-$$
-\delta_0=\delta_1=\delta_2=\delta_3
-$$
+1. 全始点で E の幅0〜5の次元が (1,4,6,4,1,0) であり、幅4への全ての積対合 Eᵢ,ᵢ₊ᵣ×Eᵢ₊ᵣ,ᵢ₊₄→Eᵢ,ᵢ₊₄（0≤r≤4）が完全である。
+2. A は四次元二項係数型の左右AS正則代数である。
 
-である。低次数単射性・正規化自己同型・全次数正則性を入力に加えない。全 S(δ) の独立なKoszul認証と標準級数を一般認識定理へ渡せるので、この有限入力だけから列の正則性とambientのAS性を回復できる。十分性は `fnl-naive-as-locus` の一定係数Ore模型と二中心正則切断 x²,y² が与える。
+いずれの条件からも、固定した二変数基底変更後のPBW基底、左右Koszul性、全行の H_A(t)=(1−t)⁻⁴ が得られる。**核の正規列、幅1正規性、指定平方空間への横断性、既知の整域性・Noether性、δや関係の周期性は入力に含めない。** 一般の146410型Frobenius代数に対するAS判定ではなく、Rᵢ⊂Qᵢ という商の構造が不可欠である。
 
-### 双対射影が二変数関係を一本にする
-
-Qᵢを八関係の空間、Uᵢ=span{xᵢ,yᵢ}、Tᵢ=Qᵢ∩(Uᵢ⊗Uᵢ₊₁)=span{x²,y²,xy−yx} と置く。六次元 Rᵢ⊂Qᵢ を持つ候補の二次双対を E=A! とする。`fdno-normal-lift-binary-rank` は、各切断がその段で非零・幅1正規・幅1左右単射であり、Eの各行が十分大きな幅で零なら、全位置で
+`ffp-complete-lift-locus` により、任意の両側δ列に対するこのAS持上げの存在は、全δᵢが等しいことと同値である。十分性は、定数dごとのOre模型
 
 $$
-\dim(R_i\cap T_i)=1,
-\qquad \operatorname{rank}(R_i\longrightarrow Q_i/T_i)=5
+k[x,y,w][z;\partial],\qquad
+\partial(x)=\partial(y)=0,\quad\partial(w)=-dxy
 $$
 
-となることを与える。この補題の入力には、元のAのAS性、Frobenius性、整域性、Noether性、全次数正則性、周期性を要しない。有限周期の場合、Eの有限性は折り畳みが有限次元であるという条件でよい。
+と二つの中心正則切断 x²,y² が与える。必要性にはこの正規切断の構成を使わない。四周期では存在域は正確に δ₀=δ₁=δ₂=δ₃ となる。
 
-要点は双対の逆順二正規列を二変数量子平面へ写すことである。D=S(δ)! を W,Z で割った P は XY+YX=0 の平面であり、Xᵢ↦sᵢ、Yᵢ↦(−1)ⁱtᵢ により可換多項式環 k[s,t] のindexed表示と同型になる。第一の正規族の像は全零か、全位置で共通の二次式 F に比例する。非零の場合の一切断商 k[s,t]/F には、Fの因子でない一次式の正則性から左右socleがない。第二の像が一位置で零なら、幅1正規性により零が全位置へ伝播し、無限次元の一切断商がEの商として残って矛盾する。従って二つの射影は各位置で独立であり、次数二の制限写像 Qᵢ*→Tᵢ* の階数公式から上記の結論を得る。正規化が射影核を保つことは仮定しない。
+指定した共通の有限周期pのデータに限れば、`ffp-effective-finite-test` は、各位置の幅5までの双対次元と完全対合を有限行列で調べるAS判定を与える。その認証域は有効可構成で、必要な代数的基底変更後のPBW証明書も構成できる。幅5はこの商クラスに対する十分な判定範囲であり、最小性や一般のAS4候補での一様判定次数は主張しない。
 
-### rank 5 の層では商の係数が一定になる
+### 正規性を使わない双対の階数強制
 
-`fbr-rank-five-rigidity` は、全位置の dim(Rᵢ∩Tᵢ)=1、dim Aᵢ,ᵢ₊₃=20、A!ᵢ,ᵢ₊₅=0 からδの定常性を与える。ここでも周期性・正規性・Frobenius性は仮定しない。w,zの個数による重み濾過で、隣接する二変数関係の直線が異なれば三次元数が高々19になることを使い、その直線を一定にする。純平方の関係は双対の次数五消滅と両立しない。その後、三次の交換恒等式から四つの混合補正が一定となり、残る関係 zw−wz=Fᵢ に曲率式が課される。
-
-二変数関係の交代成分が非零ならFᵢも一定になる。対称rank2の場合には
+Uᵢ=span{xᵢ,yᵢ}、Tᵢ=Qᵢ∩(Uᵢ⊗Uᵢ₊₁)=span{x²,y²,xy−yx} と置く。D=S(δ)! の W,Z によるイデアルを Iᴰ とすると、P=D/Iᴰ は XY+YX=0 の二変数量子平面である。D→E の二次核 Lᵢ は二次元で、その P₂ への像の階数を kᵢ と書く。`fdf-frobenius-binary-rank` は、有限146410型Frobenius条件だけから kᵢ=2、従って
 
 $$
-F_i=F_{\mathrm{st}}+(-1)^i h,
-\qquad h\in k\,\overline{xy-yx}
+\dim(R_i\cap T_i)=1,\qquad
+\operatorname{rank}(R_i\longrightarrow Q_i/T_i)=5
 $$
 
-という交代成分だけが残り得る。しかしこの方向は可換商 S(δ) で消えるため、δを変えない。可換型に一見残る等差変動も、混合導分の曲率係数の比較で零となる。この直接計算によって周期平均は不要になり、任意の両側列を扱える。
+を全位置で導く。ここでの「有限」は各行が幅5以降で零であるという意味で、有限周期への折り畳みを仮定しない。
 
-指定平方空間 Kᵢ=span{x²,y²} に対する旧横断条件 Qᵢ=Rᵢ⊕Kᵢ は、この二変数条件より強い。旧 `fnl-transverse-rigidity` は有限周期の横断chartで三次元数20だけから全係数定常性を得る有効な結果として保持する。今回の双対射影は、この横断性を全AS対象から導くのではなく、逐次正規切断を持つ対象に必要な弱いrank 5 条件を自動的に与える。
+証明は ηᵢ=WᵢZᵢ₊₁ を使う。W,Z は全生成矢と反交換し、W²=Z²=0 であるから、I=(W,Z)⊂E は I²=(η)、I³=0 を満たし、ηは正規な族である。ηが一位置で零なら、Frobenius対合が低次数のsocleを許さないことにより全位置で零となる。この場合 I²=0 であり、
 
-### 交代する関係表示のAS例と残る範囲
+$$
+\dim I_{i,i+2}=3+k_i,\qquad
+(3+k_i)+(3+k_{i+2})\le6
+$$
 
-対称rank2の場合に全関係係数の定常性までは強められない。`fbr-alternating-as-family` は任意の d,η に対し
+が完全な E₂×E₂ 対合から従う。従って全kᵢ=0で、Eの商に無限なPが残って矛盾する。この不等式には周期平均も端点条件も不要である。
+
+ηが全位置で非零の場合は、Kᵢ,ⱼ={a∈Eᵢ,ⱼ｜ηᵢ₋₂a=0} が両側イデアルとなることをηの正規性から直接示す。F=E/K の各行は (1,r,1,0,…) となり、幅1の積対合が左右非退化である。W,ZはFで零なので r≤2 であり、非退化性からrは全位置で共通の1または2になる。r=1なら、各矢空間から一次元への射影がEの全二次関係を消す。Eの二次性により、三次の切断を課さない一矢の多項式Z代数への全射を得るため、Eの有限性と矛盾する。F自体が二次代数であるとは仮定しない。
+
+従ってr=2で、ηに続くX,Yの積の2×2行列τは可逆となる。四つの混合元 WX,WY,ZX,ZY の最高次数への積対合は
+
+$$
+\begin{pmatrix}0&-\tau\\ \tau&0\end{pmatrix}
+$$
+
+であり、その行列式は (det τ)² である。これら四元は独立で、ηはその線型包に入らないので dim I₂=5、従ってkᵢ=2となる。
+
+さらに `fdf-binary-nondegenerate` は、Rᵢ∩Tᵢ を生成する
+
+$$
+r_i=a_ix^2+g_i(xy-yx)+b_iy^2
+$$
+
+の係数行列が非退化、すなわち aᵢbᵢ+gᵢ²≠0 であることを同じ対合から導く。高い二変数関係階数や退化した純二変数関係はここで排除される。一般AS代数の整域性やnc-p3の全AS純テンソル排除は、この論証の前提ではない。
+
+正規二切断に対する `fdno-two-normal-images` と `fdno-normal-lift-binary-rank` も有効である。そちらはFrobenius対合を要しない弱い有限性の入力で動く独立な補題だが、今回の有限Frobenius候補を認証する際に正規性を追加する必要はない。
+
+### 三次剛性と四つの重なりから全次数へ進む
+
+E₃=4から二次双対の次元公式により A₃=4³−2·6·4+4=20 が従う。上記の階数条件と E₅=0 を `fbr-rank-five-rigidity` に渡すと、二変数関係の直線rと商のδは一定になり、混合関係も一定の導分 D_w,D_z で表される。この剛性には周期性を仮定しない。残る関係 zw−wz=Fᵢ は、rの交代成分が非零なら一定であり、rが対称なら
+
+$$
+F_i=F_{\mathrm{st}}+(-1)^ih,\qquad h\in k\,\overline{xy-yx}
+$$
+
+という交代成分だけを許す。この方向は商S(δ)で消え、δの変動を生じない。
+
+非退化なrは固定した二変数基底で量子平面またはJordan平面の形にでき、その二変数代数をD₀と書く。`ffp-triangular-pbw` では、w,zの個数を優先する語順を使い、六関係の先頭語を vu,wu,wv,zu,zv,zw とする。三次の重なりは wvu,zvu,zwu,zwv の四つだけである。20個の既約三次語は常にA₃を張り、A₃=20だから各重なりの差は零になる。添字付きDiamond lemmaにより全次数で uᵃvᵇwᶜzᵉ がPBW基底となり、左右Koszul性が従う。そのうえで有限Frobenius双対から左右AS正則性を得る。有限個の母数点の計算から全次数を外挿する証明ではない。
+
+`ffp-composable-domain` は、この候補クラスでは非零の合成可能な斉次元a,bに対してab≠0となることも導く。二変数関係の非退化性とPBW濾過の随伴次数環 D₀[w,z] を使う結論であり、一般AS4の整域性を先取りした仮定ではない。従って、非定常δの持上げを高い二変数関係階数や一次零因子の層に残す必要はない。
+
+### 全持上げの一周期性と明示二母数族の同型分類
+
+`fli-all-fourfold-lifts-one-period` により、ここで扱う**全AS持上げは通常graded代数のZ代数とindexed同型であり、最小正indexed周期は1**である。rの交代成分が非零なら全六関係は既に一定である。対称の場合は vu=−uv の基底で混合導分が内的になるので、w,zの一次変更によりそれを消し、最後に位置iのuを (−1)ⁱu へ移せば関係が一定になる。元の商写像を恒等で保つ座標変更であるとは主張しない。
+
+明示族 A(d,η) は
 
 $$
 x^2-y^2=0,\qquad [x,w]=[y,w]=[x,z]=[y,z]=0,
@@ -266,13 +311,33 @@ $$
 zw-wz=-\frac d2(xy+yx)+(-1)^i\eta(xy-yx)
 $$
 
-という二周期表示が標準AS代数を定め、q₀=x²、q₁=xy−yx が正規正則列で、商が S(d,d,d,d) になることを証明する。PBW基底、146410型双対の完全対合、切断の正則性を正本で確認する。η≠0なら指定表示の係数は交代するが、最小indexed周期が2であるとは主張しない。
+で与えられ、全d,ηでAS正則、q₀=x²、q₁=xy−yxは正規正則列、商はS(d)となる。u=(x+y)/2、v=(x−y)/2 の後、uᵢ↦(−1)ⁱu、vᵢ↦v、wᵢ↦w、zᵢ↦z によって、一周期graded模型
 
-d=η=0 は既存の非横断例 `fnl-nontransverse-example` である。u=(x+y)/2、v=(x−y)/2 により uv=−vu の量子平面と k[w,z] の積となり、q₀=u²+v²、q₁=−4uv である。第一の商は k[v,w,z] 上の基底1,uを持ち、u²=−v²から第二の元の正則性も従う。x²−y²∈R∩K なので旧横断条件は満たさないが、今回のrank 5 条件は満たす。この例の存在により、全係数定常化と商δの定常化を区別する必要がある。
+$$
+B(d,\eta):\quad uv=vu,\quad uw=-wu,\quad uz=-zu,\quad
+vw=wv,\quad vz=zv,\quad zw-wz=d(u^2+v^2)-4\eta uv
+$$
 
-**未分類なのは、二次核が逐次正規列を持つとは限らない任意のAS持上げ全体である。** 一般AS代数の整域性やnc-p3の全純テンソル排除を、この存在判定の入力には使っていない。任意の二次商への自動適用、全AS成分での二正規族の存在、全indexed同型類の分類も結論しない。
+を得る（`fli-one-period-model`）。切断核は定常な (v²−u²,uv) に移る。η≠0の二周期係数表示も最小周期2の例ではない。d=η=0 は指定平方対に非横断な既存例であり、その有効性も保たれる。
 
-この残余にも `fdno-linear-zero-divisor-obstruction` の必要条件がある。標数零の代数閉体上で、δが非定常な任意の標準AS持上げは、ある位置で dim(Rᵢ∩Tᵢ)≥2 となる。この射影的な直線は、Tᵢ内の純テンソルの二次曲線 ab+g²=0 と交わるため、非零一次矢 u∈Uᵢ、v∈Uᵢ₊₁ で uv=0 となるものが必ず存在する。従って未解決の非正規持上げは一次零因子を持つ層に限られる。これはAS性一般から整域性や一次零因子の不存在を仮定した排除ではなく、その残余層の存在を否定するものでもない。
+`fli-indexed-classification` と `fli-graded-classification` による同型条件は次のとおりである。
+
+| 母数 | 同型の必要十分条件 |
+|---|---|
+| d,d′≠0 | η²/d²=(η′)²/(d′)² |
+| d=d′=0、η,η′≠0 | 常に同型 |
+| d=η=0 | d′=η′=0 の場合に限る |
+
+従って明示族のindexed同型類と B(d,η) のgraded同型類は、それぞれ集合として
+
+$$
+\mathbb P^1(k)\sqcup\{*\},\qquad
+(d,\eta)\ne(0,0)\longmapsto[d^2:\eta^2],\quad(0,0)\longmapsto *
+$$
+
+に対応する。任意のindex shiftを許しても類は合併しない。moduli schemeやstackの同値は主張しない。核を標識し商の同型を許す場合の存在条件も同じだが、同じS(d)への指定商写像を恒等で保つ同型はη=η′の場合に限られる（`fli-marked-isomorphisms`）。この二母数族が全持上げを尽くすとは結論していない。
+
+nc-p3の `thm:fourfold-line-all-as-lifts-period-one` は、内部の全AS純関係排除を使って同じ全持上げの存在域と一周期性を得ている。今回の外部証明はその長い内部分類を入力にせず、有限Frobenius候補からAS性へ進む認識も与える。nc-p3の既知十七成分被覆は、一周期化の後に固定graded分類を用いる別の内部入力として保持する。一般AS4全体の分類は未解決であり、四重直線への全持上げの母数同型分類、各既知成分への所属と交叉の完全決定も、この外部結果からは従わない。
 
 ### 商自身の周期条件との比較
 
@@ -288,9 +353,9 @@ P_+=V(\delta_2-\delta_0,\delta_3-\delta_1),\qquad
 P_-=V(\delta_2+\delta_0,\delta_3+\delta_1)
 $$
 
-を与える。最後の正規正則切断 q について a q=qσ(a) に a=q を代入して約せば σ(qᵢ)=qᵢ₊₂ となり、最終商へ二移動同型が降りる（`snr-final-quotient-period`）。最初のq₀の正規化がpencilを保たないJordan例でもこの必要条件は有効である。
+を与える。ambientの正規化を商へ降ろす議論にはpencil保存を要するが、逐次正規正則列の最後の切断はそれ自身の正規化により最終商の二移動同型を与える（`snr-final-quotient-period`）。最初のq₀の作用と同一視してはならない。
 
-今回の対角条件は、この商の周期条件より厳しい。例えば (1,2,1,2) と (1,2,−1,−2) は二平面上にあるが、非横断も含む逐次正規正則AS持上げを持たない。商S(δ)自身のKoszul性・exact graphは全δで成り立つため、商の良性から持上げの存在を推論できない。nc-p3では、四重直線商を持つ候補について二正規切断の認識を試す際、対角外をその認識経路の全体から排除できる。正規列を指定しない候補そのものの非AS性へは読み替えない。
+全AS持上げの対角条件はこの商の周期条件より厳しい。例えば (1,2,1,2) と (1,2,−1,−2) は二平面上にあるが、正規性を指定しない全六関係候補の範囲でもAS持上げを持たない。商S(δ)自身のKoszul性・exact graphは全δで成立するため、商の良性や二移動周期だけから持上げの存在は従わない。nc-p3ではRᵢ⊂Qᵢを確認した上で、対角外を候補そのものの非AS性として排除できる。
 
 ## 具体的適用：純平方窓へそのまま適用する
 
@@ -398,10 +463,14 @@ nc-p3 の `prop:elliptic-pencil-polygons` は、環状有理曲線上で共通�
 
 ## 検証状態と利用方法
 
-数学的な確認は、四重直線の双対射影、重根を含む一切断商の左右socle消滅、全位置への零の伝播、純二変数関係の階数公式、rank 5 の重み濾過と曲率式、周期性を仮定しない全存在判定への接続の論理点検である。一般dの逐次認識、最終商の二移動周期、共通数値類の一般切断定理、非被約枝の次数保存、平方判定、二・三成分の非Koszul障害、純平方の既存適用と符号変換も保持する。HRLST09、Rees補題、双対化とKoszul降下の原典確認、およびas-decidabilityの具体模型の厳密計算は、同 repo の `research/LITERATURE.md`、`research/VALIDATION.md`、再現コードに分けて記録する。nc-p3 側では新しい係数計算、全依存監査、形式証明、TeX 本文の変更や再組版はしていない。一般AS窓の純テンソル排除には依存せず、その長い分類証明を今回再監査したともしていない。新規性は未確認である。
+四重直線の有限Frobenius認識について、正本には任意の両側indexed列に対する数学的証明がある。双対のηの零伝播、η=0の場合の位置別次元不等式、零化子Kの両側性、Fの完全対合、r=1から二次性で得る一矢多項式商、混合対合の符号と二変数関係の非退化性は、作成担当以外のAIによる独立の論理点検も受けている。rank 5剛性では周期性を使わないことと量子母数0,1,−1の各場合を確認し、三次元数20からの四重なり解消、一周期化への接続を点検した。明示族の同型分類にも本文の証明があり、任意同型の尽くし上げは有限個の母数点の計算によるものではない。
+
+計算の確認はこれらの証明と区別する。as-decidabilityの厳密再現コードは、有理数体上の独立な位置別母数、双対とPBWの重なり、混合対合、一周期化、内導分除去、同型の母数変換式を扱う。全indexed列の存在判定をコードだけから外挿せず、有限Frobenius条件の一般消去を全母数空間で実行したともしていない。人間による査読や形式証明器での検証は未実施であり、新規性も未確認である。
+
+一般dの逐次認識、最終商の二移動周期、共通数値類の一般切断定理、非被約枝の次数保存、平方判定、二・三成分の非Koszul障害、純平方の既存適用と符号変換も保持する。HRLST09、Rees補題、双対化とKoszul降下の原典確認、および各具体模型の計算範囲は、正本の `research/LITERATURE.md`、`research/VALIDATION.md` と再現コードを参照する。nc-p3側の既存全係数計算・全依存証明を今回再監査したものではなく、内部の全AS純テンソル排除の長い分類証明も新しい外部認識の入力にしていない。
 
 本ノートの構成検査として `python3 scripts/check_project.py`、`python3 scripts/check_research_structure.py`、`git diff --check` はPASS。これは入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
 
 本ノートと認識モジュールの外部入力欄だけを更新し、現行 STATE、課題カード、主担当の補完incidence計算、TeX 本文、計算コードには介入しない。分類主担当は通常の再開時に必要な範囲で採用でき、外部入力の受領待ち・承認待ちを設ける必要はない。
 
-[as28]: https://github.com/uedakazushi/as-decidability/tree/8bd589147e462f8c62c50896f090be4cd614531f
+[as29]: https://github.com/uedakazushi/as-decidability/tree/6867bc635bc384611e267a60399cdfeffde6768b
