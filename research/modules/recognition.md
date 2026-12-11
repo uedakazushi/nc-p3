@@ -1,6 +1,6 @@
 # 全次数AS認識と証明書
 
-2026-12-11 / v8。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
+2026-12-11 / v9。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
 
 ## 扱う問い
 
@@ -12,14 +12,15 @@
 | 全矢の二錐を使う認証 | [complete_arrow_return_test.tex](../../sections/complete_arrow_return_test.tex)、`thm:two-full-arrow-cones-all-windows` |
 | 入力のhead前処理 | [head_linear_resolutions.tex](../../sections/head_linear_resolutions.tex) |
 | 任意次元の逐次正規認識と純平方窓への適用 | [as-decidability認識ノート](../notes/as-decidability-recognition.md)。全二項係数型Frobenius双対、各途中商の幅1正規性、独立な最終Koszul商と標準級数から、全段のKoszul性・正則性とambientのAS性を得る。非被約CIの次数保存は自動、被約枝には平方判定を使う。純平方の既存適用を保持し、新しい全成分被覆とはしない |
-| 四重直線商の全六関係候補の有限認識 | 同ノートv7。Rᵢ⊂Qᵢを満たす全候補で、146410型Frobenius双対と、PBW・左右Koszul性を伴うAS4性が同値。核の正規性・横断性・周期性は不要。全AS持上げの存在域はδ一定で、固定有限周期の入力には幅5の有効な有限判定を与える |
-| 四重直線の全Ore表示と枝内同型 | 同ノートv7。全持上げを量子/Jordan積、対称三係数族、可換導分階数0・1・2の表示で尽くす。対称族のindexed類A¹⊔4点と選んだgraded模型の類A¹⊔6点、可換階数0の三類・階数2のκ²分類を与える。階数1と全枝間の同型は未完。非可換非対称のδ=0・六母数表示・κ_bin分類は内部の既存定理と重なる独立証明として扱う |
+| 四重直線商の全六関係候補の有限認識 | 同ノート。Rᵢ⊂Qᵢを満たす全候補で、146410型Frobenius双対と、PBW・左右Koszul性を伴うAS4性が同値。核の正規性・横断性・周期性は不要。全AS持上げの存在域はδ一定で、固定有限周期の入力には幅5の有効な有限判定を与える |
+| 四重直線の全Ore表示と全indexed同型 | 同ノートの外部v0.31入力。`flclass-complete-indexed-classification` は量子、対称、二導分、一導分の値域階数2・1、残る中心曲率二類の六行を非交和として与える。一導分の曲率軌道と無標識同型、全枝間分離、Jordan・中心平方曲率の重複除去を含む。導分単独の一覧はCLOR14の既知分類。対称族のindexed類A¹⊔4点と選んだgraded模型の類A¹⊔6点は区別する |
+| 一導分模型の有限同型判定 | 同ノート、外部 `fri-indexed-graded-rigidity`、`fri-effective-isomorphism-test`。可換導分対階数0・1の全族では、任意indexed同型は位置別スカラーを除いて通常graded同型となる。平方値域条件を保持し、可換超平面の保存を仮定せずEuler補正と別基底の例外を処理する。同型の存在は(Sym²G)Δ=aΔ′Gの18等式とa det G≠0に同値 |
 
 被約三成分を巡回する例は、exact graphと両射影の速いminor条件19/20を満たしてもH₃,₅≠0となる。一般dの認識では幅1単射性は三次の商次元から自動で、双対の逆順正規列と全Hilbert等式がKoszul持上げを支える。双対の次数四以下だけを入力する旧弱形式は、単独では一般dのAS性を結論しない。
 
-四重直線では有限Frobenius対合が二変数関係の階数と非退化性を強制し、三次剛性と四つのPBW重なりから全次数のAS性を得る。高い二変数関係階数や一次零因子を持つ層は、この商クラスの未解決残余ではない。交代する係数表示も一周期化できる。商自身の二移動条件P₊∪P₋よりAS持上げの対角条件は厳しく、対角外は正規核を指定しない候補そのものから排除できる。全持上げの逐次Ore表示が得られ、各模型のstrongly noetherian・Auslander regular・Cohen–Macaulay・domain性も従う。一般AS4の仮定へこれらを追加しない。全AS4被覆、可換階数1の同型と枝間の全重複、各成分への所属・交叉は未完である。Jordan積が可換階数1表示も持つ実際の重複を保持する。
+四重直線では有限Frobenius対合が二変数関係の階数と非退化性を強制し、三次剛性と四つのPBW重なりから全次数のAS性を得る。高い二変数関係階数や一次零因子を持つ層は、この商クラスの未解決残余ではない。交代する係数表示も一周期化できる。商自身の二移動条件P₊∪P₋よりAS持上げの対角条件は厳しく、対角外は正規核を指定しない候補そのものから排除できる。全持上げの逐次Ore表示が得られ、各模型のstrongly noetherian・Auslander regular・Cohen–Macaulay・domain性も従う。一般AS4の仮定へこれらを追加しない。外部分類は、ある四重直線商を持つ対象の、指定商・核・二変数部分を忘れたindexed同型類の集合を尽くす。一般AS4の全被覆、各nc-p3成分への所属・交叉、各同型類に対する指定商写像の存在・分類、モジュライのスキーム構造・退化を完成したとはしない。
 
-分類本体の `sections/global_component_coverage.tex` にある `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum` を保持する。幅3認識と量子成分への所属は内部の現行成果であり、外部の全Ore標準形・対称枝・可換階数0/2分類を追加の入力とする。κ_bin=ab/g²（非可換非対称枝）とκ（可換階数2の曲率）を混同しない。後者は選んだ正規化表示の商でκ=−δとなる。既知十七成分被覆は固定graded分類を追加したnc-p3側の結論として保持する。一般定理の正本・厳密計算はas-decidability側に置き、数学的証明、独立点検、計算、未実施の形式証明をノートで区別する。
+分類本体の `sections/global_component_coverage.tex` にある `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum` を保持する。幅3認識、非可換非対称の六母数・κ_bin分類、量子成分への所属は内部の現行成果であり、外部の曲率軌道・indexed剛性・全枝間分離を追加の入力とする。κ_bin=ab/g²（非可換非対称枝）とκ（可換階数2の曲率）を混同しない。後者は選んだ正規化表示の商でκ=−δとなる。既知十七成分被覆は固定graded分類を追加したnc-p3側の結論として保持する。全分類表の内部本文・成果台帳への組込証明は未完であり、この外部入力欄の更新を内部分類の完了として扱わない。一般定理の正本・厳密計算はas-decidability側に置き、数学的証明、独立点検、計算、未実施の形式証明、新規性の未確認をノートで区別する。
 
 定理の仮定・結論と、使用する計算の入力条件を正本で確認する。有限型性や4周期性だけから、一様な有限判定次数を仮定しない。
 

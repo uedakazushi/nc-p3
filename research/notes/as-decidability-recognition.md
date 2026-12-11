@@ -1,6 +1,6 @@
-# 外部入力：四重直線の有限認識・全Ore表示と逐次正規切断
+# 外部入力：四重直線の有限認識・全indexed分類と逐次正規切断
 
-2026-12-11 / v7
+2026-12-11 / v8
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -14,9 +14,9 @@
 
 四重直線商 S(δ) の八関係空間 Qᵢ に含まれる**全ての六関係候補 Rᵢ⊂Qᵢ では、二次双対の146410型Frobenius条件が、PBW・左右Koszul性を伴う四次元二項係数型AS正則性と同値**である。核の正規性、横断性、δや関係の周期性は入力に要らない。従って任意の両側δ列について、AS持上げが存在する必要十分条件は全δᵢが等しいことであり、全てのAS持上げの最小indexed周期は1である。高い二変数関係階数や一次零因子を持つ層は、この商クラスの未解決残余ではなくなる。
 
-全持上げは、非可換非対称の量子/Jordan積、対称な三係数族、可換二変数部分の導分階数0・1・2の各表示で尽くされ、全て通常gradedの逐次Ore拡大にindexed同型となる。対称枝の全indexed同型類は集合として A¹⊔4点であり、選んだ一周期模型のgraded同型類は A¹⊔6点である。非可換非対称枝はδ=0で量子母数q↔q⁻¹とJordan一類に分類される。可換枝では階数0が三類、階数2がκ²で分類されるが、階数1と枝をまたぐ全重複の分類は残る。実際にJordan積は可換二変数部分を選ぶ別表示も持つため、表示枝を同型類の非交和と扱わない。
+全持上げは通常gradedの逐次Ore拡大にindexed同型となり、外部v0.31の `flclass-complete-indexed-classification` は、**商写像・その核・二変数部分を標識として保持しない全indexed同型類**を六行の非交和で記述する。量子模型、対称三係数族、可換二導分模型、一導分模型の値域階数2・1、および残る中心曲率二類である。一導分模型では曲率軌道を全て決定し、任意indexed同型が位置別スカラーを除いて通常graded同型となる。Jordan積と中心平方曲率は一導分模型に含め、重複を除く。対称族のindexed類A¹⊔4点と、選んだ一周期模型のgraded類A¹⊔6点の区別も保持する。
 
-nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称枝の全κ_bin分類・量子成分への所属を既に持つ。外部の全Ore表示と対称・可換枝の新しい分類を追加し、重なる結果は独立な証明として比較する。幅5の外部Frobenius認識を現在の最小既知判定幅とは扱わず、最小幅の最適性も主張しない。
+nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称枝の全κ_bin分類・量子成分への所属を既に持つ。外部の曲率軌道・indexed剛性・全枝間分離を追加の入力とし、重なる結果は独立な証明として比較する。導分単独の標準形は既知の二次元evolution algebra分類（CLOR14）と同じであり、新規な分類とは扱わない。全分類表のnc-p3本文・成果台帳への組込証明、各成分への所属・交叉の照合は未完である。幅5の外部Frobenius認識を現在の最小既知判定幅とは扱わず、最小幅の最適性も主張しない。
 
 純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。本ノートは一般の商認証と既存領域の証明義務を削減するものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。
 
@@ -24,7 +24,7 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 
 ### as-decidability 側
 
-以下は [as-decidability の固定 commit][as30] における相対 path と定理ラベルである。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
+出典は [as-decidability v0.31][as31] であり、以下に相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
 | 正本の path | ラベル | 用いる内容 |
 |---|---|---|
@@ -45,7 +45,12 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 | `papers/sections/fourfold-lift-isomorphisms.tex` | `fli-one-period-model`、`fli-all-fourfold-lifts-one-period`、`fli-indexed-classification`、`fli-graded-classification`、`fli-marked-isomorphisms` | 全AS持上げの一周期化。明示族 A(d,η) の同型類集合 P¹⊔{*}、商の核を標識する同型と商写像を恒等で保つ同型の区別。全持上げの母数分類とはしない。 |
 | `papers/sections/fourfold-nonsymmetric-forms.tex` | `fns-noncommutative-collapse`、`fns-six-parameter-chart`、`fns-quantum-indexed-isomorphisms`、`fns-jordan-indexed-isomorphisms` | 非可換・非対称枝ではδ=0。六母数の固定表示、量子/Jordan積への内導分消去、全indexed同型と自己同型を記述する。nc-p3の既存κ_bin分類と重なる部分は独立証明として扱う。 |
 | `papers/sections/fourfold-symmetric-classification.tex` | `fsc-all-parameters-as`、`fsc-normal-pairs`、`fsc-indexed-isomorphisms`、`fsc-indexed-classes`、`fsc-graded-classes` | 対称枝の三係数族を全母数で認証し、局所正規対から任意indexed同型を制御する。indexed同型類はA¹⊔4点、選んだ一周期模型のgraded同型類はA¹⊔6点。 |
-| `papers/sections/fourfold-commutative-forms.tex` | `fcf-commuting-rank`、`fcf-complete-presentations`、`fcf-rank-zero-isomorphism`、`fcf-rank-two-isomorphism`、`fcf-all-iterated-ore`、`fcf-cubic-as-recognition`、`fcf-locally-closed-as-locus` | 可換二変数部分の可換導分対を階数0・1・2へ整理し、全持上げの逐次Ore表示を得る。階数0の三類と階数2のκ²分類を与え、三次認識・局所閉性を全Ore表示経由で独立に証明する。階数1の全同型・全枝間重複を解決したとはしない。 |
+| `papers/sections/fourfold-commutative-forms.tex` | `fcf-commuting-rank`、`fcf-complete-presentations`、`fcf-rank-zero-isomorphism`、`fcf-rank-two-isomorphism`、`fcf-all-iterated-ore`、`fcf-cubic-as-recognition`、`fcf-locally-closed-as-locus` | 可換二変数部分の可換導分対を階数0・1・2へ整理し、全持上げの逐次Ore表示を得る。階数0の三類と階数2のκ²分類を与え、三次認識・局所閉性を全Ore表示経由で独立に証明する。階数1と枝間の同型は次の三節で完成する。 |
+| `papers/sections/fourfold-rank-one-normal-forms.tex` | `fcr1-flag-isomorphisms`、`fcr1-image-two-forms`、`fcr1-image-one-forms`、`fcr1-intrinsic-flag`、`fcr1-unmarked-graded`、`fcr1-unmarked-indexed`、`fcr1-explicit-overlaps` | 一導分模型の曲率を含む全標準形。値域階数2の三型と階数1の四型を与え、標識を忘れたgraded・indexed分類でも追加の同一視がないことを証明する。導分単独の分類はCLOR14と一致する。 |
+| `papers/sections/fourfold-rank-one-isomorphisms.tex` | `fri-commuting-hyperplane-pairs`、`fri-radial-rigidity`、`fri-alternative-ore-base`、`fri-indexed-graded-rigidity`、`fri-effective-isomorphism-test` | 可換導分対の階数0・1を同時に扱い、任意indexed同型が位置別スカラーを除いて通常graded同型となることを証明する。可換三次元部分の保存を仮定せず、Euler補正と別のOre基底の例外を処理する。18等式と可逆性条件による有限同型判定も与える。 |
+| `papers/sections/fourfold-lift-classification.tex` | `flclass-normal-pair-ratio`、`flclass-differential-normal-pairs`、`flclass-other-normal-pairs`、`flclass-branch-separation`、`flclass-central-overlap`、`flclass-complete-indexed-classification`、`flclass-effective-classification`、`flclass-scope` | 局所正規対の作用比の射影共役類による枝分離、Jordan・中心平方曲率の重複除去、全持上げの六行の非交分類。固定有限周期の有効係数入力にはAS認識から同型判定までの有限手順を与える。モジュライのスキーム構造・全AS4被覆は結論しない。 |
+| `code/verify_fourfold_rank_one_normal_forms.py`、`code/verify_fourfold_rank_one_isomorphisms.py` | 一導分標準形・indexed剛性の厳密再現コード | 導分の対角・三角作用、曲率軌道、対称化、隣接可換超平面、Euler補正の障害、位置差分、別のOre基底と有限同型式を検算する。全同型の尽性と枝分離は本文の数学的証明による。 |
+| `code/classify_fourfold_one_derivation.py` | 有理七係数入力の分類器 | 平方表示の導分四係数と曲率三係数から、複素数体上のindexed同型類の正規キーを出力する。導分が零の中心曲率も扱う。有理数体上の同型判定や任意のAS4表示の認識器とは区別する。 |
 | `code/verify_fourfold_nonsymmetric_forms.py`、`code/verify_fourfold_symmetric_classification.py`、`code/verify_fourfold_commutative_forms.py` | 全表示・同型式の厳密再現コード | 内的導分・二次中心・曲率とshear符号、対称族の双対・同型変換、可換導分の係数式と階数2同型を確認する。任意同型の尽性と全次数AS性は本文の証明による。 |
 | `code/verify_balanced_curve_certificates.py` | 具体模型の厳密再現コード | 非被約入力のグラフ、非定常係数の二次重なり、次数を交換する exact graph と二次双対の有限次数計算。一般切断定理や一般消去算法の実装とは区別する。 |
 | `code/verify_sequential_normal_recognition.py`、`code/verify_unbalanced_cycle_obstructions.py`、`code/verify_fourfold_normal_lifts.py` | 各具体例の厳密再現コード | Jordan例の普遍恒等式・全対合と有理数上の混合核、三成分例の全minorと最初のKoszul障害、四重直線商の周期条件と横断 chart の普遍三次恒等式。定理の全次数の証明と有限計算を区別する。 |
@@ -56,9 +61,13 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 
 逐次認識の左右深さには、K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rings*, J. Pure Appl. Algebra 140 (1999), 1–21, [原著PDF](https://sites.math.washington.edu/~smith/Research/ASZ2.pdf), Lemmas 1.1–1.2 のRees変環原理を用いる。出典の `snr-normal-depth-two` は必要な片側捩りを明記し、Noether性を使わない形で直接証明している。
 
+一導分模型の導分部分は J. M. Casas, M. Ladra, B. A. Omirov, U. A. Rozikov, *On Evolution Algebras*, Algebra Colloquium 21 (2014), 331–342, [DOI:10.1142/S1005386714000285](https://doi.org/10.1142/S1005386714000285)（CLOR14）, Theorem 4.1 の二次元evolution algebra分類と双対である。[出版本文](https://www.math.uci.edu/~brusso/Onevolutionalgebras.pdf)の型E₆は零の母数も含み、非零母数間の同型条件だけを別記する。導分の再分類と、追加の曲率軌道・非可換代数の全同型との比較を区別する。
+
+S. J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Algebras and Representation Theory 14 (2011), 377–390, [DOI:10.1007/s10468-009-9193-y](https://doi.org/10.1007/s10468-009-9193-y), Theorem 1.2 / Corollary 4.4 は、通常graded代数のZhang twistと対応するZ-代数のindexed同型を結び付ける。この一般論だけでは通常graded同型への剛性は従わず、`fri-indexed-graded-rigidity` は平方値域条件でEuler補正を排除する。本族の曲率分類・剛性・全枝統合の新規性は、既存のOre分類との網羅的照合を要する。
+
 ### nc-p3 側
 
-今回の照合対象は `1681f35995d5d6b9c506080816a6731b89d7a8d4`（数学版1932）。AGENTS、研究方針、外部入力ノート・認識モジュールと、`global_component_coverage.tex` の四重直線三定理の本文・直接証明を確認した。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を保持する。外部の全Ore表示と各枝の同型結果は、これらを置換せず追加の入力として整理する。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
+今回の受入れ先は `ed00b16ca148c77f61507ceba7b620f14fea5d03`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
@@ -68,7 +77,7 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 | [elliptic_reversible_pencil.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/elliptic_reversible_pencil.tex) | `thm:elliptic-pencil-all-as`、`thm:elliptic-pencil-integral-boundary`、`prop:elliptic-pencil-polygons`、`cor:elliptic-polygon-degree-balance` |
 | [additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/additive_pencil_boundary.tex) | `thm:additive-degree-balance`、`cor:reduced-quartic-conductor` |
 | [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
-| [global_component_coverage.tex（今回確認したmain）](https://github.com/uedakazushi/nc-p3/blob/1681f35995d5d6b9c506080816a6731b89d7a8d4/sections/global_component_coverage.tex) | `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum`。三次までの必要十分認識、全一周期性・固定graded分類による既知十七成分被覆、κ_bin=ab/g²による非可換非対称枝の分類・量子成分への所属。Jordanの可換二変数表示との重複例も含む。 |
+| [global_component_coverage.tex（四重直線の内部正本）](https://github.com/uedakazushi/nc-p3/blob/1681f35995d5d6b9c506080816a6731b89d7a8d4/sections/global_component_coverage.tex) | `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum`。三次までの必要十分認識、全一周期性・固定graded分類による既知十七成分被覆、κ_bin=ab/g²による非可換非対称枝の分類・量子成分への所属。Jordanの可換二変数表示との重複例も含む。 |
 
 確認済みの数学的入力は、定理本文・直接証明の該当箇所と一般認識への仮定対応である。保持する純平方の符号変換、共通数値類から評価核の帰納が閉じること、次数保存の平方判定、下記反例の支持部分空間による論証を点検した。nc-p3 の全係数計算・全依存証明の再監査や形式証明は行っていない。
 
@@ -343,7 +352,7 @@ $$
 
 に対応する。任意のindex shiftを許しても類は合併しない。moduli schemeやstackの同値は主張しない。核を標識し商の同型を許す場合の存在条件も同じだが、同じS(d)への指定商写像を恒等で保つ同型はη=η′の場合に限られる（`fli-marked-isomorphisms`）。この二母数族が全持上げを尽くすとは結論していない。
 
-### 全持上げのOre表示と新しい枝内分類
+### 全持上げのOre表示と枝内分類
 
 `fcf-all-iterated-ore` は全持上げの表示を次の三群で尽くす。指定した二変数部分を用いた表示の分類であり、三群のindexed像が互いに素という主張ではない。
 
@@ -351,7 +360,7 @@ $$
 |---|---|
 | 非可換・非対称：r=ax²+by²+g[x,y]、g≠0、(a,b)≠0 | δ=0。内的導分をshearで消すとQ_q=k⟨u,v⟩/(vu−quv)⊗k[w,z]、q≠0,1,−1、またはJordan積Jとなる。Q_qのindexed同型はq↔q⁻¹、Jは一類。固定座標でg=1とした全関係空間は (a,b)≠0、ab+1≠0 と任意の四shear係数で重複なく表示される。 |
 | 対称：g=0 | 全て三係数族C(α,β,γ)：vu=−uv、UとWは交換、[z,w]=αu²+γv²+(−1)ⁱβuvに移る。全indexed同型類はA¹⊔4点。 |
-| 可換：r=[x,y] | 可換な二つの次数1導分D_w,D_zと曲率Fによる逐次Ore表示。導分階数0・1・2の表示で尽くす。階数0は二次形式Fの階数0・1・2に対応する三類。階数2は下記H(κ)のκ²で分類される。階数1の全indexed同型は残る。 |
+| 可換：r=[x,y] | 可換な二つの次数1導分D_w,D_zと曲率Fによる逐次Ore表示。導分階数0・1・2の表示で尽くす。階数0は二次形式Fの階数0・1・2に対応する三類。階数2は下記H(κ)のκ²で分類される。階数1の全indexed同型は下記の曲率標準形と剛性定理で決定する。 |
 
 対称枝の同型類は次の表で完全に分離される。局所正規対 nV=Vm が二つの二変数方向を内在的に回復するため、指定した二変数部分を保存すると先に仮定していない。
 
@@ -372,11 +381,76 @@ H(\kappa):\quad [x,y]=[x,z]=[y,w]=0,\quad
 [x,w]=x^2,\quad [y,z]=y^2,\quad [z,w]=\kappa xy.
 $$
 
-`fcf-rank-two-isomorphism` により、全indexed同型で H(κ)≅H(λ) となる必要十分条件は λ=±κ である。ここでκは曲率母数であり、選んだ正規化表示の商ではκ=−δとなる。これはnc-p3の非可換非対称枝で使う **κ_bin=ab/g²=−(q−1)²/(q+1)²とは別の不変量**である。階数1ではD=D_w≠0、D_z=0とでき、z→z+ℓによる曲率の残余はD₂/D(U)となるが、この商だけを全同型不変量とは扱わない。
+`fcf-rank-two-isomorphism` により、全indexed同型で H(κ)≅H(λ) となる必要十分条件は λ=±κ である。ここでκは曲率母数であり、選んだ正規化表示の商ではκ=−δとなる。これはnc-p3の非可換非対称枝で使う **κ_bin=ab/g²=−(q−1)²/(q+1)²とは別の不変量**である。
 
 nc-p3の `thm:fourfold-nonsymmetric-quantum-stratum` は、量子/Jordan積への縮約と六母数表示を既に独立に持ち、さらに量子成分Lへの肯定的所属を証明している。外部の同じ枝の結果はその独立証明・全indexed自己同型の明示として比較し、新しい未認証成分の発見とはしない。特にJの変数を(x′,y′,w′,z′)=(x,w,y,z)と取り直すと、純二変数関係は可換となり、唯一の非零補正は[x′,w′]=−(x′)²となる。従って非対称非可換表示と可換階数1表示は、商を忘れると実際に重なる。
 
-全ての選んだgraded模型は二次元AS平面の逐次Ore拡大であり、double extension定理からstrongly noetherian・Auslander regular・Cohen–Macaulayなdomainとなる。これは本商クラスで得た結論であり、一般AS4候補の定義へ追加する仮定ではない。外部の標準形だけから各nc-p3成分への所属・全交叉や階数1の全同型は決まらず、全持上げの無標識分類と一般AS4全被覆は未完である。
+全ての選んだgraded模型は二次元AS平面の逐次Ore拡大であり、double extension定理からstrongly noetherian・Auslander regular・Cohen–Macaulayなdomainとなる。これは本商クラスで得た結論であり、一般AS4候補の定義へ追加する仮定ではない。
+
+### 一導分模型の曲率標準形とindexed剛性
+
+導分対の包が一次元の場合は、D_w=D≠0、D_z=0とできる。U=⟨x,y⟩、H=⟨x,y,z⟩と置き、
+
+$$
+\Delta|_U=D,\qquad \Delta(z)=F\in\operatorname{Sym}^2U,\qquad
+A(D,F)=\operatorname{Sym}(H)[w;-\Delta]
+$$
+
+と書く。すなわち [H,H]=0、[h,w]=Δ(h) であり、通常のOre規約 w h=h w+δ(h) では δ=−Δ である。最初の表示では D(x),D(y)∈⟨x²,y²⟩となる。ここで r=dim D(U) と ρ=dim Δ(H) を区別し、さらに二導分の包の次元とも区別する。zの剪断による曲率の残余は Sym²U/D(U) であり、Dの安定化群の作用と非零スカラー倍まで商を取る必要がある（`fcr1-flag-isomorphisms`）。
+
+`fcr1-image-two-forms` の r=2 の標準形は次のとおりである。全行で ε∈{0,1} とし、明記した同一視以外は互いに異なる。
+
+| 型 | D(x) | D(y) | F | 母数と同一視 |
+|---|---|---|---|---|
+| I | x²+B y² | C x²+y² | εxy | BC≠1、(B,C)∼(C,B) |
+| II | x²+τy² | x² | εxy | τ≠0 |
+| III | y² | x² | εxy | 追加母数なし |
+
+型Iの完全不変量は (s,p)=(B+C,BC) で、p≠1である。`fcr1-image-one-forms` の r=1 では D(x)=f、D(y)=0 として次の表を得る。
+
+| 型 | f | Fの代表 |
+|---|---|---|
+| IV | x² | 0、xy、y²、xy+y² |
+| V | x²+y² | 0、xy、y²+βxy（β∼−β） |
+| VI | xy | 0、x²、y²、x²+y² |
+| VII | y² | 0、xy、x² |
+
+型Vの非零曲率の類は、有限座標β²と無限遠点F=xyにより集合としてP¹となる。他の類と合わせて r=1 は P¹⊔12点である。型VIは u=x+y、v=x−y と取り直すと D(u)=D(v)=(u²−v²)/4 となり、元の平方表示の範囲に入る。
+
+これらは旗U⊂Hを保持する同型だけの分類ではない。ρ≥2ではHが唯一の三次元可換部分となり、交換子像を自然な対称化 Sym²A₁≅A₂で引き戻した二次形式空間の最小支持からUも回復できる。ρ=1の四つの零曲率型は、交換子二次形式の階数と一次中心を法としたその像の階数で分離される（`fcr1-intrinsic-flag`、`fcr1-unmarked-graded`）。
+
+さらに `fri-indexed-graded-rigidity` は、D=0も許す可換導分対階数0・1の全族で、任意indexed同型が位置別非零スカラーを除いて一つの通常graded同型に一致することを示す。可換超平面の保存を先に仮定しない。別の可換超平面がOre基底になり得る中心曲率の場合を処理し、残り得る一次形式倍のEuler導分の加算を平方値域条件から排除する。この剛性は全Ore拡大についての一般定理ではない。
+
+従って上の表は無標識の全indexed分類でもある（`fcr1-unmarked-indexed`）。同型の存在は、G∈GL(H)、a≠0について
+
+$$
+\operatorname{Sym}^2(G)\,\Delta=a\Delta'G
+$$
+
+が成り立つことと同値である。これは18個の係数等式と a det G≠0 の有限条件となる（`fri-effective-isomorphism-test`）。この式は同型の存在判定であり、一般のindexed同型を任意のgraded同型と同一視する規約ではない。
+
+### 枝間の分離と全同型類の六行の表
+
+`flclass-normal-pair-ratio` は、局所正規対 nV=Vm によって定まる作用Θの二つの比について、射影共役類がindexed同型で不変となることを証明する。微分Ore模型では全ての比が平方零の差を持つunipotentで、その差の階数は高々1である。H(κ)では階数2の比があり、量子模型・対称模型では非自明な半単純比がある。正規対の個数・成分と比の固有値も合わせると、量子q≠±1、対称族、H(κ)、可換導分対階数0・1の四群は互いにindexed非同型となる（`flclass-differential-normal-pairs`、`flclass-other-normal-pairs`、`flclass-branch-separation`）。
+
+表示枝の重複は明示的に取り除く。Jordan積は型IVのF=0であり、u=x、v=−w とすると vu−uv=u² となる。中心平方曲率は型VIIのF=0であり、[x,w]=y²、y,zは中心元である。中心曲率の残る二類は四変数多項式環と、x,yを中心元として[z,w]=xyとなる代数であり、一導分模型とは重ならない（`flclass-central-overlap`）。
+
+以上により、標数零の代数閉体k上で、**あるS(δ)への二次全射を持つ四次元二項係数型AS正則Z-代数**の、商・核・二変数部分を忘れたindexed同型類は次の非交和となる（`flclass-complete-indexed-classification`）。T={(s,p)∈A²(k):p≠1} と置く。
+
+| 模型 | 同型類の母数集合 | 完全不変量または代表 |
+|---|---|---|
+| 量子Q_q | A¹∖{2,−2} | q≠0,±1、q+q⁻¹ |
+| 対称C | A¹⊔4点 | αγ≠0でβ²/(αγ)、境界C(1,0,0)、C(1,1,0)、C(0,1,0)、C(0,0,0) |
+| 二導分H(κ) | A¹ | κ² |
+| 一導分、r=2 | {0,1}×(T⊔G_m⊔{*}) | 型I–III、ε=0,1 |
+| 一導分、r=1 | P¹⊔12点 | 型IV–VII。Jordanと中心平方曲率を含む |
+| 残る中心曲率 | 2点 | 多項式環と[z,w]=xy |
+
+全代表はAS正則で、ある一定δの四重直線商を持ち、最小正indexed周期は1である。固定有限周期の入力Rᵢ⊂Qᵢについては、幅3認識後に有限な線型代数と代数方程式の求解で一つの行と母数へ帰着できる（`flclass-effective-classification`）。有効な零判定・有限消去・代数的拡大の演算を持つ係数体上の入力に関する計算可能性であり、一般消去を実装・全母数で実行済みという主張ではない。
+
+実装済みの部分は `code/classify_fourfold_one_derivation.py` の有理七係数入力である。[x,w]=a x²+b y²、[y,w]=c x²+d y²、[z,w]=r x²+sxy+t y² の順に整数・分数を与えると、複素数体上のindexed同型類の正規キーを厳密な有理演算で出力する。中心曲率の三場合と一導分の全七型を扱い、浮動小数点を入力しない。全六枝への任意の関係空間からの標準化と、一般の有限消去全体はこの実装の範囲に含まれない。
+
+表は同型類の集合を記述する。粗モジュライのスキーム構造、全自己同型を含むstack、指定商を保つ同型、各同型類に対する固定δの商写像の存在・分類、退化・閉包は別の問題である。全AS4の被覆、nc-p3の各成分への所属・全交叉、およびこの表をnc-p3の本文・成果台帳へ組み込む証明は未完である。内部で既に得た非可換非対称枝の量子成分Lへの所属や既知十七成分被覆を、この外部分類だけからの結論へ置き換えない。
 
 ### nc-p3の幅3認識との接続
 
@@ -508,14 +582,16 @@ nc-p3 の `prop:elliptic-pencil-polygons` は、環状有理曲線上で共通�
 
 四重直線の有限Frobenius認識について、正本には任意の両側indexed列に対する数学的証明がある。双対のηの零伝播、η=0の場合の位置別次元不等式、零化子Kの両側性、Fの完全対合、r=1から二次性で得る一矢多項式商、混合対合の符号と二変数関係の非退化性は、作成担当以外のAIによる独立の論理点検も受けている。rank 5剛性では周期性を使わないことと量子母数0,1,−1の各場合を確認し、三次元数20からの四重なり解消、一周期化への接続を点検した。明示族の同型分類にも本文の証明があり、任意同型の尽くし上げは有限個の母数点の計算によるものではない。
 
-全Ore表示・対称三係数族・可換階数0/2の分類は、固定出典v0.30の本文と厳密コードを参照する。新しい非可換非対称節はnc-p3の現行定理との仮定・符号・母数対応を照合し、重なる成果と追加の全自己同型記述を区別した。今回の具体的な計算・組版・独立点検の実施範囲は、出典の `research/VALIDATION.md` を正本とする。階数1・全枝間同型・一般AS全被覆の未解決性は保つ。
+全Ore表示・対称三係数族・可換階数0/2の分類に、一導分の曲率標準形、全indexed剛性、正規対作用比による全枝分離を加えた証明は、出典v0.31の本文を正本とする。三次元可換部分の保存を仮定しない点、別のOre基底の処理、Euler補正の排除、低階数の内在的不変量、Jordan・中心平方曲率の重複と中心階数2曲率の分離を独立のAI読解でも点検した。非可換非対称節はnc-p3の現行定理と仮定・符号・母数対応を照合し、重なる成果と追加の全自己同型記述を区別する。計算・組版・独立点検の詳細な実施範囲は、出典の `research/VALIDATION.md` を参照する。一般AS4全被覆や内部成分への全照合、nc-p3本文への組込証明は未完である。
 
 計算の確認はこれらの証明と区別する。as-decidabilityの厳密再現コードは、有理数体上の独立な位置別母数、双対とPBWの重なり、混合対合、一周期化、内導分除去、同型の母数変換式を扱う。全indexed列の存在判定をコードだけから外挿せず、有限Frobenius条件の一般消去を全母数空間で実行したともしていない。人間による査読や形式証明器での検証は未実施であり、新規性も未確認である。
 
+今回の受入れ確認では `code/verify_fourfold_rank_one_normal_forms.py` と `code/verify_fourfold_rank_one_isomorphisms.py` を独立に再実行し、ともにPASSだった。前者は七標準形の変換恒等式・曲率作用と有理入力分類器の境界例・座標変更、後者は対称化・隣接超平面・Euler補正・位置差分・中心曲率基底・18同型式を検算する。後者のcanonical SHA256は `4a3a589bf48b6515e0f107c382d1cf99bf6fed8763e66f1cfab2d1ca15fe3386`。これらは全軌道の尽性や全次数AS性の形式証明ではない。今回nc-p3のTeX本文は変更せず、組版も再実行していない。
+
 一般dの逐次認識、最終商の二移動周期、共通数値類の一般切断定理、非被約枝の次数保存、平方判定、二・三成分の非Koszul障害、純平方の既存適用と符号変換も保持する。HRLST09、Rees補題、双対化とKoszul降下の原典確認、および各具体模型の計算範囲は、正本の `research/LITERATURE.md`、`research/VALIDATION.md` と再現コードを参照する。nc-p3側の既存全係数計算・全依存証明を今回再監査したものではなく、内部の全AS純テンソル排除の長い分類証明も新しい外部認識の入力にしていない。
 
-本版の構成・固定参照検査：`python3 scripts/check_project.py`、`python3 scripts/check_research_structure.py`、`git diff --check` はPASS。固定出典の29 path・67 distinct label・出典表の65 label/path対応、およびnc-p3内部の21 labelを照合し、欠落・不一致はない。構成検査は入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
+本受入れ文書の構成・参照検査：`python3 scripts/check_project.py` と `python3 scripts/check_research_structure.py` はPASS。出典の35 path・87 distinct label・出典表の85 label/path対応、およびnc-p3内部の21 labelを照合し、欠落・不一致はない。構成検査は入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
 
 本ノートと認識モジュールの外部入力欄だけを更新し、現行 STATE、課題カード、主担当の補完incidence計算、TeX 本文、計算コードには介入しない。分類主担当は通常の再開時に必要な範囲で採用でき、外部入力の受領待ち・承認待ちを設ける必要はない。
 
-[as30]: https://github.com/uedakazushi/as-decidability/tree/81f0cb58f68cd883b481d50b6a4923763168f196
+[as31]: https://github.com/uedakazushi/as-decidability/tree/3b1f2f775fa0c12a7d656ff3c748d939fac11385
