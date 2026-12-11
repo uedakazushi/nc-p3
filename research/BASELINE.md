@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v224
+# 依存・一次文献・証明位置 — 2026-12-11 / v225
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -87,6 +87,16 @@
 六関係からの点代数復元は `finite_edge_contact_quartic.tex:thm:finite-edge-contact-quartic-obstruction` の六行四列最大行列式・高さ3Eagon--Northcott・飽和性と四次15生成を選択再読して用いる。十五最大行列式とℓ倍の二十個の三次単項式の35次係数行列を逆にし、x_i/ℓの乗法を得る。逆方向はこの単元条件が射影零点をℓ=0から外して有限化し、80個の三次小行列が単位イデアルを張る検査で階数2の射影点を排除する。各有限辺には許容超平面がある。実装はQQで単元チャートを明示し、完全汎関数が退化する入力を拒否する。
 
 `verify_finite_edge_trace_square.py` はQQで長さ20の全被約20点、単一fat20、十個の二重点、fat11+九単純、fat2+fat3+十五単純、非曲線状CI(x^4,y^5)を確認し、単元による汎関数変更でも結果が不変。既存対称二十点辺の六関係だけから代数を復元して単純20を確認。最大行列式の射影は有限だが階数2点の上で点対が正次元となる対照入力を三次小行列条件で拒否した。抽象例のAS実現やN上のAS排除は未認証であり、旧AS証明は再実行しない。
+
+## 四重直線商の全AS持上げへの追加適用
+
+外部認識ノートv5を含むnc-p3 commitb44ebc40ed89f111f661652e6b8bfcbabfbe6c1eを保持する。今回の直接出典はas-decidability commit8bd589147e462f8c62c50896f090be4cd614531fの `papers/sections/fourfold-binary-rigidity.tex` (blobdec019343c166bd018ddb8e5f5f3ad4f02bcff88)、`fbr-rank-five-rigidity` と `fbr-binary-intertwiners` の本文・証明、および `papers/sections/fourfold-dual-normal-obstruction.tex` (blob7af473f135b46338453c600492a3359972aed733)、`fdno-linear-zero-divisor-obstruction` の本文・証明である。2026-12-11に固定版を選択読取し、rank5条件、全三次元数20、双対五次零、周期不要の全両側列、対称関係でだけ残る交代曲率を確認した。外部の一般認識/全数値計算を独立再監査したとはしない。
+
+内部 `all_as_semistability.tex:thm:all-as-semistable` と `unrestricted_corridor_exclusion.tex:cor:all-positive-dimensional-window-decision` の純関係排除を採用済み入力として使う。該当本文・直接依存の入口を選択再読したが、曲面/分岐排除の長い全証明を再実行したものではない。T=<x²,y²,xy−yx>内の射影直線はdet=ab+g²の曲線と交わるため、全AS持上げのdim(R_i∩T)=1を自動的に得る。この追加入力で、正規核なしでもδ一定となる。十分性は既存の一定係数Ore模型。これは外部ノートで未分類とされる残余へ内部の追加依存を適用したもので、外部一般定理自体の無条件な強化と混同しない。
+
+`thm:fourfold-line-all-as-lifts-period-one` はさらに全対象の最小indexed周期1を示す。交代成分のあるrでは関係が一定。対称rではuv+vu=0、D_s(u)=b_suv、D_s(v)=d_suvとなり、h_s=(d_s/2)u−(b_s/2)vを足して内導分を消す。残る曲率はαu²+βv²+(−1)^iγuvで、uを負にする固定行列が一移動を与える。元座標ではw→w+d_wu、z→z+d_zuも加える。`verify_fourfold_line_period_one.py` はQQ上の全独立母数で六関係を比較し、遷移行列式−1、基底変更の単元性と行列の二乗恒等を確認する。特殊値を除かない多項式恒等式であり、数値標本からの一般化ではない。定常表示と最小周期を区別する。
+
+既知十七成分による全点被覆には `terminal_image_reductions.tex:cor:all-graded-image-seventeen-cover` の採用済み固定as4全38終端像被覆を用いる。今回as4への追加読取・書込みはない。個別の成分所属、全持上げ間の同型、全gradedファイバー、他の非被約曲線商の被覆はこの適用で閉じていない。新規性は未確定、独立監査・形式証明は未実施。
 
 ## 共鳴二成分所属の構造的入力
 

@@ -149,6 +149,113 @@ canonical 四窓への有限型写像を得る。その $G$ 飽和像の有限�
 構成可能となる。この追加入力の下では、非空な成分交叉は固定した代数閉体上の閉点も持つ。
 この外部入力の全係数・全証明の監査を、本節の内部還元に含めない。
 
+\subsection{四重直線商の全AS持上げと周期一像}
+次の適用では、\path{research/BASELINE.md}で固定するas-decidabilityの
+\texttt{fbr-rank-five-rigidity}（三次元数20・双対五次零からの全係数域の剛性）を用いる。
+外部の逐次正規切断の存在定理だけを任意の核へ適用するのではなく、
+本研究の全AS純関係排除を追加して、その剛性の階数仮定を導く。
+
+\begin{theorem}[四重直線商を持つ全AS窓の周期一への還元]
+\label{thm:fourfold-line-all-as-lifts-period-one}
+全整数位置で四文字 $x,y,w,z$ を取り、$Q_i$ を次の八双一次式の包とする。
+積の左文字は位置 $i$、右文字は $i+1$ に置く。
+\[
+ x^2,\ y^2,\ xy-yx,\ xw-wx,\ yw-wy,\ xz-zx,\ yz-zy,
+ \quad zw-wz+\delta_i xy.
+\]
+$S(\boldsymbol\delta)$ をこの関係の二次 $\mathbb Z$-代数とする。
+六次元 $R_i\subset Q_i$ による標準14641型quadratic Koszul左右AS正則代数 $A$ を考える。
+商の二次核の正規性、指定平方空間への横断性、表示や $\delta_i$ の周期性は仮定しない。
+このとき次が成立する。
+\begin{enumerate}
+\item $\delta_i$ は全位置で一定である。逆に任意の定数 $d$ についてこのようなAS持上げが存在する。
+従って全AS持上げの存在域は、正規切断を仮定しなくても定常列に正確に一致する。
+\item 全ての $A$ の最小indexed周期は1である。指定表示が二周期で変動する場合も、
+明示的な一移動同型が存在する。
+\item 採用した固定as4の通常graded全分類を入力すると、この商を持つ全AS対象は
+既知十七indexed成分の和に含まれる。
+\end{enumerate}
+これは全持上げの存在域と周期・既知成分被覆であり、
+同じ $d$ の全持上げが互いに同型であること、全gradedファイバー、
+各成分の所属や交叉の完全決定を主張しない。
+\end{theorem}
+\begin{proof}[二変数関係の階数と存在域]
+$U=\langle x,y\rangle$、$T=\langle x^2,y^2,xy-yx\rangle$ と置く。
+$Q_i\cap(U\otimes U)=T$ であり、次元から $\dim(R_i\cap T)\ge1$ である。
+もしこの次元が2以上なら、その射影化は $\mathbb P(T)$ 内の直線を含む。
+$T$ 内の元の係数行列は
+\[
+       a x^2+b y^2+g(xy-yx)\longleftrightarrow
+                \begin{pmatrix}a&g\\-g&b\end{pmatrix}.
+\]
+代数閉体上で任意の射影直線は二次曲線 $ab+g^2=0$ と交わるので、
+$R_i$ は非零の純テンソル関係を含むことになる。
+これは定理\ref{thm:all-as-semistable}の純関係排除に反する。
+従って全位置で $\dim(R_i\cap T)=1$ である。
+
+標準Koszul AS性から $\dim A_{i,i+3}=20$ と $A^!_{i,i+5}=0$ を得る。
+固定出典の \texttt{fbr-rank-five-rigidity} をこの三条件に適用すれば、$\delta_i=d$ は一定となる。
+同じ入力で二変数関係線も一定となり、その生成元を $r\in T$ とすると
+\[
+ r=0,\qquad us-su=D_s(u)\quad(u=x,y,\ s=w,z),\qquad zw-wz=F_i
+\]
+という形になる。$D_s$ は一定の次数1導分で、二次代数 $D=T(U)/(r)$ に値を持つ。
+$r$ の交代成分が非零なら $F_i$ も一定である。
+$r$ が対称なら $F_i=F_{\rm st}+(-1)^i h$、$h\in k\overline{xy-yx}$ である。
+
+存在の逆方向は、定数 $d$ ごとに通常graded Ore代数
+\[
+ k[x,y,w][z;\partial],\qquad
+ \partial(x)=\partial(y)=0,\quad\partial(w)=-dxy
+\]
+を取ればよい。次数を1とする二次Ore表示から標準Koszul左右AS正則性を得て、
+さらに $x^2,y^2$ を零にすれば表示した八関係の商となる。
+ここは固定出典の同じ明示模型と、既存のgraded Ore拡大の全次数認証を用いている。
+\end{proof}
+\begin{proof}[変動する表示の一移動]
+$r$ の交代成分が非零なら全六関係が一定なので周期1である。
+残る対称の場合も、純関係排除から $r$ は階数2である。
+一定の二変数基底変更により $r=uv+vu$ とし、$D=k\langle u,v\rangle/(uv+vu)$ と置く。
+この基底で $T/(r)=\langle u^2+v^2,uv\rangle$ となる。
+外部剛性の導分計算（または $D_s(uv+vu)=0$ の三次係数比較）により
+\[
+                    D_s(u)=b_suv,\qquad D_s(v)=d_suv
+\]
+である。$h_s=(d_s/2)u-(b_s/2)v$ と置けば
+$D_s(a)=[h_s,a]$ ($a=u,v$) である。
+元の規約は $[a,s]=D_s(a)$ だから、$s'=s+h_s$ と替えると
+$u,v$ は $w',z'$ の両方と可換になる。
+
+この基底変更は位置に依存しないので、曲率の変動は依然として $(-1)^i\gamma uv$ だけである。
+新しい関係を $z'w'-w'z'=F'_i$ と書く。
+二つの新文字が $u,v$ と可換であることから
+$F'_i u=uF'_{i+1}$、$F'_i v=vF'_{i+1}$ を得る。
+三次では $D_3$ が元の代数へ単射であることも上の剛性の重み計算に含まれる。
+$u^3,u^2v,uv^2,v^3$ の係数比較により、一定の $uv$ 成分は零となり
+\[
+          F'_i=\alpha u^2+\beta v^2+(-1)^i\gamma uv
+\]
+となる。この全表示に対して、全ての一次位置で同じ射影写像
+\[
+       g:u\longmapsto-u,\quad v\longmapsto v,
+            \quad w'\longmapsto w',\quad z'\longmapsto z'
+\]
+を使うと、六関係の位置 $i$ の空間が位置 $i+1$ の空間へ写る。
+従って $g$ の反復は全整数添字の一移動同型を定め、最小周期は1である。
+指定二周期表示と最小周期をここで区別している。
+
+系\ref{cor:all-graded-image-seventeen-cover}と、一移動構造からの通常graded復元
+（命題\ref{prop:graded-period}）を適用すれば、既知十七成分による被覆を得る。
+sourceの成分数を移したのではなく、各対象について周期1を証明した後で全graded像被覆を使っている。
+\end{proof}
+\paragraph{全母数での一移動の検算。}
+\path{computations/verify_fourfold_line_period_one.py} は、対称層の七母数を独立変数として扱う。
+元の $w,z$ 座標では一移動は
+$u\mapsto-u$、$v\mapsto v$、$w\mapsto w+d_wu$、$z\mapsto z+d_zu$ である。
+この行列の二乗は恒等で、位置の符号を独立変数 $e$ とした六関係を $e\mapsto-e$ の六関係へ写す。
+六関係の基底変更行列の行列式は $-1$、内導分を除く三角基底変更も行列式1であり、
+特殊値を除かない多項式恒等式として確認する。AS性と外部正規形の証明の再実行ではない。
+
 \subsection{周期四成分への具体的な接続}
 \begin{theorem}[周期四成分の量子窓への接続と軌道退化の障害]
 \label{thm:walsh-component-period-one-anchor}
