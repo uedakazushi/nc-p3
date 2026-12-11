@@ -1,10 +1,14 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v208
+# 依存・一次文献・証明位置 — 2026-12-11 / v209
 
 ## 巡回四次評価と有限点移動の表現
 
 `prop:four-cycle-finite-evaluation-defect` は内部の `thm:finite-cubic-separators`（スキーム上の四移動恒等）、`thm:finite-four-slot-rank`（四文字像19/20）、`thm:four-cycle-cotangent-traces` を合成する。切れ目をまたぐ関係も消えることから完全列を作る。`prop:four-cycle-point-character-evaluation` の不変自明化は有限X上のLの切断sの四つの引戻しの積で直接構成し、外部の降下定理を追加仮定にしない。左巡回には逆点移動の引戻しを対応させる。一般のgraded Nakayama接合はこの同一関係の巡回表示とは区別する。
 
 `cor:cross-source-finite-point-cycles` は既認証の全FDC/FSC/TN1/EN2/EN3の滑らかさ・四指標と有限AS両対称点のB所属だけを追加入力とする。有限性と被約性は新たに全域認証したのではなく、表の正確な条件である。非被約にも関数表現と不変環の長さは成立するが、点の置換型は被約の場合だけである。これらは自足的な構造証明と単独自己点検であり、新しい外部係数取得・全次数計算・独立監査・文献上の新規性確定を行ったとはしない。新たな大規模計算は不要。
+
+`prop:four-cycle-cut-point-ideal` は三つの線状関係挿入の商A4に第四の巡回挿入を加えるだけの完全列と、`cor:finite-asymmetric-point-ideal` の右・左三/四次生成を用いる。三次生成元へ最初の一文字を掛ければI4へ入るため、全長さ4以上はI4で生成される。新しい全次数AS認識定理は仮定しない。有限FDC/FSC系では同一関係の移動が両反対同定条件を互いに移すので、この復元を適用できる。既知単重み第二族b=1/2は有限辺判別式1/4、両対称、接77なのでK2となる反例であり、新成分の証拠ではない。原結果の所在は `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs` と `finite_torus_slices.tex:thm:finite-torus-all-component-germs`。これらの全母数証明書は保持し、再実行していない。
+
+`prop:four-cycle-cut-hochschild-three` は内部の四層Koszul補題から二側解消を構成し、最後の二つのHom項の像をR2/R3の関係挿入と直接比較する。HH3≅Q4、HH2-HH1=c4-5はこの明示複体だけから従い、未知のAS性や点加群の圏生成を仮定しない。普遍点加群の最後の係数直線はL3の逆で、相対Ext3は四文字束になる。二側解消との比較写像の最後がw(p3)であるため、Hochschild特性写像は四次評価そのものである。点解消の直接入力はfinite-cut-point-pairings節。全次数のHochschildコホモロジーを形式的な接空間次元や成分次元へ無断で置換しない。
 
 ## 共鳴二成分所属の構造的入力
 

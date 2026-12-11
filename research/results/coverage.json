@@ -10242,13 +10242,14 @@
     },
     {
       "id": "EXTRA-FINITE-COMPONENT-PERIOD-ONE-TRACE-GATE",
-      "statement": "Any further component containing a finite-edge AS point has finite-edge AS geometric generic point, projective dimension at least75 and generic indexed moduli dimension at least15. If it meets period one at a finite-edge AS point w, then w lies on W/B and is singular in the full adjacent-rank-six scheme. Its affine tangent dimension is at least77, hence c4=dim(A/[A,A])4 is at least21 by the exact tangent formula56+c4. Thus every component through a finite-edge period-one AS point with c4<=20 is one of W,B. This bounds possible extra-component anchors, not all finite AS components. The fourfold evaluation kernel has dimension at least1 at a nonbisymmetric contact and at least2 at a bisymmetric contact.",
+      "statement": "Any further component containing a finite-edge AS point has finite-edge AS geometric generic point, projective dimension at least75 and generic indexed moduli dimension at least15. If it meets period one at a finite-edge AS point w, then w lies on W/B and is singular in the full adjacent-rank-six scheme. Its affine tangent dimension is at least77, hence c4=dim(A/[A,A])4 is at least21 by the exact tangent formula56+c4. Thus every component through a finite-edge period-one AS point with c4<=20 is one of W,B. This bounds possible extra-component anchors, not all finite AS components. The fourfold evaluation kernel has dimension at least1 at a nonbisymmetric contact and at least2 at a bisymmetric contact. At such an anchor every cut-insertion map has rank at most14.",
       "proof": "sections/global_component_coverage.tex:cor:extra-finite-component-period-one-trace-gate",
       "dependencies": [
         "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter",
         "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
         "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces",
-        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT"
+        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT",
+        "FOUR-CYCLE-CUT-POINT-IDEAL"
       ],
       "verification": [],
       "status": "proved_under_stated_hypotheses",
@@ -11230,7 +11231,7 @@
     },
     {
       "id": "CROSS-SOURCE-FINITE-POINT-CYCLES",
-      "statement": "At every finite-edge point in the allowed FDC/FSC/TN1/EN2/EN3 domains the window is nonbisymmetric and its fourfold evaluation kernel is zero. Function characters and quotient lengths are9,3,5,3 and9,14 for FDC;7,3,7,3 and7,14 for the other displays. If the point scheme is reduced, the length1/2/4 orbit counts are4/2/3 and0/4/3 respectively, so the point shift has exact order4. Neither global finiteness/reducedness nor invariance under changing the selected period-one structure is claimed.",
+      "statement": "At every finite-edge point in the allowed FDC/FSC/TN1/EN2/EN3 domains the window is nonbisymmetric and its fourfold evaluation kernel is zero. Function characters and quotient lengths are9,3,5,3 and9,14 for FDC;7,3,7,3 and7,14 for the other displays. If the point scheme is reduced, the length1/2/4 orbit counts are4/2/3 and0/4/3 respectively, so the point shift has exact order4. Neither global finiteness/reducedness nor invariance under changing the selected period-one structure is claimed. In these finite displays both opposite pairs are nonidentified; the quotient by cyclic cut insertions recovers the point-sequence algebra in all lengths>=4, with only a possible square-zero degree3 kernel of dimension<=1 per start.",
       "proof": "sections/terminal_image_reductions.tex:cor:cross-source-finite-point-cycles",
       "dependencies": [
         "FOUR-CYCLE-REDUCED-POINT-ORBITS",
@@ -11238,13 +11239,49 @@
         "sections/terminal_image_reductions.tex:thm:fsc-all-parameter-smooth-walsh",
         "sections/terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh",
         "sections/terminal_image_reductions.tex:thm:en-all-parameter-smooth-walsh",
-        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
+        "FOUR-CYCLE-CUT-POINT-IDEAL"
       ],
       "verification": [],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
         "date": "2026-12-11",
         "scope": "Single-researcher structural proof and direct-dependency review; no independent audit or new coefficient computation claimed."
+      }
+    },
+    {
+      "id": "FOUR-CYCLE-CUT-POINT-IDEAL",
+      "statement": "The fourth cyclic relation insertion beta_i maps96-dimensional R_(i+3) tensor V_(i+1) tensor V_(i+2) to the length4 path space. Its image W_i lies in the point ideal and has quotient I_(i,4)/W_i canonically equal to the finite evaluation kernel K. For standard AS, rank beta_i=35-c4 and dimI4=16/15 in the bisymmetric/nonbisymmetric cases. If both opposite coordinate pairs are not projectively identified, K=0 iff the quotient by all W_i equals the point-sequence algebra in every length>=4. The remaining kernel is a positive-path-annihilated square-zero degree3 ideal of dimension at most1 per starting vertex; it vanishes if all triple evaluations are isomorphisms. This is not AS recognition. The known finite torus intersection at b=1/2 has K2 and rank beta14, so kernel vanishing is not automatic for finite AS windows.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-cut-point-ideal",
+      "dependencies": [
+        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT",
+        "sections/finite_three_slot_evaluations.tex:cor:finite-asymmetric-point-ideal",
+        "sections/finite_three_slot_evaluations.tex:thm:finite-three-slot-evaluations",
+        "sections/simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs",
+        "sections/finite_torus_slices.tex:thm:finite-torus-all-component-germs"
+      ],
+      "verification": [],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-11",
+        "scope": "Single-researcher exact-sequence and ideal-generation proof review. Existing all-degree and torus computations retained, not rerun."
+      }
+    },
+    {
+      "id": "FOUR-CYCLE-CUT-HOCHSCHILD-THREE",
+      "statement": "For the finite four-vertex truncation Lambda of any standard finite-Frobenius window, including non-AS infinite candidates and nonfinite point schemes, the top tensor identifies HH3(Lambda) with the four-vertex cyclic quartic quotient. The bimodule Koszul cochains have dimensions4,48,120,80; complementary relation pairings identify the last differential images with the remaining two cyclic relation insertions. HH0=k and HH2-HH1=c4-5. In the finite-edge case the point evaluation exact sequence therefore has source HH3. Neither detection by points nor component dimension is inferred from this cohomological identity. For the universal point module M_j=L0...L_(j-1), the relative Ext3 line bundle is L0L1L2L3; the Hochschild characteristic map is exactly the quartic point evaluation, even for nonreduced X. The top comparison map is w(p3), so K is precisely the kernel of this characteristic map.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-cut-hochschild-three",
+      "dependencies": [
+        "sections/truncated_quadric_boundary.tex:lem:four-layer-koszul",
+        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT",
+        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings"
+      ],
+      "verification": [],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-11",
+        "scope": "Self-contained bimodule Koszul argument and explicit last-differential comparison. No categorical generation or new external theorem assumed."
       }
     }
   ]

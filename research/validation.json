@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
   "date": "2026-12-11",
-  "mathematical_version": 1908,
+  "mathematical_version": 1909,
   "organization_revision": 6,
-  "scope": "十七既知AS成分と固定as4全38終端のindexed像被覆、FSC・TN1・EN2/EN3・FDC全許容域の唯一の滑らかなWalsh通過成分を保持。有限Frobenius窓の巡回四次商から四文字評価像への完全列を証明し、核Kの次元が最小接次元からの超過を測る。同一関係の四位置同定がある場合はノルム直線束の不変自明化で点移動の関数表現と四指標を比較する。有限FDCでは関数指標9/3/5/3、有限FSC系では7/3/7/3となり、被約時の長さ1/2/4軌道数は4/2/3と0/4/3。追加成分の有限周期1接点は非両対称でdimK>=1、両対称で>=2を必要とする。一般Nakayama接合・非被約固定点長・indexed最小周期との同一視を避ける。全target被覆、全成分の周期1接点、全AS点の同型・周期・交叉、完全分類は未完。",
+  "scope": "十七既知AS成分・全38終端像被覆・FSC系/FDC全許容域の唯一の滑らかなWalsh成分を保持。有限窓の巡回四次商から点評価への完全列とC4指標比較を証明。四頂点切断ΛのHH3が同じ巡回商と同型で、HH2-HH1=c4-5となる。さらに評価核Kを四次点イデアルI4/切れ目挿入像Wと同定し、標準ASではrankW=35-c4を得た。両反対対が非同定ならK=0と全長さ4以上でのA/(W)→点列代数の同型が同値で、残る核は各始点高々一次元の三次平方零部分。全三文字評価同型なら全次数で一致する。有限FDC/FSC系に適用でき、被約時の巡回型4/2/3と0/4/3を保持。既知の有限ASトーラス交点はdimK=2、rankW14なので消滅の自動性は偽。未知成分の有限周期1接点でもrankW<=14が必要。全target被覆・全成分の周期1接点・全点の同型/周期/交叉・完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v208",
+  "source_baseline": "research/BASELINE.md v209",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
@@ -13,17 +13,21 @@
       "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-point-character-evaluation",
       "sections/four_cycle_quantum_component_germs.tex:cor:four-cycle-reduced-point-orbits",
       "sections/terminal_image_reductions.tex:cor:cross-source-finite-point-cycles",
-      "sections/global_component_coverage.tex:cor:extra-finite-component-period-one-trace-gate"
+      "sections/global_component_coverage.tex:cor:extra-finite-component-period-one-trace-gate",
+      "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-cut-point-ideal",
+      "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-cut-hochschild-three"
     ],
-    "checked": "四周期スキーム評価、切れ目の関係、核と接次元、ノルム切断の不変性、左巡回と逆移動の向き、半単純指標分解、両対称商の一指標、非被約と固定長の区別、BとWの成分一意性、二表示系への適用を単独自己点検。",
+    "checked": "線状三関係の商と巡回第四挿入の完全列、全始点の同じK、四次Hilbert35をASの場合に限定、Iの三/四次生成から全長さ4以上の四次生成、両側零化と平方零核、同一関係の反対同定条件の同値性、b=1/2の有限辺判別式と既知接77・K2を単独自己点検。 四層Koszul性からの二側解消、両Hom項の像とR2/R3挿入の一致、全内部次数の包含、中心kとEuler数-4を直接点検。 普遍点加群の四係数直線束、最後のL3逆束、閉ファイバーからの解消完全性、最後のHom微分零、w(p3)による比較から特性写像=四次評価を点検。",
     "limits": "新規性・独立監査・形式証明・全target被覆・完全分類は未完。Nakayama一般接合への適用、全有限ASでのK消滅、表示域全点の有限性・被約性を主張しない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Internal finite four-shift, four-slot rank19/20 and exact cyclic tangent formula.",
-      "Already proved full FDC/FSC/TN1/EN2/EN3 character dimensions and unique smooth Walsh component; finite bisymmetric AS points lie on the distinct component B."
+      "The saved finite evaluation exact sequence and cyclic character comparison.",
+      "Internal point ideal generation in degrees3,4 and triple evaluation ranks; standard AS Hilbert coefficient35 only in the AS case.",
+      "Known full-domain torus germ theorem at b=1/2; its existing certificates not rerun.",
+      "Internal four-layer Koszul lemma; elementary bimodule resolution and full cochain dimensions4,48,120,80."
     ],
-    "retained_not_reexecuted": "全2785既存結果とFDC全域証明書・公開再現資産を保持。新しい4結果は構造証明であり、巨大な全計算や私有係数の再取得は行わない。",
+    "retained_not_reexecuted": "全2789既存結果・全再現資産を保持。1件の構造命題を追加し、全三文字評価の同型やExt直交性を一般ASへの仮定にしていない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -68,56 +72,62 @@
   },
   "current_checks": [
     {
-      "command": "Direct proof review of evaluation, cyclic representation and component incidence",
+      "command": "Direct exact-sequence and all-degree ideal-generation proof review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "四周期スキーム評価、切れ目の関係、核と接次元、ノルム切断の不変性、左巡回と逆移動の向き、半単純指標分解、両対称商の一指標、非被約と固定長の区別、BとWの成分一意性、二表示系への適用を単独自己点検。"
+      "scope": "線状三関係の商と巡回第四挿入の完全列、全始点の同じK、四次Hilbert35をASの場合に限定、Iの三/四次生成から全長さ4以上の四次生成、両側零化と平方零核、同一関係の反対同定条件の同値性、b=1/2の有限辺判別式と既知接77・K2を単独自己点検。 四層Koszul性からの二側解消、両Hom項の像とR2/R3挿入の一致、全内部次数の包含、中心kとEuler数-4を直接点検。 普遍点加群の四係数直線束、最後のL3逆束、閉ファイバーからの解消完全性、最後のHom微分零、w(p3)による比較から特性写像=四次評価を点検。"
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Paths, labels, all2789 results, bounded navigation and current task/state alignment."
+      "scope": "All2791 results, paths/labels, bounded task navigation; all2789 prior IDs retained."
     },
     {
-      "command": "Scoped LuaLaTeX and plan; visual inspection",
+      "command": "Scoped LuaLaTeX, plan, and selected-page visual review",
       "result": "PASS",
-      "scope": "5+5 pages, zero overfull/underfull boxes; excluded references remain scoped-only."
+      "scope": "7+5 pages, zero overfull/underfull boxes; omitted dependency references recorded."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 5,
+    "scope_pages": 7,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Scoped pages3-5 (equivariant proof, component gate, orbit table and application proof) and current plan page1 visually reviewed. No overfull or underfull boxes.",
+    "visual_review": "Scoped pages3,4,5,7 (Hochschild and universal point proof, cut insertion, all-degree argument, applications) and plan page1 visually reviewed. Zero overfull/underfull boxes.",
     "external_references_unresolved_in_scope": [
       "cor:fdc-all-indexed-smooth",
       "cor:finite-as-minimal-component-unique",
+      "cor:finite-asymmetric-point-ideal",
       "cor:finite-no-four-on-line",
       "lem:finite-flat-conormals",
+      "lem:four-layer-koszul",
       "thm:en-all-parameter-smooth-walsh",
       "thm:finite-cubic-separators",
+      "thm:finite-cut-point-pairings",
       "thm:finite-opposite-product-gap",
       "thm:finite-plane-section-seven",
       "thm:finite-square-chart",
+      "thm:finite-three-slot-evaluations",
+      "thm:finite-torus-all-component-germs",
       "thm:fsc-all-parameter-smooth-walsh",
+      "thm:simple-weight-finite-windows",
       "thm:tn-all-parameter-smooth-walsh"
     ],
-    "limitations": "The listed references are deliberately outside this scoped build. Whole-project label validation passes; full manuscript not rebuilt."
+    "limitations": "Only omitted unchanged dependencies unresolved in scope; whole-project paths and labels validated. Full manuscript and old computations not rerun."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2789,
-    "current_description": "全2785既存結果と証明・再現資産を保持し、新しい構造命題・系4件を追加。"
+    "result_count": 2791,
+    "current_description": "全2789既存結果と再現資産を保持し、点イデアル復元とHochschild三次比較の構造命題2件を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetafb459a7bbeea7772e149c56f7f8b753d1749645 and shared hub87a2257fa15a4ea64e1a50a4be28928cf0506f39(v1.287) synchronized with full readback equality; current synchronization follows target save.",
+    "shared_hub": "Previous target5623fee34bd2ff5a193d908f197df75ff8551419 and shared hub253d937fff2d7b2fa385f9e81bcf430e17917944(v1.288) verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
