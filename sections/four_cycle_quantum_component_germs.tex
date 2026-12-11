@@ -152,6 +152,131 @@ $p_0,p_1,p_2$ で評価した切断であり、四文字評価に等しい。
 微分の符号に伴う共通符号は最後の係数直線の同定で合わせる。
 \end{proof}
 
+\begin{proposition}[被約三文字窓での積条件のヤコビ余核]
+\label{prop:four-cycle-product-jacobian-defect}
+四辺有限の標準有限Frobenius窓とし、点スキーム $X$ が被約で、
+始点0の三文字評価 $\Lambda_{03}\to H^0(X,L_0L_1L_2)$ が同型であると仮定する。
+直線束を自明化して $D=k^{20}$、$U_j\subset D$ と書き、$V_j\simeq U_j$ と同定する。
+$A_0=U_0U_1$、$A_1=U_1U_2$ はともに十次元で、
+$R_j=\ker(U_j\otimes U_{j+1}\to A_j)$ は六次元である。
+写像
+\[
+ \partial:\bigoplus_{j=0}^2\operatorname{Hom}(U_j,D/U_j)
+ \longrightarrow
+ \operatorname{Hom}(R_0,D/A_0)\oplus\operatorname{Hom}(R_1,D/A_1)
+\]
+を、$r=\sum_a u_a\otimes v_a\in R_j$ に対して
+\[
+ \partial(\theta)_j(r)
+   =\sum_a\bigl(\theta_j(u_a)v_a+u_a\theta_{j+1}(v_a)\bigr)\bmod A_j
+\]
+で定める。各 $\theta$ の持上げの選択には依存しない。このとき
+\[
+              K\simeq\operatorname{coker}\partial,
+              \qquad \dim K=120-\operatorname{rank}\partial .
+\]
+従って192列・120行のこの一つの写像の全射性が、点特性写像の単射性と同値である。
+異なる点加群どうしのExt直交性や、元の無限代数のAS性は要らない。
+
+$Y\subset\operatorname{Gr}(4,D)^3$ を二つの隣接積の階数が10以下という閉条件で定め、
+$y=(U_0,U_1,U_2)$ とする。この点では
+\[
+ \dim T_yY=72+\dim K,\qquad \dim T_wZ=76+\dim K.
+\]
+特に $K=0$ なら $Y$ は $y$ で次元72の滑らかなスキームである。
+これらの式は未知成分での被約性・三文字評価同型・$\partial$ の全射性を保証しない。
+\end{proposition}
+\begin{proof}
+各点 $p$ の点加群を $M(p)$ とし、$N=\prod_{p\in X}\operatorname{End}_k(M(p))$ を
+表現から来る $\Lambda$ 二側加群とする。ここでは異点間のHom成分を入れない。
+右加群の規約では $(a f b)(m)=f(ma)b$ とし、$c\in\Lambda$ は右乗法 $m\mapsto mc$ に送る。
+全隅の経路評価は長さ0、1、2で単射であり、長さ3でも仮定により同型なので、
+表現 $\Lambda\hookrightarrow N$ は単射である。二側加群の余核を $C$ と置く。
+
+二側射影解消を点加群とテンソルする随伴により
+\[
+ HH^q(\Lambda,N)=
+       \bigoplus_{p\in X}\operatorname{Ext}^q_\Lambda(M(p),M(p)).
+\]
+定理\ref{thm:finite-cut-point-pairings}によれば、被約点で自己Extの次数1、2は零である。
+特に $HH^2(\Lambda,N)=0$ である。前命題が次数3の写像を点特性写像と同定するので、
+$0\to\Lambda\to N\to C\to0$ の長完全列から
+\[
+ HH^2(\Lambda,C)\ \simeq\
+ \ker\bigl(HH^3(\Lambda)\to HH^3(\Lambda,N)\bigr)=K
+\]
+を得る。
+
+各対角隅で $e_jNe_j=D$、各前向き隅でも $e_iNe_j=D$ である。
+その $\Lambda$ の像は長さ順に $k,U_j,A_j,D$ なので、
+前命題の二側Koszul解消へ $\operatorname{Hom}_{\Lambda^e}(-,C)$ を施した複体は
+次元列
+\[
+                  76\longrightarrow192\longrightarrow120\longrightarrow0
+\]
+となる。最後が零なのは $e_0Ce_3=0$ による。
+中央の微分は二次関係の両端の乗法であり、正確に表示した $\partial$ である。
+持上げを $U_j$ の値だけ変えると、その積は $A_j$ に入るので写像は定義される。
+従って第二コホモロジーはこの微分の余核に等しく、最初の主張を得る。
+
+Grassmann多様体の接空間は $\bigoplus_j\operatorname{Hom}(U_j,D/U_j)$ である。
+二つの積写像はこの点で階数ちょうど10だから、階数条件の微分は
+その核 $R_j$ から余核 $D/A_j$ への写像であり、これが $\partial$ である。
+従って $\dim T_yY=192-\operatorname{rank}\partial=72+\dim K$。
+局所的には各積の単元十次小行列を選んで、六列・十行のSchur式で各条件を表せる。
+計120式で定まるため、各局所成分の次元は $192-120=72$ 以上である。
+核零なら接次元と一致し正則となる。
+三文字像が $D$ で、第四の座標空間に単元を選べるので四文字像も $D$ である。
+命題\ref{prop:four-cycle-finite-evaluation-defect}が残る接次元式を与える。
+\end{proof}
+
+\begin{corollary}[二つの滑らかな辺配置の横断条件]
+\label{cor:four-cycle-smooth-edge-transversality}
+前命題の仮定のもとで、$Y_{01},Y_{12}\subset\operatorname{Gr}(4,D)^2$ を
+それぞれ一つの隣接積の階数10以下の軌跡とする。
+各軌跡は指定した辺で次元68の滑らかなスキームであり、各辺の積条件の微分は全射である。
+中間座標のGrassmann多様体へ射影する二つの写像を $\pi_{01},\pi_{12}$ とし、
+\[
+ T_{01}=\operatorname{im}(d\pi_{01}),\qquad
+ T_{12}=\operatorname{im}(d\pi_{12})
+       \subset \operatorname{Hom}(U_1,D/U_1)
+\]
+と置けば
+\[
+ K\simeq\operatorname{Hom}(U_1,D/U_1)/(T_{01}+T_{12}).
+\]
+従って評価核零は、二つの滑らかな辺配置の中間座標への写像が横断的であることと同値である。
+各射影の滑らかさ・像の次元一定性や、全ての辺対での横断性はこの結論に含めない。
+\end{corollary}
+\begin{proof}
+一つの辺を固定する。関係六平面 $R\subset k^4\otimes k^4$ を動かす
+$\operatorname{Gr}(6,16)$ は次元60である。その六本の $(1,1)$ 式が
+二十個の被約点を切り、両座標への射影が閉埋込みとなる部分は開である。
+この開部分の普遍零点は有限エタールなので、二十点への標識は有限エタールな基底変更で選べる。
+完全交叉のKoszul列を $(1,1)$ で捩れば、双一次評価の像は十次元で、その核は元の $R$ である。
+各点の二つの座標直線を自明化する選択は $\mathbb G_m^{40}$ のtorsorである。
+これにより $D$ に値を持つ二つの全階数の $20\times4$ 座標行列を得る。
+その列空間を取る写像は、各四空間の基底を忘れる
+$\operatorname{GL}_4^2$ のtorsorであり、次元差は32である。
+
+逆に $Y_{01}$ の指定点の近傍で二つの四空間の基底を取ると、
+積の核は関係六平面となる。二十個の標識付き点はその零点に含まれる。
+有限被約完全交叉の開部分では、これらが長さ20の零点全体に等しい。
+これはArtin基底上でも、二十の互いに素な切断が有限平坦な長さ20の零点へ
+閉埋込みとなり、同じ階数を持つことから成り立つ。
+従って上の二つのtorsorは局所的に $Y_{01}$ の基底付き表示そのものであり、
+この軌跡は滑らかで次元 $60+40-32=68$ である。$Y_{12}$ も同じである。
+周囲のGrassmann積は次元128で、階数10点の条件の余核は60次元だから、
+各辺の微分は階数 $128-68=60$、すなわち全射となる。
+
+三空間の条件は、スキームとして
+$Y=Y_{01}\times_{\operatorname{Gr}(4,D)}Y_{12}$ である。
+二つの全射な辺微分を用い、外側二空間の変分を消去する。
+第一の条件を解ける中間変分の空間は $T_{01}$、第二は $T_{12}$ であるから、
+両条件の微分の余核は $\operatorname{Hom}(U_1,D/U_1)/(T_{01}+T_{12})$ に等しい。
+前命題の $\operatorname{coker}\partial=K$ を代入すれば結論を得る。
+\end{proof}
+
 \begin{proposition}[切れ目の関係による点列代数の復元]
 \label{prop:four-cycle-cut-point-ideal}
 命題\ref{prop:four-cycle-finite-evaluation-defect}の有限窓の四周期経路代数を $A$ とし、
