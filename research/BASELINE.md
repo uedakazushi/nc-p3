@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v218
+# 依存・一次文献・証明位置 — 2026-12-11 / v219
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -53,6 +53,12 @@
 鉛筆証明書の実装は `computations/verify_single_edge_contact_tangent.py:quotient_obstruction_system` / `common_contact_differential_system` と `computations/verify_contact_pencil_certificates.py`。前者はrank125固定を除き、像の独立列Bと単元行Iによりv−B(B_I)^−1v_Iを全四次式へ共通に適用する。旧checkの核1次元assertは既存回帰検算として保持。後者は非零d次小行列をQQまたはGF1009でd+1点から厳密補間する。次数上界dが完全性の根拠で、追加値と最高次係数det(B)も照合。斉次化の無限遠位数d−deg hを含み、位数d−15以上の全幾何根を因子次数で数える。有限体結果を自動的な標数零・AS証明としない。
 
 再現コマンドは `/workspace/nc-p3-venv/bin/python computations/verify_contact_pencil_certificates.py --edge`（通常環境では依存導入後python3で可）。QQとGF1009で平方自由17次、有限二重根と15重無限遠、単純無限遠の三合成鉛筆を検査し、候補数0/2/0。核次元2の余核射影の線型性・像による摂動不変性、零像/全像も検査。既存の `verify_klein_elliptic_completion.py:rational_example` の第一辺で、法1009の接四次核1・共通微分15・gauge66を再現した。有限辺・AS認証の再実行や新たな幾何的b2鉛筆の分類ではない。新結果IDは追加せず既存の厳密階数フィルタの再現資産として登録した。
+
+`thm:finite-as-edge-unique-completion` は既存の `sections/nineteen_point_edge.tex:thm:nineteen-point-linear-companion` と `sections/marked_point_commutators.tex` の正規化・残余群、および `sections/marked_completion_frobenius.tex:prop:marked-completion-quartic-obstruction` のdim A4=34+dim Kを接続する。これらの本文・直接証明を再読した。ASのA4=35からK一線、同じ指定辺の全有限Frobenius補完はP(K)の開部分なので唯一となる。辺は有限かつ単純点を一つ持てばよく、他の点の被約性や三文字全射を課さない。印の一次部・反対縮約・跡零化は単元消去なのでArtin基底にも成立し、47次単元ブロックのSchur補34式と正規化した核ベクトルが全局所模型を与える。34式の独立性・滑らかさ・AS十分性は主張しない。通常graded同型でなく独立な二因子の基底群軌道を用い、全軌道の列挙は未完。
+
+`cor:finite-as-unramified-configuration` は被約四辺有限ASと三文字全射を追加する。二辺配置の開部分のArtin復元により、平方根ファイバーの相対接方向が固定辺補完の方向に入る。後者が零なので両射影が不分岐となり、Nakayamaから局所ファイバーはk。既存の正規化定理で相異なる滑らかな二枝を得る。全四三文字全射なら全四配置で成立し、単枝だけの領域をASから排除する。全ファイバー長2、横断性、W所属、三文字19の不分岐性は得ていない。
+
+`cor:contact-maximal-rank-quartic-defect` は非両対称rho>6の最大接触微分階数で、固定辺の被約補完芽P(J)と一般の印付き補完芽P(K)の次元を比較しdim K=bを得る。従って四次Tor欠損=b−1であり、b≥2の最大階数族は非Koszul。ASに対するrank D_F≤b+13はThetaが全射影空間でも必要で、三文字全射も不要。既存の一般Frobenius局所模型・鉛筆証明書は保持するが、正次元実現族をAS候補とみなす主経路は採らない。今回の成果は既存入力の構造的接続であり、新規性・独立監査・形式証明・新数値計算は未確認または未実施。
 
 ## 共鳴二成分所属の構造的入力
 
