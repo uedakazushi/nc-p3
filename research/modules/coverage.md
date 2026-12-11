@@ -82,6 +82,8 @@ AS域では `thm:finite-as-edge-unique-completion` を先に使う。有限辺�
 
 `prop:finite-edge-trace-square` は単純印チャート外を明示する。有限点対の双対化直線束の乗法跡切断θについて、θ²乗法の階数が単純点数であり、その零領域Nは局所20式。通常の跡対合は支持点数を数えるため区別する。`verify_finite_edge_trace_square.py` は六関係から35次ブロックで点代数を復元し、三次小行列の単位イデアルを検査、完全汎関数からQQで正確に判定する。Nの成分・AS性とN外への変形は別に残る。
 
-`thm:fourfold-line-all-as-lifts-period-one` は非有限側の四重直線商S(δ)の全AS持上げを扱う。全AS純関係排除で純二変数関係を一線に限定し、固定as-decidabilityの三次剛性からδ一定を得る。変動する対称層は内導分を除き符号反転による一移動があるので、全対象の最小周期は1。採用済みの全graded像被覆から既知十七成分に入る。正規切断・横断性・表示周期を仮定しない。個別同型・成分所属・他の非被約曲線商は残る。
+`thm:fourfold-line-all-as-lifts-period-one` は非有限側の四重直線商S(δ)の全AS持上げを扱う。`thm:fourfold-line-cubic-recognition` により純二変数関係の一線性・非退化性と幅3条件で全ASを認識し、固定as-decidabilityの三次剛性からδ一定を得る。旧全AS純関係排除による必要性証明も保持する。変動する対称層は内導分を除き符号反転による一移動があるので、全対象の最小周期は1。採用済みの全graded像被覆から既知十七成分に入る。正規切断・横断性・表示周期を仮定しない。個別同型・成分所属・他の非被約曲線商は残る。
 
 `prop:curvilinear-no-simple-four-factor-models` はNの曲線状域へ原始元を加え、モニック20次式P=g²h³の四型(10,0),(7,2),(4,4),(1,6)を有限に引き戻して全点を覆う。一変数係数空間の四成分は次元10/9/8/7で、対応するアフィン空間が正規化。原始元追加は成分一対一・次元差20だが、係数写像の横断性は未証明であり辺/AS成分数を四としない。`verify_curvilinear_no_simple_factors.py` は平方自由分解と根ごとの有限和集合で、非有理因子も含む全幾何学的所属をQQで返す。
+
+`prop:no-simple-normal-differential` はPの跡二乗余りρの微分をrem(2P′H′−QH,P), Q=(P′)²/Pで明示する。全根重複度m≥2で法階数はn2+2n≥3、局所次元Σfloor(m/2)。係数スキームの滑らかな全点はm∈{2,3,4}と同値であり、t20では局所10・接18。`cor:no-simple-as-component-escape` は実被約成分上のdρ非零から単純印域へ全次数平坦ASのDVR族を得る。未知成分での非零性・引戻しの横断性は未証明。QQコード `verify_no_simple_normal_differential.py` は法微分、特性多項式微分、指定ker Jへの制限を行う。実際の六関係/窓の微分からB,Jを作り、滑らかな点または被約成分の接空間で用いる。抽象多項式の自由方向や非被約atlasの接方向だけからAS変形を結論しない。
