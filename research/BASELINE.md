@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v213
+# 依存・一次文献・証明位置 — 2026-12-11 / v214
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -25,6 +25,14 @@
 `cor:finite-edge-generically-birational` の直接入力は `finite_window_rigidity.tex:thm:finite-all-square-roots` と `thm:generic-finite-window-obstruction` の最初の固有族の議論。両証明を選択的に再読した。二十点例の固定平方根が全2^19符号倍の被約点で尽きることを保持し、固有性により全根を尽くす開条件を使う。旧80三つ組等の全有限証明を今回再監査したとはしない。追加の厳密検算は `verify_finite_square_chart.py` のframe/products/tangent_dimensionだけを呼び、有理数上で左右とも80変数100式の階数64、基底16変数除去後の接次元0を確認した。全比チャートや非被約対照例は再実行していない。標識被覆の各連結成分が関係Grassmann開へ全射であるため、一般一意性は全C成分に成立する。Cの連結性と非対角部分の既約性は未証明。
 
 `thm:finite-edge-full-monodromy` は一般六双一次式の被約二十点の全標識に適用する。一点・相異なる順序付き二点を含む六平面の接続は階数15/14の評価核上のGrassmann束で既約となり、二重推移性を与える。標数零のBertiniにより一般五超平面切断は滑らかな既約次数20曲線。接線Grassmann写像の微分の核から接点を復元して一般接線の一意性を示し、その接線を含む一般超平面が2sと18単純点を切るとする。sで非零の式で摂動した局所判別式は付値1、慣性は互換である。これでS20となる。全標識の既約性からトーラス/基底torsorと自由単元商を通してCの既約性を得る。Bertiniとエタール被覆のモノドロミーの標準原理の適用であり、一般原理の新規性は主張しない。外部係数表や数値標本は入力しない。
+
+`thm:finite-edge-normalization-gate` は三次評価の独立な二十行から |I|≤binom(r(I)+2,3) と厳密不等式 |I|<5r(I) を得る。貪欲基底の重み公式で全H余指標のHilbert–Mumford不等式を直接示し、既存の安定商の標準入力でMを準射影とする。Eの局所閉条件がM²へ忠実平坦降下してCも準射影、pは分離的。GIT一般原理の今回の原典再監査はしていない。
+
+正規化と準有限射の原典は Stacks Project GitHub `stacks/stacks-project` の固定commit `58aa52616ac4dd2abbe09658e4f090f126371076`。`morphisms.tex`（blob `28685eaee727e47cd141ec25b19857ef3807eeed`）の `lemma-normalization-normal`（特に(4)と証明）、`lemma-nagata-normalization`、`lemma-finite-birational-over-normal`、`lemma-quasi-finite-points-open` を選択読取。`more-morphisms.tex`（blob `aed825167eb565bbba6444ee2ea82d20da22a989`）の `lemma-quasi-finite-separated-pass-through-finite`（EGA IV Cor.18.12.13への原典参照付き）と証明を読んだ。両blobを固定commitで読み戻して一致確認。ウェブ版は接続プロキシ403のため、GitHub上の原典TeXを用いた。準有限分離射を開埋込みと有限射に分解し、被約閉包の有限双有理性で正規化の開Vを得る。q^-1(V)=Cqfは分離性による切断の閉性と既約性から証明する。p全体の固有性は使わない。
+
+有限正規化の完備化には、体上有限型の優秀性・被約完備化に関する既存入力も使う。二つのδが零なら選ばれた二正規化点は滑らかで、Pの相異なる形式枝としてMに埋まる。正規化ファイバーが台一点でも非被約の場合を残し、準有限性と不分岐性、非零接空間と正次元性を区別する。新しい数値計算は行っていない。
+
+`cor:finite-edge-global-square-fiber` は一辺の形式平方根表示を全ファイバーへ延長する。基底上の跡の比の平方根はエタール局所的に取り、差の群はμ2^20/μ2。外側単元Hの商で良い固定平方根の符号商を得る。`sections/tangent_determinantal_octics.tex:cor:normal-triple-octic-root-length` の本文・証明を選択読取し、仮定に「被約有限辺、四点共線なし、三重八次式が零または唯一の正規整曲面」が必要なことを確認した。四点共線の排除は `sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line` により四辺有限Frobenius窓で成立し、一般の一辺には自動適用しない。既存の八次曲面計算・分解の全再実行はしていない。全ファイバーの長さ高々2と正次元残余の制限が今回の適用である。
 
 ## 共鳴二成分所属の構造的入力
 
