@@ -1,6 +1,6 @@
 # 外部入力：低次数からの正規構造回復と相対Noether性による認識
 
-2026-12-12 / v12
+2026-12-12 / v13
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -22,6 +22,19 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 
 二重二次曲線については、任意束列の双対PBW表示と普遍双対上の正規零化子法の障害を保持する。外部v0.34は、**任意の一定差分dの商S_dへの全通常graded六関係持上げ**を四次までで認識する。E=A!の次元列14641と次数4への全積対合の完全性がAS4性の必要十分条件であり、E₅=0・有限次元性・Koszul性・切断の正規性は入力しない。全差分と全切断平面を動かすA¹×Gr(2,8)上のAS locusは有効局所閉である。非零dの中心像階数2をNakayama作用ν=(A,det A)の全六標準形で排除する。s−κh切断の残る二次元条件は純P₂型と混合型に帰着し、混合f=YW+(d/2)(2XZ+h)はκ≠d²/4で正例となる。d=1の双対Aは次数一中心零なので、斉次化U(sl₂)へのgraded同型には帰着しない。任意indexed・非定常持上げ、全同型分類、既知AS4成分への所属は別の問題であり、内部のribbon鉛筆構成とは双対化の向きが異なる。
 
+## 周期一表示で四本以上の交換子関係を持つ部分
+
+[as-decidability v0.36 の固定本文](https://github.com/uedakazushi/as-decidability/blob/8e44f39f3420f3ac858567163126c5c392fb6467/papers/sections/commutative-ci-recognition.tex) の `ccir-main`、`ccir-defect`、`ccir-effective`、`ccir-hyperplane`、`ccir-four-commutators` が出典である。通常graded四生成元六関係の対称射影が階数二以下なら、二次双対の四次までの14641と全対合の完全性の下で AS iff dim A₄=35。負なら指数増大商があり、dim A₄≥36 である。共通一次因子を持つ二式にも適用できる。標準三生成元AS3商への全射が独立に分かる場合には、一次核の正則正規性も四次対合から回復する。
+
+**四周期表示への適用。** [大域被覆の設定](../../sections/global_component_coverage.tex) `sec:global-component-coverage` の X で、四周期に同一視した生成空間 Vᵢ と六関係 Rᵢ を取る。幾何点上で同型 gᵢ:Vᵢ→V（i=0,…,3）、H∈GL(V)、R⊂V⊗V を動かし、次の入射の像を D とする。
+
+- g₄=H g₀ として (gᵢ⊗gᵢ₊₁)Rᵢ=R を四位置全てに課す。
+- (H⊗H)R=R と dim(R∩Λ²V)≥4 を課す。
+
+gᵢ₊₄=H gᵢ と延長すると全位置で同一の R となる。この有限入射の像 D は可構成であり、D 上では K∩D=U₄∩D が成立する。実際、基底変更で全始点の積とbar複体は通常graded模型のものに移る。外部定理により D 内では四次の関係行列の階数221以上だけでよい。特に `thm:constructible-cover-finite-certificate` の候補を検査する際、D 内の残余は U₄ と交わるかだけを確かめればよい。D が既知成分の和に含まれることや、全周期一化の像と一致することは仮定しない。通常graded模型を一度固定してからも、位置別基底変更が対称射影階数を保存するとは限らない。
+
+**検証と障害。** `ccir-negative` を定常化すれば、全始点で14641完全対合を満たすが dim A₄=38 となり、三次までのbar検査を通る。したがって D 全体でも四が最小である。出典の `code/verify_commutative_ci.py` で反例、各枝、一般係数を保った二つの多項式行列を検算した。上記の入射は本研究の表示への適用で、全成分被覆の実行や一般indexedの数値cutoffは含まない。新規性・形式証明・人間の査読は未確認。
+
 ## 四直線cycle・一般Clifford中心切断と相対開性
 
 この節の固定出典は [as-decidability v0.35][as35]（`2eb174b56f8ca7f215183735797fbdc8e178419d`）。通常gradedのAS4可構成性はas4の有限atlasから既に証明されている。本入力は、その全分類への依存を減らす構造認識と、全indexed側へ拡張する際の有限性条件を提供する。全indexed可構成性・全成分被覆・数値cutoffを解決したという意味ではない。
@@ -29,7 +42,7 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 | 固定出典のpath・label | 正確な入力と結論 | 本研究で減る証明義務と残余 |
 |---|---|---|
 | `papers/sections/clifford-flag-recognition.tex`、`cfr-all-lifts-recognition`、`cfr-locally-closed-as-locus` | S□=k[x₁,x₂,x₃,x₄]/(x₁x₂,x₃x₄)へ全射する、四生成元六二次関係の全通常graded候補Aを扱う。E=A!の次数0〜4が14641で全最高対合が完全 iff 標準AS4。AS locusはGr(2,8)の有効局所閉集合 | 指定した可換四直線cycleへの持上げで、正規性・正則性・E₅=0・全次数Koszul性の追加認証を省ける。通常gradedまたは選択済みの周期1模型への適用であり、任意indexedの束列や全同型分類には広げない |
-| 同節 `cfr-ci-central-intersection-recognition` と `papers/sections/ribbon-central-cut.tex`、`rcc-clifford-central-line` | 任意の可換正則二次列(q₀,q₁)の商SについてD=S!、F⊂D₂ dim2。四次14641Frobeniusに加え、Fが標準二次中心〈h,s〉と非零に交わればE=D/(F)はKoszulでE!はAS4。Clifford二次形式のrankは1〜4を許す | 指定中心方向を一つ切る層で、第二切断のnormal/regular性を仮定せず回復できる。一般pencilの中心像rank2層は未被覆。曲線の退化型別の証明を追加する必要はない |
+| 同節 `cfr-ci-central-intersection-recognition` と `papers/sections/ribbon-central-cut.tex`、`rcc-clifford-central-line` | 任意の可換正則二次列(q₀,q₁)の商SについてD=S!、F⊂D₂ dim2。四次14641Frobeniusに加え、Fが標準二次中心〈h,s〉と非零に交わればE=D/(F)はKoszulでE!はAS4。Clifford二次形式のrankは1〜4を許す | 指定中心方向を一つ切る層で、第二切断のnormal/regular性を仮定せず回復できる。一般pencilの中心像rank2層では上の四次元数条件も使う。曲線の退化型別の証明を追加する必要はない |
 | `papers/sections/strong-noetherian-openness.tex`、`thm:sno-koszul-open`、`cor:sno-local-neighbourhoods` | 有限型基底上の有限局所自由な二次族Eで、相対双対A=E!が基底上strongly right NoetherianならKoszul locusは開・一様有限bar cutoffあり。全Koszul点の実際のZariski開近傍でこの性質を示せば足りる | 先に全次数flatを仮定せず有限層別化で回収する。普通のfiberのNoether性や局所環上のNoether性から開近傍を仮定しない。主担当の全候補空間への適用は追加条件付き |
 | `papers/sections/koszul-homology-openness.tex`、`kho-curve-openness`、`kho-curve-coherent-criterion` | 次元≤1の基底では通常のrelative right Noether性で十分。さらにcoherent性と各既約成分のtorsionイデアルの有限生成へ弱められる。有限頂点へ折り畳んだ周期的Z代数にも同じ証明が適用される | 成分接続用の一曲線族を係数込みでNoetherと証明すれば、Koszul開性・有限cutoffを得られる。全curve上での開性から周囲の全空間の開性を結論しない |
 
@@ -43,7 +56,7 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 
 ### as-decidability 側
 
-四重直線と逐次正規認識の固定出典は [as-decidability v0.31][as31]、ribbonの双対と障害は [as-decidability v0.32][as32]、全一定差分の通常graded持上げの四次認識は [as-decidability v0.34][as34]、Clifford切断と相対Noether性の新入力は上記 [as-decidability v0.35][as35] である。以下に各固定出典の相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
+四重直線と逐次正規認識の固定出典は [as-decidability v0.31][as31]、ribbonの双対と障害は [as-decidability v0.32][as32]、全一定差分の通常graded持上げの四次認識は [as-decidability v0.34][as34]、四交換子の入力は上のv0.36、Clifford切断と相対Noether性は上記 [as-decidability v0.35][as35] である。以下に各固定出典の相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
 | 正本の path | ラベル | 用いる内容 |
 |---|---|---|
