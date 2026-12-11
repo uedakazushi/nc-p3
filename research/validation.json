@@ -1,29 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-11",
-  "mathematical_version": 1922,
+  "mathematical_version": 1923,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・固定as4全38終端像被覆を保持。有限AS辺の単純印から全補完は一意。一般の補完核次元hと余核微分階数rで全テンソル接次元90+h−rを得た。接触微分はこの余核微分を経由するため、被約有限ASでは接四次式空間の次元によらず階数≤16、非両対称なら≤15。非両対称ASで接触階数15なら滑らかな76次元の唯一成分となる。16次からの鉛筆証明書を実装。被約有限ASの全同型・周期・gradedファイバーの置換表示、周期の特殊化閉性、対称二十点の全七graded類を保持。階数条件だけではAS十分性やW所属を与えず、全成分・全点分類は未完。",
+  "scope": "十七既知AS成分・固定as4全38終端像被覆を保持。単純点を持つ四辺有限域で、四次値35の窓から一辺への射は新二位置PGL4の主束となる。階数47補完軌跡を印によらず局所閉なL4へ降下し、窓成分と辺成分の一対一対応・次元差30・交叉の平坦引戻しを得た。既知W/Bは辺側45/44次元の相異なる成分。全有限AS被覆はL4のAS点がこの二成分に入るかに還元されるが、その包含は未証明。一般補完の接次元90+h−r、AS接触階数16/非両対称15上界、被約有限の全同型・周期・gradedファイバーを保持。高次AS十分性、単純点なし・非有限域、全成分・全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v222",
+  "source_baseline": "research/BASELINE.md v223",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/four_cycle_quantum_component_germs.tex:prop:companion-contact-uniform-rank",
-      "computations/verify_companion_schur_chart.py",
-      "computations/verify_contact_pencil_certificates.py"
+      "sections/four_cycle_quantum_component_germs.tex:thm:finite-as-edge-component-descent"
     ],
-    "checked": "一般射影接続の接核h−1・辺像余次元rと43形式変数、Artin基底上の共通左右核による接平面消滅、接触微分の因子化、ASでのh1と一様16/15上界、等号での接/局所次元一致を点検。d16を含む小行列の重根次数の証明も確認。",
-    "limits": "AS十分性・全成分被覆・W所属、新たな幾何的接鉛筆、有限体から標数零への転送は認証していない。独立監査・形式証明・網羅的新規性確認は未実施。"
+    "checked": "単純印の準コンパクト全射エタール被覆、非被約基底でも有効な単元消去と再標識、残余h作用の自明性、局所閉台と閉イデアルの降下、新二基底PGL主束、既約成分の対応・次元差・交叉を点検。既知W/Bの有限AS点と次元入力を保持する。",
+    "limits": "全AS成分被覆・AS十分性、単純点なしの有限辺、非有限辺は未決。独立監査・形式証明・網羅的新規性確認は未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Saved marked companion/projective kernel normal form and43 smooth coordinates.",
-      "finite_edge_contact_quartic.tex: complete first theorem/proof, including scheme-theoretic common left/right kernel bundles.",
-      "finite_edge_contact_tangent_bound.tex: multi-contact cokernel derivative and incidence tangent proof.",
-      "Saved finite-component dimension bounds and quartic AS nullity1."
+      "Marked edge/companion normal forms and the simple-point extension theorem.",
+      "Quartic dimension34+nullity and scalar-centralizer Frobenius criterion.",
+      "Saved Schur local rings and residual basis-group action.",
+      "Known W/B projective components of dimensions75/74 and reduced finite AS points."
     ],
-    "retained_not_reexecuted": "全2815既存ID・証明・再現資産を保持、新規1件。元標本のAS/有限性証明と旧全計算は再実行しない。",
+    "retained_not_reexecuted": "全2816既存ID・証明・再現資産を保持、新規1件。変更は構造証明で、旧数値計算と全次数AS証明を再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -65,23 +63,15 @@
     "conditional_unverified_inputs": [
       "Stafford, Regularity of algebras related to the Sklyanin algebra, Trans.AMS341(2)(1994)895-916, DOI10.1090/S0002-9947-1994-1148046-4, Theorem0.4: primary text not acquired; research note states exact extra AS hypothesis and only a conditional single-open consequence."
     ],
-    "current_checked": []
+    "current_checked": [
+      "Stacks Project commit58aa52616ac4dd2abbe09658e4f090f126371076/descent.tex, blob62e280bfed2f350176745b8f71a36a8de0c0bf62: lemma-descending-fppf-property-immersion and lemma-closed-immersion, statements and proofs selectively read2026-12-11."
+    ]
   },
   "current_checks": [
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "一般射影接続の接核h−1・辺像余次元rと43形式変数、Artin基底上の共通左右核による接平面消滅、接触微分の因子化、ASでのh1と一様16/15上界、等号での接/局所次元一致を点検。d16を含む小行列の重根次数の証明も確認。"
-    },
-    {
-      "command": "/workspace/nc-p3-venv/bin/python computations/verify_companion_schur_chart.py",
-      "result": "PASS",
-      "scope": "QQ: mixed four rotations h1/r15, nonfinite skew h1/r18; old nonfinite kernel2 gives h2/r16 and incidence tangent33, remains rejected by rank47-only chart."
-    },
-    {
-      "command": "/workspace/nc-p3-venv/bin/python computations/verify_contact_pencil_certificates.py",
-      "result": "PASS",
-      "scope": "QQ/GF1009 exact16-minor:15 finite simple roots plus simple infinity, all16 retained. Previous17-minor squarefree/repeated/infinity regressions and general cokernel checks pass."
+      "scope": "単純印の準コンパクト全射エタール被覆、非被約基底でも有効な単元消去と再標識、残余h作用の自明性、局所閉台と閉イデアルの降下、新二基底PGL主束、既約成分の対応・次元差・交叉を点検。既知W/Bの有限AS点と次元入力を保持する。"
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -96,35 +86,35 @@
       "result": "PASS"
     },
     {
-      "command": "Preservation of all2815 prior result IDs",
+      "command": "Preservation of all2816 prior result IDs",
       "result": "PASS"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "General incidence and uniform contact-rank proposition/proof, reproduction instructions; explicit cross-references to the one-edge uniqueness theorem; current plan.",
-    "selected_scope_pages": 30,
+    "scope": "Global edge component descent theorem/proof and current plan.",
+    "selected_scope_pages": 32,
     "plan_pages": 5,
     "visual_review": [
-      "finite-evaluation-scope pages18–19",
+      "finite-evaluation-scope pages18–20",
       "plan_ja page4"
     ],
     "overfull_boxes": 0,
-    "omitted_external_reference_labels": 37,
+    "omitted_external_reference_labels": 38,
     "note": "All omitted labels are outside the selected scope and checked structurally. No full manuscript build."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2816,
-    "current_description": "全2815既存IDを保持し新規1件。既存群・ファイバー結果も保持。"
+    "result_count": 2817,
+    "current_description": "全2816既存IDを保持し新規1件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target8cee99a5324494b7715f5d3e65cd94b48b5aced0 and hub5b04ea3b6abaaa1f3dedc1b709f9b27cfc9c0139(v1.301) verified; current sync follows target save.",
+    "shared_hub": "Previous target628f21fedbb199a78334011e4e4744482129dbbf and hub13762b7ca808359a326b6c1b99a68fb4db321460(v1.302) verified; current sync follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
