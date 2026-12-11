@@ -1,6 +1,6 @@
-# 外部入力：四重直線の有限認識・全indexed分類と逐次正規切断
+# 外部入力：四重直線の全分類・ribbon双対の認識障害と逐次正規切断
 
-2026-12-11 / v8
+2026-12-11 / v9
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -20,11 +20,13 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 
 純平方領域は既存の `thm:central-pbw-support-zero-pure-square-surface-all-degree` で既に認証されている。本ノートは一般の商認証と既存領域の証明義務を削減するものであり、nc-p3 の具体的な未決定母数を新たに AS 認証したこと、全対象を被覆したこと、既存の証明・計算資産を不要にしたことは主張しない。
 
+二重二次曲線については、外部v0.32が任意の直線束列の八関係と、その双対Dの位置依存PBW表示を与える。一定差分dではDの全中心はk[Y²,W²]、その上で自由階数16かつ素環となり、非零な通常の正規冪零元が全次数で存在しない。四重直線の正規平方零元による零化子商を、そのまま普遍双対へ移す方法には障害がある。一方、指定した標準六関係持上げは三次元数20とd一定がAS性の必要十分条件となる。これは全六次元関係空間の認識ではなく、nc-p3の既存ribbon鉛筆構成とも区別する。
+
 ## 出典と確認状態
 
 ### as-decidability 側
 
-出典は [as-decidability v0.31][as31] であり、以下に相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
+四重直線と逐次正規認識の固定出典は [as-decidability v0.31][as31]、ribbonの追加入力は [as-decidability v0.32][as32] である。以下に各固定出典の相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
 | 正本の path | ラベル | 用いる内容 |
 |---|---|---|
@@ -57,6 +59,14 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 | `code/verify_fourfold_dual_normal_obstruction.py`、`code/verify_fourfold_binary_rigidity.py` | 四重直線の射影・剛性・交代AS族の厳密再現コード | 双対射影と符号変換、重根を含む正規商の例、階数公式、交代族の重なりと双対対合を検算する。全位置の零の伝播・全次数の存在判定は数学的証明による。 |
 | `code/verify_fourfold_dual_frobenius.py`、`code/verify_fourfold_frobenius_pbw.py`、`code/verify_fourfold_lift_isomorphisms.py` | 有限認識・一周期化・同型式の厳密再現コード | 独立な位置別δによる双対の重なり、η=WZの正規性と混合対合、普遍四重なりと三次の20正規語、一周期化・内導分除去・同型の母数変換式を検算する。任意indexed列の全証明・同型の尽くし上げとは区別する。 |
 
+ribbonに関する次の三行は固定出典v0.32を用いる。
+
+| 正本の path | ラベル | 用いる内容 |
+|---|---|---|
+| `papers/sections/ribbon-dual-presentation.tex` | `rdp-split-ribbon`、`rdp-section-presentation`、`rdp-dual-pbw`、`rdp-moving-casimir`、`rdp-stationary-central-module`、`rdp-canonical-lift`、`rdp-canonical-cubic` | 任意束列の八関係と双対の普遍PBW表示、定常時の中心自由加群、指定六関係の三次元数20/16による必要十分認識。分裂とPicard群は既知幾何、非零一定差分の標準模型は既知のhomogenized U(sl₂)である。 |
+| `papers/sections/ribbon-dual-obstruction.tex` | `rdo-central-pbw`、`rdo-prime-normal-obstruction`、`rdo-exact-center`、`rdo-normal-linear-pairs`、`rdo-square-zero-products`、`rdo-annihilator-not-ideal` | 定常双対の素性・全中心・正規冪零元の不在、差分零のindexed正規一次対の尽性、非両側零化子の具体例。二切断後の有限Frobenius商や任意の位置依存高次正規族は排除しない。 |
+| `code/verify_ribbon_dual_presentation.py`、`code/verify_ribbon_dual_obstruction.py` | 普遍恒等式の厳密再現コード | Čech切断の二積・直交性、十二重なり、標準持上げの四三次障害、有限双対の対合、定常Clifford行列表現と零化子の例を有理多項式係数で検算する。素性・全中心・正規対の尽性は本文の証明による。 |
+
 外部入力は D. Hernández Ruipérez, A. C. López Martín, D. Sánchez Gómez, C. Tejero Prieto, *Moduli Spaces of Semistable Sheaves on Singular Genus One Curves*, IMRN 2009, no. 23, 4428–4462, [arXiv:0806.2034v2](https://arxiv.org/abs/0806.2034v2), [DOI:10.1093/imrn/rnp094](https://doi.org/10.1093/imrn/rnp094)（HRLST09）の Proposition 1.13 と Theorem 1.20 である。対角イデアルによる Fourier–Mukai 変換の WIT 条件と Simpson 半安定性保存を用いる。任意束列の切断代数の Koszul 性はこの既知定理から導く系であり、HRLST09 自体の定理文とは区別する。一次資料の適用仮定の確認先は as-decidability の `research/LITERATURE.md` と上記一般切断節であり、この系および具体反例の新規性は未確認である。
 
 逐次認識の左右深さには、K. Ajitabh, S. P. Smith, J. J. Zhang, *Injective resolutions of some regular rings*, J. Pure Appl. Algebra 140 (1999), 1–21, [原著PDF](https://sites.math.washington.edu/~smith/Research/ASZ2.pdf), Lemmas 1.1–1.2 のRees変環原理を用いる。出典の `snr-normal-depth-two` は必要な片側捩りを明記し、Noether性を使わない形で直接証明している。
@@ -67,7 +77,7 @@ S. J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Al
 
 ### nc-p3 側
 
-今回の受入れ先は `ed00b16ca148c77f61507ceba7b620f14fea5d03`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
+今回の受入れ先は `9d0c3a58092f11f13641efa5d7ac1c0718b1fc42`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。ribbonの内部 `thm:conic-ribbon-as` の本文・直接証明も読み、既知の分裂・Picard群・交互二束のKoszul認証・鉛筆構成との重複を区別した。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
@@ -78,6 +88,7 @@ S. J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Al
 | [additive_pencil_boundary.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/additive_pencil_boundary.tex) | `thm:additive-degree-balance`、`cor:reduced-quartic-conductor` |
 | [global_component_coverage.tex](https://github.com/uedakazushi/nc-p3/blob/30fb6a09fdd2931a20f8bc82616e7df86d001efb/sections/global_component_coverage.tex) | `thm:constructible-cover-finite-certificate`、`prop:bar-minor-cover-certificate` |
 | [global_component_coverage.tex（四重直線の内部正本）](https://github.com/uedakazushi/nc-p3/blob/1681f35995d5d6b9c506080816a6731b89d7a8d4/sections/global_component_coverage.tex) | `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum`。三次までの必要十分認識、全一周期性・固定graded分類による既知十七成分被覆、κ_bin=ab/g²による非可換非対称枝の分類・量子成分への所属。Jordanの可換二変数表示との重複例も含む。 |
+| [ribbon_and_graph_recognition.tex](https://github.com/uedakazushi/nc-p3/blob/9d0c3a58092f11f13641efa5d7ac1c0718b1fc42/sections/ribbon_and_graph_recognition.tex) | `thm:conic-ribbon-as`。種数一ribbonの分裂とPicard群、交互二束の切断環のKoszul性、基点自由鉛筆による反転二窓のAS構成・同型を扱う内部結果。外部の双対表示や特定の持上げの認識と同一視しない。 |
 
 確認済みの数学的入力は、定理本文・直接証明の該当箇所と一般認識への仮定対応である。保持する純平方の符号変換、共通数値類から評価核の帰納が閉じること、次数保存の平方判定、下記反例の支持部分空間による論証を点検した。nc-p3 の全係数計算・全依存証明の再監査や形式証明は行っていない。
 
@@ -474,6 +485,43 @@ $$
 
 全AS持上げの対角条件はこの商の周期条件より厳しい。例えば (1,2,1,2) と (1,2,−1,−2) は二平面上にあるが、正規性を指定しない全六関係候補の範囲でもAS持上げを持たない。商S(δ)自身のKoszul性・exact graphは全δで成立するため、商の良性や二移動周期だけから持上げの存在は従わない。nc-p3ではRᵢ⊂Qᵢを確認した上で、対角外を候補そのものの非AS性として排除できる。
 
+## 二重二次曲線：任意束列の双対と零化子法の適用範囲
+
+被約化がP¹、冪零イデアルJがO_P¹(−2)である種数一ribbonを取り、Lᵢ|P¹=O(2)とする。分裂を固定するとLᵢはλᵢ∈kで表され、dᵢ=(λᵢ₊₁−λᵢ)/2と置ける。添字を左から連続させる記法で、その切断代数S(d)の八関係は
+
+$$
+[x,w]=[y,w]=[z,w]=0,\quad w^2=0,\quad
+[x,y]=d_i xw,\quad [y,z]=d_i zw,\quad [x,z]=2d_i yw,\quad
+xz+zx-2y^2=0.
+$$
+
+`rdp-section-presentation` はこの表示を任意の両側列について証明する。双対D(d)の二次還元は独立な隣接dᵢ,dᵢ₊₁でも十二重なりが全て解消し、各始点でXᵃYᵇZᶜWᵉ（a,c∈{0,1}, b,e≥0）が基底となる（`rdp-dual-pbw`）。そのHilbert級数は(1+t)²/(1−t)²であり、有限146410型の双対そのものではない。
+
+### 標準六関係の認識と、その限定
+
+上の八関係からw²とq=xz+zx−2y²だけを外したA(d)については、**標準AS4性、全位置の三次元数20、全dᵢが一定であることが同値**である。実際にdim Aᵢ,ᵢ₊₃はdᵢ=dᵢ₊₁なら20、異なれば16となる（`rdp-canonical-lift`、`rdp-canonical-cubic`）。一定dではw²,qが中心正則列で、商はS(d)となる。d=0は可換多項式環、d≠0はe=x, f=−z, H=−2y, t=dwという基底変換による既知のhomogenized U(sl₂)であり、新しいAS族とは扱わない。
+
+この必要十分条件は**指定した六関係だけ**を対象とする。S(d)の八関係空間に含まれる他の六次元関係空間RᵢのAS性、非定常dに対する別の持上げの不存在、全ribbon持上げの同型分類は結論しない。
+
+### 定常双対で使えない零化子構成
+
+一定dの通常graded双対D_dでは、h=Y²,s=W²について
+
+$$
+Z(D_d)=k[h,s],\qquad
+D_d=\bigoplus_{a,b,c,e\in\{0,1\}}k[h,s]X^aY^bZ^cW^e.
+$$
+
+分数体上で非退化四変数Clifford代数となり、D_dは素環である（`rdo-prime-normal-obstruction`、`rdo-exact-center`）。従って非零な**通常の正規元**は全て左右正則で、任意の次数で非零正規冪零元が存在しない。差分零では、ℓV=Vmを満たす非零一次対は比例し、indexedな非零平方零正規一次族も存在しない（`rdo-normal-linear-pairs`）。この強さを任意の位置依存高次正規族へ拡張してはいない。
+
+単なる平方零性では零化子は両側にならない。ω=XYは非零平方零だが、ωX=0に対してωZX=−hXY≠0となる（`rdo-annihilator-not-ideal`）。従って四重直線のように、普遍双対内の正規冪零元を先に選んでE/ann(ω)を作る手順は、そのままでは使えない。D₀/(h,s)は外積代数となり新しい正規冪零元を持つため、この障害は**二切断後**の有限Frobenius商を排除するものでもない。
+
+次に減らすべき証明義務は、候補E=D(d)/(二次二関係)ごとに、正規族または適切な両側零化イデアルを有限に認証することである。有限146410型Frobenius条件だけから全候補のKoszul性が従うかは未解決であり、四重直線の認識定理をこの商へ移してはいない。
+
+### 内部ribbon構成との対応
+
+nc-p3の `thm:conic-ribbon-as` は、同じribbon幾何と交互二束のKoszul認証を既に持ち、基点自由鉛筆から反転二窓を構成する。外部入力でこの構成・同型判定を置き換えない。特に、既存鉛筆構成は切断代数を二切断した有限Frobenius代数の**双対**をAS代数とする経路である。今回の六関係A→Sという持上げとは切断と双対化の向きが異なるため、既存構成の全対象をA(d)の定常標準形へ同定しない。利用できる追加情報は、任意束列の明示二次双対、標準六関係の厳密な三次障害、および普遍双対上での正規零化子法の限界である。
+
 ## 具体的適用：純平方窓へそのまま適用する
 
 標数零の代数閉体上で、既存 `surface-all-degree` の非量子・対向階数8領域 U を取る。すなわち同節の母数チャートにおける
@@ -586,12 +634,15 @@ nc-p3 の `prop:elliptic-pencil-polygons` は、環状有理曲線上で共通�
 
 計算の確認はこれらの証明と区別する。as-decidabilityの厳密再現コードは、有理数体上の独立な位置別母数、双対とPBWの重なり、混合対合、一周期化、内導分除去、同型の母数変換式を扱う。全indexed列の存在判定をコードだけから外挿せず、有限Frobenius条件の一般消去を全母数空間で実行したともしていない。人間による査読や形式証明器での検証は未実施であり、新規性も未確認である。
 
-今回の受入れ確認では `code/verify_fourfold_rank_one_normal_forms.py` と `code/verify_fourfold_rank_one_isomorphisms.py` を独立に再実行し、ともにPASSだった。前者は七標準形の変換恒等式・曲率作用と有理入力分類器の境界例・座標変更、後者は対称化・隣接超平面・Euler補正・位置差分・中心曲率基底・18同型式を検算する。後者のcanonical SHA256は `4a3a589bf48b6515e0f107c382d1cf99bf6fed8763e66f1cfab2d1ca15fe3386`。これらは全軌道の尽性や全次数AS性の形式証明ではない。今回nc-p3のTeX本文は変更せず、組版も再実行していない。
+四重直線入力の受入れ確認では `code/verify_fourfold_rank_one_normal_forms.py` と `code/verify_fourfold_rank_one_isomorphisms.py` を独立に再実行し、ともにPASSだった。前者は七標準形の変換恒等式・曲率作用と有理入力分類器の境界例・座標変更、後者は対称化・隣接超平面・Euler補正・位置差分・中心曲率基底・18同型式を検算する。後者のcanonical SHA256は `4a3a589bf48b6515e0f107c382d1cf99bf6fed8763e66f1cfab2d1ca15fe3386`。これらは全軌道の尽性や全次数AS性の形式証明ではない。今回nc-p3のTeX本文は変更せず、組版も再実行していない。
+
+ribbonの外部二節は、作成担当以外のAIがČech遷移・直交関係・任意位置のPBW・標準持上げの三次元数・有限双対対合・中心正則列、および素性・全中心・正規一次対・零化子の例を独立に点検した。標準持上げ側の還元順序は(長さ,x/y/zの総数,辞書式順序)を用いる。`code/verify_ribbon_dual_presentation.py` と `code/verify_ribbon_dual_obstruction.py` は独立再実行PASSで、canonical SHA256は順に `5b8e319a628e1659c273baa4294849572dea60e4cf55d5ee7cd276c8adeffb92`、`940dce24ef603c27c223b52f2145086ed493dc9d18be4ed999aaeebe5b231521`。これらは全六関係候補の認識や形式証明ではない。内部 `thm:conic-ribbon-as` は本文・直接証明を照合したが、依存全体の再監査や内部計算の再実行はしていない。今回nc-p3のTeX本文は変更せず、再組版もしない。
 
 一般dの逐次認識、最終商の二移動周期、共通数値類の一般切断定理、非被約枝の次数保存、平方判定、二・三成分の非Koszul障害、純平方の既存適用と符号変換も保持する。HRLST09、Rees補題、双対化とKoszul降下の原典確認、および各具体模型の計算範囲は、正本の `research/LITERATURE.md`、`research/VALIDATION.md` と再現コードを参照する。nc-p3側の既存全係数計算・全依存証明を今回再監査したものではなく、内部の全AS純テンソル排除の長い分類証明も新しい外部認識の入力にしていない。
 
-本受入れ文書の構成・参照検査：`python3 scripts/check_project.py` と `python3 scripts/check_research_structure.py` はPASS。出典の35 path・87 distinct label・出典表の85 label/path対応、およびnc-p3内部の21 labelを照合し、欠落・不一致はない。構成検査は入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
+本受入れ文書の構成・参照検査：`python3 scripts/check_project.py` と `python3 scripts/check_research_structure.py` はPASS。固定v0.31入力の35 path・87 distinct label・出典表の85 label/path対応、およびnc-p3内部の21 labelの照合結果を保持する。v0.32の追加4 path・13 label/path対応と内部 `thm:conic-ribbon-as` も照合し、欠落・不一致はない。構成検査は入口・参照・文書構成の確認であり、数学的証明や一般消去算法の検証とは別である。
 
 本ノートと認識モジュールの外部入力欄だけを更新し、現行 STATE、課題カード、主担当の補完incidence計算、TeX 本文、計算コードには介入しない。分類主担当は通常の再開時に必要な範囲で採用でき、外部入力の受領待ち・承認待ちを設ける必要はない。
 
 [as31]: https://github.com/uedakazushi/as-decidability/tree/3b1f2f775fa0c12a7d656ff3c748d939fac11385
+[as32]: https://github.com/uedakazushi/as-decidability/tree/19df9b1f64c76a69d38bda0ef9054c9b1369d360
