@@ -89,3 +89,5 @@ AS域では `thm:finite-as-edge-unique-completion` を先に使う。有限辺�
 `prop:no-simple-normal-differential` はPの跡二乗余りρの微分をrem(2P′H′−QH,P), Q=(P′)²/Pで明示する。全根重複度m≥2で法階数はn2+2n≥3、局所次元Σfloor(m/2)。係数スキームの滑らかな全点はm∈{2,3,4}と同値であり、t20では局所10・接18。`cor:no-simple-as-component-escape` は実被約成分上のdρ非零から単純印域へ全次数平坦ASのDVR族を得る。未知成分での非零性・引戻しの横断性は未証明。QQコード `verify_no_simple_normal_differential.py` は法微分、特性多項式微分、指定ker Jへの制限を行う。実際の六関係/窓の微分からB,Jを作り、滑らかな点または被約成分の接空間で用いる。抽象多項式の自由方向や非被約atlasの接方向だけからAS変形を結論しない。
 
 同じ法微分の実入力生成は `verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions)`。六関係の35次単元ブロックTとD=T逆の下20行からdD=−D(dT)T逆、原始元乗法のdMを求め、P,Bを返す。三次小行列式の単位イデアルと原始元Krylov階数20を検査する。既知の被約二十点辺では全点の独立8次JacobianとQQで一致し、関係基底方向は零。未知N-AS窓、実被約成分接空間の認証は別入力であり、この実装の成功だけで被覆を主張しない。
+
+実N-AS入力は上の `prop:cyclic-five-double-point-as` と `verify_cyclic_five_double_point_as.py`。s=-4で全点が長さ2、支持10、単純点0となる。正則二次CIによる全次数AS認証付きで、既知B内の実母数方向の法階数は1、被約二十点へ平坦AS接続する。未知N成分の全被覆を得たわけではなく、既知Bの例を増やすよりL4/未知成分の主課題へ戻る。

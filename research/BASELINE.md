@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v231
+# 依存・一次文献・証明位置 — 2026-12-11 / v232
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -141,6 +141,12 @@ Jordanはr_t=x²+t y²+[x,y]と五交換子によるSpec k[t,(1+t)^−1]上の�
 `four_cycle_quantum_component_germs.tex:par:finite-edge-primitive-tangent` は六関係Rの任意QQ接方向から点代数の微分を作る。最大小行列式15列とell×三次単項式20列の35次行列T、D=T逆の下20行に対し、dD=−D(dT)T逆。dTの後20列は零、前15列は余因子微分。固定の単位基底変更Sを通し、dC_j=S逆 dD A_j S、dM=Σz_j dC_jを得る。単元・三次小行列式の単位イデアル条件は双対数で保たれるので、有限辺の全許容接方向で正しい。Krylov階数20を別に課す。関係行基底の方向KRはdC_j零となりGrassmann接空間へ降りる。窓・AS変形であることは別の制約が必要である。
 
 `verify_finite_edge_primitive_tangent.py` は既知対称二十点辺の原始元係数(1,4,16,64)、アフィン係数(1,3,9,27)で、点代数からの特性多項式微分を全20点の八次Jacobianと独立照合する。関係基底変更方向、一次の全乗法可換性・ell規格化、非原始元の拒否も確認。選択した原始元が全20点を区別することを確認する。旧 `verify_finite_edge_trace_square.py` の既定APIを保持し、return_chart=Trueのみ追加。旧抽象/実辺・階数2射影ファイバー拒否を再実行してPASS。新結果IDは追加せず、既存法微分定理の再現資産を拡充した。Nの実AS例の発見・認証、未知成分の非零法微分の計算ではない。
+
+`four_cycle_quantum_component_germs.tex:prop:cyclic-five-double-point-as` はNの実AS入力を与える。L_s=<X2²−X1X3,X0²−X2X3,X3²−X0X1,X1²−sX0X2>は共通非零点なら全座標非零でs1となるため、全s≠1で正則二次列である。`frobenius_tensor.tex:thm:symmetric-frobenius-chart`の本文・線型Tate証明を選択読取し、E_s=Sym/(L_s)の双対A_sに全次数AS性と標準Hilbert級数を適用した。Clifford/二次CI構成自体の新規性は主張しない。
+
+s≠0ではL_s内の階数2以下の二次式の係数[A:B:C:D]はA,Dとも非零であり、主三次小行列式で境界全てを排除する。A1,(B,C,D)=(u,v,w)で中央可逆2×2ブロックのSchur三式を取り、uも単元。h=uw³を用いて全スキームをs³w⁵+1=s³h²−4sh−1=0に同型にする。逆射u=h/w³,v=−sh/w。五次因子は平方自由、二次判別式は4s²(s+4)。rank1は無いので順序付き因子分解は有限エタール二重被覆であり、s=-4では点対代数が十個の双対数環の積、それ以外は二十被約点となる。全点の安定性は `finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test`、B所属は `clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique` の選択確認した本文・証明を入力とする。両結果の全上流依存の一括再監査ではない。
+
+基底k[s,s逆,(s−1)逆]上で全ファイバーのHilbert値一定から元と双対の各次数が自由。s=-4でh方程式は平方完成により(h−2/s²)²−(s+4)/s⁴で、各二重点の定数変形が一次に非零。従って全次数平坦ASの被約二十点への接続と法階数1を得る。`verify_cyclic_five_double_point_as.py`はQQ(s)のSchur全式・逆射・境界・判別式と、QQ実六関係からの長さ20復元/原始元/特性多項式平方自由分解を確認する。係数空間法階数10、実s方向階数1。未知N-AS成分の被覆・他の通過成分排除・全安定群/同型は未主張。新しい外部入力・独立数学監査・形式証明・包括的新規性調査は追加していない。
 
 ## 共鳴二成分所属の構造的入力
 
