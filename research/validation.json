@@ -1,26 +1,29 @@
 {
   "schema_version": 3,
   "date": "2026-12-11",
-  "mathematical_version": 1916,
+  "mathematical_version": 1917,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・固定as4全38終端像被覆を保持。被約有限窓の辺空間C→点配置M、正規化上の双有理対合、全二表示範囲での一辺からの四角形・同型・周期判定を得た。三文字評価同型の窓では、一方の辺の共通接四次式が一本なら他方の辺はpで準有限となる。一般のb次元四次式空間でも、rank D_F≤b+14の射影部分Thetaが零次元なら同じ結論。正次元ファイバーには相手辺のdim Theta≥1が必要で、b=2なら鉛筆上の全17次小行列式が恒等零となる。全四配置が単枝で両反対対非同値・全三文字評価同型なら四辺全てにこの条件が必要。三重八次式の残余条件とも併用する。接次元と実次元、有限Frobeniusと全次数AS認証を区別し、全成分被覆・全点同型周期交叉は未完。",
+  "scope": "十七既知AS成分・固定as4全38終端像被覆を保持。被約有限辺の非両対称・反対階数>6の実補完で、共通接四次式空間の次元bに対しrank D_F=b+14なら、行列式標識接続Iは滑らかな45次元で、正規化した補完の被約芽はIへ開埋込みとなる。固定辺の被約補完族はP(J)の開部分。全テンソルの被約芽は滑らかな76次元・唯一成分で、一三文字評価同型ならK非零は追加枝でなく冪零の厚みを意味する。許容Thetaが射影全体でなければ実補完はrank≤b+13を満たす。鉛筆b2の一般階数r≥17では候補数≤floor(r/(r−15))≤8。平方自由な斉次17次小行列式一本で全該当補完を排除できる。AS認証・既知W所属・全成分被覆・全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v216",
+  "source_baseline": "research/BASELINE.md v217",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/four_cycle_quantum_component_germs.tex:prop:contact-quartic-root-quasifinite"
+      "sections/four_cycle_quantum_component_germs.tex:thm:marked-contact-maximal-rank-model",
+      "sections/four_cycle_quantum_component_germs.tex:cor:contact-derivative-strict-refinement",
+      "sections/four_cycle_quantum_component_germs.tex:cor:marked-contact-unique-reduced-germ"
     ],
-    "checked": "全三文字評価の一辺固定補完がpファイバーの開部分であること、異なるC点からの補完の相違、固定四次式の高々二表示、零次元Thetaの有限性、非両対称微分条件、鉛筆上の全17次小行列式恒等消滅、相手辺へ作用する条件を自己点検。 射影行列式の枠に依らない射と各有限ファイバーから、実ファイバー局所次元≤dim Theta≤b−1も点検。",
-    "limits": "必要条件であり正次元性・AS性の十分条件ではない。準有限性と不分岐性を区別する。三文字階数19、全ファイバー有限性、全AS被覆は未証明。独立監査・形式証明・網羅的新規性確認は未実施。"
+    "checked": "一般の標識付き配置での連結木による射影枠、全成分下界45、固定(e,F)一意性、接続の接次元45、被約源へのZariski主定理と唯一成分を点検。被約テンソル芽76とK、各次数AS開条件を区別。真のThetaでの厳密階数上界、単元ブロック消去による根位数、射影直線全体の個数上界と平方自由排除を自己点検。",
+    "limits": "元補完スキームの被約性や全閉点のAS性は未証明。低反対階数・両対称補完を新上界へ含めない。コードのrank125固定は未一般化。全AS成分被覆・全点同型周期交叉、独立監査・形式証明・網羅的新規性確認は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Saved global double space and its full-triple Frobenius open subset.",
-      "Selected-read fixed-contact-quartic presentation rigidity, unconditional two-completion corollary, derivative rank filter and pencil finite-count proof.",
-      "Saved normalization/unibranch fiber gate; finite-type zero-dimensional fiber criterion."
+      "Selected finite-component dimension proof, fixed-contact-quartic representations including transpose rank, prior frame normalization and marked incidence derivative formula.",
+      "The previous frame proposition only covers two samples; the general connected-coordinate-tree argument is supplied here.",
+      "Saved quasi-finite separated Zariski Main and normalization inputs, no new primary source read.",
+      "Saved root-fiber open subset, product-Jacobian K formula and degreewise AS openness."
     ],
-    "retained_not_reexecuted": "全2804既存結果と再現資産を保持。新1件は構造証明で新たな数値計算なし。直前版の有理二例と旧全計算は再実行しない。",
+    "retained_not_reexecuted": "全2805既存結果と再現資産を保持。新3件は構造証明で新たな数値計算なし。既存の有理・有限体計算は再実行しない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -68,22 +71,22 @@
     {
       "command": "Direct structural proof and dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "全三文字評価の一辺固定補完がpファイバーの開部分であること、異なるC点からの補完の相違、固定四次式の高々二表示、零次元Thetaの有限性、非両対称微分条件、鉛筆上の全17次小行列式恒等消滅、相手辺へ作用する条件を自己点検。 射影行列式の枠に依らない射と各有限ファイバーから、実ファイバー局所次元≤dim Theta≤b−1も点検。"
+      "scope": "一般の標識付き配置での連結木による射影枠、全成分下界45、固定(e,F)一意性、接続の接次元45、被約源へのZariski主定理と唯一成分を点検。被約テンソル芽76とK、各次数AS開条件を区別。真のThetaでの厳密階数上界、単元ブロック消去による根位数、射影直線全体の個数上界と平方自由排除を自己点検。"
     },
     {
       "command": "python3 scripts/check_project.py",
       "result": "PASS",
-      "scope": "Current project structure, labels and navigation; whitespace."
+      "scope": "Current paths, labels, bounded entries, navigation and whitespace."
     },
     {
       "command": "python3 scripts/check_research_structure.py",
       "result": "PASS",
-      "scope": "Current project structure, labels and navigation; whitespace."
+      "scope": "Current paths, labels, bounded entries, navigation and whitespace."
     },
     {
       "command": "git diff --check",
       "result": "PASS",
-      "scope": "Current project structure, labels and navigation; whitespace."
+      "scope": "Current paths, labels, bounded entries, navigation and whitespace."
     }
   ],
   "tex": {
@@ -92,10 +95,11 @@
     "documents": [
       {
         "path": "build/finite-evaluation-scope.tex",
-        "pages": 20,
+        "pages": 23,
         "visual_pages": [
-          14,
-          15
+          15,
+          16,
+          17
         ],
         "undefined_reference_labels_omitted_by_extraction": 27
       },
@@ -107,20 +111,20 @@
         ]
       }
     ],
-    "limitations": "The extraction omits other sections; all omitted reference labels pass full-project label integrity. No full manuscript compile; no Overfull boxes in these builds."
+    "limitations": "External labels omitted from the extraction are checked in full-project structural scan. No full manuscript compile. No Overfull boxes in either build."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2805,
-    "current_description": "全2804既存結果・再現資産を保持し、接四次式による隣辺の準有限性の1結果を追加。"
+    "result_count": 2808,
+    "current_description": "全2805既存結果・再現資産を保持し、最大接続階数の局所模型・厳密階数フィルタ・唯一被約芽の3結果を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target6e73137654177437aa92a93686e36e46a60a6330 and shared hub71b8c00f09daa582ae19ed0796fd567d7e2e4cf5(v1.295) verified. Current synchronization follows target save.",
+    "shared_hub": "Previous targetad6bcfe764f842085695c3bdc2774f411d17a088 and shared hub2cf9707e29379093294bfd1abf4434580ae98a58(v1.296) verified. Current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

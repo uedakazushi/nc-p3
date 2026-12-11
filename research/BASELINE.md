@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v216
+# 依存・一次文献・証明位置 — 2026-12-11 / v217
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -43,6 +43,12 @@
 `prop:contact-quartic-root-quasifinite` は、三文字評価同型の有限窓で第一辺を固定した補完の開部分を、pの全ファイバーの開部分として使う。固定辺の二文字の基底・点標識を保つと、第三位置の異なるC点は新しい二基底変更で異なる補完となる。`sections/finite_edge_contact_quartic.tex:cor:one-contact-quartic-unconditional-two-completions` と直前の `thm:contact-quartic-exceptional-divisor-rigidity` の本文・証明を選択読取した。固定四次式で高々二表示なので、共通四次式一本なら補完の開部分は零次元、相手辺は準有限となる。非被約厚み・接次元零を結論していない。
 
 `sections/finite_edge_contact_tangent_bound.tex:thm:multiple-contact-quartic-derivative-filter` と `cor:contact-pencil-finite-fibre-count` の本文・証明も選択読取。全三文字評価が同型の二辺では反対位置が異なり、非両対称の微分条件rank D_F≤b+14を使える。補完の開部分から射影行列式を取る射は、各四次式で高々二表示なので準有限である。従ってファイバー局所次元≤dim Theta≤b−1を得て、Thetaが零次元なら準有限性が従う。正次元ファイバーはdim Theta≥1を強制し、b=2では射影直線全体となるため全17次小行列式が鉛筆の二係数について恒等零であり、正次元ファイバー局所次元はちょうど1である。これは必要条件だけであり、実現性・AS性・正次元性の十分条件ではない。三文字階数19では補完がファイバーの開部分になることが未確認なので適用しない。新しい数値計算・外部一次資料読取はない。
+
+`thm:marked-contact-maximal-rank-model` は、非両対称・rho>6の被約四辺有限Frobenius補完に対し、rank D_F=b+14なら標識接続Iが滑らかな45次元となることを示す。`sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound`、`sections/finite_edge_contact_quartic.tex:thm:small-contact-quartic-two-presentations` と例外因子定理、`sections/single_edge_relative_frames.tex`、`sections/finite_edge_contact_tangent_bound.tex` の局所復元部分を選択読取。相対枠の旧命題は二標本に限定されているため、それを全点へ無条件に流用せず、三次独立評価の1/4/10上界と非零座標比の連結木で一般の二新位置の正規化を直接証明した。新二基底30次元を除く全成分下界45、固定(e,F)での高々一点性、標数零での双有理性、正規標的へのZariski主定理を用いる。Iにも同じ点標識のエタール基底変更を行う。局所同型は被約源だけであり、元スキームの被約性は主張しない。
+
+固定辺の被約補完族はP(J)の開部分となり、根ファイバー局所次元はb−1以上。三文字評価同型なら補完が根ファイバーの開部分なので等号と被約局所模型の滑らかさを得る。`cor:marked-contact-unique-reduced-germ` は基底と倍率を戻して被約テンソル芽の滑らかさ・76次元・唯一成分を得る。三文字評価同型では接次元76+dim Kとの比較により、K零・元芽の被約性・滑らかさが同値。K非零を追加枝としない。AS点があれば幾何学的一般点のAS性は各内部次数の開条件から従うが、全閉点のAS開やW所属は得ていない。
+
+`cor:contact-derivative-strict-refinement` は最大微分階数でP(J)の稠密開部分が実現することから、Thetaが真部分なら実補完の階数をb+13以下へ強める。b2・一般階数r≥17では非零r次小行列式の各実現根で階数15以下となり、単元ブロックのSchur消去で消滅位数はr−15以上。射影直線上の全零因子次数rより個数上界floor(r/(r−15))≤8を得る。任意の非零d次小行列式(d≥17)にも同じ位数評価が使え、平方自由な斉次17次小行列式は全該当補完を排除する。無限遠点を含み、低反対階数や両対称補完は除外条件に含めない。これは既存の一般原理の構造的適用であり、新規性は未確認。新しい数値計算・外部一次資料の読取はない。
 
 ## 共鳴二成分所属の構造的入力
 
