@@ -57,17 +57,19 @@ def act(generator, scalar, planes, pivots):
     return result
 
 
-def unipotent_chart(lengths, inputs):
+def unipotent_chart(lengths, inputs, *, return_stabilizer=False):
     if len(inputs) != 3 or any(a.shape != (sum(lengths), 4) for a in inputs):
         raise ValueError(
             "expected three matrices with four columns and one row per basis vector"
         )
     if not lengths or min(lengths) < 1:
         raise ValueError("local lengths must be positive")
-    return triangular_chart(inputs, jet_generators(lengths))
+    return triangular_chart(
+        inputs, jet_generators(lengths), return_stabilizer=return_stabilizer
+    )
 
 
-def triangular_chart(inputs, generators):
+def triangular_chart(inputs, generators, *, return_stabilizer=False):
     """Normalize a tuple of subspaces under a lower unitriangular group."""
     pivots, planes = map(list, zip(*(chart(a) for a in inputs)))
     for side, rows in enumerate(pivots):
@@ -105,6 +107,8 @@ def triangular_chart(inputs, generators):
                     for i, (g, s) in enumerate(zip(generators, speeds, strict=True))
                     if i != lead
                 ]
+    if return_stabilizer:
+        return pivots, planes, generators
     return pivots, planes
 
 

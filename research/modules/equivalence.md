@@ -38,3 +38,5 @@
 具体的な族の同型定理は、その族の原稿に置かれているため[具体的な族](families.md)からも探す。モジュールをまたぐ成果があることは正常であり、閲覧区分を排他的な数学的分類とみなさない。
 
 支持数0の五大域成分と枝の所属：`CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS`。純平方三枝は既存の成分Nに属し、量子成分Tは60次元。
+
+曲線状有限ASの全gradedファイバーは `curvilinear_window_orbits.tex:thm:curvilinear-stabilizer-graded-fiber`。支持固定核Kは単冪正規形の整数重みのSmith因子、全安定群HはKと長さを保つ支持置換の拡大で、分裂は仮定しない。全一移動を復元してHの捩れ共役を取る。単純点なしも含む。一点支持では群位数eは1,2,4,5,7,8,10のみ、周期1なら全graded表示はe類・各graded自己同型群はk*×μ_e。ただし各位数のAS実現性と成分所属は未決。検算コード `computations/verify_curvilinear_stabilizer_lattice.py` はQQで支持核を計算し、任意の非被約窓の全群表やAS性までは認証しない。

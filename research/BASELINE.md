@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v226
+# 依存・一次文献・証明位置 — 2026-12-11 / v227
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -93,6 +93,18 @@
 曲線状の有限代数は幾何局所的にk[t]/t^ellであり、中国剰余定理から原始元が存在する。原始元のKrylov行列式は階数20代数束上の開条件で、非空開A20を幾何ファイバーに持つ滑らかな全射となる。従って原始元付加前後の成分は一対一・次元差20。このatlasでNの台を四つの有限因子模型の基底変更で覆う。跡二乗の非被約スキーム構造と被約重根層を同一視しない。モニック剰余のt19係数汎関数に関し、Lagrange補間と普遍係数環の稠密開から跡元=P′を証明する。従って原始元atlas上のN自体は(P′)² modPの20係数で、冪零基底も含めて切り出せる。有限Frobenius窓の曲線状部分の安定性には既存 `finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test` を使う。
 
 `verify_curvilinear_no_simple_factors.py` はQQの平方自由分解から、重複度mごとの全選択β≡m mod2、0≤β≤floor(m/3)を各幾何根について足す。P|(P')²とも照合し、四一般型、t20の全四交叉、(t²+1)^9t²の三型(7,2),(4,4),(1,6)、単純根を持つ二対照を確認。(4,4)は非有理共役根へ異なる指数を配るのでQQ因子の存在とは区別する。全20次原始多項式の復元と非曲線状CIの非原始入力拒否も検算。既知の一変数重根層の応用であり、新規性の主張・独立監査・AS認証ではない。
+
+## 曲線状有限点の全gradedファイバーへの入力
+
+`sections/curvilinear_window_orbits.tex:thm:curvilinear-stabilizer-graded-fiber` / `cor:local-curvilinear-graded-fiber-bound` は、既存の三空間復元、単冪正規化、曲線状有限窓のGIT安定性、全一移動の捩れ共役模型を接続する。直接依存は `finite_point_chart.tex:thm:finite-square-chart`、`curvilinear_window_orbits.tex:thm:curvilinear-window-orbits`、`finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test`、`four_window.tex:thm:finite-projective-graded-fiber;cor:finite-fiber-twisted-conjugacy`。該当本文・証明を選択確認し、新しい外部出典は用いていない。標数零、代数閉体、全四辺有限、全幾何局所因子の曲線状性、既に認証されたAS性が仮定。
+
+二次評価の単射性から単元による一空間の安定化はスカラーだけとなり、射影四窓群は点環へ忠実に作用する。有限性はGIT安定性による。支持固定群の余接線作用の核は単冪群なので有限部分群の核は自明。三つの全体スカラーを除いたトーラス階数は3(h−1)+c。単冪正規形の唯一性・トーラス同変性から全支持核を非零座標の整数重み行列Wの核として復元し、Smith因子が幾何学的な根の全数を与える。全支持置換と全単項式解を取り、三位置から第四位置を延長して全群表・全移動を復元する。単純点や一辺補完の一意性は使わない。一般の拡大の分裂も仮定しない。
+
+一点支持ではWが一列で各非零重みは次数差のため絶対値19以下。安定群は巡回μ_e、e≤19。三次評価同型と局所埋込みからUの重みを(0,1,a,b)とでき、Dの重み0..19との完全一致を全e=1..19,0≤a≤b<eで整数計算した。残るeは1,2,4,5,7,8,10。一移動も含む点環自己同型群が有限巡回なので捩れ作用は自明、周期1の全gradedファイバーはe類、中心拡大はこの巡回の場合に限り分裂する。各候補のAS実現性は未証明。
+
+`verify_curvilinear_stabilizer_lattice.py` はQQ入力に限定し、単冪安定化Lie環・Smith因子・正次元検出を計算する。既知の対称20点AS例の自明核と、全三次階数20を持つ一局所の対照三空間のμ2を検算し、共通非線型ジェット・独立単元・基底変換で不変性を確認。対照はASや辺の実現例ではない。旧 `verify_curvilinear_window_orbits.py` も再実行。全e候補走査は全範囲を保証する上界の後に実施し、有限体推測は用いない。新規性・独立監査・形式証明は未確認または未実施。
+
+保存前にmainの外部入力 `2487069c14c4c7e052e5c3ac9c9f65e4925ef7f5`（認識ノートv6・認識module）をfast-forwardで保持した。その新しい固定出典はas-decidability `6867bc635bc384611e267a60399cdfeffde6768b`。有限Frobenius認識の外部要約は確認したが、主担当がその証明を直接確認した状態にはまだ上げない。現在の新定理の依存には含めない。
 
 ## 四重直線商の全AS持上げへの追加適用
 
