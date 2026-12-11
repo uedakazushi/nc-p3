@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v211
+# 依存・一次文献・証明位置 — 2026-12-11 / v212
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -15,6 +15,14 @@
 `cor:four-cycle-smooth-edge-transversality` は一辺の六本の(1,1)完全交叉をGrassmann60次元で動かし、有限エタールな二十点標識と40本の座標直線自明化を選ぶ。四空間二つの基底を忘れるGL4²-torsorの次元32を引いて68を得る。rank10条件からの逆構成はArtin基底でも長さ20の全零点を復元する。120行ヤコビ余核の残余は二つの中間微分像の和の余核となる。これらは自足的な構造証明であり、新しい私有係数・数値標本・大規模計算を入力しない。全域横断性、未知成分での被約性や三文字同型、配置空間の全成分とAS成分の同定は未証明。
 
 `thm:finite-configuration-formal-model` は同じ被約有限・一三文字同型の範囲を任意の局所Artin基底に拡張する。積の階数10、三積の全射、関係挿入48→44の全射から三次交差の階数4が保たれる。四つの枠でテンソルを復元し、逆向きには有限エタール二十点の標識と三組の直線自明化を取る。相対点延長は `opposite_evaluation.tex:cor:finite-edge-point-sequences` の階数3直和因子の証明を基底上で適用する。両構成の逆性から64/60次元の滑らかな共通変形空間を得る。新たな係数表・外部定理の特別な分類・数値標本は使わない。形式的な枝と大域成分を区別する。`cor:finite-configuration-complete-intersection` はdimZ=76を追加し、120本のSchur式の高さと生成数の一致から局所完全交叉を得る。この局所次元の一様性と全次数AS性は未証明である。
+
+`prop:finite-edge-projection-square-fiber` は被約な一辺で、完全跡の比gを一座標で規格化し、その一意な形式平方根hを取ってL=hU'、L²=U²とする。逆向きにはL²=U²からLVが完全跡に関し等方となり、十個の独立な積が張るLagrange直和因子によって積階数10がArtin基底でも従う。従って射影ファイバーは19単元変数と固定平方根の積。`finite_square_tangent_instantons.tex:thm:finite-square-tangent-instantons` の接空間同定の証明を選択的に再読し、各δを交代形式の線型交叉で計算する。四窓への延長はこの一辺の同定の依存でない。
+
+`thm:finite-normalized-edge-intersection` は各Uの二次評価単射性で単元安定化がスカラーだけと示し、H=D×/k×の19次元軌道に形式横断切断を取る。中間45次元、辺30次元、三空間の単元57変数を除く。第二辺では外側U2を可変として(U2,U1)の順に前命題を適用する。各写像の核δと、二写像を合わせた余核Kを区別する。`single_edge_instanton_extension.tex:thm:single-edge-instanton-extension` の証明を再読し、片側対称ASの対称座標には一次元の非退化交代方向が存在することを保持する。全AS辺のδ零は採用しない。これらは構造証明で、計算の再実行・新たな私有係数表・外部分類の採用はない。
+
+`prop:finite-edge-global-double-space` は三次評価同型のGrassmann開Gと有限な積階数10の辺Eを定義する。任意の基底上でaU⊂Uを二次単項式の係数で比較するとaはスカラーとなる。自由な19次元トーラス作用を横断するエタール局所切断の同値関係から、滑らかな代数空間M45とC30を構成する。二辺の降下はC×_M Cで、対角の三積次元は16。開な四窓復元と既存二窓延長定理で、全次数AS点のS20軌道が指定範囲のindexed同型類を与える。
+
+`cor:finite-edge-generically-birational` の直接入力は `finite_window_rigidity.tex:thm:finite-all-square-roots` と `thm:generic-finite-window-obstruction` の最初の固有族の議論。両証明を選択的に再読した。二十点例の固定平方根が全2^19符号倍の被約点で尽きることを保持し、固有性により全根を尽くす開条件を使う。旧80三つ組等の全有限証明を今回再監査したとはしない。追加の厳密検算は `verify_finite_square_chart.py` のframe/products/tangent_dimensionだけを呼び、有理数上で左右とも80変数100式の階数64、基底16変数除去後の接次元0を確認した。全比チャートや非被約対照例は再実行していない。標識被覆の各連結成分が関係Grassmann開へ全射であるため、一般一意性は全C成分に成立する。Cの連結性と非対角部分の既約性は未証明。
 
 ## 共鳴二成分所属の構造的入力
 
