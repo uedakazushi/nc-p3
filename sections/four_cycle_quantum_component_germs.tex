@@ -1015,7 +1015,7 @@ $u_i\mapsto u_{g(i)}$ は $S_5$ の真正な四次元線型表現である。
 \begin{proposition}[一線補完核での全局所環と微分階数]
 \label{prop:companion-schur-tangent-gate}
 単純印を持つ四辺有限の標準有限Frobenius窓 $w$ で、指定辺の補完核が一線であるとする。
-ここではAS性を仮定しない。前定理の47次単元ブロックによるSchur補スキームを $S$ とし、
+ここではAS性を仮定しない。定理\ref{thm:finite-as-edge-unique-completion}の47次単元ブロックによるSchur補スキームを $S$ とし、
 核の生成元を $v_0=(G,P)$、辺の48係数を $z=(F,Q)$ と書く。
 \[
  L_w:T_z\mathbb A^{48}\longrightarrow\operatorname{coker}M(z),\qquad
@@ -1042,7 +1042,7 @@ $r=16$ なら $w$ は両対称で、$Z$ はそこで滑らかな75次元、
 $r\le15$ や滑らかさからAS性、既知 $\mathcal W$ 所属、全成分被覆は結論しない。
 \end{proposition}
 \begin{proof}
-前定理の単元消去は、$\dim K=1$ の有限Frobenius点であればASを使わず成立する。
+定理\ref{thm:finite-as-edge-unique-completion}の単元消去は、$\dim K=1$ の有限Frobenius点であればASを使わず成立する。
 固定辺の48係数を動かすと接方程式は
 \[
              M\dot v+({\rm d}M)(\dot z)v_0=0.
@@ -1088,6 +1088,81 @@ $(G,P)\mapsto h(G,P)$ だけが残る。核生成元の単元座標を1に固定
 既存の核二次元の四次障害入力はこのチャートから明示的に拒否される。
 検算は正確な線型代数と核の復元であり、旧入力の有限辺・AS認証の再実行ではない。
 
+\begin{proposition}[補完微分を経由する接触微分の一様上界]
+\label{prop:companion-contact-uniform-rank}
+単純印を持つ四辺有限の標準有限Frobenius窓で、印付き辺の係数を $z=(F_0,Q_0)$、
+実補完を $0\ne v=(G_0,P_0)\in\ker M(z)$ とする。
+$h=\dim\ker M(z)$ は一に限らない。次の余核微分を取る。
+\[
+ L_v:T_z\mathbb A^{48}\longrightarrow\operatorname{coker}M(z),\qquad
+ \dot z\longmapsto[({\rm d}M)_z(\dot z)v],\qquad r=\operatorname{rank}L_v.
+\]
+射影接続 $\mathcal J=\{(z',[v']):M(z')v'=0\}$ を用いると、全アフィンテンソル芽は
+$\mathcal J$ の芽に43個の滑らかな形式変数を加えたものであり、
+\[
+ \dim T_{(z,[v])}\mathcal J=47+h-r,\qquad
+ \dim T_wZ=90+h-r.
+\]
+従って $r\le h+15$、非両対称なら $r\le h+14$ である。
+非両対称の場合に等号なら、$Z$ は滑らかな76次元で通過成分は唯一である。
+
+さらに辺が被約有限とし、実補完の対辺行列式を $F$、その接触微分を
+定理\ref{thm:multiple-contact-quartic-derivative-filter}の $D_F$ とする。
+このとき $D_F$ は、辺の60座標で読んだ $L_v$ を線型に経由し、特に
+\[
+                       \operatorname{rank}D_F\le r
+\]
+となる。従って全被約有限AS補完に対して、接四次式空間の次元 $b$ に依存しない上界
+\[
+ \operatorname{rank}D_F\le16,\qquad
+ \text{非両対称なら }\operatorname{rank}D_F\le15
+\]
+が成立する。AS補完で $\operatorname{rank}D_F=16$ なら両対称かつ滑らかな75次元、
+非両対称AS補完で $\operatorname{rank}D_F=15$ なら滑らかな76次元であり、いずれも唯一成分を通る。
+この階数からAS性の十分性や既知成分への所属は結論しない。
+\end{proposition}
+\begin{proof}[接続の局所環]
+印付き正規形とその残余群は $h=1$ を仮定していない。
+命題\ref{prop:companion-schur-tangent-gate}の点位置6・持上げ6・新二基底30・倍率1の分離を
+そのまま行える。固定辺の残余倍率は、非零 $v$ の単元座標を1にして除くので、$h>1$ でも安定化は自明である。
+従って全局所環が射影接続と43形式変数に分かれる。
+接方程式は $M\dot v+({\rm d}M)(\dot z)v=0$ であり、
+$\dot z$ への射影像は $\ker L_v$、核は $\ker M/kv$ で次元 $h-1$ である。
+これで接次元の式を得る。有限成分の下界75、非両対称76と比較すれば階数上界が従い、
+接次元が76に等しい非両対称点では正則局所環と唯一成分を得る。
+\end{proof}
+\begin{proof}[接触微分との比較]
+新二基底だけを除いた補完から辺のGrassmann多様体への射を取る。
+上の12個の辺座標を戻せば、その微分の像 $E\subset T_e\operatorname{Gr}(6,16)$ は
+$L_v$ の核に相当し、$\dim E=60-r$ である。
+実際の補完の無限小変形は、行列式を取ることで $A(e)F=0$ の無限小変形を誘導する。
+ここで台の上での消滅だけを使っているのではない。
+定理\ref{thm:finite-edge-contact-quartic-obstruction}の証明では、前点・次点から
+各平面族に共通左核・右核の直線部分束を作り、行列式を恒等的に零にしている。
+被約有限な辺の局所Artin変形でも点列はエタールに延び、単元小行列の消去で同じ部分束を取れるので、
+この恒等式は双対数上でも成り立つ。
+従って $E\subset\ker D_F$ であり、$D_F$ は $T_e\operatorname{Gr}(6,16)/E$、
+すなわち $L_v$ の像を経由する。これで $\operatorname{rank}D_F\le r$ を得る。
+ASなら $h=1$ なので一様上界が従う。
+二つの等号の場合は $r=16$ または $r=15$ が強制され、
+命題\ref{prop:companion-schur-tangent-gate}を適用できる。
+\end{proof}
+
+接四次式の次元が大きいときも、非両対称AS候補には $D_F$ の全16次小行列式を課せばよい。
+固定辺の接四次式空間内の任意の射影直線について、非零な $d$ 次小行列式 ($d\ge16$) は、
+候補点で少なくとも $d-15$ 位消える。
+従ってこの階数フィルターに残る相異なる点は高々 $\lfloor d/(d-15)\rfloor$ 個である。
+これは $b=2$ や $\Theta\ne\mathbb P(J)$ を要せず、無限遠点も含む。
+証明は系\ref{cor:contact-derivative-strict-refinement}の単元ブロック消去と零因子次数の議論である。
+$d=16$ も使える一方、平方自由だけで排除できるのは $d\ge17$ の場合である。
+ここで数えるのは線型微分の候補であり、実際のAS延長の存在・認証ではない。
+
+\path{computations/verify_companion_schur_chart.py:incidence_differential} は、
+任意の非零な有理補完を入力として $(33+h)\times48$ の余核微分を返す。
+従来の階数47チャートとは別に $h>1$ も扱い、全接続Jacobianの階数差を照合する。
+\path{computations/verify_contact_pencil_certificates.py:minor_certificate} は
+新たに16次からの厳密証明書を受け付ける。どちらのコードもAS性を認証するものではない。
+
 \begin{corollary}[AS窓における配置射影の不分岐性]
 \label{cor:finite-as-unramified-configuration}
 被約四辺有限の標準Koszul左右AS正則窓で、三文字評価
@@ -1114,7 +1189,7 @@ $p:C\to P\subset M$ は両点で不分岐であり、両ファイバーの局所
 固定辺の二文字の枠と点の標識を固定しているため、新しい二文字の基底変更は
 $C$ の配置を変えない。
 
-前定理の固定辺ファイバーが被約一点であることから、特に二重数上の非自明な変形がない。
+定理\ref{thm:finite-as-edge-unique-completion}の固定辺ファイバーが被約一点であることから、特に二重数上の非自明な変形がない。
 従って $\ker d p|_{c_2}=0$ である。局所ファイバー環の極大イデアルは
 $\mathfrak m/\mathfrak m^2=0$ を満たし、中山の補題から零となる。
 逆向きの窓で二辺を交換して同じ議論をすれば $c_0$ でも成立する。

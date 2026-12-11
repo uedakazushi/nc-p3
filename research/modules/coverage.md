@@ -75,3 +75,5 @@ AS域では `thm:finite-as-edge-unique-completion` を先に使う。有限辺�
 `cor:finite-as-unramified-configuration` は被約有限AS・三文字全射の両配置射影で相対接空間零を証明する。全四三文字全射域は正規化の滑らかな相異なる二枝交叉に限られ、全四配置単枝の領域にはAS点がない。`cor:contact-maximal-rank-quartic-defect` は最大微分階数b+14で四次Tor欠損=b−1を与える。b≥2の正次元実現族はASではなく、主経路は補完核の階数47軌跡と既知W/B像の比較である。三文字19・単純点なし・非有限域は残る。
 
 `prop:companion-schur-tangent-gate` は核一線の有限Frobenius点の全局所環をSchur芽と43滑らかな変数に分ける。34×48微分の階数rは16以下、非両対称なら15以下で、等号では滑らかな75/76次元・唯一成分となる。被約かつ三文字全射の評価欠損は15−r。`verify_companion_schur_chart.py` がQQで核と微分を返し、既知混合四巡回のr15と非有限対照のr18を検算する。成分のW/B同定と高次AS認証は別に残る。
+
+`prop:companion-contact-uniform-rank` は一般補完核次元hで全接次元90+h−rを与え、接触微分が辺側の余核微分Lを経由することを示す。被約有限ASではh1なので、接四次式次元に依存せず接触階数≤16、非両対称≤15。非両対称ASで接触階数15なら滑らかな76次元・唯一成分となるが、W所属は別に証明する。一般余核計算は `verify_companion_schur_chart.py:incidence_differential`、接鉛筆証明書は16次から使える。

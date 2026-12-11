@@ -26,7 +26,7 @@ def residue(value):
 
 
 def minor_certificate(a, b, rows, columns, field='QQ'):
-    """Certify a nonzero homogeneous d-minor, d>=17, over QQ or GF(1009).
+    """Certify a nonzero homogeneous d-minor, d>=16, over QQ or GF(1009).
 
     Interpolation is exact because a determinant of a linear d-by-d pencil
     has degree at most d. The extra evaluation and infinity coefficient are
@@ -35,8 +35,8 @@ def minor_certificate(a, b, rows, columns, field='QQ'):
     if field not in ('QQ', f'GF({PRIME})'):
         raise ValueError('Supported fields: QQ and GF(1009).')
     d = len(rows)
-    if d < 17 or len(columns) != d or len(set(rows)) != d or len(set(columns)) != d:
-        raise ValueError('Select distinct rows and columns of a square minor of size >=17.')
+    if d < 16 or len(columns) != d or len(set(rows)) != d or len(set(columns)) != d:
+        raise ValueError('Select distinct rows and columns of a square minor of size >=16.')
     if d + 2 >= PRIME and field != 'QQ':
         raise ValueError('Interpolation knots must be distinct in the coefficient field.')
     aa = sp.Matrix(a).extract(rows, columns)
@@ -138,6 +138,11 @@ def check_pencils():
     simple_infinity_b = sp.diag(0, *([1] * 16))
     reports = {}
     for field in ('QQ', f'GF({PRIME})'):
+        sixteen_a = sp.diag(1, *[-i for i in range(15)])
+        sixteen_b = sp.diag(0, *([1]*15))
+        sixteen = minor_certificate(sixteen_a, sixteen_b, list(range(16)), list(range(16)), field)
+        assert sixteen['required_root_order'] == 1 and sixteen['infinity_order'] == 1
+        assert sixteen['eligible_geometric_projective_roots'] == 16
         clean = minor_certificate(squarefree_a, squarefree_b, indices, indices, field)
         repeated = minor_certificate(repeated_a, repeated_b, indices, indices, field)
         infinite = minor_certificate(simple_infinity_a, simple_infinity_b, indices, indices, field)
@@ -146,7 +151,8 @@ def check_pencils():
         assert not repeated['homogeneous_squarefree']
         assert infinite['infinity_order'] == 1 and infinite['homogeneous_squarefree']
         assert infinite['eligible_geometric_projective_roots'] == 0
-        reports[field] = {'squarefree_candidate_count': 0,
+        reports[field] = {'size16_including_infinity_candidates': 16,
+                          'squarefree_candidate_count': 0,
                           'repeated_finite_and_infinite_candidates': 2,
                           'simple_infinity_candidate_count': 0}
     rows, columns = witness_minor(np.array(squarefree_a.tolist(), dtype=np.int64),

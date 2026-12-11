@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v221
+# 依存・一次文献・証明位置 — 2026-12-11 / v222
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -71,6 +71,12 @@
 `ex:symmetric-twenty-seven-graded-fiber` は既知の対称CI二十点例に上の全ファイバー比較を適用する。全群S5の上界は、七点を含む十平面の法線がK5の辺・三角形を復元することによる。対角S5の作用は標準一移動と可換し、全七類となる。五枠の和零による真正線型表現により、各graded自己同型群はk*×中心化群に分裂する。QQ再現コード `computations/verify_finite_edge_permutation_fibers.py` は三次行列式−2^18、十平面と十従属法線三組、全120群元と480線型輸送、七共役類と中心化群位数120,12,8,6,6,4,5を確認した。元AS証明の再実行や別のAS例の構成ではない。
 
 一般ファイバーの成果レコード `FINITE-PROJECTIVE-GRADED-FIBER` がH_Bと根安定群をfiniteと記していた箇所は、本文通りfinite-typeへ訂正した。一般に正次元群を許す既存本文・トーラス応用は変えない。今回被約有限辺の範囲で証明した有限位数性と混同しない。新規性・独立監査・形式証明は未確認または未実施。
+
+`prop:companion-contact-uniform-rank` は既存の印付き正規形と43座標の分離を、補完核次元h>1にも適用する。射影接続の辺接像はker L、接核はker M/kvなので、接続接次元47+h−r、全テンソル90+h−rを得る。有限成分下界からr≤h+15、非両対称h+14。`finite_edge_contact_quartic.tex:thm:finite-edge-contact-quartic-obstruction` の共通左右核の本文・証明、および `finite_edge_contact_tangent_bound.tex:thm:multiple-contact-quartic-derivative-filter` の余核微分を再読した。点列を単元小行列でArtin基底へ延ばして行列式の接平面消滅恒等式を使うため、台上の消滅で接空間を代用していない。辺接像がker D_Fに入り、rank D_F≤r。ASのh1から接四次式次元に無関係な16/非両対称15の上界となる。非両対称ASの接触階数15は滑らかな76次元・唯一成分、16なら両対称かつ滑らかな75次元。既知成分の同定やAS十分性は残る。
+
+同じ比較から、任意の接四次式空間内の射影直線に非零なd次小行列式(d≥16)があれば、非両対称ASの必要階数条件の候補は位数d−15以上の根だけで、無限遠を含め高々floor(d/(d−15))個。これはb2やThetaの真部分性を要しない。一般の正次元Frobenius族にはこのAS上界を無条件適用しない。`verify_contact_pencil_certificates.py` を16次へ拡張し、QQ/GF1009で15有限単根+無限遠単根の全16候補と旧17次三例を検算。標数零転送・幾何的実現性は別条件。
+
+`verify_companion_schur_chart.py:incidence_differential` は指定非零補完を入力し、一般のhと(33+h)×48余核微分をQQで計算、全Jacobian階数差を照合する。旧rank47チャートは核2を引き続き拒否し、新一般関数は既存非有限核2入力でh2・r16・射影接続接次元33を返す。既知混合四巡回のh1/r15と非有限交代対照h1/r18も再現した。元標本のAS/有限性証明を再実行したものではない。
 
 ## 共鳴二成分所属の構造的入力
 

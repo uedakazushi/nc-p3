@@ -1,4 +1,4 @@
-"""Exact rational rank47 companion charts and their tangent maps.
+"""Exact rational companion incidence differentials and rank47 Schur charts.
 
 A chart is returned only when the81-by48 operator has rank47 over QQ.
 The normalized companion is reconstructed with one selected coordinate1.
@@ -18,6 +18,65 @@ from check_finite_edge_completion_moment import INDEX, SL3, companion_operator, 
 def unpack(vector):
     return tuple(sum((vector[8*i+j]*SL3[j] for j in range(8)), sp.zeros(3))
                  for i in range(6))
+
+
+def companion_variation(G, P):
+    derivatives = []
+    for side in range(2):
+        for slot in range(3):
+            for H in SL3:
+                if side == 0:
+                    column = [commutator(G[a], H)[b, d] if c == slot else 0
+                              for a, b, c, d in INDEX]
+                else:
+                    column = [commutator(H, P[d])[a, c] if b == slot else 0
+                              for a, b, c, d in INDEX]
+                derivatives.append(sp.Matrix(column))
+    return sp.Matrix.hstack(*derivatives)
+
+
+def incidence_differential(F, Q, G, P):
+    """Exact tangent map at a specified nonzero companion of any nullity.
+
+    The projective incidence is valid without finite-edge or AS assumptions.
+    The predicted tensor tangent dimension applies only with the finite
+    Frobenius/simple-mark hypotheses proved in the manuscript.
+    """
+    if any(len(triple) != 3 for triple in (F, Q, G, P)):
+        raise ValueError('Supply four triples of traceless3-by3 rational matrices.')
+    for x in (*F, *Q, *G, *P):
+        if x.shape != (3, 3) or sp.trace(x) != 0 or any(not a.is_Rational for a in x):
+            raise ValueError('The coefficient field is QQ; matrices must be traceless3-by3.')
+    entries = [(i, j) for i in range(3) for j in range(3) if i != j]
+    vector = sp.Matrix([a for x in (*G, *P)
+                        for a in [*(x[i, j] for i, j in entries), x[0, 0], -x[2, 2]]])
+    matrix = companion_operator(F, Q)
+    if not any(vector) or matrix*vector != sp.zeros(81, 1):
+        raise ValueError('The supplied companion must be a nonzero exact kernel vector.')
+    _, columns = matrix.to_DM().rref()
+    rank = len(columns)
+    derivative = companion_variation(G, P)
+    if rank:
+        _, rows = matrix[:, columns].T.to_DM().rref()
+        block = matrix.extract(rows, columns)
+        other = [i for i in range(81) if i not in rows]
+        normal = (derivative[other, :] - matrix.extract(other, columns)
+                  * block.inv() * derivative[list(rows), :])
+        determinant = block.det(method='domain-ge')
+    else:
+        rows, normal, determinant = (), derivative, sp.Integer(1)
+    r = normal.to_DM().rank()
+    full_rank = matrix.row_join(derivative).to_DM().rank()
+    assert full_rank == rank+r
+    h = 48-rank
+    assert 96-full_rank-1 == 47+h-r
+    return {'kernel_dimension': h, 'cokernel_dimension': 33+h,
+            'differential_rank': r, 'cokernel_differential': normal,
+            'pivot_rows': list(rows), 'pivot_columns': list(columns),
+            'pivot_determinant': determinant,
+            'projective_incidence_tangent_dimension': 47+h-r,
+            'conditional_tensor_tangent_dimension': 90+h-r,
+            'finite_or_as_certified': False}
 
 
 def chart(F, Q):
@@ -47,18 +106,7 @@ def chart(F, Q):
     assert matrix * kernel == sp.zeros(81, 1)
     completion = unpack(kernel)
     G, P = completion[:3], completion[3:]
-    derivatives = []
-    for side in range(2):
-        for slot in range(3):
-            for H in SL3:
-                if side == 0:
-                    column = [commutator(G[a], H)[b, d] if c == slot else 0
-                              for a, b, c, d in INDEX]
-                else:
-                    column = [commutator(H, P[d])[a, c] if b == slot else 0
-                              for a, b, c, d in INDEX]
-                derivatives.append(sp.Matrix(column))
-    derivative = sp.Matrix.hstack(*derivatives)
+    derivative = companion_variation(G, P)
     other_rows = [i for i in range(81) if i not in rows]
     normal = (derivative[other_rows, :] - matrix.extract(other_rows, columns)
               * block_inverse * derivative[list(rows), :])
@@ -87,6 +135,9 @@ def check_completion(data, expected_rank):
     assert scale != 0
     assert all(x == scale*y for x, y in zip((*gg, *pp), (*G, *P)))
     assert result['differential_rank'] == expected_rank
+    general = incidence_differential(F, Q, G, P)
+    assert general['kernel_dimension'] == 1 and general['differential_rank'] == expected_rank
+    assert general['projective_incidence_tangent_dimension'] == 48-expected_rank
     return {'kernel_dimension': 1, 'schur_shape': [34, 48],
             'differential_rank': expected_rank,
             'pivot_determinant': str(result['pivot_determinant'])}
@@ -106,7 +157,11 @@ def main():
     # The independent older fixture has kernel dimension2 and must not be
     # silently normalized using a rank47 pivot.
     from check_marked_completion_frobenius import quartic_obstruction_sample
-    _, F, Q, _ = quartic_obstruction_sample()
+    G, F, Q, P = quartic_obstruction_sample()
+    higher_kernel = incidence_differential(F, Q, G, P)
+    assert higher_kernel['kernel_dimension'] == 2
+    assert higher_kernel['differential_rank'] == 16
+    assert higher_kernel['projective_incidence_tangent_dimension'] == 33
     try:
         chart(F, Q)
     except ValueError as error:
@@ -115,7 +170,10 @@ def main():
         raise AssertionError('A kernel2 input was accepted by the rank47 chart.')
     import json
     print(json.dumps({'field': 'QQ', 'status': 'PASS', 'saved_mixed_four_rotations': reports,
-                      'nonfinite_skew_control': negative, 'kernel2_rejected': True,
+                      'nonfinite_skew_control': negative, 'kernel2_rejected_by_rank47_chart': True,
+                      'kernel2_incidence': {key: higher_kernel[key] for key in
+                          ['kernel_dimension', 'cokernel_dimension', 'differential_rank',
+                           'projective_incidence_tangent_dimension']},
                       'scope': 'Exact linear ranks and reconstructed companions only; '
                                'finite-edge and AS certificates are retained inputs, not rerun.'}, indent=2))
 
