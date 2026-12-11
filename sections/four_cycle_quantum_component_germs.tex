@@ -1016,6 +1016,23 @@ Schur補の全成分は極大イデアルに入る。
 
 \end{proof}
 
+\paragraph{鉛筆証明書の再現手順。}
+\path{computations/verify_single_edge_contact_tangent.py} の
+\texttt{common\_contact\_differential\_system} は、共通接四次式の核の各基底について
+同じ余核への射影を使い、有限体 $\mathbb F_{1009}$ 上の線型微分行列系を作る。
+核が一線という制限は課さない。像の独立列を $B$、それらが可逆となる行集合を $I$ とすれば、
+余核への代表は $v\mapsto v-B(B_I)^{-1}v_I$ であり、全ての四次式に同じ式を使う。
+これで鉛筆係数に対する線型性を保つ。
+
+\path{computations/verify_contact_pencil_certificates.py} は選んだ $d$ 次小行列式を
+$\mathbb Q$ または $\mathbb F_{1009}$ 上で再現する。
+線型行列鉛筆の行列式の次数は高々 $d$ なので、$d+1$ 個の相異なる値からの補間は厳密である。
+斉次次数を $d$ に戻し、有限根の因子次数・重複度と、無限遠での位数 $d-\deg h(1,t)$ を使う。
+位数 $d-15$ 以上の射影根だけが候補となる。
+この処理は小行列式の証明書であり、入力辺の有限性、核次元 $b=2$、AS性を認証しない。
+有限体出力から標数零へ移すときは、正確な核の持上げと単元分母を別に確認する。
+再現検算は合成した三種の鉛筆と既知の $b=1$ 辺であり、新たな幾何的 $b=2$ 例の分類ではない。
+
 \begin{corollary}[最大接続階数での唯一の成分と冪零の識別]
 \label{cor:marked-contact-unique-reduced-germ}
 前定理の仮定のもとで、二隣接階数6のアフィンテンソル軌跡 $Z$ の被約部分は

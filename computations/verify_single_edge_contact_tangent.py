@@ -91,14 +91,51 @@ class Orientation:
         return diff
 
 
-def quotient_obstructions(contact, derivative):
+def quotient_obstruction_system(contact, derivatives):
+    """Project several derivatives through one fixed cokernel chart over GF(P).
+
+    No rank-125 or one-dimensional-kernel assumption is used here. Keeping
+    the same image complement for every derivative preserves linear pencils.
+    """
+    contact = np.asarray(contact, dtype=np.int64) % P
+    derivatives = [np.asarray(d, dtype=np.int64) % P for d in derivatives]
     columns = reduce_mod(contact)[1]
-    assert len(columns) == 125
     image = contact[:,columns]
     rows = reduce_mod(image.T)[1]
-    coefficients = inverse(image[rows]) @ derivative[rows] %P
-    normal = (derivative-image@coefficients)%P
+    pivot_inverse = inverse(image[rows])
+    assert not np.any((contact-image @ (pivot_inverse @ contact[rows] %P)) %P)
+    return [(derivative-image @ (pivot_inverse @ derivative[rows] %P)) %P
+            for derivative in derivatives]
+
+
+def quotient_obstructions(contact, derivative):
+    (normal,) = quotient_obstruction_system(contact, [derivative])
     return normal, len(reduce_mod(normal)[1])
+
+
+def common_contact_differential_system(basis):
+    """All common-contact derivatives, for any kernel dimension, over GF(P).
+
+    The output is modular linear algebra, not a characteristic-zero kernel
+    certificate, a finite-edge certificate, or an AS recognition result.
+    """
+    basis = np.asarray(basis, dtype=np.int64) % P
+    left = Orientation(basis)
+    right = Orientation(basis.transpose(0,2,1))
+    contact = np.vstack((left.contact, right.contact))
+    quartics = kernel(contact)
+    derivatives = []
+    for j in range(quartics.shape[1]):
+        dl = left.differentiate(quartics[:,j])
+        dr = right.differentiate(quartics[:,j])
+        dr = dr.reshape(700,6,4,4).transpose(0,1,3,2).reshape(700,96)
+        derivatives.append(np.vstack((dl,dr)))
+    normals = quotient_obstruction_system(contact, derivatives)
+    gauge = gauge_directions(basis)
+    assert all(not np.any(normal @ gauge %P) for normal in normals)
+    return {'field': f'GF({P})', 'contact_rank': len(reduce_mod(contact)[1]),
+            'quartics': quartics, 'normal_maps': normals,
+            'gauge_rank': len(reduce_mod(gauge)[1])}
 
 
 def gauge_directions(basis):
