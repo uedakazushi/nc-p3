@@ -150,13 +150,6 @@ canonical 四窓への有限型写像を得る。その $G$ 飽和像の有限�
 この外部入力の全係数・全証明の監査を、本節の内部還元に含めない。
 
 \subsection{四重直線商の全AS持上げと周期一像}
-次の適用では、\path{research/BASELINE.md}で固定するas-decidabilityの
-\texttt{fbr-rank-five-rigidity}（三次元数20・双対五次零からの全係数域の剛性）を用いる。
-外部の逐次正規切断の存在定理だけを任意の核へ適用するのではなく、
-本研究の全AS純関係排除を追加して、その剛性の階数仮定を導く。
-
-\begin{theorem}[四重直線商を持つ全AS窓の周期一への還元]
-\label{thm:fourfold-line-all-as-lifts-period-one}
 全整数位置で四文字 $x,y,w,z$ を取り、$Q_i$ を次の八双一次式の包とする。
 積の左文字は位置 $i$、右文字は $i+1$ に置く。
 \[
@@ -164,6 +157,123 @@ canonical 四窓への有限型写像を得る。その $G$ 飽和像の有限�
  \quad zw-wz+\delta_i xy.
 \]
 $S(\boldsymbol\delta)$ をこの関係の二次 $\mathbb Z$-代数とする。
+$U=\langle x,y\rangle$、$T=\langle x^2,y^2,xy-yx\rangle$ と置く。
+以下の固定外部入力は \path{research/BASELINE.md} に指定するas-decidabilityの
+\texttt{fdf-frobenius-binary-rank}、\texttt{fdf-binary-nondegenerate}、
+\texttt{ffp-triangular-pbw}、\texttt{fbr-rank-five-rigidity} である。
+有限双対の零化子商から得る最初の二入力により、
+この商クラスの認識は全AS純関係排除の長い分類証明に依存せず進められる。
+
+\begin{theorem}[指定四重直線商の三次までによる全AS認識]
+\label{thm:fourfold-line-cubic-recognition}
+任意の両無限列 $\boldsymbol\delta$ と六次元部分空間 $R_i\subset Q_i$ を取り、
+$A=T_{\mathbb Z}(V_i)/(R_i)$ とする。次は同値である。
+\begin{enumerate}
+\item $A$ は標準14641型quadratic Koszul左右AS正則である。
+\item 全位置で $\dim(R_i\cap T)=1$ であり、その生成元
+\[
+ r_i=a_ix^2+b_iy^2+g_i(xy-yx)
+\]
+は $a_ib_i+g_i^2\ne0$ を満たし、かつ $\dim A_{i,i+3}=20$ である。
+\end{enumerate}
+第二条件では双対の四次・五次、最高次数対合、核の正規性、表示の周期性を入力しない。
+成立すれば $r_i$ の線は一定となり、固定した二変数の基底変更後の
+$u^av^bw^cz^d$ が全次数のPBW基底となる。
+
+固定周期 $p$ の入力に対し、$\dim(R_i\cap T)=1$ と非退化性を満たす開部分を $\mathcal O_p$ とする。
+そこでAS軌跡は、各始点の三次関係挿入行列
+\[
+ M_i=(R_i\otimes V_{i+2}\mid V_i\otimes R_{i+1}),
+                    \qquad\text{サイズ }64\times48
+\]
+の全45次小行列式で切り出す閉集合である。従って全候補空間内では局所閉であり、
+厳密な幅3の有限判定を持つ。この表示のイデアルの被約性や最小判定幅は主張しない。
+\end{theorem}
+\begin{proof}[必要性と一定の二変数関係]
+第一条件なら $A^!$ は次元列 $1,4,6,4,1,0$ と完全な最高次数対合を持つ。
+$R_i\subset Q_i$ により $A^!$ は $S(\boldsymbol\delta)^!$ の二つの追加二次関係による商である。
+固定外部入力 \texttt{fdf-frobenius-binary-rank} と \texttt{fdf-binary-nondegenerate} は、
+この有限Frobenius性だけから第二条件の関係線と非退化性を与える。
+三次元数20はKoszul級数から従う。
+
+逆に第二条件を仮定する。$R_i\to Q_i/T$ は五次元空間への全射なので、
+残る五関係は四つの $su-us-P_{s,u,i}$ と $zw-wz-F_i$ に取れ、補正は $U^{\otimes2}$ に属する。
+$U$ の重みを0、$w,z$ の重みを1とする。
+最高重みの関係だけを課した三次成分の重み $3,2,1,0$ の次元は
+\[
+ 4,\quad6,\quad2\bigl(4-\dim(kr_i+kr_{i+1})\bigr),\quad4+\varepsilon_i,
+ \qquad
+ \varepsilon_i=\dim((kr_i\otimes U)\cap(U\otimes kr_{i+1})).
+\]
+非退化な $r_i$ は純テンソルでないので $\varepsilon_i=0$ である。
+実際、非零の交叉 $r_i\otimes u=v\otimes r_{i+1}$ は両関係を純テンソルにする。
+関係線が異なれば上の合計は18となり、$\dim A_{i,i+3}=20$ と矛盾する。
+従って共通の非退化関係 $r$ を固定できる。
+\end{proof}
+\begin{proof}[PBW性から完全対合まで]
+固定二変数基底で $r$ は $vu-q\,uv$ ($q\ne0$) または $vu-uv-u^2$ となる。
+補正の $vu$ を消し、六つの逆転語 $vu,wu,wv,zu,zv,zw$ を左辺に取る。
+語長、$w,z$ の個数、辞書式順序の順で比較すると全ての書換えは下降し、
+曖昧さは $wvu,zvu,zwu,zwv$ の四つだけである。
+三次既約語は20個で、仮定の三次元数も20なので全ての曖昧さは解消する。
+これは固定入力 \texttt{ffp-triangular-pbw} の証明であり、
+頂点付きDiamond LemmaとPBW--Koszul判定から全PBW基底と左右Koszul性を得る。
+
+最高次数対合が完全であることを、三次入力から別に示す。
+$r$ は固定し、四つの補正を $tP_{s,u,i}$、最後の補正を $t^2F_i$ とする
+$k[t]$ 上の二次族 $A_t$ を取る。
+$t\ne0$ のファイバーは $w,z$ を同時に $t$ 倍することで $A$ と同型であり、
+$t=0$ では
+\[
+               A_0\simeq\check{\bigl(D[w,z]\bigr)},\qquad D=T(U)/(r)
+\]
+となる。$D$ は非退化な量子平面またはJordan平面である。
+各ファイバーの三次元数は20なので、同じ六書換えは全 $t$ でPBWとなる。
+重なりの剰余係数は $k[t]$ の多項式で、全ファイバー上で零だから恒等的に零であり、
+このPBW基底は $k[t]$ 上でも自由基底となる。
+
+各ファイバーはKoszulで、同じ行Hilbert級数 $(1-z)^{-4}$ を持つ。
+従って二次双対 $E_t$ の幅 $0,\ldots,5$ の次元は全ての $t$ で
+$1,4,6,4,1,0$ である。各幅の成分は $k[t]$ 上有限表示であり、
+このPID上のねじれはその支持点でファイバー次元を増すため存在しない。
+従ってこれらは指定階数の自由加群である。
+
+$D$ の二次双対は次元 $1,2,1$ のFrobenius代数であり、非退化性は $q\ne0$、
+またはJordan関係の可逆な二次対合から直接従う。
+これと二変数外積代数との符号付きテンソル積が $E_0$ なので、その全最高次数対合は完全である。
+いま一つの始点と分割幅を固定すると、$E_t$ の対合の行列式は $t=0$ で非零であり、
+ある $t\ne0$ でも非零である。そのファイバーは $A^!$ と同型なので、$A^!$ の当該対合も完全である。
+各始点・分割幅ごとにこれを適用する。無限個の始点に共通の一般 $t$ を選ぶ必要はない。
+有限Frobenius双対と左右Koszul性から、長さ4の線型最小分解と左右AS--Gorenstein性を得る。
+PBW級数が所要の多項式増大を与え、標準AS性が従う。
+\end{proof}
+\begin{proof}[有限周期の閉条件]
+$\dim(R_i\cap T)\ge1$ は次元だけから常に成立するので、等号条件と関係線の非退化性は開条件である。
+$\mathcal O_p$ では上の最高重みの次元和が常に20以下であり、
+$\dim A_{i,i+3}\le20$、すなわち $\operatorname{rank}M_i\ge44$ となる。
+従って全45次小行列式の消滅は、階数44、三次元数20と同値である。
+前二証明により、それがAS性の必要十分条件となる。
+\end{proof}
+
+\paragraph{保持する別の必要性証明。}
+定理\ref{thm:all-as-semistable}の純関係排除を使っても、AS入力での階数と非退化性を得る。
+$\dim(R_i\cap T)\ge2$ ならその射影化は直線を含み、
+$\mathbb P(T)$ の二次曲線 $ab+g^2=0$ と交わるため非零純テンソル関係を含んでしまう。
+一本の関係自体が退化する場合も同じ排除に反する。
+この独立な分類入力による論証を保持するが、上の認識の主証明はそれを必要としない。
+
+\paragraph{三次認識の実装。}
+\path{computations/verify_fourfold_line_cubic_recognition.py} は、厳密な有理数上の指定された有限周期を入力し、
+各六関係の独立性と $Q_i$ への包含を確認してから、関係線・非退化性・三次行列階数44を判定する。
+定常Ore入力、対称な二周期入力、関係基底変更を肯定的に確認した。
+非可換な二導分の三次元数19、変動する二変数関係線の三次元数18は否定的に検出する。
+特に $r=(x-y)(x+y)$ と四つの混合交換関係・$[z,w]=0$ は三次元数20を持つが、
+二変数関係の退化で排除される。この対照が非退化条件の必要性を示す。
+有限検算から全次数を外挿するのではなく、全候補に対する十分性は前定理のPBW変形と完全対合の証明による。
+一般の有限Frobenius候補や、他の四重直線の幾何学的型へこの幅を拡張してはいない。
+
+\begin{theorem}[四重直線商を持つ全AS窓の周期一への還元]
+\label{thm:fourfold-line-all-as-lifts-period-one}
 六次元 $R_i\subset Q_i$ による標準14641型quadratic Koszul左右AS正則代数 $A$ を考える。
 商の二次核の正規性、指定平方空間への横断性、表示や $\delta_i$ の周期性は仮定しない。
 このとき次が成立する。
@@ -180,19 +290,8 @@ $S(\boldsymbol\delta)$ をこの関係の二次 $\mathbb Z$-代数とする。
 各成分の所属や交叉の完全決定を主張しない。
 \end{theorem}
 \begin{proof}[二変数関係の階数と存在域]
-$U=\langle x,y\rangle$、$T=\langle x^2,y^2,xy-yx\rangle$ と置く。
-$Q_i\cap(U\otimes U)=T$ であり、次元から $\dim(R_i\cap T)\ge1$ である。
-もしこの次元が2以上なら、その射影化は $\mathbb P(T)$ 内の直線を含む。
-$T$ 内の元の係数行列は
-\[
-       a x^2+b y^2+g(xy-yx)\longleftrightarrow
-                \begin{pmatrix}a&g\\-g&b\end{pmatrix}.
-\]
-代数閉体上で任意の射影直線は二次曲線 $ab+g^2=0$ と交わるので、
-$R_i$ は非零の純テンソル関係を含むことになる。
-これは定理\ref{thm:all-as-semistable}の純関係排除に反する。
-従って全位置で $\dim(R_i\cap T)=1$ である。
-
+定理\ref{thm:fourfold-line-cubic-recognition}により、
+全位置で $\dim(R_i\cap T)=1$ であり、その関係は非退化である。
 標準Koszul AS性から $\dim A_{i,i+3}=20$ と $A^!_{i,i+5}=0$ を得る。
 固定出典の \texttt{fbr-rank-five-rigidity} をこの三条件に適用すれば、$\delta_i=d$ は一定となる。
 同じ入力で二変数関係線も一定となり、その生成元を $r\in T$ とすると
@@ -214,7 +313,7 @@ $r$ が対称なら $F_i=F_{\rm st}+(-1)^i h$、$h\in k\overline{xy-yx}$ であ�
 \end{proof}
 \begin{proof}[変動する表示の一移動]
 $r$ の交代成分が非零なら全六関係が一定なので周期1である。
-残る対称の場合も、純関係排除から $r$ は階数2である。
+残る対称の場合も、上の非退化性から $r$ は階数2である。
 一定の二変数基底変更により $r=uv+vu$ とし、$D=k\langle u,v\rangle/(uv+vu)$ と置く。
 この基底で $T/(r)=\langle u^2+v^2,uv\rangle$ となる。
 外部剛性の導分計算（または $D_s(uv+vu)=0$ の三次係数比較）により

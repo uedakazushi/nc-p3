@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-11 / v227
+# 依存・一次文献・証明位置 — 2026-12-11 / v228
 
 ## 巡回四次評価と有限点移動の表現
 
@@ -104,17 +104,25 @@
 
 `verify_curvilinear_stabilizer_lattice.py` はQQ入力に限定し、単冪安定化Lie環・Smith因子・正次元検出を計算する。既知の対称20点AS例の自明核と、全三次階数20を持つ一局所の対照三空間のμ2を検算し、共通非線型ジェット・独立単元・基底変換で不変性を確認。対照はASや辺の実現例ではない。旧 `verify_curvilinear_window_orbits.py` も再実行。全e候補走査は全範囲を保証する上界の後に実施し、有限体推測は用いない。新規性・独立監査・形式証明は未確認または未実施。
 
-保存前にmainの外部入力 `2487069c14c4c7e052e5c3ac9c9f65e4925ef7f5`（認識ノートv6・認識module）をfast-forwardで保持した。その新しい固定出典はas-decidability `6867bc635bc384611e267a60399cdfeffde6768b`。有限Frobenius認識の外部要約は確認したが、主担当がその証明を直接確認した状態にはまだ上げない。現在の新定理の依存には含めない。
+外部入力 `2487069c14c4c7e052e5c3ac9c9f65e4925ef7f5`（認識ノートv6・認識module）をfast-forwardで保持。固定出典as-decidability `6867bc635bc384611e267a60399cdfeffde6768b` の下記三ファイルを選択確認し、指定四重直線商の認識へ適用する。曲線状安定群定理の依存ではない。
 
-## 四重直線商の全AS持上げへの追加適用
+## 四重直線商の三次認識と全AS持上げへの適用
 
-外部認識ノートv5を含むnc-p3 commitb44ebc40ed89f111f661652e6b8bfcbabfbe6c1eを保持する。今回の直接出典はas-decidability commit8bd589147e462f8c62c50896f090be4cd614531fの `papers/sections/fourfold-binary-rigidity.tex` (blobdec019343c166bd018ddb8e5f5f3ad4f02bcff88)、`fbr-rank-five-rigidity` と `fbr-binary-intertwiners` の本文・証明、および `papers/sections/fourfold-dual-normal-obstruction.tex` (blob7af473f135b46338453c600492a3359972aed733)、`fdno-linear-zero-divisor-obstruction` の本文・証明である。2026-12-11に固定版を選択読取し、rank5条件、全三次元数20、双対五次零、周期不要の全両側列、対称関係でだけ残る交代曲率を確認した。外部の一般認識/全数値計算を独立再監査したとはしない。
+固定外部出典はas-decidability v0.29、commit `6867bc635bc384611e267a60399cdfeffde6768b`。次を2026-12-11に主担当が選択確認した。
 
-内部 `all_as_semistability.tex:thm:all-as-semistable` と `unrestricted_corridor_exclusion.tex:cor:all-positive-dimensional-window-decision` の純関係排除を採用済み入力として使う。該当本文・直接依存の入口を選択再読したが、曲面/分岐排除の長い全証明を再実行したものではない。T=<x²,y²,xy−yx>内の射影直線はdet=ab+g²の曲線と交わるため、全AS持上げのdim(R_i∩T)=1を自動的に得る。この追加入力で、正規核なしでもδ一定となる。十分性は既存の一定係数Ore模型。これは外部ノートで未分類とされる残余へ内部の追加依存を適用したもので、外部一般定理自体の無条件な強化と混同しない。
+- `papers/sections/fourfold-dual-frobenius.tex`、blob `c05382d27467f04866afe49ead79d03c5692a226`、全172行。`fdf-frobenius-binary-rank` と `fdf-binary-nondegenerate` の本文・証明。二つの平方零一次族の積η、全位置の非消滅、両側零化子商、一次元矢商から無限多項式商を得る排除、混合二次対合による階数と非退化性を確認。
+- `papers/sections/fourfold-frobenius-pbw.tex`、blob `3b4d08bdbfb52d2ee3d480ef75154f41a9cbc04e`、全235行。`ffp-triangular-pbw`、`ffp-finite-frobenius-as`、`ffp-effective-finite-test` の四重なり・全次数PBW/Koszul・幅5認識、非零経路積の証明を確認。
+- `papers/sections/fourfold-binary-rigidity.tex`、blob `fa4004f10b4c2ebf195aaf17cec9d5c956c7dd3d`、先頭239行。`fbr-binary-intertwiners`、`fbr-rank-five-rigidity` の全本文・証明。三次重み次元、二変数関係線一定、導分一定、可換/Jordan/量子・反交換の場合分け、非周期列の曲率変動制限を確認。一般分類・全外部コードを再監査したものではない。
 
-`thm:fourfold-line-all-as-lifts-period-one` はさらに全対象の最小indexed周期1を示す。交代成分のあるrでは関係が一定。対称rではuv+vu=0、D_s(u)=b_suv、D_s(v)=d_suvとなり、h_s=(d_s/2)u−(b_s/2)vを足して内導分を消す。残る曲率はαu²+βv²+(−1)^iγuvで、uを負にする固定行列が一移動を与える。元座標ではw→w+d_wu、z→z+d_zuも加える。`verify_fourfold_line_period_one.py` はQQ上の全独立母数で六関係を比較し、遷移行列式−1、基底変更の単元性と行列の二乗恒等を確認する。特殊値を除かない多項式恒等式であり、数値標本からの一般化ではない。定常表示と最小周期を区別する。
+`sections/global_component_coverage.tex:thm:fourfold-line-cubic-recognition` は外部の有限Frobenius認識からさらに入力を縮める。指定八関係Q_i内の全六関係候補で、dim(R_i∩T)=1、二変数関係行列の非退化性、dim A3=20がAS性の必要十分条件。必要性は外部の双対零化子商に依存する。十分性はまず重み別三次次元の合計が20（関係線が異なれば18）以下となることから関係線を固定し、四重なりを三次次元で解消してPBW/Koszul性を得る。
 
-既知十七成分による全点被覆には `terminal_image_reductions.tex:cor:all-graded-image-seventeen-cover` の採用済み固定as4全38終端像被覆を用いる。今回as4への追加読取・書込みはない。個別の成分所属、全持上げ間の同型、全gradedファイバー、他の非被約曲線商の被覆はこの適用で閉じていない。新規性は未確定、独立監査・形式証明は未実施。
+新しい十分性の残りは完全対合の回復である。混合補正をt倍、zw補正をt²倍にする族は非零tで元入力と同型、零で非退化二変数量子/Jordan平面と二変数多項式環の積になる。全ファイバーのPBW基底が共通で、双対幅0..5の成分はPID k[t]上自由。零ファイバーの外積型完全対合は各始点・分割幅ごとの非零tへ延び、非零ファイバー同型から元入力の対合を回復する。無限個の始点に共通の一般tを選ばない。この議論で双対四次・五次と対合を検査入力から除き、外部の幅5認識を別の有効な認証として保持する。
+
+固定周期pの二変数一本・非退化領域O_pは開で、その全域で64×48の三次挿入行列の階数は44以上。全45次小行列式の消滅がAS性に必要十分であり、AS軌跡はO_p内で閉、全候補空間内で局所閉となる。非被約構造・最小幅・他の商や一般有限Frobeniusへの一律適用は主張しない。
+
+既存 `thm:fourfold-line-all-as-lifts-period-one` の主証明はこの認識と外部剛性へ接続する。δ一定、対称層の内導分除去と固定符号反転による一移動、固定as4全graded像を通じた十七成分被覆は保持。全AS純関係排除と射影平面内の行列式二次曲線による旧階数証明も別証明として残すが、主経路には不要となる。個別成分所属・全持上げ同型・全gradedファイバーは別義務。
+
+`computations/verify_fourfold_line_cubic_recognition.py` はQQの一完全周期を入力し、六関係独立・指定Q_i包含・二変数核・非退化・全64×48階数を検査する。定常Ore、非定常対称二周期、関係基底変換を肯定。非可換導分の三次19、二変数関係線変動の三次18、三次20を通る退化純テンソル関係、二次元純関係、浮動小数・商不一致を否定または拒否。各入力へのAS判定は全候補定理によるもので標本からの外挿ではない。全母数一移動の旧QQ多項式検算も再実行する。外部検算の再実行、独立AI監査、形式証明、新規性確認とは区別する。
 
 ## 共鳴二成分所属の構造的入力
 
