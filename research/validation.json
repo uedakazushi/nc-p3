@@ -1,27 +1,27 @@
 {
   "schema_version": 3,
   "date": "2026-12-11",
-  "mathematical_version": 1923,
+  "mathematical_version": 1924,
   "organization_revision": 6,
-  "scope": "十七既知AS成分・固定as4全38終端像被覆を保持。単純点を持つ四辺有限域で、四次値35の窓から一辺への射は新二位置PGL4の主束となる。階数47補完軌跡を印によらず局所閉なL4へ降下し、窓成分と辺成分の一対一対応・次元差30・交叉の平坦引戻しを得た。既知W/Bは辺側45/44次元の相異なる成分。全有限AS被覆はL4のAS点がこの二成分に入るかに還元されるが、その包含は未証明。一般補完の接次元90+h−r、AS接触階数16/非両対称15上界、被約有限の全同型・周期・gradedファイバーを保持。高次AS十分性、単純点なし・非有限域、全成分・全点分類は未完。",
+  "scope": "十七既知AS成分・固定as4全38終端像被覆を保持。単純点を持つ四辺有限域の窓から一辺への射は新二位置PGL主束で、L4の成分と一対一・次元差30。既知W/Bは辺側45/44次元の別成分となる。残る単純点なしの域は点対代数の乗法跡切断θの二乗が零となる閉領域Nで正確に切り出せる。θ²による乗法階数は単純点数そのもので、基底局所20式。QQで六関係から35次単元行列と三次小行列により全点代数を復元する手順を実装した。Nの成分・AS認証とL4全AS点のW/B被覆は未解決。既存の接触階数上界、被約有限の全同型・周期・gradedファイバーを保持。全成分・全点分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v223",
+  "source_baseline": "research/BASELINE.md v224",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/four_cycle_quantum_component_germs.tex:thm:finite-as-edge-component-descent"
+      "sections/four_cycle_quantum_component_germs.tex:prop:finite-edge-trace-square",
+      "computations/verify_finite_edge_trace_square.py"
     ],
-    "checked": "単純印の準コンパクト全射エタール被覆、非被約基底でも有効な単元消去と再標識、残余h作用の自明性、局所閉台と閉イデアルの降下、新二基底PGL主束、既約成分の対応・次元差・交叉を点検。既知W/Bの有限AS点と次元入力を保持する。",
-    "limits": "全AS成分被覆・AS十分性、単純点なしの有限辺、非有限辺は未決。独立監査・形式証明・網羅的新規性確認は未実施。"
+    "checked": "相対有限Gorenstein双対・乗法跡の基底変更、長さ倍評価からsocle、単純/非単純での二乗、局所20式と通常跡対合の区別、35次単元ブロックと階数3による全点代数の復元を点検。",
+    "limits": "Nの被約性・余次元・成分・AS認証、未知AS点の被覆は未決。抽象代数例をAS辺として実現したとはしない。独立監査・形式証明・新規性確定は未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Marked edge/companion normal forms and the simple-point extension theorem.",
-      "Quartic dimension34+nullity and scalar-centralizer Frobenius criterion.",
-      "Saved Schur local rings and residual basis-group action.",
-      "Known W/B projective components of dimensions75/74 and reduced finite AS points."
+      "Finite complete-intersection point-pair family of length20 and relative Gorenstein duality.",
+      "finite_edge_contact_quartic.tex:6-by4 maximal-minor projection, Eagon--Northcott resolution and saturated15-dimensional quartic ideal.",
+      "Saved symmetric degree20 point-pair fixture, used only to recover its six relations."
     ],
-    "retained_not_reexecuted": "全2816既存ID・証明・再現資産を保持、新規1件。変更は構造証明で、旧数値計算と全次数AS証明を再実行していない。",
+    "retained_not_reexecuted": "全2817既存ID・証明・再現資産を保持、新規1件。旧AS認証・全計算を再実行していない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -31,6 +31,14 @@
     "selected_as4_followup": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "scope": "FDC coefficient function and dependence construction in code/verify_moduli_cy_full_cross_component.py, blob78645e5f7cff04342c9a4cf074c93a66c34a1ac4, lines1–110 selectively read. No private coefficient table copied."
+    },
+    "external_update_preserved": {
+      "commit": "b44ebc40ed89f111f661652e6b8bfcbabfbe6c1e",
+      "files": [
+        "research/notes/as-decidability-recognition.md",
+        "research/modules/recognition.md"
+      ],
+      "scope": "Fast-forwarded external notev5 and recognition module without conflict; its new linear-zero-divisor obstruction was selectively read for a subsequent application, not used in the trace-square theorem."
     }
   },
   "primary_sources": {
@@ -58,20 +66,24 @@
       "Stacks Tags07QW,07QV,0AW2,0AW6: finite-type excellence, reduced completions and equidimensional completion via formal catenarity; primary texts read2026-12-08.",
       "Stacks Project Lemma5.23.2, Tag0901, constructible topology quasi-compactness; primary text checked2026-12-08.",
       "Stacks Project Lemma29.23.2, Tag054J, finite-presentation constructible images; primary text checked2026-12-08.",
-      "Stacks normalization and quasi-finite separated Zariski Main Theorem proofs at commit58aa52616ac4dd2abbe09658e4f090f126371076; morphisms.tex blob28685eaee727e47cd141ec25b19857ef3807eeed and more-morphisms.tex blobaed825167eb565bbba6444ee2ea82d20da22a989, selected-read and verified in math1914; exact labels retained in BASELINE."
+      "Stacks normalization and quasi-finite separated Zariski Main Theorem proofs at commit58aa52616ac4dd2abbe09658e4f090f126371076; morphisms.tex blob28685eaee727e47cd141ec25b19857ef3807eeed and more-morphisms.tex blobaed825167eb565bbba6444ee2ea82d20da22a989, selected-read and verified in math1914; exact labels retained in BASELINE.",
+      "Stacks Project commit58aa52616ac4dd2abbe09658e4f090f126371076/descent.tex, blob62e280bfed2f350176745b8f71a36a8de0c0bf62: lemma-descending-fppf-property-immersion and lemma-closed-immersion, statements and proofs selectively read2026-12-11."
     ],
     "conditional_unverified_inputs": [
       "Stafford, Regularity of algebras related to the Sklyanin algebra, Trans.AMS341(2)(1994)895-916, DOI10.1090/S0002-9947-1994-1148046-4, Theorem0.4: primary text not acquired; research note states exact extra AS hypothesis and only a conditional single-open consequence."
     ],
-    "current_checked": [
-      "Stacks Project commit58aa52616ac4dd2abbe09658e4f090f126371076/descent.tex, blob62e280bfed2f350176745b8f71a36a8de0c0bf62: lemma-descending-fppf-property-immersion and lemma-closed-immersion, statements and proofs selectively read2026-12-11."
-    ]
+    "current_checked": []
   },
   "current_checks": [
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "単純印の準コンパクト全射エタール被覆、非被約基底でも有効な単元消去と再標識、残余h作用の自明性、局所閉台と閉イデアルの降下、新二基底PGL主束、既約成分の対応・次元差・交叉を点検。既知W/Bの有限AS点と次元入力を保持する。"
+      "scope": "相対有限Gorenstein双対・乗法跡の基底変更、長さ倍評価からsocle、単純/非単純での二乗、局所20式と通常跡対合の区別、35次単元ブロックと階数3による全点代数の復元を点検。"
+    },
+    {
+      "command": "/workspace/nc-p3-venv/bin/python computations/verify_finite_edge_trace_square.py",
+      "result": "PASS",
+      "scope": "QQ degree20 examples: support/simple20/20,1/0,10/0,10/9,17/15,noncurvilinear1/0; unit functional change and degenerate rejection. Saved actual symmetric edge reconstructed from its six relations gives20/20. The finite maximal-minor projection with a rank2 point is rejected because its point-pair fiber is positive-dimensional."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -86,14 +98,14 @@
       "result": "PASS"
     },
     {
-      "command": "Preservation of all2816 prior result IDs",
+      "command": "Preservation of all2817 prior result IDs",
       "result": "PASS"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Global edge component descent theorem/proof and current plan.",
-    "selected_scope_pages": 32,
+    "scope": "Trace-square detector and six-relation algebra reconstruction, current plan.",
+    "selected_scope_pages": 33,
     "plan_pages": 5,
     "visual_review": [
       "finite-evaluation-scope pages18–20",
@@ -106,15 +118,15 @@
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2817,
-    "current_description": "全2816既存IDを保持し新規1件。"
+    "result_count": 2818,
+    "current_description": "全2817既存IDを保持し新規1件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target628f21fedbb199a78334011e4e4744482129dbbf and hub13762b7ca808359a326b6c1b99a68fb4db321460(v1.302) verified; current sync follows target save.",
+    "shared_hub": "Previous targetd0349bee0214c966db9ac1c2bd700ccf8763feaf and hub6b351b5046e68a39897b7abc3cd25119d500a941(v1.303) verified; current sync follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
