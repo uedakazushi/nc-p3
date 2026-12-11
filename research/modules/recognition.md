@@ -1,6 +1,6 @@
 # 全次数AS認識と証明書
 
-2026-12-11 / v10。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
+2026-12-11 / v11。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
 
 ## 扱う問い
 
@@ -16,6 +16,8 @@
 | 四重直線の全Ore表示と全indexed同型 | 同ノートの外部v0.31入力。`flclass-complete-indexed-classification` は量子、対称、二導分、一導分の値域階数2・1、残る中心曲率二類の六行を非交和として与える。一導分の曲率軌道と無標識同型、全枝間分離、Jordan・中心平方曲率の重複除去を含む。導分単独の一覧はCLOR14の既知分類。対称族のindexed類A¹⊔4点と選んだgraded模型の類A¹⊔6点は区別する |
 | 一導分模型の有限同型判定 | 同ノート、外部 `fri-indexed-graded-rigidity`、`fri-effective-isomorphism-test`。可換導分対階数0・1の全族では、任意indexed同型は位置別スカラーを除いて通常graded同型となる。平方値域条件を保持し、可換超平面の保存を仮定せずEuler補正と別基底の例外を処理する。同型の存在は(Sym²G)Δ=aΔ′Gの18等式とa det G≠0に同値 |
 | 二重二次曲線の任意束列と標準六関係の認識 | 同ノートの固定外部v0.32入力。`rdp-section-presentation`、`rdp-dual-pbw` は任意の両側束列に八関係と双対のPBW基底を与える。`rdp-canonical-lift` は指定六関係A(d)のAS性をd一定・全三次元数20と同値にし、不一致位置では16とする。任意の六次元関係空間の認識ではない |
+| 可換二重二次曲線への全通常graded持上げの四次認識 | 同ノートの固定外部v0.33。`rfc-all-graded-lifts-recognition` はE=A!の次数0–4の14641と全最高次数対合をAS4の必要十分条件とする。E₅=0・正規性・Koszul性は結論。`rfc-locally-closed-as-locus` はGr(2,8)上の有効局所閉性、`recognize_commutative_ribbon_lift.py` は有理入力の厳密判定器 |
+| 全定常ribbonでh=Y²を殺す二切断 | 外部 `rcc-complete-h-cut`。第二切断W²+uW+vのAS条件はdu=0、u∧v=0。非零dの他の中心方向と任意indexed持上げは未決 |
 | 二重二次曲線双対の正規零化子法の障害 | 同ノート、外部 `rdo-prime-normal-obstruction`、`rdo-exact-center`。一定差分双対D_dは全中心k[Y²,W²]上自由階数16の素環で、通常の非零正規冪零元は全次数で存在しない。差分零ではindexed平方零正規一次族もない。二切断後の有限Frobenius商には新しい正規元が生じ得る |
 
 被約三成分を巡回する例は、exact graphと両射影の速いminor条件19/20を満たしてもH₃,₅≠0となる。一般dの認識では幅1単射性は三次の商次元から自動で、双対の逆順正規列と全Hilbert等式がKoszul持上げを支える。双対の次数四以下だけを入力する旧弱形式は、単独では一般dのAS性を結論しない。
@@ -24,7 +26,7 @@
 
 分類本体の `sections/global_component_coverage.tex` にある `thm:fourfold-line-cubic-recognition`、`thm:fourfold-line-all-as-lifts-period-one`、`thm:fourfold-nonsymmetric-quantum-stratum` を保持する。幅3認識、非可換非対称の六母数・κ_bin分類、量子成分への所属は内部の現行成果であり、外部の曲率軌道・indexed剛性・全枝間分離を追加の入力とする。κ_bin=ab/g²（非可換非対称枝）とκ（可換階数2の曲率）を混同しない。後者は選んだ正規化表示の商でκ=−δとなる。既知十七成分被覆は固定graded分類を追加したnc-p3側の結論として保持する。全分類表の内部本文・成果台帳への組込証明は未完であり、この外部入力欄の更新を内部分類の完了として扱わない。一般定理の正本・厳密計算はas-decidability側に置き、数学的証明、独立点検、計算、未実施の形式証明、新規性の未確認をノートで区別する。
 
-二重二次曲線では、内部 `sections/ribbon_and_graph_recognition.tex:thm:conic-ribbon-as` の分裂・Picard群・交互二束のKoszul認証と基点自由鉛筆のAS構成を保持する。外部v0.32は任意束列の明示双対と特定の六関係持上げの三次障害、普遍双対上での正規零化子法の限界を追加する。定常標準模型はd=0なら多項式環、d≠0なら既知のhomogenized U(sl₂)であり、新しいAS族とはしない。任意の持上げの全認識、二切断後の有限146410型Frobenius条件からのKoszul性、任意の位置依存高次正規族の排除は未完である。内部鉛筆構成とA→Sの持上げでは双対化の向きも異なる。
+二重二次曲線では、内部 `sections/ribbon_and_graph_recognition.tex:thm:conic-ribbon-as` の分裂・Picard群・交互二束のKoszul認証と基点自由鉛筆のAS構成を保持する。外部v0.32は任意束列の明示双対と特定の六関係持上げの三次障害、普遍双対上での正規零化子法の限界を追加する。定常標準模型はd=0なら多項式環、d≠0なら既知のhomogenized U(sl₂)であり、新しいAS族とはしない。外部v0.33はd=0の全通常graded持上げで、四次までの14641と全対合から正則正規列・Koszul性を回復する。非零差分の残る枝、任意indexed持上げ、任意の位置依存高次正規族は未完である。内部鉛筆構成とA→Sの持上げでは双対化の向きも異なる。
 
 定理の仮定・結論と、使用する計算の入力条件を正本で確認する。有限型性や4周期性だけから、一様な有限判定次数を仮定しない。
 
