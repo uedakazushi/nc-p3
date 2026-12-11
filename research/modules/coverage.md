@@ -87,3 +87,5 @@ AS域では `thm:finite-as-edge-unique-completion` を先に使う。有限辺�
 `prop:curvilinear-no-simple-four-factor-models` はNの曲線状域へ原始元を加え、モニック20次式P=g²h³の四型(10,0),(7,2),(4,4),(1,6)を有限に引き戻して全点を覆う。一変数係数空間の四成分は次元10/9/8/7で、対応するアフィン空間が正規化。原始元追加は成分一対一・次元差20だが、係数写像の横断性は未証明であり辺/AS成分数を四としない。`verify_curvilinear_no_simple_factors.py` は平方自由分解と根ごとの有限和集合で、非有理因子も含む全幾何学的所属をQQで返す。
 
 `prop:no-simple-normal-differential` はPの跡二乗余りρの微分をrem(2P′H′−QH,P), Q=(P′)²/Pで明示する。全根重複度m≥2で法階数はn2+2n≥3、局所次元Σfloor(m/2)。係数スキームの滑らかな全点はm∈{2,3,4}と同値であり、t20では局所10・接18。`cor:no-simple-as-component-escape` は実被約成分上のdρ非零から単純印域へ全次数平坦ASのDVR族を得る。未知成分での非零性・引戻しの横断性は未証明。QQコード `verify_no_simple_normal_differential.py` は法微分、特性多項式微分、指定ker Jへの制限を行う。実際の六関係/窓の微分からB,Jを作り、滑らかな点または被約成分の接空間で用いる。抽象多項式の自由方向や非被約atlasの接方向だけからAS変形を結論しない。
+
+同じ法微分の実入力生成は `verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions)`。六関係の35次単元ブロックTとD=T逆の下20行からdD=−D(dT)T逆、原始元乗法のdMを求め、P,Bを返す。三次小行列式の単位イデアルと原始元Krylov階数20を検査する。既知の被約二十点辺では全点の独立8次JacobianとQQで一致し、関係基底方向は零。未知N-AS窓、実被約成分接空間の認証は別入力であり、この実装の成功だけで被覆を主張しない。
