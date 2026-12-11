@@ -10242,17 +10242,18 @@
     },
     {
       "id": "EXTRA-FINITE-COMPONENT-PERIOD-ONE-TRACE-GATE",
-      "statement": "Any further component containing a finite-edge AS point has finite-edge AS geometric generic point, projective dimension at least75 and generic indexed moduli dimension at least15. If it meets period one at a finite-edge AS point w, then w lies on W/B and is singular in the full adjacent-rank-six scheme. Its affine tangent dimension is at least77, hence c4=dim(A/[A,A])4 is at least21 by the exact tangent formula56+c4. Thus every component through a finite-edge period-one AS point with c4<=20 is one of W,B. This bounds possible extra-component anchors, not all finite AS components.",
+      "statement": "Any further component containing a finite-edge AS point has finite-edge AS geometric generic point, projective dimension at least75 and generic indexed moduli dimension at least15. If it meets period one at a finite-edge AS point w, then w lies on W/B and is singular in the full adjacent-rank-six scheme. Its affine tangent dimension is at least77, hence c4=dim(A/[A,A])4 is at least21 by the exact tangent formula56+c4. Thus every component through a finite-edge period-one AS point with c4<=20 is one of W,B. This bounds possible extra-component anchors, not all finite AS components. The fourfold evaluation kernel has dimension at least1 at a nonbisymmetric contact and at least2 at a bisymmetric contact.",
       "proof": "sections/global_component_coverage.tex:cor:extra-finite-component-period-one-trace-gate",
       "dependencies": [
         "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter",
         "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
-        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces"
+        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces",
+        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT"
       ],
       "verification": [],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scope": "Single-researcher logical review of component dimensions, finite-Frobenius open restriction, exact tangent formula and regular-local-domain criterion. Existing all-degree inputs retained; no new computer calculation or independent audit claimed."
       }
     },
@@ -11181,6 +11182,70 @@
         "computations/verify_external_complex_ideal_chain_checks.py"
       ],
       "status": "proved_under_stated_hypotheses"
+    },
+    {
+      "id": "FOUR-CYCLE-FINITE-EVALUATION-DEFECT",
+      "statement": "Every finite-edge standard finite-Frobenius window has a natural exact sequence0->K->Q4->P->0, with dimP19 in the bisymmetric case and20 otherwise. The affine tangent dimension is56+dimP+dimK. Kernel zero is equivalent to the minimal tangent dimension75/76 and implies smoothness of that dimension with one passing component. AS regularity and reducedness alone are not asserted to force kernel zero.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-finite-evaluation-defect",
+      "dependencies": [
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/finite_four_slot_evaluations.tex:thm:finite-four-slot-rank",
+        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces"
+      ],
+      "verification": [],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-11",
+        "scope": "Single-researcher structural proof and direct-dependency review; no independent audit or new coefficient computation claimed."
+      }
+    },
+    {
+      "id": "FOUR-CYCLE-POINT-CHARACTER-EVALUATION",
+      "statement": "For a finite window whose four slots and relations identify cyclically with the same V,R, the point shift has order dividing4. A nowhere-vanishing norm section equivariantly trivializes the fourfold evaluation line bundle, including nonreduced point schemes. The cyclic quotient characters equal the function-representation characters plus kernel characters off the bisymmetric locus; on it one subtracts the single character of D/P. Left word rotation corresponds to inverse point-shift pullback. This does not apply an untwisted C4 action to an arbitrary Nakayama gluing.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-point-character-evaluation",
+      "dependencies": [
+        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT",
+        "FOUR-CYCLE-FOURIER-QUOTIENT"
+      ],
+      "verification": [],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-11",
+        "scope": "Single-researcher structural proof and direct-dependency review; no independent audit or new coefficient computation claimed."
+      }
+    },
+    {
+      "id": "FOUR-CYCLE-REDUCED-POINT-ORBITS",
+      "statement": "For a nonbisymmetric finite cyclic-identical-relation window with zero evaluation kernel, reduced point orbits have n1=c1-cminus1, n2=cminus1-ci and n4=ci=cminusi. Negative orbit counts or unequal i/minusi characters obstruct reducedness. Even without reducedness the finite quotient-scheme lengths are c1 and c1+cminus1; these are not fixed-scheme lengths.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:cor:four-cycle-reduced-point-orbits",
+      "dependencies": [
+        "FOUR-CYCLE-POINT-CHARACTER-EVALUATION"
+      ],
+      "verification": [],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-11",
+        "scope": "Single-researcher structural proof and direct-dependency review; no independent audit or new coefficient computation claimed."
+      }
+    },
+    {
+      "id": "CROSS-SOURCE-FINITE-POINT-CYCLES",
+      "statement": "At every finite-edge point in the allowed FDC/FSC/TN1/EN2/EN3 domains the window is nonbisymmetric and its fourfold evaluation kernel is zero. Function characters and quotient lengths are9,3,5,3 and9,14 for FDC;7,3,7,3 and7,14 for the other displays. If the point scheme is reduced, the length1/2/4 orbit counts are4/2/3 and0/4/3 respectively, so the point shift has exact order4. Neither global finiteness/reducedness nor invariance under changing the selected period-one structure is claimed.",
+      "proof": "sections/terminal_image_reductions.tex:cor:cross-source-finite-point-cycles",
+      "dependencies": [
+        "FOUR-CYCLE-REDUCED-POINT-ORBITS",
+        "FDC-INDEXED-TWO-BLOCK-TEST",
+        "sections/terminal_image_reductions.tex:thm:fsc-all-parameter-smooth-walsh",
+        "sections/terminal_image_reductions.tex:thm:tn-all-parameter-smooth-walsh",
+        "sections/terminal_image_reductions.tex:thm:en-all-parameter-smooth-walsh",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+      ],
+      "verification": [],
+      "status": "proved_under_stated_hypotheses",
+      "dependency_review": {
+        "date": "2026-12-11",
+        "scope": "Single-researcher structural proof and direct-dependency review; no independent audit or new coefficient computation claimed."
+      }
     }
   ]
 }

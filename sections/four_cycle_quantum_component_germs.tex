@@ -24,6 +24,34 @@ $R_1^\perp\otimes R_3^\perp$ である。それらの共通部分は、巡回四
 滑らかさは系\ref{cor:finite-component-dimension-bound}の局所次元下界と一致することによる。
 \end{proof}
 
+\begin{proposition}[有限点への四次評価と接次元の超過]
+\label{prop:four-cycle-finite-evaluation-defect}
+四辺有限の標準有限Frobenius窓について、四周期点列のスキームを $X$、
+第 $i$ 座標の超平面束を $L_i$ と置く。$\mathcal L=L_0\otimes L_1\otimes L_2\otimes L_3$、
+$P=\operatorname{im}(V_0\otimes V_1\otimes V_2\otimes V_3\to H^0(X,\mathcal L))$ とすると、
+四頂点巡回商 $Q_4=(B/[B,B])_4$ からの自然な全射と、その核 $K$ がある。
+\[
+ 0\longrightarrow K\longrightarrow Q_4\xrightarrow{\mathrm{ev}}P
+ \longrightarrow0,\qquad
+ \dim T_wZ=56+\dim P+\dim K.
+\]
+ここで $\dim P$ は両対称窓なら19、その他なら20である。
+従って $K=0$ は接次元がそれぞれ75、76という最小値を取ることと同値であり、
+この場合 $Z$ はその次元で滑らかで、通過成分は一つである。
+AS性・被約性だけから $K=0$ を仮定してはならない。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:finite-cubic-separators}により四移動はスキーム上で恒等である。
+従って四位置の関係挿入は、切れ目をまたぐ $R_3$ の挿入も含め、
+四周期点列上で全て消える。自由箙の巡回同一視のもとでは、評価値の四つの
+直線束因子も同じ順序変更で同一視される。よって評価は $Q_4$ を経由する。
+その像を $P$ と定めたので完全列を得る。有限スキーム上で各直線束を自明化すれば、
+これは定理\ref{thm:finite-four-slot-rank}の四文字積であり、同定理が次元を与える。
+定理\ref{thm:four-cycle-cotangent-traces}の接次元公式を代入すれば等式が従う。
+$K=0$ の場合、系\ref{cor:finite-component-dimension-bound}の局所次元下界と
+接次元が一致するので局所環は正則である。
+\end{proof}
+
 \begin{lemma}[同一関係の巡回商の指標分解]
 \label{lem:four-cycle-fourier-quotient}
 四つの文字空間を $V=k^4$ と同一視し、四位置の関係を同じ
@@ -52,6 +80,68 @@ $\zeta=1,i,-1,-i$ に対して、その $\zeta$ 指標への射影により
 よって次元公式を得る。$1,\sigma,\sigma^2,\sigma^3$ の文字空間上のトレースは
 $256,4,16,4$ なので、指標射影のトレースは表示した四数となる。
 軌道ごとの公式は $\sigma^e=1$ と、代表の巡回に対する指標の倍率から従う。
+\end{proof}
+
+\begin{proposition}[点移動の表現と巡回指標]
+\label{prop:four-cycle-point-character-evaluation}
+前命題の有限窓で、四文字空間と四関係が補題\ref{lem:four-cycle-fourier-quotient}のように
+同一の $V,R$ と同定されているとする。共通点スキームを $X$、その一移動を $\tau$ とすれば
+$\tau^4=1$ である。$D=H^0(X,\mathcal O_X)$ には $f\mapsto f\circ\tau^{-1}$ で
+巡回群を作用させ、$m_\zeta=\dim D_\zeta$、$k_\zeta=\dim K_\zeta$ と置く。
+四文字の左巡回に関する $Q_4$ の指標次元 $c_\zeta$ は、非両対称なら
+\[
+             c_\zeta=m_\zeta+k_\zeta\quad(\zeta^4=1)
+\]
+となる。両対称なら、ある一指標 $\epsilon$ に対して
+\[
+             c_\zeta=m_\zeta-\delta_{\zeta,\epsilon}+k_\zeta
+\]
+である。この比較は非被約な $X$ にも成り立つ。
+一般の周期1表示のNakayamaによる接合を、同一関係の巡回同定へ無断で置き換えない。
+\end{proposition}
+\begin{proof}
+同一関係の四辺を巡回すると同じ点対応になるので、標準四移動の恒等性が $\tau^4=1$ を与える。
+$L=\mathcal O_X(1)$ とすると、四文字の評価先は
+\[
+             N=L\otimes\tau^*L\otimes(\tau^2)^*L\otimes(\tau^3)^*L
+\]
+である。因子の巡回置換により $N$ は自然な巡回線型化を持つ。
+$X$ は有限スキームなので $L$ は自明であり、どこでも消えない切断 $s$ を選べる。
+切断 $s\otimes\tau^*s\otimes(\tau^2)^*s\otimes(\tau^3)^*s$ は
+この線型化で不変かつどこでも消えない。従って $H^0(X,N)\simeq D$ を同変に選べる。
+この自明化では評価は
+\[
+ v_0\otimes v_1\otimes v_2\otimes v_3\longmapsto
+ u_{v_0}\,\tau^*u_{v_1}\,(\tau^2)^*u_{v_2}\,(\tau^3)^*u_{v_3},
+ \qquad u_v=v/s
+\]
+となる。語を左巡回した式は、元の式に $(\tau^{-1})^*$ を作用させた式と等しい。
+従って評価完全列は同変である。標数零で巡回群の表現は半単純なので、
+非両対称の場合は $P=D$ と完全列から第一式を得る。
+両対称の場合は $D/P$ が一次元であるため、その指標を $\epsilon$ とすれば第二式を得る。
+自明化の変更は不変単元による乗法なので指標次元は変わらない。
+\end{proof}
+
+\begin{corollary}[被約有限点の巡回型]
+\label{cor:four-cycle-reduced-point-orbits}
+前命題の非両対称窓で $K=0$ とする。$X$ が被約で、$\tau$ の長さ1、2、4の
+軌道数をそれぞれ $n_1,n_2,n_4$ とすれば
+\[
+ n_1=c_1-c_{-1},\qquad n_2=c_{-1}-c_i,\qquad
+ n_4=c_i=c_{-i},\qquad n_1+2n_2+4n_4=20.
+\]
+従って $c_i\ne c_{-i}$ またはこれらの軌道数が負なら、$X$ は被約ではない。
+非被約の場合にも、商スキーム $X/\langle\tau\rangle$ と $X/\langle\tau^2\rangle$ の長さは
+それぞれ $c_1,c_1+c_{-1}$ であるが、これを固定部分スキームの長さと同一視しない。
+\end{corollary}
+\begin{proof}
+被約有限スキームの関数表現は点の置換表現である。
+長さ1の軌道は指標1を一つ、長さ2は指標1と $-1$ を一つずつ、
+長さ4は四指標を一つずつ与える。従って
+$c_1=n_1+n_2+n_4$、$c_{-1}=n_2+n_4$、$c_i=c_{-i}=n_4$ を解けばよい。
+商スキームは不変環のスペクトラムなので、その長さは対応する不変部分の次元である。
+例えば $k[e]/(e^2)$ の $e\mapsto-e$ は関数上のトレースが0だが固定スキームの長さは1である。
+このため非被約な点に置換表現の固定点公式を適用しない。
 \end{proof}
 
 \begin{lemma}[有理係数の三指標ブロック]

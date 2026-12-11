@@ -1,27 +1,29 @@
 {
   "schema_version": 3,
-  "date": "2026-12-10",
-  "mathematical_version": 1907,
+  "date": "2026-12-11",
+  "mathematical_version": 1908,
   "organization_revision": 6,
-  "scope": "十七既知AS成分と固定as4全38終端のindexed像被覆を保持。全FDCの許容AS域と四位置飽和像で、四指標余核9/3/5/3、c4=20、アフィン接次元76、indexed滑らかさと唯一のWalsh通過成分を認証した。残る開層はPlucker行列式分離、モニックグラフ、57回の局所化初等操作を経て12剰余へ縮約し、20補助生成元の所属と14段の因子別除法からU*Hの所属を有理多項式対・係数共役で検証。Delta=0とT=±1の既認証閉層と合わせ全域を覆う。固定57/65小行列式の不足の反例は保持する。全targetの成分被覆、全成分の周期1接点、既知成分全AS点の同型・最小周期・交叉、完全分類は未完。",
+  "scope": "十七既知AS成分と固定as4全38終端のindexed像被覆、FSC・TN1・EN2/EN3・FDC全許容域の唯一の滑らかなWalsh通過成分を保持。有限Frobenius窓の巡回四次商から四文字評価像への完全列を証明し、核Kの次元が最小接次元からの超過を測る。同一関係の四位置同定がある場合はノルム直線束の不変自明化で点移動の関数表現と四指標を比較する。有限FDCでは関数指標9/3/5/3、有限FSC系では7/3/7/3となり、被約時の長さ1/2/4軌道数は4/2/3と0/4/3。追加成分の有限周期1接点は非両対称でdimK>=1、両対称で>=2を必要とする。一般Nakayama接合・非被約固定点長・indexed最小周期との同一視を避ける。全target被覆、全成分の周期1接点、全AS点の同型・周期・交叉、完全分類は未完。",
   "research_execution": "Cloud Codex sole researcher; no Chat division and no separate task",
-  "source_baseline": "research/BASELINE.md v207",
+  "source_baseline": "research/BASELINE.md v208",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/four_cycle_quantum_component_germs.tex:lem:four-cycle-rational-blocks",
-      "sections/terminal_image_reductions.tex:cor:fdc-indexed-two-block-test",
-      "sections/terminal_image_reductions.tex:cor:fdc-all-indexed-smooth"
+      "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-finite-evaluation-defect",
+      "sections/four_cycle_quantum_component_germs.tex:prop:four-cycle-point-character-evaluation",
+      "sections/four_cycle_quantum_component_germs.tex:cor:four-cycle-reduced-point-orbits",
+      "sections/terminal_image_reductions.tex:cor:cross-source-finite-point-cycles",
+      "sections/global_component_coverage.tex:cor:extra-finite-component-period-one-trace-gate"
     ],
-    "checked": "局所化初等操作のイデアル等号、Plucker分離とモニックグラフの接続、全57操作、全20補助生成元所属、四標的因子積、全14除法と共役をQ多項式対で検証。U*H所属を元のAS開条件へ戻し、両閉層・Delta=0・第一第三全域と合わせて全indexed接76と唯一Walsh成分を自己点検。基底完全性を所属証明の仮定にしない。",
-    "limits": "単独自己点検。全target被覆・完全分類・独立監査・新規性は未完。"
+    "checked": "四周期スキーム評価、切れ目の関係、核と接次元、ノルム切断の不変性、左巡回と逆移動の向き、半単純指標分解、両対称商の一指標、非被約と固定長の区別、BとWの成分一意性、二表示系への適用を単独自己点検。",
+    "limits": "新規性・独立監査・形式証明・全target被覆・完全分類は未完。Nakayama一般接合への適用、全有限ASでのK消滅、表示域全点の有限性・被約性を主張しない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "No new external source. Previously certified global FDC relation pencil, all-domain AS conditions, rank-drop gate and bounded-Bezout criterion.",
-      "Leading coefficient normalization by allowed base units; exact constant pivot staircase, keeping rank contributions distinct."
+      "Internal finite four-shift, four-slot rank19/20 and exact cyclic tangent formula.",
+      "Already proved full FDC/FSC/TN1/EN2/EN3 character dimensions and unique smooth Walsh component; finite bisymmetric AS points lie on the distinct component B."
     ],
-    "retained_not_reexecuted": "全2785既存結果を保持し、既存有理三ブロック補題のノルム単元版を明示。FDC第一・第三の全点証明とDelta0・有理98 pivotは既存認証を保持し、一括再実行しない。",
+    "retained_not_reexecuted": "全2785既存結果とFDC全域証明書・公開再現資産を保持。新しい4結果は構造証明であり、巨大な全計算や私有係数の再取得は行わない。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -66,164 +68,56 @@
   },
   "current_checks": [
     {
-      "command": "prepare_external_localized_ideal.py and checks",
-      "result": "PASS",
-      "scope": "57 exact elementary operations;12 generators; full public/private output equality; nonunit zeros retained."
-    },
-    {
-      "command": "verify_external_complex_ideal_chain.py and checks",
-      "result": "CERTIFIED_TARGET_MEMBERSHIP",
-      "scope": "12 generators,20 exact basis memberships,4 target factors,14 exact divisions,U^1 H^1 membership and conjugates. Direct/chain agreement on six small ideals including proper ideals and necessary powers."
-    },
-    {
-      "command": "prepare_external_plucker_ideals.py and column_ideal_input certificate",
-      "result": "PASS_FACTORIZATION_AND_COLUMNS",
-      "scope": "20 row and11 column factors; all unit multipliers, exact divisions and regular denominators;7 normalized column generators,U^1 lift and conjugate, independent FLINT replay."
-    },
-    {
-      "command": "prepare_external_monic_graph.py",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "10 linear coefficients, exact monic combination,20 divisions and3 graph-open identities; final target membership is certified by the separate chain."
-    },
-    {
-      "command": "prepare_external_plucker_ideals_checks.py, prepare_external_monic_graph_checks.py, verify_external_complex_ideal_checks.py",
-      "result": "PASS",
-      "scope": "Nonunit reference pivot without excluded points; column-pole rejection; graph-open target versus proper base ideal; empty graph; unresolved leading ideal; complex target powers and exported exact witnesses."
-    },
-    {
-      "command": "Second exact Q(i) point for65 selections and restricted rows134",
-      "result": "PASS",
-      "scope": "All65 i-character minors zero, full character ranks3,3, restricted rows134 ranks2,2; exact nonzero012 minor."
-    },
-    {
-      "command": "verify_external_complex_point.py on the explicit Q(i) counterpoint",
-      "result": "PASS",
-      "scope": "All original units and denominators nonzero; same parameter point yields character ranks3,3; all57 i-character selected minors zero, added012 minor nonzero."
-    },
-    {
-      "command": "verify_external_complex_point_checks.py and verify_external_complex_minors_checks.py",
-      "result": "PASS",
-      "scope": "Nonreal parameter example with unequal character ranks; determinants, invalid points and floats;32 independent polynomial determinants and explicit NOT_REQUESTED norm-factor state."
-    },
-    {
-      "command": "All57 exact public Bareiss minors versus direct rational complex-pair formulas",
-      "result": "PASS",
-      "scope": "Full cross-normalized determinant equality, including denominators and contents; finite97 used only to choose indices."
-    },
-    {
-      "command": "verify_external_complex_minors.py on8 additional low-cost selections",
-      "result": "PASS_DETERMINANTS_ONLY",
-      "scope": "Fixed row triple134 and8 listed column triples, exact contents and denominators retained; norm factorization NOT_REQUESTED. The combined65-generator cover remains unproved."
-    },
-    {
-      "command": "verify_external_complex_ideal.py on all31 selected positive-branch minors",
-      "result": "PASS",
-      "scope": "Allowed denominators and common-factor identities,23 normalized generators,U^1 lift, independent rational-pair multiplication and conjugate identity."
-    },
-    {
-      "command": "verify_external_complex_ideal_checks.py",
-      "result": "PASS",
-      "scope": "Single proper complex ideal versus mixed norm roots, allowed cancellations, higher unit-product powers, invalid denominators and floats."
-    },
-    {
-      "command": "python computations/verify_external_complex_rank_checks.py",
-      "result": "PASS",
-      "scope": "det1/detxi real pencils, imaginary det-1, allowed and forbidden p+i norm, polynomial-ring imaginary ranks60/60, zero-denominator rejection. Full row-combination replay, specified entry and rejection of a nonunit replacement coefficient. Exact remaining matrices with pivot limits0/1 in general and affine modes; reaching a limit makes no maximality claim."
-    },
-    {
-      "command": "verify_external_complex_rank.py on original global FDC xi relations withDelta inverted",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "46 complex whole pivots, rational offset92,14x48 residual requiring complex rank11. Leading-pivot stages14 and3 are recorded separately. All672 complex entries have xi numerator degree at most1 and denominator degree0."
-    },
-    {
-      "command": "Full first unit-row replay and paired staircase on14x48",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "-i*g/(eta*ell)*H0[2,19]+i*g^2/(eta*ell^2)*H0[8,19]=1. Whole48-column replacement checked. Three additional whole pivots,11x45,required8; all495 entries xi numerator degree1 and denominator degree0. Total paired offset49/real98 is composed, never silently imported."
-    },
-    {
-      "command": "Second and third full unit-row replacements, followed by public exact paired elimination",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "1+2 additional whole pivots; intermediate10x44 degree2 and intermediate8x42 degree3; all denominators base units. Total52 complex/104 rational. This intermediate remaining complex rank5 was not certified at that stage; the following column identity reduces it to4."
-    },
-    {
-      "command": "prepare_external_fdc_two_branch_pivot.py and completed full paired verifier with max_whole_pivots=1",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "Exact F,G, both branch values, division without a new F pole, all7-entry dependent-row replay. One completed pivot[41,2],41x6 output, final6x41 requiring rank3; all246 entries have xi degree at most3 and denominator degree0. The public prepared weights and matrix exactly match the completed verifier input."
-    },
-    {
-      "command": "Real/imaginary rational pullbacks to both T=+/-1 graphs and paired exact reductions",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "Each graph:574 rational entries and full allowed-open inverse image checked. Starting at53, plus adds2 pivots and gives5x38 rank2 residual; minus adds2 and gives5x39 rank2 residual. The f-open adds1 and gives6x40 rank3 residual. The separate global54-pivot count is not added."
-    },
-    {
-      "command": "Selected36 complex2-minors and factor cover on the entire T=-1 branch",
-      "result": "CERTIFIED_COVER",
-      "scope": "8 exact nonunit norm factors; sole minimal transversal[0,1,2,3,4,6,7]. Its ideal contains the allowed-unit product with power1, checked by explicit polynomial lift. Central rank114 and indexed smoothness follow at every geometric AS point of this branch. The T=+1 cover is still pending."
-    },
-    {
-      "command": "Exact new two-column identity, full8-entry replay and completed paired elimination",
-      "result": "PASS_REDUCTION_ONLY",
-      "scope": "The pivot equals64ell. One additional complex pivot, transposed41x7, final7x41 requiring rank4, all287 entries xi degree at most3 and denominator degree0. Total53/106."
-    },
-    {
-      "command": "python computations/verify_external_complex_minors_checks.py; comparison with earlier selected determinants",
-      "result": "PASS",
-      "scope": "32 independent Sympy/Bareiss determinant comparisons; retained nonunit row/column content, exact norm factorization, forbidden denominators and mixed conjugate charts. Four external selected5-minors agree exactly between full-content and factored-content implementations."
-    },
-    {
-      "command": "Exact scalar replay for the three new pivots",
-      "result": "PASS",
-      "scope": "2g,2g,i*(4p-1)*ell/(8*g^2); all base norm-units. The earlier49-pivot input is affine, so all final5-minors have degree at most8."
-    },
-    {
-      "command": "Same verifier in supplied-matrix general mode on completed14x48 residual",
-      "result": "PASS_NO_ADDITIONAL_PIVOT",
-      "scope": "Completed with zero additional unit pivots. This is not a nonunit-ideal, singularity or nonempty rank-drop certificate."
-    },
-    {
-      "command": "Earlier giant rational residual and direct unstructured complex elimination",
-      "result": "STOPPED_UNCERTIFIED",
-      "scope": "No completed mathematical certificate; no intermediate counts adopted. Certified source matrices and public paired route retained."
+      "command": "Direct proof review of evaluation, cyclic representation and component incidence",
+      "result": "PASS_WITHIN_STATED_SCOPE",
+      "scope": "四周期スキーム評価、切れ目の関係、核と接次元、ノルム切断の不変性、左巡回と逆移動の向き、半単純指標分解、両対称商の一指標、非被約と固定長の区別、BとWの成分一意性、二表示系への適用を単独自己点検。"
     },
     {
       "command": "python3 scripts/check_project.py; python3 scripts/check_research_structure.py; git diff --check",
       "result": "PASS",
-      "scope": "Current paths, labels and all2785 result IDs."
+      "scope": "Paths, labels, all2789 results, bounded navigation and current task/state alignment."
     },
     {
-      "command": "Scoped LuaLaTeX of rational-block lemma and current plan",
+      "command": "Scoped LuaLaTeX and plan; visual inspection",
       "result": "PASS",
-      "scope": "Changed lemma and retained immediate context."
+      "scope": "5+5 pages, zero overfull/underfull boxes; excluded references remain scoped-only."
     }
   ],
   "tex": {
     "engine": "LuaLaTeX via existing activation and latexmk settings",
     "status": "PASS_SCOPED",
-    "scope_pages": 20,
+    "scope_pages": 5,
     "plan_pages": 5,
     "overfull_boxes": 0,
     "underfull_boxes": 0,
-    "visual_review": "Full FDC corollary and proof on scope pages18-19 and current plan page1 visually reviewed. Zero overfull/underfull boxes. The five external references are intentionally outside this scoped build; project label validation passes.",
+    "visual_review": "Scoped pages3-5 (equivariant proof, component gate, orbit table and application proof) and current plan page1 visually reviewed. No overfull or underfull boxes.",
     "external_references_unresolved_in_scope": [
-      "cor:finite-component-dimension-bound",
-      "thm:cy-cross-source-unique-components",
-      "thm:cy-cross-sources-in-walsh",
-      "cor:scalar-aut-unique-graded-fiber"
+      "cor:fdc-all-indexed-smooth",
+      "cor:finite-as-minimal-component-unique",
+      "cor:finite-no-four-on-line",
+      "lem:finite-flat-conormals",
+      "thm:en-all-parameter-smooth-walsh",
+      "thm:finite-cubic-separators",
+      "thm:finite-opposite-product-gap",
+      "thm:finite-plane-section-seven",
+      "thm:finite-square-chart",
+      "thm:fsc-all-parameter-smooth-walsh",
+      "thm:tn-all-parameter-smooth-walsh"
     ],
-    "limitations": "Only omitted unchanged dependencies unresolved in scope. Repository labels and citations pass check_project. Whole manuscript and independent full audit not rerun."
+    "limitations": "The listed references are deliberately outside this scoped build. Whole-project label validation passes; full manuscript not rebuilt."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2785,
-    "current_description": "全2785結果と外部認識ノートv4・モジュールv5を保持。FDC全域認証と小さな所属証明へ再現先を更新。"
+    "result_count": 2789,
+    "current_description": "全2785既存結果と証明・再現資産を保持し、新しい構造命題・系4件を追加。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous targetd11d54e9ae92 and hubdb73de7a70ac v1.286 synchronized with full readback equality; current synchronization follows target save.",
+    "shared_hub": "Previous targetafb459a7bbeea7772e149c56f7f8b753d1749645 and shared hub87a2257fa15a4ea64e1a50a4be28928cf0506f39(v1.287) synchronized with full readback equality; current synchronization follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }
