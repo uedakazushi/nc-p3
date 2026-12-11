@@ -1,6 +1,6 @@
 # 全次数AS認識と証明書
 
-2026-12-12 / v12。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
+2026-12-12 / v13。閲覧案内。既存認証への外部一般定理の適用は下記ノートに区別する。
 
 ## 扱う問い
 
@@ -8,6 +8,9 @@
 
 | 入口となる結果 | 正本 |
 |---|---|
+| 四直線cycleへの全通常graded持上げ | [as-decidability認識ノート](../notes/as-decidability-recognition.md)の固定v0.35。S□=k[x₁,x₂,x₃,x₄]/(x₁x₂,x₃x₄)への全六関係候補は、双対の四次14641と全最高対合でAS iffを認識する。中心rank2層も正則正規二切断が強制される。全indexedへの一般化ではない |
+| 任意可換(2,2)CIの中心交叉層 | 同ノート、`cfr-ci-central-intersection-recognition`。双対の切断平面Fが標準二次中心と交わるなら、四次Frobeniusから第二切断のnormal/regular性を回復する。Clifford形式の全正階数に適用でき、中心rank2の一般pencilは未被覆 |
+| 相対Noether性からのKoszul開性 | 同ノート、`thm:sno-koszul-open`。相対双対が基底上strongly right Noetherianなら有限flat層別化から開性・一様cutoffを得る。曲線基底では通常の相対right Noether性で足りる。fiber・stalk・実際の開近傍を区別し、全対象への仮定の追加はしない |
 | 切断代数とSerre反復の基準 | [cut_serre_criterion.tex](../../sections/cut_serre_criterion.tex)、`thm:cut-serre` |
 | 全矢の二錐を使う認証 | [complete_arrow_return_test.tex](../../sections/complete_arrow_return_test.tex)、`thm:two-full-arrow-cones-all-windows` |
 | 入力のhead前処理 | [head_linear_resolutions.tex](../../sections/head_linear_resolutions.tex) |

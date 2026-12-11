@@ -1,6 +1,6 @@
-# 外部入力：四重直線の全分類・全定常ribbonの四次認識と逐次正規切断
+# 外部入力：低次数からの正規構造回復と相対Noether性による認識
 
-2026-12-12 / v11
+2026-12-12 / v12
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -22,11 +22,28 @@ nc-p3の最新内部定理は、四重直線の幅3認識と非可換非対称�
 
 二重二次曲線については、任意束列の双対PBW表示と普遍双対上の正規零化子法の障害を保持する。外部v0.34は、**任意の一定差分dの商S_dへの全通常graded六関係持上げ**を四次までで認識する。E=A!の次元列14641と次数4への全積対合の完全性がAS4性の必要十分条件であり、E₅=0・有限次元性・Koszul性・切断の正規性は入力しない。全差分と全切断平面を動かすA¹×Gr(2,8)上のAS locusは有効局所閉である。非零dの中心像階数2をNakayama作用ν=(A,det A)の全六標準形で排除する。s−κh切断の残る二次元条件は純P₂型と混合型に帰着し、混合f=YW+(d/2)(2XZ+h)はκ≠d²/4で正例となる。d=1の双対Aは次数一中心零なので、斉次化U(sl₂)へのgraded同型には帰着しない。任意indexed・非定常持上げ、全同型分類、既知AS4成分への所属は別の問題であり、内部のribbon鉛筆構成とは双対化の向きが異なる。
 
+## 四直線cycle・一般Clifford中心切断と相対開性
+
+この節の固定出典は [as-decidability v0.35][as35]（`2eb174b56f8ca7f215183735797fbdc8e178419d`）。通常gradedのAS4可構成性はas4の有限atlasから既に証明されている。本入力は、その全分類への依存を減らす構造認識と、全indexed側へ拡張する際の有限性条件を提供する。全indexed可構成性・全成分被覆・数値cutoffを解決したという意味ではない。
+
+| 固定出典のpath・label | 正確な入力と結論 | 本研究で減る証明義務と残余 |
+|---|---|---|
+| `papers/sections/clifford-flag-recognition.tex`、`cfr-all-lifts-recognition`、`cfr-locally-closed-as-locus` | S□=k[x₁,x₂,x₃,x₄]/(x₁x₂,x₃x₄)へ全射する、四生成元六二次関係の全通常graded候補Aを扱う。E=A!の次数0〜4が14641で全最高対合が完全 iff 標準AS4。AS locusはGr(2,8)の有効局所閉集合 | 指定した可換四直線cycleへの持上げで、正規性・正則性・E₅=0・全次数Koszul性の追加認証を省ける。通常gradedまたは選択済みの周期1模型への適用であり、任意indexedの束列や全同型分類には広げない |
+| 同節 `cfr-ci-central-intersection-recognition` と `papers/sections/ribbon-central-cut.tex`、`rcc-clifford-central-line` | 任意の可換正則二次列(q₀,q₁)の商SについてD=S!、F⊂D₂ dim2。四次14641Frobeniusに加え、Fが標準二次中心〈h,s〉と非零に交わればE=D/(F)はKoszulでE!はAS4。Clifford二次形式のrankは1〜4を許す | 指定中心方向を一つ切る層で、第二切断のnormal/regular性を仮定せず回復できる。一般pencilの中心像rank2層は未被覆。曲線の退化型別の証明を追加する必要はない |
+| `papers/sections/strong-noetherian-openness.tex`、`thm:sno-koszul-open`、`cor:sno-local-neighbourhoods` | 有限型基底上の有限局所自由な二次族Eで、相対双対A=E!が基底上strongly right NoetherianならKoszul locusは開・一様有限bar cutoffあり。全Koszul点の実際のZariski開近傍でこの性質を示せば足りる | 先に全次数flatを仮定せず有限層別化で回収する。普通のfiberのNoether性や局所環上のNoether性から開近傍を仮定しない。主担当の全候補空間への適用は追加条件付き |
+| `papers/sections/koszul-homology-openness.tex`、`kho-curve-openness`、`kho-curve-coherent-criterion` | 次元≤1の基底では通常のrelative right Noether性で十分。さらにcoherent性と各既約成分のtorsionイデアルの有限生成へ弱められる。有限頂点へ折り畳んだ周期的Z代数にも同じ証明が適用される | 成分接続用の一曲線族を係数込みでNoetherと証明すれば、Koszul開性・有限cutoffを得られる。全curve上での開性から周囲の全空間の開性を結論しない |
+
+**中心切断と正規列を区別する。** D□=k⟨a,b,c,d⟩/(a²,b²,c²,d²,ac+ca,ad+da,bc+cb,bd+db) は、中心k[h,s]上自由rank16の素なClifford模型である。h=ab+ba,s=cd+dcの像がE₂で独立なら、四次Frobenius条件はF=〈ba+qab,dc+rcd〉（q,r≠0,1）を強制する。二切断はregular normalだが、例えばq=r=2ではF∩Z(D□)₂=0となる。ribbonの「中心像がrank≤1」という制限を他のClifford pencilへ外挿せず、normal flagを回復する認識を使う。量子外積代数そのものを新しいAS族として扱わない。
+
+**相対有限性の残余を一点の問題と取り違えない。** `kho-koszul-stalk-flat` によりKoszul点では相対双対の全次数がその局所環上自由である。`lem:sno-stalk-noetherian` はfiberのNoether性から相対stalkのNoether性も回収する。ただし全次数に共通する一つのZariski開近傍の存在は別である。既存四周期族の `kho-relative-strand-obstruction` は、相対四次Koszul strandが完全でも、A₄=D³⁵⊕D/(t−t*)のTor₁から特殊fiberのH₂が生じる例を与える。全相対homology有限生成の反例や通常graded一頂点の反例としては使わない。
+
+**確認状態。** 上記の証明本文と仮定対応をas-decidability側でroot・独立担当が点検した。`code/verify_clifford_flag_recognition.py` は独立語還元で三trace場合の全48式、例外値を保持するLaurent消去、rank小行列式、20重なり、最高対合、一般Cliffordノルムを検算しPASS。原稿v0.35はLuaLaTeXで384頁に組版済みで、有限計算・数学的証明・形式証明・新規性を区別する。形式証明と新規性確定は未実施。nc-p3本体への組込証明、既知成分所属、任意indexedへの拡張は本外部入力だけで完了としていない。
+
 ## 出典と確認状態
 
 ### as-decidability 側
 
-四重直線と逐次正規認識の固定出典は [as-decidability v0.31][as31]、ribbonの双対と障害は [as-decidability v0.32][as32]、全一定差分の通常graded持上げの四次認識は [as-decidability v0.34][as34] である。以下に各固定出典の相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
+四重直線と逐次正規認識の固定出典は [as-decidability v0.31][as31]、ribbonの双対と障害は [as-decidability v0.32][as32]、全一定差分の通常graded持上げの四次認識は [as-decidability v0.34][as34]、Clifford切断と相対Noether性の新入力は上記 [as-decidability v0.35][as35] である。以下に各固定出典の相対 path と定理ラベルを記す。一般定理の証明、外部文献の照合、再現コードは同 repo を正本とする。
 
 | 正本の path | ラベル | 用いる内容 |
 |---|---|---|
@@ -89,7 +106,7 @@ S. J. Sierra, *G-algebras, Twistings, and Equivalences of Graded Categories*, Al
 
 ### nc-p3 側
 
-今回の受入れ先は `404c9816941341b7c02f34f8827eed937046ee20`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。ribbonの内部 `thm:conic-ribbon-as` の本文・直接証明も読み、既知の分裂・Picard群・交互二束のKoszul認証・鉛筆構成との重複を区別した。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
+今回確認した受入れ前mainは `e54301bc2e9a5ed5049f5cb33cb2050f7b16cb9d`（数学版1932）。AGENTS・現行研究方針・実行状態と外部入力二文書を確認した。四重直線の内部三定理は、本文・直接証明を確認済みの `1681f35995d5d6b9c506080816a6731b89d7a8d4` から保持されている。内部の幅3認識、全一周期性・既知十七成分被覆、非可換非対称枝のκ_bin分類・量子成分への肯定的所属を維持する。外部v0.31の全indexed分類は追加の入力であり、内部本文・成果台帳への組込証明を完了したとはしない。ribbonの内部 `thm:conic-ribbon-as` の本文・直接証明も読み、既知の分裂・Picard群・交互二束のKoszul認証・鉛筆構成との重複を区別した。分類主担当のL4・W/B・曲線状有限AS研究、そのSTATE・課題・計算には介入しない。
 
 | 正本 | 照合したラベル・役割 |
 |---|---|
@@ -691,3 +708,5 @@ v0.33の新しい二節は、h切断の正則性・全重なり、Clifford中心
 [as32]: https://github.com/uedakazushi/as-decidability/tree/19df9b1f64c76a69d38bda0ef9054c9b1369d360
 
 [as34]: https://github.com/uedakazushi/as-decidability/tree/d3d434d000817c10f2a38c238a42b8c5c8517f64
+
+[as35]: https://github.com/uedakazushi/as-decidability/tree/2eb174b56f8ca7f215183735797fbdc8e178419d
