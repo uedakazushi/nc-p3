@@ -73,3 +73,5 @@ FDCの全点で四指標余核は9/3/5/3、接次元は76、唯一の通過成�
 AS域では `thm:finite-as-edge-unique-completion` を先に使う。有限辺に単純点が一つあれば、ASの四次Hilbert値35と補完核公式から全有限Frobenius補完が一意で、同型・周期を順序付き一辺の基底群軌道へ還元できる。階数47作用素の単元小行列による34Schur式が全スキーム芽を復元する。核一線は高次AS性の十分条件ではない。
 
 `cor:finite-as-unramified-configuration` は被約有限AS・三文字全射の両配置射影で相対接空間零を証明する。全四三文字全射域は正規化の滑らかな相異なる二枝交叉に限られ、全四配置単枝の領域にはAS点がない。`cor:contact-maximal-rank-quartic-defect` は最大微分階数b+14で四次Tor欠損=b−1を与える。b≥2の正次元実現族はASではなく、主経路は補完核の階数47軌跡と既知W/B像の比較である。三文字19・単純点なし・非有限域は残る。
+
+`prop:companion-schur-tangent-gate` は核一線の有限Frobenius点の全局所環をSchur芽と43滑らかな変数に分ける。34×48微分の階数rは16以下、非両対称なら15以下で、等号では滑らかな75/76次元・唯一成分となる。被約かつ三文字全射の評価欠損は15−r。`verify_companion_schur_chart.py` がQQで核と微分を返し、既知混合四巡回のr15と非有限対照のr18を検算する。成分のW/B同定と高次AS認証は別に残る。
