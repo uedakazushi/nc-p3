@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v276
+# 依存・一次文献・証明位置 — 2026-12-12 / v277
+
+## 隣接辺の余法と短い支持の同時判定
+
+finite_veronese_short_support.tex は finite_four_square_intersection.tex の四像の局所模型と finite_veronese_conormal.tex の余法長を使用。python3 computations/verify_finite_short_support.py は python-flint 0.9.0、最適化なしで素体53のWalsh標本の四位置と全六点部分集合を検算。標数零では五点までの全射を単元小行列で持ち上げる。六点例外数の不変性、全ASでの同じ全射、全稿組版、独立監査、形式証明、新規性確定は主張しない。
 
 ## 平坦な交叉内の有限Gorenstein商と相対的な持上げ
 

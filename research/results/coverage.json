@@ -14753,6 +14753,99 @@
         "date": "2026-12-12",
         "scope": "Generic smoothness and density along each one-dimensional generic fiber component."
       }
+    },
+    {
+      "id": "SHORT-EDGE-ABSOLUTE-NORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The conormal of an oriented edge image is the intersection of the kernel of the second-coordinate differential with the relations tensored with the adjacent product under the edge trace.",
+      "proof": "sections/finite_veronese_short_support.tex:lem:short-edge-absolute-normal",
+      "dependencies": [
+        "HILBERT-EDGE-BIRATIONAL",
+        "FOUR-SQUARE-UNRAMIFIED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Graph conormal sequence, frame quotient and perfect trace."
+      }
+    },
+    {
+      "id": "SHORT-VERTICAL-WINDOW",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At all asymmetric finite AS windows the projected edge conormals have dimension s in the vertical conormal of length delta. The window has vertical tangent dimension delta-s and transformation tangent image codimension 54-e+delta-s. In particular s<=a-6-e.",
+      "proof": "sections/finite_veronese_short_support.tex:thm:short-vertical-window",
+      "dependencies": [
+        "SHORT-EDGE-ABSOLUTE-NORMAL",
+        "FOUR-SQUARE-COMMON-MODEL",
+        "FINITE-OPPOSITE-THIRTEEN-RIGIDITY",
+        "ALL-ASYMMETRIC-VERONESE-INCIDENCE",
+        "VERONESE-VERTICAL-CONORMAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Artin comparison, full triple and vertical restrictions."
+      }
+    },
+    {
+      "id": "SHORT-VERTICAL-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The generic fiber dimension is at most delta-s. With a=6+e and surjectivity at each point X is open and closed in Y.",
+      "proof": "sections/finite_veronese_short_support.tex:cor:short-vertical-component",
+      "dependencies": [
+        "SHORT-VERTICAL-WINDOW",
+        "VERONESE-SIMULTANEOUS-IMAGE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Tangent bound and Nakayama twice."
+      }
+    },
+    {
+      "id": "SHORT-SUPPORT-IMAGE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Surjectivity of the sum of the two conormals on every subscheme of length at most h implies s>=min(h,delta). Positive generic fiber dimension b forces simultaneous failure on a common subscheme of length at most delta-b+1.",
+      "proof": "sections/finite_veronese_short_support.tex:thm:short-support-image",
+      "dependencies": [
+        "SHORT-VERTICAL-COMPONENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Kill a submodule of prescribed length, take the annihilator of the image and use perfect duality."
+      }
+    },
+    {
+      "id": "SHORT-SUPPORT-NINETEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If delta=1 and b>0 both restrictions have rank at most two at the unique contact. For reduced points and a curve consisting of lines the common failure can be confined to at most 3d-b+1 points.",
+      "proof": "sections/finite_veronese_short_support.tex:cor:short-support-nineteen",
+      "dependencies": [
+        "SHORT-SUPPORT-IMAGE",
+        "RELATIVE-POINT-COLENGTH-ONE",
+        "RELATIVE-POINT-CUBIC-IMAGE",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Length nineteen fixed, and label the points on the reduced generic fiber."
+      }
+    },
+    {
+      "id": "SHORT-SUPPORT-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For each of four centers the general Walsh component point has surjective restrictions through length five. Over F53 exactly sixteen of the 38760 six-sets per center have rank seventeen instead of eighteen.",
+      "proof": "sections/finite_veronese_short_support.tex:ex:short-support-walsh",
+      "dependencies": [
+        "WALSH-FOUR-SQUARE-NORMALS",
+        "FINITE-THREE-EXTERIOR-KERNELS",
+        "SHORT-EDGE-ABSOLUTE-NORMAL",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All six-sets and all five-subsets of the exceptions over F53, lifting only the full-rank lower bounds."
+      },
+      "verification": [
+        "computations/verify_finite_short_support.py"
+      ]
     }
   ]
 }
