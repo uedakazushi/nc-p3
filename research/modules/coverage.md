@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1948。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1949。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆を保持。一般の点対応が非有限で最小周期1と交わらない成分があれば全AS点で孤立点なし、幾何学的一般点は純六次種数3の局所平面曲線に限る。純次数5と7の各AS窓を最小周期1と交わる成分に接続。全成分被覆・全周期1接続・全点分類は未完。
+既知十七成分・固定as4全38終端像被覆を保持。一般非有限で最小周期1と交わらない成分があれば全AS点で孤立点なし。一般点は純六次種数3で、横断的に一点で交わる交換二次曲線二本と、各々に長さ2で会う平面二次曲線（滑らかまたは交換二直線）の和に限る。四次の二節点交換・三角形の補証を含む。全成分被覆・全周期1接続・全点分類は未完。
+
+純六次の交換直線と最終配置は sections/quintic_septic_connection.tex 末尾。四次の固定長3・4で両節点の交換と三角形の補証は sections/isolated_one_curve_reduction.tex の lem:quartic-node-permutation、再現は python3 computations/verify_singular_quartic_inversion.py（SymPy 1.14、最適化なし）。
 
 五・七次と六次への縮約は sections/quintic_septic_connection.tex。再現は python3 computations/verify_quintic_cubic_conic.py と python3 computations/verify_quintic_septic_connection.py（SymPy 1.14、最適化なし）。前者は三点巡回も含む。後者は整五次が部分曲線の場合の全係数と周期1例。六次では同節の lem:orbit-residual-genus と sections/line_component_as_test.tex 冒頭を併用する。
 

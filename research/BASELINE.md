@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v248
+# 依存・一次文献・証明位置 — 2026-12-12 / v249
+
+## 節点置換の補証と純六次の残余
+
+四次の固定長3・4では二成分保存で二節点交換、二直線交換で三角形の場合が従来の列挙に不足していた。isolated_one_curve_reduction.tex の lem:quartic-node-permutation に両方を補い、QUARTIC-EMBEDDED-THREE と LOW-DEGREE-PERIOD-CONNECTION で明示的に適用。後続結論は不変。verify_singular_quartic_inversion.py 末尾で三角形の倍率自由の場合を有理関数体で、例外値と二節点交換を有理数体で網羅。quintic_septic_connection.tex では line_component_as_test.tex 冒頭の階数2、rational_quartic_exclusion.tex の三割線鉛筆が相補な場合の核束とHankel行列式を利用。四次部分への固定長4の計算は交叉の基因子を除いて二階差自明を証明してから適用。既存の全計算と全組版、独立監査・形式証明・新規性確定は未実施。
 
 ## 五次と七次の周期1接続
 

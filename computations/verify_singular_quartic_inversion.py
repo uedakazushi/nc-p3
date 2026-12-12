@@ -21,7 +21,8 @@ assert __debug__
 
 # 0 nodal, 1 cusp, 2 triple, 3 interchanged tangent conics, 4 digon, 5 ribbon,
 # 6 preserved tangent conics. At 5 compare constant and nilpotent coefficients.
-def invsystem(m, L):
+# 7 triangle, 8 two preserved conics with exchanged nodes
+def invsystem(m, L, full=False):
     x = symbols("x")
 
     def v(j):
@@ -34,7 +35,9 @@ def invsystem(m, L):
             return [[1, x, 0, 0], [1, 0, x, 0], [1, x, x, x * x]]
         if m in [3, 6]:
             return [[1, x, x * x, x * x], [1, x, x * x, -x * x]]
-        if m == 4:
+        if m == 7:
+            return [[1, x, q * x * x, 0], [1, 0, 0, x], [0, 0, 1, x]]
+        if m in (4, 8):
             return [[1, x, q * x * x, 0], [x * x, 0, 1, x]]
         if m == 5:
             return [[1, x, x * x, 0], [0, 0, 0, 1]]
@@ -68,6 +71,14 @@ def invsystem(m, L):
                         w = [sympify(f).subs(x, -x) for f in v(0)[i]]
                     if m == 3:
                         w = v(0)[1 - i]
+                    if m == 7:
+                        w = [
+                            [x * x, x, L[0], 0],
+                            [0, 0, 1, x],
+                            [1, 0, 0, L[0] ** 2 * x],
+                        ][i]
+                    if m == 8:
+                        w = [[x * x, x, L[0], 0], [1, 0, x * x, x]][i]
                     if m == 4 and i == 0:
                         w = [1, 0, x * x, x]
                     if m == 4 and i == 1:
@@ -76,6 +87,16 @@ def invsystem(m, L):
             rows.extend([[f.coeff(x, l) for f in h] for l in range(9)])
         return Matrix(rows)
 
+    if full:
+        return Matrix.vstack(
+            *(
+                kronecker_product(edge(j), eye(16))[
+                    :,
+                    [(i % 4 ** (4 - j)) * 4**j + i // 4 ** (4 - j) for i in range(256)],
+                ]
+                for j in range(4)
+            )
+        )
     M = [Matrix.hstack(*edge(j).nullspace()) for j in range(4)]
     assert all(a.cols == 8 for a in M)
     T = kronecker_product(M[0], M[2])
@@ -253,3 +274,82 @@ for m in [2, 5, 6]:
         assert a**4 * b**2 * d in set(map(factor, cofactors(A)))
         period((T * P).subs(d, 0))
 print("other involutions PASS")
+
+
+# Triangle with unrestricted multiplier. Compute the selected minor in QQ(l)
+# by row elimination, choosing a sparse pivot row, ignoring the overall sign.
+def sparse_det(Z):
+    rows = [{i: z for i, z in enumerate(row) if z} for row in Z.tolist()]
+    det = 1
+    while rows:
+        h = min(rows, key=len)
+        rows.remove(h)
+        k = next(iter(h))
+        det = cancel(det * h[k])
+        for row in rows:
+            if k in row:
+                f = cancel(row[k] / h[k])
+                for i, z in h.items():
+                    y = cancel(row.get(i, 0) - f * z)
+                    if y:
+                        row[i] = y
+                    else:
+                        row.pop(i, None)
+    return det
+
+
+l = symbols("l")
+for D, K in [(1, 1), (-1, 1), (-1, -1)]:
+    H = invsystem(7, [l, l * D, l * K, l * D * K], full=True)
+    Y = H.subs(l, 2)
+    u, v = Y.T.rref()[1], Y.rref()[1]
+    assert len(u) == 253
+    assert cancel(sparse_det(H.extract(u, v)) / (l**97 * (l * l - 1))) in [1, -1]
+    N = H.extract(u, range(256)).to_DM().to_field().nullspace().to_Matrix()
+    assert N.shape == (3, 256)
+    assert rank(cuts(N.T * Matrix([a, b, c]))[0][12:, :]) == 1
+print("PASS: all non-involutive triangle multipliers")
+
+# Involutions of both polygons.
+for m, l, D, K in product([7, 8], [1, -1], [1, -1], [1, -1]):
+    if D == 1 and K == -1:
+        continue
+    T, W, F, G = invsystem(m, [l, l * D, l * K, l * D * K])
+    C = T * P
+    A = Matrix(8, 8, W * P)
+    X, Y, Z = cuts(C)
+    h = c**2 - d**2 if m == 8 else d**2
+    z = b if m == 8 else c
+    for sub in ([{c: d}, {c: -d}] if m == 8 else [{d: 0}]):
+        assert rank(X[:4, :].subs(sub)) <= 2
+    if D == -1:
+        assert cancel(A.det(method="domain-ge") / (4 * h**4)) in [-1, 1]
+        continue
+    J = cofactors(A)
+    for u in ([c, d] if m == 8 else [d]):
+        assert any(cancel(x / ((a + z) * u**2 * h**2)) in [1, -1] for x in J if x)
+    if l == 1:
+        period(C.subs(a, -z))
+        continue
+    for u in ([c, d] if m == 8 else [d]):
+        R = Y.subs(
+            {a: 2, b: 3, c: 0, d: 5} if u == d and m == 8 else {a: 2, b: 0, c: 3, d: 5}
+        )
+        I, J = R.T.rref()[1], R.rref()[1]
+        assert len(I) == 7
+        assert cancel(
+            Y.extract(I, J).det(method="domain-ge") / ((a - z) * u**2 * h**2)
+        ) in [1, -1]
+    V = X.subs({a: 0, z: 0})
+    assert (
+        rank(
+            Matrix(
+                [
+                    list(V[4 * i + j, :] + V[4 * j + i, :])
+                    for i, j in product(range(4), repeat=2)
+                ]
+            )
+        )
+        == 1
+    )
+print("PASS: both node permutations, all signs, evaluation, minors and period")
