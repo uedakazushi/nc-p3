@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v279
+# 依存・一次文献・証明位置 — 2026-12-12 / v280
+
+## 階数八の解直線の一般一意性
+
+finite_veronese_eight_form.tex は finite_veronese_point_forms.tex の線型条件、finite_marked_secant_pencil.tex の隣接支持、finite_veronese_six_form.tex の辺像下界と一般点の階数六排除を使用。定階数鉛筆の根基の張る空間を射影直線上の完全列から直接計算。追加のas4利用・数値標本なし。独立監査・形式証明・新規性確定は未実施。
 
 ## 階数六の形式の標準形と全成分の一般点からの排除
 
