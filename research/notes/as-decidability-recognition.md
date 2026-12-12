@@ -1,8 +1,23 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v28
+2026-12-12 / v29
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 四窓の初回障害を与える有限表示と周期解の反例
+
+固定出典は as-decidability v0.71 の [cb-main、cb-first](https://github.com/uedakazushi/as-decidability/blob/aec521e28ceff4102a3efa690992e0e0069d9d1e/papers/sections/compat-basis.tex)、[pm-identity、pm-detect、pm-rank、pm-square、pm-top、pm-resolution](https://github.com/uedakazushi/as-decidability/blob/aec521e28ceff4102a3efa690992e0e0069d9d1e/papers/sections/projection-module.tex)、[pme-obstruction、pme-polynomial](https://github.com/uedakazushi/as-decidability/blob/aec521e28ceff4102a3efa690992e0e0069d9d1e/papers/sections/pm-elliptic.tex)、[po-main、po-skew](https://github.com/uedakazushi/as-decidability/blob/aec521e28ceff4102a3efa690992e0e0069d9d1e/papers/sections/periodic-obstruction.tex) と [np-path、np-rank](https://github.com/uedakazushi/as-decidability/blob/aec521e28ceff4102a3efa690992e0e0069d9d1e/papers/sections/nonperiodic-projection.tex)。以下では複素数体上、四つの矢空間 $U_i$ と二次関係 $R_i$ が二次14641型のFrobenius候補を与えると仮定する。安定性と周期一への降下を仮定しない。
+
+**全候補での表示。** 各辺に16文字の空間 $G_i=U_i\otimes U_i^*$、連続する二辺に $R_i\otimes R_i^\perp$ の60関係を置いた四周期代数を作る。始点 $p$ ごとに $s=p+2$ において $U_p\otimes U_{p+1}\otimes R_p^*$ と指定元 $v$ を用意し、$r\otimes\rho=\rho(r)v$ を課す。幅零は $16\cdot6+1-6^2=61$ 次元。幅一で次を課す。
+
+- 恒等写像での評価を $\epsilon_s$ とし、$v\ker\epsilon_s=0$ の15式。
+- $W=(R_p\otimes U_s)\cap(U_p\otimes R_{p+1})$ は四次元である。$(U_p\otimes R_{p+1})\otimes\operatorname{Ann}_{(R_p\otimes U_s)^*}(W)$ から $24(24-4)=480$ 式。これらの式の独立性は不要である。
+
+各 $\theta_i$ を恒等行列の四分の一とする。四始点のいずれかで $v\theta_s\cdots\theta_{s+j-1}$ が初めて消えるとき、最小の $j$ に二を足した値が初回の対角外bar障害の内部次数となる。従って四つの指定元のどれも一周期の積のどの冪でも消えないことが標準AS性の必要十分条件である。正則点での恒等写像の点加群の線型分解の重複度は順に $1,15,45,35$ となる。有限表示だけでは停止性を保証しない。
+
+**正証明書の適用限界。** 周期を折り畳み、指定元を残して一周後に同じ元になる総次元 $m$ 以下の商の存在を各始点で調べられる。必要条件は $m\ge8$、検査に必要な射影の幅は $2m+2$ 以下である。全始点で成功すれば標準ASである。しかし $S(1,2,3)[z]$（$z$ は中心的一次変数）は通常gradedから来る標準AS四窓であり、全ての $m$ でこの検査に失敗する。最高次の巡回符号が $-1$ なので、四周期表示でも関係は各位置で同じである。また三文字条件の周期的な解も、補助次元と周期をいくら増やしても存在しない。この例から安定部分に限定した被覆の否定や、周期一と交わらない成分の存在は従わない。
+
+**次に使える認証。** 周期を課さず、各位置に $m$ 次元の空間を置き、全始点で後続の作用を共有する np-rank の条件は固定 $m$ で有効可構成となる。四窓では各位置で二つの線型写像（$4m$ 次から $4m$ 次、16次から $6m$ 次）を用い、連続する三位置での包含を課す。指定した初期値を延長する問題を解く必要はない。全窓での必要性は未証明である。ここでの確認は固定出典の証明と四窓の次元・仮定の照合であり、分類本体の入射計算や全成分判定を更新していない。
 
 ## 三文字の条件と一辺の行列による全次数認証
 
