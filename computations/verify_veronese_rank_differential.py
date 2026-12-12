@@ -42,15 +42,35 @@ def check(u, w):
     ev = nmod_mat([[a[i]*a[j]*a[k]*a[l] for i, j, k, l in quartics] for a in u], P)
     assert ev.rank() == 20 and (ev*restriction).rank() == 0
     equations = []
+    incidence = []
     for p in X:
         grad = nmod_mat([[sum(shared[t, j]*((a == i)*y[p, b]+(b == i)*y[p, a])
                               for t, (a, b) in enumerate(pairs))
                           for i in ten] for j in range(5)], P)
         assert grad.rank() == 3
+        # At a reduced point, alpha in the conormal is the usual
+        # derivative of the restricted quartics in the four cone variables.
+        all_grad = nmod_mat([[sum(q[t, j]*((a == i)*y[p, b]+(b == i)*y[p, a])
+                                  for t, (a, b) in enumerate(pairs))
+                              for i in ten] for j in range(20)], P)
+        dsquare = nmod_mat([[(i == a)*u[p][b]+(i == b)*u[p][a]
+                             for a, b in S] for i in K], P)
+        alpha = dsquare*m*all_grad.transpose()
+        assert alpha.rank() == 3
+        rel = kernel(alpha)
+        assert rel.ncols() == 17
+        normal = rel.transpose()*all_grad
+        assert normal.rank() == 3
+        incidence.extend([[x[p, i]*row[j] for i, j in product(ten, repeat=2)]
+                          for row in normal.tolist()])
         equations.extend([[x[p, i]*row[j] for i, j in product(ten, repeat=2)]
                           for row in grad.tolist()])
     jac = nmod_mat(equations, P)
     assert jac.nrows() == jac.ncols() == 100 and jac.rank() == 54
+    proj = nmod_mat(incidence, P)
+    assert proj.nrows() == 340 and proj.ncols() == 100 and proj.rank() == 54
+    assert nmod_mat(equations+incidence, P).rank() == 54
+    print("PASS F_53: conormal ranks 3, projection and stacked ranks 54")
     print("PASS F_53: restriction 15, shared 5, gradients 3 at every point, differential 54, degrees 9/10 ranks 200/266")
 
 

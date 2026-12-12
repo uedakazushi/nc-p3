@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v269
+# 依存・一次文献・証明位置 — 2026-12-12 / v270
+
+## 反対変換の繊維と微分
+
+finite_veronese_conormal.tex は finite_four_square_intersection.tex の絶対余法、finite_veronese_incidence.tex の入射と枠、finite_veronese_excess.tex 以降の余剰長を使用。微分の同時上界は被約像閉包の一般点で使用。verify_veronese_rank_differential.py の追加分は素体53で各点の錐座標の微分とその核を使いPの340行を検算。標数零では既存の四次下界と新しい上界を併用。固定as4に依存しない。全計算再実行・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 制限階数十二の九次階数表
 

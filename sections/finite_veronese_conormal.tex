@@ -1,0 +1,169 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{反対変換の繊維の余法加群と階数条件の同時微分}
+\label{sec:finite-veronese-conormal}
+制限階数 $r$ によらず、$X\subset Y=Y_A\cap Y_C$ での
+$\mathcal J=\ker(\mathcal O_Y\to\mathcal O_X)$ と
+\[
+                  \delta=\operatorname{length}(\mathcal J/\mathcal J^2)
+\]
+を用いる。この数は変換を固定したときに残る無限小変形の次元である。
+以下の像はすべて変換の全体倍率を含める。
+
+\begin{theorem}[反対変換への射影の微分]
+\label{thm:veronese-vertical-conormal}
+両反対非同定の四辺有限AS窓で、反対変換入射 $\mathcal I$ の
+変換への射影の接写像の核は次元 $\delta$ である。
+$a=\dim(\mathcal N_U\cap\mathcal N_W)$ を指定対での絶対余法空間の交叉次元とする。
+$X$ 上で超平面束を自明化し、$B=H^0(\mathcal O_X)$ と置く。
+次の二つの写像を用いる。
+\[
+\begin{aligned}
+ \alpha &: I_C\otimes B\to H^0(\mathcal I_X/\mathcal I_X^2),
+               && f\mapsto \rho_T(f)\bmod\mathcal I_X^2 ,\\
+ P &: T_T\GL_{10}\to\operatorname{Hom}_B(\ker\alpha,B),
+               && \dot T\mapsto \left.(d\rho_T(\dot T)\bmod\mathcal I_X)\right|_{\ker\alpha}.
+\end{aligned}
+\]
+ここで $\mathcal I_X$ は第一射影三空間でのイデアル層であり、
+二行目も $B$ 線型に延ばしてから制限する。このとき
+\[
+ \dim\operatorname{coker}\alpha=\delta,\qquad
+ \operatorname{im}(T_{(T,X)}\mathcal I\to T_T\GL_{10})=\ker P,
+ \qquad \rk P=60+\delta-a\le54+\delta-(c_4-20).
+\]
+特に $P$ の階数が $54+\delta$ なら、入射は滑らかで次元46であり、
+窓の局所変形を滑らかな因子を除いて復元する。
+\end{theorem}
+\begin{proof}
+$Y$ は制限四次式で定まるので $\operatorname{coker}\alpha$ は
+$\mathcal I_X/(\mathcal I_Y+\mathcal I_X^2)=\mathcal J/\mathcal J^2$ の切断である。
+$X$ の埋込み一次変形は $\mathcal I_X/\mathcal I_X^2$ から
+$\mathcal O_X$ への準同型で与えられる。
+実際、各方程式の持上げの一次係数を $X$ 上で読む。
+逆に局所正則列の基底に所定の係数を加えると平坦な持上げとなり、
+係数の剰余だけでイデアルが決まるので貼り合う。
+動く制限四次式を含むためには、その一次係数がこの準同型と $\alpha$ の合成に
+一致すればよい。$B$ は有限Gorenstein環で、完全跡により
+$\operatorname{Hom}_B(-,B)$ は基礎体上の双対と同一視できる。
+従って合成の存在条件は $\ker\alpha$ での消滅に尽き、自由度は $\delta$ である。
+この議論は $\operatorname{im}\alpha$ が直和因子でない場合も含む。
+
+定理\ref{thm:four-square-common-model}と系\ref{cor:four-square-normal-ranks}より
+二像交叉の接次元は $160-72+a$ であり、
+定理\ref{thm:all-asymmetric-veronese-incidence}の枠比較で48を引くと入射の接次元は
+$40+a$ である。従って $100-\rk P=40+a-\delta$ であり、
+$a\ge6+c_4-20$ から不等式が従う。接次元46での結論は同じ入射定理による。
+\end{proof}
+
+\begin{corollary}[Walsh標本での二つの微分]
+\label{cor:walsh-incidence-gradient}
+例\ref{ex:walsh-veronese-fifty-four}の両対では $\delta=0$、$\rk P=54$ で、
+四次の階数条件の微分と $P$ の核は一致する。
+\end{corollary}
+\begin{proof}
+制限階数15では $Y=X$ である。四次の階数条件の微分は
+$\ker\rho_T$ の各元について $d\rho_T$ を $X$ に制限する写像である。
+これらの元は $\ker\alpha$ に入るので $\ker P$ はこの微分の核に入る。
+例の階数54と前定理の上界で等号を得る。
+\end{proof}
+
+\begin{theorem}[固定変換の繊維上界]
+\label{thm:veronese-fiber-length}
+$Y$ が有限なら $\delta\le\operatorname{length}Y-20$ である。
+純曲線 $D$ と零次元部分からなる場合、
+$X\cap D$ が $D$ 上の有効Cartier因子であれば
+\[
+ \delta\le n+j,\qquad
+ n=\operatorname{length}(X\cap D),\qquad
+ j=\operatorname{length}(\mathcal I_{X\cup D}/\mathcal I_Y).
+\]
+$j=0$ なら $\delta=n$ である。
+さらに $Y$ が有限で $X$ が被約なら、固定変換の下での被約な
+$X$ の選択は有限である。この最後の主張は $\delta=0$ を意味しない。
+\end{theorem}
+\begin{proof}
+有限なら $\mathcal J$ 自体の長さが上界であり、被約な閉部分は台の部分集合で決まる。
+曲線の場合は制限による完全列
+\[
+ 0\to \mathcal I_{X\cup D}/\mathcal I_Y\to\mathcal J
+                  \to\mathcal I_{X\cap D,D}\to0
+\]
+に $\mathcal O_Y$ 上で $\mathcal O_X$ をテンソルする。
+右端は可逆層を長さ $n$ に制限したものとなり、左端は長さ $j$ 以下である。
+中央が所望の余法加群である。
+\end{proof}
+
+\begin{theorem}[成分像と同時階数条件]
+\label{thm:veronese-simultaneous-image}
+射影次元 $75+l$ のAS成分が一般に四辺有限で両反対非同定とする。
+一方の対について、入射像閉包から変換像閉包への一般繊維次元を $b$ とする。
+$r$ に制限なく、一般点において
+\[
+          0\le b\le\delta,\qquad \dim\overline{\operatorname{im}T}=46+l-b .
+\]
+$\rho_T,D_{T,9},D_{T,10}$ それぞれの微分をその核から余核へ取ったものを
+$J_4,J_9,J_{10}$ とすると、同じ百方向に対して
+\[
+                 \rk(P,J_4,J_9,J_{10})\le54-l+b .
+\]
+ここで左辺は値域の直和への写像の階数である。$r\ge12$ では次の上界が使える。
+\[
+\begin{array}{c|c|c|c}
+ Y\text{ の型}&\rk D_{T,9}& b\text{ の上界}&\text{変換像次元の下界}\\ \hline
+ \text{有限}&200-i\ (0\le i\le4)&i&46+l-i\\
+ \text{三割線}&193-j\ (0\le j\le2)&3+j&43+l-j\\
+ \text{二割線}&192&2&44+l\\
+ \text{平面二次曲線}&187&6&40+l
+\end{array}
+\]
+有限で $X$ が一般に被約なら $b=0$ とできる。
+特に定理\ref{thm:short-excess-matrix-image}の198と193での下界は
+同定理の仮定でそれぞれ $44+l$ と $43+l$ に強まる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:all-asymmetric-veronese-incidence}から入射像閉包は次元 $46+l$ である。
+一般繊維の次元は入射全体の垂直接次元を超えない。
+標数零なので、既約な像閉包を被約としてその間の支配射の微分を一般点で取ると、
+階数は変換像次元である。実際、関数体の拡大が分離生成されるので
+変換像の独立な微分は入射像でも独立である。
+この微分像は $\ker P$ に入る。三行列はそれぞれ一般階数が一定の開部分で考えるので、
+変換像の一般点での接空間は各階数条件の微分の核にも入る。
+従って同時階数の上界を得る。ここでは一般階数より低い特殊点で
+その点固有の階数条件が成分上で保たれるとは仮定していない。
+
+階数15なら交叉は $X$、14と13なら定理\ref{thm:excess-fourteen-thirteen}と
+系\ref{cor:excess-ninth-strata}を使う。12なら系\ref{cor:excess-twelve-ninth}と
+定理\ref{thm:excess-conic-scheme-union}を使う。
+直線上の有限部分はCartier因子で、二次曲線でも完全交叉から同じ性質を得る。
+従って前定理を代入すれば表となる。
+\end{proof}
+
+\begin{corollary}[繊維の非被約方向に対する余法交叉]
+\label{cor:veronese-ramification-penalty}
+前定理の一般点では
+\[
+   a\ \ge\ 6+l+\delta-b+
+     \bigl(\rk(P,J_4,J_9,J_{10})-\rk P\bigr).
+\]
+特に $Y$ が有限、$X$ が一般に被約で、延長に使う $X$ が
+$Y$ の非被約な局所因子の台を $h$ 個含むなら $a\ge6+l+h$ となる。
+$a=6$ なら $l=0,\ \delta=b$ であり、三つの階数条件は
+$P$ に独立な条件を追加できない。
+\end{corollary}
+\begin{proof}
+$\rk P=60+\delta-a$ を前定理に代入する。
+被約な $X$ に含まれる各非被約因子で
+$\mathcal J/\mathcal J^2$ はその因子の剰余点の余接空間であり、
+中山の補題により次元は少なくとも1である。
+最後は有限成分の次元下界による $l\ge0$ と $b\le\delta$ を使う。
+\end{proof}
+
+\paragraph{微分の検算。}
+\path{computations/verify_veronese_rank_differential.py} は
+例\ref{ex:walsh-veronese-fifty-four}の素体53への分裂還元で、
+各点の二十本の制限四次式を四つの錐座標で微分する。
+点が被約であり動径方向は零なので、これは $\alpha$ の三次元の値域を
+四次元の中で計算することになる。その核の十七元で変換微分を組み合わせ、
+二十点で合計340行を得る。両対でこの行列と $J_4$ を加えた行列の階数は
+いずれも54である。一般点の主張は系\ref{cor:walsh-incidence-gradient}による。
+非被約点で $\alpha$ を通常の座標微分で置き換えることはしていない。
