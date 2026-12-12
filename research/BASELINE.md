@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v280
+# 依存・一次文献・証明位置 — 2026-12-12 / v281
+
+## 階数八の余法と七関係の繊維
+
+finite_veronese_eight_contacts.tex は finite_two_word_expansion.tex の片側の核、finite_veronese_eight_form.tex の余次元13、isolated_linear_completion.tex の固定印の補完を使用。支配射の一般滑らかさ、接空間での階数条件、二平面の積での完全交叉次数を使用。追加のas4結果・数値標本なし。全稿再組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 階数八の解直線の一般一意性
 
