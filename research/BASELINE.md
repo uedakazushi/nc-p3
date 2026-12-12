@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v239
+# 依存・一次文献・証明位置 — 2026-12-12 / v240
+
+## 四次多角形と孤立長4
+
+quartic_polygon_period.tex は reduced_quartic_point_curves.tex の被約四次の選択肢と二角形の貼合せ表示を使用。verify_quartic_polygon_period.py は全語・全非空台の選択とSmith分解をZZ上で検算。verify_quartic_digon.py は三項中二つの相殺を許して全640式を消去し、閉路条件と正規化後の全式、階数例外、二移動指数、QQ(h,a,b,d)の四元群分解を検算。三成分の同定は full_thin_parallel_cover、rectangle_unrestricted_components、elliptic_quartic_klein_cover の平行方向の証明に従う。AS一般化は global_component_coverage.tex:prop:as-components-generic-points を使う。
+
+非被約を含む固定イデアルには genus_one_point_marks.tex の多重次数零束の補題の証明と four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class を適用。孤立長4での帰結には pure_curve_finite_defect.tex と fixed_conic_completion.tex、点対応の曲面次数上界と二次曲面商、平面三次と不変直線を使用。孤立長の一般化には射影族の形式関数定理を用いる。固定as4の全終端像被覆から逆向きの成分数は推定しない。新規性確定・独立監査なし。
 
 ## 滑らかな楕円四次点成分
 
