@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v277
+# 依存・一次文献・証明位置 — 2026-12-12 / v278
+
+## 一点における辺の余法の制限と交代形式
+
+finite_veronese_point_forms.tex は finite_veronese_short_support.tex の余法表示、finite_three_exterior_spaces.tex の一辺の単射、finite_square_tangent_instantons.tex と finite_four_square_intersection.tex の平方根の接空間消滅を使用。二つの等方条件と低階数排除は標数零上の線型代数で直接証明。数値標本・追加のas4結果なし。全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 隣接辺の余法と短い支持の同時判定
 
