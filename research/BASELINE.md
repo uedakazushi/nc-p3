@@ -1,10 +1,12 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v243
+# 依存・一次文献・証明位置 — 2026-12-12 / v244
 
 ## 孤立長2と純四次の残余
 
 isolated_two_curve_reduction.tex では integral_septic_boundary.tex の空間接点の自動認識、elliptic_ore_recognition.tex と maximal_tangent_ore.tex の三生成移送を使用。finite_quantum_closed_limits.tex の有限性を要しない最初の退化だけを一般に適用し三辺の交叉直線で極限を決定。交換割線は line_component_as_test.tex の制限に基づき verify_cubic_swapped_secants.py でQQ上の全線型方程式を検算。四点で対合の場合はQQ(l)の核枠と小行列式を多項式として検査し、l=0,1以外の全値を扱う。二接線は接線方向の追加消滅も使用。
 
-純次数は pure_curve_finite_defect.tex、固定微分は point_graph_fixed_differentials.tex、純有理正規三次は twisted_cubic_two.tex、四角形の文字交換は quartic_polygon_period.tex を参照。四候補の実現・網羅的同型分類、独立監査、新規性確定は未実施。新たな外部入力なし。
+純次数は pure_curve_finite_defect.tex、固定微分は point_graph_fixed_differentials.tex、純有理正規三次は twisted_cubic_two.tex、四角形の文字交換は quartic_polygon_period.tex を参照。三候補の実現・網羅的同型分類、独立監査、新規性確定は未実施。新たな外部入力なし。
+
+二本の二次曲線には quartic_polygon_period.tex の二角形座標と固定イデアル、quartic_single_embedded.tex の二枝接点座標と負成分への特殊化、cut_serre_criterion.tex の二窓延長を適用。verify_fixed_node_digon.py はQQ上のLaurent式で全符号の階数・Schur補元・移送を検算し、verify_nodal_quartic_component.py を同一ディレクトリから再実行して特殊点を照合する。verify_tacnode_length_two.py はQQ(i)とQQ[u,e]で例外倍率、枠の小行列式、偏微分、二辺の移送を検算する。
 
 ## 有理正規三次と孤立長2
 
