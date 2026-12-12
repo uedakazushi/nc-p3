@@ -1,8 +1,31 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v20
+2026-12-12 / v21
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 全標準AS窓の各辺の片側安定性と中央一行列による同型判定
+
+固定出典は as-decidability v0.57 の [点対応](https://github.com/uedakazushi/as-decidability/blob/2c8e1eb04a896fb2110ce078c8bcfcfa85be55fb/papers/sections/edge-degree.tex) の **ed-strict、ed-four**、[同型判定](https://github.com/uedakazushi/as-decidability/blob/2c8e1eb04a896fb2110ce078c8bcfcfa85be55fb/papers/sections/edge-quotient.tex) の **edge-extend、edge-minors**。複素数体上で適用する。ここで使う有限次元の議論は標数零の代数閉体でも同じである。内部入力は [全標準AS窓の辺](../../sections/all_as_semistability.tex) の thm:all-as-semistable と [二窓からの延長](../../sections/cut_serre_criterion.tex) の cor:two-window-extension である。
+
+**各辺の制約。** 標準有限双対Frobenius窓で全辺に非零の純テンソル関係がなく、点対応の各射影の幾何学的ファイバーが空または一点とする。全標準AS窓はこれを満たす。各 $R_i\subset V_i\otimes V_{i+1}$ について、右側で $S\subset V_{i+1}$ の次元が順に 1,2,3 なら
+
+$$
+\dim(R_i\cap(V_i\otimes S))\le 0,\ 2,\ 3
+$$
+
+がそれぞれ成立し、左側も同様である。両端は純関係の不在と、双対文字を一つ代入したときの階数が三以上であることによる。中央には ed-strict が適用できる。実際、四次元では同系の幅 $1,2,1$ の三下界が双対の相補対合によってちょうど二つの射影の条件になる。従って各辺の片側ずつの特殊線形群についてPlücker点は安定である。両側同時の安定性、四テンソルの安定性はここから主張しない。候補の六平面が二平面との交わりで三次元以上を持つ場合、分類枝の選択に先立って標準ASから除外できる。二平面はGrassmann多様体で動かし、交叉次元は射影の小行列式で検査する。
+
+**中央一行列での検査。** 上の条件を満たす二窓 $(R_0,R_1)$ と $(R'_0,R'_1)$ に対し、$[g]\in\operatorname{PGL}_4$ を中央位置での射影同型とする。次の二つの線型系を作る。剰余写像を $\pi'_i:V'_i\otimes V'_{i+1}\to (V'_i\otimes V'_{i+1})/R'_i$ とする。
+
+$$
+ h\longmapsto\pi'_0(h\otimes g)|_{R_0},\qquad
+ k\longmapsto\pi'_1(g\otimes k)|_{R_1}.
+$$
+
+ともに $60\times16$ 行列で係数は $g$ の成分に線型。二つの階数がともに15以下であることが、$[g]$ が延長できる必要十分条件である。実際には両方15になり、核直線の行列は自動的に可逆である。従って三つの行列の同時探索を、射影15次元の可逆開部分での二組の次数16の小行列式の消滅へ帰着できる。核で両端を取り、残る位置は三文字の積の双対の枠を合わせる。二つの窓の辺像の一方だけが同じ軌道に入る場合も、中央の同一行列が両系を満たすことを検査する。単純点、有限辺、Noether性、通常表示は不要。始点を保った比較であり、移動した窓と比較すればその移動との同型の検査になる。AS性の十分条件や未被覆の辺成分の排除を得たわけではない。
+
+出典側の [有理数版](https://github.com/uedakazushi/as-decidability/blob/2c8e1eb04a896fb2110ce078c8bcfcfa85be55fb/code/edge_isomorphism.py) は指定した $g$ からの延長を求める。未知の $g$ の消去は含まない。一般定理の証明と内部二定理の適用条件をAIで照合し、有理数テストの四次元の正例と負例を再現した。内部定理の全ての長い依存や分類表全体を再監査していない。
 
 ## 全標準AS窓を含む開部分での一辺の有限復元と同型の延長
 
