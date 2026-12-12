@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v252
+# 依存・一次文献・証明位置 — 2026-12-12 / v253
+
+## 片側対称な有限AS窓の大域所属
+
+finite_symmetric_two_marks.tex は ternary_point_subalgebras.tex の中支持下界と純関係排除、finite_hilbert_double_locus.tex の支持長による縮約、finite_opposite_product_gap.tex の対称性判定を使う。異なる印の議論は有限Frobenius段階で成立。高階数の対称核は mixed_point_orbits.tex 冒頭、cone_kernel_binary_transfer.tex と smooth_kernel_binary_transfer.tex の二項分解に依存する。対称核なしは finite_quartic_grassmann_windows.tex、平方核の三次元接点は elliptic_tangent_windows.tex で位数4の場合に固定as4を用いる。非安定点全体の除外は double_middle_finite_windows.tex の固定as4依存を維持。今回の追加は理論証明。先行証明の全検算、全稿組版、形式証明、独立監査、新規性確定は未実施。
 
 ## 有限な二辺の交叉と反対位置の剛性
 
