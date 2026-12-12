@@ -1,8 +1,22 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v22
+2026-12-12 / v23
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 四辺の同時半安定性と行列環による標準AS延長の判定
+
+固定出典は as-decidability v0.62 の [相補切断](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/complementary-cuts.tex) の **cc-orbit、cc-four**、[一辺の直交射影](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/braid-neighbor.tex) の **bn-basis、bn-regular、bn-cycle**、[積と表現](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/sharp-braid.tex) の **sb-rigid**、[全窓](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/braid-window.tex) の **sb-window、sb-compute、bn-open**、[成分と退化](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/quantum-incidence.tex) の **qi-components、qi-orbit**、[二位置の判定](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/braid-compression.tex) の **br-last、br-period** と [一切断の等号](https://github.com/uedakazushi/as-decidability/blob/04d0c5941bacf8369ad62f5c85666a3ede5c9e44/papers/sections/braid-nonquadratic.tex) の **bq-last**。以下の内積を使う判定は複素数体上で行う。内積を伴う条件を複素Zariski可構成とは仮定しない。
+
+**全標準AS窓に共通する制約。** [thm:all-as-semistable](../../sections/all_as_semistability.tex) の両射影のファイバーと純テンソルの条件は cc-four の仮定を満たす。従って各六平面の Plücker ベクトルは二位置の特殊線形群の積で半安定である。任意の二次元文字空間に反対側の全文字を掛けた二次双対での積像は五次元以上であり、六平面と任意の片側二平面に制限した空間との交わりは**高々一次元**に強まる。四テンソルのアフィン軌道閉包では全隣接切断の階数六が保たれ、全辺は依然として同時半安定である。従って閉極限での階数低下の検査は省ける。閉極限の二次性やAS性はここからは出ない。一辺でも二位置同時に多安定なら窓は多安定である。
+
+**未認証の六平面から標準AS窓へ。** $R\subset U_0\otimes U_1$ に対し二つの内積を選び、直交射影 $P_R$ と $F=I-2P_R$ を作る。第一因子を消した非正規化部分トレースが恒等で、第一因子で分けた16ブロックが Hilbert–Schmidt 正規直交基底をなす場合を扱う。すると標準AS四窓への延長の必要十分条件は、sb-rigid の16次元の積が結合的で中心が一次元になることである。実際、標準ASなら四テンソルは半安定で、br-last の未指定二位置についても半安定である。逆にこの判定に通れば sb-window の反復は一回で終了する。四次元の既約表現から次辺を作り、三位置の交わりの基底を最後の位置に付ければ、全次数で正則な多安定四窓を得る。最初の二位置を固定したまま、他の標準AS延長は残らない。
+
+さらに $0\ne w\in R\otimes U_2\otimes U_3$ に未指定二位置の半安定性だけを課すと、位置 $1,2$ への切断階数は六以上である。六の場合の全軌道は bq-last の四次元表現で決まり、可約表現なら全幅の標準階数条件と二次性を同時には満たさない。従って候補の生成段階で他の全ての階数と二次性を先に調べる必要はない。直交性を満たす基底がない場合、この行列環判定から除外の結論は出ない。
+
+**周期1非交叉成分の探索。** 成功した窓の四辺を $R_0,\ldots,R_3$ とする。最小周期は $R_j$ が二位置の基底変更で $R_0$ と一致する最初の $1\le j\le4$ である。特に $R_1$ と一致する場合は、同じユニタリ対合を全位置に用いる通常表示がある。第一辺の像の閉包がこのような周期1の辺を含む標準AS成分は、周期1非交叉の候補から外せる。実際、bn-open の開部分に制限し、当該成分の標準AS点では第二辺が右側安定であることを用いる。そこでの第一辺への射は幾何学的商であり、成分の相対閉包は残る二位置の基底変更で不変なので、閉像からこの辺の唯一の延長が戻る。これは標準AS点であり、もとの成分に属する。例えば bn-cycle の三文字の符号付き交換に第四文字による三巡回を付けた辺では、この判定が使える。二位置の射影安定化群は一次元で量子型ではない。ただし、全ての周期1点がこの方法で検出できるかは分からない。
+
+以上は外部原稿と内部定理の仮定を照合した帰結である。内部の全依存を再監査したものではない。
 
 ## 三表への所属と周期1非交叉成分の一辺での検査
 
