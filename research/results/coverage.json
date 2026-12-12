@@ -12242,6 +12242,79 @@
         "date": "2026-12-12",
         "scope": "Checked surfaces, degrees below four, nonreduced genus-one quartics, generization of isolated complete intersections and component maximality."
       }
+    },
+    {
+      "id": "NODAL-QUARTIC-NEGATIVE-COVER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For an integral nodal quartic component in a one-dimensional standard AS graph with both branches preserved by four-shift, the window is in the negative component or has minimum period one.",
+      "proof": "sections/quartic_single_embedded.tex:thm:nodal-quartic-negative-cover",
+      "dependencies": [
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/cut_serre_criterion.tex:cor:two-window-extension",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "RECTANGLE-UNRESTRICTED-COMPONENTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All 81 exponents, Schur complements and exceptional shift, irreducible family and smooth negative specialization."
+      },
+      "verification": [
+        "computations/verify_nodal_quartic_component.py"
+      ]
+    },
+    {
+      "id": "QUARTIC-TACNODE-NEGATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A pure pair of smooth tangent conics exchanged by four-shift with fixed scheme of length one on the hull forces membership in the negative component.",
+      "proof": "sections/quartic_single_embedded.tex:thm:quartic-tacnode-negative",
+      "dependencies": [
+        "QUARTIC-FIXED-CONORMAL-MINORS",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "RECTANGLE-UNRESTRICTED-COMPONENTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "First derivative gluing, Laurent minor and exceptional cases, family and inverse twist with conormal rank 191."
+      },
+      "verification": [
+        "computations/verify_quartic_tacnode.py"
+      ]
+    },
+    {
+      "id": "QUARTIC-DOUBLE-PAIR-JET",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Embedded length one on a (2,2) hull forces a planar local presentation at the embedded point. Two double lines meeting there cannot be exchanged by four-shift.",
+      "proof": "sections/quartic_single_embedded.tex:lem:quartic-double-pair-jet",
+      "dependencies": [
+        "QUARTIC-FIXED-CONORMAL-MINORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Local regular sequence, opposite evaluation rank and full minors through weight four."
+      },
+      "verification": [
+        "computations/verify_quartic_tacnode.py"
+      ]
+    },
+    {
+      "id": "THREE-ISOLATED-FINITE-OR-PERIOD-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every component through a nonfinite AS point of isolated length at least three is generically finite or meets minimum period one. On components with generically nonfinite graph avoiding minimum period one every AS point has isolated length at most two.",
+      "proof": "sections/quartic_single_embedded.tex:thm:three-isolated-finite-or-period-one",
+      "dependencies": [
+        "NODAL-QUARTIC-NEGATIVE-COVER",
+        "QUARTIC-TACNODE-NEGATIVE",
+        "QUARTIC-DOUBLE-PAIR-JET",
+        "FOUR-ISOLATED-FINITE-OR-PERIOD-ONE",
+        "ELLIPTIC-QUARTIC-GLOBAL-COVER",
+        "FIXED-CONIC-NORMAL-FORM",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "PURE-CURVE-FINITE-DEFECT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the cusp differential, all supports, fixed lengths and the component argument."
+      }
     }
   ]
 }

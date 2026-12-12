@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v240
+# 依存・一次文献・証明位置 — 2026-12-12 / v241
+
+## 節点四次と二枝接点と孤立長3
+
+quartic_single_embedded.tex は point_graph_curves.tex の偏極漸化式と quartic_polygon_period.tex の余法加群判定を使用。負成分への所属には rectangle_component_point_geometry.tex の両対称軌跡と rectangle_unrestricted_components.tex の既約成分を使う。verify_nodal_quartic_component.py は指数全体・両切断と例外枝、verify_quartic_tacnode.py は二枝の127次小行列式・例外値の二切断と二重二直線の重み別小行列式を有理数係数の多項式・有理関数で検算。両特殊点の逆捻りと余法線はQQ上。尖点には point_graph_fixed_differentials.tex、固定二次曲線には fixed_conic_completion.tex の既知結果を適用。新たな外部入力なし。全次数の独立監査・新規性確定なし。
 
 ## 四次多角形と孤立長4
 
