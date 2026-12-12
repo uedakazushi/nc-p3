@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v274
+# 依存・一次文献・証明位置 — 2026-12-12 / v275
+
+## 制限階数十一での生成イデアルと十次の平坦性
+
+finite_veronese_eleven_ranks.tex は finite_veronese_multiple_lines.tex の平面差分、finite_veronese_excess.tex の交代行列、finite_veronese_net.tex の二生成元への射影、finite_veronese_incidence.tex の有限完全交叉の跡を使用。二行四列のEagon–NorthcottとBuchsbaum–Rimの複体は深さで直接検証。射影直線上の束の分解、射影空間の直線束のコホモロジーとCastelnuovo–Mumford正則性の標準的な生成定理を使用。平坦性の同値は交叉自体の局所Artin変形について。固定as4・数値標本に依存しない。全稿組版・全計算再実行・独立監査・形式証明・新規性確定は未実施。
 
 ## 一般平面での余剰と制限階数十一の総次数
 
