@@ -1,8 +1,27 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v23
+2026-12-12 / v24
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 非安定な全四窓での認識と成分の交叉
+
+固定出典は as-decidability v0.63 の [四次元の等号解析](https://github.com/uedakazushi/as-decidability/blob/01e9ee6f74ddf0a4a3f92f65efc3deddbead6d08/papers/sections/four-closure.tex) の **fc-profile、fc-four** と [閉軌道判定](https://github.com/uedakazushi/as-decidability/blob/01e9ee6f74ddf0a4a3f92f65efc3deddbead6d08/papers/sections/closed-recognition.tex) の **cl-transfer、cl-incidence、cl-four**。四位置を独立に動かす $G=\mathrm{SL}_4^4$ のアフィン軌道を使う。安定とは閉軌道かつ安定化群が有限であること。以下は複素数体での適用であり、標数零の代数閉体へは個々のテンソルと必要な点の係数の生成する有限生成体を複素数体に埋め込んで移せる。軌道閉包とその差、安定化群の次元は代数閉拡大で保たれ、Koszul性は各内部次数の階数検査を一つずつ比較できる。
+
+**全四窓の有限検査。** $X$ を各巡回切断の階数が $1,4,6,4,1$ 以下の閉錐とする。次の条件をまとめて $B$ と書く。
+
+1. 全階数が指定値に等しく、apolar商が二次関係で定義される。
+2. 四つの六関係空間に非零純テンソルがなく、各点対応の両射影の幾何学的ファイバーが空または一点である。
+
+[thm:all-as-semistable](../../sections/all_as_semistability.tex) により標準ASなら $B$ に入る。幅二で純テンソルがないこと、幅三の両端で階数が三以上であることが一般定理の仮定に対応する。従って fc-four から次が従う。
+
+- 標準AS点のアフィン軌道閉包は中間の全ての点も標準ASである。同じ商点を持つ $X$ の全点も標準ASである。
+- 安定でない点では、上の二条件が標準ASの必要十分条件となる。点対応が正次元でも使える。[四辺有限の場合](../../sections/finite_window_semistability.tex) の thm:all-finite-windows-semistable では四辺有限の仮定からの解析もある。ここでは $B$ 自体を検査する。
+- 安定な候補に一様な全次数判定が得られれば、$X\setminus B$ が有限bar条件と交わらなくなるまで消去で次数を上げ、その次数との最大値を取れば全対象の判定次数になる。この探索の停止は $X\setminus B$ に標準AS点がないことから従う。安定な候補での次数は未決である。
+
+**GLOBAL-005 への適用。** 既知の成分閉包を含め、$G$ 不変な閉錐 $Z_i\subset X$ の任意のリストを考える。これらの共通部分に非安定な標準AS点があることは、各 $Z_i$ の商像の共通部分に、閉軌道代表が $B$ に入り安定化群が正次元である点があることと同値である。実際、共通の閉軌道が各 $Z_i$ に含まれる。安定な閉軌道では同じファイバーに他の軌道はない。従ってこの交叉の検査は、元の共通部分での $B$ と非安定性の同時判定でも、商上の閉軌道だけでも有限消去で実行できる。$X$ の既約成分で非安定な標準AS点に会うものは、その点から全次数条件の各開性でAS点が稠密となる。この部分の通過成分と多重交叉の非空性を調べる際に新しい全次数証明書は要らない。
+
+点の所属と全通過成分の決定は区別する。[四辺有限窓の二成分被覆](../../sections/double_middle_finite_windows.tex) の cor:all-nonstable-finite-two-component-cover や [閉極限も有限な場合](../../sections/finite_torus_slices.tex) の cor:finite-closed-limit-component-cover の仮定を外して W/B 被覆を結論してはいない。有限辺の $L_4$ で残る安定点や、周期1非交叉成分の有無は未解決。上記は仮定と証明の対応を点検した外部入力であり、十七成分の交叉の消去計算や全依存の独立再検証は未実施である。
 
 ## 四辺の同時半安定性と行列環による標準AS延長の判定
 
