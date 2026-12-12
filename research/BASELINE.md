@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v281
+# 依存・一次文献・証明位置 — 2026-12-12 / v282
+
+## 単純印での階数八の三層と補完行列
+
+finite_veronese_simple_radical.tex は有限辺の標識模型、marked_point_commutators.tex の行列表示、一般辺像の次元を使用。完全交叉の正規性判定とHenselの補題を使用。python3 computations/verify_simple_radical_companion.py は numpy 2.3.5 と python-flint 0.9.0、最適化なしで各根基階数の標本を整数と素体53で検査。Jacobi階数から標数零に持ち上げる。標本をAS性の証明には使わない。追加のas4利用・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 階数八の余法と七関係の繊維
 
