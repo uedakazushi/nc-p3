@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v18
+2026-12-12 / v19
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -38,6 +38,25 @@ $
 **孤立例からの応用。** [孤立点](../../sections/isolated_split_component.tex) `thm:isolated-split-component` の開軌道は射影次元59、安定化群は次元一である。半安定部分ではこの軌道が閉じ、量子点は半安定かつ軌道次元57以下だから、その閉包に量子点はない。この一例により、量子点に会う成分だけで全成分を認証する方針は除外される。半安定性と次元の比較は [閉条件の命題](https://github.com/uedakazushi/as-decidability/blob/ed9d2e9cdcee4fccacc3ba4806d26da81b12ad1f/papers/sections/product-exclusion.tex) `px-closed` を参照。さらに [複数因子の移送](https://github.com/uedakazushi/as-decidability/blob/ed9d2e9cdcee4fccacc3ba4806d26da81b12ad1f/papers/sections/nonquantum-transfer.tex) `nt-separate`、`nt-cross` はこの共同研究の四次元入力で、一般次元に量子点を含まない成分と小さい成分の交叉の持上げを与える。高次元での異なる因子数は異なる既約成分の一覧を与える。さらに [全倍率での積](https://github.com/uedakazushi/as-decidability/blob/4023a656fcaf2179a213d068b200d26f3bd560bd/papers/sections/isolated-connected.tex) の `kun-clopen` と `kun-one` により、四次元因子だけなら一つの開閉成分、一文字を加えると別成分への接続を得る。他の一覧同士の連結性は一般には未判定。
 
 ここでの確認範囲は、固定出典の仮定と証明、内部定理の適用、二分割の数え方である。全AS窓の辺の定理の上流全体の再検証、階数二以下の全分類、形式証明、新規性確認は行っていない。
+
+## 量子窓に退化する三表の閉包と一般最小周期四の成分
+
+[量子窓への流入の閉性](../../sections/quantum_regular_closure.tex) の `thm:quantum-regular-closure` を四次元での先行入力とする。外部の [as-decidability v0.47](https://github.com/uedakazushi/as-decidability/blob/ef698cc10a6487afcb7eee078f8f3506b87ad404/papers/sections/filtered-limits.tex) の `filt-weight` 、`filt-limit` 、`filt-separated` 、`filt-nerve` を、四つの一文字、すなわち $S=S_{4,0}$ に適用する。今回は **全三表に共通の一つの有限検査** と、その閉包での交叉を扱う。
+
+二次双対が有限Frobenius型14641となる候補空間の射影化を $Q$、そのAS部分を $K$、全量子窓の飽和を $S$ とする。$F$ を軌道閉包が $S$ に会う候補全体、$D$ を $F$ の $Q$ 内の閉包とする。$D$ は量子点だけの閉包と区別する。四つの一文字の積は通常の多項式環であり、自由な交換倍率で量子窓を尽くす。閉軌道と極大トーラスは外部の `filt-separated` の s=0 で確認できる。外部定理により $D\cap U_{4,N}=D\cap K=F$ となる N を有限探索できる。三表を使えば内部の [構成可能な被覆の判定](../../sections/global_component_coverage.tex) `thm:constructible-cover-finite-certificate` を $D$ に制限してもよい。$U_{4,N}$ は二次双対の内部次数 N までの bar 検査。N の数値は未算出。標数零の代数閉体には、有限な一径数表示と閉包、各有限検査を移行する。実際、$F\subset K$ は群不変開条件を各次数で用い、$D\cap U_{4,N}\subset F$ は一つの有限条件なので十分である。
+
+$Y\subset Q$ を基底変更不変な既約閉集合で、一般点が周期二の表示を持たないものとする。下記の周期表と [Walsh成分の量子点](../../sections/global_component_coverage.tex) `thm:walsh-component-period-one-anchor` の一軌道 $q_*$ を用いると、次の等式と同値が成り立つ。$C$ は同定理の射影75次元成分を $Q$ に制限したもの、$F(q_*)$ はこの一軌道へ退化する全点である。
+
+$$
+ Y\cap D\cap U_{4,N}=Y\cap F(q_*)=Y\cap D\cap K\cap C,
+ \qquad Y\cap D\cap U_{4,N}\ne\varnothing\ \Longleftrightarrow\ q_*\subset Y .
+$$
+
+実際、周期二の表示を持つ開近傍と $Y$ は交わらない。よって $Y$ の量子点は原始四乗根の一軌道だけである。Walsh成分の表示 $(1,1,-i,-i,1,-1)$ で $X_jX_k=q_{jk}X_kX_j$ としたとき $T_{012},T_{013},T_{023},T_{123}$ は $-i,i,-i,i$ となり、有向面値は全部 $i$ である。逆規約では全てその逆数となる。$Y\cap F$ の点の量子極限も $Y$ に入る。`filt-weight` で一径数を選べ、[量子点への流入の所属](../../sections/quantum_ore_component_incidence.tex) の `thm:quantum-ore-incidence` によりその全点が $C$ に入る。逆に $q_*$ 自身は正例である。
+
+従って、この種の任意個の候補成分と $D$ の多重交叉について、各候補が $q_*$ を含むかだけを調べればよい。全てが含めば同じ周期一点が証人となり、一つでも含まなければ同じ N 以内に空になる。これは $D$ 外でのWalsh成分との交叉を排除しない。個々の周期四点が必ず $D$ に入るという主張でもない。前提は一般点での周期の制限で、単発の周期四点の存在だけでは足りない。
+
+外部・内部の該当する仮定と証明、倍率の規約を照合した。内部の全上流の独立監査、隣接階数だけの周囲スキーム全体への拡張、形式証明、分類本体の新たな被覆完了は主張しない。
 
 ## 量子点を通る全候補の周期とKoszul開近傍
 
