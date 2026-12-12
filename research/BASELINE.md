@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v266
+# 依存・一次文献・証明位置 — 2026-12-12 / v267
+
+## 制限階数十四と十三の余剰
+
+finite_veronese_excess.tex は finite_veronese_rank_locus.tex のEagon--Northcott分解、finite_nodal_cuspidal_marks.tex の全有限窓の直線切断長、finite_veronese_incidence.tex の九次評価と像次元を使用。交代行列の可分解性と鉛筆をスキームで扱い、点選択の次元上界を別に証明。計算標本・固定as4には依存しない。全計算再実行・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 反対変換の入射と九次・十次
 
