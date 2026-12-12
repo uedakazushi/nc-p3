@@ -1,8 +1,16 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v31
+2026-12-12 / v32
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 正則四窓で非周期認証に必要な中心元の条件
+
+下記の標準AS四窓 $S(1,2,3)[z]$ について、[np-path、np-rank](https://github.com/uedakazushi/as-decidability/blob/a0d4ce1793fdeaf53f192bf98227bcf7fab41855/papers/sections/nonperiodic-projection.tex) の階数 $m$ 以下の認証があると仮定する。as-decidability v0.74 の [nc-powers、nc-limit、nc-obstruction](https://github.com/uedakazushi/as-decidability/blob/a0d4ce1793fdeaf53f192bf98227bcf7fab41855/papers/sections/np-central.tex) と [pme-polynomial](https://github.com/uedakazushi/as-decidability/blob/a0d4ce1793fdeaf53f192bf98227bcf7fab41855/papers/sections/pm-elliptic.tex) の包含・射影を適用する。代数閉拡大体 $k$ 上で、複素数体を固定する自己同型により $P$ 段ずつ移る認証を選べる。必要なら $P$ を四の倍数にする。各入力を $A=S(1,2,3)$ に制限し、各出力で $z=0$ とすれば、指定元・二次関係・隣接条件がそのまま $A$ の条件になる。
+
+$g$ を $A$ の三次中心元とし、制限後の作用を $Z_i$ とする。$C=mP-1$、$T_{i,n}=g^{-n}Z_i(g^n)$ と置くと、各成分は全ての $n$ で次元 $\binom{3C+2}{2}$ の $g^{-C}A_{3C}$ に属する。従って $g^C T_{i,n}$ は、次の三文字での $Z_{i+3n}(g)$ を右から掛けて $g$ で一度割るだけで、同じ次数の行列に更新できる。各 $n>0$ に対し、成分の張る空間上の汎関数を $1$ で正規化し、左右の一文字乗法の後でも共通に値を取れるかを調べる nc-obstruction の線型系は、任意の連続 $P(m^2+1)$ 辺で不整合でなければならない。分母を払った乗法は幅 $3C+1$ までで扱える。特に一つの正の $n$ で全位置の $T_{i,n}$ が定数行列になる表示は除外できる。
+
+固定出典の仮定、制限後の乗法、次元と区間長を照合した。全ての冪での不整合を有限個の冪で代用していない。これだけでは非周期認証の有無や、一般の四窓での被覆は決まらない。
 
 ## 非正則な四窓での各始点の二次下界
 
