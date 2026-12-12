@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1950。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1951。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆を保持。一般の点対応が非有限な各AS成分は基礎体上の最小周期1のAS閉点を含む。非有限の各AS窓もそのような成分の少なくとも一つに属する。純六次の最終配置を平面二次曲線上の階数低下と三割線で排除。全成分被覆・有限域の全周期1接続・全点分類は未完。
+既知十七成分・固定as4全38終端像被覆、一般非有限の全AS成分の周期1接点を保持。重複孤立点も含め全有限辺と孤立点のある非有限辺で一辺主束を証明。全AS同型・安定群・周期と成分閉包をこの域で辺へ降下。一次元の埋込み点でも同型・周期を判定。有限域のW/B被覆、全成分被覆・全点分類は未完。
+
+全孤立域の入口は sections/isolated_linear_completion.tex。固定印の二つの三空間から81行48列の写像を作り、階数47、復元と四次条件を検査する。重複印を含めて忠実平坦降下を使う。単純印での既存の交換子・接触微分の証明はそのまま利用できる。二重点の検算は python3 computations/verify_isolated_linear_completion.py （SymPy 1.14.0）。
 
 一般非有限の周期1接点は sections/quintic_septic_connection.tex の thm:sextic-plane-conic-trisecant と cor:nonfinite-generic-period-one。最後の六次配置は存在しない。有限域では sections/global_component_coverage.tex の cor:extra-finite-component-period-one-trace-gate、sections/four_cycle_quantum_component_germs.tex の thm:finite-as-edge-component-descent と thm:finite-edge-birational-involution から進む。一般非有限成分も周期1接点での別分枝を区別する必要がある。
 
