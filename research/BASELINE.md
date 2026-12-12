@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v251
+# 依存・一次文献・証明位置 — 2026-12-12 / v252
+
+## 有限な二辺の交叉と反対位置の剛性
+
+finite_hilbert_double_locus.tex は finite_point_chart.tex の平方直交、finite_square_tangent_instantons.tex の接空間、four_cycle_quantum_component_germs.tex の一般辺の一意性と巡回接次元、isolated_linear_completion.tex の主束を使う。中央の有限平坦完全交叉のHilbertスキームを使い、標識不要で重複点を含める。分離性には三次制限だけを用いる。長さ13の剛性は finite_marked_secant_pencil.tex の最小支持と二平面切断、finite_nodal_cuspidal_marks.tex と finite_plane_sections_and_tangent_incidence.tex の切断長、finite_three_slot_evaluations.tex の支持長9の下界から導いた。長さ7の支持で一方のみ平面の場合も含む。今回の追加は理論証明。先行証明の全検算、全稿組版、形式証明、独立監査、新規性確定は未実施。
 
 ## 全孤立域と六生成点の一辺復元
 
