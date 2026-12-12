@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v258
+# 依存・一次文献・証明位置 — 2026-12-12 / v259
+
+## 三空間の和による固定環余核
+
+finite_three_exterior_spaces.tex は finite_point_chart.tex の平方の単元同定、finite_square_tangent_instantons.tex の二重次数 (1,2) の単射、finite_hilbert_double_locus.tex の垂直接零、finite_edge_obstruction_pencils.tex の一辺双対を使用。和の公式と純テンソル排除に固定as4は不要。追加成分への39の上界にのみ従前の依存を維持。Walsh標本の入力は walsh_full_component.tex と verify_walsh_full_component.py の二切断と横断二十点。verify_three_exterior_spaces.py は python-flint 0.9.0 の素体上で全行を検査。標数零には単元小行列と階数上界を併用。全計算再実行・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 九支持への拡張と十一での一致
 
