@@ -136,3 +136,19 @@ assert (
     (F * Matrix(8, 8, K * W * Matrix([a, b, c])))[3, :].applyfunc(expand).is_zero_matrix
 )
 print("fixed length three PASS")
+
+# Equal parabolic parameters on the two preserved branches.
+Q, B, K, F = system(0, 1, 1, 1)
+W = Matrix.hstack(*B.nullspace())
+assert W.cols == 5
+A = Matrix(8, 8, K * W * Matrix([a, b, c, d, e]))
+H = F * A
+h = a * c + b * b
+assert H.extract([1, 3], [0, 1, 2, 4, 5, 7]).is_zero_matrix
+assert expand(H.extract([1, 3], [3, 6]).det() + h) == 0
+assert expand(A.det(method="domain-ge") - 2 * h**3 * (a * e + 2 * c * c)) == 0
+C = Q * W * Matrix([0, 1, 0, d, 0])
+X = Matrix(16, 16, C)
+Y = Matrix(16, 16, lambda i, j: C[64 * (j % 4) + 4 * i + j // 4])
+assert X.row_join(Y).rank() == Y.row_join(X.T).rank() == 6
+print("equal parabolic parameters PASS")

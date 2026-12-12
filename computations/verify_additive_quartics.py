@@ -263,3 +263,13 @@ assert (
 X, Y, Z = cuts(C.subs({a: 1, b: -1, d: -c, e: 0}))[:3]
 assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
 print("fixed length three PASS")
+
+# Scalar one above a unipotent base, D=0. Fixed tangent dimension two.
+C, A, H = kernel((2, 0, 1, 1), 5, [])
+h = a * c + b * b
+assert H.extract([1, 3], [0, 1, 2, 4, 5, 7]).is_zero_matrix
+assert expand(H.extract([1, 3], [3, 6]).det() + h) == 0
+assert expand(A.det(method="domain-ge") - 2 * h**3 * (a * e + 2 * c * c)) == 0
+X, Y, Z = cuts(C.subs({a: 0, b: 1, c: 0, e: 0}))[:3]
+assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
+print("unipotent ribbon, fixed tangent dimension two PASS")

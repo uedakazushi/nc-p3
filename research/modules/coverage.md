@@ -1,12 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1946。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1947。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆を保持。孤立点を一つでも持つ標準AS窓の各通過成分は一般の点対応が有限か最小周期1のAS点を含む。従って一般辺が非有限で周期1非交叉なら全AS点で孤立長0。孤立長1の純五次を交叉長3の貼合せで、埋込み長3の完全交叉四次を固定部分と二辺移送で処理。全成分被覆・全周期1接続・全点分類は未完。
+既知十七成分・固定as4全38終端像被覆を保持。孤立点を持つ標準AS窓の各通過成分は一般有限か最小周期1と交わる。純次数4以下の一次元点対応を持つ各AS窓は最小周期1と交わる成分に属する。従って一般辺が非有限で周期1非交叉なら全AS点で孤立点なし、幾何学的一般点では純次数5・6・7に限る。全成分被覆・全周期1接続・全点分類は未完。
 
-孤立点を持つ全通過成分は sections/isolated_one_curve_reduction.tex 末尾。孤立長1での五次は python3 computations/verify_quintic_cubic_conic.py、四次は python3 computations/verify_additive_quartics.py と python3 computations/verify_tacnode_length_two.py の末尾までを実行する（SymPy 1.14、最適化なし）。
+孤立点を持つ全通過成分は sections/isolated_one_curve_reduction.tex の thm:isolated-finite-or-period-one。純次数4以下は同節末尾。特異四次の反転は python3 computations/verify_singular_quartic_inversion.py、放物型は以下の四次のコード末尾。孤立長1での五次は python3 computations/verify_quintic_cubic_conic.py、四次は python3 computations/verify_additive_quartics.py と python3 computations/verify_tacnode_length_two.py の末尾までを実行する（SymPy 1.14、最適化なし）。
 
 孤立長2以上の通過成分は sections/isolated_two_curve_reduction.tex 末尾。加法群三型は python3 computations/verify_additive_quartics.py（SymPy 1.14、最適化なし）。二次曲線二本は python3 computations/verify_fixed_node_digon.py と python3 computations/verify_tacnode_length_two.py で再現（SymPy 1.14、最適化なし）。孤立長2の三候補は sections/isolated_two_curve_reduction.tex。交換割線の検算は python3 computations/verify_cubic_swapped_secants.py（SymPy 1.14、最適化なし）。全孤立長での周期1接続と孤立長2の同型を含む純有理正規三次は sections/twisted_cubic_two.tex。再現は python3 computations/verify_twisted_cubic_two.py（SymPy 1.14、最適化なし）。節点と二枝接点と孤立長3は sections/quartic_single_embedded.tex。再現は python3 computations/verify_nodal_quartic_component.py と python3 computations/verify_quartic_tacnode.py（SymPy 1.14、最適化なし）。特異四次と孤立長4は sections/quartic_polygon_period.tex。再現は python3 computations/verify_quartic_polygon_period.py と python3 computations/verify_quartic_digon.py（SymPy 1.14、最適化なし）。楕円四次の入口は sections/elliptic_quartic_klein_cover.tex と computations/verify_elliptic_quartic_klein.py。非平行移動は thm:elliptic-rotation-product から cor:elliptic-quartic-global-cover まで。再現は python3 computations/verify_elliptic_quartic_rotations.py（SymPy 1.14、最適化なし）。二次曲線は sections/fixed_conic_completion.tex と computations/verify_fixed_conic_completion.py。五印以上の制限は thm:five-isolated-finite-or-period-one。孤立因子の直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。全流入での負成分判定は thm:reflected-klein-component と cor:reflected-negative-fiber、逆捻りの検算は computations/verify_reflected_klein_twist.py。周期1接続は thm:large-invariant-line-period-one。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
 

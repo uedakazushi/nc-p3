@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v246
+# 依存・一次文献・証明位置 — 2026-12-12 / v247
+
+## 純次数4以下の周期1接続
+
+isolated_one_curve_reduction.tex 末尾では isolated_two_curve_reduction.tex の貼合せ、固定部分の局所表示、四辺の核、cut_serre_criterion.tex の二辺移送を使用。特異四次に対して滑らかな楕円四次の四次式の特殊化を仮定しない。verify_singular_quartic_inversion.py は QQ 上で14行の多項式除算・余因子と評価階数を検査し、残る対合三例も直接検算。verify_additive_quartics.py と verify_tacnode_length_two.py の末尾では固定部分の接次元2となる場合を補う。一般点の純次数制限は特殊点すべての純次数制限を意味しない。新規性・独立監査・形式証明は未確定。
 
 ## 孤立点を持つ全通過成分
 
