@@ -1,8 +1,31 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v26
+2026-12-12 / v27
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 四窓の初回障害と成分の余次元
+
+固定出典は as-decidability v0.66 の [tt-first、tt-component、tt-segre](https://github.com/uedakazushi/as-decidability/blob/8d41a1b2d366e8b62260b65946d05d04641436ff/papers/sections/tensor-test.tex)、[rc-base](https://github.com/uedakazushi/as-decidability/blob/8d41a1b2d366e8b62260b65946d05d04641436ff/papers/sections/relative-cobar.tex)、[rf-flat、rf-open](https://github.com/uedakazushi/as-decidability/blob/8d41a1b2d366e8b62260b65946d05d04641436ff/papers/sections/relative-flatness.tex)。以下は複素数体上の [大域被覆](../../sections/global_component_coverage.tex) の有限Frobenius atlas で二次性を検査した部分への適用である。閉軌道や辺の有限性を仮定しないので、安定な残余候補にも使える。
+
+有限型アフィン部分族 $T$ の次元を $r$、四頂点に折り畳んだ二次14641型の双対を $E$、$A=E^!$、$S=E_0$ と書く。各始点の $E_i$ は階数 $1,4,6,4,1$ の局所自由加群で、四窓の完全対合がある。内部次数 $N>0$ で次の四項を左から次数 $3,2,1,0$ に置く。
+
+$$
+ E_4^\vee\otimes_S A_{N-4}\longrightarrow
+ E_3^\vee\otimes_S A_{N-3}\longrightarrow
+ E_2^\vee\otimes_S A_{N-2}\longrightarrow
+ E_1^\vee\otimes_S A_{N-1}.
+$$
+
+微分は一文字の分離と積であり、負の内部次数は零とする。同じ $N$ のこの複体を基底上 $r+1$ 個テンソルし、正のホモロジーを取る。その台に初めて点が入る $N$ は当該点が初めて有限bar検査を落ちる内部次数に一致する。従って正のホモロジーの直和のSegre積上の生成次数を抑えれば、構成可能な被覆の判定と併用できる。$A_N$ の平坦性は不要である。
+
+**初回成分で許される型。** $T$ が滑らかで、内部次数 $N-1$ までのbar検査を通り $N$ で落ちる部分の既約成分の余次元を $c$ とする。生成点のfiberで、通常の右Koszul複体（$A_N$ が次数零）の内部次数 $N$ の正のホモロジーを $H_i$ とする。$\ell+1$ を非零の最大の $i$ とすると $\ell=1,2,3$ である。tt-component の深さは $c$ なので次が従う。
+
+- $c\ge3$ なら非零の添字は $\{2\},\{2,3\},\{2,3,4\}$ のいずれかである。特に $H_2$ は必ず非零である。
+- $H_3$ だけが出る成分は $c\le1$、$H_4$ が出て途中に欠けがある成分は $c\le2$ である。一般点がASの既約な族では前者は因子に限られる。
+- $c\ge\ell$ なら同じ内部次数で相対複体は生成点の局所環上で完全であり、$(A_N)_{\mathfrak p}$ の射影次元が $\ell$ である。相対完全性だけでこの次数の失敗を排除できない。
+
+一方、相対二次双対の通常の両側Noether性がアフィン開被覆で分かる族なら、基底が曲線でなくても標準AS locus は開で一様有限検査次数が存在する。滑らかな基底の閉点では、特殊ファイバーの両側Noether性と局所環上で片側相対複体が全次数で完全であることから、その点が標準ASと従う。これらの追加仮定を全四窓に課さない。出典側で初回障害の添字と深さの等式、平坦性の論証、四項および余次元への置換を点検した。全安定候補での生成次数の有効上界、十七成分の外の排除、形式証明は得ていない。
 
 ## 一辺のトレース三次式による周期一非交叉の除外
 
