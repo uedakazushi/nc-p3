@@ -1,8 +1,22 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v30
+2026-12-12 / v31
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 非正則な四窓での各始点の二次下界
+
+固定出典は as-decidability v0.73 の [vg-sections、vg-chain、vg-lower](https://github.com/uedakazushi/as-decidability/blob/2e9872a492819b0bda7ad105c36d83be32930dfa/papers/sections/vertical-growth.tex) と [vf-width、vf-open、vg-cut、vg-strip、vg-thin](https://github.com/uedakazushi/as-decidability/blob/2e9872a492819b0bda7ad105c36d83be32930dfa/papers/sections/vg-faithful.tex)。複素数体上、二次14641型Frobenius四窓の滑らかな $h$ 次元の基底上の族を取る。相対二次双対が左右で次数付き coherent で、片側相対 Koszul 複体が全内部次数で完全とする。閉点の四窓を $E$、$S=\mathbb C^4$ とし、始点 $p$、終点 $p+n$ の成分で $\operatorname{Tor}_{n-j}^E(S,S)_n$ の次元を $b_{p,j}(n)$ とする。
+
+標準ASでない閉点では、非零成分の最大の差 $q=j$ は $1\le q\le h$ を満たす。四つの始点すべてで、十分大きい全ての $n$ について $b_{p,q}(n)\ge n^2-O(n)$ となる。終点を一つ指定すれば始点が四を法として一意になることを使う。特に滑らかな曲線なら $q=1$ で、特殊ファイバーの二次双対 $C$ について各始点で
+
+$$
+  \dim C_{p,p+n} \ge \binom{n+3}{3}+n^2-O(n)
+$$
+
+が必要である。これは一般階数と閉点での次元の差が一次の Tor になるためである。一般次元の基底ではこの差に他の列も寄与する。
+
+また下記の閉路による開性判定で、各閉点と各始点での条件を $\liminf_a r_p(a)/(4a)^2<1/2$ に弱められる。例えば無限個の $a$ で全ての $7a^2$ 次元部分空間が左右とも有限生成な両側イデアルを生成する非零元を含めば十分である。$7a^2/(4a)^2=7/16<1/2$ を使った。従来の $3a$ 次元の判定も有効である。これらは初回の失敗次数を抑える条件にはなっていない。相対仮定の全対象での成立も未確認である。
 
 ## 幅四の倍数の閉路から調べる相対開性
 
