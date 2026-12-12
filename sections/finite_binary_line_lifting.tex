@@ -1,0 +1,133 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{直線上の二つの行列束と異辺の核の決定}
+\label{sec:finite-binary-line-lifting}
+前節の超過を、積 $VS$ の次元による場合分けをせずに消去する。
+要点は、直線切断への通常の制限と、その第一Torの両方を
+同じ二つの行列束で制御できることにある。
+
+\subsection{直線切断での積と関係}
+$X\subset\mathbb P(V^*)$ は有限な中央点スキームとし、
+両隣の有限辺がともに $X$ に同型に射影されるとする。
+$D=H^0(\mathcal O_X)$ とし、座標の自明化を固定する。
+$A=\langle a,b\rangle\subset V$ を任意の二次元空間とし、
+$\ell=Z(a,b)$、$T=X\cap\ell$、$C=D/(a,b)$、$B=V/A$ と書く。
+二辺の関係を $R_0\subset U\otimes V,\ R_1\subset V\otimes W$ とする。
+
+\begin{lemma}[直線での三文字商]
+\label{lem:binary-line-triple-quotient}
+二辺の関係を $B$ に制限したものを上線で表すと、評価は同型
+\[
+  (U\otimes B\otimes W)/(\bar R_0 W+U\bar R_1)
+                 \ \simeq\ C
+\]
+を与える。特に $UVW=D$ なら $A UW=(a,b)D$ である。
+\end{lemma}
+\begin{proof}
+$\ell$ 上の行列束 $M:R_0\otimes\mathcal O(-1)\to U\otimes\mathcal O$
+と $N:R_1\otimes\mathcal O(-1)\to W\otimes\mathcal O$ を取る。
+どちらも一般階数4で、余核は $T$ 上の可逆層である。
+実際、中央の射影空間で各点の近くで階数3の小行列を消去すれば、
+残る一行三成分がグラフの射影像の定義式で、余核はその構造層となる。
+直線へ制限しても余核の記述は保たれる。
+
+Kronecker標準形\cite[Theorem 1]{DDLpencils}で、各束は右特異部分と
+正方正則部分の和になる。正則部分は $T$ の各台点でただ一つのブロックを持ち、
+その長さは局所長に等しい。$T$ で消えない $s\in B$ を取り、もう一つの基底を $t$ とする。
+正則部分は $tI-sJ$ で、$z=t/s$ とすると、値域の定数基底の包は
+制限で $C$ に同型に写り、$J$ は $z$ の乗法に対応する。
+これは各Jordanブロックの余核で定数基底が
+$1,z-\lambda,\ldots,(z-\lambda)^{d-1}$ に対応することによる。
+自明化による単元倍を許す。右特異部分の値域の定数は $C$ で消える。
+
+従って $N$ の正則部分に属する商は、その関係で先に割ると
+$U\otimes C$ であり、さらに $M(z)$ で割ると $C$ となる。
+$M$ の正則部分と $N$ の特異部分の組も逆順で割れば零である。
+両方が右特異ブロックの場合、各側の値域基底を $e_1,\ldots,e_m$ および
+$f_1,\ldots,f_n$ とし、関係を
+$s e_1,\ t e_i-s e_{i+1},\ t e_m$ および同様の $f$ の列に取る。
+$s e_i f_j=t e_{i-1} f_j=s e_{i-1} f_{j+1}$ と端での零化により全て消える。
+値域が空のブロックは寄与しない。これで評価の同型を得た。
+三文字全射なら左辺は $D/AUW$ に全射するので最後の等号も従う。
+\end{proof}
+
+\begin{theorem}[直線での第一関係の持上げ]
+\label{thm:binary-line-first-lift}
+$E=UW\subset D$ とすると
+\[
+ \ker(E^2\xrightarrow{(a,b)} D)
+       \longrightarrow H_1(a,b;D)
+       =\ker(D^2\xrightarrow{(a,b)}D)/D(-b,a)
+\]
+は全射である。ここで $E^2,D^2$ は二つのコピーの直和を表す。
+\end{theorem}
+\begin{proof}
+$T$ が空なら右辺は零である。以後 $s,t$ は $V$ に持ち上げ、
+$T$ の近くでは $s$ で割った座標を使う。まず第一ホモロジーを
+$M$ の右特異部分の核で記述する。
+
+$T$ の各台点で中央射影空間の局所環を $P$ とする。
+$M$ を直線へ制限する前の行列を $\widetilde M$ とし、
+可逆な行列操作で単位行列三行と残りの一行 $(h_1,h_2,h_3)$ にする。
+$h_i$ は正則列である。実際、その零点は局所的に零次元である。
+$\ell$ の局所環でこの一行をさらに $(d,0,0)$ に変形でき、
+$d$ は $T$ の局所方程式である。この基底変更も $P$ へ持ち上げておく。
+Koszul複体による
+\[
+ H_1(a,b;D)_{\rm loc}
+ \simeq \operatorname{Tor}_1^P(P/(h_1,h_2,h_3),P/(a,b))
+ \simeq \ker(M|_\ell)_{\rm loc}\otimes_{\mathcal O_{\ell}} C_{\rm loc}
+\]
+を得る。最後の核は直線上で取ってから $T$ に制限する。
+実際、$(d,0,0)$ の第一サイクルは末尾二座標で、境界はその $d$ 倍である。
+従って右辺は $M$ の右特異部分の束の核を $T$ に制限したものである。
+
+具体的には、$M$ の右特異部分の核の $T$ 上の任意の切断を取る。
+その係数を $N$ の正則部分の値域の定数で一意に表し、
+$r\in R_0\otimes W$ を得る。$r$ の直線上の像は $M$ の特異部分の値域と
+$N$ の正則部分の値域に属し、後者の関係で割ると零である。
+よって $r$ に $r'\in U\otimes R_1$ を加え直線上の像を零にできる。
+しかも $r'$ の $U$ 係数は全て $M$ の特異部分の値域に取れる。
+従ってこれらの係数は $T$ 上零である。
+制限前に $r+r'=a F+b G$ と書けば $F,G\in U\otimes W$ の評価は所要のサイクルとなる。
+
+このサイクルの類を局所的に確認する。$U,W$ の座標をともに $P$ 上に持ち上げ、
+各々一つの座標を単元に取る。$U$ には上の三行の消去で得る座標を使う。
+すると $\widetilde M$ の各列の評価は $h_i$ の結合で、末尾の三列では
+行列操作後に共通単元倍の $h_i$ そのものである。
+もう一辺の列の評価も $X$ 上で消えるので $h_i$ の結合である。
+従って $aF+bG=\sum c_i h_i$ と書いたとき、$r'$ からの $c_i$ は
+$T$ で消え、$r$ からの係数は上で選んだ核の切断を
+末尾二座標で表したものに共通単元を掛けたものになる。
+この末尾二座標が上のTor同型の像である。実際、この等式の両辺の係数を
+二つのKoszul複体のテンソル積の次数1に逆符号で置けばサイクルとなり、
+両方の増大写像への射影が対応を与える。符号と自明化の単元は全射性に影響しない。
+$C$ は局所因子の直積なので全ての局所類を同時に指定できる。
+\end{proof}
+
+\subsection{交代条件の消滅}
+\begin{theorem}[中央の鉛筆での単射と異辺の核]
+\label{thm:binary-line-no-excess}
+$UVW=D$ なら任意の二次元 $A\subset V$ で
+$A\otimes S\to D$ は単射である。特に前節の仮定では
+\[
+ \dim VS\ge12,\qquad H=0,\qquad
+ \operatorname{Hom}(Z,V)\xrightarrow{\ \sim\ }\ker\psi .
+\]
+従って異なる二辺の写像の階数は全ての局所型で44である。
+\end{theorem}
+\begin{proof}
+$af+bg=0$、$f,g\in S$ とする。$(-g,f)$ は完全跡による直和対合で
+$D(-b,a)$ と直交し、$E\oplus E$ とも直交する。
+前定理から $(a,b)$ の核全体と直交する。よって $(-g,f)=(ac,bc)$ と書ける。
+$c$ は $A UW$ と直交するから補題\ref{lem:binary-line-triple-quotient}により
+$(a,b)D$ と直交し、$ac=bc=0$ である。
+従って $L$ に階数2以下の非零元はなく、四行四列の階数2以下の余次元4から
+$\dim L\le4$ となる。
+
+$\beta\in H$ の核は $\bigwedge^2 V$ で二次元以上なので、
+Klein二次曲面上の点 $a\wedge b$ を含む。
+任意の $v$ について $a\beta(b,v)-b\beta(a,v)=0$ となり、
+先の単射から両係数は零である。従って $\beta$ は二次元商の外二乗を経由し、
+像次元は高々1である。定理\ref{thm:cross-edge-fourteen-test}により零である。
+最後の同型は定理\ref{thm:cross-edge-prolongation}から従う。
+\end{proof}
