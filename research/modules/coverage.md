@@ -1,10 +1,10 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1933。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1934。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-十七既知AS成分・固定as4全38終端像被覆を保持。全AS窓の孤立部分で厚みを含め四移動恒等・三次分離を証明。正次元部分があれば孤立長n≤14で四文字積は孤立部分に全射、各通過成分は射影次元55+n以上。n≥13の既知候補はW/Bのみ。単純印が一つでもあれば非有限辺を含め一辺の階数47補完・主束・添字保持同型と周期・成分閉包判定が成立。全AS被覆、全成分の周期1接続、全点交叉は未完。 直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation、thm:isolated-length-component-filter、thm:isolated-edge-descent。先の有限域L4をL4*に広げる際、グラフ条件・単純印・四次35を区別する。単純印なしにも孤立部分の評価・次元下界は成立する。曲線と二印の例は computations/verify_isolated_edge_descent.py。
+十七既知AS成分・固定as4全38終端像被覆、孤立因子の四移動と三次分離、単純印付き一辺降下を保持。非有限グラフの孤立長nの最適上限は10。純曲線の片側次数dと算術種数gから埋込み長eを含めn+e=18−4d+2g。n=9,10の純曲線は直線か平面二次曲線。前者は一次の法方向の余核長4、後者は二重直線も含め純部分で四移動恒等。三軸族の周期2点で十単純点と直線上の四埋込み点を厳密検算。全AS被覆・全成分の周期1接続・全点交叉は未完。 直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation、thm:isolated-length-component-filter、prop:point-graph-total-excess、thm:sharp-isolated-length-ten、thm:isolated-edge-descent。孤立長13以上の次元条件は最適上限により有限域でのみ起こる。非有限域でも孤立部分で四文字評価は全射し各成分次元は55+n以上。単純印があれば一辺から添字保持同型・最小周期と成分閉包所属を判定できる。曲線と二印の例は computations/verify_isolated_edge_descent.py、最適上限の実現は computations/verify_sharp_isolated_ten.py。
 
 ## 扱う問い
 

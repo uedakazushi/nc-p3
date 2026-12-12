@@ -1,10 +1,12 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v233
+# 依存・一次文献・証明位置 — 2026-12-12 / v234
 
 ## 孤立点対と一辺降下
 
 正本は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から ex:isolated-edge-descent。all_as_semistability.tex:thm:all-as-semistable の空または一点の両端ファイバーと純関係排除を区別する。前者だけで opposite_evaluation.tex:cor:finite-edge-point-sequences の核直線証明が使え、孤立局所環でのKoszul比較と対角消去が四移動と三次分離を与える。単純印の一辺降下は thm:finite-as-edge-component-descent のエタール降下と marked_completion_frobenius.tex の点対有限性を要しない二定理による。行列組の既約性を仮定しない。実例は thm:symmetric-frobenius-chart の二次正則列双対。両印のJacobi行列式と補完・微分はQQで再現する。
 
 長さ評価では純関係排除も用いる。thm:finite-plane-section-seven の平面上の証明と lem:finite-flat-conormals の局所恒等式を適用し、正次元部分を含む全点対族の平坦性を仮定しない。直線グラフの吹上げ・長さ14の鉛筆・非曲線状局所環の排除は本文に証明した。十七成分の次元は thm:finite-seventeen-two-component-filter、周期1についてのみ固定as4被覆 cor:all-graded-image-seventeen-cover を使用。外部入力ノートv26までを保持し、その一般認識結果をこれらの新証明の前提に加えていない。独立監査・形式証明・新規性の確定は行っていない。
+
+孤立長の最適上限は同節の prop:point-graph-total-excess と thm:sharp-isolated-length-ten。point_graph_curves.tex:thm:point-graph-curve-degree の一般五式・残余曲線・双対化層の証明を確認し、第六式の乗法による単射とEuler標数で埋込み部分も含めた長さを計算。line_component_as_test.tex:thm:line-component-as-test の反対縮約の冒頭、conic_component_as_test.tex:thm:conic-component-as-test の三種の二次曲線の偏極同定を使用。非被約二次曲線では通常微分だけを用いず、両隣の関係の積がイデアルの二乗に入ることを使用。最適性は cross_product_parameters.tex:thm:cross-product-parameters と thm:cross-product-unmarked-isom の既知AS入力により、(1,i,2)での孤立点と埋込み点をQQ(i)の厳密計算でも検証。上流の全次数証明の再実行・新規性の確定はしていない。
 
 ## 巡回四次評価と有限点移動の表現
 
