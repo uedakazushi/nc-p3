@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1983。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1984。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-十七既知成分、一般非有限の周期1接点、固定as4下の片側対称有限AS被覆を保持。一般に四辺有限・両反対非同定のAS成分の一般点で一点の非全射があれば射影次元は75か76。単純印なら75に限る。完全分類は未完。
+十七既知成分、一般非有限の周期1接点、固定as4下の片側対称有限AS被覆を保持。一般に四辺有限・両反対非同定で射影次元76以上の全AS成分の一般点で、全有向辺の各台点で余法制限は全射。完全分類は未完。
+
+sections/finite_veronese_multiple_radical.tex で重複印を含めて射影次元76以上で一点全射。python3 computations/verify_multiple_radical_completion.py（numpy 2.3.5、python-flint 0.9.0、最適化なし）は二つの階数の関係を含む超平面で固定印の補完写像を検算。
 
 sections/finite_veronese_simple_radical.tex で可逆根基の補完条件の因子を排除。python3 computations/verify_simple_radical_lines.py（numpy 2.3.5、python-flint 0.9.0、最適化なし）は素体53の接空間・二方向直線・二重点と有理数上のHesse形を検算。階数2のq方向には因子排除を適用しない。
 
