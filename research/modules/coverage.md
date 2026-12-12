@@ -1,10 +1,10 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1934。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1935。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-十七既知AS成分・固定as4全38終端像被覆、孤立因子の四移動と三次分離、単純印付き一辺降下を保持。非有限グラフの孤立長nの最適上限は10。純曲線の片側次数dと算術種数gから埋込み長eを含めn+e=18−4d+2g。n=9,10の純曲線は直線か平面二次曲線。前者は一次の法方向の余核長4、後者は二重直線も含め純部分で四移動恒等。三軸族の周期2点で十単純点と直線上の四埋込み点を厳密検算。全AS被覆・全成分の周期1接続・全点交叉は未完。 直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation、thm:isolated-length-component-filter、prop:point-graph-total-excess、thm:sharp-isolated-length-ten、thm:isolated-edge-descent。孤立長13以上の次元条件は最適上限により有限域でのみ起こる。非有限域でも孤立部分で四文字評価は全射し各成分次元は55+n以上。単純印があれば一辺から添字保持同型・最小周期と成分閉包所属を判定できる。曲線と二印の例は computations/verify_isolated_edge_descent.py、最適上限の実現は computations/verify_sharp_isolated_ten.py。
+既知十七成分・固定as4全38終端像被覆と単純印の一辺降下を保持。一次元グラフの四移動の固定イデアルをKoszul一次ホモロジーから埋込み部分も含め復元。非有限で孤立長n≥7なら平面三次の周期1または不変直線、n=9,10なら純直線のみ。反転付き重複Bell曲面の例外二曲線でWalshは滑らか、他枝は正則64次元形式空間に入る。不変直線を持つAS点の射影次元64以上の全通過成分、特に非有限n≥9の全通過成分が最小周期1実AS点を持つ。全成分被覆・全周期1接続・全点分類は未完。 直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
 
 ## 扱う問い
 

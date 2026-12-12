@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v234
+# 依存・一次文献・証明位置 — 2026-12-12 / v235
 
 ## 孤立点対と一辺降下
 
@@ -6,7 +6,11 @@
 
 長さ評価では純関係排除も用いる。thm:finite-plane-section-seven の平面上の証明と lem:finite-flat-conormals の局所恒等式を適用し、正次元部分を含む全点対族の平坦性を仮定しない。直線グラフの吹上げ・長さ14の鉛筆・非曲線状局所環の排除は本文に証明した。十七成分の次元は thm:finite-seventeen-two-component-filter、周期1についてのみ固定as4被覆 cor:all-graded-image-seventeen-cover を使用。外部入力ノートv26までを保持し、その一般認識結果をこれらの新証明の前提に加えていない。独立監査・形式証明・新規性の確定は行っていない。
 
-孤立長の最適上限は同節の prop:point-graph-total-excess と thm:sharp-isolated-length-ten。point_graph_curves.tex:thm:point-graph-curve-degree の一般五式・残余曲線・双対化層の証明を確認し、第六式の乗法による単射とEuler標数で埋込み部分も含めた長さを計算。line_component_as_test.tex:thm:line-component-as-test の反対縮約の冒頭、conic_component_as_test.tex:thm:conic-component-as-test の三種の二次曲線の偏極同定を使用。非被約二次曲線では通常微分だけを用いず、両隣の関係の積がイデアルの二乗に入ることを使用。最適性は cross_product_parameters.tex:thm:cross-product-parameters と thm:cross-product-unmarked-isom の既知AS入力により、(1,i,2)での孤立点と埋込み点をQQ(i)の厳密計算でも検証。上流の全次数証明の再実行・新規性の確定はしていない。
+孤立長の最適上限は同節の thm:sharp-isolated-length-ten。零次元全長は既存の pure_curve_finite_defect.tex:thm:pure-curve-defect の式を使う。重複証明を統合し、prop:point-graph-total-excess はその残余双対列の局所自己双対までを述べる。line_component_as_test.tex の反対縮約、conic_component_as_test.tex の偏極同定、cross_product_parameters.tex の既知AS入力による。最適性は(1,i,2)の十単純点と直線上の四埋込み点で実現する。
+
+thm:graph-shift-koszul-class は point_graph_fixed_differentials.tex:thm:fixed-differential の被約局所完全交叉の場合を、六関係のKoszulサイクルから係数制限を使って拡張。非被約では制限射の単射を仮定しない。孤立長9・10の二次曲線を排除する際、被約枝には同定理の恒等時の次数式を、二重直線には両平面法線の積と二次式の係数を使う。n≥7は余長定理の次数4以上の上限と plane_cubic_mark_normality.tex、curve_graph_pure_exclusion.tex の全次数認証を使用。
+
+反転付き曲面は split_repeated_surface.tex の全接階数と二母数全域、reflected_collision_fibers.tex の横断指標、verify_split_repeated_surface.py の単元主元での核積行列を確認した。verify_reflected_transverse_order.py は全十二行列式の単純零をQQ[t,c]で検算する。形式消去後の十二混合項がWalsh方程式と他枝を分離する。split_simple_surface、split_surface_all_fibers、split_spectral_line_classification、split_two_eigenvalue_jordan、split_single_eigenvalue_jordan、isolated_split_component の各定理と thm:walsh-component-period-one-anchor を照合。通過成分内で母数を動かし最小周期1実点を得る段階と軌道退化を区別する。新しい外部入力・独立監査・形式証明・包括的な新規性確認はない。
 
 ## 巡回四次評価と有限点移動の表現
 
