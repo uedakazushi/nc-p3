@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v270
+# 依存・一次文献・証明位置 — 2026-12-12 / v271
+
+## 反対二位置の平面一致と共通交叉の整曲線
+
+finite_opposite_plane_rigidity.tex は finite_four_square_intersection.tex の不分岐性、finite_two_word_expansion.tex の四関係、finite_nine_adjacent.tex の長さ9、finite_marked_secant_pencil.tex の隣接積支持、各切断上界と交代行列表示を使用。長さ7,8の二次評価について finite_quartic_high_generator_bound.tex の被約証明を残余で全局所型へ延長。制限階数12の二次曲線の条件付き記述は論理的な中間結果として保存し、二辺の比較で排除。制限階数11の整三次では二重被覆の分岐も点検。固定as4・数値標本に依存しない。全稿組版・全計算再実行・独立監査・形式証明・新規性確定は未実施。
 
 ## 反対変換の繊維と微分
 
