@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v255
+# 依存・一次文献・証明位置 — 2026-12-12 / v256
+
+## 一辺の障害鉛筆と二つの十五次元空間
+
+finite_edge_obstruction_pencils.tex は四辺有限Frobenius窓を仮定し、finite_plane_sections_and_tangent_incidence.tex の平面切断、finite_nodal_cuspidal_marks.tex の直線切断、finite_hilbert_double_locus.tex の長さ8の下界を使用。変形自体には補完を要求しない。主イデアル条件から係数を一つの環上で比較、固有値ごとの長さと冪乗の階数差で全Jordan型を処理。曲線状因子の一辺の変形と三文字全射の窓の同時変形を区別。固定as4は新しい四結果には不要。理論証明。全稿組版・上流の全計算再実行・独立監査・形式証明・新規性確定は未実施。
 
 ## 固定環での積微分と一般の支持数
 

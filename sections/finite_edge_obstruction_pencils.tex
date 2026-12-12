@@ -1,0 +1,142 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{一辺での変形障害と行列鉛筆}
+\label{sec:finite-edge-obstruction-pencils}
+四辺有限の標準有限Frobenius窓の一辺を選び、積を $A=UV\subset D$、六関係を $R\subset U\otimes V$ とする。
+$\Spec D$ は二つの射影三空間の積の双一次完全交叉である。
+平面と直線の切断長は定理\ref{thm:finite-plane-section-seven}と
+系\ref{cor:finite-no-four-on-line}による。最初の三結果にAS性も三文字全射も必要ない。
+一辺を変形するときは窓への補完を条件に課さない。
+
+\begin{proposition}[一辺の余核の双対]
+\label{prop:single-edge-dual-obstruction}
+辺のGrassmann開部分から $T^1_D$ への接写像の余核の双対は、完全跡の選択により
+\[
+ \mathcal L=\left\{\sum_i r_i\otimes f_i\in R\otimes A:
+  \ \sum_i f_i r_i(x,-)=0,\quad \sum_i f_i r_i(-,y)=0\right\}
+\]
+に同定される。$x,y$ は両位置の普遍座標列である。
+この空間は階数1の非零元を含まない。
+\end{proposition}
+\begin{proof}
+六式の変位の空間は $R^*\otimes D$ であり、これを二射影座標の変位で割ると
+$T^1_D$ となる。辺の移動から来るのは $R^*\otimes A$ の像全体である。
+完全跡で $A^\perp=A$ なので前者の座標変位も消す条件を課せば表示を得る。
+射影座標の代表列の変位は自由に取れる。倍率方向で六式の微分は零である。
+$r\otimes f$ が非零なら $r$ の左核が $X_f$ を含むが、
+補題\ref{lem:finite-adjacent-word-support}よりその線型包の次元は3以上であり、
+階数1の関係はない。実際、純関係の両因子の零点長の和は14以下である。
+\end{proof}
+
+\begin{theorem}[主イデアルを生成する鉛筆の排除]
+\label{thm:principal-obstruction-pencil}
+$\mathcal L$ の階数2の元の二つの係数 $f,g\in A$ は $D$ で主イデアルを生成しない。
+従って全局所因子が曲線状なら、非零障害の階数は少なくとも3である。
+\end{theorem}
+\begin{proof}
+主イデアルなら一般の一次結合を $f$ とすることで $(f,g)=(f)$ とできる。
+これは各局所因子で生成元を選ぶ非空開条件の交叉である。
+独立な二関係を $r,s$ とし障害を $r\otimes g-s\otimes f$ と書く。
+$C=D/\operatorname{ann} f,\ m=\dim C$ とし $g=tf$ とする。
+$f,g$ はともに $\Spec C$ に支持される。
+補題\ref{lem:eight-adjacent-seven}の長さ8の制限次元下界と自己直交補性より、
+長さ8以下に支持される係数は高々一次元である。よって $m\ge9$。
+従って両座標の $C$ への制限は単射である。
+$g$ に $f$ の定数倍を足し $s$ も変えて、$t$ は $C$ の単元としてよい。
+
+$C$ 上で $s(x,-)=t r(x,-)$ および $s(-,y)=t r(-,y)$ である。
+従って $r,s$ は左右の支持がそれぞれ一致する。
+実際、各縮約の零条件は制限の単射性と $t$ の可逆性で一致する。
+共通支持の次元を $d$ とし、基底を取って
+\[
+             r=\sum_{i=1}^d u_i\otimes v_i,\qquad
+             s=\sum_{i,j=1}^d M_{ij}u_i\otimes v_j
+\]
+と書く。基底を互いに双対に変えて $M$ をJordan形に取る。
+$C$ 上で列ベクトル $u,v$ は $M^t u=tu,\ Mv=tv$ を満たす。
+$d=2$ なら二行二列鉛筆に階数1があるので $d=3,4$ に限る。
+各固有値には一ブロックしかない。実際、二ブロックなら
+$g-\lambda f\ne0$ が二つの独立な $u_i$ を消し、その支持長は直線上で高々3となる。
+
+固有値 $\lambda$ の長さ $h$ のブロックの座標を改めて $1,\ldots,h$ とし、
+$z=t-\lambda$ と置く。上副対角を1に取ると
+\[
+        u_i=z^{h-i}u_h,\qquad v_i=z^{i-1}v_1,\qquad
+        z^h u_h=z^h v_1=0.
+\]
+これらは $t$ の剰余値が $\lambda$ の局所因子の和 $C_\lambda$ に支持される。
+$r$ は関係なので、他のブロックと台が交わらないことから
+$h z^{h-1}u_hv_1=0$ となる。
+$L_i=\dim z^i C_\lambda$ とすると、
+\[
+                      L_{h-1}\ \ge\ 2(m-7).
+\]
+実際、$u_1,v_h$ は平面切断長上界7からそれぞれ $C$ での主イデアル長が
+$m-7$ 以上である。他方 $C_\lambda/\operatorname{ann}(z^{h-1})$ では
+$u_hv_1=0$ なので、二つの乗法の階数和はこの環の長さ $L_{h-1}$ 以下である。
+これらの階数はちょうど $u_1,v_h$ の主イデアル長である。
+
+二固有値以上なら $4(m-7)\le m$ となり $m\ge10$ は不可能である。
+$m=9$ なら三固有値以上は不可能、二固有値では各 $C_\lambda$ の長さは
+4または5である。長さ $h\ge2$ のブロックがあるので、その側で
+$L_1\ge4$ となる。この側の $g-\lambda f$ の支持長は
+$\dim z C$ であり、相手側でも4以上を得るので全長8以上となるが、
+$u_1$ で消されるため長さ7以下である。
+
+一固有値の場合、その固有値と異なる剰余値の局所因子の可能性も含め、
+$C$ 全体で $L_i=\dim z^i C$ と取り直す。
+$h=d\ge3$ だから $L_h\le1$ となる。
+実際、$z^h$ は独立な少なくとも三座標を消すので、その支持は一点の部分スキームである。
+列 $L_i-L_{i+1}$ は乗法 $z$ による全射で非増加である。
+従って
+\[
+                 2(m-7)\le L_{h-1}\le\frac{m+(h-1)L_h}{h}
+                           \le\frac{m+2}{3}.
+\]
+これは $m\ge9$ と矛盾する。曲線状なら各局所環は一変数の打切り環なので
+全てのイデアルが主である。
+\end{proof}
+
+\begin{corollary}[曲線状の九方向までの変形]
+\label{cor:curvilinear-edge-nine-versal}
+全局所環が曲線状で幾何学的支持が11以上なら、
+一辺の変形は点環の全ての抽象変形へ形式的に全射である。
+\end{corollary}
+\begin{proof}
+各長さ $n$ の局所因子で、六式のヤコビ行列は五個の単元と
+$t^{n-1}$ の対角形を持つ。実際、五座標を解き、残る長さ $n$ の一変数の
+式を微分すればよい。従って $\mathcal L$ の全係数は各局所因子の極大イデアルに入り、
+長さ $\sum(n-1)\le9$ の部分スキーム上に支持される。
+長さ8に支持される係数は高々一次元で、長さを一つ増しても高々二次元である。
+ここでは部分スキームのイデアルの零化イデアルの次元がその長さに等しいことを用いる。
+従って前定理と命題で $\mathcal L=0$ となる。
+辺のGrassmann開部分は滑らかなので定理\ref{thm:finite-fixed-ring-differential}の
+小拡大の議論を適用できる。二辺の同時変形の全射性は別条件である。
+\end{proof}
+
+\begin{corollary}[二つの十五次元空間]
+\label{cor:fixed-ring-two-fifteen}
+定理\ref{thm:finite-fixed-ring-differential}の仮定と記号で、両辺で
+$\mathcal L=0$ とする。これは特に前系の支持条件で成立する。
+$\partial$ の各辺の行を取り、その外側の位置から来る列を $B_i$、
+中央から来る列を $C_i$ とする。中央のGrassmann接空間の双対で
+\[
+        N_i=C_i^*(\ker B_i^*)\qquad(i=0,2)
+\]
+は十五次元であり、
+\[
+                   j=\dim(N_0\cap N_2)\le15 .
+\]
+従って二つの空間の交叉が零なら点環の全方向へ同時変形ができる。
+\end{corollary}
+\begin{proof}
+$B_i$ の核は外側の座標の単元倍の19方向だけである。
+実際、中央固定の変形で積の階数を保つとき、単元倍を除いた核は
+命題\ref{prop:hilbert-edge-birational}の垂直接空間であり、三文字全射で零となる。
+よって $\rk B_i=64-19=45$ である。
+また一辺だけの積微分 $(B_i,C_i)$ の余核の双対は $\mathcal L$ である。
+実際、値域の双対は $R\otimes A$ で、二つの座標の変位を消す条件は
+命題\ref{prop:single-edge-dual-obstruction}の二式である。
+従って $C_i^*$ は $\ker B_i^*$ 上で単射であり、像次元は $60-45=15$。
+二辺の微分の余核の双対を取ると、これらの像で互いの負となる組を得る。
+最後は定理\ref{thm:finite-fixed-ring-differential}による。
+\end{proof}
