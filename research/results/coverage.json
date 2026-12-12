@@ -12019,6 +12019,92 @@
         "date": "2026-12-12",
         "scope": "Checked plane, cubic lines with transitive rotation, nonreduced supports and cotangent bound for a twisted cubic."
       }
+    },
+    {
+      "id": "ELLIPTIC-QUARTIC-KLEIN-DESCENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Translation four-shift on a smooth elliptic quartic point component forces a four-dimensional twisted diagonal section space, a regular Klein action at all positions, 2K=2(q+D)=0 and only 0222 or 2211 adjacent color ranks. Applies automatically with isolated length four.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-quartic-klein-descent",
+      "dependencies": [
+        "ELLIPTIC-TWO-TORSION-UNRESTRICTED-CROSSING",
+        "FIXED-IDEAL-SMOOTH-CURVE-COVER",
+        "PURE-CURVE-FINITE-DEFECT",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Verified radical, twist sign, root restriction, color multiplicities and fixed point count."
+      }
+    },
+    {
+      "id": "ELLIPTIC-KLEIN-ROW-RESTRICTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Each color of the multiplication kernel projects invertibly to any two rows for unequal line bundles. With equal line bundles the matching color is thick and the others consist of two independent alternating pairs.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:lem:elliptic-klein-row-restrictions",
+      "dependencies": [
+        "ELLIPTIC-QUARTIC-KLEIN-DESCENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Compared eigensection divisors and diagonal base locus."
+      }
+    },
+    {
+      "id": "ELLIPTIC-MISSING-PURE-SQUARE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any missing color in the translation case forces the pure square component and period one, even at special polarizations.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-missing-pure-square",
+      "dependencies": [
+        "ELLIPTIC-KLEIN-ROW-RESTRICTIONS",
+        "PURE-SQUARE-FULL-AS-CLASSIFICATION",
+        "ISOLATED-EDGE-DESCENT",
+        "sections/polynomial_all_degree_open.tex:prop:sklyanin-component-polynomial-open"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All four coordinate pairs are simple. Checked the inversion basis and the balanced Sklyanin edge closure, without assuming openness of AS in general."
+      },
+      "verification": [
+        "computations/verify_elliptic_quartic_klein.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-FOUR-KNOWN-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All smooth elliptic quartic graph windows with isolated length four belong to the union of pure square, Walsh, reversible and negative components. With translation shift and other residual structures, these four or actual period one suffice.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-four-known-components",
+      "dependencies": [
+        "ELLIPTIC-MISSING-PURE-SQUARE",
+        "FULL-THIN-PARALLEL-COVER",
+        "RECTANGLE-UNRESTRICTED-COMPONENTS",
+        "RECTANGLE-COMPONENT-POINT-GEOMETRY",
+        "PARALLEL-INVERTIBLE-RECTANGLES",
+        "PARALLEL-SYMMETRIC-SURFACE",
+        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
+        "sections/klein_two_doublet_supports.tex:prop:klein-two-doublet-supports",
+        "sections/klein_sparse_transverse.tex:thm:klein-sparse-transverse"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked scheme fixedness on four residual points and all 148 supports. The conditional graded cover is used only for the further consequence on period-one points."
+      },
+      "verification": [
+        "computations/verify_elliptic_quartic_klein.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-ROTATION-PRODUCT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If four-shift on a smooth elliptic quartic point component is not translation, its order is two or three. The tensor is a sum of four or three products of degree-two pencil determinants, respectively.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-rotation-product",
+      "dependencies": [
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "ELLIPTIC-QUARTIC-KLEIN-DESCENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the dual isogeny, support intersections, inverse block contractions and the induced orders on both pencils for the excluded order four."
+      }
     }
   ]
 }

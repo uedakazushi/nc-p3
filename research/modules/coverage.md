@@ -1,10 +1,10 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1937。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1938。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆、単純印降下、反転付き全交叉と不変直線の全通過成分の周期1接続を保持。四移動が恒等な滑らかな二次曲線を指定し平面三次印がなければ、七係数の全補完をWalsh内に復元。有限Frobeniusと全次数ASが同値。印付き同型・周期・安定群・印を保つ特殊化を二倍率と反射で判定。純曲線が滑らかな二次曲線一本なら全通過成分で一般辺は有限。一般辺が非有限で周期1と交わらない成分の全AS点で孤立長n≤4。全被覆・全周期1接続・全点分類は未完。 新規入力は sections/fixed_conic_completion.tex と computations/verify_fixed_conic_completion.py。五印以上の制限は thm:five-isolated-finite-or-period-one。孤立因子の直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。全流入での負成分判定は thm:reflected-klein-component と cor:reflected-negative-fiber、逆捻りの検算は computations/verify_reflected_klein_twist.py。周期1接続は thm:large-invariant-line-period-one。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
+既知十七成分・固定as4全38終端像被覆、単純印降下・不変直線の周期1接続・固定二次曲線の全補完を保持。滑らかな楕円四次と孤立長4なら純平方・Walsh・反転・負の四既知成分で被覆。一般に楕円四次上の四移動が平行移動なら四対角から四元群作用が従い四成分または周期1。非平行移動の位数4,6を排除、位数2,3を鉛筆の四項・三項に縮約。全成分被覆・全周期1接続・全点分類は未完。 楕円四次の入口は sections/elliptic_quartic_klein_cover.tex と computations/verify_elliptic_quartic_klein.py。非平行移動は thm:elliptic-rotation-product。二次曲線は sections/fixed_conic_completion.tex と computations/verify_fixed_conic_completion.py。五印以上の制限は thm:five-isolated-finite-or-period-one。孤立因子の直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。全流入での負成分判定は thm:reflected-klein-component と cor:reflected-negative-fiber、逆捻りの検算は computations/verify_reflected_klein_twist.py。周期1接続は thm:large-invariant-line-period-one。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
 
 ## 扱う問い
 
