@@ -1,4 +1,4 @@
-"""Conic plus twisted cubic. All arithmetic over QQ, QQ(zeta_16), and polynomial rings."""
+"""Conic plus twisted cubic. All arithmetic over QQ, QQ(zeta_16), QQ(zeta_9), and polynomial rings."""
 
 from sympy import (
     QQ,
@@ -218,3 +218,96 @@ for p, k in [(1, 1), (-1, -1), (1, -1)]:
     else:
         assert V.to_DM().to_field().rank() == 4
 print("uniform diagonal and cut bounds PASS")
+
+
+# The three nodes rotate. Use exponents modulo 9, normalized at 1.
+from sympy.polys.matrices import DomainMatrix as DM
+
+
+def cases():
+    def delta(v):
+        _, s, t = v
+        return (0, (t - 2 * s) % 9, (-t - s) % 9)
+
+    def mult(v, e):
+        return tuple(i * e % 9 for i in v)
+
+    for b, c in product(range(9), repeat=2):
+        q = (0, b, c)
+        P = mult(delta(q), 7)
+        K = mult(delta(P), 7)
+        if delta(K) != (0, 0, 0):
+            continue
+        assert mult(K, 3) == (0, 0, 0)
+        yield [
+            tuple((a + j * p + j * (j - 1) // 2 * k) % 9 for a, p, k in zip(q, P, K))
+            for j in range(4)
+        ]
+
+
+K = QQ.cyclotomic_field(9)
+w = K.unit
+
+
+def conv(M):
+    Y = M.subs(r, 0)
+    return Y.to_DM().convert_to(K) + (M.subs(r, 1) - Y).to_DM().convert_to(K) * (w**3)
+
+
+T = conv(setup(1, r))
+
+
+def q(v):
+    return [
+        [
+            sum((w ** ((v[h] + 3 * h * (i - m)) % 9) for h in range(3)), K.zero)
+            for m in range(3)
+        ]
+        for i in range(4)
+    ]
+
+
+def edge(j, l, h):
+    A = [
+        [
+            sum((u[a] * v[d - a] for a in range(3) if 0 <= d - a <= 2), K.zero)
+            for u in l
+            for v in h
+        ]
+        for d in range(5)
+    ]
+    return DM.from_dok(
+        {
+            (16 * z + i, 16 * k + i): a
+            for z, h in enumerate(A)
+            for k, a in enumerate(h)
+            if a
+            for i in range(16)
+        },
+        (80, 256),
+        K,
+    ) * T.extract(
+        [(i // (4**j)) + (i % (4**j)) * 4 ** (4 - j) for i in range(256)], range(16)
+    )
+
+
+cases9 = list(cases())
+assert len(cases9) == 27
+for v in cases9:
+    l = list(map(q, v))
+    l.append([[x * w ** (3 * i) for i, x in enumerate(f)] for f in l[0]])
+    A = [edge(j, l[j], l[j + 1]) for j in range(4)]
+    B = A[0].vstack(*A[1:])
+    N = B.nullspace().transpose()
+    assert N.shape[1] == {(0, 0, 0): 1, (0, 3, 6): 2, (0, 6, 3): 1}.get(v[0], 0)
+    if N.shape[1]:
+        W = T * N
+        L = []
+        for j in range(W.shape[1]):
+            V = W[:, j : j + 1].to_dense()
+            H = DM.from_list_flat(V.to_list_flat(), (16, 16), K)
+            L.append(
+                H + H.extract([4 * (i % 4) + i // 4 for i in range(16)], range(16))
+            )
+        assert L[0].hstack(*L[1:]).rank() == 1
+print("27 rotating triples PASS")

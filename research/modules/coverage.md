@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1947。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1948。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆を保持。孤立点を持つ標準AS窓の各通過成分は一般有限か最小周期1と交わる。純次数4以下の一次元点対応を持つ各AS窓は最小周期1と交わる成分に属する。従って一般辺が非有限で周期1非交叉なら全AS点で孤立点なし、幾何学的一般点では純次数5・6・7に限る。全成分被覆・全周期1接続・全点分類は未完。
+既知十七成分・固定as4全38終端像被覆を保持。一般の点対応が非有限で最小周期1と交わらない成分があれば全AS点で孤立点なし、幾何学的一般点は純六次種数3の局所平面曲線に限る。純次数5と7の各AS窓を最小周期1と交わる成分に接続。全成分被覆・全周期1接続・全点分類は未完。
+
+五・七次と六次への縮約は sections/quintic_septic_connection.tex。再現は python3 computations/verify_quintic_cubic_conic.py と python3 computations/verify_quintic_septic_connection.py（SymPy 1.14、最適化なし）。前者は三点巡回も含む。後者は整五次が部分曲線の場合の全係数と周期1例。六次では同節の lem:orbit-residual-genus と sections/line_component_as_test.tex 冒頭を併用する。
 
 孤立点を持つ全通過成分は sections/isolated_one_curve_reduction.tex の thm:isolated-finite-or-period-one。純次数4以下は同節末尾。特異四次の反転は python3 computations/verify_singular_quartic_inversion.py、放物型は以下の四次のコード末尾。孤立長1での五次は python3 computations/verify_quintic_cubic_conic.py、四次は python3 computations/verify_additive_quartics.py と python3 computations/verify_tacnode_length_two.py の末尾までを実行する（SymPy 1.14、最適化なし）。
 

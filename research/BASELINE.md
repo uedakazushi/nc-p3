@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v247
+# 依存・一次文献・証明位置 — 2026-12-12 / v248
+
+## 五次と七次の周期1接続
+
+quintic_septic_connection.tex の五次は genus_one_polygon_exclusion.tex の既存の五角形排除、isolated_one_curve_reduction.tex の交叉長3の貼合せを使用。七次では pure_curve_finite_defect.tex の部分曲線の種数上界、reducible_septic_coverage.tex と integral_septic_boundary.tex の被覆、septic_bielliptic_forms.tex 末尾の周期1例を使用。singular_integral_quintic_exclusion.tex のGorensteinの場合は三次鉛筆までを整五次部分に適用し、五次単独の固定長矛盾や genus_two_quintic_ruling.tex 末尾の次数矛盾は移さない。verify_quintic_septic_connection.py は verify_genus_two_quintic_ruling.py の奇部分の式を読み、偶部分を合わせて有理数体上の多項式と関数体で検算。全次数は septic_point_curves.tex の可換三文字による。外部の分類入力の追加なし。既存の全計算再実行、独立監査、形式証明、新規性確定は未実施。
 
 ## 純次数4以下の周期1接続
 

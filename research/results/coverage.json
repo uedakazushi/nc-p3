@@ -12690,6 +12690,80 @@
         "computations/verify_additive_quartics.py",
         "computations/verify_tacnode_length_two.py"
       ]
+    },
+    {
+      "id": "QUINTIC-PERIOD-CONNECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Without a plane cubic, invariant line, spatial tangent or pointwise fixed conic, every AS window with pure degree five is one of the two period-one smooth elliptic quintics.",
+      "proof": "sections/quintic_septic_connection.tex:thm:quintic-period-connection",
+      "dependencies": [
+        "ISOLATED-ONE-QUINTIC",
+        "ISOLATED-TWO-QUINTIC",
+        "sections/genus_one_polygon_exclusion.tex:thm:pentagon-node-rank",
+        "sections/pure_curve_finite_defect.tex:prop:embedded-fixed-length"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All length-three gluing types, 27 rotations over QQ(zeta9) and simultaneous diagonal rank."
+      },
+      "verification": [
+        "computations/verify_quintic_cubic_conic.py"
+      ]
+    },
+    {
+      "id": "GENUS-TWO-QUINTIC-COMPONENT-CONNECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every AS point containing a locally planar integral genus-two quintic belongs to a component containing a minimum-period-one AS point.",
+      "proof": "sections/quintic_septic_connection.tex:thm:genus-two-quintic-component-connection",
+      "dependencies": [
+        "POINT-GRAPH-CURVE-DEGREE",
+        "sections/singular_integral_quintic_exclusion.tex:thm:singular-integral-quintic-exclusion",
+        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor",
+        "sections/septic_point_curves.tex:prop:commuting-three-point-graph",
+        "sections/cut_serre_criterion.tex:cor:two-window-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Singular double covers, all polynomial solutions, cuts, commuting letters and the period-one anchor."
+      },
+      "verification": [
+        "computations/verify_quintic_septic_connection.py"
+      ]
+    },
+    {
+      "id": "ORBIT-RESIDUAL-GENUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a locally planar pure point graph of degree six or seven the genus after removing a subcurve is determined by its arithmetic genus and the dualizing degree, counted by the fixed ideal on each moved component.",
+      "proof": "sections/quintic_septic_connection.tex:lem:orbit-residual-genus",
+      "dependencies": [
+        "GRAPH-SHIFT-KOSZUL-CLASS",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Subcurve duality with multiplicities and the local generator for the six-term presentation."
+      }
+    },
+    {
+      "id": "SEPTIC-PERIOD-CONNECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every degree-seven AS point lies on a component meeting minimum period one. Any generically nonfinite component avoiding minimum period one has a pure locally planar sextic of genus three at its geometric generic point.",
+      "proof": "sections/quintic_septic_connection.tex:thm:septic-period-connection",
+      "dependencies": [
+        "LOW-DEGREE-PERIOD-CONNECTION",
+        "QUINTIC-PERIOD-CONNECTION",
+        "GENUS-TWO-QUINTIC-COMPONENT-CONNECTION",
+        "ORBIT-RESIDUAL-GENUS",
+        "CUBIC-SWAPPED-SECANTS",
+        "sections/reducible_septic_coverage.tex:cor:all-septic-point-windows",
+        "sections/integral_septic_boundary.tex:thm:integral-septic-boundary",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/binary_sextic_exclusion.tex:thm:binary-sextic-exclusion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All line and conic orbits, genus bounds on residual curves, integral anchor and geometric generic maximality."
+      }
     }
   ]
 }
