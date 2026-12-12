@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v256
+# 依存・一次文献・証明位置 — 2026-12-12 / v257
+
+## 全局所型における一辺の変形
+
+finite_edge_obstruction_pencils.tex の thm:all-edge-obstruction-pencils は下記の主係数の結論を使い、非主係数の鉛筆を三次の可換行列または二平面の交叉に帰着。cor:edge-nine-versal-all-types は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation の正則列比較を六座標の差分へ適用し、完全跡の双対基底で局所長が現れるため標数零を使用。支持数11以上で辺の変形を扱う際に局所型の条件は不要。二辺の同時変形は別に検査する。理論証明。固定as4は今回の二結果に不要。上流全体の再検算、全稿組版、独立監査、形式証明、新規性確定は未実施。
 
 ## 一辺の障害鉛筆と二つの十五次元空間
 
