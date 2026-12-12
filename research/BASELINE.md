@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v264
+# 依存・一次文献・証明位置 — 2026-12-12 / v265
+
+## 反対変換の制限階数
+
+finite_veronese_rank_locus.tex は finite_four_square_intersection.tex の二像・四像比較と全八射影、veronese_pencil_quotient.tex の有限辺のEagon--Northcott分解、walsh_full_component.tex の成分所属、configuration_quartic_pencil.tex の一般配置復元と veronese_pencil_quotient.tex の巡回・逆転不変性を用いる。verify_veronese_rank_differential.py は python-flint 0.9.0 と既存の行単元検査を使用。素体53の両対で20本の制限、五共通式の全勾配、微分全百行を計算し、標数零の一般点での上界を別に証明。固定as4は不要。全稿組版・全計算再実行・独立監査・形式証明・新規性確定は未実施。
 
 ## 四つの平方の交叉
 
