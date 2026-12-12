@@ -1,8 +1,27 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v25
+2026-12-12 / v26
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 一辺のトレース三次式による周期一非交叉の除外
+
+固定出典は as-decidability v0.65 の [cy-square](https://github.com/uedakazushi/as-decidability/blob/15e33a026507e759327b1d58c6e02f53c7ff22b8/papers/sections/square-limit.tex)、[cy-pairs](https://github.com/uedakazushi/as-decidability/blob/15e33a026507e759327b1d58c6e02f53c7ff22b8/papers/sections/cyclic-rigidity.tex)、[sw-stabilizer](https://github.com/uedakazushi/as-decidability/blob/15e33a026507e759327b1d58c6e02f53c7ff22b8/papers/sections/short-window.tex)、[fc-profile、fc-four](https://github.com/uedakazushi/as-decidability/blob/15e33a026507e759327b1d58c6e02f53c7ff22b8/papers/sections/four-closure.tex)。以下は本研究への適用。体は標数零の代数閉体とし、複素数体への移行は下記の軌道閉包の節と同じ。
+
+**判定。** 六関係空間 $R$ に対して次節の線型空間 $L$ を計算する。$L$ 上の三次式 $\operatorname{tr}(X^3)$ が恒等的に零でなければ、$R$ を一辺に持つ任意の標準AS四窓のアフィン軌道閉包は、最小周期一の標準AS点を含む。従って GLOBAL-005 / as4-component-complement で周期一の点と交わらない既約成分上では、どの辺でもこの三次式は恒等的に零である。必要な計算は線型消去と、$L$ の基底の一般線型結合を代入した三次多項式の係数比較だけである。
+
+**一径数部分群への移行。** 三次式が非零となる $X$ と対応する $Y$ を取る。半単純部分 $X_s,Y_s$ も同じ線型条件を満たす。実際、$X_s\otimes I+I\otimes Y_s$ は $X\otimes I+I\otimes Y$ の半単純部分であり、この行列の多項式になる。トレースと三乗のトレースは変わらない。各側で対角化すると、$R$ の Plücker 座標の台上で各重みが等しい条件と両側の跡零条件は有理線型である。この解空間の有理点は稠密なので、第一位置の三次式を非零に保ちつつ整数解に移せる。これで一辺の安定化群の乗法群を得る。[thm:all-as-semistable](../../sections/all_as_semistability.tex)、sw-stabilizer、fc-profile により、正の冪を取って特殊線形群の積に持ち上げればテンソルを固定し、四位置の重みは共通である。
+
+**重みの検討。** 跡零の四重み $a,b,c,-a-b-c$ の三乗和は $-3(a+b)(a+c)(b+c)$ である。従って重みを反対符号の二組に分けられない。
+
+1. 全重みが相異なる場合、異なる二文字の六つの和は全て相異なる。衝突があれば互いに素な二対の和が等しく、和は零になるからである。cy-square により全置換係数が非零の量子点へ退化する。[thm:squarefree-window-coverage](../../sections/squarefree_window_coverage.tex) より極限の最小周期は一である。平方項との重みの一致は許している。
+2. 相異なる重みが二つなら $2+2$ は除外される。$1+3$ は [thm:binary-torus-windows](../../sections/binary_torus_windows.tex) により元から最小周期一である。
+3. 三つの値が等差でなければ、重複を許した二文字の和が無順序対を決める。cy-pairs により各色の出現数はその重複度に一致する。一重の一色だけを拡大する作用で $1+3$ に帰着する。
+4. 三つの値が等差なら中央の重複は三乗和の非消滅に反する。順の反転と平行移動・倍率の変更で $0,0,1,2$ と書く。台の各語の和は三で、三色の出現数は $(2,1,1)$ または $(1,3,0)$ である。前者は重み二の文字についての非退化性から必ず現れる。各位置で中央の文字に重み三、他に負一を与えると、前者だけを残す非零アフィン極限を得る。fc-four によりこの極限も標準ASで、中央の文字で $1+3$ の作用がある。よって極限は最小周期一である。
+
+各既約成分は連結な基底変更群で保たれ、標準AS軌跡の中で閉なので、この退化はその点を含む全ての成分で使える。三次式の恒等消滅だけから周期一非交叉は従わない。非消滅から元の窓自体の周期一が従うとも主張しない。
+
+**確認範囲。** 出典の仮定と上記の窓の定理を照合した。三乗和の恒等式を整数多項式で展開検算し、最小値を零にした $0\le a\le b\le c\le d\le20$ の整数列で跡零化後の三乗和が非零となる二値40、三値560、四値1050列の分岐と、等差の場合の全出現数を検算。全成分に対する実行や既存分類の再監査は未実施。
 
 ## 一辺から二重みの全窓を検出する
 
