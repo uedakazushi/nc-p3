@@ -1,4 +1,4 @@
-"""Double points, cofactor products and rank differential at the split Walsh point."""
+"""Double and triple points, cofactor products and rank differential at the split Walsh point."""
 from itertools import combinations_with_replacement, permutations, product
 from math import prod
 
@@ -66,6 +66,21 @@ def check(points, opposite):
             jac.append((left*h*f).entries())
     assert nmod_mat(jac, P).rank() == 30
     print("PASS F_53: sextic 74, octic 80, cofactors 10, multiples 85, differential 30")
+
+    # The second derivatives determine the entire jet of order two by Euler.
+    triple = nmod_mat([[derivative(x, q, i, j) for q in octics]
+                       for x in points for i, j in S], P)
+    assert triple.rank() == 164
+    line = kernel(triple)
+    left_kernel = kernel(triple.transpose()).tolist()
+    changes = []
+    for p, x in enumerate(points):
+        left = nmod_mat(left_kernel[10*p:10*p+10], P).transpose()
+        for k in K:
+            h = nmod_mat([[derivative(x, q, i, j, k) for q in octics] for i, j in S], P)
+            changes.append((left*h*line).entries())
+    assert nmod_mat(changes, P).rank() == 30
+    print("PASS F_53: triple octic 164, differential 30")
 
 
 def main():
