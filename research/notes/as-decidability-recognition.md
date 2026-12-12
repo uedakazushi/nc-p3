@@ -1,8 +1,27 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v17
+2026-12-12 / v18
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 多項式窓の六成分に共通する非可換な二つの同型類
+
+複素数上、四つの一次生成元のうち $x_1,x_2$ を中心とし、残りの関係を
+
+$
+[y_1,y_2]=f(x_1,x_2),\qquad f\in\operatorname{Sym}^2\langle x_1,x_2\rangle
+$
+
+とした窓は、**全ての f で標準ASであり、多項式窓を通る六つの大域成分すべてに入る**。非零 f では $x_1^2$ と $x_1x_2$ の二つが添字を保つ同型類の代表となる。固定出典は [as-decidability v0.45 の Poisson 構造と対称性](https://github.com/uedakazushi/as-decidability/blob/4023a656fcaf2179a213d068b200d26f3bd560bd/papers/sections/poisson-symmetries.tex) の `vert-six` 証明(iii)、`vert-pbw`。高次元の積の個数に関する s≥2 という仮定は、この四文字の例には不要である。
+
+- 全次数の確認は順序語によるPBW性、可換点での最高次対合の完全性、非零の一様倍率の同型から従う。多項式窓の [六成分の相異性](../../sections/polynomial_window_poisson_components.tex) は内部の `thm:polynomial-poisson-slice` と `thm:polynomial-six-global-components-and-orbit-parameters` を使う。対応する一形式は $f(x_1,x_2)(x_1\,dx_2-x_2\,dx_1)$ である。例外型への所属も線型写像の退化で確認できる。量子化で二つの一次式の積への高次補正が消えるため、形式芽での共通所属をこの代数族の全体に移せる。
+- 点対応の第一射影は被約台が $f=0$ で、一平面と二平面の和を区別する。従って提示した六関係のいずれかに同時基底変更できた通常表示については、六つの閉包への所属とAS性を別々に検査しなくてよい。特に成分間の交叉を調べる際、可換点を除いても六成分は同じ二つの非可換な正例を共有する。この計算は六成分の交叉の全点の分類でも、他の成分の非交叉の証明でもない。
+
+## 孤立した二平面分解での負の内部次数の変形
+
+[孤立窓の通常表示](../../sections/isolated_split_component.tex) の `thm:isolated-split-graded-fiber` で一移動を選ぶ際、[外部の具体的な六関係](https://github.com/uedakazushi/as-decidability/blob/4023a656fcaf2179a213d068b200d26f3bd560bd/papers/sections/isolated-extension.tex) に記載された通常表示 B では、二色の一方の関係 $r_Y$ を特定の $x\in X$ に送り他を零にする写像が $\mathrm{HH}^2(B,B)_{-1}$ の非零類になる。固定出典は同節の `be-D`、`be-no-normal`、`be-central` と直後の注意。内部次数零での四窓の孤立性と両立する。一次の中心変数 z を足すと $r_Y=\theta xz$ が全ての θ で正則な五文字の族を与える。θ≠0 で元の B への分裂全射はない。四窓の孤立性を中心拡大の剛性にまで使うことはできない。通常表示を指定した結論であり、全ての一移動について同じ負次数類を主張しない。
+
+外部の [行列計算](https://github.com/uedakazushi/as-decidability/blob/4023a656fcaf2179a213d068b200d26f3bd560bd/code/verify_isolated_extension.py) をSymPyで実行し、六次式を法として三辺、交換の両方向の可逆性、重なりの恒等式を検査した。六成分所属の証明と点対応を照合した。全AS窓の被覆、六成分の交叉の完全な決定、形式証明、新規性確認は含まない。
 
 ## 射影安定化群の最大階数と二平面分解の個数
 
@@ -16,7 +35,7 @@
 
 [二平面分解を忘れる系](../../sections/split_inverse_windows.tex) `cor:split-finite-unmarking` の有限性は、同じ固定出典の `tp-count` によって**順序付きで高々六通り、順序を忘れて高々三通り**となる。いずれも射影安定化群の恒等成分による共役を除く。固定した極大トーラスに移して対角化した後、最初の位置の二文字の選択が他の位置の作用も決める。補集合の選択は全位置での二色同時交換を表すため、最初から順序なしの二分割三通りで足りる。共役類への交換が自由である必要はない。特に階数一で分解が存在すれば、原始的な一径数は符号を除き一つなので順序なしで一通りとなる。
 
-**孤立例からの応用。** [孤立点](../../sections/isolated_split_component.tex) `thm:isolated-split-component` の開軌道は射影次元59、安定化群は次元一である。半安定部分ではこの軌道が閉じ、量子点は半安定かつ軌道次元57以下だから、その閉包に量子点はない。この一例により、量子点に会う成分だけで全成分を認証する方針は除外される。半安定性と次元の比較は [閉条件の命題](https://github.com/uedakazushi/as-decidability/blob/ed9d2e9cdcee4fccacc3ba4806d26da81b12ad1f/papers/sections/product-exclusion.tex) `px-closed` を参照。さらに [複数因子の移送](https://github.com/uedakazushi/as-decidability/blob/ed9d2e9cdcee4fccacc3ba4806d26da81b12ad1f/papers/sections/nonquantum-transfer.tex) `nt-separate`、`nt-cross` はこの共同研究の四次元入力で、一般次元に量子点を含まない成分と小さい成分の交叉の持上げを与える。高次元での異なる因子数は異なる既約成分の一覧を与えるが、連結成分の分離は未証明。
+**孤立例からの応用。** [孤立点](../../sections/isolated_split_component.tex) `thm:isolated-split-component` の開軌道は射影次元59、安定化群は次元一である。半安定部分ではこの軌道が閉じ、量子点は半安定かつ軌道次元57以下だから、その閉包に量子点はない。この一例により、量子点に会う成分だけで全成分を認証する方針は除外される。半安定性と次元の比較は [閉条件の命題](https://github.com/uedakazushi/as-decidability/blob/ed9d2e9cdcee4fccacc3ba4806d26da81b12ad1f/papers/sections/product-exclusion.tex) `px-closed` を参照。さらに [複数因子の移送](https://github.com/uedakazushi/as-decidability/blob/ed9d2e9cdcee4fccacc3ba4806d26da81b12ad1f/papers/sections/nonquantum-transfer.tex) `nt-separate`、`nt-cross` はこの共同研究の四次元入力で、一般次元に量子点を含まない成分と小さい成分の交叉の持上げを与える。高次元での異なる因子数は異なる既約成分の一覧を与える。さらに [全倍率での積](https://github.com/uedakazushi/as-decidability/blob/4023a656fcaf2179a213d068b200d26f3bd560bd/papers/sections/isolated-connected.tex) の `kun-clopen` と `kun-one` により、四次元因子だけなら一つの開閉成分、一文字を加えると別成分への接続を得る。他の一覧同士の連結性は一般には未判定。
 
 ここでの確認範囲は、固定出典の仮定と証明、内部定理の適用、二分割の数え方である。全AS窓の辺の定理の上流全体の再検証、階数二以下の全分類、形式証明、新規性確認は行っていない。
 
