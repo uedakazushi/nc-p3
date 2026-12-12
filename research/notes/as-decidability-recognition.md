@@ -1,8 +1,21 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v24
+2026-12-12 / v25
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 一辺から二重みの全窓を検出する
+
+固定出典は as-decidability v0.64 の [cf-lie、cf-edge、cf-product](https://github.com/uedakazushi/as-decidability/blob/c098408ade1832f28445e887a648202ae6b70dc4/papers/sections/color-forcing.tex)、[sw-stabilizer](https://github.com/uedakazushi/as-decidability/blob/c098408ade1832f28445e887a648202ae6b70dc4/papers/sections/short-window.tex)、[fc-profile、fc-four](https://github.com/uedakazushi/as-decidability/blob/c098408ade1832f28445e887a648202ae6b70dc4/papers/sections/four-closure.tex)。標数零の代数閉体への移行は次節と同じ。一つの六関係空間 $R\subset U\otimes U'$ でトレース零の二行列 $X,Y$ に線型条件 $(X\otimes I+I\otimes Y)R\subset R$ を課し、解空間の第一成分への射影を $L\subset\mathfrak{sl}(U)$ とする。次の二つを独立に検査する。
+
+- **$1+3$** では $L+\Bbbk I$ にトレース一の階数一の行列がある。全ての二次小行列式を零にする条件で検出できる。
+- **$2+2$** では $L$ に $X^2=I$ の解がある。cf-lie の $X$ を二で割った規格化である。
+
+**適用。** 次節の $B$ に入り、apolar商の被約bar複体で内部次数四まで対角外ホモロジーが消える四窓を取る。いずれかの検査が成功すれば標準ASである。実際、cf-lie により一辺の射影安定化群に指定した二重みを第一位置に持つ乗法群がある。$Y$ には追加のスペクトル条件を要しない。sw-stabilizer から四窓へ持ち上がり、半安定性から特殊線形群への持上げはテンソルを固定する。fc-profile によって四位置の重みが揃い、fc-four により正則性も従う。従って [thm:binary-torus-windows](../../sections/binary_torus_windows.tex) が使える。前者は三生成二次三次元正則代数に中心文字を加えたものの添字反復で最小周期一、後者は thm:split-inverse-transporter の可逆チャートに入り二次PBWとなる。逆に同定理の該当する作用があればどの辺でも対応する検査が成功する。
+
+**成分被覆への帰結。** 標準ASなら [thm:all-as-semistable](../../sections/all_as_semistability.tex) とKoszul性から窓側の二仮定は自動的である。よって GLOBAL-005 / as4-component-complement で一つの $R$ から複数の窓を復元する場合も、$1+3$ の検査が成功した時点で、その辺を持つ全ての標準AS窓を周期一非交叉成分の候補から外せる。$2+2$ の検出だけでは周期一とはいえない。検査失敗から安定性や成分の未被覆も従わない。
+
+**確認範囲。** 一辺への射影と全窓への持上げの仮定を区別し、二つの行列条件と本稿の二重み定理の仮定・結論を照合した。出典側では基底変更した外積で二行列の線型条件と規格化を有理数上で検算。全成分の走査・本稿の既存分類の全依存再監査は行っていない。
 
 ## 非安定な全四窓での認識と成分の交叉
 
