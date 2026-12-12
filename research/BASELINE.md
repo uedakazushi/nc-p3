@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v236
+# 依存・一次文献・証明位置 — 2026-12-12 / v237
+
+## 四移動固定の滑らかな二次曲線
+
+sections/fixed_conic_completion.tex は conic_component_as_test.tex:thm:conic-component-as-test の全次数十分条件を、三次の関係と有限Frobenius開への延長で満たす。平面三次部分曲線がある場合は plane_cubic_mark_normality.tex を使う。四位置の印付き同型は frobenius_tensor.tex で最高テンソルへ戻す。純曲線一本では四移動恒等を四移動のKoszul類から取り、相対Hilbertスキームの固有性により全通過成分で一般辺が有限と分かる。孤立長5以上への帰結にはさらに pure_curve_finite_defect.tex と point_graph_fixed_differentials.tex、直線の周期1接続を使う。
+
+Walshへの接点には内部の terminal_image_reductions.tex:thm:scalar-minus-star-nonzero-walsh の比較族を (b,p,r,h)=(1,-5/4,-17/16,1/8) で使用。固定as4の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/SCALAR_MINUS_TWO_MIXED_COMPLETE.tex (blob 32071c76da8bfb24fca95131448ec338e3159960) の五行と非零係数、SCALAR_MINUS_TWO_MIXED_STAR_NONZERO_SQUARE.tex (blob 2cc5f14e2717fea53f20428866a3d95e9bd38391) の十方向の順序・非等方条件、SCALAR_MINUS_TWO_MIXED_STAR_ANISOTROPIC.tex (blob 79180f865806ce91fcc5e144dc94b7cb59ac66bc) の水平階数三の定理と規格化を選択照合。既採用の全次数定理の独立再監査はしていない。as4への書込みなし。verify_fixed_conic_completion.py で有理数上の平面制限、QQ(i)上の七変数の有理関数体での六関係・三次式の係数・一移動、比較族との全256係数、97での階数を検算した。新規性・全域被覆・独立監査・形式証明の確定ではない。
 
 ## 孤立点対と一辺降下
 

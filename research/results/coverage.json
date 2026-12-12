@@ -11938,6 +11938,87 @@
         "date": "2026-12-12",
         "scope": "Verified equivariant graph, half-shift sign obstruction, contraction to the closed orbit and finite support orbits."
       }
+    },
+    {
+      "id": "FIXED-CONIC-NORMAL-FORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a smooth conic mark fixed pointwise by four-shift, without a plane cubic subcurve, all AS windows are in a single seven-coefficient normal form in Walsh. All tensors in the table have both adjacent ranks six. Standard finite Frobenius is necessary and sufficient for all-degree AS in this family.",
+      "proof": "sections/fixed_conic_completion.tex:thm:fixed-conic-normal-form",
+      "dependencies": [
+        "ALL-LINE-CONIC-AND-QUINTIC-WINDOWS",
+        "SCALAR-MINUS-STAR-NONZERO-WALSH",
+        "FROBENIUS-TENSOR",
+        "PLANE-CUBIC-MARK-NORMALITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked all Schur blocks and common axis. The cubic identity extends on the open with constant rank 44. The cyclic anchor matches the internal comparison family and is smooth on the affine cone."
+      },
+      "verification": [
+        "computations/verify_fixed_conic_completion.py"
+      ]
+    },
+    {
+      "id": "FIXED-CONIC-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Indexed isomorphism with the mark is exactly a common O2 matrix and a normal scaling. Cyclic shift is explicit and its square is always isomorphic. If the conic is the sole pure part the result is unmarked.",
+      "proof": "sections/fixed_conic_completion.tex:thm:fixed-conic-orbits",
+      "dependencies": [
+        "FIXED-CONIC-NORMAL-FORM"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Reviewed uniqueness of the trace-free gauge, residual action and cyclic shift."
+      },
+      "verification": [
+        "computations/verify_fixed_conic_completion.py"
+      ]
+    },
+    {
+      "id": "FIXED-CONIC-TORUS-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the normalized marked locus, two torus weights and reflection give an integer-kernel isomorphism test, Smith stabilizers and support-face specialization criterion.",
+      "proof": "sections/fixed_conic_completion.tex:cor:fixed-conic-torus-test",
+      "dependencies": [
+        "FIXED-CONIC-ORBITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Etale frame selection requires a smooth mark and the nonzero pivots of this locus at specialization."
+      }
+    },
+    {
+      "id": "FIXED-CONIC-GENERIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every AS window whose entire pure curve is a smooth conic lies in Walsh and has finite general graph on every passing component.",
+      "proof": "sections/fixed_conic_completion.tex:cor:fixed-conic-generization",
+      "dependencies": [
+        "FIXED-CONIC-NORMAL-FORM",
+        "GRAPH-SHIFT-KOSZUL-CLASS",
+        "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked relative Hilbert specialization of lines and degrees and openness of the conditions used in the normal form."
+      }
+    },
+    {
+      "id": "FIVE-ISOLATED-FINITE-OR-PERIOD-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For nonfinite AS windows of isolated length at least five each incident component contains a minimum period one AS point or has finite general graph. Every AS point on a component avoiding period one with nonfinite general graph has isolated length at most four.",
+      "proof": "sections/fixed_conic_completion.tex:thm:five-isolated-finite-or-period-one",
+      "dependencies": [
+        "FIXED-CONIC-GENERIZATION",
+        "LARGE-INVARIANT-LINE-PERIOD-ONE",
+        "PURE-CURVE-FINITE-DEFECT",
+        "GRAPH-SHIFT-KOSZUL-CLASS",
+        "PLANE-CUBIC-MARK-NORMALITY",
+        "FIXED-IDEAL-SMOOTH-CURVE-COVER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked plane, cubic lines with transitive rotation, nonreduced supports and cotangent bound for a twisted cubic."
+      }
     }
   ]
 }
