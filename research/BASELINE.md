@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v278
+# 依存・一次文献・証明位置 — 2026-12-12 / v279
+
+## 階数六の形式の標準形と全成分の一般点からの排除
+
+finite_veronese_six_form.tex は finite_veronese_point_forms.tex の単射、finite_four_square_intersection.tex の不分岐性、finite_four_slot_evaluations.tex の非両対称成分のアフィン次元76以上を使用。Plucker直線の条件と低次関係を直接証明。標本計算・as4の追加利用なし。特殊辺の実現と階数8の排除、独立監査・形式証明・新規性確定は未確認。
 
 ## 一点における辺の余法の制限と交代形式
 
