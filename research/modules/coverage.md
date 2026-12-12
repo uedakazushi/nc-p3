@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1949。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1950。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆を保持。一般非有限で最小周期1と交わらない成分があれば全AS点で孤立点なし。一般点は純六次種数3で、横断的に一点で交わる交換二次曲線二本と、各々に長さ2で会う平面二次曲線（滑らかまたは交換二直線）の和に限る。四次の二節点交換・三角形の補証を含む。全成分被覆・全周期1接続・全点分類は未完。
+既知十七成分・固定as4全38終端像被覆を保持。一般の点対応が非有限な各AS成分は基礎体上の最小周期1のAS閉点を含む。非有限の各AS窓もそのような成分の少なくとも一つに属する。純六次の最終配置を平面二次曲線上の階数低下と三割線で排除。全成分被覆・有限域の全周期1接続・全点分類は未完。
+
+一般非有限の周期1接点は sections/quintic_septic_connection.tex の thm:sextic-plane-conic-trisecant と cor:nonfinite-generic-period-one。最後の六次配置は存在しない。有限域では sections/global_component_coverage.tex の cor:extra-finite-component-period-one-trace-gate、sections/four_cycle_quantum_component_germs.tex の thm:finite-as-edge-component-descent と thm:finite-edge-birational-involution から進む。一般非有限成分も周期1接点での別分枝を区別する必要がある。
 
 純六次の交換直線と最終配置は sections/quintic_septic_connection.tex 末尾。四次の固定長3・4で両節点の交換と三角形の補証は sections/isolated_one_curve_reduction.tex の lem:quartic-node-permutation、再現は python3 computations/verify_singular_quartic_inversion.py（SymPy 1.14、最適化なし）。
 

@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v249
+# 依存・一次文献・証明位置 — 2026-12-12 / v250
+
+## 一般非有限の周期1接点
+
+quintic_septic_connection.tex 末尾では binary_sextic_exclusion.tex、nonhyperelliptic_sextic_exclusion.tex の反対縮約とHilbert–Burchによる三割線を利用。二次曲線や二直線に対し空間を張る仮定を移さず、純関係がないことから二次曲線制限の端支持を復元し、二直線の交点は変数を逆にして別途処理した。finite_cubic_separators.tex 冒頭の余因子分解は行列式が零なら三つの交代関係があるところまでを使用。閉点への移行は all_as_semistability.tex、unrestricted_corridor_exclusion.tex、split_binary_pencil_charts.tex、smooth_quadric_quotients.tex、curve_graph_pure_exclusion.tex の非有限域の有限条件による。固定as4は周期1像から既知十七成分への包含に用い、周期1接点から通過成分の一意性を仮定しない。今回の追加は理論証明。先行証明の全検算、全稿組版、形式証明、独立監査、新規性確定は未実施。
 
 ## 節点置換の補証と純六次の残余
 
