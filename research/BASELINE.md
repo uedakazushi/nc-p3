@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v263
+# 依存・一次文献・証明位置 — 2026-12-12 / v264
+
+## 四つの平方の交叉
+
+finite_four_square_intersection.tex は finite_hilbert_double_locus.tex の垂直ファイバーと反対三文字像、finite_fixed_ring_defect.tex の固定環接次元、finite_four_slot_evaluations.tex の成分下界を使用。固定as4は追加成分の低階数での下界にのみ使用。verify_four_square_intersection.py は python-flint 0.9.0 で素体53の分裂二十点、全四つの核、全十五通りの和を検査。標数零では単元小行列の下界とWalsh成分の一般点の上界を併用する。全稿組版・全計算再実行・独立監査・形式証明・新規性確定は未実施。
 
 ## 三文字像19と中央反復
 

@@ -13577,6 +13577,95 @@
         "date": "2026-12-12",
         "scope": "Alternating Koszul equation, multiplication and induction in symmetric degree."
       }
+    },
+    {
+      "id": "FOUR-SQUARE-UNRAMIFIED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For asymmetric four-edge finite AS windows all eight oriented projections are unramified, including centers of triple rank nineteen.",
+      "proof": "sections/finite_four_square_intersection.tex:thm:four-square-unramified",
+      "dependencies": [
+        "sections/finite_hilbert_double_locus.tex:prop:hilbert-edge-birational",
+        "sections/finite_hilbert_double_locus.tex:cor:hilbert-edge-vertical-bound",
+        "sections/finite_hilbert_double_locus.tex:thm:finite-opposite-thirteen-rigidity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "The outer normalized square-root fiber is unchanged when switching the central neighbor."
+      }
+    },
+    {
+      "id": "FOUR-SQUARE-COMMON-MODEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Four smooth square images of dimension 124 inside a smooth 160-dimensional space intersect in the local window model up to smooth factors. The missing fourth image cuts precisely the Schur ideal on a triple.",
+      "proof": "sections/finite_four_square_intersection.tex:thm:four-square-common-model",
+      "dependencies": [
+        "FOUR-SQUARE-UNRAMIFIED",
+        "sections/finite_hilbert_double_locus.tex:thm:hilbert-edge-triple-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Auxiliary embedding, trace, four normalizations, frames and Artin functors."
+      }
+    },
+    {
+      "id": "FOUR-SQUARE-NORMAL-RANKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Four absolute and relative conormals have sums of dimensions 66 minus the cyclic and fixed-algebra defects respectively. Each opposite intersection has dimension at least six plus the respective defect.",
+      "proof": "sections/finite_four_square_intersection.tex:cor:four-square-normal-ranks",
+      "dependencies": [
+        "FOUR-SQUARE-COMMON-MODEL",
+        "sections/finite_fixed_ring_defect.tex:thm:finite-fixed-ring-differential"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Relative and absolute tangent counts on a surjective triple."
+      }
+    },
+    {
+      "id": "OPPOSITE-SQUARE-COMPONENT-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both opposite relative intersections on asymmetric finite AS points of an additional component of generic opposite rank ten or eleven have dimension at least twelve plus dimension excess under the fixed inputs.",
+      "proof": "sections/finite_four_square_intersection.tex:cor:opposite-square-component-test",
+      "dependencies": [
+        "FOUR-SQUARE-NORMAL-RANKS",
+        "sections/finite_fixed_ring_defect.tex:cor:finite-low-rank-fixed-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Apply the generic support estimate on a surjective triple."
+      }
+    },
+    {
+      "id": "OPPOSITE-SQUARE-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Relative intersection dimension six on one opposite pair implies formal reconstruction from the pair, relative smoothness and a unique smooth projective component of dimension 75.",
+      "proof": "sections/finite_four_square_intersection.tex:thm:opposite-square-six",
+      "dependencies": [
+        "FOUR-SQUARE-NORMAL-RANKS",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Independent relative equations and component dimension lower bound."
+      }
+    },
+    {
+      "id": "WALSH-FOUR-SQUARE-NORMALS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both opposite pairs attain the minimum at the general point of the Walsh component.",
+      "proof": "sections/finite_four_square_intersection.tex:ex:walsh-four-square-normals",
+      "dependencies": [
+        "OPPOSITE-SQUARE-SIX",
+        "WALSH-THREE-EXTERIOR-SUM",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Split sample in characteristic 53, lift by minors and generic upper bound."
+      },
+      "verification": [
+        "computations/verify_four_square_intersection.py"
+      ]
     }
   ]
 }
