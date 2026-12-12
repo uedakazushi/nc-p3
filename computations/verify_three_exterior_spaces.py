@@ -59,8 +59,27 @@ def edge(l, v):
     return q, kernel(wedge)
 
 
+def check_cross(u, v, w):
+    # The orthogonal complement uses the ordinary dot product on the split algebra.
+    opposite = nmod_mat([[a[i]*c[k] for i, k in product(K, repeat=2)]
+                         for a, c in zip(u, w)], P)
+    s = kernel(opposite.transpose())
+    assert s.ncols() == 4
+    assert nmod_mat([[s[p, i]*v[p][j] for i, j in product(K, repeat=2)]
+                     for p in X], P).rank() == 16
+    # Direct rank of psi in W tensor D, keeping all sixteen generators of UV.
+    r = kernel(nmod_mat([[b[j]*c[k] for j, k in product(K, repeat=2)]
+                         for b, c in zip(v, w)], P))
+    assert r.ncols() == 6
+    psi = nmod_mat([[sum(v[p][j]*r[4*j+k, h] for j in K)*u[p][i]*v[p][a]
+                     for h, i, a in product(range(6), K, K)] for p, k in product(X, K)], P)
+    assert psi.rank() == 44
+    print("PASS F_53: UW 16, VS 16, mixed edge rank 44")
+
+
 def main():
     u, v, w = coordinates()
+    check_cross(u, v, w)
     triple = nmod_mat([[a[i]*b[j]*c[k] % P for i, j, k in product(K, repeat=3)]
                        for a, b, c in zip(u, v, w)], P)
     assert triple.rank() == 20

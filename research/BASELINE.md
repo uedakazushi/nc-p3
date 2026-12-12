@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v260
+# 依存・一次文献・証明位置 — 2026-12-12 / v261
+
+## 異辺の核と反対写像
+
+finite_cross_edge_prolongation.tex は finite_two_word_expansion.tex の特異行列を含む反対同定、finite_three_slot_evaluations.tex の反対積の直交補の支持長、finite_square_tangent_instantons.tex の二重次数 (1,2) の完全交叉計算を使用。超過は四次元空間の外積の条件で正確に測る。verify_three_exterior_spaces.py の追加検算は python-flint 0.9.0、標数53の分裂二十点上で全十六積、直交補と中央の積、全九十六列の行列を計算。上界と非零小行列で標数零に移す。固定as4は新結果に不要。全計算再実行、全稿組版、独立監査、形式証明、新規性確定は未実施。
 
 ## 二係数の片側の像と反対位置の同定
 

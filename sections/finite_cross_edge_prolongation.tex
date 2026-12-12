@@ -1,0 +1,126 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{異なる二辺の核と反対位置の十六方向}
+\label{sec:finite-cross-edge-prolongation}
+
+四辺有限な標準有限Frobenius窓で両反対非同定、かつ $UVW=D$ とする。
+系\ref{cor:extra-finite-hilbert-locus}の追加成分ではこの中央を取れる。
+任意の完全跡で $S=(UW)^\perp$ と置く。
+定理\ref{thm:finite-opposite-product-gap}により $S$ は四次元である。
+次の二空間は $U,W$ の積と中央 $V$ のみから定まる。
+\[
+\begin{split}
+ L&=\ker(V\otimes S\longrightarrow D),\\
+ H&=\{\beta\in\operatorname{Hom}(\bigwedge^2 V,S):
+       a\beta(b,c)+b\beta(c,a)+c\beta(a,b)=0
+                      \text{ for all }a,b,c\in V\}.
+\end{split}
+\]
+これは $L$ に値を取る交代条件である。実際、後式の三つの積を
+テンソル積に戻せば $\bigwedge^3 V\to L$ を得る。
+
+\begin{theorem}[二辺の核の余分な方向]
+\label{thm:cross-edge-prolongation}
+$R_1\subset V\otimes W$ として系\ref{cor:one-sided-no-pencils}の写像
+\[
+          \psi:R_1\otimes UV\longrightarrow W\otimes UV^2
+\]
+を取る。このとき
+\[
+ \dim\ker\psi=16+\dim H,\qquad
+ \operatorname{Hom}(Z,V)\hookrightarrow\ker\psi,\quad
+               B\longmapsto w(x_U,-,-,B^*x_V).
+\]
+従って $H=0$ ならどの解も反対位置の一意な線型写像から得られる。
+この同定では可逆な線型写像に限定しない。
+\end{theorem}
+\begin{proof}
+$w(x_U,x_V,-,-)=0$ から表示の写像は核に入る。
+零となる非零の $B$ は定理\ref{thm:four-relations-ten-agreement}で
+反対位置の同定を与えるので単射である。
+
+余核を
+\[
+ (U\otimes\operatorname{Sym}^2 V\otimes W)/
+              (R_0 VW+UV R_1)
+\]
+と書く。分母は中央二位置を対称化した像の和を表す。
+実際、最初に $R_0 VW$ で割ると、$(1,2)$ 完全交叉の計算で
+$UV^2\otimes W$ が得られ、次は $\psi$ の像で割ることになる。
+この商の汎関数は、中央の二文字の一つを固定すると
+$U\otimes V\otimes W$ 上で両関係の挿入を消す。
+三文字経路商は20次元で評価が全射だから $D$ に等しい。
+従って汎関数は一意な線型写像 $F:V\to D$ により
+\[
+               (u,a,b,w')\longmapsto\tau(u a w' F(b))
+\]
+と書ける。逆にこの式の中央対称性は
+$\beta(a,b)=aF(b)-bF(a)\in S$ と同値で、両関係の挿入は自動的に消える。
+
+この $\beta$ は $H$ に入り、全ての元を得る。実際 $e\in V$ を単元に取れば、
+$F(b)=e^{-1}\beta(e,b)$ が持上げを与える。
+零の持上げは $D$ の乗法だけで20次元である。
+よって余核次元は $20+\dim H$、定義域と値域の次元は60と64なので式が従う。
+\end{proof}
+
+\begin{lemma}[一平面上の直交補]
+\label{lem:opposite-annihilator-plane}
+$0\ne b\in V$ について $S\cap\operatorname{ann} b$ は高々一次元である。
+また $S$ の非零元の支持長は6以上である。
+\end{lemma}
+\begin{proof}
+後者は定理\ref{thm:finite-three-slot-evaluations}の直交する二位置の包の下界による。
+$0\ne f\in S\cap\operatorname{ann} b$ の支持は $V$ の平面上なので長さは高々7である。
+長さ7なら完全跡で直交する $U,W$ のうち一方は平面に入る。
+これは $V$ の平面と隣接する二平面の積での長さ上界6に反する。
+よって長さ6で、$U,W$ はともに平面に入る。
+二つのそのような支持は $V$ の同じ平面切断内にあるので長さ5以上で交わる。
+$U$ 側の二平面も直線切断長の上界3により同一である。
+従って $U,V$ の二平面切断で長さ6を使い切り、二つの支持は同じである。
+独立な二元があればこの同じ長さ6の環で単元倍の比から一つの剰余値を引き、
+非零で支持長5以下の元を得て矛盾する。
+\end{proof}
+
+\begin{theorem}[直交補と中央の積による判定]
+\label{thm:cross-edge-fourteen-test}
+$H$ の任意の非零元の像次元は3以上であり、
+その誘導する $\bigwedge^3 V\to L$ の階数も3以上である。従って
+\[
+ \dim(VS)\ge14\quad\Longrightarrow\quad H=0,\qquad
+ \dim H\le 2\max(0,14-\dim(VS)).
+\]
+\end{theorem}
+\begin{proof}
+普遍点を $x\in V^*\otimes D$ と書けば条件は $x\wedge\beta=0$ である。
+像次元1で $\beta=f\omega$ とすると、非零二形式 $\omega$ による外積は
+$V^*$ 上で階数2以上であるから、$f$ が二つの一次式で消される。前補題と矛盾する。
+
+像次元2なら $\beta=f\omega+g\eta$ とし、
+二形式の鉛筆でPfaffianの根を選び $\omega$ を階数2に取れる。
+$x\wedge\beta=0$ を $V^*\wedge\omega$ で割る。
+$\eta$ が階数4なら残る写像 $V^*\to\bigwedge^3 V^*/(V^*\wedge\omega)$ は
+階数2なので、再び $g$ が二つの一次式で消される。
+$\eta$ が階数2で二つの支持平面が交わらない場合も同じである。
+残る場合は独立な $\alpha,\gamma,\delta\in V^*$ を用い
+$\omega=\alpha\wedge\gamma,\ \eta=\alpha\wedge\delta$ と書ける。
+この三つを基底に延ばし、第四の座標の係数を見ると、$f,g$ が同じ一次式で消される。
+前補題から不可能である。
+
+最後に $\bigwedge^3 V$ は体積形式を選べば $V^*$ と同一視でき、
+誘導写像の核は $y\wedge\beta=0$ を満たす $y\in V^*$ に対応する。
+独立な二元があれば全係数の二形式はその二元の外積の倍となり、既に排除した場合となる。
+よって誘導写像は階数3以上である。$\dim L=16-\dim(VS)$ なので、
+$\dim L\le2$ なら $H=0$、それ以外では四列行列の階数2以下の
+決定多様体の余次元 $2(\dim L-2)$ が $H$ の次元の上界を与える。
+\end{proof}
+
+\begin{example}[Walsh点での最大積]
+\label{ex:walsh-cross-edge-maximal}
+例\ref{ex:walsh-three-exterior-sum}の標本で $\dim UW=\dim(VS)=16$ となる。
+同じ検算コードでは、$\mathbb F_{53}$ の二十行の積行列 $UW$ の転置の核から
+$S$ の四基底を取り、$V$ との十六積を検査する。
+さらに $R_1$ の六基底と $UV$ の全十六生成元を用いて $W\otimes D$ への
+$\psi$ の行列を作ると、階数は44である。
+前二つの最大階数は例と同じ単元小行列によって標数零へ持ち上がり、
+階数44も定理\ref{thm:cross-edge-prolongation}の余核計算から従う。
+この余核計算自体には $V,Z$ の非同定は必要ない。
+\end{example}
