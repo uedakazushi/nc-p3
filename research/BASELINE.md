@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v273
+# 依存・一次文献・証明位置 — 2026-12-12 / v274
+
+## 一般平面での余剰と制限階数十一の総次数
+
+finite_veronese_multiple_lines.tex は finite_veronese_plane_section.tex の平面評価と次数、finite_opposite_conic_exclusion.tex の整曲線の次数、finite_opposite_plane_rigidity.tex の長さ8の二次評価と長さ9の一致、finite_veronese_conormal.tex の垂直接空間と像次元を使用。平面の一次関係の余核は階数二の核束で直接計算。総次数での排除は非被約構造を含む。飽和後のHilbert関数を生成四次式の倍数の階数と同一視しない。固定as4や数値標本に依存しない。全稿組版・全計算再実行・独立監査・形式証明・新規性確定は未実施。
 
 ## 共通二次曲線と長さ五での矛盾
 
