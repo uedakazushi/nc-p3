@@ -1,10 +1,12 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v238
+# 依存・一次文献・証明位置 — 2026-12-12 / v239
 
 ## 滑らかな楕円四次点成分
 
 sections/elliptic_quartic_klein_cover.tex は四移動が平行移動のとき、elliptic_two_torsion_crossing.tex の四対角計算を点グラフのねじれた終辺へ適用する。二階差が二捩れという部分は既存の opposite_curve_divisor.tex:cor:curve-divisor-monodromy とも一致。偏極は point_graph_curves.tex、埋込みなしの固定点数は point_graph_fixed_differentials.tex。非平行移動では四和写像の双対核と四つの鉛筆からの積表示、二項の階数障害を使う。
 
-欠色では polynomial_all_degree_open.tex:prop:sklyanin-component-polynomial-open と central_pbw_components.tex:thm:central-pbw-pure-square-commutative-graph の証明の水準付き曲面、thm:isolated-edge-descent と thm:pure-square-full-as-classification を使用。二重色では klein_two_doublet_supports.tex の148代表を既存入力とし、verify_elliptic_quartic_klein.py は全代表で各位置の三通りの必要条件を検査し、四比の恒等式をZZ上で確認。残る8代表は parallel_invertible_rectangles、parallel_symmetric_surface と rectangle_unrestricted_components、rectangle_component_point_geometry で既知成分に入る。完備な薄色の全係数被覆は full_thin_parallel_cover、異方向の周期1は klein_sparse_transverse、反転の同定は marked_gram_smoothing を参照。孤立長4では異方向を幾何的に排除し固定as4終端表を要しない。他の非平行移動での成分所属や個々の全通過成分は未決定。外部入力の追加、独立監査・新規性確定なし。
+欠色では polynomial_all_degree_open.tex:prop:sklyanin-component-polynomial-open と central_pbw_components.tex:thm:central-pbw-pure-square-commutative-graph の証明の水準付き曲面、thm:isolated-edge-descent と thm:pure-square-full-as-classification を使用。二重色では klein_two_doublet_supports.tex の148代表を既存入力とし、verify_elliptic_quartic_klein.py は全代表で各位置の三通りの必要条件を検査し、四比の恒等式をZZ上で確認。残る8代表は parallel_invertible_rectangles、parallel_symmetric_surface と rectangle_unrestricted_components、rectangle_component_point_geometry で既知成分に入る。完備な薄色の全係数被覆は full_thin_parallel_cover、異方向の周期1は klein_sparse_transverse、反転の同定は marked_gram_smoothing を参照。孤立長4では異方向を幾何的に排除し固定as4終端表を要しない。個々の全通過成分は未決定。外部入力の追加、独立監査・新規性確定なし。
+
+非平行移動の残りは同節の thm:elliptic-order-three-impossible、lem:elliptic-inversion-quartic、thm:elliptic-inversion-period-one。四項の加法公式は二倍写像と四点の関数の二次補間から直接証明。verify_elliptic_quartic_rotations.py では位数3を三捩れの三代表へ落とし、QQ(ζ₃)で両切断の全七次小行列式の倍数の線型包に必要式の冪が入ることと残点の階数を検算。反転の全偏極一致の場合はQQ(t)で作った多項式枠、五次行列式の整除、特殊点、巡回を検算。特殊化で次元が増えない根拠は二二次完全交叉と四項のイソジェニー表示。系の十七成分への帰結だけは既採用の ALL-GRADED-IMAGE-SEVENTEEN-COVER に依存。固定as4に変更なし。
 
 ## 四移動固定の滑らかな二次曲線
 

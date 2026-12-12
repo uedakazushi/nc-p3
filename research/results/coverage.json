@@ -12105,6 +12105,69 @@
         "date": "2026-12-12",
         "scope": "Checked the dual isogeny, support intersections, inverse block contractions and the induced orders on both pencils for the excluded order four."
       }
+    },
+    {
+      "id": "ELLIPTIC-ORDER-THREE-IMPOSSIBLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a smooth elliptic quartic point component, an order-three four-shift must be a translation.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-order-three-impossible",
+      "dependencies": [
+        "ELLIPTIC-ROTATION-PRODUCT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the three torsion orbits and exact powers of equations in the minors ideal. Only a quadric diagonal remains at rank six."
+      },
+      "verification": [
+        "computations/verify_elliptic_quartic_rotations.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-INVERSION-QUARTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Inversion gives an irreducible quartic of bad fibers in the projective four-diagonal solution space. With unequal adjacent bundles its square is the entire eight-dimensional cut determinant up to scale.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:lem:elliptic-inversion-quartic",
+      "dependencies": [
+        "ELLIPTIC-ROTATION-PRODUCT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the interpolation identity on a doubling cover, independent square classes, closed incidence, two independent evaluations and complementary pencil supports."
+      }
+    },
+    {
+      "id": "ELLIPTIC-INVERSION-PERIOD-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Inversion on the smooth elliptic quartic forces all four bundles to be four times a fixed origin, and the window has minimal period one.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-inversion-period-one",
+      "dependencies": [
+        "ELLIPTIC-INVERSION-QUARTIC",
+        "ELLIPTIC-ORDER-THREE-IMPOSSIBLE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the polynomial frames over all Legendre parameters, linear exceptional factors, rank exceptions and the rotation with inversion on one letter."
+      },
+      "verification": [
+        "computations/verify_elliptic_quartic_rotations.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-QUARTIC-GLOBAL-COVER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "One-dimensional AS graphs containing a smooth elliptic quartic have windows in the pure square, Walsh, reversible or negative components or of minimal period one. The pinned graded image cover then gives coverage by the known seventeen. No assumption on embedded, isolated or additional components.",
+      "proof": "sections/elliptic_quartic_klein_cover.tex:cor:elliptic-quartic-global-cover",
+      "dependencies": [
+        "ELLIPTIC-FOUR-KNOWN-COMPONENTS",
+        "ELLIPTIC-ROTATION-PRODUCT",
+        "ELLIPTIC-ORDER-THREE-IMPOSSIBLE",
+        "ELLIPTIC-INVERSION-PERIOD-ONE",
+        "ALL-GRADED-IMAGE-SEVENTEEN-COVER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "The last dependency is conditional only for the consequence on the seventeen, not for the four or period-one dichotomy."
+      }
     }
   ]
 }
