@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v254
+# 依存・一次文献・証明位置 — 2026-12-12 / v255
+
+## 固定環での積微分と一般の支持数
+
+finite_fixed_ring_defect.tex は four_cycle_quantum_component_germs.tex の積微分の式を用いる。被約時のHochschild同定は使用せず finite_hilbert_double_locus.tex の三枠の主束、有限平坦な完全交叉と一次変形の完全列で計算。接次元上界は finite_ternary_pair_dimension.tex による。局所環を変える族にも適用するため冪零行列の中心化代数から一点支持の次元を直接評価。階数10,11の応用は固定as4依存と finite_planar_four_seventeen.tex、finite_seventeen_site_pencils.tex の既存の全支持15,16,17以上の結論を使用。理論証明。上流計算の全再実行、全稿組版、独立監査、形式証明、新規性確定は未実施。
 
 ## 有限AS成分の一般点からの中支持3の除外
 
