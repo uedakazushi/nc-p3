@@ -1,4 +1,4 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v235
+# 依存・一次文献・証明位置 — 2026-12-12 / v236
 
 ## 孤立点対と一辺降下
 
@@ -11,6 +11,8 @@
 thm:graph-shift-koszul-class は point_graph_fixed_differentials.tex:thm:fixed-differential の被約局所完全交叉の場合を、六関係のKoszulサイクルから係数制限を使って拡張。非被約では制限射の単射を仮定しない。孤立長9・10の二次曲線を排除する際、被約枝には同定理の恒等時の次数式を、二重直線には両平面法線の積と二次式の係数を使う。n≥7は余長定理の次数4以上の上限と plane_cubic_mark_normality.tex、curve_graph_pure_exclusion.tex の全次数認証を使用。
 
 反転付き曲面は split_repeated_surface.tex の全接階数と二母数全域、reflected_collision_fibers.tex の横断指標、verify_split_repeated_surface.py の単元主元での核積行列を確認した。verify_reflected_transverse_order.py は全十二行列式の単純零をQQ[t,c]で検算する。形式消去後の十二混合項がWalsh方程式と他枝を分離する。split_simple_surface、split_surface_all_fibers、split_spectral_line_classification、split_two_eigenvalue_jordan、split_single_eigenvalue_jordan、isolated_split_component の各定理と thm:walsh-component-period-one-anchor を照合。通過成分内で母数を動かし最小周期1実点を得る段階と軌道退化を区別する。新しい外部入力・独立監査・形式証明・包括的な新規性確認はない。
+
+反転付き重複曲面は同節 thm:reflected-klein-component、cor:reflected-negative-fiber で全パラメーターの成分所属まで決定。rectangle_component_point_geometry.tex の thm:klein-bisymmetric-irreducible の総文字・四色階数と rectangle_unrestricted_components.tex の負成分次元を使用。verify_reflected_klein_twist.py は28語から両対称表示を復元し、QQ(i)(t,c)で全256語を照合。階数は総和一定により一点で足りる。reflected_collision_fibers.tex の補正二移動と同変接射影を使い、例外二曲線の全流入で交叉を判定する。直線の周期1接続は成分次元の仮定を除いた。全AS点がこれらの成分に入るとは主張しない。
 
 ## 巡回四次評価と有限点移動の表現
 

@@ -11891,7 +11891,7 @@
     {
       "id": "LARGE-INVARIANT-LINE-PERIOD-ONE",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Every component through an AS window with a four-shift invariant line meets period dividing two, and if projective dimension at least64 meets actual minimum period one. Applies to every component through a nonfinite AS point of isolated length9 or10. At lengths7 or8 avoidance requires a reflected repeated Bell point and dimension between55+n and63.",
+      "statement": "Every component through any AS point with a four-shift invariant line contains an actual minimum period one AS point, without a dimension restriction. In particular this holds for all components through nonfinite AS points with isolated length at least seven.",
       "proof": "sections/four_cycle_quantum_component_germs.tex:thm:large-invariant-line-period-one",
       "dependencies": [
         "ISOLATED-SEVEN-REGULARITY",
@@ -11899,11 +11899,44 @@
         "REFLECTED-TRANSVERSE-COMPONENT-BOUND",
         "INVARIANT-LINE-FILTERED-LIFTS-AND-OBSTRUCTIONS",
         "COMPLETE-INVERTIBLE-SPLIT-ATLAS-AND-EXTRA-SURFACE-COMPONENT",
-        "ALL-SIMPLE-AND-NO-FLIP-COLLISION-FIBERS"
+        "ALL-SIMPLE-AND-NO-FLIP-COLLISION-FIBERS",
+        "REFLECTED-KLEIN-COMPONENT"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "All split cases and Walsh anchor compared. Component membership is distinguished from orbit closure and full coverage."
+        "scope": "All split cases reviewed. The reflected case uses the full negative component inclusion. This does not assert period one lies in each orbit closure."
+      }
+    },
+    {
+      "id": "REFLECTED-KLEIN-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All reflected semisimple repeated Bell points belong to the negative component. Off c^2=1 this is the unique component and the rank locus is smooth. At both signs its only companion is Walsh and the projective completed ring is the 76-variable power series ring modulo y z_j for j=1,...,12.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:thm:reflected-klein-component",
+      "dependencies": [
+        "REFLECTED-TRANSVERSE-COMPONENT-BOUND",
+        "RECTANGLE-COMPONENT-POINT-GEOMETRY",
+        "RECTANGLE-UNRESTRICTED-COMPONENTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the all-parameter inverse twist, constant color ranks and equality of completed ideals."
+      },
+      "verification": [
+        "computations/verify_reflected_klein_twist.py"
+      ]
+    },
+    {
+      "id": "REFLECTED-NEGATIVE-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On every exceptional reflected fiber negative membership is equivalent to axis-only support in equivariant tangent coordinates. This gives four indexed types, three at u=1, all period two. Every nonexceptional fiber lies on the negative component alone.",
+      "proof": "sections/four_cycle_quantum_component_germs.tex:cor:reflected-negative-fiber",
+      "dependencies": [
+        "REFLECTED-KLEIN-COMPONENT",
+        "REFLECTED-COLLISION-ALL-ATTRACTING-FIBERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Verified equivariant graph, half-shift sign obstruction, contraction to the closed orbit and finite support orbits."
       }
     }
   ]

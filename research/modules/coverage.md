@@ -1,10 +1,10 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版1935。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版1936。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-既知十七成分・固定as4全38終端像被覆と単純印の一辺降下を保持。一次元グラフの四移動の固定イデアルをKoszul一次ホモロジーから埋込み部分も含め復元。非有限で孤立長n≥7なら平面三次の周期1または不変直線、n=9,10なら純直線のみ。反転付き重複Bell曲面の例外二曲線でWalshは滑らか、他枝は正則64次元形式空間に入る。不変直線を持つAS点の射影次元64以上の全通過成分、特に非有限n≥9の全通過成分が最小周期1実AS点を持つ。全成分被覆・全周期1接続・全点分類は未完。 直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
+既知十七成分・固定as4全38終端像被覆と単純印の一辺降下を保持。反転付き重複Bell曲面を四元群逆捻りで負成分に同定。c²≠1では負成分のみ、c²=1ではWalshと負成分が滑らかな63次元で交叉し、全流入の交叉は四軸台のみ。四移動不変な直線を持つAS点の全通過成分が次元制限なしに最小周期1の実AS点を含む。非有限で孤立長n≥7の全通過成分にも適用。全成分被覆・全周期1接続・全点分類は未完。 直接入力は four_cycle_quantum_component_germs.tex の thm:isolated-shift-separation から thm:isolated-edge-descent まで。孤立長の最適上限10は thm:sharp-isolated-length-ten。全長の元の証明は pure_curve_finite_defect.tex:thm:pure-curve-defect に一本化し、局所自己双対を追加。反転付き重複曲面の二次項とWalsh分離は thm:reflected-transverse-component-bound と computations/verify_reflected_transverse_order.py。全流入での負成分判定は thm:reflected-klein-component と cor:reflected-negative-fiber、逆捻りの検算は computations/verify_reflected_klein_twist.py。周期1接続は thm:large-invariant-line-period-one。曲線と二印は verify_isolated_edge_descent.py、最適上限は verify_sharp_isolated_ten.py。単純印を持たない域で一辺一意性は仮定しない。
 
 ## 扱う問い
 
