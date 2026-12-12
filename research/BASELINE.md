@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v265
+# 依存・一次文献・証明位置 — 2026-12-12 / v266
+
+## 反対変換の入射と九次・十次
+
+finite_veronese_incidence.tex は finite_veronese_rank_locus.tex の枠と一般ファイバー、finite_four_square_intersection.tex の全八射影、double_point_opposite_reconstruction.tex の三次小行列式による二重化を使用。九次は体上の跡、十次は平坦変形での閉性を保証する。verify_veronese_rank_differential.py の追加分は素体53で二十式の五次倍1120列、六次倍1680列を全て使い、十次の微分には四次からの下界を使う。固定as4は不要。全計算再実行・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 反対変換の制限階数
 

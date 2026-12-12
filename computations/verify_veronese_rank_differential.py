@@ -6,6 +6,22 @@ from verify_three_exterior_spaces import K, S, P, X, coordinates, matrices, kern
 from verify_configuration_intersections import change_of_square_coordinates, squares
 
 
+def check_multiples(restriction, quartics):
+    # All 20 rows of quartic coefficients, including their dependencies.
+    forms = restriction.transpose().tolist()
+    for n, rank in [(9, 200), (10, 266)]:
+        positions = {b: i for i, b in enumerate(combinations_with_replacement(K, n))}
+        columns = []
+        for multiplier in combinations_with_replacement(K, n-4):
+            dest = [positions[tuple(sorted(f+multiplier))] for f in quartics]
+            for form in forms:
+                column = [0]*len(positions)
+                for j, coeff in zip(dest, form):
+                    column[j] = coeff
+                columns.append(column)
+        assert nmod_mat(columns, P).rank() == rank
+
+
 def check(u, w):
     m = change_of_square_coordinates(u, w, P)
     ten = range(10)
@@ -19,6 +35,7 @@ def check(u, w):
                      for i, j in pairs] for a, b in pairs], P)
     restriction = mul*sym*q
     assert restriction.rank() == 15
+    check_multiples(restriction, quartics)
     shared = q*kernel(restriction)
     x = squares(u, P)
     y = x*m
@@ -34,7 +51,7 @@ def check(u, w):
                           for row in grad.tolist()])
     jac = nmod_mat(equations, P)
     assert jac.nrows() == jac.ncols() == 100 and jac.rank() == 54
-    print("PASS F_53: restriction 15, shared 5, gradients 3 at every point, differential 54")
+    print("PASS F_53: restriction 15, shared 5, gradients 3 at every point, differential 54, degrees 9/10 ranks 200/266")
 
 
 def main():

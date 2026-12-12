@@ -13742,6 +13742,80 @@
         "date": "2026-12-12",
         "scope": "Generic configuration reconstruction, shift and reversal, image dimension and local uniqueness."
       }
+    },
+    {
+      "id": "ALL-ASYMMETRIC-VERONESE-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All asymmetric finite AS windows map to an incidence of opposite transformations and quartic 15-planes with finite indexed fibers and image dimension 29 less than the projective component dimension.",
+      "proof": "sections/finite_veronese_incidence.tex:thm:all-asymmetric-veronese-incidence",
+      "dependencies": [
+        "VERONESE-COMPONENT-IMAGE",
+        "FOUR-SQUARE-COMMON-MODEL",
+        "FOUR-SQUARE-UNRAMIFIED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Commuting multiplication and marked intersection retain the point scheme even with excess."
+      }
+    },
+    {
+      "id": "VERONESE-NINTH-ELIMINATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Rank 200 in degree nine or rank 266 in degree ten is equivalent to exact scheme intersection. In that case the degree ten rank locus models the incidence formally.",
+      "proof": "sections/finite_veronese_incidence.tex:thm:veronese-ninth-elimination",
+      "dependencies": [
+        "ALL-ASYMMETRIC-VERONESE-INCIDENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Filtered complete intersection pairing at degree nine, direct summand and multiplication closure in degree ten."
+      }
+    },
+    {
+      "id": "FINITE-RANK-TWO-NINTH-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite rank at most two locus of the opposite quadratic matrix implies exact scheme intersection, also at nonreduced points.",
+      "proof": "sections/finite_veronese_incidence.tex:cor:finite-rank-two-ninth-test",
+      "dependencies": [
+        "VERONESE-NINTH-ELIMINATION",
+        "sections/double_point_opposite_reconstruction.tex:thm:double-point-opposite-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Recover the local complete intersection ideal from its square."
+      }
+    },
+    {
+      "id": "WALSH-INCIDENCE-OTHER-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The Walsh incidence component has dimension 46 and contains no other asymmetric finite AS component image. Shared exact-intersection points have degree ten differential rank at most 53.",
+      "proof": "sections/finite_veronese_incidence.tex:cor:walsh-incidence-other-components",
+      "dependencies": [
+        "WALSH-VERONESE-GENERIC-FIBER",
+        "ALL-ASYMMETRIC-VERONESE-INCIDENCE",
+        "VERONESE-NINTH-ELIMINATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Retained scheme at the boundary, dimension and local smoothness."
+      }
+    },
+    {
+      "id": "WALSH-HIGH-MULTIPLES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both Walsh sample pairs have ranks 200 and 266 in degrees nine and ten. The degree ten rank differential has rank 54 at the general point in characteristic zero.",
+      "proof": "sections/finite_veronese_incidence.tex:ex:walsh-high-multiples",
+      "dependencies": [
+        "WALSH-VERONESE-FIFTY-FOUR",
+        "VERONESE-NINTH-ELIMINATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All multipliers over F53 and injective transfer of differential constraints."
+      },
+      "verification": [
+        "computations/verify_veronese_rank_differential.py"
+      ]
     }
   ]
 }
