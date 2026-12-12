@@ -12390,6 +12390,93 @@
       "verification": [
         "computations/verify_twisted_cubic_two.py"
       ]
+    },
+    {
+      "id": "SPATIAL-TANGENT-PERIOD-ONE-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All components through any standard AS point with a graph point of tangent dimension three meet minimum period one. No finiteness assumption.",
+      "proof": "sections/isolated_two_curve_reduction.tex:prop:spatial-tangent-period-one-components",
+      "dependencies": [
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/elliptic_ore_recognition.tex:prop:ore-mark-recognition",
+        "sections/finite_quantum_closed_limits.tex:prop:maximal-tangent-closed-limits",
+        "sections/maximal_tangent_ore.tex:thm:maximal-tangent-ore",
+        "QUARTIC-DOUBLE-PAIR-JET"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the three-edge limit without requiring periodic transport of bases."
+      }
+    },
+    {
+      "id": "CUBIC-SWAPPED-SECANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In a one-dimensional graph with invariant twisted cubic, two secants including tangents cannot be exchanged by four-shift.",
+      "proof": "sections/isolated_two_curve_reduction.tex:thm:cubic-swapped-secants",
+      "dependencies": [
+        "sections/line_component_as_test.tex:thm:line-component-as-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All endpoint permutations, four-edge equations, minors and diagonal rank over the whole parameter domain."
+      },
+      "verification": [
+        "computations/verify_cubic_swapped_secants.py"
+      ]
+    },
+    {
+      "id": "ISOLATED-TWO-QUINTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A quintic pure graph at isolated length two has a plane cubic, invariant line or point of tangent dimension three.",
+      "proof": "sections/isolated_two_curve_reduction.tex:thm:isolated-two-quintic",
+      "dependencies": [
+        "CUBIC-SWAPPED-SECANTS",
+        "PURE-CURVE-FINITE-DEFECT",
+        "sections/pure_curve_finite_defect.tex:cor:integral-hull-high-degrees",
+        "sections/point_graph_fixed_differentials.tex:cor:nodal-fixed-count"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked multiplicities, genus formula, torsion on smooth branches and all line permutations."
+      }
+    },
+    {
+      "id": "QUARTIC-ZERO-GENUS-CONNECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A quartic pure graph of arithmetic genus zero contains a plane cubic, invariant line or pointwise fixed conic.",
+      "proof": "sections/isolated_two_curve_reduction.tex:lem:quartic-zero-genus-connection",
+      "dependencies": [
+        "GRAPH-SHIFT-KOSZUL-CLASS",
+        "sections/genus_one_point_marks.tex:lem:genus-one-quartic-mark",
+        "sections/pure_curve_finite_defect.tex:cor:integral-hull-high-degrees"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Reduced case and nilradical on smooth or nodal supports."
+      }
+    },
+    {
+      "id": "ISOLATED-TWO-QUARTIC-REDUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If an AS component with generically nonfinite graph avoiding minimum period one contains a point of isolated length two, its geometric generic graph has pure (2,2) hull of one of the four stated types and embedded length two. Nonidentity four-shift forces fixed length two on the hull and square-zero embedded ideal.",
+      "proof": "sections/isolated_two_curve_reduction.tex:thm:isolated-two-quartic-reduction",
+      "dependencies": [
+        "ISOLATED-TWO-QUINTIC",
+        "QUARTIC-ZERO-GENUS-CONNECTION",
+        "SPATIAL-TANGENT-PERIOD-ONE-COMPONENTS",
+        "THREE-ISOLATED-FINITE-OR-PERIOD-ONE",
+        "TWISTED-CUBIC-ALL-CONNECTION",
+        "QUARTIC-FIXED-CONORMAL-MINORS",
+        "QUARTIC-POLYGON-PERIOD",
+        "FIXED-CONIC-NORMAL-FORM",
+        "NODAL-QUARTIC-NEGATIVE-COVER",
+        "ELLIPTIC-QUARTIC-GLOBAL-COVER",
+        "LARGE-INVARIANT-LINE-PERIOD-ONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Reviewed generization, planar local equations, doubled lines, reflection and the fixed subscheme. No existence assertion."
+      }
     }
   ]
 }
