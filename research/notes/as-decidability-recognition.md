@@ -1,8 +1,36 @@
 # 外部入力：低次数からの正規構造回復と相対Noether性による認識
 
-2026-12-12 / v14
+2026-12-12 / v15
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 一般の成分認識から得る連結成分の制約
+
+一般定理は [as-decidability の成分認識](https://github.com/uedakazushi/as-decidability/blob/78ef42d99259b7b9f355d651eb9bed470c28ffb2/papers/sections/component-recognition.tex)（v0.40、`cr-irreducible`、`cr-connected`、`cr-effective`、`cr-orbits`）。内部の [大域被覆節](../../sections/global_component_coverage.tex) の `prop:as-components-generic-points`、`thm:constructible-cover-finite-certificate`、`cor:period-one-component-finite-certificate` に生成点と負の有限排除は既にある。ここでは四窓の射影有限Frobenius開部分で、全次数AS部分 K に誘導するZariski位相を使う。以下は内部定理の仮定・証明を入力とする帰結である。
+
+**全 K には少なくとも六つの連結成分がある。** 既知十七成分のうち次の五つは、未知の周囲成分も含めて他成分と K 内で交わらない。
+
+- 孤立split成分は [孤立点定理](../../sections/isolated_split_component.tex) `thm:isolated-split-component` で半安定部分が一つの周囲滑らかな軌道。[全AS半安定性](../../sections/all_as_semistability.tex) `thm:all-as-semistable` によりAS部分もこの一軌道。
+- 共役な二軌道成分 C_op⁺, C_op⁻ は大域被覆節 `thm:fourteenth-open-orbit-component` と `cor:fifteenth-conjugate-open-orbit-component` によりそれぞれ全AS点が周囲の滑らかな点で、各々にちょうど二軌道ある。
+- 三対一の二成分 I_(3,1)⁺, I_(3,1)⁻ は同節 `thm:seventeen-distinct-as-components` により各々一つのAS軌道で、他成分とのAS交叉がない。
+
+各々は K 内の既約閉部分である。他の既約成分は有限個で、その和が補集合となるので開でもある。従って各々が一つの連結成分である。二軌道の場合も一つの連結成分として数える。多項式窓はこれらの外にあるから下界六を得る。四位置基底変更群は連結で各成分を保つので、同型類集合の商位相でも同じ結論である。成分同士が射影境界で交わる可能性とは両立する。
+
+**既知十七成分のAS部分の和だけを取ると、連結成分数は六以上八以下。** 五つの孤立成分を除く十二頂点は次の三つの連結な部分にまとめられる。
+
+| 頂点数 | 既約成分 | 接続を与えるAS点 |
+| --- | --- | --- |
+| 9 | 多項式窓を含む六成分、Walsh、反転 B、負成分 C₋ | 多項式窓、Bᵢ（i²=−1）、四文字の全反可換量子窓 |
+| 2 | Bell片側反転と C₆₅ | K₀ |
+| 1 | Bell追加単純 | 一頂点 |
+
+実際、最初の六成分は大域被覆節 `thm:twelve-distinct-as-components-period-one` による。同節 `thm:matrix-ore-triple-incidence` の Bᵢ は量子・Ore・負・Walsh に同時に属する。四文字の量子交換係数を全て −1 とする窓は二次双対が可換な平方零完全交叉であり、[中心PBW節](../../sections/central_pbw_components.tex) `lem:reversible-contains-all-ci-sharp` により反転 B にも属する。ここで Bᵢ は点の名前で、反転成分 B と区別する。二頂点の接続は [Bell境界](../../sections/c_ore_bell_boundary.tex) `prop:c-ore-bell-positive-incidence` による。
+
+したがって既知部分の連結性を決める残りの検査は、表の三行を単位とした三対の和集合間のAS交叉で足りる。二辺を肯定できれば残りは不要。分離を証明するには異なるブロックの交叉上で U_N が空となる一つの N を示せばよい。大域被覆節 `prop:bar-minor-cover-certificate` の根基所属で検証できる。上界八を全 K に移すには、例えば既知十七成分の全被覆が別途必要である。未知成分を介する接続や追加の連結成分、各既約成分が周期一に会うかは、この三対の検査のみからは決まらない。
+
+**局所計算の位置付け。** [一般の量子成分](https://github.com/uedakazushi/as-decidability/blob/78ef42d99259b7b9f355d651eb9bed470c28ffb2/papers/sections/quantum-components.tex) の `qc-chart` と `qc-global` は、d=4 の単一重複・重複値非単位の場合に [四窓局所環](../../sections/four_cycle_quantum_component_germs.tex) `thm:quantum-simple-wall-full-germ` の二枝と同じ積の方程式を与える。負位置一つの共鳴には単位面が二つ必要で、負位置二つの共鳴は対応する二面値の一致である。三補正が同じ負位置を持ち、アフィン次元61,63と交叉60（射影60,62と59）を得る。既存の二枝を追加の成分に数えない。
+
+確認先は本repoの `7a6a99b5d529f2376693e043f58a1d3904f04ae3`（数学版1932）。上記の内部定理の記述と該当証明、外部定理の適用、五つの開閉性と四つの接続点を照合した。内部の全依存・外部as4係数表・全計算の再監査、三対の交叉判定、全Kの連結分割の決定は未実施。
 
 ## 結論と適用範囲
 
