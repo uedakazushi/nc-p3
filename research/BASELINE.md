@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v253
+# 依存・一次文献・証明位置 — 2026-12-12 / v254
+
+## 有限AS成分の一般点からの中支持3の除外
+
+finite_ternary_pair_dimension.tex は ternary_point_subalgebras.tex の三次重なりと評価核、純関係排除を使用。二印の計数は標数零での三次元行列のJordan形と二項四因子の安定化Lie代数、二切断の線型消去。対角印の次元は maximal_tangent_classification.tex と elliptic_tangent_windows.tex の族と特殊化、成分の下界と一般点は clifford_complete_deformation.tex を使用。この次元比較に固定as4は不要。未知成分の階数下界には直下の固定入力と finite_rank_eight_all_marks.tex、finite_rank_nine_all_marks.tex、被約時の finite_five_space_rank_one_curves.tex の結論を適用。理論証明であり上流全体の再検算、全稿組版、形式証明、独立監査、新規性確定は未実施。
 
 ## 片側対称な有限AS窓の大域所属
 
