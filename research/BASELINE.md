@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v290
+# 依存・一次文献・証明位置 — 2026-12-12 / v291
+
+## 制限階数10の排除と全域での十次判定
+
+finite_veronese_ten_divisors.tex で余因子七次元を導き、核の三次曲線からHankelに帰着。seven_cofactor_trisecant_grassmannian.tex のHankel逆行列と束、trisecant_middle_degeneracy.tex の相対三次余核の論証を使用し、八次曲面の整性を必要とする結論は用いない。計算機証明の追加・as4の追加利用・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 制限階数10の階数二曲面
 
