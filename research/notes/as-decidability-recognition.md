@@ -1,8 +1,38 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v27
+2026-12-12 / v28
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 三文字の条件と一辺の行列による全次数認証
+
+固定出典は as-decidability v0.69 の [tc-main、tc-spectrum、tc-point、tc-universal、tc-rank、tc-edge](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/three-cert.tex)、[tc-period、tc-unfold、tc-interval](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/tc-period.tex)、[tc-trace、tc-finite](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/tc-trace.tex)、[tc-partial](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/tc-partial.tex)、[sw-window、sw-stabilizer](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/short-window.tex) と [tp-inject](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/torus-projection.tex)。二次14641型のFrobenius候補であることを先に検査する。四つの六関係空間を $R_p\subset U_p\otimes U_{p+1}$ とし、矢空間は四次元とする。三条件は $C_p|_{L\otimes R_p}=-I$、$\operatorname{im}(C_p-Q)\subset L\otimes R_p$、$C_p C_{p+1}(L\otimes R_p\otimes U_{p+2})\subset L\otimes U_p\otimes R_{p+1}$ であり、補助空間 $L$ は全位置で共有する。$[N]_Q=I+Q+\cdots+Q^{N-1}$ と置く。初めの復元手順では通常graded表示や辺の有限性、安定性は使わない。
+
+**一辺から解を調べる手順。** まず補助次元一で試す。スカラー $q\ne0$ を固定し、$D_p:U_p\otimes U_{p+1}\to R_p$ を $R_p$ 上 $(1+q)I$ とする。第一辺の自由な係数は $6\cdot10=60$ 個である。
+
+1. 隣接する二辺で $X=R_p\otimes U_{p+2}$、$Y=U_p\otimes R_{p+1}$、$Z=X\cap Y$ とする。二次性と14641条件により $\dim Z=4$ で、$X/Z,Y/Z$ はともに20次元である。
+2. $D_p\otimes1$ が誘導する $Y/Z\to X/Z$ の行列 $M$ が特異ならその初期値は棄却する。可逆なら $1\otimes D_{p+1}$ が誘導する $X/Z\to Y/Z$ の行列を $qM^{-1}$ と指定し、次の辺の係数を線型に解く。tc-edge により解は高々一つである。
+3. 四段で第一辺に戻り、全て解けて初期値に一致すれば $C_p=qI-D_p$ が三文字条件を満たす。従って $q=1$ など、$1$ 以外の一の冪根でない $q$ なら標準ASである。固定した $q$ とこの周期での解の存在を調べるときは第一辺の60変数に対し、分母非零を含めて消去できる。周期を4の倍数に広げても初期変数は増えない。
+
+補助次元 $l$ と可逆な行列 $Q$ を使う場合は初期係数が $60l^2$ 個、逆行列が $20l$ 次となり、次の行列の指定は $M^{-1}(Q\otimes I_{20})$ となる。対角化不可能な $Q$ でも認証できる。特異な $Q$ の場合には一辺からの一意性を使わず、四辺の三条件を直接検査する。いずれも解が見つからないことから非正則性は結論できない。逆に三条件が成立して非正則なら、右Koszul複体の失敗する全内部次数には二以上の共通の約数があり、正のホモロジーに一文字を掛けると零になる。
+
+**周期を指定しない判定。** 補助次元一で $q\ne0$ なら、さらに最初の八辺だけで整数位置全体の解の存在を判定できる。上の手順で八段進め、四窓の射影安定化群の元 $G=(G_0,\ldots,G_3)$ を取り、
+
+$$
+ C_8=(G_0\otimes G_1)^{-1} C_0(G_0\otimes G_1)
+$$
+
+を課す。tc-edge の一意性から、第一辺の一致で以後の全ての辺も同じ操作で復元できる。実際、最初の八辺を $G$ による共役で前後に並べれば、境界は第七辺から第八辺への検査で保証される。逆向きは tc-period による。さらに [出典の区間検査の補足](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/research/NOTES.md) により、九辺すべてで最初の二条件を、八つの隣接対で第三条件を確認すれば、この共役は自動的に成立する。特に射影安定化群が有限な安定候補では、解はその群の位数の八倍を周期に持つ。これは証明書についての周期であり、標識付き代数の最小周期を与えるものではない。
+
+**安定な四窓での30変数への縮小。** 内部次数四までのbar検査を通った二次14641型の候補で、四窓の射影安定化群を有限とする。特に安定な四窓に使える。全ての正整数 $N$ で $[N]_q\ne0$ を満たす非零スカラーの解があるための必要十分条件は次の有限検査に成功することである。
+
+- tc-finite から $q=1$、周期八だけを検査すればよい。群の元の探索は不要となる。最高次を通る作用は各位置で $-I$ である。
+- 初期値 $P=D_0/2$ は $R_0$ への射影で、二つの部分トレースがともに $3I/2$ である。sw-stabilizer によれば一辺の射影安定化群も有限なので、tc-partial のリー代数は零である。従ってこの線型条件の解空間は必ず非空で、次元は $6(16-6)-2(16-1)=30$ となる。
+- この30変数だけから八段の逆行列と線型系を計算し、全て解けて $D_8=D_0$ なら成功である。分母の非消滅も課す。逆も一意復元による。安定性の代わりに、一辺の射影安定化群のリー代数が零であることを先に検査してもよい。
+
+この方法は未認証の安定な四窓を調べるための十分条件である。一般次元でのスカラーによる全被覆には [tc-zero-elliptic](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/tc-zero.tex)、[ss-obstruction、ss-uniform](https://github.com/uedakazushi/as-decidability/blob/8b0410f1a559b9bc5bdeca6c4a3f54200310d6c2/papers/sections/sklyanin-slide.tex) の正則な反例がある。反例は三次元であり、四窓での不成立や成分の不存在を意味しない。
+
+**確認範囲。** 出典の論証と四位置への添字の対応を点検。出典の code/verify_three_cert.py で可換四窓の交換写像に続く線型系が階数60であることを有理数消去で確認した。全安定候補での認証可能性、追加成分の有無、周期一表示の存在、形式証明は別の問題である。
 
 ## 四窓の初回障害と成分の余次元
 
