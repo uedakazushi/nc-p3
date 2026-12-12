@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v262
+# 依存・一次文献・証明位置 — 2026-12-12 / v263
+
+## 三文字像19と中央反復
+
+finite_rank_nineteen_module.tex は finite_binary_line_lifting.tex の直線商と第一関係の具体的持上げ、finite_hilbert_double_locus.tex の三積零化元の支持下界13、finite_cross_edge_prolongation.tex の二辺余核と反対写像を使用。中央を可換に反復する加群の証明で、元の経路代数の高次正則性は主張しない。固定as4・特定の標本に依存しない。全計算再実行、全稿組版、独立監査、形式証明、新規性確定は未実施。
 
 ## 中央直線の第一関係の持上げ
 
