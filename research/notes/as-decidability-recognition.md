@@ -1,8 +1,20 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v21
+2026-12-12 / v22
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 三表への所属と周期1非交叉成分の一辺での検査
+
+固定出典は as-decidability v0.59 の [量子型の近傍](https://github.com/uedakazushi/as-decidability/blob/eca4ef4c65ff35e08466db5efce37dbdcc2d93a0/papers/sections/quantum-neighbor.tex) の **qn-open、qn-boundary**、[成分と退化](https://github.com/uedakazushi/as-decidability/blob/eca4ef4c65ff35e08466db5efce37dbdcc2d93a0/papers/sections/quantum-incidence.tex) の **qi-components、qi-orbit、qi-model**、[超平面の三次判定](https://github.com/uedakazushi/as-decidability/blob/eca4ef4c65ff35e08466db5efce37dbdcc2d93a0/papers/sections/point-hyperplane.tex) の **pp-single、pp-cubic**。内部の [全標準AS窓の辺](../../sections/all_as_semistability.tex) の thm:all-as-semistable と、下記 v0.57 の ed-four から、標準ASなら各辺は左右それぞれ安定である。以下は複素数体上で述べる。幾何点で使う有限階数・軌道閉包の条件は、係数を含む有限生成体を複素数体に埋め込んで照合できる。
+
+**個々の標準AS点。** [三表](../../sections/quantum_universal_chambers.tex) の thm:quantum-universal-chambers が扱う量子背景 $v$ を指定する。標準AS四窓 $w$ がその三表に属する必要十分条件は、第一辺 $R_0(w)$ の $\mathrm{PGL}_4^2$ 軌道の Grassmann 多様体 $\operatorname{Gr}(6,16)$ 内の閉包が $R_0(v)$ を含むことである。実際、qi-orbit で必要な残りの検査は $R_1(w)$ の右側半安定性一つで足り、これは上記の内部入力から従う。任意の量子背景への所属は、六つの非零倍率と二位置の基底を動かして判定する。さらに三表の和の内部では、添字保持同型も射影軌道の閉包への所属も、それぞれ第一辺の軌道と軌道閉包で判定できる。この範囲で第一辺を固定して別の離散的なAS延長を探索する必要はない。
+
+**成分への適用。** 全標準AS軌跡の一つの既約成分、またはそのような成分の多重交叉の一つの既約成分を取る。これが量子点に会う必要十分条件は、第一辺への像の閉包が量子型の辺に会うことである。実際、有限候補内で閉包を取り、内部次数四までを通る開部分に制限すると、標準AS点が稠密な対応する成分を得る。$R_1$ の右側安定性はその生成点で成立するから qn-boundary が適用でき、得られる量子点も標準ASである。従って周期1部分に交わらない成分の探索では、第一辺の像の閉包が量子型を避けるものに限定できる。逆に量子型を避けても一般の周期1点との交わりは残り得る。係数を動かして得る成分内の接続と、個々の点の三表への所属は区別する。
+
+**未認証の一辺。** 量子型へ退化する六平面 $R$ が標準AS窓に延びる必要十分条件は、右側半安定な六平面 $S$ が存在し、$(R\otimes V_2)\cap(V_0\otimes S)$ の次元が四以上となることである。qi-model において $d=4$ とし、必要性には内部の辺の定理を使う。右側半安定性は第二因子の次元 1,2,3 の部分空間との交わりの上限が順に 1,3,4 となる条件である。特に純テンソルがなく、点対応の両射影が高々一点のファイバーを持ち、左射影像が平面を含む場合は、pp-cubic により移動前後の平面の零化直線で二位置を同一視し、同じ六平面を二つ並べて三次の交わりが四次元かだけを検査すればよい。成立すれば正則な中心文字を持つ周期1表示を得る。[有理数実装](https://github.com/uedakazushi/as-decidability/blob/eca4ef4c65ff35e08466db5efce37dbdcc2d93a0/code/hyperplane_edge.py) はこの一辺の仮定と零化直線を入力側で確認した場合に使える。
+
+出典側の証明と四次元での仮定の対応を点検し、上記実装の四文字での正負両例を確認した。三表の再分類、内部の辺の定理の全依存先の再監査、未知の成分の存在・不存在の決定は含まない。
 
 ## 全標準AS窓の各辺の片側安定性と中央一行列による同型判定
 
