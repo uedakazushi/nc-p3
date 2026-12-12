@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v267
+# 依存・一次文献・証明位置 — 2026-12-12 / v268
+
+## 一般平面と制限階数十二の曲線
+
+finite_veronese_plane_section.tex は finite_plane_sections_and_tangent_incidence.tex の平面長上界7、finite_nodal_cuspidal_marks.tex の直線長上界3、finite_veronese_excess.tex の射影化の閉埋込み、finite_two_word_expansion.tex の長さ10の一致を使用。一般切断のHilbert関数と純化、平面曲線のEuler標数、平面二次曲線の和をスキームで点検。固定as4・標本計算には依存しない。全計算再実行・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 制限階数十四と十三の余剰
 
