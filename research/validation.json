@@ -1,36 +1,38 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 1945,
+  "mathematical_version": 1946,
   "organization_revision": 6,
-  "scope": "既知十七成分・固定as4全38終端像被覆を保持。一般辺が非有限で最小周期1と交わらない成分では全AS点で孤立長1以下。孤立長2の最後の純四次三候補では尖点を周期1に帰着し、交換二直線と二次曲線の共点を排除、二重二次曲線は周期1または周期1実点を持つ既約二次曲面に帰着。全成分被覆・全周期1接続・全点分類は未完。",
+  "scope": "既知十七成分・固定as4全38終端像被覆を保持。孤立点を一つでも持つ標準AS窓の各通過成分は一般の点対応が有限か最小周期1のAS点を含む。従って一般辺が非有限で周期1非交叉なら全AS点で孤立長0。孤立長1の純五次を交叉長3の貼合せで、埋込み長3の完全交叉四次を固定部分と二辺移送で処理。全成分被覆・全周期1接続・全点分類は未完。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "既知十七成分・固定as4全38終端像被覆を保持。一般辺が非有限で最小周期1と交わらない成分では全AS点で孤立長1以下。孤立長2の最後の純四次三候補では尖点を周期1に帰着し、交換二直線と二次曲線の共点を排除、二重二次曲線は周期1または周期1実点を持つ既約二次曲面に帰着。全成分被覆・全周期1接続・全点分類は未完。"
+    "note": "既知十七成分・固定as4全38終端像被覆を保持。孤立点を一つでも持つ標準AS窓の各通過成分は一般の点対応が有限か最小周期1のAS点を含む。従って一般辺が非有限で周期1非交叉なら全AS点で孤立長0。孤立長1の純五次を交叉長3の貼合せで、埋込み長3の完全交叉四次を固定部分と二辺移送で処理。全成分被覆・全周期1接続・全点分類は未完。"
   },
-  "source_baseline": "research/BASELINE.md v245",
+  "source_baseline": "research/BASELINE.md v246",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/isolated_two_curve_reduction.tex:thm:cuspidal-triple-two",
-      "sections/isolated_two_curve_reduction.tex:thm:ribbon-fixed-two",
-      "sections/isolated_two_curve_reduction.tex:thm:two-isolated-finite-or-period-one",
-      "computations/verify_additive_quartics.py"
+      "sections/isolated_one_curve_reduction.tex:thm:isolated-one-quintic",
+      "sections/isolated_one_curve_reduction.tex:thm:quartic-embedded-three",
+      "sections/isolated_one_curve_reduction.tex:thm:isolated-finite-or-period-one",
+      "computations/verify_quintic_cubic_conic.py",
+      "computations/verify_additive_quartics.py",
+      "computations/verify_tacnode_length_two.py"
     ],
-    "checked": "加法群三型の貼合せと偏極、固定長、四辺消去の例外値、切断と偏微分、二辺移送、対合での既約曲面とPBW接続点の全次数正則性、幾何学的一般点から全通過成分への適用を点検。",
-    "limits": "孤立長1以下の残余被覆、全成分被覆・全周期1接続・新規性・独立監査・形式証明は未確認または未実施。"
+    "checked": "三次と二次の交叉長3の同定、偏極引戻しの次数差と全分割、円分体64組と16組、核の反復と自由係数、三重点の残留母数を点検。固定長3の局所環、接倍率と四辺の例外消去、二辺移送、全通過成分への適用を点検。",
+    "limits": "孤立点なしの非有限域と有限域の残余被覆、全成分被覆・全周期1接続・新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Gluing, all multipliers, determinants, gradients, transport and point evaluation ranks.",
-      "Split ribbon, Picard action, exceptional scalars, both cut ranks and PBW witnesses on the two quadrics.",
-      "Generic hull classification, specialization of isolated length and maximality of AS components."
+      "All length-three gluings, 64 and 16 cyclotomic pairs, common-kernel iteration, special scalar values and unipotent constant.",
+      "Local generator bound, fixed lengths and tangent multipliers, cut ranks and simultaneous transports.",
+      "Pure degree bounds, lifting of isolated factors and maximality at the generic point."
     ],
-    "retained_not_reexecuted": "既存2871件を保持、新規3件。",
+    "retained_not_reexecuted": "既存2874件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -111,12 +113,22 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "加法群三型の貼合せと偏極、固定長、四辺消去の例外値、切断と偏微分、二辺移送、対合での既約曲面とPBW接続点の全次数正則性、幾何学的一般点から全通過成分への適用を点検。"
+      "scope": "三次と二次の交叉長3の同定、偏極引戻しの次数差と全分割、円分体64組と16組、核の反復と自由係数、三重点の残留母数を点検。固定長3の局所環、接倍率と四辺の例外消去、二辺移送、全通過成分への適用を点検。"
+    },
+    {
+      "command": "/workspace/nc-p3-venv/bin/python computations/verify_quintic_cubic_conic.py",
+      "result": "PASS",
+      "scope": "All length-three gluings and cyclotomic pairs, ranks and exceptional parameter values."
     },
     {
       "command": "/workspace/nc-p3-venv/bin/python computations/verify_additive_quartics.py",
       "result": "PASS",
-      "scope": "Cuspidal and concurrent curves, ribbon scalars, both quadrics and period-one anchors."
+      "scope": "Previous length-two checks and additional length-three fixed schemes."
+    },
+    {
+      "command": "/workspace/nc-p3-venv/bin/python computations/verify_tacnode_length_two.py",
+      "result": "PASS",
+      "scope": "Previous length-two checks and additional length-three fixed schemes."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -136,58 +148,46 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 2871 previous records preserved unchanged. 2874 distinct results."
+      "scope": "All 2874 previous records preserved unchanged. 2877 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated length two and additive quartics (9 pages), plan (5 pages).",
+    "scope": "Isolated length one, quintics and embedded length three (4 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:elliptic-quartic-global-cover",
-      "cor:integral-hull-high-degrees",
-      "cor:nodal-fixed-count",
       "cor:twisted-cubic-all-connection",
-      "cor:two-window-extension",
-      "lem:genus-one-quartic-mark",
       "lem:quartic-double-pair-jet",
       "lem:quartic-fixed-conormal-minors",
-      "prop:as-components-generic-points",
-      "prop:automatic-spatial-tangent-mark",
-      "prop:maximal-tangent-closed-limits",
-      "prop:ore-mark-recognition",
-      "thm:fixed-conic-normal-form",
-      "thm:fixed-differential",
+      "lem:quartic-zero-genus-connection",
+      "prop:embedded-fixed-length",
+      "thm:cuspidal-triple-two",
       "thm:four-isolated-finite-or-period-one",
-      "thm:graph-shift-koszul-class",
-      "thm:large-invariant-line-period-one",
-      "thm:line-component-as-test",
-      "thm:maximal-tangent-ore",
+      "thm:isolated-two-quartic-reduction",
+      "thm:isolated-two-quintic",
       "thm:nodal-quartic-negative-cover",
-      "thm:plane-cubic-mark-normality",
       "thm:point-graph-curve-degree",
       "thm:pure-curve-defect",
-      "thm:quartic-digon-cover",
-      "thm:quartic-polygon-period",
       "thm:quartic-tacnode-negative",
-      "thm:three-isolated-finite-or-period-one",
-      "thm:twisted-cubic-two-connection"
+      "thm:ribbon-fixed-two",
+      "thm:tacnode-length-two",
+      "thm:two-isolated-finite-or-period-one"
     ],
-    "visual_review": "Scope pages 6–9, plan page 4.",
+    "visual_review": "Scope pages 1–4, plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 2874,
-    "current_description": "既存2871件を保持、新規3件。"
+    "result_count": 2877,
+    "current_description": "既存2874件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
   "novelty": "not_confirmed",
   "saving_scope": {
     "target": "ordinary main push, no history rewrite and no Actions invocation",
-    "shared_hub": "Previous target 334df5c6819b98663edb19e0a1022fc5d2ee54fb and hub v1.340 blob ffae6ecc4727884f7308a4cf543a74bb12b76ce5 verified by full readback. Current sync follows target save.",
+    "shared_hub": "Previous target 82ee7825905c5ef038ac8ef9ee4362646629ac5c and hub v1.341 blob d0fa1ff2647c35a929c5ab29686330e1ae547ee1 verified by full readback. Current sync follows target save.",
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   }
 }

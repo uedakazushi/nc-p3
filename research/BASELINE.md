@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v245
+# 依存・一次文献・証明位置 — 2026-12-12 / v246
+
+## 孤立点を持つ全通過成分
+
+isolated_one_curve_reduction.tex の五次は pure_curve_finite_defect.tex の prop:embedded-fixed-length、point_graph_curves.tex の偏極漸化式と孤立長2の交換割線を使用。verify_quintic_cubic_conic.py は QQ と16次円分体で交叉長3の全分割を扱い、自由係数は多項式恒等式と核束の階数で処理する。埋込み長3の純四次は quartic_polygon_period.tex の固定イデアル、孤立長2で得た二次曲線二本と加法群三型の座標、verify_additive_quartics.py と verify_tacnode_length_two.py の固定長3の計算を使用。接する二枝の保存で分母係数が異なる場合は、固定長2の定理のうち固定長によらない計算部分を使用する。孤立部分の一般化は quartic_polygon_period.tex 末尾と同じ。新たな外部入力なし。孤立点のない場合や有限辺全体の既知成分への所属は未確定。
 
 ## 孤立長2と純四次の残余
 

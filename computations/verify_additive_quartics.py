@@ -16,7 +16,7 @@ assert __debug__
 
 
 # m = 0 cusp, 1 ordinary triple, 2 ribbon. q_0=0 and q_j=jD.
-def system(m, D, r=1, u=0):
+def system(m, D, r=1, u=0, opposite=False):
     def edge(j):
         q = j * D
         p = (j + 1) * D if j < 3 else 0
@@ -37,14 +37,19 @@ def system(m, D, r=1, u=0):
                 8,
             )
         if m == 1:
-            B = 1 + ((2 * D + u) * x if j == 3 else 0)
+            B = 1 + ((2 * D + (0 if opposite else u)) * x if j == 3 else 0)
             y = R * x
             add([1 + q * x, x, x, x * x], [B**2 + p * y * B, y * B, y * B, y * y], 4)
             for i in [0, 1]:
                 k = 1 - i if j == 3 else i
                 add(
                     [1, i * x, (1 - i) * x, 0],
-                    [1 + (u * x if j == 3 else 0), k * y, (1 - k) * y, 0],
+                    [
+                        1 + ((2 * i - 1 if opposite else 1) * u * x if j == 3 else 0),
+                        k * y,
+                        (1 - k) * y,
+                        0,
+                    ],
                     2,
                 )
         if m == 2:
@@ -225,3 +230,36 @@ for D in [0, 1]:
         P = M.subs({r: -1, b: 1, d: 0})
         assert P.rank() == P.row_join(R).rank() == 6
     print("ribbon D =", D, "PASS")
+
+# Fixed length three
+from sympy import sqrt, simplify
+
+rho = (-1 + sqrt(-3)) / 2
+C, A, H = kernel((0, 0, rho, 0), 3, [])
+assert H[2, :].subs(b, 0).is_zero_matrix
+assert simplify(A.det(method="domain-ge") - a * b**2 * c * (3 * a**3 * c - b**4)) == 0
+V = cuts(C.subs({a: 0, b: 1, c: 0}).applyfunc(simplify))[0]
+assert (
+    Matrix(
+        [list(V[4 * i + j, :] + V[4 * j + i, :]) for i in range(4) for j in range(4)]
+    )
+    .applyfunc(simplify)
+    .rank()
+    == 1
+)
+C, A, H = kernel((1, 0, -1, 1, True), 3, [])
+assert H[1, :].is_zero_matrix
+C, A, H = kernel((2, 0, r, r), 3, [((2, 1), 4 * r**17 * (r - 1) ** 4 * (r + 1) ** 3)])
+assert H[3, :].is_zero_matrix
+C, A, H = kernel((2, 1, 1, 1), 5, [])
+s = c + d
+h = a * b - s * s
+assert H.extract([1, 3], [0, 1, 2, 4, 5, 7]).is_zero_matrix
+assert expand(H.extract([1, 3], [3, 6]).det() - h) == 0
+assert (
+    expand(A.det(method="domain-ge") + 2 * h**3 * (e * (a + b + 2 * s) + 2 * s * s))
+    == 0
+)
+X, Y, Z = cuts(C.subs({a: 1, b: -1, d: -c, e: 0}))[:3]
+assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
+print("fixed length three PASS")

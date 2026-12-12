@@ -118,3 +118,21 @@ for j in range(2):
     R = kronecker_product(U(j), U(j + 1)).T * L[j]
     assert (R - L[j + 1] * R[I, :]).applyfunc(expand).is_zero_matrix
 print("two transported edges PASS")
+
+# Preserved, fixed length three, nontrivial semisimple multiplier.
+r = symbols("r")
+Q, B, K, F = system(0, 0, r, 1)
+I, J = B.subs(r, 2).T.rref()[1], B.subs(r, 2).rref()[1]
+assert len(I) == len(J) == 13
+assert (
+    factor(B.extract(I, J).det(method="domain-ge"))
+    == 1024 * r**19 * (r - 1) ** 2 * (r + 1) ** 3
+)
+W = Matrix.hstack(*B.nullspace())
+assert W.cols == 3 and (B * W).applyfunc(expand).is_zero_matrix
+assert all(f.as_numer_denom()[1].is_number for f in W)
+assert all(list(sy.eye(3).row(i)) in W.tolist() for i in range(3))
+assert (
+    (F * Matrix(8, 8, K * W * Matrix([a, b, c])))[3, :].applyfunc(expand).is_zero_matrix
+)
+print("fixed length three PASS")
