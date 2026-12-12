@@ -12315,6 +12315,81 @@
         "date": "2026-12-12",
         "scope": "Checked the cusp differential, all supports, fixed lengths and the component argument."
       }
+    },
+    {
+      "id": "TWISTED-CUBIC-TWO-NORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At isolated length two with pure twisted cubic the residual binary tensor lies on the rank-five quadric AE=4(e^2-b^2-h^2) in the stated simultaneous coordinates.",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-normal",
+      "dependencies": [
+        "GRAPH-SHIFT-KOSZUL-CLASS",
+        "PURE-CURVE-FINITE-DEFECT",
+        "QUARTIC-DOUBLE-PAIR-JET",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "sections/twisted_cubic_line_modules.tex:prop:twisted-cubic-secant-cubic",
+        "sections/elliptic_binary_cubic_pencils.tex:thm:elliptic-binary-cubic-pencils",
+        "sections/ternary_point_subalgebras.tex:thm:ternary-point-subalgebras",
+        "sections/split_binary_pencil_charts.tex:thm:split-binary-pencil-charts"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Secant determinant with multiplicities, all adjacent divisor types, opposite zeros and two-cut rank conditions."
+      },
+      "verification": [
+        "computations/verify_twisted_cubic_two.py"
+      ]
+    },
+    {
+      "id": "TWISTED-CUBIC-TWO-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite tests and the projective triple [b:e:h] classify all these windows up to indexed isomorphism. The minimal period is the orbit length under [-h:-e:b].",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-orbits",
+      "dependencies": [
+        "TWISTED-CUBIC-TWO-NORMAL",
+        "sections/split_binary_pencil_charts.tex:cor:all-one-dimensional-point-graphs"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the diagonal normalizer, zero product case, simultaneous rotation and the hypotheses of the all-degree input."
+      },
+      "verification": [
+        "computations/verify_twisted_cubic_two.py"
+      ]
+    },
+    {
+      "id": "TWISTED-CUBIC-TWO-CONNECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All these windows belong to a common AS component containing the period-one AS point A=E=2, b=h=0, e=1.",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-connection",
+      "dependencies": [
+        "TWISTED-CUBIC-TWO-ORBITS",
+        "QUARTIC-DIGON-COVER",
+        "sections/global_component_coverage.tex:prop:as-components-generic-points"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked both cubic minor spaces, all opens off the curve, overlaps, generic reducedness and maximality."
+      },
+      "verification": [
+        "computations/verify_twisted_cubic_two.py"
+      ]
+    },
+    {
+      "id": "TWISTED-CUBIC-ALL-CONNECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For every isolated length, a standard AS window with pure twisted cubic lies in the quadric family or has minimum period one. Thus a component disjoint from minimum period one cannot have this generic pure graph.",
+      "proof": "sections/twisted_cubic_two.tex:cor:twisted-cubic-all-connection",
+      "dependencies": [
+        "TWISTED-CUBIC-TWO-NORMAL",
+        "TWISTED-CUBIC-TWO-CONNECTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Checked the homogeneous exception and both Schur complements for all fourth roots at tangent dimension three."
+      },
+      "verification": [
+        "computations/verify_twisted_cubic_two.py"
+      ]
     }
   ]
 }

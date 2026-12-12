@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v241
+# 依存・一次文献・証明位置 — 2026-12-12 / v242
+
+## 有理正規三次と孤立長2
+
+twisted_cubic_two.tex は graph-shift-koszul-class、fixed-differential、pure-curve-defect を使用。割線三次式の非消滅は elliptic_binary_cubic_pencils.tex の平面像排除、二グラフの物理座標と接点は split_binary_pencil_charts.tex の二つの証明を参照。三支持の巡回移送は ternary_point_subalgebras.tex、全次数は cor:all-one-dimensional-point-graphs。成分接続は global_component_coverage.tex の一般化閉性による。
+
+verify_twisted_cubic_two.py では有理数係数の多項式・有理関数で各Schur補元、六項の辞書式消去、対称行列式と例外パラメータ、二次超曲面の階数を検算。周期1の実例はQQ上で次数5までの交わり・両側ファイバー・曲線外三開のイデアルを検査し、巡回と接次元3の四乗根にはQQ(i)も使用。全特殊点の通過成分、成分名の同定、独立監査、新規性確定は未実施。新たな外部入力なし。
 
 ## 節点四次と二枝接点と孤立長3
 
