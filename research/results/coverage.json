@@ -20330,7 +20330,7 @@
       ],
       "dependency_review": {
         "date": "2026-12-13",
-        "scope": "Compute the kernel on the symmetric bidegree (2,2) quotient and lift the full span of quartic minors from characteristic 101."
+        "scope": "Compute the kernel on the symmetric bidegree (2,2) quotient. The quartic minors span 105 of 126. Lift the full degree-seven ideal piece of dimension 792 from characteristic 101."
       },
       "verification": [
         "computations/verify_free_genus_six_quadrics.py"
@@ -20634,6 +20634,71 @@
         "date": "2026-12-13",
         "scope": "Count embeddings by adjunction and duality. Subtract automorphisms, including maps from quotient to subobject for a degree four quotient."
       }
+    },
+    {
+      "id": "FREE-INTEGRAL-PENCIL-FAMILIES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Degree four pencils move in at most two dimensions, at most one for planar singularities. With only planar double points, pencils with endomorphism excess two are finite.",
+      "proof": "sections/finite_free_integral_contact.tex:lem:free-integral-pencil-families",
+      "dependencies": [
+        "FREE-INTEGRAL-LOW",
+        "FREE-PENCIL-TRACE-LENGTH",
+        "FREE-INTEGRAL-PENCILS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use projection centers and canonical spans of length three subschemes, then classify local orders by the valuation of the trace zero operator."
+      }
+    },
+    {
+      "id": "FREE-CONTACT-CODIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Embedding dimension at least three costs five dimensions. A planar point of multiplicity at least three costs four.",
+      "proof": "sections/finite_free_integral_contact.tex:lem:free-contact-codimension",
+      "dependencies": [
+        "FREE-RANK-TWO-MODEL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use the normal projection and count isotropic planes of the second fundamental form for both contact ranks."
+      }
+    },
+    {
+      "id": "FREE-CONTACT-NECESSARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "An integral singular candidate needs codimension one or two and a rank at most three canonical quadric, with a positive dimensional family in codimension two.",
+      "proof": "sections/finite_free_integral_contact.tex:lem:free-contact-necessary",
+      "dependencies": [
+        "FREE-INTEGRAL-PENCIL-FAMILIES",
+        "FREE-CONTACT-CODIMENSION",
+        "FREE-INTEGRAL-DIMENSION",
+        "FREE-PENCIL-TRACE-LENGTH",
+        "FREE-GENUS-SIX-SPECIAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Recover a pencil from its rank three quadric. Use the Petri differential for invertible pencils without such a quadric."
+      }
+    },
+    {
+      "id": "FREE-NO-INTEGRAL-SECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "None of the four rank two sections can be integral curves on generically finite asymmetric AS components with free period two action.",
+      "proof": "sections/finite_free_integral_contact.tex:thm:free-no-integral-section",
+      "dependencies": [
+        "FREE-CONTACT-NECESSARY",
+        "FREE-GENUS-SIX-NO-QUADRIC",
+        "FREE-NO-SMOOTH-SECTION",
+        "FREE-CANONICAL-QUADRICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Test both contact orbits and avoid every divisor in the rank two contact Grassmannian using a complete line and properness."
+      },
+      "verification": [
+        "computations/verify_free_contact_line.py",
+        "computations/verify_free_genus_six_quadrics.py"
+      ]
     }
   ]
 }

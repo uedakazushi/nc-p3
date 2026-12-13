@@ -1,5 +1,6 @@
 """Canonical quadrics on the ordered rank-two section, reduced modulo 101."""
 from itertools import combinations, combinations_with_replacement, product
+from math import prod
 from flint import nmod_mat as Mat
 
 p=101
@@ -55,6 +56,32 @@ def kernel():
     return H
 
 
+def check_sevenths(values, prime):
+    """Recover quartic coefficients, then multiply spans by the six variables."""
+    grid = [e for e in product(range(5), repeat=6) if sum(e) == 4]
+    assert len(grid) == 126 and values.rank() == 105
+    vand = Mat([[prod(pow(u,i,prime) for u,i in zip(e,f)) % prime
+                 for f in grid] for e in grid], prime)
+    coeff = (vand.inv()*values).transpose().tolist()
+    for degree, dimension, target in [(5,252,246),(6,462,461),(7,792,792)]:
+        exps = [e for e in product(range(degree+1),repeat=6) if sum(e)==degree]
+        pos = {e:i for i,e in enumerate(exps)}
+        assert len(pos) == dimension
+        shifts = [[pos[tuple(t+int(i==j) for i,t in enumerate(v))] for v in grid]
+                  for j in range(6)]
+        rows = []
+        for a in coeff:
+            for shift in shifts:
+                y = [0]*dimension
+                for u,v in zip(a,shift):
+                    y[v] = u
+                rows.append(y)
+        reduced,r = Mat(rows,prime).rref()
+        assert r == target
+        print("degree", degree, "rank", r, "of", dimension)
+        grid,coeff = exps,reduced.tolist()[:r]
+
+
 def minors(H):
     ix=list(combinations(range(6),4))
     grid=[e for e in product(range(5),repeat=6) if sum(e)==4]
@@ -63,8 +90,8 @@ def minors(H):
         M=sum((z*h for z,h in zip(e,H)),Mat(6,6,p))
         rows.append([Mat(4,4,[M[i,j] for i in a for j in b],p).det()
                      for a,b in combinations_with_replacement(ix,2)])
-    assert len(grid)==126 and Mat(rows,p).rank()==105
-    print("PASS: symmetric products 40, total 55, kernel 6, quartics 105")
+    check_sevenths(Mat(rows,p),p)
+    print("PASS: symmetric products 40, total 55, kernel 6, quartics 105 of 126, sevenths 792 of 792")
 
 
 if __name__=='__main__':
