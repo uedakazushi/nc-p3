@@ -1,0 +1,97 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二射影の共通核と純テンソル}
+\label{sec:finite-two-mark-pure}
+
+ここでも未知の一般有限非対称成分の幾何学的一般点で許容二印を取る。
+二射影 $P_0,P_1$ は $N$ 上で考える。
+
+\begin{lemma}[共通核の二つの直線]
+\label{lem:two-mark-common-scalar}
+$\ker P_0\cap\ker P_1$ の次元は $V_1,V_2$ のうち零であるものの個数である。
+\end{lemma}
+\begin{proof}
+全行列値がスカラーの元を三段目に代入すると、
+$X,Z$ だけの条件と $Y,T$ だけの条件に分かれる。
+$X_x=(x^t a)I,\ Z_z=(z^t b)I$ なら条件は
+\[
+            (x^t a)f=b x^tg,\qquad
+            (x^t a)i=h x b^t .
+\]
+全ブロック非零なので非零解では $a,b$ とも非零で、ある列 $c,d$ により
+\[
+           g=a d^t,\quad f=b d^t,\quad h=c a^t,\quad i=c b^t
+\tag{1}
+\]
+となる。これは $V_1=0$ と同値である。実際、二切断で階数1なので
+共通テンソルは純テンソルで、各因子の倍率は等式により (1) に揃えられる。
+$a,b$ は共通倍率を除き一意である。巡回して他方も同様である。
+\end{proof}
+
+\begin{lemma}[純テンソルの底の次元]
+\label{lem:two-mark-pure-base}
+$V_1,V_2$ の一方が零なら $b_*\le18$、両方零なら $b_*\le17$ である。
+\end{lemma}
+\begin{proof}
+$V_1=0$ とする。補題\ref{lem:two-mark-zero-nineteen}の証明により
+(1) と可換な $C,D$ を取り、
+\[
+          U_0=I+i(CD)^{-1}g,\qquad U_0 A,\ U_0 B\ \text{は可換}
+\]
+とすれば全候補を覆う。$U_0$ は可逆であり、残りの四辺の行列は隣接式で決まる。
+逆にこの入力で隣接式と反対二式を満たす。
+実際、$gi=h^tf^t$、$AB+jm=A U_0 B$、$BA+k^tl^t=B U_0 A$ である。
+可逆条件を課したこの族は既約で、次元は $7+6+6=19$ である。
+可換二行列の空間は第一が非スカラーならその一次以下の多項式で第二を表す。
+第一がスカラーでも第二を固定し、その中心化環内で第一を非スカラーに動かせる。
+従って可換対は既約である。
+
+両項零なら $h^t,g$ の共通像直線と $k,m$ の共通像直線がある。
+$C,D$ はともに後者を前者に送る。比例しなければ可換性からこの前者は
+$CD^{-1}$ の固有直線で $C,D$ がともに保つ。
+その零化直線が補題\ref{lem:two-mark-singular-types}の禁止条件に反する。
+従って $C,D$ は比例し、巡回して $A,B$ も比例する。
+ゆえに $7+5+5=17$ が上界である。
+
+一方だけ零で $b_*=19$ なら上記既約族の一般点で
+\[
+            \{n\in\ker M: Q_4(n)\in kV_2\}
+\tag{2}
+\]
+が次元8以上となる。定理\ref{thm:two-mark-eight}と
+補題\ref{lem:two-mark-scaling}から、底を倍率で広げてもこの条件は保たれる。
+
+\path{computations/verify_two_mark_pure.py} で次の入力を標数101で使う。
+\[
+\begin{gathered}
+ a^t=(2,5),\ c^t=(9,8),\ b^t=(6,14),\ d^t=(21,13),\\
+ C=\operatorname{diag}(3,7),\ D=\operatorname{diag}(8,16),\qquad
+ U_0 A=\begin{pmatrix}21&14\\1&6\end{pmatrix},\quad U_0 B=U_0 A+5I .
+\end{gathered}
+\]
+$R,S$ の行列式は順に21と85である。
+三段目は階数24で、八次元の核の基底と二基底の和で二次係数を取り出すと
+$Q_4$ の値の線型包は六次元である。
+全行列の逆は還元して定義されるので、同じ整数入力を標数零に持ち上げられる。
+そこで、さらに一般の入力でも、階数24以上である。
+階数が上がれば既に (2) は次元7以下である。
+24のままなら、非零の同じ小行列式を主元にして核を基底化でき、
+二次係数の階数は一般に6以上となる。従って八次元の核全体で
+$Q_4$ が直線に入ることはなく、やはり (2) に反する。
+巡回で残る場合も従う。
+\end{proof}
+
+\begin{corollary}[下限での同時単射]
+\label{cor:two-mark-joint-injection}
+$d=8+l$ なら $V_1,V_2$ とも非零で
+$(P_0,P_1)$ は核全体で単射である。
+$b_0\le19$ なら
+\[
+             1+l\le\dim\ker P_i\le7,\qquad i=0,1 .
+\]
+\end{corollary}
+\begin{proof}
+一項だけ零なら定理\ref{thm:two-mark-projective-cone}で
+$d\ge27+l-b_0\ge9+l$、両項零なら同じく $d\ge26+l-b_0\ge9+l$ である。
+従って共通核は零で、系\ref{cor:two-mark-eight-trace}の上界7から
+各核の下界が従う。他方の射影はこの核で単射なので上界も従う。
+\end{proof}

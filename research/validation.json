@@ -1,33 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2174,
+  "mathematical_version": 2175,
   "organization_revision": 6,
-  "scope": "未知の一般有限非対称成分で d=8+l なら反対二位置の各跡零射影は次元8以下。底の像が19以下なら7以下。二つの縮約の扱いを訂正。",
+  "scope": "未知の一般有限非対称成分で d=8+l なら二つの反対跡零射影は合わせて単射。定数項の一方が零なら d≥9+l。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "未知の一般有限非対称成分で d=8+l なら反対二位置の各跡零射影は次元8以下。底の像が19以下なら7以下。二つの縮約の扱いを訂正。"
+    "note": "未知の一般有限非対称成分で d=8+l なら二つの反対跡零射影は合わせて単射。定数項の一方が零なら d≥9+l。"
   },
-  "source_baseline": "research/BASELINE.md v474",
+  "source_baseline": "research/BASELINE.md v475",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_two_mark_trace_free.tex:lem:two-mark-three-rows",
-      "sections/finite_two_mark_trace_free.tex:thm:two-mark-no-eight-projection",
-      "sections/finite_two_mark_trace_free.tex:cor:two-mark-eight-trace"
+      "sections/finite_two_mark_pure.tex:lem:two-mark-common-scalar",
+      "sections/finite_two_mark_pure.tex:lem:two-mark-pure-base",
+      "sections/finite_two_mark_pure.tex:cor:two-mark-joint-injection"
     ],
-    "checked": "数学版2173の二項の縮約を同じ直線に入れた箇所を訂正。両項の縮約を別々に算出。三行の交代形式と縮約次元の全場合、反対交換の仮定、錐の下限での像を点検。数学版2172以前への依存逆流なし。",
+    "checked": "全スカラー解の四式、巡回、可換対の既約性、両項零での禁止直線、階数24からの跳びと八次元核上での二次係数の階数、倍率で広げた底を点検。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Separate the two contractions. At equality the cone is the whole kernel, with image in a line unless the base dimension is twenty."
+      "All scalar odd equations split into two independent pure-tensor tests.",
+      "Two commuting pairs, forbidden common eigenline, nonzero minors and specialization in the irreducible pure locus.",
+      "Use both bounds on the saturated base and the cone dimension with zero or nonzero constant."
     ],
-    "retained_not_reexecuted": "既存3711 IDを保持し末尾二件の仮定と結論を訂正、新規1件。",
+    "retained_not_reexecuted": "既存3712件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -108,7 +110,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "数学版2173の二項の縮約を同じ直線に入れた箇所を訂正。両項の縮約を別々に算出。三行の交代形式と縮約次元の全場合、反対交換の仮定、錐の下限での像を点検。数学版2172以前への依存逆流なし。"
+      "scope": "全スカラー解の四式、巡回、可換対の既約性、両項零での禁止直線、階数24からの跳びと八次元核上での二次係数の階数、倍率で広げた底を点検。"
+    },
+    {
+      "command": "python3 computations/verify_two_mark_pure.py",
+      "result": "PASS",
+      "scope": "F101: invertible products, odd rank 24, quadratic rank 6."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -128,12 +135,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3711 previous IDs retained. Two corrected statements and reviews. 3712 distinct results."
+      "scope": "All 3712 previous records preserved unchanged. 3715 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction including separate contraction ranks and the conditional projection bounds (531 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction including the pure tensor base and joint injection (532 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -243,14 +250,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 385–388 and plan page 4.",
+    "visual_review": "Scope pages 388–390 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3712,
-    "current_description": "既存3711件を保持、新規1件。"
+    "result_count": 3715,
+    "current_description": "既存3712件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
