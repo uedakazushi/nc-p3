@@ -134,8 +134,10 @@ def compute():
     U = {g: mul(P, ar(M.diff(g))) for g in sub}
     assert all(sum(U[g][i][i] for i in range(32)) == 0 for g in sub)
     res = {}
-    for l, r in [(u, w), (u, y), (v, w), (v, y), (w, y)]:
+    for l, r in [(u, w), (u, y), (v, w), (v, y), (w, y), (u, v)]:
         J = d * trace(P, ar(M.diff(l).diff(r))) - trace(U[l], U[r])
+        if (l, r) == (u, v):
+            J = J - polynomial(2 * (k - 1)) * d * d / polynomial(k * t)
         if l == w:
             J = J - polynomial(2 * (k - 1)) * d * d / polynomial(k * z)
         q = J * polynomial(S0) / (4 * d * d)
@@ -160,6 +162,13 @@ def verify(data):
     assert s.cancel(H.det() - k**2 * t**2 * m * (k - 1) ** 2) == 0
     assert s.cancel(H.trace().subs(t, 0) - (k - 1) * (f - 1) * a) == 0
     assert s.cancel(H.trace() ** 2 - 4 * H.det()) != 0
+    p1 = s.cancel(data["uv"].subs(t, 0) / (k - 1))
+    H1 = s.Matrix(
+        [[p1, -S0.coeff(t, 0) / k], [S0.coeff(t, 2) / k, p1 - S0.coeff(t, 1) / k]]
+    )
+    assert s.cancel(H1.det() - k**2 * z**2 * m * (k - 1) ** 2) == 0
+    tr = (k - 1) * ((e - 1) * a + k**2 * z**2 * (f - 1) * (f - k))
+    assert s.cancel(H1.trace() - tr) == 0
     for g in ["u", "v"]:
         U = data[g + "w"]
         V = data[g + "y"]
@@ -192,7 +201,7 @@ def verify(data):
         L - a * s.Matrix([[-b * c / k, a * h / k**2], [a * h / k**2, -b * c / k]])
     ).applyfunc(s.cancel) == s.zeros(2)
     print(
-        "PASS: inverse, five mixed coefficients, two flag lines and polar initial terms."
+        "PASS: inverse, six mixed coefficients, two flag lines and polar initial terms."
     )
 
 

@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2167。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2168。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-未知の一般有限非対称成分で底21なら二印のスペクトル像は次元1以下。同跡曲面を両順の可換条件まで落とし、対角・可換入力の鉛筆で排除。
+底21でスペクトル像1以下。異跡で一組が1を含まない単根対なら他方は重根1。単根1の二次切断と重根のスカラー極限で証明。
+
+finite_two_mark_scalar_limit.tex。python3 computations/verify_two_mark_diagonal_jets.py（NumPy、SymPy、python-flint）。両旗の対角点の二次ブロックを検査。重根1を他の重根と区別。
 
 finite_two_mark_equal_surface.tex。python3 computations/verify_two_mark_equal_surface.py と python3 computations/verify_two_mark_equal_commuting.py（NumPy、SymPy、python-flint）。二列の小行列式、単冪の二隅、両順の可換対と例外因子を検査。
 
