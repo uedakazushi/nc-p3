@@ -23353,6 +23353,84 @@
       "verification": [
         "computations/verify_two_simple_marks.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-BINARY-SIXTEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Forgetting the second factorization gives a binary form of degree sixteen. Its homogeneous factors over the rational function field over Q have degrees divisible by four.",
+      "proof": "sections/finite_two_mark_dominance.tex:lem:two-mark-binary-sixteen",
+      "dependencies": [
+        "TWO-SIMPLE-NORMAL-BASE",
+        "TWO-SIMPLE-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Four copies of each inverse block and nonzero specialization to the fourth power of an irreducible quartic in characteristic 41."
+      },
+      "verification": [
+        "computations/verify_two_mark_dominance.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-WALSH-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A marked Walsh component dominates the twenty-three dimensional data. Its image in the two-mark base has dimension 24 and generically the kernel is four-dimensional with an integral complete intersection of two quadrics.",
+      "proof": "sections/finite_two_mark_dominance.tex:lem:two-mark-walsh-pencil",
+      "dependencies": [
+        "TWO-SIMPLE-DIMENSION",
+        "TWO-SIMPLE-RANK-DROP",
+        "TWO-MARK-BINARY-SIXTEEN",
+        "WALSH-FULL-COMPONENT-PERIOD-GERMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Split reduction at 53, two selected marks, independent rows, pencil ranks, open conditions and equality of dimension bounds."
+      },
+      "verification": [
+        "computations/verify_two_mark_dominance.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-DOMINANT-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over the rational function field over Q the binary determinant is proportional to an irreducible quartic to the fourth power. All four geometric roots and their solutions over generic data lie on the Walsh component.",
+      "proof": "sections/finite_two_mark_dominance.tex:thm:two-mark-dominant-walsh",
+      "dependencies": [
+        "TWO-MARK-WALSH-PENCIL",
+        "TWO-MARK-BINARY-SIXTEEN",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Order at least four, conjugacy, residual scaling and Galois invariance from a unique component through a rational point."
+      }
+    },
+    {
+      "id": "TWO-MARK-OPEN-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the indicated chart with nonzero binary form the singular matrix has rank at most 28. At rank 28 with two coprime homogenized quadrics all solutions belong to Walsh.",
+      "proof": "sections/finite_two_mark_dominance.tex:cor:two-mark-open-walsh",
+      "dependencies": [
+        "TWO-MARK-DOMINANT-WALSH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Pure dimension and dominance with finite projective fibers, flat affine part of the projective complete intersection."
+      }
+    },
+    {
+      "id": "TWO-MARK-ROOT-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a root of multiplicity m of the nonzero specialized quartic the matrix rank is between 32-4m and 28.",
+      "proof": "sections/finite_two_mark_dominance.tex:cor:two-mark-root-bound",
+      "dependencies": [
+        "TWO-MARK-OPEN-WALSH",
+        "TWO-MARK-DOMINANT-WALSH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Proper fourth power image and local determinant order."
+      }
     }
   ]
 }
