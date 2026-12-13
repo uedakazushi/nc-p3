@@ -18091,6 +18091,66 @@
       "verification": [
         "computations/verify_common_cubic_walsh.py"
       ]
+    },
+    {
+      "id": "VERONESE-ONE-RAY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a reduced mark a cubic cone with this vertex cannot miss only points on one ray under full middle supports and finite opposite cofactor loci.",
+      "proof": "sections/finite_veronese_line_condition.tex:lem:veronese-one-ray",
+      "dependencies": [
+        "FINITE-CUBIC-SEPARATORS",
+        "FINITE-CUT-POINT-EXT-AND-RECIPROCAL-CUBICS",
+        "FINITE-RANK-TWO-NINTH-TEST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use the nonzero gradient formula for rank two, exchange symmetry for two rank one values, and the pure relation obstruction for a single missed point."
+      }
+    },
+    {
+      "id": "VERONESE-RADIAL-ZEROS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A plane projective vector field of homogeneous degree d with finite zero locus has zero length d squared plus d plus one. Scalar linearizations are absent for d=1 and occur at most four times for d=2.",
+      "proof": "sections/finite_veronese_line_condition.tex:lem:veronese-radial-zeros",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Euler sequence and second Chern class. Three noncollinear scalar zeros force a diagonal quadratic vector field modulo radial fields."
+      }
+    },
+    {
+      "id": "VERONESE-SIX-TRISECANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For reduced marks under the given support and cofactor hypotheses, failure of the line condition forces at least eighteen points each on at least six trisecants.",
+      "proof": "sections/finite_veronese_line_condition.tex:prop:veronese-six-trisecants",
+      "dependencies": [
+        "VERONESE-ONE-RAY",
+        "VERONESE-RADIAL-ZEROS",
+        "OPPOSITE-SQUARE-SEVEN-GAP",
+        "DOUBLE-POINT-OPPOSITE-RECONSTRUCTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The first derivative on the projection plane has scalar linearization in each trisecant direction. Handle common factors of degrees three, two and one, then bound the number of identically zero derivatives by two."
+      }
+    },
+    {
+      "id": "VERONESE-REDUCED-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The exceptional reduced configuration locus has dimension at most 27. Every generically reduced asymmetric finite AS component satisfies the line conditions in all positions generically, giving two Veronese images and formal recovery.",
+      "proof": "sections/finite_veronese_line_condition.tex:thm:veronese-reduced-lines",
+      "dependencies": [
+        "VERONESE-SIX-TRISECANTS",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO",
+        "FINITE-NINETEEN-EXCLUDED",
+        "DOUBLE-SEXTIC-TWO-IMAGES",
+        "VERONESE-AMBIENT-PENCIL",
+        "VERONESE-AMBIENT-LIFTING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Order the points uniformly for each fixed incidence pattern. The mean cost is 512/429 for each of eighteen points, giving 3930/143 in total, below the AS minimum of thirty."
+      }
     }
   ]
 }
