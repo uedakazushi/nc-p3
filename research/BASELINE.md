@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v341
+# 依存・一次文献・証明位置 — 2026-12-13 / v342
+
+## 一軸の束条件と全次数判定
+
+single_axis_instanton_dichotomy.tex で一軸の全AS窓を分類。台帳の FINITE-WALSH-TWO-TORSION と REFLECTION-ALL-PENCIL-CLASSIFICATION の依存先を本文通り ELLIPTIC-REVERSIBLE-PENCIL に訂正。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 二移動と全AS交叉
 

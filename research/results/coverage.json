@@ -19183,7 +19183,7 @@
         "FINITE-WALSH-REFLECTION-TEST",
         "FINITE-JOINT-MONAD-BOUND",
         "FINITE-ONE-SYMMETRY-CHARGE-FOUR-INSTANTON",
-        "ELLIPTIC-PENCIL-ALL-DEGREE-REGULARITY",
+        "ELLIPTIC-REVERSIBLE-PENCIL",
         "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-integral-boundary",
         "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-polygons"
       ],
@@ -19281,7 +19281,7 @@
         "BISYMMETRIC-SIX-OR-EIGHT",
         "SYMMETRIC-FROBENIUS-CHART",
         "SYMMETRIC-CHART-ISOM",
-        "ELLIPTIC-PENCIL-ALL-DEGREE-REGULARITY",
+        "ELLIPTIC-REVERSIBLE-PENCIL",
         "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction",
         "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-integral-boundary",
         "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-polygons",
@@ -19382,6 +19382,110 @@
       "dependency_review": {
         "date": "2026-12-13",
         "scope": "Walsh has generic period four. On polygons zero products are finite and nonzero products in a general pencil have at most dimension zero. Specialize within the basepoint-free Grassmann open."
+      }
+    },
+    {
+      "id": "SINGLE-AXIS-GENERAL-MONAD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Either edge at a symmetric axis outside full symmetry yields a three-stage module and a monad. A singular quotient gives an acyclic stable sheaf and a generating pencil.",
+      "proof": "sections/single_axis_instanton_dichotomy.tex:lem:single-axis-general-monad",
+      "dependencies": [
+        "ALL-AS-SEMISTABILITY",
+        "PARTIAL-SYMMETRIC-AS-CLASSIFIED",
+        "SINGLE-BINARY-EDGE-UNRESTRICTED-EXPONENTIAL-OBSTRUCTION",
+        "REFLECTION-MONAD-WITHOUT-FINITENESS",
+        "FINITE-REFLECTION-CURVE-SHEAF"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Exclude binary quotients and three-slot symmetry without assuming finite edges."
+      }
+    },
+    {
+      "id": "SINGLE-AXIS-SUPPORT-ALTERNATIVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The annihilator support of a singular quotient is a complete intersection quartic forcing both symmetries or a smooth rational quartic.",
+      "proof": "sections/single_axis_instanton_dichotomy.tex:prop:single-axis-support-alternatives",
+      "dependencies": [
+        "SINGLE-AXIS-GENERAL-MONAD",
+        "sections/finite_rank_ten_instanton_boundary.tex:thm:finite-rank-ten-instanton-boundary",
+        "FINITE-QUARTIC-POINT-EXTENSION",
+        "REFLECTION-ALL-COMPONENT-POINTS",
+        "REFLECTION-CURVE-INVERTIBLE",
+        "REFLECTION-ALL-PENCIL-CLASSIFICATION",
+        "sections/cut_serre_criterion.tex:cor:two-window-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Projection and point extensions force degree four. Recover both adjacent windows in the complete intersection case."
+      }
+    },
+    {
+      "id": "SINGLE-AXIS-RATIONAL-SUPPORT-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Smooth rational quartic support is impossible for the singular quotient at an AS axis.",
+      "proof": "sections/single_axis_instanton_dichotomy.tex:prop:single-axis-rational-support-exclusion",
+      "dependencies": [
+        "SINGLE-AXIS-SUPPORT-ALTERNATIVES",
+        "SINGLE-OPPOSITE-COMMON-POINTS",
+        "sections/mixed_point_orbits.tex:cor:all-defective-one-sym-finite",
+        "BISYMMETRIC-SIX-OR-EIGHT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Socle pairing for a binary septic pencil fixes the opposite rank nine along its deformation to finite edges."
+      }
+    },
+    {
+      "id": "SINGLE-AXIS-ALL-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All single-axis AS windows belong to the corresponding Walsh divisor, with both monads locally free and isomorphism and period given by quartic Grassmann maps. Each axis cuts exactly that divisor among Walsh AS points.",
+      "proof": "sections/single_axis_instanton_dichotomy.tex:thm:single-axis-all-walsh",
+      "dependencies": [
+        "SINGLE-AXIS-RATIONAL-SUPPORT-EXCLUSION",
+        "RANK-TEN-ELLIPTIC-OCTIC-GRASSMANN-CLASSIFICATION",
+        "REFLECTION-ALL-COMPONENT-POINTS",
+        "REFLECTION-WALSH-ALL-INTERSECTION",
+        "FINITE-WALSH-REFLECTION-INTERSECTION",
+        "FINITE-RANK-TEN-AS-IN-WALSH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Extend the elliptic octic family without the edge and opposite open conditions. Use the torsion intersection for both axes."
+      }
+    },
+    {
+      "id": "SINGLE-AXIS-SMOOTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At AS points with exactly one axis the fixed-axis rank scheme is smooth of affine dimension sixty and the corresponding Walsh divisor is smooth.",
+      "proof": "sections/single_axis_instanton_dichotomy.tex:cor:single-axis-smooth",
+      "dependencies": [
+        "SINGLE-AXIS-ALL-WALSH",
+        "FINITE-JOINT-MONAD-BOUND",
+        "REFLECTION-ALL-COMPONENT-POINTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The cokernel dual is a Hom of stable bundles. Exclude the negative sign by the full projective graph."
+      }
+    },
+    {
+      "id": "SINGLE-AXIS-BUNDLE-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under standard finite Frobenius conditions and exactly one axis, three-stage Hilbert functions and both monads exact at the ends as bundles are necessary and sufficient for all-degree regularity.",
+      "proof": "sections/single_axis_instanton_dichotomy.tex:thm:single-axis-bundle-test",
+      "dependencies": [
+        "SINGLE-AXIS-ALL-WALSH",
+        "SINGLE-AXIS-GENERAL-MONAD",
+        "QUARTIC-K3-CUT-TWO-ELLIPTIC-PENCILS",
+        "ELLIPTIC-OCTIC-DETERMINANT-FIBER-TRANSFER",
+        "ELLIPTIC-PENCIL-ALL-DEGREE-REGULARITY",
+        "COMPLETE-FINITE-ONE-SIDED-RANK-TEN-BRANCH",
+        "sections/cut_serre_criterion.tex:thm:cut-serre"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Check complete evaluation, both elliptic octics, determinant pencils and flag divisibility, adjunction and the slope induction independently of opposite rank and edge finiteness."
       }
     }
   ]
