@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v433
+# 依存・一次文献・証明位置 — 2026-12-13 / v434
+
+## 二印の四次式の判別式
+
+finite_two_mark_discriminant.tex。F1009 上の直線検査を python3 computations/verify_two_mark_discriminant.py で再現。五行列の一般性と絡み合い条件付き。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 二印の階数28の排除
 
