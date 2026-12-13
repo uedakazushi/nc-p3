@@ -24188,6 +24188,69 @@
       "verification": [
         "python3 computations/verify_two_mark_product_lines.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-FLAG-ROOT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For general products the normalized odd determinant is the fourth power of a pairing of flag spaces with bidegree (4,4) on the two intertwiner lines. Its coefficients span at most thirteen dimensions and at poles the pairing has rank at most one.",
+      "proof": "sections/finite_two_mark_flags.tex:lem:two-mark-flag-root",
+      "dependencies": [
+        "TWO-MARK-FLAG-LINES",
+        "TWO-MARK-FLAG-FIBER",
+        "TWO-MARK-CORNER",
+        "TWO-MARK-POLE",
+        "TWO-MARK-GLOBAL-DIVISOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Boundary divisors, fourth order at polar line conditions and Picard group of the flag bundles."
+      }
+    },
+    {
+      "id": "TWO-MARK-FLAG-CONTACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A nonzero hyperplane section of a plane flag variety has singular set of dimension at most one, finite for regular matrices. A surface spans at least projective four-space.",
+      "proof": "sections/finite_two_mark_flags.tex:lem:two-mark-flag-contact",
+      "dependencies": [
+        "TWO-MARK-FLAG-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Incident left and right eigenvectors, divisor classes."
+      }
+    },
+    {
+      "id": "TWO-MARK-FLAG-CERTIFICATE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For general products the span is thirteen, generic slices have separated eigenvalues with nonregular locus at most one-dimensional. With either intertwiner general the pairing has rank at least four and both general slices are regular at every invertible value of the other.",
+      "proof": "sections/finite_two_mark_flags.tex:lem:two-mark-flag-certificate",
+      "dependencies": [
+        "TWO-MARK-FLAG-ROOT",
+        "TWO-MARK-FLAG-CONTACT",
+        "TWO-MARK-FIXED-IMAGE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Recover linear ratios, quartic pencils, remove forced factors and test common projective roots by exact arithmetic."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_flags.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-EXACT-TEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At odd nullity six on a hypothetical further generically finite asymmetric AS component, the scaling saturation projects to exactly dimension ten in the four products.",
+      "proof": "sections/finite_two_mark_flags.tex:thm:two-mark-exact-ten",
+      "dependencies": [
+        "TWO-MARK-FLAG-CERTIFICATE",
+        "TWO-MARK-FLAG-CONTACT",
+        "TWO-MARK-TEN-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Contact dimensions for all three projection dimensions to the intertwiner surface."
+      }
     }
   ]
 }
