@@ -1,12 +1,14 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2135。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2136。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-一般の五行列 A,B,C,D,u 上で三段目階数27以下の部分は次元2以下。絡み合いの特異部分を含め、五行列を支配する未知成分の底は次元22以下。
+一般の四行列 A,B,C,D 上で八ブロック非零・三段目階数27以下の部分は次元6以下。未知成分の二印の底が次元23なら四行列自身が特殊。
 
-finite_two_mark_discriminant.tex 末尾では五行列の一般性を使う。python3 computations/verify_two_mark_curves.py で二固有値の28本、重根の8本、固有値1の両側各8本、重根1の二次曲線を検査する。
+finite_two_mark_discriminant.tex の四行列上の上界は八ブロック非零で使用。python3 computations/verify_two_mark_four_matrices.py で二つの積の固有直線条件を同時検査。
+
+同節の thm:two-mark-general-five では五行列の一般性を使う。python3 computations/verify_two_mark_curves.py で二固有値の28本、重根の8本、固有値1の両側各8本、重根1の二次曲線を検査する。
 
 finite_two_mark_discriminant.tex で五行列を固定した判別式を扱う。再現は python3 computations/verify_two_mark_discriminant.py（NumPy、SymPy、python-flint）。有限体の一例を次元上界に直接使わず、全次数を達成する直線で因子の重複度を抑える。
 

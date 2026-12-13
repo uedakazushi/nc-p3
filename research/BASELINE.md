@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v435
+# 依存・一次文献・証明位置 — 2026-12-13 / v436
+
+## 四行列上での低階数の次元
+
+finite_two_mark_discriminant.tex。四行列を一般とする。python3 computations/verify_two_mark_four_matrices.py で両組の28×28通りを検査。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 五行列上での低階数の次元
 
