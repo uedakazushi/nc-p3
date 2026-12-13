@@ -17460,7 +17460,7 @@
     {
       "id": "FINITE-WEDGE-MAXIMAL-GENUS",
       "status": "proved_under_stated_hypotheses",
-      "statement": "If the finite torsion has image length at least two, in particular for degrees sixteen and seventeen, the cofactor curve is ACM of genus 4d-32 and contains X. Torsion embeds on restriction with length 47-4d+d8.",
+      "statement": "For a one-dimensional cofactor scheme the sectional bound including degree zero gives dim psi(T_X)+(e-c)+u <= 15-b, so c<=1 and d8<=4d-45. Thus d>=18.",
       "proof": "sections/finite_section_multipliers.tex:thm:finite-wedge-maximal-genus",
       "dependencies": [
         "FINITE-WEDGE-QUARTIC-TEST",
@@ -17470,7 +17470,7 @@
       ],
       "dependency_review": {
         "date": "2026-12-13",
-        "scope": "Equality in the sectional genus bound identifies the saturated section and the lci conormal is faithful."
+        "scope": "The old 16-b bound is valid but equality in it cannot justify ACM. Including degree zero excludes c>=2 before the pencil argument."
       }
     },
     {
@@ -17741,7 +17741,7 @@
       "statement": "Every length sixteen part of a general input section has quartic rank at least fourteen. At rank fourteen only scalar multipliers preserve the full quartic evaluation.",
       "proof": "sections/finite_section_multipliers.tex:lem:finite-wedge-multiplier-scalar",
       "dependencies": [
-        "FINITE-WEDGE-DEGREE-SEVENTEEN",
+        "FINITE-WEDGE-MAXIMAL-GENUS",
         "FINITE-PLANE-SCALAR-OPERATOR",
         "FINITE-SECTION-SUPPORT-MULTIPLICATION"
       ],
@@ -17772,7 +17772,7 @@
       "statement": "For one-dimensional cofactor scheme the deficit is at least twenty-eight. With embedding dimensions at most two the pure degree is eighteen or nineteen. At the general point of each asymmetric finite AS component the quadratic multiples span dimension eighty-five or at most fifty-seven.",
       "proof": "sections/finite_section_multipliers.tex:thm:finite-wedge-degree-eighteen",
       "dependencies": [
-        "FINITE-WEDGE-SEVENTEEN-EXACT",
+        "FINITE-WEDGE-MAXIMAL-GENUS",
         "FINITE-WEDGE-RATIONAL-NORMAL",
         "OCTIC-BLOWUP",
         "COMPOUNDS-RANK-EIGHT",
@@ -17785,6 +17785,38 @@
       "dependency_review": {
         "date": "2026-12-13",
         "scope": "At equality all vanishing quadrics restrict to the cofactor multiples. Their tangent equations exclude any base point of the second minors, making the degree thirteen hyperplane bundle a square."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-NINETEEN-ONLY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the asymmetric four-finite case a one-dimensional cofactor scheme is ACM of degree 19, genus 42, containing the double of X. The generic quadratic multiple rank is 85 or 54.",
+      "proof": "sections/finite_section_multipliers.tex:thm:finite-wedge-nineteen-only",
+      "dependencies": [
+        "FINITE-WEDGE-MAXIMAL-GENUS",
+        "FINITE-WEDGE-DEGREE-EIGHTEEN",
+        "FINITE-WEDGE-SHORT-SUBMODULE",
+        "FINITE-NO-GENERIC-COFACTOR-SURFACE",
+        "OCTIC-FIVE-GAP"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The corrected bound and deficit at least 28 force degree 19. Equality of the sectional bound in all degrees gives ACM. Duality removes all finite torsion."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-NINETEEN-SATURATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In degree 19 there is a quintic pencil, the saturated ideal is generated through degree six and agrees with the cofactor ideal from degree eight on.",
+      "proof": "sections/finite_section_multipliers.tex:cor:finite-wedge-nineteen-saturation",
+      "dependencies": [
+        "FINITE-WEDGE-NINETEEN-ONLY",
+        "COFACTOR-CURVE-DUALITY",
+        "FINITE-NINE-COFACTORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Sum the sectional ranks. Lift generators from the Artin reduction using regularity of the linear sequence. Compare dimensions in degrees seven and eight."
       }
     }
   ]
