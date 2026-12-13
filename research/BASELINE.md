@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v454
+# 依存・一次文献・証明位置 — 2026-12-13 / v455
+
+## 絡み合いの極と四積への非支配性
+
+finite_two_mark_pencil_contact.tex。verify_two_mark_pencil_contact.py と引数を一般化した verify_two_mark_contact.py を検査。極での可除性は本文、残余二根は101上。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 四積を支配する場合の接触曲線
 

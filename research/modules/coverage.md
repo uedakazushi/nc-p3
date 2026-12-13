@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2154。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2155。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-四積を支配し倍率飽和後の底が次元21なら二絡み合いの射影像は曲線で、旗の積で三次元が必要。全可逆値の正則性、境界に延ばした三段目と重根四点、直線の積の排除。
+一般の四積上で核次元7以上の軌跡は六倍率を除き次元3以下。極の二直線に六自由度を構成し、六乗と七乗を除いた全値検査で絡み合い曲線を排除。倍率飽和後の底が21次元なら四積像は10次元以下。
+
+finite_two_mark_pencil_contact.tex。python3 computations/verify_two_mark_pencil_contact.py と python3 computations/verify_two_mark_contact.py（NumPy、SymPy、python-flint）。極の因子は第一の旗の全値で除算できる。四積像10の残余には一般四積の検査を直接転用できない。
 
 finite_two_mark_contact.tex。python3 computations/verify_two_mark_contact.py（NumPy、SymPy、python-flint）。核の延長には跡条件が必要。検査した四点では省くと核が8に増える。
 
