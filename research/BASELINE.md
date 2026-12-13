@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v466
+# 依存・一次文献・証明位置 — 2026-12-13 / v467
+
+## 同跡曲面の排除
+
+finite_two_mark_equal_surface.tex。verify_two_mark_equal_surface.py と verify_two_mark_equal_commuting.py は101上で二列、単冪交点、両順の可換条件を検査。verify_two_mark_moving_flag.py の既定値は従来通り。追加as4入力、全稿組版、形式証明、独立監査、新規性確定なし。
 
 ## スペクトル曲面と片側の例外
 

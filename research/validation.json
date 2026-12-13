@@ -1,33 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2166,
+  "mathematical_version": 2167,
   "organization_revision": 6,
-  "scope": "核次元7以上かつ次元21以上の二印の族でスペクトル像が曲面なら同跡。片側の重根・固有値1を積の交点と旗の直線で排除。",
+  "scope": "未知の一般有限非対称成分で底21なら二印のスペクトル像は次元1以下。同跡曲面を両順の可換条件まで落とし、対角・可換入力の鉛筆で排除。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "核次元7以上かつ次元21以上の二印の族でスペクトル像が曲面なら同跡。片側の重根・固有値1を積の交点と旗の直線で排除。"
+    "note": "未知の一般有限非対称成分で底21なら二印のスペクトル像は次元1以下。同跡曲面を両順の可換条件まで落とし、対角・可換入力の鉛筆で排除。"
   },
-  "source_baseline": "research/BASELINE.md v466",
+  "source_baseline": "research/BASELINE.md v467",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_two_mark_single_special.tex:lem:two-mark-one-special-pencil",
-      "sections/finite_two_mark_single_special.tex:thm:two-mark-surface-equal"
+      "sections/finite_two_mark_equal_surface.tex:lem:two-mark-equal-columns",
+      "sections/finite_two_mark_equal_surface.tex:lem:two-mark-equal-unipotent",
+      "sections/finite_two_mark_equal_surface.tex:thm:two-mark-equal-eight",
+      "sections/finite_two_mark_equal_surface.tex:lem:two-mark-equal-commutes",
+      "sections/finite_two_mark_equal_surface.tex:thm:two-mark-spectral-curve"
     ],
-    "checked": "固有値1の二枝での二重因子、単純極と二重極の位数、両順での跡の次元を点検。極の比較で左下成分を非零としていた証明を左上による消去に修正。スカラー重根では二十変数と八番目の鉛筆を検査。",
+    "checked": "同跡で全xの二列と極因子、単冪での指標と八単項式、逆順の跡と四積次元、可換対の各スカラー因子、比例条件と元の枠変更を点検。二つの新規検査と共通関数の旧検査を実行。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Normalize through the node, allow the double pole, eliminate C11 in the trace plane even if the lower left entry vanishes.",
-      "Test the scalar repeated case over F101 and use one separated simple pole on a fixed ruling for the remaining surfaces."
+      "Two quartic minor systems and cancellation by the determinant at both poles.",
+      "Simultaneous pole order four by conjugation, seven independent evaluations and two regular slices.",
+      "The moving pair need not be independent of x. Compare mixed intersections at a separated pole.",
+      "Compare active corners and separately check the two unipotent commutators after both weight bounds.",
+      "Same-side proportional and diagonal options, opposite commutation and double commutation, including all scalar divisors."
     ],
-    "retained_not_reexecuted": "既存3682件を保持、新規2件。",
+    "retained_not_reexecuted": "既存3684件を保持、新規5件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -108,12 +114,22 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "固有値1の二枝での二重因子、単純極と二重極の位数、両順での跡の次元を点検。極の比較で左下成分を非零としていた証明を左上による消去に修正。スカラー重根では二十変数と八番目の鉛筆を検査。"
+      "scope": "同跡で全xの二列と極因子、単冪での指標と八単項式、逆順の跡と四積次元、可換対の各スカラー因子、比例条件と元の枠変更を点検。二つの新規検査と共通関数の旧検査を実行。"
     },
     {
-      "command": "python3 computations/verify_two_mark_product_lines.py",
+      "command": "python3 computations/verify_two_mark_equal_surface.py",
       "result": "PASS",
-      "scope": "Eight pencils over F101 including the scalar repeated case."
+      "scope": "F101: 28 and 56 quartic minors, two regular slices and seven independent evaluations."
+    },
+    {
+      "command": "python3 computations/verify_two_mark_equal_commuting.py",
+      "result": "PASS",
+      "scope": "F101: two unipotent tests, one diagonal test and ten commuting tests."
+    },
+    {
+      "command": "python3 computations/verify_two_mark_moving_flag.py",
+      "result": "PASS",
+      "scope": "Default trace 11 retained. All 392 minors retested."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -133,12 +149,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3682 previous records preserved unchanged. 3684 distinct results."
+      "scope": "All 3684 previous records preserved unchanged. 3689 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction including the polar comparison and exceptional spectral surfaces (507 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction including the equal trace surface and the two commuting tests (512 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -248,14 +264,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 311–312, 361–365 and plan page 4.",
+    "visual_review": "Scope pages 364–369 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3684,
-    "current_description": "既存3682件を保持、新規2件。"
+    "result_count": 3689,
+    "current_description": "既存3684件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

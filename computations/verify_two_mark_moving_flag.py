@@ -6,24 +6,24 @@ import verify_two_mark_flags as f
 from verify_two_mark_flags import E,I,R,p,w,ab,det,interpolate,polynomial,value
 
 
-def data(x,row):
+def data(x,row,sigma=11):
     a,b,q,h = row
     e,other = map(int,np.diag(f.E))
-    c = (e*((11-x)*a*pow(other,-1,p)-a-b)+x*b) % p
+    c = (e*((sigma-x)*a*pow(other,-1,p)-a-b)+x*b) % p
     C = np.array([[a,0],[c,b]])
     D = np.array([[h,q],[(e-x)*h-e*pow(b,-1,p)*c*q,
                          (e*a*pow(b,-1,p)-x)*q]]) % p
-    W = np.array([[x,1],[x*(11-x)-15,11-x]]) % p
+    W = np.array([[x,1],[x*(sigma-x)-15,sigma-x]]) % p
     r = np.array([[1,0],[2-x,1]])@R % p
     assert np.array_equal(C@D % p,w.inv(f.E)@W@D@C % p)
     assert not np.any((W@r-r@f.Y.T) % p)
     return C,D,W,r
 
 
-def column(row,bound,u=I):
+def column(row,bound,u=I,sigma=11):
     ts,values = [],[]
     for t in range(16):
-        c,d,f.W,r = data(t,row)
+        c,d,f.W,r = data(t,row,sigma)
         if not det(d):
             continue
         ts.append(t)
@@ -32,7 +32,7 @@ def column(row,bound,u=I):
             break
     assert len(ts)==4*bound+1
     for t in range(16):
-        c,d,f.W,r = data(t,row)
+        c,d,f.W,r = data(t,row,sigma)
         if not det(d):
             continue
         try:
