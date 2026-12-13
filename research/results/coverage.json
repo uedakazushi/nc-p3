@@ -23069,6 +23069,44 @@
         "date": "2026-12-13",
         "scope": "Use j at least two, hence rank at most eleven and required dimension r+1."
       }
+    },
+    {
+      "id": "LONG-SITE-SINGLE-SLICE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With just one orthogonal pair, after removing nine translations the rank-at-most-r base has dimension below r for 6 through 12 except at 10. At 10 it has four top components, each a quadric of dimension ten.",
+      "proof": "sections/finite_long_site.tex:lem:long-site-single-slice",
+      "dependencies": [
+        "LONG-SITE-QUADRICS",
+        "LONG-SITE-LINEAR-SYSTEMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Verify lower bounds on spans of minors modulo two quadrics and the four rational parametrizations."
+      },
+      "verification": [
+        "computations/verify_long_site_slice.py",
+        "computations/long_site_minors.cpp",
+        "computations/verify_long_site_single.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-SINGLE-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both opposite normal pairings are nonzero at every multiple site of a generic finite asymmetric AS component.",
+      "proof": "sections/finite_long_site.tex:thm:long-site-single-exclusion",
+      "dependencies": [
+        "LONG-SITE-SINGLE-SLICE",
+        "LONG-SITE-ORTHOGONAL-EXCLUSION",
+        "LONG-SITE-COMPONENT-RANKS",
+        "LONG-SITE-SPECIAL-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Check all low rank blocks, the last W direction and four nonzero obstructions on the affine solution bundles."
+      },
+      "verification": [
+        "computations/verify_long_site_single.py"
+      ]
     }
   ]
 }
