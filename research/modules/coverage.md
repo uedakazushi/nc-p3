@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2147。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2148。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-未知成分の六次元核で倍率後の底を四積へ射影。全て非スカラー、像次元9〜11で、各組の少なくとも一因子は可逆。位置変更で u,u′ をともに可逆にできる。
+未知成分の核次元6で四積の像次元9を排除し10,11に限定。固定交換子の各直線で残る行列式は四次。二つの絡み合いの極の先頭係数比と例外七型を使う。
+
+finite_two_mark_product_lines.tex。python3 computations/verify_two_mark_product_lines.py（NumPy、SymPy、python-flint）。固定積上での余次元1の排除に適用。各直線の四次式と極の比較は次元を問わない。
 
 finite_two_mark_fixed_products.tex は倍率後の底成分を扱う。python3 computations/verify_two_mark_fixed_products.py（NumPy、SymPy、python-flint）。各五次元繊維は跡の超平面と二次元の絡み合いで動かせる。
 
