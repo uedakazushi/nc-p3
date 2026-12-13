@@ -15,7 +15,7 @@ from verify_long_site_obstructions import (
 )
 
 
-def third(ms):
+def third(ms, full=False):
     sol, forms, J, (S, mixed, B) = solve(ms)
     vs = [z for z in base if z not in sol]
     W = s.Matrix.hstack(
@@ -33,6 +33,8 @@ def third(ms):
         .subs(sol)
         .expand()
     )
+    if full:
+        return vs, forms, Y1
     H = s.Matrix.hstack(*[s.Matrix(list(Y1)).diff(z) for z in vs])
     R = H.col_join(s.Matrix.vstack(*[s.hessian(p, vs) for p in forms]))
     ii = R.rref()[1]
