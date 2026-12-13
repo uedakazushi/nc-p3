@@ -19570,6 +19570,59 @@
         "date": "2026-12-13",
         "scope": "Compare first-order variations of the two edges over one center and split the triple intersection by the outer swap."
       }
+    },
+    {
+      "id": "BALANCED-EDGE-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the product of two Grassmannians of three-planes in eight-space for a balanced involution, finite edges with double sextic rank at most 74 have codimension at least two.",
+      "proof": "sections/finite_generic_edge_stabilizer.tex:lem:balanced-edge-pencil",
+      "dependencies": [
+        "sections/finite_edge_contact_quartic.tex:thm:finite-edge-contact-quartic-obstruction",
+        "HILBERT-EDGE-BIRATIONAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The saturated ideal has 36 quintics. Vanishing on the doubling implies gradient vanishing even for nonreduced edges. Two compressed determinants exclude the closed rank bound along a complete line. Exchange the factors and use the Picard group."
+      },
+      "verification": [
+        "computations/verify_balanced_edge_pencil.py"
+      ]
+    },
+    {
+      "id": "FINITE-GENERIC-EDGE-STABILIZER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At the geometric generic point of any generically finite asymmetric AS component each single edge and the four-slot window have trivial projective stabilizer.",
+      "proof": "sections/finite_generic_edge_stabilizer.tex:thm:finite-generic-edge-stabilizer",
+      "dependencies": [
+        "BALANCED-EDGE-PENCIL",
+        "ALL-ISOLATED-EDGE-DESCENT",
+        "HILBERT-EDGE-BIRATIONAL",
+        "sections/finite_unipotent_exclusion.tex:thm:finite-no-additive",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
+        "FINITE-NINETEEN-EXCLUDED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The edge image has dimension at least 45. Majorize tensor eigenvalue multiplicities and subtract centralizers. The remaining balanced involution image has dimension at most 44."
+      }
+    },
+    {
+      "id": "FINITE-GENERIC-HALF-TURN-EXCESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On such a component of projective dimension 75+l, generic period dividing two forces tangent excess over component dimension at least six and generic nonreducedness of the rank scheme. The generic stacked Gale differential rank is then at most 60-l.",
+      "proof": "sections/finite_generic_edge_stabilizer.tex:thm:finite-generic-half-turn-excess",
+      "dependencies": [
+        "FINITE-GENERIC-EDGE-STABILIZER",
+        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces",
+        "FOUR-CYCLE-FINITE-EVALUATION-DEFECT",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "VERONESE-ALL-GENERIC-PENCILS",
+        "GALE-SIMULTANEOUS-LIFT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Normalize a projective half-turn and consider both signs. The opposite product embeds equivariantly in evaluation. Compare each fixed tangent plus frames with component dimension."
+      }
     }
   ]
 }

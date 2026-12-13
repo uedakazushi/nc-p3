@@ -1,39 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2043,
+  "mathematical_version": 2044,
   "organization_revision": 6,
-  "scope": "両軸AS交叉で指定軸の二枝は滑らかで単純に交わる。反対階数8で両負接方向が零なら全局所環を決定。Walshは軸のある全有限AS点で滑らか。全被覆は未証。",
+  "scope": "有限非対称の全AS成分で一般点の一辺と窓の射影安定群は自明。一般周期が2を割れば接次元は成分次元を6以上超え、一般に非被約。一般被約なら周期4。大域被覆は未証。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "両軸AS交叉で指定軸の二枝は滑らかで単純に交わる。反対階数8で両負接方向が零なら全局所環を決定。Walshは軸のある全有限AS点で滑らか。全被覆は未証。"
+    "note": "有限非対称の全AS成分で一般点の一辺と窓の射影安定群は自明。一般周期が2を割れば接次元は成分次元を6以上超え、一般に非被約。一般被約なら周期4。大域被覆は未証。"
   },
-  "source_baseline": "research/BASELINE.md v343",
+  "source_baseline": "research/BASELINE.md v344",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/reflection_local_equations.tex:lem:reflection-even-directions",
-      "sections/reflection_local_equations.tex:lem:reflection-simple-torsion",
-      "sections/reflection_local_equations.tex:thm:reflection-axis-local-ring",
-      "sections/reflection_local_equations.tex:thm:reflection-full-local-ring",
-      "sections/reflection_local_equations.tex:cor:finite-single-axis-ambient-smooth"
+      "sections/finite_generic_edge_stabilizer.tex:lem:balanced-edge-pencil",
+      "sections/finite_generic_edge_stabilizer.tex:thm:finite-generic-edge-stabilizer",
+      "sections/finite_generic_edge_stabilizer.tex:thm:finite-generic-half-turn-excess"
     ],
-    "checked": "両正余核と両負Koszulホモロジー、双対数上の鎖写像・外積・二捩れの障害、Schur消去、指標別切片の全イデアルおよび有限一軸の二辺表示を照合。",
+    "checked": "有限一辺の主束、各素数位数での固有次元、二対二の対合でのPlücker直線と六次勾配の片向き包含、二移動の両符号、四次評価の同変性を照合。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The symmetric square has no sections. Use the untwisted six-equation Koszul complex on the product.",
-      "Deform one line bundle on the fixed curve. Lift the monad over dual numbers and obstruct a kernel lift by twice the nonzero Picard tangent.",
-      "A mixed equation has a simple residual factor by the restricted Jacobian. Restore the frames by the unique local axis alignment.",
-      "Two character lifts are divisible by the same smooth prime from the dimension of Walsh. Their ideal equals the intersection of the two primes.",
-      "Compare first-order variations of the two edges over one center and split the triple intersection by the outer swap."
+      "The saturated ideal has 36 quintics. Vanishing on the doubling implies gradient vanishing even for nonreduced edges. Two compressed determinants exclude the closed rank bound along a complete line. Exchange the factors and use the Picard group.",
+      "The edge image has dimension at least 45. Majorize tensor eigenvalue multiplicities and subtract centralizers. The remaining balanced involution image has dimension at most 44.",
+      "Normalize a projective half-turn and consider both signs. The opposite product embeds equivariantly in evaluation. Compare each fixed tangent plus frames with component dimension."
     ],
-    "retained_not_reexecuted": "既存3317件を保持、新規5件。",
+    "retained_not_reexecuted": "既存3322件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -114,7 +110,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "両正余核と両負Koszulホモロジー、双対数上の鎖写像・外積・二捩れの障害、Schur消去、指標別切片の全イデアルおよび有限一軸の二辺表示を照合。"
+      "scope": "有限一辺の主束、各素数位数での固有次元、二対二の対合でのPlücker直線と六次勾配の片向き包含、二移動の両符号、四次評価の同変性を照合。"
+    },
+    {
+      "command": "python3 computations/verify_balanced_edge_pencil.py",
+      "result": "PASS",
+      "scope": "python-flint 0.9.0 over F_1009. Both end ranks 224, two compressed characteristic polynomials of degree 219 coprime away from zero."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -134,12 +135,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3317 previous records preserved unchanged. 3322 distinct results."
+      "scope": "All 3322 previous records preserved unchanged. 3325 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction through the reflection local equations (242 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction through generic edge stabilizers (244 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -167,6 +168,7 @@
       "prop:cyclic-five-double-point-as",
       "prop:elliptic-pencil-polygons",
       "prop:finite-double-separator-gradient",
+      "prop:four-cycle-finite-evaluation-defect",
       "prop:four-cycle-product-jacobian-defect",
       "thm:additive-degree-balance",
       "thm:all-as-semistable",
@@ -195,6 +197,7 @@
       "thm:finite-frobenius-low-opposite-as",
       "thm:finite-instanton-sheaf-boundary",
       "thm:finite-minimal-picard-regularity",
+      "thm:finite-no-additive",
       "thm:finite-opposite-product-gap",
       "thm:finite-plane-section-seven",
       "thm:finite-quartic-grassmann-windows",
@@ -241,14 +244,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 239–242 and plan page 4.",
+    "visual_review": "Scope pages 242–244 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3322,
-    "current_description": "既存3317件を保持、新規5件。"
+    "result_count": 3325,
+    "current_description": "既存3322件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
