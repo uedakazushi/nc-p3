@@ -25134,6 +25134,87 @@
         "date": "2026-12-13",
         "scope": "The necessary four-dimensional flag family cannot occur."
       }
+    },
+    {
+      "id": "TWO-MARK-DIAGONAL-JETS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Five mixed derivatives in the diagonal flag chart give the two ruling matrices, their rank tests and the leading odd block.",
+      "proof": "sections/finite_two_mark_diagonal_jets.tex:lem:two-mark-diagonal-jets",
+      "dependencies": [
+        "TWO-MARK-DIAGONAL-RESTRICTIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Fraction-free inverse checked by multiplication and exact logarithmic derivatives."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_diagonal_jets.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-DIAGONAL-GENERAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For distinct eigenvalues over an invariant spectral surface and general products and intertwiners the singular flag pairs have dimension at most two.",
+      "proof": "sections/finite_two_mark_diagonal_jets.tex:lem:two-mark-diagonal-general",
+      "dependencies": [
+        "TWO-MARK-DIAGONAL-JETS",
+        "TWO-MARK-FLAG-CONTACT",
+        "TWO-MARK-DIAGONAL-REGULAR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Two ruling directions on each side and the three eigenvalues."
+      }
+    },
+    {
+      "id": "TWO-MARK-DIAGONAL-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the same assumptions with one general intertwiner and any other invertible one, the flag pairs of odd nullity at least seven have dimension at most three.",
+      "proof": "sections/finite_two_mark_diagonal_jets.tex:lem:two-mark-diagonal-one",
+      "dependencies": [
+        "TWO-MARK-DIAGONAL-GENERAL",
+        "TWO-MARK-FOUR-FLAGS",
+        "TWO-MARK-POLE-POWERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Single-pole orders for the minor, trace and wedge tests."
+      }
+    },
+    {
+      "id": "TWO-MARK-TEN-EXCEPTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A ten-dimensional product image at saturated dimension 21 would require equal traces or a repeated eigenvalue.",
+      "proof": "sections/finite_two_mark_diagonal_jets.tex:thm:two-mark-ten-exceptions",
+      "dependencies": [
+        "TWO-MARK-DIAGONAL-ONE",
+        "TWO-MARK-TEN-SPECTRUM",
+        "TWO-MARK-TEN-RADIAL",
+        "TWO-MARK-DIAGONAL-CORNERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use both matchings to avoid k=-1 and separate three quadratic coefficients at each corner."
+      }
+    },
+    {
+      "id": "TWO-MARK-NINE-PRODUCTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At saturated dimension 21 the four-product image has dimension at most nine. In dimension nine the spectral image is a curve with all conjugacy classes free or a surface.",
+      "proof": "sections/finite_two_mark_diagonal_jets.tex:thm:two-mark-nine-products",
+      "dependencies": [
+        "TWO-MARK-TEN-EXCEPTIONS",
+        "TWO-MARK-SPECTRAL-EXCEPTIONS",
+        "TWO-MARK-INDEPENDENT-BOUND",
+        "TWO-MARK-FOUR-FLAGS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Check each exceptional surface, both ruling orders and both pencils including a double pole."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_exceptional_pencils.py"
+      ]
     }
   ]
 }

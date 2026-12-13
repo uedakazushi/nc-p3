@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v463
+# 依存・一次文献・証明位置 — 2026-12-13 / v464
+
+## 対角点の二階係数と四積像
+
+finite_two_mark_diagonal_jets.tex。verify_two_mark_diagonal_jets.py で整数係数恒等式、verify_two_mark_exceptional_pencils.py で101上の検査。重根でも因子の可除性を保つ。追加as4入力、全稿組版、形式証明、独立監査、新規性確定なし。
 
 ## 可動絡み合いの曲線と同時倍率不変性
 

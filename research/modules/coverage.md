@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2163。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2164。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-全倍率で一方の絡み合いが一般なら、他方の積の全解で核次元7以上の旗は三次元以下。底21で四積像が十次元なら共通倍率不変、一般に固有値1なし。
+未知の一般有限非対称成分で底21なら四積像は次元9以下。倍率不変な曲面を対角点の混合二階微分で扱い、同跡・重根は二つの直線で排除。
+
+finite_two_mark_diagonal_jets.tex。python3 computations/verify_two_mark_diagonal_jets.py と python3 computations/verify_two_mark_exceptional_pencils.py（NumPy、SymPy、python-flint）。後者は同跡と重根の両順で、一般の絡み合いでは旗の直線、片方が一般なら外積の階数9を確認。
 
 finite_two_mark_radial_curve.tex。python3 computations/verify_two_mark_radial_curve.py（NumPy、SymPy、python-flint）。共通倍率不変性には核次元7を使う。交点での核次元は6。一般に固有値1がないことは重根の排除を意味しない。
 
