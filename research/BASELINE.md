@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v297
+# 依存・一次文献・証明位置 — 2026-12-13 / v298
+
+## 一般平面の自己準同型と七余因子の排除
+
+finite_sectional_endomorphisms.tex で非被約な印の母線束への引戻し、隣接辺の復元、一般平面上の単純性と五次全射を証明。bezout_scroll_neighbors.tex の商線束以降と degree_twenty_hankel_pairs.tex の異なる構造の四縮約を仮定を点検して再使用。sectional_cofactor_length.tex からは全商環での跡の計算だけを用いる。計算機証明の追加・as4の追加利用・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 外冪の一般切断と十次の排除
 
