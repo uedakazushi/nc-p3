@@ -5,20 +5,20 @@ import subprocess
 import sympy as sp
 
 
-def certify(double):
+def blocks(double):
     a,b,c,d,e,f,g,h = params = sp.symbols("a b c d e f g h")
     matrices = [sp.Matrix([[0,u],[-u,v]] if double else [[0,u],[v,0]])
                 for u,v in zip(params[::2], params[1::2])]
-    pq = (a*f+b*e)*(c*h+d*g) if double else (a*e-b*f)*(c*g-d*h)
+    ell = sp.symbols("l:8")
     # Rows are target words, columns are one relation times the remaining letters.
     words = list(product(range(3), repeat=4))
     source = list(product(range(4), range(2), range(3), range(3)))
     mat = sp.zeros(len(words), len(source))
     for j,(i,t,x,y) in enumerate(source):
         for u,v in product(range(3), repeat=2):
-            if u==v==2:  # This raises filtration by two.
-                continue
-            if u==2:
+            if u==v==2:
+                coeff = ell[2*i+t]
+            elif u==2:
                 coeff = -matrices[i][t,v]
             elif v==2:
                 coeff = -matrices[(i+1)%4][u,t]
@@ -31,6 +31,13 @@ def certify(double):
                            [j for j,z in enumerate(source) if z[2:].count(2)==s])
     diagonal = [block(i,i) for i in range(3)]
     assert [len(m.nullspace()) for m in diagonal] == [18,8,0]
+    return params,ell,diagonal,block
+
+
+def certify(double):
+    params,_,diagonal,block = blocks(double)
+    a,b,c,d,e,f,g,h = params
+    pq = (a*f+b*e)*(c*h+d*g) if double else (a*e-b*f)*(c*g-d*h)
     singular = ["ring R=0,(a,b,c,d,e,f,g,h),dp;"]
     for j in range(2):
         left = sp.Matrix.hstack(*diagonal[j+1].T.nullspace()).T

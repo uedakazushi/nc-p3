@@ -22097,6 +22097,55 @@
       "verification": [
         "computations/verify_plane_cycle_filtration.py"
       ]
+    },
+    {
+      "id": "PLANE-CYCLE-LEADING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A degeneration of the constants for fixed dependent directions bounds each completion kernel stratum by a triangular block rank condition.",
+      "proof": "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-leading",
+      "dependencies": [
+        "PLANE-CYCLE-FILTRATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Retain the first cokernel equation before specializing the scales of the three source summands."
+      }
+    },
+    {
+      "id": "PLANE-CYCLE-DEPENDENT-DIMENSIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For m nonzero normal matrices and kernel dimension at least b the normalized dependent parameters have dimension at most 17 minus m minus b, increased by one for a double root, excluding the zero input.",
+      "proof": "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-dependent-dimensions",
+      "dependencies": [
+        "PLANE-CYCLE-LEADING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Check 34 simple and 17 double root charts over Q, including all ranks and one additional full block minor."
+      },
+      "verification": [
+        "computations/verify_plane_cycle_dependent.py"
+      ]
+    },
+    {
+      "id": "PLANE-CYCLE-TRIPLE-ONLY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every planar mark at the geometric generic point of a four-finite asymmetric AS component has triple root tangent cubic and local length at least six.",
+      "proof": "sections/finite_projected_plane_cycle.tex:thm:plane-cycle-triple-only",
+      "dependencies": [
+        "PLANE-CYCLE-DEPENDENT-DIMENSIONS",
+        "PLANE-CYCLE-DEPENDENT",
+        "TANGENT-BINARY-CUBIC",
+        "TANGENT-EDGE-FORTY-THREE",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Restore all scales, the opposite coefficient and the affine completion bound. Both root types have projective image dimension at most seventy-four."
+      },
+      "verification": [
+        "computations/verify_plane_cycle_dependent.py"
+      ]
     }
   ]
 }
