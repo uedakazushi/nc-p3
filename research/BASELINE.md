@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v436
+# 依存・一次文献・証明位置 — 2026-12-13 / v437
+
+## 全底での低階数の余次元
+
+finite_two_mark_low_rank.tex。共通因子は python3 computations/verify_two_mark_discriminant.py && python3 computations/verify_two_mark_content.py で再現。階数27以下の全排除は未達。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 四行列上での低階数の次元
 

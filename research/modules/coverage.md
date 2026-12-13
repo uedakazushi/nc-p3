@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2136。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2137。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-一般の四行列 A,B,C,D 上で八ブロック非零・三段目階数27以下の部分は次元6以下。未知成分の二印の底が次元23なら四行列自身が特殊。
+八ブロック非零の全底で三段目階数27以下の部分は次元22以下。未知の一般有限非対称AS成分では全許容二印の底が余次元3以上。
+
+finite_two_mark_low_rank.tex の判別式の共通因子は python3 computations/verify_two_mark_discriminant.py && python3 computations/verify_two_mark_content.py で再現。四行列の像が余次元1なら一方の射影の支配性に適用。四行列の像の余次元と二印の底の余次元は区別する。
 
 finite_two_mark_discriminant.tex の四行列上の上界は八ブロック非零で使用。python3 computations/verify_two_mark_four_matrices.py で二つの積の固有直線条件を同時検査。
 

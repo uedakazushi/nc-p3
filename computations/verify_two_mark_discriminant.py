@@ -26,7 +26,8 @@ def setup(A, B, C, D, u):
     return J
 
 
-def sample(E):
+def sample(E, A=A, B=B, C=C, D=D, u=u):
+    J = setup(A, B, C, D, u)
     F = inv(u) @ E @ u % p
     R = E @ C @ D % p
     S = F @ A @ B % p
@@ -105,6 +106,7 @@ def disc(z):
 
 
 def verify():
+    J = setup(A, B, C, D, u)
     assert J[0, 0] and mat(J).det()
     assert all(mat(m).det() for m in (A, B, C, D, u))
     x = list(range(97))
@@ -138,5 +140,4 @@ def verify():
 
 if __name__ == "__main__":
     w.p = p
-    J = setup(A, B, C, D, u)
     verify()
