@@ -1,12 +1,14 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2130。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2131。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-二印の23次元の底を支配する成分はWalshのみ。特殊な二印でも二元形式非零・階数28・四段目に互いに素な二式ならWalsh所属。
+二印の三段目の行列式の全因子はWalshに接続し重複度4。未知有限非対称成分には全許容二印で階数27以下または階数28で四段目の共通因子・消滅が必要。
 
-finite_two_mark_dominance.tex。python3 computations/verify_two_mark_dominance.py は41と53で四次式と二次式の鉛筆を検証。特殊点の所属には cor:two-mark-open-walsh を使う。二元形式が恒等零のときは適用しない。
+finite_two_mark_dominance.tex の thm:two-mark-global-divisor で開条件を除去。階数28で四段目に互いに素な二式があれば全解がWalsh。極での値は lem:two-mark-pole。
+
+finite_two_mark_dominance.tex。python3 computations/verify_two_mark_dominance.py は41と53で四次式と二次式の鉛筆を検証。支配性は thm:two-mark-dominant-walsh を使う。
 
 finite_two_simple_marks.tex の補間対合と二印の同時規格化。二段目は二つの積、三段目は32行32列、四段目は定数と二次。python3 computations/verify_two_simple_marks.py で有理数上の一般階数を検証。
 
