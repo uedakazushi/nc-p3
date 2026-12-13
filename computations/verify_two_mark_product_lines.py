@@ -58,7 +58,8 @@ if __name__=="__main__":
         (np.diag([1,5]),matrix(6,5,3),matrix(6,5,2,3),False,True),
         (I+N,matrix(7,1,1),matrix(7,1,4)),
         (V,matrix(-6,9,1),matrix(-6,9,4)),
-        (V,matrix(10,9,2),matrix(10,9,4),True)
+        (V,matrix(10,9,2),matrix(10,9,4),True),
+        (3*I,matrix(7,9,1),matrix(7,9,4))
     ]:
         pencil(*example)
-    print("PASS: seven pencils without a fifth-order zero after indicated removal.")
+    print("PASS: eight pencils without a fifth-order zero after indicated removal.")
