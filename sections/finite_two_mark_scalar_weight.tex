@@ -1,0 +1,103 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{比例する二対の行列式と非零重み}
+\label{sec:finite-two-mark-scalar-weight}
+
+前節の $b=b'\ne0$ の場合を調べる。二組の積の四因子は全て可逆であり、
+$CD=DC,\ AB=BA$ である。$u=I$ に規格化すると
+\[
+             E=F=W=Y,\qquad v=I-E,\qquad Er=rE^t .
+\tag{1}
+\]
+ここで $Y$ は積 $FL$ である。$\epsilon(X)=X_{12}-X_{21}$ と書く。
+
+\begin{lemma}[二つの一次式による行列式]
+\label{lem:two-mark-double-ratio}
+(1) で $E$ は非スカラー、$E,I-E$ は可逆とする。
+$A=B,\ C=D$ なら、$E$ だけに依存する非零定数 $c_E$ で
+\[
+ \frac{(\det r)^8\det M}{(\det A\det C)^4}
+    =c_E\,\epsilon(Ar)^8\,\epsilon(v C r)^8 .
+\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+$Er=rE^t$ の解は二次元で全て対称である。
+実際、転置して引くと交代部分もこの式を満たす。
+$vr$ も対称である。可逆な $r$ と可逆な $A,C$ を変数とする。
+
+左辺は $A,C,r$ について多重次数 $(8,8,16)$ の多項式である。
+$r$ については補題\ref{lem:two-mark-binary-sixteen}で
+$u'=r(BA)^{-t}$ とすればよい。
+$C$ については補題\ref{lem:two-mark-proportional-degree}の
+変数変換が使える。$A$ については位置0と1、2と3を同時交換する。
+この交換で $u,r$ は $v,-r^t$ になり、$A$ に依存しない。
+三段目は行列の置換と転置と符号しか受けない。
+各逆行列による分母の因子は一組の変数だけに依存するので、
+各組での多項式性から全体でも多項式である。
+
+$\epsilon(Ar)=0$ なら $Br,BA^{-1}r,Er$ が全て対称なので
+系\ref{cor:two-mark-axis-test}の証明から底で位置1と3を交換できる。
+従って三段目の核次元は8以上である。
+これは節\ref{sec:finite-two-mark-axis}冒頭の固定部分の計算で、
+窓の存在を必要としない。
+同時交換後に第二の空間の基底変更 $J=v$ で $u$ を単位に戻すと
+$r$ は $-r^t v^t=-v r$ となり、新たな $A$ は $v C v^{-1}$ となる。
+従って新たな $Ar$ は $-v C r$ である。
+新たな $E$ は同じ $E$ であり、$\epsilon(v C r)=0$ でも同じ結論となる。
+
+従って可逆な $r$ を固定して $A,C$ で見ると、二つの超平面に沿って
+それぞれ八重以上に消える。両超平面は可逆部分に交わり、
+次数を使い切る。さらに二つの一次式をそれぞれ $A,C$ の式として読んだ係数は
+$r$ の一次式であり、各組とも最大公約数は1である。
+実際、$r\ne0$ なら $Ar$ も $vCr$ も全ての $A,C$ で対称にはなり得ない。
+従ってGaussの補題と $r$ の次数から (2) を得る。
+
+最後に $E$ を固定して $A,C$ を一般に取る。
+補題\ref{lem:two-mark-pole}の二行列は
+$G=A^{-1}EA,\ H=C^{-1}EC$ となる。
+任意の一固有直線 $ke$ について $A,C$ はこれを保たないから、
+$A$ は $kA^{-1}e$ を、$C$ は $kC^{-1}e$ を保たない。
+他の固有値も1ではないので、重根でも極での値は非零である。
+従って $c_E\ne0$ となる。
+\end{proof}
+
+\begin{theorem}[非零重みなら四積はスカラー]
+\label{thm:two-mark-scalar-weight}
+未知の一般有限非対称成分の幾何学的一般点の各許容二印で、次のどちらかである。
+\begin{enumerate}
+\item $b=b'=0$ で、両特性多項式は固有値1を持つ。
+\item ある $e\ne0,1$ により $E=F=W=Y=eI$ で、
+\[
+                   b=b'=(1-e^{-1})^2,\qquad c=e^{-2}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:two-mark-uniform-equal-trace}より非零の場合に (1) を使う。
+$E$ が非スカラーだと仮定する。逆順でも両側が可換なので、
+補題\ref{lem:two-mark-reverse-kernel}から
+\[
+                 [CD^{-1},E]=[AB^{-1},E]=0 .
+\]
+一方の比が非スカラーなら、対応する二行列はその比と可換なので
+ともに $E$ と可換である。両方の比が非スカラーなら
+補題\ref{lem:two-mark-singular-centralizer}で $P=Q=E$ が非自明解である。
+実際、$s=r^{-1}v$ なので $sE=E^t s$ でもある。
+これは定理\ref{thm:two-mark-smooth-base}に反する。
+
+よって同時交換を許して $C,D$ が比例する。
+位置1と3の $q$ の逆倍率で $D=C$ とし、改めて $u=I$ に取る。
+これらの倍率は $C,D$ の比を変えるが、四積と他方の比を変えない。
+実際、$A,B$ は不変で、$u$ は定数倍となるので
+$u=I$ に戻すにはスカラーの基底変更で足りる。
+$AB^{-1}$ が非スカラーなら $A,B$ は $E$ の多項式なので
+$Br,BA^{-1}r,Er$ は全て対称となり、
+系\ref{cor:two-mark-axis-test}に反する。
+
+従って両方の比がスカラーである。
+位置0と2でも逆倍率を用い $B=A$ とすれば、(2) と
+定理\ref{thm:two-mark-nine}から二因子の一方が消える。
+前補題の証明でいずれも底の交換対称性があり、
+定理\ref{thm:two-mark-axis-extension}に反する。
+ゆえに $E$ はスカラーで、重みの式は定理\ref{thm:two-mark-all-spectra}から従う。
+\end{proof}
