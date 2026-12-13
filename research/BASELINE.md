@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v415
+# 依存・一次文献・証明位置 — 2026-12-13 / v416
+
+## 余次元四の被覆と階数二十三
+
+finite_curvilinear_contractions.tex の八変数切断。verify_double_site_triple.py は極化微分、verify_double_site_sextics.py は八次部分の階数1591と650条件を標数101で確認。共通処理を拡張した verify_double_site_singular_section.py の七変数検査も再実行。余次元五以上は未決定。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 定数項と階数二十四
 

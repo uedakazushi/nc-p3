@@ -146,7 +146,41 @@ def mul(M, n, j):
     return R % p
 
 
-def gradient(F, E, data):
+def gradient(F, E, data, *, extended=False):
+    global W, N, axes
+    W = W[:, :7]
+    if extended:
+        W = np.column_stack(
+            (
+                W,
+                [
+                    20,
+                    77,
+                    60,
+                    18,
+                    3,
+                    61,
+                    93,
+                    84,
+                    41,
+                    67,
+                    83,
+                    4,
+                    19,
+                    71,
+                    69,
+                    38,
+                    64,
+                    41,
+                    41,
+                    96,
+                ],
+            )
+        )
+    N = W.shape[1]
+    axes = [0] + list(range(4, N))
+    mon.cache_clear()
+    times.clear()
     A, B, C, D, P, R = data
     variables = [*A[:3], *B[:3], *C[:3], *D[:3], *P, *R]
 
@@ -158,7 +192,7 @@ def gradient(F, E, data):
     eq = coeff(E[:3])
     f = coeff(F)
     v = W[:, 0]
-    assert fm(W).rank() == 7 and not np.any((W.T @ eq @ v) % p)
+    assert fm(W).rank() == N and not np.any((W.T @ eq @ v) % p)
     assert fm((eq @ v)[:, [16, 17, 19]]).rank() == 3
     rules((W.T @ eq @ W * 51) % p)
     I = ar(fm((f @ v @ v * 51).reshape(16, 16)).inv())
@@ -196,6 +230,8 @@ def gradient(F, E, data):
     for j in range(N):
         M = Df[:, :, :, j].transpose(2, 1, 0).reshape(20, 256)
         Z += mul((M @ total % p).astype(np.int32), 6, j)
+    if extended:
+        return Z % p, eq @ W % p, total, (W.T @ eq @ W * 51) % p
     return Z % p, eq @ W % p
 
 
