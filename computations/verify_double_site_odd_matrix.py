@@ -3,7 +3,7 @@ from itertools import product
 import sympy as sp
 
 
-def pencil():
+def pencil_data():
     t = sp.Symbol("t")
     r = sp.Rational
     L = [sp.Matrix([[a,b],[c,d]]) for a,b,c,d in
@@ -12,6 +12,11 @@ def pencil():
          [(3,r(-22,5),-1),(4,r(30,17),2),
           (r(-145,22),r(15,11),2),(r(527,60),r(34,15),2)]]
     T[0] += t*T[2].T
+    return L,T,t
+
+
+def pencil():
+    L,T,t = pencil_data()
     return (*system(L,T),t)
 
 
