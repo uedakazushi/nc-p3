@@ -23183,6 +23183,77 @@
         "computations/verify_long_site_slice.py",
         "computations/long_site_minors.cpp"
       ]
+    },
+    {
+      "id": "LONG-SITE-UNIFORM-CHART",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Away from ratios zero and plus or minus one a common chart over the localized rational polynomial ring gives fifteen base coordinates, a third layer submatrix and a polar obstruction.",
+      "proof": "sections/finite_generic_reduced.tex:lem:long-site-uniform-chart",
+      "dependencies": [
+        "LONG-SITE-POLAR",
+        "LONG-SITE-LINEAR-SYSTEMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Uniform pivots, nine translation directions, pair of quadrics, last direction and polarized coefficient modulo it."
+      },
+      "verification": [
+        "computations/verify_long_site_uniform.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-UNIFORM-SIDES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the four corner coordinates vanish, the fixed-ratio dimension requirement fails for every remaining ratio.",
+      "proof": "sections/finite_generic_reduced.tex:lem:long-site-uniform-sides",
+      "dependencies": [
+        "LONG-SITE-UNIFORM-CHART",
+        "LONG-SITE-SPECIAL-DIMENSION",
+        "LONG-SITE-FINITE-RATIOS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Check adjacent block rank bounds, irreducible base and variation along central coordinates."
+      },
+      "verification": [
+        "computations/verify_long_site_uniform.py",
+        "computations/verify_long_site_sides.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-UNIFORM-CORNER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The nonzero corner chart also violates the fixed-ratio dimension requirement uniformly.",
+      "proof": "sections/finite_generic_reduced.tex:lem:long-site-uniform-corner",
+      "dependencies": [
+        "LONG-SITE-UNIFORM-CHART",
+        "LONG-SITE-SPECIAL-DIMENSION",
+        "LONG-SITE-FINITE-RATIOS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Weighted degeneration after six pivots, block rank ideals over the ratio line, two initial systems and base dimension."
+      },
+      "verification": [
+        "computations/verify_long_site_uniform.py",
+        "computations/verify_long_site_corner.py"
+      ]
+    },
+    {
+      "id": "FINITE-GENERIC-REDUCED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every generically four-finite opposite-unidentified AS component has twenty distinct geometric points in each projection at its generic point. This does not rule out special collisions or additional components.",
+      "proof": "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
+      "dependencies": [
+        "LONG-SITE-UNIFORM-CORNER",
+        "LONG-SITE-UNIFORM-SIDES",
+        "LONG-SITE-MINUS-EXCLUSION",
+        "LONG-SITE-FINITE-RATIOS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Cyclic normalization preserves the nonzero corner condition up to relabeling. All lengths above one excluded generically."
+      }
     }
   ]
 }

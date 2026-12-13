@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v427
+# 依存・一次文献・証明位置 — 2026-12-13 / v428
+
+## 有限非対称成分の一般被約性
+
+finite_generic_reduced.tex。verify_long_site_uniform.py、verify_long_site_sides.py、verify_long_site_corner.py が有理係数で t(t²−1) を可逆とした全域の線型消去と極化、重み、小行列式イデアルの包含と次元を検証。特殊点での被約性は仮定しない。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 比−1と長さ四以上の排除
 
