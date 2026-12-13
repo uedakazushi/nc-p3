@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2161。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2162。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-一般の四積の全非零倍率で、絡み合いが一般なら三段目の核次元6以上の旗の組は次元2以下。最高次の分離と四つの例外値の接触曲線で証明。
+四積の同時倍率で十三係数の小行列式の共通零因子を決定。積の特異点を含め全非零倍率で零行列を排除。底21・四積像10で共通倍率不変でなければ絡み合い像は曲線。
+
+finite_two_mark_radial_span.tex。python3 computations/verify_two_mark_radial_span.py（NumPy、SymPy、python-flint）。三段目を零倍率では四形式、無限遠では二つの巡回作用で扱う。任意の固定絡み合いで非零となるのは旗の切断全体。
 
 finite_two_mark_radial_rulings.tex。python3 computations/verify_two_mark_radial_rulings.py（NumPy、SymPy、python-flint）。二つの判別式と直線の六行、例外倍率での三段目階数27を確認。共通倍率で不変な曲面には直接使えない。
 
