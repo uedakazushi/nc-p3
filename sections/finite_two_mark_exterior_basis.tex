@@ -1,0 +1,153 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二十点の外積基底による全スペクトルの復元}
+\label{sec:finite-two-mark-exterior-basis}
+
+ここでは一つの辺から全ての二印を同時に調べる。
+許容性を満たさない組にも定義される量を使う。
+四辺有限で二十点が被約な窓では、以下の数値は
+各辺の六式の係数と点だけから計算できる。
+
+\begin{lemma}[外積の双対基底]
+\label{lem:two-mark-exterior-bases}
+六つの双一次式を六次元空間 $V$ に値を取る写像 $m$ にまとめる。
+その零点が被約な二十点で、両射影が埋め込みとする。
+点 $p=(p_X,p_Y)$ ごとに
+\[
+  X_p=m(p_X,-),\qquad Y_p=m(-,p_Y)
+\]
+と書く。右辺は写像の像を意味する。
+$V=X_p\oplus Y_p$ であり、$Y_p$ に沿う $X_p$ への射影を $P_p$ とする。
+第三外積上の交代形式を $\omega(a,b)=\operatorname{vol}(a\wedge b)$ とする。
+各 $\bigwedge^3 X_p$ の非零元 $x_p$ は基底をなし、
+$\bigwedge^3 Y_p$ の元 $y_p$ を
+$\omega(x_p,y_p)=1$ に取ると $\omega(x_p,y_q)=\delta_{pq}$ である。
+さらに
+\[
+              \sum_p P_p=10I_V,\qquad
+              \sum_p \bigwedge^2 P_p=4I_{\wedge^2 V}.
+\]
+\end{lemma}
+\begin{proof}
+直和は零点でのJacobi行列の可逆性による。
+$p\ne q$ なら $m(p_X,q_Y)$ は $X_p\cap Y_q$ の非零元である。
+実際、零なら同じ第一射影の点が二つできる。
+従って外積の対合は対角となり、$\binom63=20$ から両基底を得る。
+特に $\sum_p\bigwedge^3P_p=I$ である。
+
+この恒等式で一つの添字を縮約する。具体的には $V$ の基底 $e_i$ と
+双対基底 $e^i$ を使い、外次数 $k$ の作用素 $T$ を
+\[
+              a\longmapsto\sum_i\iota_{e^i}T(e_i\wedge a)
+\]
+で次数 $k-1$ に落とす。この操作は基底によらない。
+階数 $r$ の射影の $k$ 次外積には、射影を対角化して見ると
+$(r-k+1)$ 倍の $(k-1)$ 次外積を与える。
+$r=3,6$ で二回比較すればよい。
+\end{proof}
+
+\begin{theorem}[一辺の二つの対称な重み]
+\label{thm:two-mark-exterior-weights}
+前補題の辺について
+\[
+  B_{pq}=\omega(x_p,x_q),\qquad
+  b_{pq}=-B_{pq}(B^{-1})_{pq},\qquad
+  c_{pq}=9(H_X)_{pq}(H_X)_{qp}
+\]
+と置く。$B$ は可逆交代行列で、二つの重み $b,c$ は基底の倍率によらず
+対称で対角零、各行和は順に1と9である。
+$p\ne q$ とし、$U_{pq}=P_pP_q|_{X_p}$ とすると
+\[
+ \det(I+sU_{pq})=1+(1+c_{pq}-b_{pq})s+c_{pq}s^2 .
+\tag{1}
+\]
+特に $\sum_{q\ne p}\operatorname{tr} U_{pq}=27$ である。
+\end{theorem}
+\begin{proof}
+$B$ の可逆性は外積基底から従う。
+$\omega(y_p,y_q)$ の行列は $-B^{-1}$ である。
+両重みの主張は $BB^{-1}=I$ と
+補題\ref{lem:cubic-interpolation-involution}による。
+$U_{pq}$ は $m(p_X,q_Y)$ を消すので行列式は零である。
+二次係数は二つの射影の間の二次元の商の行列式で求める。
+両座標の基底を $p,q$ から始め、定理\ref{thm:edge-interpolation-adjoint}の
+記号 $m_{ij}$ を使う。$X_p$ の基底を
+$(m_{01},m_{02},m_{03})$、$X_q$ の基底を
+$(m_{10},m_{12},m_{13})$ とする。
+$P_p:X_q\to X_p$ は先頭を消し、残りの二本を
+$X_p/k m_{01}$ へ送る行列の行列式は
+\[
+ \frac{\det[m_{10},m_{20},m_{30},m_{01},m_{12},m_{13}]}
+      {\det[m_{10},m_{20},m_{30},m_{01},m_{02},m_{03}]}
+     =3(H_X)_{qp}.
+\]
+逆方向も同じであるから二次係数を得る。
+一方、第三外積で
+\[
+ \det(I-U_{pq})
+   =\operatorname{tr}\big((\wedge^3P_p)(\wedge^3(I-P_q))\big)
+   =\omega(x_q,x_p)\omega(y_q,y_p)=b_{pq}.
+\]
+実際、二つの階数1の写像はそれぞれ
+$z\mapsto\omega(z,y_p)x_p$ と $z\mapsto\omega(x_q,z)y_q$ である。
+これで一次係数も決まる。最後の和は (1) または前補題から従う。
+\end{proof}
+
+\begin{theorem}[三つの重みによるスペクトルの復元]
+\label{thm:two-mark-all-spectra}
+四辺有限で二十点が被約なAS窓の辺 $01,03$ に対して、
+位置0を第一射影とした前定理の $b$ をそれぞれ $b,b'$ とする。
+$c$ は両辺で共通である。許容二印はちょうど $c_{pq}\ne0$ の組であり、
+添字 $pq$ を省略すると
+\[
+             \boxed{\quad
+              \delta=\frac1c,\qquad
+              \tau=\frac{1+c-b}{c},\qquad
+              \sigma=\frac{1+c-b'}{c}\quad}
+\tag{2}
+\]
+である。特に $E$ が固有値1を持つ条件は $b=0$、
+$W$ についての同じ条件は $b'=0$ である。
+\end{theorem}
+\begin{proof}
+許容性は系\ref{cor:two-simple-marks-exist}による。
+辺 $01$ の六空間 $V$ と辺 $23$ の六空間は
+$01\mid23$ 切断による完全対合で双対に取れる。
+位置2を第一射影に使う後者の三空間を $X_p',Y_p'$ とする。
+隣接零条件から $X_p'$ は $Y_p$ を、$Y_p'$ は $X_p$ を消す。
+従って $P_p$ は $X_p'$ に対する全ての対合値を保つ射影である。
+
+定理\ref{thm:two-simple-block-products}の基底を取り、
+位置1と3での代表の順序をそれぞれ $X_p,X_p'$ では $q$ と法方向、
+$X_q,X_q'$ では $p$ と法方向とする。
+すると $X_p$ と $X_p'$ の対合は単位行列、
+$X_q$ と $X_q'$ の対合は $1\oplus S$ である。
+$X_q$ と $X_p'$ の間は $0\oplus A$、
+$X_p$ と $X_q'$ の間は $0\oplus B$ である。
+従って $U_{pq}$ の法方向の行列は行ベクトルの規約で $BS^{-1}A$ となる。
+この行列は $F^{-1}=AB S^{-1}$ と相似なので、
+(1) の二次係数が $1/\delta$、一次係数が $\tau/\delta$ である。
+位置1と3を交換すると $A,B$ は転置、$S$ も転置されて
+$F$ は $Y$ の転置と相似な行列に変わる。これで (2) が従う。
+最後は二次の特性多項式を1で評価する。
+\end{proof}
+
+\begin{corollary}[一つの印の全相手と平面条件]
+\label{cor:two-mark-spectral-plane}
+相異なる二点について、許容性を問わず
+\[
+     v_{pq}=(1,1+c_{pq}-b_{pq},1+c_{pq}-b'_{pq},c_{pq})
+\]
+と置く。これは許容部分で $(\delta,\tau,\sigma,1)$ の射影類を与え、
+$\sum_{q\ne p}v_{pq}=(19,27,27,9)$ である。
+従って一つの印からの十九組全てが同じ射影平面に入るには、
+その平面は $[19:27:27:9]$ を含まなければならない。
+特に全相手が許容なら、少なくとも一つで $E$ が固有値1を持たず、
+少なくとも一つで $W$ が固有値1を持たない。
+\end{corollary}
+\begin{proof}
+行和を使う。最後の二平面はそれぞれ第一座標から第二または第三座標を引き、
+第四座標を加えて零とするもので、指定の点を含まない。
+二つの相手が同じという主張はしない。
+また非許容の組は第四座標が零で、許容部分だけの平面条件から
+それらに同じ条件を課すことはできない。
+\end{proof}
