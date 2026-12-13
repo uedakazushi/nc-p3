@@ -1,39 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2164,
+  "mathematical_version": 2165,
   "organization_revision": 6,
-  "scope": "未知の一般有限非対称成分で底21なら四積像は次元9以下。倍率不変な曲面を対角点の混合二階微分で扱い、同跡・重根は二つの直線で排除。",
+  "scope": "四根が相異なり1を含まない二印で三段目の核次元7以上の族は次元20以下。底21は同跡、重根、固有値1に限る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "未知の一般有限非対称成分で底21なら四積像は次元9以下。倍率不変な曲面を対角点の混合二階微分で扱い、同跡・重根は二つの直線で排除。"
+    "note": "四根が相異なり1を含まない二印で三段目の核次元7以上の族は次元20以下。底21は同跡、重根、固有値1に限る。"
   },
-  "source_baseline": "research/BASELINE.md v464",
+  "source_baseline": "research/BASELINE.md v465",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_two_mark_diagonal_jets.tex:lem:two-mark-diagonal-jets",
-      "sections/finite_two_mark_diagonal_jets.tex:lem:two-mark-diagonal-general",
-      "sections/finite_two_mark_diagonal_jets.tex:lem:two-mark-diagonal-one",
-      "sections/finite_two_mark_diagonal_jets.tex:thm:two-mark-ten-exceptions",
-      "sections/finite_two_mark_diagonal_jets.tex:thm:two-mark-nine-products"
+      "sections/finite_two_mark_trace_rulings.tex:lem:two-mark-disjoint-flags",
+      "sections/finite_two_mark_trace_rulings.tex:lem:two-mark-constant-rulings",
+      "sections/finite_two_mark_trace_rulings.tex:thm:two-mark-disjoint-bound"
     ],
-    "checked": "五混合係数と逆行列、直線の二方向、極の重みと微分、四隅の二次初項、同跡と重根での行列式因子と外積の全係数を点検。",
+    "checked": "両順の次元と跡の関係、逆順の跡を固定した二方向の直線の一意性、原始な三因子の交点位数を点検。数学版2164の次数0,1の小行列式の係数を訂正し、倍率定数項も検算。前版の上界は不変。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Fraction-free inverse checked by multiplication and exact logarithmic derivatives.",
-      "Two ruling directions on each side and the three eigenvalues.",
-      "Single-pole orders for the minor, trace and wedge tests.",
-      "Use both matchings to avoid k=-1 and separate three quadratic coefficients at each corner.",
-      "Check each exceptional surface, both ruling orders and both pencils including a double pole."
+      "Use the parity blocks for rank two without radial freedom. Corrected the preceding minor and checked its nonzero constant after scaling.",
+      "Line in a fixed conic, with unique fixed matrix for each ruling direction.",
+      "Three primitive factors at a simple corner are impossible. Two distinct active poles forbid a fixed ruling."
     ],
-    "retained_not_reexecuted": "既存3674件を保持、新規5件。",
+    "retained_not_reexecuted": "既存3679件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -114,17 +110,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "五混合係数と逆行列、直線の二方向、極の重みと微分、四隅の二次初項、同跡と重根での行列式因子と外積の全係数を点検。"
+      "scope": "両順の次元と跡の関係、逆順の跡を固定した二方向の直線の一意性、原始な三因子の交点位数を点検。数学版2164の次数0,1の小行列式の係数を訂正し、倍率定数項も検算。前版の上界は不変。"
     },
     {
       "command": "python3 computations/verify_two_mark_diagonal_jets.py",
       "result": "PASS",
-      "scope": "Exact polynomial inverse, five mixed coefficients and two flag lines."
-    },
-    {
-      "command": "python3 computations/verify_two_mark_exceptional_pencils.py",
-      "result": "PASS",
-      "scope": "F101: both surfaces and both pencil directions."
+      "scope": "Exact polynomial inverse, mixed coefficients and corrected minor including the constant under radial scaling."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -144,12 +135,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3674 previous records preserved unchanged. 3679 distinct results."
+      "scope": "All 3679 previous records preserved unchanged. 3682 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction including the diagonal and exceptional pencil tests (502 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction including the corrected minor and constant-trace rulings (504 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -259,14 +250,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 355–359 and plan page 4.",
+    "visual_review": "Scope pages 358–362 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3679,
-    "current_description": "既存3674件を保持、新規5件。"
+    "result_count": 3682,
+    "current_description": "既存3679件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2164。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2165。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-未知の一般有限非対称成分で底21なら四積像は次元9以下。倍率不変な曲面を対角点の混合二階微分で扱い、同跡・重根は二つの直線で排除。
+四根が相異なり1を含まない二印で三段目の核次元7以上の族は次元20以下。底21は同跡、重根、固有値1に限る。
+
+finite_two_mark_trace_rulings.tex。四積像9では両順の跡を比較し、四隅での因子数と一定跡の旗直線で排除。固有値1を含む場合は未適用。
 
 finite_two_mark_diagonal_jets.tex。python3 computations/verify_two_mark_diagonal_jets.py と python3 computations/verify_two_mark_exceptional_pencils.py（NumPy、SymPy、python-flint）。後者は同跡と重根の両順で、一般の絡み合いでは旗の直線、片方が一般なら外積の階数9を確認。
 

@@ -148,6 +148,10 @@ def verify(data):
     S0 = s.expand(
         (a + b * t + c * z + h * t * z) * (a + k * b * t + k * c * z + h * t * z)
     )
+    minor = s.Matrix(2, 2, lambda i, j: S0.coeff(t, i).coeff(z, j)).det()
+    factor = 2 * a * h - (k**2 + 1) * b * c
+    assert s.expand(minor - a**2 * factor) == 0
+    assert s.expand(factor.subs({e: 0, f: 0}) + k**2 * (k - 1) ** 2) == 0
     p = s.cancel(data["wy"].subs(z, 0) / (k - 1))
     H = s.Matrix(
         [[p, -S0.coeff(z, 0) / k], [S0.coeff(z, 2) / k, p - S0.coeff(z, 1) / k]]
