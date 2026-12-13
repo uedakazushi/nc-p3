@@ -19,14 +19,14 @@ def data(x,row):
     return C,D,W,r
 
 
-def column(row,bound):
+def column(row,bound,u=I):
     ts,values = [],[]
     for t in range(16):
         c,d,f.W,r = data(t,row)
         if not det(d):
             continue
         ts.append(t)
-        values.append([value(a,b,c,d,I,r) for a,b in ab.pairs])
+        values.append([value(a,b,c,d,u,r) for a,b in ab.pairs])
         if len(ts)==4*bound+1:
             break
     assert len(ts)==4*bound+1
@@ -35,7 +35,7 @@ def column(row,bound):
         if not det(d):
             continue
         try:
-            ratios = ab.ratios(lambda a,b:value(a,b,c,d,I,r))
+            ratios = ab.ratios(lambda a,b:value(a,b,c,d,u,r))
         except ValueError:
             continue
         if min(ratios)>0:

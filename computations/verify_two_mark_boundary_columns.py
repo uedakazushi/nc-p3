@@ -39,8 +39,8 @@ def disc(z):
     return (a*a*b*b-4*b**3-4*a**3*c-27*c*c+18*a*b*c) % p
 
 
-def columns():
-    M = np.stack([moving.column(row,1 if j<2 else 3)
+def columns(u=f.I,scaled=False):
+    M = np.stack([moving.column(row,1 if j<2 else 3,u)
                   for j,row in enumerate(rows)],axis=2)
     U = np.array([[a*h,b*h,a*q,b*q,a*a*q*pow(b,-1,p)]
                   for a,b,q,h in rows]) % p
@@ -66,6 +66,9 @@ def columns():
     D[1:] = (D[1:]+g*Z[:3]) % p
     assert not np.any(D[3])
     L = np.concatenate([M[:,:,:2],H[:,:,None],J[:,:,None],D[:,:,None]],axis=2)
+    if scaled:
+        L[:,:,:2] = L[:,:,:2]*scale[:2,0] % p
+        return L
     return M,gcd_minors([evaluate(L,x).T for x in range(8)],5)
 
 
