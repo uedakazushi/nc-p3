@@ -19768,6 +19768,74 @@
       "verification": [
         "computations/verify_negative_frame_bound.py"
       ]
+    },
+    {
+      "id": "EDGE-MIXED-SIMPLE-FIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a generically finite asymmetric AS component, if all generic local embedding dimensions are at most one then the generic support has at least five points, including mixed simple and curvilinear configurations.",
+      "proof": "sections/finite_negative_exclusion.tex:prop:edge-mixed-simple-five",
+      "dependencies": [
+        "EDGE-FIVE-SUPPORTS",
+        "EDGE-PARTIAL-TRANSPOSE-SUPPORTS",
+        "EDGE-CURVILINEAR-DEFECT",
+        "EDGE-FOUR-PROJECTED-INDEPENDENT",
+        "EDGE-FOUR-PROJECTED-ONE-PLANE",
+        "EDGE-FOUR-ISOTROPIC-BLOCK",
+        "EDGE-FOUR-SINGLE-TRIPLE",
+        "EDGE-FOUR-TWO-TRIPLES",
+        "EDGE-CYCLE-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "At a simple mark each radical splits into two moving lines, impossible for a pencil at a curvilinear mark. The rank-four count needs only a lower bound of five on the sum before projection."
+      }
+    },
+    {
+      "id": "NEGATIVE-SIX-MARKS-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under a hypothetical generic negative half-turn the three marks consist of at least two free pairs, lying on a plane conic in one position with three independent concurrent lines in the next. Placement bounds are 29 or 28 for a center endpoint.",
+      "proof": "sections/finite_negative_exclusion.tex:lem:negative-six-marks-plane",
+      "dependencies": [
+        "EDGE-MIXED-SIMPLE-FIVE",
+        "NEGATIVE-GENERIC-THREE-ORBITS",
+        "NEGATIVE-GENERIC-THREE-PAIRS",
+        "OPPOSITE-PLANE-SQUARES",
+        "OPPOSITE-PLANE-SIX-EXCLUSION",
+        "FINITE-NINETEEN-EXCLUDED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The adjacent evaluation onto the six marks excludes two planes. A center fixed point would give an opposite collinear triple."
+      }
+    },
+    {
+      "id": "NEGATIVE-PLANE-EXTENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the preceding configurations with marks fixed, the affine dimensions with opposite frames aligned are at most 15 or 17 respectively.",
+      "proof": "sections/finite_negative_exclusion.tex:prop:negative-plane-extension",
+      "dependencies": [
+        "NEGATIVE-SIX-MARKS-PLANE",
+        "EDGE-THREE-ROOTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The six-dimensional quotient on the plane is fixed. Determine all pairings with the center by restriction to each two-space and evaluation outside it. The extension line contributes at most nine or eight."
+      }
+    },
+    {
+      "id": "FINITE-NO-GENERIC-NEGATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A generically finite asymmetric AS component admits no negative half-turn at the geometric generic point. Generic least period two requires a positive half-turn.",
+      "proof": "sections/finite_negative_exclusion.tex:thm:finite-no-generic-negative",
+      "dependencies": [
+        "NEGATIVE-PLANE-EXTENSION",
+        "FINITE-GENERIC-HALF-TURN-EXCESS",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Add thirty for opposite frames. Both affine bounds 74 and 75 are strictly below 76."
+      }
     }
   ]
 }
