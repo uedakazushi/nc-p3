@@ -20699,6 +20699,99 @@
         "computations/verify_free_contact_line.py",
         "computations/verify_free_genus_six_quadrics.py"
       ]
+    },
+    {
+      "id": "FREE-NO-BINARY-PROJECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "No eigenspace F lies inside the symmetric product of a fixed two-space with V.",
+      "proof": "sections/finite_free_surface_span.tex:lem:free-no-binary-projection",
+      "dependencies": [
+        "FREE-RANK-TWO-MODEL",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "At simultaneous zeros of the projected factors the second embedding forces a curvilinear local ring. Orders prove vanishing of the alternating relation on the full scheme."
+      }
+    },
+    {
+      "id": "FREE-GENERAL-HYPERPLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The rank two section has dimension at most two. A general hyperplane of F has only scalar symmetrizers.",
+      "proof": "sections/finite_free_surface_span.tex:lem:free-general-hyperplane",
+      "dependencies": [
+        "FREE-NO-SURFACE",
+        "FREE-BALANCED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Exclude divisorial sections by splitting the ordered cover. For a general pair the quotient is cyclic, with at most a pencil of square zero operators up to scalars."
+      }
+    },
+    {
+      "id": "FREE-SURFACE-SPAN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any hypothetical reduced surface component is a factor plane or a smooth product quadric. The total surface degree including multiplicity is at most four.",
+      "proof": "sections/finite_free_surface_span.tex:thm:free-surface-span",
+      "dependencies": [
+        "FREE-GENERAL-HYPERPLANE",
+        "FREE-EXCESS-EULER",
+        "FREE-EXCESS-SYMMETRIZER",
+        "FREE-NO-BINARY-PROJECTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use only the length identity and the implication from nonzero H1 in the four-space proofs. Bertini splits the ordered cover over the normalization. Bound the intersections of factor divisors."
+      }
+    },
+    {
+      "id": "FREE-SPAN-INCREMENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "One can extend the span of opposite columns one dimension at a time by a new support or a length one enlargement of its finite inverse image. The latter costs at most the local tangent dimension, one less for Gorenstein local inverse images.",
+      "proof": "sections/finite_free_surface_span.tex:lem:free-span-increment",
+      "dependencies": [
+        "FREE-FACTOR-COINCIDENCE",
+        "FREE-RANK-TWO-MULTIPLIERS",
+        "FINITE-GENERIC-SUPPORT-DEFECT",
+        "EDGE-PARTIAL-TRANSPOSE-SUPPORTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Length at most eight at embedding dimension two gives a quadratic initial term. Bound the socle of all local quotients by two and count generators by Koszul homology."
+      }
+    },
+    {
+      "id": "FREE-SPAN-BOUNDS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For incidence dimension at most three and tangent dimension at most four with four-dimensional tangents on a locus of dimension b at most two, the complement moves in dimension at most fifteen and at most max(13,b+12) with a planar mark.",
+      "proof": "sections/finite_free_surface_span.tex:cor:free-span-bounds",
+      "dependencies": [
+        "FREE-SPAN-INCREMENT",
+        "FREE-RANK-TWO-MODEL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Choose the first order neighborhood at a planar mark before two increments. In the curvilinear case all five increments cost at most three each."
+      }
+    },
+    {
+      "id": "FREE-ONLY-CURVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For generically finite asymmetric AS components of least period two with empty fixed scheme, all four rank two sections are reducible or nonreduced pure curves of degree ten and arithmetic genus six.",
+      "proof": "sections/finite_free_surface_span.tex:thm:free-only-curves",
+      "dependencies": [
+        "FREE-SURFACE-SPAN",
+        "FREE-NO-BINARY-PROJECTION",
+        "FREE-SPAN-BOUNDS",
+        "FREE-RANK-TWO-FIBER",
+        "FREE-FACTOR-COINCIDENCE",
+        "FREE-GENUS-SIX-COVER",
+        "FREE-NO-INTEGRAL-SECTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "On the product quadric use the two binary factors. For planes use the ternary pencil and the Schur complement on its determinant scheme. Count repeated roots and extra tangent directions separately."
+      }
     }
   ]
 }
