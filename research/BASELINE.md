@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v434
+# 依存・一次文献・証明位置 — 2026-12-13 / v435
+
+## 五行列上での低階数の次元
+
+finite_two_mark_discriminant.tex。全候補の非消滅検査は python3 computations/verify_two_mark_curves.py。一般の五行列に限定。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 二印の四次式の判別式
 
