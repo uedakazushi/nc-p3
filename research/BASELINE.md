@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v298
+# 依存・一次文献・証明位置 — 2026-12-13 / v299
+
+## 上端の五次式と二次曲面の排除
+
+finite_inverse_quadric.tex で核の三次評価から二次曲面を復元。quadric_conductor_quintic.tex の対称表示と二項構造、unrestricted_binary_formats.tex の入射による四次対合を非被約の場合まで点検。eight_cofactor_excess.tex の適用は整な行列式のみ。計算機証明の追加・as4の追加利用・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 一般平面の自己準同型と七余因子の排除
 
