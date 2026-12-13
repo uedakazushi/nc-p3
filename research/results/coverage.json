@@ -22146,6 +22146,53 @@
       "verification": [
         "computations/verify_plane_cycle_dependent.py"
       ]
+    },
+    {
+      "id": "PLANE-TRIPLE-COEFFICIENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a triple root the five boundary coefficients give codimension at least five, except for the irreducible codimension four case with all four normal entries nonzero and normalized ratio different from one.",
+      "proof": "sections/finite_projected_plane_cycle.tex:lem:plane-triple-coefficients",
+      "dependencies": [
+        "PLANE-CYCLE-SIMULTANEOUS",
+        "TANGENT-BINARY-CUBIC"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Compare the two flattenings with both even or both odd tangent x coordinates zero and solve the five equations."
+      }
+    },
+    {
+      "id": "PLANE-TRIPLE-GRAPH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the triple root cases the dimension of the completion kernel exceeds the parameter codimension by at most three.",
+      "proof": "sections/finite_projected_plane_cycle.tex:lem:plane-triple-graph",
+      "dependencies": [
+        "PLANE-TRIPLE-COEFFICIENTS",
+        "PLANE-CYCLE-FILTRATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Take monomial and binomial limits, count unrestricted graph components, check one cycle and a rational rank witness."
+      },
+      "verification": [
+        "computations/verify_plane_cycle_triple.py"
+      ]
+    },
+    {
+      "id": "FINITE-GENERIC-CURVILINEAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every local ring of the finite point scheme is curvilinear at the geometric generic point of every generically four-finite asymmetric AS component.",
+      "proof": "sections/finite_projected_plane_cycle.tex:thm:finite-generic-curvilinear",
+      "dependencies": [
+        "PLANE-TRIPLE-GRAPH",
+        "PLANE-CYCLE-TRIPLE-ONLY",
+        "FINITE-GENERIC-SUPPORT-DEFECT",
+        "FINITE-GENERIC-EDGE-STABILIZER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Subtract ten frame freedoms including the radical translations. The projective image bound is seventy-four."
+      }
     }
   ]
 }
