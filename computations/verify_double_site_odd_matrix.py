@@ -20,7 +20,7 @@ def pencil():
     return (*system(L,T),t)
 
 
-def system(L,T,modulus=None):
+def system(L,T,modulus=None,*,check_base=True):
     x = sp.symbols('x:4')
     v = sp.symbols('v:8')
     q = sp.symbols('q:24')
@@ -42,6 +42,8 @@ def system(L,T,modulus=None):
     S = sum(F[i].dot(F[i+2])-E[i].dot(E[i+2]) for i in range(2)).expand()
     for i in range(2):
         e = S.coeff(x[i]).coeff(x[i+2]).expand()
+        if not check_base:
+            continue
         if modulus is None:
             assert e==0
         else:
