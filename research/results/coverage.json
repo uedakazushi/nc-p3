@@ -17621,6 +17621,70 @@
         "date": "2026-12-13",
         "scope": "Two intersecting triple lines would force all support in their plane. The conclusion does not assume that reducedness holds in every component."
       }
+    },
+    {
+      "id": "FINITE-WEDGE-LONG-SITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A length seven subscheme with a local length at least four is supported at a single point or at two with lengths (5,2) or (4,3) and exactly one tangent along their join.",
+      "proof": "sections/finite_section_multipliers.tex:lem:finite-wedge-long-site",
+      "dependencies": [
+        "FINITE-WEDGE-DEGREE-SEVENTEEN",
+        "FINITE-WEDGE-NO-FOUR-COLLINEAR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "From a center outside the longer tangent all the degree budget is spent in the direction of the longest site."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-TWO-JETS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All these two-site alternatives contradict the quartic pencil identities.",
+      "proof": "sections/finite_section_multipliers.tex:lem:finite-wedge-two-jets",
+      "dependencies": [
+        "FINITE-WEDGE-LONG-SITE",
+        "FINITE-WEDGE-DIAGONAL-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Keep the full linear remainder in each restriction before comparing the low coefficients at the two sites."
+      },
+      "verification": [
+        "computations/verify_wedge_high_jets.py"
+      ]
+    },
+    {
+      "id": "FINITE-WEDGE-LOCAL-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For degree seventeen with embedding dimensions at most two, quotients of length seven or eight have local lengths at most three.",
+      "proof": "sections/finite_section_multipliers.tex:thm:finite-wedge-local-three",
+      "dependencies": [
+        "FINITE-WEDGE-TWO-JETS",
+        "FINITE-WEDGE-PLANAR-SEVEN",
+        "FINITE-WEDGE-LONG-SITE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The three initial substitutions have nonzero integral minors of order 55. The weights exclude all higher terms from the least weight comparison."
+      },
+      "verification": [
+        "computations/verify_wedge_high_jets.py"
+      ]
+    },
+    {
+      "id": "FINITE-WEDGE-TWO-TRIPLES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For degree seventeen with embedding dimensions at most two, quotients of length seven or eight have at most one local factor of length three.",
+      "proof": "sections/finite_section_multipliers.tex:prop:finite-wedge-two-triples",
+      "dependencies": [
+        "FINITE-WEDGE-LOCAL-THREE",
+        "FINITE-WEDGE-DEGREE-SEVENTEEN",
+        "FINITE-WEDGE-PLANAR-SEVEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "For three collinear support points compare second-order coefficients at the longer two sites, otherwise use projection from the simple point."
+      }
     }
   ]
 }
