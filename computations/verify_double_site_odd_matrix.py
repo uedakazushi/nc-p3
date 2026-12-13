@@ -12,6 +12,10 @@ def pencil():
          [(3,r(-22,5),-1),(4,r(30,17),2),
           (r(-145,22),r(15,11),2),(r(527,60),r(34,15),2)]]
     T[0] += t*T[2].T
+    return (*system(L,T),t)
+
+
+def system(L,T):
     x = sp.symbols('x:4')
     v = sp.symbols('v:8')
     q = sp.symbols('q:24')
@@ -44,7 +48,7 @@ def pencil():
     V = S.subs(dict.fromkeys(x,0))
     for i in range(4):
         V -= S.coeff(x[i]).coeff(x[(i+1)%4])*D[i]
-    return A, V, D[0]*D[2]-D[1]*D[3], q, v, t
+    return A, V, D[0]*D[2]-D[1]*D[3], q, v
 
 
 def verify():
@@ -74,6 +78,18 @@ def check_line():
     M = [(9,0,9,0),(-9,-3,3,0),(0,9,9,-3),(-7,-3,3,-6)]
     N = [(12,-24,-12,-24),(36,-36,12,36),(-12,12,24,36),(-19,-15,-12,-36)]
     L = [s*sp.Matrix(2,2,m)+t*sp.Matrix(2,2,n) for m,n in zip(M,N)]
+    B = constant_matrix(L)
+    assert B.subs({s:1,t:0}).rank()>=6
+    g = sp.Integer(0)
+    for a,i,j in product(range(16),range(16),range(1,13)):
+        g = sp.gcd(g,B[a,0]*B[i,j]-B[a,j]*B[i,0])
+        if g.is_nonzero and g.is_number:
+            break
+    assert g.is_number and g!=0
+    print("PASS over Q: rank at least six at one point, 2-minors without a common zero on the line.")
+
+
+def constant_matrix(L):
     X = [L[i].T*L[i+2]-L[i+1]*L[(i+3)%4].T for i in range(2)]
     assert all(x.trace().expand()==0 for x in X)
     basis = [sp.Matrix([[1,0],[0,-1]]),sp.Matrix([[0,1],[0,0]]),
@@ -93,15 +109,7 @@ def check_line():
             vals.append(-D[j-1]*(L[(j+1)%4]*h[j-2]).dot(A*h[(j+1)%4])
                         +D[j]*(L[(j+2)%4].T*h[(j+2)%4]).dot(A.T*h[j-1]))
         return [v.expand() for v in vals]
-    B = sp.Matrix([row(idx) for idx in product(range(2),repeat=4)])
-    assert B.subs({s:1,t:0}).rank()>=6
-    g = sp.Integer(0)
-    for a,i,j in product(range(16),range(16),range(1,13)):
-        g = sp.gcd(g,B[a,0]*B[i,j]-B[a,j]*B[i,0])
-        if g.is_nonzero and g.is_number:
-            break
-    assert g.is_number and g!=0
-    print("PASS over Q: rank at least six at one point, 2-minors without a common zero on the line.")
+    return sp.Matrix([row(idx) for idx in product(range(2),repeat=4)])
 
 
 if __name__=="__main__":
