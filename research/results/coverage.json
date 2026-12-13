@@ -19623,6 +19623,89 @@
         "date": "2026-12-13",
         "scope": "Normalize a projective half-turn and consider both signs. The opposite product embeds equivariantly in evaluation. Compare each fixed tangent plus frames with component dimension."
       }
+    },
+    {
+      "id": "NEGATIVE-FRAME-FIRST-CUT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For two free pairs forming frames in both positions with no pure opposite zero, the first rank-six cut with the marked zeros has affine dimension at most 23. Dependence in either cross group gives at most 20.",
+      "proof": "sections/finite_negative_frame_dimension.tex:lem:negative-frame-first-cut",
+      "dependencies": [
+        "sections/half_period_components.tex:prop:negative-two-free-pair-frame"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use symplectic Gram vectors with eight cross columns and four remaining choices of dimension two."
+      }
+    },
+    {
+      "id": "NEGATIVE-FRAME-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With both adjacent cuts the full negative frame has affine dimension at most 21 under the same hypotheses. No generically finite asymmetric AS component admits this frame generically.",
+      "proof": "sections/finite_negative_frame_dimension.tex:thm:negative-frame-dimension",
+      "dependencies": [
+        "NEGATIVE-FRAME-FIRST-CUT",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use two Pfaffians with different radial weights and a nonvanishing example on the irreducible degeneracy divisor of each cross group."
+      },
+      "verification": [
+        "computations/verify_negative_frame_bound.py"
+      ]
+    },
+    {
+      "id": "NEGATIVE-PLANAR-FRAME-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For finite edges with no pure opposite zero and negative half-turn, two free pairs forming a basis on only one side give affine dimension at most 75 after arbitrary frames.",
+      "proof": "sections/finite_negative_frame_dimension.tex:prop:negative-planar-frame-dimension",
+      "dependencies": [
+        "NEGATIVE-FRAME-FIRST-CUT",
+        "HILBERT-EDGE-BIRATIONAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "For a general planar frame the top first-cut family has an explicit point of second rank twelve. A collinear triple lowers the placement dimension."
+      },
+      "verification": [
+        "computations/verify_negative_frame_bound.py"
+      ]
+    },
+    {
+      "id": "NEGATIVE-GENERIC-FREE-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a generically negative half-turn on a finite asymmetric AS component, free orbit lines are pairwise incident on each side. Fixed factors are curvilinear of even length with the involution negating a generator.",
+      "proof": "sections/finite_negative_frame_dimension.tex:cor:negative-generic-free-orbits",
+      "dependencies": [
+        "NEGATIVE-FRAME-DIMENSION",
+        "NEGATIVE-PLANAR-FRAME-DIMENSION",
+        "FINITE-CUBIC-SEPARATORS",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "EDGE-PARTIAL-TRANSPOSE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The alternating determinant of the restricted three by three matrix generates the graph annihilator, detecting the local socle sign."
+      }
+    },
+    {
+      "id": "NEGATIVE-GENERIC-THREE-PAIRS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "There are at most three free pairs of supports and at most thirteen supports in total in the generically negative case.",
+      "proof": "sections/finite_negative_frame_dimension.tex:thm:negative-generic-three-pairs",
+      "dependencies": [
+        "NEGATIVE-GENERIC-FREE-ORBITS",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven",
+        "HILBERT-EDGE-BIRATIONAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Four pairs imply three simultaneous independent directions through the two concurrence points. Six possible endpoint patterns give solution dimension at most twelve before imposing either rank."
+      },
+      "verification": [
+        "computations/verify_negative_frame_bound.py"
+      ]
     }
   ]
 }

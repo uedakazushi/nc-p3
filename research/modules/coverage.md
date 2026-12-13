@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2044。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2045。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-有限非対称の全AS成分で一般点の一辺と窓の射影安定群は自明。一般周期が2を割れば接次元は成分次元を6以上超え、一般に非被約。一般被約なら周期4。大域被覆は未証。
+有限非対称AS成分で一般に負二移動があれば自由対は三組以下、固定因子は偶数長の曲線状、全支持は13以下。全自由枠と片側平面を次元で排除。一般被約点配置で負符号はない。全被覆は未証。
+
+sections/finite_negative_frame_dimension.tex で負符号の全自由枠と固定因子を参照。再現は python3 computations/verify_negative_frame_bound.py。
 
 sections/finite_generic_edge_stabilizer.tex で一辺の一般安定群と両符号の二移動の接次元を参照。二対二の計算は python3 computations/verify_balanced_edge_pencil.py。
 
