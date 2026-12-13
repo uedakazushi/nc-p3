@@ -19836,6 +19836,79 @@
         "date": "2026-12-13",
         "scope": "Add thirty for opposite frames. Both affine bounds 74 and 75 are strictly below 76."
       }
+    },
+    {
+      "id": "POSITIVE-FIXED-GRAM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a simple fixed edge point of a positive half-turn the two symmetric Gram presentations reduce to two triples of three by three matrices and their transposes.",
+      "proof": "sections/finite_positive_fixed_mark.tex:lem:positive-fixed-gram",
+      "dependencies": [
+        "EDGE-PARTIAL-TRANSPOSE",
+        "FINITE-GENERIC-HALF-TURN-EXCESS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The six first derivatives at a simple point form a basis. Orthogonal row and column blocks are both nonsingular."
+      }
+    },
+    {
+      "id": "POSITIVE-GRAPH-IMAGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The linearized-in-symmetric-entries maps for nonzero skew arrows have ranks 15,15,12 at ranks 3,2,1. Their common image satisfies two graph, two kernel and two trace constraints.",
+      "proof": "sections/finite_positive_fixed_mark.tex:lem:positive-graph-images",
+      "dependencies": [
+        "POSITIVE-FIXED-GRAM"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The centralizer of a nonzero ternary skew matrix consists of its polynomials even in the isotropic case."
+      }
+    },
+    {
+      "id": "POSITIVE-TRACE-PATHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the row and column weight initial positions of a matrix space contain a disjoint union of paths with m edges, imposing vanishing on two variable vectors on opposite sides costs at least m dimensions in total.",
+      "proof": "sections/finite_positive_fixed_mark.tex:lem:positive-trace-paths",
+      "dependencies": [
+        "POSITIVE-GRAPH-IMAGES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Degenerate by row and column scalings. Every nonzero subforest on a union of paths has a matching covering at least half its edges."
+      }
+    },
+    {
+      "id": "POSITIVE-FIXED-NONZERO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For both arrows nonzero the normalized data satisfying the biquadratic identity have dimension at most 27.",
+      "proof": "sections/finite_positive_fixed_mark.tex:prop:positive-fixed-nonzero",
+      "dependencies": [
+        "POSITIVE-TRACE-PATHS",
+        "POSITIVE-GRAPH-IMAGES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Vary metrics when changing bases. Invertible Jordan parts and alternating strings give 29 cases. All pivot factors are units on their eigenvalue stratum."
+      },
+      "verification": [
+        "computations/verify_positive_fixed_mark.py"
+      ]
+    },
+    {
+      "id": "POSITIVE-NO-SIMPLE-FIXED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a generically finite asymmetric AS component of generic least period two, the half-turn acts freely on simple edge points at the geometric generic point.",
+      "proof": "sections/finite_positive_fixed_mark.tex:thm:positive-no-simple-fixed",
+      "dependencies": [
+        "POSITIVE-FIXED-NONZERO",
+        "FINITE-NO-GENERIC-NEGATIVE",
+        "FINITE-GENERIC-EDGE-STABILIZER",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "For one zero arrow use the dimension bound nine for a fiber of the symmetric commutator. Restore six point, twelve metric and thirty frame parameters."
+      }
     }
   ]
 }
