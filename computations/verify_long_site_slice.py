@@ -58,9 +58,10 @@ def integral(M):
     return np.array(M.tolist(), dtype=np.int64)
 
 
-def verify(exe, a, o, Y, r, k, defect):
+def verify(exe, a, o, Y, r, k, defect, zero=()):
     rg = np.random.default_rng(222)
     A = rg.integers(p, size=(k, 15), dtype=np.int64)
+    A[:, zero] = 0
     H = A @ np.stack([integral(s.hessian(z, a)) for z in o]) @ A.T % p
     assert rank(A) == k and rank(H[0]) >= 3 and rank(H.reshape(2, -1)) == 2
     b = r + 1

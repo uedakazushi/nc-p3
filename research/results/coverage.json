@@ -23107,6 +23107,60 @@
       "verification": [
         "computations/verify_long_site_single.py"
       ]
+    },
+    {
+      "id": "LONG-SITE-POLAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Near ratio one a common direction in the third kernel changes the fourth residual linearly by a column depending only on the base modulo the remaining multiplier direction.",
+      "proof": "sections/finite_long_site.tex:lem:long-site-polar",
+      "dependencies": [
+        "LONG-SITE-LINEAR-SYSTEMS",
+        "LONG-SITE-QUADRICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Check the kernel direction, polar identity and translation rank over Q(t) and at one."
+      },
+      "verification": [
+        "computations/verify_long_site_polar.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-UNIT-RATIO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At ratio one, rank and proportionality loci satisfy the dimension table. Four rank ten and two rank six quadrics carry explicit fourth layer obstruction witnesses.",
+      "proof": "sections/finite_long_site.tex:lem:long-site-unit-ratio",
+      "dependencies": [
+        "LONG-SITE-POLAR",
+        "LONG-SITE-SINGLE-SLICE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Two weight coordinates, finite field sections, four pivot charts, six rational parametrizations and witnesses."
+      },
+      "verification": [
+        "computations/verify_long_site_ratio.py",
+        "computations/verify_long_site_polar.py",
+        "computations/verify_long_site_slice.py",
+        "computations/long_site_minors.cpp"
+      ]
+    },
+    {
+      "id": "LONG-SITE-FINITE-RATIOS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At each multiple site of a generic finite asymmetric AS component the opposite pairing ratio belongs to a finite set of nonzero algebraic numbers excluding one. The set has not been made explicit.",
+      "proof": "sections/finite_long_site.tex:thm:long-site-finite-ratios",
+      "dependencies": [
+        "LONG-SITE-UNIT-RATIO",
+        "LONG-SITE-POLAR",
+        "LONG-SITE-SINGLE-EXCLUSION",
+        "LONG-SITE-COMPONENT-RANKS",
+        "LONG-SITE-SPECIAL-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Projective specialization with rank and proportionality closed, then fixed rank at witnesses. Include the extra fiber codimension and constructibility."
+      }
     }
   ]
 }
