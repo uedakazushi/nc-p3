@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2170。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2171。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-未知の一般有限非対称成分で底21の許容二印なら両特性多項式は共通で単根1を含む。両外積重みは零。
+未知の一般有限非対称成分の許容二印では倍率を加えた底も次元20以下。共通単根1を旗の七成分、二つの交点の四段目と三割線で排除。
+
+finite_two_mark_unit_node.tex。python3 computations/verify_two_mark_unit_node.py（NumPy、SymPy、python-flint）。節点では階数24、射影二次式の次元5、非退化な八次行列を確認。旗の検査は通常五成分と延長二成分。
 
 finite_two_mark_equal_double.tex。python3 computations/verify_two_mark_equal_double.py と python3 computations/verify_two_mark_equal_types.py（NumPy、SymPy、python-flint）。全ての重根での鉛筆と各型の厳密入力。
 

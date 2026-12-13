@@ -47,11 +47,15 @@ def all_pencils(T):
     print('PASS: quadratic minors span 37, normalized regularity tests 277 both ways.')
 
 
-def limiting_matrix(A,B,C,D,u=I):
-    up = R@w.inv(B@A).T % p
-    v = w.inv(u)@(I-E) % p
-    vp = w.inv(up)@(I-W) % p
-    Kinv = w.inv(W)@E % p
+def limiting_matrix(A,B,C,D,u=I,inputs=None):
+    if inputs is None:
+        E0,W0,R0,V=E,W,R,w.inv(u)@(I-E) % p
+    else:
+        E0,W0,R0,V=inputs
+    up = R0@w.inv(B@A).T % p
+    v = V
+    vp = w.inv(up)@(I-W0) % p
+    Kinv = w.inv(W0)@E0 % p
     ht,g = up@A.T % p,u@A % p
     k,m = -up@A.T@B.T % p,-g@B % p
     ft,i = -w.inv(A.T)@vp % p@Kinv % p,-w.inv(A)@v % p
