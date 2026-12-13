@@ -1,0 +1,113 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二つの捩れなし鉛筆の積と切断の持上げ}
+\label{sec:finite-free-pencil-extensions}
+前節の整特異切断上、次数4で二切断を持つ階数1の捩れなし層を鉛筆と呼ぶ。
+積 $PQ$ はテンソル積を捩れで割ったもの、星印は構造層への双対である。
+特に $P^D=P^* K$ は次数6で三切断を持ち、全体生成される。
+生成されなければ定理\ref{thm:free-integral-no-net}または
+補題\ref{lem:free-integral-low}に反するからである。
+
+\begin{lemma}[二鉛筆の次数公式]
+\label{lem:free-pencil-product}
+二つの鉛筆 $P,Q$ について
+\[
+ \deg(PQ^*)=\deg(PQ)-8,\qquad
+ h^0(PQ^*)=\begin{cases}
+  1&P\simeq Q\text{ かつ可逆},\\
+  0&\text{それ以外}
+ \end{cases}
+\]
+である。$P\not\simeq Q$ なら $\deg(PQ)\ge8$ である。
+\end{lemma}
+\begin{proof}
+$P$ の二生成元により
+\[
+ 0\to\mathcal H om(P,Q)\to Q^{\oplus2}\to PQ\to0
+\]
+を得る。実際、一般点で二生成元を $s,t$ とすれば核は $(-ut,us)$ であり、
+$uP\subset Q$ が必要十分である。
+左項は $Q^{**}=Q$ より $(PQ^*)^*$ であるから次数公式が従う。
+また $PQ^*\subset\mathcal H om(Q,P)$ で、同次数なので非零大域写像は同型である。
+同型の場合、射影整曲線上の階数1捩れなし層の自己準同型はスカラーだけである。
+実際、関数体内の有限次元代数である。恒等写像が $PP^*$ に入ることは
+各局所環で自由なことと同値である。
+
+非同型なら完全列で $PQ$ の切断は四次元以上である。
+次数7以下なら $K$ 双対は二切断以上を持つ。
+より正確には次数 $d\le7$ なら双対の次数は $10-d$、切断数は $9-d$ 以上である。
+滑らかな $7-d$ 点を引くと次数3で二切断が残り、前節に反する。
+\end{proof}
+
+\begin{proposition}[非自由部分の長さ]
+\label{prop:free-pencil-trace-length}
+鉛筆 $P$ に対し
+\[
+ b=\operatorname{length}(\mathcal E nd(P)/\mathcal O_C)
+   =\operatorname{length}(\mathcal O_C/PP^*),\qquad
+ k=\dim\operatorname{Hom}(P,P^D)
+\]
+と置くと、可能な $(b,k)$ は $(0,0),(0,1),(1,1),(2,2)$ に限られる。
+$b=0$ は可逆性と同値であり、$b=2$ なら $P^D\simeq P^2$ となる。
+\end{proposition}
+\begin{proof}
+二つの長さの一致は $(PP^*)^*=\mathcal E nd(P)$ による。
+$KPP^*$ は次数 $10-b$、双対の大域切断が定数のみなので切断数は $6-b$ である。
+二生成元の完全列を $Q=P^D$ に対して使うと、
+積の切断の像は次元 $6-k$ となる。従って $b\le k$ である。
+一方この像は少なくとも四次元である。
+実際、三切断の空間を $W$ とすれば、積は倍率を除き $W+xW$、
+$x=t/s$ であり、非定数 $x$ は有限次元非零部分空間を保たない。
+
+$k=2$ なら $W\cap xW$ は二次元、従って $W\cap xW\cap x^2W$ は
+$xW$ 内で一次元以上である。よって $W$ は倍率を除いて $1,x,x^2$ の包である。
+両層とも全体生成されるから $P^D\simeq P^2$ である。
+前補題を $P=Q$ に適用して $6=\deg(P^2)=8-b$ を得る。
+\end{proof}
+
+\begin{theorem}[次数四の商を持つ拡大]
+\label{thm:free-pencil-quotient-extension}
+$0\to Q^D\to M\to P\to0$ で商の全切断を持ち上げる拡大類のベクトル空間は、
+$P\not\simeq Q$ なら零であり、$P\simeq Q$ なら次元は順に
+\[
+ \begin{array}{c|rrrr}
+ (b,k)&(0,0)&(0,1)&(1,1)&(2,2)\\\hline
+ \dim&0&1&1&3
+ \end{array}
+\]
+である。従って非分裂なら同一の鉛筆しか使えない。
+\end{theorem}
+\begin{proof}
+評価列 $0\to P^*\to\mathcal O_C^2\to P\to0$ に
+$\operatorname{Hom}(-,Q^D)$ を施す。
+必要な拡大類は自由な中項への引戻しが分裂するものなので、その次元は
+\[
+ \dim\operatorname{Hom}(P^*,Q^D)-6+\dim\operatorname{Hom}(P,Q^D)
+ =7-d+\epsilon+h^0((PQ)^D)
+\]
+となる。ここで $d=\deg(PQ)$、$\epsilon=h^0(QP^*)$ とし、
+$\mathcal H om(P^*,Q^D)=(QP^*)^D$ に前補題と双対性を使った。
+局所的に非分裂となる拡大もこの計算に含まれる。
+異なる鉛筆なら $d\ge8$ なので最後の項は高々1、$\epsilon=0$ である。
+同じなら $d=8-b$、最後の項は $k$ であり表となる。
+\end{proof}
+
+\begin{proposition}[逆順の拡大の評価]
+\label{prop:free-net-quotient-extension}
+$Q^D$ が各点で二元以下で生成できるとする。
+$0\to P\to M\to Q^D\to0$ で商の全切断を持ち上げる拡大類の次元は
+$9-\deg(PQ)+h^0(QP^*)$ 以下である。特に異なる鉛筆なら高々1である。
+\end{proposition}
+\begin{proof}
+大域切断の一般の二次元部分で $Q^D$ を生成できる。
+非自由な有限個の点では仮定から従い、自由な部分では各点で
+生成しない二次元部分は一つだけなので一般のものは避ける。
+三切断の評価核を $N$ とすると、二切断の評価列との比較から
+$0\to(Q^D)^*\to N\to\mathcal O_C\to0$ を得る。
+従って $\dim\operatorname{Hom}(N,P)$ は
+\[
+ 2+\dim\operatorname{Hom}((Q^D)^*,P)=
+ 2+h^0((QP^*)^D)=15-\deg(PQ)+h^0(QP^*)
+\]
+以下である。三切断の評価列で前定理のように六次元を引く。
+$Q^D$ から $P$ への準同型は次数により零である。
+\end{proof}
