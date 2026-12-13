@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_semistable_component_coverage",
       "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "finite_long_site.tex の式 (*)。s=2 は排除済み。非零法方向数 s=4,3 で一段目の線型空間上に二段目余核3,5本の二次式を取り、反対位置だけに支持する双対条件から余次元 g を評価。三段目の階数 r と合わせ r+g が 16 を超えるか検査する。一般被約の被覆も残る。"
+      "next_action": "verify_long_site_obstructions.py の solve を使い直交二配置で三段目の線型行列を作る。C_m*(r) の必要次元 8+j+r を階数別に検査。低階数では特殊化で落とした B_i の開条件、三段目の非斉次項、最終二次式も使う。一般被約の被覆は別に残る。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "finite_long_site.tex の式 (*)。s=2 は排除済み。非零法方向数 s=4,3 で一段目の線型空間上に二段目余核3,5本の二次式を取り、反対位置だけに支持する双対条件から余次元 g を評価。三段目の階数 r と合わせ r+g が 16 を超えるか検査する。一般被約の被覆も残る。"
+      "next_action": "verify_long_site_obstructions.py の solve を使い直交二配置で三段目の線型行列を作る。C_m*(r) の必要次元 8+j+r を階数別に検査。低階数では特殊化で落とした B_i の開条件、三段目の非斉次項、最終二次式も使う。一般被約の被覆は別に残る。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,7 +94,7 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "大域被覆と既知成分全体の分類を進め、周期1と交わらないAS成分の可能性を判定する。",
-    "immediate_next_action": "finite_long_site.tex の式 (*)。s=2 は排除済み。非零法方向数 s=4,3 で一段目の線型空間上に二段目余核3,5本の二次式を取り、反対位置だけに支持する双対条件から余次元 g を評価。三段目の階数 r と合わせ r+g が 16 を超えるか検査する。一般被約の被覆も残る。",
+    "immediate_next_action": "verify_long_site_obstructions.py の solve を使い直交二配置で三段目の線型行列を作る。C_m*(r) の必要次元 8+j+r を階数別に検査。低階数では特殊化で落とした B_i の開条件、三段目の非斉次項、最終二次式も使う。一般被約の被覆は別に残る。",
     "known_obstruction": "全AS半安定性は全被覆やAS軌跡の構成可能性を意味しない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
     "state_of_claim": "十七既知AS成分と各周期1接点を保持。階数16の幾何学的整な完成基底曲線を用い、PのAS枝と滑らかなWalsh接点を結びCP=Walshを証明した。固定as4の38/38終端の全indexed像を既知十七成分で被覆し、全通常CY像は十一既知成分で被覆する。全indexed対象の被覆、graded像の境界を通る追加成分、周期1非交叉成分の存在・不存在、各成分全AS点・同型・最小周期・交叉は未完。source像被覆をtarget全成分被覆と混同しない。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
@@ -267,19 +267,15 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "全graded像被覆後のindexed大域補集合",
       "objective": "全graded像の十七成分被覆を入力に、追加target成分と周期1非交叉成分の存在・不存在を決定する。",
-      "first_action": "finite_long_site.tex の式 (*)。s=2 は排除済み。非零法方向数 s=4,3 で一段目の線型空間上に二段目余核3,5本の二次式を取り、反対位置だけに支持する双対条件から余次元 g を評価。三段目の階数 r と合わせ r+g が 16 を超えるか検査する。一般被約の被覆も残る。",
+      "first_action": "verify_long_site_obstructions.py の solve を使い直交二配置で三段目の線型行列を作る。C_m*(r) の必要次元 8+j+r を階数別に検査。低階数では特殊化で落とした B_i の開条件、三段目の非斉次項、最終二次式も使う。一般被約の被覆は別に残る。",
       "seed_sources": [
         {
           "path": "sections/finite_long_site.tex",
-          "label": "prop:long-site-jet"
+          "label": "thm:long-site-quadrics"
         },
         {
           "path": "sections/finite_long_site.tex",
-          "label": "thm:long-site-linear-systems"
-        },
-        {
-          "path": "sections/finite_long_site.tex",
-          "label": "cor:long-site-third-rank"
+          "label": "cor:long-site-special-dimension"
         },
         {
           "path": "sections/global_component_coverage.tex",
@@ -297,8 +293,8 @@
       ],
       "completion_condition": "全AS既約成分を決定し、各成分の周期1部分との交叉または非交叉を証明する。共鳴一ファイバーの全分類を大域全被覆と混同しない。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "有限非対称成分の一般点に長さ二はない。長さ三以上の曲線状の印で二次の法方向、長さ三判定、補完の段階消去と階数・余次元上界を決定し、零となる法方向は高々一つ。一般被約性と全被覆は未証明。",
-      "verification": "辺の二次係数と三次障害、共線長さ三の排除、一段目の唯一の関係、二段目の双対方程式、三段目の乗数の核、Koszul二関係の独立性と錐の次元33を点検。",
+      "dependency_state": "長さ三以上の一般の印では非零法方向数 s=4,3。二段目は全域で次元22,20の完全交叉。三段目の階数上界は14,12で、全階数の次元上界を直交二配置に帰着。一般被約性と全被覆は未証明。",
+      "verification": "共通倍率、反対二位置の基底作用、一定階数の二つの束、射影化による特殊化、特殊点の標準基底と一般点の有理関数計算、余次元の差を点検。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
