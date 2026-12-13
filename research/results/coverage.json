@@ -16561,6 +16561,118 @@
         "date": "2026-12-13",
         "scope": "Separate the smooth quadric, cone and reducible reduced cases by factorization and gluing. No conclusion for a double plane beyond the obstruction to lifting."
       }
+    },
+    {
+      "id": "FINITE-CUBIC-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For cubic primitive cofactors construct a symmetric six by six linear presentation of determinant g squared and polynomial quadratic inverse times g, including the doubled residual plane.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:prop:finite-cubic-six",
+      "dependencies": [
+        "FINITE-CUBIC-RESIDUAL-QUADRIC",
+        "COMPOUNDS-NO-SURFACE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "For a doubled plane use the tangent equation to the rank one cone at a primitive column over the plane. Solve the last two rows locally at every potential pole."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-THREE-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the full mark algebra, the last two columns have minor ideal J with gJ=0 and every derivative of g annihilating its square. The degeneracy length is at least three.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:thm:finite-cubic-three-base",
+      "dependencies": [
+        "FINITE-CUBIC-SIX",
+        "OPPOSITE-SQUARE-SEVEN-GAP"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Eliminate one pair of rows and one pair of columns separately, retaining multiples of g. Use the quadratic inverse identity and a square-zero ideal in each polar residual."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-NO-ZERO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The final pair of the six by six linear matrix never vanishes simultaneously in projective space.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:lem:finite-cubic-no-zero",
+      "dependencies": [
+        "FINITE-CUBIC-SIX",
+        "FINITE-COFACTOR-PRODUCT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A zero gives rank at most three and a singular cubic point. Differentiate twice in separate identities to obtain a zero principal cofactor."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-CONE-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the residual cone the weight three column spans three dimensions, the base scheme has length three inside the marks and g spans a local socle.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:thm:finite-cubic-cone-plane",
+      "dependencies": [
+        "FINITE-CUBIC-THREE-BASE",
+        "FINITE-CUBIC-NO-ZERO",
+        "FINITE-PAIR-DIVISOR-ONE",
+        "FINITE-CUBIC-SEPARATORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use the embedded scroll and bound its finite plane section by the linear relations between the minors."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-THREE-CUBE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Equality in the length three bound forces the cubic gcd to be a cube. The residual cone is impossible with all middle supports four.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:thm:finite-cubic-three-cube",
+      "dependencies": [
+        "FINITE-CUBIC-CONE-PLANE",
+        "FINITE-CUBIC-THREE-BASE",
+        "OPPOSITE-SQUARE-SEVEN-GAP",
+        "FINITE-CUBIC-SEPARATORS",
+        "FINITE-SPLIT-SEPARATOR-SLICES",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO",
+        "FINITE-CUBIC-RESIDUAL-QUADRIC",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Equality identifies the annihilator inside each polar ideal. Adjacent plane variation reduces to binary cubics. Exclude a common line of length three in adjacent coordinates including all local types."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-DOUBLE-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For two distinct residual planes g is a socle cube. With all middle supports four a cubic gcd would require a doubled residual plane.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:thm:finite-cubic-double-plane",
+      "dependencies": [
+        "FINITE-CUBIC-THREE-CUBE",
+        "FINITE-CUBIC-NO-ZERO",
+        "FINITE-NO-LINEAR-SQUARE-LIFT",
+        "FINITE-PAIR-DIVISOR-ONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Separate a finite Segre section, constant proportionality on the intersection line, and proportional columns with variable ratio."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-COFACTOR-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A cubic cofactor gcd is always a socle cube. The gcd degree is at most two with all middle supports four, hence generically in every finite asymmetric AS component in all orientations.",
+      "proof": "sections/finite_cubic_cofactor_matrix.tex:thm:finite-cubic-cofactor-exclusion",
+      "dependencies": [
+        "FINITE-CUBIC-DOUBLE-PLANE",
+        "FINITE-CUBIC-SIX",
+        "FINITE-CUBIC-THREE-CUBE",
+        "FINITE-COFACTOR-DEGREE-THREE",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Work over the full doubled plane, quotient the top expressions by the two lower relations, and use the local minor ideal at the zero of the first column."
+      }
     }
   ]
 }
