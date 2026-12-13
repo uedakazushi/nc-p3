@@ -24456,6 +24456,123 @@
       "verification": [
         "python3 computations/verify_two_mark_moving_flag.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-DIAGONAL-RESTRICTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two restrictions on diagonal products are given by a pair of explicit bilinear factors and a quadratic polynomial, respectively, up to fourth roots of the same scalar.",
+      "proof": "sections/finite_two_mark_spectral.tex:lem:two-mark-diagonal-restrictions",
+      "dependencies": [
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "TWO-MARK-FLAG-SPECIALIZATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Two integer polynomial determinant identities by fraction-free elimination."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_spectral.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-DIAGONAL-REGULAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At the aligned diagonal specialization over distinct spectra on a scaling-invariant surface the pairing has rank at least two and regular general slices in both directions.",
+      "proof": "sections/finite_two_mark_spectral.tex:lem:two-mark-diagonal-regular",
+      "dependencies": [
+        "TWO-MARK-DIAGONAL-RESTRICTIONS",
+        "TWO-MARK-RADIAL-INVARIANT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Parity, diagonal torus and comparison of the two possible polynomial roots."
+      }
+    },
+    {
+      "id": "TWO-MARK-DIAGONAL-CORNERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over general products at these spectra there are only finitely many invertible intertwiner pairs up to scale giving the zero matrix, none with both derivatives zero.",
+      "proof": "sections/finite_two_mark_spectral.tex:lem:two-mark-diagonal-corners",
+      "dependencies": [
+        "TWO-MARK-DIAGONAL-REGULAR",
+        "TWO-MARK-CORNER",
+        "TWO-MARK-FLAG-SPECIALIZATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Four marked corners and independence of the two polar coefficients, relative first derivatives."
+      }
+    },
+    {
+      "id": "TWO-MARK-SPECTRAL-EXCEPTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Equal traces and a repeated second spectrum each have generic span thirteen, no zero on the invertible part, generic rank at least two and regular generic slices.",
+      "proof": "sections/finite_two_mark_spectral.tex:lem:two-mark-spectral-exceptions",
+      "dependencies": [
+        "TWO-MARK-FLAG-CERTIFICATE",
+        "TWO-MARK-FLAG-SPECIALIZATION",
+        "TWO-MARK-FLAG-ROOT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Two liftable F101 witnesses, including specialization of the nine interior sections."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_spectral.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-SEVEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At every admissible pair on the geometric generic point of an extra generically finite asymmetric AS component the odd matrix has rank at most 25.",
+      "proof": "sections/finite_two_mark_spectral.tex:thm:two-mark-seven",
+      "dependencies": [
+        "TWO-MARK-RANK-26",
+        "TWO-MARK-SIX-SATURATION",
+        "TWO-MARK-SPECTRAL-SURFACE",
+        "TWO-MARK-DIAGONAL-CORNERS",
+        "TWO-MARK-SPECTRAL-EXCEPTIONS",
+        "TWO-MARK-FLAG-DERIVATIVE",
+        "TWO-MARK-EXACT-TEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "All three projection dimensions on the two pencils."
+      }
+    },
+    {
+      "id": "TWO-MARK-TWENTY-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The base image after saturation by the relative scaling has dimension at most 21 for every such pair, regardless of nullity.",
+      "proof": "sections/finite_two_mark_spectral.tex:cor:two-mark-twenty-one",
+      "dependencies": [
+        "TWO-MARK-SEVEN",
+        "TWO-MARK-LOW-CODIMENSION",
+        "TWO-MARK-SCALING",
+        "TWO-MARK-NONCOMMUTING-SIX",
+        "TWO-MARK-TRISECANT-BOUND",
+        "TWO-MARK-REVERSE-KERNEL",
+        "TWO-MARK-SPECTRAL-SURFACE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Reuse of the dimension 22 argument with all lower odd ranks and reversal on the base."
+      }
+    },
+    {
+      "id": "TWO-MARK-SEVEN-CONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The necessary cone has dimension at least 7+l modulo the span of the constants, or modulo their sum in the dependent case. At nullity seven l vanishes and the cone is the full kernel.",
+      "proof": "sections/finite_two_mark_spectral.tex:cor:two-mark-seven-cone",
+      "dependencies": [
+        "TWO-MARK-TWENTY-ONE",
+        "TWO-MARK-ZERO-NINETEEN",
+        "TWO-MARK-PROJECTIVE-CONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "At base dimension 21 saturation is automatic and the two constants are independent."
+      }
     }
   ]
 }

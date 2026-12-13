@@ -1,0 +1,289 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{スペクトル曲面上の対角特殊化と六次元核の排除}
+\label{sec:finite-two-mark-spectral}
+
+定理\ref{thm:two-mark-spectral-surface}により、核次元6なら
+スペクトルの像は同時倍率で不変な曲面であり、その一般点上で
+四つの共役類の積を自由に動かせる。本節ではこの自由度を使い、
+曲面の方程式によらず同じ矛盾を得る。
+位置1と3を必要なら交換して $\delta,\tau$ は独立とする。
+実際、倍率により $\delta$ は非定数で、$\tau,\sigma$ がともに
+$\delta$ 上代数的だと次元が足りない。
+
+\subsection{対角な四積での二つの制限}
+まず $\sigma^2\ne4\delta,\ \sigma\ne\tau$ とする。
+固有値に1はなく、四つは相異なる。
+\[
+ E=F=\operatorname{diag}(e,f),\qquad
+ W=Y=\operatorname{diag}(ek,f/k)
+\]
+に特殊化する。ここで $k$ は非零の倍率で $k\ne1$ であり、
+$K=L=\operatorname{diag}(k,1/k)$ である。
+両絡み合い $u,r$ は対角行列で、可逆なら $u=r=I$ としてよい。
+実際、二空間の対角基底変更 $H,J$ は
+$u,r$ を $HuJ^{-1},HrJ^t$ に移すので平方根を使えばよい。
+これらは各旗に共役で作用し、三段目の行と列の基底変更を誘導するので、
+$T$ の射影類も対応する。各旗では
+\[
+ C=\begin{pmatrix}a&b\\c&a/k\end{pmatrix},\quad
+ D=\begin{pmatrix}d&q\\h&kd\end{pmatrix},\qquad
+ (1-k)ad+bh-kcq=0
+\]
+および $A,B$ について同じ表示を使う。
+
+\begin{lemma}[対角特殊化の二切断]
+\label{lem:two-mark-diagonal-restrictions}
+$u=r=I$ とし $N(x)=\left(\begin{smallmatrix}0&1\\x&0\end{smallmatrix}\right)$、
+$A=N(t), B=N(kt)$ とする。記号を
+\[
+ \alpha=ek-1,\quad \beta=k(1-e),\quad
+ \gamma=k(1-f),\quad \rho=k^2(f-k)
+\]
+とする。次の二つの選択で $T^4=e^2f^2 U^4/k^8$ である。
+\begin{enumerate}
+\item $C=N(z),D=N(kz)$ なら
+\[
+             U=S(t,z)=(\alpha+\beta t+\gamma z+\rho tz)
+                       (\alpha+k\beta t+k\gamma z+\rho tz).
+\]
+\item $C=\left(\begin{smallmatrix}1&1\\0&1/k\end{smallmatrix}\right)$,
+$D=\left(\begin{smallmatrix}1&0\\k-1&k\end{smallmatrix}\right)$ なら
+\[
+ U=(k-1)G(t),\quad
+ kG(t)=-\alpha\gamma+
+ k^2\big((k+1)(ek+f)-2k(ef+1)\big)t-\beta\rho t^2 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\path{computations/verify_two_mark_spectral.py} の
+\texttt{symbolic} は $\mathbb Z[e,f,k,t,z]$ での次の二恒等式を検証する。
+$D_0=\det A\det B\det C\det D$ は順に $k^2t^2z^2,kt^2$ で、
+\[
+          \det(ktzM)=(ktz)^{32}D_0^2 e^2 f^2 U^4/k^8 .
+\]
+実際 $v=I-E,\ u'=(BA)^{-t},\ v'=(BA)^t(I-W)$ を
+定理\ref{thm:two-simple-block-products}の表示に入れる。
+四つの三行三列行列族の右下ブロックに順に八変数ずつ入れ、
+交換子の和で一か所のみ $q$ の三十二行の係数を取る。
+全成分に $ktz$ を掛ければ整数係数多項式となる。
+行列式は行列の置換の符号を含めてBareiss消去で求める。
+非零主元を選び、前の主元での割算は小行列式の恒等式による整除である。
+従って途中の主元の零点にも多項式の等式が及ぶ。
+可逆部分で共通因子を除き、補題\ref{lem:two-mark-flag-specialization}で
+旗の境界まで結論を得る。
+\end{proof}
+
+\begin{lemma}[対角点での正則性]
+\label{lem:two-mark-diagonal-regular}
+上の対角特殊化で任意の可逆な $u,r$ に対し、
+$T$ は階数2以上であり、どちらの旗を一般に固定しても
+他方の切断は正則である。
+\end{lemma}
+\begin{proof}
+$u=r=I$ とする。第一の制限で定数倍を選んで $T=S$ とする。
+$S$ の両変数で次数0と2を使う二次小行列式は
+\[
+                   (\alpha\rho-k\beta\gamma)(\alpha\rho+k\beta\gamma)
+\]
+である。第一因子は $k^2(k-1)(f-ek)\ne0$ である。
+第二因子は $e,f$ に共通倍率を掛けると倍率の定数項が $2k^3$ であり、
+曲面上の一般値で零でない。よって階数は2以上である。
+
+$A,B$ を前補題のままにして、残る切断を
+\[
+             (a,b,c)\,H\,((1-k)d,h,-kq)^t
+\]
+と書く。$H$ の第一対角成分は零に取る。
+二空間で同時に $\operatorname{diag}(1,-1)$ を作用させると
+$A,B$ はともに符号を変え、第一の制限で $C,D$ もともに符号を変える。
+よって $S\ne0$ から切断に作用する倍率は1である。
+従って $H$ は第一行と第一列が零であり、残るブロックを
+$\left(\begin{smallmatrix}p&q_*\\r_*&s_*\end{smallmatrix}\right)$ とする。
+$S=S_0+S_1z+S_2z^2$ と書けば二つの制限から
+\[
+       -kq_*=S_0,\qquad k(p-s_*)=S_1,\qquad kr_*=S_2,
+       \qquad p=\omega G,\quad \omega^4=1
+\]
+である。最後の倍率は $t$ によらない。実際、二つの多項式の四乗が等しい。
+一般の $t$ で $q_*\ne0$ なので二次ブロックは非スカラーである。
+$H$ が非正則ならこのブロックは特異でなければならない。
+可逆なら二次の最小多項式にさらに零固有値の因子を掛けるからである。
+
+従って一般に非正則なら $(kp)^2-S_1kp+S_0S_2=0$ である。
+二根は
+\[
+ (\alpha+\beta t)(k\gamma+\rho t),\qquad
+ (\alpha+k\beta t)(\gamma+\rho t).
+\]
+定数項と二次係数をそれぞれ $\alpha\gamma,\beta\rho$ で割った組は
+$(k,1),(1,k)$ であり、$k\omega G$ の $(-\omega,-\omega)$ と一致しない。
+これで正則な切断を一つ得たので一般にも正則である。
+逆順には位置0と1、2と3を同時交換する。
+四積は同じ対角表示のまま、絡み合いは $v,-r^t$ となり可逆なので
+同じ議論が使える。
+\end{proof}
+
+\subsection{絡み合いの積上の零行列}
+\begin{lemma}[四隅での二次項]
+\label{lem:two-mark-diagonal-corners}
+同じスペクトルで四積を一般に戻すと、可逆な $u,r$ で
+$T$ が零行列となる点は有限個であり、そこで
+$\mathcal P$ の両方向の微分がともに零行列になることはない。
+\end{lemma}
+\begin{proof}
+対角点の近くで各固有値を固定し、二つの直線の二極ずつを標識する。
+補題\ref{lem:two-mark-flag-specialization}で相対的に四乗が定義され、
+対角点で零切断でない。根は局所的に共通倍率を選んで扱える。
+例えば非零の一評価を1に規格化し、旗と直線の積のアフィン座標で
+その点のまわりに展開すれば、四乗の係数から4で割って順に根を復元できる。
+有限次までで足りるのは切断の空間が有限次元で、標準的な旗に
+局所自明化できるためである。
+
+対角点で可逆部分には零行列はない。片方だけ極のときも
+補題\ref{lem:two-mark-corner}で零行列にならない。
+実際、各極への制限で他方の行列式の二乗を除いた切断は、
+各旗で $bq$ または $ch$ を用い、二つの旗の分を掛けたものの非零定数倍である。
+これは同補題の四つの消滅条件と切断の多重次数から従う。
+$u$ の極では二旗で相補的な固有直線を使い、
+$r$ の極では同じ番号の固有直線を使う。
+従ってどの四隅でも対応する二つの切断は独立である。
+対角点で零行列は四隅だけなので、射影性と繊維次元の上半連続性から
+一般にも有限である。
+
+四隅で二軸の座標を $\xi,\eta$ とする。極の制限から
+全成分の定数項と一次項は近傍の底全体で零であり、二次項を
+$P\xi^2+Q\xi\eta+R\eta^2$ と書くと対角点で $P,R$ は独立である。
+よって二つの偏微分の一次部分を合わせると階数2である。
+実際、共通核の非零ベクトルがあれば $P,R$ が比例する。
+従って偏微分の成分の二つが四隅の各切断のイデアルを局所的に生成する。
+これは法方向の一次部分に対する中山の補題である。
+ゆえに四隅を除いた同時零点の閉包は対角点上に点を持たない。
+再び $\mathcal P$ の射影性を使って主張を得る。
+\end{proof}
+
+\subsection{二つの例外と結論}
+\begin{lemma}[同じ跡と重根]
+\label{lem:two-mark-spectral-exceptions}
+$\sigma=\tau$ または $\sigma^2=4\delta$ の各曲面の一般点上で
+四積を一般とする。可逆な $u,r$ では $T$ は零行列にならない。
+一般の $u,r$ では階数2以上で、どちらの旗を一般に固定しても
+残る切断は正則である。
+\end{lemma}
+\begin{proof}
+$\mathcal P$ 上の二次数 $(4,4)$ の切断の空間で、
+$T$ の全成分と $\det u\det r$ に二次数 $(2,2)$ を掛けた九空間を
+合わせた線型包は次元13以下である。
+これは補題\ref{lem:two-mark-flag-root}の一般値での証明から
+小行列式の消滅で特殊化できる。重根の二極を別々には数えない。
+従って成分だけで次元13なら、九空間を含み第一の主張を得る。
+
+\path{computations/verify_two_mark_spectral.py} の
+\texttt{exceptional} では $E=F=\operatorname{diag}(3,f)$ とし、
+$W,Y$ をそれぞれ
+$\left(\begin{smallmatrix}x&1\\x(\sigma-x)-3f&\sigma-x\end{smallmatrix}\right)$
+で $x=x_0,x_0+3$ とする。入力と結果は
+\[
+\begin{array}{c|ccc|cc}
+ &f&\sigma&x_0&\rk T(I,r_0)&\text{十三評価の階数}\\ \hline
+ \sigma=\tau&5&8&2&3&13\\
+ \sigma^2=4\delta&12&12&4&8&13
+\end{array}
+\]
+である。四積以外の選択式、旗の八点、根の比の計算は
+補題\ref{lem:two-mark-flag-certificate}と同じであり、
+絡み合いは $I+iE,(I+jW)r_0$ でコードに示す十三組を使う。
+同じく $\mathbb F_{101}$ で両方向の最初の旗での
+$I,H,H^2$ の階数は全て3である。
+各入力は有理数上でも指定の等式を満たし、必要な分母は単元である。
+両曲面とも既約で、重根でも非スカラーの共役類を動かせるので、
+同補題の持ち上げと特殊化の議論が使える。
+\end{proof}
+
+\begin{theorem}[一般有限非対称成分に対する核次元七の下界]
+\label{thm:two-mark-seven}
+未知の一般有限非対称成分の一般点のどの許容二印についても
+三段目の核次元は7以上、すなわち階数は25以下である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:two-mark-rank-26}の等号を仮定する。
+定理\ref{thm:two-mark-six-saturation}の $Z$ を用いると、
+定理\ref{thm:two-mark-spectral-surface}により四積の一般像上で
+二つの旗と $\mathcal P$ への像は次元 $22-10-6=6$ 以上である。
+その点では $T$ と旗および $\mathcal P$ の全一次微分が消える。
+実際、可逆部分で行列式は六重以上に消え、規格化に使う因子は単元である。
+
+$\mathcal P$ への像次元が零なら、旗の積全体で
+$T$ と $\mathcal P$ 方向の両微分が消える。
+これは補題\ref{lem:two-mark-diagonal-corners}または
+補題\ref{lem:two-mark-spectral-exceptions}に反する。
+像次元が1なら同じ二補題により曲線の一般点で $T$ は零行列でない。
+従って定理\ref{thm:two-mark-exact-ten}の計数で旗の特異点は次元4以下であり、
+必要な5に達しない。
+
+像次元が2なら一般の $u,r$ で旗の特異点が次元4以上となる。
+補題\ref{lem:two-mark-diagonal-regular}と特殊化、または例外の補題から、
+$T$ は階数2以上で一般の旗で残りの切断は両順で正則である。
+一方の切断が非零ならその特異点は一般に有限で、例外でも次元1以下なので
+合計次元3以下である。両方が零なら、どちらの旗でも
+共通の零点集合の次元は1以下である。
+実際、一般の切断は補題\ref{lem:two-mark-flag-derivative}で既約被約なので、
+曲面を共有すれば全切断が比例してしまう。
+以上で全ての場合が矛盾する。
+\end{proof}
+
+\subsection{核次元に依存しない帰結}
+\begin{corollary}[倍率を加えた底の次元]
+\label{cor:two-mark-twenty-one}
+定理\ref{thm:two-mark-projective-cone}の $B_0$ に
+補題\ref{lem:two-mark-scaling}の作用を施した像閉包の次元を $b_*$ とすると、
+任意の核次元で $b_0\le b_*\le21$ である。
+\end{corollary}
+\begin{proof}
+上記の議論で六次元核を使った場所を確認する。
+倍率は階数を変えないので定理\ref{thm:two-mark-low-codimension}により
+$b_*\le22$ である。等号なら像閉包を $Z$ として、階数25以下の軌跡の
+次元22の成分を得る。法方向の基底変更と倍率はこの成分を保つ。
+定理\ref{thm:two-mark-noncommuting-six}の次元上界で両組とも非可換であり、
+定理\ref{thm:two-mark-six-saturation}の証明の最後と同じく
+定理\ref{thm:two-mark-trisecant-bound}より三割線がない。
+特に実際の窓で禁止された共通固有直線と核の条件も
+各ブロックの非零倍率で変わらない。
+
+従って定理\ref{thm:two-mark-fixed-image}から
+定理\ref{thm:two-mark-radial-invariant}までの証明がそのまま使える。
+実際、四積の繊維の計数はこの次元と非可換性、禁止条件だけを使う。
+直線上での恒等消滅と旗での一次までの消滅には余階数5以上で十分である。
+よって四積像は次元10で、一般に固有値1はない。
+
+逆順でも次元22の成分を使えることを明示する。
+補題\ref{lem:two-mark-reverse-kernel}の印の交換は底のデータだけで行える。
+法方向二個までの係数で二つの主元による表示を入れ替え、
+対合を規格化する操作であり、逆も同じ交換である。
+実際、二度目の法方向の代入は $R,S$ を用いるので最初の代入と打ち消す。
+三段目の核の同型にも四段目を使わない。
+逆順の積の固有値は元と同じであり、全因子が可逆なので
+$\mathcal B^*$ に留まり、三割線判定の特異な辺もない。
+従って逆順の像閉包も次元22で、上の非可換性と四積像の計数を適用できる。
+以後の逆順の跡と旗の議論で必要なのは、両順の次元と
+旗および絡み合いに沿った四乗根の一次までの消滅だけである。
+こうして定理\ref{thm:two-mark-spectral-surface}の証明と
+前定理の三場合の矛盾が再び成立する。
+\end{proof}
+
+\begin{corollary}[七次元以上の錐]
+\label{cor:two-mark-seven-cone}
+同じ仮定で $d\ge7+l$ である。
+$V_1,V_2$ が独立なら $Q_4$ がその平面に入る既約な錐で
+実際の一般解を含み次元 $7+l$ 以上のものがある。
+従属なら平面の代わりに $k(V_1+V_2)$ を使える。
+従って $d=7$ なら $l=0$ で、核全体でそれぞれの包含が成り立つ。
+\end{corollary}
+\begin{proof}
+$b_0\le20$ なら定理\ref{thm:two-mark-projective-cone}を適用する。
+実際、$b_0=20$ なら補題\ref{lem:two-mark-zero-nineteen}より
+和は非零であり、$b_0\le19$ なら零でも次元が足りる。
+$b_0=21$ なら同補題から独立で、前系より $B_0$ は倍率作用で不変である。
+従って同定理の $b_0=22$ の証明のように二つの倍率を動かせる。
+値は平面に稠密で、次元は $26+l-21+2=7+l$ となる。
+\end{proof}
