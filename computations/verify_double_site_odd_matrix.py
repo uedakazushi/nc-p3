@@ -15,7 +15,7 @@ def pencil():
     return (*system(L,T),t)
 
 
-def system(L,T):
+def system(L,T,modulus=None):
     x = sp.symbols('x:4')
     v = sp.symbols('v:8')
     q = sp.symbols('q:24')
@@ -36,7 +36,11 @@ def system(L,T):
         D.append((h[i].T*L[i]*h[j])[0])
     S = sum(F[i].dot(F[i+2])-E[i].dot(E[i+2]) for i in range(2)).expand()
     for i in range(2):
-        assert S.coeff(x[i]).coeff(x[i+2]).expand()==0
+        e = S.coeff(x[i]).coeff(x[i+2]).expand()
+        if modulus is None:
+            assert e==0
+        else:
+            assert sp.Poly(e,*sorted(e.free_symbols,key=str),modulus=modulus).is_zero
 
     def odd(P):
         a = sp.Poly(P,*x,*v)
