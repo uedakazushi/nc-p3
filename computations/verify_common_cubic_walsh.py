@@ -23,6 +23,19 @@ def restriction(change):
     return nmod_mat(columns, P).transpose()
 
 
+def cone_test(points):
+    quartics = list(monomials(K, 4))
+    values = nmod_mat([[derivative(list(map(int, p)), q) for q in quartics]
+                       for p in points], P)
+    assert values.rank() == 20
+    direction = (1, 2, 3, 4)
+    diff = nmod_mat([[sum(q.count(i)*direction[i] for i in K
+                          if tuple(sorted(m + (i,))) == q)
+                      for q in quartics] for m in monomials(K, 3)], P)
+    assert (diff*kernel(values)).rank() == 15
+    print('F_53: directional derivative rank 15')
+
+
 def check(first, other):
     x = [list(map(int, row)) for row in squares(first, P).tolist()]
     base = restriction(nmod_mat([[int(i == j) for j in range(10)] for i in range(10)], P))
@@ -59,5 +72,7 @@ if __name__ == '__main__':
     _, second = matrices()
     z = [one(nmod_mat([[sum(a[i]*second[j, 4*i+l] for i in K) for l in K]
                        for j in range(16)], P)) for a in u]
+    for points in (u, v, w, z):
+        cone_test(points)
     check(u, w)
     check(v, z)

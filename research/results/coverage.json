@@ -18012,6 +18012,85 @@
       "verification": [
         "computations/verify_common_cubic_walsh.py"
       ]
+    },
+    {
+      "id": "VERONESE-CUBIC-SIDES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The ambient cubic double cokernel splits into the two sextic cokernels. The triple quartic kernel consists of the two determinants and the first prolongation of the twelve common singular cubics.",
+      "proof": "sections/finite_veronese_ambient_pencil.tex:prop:veronese-cubic-sides",
+      "dependencies": [
+        "VERONESE-CUBIC-DOUBLE",
+        "DOUBLE-SEXTIC-EIGHTY-FIVE",
+        "TRIPLE-OCTIC-EQUIVALENCE",
+        "DOUBLE-POINT-OPPOSITE-RECONSTRUCTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Subtract restrictions, then apply absence of linear syzygies to all ten partial derivatives. Use the smooth ambient Veronese normal coordinates for the reverse inclusion."
+      }
+    },
+    {
+      "id": "VERONESE-QUARTIC-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A quartic singular along the quadratic Veronese gives a biform transforming by the fourth power of the determinant. The kernel consists of infinitesimal coordinate variations of the symmetric determinant.",
+      "proof": "sections/finite_veronese_ambient_pencil.tex:lem:veronese-quartic-lines",
+      "dependencies": [
+        "DOUBLE-POINT-OPPOSITE-RECONSTRUCTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "On each symmetric two by two block the restriction is divisible by the determinant squared. The symmetric rank two variety is generically smooth and Cohen-Macaulay."
+      }
+    },
+    {
+      "id": "VERONESE-AMBIENT-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under either line condition and both finite cofactor hypotheses the ambient triple quartics form the determinant pencil and there are exactly two quadratic Veronese threefolds containing the mark.",
+      "proof": "sections/finite_veronese_ambient_pencil.tex:thm:veronese-ambient-pencil",
+      "dependencies": [
+        "VERONESE-CUBIC-SIDES",
+        "VERONESE-QUARTIC-LINES",
+        "FOUR-SQUARE-UNRAMIFIED",
+        "TRIPLE-OCTIC-NORMAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Zero normal displacement is trivial by fixed-square rigidity. The two spaces of six partial quadrics in the conormal fiber are disjoint, so mixed members use nine variables."
+      }
+    },
+    {
+      "id": "VERONESE-AMBIENT-LIFTING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under both line conditions the rank at most 713 condition on ambient triple quartics formally recovers the incidence of the two images. Its differential rank is 72-a.",
+      "proof": "sections/finite_veronese_ambient_pencil.tex:thm:veronese-ambient-lifting",
+      "dependencies": [
+        "VERONESE-AMBIENT-PENCIL",
+        "TRIPLE-OCTIC-EQUIVALENCE",
+        "VERONESE-CUBIC-WALSH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Over a small extension the quadratic error uses only the normal variables. Eliminate the opposite multiple, test rank one directions and absorb the variation into the coordinates."
+      }
+    },
+    {
+      "id": "VERONESE-AMBIENT-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The Walsh common configuration gives a 114-dimensional component of the triple quartic locus. Its intersection with another generically finite asymmetric AS image requires rank at most 712 or differential rank at most 65 at rank 713.",
+      "proof": "sections/finite_veronese_ambient_pencil.tex:cor:veronese-ambient-walsh",
+      "dependencies": [
+        "VERONESE-AMBIENT-LIFTING",
+        "VERONESE-CUBIC-WALSH",
+        "DOUBLE-SEXTIC-WALSH",
+        "DOUBLE-SEXTIC-TWO-IMAGES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use the unit minors in the fixed directional derivatives and lift the quartic kernels. Recover either marking at a general Walsh point to exclude coincidence."
+      },
+      "verification": [
+        "computations/verify_common_cubic_walsh.py"
+      ]
     }
   ]
 }
