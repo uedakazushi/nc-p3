@@ -8,13 +8,14 @@ from verify_two_mark_flags import E,I,R,p,w,ab,det,interpolate,polynomial,value
 
 def data(x,row):
     a,b,q,h = row
-    c = (3*((11-x)*a*pow(5,-1,p)-a-b)+x*b) % p
+    e,other = map(int,np.diag(f.E))
+    c = (e*((11-x)*a*pow(other,-1,p)-a-b)+x*b) % p
     C = np.array([[a,0],[c,b]])
-    D = np.array([[h,q],[(3-x)*h-3*pow(b,-1,p)*c*q,
-                         (3*a*pow(b,-1,p)-x)*q]]) % p
+    D = np.array([[h,q],[(e-x)*h-e*pow(b,-1,p)*c*q,
+                         (e*a*pow(b,-1,p)-x)*q]]) % p
     W = np.array([[x,1],[x*(11-x)-15,11-x]]) % p
     r = np.array([[1,0],[2-x,1]])@R % p
-    assert np.array_equal(C@D % p,w.inv(E)@W@D@C % p)
+    assert np.array_equal(C@D % p,w.inv(f.E)@W@D@C % p)
     assert not np.any((W@r-r@f.Y.T) % p)
     return C,D,W,r
 

@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2157。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2158。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-倍率飽和した底21・四積像10・スペクトル像3なら一般の四積上で絡み合いの射影類は有限、旗の双線型形式は零。二つの入力に共通する例外を除き、切断の既約性から曲線を排除。
+倍率飽和した底21・四積像10ならスペクトル像は二次元で固定スペクトル上の四共役類を支配。二順序の三十三行三十二列から絡み合いの座標に矛盾を得た。
+
+finite_two_mark_eigen_orders.tex。python3 computations/verify_two_mark_eigen_orders.py（NumPy、SymPy、python-flint）。無限遠で x の逆数は零、同じはずの絡み合い座標は 13 と 2/3。共通固有直線一本も含む。同時対角の場合は別途扱う。
 
 finite_two_mark_intertwiner_curve.tex。python3 computations/verify_two_mark_intertwiner_curve.py（NumPy、SymPy、python-flint）。指定した二対の従属と下三角五列の階数2以下を別々に排除。絡み合い両方を固定する場合には使えない。
 
