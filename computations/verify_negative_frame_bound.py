@@ -12,10 +12,12 @@ def pf(M):
                for rest in [[i for i in range(1, M.rows) if i != j]])
 
 
-def concurrent(a, b):
+def concurrent(a, b, fixed=0):
     # The central point is e_0. Absolute indices specify endpoint exceptions.
     e = sp.eye(4).columnspace()
     def pair(i, k):
+        if i <= fixed:
+            return (e[0], e[i]) if i == k else (e[i], e[0])
         if i == abs(k):
             return (e[0], e[i]) if k > 0 else (e[i], e[0])
         return e[i]+e[0], e[i]-e[0]
@@ -24,15 +26,22 @@ def concurrent(a, b):
     for i in range(1, 4):
         x, u = pair(i, a)
         y, v = pair(i, b)
-        points.extend([tensor(x, y), tensor(u, v)])
-        for r, t in [(x, v), (u, y)]:
-            conditions.extend((tensor(r, j), tensor(k, t)) for j, k in product(e, repeat=2))
+        if i <= fixed:
+            points.extend([tensor(x,y), tensor(u,y)+tensor(x,v)])
+            for j,k in product(e,repeat=2):
+                conditions.append([(tensor(x,j),tensor(k,y))])
+                conditions.append([(tensor(u,j),tensor(k,y)),(-tensor(x,j),tensor(k,v))])
+        else:
+            points.extend([tensor(x, y), tensor(u, v)])
+            for r, t in [(x, v), (u, y)]:
+                conditions.extend([(tensor(r, j), tensor(k, t))] for j, k in product(e, repeat=2))
     projection = sp.Matrix.hstack(*sp.Matrix.hstack(*points).T.nullspace()).T
     assert projection.rows == 10
     def condition(r, t):
         x, y = projection*r, projection*t
         return [x[i]*y[j]-x[j]*y[i] for i, j in combinations(range(10), 2)]
-    return 45-sp.Matrix([condition(r, t) for r, t in conditions]).rank()
+    return 45-sp.Matrix([[sum(column) for column in zip(*(condition(r,t) for r,t in row))]
+                         for row in conditions]).rank()
 
 
 def main():
@@ -40,6 +49,15 @@ def main():
     dimensions = [concurrent(*key) for key in [(0,0),(1,0),(0,1),(1,1),(1,-1),(1,2)]]
     assert dimensions == [11,11,11,11,11,12]
     print('PASS Q: three concurrent pairs', dimensions)
+    for fixed in (1,2,3):
+        for a,b in product(range(4),repeat=2):
+            dim = concurrent(a,b,fixed)
+            expected = 19 if 1 <= a == b <= fixed else 12 if a*b and a!=b else 11
+            assert dim == expected, (fixed,a,b,dim)
+        if fixed < 3:
+            i = fixed+1
+            assert concurrent(i,-i,fixed) == 11
+    print('PASS Q: two opposite endpoints and all 48 cases with fixed tangent marks, dimensions 11, 12, 19')
     z = sp.symbols('z0:39')
     entries = {}
     for a,b,c,d in product(range(4),repeat=4):

@@ -19706,6 +19706,68 @@
       "verification": [
         "computations/verify_negative_frame_bound.py"
       ]
+    },
+    {
+      "id": "NEGATIVE-TWO-MARK-PRODUCTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For two marks including at least one fixed tangent and spanning the first position, the cross pairing factors through the product of two length-two algebras. Bounds for the two groups together are 36,34,35 at first rank 4,3,2.",
+      "proof": "sections/finite_negative_tangent_pairs.tex:lem:negative-two-mark-products",
+      "dependencies": [
+        "NEGATIVE-FRAME-FIRST-CUT",
+        "NEGATIVE-GENERIC-FREE-ORBITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Count the possible relation by the dimension of its principal ideal."
+      }
+    },
+    {
+      "id": "NEGATIVE-TANGENT-BOTH-FRAMES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With finite edges, no pure opposite zero and negative half-turn, two marks spanning both sides with at least one fixed tangent give affine dimension at most 75 including frames.",
+      "proof": "sections/finite_negative_tangent_pairs.tex:prop:negative-tangent-both-frames",
+      "dependencies": [
+        "NEGATIVE-TWO-MARK-PRODUCTS",
+        "NEGATIVE-FRAME-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use triangular conditions on the remaining two vectors and a principal Pfaffian."
+      }
+    },
+    {
+      "id": "NEGATIVE-TANGENT-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With the same hypotheses, two such marks spanning only one side also give affine dimension at most 75.",
+      "proof": "sections/finite_negative_tangent_pairs.tex:prop:negative-tangent-plane",
+      "dependencies": [
+        "NEGATIVE-TWO-MARK-PRODUCTS",
+        "NEGATIVE-PLANAR-FRAME-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Separate the intersection point lying on a support and count lifts also for degenerate alternating four-spaces."
+      }
+    },
+    {
+      "id": "NEGATIVE-GENERIC-THREE-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a generically finite asymmetric AS component with generic negative half-turn, the number of support orbits including fixed points is at most three, hence at most six supports.",
+      "proof": "sections/finite_negative_tangent_pairs.tex:thm:negative-generic-three-orbits",
+      "dependencies": [
+        "NEGATIVE-TANGENT-BOTH-FRAMES",
+        "NEGATIVE-TANGENT-PLANE",
+        "NEGATIVE-GENERIC-THREE-PAIRS",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Treat each fixed tangent as a length-two mark. The exceptional simultaneous center support would give a line of point pairs."
+      },
+      "verification": [
+        "computations/verify_negative_frame_bound.py"
+      ]
     }
   ]
 }

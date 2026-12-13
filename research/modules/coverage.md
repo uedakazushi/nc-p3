@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-13 / 数学版2045。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-13 / 数学版2046。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-有限非対称AS成分で一般に負二移動があれば自由対は三組以下、固定因子は偶数長の曲線状、全支持は13以下。全自由枠と片側平面を次元で排除。一般被約点配置で負符号はない。全被覆は未証。
+有限非対称AS成分の一般点で負二移動があれば、固定点の長さ二接線も含め三軌道以下、従って支持六以下。両位置で任意の二印の直線が交わる。全被覆は未証。
+
+sections/finite_negative_tangent_pairs.tex で固定接線を含む全軌道上界を参照。再現は python3 computations/verify_negative_frame_bound.py。
 
 sections/finite_negative_frame_dimension.tex で負符号の全自由枠と固定因子を参照。再現は python3 computations/verify_negative_frame_bound.py。
 
