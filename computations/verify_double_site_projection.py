@@ -27,9 +27,9 @@ def minor_rank(coefficients,monomials,target):
     print('PASS mod 1009:',W.shape,'rank',rank)
 
 
-def verify():
-    F,E,(A,B,C,D,P,R)=blocks()
-    sub=dict(zip([*A[:3],*C[:3],*P],[0,2,1,0,1,3,1,3,2,1]))
+def residual(inputs,values):
+    F,E,(A,B,C,D,P,R)=inputs
+    sub=dict(zip([*A[:3],*C[:3],*P],values))
     F=F.subs(sub)
     S=(F[8:,8:]-F[8:,:8]*F[:8,:8].inv()*F[:8,8:]).expand()
     v=[*B[:3],*D[:3]]
@@ -41,8 +41,13 @@ def verify():
     L=L+(z-1)*L.subs(dict.fromkeys(R,0))
     Q=Q.applyfunc(lambda g:s.cancel(z**2*g.subs({r:r/z for r in R})))
     U=s.Matrix.hstack(*[L.diff(r) for r in w])
+    return U,L,Q,w,E.subs(sub),B,D
+
+
+def verify(inputs):
+    U,L,Q,w,E,B,D=residual(inputs,[0,2,1,0,1,3,1,3,2,1])
     base=dict(zip(w,[0,5,5,0,1]))
-    assert E.subs(sub).subs(base).subs(dict(zip(D[:3],B[:3])))==s.zeros(2)
+    assert E.subs(base).subs(dict(zip(D[:3],B[:3])))==s.zeros(2)
     assert L.subs(base)*s.eye(3).col_join(s.eye(3))==s.zeros(64,3)
     assert Q.subs(base)==s.zeros(8)
     other=dict(zip(w,[-10,-25,25,10,21]))
@@ -60,5 +65,33 @@ def verify():
     minor_rank(W,[(i,j+3) for i in range(3) for j in range(6)]+pairs,(201,201))
 
 
+def three_tests(inputs,values):
+    U,L,Q,w,_,B,D=residual(inputs,values)
+    h=s.eye(5).col_join(s.Matrix([[2,4,5,2,-1]]))
+    assert h.row_join(s.eye(3).col_join(s.eye(3))).rank()==6
+    minor_rank(U*s.diag(*([h]*5)),[(i,j+5) for i in range(5) for j in range(5)],(225,204))
+    plane=s.Matrix([[1,2,4],[-1,2,1],[5,4,2],[3,-4,7],[2,1,0]])
+    minor_rank(U*s.kronecker_product(plane,s.eye(6)),
+               [(i,j+3) for i in range(3) for j in range(6)],(126,126))
+    X=s.Matrix(s.symbols('x:2'))
+    proj=dict(zip(w,plane[:,:2]*X))
+    H=L.subs(proj)
+    K=Q.subs(proj).expand().reshape(64,1)
+    pairs=list(combinations_with_replacement(range(2),2))
+    W=s.Matrix.hstack(*[H.diff(u) for u in X],
+                      *[K.diff(X[i]).diff(X[j])/(1+(i==j)) for i,j in pairs])
+    minor_rank(W,[(i,j+2) for i in range(2) for j in range(6)]+pairs,(92,92))
+
+
 if __name__=='__main__':
-    verify()
+    inputs=blocks()
+    verify(inputs)
+    samples=[[1,2,3,3,4,1,1,0,0,1],[0,1,0,3,4,1,2,1,7,3],
+             [1,2,3,0,0,1,2,1,7,3],[1,2,3,3,4,1,1,3,-1,1]]
+    A,_,C,_,P,_=inputs[2]
+    for i,values in enumerate(samples):
+        sub=dict(zip([*A[:3],*C[:3],*P],values))
+        X,Y,Z=[g.subs(sub) for g in [A,C,P]]
+        assert Z.det() and (X*Y-Y*X).det()
+        assert [Z==Z.T,X.det()==0,Y.det()==0,(Z+Z.T).det()==0][i]
+        three_tests(inputs,values)
