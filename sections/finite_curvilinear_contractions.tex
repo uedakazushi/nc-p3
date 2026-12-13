@@ -2670,3 +2670,76 @@ $U=I$ を用いると $KR$ は全対称行列と可換となるので矛盾す�
 従って自由度は $4-2=2$ である。後半も $R=I,K=B-D$ で同じく2を与える。
 これで核次元は4であり、系\ref{cor:double-site-odd-twenty-three}の上界に反する。
 \end{proof}
+
+\begin{theorem}[一般点での長さ二の排除]
+\label{thm:finite-generic-no-double-site}
+一般に四辺有限・両反対非同定のAS成分の幾何学的一般点で、
+長さ20の点環の局所因子は長さ1または3以上である。
+\end{theorem}
+\begin{proof}
+長さ二の印を取る。定理\ref{thm:double-site-four-exclusion}により
+可逆辺を $L_0=I$ とすれば、$P,R$ はどちらも特異である。
+$B_i$ の階数は2以上だから両方とも階数1である。
+定理\ref{thm:double-site-adjacent}により $[A,C]\ne0$ である。
+$P$ の合同変換で非対称なら $E_{12}$、対称なら $E_{11}$ にする。
+それぞれ二つの一次因子が独立か比例かに対応する。
+以下のイデアルは $A,C,B,D$ の跡零座標と $R$ の四成分、
+計十六変数の有理係数環で取る。
+\[
+ I=([A,C]+[B,D]-PR+P^tR^t,\det R),\quad X=([A,C]),\quad
+ Y=I_2\binom{M}{R},\quad M=PR-[A,C] .
+\]
+$I_j$ は $j$ 次小行列式のイデアル、括弧内の行列は成分を用いる。
+$T$ を $P=E_{12},E_{11}$ の順に $M$ の第一行、第二行の成分のイデアルとする。
+定理\ref{thm:double-site-no-shared}を位置2と3に使うと
+$T,Y$ はともに同時零点を除いてよい。すなわち各イデアルの少なくとも
+一つの元が消えない。実際 $\ker P\cap\ker M^t=\ker R\cap\ker M=0$ である。
+
+定理\ref{thm:double-site-invertible-edge}の $F=\left(\begin{smallmatrix}U&V\\W&Z\end{smallmatrix}\right)$
+に対し $LU=UK^t=0$ となる行列を使う。
+$e_i$ は零始まりで八次元の単位行、$A=[x,y,z],C=[u,v,w]$ とする。
+$P=E_{12}$ では次を各行とする。
+\[
+\begin{aligned}
+ L:\ &e_4,\ e_5,\ z(e_0+e_3)+ye_6-2xe_7,\ 2ue_0+we_1+v(e_2+e_7),\\
+ K:\ &e_2,\ e_6-e_0,\ 2xe_0+ze_1+ye_7,\ w(e_0+e_4)+u(e_3-e_7)+ve_5 .
+\end{aligned}
+\]
+$P=E_{11}$ では
+\[
+ L:\ e_0+e_3+e_5,\ e_6,\ e_7,\qquad K:\ e_5,\ e_4+e_6,\ e_7-e_3 .
+\]
+$N=L V,\ N'=K W^t$ と置く。両核全体を使う必要はなく、
+\[
+ \rk F\ge \rk U+\rk N+\rk N'
+\]
+が第一列ブロックの像とその余核への射影から従う。
+
+以下は \path{computations/verify_double_site_last_edges.py} の
+有理数上の計算である。両標準形で
+$(I+I_4(U)):(T^4 X^4)=(1)$ を得る。
+次に $(G,f)=(N,z),(N',w)$ の各々で $J=(I+I_2(G)):T^4$ として
+\[
+\begin{array}{c|l}
+ P & \text{計算結果}\\ \hline
+ E_{12}& J:Y^4=(1)\\
+ E_{11}& \dim k[\text{十六変数}]/J=8,\quad f\in J,\quad
+ (I+I_1(G)):T^4=(1)
+\end{array}
+\]
+を得る。コードは上の核の恒等式を展開し、全小行列式を用い、
+各四乗についてイデアル商を四回取る。跡零座標は重み1、
+$R$ は重み2の次数逆辞書順で標準基底から次元と剰余を計算する。
+単位イデアルは次元 $-1$ と表示される。
+いずれの商も取り除く零点集合の外で元のイデアルと一致し、
+飽和の停止次数の仮定は不要である。体拡大でこれらの検査結果は保たれる。
+
+従って $\rk U\ge4$ である。$E_{12}$ では $\rk F\ge4+2+2=8$ となり、
+系\ref{cor:double-site-odd-twenty-three}と矛盾する。
+$E_{11}$ では $N,N'$ はともに非零で、一方は階数1でなければならない。
+両方が階数1なら $z=w=0$ で $T$ が消えてしまう。
+よって $\rk F\ge7$ で、$P$ を固定した底の次元は8以下である。
+対称階数一の $P$ は二次元であり、$L_0$ を戻す四次元と
+奇行列の核次元 $32-16-7=9$ 以下を加えても $8+2+4+9=23$ 以下となる。
+これは系\ref{cor:curve-contraction-dimension}を長さ二で規格化した下界24に反する。
+\end{proof}
