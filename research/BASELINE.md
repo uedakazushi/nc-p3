@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v324
+# 依存・一次文献・証明位置 — 2026-12-13 / v325
+
+## 有限Veronese交叉の三次判定と共通配置
+
+finite_veronese_common_cubics.tex で有限交叉の長さとArtin平坦性を周囲の三次式から決定。局所完全交叉での26は上界。python3 computations/verify_common_cubic_walsh.py で素体53の両対の階数を検算。Walshの114次元は周囲の射影枠を許した配置像。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 二重化と十九次の排除
 

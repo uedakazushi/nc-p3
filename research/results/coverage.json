@@ -17925,6 +17925,93 @@
         "date": "2026-12-13",
         "scope": "Cubic interpolation limits the cofactor span to seven. In three variables the same pencil argument gives at least seven, contradicting the vertex bound. Surface exclusion is used only generically."
       }
+    },
+    {
+      "id": "VERONESE-MIDDLE-COMPLEX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The restricted resolution twisted by three has two dual rows, with injective left map in the global section row.",
+      "proof": "sections/finite_veronese_common_cubics.tex:lem:veronese-middle-complex",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use the eight squarefree even monomials over the four squares. Complement pairing gives self duality with twist eight, and the restricted linear coefficients retain independence."
+      }
+    },
+    {
+      "id": "VERONESE-CUBIC-TOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For two quadratic Veronese threefolds in projective nine-space with finite intersection of length n, cubics saturate and the 52+n common cubics surject onto twisted first Tor. If lci then n is at most 26.",
+      "proof": "sections/finite_veronese_common_cubics.tex:thm:veronese-cubic-tor",
+      "dependencies": [
+        "VERONESE-MIDDLE-COMPLEX"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Only the differential from row three to row zero can survive. The term in column four of row three vanishes. Locally three regular equations and three zeros give free first Tor in the lci case."
+      }
+    },
+    {
+      "id": "VERONESE-CUBIC-FLATNESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Flatness of any finite intersection in a local Artin deformation is equivalent to preserving the rank of simultaneous cubic restriction.",
+      "proof": "sections/finite_veronese_common_cubics.tex:thm:veronese-cubic-flatness",
+      "dependencies": [
+        "VERONESE-CUBIC-TOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Lift all common cubics by the unit minor. They generate local relations modulo the Koszul relations, giving the vanishing of first Tor over the base."
+      }
+    },
+    {
+      "id": "VERONESE-CUBIC-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At finite cofactor locus the formal incidence is given by rank at most 64 of a matrix with 84 rows and 136 columns. The rank differential has rank 60-a.",
+      "proof": "sections/finite_veronese_common_cubics.tex:cor:veronese-cubic-as",
+      "dependencies": [
+        "VERONESE-CUBIC-FLATNESS",
+        "FINITE-RANK-TWO-NINTH-TEST",
+        "VERONESE-VERTICAL-CONORMAL",
+        "TRIPLE-OCTIC-EQUIVALENCE",
+        "FINITE-NINETEEN-EXCLUDED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A finite family with a flat quotient of full special length equals that quotient. Compare incidence and triple octic tangent dimensions."
+      }
+    },
+    {
+      "id": "VERONESE-CUBIC-DOUBLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "When both cofactor loci are finite the 32 cubics vanishing on the ambient double split into the two ten dimensional cofactor spaces and twelve common cubics.",
+      "proof": "sections/finite_veronese_common_cubics.tex:prop:veronese-cubic-double",
+      "dependencies": [
+        "VERONESE-CUBIC-AS",
+        "DOUBLE-POINT-OPPOSITE-RECONSTRUCTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The conormal inclusion identifies the first Tor kernel among common cubics. The two independent restrictions are the sextics of the respective doubles."
+      }
+    },
+    {
+      "id": "VERONESE-CUBIC-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The ambient cubic double evaluation rank at most 188 locus has a Walsh component of dimension 114. For finite cofactor loci its differential rank is at most 72-a and equality to 66 gives formal recovery and smoothness.",
+      "proof": "sections/finite_veronese_common_cubics.tex:thm:veronese-cubic-walsh",
+      "dependencies": [
+        "VERONESE-CUBIC-DOUBLE",
+        "FOUR-SQUARE-UNRAMIFIED",
+        "DOUBLE-SEXTIC-TWO-IMAGES",
+        "DOUBLE-SEXTIC-WALSH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The two ambient Veronese choices are unramified for fixed marks. Use free common cubic lifts over Artin bases. The two Walsh checks give differential rank 66 by reduction and the dimension bound."
+      },
+      "verification": [
+        "computations/verify_common_cubic_walsh.py"
+      ]
     }
   ]
 }
