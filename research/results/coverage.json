@@ -16987,7 +16987,7 @@
     {
       "id": "FINITE-WEDGE-SIX-SUMMANDS",
       "status": "proved_under_stated_hypotheses",
-      "statement": "If every component has generic rank two, at least six summands are nonnegative, at least six are zero in degree at least seventeen, and degree fourteen has exactly six zero summands with the negative part determined by the cofactor rank.",
+      "statement": "If every component has generic rank two, at least six summands are nonnegative, at least six are zero in degree at least seventeen, and degree fourteen has six or seven zero summands with no positive summands. Seven requires cofactor corank one.",
       "proof": "sections/finite_curve_wedge_bound.tex:thm:finite-wedge-six-summands",
       "dependencies": [
         "FINITE-WEDGE-SHORT-SUBMODULE",
@@ -16998,7 +16998,90 @@
       ],
       "dependency_review": {
         "date": "2026-12-13",
-        "scope": "Remove the generated submodule at generic points only. A unique positive summand either lives on a line or yields a single section whose linear multiples and quartic multiples preclude the remaining cases."
+        "scope": "Remove the generated submodule at generic points only. A unique positive summand either lives on a line or yields a single section whose linear multiples and quartic multiples preclude the remaining cases. The deficit allows seven zero summands with cofactor corank one. All three numerical possibilities retained."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-CYCLIC-QUOTIENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a generically cyclic quotient of the exterior square of degree at least ten the residual constant wedge bounds hold even along rank one lines.",
+      "proof": "sections/finite_curve_wedge_bound.tex:lem:finite-wedge-cyclic-quotient",
+      "dependencies": [
+        "FINITE-WEDGE-RESIDUAL-SPAN",
+        "FINITE-SKEW-FOUR-MINORS",
+        "FINITE-PAIR-FIVE-MINORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A unimodular alternating form killing a unit column gives a free kernel plane even over the generic Artin ring."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-THREE-GENERATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any quotient of the exterior square of degree at least ten needs at least four independent constant wedges at its generic points together.",
+      "proof": "sections/finite_curve_wedge_bound.tex:prop:finite-wedge-three-generators",
+      "dependencies": [
+        "FINITE-WEDGE-CYCLIC-QUOTIENT",
+        "TEN-EXCLUDED",
+        "COMPOUNDS-NO-SURFACE",
+        "OPPOSITE-COLUMN-DIVISOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A noncyclic fiber forces infinitely many lines in a Klein section. In the fixed factor case the column ideal kills the module, including nilpotents."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-UNCONDITIONAL-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At least four summands have degree zero and at least six have nonnegative degree, irrespective of rank one components.",
+      "proof": "sections/finite_curve_wedge_bound.tex:thm:finite-wedge-unconditional-six",
+      "dependencies": [
+        "FINITE-WEDGE-SHORT-SUBMODULE",
+        "FINITE-WEDGE-THREE-GENERATORS",
+        "FINITE-WEDGE-SIX-SUMMANDS",
+        "FINITE-CURVE-DEGREE-FOURTEEN",
+        "FINITE-PAIR-FIVE-MINORS",
+        "FINITE-SKEW-FOUR-MINORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Pair a line submodule with three generators. A positive degree at least two maps trivially to the rank one fiber bundle."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-SHORT-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "No decomposable pencil of constant wedges lies generically in a generically cyclic submodule of degree at most two.",
+      "proof": "sections/finite_curve_wedge_bound.tex:lem:finite-wedge-short-pencil",
+      "dependencies": [
+        "FINITE-PAIR-FIVE-MINORS",
+        "OCTIC-TEN-INPUT",
+        "OCTIC-TWO-SECTIONS",
+        "FINITE-CURVE-PLANE-QUARTICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The two skew contractions together generate an ideal of local length at most the cyclic length times the smaller of three and h minus five. Apply bounds at residual degrees eight and ten."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-FOURTEEN-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Degree fourteen forces no positive summands. The three numerical possibilities for the number of zero summands and the cofactor corank are (6,0), (6,1), (7,1).",
+      "proof": "sections/finite_curve_wedge_bound.tex:thm:finite-wedge-fourteen-all",
+      "dependencies": [
+        "FINITE-WEDGE-UNCONDITIONAL-SIX",
+        "FINITE-WEDGE-THREE-GENERATORS",
+        "FINITE-WEDGE-SHORT-PENCIL",
+        "FINITE-WEDGE-SIX-SUMMANDS",
+        "FINITE-WEDGE-SHORT-SUBMODULE",
+        "FINITE-CURVE-DEGREE-FOURTEEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use the restriction to a rank one line to prove decomposability. Check p equals seven when k0 equals one is not ruled out by the deficit."
       }
     }
   ]
