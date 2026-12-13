@@ -17685,6 +17685,107 @@
         "date": "2026-12-13",
         "scope": "For three collinear support points compare second-order coefficients at the longer two sites, otherwise use projection from the simple point."
       }
+    },
+    {
+      "id": "FINITE-WEDGE-SHORT-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The projection and plane tests leave only eight incidence records for the six remaining partitions of seven.",
+      "proof": "sections/finite_section_multipliers.tex:lem:finite-wedge-short-incidence",
+      "dependencies": [
+        "FINITE-WEDGE-LOCAL-THREE",
+        "FINITE-WEDGE-TWO-TRIPLES",
+        "FINITE-WEDGE-REDUCED-SIX",
+        "FINITE-WEDGE-TRIPLES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Enumerate every partial triple system, tangent target, and equal-length relabeling. Costs count lengths on projection fibers and not just distinct directions."
+      },
+      "verification": [
+        "computations/verify_wedge_short_incidence.py"
+      ]
+    },
+    {
+      "id": "FINITE-WEDGE-LAST-NORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Six of the records force a final normal coefficient beyond a planar subscheme of length six and contradict the cubic pencil in that coefficient.",
+      "proof": "sections/finite_section_multipliers.tex:lem:finite-wedge-last-normal",
+      "dependencies": [
+        "FINITE-WEDGE-SHORT-INCIDENCE",
+        "FINITE-WEDGE-PLANAR-SEVEN",
+        "FINITE-WEDGE-NO-FIXED-LINEAR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "At the departing jet compare the square of the transverse variable. Removing a common linear factor still leaves length at least five for a quadratic pencil."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-SEVENTEEN-EXACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In degree seventeen with embedding dimensions at most two the quotient must have length six and the octic deficit is twenty-seven, without reducedness.",
+      "proof": "sections/finite_section_multipliers.tex:thm:finite-wedge-seventeen-exact",
+      "dependencies": [
+        "FINITE-WEDGE-LAST-NORMAL",
+        "FINITE-WEDGE-MAXIMAL-GENUS",
+        "FINITE-WEDGE-PLANAR-SEVEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "In the remaining collinear configuration both tangent planes agree and the third tangent also lies in their plane."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-MULTIPLIER-SCALAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every length sixteen part of a general input section has quartic rank at least fourteen. At rank fourteen only scalar multipliers preserve the full quartic evaluation.",
+      "proof": "sections/finite_section_multipliers.tex:lem:finite-wedge-multiplier-scalar",
+      "dependencies": [
+        "FINITE-WEDGE-DEGREE-SEVENTEEN",
+        "FINITE-PLANE-SCALAR-OPERATOR",
+        "FINITE-SECTION-SUPPORT-MULTIPLICATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The regular sequence argument needs only containment of the complete intersection. A nonscalar multiplier would yield a nonzero ideal of length at most nine in the image."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-RATIONAL-NORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Octic deficit twenty-seven forces the strict transform to be a rational normal curve of degree thirteen.",
+      "proof": "sections/finite_section_multipliers.tex:prop:finite-wedge-rational-normal",
+      "dependencies": [
+        "FINITE-WEDGE-MULTIPLIER-SCALAR",
+        "FINITE-SECTION-DEFECT-TWENTY-SEVEN",
+        "FINITE-CURVE-SECTION-MULTIPLICATION",
+        "FINITE-SECTION-ELEVEN-QUADRICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Equality gives scalar multiplication and full degree thirteen. Componentwise lower bounds and purity force integrality."
+      }
+    },
+    {
+      "id": "FINITE-WEDGE-DEGREE-EIGHTEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For one-dimensional cofactor scheme the deficit is at least twenty-eight. With embedding dimensions at most two the pure degree is eighteen or nineteen. At the general point of each asymmetric finite AS component the quadratic multiples span dimension eighty-five or at most fifty-seven.",
+      "proof": "sections/finite_section_multipliers.tex:thm:finite-wedge-degree-eighteen",
+      "dependencies": [
+        "FINITE-WEDGE-SEVENTEEN-EXACT",
+        "FINITE-WEDGE-RATIONAL-NORMAL",
+        "OCTIC-BLOWUP",
+        "COMPOUNDS-RANK-EIGHT",
+        "TEN-EXCLUDED",
+        "FINITE-NO-GENERIC-COFACTOR-SURFACE",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO",
+        "FINITE-GENERIC-SUPPORT-DEFECT",
+        "OCTIC-FIVE-GAP"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "At equality all vanishing quadrics restrict to the cofactor multiples. Their tangent equations exclude any base point of the second minors, making the degree thirteen hyperplane bundle a square."
+      }
     }
   ]
 }
