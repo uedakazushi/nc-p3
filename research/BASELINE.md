@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v307
+# 依存・一次文献・証明位置 — 2026-12-13 / v308
+
+## 一般点での余因子の共通因子の排除
+
+finite_split_quadric_divisor.tex で全平面の標準形と拡張上界36を得る。python3 computations/verify_cofactor_plane.py で有理数上の極化二行列を再現。一般点への適用に finite_veronese_incidence.tex を使用。as4の追加利用・全稿組版・独立監査・形式証明・新規性確定は未実施。
 
 ## 整二次曲面の余因子因子からの排除
 

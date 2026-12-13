@@ -16736,6 +16736,70 @@
         "date": "2026-12-13",
         "scope": "Take the primitive second compound on the quadric. A nonsquare has exactly two branch lines. Split after a two-variable square substitution, then check the even column is invertible and the odd column spans at most two dimensions."
       }
+    },
+    {
+      "id": "FINITE-COFACTOR-PLANE-SPLITTING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every cofactor plane has a split presentation with two injective linear columns, with dependence scheme of length at most two.",
+      "proof": "sections/finite_split_quadric_divisor.tex:lem:finite-cofactor-plane-splitting",
+      "dependencies": [
+        "COMPOUNDS-NO-SURFACE",
+        "TEN-THREE-COLUMNS",
+        "VERONESE-CONIC-ELIMINATION",
+        "TEN-EXCLUDED",
+        "FINITE-NO-INTEGRAL-QUADRIC-DIVISOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A constant direction would give six independent cubics supported on a conic cut of length at most five. Apply this to branch lines and to a line of agreement."
+      }
+    },
+    {
+      "id": "FINITE-COFACTOR-PLANE-KRONECKER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The plane avoids the marks. The six wedge coordinates are a basis, the column pencil is the single four by three Kronecker block, and the restriction rank is fifteen.",
+      "proof": "sections/finite_split_quadric_divisor.tex:prop:finite-cofactor-plane-kronecker",
+      "dependencies": [
+        "FINITE-COFACTOR-PLANE-SPLITTING",
+        "FINITE-COFACTOR-DEGREE-THREE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A skew form in the kernel gives a point or line of decomposable bivectors or a primitive inverse of degree at most two. Use the base point free pencil on the projective line."
+      }
+    },
+    {
+      "id": "FINITE-COFACTOR-PLANE-EXTENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The incidence image with a cofactor plane has closure of dimension at most 36 including scale.",
+      "proof": "sections/finite_split_quadric_divisor.tex:thm:finite-cofactor-plane-extension",
+      "dependencies": [
+        "FINITE-COFACTOR-PLANE-KRONECKER",
+        "ALL-ASYMMETRIC-VERONESE-INCIDENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The two polar maps have ranks 20 and 10 over Q for the unique normal form. Count the plane, the inverse scaling and the possible normal terms."
+      },
+      "verification": [
+        "computations/verify_cofactor_plane.py"
+      ]
+    },
+    {
+      "id": "FINITE-NO-GENERIC-COFACTOR-SURFACE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At the geometric generic point of a finite asymmetric AS component, the cofactors have no common divisor, at least nine are independent and any rank at most two curve has total degree eleven to nineteen.",
+      "proof": "sections/finite_split_quadric_divisor.tex:cor:finite-no-generic-cofactor-surface",
+      "dependencies": [
+        "FINITE-COFACTOR-PLANE-EXTENSION",
+        "ALL-ASYMMETRIC-VERONESE-INCIDENCE",
+        "FINITE-NO-INTEGRAL-QUADRIC-DIVISOR",
+        "FINITE-NINE-COFACTORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Compare 36 with the incidence lower bound 46, in each orientation. No claim excluding planes on special fibers."
+      }
     }
   ]
 }
