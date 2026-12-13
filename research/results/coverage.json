@@ -23254,6 +23254,105 @@
         "date": "2026-12-13",
         "scope": "Cyclic normalization preserves the nonzero corner condition up to relabeling. All lengths above one excluded generically."
       }
+    },
+    {
+      "id": "CUBIC-INTERPOLATION-INVOLUTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Cubic interpolation on twenty points in projective three-space gives a zero-diagonal involution whose positive eigenspace is the square space.",
+      "proof": "sections/finite_two_simple_marks.tex:lem:cubic-interpolation-involution",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Euler identity and divergence of vector-valued cubic interpolation."
+      }
+    },
+    {
+      "id": "EDGE-INTERPOLATION-ADJOINT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The two interpolation involutions of a reduced bilinear complete intersection are negative adjoints for its perfect trace. Opposite slots agree after square normalization.",
+      "proof": "sections/finite_two_simple_marks.tex:thm:edge-interpolation-adjoint",
+      "dependencies": [
+        "CUBIC-INTERPOLATION-INVOLUTION",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Complementary columns, determinant sign, uniqueness of the trace."
+      }
+    },
+    {
+      "id": "TWO-SIMPLE-MARKS-EXIST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every mark of a four-finite reduced Frobenius window admits a second mark with nonzero alternating values in both directions and mixed opposite contraction rank two.",
+      "proof": "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+      "dependencies": [
+        "EDGE-INTERPOLATION-ADJOINT",
+        "FINITE-CUBIC-SEPARATORS",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Adjugate formula and involution diagonal."
+      }
+    },
+    {
+      "id": "TWO-SIMPLE-BLOCK-PRODUCTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two such marks normalize the second layer of the commutator equations to two products of invertible four by four matrices.",
+      "proof": "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+      "dependencies": [
+        "TWO-SIMPLE-MARKS-EXIST",
+        "MARKED-POINT-COMMUTATORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Four adjacent and two opposite coefficient blocks, simplicity at the second mark."
+      }
+    },
+    {
+      "id": "TWO-SIMPLE-NORMAL-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The two-mark block-product scheme with six diagonal blocks invertible is an integral normal local complete intersection of dimension 25.",
+      "proof": "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
+      "dependencies": [
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Two factorizations, determinant syzygy, common trace quadric, scalar and singular strata, regularity in codimension one."
+      }
+    },
+    {
+      "id": "TWO-SIMPLE-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A generically four-finite opposite-unidentified AS component of projective dimension 75+l requires normalized dimension 26+l and kernel dimension at least 1+l plus base codimension and last-layer loss.",
+      "proof": "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+      "dependencies": [
+        "TWO-SIMPLE-NORMAL-BASE",
+        "FINITE-GENERIC-REDUCED",
+        "TWO-SIMPLE-MARKS-EXIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Eleven residual frame parameters and fiber dimension."
+      }
+    },
+    {
+      "id": "TWO-SIMPLE-RANK-DROP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The third-layer matrix is generically invertible on the base. Every admissible pair on the generic AS component as above has rank at most 30-l.",
+      "proof": "sections/finite_two_simple_marks.tex:cor:two-simple-rank-drop",
+      "dependencies": [
+        "TWO-SIMPLE-DIMENSION",
+        "TWO-SIMPLE-NORMAL-BASE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Rational determinant witness, integrality and codimension."
+      },
+      "verification": [
+        "computations/verify_two_simple_marks.py"
+      ]
     }
   ]
 }
