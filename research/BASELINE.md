@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v423
+# 依存・一次文献・証明位置 — 2026-12-13 / v424
+
+## 反対の対合値の同時消滅の排除
+
+finite_long_site.tex。verify_long_site_orthogonal.py と verify_long_site_orthogonal_ranks.py が有理数上で平面制限と重みごとの行列・小行列式・次元を検証。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 三方向の五標準形による排除
 

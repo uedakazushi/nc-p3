@@ -1,31 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2123,
+  "mathematical_version": 2124,
   "organization_revision": 6,
-  "scope": "有限非対称成分の幾何学的一般点では重複点は長さ3以上の曲線状で、長さ三の部分は四位置すべて非共線。三方向を五標準形で排除し、四方向だけが残る。一般被約性と全被覆は未証明。",
+  "scope": "有限非対称成分の一般の重複点は長さ三以上、四位置非共線で反対二対の対合値は同時には消えない。一般被約性と全被覆は未証明。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限非対称成分の幾何学的一般点では重複点は長さ3以上の曲線状で、長さ三の部分は四位置すべて非共線。三方向を五標準形で排除し、四方向だけが残る。一般被約性と全被覆は未証明。"
+    "note": "有限非対称成分の一般の重複点は長さ三以上、四位置非共線で反対二対の対合値は同時には消えない。一般被約性と全被覆は未証明。"
   },
-  "source_baseline": "research/BASELINE.md v423",
+  "source_baseline": "research/BASELINE.md v424",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_long_site.tex:thm:long-site-three-exclusion"
+      "sections/finite_long_site.tex:lem:long-site-zero-low",
+      "sections/finite_long_site.tex:lem:long-site-nonzero-low",
+      "sections/finite_long_site.tex:thm:long-site-orthogonal-exclusion"
     ],
-    "checked": "B2,B3 の二つの非零列、位置交換、両倍率と加算による五標準形、自由十変数からの独立性、全階数と次元復元、直交する場合の j を点検。",
+    "checked": "三つの重み、平面制限と有限性、二次と三次の係数、三ブロックのイデアル包含、八表示の次数別消去、上位二階数の最高次イデアルと核から余核への写像、余次元を点検。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Check the nonzero columns, congruence charts and all determinantal loci over Q, restoring ten free coordinates and the orbit dimensions."
+      "Check the restrictions to planes before removing common translations and both weight rank bounds.",
+      "Exact ideal containments, eight charts, leading homogeneous forms, corner vectors and eight witnesses on rank ten strata.",
+      "Use j at least two, hence rank at most eleven and required dimension r+1."
     ],
-    "retained_not_reexecuted": "既存3541件を保持、新規1件。",
+    "retained_not_reexecuted": "既存3542件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -106,12 +110,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "B2,B3 の二つの非零列、位置交換、両倍率と加算による五標準形、自由十変数からの独立性、全階数と次元復元、直交する場合の j を点検。"
+      "scope": "三つの重み、平面制限と有限性、二次と三次の係数、三ブロックのイデアル包含、八表示の次数別消去、上位二階数の最高次イデアルと核から余核への写像、余次元を点検。"
     },
     {
-      "command": "python3 computations/verify_long_site_three_open.py && python3 computations/verify_long_site_projections.py",
+      "command": "python3 computations/verify_long_site_orthogonal.py && python3 computations/verify_long_site_orthogonal_ranks.py",
       "result": "PASS",
-      "scope": "All five charts, residual minors and dimensions plus regression of the six earlier witnesses over Q."
+      "scope": "Both plane and rank tests over Q, Singular 4.4.1."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -131,12 +135,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3541 previous records preserved unchanged. 3542 distinct results."
+      "scope": "All 3542 previous records preserved unchanged. 3545 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction including the long-site three-direction exclusion (397 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction including the doubly orthogonal exclusion (400 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -245,14 +249,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 254–255 and plan page 4.",
+    "visual_review": "Scope pages 255–257 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3542,
-    "current_description": "既存3541件を保持、新規1件。"
+    "result_count": 3545,
+    "current_description": "既存3542件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
