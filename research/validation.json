@@ -1,35 +1,41 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2057,
+  "mathematical_version": 2058,
   "organization_revision": 6,
-  "scope": "自由な一般二移動で滑らかな曲線切断なら平面五次または楕円二重被覆。一般五空間への支配を標準二次式と有限指数部分群での反対称モノドロミーで排除。全被覆は未証。",
+  "scope": "自由な一般二移動で両Gale配置の四つの固有空間の階数二切断は全て特異曲線または次元2以上。平面五次と楕円二重被覆を排除。全被覆は未証。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "自由な一般二移動で滑らかな曲線切断なら平面五次または楕円二重被覆。一般五空間への支配を標準二次式と有限指数部分群での反対称モノドロミーで排除。全被覆は未証。"
+    "note": "自由な一般二移動で両Gale配置の四つの固有空間の階数二切断は全て特異曲線または次元2以上。平面五次と楕円二重被覆を排除。全被覆は未証。"
   },
-  "source_baseline": "research/BASELINE.md v357",
+  "source_baseline": "research/BASELINE.md v358",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_free_monodromy.tex:lem:free-canonical-quadrics",
-      "sections/finite_free_monodromy.tex:lem:free-cover-monodromy",
-      "sections/finite_free_monodromy.tex:thm:free-smooth-two-cases"
+      "sections/finite_free_plane_quintic.tex:lem:free-evaluation-complete",
+      "sections/finite_free_plane_quintic.tex:lem:free-plane-norm",
+      "sections/finite_free_plane_quintic.tex:thm:free-smooth-bielliptic",
+      "sections/finite_free_bielliptic.tex:lem:free-bielliptic-trivial",
+      "sections/finite_free_bielliptic.tex:lem:free-bielliptic-twist",
+      "sections/finite_free_bielliptic.tex:thm:free-no-smooth-section"
     ],
-    "checked": "標準切断の交換符号と核の基底変更、四次評価の全射、二重被覆上の同時二節点の局所作用、一般鉛筆の生成性と有限指数部分群の既約性を照合。",
+    "checked": "評価像の全切断と相手の線型包、平面五次の二次ノルム行列と拡大の押出し、楕円曲線上の直像とPlücker二次式、分岐点の補集合、両側の自由度29を照合。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Compute the kernel on the symmetric bidegree (2,2) quotient and lift the full span of quartic minors from characteristic 101.",
-      "Restrict to a general six-space. Paired vanishing cycles span the negative homology and the local transvections retain irreducibility after finite index restriction.",
-      "Four branch points give an elliptic quotient of the ordered cover with negative exchange action."
+      "All sections vanish on the opposite evaluation column over the length ten quotient.",
+      "The ternary argument still works for the birational conics through a tangent scheme. The four-section norm matrix has rank at most two, and a general line forces descent.",
+      "Enumerate degree pairs, including degree five self-extensions. Evaluate the obstruction at the point corresponding to a rank one extension class.",
+      "The Pluecker form cannot contain all canonical secants over the elliptic curve. Evaluation is generically invertible between bundles of degree zero.",
+      "A descended ratio contradicts triviality of the pushforward. Otherwise reduce the odd divisor to at most four points by complementing within the ten branch points.",
+      "Two elliptic line parameters and at most three embedding parameters add to the upper bound of twenty-four for the eigenspace."
     ],
-    "retained_not_reexecuted": "既存3370件を保持、新規3件。",
+    "retained_not_reexecuted": "既存3373件を保持、新規6件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -110,12 +116,7 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "標準切断の交換符号と核の基底変更、四次評価の全射、二重被覆上の同時二節点の局所作用、一般鉛筆の生成性と有限指数部分群の既約性を照合。"
-    },
-    {
-      "command": "python3 computations/verify_free_genus_six_quadrics.py",
-      "result": "PASS",
-      "scope": "python-flint 0.9.0 over F101. Product ranks 40,55, projected kernel 6 and all quartic minors on 126 inputs of rank 105."
+      "scope": "評価像の全切断と相手の線型包、平面五次の二次ノルム行列と拡大の押出し、楕円曲線上の直像とPlücker二次式、分岐点の補集合、両側の自由度29を照合。"
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -135,12 +136,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3370 previous records preserved unchanged. 3373 distinct results."
+      "scope": "All 3373 previous records preserved unchanged. 3379 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction through cover monodromy (273 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction through bielliptic exclusion (276 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -245,14 +246,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 271–273 and plan page 4.",
+    "visual_review": "Scope pages 273–276 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3373,
-    "current_description": "既存3370件を保持、新規3件。"
+    "result_count": 3379,
+    "current_description": "既存3373件を保持、新規6件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
