@@ -25546,6 +25546,91 @@
       "verification": [
         "python3 computations/verify_two_mark_distinct_traces.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-EQUAL-SCALAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At saturated dimension 21 on an additional generically finite asymmetric component, no scalar product occurs outside the common simple root 1 case.",
+      "proof": "sections/finite_two_mark_equal_double.tex:lem:two-mark-equal-scalar",
+      "dependencies": [
+        "TWO-MARK-EQUAL-ONLY",
+        "TWO-MARK-SCALAR-DISJOINT",
+        "TWO-MARK-COMMUTING-PENCIL",
+        "TWO-MARK-BOTH-ORDERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Count the loss at scalar products and the gain at identity commutators. Test full fibers in rows 1 to 4."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_equal_types.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-EQUAL-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the same setting the product image has dimension at most eight in both orders.",
+      "proof": "sections/finite_two_mark_equal_double.tex:lem:two-mark-equal-nine",
+      "dependencies": [
+        "TWO-MARK-EQUAL-SCALAR",
+        "TWO-MARK-DIAGONAL-JETS",
+        "TWO-MARK-ONE-JETS",
+        "TWO-MARK-DIAGONAL-CORNERS",
+        "TWO-MARK-SPECTRAL-EXCEPTIONS",
+        "TWO-MARK-FOUR-FLAGS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Reverse the two eigenvalues at the diagonal point. For double roots use twelve evaluations and separation of first derivatives."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_equal_types.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-EQUAL-LOW",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under these hypotheses one commutator in each order must be identity.",
+      "proof": "sections/finite_two_mark_equal_double.tex:lem:two-mark-equal-low",
+      "dependencies": [
+        "TWO-MARK-EQUAL-NINE",
+        "TWO-MARK-EQUAL-COMMUTES",
+        "TWO-MARK-REVERSE-TRACES",
+        "TWO-MARK-UNIPOTENT-POLE",
+        "TWO-MARK-BINARY-SIXTEEN",
+        "TWO-MARK-RADIAL-DEGREE",
+        "TWO-MARK-SINGULAR-TYPES",
+        "TWO-MARK-FLAG-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "All double roots via two discriminants, a shared-line quadratic, reversal and full fiber tests. The shared-line exclusion at root 1 uses the AS trisecant restriction."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_equal_types.py",
+        "python3 computations/verify_two_mark_equal_double.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-EQUAL-UNIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At saturated dimension 21 on an additional generically finite asymmetric component the two characteristic polynomials both have simple root 1. Thus both exterior weights vanish and c differs from 1.",
+      "proof": "sections/finite_two_mark_equal_double.tex:thm:two-mark-equal-unit",
+      "dependencies": [
+        "TWO-MARK-EQUAL-LOW",
+        "TWO-MARK-SPECTRAL-CURVE",
+        "TWO-MARK-ALL-SPECTRA",
+        "TWO-MARK-REVERSE-KERNEL",
+        "TWO-MARK-EQUAL-ONLY",
+        "TWO-MARK-SEVEN-CONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use both commuting sides at the double root 1 and a single effective pole for generic commuting choices otherwise."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_equal_types.py"
+      ]
     }
   ]
 }

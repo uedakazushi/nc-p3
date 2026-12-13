@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v469
+# 依存・一次文献・証明位置 — 2026-12-13 / v470
+
+## 同跡と重根
+
+finite_two_mark_equal_double.tex。verify_two_mark_equal_double.py は有理数上で三つの二変数式、verify_two_mark_equal_types.py は101上で八入力と十二評価を検査。追加as4入力、全稿組版、形式証明、独立監査、新規性確定なし。
 
 ## 異跡三曲線
 
