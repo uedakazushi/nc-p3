@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v331
+# 依存・一次文献・証明位置 — 2026-12-13 / v332
+
+## 一辺の部分転置と一般支持数
+
+finite_edge_partial_transpose.tex で一辺の抽象変形の余核双対を関係六空間の外二乗に移した。DDLpencils Theorem 1 の固定参照を使用。python3 computations/verify_edge_partial_transpose.py で特異束十二型を有理数上検査。係数行列と六空間上の交代形式の階数は区別。追加as4入力・全稿組版・独立監査・形式証明・新規性確定なし。
 
 ## 特異な印の配置と五点支持
 

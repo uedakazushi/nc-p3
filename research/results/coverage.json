@@ -18464,6 +18464,68 @@
         "date": "2026-12-13",
         "scope": "Any five points with no four collinear contain a spatial basis or a plane frame. Apply the two length bounds and the generic support defect theorem."
       }
+    },
+    {
+      "id": "EDGE-PARTIAL-TRANSPOSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For finite asymmetric AS windows the dual obstruction space of one edge is the space of alternating tensors on the relation dual whose partial transpose vanishes on the annihilator of the relations. The two evaluation spaces at each support are orthogonal for all these forms.",
+      "proof": "sections/finite_edge_partial_transpose.tex:prop:edge-partial-transpose",
+      "dependencies": [
+        "FINITE-THREE-EXTERIOR-KERNELS",
+        "FOUR-SQUARE-UNRAMIFIED",
+        "SINGLE-EDGE-DUAL-OBSTRUCTION",
+        "ALL-EDGE-OBSTRUCTION-PENCILS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Take the difference of the two unique lifts into the exterior square. The Jacobian determinant argument in cor:edge-nine-versal-all-types makes the coefficients vanish at closed supports."
+      }
+    },
+    {
+      "id": "EDGE-PARTIAL-TRANSPOSE-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The alternating tensors in the partial transpose kernel have no rank two element, hence the single edge defect is at most six.",
+      "proof": "sections/finite_edge_partial_transpose.tex:lem:edge-partial-transpose-pencil",
+      "dependencies": [
+        "EDGE-PARTIAL-TRANSPOSE",
+        "FINITE-SPLIT-SEPARATOR-SLICES",
+        "FINITE-CUBIC-SEPARATORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use centralizers for regular pencils and DDLpencils Theorem 1 for singular pencils. Check the twelve normal forms over QQ and rule out the final rank two restriction by a triple plane separator or a positive dimensional intersection."
+      },
+      "verification": [
+        "computations/verify_edge_partial_transpose.py"
+      ]
+    },
+    {
+      "id": "EDGE-PARTIAL-TRANSPOSE-PLANAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With one planar support the single edge defect is at most three, at most two if another support exists, and at most one for two planar supports.",
+      "proof": "sections/finite_edge_partial_transpose.tex:prop:edge-partial-transpose-planar",
+      "dependencies": [
+        "EDGE-PARTIAL-TRANSPOSE-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "A common isotropic four-space forces constant rank four. Project the second pair of evaluation spaces and compare radicals inside the first four-space."
+      }
+    },
+    {
+      "id": "EDGE-PARTIAL-TRANSPOSE-SUPPORTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On generically finite asymmetric AS components the single edge defects at a full triple center bound the fixed ring defect minus fifteen from above. For q planar supports one has s at least four plus q plus excess if q is at least two, and at least four plus excess if q equals one.",
+      "proof": "sections/finite_edge_partial_transpose.tex:thm:edge-partial-transpose-supports",
+      "dependencies": [
+        "EDGE-PARTIAL-TRANSPOSE-PLANAR",
+        "FINITE-THREE-EXTERIOR-KERNELS",
+        "FINITE-GENERIC-SUPPORT-DEFECT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Compare the sum of two of the three fifteen dimensional spaces with the generic punctual codimension bound. The fixed ring and single edge defects are distinct."
+      }
     }
   ]
 }
