@@ -18222,6 +18222,116 @@
         "date": "2026-12-13",
         "scope": "Use the second Taylor coefficient and the conductor, the finite zero length thirteen and cubic evaluation injectivity."
       }
+    },
+    {
+      "id": "VERONESE-TRIPLE-LINE-DEFICIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Each line meeting the double base in length three must pass through a support of the deficit of the projected image in the zero scheme.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:lem:veronese-triple-line-deficit",
+      "dependencies": [
+        "VERONESE-PROJECTION-THIRTEEN",
+        "VERONESE-PROJECTION-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The tangent cubic vanishes on a divisor of length three together with its derivative. Local Gorenstein splitting would give a plane of length eight."
+      }
+    },
+    {
+      "id": "VERONESE-DIFFERENTIAL-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The span of symmetric derivative entries has dimension three or four. In dimension three its orthogonal contains a pencil avoiding rank one.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:lem:veronese-differential-pencil",
+      "dependencies": [
+        "VERONESE-PROJECTION-THIRTEEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Use cubic evaluation on length six and seven, the quadratic syzygy and the classification of plane sections of the Veronese surface containing a curve."
+      }
+    },
+    {
+      "id": "VERONESE-REGULAR-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The three regular pencil types without rank one are impossible. The remaining double base is curvilinear of length six with no length three line section.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:prop:veronese-regular-pencil",
+      "dependencies": [
+        "VERONESE-TRIPLE-LINE-DEFICIT",
+        "VERONESE-DIFFERENTIAL-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Jordan chains and singular pencils exhaust the eight types. Compare diagonal ratios and local lengths in the two defective Jordan cases. The no triple line bound controls the associated graded local algebra."
+      },
+      "verification": [
+        "computations/verify_veronese_scalar_pencils.py"
+      ]
+    },
+    {
+      "id": "VERONESE-BINARY-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The regular pencil types with rank one are excluded.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:lem:veronese-binary-pencil",
+      "dependencies": [
+        "VERONESE-REGULAR-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Remove the common binary factor and use the tangent direction of the curvilinear residual at the vertex."
+      },
+      "verification": [
+        "computations/verify_veronese_scalar_pencils.py"
+      ]
+    },
+    {
+      "id": "VERONESE-GRID-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The singular pencil of two independent squares is excluded.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:lem:veronese-grid-pencil",
+      "dependencies": [
+        "VERONESE-REGULAR-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Bound the lengths at infinity and compare derivative values for every root, allowing multiplicities."
+      },
+      "verification": [
+        "computations/verify_veronese_scalar_pencils.py"
+      ]
+    },
+    {
+      "id": "VERONESE-TANGENT-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The singular pencil tangent to the rank one locus is excluded.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:lem:veronese-tangent-pencil",
+      "dependencies": [
+        "VERONESE-REGULAR-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "The affine part uses only simple roots. At infinity contraction of the quadratic leading part and the two possible orders of the line coordinate yield contradictions."
+      },
+      "verification": [
+        "computations/verify_veronese_scalar_pencils.py"
+      ]
+    },
+    {
+      "id": "VERONESE-SIMPLE-DERIVATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under full middle supports and finite opposite cofactor loci, any line condition violation has zero first derivative at every simple mark. All reduced configurations under these hypotheses satisfy the line condition.",
+      "proof": "sections/finite_veronese_scalar_pencils.tex:thm:veronese-simple-derivative",
+      "dependencies": [
+        "VERONESE-PROJECTION-THIRTEEN",
+        "VERONESE-REGULAR-PENCIL",
+        "VERONESE-BINARY-PENCIL",
+        "VERONESE-GRID-PENCIL",
+        "VERONESE-TANGENT-PENCIL",
+        "DOUBLE-POINT-OPPOSITE-RECONSTRUCTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-13",
+        "scope": "Exhaust the pencils. The double ideal has no quartics. No conclusion on higher jets at nonsimple marks is needed for the reduced assertion."
+      }
     }
   ]
 }

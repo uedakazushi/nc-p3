@@ -1,39 +1,43 @@
 {
   "schema_version": 3,
   "date": "2026-12-13",
-  "mathematical_version": 2028,
+  "mathematical_version": 2029,
   "organization_revision": 6,
-  "scope": "既知十七成分、一般非有限の周期1接点、固定as4下の片側対称有限AS被覆を保持。有限非対称の一般点は全余因子軌跡が有限。被約一般点は四位置で直線条件が成立。非被約でも違反時に微分非零の単純点で射影長10〜13、重複長6〜9。完全分類は未完。",
+  "scope": "既知十七成分、一般非有限の周期1接点、固定as4下の片側対称有限AS被覆を保持。有限非対称の一般点は全余因子軌跡が有限。全中支持4と両余因子有限の下で直線条件の違反式は全単純点で一次微分零。被約なら特殊点を含め二像を復元。完全分類は未完。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "既知十七成分、一般非有限の周期1接点、固定as4下の片側対称有限AS被覆を保持。有限非対称の一般点は全余因子軌跡が有限。被約一般点は四位置で直線条件が成立。非被約でも違反時に微分非零の単純点で射影長10〜13、重複長6〜9。完全分類は未完。"
+    "note": "既知十七成分、一般非有限の周期1接点、固定as4下の片側対称有限AS被覆を保持。有限非対称の一般点は全余因子軌跡が有限。全中支持4と両余因子有限の下で直線条件の違反式は全単純点で一次微分零。被約なら特殊点を含め二像を復元。完全分類は未完。"
   },
-  "source_baseline": "research/BASELINE.md v328",
+  "source_baseline": "research/BASELINE.md v329",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_veronese_projected_length.tex:lem:veronese-projection-fiber",
-      "sections/finite_veronese_projected_length.tex:lem:veronese-artin-ray",
-      "sections/finite_veronese_projected_length.tex:lem:veronese-projection-conic",
-      "sections/finite_veronese_projected_length.tex:lem:veronese-projection-line",
-      "sections/finite_veronese_projected_length.tex:thm:veronese-projection-thirteen"
+      "sections/finite_veronese_scalar_pencils.tex:lem:veronese-triple-line-deficit",
+      "sections/finite_veronese_scalar_pencils.tex:lem:veronese-differential-pencil",
+      "sections/finite_veronese_scalar_pencils.tex:prop:veronese-regular-pencil",
+      "sections/finite_veronese_scalar_pencils.tex:lem:veronese-binary-pencil",
+      "sections/finite_veronese_scalar_pencils.tex:lem:veronese-grid-pencil",
+      "sections/finite_veronese_scalar_pencils.tex:lem:veronese-tangent-pencil",
+      "sections/finite_veronese_scalar_pencils.tex:thm:veronese-simple-derivative"
     ],
-    "checked": "二重繊維の最大商と残余の射影、双対数上の分離式とExt交換、二次因子の接方向の次数8とJordan例外、一次因子の二直線での長さ損失を照合。",
+    "checked": "直線上の局所分裂、射影平面の評価階数、全八標準形での線型条件、三点を切る直線、格子の重根、無限遠の曲線状因子を照合。SymPy 1.14.0で全係数の行簡約を再現。",
     "limits": "有限域での周期1接続、全成分被覆、全点の分類、新規性・独立監査・形式証明は未確認または未実施。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Use thm:finite-plane-section-seven in finite_plane_sections_and_tangent_incidence.tex and cor:finite-no-four-on-line in finite_nodal_cuspidal_marks.tex. The conductor is stable under the extra generator.",
-      "Dual numbers carry the perfect trace. Exchange ranks by restricting a family of point resolutions to the field. An invertible variation cannot be tangent to the rank one locus.",
-      "The residual double base has length three and the smooth conic image length at least ten. Vanishing of the tangential second form forces extra normal vanishing, also impossible for a single Jordan block.",
-      "Divide the tangential second form and compare the three quadratic coefficients. On the resulting pair of lines their cubic restrictions lose one unit of length at the node.",
-      "Use the second Taylor coefficient and the conductor, the finite zero length thirteen and cubic evaluation injectivity."
+      "The tangent cubic vanishes on a divisor of length three together with its derivative. Local Gorenstein splitting would give a plane of length eight.",
+      "Use cubic evaluation on length six and seven, the quadratic syzygy and the classification of plane sections of the Veronese surface containing a curve.",
+      "Jordan chains and singular pencils exhaust the eight types. Compare diagonal ratios and local lengths in the two defective Jordan cases. The no triple line bound controls the associated graded local algebra.",
+      "Remove the common binary factor and use the tangent direction of the curvilinear residual at the vertex.",
+      "Bound the lengths at infinity and compare derivative values for every root, allowing multiplicities.",
+      "The affine part uses only simple roots. At infinity contraction of the quadratic leading part and the two possible orders of the line coordinate yield contradictions.",
+      "Exhaust the pencils. The double ideal has no quartics. No conclusion on higher jets at nonsimple marks is needed for the reduced assertion."
     ],
-    "retained_not_reexecuted": "既存3232件を保持、新規5件。",
+    "retained_not_reexecuted": "既存3237件を保持、新規7件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -114,7 +118,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "二重繊維の最大商と残余の射影、双対数上の分離式とExt交換、二次因子の接方向の次数8とJordan例外、一次因子の二直線での長さ損失を照合。"
+      "scope": "直線上の局所分裂、射影平面の評価階数、全八標準形での線型条件、三点を切る直線、格子の重根、無限遠の曲線状因子を照合。SymPy 1.14.0で全係数の行簡約を再現。"
+    },
+    {
+      "command": "python3 computations/verify_veronese_scalar_pencils.py",
+      "result": "PASS",
+      "scope": "SymPy 1.14.0 over QQ. Eight homogeneous kernels of dimensions 4,4,4,6,6,8,8,4."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -134,12 +143,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3232 previous records preserved unchanged. 3237 distinct results."
+      "scope": "All 3237 previous records preserved unchanged. 3244 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Isolated reconstruction through nonreduced projection lengths (195 pages), plan (5 pages).",
+    "scope": "Isolated reconstruction through scalar pencils (199 pages), plan (5 pages).",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-defective-one-sym-finite",
@@ -204,14 +213,14 @@
       "thm:veronese-pencil-quotient",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 192–195 and plan page 4.",
+    "visual_review": "Scope pages 194–199 and plan page 4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3237,
-    "current_description": "既存3232件を保持、新規5件。"
+    "result_count": 3244,
+    "current_description": "既存3237件を保持、新規7件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
