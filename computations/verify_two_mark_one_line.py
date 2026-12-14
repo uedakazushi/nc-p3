@@ -26,10 +26,15 @@ def check_rank(C, D, R):
     m, i = -C.inv() * g * B, -A.inv() * j * D
     h, l = B.inv() * r.T, (B * A).T * s * D
     f, k = -C.T * l.T * A.inv(), -D.inv() * r
+    assert odd_rank(A, B, C, D, R, S, g, h, i, j, k, l, f, m) == 24
+
+
+def odd_rank(A, B, C, D, R, S, g, h, i, j, k, l, f, m):
     assert all(M.rank() == 1 for M in (g, h, j, k, f, i, l, m))
     assert R == C * D + g * i == D * C + h.T * f.T
     assert S == A * B + j * m == B * A + k.T * l.T
     assert B * h + k.T * D.T == zeros(2)
+    assert A * i + j * D == f * A + C.T * l.T == g * B + C * m == zeros(2)
 
     def column(n):
         X, Y, Z, T = [[zeros(2), zeros(2)] for _ in range(4)]
@@ -45,7 +50,7 @@ def check_rank(C, D, R):
         return Matrix(rows)
 
     odd = Matrix.hstack(*(column(n) for n in range(32)))
-    assert odd.rank() == 24
+    return odd.rank()
 
 
 def verify():
