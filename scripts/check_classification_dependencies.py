@@ -97,9 +97,10 @@ def main():
         ('lem:two-mark-simple-column', 'prop:two-mark-column-pencil'),
         ('prop:two-mark-column-pencil', 'lem:two-mark-column-fixed'),
         ('prop:two-mark-column-pencil', 'lem:two-mark-pole'),
-        ('thm:two-mark-walsh-only', 'cor:two-mark-overlap-total'),
-        ('cor:two-mark-overlap-total', 'thm:two-mark-overlap-fibres'),
-        ('thm:two-mark-overlap-fibres', 'lem:two-mark-overlap-rank'),
+        ('lem:two-mark-overlap-neighbors', 'prop:two-mark-adjacent-constant'),
+        ('thm:two-mark-walsh-only', 'lem:two-mark-seven-equations'),
+        ('thm:two-mark-walsh-only', 'lem:two-mark-adjacent-recovery'),
+        ('lem:two-mark-adjacent-recovery', 'prop:marked-completion-quartic-obstruction'),
         ('thm:twenty-point-distinct-companion', 'lem:normal-parameter-six-test'),
     ]:
         assert reference in nodes[owner]['proof_refs'], (owner, reference)
@@ -114,10 +115,17 @@ def main():
     assert 'thm:rank-fourteen-center' in nodes and 'thm:plane-edge-resultant' in nodes
     assert 'thm:finite-walsh-thirty-five' in nodes
     assert 'LiuWangWuOre' in ctx['literature']
+    assert 'cor:two-mark-overlap-total' not in nodes['thm:two-mark-walsh-only']['proof_refs']
+    fibres = 'thm:two-mark-overlap-fibres'
+    bounds, _, _ = trace(DEFAULT_ROOT, ['cor:two-mark-overlap-total', 'cor:two-mark-xy-exact'])
+    for label in ('cor:two-mark-overlap-total', 'cor:two-mark-xy-exact'):
+        assert fibres in bounds['nodes'][label]['proof_refs']
+    assert 'lem:two-mark-overlap-rank' in bounds['nodes'][fibres]['proof_refs']
     primary = jobs(report)
     extended = review_plan(ROOTS, extended=True)
     assert {'verify_scalar_quarter_witness', 'verify_bell_eighth_intrinsic'} <= set(extended)
     assert 'verify_trisecant_common_quadric_locus' in extended
+    assert 'verify_two_mark_overlap' in extended
     assert 'verify_trisecant_growth' in extended
     assert 'verify_quintic_failure_divisors' in extended
     assert 'verify_trisecant_walsh_divisor' in extended

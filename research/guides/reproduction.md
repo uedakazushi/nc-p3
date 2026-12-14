@@ -397,6 +397,11 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 四辺有限の二十点と二印の検算
 
+隣接二位置の残余では verify_two_mark_neighbor_triangle.py が元の交換子から24主元を取り、残る八行の消滅を検算する。
+[四位置の重なり](../../sections/finite_two_mark_overlap.tex)では
+`python3 computations/verify_two_mark_overlap.py` が七条件、積の例外、射影核を記号検算する。
+主証明に用いる七条件は本文の消去順で直接追える。22主元と四段目の精密計算は拡張検査に含める。
+
 ```sh
 set -e
 for f in computations/verify_two_mark_*.py

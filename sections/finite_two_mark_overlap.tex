@@ -8,6 +8,49 @@
 どの三割線でも定理\ref{thm:two-mark-line-triangle}の第一の場合であり、
 対応する二行列の階数1の差の係数は両方とも非零である。
 
+\begin{proposition}[隣接二位置の残余の定階数]\label{prop:two-mark-adjacent-constant}
+次のデータを取る。
+\[
+\begin{aligned}
+ A&=\operatorname{diag}(a,c),& B&=\begin{pmatrix}b&w\\ r&z\end{pmatrix},&
+ C&=\operatorname{diag}(n,u),& D&=\operatorname{diag}(o,v),\\
+ g&=G E_{12},&l&=L E_{11},&
+ j&=e_1(J_1,J),&h&=e_2(H_1,H),\\
+ J_1&=\frac{(a-c)nw}{Gz},& H_1&=\frac{(a-c)or}{Lz}.&&
+\end{aligned}
+\]
+$A,C,D$ は可逆でそれぞれ二固有値が異なり、$wrzGLJH\ne0$ とする。
+$m=-C^{-1}gB,\ i=-A^{-1}jD,\ f=-C^tl^tA^{-1},\ k=-D^{-1}h^tB^t$ とする。
+三段目の階数は24、核の $(X,Y)$ への射影階数は6である。
+\end{proposition}
+\begin{proof}
+$X_{ijk}=(X_i)_{jk}$ 等とする。成分番号の先頭は式番号、後の三桁は
+$q$ を除く位置順である。左から順に前の解を代入し、次の係数を解く。
+\[
+\begin{array}{c|c|c}
+ \text{成分}&\text{解く係数}&\text{主元}\\ \hline
+ 2111,4111,1211,2211 & Z_{121},Z_{112},Y_{211},T_{121} & G,-H_1,-L,u-n\\
+ 4211,4212,4222,1111 & Y_{121},Z_{212},Z_{222},T_{111} & o-v,-H,-H,J_1\\
+ 4112,2122,2112,4121 & Y_{112},T_{212},Z_{122},X_{121} & v-o,n-u,G,i_{11}\\
+ 3122,1112,2212,1122 & T_{211},T_{221},X_{212},T_{222} & -k_{12},J,-f_{11},J\\
+ 3222,4221,3112,3212 & Y_{221},X_{112},X_{122},X_{222} & -Gz/n,HLn/(Ga),-w,-w\\
+ 4122,1221,2121,1121 & Y_{212},Z_{221},T_{112},T_{122} & v-o,c-a,n-u,J
+\end{array}
+\]
+特に $2112,4121$ は $Z_{122}=-LnX_{112}/(Ga)$ と
+$wX_{121}=rX_{112}$ を与えるので、$3122$ で $X_{112}$ が消える。
+これで階数24以上が直接従う。逆向きは
+\path{computations/verify_two_mark_neighbor_triangle.py} の
+\texttt{verify\_family} で、表示の変数を独立とし、指定した非零因子だけを
+可逆にした有理係数多項式環で検査した。元の交換子四式の全32行を作り、
+表の各行を解くたびに未使用の全行へ代入すると残る八行は全て零となる。
+自由座標は
+\[
+ X_{111},X_{211},X_{221},Y_{111},Y_{122},Y_{222},Z_{111},Z_{211}
+\]
+であり、末尾二つは元の式に現れない。従って射影階数も従う。
+\end{proof}
+
 \begin{lemma}[隣接二位置だけの排除]
 \label{lem:two-mark-overlap-neighbors}
 三割線のある位置は少なくとも一組の反対二位置を含む。
@@ -21,7 +64,7 @@ $\alpha=\gamma=1$ として
 \]
 とする。$r=r_0$ である。同補題の冒頭の射影評価は $\delta$ によらない。
 すなわち位置2,3に三割線がないので、補題\ref{lem:two-mark-localized-edge}の
-八条件と系\ref{cor:two-mark-polar-rank}より $b_0\ge18$ であり、
+八条件より射影階数は8以下であり、定理\ref{thm:two-mark-nine}の
 $d\ge9$ より $X=Y=0$ の非零解がある。
 
 \paragraph{一組だけを残す}
@@ -48,38 +91,37 @@ $\psi^tw_0=0$ である。一方 $jm=0$ なので $\psi^tB=\beta\psi^t$ であ�
 従って $R=CD=DC$ で、$D$ は相異なる固有値を持つ $C$ と可換である。
 $B$ は $\ker g=ke$ も $kw_0=\ker\psi^t$ も保たない。
 これらを順に座標軸とし、同じく $kr,\ker\chi^t$ を座標軸とする。
-$A,C$ はともに第一固有値が指定された順序付きの単純スペクトルを持ち、
-各四自由度である（第一とは順に $c,u$ と異なる方をいう）。
-$B$ は四自由度、$D$ は二自由度である。
-$\det S=\det(AB)$ は $\beta\psi^t B^{-1}e=\psi^te\ne0$ を与え、$\beta$ が決まる。
-
-座標列を $e_1,e_2$ とすると、ある非零倍率 $G,L$ で
+$A,C,D$ の対角成分と $B$ の成分を命題\ref{prop:two-mark-adjacent-constant}
+の通りに書く（以下 $r$ は $B$ の成分）。$wr\ne0$ であり、
+$\det S=\det(AB)$ から $\beta z=\det B$ なので $z\ne0$ でもある。
+$g,l$ の核と $g,h,j,l$ の像から
 \[
- g=G e_1 e_2^t,\quad h=e_2 p_*^t,\quad
- j=e_1 J^t,\quad l=L e_1 e_1^t .
+ g=G E_{12},\quad h=e_2(H_1,H),\quad
+ j=e_1(J_1,J),\quad l=L E_{11}
 \]
-$m,i,k,f$ は隣接式から戻る。$jm=S-AB$ は $J$ の第一成分を、
-$k^tl^t=S-BA$ は $p_*$ の第一成分を決める。
-実際 $m=-C^{-1}gB,\ k^t=-BhD^{-t}$ で両右辺は非零である。
-残るのは二倍率と第二成分二つなので、合計18以下である。
-順序付き固有直線の対の開集合上で基底を局所的に選べば、
-十八次元に達し得る入力は一つの既約族で覆われる。
-ここで二つの積のうち第一成分以外に掛かる条件は省いてもよい。
-実際、$S-AB$ の行は $(\beta,0)-e_1^tB$ の倍で
-$B^{-1}$ を掛ければ第一成分が零となり、他方も転置で同様である。
+と書けて $GL\ne0$ である。
+$D$ がスカラー、あるいは $JH=0$ なら $D$ が $\ker i$ または
+$D^t$ が $\ker h$ を保ち、位置3に三割線ができる。
+$m,i,k,f$ は隣接式から戻り、$jm=S-AB,\ k^tl^t=S-BA$ の
+それぞれ $(1,2),(2,1)$ 成分がちょうど命題の $J_1,H_1$ を与える。
+従って三段目の階数は24以上で $d\le8$ となり矛盾する。
+\end{proof}
 
-ところが
+\paragraph{次元と有理標本の確認}
+この入力は高々18次元である。$A,C$ が指定された順序付きの単純スペクトルを持ち
+各四自由度、$B,D$ がそれぞれ四、二自由度、$G,L,J,H$ が四自由度である。
+順序付き固有直線の対で基底を局所的に選ぶので一つの既約族で覆われる。
+具体的に
 \[
  \begin{gathered}
  A=C=\operatorname{diag}(2,1),\quad D=\operatorname{diag}(3,1),\quad
  B=\begin{pmatrix}2&1\\1&3\end{pmatrix},\quad \beta=5/3,\\
- G=1,\quad L=2/3,\quad J^t=(2/3,1),\quad p_*^t=(3/2,2)
+ G=1,\quad L=2/3,\quad (J_1,J)=(2/3,1),\quad (H_1,H)=(3/2,2)
  \end{gathered}
 \]
 では \path{computations/verify_two_mark_neighbor_triangle.py} により
 有理数体上で二段目の積を満たし、三段目の階数は24である。
-よって十八次元なら一般に $d\le8$ であり矛盾する。
-\end{proof}
+この標本だけでも次元18に達する族を除けるが、命題は全入力を扱う。
 
 \begin{lemma}[反対二位置の重なりは四位置の重なり]
 \label{lem:two-mark-overlap-opposite}
@@ -179,6 +221,113 @@ $gi=0$ より $R=CD$ なので $\chi^te_2=0$ でもある。従って
 \]
 これは $R-DC=h^tf^t,\ S-AB=jm$ であり、$S-BA=k^tl^t=0$ は自動である。
 
+\subsection{隣接二組だけによる次元評価}
+
+\begin{lemma}[隣接二組からの正則な復元]\label{lem:two-mark-adjacent-recovery}
+定理\ref{thm:two-simple-block-products}の規格化で、底を固定する。
+四始点で長さ4の経路次元が35である解の近傍では、
+隣接二組の係数から残りの二組を一意に正則に復元できる。
+この主張には (3)--(5) を要しない。
+\end{lemma}
+\begin{proof}
+例えば $Y,Z$ を既知とする。残る $X,T$ には四段目まで含めて
+アフィン線型な連立方程式である。斉次解は $G,P$ の変動であり、
+スカラー部分を除くと命題\ref{prop:marked-completion-quartic-obstruction}の
+$K_{F,Q}$ に入る。これは次元 $35-34=1$ で元の対が張る。
+ところが変動は $q$ で零であり、元の対はそこでスカラーでない。
+従って変動はスカラーだけで、左上成分が零なので消える。
+残る16列は独立であり、可逆な小行列上で解けば正則性を得る。
+他の三辺は巡回して同じである。これは一つの解のある底と隣接二組の上で
+全解が一点に限られることも示す。
+\end{proof}
+
+\paragraph{係数の規格化}
+四式を順に $a-c,n-u,d_*-b,o-v$ で割る。いずれも非零である。
+$s=\sigma/(a-c),\ t=\eta/(o-v)$ とし、$E_{ij}$ を行列単位とすると
+交換子中の $A,B,C,D$ には順に
+$E_{11}+sE_{12}, E_{22}, E_{11}, E_{22}+tE_{21}$ を使える。
+各式の他の二項に現れる $j,l,g,f,m,k,i,h$ の係数を順に
+$A_1,\ldots,A_8$ とする。ここで行列の方向は順に
+\[
+ E_{12}+tE_{11},\ E_{11}+sE_{21},\ E_{12},\ E_{11}+sE_{12},
+ \quad E_{12},\ E_{22},\ E_{12}+tE_{11},\ E_{22}
+\]
+であり、各項の符号は元の四式通りである。よって
+\[
+\begin{aligned}
+ (A_1,A_2,A_3,A_4)&=\left(-\frac{aI_*(o-v)}{o(a-c)},
+ -\frac{aF(n-u)}n,\frac{G(d_*-b)}{n-u}, F(a-c)\right),\\
+ (A_5,A_6,A_7,A_8)&=\left(-\frac{d_*G}n,-\frac{d_*H}{o(d_*-b)}, I_*,\frac H{o-v}\right).
+\end{aligned}
+\]
+$\kappa=\frac{ad_*}{no}G I_* H F$ と置くと $P=A_1 A_4 A_5 A_8,\ Q=A_2 A_3 A_6 A_7$ はいずれも $\kappa$ に等しい。
+
+\begin{lemma}[七条件と有限性による積の制限]\label{lem:two-mark-seven-equations}
+(3)--(5) の全域で $N$ の $(X,Y)$ への射影次元は9以下である。
+さらに四辺有限な二印の表示なら $\kappa=1$ である。
+\end{lemma}
+\begin{proof}
+この証明だけ $(A_1,\ldots,A_8)=(a,b,c,d,e,f,g,h)$ と略記する。
+$X_{ijk}=(X_i)_{jk}$ 等とし、四式の成分は $q$ を除いて位置順に読む。
+第三式の $112,212$、第四式の $112,122$ から
+\[
+ eY_{111}=-X_{112},\qquad eY_{121}=-X_{212},\qquad
+ Y_{112}=-gX_{111},\qquad Y_{212}=-gX_{121}.
+\]
+さらに
+\[
+\begin{aligned}
+ bcY_{211}&=-d(X_{111}+sX_{121}),\\
+ X_{221}&=-t X_{121}-(fb/a)(Y_{112}+sY_{212}),\\
+ Y_{221}&=t(gX_{221}-Y_{211}+Y_{222})-(hd/c)(X_{112}+sX_{122}).
+\end{aligned}
+\]
+実際、第一式の $211,221$、第三式の $121,221$、第二式の $112$ から順に
+\[
+ Z_{121}=-bY_{211},\quad Z_{221}=-bY_{212},\quad
+ fT_{112}=-X_{121},\quad fT_{122}=-X_{221},\quad cZ_{122}=d(X_{112}+sX_{122})
+\]
+を得て、第二式の $111$、第一式の $121$、第四式の $221$ に入れた。
+左辺の七係数をこの順に解ける。$s,t$ では割っていない。
+
+$\kappa\ne1$ なら (5) より $s=t=0$ である。
+第二式の $121$ は $T_{112}+cZ_{221}=0$ を与えるから
+$(Q-1)X_{121}=0$ である。さらに第三式の $122$、第二式の $122$、
+第四式の $222$ から
+\[
+ fT_{212}=eY_{211},\qquad cZ_{222}=-T_{212},\qquad gX_{221}=hZ_{222}.
+\]
+上の七条件を入れれば $(Q^2-P)X_{111}=0$ となる。
+$P=Q=\kappa\ne0,1$ より $X_{121}=X_{111}=X_{221}=0$。
+元の (3) に戻ると $g e_1=0$、$A$ も両 $X_i$ も $ke_1$ を保つ。
+従って $G$ の三行列は $k(0,e_1)$ を保ち、
+定理\ref{thm:marked-point-commutators}に反する。
+\end{proof}
+
+\begin{theorem}[一般有限非対称成分の一意性]
+\label{thm:two-mark-walsh-only}
+四辺有限で両反対非同定な幾何学的一般点を持つAS成分は
+Walsh成分 $\mathcal W$ のみである。
+\end{theorem}
+\begin{proof}
+別の成分なら定理\ref{thm:two-mark-only-triangles}と定理\ref{thm:two-mark-line-triangle}で
+節冒頭の組を取る。補題\ref{lem:two-mark-overlap-neighbors}と
+補題\ref{lem:two-mark-overlap-opposite}により (3)--(5) が使える。
+底次元は16以下である。実際、二空間で順序付き二直線を選び局所的に
+基底を固定するのに四自由度、固有値に八自由度を使う。
+$\sigma=0$ では四倍率、$\sigma\ne0$ では (5) より三倍率と $\sigma$ が残る。
+補題\ref{lem:two-mark-seven-equations}からその上の $(X,Y)$ は次元9以下である。
+AS性で四始点の長さ4の次元は35なので補題\ref{lem:two-mark-adjacent-recovery}
+により全体でも $16+9=25$ 以下だが、
+系\ref{cor:two-simple-dimension}で26以上が必要である。
+定理\ref{thm:full-fifteen-component}と定理\ref{thm:walsh-full-component}よりWalsh成分自身は四辺有限な一般点を持ち、
+反対階数16の点を持つので一般に両反対非同定である。
+\end{proof}
+
+\subsection{四段目までの全繊維の評価}
+次に長さ4の経路次元を課さず、二切断の方程式自体で上界を精密化する。
+上の成分の一意性には以下の計算を要しない。
+
 \begin{lemma}[四位置の重なりの射影上界]
 \label{lem:two-mark-overlap-rank}
 (3)--(5) の全入力で、$\sigma\ne0$ なら $d\le10$、
@@ -246,26 +395,6 @@ $Z_{12}=Z_{21}=0$ とする。ここで二添字は (2) の列に戻る。
 下二行では零繊維の次元はちょうど8である。
 \end{theorem}
 \begin{proof}
-\paragraph{係数の規格化}
-四式を順に $a-c,n-u,d_*-b,o-v$ で割る。いずれも非零である。
-$s=\sigma/(a-c),\ t=\eta/(o-v)$ とし、$E_{ij}$ を行列単位とすると
-交換子中の $A,B,C,D$ には順に
-$E_{11}+sE_{12}, E_{22}, E_{11}, E_{22}+tE_{21}$ を使える。
-各式の他の二項に現れる $j,l,g,f,m,k,i,h$ の係数を順に
-$A_1,\ldots,A_8$ とする。ここで行列の方向は順に
-\[
- E_{12}+tE_{11},\ E_{11}+sE_{21},\ E_{12},\ E_{11}+sE_{12},
- \quad E_{12},\ E_{22},\ E_{12}+tE_{11},\ E_{22}
-\]
-であり、各項の符号は元の四式通りである。よって
-\[
-\begin{aligned}
- (A_1,A_2,A_3,A_4)&=\left(-\frac{aI_*(o-v)}{o(a-c)},
- -\frac{aF(n-u)}n,\frac{G(d_*-b)}{n-u}, F(a-c)\right),\\
- (A_5,A_6,A_7,A_8)&=\left(-\frac{d_*G}n,-\frac{d_*H}{o(d_*-b)}, I_*,\frac H{o-v}\right).
-\end{aligned}
-\]
-特に $P=A_1 A_4 A_5 A_8,\ Q=A_2 A_3 A_6 A_7$ はいずれも $\kappa$ に等しい。
 以下の恒等式は \path{computations/verify_two_mark_overlap.py} で
 $A_1,\ldots,A_8$ を順に \texttt{a,b,c,d,e,f,g,h} として検査する。
 
@@ -343,6 +472,21 @@ $8,\ 3+8-3,\ 4+8-4$ である。
 四変数を零とした八空間は零繊維に含まれるので等号の主張も従う。
 \end{proof}
 
+\begin{corollary}[隣接射影の正確な階数]\label{cor:two-mark-xy-exact}
+$(X,Y)$ への $N$ の射影階数は、上表の順に $9,4,8$ である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:two-mark-overlap-fibres}の規格化で $X=Y=0$ と置く。
+第三式から $T$ の第二列、第二式から $T_{121},T_{221}$ と
+両 $Z$ の第二行、第四式から両 $Z$ の第二列が消える。
+残る第一式の条件は
+\[
+ A_1 tT_{111}=0,\qquad A_1 tT_{211}=sZ_{111},\qquad sZ_{211}=0 .
+\]
+従って射影核の次元は $s\ne0$ で1、$s=0$ で4である。
+これを上表の核次元から引く。
+\end{proof}
+
 \begin{corollary}[重なりの底と補完の次元]
 \label{cor:two-mark-overlap-total}
 (3)--(5) の全入力で四段目までの解は、
@@ -368,21 +512,6 @@ $V_1$ は $xz$ 因子の独立な二行列 $e_2\chi^t,e_1\omega^t$ に
 $ad_*+no=0$ が四段目の可解性の必要十分条件で、解は核の八空間全体である。
 これは固有値に対する一条件なので、この場合も $15+8=23$ 以下となる。
 ここでは二切断の補完方程式だけを扱っており、全次数のAS性を主張しない。
-\end{proof}
-
-\begin{theorem}[一般有限非対称成分の一意性]
-\label{thm:two-mark-walsh-only}
-四辺有限で両反対非同定な幾何学的一般点を持つAS成分は
-Walsh成分 $\mathcal W$ のみである。
-\end{theorem}
-\begin{proof}
-別の成分なら定理\ref{thm:two-mark-only-triangles}と定理\ref{thm:two-mark-line-triangle}で
-節冒頭の組を取る。補題\ref{lem:two-mark-overlap-neighbors}と
-補題\ref{lem:two-mark-overlap-opposite}により (3)--(5) が使える。
-系\ref{cor:two-mark-overlap-total}より四段目までの解は次元23以下だが、
-系\ref{cor:two-simple-dimension}で26以上が必要である。
-定理\ref{thm:full-fifteen-component}と定理\ref{thm:walsh-full-component}よりWalsh成分自身は四辺有限な一般点を持ち、
-反対階数16の点を持つので一般に両反対非同定である。
 \end{proof}
 
 \subsection{有限対称窓での二つのモナドの比較}

@@ -27314,12 +27314,12 @@
         "TWO-MARK-ONLY-TRIANGLES",
         "TWO-MARK-NEIGHBOR-LINES",
         "TWO-MARK-LOCALIZED-EDGE",
-        "TWO-MARK-POLAR-RANK",
-        "TWO-MARK-NINE"
+        "TWO-MARK-NINE",
+        "TWO-MARK-ADJACENT-CONSTANT"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Exclude the pure remaining block via a rational rank witness on the unique possible full-dimensional family."
+        "scope": "Use the unit pivots throughout the adjacent chart. Retain the rational sample as a check."
       },
       "verification": [
         "python3 computations/verify_two_mark_neighbor_triangle.py"
@@ -27372,12 +27372,13 @@
         "sections/finite_two_mark_single_edge.tex:thm:two-mark-only-triangles",
         "sections/finite_two_mark_triangle.tex:thm:two-mark-line-triangle",
         "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
-        "TWO-MARK-OVERLAP-TOTAL",
-        "TWO-SIMPLE-DIMENSION"
+        "TWO-SIMPLE-DIMENSION",
+        "TWO-MARK-SEVEN-EQUATIONS",
+        "TWO-MARK-ADJACENT-RECOVERY"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the entire completion locus on the two overlap charts. Dimension at most 23 contradicts the required 26."
+        "scope": "Seven adjacent constraints and regular recovery give 16+9 < 26. No quartic fibre bound used."
       }
     },
     {
@@ -36521,6 +36522,70 @@
       "dependency_review": {
         "date": "2026-12-14",
         "scope": "Use the terms of the unaugmented complex only, then submultiplicativity, divergence at the radius and Euler. No relative exactness or external input."
+      }
+    },
+    {
+      "id": "TWO-MARK-ADJACENT-RECOVERY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二印の規格化で四始点の長さ4が35なら、底と任意の隣接二組から他の二組を一意に正則復元できる。",
+      "proof": "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
+      "dependencies": [
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "sections/marked_completion_frobenius.tex:prop:marked-completion-quartic-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use a fixed affine normalization. Trace removal is injective on the homogeneous variation, which vanishes at the second mark."
+      }
+    },
+    {
+      "id": "TWO-MARK-SEVEN-EQUATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四位置の重なりの三段目で隣接XYに独立な七条件。有限なら積κは1。",
+      "proof": "sections/finite_two_mark_overlap.tex:lem:two-mark-seven-equations",
+      "dependencies": [
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "TWO-MARK-LINE-SUM",
+        "MARKED-POINT-COMMUTATORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "No division by either shear. The two exceptional factors force the same invariant line for the three matrices."
+      },
+      "verification": [
+        "computations/verify_two_mark_overlap.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-XY-EXACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "重なりの三段目でXY射影の階数は非対角9、対角で積1なら8、他は4。",
+      "proof": "sections/finite_two_mark_overlap.tex:cor:two-mark-xy-exact",
+      "dependencies": [
+        "TWO-MARK-OVERLAP-FIBRES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Subtract the adjacent kernel from the dimensions of the linear solution spaces, without imposing the last equations."
+      },
+      "verification": [
+        "computations/verify_two_mark_overlap.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-ADJACENT-CONSTANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接二位置の残余では三段目の階数24・射影階数6が全域で成立。",
+      "proof": "sections/finite_two_mark_overlap.tex:prop:two-mark-adjacent-constant",
+      "dependencies": [
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "verification": [
+        "python3 computations/verify_two_mark_neighbor_triangle.py"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The entries B12,B21,B22, the spectral gaps and four scales are units. B11 is unrestricted. The last eight rows vanish after symbolic substitution."
       }
     }
   ]

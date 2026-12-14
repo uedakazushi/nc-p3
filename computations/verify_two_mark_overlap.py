@@ -24,6 +24,42 @@ def verify():
         equations[2, triple] = ((C*T[z]-T[z]*C)[x,y] + (G*Z[y])[x,z] - (F*X[x])[y,z])
         equations[3, triple] = ((X[x]*B-B*X[x])[y,z] + (Y[y]*m)[x,z] - (T[z]*k)[x,y])
         equations[4, triple] = ((Y[y]*D-D*Y[y])[x,z] + (X[x]*i)[y,z] - (Z[z]*H)[y,x])
+    # Independent projection check. Set each selected row to zero by solving
+    # for its indicated coordinate, allowing only Laurent monomial pivots.
+    from sympy import cancel
+    reduced = {}
+    for num, component, var in [
+        (3, '112', 'Y111'), (3, '212', 'Y121'),
+        (4, '112', 'Y112'), (4, '122', 'Y212'),
+        (1, '211', 'Z121'), (1, '221', 'Z221'),
+        (3, '121', 'T112'), (3, '221', 'T122'), (2, '112', 'Z122'),
+        (2, '111', 'Y211'), (1, '121', 'X221'), (4, '221', 'Y221'),
+        (3, '122', 'T212'), (2, '122', 'Z222'),
+    ]:
+        key = symbols(var)
+        row = equations[num, component].xreplace(reduced).expand()
+        pivot = row.coeff(key)
+        assert key not in reduced and pivot.is_nonzero and not pivot.has(s, t)
+        value = cancel(-row.subs(key, 0)/pivot)
+        reduced = {k: x.subs(key, value) for k, x in reduced.items()}
+        reduced[key] = value
+    X111, X112, X121, X122, X212, Y222 = symbols("X111 X112 X121 X122 X212 Y222")
+    Y111, Y121, Y112, Y212, Y211, X221, Y221 = symbols("Y111 Y121 Y112 Y212 Y211 X221 Y221")
+    expected = [e*Y111+X112, e*Y121+X212, Y112+g*X111, Y212+g*X121,
+                b*c*Y211+d*(X111+s*X121),
+                a*(X221+t*X121)+f*b*(Y112+s*Y212),
+                c*(Y221-t*(g*X221-Y211+Y222))+h*d*(X112+s*X122)]
+    assert all(cancel(eq.xreplace(reduced)) == 0 for eq in expected)
+    P, Q = a*d*e*h, b*c*f*g
+    assert cancel(f*equations[2, '121'].xreplace(reduced)-(Q-1)*X121) == 0
+    last = equations[4, '222'].xreplace(reduced).subs({s: 0, t: 0})
+    assert cancel(a*b*c**2*f*last-(Q**2-P)*X111) == 0
+    kernel = {v: 0 for pair in (X, Y) for mat in pair for v in mat}
+    kernel.update({v: 0 for pair in (Z, T) for mat in pair for v in list(mat)[1:]})
+    assert [r.xreplace(kernel).expand() for r in equations.values() if r.xreplace(kernel).expand()] == [
+        a*t*T[0][0, 0], a*t*T[1][0, 0]-s*Z[0][0, 0], -s*Z[1][0, 0]]
+    print("PASS: seven projection equations, two exceptional factors, adjacent kernel")
+
     rows = [
         (2, "121 122", "Z221 Z222"),
         (3, "121 122 222", "X121 Y211 Y221"),
