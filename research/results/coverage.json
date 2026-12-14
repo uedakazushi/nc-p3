@@ -7766,12 +7766,9 @@
       "proof": "sections/terminal_image_reductions.tex:lem:torus-top-character-determinant",
       "dependencies": [],
       "status": "proved_under_stated_hypotheses",
-      "verification": [
-        "computations/verify_external_torus_reduction.py"
-      ],
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher proof review of equivariant character argument, pinned whole source cover and all automorphism branches, Laurent-unit certificates and source curve boundary identities. No independent or formal audit."
+        "date": "2026-12-14",
+        "scope": "Differentiate the equivariant Koszul identity. Polynomial growth forces divisibility of the numerator by the cube of 1-t. The external coefficient test belongs to REPEATED-EIGHTH-TORUS-REDUCTIONS and remains registered there."
       }
     },
     {
@@ -30593,11 +30590,11 @@
       "dependencies": [
         "sections/all_as_semistability.tex:thm:all-as-semistable",
         "sections/terminal_image_reductions.tex:lem:torus-top-character-determinant",
-        "sections/global_as_invariants.tex:prop:global-as-saturation"
+        "PROJECTIVE-FOUR-NORMALIZATION"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Torus support span and rank-three obstruction. Unipotent exclusion uses the stated closed-limit hypothesis fc-four(2)."
+        "scope": "The current unipotent proof uses a nonzero semistable limit and rank upper bounds only. The torus test uses the determinant character and the two-plane count."
       },
       "verification": [
         "python3 computations/verify_eighth_intrinsic.py"
@@ -35482,6 +35479,59 @@
         "date": "2026-12-14",
         "scope": "A pure five-space fixes the direction of the opposite argument and forces two independent Lie values. The other projection interchanges the tensor factors."
       }
+    },
+    {
+      "id": "QUARTER-ORDERED-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中山の四乗が恒等なら隣接二根のみは不可能。λ(1,1,i,−i)の通常表示は、スカラーλの表示で重み0,0,1,−1の最高を固定する順序付き分解を備えたものと可逆に対応。",
+      "proof": "sections/terminal_spectra.tex:prop:quarter-ordered-lines",
+      "dependencies": [
+        "ALL-AS-SEMISTABILITY",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use mixed-word exclusion and the nondegenerate middle pairing. Reconstruct the two lines from distinct eigenvalues. The source is a marked presentation."
+      }
+    },
+    {
+      "id": "TWENTY-ONE-SPECTRA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全ての周期1類が最小中山位数を実現する通常表示を21スペクトルのいずれかに持つ。四乗根19個と八乗根二重二組・四単純各1個。",
+      "proof": "sections/terminal_spectra.tex:thm:twenty-one-spectra",
+      "dependencies": [
+        "QUARTER-ORDERED-LINES",
+        "INTRINSIC-ORDER-EIGHT-BOUND",
+        "PROJECTIVE-FOUR-NORMALIZATION",
+        "TRIPLE-EIGHTH-NORMAL-LINE",
+        "ONE-DOUBLE-EIGHTH-DESCENT",
+        "EIGHTH-TWO-PLANE-FINITE",
+        "EIGHTH-SQUARE-RECOVERY",
+        "EIGHTH-RANK-TWO-UNIQUE",
+        "EIGHTH-INTRINSIC-EXISTENCE",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The three intrinsic two-plane charts have a fourth-order symmetry whose top character permits changing the double spectrum. No as4 coefficient or exhaustion hypothesis."
+      }
+    },
+    {
+      "id": "TERMINAL-POWER-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定表の38スペクトルを中山の冪twistで拡げると64多重集合、38軌道。各軌道で全通常AS表示は添字像と閉包およびファイバー内の通常同型集合を保って対応。反対操作を加えると23軌道。",
+      "proof": "sections/terminal_spectra.tex:prop:terminal-power-orbits",
+      "dependencies": [
+        "TWENTY-ONE-SPECTRA",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only spectrum rows and the opposite flags are compared with the pinned input. Inversion acts on spectra. The counts are not component counts."
+      },
+      "verification": [
+        "python3 computations/verify_terminal_spectra.py"
+      ]
     }
   ]
 }

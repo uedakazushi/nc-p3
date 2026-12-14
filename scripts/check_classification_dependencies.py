@@ -116,6 +116,9 @@ def main():
     assert 'LiuWangWuOre' in ctx['literature']
     primary = jobs(report)
     extended = review_plan(ROOTS, extended=True)
+    assert {'verify_terminal_spectra', 'verify_intrinsic_eighth_pencil',
+            'verify_nakayama_support_bound', 'verify_order_sixteen_support'} <= extended.keys()
+    assert not any(name.startswith('verify_external_') for name in extended)
     assert {'verify_walsh_symmetric_windows', 'verify_rank_fourteen_center'} <= primary.keys()
     assert {'verify_conductor_pencil', 'verify_finite_planar_window_orbits',
             'verify_rank_fifteen_all_ordinary'} <= extended.keys() - primary.keys()

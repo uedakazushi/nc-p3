@@ -1,4 +1,17 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v602
+# 依存・一次文献・証明位置 — 2026-12-14 / v603
+
+## 最小中山位数と固定スペクトル表
+
+全周期1類に最小中山位数を保つ21参照スペクトル。固定as4七型と38行を照合。中山の冪で拡げた64多重集合は38軌道、反対代数込み23軌道。
+固定 uedakazushi/as4 commit 57f6b7e615d4b97135d688f11752f98841d9eb6f の
+research/proofs/GLOBAL_CLASSIFICATION_ATLAS.tex（blob 77297186b69a9374ecba00dc3d3c93ae7355afd2、
+thm:global-classification-atlas、tab:global-terminal-index、右twist規約と中心的合成）および
+research/CLASSIFICATION_ATLAS.csv（blob e7936f57142f77f52b7d4fdd8619c95d42ecc6bb）の
+位数・指数四組・操作の全38行を再照合。先頭行を除き最初の三欄をカンマ区切り、
+末尾を含めLFで揃えたSHA256は a4ad19d0ae51a0468615abe63e43a5c42e9f8080ee8b4dc7f1fec708bd45c1ef。
+四乗根の二直線と21参照の存在証明は内部の最高切断、全AS半安定性と最小位数八の証明による。
+38行の展開は比較用であり、終端全係数・全AS証明の独立検証や源成分数の移植を含まない。
+
 
 ## 交換子の同時消滅と二つの射影
 

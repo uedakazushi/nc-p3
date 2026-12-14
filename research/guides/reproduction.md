@@ -8,6 +8,10 @@
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
 
+## 通常表示の参照スペクトル
+
+`python3 computations/verify_terminal_spectra.py` は[七型と最小位数](../../sections/terminal_spectra.tex)の多重集合を法16で列挙する。参照表の照合範囲とハッシュは [BASELINE](../BASELINE.md) に記載。自己同型による通常同型集合の対応と全次数AS性は本文で証明する。
+
 ## 三割線と許容組
 
 `python3 computations/verify_two_mark_unipotent.py` は[単冪積](../../sections/finite_two_mark_unit_trace.tex)の行列式、二つの一般階数、境界の14表示での小行列式を標数零で検算する。`python3 computations/verify_two_mark_unit_trace.py` は特殊点で有理数と標数101の計算を行う。
