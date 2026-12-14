@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2289・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺の24次式で同型判定](sections/edge_twenty_four.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器・35方向と長さ12](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2290・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺の24次式で同型判定](sections/edge_twenty_four.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器・35方向と長さ12](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -37,7 +37,7 @@ python3 scripts/research_context.py task as4-component-complement
 - **Walsh成分の接続。** 射影表示75次元・一般商15次元の成分は、一般に安定な周期4のAS窓を持ち、周期1のAS量子窓も含みます。[全AS点で四次中心系は自由、指数4](sections/walsh_all_centers.tex)で、点の四移動は恒等、[点曲線は6次以下](sections/walsh_point_curve.tex)です。
 - **純平方のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。[安定商と全通常表示](sections/sklyanin_four_boundary.tex)は楕円曲線と非零点で決まり、通常表示は16、8、14、13類です。証明・計算と点検状態は [中央PBW成分節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
 
-**全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。[量子商との交叉](sections/quantum_square_intersection.tex)も参照。
+**全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。[量子商の非正規点](sections/quantum_normal_slice.tex)は可換点のみ。
 
 共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[固定as4の38終端](sections/terminal_image_reductions.tex)の全像を被覆しました。全通常CY像は十一既知成分に入ります。一般周期1,2,4は12,4,1個です。[全多重交叉の非空条件](sections/component_nerve.tex)を得ました。[二十点の群](sections/elliptic_mark_groups.tex)も検証。周期1の[最小中山位数8の全類は一族と三類](sections/eighth_pencil_fibers.tex)です。一般周期1の十二成分で最小位数1,2,4は順に9,1,2個です。
 

@@ -34919,6 +34919,91 @@
       "verification": [
         "python3 computations/verify_quantum_square_intersection.py"
       ]
+    },
+    {
+      "id": "QUANTUM-NORMAL-RESTRICTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限正規化の局所同型を閉軌道の法空間の不変式の全次数制限で認証できる。",
+      "proof": "sections/quantum_normal_slice.tex:lem:quantum-normal-restriction",
+      "dependencies": [
+        "QUANTUM-CYCLIC-COMPACT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "強エタール横断と次数完備化"
+      }
+    },
+    {
+      "id": "QUANTUM-NORMAL-OPEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子射影商は可換点以外の量子開部分と無限遠の三組部分で正規、可換点では非正規。",
+      "proof": "sections/quantum_normal_slice.tex:thm:quantum-normal-open",
+      "dependencies": [
+        "QUANTUM-NORMAL-RESTRICTION",
+        "sections/quantum_indexed.tex:thm:quantum-monomial-indexed-automorphisms",
+        "sections/quantum_indexed.tex:thm:quantum-two-plane-graded-fibers",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "極大トーラス正規化群、単位面と随伴表現、二次不変式欠如"
+      },
+      "verification": [
+        "python3 computations/verify_quantum_normal_slice.py"
+      ]
+    },
+    {
+      "id": "QUANTUM-NORMAL-PAIR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子射影商は無限遠の二組部分で正規。",
+      "proof": "sections/quantum_normal_slice.tex:thm:quantum-normal-pair",
+      "dependencies": [
+        "QUANTUM-NORMAL-RESTRICTION",
+        "QUANTUM-NORMAL-OPEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Lieの交換条件、四重積と随伴対合"
+      },
+      "verification": [
+        "python3 computations/verify_quantum_normal_slice.py"
+      ]
+    },
+    {
+      "id": "QUANTUM-NORMAL-VERTEX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子射影商の階数4点は正規。量子商の非正規点は可換点のみ。",
+      "proof": "sections/quantum_normal_slice.tex:thm:quantum-normal-vertex",
+      "dependencies": [
+        "QUANTUM-NORMAL-RESTRICTION",
+        "QUANTUM-NORMAL-OPEN",
+        "QUANTUM-NORMAL-PAIR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "節点指標、九次元トーラスと文字置換による全不変式の持上げ"
+      },
+      "verification": [
+        "python3 computations/verify_quantum_normal_slice.py"
+      ]
+    },
+    {
+      "id": "QUANTUM-NORMAL-LENGTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子商の可換点での完備局所環は立方体回転群の三変数不変形式級数のうち二次項零の全体。欠損長1、導手は極大イデアル。",
+      "proof": "sections/quantum_normal_slice.tex:thm:quantum-normal-length",
+      "dependencies": [
+        "QUANTUM-NORMAL-OPEN",
+        "QUANTUM-NORMAL-RESTRICTION",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "45次元法接、三変数の不変環と五次数の独立な縮約"
+      },
+      "verification": [
+        "python3 computations/verify_quantum_vertex_contractions.py"
+      ]
     }
   ]
 }
