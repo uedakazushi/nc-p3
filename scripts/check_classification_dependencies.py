@@ -74,6 +74,9 @@ def main():
         ('thm:positive-rank-recognition', 'thm:septic-linear-syzygy'),
         ('lem:finite-pair-direct', 'cor:finite-generic-axis'),
         ('thm:two-mark-forced-line', 'cor:two-mark-seventeen-base'),
+        ('thm:two-mark-delta-one', 'thm:two-mark-four-axes'),
+        ('thm:two-mark-four-axes', 'prop:two-mark-ten-exact'),
+        ('thm:two-mark-only-triangles', 'lem:two-mark-unipotent-factors'),
         ('thm:two-mark-two-trisecants', 'cor:two-mark-seventeen-base'),
         ('thm:two-mark-opposite-trisecants', 'prop:two-mark-neighbor-defect'),
         ('lem:two-mark-noncollinear-edge', 'prop:two-mark-two-scalar-directions'),
@@ -88,7 +91,7 @@ def main():
         ('thm:two-mark-walsh-only', 'lem:two-mark-overlap-rank'),
         ('thm:twenty-point-distinct-companion', 'lem:normal-parameter-six-test'),
     ]:
-        assert reference in nodes[owner]['proof_refs']
+        assert reference in nodes[owner]['proof_refs'], (owner, reference)
     assert 'computations/verify_twenty_point_companion.py' in nodes['thm:twenty-point-distinct-companion']['scripts']
     assert 'thm:quotient-socle-recognition' in nodes['cor:finite-walsh-socle']['proof_refs']
     assert 'thm:equal-normal-moment' in nodes['cor:finite-walsh-twelve']['proof_refs']

@@ -27141,7 +27141,8 @@
       "statement": "With opposite trisecants at zero and two, distinct roots and no trisecant at three, the kernel of projection to T has dimension at most two unless C,D commute and both preserve the image of m.",
       "proof": "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel",
       "dependencies": [
-        "TWO-MARK-LINE-SUM"
+        "TWO-MARK-LINE-SUM",
+        "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection"
       ],
       "dependency_review": {
         "date": "2026-12-14",
@@ -27156,7 +27157,8 @@
       "dependencies": [
         "TWO-MARK-OPPOSITE-KERNEL",
         "TWO-MARK-REVERSE-KERNEL",
-        "TWO-MARK-NINE"
+        "TWO-MARK-NINE",
+        "TWO-MARK-OPPOSITE-TRISECANTS"
       ],
       "dependency_review": {
         "date": "2026-12-14",
@@ -27184,15 +27186,15 @@
       "proof": "sections/finite_two_mark_four_lines.tex:thm:two-mark-delta-one",
       "dependencies": [
         "TWO-MARK-FOUR-TRISECANTS",
-        "TWO-MARK-FULL-KERNEL",
-        "TWO-MARK-SCALING",
-        "TWO-MARK-PROJECTIVE-CONE",
+        "TWO-MARK-LINE-SUM",
+        "TWO-MARK-FOUR-AXES",
+        "TWO-SIMPLE-DIMENSION",
         "TWO-MARK-ALL-SPECTRA",
         "TWO-MARK-EXTERIOR-WEIGHTS"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "The four-trisecant base costs at most seventeen dimensions, sixteen for zero constant. Equality of cone and kernel contradicts a diagonal commutator entry."
+        "scope": "The four-line incidence including completion has dimension at most 24, whereas the normalized component needs 26. No condition on the constant term or projective cone is required."
       }
     },
     {
@@ -27255,7 +27257,8 @@
         "TWO-MARK-LINE-TRIANGLE",
         "TWO-MARK-DOUBLE-TRIANGLE",
         "TWO-MARK-POLAR-RANK",
-        "TWO-MARK-LOCALIZED-EDGE"
+        "TWO-MARK-LOCALIZED-EDGE",
+        "TWO-MARK-LINE-SUM"
       ],
       "dependency_review": {
         "date": "2026-12-14",
@@ -27271,11 +27274,12 @@
         "TWO-MARK-SINGLE-EDGE-TYPES",
         "TWO-MARK-TRIANGLE-PARITY",
         "TWO-MARK-NONCOLLINEAR-EDGE",
-        "TWO-MARK-NINE"
+        "TWO-MARK-NINE",
+        "TWO-MARK-UNIPOTENT-FACTORS"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the prescribed image and kernel for the first type and two rational witnesses for the second."
+        "scope": "Corrected the missing row parameters for beta nonzero. The bound eighteen and the rank-24 test on the irreducible family replace the old count seventeen. For beta zero the rank-28 and rank-26 witnesses still apply."
       },
       "verification": [
         "python3 computations/verify_two_mark_single_edge.py",
@@ -35279,6 +35283,61 @@
         "date": "2026-12-14",
         "scope": "In the eight-dimensional space use X proportional to B and Y zero. Extension would preserve the line of e and simultaneously map it to Be."
       }
+    },
+    {
+      "id": "TWO-MARK-TEN-EXACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四位置の三割線の二段目の入力で相異なる二根のとき、三段目はTの八変数と一行の二変数により線型に全解が決まる。",
+      "proof": "sections/finite_two_mark_four_lines.tex:prop:two-mark-ten-exact",
+      "dependencies": [
+        "TWO-MARK-FULL-KERNEL",
+        "TWO-MARK-LINE-SUM",
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "TWO-MARK-OPPOSITE-KERNEL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Solve both commutators in bases e,w and r,p, allowing repeated eigenvalues in the individual matrices. Check all 32 scalar equations in the ten coordinates."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_four_trisecants.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-FOUR-AXES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ入力で四段目の斉次二次写像の零繊維の四変数切断は四軸と原点の次数二の長さ一の核を持つ。任意の繊維は7次元以下で、底と補完は24次元以下。",
+      "proof": "sections/finite_two_mark_four_lines.tex:thm:two-mark-four-axes",
+      "dependencies": [
+        "TWO-MARK-TEN-EXACT",
+        "TWO-MARK-ADJACENT-BASE",
+        "TWO-MARK-LINE-SUM",
+        "TWO-SIMPLE-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The two planes are exchanged by swapping positions 1 and 3. Five quadrics restrict the fibre. Dimension follows from six linear cuts and the highest homogeneous ideal."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_four_trisecants.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-UNIPOTENT-FACTORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺型の非零係数枝で非自明単冪積二つを用いると、各分解に二自由度があり、二段目までの底は18次元以下。18次元の一般入力で三段目の核は8次元以下。",
+      "proof": "sections/finite_two_mark_single_edge.tex:lem:two-mark-unipotent-factors",
+      "dependencies": [
+        "TWO-MARK-FIXED-COMMUTATOR",
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fix both outer-product scales locally. Each free row varies on an affine line. The common-commutator fibre is irreducible of dimension five for distinct unipotents."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_single_edge.py"
+      ]
     }
   ]
 }

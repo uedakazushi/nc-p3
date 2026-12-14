@@ -39,7 +39,7 @@ $m=-C^{-1}gB,\ k^t=-BhD^{-t}$ から
 \tag{1}
 \]
 である。従って $gi=h^tf^t=0$ を得る。
-位置1と3に三割線があれば前々節 (1) の和の表示を位置変更して、
+位置1と3に三割線があれば補題\ref{lem:two-mark-line-sum}の証明の和の表示を位置変更して、
 $C=d_*I+\xi r L^t,\ D=f_*I+\zeta p_*J^t$ と書ける。
 係数はともに非零であり
 $R-DC=-\xi\zeta p_*J^t r L^t$ なので $J^t r=0$ となる。
@@ -50,19 +50,70 @@ $R-DC=-\xi\zeta p_*J^t r L^t$ なので $J^t r=0$ となる。
 系\ref{cor:two-mark-polar-rank}から底の下界が従う。
 \end{proof}
 
+\begin{lemma}[単冪積の二つの分解]
+\label{lem:two-mark-unipotent-factors}
+$A=cI+H$、$H=e\psi^t$ は非零冪零、$B$ は可逆で $A$ と可換、
+$S=AB$ とする。四辺の階数は1で $R-CD,R-DC$ は非零、
+$\operatorname{im} i=ke,\ \ker f=\ker\psi^t$ とする。
+二段目までのこの入力は次元18以下で、
+次元18に達する族では一般に $d\le8$ である。
+\end{lemma}
+\begin{proof}
+$A$ は三自由度、$B$ はその中心化環で二自由度である。
+$E=R(CD)^{-1},\ W=R(DC)^{-1}$ は共通の行列式比1を持ち、
+$I$ との差が階数1なので非自明単冪である。
+$K=E^{-1}W$ とすれば $CD=KDC$ である。
+$K=I$ なら $E=W$ と可換対の合計は $2+6=8$ 以下、
+$K\ne I$ なら補題\ref{lem:two-mark-fixed-commutator}より $2+2+5=9$ である。
+後者は既約な族である。実際、非自明単冪の軌道二つの積の開部分の上で、
+$C$ は跡超平面束の開部分、$D$ は階数2の絡み合いの束の開部分を動く。
+$R=ECD$ はこれで決まる。
+
+\paragraph{各積に二自由度}
+$e,\psi$ の倍率を局所的に固定し、
+$R-CD=x y^t,\ R-DC=w z^t$ と局所的に分解する。
+全ての分解 $gi=xy^t,\ h^tf^t=wz^t$ は
+\[
+\begin{array}{lll}
+ g=\lambda x u^t,& i=\lambda^{-1}e y^t,& u^te=1,\\
+ h^t=\mu w v^t,& f^t=\mu^{-1}\psi z^t,& v^t\psi=1
+\end{array}
+\]
+となる。各行で非零倍率のほかに一次式を満たす行の一自由度が残る。
+残りは隣接式から決まる。逆に $jm=0$ と $k^tl^t=0$ は
+$y^t(CD)^{-1}x=z^t(DC)^{-1}w=0$ から従う。
+これは $E-I,W-I$ の跡の消滅である。
+合計は $5+9+4=18$ 以下で、等号に達し得る入力は上記の一つの既約族で覆える。
+
+\paragraph{一般階数}
+次の有理点を取る。
+\[
+\begin{gathered}
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ B=\begin{pmatrix}2&3\\0&2\end{pmatrix},\quad
+ C=\operatorname{diag}(1,2),\quad D=\begin{pmatrix}1&1\\1&2\end{pmatrix},
+ \qquad R=\begin{pmatrix}3/2&2\\2&4\end{pmatrix},\\
+ e=(1,0)^t,\quad\psi=(0,1)^t,\quad x=(1/2,0)^t,\quad y^t=(1,2),\\
+ w=(1/2,1)^t,\quad z^t=(1,0),\quad
+ u^t=(1,1),\quad v^t=(3,1),\quad\lambda=\mu=1 .
+\end{gathered}
+\]
+$CD\ne DC$ なので $K\ne I$ である。
+\path{computations/verify_two_mark_single_edge.py} で二段目の全式、
+階数1条件と三段目の階数24を有理数体上で検査する。
+従って一般にも $d\le8$ である。検査点に三割線の不在やAS性は課さない。
+\end{proof}
+
 \begin{theorem}[全ての三割線が三角形を与える]
 \label{thm:two-mark-only-triangles}
 未知の一般有限非対称AS成分の幾何学的一般点で、許容組を含む三割線の三組は
 全て許容である。特に全頂点で少なくとも一辺は異なる二位置の三割線に属する。
 \end{theorem}
 \begin{proof}
-一辺型を仮定して前補題を適用する。
-$\beta\ne0$ なら $A$ は非零冪零差を持つので三自由度、
-$B$ はその中心化環で二自由度、$S=AB$ が決まる。
-$C,D$ に八自由度、$R(CD)^{-1}$ は非自明単冪なので二自由度である。
-$gi=R-CD$ の非零階数1分解では $i$ の像は $ke$ に指定されるので
-一倍率しか残らない。同様に $h^tf^t=R-DC$ では $f$ の核が指定され一倍率である。
-残りは隣接式で決まり、合計17以下で矛盾する。
+一辺型を仮定して補題\ref{lem:two-mark-single-edge-types}を適用する。
+$\beta\ne0$ なら同補題の下界18により、
+補題\ref{lem:two-mark-unipotent-factors}の等号が必要である。
+ところがその一般点で $d\le8$ となり定理\ref{thm:two-mark-nine}に反する。
 
 以後 $\beta=0$ とする。位置1と3の交換で位置3に三割線がないとする。
 $A,B$ は合わせて七自由度、可換対 $C,D$ は六自由度以下である。
