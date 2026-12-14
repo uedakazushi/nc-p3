@@ -27091,6 +27091,81 @@
       "verification": [
         "python3 computations/verify_two_mark_one_line.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-LINE-SUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Opposite trisecants for distinct roots force S=cB+bA−bcI, with independent columns and independent rows in the two rank-one differences.",
+      "proof": "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
+      "dependencies": [
+        "TWO-MARK-OPPOSITE-TRISECANTS",
+        "TWO-MARK-TRISECANT",
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare the two expressions for S using distinct third marks."
+      }
+    },
+    {
+      "id": "TWO-MARK-OPPOSITE-KERNEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With opposite trisecants at zero and two, distinct roots and no trisecant at three, the kernel of projection to T has dimension at most two unless C,D commute and both preserve the image of m.",
+      "proof": "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel",
+      "dependencies": [
+        "TWO-MARK-LINE-SUM"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the two trace pairings on each commutator."
+      }
+    },
+    {
+      "id": "TWO-MARK-FOUR-TRISECANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For an extra generically finite asymmetric AS component every admissible pair with distinct roots at the geometric generic point would have trisecants at all four positions.",
+      "proof": "sections/finite_two_mark_four_lines.tex:thm:two-mark-four-trisecants",
+      "dependencies": [
+        "TWO-MARK-OPPOSITE-KERNEL",
+        "TWO-MARK-REVERSE-KERNEL",
+        "TWO-MARK-NINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the four-dimensional test subspace of T when a third trisecant occurs."
+      }
+    },
+    {
+      "id": "TWO-MARK-FULL-KERNEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four trisecants with distinct roots the kernel of projection to T injects into a two-dimensional row space.",
+      "proof": "sections/finite_two_mark_four_lines.tex:lem:two-mark-full-kernel",
+      "dependencies": [
+        "TWO-MARK-LINE-SUM",
+        "TWO-MARK-OPPOSITE-KERNEL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use only identities (3)–(6) of the projection calculation."
+      }
+    },
+    {
+      "id": "TWO-MARK-DELTA-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On any extra generically finite asymmetric AS component every admissible pair at the geometric generic point has δ=1 and every mark has exactly nine admissible partners.",
+      "proof": "sections/finite_two_mark_four_lines.tex:thm:two-mark-delta-one",
+      "dependencies": [
+        "TWO-MARK-FOUR-TRISECANTS",
+        "TWO-MARK-FULL-KERNEL",
+        "TWO-MARK-SCALING",
+        "TWO-MARK-PROJECTIVE-CONE",
+        "TWO-MARK-ALL-SPECTRA",
+        "TWO-MARK-EXTERIOR-WEIGHTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The four-trisecant base costs at most seventeen dimensions, sixteen for zero constant. Equality of cone and kernel contradicts a diagonal commutator entry."
+      }
     }
   ]
 }
