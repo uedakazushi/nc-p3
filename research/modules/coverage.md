@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2210。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2211。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-整七次族の閉包はC65。種数2五次成分はその特殊化。有理正規三次の二次超曲面はWalsh、二重二次曲線の二族と接次元3は既知成分の和に入る。
+固定as4の下で全AS成分はちょうど17個。全て最小周期1の閉点を持つ。一般に四辺有限はWalsh・反転のみ、他の15成分は全体で非有限。
+
+seventeen_global_cover.tex。低次数の四条件と高次数の残余を点ごとに合成。全点のAS認識は別義務。
 
 septic_component_closure.tex。再現 python3 computations/verify_septic_component.py と python3 computations/verify_quintic_septic_connection.py 。
 
@@ -494,7 +496,7 @@ sections/finite_veronese_relative_points.tex で小拡大ごとの障害を計�
 
 有限AS成分の一般点では二印の反対縮約は全て非零。sections/finite_ternary_pair_dimension.tex で交互の三空間の二列を貼り、異なる二印は射影次元73以下、同じ印ならASで69以下。成分被覆には中支持4の開部分で十分。全点分類には特殊化の個別判定が要る。
 
-有限な片側対称AS窓の全被覆は sections/finite_symmetric_two_marks.tex。二つの三次式の特異・非退化の双方で貼合せを行い、異なる印では両対称を得る。平方核は接次元3、核なしは既存の楕円八次によるWalsh所属。未知成分の一般点は cor:extra-finite-hilbert-locus から追う。
+有限な片側対称AS窓の全被覆は sections/finite_symmetric_two_marks.tex。二つの三次式の特異・非退化の双方で貼合せを行い、異なる印では両対称を得る。平方核は接次元3、核なしは既存の楕円八次によるWalsh所属。四辺有限の成分はWalshと反転で尽きる。
 
 長さ20の全有限辺では sections/finite_hilbert_double_locus.tex。三文字像の余次元bに対し二辺の交叉にb行4列の式を加える。両反対非同定なら隣接二中心でb=0を選べる。これは未知成分の既約性や既知成分への包含を伴わない。
 

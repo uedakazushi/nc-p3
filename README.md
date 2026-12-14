@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2210・構成第6版。正本は GitHub `main`。**完全分類は未完成です。全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2211・構成第6版。正本は GitHub `main`。**完全分類は未完成です。固定as4の下で[全17成分を決定](sections/seventeen_global_cover.tex)し、全点のAS判定を進めています。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -28,18 +28,18 @@ python3 scripts/research_context.py task as4-component-complement
 
 完全分類を目標とし、途中公表は行いません。既存の成果と証明を保持します。
 
-主経路は \(A\mapsto\check A\) の像と交わる全成分を調べ、全対象側成分の被覆へ進むことです。像の閉包、像を含む成分、成分内の全AS点を区別します。被覆への寄与で課題を選びます。既存の知識と出典は [研究ノート](research/notes/graded_image_fibers.tex)、as4の限定した外部入力は [BASELINE](research/BASELINE.md) にまとめています。
+全17成分の全点を調べます。像の閉包、像を含む成分、成分内の全AS点を区別します。被覆への寄与で課題を選びます。既存の知識と出典は [研究ノート](research/notes/graded_image_fibers.tex)、as4の限定した外部入力は [BASELINE](research/BASELINE.md) にまとめています。
 
 ## 現在の大域結果と残る問題
 
 - **被覆の有限証明書。** 有限Frobenius atlasで、全次数AS軌跡を \(\mathcal K=\bigcap_N U_N\) とすると、構成可能な領域 \(D\) について \(\mathcal K\subset D\) と、ある有限段階での \(U_N\subset D\) は同値です。AS軌跡の構成可能性は仮定しません。AS成分と周囲成分の一般点との対応、周期1点による成分被覆の有限証明書も [大域被覆節](sections/global_component_coverage.tex) にまとめます。この還元だけで全成分を列挙したわけではありません。
-- **[全AS成分が最小周期1のAS閉点を含みます](sections/finite_two_mark_overlap.tex)。** 四辺有限のAS点を通る成分はWalshと反転だけです。追加成分は[非有限域の周期1点で検出](sections/nonfinite_component_detector.tex)できます。固定as4の下で[不変直線](sections/quantum_all_incident.tex)を処理し、[七次閉包](sections/septic_component_closure.tex)を65次元成分と同定しました。
+- **[全AS成分が最小周期1のAS閉点を含みます](sections/finite_two_mark_overlap.tex)。** 四辺有限のAS点を通る成分はWalshと反転だけです。他の15成分は全体で非有限です。固定as4の下で[不変直線](sections/quantum_all_incident.tex)を処理し、[七次閉包](sections/septic_component_closure.tex)を65次元成分と同定しました。
 - **Walsh成分の接続。** 射影表示75次元・一般商15次元の成分は、一般に安定な周期4のAS窓を持ち、周期1のAS量子窓も含みます。安定点から周期1へは成分内で母数を変える必要があります。
 - **純平方のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。一般gradedファイバーは16類で、CYの4類と Nakayama 自己同型 \(\mu=-I\) の12類に分かれます。位数192の群の一移動根の軌道分解は \(4+12\) です。証明・計算と点検状態は [中央PBW成分節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
 
-**全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。全graded根の特殊層と、全成分の被覆は別の未解決問題です。
+**全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。全graded根の特殊層は別の課題です。
 
-共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[終端像の還元](sections/terminal_image_reductions.tex)ではCP=Walshを幾何学的整な完成曲線と正則なテンソル極限で証明し、固定as4の38終端の全indexed像を十七既知成分で被覆しました。全通常CY像は十一既知成分に入ります。全indexed成分の被覆、各成分全AS点の同型・最小周期・交叉は未完です。全source像の被覆と全target成分の決定を区別し、次手は課題カードを正本とします。
+共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[終端像の還元](sections/terminal_image_reductions.tex)ではCP=Walshを幾何学的整な完成曲線と正則なテンソル極限で証明し、固定as4の38終端の全indexed像を十七既知成分で被覆しました。全通常CY像は十一既知成分に入ります。各成分全AS点の同型・最小周期・交叉は未完です。全source像の被覆と全target成分の決定を区別し、次手は課題カードを正本とします。
 
 [課題別入口](research/modules/coverage.md)に有限域の被覆と残件をまとめています。FSC系・FDC全許容域の滑らかさと、有限点への四次評価核・巡回型を認証済みです。
 
