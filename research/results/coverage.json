@@ -30885,6 +30885,69 @@
       "verification": [
         "python3 computations/verify_finite_rank_recognition.py"
       ]
+    },
+    {
+      "id": "MARK-DUAL-PRESENTATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a subcanonical curve mark with the stated Hilbert series and section products the right presentation is dual to the shifted left presentation.",
+      "proof": "sections/curve_mark_duality.tex:lem:mark-dual-presentation",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two-ended truncated complex, pointwise split exactness, duality of sections and minimal complexes."
+      }
+    },
+    {
+      "id": "MARK-AUTOMATIC-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A curve mark as above with rank three evaluations forces all-degree Koszul AS regularity without any finiteness of its shift orbit.",
+      "proof": "sections/curve_mark_duality.tex:thm:mark-automatic-as",
+      "dependencies": [
+        "MARK-DUAL-PRESENTATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Every possible choice of the first generator, including equal degrees, gives recursive upper bounds. Lower bounds and both Ext vanishings."
+      }
+    },
+    {
+      "id": "FOUR-AUTOMATIC-CURVE-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On one-dimensional point graphs line, conic, plane cubic and complete intersection quartic marks force AS. Pure relations never occur on these graphs.",
+      "proof": "sections/curve_mark_duality.tex:cor:four-automatic-curve-marks",
+      "dependencies": [
+        "MARK-AUTOMATIC-AS",
+        "sections/genus_one_point_marks.tex:lem:genus-one-quartic-mark",
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/conic_component_as_test.tex:thm:conic-component-as-test",
+        "sections/curve_graph_pure_exclusion.tex:thm:curve-graph-pure-exclusion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Multidegrees, product surjections, residual pure-relation contradiction."
+      }
+    },
+    {
+      "id": "AUTOMATIC-SURFACE-AND-LOW",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every positive-dimensional point graph of dimension at least two, pure curve degree at most four or tangent dimension three at a curve point is AS.",
+      "proof": "sections/curve_mark_duality.tex:cor:automatic-surface-and-low",
+      "dependencies": [
+        "FOUR-AUTOMATIC-CURVE-MARKS",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/curve_graded_limits.tex:thm:curve-strictly-semistable",
+        "sections/ternary_point_subalgebras.tex:thm:ternary-point-subalgebras",
+        "sections/split_binary_pencil_charts.tex:cor:all-one-dimensional-point-graphs",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Transport of a line, ternary supports without a semistability hypothesis, the cubic atlas and exclusion of rational quartics."
+      }
     }
   ]
 }

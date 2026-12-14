@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2244。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2245。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-四辺有限性、全次数ASと全所属を経路長14以下の階数検査に縮約。反転では二次錐、Walshでは七十方向と中心剰余の矢作用を使用。有理数判定器を実装。
+曲線上の両端Koszul複体とSerre双対で二生成元の表示から全次数ASを証明。点グラフで四種の印・曲面以上・純次数4以下・接次元3は自動正則。一次元なら純関係なし。
+
+MARK-DUAL-PRESENTATION、MARK-AUTOMATIC-AS、FOUR-AUTOMATIC-CURVE-MARKS、AUTOMATIC-SURFACE-AND-LOW は curve_mark_duality.tex。全体判定への適用は global_as_orbits.tex。
 
 FINITE-EDGE-121、FINITE-CONE-BINARY、FINITE-WALSH-SEVENTY、FINITE-RANK-RECOGNITION、FINITE-WALSH-ARROW-LIFT は finite_rank_recognition.tex。QQ入力は python3 computations/finite_rank_recognition.py INPUT.json。
 
