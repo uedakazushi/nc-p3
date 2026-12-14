@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2241。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2242。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-二重八乗根の平方型で両射影階数3の有限群表示を決定。曲線母数は平方側の二係数の比。通常分類の尽性を使うのは偶射影階数2の部分だけ。
+最小中山位数8の全類・四根移送・全曲線のAS性を固定as4なしで決定。階数2は54チャートから一意。両対称三表示を直接構成し二つの極限を接続。
+
+EIGHTH-UNIPOTENT-DIRECT は eighth_intrinsic.tex。EIGHTH-PENCIL-THREE-TYPES、EIGHTH-RANK-TWO-UNIQUE、EIGHTH-INTRINSIC-EXISTENCE、EIGHTH-INTRINSIC-LIMITS は eighth_rank_two.tex。EIGHTH-SHARP-INTRINSIC は eighth_pencil_fibers.tex。
 
 EIGHTH-SQUARE-RECOVERY、EIGHTH-SQUARE-CURVE は eighth_square.tex。
 

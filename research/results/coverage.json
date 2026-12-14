@@ -30654,6 +30654,101 @@
       "verification": [
         "python3 computations/verify_external_eighth_pencil.py --finite FINITE.json --infinity INFINITY.json"
       ]
+    },
+    {
+      "id": "EIGHTH-PENCIL-THREE-TYPES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A rank-two even projection forces a diagonal, exchanged or tangent pencil with one of three cubic forms.",
+      "proof": "sections/eighth_rank_two.tex:lem:eighth-pencil-three-types",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Whole line on the quadric, secant, tangent at nonsquare or square."
+      }
+    },
+    {
+      "id": "EIGHTH-RANK-TWO-UNIQUE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite projective group and a rank-two projection force at most one ordinary class per distinguished eigenvalue, with opposite rank three.",
+      "proof": "sections/eighth_rank_two.tex:thm:eighth-rank-two-unique",
+      "dependencies": [
+        "EIGHTH-PENCIL-THREE-TYPES",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "54 normalized charts, growth restrictions via evaluation, residual tori and exchange of the final two signs."
+      },
+      "verification": [
+        "python3 computations/verify_eighth_rank_two.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-INTRINSIC-EXISTENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The reconstructed three charts are bisymmetric up to bases and AS in every degree on the full twice-punctured line.",
+      "proof": "sections/eighth_rank_two.tex:thm:eighth-intrinsic-existence",
+      "dependencies": [
+        "EIGHTH-RANK-TWO-UNIQUE",
+        "EIGHTH-SQUARE-RECOVERY",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test",
+        "sections/exceptional_exchange_sheets.tex:lem:bisymmetric-reducible-quick-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Pure relations and evaluation, Gram rank and symmetry, smooth and integral nodal pencils, reducible kernels. No fixed as4 input."
+      },
+      "verification": [
+        "python3 computations/verify_intrinsic_eighth_pencil.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-INTRINSIC-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both exceptional presentations are ordinary orbit limits of the open chart with moving parameter.",
+      "proof": "sections/eighth_rank_two.tex:lem:eighth-intrinsic-limits",
+      "dependencies": [
+        "EIGHTH-INTRINSIC-EXISTENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Relative scalings at zero and infinity in the intrinsic parameter h."
+      }
+    },
+    {
+      "id": "EIGHTH-SHARP-INTRINSIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The full minimum-eight locus, dimension 61, consists of a twice-punctured line and three further indexed classes without fixed graded classification or regularity tables.",
+      "proof": "sections/eighth_pencil_fibers.tex:cor:sharp-eighth-all",
+      "dependencies": [
+        "EIGHTH-INTRINSIC-EXISTENCE",
+        "EIGHTH-INTRINSIC-LIMITS",
+        "EIGHTH-ALL-PRESENTATIONS-RESTRICTED",
+        "SIMPLE-EIGHTH-INTRINSIC",
+        "sections/eighth_pencil_fibers.tex:thm:eighth-pencil-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Intrinsic pencils, all four singular stabilizers, ordinary roots and dimension. Finiteness no longer needs saturation by the direct rank-drop argument."
+      },
+      "verification": [
+        "python3 computations/verify_intrinsic_eighth_pencil.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-UNIPOTENT-DIRECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Unipotent exclusion in the two-plane eighth spectrum needs no regularity or rank preservation at the limit.",
+      "proof": "sections/eighth_intrinsic.tex:prop:eighth-two-plane-finite",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "A nonzero SL2-invariant projection of even image dimension at most three has either alternating or symmetric adjacent pairs. Both possibilities vanish."
+      }
     }
   ]
 }

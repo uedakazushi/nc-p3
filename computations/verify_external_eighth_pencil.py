@@ -23,7 +23,7 @@ words = list(product(range(4), repeat=4))
 pairs = list(combinations_with_replacement(range(4), 2))
 
 
-def monomial_bound(b, value):
+def monomial_bound(b, value, powers=(3, 1)):
     if value == -1:
         # New coordinates are the linear factors of the two quadrics.
         for slot in range(4):
@@ -33,7 +33,7 @@ def monomial_bound(b, value):
                 j = i - i % 2
                 def term(k):
                     return b[q[:slot]+(k,)+q[slot+1:]]
-                out[q] = term(j) + (-1)**i*K.unit**(3 if j == 0 else 1)*term(j+1)
+                out[q] = term(j) + (-1)**i*K.unit**powers[j // 2]*term(j+1)
             b = out
     supp = [q for q in words if b[q]]
     M = sp.Matrix([[q[r::2].count(i) for r in range(2) for i in range(1, 4)]
