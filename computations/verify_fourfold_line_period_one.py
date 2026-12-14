@@ -3,7 +3,7 @@
 All computations are polynomial identities over QQ in seven parameters plus
 an independent parity parameter e. The e -> -e relation-space comparison
 proves the one-shift for both parities, including every parameter degeneration.
-AS recognition and the external normal-form theorem are separate inputs.
+Also check the commutative layer of the direct rigidity lemma symbolically.
 """
 import json
 import sympy as sp
@@ -26,7 +26,20 @@ def relations(bw, dw, bz, dz, a, b, c, e):
              (1, 1): -b, (0, 1): -kappa-e*c}))
 
 
+def commutative_bracket():
+    # D_w = P*x^2 + Q*y^2 and D_z = R*x^2 + S*y^2, in column notation.
+    x, y = sp.symbols('x y')
+    p, q, r, s = [sp.Matrix(sp.symbols(name+'1:3')) for name in 'PQRS']
+    w, z = p*x**2 + q*y**2, r*x**2 + s*y**2
+    a, b = [sp.Poly(v, x, y) for v in z.jacobian([x, y])*w - w.jacobian([x, y])*z]
+    assert not a.coeff_monomial(x**3) and not b.coeff_monomial(y**3)
+    m = 2*(p[1]*s[0]-r[1]*q[0])
+    assert sp.expand(a.coeff_monomial(x**2*y)-m) == 0
+    assert sp.expand(b.coeff_monomial(x*y**2)+m) == 0
+
+
 def main():
+    commutative_bracket()
     bw, dw, bz, dz, a, b, c, e = sp.symbols('bw dw bz dz a b c e')
     r = relations(bw, dw, bz, dz, a, b, c, e)
     target = relations(bw, dw, bz, dz, a, b, c, -e)
@@ -54,7 +67,7 @@ def main():
                       'polynomial_identities_all_parameters': True,
                       'status': 'PASS', 'one_shift_relation_transition_det': str(determinant),
                       'inner_derivation_removal': 'PASS',
-                      'as_regularity_or_external_normal_form_reverified': False}))
+                      'commutative_bracket': 'PASS', 'all_degree_proof': 'manuscript'}))
 
 
 if __name__ == '__main__':

@@ -8,6 +8,10 @@
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
 
+## 指定四重直線商
+
+`python3 computations/verify_fourfold_line_cubic_recognition.py` は幅3の対照例、`python3 computations/verify_fourfold_line_period_one.py` は可換層の交換子と対称層の一移動を全係数の多項式として検算する。
+
 ## 環境とコマンドの取得
 
 リポジトリのルートで実行する。依存の正本は [requirements-symbolic.txt](../../requirements-symbolic.txt)。Python 3、SymPy、python-flint、NumPy、厳密多面錐用のpplpyを使用する計算がある。LuaLaTeX組版にはlatexmk、LuaTeX-ja、日本語フォントも必要である。環境と権限の確認は [Cloud環境](../../docs/cloud_codex_ja.md) に従う。
