@@ -61,6 +61,16 @@ def main():
         paths = [DEFAULT_ROOT / name, DEFAULT_ROOT / 'computations' / name]
         assert sum(p.is_file() for p in paths) == 1, name
         assert 'verify_external_' not in name, name
+    # Named proofs must follow the statement even after intervening lemmas.
+    for owner, reference in [
+        ('thm:finite-generic-reduced', 'lem:long-site-uniform-corner'),
+        ('thm:marked-opposite-eight', 'lem:ternary-net-commutator'),
+        ('thm:polynomial-null-poisson', 'lem:intrinsic-poisson-cone'),
+        ('thm:twenty-point-distinct-companion', 'lem:normal-parameter-six-test'),
+    ]:
+        assert reference in nodes[owner]['proof_refs']
+    assert 'computations/verify_twenty_point_companion.py' in nodes['thm:twenty-point-distinct-companion']['scripts']
+    assert 'thm:quotient-socle-recognition' in nodes['cor:finite-walsh-socle']['proof_refs']
     ctx = report['context']
     assert 'thm:rank-fifteen-all-ordinary' in ctx['statement_refs']
     assert 'thm:nonfinite-double-saturation' not in ctx['statement_refs']

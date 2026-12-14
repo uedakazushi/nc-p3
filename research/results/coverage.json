@@ -31936,6 +31936,54 @@
       "verification": [
         "python3 computations/verify_walsh_symmetric_windows.py"
       ]
+    },
+    {
+      "id": "QUOTIENT-SOCLE-RECOGNITION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For four successively central homogeneous parameters of nondecreasing degrees at least two, the finite quotient profile and absence of right socle below the top characterize standard Koszul AS regularity. The left test is equivalent.",
+      "proof": "sections/quotient_socle_recognition.tex:thm:quotient-socle-recognition",
+      "dependencies": [
+        "sections/successively_central_cutoff.tex:thm:successively-central-cutoff",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Necessity uses change of rings. For sufficiency compare H3 of the right complex over the final quotient with H1 of the left complex. At the first failure H3 persists, while Euler controls H2 and H4."
+      }
+    },
+    {
+      "id": "NORMAL-QUOTIENT-SOCLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The quotient socle test is sufficient for successively normal vertex-diagonal parameters of the indicated degrees, including the two-period fold.",
+      "proof": "sections/quotient_socle_recognition.tex:cor:normal-quotient-socle",
+      "dependencies": [
+        "QUOTIENT-SOCLE-RECOGNITION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use equality of the two principal ideals for spanning and the first Tor bound. Check the left socle in the two-period square quotient."
+      },
+      "verification": [
+        "python3 computations/verify_twenty_point_companion.py"
+      ]
+    },
+    {
+      "id": "FINITE-WALSH-SOCLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The finite non-bisymmetric branch needs uncut paths through length five only. After a finite central quotient of the prescribed profile, test injectivity of stacked arrow maps with at most 44 columns and 176 rows.",
+      "proof": "sections/quotient_socle_recognition.tex:cor:finite-walsh-socle",
+      "dependencies": [
+        "QUOTIENT-SOCLE-RECOGNITION",
+        "FINITE-WALSH-THIRTY-FIVE",
+        "sections/finite_rank_recognition.tex:prop:finite-walsh-arrow-lift"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Reuse the right arrow tables of the quotient. The first matching finite quotient suffices. Compare the independent lift calculation and a negative control."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
     }
   ]
 }

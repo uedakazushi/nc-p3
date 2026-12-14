@@ -1,7 +1,7 @@
 """Regression tests for the finite-edge recognition algorithm."""
 from itertools import combinations, combinations_with_replacement, permutations
 
-from finite_rank_recognition import I, directions, monomials, product, recognize, sp
+from finite_rank_recognition import I, Paths, ONE, directions, monomials, product, recognize, sp
 from verify_klein_two_doublets import gram, other_completion, cross_blocks
 
 
@@ -66,6 +66,15 @@ def nodal(c):
     return r*g*r.T
 
 def main():
+    # Synthetic right multiplication with a kernel in degree one.
+    dummy = Paths(None)
+    for p in I:
+        dummy.bases[p] += [[(i,) for i in I], [(0, 0)]]
+        dummy.steps[p] += [{j: {j: ONE} for j in I},
+                           {4*i+j: ({0: ONE} if i == j else {}) for i, j in product(I, repeat=2)}]
+    assert dummy.top_socle(2)
+    dummy.steps[3][2][15] = {}
+    assert not dummy.top_socle(2)
     points = list(directions())
     assert len(set(points)) == 35 and all(p[3] == 0 for p in points)
     assert sp.Matrix([[sp.prod(x**j for x, j in zip(p[:3], b)) for b in
@@ -91,7 +100,7 @@ def main():
         ("nodal general difference", nodal(3), ["B"]),
         ("Walsh", walsh_sample(), ["W"]),
     ]:
-        actual = recognize(w)
+        actual = recognize(w, compare_lifts=True)
         print(name, actual, flush=True)
         assert actual == expected
 

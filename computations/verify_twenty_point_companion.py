@@ -131,7 +131,11 @@ if __name__ == '__main__':
     assert all(d == [comb(n+3,3)]*2 for n,d in dims.items())
     verify_parameters(mul)
     squares = sp.eye(16)[[0,5,10,15],:]
-    _, quotient_dims = path_maps([r.col_join(squares) for r in relations],5)
+    quotient_mul, quotient_dims = path_maps([r.col_join(squares) for r in relations],5)
     assert all(d == [comb(4,n)]*2 for n,d in quotient_dims.items())
+    # The four prepending maps have no common kernel below top.
+    for p, n in product(range(2), range(1, 5)):
+        assert sp.Matrix.vstack(*quotient_mul[p, n]).rank() == comb(4, n-1)
+    print("Left socle only at length four, both positions.")
     print("Path dimensions:", dims, "square-zero quotient:", quotient_dims)
     verify_short_complex(relations,mul)

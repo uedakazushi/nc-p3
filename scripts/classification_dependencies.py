@@ -20,6 +20,9 @@ ROOTS = (
     "EXACT-SUPPORT-PERIODS", "SIXTY-FOUR-CLOSURES",
 )
 PROOF = re.compile(r"\\begin\{proof\}(?:\[[^\]]*\])?(.*?)\\end\{proof\}", re.S)
+NAMED_PROOF = re.compile(
+    r'\\begin\{proof\}\[(?:定理|系|命題|補題)\\ref\{((?:thm|lem|prop|cor):[^}]+)\}'
+    r'の[^\]]*証明\].*?\\end\{proof\}', re.S)
 REF = re.compile(r"\\ref\{((?:thm|cor|lem|prop):[^}]+)\}")
 SCRIPT = re.compile(r"(?:computations/|scripts/)?[\w.-]+\.py\b")
 
@@ -36,14 +39,26 @@ def index(root):
     files = {}
     for path in sorted((root / 'sections').glob('*.tex')):
         text = '\n'.join(strip_tex_comment(line) for line in path.read_text().splitlines())
+        # A named proof can follow several intervening lemmas. Move the
+        # whole proof, including scripts and citations, to its own statement.
+        named = defaultdict(list)
+
+        def collect(match):
+            named[match[1]].append(match[0])
+            return '\n'
+
+        text = NAMED_PROOF.sub(collect, text)
         offsets = [0] + [m.start() for m in ENV_RE.finditer(text)] + [len(text)]
         for a, b in zip(offsets, offsets[1:]):
             block = text[a:b]
             for label in LABEL_RE.findall(block):
                 if label in blocks:
                     raise ValueError(f'Ambiguous label {label}')
-                blocks[label] = block
+                blocks[label] = '\n'.join([block, *named.pop(label, [])])
                 files[label] = path.relative_to(root).as_posix()
+
+        if named:
+            raise ValueError(f"Named proof has no statement in {path}: {sorted(named)}")
 
     # A proof may cite the master file, one section, or multiple named
     # results. Only resolve labels whose physical source agrees.

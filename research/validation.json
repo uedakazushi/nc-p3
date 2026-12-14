@@ -1,35 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2255,
+  "mathematical_version": 2256,
   "organization_revision": 6,
-  "scope": "グラフ条件の下で非有限側の残余イデアルは単位。四次中心の検査を35方向に半減。Walsh階数14の例外点で代表と中心元を固定し、非決定的な失敗を修正。",
+  "scope": "次数2以上の昇順の四つの順次中心元について、有限商の次元と片側ソクルだけで全次数AS性を判定。順次正規元でも十分。有限Walsh検査の元の経路は長さ5まで。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "グラフ条件の下で非有限側の残余イデアルは単位。四次中心の検査を35方向に半減。Walsh階数14の例外点で代表と中心元を固定し、非決定的な失敗を修正。"
+    "note": "次数2以上の昇順の四つの順次中心元について、有限商の次元と片側ソクルだけで全次数AS性を判定。順次正規元でも十分。有限Walsh検査の元の経路は長さ5まで。"
   },
-  "source_baseline": "research/BASELINE.md v555",
+  "source_baseline": "research/BASELINE.md v556",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_rank_recognition.tex:thm:finite-walsh-thirty-five",
-      "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
-      "sections/walsh_symmetric_windows.tex:thm:walsh-symmetric-windows"
+      "sections/quotient_socle_recognition.tex:thm:quotient-socle-recognition",
+      "sections/quotient_socle_recognition.tex:cor:normal-quotient-socle",
+      "sections/quotient_socle_recognition.tex:cor:finite-walsh-socle"
     ],
-    "checked": "非有限一般点のAS性と二重飽和、整な四次式の補間と可約式の次元、Walsh例外軌道での中心の基底と特殊化、両端の完全性を点検。",
+    "checked": "初めの不完全次数、商の双対での第三ホモロジー上界、次数幅を使う下界、Euler式の第二・第四項、左右ソクル、二周期四平方商、定理名で指定された証明の帰属を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Restrict an irreducible quadric or quartic to one hyperplane. For necessity compare the linear system through at most 34 points to every factorization locus.",
-      "Use graph recognition at every nonfinite generic point. Saturation by one plane resultant is justified by frame changes. The final containment up to radical gives the unit ideal.",
-      "Enumerate both exceptional levels in the degree-four extension at 97. Choose s,t,N prime equal to 13,22,21 in the prime field and use the invariant pairs (1,1,0),(0,1,1). Compare path and center ranks before lifting the cut."
+      "Necessity uses change of rings. For sufficiency compare H3 of the right complex over the final quotient with H1 of the left complex. At the first failure H3 persists, while Euler controls H2 and H4.",
+      "Use equality of the two principal ideals for spanning and the first Tor bound. Check the left socle in the two-period square quotient.",
+      "Reuse the right arrow tables of the quotient. The first matching finite quotient suffices. Compare the independent lift calculation and a negative control."
     ],
-    "retained_not_reexecuted": "既存4051件を保持、新規3件。",
+    "retained_not_reexecuted": "既存4054件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -110,12 +110,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "非有限一般点のAS性と二重飽和、整な四次式の補間と可約式の次元、Walsh例外軌道での中心の基底と特殊化、両端の完全性を点検。"
+      "scope": "初めの不完全次数、商の双対での第三ホモロジー上界、次数幅を使う下界、Euler式の第二・第四項、左右ソクル、二周期四平方商、定理名で指定された証明の帰属を点検。"
     },
     {
-      "command": "python3 computations/verify_finite_rank_recognition.py && python3 computations/verify_walsh_symmetric_windows.py",
+      "command": "python3 computations/verify_finite_rank_recognition.py && python3 computations/verify_twenty_point_companion.py",
       "result": "PASS",
-      "scope": "Both interpolation matrices and the explicit four-start Walsh cut."
+      "scope": "Quotient socle and lift comparison, both orientations and two-period certificate."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -135,101 +135,87 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4051 prior records identical. 4054 distinct results."
+      "scope": "All 4054 prior records identical. 4057 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1750 nodes, 1182 records, no cycle detected. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1756 nodes, 1187 records, no cycle detected. Separate context links and negative controls for the run checker."
     },
     {
       "command": "python3 computations/verify_binary_failure_crossing.py",
       "result": "PASS",
       "scope": "Rational tests at roots zero and one after the change to finite recognition."
+    },
+    {
+      "command": "python3 computations/verify_rank_fifteen_adjoint_invariants.py",
+      "result": "PASS",
+      "scope": "Section reference review."
+    },
+    {
+      "command": "python3 computations/verify_klein_polystable_limits.py",
+      "result": "PASS",
+      "scope": "Section reference review."
+    },
+    {
+      "command": "python3 computations/verify_klein_generic_isomorphisms.py",
+      "result": "PASS",
+      "scope": "Section reference review."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Walsh, global and finite rank (9 pages), plan (5 pages), notes (218 pages). External references omitted in sectional build.",
+    "scope": "Finite rank, quotient socle, twenty points (11 pages), plan (5 pages), notes (218 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:direct-low-degree-three",
-      "cor:point-curve-high-coverage",
+      "cor:automatic-surface-and-low",
+      "cor:four-automatic-curve-marks",
+      "cor:septic-opposite-zero",
       "lem:finite-pair-direct",
-      "lem:orbit-residual-genus",
       "lem:parallel-residue-border",
-      "lem:quartic-fixed-conormal-minors",
-      "lem:quartic-node-permutation",
-      "lem:quartic-zero-genus-connection",
-      "lem:singular-quartic-inversion",
-      "lem:skew-lines-sextic-connection",
-      "prop:as-components-generic-points",
-      "prop:quartic-quantum-limits",
-      "prop:septic-bell-direct",
-      "prop:twisted-ribbon-component-closure",
-      "sec:nonfinite-component-detector",
+      "prop:commuting-three-point-graph",
+      "prop:embedded-fixed-length",
+      "prop:single-opposite-intrinsic-square",
+      "prop:single-opposite-prolongation",
+      "prop:surface-degree-bound",
       "thm:all-as-semistable",
-      "thm:all-septic-charts",
       "thm:binary-apolar-rank-test",
       "thm:binary-reverse-orientation",
       "thm:binary-secant-obstructions",
+      "thm:binary-sextic-exclusion",
+      "thm:bisymmetric-six-or-eight",
       "thm:bisymmetric-two-length-test",
-      "thm:cuspidal-triple-two",
+      "thm:double-twisted-cubic-exclusion",
       "thm:edge-single-rank",
-      "thm:elliptic-four-known-components",
-      "thm:elliptic-order-three-impossible",
-      "thm:elliptic-rotation-product",
+      "thm:elliptic-quintic-regularity",
+      "thm:elliptic-quintic-torsion",
       "thm:finite-frobenius-low-opposite-as",
       "thm:finite-square-tangent-instantons",
       "thm:finite-walsh-reflection-test",
       "thm:finite-walsh-two-torsion",
       "thm:fixed-differential",
-      "thm:fixed-node-digon",
-      "thm:four-isolated-finite-or-period-one",
       "thm:frobenius-tensor-reconstruction",
       "thm:global-as-recognition",
-      "thm:intrinsic-elliptic-splits",
-      "thm:isolated-two-quartic-reduction",
-      "thm:klein-rational-period-four",
-      "thm:low-degree-period-connection",
+      "thm:integral-sextic-exclusion",
       "thm:main-domain-quartic-parameters",
       "thm:main-regular-specialization",
-      "thm:nodal-quartic-negative-cover",
-      "thm:plane-edge-resultant",
+      "thm:opposite-curve-divisor",
       "thm:point-graph-curve-degree",
-      "thm:positive-rank-recognition",
       "thm:pure-curve-defect",
-      "thm:quartic-digon-cover",
-      "thm:quartic-embedded-three",
-      "thm:quartic-planes",
-      "thm:quartic-tacnode-negative",
-      "thm:quintic-only-walsh",
-      "thm:quintic-period-connection",
-      "thm:rank-fifteen-all-ordinary",
-      "thm:rank-fifteen-parameter-orbits",
-      "thm:rank-fifteen-rational-quotient",
-      "thm:rank-fourteen-all-ordinary",
-      "thm:rank-fourteen-center",
-      "thm:rank-twelve-quantum-limit",
-      "thm:reduced-quartic-point-curves",
       "thm:reflection-all-component-points",
-      "thm:ribbon-fixed-two",
-      "thm:septic-component-closure",
-      "thm:sextic-plane-conic-trisecant",
-      "thm:sextic-three-piece-reduction",
-      "thm:square-half-turn-negative",
-      "thm:successively-central-cutoff",
-      "thm:tacnode-length-two",
-      "thm:twelve-distinct-as-components-period-one"
+      "thm:septic-linear-syzygy",
+      "thm:singular-integral-quintic-exclusion",
+      "thm:singular-sextic-normalization",
+      "thm:smooth-sextic-exclusion"
     ],
-    "visual_review": "Scoped pp. 2,4,5,7.",
-    "full_manuscript": "Full v2254 LuaLaTeX build converged, 4707 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3717,3719,3720. Existing font and PDF destination warnings remain."
+    "visual_review": "Scoped pp. 5,6,7,11.",
+    "full_manuscript": "Full v2255 LuaLaTeX build converged, 4708 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3691,3702,4318. Existing font and PDF destination warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4054,
-    "current_description": "既存4051件を保持、新規3件。"
+    "result_count": 4057,
+    "current_description": "既存4054件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -240,15 +226,21 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2255,
+    "version": 2256,
     "status": "PRIMARY_COMMANDS_PASS",
     "primary": {
-      "groups": 487,
-      "commands": 489,
-      "plan_sha256": "c3379d94aba9c0c36eb4762de154eb92375c46dd3bb84c8944652b9ada95bf2a",
+      "groups": 489,
+      "commands": 491,
+      "plan_sha256": "b40232b5fb2eb73071bb70b31cdc5e55cbd4264d32758f172ad2279f9c054a75",
       "superseded_failures": [
         {
           "group": "verify_walsh_symmetric_windows",
+          "exit_codes": [
+            1
+          ]
+        },
+        {
+          "group": "verify_finite_rank_recognition",
           "exit_codes": [
             1
           ]
@@ -256,7 +248,10 @@
       ],
       "repeated_groups": [
         "verify_edge_syzygy_ranks",
+        "verify_edge_syzygy_ranks",
         "verify_finite_rank_recognition",
+        "verify_finite_rank_recognition",
+        "verify_positive_rank_recognition",
         "verify_positive_rank_recognition"
       ],
       "scope": "Command and log checks only. No certification of proof scope or source versions."
@@ -265,25 +260,21 @@
     "source_base": "094b3223d1d41e1b3196bcda4e6e5cec1b4340ed",
     "computations_base_tree": "d8353156de83a8cbc5be1f2cfcc5c66aca9e4016",
     "computations_delta_sha256": {
-      "computations/finite_rank_recognition.py": "44a6706f97da2b61590338420f32076b2b50ac8e4e370aee47c7fad3034453fb",
-      "computations/verify_finite_rank_recognition.py": "366c6db7ca49a8f7b9121b5887db92bc2255a178ce609bd29c00e4e27c1aeb86",
+      "computations/finite_rank_recognition.py": "91fe26f5f099f751b9c0fdc84b533f78a021c6a7adeeba738e89df2663b3e389",
+      "computations/verify_finite_rank_recognition.py": "df713c1fc085036aad5abdeb543d1d655f8185c7240d262541135ffd14bd0a5d",
       "computations/verify_septic_twist_classes.py": "6343fb13845129c77ed976a1f7cc20eadee78ee6149f0736f10d53c6989b64dd",
       "computations/verify_shift_fourth_order.py": "d749d496a19136b905ecea94a4dcd665bd2f57586ddb7220bdead20677bd2a0d",
+      "computations/verify_twenty_point_companion.py": "e2ce2eab4d5be695e1fc808942d886e54ee963d65898005a24e28afe5c5f5822",
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf"
     },
-    "scope": "The 483-group run gave 482 successes. The exceptional Walsh H^2=4 orbit needed a fixed representative and fixed central sections. Replaced arbitrary set order after degree ten failure at start zero. Explicit cut passed under seeds 0 and 42. Added four primary groups and repeated the three recognition groups. Septic twists are outside this eight-root plan.",
+    "scope": "The 483-group run gave 482 successes. The exceptional Walsh H^2=4 orbit needed a fixed representative and fixed central sections. Replaced arbitrary set order after degree ten failure at start zero. Explicit cut passed under seeds 0 and 42. Added four primary groups and repeated the three recognition groups. Added twenty-point and Klein generic isomorphism checks after named proof matching. Repeated three recognition groups. Fixed iteration over arrow column images in the socle test and reran. Negative control and Walsh lift comparison passed. Septic twists are outside this eight-root plan.",
     "reproduce": "research/guides/reproduction.md",
-    "extended_plan_sha256": "c115e68dec611c60ce087072ed2c86242217c39944ba09131711726ffe9bce61",
+    "extended_plan_sha256": "f8d31260de82087af7b0c224b9fd2b232abc28644286debfbfffff77734b7813",
     "context": {
       "additional_groups": 29,
-      "extra_zero_exit_count": 15,
+      "extra_zero_exit_count": 20,
       "not_yet_confirmed": [
-        "verify_rank_fifteen_all_ordinary",
-        "verify_rank_fifteen_bivariate_border",
-        "verify_rank_fifteen_center_border",
         "verify_rank_fifteen_cubic_pencils",
-        "verify_rank_fifteen_formal_boundary",
-        "verify_rank_fifteen_global_invariants",
         "verify_rank_fifteen_ninth_character",
         "verify_rank_fifteen_signed_curve",
         "verify_sectional_cubic_inverse_models",

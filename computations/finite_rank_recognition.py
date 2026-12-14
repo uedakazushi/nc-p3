@@ -317,6 +317,19 @@ class Paths:
             self.steps[p].append(images)
         return True
 
+    def top_socle(self, top):
+        """No nonzero right socle below top. Columns index a basis of degree n."""
+        for start in I:
+            for n in range(top):
+                size = len(self.bases[start][n])
+                rows = {}
+                for j, image in self.steps[start][n+1].items():
+                    for k, c in image.items():
+                        rows.setdefault((j % 4, k), {})[j // 4] = c
+                if reduction(rows.values(), size)[0]:
+                    return False
+        return True
+
     def center(self):
         unknowns = [(p, w) for p in I for w in self.bases[p][4]]
         rows = {}
@@ -435,7 +448,7 @@ def free_lift(start, edges, equations, bases):
     return True
 
 
-def walsh(edges):
+def walsh(edges, *, compare_lifts=False):
     paths = Paths(edges)
     if not all(paths.check(n, comb(n+3, 3)) for n in range(1, 6)):
         return []
@@ -451,13 +464,15 @@ def walsh(edges):
             equations[p].append(row)
         quotient = Paths(edges, equations)
         if all(quotient.check(n, expected[n]) for n in range(1, 14)):
-            # If this specific finite quotient fails to lift, AS is impossible
-            # by regularity of every finite system of central parameters.
-            return ["W"] if all(free_lift(p, edges, equations, quotient.bases) for p in I) else []
+            # Every finite central quotient of an AS input is Frobenius.
+            good = quotient.top_socle(12)
+            if compare_lifts:
+                assert good == all(free_lift(p, edges, equations, quotient.bases) for p in I)
+            return ["W"] if good else []
     return []
 
 
-def recognize(w, as_only=False, profile=False):
+def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
     if w.shape != (16, 16) or any(x.is_Rational is not True for x in w):
         raise ValueError("Expected a rational 16 by 16 flattening")
     edges = []
@@ -489,7 +504,7 @@ def recognize(w, as_only=False, profile=False):
     if g is not None and h is not None:
         memberships = bisymmetric(w*sp.kronecker_product(g, h))
     else:
-        memberships = walsh(edges)
+        memberships = walsh(edges, compare_lifts=compare_lifts)
     return bool(memberships) if as_only else memberships
 
 
