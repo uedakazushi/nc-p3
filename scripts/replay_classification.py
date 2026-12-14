@@ -18,6 +18,8 @@ SUPPLEMENTS = (
     'NONFINITE-RESIDUAL-UNIT', 'WALSH-EXCEPTION-FIXED-CUT', 'cor:finite-walsh-twelve',
     'thm:direct-generic-nakayama', 'cor:middle-normal-six',
     'thm:one-slot-sixteen', 'thm:finite-stabilizer-9600',
+    'cor:two-edge-sixty-two', 'thm:edge-determinant-differential',
+    'thm:two-edge-cycle-obstruction',
 )
 
 SUPPORT = 'verify_central_pbw_support_one_obstructions'

@@ -186,6 +186,10 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 `python3 computations/verify_one_slot_extension.py` は指定した可逆な第一行列から
 隣接二辺の核を取り、最後の位置を復元して四テンソル全体を比較する。
 この検算は第一行列自体を探索しない。
+`python3 computations/verify_two_edge_determinants.py` は有理数と整数上で
+36次行列式の変換則、分離例、微分階数45を検査する。交代例とWalsh例で
+階数20の条件の微分と巡回商を独立に計算し、交代例で二次障害の正負両方を検査する。
+固定した乱数種は例の選択専用であり、62組の探索や全点証明には使わない。
 
 中央の連立方程式は大きい。通常の判定器の四次中心を使う枝では、長さ12で打ち切り、商の右矢作用を並べて最上次数より下の共通核の消滅を判定する。
 検算時には量子多項式環の非中心四乗と変数が残る商、一つの列が消える対照例と、Walsh標本での長さ14までの独立な持ち上げも使う。

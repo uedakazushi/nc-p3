@@ -32252,6 +32252,164 @@
         "date": "2026-12-14",
         "scope": "Treat length twenty and positive dimensions separately, including plane kernels, quadrics and repeated supports."
       }
+    },
+    {
+      "id": "EDGE-DETERMINANT-NONZERO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The 36 by 36 edge determinant is nonzero exactly under the slope inequalities. It is irreducible for AS edges.",
+      "proof": "sections/two_edge_determinants.tex:lem:edge-determinant-nonzero",
+      "dependencies": [
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Count projective maps in ranks one through four and handle equality by two blocks of size eighteen."
+      }
+    },
+    {
+      "id": "EDGE-DETERMINANT-PURE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Equality of determinant classes with an AS edge excludes pure relations.",
+      "proof": "sections/two_edge_determinants.tex:lem:edge-determinant-pure",
+      "dependencies": [
+        "EDGE-DETERMINANT-NONZERO"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Constrain one test row and bound the loss in each rank."
+      },
+      "verification": [
+        "python3 computations/verify_two_edge_determinants.py"
+      ]
+    },
+    {
+      "id": "EDGE-DETERMINANT-SEPARATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The determinant class of an AS edge separates its outer orbit from every other six-plane with nonzero determinant.",
+      "proof": "sections/two_edge_determinants.tex:thm:edge-determinant-separation",
+      "dependencies": [
+        "EDGE-DETERMINANT-NONZERO",
+        "EDGE-DETERMINANT-PURE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Impose vanishing on the candidate edge. Stratify the projection of a kernel vector to the complementary five-space."
+      }
+    },
+    {
+      "id": "EDGE-DETERMINANT-TRAITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "An outer frame change lifts projective determinant specialization between AS edges over a discrete valuation ring.",
+      "proof": "sections/two_edge_determinants.tex:lem:edge-determinant-traits",
+      "dependencies": [
+        "EDGE-DETERMINANT-NONZERO",
+        "EDGE-DETERMINANT-SEPARATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the largest maximizing support and strictly decrease the minimum valuation."
+      }
+    },
+    {
+      "id": "TWO-EDGE-DETERMINANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Indexed isomorphisms and specializations between AS points are given by one common projective action on two determinants, with a bounded closure code.",
+      "proof": "sections/two_edge_determinants.tex:thm:two-edge-determinants",
+      "dependencies": [
+        "EDGE-DETERMINANT-TRAITS",
+        "EDGE-DETERMINANT-SEPARATION",
+        "ONE-SLOT-SIXTEEN",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations",
+        "sections/global_as_orbits.tex:thm:global-indexed-parameters",
+        "sections/four_window.tex:cor:period-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Lift the two edges independently then take a frame in their constant rank intersection."
+      }
+    },
+    {
+      "id": "EDGE-DETERMINANT-DIFFERENTIAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The determinant map has differential of rank 45 at every AS edge.",
+      "proof": "sections/two_edge_determinants.tex:thm:edge-determinant-differential",
+      "dependencies": [
+        "EDGE-DETERMINANT-SEPARATION",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Separate transverse tangent vectors by corank one evaluations."
+      },
+      "verification": [
+        "python3 computations/verify_two_edge_determinants.py"
+      ]
+    },
+    {
+      "id": "TWO-EDGE-SIXTY-TWO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A common list of sixty-two pairs of integral evaluations suffices for all AS orbits and their specializations. A terminating search is given.",
+      "proof": "sections/two_edge_determinants.tex:cor:two-edge-sixty-two",
+      "dependencies": [
+        "TWO-EDGE-DETERMINANTS",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "ONE-SLOT-SIXTEEN",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Avoid a secant variety of dimension at most 61. No explicit list claimed."
+      }
+    },
+    {
+      "id": "EDGE-DETERMINANT-TORSOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the two-sided support bounds the determinant map is a projective frame torsor over a smooth open in the image closure.",
+      "proof": "sections/two_edge_quotient.tex:thm:edge-determinant-torsor",
+      "dependencies": [
+        "EDGE-DETERMINANT-NONZERO",
+        "EDGE-DETERMINANT-SEPARATION",
+        "EDGE-DETERMINANT-DIFFERENTIAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Check the null cone on frames, finite extension, reduced orbit fibers, and invariant conormal algebra."
+      }
+    },
+    {
+      "id": "TWO-EDGE-RANK-TWENTY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Dividing all windows by three slots gives an open in a rank twenty locus on two smooth 45-dimensional varieties. Components and intersections descend.",
+      "proof": "sections/two_edge_quotient.tex:thm:two-edge-rank-twenty",
+      "dependencies": [
+        "EDGE-DETERMINANT-TORSOR",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use local lifts, constant rank kernels and projective frames, including nonreduced bases."
+      }
+    },
+    {
+      "id": "TWO-EDGE-CYCLE-OBSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The derivative cokernel is the cyclic quotient of dimension h. The descended germ has at most h equations in 10+h variables and an explicit quadratic obstruction.",
+      "proof": "sections/two_edge_quotient.tex:thm:two-edge-cycle-obstruction",
+      "dependencies": [
+        "TWO-EDGE-RANK-TWENTY",
+        "sections/four_cycle_quantum_component_germs.tex:thm:four-cycle-cotangent-traces",
+        "sections/global_as_orbits.tex:thm:global-component-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Identify the two missing relations via perfect pairings. Use the Schur complement through second order."
+      },
+      "verification": [
+        "python3 computations/verify_two_edge_determinants.py"
+      ]
     }
   ]
 }
