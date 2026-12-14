@@ -36442,6 +36442,86 @@
       "verification": [
         "computations/verify_trisecant_common_quadric_locus.py"
       ]
+    },
+    {
+      "id": "TRISECANT-FREE-ARROWS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一般の標準中間座標で最後の矢に三自由変数を取れ、どの三変数の選択でも横に並べた矢の列階数は5以上。",
+      "proof": "sections/trisecant_growth.tex:lem:trisecant-free-arrows",
+      "dependencies": [
+        "TRISECANT-QUADRIC-INCIDENCE",
+        "TRISECANT-WALSH-DIVISOR",
+        "sections/trisecant_middle_simple_obstruction.tex:thm:trisecant-middle-simple-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Project the closed incidence with a marked three-plane. At one rational point the four-dimensional solution space has five column maps whose two-row minors span all quadrics."
+      },
+      "verification": [
+        "computations/verify_trisecant_growth.py"
+      ]
+    },
+    {
+      "id": "TRISECANT-GROWTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "D3の全点で位置0からの長さ4n+3、4n+4の経路は9・3^n、15・3^n次元以上。一般点では正次数中心を割っても成立。",
+      "proof": "sections/trisecant_growth.tex:thm:trisecant-growth",
+      "dependencies": [
+        "TRISECANT-FREE-ARROWS",
+        "TRISECANT-WALSH-DIVISOR",
+        "sections/trisecant_middle_simple_obstruction.tex:thm:trisecant-middle-simple-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use matrix units before and after each variable arrow, and semicontinuity separately for each path length."
+      }
+    },
+    {
+      "id": "AXIS-POLYNOMIAL-GROWTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限有軸窓では標準Koszul左右AS性、多項式増大、全始点での長さ24の次元上界2925が同値。",
+      "proof": "sections/trisecant_growth.tex:cor:axis-polynomial-growth",
+      "dependencies": [
+        "TRISECANT-GROWTH",
+        "AXIS-TRISECANT-COVER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rotate the full divisor lower bound. The converse is restricted to windows with an axis."
+      }
+    },
+    {
+      "id": "TRISECANT-CENTER-GROWTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限非両対称AS窓では五中心商の長さ8は各始点31以下。四因子で長さ5まで標準かつ四次中心五次元なら特定始点で45以上。",
+      "proof": "sections/trisecant_growth.tex:thm:trisecant-center-growth",
+      "dependencies": [
+        "TRISECANT-GROWTH",
+        "TRISECANT-WALSH-DIVISOR",
+        "sections/finite_rank_recognition.tex:lem:finite-walsh-seventy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Over the constant-rank open set the center is a vector bundle. Use the upper bound for rejection only, retaining the complete socle tests."
+      },
+      "verification": [
+        "computations/verify_trisecant_growth.py",
+        "computations/verify_finite_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "TRISECANT-HOMOLOGY-RATE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四因子では左右それぞれ固定した頂点と位置2または4でホモロジーが環と同じ指数率を持つ。全頂点の偶正位置の次元比の上極限は(1−1/λ)^4以上。",
+      "proof": "sections/trisecant_growth.tex:cor:trisecant-homology-rate",
+      "dependencies": [
+        "TRISECANT-GROWTH",
+        "sections/quotient_socle_recognition.tex:thm:quotient-socle-recognition"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the terms of the unaugmented complex only, then submultiplicativity, divergence at the radius and Euler. No relative exactness or external input."
+      }
     }
   ]
 }

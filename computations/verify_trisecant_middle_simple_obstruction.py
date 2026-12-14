@@ -91,6 +91,16 @@ def common_quadric_data():
     return tensor, transform, forms
 
 
+def last_arrow_equations(transform, forms):
+    transformed = [transform.T*g*transform for g in forms]
+    phi, psi = [sp.Matrix(9, 4, lambda h, k: family[k][min(h, 4), max(h-4, 0)])
+                for family in (forms, transformed)]
+    indices = list(product(range(3), range(3), range(4)))
+    rows = [[int(i == u)*phi[h+j, k] for i, j, k in indices] for u, h in product(range(3), range(7))]
+    rows += [[int(j == v)*psi[h+i, k] for i, j, k in indices] for v, h in product(range(3), range(7))]
+    return sp.Matrix(rows)
+
+
 def common_quadric():
     tensor, transform, forms = common_quadric_data()
     standard_frobenius(tensor)
@@ -108,13 +118,7 @@ def common_quadric():
     opposite = sp.Matrix(16, 16, lambda a, b: tensor[4*(a//4)+b//4, 4*(a%4)+b%4])
     assert rank(opposite) == 16
 
-    transformed = [transform.T*g*transform for g in forms]
-    phi, psi = [sp.Matrix(9, 4, lambda h, k: family[k][min(h, 4), max(h-4, 0)])
-                for family in (forms, transformed)]
-    indices = list(product(range(3), range(3), range(4)))
-    rows = [[int(i == u)*phi[h+j, k] for i, j, k in indices] for u, h in product(range(3), range(7))]
-    rows += [[int(j == v)*psi[h+i, k] for i, j, k in indices] for v, h in product(range(3), range(7))]
-    solutions = null_columns(sp.Matrix(rows))
+    solutions = null_columns(last_arrow_equations(transform, forms))
     assert solutions.shape == (36, 4)
     maps = [sp.Matrix(3, 3, lambda i, j: solutions[4*(3*i+j)+k, 0]) for k in range(4)]
     assert rank(sp.Matrix.hstack(*maps)) == rank(sp.Matrix.vstack(*maps)) == 3

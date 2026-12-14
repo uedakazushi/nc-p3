@@ -471,6 +471,8 @@ verify_positive_rank_recognition.py
 
 ### 有限窓の失敗集合
 
+`python3 computations/verify_trisecant_growth.py` は[指数増大](../../sections/trisecant_growth.tex)に用いる九従属性の独立性、全三平面のための十五二次式、五中心商の上界違反を有理数上で検査する。四中心商の第一方向が失敗した場合、判定器は五中心商を長さ8まで調べ、上界違反があれば残る34方向の計算を省く。
+
 `python3 computations/verify_quintic_failure_divisors.py` は[四因子](../../sections/quintic_failure_divisors.tex)について法1009で接次元76、偏導条件がある位置と微分の独立数を調べる。標準中間座標、(6,10)、(8,8)、(6,8) の順で位置集合は {3}, {3}, {0,2}, {0,2,3}。有理標本と全点での所属証明が還元の正当化に必要である。`python3 computations/verify_trisecant_common_quadric_locus.py` で同標本の被約性を検算する。非AS窓での余因子曲線の次数21は平面切断と共通二次因子の入射から導く。
 
 `python3 computations/verify_finite_axis_boundary.py` で[両向きの階数対](../../sections/finite_axis_boundary.tex)を有理数上で二次錐と比較する。

@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'cor:trisecant-homology-rate', 'thm:trisecant-growth', 'cor:axis-polynomial-growth', 'thm:trisecant-center-growth',
     'cor:trisecant-cofactor-degree', 'thm:quintic-failure-crossing', 'thm:axis-trisecant-cover',
     'thm:trisecant-walsh-divisor',
     'cor:axis-failure-three', 'thm:single-axis-all-ambient', 'thm:reflection-form-pairs',

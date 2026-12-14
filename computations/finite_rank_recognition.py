@@ -4,7 +4,7 @@ Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
 one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
-finite_axis_forms,finite_axis_boundary}.tex.
+finite_axis_forms,finite_axis_boundary,trisecant_growth}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -486,11 +486,11 @@ class Paths:
                         add(row, {4*h+word[-1]: v for h, v in prefix.items()}, c)
                     yield row
 
-    def check(self, n, expected):
+    def check(self, n, expected, *, upper_bound=False):
         for p in I:
             old = self.bases[p][n-1]
             free, images = reduction(self.equations(p, n), 4*len(old))
-            if len(free) != expected:
+            if len(free) > expected or (not upper_bound and len(free) < expected):
                 return False
             self.bases[p].append([old[k//4]+(k % 4,) for k in free])
             self.steps[p].append(images)
@@ -627,6 +627,12 @@ def free_lift(start, edges, equations, bases):
     return True
 
 
+def five_center_bound(edges, centers, expected):
+    """Any successful four-center cut surjects onto the full cut."""
+    full = Paths(edges, [[z[p] for z in centers] for p in I])
+    return all(full.check(n, expected[n], upper_bound=True) for n in range(1, 9))
+
+
 def walsh(edges, *, compare_lifts=False):
     paths = Paths(edges)
     if not all(paths.check(n, comb(n+3, 3)) for n in range(1, 6)):
@@ -635,7 +641,7 @@ def walsh(edges, *, compare_lifts=False):
     if centers is None:
         return []
     expected = [sum(sum(w) == i for w in product(I, repeat=4)) for i in range(13)]
-    for a in directions():
+    for index, a in enumerate(directions()):
         equations = [[] for _ in I]
         for p, j in product(I, repeat=2):
             row = centers[j+1][p].copy()
@@ -644,11 +650,14 @@ def walsh(edges, *, compare_lifts=False):
         quotient = Paths(edges, equations)
         # A successful truncated socle test forces vanishing in degree 13.
         # A failed test need not give a finite cut. Keep trying directions.
-        if not all(quotient.check(n, expected[n]) for n in range(1, 13)):
-            continue
-        if not quotient.top_socle(12):
+        if not (all(quotient.check(n, expected[n]) for n in range(1, 13))
+                and quotient.top_socle(12)):
+            # An excess for the full center rules out every remaining direction.
+            if index == 0 and not five_center_bound(edges, centers, expected):
+                return []
             continue
         if compare_lifts:
+            assert five_center_bound(edges, centers, expected)
             assert quotient.check(13, 0)
             assert all(free_lift(p, edges, equations, quotient.bases) for p in I)
         return ["W"]
