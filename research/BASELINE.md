@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v518
+# 依存・一次文献・証明位置 — 2026-12-14 / v519
+
+## 平面制限と六重交叉
+
+外部の固定入力は変更なし。Poisson枝との一次同定は既存の polynomial_window_poisson_components.tex の Pym Proposition 2.9 の利用を継承する。今回 arXiv 原文の再取得は403で未了。最高重みの共通特殊化自体はこの形式同型を使わない。python3 computations/verify_pullback_intersections.py で平面上の五形式の全入力微分を有理数上で検算し、例外場の座標変換と極限も検算する。
 
 ## 最小中山位数八の全表示と二次核
 

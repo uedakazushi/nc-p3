@@ -28329,6 +28329,95 @@
         "date": "2026-12-14",
         "scope": "The three other indexed classes have unique ambient components outside reflection."
       }
+    },
+    {
+      "id": "POLYNOMIAL-MINIMUM-ORBIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every nontrivial orbit above the polynomial quotient specializes to the unique orbit of dimension 51.",
+      "proof": "sections/polynomial_common_orbits.tex:thm:polynomial-minimum-orbit",
+      "dependencies": [
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Highest weight degeneration inside the full signed cyclic subspace, and the automorphisms of the square commutator."
+      }
+    },
+    {
+      "id": "ENTIRE-PULLBACK-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All semistable pullbacks are AS differential Ore windows of period one. The intersections with P and N are respectively the rank at most two locus and nine classes, with five in common.",
+      "proof": "sections/polynomial_common_orbits.tex:thm:entire-pullback-component",
+      "dependencies": [
+        "sections/polynomial_pullback_component.tex:thm:polynomial-pullback-branch-uniform-ore",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/polynomial_pullback_component.tex:cor:all-quadratic-derivations-s23",
+        "sections/central_pbw_components.tex:thm:pure-square-full-as-classification",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-centerless-ore",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-rank-two",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-central-line",
+        "sections/ore_component_limits.tex:cor:binary-hamiltonian-central-component",
+        "sections/polynomial_all_degree_open.tex:thm:polynomial-rational-central-uniform-regularity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The saturated neighborhood covers the entire fiber on the component. The central incidence is used on the normalized slice."
+      }
+    },
+    {
+      "id": "PULLBACK-POISSON-EXACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Membership in each of the six components for a differential Ore window is equivalent to membership of the divergence free bracket in its Poisson cone.",
+      "proof": "sections/polynomial_common_orbits.tex:lem:pullback-poisson-exact",
+      "dependencies": [
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
+        "sections/polynomial_window_poisson_components.tex:lem:smooth-poisson-leading-component",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Uses the existing formal comparison with prescribed derivative. Inverse scaling kills all higher terms in ambient weight at most one."
+      }
+    },
+    {
+      "id": "SIXFOLD-FIVE-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The sixfold AS intersection is a 55-dimensional orbit closure with exactly five orbits, linearly ordered by specialization.",
+      "proof": "sections/polynomial_common_orbits.tex:thm:sixfold-five-orbits",
+      "dependencies": [
+        "ENTIRE-PULLBACK-COMPONENT",
+        "PULLBACK-POISSON-EXACT",
+        "POLYNOMIAL-MINIMUM-ORBIT",
+        "sections/component_nerve.tex:thm:component-nerve"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Repeated logarithmic factors and a contraction of the exceptional bivector give the dense orbit. The global uniqueness statement uses the fixed nerve assumptions."
+      },
+      "verification": [
+        "python3 computations/verify_pullback_intersections.py"
+      ]
+    },
+    {
+      "id": "PLANAR-PULLBACK-INTERSECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All five pairwise AS intersections with S(2,3) are irreducible of dimensions 59,59,57,59,58 and cut out on the Ore parameters by planar image closures.",
+      "proof": "sections/polynomial_common_orbits.tex:thm:planar-pullback-intersections",
+      "dependencies": [
+        "ENTIRE-PULLBACK-COMPONENT",
+        "PULLBACK-POISSON-EXACT",
+        "sections/polynomial_window_poisson_components.tex:lem:polynomial-orbit-attractor-six"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Restriction and extension for every point. Generic rank lower bounds only use exact evaluations over Q."
+      },
+      "verification": [
+        "python3 computations/verify_pullback_intersections.py"
+      ]
     }
   ]
 }
