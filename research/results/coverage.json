@@ -7413,32 +7413,37 @@
     },
     {
       "id": "FOURTEENTH-OPEN-ORBIT-COMPONENT",
-      "statement": "A fixed OS1 rho=1 graded AS anchor, right-twisted by scaling a by zeta^5, lies on a unique smooth projective60-dimensional indexed component C_op distinct from all13 known components. Exact Q(i) tangent/orbit dimensions are61/60 affine. A canonically recovered count-three direction v gives a full rank-six line W+t*v transverse to the orbit, with constant adjacent pivot determinants -i,-1. The G-saturation is the union of a59-dimensional anchor orbit and one60-dimensional dense open orbit. Good reduction and the common a-scaling t->lambda^2*t prove all-degree flatness and AS for all parameters. Thus at least14 AS components exist; no global upper bound is claimed.",
-      "dependencies": [],
+      "statement": "The intrinsic algebra A_i(0) lies on a unique smooth projective60-dimensional indexed component C_op distinct from all13 known components. Exact Q(i) tangent/orbit dimensions are61/60 affine. A canonically recovered count-three direction v gives a full rank-six line W+t*v transverse to the orbit, with constant adjacent pivot determinants -i,-1. The G-saturation is the union of a59-dimensional anchor orbit and one60-dimensional dense open orbit. Good reduction and the common a-scaling t->lambda^2*t prove all-degree flatness and AS for all parameters. Thus at least14 AS components exist; no global upper bound is claimed.",
+      "dependencies": [
+        "PRIMITIVE-QUARTER-LINE",
+        "UNRESTRICTED-GOOD-REDUCTION",
+        "PRIMITIVE-QUARTER-FIBRES"
+      ],
       "proof": "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
       "verification": [
-        "computations/verify_external_open_orbit_component.py"
+        "computations/verify_primitive_quarter.py"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher exact Q(i) and Q(i)(t) computation; fixed external all-degree anchor proof; review of good reduction, dimension lower bound, moment balance, GIT quotient and open-neighborhood exhaustion. No independent/formal audit."
+        "date": "2026-12-14",
+        "scope": "Internal family and both orbit certificates over Q(i). The old OS1 input is separately compared under ORDER-SIXTEEN-CLIFFORD-IMAGES."
       }
     },
     {
       "id": "FOURTEENTH-TWO-AS-ORBITS",
       "statement": "The entire semistable locus of the projective closure of C_op equals its AS locus and consists of exactly two indexed orbits, represented by W and W+v. A common positive diagonal balance yields four scalar Gram matrices, hence the anchor is polystable. Smoothness of the action map gives an invariant neighborhood containing only the two orbits; the dense orbit forces the projective GIT quotient to be one point, so all semistable orbits meet that neighborhood. Both classes have minimal period1, the nonclosed orbit specializes to the anchor, and all AS points are smooth in the ambient scheme, so no other ambient component meets C_op at an AS point. Nonsemistable boundary and all graded fibers are not classified.",
       "dependencies": [
-        "FOURTEENTH-OPEN-ORBIT-COMPONENT"
+        "FOURTEENTH-OPEN-ORBIT-COMPONENT",
+        "ALL-AS-SEMISTABILITY"
       ],
       "proof": "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
       "verification": [
-        "computations/verify_external_open_orbit_component.py"
+        "computations/verify_primitive_quarter.py"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher exact Q(i) and Q(i)(t) computation; fixed external all-degree anchor proof; review of good reduction, dimension lower bound, moment balance, GIT quotient and open-neighborhood exhaustion. No independent/formal audit."
+        "date": "2026-12-14",
+        "scope": "Internal family and both orbit certificates over Q(i). The old OS1 input is separately compared under ORDER-SIXTEEN-CLIFFORD-IMAGES."
       }
     },
     {
@@ -7454,20 +7459,19 @@
     },
     {
       "id": "FIFTEENTH-CONJUGATE-OPEN-ORBIT-COMPONENT",
-      "statement": "The two conjugate60-dimensional open-orbit components C_op^+ and C_op^- are distinct, increasing the AS-component lower bound to15. Central right twists of their polystable anchors have intrinsic ternary cubic rotation characteristic polynomials (X^2-1)(X+i) and (X^2-1)(X-i). Central-line cancellation proves indexed nonisomorphism. Each component has exactly2 AS/semistable indexed orbits, all period1, giving4 distinct classes in total; all are ambient smooth, so there are no AS intersections with other components. Nonsemistable boundary and all graded fibers remain outside this conclusion.",
+      "statement": "The two conjugate60-dimensional open-orbit components C_op^+ and C_op^- are distinct, increasing the AS-component lower bound to15. Central right twists of their polystable anchors have intrinsic ternary cubic rotation characteristic polynomials (X^2-1)(X+i) and (X^2-1)(X-i). Central-line cancellation proves indexed nonisomorphism. Each component has exactly2 AS/semistable indexed orbits, all period1, giving4 distinct classes in total; all are ambient smooth, so there are no AS intersections with other components. For the full graded fibres see PRIMITIVE-QUARTER-FIBRES.",
       "proof": "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
       "dependencies": [
         "CENTRAL-LINE-INDEXED-CANCELLATION",
         "FOURTEENTH-TWO-AS-ORBITS"
       ],
       "verification": [
-        "computations/verify_external_open_orbit_component.py",
-        "computations/verify_relation_symmetrizer.py"
+        "computations/verify_primitive_quarter.py"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher exact Q(i) computations and structural review of central-line cancellation, intrinsic cubic rotation and every normalized source case. Full fixed direct323/direct325 source proofs read; not an independent/formal audit."
+        "date": "2026-12-14",
+        "scope": "Internal family and both orbit certificates over Q(i). The old OS1 input is separately compared under ORDER-SIXTEEN-CLIFFORD-IMAGES."
       }
     },
     {
@@ -7475,7 +7479,9 @@
       "statement": "All OS1 simple-order16 representations, for every fourth root rho and every cyclic representative, map to the closed indexed class q_i with i=zeta^4. All repeated-B RO3 representations map to q_{-i}. After the stated initial a-twist and, for B, a b/c exchange, the right twist diag(rho^2,rho^2,rho^-1,1) followed by generator scaling diag(1,1,rho,rho) gives exact relation-space equality. Both signs, all4 roots and2 types are checked over Q(i); the initial primitive16 root enters only through i after normalization. This covers exactly the2 simple and2 repeated-B terminal rows; A/C and their low-support parts remain.",
       "proof": "sections/global_component_coverage.tex:prop:order-sixteen-clifford-images",
       "dependencies": [
-        "FIFTEENTH-CONJUGATE-OPEN-ORBIT-COMPONENT"
+        "FIFTEENTH-CONJUGATE-OPEN-ORBIT-COMPONENT",
+        "PRIMITIVE-QUARTER-REDUCTION",
+        "PRIMITIVE-QUARTER-FIBRES"
       ],
       "verification": [
         "computations/verify_external_open_orbit_component.py",
@@ -35628,6 +35634,72 @@
       "verification": [
         "computations/verify_shift_tori.py"
       ]
+    },
+    {
+      "id": "PRIMITIVE-QUARTER-LINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A_j(t)の二直線族は全係数で標準Koszul左右AS正則かつ全次数平坦。中山は(1,1,j,−1)。",
+      "proof": "sections/primitive_quarter.tex:prop:primitive-quarter-line",
+      "dependencies": [
+        "UNRESTRICTED-GOOD-REDUCTION",
+        "DIRECT-ORE-REGULARITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "At zero the ternary quadratic dual is a complete intersection. Use the two adjacent rank-six cuts and transitivity at nonzero parameter."
+      },
+      "verification": [
+        "computations/verify_primitive_quarter.py"
+      ]
+    },
+    {
+      "id": "PRIMITIVE-QUARTER-REDUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中山がα(1,1,j,−1)でα⁴=1、j²=−1なら通常twistと基底変更でA_j(0)またはA_j(1)。α²=−1なら前者。",
+      "proof": "sections/primitive_quarter.tex:thm:primitive-quarter-reduction",
+      "dependencies": [
+        "PRIMITIVE-QUARTER-LINE",
+        "ALL-AS-SEMISTABILITY",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Mixed rank one aligns the three U-vectors. Point fibres give both invertible projections. Check both pivot eliminations and the exceptional pure letters for all eight spectra."
+      },
+      "verification": [
+        "computations/verify_primitive_quarter.py"
+      ]
+    },
+    {
+      "id": "PRIMITIVE-QUARTER-FIBRES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二直線族は相異なる四添字類。中心化後の全通常ファイバーは閉類でG_m×μ4、非閉類でμ2×μ4。各類の最小中山位数4。",
+      "proof": "sections/primitive_quarter.tex:thm:primitive-quarter-fibres",
+      "dependencies": [
+        "PRIMITIVE-QUARTER-LINE",
+        "FINITE-PROJECTIVE-GRADED-FIBER",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Smooth plane determinant recovers the central line on both ends. Central commutators force each projective isomorphism to be constant. Compute all lifts and top characters."
+      }
+    },
+    {
+      "id": "FIFTEEN-SPECTRA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "ν⁴=I、行列式が原始四乗根の全通常同型類は48。全周期1類で中山位数の最小値を保つ参照は15個で足りる。",
+      "proof": "sections/primitive_quarter.tex:cor:fifteen-spectra",
+      "dependencies": [
+        "PRIMITIVE-QUARTER-FIBRES",
+        "PRIMITIVE-QUARTER-REDUCTION",
+        "TWENTY-ONE-SPECTRA",
+        "QUARTER-ORDERED-LINES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Keep the two rows with double eigenvalue one. The other six contribute no new indexed class. No claim of optimality."
+      }
     }
   ]
 }

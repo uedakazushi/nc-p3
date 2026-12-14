@@ -1086,11 +1086,9 @@ $\rho^2W=(\Gamma^{-1})^{\otimes4}W$ となる。
 \subsection{位数十六の接点から得る二軌道成分}
 \begin{theorem}[第十四成分とその全AS点]
 \label{thm:fourteenth-open-orbit-component}
-BASELINEの固定as4入力 \path{thm:direct323-simple-order16} の
-OS1、$\rho=1$ を取る。固定表示の原始十六乗根を $\zeta$ とし、
-$a\mapsto\zeta^5a$、残り三生成元を固定する通常自己同型で右twistする。
-この代数の最高テンソルを $W$、$q=[W]$ とする。
-$W$ は $\mathbb Q(i)$ 上に取れ、$i=\zeta^4$ である。
+命題\ref{prop:primitive-quarter-line}で $j=i$ とした $A_i(0)$ の
+最高テンソルを $W$、$q=[W]$ とする。
+$W$ は $\mathbb Q(i)$ 上に取れる。ここで $\zeta$ は $i=\zeta^4$ となる原始十六乗根とする。
 以下の手順で一意に規格化される $v$ に対し、
 \[
              q_t=[W+tv],\qquad t\in k
@@ -1110,10 +1108,10 @@ $q$ を通る周囲成分は一意で、射影次元60の成分 $\mathcal C_{\ma
 前者は半安定域内で閉じ、後者の半安定域内の境界は前者だけである。
 従って $q_s\simeq q_t$ の必要十分条件は、$s=t=0$ または $st\ne0$ である。
 両軌道は周囲スキームの滑らかな点からなり、他の周囲成分とのAS交叉は空である。
-非半安定な射影境界全体や、二類の全graded表示をここで分類したとはしない。
+二類の全通常表示は定理\ref{thm:primitive-quarter-fibres}で与えた。
 \end{theorem}
 \begin{proof}[再現可能な全係数計算]
-私有六関係は転載せず、固定出典の表示と上記twistを入力指定とする。
+六関係は命題\ref{prop:primitive-quarter-line}のものを使う。
 各四文字語を辞書順に並べる。六関係 $R$ の消滅空間の十本を三位置へ挿入して得る
 $480\times256$ 行列の核を取り、最初の非零係数を1としたものを $W$ とする。
 二隣接切断の左右十次元核から、全一次Schur条件の行列 $L$ を作る。
@@ -1138,13 +1136,13 @@ $W+tv$ の対応する六次小行列式は順に $-i,-1$ であり、
 であり、$W,v$ の両方が同じ捩れ巡回式を満たす。
 よって全 $t$ で通常graded表示を持つ。
 上の計算と $\operatorname{rank}O(W+v)=61$ は
-\path{computations/verify_external_open_orbit_component.py} が
-固定六関係から全行列を再生成して厳密に検算する。
+\path{computations/verify_primitive_quarter.py} が
+命題の六関係から全行列を再生成して厳密に検算する。
+同じ検算で $W+tv$ が $A_i(t)$ の最高であることも全母数で確認する。
 有限体での推定や有限次数AS検査を結論の代わりにしていない。
 \end{proof}
 \begin{proof}[全次数AS性と成分の最大性]
-基点のAS性には、固定出典の三次元Clifford型代数からの可逆Ore拡大による
-全次数証明を用いる。通常自己同型twistは標準Koszul左右AS性とindexed類を保つ。
+基点の全次数AS性は命題\ref{prop:primitive-quarter-line}による。
 $W$ の全非零語は $a$ を一回、$v$ は三回含む。
 四位置で同時に $a\mapsto\lambda a$ とすると
 \[
@@ -1425,8 +1423,12 @@ RO3の全四根は $q_{-i}$ に写る。
 他の位数16終端のA型・C型、低支持部分をこの命題に含めない。
 \end{proposition}
 \begin{proof}
-OS1で $a\mapsto\zeta^5a$ の右twistを行い、$\mathbb Q(i)$ 上へ移す。
-$q_i$ の固定表示に対し
+OS1の $\rho=1$ で $a\mapsto\zeta^5a$ の右twistを行い、$\mathbb Q(i)$ 上へ移す。
+この固定出典の表示では、\path{computations/verify_external_open_orbit_component.py}
+による従来の比較で巡回係数比は $(-1,-1,i,1)$ であり、$a$ の文字数は常に1である。
+従って中山は $(1,1,i,-1)$、かつ $a$ の倍率による正次元の射影安定群がある。
+定理\ref{thm:primitive-quarter-reduction}と定理\ref{thm:primitive-quarter-fibres}から
+これは $q_i$ の表示である。以下の行列はこの固定表示の基底で用いる。
 \[
  H_\rho=\operatorname{diag}(\rho^2,\rho^2,\rho^{-1},1),\qquad
  T_\rho=\operatorname{diag}(1,1,\rho,\rho),\qquad \rho^4=1
