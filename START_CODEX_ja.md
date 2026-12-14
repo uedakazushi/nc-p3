@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-14 / 数学版2221・構成第6版。この指示に従い数学研究を再開する。
+2026-12-14 / 数学版2222・構成第6版。この指示に従い数学研究を再開する。
 
 ## 目的と最初の作業
 
@@ -27,7 +27,7 @@ Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ
 **固定as4下の全17成分定理は sections/seventeen_global_cover.tex。**
 共鳴全ファイバーの所属・周期・indexed同型は原稿と結果台帳を参照する。
 十七AS成分と各周期1点を認証済み。CP=Walshを階数16の完成曲線で証明し、固定as4の38/38終端の全indexed像を十七成分で被覆した。全通常CY像は十一既知成分で被覆する。
-全点判定は sections/global_as_orbits.tex。全非空交叉は sections/component_nerve.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。六重交叉は sections/polynomial_common_orbits.tex。次手は課題カード。
+全点判定は sections/global_as_orbits.tex。周期は sections/all_component_periods.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。六重交叉は sections/polynomial_common_orbits.tex。次手は課題カード。
 Cloud Codexが分類本体の主担当として証明・計算・文献・原稿・保存を自律的に進める。
 AGENTS.mdの「関連研究からの成果受け入れ」に従い、通常の保存・再開時に最新mainの外部入力を確認する。Chatからの証明や追加指示を待たない。
 

@@ -1,0 +1,290 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{十七成分の全点で起こる最小周期}
+\label{sec:all-component-periods}
+一般点で一移動や二移動が同型でも、その基底変換が特殊化で退化する可能性がある。
+ここでは中心文字と四元群をそれぞれ使って延長を行う。
+成分名は定理\ref{thm:component-nerve}に従う。
+
+\subsection{正規直線の運搬と中央成分の全点}
+\begin{lemma}\label{lem:normal-transport-closed}
+四位置のAS域で、各位置の直線 $kt_i$ を印し
+\[
+ V_i t_{i+1}=t_i V_{i+1},\qquad
+ x t_{i+1}=t_i g_i(x),\qquad
+ (g_i\otimes g_{i+1})R_i=R_{i+1}
+\]
+を課す。最初の二式は長さ二の経路空間で読む。
+これは閉条件で、射影同型 $[g_i]$ が正則に決まる。印を忘れた像も閉である。
+特に $\mathcal L,\mathcal Q,\mathcal P$ の全AS点は最小周期1である。
+\end{lemma}
+\begin{proof}
+純関係がないので両部分空間は階数4の部分束であり、一致は閉条件である。
+この二単射の比較が $g_i$ を与える。代表の変更はその倍率を変えるだけなので
+第三式も閉条件である。印の空間は射影的であり、最後の等式は一移動を実現する。
+定理\ref{thm:finite-normal-line-recognition}により、正則正規一次直線列を
+持つ点はこの条件を満たす。量子多項式では任意の一文字、
+命題\ref{prop:central-pbw-support-one-ore-four-family}の反復Ore表示では $u$、
+中央PBWでは中心文字を取る。Oreの場合 $u$ は全生成元と倍率交換し、
+表示したPBW基底から両側正則である。これらは各成分に稠密である
+（定理\ref{thm:central-pbw-support-one-ore-global-component}、
+系\ref{cor:sharp-pbw-global-component-as-open}）。
+ここでは正則元の正則性自体を閉条件としていない。
+\end{proof}
+
+\begin{theorem}[中央PBWの二十係数表示]\label{thm:central-twenty-all}
+$V=U\oplus kt$, $U=\langle x_0,x_1,x_2\rangle$ とする。
+巡回不変な $F=\sum_i x_i\otimes r_i\in U^{\otimes3}$、対称三行行列 $M$、
+三成分の $\beta$ を使って
+\[
+ L_i=t x_i-x_i t,\qquad
+ P_i=r_i-\tfrac12\sum_j M_{ij}(t x_j+x_j t)-\beta_i t^2,\qquad
+ w=\sum_i (L_i\otimes P_i+P_i\otimes L_i)
+\]
+と置く。次の二条件だけを課す。
+\begin{enumerate}
+\item $r_0,r_1,r_2$ が独立である。
+\item $U^*$ の各非零元で $r_i$ を左から評価した三本の張る次元が2以上である。
+\end{enumerate}
+これらの $[w]$ の四位置飽和は $\mathcal P$ の全AS域と一致する。
+全ての表示で $t$ は正則中心元である。印を忘れた同型は
+定理\ref{thm:one-slot-isomorphisms}、印付き同型は定理\ref{thm:regular-normal-linear}で判定する。
+特に三次商の点曲線の滑らかさや被約性を要しない。
+\end{theorem}
+\begin{proof}
+まず $\mathcal P$ で前補題の印に $[g_3g_2g_1g_0]=1$ を課す。
+このとき $[g_i]$ に沿って枠を揃え、共通の $t$ を取れる。
+さらにこの枠で一巡回が $w$ に $-1$ 倍で作用し、
+$w\bmod t=0$（四因子とも $V/kt$ に落とす）を課す。
+いずれも閉条件である。実際、同定は射影同型として正則であり、
+局所的に行列に持ち上げたときの代表の変更はテンソル全体の倍率だけに効く。
+式\eqref{eq:central-pbw-global-raw-trace}で稠密部分にこの印があり、
+射影性により全AS点に存在する。
+
+揃えた六関係を $R$、$L=t\wedge V\subset R$ とする。
+$R$ から $(V/kt)^{\otimes2}$ への射の核は正確に $L$ である。
+実際 $tV+Vt$ の元は $L$ を法として $t\otimes v$ にでき、純関係はない。
+従って $w\in R\otimes R$ は $L\otimes R+R\otimes L$ に入る。
+二巡回で不変なので、$L_i\otimes p+p\otimes L_i$ の張る空間に入る。
+
+この空間の反巡回部分はちょうど定理の表示である。
+\path{computations/verify_central_alternating_space.py} では
+$p$ を全十六語に取った48列を並べた行列 $A$ と、一巡回 $\rho$ について
+$\rk A=45$, $\rk((1+\rho)A)=25$ を有理数上で計算する。
+三文字の全巡回軌道和11本、対称行列の六基底、三つの $t^2$ 係数による
+20列は反巡回で独立である。よって全解であり、母数の特殊化による例外はない。
+切断階数6から $L_i,P_i$ は独立で $R$ を張り、上の核の等式から第一条件を得る。
+$t$ を消す非零評価で $L$ の像は $kt$ だから、評価階数3以上から第二条件も従う。
+
+逆に巡回性により $F=\sum_i r_i\otimes x_i$ でもあり、
+同じ共変数での左右の評価行列は互いの転置である。
+補題\ref{lem:ternary-finite-graph-test}で三生成商は標準AS正則となる。
+定理\ref{thm:regular-normal-linear}では $\alpha(r_i)=\sum_j M_{ij}x_j$、
+$\beta(r_i)=\beta_i$ で、対称性と巡回性から $h=b=0$ である。
+従って全次数で標準AS正則となり $t$ は正則である。
+反巡回性と表示式から最高交叉直線は $kw$ である。
+最後に、二条件は二十次元空間の非空な開条件で、その四位置飽和の閉包は既約である。
+これは既に大域成分 $\mathcal P$ を含み、同じ隣接階数軌跡にあるので一致する。
+\end{proof}
+
+\begin{corollary}[反転成分との全交叉]\label{cor:central-reflection-divisor}
+$\mathcal P\cap\mathcal B$ のAS部分は既約で射影次元66である。
+前定理の開集合へのスキーム論的逆像は
+$F\in\operatorname{Sym}^3 U$ という被約な一超平面である。
+\end{corollary}
+\begin{proof}
+完全対称なら表示式は反対二位置の各交換で不変であり、
+定理\ref{thm:reflection-all-component-points}で $\mathcal B$ に入る。
+逆に反転成分なら一方の軸によって $(1\otimes A)R^t=R$ が成り立つ。
+これを二回使うと $A\otimes A$ が $R$ を保つ。
+中心一次空間に固有文字 $z$ を取れば、$Az=\lambda z$ と中心関係から
+$z\otimes(A-\lambda)u\in R$ となる。純関係がないので $A$ はスカラーである。
+従って反対偶位置の交換はこのままの枠で対称であり、
+$t$ が奇位置に一度だけ現れる語の係数から $F$ の完全対称性を得る。
+
+厚みを調べる。片側比較の非零解存在の最大小行列式は被約成分 $\mathcal B$ 上で消える。
+上の対称点では補題\ref{lem:one-sided-transpose}で核が一次元なので、
+これらの式を満たす一次変形には $A=1+\epsilon D$ の形の解がある。
+変形中も $t$ は中心だから
+$t\otimes Du-u\otimes Dt\in R$ が特殊点で成立する。
+$t$ を法として $U$ の関係は全て対称であり、全ての $u$ について
+$u\otimes\overline{Dt}$ が対称となるには $Dt\in kt$ を要する。
+再び純関係の不在で $D$ はスカラーである。
+従って変形した $R$ は転置で保たれ、その三生成商の関係も全て対称である。
+実際、転置の負射影は特殊点で零なので負直和因子は中山の補題で零である。
+これと巡回性により $F$ の交代部分は一次でも零でなければならない。
+逆像のイデアルはこの一次式で生成されるイデアルに含まれ、
+法線方向を切る元を持つから両者は局所的に一致する。
+
+超平面の開部分の飽和なので交叉は既約である。共通の射影枠に $kt$ を選ぶ三次元、
+表示の射影十八次元、残る三位置の枠の45次元から上界66を得る。
+系\ref{cor:sharp-pbw-reversible-smooth-intersection}で六次元の横断と
+六十次元の軌道があるから下界も等しい。
+\end{proof}
+
+\subsection{四元群の捻りの境界}
+\begin{lemma}[固定した色の下での延長]\label{lem:klein-mark-persistence}
+四位置の基底を固定し、各位置で同じ四元群の四つの相異なる文字を基底に割り当てる。
+総文字 $t=1$ の多重次数に制限する。
+定理\ref{thm:klein-bisymmetric-irreducible}の捻り表示を持ち、反対位置の同定が
+各文字線どうしを合わせるという条件は、色別階数 $(2,2,1,1)$ のAS域で閉である。
+その全点には二移動の同型がある。
+\end{lemma}
+\begin{proof}
+四元群の双指標 $\mu(a,b)=(-1)^{a_0 b_1}$ により語に
+$\prod_{i<j}\mu(a_i,a_j)$ を掛けて捻りを解く。
+この操作で標準AS性は保たれる。実際、各辺の関係は色の和で斉次であり、
+任意の長さの固定した経路で、上記の全対の積による可逆対角変換は
+関係を一箇所に置いた各部分空間を捻った対応物に写す。
+対の外との因子は二文字の和だけに依存するからである。
+従ってこれらの和と交叉、ならびにそれらの商による左右のKoszul複体は対応する。
+相補次数の完全対合も色別ブロックに単元を掛けるだけである。
+末尾を越す辺では、四文字の最初の色 $a$ を最後へ送るときの追加倍率
+$\chi_t(a)=\mu(a,t)\mu(t,a)$ を考慮する。すなわち整数位置で捻った列を
+標準四移動に直す際、次の四位置ごとにこの対角行列の冪を使う。
+これは各色斉次関係を同時に保ち、最初の四テンソルは指定した逆捻りになる。
+
+定理\ref{thm:reflection-all-component-points}により、逆捻り後の各軸の存在は閉で、
+比較写像は一意な射影核直線として正則に動く。各文字線を保つ条件も閉である。
+一方、捻りを戻すとき、先頭二文字と末尾二文字の交換によって生じる符号は
+$\chi_t(a_0+a_1)=\chi_t(a_0)\chi_t(a_1)$ である。
+従って二軸の合成に二位置での文字倍率を合わせれば二移動の同型を得る。
+\end{proof}
+
+\begin{theorem}[負成分の全点の二移動]\label{thm:negative-all-half-turn}
+命題\ref{prop:global-as-saturation}と同じ閉極限の仮定を置く。
+$\mathcal C_-$ の全AS点の最小周期は2を割る。
+\end{theorem}
+\begin{proof}
+$G=\mathrm{PGL}_4^4$, $r$ を一巡回とし、与えた点の閉代表を $w_0$ とする。
+閉代表自身には命題\ref{prop:negative-closed-transport}と前補題を使える。
+非閉なら $h(w_0)>0$ である。$h(w_0)\ge3$ なら
+命題\ref{prop:closed-high-symmetry}で量子窓である。
+定理\ref{thm:period-four-continuous-list}の証明で、原始四乗根を除く量子商の
+全流入について二移動の同型を得ている。この部分は流入点の安定群次元によらない。
+原始四乗根では定理\ref{thm:primitive-fiber-graph}の二対条件を使う。
+$h(w_0)=2$ では同命題により非量子の可逆分解型で、
+系\ref{cor:nonquantum-split-all-components}の通過表で反転付き重複だけが残る。
+系\ref{cor:reflected-negative-fiber}および定理\ref{thm:reflected-collision-fibers}で
+この成分に入る全流入に対し結論を得る。
+
+$h(w_0)=1$ とする。$\Gamma=G\rtimes\langle r^2\rangle$ に対し
+$\Gamma w_0=G w_0$ である。$H=\Gamma_{w_0}$ の恒等成分 $T$ は一次元トーラスである。
+実際、半安定アフィン開の閉軌道なので簡約的である。開集合は
+$w_0$ で非零な不変式とその二移動の積で $\Gamma$ 不変に取れる。
+$\mathcal C_-$ も二移動不変である。稠密な捻り表示上で二移動が同型だからである。
+
+Lunaの強エタール切片 $S$ を基点で取り、
+$\Gamma\times^H S$ から周囲への作用射を使う。
+この射は商の射の基底変換だから、切片の各点 $y$ で $\Gamma_y=H_y$ となる。
+実際、作用射の像を固定する元は商上の持上げも固定し、従って $[1,y]$ を固定する。
+また基点の商ファイバー全体の各軌道は切片に代表を持つ。
+切片内の負成分の逆像には、一般安定群と捻り表示の双方を持つ点が稠密である。
+これはエタールな作用射が開であり、逆像が誘導空間で、
+指定した稠密開を群不変に取れることによる。
+
+そのような $y$ では、系\ref{cor:negative-component-period}により
+$K=G_y$ は捻りの四元群そのものであり、$\Gamma_y$ は位数8である。
+$H$ の中で $T$ と可換かつ八乗が恒等となる元は有限個である。
+実際 $H/T$ は有限で、可換な剰余類 $aT$ では $(as)^8=a^8s^8$ である。
+ここで次の二通りを区別する。
+\begin{enumerate}
+\item $K$ のある元が $T$ を反転する。このとき二移動を与える
+$\Gamma_y\setminus K$ の元は、必要ならこの反転元を掛けて $T$ と可換にできる。
+従って $y$ は上の有限個の元のうち二移動を含むいずれかの固定点集合に入る。
+これは閉条件であり、そこで二移動の同型を得る。
+\item $K$ が $T$ と可換である。この場合は $K$ 自身が上の有限集合に含まれるため
+有限通りしかない。各 $K$ について捻り表示の四文字の枠は、各位置の
+固有直線の付番と倍率を除いて固定される。
+実際、各位置の射影表現には正則表現の線型持上げがあり、二つの持上げの差は
+一文字による積である。抽象四元群との同定も有限通りである。
+従って有限通りの枠で前補題を使える。総文字は閉条件で、各色の階数も
+特殊化で増えず和が6であるから不変である。可変の倍率は同補題の
+文字線を保つ軸の同定に吸収される。
+\end{enumerate}
+一次元トーラスの自己同型は二通りなので以上で尽きる。
+有限個の閉条件の和が稠密部分を含み、各条件は二移動の同型を与える。
+従って切片の逆像全体、特に指定した点でも二移動が同型となる。
+\end{proof}
+
+\begin{theorem}[全成分の周期集合]\label{thm:all-component-period-sets}
+定理\ref{thm:global-component-parameters}の固定仮定の下で、各成分の
+AS点が取る最小周期の集合は次の通りである。
+\[
+\begin{array}{c|c}
+ \text{成分}&\text{最小周期の集合}\\\hline
+ \mathcal W&\{1,2,4\}\\
+ \mathcal B,\ \mathcal C_-,\ \mathcal C_{65},\ \mathcal T&\{1,2\}\\
+ \text{残る十二成分}&\{1\}
+\end{array}
+\]
+特に最小周期4の全点が $\mathcal W$ のみに属する。
+一般点の最小周期が1である各成分では、特殊点でも最小周期が変わらない。
+\end{theorem}
+\begin{proof}
+反転成分は定理\ref{thm:reflection-all-component-points}の二軸の合成、
+負成分は前定理、七次成分は定理\ref{thm:septic-transport}を使う。
+追加単純成分には定理\ref{thm:extra-simple-all-regular}、
+\ref{thm:split-simple-surface}、\ref{thm:mixed-flip-slice}を使う。
+各々に周期2の一般点があり、周期1の点も系\ref{cor:all-components-period-one}により存在する。
+$\mathcal W$ には周期4の一般点と周期1の点があり、
+系\ref{cor:reflected-negative-fiber}の共通点は周期2である。
+
+残る十二成分のうち三つは補題\ref{lem:normal-transport-closed}、
+$\mathcal N$ は定理\ref{thm:pure-square-full-as-classification}、
+$\mathcal S,\mathcal E$ は命題\ref{prop:closed-formats-six}、
+\ref{prop:polynomial-fibre-cyclic-presentations}による。
+$\mathcal M$ は定理\ref{thm:all-mixed-flip-component-regular}と
+定理\ref{thm:split-spectral-line-classification}で尽きる。
+孤立五成分には定理\ref{thm:isolated-split-component}、
+\ref{thm:fourteenth-open-orbit-component}、系\ref{cor:fifteenth-conjugate-open-orbit-component}、
+定理\ref{thm:seventeen-distinct-as-components}を使う。
+なお定理\ref{thm:quantum-two-square-component-bridge}で
+$r=P=Q=1$ とした周期1点には負成分だけが通る。
+従って一般周期1の十二成分の和は周期1軌跡の閉包の真部分である。
+\end{proof}
+
+\subsection{周期別の交叉}
+\begin{proposition}\label{prop:period-one-nerve}
+$\mathcal C_-\cap\mathcal B$ の全AS閉軌道は最小周期1である。
+従って定理\ref{thm:component-nerve}の非空条件は、共通AS点に最小周期1を
+要求しても全く変わらない。最小周期2で二つ以上の成分に入る場合は
+$\mathcal W,\mathcal B,\mathcal C_-$ の範囲に限られ、
+$\mathcal W\cap\mathcal B$ と $\mathcal W\cap\mathcal C_-$ の双方に実例がある。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:negative-reflection-closed}の $a,b,\Delta=a^2-b^2\ne0$、
+$d=\iota$ の表示を取る。四元群の加法を $\oplus$ と書く。
+捻り後の係数を $w$ として、両軸に揃えた係数は
+\[
+ B(x,y,z,u)=q(z\oplus1)q(u)\,w(x,y,z\oplus1,u\oplus1)
+\]
+である。$h^2=\Delta/2$ とし、文字 $0,1,2,3$ の順で
+\[
+ e=(1,\iota,h,\iota h),\qquad f=(\iota,1,\iota h,h)
+\]
+を取ると
+\[
+ B(y\oplus2,x\oplus2,u\oplus2,z\oplus2)
+       =h^{-2}e_x f_y e_z f_u B(x,y,z,u).
+\]
+総文字1の全64語での係数恒等式は
+\path{computations/verify_triple_one_step.py} で確認する。
+高位ビットの和は偶数なので $\mathbb Q(\iota)(a,b)$ で足り、
+定数以外の分母は $\Delta$ の因子だけである。
+残りの語は両辺零である。従って偶位置の交換対称性と合わせれば
+一巡回を位置別の可逆な単項行列で実現できる。
+
+非空表の第四行では、表示した共通例から同じ商の閉代表へ移れば
+前半を使える。他の五行の共通点は量子点または片側反転でいずれも周期1である。
+単独の場合は系\ref{cor:all-components-period-one}を用いる。
+
+周期2については前定理と非空表で三成分に限られる。
+負とWalshについては系\ref{cor:reflected-negative-fiber}を使う。
+反転とWalshでは定理\ref{thm:reflection-walsh-all-intersection}の
+滑らかな楕円曲線と非自明二捩れを取り、一般の基点自由鉛筆を選ぶ。
+$L,M$ を交換できる曲線自己同型は $LM$ を保つため有限個で、恒等を含まない。
+実際、平行移動のうち次数8の束を保つものは八捩れに限られる。
+どれも非常に豊富な $LM$ の切断空間に射影的に非自明に働くから、
+全二平面を保つことはできない。有限個の真の閉部分を避ければ
+定理\ref{thm:reflection-all-pencil-classification}で周期2となる。
+\end{proof}

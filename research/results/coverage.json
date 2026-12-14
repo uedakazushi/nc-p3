@@ -28607,6 +28607,152 @@
       "verification": [
         "python3 computations/verify_period_four_symmetry.py"
       ]
+    },
+    {
+      "id": "NORMAL-TRANSPORT-CLOSED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "AS windows with a marked normal transport through the four relation spaces form a closed incidence over the AS locus. Quantum, Ore and central PBW components have period one everywhere.",
+      "proof": "sections/all_component_periods.tex:lem:normal-transport-closed",
+      "dependencies": [
+        "sections/normal_line_recognition.tex:thm:finite-normal-line-recognition",
+        "sections/central_pbw_components.tex:prop:central-pbw-support-one-ore-four-family",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-one-ore-global-component",
+        "sections/central_pbw_components.tex:cor:sharp-pbw-global-component-as-open",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Closed comparison of rank four bundles and proper projection of marks."
+      }
+    },
+    {
+      "id": "CENTRAL-TWENTY-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire central PBW AS locus is the saturation of the 20 coefficients of a cyclic ternary tensor, symmetric lift and constant vector with independence and evaluation tests.",
+      "proof": "sections/all_component_periods.tex:thm:central-twenty-all",
+      "dependencies": [
+        "NORMAL-TRANSPORT-CLOSED",
+        "ONE-SLOT-ISOMORPHISMS",
+        "sections/normal_line_recognition.tex:lem:ternary-finite-graph-test",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/central_pbw_components.tex:cor:sharp-pbw-global-component-as-open"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Anticyclicity and the central quotient, ranks 45 and 25 over Q, ternary AS and PBW in every degree."
+      },
+      "verification": [
+        "python3 computations/verify_central_alternating_space.py"
+      ]
+    },
+    {
+      "id": "CENTRAL-REFLECTION-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The AS intersection of central PBW and reflection is irreducible of projective dimension 66. The pullback to the 20 coefficients is the reduced hyperplane where the cubic is symmetric.",
+      "proof": "sections/all_component_periods.tex:cor:central-reflection-divisor",
+      "dependencies": [
+        "CENTRAL-TWENTY-ALL",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/central_pbw_components.tex:cor:sharp-pbw-reversible-smooth-intersection",
+        "sections/central_pbw_components.tex:thm:central-pbw-global-reversible-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Comparison on the center and over dual numbers, incidence dimension and sharp lower bound."
+      }
+    },
+    {
+      "id": "KLEIN-MARK-PERSISTENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Within fixed regular Klein gradings the color-preserving bisymmetric axes after untwisting persist under AS specialization and give a half turn.",
+      "proof": "sections/all_component_periods.tex:lem:klein-mark-persistence",
+      "dependencies": [
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/rectangle_component_point_geometry.tex:cor:negative-component-period",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Twist on the paths, boundary character on wraparound and projective axes."
+      }
+    },
+    {
+      "id": "NEGATIVE-ALL-HALF-TURN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed closed-limit hypothesis every AS point in the negative component has minimal period dividing two.",
+      "proof": "sections/all_component_periods.tex:thm:negative-all-half-turn",
+      "dependencies": [
+        "KLEIN-MARK-PERSISTENCE",
+        "PRIMITIVE-FIBER-GRAPH",
+        "CLOSED-HIGH-SYMMETRY",
+        "PERIOD-FOUR-CONTINUOUS-LIST",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/rectangle_component_point_geometry.tex:cor:negative-component-period",
+        "sections/septic_transport.tex:prop:negative-closed-transport",
+        "sections/global_as_invariants.tex:prop:global-as-saturation",
+        "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components",
+        "sections/four_cycle_quantum_component_germs.tex:cor:reflected-negative-fiber",
+        "sections/reflected_collision_fibers.tex:thm:reflected-collision-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Strongly étale stabilizer inclusion for the extended group. Centralizing and inverting cases of the finite stabilizer on a rank one torus."
+      }
+    },
+    {
+      "id": "ALL-COMPONENT-PERIOD-SETS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed global hypotheses the period sets for the 17 components are {1}, {1,2}, {1,2,4} with counts 12,4,1. Period four occurs only off all other components in Walsh.",
+      "proof": "sections/all_component_periods.tex:thm:all-component-period-sets",
+      "dependencies": [
+        "NEGATIVE-ALL-HALF-TURN",
+        "NORMAL-TRANSPORT-CLOSED",
+        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/septic_transport.tex:thm:septic-transport",
+        "sections/septic_transport.tex:prop:closed-formats-six",
+        "sections/split_regular_limits.tex:thm:extra-simple-all-regular",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/mixed_flip_slice.tex:thm:mixed-flip-slice",
+        "sections/four_cycle_quantum_component_germs.tex:cor:reflected-negative-fiber",
+        "sections/central_pbw_components.tex:thm:pure-square-full-as-classification",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/pbw_valuative_boundaries.tex:thm:all-mixed-flip-component-regular",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+        "sections/isolated_split_component.tex:thm:isolated-split-component",
+        "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
+        "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
+        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
+        "sections/global_component_coverage.tex:thm:quantum-two-square-component-bridge"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Entire AS loci, including nonclosed orbits. The period one closure strictly contains the twelve components."
+      }
+    },
+    {
+      "id": "PERIOD-ONE-NERVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every nonempty multiple AS intersection has a period one point. Every closed negative/reflection orbit has period one. Period two intersections can involve only Walsh, negative and reflection.",
+      "proof": "sections/all_component_periods.tex:prop:period-one-nerve",
+      "dependencies": [
+        "ALL-COMPONENT-PERIOD-SETS",
+        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
+        "sections/component_nerve.tex:thm:component-nerve",
+        "sections/component_nerve.tex:thm:negative-reflection-closed",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/four_cycle_quantum_component_germs.tex:cor:reflected-negative-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rotation identity valid without dividing by any individual coefficient. Generic smooth pencils avoid the exchange automorphisms."
+      },
+      "verification": [
+        "python3 computations/verify_triple_one_step.py"
+      ]
     }
   ]
 }
