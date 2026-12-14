@@ -26335,11 +26335,14 @@
         "TWO-MARK-POLAR-LINE-SEVEN",
         "TWO-MARK-BRACKET-LINE",
         "TWO-MARK-BRACKET-RADICAL",
-        "TWO-MARK-JOINT-INJECTION"
+        "TWO-MARK-JOINT-INJECTION",
+        "TWO-MARK-POLAR-MATCH",
+        "TWO-MARK-FIVE-OBSTRUCTION",
+        "TWO-MARK-MINIMAL-TWENTY"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Compare the common trace-free span, hyperplane types and the five-dimensional vanishing space."
+        "date": "2026-12-14",
+        "scope": "Match both traceless spans via nonzero polarizations. Use the five-dimensional obstruction on a subspace of codimension two."
       }
     },
     {
@@ -26368,11 +26371,12 @@
         "TWO-MARK-BRACKET-RADICAL",
         "TWO-MARK-NO-PURE-PLANE",
         "TWO-MARK-BRACKET-LINE",
-        "TWO-MARK-POLAR-LINE-SEVEN"
+        "TWO-MARK-POLAR-LINE-SEVEN",
+        "TWO-MARK-POLAR-MATCH"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Exclude zero brackets on the polar space, propagate a fixed plane by generic evaluation and apply a nondegenerate pairing."
+        "date": "2026-12-14",
+        "scope": "Match both traceless spans via nonzero polarizations. Use the large polar plane and its bracket evaluations."
       }
     },
     {
@@ -26443,11 +26447,15 @@
       "dependencies": [
         "TWO-MARK-SIX-SHAPES",
         "TWO-MARK-SMALL-TRACES",
-        "TWO-MARK-SIX-PAIR"
+        "TWO-MARK-SIX-PAIR",
+        "TWO-MARK-POLAR-MATCH",
+        "TWO-MARK-FIVE-OBSTRUCTION",
+        "TWO-MARK-BRACKET-RADICAL",
+        "TWO-MARK-NO-PURE-PLANE"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Match tensor factors and rule out a common linear divisor using the bracket modulo its polar line or the trace quadric."
+        "date": "2026-12-14",
+        "scope": "Match both traceless spans via nonzero polarizations. Use the five-dimensional obstruction on a subspace of codimension one."
       }
     },
     {
@@ -35447,6 +35455,33 @@
       "verification": [
         "python3 computations/verify_two_mark_unipotent.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-POLAR-MATCH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの交換子の和の包が二平面で両縮約が階数1とする。各極化が非零なら両交換子の値の包の二重跡零部分が一致。",
+      "proof": "sections/finite_two_mark_two_lines.tex:lem:two-mark-polar-match",
+      "dependencies": [
+        "TWO-MARK-MINIMAL-TWENTY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The kernel of the opposite contraction in the value plane lies in the corresponding bracket span. This does not require distinct kernels."
+      }
+    },
+    {
+      "id": "TWO-MARK-FIVE-OBSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ二平面・両縮約の仮定と跡零部分の一致の下で、一方の交換子の包が一次元以下の部分空間では小さい射影の次元は4以下。両射影が6以上なら任意の直線を法としても共通一次因子がない。",
+      "proof": "sections/finite_two_mark_two_lines.tex:prop:two-mark-five-obstruction",
+      "dependencies": [
+        "TWO-MARK-POLAR-MATCH",
+        "TWO-MARK-BRACKET-LINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "A pure five-space fixes the direction of the opposite argument and forces two independent Lie values. The other projection interchanges the tensor factors."
+      }
     }
   ]
 }
