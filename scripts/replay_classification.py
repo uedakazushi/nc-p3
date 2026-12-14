@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'prop:two-ext-fibers',
     'thm:three-ext-graded', 'cor:three-ext-no-walsh',
     'thm:two-mark-ext-three', 'prop:three-ext-period-one', 'cor:three-ext-orbits',
     'thm:two-mark-ext-matching', 'thm:two-mark-cross-inverse', 'cor:two-mark-edge-relations',

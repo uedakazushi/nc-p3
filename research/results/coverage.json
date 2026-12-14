@@ -36874,6 +36874,99 @@
       "verification": [
         "computations/verify_three_ext_pairs.py"
       ]
+    },
+    {
+      "id": "TWO-EXT-COPLANAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "被約四辺有限な標準有限Frobenius窓で第一Ext次元2の二組の四端が共面なら第三組を持つ。",
+      "proof": "sections/finite_two_ext_pairs.tex:thm:two-ext-coplanar",
+      "dependencies": [
+        "TWO-MARK-EXT-FOUR",
+        "THREE-EXT-PLANE",
+        "THREE-EXT-REFLECTION",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use only the four marked columns and adjacent determinants before deriving the common projection kernel. The two extra points are simple."
+      }
+    },
+    {
+      "id": "TWO-EXT-SKEW",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二組の四端が基底なら二軸AS。定数語と四つの重み付き二文字制限で復元でき、倍率1なら十組、他は二組で反対階数8。",
+      "proof": "sections/finite_two_ext_pairs.tex:thm:two-ext-skew",
+      "dependencies": [
+        "TWO-EXT-COPLANAR",
+        "TWO-MARK-EXT-MATCHING",
+        "TWO-MARK-EXT-FOUR",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/distinct_factor_rigidity.tex:thm:bisymmetric-six-or-eight"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Normalize three edges of the square along a tree. A zero factor in either inverse pairing would support two relations on two letters."
+      },
+      "verification": [
+        "computations/verify_two_ext_pairs.py"
+      ]
+    },
+    {
+      "id": "TWO-EXT-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二組の全パラメーター域で有限被約性と純関係を検査し、八置換と各高々八つの倍率で同型・周期を決定。",
+      "proof": "sections/finite_two_ext_pairs.tex:cor:two-ext-orbits",
+      "dependencies": [
+        "TWO-EXT-SKEW",
+        "sections/exceptional_exchange_sheets.tex:lem:bisymmetric-reducible-quick-test",
+        "sections/distinct_factor_rigidity.tex:thm:unique-linear-factor-partner",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Check right and left pivots even when two mixed square coefficients vanish. Solve monomial equations for all four-position maps."
+      },
+      "verification": [
+        "computations/verify_two_ext_pairs.py"
+      ]
+    },
+    {
+      "id": "TWO-EXT-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二組の全点は反転成分に属し、Walsh成分にも属するのは倍率が負一のとき。",
+      "proof": "sections/finite_two_ext_pairs.tex:thm:two-ext-walsh",
+      "dependencies": [
+        "TWO-EXT-ORBITS",
+        "THREE-EXT-NO-WALSH",
+        "REFLECTION-FORM-PAIRS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The two diagonal equations give a plane of dependencies. A single nonzero minor across the partition for each vertex suffices. The six remaining unknowns reduce to one."
+      },
+      "verification": [
+        "computations/verify_two_ext_pairs.py"
+      ]
+    },
+    {
+      "id": "TWO-EXT-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "各倍率で最小周期2の点がある。倍率が負一の交叉で射影一移動64個の点があり通常八類を持つ。",
+      "proof": "sections/finite_two_ext_pairs.tex:prop:two-ext-fibers",
+      "dependencies": [
+        "TWO-EXT-ORBITS",
+        "TWO-EXT-WALSH",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Twenty points by supports. Use openness only after an explicit parameter specialization. Enumerate all signed permutations and compare every twisted orbit and Nakayama polynomial."
+      },
+      "verification": [
+        "computations/verify_two_ext_pairs.py"
+      ]
     }
   ]
 }
