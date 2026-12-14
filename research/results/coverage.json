@@ -29961,6 +29961,175 @@
         "python3 computations/verify_elliptic_tangent_components.py",
         "python3 computations/verify_singular_tangent_smoothing.py"
       ]
+    },
+    {
+      "id": "TERNARY-INVERSION-SEPTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A horizontal smooth plane cubic with inversion in the ternary base puts the split extension and every central PBW or maximal tangent lift on the smooth locus of C65 alone.",
+      "proof": "sections/ternary_direct_cover.tex:thm:ternary-inversion-septic",
+      "dependencies": [
+        "sections/elliptic_ore_recognition.tex:thm:all-elliptic-ore-windows",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "QUANTUM-COVER-WITHOUT-AS4"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Denominators c(c^3+8) and nonzero factor c^3-1. Rank 190 via constant pivots over Q[b]."
+      },
+      "verification": [
+        "python3 computations/verify_ternary_inversion_septic.py",
+        "python3 computations/verify_septic_component.py"
+      ]
+    },
+    {
+      "id": "TERNARY-LINE-OR-CYCLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A plane or singular ternary graph gives a split limit with all components among the first thirteen, or a cyclic triangle with all central lifts in P.",
+      "proof": "sections/ternary_direct_cover.tex:lem:ternary-line-or-cycle",
+      "dependencies": [
+        "QUANTUM-COVER-WITHOUT-AS4",
+        "sections/nonfinite_bell_components.tex:thm:noflip-all-components",
+        "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components",
+        "sections/ore_component_limits.tex:thm:cubic-potential-central-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fourth transport, singular points and the permutation of triangle vertices."
+      }
+    },
+    {
+      "id": "FOUR-EXCEPTIONAL-TERNARY-BASES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The four exceptional smooth ternary bases of linear order three or four exhaust the four split closed orbits on the last four components. Their central PBW lifts give all six indexed classes there.",
+      "proof": "sections/ternary_direct_cover.tex:thm:four-exceptional-ternary-bases",
+      "dependencies": [
+        "TERNARY-LINE-OR-CYCLE",
+        "TERNARY-INVERSION-SEPTIC",
+        "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
+        "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
+        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
+        "sections/elliptic_ore_recognition.tex:thm:all-elliptic-ore-windows",
+        "sections/regular_normal_linear.tex:thm:elliptic-central-line",
+        "sections/regular_normal_linear.tex:cor:elliptic-central-linear-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Individual fixed witnesses retained. Torsion count, derangement of fixed points, and the unit eigenvalue correction."
+      },
+      "verification": [
+        "python3 computations/verify_elliptic_fixed_ore.py"
+      ]
+    },
+    {
+      "id": "NORMAL-LINEAR-DIRECT-COVER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Regular normal linear sequences and all plane cubic subcurves are covered without the full graded classification.",
+      "proof": "sections/ternary_direct_cover.tex:cor:normal-linear-direct-cover",
+      "dependencies": [
+        "FOUR-EXCEPTIONAL-TERNARY-BASES",
+        "TERNARY-INVERSION-SEPTIC",
+        "TERNARY-LINE-OR-CYCLE",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/regular_normal_linear.tex:cor:sklyanin-central-classification",
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Central lifts and contraction to the split extension."
+      },
+      "verification": [
+        "python3 computations/verify_regular_normal_linear.py",
+        "python3 computations/verify_normal_line_recognition.py",
+        "python3 computations/verify_plane_cubic_mark_normality.py"
+      ]
+    },
+    {
+      "id": "SURFACE-DIRECT-COVER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All incident components for point correspondences of dimension at least two belong to the first thirteen.",
+      "proof": "sections/ternary_direct_cover.tex:prop:surface-direct-cover",
+      "dependencies": [
+        "QUANTUM-COVER-WITHOUT-AS4",
+        "TERNARY-LINE-OR-CYCLE",
+        "sections/smooth_quadric_quotients.tex:thm:smooth-quadric-quotients",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Equivariance of fourth transport and independent torus actions on both rulings."
+      }
+    },
+    {
+      "id": "DIRECT-LOW-DEGREE-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The four distinguished conditions, positive dimension with pure degree at most three, and surfaces are covered without the 38-terminal classification.",
+      "proof": "sections/ternary_direct_cover.tex:cor:direct-low-degree-three",
+      "dependencies": [
+        "NORMAL-LINEAR-DIRECT-COVER",
+        "SURFACE-DIRECT-COVER",
+        "QUANTUM-COVER-WITHOUT-AS4",
+        "sections/septic_component_closure.tex:prop:spatial-tangent-known-cover",
+        "sections/septic_component_closure.tex:prop:twisted-ribbon-component-closure",
+        "sections/twisted_cubic_two.tex:cor:twisted-cubic-all-connection",
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure",
+        "sections/fixed_conic_completion.tex:thm:fixed-conic-normal-form",
+        "sections/fixed_conic_completion.tex:thm:five-isolated-finite-or-period-one"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "In particular the six-term exceptional twisted cubic is bisymmetric."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_two.py"
+      ]
+    },
+    {
+      "id": "LINEAR-EXCEPTIONAL-MAP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a local integral scheme of dimension at least two an ideal of order at least two cannot be primary to the closed point if its projective map extends to the blowup and is linear injective on the reduced exceptional fibre.",
+      "proof": "sections/quintic_excess_directions.tex:lem:linear-exceptional-map",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Relative ampleness on the exceptional fibre and extension of regular functions on the normalization."
+      }
+    },
+    {
+      "id": "QUINTIC-ONLY-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both smooth elliptic quintics are on Walsh alone and specialize from finite AS windows. No graded cover is used.",
+      "proof": "sections/quintic_excess_directions.tex:thm:quintic-only-walsh",
+      "dependencies": [
+        "LINEAR-EXCEPTIONAL-MAP",
+        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
+        "sections/twenty_conormal_component.tex:prop:twenty-conormal",
+        "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
+        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The excess section cuts a degree twenty divisor, giving nineteen independent Schur relations on the blowup. F181, i=19, combined rank 195."
+      },
+      "verification": [
+        "python3 computations/verify_quintic_excess_directions.py",
+        "python3 computations/verify_elliptic_quintic_as.py"
+      ]
+    },
+    {
+      "id": "QUINTIC-EMBEDDED-DIRECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At both elliptic quintics the transverse completion is the formal power series ring on sixteen variables modulo one parameter times the maximal ideal.",
+      "proof": "sections/quintic_excess_directions.tex:cor:quintic-embedded-direction",
+      "dependencies": [
+        "QUINTIC-ONLY-WALSH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exact linear rank 179 over Q(i), 136 polar columns and rank at least sixteen modulo 181, UFD argument and Nakayama."
+      },
+      "verification": [
+        "python3 computations/verify_quintic_excess_directions.py"
+      ]
     }
   ]
 }

@@ -1,0 +1,238 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{三生成商と三生成部分代数からの直接被覆}
+\label{sec:ternary-direct-cover}
+この節では通常graded代数の全分類を使わない。
+定理\ref{thm:fourteenth-open-orbit-component}、
+系\ref{cor:fifteenth-conjugate-open-orbit-component}、
+定理\ref{thm:seventeen-distinct-as-components}の個別の四成分とその入力は保つ。
+これらを
+\[
+        \mathcal U=\mathcal C_{\mathrm{op}}^+\cup\mathcal C_{\mathrm{op}}^-
+                     \cup\mathcal I_{3,1}^+\cup\mathcal I_{3,1}^-
+\]
+と書き、残る既知十三成分の和を $\mathcal D_{13}$ とする。
+$B$ は標準三生成三次元二次Koszul左右AS正則代数、$r$ は中心文字である。
+$B[r]$ は同じ点を二通りに調べるために使える。
+\begin{itemize}
+\item 正則正規な一次直線列の商が $B$ なら、定理\ref{thm:regular-normal-linear}
+の中心表示で補正を消すと $B[r]$ になる。実際、各位置で $r$ を母数倍すれば
+二つの補正は母数とその二乗倍となる。極限の最高直線は三辺の交叉の一意性から定まる。
+\item 接次元3の点の三生成部分が $B$ なら、
+命題\ref{prop:spatial-tangent-period-one-components}により
+逆向きの重みでやはり $B[r]$ に収縮する。
+\end{itemize}
+従ってどちらでも元の点を通る各周囲成分は $\check{B[r]}$ を通る。
+
+\begin{theorem}[反転を含む楕円三次の全通過成分]\label{thm:ternary-inversion-septic}
+$B$ の点対応が滑らかな平面三次上の $t_P[-1]$ のグラフであれば、
+$\check{B[r]}$ は射影二切断階数スキームの滑らかな65次元点であり、
+唯一の通過成分は $\mathcal C_{65}$ である。
+従って上の二種の全持上げも同成分だけを通り、周囲で滑らかである。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:all-elliptic-ore-windows}を零補正で用いる。
+その証明の変曲原点変更により $P$ は非零二等分点で、
+$P=[1:1:c]$, $c\ne0$, $c^3\notin\{1,-8\}$ としてよい。
+平行移動だけの三次交叉は
+\[
+             f=c(u^3+v^3+w^3)+6uvw
+\]
+の完全対称化であり、反転は $u,v$ の交換 $G$ である。
+$B$ の三次交叉はその中央位置にだけ $G$ を作用させたものになる。
+実際、末尾二文字については $G\otimes G$ が元の関係を保つので、
+両側とも $1\otimes G$ による関係変換となる。
+
+$u=X+h,v=X-h,w=cX-s$ と置けば $G$ は $h$ の符号だけを変える。
+$A=c(c^3+8)$ として $X=Y+(c^3+2)s/A$ とずらすと
+\[
+            f=A Y^3+\frac{12(c^3-1)}A Ys^2+L s^3+6sh^2
+\]
+となる。$L$ には条件を課さない。三文字の倍率で
+$x^3+3xs^2+b s^3+3sh^2$ とできる。従って $B$ の関係は
+\[
+          x^2+s^2=0,\qquad xs+sx+b s^2-h^2=0,\qquad sh-hs=0 .
+\]
+$X'=x+bs/2$ とすると、$B[r]$ は三文字 $r,s,h$ の三交換子と
+\[
+ X'r-rX'=0,\quad X's+sX'=h^2,\quad
+ (X')^2=-(1+b^2/4)s^2+(b/2)h^2
+\]
+である。この六関係は転置で不変である。よって定理\ref{thm:septic-component-closure}
+の八係数の族で、両補文字を $X'$、$\lambda=0$ とした表示である。
+ここで三次・四次交叉の次元はAS性で $4,1$ だから、同定理の開部分に属する。
+よって $\mathcal C_{65}$ が実際に通る。
+
+残る接次元を $\mathbb Q[b]$ 上で一様に調べる。
+前記の中央位置に符号を入れた三次交叉に $r$ を順に四通りに挿入し、
+符号 $+,-,+,-$ で足す。各隣接関係への所属は中心交換子と三次交叉から明らかで、
+これが最高直線を張る。\path{computations/verify_ternary_inversion_septic.py}
+はこの全256係数から各切断の定数六次小行列式と左右核十本ずつを計算する。
+核行列にも定数十次小行列式があり、いずれの定数も非零である。
+各切断の左右核を一つずつ選び、変分を間に挟む全200式を元の語順に並べる。
+非零有理数の成分を持つ行のうち非零項の最も少ない行を取り、
+同数なら行順、次に辞書順で最初の定数主元を選び、他の全行からその列を消す。
+190回後に残る十行は多項式として零である。
+従って $b$ の特殊値を除外せず射影接次元は $255-190=65$ となる。
+これで局所環は正則である。滑らかな開部分は基底群不変なので、
+収縮前の各点もその中にある。
+\end{proof}
+
+\begin{lemma}[三角形と不変直線の分岐]\label{lem:ternary-line-or-cycle}
+$B$ の点対応が平面全体または特異三次上のグラフなら、次のいずれかが成立する。
+\begin{enumerate}
+\item $\check{B[r]}$ を通る全成分は $\mathcal D_{13}$ に入る。
+\item 点三次が三角形で移動が三辺を巡回する。この場合、$B$ を商とする
+全中心一次PBW持上げが $\mathcal P$ に入る。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+四移動不変な直線グラフがあれば第一の結論である。
+実際、系\ref{cor:extra-invariant-line-quantum}で使った分解極限において、
+非量子閉代表の通過成分は系\ref{cor:nonquantum-split-all-components}と
+定理\ref{thm:noflip-all-components}で十三個の中にあり、
+量子側も定理\ref{thm:all-quantum-components-covered}の各表で同じである。
+
+点対応の移動を $\rho$ とする。水平面 $r=0$ 上の四移動 $\tau$ は $\rho$ と可換である。
+実際、通常表示で四段進んだ後の標準位置への戻しは二次双対のNakayama作用またはその逆で、
+Frobenius汎関数の直線を保つ全自己同型と可換である。
+特に $r$ の倍率と可換なので水平部を保ち、$B$ の通常自己同型を誘導する。
+平面全体では $\tau$ は射影変換なので不変直線がある。
+三次上での直線は各段で直線である。実際、
+$L\otimes(\rho^2)^*L=(\rho^*L)^2$ を各成分次数に適用すればよい
+（補題\ref{lem:reduced-ternary-fourth-shift}）。
+従って直線と二次曲線の和、非被約三次、三角形で $\tau$ が一辺を保つ場合には結論を得る。
+整特異三次では唯一の特異点、三直線共点では共点を両移動が保つ。
+この点と $r$ 軸を結ぶ直線では、混合交換子により対応が対角となり四移動で保たれる。
+
+残る三角形で $\tau$ は三巡回である。可換性から $\rho$ の置換は恒等か三巡回である。
+恒等なら各辺の両端を固定するので、平方係数は零、各非順序対に一つの交換関係があり
+$B[r]$ は量子型である。三巡回なら定理\ref{thm:reduced-cubic-point-curves}の
+中心表示の証明中、頂点を巡回する対応そのものから、三式は
+$x_{i+1}x_{i+2}-q x_i^2$ の形になる。実際、頂点で消える条件の後、
+各辺の倍率で残る二項を対応させ、対角倍率で三係数を等しくできる。
+ここで $q\ne0$ なので三式の空間に交代二次式はない。
+巡回三次交叉に対するPBW条件 $h\in R$ は従って $h=0$ を意味し、
+一次補正は対称行列となる。定理\ref{thm:cubic-potential-central-component}
+で第二の結論を得る。
+\end{proof}
+
+\begin{theorem}[四つの例外商の内在的な特徴付け]\label{thm:four-exceptional-ternary-bases}
+滑らかな平面三次上で移動を $t_P\alpha$ と書き、原点保持部分の位数が
+3または4の三生成商 $B$ を考える。通常graded同型を除いて各位数に二類ずつあり、
+その中心多項式拡大の添字付き窓はそれぞれ
+$\mathcal I_{3,1}^\pm$ の二閉軌道、$\mathcal C_{\mathrm{op}}^\pm$ の二閉軌道で尽きる。
+各商からの全中心一次PBW持上げは、位数3では一類、位数4では二類で、
+これらが $\mathcal U$ の全AS点を与える。
+\end{theorem}
+\begin{proof}
+先に上界を出す。定理\ref{thm:all-elliptic-ore-windows}の証明によれば
+変曲点を原点にして $3P\ne0$, $(1-\alpha)3P=0$ であり、
+$P$ は $(1-\alpha)E[3]$ だけ変えられる。
+位数4では $j=1728$ で $\alpha$ は二通り、各々 $P$ は唯一の非零固定二等分点に取れる。
+位数3では $j=0$ で $\alpha$ は二通り、$1-\alpha$ の核は三点で
+$E[3]$ に含まれる。$3P$ の二つの選択は反転で交換される。
+一つに固定すれば九個の解は三個ずつの剰余類三つになるが、
+さらに $P\mapsto\alpha P$ でこれらは巡回する。
+実際 $(1-\alpha)P\in E[3]$ であり、これが $(1-\alpha)E[3]$ に入れば
+$P$ は三等分点になってしまう。以上の変換は全て射影変換である。
+三関係はグラフから復元されるので計四類以下である。
+
+逆に $\mathcal U$ の相異なる四閉軌道は、いずれも
+$\check{B[r]}$ の形である。これは系\ref{cor:fifteenth-conjugate-open-orbit-component}と
+定理\ref{thm:seventeen-distinct-as-components}で対角または正規作用のtwistを取った表示である。
+$B$ は定理\ref{thm:regular-normal-linear}で標準三次元ASである。
+これらの閉軌道は周囲で滑らかで、$\mathcal D_{13}$ と交わらない。
+従って補題\ref{lem:ternary-point-graph-growth}の平面と特異三次は
+前補題で除かれる。滑らかな三次でも平行移動なら通常のSklyanin表示なので
+系\ref{cor:sharp-pbw-global-component-as-open}により $\mathcal P$ に入る。
+反転なら定理\ref{thm:ternary-inversion-septic}で除かれる。
+従って残る位数3,4の四候補で四閉軌道を全て与え、重複はない。
+
+対応する位数を判定する。三次交叉の左端と右端の縮約を
+$\ell,r'$ とし、$\nu=\mathbb P((r')^{-1}\ell)$ とする。
+これは捩れ巡回行列の双対またはその逆であり、関係を保つため曲線の移動と可換する。
+移動の固定点上で $\nu$ に固定点はない。実際、共通固定点 $p$ なら
+$\ell(p),r'(p)$ が比例し、定理\ref{thm:elliptic-tangent-classification}
+冒頭の行列式の微分がその点で消え、滑らかさに反する。
+移動の固定点数は位数3で三、位数4で二である。
+前記二つの成分証明における特性多項式から、$\nu$ の射影位数は
+$\mathcal I_{3,1}^\pm$ で3、$\mathcal C_{\mathrm{op}}^\pm$ で4である。
+三点の固定点なしの置換は三巡回、二点では互換しかないので対応が決まる。
+
+全持上げは閉軌道へ収縮するため、同じ一成分だけを通る。
+位数3では既に一軌道である。位数4では、零補正に加えて
+一次補正を零、定数欄を非零の $\beta$ で
+$(\beta\otimes1-1\otimes\beta)w=0$ となるものに取る。
+実際、三次交叉 $w$ の捩れ巡回行列の固有値は $1,-1,\pm i$ のうち
+$1,-1$ と一方の原始四乗根であり、固有基底で
+$w=\sum x_j\otimes R_j=\sum R_j\otimes d_j x_j$ と書けば $d_j=1$ の欄を使える。
+定理\ref{thm:regular-normal-linear}の三条件が成立する。
+正規直線列は定理\ref{thm:elliptic-central-line}で一意で、
+同型が両方の零一次補正を保てば系\ref{cor:elliptic-central-linear-slice}の単射性により
+持上げの平行移動は零である。従ってこの非零定数欄は零補正と同型でない。
+既知の各二軌道がこれで尽きる。
+\end{proof}
+
+\begin{corollary}[正規一次直線列の全被覆]\label{cor:normal-linear-direct-cover}
+正則正規な一次直線列を持つ全標準AS窓は既知十七成分の和 $\mathcal D$ に入る。
+特に平面三次部分曲線を持つ一次元点対応では、埋込み部分を許しても同じである。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:regular-normal-linear}で中心一次PBW持上げとする。
+補題\ref{lem:ternary-line-or-cycle}で特異三次と平面が済む。
+滑らかな三次上で平行移動なら系\ref{cor:sklyanin-central-classification}と
+系\ref{cor:sharp-pbw-global-component-as-open}を使う。
+他は定理\ref{thm:ternary-inversion-septic}と
+\ref{thm:four-exceptional-ternary-bases}による。
+最後の主張は定理\ref{thm:plane-cubic-mark-normality}から従う。
+\end{proof}
+
+\begin{proposition}[曲面の全通過成分]\label{prop:surface-direct-cover}
+点対応が二次元以上の標準AS窓を通る全成分は $\mathcal D_{13}$ に含まれる。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:surface-degree-bound}と定理\ref{thm:four-isolated-finite-or-period-one}
+の証明冒頭により、平面と二次錐では四移動不変直線がある。
+三次元なら多項式窓である。従って補題\ref{lem:ternary-line-or-cycle}冒頭の
+不変直線の議論と量子窓の被覆で、滑らかな二次曲面だけが残る。
+
+定理\ref{thm:smooth-quadric-quotients}の位置別の平行移送表示を使う。
+二行列が対角なら、$U\mapsto G U H^{-1}$ の二つの対角トーラスが
+全整数の同じ位置別行列で作用する。実際、一定の場合も交互の場合も両ブロックを保つ。
+標準四移動はこの作用と可換する。これは各位置で最高四次交叉直線を保つ変換に対し、
+最初の位置の基底を四段後に送る同型が射影的に自然だからである。
+具体的には、連続する二つの最高直線の共通三位置への縮約像は同じ三次交叉であり、
+この空間との二つの対合から最初と第五の位置の同型がスカラーを除き定まる。
+従って曲面上の四移動は両因子のトーラスと可換し、二つの母線族を交換できない。
+各族の射影直線上で固定点があるから、不変直線を得る。
+
+重根のJordan型では、片方または両方の非対角項を独立な対角共役で零に近づける。
+両ブロックが同一のスカラーとなる極限は多項式窓である。
+関係の極限はClifford表示の追加関係の極限で、最高直線も三辺の交叉の一意性で決まる。
+これは固定した窓の四位置軌道閉包に入るので、全通過成分について結論を得る。
+\end{proof}
+
+\begin{corollary}[通常分類を要しない低次数部分]\label{cor:direct-low-degree-three}
+点対応の次元が正で、一次元なら純次数3以下とする。
+その全AS点は $\mathcal D$ に入る。純次数を問わず平面三次、四移動不変直線、
+四移動で点ごとに固定される滑らかな二次曲線、接次元3の点のいずれかがあっても同様である。
+\end{corollary}
+\begin{proof}
+四条件には順に系\ref{cor:normal-linear-direct-cover}、
+定理\ref{thm:all-quantum-components-covered}、
+定理\ref{thm:fixed-conic-normal-form}、命題\ref{prop:spatial-tangent-known-cover}を使う。
+曲面以上には前命題を適用する。
+残りの次数3以下では定理\ref{thm:five-isolated-finite-or-period-one}の証明中、
+直線の二巡回・三巡回の排除と単独の二次曲線での四移動の恒等性は孤立長を使わない。
+残る有理正規三次には系\ref{cor:twisted-cubic-all-connection}の証明を用いる。
+接次元3を除いたので、二次超曲面なら命題\ref{prop:twisted-ribbon-component-closure}
+で $\mathcal W$ に入る。六項の例外 $P=U=R=S$ では
+\[
+        F=P(x+z)(y+t)+Qyt+Txz .
+\]
+これは $x,z$ と $y,t$ の交換をそれぞれ保ち、
+$(x-y)(y-z)(z-t)(t-x)$ も同様である。
+従って両対称であり、定理\ref{thm:all-bisymmetric-as-closure}から
+$\mathcal B$ に入る。ここで反転表示の三辺は元の最高直線の縮約そのものなので
+全次数AS性を引き継ぐ。
+\end{proof}

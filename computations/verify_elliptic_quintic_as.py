@@ -56,6 +56,7 @@ def frobenius(relations):
     for cut, rank in [(1, 4), (2, 6), (3, 4)]:
         width = 4**(4-cut)
         assert len(complex_rref([top[i:i+width] for i in range(0, 256, width)])) == rank
+    return top
 
 
 def exact_paths(relations):
