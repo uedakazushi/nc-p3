@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v515
+# 依存・一次文献・証明位置 — 2026-12-14 / v516
+
+## 全AS開集合とBell追加単純の最小位数
+
+固定 as4 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/SEMISIMPLE_EIGHTH_ROOT_ODD_COMPLETE.tex（bc380844651b3f8b4e71563c0a1ea182d50dd4c0、全体）の二文字指標・同型規則・全自己同型を再照合。GLOBAL_CLASSIFICATION_ATLAS.tex の一回のtwistによる全被覆を使用。商の飽和には既記の as-decidability v0.63 fc-four(2) を使用。十六式は存在と停止手順で、係数実算なし。Clifford三族の四位置閉包は内部の全点AS性と基点を用い追加外部入力なし。
 
 ## 中山位数と終端像の合成
 

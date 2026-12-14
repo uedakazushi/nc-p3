@@ -28092,6 +28092,106 @@
         "date": "2026-12-14",
         "scope": "Lower bounds exclude all order-one and order-two lifts. Odd finite orders reduce by an ordinary twist."
       }
+    },
+    {
+      "id": "CLIFFORD-THREE-FAMILY-CLOSURES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The three Clifford families have strictly nested four-slot projective closures of dimensions 62,67,69 inside reflection.",
+      "proof": "sections/global_as_invariants.tex:cor:clifford-three-family-closures",
+      "dependencies": [
+        "sections/clifford_complete_deformation.tex:cor:clifford-original-as-neighborhood",
+        "sections/algebraic_family.tex:thm:seven-image",
+        "sections/algebraic_family.tex:thm:algebraic-seven",
+        "sections/elliptic_ore_family.tex:thm:algebraic-nine",
+        "sections/nonore_family.tex:thm:nonore-five",
+        "sections/ore_boundary.tex:thm:nonore-in-seven-closure"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Constant-rank top lines lift the actual boundary family. The two disjoint edges give independent lower bounds."
+      },
+      "verification": [
+        "python3 computations/verify_elliptic_family.py",
+        "python3 computations/verify_algebraic_family.py",
+        "python3 computations/verify_nonore_family.py",
+        "python3 computations/verify_ore_boundary.py",
+        "python3 computations/verify_nine_closure_tangent.py",
+        "python3 computations/verify_nonore_point_geometry.py"
+      ]
+    },
+    {
+      "id": "GLOBAL-AS-SATURATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Subject to the fixed orbit closure theorem the AS open of the two adjacent rank loci is saturated for the projective quotient.",
+      "proof": "sections/global_as_invariants.tex:prop:global-as-saturation",
+      "dependencies": [
+        "GLOBAL-AS-RECOGNITION",
+        "COMMON-CLOSED-FORMATS",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Closed orbit transfer uses fc-four(2). No enumeration of components is needed."
+      }
+    },
+    {
+      "id": "GLOBAL-AS-SIXTEEN-INVARIANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed inputs, AS on the adjacent rank locus is detected by nonvanishing of at least one of sixteen integral invariants of a common degree, also invariant under rotation.",
+      "proof": "sections/global_as_invariants.tex:thm:global-as-sixteen-invariants",
+      "dependencies": [
+        "GLOBAL-AS-SATURATION",
+        "GLOBAL-COMPONENT-PARAMETERS",
+        "EFFECTIVE-GLOBAL-BAR-SEARCH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The image dimension bound uses actual orbit dimensions. Computable existence only, no coefficients or optimal count asserted."
+      }
+    },
+    {
+      "id": "BELL-SHARP-EIGHTH-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under fixed as4 the extra simple Bell point b=1 has exactly two graded classes, both of Nakayama order eight, each fixed up to isomorphism by every ordinary automorphism twist.",
+      "proof": "sections/global_as_invariants.tex:thm:bell-sharp-eighth-fiber",
+      "dependencies": [
+        "GRADED-ORDER-EIGHT-BOUND",
+        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
+        "research/BASELINE.md",
+        "sections/terminal_image_reductions.tex:prop:eighth-odd-isolated-bell-image",
+        "sections/terminal_image_reductions.tex:prop:eighth-odd-isolated-walsh-image",
+        "sections/terminal_image_reductions.tex:prop:eighth-odd-support-reductions",
+        "sections/terminal_image_reductions.tex:thm:repeated-eighth-curves-reversible",
+        "sections/terminal_image_reductions.tex:thm:fourth-simple-full-image",
+        "sections/terminal_image_reductions.tex:thm:triple-eighth-lower-image-reduction",
+        "sections/terminal_image_reductions.tex:thm:balanced-binary-bell-image",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/split_two_eigenvalue_jordan.tex:thm:split-two-eigenvalue-jordan",
+        "sections/split_simple_surface.tex:thm:split-simple-surface"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fixed ODD k=0,2 singletons have multiplicity 0,2 at character zero. All source twists preserve this integer."
+      }
+    },
+    {
+      "id": "BELL-ALL-MINIMUM-ORDERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the extra simple component the three period-one classes have minimum Nakayama orders 2,4,8. Order four does not suffice even after closure.",
+      "proof": "sections/global_as_invariants.tex:cor:bell-all-minimum-orders",
+      "dependencies": [
+        "BELL-SHARP-EIGHTH-FIBER",
+        "SEPTIC-TOTAL-INCIDENCE",
+        "GENERIC-MINIMAL-NAKAYAMA-ORDER",
+        "sections/split_regular_limits.tex:thm:extra-simple-all-regular",
+        "sections/terminal_image_reductions.tex:prop:bell-exception-extra-component",
+        "sections/terminal_image_reductions.tex:thm:fourth-simple-full-image"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Separation by different closed orbit representatives is used only inside the semistable open."
+      }
     }
   ]
 }
