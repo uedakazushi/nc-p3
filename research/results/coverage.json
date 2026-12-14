@@ -33441,6 +33441,93 @@
         "date": "2026-12-14",
         "scope": "中心文字によるイデアル商と対角二次式の核"
       }
+    },
+    {
+      "id": "CENTRAL-ROTATION-LINEAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中心表示の標準四移動は通常四歩と回転の合成。回転行列と恒等との差は対角三式の一次係数関係を与える。",
+      "proof": "sections/quintic_fixed_lengths.tex:lem:central-rotation-linear",
+      "dependencies": [
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "QUINTIC-CENTRAL-DIAGONAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一文字と二文字が中心の係数比較"
+      }
+    },
+    {
+      "id": "QUINTIC-OVERLAP-ORE-FORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "共通台を原点とする通常表示では [x,y]=lb, [X,y]=lx, [X,x]=sX+U で s=(lb)_y-kb, k≠0 とできる。",
+      "proof": "sections/quintic_fixed_lengths.tex:thm:quintic-overlap-ore-form",
+      "dependencies": [
+        "CENTRAL-ROTATION-LINEAR",
+        "QUINTIC-CENTRAL-DIAGONAL",
+        "QUINTIC-OVERLAP-SPATIAL",
+        "SPATIAL-TANGENT-ROTATION",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/maximal_tangent_classification.tex:lem:ternary-point-graph-growth"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三生成部分の自己同型と対角化した導分条件"
+      }
+    },
+    {
+      "id": "NO-FIXED-SIX-CURVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点グラフが一次元なら四移動の有限固定長は4,5,8のいずれか。",
+      "proof": "sections/quintic_fixed_lengths.tex:thm:no-fixed-six-curve",
+      "dependencies": [
+        "UNIVERSAL-EDGE-FIXED-POINT",
+        "QUINTIC-OVERLAP-ORE-FORM",
+        "QUINTIC-CENTRAL-DIAGONAL",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "重なり長2からの母数イデアル一致と二次項、固定直線例外"
+      }
+    },
+    {
+      "id": "FIXED-FIVE-EXAMPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常の微分・斜導分Ore拡大で固定長5が実現し、一点の局所環は k[x,y]/(x³,xy,y³)。",
+      "proof": "sections/quintic_fixed_lengths.tex:thm:fixed-five-example",
+      "dependencies": [
+        "CENTRAL-ROTATION-LINEAR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "重みフィルトレーションによる全次数の双対性、四次交叉直線と局所環"
+      },
+      "verification": [
+        "python3 computations/verify_fixed_five.py"
+      ]
+    },
+    {
+      "id": "FIXED-FIVE-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一次元グラフの固定長5の全AS窓の中心表示と係数条件。共通台は一点で、固定点はその点のみかさらに被約孤立点を一つ持つ。",
+      "proof": "sections/quintic_fixed_lengths.tex:thm:fixed-five-all",
+      "dependencies": [
+        "FIXED-FIVE-EXAMPLE",
+        "NO-FIXED-SIX-CURVE",
+        "QUINTIC-OVERLAP-ORE-FORM",
+        "QUINTIC-CENTRAL-DIAGONAL",
+        "CENTRAL-ROTATION-LINEAR",
+        "UNIVERSAL-EDGE-FIBERS",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "全係数での導分の正規形、平面三次、対角、共通台の極小解消"
+      },
+      "verification": [
+        "python3 computations/verify_fixed_five.py"
+      ]
     }
   ]
 }

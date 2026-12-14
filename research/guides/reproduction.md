@@ -152,6 +152,14 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 曲線での有限固定長
+
+[長さ五の全母数](../../sections/quintic_fixed_lengths.tex) の通常座標で
+python3 computations/verify_fixed_five.py を実行する。
+一般の導分、平面三次と残余の式は多項式恒等式で照合する。
+有理例では最高四テンソルの回転と極大イデアルの四乗までを検算し、
+三乗が消えることから打切りの十分性を確認する。全次数AS性は重み付きOre基底で示す。
+
 ### 五次の固定長の増加
 
 [二つの有限加群](../../sections/quintic_fixed_overlap.tex) の共通台を調べる。
