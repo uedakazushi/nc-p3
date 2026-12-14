@@ -22,6 +22,9 @@ def main():
     assert bridge in nodes[conic]['proof_refs']
     assert 'lem:bell-septic-coordinate' in nodes
     assert 'lem:intrinsic-finite-filter' in nodes
+    for label in ('cor:global-graded-parameters', 'thm:finite-shift-anchors',
+                  'lem:shift-no-eight', 'thm:graded-fiber-cardinality'):
+        assert label in nodes
     fixed = 'cor:all-graded-image-seventeen-cover'
     comparison, _, _ = trace(DEFAULT_ROOT, ['GRADED-FILTER-COMPARISON'])
     assert fixed in comparison['nodes']

@@ -123,6 +123,26 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 （SEVENTEEN-GLOBAL-COVER と SEVENTEEN-DIRECT-COVER 等）は後者の実際の仮定を読む。
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
+### 全通常表示と計算の再現
+
+通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。
+位数8の全支持の検査は `python3 computations/verify_shift_fourth_order.py` で行う。
+最終候補は交換倍率の証明で排除する。七直線の例の全安定群は本文で計算する。
+
+```sh
+python3 scripts/replay_classification.py
+python3 scripts/replay_classification.py --only verify_shift_fourth_order --run /tmp/nc-p3-shift
+```
+
+無指定では八項目から重複を除いたコマンド表だけを出す。引数の結果IDは依存先も含む。
+`--only` は表のキーで選択し、複数回指定できる。`--run` には未作成の保存先を渡す。
+全体の再検証時は依存環境を有効化し、表を点検してから
+`python3 scripts/replay_classification.py --workers 3 --run /tmp/nc-p3-review` を使う。
+各キーのログと終了コード列を分けて出力する。四次障害は同じ実行内で再生成した
+19基底の証明書を使い、対合は二入力、印付き補完は追加二検査を含む。
+quartic_plane_test は呼出元を実行する。Bell の固定出典入力はこの計画には含めない。
+終了コードだけでは各計算の数学的範囲、外部プログラムの出力や全称性は確定しない。
+
 
 ## 四辺有限の二十点と二印の検算
 

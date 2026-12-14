@@ -31664,6 +31664,115 @@
         "date": "2026-12-14",
         "scope": "Fixed source identifications only. No choice of signs."
       }
+    },
+    {
+      "id": "SHIFT-DIAGONAL-LATTICE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A commuting diagonalizable subgroup containing the fourth power of the semisimple shift has at most eight components, at most four in positive dimension.",
+      "proof": "sections/graded_fiber_torsion.tex:lem:shift-diagonal-lattice",
+      "dependencies": [
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use differences of quadratic weights and the centralizer of the unipotent part."
+      }
+    },
+    {
+      "id": "SHIFT-NO-EIGHT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a finite diagonal group in the commuting construction, the semisimple fourth power cannot have projective order eight.",
+      "proof": "sections/graded_fiber_torsion.tex:lem:shift-no-eight",
+      "dependencies": [
+        "SHIFT-DIAGONAL-LATTICE",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Primitive spectra, all cyclic supports, rank bounds, growth, parity and the final four exchange identities."
+      },
+      "verification": [
+        "python3 computations/verify_shift_fourth_order.py"
+      ]
+    },
+    {
+      "id": "FINITE-SHIFT-ANCHORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finitely many projective shifts with fourth powers of orders at most seven generate every ordinary presentation by one twist from a connected projective ordinary automorphism group.",
+      "proof": "sections/graded_fiber_torsion.tex:thm:finite-shift-anchors",
+      "dependencies": [
+        "SHIFT-NO-EIGHT",
+        "SHIFT-DIAGONAL-LATTICE",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Conjugacy via the differential of a power and the commuting correction in the identity torus."
+      }
+    },
+    {
+      "id": "GRADED-FIBER-CARDINALITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finite ordinary fibers are precisely those with zero projective automorphism Lie algebras on the starting shifts of projective fourth-power order at most four. Count component orbits in that case. Every infinite fiber has cardinality of the base field.",
+      "proof": "sections/graded_fiber_torsion.tex:thm:graded-fiber-cardinality",
+      "dependencies": [
+        "FINITE-SHIFT-ANCHORS",
+        "SHIFT-DIAGONAL-LATTICE",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "An open orbit is closed here by torsion. Infinite classes are detected in a torus or in a unipotent abelianization."
+      }
+    },
+    {
+      "id": "GRADED-FIBER-UNIFORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For d-dimensional stabilizer the sum of binom(15,j)^3 binom(15-d,j) bounds its component group and every finite ordinary fiber.",
+      "proof": "sections/graded_fiber_torsion.tex:cor:graded-fiber-uniform",
+      "dependencies": [
+        "GRADED-FIBER-CARDINALITY",
+        "ONE-SLOT-ISOMORPHISMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cut d times in the first position before applying the forest rank and multihomogeneous intersection arguments."
+      }
+    },
+    {
+      "id": "SHARP-SHIFT-SEVEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The differential Ore algebra with cyclic square derivatives has an indexed stabilizer of translations extended by the group of order 21. Its full fiber contains exactly two isolated classes of projective fourth-power order seven, sharp for connected reduction.",
+      "proof": "sections/graded_fiber_torsion.tex:prop:sharp-shift-seven",
+      "dependencies": [
+        "FINITE-SHIFT-ANCHORS",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy",
+        "sections/four_window.tex:lem:all-isom-projective-four",
+        "LiuWangWuOre"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Recover the common hyperplane from seven lines. Trace-free divergence forces equal translations on adjacent frames. Compute all conjugacy classes including disconnected elements."
+      }
+    },
+    {
+      "id": "GRADED-FIBER-ATLAS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every ordinary fiber is computable from finitely many starting classes and twist parameters with duplicates removed. Its cardinality has a finite constructible stratification.",
+      "proof": "sections/graded_fiber_torsion.tex:cor:graded-fiber-atlas",
+      "dependencies": [
+        "GLOBAL-GRADED-PARAMETERS",
+        "FINITE-SHIFT-ANCHORS",
+        "GRADED-FIBER-CARDINALITY",
+        "GRADED-FIBER-UNIFORM",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only the power equations up to 28 and ordinary projective Lie tests are needed for the starting classes and finiteness. Distinct classes are tested by quantified conjugacy or the orbit equations."
+      }
     }
   ]
 }

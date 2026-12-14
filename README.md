@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2252・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[全点AS判定と同型パラメーター](sections/global_as_orbits.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2253・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[全点AS判定と同型パラメーター](sections/global_as_orbits.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -58,7 +58,7 @@ python3 scripts/research_context.py task as4-component-complement
 | 認証済みの族・局所成分 | [families](research/modules/families.md) |
 | 同型・周期・成分の接合 | [equivalence](research/modules/equivalence.md) |
 
-主原稿は本文を持つ [papers/nc-p3.tex](papers/nc-p3.tex) です。[graded比較](papers/parts/graded-comparison.tex) と [部の構成](papers/README.md) から必要な証明へ進みます。既存証明は `sections/` に保持し、`papers/parts/` から主題別に読み込みます。周期構造の共通証明と、二・三中心の格子配置列挙を集約しました。研究ノートは [research/notes_ja.tex](research/notes_ja.tex) とその分割ファイルです。通常の起動では原稿・ノート・全節を一括で読みません。
+主原稿は本文を持つ [papers/nc-p3.tex](papers/nc-p3.tex) です。[graded比較](papers/parts/graded-comparison.tex) と [部の構成](papers/README.md) から必要な証明へ進みます。既存証明は `sections/` に保持し、`papers/parts/` から主題別に読み込みます。[全通常表示と濃度](sections/graded_fiber_torsion.tex)も参照。研究ノートは [research/notes_ja.tex](research/notes_ja.tex) とその分割ファイルです。通常の起動では原稿・ノート・全節を一括で読みません。
 
 | 確認したいこと | 正本・手段 |
 | --- | --- |

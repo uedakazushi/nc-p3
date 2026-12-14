@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Run the scripts in the classification review queue. Exit status is not proof review."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
+
+SUPPORT = 'verify_central_pbw_support_one_obstructions'
+QUARTIC = 'verify_central_pbw_support_one_quartic_obstruction'
+HELPER = 'quartic_plane_test'
+FIXTURE = 'verify_one_return_involution'
+MARKED = 'check_marked_completion_frobenius'
+
+
+def jobs(report):
+    paths = {}
+    for name in report['script_mentions']:
+        candidates = [p for p in (ROOT/name, ROOT/'computations'/name) if p.is_file()]
+        if len(candidates) != 1:
+            raise ValueError(name)
+        path = candidates[0].relative_to(ROOT)
+        if paths.setdefault(path.stem, str(path)) != str(path):
+            raise ValueError(f'ambiguous basename: {name}')
+    if HELPER in paths:
+        # This module only defines plane_check. Its callers do the assertions.
+        if not any('from quartic_plane_test import plane_check' in (ROOT/p).read_text()
+                   for p in paths.values()):
+            raise ValueError('missing plane_check caller')
+        del paths[HELPER]
+    groups = {k: [[p]] for k, p in paths.items()}
+    if QUARTIC in paths:
+        # The quartic uses the ordered basis from this specific computation.
+        producer = 'computations/'+SUPPORT+'.py'
+        groups.pop(SUPPORT, None)
+        groups[QUARTIC] = [[producer, '--output', 'CERT'], [paths[QUARTIC], '--certificate', 'CERT']]
+    if FIXTURE in paths:
+        groups[FIXTURE].append([paths[FIXTURE], '--fixture', 'generic'])
+    if MARKED in paths:
+        groups[MARKED][0] += ['--source', '--quintic']
+    return groups
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run', type=Path, help='create a fresh directory for logs and reports')
+    parser.add_argument('--only', action='append', help='select one group by name, repeatable')
+    parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('roots', nargs='*', help='default: all eight review roots')
+    args = parser.parse_args()
+    if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
+        parser.error('enable Python assertions')
+    report, _, _ = trace(ROOT, args.roots or ROOTS)
+    if report['summary']['cycle']:
+        parser.error('cycle in dependencies')
+    groups = jobs(report)
+    if args.only:
+        missing = sorted(set(args.only)-groups.keys())
+        if missing:
+            parser.error(f'unknown groups: {missing}')
+        groups = {k: groups[k] for k in args.only}
+    plan = json.dumps(groups, sort_keys=True, indent=2) + '\n'
+    if args.run is None:
+        print(plan, end='')
+        return
+    directory = args.run.resolve()
+    directory.mkdir()
+    (directory/'plan.json').write_text(plan)
+    print(len(groups), 'groups', sum(map(len, groups.values())), 'commands',
+          sha256(plan.encode()).hexdigest(), flush=True)
+
+    def run(k):
+        log = directory / (k+'.log')
+        start = time.monotonic()
+        statuses = []
+        with tempfile.TemporaryDirectory() as tmp, log.open('wb') as out:
+            for cmd in groups[k]:
+                argv = [str(Path(tmp)/'basis.json') if a == 'CERT' else a for a in cmd]
+                result = subprocess.run([sys.executable]+argv, cwd=ROOT, stdout=out,
+                                        stderr=subprocess.STDOUT,
+                                        env=dict(os.environ, PYTHONHASHSEED='0'))
+                statuses.append(result.returncode)
+                if result.returncode:
+                    break
+        (directory/(k+'.json')).write_text(json.dumps(statuses)+'\n')
+        print(k, statuses, round(time.monotonic()-start, 1), flush=True)
+        return statuses == [0]*len(groups[k])
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        results = list(pool.map(run, sorted(groups)))
+    print('Groups with zero exit status:', sum(results), '/', len(results))
+    sys.exit(not all(results))
+
+
+if __name__ == '__main__':
+    main()
