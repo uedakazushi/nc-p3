@@ -32575,6 +32575,167 @@
       "verification": [
         "python3 computations/verify_edge_syzygy_ranks.py"
       ]
+    },
+    {
+      "id": "POLYNOMIAL-FORMAL-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the reduced signed cyclic slice and the reduced Poisson cone the equivariant comparison extends compatibly over every thickening of the quotient origin, preserving the six branch ideals and their sums.",
+      "proof": "sections/polynomial_formal_fiber.tex:thm:polynomial-formal-fiber",
+      "dependencies": [
+        "INTRINSIC-POISSON-CONE",
+        "POLYNOMIAL-NULL-POISSON",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Truncate by powers of the invariant ideal using finite generation of covariants, then use the invariant closed support of any failure. No degree-nine assertion on thickenings."
+      }
+    },
+    {
+      "id": "PULLBACK-SUPPORT-CONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The semistable indexed pullback component is the associated bundle of the ternary support locus in Schur type (3,1) with inverse determinant twist.",
+      "proof": "sections/pullback_scheme.tex:thm:pullback-support-cone",
+      "dependencies": [
+        "ENTIRE-PULLBACK-COMPONENT",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Read the bracket on the cyclic slice and identify its kernel of divergence with the Schur summand."
+      }
+    },
+    {
+      "id": "PULLBACK-CUBIC-IDEAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The rank at most two locus in the pullback cone is cut out scheme-theoretically by the cubic minors of B(x,-) for varying x. Both reduced cones are normal with rational singularities.",
+      "proof": "sections/pullback_scheme.tex:lem:pullback-cubic-ideal",
+      "dependencies": [
+        "PULLBACK-SUPPORT-CONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Resolve by the three-plane and optional kernel line. Use the expected height on the fixed plane, the relative Koszul resolution and polynomial functors of the universal quotient."
+      }
+    },
+    {
+      "id": "PULLBACK-CENTRAL-SCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The scheme intersection of the reduced S(2,3) and R(1,3) components on the AS locus is integral of dimension 59 with rational singularities.",
+      "proof": "sections/pullback_scheme.tex:thm:pullback-central-scheme",
+      "dependencies": [
+        "PULLBACK-SUPPORT-CONE",
+        "PULLBACK-CUBIC-IDEAL",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_all_degree_open.tex:thm:polynomial-rational-central-uniform-regularity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Restrict the center equations on the reduced slice at the polynomial window, then specialize any nonreduced locus to that window."
+      }
+    },
+    {
+      "id": "PULLBACK-COMMON-SINGULARITIES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The pullback and its intersection with the central component have small resolutions and the same singular set C,D,O, with respective tangent dimensions 80,80,90 for both varieties. They are not locally Q-Gorenstein there.",
+      "proof": "sections/pullback_scheme.tex:thm:pullback-common-singularities",
+      "dependencies": [
+        "ENTIRE-PULLBACK-COMPONENT",
+        "PULLBACK-CUBIC-IDEAL",
+        "PULLBACK-CENTRAL-SCHEME"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Split off graph transformations at binary support. Compare canonical degrees 16 and 3 on contracted lines."
+      },
+      "verification": [
+        "python3 computations/verify_pullback_scheme.py"
+      ]
+    },
+    {
+      "id": "PULLBACK-TERNARY-RESTRICTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On S(2,3) every scheme intersection of reduced AS components is recovered from the sum of restricted Poisson ideals on one ternary space. Taking radicals commutes with this restriction.",
+      "proof": "sections/pullback_scheme.tex:thm:pullback-ternary-restriction",
+      "dependencies": [
+        "PULLBACK-CUBIC-IDEAL",
+        "POLYNOMIAL-FORMAL-FIBER",
+        "PULLBACK-SUPPORT-CONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Higher equivariant terms vanish in weight one. The highest weight detects the degree and the restriction retains each multiplicity space."
+      }
+    },
+    {
+      "id": "PULLBACK-PAIRS-REDUCED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Each of the five nonempty pair intersections involving S(2,3) is integral as a scheme. The summands in higher intersections restrict to the prime ideals of the planar images.",
+      "proof": "sections/pullback_scheme.tex:cor:pullback-pairs-reduced",
+      "dependencies": [
+        "PULLBACK-TERNARY-RESTRICTION",
+        "PLANAR-PULLBACK-INTERSECTIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The top weight projection retracts each cone onto its planar restriction. This argument alone does not prove reducedness of sums."
+      }
+    },
+    {
+      "id": "SIXFOLD-SCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The scheme intersection of the six reduced components at the polynomial fiber equals that of S,N,P and is integral. Its ternary model is the cone of conic pencils containing a square, of projective degree 36.",
+      "proof": "sections/sixfold_scheme.tex:thm:sixfold-scheme",
+      "dependencies": [
+        "PULLBACK-PAIRS-REDUCED",
+        "PULLBACK-CUBIC-IDEAL",
+        "PULLBACK-TERNARY-RESTRICTION",
+        "SIXFOLD-FIVE-ORBITS",
+        "PLANAR-PULLBACK-INTERSECTIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use a kernel coordinate on rank two over arbitrary local rings. Exact Hilbert numerators certify a regular quadric on the full coordinate ring."
+      },
+      "verification": [
+        "python3 computations/verify_sixfold_scheme.py"
+      ]
+    },
+    {
+      "id": "SEPTIC-EIGENSCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Projective ternary quadratic fields modulo Euler multiples with finite eigenscheme form the Hilbert open of length seven with no length six on a conic.",
+      "proof": "sections/septic_eigenscheme.tex:thm:septic-eigenscheme",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Resolve by Hilbert-Burch. Reconstruct the unique linear syzygy and exclude common factors by residual length even for nonreduced schemes."
+      },
+      "verification": [
+        "python3 computations/verify_pullback_scheme.py"
+      ]
+    },
+    {
+      "id": "SEPTIC-CONE-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Common-center septic indexed classes and their mutual specializations are projective plane eigenscheme orbits and their specializations on the open. One embedded graph image suffices. Ordinary fibers are conjugacy classes of an explicit semidirect product.",
+      "proof": "sections/septic_eigenscheme.tex:thm:septic-cone-orbits",
+      "dependencies": [
+        "SEPTIC-EIGENSCHEME",
+        "ALL-SEPTIC-CHARTS",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "PULLBACK-SUPPORT-CONE",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Recover the unique cone vertex and the three-plane in families. Normalize the complement coefficient before taking conjugacy classes."
+      },
+      "verification": [
+        "python3 computations/verify_pullback_scheme.py"
+      ]
     }
   ]
 }

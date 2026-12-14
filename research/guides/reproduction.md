@@ -123,6 +123,16 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 （SEVENTEEN-GLOBAL-COVER と SEVENTEEN-DIRECT-COVER 等）は後者の実際の仮定を読む。
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
+### 共通中心七次と引戻し成分の交叉
+
+`python3 computations/verify_pullback_scheme.py` は有理数上で階数1の方向の張る次元と
+平面七点の復元を照合する。非被約例と六点が二次曲線に載る除外例を含む。
+`python3 computations/verify_sixfold_scheme.py` は三文字の六重交叉について
+有理数上で十五個のPlücker式と二十個の三次式から二つのGröbbner基底を求め、
+単項式イデアルの再帰で全次数のHilbert分子を比較する。
+[開部分と境界の証明](../../sections/sixfold_scheme.tex) と
+[固定三文字への制限](../../sections/pullback_scheme.tex)を併用する。
+
 ### 全通常表示と計算の再現
 
 通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。
@@ -154,7 +164,7 @@ quartic_plane_test は呼出元を実行する。Bell の固定出典入力は�
 文献キー、証明環境の外にある計算を抽出する。直接参照と台帳により得た証明の集合を基準とする。
 定理文は定義の借用や後続節の予告も含むため、追加の論理的依存とは数えない。
 `--extended` は数式や列挙を含め定理文の末尾まで参照を取り、新しい起点がなくなるまで反復する。
-既定の八項目では通常表示の反復、非有限残余、例外切断、打切り判定も起点に加える
+既定の八項目では通常表示の反復、非有限残余、例外切断、打切り判定、点グラフ、共通中心七次、引戻し交叉も起点に加える
 （`scripts/replay_classification.py` の SUPPLEMENTS）。到達したブロックの計算と
 証明から節番号を引用した先のファイル内の計算を含む。節番号だけから兄弟定理全てを
 論理的な前提と見なさない。
