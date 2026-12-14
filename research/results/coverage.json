@@ -12799,35 +12799,33 @@
     {
       "id": "SKEW-LINES-SEXTIC-CONNECTION",
       "status": "proved_under_stated_hypotheses",
-      "statement": "If the only lines in a locally planar sextic are two reduced exchanged skew lines, the AS point belongs to a component meeting minimum period one.",
+      "statement": "If the only lines of a sextic AS point graph are two multiplicity-one exchanged skew lines, it has a plane cubic, a pointwise fixed smooth conic or a spatial tangent point. It belongs to a component meeting period one.",
       "proof": "sections/quintic_septic_connection.tex:lem:skew-lines-sextic-connection",
       "dependencies": [
-        "ORBIT-RESIDUAL-GENUS",
-        "QUARTIC-NODE-PERMUTATION",
-        "SINGULAR-QUARTIC-INVERSION",
-        "LOW-DEGREE-PERIOD-CONNECTION",
-        "sections/line_component_as_test.tex:thm:line-component-as-test"
+        "SKEW-LINES-SEXTIC-EXCLUSION",
+        "LOW-DEGREE-PERIOD-CONNECTION"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Base divisors and vanishing second difference on the residual quartic including ribbons, scope of the length-four calculations."
+        "date": "2026-12-14",
+        "scope": "Without excluding the marked cases, force a plane cubic, fixed conic or spatial tangent point. Use the degree-independent opening of the low-degree proof."
       }
     },
     {
       "id": "SEXTIC-THREE-PIECE-REDUCTION",
       "status": "proved_under_stated_hypotheses",
-      "statement": "A generically nonfinite AS component avoiding minimum period one must generically have two exchanged smooth conics meeting transversely at one point and an invariant plane conic meeting each in length two, possibly two exchanged lines.",
+      "statement": "Every degree-six AS curve graph outside the four marked cases must consist of two exchanged smooth conics meeting transversely once and an invariant plane conic meeting each in length two, possibly two exchanged lines.",
       "proof": "sections/quintic_septic_connection.tex:thm:sextic-three-piece-reduction",
       "dependencies": [
-        "SEPTIC-PERIOD-CONNECTION",
-        "SKEW-LINES-SEXTIC-CONNECTION",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "SKEW-LINES-SEXTIC-EXCLUSION",
         "ORBIT-RESIDUAL-GENUS",
         "sections/rational_quartic_exclusion.tex:thm:rational-quartic-exclusion",
-        "sections/binary_sextic_exclusion.tex:cor:point-curve-high-coverage"
+        "sections/binary_sextic_exclusion.tex:cor:point-curve-high-coverage",
+        "sections/line_component_as_test.tex:thm:line-component-as-test"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "No shared trisecant, complete degree and multiplicity counts, pairwise incidence lengths, including concurrent intersections."
+        "date": "2026-12-14",
+        "scope": "No shared trisecant, complete degree and multiplicity counts, pairwise incidence lengths, including concurrent intersections. Use the direct skew exclusion in both partitions. No general point assumption. Include nonreduced common trisecant divisors."
       }
     },
     {
@@ -27651,7 +27649,7 @@
     {
       "id": "LOW-DEGREE-SEVENTEEN-COVER",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Under the fixed as4 assumptions the seventeen components cover surfaces, dimension three, curves of degree at most four and all four marked cases.",
+      "statement": "The seventeen components cover surfaces, dimension three, curves of degree at most four and all four marked cases without graded terminal exhaustion.",
       "proof": "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
       "dependencies": [
         "sections/all_as_semistability.tex:thm:all-as-semistable",
@@ -27680,17 +27678,20 @@
         "sections/isolated_two_curve_reduction.tex:thm:tacnode-length-two",
         "sections/isolated_two_curve_reduction.tex:thm:ribbon-fixed-two",
         "sections/septic_component_closure.tex:prop:twisted-ribbon-component-closure",
-        "sections/isolated_one_curve_reduction.tex:lem:singular-quartic-inversion"
+        "sections/isolated_one_curve_reduction.tex:lem:singular-quartic-inversion",
+        "FOUR-SHIFT-FIXED-LENGTH",
+        "QUARTIC-FIXED-LOCAL-LOSS",
+        "FINITE-ORDER-FIXED-COMPLETE-INTERSECTION"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "The elliptic quartic input is the isolated length-four assertion. In the embedded cases use the exclusions and calculations specified separately at each fixed length."
+        "scope": "Retain the calculation by fixed length on the pure part, separating the loss from the length of the whole fixed scheme. No finite order hypothesis in the cover."
       }
     },
     {
       "id": "HIGH-DEGREE-SEVENTEEN-COVER",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Under the fixed assumptions the same union covers degrees five through seven.",
+      "statement": "The same union covers degrees five through seven without graded terminal exhaustion.",
       "proof": "sections/seventeen_global_cover.tex:lem:high-degree-seventeen-cover",
       "dependencies": [
         "LOW-DEGREE-SEVENTEEN-COVER",
@@ -27699,17 +27700,15 @@
         "sections/quintic_excess_directions.tex:thm:quintic-only-walsh",
         "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
         "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
-        "sections/quintic_septic_connection.tex:lem:skew-lines-sextic-connection",
         "sections/quintic_septic_connection.tex:lem:orbit-residual-genus",
-        "sections/quartic_direct_cover.tex:prop:quartic-quantum-limits",
-        "sections/quartic_direct_cover.tex:thm:quartic-planes",
         "sections/quintic_septic_connection.tex:thm:sextic-three-piece-reduction",
         "sections/binary_sextic_exclusion.tex:cor:point-curve-high-coverage",
-        "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant"
+        "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant",
+        "SKEW-LINES-SEXTIC-EXCLUSION"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the marked reduction, then the two-center classification in degree seven and the residual pointwise arguments in degrees five and six."
+        "scope": "Use the direct skew exclusion for degrees four plus two and two plus two plus two, including the double conic. Keep the separate length-three trisecant and septic tests."
       }
     },
     {
@@ -32410,6 +32409,98 @@
       "verification": [
         "python3 computations/verify_two_edge_determinants.py"
       ]
+    },
+    {
+      "id": "SECANT-LINE-POLARIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two exchanged skew secants of a complete intersection of two quadrics in a one-dimensional AS graph force unequal adjacent polarizations on that quartic.",
+      "proof": "sections/quintic_septic_connection.tex:lem:secant-line-polarization",
+      "dependencies": [
+        "sections/line_component_as_test.tex:thm:line-component-as-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare the two opposite contractions with the simultaneous diagonal restrictions of the pencil."
+      }
+    },
+    {
+      "id": "NODAL-TRACE-SWITCH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a nodal quartic or a digon with fixed length four, two invariant hyperplane systems differing by a nontrivial two-torsion line bundle cannot both have trace zero.",
+      "proof": "sections/quintic_septic_connection.tex:lem:nodal-trace-switch",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the gluing sign on a normalization and treat the three actions at the nodes."
+      },
+      "verification": [
+        "python3 computations/verify_fixed_local_types.py"
+      ]
+    },
+    {
+      "id": "SKEW-LINES-SEXTIC-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Outside the four marked cases, if the only lines in a pure sextic AS graph are two multiplicity-one lines then they meet.",
+      "proof": "sections/quintic_septic_connection.tex:thm:skew-lines-sextic-exclusion",
+      "dependencies": [
+        "SECANT-LINE-POLARIZATION",
+        "NODAL-TRACE-SWITCH",
+        "ORBIT-RESIDUAL-GENUS",
+        "sections/line_component_as_test.tex:thm:line-component-as-test",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-inversion-period-one",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare the residual Cartier intersections, rule out additive Picard groups and use the trace switch or elliptic inversion."
+      }
+    },
+    {
+      "id": "FOUR-SHIFT-SOCLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In a one-dimensional point graph with finite four-shift fixed scheme the local socle dimensions are one, two or three according to the two modules. Gorenstein is equivalent to complete intersection.",
+      "proof": "sections/four_shift_fixed_length.tex:thm:four-shift-socle",
+      "dependencies": [
+        "FOUR-SHIFT-FIXED-LENGTH",
+        "sections/four_shift_fixed_length.tex:lem:fixed-length-two-by-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Dualize the maximal minor resolution. Treat both overlapping parameters on regular and singular surfaces."
+      },
+      "verification": [
+        "python3 computations/verify_fixed_local_types.py"
+      ]
+    },
+    {
+      "id": "QUARTIC-FIXED-LOCAL-LOSS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a pure (2,2) quartic and finite fixed scheme the local loss to the pure part equals the length of the square of the embedded ideal. A noncyclic embedded module forces lengths four and three.",
+      "proof": "sections/four_shift_fixed_length.tex:cor:quartic-fixed-local-loss",
+      "dependencies": [
+        "FOUR-SHIFT-SOCLE",
+        "FOUR-SHIFT-FIXED-LENGTH",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the length bound, the number of differences cutting out a fixed scheme, and the finite orbits of an automorphism fixing a smooth point."
+      }
+    },
+    {
+      "id": "FINITE-ORDER-FIXED-COMPLETE-INTERSECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a one-dimensional graph, finite fixed scheme and finite order four-shift, the fixed scheme is locally a complete intersection of total length zero, four or eight. A locally planar embedded point has length one.",
+      "proof": "sections/four_shift_fixed_length.tex:thm:finite-order-fixed-complete-intersection",
+      "dependencies": [
+        "FOUR-SHIFT-SOCLE",
+        "FOUR-SHIFT-FIXED-LENGTH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Linearize the local action, count generators, and rule out the three-row overlap using the third equation modulo the maximal ideal times the product."
+      }
     }
   ]
 }

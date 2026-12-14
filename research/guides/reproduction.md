@@ -228,7 +228,9 @@ python3 computations/verify_elliptic_reversible_pencil.py
 `python3 computations/verify_four_shift_fixed_length.py` を SymPy と assert が有効な環境で実行する。
 整数係数の比較写像、有理数係数の積イデアル三例と非巡回加群一例、三乗根体での最高テンソルの回転と関係空間、八点の有理Jacobi行列を照合する。
 局所例は AS 窓での実現を保証しない。全域での長さ比較と曲面の冪零構造の評価は
-`sections/four_shift_fixed_length.tex` の証明を用いる。曲面側は次でも再検査できる。
+`sections/four_shift_fixed_length.tex` の証明を用いる。局所型と節点の符号は python3 computations/verify_fixed_local_types.py で検査する。
+有理数上で積イデアル商と二行四列の小行列式商のソクル、正規化の三型の引戻し行列を確認する。
+これらの局所模型のAS点での実現は仮定しない。曲面側は次でも再検査できる。
 
 ```bash
 set -e
