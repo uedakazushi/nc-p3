@@ -250,6 +250,76 @@ def axis(w, position):
     return None
 
 
+def conic_system(q, relations, *, data=False):
+    """Restriction of the rank-one equations to a smooth plane conic, twisted by 2."""
+    h = sp.Matrix.hstack(*q.columnspace())
+    rows = list(h.T.rref()[1])
+    left = h[rows, :].inv()*sp.eye(4)[rows, :]
+    form = left*q*left.T
+    rows = sp.Matrix.vstack(*[(h.T*r).reshape(1, 12) for r in relations])
+    ann = [v.reshape(3, 4) for v in rows.nullspace()]
+    assert len(ann) == 6
+
+    def words(n):
+        return list(combinations_with_replacement(range(3), n))
+
+    def quotient(n):
+        # Canonical projection, modulo the principal quadric.
+        w = words(n)
+        eqs = sp.zeros(len(w), len(words(n-2)))
+        for k, u in enumerate(words(n-2)):
+            for i, j in product(range(3), repeat=2):
+                eqs[w.index(tuple(sorted(u+(i, j)))), k] += form[i, j]
+        return sp.Matrix.vstack(*(v.T for v in eqs.T.nullspace()))
+
+    degree2, degree3 = quotient(2), quotient(3)
+    piv = degree2.rref()[1]
+    mon = [words(2)[j] for j in piv]
+    mult = [degree3[:, [words(3).index(tuple(sorted(w+(i,)))) for w in mon]]
+            for i in range(3)]
+    mat = sp.Matrix.vstack(*(sum((sp.kronecker_product(a[i, :], mult[i])
+                                  for i in range(3)), sp.zeros(7, 20)) for a in ann))
+    assert mat.shape == (42, 20)
+    return (mat, h, form, mon) if data else mat
+
+
+def conic_test(q, relations):
+    return conic_system(q, relations).to_DM().rank() < 20
+
+
+def binary_frames(q, relations):
+    """Return bases in U and Q for the compressed multiplication, or None."""
+    mat, h, form, mon = conic_system(q, relations, data=True)
+    kernel = mat.nullspace()
+    if not kernel:
+        return None
+    if len(kernel) != 2:
+        raise ValueError("Unexpected conic kernel. Check finite-edge assumptions.")
+    variables = sp.symbols("x y z")
+    x = sp.Matrix(variables)
+    quad = (x.T*form*x)[0]
+    basis = sp.Matrix([x[i]*x[j] for i, j in mon])
+    y, z = [v.reshape(4, 5)*basis for v in kernel]
+    k = next(i for i in I if y[i] != 0)
+    s, t = y[k], z[k]
+
+    def frame(v):
+        # Values at [s:t] in the monomial basis are proportional to v on C.
+        n = len(v)
+        powers = [s**(n-1-j)*t**j for j in range(n)]
+        rows = {}
+        for i, j in combinations(range(n), 2):
+            for k, p in enumerate(powers):
+                for a, b, sign in ((i, j, 1), (j, i, -1)):
+                    rem = sp.rem(sp.expand(v[b]*p), quad, *variables)
+                    for w, c in sp.Poly(rem, *variables).terms():
+                        rows.setdefault((i, j, w), [0]*(n*n))[a*n+k] = sign*c
+        m, = sp.Matrix(list(rows.values())).nullspace()
+        return m.reshape(n, n).inv().T
+
+    return h*frame(x), frame(y)
+
+
 def cone_test(q, relations):
     # Write the symmetric tensor as a sum of three rational squares with weights.
     parts = []
@@ -300,7 +370,7 @@ def binary(cut, relations):
     cones = [p+x*q for x, n in det.ground_roots().items() if n >= 2]
     if det.degree() <= 2:
         cones.append(q)
-    return any(a.rank() == 3 and cone_test(a, relations) for a in cones)
+    return any(a.rank() == 3 and conic_test(a, relations) for a in cones)
 
 
 def bisymmetric(w):

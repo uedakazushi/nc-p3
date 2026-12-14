@@ -282,6 +282,14 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 定理名を明記した証明は、間に他の補題を挟んでも指定定理からたどれる。
 
 
+## 四辺有限の二元障害の判定
+
+[二次曲線による判定](../../sections/binary_conic_descent.tex) は
+`python3 computations/verify_binary_conic.py` で有理数上の8例について
+核次元、基底復元、正則表現、二次式による四次小行列式の割切りを照合する。
+`python3 computations/verify_finite_rank_recognition.py` で全体の判定と比較する。
+一般の二元判定では二つの向きをそれぞれ試す。
+
 ## 四辺有限の二十点と二印の検算
 
 ```sh
