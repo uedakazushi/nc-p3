@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v501
+# 依存・一次文献・証明位置 — 2026-12-13 / v502
+
+## 反対二位置の三割線
+
+finite_two_mark_adjacent_lines.tex。python3 computations/verify_two_mark_one_line.py の第二入力も有理数体上で階数24。追加as4入力、全稿組版、形式証明、独立監査、新規性確定なし。
 
 ## 単根と二本の三割線
 

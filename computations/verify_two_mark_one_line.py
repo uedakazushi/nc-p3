@@ -1,4 +1,4 @@
-"""One trisecant and S=cB. Exact rational node factors and odd matrix."""
+"""Trisecants with S=cB. Exact rational node factors and odd matrix."""
 
 from itertools import product
 from sympy import Matrix, Rational, diag, eye, zeros
@@ -15,10 +15,9 @@ def node(P, Q):
     return x, y
 
 
-def verify():
+def check_rank(C, D, R):
     A, B = diag(1, -3), Matrix([[2, 1], [1, 1]])
-    C, D = diag(2, 3), Matrix([[1, 1], [1, 2]])
-    S, R = B, Matrix([[2, 2], [2, 1]])
+    S = B
     assert R.det() / (C * D).det() == S.det() / (A * B).det() == Rational(-1, 3)
     assert C * D != D * C
     u, v = node(R * (C * D).inv(), S * (A * B).inv())
@@ -47,7 +46,13 @@ def verify():
 
     odd = Matrix.hstack(*(column(n) for n in range(32)))
     assert odd.rank() == 24
-    print("PASS: rank-one products and odd rank 24 over Q")
+
+
+def verify():
+    check_rank(diag(2, 3), Matrix([[1, 1], [1, 2]]), Matrix([[2, 2], [2, 1]]))
+    D = Matrix([[2, 1], [1, 1]])
+    check_rank(diag(1, 2), D, D + diag(0, Rational(-5, 6)))
+    print("PASS: both rational inputs have rank-one products and odd rank 24")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,90 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{隣接する二位置から反対二位置へ}
+\label{sec:finite-two-mark-adjacent-lines}
+
+$\delta\ne1$ の許容組で位置0と1に三割線があり、位置2と3にはないと仮定する。
+前節の $A,B,S,H$ に加え、定理\ref{thm:two-mark-trisecant}を使って
+\[
+ C=d_*I+\gamma P,\quad R=d_*D+\tau P,\qquad
+ P=r_0\chi^t,\qquad g=r_0 s_0^t,\quad h=w_0 p_0^t .
+\]
+実際、$P$ の左核は $g$ の左核に等しく、右核は $l$ の核である。
+$m=-C^{-1}gB$ の像も $kr_0$ である。
+$k$ の像を $kv_0=kD^{-1}p_0$ とする。
+
+\begin{lemma}[隣接する二本と残りの辺]
+\label{lem:two-mark-neighbor-lines}
+未知の一般有限非対称AS成分の幾何学的一般点で上の配置なら
+$\alpha\beta\gamma\tau=0$ であり、底の像次元は18以上である。
+\end{lemma}
+\begin{proof}
+辺 $ZT$ の両端には三割線がない。
+補題\ref{lem:two-mark-localized-edge}の八条件より $(X,Y)$ への射影は
+階数8以下である。従って系\ref{cor:two-mark-polar-rank}により底の下界を得る。
+また $d\ge9$ から $X=Y=0$ の非零解がある。
+第\ref{sec:finite-two-mark-line-projection}節の四式は
+\[
+ [A,Z_z]t=-e J^t T_t z,\quad [C,T_t]z=-r_0 s_0^t Z_z t,\qquad
+              Z_z w_0=0,\quad T_t v_0=0 .
+\tag{1}
+\]
+
+四係数全てが非零とする。$S-BA=k^tl^t,\ R-DC=h^tf^t$ が非零なので
+\[
+ \langle w_0\rangle=\langle(\beta B^{-1}-\alpha I)e\rangle,\qquad
+ \langle v_0\rangle=\langle(\tau D^{-1}-\gamma I)r_0\rangle .
+\]
+$w_0$ が $e$ に比例すれば $Bw_0$ も比例し、
+$k^t=-BhD^{-t}$ より $B^t$ が $\ker k$ を保つ。これは位置2の三割線を与える。
+同様に $v_0$ が $r_0$ に比例すれば $D$ が $kp_0$ を保ち、位置3に三割線ができる。
+従ってどちらの対も独立である。
+
+(1) の第一式の像から $Z_z e\in ke$ であり、第二式から $T_t r_0\in kr_0$ である。
+従って $\theta^t w_0=\zeta^t v_0=0$ となる非零の行を使い、
+\[
+              Z_z=a(z)e\theta^t,\qquad T_t=b(t)r_0\zeta^t
+\]
+と書ける。$J^t r_0\ne0,\ s_0^te\ne0$ は $jm,gi$ の非消滅から従い、
+(1) により $a,b$ はともに非零となる。
+第一式を $t=e$ で読むと左辺は零なので $b(e)=0$ である。
+すると第二式で $\theta^t e=0$ となり、$e,w_0$ の独立性に反する。
+\end{proof}
+
+\begin{theorem}[反対二位置の三割線]
+\label{thm:two-mark-opposite-trisecants}
+未知の一般有限非対称AS成分の幾何学的一般点では、
+$\delta\ne1$ の全ての許容組につき、ある反対二位置で両方の結線に第三点がある。
+その二つの第三点は異なる印である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:two-mark-two-trisecants}から、上の配置だけを排除すればよい。
+前補題により、位置順 $(1,0,3,2)$ への変更と二印の順序交換を許せば
+$\beta=0$ としてよい。実際、位置変更で $A,B,S$ は $C,D,R$ になる。
+$\alpha=0$ なら逆順で $S'=S^{-1}=c^{-1}B'$ である。
+$\delta$ と三割線の有無は変わらない。
+
+$S=cB$ なので前節と同じく $A,B,c$ は相異なる固有値の順序を含めて
+八次元既約な入力で、$\delta$ は $c$ と他方の固有値の比である。
+一方、$C,D,R$ の入力は $P$ を射影的に取り倍率を局所固定して
+$P,d_*,\gamma,\tau,D$ の九次元以下である。
+$\delta=\det R/\det(CD)$ はこの入力で決まる。
+先にこちらを選べば $A$ の固有値比を指定するため、
+$A,B,c$ には七自由度しか残らない。具体的には $c,B$ と
+$A$ の相異なる順序付き固有直線を選ぶ。
+従って二つの階数1分解の各一倍率を加えて十八次元以下である。
+十八次元に達し得る入力は一つの既約族で覆われる。
+実際、$P$ の射影類は二本の直線の積であり、$C,D,R$ の可逆性、
+$\delta\ne1$ は開条件で、残りの選択も開集合と二つの倍率である。
+この上界では三割線が他にないことは課さない。
+
+\path{computations/verify_two_mark_one_line.py} の第二入力では
+前節の $A,B,S$ をそのまま使い、
+\[
+ C=\operatorname{diag}(1,2),\qquad D=\begin{pmatrix}2&1\\1&1\end{pmatrix},
+ \qquad R=D+\operatorname{diag}(0,-5/6)
+\]
+とする。$d_*=1,\ P=\operatorname{diag}(0,1),\ \delta=-1/3$ である。
+有理数体上で三段目の階数24を得るため、十八次元の一般入力では $d\le8$ となる。
+前補題の下界と矛盾する。最後に反対二位置で同じ三点が共線になることは
+定理\ref{thm:two-mark-trisecant}の証明の有限性に反する。
+\end{proof}
