@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'cor:septic-required-spectra',
     'thm:triple-fourth-lifts',
     'thm:fourth-simple-intrinsic',
     'cor:fourteen-spectra', 'thm:quarter-triple-conic',

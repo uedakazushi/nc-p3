@@ -10,6 +10,8 @@
 
 ## 通常表示の参照スペクトル
 
+`computations/verify_septic_nakayama.py` は[七次成分の中山](../../sections/septic_nakayama.tex)の全台の整数核と四例の最高係数をSymPyとpython-flintで検査する。
+
 `computations/verify_triple_fourth.py` は[孤立文字四乗](../../sections/triple_fourth.tex)の消去、二次商、双対正規列、追加点、八根の全比較をSymPyで確認する。
 
 `computations/verify_fourth_simple_intrinsic.py` は[四単純根](../../sections/fourth_simple_intrinsic.tex)の全台と飽和長さをSymPyとSingularで検査し、Bell変形と曲線の全係数を再現する。外部入力不要。
