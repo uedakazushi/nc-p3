@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2239。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2240。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-最小位数8の全通常表示は中山四乗が負恒等で射影通常群は指数4以下の有限2群。六型のうち五型を直接決定。達成全類の尽性に使う通常分類を二重二組に限定。
+二重八乗根の偶射影が両方階数3なら片方の直交補は平方。片側の三次切断から混合関係と反対側を復元し、非平方型を直接排除。
+
+EIGHTH-MIXED-RECOVERY、EIGHTH-NO-DISTINCT-FACTORS、EIGHTH-SQUARE-REQUIRED は eighth_hyperplanes.tex。
 
 TRIPLE-EIGHTH-NORMAL-LINE、ONE-DOUBLE-EIGHTH-DESCENT、SIMPLE-EIGHTH-INTRINSIC、EIGHTH-TWO-PLANE-FINITE、EIGHTH-ALL-PRESENTATIONS-RESTRICTED は eighth_intrinsic.tex。
 

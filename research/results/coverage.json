@@ -30574,6 +30574,51 @@
       "verification": [
         "python3 computations/verify_eighth_intrinsic.py"
       ]
+    },
+    {
+      "id": "EIGHTH-MIXED-RECOVERY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the repeated odd eighth spectrum a rank-three even projection determines the mixed row space from a cubic pair, and the remaining cubic pair via sixteen linear equations.",
+      "proof": "sections/eighth_hyperplanes.tex:lem:eighth-mixed-recovery",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rotation and rank three in each off-diagonal block."
+      }
+    },
+    {
+      "id": "EIGHTH-NO-DISTINCT-FACTORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A rank-three even projection cannot have an annihilator with distinct linear factors.",
+      "proof": "sections/eighth_hyperplanes.tex:prop:eighth-no-distinct-factors",
+      "dependencies": [
+        "EIGHTH-MIXED-RECOVERY",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Both charts. One rank-one solution and two degree-four dimensions 36 over the eighth cyclotomic field."
+      },
+      "verification": [
+        "python3 computations/verify_eighth_hyperplanes.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-SQUARE-REQUIRED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If both even projections have rank three, at least one annihilator is a square.",
+      "proof": "sections/eighth_hyperplanes.tex:thm:eighth-square-required",
+      "dependencies": [
+        "EIGHTH-NO-DISTINCT-FACTORS",
+        "EIGHTH-MIXED-RECOVERY",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two symmetric cubics with invertible shifts. Determinant on a hyperplane, rank-one eigenline and transposed secant cases."
+      }
     }
   ]
 }
