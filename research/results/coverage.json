@@ -30229,6 +30229,83 @@
         "date": "2026-12-14",
         "scope": "Finite case uses only the finite assertion. For all nonfinite degrees the direct arguments replace the graded cover. Existing dependencies for the seventeen individual components remain."
       }
+    },
+    {
+      "id": "ELLIPTIC-SPLIT-CLOSED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every central polynomial extension of a smooth elliptic ternary AS base is polystable as a four-window, with connected projective stabilizer the common central-letter torus.",
+      "proof": "sections/intrinsic_elliptic_splits.tex:lem:elliptic-split-closed",
+      "dependencies": [
+        "sections/regular_normal_linear.tex:thm:elliptic-central-line",
+        "sections/regular_normal_linear.tex:cor:elliptic-central-linear-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Smooth contraction determinant, diagonal minimum, unitary twisted rotation and alternating insertion."
+      }
+    },
+    {
+      "id": "INTRINSIC-ELLIPTIC-SPLITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The four elliptic bases of linear orders 3 and 4 construct four components intrinsically. Their full semistable parts consist of six smooth AS orbits, four closed and two open nonclosed.",
+      "proof": "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+      "dependencies": [
+        "ELLIPTIC-SPLIT-CLOSED",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/elliptic_ore_recognition.tex:thm:all-elliptic-ore-windows",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+        "sections/global_component_coverage.tex:lem:central-line-indexed-cancellation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All 36+2 reductions at 109. Lower dimension from orbit and actual constant PBW family. OS1 and AZ2 are not inputs."
+      },
+      "verification": [
+        "python3 computations/verify_elliptic_fixed_ore.py",
+        "python3 computations/verify_intrinsic_elliptic_splits.py",
+        "python3 computations/verify_regular_normal_linear.py"
+      ]
+    },
+    {
+      "id": "SEPTIC-BELL-DIRECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire K_mu Ore family including the exceptional mixed-flip Bell point lies on the septic component, directly by substitution. Its construction and local branch identification need no graded atlas coefficients.",
+      "proof": "sections/septic_component_closure.tex:prop:septic-bell-direct",
+      "dependencies": [
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/global_component_coverage.tex:prop:order-sixteen-c-single-image",
+        "sections/c_ore_bell_boundary.tex:lem:hyperplane-curve-quadratic-rigidity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only the public Ore presentation, Bell comparison and quadratic obstruction are used, not the external origin of K1."
+      },
+      "verification": [
+        "python3 computations/verify_septic_component.py",
+        "python3 computations/verify_septic_bielliptic_forms.py",
+        "python3 computations/verify_c_ore_bell_boundary.py"
+      ]
+    },
+    {
+      "id": "INTRINSIC-COMPONENT-PARAMETERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Naming, membership and generic periods of the seventeen components use the intrinsic septic and four split constructions. No external representative for the five additional components is required.",
+      "proof": "sections/global_as_orbits.tex:thm:global-component-parameters",
+      "dependencies": [
+        "INTRINSIC-ELLIPTIC-SPLITS",
+        "SEPTIC-BELL-DIRECT",
+        "SEVENTEEN-DIRECT-COVER",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Original table and counts retained. Generic minimal Nakayama orders and external labels remain separate."
+      },
+      "verification": [
+        "python3 computations/verify_ternary_inversion_septic.py"
+      ]
     }
   ]
 }

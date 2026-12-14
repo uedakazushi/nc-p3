@@ -2,11 +2,14 @@
 \section{七次族の閉包と低次数の三つの族}
 \label{sec:septic-component-closure}
 この節では固定as4の全分類を使わない。接次元3の証明では次節の三生成商の結果を使う。
-$\mathcal D$ は定理\ref{thm:seventeen-distinct-as-components}までの既知十七成分の和とする。
+ここからの直接証明では、十二成分の表に、以下の七次族の閉包と
+定理\ref{thm:intrinsic-elliptic-splits}の四成分を加えた和を $\mathcal D$ とする。
+以下では七次族の閉包自身を $\mathcal C_{65}$ として構成し、
+固定出典から構成した同名の成分との比較は別に行う。
 
 \begin{theorem}[七次族の閉包]\label{thm:septic-component-closure}
 定理\ref{thm:septic-bielliptic-forms}の滑らかな七次族の四枠を動かした閉包は
-$\mathcal C_{65}$ に等しい。従って同成分で一般の点曲線は滑らかな種数5の七次であり、
+それ自身が射影次元65のAS成分 $\mathcal C_{65}$ である。一般の点曲線は滑らかな種数5の七次であり、
 整な七次の全AS点がこの成分に入る。
 \end{theorem}
 \begin{proof}
@@ -40,12 +43,39 @@ $h$ と補文字の消える直線上は全四辺で対角対応となる。
 
 両切断の左右核の全積を同じ語順で重ねた200行の階数は有理数上190である（同コード）。
 従って射影接次元は $255-190=65$、実在する上記閉包の次元と一致する。
-この点は滑らかでその閉包自身が唯一の通過成分である。不変直線があるので
-定理\ref{thm:all-quantum-components-covered}から既知成分である。
-定理\ref{thm:twelve-distinct-as-components-period-one}の表、
-定理\ref{thm:thirteenth-smooth-sixty-five-component}, \ref{thm:fourteenth-open-orbit-component}、
-系\ref{cor:fifteenth-conjugate-open-orbit-component}と定理\ref{thm:seventeen-distinct-as-components}
-で65次元は一つだけである。整な特異七次には定理\ref{thm:integral-septic-boundary}を使う。
+この点は滑らかでその閉包自身が唯一の通過成分である。定理\ref{thm:twelve-distinct-as-components-period-one}の表に
+65次元はない。整な特異七次には定理\ref{thm:integral-septic-boundary}を使う。
+\end{proof}
+
+\begin{proposition}[七次成分内のOre直線]\label{prop:septic-bell-direct}
+命題\ref{prop:order-sixteen-c-single-image}の $K_\mu$ は全て前定理の七次成分に入る。
+特に、Bell境界の $a^2=-1$ における定理\ref{thm:c-ore-sixty-five-component}の
+二枝の同定には、通常源の係数表を要しない。
+\end{proposition}
+\begin{proof}
+$i^2=-1$ とし、前定理の八係数で
+\[
+          \lambda=0,\qquad F=0,\qquad G=(\mu/i)r^2,\qquad D=h^2
+\]
+を取る。二位置の補文字 $x,y$ を同じ文字 $X$ と読むと、三交換子のほかは
+\[
+          X^2=h^2,\qquad Xr=rX,\qquad Xs+sX=(\mu/i)r^2 .
+\]
+転置で関係空間は同じである。$u=s,\ b=h,\ c=iX,\ t=r$ とすれば
+正確に $K_\mu$ の六関係になる。この族の全次数AS性は同命題の
+量子平面上の二回のOre拡大の証明だけを使う。
+従って三次・四次の交叉は所定の次元であり、前定理の開部分への代入である。
+$\mu=0$ でBell代表への単項変換は命題\ref{prop:c-ore-bell-positive-incidence}の冒頭による。
+これで同点に七次成分が通るので、定理\ref{thm:c-ore-sixty-five-component}で
+七次元の形式横断枝の存在が保証され、同定理の二次障害による全形式環の証明を使える。
+$\mu\ne0$ では同定理末尾の接次元上界65とここでの包含で一意性を得る。
+どちらの計算も \path{computations/verify_c_ore_bell_boundary.py} の公開入力で足りる。
+
+従って系\ref{cor:nonquantum-split-all-components}から
+定理\ref{thm:all-quantum-components-covered}への不変直線の議論で、
+この65次元成分を直接使える。前定理の証明には不変直線の成分被覆を使っていない。
+一方、固定出典も採用する場合は $K_1$ での一意性により
+定理\ref{thm:thirteenth-smooth-sixty-five-component}による成分と一致する。
 \end{proof}
 
 \begin{corollary}[五次成分から七次族へ]\label{cor:genus-two-in-septic-closure}

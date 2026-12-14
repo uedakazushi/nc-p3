@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2235。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2236。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-十七成分の上界から通常graded分類の38終端の尽性を除去。反転九型等で平面三次、節点・尖点で量子極限、四角形半回転で負成分を得た。個別証人の入力は維持。
+七次族と楕円三次の中心拡大で追加五成分を内部構成。Bell境界を含むOre直線を七次表示に直接代入。成分数・全点所属・一般周期の証明から五成分の外部証人を除いた。
+
+ELLIPTIC-SPLIT-CLOSED と INTRINSIC-ELLIPTIC-SPLITS は intrinsic_elliptic_splits.tex、SEPTIC-BELL-DIRECT は septic_component_closure.tex、INTRINSIC-COMPONENT-PARAMETERS は global_as_orbits.tex。
 
 QUARTIC-PLANES、QUARTIC-QUANTUM-LIMITS、SQUARE-HALF-TURN-NEGATIVE は quartic_direct_cover.tex。SEVENTEEN-DIRECT-COVER は seventeen_global_cover.tex。
 
