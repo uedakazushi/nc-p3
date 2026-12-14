@@ -26544,11 +26544,12 @@
         "TWO-MARK-ONE-ZERO",
         "TWO-MARK-FIXED-COMMUTATOR",
         "TWO-MARK-SINGULAR-TYPES",
-        "TWO-MARK-MINIMAL-TWENTY"
+        "TWO-MARK-MINIMAL-TWENTY",
+        "TWO-MARK-EQUALITY-WEIGHTS"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Count the factors, reverse the marks and exclude a common eigendirection."
+        "date": "2026-12-14",
+        "scope": "Use the minimal dimension twenty and the distinct roots before counting the two product factors. The reverse kernel forces a commuting pair."
       }
     },
     {
@@ -26558,12 +26559,13 @@
       "proof": "sections/finite_two_mark_nine.tex:lem:two-mark-simple-column",
       "dependencies": [
         "TWO-MARK-SIMPLE-RATIO",
-        "TWO-MARK-POLE",
-        "TWO-MARK-SINGULAR-TYPES"
+        "TWO-MARK-SINGULAR-TYPES",
+        "TWO-MARK-COLUMN-PENCIL",
+        "TWO-MARK-TRACE-RATIO"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Recover the conjugacy from one column or use the effective pole on the exceptional irreducible family."
+        "date": "2026-12-14",
+        "scope": "Use the common eigenline pencil at every nonzero parameter. The forbidden first line gives the condition on C."
       }
     },
     {
@@ -26575,11 +26577,13 @@
         "TWO-MARK-EIGHT",
         "TWO-MARK-ONE-ZERO",
         "TWO-MARK-SIMPLE-COLUMN",
-        "TWO-MARK-AXIS-EXTENSION"
+        "TWO-MARK-AXIS-EXTENSION",
+        "TWO-MARK-COLUMN-FIXED",
+        "TWO-MARK-SIMPLE-RATIO"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Normalize the recovered symmetric form and apply the opposite exchange extension theorem."
+        "date": "2026-12-14",
+        "scope": "Rotate to the vanishing contraction, apply both intertwiners and extend the axis."
       }
     },
     {
@@ -35371,6 +35375,38 @@
       },
       "verification": [
         "python3 computations/verify_two_mark_overlap.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-COLUMN-FIXED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "D=C、u=I、A,B非可換、S非スカラー、Fの根ρと1が異なるとする。可逆なrがFr=rYᵗとABr=r(BA)ᵗを満たすとき交換対称形に移り三段目の固定核は8次元以上。",
+      "proof": "sections/finite_two_mark_nine.tex:lem:two-mark-column-fixed",
+      "dependencies": [
+        "TWO-MARK-SINGULAR-CENTRALIZER",
+        "TWO-MARK-BINARY-SIXTEEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Normalize the symmetric form by congruence and count the fixed variables and alternating equations without assuming AS."
+      }
+    },
+    {
+      "id": "TWO-MARK-COLUMN-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "上の底でFr=rYᵗを課し、CがFの1固有直線を保たず、AB,(BA)ᵗがF,Yᵗのρ固有直線で同じ固有値を持つとする。r=diag(1,t)で行列式は非零定数倍の(αt−β)⁸。可逆域の核は第二の絡み合い成立時に限り非零で次元8。",
+      "proof": "sections/finite_two_mark_nine.tex:prop:two-mark-column-pencil",
+      "dependencies": [
+        "TWO-MARK-COLUMN-FIXED",
+        "TWO-MARK-POLE",
+        "TWO-MARK-BINARY-SIXTEEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the pole at eigenvalue one, the fixed kernel and the two specializations where a coefficient vanishes. No genericity assumption on the other eigenvalue of AB."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_one_line.py"
       ]
     }
   ]

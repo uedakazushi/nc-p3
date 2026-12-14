@@ -10,6 +10,8 @@
 
 ## 三割線と許容組
 
+`python3 computations/verify_two_mark_one_line.py` は[共通固有方向の鉛筆](../../sections/finite_two_mark_nine.tex)の5例を有理係数多項式で検算し、既存の一辺の階数も調べる。
+
 `python3 computations/verify_two_mark_overlap.py` は[重根の重なり](../../sections/finite_two_mark_overlap.tex)で八係数の規格化、定数項、非対角の十変数と四次元切断、対角の四行列式と核の二射影を確認する。
 
 `python3 computations/verify_two_mark_single_edge.py` は単冪積の枝と可換対の二枝の有理入力で二段目の積と三段目の階数24,28,26を検算する。単冪積の枝では各分解に行の一自由度と倍率がある。

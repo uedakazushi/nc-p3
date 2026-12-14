@@ -4,8 +4,11 @@
 
 引き続き未知の一般有限非対称成分の幾何学的一般点で
 $d=8+l$ の許容二印を仮定し、$D_1=0$ とする。
-前節の $P,M_1,M_2$ を用いる。四積の固有値は $1,\rho$ で
+定理\ref{thm:two-mark-minimal-twenty}より底の像次元は20である。
+定理\ref{thm:two-mark-equality-weights}と定理\ref{thm:two-mark-unit-trace}により
+四積の固有値は $1,\rho$ で
 $\rho\ne0,1$ である。$A,B,F$ の像次元を $n$ とする。
+補題\ref{lem:two-mark-trace-ratio}の $P,M_1,M_2$ を用いる。
 以下で直線の保存は射影的に読む。
 
 \begin{lemma}[比例と二つの可逆因子]
@@ -23,7 +26,7 @@ $F\ne Y$ なら $\rho,F,Y$ に5、交換子に5で $n\le10$ であり、
  \det[F,AB]\ne0,\qquad \det[Y,BA]\ne0 .
 \tag{1}
 \]
-実際、前節 (2) の $A,B$ と
+実際、第\ref{sec:finite-two-mark-unit-trace}節 (2) の $A,B$ と
 $F=I+\tfrac1{18}\left(\begin{smallmatrix}2&-1\\2&-1\end{smallmatrix}\right)$
 なら $\rho=19/18$、三値は $-1/18,-1/162,-1/162$ である。
 特に二組でそれぞれ固有直線の共有がない。
@@ -73,6 +76,120 @@ $F=Y$ の場合も $n=9$ で全自由度が必要である。
 同じく不可能である。
 \end{proof}
 
+\subsection{固有直線上の一致を検出する鉛筆}
+次の二命題では成分や像次元を仮定しない。
+二印の底で $D=C,\ u=I$ とし、$A,B$ は非可換、$S$ は非スカラーとする。
+$E=F$ の二根を $\rho,1$（$\rho\ne 1$）とし、可逆な $r$ に対し
+$Fr=rY^t,\ v=I-F,\ s=r^{-1}v$ とする。
+
+\begin{lemma}[二つの絡み合いによる固定部分]
+\label{lem:two-mark-column-fixed}
+$ABr=r(BA)^t$ なら、基底変更で第\ref{sec:finite-two-mark-axis}節の
+交換対称形 (1) になり、三段目の核は少なくとも八次元である。
+\end{lemma}
+\begin{proof}
+$Q=(AB)^{-1}r=r(BA)^{-t}$ とすると $Fr=rY^t$ から
+\[
+                  SQ=QS^t,\qquad ABQ=Q(BA)^t .
+\]
+$S$ は非スカラーなので第一式から $Q$ は対称である。
+実際、転置して引けば交代部分も同じ式を満たし、
+非零の交代行列 $J$ に対し $SJ=JS^t$ なら成分比較で $S$ はスカラーになる。
+$u=I$ を保つ同時基底変更で $Q$ は合同で変わるので $Q=I$ にできる。
+従って $AB=A^t B^t$ である。
+$A=A_0+aJ,\ B=B_0+bJ$ と対称部分と標準交代行列の倍に分ければ
+$aJB_0+bA_0J=0$ となる。
+$a\ne0$ なら $B=-(b/a)\operatorname{adj}A$ で可換となり、
+$a=0$ なら $A$ の可逆性から $b=0$ である。
+
+よって $A,B$ は対称で、$r=AB$、$g=A=h^t$ となる。
+$gi=h^tf^t$ から $i=f^t$ でもある。$D=C$ なので
+$j=vC=l$、$k=-C^{-1}r=m$ でもある。
+交換に固定される三段目の変数20個に対し式は高々12個である。
+実際 $X,Z$ は対称、$Y,T$ は互いに移り、位置0と2の式はそれぞれ
+残る二位置に交代で二成分ずつ、位置1と3の式は互いに移る。
+\end{proof}
+
+\begin{proposition}[共通固有方向での八乗公式]
+\label{prop:two-mark-column-pencil}
+$C$ は $F$ の固有値1の直線を保たないとする。
+$F,Y^t$ の順序付き固有基底（$\rho,1$ の順）で、それぞれ
+\[
+ AB=\begin{pmatrix}\lambda&\alpha\\0&\mu\end{pmatrix},\qquad
+ (BA)^t=\begin{pmatrix}\lambda&\beta\\0&\mu\end{pmatrix}
+\]
+とする。$\lambda=\mu$ も許す。$r$ をこの二基底間の
+$\operatorname{diag}(1,t)$ とすると、ある $c_*\ne0$ に対し三段目の行列は
+\[
+                  \det M(t)=c_*(\alpha t-\beta)^8 .
+\]
+従って可逆な $r$ 全体で、三段目の核が非零であることは
+$ABr=r(BA)^t$ と同値であり、そのとき核次元はちょうど8である。
+\end{proposition}
+\begin{proof}
+一般の $r$ の共通倍率は補題\ref{lem:two-mark-binary-sixteen}の
+$u'=r(BA)^{-t}$ の倍率であり、行列の階数も行列式も変えない。
+$s$ は $t$ に依存しない。$M(t)$ は $h,k$ だけが動く一次の鉛筆で、
+一次係数は階数1の二行二列行列各四個を並べた部分に限られる。
+従って行列式は高々八次である。
+
+\paragraph{最高次係数}
+まず $\alpha\ne0$ とする。$t$ の八次係数は非零である。
+実際、$\det u'$ は $t$ の定数倍なので、これは
+$\Psi$ が $t=\infty$ の固有値1の極で非零という条件である。
+補題\ref{lem:two-mark-pole}の $H=C^{-1}FC$ については $C$ の仮定を使える。
+$Y^t$ の第一固有列の転置を $\eta$、$F$ の第一固有列を $w$ と書く。
+$G=B^{-1}YB$ の固有値1の直線は $B^{-1}\ker\eta$ である。
+$BA$ は $\ker\eta$ を保つので $A$ がこの $G$ の直線を保っても
+$B$ が保っても、両行列は $\ker\eta$ を保つ。
+すると $\eta AB=\eta BA=\lambda\eta$ であり、
+$\eta S=\rho\lambda\eta$ より $\eta F=\rho\eta$ となる。
+これは $F$ の固有基底で $\alpha=0$ を意味する。よって極の条件が揃う。
+
+$\beta\ne0$ なら $t_0=\beta/\alpha$ で
+補題\ref{lem:two-mark-column-fixed}を使える。
+核次元以上の位数で行列式が消えるので、八次の全てを使い切る。
+従って核次元も8である。
+
+\paragraph{一方の係数が零の場合}
+$\alpha\ne0,\ \beta=0$ とする。$BA$ と $Y$ は可換なので $S$ は対角化可能で、
+非スカラー性から $\rho\lambda\ne\mu$ である。従って $\eta w\ne0$ で
+\[
+             S=\mu I+(\rho\lambda-\mu)\frac{w\eta}{\eta w}.
+\]
+$AB$ と $w,\rho$ を固定し、$A$ を動かして $B=A^{-1}(AB)$、
+$\eta=\xi A$（$\xi$ は固定した $AB$ の左 $\lambda$ 固有行）とし、
+上式で $S$ を動かす。初期値に戻り、$Fw=\rho w,\ \eta Y=\rho\eta$ と
+両行列式 $\rho$ は保たれる。$\beta=0$ なら $BA$ は $S$ と可換で
+$w$ を保ち、その固有値は $\lambda$ である
+（$Y$ は $S$ の $\rho\lambda$ 固有直線で $\rho$ 倍）。
+よって $Aw$ が $AB$ の唯一の $\lambda$ 固有直線に入り、一般の $A$ では起こらない。
+残る非消滅条件は開で、固有基底は局所的に延長できる。
+最高次係数を $\alpha^8$ で割って $c_*$ とすれば公式が特殊化する。
+
+$\alpha=\beta=0$ なら $S$ は相異なる二根を持ち、
+$AB,BA$ はともにその順序付き固有直線で $\lambda,\mu$ 倍となり矛盾する。
+$\alpha=0,\ \beta\ne0$ では位置1と3を交換する。
+新しい $A,B,S$ は $A^t,B^t,S^t$ で、$u,u'$ が交換される。
+新しい $F$ は $(BA)^t Y^t(BA)^{-t}$、
+新しい $Y^t$ は $(AB)^{-1}F(AB)$ なので両係数の零非零が入れ替わる。
+$E$ は変わらず、新しい $u$ を $I$ に戻す基底変更でも
+$C$ と $E$ の直線条件は保たれる。従って各 $t\ne0$ で核は零である。
+ここで行列式が定数であることを確認する。
+$AB$ と $F$ は可換なので $S$ は単純二根であり、再び $\eta w\ne0$ である。
+$\beta\ne0$ のまま先の変形を行えば、$\alpha=0$ は
+$\xi A$ が $\xi$ に比例する条件なので一般には起こらない。
+定数項を $\beta^8$ で割った公式を特殊化すると、行列式は定数となり、
+$t\ne0$ での非消滅より結論を得る。
+\end{proof}
+
+\paragraph{係数の照合}
+\path{computations/verify_two_mark_one_line.py} では有理数上で
+二係数非零、片方ずつ零、$AB$ または $S$ が非自明なJordan型の
+五例を使い、$t$ を不定元のまま照合する。
+一般の係数に対する証明は上の鉛筆の議論で完結している。
+
+\subsection{等号の排除}
 \begin{lemma}[共通の一列から全行列へ]
 \label{lem:two-mark-simple-column}
 位置交換を許せば $u,r$ は可逆であり、$u=I$ とした座標で
@@ -102,37 +219,13 @@ $M_1=M_2$ は $AB$ と $r(BA)^t r^{-1}$ が $w$ で一致することを与え�
 共通の値が $w$ の外にあれば、両行列は跡と行列式が等しいので
 Cayley--Hamiltonの式から一致する。
 
-\paragraph{共通の列が固有方向の場合}
-$Y^t$ の $\rho$ 固有列を転置した行の直線を $\eta$ とする。
-このとき $AB$ は $w$ で、$BA$ は左から $\eta$ で同じ固有値
-$\lambda$ を持ち、$S$ もそれぞれ固有値 $\rho\lambda$ を持つ。
-$AB$ の残る固有値を $\mu$ とする。$\det S=\rho\det AB$ なので
-$S$ の他の固有値は $\mu$ である。
-$\eta w\ne0$ なら
-\[
-                   S=\mu I+(\rho\lambda-\mu)\frac{w\eta}{\eta w}.
-\tag{4}
-\]
-従って $A,B$ と $\rho$、固有値の有限選択で $n\le9$ である。
-$\eta w=0$ なら $\rho\lambda=\mu$ であり $AB$ は異なる二根を持つ。
-$AB$ を先に取り、$\eta$ はその左 $\lambda$ 固有行に右から $A$ を掛けたものなので
-$\eta w=0$ は $A$ に一条件を課す。$\rho$ は決まり、$S$ は
-$\rho\lambda I$ に $w\eta$ の倍を加える一自由度なので $n\le8$ である。
-
-従って (4) で $n=9$ が必要で、$AB$ の順序付き固有値と固有直線、
-$A,\rho$ の既約な入力を全て使う。さらに $E$、比例する $C,D$ と
-両積の分解も全て自由である。特に他を固定した $u'=r(BA)^{-t}$ の
-可逆な絡み合い全体で $\det M=0$ が必要である。
-補題\ref{lem:two-mark-pole}を固有値1の極に適用する。
-一般の $C$ は $E$ の固有直線を保たず、$D$ はその倍である。
-$G=B^{-1}SA^{-1}$ の固有値1の直線を $A,B$ のいずれも保たないことも
-一般に成り立つ。実際、前節 (2) の $A,B$ で
-$\lambda=2,\mu=3,\rho=5$ とすると $w=ke_1,\ \eta=k(1,1)$ なので
-\[
- S=\begin{pmatrix}10&7\\0&3\end{pmatrix},\qquad
- G=\begin{pmatrix}5&0\\7/3&1\end{pmatrix}
-\]
-となり、$A,B$ は第二直線を保たない。従って極の値は非零で矛盾する。
+残る場合、$AB$ の $w$ 上の固有値を $\lambda$ とすれば
+$(BA)^t$ は $r^{-1}w$ 上で同じ固有値を持つ。
+$C$ は $E$ の固有値1の直線を保たない。
+実際、そこでは $v,s$ がともに零なので補題\ref{lem:two-mark-singular-types}の
+第一の禁止条件が使える。位置1と3の $q$ の逆倍率で $D=C$ とする。
+$A,B,g,h$ は変わらないので $u,r$ も変わらない。
+$d>0$ より命題\ref{prop:two-mark-column-pencil}が (3) を与える。
 \end{proof}
 
 \begin{theorem}[九次元と成分の超過次元]
@@ -145,22 +238,10 @@ $\lambda=2,\mu=3,\rho=5$ とすると $w=ke_1,\ \eta=k(1,1)$ なので
 である。
 \end{theorem}
 \begin{proof}
-定理\ref{thm:two-mark-eight}の等号を仮定して前補題を使う。
-$Q=(AB)^{-1}r=r(BA)^{-t}$ とすると $Fr=rY^t$ から
-\[
-                  SQ=QS^t,\qquad ABQ=Q(BA)^t .
-\]
-$S$ は非スカラーなので第一式から $Q$ は対称である。
-実際、転置して引けば交代部分も同じ式を満たす。
-$u=I$ を保つ同時基底変更で $Q$ は合同で変わるので $Q=I$ にできる。
-従って $AB=A^t B^t$ である。
-$A=A_0+aJ,\ B=B_0+bJ$ と対称部分と標準交代行列の倍に分ければ
-$aJB_0+bA_0J=0$ となる。
-$a\ne0$ なら $B=-(b/a)\operatorname{adj}A$ で可換となり、
-$a=0$ なら $A$ の可逆性から $b=0$ である。
-
-よって $A,B$ は対称で、$r=AB$、$g=A=h^t$ となる。
-$gi=h^tf^t$ から $i=f^t$ でもある。前々節末尾と同じ逆倍率で
-$D=C$ として対称性を保てるので、隣接式から $j=l,\ k=m$ を得る。
-定理\ref{thm:two-mark-axis-extension}に反し、等号は不可能である。
+定理\ref{thm:two-mark-eight}の等号を仮定し、
+定理\ref{thm:two-mark-one-zero}により巡回して $D_1=0$ とする。
+補題\ref{lem:two-mark-simple-ratio}と補題\ref{lem:two-mark-simple-column}により
+$u=I$ として (3) を得る。後者の証明通り $S$ は非スカラーで $D=C$ にできる。
+従って補題\ref{lem:two-mark-column-fixed}で底に交換対称性が生じ、
+定理\ref{thm:two-mark-axis-extension}に反する。
 \end{proof}
