@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v492
+# 依存・一次文献・証明位置 — 2026-12-13 / v493
+
+## 許容二印の重みの消滅
+
+finite_two_mark_zero_weight.tex。python3 computations/verify_two_mark_scalar_trace.py は SymPy 1.14.0、標数零の十二変数の有理関数体で八成分全てを照合。追加as4入力、全稿組版、形式証明、独立監査、新規性確定なし。
 
 ## スカラー積の二形式
 

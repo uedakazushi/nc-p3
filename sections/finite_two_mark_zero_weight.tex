@@ -1,0 +1,146 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{中間係数と許容二印の重みの消滅}
+\label{sec:finite-two-mark-zero-weight}
+
+前節の $P$ の符号を定数係数の式 (1) に合わせる。
+\[
+ A_*=\tfrac12((\operatorname{tr}B)A-(\operatorname{tr}A)B),\qquad
+ C_*=\tfrac12((\operatorname{tr}D)C-(\operatorname{tr}C)D)
+\]
+と置く。
+
+\begin{lemma}[四乗根の一次係数]
+\label{lem:two-mark-scalar-middle}
+前節の可逆な入力で
+\[
+ \begin{aligned}
+     P(\lambda)&=(q_0+\lambda q_1+\lambda^2 q_2)^4,\\
+     q_0&=\Delta(A,C)\Delta(B,D),\qquad
+     q_1=-q_0-\Delta(A_*,C_*) .
+ \end{aligned}
+\tag{1}
+\]
+ここで可換対を $A=aI+xU,\ B=bI+yU,\ C=cI+zV,\ D=d_0I+wV$
+と書くパラメータ空間上で、$q_2$ は
+$\epsilon(H)\epsilon(J)$ と可逆な正則関数の積である。
+$U,V$ は跡零とする。
+\end{lemma}
+\begin{proof}
+一般入力の関数体で前定理と同様に、零点の重複度から
+$P$ は二次式の四乗である。可換対はそれぞれスカラーを法として比例するので
+定数項は $q_0^4$、従って四乗根の定数項を $q_0$ に取れる。
+その係数は低次からの比較で関数体に属する。
+パラメータ環は多項式環の局所化で正規だから、最高次の式 (2) から
+$q_2/(\epsilon(H)\epsilon(J))$ とその逆数はともに正則である。
+
+\paragraph{八次元の戻り写像}
+残る $4q_1/q_0=P'(0)/P(0)$ を計算する。二対を同時対角とし、
+各行列の対角成分の差を1としてよい。
+実際、補題\ref{lem:two-mark-flag-lines}より $P$ は各行列について
+四次斉次である。あるいは同補題の行列変換の倍率だけを使えばよい。
+右辺の候補 $-4-4\Delta(A_*,C_*)/q_0$ も各倍率に不変である。
+対角成分を順に $(a+1,a),(b+1,b),(c+1,c),(d_0+1,d_0)$ とし、
+\[
+         \eta=u_{11}(u^{-1})_{11}-r_{11}(r^{-1})_{11}
+\]
+と置く。すると $q_0=\eta^2,\ \Delta(A_*,C_*)=(b-a)(d_0-c)\eta$ である。
+
+前節の最低次の計算と同じ行列変換後、
+$Y,T$ の行列値の非対角成分を入力とする。
+第一、第三組で $Y,T$ の対角成分を解き、$Z,X$ の非対角成分を求める。
+この入力項の共通因子 $\lambda$ を外した写像を $L_1$ とする。
+次に第二、第四組で $Z,X$ の対角成分を解き、
+$Y,T$ の非対角成分を求める写像を $L_2$ とする。
+消去で使った対角ブロックは全て一定かつ一般に可逆である。従って
+\[
+       P(\lambda)/P(0)=\det(I-\lambda L_2 L_1).
+\]
+
+\paragraph{跡の厳密計算}
+$\mathbb Q$ 上で四つの対角パラメータと $u,r$ の八成分を独立変数とし、
+次の二組の項を使う。$y,t,x,z$ の添字を $i,l,n,j$ とする。
+第一段の入力の成分 $v=(Y_i)_{nj},\ w'=(T_l)_{nj}$ について
+\[
+ \begin{aligned}
+  &-A_l B_l(r^{-1})_{ln}D_n v+(u^{-1})_{in}C_n w',\\
+  &-u_{jl} A_l B_l v/C_j+r_{ji}w'/D_j
+ \end{aligned}
+\]
+を順に $n,j$ で和を取る。第二段では $v=(Z_j)_{il},\ w'=(X_n)_{il}$ として
+\[
+ \begin{aligned}
+  &u_{ni} A_i v+B_i(r^{-1})_{ij}D_j C_j w',\\
+  &-r_{nl}v/B_l-(u^{-1})_{lj}C_jD_j w'/A_l
+ \end{aligned}
+\]
+を順に $i,l$ で和を取る。これらは前節 (3) の交換子以外の項である。
+各段で $i=l,\ n=j$ の二式を零と置いて入力の対角成分を補い、
+残る和の負を第一段では $A_i-A_l,B_l-B_i$、
+第二段では $C_n-C_j,D_j-D_n$ で割って順に $Z,X$ と $T,Y$ を得る。
+八つの単位入力で戻った同じ成分を足すと
+\[
+        \eta\bigl(\operatorname{tr}(L_2 L_1)-4\bigr)=4(b-a)(d_0-c).
+\]
+有理関数としてのこの等式の検証は
+\path{computations/verify_two_mark_scalar_trace.py} である。
+これで (1) を得る。分母を払った恒等式なので、
+重根やスカラーを含む可逆入力全体に及ぶ。
+\end{proof}
+
+\begin{theorem}[全許容二印で両重みが零]
+\label{thm:two-mark-zero-weight}
+未知の一般有限非対称成分の幾何学的一般点では、全ての許容二印について
+\[
+        b_{pq}=b'_{pq}=0 .
+\]
+従って各印には非許容の相手があり、これらの相手だけで
+$b,b'$ の行和がそれぞれ1になる。
+\end{theorem}
+\begin{proof}
+非零なら定理\ref{thm:two-mark-scalar-weight}により前補題が使える。
+$u=I$ とし、同補題の表示で $U,V$ はいずれも非零に取る。
+核次元が9以上だから、$\lambda$ の値を固定しても (1) の四乗根は
+パラメータ上で三重以上に消える。
+また定理\ref{thm:two-mark-scalar-symmetric}から
+$q_0=0$ かつ $\epsilon(H)=\epsilon(J)=0$ である。
+$q_2$ は従って二重以上に消える。
+\[
+   \rho=bx-ay,\qquad \sigma=d_0 z-cw,\qquad \theta=\Delta(U,V)
+\]
+と置くと $q_0=xyzw\theta^2,\ \Delta(A_*,C_*)=\rho\sigma\theta$ である。
+ゆえに $\rho\sigma\theta=0$ であり、
+\[
+          (1-\lambda)\,d q_0=\lambda\,d(\rho\sigma\theta)
+\tag{2}
+\]
+も必要である。
+
+\paragraph{比例対がない場合}
+$\rho\sigma\ne0$ なら $\theta=0$ なので (2) から $d\theta=0$ である。
+$V,U$ の跡零変動により $Ur=rU^t,\ Vr^t=r^t V^t$、
+$r$ の左からの変動により $[rU^t r^{-1},V]=0$ を得る。
+よって $[U,V]=0$ である。
+補題\ref{lem:two-mark-singular-centralizer}で $P=Q=U$ が非自明解となる。
+これは定理\ref{thm:two-mark-smooth-base}に反する。
+
+\paragraph{比例対がある場合}
+$H,J$ の対称性はそれぞれ $Br A^t,Dr^t C^t$ の対称性に等しい。
+実際、$H=B^{-1}r^t A^{-t},\ J=-D^{-1}r C^{-t}$ に対し、
+可換性を使い両側から $AB,CD$ とそれらの転置で合同を取ればよい。
+従って一対でも比例すれば $r$ は対称である。
+$r$ が対称なら上の二条件は
+$\rho\epsilon(Ur)=\sigma\epsilon(Vr)=0$ となる。
+特に $C,D$ が比例し $A,B$ が比例しないなら $Ar,Br$ が対称である。
+可換性から $BA^{-1}r$ も対称であり、$Er$ は対称なので
+系\ref{cor:two-mark-axis-test}に反する。
+ここで $D=C$ への逆倍率と $u=I$ への復帰は $r$ を定数倍するだけである。
+逆の場合も同時交換を使える。実際、交換と $u=I$ への復帰で
+$r$ は $-\lambda r^t$ になる。
+
+両対とも比例すれば $Ar$ または $Cr$ が対称で十分である。
+スカラーの頂点があれば直ちに従う。それ以外では $q_0=0$ より
+$\Delta(A,C)=0$ である。共通基底変更で $r=I$ とすると
+これは $\operatorname{tr}(C(A-A^t))=0$ であり、
+二次元で交代部分が一次元だから一方は対称となる。
+これで全ての場合に矛盾し、行和の主張は系\ref{cor:two-mark-spectral-plane}から従う。
+\end{proof}
