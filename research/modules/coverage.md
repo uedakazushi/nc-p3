@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2224。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2225。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-中央PBW成分の特異点は中心印が複数の点に一致。正規化の全ファイバーの点数、中央と負、OreとWalsh、Oreと反転、中央と純平方、純平方と反転の交叉を決定した。
+多項式窓への全流入と六つのPoisson錐の零ファイバーを両方向9次以下で同変同定。固定仮定下で五成分以上を通る全AS点は十軌道で、所属と特殊化を全決定。
+
+POLYNOMIAL-NULL-POISSON は polynomial_null_poisson.tex。FIVEFOLD-ALL と EXCEPTIONAL-PULLBACK-TRIPLES は fivefold_points.tex。
 
 MULTIPLE-CENTRAL-MARKS、CENTRAL-MARK-RESOLUTION と四交叉定理は central_marks.tex。中央と純平方の十類は CENTRAL-SQUARE-TEN。
 

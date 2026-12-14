@@ -8882,20 +8882,21 @@
     },
     {
       "id": "SMOOTH-POISSON-LEADING-COMPONENT",
-      "statement": "For an actual homogeneous quadratic CY deformation of polynomial4, if its first nonzero commutator e^m*pi is a smooth point of one unimodular quadratic Poisson component D, its formal generic point belongs to the corresponding quantization component. Formal quantization has the HKR first derivative; dividing its Poisson arc by e^m gives an arc through pi in the unique component. For a fixed-orbit contraction this gives positive global component membership. No claim that arbitrary first-order data integrate.",
+      "statement": "For an actual homogeneous quadratic CY deformation of polynomial4, if its first nonzero commutator e^m*pi is a smooth point of one unimodular quadratic Poisson component D, its formal generic point belongs to the corresponding quantization component. The reduced formal comparison is normalized by the natural commutator tangent cone; dividing its Poisson arc by e^m gives an arc through pi in the unique component. For a fixed-orbit contraction this gives positive global component membership. No claim that arbitrary first-order data integrate.",
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/polynomial_window_poisson_components.tex:lem:smooth-poisson-leading-component",
       "dependencies": [
         "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
-        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters"
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "INTRINSIC-POISSON-CONE"
       ],
       "verification": [
         "computations/verify_external_weighted_poisson.py PATH",
         "computations/verify_external_finite_window.py --ranks-only --input PATH"
       ],
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher proof review and exact rational full-matrix checks. Fixed full source AS/exhaustiveness and explicit CT collision adopted; no independent complete external audit."
+        "date": "2026-12-14",
+        "scope": "Sole-researcher proof review and exact rational full-matrix checks. Fixed full source AS/exhaustiveness and explicit CT collision adopted; no independent complete external audit. Natural commutator comparison checked in the reduced completion."
       }
     },
     {
@@ -28925,6 +28926,123 @@
       "verification": [
         "python3 computations/verify_square_axes.py"
       ]
+    },
+    {
+      "id": "INTRINSIC-POISSON-CONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The reduced completed polynomial slice has the natural Poisson tangent cone via commutators. Averaging an Euler derivation gives an equivariant formal identification matching the six branches.",
+      "proof": "sections/polynomial_null_poisson.tex:lem:intrinsic-poisson-cone",
+      "dependencies": [
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-global-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Uses the abstract reduced comparison of Pym. No equivariance or prescribed derivative of the external comparison is assumed."
+      },
+      "verification": [
+        "python3 computations/verify_polynomial_poisson_dimensions.py",
+        "python3 computations/verify_polynomial_rotation_tangent.py"
+      ]
+    },
+    {
+      "id": "POLYNOMIAL-NULL-POISSON",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On reduced null fibers the signed cyclic relation graphs and unimodular quadratic Poisson brackets are equivariantly isomorphic by odd polynomials of degree at most nine in both directions. This preserves all six component tests, stabilizers and specialization.",
+      "proof": "sections/polynomial_null_poisson.tex:thm:polynomial-null-poisson",
+      "dependencies": [
+        "INTRINSIC-POISSON-CONE",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All positive support chambers. Character blocks of the integrability ideal and the opposite involution. No general convergence claim."
+      },
+      "verification": [
+        "python3 computations/verify_poisson_null_degree.py",
+        "python3 computations/verify_quantum_weight_recursion.py"
+      ]
+    },
+    {
+      "id": "POISSON-NULL-CONSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The polynomial null-fiber isomorphism admits rational coefficients obtainable by a terminating search.",
+      "proof": "sections/polynomial_null_poisson.tex:cor:poisson-null-construction",
+      "dependencies": [
+        "POLYNOMIAL-NULL-POISSON",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Existence and search only. The coefficient table has not been computed."
+      }
+    },
+    {
+      "id": "EXCEPTIONAL-PLANE-INDEX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every simple singularity of a planar exceptional limit has trace squared divided by determinant in {9/2,-1/2,25/6,0}.",
+      "proof": "sections/fivefold_points.tex:lem:exceptional-plane-index",
+      "dependencies": [
+        "PLANAR-PULLBACK-INTERSECTIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Generic seven zeros, symbolic indices and étale persistence."
+      },
+      "verification": [
+        "python3 computations/verify_fivefold_limits.py"
+      ]
+    },
+    {
+      "id": "FIVEFOLD-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed global hypotheses there are exactly five orbits on exactly five AS components. All ten orbits on at least five components and their full specialization order are determined.",
+      "proof": "sections/fivefold_points.tex:thm:fivefold-all",
+      "dependencies": [
+        "COMPONENT-NERVE",
+        "CENTRAL-SQUARE-TEN",
+        "CENTRAL-NEGATIVE-ORE-WALSH",
+        "ORE-REFLECTION-ALL",
+        "POLYNOMIAL-NULL-POISSON",
+        "SIXFOLD-FIVE-ORBITS",
+        "EXCEPTIONAL-PLANE-INDEX",
+        "ENTIRE-PULLBACK-COMPONENT",
+        "PLANAR-PULLBACK-INTERSECTIONS",
+        "sections/septic_transport.tex:prop:closed-formats-six",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-central-line",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-centerless-ore",
+        "sections/ore_component_limits.tex:cor:binary-hamiltonian-central-component",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two quantum closed orbits, central pencil and affine Hamiltonians. Flat specializations of forms and logarithmic moment obstruction."
+      },
+      "verification": [
+        "python3 computations/verify_fivefold_limits.py",
+        "python3 computations/verify_pullback_intersections.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-PULLBACK-TRIPLES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exceptional and pullback intersect pure square in the sixfold locus and central PBW in the closure of U1.",
+      "proof": "sections/fivefold_points.tex:cor:exceptional-pullback-triples",
+      "dependencies": [
+        "FIVEFOLD-ALL",
+        "EXCEPTIONAL-PLANE-INDEX"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Étale simple zeros and the length two collision by a local divided difference."
+      }
     }
   ]
 }

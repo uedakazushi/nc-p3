@@ -1,0 +1,229 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{五成分以上を通る全ての点}
+\label{sec:fivefold-points}
+成分名には定理\ref{thm:component-nerve}の規約を用いる。
+ここでは三変数への制限と
+二次鉛筆の階数により軌道を個別に決める。
+式の検算には \path{computations/verify_fivefold_limits.py} を使う。
+
+\begin{theorem}\label{thm:fivefold-all}
+固定した十七成分定理の下で、ちょうど五つの成分を通るAS点は
+次の五つの添字保持類で尽きる。全て最小周期1である。
+表の $J$ は定理\ref{thm:central-square-ten}の $(2,e_3)$、
+$U_1,U_2$ は系\ref{cor:binary-hamiltonian-central-component}の
+$H=x^3+txy,x^3+t^2y$ とする。
+\[
+\begin{array}{c|c|c}
+ \text{代表}&\text{所属成分}&\text{射影軌道次元}\\\hline
+ \text{全面値 }-1\text{ の量子窓}&\mathcal L,\mathcal Q,\mathcal N,\mathcal P,\mathcal B&57\\
+ \text{全面値 }\iota\text{ の量子窓}&\mathcal L,\mathcal Q,\mathcal P,\mathcal C_-,\mathcal W&57\\
+ J&\mathcal L,\mathcal Q,\mathcal N,\mathcal P,\mathcal E&56\\
+ U_1&\mathcal L,\mathcal Q,\mathcal P,\mathcal S,\mathcal E&56\\
+ U_2&\mathcal L,\mathcal Q,\mathcal P,\mathcal S,\mathcal E&55
+\end{array}
+\]
+従って五重以上は定理\ref{thm:sixfold-five-orbits}と合わせて十軌道である。
+二つの量子窓は閉であり、それ以外の半安定特殊化は同定理の鎖に
+\[
+          J\rightsquigarrow A,\qquad U_1\rightsquigarrow A,\qquad
+          U_1\rightsquigarrow U_2\rightsquigarrow B
+\]
+を加え、その合成を取ったものに限る。
+\end{theorem}
+
+\begin{proof}[六つの成分から引戻しだけを除く場合]
+定理\ref{thm:component-nerve}により、表の最初の二組以外では
+多項式窓を通る六成分のうち五つを選ぶ。
+最初の二組は定理\ref{thm:ore-reflection-all}と
+定理\ref{thm:central-negative-ore-walsh}により記載の閉軌道だけである。
+以下で扱う五成分の共通点は必ず $\mathcal S$ か $\mathcal E$ に属するので、
+命題\ref{prop:closed-formats-six}により多項式窓の商点上にある。
+$\mathcal S,\mathcal N,\mathcal P$ が揃えば六重になる。
+
+$\mathcal S$ を除いたとき、定理\ref{thm:central-square-ten}で
+新たな候補は $(3,0)$ と $J$ である。
+ともに二次括弧での表示をそのまま使える。
+実際、中心文字 $t$ に重み1、他に零を与えると
+交換子グラフの全項は正重みで、$D$ の最大重みは2である。
+定理\ref{thm:polynomial-null-poisson}の奇な逆写像には一次項しか寄与しない。
+
+$(3,0)$ の括弧は $t$ に三次元単純Lie代数の線型括弧を掛けたものである。
+この点は $\mathcal L$ に入らない。
+実際、対数型四平面の一般点には射影対角群の三次元可換Lie代数が作用し、
+その極限でもGrassmann多様体の固有性から可換三次元の部分が残る。
+一方、今の括弧の安定群のLie代数は $\mathfrak{so}_3$ である。
+中心を固定する代表で定理\ref{thm:central-pbw-pure-square-commutative-central-line}
+の $M=I,b=0$ の変換式を使えば、平行移動は零、残る行列は特殊直交となる。
+よってこの候補は消える。
+
+$J$ は変数を選べば
+\[
+ (t\partial_x+y\partial_z)\wedge(t\partial_y+x\partial_z)
+\]
+である。実際、$[y,z],[z,x],[x,y]$ は $-ty,-tx,t^2$ で、
+対称行列は階数2、定数補正は余核で非零である。
+一形式は $q=tz-xy$ として $t(2q\,dt-t\,dq)$ の定数倍である。
+従って $\mathcal Q$ には $t,t,q$ の留数 $1,1,-1$ で入る。
+$\mathcal L$ には次の四平面の対数形式の極限で入る。
+\[
+             t+s x,\ t-s x,\ t+s y+s^2z,\ t-s y+s^2z ,
+             \qquad(1,1,-1,-1).
+\]
+実際、$s^2$ で割ると $t=1$ で $d(-x^2+y^2-2z)$ となり、
+二次部分は非退化な二元形式である。水平斉次形式はこの開部分で決まる。
+
+例外成分の代表 $D_0\wedge N$ は定理\ref{thm:sixfold-five-orbits}で用いたものとする。
+四座標の列に作用する行列で書き、$P=I+N^2$, $T=\operatorname{diag}(1,s,s,s^2)$ とする。
+$(PT)^{-1}D_0 PT$ に $s/8$、$(PT)^{-1}N PT$ に $s$ を掛けると、
+それぞれ上の第二、第一の場に収束する。実際 $P^{-1}D_0P=D_0+8N^2$ である。
+これは例外錐の中の変形であり、$J$ の所属を証明する。
+$\mathcal S$ に入らないことと $J$ からの特殊化は七軌道の鎖から従う。
+\end{proof}
+
+\begin{lemma}[例外成分の平面上の単純特異点]\label{lem:exceptional-plane-index}
+定理\ref{thm:planar-pullback-intersections}の平面例外錐において、
+一形式の単純零点で双対ベクトル場の線型部を $M$ とすると、
+\[
+              (\operatorname{tr}M)^2/\det M\in\{9/2,-1/2,25/6,0\}.
+\]
+\end{lemma}
+\begin{proof}
+局所的に $P\,du+Q\,dv$ に対して場を $(Q,-P)$ と取る。
+単元倍と座標選択はこの比を変えない。
+一般の四一次式を $t,x,y,at+bx$ とできる。
+実際、初めの三つを座標とし、最後の $y$ 係数は
+四行への $\exp(cN)$ の作用で消せる。これは行列式表示を保つ。
+定理\ref{thm:planar-pullback-intersections}の行列式を4で割ると
+\begin{align*}
+ &(3a(tx^2-t^2y)+b(2x^3-txy)-xy^2)\,dt\\
+ &\quad+(-3at^2x-2b(t^2y+tx^2)+2ty^2)\,dx
+      +t(3at^2+3btx-xy)\,dy .
+\end{align*}
+零点と上の比は次の通りである。
+\[
+\begin{array}{c|c}
+ {}[0:0:1]&9/2\\
+ {}[0:1:r],\ r^2=2b&-1/2\\
+ {}[1:r:r^2/2],\ r^3/6=a+br&25/6\\
+ {}[1:-3a/(2b):b]&0
+\end{array}
+\]
+$t=1$ では最後の二係数から $3a=x(y-3b)$、
+$(y-b)(2y-x^2)=0$ となるので尽くされる。
+微分と比は上記コードで各根の関係を代入して恒等式として検算する。
+一般の $a,b$ で七点は相異なり単純である。
+単純零点の入射からパラメーター空間への射は局所的に二式の
+Jacobi行列が可逆なのでエタールである。従って像閉包上でも
+単純零点では、比がこの有限集合に入るという閉条件が残る。
+\end{proof}
+
+\begin{proof}[中央だけを除く場合]
+$\mathcal S\cap\mathcal N$ の九軌道のうち残る四軌道は
+定理\ref{thm:central-pbw-pure-square-commutative-centerless-ore}の四鉛筆から来る。
+各々 $G\,dF-F\,dG$ の形で、$F,G$ が横断的に交わる一点がある。
+同定理の座標で第一鉛筆は $[1:\sqrt{-2}:1]$、
+第二は $[\iota/2:\iota:1]$、第三は $[0:0:1]$、第四は $[1:0:0]$ を使う。
+その点で上の比は4となり前補題に反する。従って四軌道とも $\mathcal E$ に入らない。
+\end{proof}
+
+\begin{proof}[純平方だけを除く場合]
+定理\ref{thm:entire-pullback-component}の階数2以下の導分で、
+一次中心 $t$ を取り、$H(x,y,t)$ を系\ref{cor:binary-hamiltonian-central-component}
+の三次式とする。対応する平面一形式は符号を除いて $3H\,dt-t\,dH$ である。
+$H(x,y,0)=0$ なら導分は $t$ を因子に持ち、三交換子の対称行列表示から
+定理\ref{thm:central-pbw-pure-square-commutative-central-line}に入り六重である。
+$H(x,y,0)$ に単根があれば、そこで $t,H$ は局所座標となり
+比は $16/3$ で補題\ref{lem:exceptional-plane-index}に反する。
+従って残りは三重根であり、$t=1$ でアフィン変換、定数の加算と非零倍率により
+\[
+                     h=x^3+a xy+b y^2+c x+d y
+\]
+としてよい。ここで $x^2$ は $x$ の平行移動で消した。
+
+$b\ne0$ は $\mathcal L$ の閉包条件で排除できる。
+実際、平面四直線の対数表示で指定した四直線を動かしてこの一形式に特殊化する。
+各直線 $\ell$ は不変、すなわち一形式と $d\ell$ の外積が $\ell$ で割れる。
+この条件は直線を印したまま閉である。
+極限の不変直線は $t=0$ だけである。アフィン直線上で $h$ が一定なら
+最高次項から $x$ は一定となり、$b\ne0$ と矛盾する。
+従って四直線を離散付値弧で延長すると、アフィン部分でいずれも
+$1+p_i x+q_i y$ と規格化でき、$p_i,q_i$ は極大イデアルに入る。
+
+分数体上の留数を $\lambda_i$ とする。全体倍率もこれに含める。
+四直線の積は極限で1なので、対数微分の和は形式的な原点展開で
+係数ごとに $-dh$ へ特殊化する。
+よって $m_{jk}=\sum_i\lambda_i p_i^j q_i^k$ は全て付値環に入る。
+実際、$j+k>0$ なら対数の和で $x^jy^k$ の係数は
+$(-1)^{j+k-1}\binom{j+k}{j}m_{jk}/(j+k)$ であり、
+$m_{00}=0$ は留数条件による。
+添字 $I=((0,0),(1,0),(2,0),(3,0),(0,1))$ で
+$(m_{v+w})_{v,w\in I}$ は四つの階数一行列の和なので階数4以下である。
+しかし極限では四次以上が消え、行列式は符号を除き $m_{30}^4m_{02}$ となって
+非零である。これで排除できた。
+
+$b=0$ で $a\ne0$ なら $x$ をずらして $d$ を消し、
+$y$ に $x$ と定数の一次結合を加えて $x^2,x$ を消すと $U_1$ となる。
+$a=0,d\ne0$ なら $U_2$、$a=d=0$ では導分の階数が1なので六重である。
+$U_1,U_2$ では階数2で $t$ による剰余が非可換なので、七類の分類から
+$\mathcal N$ には入らない。
+
+$U_1$ の残る三成分への所属を示す。次の二つの対数表示で $s^3$ で割って極限を取る。
+\begin{align*}
+ &\ell_i=t+si x-s^2i^2y/3\quad (i=0,1,2,3),
+                   &&\lambda=(-1,3,-3,1),\\
+ &(t,\ t+sx,\ t^2+3stx+3s^2x^2-s^3xy),
+                   &&\lambda=(1,-3,1).
+\end{align*}
+結果はそれぞれ $3H\,dt-t\,dH$ の $-2,1$ 倍である。
+例外型では四一次式を $(t,x,s t-y/3,sx)$ とし、行列式の $s$ の係数を取る。
+これは最高次係数であり同じ一形式の $8/3$ 倍である。
+これらの係数は上記コードで全項を検算する。
+定理\ref{thm:planar-pullback-intersections}が正の所属を与える。
+$x^3+sxy+y$ で $s$ を零にすれば $U_2$ を得る。
+
+最後にこの二軌道の次元を確かめる。階数2では可換三平面とその中の中心直線が一意である。
+平面と直線の選択が $3+2$ 次元、固定した旗での $h$ は定数を除き、
+アフィン変換と全体倍率の作用で動く。
+最高次項から $x\mapsto a x+b,y\mapsto c y+d x+e$ だけを比較すればよい。
+$U_1$ での射影安定条件は $c=a^2,b=d=e=0$、
+$U_2$ では $c=a^3,b=d=0$ である。
+従って四位置での次元は $45+5+7-1,45+5+7-2$ となる。
+$sx^3+xy$ によって $U_1$ は $A$ に流れる。
+$U_2$ からは $sx^3+x^2+y$ で $B$ へ流れる。
+実際、$s\ne0$ で二次項を平行移動で消し、一次項を $y$ に吸収すれば $U_2$ である。
+同じ次元の別軌道への特殊化はなく、異なる五成分の組へは
+所属の閉性により移れない。これで全ての可能性を尽くした。
+\end{proof}
+
+\begin{corollary}\label{cor:exceptional-pullback-triples}
+多項式窓上で $\mathcal E\cap\mathcal S\cap\mathcal N$ は六重交叉であり、
+$\mathcal E\cap\mathcal S\cap\mathcal P$ はこれに $U_1,U_2$ を加えたものである。
+従って後者は $U_1$ の軌道の相対閉包である。
+\end{corollary}
+\begin{proof}
+前者は前定理の四鉛筆の排除による。
+後者では前定理の $b\ne0$ の場合を、四直線への所属を仮定せず排除すればよい。
+平方完成によりアフィン座標で $h=x^3+y^2+c x$ にできる。
+この開部分で一形式は $-dh$ である。
+$c\ne0$ なら比が零の単純零点が二つある。
+一般の例外型ではこの比は一点だけなので不可能である。
+実際、両点を一般点への同じ付値弧に沿って持ち上げると、
+それぞれで比は定数であり、二点は別のままである。
+
+$c=0$ なら原点の長さ二の零点を考える。
+一般点が補題\ref{lem:exceptional-plane-index}の一般の七点を持つように
+完備離散付値環上の弧を取り、局所一形式を $P\,dx+Q\,dy$ とする。
+特殊点で $(P,Q)=(-3x^2,-2y)$ なので、形式陰関数で $Q=0$ を $y=Y(x)$ と解き、
+$P(x,Y(x))$ を単元 $U(x)$ とモニック二次式の積に書ける。
+有限拡大後、その二根を $r_1,r_2$ とする。両者は極大イデアルに入り、
+一般ファイバーの単純性で相異なる。この二点での比の和は
+\[
+  \frac{K(r_1)-K(r_2)}{r_1-r_2},\qquad
+  K(x)=\left.\frac{(Q_x-P_y)^2}{Q_y U(x)}\right|_{y=Y(x)}
+\]
+である。実際、分母の行列式は $Q_y\,dP(x,Y(x))/dx$ である。
+特殊化で $Q_x-P_y$ は恒等零だから $K$ の全係数が極大イデアルにあり、
+差商の剰余も零である。しかし一般の七点の比の多重集合
+$\{9/2,(-1/2)^{[2]},(25/6)^{[3]},0\}$ で二項の和は決して零でない。
+これで残りも排除された。
+\end{proof}
