@@ -30407,6 +30407,82 @@
       "verification": [
         "python3 computations/verify_bell_exception_smoothing.py"
       ]
+    },
+    {
+      "id": "ORDER-SIXTEEN-SUPPORT-DROP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In each of the four high order-sixteen types some eigenbasis has top support rank at most three, or the grouped support has rank at most two.",
+      "proof": "sections/order_sixteen_support.tex:lem:order-sixteen-support-drop",
+      "dependencies": [
+        "PRIMARY-FOUR-SIXTEEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All cyclic masks with the necessary pair ranks over Q(zeta16). Growth and monomial obstructions, HNF, shears and exact normalized ideals."
+      },
+      "verification": [
+        "python3 computations/verify_order_sixteen_support.py"
+      ]
+    },
+    {
+      "id": "INTRINSIC-ORDER-EIGHT-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The four order-sixteen types descend to F4, with only two split elliptic classes outside F2. Period one equals F8 without graded exhaustion.",
+      "proof": "sections/order_sixteen_support.tex:thm:intrinsic-order-eight-bound",
+      "dependencies": [
+        "PRIMARY-NAKAYAMA-SUPPORT",
+        "PRIMARY-FOUR-SIXTEEN",
+        "ORDER-SIXTEEN-SUPPORT-DROP",
+        "NORMAL-LINE-MINIMAL-FOUR",
+        "INTRINSIC-ELLIPTIC-FIBERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All independent low rank subsets and six exceptional shapes. The centralizing twist is checked directly. The sharp locus remains separate."
+      },
+      "verification": [
+        "python3 computations/verify_nakayama_support_bound.py",
+        "python3 computations/verify_order_sixteen_support.py",
+        "python3 computations/verify_intrinsic_elliptic_splits.py"
+      ]
+    },
+    {
+      "id": "PROJECTIVE-FOUR-NORMALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every period-one object admits a graded presentation with fourth power of Nakayama equal to plus or minus identity. Four is the optimal uniform projective order bound.",
+      "proof": "sections/order_sixteen_support.tex:cor:projective-four-normalization",
+      "dependencies": [
+        "INTRINSIC-ORDER-EIGHT-BOUND",
+        "INTRINSIC-ELLIPTIC-FIBERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All finite order-eight spectra, grouped Smith factors and the two-even-letter torus."
+      },
+      "verification": [
+        "python3 computations/verify_nakayama_support_bound.py"
+      ]
+    },
+    {
+      "id": "BELL-EIGHTH-INTRINSIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two explicit ordinary structures on the extra simple Bell point exhaust its graded fibre and both require order eight, independently of the graded atlas.",
+      "proof": "sections/global_as_invariants.tex:thm:bell-eighth-intrinsic",
+      "dependencies": [
+        "sections/split_inverse_windows.tex:thm:split-inverse-regularity",
+        "sections/split_inverse_windows.tex:thm:split-inverse-transporter",
+        "sections/split_bell_locus.tex:thm:split-bell-locus",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Schur completion over Q(zeta8), stabilizer modulo the split torus, inversion on the torus and two conjugacy classes."
+      },
+      "verification": [
+        "python3 computations/verify_bell_eighth_intrinsic.py"
+      ]
     }
   ]
 }

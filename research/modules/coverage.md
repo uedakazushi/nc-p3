@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2237。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2238。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-正規一次直線列付きは全て中山位数4以下。2以下にならない五類を決定。楕円六軌道とBell二鎖例外の全通常表示を計算。全周期1像の位数8上界は位数16の四型に還元。
+周期1はF8と等しく上界8は鋭い。位数16四型の支持縮約とBell追加単純点の全二表示を直接証明。射影位数は4以下にできる。位数8が必要な全類のリストは固定入力を保持。
+
+ORDER-SIXTEEN-SUPPORT-DROP、INTRINSIC-ORDER-EIGHT-BOUND、PROJECTIVE-FOUR-NORMALIZATION は order_sixteen_support.tex。BELL-EIGHTH-INTRINSIC は global_as_invariants.tex。
 
 CENTRAL-TOP-SPECIALIZATION と INTRINSIC-ELLIPTIC-FIBERS は intrinsic_elliptic_fibers.tex。PRIMARY-NAKAYAMA-SUPPORT 以下は nakayama_support_bound.tex。
 

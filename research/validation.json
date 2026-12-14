@@ -1,41 +1,37 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2237,
+  "mathematical_version": 2238,
   "organization_revision": 6,
-  "scope": "正規一次直線列付きは全て中山位数4以下。2以下にならない五類を決定。楕円六軌道とBell二鎖例外の全通常表示を計算。全周期1像の位数8上界は位数16の四型に還元。",
+  "scope": "周期1はF8と等しく上界8は鋭い。位数16四型の支持縮約とBell追加単純点の全二表示を直接証明。射影位数は4以下にできる。位数8が必要な全類のリストは固定入力を保持。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "正規一次直線列付きは全て中山位数4以下。2以下にならない五類を決定。楕円六軌道とBell二鎖例外の全通常表示を計算。全周期1像の位数8上界は位数16の四型に還元。"
+    "note": "周期1はF8と等しく上界8は鋭い。位数16四型の支持縮約とBell追加単純点の全二表示を直接証明。射影位数は4以下にできる。位数8が必要な全類のリストは固定入力を保持。"
   },
-  "source_baseline": "research/BASELINE.md v537",
+  "source_baseline": "research/BASELINE.md v538",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/intrinsic_elliptic_fibers.tex:lem:central-top-specialization",
-      "sections/intrinsic_elliptic_fibers.tex:thm:intrinsic-elliptic-fibers",
-      "sections/nakayama_support_bound.tex:lem:primary-nakayama-support",
-      "sections/nakayama_support_bound.tex:prop:primary-four-sixteen",
-      "sections/nakayama_support_bound.tex:thm:normal-line-minimal-four",
-      "sections/nakayama_support_bound.tex:cor:bell-exception-all-presentations"
+      "sections/order_sixteen_support.tex:lem:order-sixteen-support-drop",
+      "sections/order_sixteen_support.tex:thm:intrinsic-order-eight-bound",
+      "sections/order_sixteen_support.tex:cor:projective-four-normalization",
+      "sections/global_as_invariants.tex:thm:bell-eighth-intrinsic"
     ],
-    "checked": "中心文字の退化・単冪除去後の正規性、Smith指数全列挙、指標24次、32の交換係数矛盾、商の全補正と第五類の正規直線、楕円全安定群と全通常表示を点検。数学版2236は全4646ページ組版を確認。",
+    "checked": "法16の全巡回支持、強制単項関係、二文字商、切断小行列式、剪断と三次階数を確認。低階数例外の中心化、法8での四つの混合型の奇数化、Bell点の二表示のSchur式・指標と全共役を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Scaling to the split fibre and regularity of twisted rotation.",
-      "Projective centralizer, 36+2 rotations in good reduction, all one-shifts and characters.",
-      "The central letter remains regular normal, not necessarily central in a twist.",
-      "Integer Smith computation and Koszul character obstruction only through degree 24. The last order-32 type fails the cyclic letter commutations. Fixed direct323/325 suffice for the further descent.",
-      "Cubic supports, PBW equations, normal-line uniqueness and all twists. No external graded classification.",
-      "Only this identification uses the fixed simple fourth-root table."
+      "All cyclic masks with the necessary pair ranks over Q(zeta16). Growth and monomial obstructions, HNF, shears and exact normalized ideals.",
+      "All independent low rank subsets and six exceptional shapes. The centralizing twist is checked directly. The sharp locus remains separate.",
+      "All finite order-eight spectra, grouped Smith factors and the two-even-letter torus.",
+      "Schur completion over Q(zeta8), stabilizer modulo the split torus, inversion on the torus and two conjugacy classes."
     ],
-    "retained_not_reexecuted": "既存3960件を保持、新規6件。",
+    "retained_not_reexecuted": "既存3966件を保持、新規4件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -116,12 +112,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "中心文字の退化・単冪除去後の正規性、Smith指数全列挙、指標24次、32の交換係数矛盾、商の全補正と第五類の正規直線、楕円全安定群と全通常表示を点検。数学版2236は全4646ページ組版を確認。"
+      "scope": "法16の全巡回支持、強制単項関係、二文字商、切断小行列式、剪断と三次階数を確認。低階数例外の中心化、法8での四つの混合型の奇数化、Bell点の二表示のSchur式・指標と全共役を点検。"
     },
     {
-      "command": "python3 computations/verify_nakayama_support_bound.py && python3 computations/verify_intrinsic_elliptic_splits.py && python3 computations/verify_regular_normal_linear.py && python3 computations/verify_bell_exception_smoothing.py",
+      "command": "python3 computations/verify_nakayama_support_bound.py && python3 computations/verify_order_sixteen_support.py && python3 computations/verify_intrinsic_elliptic_splits.py && python3 computations/verify_bell_eighth_intrinsic.py",
       "result": "PASS",
-      "scope": "Smith factors, degree-24 necessary characters, cyclic obstruction, elliptic bases and bell degeneration."
+      "scope": "Integral spectra and masks, Q(zeta16) minors in Singular, elliptic base rotations and Q(zeta8) Bell completion."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -141,67 +137,66 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3960 previous records retained unchanged. 3966 distinct results."
+      "scope": "All 3966 previous records retained unchanged. 3970 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Elliptic fibres, primary Smith bound, normal line classification and generic orders (11 pages), plan (5 pages). External references omitted in scoped build.",
+    "scope": "Order-sixteen support, primary reduction, Bell completion and eighth pencil (16 pages), plan (5 pages). External references omitted in scoped build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:all-components-period-one",
-      "cor:all-cy-eleven-plus-p-cover",
-      "cor:all-one-dimensional-point-graphs",
-      "cor:all-positive-dimensional-window-decision",
+      "cor:all-graded-image-seventeen-cover",
+      "cor:clifford-original-as-neighborhood",
+      "cor:effective-global-bar-search",
       "cor:elliptic-central-linear-slice",
-      "cor:finite-isom-test",
-      "cor:negative-component-period",
-      "cor:nonfinite-generic-period-one",
-      "cor:period-orbits",
-      "cor:positive-dimensional-pure-free-decision",
-      "cor:reversible-generic-period",
-      "lem:central-line-indexed-cancellation",
-      "lem:one-sided-transpose",
+      "cor:finite-fiber-twisted-conjugacy",
+      "cor:repeated-eighth-four-curve-remainder",
+      "eq:nine-family",
+      "eq:nonore-five",
+      "eq:seven-family",
+      "lem:common-closed-formats",
       "lem:top-character-spectral-twist",
-      "prop:central-arrow-module-cutoff",
-      "prop:constructible-as-cutoff",
+      "prop:bell-exception-extra-component",
+      "prop:eighth-odd-isolated-bell-image",
+      "prop:eighth-odd-isolated-walsh-image",
+      "prop:eighth-odd-support-reductions",
+      "prop:one-smooth-quartic-specialization",
+      "thm:algebraic-nine",
       "thm:all-as-semistable",
-      "thm:all-elliptic-ore-windows",
+      "thm:all-bisymmetric-as-closure",
       "thm:balanced-binary-bell-image",
-      "thm:bisymmetric-two-length-test",
-      "thm:canonical-four",
-      "thm:cy-dx-isolated-split-image",
       "thm:elliptic-central-line",
+      "thm:elliptic-pencil-reconstruction",
+      "thm:extra-simple-all-regular",
       "thm:finite-projective-graded-fiber",
-      "thm:four-exceptional-ternary-bases",
       "thm:fourth-simple-full-image",
       "thm:frobenius-tensor-reconstruction",
-      "thm:full-fifteen-component",
+      "thm:global-as-recognition",
+      "thm:global-component-parameters",
+      "thm:global-indexed-parameters",
       "thm:graded-order-eight-bound",
-      "thm:isolated-split-component",
-      "thm:main-regular-specialization",
-      "thm:polynomial-poisson-slice",
-      "thm:polynomial-six-global-components-and-orbit-parameters",
-      "thm:reflection-all-component-points",
+      "thm:intrinsic-elliptic-splits",
+      "thm:nonore-five",
+      "thm:nonore-in-seven-closure",
       "thm:regular-normal-linear",
-      "thm:septic-bielliptic-forms",
-      "thm:septic-component-closure",
-      "thm:seventeen-global-cover",
-      "thm:split-line-component-incidence",
+      "thm:repeated-eighth-curves-reversible",
+      "thm:septic-total-incidence",
+      "thm:seven-image",
+      "thm:split-bell-locus",
+      "thm:split-inverse-regularity",
+      "thm:split-inverse-transporter",
       "thm:split-simple-surface",
-      "thm:split-spectral-line-classification",
-      "thm:successively-central-cutoff",
-      "thm:twelve-distinct-as-components-period-one",
-      "thm:walsh-full-component"
+      "thm:split-two-eigenvalue-jordan",
+      "thm:triple-eighth-lower-image-reduction"
     ],
-    "visual_review": "Scope pages 2–7,10–11 and plan page 3.",
-    "full_manuscript": "Full v2236 LuaLaTeX build converged, 4646 pages with SyncTeX, no unresolved references or overfull boxes. v2237 scoped review completed."
+    "visual_review": "Scope pages 5–7,9–11,13 and plan page 3.",
+    "full_manuscript": "Full v2236 LuaLaTeX build converged, 4646 pages with SyncTeX, no unresolved references or overfull boxes. v2238 scoped review completed."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3966,
-    "current_description": "既存3960件を保持、新規6件。"
+    "result_count": 3970,
+    "current_description": "既存3966件を保持、新規4件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

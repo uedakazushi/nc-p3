@@ -102,7 +102,39 @@ def central_check():
                           if n == 4 else {(1,4,6)})
 
 
+def eighth_check():
+    """Merge equal eigenvalues before checking possible 8-torsion."""
+    n = 8
+    seen = set()
+    for x in spectra(n, 4):
+        available = Counter((a+b) % n for a in x for b in x)
+        for pairs in combinations_with_replacement(range(n//2+1), 3):
+            r = tuple(b for a in pairs for b in (a, -a % n))
+            if Counter(r)-available or not positive(n, x, r):
+                continue
+            words = [v for v in product(range(4), repeat=4)
+                     if sum(x[i] for i in v) % n == 0
+                     and all((x[v[j-1]] + x[v[j]]) % n in r for j in range(4))
+                     and (v[:2] != v[2:] or (x[v[0]] + x[v[1]]) % n == 0)
+                     and (len(set(v)) > 1 or x[v[0]] == 4)]
+            eig = sorted(set(x))
+            rows = {tuple(sum(x[i] == t for i in v) for t in eig) for v in words}
+            if not any((d := int(fmpz_mat(s).snf()[k-1,k-1])) and d % 8 == 0
+                       for k in range(1,len(eig)+1) for s in combinations(rows,k)
+                       if all(map(any,zip(*s)))):
+                continue
+            seen.add(x)
+            if any(a % 2 == 0 for a in x):
+                i,j = [l for l,a in enumerate(x) if a % 2 == 0]
+                assert all(v.count(i)==v.count(j) for v in words)
+    odd = {(1,1,1,5),(1,1,3,5),(1,1,3,7),(1,1,5,5),(1,1,5,7),(1,3,5,7)}
+    mixed = {(0,1,2,5),(0,1,5,6),(1,2,4,5),(1,4,5,6)}
+    assert seen == odd | mixed
+    print('Eighth supports:', sorted(seen))
+
+
 if __name__ == '__main__':
     assert __debug__
     central_check()
     global_check()
+    eighth_check()
