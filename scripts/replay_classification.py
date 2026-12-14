@@ -25,6 +25,7 @@ SUPPLEMENTS = (
     'thm:plane-mark-length', 'thm:plane-mark-pair',
     'thm:quintic-central-diagonal', 'thm:quintic-overlap-cubic',
     'cor:finite-binary-descent',
+    'cor:elliptic-quintic-stable',
     'cor:fixed-flat-strata', 'thm:fixed-five-relative-closed',
     'thm:fixed-five-smooth', 'prop:fixed-five-surface-closures', 'thm:fixed-eight-components',
     'cor:all-fixed-lengths', 'thm:fixed-five-specializations',

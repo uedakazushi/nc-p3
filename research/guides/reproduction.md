@@ -282,13 +282,20 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 定理名を明記した証明は、間に他の補題を挟んでも指定定理からたどれる。
 
 
+## 楕円五次の正則性と通常表示
+
+[四次中心商](../../sections/elliptic_quintic_socle.tex) は
+`python3 computations/verify_elliptic_quintic_socle.py` で再現する。
+両巡回、正規四元による商の次数12までの右矢、第五円分多項式による固有点の非消滅を調べる。
+verify_elliptic_quintic_as の有理数上の行簡約などを使い、標数181の計算は呼ばない。
+
 ## 整五次の三次鉛筆と楕円五次の二移動
 
 [余法束による排除](../../sections/quintic_conormal_pencil.tex) は幾何学的証明。
 [楕円五次の行列式](../../sections/elliptic_quintic_determinants.tex) の個別入力は
 `python3 computations/verify_quintic_determinants.py` で有理数体に虚数単位を添加して検算する。
 二移動の範囲を捩れ点に制限しない。全域での完備性は差への順像の証明による。
-従来の補間法は同じ台を独立に検算する。全次数の実現には別に
+従来の補間法は同じ台を独立に検算する。全次数の実現の比較用に
 verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 六次の標準平面四次の排除

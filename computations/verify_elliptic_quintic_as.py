@@ -4,8 +4,6 @@ from itertools import product
 from flint import fmpq_mat, nmod_mat
 from sympy.polys.domains import QQ_I
 
-from verify_elliptic_quintic_overlaps import IMAGINARY, PRIME, torsion_relations
-
 ZERO, ONE, I = QQ_I.zero, QQ_I.one, QQ_I(0, 1)
 
 
@@ -34,6 +32,7 @@ def projection(relations):
 
 
 def root_relations():
+    from verify_elliptic_quintic_overlaps import torsion_relations
     relations = torsion_relations(1)
     diagonal = [ONE, -ONE, I, -I]
     return [[QQ_I.from_sympy(relations[k, h])*diagonal[k % 4] for k in range(16)] for h in range(6)]
@@ -107,12 +106,14 @@ def quartics(relations):
 
 
 def residue(z):
+    from verify_elliptic_quintic_overlaps import IMAGINARY, PRIME
     def reduce_rational(value):
         return int(value.numerator)*pow(int(value.denominator), -1, PRIME) % PRIME
     return (reduce_rational(z.x)+IMAGINARY*reduce_rational(z.y)) % PRIME
 
 
 def folded_cuts(quartic_basis):
+    from verify_elliptic_quintic_overlaps import PRIME
     support = sorted(set().union(*(coefficients for _, coefficients in quartic_basis)))
     return [[{w: sum(residue(scalar)**vertex * k**g * residue(coefficients.get(w, ZERO))
                      for k, (scalar, coefficients) in enumerate(quartic_basis, 1)) % PRIME
@@ -120,6 +121,7 @@ def folded_cuts(quartic_basis):
 
 
 def cut_dimensions(relations, cuts, start):
+    from verify_elliptic_quintic_overlaps import PRIME
     dimensions, arrows = [1], []
     for degree in range(1, 14):
         width = 4*dimensions[-1]
