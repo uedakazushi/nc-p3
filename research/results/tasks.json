@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "周期4で安定群一次元の全点を調べる。閉代表が量子なら非零接指標の階数2の正台と巡回倍率、閉代表が二次元トーラスなら反転・Bell直線の流入を比較。一次元トーラスそのものの重みと有限グラフ外の境界を点検。量子・負・共鳴・splitの再検算範囲はvalidation.json参照。"
+      "next_action": "最小周期4で他成分にも入る非閉点の可能性を検証。一般周期1の成分では閉代表の一次元トーラスに対する移動の二乗、両対称では片側転置の閉性、負成分では有限安定群と二移動の作用を検討。高対称閉代表は反転衝突と量子の各表を使う。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "周期4で安定群一次元の全点を調べる。閉代表が量子なら非零接指標の階数2の正台と巡回倍率、閉代表が二次元トーラスなら反転・Bell直線の流入を比較。一次元トーラスそのものの重みと有限グラフ外の境界を点検。量子・負・共鳴・splitの再検算範囲はvalidation.json参照。"
+      "next_action": "最小周期4で他成分にも入る非閉点の可能性を検証。一般周期1の成分では閉代表の一次元トーラスに対する移動の二乗、両対称では片側転置の閉性、負成分では有限安定群と二移動の作用を検討。高対称閉代表は反転衝突と量子の各表を使う。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "周期4で安定群一次元の全点を調べる。閉代表が量子なら非零接指標の階数2の正台と巡回倍率、閉代表が二次元トーラスなら反転・Bell直線の流入を比較。一次元トーラスそのものの重みと有限グラフ外の境界を点検。量子・負・共鳴・splitの再検算範囲はvalidation.json参照。",
+    "immediate_next_action": "最小周期4で他成分にも入る非閉点の可能性を検証。一般周期1の成分では閉代表の一次元トーラスに対する移動の二乗、両対称では片側転置の閉性、負成分では有限安定群と二移動の作用を検討。高対称閉代表は反転衝突と量子の各表を使う。",
     "known_obstruction": "大域結論は固定as4を含む。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "射影同型を一位置の次数16,240の方程式に還元。トーラス階数3は量子窓と同値。固定閉極限定理の下で最小周期2,4の射影安定群次元はそれぞれ2,1以下で鋭い。周期2の等号は重複反転と共鳴の二族。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "一次元トーラスの四重みを統一し、最小周期4で連続対称性を持つ全類を閉二母数と非閉二本に分類。原始四乗根の量子商全体で五成分への所属を四頂点グラフにより決定。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,31 +267,35 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "周期4で安定群一次元の全点を調べる。閉代表が量子なら非零接指標の階数2の正台と巡回倍率、閉代表が二次元トーラスなら反転・Bell直線の流入を比較。一次元トーラスそのものの重みと有限グラフ外の境界を点検。量子・負・共鳴・splitの再検算範囲はvalidation.json参照。",
+      "first_action": "最小周期4で他成分にも入る非閉点の可能性を検証。一般周期1の成分では閉代表の一次元トーラスに対する移動の二乗、両対称では片側転置の閉性、負成分では有限安定群と二移動の作用を検討。高対称閉代表は反転衝突と量子の各表を使う。",
       "seed_sources": [
         {
-          "path": "sections/global_as_orbits.tex",
-          "label": "thm:one-slot-isomorphisms"
+          "path": "sections/global_window_symmetry.tex",
+          "label": "lem:arbitrary-torus-profile"
         },
         {
           "path": "sections/global_window_symmetry.tex",
-          "label": "thm:large-torus-quantum"
+          "label": "prop:closed-torus-four-weights"
         },
         {
           "path": "sections/global_window_symmetry.tex",
-          "label": "prop:closed-high-symmetry"
+          "label": "prop:closed-double-middle-half-turn"
         },
         {
           "path": "sections/global_window_symmetry.tex",
-          "label": "thm:period-symmetry-bounds"
+          "label": "thm:period-four-continuous-list"
         },
         {
-          "path": "sections/simple_weight_finite_windows.tex",
-          "label": "thm:simple-weight-finite-windows"
+          "path": "sections/global_window_symmetry.tex",
+          "label": "thm:primitive-fiber-graph"
         },
         {
-          "path": "sections/quantum_face_resonance.tex",
-          "label": "thm:quantum-face-resonance"
+          "path": "sections/global_component_coverage.tex",
+          "label": "cor:extra-finite-component-period-one-trace-gate"
+        },
+        {
+          "path": "sections/septic_transport.tex",
+          "label": "lem:one-sided-transpose"
         }
       ],
       "assumptions": [
@@ -301,8 +305,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "射影同型を一位置の次数16,240の方程式に還元。トーラス階数3は量子窓と同値。固定閉極限定理の下で最小周期2,4の射影安定群次元はそれぞれ2,1以下で鋭い。周期2の等号は重複反転と共鳴の二族。",
-      "verification": "片側比較の核束、森の接空間と多重次数、四面体の差と露出二文字、閉代表の半単純群・Bell表、二単位面、共鳴全表示と一次元の横断重みを照合。閉極限には固定fc-four(2)を使用。",
+      "dependency_state": "一次元トーラスの四重みを統一し、最小周期4で連続対称性を持つ全類を閉二母数と非閉二本に分類。原始四乗根の量子商全体で五成分への所属を四頂点グラフにより決定。",
+      "verification": "最低重み評価・交互Euler・凸包・重根と対角の二移動、十八指標の平面と巡回作用を検算。十五線型空間、完備枝の射影接錐連結性、重複度、外部座標消滅と収縮弧の両方向を点検。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

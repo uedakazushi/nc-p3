@@ -1,37 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2220,
+  "mathematical_version": 2221,
   "organization_revision": 6,
-  "scope": "射影同型を一位置の次数16,240の方程式に還元。トーラス階数3は量子窓と同値。固定閉極限定理の下で最小周期2,4の射影安定群次元はそれぞれ2,1以下で鋭い。周期2の等号は重複反転と共鳴の二族。",
+  "scope": "一次元トーラスの四重みを統一し、最小周期4で連続対称性を持つ全類を閉二母数と非閉二本に分類。原始四乗根の量子商全体で五成分への所属を四頂点グラフにより決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "射影同型を一位置の次数16,240の方程式に還元。トーラス階数3は量子窓と同値。固定閉極限定理の下で最小周期2,4の射影安定群次元はそれぞれ2,1以下で鋭い。周期2の等号は重複反転と共鳴の二族。"
+    "note": "一次元トーラスの四重みを統一し、最小周期4で連続対称性を持つ全類を閉二母数と非閉二本に分類。原始四乗根の量子商全体で五成分への所属を四頂点グラフにより決定。"
   },
-  "source_baseline": "research/BASELINE.md v520",
+  "source_baseline": "research/BASELINE.md v521",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_as_orbits.tex:thm:one-slot-isomorphisms",
-      "sections/global_window_symmetry.tex:thm:large-torus-quantum",
-      "sections/global_window_symmetry.tex:prop:closed-high-symmetry",
-      "sections/global_window_symmetry.tex:thm:period-symmetry-bounds"
+      "sections/global_window_symmetry.tex:lem:arbitrary-torus-profile",
+      "sections/global_window_symmetry.tex:prop:closed-torus-four-weights",
+      "sections/global_window_symmetry.tex:prop:closed-double-middle-half-turn",
+      "sections/global_window_symmetry.tex:thm:period-four-continuous-list",
+      "sections/global_window_symmetry.tex:thm:primitive-fiber-graph"
     ],
-    "checked": "片側比較の核束、森の接空間と多重次数、四面体の差と露出二文字、閉代表の半単純群・Bell表、二単位面、共鳴全表示と一次元の横断重みを照合。閉極限には固定fc-four(2)を使用。",
+    "checked": "最低重み評価・交互Euler・凸包・重根と対角の二移動、十八指標の平面と巡回作用を検算。十五線型空間、完備枝の射影接錐連結性、重複度、外部座標消滅と収縮弧の両方向を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Cofactors and uniqueness. Independent selections of 15 differentials on each edge and the multihomogeneous intersection number.",
-      "Tetrahedron differences, cubic normal words, dimension and degree in the exposed dual subspaces.",
-      "Reductivity and permutation support. Closed specializations in the split atlas and the rank of each relevant stabilizer.",
-      "Rank-one positive supports over a torus of dimension three, the two-unit lists, and Luna stabilizer inclusions."
+      "Extremal evaluation, first positive differences and alternating power sum, without graph finiteness.",
+      "Sum equalities and closed orbit separation, alternating entries, pivot and normalization conditions.",
+      "Invertible pencils, both root types and both free central matrices over the rational function field.",
+      "Higher stabilizers of closed limits, adjacency of quantum faces, 61 planes, 18 positive triples and two exceptional alternating orbits.",
+      "Fifteen smooth formal branches by separation of projectivized cones, characters and a corrected half turn. Both directions by contraction."
     ],
-    "retained_not_reexecuted": "既存3867件を保持、新規4件。",
+    "retained_not_reexecuted": "既存3871件を保持、新規5件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -112,27 +114,17 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "片側比較の核束、森の接空間と多重次数、四面体の差と露出二文字、閉代表の半単純群・Bell表、二単位面、共鳴全表示と一次元の横断重みを照合。閉極限には固定fc-four(2)を使用。"
+      "scope": "最低重み評価・交互Euler・凸包・重根と対角の二移動、十八指標の平面と巡回作用を検算。十五線型空間、完備枝の射影接錐連結性、重複度、外部座標消滅と収縮弧の両方向を点検。"
     },
     {
-      "command": "for f in computations/verify_{quantum,negative}_*.py; do python3 \"$f\" || exit 1; done",
+      "command": "python3 computations/verify_period_four_symmetry.py",
       "result": "PASS",
-      "scope": "31 programs under Bash, default parameters. The split_inverse_windows program is also included in the split group. Not a full proof audit."
+      "scope": "Exact power sums and matrix identities, plane supports, primitive relations and half-turn exponents."
     },
     {
-      "command": "for f in computations/verify_{split_inverse_windows,ore_two_unit,ore_resonant,resonant_}*.py; do python3 \"$f\" || exit 1; done",
+      "command": "python3 computations/verify_binary_torus_windows.py && python3 computations/verify_double_middle_closed_gates.py && python3 computations/verify_double_middle_torus.py && python3 computations/verify_finite_torus_profiles.py && python3 computations/verify_mixed_flip_fiber.py && python3 computations/verify_mixed_flip_slice.py && python3 computations/verify_reflected_collision_fibers.py && python3 computations/verify_simple_weight_closed_gate.py && python3 computations/verify_simple_weight_torus.py && python3 computations/verify_torus_euler_profiles.py",
       "result": "PASS",
-      "scope": "14 programs under Bash, default parameters. The split_inverse_windows program is also included in the split group. Not a full proof audit."
-    },
-    {
-      "command": "for f in computations/verify_{split_,invariant_line_}*.py; do python3 \"$f\" || exit 1; done",
-      "result": "PASS",
-      "scope": "19 programs under Bash, default parameters. The split_inverse_windows program is also included in the split group. Not a full proof audit."
-    },
-    {
-      "command": "for f in computations/verify_*sl2*.py; do python3 \"$f\" || exit 1; done",
-      "result": "PASS",
-      "scope": "Both SL2 programs. Checked use of the closed limits and their support."
+      "scope": "Ten additional torus, mixed and reflected checks, default parameters."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -152,80 +144,61 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3867 previous records preserved unchanged. 3871 distinct results."
+      "scope": "All 3871 previous records preserved unchanged. 3876 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Global isomorphism and symmetry bounds (7 pages), plan (5 pages). External references omitted in scoped build.",
+    "scope": "Period four with continuous symmetry and primitive quantum incidence (7 pages), plan (5 pages). External references omitted in scoped build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:all-components-period-one",
-      "cor:all-cy-eleven-plus-p-cover",
-      "cor:all-graded-image-seventeen-cover",
       "cor:all-invertible-split-atlas",
-      "cor:all-one-dimensional-point-graphs",
-      "cor:all-positive-dimensional-window-decision",
-      "cor:fifteenth-conjugate-open-orbit-component",
-      "cor:finite-isom-test",
-      "cor:negative-component-period",
-      "cor:nonfinite-generic-period-one",
-      "cor:period-orbits",
-      "cor:positive-dimensional-pure-free-decision",
       "cor:resonant-whole-fiber-indexed-classification",
-      "cor:reversible-generic-period",
       "cor:semisimple-symmetry-closed-limits",
+      "lem:good-filtration-cone-support",
       "lem:one-sided-transpose",
-      "prop:central-arrow-module-cutoff",
       "prop:central-pbw-resonant-mixed-period-two",
-      "prop:constructible-as-cutoff",
-      "prop:fourth-binary-finite-images",
+      "prop:double-middle-pencil-dichotomy",
       "prop:global-as-saturation",
       "prop:polynomial-fibre-cyclic-presentations",
       "thm:all-as-semistable",
-      "thm:balanced-binary-bell-image",
-      "thm:bisymmetric-two-length-test",
-      "thm:canonical-four",
+      "thm:binary-torus-windows",
       "thm:central-pbw-ore-two-unit-layer",
       "thm:central-pbw-two-unit-indexed-classes",
-      "thm:cy-dx-isolated-split-image",
-      "thm:finite-projective-graded-fiber",
+      "thm:double-middle-finite-windows",
       "thm:four-shift-line-pbw",
-      "thm:fourteenth-open-orbit-component",
-      "thm:frobenius-tensor-reconstruction",
-      "thm:full-fifteen-component",
+      "thm:global-component-parameters",
       "thm:invariant-line-filtered-lifts",
       "thm:isolated-split-component",
-      "thm:main-regular-specialization",
+      "thm:mixed-flip-fiber",
+      "thm:mixed-flip-slice",
+      "thm:one-slot-isomorphisms",
       "thm:polynomial-minimum-orbit",
-      "thm:polynomial-poisson-slice",
-      "thm:polynomial-six-global-components-and-orbit-parameters",
+      "thm:quantum-attraction-fiber",
+      "thm:quantum-double-pair",
       "thm:quantum-face-resonance",
+      "thm:quantum-ore-incidence",
+      "thm:quantum-partition-cones",
+      "thm:quantum-triple-face",
       "thm:quantum-universal-chambers",
-      "thm:reflection-all-component-points",
+      "thm:reflected-collision-fibers",
       "thm:resonant-full-boundary-indexed-classes",
-      "thm:seventeen-distinct-as-components",
-      "thm:seventeen-global-cover",
       "thm:simple-weight-finite-windows",
-      "thm:split-line-component-incidence",
+      "thm:simple-weight-surface-in-walsh",
       "thm:split-polystable-good-limits",
       "thm:split-repeated-surface",
       "thm:split-simple-surface",
       "thm:split-spectral-line-classification",
-      "thm:successively-central-cutoff",
-      "thm:thirteenth-generic-period-two",
-      "thm:thirteenth-smooth-sixty-five-component",
-      "thm:twelve-distinct-as-components-period-one",
-      "thm:walsh-full-component"
+      "thm:torus-euler-characters"
     ],
     "visual_review": "Scope pages 3–7 and plan page 3.",
-    "full_manuscript": "Full v2218 LuaLaTeX build converged, 4562 pages and SyncTeX, no unresolved references or overfull boxes. v2219–20 scoped only."
+    "full_manuscript": "Full v2218 LuaLaTeX build converged, 4562 pages and SyncTeX, no unresolved references or overfull boxes. v2219–21 scoped only."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3871,
-    "current_description": "既存3867件を保持、新規4件。"
+    "result_count": 3876,
+    "current_description": "既存3871件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

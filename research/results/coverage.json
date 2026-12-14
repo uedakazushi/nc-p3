@@ -28497,6 +28497,116 @@
         "date": "2026-12-14",
         "scope": "Rank-one positive supports over a torus of dimension three, the two-unit lists, and Luna stabilizer inclusions."
       }
+    },
+    {
+      "id": "ARBITRARY-TORUS-PROFILE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every multiplicative symmetry of an AS window has identical weight multisets in all four slots up to translations.",
+      "proof": "sections/global_window_symmetry.tex:lem:arbitrary-torus-profile",
+      "dependencies": [
+        "LARGE-TORUS-QUANTUM",
+        "sections/binary_torus_windows.tex:thm:binary-torus-windows",
+        "sections/torus_euler_characters.tex:thm:torus-euler-characters",
+        "sections/finite_torus_profiles.tex:thm:finite-torus-profiles"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Extremal evaluation, first positive differences and alternating power sum, without graph finiteness."
+      },
+      "verification": [
+        "python3 computations/verify_period_four_symmetry.py"
+      ]
+    },
+    {
+      "id": "CLOSED-TORUS-FOUR-WEIGHTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For closed AS orbits with connected stabilizer a one-dimensional torus, the nonbinary profiles are 0112 and 0123. In the latter case the two normalized charts extend across the graph discriminant.",
+      "proof": "sections/global_window_symmetry.tex:prop:closed-torus-four-weights",
+      "dependencies": [
+        "ARBITRARY-TORUS-PROFILE",
+        "CLOSED-HIGH-SYMMETRY",
+        "sections/simple_weight_finite_windows.tex:thm:simple-weight-finite-windows"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Sum equalities and closed orbit separation, alternating entries, pivot and normalization conditions."
+      }
+    },
+    {
+      "id": "CLOSED-DOUBLE-MIDDLE-HALF-TURN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every closed AS orbit with connected stabilizer the torus of profile 0112 is fixed up to isomorphism by the half turn.",
+      "proof": "sections/global_window_symmetry.tex:prop:closed-double-middle-half-turn",
+      "dependencies": [
+        "CLOSED-TORUS-FOUR-WEIGHTS",
+        "sections/double_middle_finite_windows.tex:thm:double-middle-finite-windows",
+        "sections/double_middle_finite_windows.tex:prop:double-middle-pencil-dichotomy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Invertible pencils, both root types and both free central matrices over the rational function field."
+      },
+      "verification": [
+        "python3 computations/verify_period_four_symmetry.py"
+      ]
+    },
+    {
+      "id": "PERIOD-FOUR-CONTINUOUS-LIST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed closed-limit hypothesis the positive-dimensional stabilizer locus at minimal period four consists of a closed-orbit surface and two punctured lines of nonclosed orbits. Its saturation has dimension 61.",
+      "proof": "sections/global_window_symmetry.tex:thm:period-four-continuous-list",
+      "dependencies": [
+        "PERIOD-SYMMETRY-BOUNDS",
+        "CLOSED-DOUBLE-MIDDLE-HALF-TURN",
+        "CLOSED-TORUS-FOUR-WEIGHTS",
+        "sections/binary_torus_windows.tex:thm:binary-torus-windows",
+        "sections/simple_weight_finite_windows.tex:thm:simple-weight-finite-windows",
+        "sections/simple_weight_finite_windows.tex:thm:simple-weight-surface-in-walsh",
+        "sections/split_simple_surface.tex:cor:all-invertible-split-atlas",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+        "sections/mixed_flip_slice.tex:thm:mixed-flip-slice",
+        "sections/mixed_flip_fiber.tex:thm:mixed-flip-fiber",
+        "sections/reflected_collision_fibers.tex:thm:reflected-collision-fibers",
+        "sections/quantum_face_resonance.tex:thm:quantum-face-resonance",
+        "sections/quantum_triple_face.tex:thm:quantum-triple-face",
+        "sections/quantum_double_pair.tex:thm:quantum-double-pair",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/quantum_attraction_fiber.tex:thm:quantum-attraction-fiber",
+        "sections/quantum_ore_component_incidence.tex:thm:quantum-ore-incidence"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Higher stabilizers of closed limits, adjacency of quantum faces, 61 planes, 18 positive triples and two exceptional alternating orbits."
+      },
+      "verification": [
+        "python3 computations/verify_period_four_symmetry.py"
+      ]
+    },
+    {
+      "id": "PRIMITIVE-FIBER-GRAPH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In the entire primitive fourth-root quantum fiber incidence with the five components is equivalent to explicit graph conditions. Period four here lies only in Walsh, as does every period-four class with continuous symmetry under the fixed global hypotheses.",
+      "proof": "sections/global_window_symmetry.tex:thm:primitive-fiber-graph",
+      "dependencies": [
+        "PERIOD-FOUR-CONTINUOUS-LIST",
+        "sections/quantum_all_incident.tex:thm:quantum-partition-cones",
+        "sections/quantum_all_incident.tex:lem:quantum-cone-test",
+        "sections/central_pbw_components.tex:lem:good-filtration-cone-support",
+        "sections/quantum_face_resonance.tex:thm:quantum-face-resonance",
+        "sections/quantum_triple_face.tex:thm:quantum-triple-face",
+        "sections/quantum_double_pair.tex:thm:quantum-double-pair",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/quantum_attraction_fiber.tex:thm:quantum-attraction-fiber",
+        "sections/quantum_ore_component_incidence.tex:thm:quantum-ore-incidence",
+        "sections/global_as_orbits.tex:thm:global-component-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fifteen smooth formal branches by separation of projectivized cones, characters and a corrected half turn. Both directions by contraction."
+      },
+      "verification": [
+        "python3 computations/verify_period_four_symmetry.py"
+      ]
     }
   ]
 }
