@@ -16,7 +16,8 @@ from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 SUPPLEMENTS = (
     'SEPTIC-TWIST-CLASSES', 'QUANTUM-TWIST-DISTANCES', 'ODD-TWIST-CONNECTED',
     'NONFINITE-RESIDUAL-UNIT', 'WALSH-EXCEPTION-FIXED-CUT', 'cor:finite-walsh-twelve',
-    'thm:direct-generic-nakayama', 'cor:middle-normal-seven',
+    'thm:direct-generic-nakayama', 'cor:middle-normal-six',
+    'thm:one-slot-sixteen', 'thm:finite-stabilizer-9600',
 )
 
 SUPPORT = 'verify_central_pbw_support_one_obstructions'

@@ -179,6 +179,14 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 共役作用と中山の線型化を記号的に照合する。
 `python3 computations/verify_middle_cut.py` は中央二次数を貼る長さ3と7の短縮判定を
 有理数上で二周期平方と量子四乗に適用し、変数が残る例の棄却も確認する。
+中央一次数を使う長さ2と6も同時に照合する。
+追加の有理Walsh例は `python3 computations/verify_middle_cut.py --walsh both` で両方式を実行する。
+四始点とも長さ7の階数1599、長さ6の階数1935を確認し、復元後は全行を有理数で照合する。
+この追加検算は既定の再実行に含めない。
+`python3 computations/verify_one_slot_extension.py` は指定した可逆な第一行列から
+隣接二辺の核を取り、最後の位置を復元して四テンソル全体を比較する。
+この検算は第一行列自体を探索しない。
+
 中央の連立方程式は大きい。通常の判定器の四次中心を使う枝では、長さ12で打ち切り、商の右矢作用を並べて最上次数より下の共通核の消滅を判定する。
 検算時には量子多項式環の非中心四乗と変数が残る商、一つの列が消える対照例と、Walsh標本での長さ14までの独立な持ち上げも使う。
 `python3 computations/verify_twenty_point_companion.py` は二周期の四平方商で

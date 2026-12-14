@@ -32135,6 +32135,123 @@
         "date": "2026-12-14",
         "scope": "Use the polynomial slice, split and elliptic fibers, and the finite closed cover."
       }
+    },
+    {
+      "id": "MIDDLE-RELATION-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With right generators through m, paths through m suffice to test the degree 2m Frobenius quotient. Use the rank of the boundary relation map and a perfect pairing killing the central relations.",
+      "proof": "sections/middle_relation_test.tex:thm:middle-relation-test",
+      "dependencies": [
+        "MIDDLE-ARROW-GLUING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Identify the cokernel from right generation and deduce surjectivity of the induced next pairing from absence of low left socle."
+      },
+      "verification": [
+        "python3 computations/verify_middle_cut.py --walsh both"
+      ]
+    },
+    {
+      "id": "MIDDLE-NORMAL-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For equal normal parameters of degree d the required quotient path data stop at 2d-2. For quartics the central system uses 1936 columns per start.",
+      "proof": "sections/middle_relation_test.tex:cor:middle-normal-six",
+      "dependencies": [
+        "MIDDLE-RELATION-TEST",
+        "MIDDLE-NORMAL-SEVEN",
+        "FINITE-WALSH-THIRTY-FIVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Check the degree bound, middle dimensions, rational solution and rank certificates."
+      },
+      "verification": [
+        "python3 computations/verify_middle_cut.py --walsh both"
+      ]
+    },
+    {
+      "id": "ONE-SLOT-SIXTEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the invertible first slot two arrays of maximal minors of degree sixteen define the entire indexed isomorphism scheme of two AS windows.",
+      "proof": "sections/finite_stabilizer_geometry.tex:thm:one-slot-sixteen",
+      "dependencies": [
+        "ONE-SLOT-ISOMORPHISMS",
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/cut_serre_criterion.tex:cor:two-window-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Recover both adjacent lines on pivot charts and the last slot from the triple intersection over arbitrary bases."
+      },
+      "verification": [
+        "python3 computations/verify_one_slot_extension.py"
+      ]
+    },
+    {
+      "id": "FOUR-EDGE-DIAGONAL-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In a finite projective stabilizer, a subgroup diagonal in all positions has order at most 40. For one diagonal slot the bound is 80, or 40 if it fixes a point of the graph.",
+      "proof": "sections/finite_stabilizer_geometry.tex:lem:four-edge-diagonal-bound",
+      "dependencies": [
+        "ONE-SLOT-SIXTEEN",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use rank nine on two edges, Laplace expansion and alternating forms on at most three generators modulo two."
+      }
+    },
+    {
+      "id": "MARKED-POINT-FINITE-STABILIZER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A geometric point stabilizer in a finite window group has order at most 480.",
+      "proof": "sections/finite_stabilizer_geometry.tex:lem:marked-point-finite-stabilizer",
+      "dependencies": [
+        "FOUR-EDGE-DIAGONAL-BOUND",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Split the normalized character spaces, embed the dual irreducible summand into an endomorphism space and check conic, cubic and rank-two cases."
+      }
+    },
+    {
+      "id": "POINT-LINE-FINITE-GROUP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the point graph is one-dimensional with a line component, the finite stabilizer bound is 9600.",
+      "proof": "sections/finite_stabilizer_geometry.tex:lem:point-line-finite-group",
+      "dependencies": [
+        "MARKED-POINT-FINITE-STABILIZER",
+        "FOUR-EDGE-DIAGONAL-BOUND",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the orbit length, projective actions on two blocks and the simple order sixty case."
+      }
+    },
+    {
+      "id": "FINITE-STABILIZER-9600",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "If the four-slot projective stabilizer is finite its order and the ordinary graded fiber cardinality are at most 9600.",
+      "proof": "sections/finite_stabilizer_geometry.tex:thm:finite-stabilizer-9600",
+      "dependencies": [
+        "POINT-LINE-FINITE-GROUP",
+        "MARKED-POINT-FINITE-STABILIZER",
+        "FOUR-EDGE-DIAGONAL-BOUND",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/finite_rank_recognition.tex:lem:finite-edge-121",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Treat length twenty and positive dimensions separately, including plane kernels, quadrics and repeated supports."
+      }
     }
   ]
 }

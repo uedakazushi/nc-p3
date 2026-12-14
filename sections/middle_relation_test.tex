@@ -1,0 +1,82 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{中央一次数の対合と二次関係}
+\label{sec:middle-relation-test}
+
+さらに右イデアルの生成次数が中央を越えない場合を扱う。
+$V_j$ は頂点 $j$ からの矢、$R_j\subset V_j\otimes V_{j+1}$ は二次関係の空間とする。
+以下の検査に使う商の基底と矢乗法は中央まででよい。
+線型方程式そのものには二つの経路を同時に使うため、係数の多項式次数を
+同じ数で抑える主張は含まない。
+
+\begin{theorem}[中央関係による判定]\label{thm:middle-relation-test}
+定理\ref{thm:middle-arrow-gluing}で $I$ が右イデアルとして次数 $m$ 以下で生成されると仮定する。
+各 $p$ で $j=p+m$、$t=p+2m$ とし、
+\[
+ U=e_pD_m,\quad U'=D_m e_t,\quad X=e_pD_{m-1},\quad Y=D_{m-1}e_t
+\]
+と置く。$T$ を次の線型写像とする。
+\[
+ X\otimes R_{j-1}\longrightarrow U\otimes V_j,\qquad
+ x\otimes\sum a\otimes b\longmapsto \sum xa\otimes b .
+\]
+同定理の第三検査は次の二条件で置き換えられる。
+\begin{enumerate}
+\item $\operatorname{rank} T=4\dim U-\dim Y$。
+\item 全ての $x\in X,\ y\in Y,\ \sum a\otimes b\in R_{j-1}$ について
+\[
+                     \sum G(xa,by)=0
+\]
+を満たす完全対合 $G:U\times U'\to k$ が存在する。
+\end{enumerate}
+すなわち低次ソクル検査と第三ホモロジー検査はそのままにする。
+合格ならこの方程式の解空間は各始点で一次元である。
+\end{theorem}
+\begin{proof}
+右加群の生成関係から次の列が完全である。
+\[
+ X\otimes R_{j-1}\xrightarrow{T} U\otimes V_j
+ \longrightarrow e_pD_{m+1}\longrightarrow 0 .
+\]
+実際、自由経路で最後の矢を分けると、初めの $m$ 文字内の二次関係は
+$U$ を作る時点で消えている。$I$ から来る関係も、右生成の仮定から
+同じくこの時点で消える。最後の二文字の関係だけが残り、その係数は
+$X$ を経由する。これで完全性を得る。
+
+中央方程式は
+\[
+ U\otimes V_j\longrightarrow Y^*,\qquad
+ z\otimes b\longmapsto [y\mapsto G(z,by)]
+\]
+が $T$ の像を消す条件である。よって解ごとに
+$F(zb,y)=G(z,by)$ で前定理の $F$ が一意に定まり、逆も成り立つ。
+$G$ が完全なら右辺が張る空間の零化域は、全ての $b$ について
+$by=0$ となる $y$ の空間である。これは左の低次ソクル検査で零なので
+$e_pD_{m+1}\to Y^*$ は全射である。これが同型であることと第一条件が同値であり、
+前定理を適用できる。線型解空間自体も前定理と同型である。
+\end{proof}
+
+\begin{corollary}[等次数正規四元の中央までの検査]\label{cor:middle-normal-six}
+等次数 $d\ge2$ の順次正規四元について、有限商と標準Koszul左右AS正則性は
+商の長さ $2d-2$ までの基底と矢乗法から同時に判定できる。
+四辺有限の定理\ref{thm:finite-walsh-thirty-five}では元の環は長さ5まで、
+各方向での商は長さ6まででよい。
+\end{corollary}
+\begin{proof}
+$m=2d-2\ge d$ なので系\ref{cor:middle-normal-seven}と上の定理を適用する。
+四次での中央行列は $44$ 次であり、$T$ は $176$ 行 $240$ 列、所要階数は $136$ である。
+中央方程式は各始点で $6\cdot40^2=9600$ 行、$44^2=1936$ 列となる。
+$T$ の像の基底だけを使えば $136\cdot40=5440$ 行まで減る。
+二次ならそれぞれ $\dim U=6$、$\dim Y=4$、所要階数は $20$ である。
+\end{proof}
+
+\paragraph{有理数上の再現}
+\path{computations/verify_middle_cut.py} で二周期平方と量子四乗に
+中央二次数と一次数の両方の検査を実施する。
+\texttt{--walsh both} では
+\path{computations/verify_finite_rank_recognition.py} の有理Walsh例を使う。
+中心の基底は列の自然順での掃き出しにより取り、方向 $(0,0,0,0)$ を使う。
+有限体での階数は有理数での階数の下界にだけ使用する。
+一自由列を1とした解を中国剰余と有理復元で取り出し、元の全行への代入と
+対合の可逆性は有理数上で検証する。従って良い素数の割合や係数の大きさの
+事前評価は必要ない。復元ができなければ検算は未確定として停止する。
+この例の成功は全母数に対する三十五方向の存在証明の代わりには用いない。
