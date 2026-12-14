@@ -26,7 +26,7 @@ SUPPLEMENTS = (
     'thm:quintic-central-diagonal', 'thm:quintic-overlap-cubic',
     'cor:finite-binary-descent',
     'cor:elliptic-quintic-stable', 'cor:global-norm-recognition',
-    'cor:walsh-mark-shift',
+    'cor:walsh-mark-shift', 'thm:elliptic-quintic-center-curve', 'cor:walsh-thin-sharp',
     'cor:fixed-flat-strata', 'thm:fixed-five-relative-closed',
     'thm:fixed-five-smooth', 'prop:fixed-five-surface-closures', 'thm:fixed-eight-components',
     'cor:all-fixed-lengths', 'thm:fixed-five-specializations',

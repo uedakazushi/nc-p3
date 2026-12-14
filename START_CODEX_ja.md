@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-14 / 数学版2281・構成第6版。
+2026-12-14 / 数学版2282・構成第6版。
 
 ## 目的と最初の作業
 
@@ -19,7 +19,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 入口は `sections/global_component_coverage.tex` の被覆有限証明書・AS成分の一般点・周期1成分被覆である。
 AS軌跡の構成可能性を仮定せず、構成可能な既知領域への被覆を有限段階へ還元する。
-Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ成分内で接続する。全AS点は指数4、四次中心系は自由。
+Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ成分内で接続する。全AS点は指数4、四次中心系は自由、点曲線は6次以下。
 二成分被覆は sections/finite_two_mark_overlap.tex、標識群は sections/elliptic_mark_groups.tex。
 
 全AS半安定性と純平方成分の全indexed分類は研究方針の参照先を正本とする。

@@ -4,7 +4,7 @@ from itertools import product
 import sympy as sp
 
 from verify_elliptic_quintic_as import (
-    ZERO, ONE, I, QQ_I, complex_rref, projection, frobenius, quartics,
+    ZERO, ONE, I, QQ_I, complex_rref, projection, frobenius, quartics, word_value,
 )
 from verify_quintic_determinants import relations
 
@@ -40,7 +40,7 @@ def exact_quotient(edges, cuts):
         assert len(complex_rref(action)) == dimensions[-1]
         arrows.append(step)
         dimensions.append(len(free))
-    return dimensions
+    return dimensions, arrows
 
 
 def eigenvalues(top):
@@ -81,9 +81,15 @@ def main():
     parameters = quartics(root)
     assert [s for s, _ in parameters] == [ONE, ONE, -ONE, I, -I]
     cuts = [v for s, v in parameters if s != I]
-    dimensions = exact_quotient(edges, cuts)
+    dimensions, arrows = exact_quotient(edges, cuts)
     assert dimensions == [1, 4, 10, 20, 31, 40, 44, 40, 31, 20, 10, 4, 1]
-    print("PASS: Q(i) central cut, right socle through length 12, both rotations and four eigenlines")
+    v, = [w for s, w in parameters if s == I]
+    sq = [ZERO]*dimensions[8]
+    for u, a in v.items():
+        for w, b in v.items():
+            sq = [x+a*b*y for x, y in zip(sq, word_value(arrows, u+w))]
+    assert sq[1] == QQ_I(2, -2)
+    print("PASS: Q(i) central cut, right socle through length 12, both rotations, four eigenlines and nonzero central square")
 
 
 if __name__ == '__main__':
