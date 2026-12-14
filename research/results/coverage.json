@@ -30306,6 +30306,107 @@
       "verification": [
         "python3 computations/verify_ternary_inversion_septic.py"
       ]
+    },
+    {
+      "id": "CENTRAL-TOP-SPECIALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The central PBW presentation has top of minimum central degree one. Its Nakayama fixes the central letter and descends to the twisted cubic rotation.",
+      "proof": "sections/intrinsic_elliptic_fibers.tex:lem:central-top-specialization",
+      "dependencies": [
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Scaling to the split fibre and regularity of twisted rotation."
+      }
+    },
+    {
+      "id": "INTRINSIC-ELLIPTIC-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All six elliptic exceptional orbits have explicit full graded fibres, graded automorphisms and Nakayama orders. The two nonsplit fibres have eight classes each.",
+      "proof": "sections/intrinsic_elliptic_fibers.tex:thm:intrinsic-elliptic-fibers",
+      "dependencies": [
+        "CENTRAL-TOP-SPECIALIZATION",
+        "INTRINSIC-ELLIPTIC-SPLITS",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/regular_normal_linear.tex:thm:elliptic-central-line",
+        "sections/regular_normal_linear.tex:cor:elliptic-central-linear-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Projective centralizer, 36+2 rotations in good reduction, all one-shifts and characters."
+      },
+      "verification": [
+        "python3 computations/verify_intrinsic_elliptic_splits.py"
+      ]
+    },
+    {
+      "id": "PRIMARY-NAKAYAMA-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The two-primary part of the largest Smith factor of actual top support bounds an attainable Nakayama order. The central column may be suppressed after unipotent removal.",
+      "proof": "sections/nakayama_support_bound.tex:lem:primary-nakayama-support",
+      "dependencies": [
+        "CENTRAL-TOP-SPECIALIZATION",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The central letter remains regular normal, not necessarily central in a twist."
+      }
+    },
+    {
+      "id": "PRIMARY-FOUR-SIXTEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every period-one object is in F8 or admits one of four order-sixteen exponent types. The reduction itself uses no exhaustion from as4.",
+      "proof": "sections/nakayama_support_bound.tex:prop:primary-four-sixteen",
+      "dependencies": [
+        "PRIMARY-NAKAYAMA-SUPPORT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Integer Smith computation and Koszul character obstruction only through degree 24. The last order-32 type fails the cyclic letter commutations. Fixed direct323/325 suffice for the further descent."
+      },
+      "verification": [
+        "python3 computations/verify_nakayama_support_bound.py"
+      ]
+    },
+    {
+      "id": "NORMAL-LINE-MINIMAL-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All regular normal line objects lie in F4. Exactly five indexed classes lie outside F2, with explicit full graded fibres and minimum order four.",
+      "proof": "sections/nakayama_support_bound.tex:thm:normal-line-minimal-four",
+      "dependencies": [
+        "INTRINSIC-ELLIPTIC-FIBERS",
+        "PRIMARY-NAKAYAMA-SUPPORT",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cubic supports, PBW equations, normal-line uniqueness and all twists. No external graded classification."
+      },
+      "verification": [
+        "python3 computations/verify_nakayama_support_bound.py",
+        "python3 computations/verify_intrinsic_elliptic_splits.py",
+        "python3 computations/verify_regular_normal_linear.py"
+      ]
+    },
+    {
+      "id": "BELL-EXCEPTION-ALL-PRESENTATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The fifth class is the extra Bell two-chain exception. The sixteen simple order-four presentations correspond precisely to s^8=1.",
+      "proof": "sections/nakayama_support_bound.tex:cor:bell-exception-all-presentations",
+      "dependencies": [
+        "NORMAL-LINE-MINIMAL-FOUR",
+        "sections/terminal_image_reductions.tex:thm:fourth-simple-full-image"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only this identification uses the fixed simple fourth-root table."
+      },
+      "verification": [
+        "python3 computations/verify_bell_exception_smoothing.py"
+      ]
     }
   ]
 }

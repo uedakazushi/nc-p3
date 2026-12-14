@@ -1,0 +1,75 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{中心化した表示と楕円六軌道の全通常ファイバー}
+
+\begin{lemma}[中心文字と最高指標]\label{lem:central-top-specialization}
+定理\ref{thm:regular-normal-linear}の中心表示で、商の三次交叉の生成元を $w$、
+最後の文字を先頭に移す巡回を $\tau$ とし、$(D\otimes I\otimes I)\tau w=w$ とする。
+四次最高テンソルは中心文字 $t$ を必ず含み、一個だけ含む部分は
+$w$ に $t$ を交代挿入したものの非零倍である。中山は $t$ を固定し、
+商上で $D$ を誘導する。特に $H=\operatorname{diag}(M,s)$ がこの通常表示の
+自己同型で $M^{\otimes3}w=cw$ なら最高指標は $sc$ である。
+\end{lemma}
+\begin{proof}
+$t\mapsto u t$ によって二補正を $u\alpha,u^2\beta$ にする。
+零を含め定理\ref{thm:regular-normal-linear}の三条件を満たすので、
+四次交叉は定階数核の直線束である。原点の最高は中心交換子と三関係から
+交代挿入そのものである。従って変倍前の最低 $t$ 次数部分を取れば主張を得る。
+原点で巡回式を代入すると中山は $D\oplus1$ となる。中山は一文字縮約の
+最大階数小行列を使って巡回式から正則に復元でき、変倍による共役が
+$u=0$ でこの値に延びる。行列の四ブロックを比較すればよい。
+\end{proof}
+
+\begin{theorem}[楕円四成分の通常表示と中山]\label{thm:intrinsic-elliptic-fibers}
+定理\ref{thm:intrinsic-elliptic-splits}の各類で中心文字を $t$ と書き直し、
+分裂表示または $R_0=t^2$ の表示を $A$ とする。$m$ を曲線の線型部の位数とする。
+$m=3$ では線型部 $(x,y)\mapsto(\omega x,y)$ に対し $D^3=\omega I$、
+$m=4$ では同定理の基底で $D=\operatorname{diag}(1,-1,-i)$ となる。
+\[
+ H_{j,s}=D^j\oplus s,\qquad 0\le j<m,\qquad
+ s\in\begin{cases}k^\times&\text{分裂},\\ \mu_2&\text{非分裂}\end{cases}
+\]
+と置く。全通常graded同型類は重複なく $A^{H_{j,s}}$ であり、各表示の
+全通常自己同型群はこれら $H_{j,s}$ の全スカラー倍からなる。中山は
+\[
+             (s^{-1}D^{1+4j})\oplus s^3 .
+\]
+$m=3$ ではCY表示は $(2,1)$ だけである。$m=4$ では最小位数は4であり、
+ちょうど $s^4=1$ のとき達成する。従って各非分裂類は通常表示が八類で、
+全て中山位数4となる。
+\end{theorem}
+\begin{proof}
+楕円商の射影自己同型は、三次とそのグラフを保つため、変曲原点を固定した記法で
+$t_a\gamma$、$a\in E[3]$、$\gamma\in\operatorname{Aut}(E,0)$、
+$(1-\alpha)a=(1-\gamma)P$ に限る。位数4では選んだ二等分点を
+全 $\gamma\in\mu_4$ が固定し、$a=0$ である。位数3では $3P$ が非零の
+固定三等分点なので $\gamma$ は $\langle\alpha\rangle$ に入る。
+前定理の三つの剰余類の巡回により $\gamma=1$ だけが可能で、
+$a\in\ker(1-\alpha)$ である。従って射影群の位数は高々 $m$ である。
+
+三回の回転から $D^{\otimes3}w=w$ なので $D$ は商の自己同型である。
+位数4では前定理の行列 $C(A^{\mathsf t})^{-1}$ を計算すればよい
+（ここだけ $A$ は三次交叉の係数行列）。位数3では射影群の上界と
+$D^{\otimes3}w=w$ から $D^3$ は三乗根のスカラーである。
+\path{computations/verify_intrinsic_elliptic_splits.py} は同じ両係数行列を
+法109で求め、全36還元で $D$ が非スカラーかつ $D^3=\omega I$ となることを検算する。
+前定理の持上げで行列式は単元であり、三乗根は還元で区別できる。
+各線型部で商は一類なので主張は標数零の全域に及ぶ。
+こうして両場合とも $[D]$ が射影群全体を生成する。
+
+定理\ref{thm:elliptic-central-line}により全添字同型は中心直線列を保つ。
+各矢で中心文字を固定するようにすれば同じ通常行列になり、
+系\ref{cor:elliptic-central-linear-slice}の単射性から剪断は零である。
+位数4の $D$ は $R_0$ を固定し他二関係の張る空間を保つので、
+共通スカラーを除いた全持上げはちょうど表示した $H_{j,s}$ である。
+補題\ref{lem:central-top-specialization}と剪断の消滅から中山は $D\oplus1$、
+最高指標は $s$ である。
+
+射影安定群は定数列であり、真の行列としても全持上げが可換である。
+従って定理\ref{thm:finite-projective-graded-fiber}の一移動への作用は自明で、
+一移動を $H_{j,s}$ とする通常表示は右twistで与えられる。
+各twistでもこれら全行列が自己同型となり、逆に通常自己同型を
+添字同型に移し第零位置を見るとこれ以上はない。
+補題\ref{lem:top-character-spectral-twist}で公式が従う。
+CYには $m\mid 1+4j$ が必要で、位数3では $D^9=I$ である。
+位数4では第一と第三の固有値の比が原始四乗根で、第一固有値が $s^{-1}$ である。
+\end{proof}

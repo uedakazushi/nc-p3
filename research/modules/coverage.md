@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2236。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2237。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-七次族と楕円三次の中心拡大で追加五成分を内部構成。Bell境界を含むOre直線を七次表示に直接代入。成分数・全点所属・一般周期の証明から五成分の外部証人を除いた。
+正規一次直線列付きは全て中山位数4以下。2以下にならない五類を決定。楕円六軌道とBell二鎖例外の全通常表示を計算。全周期1像の位数8上界は位数16の四型に還元。
+
+CENTRAL-TOP-SPECIALIZATION と INTRINSIC-ELLIPTIC-FIBERS は intrinsic_elliptic_fibers.tex。PRIMARY-NAKAYAMA-SUPPORT 以下は nakayama_support_bound.tex。
 
 ELLIPTIC-SPLIT-CLOSED と INTRINSIC-ELLIPTIC-SPLITS は intrinsic_elliptic_splits.tex、SEPTIC-BELL-DIRECT は septic_component_closure.tex、INTRINSIC-COMPONENT-PARAMETERS は global_as_orbits.tex。
 

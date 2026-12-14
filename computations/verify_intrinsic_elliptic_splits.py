@@ -8,7 +8,7 @@ from verify_external_finite_window import linear_certificate
 P = 109
 
 
-def top(relations):
+def top(relations, order, root):
     # Solve (R tensor I)c = (I tensor R)d.
     def entry(i, j, k, u, v):
         return (relations[u][3*i+j] if k == v else 0,
@@ -20,13 +20,23 @@ def top(relations):
 
     m = nmod_mat([row(*w) for w in product(range(3), repeat=3)], P)
     c, = kernel(m)
+    # Rows of the second coefficient block are indexed by the relation.
+    A = nmod_mat(3, 3, c[:9], P)
+    C = nmod_mat(3, 3, c[9:], P).transpose()
+    D = C*A.transpose().inv()
+    if order == 3:
+        assert D**3 == nmod_mat([[root,0,0],[0,root,0],[0,0,root]], P)
+        assert D != nmod_mat([[int(D[0,0]) if i == j else 0 for j in range(3)]
+                              for i in range(3)], P)
+    else:
+        assert D == nmod_mat([[1,0,0],[0,P-1,0],[0,0,P-root]], P)
     return [int(z) for z in (nmod_mat(27, 9, [int(m[i, j]) for i in range(27)
                                                for j in range(9)], P)
                              * nmod_mat(9, 1, c[:9], P)).entries()]
 
 
-def certify(relations, order):
-    w = top(relations)
+def certify(relations, order, root):
+    w = top(relations, order, root)
     W = []
     for word in product(range(4), repeat=4):
         if word.count(3) != 1:
@@ -55,7 +65,7 @@ def order_three():
                 rows.append([a*b % P for a in l for b in r])
             S = kernel(nmod_mat(rows, P))
             assert len(S) == 3
-            result = certify(S, 3)
+            result = certify(S, 3, omega)
         print(omega, len(candidates), result)
 
 
@@ -75,7 +85,7 @@ def order_four():
     for t in range(P):
         if (t*t+1) % P == 0:
             print(t, certify([[int(x) % P for x in row]
-                              for row in rel.subs(i, t).tolist()], 4))
+                              for row in rel.subs(i, t).tolist()], 4, t))
 
 
 if __name__ == '__main__':
