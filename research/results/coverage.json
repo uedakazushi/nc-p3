@@ -9487,7 +9487,7 @@
       "proof": "sections/terminal_image_reductions.tex:thm:negative-hyperplane-first-sixty-five-image",
       "dependencies": [
         "sections/global_component_coverage.tex:thm:thirteenth-four-parameter-graded-image",
-        "sections/global_component_coverage.tex:thm:thirteenth-smooth-sixty-five-component"
+        "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component"
       ],
       "verification": [
         "computations/verify_relation_symmetrizer.py --twist PATH",
@@ -10377,7 +10377,7 @@
     },
     {
       "id": "MAXIMAL-TANGENT-GLOBAL-COMPONENTS",
-      "statement": "All finite windows with an embedding-dimension-three point lie in B union W. The irreducible smooth elliptic ternary-base family of torsion order2 lies in B; the order4 family lies in W under the adopted fixed as4 graded-image cover. Every finite nodal, transverse conic-line and triangle boundary lies in the corresponding component by all-correction flat smoothing. Exact period-one Hesse witnesses at t=2 have affine tangent bounds75/76 and opposite-rank bounds8/15, hence unique ambient B/W components; irreducibility extends containment to all parameters. General members have unique ambient components; full component germs at all special points are not asserted.",
+      "statement": "All finite windows with an embedding-dimension-three point lie in B union W. The irreducible smooth elliptic ternary-base family of torsion order2 lies in B; the order4 family lies in W by Hesse specialization and local component dimensions. Every finite nodal, transverse conic-line and triangle boundary lies in the corresponding component by all-correction flat smoothing. Exact period-one Hesse witnesses at t=2 have affine tangent bounds75/76 and opposite-rank bounds8/15, hence unique ambient B/W components; irreducibility extends containment to all parameters. General members have unique ambient components; full component germs at all special points are not asserted.",
       "proof": "sections/elliptic_tangent_windows.tex:thm:maximal-tangent-global-components",
       "dependencies": [
         "sections/elliptic_tangent_windows.tex:thm:elliptic-tangent-classification",
@@ -10385,15 +10385,17 @@
         "sections/singular_tangent_smoothing.tex:thm:ternary-torsion-smoothing",
         "sections/maximal_tangent_classification.tex:thm:maximal-tangent-complete",
         "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
-        "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter"
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/quantum_all_incident.tex:thm:quantum-partition-cones",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-global-components"
       ],
       "verification": [
         "computations/verify_elliptic_tangent_components.py"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-10",
-        "scope": "Single-researcher proof review, exact public Hesse pencil and top tensor over Q, unit-denominator modular ranks at97. Existing all-degree Ore regularity, nonzero-class finiteness and full torsion smoothing are separate inputs. Order4 membership uses the adopted fixed as4 image cover. No new private coefficients, independent audit or novelty claim."
+        "date": "2026-12-14",
+        "scope": "Single-researcher proof review, exact public Hesse pencil and top tensor over Q, unit-denominator modular ranks at97. Existing all-degree Ore regularity, nonzero-class finiteness and full torsion smoothing are separate inputs. Membership follows from Hesse specialization and local quantum tables with the finite dimension bound. No new private coefficients, independent audit or novelty claim."
       }
     },
     {
@@ -13041,7 +13043,7 @@
     {
       "id": "ALL-FINITE-SYMMETRIC-TWO-COVER",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Under the pinned graded input all finite AS windows with at least one opposite identification lie in Walsh or reversible. With exactly one symmetry, rank is ten or nine with a square kernel and a point of tangent dimension three.",
+      "statement": "All finite AS windows with at least one opposite identification lie in Walsh or reversible. With exactly one symmetry, rank is ten or nine with a square kernel and a point of tangent dimension three.",
       "proof": "sections/finite_symmetric_two_marks.tex:thm:all-finite-symmetric-two-cover",
       "dependencies": [
         "TWO-DISTINCT-SYMMETRIC-MARKS",
@@ -13050,11 +13052,12 @@
         "sections/smooth_kernel_binary_transfer.tex:thm:smooth-symmetric-kernel-all",
         "sections/finite_quartic_grassmann_windows.tex:cor:finite-rank-ten-as-in-walsh",
         "sections/elliptic_tangent_windows.tex:thm:maximal-tangent-global-components",
-        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "High rank kernel and square kernel, known component coverage with fixed as4."
+        "date": "2026-12-14",
+        "scope": "High rank kernel and square kernel, using the local proof of maximal tangent containment."
       }
     },
     {
@@ -27330,11 +27333,8 @@
       "statement": "The only AS components meeting the all-four-finite locus are Walsh and reflection. Every AS component contains a closed AS point of least period one over the base field.",
       "proof": "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
       "dependencies": [
-        "TWO-MARK-WALSH-ONLY",
-        "GLOBAL-AS-COMPONENT-GENERICS",
-        "FINITE-SYMMETRIC-COMPONENT-SEPARATION",
-        "FINITE-SEVENTEEN-TWO-COMPONENT-FILTER",
-        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
+        "FINITE-PAIR-DIRECT",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
         "NONFINITE-GENERIC-PERIOD-ONE"
       ],
       "dependency_review": {
@@ -27713,20 +27713,19 @@
       "statement": "An all-degree iff test for every standard tensor window. The AS locus is open and admits a uniform finite bar cutoff. No graded terminal census is needed.",
       "proof": "sections/global_as_orbits.tex:thm:global-as-recognition",
       "dependencies": [
-        "ALL-COMPONENTS-PERIOD-ONE",
+        "FINITE-PAIR-DIRECT",
         "CONSTRUCTIBLE-AS-CUTOFF",
-        "NONFINITE-GENERIC-PERIOD-ONE",
         "sections/main_regular_specialization.tex:thm:main-regular-specialization",
         "sections/walsh_full_component.tex:thm:walsh-full-component",
         "sections/scroll_spin_center_generators.tex:prop:central-arrow-module-cutoff",
         "sections/successively_central_cutoff.tex:thm:successively-central-cutoff",
         "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
         "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test",
-        "sections/unrestricted_corridor_exclusion.tex:cor:all-positive-dimensional-window-decision"
+        "POSITIVE-RANK-RECOGNITION"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "The union of the two sufficient tests is necessary on finite edges. Constructibility on the complementary stratum uses the marked atlas."
+        "scope": "Two finite tests and the positive rank criterion give constructibility independently of the component enumeration on positive edges."
       }
     },
     {
@@ -30104,7 +30103,7 @@
         "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
         "sections/twenty_conormal_component.tex:prop:twenty-conormal",
         "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
-        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one"
+        "FINITE-PAIR-DIRECT"
       ],
       "dependency_review": {
         "date": "2026-12-14",
@@ -30835,7 +30834,7 @@
       "statement": "Outside simultaneous reflection, finite-edge AS recognition uses seventy fixed hyperplanes in the quartic center and no complex test.",
       "proof": "sections/finite_rank_recognition.tex:lem:finite-walsh-seventy",
       "dependencies": [
-        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
+        "FINITE-PAIR-DIRECT",
         "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
         "sections/main_regular_specialization.tex:thm:main-regular-specialization",
         "sections/main_domain_quartic_parameters.tex:thm:main-domain-quartic-parameters",
@@ -31010,6 +31009,104 @@
         "python3 computations/verify_positive_rank_recognition.py",
         "python3 computations/verify_finite_rank_recognition.py"
       ]
+    },
+    {
+      "id": "GRAPH-OPEN-AND-FAILURE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The finite Frobenius and point-fiber open is saturated in the semistable locus. Its non-AS complement to K is closed, stable and all-four-finite. Only W and B can meet both edge regimes as components.",
+      "proof": "sections/graph_failure_boundary.tex:thm:graph-open-and-failure",
+      "dependencies": [
+        "POSITIVE-RANK-RECOGNITION",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/finite_window_semistability.tex:thm:all-finite-windows-semistable",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "sections/global_as_invariants.tex:prop:global-as-saturation",
+        "FINITE-PAIR-DIRECT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "On the quotient the finite representative in this criterion must be a closed orbit."
+      }
+    },
+    {
+      "id": "BINARY-CLOSED-ORIENTATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On this open the non-AS part of B lies also on W. It is the union of two closed irreducible binary loci of projective dimension 72.",
+      "proof": "sections/graph_failure_boundary.tex:lem:binary-closed-orientations",
+      "dependencies": [
+        "GRAPH-OPEN-AND-FAILURE",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/binary_secant_obstructions.tex:thm:binary-secant-obstructions",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/binary_component_crossing.tex:thm:binary-component-crossing",
+        "sections/binary_reverse_orientation.tex:thm:binary-reverse-orientation",
+        "sections/finite_rank_recognition.tex:lem:finite-cone-binary",
+        "FINITE-PAIR-DIRECT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Both pencils have minimum quadric rank at least three. Proper incidence works also at repeated roots."
+      },
+      "verification": [
+        "python3 computations/verify_binary_secant_obstructions.py",
+        "python3 computations/verify_binary_apolar_rank_test.py",
+        "python3 computations/verify_binary_reverse_orientation.py",
+        "python3 computations/verify_binary_component_crossing.py"
+      ]
+    },
+    {
+      "id": "BINARY-CONE-IMMERSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The marked rank-three cone incidence maps isomorphically to its oriented locus. Both oriented loci are smooth.",
+      "proof": "sections/graph_failure_boundary.tex:lem:binary-cone-immersion",
+      "dependencies": [
+        "BINARY-CLOSED-ORIENTATIONS",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/binary_secant_obstructions.tex:thm:binary-secant-obstructions"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Smooth framing and infinitesimal uniqueness from displacement rank two."
+      },
+      "verification": [
+        "python3 computations/verify_binary_apolar_rank_test.py"
+      ]
+    },
+    {
+      "id": "BINARY-FAILURE-CROSSING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In projective tensor space the two non-AS loci on B in the point-fiber open meet scheme-theoretically along a smooth irreducible divisor of dimension 71. Their reduced union has completed equation uv=0 there.",
+      "proof": "sections/graph_failure_boundary.tex:thm:binary-failure-crossing",
+      "dependencies": [
+        "BINARY-CONE-IMMERSION",
+        "BINARY-CLOSED-ORIENTATIONS",
+        "sections/binary_reverse_orientation.tex:thm:binary-reverse-orientation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Dual numbers over both frames, including the proportional linear factors. No normal crossing assertion on the quotient."
+      },
+      "verification": [
+        "python3 computations/verify_binary_failure_crossing.py",
+        "python3 computations/verify_binary_reverse_orientation.py"
+      ]
+    },
+    {
+      "id": "FINITE-PAIR-DIRECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exactly W and B meet the four-finite AS locus, independently of AS openness, positive-edge coverage and the graded census.",
+      "proof": "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct",
+      "dependencies": [
+        "sections/global_component_coverage.tex:prop:as-components-generic-points",
+        "sections/finite_symmetric_component_separation.tex:thm:finite-symmetric-component-separation",
+        "sections/finite_two_mark_overlap.tex:thm:two-mark-walsh-only",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/reversible_component.tex:thm:reversible-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "At the generic point the dimension of the maximal tangent families suffices without their component membership."
+      }
     }
   ]
 }

@@ -97,3 +97,24 @@ cmp computations/cubic_cone_genus_two_joint_polar_special_certificate.json build
 python3 scripts/audit_research_assets.py --query cubic_cone_genus_two --limit 15
 ```
 Python ASTが一致する関数・モジュール、TeX/JSON/コード等でのファイル名参照、静的importを読み取り専用で列挙する。全体の証明依存や意味上の同値は認定しない。同じ関数本体でもglobalの意味が異なることがあり、参照が検出されなくても削除可能とは結論しない。各統合では入力域・分母・境界・出力・assertionを保存し、影響する検証器を再実行する。出力は必要時に生成し、巨大な中間索引は追跡しない。
+
+## 分類の証明依存を検査する
+
+```sh
+python3 scripts/classification_dependencies.py --json > /tmp/nc-p3-proof-review.json
+python3 scripts/classification_dependencies.py --declared-only
+python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem:finite-pair-direct
+```
+
+無指定では全入力の正則性、十七成分被覆、全点所属、添字保持同型、graded ファイバー、
+一位置の同型、交叉の周期、閉包の八項目から始める。引数で結果 ID またはラベルを指定できる。
+台帳で単一の節ファイルとラベルに一致する証明をまとめ、同じ定理内の結果間の依存も別に検査する。
+通常は定理等の開始から次の開始までに入る proof 内の明示的な定理等への参照も加える。
+循環があれば非零終了する。--declared-only は台帳のみ、--trace は到達する経路の一例である。
+
+これは精査の順番を決めるための索引である。序文、無標識の議論、離れて置いた証明、
+ファイル全体や複数箇所を指す証明は別に照合する。逆に証明の一段落だけを引用しても
+他の段落の入力が含まれ得る。同ラベルに旧条件付き命題と直接証明が同居する場合
+（SEVENTEEN-GLOBAL-COVER と SEVENTEEN-DIRECT-COVER 等）は後者の実際の仮定を読む。
+scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
+非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。

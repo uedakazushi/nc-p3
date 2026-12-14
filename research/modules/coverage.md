@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2246。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2247。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-正次元の辺がある標準有限Frobenius窓では、全射影の点ファイバー条件が全次数ASに必要十分。三次小行列の九次での階数220で判定。有限側と合わせ全入力の有理数判定器を実装。
+点ファイバー開集合の非AS点は閉かつ全て安定で四辺有限。反転成分上では二元表示の二つの滑らかな枝が滑らかな因子で交わり、重根でも被約な和は単純正規交叉。有限二成分の証明依存を分離。
+
+GRAPH-OPEN-AND-FAILURE から BINARY-FAILURE-CROSSING までは graph_failure_boundary.tex。FINITE-PAIR-DIRECT は finite_two_mark_overlap.tex。分類検証の入口は scripts/classification_dependencies.py。
 
 POSITIVE-RANK-RECOGNITION と ALL-RANK-RECOGNITION は positive_rank_recognition.tex。全入力は python3 computations/finite_rank_recognition.py --as-only INPUT.json。
 

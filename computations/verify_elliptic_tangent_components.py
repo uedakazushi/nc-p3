@@ -75,4 +75,4 @@ if __name__ == '__main__':
                       'limits': 'Existing all-degree AS, nonzero-class finiteness, '
                                 'irreducible families and full boundary smoothing '
                                 'are separate inputs. Order 4 uses the Hesse '
-                                'degeneration and the finite quantum family test.'}, indent=2))
+                                'degeneration, local quantum components and the finite dimension bound.'}, indent=2))

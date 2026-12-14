@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "分類の必須証明の依存と再現を系統的に検証。全入力AS判定、十七成分の被覆と区別、全点所属、添字保持軌道、周期、全交叉、gradedファイバーから参照閉包を作る。循環や適用仮定のずれを実際の証明で解消し、分類に必要な計算と補足計算を分けて再検証する。"
+      "next_action": "python3 scripts/classification_dependencies.py --json で分類八項目の検証範囲を取得。有限二成分の二印と反対対称性の証明、次いで正次元の被覆の直接証明を検査し、同じラベルの旧条件付き主張と実際の入力を分離。分類に必要な有限計算を再検証し、全点同型、周期、交叉とgradedファイバーまで検証を進める。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "分類の必須証明の依存と再現を系統的に検証。全入力AS判定、十七成分の被覆と区別、全点所属、添字保持軌道、周期、全交叉、gradedファイバーから参照閉包を作る。循環や適用仮定のずれを実際の証明で解消し、分類に必要な計算と補足計算を分けて再検証する。"
+      "next_action": "python3 scripts/classification_dependencies.py --json で分類八項目の検証範囲を取得。有限二成分の二印と反対対称性の証明、次いで正次元の被覆の直接証明を検査し、同じラベルの旧条件付き主張と実際の入力を分離。分類に必要な有限計算を再検証し、全点同型、周期、交叉とgradedファイバーまで検証を進める。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "分類の必須証明の依存と再現を系統的に検証。全入力AS判定、十七成分の被覆と区別、全点所属、添字保持軌道、周期、全交叉、gradedファイバーから参照閉包を作る。循環や適用仮定のずれを実際の証明で解消し、分類に必要な計算と補足計算を分けて再検証する。",
+    "immediate_next_action": "python3 scripts/classification_dependencies.py --json で分類八項目の検証範囲を取得。有限二成分の二印と反対対称性の証明、次いで正次元の被覆の直接証明を検査し、同じラベルの旧条件付き主張と実際の入力を分離。分類に必要な有限計算を再検証し、全点同型、周期、交叉とgradedファイバーまで検証を進める。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "正次元の辺がある標準有限Frobenius窓では、全射影の点ファイバー条件が全次数ASに必要十分。三次小行列の九次での階数220で判定。有限側と合わせ全入力の有理数判定器を実装。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "点ファイバー開集合の非AS点は閉かつ全て安定で四辺有限。反転成分上では二元表示の二つの滑らかな枝が滑らかな因子で交わり、重根でも被約な和は単純正規交叉。有限二成分の証明依存を分離。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,8 +267,16 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "分類の必須証明の依存と再現を系統的に検証。全入力AS判定、十七成分の被覆と区別、全点所属、添字保持軌道、周期、全交叉、gradedファイバーから参照閉包を作る。循環や適用仮定のずれを実際の証明で解消し、分類に必要な計算と補足計算を分けて再検証する。",
+      "first_action": "python3 scripts/classification_dependencies.py --json で分類八項目の検証範囲を取得。有限二成分の二印と反対対称性の証明、次いで正次元の被覆の直接証明を検査し、同じラベルの旧条件付き主張と実際の入力を分離。分類に必要な有限計算を再検証し、全点同型、周期、交叉とgradedファイバーまで検証を進める。",
       "seed_sources": [
+        {
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "lem:finite-pair-direct"
+        },
+        {
+          "path": "sections/graph_failure_boundary.tex",
+          "label": "thm:binary-failure-crossing"
+        },
         {
           "path": "sections/positive_rank_recognition.tex",
           "label": "cor:all-rank-recognition"
@@ -301,8 +309,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "正次元の辺がある標準有限Frobenius窓では、全射影の点ファイバー条件が全次数ASに必要十分。三次小行列の九次での階数220で判定。有限側と合わせ全入力の有理数判定器を実装。",
-      "verification": "非AS仮定から曲面・低次数・接次元3・三支持を先に処理。五次の余長と二重被覆、六次の正規化・三割線・貼合せ、七次の偏極の使用箇所を照合。有限Frobeniusを越える仮定が必要な段落を分離。九次での生成判定を点検。",
+      "dependency_state": "点ファイバー開集合の非AS点は閉かつ全て安定で四辺有限。反転成分上では二元表示の二つの滑らかな枝が滑らかな因子で交わり、重根でも被約な和は単純正規交叉。有限二成分の証明依存を分離。",
+      "verification": "飽和性、非正則点の安定性、二元商に対する錐の固有性と不分岐性、終結式の滑らかさ、二方向を保つ双対数変形の共通因子を全点で照合。量子特殊化の局所表と有限次元下界、有限二成分決定の仮定を分離。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

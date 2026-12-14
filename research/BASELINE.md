@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v546
+# 依存・一次文献・証明位置 — 2026-12-14 / v547
+
+## 反転成分の非AS境界と有限二成分の入力
+
+新規外部分類入力なし。点ファイバー開集合内で二方向の錐を同時に保つ双対数変形を計算し、共通一次因子の持上げを証明。射影表示での交叉を扱う。有理数検算は単根と重根で接次元61,73,73,74を比較。関連検算は python3 computations/verify_binary_failure_crossing.py、python3 computations/verify_binary_secant_obstructions.py、python3 computations/verify_binary_apolar_rank_test.py、python3 computations/verify_binary_reverse_orientation.py、python3 computations/verify_binary_component_crossing.py、python3 computations/verify_elliptic_tangent_components.py。有限接次元3の所属に使うHesse特殊化は局所量子表と有限成分下界で閉じる。分類の検証範囲の取得法は research/guides/reproduction.md。
 
 ## 正次元の辺の階数判定と全入力の再現
 
