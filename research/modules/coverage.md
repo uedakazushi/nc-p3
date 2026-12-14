@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2250。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2251。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-一次係数関係により七次を検出して二中心を復元。全七次を微分Oreと八係数で分類。後者は四次行列式の非消滅だけで65次元成分の全AS点を与え、同型・周期・特殊化・安定群・全gradedファイバーは三次元トーラスと有限交換で決まる。
+左右の評価検査後、一辺の階数一つで有限性、二つで曲線次数・種数と有限余長を決定。六次の二次係数行列から一辺と四点の鉛筆を復元。
+
+EDGE-SINGLE-RANK から EDGE-TWO-RANKS は edge_syzygy_ranks.tex。四辺の両側で評価階数下界3を先に調べる。
 
 SEPTIC-LINEAR-SYZYGY から ALL-SEPTIC-CHARTS は septic_linear_syzygy.tex、SEPTIC-EXACT-CHART と SEPTIC-TORUS-FIBERS は septic_complete_chart.tex。
 

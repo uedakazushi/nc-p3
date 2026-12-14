@@ -190,3 +190,14 @@ verify_elliptic_quintic_koszul.py
 verify_smooth_sextic_exclusion.py
 verify_positive_rank_recognition.py
 ```
+
+### 一辺の階数と点グラフの数値
+
+`python3 computations/finite_rank_recognition.py --graph-profile INPUT.json`
+で三検査・点ファイバー検査・次元と数値を順に調べる。入力は
+[有限側の再現手順](../../sections/finite_rank_recognition.tex) の256項。
+`python3 computations/verify_edge_syzygy_ranks.py` で六次の相補小行列式と
+一次係数関係を検算し、有限性を独立な七式法と比較する。
+一辺だけの例は四窓への延長の証明には使わない。
+全入力判定の再検算には同じディレクトリの
+`verify_finite_rank_recognition.py` と `verify_positive_rank_recognition.py` を使う。

@@ -17,6 +17,7 @@
 全窓の認識には [三検査](../../sections/frobenius_tensor.tex) と [全入力の階数判定](../../sections/positive_rank_recognition.tex) を使える。
 有理数入力の書式は [有限四辺の節](../../sections/finite_rank_recognition.tex) 末尾にある。
 `python3 computations/finite_rank_recognition.py --as-only INPUT.json` は全窓の判定で、幾何学的な階数低下は代数閉包上で検査する。
+同じ入力の `--graph-profile` は左右の評価検査後に [一辺の数値復元](../../sections/edge_syzygy_ranks.tex) で次元、曲面次数または純曲線の次数・算術種数・有限余長を返す。
 これは逆Serre反復の具体的な停止回数を求める議論とは別である。
 
 ### 定理に基づく現在の被覆

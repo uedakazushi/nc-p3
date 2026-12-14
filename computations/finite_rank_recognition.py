@@ -2,7 +2,8 @@
 
 Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
-See sections/finite_rank_recognition.tex and sections/positive_rank_recognition.tex. Modular shortcuts certify full rank only.
+See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks}.tex.
+Modular shortcuts certify full rank only.
 """
 import argparse
 from itertools import combinations, combinations_with_replacement, permutations, product
@@ -70,7 +71,44 @@ def monomials(n):
     return list(combinations_with_replacement(I, n))
 
 
+def edge_cokernel(rel, degree):
+    """Cokernel of the one-sided multiplication map with degree-l coefficients."""
+    words = monomials(degree)
+    indices = {word: j for j, word in enumerate(monomials(degree+1))}
+    mat = fmpq_mat(6*len(words), 4*len(indices))
+    for j, word in enumerate(words):
+        offsets = [4*indices[tuple(sorted(word+(i,)))] for i in I]
+        for a, relation in enumerate(rel):
+            for k, value in relation.items():
+                mat[6*j+a, offsets[k//4]+k%4] = value
+    return mat.ncols()-mat.rank()
+
+
+def graph_profile(rel):
+    """Apply after all eight point-fiber tests on a standard finite window."""
+    if edge_cokernel(rel, 4) == 20:
+        return {"dimension": 0, "length": 20}
+    x = sp.symbols("x:4")
+    a = sp.Matrix(6, 4, lambda i, j: sum(sp.Rational(str(rel[i].get(4*k+j, 0)))*x[k]
+                                       for k in I))
+    common = sp.Poly(0, *x, domain=sp.QQ)
+    for rows in combinations(range(6), 4):
+        common = common.gcd(sp.Poly(a[list(rows), :].det(method="domain-ge"), *x, domain=sp.QQ))
+        if common.total_degree() == 0 and not common.is_zero:
+            break
+    if common.is_zero:
+        return {"dimension": 3}
+    if common.total_degree() > 0:
+        return {"dimension": 2, "surface_degree": int(common.total_degree())}
+    h5, h6 = (edge_cokernel(rel, l) for l in (5, 6))
+    d = h6-h5
+    g = h5-19-3*d
+    return {"dimension": 1, "degree": d, "arithmetic_genus": g,
+            "finite_defect": 18-4*d+2*g}
+
+
 def finite_edge(rel):
+    """Independent 121-point test, also valid without the point-fiber assumption."""
     target = dict(zip(product(monomials(4), monomials(3)), range(700)))
     indices = [[target[tuple(sorted(x+(i,))), tuple(sorted(y+(j,)))]
                 for i, j in product(I, repeat=2)]
@@ -418,7 +456,7 @@ def walsh(edges):
     return []
 
 
-def recognize(w, as_only=False):
+def recognize(w, as_only=False, profile=False):
     if w.shape != (16, 16) or any(x.is_Rational is not True for x in w):
         raise ValueError("Expected a rational 16 by 16 flattening")
     edges = []
@@ -438,8 +476,14 @@ def recognize(w, as_only=False):
                 for j, s in enumerate(spaces)))
             if 4**n-rows.to_DM().rank() != expected:
                 return "outside-X"
-    if not all(map(finite_edge, edges)):
-        return point_fibers(edges) if as_only else "positive-dimensional"
+    if not point_fibers(edges):
+        if profile:
+            return "failed-point-fibers"
+        return False if as_only else "positive-dimensional"
+    if profile:
+        return graph_profile(edges[0])
+    if edge_cokernel(edges[0], 4) != 20:
+        return True if as_only else "positive-dimensional"
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:
         memberships = bisymmetric(w*sp.kronecker_product(g, h))
@@ -451,10 +495,14 @@ def recognize(w, as_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
-    parser.add_argument("--as-only", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--graph-profile", action="store_true",
+                      help="report graph dimension and numerical invariants after point-fiber checks")
+    mode.add_argument("--as-only", action="store_true",
                         help="return true/false on all of X, or outside-X")
     args = parser.parse_args()
     data = json.loads(args.file.read_text())
     if not isinstance(data, list) or len(data) != 256 or not all(type(x) in (int, str) for x in data):
         parser.error("Expected 256 integer or rational string entries")
-    print(json.dumps(recognize(sp.Matrix(16, 16, [sp.Rational(x) for x in data]), as_only=args.as_only)))
+    print(json.dumps(recognize(sp.Matrix(16, 16, [sp.Rational(x) for x in data]), as_only=args.as_only,
+                               profile=args.graph_profile)))
