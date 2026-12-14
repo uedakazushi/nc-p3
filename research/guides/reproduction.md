@@ -8,6 +8,10 @@
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
 
+## 量子射影商
+
+`python3 computations/verify_quantum_square_intersection.py` で巡回和の三層と二不変式を検査する。三変数の整数係数恒等式と判別式倍の二点比較は [商交叉](../../sections/quantum_square_intersection.tex)。
+
 ## 四生成Sklyanin
 
 `python3 computations/verify_pure_square_compact.py` で量子曲線上の Laurent 係数と判別式外の値、交代縮約、階数4点の台を確認する。有限比較の十分性は [射影商](../../sections/sklyanin_four_compact.tex)。
