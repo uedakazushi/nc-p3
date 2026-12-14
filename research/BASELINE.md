@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v517
+# 依存・一次文献・証明位置 — 2026-12-14 / v518
+
+## 最小中山位数八の全表示と二次核
+
+固定 as4 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs 以下の QUANTUM_I33_REDUCTION.tex（5084c249a7e063a9335c218e9501cbd67d59707d）、H_FILTRATION22.tex（d5e2ac624431dc73333e78e371df0a0bc1867c82）、MODULI_THREE_CYCLE_AND_TWENTY.tex（55b88824ff019c447473e619aeb44eaab6648ef3）の通常同型条件と全群を再照合。源の全次数AS証明は既記の固定入力とする。以下「二重八乗根残余の全反転74像と全高位終端の還元」で指定した有限と無限遠のJSONを順に FINITE, INFINITY とし python3 computations/verify_external_eighth_pencil.py --finite FINITE --infinity INFINITY を実行する。母数名lam、根a、元テンソルは同じ規格化で与える。外部の表を保存しない。全語の多項式恒等式、核、小行列式、特異値の全置換候補と整数指標を検算。滑らかな核での全安定群は曲線上で証明する。
 
 ## 四単純奇数終端の全共役の区別
 

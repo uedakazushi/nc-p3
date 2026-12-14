@@ -28227,6 +28227,108 @@
         "date": "2026-12-14",
         "scope": "The remaining nine supports have order at most two after a twist."
       }
+    },
+    {
+      "id": "EIGHTH-PENCIL-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both generator twists join the four primitive eighth roots at fixed parameter. Opposite rank eight and explicit kernel pencils persist throughout.",
+      "proof": "sections/eighth_pencil_fibers.tex:lem:eighth-pencil-transport",
+      "dependencies": [
+        "sections/terminal_image_reductions.tex:cor:repeated-eighth-four-curve-remainder",
+        "sections/terminal_image_reductions.tex:thm:repeated-eighth-curves-reversible",
+        "research/BASELINE.md"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Polynomial identity in all coefficients and two complementary unit minor charts. A separate tensor at infinity."
+      },
+      "verification": [
+        "python3 computations/verify_external_eighth_pencil.py --finite FINITE --infinity INFINITY"
+      ]
+    },
+    {
+      "id": "EIGHTH-ELLIPTIC-TRANSLATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For two different degree-four bundles exchanged by an order-eight elliptic automorphism acting with projective order eight on a pencil of their product, the full unordered group is cyclic of order eight.",
+      "proof": "sections/eighth_pencil_fibers.tex:lem:eighth-elliptic-translations",
+      "dependencies": [
+        "sections/elliptic_reversible_pencil.tex:cor:elliptic-pencil-period"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The two eigendivisors descend to the quotient by the fourth power. Inversion would make the downstairs divisors equivalent."
+      }
+    },
+    {
+      "id": "EIGHTH-PENCIL-SMOOTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every smooth parameter of the repeated eighth family has full projective four-slot stabilizer C4.",
+      "proof": "sections/eighth_pencil_fibers.tex:prop:eighth-pencil-smooth",
+      "dependencies": [
+        "EIGHTH-PENCIL-TRANSPORT",
+        "EIGHTH-ELLIPTIC-TRANSLATIONS",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction",
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure",
+        "sections/marked_gram_smoothing.tex:prop:one-smooth-quartic-specialization"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Odd support and half-turn symmetry split the adjacent cut 3+3. The free involution splits sections 4+4. No generic j assumption."
+      },
+      "verification": [
+        "python3 computations/verify_external_eighth_pencil.py --finite FINITE --infinity INFINITY"
+      ]
+    },
+    {
+      "id": "EIGHTH-PENCIL-SINGULAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At zero, infinity and both signs one the stabilizer is still exactly C4.",
+      "proof": "sections/eighth_pencil_fibers.tex:prop:eighth-pencil-singular",
+      "dependencies": [
+        "EIGHTH-PENCIL-TRANSPORT",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Monomial reduction from degeneracy of the pencil, rational kernel obstructions only for exclusion, Smith orders as upper bounds and actual four symmetries."
+      },
+      "verification": [
+        "python3 computations/verify_external_eighth_pencil.py --finite FINITE --infinity INFINITY"
+      ]
+    },
+    {
+      "id": "EIGHTH-PENCIL-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The repeated residual curves have the same indexed image, classified by lambda including infinity and both signs one. The entire graded fiber consists of the four roots, all of order eight.",
+      "proof": "sections/eighth_pencil_fibers.tex:thm:eighth-pencil-fibers",
+      "dependencies": [
+        "EIGHTH-PENCIL-SMOOTH",
+        "EIGHTH-PENCIL-SINGULAR",
+        "EIGHTH-PENCIL-TRANSPORT",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Four distinct ordinary forms attain the upper bound from all shift structures."
+      }
+    },
+    {
+      "id": "SHARP-EIGHTH-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Subject to the fixed hypotheses, all indexed classes with minimum Nakayama order eight are parametrized by the twice punctured line and three further classes. Saturated dimension exactly 61.",
+      "proof": "sections/eighth_pencil_fibers.tex:cor:sharp-eighth-all",
+      "dependencies": [
+        "EIGHTH-PENCIL-FIBERS",
+        "ODD-THREE-SHARP-IMAGES",
+        "GRADED-ORDER-EIGHT-BOUND",
+        "sections/terminal_image_reductions.tex:cor:repeated-eighth-four-curve-remainder",
+        "sections/terminal_image_reductions.tex:thm:repeated-eighth-curves-reversible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The three other indexed classes have unique ambient components outside reflection."
+      }
     }
   ]
 }
