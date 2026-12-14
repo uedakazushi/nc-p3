@@ -128,6 +128,11 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。
 位数8の全支持の検査は `python3 computations/verify_shift_fourth_order.py` で行う。
 最終候補は交換倍率の証明で排除する。七直線の例の全安定群は本文で計算する。
+反復可能性と最短距離は `sections/ordinary_twist_graph.tex` を参照する。
+`python3 computations/verify_septic_twist_classes.py` は SymPy の整数 Smith 分解を用いて
+七次の全256支持のうち許容点を持つ192支持を抽出し、13実例と交換型の単項式条件を検査する。
+`l` は λ、濃度欄の数値 0 は無限を表す。個別点には Δ の非消滅と出力された全単項式が
+1である条件を適用する。後者は交換型の有無だけに使う。
 
 ```sh
 python3 scripts/replay_classification.py

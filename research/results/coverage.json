@@ -31773,6 +31773,116 @@
         "date": "2026-12-14",
         "scope": "Only the power equations up to 28 and ordinary projective Lie tests are needed for the starting classes and finiteness. Distinct classes are tested by quantified conjugacy or the orbit equations."
       }
+    },
+    {
+      "id": "COMMUTING-SHIFT-DOMINATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "One ordinary twist is equivalent to commuting shifts up to conjugacy. A finite order shift in the same component can be chosen to centralize the whole centralizer.",
+      "proof": "sections/ordinary_twist_graph.tex:lem:commuting-shift-domination",
+      "dependencies": [
+        "sections/graded_fiber_torsion.tex:thm:finite-shift-anchors",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy",
+        "sections/graded_fiber_torsion.tex:lem:shift-diagonal-lattice",
+        "sections/graded_fiber_torsion.tex:lem:shift-no-eight"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Add projective centralizing constraints to the quadratic lattice. The exceptional mod-eight spectrum has no translational symmetry."
+      }
+    },
+    {
+      "id": "FINITE-SHIFT-CLIQUES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Finitely many torsion elements in one component can be separately conjugated to commute pairwise. At most 16^3 identity-component classes of order dividing 16 occur there.",
+      "proof": "sections/ordinary_twist_graph.tex:lem:finite-shift-cliques",
+      "dependencies": [
+        "sections/global_as_orbits.tex:thm:one-slot-isomorphisms"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Lift a finite subgroup through the unipotent radical. In the reductive quotient choose invariant Borel and torus pairs and use the invariant torus."
+      }
+    },
+    {
+      "id": "ORDINARY-TWIST-DISTANCES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Shifts of order dividing 16 suffice for every intermediate vertex of a shortest ordinary twist path and for a minimum set of sources covering the fiber in one step. The finite distances and source counts have uniform constructible strata.",
+      "proof": "sections/ordinary_twist_graph.tex:thm:ordinary-twist-distances",
+      "dependencies": [
+        "COMMUTING-SHIFT-DOMINATION",
+        "FINITE-SHIFT-CLIQUES",
+        "sections/graded_fiber_torsion.tex:cor:graded-fiber-uniform",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Remove the odd part of the order while keeping rotation one. Cover the whole shift set, including nontorsion vertices."
+      }
+    },
+    {
+      "id": "ODD-TWIST-CONNECTED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For odd indexed projective component group order, any two ordinary presentations in a fiber can be joined in at most three twists.",
+      "proof": "sections/ordinary_twist_graph.tex:cor:odd-twist-connected",
+      "dependencies": [
+        "ORDINARY-TWIST-DISTANCES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Sylow conjugacy corrected by the source generator."
+      }
+    },
+    {
+      "id": "ABELIAN-TWIST-BLOCKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With abelian stabilizer the cliques of ordinary twists are indexed by a finite quotient of exponent dividing four.",
+      "proof": "sections/ordinary_twist_graph.tex:cor:abelian-twist-blocks",
+      "dependencies": [
+        "COMMUTING-SHIFT-DOMINATION",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fixed points, coinvariants and the cyclic norm."
+      }
+    },
+    {
+      "id": "QUANTUM-TWIST-DISTANCES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All quantum polynomial fibers are connected. Exactly the tetrahedral case has diameter three and needs two sources. Other diameters are one or two.",
+      "proof": "sections/ordinary_twist_graph.tex:thm:quantum-twist-distances",
+      "dependencies": [
+        "sections/quantum_indexed.tex:thm:quantum-full-graded-fibers",
+        "sections/quantum_indexed.tex:thm:quantum-two-plane-graded-fibers",
+        "sections/quantum_indexed.tex:thm:quantum-monomial-indexed-automorphisms",
+        "sections/quantum_indexed.tex:prop:quantum-permutation-stabilizer",
+        "sections/quantum_indexed.tex:cor:quantum-tetrahedral-no-ordinary-base",
+        "COMMUTING-SHIFT-DOMINATION",
+        "ORDINARY-TWIST-DISTANCES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cyclic subgroups with a fixed vertex or free action. Tetrahedral conjugacy classes and the obstruction to a common neighbor."
+      }
+    },
+    {
+      "id": "SEPTIC-TWIST-CLASSES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Each septic ordinary fiber splits into at most three cliques. Its finite cardinalities are exactly 0,2,4,6,8. All partitions are decided by support, determinant and monomial tests.",
+      "proof": "sections/ordinary_twist_graph.tex:thm:septic-twist-classes",
+      "dependencies": [
+        "sections/septic_complete_chart.tex:thm:septic-exact-chart",
+        "sections/septic_complete_chart.tex:thm:septic-torus-fibers",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "COMMUTING-SHIFT-DOMINATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Inspect all 256 supports in characteristic zero. Track the gamma sign in conjugation and the coinvariants of the swap."
+      },
+      "verification": [
+        "python3 computations/verify_septic_twist_classes.py"
+      ]
     }
   ]
 }
