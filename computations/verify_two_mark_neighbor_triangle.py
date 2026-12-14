@@ -7,7 +7,8 @@ from verify_two_mark_one_line import odd_rank
 def verify_family():
     # B11 may vanish. The other three entries are units, as are the
     # eigenvalues, three gaps, and four scale parameters.
-    from sympy import cancel, factor, symbols
+    from sympy import QQ, symbols
+    from sympy.polys.fields import field
     from verify_two_mark_one_line import odd_matrix
 
     a, c, n, u, o, v, w, r, z, G, L, J, H = symbols(
@@ -24,10 +25,11 @@ def verify_family():
     odd = odd_matrix(A, B, C, D, R, S, g, h, i, j, k, l, f, m)
     names = [f"{letter}{p}{q}{t}" for letter in "XYZT"
              for p in (1, 2) for q in (1, 2) for t in (1, 2)]
-    variables = list(map(symbols, names))
-    rows = {f"{index}{p}{q}{t}": row for (p, q, t, index), row in zip(
+    scalars, *_ = field((a, c, n, u, o, v, w, r, z, G, L, J, H, b), QQ)
+    variables = names.copy()
+    rows = {f"{index}{p}{q}{t}": [scalars.from_expr(x) for x in row] for (p, q, t, index), row in zip(
         ((p, q, t, index) for p in (1, 2) for q in (1, 2)
-         for t in (1, 2) for index in range(1, 5)), odd * Matrix(variables), strict=True)}
+         for t in (1, 2) for index in range(1, 5)), odd.tolist(), strict=True)}
     # Solve only with the indicated units. Substitution in every remaining
     # row proves sharpness over the whole parameter ring.
     groups = [
@@ -40,16 +42,18 @@ def verify_family():
     ]
     for indices, columns, pivots in groups:
         for key, col, unit in zip(indices.split(), columns.split(), pivots, strict=True):
-            var = symbols(col)
-            variables.remove(var)
+            variables.remove(col)
+            jcol = names.index(col)
             row = rows.pop(key)
-            assert cancel(row.expand().coeff(var) - unit) == 0
-            solution = factor(-row.subs(var, 0)/unit)
+            pivot = row[jcol]
+            assert pivot and pivot == scalars.from_expr(unit)
             for label, eq in rows.items():
-                if eq.has(var):
-                    rows[label] = factor(eq.subs(var, solution))
-    assert all(cancel(row) == 0 for row in rows.values())
-    assert set(map(str, variables)) == set("X111 X211 X221 Y111 Y122 Y222 Z111 Z211".split())
+                if eq[jcol]:
+                    scale = eq[jcol] / pivot
+                    rows[label] = [x - scale*y if y else x
+                                   for x, y in zip(eq, row, strict=True)]
+    assert all(not any(row) for row in rows.values())
+    assert set(variables) == set("X111 X211 X221 Y111 Y122 Y222 Z111 Z211".split())
     assert odd[:, [names.index("Z111"), names.index("Z211")]].is_zero_matrix
     print("PASS: 24 unit pivots, eight free coordinates and projection rank six")
 

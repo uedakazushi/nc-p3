@@ -397,6 +397,9 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 四辺有限の二十点と二印の検算
 
+python3 computations/verify_two_mark_cross_ext.py は五平方の例の六式を有理数上で復元し、
+[拡大次元と三割線](../../sections/finite_two_mark_single_block.tex)の二十通りの順序対と各六組の逆像、非零の六印の両平面を検査する。
+
 隣接二位置の残余では verify_two_mark_neighbor_triangle.py が元の交換子から24主元を取り、残る八行の消滅を検算する。
 [四位置の重なり](../../sections/finite_two_mark_overlap.tex)では
 `python3 computations/verify_two_mark_overlap.py` が七条件、積の例外、射影核を記号検算する。

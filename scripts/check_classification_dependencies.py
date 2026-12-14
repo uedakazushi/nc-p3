@@ -97,6 +97,8 @@ def main():
         ('lem:two-mark-simple-column', 'prop:two-mark-column-pencil'),
         ('prop:two-mark-column-pencil', 'lem:two-mark-column-fixed'),
         ('prop:two-mark-column-pencil', 'lem:two-mark-pole'),
+        ('lem:two-mark-localized-edge', 'prop:two-mark-edge-defect'),
+        ('prop:two-mark-edge-defect', 'thm:two-mark-cross-ext'),
         ('lem:two-mark-overlap-neighbors', 'prop:two-mark-adjacent-constant'),
         ('thm:two-mark-walsh-only', 'lem:two-mark-seven-equations'),
         ('thm:two-mark-walsh-only', 'lem:two-mark-adjacent-recovery'),
@@ -125,6 +127,7 @@ def main():
     extended = review_plan(ROOTS, extended=True)
     assert {'verify_scalar_quarter_witness', 'verify_bell_eighth_intrinsic'} <= set(extended)
     assert 'verify_trisecant_common_quadric_locus' in extended
+    assert 'verify_two_mark_cross_ext' in extended
     assert 'verify_two_mark_overlap' in extended
     assert 'verify_trisecant_growth' in extended
     assert 'verify_quintic_failure_divisors' in extended

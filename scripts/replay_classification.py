@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'thm:two-mark-ext-matching', 'thm:two-mark-cross-inverse', 'cor:two-mark-edge-relations',
     'cor:two-mark-overlap-total', 'cor:two-mark-xy-exact',
     'cor:trisecant-homology-rate', 'thm:trisecant-growth', 'cor:axis-polynomial-growth', 'thm:trisecant-center-growth',
     'cor:trisecant-cofactor-degree', 'thm:quintic-failure-crossing', 'thm:axis-trisecant-cover',

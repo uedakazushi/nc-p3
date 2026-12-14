@@ -26771,11 +26771,12 @@
       "dependencies": [
         "TWO-MARK-TRISECANT",
         "TWO-SIMPLE-BLOCK-PRODUCTS",
-        "MARKED-POINT-COMMUTATORS"
+        "MARKED-POINT-COMMUTATORS",
+        "TWO-MARK-EDGE-DEFECT"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the eight-dimensional quotient of the two rows and independent values on complementary columns."
+        "scope": "The general local rank formula at two ends without a trisecant gives all eight conditions. Other vertices are needed only for the supported kernel."
       }
     },
     {
@@ -36586,6 +36587,135 @@
       "dependency_review": {
         "date": "2026-12-14",
         "scope": "The entries B12,B21,B22, the spectral gaps and four scales are units. B11 is unrestricted. The last eight rows vanish after symbolic substitution."
+      }
+    },
+    {
+      "id": "TWO-MARK-CROSS-EXT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "被約有限窓の隣接位置で同じ印対に三割線があれば、二つの第三印は異なり切断上で第一Extは非零。許容性不要。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:two-mark-cross-ext",
+      "dependencies": [
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The two independent crossed values lie in both images. Pair against the orthogonal complement on the opposite edge."
+      }
+    },
+    {
+      "id": "TWO-MARK-CROSS-INVERSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "第一Ext次元1の第三印の順序対から二行二列の階数1点を介し、全ての元の無順序対を復元。高々二組。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:two-mark-cross-inverse",
+      "dependencies": [
+        "TWO-MARK-CROSS-EXT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The residual map is finite locally free of degree two by a unit leading coefficient in the remaining quadratic."
+      }
+    },
+    {
+      "id": "TWO-MARK-CROSS-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "第一Ext次元2の第三印の順序対から行列式で全ての元の無順序対を復元。高々六組で等号なら非零の六印は両位置で平面を張る。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:two-mark-cross-six",
+      "dependencies": [
+        "TWO-MARK-CROSS-EXT",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use only the complete intersection trace pairing. An equation of support below six contradicts the rank sum and the line bound."
+      },
+      "verification": [
+        "computations/verify_two_mark_cross_ext.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-CROSS-SYMMETRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "完全対称な被約有限窓の各射影の三割線数は二次式系の階数2の十点の三割線数の四倍で40以下。五平方の例が六組と40を達成。",
+      "proof": "sections/finite_two_mark_single_block.tex:cor:two-mark-cross-symmetric",
+      "dependencies": [
+        "TWO-MARK-CROSS-SIX",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Basepoint freeness bounds the dimension of quadrics through a fixed line. Every collinear triple of quadrics yields exactly four lines."
+      },
+      "verification": [
+        "computations/verify_two_mark_cross_ext.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-SAME-SIDE-IMAGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "被約有限窓で同じ側の三次元像二つは高々直線で交わる。任意の十五印に二次評価は単射。",
+      "proof": "sections/finite_two_mark_single_block.tex:lem:two-mark-same-side-images",
+      "dependencies": [
+        "TWO-MARK-CROSS-EXT",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Restrict to a line times projective space, and use interpolation on at most five points on the other side."
+      }
+    },
+    {
+      "id": "TWO-MARK-EXT-MATCHING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "被約有限窓で第一Ext次元2の組は孤立した対。八組以上なら完全対称化でき、逆に十組。完全対称表示同士ではindexed同型と通常同型が一致。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:two-mark-ext-matching",
+      "dependencies": [
+        "TWO-MARK-SAME-SIDE-IMAGES",
+        "TWO-MARK-CROSS-EXT",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart",
+        "TWO-MARK-CROSS-SYMMETRIC",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Recover a single projectivity by intersecting the projection lines. All four identifications agree by four-shift and uniqueness. No transfer to arbitrary ordinary presentations."
+      },
+      "verification": [
+        "computations/verify_two_mark_cross_ext.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-EDGE-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "許容二印で隣接二組の十六行の階数は16から両端の三割線数の二倍を引き、両端で第三印の第一Extが二次元のときさらに1を引く。",
+      "proof": "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect",
+      "dependencies": [
+        "TWO-MARK-CROSS-EXT",
+        "TWO-MARK-TRISECANT",
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "MARKED-POINT-COMMUTATORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The scalar case with one trisecant requires the left eigenvector criterion at the other endpoint. Two trisecants give a quotient of the sum of two images."
+      }
+    },
+    {
+      "id": "TWO-MARK-EDGE-RELATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "被約な四辺有限AS一般点で隣接二組に支えられる従属性は各端の三割線に由来する二本ずつで尽きる。",
+      "proof": "sections/finite_two_mark_single_block.tex:cor:two-mark-edge-relations",
+      "dependencies": [
+        "TWO-MARK-EDGE-DEFECT",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Count local relations once per vertex, then subtract from the square matrix nullity."
       }
     }
   ]
