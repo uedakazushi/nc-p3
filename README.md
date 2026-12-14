@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2207・構成第6版。正本は GitHub `main`。**完全分類は未完成です。全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2208・構成第6版。正本は GitHub `main`。**完全分類は未完成です。全対象の成分被覆と as4 由来の周期1点への接続を優先しています。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -33,7 +33,7 @@ python3 scripts/research_context.py task as4-component-complement
 ## 現在の大域結果と残る問題
 
 - **被覆の有限証明書。** 有限Frobenius atlasで、全次数AS軌跡を \(\mathcal K=\bigcap_N U_N\) とすると、構成可能な領域 \(D\) について \(\mathcal K\subset D\) と、ある有限段階での \(U_N\subset D\) は同値です。AS軌跡の構成可能性は仮定しません。AS成分と周囲成分の一般点との対応、周期1点による成分被覆の有限証明書も [大域被覆節](sections/global_component_coverage.tex) にまとめます。この還元だけで全成分を列挙したわけではありません。
-- **[全AS成分が最小周期1のAS閉点を含みます](sections/finite_two_mark_overlap.tex)。** 四辺有限のAS点を通る成分はWalshと反転だけです。追加成分は[非有限域の周期1点で検出](sections/nonfinite_component_detector.tex)できます。
+- **[全AS成分が最小周期1のAS閉点を含みます](sections/finite_two_mark_overlap.tex)。** 四辺有限のAS点を通る成分はWalshと反転だけです。追加成分は[非有限域の周期1点で検出](sections/nonfinite_component_detector.tex)できます。[非量子Bell閉軌道への全流入の通過成分](sections/nonfinite_bell_components.tex)も決定しました。
 - **Walsh成分の接続。** 射影表示75次元・一般商15次元の成分は、一般に安定な周期4のAS窓を持ち、周期1のAS量子窓も含みます。安定点から周期1へは成分内で母数を変える必要があります。
 - **純平方のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。一般gradedファイバーは16類で、CYの4類と Nakayama 自己同型 \(\mu=-I\) の12類に分かれます。位数192の群の一移動根の軌道分解は \(4+12\) です。証明・計算と点検状態は [中央PBW成分節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
 
