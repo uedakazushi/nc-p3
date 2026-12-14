@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "有限側で一般被約性に使う長さ三の印の排除と、二印の核次元下界から三割線を強制する段階を監査する。graded像とas4固定入力の検証も続ける。"
+      "next_action": "反対二位置に三割線を持つ場合の行列の和と重みの一致を再検証。有限側の一般被約性の特殊化、graded像とas4固定入力の監査も継続。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "有限側で一般被約性に使う長さ三の印の排除と、二印の核次元下界から三割線を強制する段階を監査する。graded像とas4固定入力の検証も続ける。"
+      "next_action": "反対二位置に三割線を持つ場合の行列の和と重みの一致を再検証。有限側の一般被約性の特殊化、graded像とas4固定入力の監査も継続。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "有限側で一般被約性に使う長さ三の印の排除と、二印の核次元下界から三割線を強制する段階を監査する。graded像とas4固定入力の検証も続ける。",
+    "immediate_next_action": "反対二位置に三割線を持つ場合の行列の和と重みの一致を再検証。有限側の一般被約性の特殊化、graded像とas4固定入力の監査も継続。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "三割線上の三次補間行列の特性多項式を決定。重みが二値となる制限係数の全スキームは二点・三直線・二点抜き直線。二印の三角形判定と奇偶性を照合。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "有限非対称一般点の二印で、二方向の延長障害を導出。三割線なし・四辺階数1・反対一組解の下で核次元9以上なら底は17次元以下。巡回添字を訂正し、一本と隣接二本の排除も射影で証明。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,19 +267,27 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "有限側で一般被約性に使う長さ三の印の排除と、二印の核次元下界から三割線を強制する段階を監査する。graded像とas4固定入力の検証も続ける。",
+      "first_action": "反対二位置に三割線を持つ場合の行列の和と重みの一致を再検証。有限側の一般被約性の特殊化、graded像とas4固定入力の監査も継続。",
       "seed_sources": [
         {
-          "path": "sections/finite_two_mark_triangle.tex",
-          "label": "prop:trisecant-interpolation"
+          "path": "sections/finite_two_mark_forced_line.tex",
+          "label": "prop:two-mark-two-scalar-directions"
+        },
+        {
+          "path": "sections/finite_two_mark_forced_line.tex",
+          "label": "cor:two-mark-seventeen-base"
         },
         {
           "path": "sections/global_component_coverage.tex",
           "label": "cor:extra-finite-component-period-one-trace-gate"
         },
         {
-          "path": "sections/finite_generic_reduced.tex",
-          "label": "thm:finite-generic-reduced"
+          "path": "sections/finite_two_mark_one_line.tex",
+          "label": "lem:two-mark-noncollinear-edge"
+        },
+        {
+          "path": "sections/finite_two_mark_adjacent_lines.tex",
+          "label": "prop:two-mark-neighbor-defect"
         }
       ],
       "assumptions": [
@@ -289,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "三割線上の三次補間行列の特性多項式を決定。重みが二値となる制限係数の全スキームは二点・三直線・二点抜き直線。二印の三角形判定と奇偶性を照合。",
-      "verification": "二十点での一般の三次補間を三点に制限し、三つの冪等式を八つの開閉部分で照合。九正則・三割線の一意性・奇偶性の直接依存を点検。",
+      "dependency_state": "有限非対称一般点の二印で、二方向の延長障害を導出。三割線なし・四辺階数1・反対一組解の下で核次元9以上なら底は17次元以下。巡回添字を訂正し、一本と隣接二本の排除も射影で証明。",
+      "verification": "四辺の二方向と行列式、跡直交、非半単純の場合を含む二型の次元評価、巡回後の位置2の両側判定、固定対合比での次元条件を照合。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

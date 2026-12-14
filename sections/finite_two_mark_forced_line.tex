@@ -2,7 +2,7 @@
 \section{全許容二印における三割線の強制}
 \label{sec:finite-two-mark-forced-line}
 
-前定理で残った四辺の場合、反対頂点の二つの一組解から
+定理\ref{thm:two-mark-all-four-edges}で残った四辺の場合、反対頂点の二つの一組解から
 同じ行列 $S$ を二通りに表す。以下、三割線がないとは
 指定した二印について四位置のいずれにもないことをいう。
 
@@ -43,9 +43,97 @@ $\delta=1$ なら $\operatorname{tr}((A-aI)(B-bI))=0$ である。
 これらはそれぞれの固有直線だから矛盾する。
 \end{proof}
 
+\begin{proposition}[二つのスカラー方向と可換性]
+\label{prop:two-mark-two-scalar-directions}
+四辺に印があり、四位置で三割線の両側判定がともに不成立とする。
+$X,Z$ に一組解があるとき、三段目の核から $(Z,T)$ への射影階数は
+7以下であり、$[R,D]\ne0$ なら6以下である。
+$(Z,Y)$ への射影についてもそれぞれ7以下、$[R,C]\ne0$ なら6以下である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:two-mark-opposite-recovery}より $\delta\ne1$ である。
+$f=\phi\psi^t$、$kv=\ker f$、$kt_0=\ker l^t$、$kt_1=\ker m$ とする。
+定理\ref{thm:two-simple-block-products}と
+補題\ref{lem:two-mark-localized-edge}より $kv=kAt_0$ で、
+$A$ は $kv$ を、$B$ は $kt_1$ を保たない。
+$X$ の一組解から $Bv=bv$、従って $\psi^t B=b'\psi^t$ と書ける。
+$b=b'$ も許す。
+
+まず $mt_0\ne0$ である。実際、零なら
+$S-AB=jm,\ S-BA=k^tl^t$ より $ABt_0=BAt_0=bAt_0$、
+従って $Bt_0=bt_0$ となり $kt_1=kt_0$ に反する。
+また $k\psi\ne0$ である。零なら $\operatorname{im}(S-BA)\subset kv$ で、
+$(S-BA)A^{-1}$ は $kv$ を消す。従って $SA^{-1}$ と $B$ は
+この直線と商で同じ作用をし、$\delta=1$ となってしまう。
+
+$\ker\lambda=kt_0$ となる一次式を選ぶ。
+補題\ref{lem:two-mark-localized-edge}の八条件だけなら
+\[
+       Z_z=\alpha(\phi^t z)I,\qquad T_t=\beta\lambda(t)I
+\]
+は任意の $\alpha,\beta$ で許される。実際、交換子は零であり、
+$z\in\ker f^t$ で $Z_z=0$、$T_{t_0}=0$ である。
+全解に延びるなら位置1の式から $\psi^t X_x=\alpha x^t g$ となる。
+位置2の式
+\[
+     y^t[X_x,B]t+x^tY_y m t-x^t T_t k y=0
+\]
+に $y=\psi,\ t=t_1$ を代入すると
+\[
+         \alpha g(B-b'I)t_1=\beta\lambda(t_1)k\psi .
+\]
+左の係数は $gB=-Cm$ と $\ker g=kBt_1\ne kt_1$ から非零で、
+右の係数も非零である。従って少なくとも一条件を失い、
+$\operatorname{im}g\ne\operatorname{im}k$ なら二条件を失う。
+
+最後に $G=\operatorname{im}g=\operatorname{im}k$ と仮定する。
+$R-CD=gi,\ R-DC=h^tf^t,\ Dk=-h^tB^t$ より
+$R-DRD^{-1}$ の像は $DG$ に入る。この差は $I,D$ の両方と跡直交する。
+差が非零で $u w^t$ と書ければ $w^tu=w^tDu=0$ なので
+$ku=DG=\operatorname{im}h^t$ は $D$ 不変となる。
+これは定理\ref{thm:two-mark-trisecant}を位置3で使った判定に反する。
+従って $[R,D]=0$ である。位置1と3を交換すれば
+$C,D$ が交換され $R$ は変わらないので、もう一つの射影についても従う。
+\end{proof}
+
+\begin{corollary}[核次元九以上の底の二型]
+\label{cor:two-mark-seventeen-base}
+前命題の仮定で $d\ge9$ なら、$R$ がスカラーであるか、
+四頂点すべてで一組解がある。いずれの底も次元17以下である。
+\end{corollary}
+\begin{proof}
+$[R,D]\ne0$ なら前命題により $\dim N_{XY}\ge3$ である。
+定理\ref{thm:two-mark-single-block}の証明よりこの核は両端の一組解の直和であり、
+各端は高々二次元なので $Y$ の一組解がある。
+すると補題\ref{lem:two-mark-adjacent-base}の (6) で
+$D=d_0I+\zeta J,\ R=d_0C+\sigma CJC$ である。
+$C$ は階数1の $J$ の核も像も保たないので $[C,J]\ne0$ である。
+また $\sigma=0$ なら $R=d_0C$、
+$R-CD=-\zeta CJ=gi$ で $\ker i=\ker J$ が $D$ 不変となり、
+位置3に三割線がある。ゆえに $[R,C]=\sigma C[J,C]C\ne0$ であり、
+同じ議論で $T$ の一組解もある。$[R,C]\ne0$ から始めても同様である。
+
+両方と可換な非スカラー $R$ なら $C,D$ はその一次以下の多項式である。
+しかし $R-CD$ は階数1で、その像 $\operatorname{im}g$ は $C$ 不変となり、
+位置1の判定に反する。これで二型を得る。
+
+$R$ がスカラーなら八変数 $C,D$ の上で $R$ は $CD$ の固有値から有限選択であり、
+$\delta$ も決まる。四頂点に一組解があれば、
+補題\ref{lem:two-mark-opposite-recovery}を巡回して $C,D$ と順序付き固有値から
+$R,\delta$ が決まる。どちらもここまで八次元以下である。
+固定した $\delta$ に対して (1) の $A,B$ は高々七次元を動く。
+実際、順序付き固有値を持つ二行列の空間は固有直線を指定して得る既約八次元族で、
+(1) は非自明な一式である。相異なる固有値を固定しても
+$B$ の共役で $\operatorname{tr}(AB)$ は動くからである。
+$S$ は復元され、補題\ref{lem:two-mark-adjacent-base}の積の分解は
+二組で二倍率しか残さない。従って $8+7+2=17$ が上界である。
+\end{proof}
+
 \begin{lemma}[四辺における底の上界と等号の検査]
 \label{lem:two-mark-four-rank}
-前補題の底の次元は19以下で、次元19に達する族では一般に $d\le8$ である。
+補題\ref{lem:two-mark-opposite-recovery}の (1) と四辺の階数1条件を使い、
+$\delta\ne1$ で二段目までの底を取る。三割線の禁止を追加しなくても
+次元は19以下で、次元19に達する族では一般に $d\le8$ である。
 \end{lemma}
 \begin{proof}
 順序付き固有値を持つ非スカラーの $A,B$ の入力は既約八次元である。
@@ -64,7 +152,7 @@ $K\ne I$ なら補題\ref{lem:two-mark-fixed-commutator}から合計九自由度
 対角行列の共役で与えられ、その上の $C$ は跡超平面の開部分、
 $D$ は二次元の絡み合いの開部分である。
 $uv,vu,rs,sr$ は全て非零であり、
-二組の分解は前節と同じく各一倍率である。
+二組の分解は補題\ref{lem:two-mark-adjacent-base}と同じく各一倍率である。
 よって十九次元に達し得る入力は一つの既約族で覆える。
 
 \paragraph{有理点と階数}
@@ -102,21 +190,8 @@ $\operatorname{tr}P=\operatorname{tr}Q\ne0$ なので両順の積は $P,Q$ と�
 三割線がないと仮定する。定理\ref{thm:two-mark-all-four-edges}と
 定理\ref{thm:two-mark-single-block}から四辺に印があり、
 位置を選んで $X,Z$ に一組解がある。
-$(Z,T)$ への射影像は補題\ref{lem:two-mark-localized-edge}の八次元に入る。
-ところが $f=\phi\psi^t$ としたとき、その中の
-\[
-                         Z_z=(\phi^t z)I,\qquad T=0
-\]
-は三段目の解に延びない。実際、命題\ref{prop:two-mark-three-edges}の
-証明で $U=I$ とした部分は $h$ の可逆性を使わない。
-$Y_y$ の像が $\ker l$ に入り、$[X_x,B]$ が $\ker m$ を消すため
-$X_x$ は $B$ と可換となる。従って $\ker f$ を保つが、
-$\psi^t X_x=x^t g$ より $g$ は $\ker f$ を消すことになる。
-$g=-CmB^{-1}$、$\ker f$ は $B$ の固有直線、
-$\ker m$ はそうでないので矛盾する。
-
-ゆえに隣接射影の階数は7以下である。
-系\ref{cor:two-mark-polar-rank}から $26+l-b_0\le7$ となり、
-$b_0\ge19$ が必要である。これは前補題と
-定理\ref{thm:two-mark-nine}に反する。
+命題\ref{prop:two-mark-two-scalar-directions}で $(Z,T)$ への射影階数は7以下であり、
+系\ref{cor:two-mark-polar-rank}から $26+l-b_0\le7$ となる。
+ところが定理\ref{thm:two-mark-nine}で $d\ge9$ なので
+系\ref{cor:two-mark-seventeen-base}より $b_0\le17$ である。これは矛盾する。
 \end{proof}

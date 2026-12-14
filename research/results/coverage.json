@@ -23269,11 +23269,13 @@
         "LONG-SITE-UNIFORM-CORNER",
         "LONG-SITE-UNIFORM-SIDES",
         "LONG-SITE-MINUS-EXCLUSION",
-        "LONG-SITE-FINITE-RATIOS"
+        "LONG-SITE-FINITE-RATIOS",
+        "LONG-SITE-COMPONENT-RANKS",
+        "LONG-SITE-SPECIAL-DIMENSION"
       ],
       "dependency_review": {
         "date": "2026-12-13",
-        "scope": "Cyclic normalization preserves the nonzero corner condition up to relabeling. All lengths above one excluded generically."
+        "scope": "For fixed nonzero ratio away from ±1, j is at least one, r at most twelve and d at least r+b. Checked corner, sides, cyclic normalization and use of the preceding exclusion of moving ratios."
       }
     },
     {
@@ -26856,7 +26858,7 @@
     {
       "id": "TWO-MARK-FOUR-RANK",
       "status": "proved_under_stated_hypotheses",
-      "statement": "The four-edge base without trisecants with opposite single-block solutions has dimension at most nineteen, with generic odd nullity at most eight in dimension nineteen.",
+      "statement": "On the four-edge input of (1) with distinct roots 1 and delta, even without imposing the trisecant prohibitions, dimension is at most nineteen and generic odd nullity at most eight in dimension nineteen.",
       "proof": "sections/finite_two_mark_forced_line.tex:lem:two-mark-four-rank",
       "dependencies": [
         "TWO-MARK-OPPOSITE-RECOVERY",
@@ -26876,16 +26878,16 @@
       "statement": "At the geometric generic point of any extra generically finite asymmetric AS component every admissible pair has a trisecant in at least one position.",
       "proof": "sections/finite_two_mark_forced_line.tex:thm:two-mark-forced-line",
       "dependencies": [
-        "TWO-MARK-FOUR-RANK",
         "TWO-MARK-ALL-FOUR-EDGES",
-        "TWO-MARK-LOCALIZED-EDGE",
         "TWO-MARK-SINGLE-BLOCK",
         "TWO-MARK-POLAR-RANK",
-        "TWO-MARK-NINE"
+        "TWO-MARK-NINE",
+        "TWO-MARK-TWO-SCALAR-DIRECTIONS",
+        "TWO-MARK-SEVENTEEN-BASE"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Exclude a direction in the eight-dimensional adjacent projection, forcing base dimension at least nineteen."
+        "scope": "Adjacent projection rank at most seven requires dimension at least nineteen. The two alternatives at nullity nine or above give at most seventeen, independently of the rank sample."
       }
     },
     {
@@ -27044,17 +27046,17 @@
     {
       "id": "TWO-MARK-NONCOLLINEAR-EDGE",
       "status": "proved_under_stated_hypotheses",
-      "statement": "For four rank-one edges with distinct roots and only one trisecant at zero, take A nonscalar. Projection to X,T has rank at most seven. If S is not cB then Y and T both have single-block solutions.",
+      "statement": "For four rank-one edges with distinct roots and only one trisecant at zero, take A nonscalar. Projection to X,T has rank at most seven. If S is not cB then Y and T both have single-block solutions. The projection has rank at most six if S differs from cB or R does not commute with D.",
       "proof": "sections/finite_two_mark_one_line.tex:lem:two-mark-noncollinear-edge",
       "dependencies": [
         "TWO-MARK-ALL-FOUR",
         "TWO-MARK-LOCALIZED-EDGE",
-        "TWO-MARK-FORCED-LINE",
-        "TWO-MARK-TRISECANT"
+        "TWO-MARK-TRISECANT",
+        "TWO-MARK-TWO-SCALAR-DIRECTIONS"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use only the three positions away from the trisecant in the obstruction to extension."
+        "scope": "Under (1,2,3,0) use new positions 0,1,2. The previous invocation at new position 3 was incorrect. Compare the two image lines directly in the first branch, and use the common kernel in the second."
       }
     },
     {
@@ -27067,11 +27069,14 @@
         "TWO-MARK-OPPOSITE-RECOVERY",
         "TWO-MARK-FOUR-RANK",
         "TWO-MARK-POLAR-RANK",
-        "TWO-MARK-NINE"
+        "TWO-MARK-NINE",
+        "TWO-MARK-FORCED-LINE",
+        "TWO-MARK-SEVENTEEN-BASE",
+        "TWO-MARK-ADJACENT-BASE"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the two opposite single-block formulas or an irreducible input with S=cB and a rank-24 witness over Q."
+        "scope": "Rank six forces base dimension twenty. Rank seven in both orientations with S=cB forces R scalar and hence dimension at most seventeen. The separate rational rank test is retained."
       },
       "verification": [
         "python3 computations/verify_two_mark_one_line.py"
@@ -27103,11 +27108,13 @@
         "TWO-MARK-NEIGHBOR-LINES",
         "TWO-MARK-TWO-TRISECANTS",
         "TWO-MARK-REVERSE-KERNEL",
-        "TWO-MARK-TRISECANT"
+        "TWO-MARK-TRISECANT",
+        "TWO-MARK-NEIGHBOR-DEFECT",
+        "TWO-MARK-POLAR-RANK"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Normalize a vanishing coefficient to S=cB and exclude the sole eighteen-dimensional family by a rank-24 witness over Q."
+        "scope": "The missing direction on projection to X,Y requires dimension at least nineteen after normalization. The rank-24 example is an independent check."
       },
       "verification": [
         "python3 computations/verify_two_mark_one_line.py"
@@ -35224,6 +35231,54 @@
       "verification": [
         "python3 computations/verify_trisecant_interpolation.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-TWO-SCALAR-DIRECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺階数1、三割線なし、X,Zの一組解の下で隣接射影ZTは7以下。R,Dが非可換なら6以下。ZYにも対応する上界。",
+      "proof": "sections/finite_two_mark_forced_line.tex:prop:two-mark-two-scalar-directions",
+      "dependencies": [
+        "TWO-MARK-OPPOSITE-RECOVERY",
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "TWO-MARK-LOCALIZED-EDGE",
+        "TWO-MARK-TRISECANT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Test two scalar directions against the quotient by ker f and the line ker m. The trace argument only needs a two-dimensional space."
+      }
+    },
+    {
+      "id": "TWO-MARK-SEVENTEEN-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同仮定で三段目の核次元9以上ならRがスカラーまたは全頂点に一組解。いずれも底は17次元以下。",
+      "proof": "sections/finite_two_mark_forced_line.tex:cor:two-mark-seventeen-base",
+      "dependencies": [
+        "TWO-MARK-TWO-SCALAR-DIRECTIONS",
+        "TWO-MARK-SINGLE-BLOCK",
+        "TWO-MARK-ADJACENT-BASE",
+        "TWO-MARK-OPPOSITE-RECOVERY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The common determinant ratio removes one dimension even with repeated eigenvalues. The opposite factors each retain one scalar."
+      }
+    },
+    {
+      "id": "TWO-MARK-NEIGHBOR-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "相異なる根で位置0と1だけに三割線があるとき、S=cBなら三段目の核のXY射影の階数は7以下。",
+      "proof": "sections/finite_two_mark_adjacent_lines.tex:prop:two-mark-neighbor-defect",
+      "dependencies": [
+        "TWO-MARK-LOCALIZED-EDGE",
+        "TWO-MARK-TRISECANT",
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
+        "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "In the eight-dimensional space use X proportional to B and Y zero. Extension would preserve the line of e and simultaneously map it to Be."
+      }
     }
   ]
 }
