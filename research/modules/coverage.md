@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2223。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2224。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-負成分と反転成分の交叉の全同型類、安定群位数と半安定境界を決定。全体がWalsh内の既約61次元で最小周期1。固定仮定下の全交叉で最小周期集合を決定。
+中央PBW成分の特異点は中心印が複数の点に一致。正規化の全ファイバーの点数、中央と負、OreとWalsh、Oreと反転、中央と純平方、純平方と反転の交叉を決定した。
+
+MULTIPLE-CENTRAL-MARKS、CENTRAL-MARK-RESOLUTION と四交叉定理は central_marks.tex。中央と純平方の十類は CENTRAL-SQUARE-TEN。
 
 NEGATIVE-REFLECTION-ALL と PERIOD-NERVE-COMPLETE は negative_reflection_all.tex。閉代表の比較と唯一の非閉軌道の計算を二本に分離。
 
