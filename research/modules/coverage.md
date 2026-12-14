@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2249。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2250。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-点グラフの四移動の有限固定長は四辺有限で20、正次元で8以下。一次元では埋込み点と双対化加群の補正を含む局所公式を証明。上界8のAS例とWalsh・反転上の種数一特殊化を決定。
+一次係数関係により七次を検出して二中心を復元。全七次を微分Oreと八係数で分類。後者は四次行列式の非消滅だけで65次元成分の全AS点を与え、同型・周期・特殊化・安定群・全gradedファイバーは三次元トーラスと有限交換で決まる。
+
+SEPTIC-LINEAR-SYZYGY から ALL-SEPTIC-CHARTS は septic_linear_syzygy.tex、SEPTIC-EXACT-CHART と SEPTIC-TORUS-FIBERS は septic_complete_chart.tex。
 
 FOUR-SHIFT-FIXED-LENGTH から FOUR-SHIFT-EIGHT-SHARP は sections/four_shift_fixed_length.tex。局所長と大域的な長さの飛びを分けて適用する。
 

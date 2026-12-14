@@ -27676,16 +27676,15 @@
       "dependencies": [
         "LOW-DEGREE-SEVENTEEN-COVER",
         "QUINTIC-PERIOD-CONNECTION",
-        "SEPTIC-COMPONENT-CLOSURE",
-        "GENUS-TWO-IN-SEPTIC-CLOSURE",
-        "SEPTIC-PERIOD-CONNECTION",
         "SKEW-LINES-SEXTIC-CONNECTION",
         "SEXTIC-THREE-PIECE-REDUCTION",
-        "SEXTIC-PLANE-CONIC-TRISECANT"
+        "SEXTIC-PLANE-CONIC-TRISECANT",
+        "ALL-SEPTIC-CHARTS",
+        "sections/quintic_excess_directions.tex:thm:quintic-only-walsh"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Track the residual quartic with two skew lines and the genus-two quintic in the septic."
+        "scope": "Track the quintic and residual quartic with two skew lines. Use the two-center theorem in degree seven."
       }
     },
     {
@@ -30957,8 +30956,6 @@
         "FOUR-AUTOMATIC-CURVE-MARKS",
         "AUTOMATIC-SURFACE-AND-LOW",
         "sections/all_as_semistability.tex:thm:all-as-semistable",
-        "sections/ternary_point_subalgebras.tex:thm:ternary-point-subalgebras",
-        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
         "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
         "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
         "sections/pure_curve_finite_defect.tex:prop:embedded-fixed-length",
@@ -30972,14 +30969,13 @@
         "sections/singular_sextic_normalization.tex:thm:singular-sextic-normalization",
         "sections/integral_sextic_exclusion.tex:thm:integral-sextic-exclusion",
         "sections/binary_sextic_exclusion.tex:thm:binary-sextic-exclusion",
-        "sections/reducible_septic_coverage.tex:thm:spatial-cubic-quartic-septic",
-        "sections/integral_septic_boundary.tex:thm:integral-septic-boundary",
-        "sections/septic_point_curves.tex:thm:septic-point-graph",
-        "sections/septic_point_curves.tex:prop:commuting-three-point-graph"
+        "sections/septic_point_curves.tex:prop:commuting-three-point-graph",
+        "SEPTIC-LINEAR-SYZYGY",
+        "SEPTIC-OPPOSITE-ZERO"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "For AS-only references use the proof portions specified in the theorem after discarding tangent dimension three and ternary support. Direct calculation checks at degrees five and six."
+        "scope": "Use the AS-independent syzygy and opposite cubic tests and the indicated AS-independent portions of the lower-degree proofs."
       },
       "verification": [
         "python3 computations/verify_binary_sextic_exclusion.py",
@@ -31340,6 +31336,103 @@
       "verification": [
         "python3 computations/verify_four_shift_fixed_length.py"
       ]
+    },
+    {
+      "id": "SEPTIC-LINEAR-SYZYGY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a one-dimensional point graph under the two-sided point-fiber bounds, degree seven is equivalent to a linear syzygy on either side of any edge. Its unique line recovers alternating centers.",
+      "proof": "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+      "dependencies": [
+        "sections/curve_mark_duality.tex:cor:four-automatic-curve-marks",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/ternary_point_subalgebras.tex:thm:ternary-point-subalgebras"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Twist (2,1), exclude ranks two and four, intersect the determinantal locus and transfer supports."
+      },
+      "verification": [
+        "python3 computations/verify_septic_syzygy.py"
+      ]
+    },
+    {
+      "id": "SEPTIC-OPPOSITE-ZERO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The opposite cubic vanishes identically at no graph point below degree seven and at just one reduced point per position in degree seven.",
+      "proof": "sections/septic_linear_syzygy.tex:cor:septic-opposite-zero",
+      "dependencies": [
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "First-order deformations of a skew matrix with zero determinant preserve the commutator presentation."
+      }
+    },
+    {
+      "id": "ALL-SEPTIC-CHARTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All septics are regular and either polynomial differential Ore with finite eigenscheme or the eight-coefficient chart with nonzero multiplication determinant, including nonreduced curves.",
+      "proof": "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+      "dependencies": [
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/septic_point_curves.tex:prop:commuting-three-point-graph",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/plane_graph_ore_windows.tex:thm:plane-ore-unmarked",
+        "sections/plane_graph_ore_windows.tex:thm:plane-ore-fixed-lines",
+        "sections/polynomial_ore.tex:thm:polynomial-ore-regular",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/polynomial_pullback_component.tex:cor:all-quadratic-derivations-s23",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/septic_component_closure.tex:thm:septic-component-closure"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Extend the canonical complete intersection argument at both axes and check the hypotheses of the monomial basis and dual pairing proofs via the unit test."
+      },
+      "verification": [
+        "python3 computations/verify_septic_syzygy.py"
+      ]
+    },
+    {
+      "id": "SEPTIC-EXACT-CHART",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The AS points of the 65-dimensional component are precisely the distinct-center septics.",
+      "proof": "sections/septic_complete_chart.tex:thm:septic-exact-chart",
+      "dependencies": [
+        "sections/ternary_direct_cover.tex:prop:surface-direct-cover",
+        "sections/septic_transport.tex:prop:septic-no-quantum-reflection",
+        "sections/four_cycle_quantum_component_germs.tex:thm:large-invariant-line-period-one",
+        "sections/noflip_line_fibers.tex:cor:all-split-attraction-atlas",
+        "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components",
+        "sections/nonfinite_bell_components.tex:thm:noflip-all-components",
+        "sections/septic_component_closure.tex:prop:septic-bell-direct",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exclude surface limits using invariant lines and the explicit closed representative, then use closedness of the syzygy condition."
+      }
+    },
+    {
+      "id": "SEPTIC-TORUS-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The reduced AS component is smooth. A three-dimensional torus and finite operations classify all its orbits, AS specializations, projective stabilizers and graded fibers.",
+      "proof": "sections/septic_complete_chart.tex:thm:septic-torus-fibers",
+      "dependencies": [
+        "sections/septic_complete_chart.tex:thm:septic-exact-chart",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Recover the ordered axes and frames locally, use torus valuations and conjugate the axis-swapping coset."
+      }
     }
   ]
 }

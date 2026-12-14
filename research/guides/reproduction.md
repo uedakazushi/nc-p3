@@ -158,3 +158,35 @@ do
   python3 computations/verify_${part}.py
 done
 ```
+
+### 七次点グラフと正次元判定
+
+`python3 computations/verify_septic_syzygy.py` は交叉類、積の恒等式、行列式を厳密に検算し、個別例で階数を照合する。全係数での必要十分性と全次数性は `sections/septic_linear_syzygy.tex`、全成分への逆包含と軌道の特殊化は `sections/septic_complete_chart.tex` による。関連する再現コマンドは computations/ で次の各ファイルを python3 で実行する。
+
+```
+verify_cubic_swapped_secants.py
+verify_elliptic_quartic_rotations.py
+verify_additive_quartics.py
+verify_fixed_node_digon.py
+verify_nodal_quartic_component.py
+verify_quartic_polygon_period.py
+verify_quartic_digon.py
+verify_quintic_septic_connection.py
+verify_quintic_cubic_conic.py
+verify_singular_quartic_inversion.py
+verify_tacnode_length_two.py
+verify_integral_septic_boundary.py
+verify_polynomial_ore.py
+verify_plane_graph_ore.py
+verify_septic_bielliptic_forms.py
+verify_septic_component.py
+verify_septic_point_curves.py
+verify_binary_sextic_exclusion.py
+verify_elliptic_quintic_as.py
+verify_elliptic_quintic_overlaps.py
+verify_elliptic_quintic_trisecants.py
+verify_integral_sextic_exclusion.py
+verify_elliptic_quintic_koszul.py
+verify_smooth_sextic_exclusion.py
+verify_positive_rank_recognition.py
+```
