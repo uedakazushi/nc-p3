@@ -28418,6 +28418,85 @@
       "verification": [
         "python3 computations/verify_pullback_intersections.py"
       ]
+    },
+    {
+      "id": "ONE-SLOT-ISOMORPHISMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All projective four-slot isomorphisms are given in one PGL4 by equations of degrees 16 and 240. Finite stabilizers and the corresponding graded fibers have size at most 4854133484555664.",
+      "proof": "sections/global_as_orbits.tex:thm:one-slot-isomorphisms",
+      "dependencies": [
+        "sections/four_window.tex:cor:finite-isom-test",
+        "sections/four_window.tex:cor:period-orbits",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cofactors and uniqueness. Independent selections of 15 differentials on each edge and the multihomogeneous intersection number."
+      }
+    },
+    {
+      "id": "LARGE-TORUS-QUANTUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Torus rank three characterizes quantum windows. Rank at least two forces a four-shift invariant point line.",
+      "proof": "sections/global_window_symmetry.tex:thm:large-torus-quantum",
+      "dependencies": [
+        "ONE-SLOT-ISOMORPHISMS",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Tetrahedron differences, cubic normal words, dimension and degree in the exposed dual subspaces."
+      }
+    },
+    {
+      "id": "CLOSED-HIGH-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Closed AS orbits with stabilizer dimension at least three are exactly quantum orbits. Closed AS orbits of stabilizer dimension two and period two are the reflected repeated family off its period one locus.",
+      "proof": "sections/global_window_symmetry.tex:prop:closed-high-symmetry",
+      "dependencies": [
+        "LARGE-TORUS-QUANTUM",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/one_standard_sl2.tex:cor:semisimple-symmetry-closed-limits",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw",
+        "sections/invariant_line_filtered_lifts.tex:thm:invariant-line-filtered-lifts",
+        "sections/split_jordan_transport.tex:thm:split-polystable-good-limits",
+        "sections/split_simple_surface.tex:cor:all-invertible-split-atlas",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/split_repeated_surface.tex:thm:split-repeated-surface",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+        "sections/isolated_split_component.tex:thm:isolated-split-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Reductivity and permutation support. Closed specializations in the split atlas and the rank of each relevant stabilizer."
+      }
+    },
+    {
+      "id": "PERIOD-SYMMETRY-BOUNDS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the closed-limit hypothesis periods two and four force stabilizer dimension at most two and one respectively. Both bounds are sharp, with equality classified for period two. Outside the polynomial fiber dimensions four and five are also classified.",
+      "proof": "sections/global_window_symmetry.tex:thm:period-symmetry-bounds",
+      "dependencies": [
+        "CLOSED-HIGH-SYMMETRY",
+        "POLYNOMIAL-MINIMUM-ORBIT",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/global_as_invariants.tex:prop:global-as-saturation",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/central_pbw_components.tex:thm:central-pbw-two-unit-indexed-classes",
+        "sections/central_pbw_components.tex:thm:central-pbw-ore-two-unit-layer",
+        "sections/central_pbw_components.tex:prop:central-pbw-resonant-mixed-period-two",
+        "sections/resonant_fiber_classification.tex:thm:resonant-full-boundary-indexed-classes",
+        "sections/resonant_fiber_classification.tex:cor:resonant-whole-fiber-indexed-classification",
+        "sections/simple_weight_finite_windows.tex:thm:simple-weight-finite-windows",
+        "sections/quantum_face_resonance.tex:thm:quantum-face-resonance"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rank-one positive supports over a torus of dimension three, the two-unit lists, and Luna stabilizer inclusions."
+      }
     }
   ]
 }
