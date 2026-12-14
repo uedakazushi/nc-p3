@@ -31107,6 +31107,142 @@
         "date": "2026-12-14",
         "scope": "At the generic point the dimension of the maximal tangent families suffices without their component membership."
       }
+    },
+    {
+      "id": "TWO-MARK-FROBENIUS-SIGN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over the p-adics, full symmetric arithmetic monodromy and two rational unramified fibers of opposite sign imply full geometric monodromy.",
+      "proof": "sections/two_mark_monodromy.tex:lem:two-mark-frobenius-sign",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exact sequence of fundamental groups of a smooth geometrically integral base and normal subgroups of the symmetric group."
+      }
+    },
+    {
+      "id": "TWO-MARK-QUARTIC-SYMMETRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The four projective intertwiner roots have geometric group S4.",
+      "proof": "sections/two_mark_monodromy.tex:thm:two-mark-quartic-symmetric",
+      "dependencies": [
+        "TWO-MARK-FROBENIUS-SIGN",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
+        "sections/finite_two_mark_dominance.tex:lem:two-mark-binary-sixteen",
+        "sections/finite_two_mark_dominance.tex:thm:two-mark-dominant-walsh"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "F1009 irreducible quartic and cubic with linear factor. Lift from the trace hyperplane, use monic fourth root recursion."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_monodromy.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-SURFACE-SYMMETRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On a general root the projective complete intersection of two quadrics is smooth. With base and root fixed at geometric generic values the eighteen unmarked points have full S18 monodromy.",
+      "proof": "sections/two_mark_monodromy.tex:thm:two-mark-surface-symmetric",
+      "dependencies": [
+        "TWO-MARK-FROBENIUS-SIGN",
+        "TWO-MARK-QUARTIC-SYMMETRIC",
+        "sections/finite_two_mark_dominance.tex:thm:two-mark-dominant-walsh",
+        "sections/finite_two_mark_dominance.tex:lem:two-mark-walsh-pencil",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exact F53 residual types 1+2+3+3+9, 1+17 and 18 on one surface, independent gradients, Hensel lifts on a generic base over Q53. No claim of AS for individual lifts."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_monodromy.py"
+      ]
+    },
+    {
+      "id": "WALSH-MARKS-SYMMETRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The full labelling cover over the smooth reduced finite AS open in W is irreducible with group S20.",
+      "proof": "sections/two_mark_monodromy.tex:thm:walsh-marks-symmetric",
+      "dependencies": [
+        "TWO-MARK-SURFACE-SYMMETRIC",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "A point stabilizer with orbits of lengths four and sixteen rules out any residual orbit of length one or two."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_monodromy.py",
+        "python3 computations/verify_walsh_full_component.py"
+      ]
+    },
+    {
+      "id": "WALSH-MARKS-UNIFORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every ordered distinct pair on the generic Walsh component admits the dominant presentation. Slot, square and pair evaluations have uniform maximal minors.",
+      "proof": "sections/two_mark_monodromy.tex:cor:walsh-marks-uniform",
+      "dependencies": [
+        "WALSH-MARKS-SYMMETRIC",
+        "sections/finite_two_mark_dominance.tex:thm:two-mark-dominant-walsh",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use transitivity on arbitrary ordered subsets and the ranks of the individual evaluations."
+      }
+    },
+    {
+      "id": "ELLIPTIC-FIXED-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Fixing smooth genus one and the two degree-four bundles while varying the pencil gives geometric mark group S20 for distinct bundles, and W(D10) for equal bundles. The full symmetric complete-intersection chart has the latter group.",
+      "proof": "sections/elliptic_mark_groups.tex:thm:elliptic-fixed-marks",
+      "dependencies": [
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-all-as",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "General plane inverse curve, simple projection, lifted transpositions, codimension of rank one and nonfinite sections for the sign upper bound."
+      }
+    },
+    {
+      "id": "FINITE-FIVE-MARK-GROUPS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both finite components, both axis divisors and their AS intersection have full S20 geometric monodromy.",
+      "proof": "sections/elliptic_mark_groups.tex:cor:finite-five-mark-groups",
+      "dependencies": [
+        "ELLIPTIC-FIXED-MARKS",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/reflection_local_equations.tex:thm:reflection-full-local-ring",
+        "sections/reflection_local_equations.tex:thm:reflection-axis-local-ring"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Restrict to a fixed nontrivial two-torsion difference where all five individual loci are smooth. Independent proof for W."
+      }
+    },
+    {
+      "id": "FINITE-MARKS-GENERIC-PERIODS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The five generic configurations and the symmetric complete-intersection configuration have trivial projective stabilizer in each individual slot. Least periods are 4 on W and either axis divisor, 2 on B and the AS intersection, 1 on the symmetric chart, where the generic graded fiber is a singleton.",
+      "proof": "sections/elliptic_mark_groups.tex:thm:finite-marks-generic-periods",
+      "dependencies": [
+        "FINITE-FIVE-MARK-GROUPS",
+        "ELLIPTIC-FIXED-MARKS",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/finite_symmetric_component_separation.tex:cor:finite-walsh-reflection-intersection",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart",
+        "sections/four_window.tex:lem:one-shift-scalar-gauge"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Normality for S20. For W(D10) the commutator has support at most eight, then an all-pairs flip would contradict finiteness of the edge. Generic objects only."
+      }
     }
   ]
 }

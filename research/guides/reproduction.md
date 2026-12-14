@@ -118,3 +118,28 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 （SEVENTEEN-GLOBAL-COVER と SEVENTEEN-DIRECT-COVER 等）は後者の実際の仮定を読む。
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
+
+## 四辺有限の二十点と二印の検算
+
+```sh
+set -e
+for f in computations/verify_two_mark_*.py
+do
+    python3 "$f"
+done
+python3 computations/verify_walsh_full_component.py
+python3 computations/verify_reversible_component.py
+python3 computations/verify_twenty_conormal_identities.py
+python3 computations/verify_elliptic_reversible_pencil.py
+```
+
+数学版2248で二印43本と末尾4本。assert を無効にしない。
+新しい群の計算だけなら `python3 computations/verify_two_mark_monodromy.py` を使う。
+必要な素数、行列、点を固定してあり、探索を含まない。python-flint と Python 整数で
+全81交換子を評価し、二元十六次式の補間と因数分解、二式の鉛筆、
+四次小行列式と乗法特性多項式を検査する。
+三つの点の座標は核基底の選択に依存しないよう最後の四係数で指定する。
+算術群から幾何群への移行と恒等式の次数上界は
+[二印の証明](../../sections/two_mark_monodromy.tex)を参照。
+[楕円曲線による別証明](../../sections/elliptic_mark_groups.tex)はこの検算を使わない。
+一般点の標識群と、個々の点の射影自己同型群は異なる。

@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2247・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[全点AS判定と同型パラメーター](sections/global_as_orbits.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器](computations/finite_rank_recognition.py)（`--as-only`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2248・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[全点AS判定と同型パラメーター](sections/global_as_orbits.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器](computations/finite_rank_recognition.py)（`--as-only`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -39,7 +39,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 **全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。全graded根も有限に比較できます。
 
-共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[固定as4の38終端](sections/terminal_image_reductions.tex)の全像を被覆しました。全通常CY像は十一既知成分に入ります。一般周期1,2,4は12,4,1個です。[全多重交叉の非空条件](sections/component_nerve.tex)を得ました。全分類の包括的検証を進めています。周期1の[最小中山位数8の全類は一族と三類](sections/eighth_pencil_fibers.tex)です。一般周期1の十二成分で最小位数1,2,4は順に9,1,2個です。
+共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[固定as4の38終端](sections/terminal_image_reductions.tex)の全像を被覆しました。全通常CY像は十一既知成分に入ります。一般周期1,2,4は12,4,1個です。[全多重交叉の非空条件](sections/component_nerve.tex)を得ました。[二十点の群](sections/elliptic_mark_groups.tex)も検証。周期1の[最小中山位数8の全類は一族と三類](sections/eighth_pencil_fibers.tex)です。一般周期1の十二成分で最小位数1,2,4は順に9,1,2個です。
 
 [課題別入口](research/modules/coverage.md)に有限域の被覆と残件をまとめています。FSC系・FDC全許容域の滑らかさと、有限点への四次評価核・巡回型を認証済みです。
 

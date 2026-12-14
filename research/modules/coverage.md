@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2247。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2248。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-点ファイバー開集合の非AS点は閉かつ全て安定で四辺有限。反転成分上では二元表示の二つの滑らかな枝が滑らかな因子で交わり、重根でも被約な和は単純正規交叉。有限二成分の証明依存を分離。
+四辺有限の二成分、二軸因子、AS交叉の二十点は全対称群。対称完全交叉では十組の偶数反転群。各位置の一般射影安定群は自明で、一般最小周期とgradedファイバーを再決定。二印の四根と解曲面の群はS4とS18。
+
+TWO-MARK-FROBENIUS-SIGN から WALSH-MARKS-UNIFORM は two_mark_monodromy.tex。ELLIPTIC-FIXED-MARKS から FINITE-MARKS-GENERIC-PERIODS は elliptic_mark_groups.tex。
 
 GRAPH-OPEN-AND-FAILURE から BINARY-FAILURE-CROSSING までは graph_failure_boundary.tex。FINITE-PAIR-DIRECT は finite_two_mark_overlap.tex。分類検証の入口は scripts/classification_dependencies.py。
 
