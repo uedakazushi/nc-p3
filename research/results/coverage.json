@@ -32046,6 +32046,95 @@
       "verification": [
         "python3 computations/verify_finite_rank_recognition.py"
       ]
+    },
+    {
+      "id": "MIDDLE-ARROW-GLUING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a quadratic standard Frobenius candidate with quotient ideal generated on the right through degree m+1, Frobenius socle in degree 2m with one line per start is recognized by low socles, low third homology and two compatible perfect pairings.",
+      "proof": "sections/middle_arrow_gluing.tex:thm:middle-arrow-gluing",
+      "dependencies": [
+        "QUOTIENT-SOCLE-RECOGNITION",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Glue right modules and exclude new kernel generators by dualizing at positions one and three. The invertible solutions are unique up to scale per start."
+      },
+      "verification": [
+        "python3 computations/verify_middle_cut.py"
+      ]
+    },
+    {
+      "id": "MIDDLE-NORMAL-SEVEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For equal normal parameters of degree d, simultaneous AS regularity and quotient finiteness use paths through 2d-1. The 35-direction finite Walsh test thus needs length seven.",
+      "proof": "sections/middle_arrow_gluing.tex:cor:middle-normal-seven",
+      "dependencies": [
+        "MIDDLE-ARROW-GLUING",
+        "NORMAL-TRUNCATED-SOCLE",
+        "EQUAL-NORMAL-MOMENT",
+        "FINITE-WALSH-TWELVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Check right generation, the socle equivalence and the size after eliminating the middle pairing."
+      },
+      "verification": [
+        "python3 computations/verify_middle_cut.py"
+      ]
+    },
+    {
+      "id": "MIXED-BELL-ALL-SHIFTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every mixed flip AS point has explicit ordinary presentations, projective graded automorphisms, twist classes and spectra. Minimum Nakayama order is two. For even h the number with h-th power identity is 8*h^2 generically, with exceptional counts given in the table.",
+      "proof": "sections/mixed_bell_shifts.tex:thm:mixed-bell-all-shifts",
+      "dependencies": [
+        "sections/pbw_valuative_boundaries.tex:thm:all-mixed-flip-component-regular",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+        "sections/c_ore_bell_boundary.tex:lem:bell-septic-coordinate",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the connected stabilizer to force monomial comparisons. Check the cycle ratios, exceptions, conjugation on the shift coset and linear normalization."
+      },
+      "verification": [
+        "python3 computations/verify_mixed_bell_shifts.py"
+      ]
+    },
+    {
+      "id": "ISOLATED-SPLIT-INTRINSIC-CY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The isolated split point has exactly two CY presentations by a cyclic tensor argument.",
+      "proof": "sections/mixed_bell_shifts.tex:lem:isolated-split-intrinsic-cy",
+      "dependencies": [
+        "sections/isolated_split_component.tex:thm:isolated-split-graded-fiber",
+        "sections/split_bell_locus.tex:thm:split-bell-locus",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exclude a skew matrix by distinct adjoint square eigenvalues and normalize the residual two scalars by a twist."
+      }
+    },
+    {
+      "id": "DIRECT-GENERIC-NAKAYAMA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Among the twelve generically period-one components the generic minimum Nakayama orders 1,2,4 occur on nine, one and two components. Both inclusions of saturations and closures are strict, independently of ordinary classification exhaustiveness.",
+      "proof": "sections/mixed_bell_shifts.tex:thm:direct-generic-nakayama",
+      "dependencies": [
+        "MIXED-BELL-ALL-SHIFTS",
+        "ISOLATED-SPLIT-INTRINSIC-CY",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
+        "sections/intrinsic_elliptic_fibers.tex:thm:intrinsic-elliptic-fibers",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the polynomial slice, split and elliptic fibers, and the finite closed cover."
+      }
     }
   ]
 }

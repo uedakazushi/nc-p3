@@ -1,0 +1,179 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{片側反転成分の全通常表示と中山位数}
+\label{sec:mixed-bell-shifts}
+$\iota^2=-1$ とする。定理\ref{thm:all-mixed-flip-component-regular}により
+片側反転成分 $\mathcal M$ の全AS点は $a\in k^\times$、
+$a\sim-a\sim a^{-1}$ で指定される。一類ごとに代表を一つ選ぶ。
+$a^2=\pm1$ では $a=\iota,1$ の二代表を用いる。
+
+\begin{theorem}[片側反転の全忘却ファイバー]\label{thm:mixed-bell-all-shifts}
+通常graded同型類の全体は次の表で重複なく与えられる。
+$u,v,z$ は非零、$\epsilon=\pm1$ である。各行の右欄は中山の対角成分である。
+\[
+\begin{array}{c|c|l}
+ a & \text{母数} &\nu\\\hline
+ \text{全て}& (u,v,\epsilon) &
+ (\iota a u^4,-1,1,-\iota v^4/a)/(uv)\\
+ \iota &z&(-z,-1/z,1/z,-z)\\
+ 1 &z&(-z,\iota/z,-\iota/z,z)
+\end{array}
+\]
+ただし第一行で $a=\iota,1$ なら $\epsilon=1$ だけを残す。
+全ての点で最小中山位数は2である。正整数 $h$ に対し $\nu^h=I$ の類数は、
+奇数なら零、偶数なら
+\[
+\begin{array}{c|ccc}
+ &a^4\ne1&a=\iota&a=1\\\hline
+ &8h^2&4h^2+h&4h^2+h\,\boldsymbol1_{4\mid h}
+\end{array}
+\]
+となる。通常自己同型による右twistのグラフは各行が一つの完全グラフであり、
+異なる行の間に辺はない。
+\end{theorem}
+
+\begin{proof}[係数表と安定群]
+文字を $0,1,2,3$ とする。語は $0,3$ が一度ずつ、残りは同じ文字
+$b=1,2$ が二度現れるものとする。$0,3$ の位置を $j,k$ とした係数は
+$\delta_1=1,\delta_2=-1$ として
+\[
+ C_b(j,k)=
+ \begin{pmatrix}
+ 0&\iota a&-1&1\\
+ -1&0&\delta_b&-\delta_b\\
+ \delta_b&-\delta_b&0&1\\
+ -1&1&\iota/a&0
+ \end{pmatrix}_{jk}.
+\]
+他は零である。実際、補題\ref{lem:bell-septic-coordinate}の四つの基底変換を
+定理\ref{thm:split-spectral-line-classification}の $L=T(a,1)A$ に逆に施し、
+文字を $(u,b,c,t)$ の順に並べたものである。
+
+四位置の射影安定群 $H$ は全位置で同じ
+\[
+ D=\{d(u,v,\epsilon)=\operatorname{diag}(u,1,\epsilon,v)\}
+\]
+を含む。定理\ref{thm:all-mixed-flip-component-regular}の証明の全値での
+軌道次元58から $H^\circ=D^\circ$ である。従って全自己比較はこのトーラスを正規化し、
+各位置で二つの単独文字の直線を置換し、文字1,2の平面を保つ。
+二つの単独文字が任意の二位置に現れるためその置換は共通である。
+残る二位置が反対なら、単独文字の置き方二通りで生じる二行二列の行列は
+$C_b$ の表より対角全体を張る。そこにある階数一直線は二本なので
+各位置で平面上の変換も単項行列となる。残る二文字が同じという台の条件から、
+平面上の置換も四位置で共通である。
+
+置換なしなら各位置で文字1の倍率を1とする。$C_1$ から文字0と3の倍率は
+それぞれ全位置で一定、$C_2$ から文字2の倍率はどの二位置でも積が1である。
+従ってこの部分はちょうど $D$ である。
+置換 $\pi$ ごとに、$b=1$ の語の置換後と置換前の係数の比を $R_{jk}$ とする。
+単項変換があればこれは行倍率と列倍率の積に分解する。
+$\pi=1,(12),(03),(03)(12)$ の順に
+\[
+ R_{01}R_{23}/(R_{03}R_{21})=1,-1,-a^{-2},a^{-2}
+\]
+である。よって追加置換は $\iota$ で $(03)$、$1$ で $(03)(12)$ に限られる。
+
+行を位置、列を変換前の文字とし、各列の倍率を掛けてから置換する。
+追加置換の持上げ $P$ の倍率はそれぞれ次の通りである。
+\[
+ P_\iota:\begin{pmatrix}
+ 1&1&\iota&1\\1&1&-\iota&1\\-1&1&\iota&-1\\-1&1&-\iota&-1
+ \end{pmatrix},\qquad
+ P_1:\begin{pmatrix}
+ 1&1&-\iota&1\\1&1&\iota&-1\\-\iota&1&-\iota&\iota\\-1&-\iota&1&-1
+ \end{pmatrix}.
+\]
+いずれも係数表を正確に保つ。従って例外二点では $H=D\sqcup DP$ である。
+\end{proof}
+
+\begin{proof}[一移動と共役]
+一移動 $S$ は各位置 $j$ から $j+1$ に文字を移すとき、
+次の表の倍率を掛けるものとする。
+\[
+ \begin{pmatrix}
+ 1&1&1&1\\1&1&1&-\iota/a\\1&1&1&1\\\iota a&-1&1&1
+ \end{pmatrix}.
+\]
+係数表を $-1$ 倍に移す。一移動は全て $HS$ を動き、
+定理\ref{thm:finite-projective-graded-fiber}により $H$ 共役で割る。
+$S$ は $D$ と可換である。例外二点で
+$\tau(d)=PdP^{-1}$、$c=PSP^{-1}S^{-1}$ とすると、射影的に
+\[
+ \begin{array}{c|cc}
+ &\tau(u,v,\epsilon)&c\\\hline
+ \iota &(v,u,\epsilon)&(1,1,-1)\\
+ 1 &(\epsilon v,\epsilon u,\epsilon)&(1,-1,-1)
+ \end{array}
+\]
+となる。$dS$ は $P$ 共役で $\tau(d)cS$ になり、符号が反転する。
+従って例外では正符号が唯一の代表を与える。
+
+$dPS$ の $D$ 共役は $d$ を $b\tau(b)^{-1}$ ($b\in D$) 倍する。
+これらの倍率はちょうど $(x,x^{-1},1)$ の全体なので残る値は $z=uv$ と符号である。
+$P$ 共役は $d$ を $\tau(d)\tau(c)$ に替え、再び符号を反転する。
+$P^2\in D$ なので正符号の $d(z,1,1)PS$ が唯一の代表となる。
+二種類の行は $H/D$ で区別される。通常表示の関係はこの一移動で位置0の基底を
+順に運んで第一辺を読めば得られる。
+
+系\ref{cor:finite-fiber-twisted-conjugacy}により射影graded自己同型群は
+$dS$ で $D$、$dPS$ で $D^\tau$ である。実際、$DP$ の元は符号を変える。
+従って通常の右twistで行は変わらない。第一行では $D$ が推移的で、
+残る行でも $(x,x,1)\in D^\tau$ により $z$ を $x^2$ 倍できる。
+\end{proof}
+
+\begin{proof}[線型中山と類数]
+線型持上げで最高テンソルの倍率が $-1$ となるようにする。
+$S$ と $PS$ の倍率は $-1$、$d$ は $uv$ なので、一箇所だけ $(uv)^{-1}$ を掛ける。
+位置0から順にこの移動で基底を運べば最初の三つは恒等で、最後の一つが
+$(\nu\otimes I^{\otimes3})\tau w=-w$ の中山そのものになる。
+ここだけ $\tau$ は末尾を先頭に運ぶ巡回である。
+従って四行列の順序積を $uv$ で割り、表の値を得る。
+\path{computations/verify_mixed_bell_shifts.py} で全256係数、交差比、
+射影共役、線型の四乗を $\mathbb Q(\iota)$ 上の有理関数として検算する。
+分母は非零とした文字倍率と $a$ の単項式のみである。
+
+全ての表示で行列式が $-1$ なので奇数位数はない。
+偶数 $h$ では第一行の条件は $(uv)^h=1$ および
+$u^{4h}=(\iota a)^{-h}$ で尽きる。最後の成分の条件はこれらから従う。
+一符号あたり $4h^2$ 通りである。第二行は $z^h=1$、
+第三行はさらに $4\mid h$ が必要十分である。
+\end{proof}
+
+\begin{lemma}[孤立split点のCY二表示の内在的構成]\label{lem:isolated-split-intrinsic-cy}
+定理\ref{thm:isolated-split-graded-fiber}の通常表示 $A_\ast$ の
+中山を $\alpha I_X\oplus\beta I_Y$ とすると $\alpha\beta=1$ である。
+従ってその全通常表示のうちCYとなるものは $A_b$、$b^2=\alpha$ の二つである。
+\end{lemma}
+\begin{proof}
+中山がこの形であることは同定理の通常自己同型群による。
+交代部分 $P\in X\otimes Y\otimes X\otimes Y$ で中山の巡回式を二度使うと、
+二つの $X\otimes Y$ を交換したものに $\alpha\beta$ を掛けると $P$ に戻る。
+従って $\alpha\beta=\pm1$ である。負ならこの切断は交代行列になる。
+$X\otimes Y$ の行列式二次形式で双対を同一視すると、対応する作用素 $M$ は
+$M^\dagger=-M$ を満たす。従って $M$ の固有値は符号反対の対で現れ、
+$M^\dagger M=-M^2$ は四つの相異なる固有値を持てない。
+これは定理\ref{thm:split-bell-locus}の第三型のBell四数の平方が相異なることに反する。
+各因子の基底変更は行列式形式の相似変換なのでこの区別は保存される。
+最後に最高語には $Y$ がちょうど二文字あり、$h_b$ の最高指標は $b^2$ である。
+補題\ref{lem:top-character-spectral-twist}により中山は
+$b^{-2}\alpha I_X\oplus b^2\beta I_Y$ となり、相異なる二根が二類を与える。
+\end{proof}
+
+\begin{theorem}[一般周期一の十二成分での中山位数の直接比較]\label{thm:direct-generic-nakayama}
+固定as4の通常分類を仮定せず、一般点が最小周期1となる十二成分のうち、
+最小中山位数が一般に $1,2,4$ となるものは順に九個、一個、二個である。
+中山の $h$ 乗が恒等の通常表示を持つAS窓の四位置飽和を $F_h$ とすると、
+$F_1\subsetneq F_2\subsetneq F_4$ であり、閉包を取っても両包含は真である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:global-component-parameters}の表で十二成分を取る。
+多項式窓を通る六成分は定理\ref{thm:polynomial-poisson-slice}の開近傍でCY表示を持つ。
+孤立splitおよび二つの $\mathcal I_{3,1}^{\pm}$ は
+補題\ref{lem:isolated-split-intrinsic-cy}と定理\ref{thm:intrinsic-elliptic-fibers}による。
+片側反転成分は定理\ref{thm:mixed-bell-all-shifts}により全AS点で最小位数2である。
+二つの $\mathcal C_{\rm op}^{\pm}$ は定理\ref{thm:intrinsic-elliptic-fibers}により
+分裂・非分裂とも最小位数4である。
+定理\ref{thm:seventeen-global-cover}の有限個の成分のうち、
+$F_1$ は片側反転成分を除く成分の和に含まれ、
+$F_2$ は二つの $\mathcal C_{\rm op}^{\pm}$ を除く成分の和に含まれる。
+各和は閉であり、除いた成分の稠密開部分を含まないので主張が従う。
+\end{proof}

@@ -175,7 +175,11 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 別の座標で同じ定数を使うと商次元が変わり得る。全軌道には同型を使う。
 `python3 computations/verify_finite_rank_recognition.py` では三十五方向の評価と従来の
 七十方向の評価、両対称を含む各枝の有理数入力を検算する。
-四次中心を使う枝では、長さ12で打ち切り、商の右矢作用を並べて最上次数より下の共通核の消滅を判定する。
+`python3 computations/verify_mixed_bell_shifts.py` は片側反転の係数表、例外二点の置換、
+共役作用と中山の線型化を記号的に照合する。
+`python3 computations/verify_middle_cut.py` は中央二次数を貼る長さ3と7の短縮判定を
+有理数上で二周期平方と量子四乗に適用し、変数が残る例の棄却も確認する。
+中央の連立方程式は大きい。通常の判定器の四次中心を使う枝では、長さ12で打ち切り、商の右矢作用を並べて最上次数より下の共通核の消滅を判定する。
 検算時には量子多項式環の非中心四乗と変数が残る商、一つの列が消える対照例と、Walsh標本での長さ14までの独立な持ち上げも使う。
 `python3 computations/verify_twenty_point_companion.py` は二周期の四平方商で
 左矢行列を用い、独立に短い複体の階数も確認する。

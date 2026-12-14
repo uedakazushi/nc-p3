@@ -138,7 +138,7 @@ def bell_curve():
         old = tuple([0, 2, 3, 1][x] for x in word)
         moved = tuple(permutations[j][old[j]] for j in range(4))
         factor = sp.prod(factors[j][old[j]] for j in range(4))
-        curve.append(sp.simplify(target.get(moved, 0)/factor))
+        curve.append(sp.simplify(target.get(moved, sp.S.Zero)/factor))
     return a, curve
 
 
