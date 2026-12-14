@@ -3,7 +3,7 @@
 Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
-one_sided_cubic_test,maximal_minor_profile}.tex.
+one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -138,6 +138,23 @@ def graph_profile(rel):
     g = c8-19-4*d
     return {"dimension": 1, "degree": d, "arithmetic_genus": g,
             "finite_defect": 18-4*d+2*g}
+
+
+def _minor_test(rel, degree, reverse=False):
+    if reverse:
+        rel = [{4*(k % 4)+k//4: c for k, c in row.items()} for row in rel]
+    return minor_cokernel(maximal_minors(rel), degree) == 20
+
+
+def finite_edge_by_minors(rel):
+    """Any six independent bilinear equations on P^3 x P^3, no graph hypothesis."""
+    return _minor_test(rel, 4, reverse=True) and _minor_test(rel, 6)
+
+
+def finite_window(edges):
+    """Opposite relation spaces of a standard finite Frobenius window suffice."""
+    return (_minor_test(edges[2], 4) and _minor_test(edges[2], 4, reverse=True)
+            and finite_edge_by_minors(edges[0]))
 
 
 def finite_edge(rel):
@@ -617,14 +634,10 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
                 for j, s in enumerate(spaces)))
             if 4**n-rows.to_DM().rank() != expected:
                 return "outside-X"
-    if not point_fibers(edges):
-        if profile:
-            return "failed-point-fibers"
-        return False if as_only else "positive-dimensional"
     if profile:
-        return graph_profile(edges[0])
-    if minor_cokernel(maximal_minors(edges[0]), 6) != 20:
-        return True if as_only else "positive-dimensional"
+        return graph_profile(edges[0]) if point_fibers(edges) else "failed-point-fibers"
+    if not finite_window(edges):
+        return point_fibers(edges) if as_only else "positive-dimensional"
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:
         memberships = bisymmetric(w*sp.kronecker_product(g, h))

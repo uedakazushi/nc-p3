@@ -36076,6 +36076,53 @@
         "date": "2026-12-14",
         "scope": "The fifth normal-line class has presentations with either repeated eighth-root spectrum. The three septic supports force signs at every order. A central Sklyanin extension with trivial stabilizer forces the identity."
       }
+    },
+    {
+      "id": "QUARTIC-EDGE-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "逆向き十五四次式の独立性から全評価の階数下界3と二平面支持の上界2を得る。",
+      "proof": "sections/unconditional_edge_finiteness.tex:lem:quartic-edge-support",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "An adapted choice of four relations would give an identically vanishing maximal minor."
+      }
+    },
+    {
+      "id": "UNCONDITIONAL-EDGE-FINITENESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "六双一次式の零点の有限性は六次階数64と逆向き四次階数15で決まる。両側五次まで、または片側全次数では不十分。",
+      "proof": "sections/unconditional_edge_finiteness.tex:thm:unconditional-edge-finiteness",
+      "dependencies": [
+        "QUARTIC-EDGE-SUPPORT",
+        "EDGE-MINOR-SIX",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only the Koszul homology and row computation are used. The general five-section linkage and the Euler characteristic work with unequal degrees, vertical curves and embedded points."
+      },
+      "verification": [
+        "computations/verify_unconditional_edge_finiteness.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-EDGE-FINITENESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "対辺の両向きの四次が独立なら全辺でグラフ条件が成立。四辺有限性は対辺の三つの四次と一つの六次から判定できる。",
+      "proof": "sections/unconditional_edge_finiteness.tex:cor:opposite-edge-finiteness",
+      "dependencies": [
+        "UNCONDITIONAL-EDGE-FINITENESS",
+        "QUARTIC-EDGE-SUPPORT",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the perfect pairing of opposite cuts. No AS condition is used in the propagation. The positive branch still needs point-fiber tests and the finite branch needs AS recognition."
+      },
+      "verification": [
+        "computations/verify_unconditional_edge_finiteness.py"
+      ]
     }
   ]
 }

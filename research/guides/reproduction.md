@@ -471,6 +471,9 @@ verify_positive_rank_recognition.py
 
 ### 一辺の階数と点グラフの数値
 
+`python3 computations/verify_unconditional_edge_finiteness.py` で[六式二行列判定](../../sections/unconditional_edge_finiteness.tex)を七式検査と照合する。第一射影側だけでは見落とす直線、両側五次まで同値の対角直線、有限例、四窓の両対辺を含む。
+`finite_rank_recognition.py` の通常実行と `--as-only` は対辺で分岐し、有限なら別に全次数検査を行う。
+
 `python3 computations/finite_rank_recognition.py --graph-profile INPUT.json`
 で三検査後、四辺の第一の点の評価で三次小行列式の階数20を確認する。
 [両側への含意](../../sections/one_sided_cubic_test.tex)を用い、

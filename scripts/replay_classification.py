@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'cor:opposite-edge-finiteness',
     'thm:optimal-period-one-spectra', 'thm:optimal-spectra',
     'thm:balanced-quarter-witness',
     'cor:order-two-spectra-sharp', 'thm:negative-plane-torus-lifts', 'thm:smooth-quadric-shifts',
