@@ -1,0 +1,99 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{九正則な許容グラフと三割線上の三次式}
+\label{sec:finite-two-mark-triangle}
+
+未知の一般有限非対称AS成分の幾何学的一般点で、二十印に許容組を辺とする
+グラフを入れる。前定理で次数は各頂点で9、辺は90本である。
+各位置で三次補間の行列の三倍を $G=3H$ と書く。
+$G_{pq}G_{qp}$ は辺なら1、それ以外は零である。
+
+\begin{theorem}[三割線の二型]
+\label{thm:two-mark-line-triangle}
+位置0で許容組 $p,q$ の結線上の第三印を $r$ とし
+$r_0=q_0-cp_0$ と取る。二印の規格化で $A$ の固有値を $c,a$ とする。
+\begin{enumerate}
+\item $a\ne c$ なら三組全てが許容である。
+直線上で三つの分離三次式には同じ残りの根があり、
+$G_{pq}G_{qr}G_{rp}=G_{pr}G_{rq}G_{qp}=-1$ である。
+反対位置でもこの両積は $-1$、隣接二位置では $+1$ である。
+\item $a=c$ なら許容なのは $p,q$ のみで、
+$G_{rp}=G_{rq}=0$ かつ $G_{pr},G_{qr}$ の少なくとも一方は非零である。
+\end{enumerate}
+$A=cI+\alpha e\psi^t,\ S=cB+\beta e\psi^t$ と書き、
+$ke=\operatorname{im}i,\ \ker\psi^t=\ker f$ とするとき、
+$\alpha,\beta$ は同時には零にならず、第二の場合には順序を選んで
+$\alpha\ne0,\ \psi^te=0$ とできる。両係数が非零なら第二の場合に
+$B$ も $ke=\ker\psi^t$ を保つ。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:finite-cubic-separators}で $p,q,r$ の分離三次式を
+$t p_0+u q_0$ に制限する。順に
+\[
+ t(t+cu)(t+au),\qquad u(u+t/c)(u+t/a),\qquad tu(dt+fu)
+\tag{1}
+\]
+となる。第一式は $tI+u(0\oplus A)$ の行列式である。
+第二式では補題\ref{lem:two-mark-reverse-kernel}により $BS^{-1}$ を使う。
+固有値の一つは $1/c$、積は $\delta=1$ より $1/(ca)$ である。
+第三式では $-c(f-cd)=1$ である。
+ここでの $d,f$ は直線上の係数に限って使う。
+
+微分すると
+\[
+ \begin{array}{lll}
+ G_{qp}=ca,&G_{rp}=-c(a-c),&G_{pr}=d,\\
+ G_{pq}=1/(ca),&G_{rq}=(a-c)/a,&G_{qr}=-cf .
+ \end{array}
+\]
+従って $x=G_{rp}G_{pr},\ y=G_{rq}G_{qr}$ とすれば
+$a y-c x=a-c$ である。$a\ne c$ なら $x,y\in\{0,1\}$ と
+$ac\ne0$ より $x=y=1$ が唯一の可能性である。
+すると $d=-1/(c(a-c)),\ f=ad$ であり、共通の根と両積を得る。
+巡回積は代表の変更で不変であり、定理\ref{thm:edge-interpolation-adjoint}で
+隣接のたびに順序が逆になり符号が変わる。
+$a=c$ のときの零と非零は表示から直接分かる。
+
+$\alpha=0$ なら $w(r_0,-,p_2,-)$ の階数は1である。
+$\beta=0$ なら逆順で同じことが成立する。
+定理\ref{thm:finite-cut-point-pairings}の階数の交換不変性と
+余因子微分により、順に $G_{pr}=0,\ G_{qr}=0$ となる。
+よって両方は起こらない。
+$\alpha=0$ のとき $BS^{-1}-c^{-1}I$ は階数1なので順序を交換してよい。
+$a=c$ かどうかは (1) により交換で変わらない。
+$\alpha\ne0$ なら $a=c$ は $\psi^t e=0$ と同値であり、
+さらに $\det S=\det(AB)=c^2\det B$ から
+$\beta\psi^t B^{-1}e=0$ となるので結論を得る。
+\end{proof}
+
+\begin{corollary}[反対二位置での三割線はともに三角形]
+\label{cor:two-mark-double-triangle}
+同じ許容組の結線が反対二位置でともに第三点を持つなら、
+両方の三点組が許容グラフの三角形である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:two-mark-line-sum}の証明で
+$A=cI+\alpha e\psi^t,\ B=bI+\xi w\theta^t$ とすると、
+二つの第三印の相異から $e,w$ と $\psi,\theta$ は各々独立となる。
+$\beta=b\alpha,\ \tau=c\xi$ までは $\delta\ne1$ を使わない。
+前定理から $\alpha,\xi$ はともに非零である。
+従って同補題の行列式の比較で
+$(\psi^tw)(\theta^te)=0$ となる。
+実際 $S=cB+bA-bcI$ なので
+$\det S-\det(AB)=-bc\alpha\xi(\psi^tw)(\theta^te)$ である。
+$\psi^te=0$ なら $ke=\ker\psi^t$ なので
+$\psi^tw,\theta^te$ は両方とも非零となり矛盾する。
+$\theta^tw=0$ も同様であり、前定理から主張が従う。
+\end{proof}
+
+\begin{corollary}[一辺だけの三割線または重なる三角形]
+\label{cor:two-mark-triangle-parity}
+どの印 $p$ に対しても、$p$ を含む許容組であって、ある位置で前定理の
+第二の場合となるか、二位置以上で第一の場合となるものがある。
+\end{corollary}
+\begin{proof}
+なければ定理\ref{thm:two-mark-forced-line}より、$p$ の九相手は
+それぞれただ一つの三割線上で三角形を作る。各三角形で残る二点を組にすると
+九点の対分割となって矛盾する。各結線上で第三点は一意である。
+第四点があれば対応する別の固有値の固有列も $\ker l^t$ に入るが、
+この核は一次元である。
+\end{proof}
