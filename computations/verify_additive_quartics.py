@@ -1,5 +1,6 @@
 """Additive Picard quartics. SymPy 1.14, char 0, exact polynomial identities."""
 
+from quartic_plane_test import plane_check
 from sympy import (
     Matrix,
     symbols,
@@ -149,6 +150,14 @@ for D, target, L in [
     Y = hessian(L, (a, b, c, d))
     assert Y.rank() == 3 and (Y * Matrix(target)).is_zero_matrix
     V = cuts(C.subs(dict(zip([a, b, c, d], target))))
+    weights = [-4, 0, 1, 2]
+    for cut in V[:3]:
+        frame = cut.T.rref()[0][:6, :]
+        for row, (i, j) in zip(frame.tolist(), [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]):
+            assert row[4*i+j] == 1 and row[4*j+i] == -1
+            for k, coeff in enumerate(row):
+                if coeff and k not in (4*i+j, 4*j+i):
+                    assert weights[k//4] + weights[k%4] > weights[i] + weights[j]
     for i in range(2):
         R = kronecker_product(U(i * D, D * S(1) / 4), U((i + 1) * D, D * S(1) / 4)).T
         assert rank(V[i]) == rank(V[i + 1]) == rank((R * V[i]).row_join(V[i + 1])) == 6
@@ -212,6 +221,7 @@ for D in [0, 1]:
     # Exceptional linear family, two consecutive transports
     X, Y, Z = cuts(C.subs({a: -D * b, c: 0, e: 0}))[:3]
     assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
+    plane_check(X, 3)
     # Actual AS anchor at the intersection
     R = Matrix.zeros(16, 6)
     for j, pairs in enumerate(
@@ -262,6 +272,7 @@ assert (
 )
 X, Y, Z = cuts(C.subs({a: 1, b: -1, d: -c, e: 0}))[:3]
 assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
+plane_check(X, 3)
 print("fixed length three PASS")
 
 # Scalar one above a unipotent base, D=0. Fixed tangent dimension two.
@@ -272,4 +283,5 @@ assert expand(H.extract([1, 3], [3, 6]).det() + h) == 0
 assert expand(A.det(method="domain-ge") - 2 * h**3 * (a * e + 2 * c * c)) == 0
 X, Y, Z = cuts(C.subs({a: 0, b: 1, c: 0, e: 0}))[:3]
 assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
+plane_check(X, 3)
 print("unipotent ribbon, fixed tangent dimension two PASS")

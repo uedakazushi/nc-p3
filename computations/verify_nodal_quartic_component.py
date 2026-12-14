@@ -124,6 +124,19 @@ M = next(blocks(calc(1, 1)))[0].subs({a: 0, b: h * c, D: h**2})
 assert expand(M.extract([0, 2, 3], [0, 2, 3]).det() - 2 * h**4 * c**2 * d) == 0
 X = {w: v.subs({a: 0, b: h, c: 1, d: 0, D: h**2}) for w, v in calc(1, 1).items()}
 for j in range(3):
+    # First three edges, including the four odd relations.
+    edge = Matrix(16, 16, lambda i, k: X.get(divmod(i, 4) + divmod(k, 4), 0))
+    odd = Matrix.zeros(16, 4)
+    t = h**(2*j)
+    for col, coeff in enumerate([
+        {1: 1, 4: -1, 14: t*(h*h-1)},
+        {3: 1, 9: 1/(h*h)-1, 12: -1/(h*h)},
+        {6: 1, 9: -1},
+        {11: 1, 14: -1},
+    ]):
+        for row, value in coeff.items():
+            odd[row, col] = value
+    assert edge.row_join(odd).to_DM().to_field().rank() == 6
     for r, s in [(1, 3), (0, 2)]:
         R = Matrix(4, 4, lambda i, k: X.get((i, k, r, s), 0))
         assert R[0, 2] != 0 if r else R[3, 1] != 0

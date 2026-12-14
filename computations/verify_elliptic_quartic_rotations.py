@@ -6,6 +6,7 @@ All positions and free indices in this file are zero-based.
 """
 
 from math import prod
+from quartic_plane_test import plane_check
 from sympy import QQ, symbols, sqrt, Matrix, Poly
 from sympy.polys.matrices import DomainMatrix as DM
 from itertools import product
@@ -271,6 +272,7 @@ def check2():
 
             K = Ks[0][0].to_Matrix()
             H = Ks[3][0].to_Matrix()
+            plane_check((K * A * K.T).subs(a, -2 * b - t * d).applyfunc(lambda z: z.expand()))
             delta = K * B * H.T - K * A * K.T * kronecker_product(Matrix.eye(4), U)
             assert (
                 delta.subs(a, -2 * b - t * d)

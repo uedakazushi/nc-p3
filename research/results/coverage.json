@@ -30130,6 +30130,105 @@
       "verification": [
         "python3 computations/verify_quintic_excess_directions.py"
       ]
+    },
+    {
+      "id": "QUARTIC-PLANE-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Rank at most three upon projecting a single edge to two planes forces a plane cubic subscheme on a one-dimensional AS graph.",
+      "proof": "sections/quartic_direct_cover.tex:lem:quartic-plane-test",
+      "dependencies": [
+        "NORMAL-LINEAR-DIRECT-COVER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Point fibres give the determinantal scheme structure including multiplicities."
+      }
+    },
+    {
+      "id": "QUARTIC-PLANES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Smooth inversion and eight singular involutions force a plane cubic. So do the surviving exceptional fixed-node, parabolic conic and linear ribbon cases of the quartic reduction.",
+      "proof": "sections/quartic_direct_cover.tex:thm:quartic-planes",
+      "dependencies": [
+        "QUARTIC-PLANE-TEST",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-inversion-period-one",
+        "sections/isolated_one_curve_reduction.tex:lem:singular-quartic-inversion",
+        "sections/isolated_one_curve_reduction.tex:lem:quartic-node-permutation",
+        "sections/isolated_one_curve_reduction.tex:thm:low-degree-period-connection",
+        "sections/isolated_two_curve_reduction.tex:thm:fixed-node-digon",
+        "sections/isolated_two_curve_reduction.tex:thm:tacnode-length-two",
+        "sections/isolated_two_curve_reduction.tex:thm:ribbon-fixed-two"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Three-dimensional restrictions by a commutator kernel or a fixed linear projection over rational function fields. Specialization on the rank-six open."
+      },
+      "verification": [
+        "python3 computations/verify_elliptic_quartic_rotations.py",
+        "python3 computations/verify_singular_quartic_inversion.py",
+        "python3 computations/verify_fixed_node_digon.py",
+        "python3 computations/verify_tacnode_length_two.py",
+        "python3 computations/verify_additive_quartics.py"
+      ]
+    },
+    {
+      "id": "QUARTIC-QUANTUM-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The positive nodal branch and both surviving cusp cases specialize by basis changes to quantum windows. Every incident component is known.",
+      "proof": "sections/quartic_direct_cover.tex:prop:quartic-quantum-limits",
+      "dependencies": [
+        "QUANTUM-COVER-WITHOUT-AS4",
+        "sections/quartic_single_embedded.tex:thm:nodal-quartic-negative-cover",
+        "sections/isolated_two_curve_reduction.tex:thm:cuspidal-triple-two"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "First three edge initial terms, uniqueness of the top line."
+      },
+      "verification": [
+        "python3 computations/verify_additive_quartics.py",
+        "python3 computations/verify_nodal_quartic_component.py"
+      ]
+    },
+    {
+      "id": "SQUARE-HALF-TURN-NEGATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every AS window carrying the spatial quadrangle half-turn lies on the negative component.",
+      "proof": "sections/quartic_direct_cover.tex:thm:square-half-turn-negative",
+      "dependencies": [
+        "sections/quartic_polygon_period.tex:thm:quartic-polygon-period",
+        "sections/quartic_polygon_period.tex:thm:quartic-digon-cover",
+        "sections/full_thin_parallel_cover.tex:thm:full-thin-parallel-cover",
+        "sections/rectangle_unrestricted_components.tex:thm:rectangle-unrestricted-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rank fifteen saturated torus, Fourier blocks and Schur rank at least 191 via reduction at 181."
+      },
+      "verification": [
+        "python3 computations/verify_quartic_polygon_period.py"
+      ]
+    },
+    {
+      "id": "SEVENTEEN-DIRECT-COVER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All AS points are covered by exactly seventeen components without assuming exhaustion by the ordinary graded terminals. Individual external witnesses remain.",
+      "proof": "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+      "dependencies": [
+        "QUARTIC-PLANES",
+        "QUARTIC-QUANTUM-LIMITS",
+        "SQUARE-HALF-TURN-NEGATIVE",
+        "QUINTIC-ONLY-WALSH",
+        "DIRECT-LOW-DEGREE-THREE",
+        "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
+        "sections/seventeen_global_cover.tex:lem:high-degree-seventeen-cover",
+        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
+        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Finite case uses only the finite assertion. For all nonfinite degrees the direct arguments replace the graded cover. Existing dependencies for the seventeen individual components remain."
+      }
     }
   ]
 }

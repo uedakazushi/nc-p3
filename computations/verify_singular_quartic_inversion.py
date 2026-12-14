@@ -1,5 +1,6 @@
 """Singular genus one quartics. Exact polynomial and rank certificates, char 0."""
 
+from quartic_plane_test import plane_check
 from sympy import (
     Matrix,
     symbols,
@@ -189,6 +190,7 @@ def rank(M):
 
 def period(C):
     X, Y, Z = cuts(C)
+    plane_check(X)
     assert rank(X.row_join(Y)) == rank(Y.row_join(Z)) == 6
 
 

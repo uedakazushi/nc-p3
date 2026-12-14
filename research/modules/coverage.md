@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2234。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2235。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-通常分類への依存を純次数4と6の四次部分曲線に絞った。正規一次直線列と接次元3を被覆。楕円五次の二類はWalshだけを通り、横断で長さ一の埋込み部分を持つ。
+十七成分の上界から通常graded分類の38終端の尽性を除去。反転九型等で平面三次、節点・尖点で量子極限、四角形半回転で負成分を得た。個別証人の入力は維持。
+
+QUARTIC-PLANES、QUARTIC-QUANTUM-LIMITS、SQUARE-HALF-TURN-NEGATIVE は quartic_direct_cover.tex。SEVENTEEN-DIRECT-COVER は seventeen_global_cover.tex。
 
 TERNARY-INVERSION-SEPTIC から DIRECT-LOW-DEGREE-THREE は ternary_direct_cover.tex。QUINTIC-ONLY-WALSH と QUINTIC-EMBEDDED-DIRECTION は quintic_excess_directions.tex。
 

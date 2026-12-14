@@ -149,3 +149,32 @@ S = s.Matrix([list(U[W.index(tuple((x + 1) % 4 for x in w)), :]) for w in W])
 assert S * T == T * S
 assert A.col_join(E * (S * T - U)).rank() == 17
 print("Smith G: 1^12,2. Smith A: 1^17. Augmented rank 17. PASS")
+
+# A half-turn invariant subtorus, saturated by position-wise scaling.
+D = A.col_join(S*S-U)
+N = s.Matrix.hstack(*D.nullspace())
+assert N.shape == (32, 7) and all(t.is_Integer for t in N)
+assert N.row_join(G).rank() == 15
+values = N*s.Matrix([2, 5, 3, 7, 13, 17, 11])
+F = s.Matrix([[1, 0, 1, 0], [1, 0, -1, 0], [0, 1, 0, 1], [0, 1, 0, -1]])
+B = s.kronecker_product(F, F)
+M = s.zeros(16)
+for (i, j, k, l), v in zip(W, values):
+    M[4*i+j, 4*k+l] = s.S(2)**v
+Y = B*M*B.T
+for X in [Y, s.Matrix(16, 16, lambda i, j: Y[4*(j % 4)+i//4, 4*(i % 4)+j//4])]:
+    assert X.rank() == 6
+    for g in range(4):
+        block = X[[4*i+(i ^ g) for i in range(4)], [4*i+(i ^ g ^ 2) for i in range(4)]]
+        assert block.rank() == 1 + g % 2 and all(block)
+print("PASS: parallel double colours and full thin rectangles")
+
+# Specialize the same cocharacters to 2^12, then reduce modulo 181.
+from verify_external_finite_window import linear_certificate
+
+sample = [pow(2, 12*int(values[W.index(w)]), 181) if w in W else 0
+          for w in product(range(4), repeat=4)]
+bounds = linear_certificate(dict(prime=181, tensor=sample))
+assert bounds['adjacent_ranks'] == [6, 6]
+assert bounds['affine_tangent_dimension_upper_bound'] == 65
+print("PASS: Schur rank 191 at a half-turn invariant point")

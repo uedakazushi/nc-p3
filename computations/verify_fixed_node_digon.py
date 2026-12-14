@@ -4,6 +4,7 @@ from pathlib import Path
 import runpy
 from itertools import product
 import sympy as sy
+from quartic_plane_test import plane_check
 
 D, K, r, s = sy.symbols("D K r s", nonzero=True)
 
@@ -244,6 +245,7 @@ Y = {
     w: z.subs({K: 1, D: h * h, c: h**3 * b, a: 0, e: -h * h * d}, simultaneous=True)
     for w, z in V.items()
 }
+plane_check(matrix(Y), 1)
 L = sy.diag(1, h, 1, 1)
 for _ in range(2):
     M = matrix(Y)

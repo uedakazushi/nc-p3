@@ -1,5 +1,6 @@
 """Fixed length two on a tacnode. Exact computations with assertions enabled."""
 
+from quartic_plane_test import plane_check
 from sympy import symbols, S, Matrix, expand, kronecker_product, factor, cancel
 from itertools import product
 import sympy as sy
@@ -113,6 +114,7 @@ def U(j):
     )
 
 
+plane_check(V, Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -1]]))
 L = [frame(M) for M in [V, Z, V.T]]
 for j in range(2):
     R = kronecker_product(U(j), U(j + 1)).T * L[j]
@@ -151,4 +153,5 @@ C = Q * W * Matrix([0, 1, 0, d, 0])
 X = Matrix(16, 16, C)
 Y = Matrix(16, 16, lambda i, j: C[64 * (j % 4) + 4 * i + j // 4])
 assert X.row_join(Y).rank() == Y.row_join(X.T).rank() == 6
+plane_check(X, 3)
 print("equal parabolic parameters PASS")

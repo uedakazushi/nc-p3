@@ -1,0 +1,151 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四次部分曲線からの直接被覆}
+\label{sec:quartic-direct-cover}
+通常graded全分類を使わずに、四次で最小周期1まで還元された枝の所属を求める。
+以下 $\mathcal D$ は既知十七成分の和、点対応は一次元とする。
+まず最初の一辺で平面三次を見つける。次に最初の三辺で量子極限を取り、
+最後に四位置で半回転を対角化する。
+
+\begin{lemma}[平面への制限]\label{lem:quartic-plane-test}
+ある一辺で文字空間をそれぞれ三次元へ全射し、
+六関係の像が三次元以下になれば平面三次部分曲線がある。
+特に両側を同一視したとき、ある非零文字 $v$ と全文字の交換子が
+関係に入ればよい。いずれも $\mathcal D$ への所属を得る。
+\end{lemma}
+\begin{proof}
+二平面の積で高々三本の双一次式が残る。一方の点を入れると
+他方での係数行列はどこでも階数2以上で、階数3の点もある。
+実際、前者は点ファイバー条件、後者は点対応が平面を支配しないことによる。
+従って三行あり、行列式は非零三次式である。
+二次小行列を逆にして解けば、重複も込めてその三次曲線が平面内の像になる。
+交換子があれば両側で $v$ を消せばよい。系\ref{cor:normal-linear-direct-cover}を使う。
+\end{proof}
+
+\begin{theorem}[反転と特異四次の平面三次]\label{thm:quartic-planes}
+次の各場合に平面三次部分曲線がある。特異四次については引用した
+四辺計算の条件だけを要し、曲線外に他の構造があってもよい。
+\begin{enumerate}
+\item 定理\ref{thm:elliptic-inversion-period-one}の滑らかな反転、
+補題\ref{lem:singular-quartic-inversion}および\ref{lem:quartic-node-permutation}の
+残る対合、定理\ref{thm:low-degree-period-connection}末尾の共点三枝と接する二枝の対合。
+\item 定理\ref{thm:fixed-node-digon}で成分を保ち $a=0$ となる枝。
+\item 接する二次曲線の保存で接倍率1の両放物型、
+二重二次曲線で定理\ref{thm:ribbon-fixed-two}の $l=0$ の枝および
+固定長3の両放物型。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+列の番号は零から取り、第一切断を $W$ とする。再現には
+\path{computations/quartic_plane_test.py} を各四辺検証器から呼ぶ。
+全て有理数上の関数体計算であり、全母数の条件に戻す理由を先に述べる。
+切断階数6の開集合で $\operatorname{im} W$ は部分束である。
+第一項では
+\[
+ V\longrightarrow\operatorname{Hom}(V,V^{\otimes2}/\operatorname{im} W),
+ \qquad v\longmapsto (z\mapsto v\otimes z-z\otimes v\bmod\operatorname{im} W)
+\]
+の階数を調べる。$W^t$ の核の基底で商を読み、四つの基底文字 $z$ の
+十行ずつを重ねる。階数3以下はこの開集合内で閉である。
+他の項では商行列 $P$ を固定して $(P\otimes P)W$ の階数を調べるので
+同じく3以下は閉である。従って既約母数域の一般点での計算は、
+主元の消える特殊点を含め全AS点に適用できる。
+
+第一項で四十行の階数は全九行で3である。検証器は
+\path{verify_elliptic_quartic_rotations.py} と
+\path{verify_singular_quartic_inversion.py} である。
+前者は $\epsilon=0,a=-2b-td$、後者では四位置の貼合せを全て1とした
+次の代入で、残る文字を独立変数とする。
+\[
+\begin{array}{c|l|l}
+ m&\text{曲線と作用}&\text{代入}\\\hline
+ 0,4&\text{節点の枝交換、二節点で成分交換}&d=0\\
+ 1&\text{尖点}&a=-2b\\
+ 3&\text{接する二枝の交換}&a=0\\
+ 2,6&\text{共点三枝、接する二枝の保存}&a=-d,\ d=0\ \text{の順}\\
+ 7,8&\text{三角形、二節点で節点交換}&a=-c,\ a=-b\ \text{の順}
+\end{array}
+\]
+他の符号と非対合の三角形の排除は各引用箇所の通りである。
+
+第二項では \path{verify_fixed_node_digon.py} で
+$D=h^2,c=h^3b,e=-h^2d,K=1$ として文字1を消す。
+第三項の接する二枝で分母係数が異なるときは
+\path{verify_tacnode_length_two.py} の $(0,4,1,-3/8,e)$ で
+文字3を文字2の負に置き換え、等しいときは $(0,1,0,d,0)$ で文字3を消す。
+二重二次曲線では \path{verify_additive_quartics.py} の順で
+\[
+ (-Db,b,0,d,0)\quad(D=0,1),\qquad (1,-1,c,-c,0),\qquad (0,1,0,d,0)
+\]
+において文字3を消す。全て制限階数は3である。
+これらはそれぞれ表示された自由母数のアフィン空間の開部分で、
+固定節点の $h$ の両符号は $h$ 自体を動かすことで含まれる。
+前補題を適用して結論を得る。
+\end{proof}
+
+\begin{proposition}[整有理四次の流入]\label{prop:quartic-quantum-limits}
+定理\ref{thm:nodal-quartic-negative-cover}で $e=1$ の枝と、
+定理\ref{thm:cuspidal-triple-two}の尖点の両表示では、
+全通過成分が既知である。
+\end{proposition}
+\begin{proof}
+節点では $h=b/c\ne0$ と置いた三辺の偶二式に対し、奇四式は
+$j=0,1,2$ で
+\[
+ 01-10+h^{2j}(h^2-1)32,\quad
+ 03-h^{-2}30+(h^{-2}-1)21,\quad 12-21,\quad 23-32
+\]
+である。二桁は順序対を表す。実際、各対の点を代入して零で、
+四式は独立なので奇の乗法核を張る。
+\path{verify_nodal_quartic_component.py} でも切断への追加階数を確認した。
+全位置で文字に重み $(-4,0,1,0)$ を掛けて最低項を残すと、三辺とも
+奇四式では補正項が落ち、偶では $02+h^{-1}20,\ h\,13+31$ が残る。
+これは全 $h\ne0$ で量子多項式の六関係である。
+
+尖点では全位置で重み $(-4,0,1,2)$ を取る。
+\path{verify_additive_quartics.py} は $D=0,1$ の両方で引用したHessianの
+核を代入し、三辺の列枠を転置して行簡約する。
+主列は順に $01,02,03,12,13,23$、逆順の係数は $-1$、
+他の非零項は全て主列より重い。従って三辺とも交換子に収縮する。
+
+いずれも極限の六式は独立なのでGrassmann多様体での極限である。
+三辺が量子多項式になれば、射影最高テンソルの極限は対応する
+四次交叉の直線に入るので一意であり、その量子窓を得る。
+連結な四位置基底群は各成分を保つから、元の窓を通る全成分が
+この極限を通る。定理\ref{thm:all-quantum-components-covered}を適用する。
+\end{proof}
+
+\begin{theorem}[半回転は負成分に入る]\label{thm:square-half-turn-negative}
+定理\ref{thm:quartic-polygon-period}の空間四角形の半回転を持つ
+全標準AS窓は $\mathcal C_-$ に属する。
+\end{theorem}
+\begin{proof}
+同定理の $A,G,S$ を使う。32語上の $x^A=1$ はSmith対角から
+連結な十五次元トーラスである。逆にこのトーラス全体で両切断は階数6以下である。
+実際、隣接交換比の式で混合対の両向きをまとめた後、二つの八角形の
+行列式が消えるので、各切断で二ブロックとも階数3以下である。
+
+\path{verify_quartic_polygon_period.py} では
+$A$ の下に $S^2-I$ を重ね、左からの掃き出しで自由列に単位行列を置いた
+核の列枠 $N$ を取る。これは整数の七列であり、$(N\ G)$ の階数は15である。
+従って $N$ の七つの余指標の像と位置別対角倍率の積が全トーラスである。
+前者では全添字への2の加算が係数を保ち、奇文字の数も常に奇数である。
+全位置で点座標に順に $e_0+e_2,e_0-e_2,e_1+e_3,e_1-e_3$ を取ると、
+二進表示の四元群で総文字は2となる。
+
+七変数を $2^{n_i}$、$n=(2,5,3,7,13,17,11)$ とする有理点で
+両切断の色階数は順に $(1,2,1,2)$ で、全64係数は非零である。
+総階数上界6により一般点でも同じ階数であり薄い二色は完備である。
+一方 $2$ を $2^{12}$ に替えた点で、法181で両切断階数6、
+左右核の積による全200行の階数191を確認した。分母は2の冪で、
+単元小行列で核を持ち上げられるので一般点のアフィン接次元は65以下である。
+二つの開条件は既約性により同時に使える。
+
+与えられたAS点からの一般化で幾何学的一般点はASである
+（定理\ref{thm:quartic-digon-cover}の末尾と同じく、
+階数6と全支持の開部分で有限Frobenius性を保ってから良還元を使う）。
+定理\ref{thm:full-thin-parallel-cover}と\ref{thm:rectangle-unrestricted-components}により
+$\mathcal W,\mathcal B,\mathcal C_-$ のいずれかに入る。
+両対称族の同定は定理\ref{thm:all-bisymmetric-as-closure}による。
+アフィン次元が順に $76,75,65$ なので第三だけが可能である。
+閉性から元の点にも従う。
+\end{proof}
