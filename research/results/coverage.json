@@ -36123,6 +36123,107 @@
       "verification": [
         "computations/verify_unconditional_edge_finiteness.py"
       ]
+    },
+    {
+      "id": "AXIS-TWO-SIDES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限一軸の反対階数は9か10。非ASの9は滑らかな核。接次元は共通で少なくとも一辺は二元商を持たない。",
+      "proof": "sections/finite_axis_forms.tex:lem:axis-two-sides",
+      "dependencies": [
+        "ALL-FINITE-SYMMETRIC-TWO-COVER",
+        "sections/mixed_point_orbits.tex:cor:all-defective-one-sym-finite",
+        "sections/cone_kernel_binary_transfer.tex:thm:cone-kernel-binary-transfer",
+        "sections/single_binary_edge_obstruction.tex:thm:single-binary-edge-obstruction",
+        "sections/finite_square_tangent_instantons.tex:thm:finite-square-tangent-instantons",
+        "sections/binary_linear_complex.tex:thm:binary-linear-complex"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "In the cone calculation the axis would carry quadratics and the other positions cubics. Use the uniqueness of the compressed position only."
+      }
+    },
+    {
+      "id": "AXIS-NONBINARY-FORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二元商のない側の交代解は一本で、束なら階数10、他は滑らかな有理四次に対応し階数8。",
+      "proof": "sections/finite_axis_forms.tex:prop:axis-nonbinary-form",
+      "dependencies": [
+        "AXIS-TWO-SIDES",
+        "sections/finite_symmetric_instanton_monad.tex:thm:finite-symmetric-instanton-monad",
+        "sections/finite_instanton_sheaf_boundary.tex:thm:finite-instanton-sheaf-boundary",
+        "sections/finite_rank_ten_instanton_boundary.tex:thm:finite-rank-ten-instanton-boundary",
+        "sections/single_edge_instanton_extension.tex:thm:single-edge-instanton-extension",
+        "SINGLE-AXIS-ALL-WALSH",
+        "FINITE-JOINT-MONAD-BOUND",
+        "FINITE-SYMMETRIC-SINGLE-DIRECTION",
+        "SINGLE-AXIS-SUPPORT-ALTERNATIVES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the projection and monad Hom arguments before the AS exclusions. The eight-column construction uses relative duality on a smooth rational quartic."
+      }
+    },
+    {
+      "id": "FINITE-AXIS-FORMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限一軸窓の二辺で交代形式は各一本。階数6は二元商の印を全点で復元し、8は有理四次上の特異商、10は束。全次数AS判定は両方が10と同値。",
+      "proof": "sections/finite_axis_forms.tex:thm:finite-axis-forms",
+      "dependencies": [
+        "AXIS-TWO-SIDES",
+        "AXIS-NONBINARY-FORM",
+        "sections/finite_square_tangent_instantons.tex:thm:finite-square-tangent-instantons",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/single_edge_instanton_extension.tex:thm:single-edge-instanton-extension",
+        "SINGLE-AXIS-BUNDLE-TEST",
+        "FINITE-SYMMETRIC-COMPONENT-SEPARATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The binary bracket tensor has image the entire six-dimensional kernel, recovering the plane. The all-degree implication uses the two bundle criterion."
+      },
+      "verification": [
+        "computations/verify_finite_axis_forms.py"
+      ]
+    },
+    {
+      "id": "AXIS-RANK-PAIRS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限一軸で可能な交代階数対は順序を除き (10,10),(6,10),(6,8),(8,8)。",
+      "proof": "sections/axis_quartic_pencil.tex:thm:axis-rank-pairs",
+      "dependencies": [
+        "FINITE-AXIS-FORMS",
+        "AXIS-TWO-SIDES",
+        "AXIS-NONBINARY-FORM",
+        "ALL-FINITE-SYMMETRIC-TWO-COVER",
+        "sections/smooth_kernel_binary_transfer.tex:thm:smooth-kernel-binary-transfer",
+        "sections/smooth_kernel_binary_transfer.tex:thm:smooth-symmetric-kernel-all"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the crossed multiplication conclusion in the proof of the smooth kernel theorem, and polarize to bidegree (5,5)."
+      },
+      "verification": [
+        "computations/verify_axis_quartic_pencil.py"
+      ]
+    },
+    {
+      "id": "AXIS-QUARTIC-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "指定した側の交代階数が8の有限一軸窓は三次と七次の二鉛筆で分類。既約で同型類次元13。",
+      "proof": "sections/axis_quartic_pencil.tex:prop:axis-quartic-pencil",
+      "dependencies": [
+        "AXIS-RANK-PAIRS",
+        "AXIS-NONBINARY-FORM",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The rank-eight image recovers the graph and its line bundle. The aperture for the constructed tensors requires finite edges, Frobenius and one axis."
+      },
+      "verification": [
+        "computations/verify_axis_quartic_pencil.py"
+      ]
     }
   ]
 }

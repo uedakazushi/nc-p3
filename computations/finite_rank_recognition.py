@@ -3,7 +3,8 @@
 Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
-one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness}.tex.
+one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
+finite_axis_forms}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -396,7 +397,12 @@ def bisymmetric(w):
     rel = [c.reshape(4, 4) for c in w.columnspace()]
     if binary(cut, rel) or binary(cut.T, [r.T for r in rel]):
         return []
-    # Alternating forms in wedge^2 of the relation annihilator.
+    _, matrix = alternating_system(w)
+    return ["B", "W"] if matrix.rank() < 45 else ["B"]
+
+
+def alternating_system(w):
+    """Columns of w span R in U tensor V. Return K and the 60 by 45 system."""
     k = w.T.nullspace()
     rows = []
     for a, b in combinations(k, 2):
@@ -404,7 +410,29 @@ def bisymmetric(w):
         rows.append([f[4*i+j, 4*h+l]+f[4*h+j, 4*i+l]
                      for i, h in combinations_with_replacement(I, 2)
                      for j, l in combinations(I, 2)])
-    return ["B", "W"] if sp.Matrix(rows).to_DM().rank() < len(rows) else ["B"]
+    return sp.Matrix.hstack(*k), sp.Matrix(rows).T.to_DM()
+
+
+def axis_form(w):
+    """Return the unique direction in ambient coordinates, or the zero form."""
+    k, matrix = alternating_system(w)
+    basis = matrix.to_field().nullspace()
+    if not basis.shape[0]:
+        return sp.zeros(16)
+    if basis.shape[0] != 1:
+        raise ValueError("Expected a finite single-axis window")
+    form = sp.zeros(10)
+    for (i, j), c in zip(combinations(range(10), 2), basis.to_Matrix()):
+        form[i, j], form[j, i] = c, -c
+    return k*form*k.T
+
+
+def axis_ranks(w, position):
+    """Single axis at 0,2 or 1,3. Each form uses the axis as first slot."""
+    if position == 1:
+        flip = [4*j+i for i, j in product(I, repeat=2)]
+        w = w[flip, flip]
+    return tuple(axis_form(edge).to_DM().rank() for edge in (w, w.T))
 
 
 class Paths:
@@ -641,6 +669,8 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:
         memberships = bisymmetric(w*sp.kronecker_product(g, h))
+    elif g is not None or h is not None:
+        memberships = ["W"] if axis_ranks(w, int(g is None)) == (10, 10) else []
     else:
         memberships = walsh(edges, compare_lifts=compare_lifts)
     return bool(memberships) if as_only else memberships

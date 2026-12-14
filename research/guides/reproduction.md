@@ -469,6 +469,12 @@ verify_smooth_sextic_exclusion.py
 verify_positive_rank_recognition.py
 ```
 
+### 有限一軸の判定
+
+`python3 computations/verify_finite_axis_forms.py` で[二つの交代形式](../../sections/finite_axis_forms.tex)の階数対 (6,10), (6,8), (10,10) を有理数上で再現する。位置と基底を変えて認識を繰り返す。二元商の圧縮核は階数6の像の第二支持の零化空間。無軸の場合は従来の中心検査を使う。
+
+`python3 computations/verify_axis_quartic_pencil.py` で[第四の階数対](../../sections/axis_quartic_pencil.tex) (8,8) と七次鉛筆の復元を検算する。
+
 ### 一辺の階数と点グラフの数値
 
 `python3 computations/verify_unconditional_edge_finiteness.py` で[六式二行列判定](../../sections/unconditional_edge_finiteness.tex)を七式検査と照合する。第一射影側だけでは見落とす直線、両側五次まで同値の対角直線、有限例、四窓の両対辺を含む。
