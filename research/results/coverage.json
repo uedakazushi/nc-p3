@@ -34050,6 +34050,83 @@
         "date": "2026-12-14",
         "scope": "二重三次・標準像の二型と低次数成分の網羅"
       }
+    },
+    {
+      "id": "QUINTIC-CHARACTER-DIVISORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "楕円五次の二移動の各非零指標の三次重なりは、五重商の積上で二座標因子と対角の和に差の指標束を掛けた行列式で検出される。",
+      "proof": "sections/elliptic_quintic_determinants.tex:lem:quintic-character-divisors",
+      "dependencies": [
+        "sections/elliptic_quintic_trisecants.tex:cor:quintic-same-center-type",
+        "sections/elliptic_quintic_trisecants.tex:cor:quintic-finite-elliptic-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三つの積の順像と階数13、四種の行列式の束"
+      }
+    },
+    {
+      "id": "QUINTIC-DETERMINANT-SCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二移動全域で四指標を含む重なりは商上で原点と相異なる指定二捩れ二点の両順のみ。逆指標対の交叉は各長さ2、全非零指標の共通交叉は局所長2,1,1。",
+      "proof": "sections/elliptic_quintic_determinants.tex:thm:quintic-determinant-scheme",
+      "dependencies": [
+        "QUINTIC-CHARACTER-DIVISORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "差への順像の二部分束、外積の因子、両順の一次微分"
+      },
+      "verification": [
+        "python3 computations/verify_quintic_determinants.py"
+      ]
+    },
+    {
+      "id": "QUINTIC-CONORMAL-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非退化整な局所完全交叉の種数2五次で、二次式の倍を除いた三次方程式は余法束の外積で偏極と標準束の差の全切断に一致。",
+      "proof": "sections/quintic_conormal_pencil.tex:lem:quintic-conormal-pencil",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "余法束の行列式と二重消滅の次数"
+      }
+    },
+    {
+      "id": "QUINTIC-ADJUGATE-PROJECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ曲線で隣接する異なる偏極の一般点射影が片側核で両核が平面を張る三行三列一次式行列の行列式は二次曲面上で非零。",
+      "proof": "sections/quintic_conormal_pencil.tex:lem:quintic-adjugate-projection",
+      "dependencies": [
+        "QUINTIC-CONORMAL-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "錐と滑らかな曲面の斉次環上での分解と次数1の倍率"
+      }
+    },
+    {
+      "id": "INTEGRAL-QUINTIC-AUTOMATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点ファイバー条件を満たす標準有限Frobenius窓で一次元の純部分が局所完全交叉の整五次なら、全グラフは楕円五次の二類で全次数AS正則、周期1。",
+      "proof": "sections/quintic_conormal_pencil.tex:thm:integral-quintic-automatic",
+      "dependencies": [
+        "QUINTIC-CONORMAL-PENCIL",
+        "QUINTIC-ADJUGATE-PROJECTION",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor",
+        "sections/pure_curve_finite_defect.tex:prop:embedded-fixed-length",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "sections/elliptic_quintic_trisecants.tex:prop:quintic-mixed-kernel",
+        "sections/elliptic_quintic_trisecants.tex:cor:quintic-same-center-type",
+        "sections/elliptic_quintic_cubic_overlaps.tex:thm:elliptic-quintic-torsion",
+        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三次鉛筆と位数、固定長、楕円五次二類への帰着"
+      }
     }
   ]
 }
