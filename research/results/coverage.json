@@ -33229,6 +33229,135 @@
         "date": "2026-12-14",
         "scope": "片方の45変数の消去と反対代数"
       }
+    },
+    {
+      "id": "PLANAR-FIXED-GENERATORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純局所平面曲線の任意の固定部分上で微分加群にJacobi核からの二生成元を得る。一般重複度1の固定成分は互いに素な滑らかな有理曲線か楕円曲線。",
+      "proof": "sections/planar_fixed_differentials.tex:thm:planar-fixed-generators",
+      "dependencies": [
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "対角イデアルの二乗を法とした評価と無捩れ商"
+      }
+    },
+    {
+      "id": "PLANAR-THICK-DEGREES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "多重構造内の滑らかな固定曲線で w=2-2g または n>=w+4-4g。第一近傍も固定なら n=2-2g。",
+      "proof": "sections/planar_fixed_differentials.tex:lem:planar-thick-degrees",
+      "dependencies": [
+        "PLANAR-FIXED-GENERATORS",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "余法束と六式の核直線の次数"
+      }
+    },
+    {
+      "id": "PLANAR-IDENTITY-RIGIDITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純局所平面曲線で四移動が恒等の開部分は形式的に一座標の冪で定義され、全体で恒等なら滑らかな楕円五次。",
+      "proof": "sections/planar_fixed_differentials.tex:thm:planar-identity-rigidity",
+      "dependencies": [
+        "PLANAR-THICK-DEGREES",
+        "PLANAR-FIXED-GENERATORS",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "微分の関係と非被約成分のEuler標数"
+      }
+    },
+    {
+      "id": "PLANAR-FIVE-RIGIDITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "五次以下の純曲線グラフで接次元3の点を持たないものは滑らかな楕円五次の二類に限る。",
+      "proof": "sections/planar_fixed_differentials.tex:thm:planar-five-rigidity",
+      "dependencies": [
+        "PLANAR-IDENTITY-RIGIDITY",
+        "PLANAR-THICK-DEGREES",
+        "PLANAR-FIXED-GENERATORS",
+        "PURE-EDGE-FIXED-MARKS",
+        "UNIVERSAL-EDGE-FIXED-POINT",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions",
+        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "種数1の部分曲線上の生成性と残余の全型"
+      }
+    },
+    {
+      "id": "PLANAR-SIX-FIXED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純局所平面六次では四移動の固定スキームは長さ4の局所完全交叉。",
+      "proof": "sections/planar_fixed_differentials.tex:thm:planar-six-fixed",
+      "dependencies": [
+        "PLANAR-FIVE-RIGIDITY",
+        "PLANAR-IDENTITY-RIGIDITY",
+        "PLANAR-THICK-DEGREES",
+        "PLANAR-FIXED-GENERATORS",
+        "PURE-EDGE-FIXED-MARKS",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "低次数の固定成分と双対化束の多重次数"
+      }
+    },
+    {
+      "id": "SEPTIC-FIXED-LINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二中心の異なる七次で固定曲線を持つのは f=g=d=e=λ=0, t≠0 の周期1の三類。固定直線の両端に埋込み点を持つ。残る全例は固定長8。",
+      "proof": "sections/planar_fixed_differentials.tex:thm:septic-fixed-line",
+      "dependencies": [
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/septic_transport.tex:thm:septic-transport",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/septic_complete_chart.tex:thm:septic-torus-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "符号反転と固定超平面、許容性と両端の局所環"
+      },
+      "verification": [
+        "python3 computations/verify_planar_fixed.py"
+      ]
+    },
+    {
+      "id": "PLANAR-FINITE-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "W,B 上の純曲線グラフでは楕円五次の二類以外は全て接次元3の点を持つ。局所平面六次には平面三次か不変直線がある。",
+      "proof": "sections/planar_fixed_differentials.tex:cor:planar-finite-components",
+      "dependencies": [
+        "PLANAR-FIVE-RIGIDITY",
+        "PLANAR-SIX-FIXED",
+        "SEPTIC-FIXED-LINE",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/quintic_septic_connection.tex:thm:sextic-three-piece-reduction",
+        "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-finite-gap",
+        "sections/quintic_excess_directions.tex:thm:quintic-only-walsh",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一般に有限な成分上の固定長と五次の通過成分"
+      }
     }
   ]
 }

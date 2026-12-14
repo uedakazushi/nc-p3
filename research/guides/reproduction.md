@@ -152,6 +152,13 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 純曲線の固定部分
+
+[局所平面の場合](../../sections/planar_fixed_differentials.tex) は
+純性、接次元上限2の順に確認して微分の生成と残余の次数計算を用いる。
+二中心の異なる七次では python3 computations/verify_planar_fixed.py で
+固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
+
 ### 全域での一辺の認識
 
 [固定スキームと主束](../../sections/universal_edge_extension.tex) の順に左右の評価、
