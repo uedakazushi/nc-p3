@@ -21,7 +21,7 @@ SUPPLEMENTS = (
     'cor:two-edge-sixty-two', 'thm:edge-determinant-differential',
     'thm:two-edge-cycle-obstruction', 'thm:edge-minor-eight',
     'thm:pullback-common-singularities', 'thm:pullback-ternary-restriction',
-    'thm:septic-cone-orbits', 'thm:sixfold-scheme',
+    'thm:septic-cone-orbits', 'thm:sixfold-scheme', 'thm:pullback-nilpotents',
 )
 
 SUPPORT = 'verify_central_pbw_support_one_obstructions'

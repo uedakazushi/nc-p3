@@ -133,6 +133,11 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 [開部分と境界の証明](../../sections/sixfold_scheme.tex) と
 [固定三文字への制限](../../sections/pullback_scheme.tex)を併用する。
 
+`python3 computations/verify_pullback_nilpotents.py` は二つの有理的な入力族で
+四次単項式3060個を123個の重みに分け、素数65521で全列独立を確認する。
+[三次の冪零元の証明](../../sections/pullback_nilpotents.tex) で
+標数零への移行、全点での消滅、イデアルへの非所属を別々に確認する。
+
 ### 全通常表示と計算の再現
 
 通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。

@@ -12835,14 +12835,12 @@
       "proof": "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant",
       "dependencies": [
         "SEXTIC-THREE-PIECE-REDUCTION",
-        "sections/curve_graph_pure_exclusion.tex:thm:curve-graph-pure-exclusion",
-        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
-        "sections/nonhyperelliptic_sextic_exclusion.tex:thm:nonhyperelliptic-sextic-exclusion",
-        "sections/binary_sextic_exclusion.tex:thm:binary-sextic-exclusion"
+        "SEXTIC-CONORMAL-TRISECANT",
+        "sections/curve_graph_pure_exclusion.tex:thm:curve-graph-pure-exclusion"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Scheme plane section, both contractions on conic planes, nonzero determinant, node and double root, singular cubic and length-three line."
+        "date": "2026-12-14",
+        "scope": "Rank two on both smooth conics by the product span and multidegree. Scheme plane section and length one on each line, including concentration at the node."
       }
     },
     {
@@ -32736,6 +32734,59 @@
       "verification": [
         "python3 computations/verify_pullback_scheme.py"
       ]
+    },
+    {
+      "id": "PULLBACK-NO-QUARTICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the ternary divergence-free slice none of L,Q,E has a nonzero equation of degree at most four.",
+      "proof": "sections/pullback_nilpotents.tex:lem:pullback-no-quartics",
+      "dependencies": [
+        "PLANAR-PULLBACK-INTERSECTIONS",
+        "SIXFOLD-FIVE-ORBITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rational logarithmic and exceptional families, 123 torus weights, maximal column rank modulo 65521 lifts to characteristic zero."
+      },
+      "verification": [
+        "python3 computations/verify_pullback_nilpotents.py"
+      ]
+    },
+    {
+      "id": "PULLBACK-NILPOTENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The specified ten intersections containing S have nonzero cubic nilpotents, with no lower degree nilpotents on the ternary slice. Sixteen S intersections are reduced including all five pairs.",
+      "proof": "sections/pullback_nilpotents.tex:thm:pullback-nilpotents",
+      "dependencies": [
+        "PULLBACK-NO-QUARTICS",
+        "HIGHER-INCIDENCE-TABLE",
+        "PULLBACK-PAIRS-REDUCED",
+        "SIXFOLD-SCHEME",
+        "PULLBACK-TERNARY-RESTRICTION",
+        "THREE-PLANAR-RESTRICTIONS",
+        "FIVEFOLD-ALL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Pencil minors and the alternating Jacobian trace distinguish equal supports. Irreducible module of Plücker equations and restriction retraction."
+      }
+    },
+    {
+      "id": "SEXTIC-CONORMAL-TRISECANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a degree six lci point curve off quadrics in a two-sided graph window, opposite rank two generically on every component at a smooth base point gives a Cartier divisor of length two spanning a contained line or an exact trisecant.",
+      "proof": "sections/quintic_septic_connection.tex:thm:sextic-conormal-trisecant",
+      "dependencies": [
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "SEPTIC-OPPOSITE-ZERO",
+        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "No reducedness assumption. Two divided kernels lift locally, determinant lies in product ideal, conormal bundle has rank two even on nonreduced divisor."
+      }
     }
   ]
 }
