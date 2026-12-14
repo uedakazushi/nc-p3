@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2228。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2229。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-四平面とOreの交叉は面値重複の閉包で既約59次元。可換商点上のOre判定を階数二の線型場に帰着。Oreと負成分、純平方と量子・Oreの交叉は既約61、58、60次元。
+中央とWalshの交叉はAronhold四次式で決まる既約被約66次元。正規化、特異集合、四次中心次元を決定。滑らかな点曲線では位数四の平行移動が必要十分。
+
+CENTRAL-WALSH-QUARTIC、CENTRAL-WALSH-NORMALIZATION は central_walsh.tex。
 
 QUANTUM-ORE-TOTAL-INTERSECTION は logarithmic_null.tex。ORE-HORIZONTAL-NULL、ORE-EDGES-ALL と SQUARE-LOG-CLOSURES は ore_horizontal.tex。
 
