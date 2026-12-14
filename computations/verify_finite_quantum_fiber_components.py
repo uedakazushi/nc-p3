@@ -52,8 +52,8 @@ def verify():
                        'period_one_all_coefficients': True, **certificate})
     return {'coefficient_fields': ['Q', 'Q(i)'], 'witnesses': output,
             'limits': 'AS and finiteness are existing all-parameter inputs. '
-                      'The i and -i component identification uses the adopted '
-                      'fixed graded-image cover as a separate geometric input.'}
+                      'The i and -i component identification uses the '
+                      'finite quantum family test in the manuscript.'}
 
 
 if __name__ == '__main__':

@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2232。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2233。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-多項式窓への全流入と任意の通常捻りで、被約化前の完備変形環を発散零Poisson括弧と安定化元の入射に帰着。半単純部の固定式と可換条件で決定。
+量子窓・不変直線の全通過成分を固定as4なしで決定。二単位面と相反二対の被約完備芽、後者の非被約断面を証明。七次閉包、有限辺と量子極限を持つ族の所属も直接証明。
+
+QUANTUM-COVER-WITHOUT-AS4 と FINITE-QUANTUM-FAMILY-TEST は quantum_all_incident.tex。二対の四変数断面は非被約。
 
 POLYNOMIAL-TWIST-GERMS と POISSON-CENTRALIZER-REDUCTION は polynomial_twist_germs.tex。
 

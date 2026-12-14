@@ -74,5 +74,5 @@ if __name__ == '__main__':
     print(json.dumps({'field': 'Q', 'witnesses': [witness(2), witness(4)],
                       'limits': 'Existing all-degree AS, nonzero-class finiteness, '
                                 'irreducible families and full boundary smoothing '
-                                'are separate inputs. Order4 uses the adopted '
-                                'graded-image cover.'}, indent=2))
+                                'are separate inputs. Order 4 uses the Hesse '
+                                'degeneration and the finite quantum family test.'}, indent=2))

@@ -29856,6 +29856,111 @@
         "date": "2026-12-14",
         "scope": "Conjugacy directions, exponential over Artin rings and divergence splitting."
       }
+    },
+    {
+      "id": "TWO-UNIT-REDUCED-GERM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Without the as4 classification, the reduced transverse germ at two unit faces and c^2 unequal to 1 is the union of the rank-one determinantal quantum branch with an extra scalar and the smooth matrix Ore branch.",
+      "proof": "sections/quantum_all_incident.tex:thm:two-unit-reduced-germ",
+      "dependencies": [
+        "QUANTUM-ROTATION-FIXED-GERMS",
+        "sections/central_pbw_components.tex:prop:central-pbw-matrix-ore-family",
+        "sections/central_pbw_components.tex:thm:central-pbw-ore-two-unit-layer",
+        "sections/unrestricted_doublet_deformations.tex:sec:unrestricted-doublet"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cyclic relations, base automorphism and both derivatives of QF over a dominating valuation ring."
+      },
+      "verification": [
+        "python3 computations/verify_ore_two_unit_face_layer.py"
+      ]
+    },
+    {
+      "id": "RECIPROCAL-PAIRS-REDUCED-GERM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At two distinct reciprocal pairs of nonunit faces the reduced transverse germ is a union of four coordinate spaces of dimensions 3,5,5,5 on L,Q,Q,N.",
+      "proof": "sections/quantum_all_incident.tex:thm:reciprocal-pairs-reduced-germ",
+      "dependencies": [
+        "QUANTUM-ROTATION-FIXED-GERMS",
+        "QUANTUM-PARTITION-CONES",
+        "sections/quantum_double_pair.tex:thm:quantum-double-pair",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-family",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-global-components",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Weights of lifts of the cubic, the two mixed terms and the dimension of the independent pure-square component."
+      },
+      "verification": [
+        "python3 computations/verify_central_pbw_pure_square_quantum_attraction.py",
+        "python3 computations/verify_quantum_double_pair.py"
+      ]
+    },
+    {
+      "id": "RECIPROCAL-PAIRS-NILPOTENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Before reduction the four-variable section is exactly the hypersurface D^2 B = 0. A nonzero square-zero element survives in the ambient transverse completion.",
+      "proof": "sections/quantum_all_incident.tex:cor:reciprocal-pairs-nilpotent",
+      "dependencies": [
+        "RECIPROCAL-PAIRS-REDUCED-GERM",
+        "sections/quantum_double_pair.tex:thm:quantum-double-pair",
+        "sections/unrestricted_doublet_deformations.tex:sec:unrestricted-doublet"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All eight Ore equations over Artin rings. No formality theorem required."
+      },
+      "verification": [
+        "python3 computations/verify_quantum_double_pair.py"
+      ]
+    },
+    {
+      "id": "QUANTUM-COVER-WITHOUT-AS4",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every component through a quantum window or a four-shift invariant graph line is known independently of the fixed as4 classification.",
+      "proof": "sections/quantum_all_incident.tex:thm:all-quantum-components-covered",
+      "dependencies": [
+        "QUANTUM-PARTITION-CONES",
+        "RESONANT-ALL-AMBIENT-COMPONENTS",
+        "TWO-UNIT-REDUCED-GERM",
+        "RECIPROCAL-PAIRS-REDUCED-GERM",
+        "POLYNOMIAL-ORBIT-ATTRACTOR-SIX",
+        "CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS",
+        "EXTRA-INVARIANT-LINE-QUANTUM",
+        "sections/four_cycle_quantum_component_germs.tex:thm:quantum-simple-wall-full-germ"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Replaces the two conditional steps of ALL-QUANTUM-COMPONENTS-COVERED. The polynomial six-component classification is retained."
+      },
+      "verification": [
+        "python3 computations/verify_quantum_resonant_cone.py",
+        "python3 computations/verify_quantum_face_resonance.py",
+        "python3 computations/verify_quantum_cyclic_tangent_count.py",
+        "python3 computations/verify_quantum_ore_incidence.py"
+      ]
+    },
+    {
+      "id": "FINITE-QUANTUM-FAMILY-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any irreducible finite-Frobenius family meeting the finite-edge open and containing a quantum window in its saturated closure is contained in a unique ambient component, B at -1 or W at primitive fourth roots.",
+      "proof": "sections/quantum_all_incident.tex:cor:finite-quantum-family-test",
+      "dependencies": [
+        "QUANTUM-COVER-WITHOUT-AS4",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only dimension and incident components. Applications to Hesse pencils and finite quantum planar charts remove the graded classification premise."
+      },
+      "verification": [
+        "python3 computations/verify_finite_quantum_fiber_components.py",
+        "python3 computations/verify_elliptic_tangent_components.py",
+        "python3 computations/verify_singular_tangent_smoothing.py"
+      ]
     }
   ]
 }
