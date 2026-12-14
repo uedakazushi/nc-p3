@@ -10,6 +10,8 @@
 
 ## 四生成Sklyanin
 
+`python3 computations/verify_pure_square_compact.py` で量子曲線上の Laurent 係数と判別式外の値、交代縮約、階数4点の台を確認する。有限比較の十分性は [射影商](../../sections/sklyanin_four_compact.tex)。
+
 `python3 computations/verify_sklyanin_four_boundary.py` で位数4の全係数と四種類の半直積の共役類・中山の内訳を検算する。商の構成は [安定商](../../sections/sklyanin_four_boundary.tex)。
 
 `python3 computations/verify_sklyanin_four_inputs.py` で独立な三係数の十二式、非退化域の十五小行列式、分母、最高テンソルと中心係数を検算する。全パラメーターでの証明は [四生成節](../../sections/sklyanin_four_inputs.tex)。

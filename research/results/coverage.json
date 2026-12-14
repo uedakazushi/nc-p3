@@ -34796,6 +34796,90 @@
         "date": "2026-12-14",
         "scope": "辺の平坦族、四軸と二因子からの標点、エタール降下、幾何商とZariski主定理"
       }
+    },
+    {
+      "id": "SK-FOUR-COMPACT-TRIPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三つの平方値を順不同・同時倍率まで見ると純平方商の正規化P(1,2,3)となる。二値一致が量子境界、二値零は階数4。",
+      "proof": "sections/sklyanin_four_compact.tex:thm:sk-four-compact-triple",
+      "dependencies": [
+        "SK-FOUR-STABLE-QUOTIENT",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-closed-cover",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-surface-quotient",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-quantum-attraction",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-projective-boundary",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-opposite-rank"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "符号核と置換、全軌道、境界値"
+      }
+    },
+    {
+      "id": "SK-FOUR-COMPACT-IDENTIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平方値の平均が標点の横座標、積が縦座標の平方。安定商で楕円座標と一致。",
+      "proof": "sections/sklyanin_four_compact.tex:cor:sk-four-compact-identification",
+      "dependencies": [
+        "SK-FOUR-COMPACT-TRIPLE",
+        "SK-FOUR-STABLE-QUOTIENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "順序被覆、直線の持上げ、jと三点集合"
+      }
+    },
+    {
+      "id": "SK-FOUR-COMPACT-INVARIANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純平方等係数面で重み2,4,6の五式がSL4四位置不変式の制限になる。",
+      "proof": "sections/sklyanin_four_compact.tex:lem:sk-four-compact-invariants",
+      "dependencies": [
+        "SK-FOUR-COMPACT-TRIPLE",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-family"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "交代縮約、倍率、二値一致上とその外での係数の完全決定"
+      },
+      "verification": [
+        "python3 computations/verify_pure_square_compact.py"
+      ]
+    },
+    {
+      "id": "SK-FOUR-COMPACT-LOCAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純平方商は階数4点を除いて正規。その点では完備局所環が k[[y,x²,xy,x³]] で欠損長1。",
+      "proof": "sections/sklyanin_four_compact.tex:thm:sk-four-compact-local",
+      "dependencies": [
+        "SK-FOUR-COMPACT-TRIPLE",
+        "SK-FOUR-COMPACT-INVARIANTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "錐の微分、自由倍率、完備環の両包含と導手"
+      },
+      "verification": [
+        "python3 computations/verify_pure_square_compact.py"
+      ]
+    },
+    {
+      "id": "SK-FOUR-TWO-CUSPS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純平方商の量子境界の被約閉包は可換点と階数4点で通常尖点を持つ有理曲線。次数12の四位置不変式がAS商上で被約に切る。",
+      "proof": "sections/sklyanin_four_compact.tex:cor:sk-four-two-cusps",
+      "dependencies": [
+        "SK-FOUR-COMPACT-LOCAL",
+        "SK-FOUR-COMPACT-INVARIANTS",
+        "SK-FOUR-COMPACT-IDENTIFICATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "両局所環、判別式、対向階数6との単純交叉"
+      },
+      "verification": [
+        "python3 computations/verify_pure_square_compact.py"
+      ]
     }
   ]
 }

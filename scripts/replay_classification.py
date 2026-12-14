@@ -18,7 +18,7 @@ SUPPLEMENTS = (
     'NONFINITE-RESIDUAL-UNIT', 'WALSH-EXCEPTION-FIXED-CUT', 'cor:finite-walsh-twelve',
     'thm:direct-generic-nakayama', 'cor:middle-normal-six',
     'thm:one-slot-sixteen', 'thm:finite-stabilizer-9600',
-    'cor:two-edge-sixty-two', 'cor:edge-24-specialization', 'thm:sk-four-converse', 'thm:sk-four-stable-quotient',
+    'cor:two-edge-sixty-two', 'cor:edge-24-specialization', 'thm:sk-four-converse', 'thm:sk-four-stable-quotient', 'cor:sk-four-two-cusps',
     'prop:central-pbw-support-one-hzero-boundary-as',
     'thm:fourfold-line-all-as-lifts-period-one', 'thm:edge-determinant-differential',
     'thm:two-edge-cycle-obstruction', 'thm:edge-minor-eight',
