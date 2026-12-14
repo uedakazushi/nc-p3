@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2225。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2226。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-多項式窓への全流入と六つのPoisson錐の零ファイバーを両方向9次以下で同変同定。固定仮定下で五成分以上を通る全AS点は十軌道で、所属と特殊化を全決定。
+純平方全点の通過成分を決定。中央とOre・量子の交叉は三次式の積と合流で判定し既約61・58次元。中央と例外は既約57次元、全九軌道。閉極限と成分の固定仮定を継続。例外成分は中央・平面引戻しの外で四軌道のみ。全ての実関係を明示。 EXCEPTIONAL-FOUR-ORBITS と EXCEPTIONAL-FOUR-GRAPHS は exceptional_boundary.tex。
+
+SQUARE-POISSON-DICTIONARY と全所属は square_incidence.tex。CENTRAL-LOG-ALL と CENTRAL-EXCEPTIONAL-ALL は central_logarithmic.tex。
 
 POLYNOMIAL-NULL-POISSON は polynomial_null_poisson.tex。FIVEFOLD-ALL と EXCEPTIONAL-PULLBACK-TRIPLES は fivefold_points.tex。
 

@@ -1,0 +1,183 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{純平方成分の全点を通る成分}
+\label{sec:square-incidence}
+定理\ref{thm:pure-square-full-as-classification}の純平方成分 $\mathcal N$ 内で、
+各点に他のどの成分が現れるかを決める。
+まず多項式商点上では、定理\ref{thm:polynomial-null-poisson}の
+係数を計算せずに全十七軌道を対応させられる。
+
+\begin{lemma}\label{lem:square-poisson-dictionary}
+多項式窓に流入する純平方十七類のうち、交換子次元3以下の十一類は
+関係グラフをそのまま括弧にしたものに対応する。
+残る六類は次の二次鉛筆のJacobian括弧に対応する。
+文字の順は $x,y,z,w$ とし、$A_4,A_{31}$ は
+定理\ref{thm:central-pbw-pure-square-commutative-rank-six-all-weights}の順、
+$B,C$ は命題\ref{prop:central-pbw-pure-square-commutative-upper-orbit-limits}の記号とする。
+右欄は射影安定群のLie代数の次元と、三次元の場合の可換性、
+一次元の場合の跡零生成元の行列階数である。
+\[
+\begin{array}{c|cc|cc}
+ &F&G&\dim&\\\hline
+ C_4 &xy&xz+yw&3&\text{可換}\\
+ B_{\rm sing}&xy&-yw+z^2/2&3&\text{非可換}\\
+ B_4&xy&-yw+(z^2-x^2)/2&2&\\
+ B_{3+1}&xy-x^2/2&-yw+z^2/2&1&2\\
+ A_4&2xw+2yz&2xz+y^2&1&3\\
+ A_{31}&2xz+y^2&2xy+w^2&0&
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+低次元の十一類は定理\ref{thm:central-square-ten}の七類と
+定理\ref{thm:central-pbw-pure-square-commutative-centerless-ore}の四類である。
+七類は $t$ に重み1、他に零を与え、四類は可換三文字に重み1、他に零を与える。
+入力が正重みで出力重みが高々2だから同変同型は一次項だけである。
+
+表の六つは全て $R(2,2)$ に入る。最初の五つには余重み $(3,2,1,0)$、
+最後には $(4,2,0,3)$ を使えば全ての非零入力が正になる。
+\path{computations/verify_square_null_stabilizers.py} は各括弧を
+\[
+ \{x_i,x_j\}=\det\bigl(d x_i,d x_j,dF,dG\bigr)
+\]
+で作り、六入力対、十出力単項式の行列の階数が順に $4,5,5,5,6,6$ であることを確認する。
+さらに変数列への行列 $Z$ の作用で各係数を微分し、
+両入力にそれぞれ $Z$ を施した値を引いた六十係数と $\operatorname{tr}Z$ を零と置く。
+有理数上で得た核の基底の交換子と行列階数が右欄を与える。
+
+四つの $B,C$ の関係グラフのLie代数も同じ表となる。
+実際、三つの $B$ は命題\ref{prop:central-pbw-pure-square-commutative-rank-five-arithmetic}
+の代表と上記の式が一致し、$C_4$ も二元非退化形式の因数分解と
+残る二文字の基底変更で定理\ref{thm:central-pbw-pure-square-commutative-rank-four-complete}
+の代表になる。全体の倍率はLie安定群に影響しない。
+二つの $A$ には実際の関係グラフを使って同じ六十式と跡を調べる。
+コードの末尾二行の検算により右欄はそれぞれ対応する括弧と一致する。
+この二類でグラフ自体が括弧に等しいとはしていない。
+六括弧は括弧の階数と右欄により互いに異なり、十一類とも異なる。
+全数が十七であり、残った両側の六類では右欄だけで一対一に対応する。
+\end{proof}
+
+\begin{theorem}\label{thm:square-polynomial-all-incidence}
+多項式窓の商点上の $\mathcal N$ の全点について、
+$\mathcal N$ 自身を除く通過成分の全体は次の通りである。
+\[
+\begin{array}{c|l}
+ \text{軌道}&\text{他の通過成分}\\\hline
+ A,B,C,D,O\ \text{（六重交叉）}&\mathcal L,\mathcal Q,\mathcal P,\mathcal S,\mathcal E\\
+ J=(2,e_3)&\mathcal L,\mathcal Q,\mathcal P,\mathcal E\\
+ (3,0)&\mathcal Q,\mathcal P\\
+ \text{中心のない微分Ore四類}&\mathcal L,\mathcal Q,\mathcal S\\
+ C_4&\mathcal L,\mathcal Q\\
+ B_{\rm sing}, B_4, B_{3+1}&\mathcal Q\\
+ A_4,A_{31}&\varnothing
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+補題\ref{lem:polynomial-orbit-attractor-six}により上の五つ以外の通過成分はない。
+定理\ref{thm:central-square-ten}と定理\ref{thm:entire-pullback-component}で
+$\mathcal P,\mathcal S$ への所属は決まる。六重と $J$ は定理\ref{thm:fivefold-all}による。
+以下では前補題により全てPoisson錐で考える。
+
+$\mathcal Q$ には鉛筆に階数2以下の非零二次式があれば入る。
+実際、これを $F=uv$ として $u,v,G$ に留数 $(1,1,-1)$ を付ける。
+$(3,0)$ では $F=t^2$ であり、$C_4$ と三つの $B$ では表の $F$ を使う。
+三変数鉛筆は一般に相異なる三つの可約元を持ち、
+二つを基底にすれば四平面の対数表示にもなる。
+二つの対数錐は閉なので、この議論は三変数の全鉛筆に及ぶ。
+これで微分Ore四類の $\mathcal L,\mathcal Q$ への所属も決まる。
+
+$\mathcal Q$ の一般の二平面一二次式では、二平面の定義式を二文字とし、
+平方完成により二次式をその二文字の式と残る二文字の積の和にできる。
+後の二文字の逆倍率が作用するため、跡零Lie安定群に階数2以下の非零元がある。
+この条件は行列の射影空間からの固有射により閉である。
+従って表の $A_4,A_{31}$ は入らない。
+$\mathcal L$ への所属には定理\ref{thm:fivefold-all}の証明の
+三次元可換部分代数が必要なので、$A,B$ の添字付き五類と $(3,0)$ は入らない。
+一方 $C_4$ では $xy$ と $(x+s w)(y+s z)$ を二つの可約元とし、
+Jacobianを $s$ で割ってから $s=0$ とすればよい。
+
+例外錐については、任意の三変数への引戻しが補題\ref{lem:exceptional-plane-index}
+の平面例外錐に入る。よって $F=G=0$ に横断点があれば、その点を通る
+横断平面で比4の単純零点を得て矛盾する。
+微分Ore四類では既にこの排除を行った。
+$C_4$ と三つの $B$ は $[0:1:0:0]$、$A_4,A_{31}$ は $[1:0:0:0]$ で
+二微分が独立である。
+
+残る $(3,0)$ の括弧を $\pi$ とする。例外錐の開軌道では
+$D_0,N$ が張る線型場の二平面があり、その各元 $Z$ は
+$Z\wedge\pi_{\rm gen}=0$ を満たす。
+また各元の四固有値は重複を込めて $(-5,-1,3,7)$ の共通倍率である。
+後の条件は特性多項式の係数の閉条件である。実際、倍率は跡の四分の一である。
+従って特殊化の下でも両条件を満たす線型場の二平面が残る。
+しかし $\pi$ は $t$ と残る三変数の非退化二次式をCasimirとするから、
+一般の点でその接二平面に入る線型場は両式を消す。
+従って $Z$ は三文字の反対称行列であり、第四の文字には作用しない。
+固有値条件から全て冪零となるが、三次反対称行列上で
+$\operatorname{tr}(Z^2)$ は非退化な三変数二次式であり、
+二平面上で恒等的には消えない。これで排除が完了する。
+\end{proof}
+
+\begin{theorem}[純平方の残る全点]\label{thm:square-all-other-incidence}
+固定十七成分定理の下で、多項式窓以外の閉代表を持つ純平方成分の点には次の表を使う。
+右欄では $\mathcal N$ を省く。
+\begin{enumerate}
+\item 閉代表が非量子なら点自身が閉であり、反対切断階数6なら
+$\mathcal B$ のみが加わり、階数8では何も加わらない。
+\item 非可換量子閉代表 $w(p)$ 上では、まず次の成分を加える。
+組は定理\ref{thm:central-pbw-pure-square-quantum-attraction}の規約である。
+\[
+\begin{array}{c|c}
+ \text{台}&\text{加える成分}\\\hline
+ \varnothing&\mathcal L,\mathcal Q\\
+ \text{一文字、または同組二文字}&\mathcal Q\\
+ \text{異組二文字、または三文字}&\varnothing
+\end{array}
+\]
+さらに $p^2=1$ のときに限り、全行で $\mathcal B$ を、
+初めの二行で $\mathcal P$ を加える。
+\end{enumerate}
+特に $\mathcal N\cap\mathcal E$ は六重交叉に等しい。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:component-nerve}により考慮するのは
+$\mathcal L,\mathcal Q,\mathcal P,\mathcal S,\mathcal E,\mathcal B$ のみである。
+命題\ref{prop:closed-formats-six}で引戻しと例外の成分は除かれ、
+$\mathcal L,\mathcal Q$ は閉代表が量子のときに限る。
+$\mathcal P,\mathcal B$ との交叉は定理\ref{thm:central-square-ten}、
+\ref{thm:square-reflection-all}で決まる。
+非量子閉代表の上の一意性は定理\ref{thm:pure-square-full-as-classification}による。
+
+非可換量子点上の四純平方係数 $H_i$ を使う。
+定理\ref{thm:central-pbw-support-zero-pure-square-zero-product}の証明で、
+四位置安定群は閉代表の安定群の部分群として計算でき、
+恒等成分は共通対角トーラスに入る。
+実際、二種類の面値は $-p^2,-p^{-2}$ で $p+p^{-1}\ne0$ だから単位面はない。
+$\mathcal L$ の全点で安定群次元は3以上であり、
+非閉なら閉代表で次元が真に増えるので、この場合は閉軌道だけである。
+
+$\mathcal Q$ の一般点では、定理\ref{thm:central-pbw-support-zero-global-components}
+の $x,y$ の逆倍率により、位置0での跡零Lie安定群に
+$\operatorname{diag}(1,-1,0,0)$ が共役を除いて入る。
+この射影共役類の閉包に入る非零微分の存在は全点に延びる。
+実際、各位置の射影安定群のLie代数を四行跡零行列で表し、
+四つ組の射影空間で位置0の条件を同次化してから固有射を使う。
+位置0の行列だけが零となることは定理\ref{thm:one-slot-isomorphisms}の単射性と
+標数零での群の滑らかさからない。
+特性多項式で見ると固有値は共通倍率を除いて $1,-1,0,0$ か全零である。
+対角なので後者は起こらない。
+
+対となる文字を $i,i'$ とすると、$H_i$ の相対指標は
+$3e_i+e_{i'}-\sum_j e_j$ である。従って $H_i\ne0$ なら
+上の対角元の成分 $d_j$ に対して $3d_i+d_{i'}=0$ である。
+これは両方零のときしか起こらず、台は一つの組に含まれる。
+逆に同組の二純平方補正は
+定理\ref{thm:central-pbw-support-zero-pairwise-intersections}の
+$O_e\cap S_\sigma$ の実族である。その証明は $p=1$ での形式族として
+量子背景を動かし、二つの純平方係数を独立に動かしている。
+この表示では交差語が零で $q=p^{-1}$ であり、
+テンソル係数は $p,p^{-1}$ と二補正の多項式である。
+従って $\mathcal Q$ の閉包の各斉次式を代入すると
+$p=1$、補正零での完備化で消えるので、Laurent多項式として恒等的に消える。
+この全域でのAS性は積零境界の定理が与える。
+二組の交換は共通の文字置換で実現する。これで全ての肯定的所属も従う。
+\end{proof}
