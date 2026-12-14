@@ -30793,6 +30793,98 @@
         "date": "2026-12-14",
         "scope": "The orbit closure step does not require openness. Saturation additionally uses the global recognition result."
       }
+    },
+    {
+      "id": "FINITE-EDGE-121",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A 121-element test of bidegree (4,3) detects finite edges including nonreduced ones.",
+      "proof": "sections/finite_rank_recognition.tex:lem:finite-edge-121",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Seven sections on the product, six-section CI length and evaluation at all support points."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "FINITE-CONE-BINARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The only non-AS finite bisymmetric inputs are detected by the rank-three cones at repeated determinant roots and a 36 by 16 linear system.",
+      "proof": "sections/finite_rank_recognition.tex:lem:finite-cone-binary",
+      "dependencies": [
+        "sections/binary_secant_obstructions.tex:thm:binary-secant-obstructions",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/binary_reverse_orientation.tex:thm:binary-reverse-orientation",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Both orientations, infinite root, tangent restriction, singular kernel exclusion, rational descent."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "FINITE-WALSH-SEVENTY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Outside simultaneous reflection, finite-edge AS recognition uses seventy fixed hyperplanes in the quartic center and no complex test.",
+      "proof": "sections/finite_rank_recognition.tex:lem:finite-walsh-seventy",
+      "dependencies": [
+        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/main_regular_specialization.tex:thm:main-regular-specialization",
+        "sections/main_domain_quartic_parameters.tex:thm:main-domain-quartic-parameters",
+        "sections/parallel_third_rectangle.tex:lem:parallel-residue-border"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The center image has degree at most four, integer simplex interpolation suffices. Sufficiency is independent of prior membership."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "FINITE-RANK-RECOGNITION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every finite-edge input in X is tested for AS and all component memberships by linear algebra through path length fourteen.",
+      "proof": "sections/finite_rank_recognition.tex:thm:finite-rank-recognition",
+      "dependencies": [
+        "FINITE-EDGE-121",
+        "FINITE-CONE-BINARY",
+        "FINITE-WALSH-SEVENTY",
+        "sections/finite_walsh_reflection_test.tex:thm:finite-walsh-reflection-test",
+        "sections/finite_square_tangent_instantons.tex:thm:finite-square-tangent-instantons"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Axis recovery, alternating overlap and the two exhaustive alternatives."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "FINITE-WALSH-ARROW-LIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "One can replace the long path dimensions by successive consistent systems of at most 176 unknown vectors on the central quotient basis.",
+      "proof": "sections/finite_rank_recognition.tex:prop:finite-walsh-arrow-lift",
+      "dependencies": [
+        "FINITE-WALSH-SEVENTY",
+        "sections/successively_central_cutoff.tex:thm:successively-central-cutoff"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All generators including the empty paths. Every quadratic relation is verified, including those acting on degree twelve."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
     }
   ]
 }

@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "全点認識の有限辺側を監査。global_as_orbits の二検査から main_regular_specialization と bisymmetric_finite_path_test に遡り、四辺有限での二成分被覆、特殊点での必要性と任意の入力での十分性、証明順の循環を確認。次に正次元側と交叉を監査。"
+      "next_action": "正次元辺での認識を監査。unrestricted_corridor_exclusion と final_pure_branch_frames からグラフ条件に帰着し、split_binary_pencil_charts の一次元アトラスと各印の必要十分条件を照合。特に純関係なし・両評価階数下界だけでは足りない枝を特定し、全点判定を短縮する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "全点認識の有限辺側を監査。global_as_orbits の二検査から main_regular_specialization と bisymmetric_finite_path_test に遡り、四辺有限での二成分被覆、特殊点での必要性と任意の入力での十分性、証明順の循環を確認。次に正次元側と交叉を監査。"
+      "next_action": "正次元辺での認識を監査。unrestricted_corridor_exclusion と final_pure_branch_frames からグラフ条件に帰着し、split_binary_pencil_charts の一次元アトラスと各印の必要十分条件を照合。特に純関係なし・両評価階数下界だけでは足りない枝を特定し、全点判定を短縮する。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "全点認識の有限辺側を監査。global_as_orbits の二検査から main_regular_specialization と bisymmetric_finite_path_test に遡り、四辺有限での二成分被覆、特殊点での必要性と任意の入力での十分性、証明順の循環を確認。次に正次元側と交叉を監査。",
+    "immediate_next_action": "正次元辺での認識を監査。unrestricted_corridor_exclusion と final_pure_branch_frames からグラフ条件に帰着し、split_binary_pencil_charts の一次元アトラスと各印の必要十分条件を照合。特に純関係なし・両評価階数下界だけでは足りない枝を特定し、全点判定を短縮する。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "閉極限の全次数AS性を四位置で直接証明。六つの関係重みを二行の階数で決定し、三角化と三生成への還元を適用。商の飽和と交叉から固定fc-fourの仮定を解消。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "四辺有限性、全次数ASと全所属を経路長14以下の階数検査に縮約。反転では二次錐、Walshでは七十方向と中心剰余の矢作用を使用。有理数判定器を実装。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,23 +267,27 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "全点認識の有限辺側を監査。global_as_orbits の二検査から main_regular_specialization と bisymmetric_finite_path_test に遡り、四辺有限での二成分被覆、特殊点での必要性と任意の入力での十分性、証明順の循環を確認。次に正次元側と交叉を監査。",
+      "first_action": "正次元辺での認識を監査。unrestricted_corridor_exclusion と final_pure_branch_frames からグラフ条件に帰着し、split_binary_pencil_charts の一次元アトラスと各印の必要十分条件を照合。特に純関係なし・両評価階数下界だけでは足りない枝を特定し、全点判定を短縮する。",
       "seed_sources": [
         {
           "path": "sections/global_as_orbits.tex",
           "label": "thm:global-as-recognition"
         },
         {
-          "path": "sections/main_regular_specialization.tex",
-          "label": "thm:main-regular-specialization"
+          "path": "sections/unrestricted_corridor_exclusion.tex",
+          "label": "cor:all-positive-dimensional-window-decision"
         },
         {
-          "path": "sections/bisymmetric_finite_path_test.tex",
-          "label": "thm:bisymmetric-two-length-test"
+          "path": "sections/final_pure_branch_frames.tex",
+          "label": "cor:positive-dimensional-pure-free-decision"
         },
         {
-          "path": "sections/affine_as_limits.tex",
-          "label": "thm:affine-as-limits"
+          "path": "sections/split_binary_pencil_charts.tex",
+          "label": "cor:all-one-dimensional-point-graphs"
+        },
+        {
+          "path": "sections/finite_rank_recognition.tex",
+          "label": "thm:finite-rank-recognition"
         }
       ],
       "assumptions": [
@@ -293,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "閉極限の全次数AS性を四位置で直接証明。六つの関係重みを二行の階数で決定し、三角化と三生成への還元を適用。商の飽和と交叉から固定fc-fourの仮定を解消。",
-      "verification": "各非零評価の前点、二行と超平面の下界、二番目と五番目の和、六重みの等号、同重み基底選択、全重なり、三重の三方向評価と二度の良い還元を点検。固定cc-four・fc-fourの証明と照合。",
+      "dependency_state": "四辺有限性、全次数ASと全所属を経路長14以下の階数検査に縮約。反転では二次錐、Walshでは七十方向と中心剰余の矢作用を使用。有理数判定器を実装。",
+      "verification": "有限側二成分への一般化、特殊点の軸、二元障害の錐・接線と特異解、四次中心の基点と像、商の自由性、非基底列を使う矢作用を点検。四始点で最後の関係の挿入位置を検証。節点二例で両成分への所属を照合。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

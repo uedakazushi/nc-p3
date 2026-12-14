@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2243。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2244。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-閉極限の全次数AS性を四位置で直接証明。六つの関係重みを二行の階数で決定し、三角化と三生成への還元を適用。商の飽和と交叉から固定fc-fourの仮定を解消。
+四辺有限性、全次数ASと全所属を経路長14以下の階数検査に縮約。反転では二次錐、Walshでは七十方向と中心剰余の矢作用を使用。有理数判定器を実装。
+
+FINITE-EDGE-121、FINITE-CONE-BINARY、FINITE-WALSH-SEVENTY、FINITE-RANK-RECOGNITION、FINITE-WALSH-ARROW-LIFT は finite_rank_recognition.tex。QQ入力は python3 computations/finite_rank_recognition.py INPUT.json。
 
 AFFINE-SIX-WEIGHTS と AFFINE-AS-LIMITS は affine_as_limits.tex。AFFINE-SATURATION-INTERNAL は global_as_invariants.tex。
 

@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v543
+# 依存・一次文献・証明位置 — 2026-12-14 / v544
+
+## 有限四辺の検査と矢作用
+
+新規外部入力なし。有限側の生成点への移行は一般化閉性のみ。軸の特殊化、二元商の二方向、四次中心と交代形式の判定を併用する。有限性から全所属までの検算は python3 computations/verify_finite_rank_recognition.py（SymPy, python-flint）。入力は python3 computations/finite_rank_recognition.py INPUT.json で有理数256項の配列。65521での全行階数が得られなければ有理数計算に戻る。非正則の錐は有理重根だけを調べれば足り、平方根は四次元の正則表現。正次元の辺は対象外として明示して返す。点検と証明の範囲は finite_rank_recognition.tex。旧有効検査も保持。以下も再実行した。python3 computations/verify_binary_secant_obstructions.py、python3 computations/verify_binary_apolar_rank_test.py、python3 computations/verify_binary_reverse_orientation.py、python3 computations/verify_bisymmetric_finite_test.py。
 
 ## アフィン極限、飽和、交叉の共通入力
 

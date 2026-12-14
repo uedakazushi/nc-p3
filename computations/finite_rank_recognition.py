@@ -1,0 +1,420 @@
+"""Exact finite-edge AS and component recognition over QQ.
+
+Input is a JSON list of 256 integers or rational strings, in lexicographic
+order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
+See sections/finite_rank_recognition.tex. Modular shortcuts certify full rank only.
+"""
+import argparse
+from itertools import combinations, combinations_with_replacement, product
+import json
+from math import comb
+from pathlib import Path
+
+import sympy as sp
+from flint import fmpq, fmpq_mat, nmod_mat
+
+I = range(4)
+ONE = fmpq(1)
+
+
+def add(row, other, scale):
+    for i, x in other.items():
+        z = row.get(i, 0) + scale*x
+        if z:
+            row[i] = z
+        else:
+            row.pop(i, None)
+
+
+def reduction(rows, size):
+    """Sparse echelon and quotient projections, keeping the nonpivot columns."""
+    if 70 <= size <= 180:
+        rows = list(rows)
+        mat = fmpq_mat(len(rows), size)
+        for i, row in enumerate(rows):
+            for j, x in row.items():
+                mat[i, j] = x
+        reduced, rank = mat.rref()
+        pivots = [next(j for j in range(size) if reduced[i, j]) for i in range(rank)]
+        free = [k for k in range(size) if k not in pivots]
+        images = {k: {j: ONE} for j, k in enumerate(free)}
+        for i, k in enumerate(pivots):
+            images[k] = {j: -reduced[i, h] for j, h in enumerate(free) if reduced[i, h]}
+        return free, images
+    piv = {}
+    for row in rows:
+        row = dict(row)
+        while row:
+            i = min(row)
+            if i in piv:
+                add(row, piv[i], -row[i])
+            else:
+                piv[i] = {k: v/row[i] for k, v in row.items()}
+                break
+    free = [i for i in range(size) if i not in piv]
+    images = {k: {j: ONE} for j, k in enumerate(free)}
+    for k in sorted(piv, reverse=True):
+        row = {}
+        for j, x in piv[k].items():
+            if k != j:
+                add(row, images[j], -x)
+        images[k] = row
+    return free, images
+
+
+def sparse(row):
+    return {i: fmpq(str(x)) for i, x in enumerate(row) if x}
+
+
+def monomials(n):
+    return list(combinations_with_replacement(I, n))
+
+
+def finite_edge(rel):
+    target = dict(zip(product(monomials(4), monomials(3)), range(700)))
+    indices = [[target[tuple(sorted(x+(i,))), tuple(sorted(y+(j,)))]
+                for i, j in product(I, repeat=2)]
+               for x, y in product(monomials(3), monomials(2))]
+    # One nonzero minor at t=2 suffices. All other outcomes fall back to QQ.
+    prime = 65521
+    if all(int(x.denominator) % prime for r in rel for x in r.values()):
+        mat = nmod_mat(1400, 700, prime)
+        rules = [{k: int(x.numerator)*pow(int(x.denominator), -1, prime) % prime
+                  for k, x in r.items()} for r in rel]
+        rules.append({4*i+j: 2**(i+j) for i, j in product(I, repeat=2)})
+        for a, r in enumerate(rules):
+            for j, ix in enumerate(indices):
+                for k, c in r.items():
+                    mat[200*a+j, ix[k]] = c
+        if mat.rank() == 700:
+            return True
+    basis, proj = reduction(({ix[k]: v for k, v in r.items()}
+                             for r in rel for ix in indices), 700)
+    if len(basis) != 20:  # finite CI, twisted Koszul with six equations
+        return False
+    for t in range(121):
+        powers = [t**(i+j) for i, j in product(I, repeat=2)]
+        def rows():
+            for ix in indices:
+                row = {}
+                for u, c in zip(ix, powers):
+                    if c:
+                        add(row, proj[u], c)
+                yield row
+        if not reduction(rows(), len(basis))[0]:
+            return True
+    return False
+
+
+def axis(w, position):
+    rows = []
+    for i, j in combinations(I, 2):
+        for a, b in product(I, repeat=2):
+            row = [0]*16
+            for k in I:
+                def value(h):
+                    return w[4*h+a, 4*k+b] if position == 0 else w[4*a+h, 4*b+k]
+                row[4*k+j], row[4*k+i] = value(i), -value(j)
+            rows.append(row)
+    ker = sp.Matrix(rows).nullspace()
+    # On a finite Frobenius input the two edge conditions force uniqueness.
+    if len(ker) == 1:
+        g = ker[0].reshape(4, 4)
+        if g.det():
+            return g
+    return None
+
+
+def cone_test(q, relations):
+    # Write the symmetric tensor as a sum of three rational squares with weights.
+    parts = []
+    while not q.is_zero_matrix:
+        v = next(v for v in list(sp.eye(4).columnspace()) +
+                 [sp.eye(4)[:, i]+sp.eye(4)[:, j] for i, j in combinations(I, 2)]
+                 if (v.T*q*v)[0])
+        p = q*v
+        c = 1/(v.dot(p))
+        parts.append((c, p))
+        q = q-c*p*p.T
+    (a, u), (b, v), (c, h) = parts
+    # Restrict scalars in QQ[s,t]/(s^2+b/a,t^2+c/a).
+    eye = sp.eye(4)
+    s = sp.kronecker_product(sp.Matrix([[0, -b/a], [1, 0]]), sp.eye(2))
+    t = sp.kronecker_product(sp.eye(2), sp.Matrix([[0, -c/a], [1, 0]]))
+    matrix = sp.zeros(144, 64)
+    for k, r in enumerate(relations):
+        ur, vr, hr = [p.T*r for p in (u, v, h)]
+        coeffs = [[ur[j]*eye+vr[j]*s, hr[j]*t, ur[j]*eye-vr[j]*s] for j in I]
+        for i, j in product(range(2), range(3)):
+            m = 4*(6*k+3*i+j)
+            for col in I:
+                n = 4*(4*j+col)
+                matrix[m:m+4, n:n+4] = coeffs[col][i+1]
+                matrix[m:m+4, n+16:n+20] = -coeffs[col][i]
+    return matrix.to_DM().rank() < 64
+
+
+def binary(cut, relations):
+    """The symmetric cut has rows indexed by the first and third arguments."""
+    pairs = list(combinations_with_replacement(I, 2))
+    left = cut[[4*i+j for i, j in pairs], :].T.nullspace()
+    if len(left) != 2:
+        return False
+
+    def quadric(row):
+        q = sp.zeros(4)
+        for (i, j), c in zip(pairs, row):
+            q[i, j] = q[j, i] = c if i == j else c/2
+        return q
+    p, q = map(quadric, left)
+    t = sp.Symbol("t")
+    det = sp.Poly((p+t*q).det(), t, domain=sp.QQ)
+    if det.is_zero:
+        return False
+    # In each orientation a bad cone is unique, hence rational by descent.
+    cones = [p+x*q for x, n in det.ground_roots().items() if n >= 2]
+    if det.degree() <= 2:
+        cones.append(q)
+    return any(a.rank() == 3 and cone_test(a, relations) for a in cones)
+
+
+def bisymmetric(w):
+    perms = list(product(I, repeat=2))
+    cut = sp.Matrix([[w[4*i+j, 4*k+l] for j, l in perms] for i, k in perms])
+    rel = [c.reshape(4, 4) for c in w.columnspace()]
+    if binary(cut, rel) or binary(cut.T, [r.T for r in rel]):
+        return []
+    # Alternating forms in wedge^2 of the relation annihilator.
+    k = w.T.nullspace()
+    rows = []
+    for a, b in combinations(k, 2):
+        f = a*b.T-b*a.T
+        rows.append([f[4*i+j, 4*h+l]+f[4*h+j, 4*i+l]
+                     for i, h in combinations_with_replacement(I, 2)
+                     for j, l in combinations(I, 2)])
+    return ["B", "W"] if sp.Matrix(rows).to_DM().rank() < len(rows) else ["B"]
+
+
+class Paths:
+    """Append one arrow at a time, inserting the last relation only."""
+    def __init__(self, edges, quartics=None):
+        self.edges = edges
+        self.quartics = quartics
+        self.bases = [[ [()] ] for _ in I]
+        self.steps = [[None] for _ in I]
+
+    def image(self, start, word, degree=0, index=0):
+        row = {index: ONE}
+        for j, i in enumerate(word, degree+1):
+            nxt = {}
+            for h, c in row.items():
+                add(nxt, self.steps[start][j][4*h+i], c)
+            row = nxt
+        return row
+
+    def equations(self, start, n):
+        if n >= 2:
+            for j in range(len(self.bases[start][n-2])):
+                prev = self.steps[start][n-1]
+                for rel in self.edges[(start+n-2) % 4]:
+                    row = {}
+                    for k, c in rel.items():
+                        a, b = divmod(k, 4)
+                        for h, v in prev[4*j+a].items():
+                            key = 4*h+b
+                            row[key] = row.get(key, 0)+c*v
+                    yield {k: x for k, x in row.items() if x}
+        if n >= 4 and self.quartics:
+            for j in range(len(self.bases[start][n-4])):
+                for rel in self.quartics[(start+n-4) % 4]:
+                    row = {}
+                    for word, c in rel.items():
+                        prefix = self.image(start, word[:-1], n-4, j)
+                        add(row, {4*h+word[-1]: v for h, v in prefix.items()}, c)
+                    yield row
+
+    def check(self, n, expected):
+        for p in I:
+            old = self.bases[p][n-1]
+            free, images = reduction(self.equations(p, n), 4*len(old))
+            if len(free) != expected:
+                return False
+            self.bases[p].append([old[k//4]+(k % 4,) for k in free])
+            self.steps[p].append(images)
+        return True
+
+    def center(self):
+        unknowns = [(p, w) for p in I for w in self.bases[p][4]]
+        rows = {}
+        for j, (p, word) in enumerate(unknowns):
+            for i in I:
+                for q, path, sign in [(p, word+(i,), 1), ((p-1) % 4, (i,)+word, -1)]:
+                    for h, c in self.image(q, path).items():
+                        rows.setdefault((q, i, h), {})[j] = sign*c
+        free, images = reduction(rows.values(), len(unknowns))
+        if len(free) != 5:
+            return None
+        centers = [[{} for _ in I] for _ in free]
+        for k, (p, word) in enumerate(unknowns):
+            for j, c in images[k].items():
+                centers[j][p][word] = c
+        return centers
+
+
+def directions():
+    for d in range(5):
+        for a in product(range(d+1), repeat=4):
+            if sum(a) == d:
+                yield a
+
+
+def solve_block_system(system, unknowns, step):
+    """Eliminate each connected block, carrying all lower terms at once."""
+    adjacent = {k: [] for k in unknowns}
+    for i, (row, rem) in enumerate(system):
+        if not row and rem:
+            return False
+        for k in row:
+            adjacent[k].append(i)
+    while adjacent:
+        keys = [next(iter(adjacent))]
+        indices = set()
+        for k in keys:
+            if k not in adjacent:
+                continue
+            for j in adjacent.pop(k):
+                if j not in indices:
+                    indices.add(j)
+                    keys.extend(system[j][0])
+        keys = sorted(set(keys))
+        offsets = {k: i for i, k in enumerate(keys)}
+        rhs = sorted(set().union(*(system[j][1].keys() for j in indices)))
+        positions = {k: i+len(keys) for i, k in enumerate(rhs)}
+        mat = fmpq_mat(len(indices), len(keys)+len(rhs))
+        for i, j in enumerate(sorted(indices)):
+            row, rem = system[j]
+            for k, x in row.items():
+                mat[i, offsets[k]] = x
+            for k, x in rem.items():
+                mat[i, positions[k]] = -x
+        reduced, rank = mat.rref()
+        if rank != len(keys):
+            return False
+        for i, k in enumerate(keys):
+            if reduced[i, i] != 1:
+                return False
+            step[k] = {h: reduced[i, j] for h, j in positions.items() if reduced[i, j]}
+    return True
+
+
+def free_lift(start, edges, equations, bases):
+    """Central degree-four variables on the left, basis words on the right."""
+    words = bases[start]+[[]]
+    step = {}
+
+    def act(w, tail):
+        row = {((), w): ONE}
+        for letter in tail:
+            out = {}
+            for (z, u), c in row.items():
+                for (a, v), b in step[u, letter].items():
+                    k = (tuple(sorted(z+a)), v)
+                    out[k] = out.get(k, 0)+c*b
+            row = {k: x for k, x in out.items() if x}
+        return row
+
+    for n in range(1, 15):
+        # rel = variable for quartics, zero for quadrics. The last arrow
+        # on words of degree n-1 is unknown. All lower steps are P-linear.
+        system = []
+        unknowns = []
+        for w, i in product(words[n-1], I):
+            if w+(i,) in words[n]:
+                step[w, i] = {((), w+(i,)): ONE}
+            else:
+                unknowns.append((w, i))
+        for d in (2, 4):
+            if n < d:
+                continue
+            rels = edges[(start+n-2) % 4] if d == 2 else equations[(start+n-4) % 4]
+            for u in words[n-d]:
+                for j, rel in enumerate(rels):
+                    row = {}
+                    rem = {} if d == 2 else {((j,), u): -ONE}
+                    for k, scalar in rel.items():
+                        tail = divmod(k, 4) if d == 2 else k
+                        for (z, w), c in act(u, tail[:-1]).items():
+                            key = (w, tail[-1])
+                            if key not in step:
+                                assert not z
+                                row[key] = row.get(key, 0)+c*scalar
+                            else:
+                                for (a, v), b in step[key].items():
+                                    term = (tuple(sorted(a+z)), v)
+                                    rem[term] = rem.get(term, 0)+b*c*scalar
+                    row = {k: x for k, x in row.items() if x}
+                    rem = {k: x for k, x in rem.items() if x}
+                    system.append((row, rem))
+        if not solve_block_system(system, unknowns, step):
+            return False
+    return True
+
+
+def walsh(edges):
+    paths = Paths(edges)
+    if not all(paths.check(n, comb(n+3, 3)) for n in range(1, 6)):
+        return []
+    centers = paths.center()
+    if centers is None:
+        return []
+    expected = [sum(sum(w) == i for w in product(I, repeat=4)) for i in range(15)]
+    for a in directions():
+        equations = [[] for _ in I]
+        for p, j in product(I, repeat=2):
+            row = centers[j+1][p].copy()
+            add(row, centers[0][p], -a[j])
+            equations[p].append(row)
+        quotient = Paths(edges, equations)
+        if all(quotient.check(n, expected[n]) for n in range(1, 14)):
+            # If this specific finite quotient fails to lift, AS is impossible
+            # by regularity of every finite system of central parameters.
+            return ["W"] if all(free_lift(p, edges, equations, quotient.bases) for p in I) else []
+    return []
+
+
+def recognize(w):
+    if w.shape != (16, 16) or any(x.is_Rational is not True for x in w):
+        raise ValueError("Expected a rational 16 by 16 flattening")
+    edges = []
+    for _ in I:
+        cols = w.columnspace()
+        if len(cols) != 6 or w.reshape(4, 64).rank() != 4:
+            return "outside-X"
+        edges.append([sparse(c) for c in cols])
+        entries = list(w)
+        w = sp.Matrix(16, 16, [entries[64*(i % 4)+i//4] for i in range(256)])
+    for i in I:
+        for n, expected in [(3, 4), (4, 1)]:
+            spaces = [sp.Matrix(6, 16, lambda a, b: edges[(i+j) % 4][a].get(b, 0)).nullspace()
+                      for j in range(n-1)]
+            rows = sp.Matrix.vstack(*(sp.kronecker_product(
+                sp.eye(4**j), sp.Matrix.hstack(*s).T, sp.eye(4**(n-2-j)))
+                for j, s in enumerate(spaces)))
+            if 4**n-rows.to_DM().rank() != expected:
+                return "outside-X"
+    if not all(map(finite_edge, edges)):
+        return "positive-dimensional"
+    g, h = axis(w, 0), axis(w, 1)
+    if g is not None and h is not None:
+        return bisymmetric(w*sp.kronecker_product(g, h))
+    return walsh(edges)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path)
+    args = parser.parse_args()
+    data = json.loads(args.file.read_text())
+    if not isinstance(data, list) or len(data) != 256 or not all(type(x) in (int, str) for x in data):
+        parser.error("Expected 256 integer or rational string entries")
+    print(json.dumps(recognize(sp.Matrix(16, 16, [sp.Rational(x) for x in data]))))
