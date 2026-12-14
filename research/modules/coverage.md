@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2230。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2231。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-負とWalshは既約63次元、端点を含む負交換表示で二次式が必要十分。全30二成分交叉の既約分解と次元を集約。純平方と例外の交叉の結論にJを復元。
+三重以上69交叉も全て既約分解。所属集合は53通り、全て周期1を実現。最小周期との組は61通り。交叉と既約分解で閉じた最小集合は64個。
+
+HIGHER-INCIDENCE-TABLE、SIXTY-FOUR-CLOSURES、EXACT-SUPPORT-PERIODS は higher_incidence.tex。
 
 NEGATIVE-WALSH-GLOBAL と ALL-PAIR-DIMENSIONS は negative_walsh.tex。
 

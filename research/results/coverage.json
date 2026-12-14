@@ -29649,6 +29649,151 @@
       "verification": [
         "python3 computations/verify_fivefold_limits.py"
       ]
+    },
+    {
+      "id": "PLANAR-CENTRAL-PRODUCTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The Ore and quantum intersections with the central pullback locus are irreducible of dimensions 58 and 57 respectively.",
+      "proof": "sections/higher_incidence.tex:lem:planar-central-products",
+      "dependencies": [
+        "ENTIRE-PULLBACK-COMPONENT",
+        "PULLBACK-POISSON-EXACT",
+        "CENTRAL-LOG-COLLISION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Projection of product cones and generic recovery of the flag."
+      }
+    },
+    {
+      "id": "THREE-PLANAR-RESTRICTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The exceptional pullback intersection with Ore has three irreducible components of dimension 57. Imposing quantum as well gives four components of dimension 56.",
+      "proof": "sections/higher_incidence.tex:thm:three-planar-restrictions",
+      "dependencies": [
+        "EXCEPTIONAL-FOUR-ORBITS",
+        "PLANAR-EXCEPTIONAL-LIST",
+        "EXCEPTIONAL-LOG-COMPONENTS",
+        "POLYNOMIAL-NULL-POISSON",
+        "FIVEFOLD-ALL",
+        "EXCEPTIONAL-PULLBACK-TRIPLES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Restrict each orbit closure and merge three factors to the central orbit."
+      },
+      "verification": [
+        "python3 computations/verify_planar_exceptional.py",
+        "python3 computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "FOUR-LINES-CENTRAL-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The three four-line closures have central part the U2 closure for 12 and 23, and the union of the U2 and A closures for 13. Each repeated-line orbit has boundary the B orbit closure.",
+      "proof": "sections/higher_incidence.tex:lem:four-lines-central-limits",
+      "dependencies": [
+        "THREE-PLANAR-RESTRICTIONS",
+        "FIVEFOLD-ALL",
+        "SIXFOLD-FIVE-ORBITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Valuative limits of pencils and weighted moments."
+      },
+      "verification": [
+        "python3 computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "HIGHER-INCIDENCE-TABLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All 69 nonempty intersections of three or more components have explicit reduced irreducible decompositions and dimensions. Exactly 53 sets occur as the full incidence set of an AS point.",
+      "proof": "sections/higher_incidence.tex:thm:higher-incidence-table",
+      "dependencies": [
+        "ALL-PAIR-DIMENSIONS",
+        "COMPONENT-NERVE",
+        "PLANAR-CENTRAL-PRODUCTS",
+        "THREE-PLANAR-RESTRICTIONS",
+        "CENTRAL-LOG-ALL",
+        "SQUARE-POLYNOMIAL-ALL-INCIDENCE",
+        "SQUARE-ALL-OTHER-INCIDENCE",
+        "CENTRAL-EXCEPTIONAL-ALL",
+        "EXCEPTIONAL-LOG-COMPONENTS",
+        "QUANTUM-LOG-NONCOMMUTATIVE",
+        "CENTRAL-NEGATIVE-ORE-WALSH",
+        "ORE-REFLECTION-ALL",
+        "NEGATIVE-REFLECTION-ALL",
+        "PRIMITIVE-FIBER-GRAPH",
+        "CENTRAL-SQUARE-TEN",
+        "QUANTUM-PULLBACK-TRIPLE",
+        "FIVEFOLD-ALL",
+        "SIXFOLD-FIVE-ORBITS",
+        "sections/quantum_component_intersection.tex:thm:quantum-component-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Implication rules, decompositions and removal of larger supports."
+      },
+      "verification": [
+        "python3 computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "SIXTY-FOUR-CLOSURES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Iterated irreducible decomposition of pairwise reduced intersections starting with the seventeen components stabilizes at exactly 64 irreducible closed subsets in the AS open.",
+      "proof": "sections/higher_incidence.tex:cor:sixty-four-closures",
+      "dependencies": [
+        "HIGHER-INCIDENCE-TABLE",
+        "THREE-PLANAR-RESTRICTIONS",
+        "FOUR-LINES-CENTRAL-LIMITS",
+        "FIVEFOLD-ALL",
+        "CENTRAL-SQUARE-TEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Generic supports and the five additional orbit closures."
+      },
+      "verification": [
+        "python3 computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "EXACT-SUPPORT-PERIODS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All 53 exact supports meet minimal period one. Seven also meet minimal period two and Walsh alone meets minimal period four, giving 61 support and period pairs.",
+      "proof": "sections/higher_incidence.tex:thm:exact-support-periods",
+      "dependencies": [
+        "HIGHER-INCIDENCE-TABLE",
+        "PERIOD-NERVE-COMPLETE",
+        "GLOBAL-COMPONENT-PARAMETERS",
+        "QUANTUM-ATTRACTION-FIBER",
+        "PRIMITIVE-FIBER-GRAPH",
+        "CLIFFORD-THREE-FAMILY-CLOSURES",
+        "REFLECTED-NEGATIVE-FIBER",
+        "MIXED-FLIP-SLICE-EXACT-CROSSING-AND-FULL-FIBERS",
+        "SEPTIC-TOTAL-INCIDENCE",
+        "SEPTIC-COMPONENT-CLOSURE",
+        "REFLECTION-ALL-PENCIL-CLASSIFICATION",
+        "REFLECTION-WALSH-ALL-INTERSECTION",
+        "NEGATIVE-REFLECTION-ALL",
+        "sections/reflected_collision_fibers.tex:thm:reflected-collision-fibers",
+        "sections/split_regular_limits.tex:thm:extra-simple-all-regular",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/quintic_septic_connection.tex:thm:septic-period-connection",
+        "sections/elliptic_reversible_pencil.tex:cor:elliptic-pencil-period",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-all-as"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Independent characters, primitive integer kernel and elliptic involution pencils."
+      },
+      "verification": [
+        "python3 computations/verify_quantum_attraction_fiber.py",
+        "python3 computations/verify_septic_bielliptic_forms.py",
+        "python3 computations/verify_higher_incidence.py"
+      ]
     }
   ]
 }

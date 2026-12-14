@@ -1,0 +1,361 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{全多重交叉の既約分解と包含関係}
+\label{sec:higher-incidence}
+系\ref{cor:all-pair-dimensions}の仮定と略号を使う。文字の並置は
+該当する成分のAS開部分での被約交叉、閉包は同じ開部分での相対閉包を表す。
+指定した成分が全て通る条件と、指定した成分だけが通る条件を区別する。
+
+\begin{lemma}\label{lem:planar-central-products}
+$QPS,LPS$ はそれぞれ既約58次元、既約57次元である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:entire-pullback-component}の $U=\langle t,x,y\rangle$ と
+$kt\subset\ker f$ の旗で三次Hamiltonian $h\bmod k t^3$ を取る。
+補題\ref{lem:pullback-poisson-exact}と\ref{lem:central-log-collision}から
+条件は順に $h\in D_Q(t),D_L(t)$ である。ここで三変数で積を取ればよい。
+実際、四変数の積の閉包を $U$ へ射影しても三変数の積の閉包に入り、逆は包含による。
+従って中心印が複数あってもどの旗で調べてもよい。
+三変数での積錐は既約で次元は $3+6-1=8$, $3\cdot3-2=7$ である。
+射影前は一意分解を使い、一般の二因子は $t\ne0$ で交わるので
+積の微分像に $t^3$ は入らない。一般に $f$ の階数は2である。
+実際、両方に $txy$ が入る。従って旗は一般に一意で、
+同定理の通り $45+3+2$ を足せば結論を得る。
+\end{proof}
+
+\subsection{三つの二辺表示の交叉}
+$I=12,23,13$ とする。定理\ref{thm:exceptional-four-orbits}の
+$\pi_I$ の軌道閉包を $R_I$、その一形式の平面制限を全て取って
+四位置飽和したものの閉包を $T_I$ とする。
+定理\ref{thm:planar-exceptional-list}で同じ $I$ に対応する
+四直線が相異なる軌道の閉包を $K_I$ と書く。
+$U_1,U_2,A,B$ は定理\ref{thm:fivefold-all}の軌道で、
+閉包には上線を付ける（軌道 $B$ と反転成分 $\mathcal B$ は区別する）。
+
+\begin{theorem}\label{thm:three-planar-restrictions}
+次は既約分解である。
+\[
+  QSE=\bigcup_I T_I,\qquad
+  LQSE=\overline{U_1}\cup\bigcup_I K_I,\qquad
+  \dim T_I=57,\qquad \dim K_I=\dim\overline{U_1}=56 .
+\]
+さらに $R_I\cap S=T_I$, $T_I\cap L=K_I\cup\overline{U_1}$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:polynomial-null-poisson}により軌道閉包をPoisson側で計算できる。
+平面引戻しでは補文字だけに重み $-1$ を与えると括弧の重みが1で
+周囲の最大重みも1なので対応は一次部である。
+$R_I$ の引戻し点で極限の一形式が三文字だけを使うようにし、第四文字を零に制限する。
+すると極限を取る前の各項は平面制限である。逆に任意の制限は
+可逆な四行置換の極限であり、行列式の倍率は軌道内で補える
+（定理\ref{thm:planar-exceptional-list}の実現の証明）。
+これで $R_I\cap S=T_I$ と既約性、定理\ref{thm:exceptional-log-components}から第一の和を得る。
+
+平面で三因子を $t,\ell,F$ とする。$I=12,23$ では順に $t,\ell$ が
+滑らかな二次曲線の接線、残る直線は一般には接点を通らない割線である。
+$13$ では一般には二つの割線が曲線上で交わる。
+これらは各々一軌道である。実際、曲線上の三点への三重推移性を使う。
+いずれも曲線と直線対を保つ射影安定群は有限で、逆積分因子の一意性と
+留数比から三軌道は相異なる。平面錐で $8+1$、四位置で $8+1+3+45=57$
+となるので三つとも既約成分である。
+
+$L$ も課す。非中央の六類について、まず四直線が相異なる場合は
+逆積分因子が一意である。三因子を射影的に延長してから積を取れば、
+これが極限の逆積分因子となる。従って四直線として全て相異なる場合には
+留数比がそのまま残り、対応する $I$ は一意である。
+重複のある場合の所属を次のように確認する。
+留数を数えるとき、二次式の二因子には同じ留数を与える。
+\[
+\begin{array}{c|c|c|c}
+ I&\text{共点の三直線}&\text{別の一直線}&
+ \text{二本の合流で得る非中央の類}\\\hline
+ 12&-4,3,3&-2&D_{12},D_*\\
+ 23&-4,1,1&2&D_{13},D_{12}\\
+ 13&-1,-3,2&2&D_{13},D_*
+\end{array}
+\]
+$D_{13},D_{12},D_*$ は定理\ref{thm:planar-exceptional-list}の表の第一、第二行の $a=b=0$ と最後の行である。
+重複直線の合計留数を1に直すと、残りの二留数は順に
+$\{1,-2\},\{-2/3,-1/3\},\{-3,2\}$ である。
+共点の三直線の中の二本を合流させると留数は加算され、表の全てが $K_I$ に入る。
+$I=13$で $-1,-3$ を合わせると中央の $A$ になる。
+
+逆に $T_I$ で三因子を延長するとき、四つの留数の真の非空部分和は全て非零である。
+よって対数表示が零に落ちるのは全因子が同一の直線に集中したときだけである。
+その場合は極限の逆積分因子が一次式の四乗なので中央に入る。
+実際、その一次式を1とすると閉一形式であり、三次の係数の最高部は
+水平性でEuler場を消すので原始関数は三次以下である。
+他の場合は延長した因子をそのまま使える。
+$D_{12},D_*$ では逆積分因子は一意である。
+$D_{13}$ では $t=1$ で $x^3y,xy^2$ の一次結合なので、
+斉次化した積は $xy(a x^2+bty)$ の形である。
+$ab\ne0$ なら三因子は相異なり、その各因子の一般点では
+対数表示の一形式は消えない。しかし $D_{13}$ の一形式は $y$ で割り切れる。
+結局、三つの独立な一次式に台を持つ積だけ調べればよい。
+二つ以下では外微分の係数が三つ独立にならない。
+
+$12,23$ では指定された直線を法として $F$ が平方の倍数だから、
+$F$ は平方かその直線を因子とする。$13$ では $F\in(t,\ell)$ で
+$t,\ell$ が異なれば一因子がその二直線の張る鉛筆にある。
+$t,\ell$ が一致したときは $-1,-3$ の合流であり中央になる。
+従って独立な三直線を残す場合はいずれも上表の合流で尽きる。
+
+最後に $\overline{U_1}$ がどの $T_I$ にも入ることを示す。
+$12,23$ では接線を、$13$ では第一因子を、アフィン座標で1とし、
+残る一次式を $1+s x$ とする。この一次式の留数を二次式の留数で割り
+符号を変えた値を $r$ とすれば順に $2/3,-2,3/2$ である。
+\[
+ F=1+r s x+\binom r2 s^2(x+s y)^2 .
+\]
+前二型での平方条件を満たす。$13$ では二次最高部を $x$ で割り切れるよう
+$(x+s y)^2$ の代わりに $x^2+2sxy$ とする。
+対数微分は定数倍を除き $d\log(F/(1+sx)^r)$ で、
+$s^3$ で割った極限は
+\[
+             d\left(2\binom r2 xy-\binom r3 x^3\right)
+\]
+となる。両係数は非零で、座標倍率により $U_1$ を得る。
+系\ref{cor:exceptional-pullback-triples}で中央部分は尽き、
+定理\ref{thm:exceptional-log-components}と\ref{thm:fivefold-all}の次元により
+四つの56次元閉包の間に包含はない。
+\end{proof}
+
+\begin{lemma}\label{lem:four-lines-central-limits}
+$K_I$ の中央部分は
+\[
+ K_{12}\cap P=K_{23}\cap P=\overline{U_2},\qquad
+ K_{13}\cap P=\overline{U_2}\cup\overline A .
+\]
+各 $D_i$ の軌道次元は55で、境界は $\overline B$ である。
+\end{lemma}
+\begin{proof}
+以下の合流は平面上で行い、発散零の導分に戻すと平坦な微分Ore族を得る。
+逆に制限すべき極限も平面上で調べられる。平面を決める三次元部分空間を付値環上に
+延長して固定でき、終点で階数が2以上ならこの空間は一意である。
+階数1以下は $\overline B$ に既に含まれる範囲である。
+各四直線の共点の三留数を $a_i$ とする。
+$\sum a_i c_i=\sum a_i c_i^2=0$ を満たす射影点 $(c_i)$ がある。
+直線と二次曲線の交叉を取ればよい。部分和が非零なので三値は非零で相異なり、
+Vandermonde行列により $\sum a_i c_i^3\ne0$ である。
+三因子を $1+s c_i x$、第四因子を $1+s^3 y$ とすると
+$s^3$ で割った極限は両係数が非零な $x^3,y$ の一次結合の微分であり
+$U_2$ を与える。$U_1$ は同次元の別軌道なので入らない。
+従って定理\ref{thm:fivefold-all}から残る判定は $A$ だけである。
+
+$A$ では平面の場が $(tx,-ty)$ なので、逆積分因子はアフィンで
+$1,xy,x^2y^2$ の一次結合である。斉次化が四直線に分かれるのは
+三単項式のいずれかだけである。実際 $xy+c t^2$ は $c\ne0$ なら既約である。
+$t^2xy$ の場合は前定理の表の合流で $13$ だけに現れ、
+$x^2y^2$ の場合は二文字だけになるため不可能である
+（$A$ の一形式 $2txy\,dt-t^2d(xy)$ の定ベクトルによる核は零）。
+$t^4$ の場合は全ての直線が合流する。
+三共点直線の一つを付値環上で無限遠に取り、
+他の二つを $1+c x,1+d x$、第四を $1+u x+v y$ とできる。
+実際、共点の鉛筆を旗として延長してよい。
+$c,d,u,v$ は極大イデアルに入る。アフィン対数微分の最低付値を $n$ とすると、
+$dy$ 係数から $v$ の付値は $n$ 以上である。
+よって最低項の原始関数で $y$ が寄与するのは一次項だけである。
+二次部分の階数が2の $xy$ にはならない。
+
+三つの $D_i$ では三直線が独立で、射影安定群の恒等成分は対角群である。
+$D_{13}$ についても全体の一次因子と残る対角線型場の二固有方向を保つ必要がある。
+従って次元は $8-2+1+3+45=55$ である。
+重複直線を無限遠にし、残り二直線の留数を $a,b$ として
+$1+bsx,1-asx+s^2y$ と置く。$s^2$ で割ると
+$b y-ab(a+b)x^2/2$ の微分となるので $B$ を得る。
+境界では次元が下がり、前定理の六類と中央の七類の中で残るのは
+$\overline B$ のみである。
+\end{proof}
+
+\subsection{交叉表と指定成分だけが通る層}
+\begin{theorem}\label{thm:higher-incidence-table}
+定理\ref{thm:component-nerve}の非空な交叉のうち、九成分
+$L,Q,N,P,S,E,B,C,W$ から二つ以上を選ぶものには次の規則を用いる。
+左辺が含まれれば右辺を追加する操作を変化しなくなるまで繰り返す。
+\[
+\begin{array}{c|l}
+ \text{追加}&\text{左辺のいずれか}\\\hline
+ Q& LP,LN,NP,LE,LC,NPB\\
+ LQ& NS,PE\\
+ LQP& NE\\
+ PC& QW\\
+ QW& PC\\
+ QNP& LB\\
+ QPC& LW\\
+ P& QB,NSE\\
+ W& BC\\
+ E& NPS
+\end{array}
+\]
+結果は次表のいずれかである。単独の数値は既約でその次元を示す。
+$R,T,K$ はそれぞれ三つの $R_I,T_I,K_I$ を表し、
+$Z$ は多項式窓での $(3,0)$ の軌道閉包である。
+和の各項は既約成分を指定する。行内の複数の文字列には同じ答えを用いる。
+\[
+\begin{array}{l|l@{\qquad}l|l}
+ BW&73& CW&63\\
+ LQ,LS,PS,QS&59& NB,QC,QP&61\\
+ PB,PW&66& QN&60\\
+ SE&58& QE&R\\\hline
+ BCW&61& LQC,LQN,LQP,LQS,QPS&58\\
+ LQE& LQPE\cup K & QNP& Z\cup QNPB\\
+ QPB&60& QSE&T\\\hline
+ LQNP&LQNPE\cup LQNPB &LQNS,LQPE,LQPS&57\\
+ LQSE& LQPSE\cup K &QNPB&59\\
+ QPCW&60& LQNPB,LQPCW&57\\
+ LQNPE,LQPSE&56& LQNPSE&55
+\end{array}
+\]
+$\dim Z=57,\ \dim R_I=58$ である。$LQNPE,LQPSE,LQNPSE$ は順に
+$\overline J,\overline{U_1},\overline A$ に等しい。
+九成分以外の非空な二交叉は系\ref{cor:all-pair-dimensions}の通りである。
+
+指定した成分\emph{だけ}が通る層が非空となる条件は、単独成分、
+表外の非空二組、または追加操作が初めから不要な表中の文字列で
+$LQE,LQNP$ 以外である。$QNP$ では $Z$、$LQSE$ では三つの $K_I$
+だけを残し、他は表の全ての既約成分を残すと、その層の閉包が得られる。
+成分数 $1,\ldots,6$ に対する非空な指定の個数は順に
+\[
+                         17,16,9,6,4,1
+\]
+である。これに対し、指定外の所属を許す三重以上の交叉69通りのうち、
+既約なものは62通りで、二成分に分かれるものは3通り、三成分が1通り、四成分が3通りである。
+\end{theorem}
+\begin{proof}
+追加規則のうち $LP$ では $D_L(t)\subset D_Q(t)$ と定理\ref{thm:central-log-all}を使う。
+$N$ を含む規則は定理\ref{thm:square-polynomial-all-incidence}と
+\ref{thm:square-all-other-incidence}の二表、$PE,LE$ は
+定理\ref{thm:central-exceptional-all}と\ref{thm:exceptional-log-components}である。
+$LC$ は定理\ref{thm:quantum-log-noncommutative}の量子閉代表がいずれも
+重複を持つことと閉性による。$QW,PC$ は定理\ref{thm:central-negative-ore-walsh}、
+$LB,QB$ は定理\ref{thm:ore-reflection-all}と全面値 $-1$ の所属表、
+$BC$ は定理\ref{thm:negative-reflection-all}である。
+$LW$ の閉代表は定理\ref{thm:quantum-component-intersection}により
+全面値が原始四乗根の量子点なので、定理\ref{thm:primitive-fiber-graph}で閉代表自身に限る。
+
+二交叉から来る行は系\ref{cor:all-pair-dimensions}とその証明の分解を用いる。
+$QNP$ の二成分のうち、全面値 $-1$ 上は $QNPB$ であり、
+$L$ を加えると閉軌道だけが残る。多項式窓上は定理\ref{thm:central-square-ten}の
+七軌道の鎖で、$L$ を加えると最大元だけが抜ける。
+$LQS$ は系\ref{cor:quantum-pullback-triple}、$QPS,LQPS$ は
+補題\ref{lem:planar-central-products}、$QSE,LQSE$ は
+定理\ref{thm:three-planar-restrictions}である。
+残る五重以上は定理\ref{thm:fivefold-all}と\ref{thm:sixfold-five-orbits}による。
+
+真に多くの所属を持つ有限個の閉集合を除く。
+$LQE,LQNP$ では全成分が消える。$QNP$ では二成分の商点が異なり、
+$Z$ の一般点はちょうど三所属である。$LQSE$ では
+$\overline{U_1}$ が消え、同次元の異なる三つが残る。
+他の全ての行は、真に大きい文字集合での各次元が厳密に小さい。
+単独成分には既約成分の極大性を使う。
+\path{computations/verify_higher_incidence.py} は四つの極大集合の全部分集合について
+操作、表、次元比較、個数を確認し、前二証明の合流も検算する。
+\end{proof}
+
+\begin{corollary}[交叉と既約分解で閉じた最小の集合]\label{cor:sixty-four-closures}
+十七成分を出発点として、二つの閉集合の交叉の各既約成分を
+繰り返し追加すると、相異なる既約閉集合ちょうど64個で停止する。
+最初の53個は前定理の指定層の閉包であり、そのうちの
+$QE,QSE$ および $\bigcup_I K_I$を各々三個に分けると59個である。
+さらに
+\[
+        \overline{D_{12}},\quad\overline{D_{13}},\quad\overline{D_*},
+            \quad\overline{U_2},\quad\overline B
+\]
+を加える。
+\end{corollary}
+\begin{proof}
+前定理の各分解は、文字を一つずつ加えた二交叉の既約分解を繰り返して得られる。
+実際、有限和の交叉は分配でき、その極大な既約部分だけを残せばよい。
+59個は一般点で通る成分の集合と、三種類の添字で区別できる。
+
+異なる $i,j\in\{12,23,13\}$ に対し、表で $K_i,K_j$ に共通する
+唯一の重複直線の類を $D_{ij}'$ と書く。また
+$V_i=K_i\cap P$ を補題\ref{lem:four-lines-central-limits}の和とする。
+すると
+\[
+\begin{array}{c|l}
+ K_i\cap K_j&\overline{D_{ij}'}\cup\overline{U_2}\\
+ T_i\cap K_j=R_i\cap K_j&\overline{D_{ij}'}\cup V_j\\
+ T_i\cap T_j=R_i\cap T_j&\overline{D_{ij}'}\cup\overline{U_1}\\
+ R_i\cap R_j&\overline{D_{ij}'}\cup PE
+\end{array}
+\]
+である。実際、平面の滑らかな二次式を含む九類では逆積分因子は一意で、
+極限で三因子は相異なるままだから、留数から $I$ が一意に決まる。
+平面の他の非中央部分は定理\ref{thm:three-planar-restrictions}の合流表を使う。
+平面の外では各 $R_i$ が $PE$ 全体を含み、他の非中央軌道は
+$\pi_i$ だけである。これで表を得る。さらに
+$\overline{U_2}\cap\overline A=\overline B$ なので五つの追加は全て必要である。
+
+閉性を確かめる。通常の文字集合の交叉同士は前定理に戻る。
+例外的に分けた各閉集合と文字集合の交叉では一文字ずつ加えればよい。
+$R_i$ に $S,L,P$ を加えるとそれぞれ $T_i,K_i\cup PE,PE$ となり、
+$T_i$ に $L,P$ を加えると $K_i\cup\overline{U_1},\overline{U_1}$ となる。
+$K_i$ に $P$ を加えると $V_i$ である。
+これらで $N$ を加えるには $NE\subset P$ だから先に $P$ を加えればよい。
+$R_i,T_i$ と $K_i$ は既に $QE$ に入るので、残る文字については空性か自明な包含である。
+同じ添字では $K_i\subset T_i\subset R_i$ である。
+$Z$ と五つの追加閉包は有限個の軌道の和で、
+$Z$ に $L,E$ の一方を加えると $\overline J$、$S$ では $\overline A$、
+反転成分とでは空である。$Z$ と $R_i,T_i,K_i$ の比較は先に $E$ を加えてよい。
+$\overline{D_i}$ は上表の合流で属する場合を除き、他との交叉は
+$\overline B$ または空となる（元の文字集合に含まれる場合はそのまま残す）。
+$\overline{U_2},\overline B$ については五重の特殊化表を使う。
+他の成分との空性は定理\ref{thm:component-nerve}に従う。
+従ってさらに新しい既約成分は生じない。
+\end{proof}
+
+\begin{theorem}[指定外の成分を除いた後の最小周期]\label{thm:exact-support-periods}
+前定理の53通りの全てで最小周期1を実現できる。
+最小周期2を実現できるものはちょうど
+\[
+       B,\ C,\ W,\ \mathcal C_{65},\ \mathcal T,\ BW,\ CW
+\]
+の七通りであり、最小周期4では $W$ だけである。
+従って所属集合と最小周期の組は61通りである。
+\end{theorem}
+\begin{proof}
+系\ref{cor:period-nerve-complete}で候補は上記に限られる。
+$BW,CW$ の周期2点は、これらを真に含む所属集合が周期2で現れないため
+それぞれ既に指定通りである。$W$ の周期4と、$W$ 以外の四単独成分の
+周期2は定理\ref{thm:global-component-parameters}の一般点と構成可能性を使う。
+従って上の七通りだけで周期1の例を作り、$W$ 単独で周期2を作ればよい。
+
+原始四乗根の定理\ref{thm:quantum-attraction-fiber}の番号で、
+全ての非零係数を1とする。次の三台を使う。
+\[
+\begin{array}{c|c|c}
+ \text{台}&\text{所属集合}&\text{最小周期}\\\hline
+ 2,17& CW&1\\
+ 0,3,6& W&1\\
+ 0,1,3,6& W&2
+\end{array}
+\]
+第一行は余重み $(1,0,1,0)$、他は $(-1,0,0,0)$ で正である。
+辺は互いに交わらない二辺または三辺の星なので
+定理\ref{thm:primitive-fiber-graph}が所属を与える。
+上二行は指標が独立である。第三行の整数核は $(4,-3,-2,1)$ で生成され、
+巡回指数との積は6である。従って核単項式の値は一移動で符号が変わり、
+二移動で元に戻る。偶置換は元の台と全係数1を保つものしか試す必要がない。
+
+$B$ 単独には系\ref{cor:clifford-three-family-closures}の一周期基点を、
+$C$ 単独には定理\ref{thm:reflected-collision-fibers}の $c^2=-1$ の閉軌道と
+系\ref{cor:reflected-negative-fiber}を使う。
+$\mathcal T$ では定理\ref{thm:mixed-flip-slice}の例外Jordan軌道が
+定理\ref{thm:extra-simple-all-regular}で追加単純成分に入り、
+定理\ref{thm:septic-total-incidence}の交叉軌道とは異なる。
+$\mathcal C_{65}$ では定理\ref{thm:septic-bielliptic-forms}の
+$\lambda=0$ の滑らかな開集合を使う。非空性は定理\ref{thm:septic-period-connection}の
+証明の実例による。七係数を三次元トーラスと有限作用で割るので一類にはならず、
+定理\ref{thm:septic-component-closure}の成分に入り、交叉の一類を避けられる。
+
+$BW$ では滑らかな楕円曲線と差が非自明二捩れの次数4の束 $L,M$ を固定する。
+系\ref{cor:elliptic-pencil-period}の証明で $u=-1$ とした対合は
+この場合も両束を交換する。商直線から引いた五次元切断空間の中で
+基点自由鉛筆を取れば、六次元の族が得られる。
+定理\ref{thm:elliptic-pencil-all-as}と\ref{thm:reflection-all-pencil-classification}で
+全て周期1のASとなり、束を保つ曲線自己同型は有限だから同型による同一視も有限である。
+定理\ref{thm:reflection-walsh-all-intersection}でWalshに入り、
+定理\ref{thm:negative-reflection-all}で $BCW$ は高々一母数なので避けられる。
+ここで次元比較は四位置同型の入射が構成可能であることを用いる。
+\end{proof}
