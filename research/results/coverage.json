@@ -34638,6 +34638,88 @@
       "verification": [
         "python3 computations/verify_fourfold_line_period_one.py"
       ]
+    },
+    {
+      "id": "SK-FOUR-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非退化四生成Sklyaninの辺は滑らかな楕円四次の平行移動と四座標点上の恒等のグラフ。",
+      "proof": "sections/sklyanin_four_inputs.tex:lem:sk-four-pencil",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "十五小行列式と鉛筆、階数低下、両射影"
+      },
+      "verification": [
+        "python3 computations/verify_sklyanin_four_inputs.py"
+      ]
+    },
+    {
+      "id": "SK-FOUR-FROBENIUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同表示の三次交叉と四次テンソルから有限双対が14641 Frobeniusである。",
+      "proof": "sections/sklyanin_four_inputs.tex:lem:sk-four-frobenius",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Klein次数、有限群、反巡回係数、階数と五次消滅"
+      },
+      "verification": [
+        "python3 computations/verify_sklyanin_four_inputs.py"
+      ]
+    },
+    {
+      "id": "SK-FOUR-INTERNAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同表示は全次数Koszul左右AS正則。中心二次正則列の商は楕円切断環であり、移動の四乗は恒等でない。",
+      "proof": "sections/sklyanin_four_inputs.tex:thm:sk-four-internal",
+      "dependencies": [
+        "SK-FOUR-PENCIL",
+        "SK-FOUR-FROBENIUS",
+        "sections/central_pbw_components.tex:lem:central-pbw-elliptic-degree-four-koszul",
+        "sections/central_pbw_components.tex:lem:central-pbw-quadratic-central-dual"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "中心性、次数3での乗法、双対の中心二次元、Tor系列、四捩れの除外"
+      },
+      "verification": [
+        "python3 computations/verify_sklyanin_four_inputs.py"
+      ]
+    },
+    {
+      "id": "SK-FOUR-ALL-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同表示で通常同型はe、添字保持同型は2eの群同型で判定。全根は16類（4+12）と唯一の例外8類（2+4+2）。",
+      "proof": "sections/sklyanin_four_inputs.tex:thm:sk-four-all-fibers",
+      "dependencies": [
+        "SK-FOUR-INTERNAL",
+        "SK-FOUR-PENCIL",
+        "SK-FOUR-FROBENIUS",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/four_window.tex:cor:finite-fiber-twisted-conjugacy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "四座標点と二捩れ、原点固定群、全一移動の共役作用、真の中山"
+      }
+    },
+    {
+      "id": "SK-FOUR-CONVERSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非退化表示の正確な像は任意の楕円曲線と4e≠0の点。indexed側は2t≠0の全組でt=2e。",
+      "proof": "sections/sklyanin_four_inputs.tex:thm:sk-four-converse",
+      "dependencies": [
+        "SK-FOUR-ALL-FIBERS",
+        "SK-FOUR-PENCIL",
+        "SK-FOUR-FROBENIUS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "四指標、切断比の降下、二文字積、係数の三次式"
+      },
+      "verification": [
+        "python3 computations/verify_sklyanin_four_inputs.py"
+      ]
     }
   ]
 }

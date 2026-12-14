@@ -8,6 +8,10 @@
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
 
+## 四生成Sklyanin
+
+`python3 computations/verify_sklyanin_four_inputs.py` で独立な三係数の十二式、非退化域の十五小行列式、分母、最高テンソルと中心係数を検算する。全パラメーターでの証明は [四生成節](../../sections/sklyanin_four_inputs.tex)。
+
 ## 指定四重直線商
 
 `python3 computations/verify_fourfold_line_cubic_recognition.py` は幅3の対照例、`python3 computations/verify_fourfold_line_period_one.py` は可換層の交換子と対称層の一移動を全係数の多項式として検算する。
