@@ -27934,6 +27934,84 @@
         "date": "2026-12-14",
         "scope": "Common closed AS representatives suffice for exclusions. The mixed flip and extra simple full classifications give both positive intersections."
       }
+    },
+    {
+      "id": "NEGATIVE-REFLECTION-CLOSED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every common closed AS orbit of negative and reflection lies on Walsh. The triple intersection exists.",
+      "proof": "sections/component_nerve.tex:thm:negative-reflection-closed",
+      "dependencies": [
+        "NEGATIVE-CLOSED-TRANSPORT",
+        "COMMON-CLOSED-FORMATS",
+        "sections/negative_exchange_end_values.tex:thm:all-klein-bisymmetric-evaluation",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/reflection_period_separation.tex:lem:reflection-half-turn-tangent",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two axes normalize over all supports. A polynomial wedge vector remains nonzero for every allowed parameter. The witness passes an all-degree criterion."
+      },
+      "verification": [
+        "python3 computations/verify_negative_reflection_incidence.py"
+      ]
+    },
+    {
+      "id": "CENTRAL-NO-REFLECTION-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "No AS triple of central PBW and reflection with either Walsh or negative.",
+      "proof": "sections/component_nerve.tex:lem:central-no-reflection-walsh",
+      "dependencies": [
+        "NEGATIVE-REFLECTION-CLOSED",
+        "CLOSED-FORMATS-SIX",
+        "sections/central_pbw_components.tex:eq:central-pbw-global-raw-trace",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "A common vertex would have tangent dimension three on a smooth or nodal quartic."
+      }
+    },
+    {
+      "id": "PURE-SQUARE-NO-WALSH-NEGATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Nonquantum closed AS orbits of the pure square component avoid Walsh and negative.",
+      "proof": "sections/component_nerve.tex:thm:pure-square-no-walsh-negative",
+      "dependencies": [
+        "NEGATIVE-REFLECTION-CLOSED",
+        "SEPTIC-NO-WALSH",
+        "sections/central_pbw_components.tex:thm:pure-square-full-as-classification",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-rank-eight-full-classification",
+        "sections/central_pbw_components.tex:lem:central-pbw-support-zero-pure-square-intrinsic-elliptic",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/elliptic_quartic_klein_cover.tex:lem:elliptic-klein-row-restrictions"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Unique Klein subgroup at rank eight. Aligned elliptic relations would imply full symmetry."
+      }
+    },
+    {
+      "id": "COMPONENT-NERVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under fixed sources, the AS intersection nerve of all 17 components has six nonsingleton facets and five isolated vertices. The f-vector is 17,30,36,24,8,1.",
+      "proof": "sections/component_nerve.tex:thm:component-nerve",
+      "dependencies": [
+        "SEPTIC-TOTAL-INCIDENCE",
+        "CENTRAL-NO-REFLECTION-WALSH",
+        "PURE-SQUARE-NO-WALSH-NEGATIVE",
+        "GLOBAL-COMPONENT-PARAMETERS",
+        "sections/quantum_all_incident.tex:thm:quantum-partition-cones",
+        "sections/quantum_all_incident.tex:thm:resonant-all-ambient-components",
+        "sections/quantum_all_incident.tex:prop:quantum-rotation-fixed-germs",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-global-components",
+        "sections/polynomial_window_poisson_components.tex:lem:polynomial-orbit-attractor-six",
+        "sections/four_cycle_quantum_component_germs.tex:thm:quantum-simple-wall-full-germ"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Quotient incidences decide nonemptiness. Exact membership of each individual orbit uses GLOBAL-COMPONENT-PARAMETERS separately."
+      }
     }
   ]
 }

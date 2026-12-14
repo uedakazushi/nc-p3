@@ -1,45 +1,37 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2213,
+  "mathematical_version": 2214,
   "organization_revision": 6,
-  "scope": "七次成分の全AS点に三対一の対合。固定入力下で五孤立成分のほか、七次・Bell片側反転・追加単純の全AS交叉を決定。二つの交点は各一類。",
+  "scope": "固定出典の下で十七成分の多重AS交叉の非空条件を決定。相異なる1～6成分で17,30,36,24,8,1組。負・反転・Walsh三重交叉を実現。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "七次成分の全AS点に三対一の対合。固定入力下で五孤立成分のほか、七次・Bell片側反転・追加単純の全AS交叉を決定。二つの交点は各一類。"
+    "note": "固定出典の下で十七成分の多重AS交叉の非空条件を決定。相異なる1～6成分で17,30,36,24,8,1組。負・反転・Walsh三重交叉を実現。"
   },
-  "source_baseline": "research/BASELINE.md v513",
+  "source_baseline": "research/BASELINE.md v514",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/septic_transport.tex:lem:one-sided-transpose",
-      "sections/septic_transport.tex:thm:septic-transport",
-      "sections/septic_transport.tex:prop:septic-no-quantum-reflection",
-      "sections/septic_transport.tex:thm:septic-no-walsh",
-      "sections/septic_transport.tex:lem:common-closed-formats",
-      "sections/septic_transport.tex:prop:closed-formats-six",
-      "sections/septic_transport.tex:prop:negative-closed-transport",
-      "sections/septic_transport.tex:thm:septic-total-incidence"
+      "sections/component_nerve.tex:thm:negative-reflection-closed",
+      "sections/component_nerve.tex:lem:central-no-reflection-walsh",
+      "sections/component_nerve.tex:thm:pure-square-no-walsh-negative",
+      "sections/component_nerve.tex:thm:component-nerve"
     ],
-    "checked": "転置の核の次数、七次族のtraceの巡回符号、固定スキームの有限長・直線・二次曲線を照合。閉軌道への移行の固定出典、各表示の安定群・モーメント写像と捻りの末尾補正、二つのBell例外値を照合。",
+    "checked": "四元群の二軸の倍率と二つの色行列、外積核の多項式恒等式と実在例を照合。中央PBWの核の特異点、純平方の二捩れ作用と四移動、全量子の面分割と除外を点検。極大集合の部分集合の和を重複除去。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Point lines map to lines even on surfaces. Three remaining relations would give a base-free cubic.",
-      "The periodic dual trace changes the sign of h at the seam. Normalized trace extends the eigenspaces.",
-      "Products of the four commutation signs have even parity.",
-      "Length at least twenty versus at most nine. In positive dimension split limits and the mixed graph product exclude lines and conics.",
-      "Fixed as-decidability v0.63 fc-four(2) on standard AS windows, then projective GIT and Kempf-Ness.",
-      "The quantum support is closed under adjacent swaps. The six equal-coefficient word orbits give a transitive monomial action.",
-      "The seam contributes the character of the total color. Translation of the four characters supplies the other character.",
-      "Common closed AS representatives suffice for exclusions. The mixed flip and extra simple full classifications give both positive intersections."
+      "Two axes normalize over all supports. A polynomial wedge vector remains nonzero for every allowed parameter. The witness passes an all-degree criterion.",
+      "A common vertex would have tangent dimension three on a smooth or nodal quartic.",
+      "Unique Klein subgroup at rank eight. Aligned elliptic relations would imply full symmetry.",
+      "Quotient incidences decide nonemptiness. Exact membership of each individual orbit uses GLOBAL-COMPONENT-PARAMETERS separately."
     ],
-    "retained_not_reexecuted": "既存3834件を保持、新規8件。",
+    "retained_not_reexecuted": "既存3842件を保持、新規4件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -120,7 +112,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "転置の核の次数、七次族のtraceの巡回符号、固定スキームの有限長・直線・二次曲線を照合。閉軌道への移行の固定出典、各表示の安定群・モーメント写像と捻りの末尾補正、二つのBell例外値を照合。"
+      "scope": "四元群の二軸の倍率と二つの色行列、外積核の多項式恒等式と実在例を照合。中央PBWの核の特異点、純平方の二捩れ作用と四移動、全量子の面分割と除外を点検。極大集合の部分集合の和を重複除去。"
+    },
+    {
+      "command": "python3 computations/verify_negative_reflection_incidence.py",
+      "result": "PASS",
+      "scope": "Q-linear system rank 54, polynomial identities over Q(i) on the whole chart, exact homogeneous zero-dimensionality at the witness."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -140,12 +137,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3834 previous records preserved unchanged. 3842 distinct results."
+      "scope": "All 3842 previous records preserved unchanged. 3846 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Septic incidence and closed representatives with preceding reductions (31 pages), plan (5 pages). External references omitted in scoped build.",
+    "scope": "All multiple intersection nonemptiness tests with preceding reductions (34 pages), plan (5 pages). External references omitted in scoped build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-graded-image-seventeen-cover",
@@ -168,6 +165,9 @@
       "cor:two-mark-double-triangle",
       "cor:two-mark-polar-rank",
       "cor:two-window-extension",
+      "eq:central-pbw-global-raw-trace",
+      "lem:central-pbw-support-zero-pure-square-intrinsic-elliptic",
+      "lem:elliptic-klein-row-restrictions",
       "lem:good-filtration-cone-support",
       "lem:polynomial-orbit-attractor-six",
       "lem:quartic-fixed-conormal-minors",
@@ -175,6 +175,7 @@
       "lem:quartic-zero-genus-connection",
       "lem:reduced-ternary-fourth-shift",
       "lem:reflection-even-directions",
+      "lem:reflection-half-turn-tangent",
       "lem:singular-quartic-inversion",
       "lem:ternary-point-graph-growth",
       "lem:two-mark-line-sum",
@@ -198,6 +199,7 @@
       "thm:all-bisymmetric-as-closure",
       "thm:all-elliptic-ore-windows",
       "thm:all-isolated-edge-descent",
+      "thm:all-klein-bisymmetric-evaluation",
       "thm:all-mixed-flip-component-regular",
       "thm:binary-sextic-exclusion",
       "thm:bisymmetric-two-length-test",
@@ -206,6 +208,9 @@
       "thm:central-pbw-resonant-two-charts",
       "thm:central-pbw-support-zero-global-components",
       "thm:central-pbw-support-zero-pure-square-family",
+      "thm:central-pbw-support-zero-pure-square-rank-eight-full-classification",
+      "thm:central-pbw-support-zero-pure-square-rank-six-classification",
+      "thm:central-pbw-support-zero-pure-square-surface-rank",
       "thm:cubic-swapped-secants",
       "thm:curve-graph-pure-exclusion",
       "thm:cuspidal-triple-two",
@@ -226,6 +231,7 @@
       "thm:genus-two-quintic-exclusion",
       "thm:graph-shift-koszul-class",
       "thm:integral-septic-boundary",
+      "thm:invariant-line-filtered-lifts",
       "thm:isolated-one-quintic",
       "thm:isolated-split-component",
       "thm:isolated-two-quartic-reduction",
@@ -287,14 +293,14 @@
       "thm:two-mark-projective-cone",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Scope pages 27–31 and plan pages 3–4.",
+    "visual_review": "Scope pages 31–34 and plan pages 3–4.",
     "full_manuscript": "not_rebuilt"
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3842,
-    "current_description": "既存3834件を保持、新規8件。"
+    "result_count": 3846,
+    "current_description": "既存3842件を保持、新規4件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

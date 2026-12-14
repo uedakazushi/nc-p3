@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v513
+# 依存・一次文献・証明位置 — 2026-12-14 / v514
+
+## 全成分の交叉
+
+component_nerve.tex。成分表と閉代表は前節の固定as4・as-decidability入力に依存。python3 computations/verify_negative_reflection_incidence.py で有理数上の64語、Q(i)の多項式恒等式と特殊点を検算。全点での通過成分と商像の交叉の区別を維持。
 
 ## 七次成分と二つのBell成分の全交叉
 

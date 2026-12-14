@@ -1,0 +1,223 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{十七成分の非空な多重交叉の全表}
+\label{sec:component-nerve}
+前節と同じ固定出典を使う。各成分をAS開集合に制限し、空性は幾何学的に判定する。
+共通閉軌道での判定は補題\ref{lem:common-closed-formats}による。
+共通閉軌道に特殊化する全ての点に同じ成分が通るとは仮定しない。
+
+\subsection{反転と負成分が同時に現れるとき}
+\begin{theorem}[負・反転・Walshの三重交叉]\label{thm:negative-reflection-closed}
+$\mathcal C_-\cap\mathcal B$ の半安定商の全閉代表は
+$\mathcal W$ にも属し、実際に三重交叉は非空である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:negative-closed-transport}の枠を使う。色は二進表示の排他的論理和で加え、
+$t=1$、$\mu(x,y)=(-1)^{x_0y_1}$ とする。添字0は下位ビットである。
+従って $q=(1,1,1,-1)$ となる。非自明な捻りの代表の変更は一文字倍率と
+総文字による共通倍率で吸収できる。
+$P$ は色に1を足す置換とする。両対称の軸が存在するので、転置比較
+$A_0,A_1$ はその同定であり、$H_0=H_1=1$ が射影的に成り立つ。
+同命題の計算で $A_0$ の色の移動は $t$ となる。
+$R_2=(1\otimes A_1)R_1^t$ より $(q\otimes A_1q)R_0=R_0$、
+また $R_4=(\chi_t\otimes A_3)R_1^t=R_0$ より $A_3\sim\chi_t A_1$
+である。後者には同時の $\chi_t$ による不変性を使った。
+従って同じ計算で $A_1$ の移動も $t$ である。
+$qA_0,A_1q$ はともに二乗がスカラーである。二つの交換対ごとの
+倍率の積が等しいため、偶二位置共通と奇二位置共通の対角変更により
+\[
+                        A_0=qP,\qquad A_1=Pq
+\]
+にできる。この変更は捻る前の両対称性を保つ。
+
+捻る前を $v$ とし $M_j(x,z)=v(x,x+j,z,z+j+1)$ とする。
+$v$ の両対称性と、捻った後のこの二軸の対称性は次の線型空間を与える。
+\[
+ M_0=\begin{pmatrix}a&b&c&d\\ b&a&-d&-c\\ c&-d&m&n\\-d&c&-n&-m\end{pmatrix},
+ \qquad
+ M_2=\begin{pmatrix}e&f&c&d\\ f&-e&-d&c\\ c&-d&g&h\\-d&-c&-h&g\end{pmatrix},
+ \qquad M_{j+1}=M_j^t\ (j=0,2).
+\]
+実際、捻った後の係数では偶位置の $(x,z)$ を $(z+1,x+1)$ に替えて
+$q(z)q(x+1)$、奇位置の $(y,u)$ を $(u+1,y+1)$ に替えて
+$q(u+1)q(y)$ を掛ける。付随コードは総文字1の64語への四組の一次条件を
+有理数上で解き、階数54と上の独立な十解を照合する。
+
+$M_2$ は階数1だから $c^2+d^2=0$。両者が零なら左上か右下のブロックが零で、
+$M_3$ も同じ側が零となる。$M_0,M_1$ は同じ上位ビットの文字対しか使わないから、
+ある半分と他方の半分の直線の積が第一辺に入り不可能である。
+全体倍率で $c=1$ とし $d=\iota$、$\iota^2=-1$ とする。
+$eg=1$ であり、偶位置の高位二文字と奇位置の高位二文字に互いに逆の倍率を
+掛ければ $e=g=1$ にできる。階数1から $f=-\iota,h=\iota$。
+$M_0$ の両交差ブロックは可逆なので階数2なら左上も可逆である
+（上二行で張り、左二列への射影は全射）。従って
+\[
+          \Delta=a^2-b^2\ne0,\qquad m=2\iota b/\Delta,\quad n=2\iota a/\Delta
+\]
+がSchur補から従う。これらの代入で両階数を得る。
+
+捻った第一辺の零化空間 $K$ について補題\ref{lem:reflection-half-turn-tangent}の
+二つの数の少なくとも一方が正となることを示す。色 $j$ の関係は
+$\operatorname{diag}(\mu(x,x+j))M_j$ の独立な先頭列を取り、
+行 $x$ を文字対 $(x,x+j)$ に置いて得る。直交空間の基底を
+自由座標の標準基底で取り、色0,1では $\Delta$ 倍する。
+色順に $k_0,\ldots,k_9$ とする。$\bigwedge^2 K$ の次の元を取る。
+表にない係数は零で、$rs$ は $k_r\wedge k_s$ を表す。
+{\setlength{\arraycolsep}{3.5pt}\[
+\begin{array}{c|rrrrr}
+rs&02&13&47&48&49\\ \hline
+ &1&1&2a\Delta&-\iota\Delta(a-\iota b)&-\Delta(a+\iota b)\\
+\end{array}
+\quad
+\begin{array}{c|rrrr}
+rs&57&58&67&69\\ \hline
+ &-\iota\Delta(a-\iota b)&2\iota b\Delta&\Delta(a+\iota b)&-2\iota b\Delta
+\end{array}
+\]}
+第一文字を交代、第二文字を対称にした射影は零である。
+\path{computations/verify_negative_reflection_incidence.py} は
+各第一文字対で第二文字の行列と転置の和を $\mathbb Q(\iota)[a,b]$ 上で展開する。
+主小行列式は $\Delta$ または1なので例外値を落とさず、共役の根にも成り立つ。
+係数1が残るから元は非零である。従って反対階数6は不可能で、
+同補題と定理\ref{thm:reflection-walsh-all-intersection}により
+この閉代表は $\mathcal W$ に属する。
+
+最後に $(a,b)=(2,1)$ で実在を確認する。同コードは捻る前の反対階数8を確認し、
+六関係の線型結合の二次小行列式、および左右の評価の三次小行列式について、
+それぞれ斉次イデアルのアフィン零点が原点だけであることを
+$\mathbb Q(\iota)$ 上のGr\"obner基底で検算する。
+定理\ref{thm:all-klein-bisymmetric-evaluation}により全次数ASで、
+定理\ref{thm:klein-bisymmetric-irreducible}により捻った後は負成分に入る。
+両軸の式で反転成分にも入り、上の外積でWalshにも入る。
+\end{proof}
+
+\begin{lemma}[中央PBWとの排他性]\label{lem:central-no-reflection-walsh}
+$\mathcal P\cap\mathcal B\cap\mathcal W$ は空である。
+従って $\mathcal P\cap\mathcal B\cap\mathcal C_-$ も空である。
+\end{lemma}
+\begin{proof}
+共通閉代表を命題\ref{prop:closed-formats-six}の反巡回表示に取る。
+同命題の中央表示で、一次中心元 $z$ を選んで
+$w\bmod z=0$ とできる。ここでは四因子を全て $V/kz$ に射影する。
+実際、式\eqref{eq:central-pbw-global-raw-trace}の全項に中心文字があり、
+この条件も中心性と同時に射影パラメーター上で特殊化する。
+定理\ref{thm:septic-total-incidence}の中心文字の議論で転置比較はスカラーなので、
+反転の両対称性はこのままの枠で成立する。
+
+反対切断を $\Sym^2 V^*$ 上の双線型形式として見る。
+Walshにも入れば階数8である。六次元部分空間 $\Sym^2(z^\perp)$ 上で形式は零なので、
+この部分からの写像の階数は高々 $10-6=4$ である。
+従って二次元の左核は全てこの部分に入る。
+核の二つの二次式が切る曲線は $[z]$ を含み、そこで両微分は零である。
+接次元3は定理\ref{thm:reflection-walsh-all-intersection}の
+滑らかな曲線または節点しかない曲線では生じない。後半は前定理による。
+\end{proof}
+
+\subsection{純平方成分の非量子閉代表}
+\begin{theorem}\label{thm:pure-square-no-walsh-negative}
+$\mathcal N$ の非量子AS閉軌道は $\mathcal W,\mathcal C_-$ のどちらにも属さない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:pure-square-full-as-classification}により等係数面で比較する。
+反対階数6なら定理\ref{thm:central-pbw-support-zero-pure-square-rank-six-classification}
+で全対称表示がある。従って反転に入り、Walshには入らず、
+定理\ref{thm:negative-reflection-closed}で負成分にも入らない。
+
+反対階数8とする。定理\ref{thm:central-pbw-support-zero-pure-square-rank-eight-full-classification}
+によれば安定群には同時の時計と巡回置換が生成する $(\mathbb Z/4)^2$ が入り、
+指数は1または3で、この部分群は正規である。実際同定理の内在的な楕円曲線
+$E$ 上の四等分点の平行移動であり、位置0への射影は単射である。
+よって四元群はその二捩れ部分に限る。
+この群での関係の色次元は $0,2,2,2$ の並べ替えである。
+実際、定理\ref{thm:central-pbw-support-zero-pure-square-surface-rank}の
+既約な階数6部分で同時二対合の固有次元は一定であり、
+$h=0,p=q=1$ の全置換語が等係数の点で計算できる。
+関係は相異なる二文字の六つの対称積で、
+$(0\ 3)(1\ 2)$、$\operatorname{diag}(1,-1,-1,1)$ とその積の跡は $2,-2,2$ である。
+射影持上げの変更は色の名前にしか影響しない。
+従って命題\ref{prop:negative-closed-transport}の $2,2,1,1$ は不可能である。
+
+Walshへの所属を仮定する。補題\ref{lem:central-pbw-support-zero-pure-square-intrinsic-elliptic}
+により点グラフは $E$ とその外の高々四直線上の部分である。
+巡回表示では点対応の $E$ 上の自己同型 $\sigma$ は四等分点の平行移動全てと可換で、
+従って平行移動である。実際、原点固定自己同型が恒等でなければ
+その固定点数は高々4である。
+$E$ の外では同補題の証明の正規元の評価により二移動は奇文字の符号変更だから
+四移動は恒等である。直線成分があればそれは四移動不変で、
+定理\ref{thm:four-shift-line-pbw}と定理\ref{thm:invariant-line-filtered-lifts}による可逆二平面分解窓への極限がある。
+この極限はAS従って半安定で、二平面の相対倍率が射影安定群に入る。
+元の閉軌道の有限安定群に反する。
+
+従って定理\ref{thm:point-graph-curve-degree}の上界7から純曲線は $E$ 自身である。
+定理\ref{thm:pure-curve-defect}で孤立部と埋込み部の総長は4である。
+$\sigma^4$ が恒等でなければ固定点は $E$ の外だけであるから
+定理\ref{thm:septic-no-walsh}の証明の長さ20以上に反する。
+
+よって $\sigma$ は四等分点による平行移動で、同時に関係を保つ射影変換である。
+各位置をその冪で動かして $E$ 上で全辺を対角グラフにする。
+隣接関係は位置に依存せず、同時二捩れ群も射影的に変わらない。
+四文字をその正則表現の固有基底に選ぶ。
+色0の座標は四つの平方で、他の各色は二つの無順序対の両順序である。
+補題\ref{lem:elliptic-klein-row-restrictions}により非零色の乗法核は
+その二対の交代式である。色0に関係がなければ全対角が残り不可能である。
+従って一つの非零色が欠け、残りの二色は乗法核全体、
+色0は平方の二つの一次結合である。
+
+欠色の差で文字を二対に分けると交代式は二対を結ぶ四交換子である。
+奇位置だけ一方の対の符号を変えると、全辺でこれらが対称式となり、
+平方の二式も対称である。従って最高テンソルは各隣接交換に対称、ゆえに全対称となる。
+反対階数も6となって矛盾する。
+\end{proof}
+
+\subsection{交叉の表}
+\begin{theorem}[全非空条件]\label{thm:component-nerve}
+$\mathcal T$ はBell追加単純成分とする（この表では量子成分を $\mathcal L$ と書く）。
+十七成分の相異なる二つ以上を選んだとき、共通AS点が存在する必要十分条件は、
+選んだ集合が次のいずれかの行に含まれることである。
+右欄は各行を同時に実現する例で、面値は定理\ref{thm:quantum-partition-cones}の規約である。
+\[
+\begin{array}{ll}
+\toprule
+\text{極大集合}&\text{共通点}\\\midrule
+\mathcal L,\mathcal Q,\mathcal N,\mathcal P,\mathcal S,\mathcal E
+ &\text{可換多項式}\\
+\mathcal L,\mathcal Q,\mathcal N,\mathcal P,\mathcal B&\text{全面値 }-1\\
+\mathcal L,\mathcal Q,\mathcal P,\mathcal C_-,\mathcal W&\text{全面値 }\iota\\
+\mathcal C_-,\mathcal B,\mathcal W&\text{前掲の }(a,b)=(2,1)\\
+\mathcal C_{65},\mathcal M& a^2=-1\ \text{の片側反転}\\
+\mathcal M,\mathcal T& a^2=1\ \text{の片側反転}\\
+\bottomrule
+\end{array}
+\]
+孤立splitと $\mathcal C_{\rm op}^\pm,\mathcal I_{3,1}^\pm$ は各単独で極大である。
+選ぶ成分数を1から6へ増すと、交叉が空でない集合数は
+$17,30,36,24,8,1$ である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:septic-total-incidence}で下二行と孤立五成分は済んだ。
+上三行は順に定理\ref{thm:polynomial-six-global-components-and-orbit-parameters}、
+定理\ref{thm:central-pbw-support-zero-global-components}、
+定理\ref{thm:quantum-partition-cones}による。
+第二行の支持数零表示は全四文字が互いに反可換な量子窓に同型である。
+第四行は定理\ref{thm:negative-reflection-closed}による。
+
+残る九成分について共通閉代表を取る。
+まず量子なら、面値が全て相異なるか単一非単位対なら
+定理\ref{thm:quantum-simple-wall-full-germ}で $\mathcal L,\mathcal Q$ の範囲、
+全1と全 $-1$ では上記の通過表と補題\ref{lem:polynomial-orbit-attractor-six}を使う。
+三重一致、積が $-1$ の二対、全て同じ原始四乗根は
+定理\ref{thm:quantum-partition-cones}と定理\ref{thm:resonant-all-ambient-components}
+により第三行の部分集合である。残る単一単位対と積1の二対は
+命題\ref{prop:quantum-rotation-fixed-germs}で一般周期1の成分に限られる。
+定理\ref{thm:global-component-parameters}で九成分中これらは第一行の六成分である。
+
+非量子なら命題\ref{prop:closed-formats-six}で
+$\mathcal N,\mathcal P,\mathcal B,\mathcal W,\mathcal C_-$ だけを考えればよい。
+$\mathcal N$ があれば定理\ref{thm:pure-square-no-walsh-negative}で第二行に入る。
+なければ残る四成分中 $\mathcal P,\mathcal B$ をともに含む場合だけが
+第三・第四行から外れ得るが、補題\ref{lem:central-no-reflection-walsh}
+によりその場合はこの二成分だけである。これで尽くした。
+数は表の各行の部分集合の重複を除けば得られる。
+\end{proof}
+
+これは各交叉自体の非空性である。指定外の成分を取り除いた層、
+最小周期別の部分、同型類の特殊化には定理\ref{thm:global-component-parameters}を使う。
