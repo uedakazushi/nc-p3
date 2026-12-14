@@ -2,7 +2,8 @@
 
 Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
-See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks}.tex.
+See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
+one_sided_cubic_test,maximal_minor_profile}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -84,25 +85,57 @@ def edge_cokernel(rel, degree):
     return mat.ncols()-mat.rank()
 
 
+def maximal_minors(rel):
+    """Fifteen quartics in the first position, represented by sorted words."""
+    matrix = [[[(k//4, value) for k, value in r.items() if k%4 == j]
+               for j in I] for r in rel]
+    minors = []
+    for rows in combinations(range(6), 4):
+        poly = {}
+        for cols in permutations(I):
+            sign = (-1)**sum(a > b for a, b in combinations(cols, 2))
+            for term in product(*(matrix[i][j] for i, j in zip(rows, cols))):
+                word = tuple(sorted(k for k, value in term))
+                c = sign
+                for k, value in term:
+                    c *= value
+                poly[word] = poly.get(word, 0)+c
+        minors.append({w: c for w, c in poly.items() if c})
+    return minors
+
+
+def minor_cokernel(minors, n):
+    """Degree n of the unsaturated quotient by the maximal minors."""
+    words = monomials(n-4)
+    indices = {word: j for j, word in enumerate(monomials(n))}
+    mat = fmpq_mat(len(minors)*len(words), len(indices))
+    for i, poly in enumerate(minors):
+        for j, word in enumerate(words):
+            for w, c in poly.items():
+                mat[i*len(words)+j, indices[tuple(sorted(w+word))]] = c
+    return mat.ncols()-mat.rank()
+
+
 def graph_profile(rel):
-    """Apply after all eight point-fiber tests on a standard finite window."""
-    if edge_cokernel(rel, 4) == 20:
+    """Apply after the four forward point-fiber tests on a standard window."""
+    minors = maximal_minors(rel)
+    if minor_cokernel(minors, 6) == 20:
         return {"dimension": 0, "length": 20}
     x = sp.symbols("x:4")
-    a = sp.Matrix(6, 4, lambda i, j: sum(sp.Rational(str(rel[i].get(4*k+j, 0)))*x[k]
-                                       for k in I))
     common = sp.Poly(0, *x, domain=sp.QQ)
-    for rows in combinations(range(6), 4):
-        common = common.gcd(sp.Poly(a[list(rows), :].det(method="domain-ge"), *x, domain=sp.QQ))
+    for poly in minors:
+        terms = {tuple(w.count(j) for j in I): sp.Rational(str(c)) for w, c in poly.items()}
+        common = common.gcd(sp.Poly.from_dict(terms, *x, domain=sp.QQ))
         if common.total_degree() == 0 and not common.is_zero:
             break
     if common.is_zero:
         return {"dimension": 3}
     if common.total_degree() > 0:
         return {"dimension": 2, "surface_degree": int(common.total_degree())}
-    h5, h6 = (edge_cokernel(rel, l) for l in (5, 6))
-    d = h6-h5
-    g = h5-19-3*d
+    c8 = minor_cokernel(minors, 8)
+    ranges = [(23, 23), (24, 27), (28, 32), (34, 36), (40, 41), (46, 46), (52, 52)]
+    d = next(i for i, (lo, hi) in enumerate(ranges, 1) if lo <= c8 <= hi)
+    g = c8-19-4*d
     return {"dimension": 1, "degree": d, "arithmetic_genus": g,
             "finite_defect": 18-4*d+2*g}
 
@@ -144,8 +177,10 @@ def finite_edge(rel):
     return False
 
 
-def rank_three_everywhere(rel, transpose=False):
-    """No projective rank drop below three, over the algebraic closure."""
+def evaluation_cubics(rel, transpose=False):
+    """Coefficient matrix of the eighty submaximal minors."""
+    if len(rel) != 6:
+        raise ValueError("Expected six rows")
     # Rows of the 6 by 4 evaluation matrix, as lists of linear forms.
     matrix = [[{(i,): r[k] for i in I
                 if (k := (4*j+i if transpose else 4*i+j)) in r}
@@ -159,6 +194,21 @@ def rank_three_everywhere(rel, transpose=False):
             for (x, u), (y, v), (z, w) in product(*linear):
                 ix = indices[tuple(sorted(x+y+z))]
                 cubics[t, ix] += sign*u*v*w
+    return cubics
+
+
+def rank_three_everywhere(rel, transpose=False):
+    """No projective rank drop below three, over the algebraic closure."""
+    cubics = evaluation_cubics(rel, transpose)
+    if len(reduction(rel, 16)[0]) == 10:
+        return cubics.rank() == 20
+    # External callers may give six dependent rows, outside the window hypothesis.
+    return cubic_ideal_test(cubics)
+
+
+def cubic_ideal_test(cubics):
+    """Separate comparison: degree-nine ideal test for arbitrary cubic systems."""
+    indices = {word: i for i, word in enumerate(monomials(3))}
     mat = cubics
     for degree in range(3, 10):
         basis, rank = mat.rref()
@@ -177,7 +227,8 @@ def rank_three_everywhere(rel, transpose=False):
 
 
 def point_fibers(edges):
-    return all(rank_three_everywhere(r, side) for r in edges for side in (False, True))
+    """Both projections, for a window already checked to be finite Frobenius."""
+    return all(evaluation_cubics(r).rank() == 20 for r in edges)
 
 
 def axis(w, position):
@@ -502,7 +553,7 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
         return False if as_only else "positive-dimensional"
     if profile:
         return graph_profile(edges[0])
-    if edge_cokernel(edges[0], 4) != 20:
+    if minor_cokernel(maximal_minors(edges[0]), 6) != 20:
         return True if as_only else "positive-dimensional"
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:

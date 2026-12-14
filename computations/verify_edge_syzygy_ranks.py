@@ -3,6 +3,7 @@ from itertools import combinations, product
 from random import Random
 
 from finite_rank_recognition import (I, edge_cokernel, finite_edge, graph_profile,
+                                     maximal_minors, minor_cokernel,
                                      rank_three_everywhere, recognize, sparse, sp)
 from verify_finite_rank_recognition import binary_sample, change, symmetric_sample
 from verify_positive_rank_recognition import singular_extension, skew
@@ -62,8 +63,17 @@ def check_edge(edge, expected):
     print(actual, flush=True)
     assert actual == expected
     assert finite_edge(edge) == (actual["dimension"] == 0)
+    assert (edge_cokernel(edge, 4) == 20) == (actual["dimension"] == 0)
+    minors = maximal_minors(edge)
+    if actual["dimension"] == 0:
+        assert all(minor_cokernel(minors, n) == 20 for n in range(4, 9))
+    else:
+        assert minor_cokernel(minors, 6) > 20
     if actual["dimension"] == 1:
         d = actual["degree"]
+        g = actual["arithmetic_genus"]
+        assert minor_cokernel(minors, 8) == 19+4*d+g
+        assert [edge_cokernel(edge, l) for l in (5, 6)] == [19+3*d+g, 19+4*d+g]
         nullities = [edge_cokernel(edge, l)-offset for l, offset in [(1, 16), (2, 20)]]
         assert nullities == ([1, 4] if d == 7 else [0, 2] if d == 6
                              else [0, nullities[1]])

@@ -1,7 +1,9 @@
 """Exact tests for the positive-dimensional branch and the all-edge API."""
 from itertools import permutations
 
-from finite_rank_recognition import I, rank_three_everywhere, recognize, sparse, sp
+from finite_rank_recognition import (I, cubic_ideal_test, evaluation_cubics,
+                                     point_fibers, rank_three_everywhere,
+                                     recognize, reduction, sparse, sp)
 from verify_finite_rank_recognition import binary_sample, change, symmetric_sample
 
 
@@ -24,6 +26,29 @@ def singular_extension():
     return w
 
 
+def compare(edge):
+    assert len(reduction(edge, 16)[0]) == 10
+    result = []
+    for side in (False, True):
+        matrix = evaluation_cubics(edge, side)
+        assert (matrix.nrows(), matrix.ncols()) == (80, 20)
+        passed = matrix.rank() == 20
+        assert passed == rank_three_everywhere(edge, side) == cubic_ideal_test(matrix)
+        result.append(passed)
+    return result
+
+
+def both_projections(w):
+    edges = []
+    for _ in I:
+        edges.append([sparse(c) for c in w.columnspace()])
+        w = sp.Matrix(16, 16, [w[64*(i % 4)+i//4] for i in range(256)])
+    conditions = [compare(edge) for edge in edges]
+    assert point_fibers(edges) == all(pair[0] for pair in conditions) == all(
+        pair[1] for pair in conditions)
+    return point_fibers(edges)
+
+
 def main():
     # Quaternion multiplication is invertible at all nonzero real points.
     # The two extra rows leave its rank drop over C unchanged.
@@ -33,6 +58,14 @@ def main():
     rows = [sparse(sp.Matrix([v.diff(c) for c in (x, y, z, t) for v in row]))
             for row in h.tolist()]
     assert not rank_three_everywhere(rows + rows[:2])
+    # Independent rows retaining the same non-real obstruction.
+    assert not compare(rows + [sparse(sp.eye(16)[:, i]) for i in (8, 12)])[0]
+    # Convolution of two polynomials of degrees at most 3 and 2, plus a zero
+    # column. One arbitrary edge need not pass on the other side.
+    edge = [sparse(sp.Matrix([int(i+j == r and j < 3) for i in I for j in I]))
+            for r in range(6)]
+    assert compare(edge) == [True, False]
+    print("PASS: independent quaternion extension, constant kernel, dependent rows")
     poly = skew([[1]*4 for _ in I])
     quantum = skew([[2, 3, 5, 7], [1, 1, 11, 13], [1, 1, 1, 17], [1]*4])
     bad = singular_extension()
@@ -44,6 +77,8 @@ def main():
         if name in ('polynomial', 'quantum', 'degenerate', 'degenerate moved'):
             assert recognize(w) == 'positive-dimensional'
         assert recognize(w, as_only=True) == result, name
+        if result != 'outside-X':
+            assert both_projections(w) == (not name.startswith('degenerate')), name
         print(name, result, flush=True)
 
 

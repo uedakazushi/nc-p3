@@ -30998,16 +30998,21 @@
     {
       "id": "ALL-RANK-RECOGNITION",
       "status": "proved_under_stated_hypotheses",
-      "statement": "All inputs in X admit a finite rank recognition test. The positive branch uses eight degree-nine tests for the cubic minors.",
+      "statement": "For all inputs in X test the four forward spans of cubic minors, then the degree-six maximal-minor rank on one edge. The finite branch needs a separate all-degree test.",
       "proof": "sections/positive_rank_recognition.tex:cor:all-rank-recognition",
       "dependencies": [
         "POSITIVE-RANK-RECOGNITION",
-        "EDGE-SINGLE-RANK",
-        "FINITE-RANK-RECOGNITION"
+        "FOUR-FORWARD-FIBERS",
+        "CUBIC-EVALUATION-SPAN",
+        "EDGE-MINOR-SIX",
+        "FINITE-RANK-RECOGNITION",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/quotient_socle_recognition.tex:cor:finite-walsh-socle",
+        "sections/normal_socle_cut.tex:cor:finite-walsh-twelve"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Test cubic minors first, then the single-edge rank criterion, retaining the independent 121-section test for comparison."
+        "scope": "Apply the cubic span criterion only to independent relation bases. Keep the degree-nine and multiplication tests as independent controls."
       },
       "verification": [
         "python3 computations/verify_positive_rank_recognition.py",
@@ -32501,6 +32506,75 @@
         "date": "2026-12-14",
         "scope": "Linearize the local action, count generators, and rule out the three-row overlap using the third equation modulo the maximal ideal times the product."
       }
+    },
+    {
+      "id": "FOUR-FORWARD-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a standard finite Frobenius window the four forward point-fiber tests imply all four reverse tests, and conversely.",
+      "proof": "sections/one_sided_cubic_test.tex:thm:four-forward-fibers",
+      "dependencies": [
+        "sections/opposite_evaluation.tex:prop:three-finite-edges"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use only the adjacent contraction inequality. Stabilize the descending domains of iterates before applying numerical divisor pullback."
+      },
+      "verification": [
+        "python3 computations/verify_positive_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "CUBIC-EVALUATION-SPAN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For a six by four matrix of linear forms on projective three-space with six independent rows over the constants, rank at least three everywhere is equivalent to the cubic minors spanning all cubics.",
+      "proof": "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Project to five rows in generic rank four. Compute the Koszul spectral sequence on the Grassmannian of two-planes, including the last incoming map. Treat both kernel degrees in constant rank three."
+      },
+      "verification": [
+        "python3 computations/verify_positive_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "EDGE-MINOR-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the graph condition on a standard finite Frobenius window, rank 64 of one degree-six matrix of size 84 by 150 is equivalent to finiteness. In dimension one the excess of the degree n quotient by maximal minors over 20 is h1 of M^2 L^(2-n) for n at least four.",
+      "proof": "sections/maximal_minor_profile.tex:thm:edge-minor-six",
+      "dependencies": [
+        "sections/edge_syzygy_ranks.tex:thm:edge-single-rank",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "CUBIC-EVALUATION-SPAN",
+        "FOUR-FORWARD-FIBERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compute the fourth differential on every four-row subcomplex and bound the excess by restriction to an integral component or by projection to the plane."
+      },
+      "verification": [
+        "python3 computations/verify_edge_syzygy_ranks.py"
+      ]
+    },
+    {
+      "id": "EDGE-MINOR-EIGHT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For one-dimensional graphs the unsaturated maximal-minor quotient has dimension 19+(n-4)d+g in degrees n at least eight. Degree eight alone determines d, g and the length off the pure quotient.",
+      "proof": "sections/maximal_minor_profile.tex:thm:edge-minor-eight",
+      "dependencies": [
+        "sections/edge_syzygy_ranks.tex:lem:edge-ribbon-degree",
+        "sections/edge_syzygy_ranks.tex:thm:edge-two-ranks",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "EDGE-MINOR-SIX"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Saturate the image of a hypothetical section and test both genera, excluding a planar degree six subscheme on the two sides."
+      },
+      "verification": [
+        "python3 computations/verify_edge_syzygy_ranks.py"
+      ]
     }
   ]
 }

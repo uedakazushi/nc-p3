@@ -275,10 +275,13 @@ verify_positive_rank_recognition.py
 ### 一辺の階数と点グラフの数値
 
 `python3 computations/finite_rank_recognition.py --graph-profile INPUT.json`
-で三検査・点ファイバー検査・次元と数値を順に調べる。入力は
+で三検査後、四辺の第一の点の評価で三次小行列式の階数20を確認する。
+[両側への含意](../../sections/one_sided_cubic_test.tex)を用い、
+[一辺の最大小行列式](../../sections/maximal_minor_profile.tex)の六次で有限性、
+最大公約式で曲面以上を判定し、曲線なら八次で次数・種数・有限余長を求める。入力は
 [有限側の再現手順](../../sections/finite_rank_recognition.tex) の256項。
 `python3 computations/verify_edge_syzygy_ranks.py` で六次の相補小行列式と
-一次係数関係を検算し、有限性を独立な七式法と比較する。
+一次係数関係を検算し、有限性を独立な七式法と乗法余核で比較する。曲線の数値も乗法余核二個で照合する。
 一辺だけの例は四窓への延長の証明には使わない。
 全入力判定の再検算には同じディレクトリの
 `verify_finite_rank_recognition.py` と `verify_positive_rank_recognition.py` を使う。
