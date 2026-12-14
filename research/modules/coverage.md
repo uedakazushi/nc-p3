@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2227。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2228。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-例外成分は重み付き射影直線と二十九類、対数型二成分との交叉を決定。固定仮定下で全十七成分の一般被約性と極小素分解不要の局所所属式を証明。量子成分の非可換閉代表上の全点を決定。
+四平面とOreの交叉は面値重複の閉包で既約59次元。可換商点上のOre判定を階数二の線型場に帰着。Oreと負成分、純平方と量子・Oreの交叉は既約61、58、60次元。
+
+QUANTUM-ORE-TOTAL-INTERSECTION は logarithmic_null.tex。ORE-HORIZONTAL-NULL、ORE-EDGES-ALL と SQUARE-LOG-CLOSURES は ore_horizontal.tex。
 
 PLANAR-EXCEPTIONAL-LIST は planar_exceptional.tex。LOCAL-COMPONENT-SYZYGY-TEST は local_component_test.tex。QUANTUM-LOG-NONCOMMUTATIVE は quantum_log_boundary.tex。 EXCEPTIONAL-FOUR-ORBITS と EXCEPTIONAL-FOUR-GRAPHS は exceptional_boundary.tex。
 
