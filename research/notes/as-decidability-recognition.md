@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-12 / v34
+2026-12-14 / v35
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -24,6 +24,20 @@ $g$ を $A$ の三次中心元とし、制限後の作用を $Z_i$ とする。$
 **安定核に対する追加の排除。** 同じ制限後の列に as-decidability v0.75 の [nk-main、nk-points、nk-tail、nk-project](https://github.com/uedakazushi/as-decidability/blob/e5c964075f50b325e61066b821c3fc420c6c2138/papers/sections/np-kernel.tex) を適用する。左斉次分数上で $Z_i(g^n)$ を右から掛ける写像の核を取ると、その次元は各 $i$ で $n$ とともに増加または一定である。連続する $P$ 位置の次元の和が一度停滞すれば全位置で安定する。実際、次の核は三段先の核の $Z_i(g)$ による逆像であり、係数変換は次元を保つ。和は $mP$ 以下なので $n=mP$ で十分である。
 
 従ってこの表示では幅 $3mP$ の積の分数上の階数が、四つの始点を含む全位置で $1$ 以上 $m-2$ 以下でなければならない。さらにその核を $A^m$ に引き戻し、左の $g$ で割って楕円曲線の一般点を取ると、右からの点列の部分商として並進 $y=x+c$ と、有限被覆上で $\deg y<\deg x$ となるものの両方が必要である。特に中心元が全位置で可逆な案は外せる。三文字への制限、係数周期と核の逆像を照合した。これは四窓の標準AS性そのものを否定せず、任意の $m,P$ に一様な判定幅を与えてもいない。
+
+## 相対完全性の下での各列の上界と平方零イデアル
+
+固定出典は as-decidability v0.84 の [vn-fiber、vn-drop、vn-path](https://github.com/uedakazushi/as-decidability/blob/4e4ac4efe54ef12441c400ac1c99133447c770fd/papers/sections/vertical-nilpotence.tex)、[rc-base](https://github.com/uedakazushi/as-decidability/blob/4e4ac4efe54ef12441c400ac1c99133447c770fd/papers/sections/relative-cobar.tex)、[fo-growth](https://github.com/uedakazushi/as-decidability/blob/4e4ac4efe54ef12441c400ac1c99133447c770fd/papers/sections/flat-one.tex)、[vg-strip](https://github.com/uedakazushi/as-decidability/blob/4e4ac4efe54ef12441c400ac1c99133447c770fd/papers/sections/vg-faithful.tex)。以下の二次下界と同じく、複素数体上の二次14641型Frobenius四窓の滑らかな正次元基底上の族で、閉点において相対二次双対 $A$ が左右で次数付き coherent かつ片側相対Koszul複体が全内部次数で増大先を分解するとする。閉点での二次双対を $C$ とする。各始点 $p$、各 $j>0$ で、下記の $b_{p,j}(n)$ は十分大きな $n$ で次数二以下の多項式となり、
+
+$$
+ \dim C_{p,p+n}=\binom{n+3}3+O(n^2)
+$$
+
+となる。標準ASでないとき、最後の非零列 $q$ では各始点で $b_{p,q}(n)=c_p n^2/2+O(n)$、$c_p$ は二以上の整数である。特に $q=1$ なら上式の二項係数からの差自体がこの二次式になる。三次の最高次係数が異なる候補はこの局所的な二仮定を同時には満たせない。
+
+実際、局所基底を $D$、剰余体を $k$ とすると、rc-base で各列は $e_p\operatorname{Tor}_j^D(A,k)$ の幅ごとの次元である。これはパラメータのKoszul複体と相対coherent性から有限表示右 $C$ 加群なので、fo-growth で分母は $(1-t)^4$ で足りる。vn-drop により正の列では三次項が消える。vg-strip の下界と二階差分の整数性が $c_p\ge2$ を与える。
+
+さらに非標準ASなら、vn-fiber により $C$ 自身に両側有限表示の非零平方零斉次両側イデアルが必要になる。従って上記の相対仮定の下では半素性だけでも標準ASを認証できる。非零経路の積が消えないという vn-path の結論は低成長の元を除いた商についてのもの。出典の仮定、頂点、増大次数と幅ごとの次数の差、下界との組合せを点検した。全四窓での相対仮定の成立は未確認で、既存の全四窓認識定理にはこの条件を課さない。
 
 ## 非正則な四窓での各始点の二次下界
 
