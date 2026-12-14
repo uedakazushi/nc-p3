@@ -36717,6 +36717,109 @@
         "date": "2026-12-14",
         "scope": "Count local relations once per vertex, then subtract from the square matrix nullity."
       }
+    },
+    {
+      "id": "TWO-MARK-EXT-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限被約な標準有限Frobenius窓で第一Ext次元2の組が四つ以上、または三つ以上で全空間を張れば、完全対称。三組だけなら全位置で共面。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:two-mark-ext-four",
+      "dependencies": [
+        "TWO-MARK-EXT-MATCHING",
+        "TWO-MARK-SAME-SIDE-IMAGES",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All projections from marked points agree up to projectivity. In the skew case a third pair forces the cycle equation. Otherwise compare the two complementary summands."
+      }
+    },
+    {
+      "id": "THREE-EXT-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三組の平面上で各辺は四つの座標積を独立に取り、横断項は倍率と対角項を除き一致。",
+      "proof": "sections/finite_two_mark_single_block.tex:lem:three-ext-plane",
+      "dependencies": [
+        "TWO-MARK-EXT-FOUR",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two complementary products form a pencil with four reduced base points. No pure relation gives both transverse surjections."
+      }
+    },
+    {
+      "id": "THREE-EXT-REFLECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三組の場合には全て二軸対称にでき、反対階数8で全次数正則。共通平面上の四係数の零の数は0または1。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:three-ext-reflection",
+      "dependencies": [
+        "THREE-EXT-PLANE",
+        "TWO-MARK-EXT-MATCHING",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/distinct_factor_rigidity.tex:thm:bisymmetric-six-or-eight"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Adjacent determinants are entrywise units. Compare both choices of the neighbour in (D), after normalizing the common kernel vector."
+      }
+    },
+    {
+      "id": "THREE-EXT-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三組の二標準形で全点の必要十分条件、添字保持同型と射影安定群を高々24置換で決定。最小周期は1または2で第二型は2。",
+      "proof": "sections/finite_two_mark_single_block.tex:cor:three-ext-orbits",
+      "dependencies": [
+        "THREE-EXT-REFLECTION",
+        "TWO-MARK-EXT-FOUR",
+        "REFLECTION-FORM-PAIRS",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "sections/exceptional_exchange_sheets.tex:lem:bisymmetric-reducible-quick-test",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the full reflection criterion with the pure opposite contraction. Resolve each common permutation, tensor scalar, transverse scale and shear before checking all coefficients."
+      }
+    },
+    {
+      "id": "TWO-MARK-EXT-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次元Ext三組が存在。反転成分のみ、周期2、四位置の射影安定群自明の有理例。",
+      "proof": "sections/finite_two_mark_single_block.tex:thm:two-mark-ext-three",
+      "dependencies": [
+        "TWO-MARK-EXT-FOUR",
+        "sections/exceptional_exchange_sheets.tex:lem:bisymmetric-reducible-quick-test",
+        "REFLECTION-FORM-PAIRS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The fourteen points over the square-free norm algebra, six reduced points at infinity and all 24 affine linear parts are checked over Q."
+      },
+      "verification": [
+        "computations/verify_three_ext_pairs.py"
+      ]
+    },
+    {
+      "id": "THREE-EXT-PERIOD-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三組の第一型には反転成分のみ、周期1の有理例が存在。",
+      "proof": "sections/finite_two_mark_single_block.tex:prop:three-ext-period-one",
+      "dependencies": [
+        "TWO-MARK-EXT-FOUR",
+        "THREE-EXT-ORBITS",
+        "sections/exceptional_exchange_sheets.tex:lem:bisymmetric-reducible-quick-test",
+        "REFLECTION-FORM-PAIRS",
+        "TWO-MARK-EXT-THREE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The four-variable norm has fourteen simple roots. Homogeneous rank-one equations in six coefficients give a zero-dimensional ideal. Shift with simultaneous sign change fixes the tensor."
+      },
+      "verification": [
+        "computations/verify_three_ext_pairs.py"
+      ]
     }
   ]
 }

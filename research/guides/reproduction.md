@@ -397,6 +397,8 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 四辺有限の二十点と二印の検算
 
+python3 computations/verify_three_ext_pairs.py は[三組の二例](../../sections/finite_two_mark_single_block.tex)を有理数体で検査する。無限遠の六点は本文の相補添字で求め、アフィン十四点は三または四つの二次式の商と平方自由な行列式から確認する。周期2の例は中心モーメントを全置換で比較する。
+
 python3 computations/verify_two_mark_cross_ext.py は五平方の例の六式を有理数上で復元し、
 [拡大次元と三割線](../../sections/finite_two_mark_single_block.tex)の二十通りの順序対と各六組の逆像、非零の六印の両平面を検査する。
 
