@@ -13,8 +13,10 @@ def columns(w):
 
 def matrix(r, t):
     # Column (h,j) is the image of the elementary map B_j -> C_h.
-    return sp.Matrix(36, 36, lambda i, j: sum(
-        t[i//6, 9*a+j//4]*r[4*a+j % 4, i % 6] for a in range(4)))
+    size = t.cols
+    assert 2*size == 12*t.rows
+    return sp.Matrix(size, size, lambda i, j: sum(
+        t[i//6, (size//4)*a+j//4]*r[4*a+j % 4, i % 6] for a in range(4)))
 
 
 def integer_matrix(m):
@@ -32,7 +34,7 @@ def primitive(m):
 
 def vanish(t, s):
     # The first four columns of C carry the test plane.
-    indices = [9*a+j for a in range(4) for j in range(4)]
+    indices = [(t.cols//4)*a+j for a in range(4) for j in range(4)]
     z = sp.Matrix.hstack(*s.T.nullspace())
     result = t.copy()
     changed = t[:, indices[:10]]*primitive(z.T)
@@ -107,9 +109,11 @@ def quotient_test(w, obstruction=False):
     print("Vanishing and nonvanishing quadratic classes passed.")
 
 
-def main():
+def check_determinant(c, f):
+    size = 4*c
+    assert 2*c == 3*f
     rng = Random(97216)
-    t = sp.Matrix(6, 36, [rng.randrange(-4, 5) for _ in range(216)])
+    t = sp.Matrix(f, size, [rng.randrange(-4, 5) for _ in range(f*size)])
     r = primitive(columns(walsh_sample()))
     s = primitive(columns(symmetric_sample()))
     a = sp.diag(1, 2, 3, -1)
@@ -119,11 +123,11 @@ def main():
     z[4, 2] = 2
     assert det(matrix(r, t)) and det(matrix(s, t))
     assert det(matrix(sp.kronecker_product(a, b)*r*z, t)) == (
-        det(b)**9 * det(z)**6 * det(matrix(r, t*sp.kronecker_product(a, sp.eye(9)))))
+        det(b)**c * det(z)**f * det(matrix(r, t*sp.kronecker_product(a, sp.eye(c)))))
     assert det(matrix(r, vanish(t, s))) and not det(matrix(s, vanish(t, s)))
     assert det(matrix(s, vanish(t, r))) and not det(matrix(r, vanish(t, r)))
     constrained = t.copy()
-    constrained[0, :9] = sp.zeros(1, 9)
+    constrained[0, :c] = sp.zeros(1, c)
     pure = r.copy()
     pure[:, 0] = sp.eye(16)[:, 0]
     assert det(matrix(r, constrained)) and not det(matrix(pure, constrained))
@@ -135,9 +139,9 @@ def main():
     m = matrix(r, zero)
     left, = m.T.nullspace()
     right, = m.nullspace()
-    assert right == sp.Matrix([int(j//4 == j % 4) for j in range(36)])
+    assert right == sp.Matrix([int(j//4 == j % 4) for j in range(size)])
     tangent = sp.Matrix(16, 6, lambda i, j: sum(
-        left[6*f+j]*zero[f, 9*(i//4)+i % 4] for f in range(6)))
+        left[6*h+j]*zero[h, c*(i//4)+i % 4] for h in range(f)))
     assert not tangent.is_zero_matrix
     assert (r.T*tangent).is_zero_matrix
     for j in range(16):
@@ -147,17 +151,18 @@ def main():
     # Each such evaluation gives a cotangent vector up to a nonzero scalar.
     tests = [list(primitive(tangent))]
     for _ in range(44):
-        q = vanish(sp.Matrix(6, 36, [rng.randrange(-4, 5) for _ in range(216)]), r)
+        q = vanish(sp.Matrix(f, size, [rng.randrange(-4, 5) for _ in range(f*size)]), r)
         vectors, dim = integer_matrix(matrix(r, q).T).nullspace()
         assert dim == 1
-        y = sp.Matrix(6, 6, [int(vectors[j, 0]) for j in range(36)])
-        tests.append(list(q[:, [9*a+b for a in range(4) for b in range(4)]].T*y))
+        y = sp.Matrix(f, 6, [int(vectors[j, 0]) for j in range(size)])
+        tests.append(list(q[:, [c*a+b for a in range(4) for b in range(4)]].T*y))
     assert integer_matrix(sp.Matrix(tests)).rank() == 45
     print("Exact rank 45 on one edge, including vanishing on frame tangents.")
 
 
 if __name__ == "__main__":
-    main()
+    check_determinant(9, 6)
+    check_determinant(6, 4)
     alternating = sp.Matrix(16, 16, [sp.LeviCivita(i//64, i//16 % 4, i//4 % 4, i % 4)
                                      for i in range(256)])
     quotient_test(alternating, True)

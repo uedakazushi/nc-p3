@@ -271,7 +271,7 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 隣接二辺の核を取り、最後の位置を復元して四テンソル全体を比較する。
 この検算は第一行列自体を探索しない。
 `python3 computations/verify_two_edge_determinants.py` は有理数と整数上で
-36次行列式の変換則、分離例、微分階数45を検査する。交代例とWalsh例で
+36次と[24次](../../sections/edge_twenty_four.tex)の行列式の変換則、分離例、微分階数45を検査する。交代例とWalsh例で
 階数20の条件の微分と巡回商を独立に計算し、交代例で二次障害の正負両方を検査する。
 固定した乱数種は例の選択専用であり、62組の探索や全点証明には使わない。
 

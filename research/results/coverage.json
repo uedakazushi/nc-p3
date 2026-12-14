@@ -34490,6 +34490,74 @@
       "verification": [
         "python3 computations/verify_elliptic_quintic_socle.py"
       ]
+    },
+    {
+      "id": "EDGE-24-NONZERO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四矢で補助次元6,4とする24次行列式の非消滅と部分空間不等式は同値。AS辺で既約、同じ射影行列式なら純関係はない。",
+      "proof": "sections/edge_twenty_four.tex:lem:edge-24-nonzero",
+      "dependencies": [
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/two_edge_determinants.tex:lem:edge-determinant-nonzero",
+        "sections/two_edge_determinants.tex:lem:edge-determinant-pure"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "階数1,3の等号と二平面族の次元"
+      }
+    },
+    {
+      "id": "EDGE-24-LOW-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "外側の比較・無限小比較の十六変数で像の階数1,2,3以下の射影次元はそれぞれ0,7,11以下。",
+      "proof": "sections/edge_twenty_four.tex:lem:edge-24-low-rank",
+      "dependencies": [
+        "EDGE-24-NONZERO",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/two_edge_determinants.tex:thm:edge-determinant-separation",
+        "sections/two_edge_determinants.tex:thm:edge-determinant-differential"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一般二平面の像制限と可換辺の接方向"
+      }
+    },
+    {
+      "id": "EDGE-24-SEPARATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "AS辺と任意の六平面で射影行列式の一致は外側基底同型と同値。AS辺で微分階数45。",
+      "proof": "sections/edge_twenty_four.tex:thm:edge-24-separation",
+      "dependencies": [
+        "EDGE-24-NONZERO",
+        "EDGE-24-LOW-RANK",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "付加二次元への写像の階数別の変数と条件数"
+      },
+      "verification": [
+        "python3 computations/verify_two_edge_determinants.py"
+      ]
+    },
+    {
+      "id": "EDGE-24-SPECIALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓の軌道と特殊化を一辺の24次行列式で判定し、62評価と分離次数24^15で足りる。",
+      "proof": "sections/edge_twenty_four.tex:cor:edge-24-specialization",
+      "dependencies": [
+        "EDGE-24-SEPARATION",
+        "EDGE-24-NONZERO",
+        "sections/two_edge_determinants.tex:lem:edge-determinant-traits",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/universal_edge_extension.tex:cor:universal-edge-determinant",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations",
+        "sections/four_window.tex:cor:period-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "付値降下と窓の持上げ、割線、巡回"
+      }
     }
   ]
 }

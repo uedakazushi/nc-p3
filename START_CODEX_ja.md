@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-14 / 数学版2282・構成第6版。
+2026-12-14 / 数学版2283・構成第6版。
 
 ## 目的と最初の作業
 
@@ -27,7 +27,7 @@ Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ
 **全17成分の直接証明は sections/seventeen_global_cover.tex。**
 共鳴全ファイバーの所属・周期・indexed同型は原稿と結果台帳を参照する。
 十七AS成分と各周期1点を認証済み。CP=Walshを階数16の完成曲線で証明し、固定as4の38/38終端の全indexed像を十七成分で被覆した。全通常CY像は十一既知成分で被覆する。
-全点判定は sections/global_as_orbits.tex。階数は sections/positive_rank_recognition.tex。全通常表示は sections/graded_fiber_torsion.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。全交叉は sections/higher_incidence.tex。次手は課題カード。
+全点判定・階数・同型は sections/ の global_as_orbits、positive_rank_recognition、edge_twenty_four。全通常表示は sections/graded_fiber_torsion.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。全交叉は sections/higher_incidence.tex。次手は課題カード。
 Cloud Codexが分類本体の主担当として証明・計算・文献・原稿・保存を自律的に進める。
 AGENTS.mdの「関連研究からの成果受け入れ」に従い、通常の保存・再開時に最新mainの外部入力を確認する。Chatからの証明や追加指示を待たない。
 
@@ -40,7 +40,7 @@ AGENTS.mdの「関連研究からの成果受け入れ」に従い、通常の�
 - ファイバー・局所問題は上の被覆に必要なものを選ぶ。支持数0の実socleは8次元、実付随素は22個と確定済み。
   残る全冪零加群関係は二次優先とし、既知の全ファイバーを未解決へ戻さない。
 
-通常の自己同型twistだけで全根を尽くすとは仮定せず、一般のtwisting systemとの比較を確認する。
+自己同型twistのみで全根を尽くすとは仮定しない。
 任意に指定した四周期の四乗根を要求して根を落とさない。
 知識は `research/notes/graded_image_fibers.tex`、具体的操作・入力・完了条件は課題カードを正本とする。
 従来の有限辺・残余幾何の成果と再点検を要する箇所を保持し、全被覆への寄与に応じて利用する。
