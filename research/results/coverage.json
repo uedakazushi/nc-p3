@@ -34307,6 +34307,137 @@
         "date": "2026-12-14",
         "scope": "有限辺の一般成分の二択、各判定の十分性と必要性"
       }
+    },
+    {
+      "id": "EQUIVARIANT-SURFACE-SIMPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "対合が穴あき部分で自由かつ標準指標が符号である所定の曲面上の対称な整環に、自己第二Extの不変部分が零の同変単純が存在する。",
+      "proof": "sections/walsh_shift_rigidity.tex:lem:equivariant-surface-simple",
+      "dependencies": [
+        "sections/octic_surface_fixed_center.tex:thm:octic-surface-isolated-inertia",
+        "sections/central_cut_index_and_transverse_type.tex:thm:central-cut-transverse-a-one"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "粗商のBrauer群、反射的生成元、交代traceと局所双対"
+      }
+    },
+    {
+      "id": "WALSH-ISOLATED-INERTIA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh成分の全AS点で射影中心上の非自明な次数安定化点は高々有限個。",
+      "proof": "sections/walsh_shift_rigidity.tex:thm:walsh-isolated-inertia",
+      "dependencies": [
+        "EQUIVARIANT-SURFACE-SIMPLE",
+        "WALSH-ALL-REGULAR",
+        "SMALL-INDEX-NORM",
+        "sections/central_character_periods.tex:cor:index-four-no-divisorial-inertia",
+        "sections/central_character_periods.tex:thm:central-character-periods",
+        "sections/central_cut_center_dichotomy.tex:thm:central-cut-center-dichotomy",
+        "sections/central_cut_index_and_transverse_type.tex:thm:central-cut-transverse-a-one",
+        "sections/normal_socle_cut.tex:lem:normal-finite-necessity",
+        "sections/quartic_center_order.tex:thm:quartic-center-order"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "圧縮次数4の二切断、普遍接続、同変変形障害、一般中心の生成性"
+      }
+    },
+    {
+      "id": "FINITE-CYCLE-LINEAR-PART",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "滑らかな三次元の閉点の三式の一次Koszulサイクルの係数が商で有限台なら、その一次項は商の余接空間で零。",
+      "proof": "sections/walsh_shift_rigidity.tex:lem:finite-cycle-linear-part",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "共通因子、一般非完全交叉での二乗、一般完全交叉での深さ"
+      }
+    },
+    {
+      "id": "WALSH-SCHEME-IDENTITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh成分の全AS点で四移動は点スキーム上恒等。",
+      "proof": "sections/walsh_shift_rigidity.tex:thm:walsh-scheme-identity",
+      "dependencies": [
+        "WALSH-ISOLATED-INERTIA",
+        "FINITE-CYCLE-LINEAR-PART",
+        "SMALL-INDEX-NORM",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "有限例外での局所三式への消去、接空間と有限位数"
+      }
+    },
+    {
+      "id": "WALSH-ALL-OCTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh成分の全AS点で八次系に基点はなく四次系の非Azumaya基点は非自明な次数安定化を持つ。",
+      "proof": "sections/walsh_all_centers.tex:prop:walsh-all-octic",
+      "dependencies": [
+        "WALSH-SCHEME-IDENTITY",
+        "POSITIVE-PI-POINT-LINES",
+        "SMALL-INDEX-NORM",
+        "sections/index_four_quartic_basepoints.tex:thm:index-four-quartic-basepoints",
+        "sections/finite_two_dimensional_quadrics.tex:thm:finite-two-dimensional-quadrics",
+        "sections/index_four_octic_normalization.tex:thm:index-four-octic-normalization"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "異倍率薄単純間の拡張、四評価の分離、二次曲面復元と全等方四段積"
+      }
+    },
+    {
+      "id": "WALSH-ALL-QUARTICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh成分の全AS点で長さ4の中心系は基点無し、四次超曲面または二次曲面上の四次分岐二重被覆。一般四次切断は高々A1,A2,A3を持ち、全成分内で三十五方向の判定が使える。",
+      "proof": "sections/walsh_all_centers.tex:thm:walsh-all-quartics",
+      "dependencies": [
+        "WALSH-ALL-OCTIC",
+        "WALSH-ISOLATED-INERTIA",
+        "sections/octic_surface_fixed_center.tex:thm:octic-surface-isolated-inertia",
+        "sections/central_cut_index_and_transverse_type.tex:thm:central-cut-transverse-a-one",
+        "sections/quartic_center_image_atlas.tex:thm:quartic-center-image-atlas",
+        "sections/central_cut_center_dichotomy.tex:thm:central-cut-center-dichotomy",
+        "sections/exclude_del_pezzo_center_images.tex:thm:exclude-del-pezzo-center-images",
+        "sections/main_domain_quartic_parameters.tex:lem:main-center-integral-degrees",
+        "sections/finite_center_divisor_torsion.tex:thm:finite-center-divisor-torsion",
+        "sections/main_domain_quartic_parameters.tex:thm:main-domain-quartic-parameters",
+        "sections/finite_rank_recognition.tex:thm:finite-walsh-thirty-five",
+        "sections/middle_relation_test.tex:cor:middle-normal-six"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一般横断型、標準像、可動鉛筆と逆Cartan行列の下限"
+      }
+    },
+    {
+      "id": "WALSH-MARKED-CENTER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh全AS点で偏極中心、零番の行列式自明な分裂gerbeと幾何学的一般切断での安定群表現が完全不変量。同じ中心上の印は有限個。",
+      "proof": "sections/walsh_all_centers.tex:thm:walsh-marked-center",
+      "dependencies": [
+        "WALSH-ALL-QUARTICS",
+        "sections/central_cut_kummer_classification.tex:thm:central-cut-kummer-classification"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "局所群の重複度の頂点間一致、補正の相殺、一般体での同型と降下"
+      }
+    },
+    {
+      "id": "WALSH-MARK-SHIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh全AS点で偏極の逆の四乗根を用いた分裂の印の移動により最小周期を比較できる。",
+      "proof": "sections/walsh_all_centers.tex:cor:walsh-mark-shift",
+      "dependencies": [
+        "WALSH-MARKED-CENTER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "行列式比、根のgerbeと安定群表現"
+      }
     }
   ]
 }

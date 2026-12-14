@@ -282,6 +282,13 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 定理名を明記した証明は、間に他の補題を挟んでも指定定理からたどれる。
 
 
+## Walsh全体での点の四移動と中心
+
+[横断切片](../../sections/walsh_shift_rigidity.tex) の同変変形と
+[中心の印](../../sections/walsh_all_centers.tex) は論証による。
+幾何学的一般切断は特殊な一枚で代用しない。有限辺での四次判定に使う三十五方向は
+Walsh所属が分かる場合には正次元でも使える。判定に通ったことだけから所属は推定しない。
+
 ## 一隅の四行列恒等式とノルム
 
 [正次元を含む証明](../../sections/positive_pi_four.tex) で再利用する整数不等式は
