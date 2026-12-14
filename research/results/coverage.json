@@ -35532,6 +35532,102 @@
       "verification": [
         "python3 computations/verify_terminal_spectra.py"
       ]
+    },
+    {
+      "id": "SHIFT-COSET-TORUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一移動空間の各連結成分で任意の半単純元yと連結中心化群の極大トーラスSを選ぶ。全半単純元が単位成分共役でySに入り、Sは各点の中心化群でも極大。",
+      "proof": "sections/shift_tori.tex:lem:shift-coset-torus",
+      "dependencies": [
+        "FINITE-SHIFT-ANCHORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Closed semisimple orbits by tangent equality, dominance and finite map to the reductive quotient. Lift by vector group cocycles."
+      }
+    },
+    {
+      "id": "SHIFT-COSET-FIBRE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一移動の連結成分を共役で選び、各ySの有限群商の各点zごとに全中心化群の単冪共役類を付けると通常同型類に全単射。",
+      "proof": "sections/shift_tori.tex:thm:shift-coset-fibre",
+      "dependencies": [
+        "SHIFT-COSET-TORUS",
+        "FINITE-PROJECTIVE-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Correct conjugators by connected centralizers and use Jordan decomposition. Keep the full centralizer at each special point."
+      }
+    },
+    {
+      "id": "SHIFT-NAKAYAMA-COSET",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "各成分の中山スペクトルは行列式一トーラスの剰余類を置換で読んだ全体。その商位数が最小中山位数。位数がnを割る元は空か(4n)^r/e点の明示有限群商。",
+      "proof": "sections/shift_tori.tex:thm:shift-nakayama-coset",
+      "dependencies": [
+        "SHIFT-COSET-FIBRE",
+        "FROBENIUS-TENSOR",
+        "FINITE-PROJECTIVE-GRADED-FIBER",
+        "TOP-CHARACTER-SPECTRAL-TWIST",
+        "TORUS-TOP-CHARACTER-DETERMINANT",
+        "FINITE-SHIFT-ANCHORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Identify the projective fourth power by rotating the top tensor. Count the kernel of the fourth power from the projective torus."
+      }
+    },
+    {
+      "id": "SHIFT-TORUS-MINIMUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "最小中山位数は一移動の成分別の最小値の最小。位数がnを割る通常同型類数は一成分あたり16n³以下。",
+      "proof": "sections/shift_tori.tex:cor:shift-torus-minimum",
+      "dependencies": [
+        "SHIFT-NAKAYAMA-COSET",
+        "SHARP-SHIFT-SEVEN",
+        "TWENTY-ONE-SPECTRA"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The bound uses the full scalar kernel in rank three. The seven-line example distinguishes two minima."
+      }
+    },
+    {
+      "id": "SHIFT-TORUS-SHARP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "階数3は半単純一移動での量子多項式表示に対応。六素数を係数とする一添字類が16n³を全nで同時達成。",
+      "proof": "sections/shift_tori.tex:prop:shift-torus-sharp",
+      "dependencies": [
+        "SHIFT-COSET-TORUS",
+        "SHIFT-NAKAYAMA-COSET",
+        "ALL-AS-SEMISTABILITY",
+        "DIRECT-ORE-REGULARITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Coordinate lines force a common permutation, and triangle products force it to be trivial."
+      }
+    },
+    {
+      "id": "SEVEN-POSITIVE-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "正階数で四乗根の表示を含む一移動成分なら七参照で最小位数を達成。成分内最小4なら階数1。行列式±iでは各々四候補全てが共存。",
+      "proof": "sections/shift_tori.tex:thm:seven-positive-rank",
+      "dependencies": [
+        "SHIFT-NAKAYAMA-COSET",
+        "QUARTER-ORDERED-LINES",
+        "TWENTY-ONE-SPECTRA",
+        "ALL-AS-SEMISTABILITY",
+        "TORUS-TOP-CHARACTER-DETERMINANT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All 35 count rows, saturated subspaces in ranks one to three, complete cosets modulo four and necessary support tests. No existence inference for surviving patterns."
+      },
+      "verification": [
+        "computations/verify_shift_tori.py"
+      ]
     }
   ]
 }

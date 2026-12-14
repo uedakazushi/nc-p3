@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'thm:seven-positive-rank', 'prop:shift-torus-sharp', 'cor:shift-torus-minimum',
     'thm:twenty-one-spectra', 'prop:terminal-power-orbits',
     'thm:maximal-tangent-complete', 'thm:maximal-tangent-global-components',
     'thm:finite-symmetric-component-separation',  # special symmetric points

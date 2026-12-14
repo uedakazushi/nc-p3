@@ -10,6 +10,8 @@
 
 ## 通常表示の参照スペクトル
 
+`computations/verify_shift_tori.py` は[一移動の成分](../../sections/shift_tori.tex)の正階数七参照を検査する。整数行列にpython-flintを使う。各行は階数、最小位数、共存候補の指数列であり、全行が実在するとは限らない。
+
 `python3 computations/verify_terminal_spectra.py` は[七型と最小位数](../../sections/terminal_spectra.tex)の多重集合を法16で列挙する。参照表の照合範囲とハッシュは [BASELINE](../BASELINE.md) に記載。自己同型による通常同型集合の対応と全次数AS性は本文で証明する。
 
 ## 三割線と許容組
