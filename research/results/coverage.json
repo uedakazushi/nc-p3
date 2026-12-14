@@ -33528,6 +33528,87 @@
       "verification": [
         "python3 computations/verify_fixed_five.py"
       ]
+    },
+    {
+      "id": "FIXED-FIVE-FRAME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ五で印を保つ添字同型は、中心表示の回転の任意冪と二元変数変換、尺度、一次式の平行移動で尽きる。",
+      "proof": "sections/quintic_five_orbits.tex:lem:fixed-five-frame",
+      "dependencies": [
+        "FIXED-FIVE-ALL",
+        "CENTRAL-ROTATION-LINEAR",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "共通台と回転を保つ変換"
+      }
+    },
+    {
+      "id": "FIXED-FIVE-MARKED-TABLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一印を選んだ曲線固定長五の同型類と射影安定群の七行の表。",
+      "proof": "sections/quintic_five_orbits.tex:thm:fixed-five-marked-table",
+      "dependencies": [
+        "FIXED-FIVE-FRAME",
+        "FIXED-FIVE-ALL",
+        "QUINTIC-OVERLAP-CUBIC",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "二元二次式の商、例外二値と核、全符号作用"
+      },
+      "verification": [
+        "python3 computations/verify_fixed_five_exchange.py"
+      ]
+    },
+    {
+      "id": "FIXED-FIVE-UNMARKED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二印の交換は a を a/(4a−1) に送る自由な対合。全安定群は印を保ち可換で、その各点が異なる通常graded類を与える。",
+      "proof": "sections/quintic_five_orbits.tex:thm:fixed-five-unmarked",
+      "dependencies": [
+        "FIXED-FIVE-MARKED-TABLE",
+        "FIXED-FIVE-FRAME",
+        "sections/plane_mark_count.tex:thm:plane-mark-pair",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "新しい中心での積、変数の交換後の再尺度化、共役の自明性"
+      },
+      "verification": [
+        "python3 computations/verify_fixed_five_exchange.py"
+      ]
+    },
+    {
+      "id": "FIXED-FIVE-ONLY-Q",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一次元グラフの固定長五の全AS窓は可換流入であり、通過成分は量子Ore成分Qのみ。",
+      "proof": "sections/quintic_five_orbits.tex:thm:fixed-five-only-q",
+      "dependencies": [
+        "FIXED-FIVE-ALL",
+        "FIXED-FIVE-UNMARKED",
+        "FIXED-FIVE-MARKED-TABLE",
+        "CENTRAL-ROTATION-LINEAR",
+        "sections/polynomial_window_poisson_components.tex:lem:polynomial-orbit-attractor-six",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_common_orbits.tex:thm:entire-pullback-component",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/all_component_periods.tex:thm:central-twenty-all",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-graph",
+        "sections/central_pbw_components.tex:lem:central-pbw-pure-square-commutative-domain-center",
+        "sections/exceptional_boundary.tex:thm:exceptional-four-orbits",
+        "sections/polynomial_null_poisson.tex:thm:polynomial-null-poisson"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "収縮先での六候補、純次数、二次中心、ユニポテント元の指数"
+      }
     }
   ]
 }

@@ -152,6 +152,12 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 固定長五の軌道
+
+[印付きの表と交換](../../sections/quintic_five_orbits.tex) に対し
+python3 computations/verify_fixed_five_exchange.py で係数の恒等式、
+二次式の平行移動の像とせん断の合成を検算する。母数の除外条件は長さ五の全母数定理を参照。
+
 ### 曲線での有限固定長
 
 [長さ五の全母数](../../sections/quintic_fixed_lengths.tex) の通常座標で
