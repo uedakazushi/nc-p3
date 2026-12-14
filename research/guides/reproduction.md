@@ -282,6 +282,14 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 定理名を明記した証明は、間に他の補題を挟んでも指定定理からたどれる。
 
 
+## 一隅の四行列恒等式とノルム
+
+[正次元を含む証明](../../sections/positive_pi_four.tex) で再利用する整数不等式は
+`python3 computations/verify_generic_corner_small_simples.py` と
+`python3 computations/verify_opposite_four_matrix_corners.py` で確認する。
+四対二の空間の上界を直線の次数で回復してから適用する。
+長さ16の中心元と商の長さ30による別判定は数学的手順であり、実装済みの四次判定と区別する。
+
 ## 楕円五次の正則性と通常表示
 
 [四次中心商](../../sections/elliptic_quintic_socle.tex) は

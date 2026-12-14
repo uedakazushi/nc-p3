@@ -34180,6 +34180,133 @@
       "verification": [
         "python3 computations/verify_elliptic_quintic_socle.py"
       ]
+    },
+    {
+      "id": "POSITIVE-PI-POINT-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一隅四行列恒等式のAS窓では像一次元の状態を持つ非頂点単純は周期点列型で頂点と直交。直線は各位置で直線、四対二の二文字の関係零化空間は次元4以下。",
+      "proof": "sections/positive_pi_four.tex:lem:positive-pi-point-lines",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/pi_periodic_point_paths.tex:thm:pi-periodic-point-paths",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "点列作用と両向きの拡張、曲線次数とSegre次数"
+      }
+    },
+    {
+      "id": "POSITIVE-PI-SMALL-SIMPLES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ仮定で非頂点単純は均衡して各頂点次元は1から4。二・三次元の頂点との第一Extは高々片向き。",
+      "proof": "sections/positive_pi_four.tex:prop:positive-pi-small-simples",
+      "dependencies": [
+        "POSITIVE-PI-POINT-LINES",
+        "sections/one_corner_clifford_classification.tex:prop:all-window-corner-center",
+        "sections/generic_corner_small_simples.tex:thm:generic-corner-small-simples",
+        "sections/opposite_four_matrix_corners.tex:thm:opposite-four-matrix-corners",
+        "sections/pi_yoneda_bridges.tex:thm:one-sided-balanced-small-simples",
+        "sections/polynomial_growth_extension_bridges.tex:thm:growth-generic-extensions",
+        "sections/generic_corner_small_simples.tex:lem:generic-corner-separation",
+        "sections/polynomial_growth_extension_bridges.tex:lem:growth-fixed-middle"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "行列解の最小階数、四対二、普遍拡張と最短区間"
+      },
+      "verification": [
+        "python3 computations/verify_generic_corner_small_simples.py"
+      ]
+    },
+    {
+      "id": "POSITIVE-THIN-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一隅四行列恒等式で点グラフ次元2以下のAS窓では、全薄単純の共通消去イデアルで消える非零斉次右イデアルは無い。",
+      "proof": "sections/positive_pi_four.tex:lem:positive-thin-support",
+      "dependencies": [
+        "POSITIVE-PI-POINT-LINES",
+        "sections/pi_vertex_extension_criterion.tex:thm:pi-vertex-extension-criterion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "固定点錐上の有限加群と完備化によるTorとExt消滅"
+      }
+    },
+    {
+      "id": "POSITIVE-PI-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一隅が四行四列行列の全恒等式を満たす任意の標準AS窓は合成整域で正規な有限生成中心上有限、頂点指数は共通で4以下。",
+      "proof": "sections/positive_pi_four.tex:thm:positive-pi-four",
+      "dependencies": [
+        "POSITIVE-PI-SMALL-SIMPLES",
+        "POSITIVE-THIN-SUPPORT",
+        "sections/periodic_tail_vertex_bridges.tex:lem:periodic-tail-vertex-bridges",
+        "sections/pi_yoneda_bridges.tex:lem:pi-yoneda-bridges",
+        "sections/four_matrix_all_regular.tex:lem:binary-simple-trace-escape",
+        "sections/four_matrix_all_regular.tex:thm:four-matrix-all-regular",
+        "sections/pi_vertex_extension_criterion.tex:thm:pi-vertex-extension-criterion",
+        "sections/noetherian_pi_window_cutoff.tex:thm:noetherian-pi-window-cutoff"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "周期尾部の末尾の多重度と指定隅、薄い族と有限個の倍率軌道、PI根基"
+      }
+    },
+    {
+      "id": "SMALL-INDEX-NORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ仮定で指数aのとき経路長4aの中心系は錐原点以外で基点を持たず、点スキームの四移動のa乗は恒等。",
+      "proof": "sections/positive_pi_four.tex:thm:small-index-norm",
+      "dependencies": [
+        "POSITIVE-PI-FOUR",
+        "POSITIVE-PI-POINT-LINES",
+        "sections/pi_vertex_extension_criterion.tex:thm:pi-vertex-extension-criterion",
+        "sections/one_corner_clifford_classification.tex:prop:all-window-corner-center"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "全単純を含む指標、四段の可逆元とノルム、局所環上の評価"
+      }
+    },
+    {
+      "id": "WALSH-ALL-REGULAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh成分のAS部分は開、全点で指数4、中心級数は四次超曲面と同じ。長さ16の四中心元と商の長さ30までの検査で全点のAS性を判定できる。",
+      "proof": "sections/positive_pi_four.tex:cor:walsh-all-regular",
+      "dependencies": [
+        "SMALL-INDEX-NORM",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/pi_periodic_point_paths.tex:thm:pi-periodic-point-paths",
+        "sections/quantum_component_intersection.tex:thm:quantum-component-intersection",
+        "sections/finite_domain_specialization_parameters.tex:thm:finite-domain-specialization-parameters",
+        "sections/quartic_center_order.tex:thm:quartic-center-order",
+        "sections/normal_socle_cut.tex:lem:normal-finite-necessity",
+        "sections/normal_socle_cut.tex:thm:equal-normal-moment",
+        "sections/middle_relation_test.tex:cor:middle-normal-six"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一般格子からの特殊化と被約trace、有限個の行列の定階数と束の開射"
+      }
+    },
+    {
+      "id": "GLOBAL-NORM-RECOGNITION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全入力のAS性を正次元側の階数、有限側の両対称または長さ16の中心商で判定できる。四次中心系による射影像の分類を要しない。",
+      "proof": "sections/positive_pi_four.tex:cor:global-norm-recognition",
+      "dependencies": [
+        "WALSH-ALL-REGULAR",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "有限辺の一般成分の二択、各判定の十分性と必要性"
+      }
     }
   ]
 }
