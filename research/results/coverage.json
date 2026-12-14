@@ -33019,6 +33019,216 @@
         "date": "2026-12-14",
         "scope": "印の内在性、正則性と左右の遷移核"
       }
+    },
+    {
+      "id": "EDGE-LINE-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺の二文字支持の階数二関係から全直線の四移動の置換が決まる。",
+      "proof": "sections/universal_edge_extension.tex:lem:edge-line-transport",
+      "dependencies": [
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "核束の分解型と対辺の縮約"
+      }
+    },
+    {
+      "id": "EDGE-LINE-EXTENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "不変直線があれば、一辺から隣接辺を線型方程式で順次復元できる。",
+      "proof": "sections/universal_edge_extension.tex:thm:edge-line-extension",
+      "dependencies": [
+        "EDGE-LINE-TRANSPORT",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "TNN, TTN の最高部と残るせん断"
+      }
+    },
+    {
+      "id": "PURE-EDGE-FIXED-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3と平面三次のない純曲線グラフでは四次以下は四移動が恒等、五・六次では滑らかな二次曲線は相互に交わる。",
+      "proof": "sections/universal_edge_extension.tex:lem:pure-edge-fixed-marks",
+      "dependencies": [
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "切断の台の種数と残余交叉長"
+      }
+    },
+    {
+      "id": "UNIVERSAL-EDGE-EXTENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓で任意の一辺の同型は射影的に一意に全位置に延びる。",
+      "proof": "sections/universal_edge_extension.tex:thm:universal-edge-extension",
+      "dependencies": [
+        "EDGE-LINE-EXTENSION",
+        "PURE-EDGE-FIXED-MARKS",
+        "SPATIAL-SINGLE-EDGE",
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/isolated_linear_completion.tex:thm:fixed-mark-linear-completion",
+        "sections/four_cycle_quantum_component_germs.tex:thm:isolated-shift-separation",
+        "sections/isolated_linear_completion.tex:cor:six-generator-mark",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/smooth_quadric_quotients.tex:thm:smooth-quadric-quotients",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/quintic_septic_connection.tex:thm:quintic-period-connection",
+        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
+        "sections/quintic_septic_connection.tex:thm:sextic-three-piece-reduction",
+        "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant",
+        "sections/four_window.tex:lem:all-isom-projective-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "全点グラフでの場合分けと共通固定印"
+      }
+    },
+    {
+      "id": "UNIVERSAL-EDGE-FIXED-POINT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓の四移動は固定点を持つ。曲線上の有限固定長は4,5,6,8に限られ、四移動も有限位数なら4,8に限られる。",
+      "proof": "sections/universal_edge_extension.tex:thm:universal-edge-fixed-point",
+      "dependencies": [
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length",
+        "sections/four_shift_fixed_length.tex:thm:finite-order-fixed-complete-intersection",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/quintic_septic_connection.tex:lem:orbit-residual-genus",
+        "PURE-EDGE-FIXED-MARKS",
+        "sections/quintic_septic_connection.tex:thm:quintic-period-connection",
+        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/four_cycle_quantum_component_germs.tex:thm:isolated-shift-separation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "空の場合に純五次となることと平面三次の排除"
+      }
+    },
+    {
+      "id": "EDGE-FIXED-MINORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺の全点対で補完行列は階数47以上であり、最大小行列式が固定スキームを定義する。",
+      "proof": "sections/universal_edge_extension.tex:thm:edge-fixed-minors",
+      "dependencies": [
+        "sections/isolated_linear_completion.tex:thm:fixed-mark-linear-completion",
+        "sections/four_cycle_quantum_component_germs.tex:thm:isolated-shift-separation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "異なる両端超平面、二つの外積と零化イデアル"
+      },
+      "verification": [
+        "python3 computations/verify_universal_edge.py"
+      ]
+    },
+    {
+      "id": "FIXED-EDGE-SHORT-PROOF",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓の一辺からの延長は固定印の存在と内在性だけでも従う。",
+      "proof": "sections/universal_edge_extension.tex:cor:fixed-edge-short-proof",
+      "dependencies": [
+        "UNIVERSAL-EDGE-FIXED-POINT",
+        "EDGE-FIXED-MINORS",
+        "sections/isolated_linear_completion.tex:thm:fixed-mark-linear-completion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "六次配置の排除に依存しない経路"
+      }
+    },
+    {
+      "id": "UNIVERSAL-EDGE-TORSOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓から一辺への射は局所閉部分スキーム上の新二位置の射影枠主束。辺の認識には最大小行列式の一点で補完を検査すればよい。",
+      "proof": "sections/universal_edge_extension.tex:thm:universal-edge-torsor",
+      "dependencies": [
+        "FIXED-EDGE-SHORT-PROOF",
+        "EDGE-FIXED-MINORS",
+        "sections/isolated_linear_completion.tex:thm:fixed-mark-linear-completion",
+        "sections/four_cycle_quantum_component_germs.tex:thm:isolated-shift-separation",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/positive_rank_recognition.tex:cor:all-rank-recognition",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "不変閉集合の像、二重数上の固定印と局所閉埋込み"
+      }
+    },
+    {
+      "id": "UNIVERSAL-EDGE-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺への射で全成分、交叉と特殊化を復元。成分次元は30下がる。",
+      "proof": "sections/universal_edge_extension.tex:cor:universal-edge-components",
+      "dependencies": [
+        "UNIVERSAL-EDGE-TORSOR",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "開全射、既約ファイバーと忠実平坦性"
+      }
+    },
+    {
+      "id": "UNIVERSAL-EDGE-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全添字同型は一辺の一組の十六次小行列式。通常ファイバーは一位置でのねじれた共役で決まる。",
+      "proof": "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+      "dependencies": [
+        "UNIVERSAL-EDGE-EXTENSION",
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/four_window.tex:cor:period-orbits",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "核直線と共役の向き"
+      }
+    },
+    {
+      "id": "UNIVERSAL-EDGE-DETERMINANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺の単独の行列式、全成分共通の62評価と分離次数36の15乗により同型・特殊化を判定。",
+      "proof": "sections/universal_edge_extension.tex:cor:universal-edge-determinant",
+      "dependencies": [
+        "UNIVERSAL-EDGE-COMPONENTS",
+        "sections/two_edge_determinants.tex:thm:edge-determinant-separation",
+        "sections/two_edge_determinants.tex:lem:edge-determinant-traits",
+        "sections/two_edge_determinants.tex:thm:two-edge-determinants",
+        "sections/two_edge_determinants.tex:cor:two-edge-sixty-two",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "最大次元30と割線射影"
+      }
+    },
+    {
+      "id": "EDGE-NEIGHBOR-INVOLUTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二辺の商は滑らかな45次元多様体の局所閉部分上の対合のグラフ。一辺の像は局所35式以下。",
+      "proof": "sections/universal_edge_extension.tex:thm:edge-neighbor-involution",
+      "dependencies": [
+        "UNIVERSAL-EDGE-TORSOR",
+        "sections/two_edge_quotient.tex:thm:two-edge-rank-twenty",
+        "sections/two_edge_quotient.tex:thm:edge-determinant-torsor",
+        "sections/two_edge_quotient.tex:thm:two-edge-cycle-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "片方の45変数の消去と反対代数"
+      }
     }
   ]
 }

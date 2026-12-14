@@ -23,6 +23,8 @@ SUPPLEMENTS = (
     'thm:pullback-common-singularities', 'thm:pullback-ternary-restriction',
     'thm:septic-cone-orbits', 'thm:sixfold-scheme', 'thm:pullback-nilpotents',
     'thm:plane-mark-length', 'thm:plane-mark-pair',
+    'thm:edge-neighbor-involution', 'thm:universal-edge-extension', 'thm:universal-edge-torsor', 'cor:universal-edge-components',
+    'cor:universal-edge-fibers', 'cor:universal-edge-determinant', 'thm:edge-fixed-minors',
     'thm:spatial-single-edge', 'thm:spatial-pair-data', 'thm:spatial-binary-cubics', 'thm:spatial-triangle',
 )
 

@@ -152,6 +152,14 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 全域での一辺の認識
+
+[固定スキームと主束](../../sections/universal_edge_extension.tex) の順に左右の評価、
+二つの縮約像、補完行列の階数下界を検査する。階数47の点対がなければ棄却し、
+あれば任意の一つの核直線で補完し、標準有限Frobenius条件と全次数判定を実施する。
+`python3 computations/verify_universal_edge.py` は量子直線上で
+有理数体上のLaurent多項式の単元だけを消去し固定イデアルを照合する。
+
 ### 全通常表示と計算の再現
 
 通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。
