@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v512
+# 依存・一次文献・証明位置 — 2026-12-14 / v513
+
+## 七次成分と二つのBell成分の全交叉
+
+septic_transport.tex。閉代表がASであることに [as-decidability v0.63 fc-four(2)](https://github.com/uedakazushi/as-decidability/blob/01e9ee6f74ddf0a4a3f92f65efc3deddbead6d08/papers/sections/four-closure.tex) を使用。固定blob 2175a8366e36fe6ca131b8cd0f60fcd2d53c21ec の重みと極限の証明、cl-transfer の適用範囲を照合。内部の全AS辺定理で出典の仮定を充足。出典内の全依存の独立再検証は未了。成分表は固定as4に依存。
 
 ## 全次数認識と全軌道
 

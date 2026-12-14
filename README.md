@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2212・構成第6版。正本は GitHub `main`。**完全分類は未完成です。固定as4の下で[全17成分を決定](sections/seventeen_global_cover.tex)し、[全点AS判定と同型パラメーター](sections/global_as_orbits.tex)を得ました。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2213・構成第6版。正本は GitHub `main`。**完全分類は未完成です。固定as4の下で[全17成分を決定](sections/seventeen_global_cover.tex)し、[全点AS判定と同型パラメーター](sections/global_as_orbits.tex)を得ました。**Cloud Codexが分類本体の主担当として構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -39,11 +39,11 @@ python3 scripts/research_context.py task as4-component-complement
 
 **全標準AS窓の半安定性を証明し、純平方成分の全indexed分類へ接続しました。** [半安定性節](sections/all_as_semistability.tex) は、既存の分岐排除・曲面被覆とClifford計算・重み評価をつなぎます。純平方成分の全AS域は階数4閉窓の商ファイバーを除く半安定開部分で、全点が最小周期1です。非可換量子閉窓ごとの非閉4類と可換窓上の17類を含みます。全graded根も有限に比較できます。
 
-共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[終端像の還元](sections/terminal_image_reductions.tex)ではCP=Walshを幾何学的整な完成曲線と正則なテンソル極限で証明し、固定as4の38終端の全indexed像を十七既知成分で被覆しました。全通常CY像は十一既知成分に入ります。一般周期1,2,4は12,4,1個です。交叉の一覧と包括的検証は未完です。全source像の被覆と全target成分の決定を区別し、次手は課題カードを正本とします。
+共鳴 \(a^4=-1\) の全量子商ファイバーの所属・交叉・周期・同型は [共鳴全同型](sections/resonant_fiber_classification.tex) を参照します。[大域成分節](sections/global_component_coverage.tex)で相異なる十七成分を認証しました。[終端像の還元](sections/terminal_image_reductions.tex)ではCP=Walshを幾何学的整な完成曲線と正則なテンソル極限で証明し、固定as4の38終端の全indexed像を十七既知成分で被覆しました。全通常CY像は十一既知成分に入ります。一般周期1,2,4は12,4,1個です。[七次とBell二成分の交叉](sections/septic_transport.tex)は決定済みです。残る九成分の交叉一覧と包括的検証を進めています。全source像の被覆と全target成分の決定を区別し、次手は課題カードを正本とします。
 
 [課題別入口](research/modules/coverage.md)に有限域の被覆と残件をまとめています。FSC系・FDC全許容域の滑らかさと、有限点への四次評価核・巡回型を認証済みです。
 
-局所的な分類資産も保持します。支持数0では全初期イデアル、15形式枝・五大域成分とその交叉、実冪零根基の指数3・12生成元・全生成元積を決定済みです。**実socleは8次元、実付随素は22個**であり、その消滅や長さは未解決課題ではありません。残る全加群関係と単一の周囲AS開は、大域被覆への寄与に応じて扱います。
+局所的な分類資産も保持します。支持数0では全初期イデアル、15形式枝・五大域成分とその交叉、実冪零根基の指数3・12生成元・全生成元積を決定済みです。**実socleは8次元、実付随素は22個**であり、その消滅や長さは未解決課題ではありません。残る全加群関係は必要時に扱います。
 
 ## 必要な内容への入口
 

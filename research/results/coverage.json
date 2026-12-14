@@ -27801,6 +27801,139 @@
         "date": "2026-12-14",
         "scope": "Use geometric minimal primes meeting the AS open, dimensions and unique witnesses. No full prime decomposition run."
       }
+    },
+    {
+      "id": "ONE-SIDED-TRANSPOSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Nonzero one-sided AS relation comparisons are invertible and unique projectively.",
+      "proof": "sections/septic_transport.tex:lem:one-sided-transpose",
+      "dependencies": [
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Point lines map to lines even on surfaces. Three remaining relations would give a base-free cubic."
+      }
+    },
+    {
+      "id": "SEPTIC-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every AS point of the septic component has period dividing two and canonical opposite-slot transports with 3+1 involutions. The mixed graph product is minus identity.",
+      "proof": "sections/septic_transport.tex:thm:septic-transport",
+      "dependencies": [
+        "ONE-SIDED-TRANSPOSE",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The periodic dual trace changes the sign of h at the seam. Normalized trace extends the eigenspaces."
+      }
+    },
+    {
+      "id": "SEPTIC-NO-QUANTUM-REFLECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "No quantum point or reflection component AS point lies on the septic component.",
+      "proof": "sections/septic_transport.tex:prop:septic-no-quantum-reflection",
+      "dependencies": [
+        "SEPTIC-TRANSPORT",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Products of the four commutation signs have even parity."
+      }
+    },
+    {
+      "id": "SEPTIC-NO-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The septic component and Walsh have disjoint AS loci.",
+      "proof": "sections/septic_transport.tex:thm:septic-no-walsh",
+      "dependencies": [
+        "SEPTIC-NO-QUANTUM-REFLECTION",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/fixed_conic_completion.tex:thm:fixed-conic-normal-form",
+        "sections/four_cycle_quantum_component_germs.tex:thm:large-invariant-line-period-one",
+        "sections/noflip_line_fibers.tex:cor:all-split-attraction-atlas",
+        "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Length at least twenty versus at most nine. In positive dimension split limits and the mixed graph product exclude lines and conics."
+      }
+    },
+    {
+      "id": "COMMON-CLOSED-FORMATS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Common AS incidences admit a common closed AS representative. Compatible moment maps retain restricted presentations at closed orbits.",
+      "proof": "sections/septic_transport.tex:lem:common-closed-formats",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "research/notes/as-decidability-recognition.md"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fixed as-decidability v0.63 fc-four(2) on standard AS windows, then projective GIT and Kempf-Ness."
+      }
+    },
+    {
+      "id": "CLOSED-FORMATS-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Closed AS representatives on the six polynomial components obey quantum, polynomial, irreducibility or central-letter constraints.",
+      "proof": "sections/septic_transport.tex:prop:closed-formats-six",
+      "dependencies": [
+        "COMMON-CLOSED-FORMATS",
+        "sections/central_pbw_components.tex:prop:central-pbw-support-zero-component-closed-orbits",
+        "sections/central_pbw_components.tex:thm:pure-square-full-as-classification",
+        "sections/central_pbw_components.tex:cor:sharp-pbw-global-component-as-open",
+        "sections/polynomial_all_degree_open.tex:thm:quantum-git-open-finite-regularity",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-pullback-branch-uniform-ore",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The quantum support is closed under adjacent swaps. The six equal-coefficient word orbits give a transitive monomial action."
+      }
+    },
+    {
+      "id": "NEGATIVE-CLOSED-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All closed AS representatives on the negative component admit twisted Klein bisymmetric frames. When defined, the four-step transport is scalar or of type 2+2.",
+      "proof": "sections/septic_transport.tex:prop:negative-closed-transport",
+      "dependencies": [
+        "COMMON-CLOSED-FORMATS",
+        "ONE-SIDED-TRANSPOSE",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The seam contributes the character of the total color. Translation of the four characters supplies the other character."
+      }
+    },
+    {
+      "id": "SEPTIC-TOTAL-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The septic and extra simple components each meet only the mixed flip component, at one class each. These are all the other-component intersections of mixed flip.",
+      "proof": "sections/septic_transport.tex:thm:septic-total-incidence",
+      "dependencies": [
+        "SEPTIC-NO-WALSH",
+        "CLOSED-FORMATS-SIX",
+        "NEGATIVE-CLOSED-TRANSPORT",
+        "SEVENTEEN-GLOBAL-COVER",
+        "sections/pbw_valuative_boundaries.tex:thm:all-mixed-flip-component-regular",
+        "sections/split_regular_limits.tex:thm:extra-simple-all-regular",
+        "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Common closed AS representatives suffice for exclusions. The mixed flip and extra simple full classifications give both positive intersections."
+      }
     }
   ]
 }

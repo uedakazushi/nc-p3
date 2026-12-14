@@ -1,0 +1,292 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{七次成分の対合と有限辺を持つ二成分からの分離}
+\label{sec:septic-transport}
+以下で交叉はAS開集合の中で取る。四位置の文字空間を $V_i$、関係を $R_i$、
+位置を標準四移動で読む。転置 $t$ は二因子の交換とする。
+
+\begin{lemma}[一方の枠だけを動かす比較]\label{lem:one-sided-transpose}
+共通の右因子空間を持つ二つのAS辺の関係 $R\subset V\otimes U$、
+$S\subset V'\otimes U$ に対し、$(A\otimes1)R\subset S$ を満たす
+非零写像 $A:V\to V'$ は可逆で、射影的に一意である。辺の向きは反転してもよい。
+存在は閉条件で、その上で $[A]$ は正則に定まる。
+\end{lemma}
+\begin{proof}
+まず、ある位置の点直線は次の位置でも直線になる。
+命題\ref{prop:surface-degree-bound}により点対応は同型のグラフである。
+直線が曲線成分なら、定理\ref{thm:point-graph-curve-degree}の冒頭の
+点列上の行列式をこの成分に制限して使う。辺全体の次元によらず、
+四微分の階数は $1,3,3,1$ で、次数の三階差は零、四移動は曲線成分を置換する。
+従って次数は一定である。曲面に含まれるときは同命題により被約既約曲面は
+平面か整二次曲面で、同型は種類を保つ。どちらでも反標準束は超平面束の
+それぞれ三乗、二乗なので曲線の次数は保たれる。全空間の場合も明らかである。
+
+$\dim D=r$ に対し $\dim(R\cap(D\otimes U))$ の上界を $M(r)$ とすると
+$M(1),M(2),M(3)$ に $0,2,3$ を取れる。両端は
+定理\ref{thm:all-as-semistable}の純関係の不在と評価階数による。
+$r=2$ で三式以上が入るなら、$\mathbb P(D^\perp)$ 上で残る高々三式は
+全点で階数3を持つ。三行四列の一次式行列の核点は共通零点のない三次小行列で
+与えられ、直線の同型で超平面束の次数が3となり矛盾する。
+従って $0<r=\rk A<4$ なら像次元は $6-M(4-r)$ 以上で $M(r)$ 以下となり不可能。
+二つの独立解があれば鉛筆に特異元がある。あとは一次方程式の核の次元条件と
+階数一定での核束を使う。
+\end{proof}
+
+各辺について次の比較を考える。
+\[
+ (1\otimes A_i)R_i^t=R_{i+1},\qquad A_i:V_i\longrightarrow V_{i+2}.
+\]
+四つとも存在すれば $R_{i+2}=(A_i\otimes A_{i+1})R_i$ で、
+$H_i=A_{i+2}A_i$ は位置ごとの射影変換として内在的である。
+点の二移動は $A_i$ の逆転置、四移動は $H_i$ の逆転置である。
+実際、辺の点対を交換して次の辺に移せば、次点の一意性でこれを得る。
+また各枠で安定群の作用は $H_i$ と射影的に可換である。
+
+\begin{theorem}[七次成分の全点での対合]\label{thm:septic-transport}
+$\mathcal C_{65}$ の全AS点で比較が四つとも存在し、各 $H_i$ は跡2の代表で
+固有次元 $(3,1)$ の対合である。特に全点で最小周期は2を割る。
+$V_i=U_i\oplus k h_i$ を正負の分解とする。$R_i$ は
+$H_i\otimes H_{i+1}$ の正負に次元 $(4,2)$ で分かれる。正部分は
+$U_i\otimes U_{i+1}$ に単射で写る。負部分は二次元部分空間 $D_i\subset U_i$
+の間の同型 $T_i:D_i\to D_{i+1}$ で
+\[
+ R_i^-=\{u\otimes h_{i+1}-h_i\otimes T_i u:u\in D_i\},
+ \qquad T_3T_2T_1T_0=-1_{D_0}
+\]
+と書ける。最後の符号は $h_i$ の倍率によらない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:septic-component-closure}の稠密な滑らかな族で標準化を確認する。
+定理\ref{thm:septic-bielliptic-forms}の双対 $T$ の計算と同じ二位置反復の枠を取り、
+各始点で $h^2rs$ の跡を1にする。ここだけ $h,r,s,z$ は双対の文字である。
+$z$ は中心で $(h)$ を消し、$z\ell=h^2$ の $\ell$ は位置によらない。
+従って $z$ と三語との積の跡は、共通の完全交叉 $T/(h)$ の三次に降り、
+$\ell rs$ で1を取る同一の汎関数である。
+跡の巡回で一文字を末尾に送る写像は $h$ の符号反転と可換である
+（関係と最上語がこの反転を保つ）。$z$ を含む三語を相手にすれば、
+完全交叉の一次と二次の対合で $r,s,z$ 上は恒等と分かる。
+$h(hrs)=h^2rs=-(hrs)h$ から $h$ 上では負号である。
+
+元の二位置反復の枠に戻してもこの符号は変わらない。
+従って標準四枠で辺は順に $R,R^t,R,(1\otimes H)R^t$ である。
+ここで $H$ は補文字と $r,s$ を保ち $h$ だけを反転する。
+$R$ は三交換子と三混合式で、同時の符号変更で保たれる。
+よって $A_0,A_1$ は恒等、$A_2,A_3$ は各空間での $H$ であり、
+関係の正負の次元も表示通りである。
+
+補題\ref{lem:one-sided-transpose}により比較は全域に延長する。
+可逆行列で $4H_i^2=(\operatorname{tr}H_i)^2 I$ は閉条件であり、
+跡は零にならない。跡2に取れば固有次元が決まり、関係の両固有次元も
+射影子の跡で一定である。二移動の同型は比較を二回使えば得られる。
+正部分の射影核と負部分の各片側射影核には純関係しか入らず、従って零である。
+$A_0,A_1$ を恒等にする枠では $R_0^-$ の二次元の対応が
+次に逆対応、続いて元の対応、最後に負の逆対応となる。
+これで中間の空間の一致と積の式が従う。$h_i$ の倍率は積で相殺する。
+\end{proof}
+
+\begin{proposition}[量子点と反転成分の排除]\label{prop:septic-no-quantum-reflection}
+$\mathcal C_{65}$ に量子点はなく、$\mathcal B$ とも交わらない。
+\end{proposition}
+\begin{proof}
+反転成分では定理\ref{thm:reflection-all-component-points}の両対称枠で
+四比較が恒等となる。量子なら最初の三辺を通常の量子表示に取る。
+座標点が同じ座標点に進むので $A_0$ は対角であり、
+転置で各 $q_{ab}$ が逆になるから $q_{ab}^2$ は対角係数の比になる。
+三角積は全て符号となり、定理\ref{thm:quantum-indexed-all}で一頂点からの
+三辺の量子係数を1にすれば全係数が符号になる。
+この表示では $R^t=R$ である。双対の最上語は四文字を一回ずつ用い、
+一文字 $a$ を末尾に運ぶ倍率は $\prod_{b\ne a}(-q_{ab})$ である。
+従って標準化した最後の辺での比較 $A_2$ はその対角符号、
+$A_0$ は恒等となる。四符号の積は1であり、$H_0$ に必要な
+三対一の分解は生じない。
+\end{proof}
+
+\begin{theorem}[七次成分とWalsh成分の分離]\label{thm:septic-no-walsh}
+$\mathcal C_{65}\cap\mathcal W=\varnothing$ である。
+\end{theorem}
+\begin{proof}
+$\mathcal W$ の一般点で四移動の固定スキームは長さ20である。
+実際、定理\ref{thm:walsh-full-component}の有限辺と
+定理\ref{thm:finite-cubic-separators}を使う。全AS開上で固定スキームは
+四辺を環状に満たす四点の射影族である。従って $\mathcal W$ のどの点でも
+有限なら長さ20以上である。これは有限となる開での有限射の直像に半連続性を使えばよい。
+
+七次成分で四移動の固定スキームを一辺で見る。
+$H_i$ の固定スキームは平面 $\mathbb P(U_i^*)$ と孤立一点の非交和である。
+両端が固定の辺はちょうど固定点のグラフである。片端でも孤立点の部分は
+射影が閉埋込みなので各長さ1以下。平面対では前定理の正部分の四独立式が残る。
+有限なら完全交叉で長さ $\binom42=6$ 以下、総長は高々9である。
+
+平面対に曲面はない。あれば両射影が平面全体との同型で、
+そのグラフを消す双一次式は三次元である。曲線があれば四式の一般三結合で
+完全交叉曲線を作れる。両次数は3であり、各既約曲線の両次数は等しい
+（四移動が恒等なので点列の行列式で次数列は周期的かつ三階差零）。
+次数3の既約曲線なら完全交叉全体に一致する。実際、一般重複度1で
+他の成分も埋込み点もない。この完全交叉を消す双一次式はKoszul解消から
+三次元なので不可能である。従って直線か滑らかな二次曲線がある。
+
+直線なら定理\ref{thm:large-invariant-line-period-one}の証明と
+系\ref{cor:all-split-attraction-atlas}の可逆二平面分解への特殊化、
+続く閉軌道への特殊化を取る。どちらの成分も保たれるが、
+量子は命題\ref{prop:septic-no-quantum-reflection}で除外され、
+非量子では定理\ref{thm:noflip-all-components}と系\ref{cor:nonquantum-split-all-components}
+の全通過表にこの組はない。
+
+二次曲線なら四位置で同じ対角二次曲線にできる。定理\ref{thm:fixed-conic-normal-form}
+の証明で平面対の階数4を得た後の計算を使う。ここではその階数は既に分かり、
+以後の平面制限、二つの余行列と法線の計算には他の点成分への制限は要らない。
+同証明の座標で平面を消す文字を $s_j$ とすると平面対への制限核は
+\[
+ u_j s_{j+1}=s_j(G_j u_{j+1}+b_j s_{j+1}),\quad
+ G_j=B_j^{-1}J,\quad B_0=B_2=B=B^t,\quad B_1=B_3=B/\det B .
+\]
+$s_j$ は $h_j$ の倍数である。$s_js_{j+1}$ を法として読めば
+法線の代表の変更は消え、これは定理\ref{thm:septic-transport}の負部分の対応である。
+文字の係数列では行列は $G_j^t$ で、$G_0G_1=G_2G_3=-I$ だから一周の積は
+$+I$ になる。これは同定理の $-I$ と矛盾する。
+\end{proof}
+
+\subsection{閉軌道で残る表示}
+$G=\prod_i\mathrm{SL}(V_i)$ とする。以下の交叉の簡約では
+\path{research/BASELINE.md} の固定出典 as-decidability v0.63、
+\texttt{fc-four} を使う。必要なのは次の一方向だけである。
+
+\begin{lemma}[共通閉軌道と表示の制限]\label{lem:common-closed-formats}
+AS点の半安定商の閉軌道代表はASであり、元の点が属する全成分に属する。
+従って指定成分の共通AS点の存在は、それらのAS部分の商像の共通点の存在と同値である。
+
+また、ある成分を稠密に覆う表示の射影閉包を $Y$ とし、簡約部分群
+$D\subset G$ が $Y$ を保つとする。複素数上で $Y$ の任意の非零リフトについて
+$D$ のモーメント写像の零が $G$ のモーメント写像の零を含意するとする。
+このとき同成分の各半安定閉軌道は $Y$ 内に代表を持つ。
+ここで稠密とは $G$ で動かしての稠密性であり、モーメント写像には
+整合する極大コンパクト群と標準内積を使う。
+\end{lemma}
+\begin{proof}
+標準AS点では全切断階数が所定の二項係数で、apolar商は二次Koszulである。
+定理\ref{thm:all-as-semistable}により幅二に純関係がなく、各非零片側評価の
+階数が3以上である。これが固定出典の開条件であるから、\texttt{fc-four}(2)
+がアフィン軌道閉包でKoszul性と標準型を与える。半安定なので零は現れず、
+閉軌道の射影化が所要の代表である。各成分の閉包は連結な $G$ で不変である。
+逆向きにも共通商点の閉軌道の一意性を使えばよい。
+
+後半はKempf--Ness判定により $D$ 多重安定なら $G$ 多重安定である。
+$D$ 半安定なら非零の閉 $D$ 極限があり、そこで消えない $G$ 不変式は元でも消えない。
+逆は包含による。従って $Y/\!/D$ から全体の $G$ 商へ射があり、
+射影性と稠密性で像は成分の半安定商像に等しい。閉 $D$ 代表を取れば足りる。
+これらの代数的結論は標数零の任意の代数閉体で有効である。
+実際、表示と点の有限生成定義体を複素数体に埋め込み、軌道とその閉包の差、
+代表の存在を代数閉拡大で比較する。Koszul性は各内部次数の階数で比較できる。
+\end{proof}
+
+多項式窓の六成分を定理\ref{thm:polynomial-six-global-components-and-orbit-parameters}
+の順に $\mathcal L,\mathcal Q,\mathcal N,\mathcal P,\mathcal S,\mathcal E$ と書く。
+
+\begin{proposition}[商上の四つの制約]\label{prop:closed-formats-six}
+閉軌道は以下では全てASとする。
+\begin{enumerate}
+\item $\mathcal L,\mathcal Q$ の閉軌道は量子である。
+\item $\mathcal S,\mathcal E$ では可換多項式窓のみである。
+\item $\mathcal N$ の閉軌道では各位置で射影安定群が不変直線を持たない。
+\item $\mathcal P$ の閉軌道には反巡回表示で一次中心元を持つものがある。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+命題\ref{prop:central-pbw-support-zero-component-closed-orbits}により
+初めの二成分の商像は量子商像の閉包に入る。
+定理\ref{thm:quantum-git-open-finite-regularity}の証明の対角群と
+二十四置換語の射影閉包を使うと、各閉軌道の代表がそこで取れる。
+どの隣接切断も、左の無順序対とその補対に対応する二行二列の六ブロックに分かれる。
+量子表示で各ブロックの階数は1なので閉包では高々1、全階数6から全て1である。
+各行側の像は純関係を含まないから、二つの順序の係数は共に非零である。
+従ってどの非零語からも隣接交換ができ、二十四語は全て非零である。
+係数トーラス内では量子パラメーターと対角倍率の単項式像は閉であり、量子に戻る。
+
+$\mathcal E$ は同定理の証明による。$\mathcal S$ は
+定理\ref{thm:polynomial-pullback-branch-uniform-ore}の一般の微分Ore表示で
+補文字と三文字の相対倍率により微分を零にできる。
+実際 $[z,u]=\partial(u)$ で三文字に $t$、$z$ に1を掛ければ補正は $t\partial(u)$
+となる。最高交叉は極限でも直線であり、可換多項式窓に特殊化する。
+商写像は稠密部分で一定なので全半安定部分で一定である。
+
+$\mathcal N$ では定理\ref{thm:pure-square-full-as-classification}の
+射影等係数面で代表を取る。定理\ref{thm:central-pbw-support-zero-pure-square-family}
+の六語軌道上で、文字置換 $(0\ 1\ 3\ 2)$ と
+$\operatorname{diag}(1,\iota,-\iota,-1)$（$\iota^2=-1$）をそれぞれ全位置に
+作用させると倍率は $1,-1$ である。後者は各代表語とその文字置換で
+四文字の倍率の積が $-1$ となるためである。係数零にも通用し、
+単純スペクトルと推移的な置換で不変直線はない。
+
+$\mathcal P$ の稠密表示は系\ref{cor:sharp-pbw-global-component-as-open}の
+中央PBW表示、同じく多項式窓の第四族の反巡回表示である。
+ここで共通基底変更 $D=\mathrm{SL}_4$ を使う。反巡回性で四位置の
+一文字Gram行列が等しく、和の跡零部分が零なら各々の跡零部分が零である。
+補題\ref{lem:common-closed-formats}で反巡回な閉代表が取れる。
+切断階数6の部分では、ある $z\ne0$ で $z\wedge V\subset R$ となる条件は
+$\mathbb P(V)$ からの射影で閉であり、ここで中心性も残る。
+\end{proof}
+
+\begin{proposition}[負成分の閉軌道と転置比較]\label{prop:negative-closed-transport}
+$\mathcal C_-$ の各AS閉軌道は、定理\ref{thm:klein-bisymmetric-irreducible}
+の総文字 $t=1$ の両対称表示を捻った枠を持つ。楕円曲線の存在を要しない。
+この枠で四比較が存在するとき、$H_0$ は恒等か固有次元 $(2,2)$ の対合である。
+\end{proposition}
+\begin{proof}
+四元群 $K$ の非対称な符号双指標を $\mu$ とし、捻りで語に
+$\prod_{i<j}\mu(a_i,a_j)$ を掛ける。
+定理\ref{thm:klein-bisymmetric-irreducible}の固定枠での稠密表示に
+偶位置共通、奇位置共通の二つの対角特殊線形群の積を使う。
+総文字の固定で四つのGram行列は対角である。さらに反対位置の二行列は等しい。
+実際、交換前後の語は捻る前に等係数で、捻りは絶対値を変えない。
+従って二群のモーメント写像が零なら四行列ともスカラーとなる。
+補題\ref{lem:common-closed-formats}が適用でき、総文字と逆捻り後の両対称性は
+閉条件である。色別階数も各々増えず和が6のため不変である。
+
+$q(a)=\mu(a,a)$、$\chi_d(a)=\mu(a,d)\mu(d,a)$ と置き、同じ記号を
+対角行列にも使う。捻った関係は
+\[
+ R_2=R_0,\qquad R_1=(q\otimes q)R_0^t,\qquad
+ R_3=(1\otimes\chi_t)R_1
+\]
+を満たす。実際、連続二文字では外部との積は二文字の和だけで決まり、
+転置での比は $q(a+b)q(a)q(b)$ である。和ごとの倍率は関係空間を保つ。
+末尾と先頭を組にするときは第一文字を末尾へ移す補正 $\chi_t(a_0)$ が入る。
+
+従って $A_2\sim\chi_t A_0$ で $(q A_0\otimes q)R_0=R_0$ である。
+二乗し補題\ref{lem:one-sided-transpose}を使うと $(qA_0)^2$ はスカラーである。
+また全位置同時の各 $\chi_e$ は射影安定群に入るので $A_0$ はそれらと射影的に可換である。
+従って非零成分の行と列の色の差は一つの $d\in K$ に限られる。
+実際、各指標でその差の値が共通で、指標は色を分離する。
+$q(a+d)q(a)=q(d)\chi_d(a)$ だから $A_0^2\sim\chi_d$、
+$H_0\sim\chi_{t+d}$ を得る。
+\end{proof}
+
+\begin{theorem}[七次成分を含む全交叉]\label{thm:septic-total-incidence}
+固定出典の下で $\mathcal C_{65}$ と他成分のAS交叉は
+Bell片側反転成分 $\mathcal M$ の $a^2=-1$ のただ一つの添字保持同型類である。
+この類の最小周期は1である。さらに追加単純成分と他成分のAS交叉も
+$\mathcal M$ の $a^2=1$ の一類だけで、$\mathcal M$ の他の類に別成分は通らない。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:common-closed-formats}により排除には共通閉軌道を調べればよい。
+定理\ref{thm:septic-transport}、命題\ref{prop:septic-no-quantum-reflection}、
+定理\ref{thm:septic-no-walsh}と上の二命題で
+$\mathcal B,\mathcal W,\mathcal C_-,\mathcal L,\mathcal Q,\mathcal S,\mathcal E,\mathcal N$
+は除外される。特に $\mathcal N$ では跡2の代表を保つ安定群が
+負の固有直線を保たねばならず矛盾する。
+
+$\mathcal P$ では共通の $R$ に対する比較を $A$ とすると全位置で同一である。
+$(1\otimes A)R^t=R$ を二回使うと $(A\otimes A)R=R$ なので
+一次中心は $A$ 不変である。中心の固有文字 $Az=\lambda z$ を取れば
+$u\otimes Az-z\otimes Au\in R$ から $z\otimes(\lambda u-Au)\in R$ を得る。
+純関係がないから $A$ はスカラーとなり対合の型に反する。
+
+孤立splitと末尾の二対は定理\ref{thm:isolated-split-component}、
+定理\ref{thm:fourteenth-open-orbit-component}、系\ref{cor:fifteenth-conjugate-open-orbit-component}、
+定理\ref{thm:seventeen-distinct-as-components}で他成分と交わらない。
+残る二成分の全AS点は定理\ref{thm:all-mixed-flip-component-regular}と
+定理\ref{thm:extra-simple-all-regular}で尽くされる。
+系\ref{cor:nonquantum-split-all-components}をこれらの全点に適用すると、
+二つの例外値の閉類でのみ主張の二成分が通る。各値は $a\sim-a\sim a^{-1}$ で一類、
+周期は定理\ref{thm:split-spectral-line-classification}による。
+定理\ref{thm:seventeen-global-cover}で以上が全成分である。
+\end{proof}
