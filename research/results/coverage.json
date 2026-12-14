@@ -33358,6 +33358,89 @@
         "date": "2026-12-14",
         "scope": "一般に有限な成分上の固定長と五次の通過成分"
       }
+    },
+    {
+      "id": "QUINTIC-LINE-CONTACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有理四次と直線の長さ3の一点接触に両方で平行移動として作用する四移動はない。",
+      "proof": "sections/quintic_fixed_overlap.tex:lem:quintic-line-contact",
+      "dependencies": [
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三次未満の貼合せと四因子除去前後の定数主元"
+      },
+      "verification": [
+        "python3 computations/verify_quintic_line_contact.py"
+      ]
+    },
+    {
+      "id": "QUINTIC-OVERLAP-SPATIAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定長公式の二つの有限加群の共通台では純五次自体が接次元3で非Gorenstein、四移動の接写像と恒等の差は階数1以下。",
+      "proof": "sections/quintic_fixed_overlap.tex:thm:quintic-overlap-spatial",
+      "dependencies": [
+        "QUINTIC-LINE-CONTACT",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/pure_curve_finite_defect.tex:cor:integral-hull-high-degrees",
+        "sections/isolated_one_curve_reduction.tex:thm:isolated-one-quintic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "極小二生成のときの接空間、枝の正規化と重複度上限"
+      }
+    },
+    {
+      "id": "SPATIAL-TANGENT-ROTATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3では四移動の接写像は水平三次の捩れ巡回行列の双対。対角制限が滑らかな二次曲線の式を張れば恒等との差は階数2以上。",
+      "proof": "sections/quintic_fixed_overlap.tex:lem:spatial-tangent-rotation",
+      "dependencies": [
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/elliptic_ore_recognition.tex:prop:ore-mark-recognition"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "混合係数の四回転と二偏微分"
+      }
+    },
+    {
+      "id": "QUINTIC-OVERLAP-CUBIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線グラフで固定長5か6なら純五次を含む唯一の二次曲面は二平面の和。平面三次と接次元3の印があり最小周期1。",
+      "proof": "sections/quintic_fixed_overlap.tex:thm:quintic-overlap-cubic",
+      "dependencies": [
+        "QUINTIC-OVERLAP-SPATIAL",
+        "SPATIAL-TANGENT-ROTATION",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/maximal_tangent_classification.tex:lem:ternary-point-graph-growth",
+        "sections/plane_graph_ore_windows.tex:thm:plane-ore-unmarked",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一つの錐の上で垂直な因子と高さの極を同時に評価"
+      }
+    },
+    {
+      "id": "QUINTIC-CENTRAL-DIAGONAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定長増加時の中心表示の対角スキームは平面二次曲線と直線切断の余長2。三式は Q,la,lb で一次係数関係は一意。",
+      "proof": "sections/quintic_fixed_overlap.tex:thm:quintic-central-diagonal",
+      "dependencies": [
+        "QUINTIC-OVERLAP-CUBIC",
+        "QUINTIC-OVERLAP-SPATIAL",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "中心文字によるイデアル商と対角二次式の核"
+      }
     }
   ]
 }

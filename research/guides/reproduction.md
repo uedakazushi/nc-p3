@@ -152,6 +152,13 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 五次の固定長の増加
+
+[二つの有限加群](../../sections/quintic_fixed_overlap.tex) の共通台を調べる。
+python3 computations/verify_quintic_line_contact.py は有理四次と直線の接触を
+有理数上の一変数多項式環で処理し、四因子を除いた81列と元の256列の両方を検査する。
+二次と三次の接触は既存の verify_quintic_cubic_conic.py の三重点の場合を使う。
+
 ### 純曲線の固定部分
 
 [局所平面の場合](../../sections/planar_fixed_differentials.tex) は
