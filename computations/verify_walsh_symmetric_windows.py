@@ -76,7 +76,16 @@ def verify_rank_fourteen():
                         points.add(tuple(field(v) if isinstance(v, int) else v for v in amplitudes(s, t / s, n, one)))
         assert len(points) == expected_count
         while points:
-            gamma = next(iter(points))
+            if level == 2:
+                # Only one orbit. A fixed plane of quartics need not work in
+                # every coordinate frame, so specify both the point and plane.
+                s, t, n = map(field, (13, 22, 21))
+                gamma = tuple(field(v) if isinstance(v, int) else v
+                              for v in amplitudes(s, t / s, n, one))
+                assert gamma in points and recover(gamma) == (s, t, n)
+                assert (s*s + 1/(s*s) - t*t - 1/(t*t)) / 4 == field(2)
+            else:
+                gamma = min(points, key=lambda row: tuple(tuple(v.to_list()) for v in row))
             orbit = set()
             ordinary = False
             for perm, exponents in group:
@@ -98,7 +107,8 @@ def verify_rank_fourteen():
                 basis, _ = field_paths(dual_relations(windows, unit), unit)
                 for start in range(4):
                     assert [sum(len(basis[start, n, h]) for h in range(4)) for n in range(6)] == [1, 4, 6, 4, 1, 0]
-                assert graded_profile(windows, unit)
+                assert orbit == points
+                assert graded_profile(windows, unit, ((1, 1, 0), (0, 1, 1)))
             points -= orbit
 
 

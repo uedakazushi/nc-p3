@@ -336,10 +336,11 @@ class Paths:
 
 
 def directions():
+    """Unisolvent simplex in x4=0. An integral quadric or quartic cannot contain this hyperplane."""
     for d in range(5):
-        for a in product(range(d+1), repeat=4):
+        for a in product(range(d+1), repeat=3):
             if sum(a) == d:
-                yield a
+                yield (*a, 0)
 
 
 def solve_block_system(system, unknowns, step):

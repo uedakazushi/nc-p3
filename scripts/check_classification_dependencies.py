@@ -1,6 +1,33 @@
 #!/usr/bin/env python3
 """Regression checks for the classification review queue and its source addresses."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 from classification_dependencies import DEFAULT_ROOT, ROOTS, trace
+from check_classification_replay import check
+from replay_classification import jobs, review_plan
+
+
+def check_logs():
+    with TemporaryDirectory() as tmp:
+        a, b = (Path(tmp)/v for v in ('original', 'corrected'))
+        expected = {'example': [['test.py']]}
+        for d in (a, b):
+            d.mkdir()
+            (d/'plan.json').write_text(json.dumps(expected))
+            (d/'example.log').write_text('ok')
+            (d/'example.json').write_text('[0]')
+        (a/'example.json').write_text('[1]')
+        result = check(expected, [a, b])
+        assert result['superseded_failures'] == [{'group': 'example', 'exit_codes': [1]}]
+        (b/'example.log').write_text('   ? Singular diagnostic')
+        for dirs in ([], [a], [b]):
+            try:
+                check(expected, dirs)
+            except ValueError:
+                continue
+            raise AssertionError('missing, failed or suspect run accepted')
 
 
 def main():
@@ -34,7 +61,21 @@ def main():
         paths = [DEFAULT_ROOT / name, DEFAULT_ROOT / 'computations' / name]
         assert sum(p.is_file() for p in paths) == 1, name
         assert 'verify_external_' not in name, name
-    print('PASS: eight roots, comparison, labels, grouped proofs and script paths.')
+    ctx = report['context']
+    assert 'thm:rank-fifteen-all-ordinary' in ctx['statement_refs']
+    assert 'thm:nonfinite-double-saturation' not in ctx['statement_refs']
+    assert 'thm:rank-fourteen-center' in nodes and 'thm:plane-edge-resultant' in nodes
+    assert 'thm:finite-walsh-thirty-five' in nodes
+    assert 'LiuWangWuOre' in ctx['literature']
+    primary = jobs(report)
+    extended = review_plan(ROOTS, extended=True)
+    assert {'verify_walsh_symmetric_windows', 'verify_rank_fourteen_center'} <= primary.keys()
+    assert {'verify_conductor_pencil', 'verify_finite_planar_window_orbits',
+            'verify_rank_fifteen_all_ordinary'} <= extended.keys() - primary.keys()
+    assert not {'pbw_complex', 'rank_fourteen_function_field',
+                'rank_fifteen_signed_curve_field', 'finite_rank_recognition'} & extended.keys()
+    check_logs()
+    print('PASS: eight roots, comparison, contextual checks, script paths and replay records.')
     print('No inference about unstated dependencies or validity of proofs.')
 
 

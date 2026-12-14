@@ -148,6 +148,30 @@ python3 scripts/replay_classification.py --only verify_shift_fourth_order --run 
 quartic_plane_test は呼出元を実行する。Bell の固定出典入力はこの計画には含めない。
 終了コードだけでは各計算の数学的範囲、外部プログラムの出力や全称性は確定しない。
 
+### 関連する記述と再実行の照合
+
+`python3 scripts/classification_dependencies.py --context` は定理文中の参照、証明からの節参照と
+文献キー、証明環境の外にある計算を抽出する。直接参照と台帳により得た証明の集合を基準とする。
+定理文は定義の借用や後続節の予告も含むため、追加の論理的依存とは数えない。
+`--extended` はその定理文から一段だけ追加の起点を取り、各起点の依存先と元のブロック中の計算も扱う。
+ライブラリーは呼出元によって検査する。節全体の参照や明記されない前提の監査は別に行う。
+
+```sh
+python3 scripts/replay_classification.py --extended --workers 3 --run /tmp/nc-p3-expanded
+python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
+```
+
+複数の再現先を渡す場合は修正分を後ろに置く。照合器は現行のコマンド表を作り直し、
+全コマンドと終了状態、空ログ、診断行を検査し、以前の失敗と再検算を区別して返す。
+対応するソースや外部ソフトの版は別に照合する。八項目だけなら両方で `--extended` を省く。
+同じ保存先を再利用しない。巨大な実行ログはリポジトリに収録しない。
+
+`python3 computations/verify_walsh_symmetric_windows.py` は階数14の $H^2=4$ において
+素体上の代表を固定する。文字0の自由変数には (1,1,0), (0,1,1) を用いる。
+別の座標で同じ定数を使うと商次元が変わり得る。全軌道には同型を使う。
+`python3 computations/verify_finite_rank_recognition.py` では三十五方向の評価と従来の
+七十方向の評価、両対称を含む各枝の有理数入力を検算する。
+
 
 ## 四辺有限の二十点と二印の検算
 

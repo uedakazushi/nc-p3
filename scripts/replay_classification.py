@@ -29,6 +29,12 @@ def jobs(report):
         path = candidates[0].relative_to(ROOT)
         if paths.setdefault(path.stem, str(path)) != str(path):
             raise ValueError(f'ambiguous basename: {name}')
+    for module in ('finite_rank_recognition', 'pbw_complex', 'rank_fourteen_function_field', 'rank_fifteen_signed_curve_field'):
+        if module in paths:
+            if not any(('from '+module+' import ') in (ROOT/p).read_text()
+                       for k, p in paths.items() if k != module):
+                raise ValueError('missing caller of '+module)
+            del paths[module]
     if HELPER in paths:
         # This module only defines plane_check. Its callers do the assertions.
         if not any('from quartic_plane_test import plane_check' in (ROOT/p).read_text()
@@ -48,19 +54,38 @@ def jobs(report):
     return groups
 
 
+def review_plan(seeds, extended=False):
+    report, _, _ = trace(ROOT, seeds)
+    if report['summary']['cycle']:
+        raise ValueError('cycle in dependencies')
+    primary = jobs(report)
+    if not extended:
+        return primary
+    # One additional layer of statement links and scripts in the original
+    # blocks. Treat them as separate seeds, including their own proof links.
+    ctx = report['context']
+    more, _, _ = trace(ROOT, [*seeds, *ctx.get('statement_refs', {})])
+    if more['summary']['cycle']:
+        raise ValueError('cycle in supplementary dependencies')
+    more['script_mentions'] = sorted(set(more['script_mentions']) |
+                                     set(ctx.get('block_scripts', {})))
+    combined = jobs(more)
+    if any(combined.get(k) != v for k, v in primary.items()):
+        raise ValueError('extended plan changes an original command')
+    return combined
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, help='create a fresh directory for logs and reports')
     parser.add_argument('--only', action='append', help='select one group by name, repeatable')
+    parser.add_argument('--extended', action='store_true', help='include one layer of contextual references')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('roots', nargs='*', help='default: all eight review roots')
     args = parser.parse_args()
     if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
         parser.error('enable Python assertions')
-    report, _, _ = trace(ROOT, args.roots or ROOTS)
-    if report['summary']['cycle']:
-        parser.error('cycle in dependencies')
-    groups = jobs(report)
+    groups = review_plan(args.roots or ROOTS, args.extended)
     if args.only:
         missing = sorted(set(args.only)-groups.keys())
         if missing:

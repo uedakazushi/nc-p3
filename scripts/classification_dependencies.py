@@ -100,16 +100,27 @@ def index(root):
         for target, source in pairs:
             local.add(target, source)
         local.prepare()
+    context = {}
     for node, block in blocks.items():
+        statement = block.partition(r'\end{')[0]
+        proofs = '\n'.join(PROOF.findall(block))
+        context[node] = {
+            'statement_refs': sorted(set(REF.findall(statement)) - {node}),
+            'section_refs': sorted(set(re.findall(r'\\ref\{(sec:[^}]+)\}', proofs))),
+            'literature': sorted({key.strip() for keys in
+                                  re.findall(r'\\cite(?:\[[^\]]*\])?\{([^}]+)\}', proofs)
+                                  for key in keys.split(',')}),
+            'block_scripts': sorted(set(SCRIPT.findall(block.replace(r'\_', '_')))),
+        }
         for proof in PROOF.findall(block):
             citations[node].update(REF.findall(proof))
             scripts[node].update(SCRIPT.findall(proof.replace(r'\_', '_')))
         citations[node].discard(node)
-    return canonical, records, members, metadata, citations, files, scripts, internal, expansion
+    return canonical, records, members, metadata, citations, files, scripts, internal, expansion, context
 
 
 def trace(root, seeds, declared_only=False):
-    canonical, records, members, metadata, citations, files, scripts, internal, expansion = index(root)
+    canonical, records, members, metadata, citations, files, scripts, internal, expansion, context = index(root)
     pred = {}
     graph = {}
     for seed in seeds:
@@ -144,7 +155,15 @@ def trace(root, seeds, declared_only=False):
     details = {v: dict(source=files.get(v), records=members[v], internal=internal[v],
                        declared=sorted(metadata[v]), locations=sorted(expansion[v]),
                        proof_refs=sorted(citations[v]), scripts=sorted(scripts[v])) for v in graph}
-    report = dict(summary=summary, nodes=details, order=order, other_inputs=unlinked,
+    # Statement links include definitions and forward references. Never turn
+    # them into logical dependencies just because they occur in a statement.
+    outside = defaultdict(lambda: defaultdict(list))
+    for v in sorted(graph):
+        for kind, items in context.get(v, {}).items():
+            for name in items:
+                if kind == 'literature' or (name not in graph and name not in tests):
+                    outside[kind][name].append(v)
+    report = dict(context=outside, summary=summary, nodes=details, order=order, other_inputs=unlinked,
                   script_mentions=tests, statuses=Counter(records[k]['status'] for k in selected))
     return report, pred, canonical
 
@@ -153,6 +172,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('start', nargs='*', help='result IDs or section labels')
     parser.add_argument('--declared-only', action='store_true')
+    parser.add_argument('--context', action='store_true', help='show additional review links outside the traced graph')
     parser.add_argument('--trace', help='show one shortest route to this result or label')
     parser.add_argument('--json', action='store_true', help='include the review queue and scripts')
     args = parser.parse_args()
@@ -167,7 +187,8 @@ def main():
             v = pred[v]
         print(' -> '.join(reversed(path)))
     else:
-        print(json.dumps(report if args.json else report['summary'], ensure_ascii=False, indent=2))
+        output = report if args.json else report['context'] if args.context else report['summary']
+        print(json.dumps(output, ensure_ascii=False, indent=2))
     if report['summary']['cycle']:
         raise SystemExit(1)
 

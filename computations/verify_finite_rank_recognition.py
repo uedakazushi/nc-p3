@@ -67,10 +67,15 @@ def nodal(c):
 
 def main():
     points = list(directions())
-    assert len(set(points)) == 70
+    assert len(set(points)) == 35 and all(p[3] == 0 for p in points)
+    assert sp.Matrix([[sp.prod(x**j for x, j in zip(p[:3], b)) for b in
+                       product(range(5), repeat=3) if sum(b) <= 4]
+                      for p in points]).to_DM().rank() == 35
+    full = [a for a in product(range(5), repeat=4) if sum(a) <= 4]
+    assert set(points) <= set(full)
     assert sp.Matrix([[sp.prod(x**j for x, j in zip(p, b)) for b in
                        product(range(5), repeat=4) if sum(b) <= 4]
-                      for p in points]).to_DM().rank() == 70
+                      for p in full]).to_DM().rank() == 70
     poly = sp.zeros(16)
     for i, j, k, l in permutations(I):
         poly[4*i+j, 4*k+l] = sp.LeviCivita(i, j, k, l)
