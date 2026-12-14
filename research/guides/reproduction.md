@@ -10,6 +10,8 @@
 
 ## 通常表示の参照スペクトル
 
+`computations/verify_quarter_triples.py` は[三重原始四乗根](../../sections/quarter_triples.tex)の両消去、反対切断、符号作用をSymPyで検査する。全次数証明は本文のコロンの等号による。
+
 `computations/verify_primitive_quarter.py` は[原始四乗根行列式](../../sections/primitive_quarter.tex)の全8組の消去と二成分の接・軌道・直線を検査する。SymPyを使う。外部検証器の関数に内部の六関係を渡すので別ファイルは不要。
 
 `computations/verify_shift_tori.py` は[一移動の成分](../../sections/shift_tori.tex)の正階数七参照を検査する。整数行列にpython-flintを使う。各行は階数、最小位数、共存候補の指数列であり、全行が実在するとは限らない。

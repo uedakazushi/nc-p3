@@ -35700,6 +35700,102 @@
         "date": "2026-12-14",
         "scope": "Keep the two rows with double eigenvalue one. The other six contribute no new indexed class. No claim of optimality."
       }
+    },
+    {
+      "id": "TWO-LINES-BEFORE-FROBENIUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常四生成六関係の捩れ巡回最高候補に対し、二直線と一平面の二文字積条件でFrobenius性と全次数Koszul左右AS正則性が従う。",
+      "proof": "sections/quarter_triples.tex:lem:two-lines-before-frobenius",
+      "dependencies": [
+        "FINITE-FROBENIUS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the top to force equality in dimensions three and four in the right ideal filtration and both cyclic quotients before invoking Koszul duality."
+      }
+    },
+    {
+      "id": "SIGNED-TRIPLE-TWO-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三重符号スペクトルで奇数ブロックは階数2かつ共通二平面を持つ。孤立文字の純四乗が零なら指定した評価と階数が全次数AS性の必要十分条件。",
+      "proof": "sections/quarter_triples.tex:prop:signed-triple-two-plane",
+      "dependencies": [
+        "TWO-LINES-BEFORE-FROBENIUS",
+        "ALL-AS-SEMISTABILITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "No pure relations, evaluation at the complementary coordinate and the tt column recover the two lines and the common kernel."
+      }
+    },
+    {
+      "id": "QUARTER-TRIPLE-QUADRATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三重原始四乗根で補直線次数2以下なら通常twistで中山位数を2以下にできる。",
+      "proof": "sections/quarter_triples.tex:prop:quarter-triple-quadratic",
+      "dependencies": [
+        "SIGNED-TRIPLE-TWO-PLANE",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rank two pivot on 20,21. Check all exceptional values of h and the two shear directions."
+      },
+      "verification": [
+        "computations/verify_quarter_triples.py"
+      ]
+    },
+    {
+      "id": "QUARTER-TRIPLE-CUBIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次項がある層は中山位数2以下の像と跡零一族で被覆。跡零族は全点ASで、両反対対称かつ両符号の三重原始四乗根を持つ。",
+      "proof": "sections/quarter_triples.tex:prop:quarter-triple-cubic",
+      "dependencies": [
+        "SIGNED-TRIPLE-TWO-PLANE",
+        "ALL-AS-SEMISTABILITY",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rank two pivot on 20,22. Keep both support charts, including the scalar and traceless alternatives. Prove all degrees by the dual filtration."
+      },
+      "verification": [
+        "computations/verify_quarter_triples.py"
+      ]
+    },
+    {
+      "id": "FOURTEEN-SPECTRA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全周期1添字類で中山位数の最小値を達成する参照を十四個に縮小。十五参照から指数1333を外す。",
+      "proof": "sections/quarter_triples.tex:cor:fourteen-spectra",
+      "dependencies": [
+        "FIFTEEN-SPECTRA",
+        "QUARTER-TRIPLE-QUADRATIC",
+        "QUARTER-TRIPLE-CUBIC"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "At a minimal fourth order the only remaining triple can be moved to 1113 by a sign-changing twist."
+      }
+    },
+    {
+      "id": "QUARTER-TRIPLE-CONIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "跡零曲線の添字類はl²で分類。lm非零、l=0、m=0の順に射影安定群の位数4,8,8、通常類数4,4,8、最小中山位数4,1,1。第一層で1113と1333以外の通常スペクトルはない。",
+      "proof": "sections/quarter_triples.tex:thm:quarter-triple-conic",
+      "dependencies": [
+        "QUARTER-TRIPLE-CUBIC",
+        "ONE-SLOT-ISOMORPHISMS",
+        "FINITE-PROJECTIVE-GRADED-FIBER",
+        "TOP-CHARACTER-SPECTRAL-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use both kernels of the opposite cut, incidence of four rank two quadrics in rank six and complete diagonal equations in rank eight. In the nonconstant case S=-R^5 for the linear lifts."
+      },
+      "verification": [
+        "computations/verify_quarter_triples.py"
+      ]
     }
   ]
 }
