@@ -10,6 +10,8 @@
 
 ## 三割線と許容組
 
+`python3 computations/verify_two_mark_unipotent.py` は[単冪積](../../sections/finite_two_mark_unit_trace.tex)の行列式、二つの一般階数、境界の14表示での小行列式を標数零で検算する。`python3 computations/verify_two_mark_unit_trace.py` は特殊点で有理数と標数101の計算を行う。
+
 `python3 computations/verify_two_mark_one_line.py` は[共通固有方向の鉛筆](../../sections/finite_two_mark_nine.tex)の5例を有理係数多項式で検算し、既存の一辺の階数も調べる。
 
 `python3 computations/verify_two_mark_overlap.py` は[重根の重なり](../../sections/finite_two_mark_overlap.tex)で八係数の規格化、定数項、非対角の十変数と四次元切断、対角の四行列式と核の二射影を確認する。

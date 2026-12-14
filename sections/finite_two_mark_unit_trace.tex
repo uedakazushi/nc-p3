@@ -35,6 +35,162 @@ $uv=rs=I-E$ が特異なので階数の主張を得る。
 スカラーなら $P$ の一自由度と $D$ の四自由度で足りる。
 \end{proof}
 
+\subsection{固定直線が異なる二つの単冪積}
+以下の補題と命題は底の行列だけを扱う。$CD=DC,\ E=I$、
+$F,Y$ は非自明単冪、$M_1=M_2=0$ とする。$F,Y$ の固定直線を
+$w,w'$ とし、$w\ne w'$ を仮定する。
+$U$ 上の二つの階数1の射影を
+\[
+ P_u:\ (\operatorname{im}u,\ker v),\qquad
+ P_r:\ (\operatorname{im}r,\ker s)
+\]
+で定める。括弧の順に像と核を記した。$vu,sr$ は非零で $uv=rs=0$ なので、
+この定義は可能である。$Z(H)=\operatorname{tr}((P_u-P_r)H)$ と置く。
+
+\begin{lemma}[二つの射影による行列式]
+\label{lem:two-mark-unit-determinant}
+$w,w'$ を座標軸に取り、基底と倍率を選べば
+\[
+ A=\begin{pmatrix}a&1\\b&h\end{pmatrix},\quad
+ AB=\begin{pmatrix}\lambda&\delta\\0&\mu\end{pmatrix},\quad
+ BA=\begin{pmatrix}\lambda&0\\b\delta&\mu\end{pmatrix},\qquad
+ S=\operatorname{diag}(\lambda,\mu),\qquad \mu=\lambda+h\delta .
+\]
+$b\delta\lambda\mu(ah-b)\ne0$ である。三段目の係数行列を $M$ とすると
+\[
+ \det M=\frac{\lambda^2(\det C\det D)^2}{\mu^2(ah-b)^4}
+          (b\delta)^8 Z(C)^4 Z(D)^4
+ \tag{2a}
+\]
+である。符号は下記の行と列の順を用いた。
+\end{lemma}
+\begin{proof}
+$\operatorname{im}v=\ker u=w$、$\operatorname{im}s=\ker r=(w')^\perp$ なので、
+$M_1=M_2=0$ は $AB,BA$ がそれぞれ $w,w'$ を保つことをいう。
+$S=FAB=YBA$ より $S$ もこの二直線を保つ。
+従って両積は上、下の三角行列で、非対角成分は単冪の非自明性から非零である。
+$AB\cdot A=A\cdot BA$ から $A_{12},A_{21}$ はともに非零となる。
+より詳しく、両積の対角成分はそれぞれ $S$ と等しく、左上の式から
+$(AB)_{12}A_{21}=A_{12}(BA)_{21}$ となる。
+両成分零なら右上の式から $A_{22}=0$ で矛盾する。
+対角共役で $A_{12}=1$ とすれば表示を得る。
+
+\paragraph{列と行の座標}
+$\operatorname{im}u,\operatorname{im}r$ が異なるとき、それぞれの第二列を
+$U$ の順序付き基底に取る。行列単位を $e_{ij}$ として
+\[
+ u=e_{12},\quad r=e_{22},\qquad
+ v=\begin{pmatrix}\delta/\mu&p\\0&0\end{pmatrix},\qquad
+ s=\begin{pmatrix}q&b\delta/\lambda\\0&0\end{pmatrix}.
+\]
+これは $vu=I-F,\ sr=I-Y^t$ の全解である。
+$C$ が非スカラーなら
+\[
+ C=\begin{pmatrix}c&d_0\\e&f_0\end{pmatrix},\quad D=xC+yI,\qquad
+ b\delta Z(C)=b\delta(c-f_0)+be\mu p-d_0\lambda q,\quad Z(D)=x Z(C).
+\tag{2b}
+\]
+実際 $P_u$ は $u$ の第二列と $v$ の第一行の積を $\delta/\mu$ で割ったもの、
+$P_r$ についても同様である。
+
+\paragraph{恒等式の検算}
+\path{computations/verify_two_mark_unipotent.py} で
+$a,b,h,\lambda,\delta$ と $c,d_0,e,f_0,x,y,p,q$ を独立な不定元とする。
+補題\ref{lem:two-mark-singular-centralizer}から八ブロックを戻し、
+定理\ref{thm:two-simple-block-products}の両積を照合する。
+三段目の列は $X,Y,Z,T$ の順（ここで $Y,Z$ は未知の行列値写像）、
+引数を先にして各行列は行優先とする。行は残る三引数の添字を辞書順とし、
+各組で $q$ の位置 $0,1,2,3$ の順に取る。
+整数係数多項式の対で有理関数を表し、行と列を入れ替えた符号を含め
+全32主元の積と (2a) を分母を払って比較する。
+計算途中の主元の非消滅は特殊値には要求しない。
+
+$U$ の基底変更で両辺は不変である。実際、変数の $X,Z$ は互いに双対な
+引数変更で、$Y,T$ は共役であり、行でも位置0と2の法方向の行列式が相殺する。
+二つの第二列はそれぞれ任意の非零列で、第一行は指定の非零対合値を持つ
+アフィン直線を動く。従って異なる像の部分は稠密であり、射影の分母は常に非零である。
+可換対も $C$ 非スカラーの部分が稠密である
+（$C$ がスカラーなら $D$ に可換な非スカラー行列の倍を加える）。
+よって行列式の等式は全域に延びる。
+\end{proof}
+
+\begin{proposition}[単冪積の核次元の全層]
+\label{prop:two-mark-unit-kernel}
+前補題の仮定の下、補題\ref{lem:two-mark-singular-types}の証明冒頭の
+第一と第三の禁止条件を満たすとする。すなわち
+$\ker v\cap\ker s$ に $C,D$ の共通固有直線はなく、
+$\ker u^t\cap\ker r^t$ に $C^t,D^t$ の共通固有直線はない。
+このとき
+\[
+          \dim\ker M=4\bigl({\bf1}_{Z(C)=0}+{\bf1}_{Z(D)=0}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+位置1と3の交換で $C,D$ が交換される。
+新しい $u,r$ は $r(BA)^{-t},u(AB)^t$ で、
+$v,s$ には逆の変換がかかり、二つの射影が交換される。
+新しい $F,Y$ は $(BA)^tY^t(BA)^{-t},(AB)^t F^t(AB)^{-t}$ で、
+固定直線は $(w')^\perp,w^\perp$ である。
+よって片方だけスカラーなら $D$ をスカラーに取れる。
+
+\paragraph{一般階数からの下界}
+(2b) の座標で $x=0$ の一般階数は28、
+$Z(C)=0$ の一般階数は24である。
+前補題の計算でそれぞれ $x=0$ および
+\[
+ c=f_0-\frac{e\mu p}{\delta}+\frac{d_0\lambda q}{b\delta}
+\tag{2c}
+\]
+を代入し、有理関数体での消去後に残る全成分が零となることまで確かめる。
+後者は $h=0$ を除外しない一つのグラフである。
+従って各階数は特殊化で増えない。像が同じ場合も $x=0$ への特殊化はそのまま使える。
+両射影が異なれば $Z$ は非零線型形式なので、像の列を独立に動かしても
+$Z(C)=0$ を保つよう $C$ の一成分を解ける。
+両射影が等しければ共通の像を $C$ が保たないことが第三の禁止条件から従う
+（$D=xC+yI$）。従って像を固定して $v$ の第一行を対合値一定で動かすと
+$Z(C)$ の微分は非零であり、同様にこの行の成分で解ける。
+これで (2c) からの特殊化も得た。
+両行列ともスカラーなら第三の禁止条件から像は異なり、直接 (2c) が使える。
+
+\paragraph{消滅次数で決まる部分}
+二つの値が非零なら (2a) で十分である。
+$Z(C)\ne0,\ D=yI$ なら $x$ を動かして四重の零を得る。
+両行列が非スカラーで $Z(C)=0$ なら $x\ne0$ で、
+直前の議論により $Z(C)$ を一位で動かせるので八重である。
+両方スカラーなら $Z\ne0$ であり、$Z(H)\ne0$ なる $H$ を選び
+$C,D$ に同じ $tH$ を加えると八重である。
+行列式の消滅次数は核次元以上なので各場合に等号となる。
+
+\paragraph{一方がスカラーで両方の値が零}
+$C$ は非スカラー、$D=yI,\ Z(C)=0$ とする。
+ここでは $h=0,1$ の二表示で十分である。
+$h\ne0$ の場合、位置0と2の $q$ の逆倍率で $A,B$ を $A/h,hB$ とし、
+対角共役で $A_{12}=1$ に戻す。これらの変換は二つの射影と核次元を保つ。
+次の各表示で上記スクリプトは24次小行列式を一つ選び、その分子と分母が
+指定した単元の積の冪を割ることを有理数体上で検算する。
+途中の主元による除外はない。共通の単元は
+$b,\delta,\lambda,\mu,ah-b,y,\det C$ である。
+
+像が異なれば (2c) を使い、$T=b\delta f_0+d_0\lambda q$ とする。
+$d_0e\ne0$ では $T$ 非零と零を分け、後者では
+$f_0=-d_0\lambda q/(b\delta)$ を代入する。このとき
+$\det C=-d_0e(b\delta^2-\lambda\mu pq)/(b\delta^2)$ なので括弧は単元である。
+$d_0=0$ なら $e\ne0$ で $p$ の零非零、$e=0$ なら $d_0\ne0$ で
+$q$ の零非零を分ける。いずれも $c,f_0$ は単元であり、
+これで六表示となる。
+
+像が同じなら $Z(C)=0$ から射影も同じである。
+実際、二つの射影の差が非零なら $Z(C)=0$ は共通像の保存を意味してしまう。
+共通像と共通核を座標軸に取れば
+\[
+ u=e_{12},\quad r=t e_{12},\qquad
+ v=(\delta/\mu)e_{11},\quad s=(b\delta/(\lambda t))e_{11}.
+\]
+二つの禁止条件から $d_0,e$ はともに非零であり、$t$ も単元である。
+これを第七の表示とする。以上で14表示すべての階数下界が得られた。
+\end{proof}
+
+\subsection{未知成分での等号の場合}
 \begin{theorem}[重根1は現れない]
 \label{thm:two-mark-unit-trace}
 未知の一般有限非対称成分の幾何学的一般点で $d=8+l$ の許容二印では
@@ -116,7 +272,17 @@ $w,w'$ には異なる固有値を割り当てる。
 $A$ を自由に選べばよい。各分解の既約三次元族と一般の可換対を加えても
 既約である。分解に用いる階数1行列の列と行は局所的に選べるからである。
 
-\paragraph{残る二十次元族の二次式}
+\paragraph{残る二十次元族の行列式}
+補題\ref{lem:two-mark-unit-determinant}で一般には三段目が可逆である。
+実際 $a=0,\ b=h=\lambda=\delta=1,\ p=q=0$、
+$C=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right),\ D=C+I$ なら
+$\det M=25/4$ となる。従って二十次元には達しない。
+さらに命題\ref{prop:two-mark-unit-kernel}により、許容二印で $d=8+l$ なら
+この族の中で $l=0,\ Z(C)=Z(D)=0$ が必要である。以上で重根を排除した。
+\end{proof}
+
+\paragraph{核が跳ぶ点での独立な検算}
+次の計算は上記の一般点の排除には不要である。
 (2) の $A,B$ と
 \[
 \begin{gathered}
@@ -134,8 +300,9 @@ $AB=\operatorname{diag}(2,3)$ で $w=ke_1,\ w'=k(-1,1)^t$ となり、
 \path{computations/verify_two_mark_unit_trace.py} で
 $\mathbb F_{101}$ 上の三段目の階数は24、
 核の基底と二基底の和から取り出した四段目の二次係数の階数は7となる。
-従って標数零の一般点で三段目の階数は24以上である。
-24を越せば核次元が足りず、24なら同じ非零小行列式で核を基底化でき、
-二次係数は一般に階数7以上となる。
-これは $Q_4(N)\subset U$ に反する。以上で重根を排除した。
-\end{proof}
+同じ点で標数零でも三段目の階数は24、二次係数の階数は7で、
+$V_1,V_2$ は独立でいずれもその像の線型包に入る。
+さらに基底座標 $(1,\ldots,8)$ での微分は階数7なので、
+この点での $Q_4$ は七次元の線型包に支配的である。
+ここでは三段目の行列の既約行階段形で自由列の昇順に核の基底を取る。
+二つの定数項の定義は補題\ref{lem:two-mark-scaling}の直前による。

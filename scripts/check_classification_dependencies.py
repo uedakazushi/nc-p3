@@ -88,6 +88,8 @@ def main():
         ('cor:finite-generic-no-opposite-zero', 'prop:finite-pair-twist-bound'),
         ('prop:finite-pair-twist-bound', 'lem:five-common-edge-relations'),
         ('cor:finite-generic-axis', 'prop:finite-axis-differential'),
+        ('thm:two-mark-unit-trace', 'lem:two-mark-unit-determinant'),
+        ('thm:two-mark-unit-trace', 'prop:two-mark-unit-kernel'),
         ('thm:two-mark-nine', 'lem:two-mark-simple-column'),
         ('lem:two-mark-simple-column', 'prop:two-mark-column-pencil'),
         ('prop:two-mark-column-pencil', 'lem:two-mark-column-fixed'),

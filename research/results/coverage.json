@@ -26522,14 +26522,18 @@
         "TWO-MARK-SINGULAR-TYPES",
         "TWO-SIMPLE-NORMAL-BASE",
         "TWO-MARK-MINIMAL-TWENTY",
-        "TWO-MARK-ALL-SPECTRA"
+        "TWO-MARK-ALL-SPECTRA",
+        "TWO-MARK-UNIT-DETERMINANT",
+        "TWO-MARK-UNIT-KERNEL",
+        "TWO-MARK-EQUALITY-WEIGHTS"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Count the unipotent product fibers and use one liftable rank certificate on the remaining irreducible family."
+        "date": "2026-12-14",
+        "scope": "The remaining dimension twenty family is irreducible. A nonzero determinant 25/4 on it excludes equality. The old point of rank 24 is a separate check."
       },
       "verification": [
-        "python3 computations/verify_two_mark_unit_trace.py"
+        "python3 computations/verify_two_mark_unit_trace.py",
+        "python3 computations/verify_two_mark_unipotent.py"
       ]
     },
     {
@@ -35407,6 +35411,41 @@
       },
       "verification": [
         "python3 computations/verify_two_mark_one_line.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-UNIT-DETERMINANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "可換なC,D、E=I、異なる固定直線を持つ非自明単冪F,Y、M₁=M₂=0の底で、三段目の行列式は単元倍のZ(C)⁴Z(D)⁴。Zは二つの射影の差との跡対合。",
+      "proof": "sections/finite_two_mark_unit_trace.tex:lem:two-mark-unit-determinant",
+      "dependencies": [
+        "TWO-MARK-TRACE-RATIO",
+        "TWO-MARK-SINGULAR-CENTRALIZER",
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compute in the rational function field and extend the identity to dependent image columns and scalar matrices by density. The chart h=0 includes repeated eigenvalues."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_unipotent.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-UNIT-KERNEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "単冪積の行列式補題の底で第一・第三禁止条件を仮定。三段目の核次元はZ(C),Z(D)のうち消えるものの個数の4倍。",
+      "proof": "sections/finite_two_mark_unit_trace.tex:prop:two-mark-unit-kernel",
+      "dependencies": [
+        "TWO-MARK-UNIT-DETERMINANT",
+        "TWO-MARK-SINGULAR-TYPES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Specialize the generic ranks, bound nullity by the order of the determinant and check the pivot minors on all fourteen scalar-boundary charts."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_unipotent.py"
       ]
     }
   ]

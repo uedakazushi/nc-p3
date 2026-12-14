@@ -3,7 +3,51 @@ import numpy as np
 import verify_two_mark_dominance as w
 
 
+def rational_special_point():
+    from itertools import product
+    from sympy import Matrix, Poly, eye, symbols, zeros
+    from verify_two_mark_one_line import odd_matrix
+
+    A = Matrix([[1, 1], [1, 2]])
+    B = Matrix([[4, -3], [-2, 3]])
+    S = Matrix([[2, -1], [0, 3]])
+    C = Matrix([[3, 1], [7, 8]])
+    D = C + eye(2)
+    u = Matrix([[0, 2], [0, 5]])
+    v = Matrix([[8, -3], [0, 0]]) / 3
+    r = Matrix([[-3, 3], [-7, 7]])
+    s = Matrix([[5, -2], [5, -2]]) / 2
+    g, j = u*A, v*C
+    m, i = -C.inv()*g*B, -A.inv()*j*D
+    h, l = B.inv()*r.T, (B*A).T*s*D
+    f, k = -C.T*l.T*A.inv(), -D.inv()*r
+    assert u*v == r*s == u*A*B*v == r*(B*A).T*s == k*l-m*j == zeros(2)
+    odd = odd_matrix(A, B, C, D, C*D, S, g, h, i, j, k, l, f, m)
+    basis = Matrix.hstack(*odd.nullspace())
+    assert basis.shape == (32, 8)
+    xs = symbols("a:h")
+    vec = basis*Matrix(xs)
+    X, Y, Z, T = [[Matrix(2, 2, vec[j:j+4]) for j in (i, i+4)] for i in range(0, 32, 8)]
+
+    def bracket(left, right):
+        return left*right - right*left
+
+    indices = list(product(range(2), repeat=4))
+    Q = Matrix([(bracket(X[a], Z[c])[b, d]+bracket(Y[b], T[d])[a, c]).expand()
+                for a, b, c, d in indices])
+    V1 = Matrix([h[b, a]*f[c, d]-i[b, c]*g[a, d] for a, b, c, d in indices])
+    V2 = Matrix([k[a, b]*l[d, c]-j[b, c]*m[a, d] for a, b, c, d in indices])
+    assert V1.row_join(V2).rank() == 2
+    polynomials = [Poly(value, *xs) for value in Q]
+    coeff = Matrix([[poly.coeff_monomial(x*y) for j, x in enumerate(xs) for y in xs[j:]]
+                    for poly in polynomials])
+    assert coeff.row_join(V1).row_join(V2).rank() == 7
+    assert Q.jacobian(xs).subs(dict(zip(xs, range(1, 9)))).rank() == 7
+    print("PASS Q: odd rank 24, quadratic span and Jacobian rank 7, both constants inside")
+
+
 def verify():
+    rational_special_point()
     old = w.p
     w.p = p = 101
     try:

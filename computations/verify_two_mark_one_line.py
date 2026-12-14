@@ -35,10 +35,11 @@ def odd_rank(A, B, C, D, R, S, g, h, i, j, k, l, f, m):
 
 
 def odd_matrix(A, B, C, D, R, S, g, h, i, j, k, l, f, m):
-    assert R == C * D + g * i == D * C + h.T * f.T
-    assert S == A * B + j * m == B * A + k.T * l.T
-    assert B * h + k.T * D.T == zeros(2)
-    assert A * i + j * D == f * A + C.T * l.T == g * B + C * m == zeros(2)
+    for residual in (R - C * D - g * i, R - D * C - h.T * f.T,
+                     S - A * B - j * m, S - B * A - k.T * l.T,
+                     B * h + k.T * D.T, A * i + j * D,
+                     f * A + C.T * l.T, g * B + C * m):
+        assert all(cancel(value) == 0 for value in residual)
 
     def column(n):
         X, Y, Z, T = [[zeros(2), zeros(2)] for _ in range(4)]
