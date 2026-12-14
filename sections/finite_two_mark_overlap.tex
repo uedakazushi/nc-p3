@@ -233,7 +233,9 @@ $Z_{12}=Z_{21}=0$ とする。ここで二添字は (2) の列に戻る。
 Walsh成分 $\mathcal W$ のみである。
 \end{theorem}
 \begin{proof}
-別の成分なら上の二つの重なりの補題により (3)--(5) が使える。
+別の成分なら定理\ref{thm:two-mark-only-triangles}と定理\ref{thm:two-mark-line-triangle}で
+節冒頭の組を取る。補題\ref{lem:two-mark-overlap-neighbors}と
+補題\ref{lem:two-mark-overlap-opposite}により (3)--(5) が使える。
 底の像次元 $b_0$ は16以下である。実際、法方向の二空間で
 それぞれ順序付きの二直線を選び、局所的に基底を固定するので四自由度である。
 八つの固有値に加え、$\sigma=0$ なら四倍率、
@@ -245,10 +247,82 @@ $V_1$ は $xz$ 因子の独立な二行列 $e_2\chi^t,e_1\omega^t$ に
 実際 $A,S,c,a,\sigma$ は同じ倍率を受け、
 $G,H$ も同じ倍率、$I_*$ は逆倍率、$F$ は逆倍率の二乗を受ける。
 従って $V_1+V_2=0$ なら倍率で一次元増えるので $b_0\le15$ である。
-いずれも定理\ref{thm:two-mark-projective-cone}より $d\ge11$、
+従って $h=\dim\langle V_1+V_2\rangle$ の両場合で $b_0-h\le15$ である。
+成分の射影次元を $75+l$ と書くと $l\ge0$ だから、
+定理\ref{thm:two-mark-projective-cone}より $d\ge26+l-b_0+h\ge11$、
 系\ref{cor:two-mark-polar-rank}より隣接二組への射影は階数10以上であり、
-前補題に反する。定理\ref{thm:full-fifteen-component}と定理\ref{thm:walsh-full-component}よりWalsh成分自身は四辺有限な一般点を持ち、
+$\sigma\ne0$ でも $\sigma=0$ でも補題\ref{lem:two-mark-overlap-rank}に反する。
+定理\ref{thm:full-fifteen-component}と定理\ref{thm:walsh-full-component}よりWalsh成分自身は四辺有限な一般点を持ち、
 反対階数16の点を持つので一般に両反対非同定である。
+\end{proof}
+
+\subsection{有限対称窓での二つのモナドの比較}
+
+\begin{proposition}[対称部分空間上の百式]\label{prop:finite-axis-differential}
+四辺有限な標準有限Frobenius窓を $U,V,U,Z$ の順に取り、
+二つの $U$ の交換に対称で、反対階数は6を超えるとする。
+定理\ref{thm:finite-symmetric-instanton-monad}の両モナドの左端が部分束なら、
+$\operatorname{Sym}^2 U\otimes V\otimes Z$ 上の隣接階数6の百式の微分は、
+もう一方の反対位置を射影同定できないとき階数100、できるとき階数99である。
+特に前者の対称部分の階数スキームはアフィン次元60で滑らかである。
+後者については接次元61を主張する。
+\end{proposition}
+\begin{proof}
+対称性により二つの隣接切断は同一の階数条件である。
+$U,V$ および $U,Z$ の辺の関係の零化空間を $K_V,K_Z$ とする。
+階数6の単元小行列を選ぶと残りの十行十列のSchur補が百式を与え、
+微分は $K_V\times K_Z$ への制限である。従って余核の双対は
+\[
+ (K_V\otimes K_Z)\cap
+ \bigl(\textstyle\bigwedge^2 U^*\otimes V^*\otimes Z^*\bigr).
+\]
+これを二つの線型モナド $C_V,C_Z$ の中間コホモロジー束 $E_V,E_Z$ で計算する。
+微分を $a_i,b_i$ と書く。中央項の行列 $T:K_Z^*\to K_V$ が上の交叉に入ることは
+$b_V T b_Z^*=0$ と同値である。実際、二つの $U$ に同じ元を入れた二次式がこの積となる。
+従って $T b_Z^*$ の各列は $b_V$ の一次係数関係であり、
+$a_V$ の列がその基底なので $T b_Z^*=a_V P$ と一意に書ける。
+転置して同様に $b_V T=Q a_Z^*$ と一意に書ける。ゆえに交叉は
+双対モナド $C_Z^\vee$ から $C_V$ への鎖写像全体である
+（双対の微分は転置を取る規約とした）。
+
+内部Hom複体の各項は捩りが $-2$ 以上の直線束の直和なので高次コホモロジーがない。
+次数 $-1$ の項には大域切断がなく、鎖写像の空間はそのまま
+$\operatorname{Hom}(E_Z^*,E_V)$ に等しい。実際、両複体は次数零の束と擬同型であり、
+大域Hom複体の零次コホモロジーが導来Homの零次を計算する。
+両束は行列式自明な安定階数2束であるから、次元は
+$E_Z\simeq E_V$ のとき1、それ以外で零である。
+
+ここで束の同型は同じ射影空間上で取る。もし同型なら
+$H^1_*$ の乗法加群も同型で、次数零から一次への積の核 $K_V,K_Z$ が
+$V,Z$ の同定で一致する。従って位置0から見た位置1と3のグラフは一致する。
+四移動が点スキーム上で恒等であることから
+（定理\ref{thm:finite-cubic-separators}）、
+まさにこの同定がもう一方の反対位置の座標射を一致させる。
+逆にこの同定があれば定理\ref{thm:finite-opposite-product-gap}の交換対称性から $K_V,K_Z$ が対応し、線型モナドも同型になる。
+これで階数が求まり、階数100なら $160-100=60$ とJacobi判定から結論を得る。
+\end{proof}
+
+\begin{corollary}[一般点での軸の排除]\label{cor:finite-generic-axis}
+四辺有限なAS点を通る既約成分の幾何学的一般点で一組でも反対位置の同定があれば、
+成分は反転成分 $\mathcal B$ である。
+\end{corollary}
+\begin{proof}
+系\ref{cor:finite-as-minimal-component-unique}でこの一般点も四辺有限なAS点で、
+両軸があれば結論を得る。ちょうど一軸の場合は同じ系より成分の射影次元は75以上である。
+定理\ref{thm:finite-opposite-product-gap}で軸を揃えると反対階数は10以下である。
+系\ref{cor:finite-generic-no-opposite-zero}により反対核には純テンソルがない。
+特に対称核に階数2以下の非零元はない。実際、代数閉体上その二次式は
+一次式の積であり、対称化前の純テンソルも同じ値に写る。
+よって階数9以下なら系\ref{cor:all-defective-one-sym-finite}により両軸を持ってしまう。
+
+階数10では定理\ref{thm:finite-rank-ten-instanton-boundary}を両向きに使うと
+両モナドが束を与える。右端が全射で中間コホモロジーが局所自由なので
+左端の層単射は部分束である。命題\ref{prop:finite-axis-differential}により
+軸を揃えた表示の局所次元は射影で59である。
+軸を戻すには一位置の射影基底変更だけで足りるから、元の成分は高々
+$59+15=74$ 次元で矛盾する。厳密には階数100となる対称表示の開部分と
+$\mathrm{PGL}_4$ の積の像で幾何学的一般点を覆った。
+AS軌跡自体の開性も、特殊点での所属も必要ない。
 \end{proof}
 
 \begin{lemma}[有限辺を通る全成分]\label{lem:finite-pair-direct}
@@ -259,10 +333,9 @@ $G,H$ も同じ倍率、$I_*$ は逆倍率、$F$ は逆倍率の二乗を受け�
 \begin{proof}
 命題\ref{prop:as-components-generic-points}によりAS点を通る成分の生成点はASである。
 四辺有限性は開なので、その幾何学的一般点も四辺有限である。
-一組でも反対同定があれば定理\ref{thm:finite-symmetric-component-separation}を使い、
+この一般点で反対同定があれば系\ref{cor:finite-generic-axis}、
 なければ定理\ref{thm:two-mark-walsh-only}を使う。
-前者の証明で接次元3の部分を除く際は九次元二族の次元だけで足り、
-その成分所属を使わない。逆の存在は定理\ref{thm:walsh-full-component}と
+逆の存在は定理\ref{thm:walsh-full-component}と
 定理\ref{thm:reversible-component}の被約二十点の例による。
 \end{proof}
 

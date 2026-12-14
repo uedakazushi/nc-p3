@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "有限側 lem:finite-pair-direct を両反対非同定・反対同定に分け、次元評価が一般点にのみ必要な箇所と小さい台の扱いを照合する。次に全graded像とas4比較の固定入力を点検する。"
+      "next_action": "有限側の純テンソル排除に使う最大接次元の二族と異なる二印の次元評価を分離し、成分所属の証明を仮定せずに済むことを検査。二印の存在と三角形強制、全graded像とas4の固定仮定も監査する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "有限側 lem:finite-pair-direct を両反対非同定・反対同定に分け、次元評価が一般点にのみ必要な箇所と小さい台の扱いを照合する。次に全graded像とas4比較の固定入力を点検する。"
+      "next_action": "有限側の純テンソル排除に使う最大接次元の二族と異なる二印の次元評価を分離し、成分所属の証明を仮定せずに済むことを検査。二印の存在と三角形強制、全graded像とas4の固定仮定も監査する。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "有限側 lem:finite-pair-direct を両反対非同定・反対同定に分け、次元評価が一般点にのみ必要な箇所と小さい台の扱いを照合する。次に全graded像とas4比較の固定入力を点検する。",
+    "immediate_next_action": "有限側の純テンソル排除に使う最大接次元の二族と異なる二印の次元評価を分離し、成分所属の証明を仮定せずに済むことを検査。二印の存在と三角形強制、全graded像とas4の固定仮定も監査する。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "正次元の階数判定を有限Frobeniusの三定理へ直結。多項式窓で切片・Artin変形を分離し、星積とEuler降下から有理同変な完備環比較を適用。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "有限対称窓で両モナドが束なら微分階数は一軸100・二軸99。一般点で一軸だけの成分を直接排除し、二印の重なりと合わせ有限二成分被覆を短縮。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,19 +267,23 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "有限側 lem:finite-pair-direct を両反対非同定・反対同定に分け、次元評価が一般点にのみ必要な箇所と小さい台の扱いを照合する。次に全graded像とas4比較の固定入力を点検する。",
+      "first_action": "有限側の純テンソル排除に使う最大接次元の二族と異なる二印の次元評価を分離し、成分所属の証明を仮定せずに済むことを検査。二印の存在と三角形強制、全graded像とas4の固定仮定も監査する。",
       "seed_sources": [
         {
-          "path": "sections/polynomial_window_poisson_components.tex",
-          "label": "lem:polynomial-slice-artin"
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "prop:finite-axis-differential"
+        },
+        {
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "cor:finite-generic-axis"
         },
         {
           "path": "sections/global_component_coverage.tex",
           "label": "cor:extra-finite-component-period-one-trace-gate"
         },
         {
-          "path": "sections/finite_two_mark_overlap.tex",
-          "label": "lem:finite-pair-direct"
+          "path": "sections/finite_ternary_pair_dimension.tex",
+          "label": "cor:finite-generic-no-opposite-zero"
         }
       ],
       "assumptions": [
@@ -289,8 +293,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "正次元の階数判定を有限Frobeniusの三定理へ直結。多項式窓で切片・Artin変形を分離し、星積とEuler降下から有理同変な完備環比較を適用。",
-      "verification": "五次の純性から整性と局所完全交叉性、六次の印、七次の全整数上の基底輸送。両側複体の符号、Artin変形、星積の随伴次数環、導分降下と被約化を点検。",
+      "dependency_state": "有限対称窓で両モナドが束なら微分階数は一軸100・二軸99。一般点で一軸だけの成分を直接排除し、二印の重なりと合わせ有限二成分被覆を短縮。",
+      "verification": "百式の余核と鎖写像、束の同型から点グラフの同定、射影次元74と75の比較、二印の底と隣接射影の両不等式。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
