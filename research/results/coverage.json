@@ -28947,6 +28947,7 @@
       "statement": "The reduced completed polynomial slice has the natural Poisson tangent cone via commutators. Averaging an Euler derivation gives an equivariant formal identification matching the six branches.",
       "proof": "sections/polynomial_null_poisson.tex:lem:intrinsic-poisson-cone",
       "dependencies": [
+        "STAR-PRODUCT-TRANSVERSE",
         "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
         "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
         "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
@@ -28954,7 +28955,7 @@
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Uses the abstract reduced comparison of Pym. No equivariance or prescribed derivative of the external comparison is assumed."
+        "scope": "Reduce the algebraic scheme comparison using excellence. Six branches and global labels still use the foliation and family classification."
       },
       "verification": [
         "python3 computations/verify_polynomial_poisson_dimensions.py",
@@ -29813,9 +29814,9 @@
       "id": "STAR-PRODUCT-TRANSVERSE",
       "status": "proved_under_stated_hypotheses",
       "statement": "Ordinary affine formality followed by the four-position slice yields a scheme-level formal comparison with unimodular quadratic Poisson tensors at the polynomial point, with commutator differential. The comparison can be taken equivariant over Q.",
-      "proof": "sections/polynomial_twist_germs.tex:lem:star-product-transverse",
+      "proof": "sections/polynomial_window_poisson_components.tex:lem:star-product-transverse",
       "dependencies": [
-        "sections/polynomial_window_poisson_components.tex:sec:polynomial-poisson-slice",
+        "POLYNOMIAL-SLICE-ARTIN",
         "sections/unrestricted_doublet_deformations.tex:sec:unrestricted-doublet"
       ],
       "dependency_review": {
@@ -30973,25 +30974,15 @@
         "AUTOMATIC-SURFACE-AND-LOW",
         "sections/all_as_semistability.tex:thm:all-as-semistable",
         "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
-        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
-        "sections/pure_curve_finite_defect.tex:prop:embedded-fixed-length",
-        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
-        "sections/elliptic_quintic_cubic_overlaps.tex:thm:elliptic-quintic-torsion",
-        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
-        "sections/singular_integral_quintic_exclusion.tex:thm:singular-integral-quintic-exclusion",
-        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor",
-        "sections/double_twisted_cubic_exclusion.tex:thm:double-twisted-cubic-exclusion",
-        "sections/smooth_sextic_exclusion.tex:thm:smooth-sextic-exclusion",
-        "sections/singular_sextic_normalization.tex:thm:singular-sextic-normalization",
-        "sections/integral_sextic_exclusion.tex:thm:integral-sextic-exclusion",
-        "sections/binary_sextic_exclusion.tex:thm:binary-sextic-exclusion",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "INTEGRAL-QUINTIC-AUTOMATIC",
+        "SEXTIC-LOW-MARK",
         "sections/septic_point_curves.tex:prop:commuting-three-point-graph",
-        "SEPTIC-LINEAR-SYZYGY",
-        "SEPTIC-OPPOSITE-ZERO"
+        "SEPTIC-LINEAR-SYZYGY"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the AS-independent syzygy and opposite cubic tests and the indicated AS-independent portions of the lower-degree proofs."
+        "scope": "The four marks and low-degree test leave degrees 5, 6, 7. Apply the finite Frobenius results directly. The separate older comparisons and their computations are auxiliary."
       },
       "verification": [
         "python3 computations/verify_binary_sextic_exclusion.py",
@@ -35100,6 +35091,22 @@
       },
       "verification": [
         "python3 computations/verify_ore_projective_quotient.py"
+      ]
+    },
+    {
+      "id": "POLYNOMIAL-SLICE-ARTIN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "多項式窓の横断切片と接空間、生成空間を固定したArtin変形および両側解消の符号。",
+      "proof": "sections/polynomial_window_poisson_components.tex:lem:polynomial-slice-artin",
+      "dependencies": [
+        "sections/unrestricted_doublet_deformations.tex:sec:unrestricted-doublet"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "二切断の接空間、Etale切片、Artin平坦性と次数付き跡。Poisson分類を使わない。"
+      },
+      "verification": [
+        "python3 computations/verify_polynomial_rotation_tangent.py"
       ]
     }
   ]

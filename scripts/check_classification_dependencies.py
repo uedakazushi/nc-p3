@@ -66,12 +66,20 @@ def main():
         ('thm:finite-generic-reduced', 'lem:long-site-uniform-corner'),
         ('thm:marked-opposite-eight', 'lem:ternary-net-commutator'),
         ('thm:polynomial-null-poisson', 'lem:intrinsic-poisson-cone'),
+        ('lem:intrinsic-poisson-cone', 'lem:star-product-transverse'),
+        ('lem:star-product-transverse', 'lem:polynomial-slice-artin'),
+        ('thm:polynomial-poisson-slice', 'lem:star-product-transverse'),
+        ('thm:positive-rank-recognition', 'thm:integral-quintic-automatic'),
+        ('thm:positive-rank-recognition', 'cor:sextic-low-mark'),
+        ('thm:positive-rank-recognition', 'thm:septic-linear-syzygy'),
         ('thm:twenty-point-distinct-companion', 'lem:normal-parameter-six-test'),
     ]:
         assert reference in nodes[owner]['proof_refs']
     assert 'computations/verify_twenty_point_companion.py' in nodes['thm:twenty-point-distinct-companion']['scripts']
     assert 'thm:quotient-socle-recognition' in nodes['cor:finite-walsh-socle']['proof_refs']
     assert 'thm:equal-normal-moment' in nodes['cor:finite-walsh-twelve']['proof_refs']
+    assert not {'thm:polynomial-poisson-slice', 'lem:intrinsic-poisson-cone'} & set(nodes['lem:star-product-transverse']['proof_refs'])
+    assert 'thm:singular-integral-quintic-exclusion' not in nodes['thm:positive-rank-recognition']['proof_refs']
     ctx = report['context']
     assert 'thm:rank-fifteen-all-ordinary' in ctx['statement_refs']
     assert 'thm:nonfinite-double-saturation' not in ctx['statement_refs']

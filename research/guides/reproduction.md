@@ -8,6 +8,10 @@
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
 
+## 正次元辺と多項式窓
+
+正次元判定の五次・六次・七次と星積から切片への参照を `python3 scripts/check_classification_dependencies.py` で検査する。両側解消と星積の証明は [多項式窓](../../sections/polynomial_window_poisson_components.tex)。
+
 ## 量子射影商
 
 `python3 computations/verify_ore_projective_quotient.py` で面値、導手とそのノルム、曲線の交叉を検算する。正規化射と完備局所環は [Ore商](../../sections/ore_projective_quotient.tex)。
