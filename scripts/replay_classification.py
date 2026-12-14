@@ -14,6 +14,8 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'thm:trisecant-walsh-divisor',
+    'cor:axis-failure-three', 'thm:single-axis-all-ambient', 'thm:reflection-form-pairs',
     'prop:axis-quartic-pencil', 'thm:finite-axis-forms',
     'cor:opposite-edge-finiteness',
     'thm:optimal-period-one-spectra', 'thm:optimal-spectra',

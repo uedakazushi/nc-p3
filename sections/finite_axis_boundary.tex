@@ -1,0 +1,170 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二軸での階数判定と一軸の全境界の所属}
+\label{sec:finite-axis-boundary}
+以下も四辺有限な標準有限Frobenius窓を取る。
+二軸なら $U,V,U,V$ に揃え、今度は\emph{同じ}辺で
+$U,V$ の順と $V,U$ の順に定理\ref{thm:finite-axis-forms}の交代方程式を解く。
+解空間が零なら階数を0と書く。軸数にかかわらず
+$U$ を軸として先に取るときの二元商は、$U^*$ 全体を三次文字とするものを指す。
+
+\begin{lemma}[二元商も含むモナドの上界]\label{lem:axis-universal-hom}
+対称軸 $U$ があり反対階数が6を超えるとする。$U,V$ の辺で
+$bTb^*=0$ を満たす $T:K^*\to K$ は対称性を課さなくても高々一次元をなす。
+二元商がある場合にはその直線は交代階数6であり、インスタントン層の特異商は
+次数3の成分としてねじれ三次を持つ。二元商がなく層が束でもない場合、
+非零解があればその階数は8である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:finite-symmetric-instanton-monad}のモナドを $C$、
+層を $E$、反射包を $F$、商を $Q$ とする。
+補題\ref{lem:finite-joint-monad-bound}の鎖写像の計算により
+全解は $\operatorname{Hom}_{D^b}(C^\vee,C)$ に同定される。
+束なら安定性から一次元で、交代階数10である。
+
+$Q\ne0$ とする。定理\ref{thm:finite-rank-ten-instanton-boundary}の
+有限射影で $f_*Q(-1)=\mathcal O^d$、$d=3,4$ であり、
+残りの二座標の一次行列の四係数の最小非零不変空間は次元3か4である。
+次元3なら対応する部分層はねじれ三次上にあり、二元商がある。
+$d=4$ なら $F=2\mathcal O$ である。$d=3$ なら
+$H^0(F)=0$ を確認する。実際、$H^0(Q(-1))$ の三文字と四文字との積は
+$H^0(Q)$ を経て $H^1(E)$ に入り、二元商により階数6である。
+圧縮により失われる関係は純関係となるので、ここで像の次元は落ちない。
+$h^0(Q)=6$ と $H^0(E)=0$ から従う。従ってこのときは $F$ は安定である。
+
+両場合とも $\operatorname{Hom}(F^*,E)=0$ である。安定な場合は
+$F^*\simeq F$ と $E\subsetneq F$ を使う。
+従って定理\ref{thm:finite-symmetric-single-direction}の導来双対の議論により、
+全解空間は $\operatorname{Hom}(Q^D,Q)$ の商である。
+このHomは直像の四係数の転置表現から元の表現への絡作用素である。
+既約ならSchurの補題が適用できる。
+残る場合、四次元表現は既約三次元を含み商は一次元で、一次元部分表現を持たない。
+従って転置側の一次元部分は全ての射で消え、残る既約三次元の像は零か元の三次元部分に限る。
+ここでもHomは高々一次元である。
+
+$d=4$ で既約の場合に非零射があれば、係数行列を $A,B$ として
+$AJ=JA^t,\ BJ=JB^t$ を満たす可逆定数行列 $J$ がある。
+命題\ref{prop:axis-nonbinary-form}と同じ八列 $b_0=(zI-A,wI-B)$ に対して
+\[
+       b_0\begin{pmatrix}0&J\\-J&0\end{pmatrix}b_0^t=0
+\]
+だから解は階数8である。二元商があれば五括弧の積の階数6の解があるので
+この場合も束の場合も起きず、最小不変空間は三次元である。
+逆に二元商がなければ最小三次元は起きない。
+\end{proof}
+
+\begin{theorem}[反転点での二方向の判定]\label{thm:reflection-form-pairs}
+四辺有限な二軸窓では、二方向の階数は次の表で尽きる。成分はAS部分での所属を記す。
+\[
+\begin{array}{c|c}
+  \text{順序を除く階数対}&\text{判定}\\ \hline
+ (0,0)&\text{AS、}\mathcal B\text{ のみ}\\
+ (8,8)&\text{AS、}\mathcal B\cap\mathcal W\\
+ (6,8)&\text{非AS、一方向の二元商}\\
+ (6,6)&\text{非AS、両方向の二元商}
+\end{array}
+\]
+どちらの向きでも階数6の像からその二元商の圧縮核が復元できる。
+\end{theorem}
+\begin{proof}
+ASの場合、反対階数6なら定理\ref{thm:finite-symmetric-single-direction}、
+他は定理\ref{thm:bisymmetric-six-or-eight}から反対階数8である。
+後者で双方の層は定理\ref{thm:finite-reflection-curve-sheaf}により束でなく、
+二元商は定理\ref{thm:bisymmetric-two-length-test}で排除される。
+補題\ref{lem:axis-universal-hom}と定理\ref{thm:finite-walsh-reflection-test}で上二行を得る。
+
+非ASなら定理\ref{thm:binary-apolar-rank-test}の反対階数8の場合である。
+二元商を持つ向きについては前補題と定理\ref{thm:finite-axis-forms}の復元を適用する。
+逆向きに商がないとする。定理\ref{thm:binary-reverse-orientation}の記号で
+$\ell\in P_2$ と $c\in P_4$ は互いに素である。
+四次の四空間 $D=\ell P_2+kc$ を使い、三文字に追加の一文字を加えた側を
+$(p,a)\mapsto\ell p+ac$ で $D$ に移す。
+この側を第一因子とした積は $D\otimes P_3\to P_7$ を経る。
+実際、定理\ref{thm:binary-secant-obstructions}の追加項を $L=G^{-1}H_{5,3}(Y)$ と書けば
+$L(\ell r)=cr$ ($r\in P_1$) である。従って
+$\ell h+cq=0$ ($h\in P_5,q\in P_3$) なら $q=\ell r,\ h=-cr$、
+すなわち $h+L(q)=0$ となる。
+$D$ は基点自由で、積は全射である。
+命題\ref{prop:axis-nonbinary-form}の直像対合は、基点自由な四次の四空間と
+$P_3$ について同じ階数8の解を与える。ここでは
+$\mathbb P^1$ 上で $D$ 内の一般の二式を射影に取り、
+他の二式の作用を使うだけであり、四次写像が閉埋込みである必要はない。
+上界から階数が決まる。
+\end{proof}
+
+\paragraph{計算。}
+\path{computations/finite_rank_recognition.py} では、有限側に軸があれば
+一軸でも二軸でも60行45列を二回解き、零解または一本の階数を読む。
+両対称の二次錐による判定も独立の比較用に残す。
+\path{computations/verify_finite_axis_boundary.py} が表の全行を有理数上で検算する。
+完全対称な例、節点の二例、片方向と両方向の二元商を用い、
+二軸の入替えと基底変更を含めて錐の検査に照合する。
+
+\begin{theorem}[一軸の全点を通る成分]\label{thm:single-axis-all-ambient}
+四辺有限で軸が一つだけなら、非AS点を含め、二隣接切断階数6のアフィンスキームは
+滑らかな次元76で、通る既約成分は $\mathcal W$ だけである。
+\end{theorem}
+\begin{proof}
+AS点は系\ref{cor:finite-single-axis-ambient-smooth}による。
+非AS点で二辺の層を $E_i$、反射包を $F_i$、商を $Q_i$ と書く。
+まず固定軸上の百式の微分が全射であることを示す。
+命題\ref{prop:finite-axis-differential}の鎖写像による記述で、
+微分の余核の双対は
+\[
+    \operatorname{Hom}_{D^b}(\mathbf R\mathcal Hom(E_2,\mathcal O),E_1)
+\]
+である。ここまでの計算は左端の層としての単射で足りる。
+定理\ref{thm:axis-rank-pairs}で第2側の階数を8か10に取れる。
+8なら $F_2=2\mathcal O$ なので $\operatorname{Hom}(F_2^*,E_1)=0$。
+10なら $F_2=E_2$ は安定で、第1側の階数は6である。
+補題\ref{lem:axis-universal-hom}の証明により $F_1$ は自明または
+第二Chern類1の安定束なので、やはり $\operatorname{Hom}(F_2^*,E_1)=0$ である。
+
+従って同じ導来双対の議論で $\operatorname{Hom}(Q_2^D,Q_1)=0$ を示せばよい。
+第2側が束なら明らかである。階数8ならその商は滑らかな有理四次上にある。
+第1側が階数6なら特異商にはねじれ三次があり次数は高々4なので、この有理四次は成分ではない。
+双方8なら二つの有理四次は同じ滑らかな核曲面上で互いに異なる型
+$(1,3),(3,1)$ を持つ。実際、定理\ref{thm:axis-rank-pairs}の二つの代入で得る
+八列空間はそれぞれの交代形式の像であり、命題\ref{prop:axis-quartic-pencil}の
+余核の台として両曲線が戻る。命題\ref{prop:axis-nonbinary-form}の
+特異商から得る八列も同じ像なので、これが各特異商の台に等しい。
+よっていずれも像は高々点支持となり、純性から零である。
+
+これで固定軸の接次元は $160-100=60$ となる。
+系\ref{cor:finite-single-axis-ambient-smooth}の二辺の差による上界は、
+定理\ref{thm:hilbert-edge-triple-obstruction}の有限Frobenius条件と
+命題\ref{prop:hilbert-edge-birational}の平方根の接空間を使う。
+後者の次元は定理\ref{thm:finite-axis-forms}で1である。
+従って軸の射影枠15と差の1を加えて全接次元は76以下である。
+系\ref{cor:finite-component-dimension-bound}の下界に達するから滑らかである。
+\path{computations/verify_finite_axis_boundary.py} では
+一軸の二元二例で微分階数100、二軸の非零方向の例で両側99も確認する。
+
+二元商があれば定理\ref{thm:binary-global-component}と
+定理\ref{thm:walsh-full-component}によりこの唯一の成分は $\mathcal W$ である。
+残る $(8,8)$ の場合、位置を固定して一方に階数8を持つ族は
+命題\ref{prop:axis-quartic-pencil}により全枠を戻して既約で、
+同じ族に $(8,6)$ の点がある。この点を通る成分がただ一つなので族全体がそこに入る。
+\end{proof}
+
+\begin{corollary}[一軸に制限した失敗集合]\label{cor:axis-failure-three}
+軸位置を固定した四辺有限一軸部分で、非AS集合にはちょうど三つの既約成分がある。
+いずれも添字保持同型を除いて次元13である。各辺で階数6を課す二つは互いに交わらない。
+第三は両階数が8以下の部分であり、前二者とそれぞれ $(6,8),(8,6)$ で交わる。
+両交叉は既約で同型類の次元12である。以上は被約集合の主張である。
+\end{corollary}
+\begin{proof}
+軸の解直線は小行列で局所的に復元できるので階数上限は閉条件である。
+定理\ref{thm:axis-rank-pairs}で三閉集合は非AS集合を尽くし、
+各々に他の二つにない点がある。二元商の二つについては
+定理\ref{thm:binary-linear-complex}を使う。
+残る閉集合では一方を8に固定すれば命題\ref{prop:axis-quartic-pencil}の族である。
+二つの族は共通の非空開集合 $(8,8)$ を持つため合併も既約である。
+
+各交叉は定理\ref{thm:binary-linear-complex}の $e=1$ に等しい。
+パラメータは公約一次式と基点自由な二次式の二平面で次元3、
+その上で $L$ が次元16のベクトル束を動く非空開部分である。
+第四文字変更4と二元射影群3を除く。
+定理\ref{thm:finite-axis-forms}で印は一意であり、
+定理\ref{thm:all-finite-windows-semistable}で非AS点の射影安定群は有限である。
+従って次元は $19-4-3=12$ である。
+\end{proof}

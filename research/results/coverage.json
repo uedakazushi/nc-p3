@@ -36224,6 +36224,126 @@
       "verification": [
         "computations/verify_axis_quartic_pencil.py"
       ]
+    },
+    {
+      "id": "AXIS-UNIVERSAL-HOM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限で対称軸を持ち反対階数が6を超えれば、二元商の有無にかかわらず共同モナド解は高々一方向。",
+      "proof": "sections/finite_axis_boundary.tex:lem:axis-universal-hom",
+      "dependencies": [
+        "FINITE-JOINT-MONAD-BOUND",
+        "FINITE-SYMMETRIC-SINGLE-DIRECTION",
+        "AXIS-NONBINARY-FORM",
+        "sections/finite_symmetric_instanton_monad.tex:thm:finite-symmetric-instanton-monad",
+        "sections/finite_rank_ten_instanton_boundary.tex:thm:finite-rank-ten-instanton-boundary"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the stable hull or the trivial hull and the multiplicity-one cubic part."
+      }
+    },
+    {
+      "id": "REFLECTION-FORM-PAIRS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限二軸で一辺の二向きはASなら(0,0)か(8,8)、非ASなら順序を除き(6,8)か(6,6)。",
+      "proof": "sections/finite_axis_boundary.tex:thm:reflection-form-pairs",
+      "dependencies": [
+        "AXIS-UNIVERSAL-HOM",
+        "FINITE-AXIS-FORMS",
+        "sections/distinct_factor_rigidity.tex:thm:bisymmetric-six-or-eight",
+        "sections/finite_reflection_curve_sheaf.tex:thm:finite-reflection-curve-sheaf",
+        "sections/finite_walsh_reflection_test.tex:thm:finite-walsh-reflection-test",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/binary_reverse_orientation.tex:thm:binary-reverse-orientation",
+        "sections/binary_secant_obstructions.tex:thm:binary-secant-obstructions"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The reverse projection needs a base point free quartic system only. Compare with the conic test."
+      },
+      "verification": [
+        "computations/verify_finite_axis_boundary.py"
+      ]
+    },
+    {
+      "id": "SINGLE-AXIS-ALL-AMBIENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限一軸の全点で隣接切断階数スキームはアフィン次元76で滑らか。成分はWalshだけ。",
+      "proof": "sections/finite_axis_boundary.tex:thm:single-axis-all-ambient",
+      "dependencies": [
+        "AXIS-UNIVERSAL-HOM",
+        "AXIS-RANK-PAIRS",
+        "AXIS-QUARTIC-PENCIL",
+        "FINITE-AXIS-FORMS",
+        "sections/reflection_local_equations.tex:cor:finite-single-axis-ambient-smooth",
+        "sections/finite_two_mark_overlap.tex:prop:finite-axis-differential",
+        "sections/finite_hilbert_double_locus.tex:thm:hilbert-edge-triple-obstruction",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/binary_global_component.tex:thm:binary-global-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cross Hom vanishes by purity and distinct support types. Use both tangent bounds and irreducibility."
+      },
+      "verification": [
+        "computations/verify_finite_axis_boundary.py"
+      ]
+    },
+    {
+      "id": "AXIS-FAILURE-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定位置でちょうど一軸の有限非AS集合は三成分。安定軌道を除き各13次元で二交叉が各12次元。",
+      "proof": "sections/finite_axis_boundary.tex:cor:axis-failure-three",
+      "dependencies": [
+        "SINGLE-AXIS-ALL-AMBIENT",
+        "AXIS-RANK-PAIRS",
+        "AXIS-QUARTIC-PENCIL",
+        "FINITE-AXIS-FORMS",
+        "sections/binary_linear_complex.tex:thm:binary-linear-complex",
+        "sections/finite_window_semistability.tex:thm:all-finite-windows-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Reduced loci. The rank six plane recovers the marking."
+      }
+    },
+    {
+      "id": "TRISECANT-QUADRIC-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの四次有理正規曲線に共通な二次式が一本となる射影変換は既約な20次元をなす。",
+      "proof": "sections/trisecant_walsh_divisor.tex:lem:trisecant-quadric-incidence",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare the rank five incidence with the dimension bounds for ranks three and four. Nonemptiness checked by the common quadric sample."
+      },
+      "verification": [
+        "computations/verify_trisecant_walsh_divisor.py"
+      ]
+    },
+    {
+      "id": "TRISECANT-WALSH-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限Frobenius標準中間座標の全許容値はWalshに属し非AS。射影閉包は次元74の因子、一般に無軸で添字保持同型を除き14次元。",
+      "proof": "sections/trisecant_walsh_divisor.tex:thm:trisecant-walsh-divisor",
+      "dependencies": [
+        "TRISECANT-QUADRIC-INCIDENCE",
+        "sections/trisecant_middle_simple_obstruction.tex:thm:trisecant-middle-simple-obstruction",
+        "sections/degree_twenty_hankel_pairs.tex:thm:exclude-degree-twenty-hankel-pairs",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/finite_two_mark_dominance.tex:cor:two-mark-open-walsh",
+        "sections/graph_failure_boundary.tex:thm:graph-open-and-failure",
+        "sections/finite_window_semistability.tex:thm:all-finite-windows-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Lift two simple marks modulo 17. Check open chart conditions and characteristic zero upper bounds separately. Use the smooth source for the differential image."
+      },
+      "verification": [
+        "computations/verify_trisecant_walsh_divisor.py"
+      ]
     }
   ]
 }

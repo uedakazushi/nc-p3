@@ -469,6 +469,12 @@ verify_smooth_sextic_exclusion.py
 verify_positive_rank_recognition.py
 ```
 
+### 有限窓の失敗集合
+
+`python3 computations/verify_finite_axis_boundary.py` で[両向きの階数対](../../sections/finite_axis_boundary.tex)を有理数上で二次錐と比較する。
+`python3 computations/verify_trisecant_middle_simple_obstruction.py` は単純表現の検算、
+`python3 computations/verify_trisecant_walsh_divisor.py` は同じ標本での[所属と次元](../../sections/trisecant_walsh_divisor.tex)の検算である。後者は法17で二印の単純性、開条件、接写像の階数を調べる。標数零への移行と全許容値への拡張は本文による。
+
 ### 有限一軸の判定
 
 `python3 computations/verify_finite_axis_forms.py` で[二つの交代形式](../../sections/finite_axis_forms.tex)の階数対 (6,10), (6,8), (10,10) を有理数上で再現する。位置と基底を変えて認識を繰り返す。二元商の圧縮核は階数6の像の第二支持の零化空間。無軸の場合は従来の中心検査を使う。

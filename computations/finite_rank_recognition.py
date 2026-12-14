@@ -4,7 +4,7 @@ Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
 one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
-finite_axis_forms}.tex.
+finite_axis_forms,finite_axis_boundary}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -391,7 +391,7 @@ def binary(cut, relations):
     return any(a.rank() == 3 and conic_test(a, relations) for a in cones)
 
 
-def bisymmetric(w):
+def bisymmetric_by_conics(w):
     perms = list(product(I, repeat=2))
     cut = sp.Matrix([[w[4*i+j, 4*k+l] for j, l in perms] for i, k in perms])
     rel = [c.reshape(4, 4) for c in w.columnspace()]
@@ -420,11 +420,24 @@ def axis_form(w):
     if not basis.shape[0]:
         return sp.zeros(16)
     if basis.shape[0] != 1:
-        raise ValueError("Expected a finite single-axis window")
+        raise ValueError("Expected a finite window with this symmetry axis")
     form = sp.zeros(10)
     for (i, j), c in zip(combinations(range(10), 2), basis.to_Matrix()):
         form[i, j], form[j, i] = c, -c
     return k*form*k.T
+
+
+def reflection_ranks(w):
+    """Use the same edge twice, reversing its two factors for the second axis."""
+    flip = [4*j+i for i, j in product(I, repeat=2)]
+    return tuple(axis_form(edge).to_DM().rank() for edge in (w, w[flip, :]))
+
+
+def bisymmetric(w):
+    ranks = reflection_ranks(w)
+    if 6 in ranks:
+        return []
+    return ["B", "W"] if ranks == (8, 8) else ["B"]
 
 
 def axis_ranks(w, position):
@@ -668,7 +681,7 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
         return point_fibers(edges) if as_only else "positive-dimensional"
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:
-        memberships = bisymmetric(w*sp.kronecker_product(g, h))
+        memberships = bisymmetric(w)
     elif g is not None or h is not None:
         memberships = ["W"] if axis_ranks(w, int(g is None)) == (10, 10) else []
     else:
