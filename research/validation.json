@@ -1,37 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2245,
+  "mathematical_version": 2246,
   "organization_revision": 6,
-  "scope": "曲線上の両端Koszul複体とSerre双対で二生成元の表示から全次数ASを証明。点グラフで四種の印・曲面以上・純次数4以下・接次元3は自動正則。一次元なら純関係なし。",
+  "scope": "正次元の辺がある標準有限Frobenius窓では、全射影の点ファイバー条件が全次数ASに必要十分。三次小行列の九次での階数220で判定。有限側と合わせ全入力の有理数判定器を実装。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "曲線上の両端Koszul複体とSerre双対で二生成元の表示から全次数ASを証明。点グラフで四種の印・曲面以上・純次数4以下・接次元3は自動正則。一次元なら純関係なし。"
+    "note": "正次元の辺がある標準有限Frobenius窓では、全射影の点ファイバー条件が全次数ASに必要十分。三次小行列の九次での階数220で判定。有限側と合わせ全入力の有理数判定器を実装。"
   },
-  "source_baseline": "research/BASELINE.md v545",
+  "source_baseline": "research/BASELINE.md v546",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/curve_mark_duality.tex:lem:mark-dual-presentation",
-      "sections/curve_mark_duality.tex:thm:mark-automatic-as",
-      "sections/curve_mark_duality.tex:cor:four-automatic-curve-marks",
-      "sections/curve_mark_duality.tex:cor:automatic-surface-and-low"
+      "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+      "sections/positive_rank_recognition.tex:cor:all-rank-recognition"
     ],
-    "checked": "曲線上の項別完全性、Čech二行の錐、逆向きの切断と四移動、最小複体、Hilbert上下界と双対表示からの二消滅を点検。非被約の積、曲面の直線の延長、三支持、整四次の捩れ長を照合。",
+    "checked": "非AS仮定から曲面・低次数・接次元3・三支持を先に処理。五次の余長と二重被覆、六次の正規化・三割線・貼合せ、七次の偏極の使用箇所を照合。有限Frobeniusを越える仮定が必要な段落を分離。九次での生成判定を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Two-ended truncated complex, pointwise split exactness, duality of sections and minimal complexes.",
-      "Every possible choice of the first generator, including equal degrees, gives recursive upper bounds. Lower bounds and both Ext vanishings.",
-      "Multidegrees, product surjections, residual pure-relation contradiction.",
-      "Transport of a line, ternary supports without a semistability hypothesis, the cubic atlas and exclusion of rational quartics."
+      "For AS-only references use the proof portions specified in the theorem after discarding tangent dimension three and ternary support. Direct calculation checks at degrees five and six.",
+      "Empty projective base locus via a four-cubic regular sequence, exact QQ ranks with geometric interpretation."
     ],
-    "retained_not_reexecuted": "既存3994件を保持、新規4件。",
+    "retained_not_reexecuted": "既存3998件を保持、新規2件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -112,7 +108,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "曲線上の項別完全性、Čech二行の錐、逆向きの切断と四移動、最小複体、Hilbert上下界と双対表示からの二消滅を点検。非被約の積、曲面の直線の延長、三支持、整四次の捩れ長を照合。"
+      "scope": "非AS仮定から曲面・低次数・接次元3・三支持を先に処理。五次の余長と二重被覆、六次の正規化・三割線・貼合せ、七次の偏極の使用箇所を照合。有限Frobeniusを越える仮定が必要な段落を分離。九次での生成判定を点検。"
+    },
+    {
+      "command": "python3 computations/verify_positive_rank_recognition.py && python3 computations/verify_finite_rank_recognition.py && python3 computations/verify_binary_sextic_exclusion.py && python3 computations/verify_integral_sextic_exclusion.py && python3 computations/verify_smooth_sextic_exclusion.py && python3 computations/verify_elliptic_quintic_trisecants.py && python3 computations/verify_elliptic_quintic_overlaps.py && python3 computations/verify_elliptic_quintic_as.py && python3 computations/verify_elliptic_quintic_koszul.py",
+      "result": "PASS",
+      "scope": "AS on all input types, earlier finite-edge memberships, sextic exclusions and elliptic quintic exact calculations including the degree-16 check at 181."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -132,34 +133,49 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3994 previous records retained unchanged. 3998 distinct results."
+      "scope": "All 3998 previous records retained unchanged. 4000 distinct results."
     }
   ],
   "tex": {
-    "status": "PASS_SCOPED",
-    "scope": "Curve mark duality and automatic regularity (4 pages), plan (5 pages). External references omitted in scoped build.",
+    "status": "PASS_FULL",
+    "scope": "Positive-dimensional edges and all-rank recognition (2 pages), plan (5 pages). External references omitted in scoped build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:all-one-dimensional-point-graphs",
-      "lem:genus-one-quartic-mark",
+      "cor:automatic-surface-and-low",
+      "cor:four-automatic-curve-marks",
+      "lem:finite-edge-121",
+      "prop:commuting-three-point-graph",
+      "prop:embedded-fixed-length",
       "prop:surface-degree-bound",
-      "thm:conic-component-as-test",
-      "thm:curve-graph-pure-exclusion",
-      "thm:curve-strictly-semistable",
+      "thm:all-as-semistable",
+      "thm:binary-sextic-exclusion",
+      "thm:double-twisted-cubic-exclusion",
+      "thm:elliptic-quintic-regularity",
+      "thm:elliptic-quintic-torsion",
+      "thm:finite-cubic-separators",
+      "thm:finite-rank-recognition",
       "thm:fixed-differential",
-      "thm:plane-cubic-mark-normality",
+      "thm:frobenius-tensor-reconstruction",
+      "thm:integral-septic-boundary",
+      "thm:integral-sextic-exclusion",
+      "thm:opposite-curve-divisor",
       "thm:point-graph-curve-degree",
       "thm:pure-curve-defect",
+      "thm:septic-point-graph",
+      "thm:singular-integral-quintic-exclusion",
+      "thm:singular-sextic-normalization",
+      "thm:smooth-sextic-exclusion",
+      "thm:spatial-cubic-quartic-septic",
       "thm:ternary-point-subalgebras"
     ],
-    "visual_review": "Scope pages 1–4 and plan page 3.",
-    "full_manuscript": "Full v2242 LuaLaTeX build converged, 4665 pages with SyncTeX, no unresolved references or overfull boxes. v2245 scoped review completed."
+    "visual_review": "Scoped pages 1–2, plan page 3 and full pages 3689, 3691, 4625, 4627.",
+    "full_manuscript": "Full v2246 latexmk LuaLaTeX run converged, 4675 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Existing font substitutions and legacy font command warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3998,
-    "current_description": "既存3994件を保持、新規4件。"
+    "result_count": 4000,
+    "current_description": "既存3998件を保持、新規2件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

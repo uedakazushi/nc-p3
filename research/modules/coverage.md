@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2245。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2246。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-曲線上の両端Koszul複体とSerre双対で二生成元の表示から全次数ASを証明。点グラフで四種の印・曲面以上・純次数4以下・接次元3は自動正則。一次元なら純関係なし。
+正次元の辺がある標準有限Frobenius窓では、全射影の点ファイバー条件が全次数ASに必要十分。三次小行列の九次での階数220で判定。有限側と合わせ全入力の有理数判定器を実装。
+
+POSITIVE-RANK-RECOGNITION と ALL-RANK-RECOGNITION は positive_rank_recognition.tex。全入力は python3 computations/finite_rank_recognition.py --as-only INPUT.json。
 
 MARK-DUAL-PRESENTATION、MARK-AUTOMATIC-AS、FOUR-AUTOMATIC-CURVE-MARKS、AUTOMATIC-SURFACE-AND-LOW は curve_mark_duality.tex。全体判定への適用は global_as_orbits.tex。
 

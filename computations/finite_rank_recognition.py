@@ -1,11 +1,11 @@
-"""Exact finite-edge AS and component recognition over QQ.
+"""Exact all-degree AS recognition and finite-edge component recognition over QQ.
 
 Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
-See sections/finite_rank_recognition.tex. Modular shortcuts certify full rank only.
+See sections/finite_rank_recognition.tex and sections/positive_rank_recognition.tex. Modular shortcuts certify full rank only.
 """
 import argparse
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 import json
 from math import comb
 from pathlib import Path
@@ -104,6 +104,42 @@ def finite_edge(rel):
         if not reduction(rows(), len(basis))[0]:
             return True
     return False
+
+
+def rank_three_everywhere(rel, transpose=False):
+    """No projective rank drop below three, over the algebraic closure."""
+    # Rows of the 6 by 4 evaluation matrix, as lists of linear forms.
+    matrix = [[{(i,): r[k] for i in I
+                if (k := (4*j+i if transpose else 4*i+j)) in r}
+               for j in I] for r in rel]
+    indices = {word: i for i, word in enumerate(monomials(3))}
+    cubics = fmpq_mat(80, 20)
+    for t, (rows, cols) in enumerate(product(combinations(range(6), 3), combinations(I, 3))):
+        for a, b, c in permutations(cols):
+            sign = (-1)**((a > b)+(a > c)+(b > c))
+            linear = [matrix[i][j].items() for i, j in zip(rows, (a, b, c))]
+            for (x, u), (y, v), (z, w) in product(*linear):
+                ix = indices[tuple(sorted(x+y+z))]
+                cubics[t, ix] += sign*u*v*w
+    mat = cubics
+    for degree in range(3, 10):
+        basis, rank = mat.rref()
+        if rank == len(indices):
+            return True
+        if degree == 9 or not rank:
+            return False
+        previous = indices
+        indices = {word: i for i, word in enumerate(monomials(degree+1))}
+        mat = fmpq_mat(4*rank, len(indices))
+        for word, i in previous.items():
+            for j in I:
+                ix = indices[tuple(sorted(word+(j,)))]
+                for k in range(rank):
+                    mat[4*k+j, ix] = basis[k, i]
+
+
+def point_fibers(edges):
+    return all(rank_three_everywhere(r, side) for r in edges for side in (False, True))
 
 
 def axis(w, position):
@@ -382,7 +418,7 @@ def walsh(edges):
     return []
 
 
-def recognize(w):
+def recognize(w, as_only=False):
     if w.shape != (16, 16) or any(x.is_Rational is not True for x in w):
         raise ValueError("Expected a rational 16 by 16 flattening")
     edges = []
@@ -403,18 +439,22 @@ def recognize(w):
             if 4**n-rows.to_DM().rank() != expected:
                 return "outside-X"
     if not all(map(finite_edge, edges)):
-        return "positive-dimensional"
+        return point_fibers(edges) if as_only else "positive-dimensional"
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:
-        return bisymmetric(w*sp.kronecker_product(g, h))
-    return walsh(edges)
+        memberships = bisymmetric(w*sp.kronecker_product(g, h))
+    else:
+        memberships = walsh(edges)
+    return bool(memberships) if as_only else memberships
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
+    parser.add_argument("--as-only", action="store_true",
+                        help="return true/false on all of X, or outside-X")
     args = parser.parse_args()
     data = json.loads(args.file.read_text())
     if not isinstance(data, list) or len(data) != 256 or not all(type(x) in (int, str) for x in data):
         parser.error("Expected 256 integer or rational string entries")
-    print(json.dumps(recognize(sp.Matrix(16, 16, [sp.Rational(x) for x in data]))))
+    print(json.dumps(recognize(sp.Matrix(16, 16, [sp.Rational(x) for x in data]), as_only=args.as_only)))

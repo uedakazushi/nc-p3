@@ -6,18 +6,18 @@
 次の作業は課題カードで選び、過去に使われた方法の説明から自動選択しない。
 数学的な新しい認定や検証はこの整理では行っていない。
 
-## 共通入力と現在の律速
+## 共通入力と有限判定
 
 計算と同型判定の基本入力は、連続二窓 `(R0,R1)` とする。三つの一次空間は4次元、二関係空間は6次元、
 `U=(R0⊗V2)∩(V0⊗R1)` は4次元である。
 `sections/cut_serre_criterion.tex:cor:two-window-extension` により、AS延長があれば一意で、
 添字保持同型は三つの基底変更による二窓の同時同値と一致する。四窓・最上テンソルは構造判定へ変換して使う。
 
-56次元代数B上の逆Serre反復による条件は全次数の必要十分条件であるが、反復回数に上限は証明されていない。
-有限次元B、有限型の係数空間、4周期性だけから有限判定を結論しない。Noether性は開集合の減少列を安定させない。
-研究ノートのExt反復に従い、枝ごとに低次Ext消滅が保存される表示規則・構造クラスを探す。
-十分なクラスを一つ構成しただけで全対象がそこへ入るとはしない。必要性と被覆は別の証明義務である。
-有限判定を普遍的に完成するまで全ての枝を止める必要もない。
+二窓からは `U` の基底と双対基底の標準テンソルを四位置の入力とし、二つの隣接切断の像が元の六平面であることも確認する。
+全窓の認識には [三検査](../../sections/frobenius_tensor.tex) と [全入力の階数判定](../../sections/positive_rank_recognition.tex) を使える。
+有理数入力の書式は [有限四辺の節](../../sections/finite_rank_recognition.tex) 末尾にある。
+`python3 computations/finite_rank_recognition.py --as-only INPUT.json` は全窓の判定で、幾何学的な階数低下は代数閉包上で検査する。
+これは逆Serre反復の具体的な停止回数を求める議論とは別である。
 
 ### 定理に基づく現在の被覆
 
@@ -26,8 +26,8 @@
 | 対象領域・義務 | 現在使える結果 | 残る義務との境界 |
 |---|---|---|
 | 重み0123の周期1曲線とその流入 | `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。全b≠0,1,1/2で周囲正則・唯一B。b=1/2は全二枝が既知 | 大きい枝T0123とWalshの同定は未完。同次元や共通点だけで同一視しない |
-| 四辺有限領域と十七既知成分の交叉 | `global_component_coverage.tex:thm:finite-seventeen-two-component-filter` によりWalshと反転Bだけ | 全有限辺ASの被覆ではない。追加成分の有限辺周期1接点には同節の系によりc4≥21が必要 |
-| 一つでも点射影が正次元の標準有限Frobenius候補 | `unrestricted_corridor_exclusion.tex:cor:all-positive-dimensional-window-decision` に全次数正則性と正則対象間の同型の有限判定 | 全成分の交差・特殊化の一覧とは別 |
+| 四辺有限の全AS点 | `finite_two_mark_overlap.tex:cor:all-components-period-one` によりWalshと反転Bだけ | `finite_rank_recognition.tex:thm:finite-rank-recognition` で全次数と両成分への所属を判定 |
+| 正次元辺のある標準有限Frobenius候補 | `positive_rank_recognition.tex:thm:positive-rank-recognition` により左右評価階数下界3が必要十分 | 成分所属と軌道比較は別に `global_as_orbits.tex` で扱う |
 | 四辺有限な標準AS対象間の同型・最小周期 | `planar_point_flags.tex:thm:finite-all-window-keys`。非被約点も含む | 未認証候補のAS性は判定しない |
 | 十五次元成分閉包内の四辺有限候補 | `main_regular_specialization.tex:thm:main-regular-specialization`。経路14・中心剰余13・複体16までの必要十分検査 | 任意の候補がこの閉包に入るとはいわない |
 | 反対階数9以下、最大接点、対称・Ore等の個別認識枝 | 各枝の全パラメータ認証を再利用 | これらの和が全体を覆うことは未証明 |

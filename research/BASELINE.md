@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v545
+# 依存・一次文献・証明位置 — 2026-12-14 / v546
+
+## 正次元の辺の階数判定と全入力の再現
+
+新規外部分類入力なし。証明内で旧AS定理から使える段落を指定し、評価階数から全次数を導いた。python3 computations/finite_rank_recognition.py --as-only INPUT.json で三検査の外、真、偽を区別。入力は下記と同じ。正次元では全八方向で三次小行列の生成空間を九次まで有理数上で反復。検算は python3 computations/verify_positive_rank_recognition.py、python3 computations/verify_finite_rank_recognition.py、python3 computations/verify_binary_sextic_exclusion.py、python3 computations/verify_integral_sextic_exclusion.py、python3 computations/verify_smooth_sextic_exclusion.py、python3 computations/verify_elliptic_quintic_trisecants.py、python3 computations/verify_elliptic_quintic_overlaps.py、python3 computations/verify_elliptic_quintic_as.py、python3 computations/verify_elliptic_quintic_koszul.py。楕円五次の標数181での次数16までの検算から標数零・全次数への移行は elliptic_quintic_regularity.tex の中心切断と持上げによる。
 
 ## 曲線印の左右双対と自動正則性
 
