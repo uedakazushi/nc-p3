@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'thm:maximal-tangent-complete', 'thm:maximal-tangent-global-components',
     'thm:finite-symmetric-component-separation',  # special symmetric points
     'thm:singular-sextic-normalization',  # alternative proof for degree six
     'SEPTIC-TWIST-CLASSES', 'QUANTUM-TWIST-DISTANCES', 'ODD-TWIST-CONNECTED',

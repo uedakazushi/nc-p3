@@ -8,6 +8,10 @@
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
 
+## 反対核と対称軸
+
+`python3 computations/verify_ternary_tensor_bound.py` で指数条件と三乗根体上の核を、`python3 computations/verify_maximal_tangent_ore.py` で有理例のOre条件を検査する。[純テンソルの次元](../../sections/finite_ternary_pair_dimension.tex)と[二印と対称表示の微分](../../sections/finite_two_mark_overlap.tex)を参照。
+
 ## 正次元辺と多項式窓
 
 正次元判定の五次・六次・七次と星積から切片への参照を `python3 scripts/check_classification_dependencies.py` で検査する。両側解消と星積の証明は [多項式窓](../../sections/polynomial_window_poisson_components.tex)。

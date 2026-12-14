@@ -13138,13 +13138,12 @@
       "proof": "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
       "dependencies": [
         "FINITE-DISTINCT-TERNARY-PAIR-DIMENSION",
-        "sections/maximal_tangent_classification.tex:thm:maximal-tangent-complete",
-        "sections/elliptic_tangent_windows.tex:thm:maximal-tangent-global-components",
+        "FINITE-SAME-MARK-DIMENSION",
         "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Only dimension and exhaustiveness of the two maximal tangent families, and the projective lower bound."
+        "date": "2026-12-14",
+        "scope": "Both same and distinct marks have projective dimension at most 73. The same-mark estimate uses only the first Ore coefficient and the twisted cyclic tensor count."
       }
     },
     {
@@ -35149,6 +35148,40 @@
       },
       "verification": [
         "python3 computations/verify_finite_instanton_boundary.py"
+      ]
+    },
+    {
+      "id": "TERNARY-TENSOR-TEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次元の全支持ねじれ巡回射影三テンソルと捩れの組は基底群で割る前に次元10以下。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:lem:ternary-tensor-ten",
+      "dependencies": [
+        "sections/finite_ternary_pair_dimension.tex:lem:marked-twisted-cubic-count"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "固有値指数の階数と冪単対数の核。"
+      },
+      "verification": [
+        "python3 computations/verify_ternary_tensor_bound.py"
+      ]
+    },
+    {
+      "id": "FINITE-SAME-MARK-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3の点がある四辺有限のAS窓で一辺の像閉包は43次元以下、射影四窓の閉包は73次元以下。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:prop:finite-same-mark-dimension",
+      "dependencies": [
+        "TERNARY-TENSOR-TEN",
+        "sections/maximal_tangent_ore.tex:thm:maximal-tangent-ore",
+        "sections/maximal_tangent_ore.tex:thm:ternary-ore-linear-space"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "一辺で固定した初期項から補生成元変更だけで三辺の解を合わせる。"
+      },
+      "verification": [
+        "python3 computations/verify_maximal_tangent_ore.py"
       ]
     }
   ]

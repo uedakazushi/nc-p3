@@ -73,6 +73,8 @@ def main():
         ('thm:positive-rank-recognition', 'cor:sextic-low-mark'),
         ('thm:positive-rank-recognition', 'thm:septic-linear-syzygy'),
         ('lem:finite-pair-direct', 'cor:finite-generic-axis'),
+        ('cor:finite-generic-no-opposite-zero', 'prop:finite-same-mark-dimension'),
+        ('prop:finite-same-mark-dimension', 'lem:ternary-tensor-ten'),
         ('cor:finite-generic-axis', 'prop:finite-axis-differential'),
         ('thm:two-mark-walsh-only', 'lem:two-mark-overlap-rank'),
         ('thm:twenty-point-distinct-companion', 'lem:normal-parameter-six-test'),
