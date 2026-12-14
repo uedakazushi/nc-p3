@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2205。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2206。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-未知の一般有限非対称成分の9正則許容グラフで各辺は三割線の三角形に属し、各頂点で異なる二位置の三角形が少なくとも一辺で重なる。
+四辺有限AS点を通る成分はWalshと反転だけ。全AS成分が基礎体上の最小周期1のAS閉点を含む。十七成分での全被覆と全点分類は未決。
+
+finite_two_mark_overlap.tex。再現は python3 computations/verify_two_mark_neighbor_triangle.py および python3 computations/verify_two_mark_overlap.py 。九相手の奇偶から強制される重なりを全排除し、非有限側の周期1接点の定理と結合する。
 
 finite_two_mark_single_edge.tex。一辺型を全排除。再現は python3 computations/verify_two_mark_single_edge.py および python3 computations/verify_two_mark_one_line.py 。
 

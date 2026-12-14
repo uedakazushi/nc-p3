@@ -27248,6 +27248,98 @@
         "python3 computations/verify_two_mark_single_edge.py",
         "python3 computations/verify_two_mark_one_line.py"
       ]
+    },
+    {
+      "id": "TWO-MARK-OVERLAP-NEIGHBORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a hypothetical extra generically finite asymmetric AS component, overlapping trisecant triangles on an admissible pair require an opposite pair of positions.",
+      "proof": "sections/finite_two_mark_overlap.tex:lem:two-mark-overlap-neighbors",
+      "dependencies": [
+        "TWO-MARK-ONLY-TRIANGLES",
+        "TWO-MARK-NEIGHBOR-LINES",
+        "TWO-MARK-LOCALIZED-EDGE",
+        "TWO-MARK-POLAR-RANK",
+        "TWO-MARK-NINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exclude the pure remaining block via a rational rank witness on the unique possible full-dimensional family."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_neighbor_triangle.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-OVERLAP-OPPOSITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the same hypotheses opposite trisecant triangles force all four positions.",
+      "proof": "sections/finite_two_mark_overlap.tex:lem:two-mark-overlap-opposite",
+      "dependencies": [
+        "TWO-MARK-DOUBLE-TRIANGLE",
+        "TWO-MARK-LINE-SUM",
+        "TWO-MARK-TRISECANT",
+        "TWO-MARK-NINE",
+        "TWO-MARK-ONLY-TRIANGLES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Rank-one commutator and cyclic-vector projection in the commuting case."
+      }
+    },
+    {
+      "id": "TWO-MARK-OVERLAP-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the four-position forms (3)-(5), odd nullity is at most ten off the diagonal case, and adjacent projection rank at most eight in the diagonal case.",
+      "proof": "sections/finite_two_mark_overlap.tex:lem:two-mark-overlap-rank",
+      "dependencies": [
+        "TWO-MARK-LINE-SUM",
+        "TWO-MARK-DOUBLE-TRIANGLE",
+        "TWO-MARK-ONLY-TRIANGLES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Direct elimination for the entire non-diagonal family, separate diagonal calculation."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_overlap.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-WALSH-ONLY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh is the only AS component with generically finite edges and neither opposite pair identified.",
+      "proof": "sections/finite_two_mark_overlap.tex:thm:two-mark-walsh-only",
+      "dependencies": [
+        "TWO-MARK-OVERLAP-NEIGHBORS",
+        "TWO-MARK-OVERLAP-OPPOSITE",
+        "TWO-MARK-OVERLAP-RANK",
+        "TWO-MARK-PROJECTIVE-CONE",
+        "TWO-MARK-SCALING",
+        "TWO-MARK-POLAR-RANK",
+        "WALSH-FULL-COMPONENT-PERIOD-GERMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Bound base dimension by sixteen, by fifteen for vanishing constant. Compare both projection bounds."
+      }
+    },
+    {
+      "id": "ALL-COMPONENTS-PERIOD-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The only AS components meeting the all-four-finite locus are Walsh and reflection. Every AS component contains a closed AS point of least period one over the base field.",
+      "proof": "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
+      "dependencies": [
+        "TWO-MARK-WALSH-ONLY",
+        "GLOBAL-AS-COMPONENT-GENERICS",
+        "FINITE-SYMMETRIC-COMPONENT-SEPARATION",
+        "FINITE-SEVENTEEN-TWO-COMPONENT-FILTER",
+        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
+        "NONFINITE-GENERIC-PERIOD-ONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Generalization of AS regularity and openness of finiteness, together with the closed anchors for both cases."
+      }
     }
   ]
 }

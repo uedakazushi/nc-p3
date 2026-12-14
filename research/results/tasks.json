@@ -6,15 +6,15 @@
       "id": "GLOBAL-005",
       "priority": 1,
       "status": "active_semistable_component_coverage",
-      "objective": "像と交わる成分の研究と並行して、最小周期1部分に交わらない既約成分の存在・不存在を調べる。全対象の被覆、成分・交差・特殊化、枝間同型の残余を閉じて完全分類へ進む。",
-      "next_action": "finite_two_mark_single_edge.tex。一辺型なし。隣接二位置だけなら finite_two_mark_adjacent_lines.tex の (1) で非零解に jm,gi の両方が必要か検討。反対二位置で (ψw)(θe)=0、一因子だけ零なら [C,D] は階数1。重なる三角形、未知成分の排除、大域被覆、全AS点は未決。"
+      "objective": "全AS成分の周期1接点を使って非有限な周期1点を通る全成分を決定し、全対象の成分被覆、全点同型、周期、交叉を証明する。",
+      "next_action": "finite_two_mark_overlap.tex で有限辺被覆と全成分の周期1接点を証明。追加成分は全体が非有限で、周囲で特異な既知周期1点を通る。quintic_septic_connection.tex 末尾の構成可能性と global_component_coverage.tex の通過成分判定を使い、非有限のAS部分の閉包からWalsh・反転の寄与を除いて成分を決定する。全点の同型・最小周期・交叉も残る。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "Φの像と交わるtargetの既約成分を、像の特殊点を通る成分まで含めて決定する。像の閉包だけに限定せず、一般周期2・4へ向かう横断変形、全次数AS正則性、成分間重複を扱う。",
-      "next_action": "finite_two_mark_single_edge.tex。一辺型なし。隣接二位置だけなら finite_two_mark_adjacent_lines.tex の (1) で非零解に jm,gi の両方が必要か検討。反対二位置で (ψw)(θe)=0、一因子だけ零なら [C,D] は階数1。重なる三角形、未知成分の排除、大域被覆、全AS点は未決。"
+      "next_action": "finite_two_mark_overlap.tex で有限辺被覆と全成分の周期1接点を証明。追加成分は全体が非有限で、周囲で特異な既知周期1点を通る。quintic_septic_connection.tex 末尾の構成可能性と global_component_coverage.tex の通過成分判定を使い、非有限のAS部分の閉包からWalsh・反転の寄与を除いて成分を決定する。全点の同型・最小周期・交叉も残る。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -93,10 +93,10 @@
     "task_id": "GLOBAL-005",
     "work_card_id": "as4-component-complement",
     "status": "active",
-    "objective": "大域被覆と既知成分全体の分類を進め、周期1と交わらないAS成分の可能性を判定する。",
-    "immediate_next_action": "finite_two_mark_single_edge.tex。一辺型なし。隣接二位置だけなら finite_two_mark_adjacent_lines.tex の (1) で非零解に jm,gi の両方が必要か検討。反対二位置で (ψw)(θe)=0、一因子だけ零なら [C,D] は階数1。重なる三角形、未知成分の排除、大域被覆、全AS点は未決。",
+    "objective": "全AS成分の周期1接点を使って非有限な周期1点を通る全成分を決定し、全対象の成分被覆、全点同型、周期、交叉を証明する。",
+    "immediate_next_action": "finite_two_mark_overlap.tex で有限辺被覆と全成分の周期1接点を証明。追加成分は全体が非有限で、周囲で特異な既知周期1点を通る。quintic_septic_connection.tex 末尾の構成可能性と global_component_coverage.tex の通過成分判定を使い、非有限のAS部分の閉包からWalsh・反転の寄与を除いて成分を決定する。全点の同型・最小周期・交叉も残る。",
     "known_obstruction": "全AS半安定性は全被覆やAS軌跡の構成可能性を意味しない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
-    "state_of_claim": "十七既知AS成分と各周期1接点を保持。階数16の幾何学的整な完成基底曲線を用い、PのAS枝と滑らかなWalsh接点を結びCP=Walshを証明した。固定as4の38/38終端の全indexed像を既知十七成分で被覆し、全通常CY像は十一既知成分で被覆する。全indexed対象の被覆、graded像の境界を通る追加成分、周期1非交叉成分の存在・不存在、各成分全AS点・同型・最小周期・交叉は未完。source像被覆をtarget全成分被覆と混同しない。",
+    "state_of_claim": "十七既知AS成分と各周期1接点を保持。階数16の幾何学的整な完成基底曲線を用い、PのAS枝と滑らかなWalsh接点を結びCP=Walshを証明した。固定as4の38/38終端の全indexed像を既知十七成分で被覆し、全通常CY像は十一既知成分で被覆する。全indexed対象の被覆、graded像の境界を通る追加成分、各成分全AS点・同型・最小周期・交叉は未完。source像被覆をtarget全成分被覆と混同しない。四辺有限AS点を通る成分はWalshと反転だけ。全AS成分が基礎体上の最小周期1のAS閉点を含む。十七成分での全被覆と全点分類は未決。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -266,35 +266,47 @@
       "parent_task_id": "GLOBAL-005",
       "status": "active_seventeen_components_global_comparison",
       "title": "全graded像被覆後のindexed大域補集合",
-      "objective": "全graded像の十七成分被覆を入力に、追加target成分と周期1非交叉成分の存在・不存在を決定する。",
-      "first_action": "finite_two_mark_single_edge.tex。一辺型なし。隣接二位置だけなら finite_two_mark_adjacent_lines.tex の (1) で非零解に jm,gi の両方が必要か検討。反対二位置で (ψw)(θe)=0、一因子だけ零なら [C,D] は階数1。重なる三角形、未知成分の排除、大域被覆、全AS点は未決。",
+      "objective": "全AS成分の周期1接点を使って非有限な周期1点を通る全成分を決定し、全対象の成分被覆、全点同型、周期、交叉を証明する。",
+      "first_action": "finite_two_mark_overlap.tex で有限辺被覆と全成分の周期1接点を証明。追加成分は全体が非有限で、周囲で特異な既知周期1点を通る。quintic_septic_connection.tex 末尾の構成可能性と global_component_coverage.tex の通過成分判定を使い、非有限のAS部分の閉包からWalsh・反転の寄与を除いて成分を決定する。全点の同型・最小周期・交叉も残る。",
       "seed_sources": [
         {
-          "path": "sections/finite_two_mark_single_edge.tex",
-          "label": "lem:two-mark-single-edge-types"
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "lem:two-mark-overlap-neighbors"
         },
         {
-          "path": "sections/finite_two_mark_single_edge.tex",
-          "label": "thm:two-mark-only-triangles"
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "lem:two-mark-overlap-opposite"
+        },
+        {
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "lem:two-mark-overlap-rank"
+        },
+        {
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "thm:two-mark-walsh-only"
+        },
+        {
+          "path": "sections/finite_two_mark_overlap.tex",
+          "label": "cor:all-components-period-one"
         },
         {
           "path": "sections/global_component_coverage.tex",
-          "label": "cor:extra-finite-component-period-one-trace-gate"
+          "label": "prop:as-components-generic-points"
         },
         {
-          "path": "sections/finite_two_mark_triangle.tex",
-          "label": "thm:two-mark-line-triangle"
+          "path": "sections/quintic_septic_connection.tex",
+          "label": "cor:nonfinite-generic-period-one"
         }
       ],
       "assumptions": [
-        "全成分が像に交わることを未証明の仮定として全被覆へ使わない。",
+        "全成分の周期1接点を既知成分と追加成分との交叉に使う。像の被覆だけから追加成分を除かない。",
         "一つの固定軌道の閉包での特殊化、係数を動かす正則変形、同じ既約成分に属すること、成分鎖での連結性を区別する。",
         "像に交わるとの判定だけでは、その成分の全対象・同型・AS条件の分類は完成しない。"
       ],
       "completion_condition": "全AS既約成分を決定し、各成分の周期1部分との交叉または非交叉を証明する。共鳴一ファイバーの全分類を大域全被覆と混同しない。",
       "fallback": "接点または障害が得られなければ対象を一族へ絞り、Z4-AS-004の認識・残余カードを必要な範囲で使う。既存の個別排除の件数を成分被覆の証明の代用にしない。",
-      "dependency_state": "未知の一般有限非対称成分の9正則許容グラフで各辺は三割線の三角形に属し、各頂点で異なる二位置の三角形が少なくとも一辺で重なる。",
-      "verification": "冪零差で二つの零積型を分け、第三点の両側判定、位置1と3の同時性、次元の落ち、二つの有理数入力と共通計算の既存二例を点検。",
+      "dependency_state": "四辺有限AS点を通る成分はWalshと反転だけ。全AS成分が基礎体上の最小周期1のAS閉点を含む。十七成分での全被覆と全点分類は未決。",
+      "verification": "隣接二位置の一組解・十八次元族・有理階数、反対二位置の巡回性、四位置の両標準形、二十二主元と対角時の射影、倍率作用、生成点と非有限側の閉点への接続を点検。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

@@ -1,0 +1,269 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{三角形の重なりの排除}
+\label{sec:finite-two-mark-overlap}
+
+未知の一般有限非対称AS成分の幾何学的一般点を仮定する。
+定理\ref{thm:two-mark-only-triangles}で二位置以上に三割線のある許容組を選ぶ。
+三段目には第\ref{sec:finite-two-mark-line-projection}節の四式を順に用いる。
+どの三割線でも定理\ref{thm:two-mark-line-triangle}の第一の場合であり、
+対応する二行列の階数1の差の係数は両方とも非零である。
+
+\begin{lemma}[隣接二位置だけの排除]
+\label{lem:two-mark-overlap-neighbors}
+三割線のある位置は少なくとも一組の反対二位置を含む。
+\end{lemma}
+\begin{proof}
+位置0と1だけにあるとする。補題\ref{lem:two-mark-neighbor-lines}の記号で
+$\alpha=\gamma=1$ として
+\[
+ A=cI+e\psi^t,\quad S=cB+\beta e\psi^t,\qquad
+ C=uI+r\chi^t,\quad R=uD+\tau r\chi^t
+\]
+とする。$r=r_0$ である。同補題の冒頭の射影評価は $\delta$ によらない。
+すなわち位置2,3に三割線がないので、補題\ref{lem:two-mark-localized-edge}の
+八条件と系\ref{cor:two-mark-polar-rank}より $b_0\ge18$ であり、
+$d\ge9$ より $X=Y=0$ の非零解がある。
+
+\paragraph{一組だけを残す}
+同補題 (1) で $w_0,e$ は独立である。
+実際 $S-BA$ が零なら $Be=\beta e$、非零ならその像は
+$kBw_0=k(\beta I-B)e$ であり、いずれも $w_0$ が $e$ に比例すると
+$B$ が $kw_0$ を保ち位置2に三割線ができる。
+同様に $v_0,r$ も独立である。よって同補題と同じく
+\[
+ Z_z=a(z)e\theta^t,\quad T_t=b(t)r\zeta^t,\qquad
+ \ker\theta^t=kw_0,\quad\ker\zeta^t=kv_0 .
+\]
+$Z\ne0$ で $J^tr=0$ なら第一式で $[A,Z_z]=0$ となり、
+$\psi^tw_0=0$ である。一方 $jm=0$ なので $\psi^tB=\beta\psi^t$ であり、
+再び $B$ が $kw_0$ を保ってしまう。
+従って $Z\ne0$ なら $J^tr\ne0$ である。
+両組非零なら位置順 $(1,0,3,2)$ による同じ議論で $s_0^te\ne0$ でもある
+（この交換で $G,Q$ と $F,P$ をそれぞれ交換する）。
+よって第一式を $t=e$ で読んで $b(e)=0$、第二式から $\theta^te=0$ となり矛盾する。
+従って同じ交換を許して $Z$ だけが非零としてよい。
+
+\paragraph{十八次元の入力}
+第一、第二式から $\psi^tw_0=s_0^te=0$ である。
+従って $R=CD=DC$ で、$D$ は相異なる固有値を持つ $C$ と可換である。
+$B$ は $\ker g=ke$ も $kw_0=\ker\psi^t$ も保たない。
+これらを順に座標軸とし、同じく $kr,\ker\chi^t$ を座標軸とする。
+$A,C$ はともに第一固有値が指定された順序付きの単純スペクトルを持ち、
+各四自由度である（第一とは順に $c,u$ と異なる方をいう）。
+$B$ は四自由度、$D$ は二自由度である。
+$\det S=\det(AB)$ は $\beta\psi^t B^{-1}e=\psi^te\ne0$ を与え、$\beta$ が決まる。
+
+座標列を $e_1,e_2$ とすると、ある非零倍率 $G,L$ で
+\[
+ g=G e_1 e_2^t,\quad h=e_2 p_*^t,\quad
+ j=e_1 J^t,\quad l=L e_1 e_1^t .
+\]
+$m,i,k,f$ は隣接式から戻る。$jm=S-AB$ は $J$ の第一成分を、
+$k^tl^t=S-BA$ は $p_*$ の第一成分を決める。
+実際 $m=-C^{-1}gB,\ k^t=-BhD^{-t}$ で両右辺は非零である。
+残るのは二倍率と第二成分二つなので、合計18以下である。
+順序付き固有直線の対の開集合上で基底を局所的に選べば、
+十八次元に達し得る入力は一つの既約族で覆われる。
+ここで二つの積のうち第一成分以外に掛かる条件は省いてもよい。
+実際、$S-AB$ の行は $(\beta,0)-e_1^tB$ の倍で
+$B^{-1}$ を掛ければ第一成分が零となり、他方も転置で同様である。
+
+ところが
+\[
+ \begin{gathered}
+ A=C=\operatorname{diag}(2,1),\quad D=\operatorname{diag}(3,1),\quad
+ B=\begin{pmatrix}2&1\\1&3\end{pmatrix},\quad \beta=5/3,\\
+ G=1,\quad L=2/3,\quad J^t=(2/3,1),\quad p_*^t=(3/2,2)
+ \end{gathered}
+\]
+では \path{computations/verify_two_mark_neighbor_triangle.py} により
+有理数体上で二段目の積を満たし、三段目の階数は24である。
+よって十八次元なら一般に $d\le8$ であり矛盾する。
+\end{proof}
+
+\begin{lemma}[反対二位置の重なりは四位置の重なり]
+\label{lem:two-mark-overlap-opposite}
+位置0と2に三割線があれば、位置1と3にもある。
+\end{lemma}
+\begin{proof}
+系\ref{cor:two-mark-double-triangle}と補題\ref{lem:two-mark-line-sum}の
+(1),(2) を使う。$\epsilon=\theta^te,\ \sigma=\psi^tw$ は積が零であり、
+非零性を除いた両式が成立する。
+
+一方だけが零なら $DC-CD$ は階数1である。
+$\epsilon=0$ ならこれは $-\sigma p_*\phi^t$ で、
+$I,C,D$ と跡直交するため $kp_*=\ker\phi^t$ は $C,D$ ともに不変である。
+従って $D^t$ は $\ker h$ を、$C$ は $\ker l=C\ker f^t=C\ker\phi^t$ を保つ。
+$\sigma=0$ なら同様に $kr=\ker\rho^t$ が共通不変であり、
+$C^t$ は $\ker g^t$ を、$D$ は $\ker i$ を保つ。
+どちらも両側判定で十分である。
+
+両方が零なら $C,D$ は可換である。位置1に三割線があれば
+$C$ は単純スペクトルを持ち、$kr=kM$ を保つ。
+$J^tM=0$ なので $D$ もこの直線 $\ker j$ を保ち、
+$\ker i=D^{-1}\ker j$ から位置3にもある。逆も位置交換で従う。
+
+\paragraph{位置1と3の両方にない場合}
+$C,D$ はともに非スカラーで、互いに他方の一次式である。
+$r,p_*$ はともに両行列の巡回ベクトルであり、
+$\phi^t,\rho^t$ はともに巡回行である。
+実際、非巡回なら固有列または固有行であり、先ほどと同じ核のいずれかが不変になる。
+$M,K,J^t,L^t$ にも同じことがいえる。
+これらは順に $C^{-1}r,D^{-1}p_*,\rho^tD^{-1},\phi^t C^{-1}$ の非零倍だからである。
+
+$e,w$ を座標列に取り、行の倍率を吸収して
+\[
+ g=r e_2^t,\ h=e_2p_*^t,\ i=e_1\rho^t,\ f=\phi e_1^t,\quad
+ j=e_1J^t,\ l=e_1L^t,\ k=Ke_2^t,\ m=Me_2^t
+\tag{1}
+\]
+と書く。$A,B$ は対角で相異なる二固有値を持つ。
+$(X_x)_{ij}=x^t X_{ij},\ (Z_z)_{ij}=Z_{ij}^t z$ と書き、
+$Y_i,T_i$ は第 $i$ 座標列での値とする。
+第二、第四式は
+\[
+ [C,T_i]=X_{1i}\phi^t-rZ_{2i}^t,\qquad
+ [Y_i,D]=p_* Z_{i2}^t-X_{i1}\rho^t\quad(i=1,2).
+\tag{2}
+\]
+$X_{11},X_{12},X_{22},Z_{11}$ への射影が単射である。
+実際、それらが零なら、第一の交換子の $I,C$ との跡直交から
+$Z_{21}=Z_{22}=0$ である。第二の $I,D$ との跡直交から
+$i=1$ で $Z_{12}=0$、$i=2$ で $X_{21}=0$ を得る。
+従って $X=Z=0$ である。
+第一、第三式から
+\[
+ J^tT_2=L^tY_2=0,\qquad Y_1M=T_1K=0 .
+\]
+(2) の可換性と巡回性から全て零である。
+よって $d\le8$ となり矛盾する。
+\end{proof}
+
+\subsection{四位置の重なりの二つの標準形}
+
+位置順を選び直して $\theta^t e=0$ とする。
+補題\ref{lem:two-mark-line-sum}の和の表示を両側で使う。
+法方向の基底 $e,w$ および $r,p_*$ を取る。
+以下ではこれらをそれぞれ $e_1,e_2$ と書く。
+二空間の基底変更は反対位置で逆転置であり、互いに独立に行える。
+行の倍率も改めて
+\[
+ \begin{gathered}
+ A=cI+e_1\psi^t,\quad B=bI+e_2\theta^t,\quad S=cB+bA-bcI,\\
+ C=uI+e_1\chi^t,\quad D=vI+e_2\omega^t,\quad R=uD+vC-uvI,\\
+ g=G e_1\theta^t,\quad h=H e_2e_2^t,\quad
+ i=I_*e_1\omega^t,\quad f=F\chi\psi^t .
+ \end{gathered}
+\tag{3}
+\]
+実際 $C-uI$ の像は $g$ の像で核は $\ker l$ であり、
+後者は $C$ 不変なので $\ker f^t$ に等しい。$D-vI$ も同様である。
+ここで $G,H,I_*,F$ は非零のスカラーである。
+$gi=0$ より $R=CD$ なので $\chi^te_2=0$ でもある。従って
+\[
+ \psi^t=(a-c,\sigma),\quad \theta^t=(0,d_*-b),\quad
+ \chi^t=(n-u,0),\quad \omega^t=(\eta,o-v)
+\tag{4}
+\]
+で、四つの固有値対は全て両項非零かつ相異なる。
+隣接式により
+\[
+ j=-\tfrac ao i,\quad m=-\tfrac{d_*}n g,\quad
+ k=-\tfrac{d_*}o h^t,\quad l=-\tfrac an f^t .
+\]
+残る積の条件はちょうど
+\[
+              \eta=-HF\sigma,\qquad
+              \sigma=-\tfrac{ad_*}{no} G I_* \eta .
+\tag{5}
+\]
+これは $R-DC=h^tf^t,\ S-AB=jm$ であり、$S-BA=k^tl^t=0$ は自動である。
+
+\begin{lemma}[四位置の重なりの射影上界]
+\label{lem:two-mark-overlap-rank}
+(3)--(5) の全入力で、$\sigma\ne0$ なら $d\le10$、
+$\sigma=0$ なら $(X,Y)$ への三段目の射影の階数は8以下である。
+\end{lemma}
+\begin{proof}
+$X_i=X_{e_i}$ 等と略記する（(2) の二添字の列とは区別する）。
+$\sigma\ne0$ とする。$T$ のうち $(T_1)_{22}$ を除く七係数と
+$(X_1)_{22},(X_2)_{22},(Z_1)_{12}$ への射影が単射である。
+実際これらを零とする。以下の表は各行で、左欄の式の指定成分から順に零になる係数を与える。
+成分 $ijk$ は四式で $q$ の位置を除いた残りの三引数に、
+位置順に $e_i,e_j,e_k$ を代入することを表す。
+\[
+\begin{array}{c|l|l}
+  &\text{成分}&\text{零になる係数（同順）}\\ \hline
+ 2&121,122 &(Z_2)_{21},(Z_2)_{22}\\
+ 3&121,122,222 &(X_1)_{21},(Y_2)_{11},(Y_2)_{21}\\
+ 1&211,111 &(Z_1)_{21},(Y_1)_{11}\\
+ 2&111 &(X_1)_{11}\\
+ 4&112 &(Y_1)_{12}\\
+ 1&121 &(T_1)_{22}\\
+ 3&221 &(X_2)_{21}\\
+ 2&211,212 &(X_2)_{11},(X_2)_{12}\\
+ 3&112,212 &(X_1)_{12},(Y_1)_{21}\\
+ 4&122,212 &(Y_2)_{12},(Z_2)_{12}\\
+ 2&112 &(Z_1)_{22}\\
+ 4&211,221 &(Y_1)_{22},(Y_2)_{22}\\
+ 1&112,122 &(Z_1)_{11},(Z_2)_{11}
+\end{array}
+\]
+最後の二行の主元は順に $\eta,-\sigma$ で、どちらも (5) より非零である。
+その前の行までは、固有値差か、八つの階数1行列のうち
+$\sigma=\eta=0$ としても残る成分を符号付きで使う。
+\path{computations/verify_two_mark_overlap.py} にもこの消去を記号的に記す。
+
+\paragraph{対角の場合}
+$\sigma=\eta=0$ なら (1),(2) が使え、
+$r,\phi,L,M$ は第一座標列の非零倍、$p_*,\rho,J,K$ は第二座標列の非零倍である。
+$Z_{12}=Z_{21}=0$ とする。ここで二添字は (2) の列に戻る。
+(2) の $i=1$ の対角成分から $X_{11}=0$ で、$T_1,Y_1$ は対角である。
+第一式の $J^t T_1=L^tY_1$ の両辺は異なる座標にあるので零である。
+よって $T_1 K=Y_1 M=0$ となり、第三式の非対角成分から $X_{12}=X_{21}=0$ である。
+(2) の $i=2$ の対角成分から $Z_{22}=0$ で、$T_2,Y_2$ も対角となる。
+第一式から $J^tT_2=L^tY_2=0$ である。
+従って $(X,Y)$ には $X_{22}$ と二つの $Y_i$ の第二対角成分だけが残る。
+最初に零とした二列の四自由度を戻しても射影階数は8以下である。
+\end{proof}
+
+\begin{theorem}[一般有限非対称成分の一意性]
+\label{thm:two-mark-walsh-only}
+四辺有限で両反対非同定な幾何学的一般点を持つAS成分は
+Walsh成分 $\mathcal W$ のみである。
+\end{theorem}
+\begin{proof}
+別の成分なら上の二つの重なりの補題により (3)--(5) が使える。
+底の像次元 $b_0$ は16以下である。実際、法方向の二空間で
+それぞれ順序付きの二直線を選び、局所的に基底を固定するので四自由度である。
+八つの固有値に加え、$\sigma=0$ なら四倍率、
+$\sigma\ne0$ なら (5) から三倍率と $\sigma$ が残る。
+
+$V_1$ は $xz$ 因子の独立な二行列 $e_2\chi^t,e_1\omega^t$ に
+非零の係数を持つので零ではない。補題\ref{lem:two-mark-scaling}の倍率で
+(3)--(5) の入力全体は保たれ、$V_1$ は固定され $V_2$ がその倍率を受ける。
+実際 $A,S,c,a,\sigma$ は同じ倍率を受け、
+$G,H$ も同じ倍率、$I_*$ は逆倍率、$F$ は逆倍率の二乗を受ける。
+従って $V_1+V_2=0$ なら倍率で一次元増えるので $b_0\le15$ である。
+いずれも定理\ref{thm:two-mark-projective-cone}より $d\ge11$、
+系\ref{cor:two-mark-polar-rank}より隣接二組への射影は階数10以上であり、
+前補題に反する。定理\ref{thm:full-fifteen-component}と定理\ref{thm:walsh-full-component}よりWalsh成分自身は四辺有限な一般点を持ち、
+反対階数16の点を持つので一般に両反対非同定である。
+\end{proof}
+
+\begin{corollary}[有限辺の全成分と全成分の周期一接点]
+\label{cor:all-components-period-one}
+四辺有限AS点を通る成分は $\mathcal W,\mathcal B$ に限る。
+この二成分はともに四辺有限AS点を持つ。
+さらに点対応の次元を問わず、全AS成分は基礎体上の最小周期1のAS閉点を含む。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:as-components-generic-points}によりAS点を通る各成分の生成点はASである。
+四辺有限性は開なので、四辺有限AS点を通るときはその幾何学的一般点で
+定理\ref{thm:finite-symmetric-component-separation}または前定理が使える。
+逆の存在は定理\ref{thm:finite-seventeen-two-component-filter}による。
+この二成分での周期1接点は定理\ref{thm:seventeen-distinct-as-components}、
+残る全成分では系\ref{cor:nonfinite-generic-period-one}による。
+\end{proof}
+これは各成分に一点を与える結論である。周期1像の閉包の被覆から、
+その像と交わる全成分の一覧は直ちには出ない。

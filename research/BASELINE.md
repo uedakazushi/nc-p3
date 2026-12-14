@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-13 / v505
+# 依存・一次文献・証明位置 — 2026-12-14 / v506
+
+## 全成分の周期1接点と四辺有限の二成分被覆
+
+finite_two_mark_overlap.tex。python3 computations/verify_two_mark_neighbor_triangle.py は有理階数24、python3 computations/verify_two_mark_overlap.py は記号的な22主元。対角型は本文で別証明。非有限側は NONFINITE-GENERIC-PERIOD-ONE に依存。追加as4入力、全稿組版、形式証明、独立監査、新規性確定なし。
 
 ## 一辺型の排除
 
