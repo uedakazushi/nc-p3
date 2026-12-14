@@ -74,5 +74,126 @@ def verify():
     print("PASS: diagonal projection rank at most 4 + 4 = 8")
 
 
+
+    # The extra relations in the geometric families, in the order
+    # j,l,g,f,m,k,i,h of the off-diagonal coefficients.
+    from sympy import cancel, factor
+    # Recover the eight multipliers directly from the input of (3),(4).
+    aa, cc, dd, bb, nn, uu, oo, vv = symbols("aa cc dd bb nn uu oo vv", nonzero=True)
+    G0, H0, I0, F0, sigma, eta = symbols("G0 H0 I0 F0 sigma eta")
+    da, db, dc, dd0 = aa-cc, dd-bb, nn-uu, oo-vv
+    psi, theta, chi, omega = (Matrix([da,sigma]), Matrix([0,db]),
+                               Matrix([dc,0]), Matrix([eta,dd0]))
+    g0, h0, i0, f0 = G0*u*theta.T, H0*v*v.T, I0*u*omega.T, F0*chi*psi.T
+    j0, m0 = -aa*i0/oo, -dd*g0/nn
+    k0, l0 = -dd*h0.T/oo, -aa*f0.T/nn
+    factors = [-aa*I0*dd0/(oo*da), -aa*F0*dc/nn, G0*db/dc, F0*da,
+               -dd*G0/nn, -dd*H0/(oo*db), I0, H0/dd0]
+    replace = {s:sigma/da, t:eta/dd0, **dict(zip((a,b,c,d,e,f,g,h),factors))}
+    for scaled, raw in zip((j,l,G,F,m,k,i,H),
+                           (j0/da,l0/da,g0/dc,f0/dc,m0/db,k0/db,i0/dd0,h0/dd0),
+                           strict=True):
+        assert (scaled.xreplace(replace)-raw).applyfunc(cancel).is_zero_matrix
+    ratio = aa*dd/(nn*oo)
+    for product0 in (a*d*e*h, b*c*f*g):
+        assert cancel(product0.xreplace(replace)-ratio*G0*H0*I0*F0) == 0
+    assert cancel((t+s*d*h).xreplace(replace).subs(eta,-H0*F0*sigma)) == 0
+    for x0,y0,z0,t0 in product(range(2), repeat=4):
+        first = h0[y0,x0]*f0[z0,t0]-i0[y0,z0]*g0[x0,t0]
+        second = k0[x0,y0]*l0[t0,z0]-j0[y0,z0]*m0[x0,t0]
+        assert cancel(second-ratio*first) == 0
+    print("PASS: raw coefficients, products and proportional constant terms")
+
+    variables = [v for pair in blocks.values() for mat in pair for v in mat]
+    linear = Matrix(list(equations.values())).jacobian(variables)
+    geometric = {a: 1/(d*e*h), b: 1/(c*f*g), t: -s*d*h}
+    # Solve the previous 22 equations with arbitrary free coordinates.
+    solution = {}
+    for number, indices, names in rows:
+        for triple, name in zip(indices.split(), names.split(), strict=True):
+            var = symbols(name)
+            value = equations[number, triple].xreplace(geometric).xreplace(solution).expand()
+            pivot = value.coeff(var)
+            assert pivot.is_nonzero
+            solution[var] = cancel(var-value/pivot)
+    assert len(solution) == 22
+    assert all(cancel(p.xreplace(geometric).xreplace(solution)) == 0
+               for p in equations.values())
+    print("PASS: 10 free coordinates in the non-diagonal family")
+
+    # Four parameters in ker M. Add two vectors with T111 and T121
+    # prescribed, and eliminate in the order z, q, p, v.
+    v, p, q, z = symbols("v p q z")
+    u, w = -v/(d*s), v
+    sub = dict.fromkeys(variables, 0)
+    sub.update({
+        X[0][1,1]: c*w/(d*s),
+        Y[0][1,1]: u,
+        Y[1][1,0]: f*z/e,
+        Y[1][1,1]: -w/(d*s)-f*z/(d*e*h*s),
+        Z[0][0,0]: v/s+w,
+        Z[0][0,1]: v,
+        Z[0][1,1]: w,
+        Z[1][0,0]: z/(d*e*h*s),
+        T[1][1,1]: z,
+    })
+    for name, value in {
+        "X112": c*f*g*s, "X122": -c*f*g, "X212": c*d*f*g*h*s**2,
+        "X222": -c*d*f*g*h*s, "Y111": -c*f*g*s/e, "Y121": -c*d*f*g*h*s**2/e,
+        "Z111": s/e, "T111": 1,
+    }.items():
+        sub[symbols(name)] += p*value
+    for name, value in {
+        "X112": -c*f*g/(d*h), "X122": c*f*g/(d*h*s), "X211": -1/d,
+        "X212": -g*s*(c*f+e*h), "X222": g*(c*f+e*h), "Y111": c*f*g/(d*e*h),
+        "Y121": g*s*(c*f+e*h)/e, "Z111": -1/(d*e*h),
+        "Z211": -g/(d*h*s), "Z212": -g/(d*h), "T121": 1,
+    }.items():
+        sub[symbols(name)] += q*value
+    assert all(cancel(row.xreplace(geometric).xreplace(sub)) == 0 for row in equations.values())
+    def bracket(P, Q):
+        return P*Q-Q*P
+    target = [((2,2,1,2), z, -f/e), ((2,1,2,2), q, g/(d**2*h)),
+              ((2,1,1,1), p, -h*c*d*f*g*s**2/e), ((1,1,1,2), v, -c/(d*s))]
+    vanishing = {}
+    for (i,j,k,l), var, coef in target:
+        residual = (bracket(X[i-1],Z[k-1])[j-1,l-1] + bracket(Y[j-1],T[l-1])[i-1,k-1])
+        assert cancel(residual.xreplace(sub).xreplace(vanishing)-coef*var**2) == 0
+        vanishing[var] = 0
+    print("PASS: parameter-free exclusion on a four-space by four quadrics")
+
+    # Diagonal case: the four independent square blocks, then projection
+    # to all off-diagonal entries of X or of Z.
+    diagonal = linear.xreplace({s: 0, t: 0})
+    unused = set(range(32))
+    dets = []
+    for ix in ("X111", "X112", "X121", "X212"):
+        cols = {variables.index(symbols(ix))}
+        while True:
+            rr = {i for i in range(32) for j in cols if diagonal[i,j]}
+            cc = {j for j in range(32) for i in rr if diagonal[i,j]}
+            if cols == cc:
+                break
+            cols = cc
+        assert cols <= unused and len(cols) == len(rr)
+        unused -= cols
+        block = diagonal.extract(sorted(rr),sorted(cols))
+        dets.append(factor(block.det()))
+        for pair in (X,Z):
+            removed, = [i for i in cols if variables[i] in
+                        [mat[j,1-j] for mat in pair for j in range(2)]]
+            rest = diagonal.extract(sorted(rr),sorted(cols-{removed}))
+            assert any(factor(rest.extract([r for r in range(rest.rows) if i != r],
+                                           list(range(rest.cols))).det()).is_nonzero
+                       for i in range(rest.rows))
+    assert unused == {variables.index(mat[i,i]) for pair,i in ((X,1),(Y,1),(Z,0),(T,0))
+                      for mat in pair}
+    assert diagonal[:, sorted(unused)].is_zero_matrix
+    A0, B0 = a*d*e*h, b*c*f*g
+    assert all((p-q).expand() == 0 for p,q in zip(
+        dets,[B0**2-A0,A0**2-B0,B0-1,1-A0],strict=True))
+    print("PASS: diagonal block determinants and two coordinate projections")
+
+
 if __name__ == "__main__":
     verify()

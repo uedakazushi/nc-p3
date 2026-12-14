@@ -88,7 +88,9 @@ def main():
         ('cor:finite-generic-no-opposite-zero', 'prop:finite-pair-twist-bound'),
         ('prop:finite-pair-twist-bound', 'lem:five-common-edge-relations'),
         ('cor:finite-generic-axis', 'prop:finite-axis-differential'),
-        ('thm:two-mark-walsh-only', 'lem:two-mark-overlap-rank'),
+        ('thm:two-mark-walsh-only', 'cor:two-mark-overlap-total'),
+        ('cor:two-mark-overlap-total', 'thm:two-mark-overlap-fibres'),
+        ('thm:two-mark-overlap-fibres', 'lem:two-mark-overlap-rank'),
         ('thm:twenty-point-distinct-companion', 'lem:normal-parameter-six-test'),
     ]:
         assert reference in nodes[owner]['proof_refs'], (owner, reference)

@@ -27349,18 +27349,16 @@
       "dependencies": [
         "TWO-MARK-OVERLAP-NEIGHBORS",
         "TWO-MARK-OVERLAP-OPPOSITE",
-        "TWO-MARK-OVERLAP-RANK",
-        "TWO-MARK-PROJECTIVE-CONE",
-        "TWO-MARK-SCALING",
-        "TWO-MARK-POLAR-RANK",
         "WALSH-FULL-COMPONENT-PERIOD-GERMS",
         "sections/finite_two_mark_single_edge.tex:thm:two-mark-only-triangles",
         "sections/finite_two_mark_triangle.tex:thm:two-mark-line-triangle",
-        "sections/twenty_conormal_component.tex:thm:full-fifteen-component"
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "TWO-MARK-OVERLAP-TOTAL",
+        "TWO-SIMPLE-DIMENSION"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Bound base dimension by sixteen, by fifteen for vanishing constant. Compare both projection bounds."
+        "scope": "Use the entire completion locus on the two overlap charts. Dimension at most 23 contradicts the required 26."
       }
     },
     {
@@ -35337,6 +35335,42 @@
       },
       "verification": [
         "python3 computations/verify_two_mark_single_edge.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-OVERLAP-FIBRES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "重根の重なりの(3)–(5)で非対角なら核次元10、四段目は任意の値で次元6以下。対角なら核次元は積κが1で12、他で8、零繊維はどちらも次元8で最大。",
+      "proof": "sections/finite_two_mark_overlap.tex:thm:two-mark-overlap-fibres",
+      "dependencies": [
+        "TWO-MARK-OVERLAP-RANK",
+        "TWO-MARK-LINE-SUM",
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Keep the eight normalized multipliers separate. Check the four quadratic restrictions, all 22 pivots, four diagonal determinants and two projections of the exceptional kernel."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_overlap.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-OVERLAP-TOTAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "重根の四位置の入力と補完の次元は非対角で22以下、対角で23以下。対角かつκ≠1なら四段目の可解性は ad_*+no=0 と同値。",
+      "proof": "sections/finite_two_mark_overlap.tex:cor:two-mark-overlap-total",
+      "dependencies": [
+        "TWO-MARK-OVERLAP-FIBRES",
+        "TWO-SIMPLE-DIMENSION",
+        "TWO-MARK-SCALING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use only the definitions of the two constant terms in the scaling section. Direct comparison of all sixteen coefficients shows proportionality."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_overlap.py"
       ]
     }
   ]
