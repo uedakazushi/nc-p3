@@ -32787,6 +32787,126 @@
         "date": "2026-12-14",
         "scope": "No reducedness assumption. Two divided kernels lift locally, determinant lies in product ideal, conormal bundle has rank two even on nonreduced divisor."
       }
+    },
+    {
+      "id": "PLANE-MARK-DIRECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Plane cubic marks on a one-dimensional graph correspond to regular normal linear sequences, at most three on a dual line and at most three directions through each mark.",
+      "proof": "sections/plane_mark_count.tex:lem:plane-mark-directions",
+      "dependencies": [
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/maximal_tangent_classification.tex:lem:ternary-point-graph-growth"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Scheme graph sections, no pure ternary relation, commutation with a central generator, nonreduced cubic divisor."
+      }
+    },
+    {
+      "id": "PLANE-MARK-COUNT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "There are at most six distinct marks. Five or more give exactly the nonzero grid parameter up to signs and inversion, with the stated three stabilizer types.",
+      "proof": "sections/plane_mark_count.tex:thm:plane-mark-count",
+      "dependencies": [
+        "PLANE-MARK-DIRECTIONS",
+        "sections/septic_eigenscheme.tex:thm:septic-eigenscheme",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/septic_eigenscheme.tex:thm:septic-cone-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two triple lines through one mark give the differential extension. Seven distinct plane points, 35 collinearities, affine and projective frames."
+      },
+      "verification": [
+        "python3 computations/verify_plane_mark_count.py"
+      ]
+    },
+    {
+      "id": "THREE-PLANE-MARKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At least three marks give precisely common-center septics with three or more trisecants, quantum tetrahedra without trivial face or a two-parameter family modulo simultaneous inversion.",
+      "proof": "sections/plane_mark_count.tex:thm:three-plane-marks",
+      "dependencies": [
+        "PLANE-MARK-DIRECTIONS",
+        "PLANE-MARK-COUNT",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/septic_eigenscheme.tex:thm:septic-eigenscheme",
+        "sections/septic_eigenscheme.tex:thm:septic-cone-orbits",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Invariant quadratic relation for a collinear triple, diagonal weight pairs and the sole overlap for an independent triple, distinct plane quotients."
+      }
+    },
+    {
+      "id": "PLANE-MARK-SCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The fifth minors on one edge define a finite curvilinear scheme with exactly the plane cubic markings as closed points and tangent equal to the degree one center of the centralized quotient.",
+      "proof": "sections/plane_mark_count.tex:thm:plane-mark-scheme",
+      "dependencies": [
+        "sections/curve_mark_duality.tex:cor:four-automatic-curve-marks",
+        "PLANE-MARK-DIRECTIONS",
+        "PLANE-MARK-COUNT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two column spaces of dimension four, complete intersection of bidegree (3,3), first order equality over dual numbers."
+      }
+    },
+    {
+      "id": "PLANE-MARKS-TRISECANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For common-center septics the mark scheme is the scheme of trisecants of the plane eigenscheme, of length at most six. The other two three-mark types have lengths 1+1+1+1 and 2+1+1.",
+      "proof": "sections/plane_mark_count.tex:thm:plane-marks-trisecants",
+      "dependencies": [
+        "PLANE-MARK-SCHEME",
+        "THREE-PLANE-MARKS",
+        "sections/septic_eigenscheme.tex:thm:septic-cone-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Small extensions, invariance of lines as a scheme condition, formal differential equation and length bound from the inflection determinant."
+      }
+    },
+    {
+      "id": "PLANE-MARK-LENGTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The total length is at most six and at most four off common-center septics. There a mark of local length at least three gives exactly a cubic parameter invariant with lengths 3+1, or a single class of length 4.",
+      "proof": "sections/plane_mark_count.tex:thm:plane-mark-length",
+      "dependencies": [
+        "PLANE-MARK-SCHEME",
+        "PLANE-MARKS-TRISECANTS",
+        "PLANE-MARK-COUNT",
+        "THREE-PLANE-MARKS",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Second, third and fourth order lifting under the full Jacobi equation. Ore existence, all other marks, projective normalization and cube roots."
+      },
+      "verification": [
+        "python3 computations/verify_plane_mark_count.py"
+      ]
+    },
+    {
+      "id": "PLANE-MARK-PAIR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Two ordered distinct marks have a presentation by a linear normalizing map and one eigenrelation with nonsingular binary part. Two explicit tests characterize curve graphs. An unmarked comparison needs at most six marked comparisons.",
+      "proof": "sections/plane_mark_count.tex:thm:plane-mark-pair",
+      "dependencies": [
+        "PLANE-MARK-DIRECTIONS",
+        "PLANE-MARK-SCHEME",
+        "PLANE-MARK-LENGTH",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Single overlap, centralization, regular quotients and two affine charts."
+      }
     }
   ]
 }

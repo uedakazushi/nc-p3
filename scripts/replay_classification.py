@@ -22,6 +22,7 @@ SUPPLEMENTS = (
     'thm:two-edge-cycle-obstruction', 'thm:edge-minor-eight',
     'thm:pullback-common-singularities', 'thm:pullback-ternary-restriction',
     'thm:septic-cone-orbits', 'thm:sixfold-scheme', 'thm:pullback-nilpotents',
+    'thm:plane-mark-length', 'thm:plane-mark-pair',
 )
 
 SUPPORT = 'verify_central_pbw_support_one_obstructions'

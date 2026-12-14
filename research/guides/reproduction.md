@@ -138,6 +138,13 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 [三次の冪零元の証明](../../sections/pullback_nilpotents.tex) で
 標数零への移行、全点での消滅、イデアルへの非所属を別々に確認する。
 
+### 平面三次の印
+
+`python3 computations/verify_plane_mark_count.py` は有理係数の多項式で
+七点の35個の三点行列式を全母数で検査し、局所長3と4の両表示の
+Jacobi式と延長の障害を照合する。[印の全長と判定](../../sections/plane_mark_count.tex)
+で一辺の五次小行列式、平面七点への帰着、二印の全次数PBW条件を確認する。
+
 ### 全通常表示と計算の再現
 
 通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。
