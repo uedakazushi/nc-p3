@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v548
+# 依存・一次文献・証明位置 — 2026-12-14 / v549
+
+## 点グラフの四移動の有限固定長
+
+新規の外部分類入力なし。Hilbert–Burch、Eagon–Northcott、Buchsbaum–Rim と Buchsbaum–Eisenbud の標準的完全性判定を使用。二行四列の長さ比較は原稿で変形により証明。平面商例の正則性は内部定理 thm:plane-quotient-all-marked。検算範囲は research/guides/reproduction.md。
 
 ## 四辺有限の全標識と二印の四根・十八点
 

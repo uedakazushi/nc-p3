@@ -31243,6 +31243,103 @@
         "date": "2026-12-14",
         "scope": "Normality for S20. For W(D10) the commutator has support at most eight, then an all-pairs flip would contradict finiteness of the edge. Generic objects only."
       }
+    },
+    {
+      "id": "FOUR-SHIFT-FIXED-LENGTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For one-dimensional point graphs with finite fixed scheme, local length equals the sum of lengths of the finite ideal, the canonical cokernel and their tensor product. Total length is at most eight.",
+      "proof": "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length",
+      "dependencies": [
+        "sections/four_shift_fixed_length.tex:lem:fixed-length-two-by-four",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Hilbert–Burch and Koszul comparison over a complete regular local ring. Only degree five genus two can contribute overlap."
+      },
+      "verification": [
+        "python3 computations/verify_four_shift_fixed_length.py"
+      ]
+    },
+    {
+      "id": "FIXED-LENGTH-TWO-BY-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over k[[x,y,z]] a finite length cokernel of a two by four matrix has the colength of the maximal minors.",
+      "proof": "sections/four_shift_fixed_length.tex:lem:fixed-length-two-by-four",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Eagon–Northcott, Buchsbaum–Rim, Buchsbaum–Eisenbud exactness and freeness over a regular parameter ring. Full deformation by eight independent entries."
+      },
+      "verification": [
+        "python3 computations/verify_four_shift_fixed_length.py"
+      ]
+    },
+    {
+      "id": "FOUR-SHIFT-SURFACE-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For point graphs containing a surface the finite fixed length is at most eight, at most six for an integral quadric.",
+      "proof": "sections/four_shift_fixed_length.tex:prop:four-shift-surface-bound",
+      "dependencies": [
+        "sections/curve_mark_duality.tex:cor:automatic-surface-and-low",
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/four_window.tex:thm:canonical-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Eigenvalue filtration and product ideal inclusion for the residual scheme. Characteristic zero for the finite-order automorphism."
+      }
+    },
+    {
+      "id": "FOUR-SHIFT-FINITE-GAP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the point-fiber condition and finiteness of the cyclic incidence, four finite edges are equivalent to fixed length at least nine, equivalently twenty, and form an open and closed locus.",
+      "proof": "sections/four_shift_fixed_length.tex:thm:four-shift-finite-gap",
+      "dependencies": [
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length",
+        "sections/four_shift_fixed_length.tex:prop:four-shift-surface-bound",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Semicontinuity on the finite part of projective cyclic incidence."
+      }
+    },
+    {
+      "id": "FOUR-SHIFT-ELLIPTIC-SPECIALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On components meeting the finite-edge open, the shift on a graph with plane cubic, (2,2) complete intersection or integral genus one pure curve is the identity including embedded structure.",
+      "proof": "sections/four_shift_fixed_length.tex:cor:four-shift-elliptic-specialization",
+      "dependencies": [
+        "sections/four_shift_fixed_length.tex:thm:four-shift-finite-gap",
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/genus_one_point_marks.tex:lem:genus-one-quartic-mark"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Generation at generic points of the pure curve would make the fixed locus finite."
+      }
+    },
+    {
+      "id": "FOUR-SHIFT-EIGHT-SHARP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A central extension at a primitive cube root attains the positive-dimensional bound eight.",
+      "proof": "sections/four_shift_fixed_length.tex:prop:four-shift-eight-sharp",
+      "dependencies": [
+        "sections/four_shift_fixed_length.tex:prop:four-shift-surface-bound",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked",
+        "sections/four_window.tex:thm:canonical-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All-degree regularity from the marked plane quotient. The alternating rotation identifies the canonical fourth return."
+      },
+      "verification": [
+        "python3 computations/verify_four_shift_fixed_length.py"
+      ]
     }
   ]
 }

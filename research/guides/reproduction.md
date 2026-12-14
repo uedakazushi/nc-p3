@@ -143,3 +143,18 @@ python3 computations/verify_elliptic_reversible_pencil.py
 [二印の証明](../../sections/two_mark_monodromy.tex)を参照。
 [楕円曲線による別証明](../../sections/elliptic_mark_groups.tex)はこの検算を使わない。
 一般点の標識群と、個々の点の射影自己同型群は異なる。
+
+### 四移動の固定長
+
+`python3 computations/verify_four_shift_fixed_length.py` を SymPy と assert が有効な環境で実行する。
+整数係数の比較写像、有理数係数の積イデアル三例と非巡回加群一例、三乗根体での最高テンソルの回転と関係空間、八点の有理Jacobi行列を照合する。
+局所例は AS 窓での実現を保証しない。全域での長さ比較と曲面の冪零構造の評価は
+`sections/four_shift_fixed_length.tex` の証明を用いる。曲面側は次でも再検査できる。
+
+```bash
+set -e
+for part in plane_graph_ore plane_quotient_jordan quadric_cone_middle quadric_cone_quotients smooth_quadric_quotients smooth_quadric_graphs
+do
+  python3 computations/verify_${part}.py
+done
+```

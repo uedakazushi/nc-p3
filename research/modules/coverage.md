@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2248。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2249。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-四辺有限の二成分、二軸因子、AS交叉の二十点は全対称群。対称完全交叉では十組の偶数反転群。各位置の一般射影安定群は自明で、一般最小周期とgradedファイバーを再決定。二印の四根と解曲面の群はS4とS18。
+点グラフの四移動の有限固定長は四辺有限で20、正次元で8以下。一次元では埋込み点と双対化加群の補正を含む局所公式を証明。上界8のAS例とWalsh・反転上の種数一特殊化を決定。
+
+FOUR-SHIFT-FIXED-LENGTH から FOUR-SHIFT-EIGHT-SHARP は sections/four_shift_fixed_length.tex。局所長と大域的な長さの飛びを分けて適用する。
 
 TWO-MARK-FROBENIUS-SIGN から WALSH-MARKS-UNIFORM は two_mark_monodromy.tex。ELLIPTIC-FIXED-MARKS から FINITE-MARKS-GENERIC-PERIODS は elliptic_mark_groups.tex。
 
