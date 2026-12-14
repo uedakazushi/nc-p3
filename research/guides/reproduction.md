@@ -397,6 +397,8 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 四辺有限の二十点と二印の検算
 
+python3 computations/verify_finite_ternary_twists.py は[二列の捩れ](../../sections/finite_ternary_pair_dimension.tex)の二次行列式、射影写像の二乗、階数二の両切断の符号と消去、二次曲線への制限を有理係数多項式環で検算する。型の尽性と階数の前提は本文で証明する。
+
 python3 computations/verify_two_ext_pairs.py は[二組の四端](../../sections/finite_two_ext_pairs.tex)で倍率1,2,−1の六式と両軸を有理数で検査する。交叉例では最高テンソルを √2 倍して記号化し、組分けの八置換と二列の符号で全係数を比較する。各共役軌道と四乗の特性多項式は整数で検査する。
 
 python3 computations/verify_three_ext_pairs.py は[三組の二例](../../sections/finite_two_mark_single_block.tex)を有理数体で検査する。無限遠の六点は本文の相補添字で求め、アフィン十四点は三または四つの二次式の商と平方自由な行列式から確認する。周期2の例は中心モーメントを全置換で比較する。check_products は両表示を反対展開と比較し、C=±δ や成分和の例外、三類の例の二つの判別式と非重複を検算する。一般の係数での証明は本文の階数と交代式を用いる。

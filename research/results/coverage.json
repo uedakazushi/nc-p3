@@ -36967,6 +36967,92 @@
       "verification": [
         "computations/verify_two_ext_pairs.py"
       ]
+    },
+    {
+      "id": "FINITE-TERNARY-INVERTIBLE-TWIST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限な相異なる二印で反対縮約零、交互隣接階数3なら二列の捩れは自明で両対称。被約性は不要。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:thm:finite-ternary-invertible-twist",
+      "dependencies": [
+        "FINITE-DISTINCT-TERNARY-PAIR-DIMENSION",
+        "FINITE-PAIR-TWIST-BOUND"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Eliminate the isotropic Jordan chain and all binary cubic terms. Both possible identifications of the two determinant factors force positive-dimensional edge zeros."
+      },
+      "verification": [
+        "computations/verify_finite_ternary_twists.py"
+      ]
+    },
+    {
+      "id": "FINITE-SIMPLE-PAIR-REFLECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "相異なる二印で反対縮約零なら接次元は等しい。一方が単純なら二軸AS。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:cor:finite-simple-pair-reflection",
+      "dependencies": [
+        "FINITE-TERNARY-INVERTIBLE-TWIST",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
+        "REFLECTION-FORM-PAIRS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The common evaluation kernel annihilates the tangent image at either mark."
+      }
+    },
+    {
+      "id": "FINITE-TERNARY-RANK-TWO-TYPES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交互隣接階数2の非自明捩れは根基を印とする非対称二次行列型か、固定平面と負固有直線の型。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:lem:finite-ternary-rank-two-types",
+      "dependencies": [
+        "FINITE-PAIR-TWIST-BOUND",
+        "FINITE-TERNARY-INVERTIBLE-TWIST"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Take the common left and right radical. A rank-one displacement forces the radical slice to be alternating."
+      }
+    },
+    {
+      "id": "FINITE-ANY-PAIR-REFLECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限な標準有限Frobenius窓で異なる二印に反対縮約零を持てば常に二軸AS。反転成分に属する。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:thm:finite-any-pair-reflection",
+      "dependencies": [
+        "FINITE-TERNARY-INVERTIBLE-TWIST",
+        "FINITE-TERNARY-RANK-TWO-TYPES",
+        "FINITE-DISTINCT-TERNARY-PAIR-DIMENSION",
+        "sections/finite_symmetric_two_marks.tex:lem:five-common-edge-relations",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "REFLECTION-FORM-PAIRS",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Transpose the common five relations or compare nontrivial projective return maps. The two eliminations force a conic in the only mixed case."
+      },
+      "verification": [
+        "computations/verify_finite_ternary_twists.py"
+      ]
+    },
+    {
+      "id": "FINITE-POINTWISE-OPPOSITE-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限で純テンソルを含む反対核があれば全次数ASで反転・Walshの和に入る。二成分外では全点で全非零一文字の中支持4。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:cor:finite-pointwise-opposite-support",
+      "dependencies": [
+        "FINITE-ANY-PAIR-REFLECTION",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "FINITE-GENERIC-NO-OPPOSITE-ZERO",
+        "sections/elliptic_tangent_windows.tex:thm:maximal-tangent-global-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Only the tangent calculation from the generic corollary is used. The maximal-tangent theorem is applied after the all-degree argument."
+      }
     }
   ]
 }
