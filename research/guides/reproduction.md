@@ -4,6 +4,10 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 三生成商と一次拡大
+
+[内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。
+
 ## 環境とコマンドの取得
 
 リポジトリのルートで実行する。依存の正本は [requirements-symbolic.txt](../../requirements-symbolic.txt)。Python 3、SymPy、python-flint、NumPy、厳密多面錐用のpplpyを使用する計算がある。LuaLaTeX組版にはlatexmk、LuaTeX-ja、日本語フォントも必要である。環境と権限の確認は [Cloud環境](../../docs/cloud_codex_ja.md) に従う。

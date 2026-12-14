@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-14 / 数学版2283・構成第6版。
+2026-12-14 / 数学版2284・構成第6版。
 
 ## 目的と最初の作業
 
@@ -22,7 +22,7 @@ AS軌跡の構成可能性を仮定せず、構成可能な既知領域への被
 Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ成分内で接続する。全AS点は指数4、四次中心系は自由、点曲線は6次以下。
 二成分被覆は sections/finite_two_mark_overlap.tex、標識群は sections/elliptic_mark_groups.tex。
 
-全AS半安定性と純平方成分の全indexed分類は研究方針の参照先を正本とする。
+三生成商・Ore・PBWは sections/regularity_inputs.tex。
 
 **全17成分の直接証明は sections/seventeen_global_cover.tex。**
 共鳴全ファイバーの所属・周期・indexed同型は原稿と結果台帳を参照する。

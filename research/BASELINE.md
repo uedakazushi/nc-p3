@@ -1,4 +1,9 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v583
+# 依存・一次文献・証明位置 — 2026-12-14 / v584
+
+## 三生成商と二つの一次拡大の独立検証
+
+三生成Sklyanin商の滑らかな場合と特異な場合、Hesse表示の全域、中心一次元のPBW判定、可逆Ore拡大の全次数正則性を内部で証明。既知の比較出典を保持。 sections/regularity_inputs.tex は Iyudu–Shkarin、Itaba–Matsuno・Matsuno、Braverman–Gaitsgory、Liu–Wang–Wu の既知結果の必要部分の内部証明であって先行性の主張ではない。通常量子環の中山公式・四生成Sklyaninの結果までこの証明で置換しない。固定as4入力の変更なし。
+
 
 ## 一辺の24次行列式
 

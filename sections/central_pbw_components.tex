@@ -1167,9 +1167,9 @@ $w_3$の両側の一次縮約は関係空間の基底を与える。
 従って双対の一次・二次の両向きの積対合は完全であり、
 双対はsocle次数3のFrobenius代数である。これとKoszul性から左右AS性を得る。
 
-この三平方族への適用範囲は、次の二つの直接表示でも確認できる。
+この三平方族のKoszul性と級数は次の二つの直接表示で独立にも証明できる。
 全$s_i\ne0$なら$\mu^3=s_0s_1s_2$を選び、$x_i=a_i y_i$、
-$a_i^3=\mu/s_i$、$a_0a_1a_2=1$となる倍率を取ると、通常の$S(p,q,\mu)$へ移る。
+$a_i^3=\mu/s_i$、$a_0a_1a_2=1$となる倍率を取ると、通常の$S(p,q,\mu)$へ移る。定理\ref{thm:direct-ternary-regularity}を使う。
 ある$s_i=0$なら巡回して$s_2=0$とでき、
 \[
  B=k\langle x_0,x_1\rangle/(x_1x_0+(p/q)x_0x_1),\qquad S=B[x_2;\sigma,\delta]
@@ -1201,6 +1201,7 @@ AS性は先の$w_3$の完全対合から従う。
 従ってBraverman--GaitsgoryのPBW条件
 \cite[Theorem 0.5, Lemma 3.3, Theorem 4.1]{BravermanGaitsgoryPBW}を
 定理\ref{thm:regular-normal-linear}の符号規約で書いた三条件は、$h=b=0$として満たされる。
+補題\ref{lem:direct-pbw-overlap}からも直接に中心元の正則性が従う。
 同定理のRees構成と正則中心元のKoszul・Ext比較により、$D$は主張する標準AS代数となる。
 この適用は同定理の滑らかな楕円商に関する後続結果を用いていない。
 \end{proof}
@@ -2778,8 +2779,8 @@ $\delta$を$\tau$-導分として延長する際の関係保存条件は
 上のOre整合性がその全てを解消する。従って二次PBW性からKoszul性も従う。
 多項式環$k[u,t]$はtwisted Calabi--Yau次元2であり、
 二つの可逆なOre自己同型について
-\cite[Theorem~3.3]{LiuWangWuOre}を二回適用すると次元4になる。
-同\cite[Lemma~1.3]{LiuWangWuOre}と次数付きaugmentationから左右AS性が従う。
+補題\ref{lem:direct-ore-regularity}を二回適用すると次元4になる。
+同時に左右AS性を得る。
 Hilbert級数とKoszul性を合わせると双対次数列は$1,4,6,4,1$となる。
 また各次数のPBW単項式が係数環上でも基底なので、この全母数族は次数ごとに平坦である。
 
@@ -3218,8 +3219,8 @@ $H_A(z)=(1-z)^{-4}$ を得る。
 
 AS性には命題\ref{prop:central-pbw-support-one-ore-four-family}と同じ入力を用いる。
 $B$ はtwisted Calabi--Yau次元2であり、二つのOre自己同型はいずれも可逆なので、
-\cite[Theorem~3.3]{LiuWangWuOre}を二回適用して次元4を得る。
-\cite[Lemma~1.3]{LiuWangWuOre}と次数付きaugmentationにより左右AS性が従う。
+補題\ref{lem:direct-ore-regularity}を二回適用して次元4を得る。
+同時に左右AS性を得る。
 Hilbert級数とKoszul性から双対次数列は $1,4,6,4,1$ である。
 全て通常の次数付き代数から来るので、indexed窓の最小周期は1である。
 
@@ -3359,7 +3360,7 @@ $q\ne0$ なら $A=B=C=0$ である。$c=a^2q$, $b=a^2(p-aq)$ と置くと、
 を使った $B_c[x;\sigma][y;\tau]$ となる。ここで $\tau(x)=a^2x$ とする。
 二自己同型は可逆で可換し、底の関係を保つ。
 Jordan平面も多項式環のOre拡大なので、PBW基底と
-\cite[Theorem~3.3, Lemma~1.3]{LiuWangWuOre}から全次数AS性を得る。
+補題\ref{lem:direct-ore-regularity}から全次数AS性を得る。
 二次PBW性とHilbert級数からKoszul性と14641型も従う。
 全て通常graded表示なので最小周期1である。
 
@@ -5128,7 +5129,7 @@ $B=0$は$x,y$の交換、$A,B$の交換、および$q\mapsto q^{-1}$で$A=0$に�
 いずれも四変数の斉次二次PBW代数であり、
 Hilbert級数$(1-t)^{-4}$とKoszul性を持つ。
 体から四回の可逆自己同型によるOre拡大を取るので、
-\cite[Lemma~1.3, Theorem~3.3]{LiuWangWuOre}により左右AS正則である。
+補題\ref{lem:direct-ore-regularity}により左右AS正則である。
 \path{computations/verify_central_pbw_support_one_hzero_boundary_as.py}は、二つの三変数基底のcubic overlap、
 六つの自己同型保存式、六つの導分保存式を正確に確認する。
 元の六関係への係数変換の行列式は両方とも$-1$であり、
@@ -8720,7 +8721,7 @@ $xu_0-bu_0x$ に $\delta_y$ を適用すると $Fu_0-u_0F=0$ となり、
 $t$ との可換関係も保たれるので、この表示が成り立つ。
 Ore 基底により族は各次数で自由である。
 二次書換えから Koszul 性が従い、斉次 Ore 拡大の定理
-\cite[Theorem~3.3]{LiuWangWuOre}により左右 AS 正則である。
+補題\ref{lem:direct-ore-regularity}により左右 AS 正則である。
 
 $F=0$ では上の量子族へ戻り、
 二つの独立微分は $r_{01},r_{02}$ の逆向きの変化と $r_{12}$ の変化である。
