@@ -93,6 +93,7 @@ def negative():
 if __name__ == '__main__':
     assert __debug__
     split(line_tensor(sp.I, multiply(torus(V, sp.Integer(1)), A)), -1/V**2)
+    split(line_tensor(sp.I, multiply(torus(sp.Integer(1), sp.Integer(1)), A)), -1)
     split(reconstruct(surface(sp.I, V), multiply(EXTRA, D0)), -1)
     isolated()
     negative()

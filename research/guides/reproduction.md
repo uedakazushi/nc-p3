@@ -157,6 +157,7 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 [固定長四の開集合](../../sections/generic_fixed_lengths.tex) は
 python3 computations/verify_generic_fixed.py で二つのBell表示の一般計算、
 法109での負成分の階数48と孤立成分の軸の位数を検算する。
+[有限固定開集合の交叉](../../sections/finite_fixed_incidence.tex) の片側反転 a=1 も同じ検査に含めた。
 負成分では滑らかな曲線族上の非消滅、孤立成分では位数1,2の排除に用いる。
 
 ### 曲面の有限固定長
