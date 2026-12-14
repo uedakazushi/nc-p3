@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2229。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2230。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-中央とWalshの交叉はAronhold四次式で決まる既約被約66次元。正規化、特異集合、四次中心次元を決定。滑らかな点曲線では位数四の平行移動が必要十分。
+負とWalshは既約63次元、端点を含む負交換表示で二次式が必要十分。全30二成分交叉の既約分解と次元を集約。純平方と例外の交叉の結論にJを復元。
+
+NEGATIVE-WALSH-GLOBAL と ALL-PAIR-DIMENSIONS は negative_walsh.tex。
 
 CENTRAL-WALSH-QUARTIC、CENTRAL-WALSH-NORMALIZATION は central_walsh.tex。
 

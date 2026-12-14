@@ -29070,7 +29070,7 @@
     {
       "id": "SQUARE-POLYNOMIAL-ALL-INCIDENCE",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Complete incidence table for pure square over the polynomial quotient. Only the sixfold chain also belongs to the exceptional component.",
+      "statement": "Complete incidence table for pure square over the polynomial quotient. The orbit J and the five orbits of the sixfold chain also belong to the exceptional component.",
       "proof": "sections/square_incidence.tex:thm:square-polynomial-all-incidence",
       "dependencies": [
         "SQUARE-POISSON-DICTIONARY",
@@ -29511,6 +29511,144 @@
         "date": "2026-12-14",
         "scope": "Heisenberg action, quotient elliptic curve, infinitesimal obstruction in the centre, simultaneous straightening of four branches."
       }
+    },
+    {
+      "id": "NEGATIVE-HORIZONTAL-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The opposite double-root collision gives an irreducible 63-dimensional locus Y in the negative-Walsh intersection.",
+      "proof": "sections/negative_walsh.tex:lem:negative-horizontal-divisor",
+      "dependencies": [
+        "RECTANGLE-UNRESTRICTED-COMPONENTS",
+        "NEGATIVE-PAIRING-UNMARKED-QUOTIENT",
+        "KLEIN-ELLIPTIC-MAXIMAL-RANK",
+        "sections/klein_second_pairings.tex:thm:klein-other-pairings",
+        "sections/exceptional_exchange_sheets.tex:thm:exceptional-exchange-eight-lines"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Root derivatives and finite identifications."
+      },
+      "verification": [
+        "python3 computations/verify_negative_walsh_determinants.py"
+      ]
+    },
+    {
+      "id": "NEGATIVE-CHARACTER-DETERMINANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the marked locus with injective orbit maps in characters two and three, Walsh membership, Schur rank loss in either character and membership in Y coincide.",
+      "proof": "sections/negative_walsh.tex:lem:negative-character-determinants",
+      "dependencies": [
+        "NEGATIVE-HORIZONTAL-DIVISOR",
+        "FINITE-GENERIC-EDGE-STABILIZER",
+        "REFLECTION-HALF-TURN-NEIGHBORHOOD",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/klein_singular_exchange_corners.tex:thm:klein-singular-exchange-corners"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Determinant ratios and support divisors."
+      },
+      "verification": [
+        "python3 computations/verify_negative_walsh_marks.py",
+        "python3 computations/verify_negative_walsh_determinants.py"
+      ]
+    },
+    {
+      "id": "NEGATIVE-MARKED-SMALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Both orbit maps are injective for marked points with closed representative of stabilizer dimension at most one.",
+      "proof": "sections/negative_walsh.tex:cor:negative-marked-small",
+      "dependencies": [
+        "NEGATIVE-CHARACTER-DETERMINANTS",
+        "KLEIN-MARK-PERSISTENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Half-turn on the rational cocharacter space."
+      }
+    },
+    {
+      "id": "NEGATIVE-MOVING-MARK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Over closed Walsh representatives with one-dimensional stabilizer and a moving Klein mark, all negative points are in Y.",
+      "proof": "sections/negative_walsh.tex:lem:negative-moving-mark",
+      "dependencies": [
+        "NEGATIVE-MARKED-SMALL",
+        "NEGATIVE-REFLECTION-ALL",
+        "ONE-SLOT-ISOMORPHISMS",
+        "KLEIN-MARK-PERSISTENCE",
+        "sections/klein_singular_exchange_corners.tex:thm:singular-exchange-negative-quotient"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Infinitesimal lifting, two opposite weights, formal saturation."
+      },
+      "verification": [
+        "python3 computations/verify_negative_walsh_marks.py"
+      ]
+    },
+    {
+      "id": "NEGATIVE-WALSH-GLOBAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The full negative-Walsh intersection equals Y. In the negative exchange chart with z distinct from one and D nonzero, H vanishes exactly on this intersection.",
+      "proof": "sections/negative_walsh.tex:thm:negative-walsh-global",
+      "dependencies": [
+        "NEGATIVE-MOVING-MARK",
+        "NEGATIVE-CLOSED-TRANSPORT",
+        "CLOSED-HIGH-SYMMETRY",
+        "NONQUANTUM-SPLIT-ALL-COMPONENTS",
+        "REFLECTED-KLEIN-COMPONENT",
+        "REFLECTED-NEGATIVE-FIBER",
+        "PRIMITIVE-FIBER-GRAPH",
+        "QUANTUM-ATTRACTION-FIBER",
+        "sections/rectangle_component_point_geometry.tex:thm:negative-component-elliptic-graph",
+        "sections/quantum_component_intersection.tex:thm:quantum-component-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fibre bounds, stabilizer at both endpoints and two point differentials."
+      },
+      "verification": [
+        "python3 computations/verify_negative_walsh_marks.py"
+      ]
+    },
+    {
+      "id": "ALL-PAIR-DIMENSIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed cover hypotheses the thirty nonempty pair intersections comprise twenty-seven irreducible cases and three with two, three and four irreducible components, with all dimensions determined.",
+      "proof": "sections/negative_walsh.tex:cor:all-pair-dimensions",
+      "dependencies": [
+        "SEVENTEEN-GLOBAL-COVER",
+        "COMPONENT-NERVE",
+        "SEPTIC-TOTAL-INCIDENCE",
+        "MIXED-FLIP-SLICE-EXACT-CROSSING-AND-FULL-FIBERS",
+        "PLANAR-PULLBACK-INTERSECTIONS",
+        "EXCEPTIONAL-LOG-COMPONENTS",
+        "SQUARE-ALL-OTHER-INCIDENCE",
+        "CENTRAL-EXCEPTIONAL-ALL",
+        "SQUARE-LOG-CLOSURES",
+        "CENTRAL-SQUARE-TEN",
+        "SQUARE-REFLECTION-ALL",
+        "CENTRAL-LOG-ALL",
+        "CENTRAL-REFLECTION-DIVISOR",
+        "CENTRAL-NEGATIVE-ORE-WALSH",
+        "CENTRAL-WALSH-QUARTIC",
+        "QUANTUM-ORE-TOTAL-INTERSECTION",
+        "ORE-REFLECTION-ALL",
+        "QUANTUM-LOG-NONCOMMUTATIVE",
+        "ORE-EDGES-ALL",
+        "NEGATIVE-REFLECTION-ALL",
+        "REFLECTION-WALSH-ALL-INTERSECTION",
+        "WALSH-ELLIPTIC-INTERSECTION-FAMILY",
+        "NEGATIVE-WALSH-GLOBAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Reduced pairwise incidence and J correction."
+      },
+      "verification": [
+        "python3 computations/verify_fivefold_limits.py"
+      ]
     }
   ]
 }
