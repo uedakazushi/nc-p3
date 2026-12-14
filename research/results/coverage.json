@@ -13124,7 +13124,8 @@
         "MARKED-TWISTED-CUBIC-COUNT",
         "BINARY-FOUR-FULL-STABILIZER",
         "sections/ternary_point_subalgebras.tex:thm:ternary-point-subalgebras",
-        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as"
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -13137,13 +13138,13 @@
       "statement": "Every component meeting finite AS has both opposite kernels free of rank-one tensors generically. Covering finite AS components reduces to that open without a graded classification input.",
       "proof": "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
       "dependencies": [
-        "FINITE-DISTINCT-TERNARY-PAIR-DIMENSION",
+        "FINITE-PAIR-TWIST-BOUND",
         "FINITE-SAME-MARK-DIMENSION",
         "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Both same and distinct marks have projective dimension at most 73. The same-mark estimate uses only the first Ore coefficient and the twisted cyclic tensor count."
+        "scope": "Same mark at most 73 by the first Ore coefficient. Distinct marks at most 72 by the two twisted tensors. Neither estimate assumes membership in a known AS component."
       }
     },
     {
@@ -35182,6 +35183,25 @@
       },
       "verification": [
         "python3 computations/verify_maximal_tangent_ore.py"
+      ]
+    },
+    {
+      "id": "FINITE-PAIR-TWIST-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限Frobenius窓の異なる二印で反対縮約が零なら、射影次元上界は階数2で71、階数3で72。両列が無捩れなら両対称、非両対称部分は70以下。",
+      "proof": "sections/finite_ternary_pair_dimension.tex:prop:finite-pair-twist-bound",
+      "dependencies": [
+        "FINITE-DISTINCT-TERNARY-PAIR-DIMENSION",
+        "MARKED-TWISTED-CUBIC-COUNT",
+        "TERNARY-TENSOR-TEN",
+        "sections/finite_symmetric_two_marks.tex:lem:five-common-edge-relations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "自明な二捩れでは貼合せが二軸を強制。非自明な一列は枠の分を除いて一自由度以下。"
+      },
+      "verification": [
+        "python3 computations/verify_ternary_tensor_bound.py"
       ]
     }
   ]

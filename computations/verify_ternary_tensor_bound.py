@@ -17,6 +17,28 @@ def resonance(weights, multiplicities, thresholds, conjugacy):
             assert bound <= 10, (subset, bound)
 
 
+def marked_test(triples, rot):
+    # The marked covector is e0 and has dual eigenvalue 1.
+    n = len(triples)
+    constraint = zeros(9, n)
+    for a, b in product(range(3), repeat=2):
+        constraint[3*a+b, triples.index((a, 0, b))] += 1
+        constraint[3*a+b, triples.index((0, a, b))] -= 1
+    for eigenvalues, before, after in [((1, 1, 1), 11, 10), ((1, 1, -1), 6, 5)]:
+        equations = rot.copy()
+        for row, (_, _, k) in enumerate(triples):
+            equations[row, :] *= eigenvalues[k]
+        equations -= eye(n)
+        assert n - equations.rank() == before
+        assert n - equations.col_join(constraint).rank() == after
+    # Symmetry versus skew symmetry of the opposite gluing forms.
+    from sympy import symbols
+    g = Matrix(2, 2, symbols('g:4'))
+    eps = Matrix([[0, 1], [-1, 0]])
+    assert (g * eps * g.T - g.det() * eps).expand() == zeros(2)
+    print('Marked spaces 10 and 5, alternating gluing identity verified.')
+
+
 def main():
     triples = list(product(range(3), repeat=3))
     representatives = [v for v in triples if v == min(v, v[1:] + v[:1], v[2:] + v[:2])]
@@ -36,6 +58,7 @@ def main():
     rot = zeros(27)
     for i, (x, y, z) in enumerate(triples):
         rot[triples.index((y, z, x)), i] = 1
+    marked_test(triples, rot)
     zeta = (sqrt(3) * I - 1) / 2
     scalars = (1, zeta, zeta.conjugate())
     for shape, links, expected in [
