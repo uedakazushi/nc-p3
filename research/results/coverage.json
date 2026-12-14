@@ -27340,6 +27340,83 @@
         "date": "2026-12-14",
         "scope": "Generalization of AS regularity and openness of finiteness, together with the closed anchors for both cases."
       }
+    },
+    {
+      "id": "PLANE-EDGE-RESULTANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The 10 by 10 Plucker-linear plane section resultant detects a common zero. For a finite section its corank equals the scheme length.",
+      "proof": "sections/nonfinite_component_detector.tex:thm:plane-edge-resultant",
+      "dependencies": [
+        "FROBENIUS-TENSOR",
+        "POINT-GRAPH-CURVE-DEGREE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Koszul transgression, equivariance and the unique alternating monomial, with three rational controls."
+      },
+      "verification": [
+        "python3 computations/verify_plane_edge_resultant.py"
+      ]
+    },
+    {
+      "id": "NONFINITE-DOUBLE-SATURATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A fixed plane and successive saturations separate the generically nonfinite components. Their AS locus is relatively open. After removing the fifteen known nonfinite components by saturation, period-one incidence detects any additional component.",
+      "proof": "sections/nonfinite_component_detector.tex:thm:nonfinite-double-saturation",
+      "dependencies": [
+        "PLANE-EDGE-RESULTANT",
+        "ALL-COMPONENTS-PERIOD-ONE",
+        "NONFINITE-GENERIC-PERIOD-ONE",
+        "CONSTRUCTIBLE-AS-CUTOFF",
+        "GLOBAL-AS-COMPONENT-GENERICS",
+        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
+        "ALL-ISOLATED-EDGE-DESCENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Connected frame group, generic finiteness, residual component support and flat pullback. Fixed as4 only for restricting to singular points of the reduced ambient scheme."
+      }
+    },
+    {
+      "id": "CONSTANT-DEGREE-LOCAL-PAIRS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "In a DVR family of graph curves of constant degree, the finite defect cycle on the special fiber equals the specialized generic finite defect plus twice the embedded cycle of the flat limit of the pure curve.",
+      "proof": "sections/nonfinite_component_detector.tex:thm:constant-degree-local-pairs",
+      "dependencies": [
+        "POINT-GRAPH-TOTAL-EXCESS",
+        "PURE-CURVE-FINITE-DEFECT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare the two base changes for the annihilator of the sixth equation over a relative complete intersection."
+      }
+    },
+    {
+      "id": "CONSTANT-DEGREE-FIXED-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With constant degree, a genus increase by one puts both new units of finite defect at one shift-fixed point on the pure curve. Embedded length at most one at each point implies flatness.",
+      "proof": "sections/nonfinite_component_detector.tex:cor:constant-degree-fixed-defect",
+      "dependencies": [
+        "CONSTANT-DEGREE-LOCAL-PAIRS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Invariance and effectivity of the local length cycle."
+      }
+    },
+    {
+      "id": "CONSTANT-DEGREE-HIGH-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Constant degrees six and seven force flatness. At degree five nonflatness requires a single embedded double defect. At degree four nonflatness requires a doubled invariant cycle of degree one or two.",
+      "proof": "sections/nonfinite_component_detector.tex:cor:constant-degree-high-defect",
+      "dependencies": [
+        "CONSTANT-DEGREE-FIXED-DEFECT",
+        "PURE-CURVE-FINITE-DEFECT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Apply the possible genera and total defect lengths."
+      }
     }
   ]
 }

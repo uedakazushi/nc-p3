@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2206。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2207。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-四辺有限AS点を通る成分はWalshと反転だけ。全AS成分が基礎体上の最小周期1のAS閉点を含む。十七成分での全被覆と全点分類は未決。
+全成分の周期1接点と四辺有限の二成分被覆から、非有限な追加成分の検出を平面切断の十行行列と飽和に還元。同次数の特殊化で有限余長の局所増分は偶数。
+
+nonfinite_component_detector.tex。再現は python3 computations/verify_plane_edge_resultant.py 。平面との交叉判定を飽和の前に使う。追加成分の有無は (5)、同次数の局所制約は (6)。
 
 finite_two_mark_overlap.tex。再現は python3 computations/verify_two_mark_neighbor_triangle.py および python3 computations/verify_two_mark_overlap.py 。九相手の奇偶から強制される重なりを全排除し、非有限側の周期1接点の定理と結合する。
 
