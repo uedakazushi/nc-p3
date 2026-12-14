@@ -73,6 +73,8 @@ def main():
         ('thm:positive-rank-recognition', 'cor:sextic-low-mark'),
         ('thm:positive-rank-recognition', 'thm:septic-linear-syzygy'),
         ('lem:finite-pair-direct', 'cor:finite-generic-axis'),
+        ('thm:two-mark-line-triangle', 'prop:trisecant-interpolation'),
+        ('cor:two-mark-triangle-parity', 'cor:finite-no-four-on-line'),
         ('cor:finite-generic-no-opposite-zero', 'prop:finite-same-mark-dimension'),
         ('prop:finite-same-mark-dimension', 'lem:ternary-tensor-ten'),
         ('cor:finite-generic-no-opposite-zero', 'prop:finite-pair-twist-bound'),

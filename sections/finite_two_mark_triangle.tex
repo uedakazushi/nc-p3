@@ -2,8 +2,60 @@
 \section{九正則な許容グラフと三割線上の三次式}
 \label{sec:finite-two-mark-triangle}
 
-未知の一般有限非対称AS成分の幾何学的一般点で、二十印に許容組を辺とする
-グラフを入れる。前定理で次数は各頂点で9、辺は90本である。
+\begin{proposition}[三割線上の主小行列]\label{prop:trisecant-interpolation}
+三次評価が同型な射影三空間の二十点で、
+補題\ref{lem:cubic-interpolation-involution}の $3H$ を $G$ とする。
+共線な三点 $p,q,r$ の主小行列を $D$、
+$D_{ij}D_{ji}$ の三つの値を順に $c_{pq},c_{pr},c_{qr}$ とすると
+\[
+        \det(sI-D)=(s-1)\bigl(s^2+s+1-c_{pq}-c_{pr}-c_{qr}\bigr).
+\]
+三つの値が全て0か1のとき、代表を $p+q+r=0$ と選べば
+制限した分離三次式の係数空間で次の三型しかない。
+\begin{enumerate}
+\item 全て0なら $D$ は三巡回の置換行列である。
+\item $c_{pq}$ だけが1なら $D_{qp}=D_{pq}=1$、
+$D_{rp}=D_{rq}=0$、$D_{pr}+D_{qr}=1$ である。他の二通りも同様である。
+\item 全て1なら $I-D$ は階数1で、両向きの巡回積が $-1$、
+三つの分離三次式には三点以外の共通の根がある。
+\end{enumerate}
+この係数空間の二値条件のスキームは二点、三本のアフィン直線、
+$\mathbb A^1\setminus\{0,1\}$ 一つの非交和である。
+各型の窓による実現を主張するものではない。
+\end{proposition}
+\begin{proof}
+三点での値だけを課すと、$tp+uq$ への三つの制限は一意に
+\[
+       t(t-u)(t-xu),\qquad u(u-t)(u-yt),\qquad -tu(zt+(1-z)u)
+\]
+と書ける。微分すれば
+\[
+ D=\begin{pmatrix}0&y&z\\ x&0&1-z\\1-x&1-y&0\end{pmatrix}.
+\]
+各列の和は1であり、跡と二次主小行列式の和から特性多項式を得る。
+代表変更は対角共役なので特性多項式と巡回積は不変である。
+
+三つの積は $xy,(1-x)z,(1-y)(1-z)$ である。
+全て冪等とすると各値で開閉分解する。$xy=1$ の部分で
+$u_1=(1-x)z,\ u_2=(1-y)(1-z)$ と置くと
+直接差を取って
+\[
+                        u_1-xu_2=1-x
+\]
+を得る。従って一方だけが1なら $x$ が零または $1=0$ となる。
+両方0なら $x=y=1$ で $z$ は任意、両方1なら
+$y=1/x,\ z=1/(1-x)$ となる。後者を代入すれば $I-D$ の二次小行列式は消え、
+三式の残りの根は $t=xu$ である。
+全て零なら $xy=0,\ xz=z,\ y+z=1+yz$ から $x=z$、
+$y=1-x$、$x^2=x$ となる。
+以上のイデアルと微分を \path{computations/verify_trisecant_interpolation.py} で
+有理数上の八通りの計算により照合する。
+\end{proof}
+
+以下、未知の一般有限非対称AS成分の幾何学的一般点を考える。
+定理\ref{thm:finite-generic-reduced}で被約な二十印があり、
+系\ref{cor:two-simple-marks-exist}の許容組を辺とするグラフを入れる。
+定理\ref{thm:two-mark-delta-one}で次数は各頂点で9、辺は90本である。
 各位置で三次補間の行列の三倍を $G=3H$ と書く。
 $G_{pq}G_{qp}$ は辺なら1、それ以外は零である。
 
@@ -33,8 +85,9 @@ $t p_0+u q_0$ に制限する。順に
 \tag{1}
 \]
 となる。第一式は $tI+u(0\oplus A)$ の行列式である。
-第二式では補題\ref{lem:two-mark-reverse-kernel}により $BS^{-1}$ を使う。
-固有値の一つは $1/c$、積は $\delta=1$ より $1/(ca)$ である。
+第二式は $q$ で1、$p,r$ で零であり、残る一次因子は
+$G_{pq}=1/G_{qp}=1/(ca)$ で決まる。
+実際、$u(u+t/c)(u+bt)$ の $t^2u$ の係数は $b/c$ である。
 第三式では $-c(f-cd)=1$ である。
 ここでの $d,f$ は直線上の係数に限って使う。
 
@@ -45,10 +98,11 @@ $t p_0+u q_0$ に制限する。順に
  G_{pq}=1/(ca),&G_{rq}=(a-c)/a,&G_{qr}=-cf .
  \end{array}
 \]
-従って $x=G_{rp}G_{pr},\ y=G_{rq}G_{qr}$ とすれば
-$a y-c x=a-c$ である。$a\ne c$ なら $x,y\in\{0,1\}$ と
-$ac\ne0$ より $x=y=1$ が唯一の可能性である。
-すると $d=-1/(c(a-c)),\ f=ad$ であり、共通の根と両積を得る。
+命題\ref{prop:trisecant-interpolation}を適用する。
+ここでの代表は同命題の規格化前なので、零成分、二方向の積と共通の根だけを比較する。
+$a\ne c$ なら $G_{rp}\ne0$ なので三角形であり、$a=c$ なら
+$G_{rp}=0$ なので辺は一つだけである。前者では
+$d=-1/(c(a-c)),\ f=ad$ となる。
 巡回積は代表の変更で不変であり、定理\ref{thm:edge-interpolation-adjoint}で
 隣接のたびに順序が逆になり符号が変わる。
 $a=c$ のときの零と非零は表示から直接分かる。
@@ -87,13 +141,12 @@ $\theta^tw=0$ も同様であり、前定理から主張が従う。
 
 \begin{corollary}[一辺だけの三割線または重なる三角形]
 \label{cor:two-mark-triangle-parity}
-どの印 $p$ に対しても、$p$ を含む許容組であって、ある位置で前定理の
+どの印 $p$ に対しても、$p$ を含む許容組であって、ある位置で定理\ref{thm:two-mark-line-triangle}の
 第二の場合となるか、二位置以上で第一の場合となるものがある。
 \end{corollary}
 \begin{proof}
-なければ定理\ref{thm:two-mark-forced-line}より、$p$ の九相手は
+定理\ref{thm:two-mark-delta-one}で $p$ には九相手がある。
+主張が偽なら定理\ref{thm:two-mark-forced-line}と定理\ref{thm:two-mark-line-triangle}より、その九相手は
 それぞれただ一つの三割線上で三角形を作る。各三角形で残る二点を組にすると
-九点の対分割となって矛盾する。各結線上で第三点は一意である。
-第四点があれば対応する別の固有値の固有列も $\ker l^t$ に入るが、
-この核は一次元である。
+九点の対分割となって矛盾する。各結線上で第三点が一意であることには系\ref{cor:finite-no-four-on-line}を使った。
 \end{proof}

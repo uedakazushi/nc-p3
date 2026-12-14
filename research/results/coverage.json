@@ -27198,11 +27198,15 @@
         "FINITE-CUBIC-SEPARATORS",
         "TWO-MARK-REVERSE-KERNEL",
         "EDGE-INTERPOLATION-ADJOINT",
-        "TWO-SIMPLE-MARKS-EXIST"
+        "TWO-SIMPLE-MARKS-EXIST",
+        "TRISECANT-INTERPOLATION",
+        "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Restrict three cubic separators to the same line and compare the six derivatives."
+        "scope": "Classify the edge patterns by column sums before using rank-one coefficients. Reversal is used only for the final exchange of the ordered pair."
       }
     },
     {
@@ -27227,7 +27231,8 @@
       "dependencies": [
         "TWO-MARK-LINE-TRIANGLE",
         "TWO-MARK-FORCED-LINE",
-        "TWO-MARK-DELTA-ONE"
+        "TWO-MARK-DELTA-ONE",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
       ],
       "dependency_review": {
         "date": "2026-12-14",
@@ -35202,6 +35207,22 @@
       },
       "verification": [
         "python3 computations/verify_ternary_tensor_bound.py"
+      ]
+    },
+    {
+      "id": "TRISECANT-INTERPOLATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次評価が同型な二十点の共線三点で三倍の補間行列の主小行列は固有値1を持つ。二値重みの全係数スキームと三角形の共通根を決定。",
+      "proof": "sections/finite_two_mark_triangle.tex:prop:trisecant-interpolation",
+      "dependencies": [
+        "CUBIC-INTERPOLATION-INVOLUTION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三つの二元三次式の補間と対角共役だけを使用。各係数型のAS実現を仮定しない。"
+      },
+      "verification": [
+        "python3 computations/verify_trisecant_interpolation.py"
       ]
     }
   ]
