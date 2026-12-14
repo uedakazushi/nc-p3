@@ -1,37 +1,41 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2271,
+  "mathematical_version": 2272,
   "organization_revision": 6,
-  "scope": "一次元グラフの四移動固定長5の全窓を添字同型で分類。印付き七行、二印の自由な交換、全安定群と通常ファイバーを決定。可換窓に収縮し、通過する成分は量子Ore成分Qのみ。",
+  "scope": "全次元で四移動の有限固定長の値域は4,5,8,20。平面と整二次曲面の全標準形で決定。曲線固定長5はQの滑らかな61次元層で、印は有限平坦二重被覆。七行の閉包と個別軌道の特殊化を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "一次元グラフの四移動固定長5の全窓を添字同型で分類。印付き七行、二印の自由な交換、全安定群と通常ファイバーを決定。可換窓に収縮し、通過する成分は量子Ore成分Qのみ。"
+    "note": "全次元で四移動の有限固定長の値域は4,5,8,20。平面と整二次曲面の全標準形で決定。曲線固定長5はQの滑らかな61次元層で、印は有限平坦二重被覆。七行の閉包と個別軌道の特殊化を決定。"
   },
-  "source_baseline": "research/BASELINE.md v571",
+  "source_baseline": "research/BASELINE.md v572",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/quintic_five_orbits.tex:lem:fixed-five-frame",
-      "sections/quintic_five_orbits.tex:thm:fixed-five-marked-table",
-      "sections/quintic_five_orbits.tex:thm:fixed-five-unmarked",
-      "sections/quintic_five_orbits.tex:thm:fixed-five-only-q"
+      "sections/quintic_five_strata.tex:lem:fixed-five-double",
+      "sections/quintic_five_strata.tex:thm:fixed-five-divisor",
+      "sections/quintic_five_strata.tex:thm:fixed-five-specializations",
+      "sections/surface_fixed_lengths.tex:thm:plane-fixed-lengths",
+      "sections/surface_fixed_lengths.tex:thm:quadric-fixed-lengths",
+      "sections/surface_fixed_lengths.tex:cor:all-fixed-lengths"
     ],
-    "checked": "固定局所長による共通台の復元、中心表示の回転の線型代表とせん断、各商の階数と符号作用、印の交換とファイバー、可換流入の六候補を点曲線・符号付き巡回二次中心・安定群で照合。",
+    "checked": "二印と重印の局所環、枠の復元と正則性の降下、個別軌道の特殊化と行の閉包を区別。平面商の全Jordan型、Clifford四次対合の移送方向、接線を含む積イデアル、二つの三重Jordanと滑らかな二次曲面での固定局所環を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "共通台と回転を保つ変換",
-      "二元二次式の商、例外二値と核、全符号作用",
-      "新しい中心での積、変数の交換後の再尺度化、共役の自明性",
-      "収縮先での六候補、純次数、二次中心、ユニポテント元の指数"
+      "商の一次中心、両位置の二次持上げ障害と平坦性",
+      "中心化の代数性、回転差による枠と母数の復元、正則性の降下",
+      "開写像、安定群次元、二次式の商の極限と平坦族",
+      "平面と対角での回転、三重Jordanでの四辺の有限イデアル",
+      "Clifford表示の移送、残余直線との和と接点、錐の頂点",
+      "各次元の尽性と実現"
     ],
-    "retained_not_reexecuted": "既存4149件を保持、新規4件。",
+    "retained_not_reexecuted": "既存4153件を保持、新規6件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -112,12 +116,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "固定局所長による共通台の復元、中心表示の回転の線型代表とせん断、各商の階数と符号作用、印の交換とファイバー、可換流入の六候補を点曲線・符号付き巡回二次中心・安定群で照合。"
+      "scope": "二印と重印の局所環、枠の復元と正則性の降下、個別軌道の特殊化と行の閉包を区別。平面商の全Jordan型、Clifford四次対合の移送方向、接線を含む積イデアル、二つの三重Jordanと滑らかな二次曲面での固定局所環を点検。"
     },
     {
-      "command": "python3 computations/verify_fixed_five_exchange.py",
+      "command": "python3 computations/verify_surface_fixed.py",
       "result": "PASS",
-      "scope": "Exchange, translation spaces and additive shear over rational functions."
+      "scope": "Two plane Jordan fixed ideals and the tangent line case over QQ."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -137,50 +141,56 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4149 prior IDs and records retained. 4153 distinct results."
+      "scope": "All 4153 prior IDs and records retained. 4159 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1771 nodes, 1202 records, no cycle detected. Recursive statement review with supplementary roots, 1996 nodes, 1347 records, 19 section links. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1771 nodes, 1202 records, no cycle detected. Recursive statement review with supplementary roots, 2004 nodes, 1354 records, 19 section links. Separate context links and negative controls for the run checker."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Fixed lengths and orbits (8 pages), plan (5 pages), notes (220 pages). External references omitted in sectional build.",
+    "scope": "Fixed-length strata (5 pages), surface lengths (3 pages), plan (5 pages), notes (220 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:universal-edge-fibers",
       "lem:central-pbw-pure-square-commutative-domain-center",
+      "lem:central-rotation-linear",
+      "lem:finite-pair-direct",
       "lem:plane-mark-directions",
       "lem:polynomial-orbit-attractor-six",
-      "lem:spatial-tangent-rotation",
-      "lem:ternary-point-graph-growth",
-      "prop:automatic-spatial-tangent-mark",
+      "prop:four-shift-eight-sharp",
+      "prop:four-shift-surface-bound",
       "prop:polynomial-fibre-cyclic-presentations",
       "thm:central-pbw-pure-square-commutative-graph",
       "thm:central-twenty-all",
       "thm:entire-pullback-component",
       "thm:exceptional-four-orbits",
       "thm:finite-projective-graded-fiber",
-      "thm:four-shift-fixed-length",
+      "thm:fixed-five-all",
+      "thm:four-shift-finite-gap",
       "thm:frobenius-tensor-reconstruction",
+      "thm:no-fixed-six-curve",
       "thm:plane-mark-pair",
+      "thm:plane-mark-scheme",
+      "thm:plane-quotient-all-marked",
+      "thm:plane-surface-normal",
       "thm:polynomial-null-poisson",
-      "thm:quintic-central-diagonal",
-      "thm:quintic-overlap-spatial",
+      "thm:quadric-cone-quotients",
+      "thm:quantum-simple-wall-full-germ",
       "thm:regular-normal-linear",
       "thm:septic-linear-syzygy",
-      "thm:universal-edge-fixed-point"
+      "thm:smooth-quadric-quotients",
+      "thm:universal-edge-torsor"
     ],
-    "visual_review": "Scoped pp. 5–8.",
-    "full_manuscript": "Full v2270 LuaLaTeX build converged, 4777 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3760–3765. Existing font warnings remain."
+    "visual_review": "Scoped pp. 3–5 and 1–3.",
+    "full_manuscript": "Full v2271 LuaLaTeX build converged, 4780 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3765–3768. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4153,
-    "current_description": "既存4149件を保持、新規4件。"
+    "result_count": 4159,
+    "current_description": "既存4153件を保持、新規6件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -191,7 +201,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2271,
+    "version": 2272,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 491,
@@ -252,24 +262,25 @@
       "computations/verify_shift_fourth_order.py": "d749d496a19136b905ecea94a4dcd665bd2f57586ddb7220bdead20677bd2a0d",
       "computations/verify_sixfold_scheme.py": "c365b8fb6e0792635daf961008c2ba56f071ce3e41c1adb7740aeb9c890c75dd",
       "computations/verify_spatial_configurations.py": "aa5746b2993402286eff7e9fbf688c2fa21fc0fb553578159b2098eef1a49508",
+      "computations/verify_surface_fixed.py": "d70d143e6c529873428efb81b1b3639ad5b216f1b1877ce50f0c4a45c294d997",
       "computations/verify_twenty_point_companion.py": "e2ce2eab4d5be695e1fc808942d886e54ee963d65898005a24e28afe5c5f5822",
       "computations/verify_two_edge_determinants.py": "1d9fcc4a0a77bad9d5a58a67292df73feeb973aee3a34abd7d931e738adaffa5",
       "computations/verify_universal_edge.py": "c7bd87c883b7c7a160ab5ffe4f61d9b5de86b5041f83f604dd0441693dd9cccc",
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf"
     },
-    "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange.",
+    "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group.",
     "reproduce": "research/guides/reproduction.md",
-    "extended_plan_sha256": "6dcc2382fc14404bb13d8f58b44af4d3f4c994634ac739900263c911baa831fb",
+    "extended_plan_sha256": "0207cab59542641670ddcfeddf58465c8468a669b10a1f2aa8e6014985e0454d",
     "context": {
-      "additional_groups": 63,
-      "extra_zero_exit_count": 63,
+      "additional_groups": 65,
+      "extra_zero_exit_count": 65,
       "not_yet_confirmed": []
     },
     "limits": "The inspected count covers complete runs only. Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
     "inspected": {
-      "groups": 554,
-      "commands": 556,
-      "plan_sha256": "6dcc2382fc14404bb13d8f58b44af4d3f4c994634ac739900263c911baa831fb",
+      "groups": 556,
+      "commands": 558,
+      "plan_sha256": "0207cab59542641670ddcfeddf58465c8468a669b10a1f2aa8e6014985e0454d",
       "superseded_failures": [
         {
           "group": "verify_walsh_symmetric_windows",

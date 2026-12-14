@@ -24,6 +24,7 @@ SUPPLEMENTS = (
     'thm:septic-cone-orbits', 'thm:sixfold-scheme', 'thm:pullback-nilpotents',
     'thm:plane-mark-length', 'thm:plane-mark-pair',
     'thm:quintic-central-diagonal', 'thm:quintic-overlap-cubic',
+    'cor:all-fixed-lengths', 'thm:fixed-five-specializations',
     'thm:fixed-five-only-q', 'thm:fixed-five-unmarked',
     'thm:fixed-five-all', 'thm:no-fixed-six-curve', 'thm:fixed-five-example',
     'cor:planar-finite-components', 'thm:planar-six-fixed', 'thm:septic-fixed-line',

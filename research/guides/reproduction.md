@@ -152,6 +152,13 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 曲面の有限固定長
+
+[平面商と整二次曲面商](../../sections/surface_fixed_lengths.tex) の非半単純例は
+python3 computations/verify_surface_fixed.py で有理数体上の固定イデアルを照合する。
+平面では中心文字の八乗、二次曲面では各局所座標の六乗を加える根拠は固定長の上界である。
+[曲線固定長五の特殊化](../../sections/quintic_five_strata.tex) は母数上で直接証明した。
+
 ### 固定長五の軌道
 
 [印付きの表と交換](../../sections/quintic_five_orbits.tex) に対し

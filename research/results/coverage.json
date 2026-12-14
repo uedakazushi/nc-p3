@@ -33609,6 +33609,112 @@
         "date": "2026-12-14",
         "scope": "収縮先での六候補、純次数、二次中心、ユニポテント元の指数"
       }
+    },
+    {
+      "id": "FIXED-FIVE-DOUBLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線固定長五の被約層上、印の小行列式スキームは既約な有限平坦二重被覆。",
+      "proof": "sections/quintic_five_strata.tex:lem:fixed-five-double",
+      "dependencies": [
+        "FIXED-FIVE-ALL",
+        "FIXED-FIVE-MARKED-TABLE",
+        "sections/plane_mark_count.tex:thm:plane-mark-scheme"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "商の一次中心、両位置の二次持上げ障害と平坦性"
+      }
+    },
+    {
+      "id": "FIXED-FIVE-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線固定長五はQの滑らかな61次元局所閉部分で、印は滑らかな因子で単純分岐。閉包は素因子。",
+      "proof": "sections/quintic_five_strata.tex:thm:fixed-five-divisor",
+      "dependencies": [
+        "FIXED-FIVE-DOUBLE",
+        "FIXED-FIVE-ONLY-Q",
+        "FIXED-FIVE-FRAME",
+        "CENTRAL-ROTATION-LINEAR",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor",
+        "sections/four_cycle_quantum_component_germs.tex:thm:quantum-simple-wall-full-germ"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "中心化の代数性、回転差による枠と母数の復元、正則性の降下"
+      }
+    },
+    {
+      "id": "FIXED-FIVE-SPECIALIZATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線固定長五の七行の閉包と次元、各軌道の同層内の特殊化。真の特殊化は二つの交換対応する族のみ。",
+      "proof": "sections/quintic_five_strata.tex:thm:fixed-five-specializations",
+      "dependencies": [
+        "FIXED-FIVE-DIVISOR",
+        "FIXED-FIVE-MARKED-TABLE",
+        "FIXED-FIVE-FRAME",
+        "FIXED-FIVE-UNMARKED"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "開写像、安定群次元、二次式の商の極限と平坦族"
+      }
+    },
+    {
+      "id": "PLANE-FIXED-LENGTHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面付き窓で四移動の固定部分は無限または長さ4,5,8。全標準形での判定。",
+      "proof": "sections/surface_fixed_lengths.tex:thm:plane-fixed-lengths",
+      "dependencies": [
+        "CENTRAL-ROTATION-LINEAR",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked",
+        "sections/four_shift_fixed_length.tex:prop:four-shift-surface-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "平面と対角での回転、三重Jordanでの四辺の有限イデアル"
+      },
+      "verification": [
+        "python3 computations/verify_surface_fixed.py"
+      ]
+    },
+    {
+      "id": "QUADRIC-FIXED-LENGTHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "整二次曲面で固定部分は無限または長さ4,5。5は滑らかな両Jordan型だけ。",
+      "proof": "sections/surface_fixed_lengths.tex:thm:quadric-fixed-lengths",
+      "dependencies": [
+        "sections/smooth_quadric_quotients.tex:thm:smooth-quadric-quotients",
+        "sections/quadric_cone_quotients.tex:thm:quadric-cone-quotients",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/four_shift_fixed_length.tex:prop:four-shift-surface-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Clifford表示の移送、残余直線との和と接点、錐の頂点"
+      },
+      "verification": [
+        "python3 computations/verify_surface_fixed.py"
+      ]
+    },
+    {
+      "id": "ALL-FIXED-LENGTHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全標準AS窓で四移動の有限固定長は正確に4,5,8,20。20は四辺有限と同値。",
+      "proof": "sections/surface_fixed_lengths.tex:cor:all-fixed-lengths",
+      "dependencies": [
+        "PLANE-FIXED-LENGTHS",
+        "QUADRIC-FIXED-LENGTHS",
+        "NO-FIXED-SIX-CURVE",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-finite-gap",
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+        "sections/four_shift_fixed_length.tex:prop:four-shift-eight-sharp",
+        "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "各次元の尽性と実現"
+      }
     }
   ]
 }
