@@ -1,0 +1,161 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{七次族の閉包と低次数の三つの族}
+\label{sec:septic-component-closure}
+この節以下、系\ref{cor:all-graded-image-seventeen-cover}と同じ固定as4の仮定を置く。
+$\mathcal D$ は定理\ref{thm:seventeen-distinct-as-components}までの既知十七成分の和とする。
+
+\begin{theorem}[七次族の閉包]\label{thm:septic-component-closure}
+定理\ref{thm:septic-bielliptic-forms}の滑らかな七次族の四枠を動かした閉包は
+$\mathcal C_{65}$ に等しい。従って同成分で一般の点曲線は滑らかな種数5の七次であり、
+整な七次の全AS点がこの成分に入る。
+\end{theorem}
+\begin{proof}
+八係数の空間で三文字 $r,s,h$ の三交換子に
+\[
+ xy=D,\qquad xr-ry=F,\qquad xs+sy=G
+\]
+を加えた六関係 $R$ とその転置を交互に置く。ここでは二位置の補文字を $x,y$ とする。
+二つの三次交叉の次元が4、両始点の四次交叉が直線となる開部分では
+最高テンソルは射影的に正則に変化する。これらの次元は稠密な滑らかな族で達する
+最小値なので、指定の部分は開である。さらに一位置支持と切断階数をそれぞれ4と6に取る。
+どの点でも最初の三辺が $R,R^t,R$ ならその四次交叉直線が窓を一意に与える。
+滑らかな七次では同型類が五次元で、四枠の射影安定群は有限である。
+実際、曲線の自己同型群は有限であり、各射影像は整で空間を張るから点ごとに固定する
+射影変換は恒等である。よって枠付き既約閉包の次元は $60+5=65$ である。
+
+ここで $F=G=D=h^2,\ \lambda=0$ へ特殊化する。
+\path{computations/verify_septic_component.py} で有理数上の交叉を計算し、
+両始点で次元4と1、全支持と全切断の階数を確認する。
+第一始点の最高テンソルの四辺は $R,R^t,R$ と
+$R^t$ の末尾の $h$ の符号を変えたものになる。
+従って全始点への延長はこの符号変更で得られる。双対の次数5は四次直線の全支持により零、
+相補対合は一位置支持と二切断階数から完全である。
+点ファイバーも直接分かる。片側で三文字座標が零なら三混合式が反対側の
+$r,s$ と補文字を消す。非零なら反対側の三文字座標はその定数倍で、
+残る未知数はその倍率と補文字の二つである。混合式の補文字列は
+符号を除き $r,s$ と元の補文字で、全て零なら $h\ne0$ なので倍率の列が非零である。
+両側で同じ議論が成り立つ。
+命題\ref{prop:commuting-three-point-graph}により全次数ASであり、
+$h$ と補文字の消える直線上は全四辺で対角対応となる。
+
+両切断の左右核の全積を同じ語順で重ねた200行の階数は有理数上190である（同コード）。
+従って射影接次元は $255-190=65$、実在する上記閉包の次元と一致する。
+この点は滑らかでその閉包自身が唯一の通過成分である。不変直線があるので
+定理\ref{thm:all-quantum-components-covered}から既知成分である。
+定理\ref{thm:twelve-distinct-as-components-period-one}の表、
+定理\ref{thm:thirteenth-smooth-sixty-five-component}, \ref{thm:fourteenth-open-orbit-component}、
+系\ref{cor:fifteenth-conjugate-open-orbit-component}と定理\ref{thm:seventeen-distinct-as-components}
+で65次元は一つだけである。整な特異七次には定理\ref{thm:integral-septic-boundary}を使う。
+\end{proof}
+
+\begin{corollary}[五次成分から七次族へ]\label{cor:genus-two-in-septic-closure}
+局所平面で整な種数2の五次曲線を一次元点対応の成分に持つ標準AS窓は
+$\mathcal C_{65}$ に入る。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:genus-two-quintic-component-connection}の $t^2=ae\ne0$ の表示に戻る。
+$m=t/a$ とし、偶数位置で $0,1,3,2$、奇数位置で $1,2,3,0$ の順に
+$u,v,h$ と補文字 $x$ または $y$ を取る。最初の三辺は $R,R^t,R$ であり、
+$R$ は三交換子と
+\[
+ xy=uv,\qquad m x u+v y=u^2+m v^2,\qquad
+ m^2 x v+u y=(h^2-bu^2-cuv-dv^2)/a
+\]
+である。追加した検算は \path{computations/verify_quintic_septic_connection.py} の末尾で、
+三切断の像に六列を追加しても $\mathbb Q(a,b,c,d,t)$ 上階数6である。
+従って分母 $a$ を除き全値で七次小行列式は零であり、表示した六列は
+$mt\ne0$ で独立なのでAS点の全域で一致する。
+
+後二式の $x$ 側の文字から $y$ 側の文字への写像は
+$u\mapsto v/m,\ v\mapsto u/m^2$ である。固有文字
+$u\pm\sqrt m\,v$ を $r,s$ とし、$y$ の尺度と符号を選べば左辺は
+$xr-ry,\ xs+sy$ となる。$uv$ は $r^2,s^2$ の一次結合で、
+後二式の右辺は $r^2,s^2$ を法として同じ $h^2+\lambda rs$ の倍数である。
+実際、第一の右辺 $u^2+m v^2$ は既に二平方の和の半分である。
+定理\ref{thm:septic-bielliptic-forms}と同じく $x-y,x+y$ に
+それぞれ $r,s$ の倍を加えて余分な二係数を落とす。これは
+$xy=((x+y)^2-(x-y)^2)/4$ の可換二次式表示で計算でき、
+双一次式では三交換子を法として同じ操作になる。
+こうして前定理の八係数表示に入る。もとのAS性で三次と四次の交叉の次元は所定の値なので、
+整性を要求せずに上の開部分に属し、主張が従う。
+\end{proof}
+
+\begin{proposition}[有理正規三次と二重二次曲線]\label{prop:twisted-ribbon-component-closure}
+定理\ref{thm:twisted-cubic-two-normal}の二次超曲面の有限Frobenius部分は
+全て $\mathcal W$ に入る。定理\ref{thm:ribbon-fixed-two}の二つの既約曲面の
+有限Frobenius部分はいずれも $\mathcal D$ に入る。
+\end{proposition}
+\begin{proof}
+前者で定理\ref{thm:twisted-cubic-two-connection}の
+$A=E=2,\ b=h=0,\ e=1$ を使う。両反対位置交換に対称で反対階数8である。
+点対応は純部分が有理正規三次で、被約化との差は有限長だから $h^1(\mathcal O_X)=0$。
+補題\ref{lem:reflection-even-directions}と定理\ref{thm:reflection-full-local-ring}で、
+通過成分は $\mathcal B,\mathcal W$ に限られる。
+一方 $(A,E,b,e,h)=(2,-12,1,2,3)$ では反対階数16である。
+両階数は前定理のコードで厳密に計算した。
+有限Frobenius開部分は非空なので、既約性により反対階数16の開部分にも会う。
+$\mathcal B$ 上の反対階数は定理\ref{thm:all-bisymmetric-as-closure}と閉性で8以下である。
+よって全族が $\mathcal W$ に入る。
+
+後者の各曲面で同定理の $a=-D,b=1,c=d=e=0$ の点を取る。
+$w,x,y,z$ に重み $2,0,1,0$ を付けると、三関係
+\[
+ yx=x(y-Dw),\qquad zy=(y-Dw)z,\qquad zx=-xz+2y^2
+\]
+の高重み補正が同時に消える。$w$ は中心である。
+最低重み極限は量子関係で、最高テンソルの射影極限もその三辺の
+四次交叉直線に入るので量子窓である。
+従ってこの点を通る全成分は定理\ref{thm:all-quantum-components-covered}で既知である。
+二曲面のそれぞれに既約性を適用する。
+\end{proof}
+
+\begin{proposition}[接次元三から既知成分への帰着]\label{prop:spatial-tangent-known-cover}
+接次元3の点を持つ全AS窓は $\mathcal D$ に属する。
+\end{proposition}
+\begin{proof}
+四辺有限なら系\ref{cor:all-components-period-one}でよい。
+命題\ref{prop:automatic-spatial-tangent-mark}, \ref{prop:ore-mark-recognition}で
+三生成基底 $B$ のOre表示に移る。補題\ref{lem:ternary-point-graph-growth}の
+平面全体の場合は定理\ref{thm:plane-ore-fixed-lines}、
+滑らかな三次なら定理\ref{thm:all-elliptic-ore-windows}で最小周期1だからよい。
+以下、基底の点曲線を特異な平面三次 $E$、その移動を $\rho$ とする。
+
+命題\ref{prop:spatial-tangent-period-one-components}の極限 $\check{B[Z]}$ に
+四移動不変直線があれば、元の窓を通る全成分は既知となる。
+この極限では $Z=0$ の水平三次上の四移動 $\tau$ は $\rho$ と可換である。
+実際、通常表示で四段進み、標準四位置への戻しには二次双対のNakayama作用
+（規約に応じ逆作用）を用いる。この作用はFrobenius汎関数の直線の不変性から
+全次数付き自己同型と可換で、$Z$ の倍率作用により水平文字と $Z$ を別々に保つ。
+水平部は $B$ の次数付き自己同型を誘導するので $\rho$ と可換である。
+また $\rho$ の固定点でこの戻しにも固定される点 $v$ があれば、
+$v$ と $Z$ 軸を結ぶ直線は、混合可換式から各段で対角対応となり、四移動不変である。
+
+整特異三次なら唯一の特異点がこの $v$ となる。直線と二次曲線なら水平の直線が保たれる。
+ここで各段で次数が変わらないことは、三次交叉の束の等式
+$L\otimes(\rho^2)^*L=(\rho^*L)^2$ を成分次数に制限すればよい
+（補題\ref{lem:reduced-ternary-fourth-shift}末尾の次数の証明）。
+非被約なら重複度から水平直線が保たれ、三直線共点なら共点が $v$ となる。
+
+三角形だけが残る。$\tau$ が一辺を保てばよいので三巡回とする。
+可換性から $\rho$ の置換は恒等か三巡回である。恒等なら三頂点を固定し、
+各辺で両端を保つ倍率作用になる。各辺の対応上で消える双一次式を比較すると、
+平方三係数は零で各非順序対に一つの量子関係だけが残る。
+従って $B[Z]$ は量子型である。
+
+$\rho$ が三巡回なら固定点がない。元の窓で指定点以外の点を水平に射影すると、
+各隣接位置は $(p,\rho p)$ になる。片方だけが指定点になることは混合式が禁じる。
+局所的に代表を取ると二つの高さ $a,b$ は
+\[
+        a\,\rho p-b\,p=d_j(p,\rho p)
+\]
+で一意に決まり、階数2の小行列式の開被覆上で正則に決まる。
+非有限性から水平像の閉包は少なくとも一辺を含む。
+この像は極限と同じ $\tau$ で保たれる。実際、四位置の指定点からの射影は
+重み極限を取る前後で同じで、各辺の純水平三関係も同じである。
+従って水平点だけを四段進める対応も同じである。
+三巡回ゆえ水平像は三辺とも稠密で、上の可解条件は閉だから全 $E$ で成立する。
+高さは $p$ の倍率に対し一次であるから $\mathcal O_E(1)$ の切断であり、
+平面の一次式から来る。よって元の点対応は平面三次を含む。
+各水平点上で高さが一意なので点対応は一次元であり、
+定理\ref{thm:plane-cubic-mark-normality}から最小周期1である。
+\end{proof}

@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v509
+# 依存・一次文献・証明位置 — 2026-12-14 / v510
+
+## 七次閉包と低次数の族の帰属
+
+septic_component_closure.tex。python3 computations/verify_septic_component.py と python3 computations/verify_quintic_septic_connection.py 。接階数190だけでなく実在する枠付き65次元族を併用。固定as4は周期1と不変直線の既知所属に使用。新規外部入力・全稿組版・独立監査なし。
 
 ## 全量子窓の通過成分と不変直線の排除
 

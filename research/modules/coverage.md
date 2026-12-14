@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2209。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2210。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-全量子窓を通る成分を既知十七成分で被覆。従って追加AS成分は四移動不変な直線を持つAS点を通らない。単位一対・積1二対の二層で固定as4の像被覆を使用。
+整七次族の閉包はC65。種数2五次成分はその特殊化。有理正規三次の二次超曲面はWalsh、二重二次曲線の二族と接次元3は既知成分の和に入る。
+
+septic_component_closure.tex。再現 python3 computations/verify_septic_component.py と python3 computations/verify_quintic_septic_connection.py 。
 
 quantum_all_incident.tex。共鳴二重対の全周囲成分は量子・Ore・負。再現 python3 computations/verify_quantum_resonant_cone.py 。
 

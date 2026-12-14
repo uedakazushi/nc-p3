@@ -115,3 +115,23 @@ for i in range(4):
         )
         assert H.to_DM().rank() == rank
 print("PASS: period-one anchor, all fibers, full supports and dual dimensions 4,1")
+
+# First three edges of the ordered septic presentation. Common letters u,v,h.
+m = t / a
+mixed = zeros(16, 6)
+for j, (i, k) in enumerate(combinations(range(3), 2)):
+    mixed[4*i+k, j], mixed[4*k+i, j] = 1, -1
+mixed[15, 3], mixed[1, 3] = 1, -1
+mixed[12, 4], mixed[7, 4], mixed[0, 4], mixed[5, 4] = m, 1, -1, -m
+mixed[13, 5], mixed[3, 5], mixed[10, 5] = t*t/a, a, -1
+mixed[0, 5], mixed[1, 5], mixed[5, 5] = b, c, d
+assert mixed.to_DM().to_field().rank() == 6
+for j in range(3):
+    xx, yy = [0, 1, 3, 2], [1, 2, 3, 0]
+    if j % 2:
+        xx, yy = yy, xx
+    edge = cut(j).subs(e, t**2/a)[[4*u+v for u in xx for v in yy], :]
+    rows = [4*v+u for u, v in product(range(4), repeat=2)]
+    test = mixed[rows, :] if j % 2 else mixed
+    assert edge.row_join(test).to_DM().to_field().rank() == 6
+print("PASS: three alternating edges in the septic closure over QQ(a,b,c,d,t)")
