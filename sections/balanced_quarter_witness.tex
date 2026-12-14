@@ -1,0 +1,95 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二重二組の原始四乗根を強制する添字類}
+\label{sec:balanced-quarter-witness}
+
+\begin{theorem}[共役な二表示だけを持つ類]\label{thm:balanced-quarter-witness}
+$i^2=-1,\ h^2=1/2$ とし、文字 $x,y,z,t$ に番号 $0,1,2,3$ を振る。
+中山を $\nu=\operatorname{diag}(i,i,-i,-i)$ として、
+次の係数を捩れ巡回で延長し、残りを零とする。
+\[
+\begin{array}{c|rrrrrrrr}
+ &0001&0123&0132&0231&0321&0202&0203&0212\\\hline
+ W&1&1&1&-1&-1&-2ih&1&1\\[2pt]\hline
+ &0213&0303&0312&0313&1212&1213&1313\\\hline
+ W&-h&-ih&h&-1/2&ih&-1/2&ih/2
+\end{array}
+\]
+この最高から標準Koszul左右AS正則な通常表示を得る。
+四位置射影安定群は巡回四元であり、この添字類の全通常表示は
+表の表示と $i\mapsto-i$ による共役表示の二つだけである。
+従って最小中山位数は4で、最小位数を達成する参照には $1133$ が必須である。
+\end{theorem}
+\begin{proof}[全次数への持上げ]
+$0001$ の軌道だけに $\lambda$ を掛ける。
+末尾を先頭へ送る係数比は $x,y$ で $-i$、$z,t$ で $i$ である。
+二対二切断の像は $xy+i yx$、$- \lambda x^2+zt+tz$ と、
+$\langle x,y\rangle,\langle z,t\rangle$ の間の混合四関係である。
+混合部は両方向へ同型に射影する。
+\path{computations/verify_balanced_quarter_witness.py} で
+$\mathbb Q(i,\sqrt2)$ 上、$\lambda=0,1$ の二値について切断と両射影を検算する。
+他の非零値は $x,y$ を同時に $\sqrt\lambda$ 倍し全体を $\lambda$ で割って得られる。
+$\lambda=0$ では一文字切断は全階数、各辺の色階数は $(1,4,1)$ で
+両純関係は非退化である。他の位置は捩れ巡回で同じ条件を満たす。
+定理\ref{thm:split-inverse-regularity}で零点が全次数ASとなるので、
+命題\ref{prop:unrestricted-good-reduction}と非零点の同型から表の全次数AS性を得る。
+\end{proof}
+
+\begin{proof}[点対応からの安定群の復元]
+以下 $\lambda=1$ とする。座標点を双対側で表す。
+左点の被約台は直線 $x=y=0$、一点 $[0:1:0:0]$ と、次の八点である。
+$\epsilon=\pm1$ とし $\tau_\epsilon^2=i(1+\epsilon h)$ とすると
+\[
+ x=1,\qquad y=-\epsilon i\pm1,\qquad
+ (z,t)=\pm v_\epsilon,\qquad
+ v_\epsilon=\tau_\epsilon(i(\epsilon-h),1)^t
+\]
+で、二つの複号は独立である。実際、同コードで左評価の全十五個の四次小行列式を使い、
+$x=0,y=1$ のイデアルが $(z,t)$、$x=y=0$ では全て零、
+$x=1$ のイデアルが
+\[
+ \big(y^2+4h(t^2-i)y-2,\ z-2ht^3+3iht,\ (t^2-i)^2+1/2\big)
+\]
+であることを標数零で照合する。
+
+各位置の比較はこの唯一直線を保つ。そこからの射影で単独の孤立点の像は
+$\infty$ だけなので固定され、残る四値の平均が零なので作用は $y\mapsto a_j y$
+に限られる。各二点の $(z,t)$ の平均も零なので、$(x,y)$ から $(z,t)$ への
+非対角ブロックは消える。従って文字側で $g_j=\operatorname{diag}(1,a_j,B_j)$ と書ける。
+添字を一周したときの比較は中山による共役であるが、この形では変わらない。
+純関係から
+\[
+ a_{j+1}=a_j,\qquad B_j S B_{j+1}^t=S,\qquad
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+また $B_j^t$ は対 $\{\pm v_\epsilon\}$ を対に移す。
+従って $y$ の二値ずつの組も保存または交換し、その平均 $\mp i$ から $a_j=\pm1$ となる。
+
+正符号なら $B_j^t v_\epsilon=\delta_{j,\epsilon}v_\epsilon$、$\delta_{j,\epsilon}=\pm1$。
+全ての $v_\epsilon^t S v_{\epsilon'}$ が非零なので、
+隣接位置の任意の二符号の積は1である。よってこの核は恒等と
+全位置の $J=\operatorname{diag}(1,1,-1,-1)$ のみである。
+負符号の比較として
+\[
+ T_j=\operatorname{diag}\left(1,-1,(-1)^j
+ \begin{pmatrix}0&-2ih\\-ih&0\end{pmatrix}\right)
+\]
+を取れる。表への代入で最高を $-1$ 倍し、$T^2=J$ なので主張の群を得る。
+\end{proof}
+
+\begin{proof}[全通常表示]
+通常の一移動は $T$ を逆元に移す。実際 $T_{j+1}T_j=I$ で、中山と各行列は可換である。
+従って定理\ref{thm:finite-projective-graded-fiber}の共役類は
+巡回四元群を平方で割った二類となる。係数共役した最高を表のものへ移す変換は、
+偶位置、奇位置の順に
+\[
+ \operatorname{diag}\left(1,-1,\begin{pmatrix}ih&1\\1/2&ih\end{pmatrix}\right),
+ \qquad
+ \operatorname{diag}\left(1,1,\begin{pmatrix}-ih&1\\1/2&-ih\end{pmatrix}\right)
+\]
+である。これと $T$ の作用は同コードで全係数を比較した。
+通常同型なら中山を絡めるため二平面を交換する必要があるが、
+直線 $x=y=0$ を両表示で保存しなければならず不可能である。
+\end{proof}
+
+この証明では片側純の外部係数表を入力しない。
+表の対象と固定源の個々の行との同定は、必須性の結論に用いていない。

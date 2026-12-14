@@ -10,6 +10,8 @@
 
 ## 通常表示の参照スペクトル
 
+`computations/verify_balanced_quarter_witness.py` は[二重二組の例](../../sections/balanced_quarter_witness.tex)の二切断、点の台、群生成元、係数共役を標数零で検算する。
+
 `computations/verify_negative_shift_planes.py` は[負交換の二平面](../../sections/negative_shift_planes.tex)での交線・トーラス・滑らかな二次曲面の全一移動を有理関数とClifford跡で検査する。
 
 `computations/verify_septic_nakayama.py` は[七次成分の中山](../../sections/septic_nakayama.tex)の全台の整数核と四例の最高係数をSymPyとpython-flintで検査する。

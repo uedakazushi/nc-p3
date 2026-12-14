@@ -116,6 +116,7 @@ def main():
     assert 'LiuWangWuOre' in ctx['literature']
     primary = jobs(report)
     extended = review_plan(ROOTS, extended=True)
+    assert 'verify_balanced_quarter_witness' in extended
     assert 'verify_negative_shift_planes' in extended
     assert 'verify_septic_nakayama' in extended
     assert 'verify_triple_fourth' in extended
