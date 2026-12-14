@@ -33976,6 +33976,80 @@
       "verification": [
         "python3 computations/verify_finite_rank_recognition.py"
       ]
+    },
+    {
+      "id": "QUARTIC-INVOLUTION-ABEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中心が曲線外の射影対合で、被約な整平面四次または二二次の和上の一般軌道は定束と二点の差の和に線型同値でない。",
+      "proof": "sections/sextic_canonical_test.tex:lem:quartic-involution-abel",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Abel微分と反不変形式による座標の復元"
+      }
+    },
+    {
+      "id": "CYCLIC-FOUR-TRIPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "巡回四重被覆の不変六次偏極で標準束との差が非有効かつ隣接束が異なるとき、三次重なりは全複比で高々2。",
+      "proof": "sections/sextic_canonical_test.tex:lem:cyclic-four-triple",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "四指標の固有束、25組の100行列、二つの例外値と四組の跳躍"
+      },
+      "verification": [
+        "python3 computations/verify_cyclic_sextic.py"
+      ]
+    },
+    {
+      "id": "CANONICAL-SEXTIC-AUTOMATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両側の点ファイバー条件を満たす標準有限Frobenius窓に、標準平面四次を持つ整六次または二本の空間有理正規三次の和は現れない。",
+      "proof": "sections/sextic_canonical_test.tex:thm:canonical-sextic-automatic",
+      "dependencies": [
+        "QUARTIC-INVOLUTION-ABEL",
+        "CYCLIC-FOUR-TRIPLE",
+        "SEPTIC-OPPOSITE-ZERO",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/planar_fixed_differentials.tex:thm:planar-fixed-generators",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor",
+        "sections/nonhyperelliptic_sextic_exclusion.tex:thm:nonhyperelliptic-sextic-exclusion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "全次数を使わない固定イデアル、二核束、三割線と残余点の微分"
+      }
+    },
+    {
+      "id": "SEXTIC-DOUBLE-COVER-CUBIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "種数3の被約二重被覆で指定の六次偏極と点グラフ条件の下、三文字商次元は16に二階差を掛けた中央偏極と標準束の差の切断次元を足したもの。",
+      "proof": "sections/sextic_canonical_test.tex:lem:sextic-double-cover-cubic",
+      "dependencies": [
+        "sections/smooth_sextic_exclusion.tex:thm:smooth-sextic-exclusion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "二つの隣接乗法の共通核の対合を含めた記述と分岐点での基底"
+      }
+    },
+    {
+      "id": "SEXTIC-LOW-MARK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "標準有限Frobenius窓の点ファイバーを持つ局所平面六次には直線、滑らかな二次または平面三次がある。",
+      "proof": "sections/sextic_canonical_test.tex:cor:sextic-low-mark",
+      "dependencies": [
+        "CANONICAL-SEXTIC-AUTOMATIC",
+        "SEXTIC-DOUBLE-COVER-CUBIC",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/double_twisted_cubic_exclusion.tex:thm:double-twisted-cubic-exclusion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "二重三次・標準像の二型と低次数成分の網羅"
+      }
     }
   ]
 }

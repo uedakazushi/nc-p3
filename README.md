@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-14 / 数学版2276・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺による同型判定](sections/universal_edge_extension.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器・35方向と長さ12](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-14 / 数学版2277・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺による同型判定](sections/universal_edge_extension.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定器・35方向と長さ12](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 

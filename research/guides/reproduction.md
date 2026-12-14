@@ -282,6 +282,12 @@ python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
 定理名を明記した証明は、間に他の補題を挟んでも指定定理からたどれる。
 
 
+## 六次の標準平面四次の排除
+
+[三位置の検査](../../sections/sextic_canonical_test.tex) は
+`python3 computations/verify_cyclic_sextic.py` で複比を変数とする有理数係数一変数多項式環上で再現する。
+分岐点の衝突を除くため変数自身と1を引いた式だけを単元にし、他の根は全て残す。
+
 ## 四辺有限の二元障害の判定
 
 [二次曲線による判定](../../sections/binary_conic_descent.tex) は
