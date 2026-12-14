@@ -1,0 +1,154 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{順次正規元の打切り商と次数の二次モーメント}
+\label{sec:normal-socle-cut}
+前節の認証を強める。折り畳みの頂点数を $r=4,2$ のいずれかとし、
+$S=k^r$ とする。二頂点では二周期表示を取っておく。
+$B$ は標準有限Frobenius候補の折り畳みである。
+各 $g_i$ は $R=B_{i-1}$ における次数 $d_i\in r\mathbb Z_{>0}$ の頂点対角元で、
+$Rg_i=g_iR$ を満たすとする。$B_0=B$、$B_i=R/(g_i)$、
+$D=B_4$、$L=\sum_i(d_i-1)$ と置く。中心性、次数の大小関係、
+正規性を与える自己同型の存在はいずれも仮定しない。
+
+\begin{lemma}[順次正規元による有限商の必要条件]\label{lem:normal-finite-necessity}
+$D$ が有限次元で $B$ が標準Koszul左右AS正則なら、
+四元は順に両側非零因子であり、各始点の商のHilbert級数は
+$\prod_i(1+\cdots+z^{d_i-1})$ である。
+左右どちらのソクルも $D_L$ に等しい。
+\end{lemma}
+\begin{proof}
+まず全ての $B_i$ は次数付き左右Noether環である。
+一段を $R\to R/(g)$ と書き、後者での主張を仮定する。
+斉次右イデアル $J$ に対し
+\[
+ U_n=\{\bar x\in R/(g): xg^n\in J+Rg^{n+1}\}
+\]
+を取る。これは $Rg^n=g^nR$ により右イデアルであり、
+右から $g$ を掛けると $U_n\subset U_{n+1}$ となる。
+従って安定する段まで各 $U_n$ の有限斉次生成系を取り、
+$xg^n$ を $Rg^{n+1}$ を法として $J$ に持ち上げればよい。
+実際、より高い段でも安定段の持上げに右から $g$ の冪を掛けて使え、
+係数は $Rg^n=g^nR$ により右に移せる。各内部次数でこの操作は停止する。
+左も同様で、$D$ から順に戻せる。
+
+有限生成次数付き右 $B_i$ 加群 $M$ について
+$\underline{\operatorname{Ext}}^j_B(M,B)=0$ ($j<i$) を降下帰納法で示す。
+$i=4$ は有限長とAS条件による。$R=B_i$、$g=g_{i+1}$、$d=\deg g$ と置く。
+$g$ の冪で消える部分 $T$ は正規性で部分加群、Noether性で一つの冪で消える。
+$Tg^a$ の列の各商には一段先の仮定が使えるので $M/T$ について示せばよい。
+
+$R$ 自身での左右の冪で消える部分は一致する。
+実際 $xg^a=0$ とし、$yg^b=0$ となる $y$ の集合が安定するほど $b$ を大きく取る。
+$g^b x=y g^b$ と書けば $y g^{a+b}=0$、従って $g^b x=0$ である。逆も同様である。
+この両側イデアルを除いた環を $R'$ とすると、$g$ はここで両側非零因子であり、
+$ga=\sigma(a)g$ は一意な次数付き自己同型を与える。
+$Y=M/T$ は右 $R'$ 加群である。$R'=0$ なら $Y=0$ で既に済んでいる。
+
+右作用を $\sigma^b$ で捩った加群を $Y_b$ ($b\in\mathbb Z$) とする。
+$\sigma(g)=g$ なので
+\[
+ 0\longrightarrow Y_{b+1}(-d)\xrightarrow{\,\cdot g\,}Y_b
+       \longrightarrow Y_b/Y_bg\longrightarrow0
+\]
+が完全である。余核からのExtは $j<i+1$ で零である。
+$E_b=\underline{\operatorname{Ext}}^j_B(Y_b,B)$ とすると $j<i$ に対し
+$E_b\simeq E_{b+1}(d)$ を得る。全ての $E_b$ は内部次数で共通の下界を持つ。
+実際 $Y$ の $R'$ 上の各項有限生成の次数付き自由解消を捩れば、
+各位置の自由生成元の次数は一定である。各自由項を $B$ 上で見たExtには、
+$R'$ の $B$ 上の各項有限生成の自由解消から共通の下界がある。
+これを最初の $j+1$ 項について使えば、短完全列の反復から所要の下界を得る。
+従って $E_0\simeq E_{-b}(-bd)$ ($b>0$) は零である。
+
+一方、正規非零因子 $g$ を割る一段では、右自由解消
+$R(-d)\xrightarrow{g\cdot}R$ で計算した
+$\underline{\operatorname{Ext}}^q_R(R/(g),R)$ は $q=1$ だけにあり、
+その項は右 $R/(g)$ 加群として次数移動した正則加群である。
+実際、左からの $a$ 倍は左の自由項では $\sigma(a)$ 倍に持ち上がり、
+右作用の捩りは自己同型の逆で外せる。
+従って先行 $i-1$ 元が両側非零因子なら、環変更により
+$\underline{\operatorname{Hom}}_{B_{i-1}}(B_i,B_{i-1})$ は移動を除き
+$\underline{\operatorname{Ext}}^{i-1}_B(B_i,B)$ であり零である。
+これは $xg_i=0$ の解の消滅である。反対側も同様で正則列を得る。
+よって次元式が成立し、四段の環変更を $S$ に用いると
+右ソクルの次元は $r$ で最上次数で尽きる。左も同様である。
+\end{proof}
+
+\begin{theorem}[次数順を問わない打切り判定]\label{thm:normal-truncated-socle}
+$D$ を次数 $L$ で打ち切った $E=D/D_{\ge L+1}$ を用いる。
+$B$ が標準Koszul左右AS正則かつ $D$ が有限次元であることは次の二条件と同値である。
+\begin{enumerate}
+\item 各始点 $p$ で $\dim e_p E_L=1$、かつ $E$ の右ソクルは $E_L$ に等しい。
+\item 全頂点を合計した $E$ のHilbert級数は
+$r\prod_i(1+\cdots+z^{d_i-1})$ である。
+\end{enumerate}
+第一条件の右は左に替えてもよい。
+\end{theorem}
+\begin{proof}
+必要性は補題\ref{lem:normal-finite-necessity}による。
+第一条件だけで $D=E$ となることをまず示す。
+最上次数の終点は始点に $L$ を加えたもので互いに異なるので、
+定理\ref{thm:quotient-socle-recognition}と同じ完全対合を持つ。
+同じ右標準複体を $K$、$J=\ker(B\to E)$とする。
+双対性より
+\[
+ \dim H_3(K\otimes_B E)_3=\dim(J/JB_+)_{L+1}.
+\]
+左辺は零である。実際 $(E)_1=(B)_1$ なのでこの次数の位置3の微分は
+$W_3\hookrightarrow W_2\otimes_S (B)_1$ である。
+従って元の環の次数 $L+1$ の成分は $J_L (B)_1$ に等しい。
+$J_L$ は四元のイデアルの次数 $L$ の項であるから $D_{L+1}=0$ である。
+
+非零の頂点対角元は閉路の和なので、次数が $r$ の倍数という条件は自動的に満たされる。
+系\ref{cor:normal-quotient-socle}の証明において、次の二点を変更する。
+第一に順序生成系の個数は全頂点の合計で標準値であれば十分である。
+最初の不完全次数 $n$ 未満では全体の次元がその値なので独立性を得る。
+第二に $m<n$ で $H_j(K\otimes_B B_{i-1})$ の支持は帰納的に
+$r$ の倍数に限られる。従って内部次数 $m-d_i$ から $m$ への右 $g_i$ 倍は、
+始域のホモロジーが非零なら、途中の $m-d_i+1$ でホモロジーが零なので零写像となる。
+これは $d_i\ge r\ge2$ より $m=n$ でも使える。
+従って $m<n$ では前と同じ部分集合の公式が成立して帰納が閉じる。
+$m=n$ では位置2以上で核複体に同じ同定があり、
+第三ホモロジーの増分は再び三要素部分集合の寄与となる。
+第一Torによる上界と最後のEuler式はそのまま使える。
+これでAS性が従い、補題\ref{lem:normal-finite-necessity}から零元も実際には現れない。
+反対環で左の主張も得る。
+\end{proof}
+
+\begin{theorem}[同次数ではソクルだけで足りる]\label{thm:equal-normal-moment}
+$d_1=\cdots=d_4=d$ なら定理\ref{thm:normal-truncated-socle}の第二条件は不要である。
+\end{theorem}
+\begin{proof}
+第一条件により $D=E$ である。$h_j(z)$ を $H_j(K\otimes_B D)$ の全頂点の
+Hilbert級数、$H(z)$ を $D$ のそれとする。位置0と4は双対であり、
+位置1と3は左右の第一Torとその双対なので
+\[
+ h_0=r,\qquad h_4=rz^{4d},\qquad h_1=az^d,\qquad h_3=bz^{3d},
+ \qquad 0\le a,b\le4r .
+\]
+実際、核イデアルは右からも左からも四つの持上げで生成される。
+$h_1$ と反対側の第一Torとの次元の一致を仮定する必要はない。
+全頂点でのEuler式
+\[
+ (1-z)^4 H(z)=h_0-h_1+h_2-h_3+h_4
+\]
+に $(z\,d/dz-2d)^2$ を施して $z=1$ と置く。左辺は四重零点を持つため
+\[
+ 0=(8r-a-b)d^2+\sum_m(m-2d)^2[z^m]h_2(z).
+\]
+各項非負なので $a=b=4r$、位置2の支持は $2d$ だけである。
+元の式に $z=1$ を入れれば $h_2=6rz^{2d}$ となる。
+従って $(1-z)^4H(z)=r(1-z^d)^4$ を得る。
+\end{proof}
+
+\begin{corollary}[四次中心で長さ十二までの判定]\label{cor:finite-walsh-twelve}
+系\ref{cor:finite-walsh-socle}の三十五方向について、少なくとも一つで
+長さ12の商の各始点の次元が1で、それ未満で右矢の共通核が零であることを
+調べればよい。元の窓の長さ5までの検査は同じである。
+\end{corollary}
+\begin{proof}
+ASなら定理\ref{thm:finite-walsh-thirty-five}により有限商を与える方向があり、
+補題\ref{lem:normal-finite-necessity}が使える。逆は定理\ref{thm:equal-normal-moment}による。
+\path{computations/finite_rank_recognition.py} では次元表を早期の棄却に利用する。
+打切りだけでは有限商か未確定なので、不合格なら次の方向を試す。
+\path{computations/verify_finite_rank_recognition.py} では成功時に長さ13の零と
+従来の持上げも検算し、量子多項式環の非中心正規四乗と変数が一つ残る商も比較する。
+\end{proof}

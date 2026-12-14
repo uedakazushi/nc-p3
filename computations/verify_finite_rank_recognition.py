@@ -65,7 +65,24 @@ def nodal(c):
         g[u,v]=g[v,u]=a
     return r*g*r.T
 
+def normal_cut():
+    # Quantum polynomial ring. The four normal fourth powers are not central.
+    edges = [[{4*j+i: ONE, 4*i+j: -2*ONE} for i, j in combinations(I, 2)] for p in I]
+    quartics = [[{(i,)*4: ONE} for i in I] for p in I]
+    cut = Paths(edges, quartics)
+    for n in range(1, 13):
+        assert cut.check(n, sum(sum(w) == n for w in product(I, repeat=4)))
+    assert cut.top_socle(12)
+    assert cut.check(13, 0)
+    # A bad direction on the same AS algebra leaves a free variable.
+    bad = Paths(edges, [q[:-1]+[q[0]] for q in quartics])
+    for n in range(1, 14):
+        assert bad.check(n, sum(sum(w) <= n for w in product(I, repeat=3)))
+    assert not bad.check(14, 0)
+
+
 def main():
+    normal_cut()
     # Synthetic right multiplication with a kernel in degree one.
     dummy = Paths(None)
     for p in I:

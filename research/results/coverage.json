@@ -31984,6 +31984,68 @@
       "verification": [
         "python3 computations/verify_finite_rank_recognition.py"
       ]
+    },
+    {
+      "id": "NORMAL-FINITE-NECESSITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Any four successive homogeneous normal parameters of positive vertex-diagonal degrees giving a finite quotient of a standard AS regular two- or four-fold are a two-sided regular sequence. The quotient is Frobenius of the expected profile.",
+      "proof": "sections/normal_socle_cut.tex:lem:normal-finite-necessity",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Lift graded right ideals across a normal element. Descend Ext vanishing using twists on the torsion-free quotient and a common degree bound. Apply change of rings on both sides."
+      }
+    },
+    {
+      "id": "NORMAL-TRUNCATED-SOCLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Without degree ordering, simultaneous AS regularity and finiteness of a given normal cut are characterized by the total truncated Hilbert profile and one-sided top socle with one line per start.",
+      "proof": "sections/normal_socle_cut.tex:thm:normal-truncated-socle",
+      "dependencies": [
+        "NORMAL-FINITE-NECESSITY",
+        "QUOTIENT-SOCLE-RECOGNITION",
+        "NORMAL-QUOTIENT-SOCLE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Degree three of the third homology detects extra generators after truncation. Intermediate homology in the first-failure proof has gaps by the vertex modulus."
+      }
+    },
+    {
+      "id": "EQUAL-NORMAL-MOMENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For common degree d the profile hypothesis can be discarded. The one-sided socle of the cut truncated at 4d-4 suffices.",
+      "proof": "sections/normal_socle_cut.tex:thm:equal-normal-moment",
+      "dependencies": [
+        "NORMAL-TRUNCATED-SOCLE",
+        "QUOTIENT-SOCLE-RECOGNITION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Apply the second centered moment to the Euler polynomial. Separate the two first Tor bounds from the middle homology."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
+    },
+    {
+      "id": "FINITE-WALSH-TWELVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "For the finite non-bisymmetric case the 35-direction test needs quotient paths only through length twelve, uncut paths through length five.",
+      "proof": "sections/normal_socle_cut.tex:cor:finite-walsh-twelve",
+      "dependencies": [
+        "EQUAL-NORMAL-MOMENT",
+        "NORMAL-FINITE-NECESSITY",
+        "FINITE-WALSH-THIRTY-FIVE",
+        "FINITE-WALSH-SOCLE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Check at least one direction, and keep trying on failure of a truncated test. Compare old lifts and quantum normal powers."
+      },
+      "verification": [
+        "python3 computations/verify_finite_rank_recognition.py"
+      ]
     }
   ]
 }

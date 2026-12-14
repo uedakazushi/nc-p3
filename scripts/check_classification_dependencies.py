@@ -71,6 +71,7 @@ def main():
         assert reference in nodes[owner]['proof_refs']
     assert 'computations/verify_twenty_point_companion.py' in nodes['thm:twenty-point-distinct-companion']['scripts']
     assert 'thm:quotient-socle-recognition' in nodes['cor:finite-walsh-socle']['proof_refs']
+    assert 'thm:equal-normal-moment' in nodes['cor:finite-walsh-twelve']['proof_refs']
     ctx = report['context']
     assert 'thm:rank-fifteen-all-ordinary' in ctx['statement_refs']
     assert 'thm:nonfinite-double-saturation' not in ctx['statement_refs']
@@ -84,6 +85,9 @@ def main():
             'verify_rank_fifteen_all_ordinary'} <= extended.keys() - primary.keys()
     assert not {'pbw_complex', 'rank_fourteen_function_field',
                 'rank_fifteen_signed_curve_field', 'finite_rank_recognition'} & extended.keys()
+    assert {'verify_septic_twist_classes', 'verify_rank_fifteen_covers',
+            'verify_third_rectangle_frames', 'verify_rank_fifteen_oriented_eighth_cut',
+            'verify_klein_polystable_limits'} <= extended.keys() - primary.keys()
     check_logs()
     print('PASS: eight roots, comparison, contextual checks, script paths and replay records.')
     print('No inference about unstated dependencies or validity of proofs.')

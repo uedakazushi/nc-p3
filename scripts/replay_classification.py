@@ -13,6 +13,11 @@ import time
 
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
+SUPPLEMENTS = (
+    'SEPTIC-TWIST-CLASSES', 'QUANTUM-TWIST-DISTANCES', 'ODD-TWIST-CONNECTED',
+    'NONFINITE-RESIDUAL-UNIT', 'WALSH-EXCEPTION-FIXED-CUT', 'cor:finite-walsh-twelve',
+)
+
 SUPPORT = 'verify_central_pbw_support_one_obstructions'
 QUARTIC = 'verify_central_pbw_support_one_quartic_obstruction'
 HELPER = 'quartic_plane_test'
@@ -61,14 +66,14 @@ def review_plan(seeds, extended=False):
     primary = jobs(report)
     if not extended:
         return primary
-    # One additional layer of statement links and scripts in the original
-    # blocks. Treat them as separate seeds, including their own proof links.
-    ctx = report['context']
-    more, _, _ = trace(ROOT, [*seeds, *ctx.get('statement_refs', {})])
+    extra = SUPPLEMENTS if tuple(seeds) == ROOTS else ()
+    more, _, _ = trace(ROOT, [*seeds, *extra], include_statements=True)
+    ctx = more['context']
     if more['summary']['cycle']:
         raise ValueError('cycle in supplementary dependencies')
     more['script_mentions'] = sorted(set(more['script_mentions']) |
-                                     set(ctx.get('block_scripts', {})))
+                                     set(ctx.get('block_scripts', {})) |
+                                     set(ctx.get('section_scripts', {})))
     combined = jobs(more)
     if any(combined.get(k) != v for k, v in primary.items()):
         raise ValueError('extended plan changes an original command')
@@ -79,7 +84,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, help='create a fresh directory for logs and reports')
     parser.add_argument('--only', action='append', help='select one group by name, repeatable')
-    parser.add_argument('--extended', action='store_true', help='include one layer of contextual references')
+    parser.add_argument('--extended', action='store_true', help='follow statement references recursively and include block scripts')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('roots', nargs='*', help='default: all eight review roots')
     args = parser.parse_args()

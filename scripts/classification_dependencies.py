@@ -36,9 +36,11 @@ def index(root):
                 raise ValueError(f'Duplicate result {key}')
             records[key] = record
     blocks = {}
+    file_scripts = {}
     files = {}
     for path in sorted((root / 'sections').glob('*.tex')):
         text = '\n'.join(strip_tex_comment(line) for line in path.read_text().splitlines())
+        file_scripts[path.relative_to(root).as_posix()] = set(SCRIPT.findall(text.replace(r'\_', '_')))
         # A named proof can follow several intervening lemmas. Move the
         # whole proof, including scripts and citations, to its own statement.
         named = defaultdict(list)
@@ -117,7 +119,8 @@ def index(root):
         local.prepare()
     context = {}
     for node, block in blocks.items():
-        statement = block.partition(r'\end{')[0]
+        env = ENV_RE.match(block)
+        statement = block.partition(r'\end{' + env[1] + '}')[0] if env else ''
         proofs = '\n'.join(PROOF.findall(block))
         context[node] = {
             'statement_refs': sorted(set(REF.findall(statement)) - {node}),
@@ -125,6 +128,7 @@ def index(root):
             'literature': sorted({key.strip() for keys in
                                   re.findall(r'\\cite(?:\[[^\]]*\])?\{([^}]+)\}', proofs)
                                   for key in keys.split(',')}),
+            'section_scripts': sorted(file_scripts[files[node]]) if node.startswith('sec:') else [],
             'block_scripts': sorted(set(SCRIPT.findall(block.replace(r'\_', '_')))),
         }
         for proof in PROOF.findall(block):
@@ -134,7 +138,7 @@ def index(root):
     return canonical, records, members, metadata, citations, files, scripts, internal, expansion, context
 
 
-def trace(root, seeds, declared_only=False):
+def trace(root, seeds, declared_only=False, *, include_statements=False):
     canonical, records, members, metadata, citations, files, scripts, internal, expansion, context = index(root)
     pred = {}
     graph = {}
@@ -147,6 +151,15 @@ def trace(root, seeds, declared_only=False):
     while queue:
         v = queue.popleft()
         graph[v] = sorted(metadata[v] | (set() if declared_only else citations[v] | expansion[v]))
+        # These are additional entry points, not logical edges. Traverse
+        # their proofs and further statements until no new label is found.
+        if include_statements:
+            for label in context.get(v, {}).get('statement_refs', ()):
+                if label not in files:
+                    raise ValueError(f'Unknown statement reference {label} in {v}')
+                if label not in pred:
+                    pred[label] = None
+                    queue.append(label)
         for u in graph[v]:
             if u not in pred:
                 pred[u] = v
@@ -175,9 +188,15 @@ def trace(root, seeds, declared_only=False):
     outside = defaultdict(lambda: defaultdict(list))
     for v in sorted(graph):
         for kind, items in context.get(v, {}).items():
+            if kind == 'section_scripts':
+                continue
             for name in items:
                 if kind == 'literature' or (name not in graph and name not in tests):
                     outside[kind][name].append(v)
+    for label in list(outside.get('section_refs', {})):
+        for name in context[label]['section_scripts']:
+            if name not in tests:
+                outside['section_scripts'][name].append(label)
     report = dict(context=outside, summary=summary, nodes=details, order=order, other_inputs=unlinked,
                   script_mentions=tests, statuses=Counter(records[k]['status'] for k in selected))
     return report, pred, canonical

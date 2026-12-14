@@ -455,7 +455,7 @@ def walsh(edges, *, compare_lifts=False):
     centers = paths.center()
     if centers is None:
         return []
-    expected = [sum(sum(w) == i for w in product(I, repeat=4)) for i in range(15)]
+    expected = [sum(sum(w) == i for w in product(I, repeat=4)) for i in range(13)]
     for a in directions():
         equations = [[] for _ in I]
         for p, j in product(I, repeat=2):
@@ -463,12 +463,16 @@ def walsh(edges, *, compare_lifts=False):
             add(row, centers[0][p], -a[j])
             equations[p].append(row)
         quotient = Paths(edges, equations)
-        if all(quotient.check(n, expected[n]) for n in range(1, 14)):
-            # Every finite central quotient of an AS input is Frobenius.
-            good = quotient.top_socle(12)
-            if compare_lifts:
-                assert good == all(free_lift(p, edges, equations, quotient.bases) for p in I)
-            return ["W"] if good else []
+        # A successful truncated socle test forces vanishing in degree 13.
+        # A failed test need not give a finite cut. Keep trying directions.
+        if not all(quotient.check(n, expected[n]) for n in range(1, 13)):
+            continue
+        if not quotient.top_socle(12):
+            continue
+        if compare_lifts:
+            assert quotient.check(13, 0)
+            assert all(free_lift(p, edges, equations, quotient.bases) for p in I)
+        return ["W"]
     return []
 
 
