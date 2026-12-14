@@ -152,6 +152,13 @@ Jacobi式と延長の障害を照合する。[印の全長と判定](../../secti
 全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
 で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
 
+### 十七成分の一般固定長
+
+[固定長四の開集合](../../sections/generic_fixed_lengths.tex) は
+python3 computations/verify_generic_fixed.py で二つのBell表示の一般計算、
+法109での負成分の階数48と孤立成分の軸の位数を検算する。
+負成分では滑らかな曲線族上の非消滅、孤立成分では位数1,2の排除に用いる。
+
 ### 曲面の有限固定長
 
 [平面商と整二次曲面商](../../sections/surface_fixed_lengths.tex) の非半単純例は
