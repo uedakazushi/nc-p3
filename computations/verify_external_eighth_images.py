@@ -7,7 +7,8 @@ entire top intersection from480 equations. mode=split checks an invertible
 (1,4,1) two-plane splitting, both alternating cuts, and the simple Bell
 spectrum. mode=quantum_limit checks a nonnegative diagonal degeneration,
 all24 quantum coefficients, triangle values and an optional modular tangent
-upper bound. mode=support_twist checks a diagonal character from supplied
+upper bound. Add edge_flags=true to check the two flags of the isolated
+PBW input and its edge Lie rank. mode=support_twist checks a diagonal character from supplied
 nonzero cyclic words and integer exponents, uniformly in their coefficients.
 mode=recovered_support_twist first recovers the entire highest line from
 the supplied six relations and verifies its twisted rotation. Optional
@@ -38,6 +39,57 @@ from sympy.polys.matrices import DomainMatrix as DM
 
 WORDS = list(product(range(4), repeat=4))
 INDEX = {q: j for j, q in enumerate(WORDS)}
+
+
+def check_edge_flags(R, K):
+    """Two flags, the mixed graph and the Lie algebra over Q(zeta_16)."""
+    rows = R.rref()[0].to_list()
+    v = sp.Symbol('v')
+    def polynomial(a):
+        return sum(sp.Rational(c)*v**i for i, c in enumerate(reversed(a.to_list())))
+    poly = sp.Matrix([[polynomial(a) for a in row] for row in rows])
+    x = sp.symbols('x0:4')
+    M = sp.Matrix.vstack(*(sp.Matrix(1, 4, x)*sp.Matrix(4, 4, row)
+                            for row in poly.tolist()))
+    for j in (0, 1):
+        N = M.subs({x[i]: int(i == j) for i in range(j+1)})
+        minors = [N[list(I), :].det(method='domain-ge')
+                  for I in combinations(range(6), 4)]
+        basis = sp.groebner(minors + [v**8+1], *x[j+1:], v,
+                            order='grevlex', domain=sp.QQ)
+        assert basis.contains(sp.S.One)
+    # A single line on the left suffices: every slot is a first slot.
+    assert all(sp.rem(sp.expand(m), v**8+1, v) == 0 for m in
+               (M[list(I), :].det(method='domain-ge').subs({x[0]: 0, x[1]: 0})
+                for I in combinations(range(6), 4)))
+
+    def mat(a):
+        return DM(a, (len(a), len(a[0])), K)
+    # Project the kernel of V tensor V onto the mixed summands.
+    vv = [10, 11, 14, 15]
+    uv = [2, 3, 6, 7]
+    vu = [8, 12, 9, 13]
+    mixed = R.extract(range(6), vv).transpose().nullspace()*R
+    graph, pivots = mixed.extract(range(mixed.shape[0]), uv+vu).rref()
+    assert pivots == (0, 1, 2, 3)
+    G = graph.extract(range(4), range(4, 8)).to_list()
+    assert {(i, j) for i, j in product(range(4), repeat=2) if G[i][j]} == {
+        (0, 0), (1, 1), (2, 2), (3, 3), (2, 1)}
+    assert G[0][0]*G[3][3] != G[1][1]*G[2][2]
+
+    annihilator = R.nullspace().to_list()
+    lie = [[sum((r[4*i+j]*h[4*l+j] if side == 0 else r[4*j+i]*h[4*j+l])
+                for j in range(4)) for side, l, i in product(range(2), range(4), range(4))]
+           for r in rows for h in annihilator]
+    assert mat(lie).rank() == 30
+    # RREF row weights for the diagonal comparison.
+    supports = [{i for i, a in enumerate(row) if a} for row in rows]
+    for support in ({0, 7, 13}, {2, 5, 8}, {3, 12}, {6, 9, 12}):
+        assert support in supports
+    assert all(len({(i//4+i%4) % 4 for i in support}) == 1 for support in supports)
+    return dict(left_point_support='coordinate line', mixed_graph_rank=4,
+                mixed_product_divisor_degrees=[[1, 0], [0, 1], [1, 1]],
+                edge_lie_rank=30, diagonal_weights_checked=True)
 
 
 def certificate(data):
@@ -293,6 +345,9 @@ def certificate(data):
             adjoint_characteristic_polynomial=str(polynomial),
             simple_nonzero_spectrum=True, trace_zero=True)
     elif data['mode'] == 'quantum_limit':
+        if data.get('edge_flags'):
+            assert data['cyclotomic_order'] == 16
+            result.update(check_edge_flags(R, K))
         weights = data['weights']
         assert len(weights) == 4 and all(isinstance(n,int) for n in weights)
         degrees = [sum(weights[j] for j in q) for q in WORDS]

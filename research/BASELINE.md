@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v516
+# 依存・一次文献・証明位置 — 2026-12-14 / v517
+
+## 四単純奇数終端の全共役の区別
+
+固定 as4 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/SEMISIMPLE_EIGHTH_ROOT_ODD_COMPLETE.tex（bc380844651b3f8b4e71563c0a1ea182d50dd4c0）の同型規則・m=4027の二根と四支持を再照合。以下の「四単純八乗根の全像、Bell合流とWalsh量子流入」の quantum_limit 用JSONに edge_flags=true を追加し、python3 computations/verify_external_eighth_images.py --input PATH で旗・Lie階数・対角指標を再現する。入力表は外部に留める。正則性は固定入力、全indexed安定群の計算は内部証明。
 
 ## 全AS開集合とBell追加単純の最小位数
 

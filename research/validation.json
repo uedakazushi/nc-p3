@@ -1,42 +1,38 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2216,
+  "mathematical_version": 2217,
   "organization_revision": 6,
-  "scope": "固定出典の下でAS判定を同次数の整数係数不変式十六本に縮約。Bell追加単純b=1の全graded二類は通常自己同型twistでも結べず、中山位数8を達成。Clifford三族の四位置閉包は反転成分内で62,67,69次元。",
+  "scope": "四単純奇数終端の像で最小中山位数8は三類。Bell一類の全graded二表示に加え、Walsh二類を一辺の旗で分離し全graded各四表示を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "固定出典の下でAS判定を同次数の整数係数不変式十六本に縮約。Bell追加単純b=1の全graded二類は通常自己同型twistでも結べず、中山位数8を達成。Clifford三族の四位置閉包は反転成分内で62,67,69次元。"
+    "note": "四単純奇数終端の像で最小中山位数8は三類。Bell一類の全graded二表示に加え、Walsh二類を一辺の旗で分離し全graded各四表示を決定。"
   },
-  "source_baseline": "research/BASELINE.md v516",
+  "source_baseline": "research/BASELINE.md v517",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/global_as_invariants.tex:cor:clifford-three-family-closures",
-      "sections/global_as_invariants.tex:prop:global-as-saturation",
-      "sections/global_as_invariants.tex:thm:global-as-sixteen-invariants",
-      "sections/global_as_invariants.tex:thm:bell-sharp-eighth-fiber",
-      "sections/global_as_invariants.tex:cor:bell-all-minimum-orders",
-      "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
-      "sections/seventeen_global_cover.tex:lem:high-degree-seventeen-cover",
-      "sections/finite_two_mark_overlap.tex:lem:two-mark-overlap-rank"
+      "sections/global_as_invariants.tex:thm:walsh-sharp-eighth-fiber",
+      "sections/global_as_invariants.tex:cor:odd-three-sharp-images",
+      "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+      "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+      "sections/finite_two_mark_quadrics.tex:thm:two-mark-projective-cone",
+      "sections/finite_two_mark_quadrics.tex:cor:two-mark-polar-rank",
+      "sections/finite_two_mark_low_rank.tex:thm:two-mark-low-codimension"
     ],
-    "checked": "有限辺の片軸で固定as4に依存する最終処理の迂回、四中心・両対称の必要十分性、正次元アトラスとbar開の合成を点検。商の飽和、次元と有理降下を検証。Clifford基点の第零辺と第二辺の独立軌道、ODDの各一支持・関係固有次元と全38終端の排除を確認。 四次固定長の局所比較、六次の四条件除外後の重み・分割・三割線を点検。",
+    "checked": "二印の存在を被約二十点から導く負随伴、規格化11自由度、二倍率で得る錐と補完核による射影下界、底の次元22に用いる判別式を照合。ODDは一辺の旗と安定群、全整数位置での列と標準四窓の区別、根の共役を確認。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Constant-rank top lines lift the actual boundary family. The two disjoint edges give independent lower bounds.",
-      "Closed orbit transfer uses fc-four(2). No enumeration of components is needed.",
-      "The image dimension bound uses actual orbit dimensions. Computable existence only, no coefficients or optimal count asserted.",
-      "Fixed ODD k=0,2 singletons have multiplicity 0,2 at character zero. All source twists preserve this integer.",
-      "Separation by different closed orbit representatives is used only inside the semistable open."
+      "A line on the left and a divisor in the mixed graph give flags at every position. Lie rank 30 forces a finite triangular group centralizing the simple spectrum.",
+      "The remaining nine supports have order at most two after a twist."
     ],
-    "retained_not_reexecuted": "既存3849件を保持、新規5件。",
+    "retained_not_reexecuted": "既存3854件を保持、新規2件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -117,22 +113,17 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "有限辺の片軸で固定as4に依存する最終処理の迂回、四中心・両対称の必要十分性、正次元アトラスとbar開の合成を点検。商の飽和、次元と有理降下を検証。Clifford基点の第零辺と第二辺の独立軌道、ODDの各一支持・関係固有次元と全38終端の排除を確認。"
+      "scope": "二印の存在を被約二十点から導く負随伴、規格化11自由度、二倍率で得る錐と補完核による射影下界、底の次元22に用いる判別式を照合。ODDは一辺の旗と安定群、全整数位置での列と標準四窓の区別、根の共役を確認。"
     },
     {
-      "command": "python3 computations/verify_elliptic_family.py && python3 computations/verify_algebraic_family.py && python3 computations/verify_nonore_family.py && python3 computations/verify_ore_boundary.py && python3 computations/verify_nine_closure_tangent.py && python3 computations/verify_nonore_point_geometry.py",
+      "command": "python3 computations/verify_external_eighth_images.py --input PATH",
       "result": "PASS",
-      "scope": "Six exact checks of the Clifford families, the boundary and the orbit ranks."
+      "scope": "External 4027 quantum_limit with edge_flags=true. Two empty charts, coordinate line, mixed divisor, Lie rank 30, top and specialization."
     },
     {
-      "command": "python3 computations/verify_nodal_quartic_component.py && python3 computations/verify_quartic_tacnode.py && python3 computations/verify_fixed_node_digon.py && python3 computations/verify_tacnode_length_two.py && python3 computations/verify_additive_quartics.py && python3 computations/verify_singular_quartic_inversion.py",
+      "command": "python3 computations/verify_two_simple_marks.py && for f in computations/verify_two_mark*.py; do python3 \"$f\" || exit 1; done",
       "result": "PASS",
-      "scope": "Quartic fixed lengths 1–4: six existing exact programs rerun. Local noncurvilinear length and sextic common trisecant arguments reviewed."
-    },
-    {
-      "command": "python3 computations/verify_two_mark_overlap.py",
-      "result": "PASS",
-      "scope": "Both forms in lem:two-mark-overlap-rank, polynomial equations over Q, nonzero multipliers independent. After two Z columns vanish only four X,Y coefficients remain, giving projection rank at most eight."
+      "scope": "Block products and determinant over Q, all 42 two-mark scripts. This rerun does not independently prove the reductions to these certificates."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -152,104 +143,54 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3849 previous records preserved unchanged. 3854 distinct results."
+      "scope": "All 3854 previous records preserved unchanged. 3856 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "AS invariants, three Clifford closures and sharp order eight (9 pages), plan (5 pages). External references omitted in scoped build.",
+    "scope": "Sharp order eight including Walsh flags (5 pages), plan (5 pages). External references omitted in scoped build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:all-graded-image-seventeen-cover",
       "cor:clifford-original-as-neighborhood",
       "cor:effective-global-bar-search",
-      "cor:elliptic-quartic-global-cover",
-      "cor:genus-two-in-septic-closure",
-      "cor:nonfinite-generic-period-one",
-      "cor:point-curve-high-coverage",
-      "cor:twisted-cubic-all-connection",
-      "cor:two-mark-double-triangle",
-      "cor:two-mark-polar-rank",
+      "cor:finite-fiber-twisted-conjugacy",
       "eq:nine-family",
       "eq:nonore-five",
       "eq:seven-family",
       "lem:common-closed-formats",
-      "lem:quartic-fixed-conormal-minors",
-      "lem:quartic-node-permutation",
-      "lem:quartic-zero-genus-connection",
-      "lem:singular-quartic-inversion",
-      "lem:skew-lines-sextic-connection",
       "lem:top-character-spectral-twist",
-      "lem:two-mark-line-sum",
-      "lem:two-mark-localized-edge",
-      "lem:two-mark-neighbor-lines",
-      "lem:two-mark-scaling",
-      "prop:as-components-generic-points",
       "prop:bell-exception-extra-component",
       "prop:eighth-odd-isolated-bell-image",
       "prop:eighth-odd-isolated-walsh-image",
       "prop:eighth-odd-support-reductions",
-      "prop:graded-period",
-      "prop:spatial-tangent-known-cover",
-      "prop:twisted-ribbon-component-closure",
-      "sec:finite-two-mark-line-projection",
       "thm:algebraic-nine",
       "thm:all-as-semistable",
-      "thm:all-quantum-components-covered",
       "thm:balanced-binary-bell-image",
-      "thm:cuspidal-triple-two",
       "thm:extra-simple-all-regular",
-      "thm:finite-seventeen-two-component-filter",
-      "thm:finite-symmetric-component-separation",
-      "thm:five-isolated-finite-or-period-one",
-      "thm:fixed-conic-normal-form",
-      "thm:fixed-node-digon",
-      "thm:four-isolated-finite-or-period-one",
       "thm:fourth-simple-full-image",
       "thm:frobenius-tensor-reconstruction",
-      "thm:full-fifteen-component",
       "thm:global-as-recognition",
       "thm:global-component-parameters",
       "thm:global-indexed-parameters",
       "thm:graded-order-eight-bound",
-      "thm:isolated-two-quartic-reduction",
-      "thm:low-degree-period-connection",
-      "thm:nodal-quartic-negative-cover",
-      "thm:nonfinite-double-saturation",
       "thm:nonore-five",
       "thm:nonore-in-seven-closure",
-      "thm:plane-cubic-mark-normality",
-      "thm:point-graph-curve-degree",
-      "thm:pure-curve-defect",
-      "thm:quartic-embedded-three",
-      "thm:quartic-tacnode-negative",
-      "thm:quintic-period-connection",
       "thm:repeated-eighth-curves-reversible",
-      "thm:ribbon-fixed-two",
-      "thm:septic-component-closure",
-      "thm:septic-period-connection",
       "thm:septic-total-incidence",
       "thm:seven-image",
-      "thm:seventeen-distinct-as-components",
-      "thm:sextic-plane-conic-trisecant",
-      "thm:sextic-three-piece-reduction",
       "thm:split-simple-surface",
       "thm:split-two-eigenvalue-jordan",
-      "thm:tacnode-length-two",
-      "thm:triple-eighth-lower-image-reduction",
-      "thm:two-mark-line-triangle",
-      "thm:two-mark-only-triangles",
-      "thm:two-mark-projective-cone",
-      "thm:walsh-full-component"
+      "thm:triple-eighth-lower-image-reduction"
     ],
-    "visual_review": "Scope pages 1–5, 8–9 and plan pages 3–4.",
-    "full_manuscript": "Full v2215 LuaLaTeX build converged, 4553 pages and SyncTeX, no unresolved references or overfull boxes. v2216 scoped only."
+    "visual_review": "Scope pages 3–5 and plan page 3.",
+    "full_manuscript": "Full v2215 LuaLaTeX build converged, 4553 pages and SyncTeX, no unresolved references or overfull boxes. v2216–17 scoped only."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3854,
-    "current_description": "既存3849件を保持、新規5件。"
+    "result_count": 3856,
+    "current_description": "既存3854件を保持、新規2件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",

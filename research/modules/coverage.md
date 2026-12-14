@@ -1,14 +1,16 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2216。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2217。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-固定出典の下でAS判定を同次数の整数係数不変式十六本に縮約。Bell追加単純b=1の全graded二類は通常自己同型twistでも結べず、中山位数8を達成。Clifford三族の四位置閉包は反転成分内で62,67,69次元。
+四単純奇数終端の像で最小中山位数8は三類。Bell一類の全graded二表示に加え、Walsh二類を一辺の旗で分離し全graded各四表示を決定。
+
+検算入力は BASELINE の四単純奇数終端。二印の幾何は finite_two_simple_marks.tex、finite_two_mark_quadrics.tex。
 
 global_as_invariants.tex。全点の認識と商の閉軌道、全軌道パラメーターを区別。三族の再現は結果 CLIFFORD-THREE-FAMILY-CLOSURES。
 
-terminal_image_reductions.tex 末尾と global_as_orbits.tex 末尾。python3 computations/verify_terminal_orders.py 。四曲線と孤立表示の全てで最小値が8とは限らない。
+terminal_image_reductions.tex 末尾と global_as_orbits.tex 末尾。python3 computations/verify_terminal_orders.py 。四曲線の最小位数は別判定。
 
 component_nerve.tex。再現 python3 computations/verify_negative_reflection_incidence.py 。交叉の非空条件と点の所属条件を区別する。
 
