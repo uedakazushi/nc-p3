@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2214。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2215。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-固定出典の下で十七成分の多重AS交叉の非空条件を決定。相異なる1～6成分で17,30,36,24,8,1組。負・反転・Walsh三重交叉を実現。
+固定as4の38行の包含を合成。周期1の全類で中山位数8以下の表示が存在。一般周期1の十二成分で最小中山位数1,2,4は順に9,1,2個。
+
+terminal_image_reductions.tex 末尾と global_as_orbits.tex 末尾。python3 computations/verify_terminal_orders.py 。四曲線と孤立表示の全てで最小値が8とは限らない。
 
 component_nerve.tex。再現 python3 computations/verify_negative_reflection_incidence.py 。交叉の非空条件と点の所属条件を区別する。
 

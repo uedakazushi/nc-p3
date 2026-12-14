@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v514
+# 依存・一次文献・証明位置 — 2026-12-14 / v515
+
+## 中山位数と終端像の合成
+
+固定 as4 57f6b7e615d4b97135d688f11752f98841d9eb6f。research/CLASSIFICATION_ATLAS.csv (e7936f57142f77f52b7d4fdd8619c95d42ecc6bb) 全行、research/proofs/ の GLOBAL_CLASSIFICATION_ATLAS.tex 1–160、SCALAR_MINUS_TERMINAL_COVER.tex 1–98、MODULI_MINUS_MIXED_THREE_ZERO.tex 1–70、MODULI_MIXED_FIVE_COMPLETE.tex 1–98、SEMISIMPLE_DIRECT329_BALANCED_BINARY_PLANES.tex 1–115 の分類・閉包・スペクトルを照合。python3 computations/verify_terminal_orders.py --atlas PATH で固定CSVのblob・重複・型別の個数と公開二表示の中山を検算。CSVなしでは巡回式のみ。外部定理内部の再証明は含まない。
 
 ## 全成分の交叉
 
