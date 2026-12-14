@@ -28753,6 +28753,50 @@
       "verification": [
         "python3 computations/verify_triple_one_step.py"
       ]
+    },
+    {
+      "id": "NEGATIVE-REFLECTION-ALL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the stated closed-limit hypothesis the negative/reflection AS intersection is irreducible of dimension 61 inside Walsh. Its closed orbits have parameter lambda in A1 minus 1, with a single further orbit over 0. All have period one.",
+      "proof": "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+      "dependencies": [
+        "PERIOD-ONE-NERVE",
+        "NEGATIVE-ALL-HALF-TURN",
+        "KLEIN-MARK-PERSISTENCE",
+        "sections/component_nerve.tex:thm:negative-reflection-closed",
+        "sections/negative_exchange_end_values.tex:thm:all-klein-bisymmetric-evaluation",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/rectangle_component_point_geometry.tex:cor:negative-component-period",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/septic_transport.tex:lem:common-closed-formats",
+        "sections/global_as_invariants.tex:prop:global-as-saturation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Closed forms and exceptional parameters, stabilizers, finite map on inversion fixed locus, positive slice directions and explicit degeneration."
+      },
+      "verification": [
+        "python3 computations/verify_triple_closed.py",
+        "python3 computations/verify_triple_endpoint.py",
+        "python3 computations/verify_negative_reflection_incidence.py",
+        "python3 computations/verify_triple_one_step.py"
+      ]
+    },
+    {
+      "id": "PERIOD-NERVE-COMPLETE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed global hypotheses the period one nerve is the entire nerve. For period two the only nonsingleton faces are Walsh with reflection or negative. Only Walsh occurs at period four.",
+      "proof": "sections/negative_reflection_all.tex:cor:period-nerve-complete",
+      "dependencies": [
+        "NEGATIVE-REFLECTION-ALL",
+        "PERIOD-ONE-NERVE",
+        "ALL-COMPONENT-PERIOD-SETS",
+        "sections/component_nerve.tex:thm:component-nerve"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Combination of pair exclusions and positive period witnesses."
+      }
     }
   ]
 }

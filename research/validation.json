@@ -1,43 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2222,
+  "mathematical_version": 2223,
   "organization_revision": 6,
-  "scope": "固定仮定の下で全十七成分の最小周期集合を決定。十二成分の全点が周期1、周期4の全点はWalshのみ。全ての非空交叉に周期1点がある。中央PBWの全AS域は二十係数表示、反転との交叉は既約66次元。",
+  "scope": "負成分と反転成分の交叉の全同型類、安定群位数と半安定境界を決定。全体がWalsh内の既約61次元で最小周期1。固定仮定下の全交叉で最小周期集合を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "固定仮定の下で全十七成分の最小周期集合を決定。十二成分の全点が周期1、周期4の全点はWalshのみ。全ての非空交叉に周期1点がある。中央PBWの全AS域は二十係数表示、反転との交叉は既約66次元。"
+    "note": "負成分と反転成分の交叉の全同型類、安定群位数と半安定境界を決定。全体がWalsh内の既約61次元で最小周期1。固定仮定下の全交叉で最小周期集合を決定。"
   },
-  "source_baseline": "research/BASELINE.md v522",
+  "source_baseline": "research/BASELINE.md v523",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/all_component_periods.tex:lem:normal-transport-closed",
-      "sections/all_component_periods.tex:thm:central-twenty-all",
-      "sections/all_component_periods.tex:cor:central-reflection-divisor",
-      "sections/all_component_periods.tex:lem:klein-mark-persistence",
-      "sections/all_component_periods.tex:thm:negative-all-half-turn",
-      "sections/all_component_periods.tex:thm:all-component-period-sets",
-      "sections/all_component_periods.tex:prop:period-one-nerve"
+      "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+      "sections/negative_reflection_all.tex:cor:period-nerve-complete"
     ],
-    "checked": "直線の射影的延長、反巡回20列と三生成商の全次数、対称超平面の一次厚み、四元群の固定色とLuna切片での有限選択を点検。量子・split商と全成分の周期を照合。三重閉代表の64語の一移動を検算。",
+    "checked": "係数族の色別小行列式と端点、対角比較の整数核、正規化後のトーラス反転、補正二移動の有限選択、切片の正接重みと極限の独立性を点検。周期表の極大集合を照合。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Closed comparison of rank four bundles and proper projection of marks.",
-      "Anticyclicity and the central quotient, ranks 45 and 25 over Q, ternary AS and PBW in every degree.",
-      "Comparison on the center and over dual numbers, incidence dimension and sharp lower bound.",
-      "Twist on the paths, boundary character on wraparound and projective axes.",
-      "Strongly étale stabilizer inclusion for the extended group. Centralizing and inverting cases of the finite stabilizer on a rank one torus.",
-      "Entire AS loci, including nonclosed orbits. The period one closure strictly contains the twelve components.",
-      "Rotation identity valid without dividing by any individual coefficient. Generic smooth pencils avoid the exchange automorphisms."
+      "Closed forms and exceptional parameters, stabilizers, finite map on inversion fixed locus, positive slice directions and explicit degeneration.",
+      "Combination of pair exclusions and positive period witnesses."
     ],
-    "retained_not_reexecuted": "既存3876件を保持、新規7件。",
+    "retained_not_reexecuted": "既存3883件を保持、新規2件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -118,17 +108,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "直線の射影的延長、反巡回20列と三生成商の全次数、対称超平面の一次厚み、四元群の固定色とLuna切片での有限選択を点検。量子・split商と全成分の周期を照合。三重閉代表の64語の一移動を検算。"
+      "scope": "係数族の色別小行列式と端点、対角比較の整数核、正規化後のトーラス反転、補正二移動の有限選択、切片の正接重みと極限の独立性を点検。周期表の極大集合を照合。"
     },
     {
-      "command": "python3 computations/verify_central_alternating_space.py && python3 computations/verify_triple_one_step.py",
+      "command": "python3 computations/verify_triple_closed.py && python3 computations/verify_triple_endpoint.py && python3 computations/verify_negative_reflection_incidence.py && python3 computations/verify_triple_one_step.py",
       "result": "PASS",
-      "scope": "Exact linear image and rotation constraint over Q, one-step identities over Q(i)(a,b)."
-    },
-    {
-      "command": "python3 computations/verify_central_pbw_global_bisymmetry.py && python3 computations/verify_central_pbw_support_one_ore_four.py && python3 computations/verify_klein_bisymmetric_closure.py && python3 computations/verify_negative_component_period.py && python3 computations/verify_normal_line_recognition.py && python3 computations/verify_reflected_klein_twist.py && python3 computations/verify_regular_normal_linear.py",
-      "result": "PASS",
-      "scope": "Seven additional central, Ore, Klein and normal-line checks, default parameters."
+      "scope": "Exact polynomial minors, exceptional values, Smith forms, tangent ranks, limit and shift."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -148,64 +133,31 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 3876 previous records preserved unchanged. 3883 distinct results."
+      "scope": "All 3883 previous records preserved unchanged. 3885 distinct results."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "All component periods and central PBW (4 pages), plan (5 pages). External references omitted in scoped build.",
+    "scope": "Negative reflection intersection and period nerve (4 pages), plan (5 pages). External references omitted in scoped build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:all-components-period-one",
-      "cor:fifteenth-conjugate-open-orbit-component",
-      "cor:negative-component-period",
-      "cor:nonquantum-split-all-components",
-      "cor:reflected-negative-fiber",
-      "cor:sharp-pbw-global-component-as-open",
-      "cor:sharp-pbw-reversible-smooth-intersection",
-      "eq:central-pbw-global-raw-trace",
-      "lem:one-sided-transpose",
-      "lem:ternary-finite-graph-test",
-      "prop:central-pbw-support-one-ore-four-family",
-      "prop:closed-formats-six",
-      "prop:closed-high-symmetry",
+      "lem:common-closed-formats",
+      "lem:klein-mark-persistence",
       "prop:global-as-saturation",
-      "prop:negative-closed-transport",
-      "prop:polynomial-fibre-cyclic-presentations",
-      "thm:all-mixed-flip-component-regular",
-      "thm:central-pbw-support-one-ore-global-component",
+      "prop:period-one-nerve",
+      "thm:all-component-period-sets",
+      "thm:all-klein-bisymmetric-evaluation",
       "thm:component-nerve",
-      "thm:extra-simple-all-regular",
-      "thm:finite-normal-line-recognition",
-      "thm:fourteenth-open-orbit-component",
-      "thm:global-component-parameters",
-      "thm:isolated-split-component",
-      "thm:klein-bisymmetric-irreducible",
-      "thm:mixed-flip-slice",
-      "thm:negative-reflection-closed",
-      "thm:one-slot-isomorphisms",
-      "thm:period-four-continuous-list",
-      "thm:primitive-fiber-graph",
-      "thm:pure-square-full-as-classification",
-      "thm:quantum-two-square-component-bridge",
-      "thm:reflected-collision-fibers",
-      "thm:reflection-all-component-points",
-      "thm:reflection-all-pencil-classification",
-      "thm:reflection-walsh-all-intersection",
-      "thm:regular-normal-linear",
-      "thm:septic-transport",
-      "thm:seventeen-distinct-as-components",
-      "thm:split-simple-surface",
-      "thm:split-spectral-line-classification"
+      "thm:negative-reflection-closed"
     ],
     "visual_review": "Scope pages 1–4 and plan page 3.",
-    "full_manuscript": "Full v2218 LuaLaTeX build converged, 4562 pages and SyncTeX, no unresolved references or overfull boxes. v2219–22 scoped only."
+    "full_manuscript": "Full v2218 LuaLaTeX build converged, 4562 pages and SyncTeX, no unresolved references or overfull boxes. v2219–23 scoped only."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 3883,
-    "current_description": "既存3876件を保持、新規7件。"
+    "result_count": 3885,
+    "current_description": "既存3883件を保持、新規2件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
