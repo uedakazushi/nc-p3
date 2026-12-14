@@ -27474,6 +27474,99 @@
         "date": "2026-12-14",
         "scope": "Invariant line limit and irreducible face wall through the polynomial point."
       }
+    },
+    {
+      "id": "QUANTUM-CONE-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The tangent cone of any missing minimal prime lies in the support of the initial ideal of the realized cone union modulo available initial equations.",
+      "proof": "sections/quantum_all_incident.tex:lem:quantum-cone-test",
+      "dependencies": [
+        "sections/central_pbw_components.tex:lem:good-filtration-cone-support",
+        "QUANTUM-UNIVERSAL-CHAMBERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Induced filtration and associated primes in the completed transverse local ring."
+      }
+    },
+    {
+      "id": "QUANTUM-PARTITION-CONES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At a triple face, two nonunit pairs of product minus one, or a common primitive fourth root, the transverse tangent cone is the reduced partition arrangement. The respective component lists are L Q P, L Q C-minus, L Q P C-minus W.",
+      "proof": "sections/quantum_all_incident.tex:thm:quantum-partition-cones",
+      "dependencies": [
+        "QUANTUM-CONE-TEST",
+        "QUANTUM-FACE-RESONANCE",
+        "QUANTUM-TRIPLE-FACE",
+        "QUANTUM-ORE-COMPONENT-INCIDENCE",
+        "ORE-SINGLE-FACE-COMPONENT-LAYER",
+        "CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS",
+        "matrix_ore_triple_incidence",
+        "RECTANGLE-UNRESTRICTED-COMPONENTS",
+        "sections/four_cycle_quantum_component_germs.tex:thm:quantum-all-tangent-face-count",
+        "sections/four_cycle_quantum_component_germs.tex:thm:quantum-simple-wall-full-germ"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Pair Schur mixed terms, realizations, pure dimensions and transitivity on matchings."
+      }
+    },
+    {
+      "id": "RESONANT-ALL-AMBIENT-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The only ambient components through the resonant double pair (-1,1,1,-1) are quantum60, Ore62 and negative64.",
+      "proof": "sections/quantum_all_incident.tex:thm:resonant-all-ambient-components",
+      "dependencies": [
+        "QUANTUM-PARTITION-CONES",
+        "QUANTUM-CONE-TEST",
+        "central_pbw_resonant_two_chart_cover",
+        "matrix_ore_triple_incidence",
+        "ORE-SINGLE-FACE-COMPONENT-LAYER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Eleven obstruction quadrics over Q[a]/(a^4+1), reduced loci and exclusion of primes hidden in the nilpotent support by positive weights."
+      },
+      "verification": [
+        "python3 computations/verify_quantum_resonant_cone.py"
+      ]
+    },
+    {
+      "id": "QUANTUM-ROTATION-FIXED-GERMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A single unit pair or two distinct reciprocal pairs force every incident component to have generic period one.",
+      "proof": "sections/quantum_all_incident.tex:prop:quantum-rotation-fixed-germs",
+      "dependencies": [
+        "QUANTUM-FACE-RESONANCE",
+        "QUANTUM-UNIVERSAL-CHAMBERS",
+        "QUANTUM-DOUBLE-PAIR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Unit complementary commutation makes all transverse modes trivial. Average local generators under rotation."
+      }
+    },
+    {
+      "id": "ALL-QUANTUM-COMPONENTS-COVERED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed as4 image cover all components through a quantum window or through an AS window with a four-shift invariant graph line are among the known seventeen.",
+      "proof": "sections/quantum_all_incident.tex:thm:all-quantum-components-covered",
+      "dependencies": [
+        "QUANTUM-PARTITION-CONES",
+        "RESONANT-ALL-AMBIENT-COMPONENTS",
+        "QUANTUM-ROTATION-FIXED-GERMS",
+        "POLYNOMIAL-ORBIT-ATTRACTOR-SIX",
+        "CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS",
+        "GLOBAL-AS-COMPONENT-GENERICS",
+        "NONFINITE-DOUBLE-SATURATION",
+        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
+        "EXTRA-INVARIANT-LINE-QUANTUM",
+        "sections/four_window.tex:prop:graded-period"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All face multiplicities. Fixed as4 used only for the two rotation-fixed cases."
+      }
     }
   ]
 }
