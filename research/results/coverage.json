@@ -28338,15 +28338,15 @@
       "statement": "At zero, infinity and both signs one the stabilizer is still exactly C4.",
       "proof": "sections/eighth_pencil_fibers.tex:prop:eighth-pencil-singular",
       "dependencies": [
-        "EIGHTH-PENCIL-TRANSPORT",
+        "EIGHTH-INTRINSIC-EXISTENCE",
         "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Monomial reduction from degeneracy of the pencil, rational kernel obstructions only for exclusion, Smith orders as upper bounds and actual four symmetries."
+        "scope": "Monomial reduction from degeneracy of the pencil, rational kernel obstructions only for exclusion, Smith orders as upper bounds and actual four symmetries. The intrinsic tensors suffice. The separate comparison to the pinned pencil is retained under EIGHTH-PENCIL-TRANSPORT."
       },
       "verification": [
-        "python3 computations/verify_external_eighth_pencil.py --finite FINITE --infinity INFINITY"
+        "python3 computations/verify_intrinsic_eighth_pencil.py"
       ]
     },
     {
@@ -36010,6 +36010,72 @@
       "verification": [
         "computations/verify_balanced_quarter_witness.py"
       ]
+    },
+    {
+      "id": "SCALAR-QUARTER-WITNESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "スカラー原始四乗根の中山を持ち全射影添字安定群が自明な通常表示を両根について構成。",
+      "proof": "sections/optimal_spectra.tex:thm:scalar-quarter-witness",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "QUOTIENT-SOCLE-RECOGNITION",
+        "UNRESTRICTED-GOOD-REDUCTION",
+        "FINITE-PROJECTIVE-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use only sufficiency of the socle test in residue characteristic 97. Recover the stabilizer over the Gaussian field from monogenic charts and the support lattice."
+      },
+      "verification": [
+        "computations/verify_scalar_quarter_witness.py"
+      ]
+    },
+    {
+      "id": "OPTIMAL-SPECTRA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "周期1全添字類で最小中山位数を達成する参照系は14個が最小で全16通り。スカラー二種を強制する剛直例を内部構成。",
+      "proof": "sections/optimal_spectra.tex:thm:optimal-spectra",
+      "dependencies": [
+        "SCALAR-QUARTER-WITNESS",
+        "BALANCED-QUARTER-WITNESS",
+        "ORDER-TWO-SPECTRA-SHARP",
+        "FOURTH-SIMPLE-INTRINSIC",
+        "BELL-EIGHTH-INTRINSIC",
+        "PRIMITIVE-QUARTER-FIBRES",
+        "QUARTER-TRIPLE-CONIC",
+        "EIGHTH-INTRINSIC-EXISTENCE",
+        "EIGHTH-PENCIL-SINGULAR",
+        "TOP-CHARACTER-SPECTRAL-TWIST",
+        "TWENTY-ONE-SPECTRA",
+        "FOURTEEN-SPECTRA",
+        "FINITE-PROJECTIVE-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Four disjoint pairs are forced by nonzero primitive determinant examples, the conic and the singular pencil. Each exchange works for all minimal lifts with the given spectrum."
+      }
+    },
+    {
+      "id": "OPTIMAL-PERIOD-ONE-SPECTRA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "周期1の像の参照は最小13個、各類で最小中山位数まで保つには14個。包含極小な系は各16通り。スカラー二種の剛直例も内部構成。",
+      "proof": "sections/optimal_spectra.tex:thm:optimal-period-one-spectra",
+      "dependencies": [
+        "OPTIMAL-SPECTRA",
+        "FOURTH-SIMPLE-INTRINSIC",
+        "NORMAL-LINE-MINIMAL-FOUR",
+        "NEGATIVE-PLANE-FINITE-LIFTS",
+        "SEPTIC-REQUIRED-SPECTRA",
+        "SEPTIC-NAKAYAMA",
+        "SEPTIC-TORUS-FIBERS",
+        "sections/plane_cubic_point_graphs.tex:cor:central-pbw-generic-single-fiber",
+        "sections/plane_cubic_point_graphs.tex:thm:sklyanin-central-pbw-full-fiber",
+        "sections/regular_normal_linear.tex:cor:sklyanin-central-classification"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The fifth normal-line class has presentations with either repeated eighth-root spectrum. The three septic supports force signs at every order. A central Sklyanin extension with trivial stabilizer forces the identity."
+      }
     }
   ]
 }

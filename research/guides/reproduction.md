@@ -10,6 +10,8 @@
 
 ## 通常表示の参照スペクトル
 
+`computations/verify_scalar_quarter_witness.py` は[スカラー例](../../sections/optimal_spectra.tex)の法97の双対・四中心商・右ソクルと標数零の点スキーム・整数格子を検算する。四次中心の自由列の順は `finite_rank_recognition.py` に従う。
+
 `computations/verify_balanced_quarter_witness.py` は[二重二組の例](../../sections/balanced_quarter_witness.tex)の二切断、点の台、群生成元、係数共役を標数零で検算する。
 
 `computations/verify_negative_shift_planes.py` は[負交換の二平面](../../sections/negative_shift_planes.tex)での交線・トーラス・滑らかな二次曲面の全一移動を有理関数とClifford跡で検査する。

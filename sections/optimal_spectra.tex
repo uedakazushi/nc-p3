@@ -1,0 +1,160 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{最小中山位数を達成する参照系の最適性}
+\label{sec:optimal-spectra}
+
+\begin{theorem}[スカラー中山を強制する二つの添字類]\label{thm:scalar-quarter-witness}
+$i^2=-1$ とする。中山が $iI$ で、四位置射影安定群が自明な標準Koszul左右AS正則な
+通常表示が存在する。特にこの添字類の通常表示はただ一つであり、係数共役した
+$-iI$ の例とは添字保持同型でない。
+\end{theorem}
+\begin{proof}[テンソルの構成と全次数証明書]
+四文字 $0,1,2,3$ の長さ四の語のうち、巡回的に隣接する文字が異なり、
+最小巡回周期が4のものを取る。各軌道の辞書順最小の語を辞書順に並べて、
+$a=(1+i)/2$ とし、係数を
+\[
+ (1,1,1,1,2,-1,-a,a,i,-i,0,1,0,i,i,0,1,2)
+\]
+とする。末尾を先頭に送るたびに $-i$ を掛け、残りは零とする。
+この構成では四座標点を固定し、二対二切断は交代行列となる。
+候補を得るには十八個の係数を未知数とし、添字数8の全主Pfaffianを零と置けばよい。
+ここでは一解だけを使い、この方程式の解の尽性は要さない。
+
+\path{computations/verify_scalar_quarter_witness.py} で以下を検算する。
+$\mathbb Q(i)$ と $i\mapsto22$ による法97の両方で、一文字階数4、隣接階数6である。
+各位置の関係は同じ切断の行空間で与えられる。以下まず法97で計算する。
+二次双対の次元は次数0から5で $1,4,6,4,1,0$ である。
+よって定理\ref{thm:frobenius-tensor-reconstruction}の有限条件を満たす。
+元の代数の経路次元は次数5まで標準値である。
+
+折り畳み環で四次中心を求める。計算順を明記する。
+各始点で直前の語基底に右から一文字を付け、基底番号、文字番号の順に並べる。
+最後の二文字に関係を入れた行列を簡約して非主列を昇順に残す。
+中心条件 $z_p x=x z_{p+1}$ の未知数は始点 $p=0,1,2,3$ の順、各始点で
+この四次基底の順とする。五つの自由変数を順に単位ベクトルとした基底を
+$g_0,\ldots,g_4$ とする。四元 $g_j-jg_0$ ($1\le j\le4$) による商では
+同じ手順で末尾四文字にもこの四式を入れる。各始点の次数0から13の次元は
+$(1+t+t^2+t^3)^4$ の係数に一致し、次数0から11では右四矢の共通核が零である。
+
+従って定理\ref{thm:quotient-socle-recognition}の十分性で剰余体上の全次数AS性を得る。
+同定理のこの向きは有限商の完全対合、標準複体の次元不等式と次数帰納だけを使い、
+テンソル復元の階数・完全対合の議論と同じく標数97でも成立する。
+$\mathbb Z[i]$ の $(97,i-22)$ での局所化に命題\ref{prop:unrestricted-good-reduction}を適用し、
+標数零での結論を得る。中山は巡回式による。
+\end{proof}
+
+\begin{proof}[四位置群]
+標数零で六関係の左評価行列の全十五個の四次小行列式から左点スキームを作る。
+座標 $x_j=1$ のチャートで残る三座標を添字の昇順に $b,c,d$ とする。
+$L=b+2c+3d$ の乗法の特性多項式を $f$ とすると、同コードでの結果は
+\[
+\begin{array}{c|rrrr}
+ j&0&1&2&3\\\hline
+ \text{商の次元 }n&10&8&6&8\\
+ \dim\langle 1,L,\ldots,L^{n-1}\rangle&10&8&6&8\\
+ \gcd(f,f')&T^5&T^3&T&T^3
+\end{array}
+\]
+である。次数付き逆辞書順の標準単項式で乗法と冪を計算した。
+従って各商は $k[T]/(f)$ であり、唯一の重根は座標点の値0である。
+非被約点はちょうど四座標点で、局所長は順に $6,4,2,4$ となる。
+そこでの評価は全て階数3で、右点も同じ座標点に限られる。
+
+各位置での射影比較は従って単項であり、隣接位置の置換部分は一致する。
+全24置換で上記の非零台を保つものは恒等だけである。
+各位置で文字3の倍率を1にする。非零語ごとに位置別の文字 $0,1,2$ の
+出現指示十二個と末尾の1を並べる。最後の列は全体倍率の逆数に対応する。
+この整数行列のSmith不変因子は十三個全て1であり、対角比較も自明である。
+定理\ref{thm:finite-projective-graded-fiber}から通常表示の一意性が従う。
+係数共役は同じ証明を持ち、通常同型は中山を絡めるので二類は異なる。
+\end{proof}
+
+\begin{theorem}[十四個の下界と全十六通りの最小系]\label{thm:optimal-spectra}
+各最小周期1の添字類から、その類で最小の中山位数を持つ通常表示を少なくとも一つ
+選べるスペクトルの集合を参照系とする。許すスペクトルを事前に制限しなくても、
+参照系の最小濃度は14である。最小系は次の十個を含み、下の四対から独立に
+一つずつ加えた十六通りで尽きる。添字 $4,8$ はそれぞれ $i,\eta$ の指数を表し、
+$\eta^2=i$ とする。
+\[
+\begin{gathered}
+ \{0000,0002,0022,0222,2222,0123,1111,1133,3333\}_4,
+ \qquad \{1357\}_8,\\
+ \{0012,0223\}_4,\quad \{0023,0122\}_4,\quad
+ \{1113,1333\}_4,\quad \{1155,3377\}_8 .
+\end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+多項式環で $0000$、系\ref{cor:order-two-spectra-sharp}で残りの四符号が必要である。
+定理\ref{thm:fourth-simple-intrinsic}で $0123$、
+定理\ref{thm:scalar-quarter-witness}と定理\ref{thm:balanced-quarter-witness}で
+$1111,3333,1133$ が必要となる。
+定理\ref{thm:bell-eighth-intrinsic}の $Q_*$ では二表示とも
+$(1,5,\delta-1,\delta-5)$、$\delta=0,4$ から $1357$ を与える。
+
+原始行列式では定理\ref{thm:primitive-quarter-fibres}の $t=1$ を取る。
+$j=i,-i$ の各々で $r=\pm1$ に限られ、固有値は $r(1,1,j,-1)$ である。
+これが最初の二対であり、$t=0$ でも両符号を使える。
+第三対は定理\ref{thm:quarter-triple-conic}の $lm\ne0$ で強制される。
+一般にも最小位数4でこの対の一方があれば、命題\ref{prop:quarter-triple-quadratic}と
+命題\ref{prop:quarter-triple-cubic}から他方へ移れる。
+
+最後に定理\ref{thm:eighth-intrinsic-existence}の $E_{\eta,0}$ を取る。
+命題\ref{prop:eighth-pencil-singular}で四位置群は定数列 $D_0$ の生成する巡回四元群である。
+従って全一移動は元の移動とその四つの群元の積で尽きる。
+$D_0^4=I$、最高指標 $-i$ により補題\ref{lem:top-character-spectral-twist}で
+中山は順に $i$ 倍される。よって全表示で位数8、可能な多重集合は最後の対だけである。
+この対の交換が他の最小位数8の二重二組でも可能なことは、
+定理\ref{thm:twenty-one-spectra}の証明の $D_0$ による同じ操作から従う。
+
+以上の十個と四対は互いに素である。系\ref{cor:fourteen-spectra}は十四個の参照系を与え、
+上で示した各交換はその参照を必要とする全添字類で可能なので結論を得る。
+\end{proof}
+
+\begin{theorem}[周期1の像を覆う全参照系]\label{thm:optimal-period-one-spectra}
+最小中山位数を課さず、周期1の各添字類に対して少なくとも一つの通常表示を求める。
+任意のスペクトル集合がこの条件を満たす必要十分条件は、前定理の十個から
+$0123$ を除いた九個を全て含み、かつ同じ四対の全てと交わることである。
+従って包含極小な系は全て濃度13で、ちょうど十六通りである。
+各々に $0123$ を加えると最小位数まで達成できる。
+\end{theorem}
+\begin{proof}[位数を上げる交換]
+前定理の下界のうち $0123$ のみを回避できる。
+実際、最小中山位数4でこのスペクトルを持つ類は
+定理\ref{thm:fourth-simple-intrinsic}でただ一つである。
+定理\ref{thm:normal-line-minimal-four}の最後の中心表示の
+$H=\operatorname{diag}(s,1,s,1)$ による右twistでは、
+最高指標 $s^2$ から中山が
+\[
+ \operatorname{diag}(is^2,-s^{-2},-is^2,s^{-2})
+\]
+になる。$s^{-2}=\eta$ または $\eta^3$ と取ると、
+それぞれ $1155$ または $3377$（八乗根指数）を得る。
+従って上記の条件で十分である。
+\end{proof}
+
+\begin{proof}[位数を制限しない下界]
+原始行列式の $t=1$、三重根の $lm\ne0$、二つの八乗根の例、
+スカラー原始四乗根と $1133$ の例では、前定理で挙げたスペクトルが
+既に全通常表示を尽くしていた。残りの符号についても全表示を調べる。
+
+$0022$ は定理\ref{thm:negative-plane-finite-lifts}の第一行で強制される。
+系\ref{cor:septic-required-spectra}の三例は全て $Y_z$ が空である。
+定理\ref{thm:septic-torus-fibers}の重みから、$w=\gamma^2$ として
+$X_z$ の全解が満たす条件を次に示す。
+\[
+\begin{array}{c|l|c}
+ \text{台}&\text{条件}&\text{全中山スペクトル}\\\hline
+ dt\lambda&\alpha^2=w=1,\quad \alpha\beta=-1&0002\\
+ fgdt&\alpha=\beta^2,\quad\beta=\alpha^2,\quad\alpha^2=w=1&0222\\
+ fqd\lambda&\alpha=\beta^2=-1,\quad \beta=w&2222
+\end{array}
+\]
+右列は定理\ref{thm:septic-nakayama}の第一式への代入であり、
+他の位数の表示を許しても変わらない。
+
+最後に、滑らかな三生成Sklyanin商の中心拡大で
+系\ref{cor:central-pbw-generic-single-fiber}の非空開集合から一点を取る。
+通常表示は一つだけである。系\ref{cor:sklyanin-central-classification}の直後の
+$\sum_a(L_a\otimes P_a+P_a\otimes L_a)$ は一位置巡回で負になるので
+その中山は恒等である。従って $0000$ も必須となる。
+\end{proof}
