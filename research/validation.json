@@ -1,39 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2290,
+  "mathematical_version": 2291,
   "organization_revision": 6,
-  "scope": "量子射影商の非正規点は可換点のみで欠損長1。正規化は三変数の回転群不変完備環、下の環では二次項だけが欠ける。無限遠三層を含む全局所判定。",
+  "scope": "Ore商の正規化はP(1,1,2)。導手は三重面曲線の二倍と負の二対曲線の和。純平方・中央・負の三交叉曲線の全局所長と無限遠のピンチ点を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "量子射影商の非正規点は可換点のみで欠損長1。正規化は三変数の回転群不変完備環、下の環では二次項だけが欠ける。無限遠三層を含む全局所判定。"
+    "note": "Ore商の正規化はP(1,1,2)。導手は三重面曲線の二倍と負の二対曲線の和。純平方・中央・負の三交叉曲線の全局所長と無限遠のピンチ点を決定。"
   },
-  "source_baseline": "research/BASELINE.md v590",
+  "source_baseline": "research/BASELINE.md v591",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/quantum_normal_slice.tex:lem:quantum-normal-restriction",
-      "sections/quantum_normal_slice.tex:thm:quantum-normal-open",
-      "sections/quantum_normal_slice.tex:thm:quantum-normal-pair",
-      "sections/quantum_normal_slice.tex:thm:quantum-normal-vertex",
-      "sections/quantum_normal_slice.tex:thm:quantum-normal-length"
+      "sections/ore_projective_quotient.tex:thm:ore-projective-quotient",
+      "sections/ore_projective_quotient.tex:thm:ore-three-projective-curves",
+      "sections/ore_projective_quotient.tex:prop:ore-projective-pinch",
+      "sections/ore_projective_quotient.tex:thm:ore-projective-conductor",
+      "sections/ore_projective_quotient.tex:cor:ore-projective-curve-lengths"
     ],
-    "checked": "Luna横断の制限、単位二面と境界二組のGL2、三組の単項群、節点の全指標と巡回和、可換点での非自己双対性と縮約の全生成を点検。",
+    "checked": "面値の反転と交代群、二次曲面上の四次式と無限遠、二つの冪基底の跡双対と導手、可換点・ピンチ点・三重境界、各曲線の局所環と四つの交叉長を確認。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "強エタール横断と次数完備化",
-      "極大トーラス正規化群、単位面と随伴表現、二次不変式欠如",
-      "Lieの交換条件、四重積と随伴対合",
-      "節点指標、九次元トーラスと文字置換による全不変式の持上げ",
-      "45次元法接、三変数の不変環と五次数の独立な縮約"
+      "三次冪和、反転、全射性、四次式による射影化と三つの境界値",
+      "三つの面値、可換点での欠損、無限遠。負曲線の無限遠は直後の局所計算で補う。",
+      "節点での三つの不変式と奇部分の必要条件",
+      "モニック三次式の微分比、正規化された量子商を通す比較、無限遠での局所商",
+      "局所方程式の制限と四次・六次の独立性"
     ],
-    "retained_not_reexecuted": "既存4227件を保持、新規5件。",
+    "retained_not_reexecuted": "既存4232件を保持、新規5件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -114,12 +114,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "Luna横断の制限、単位二面と境界二組のGL2、三組の単項群、節点の全指標と巡回和、可換点での非自己双対性と縮約の全生成を点検。"
+      "scope": "面値の反転と交代群、二次曲面上の四次式と無限遠、二つの冪基底の跡双対と導手、可換点・ピンチ点・三重境界、各曲線の局所環と四つの交叉長を確認。"
     },
     {
-      "command": "python3 computations/verify_quantum_normal_slice.py and python3 computations/verify_quantum_vertex_contractions.py",
+      "command": "python3 computations/verify_ore_projective_quotient.py",
       "result": "PASS",
-      "scope": "Lie conditions, Smith factors, balanced monomials, five independent contraction systems. An initial test reversed the four-cycle on words. Corrected its direction before replaying all residues and both scripts."
+      "scope": "Cubic trace dual, determinant norm, coordinates and all four intersection lengths. Repeated quantum normal slice and pair intersection."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -139,32 +139,39 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4227 prior IDs retained, all earlier records unchanged. 4232 distinct results."
+      "scope": "All 4232 prior IDs retained, all earlier records unchanged. 4237 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1783 nodes, 1221 records, no cycle detected. Recursive statement review with supplementary roots, 2083 nodes, 1429 records, 19 section links. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1783 nodes, 1221 records, no cycle detected. Recursive statement review with supplementary roots, 2090 nodes, 1436 records, 19 section links. Separate context links and negative controls for the run checker."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Quantum normalization (5 pages), plan (5 pages), notes (221 pages). External references omitted in sectional build.",
+    "scope": "Ore projective quotient (4 pages), plan (5 pages), notes (221 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "thm:polynomial-poisson-slice",
+      "prop:central-pbw-support-zero-component-closed-orbits",
+      "thm:central-log-all",
+      "thm:ore-edges-all",
       "thm:quantum-cyclic-compact",
-      "thm:quantum-monomial-indexed-automorphisms",
-      "thm:quantum-two-plane-graded-fibers"
+      "thm:quantum-log-noncommutative",
+      "thm:quantum-normal-length",
+      "thm:quantum-normal-vertex",
+      "thm:quantum-ore-total-intersection",
+      "thm:quantum-regular-closure",
+      "thm:quantum-square-scheme",
+      "thm:square-log-closures"
     ],
-    "visual_review": "Scoped pp. 1–5.",
+    "visual_review": "Scoped pp. 1–4.",
     "full_manuscript": "Full v2290 LuaLaTeX build converged, 4842 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3831, 4746, 4750, 4754 and 4757. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4232,
-    "current_description": "既存4227件を保持、新規5件。"
+    "result_count": 4237,
+    "current_description": "既存4232件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -175,7 +182,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2290,
+    "version": 2291,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 495,
@@ -252,7 +259,9 @@
       "computations/verify_pullback_nilpotents.py": "dcddca48b93a6ef88d78eac1d5b887ec7245f2a6963efd5666c7a9df667c3e2d",
       "computations/verify_pullback_scheme.py": "36ddd726b2887d608ae6404422aac86fc2f10d12f053c3fa66a3333f0883256a",
       "computations/verify_pure_square_compact.py": "09dcc3db88d524b2429379e090b9de87d2bfb292c808e081a893ed1902afe655",
+      "computations/verify_quantum_normal_slice.py": "5bf7e9e0c29db056d506c6811c9e6193c513fdd5b5499a69ad0a0e9e143ecc33",
       "computations/verify_quantum_square_intersection.py": "1d358a7de3ec2cee2b9431d1070c75d0cc0304ca3d31c28da6e83bd55b757410",
+      "computations/verify_quantum_vertex_contractions.py": "a60bbcfcb0c528907f0d0d023c146f97de608c7bb624bee5096aaaa890e49f21",
       "computations/verify_quintic_determinants.py": "96e245d591333c65e0a0de7dbb39444ae3e580ff2f5a5146f07f028ffc3c6aa0",
       "computations/verify_quintic_line_contact.py": "18bb3f81ad7085ba44456b8e70f88fd560bb0850e51afacaf118b8b7cba378d2",
       "computations/verify_septic_twist_classes.py": "6343fb13845129c77ed976a1f7cc20eadee78ee6149f0736f10d53c6989b64dd",
@@ -267,19 +276,19 @@
       "computations/verify_universal_edge.py": "c7bd87c883b7c7a160ab5ffe4f61d9b5de86b5041f83f604dd0441693dd9cccc",
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf"
     },
-    "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups.",
+    "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families.",
     "reproduce": "research/guides/reproduction.md",
-    "extended_plan_sha256": "e780e47bfdc3538137b9e86500e9c2ded368f4627ea3da6385e6620526da4cf6",
+    "extended_plan_sha256": "4a822a323c707a472a80b4acc41fed1bac3e162749b6256f5e1f50559d15329c",
     "context": {
-      "additional_groups": 78,
-      "extra_zero_exit_count": 78,
+      "additional_groups": 79,
+      "extra_zero_exit_count": 79,
       "not_yet_confirmed": []
     },
     "limits": "The inspected count covers complete runs only. Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
     "inspected": {
-      "groups": 573,
-      "commands": 575,
-      "plan_sha256": "e780e47bfdc3538137b9e86500e9c2ded368f4627ea3da6385e6620526da4cf6",
+      "groups": 574,
+      "commands": 576,
+      "plan_sha256": "4a822a323c707a472a80b4acc41fed1bac3e162749b6256f5e1f50559d15329c",
       "superseded_failures": [
         {
           "group": "verify_walsh_symmetric_windows",
@@ -332,6 +341,8 @@
         "verify_positive_rank_recognition",
         "verify_positive_rank_recognition",
         "verify_pure_square_compact",
+        "verify_quantum_normal_slice",
+        "verify_quantum_square_intersection",
         "verify_quantum_square_intersection",
         "verify_quintic_determinants",
         "verify_quintic_determinants",

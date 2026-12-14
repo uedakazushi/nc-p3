@@ -10,6 +10,8 @@
 
 ## 量子射影商
 
+`python3 computations/verify_ore_projective_quotient.py` で面値、導手とそのノルム、曲線の交叉を検算する。正規化射と完備局所環は [Ore商](../../sections/ore_projective_quotient.tex)。
+
 `python3 computations/verify_quantum_normal_slice.py` で無限遠の指標、`python3 computations/verify_quantum_vertex_contractions.py` で可換点の五次数の行列式を検算する。全次数への延長は [正規性節](../../sections/quantum_normal_slice.tex)。
 
 `python3 computations/verify_quantum_square_intersection.py` で巡回和の三層と二不変式を検査する。三変数の整数係数恒等式と判別式倍の二点比較は [商交叉](../../sections/quantum_square_intersection.tex)。

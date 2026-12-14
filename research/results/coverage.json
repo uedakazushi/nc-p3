@@ -35004,6 +35004,103 @@
       "verification": [
         "python3 computations/verify_quantum_vertex_contractions.py"
       ]
+    },
+    {
+      "id": "ORE-PROJECTIVE-QUOTIENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Ore射影商は重複面値を持つ量子窓の商閉包。正規化はP(1,1,2)で全AS像は有限チャートの像。",
+      "proof": "sections/ore_projective_quotient.tex:thm:ore-projective-quotient",
+      "dependencies": [
+        "QUANTUM-CYCLIC-COMPACT",
+        "QUANTUM-NORMAL-VERTEX",
+        "sections/central_pbw_components.tex:prop:central-pbw-support-zero-component-closed-orbits",
+        "sections/ore_horizontal.tex:thm:ore-edges-all",
+        "sections/logarithmic_null.tex:thm:quantum-ore-total-intersection",
+        "sections/quantum_regular_closure.tex:thm:quantum-regular-closure"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三次冪和、反転、全射性、四次式による射影化と三つの境界値"
+      },
+      "verification": [
+        "python3 computations/verify_ore_projective_quotient.py"
+      ]
+    },
+    {
+      "id": "ORE-THREE-PROJECTIVE-CURVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子成分と中央・純平方・負の各成分とのAS交叉の商閉包は順に二尖点有理曲線、二尖点有理曲線、滑らかな有理曲線。",
+      "proof": "sections/ore_projective_quotient.tex:thm:ore-three-projective-curves",
+      "dependencies": [
+        "ORE-PROJECTIVE-QUOTIENT",
+        "QUANTUM-NORMAL-LENGTH",
+        "QUANTUM-SQUARE-SCHEME",
+        "sections/central_logarithmic.tex:thm:central-log-all",
+        "sections/ore_horizontal.tex:thm:square-log-closures",
+        "sections/quantum_log_boundary.tex:thm:quantum-log-noncommutative"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "三つの面値、可換点での欠損、無限遠。負曲線の無限遠は直後の局所計算で補う。"
+      },
+      "verification": [
+        "python3 computations/verify_ore_projective_quotient.py"
+      ]
+    },
+    {
+      "id": "ORE-PROJECTIVE-PINCH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "階数4点でOre商は Z²=XY² のピンチ点。負曲線は滑らか、純平方曲線は通常尖点。",
+      "proof": "sections/ore_projective_quotient.tex:prop:ore-projective-pinch",
+      "dependencies": [
+        "ORE-PROJECTIVE-QUOTIENT",
+        "QUANTUM-NORMAL-VERTEX"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "節点での三つの不変式と奇部分の必要条件"
+      },
+      "verification": [
+        "python3 computations/verify_ore_projective_quotient.py"
+      ]
+    },
+    {
+      "id": "ORE-PROJECTIVE-CONDUCTOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Ore商の正規化側の導手は三重面の二重化と負の二対の和のイデアル。",
+      "proof": "sections/ore_projective_quotient.tex:thm:ore-projective-conductor",
+      "dependencies": [
+        "ORE-PROJECTIVE-QUOTIENT",
+        "ORE-THREE-PROJECTIVE-CURVES",
+        "ORE-PROJECTIVE-PINCH",
+        "QUANTUM-NORMAL-LENGTH",
+        "QUANTUM-NORMAL-VERTEX"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "モニック三次式の微分比、正規化された量子商を通す比較、無限遠での局所商"
+      },
+      "verification": [
+        "python3 computations/verify_ore_projective_quotient.py"
+      ]
+    },
+    {
+      "id": "ORE-PROJECTIVE-CURVE-LENGTHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三被約曲線の交叉長は可換と階数4で1、全面値−1と全面値原始四乗根で2。",
+      "proof": "sections/ore_projective_quotient.tex:cor:ore-projective-curve-lengths",
+      "dependencies": [
+        "ORE-THREE-PROJECTIVE-CURVES",
+        "ORE-PROJECTIVE-PINCH",
+        "QUANTUM-NORMAL-LENGTH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "局所方程式の制限と四次・六次の独立性"
+      },
+      "verification": [
+        "python3 computations/verify_ore_projective_quotient.py"
+      ]
     }
   ]
 }
