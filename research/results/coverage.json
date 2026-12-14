@@ -26751,6 +26751,72 @@
         "date": "2026-12-14",
         "scope": "Use both singular products to choose an edge and split its supported solutions via the forbidden eigenlines."
       }
+    },
+    {
+      "id": "TWO-MARK-TWO-EDGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Exactly two rank-one edges force a trisecant at any admissible pair on a generic extra finite asymmetric component.",
+      "proof": "sections/finite_two_mark_two_edges.tex:thm:two-mark-two-edges",
+      "dependencies": [
+        "TWO-MARK-SINGLE-BLOCK",
+        "TWO-MARK-LOCALIZED-EDGE",
+        "TWO-MARK-REVERSE-KERNEL",
+        "TWO-MARK-ADJACENT-COMMUTATION",
+        "TWO-MARK-NINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Reverse the pair and remove two independent directions from the adjacent projection."
+      }
+    },
+    {
+      "id": "TWO-MARK-THREE-EDGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Three rank-one edges without a trisecant would force two adjacent single-block solution spaces, d=10, base dimension 20 and zero excess.",
+      "proof": "sections/finite_two_mark_two_edges.tex:prop:two-mark-three-edges",
+      "dependencies": [
+        "TWO-MARK-SINGLE-BLOCK",
+        "TWO-MARK-POLAR-RANK",
+        "TWO-MARK-TWENTY",
+        "TWO-MARK-NINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use cyclic vectors to bound the adjacent projection by six."
+      }
+    },
+    {
+      "id": "TWO-MARK-ADJACENT-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With adjacent single-block solutions and no trisecants, the three-edge base has dimension at most 20 with generic nullity at most six in dimension 20. The four-edge base has dimension at most 19.",
+      "proof": "sections/finite_two_mark_two_edges.tex:lem:two-mark-adjacent-base",
+      "dependencies": [
+        "TWO-MARK-THREE-EDGES",
+        "TWO-SIMPLE-BLOCK-PRODUCTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Parametrize each side by a projective rank-one matrix and a trace equation, then verify a rank-26 minor."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_three_edges.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-ALL-FOUR-EDGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At any admissible pair on a generic extra finite asymmetric component, either some joining line contains a third point or all four factors u,v,r,s have rank one.",
+      "proof": "sections/finite_two_mark_two_edges.tex:thm:two-mark-all-four-edges",
+      "dependencies": [
+        "TWO-MARK-TWO-EDGES",
+        "TWO-MARK-THREE-EDGES",
+        "TWO-MARK-ADJACENT-BASE",
+        "TWO-MARK-ZERO-WEIGHT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare dimensions with the generic odd rank."
+      }
     }
   ]
 }
