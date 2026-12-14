@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2231。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2232。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-三重以上69交叉も全て既約分解。所属集合は53通り、全て周期1を実現。最小周期との組は61通り。交叉と既約分解で閉じた最小集合は64個。
+多項式窓への全流入と任意の通常捻りで、被約化前の完備変形環を発散零Poisson括弧と安定化元の入射に帰着。半単純部の固定式と可換条件で決定。
+
+POLYNOMIAL-TWIST-GERMS と POISSON-CENTRALIZER-REDUCTION は polynomial_twist_germs.tex。
 
 HIGHER-INCIDENCE-TABLE、SIXTY-FOUR-CLOSURES、EXACT-SUPPORT-PERIODS は higher_incidence.tex。
 

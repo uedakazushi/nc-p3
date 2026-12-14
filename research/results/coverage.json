@@ -29794,6 +29794,68 @@
         "python3 computations/verify_septic_bielliptic_forms.py",
         "python3 computations/verify_higher_incidence.py"
       ]
+    },
+    {
+      "id": "STAR-PRODUCT-TRANSVERSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Ordinary affine formality followed by the four-position slice yields a scheme-level formal comparison with unimodular quadratic Poisson tensors at the polynomial point, with commutator differential. The comparison can be taken equivariant over Q.",
+      "proof": "sections/polynomial_twist_germs.tex:lem:star-product-transverse",
+      "dependencies": [
+        "sections/polynomial_window_poisson_components.tex:sec:polynomial-poisson-slice",
+        "sections/unrestricted_doublet_deformations.tex:sec:unrestricted-doublet"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Kontsevich affine star product, Artin flatness and the tangent computation only. Euler descent as linear algebra."
+      },
+      "verification": [
+        "python3 computations/verify_polynomial_rotation_tangent.py"
+      ]
+    },
+    {
+      "id": "CONTRACTING-ARTIN-EVALUATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The equivariant comparison extends to all Artin lifts along the null fibre and identifies the full local completions.",
+      "proof": "sections/polynomial_twist_germs.tex:lem:contracting-artin-evaluation",
+      "dependencies": [
+        "STAR-PRODUCT-TRANSVERSE",
+        "POLYNOMIAL-NULL-POISSON"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Positive weights outside the maximal ideal and evaluation on Laurent arcs."
+      },
+      "verification": [
+        "python3 computations/verify_poisson_null_degree.py"
+      ]
+    },
+    {
+      "id": "POLYNOMIAL-TWIST-GERMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At every point attracted to the polynomial window, the indexed transverse completion is the Jacobi completion. At every ordinary twist the fixed-generator deformation ring is the completion of the Poisson stabilizer incidence.",
+      "proof": "sections/polynomial_twist_germs.tex:thm:polynomial-twist-germs",
+      "dependencies": [
+        "CONTRACTING-ARTIN-EVALUATION",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/unrestricted_doublet_deformations.tex:sec:unrestricted-doublet"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Etale uniqueness for a fixed first slot, rotation and arbitrary stabilizing twists."
+      }
+    },
+    {
+      "id": "POISSON-CENTRALIZER-REDUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Semisimple reduction replaces group incidence by Lie incidence and a smooth factor. At unipotent twists the full quadratic Poisson scheme suffices.",
+      "proof": "sections/polynomial_twist_germs.tex:cor:poisson-centralizer-reduction",
+      "dependencies": [
+        "POLYNOMIAL-TWIST-GERMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Conjugacy directions, exponential over Artin rings and divergence splitting."
+      }
     }
   ]
 }
