@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "全点のAS認識へ進む。非有限域の cor:all-positive-dimensional-window-decision と有限域の反転判定を確認し、四辺有限Walsh上の全次数条件を調べる。17成分の所属・重複・周期・同型・gradedファイバーを特殊値込みで決定し、固定入力と依存証明を監査する。"
+      "next_action": "交叉を幾何的に確定する。global_as_orbits.tex の極小素判定に加え、孤立五成分を除いた十二成分で多重交叉の非空性を調べる。nonfinite_bell_components.tex、quantum_all_incident.tex、reflection_period_separation.tex の閉軌道を照合。全分類に必要な依存証明と固定as4の監査を進める。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "全点のAS認識へ進む。非有限域の cor:all-positive-dimensional-window-decision と有限域の反転判定を確認し、四辺有限Walsh上の全次数条件を調べる。17成分の所属・重複・周期・同型・gradedファイバーを特殊値込みで決定し、固定入力と依存証明を監査する。"
+      "next_action": "交叉を幾何的に確定する。global_as_orbits.tex の極小素判定に加え、孤立五成分を除いた十二成分で多重交叉の非空性を調べる。nonfinite_bell_components.tex、quantum_all_incident.tex、reflection_period_separation.tex の閉軌道を照合。全分類に必要な依存証明と固定as4の監査を進める。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "全点のAS認識へ進む。非有限域の cor:all-positive-dimensional-window-decision と有限域の反転判定を確認し、四辺有限Walsh上の全次数条件を調べる。17成分の所属・重複・周期・同型・gradedファイバーを特殊値込みで決定し、固定入力と依存証明を監査する。",
-    "known_obstruction": "全AS半安定性は全被覆やAS軌跡の構成可能性を意味しない。固定安定軌道の退化は一般Walsh点を周期1へ運ばない。",
-    "state_of_claim": "固定as4の下で全AS成分はちょうど17個。全て最小周期1の閉点を持つ。一般に四辺有限はWalsh・反転のみ、他の15成分は全体で非有限。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "immediate_next_action": "交叉を幾何的に確定する。global_as_orbits.tex の極小素判定に加え、孤立五成分を除いた十二成分で多重交叉の非空性を調べる。nonfinite_bell_components.tex、quantum_all_incident.tex、reflection_period_separation.tex の閉軌道を照合。全分類に必要な依存証明と固定as4の監査を進める。",
+    "known_obstruction": "極小素による指定交叉の判定式は全交叉の非空一覧を計算したものではない。",
+    "state_of_claim": "全点の全次数AS判定・開性・一様bar打切りの存在、indexed類と全gradedファイバーの重複なしパラメーター。固定as4下の17成分で一般周期1,2,4は12,4,1個。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,27 +267,39 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "固定as4下の十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "全点のAS認識へ進む。非有限域の cor:all-positive-dimensional-window-decision と有限域の反転判定を確認し、四辺有限Walsh上の全次数条件を調べる。17成分の所属・重複・周期・同型・gradedファイバーを特殊値込みで決定し、固定入力と依存証明を監査する。",
+      "first_action": "交叉を幾何的に確定する。global_as_orbits.tex の極小素判定に加え、孤立五成分を除いた十二成分で多重交叉の非空性を調べる。nonfinite_bell_components.tex、quantum_all_incident.tex、reflection_period_separation.tex の閉軌道を照合。全分類に必要な依存証明と固定as4の監査を進める。",
       "seed_sources": [
         {
-          "path": "sections/seventeen_global_cover.tex",
-          "label": "lem:low-degree-seventeen-cover"
+          "path": "sections/global_as_orbits.tex",
+          "label": "thm:global-as-recognition"
         },
         {
-          "path": "sections/seventeen_global_cover.tex",
-          "label": "lem:high-degree-seventeen-cover"
+          "path": "sections/global_as_orbits.tex",
+          "label": "cor:effective-global-bar-search"
         },
         {
-          "path": "sections/seventeen_global_cover.tex",
-          "label": "thm:seventeen-global-cover"
+          "path": "sections/global_as_orbits.tex",
+          "label": "lem:bounded-orbit-equations"
         },
         {
-          "path": "sections/nonfinite_component_detector.tex",
-          "label": "thm:nonfinite-double-saturation"
+          "path": "sections/global_as_orbits.tex",
+          "label": "thm:global-indexed-parameters"
         },
         {
-          "path": "sections/unrestricted_corridor_exclusion.tex",
-          "label": "cor:all-positive-dimensional-window-decision"
+          "path": "sections/global_as_orbits.tex",
+          "label": "cor:global-graded-parameters"
+        },
+        {
+          "path": "sections/global_as_orbits.tex",
+          "label": "thm:global-component-parameters"
+        },
+        {
+          "path": "sections/nonfinite_bell_components.tex",
+          "label": "cor:nonquantum-split-all-components"
+        },
+        {
+          "path": "sections/reflection_period_separation.tex",
+          "label": "thm:reflection-walsh-all-intersection"
         }
       ],
       "assumptions": [
@@ -296,9 +308,9 @@
         "像に交わるとの判定だけでは、その成分の全対象・同型・AS条件の分類は完成しない。"
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
-      "fallback": "四辺有限のAS判定が難しければ非有限側の全点分類と交叉判定を進める。",
-      "dependency_state": "固定as4の下で全AS成分はちょうど17個。全て最小周期1の閉点を持つ。一般に四辺有限はWalsh・反転のみ、他の15成分は全体で非有限。",
-      "verification": "点ごとの分岐を再点検。四次は固定長と埋込み長を区別し固定長3の接次元2も含む。六次の交換二直線の残余と七次の種数2五次への適用、閉点から生成点への移行、成分の極大性を確認。",
+      "fallback": "交叉の非空性を閉軌道に落とせなければ、既存の全点判定と成分被覆の依存証明を点検する。",
+      "dependency_state": "全点の全次数AS判定・開性・一様bar打切りの存在、indexed類と全gradedファイバーの重複なしパラメーター。固定as4下の17成分で一般周期1,2,4は12,4,1個。",
+      "verification": "有限四辺は二成分被覆、Walshの全正則特殊化、反転全AS点、二検査の十分性を照合。正次元側は既存アトラスと一様性の証明を接続。分離次数、非閉軌道、通常一移動の復元、成分の次元・周期と同次元の区別を点検。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

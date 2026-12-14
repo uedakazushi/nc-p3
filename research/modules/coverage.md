@@ -1,18 +1,20 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2211。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2212。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-固定as4の下で全AS成分はちょうど17個。全て最小周期1の閉点を持つ。一般に四辺有限はWalsh・反転のみ、他の15成分は全体で非有限。
+全点の全次数AS判定・開性・一様bar打切りの存在、indexed類と全gradedファイバーの重複なしパラメーター。固定as4下の17成分で一般周期1,2,4は12,4,1個。
 
-seventeen_global_cover.tex。低次数の四条件と高次数の残余を点ごとに合成。全点のAS認識は別義務。
+global_as_orbits.tex。極小素判定と指定交叉のパラメーターを与える。全多重交叉の実算と監査は未了。
+
+seventeen_global_cover.tex。低次数の四条件と高次数の残余を点ごとに合成。
 
 septic_component_closure.tex。再現 python3 computations/verify_septic_component.py と python3 computations/verify_quintic_septic_connection.py 。
 
 quantum_all_incident.tex。共鳴二重対の全周囲成分は量子・Ore・負。再現 python3 computations/verify_quantum_resonant_cone.py 。
 
-nonfinite_bell_components.tex。残る量子窓では一移動の接作用を比較する。
+nonfinite_bell_components.tex。非量子Bell閉軌道と流入の所属。
 
 nonfinite_component_detector.tex。再現は python3 computations/verify_plane_edge_resultant.py 。平面との交叉判定を飽和の前に使う。追加成分の有無は (5)、同次数の局所制約は (6)。
 
