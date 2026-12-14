@@ -1,0 +1,111 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{平方型の復元と曲線母数の内在性}
+\label{sec:eighth-square}
+
+\begin{proposition}[平方型の全候補]\label{prop:eighth-square-recovery}
+前節の記号で偶射影の階数を両側とも3とする。
+正次元の射影通常群を持つ場合を除けば、平方側 $U$ は一意である。
+この側の中山固有値 $u$ と一つの比
+$h\in\mathbb P^1\setminus\{0,\pm\sqrt{-1/2}\}$ で通常同型類は一意に決まる。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:eighth-square-required}により $U$ 側で隣接 $11$ が消えるとする。
+$000,001,010,100,101$ に対する $A$ の五つの $V$ ベクトルを $v,b,c,d,e$ とする。
+行順 $00,01,10$ で補題\ref{lem:eighth-mixed-recovery}の切断は
+\[
+ R=\begin{pmatrix}v&b\\c&0\\d&e\end{pmatrix},
+ \qquad L=\begin{pmatrix}v&d\\b&e\\c&0\end{pmatrix}.
+\]
+$U$ の文字1の双対点で関係を左右から評価する。
+偶関係からは各々一次元しか得られず、全体で三次元以上必要なので
+$(b,e),(d,e)$ はともに独立である。ここで定理\ref{thm:all-as-semistable}を使った。
+文字0を $0+s\,1$ に換えると $b,d$ に各々 $se$ が加わり、$c,e$ は変わらない。
+
+$v=(x,y)$ と置く。$V$ の標準基底を $p,q$ として次の四表示に尽くせる。
+\[
+\begin{array}{c|cccc}
+ &b&c&d&e\\\hline
+ {\rm I}&(z,w)&p&hp&q\\
+ {\rm II}&(z,w)&p&q&p\\
+ {\rm III}&p&0&hp&q\\
+ {\rm IV}&p&0&p+q&q
+\end{array}
+\]
+Iは $c,e$ 独立、IIは非零従属で、文字1の倍率により $c=e$ とした。
+$c=0$ のとき、$d=hb+\ell e$ と書けば、せん断で $\ell$ に $(1-h)s$ を加えられる。
+これで $\ell$ を零にできればIIIとなる。残る $h=1,\ell\ne0$ では文字1の倍率を
+$\ell$ として $b,e$ を標準基底に戻せばIVである。
+
+前節同様に $T$ の成分を $t_0,\ldots,t_{11}$ と書き、第一列の最初の非零成分を
+$t_j=1$ とする。Iの $j=3$ に限ってさらに $x=1$、$x=0,t_{11}=1$、
+$x=t_{11}=0$ に分ける。実際、文字1を $s$ 倍して $V$ の対角倍率を $(s^{-1},s^{-2})$
+とし、$T$ の全体倍率を戻すと $x,t_{11}$ が各々 $s^{-1},s^{-2}$ 倍される。
+計十八チャートのうち次の四つだけが残る。
+\begin{enumerate}
+\item I、$j=3,x=1$ では $w=y=0,\ z=ih-i+1,\ (h-1)^2=-i$ で、
+$T$ は検証器の \texttt{exceptional} に一意に定まる。
+\item I、$j=3,x=0,t_{11}=1$ では $z=-h,w=0,y=-ih-1$ で
+\[
+ T=\begin{pmatrix}0&ih&h\\1&0&0\\-i&0&0\\0&-i&1\end{pmatrix}.
+\]
+\item III、$j=3$ では $h=-1,x=0$ で
+\[
+ T=\begin{pmatrix}0&-i&-1\\1&0&0\\-i&0&0\\0&-y&-iy\end{pmatrix}.
+\]
+$y\ne0$ は階数から必要で、Iと同じ倍率で $y=1$ とできる。
+\item III、$j=9$ では $x=y=0,h^2=-i$ で、$T$ の非零成分は
+$t_4=-i,t_8=ih,t_9=1$ である。
+\end{enumerate}
+
+\path{computations/verify_eighth_square.py} は各チャートの十六式と規格化式の
+イデアルを $\mathbb Q(i)$ 上で作る。上記の結論の各式（排除時は1）に
+$T$ の任意の三次小行列式の平方を掛けたものが全て標準剰余零となる。
+従って階数3の全点に適用できる。第一の場合の二根 $h=1\pm u^3$ と
+第二の場合の $h=\pm(u+u^3)/2$ には前節の六関係の次数検査を行い、
+次数3で20、次数4で36を得るためこれらは排除される。
+第四の場合は文字順 $U_0,U_1,V_0,V_1$ の重み $(0,1,1,0)$ で六関係が同次となり、
+射影通常群が正次元である。
+
+第二、第三の場合では $V$ の直交補は $10+i\,01$ で可逆である。
+従って平方側は一意である。$V/ke$ における $[d:c]$ を射影比とすると、
+せん断と対角倍率に不変である。平方を保つ $U$ の基底変更はこれらで生成され、
+$V$ の同一基底変更でも比は変わらない。第二の場合はこの比が $[h:1]$ で
+$h\ne0$、第三の場合は $[1:0]$ である。以下はこの射影比を $h$ と呼ぶ。
+最高テンソルの全係数が復元されたので同じ $u,h$ なら通常同型である。
+\end{proof}
+
+\begin{theorem}[両階数三での有限群部分]\label{thm:eighth-square-curve}
+固定as4の曲線の存在と全域のAS性を入力とする。
+偶射影が両方階数3で射影通常群が有限な対象は
+$\widetilde A_{a,\lambda}$、$a^4=-1,\ \lambda\in\Lambda\setminus\{1\}$ で尽きる。
+ここで $\Lambda=\mathbb P^1\setminus\{3+2\sqrt2,3-2\sqrt2\}$ であり、
+通常同型は $(a,\lambda)$ の一致である。さらに $\lambda=1$ の四根も
+射影階数と中山により互いに、また上記全てと区別される。
+\end{theorem}
+\begin{proof}
+固定の二表示について平方側の候補を中山固有値 $-a$ の平面に取る。
+\path{computations/verify_external_eighth_pencil.py} の \texttt{projected\_forms} は
+補題\ref{lem:eighth-pencil-transport}と同じ二入力を使い、各側の偶四行と
+混合八列の切断を取る。有限母数で三次小行列式の最大公約式は
+$\mathbb Q(a)[\lambda]$ 上で固有値 $a,-a$ の順に $1,\lambda-1$ である。
+$\lambda=1$ では階数 $3,2$、無限遠では両方3を直接検査する。
+よって $\lambda=1$ では階数2の側の固有値が $-a$ を決める。
+
+同じ検証器で、有限では表示通り、無限遠では後半二文字を交換して、
+$A$ の $11$ を含む項の消滅と
+\[
+ b=-d,\qquad (1+\lambda)d=i(1-\lambda)c,\qquad
+ h=i\frac{1-\lambda}{1+\lambda},\quad u=-a
+\]
+を確認する。無限遠では $d=-ic$ である。
+有限で $\det(c,e),\det(b,e)$ はそれぞれ $\lambda+1,\lambda-1$ の非零定数倍であり、
+$\lambda=-1$ で $c=0$ である。従って前証明の第二または第三の場合に入り、
+逆に射影比から母数は一意に戻る。
+実際、第四の場合は $V$ 側の直交補も平方だが、$c=0$ なら
+$d=-b$ であることから $h^2=-i$ という第四の場合の表示条件にも入らない。
+ここでの第四の場合の $h$ は表中の $b$ に対する係数を指す。
+射影比で $2h^2+1=0$ は $\lambda^2-6\lambda+1=0$ に対応する。
+曲線側の通常群の有限性は定理\ref{thm:eighth-pencil-fibers}の証明の
+四位置安定群の上界からも従う。この上界は通常同型条件を使わない。
+これで通常分類の尽性を使わずに結論を得る。
+\end{proof}

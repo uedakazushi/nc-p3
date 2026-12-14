@@ -63,6 +63,41 @@ def monomial_bound(b, value):
     return [len(supp), count, remaining, int(prod(diagonal))]
 
 
+def projected_forms(w, finite):
+    """Identify the intrinsic square chart and certify both projection ranks."""
+    from itertools import combinations
+    i = A**2
+    zero = F.zero
+    for first in (0, 2):
+        U, V = [first, first+1], [2-first, 3-first]
+        columns = list(product(U, V)) + list(product(V, U))
+        rows = list(product(U, repeat=2))
+        R = DomainMatrix([[w[r+c] for c in columns] for r in rows], (4, 8), F)
+        assert R.rank() == 3
+        gcd = zero
+        for r in combinations(range(4), 3):
+            for c in combinations(range(8), 3):
+                gcd = gcd.gcd(R.extract(r, c).det())
+        assert gcd.monic() == (L-1 if finite and first else F.one)
+        if finite:
+            assert R.applyfunc(lambda v: F.new(v.evaluate(0, K.one)), F).rank() == (2 if first else 3)
+    U = (2,3) if finite else (3,2)
+    def value(s):
+        return tuple(w[tuple(U[int(t)] for t in s)+(k,)] for k in range(2))
+    assert all(value(s) == (zero,zero) for s in ('011','110','111'))
+    b,c,d,e = map(value, ('001','010','100','101'))
+    def det(v,t):
+        return v[0]*t[1]-v[1]*t[0]
+    assert det(b,e) and b == tuple(-g for g in d)
+    if finite:
+        assert det(c,e).monic() == L+1
+        assert det(b,e).monic() == L-1
+        assert tuple((1+L)*g for g in d) == tuple(i*(1-L)*g for g in c)
+        assert all(g.evaluate(0,-K.one) == K.zero for g in c)
+    else:
+        assert det(c,e) and d == tuple(-i*g for g in c)
+
+
 def verify(data, finite):
     assert data['parameters'] == (['lam'] if finite else [])
     assert data['nakayama_exponents'] == [1, 1, 5, 5]
@@ -73,6 +108,7 @@ def verify(data, finite):
         return sum((int(c)*A**(i*r)*L**j for (i, j), c in
                     sp.Poly(sp.sympify(x), a, lam, domain=sp.ZZ).terms()), F.zero)
     w = dict(zip(words, map(parse, data['tensor'])))
+    projected_forms(w, finite)
     d = list(map(parse, data['opposite_diagonal']))
     i = A**2
     assert d == ([-i, i, -F.one, F.one] if finite else [i, -i, -F.one, F.one])
@@ -114,4 +150,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
     for flag, path in [(True, args.finite), (False, args.infinity)]:
         print(verify(json.loads(Path(path).read_text()), flag))
-    print('PASS: both twists, opposite rank eight, both pencils and four stabilizer bounds')
+    print('PASS: projection charts, both twists, opposite rank eight, both pencils and four stabilizer bounds')

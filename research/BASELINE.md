@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v540
+# 依存・一次文献・証明位置 — 2026-12-14 / v541
+
+## 平方型から曲線への復元
+
+python3 computations/verify_eighth_square.py は固定源なし。四表示に分け、両階数3での有限群候補を全て決定。比較用 python3 computations/verify_external_eighth_pencil.py --finite FINITE.json --infinity INFINITY.json は既記の反対対称性用の有限・無限遠二入力を再利用。固定as4の曲線の存在・AS性は維持し、両階数3の通常分類の尽性と母数剛性、階数低下点の四根の区別を内部証明に置換。固定 L_RESONANT22 の階数2の尽性は未置換。
 
 ## 二重八乗根の偶射影
 

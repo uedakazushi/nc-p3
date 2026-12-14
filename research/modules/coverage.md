@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2240。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2241。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-二重八乗根の偶射影が両方階数3なら片方の直交補は平方。片側の三次切断から混合関係と反対側を復元し、非平方型を直接排除。
+二重八乗根の平方型で両射影階数3の有限群表示を決定。曲線母数は平方側の二係数の比。通常分類の尽性を使うのは偶射影階数2の部分だけ。
+
+EIGHTH-SQUARE-RECOVERY、EIGHTH-SQUARE-CURVE は eighth_square.tex。
 
 EIGHTH-MIXED-RECOVERY、EIGHTH-NO-DISTINCT-FACTORS、EIGHTH-SQUARE-REQUIRED は eighth_hyperplanes.tex。
 

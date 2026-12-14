@@ -30619,6 +30619,41 @@
         "date": "2026-12-14",
         "scope": "Two symmetric cubics with invertible shifts. Determinant on a hyperplane, rank-one eigenline and transposed secant cases."
       }
+    },
+    {
+      "id": "EIGHTH-SQUARE-RECOVERY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "A finite-projective-group presentation with even ranks (3,3) is determined by the unique square side, its eigenvalue and one projective ratio, with two fourth-degree exceptions and one rank drop.",
+      "proof": "sections/eighth_square.tex:prop:eighth-square-recovery",
+      "dependencies": [
+        "EIGHTH-SQUARE-REQUIRED",
+        "EIGHTH-MIXED-RECOVERY",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "All 18 charts, ideal membership for each of four minors, two exceptional pairs at degree four and a residual torus."
+      },
+      "verification": [
+        "python3 computations/verify_eighth_square.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-SQUARE-CURVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "With the fixed regularity input, finite group presentations at ranks (3,3) are exactly the four curves off lambda=1. Projection ranks distinguish the four roots at the rank drop.",
+      "proof": "sections/eighth_square.tex:thm:eighth-square-curve",
+      "dependencies": [
+        "EIGHTH-SQUARE-RECOVERY",
+        "sections/terminal_image_reductions.tex:thm:repeated-eighth-curves-reversible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fixed AS existence, projection gcd and parameter ratio on both charts. The four-position upper bound does not require ordinary isomorphism classification."
+      },
+      "verification": [
+        "python3 computations/verify_external_eighth_pencil.py --finite FINITE.json --infinity INFINITY.json"
+      ]
     }
   ]
 }
