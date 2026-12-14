@@ -1434,8 +1434,7 @@ $P=i$ なら $r=-1$、従って $\kappa=0$ であり、同定理の追加結論�
 原点の接次元や特殊点の有限計算をこの包含の根拠にしていない。
 \end{proof}
 
-\begin{proposition}[位数十六C型の一類への縮約と平坦Ore族]
-\label{prop:order-sixteen-c-single-image}
+\begin{lemma}[Bell比較に使うOre族]\label{lem:bell-ore-regular}
 $D=(k\langle b,c\rangle/(b^2+c^2))[t]$ とし、$t$ は中心とする。
 $D$ の自己同型と斜導分を
 \[
@@ -1446,10 +1445,7 @@ $D$ の自己同型と斜導分を
 全 $\lambda\in k$ で標準14641型quadratic Koszul左右AS正則であり、
 全族は $k[\lambda]$ 上で次数ごとに自由である。
 全非零 $\lambda$ は同じgraded類となる。
-固定as4のRO4の両 $\epsilon$、全円分共役のindexed像は、すべて $\check K_1$ の一類に等しい。
-従って全高支持C型を一つの具体的な周期1 AS点に縮約できる。
-この命題だけでは、その点を通る周囲成分や低支持C型を決定していない。
-\end{proposition}
+\end{lemma}
 \begin{proof}
 二変数基底は $b+ic,b-ic$ で量子平面へ移り、$D$ は三次元AS正則である。
 $\sigma$ は可逆で、$\partial_\lambda$ は $t$ の中心関係を保ち、
@@ -1457,10 +1453,22 @@ $\sigma$ は可逆で、$\partial_\lambda$ は $t$ の中心関係を保ち、
  \partial_\lambda(b^2+c^2)=-\lambda ct^2+\lambda t^2c=0
 \]
 だから確かに斜導分となる。
-全係数環上のOre基底と通常の斉次Ore拡大定理が、自由性と全次数AS性を与える。
+全係数環上のOre基底で自由性を得る。各体上で二次量子平面から二度の拡大に
+\cite[Theorem~3.3, Lemma~1.3]{LiuWangWuOre}を使って全次数AS性を得る。
+量子平面の順序付き二文字に $t,u$ をこの順に続けると二次PBW基底なのでKoszulで、
+Hilbert級数は $(1-z)^{-4}$ となる。
 $\lambda\ne0$ なら $u$ を $u/\lambda$ に変えれば $K_1$ となる。
 従って $\lambda=0$ もASである実際の平坦族が得られる。
+\end{proof}
 
+\begin{proposition}[位数十六C型の一類への縮約と平坦Ore族]
+\label{prop:order-sixteen-c-single-image}
+補題\ref{lem:bell-ore-regular}の記号を使う。
+固定as4のRO4の両 $\epsilon$、全円分共役のindexed像は、すべて $\check K_1$ の一類に等しい。
+従って全高支持C型を一つの具体的な周期1 AS点に縮約できる。
+この命題だけでは、その点を通る周囲成分や低支持C型を決定していない。
+\end{proposition}
+\begin{proof}
 RO4に
 \[
  H=\operatorname{diag}(\zeta^3,\epsilon\zeta^{-3},\zeta^{-3},1)
@@ -1481,6 +1489,21 @@ $(1,2,3,5,7,11)$、全行列式は非零定数である。
 \input{../sections/terminal_image_reductions}
 
 \subsection{四辺有限領域における既知被覆と追加成分の接点}
+\begin{lemma}[内在的な次元の比較]\label{lem:intrinsic-finite-filter}
+十二成分の表、七次族、位数3と4の楕円分解から得る十七成分のうち、
+$\mathcal W,\mathcal B$ はそれぞれ射影次元75と74で被約二十点のAS窓を持つ。
+他の十五成分は射影次元67以下であり、四辺有限な標準有限Frobenius点を含まない。
+\end{lemma}
+\begin{proof}
+十二成分は定理\ref{thm:twelve-distinct-as-components-period-one}、
+七次族は定理\ref{thm:septic-component-closure}で65、
+残る四成分は定理\ref{thm:intrinsic-elliptic-splits}で59または60である。
+系\ref{cor:finite-component-dimension-bound}のアフィン下界75から、
+有限辺の点を通過する各成分には射影次元74以上が必要である。
+二十点の実在には定理\ref{thm:walsh-full-component}、
+\ref{thm:reversible-component}の被約例を用いる。
+\end{proof}
+
 \begin{theorem}[十七成分から二成分への有限辺還元]
 \label{thm:finite-seventeen-two-component-filter}
 $\mathcal F$ を射影的な標準有限Frobenius atlas、
@@ -1520,6 +1543,18 @@ $\mathcal W,\mathcal B$ はともに被約二十点のAS窓を持ち、有限辺
 系\ref{cor:all-graded-image-seventeen-cover}と上の等号が第二の包含を与える。
 有限辺AS点が両対称なら系\ref{cor:finite-as-minimal-component-unique}により
 $\mathcal B$ に入るため、最後の主張も従う。
+\end{proof}
+
+\begin{corollary}[通常像の被覆を採用した場合の二帰結]\label{cor:graded-filter-comparison}
+固定as4の通常像の被覆を採用すると、孤立長13以上の最小周期1のAS点は
+$\mathcal W\cup\mathcal B$ に入る。また点グラフが一次元で滑らかな楕円四次成分を
+持つ全AS点は既知十七成分の和に入る。
+\end{corollary}
+\begin{proof}
+系\ref{cor:all-graded-image-seventeen-cover}は最小周期1の全AS点を覆う。
+前者には定理\ref{thm:isolated-length-component-filter}を併用する。
+後者には系\ref{cor:elliptic-quartic-global-cover}を用いればよい。
+いずれも、これらの入力の証明に通常像の被覆を仮定する必要はない。
 \end{proof}
 
 \begin{corollary}[追加有限成分の周期一接点に必要な巡回四次元数]

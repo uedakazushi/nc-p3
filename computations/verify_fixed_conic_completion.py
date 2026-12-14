@@ -92,25 +92,65 @@ def identities():
     assert all(s.cancel(f) == 0 for f in G.T*J*b1-J*b0)
 
 
+def bridge(b, p, r, h):
+    alpha = p + r + b*p*r
+    E = s.eye(16)
+    f = [E[:, 12+j] + E[:, 4*j+3] for j in range(3)]
+    Q = E[:, 0]+E[:, 5]+b*E[:, 10]+alpha*E[:, 15]
+    k = [E[:, i]-E[:, j] for i, j in ((6, 9), (8, 2), (1, 4), (12, 3), (13, 7), (14, 11))]
+    frame = s.Matrix.hstack(*f, Q, *k)
+    expected = s.zeros(16)
+    for rows, block in [
+        ([0, 4, 8], [[p, 1, 0], [1, -b, h], [0, h, r-alpha]]),
+        ([1, 5, 7], [[r, 1, 0], [1, -b, -h], [0, -h, p-alpha]]),
+        ([2, 3, 6], [[b*alpha, h, 1], [h, 1, 0], [1, 0, -1]])
+    ]:
+        part = frame[:, rows]
+        expected += part*s.Matrix(block)*part.T
+    return expected
+
+
+def quantum_limit():
+    b, p, r, h = s.symbols("b p r h")
+    M = bridge(b, p, r, h)
+    for i, j, k, l in WORDS:
+        err = M[4*i+j, 4*k+l] - M[4*j+k, 4*l+i]
+        assert not s.rem(err, h**2-(1+b*p)*(1+b*r), h)
+    M = bridge(0, 2, 3, 1)
+    w = {q: M[4*q[0]+q[1], 4*q[2]+q[3]] for q in WORDS}
+    derivative(w)
+    T = s.Matrix([[0, 0, 0, 1], [1, -I, 0, 0], [1, I, 0, 0], [0, 0, 1, 0]])
+    K = s.kronecker_product(T, T)
+    M = K*M*K.T
+    wt = [-1, -2, -2, -4]
+    lead = {}
+    for q in WORDS:
+        a = M[4*q[0]+q[1], 4*q[2]+q[3]].expand()
+        if not a:
+            continue
+        weight = sum(wt[j] for j in q)
+        assert weight >= -9
+        if weight == -9:
+            assert len(set(q)) == 4
+            lead[q] = a
+    assert len(lead) == 24
+    ratios = {(0, 1): -I, (0, 2): I, (0, 3): -1,
+              (1, 2): I, (1, 3): 1, (2, 3): 1}
+    for q, a in lead.items():
+        for k in range(3):
+            i, j = q[k:k+2]
+            if i < j:
+                swap = q[:k] + (j, i) + q[k+2:]
+                assert not (lead[swap] + ratios[i, j]*a).expand()
+
+
 def anchor(w):
     # Match the three rank-two blocks in the internal comparison family.
     h = s.Rational(1, 8)
     p, r = -s.Rational(5, 4), -s.Rational(17, 16)
     alpha = p + r + p*r
     assert (1+p)*(1+r) == h*h and alpha == h*h-1
-    E = s.eye(16)
-    f = [E[:, 12+j] + E[:, 4*j+3] for j in range(3)]
-    Q = E[:, 0]+E[:, 5]+E[:, 10]+alpha*E[:, 15]
-    k = [E[:, i]-E[:, j] for i, j in ((6, 9), (8, 2), (1, 4), (12, 3), (13, 7), (14, 11))]
-    frame = s.Matrix.hstack(*f, Q, *k)
-    expected = s.zeros(16)
-    for rows, block in [
-        ([0, 4, 8], [[p, 1, 0], [1, -1, h], [0, h, r-alpha]]),
-        ([1, 5, 7], [[r, 1, 0], [1, -1, -h], [0, -h, p-alpha]]),
-        ([2, 3, 6], [[alpha, h, 1], [h, 1, 0], [1, 0, -1]])
-    ]:
-        part = frame[:, rows]
-        expected += part*s.Matrix(block)*part.T
+    expected = bridge(1, p, r, h)
     T = s.diag(1, 1, 1, -I/2)
     T[3, 2] = h
     K = s.kronecker_product(T, T)
@@ -139,6 +179,7 @@ if __name__ == '__main__':
     assert (plane_dimension(3), plane_dimension(4)) == (4, 1)
     w = completion(s.diag(2, s.Rational(1, 2)), 2, 2, s.zeros(2, 1))
     identities()
+    quantum_limit()
     anchor(w)
     derivative(w)
-    print('PASS: dimensions 4,1; symbolic edge, syzygy coefficients and shift; cyclic anchor and 256 entries over QQ(i); rank 180 mod 97.')
+    print('PASS: dimensions 4,1; symbolic edge, syzygy coefficients and shift; cyclic anchor and 256 entries over QQ(i); cyclic bridge, quantum limit, both ranks 180 mod 97.')

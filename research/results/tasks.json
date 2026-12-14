@@ -7,14 +7,14 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "scripts/classification_dependencies.py --json で全分類の証明範囲を抽出。旧条件付き経路、複数の証明、ファイル全体の参照を分離し、無条件の被覆から全点の同型・周期・交叉・gradedファイバーまで直接入力を照合する。"
+      "next_action": "scripts/classification_dependencies.py --json の八項目から検証計算を重複なく同定し、引数・係数体・対象範囲と実行結果を照合。省略された入力と無標識の証明も点検する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "scripts/classification_dependencies.py --json で全分類の証明範囲を抽出。旧条件付き経路、複数の証明、ファイル全体の参照を分離し、無条件の被覆から全点の同型・周期・交叉・gradedファイバーまで直接入力を照合する。"
+      "next_action": "scripts/classification_dependencies.py --json の八項目から検証計算を重複なく同定し、引数・係数体・対象範囲と実行結果を照合。省略された入力と無標識の証明も点検する。"
     },
     {
       "id": "AS4-IMAGE-013",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "scripts/classification_dependencies.py --json で全分類の証明範囲を抽出。旧条件付き経路、複数の証明、ファイル全体の参照を分離し、無条件の被覆から全点の同型・周期・交叉・gradedファイバーまで直接入力を照合する。",
+    "immediate_next_action": "scripts/classification_dependencies.py --json の八項目から検証計算を重複なく同定し、引数・係数体・対象範囲と実行結果を照合。省略された入力と無標識の証明も点検する。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "左右の評価検査後、一辺の階数一つで有限性、二つで曲線次数・種数と有限余長を決定。六次の二次係数行列から一辺と四点の鉛筆を復元。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "二次曲線の比較族を量子退化と二点の微分でWalshに直接包含。七次のBell境界・有限辺の次元比較・楕円四軌道から固定出典との照合を分離。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,23 +267,23 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "scripts/classification_dependencies.py --json で全分類の証明範囲を抽出。旧条件付き経路、複数の証明、ファイル全体の参照を分離し、無条件の被覆から全点の同型・周期・交叉・gradedファイバーまで直接入力を照合する。",
+      "first_action": "scripts/classification_dependencies.py --json の八項目から検証計算を重複なく同定し、引数・係数体・対象範囲と実行結果を照合。省略された入力と無標識の証明も点検する。",
       "seed_sources": [
         {
           "path": "sections/seventeen_global_cover.tex",
           "label": "thm:seventeen-global-cover"
         },
         {
-          "path": "sections/edge_syzygy_ranks.tex",
-          "label": "thm:edge-single-rank"
+          "path": "sections/global_component_coverage.tex",
+          "label": "lem:intrinsic-finite-filter"
         },
         {
-          "path": "sections/edge_syzygy_ranks.tex",
-          "label": "thm:edge-two-ranks"
+          "path": "sections/fixed_conic_completion.tex",
+          "label": "lem:conic-quantum-bridge"
         },
         {
-          "path": "sections/positive_rank_recognition.tex",
-          "label": "cor:all-rank-recognition"
+          "path": "sections/c_ore_bell_boundary.tex",
+          "label": "lem:bell-septic-coordinate"
         },
         {
           "path": "sections/global_as_orbits.tex",
@@ -309,8 +309,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "左右の評価検査後、一辺の階数一つで有限性、二つで曲線次数・種数と有限余長を決定。六次の二次係数行列から一辺と四点の鉛筆を復元。",
-      "verification": "Koszul複体の第三行と最上行、反射的核の分裂、二次係数行列の双対解消、非被約な低次数の種数下界と負次数束の消滅を点検。有限性を独立な七式法と比較し、有限・正次元双方の全次数判定器を再実行。",
+      "dependency_state": "二次曲線の比較族を量子退化と二点の微分でWalshに直接包含。七次のBell境界・有限辺の次元比較・楕円四軌道から固定出典との照合を分離。",
+      "verification": "二つの階数6、巡回差、量子極限の全語、二つの接上界と通過次元、七次のOre代入と閉包、孤立長・楕円四次の二帰結を点検。台帳の同一ラベル内と群参照の依存を再検査。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",

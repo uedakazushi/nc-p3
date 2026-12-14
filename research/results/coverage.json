@@ -5800,9 +5800,13 @@
         "scripts/check_marked_completion_frobenius.py"
       ],
       "dependencies": [
-        "sections/marked_point_commutators.tex"
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators"
       ],
-      "limits": "Formal verification and novelty are not established. The criterion does not imply Koszul/AS regularity."
+      "limits": "Formal verification and novelty are not established. The criterion does not imply Koszul/AS regularity.",
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The starting tensor is the marked commutator form. The point kernel cubic presentation is not an input."
+      }
     },
     {
       "id": "marked_completion_quartic_kernel_defect",
@@ -7439,14 +7443,10 @@
       "statement": "For central polynomial extensions B[a],Bprime[aprime] of3-dimensional quadratic AS algebras, assume the connected projective four-position stabilizer is exactly the common torus scaling only the central letter. Then indexed isomorphism of the4-dimensional extensions is equivalent to ordinary graded isomorphism of the ternary bases. The intrinsic1+3 eigenspace decomposition forces block matrices, and central mixed relations make all ternary matrices proportional to a single common matrix.",
       "proof": "sections/global_component_coverage.tex:lem:central-line-indexed-cancellation",
       "dependencies": [],
-      "verification": [
-        "computations/verify_external_open_orbit_component.py",
-        "computations/verify_relation_symmetrizer.py"
-      ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher exact Q(i) computations and structural review of central-line cancellation, intrinsic cubic rotation and every normalized source case. Full fixed direct323/direct325 source proofs read; not an independent/formal audit."
+        "date": "2026-12-14",
+        "scope": "Block preservation and comparison of the central mixed relations. The fixed representatives are used only in applications."
       }
     },
     {
@@ -7502,7 +7502,9 @@
       "id": "ORDER-SIXTEEN-C-SINGLE-IMAGE",
       "statement": "All high-support RO4 objects, both epsilon signs and every cyclotomic conjugate, are indexed-isomorphic to K1, where K_lambda=((k<b,c>/(b^2+c^2))[t])[u;sigma,delta], t central, sigma(b,c,t)=(b,-c,t), delta(c)=lambda*t^2 and delta(b)=delta(t)=0. The family is standard Koszul left/right AS and degreewise free for all lambda; every nonzero lambda is graded-isomorphic to1. The explicit cyclotomic diagonal twist and basis changes are verified without exceptions. The unique ambient component of K1 is now determined by C-ORE-SIXTY-FIVE-COMPONENT; low-support C remains separate.",
       "proof": "sections/global_component_coverage.tex:prop:order-sixteen-c-single-image",
-      "dependencies": [],
+      "dependencies": [
+        "sections/global_component_coverage.tex:lem:bell-ore-regular"
+      ],
       "verification": [
         "computations/verify_relation_symmetrizer.py"
       ],
@@ -7517,15 +7519,17 @@
       "statement": "K0 is indexed-isomorphic to the mixed Bell point a^2=-1 by explicit four-position monomial maps, verified on all256 coefficients. A public one-parameter graded AS family F_tau, degreewise free for every tau, is a weighted orbit degeneration of a pinned negative CN1 point in C65 and has special fiber a right twist of K0. Thus K0 belongs to both C65 and the Bell mixed59 component by a positive closure construction.",
       "proof": "sections/c_ore_bell_boundary.tex:prop:c-ore-bell-positive-incidence",
       "dependencies": [
-        "ORDER-SIXTEEN-C-SINGLE-IMAGE"
+        "sections/c_ore_bell_boundary.tex:lem:bell-septic-coordinate",
+        "sections/global_component_coverage.tex:thm:thirteenth-four-parameter-graded-image",
+        "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component"
       ],
       "verification": [
         "computations/verify_c_ore_bell_boundary.py"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher exact comparison, full quadratic obstruction and curve differentials, all-degree family proof using pinned CN AS input and public Ore special fiber, height-one formal factor argument. No independent/formal audit."
+        "date": "2026-12-14",
+        "scope": "The CN1 input compares the external witness to K0. Its proof is separate from the construction of the intrinsic septic and its Bell germ."
       }
     },
     {
@@ -7544,20 +7548,20 @@
     },
     {
       "id": "C-ORE-SIXTY-FIVE-COMPONENT",
-      "statement": "Every nonzero K_lambda, hence every high-support order16 C source object of both signs and all conjugates, is a smooth point of the unique ambient component C65. At K0 the full completed local ring is k[[y1,...,y58,s,x1,...,x7]]/(s*x1,...,s*x7); the only branches are C65 and mixed Bell59, with reduced local intersection the58-dimensional orbit. The K_lambda curve is in the7-dimensional normal branch, and meets Bell59 exactly at zero. All K_lambda have minimal period1. The exact affine tangent/orbit dimensions at K0 are67/59, quadratic obstruction rank7, Bell normal derivative -i*e3 and Ore derivative -e1. The proven C65 incidence and modular tangent upper bound65 establish smoothness at K1.",
+      "statement": "Every nonzero K_lambda is a smooth point of the unique ambient component C65. At K0 the full completed local ring is k[[y1,...,y58,s,x1,...,x7]]/(s*x1,...,s*x7); the only branches are C65 and mixed Bell59, with reduced local intersection the58-dimensional orbit. The K_lambda curve is in the7-dimensional normal branch, and meets Bell59 exactly at zero. All K_lambda have minimal period1. The exact affine tangent/orbit dimensions at K0 are67/59, quadratic obstruction rank7, Bell normal derivative -i*e3 and Ore derivative -e1. The proven C65 incidence and modular tangent upper bound65 establish smoothness at K1.",
       "proof": "sections/c_ore_bell_boundary.tex:thm:c-ore-sixty-five-component",
       "dependencies": [
-        "C-ORE-BELL-POSITIVE-INCIDENCE",
-        "HYPERPLANE-CURVE-QUADRATIC-RIGIDITY",
-        "ORDER-SIXTEEN-C-SINGLE-IMAGE"
+        "sections/global_component_coverage.tex:lem:bell-ore-regular",
+        "sections/c_ore_bell_boundary.tex:lem:bell-septic-coordinate",
+        "sections/c_ore_bell_boundary.tex:lem:hyperplane-curve-quadratic-rigidity"
       ],
       "verification": [
         "computations/verify_c_ore_bell_boundary.py"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher exact comparison, full quadratic obstruction and curve differentials, all-degree family proof using pinned CN AS input and public Ore special fiber, height-one formal factor argument. No independent/formal audit."
+        "date": "2026-12-14",
+        "scope": "The displayed K family and the intrinsic septic give the required dimension before using the seven quadratic obstructions. Applying it to RO4 also uses prop:order-sixteen-c-single-image."
       }
     },
     {
@@ -8745,16 +8749,17 @@
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/terminal_image_reductions.tex:prop:cy-zero-four-point-boundary-flows",
       "dependencies": [
-        "CY-CROSS-SOURCES-IN-WALSH",
-        "sections/terminal_image_reductions.tex"
+        "sections/terminal_image_reductions.tex:thm:cy-sklyanin-source-image",
+        "sections/terminal_image_reductions.tex:thm:cy-zero-four-reversible-sources",
+        "research/BASELINE.md"
       ],
       "verification": [
         "computations/verify_external_tensor_orbit_limit.py PATH",
         "computations/verify_external_opposite_symmetry.py --input PATH"
       ],
       "dependency_review": {
-        "date": "2026-12-09",
-        "scope": "Sole-researcher proof review and exact characteristic-zero comparisons; pinned all-degree source AS and completeness inputs adopted, not independently audited in full."
+        "date": "2026-12-14",
+        "scope": "Fixed source tables MODULI_CY_ZERO_FOUR_POINTS and CY_ZERO_COMMUTATORS_FOUR_SIMPLE_ZERO_FIFTH_BOUNDARY_COMPLETE as in research/BASELINE.md. The target inclusions used are S into N and H,R into B."
       }
     },
     {
@@ -8890,13 +8895,9 @@
         "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
         "INTRINSIC-POISSON-CONE"
       ],
-      "verification": [
-        "computations/verify_external_weighted_poisson.py PATH",
-        "computations/verify_external_finite_window.py --ranks-only --input PATH"
-      ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Sole-researcher proof review and exact rational full-matrix checks. Fixed full source AS/exhaustiveness and explicit CT collision adopted; no independent complete external audit. Natural commutator comparison checked in the reduced completion."
+        "scope": "Natural tangent map, reduced completion and a homogeneous rescaling. Weighted external examples verify applications only."
       }
     },
     {
@@ -11659,14 +11660,17 @@
       "dependencies": [
         "FINITE-AS-EDGE-UNIQUENESS",
         "COMPANION-SCHUR-TANGENT-GATE",
-        "FINITE-SEVENTEEN-TWO-COMPONENT-FILTER",
         "marked_completion_centralizer_frobenius_criterion",
-        "sections/marked_point_commutators.tex:thm:marked-point-commutators"
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/reversible_component.tex:thm:reversible-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/reversible_component.tex:thm:reversible-component"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
-        "date": "2026-12-11",
-        "scope": "Single-researcher scheme-level normalization, re-marking, torsor and component proof review. Selected primary Stacks descent proofs checked. No new exact numerical computation, AS sufficiency, independent audit or global coverage claim."
+        "date": "2026-12-14",
+        "scope": "Single-researcher scheme-level normalization, re-marking, torsor and component proof review. Selected primary Stacks descent proofs checked. No new exact numerical computation, AS sufficiency, independent audit or global coverage claim. Only the explicit finite examples are required. Only the explicit finite examples are required."
       }
     },
     {
@@ -11760,18 +11764,20 @@
     {
       "id": "ISOLATED-LENGTH-COMPONENT-FILTER",
       "status": "proved_under_stated_hypotheses",
-      "statement": "With graph fibers and no pure relation, four-slot evaluations surject on isolated subschemes of length at most13. In the presence of a positive-dimensional part isolated length n is at most14 and full isolated evaluation surjects. Each projective component through the window has dimension at least55 plus the isolated evaluation rank. For n>=13 only W/B among the known seventeen may occur. The period-one consequence uses the fixed as4 cover.",
+      "statement": "With graph fibers and no pure relation, four-slot evaluations surject on isolated subschemes of length at most13. In the presence of a positive-dimensional part isolated length n is at most14 and full isolated evaluation surjects. Each projective component through the window has dimension at least55 plus the isolated evaluation rank. For n>=13 only W/B among the known seventeen may occur.",
       "proof": "sections/four_cycle_quantum_component_germs.tex:thm:isolated-length-component-filter",
       "dependencies": [
         "ISOLATED-SHIFT-SEPARATION",
         "FINITE-STRICT-HALF-FOUR-SLOT-RANK",
-        "FINITE-SEVENTEEN-TWO-COMPONENT-FILTER",
-        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
-        "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals"
+        "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
+        "sections/global_component_coverage.tex:lem:intrinsic-finite-filter",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/global_component_coverage.tex:lem:intrinsic-finite-filter",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Reviewed plane bound hypotheses, strict half through13, blowup degree14, length14 equality and local embedding dimensions, formal flat lifting and Krull height for every component."
+        "date": "2026-12-14",
+        "scope": "Reviewed plane bound hypotheses, strict half through13, blowup degree14, length14 equality and local embedding dimensions, formal flat lifting and Krull height for every component. The period-one application is separated in cor:graded-filter-comparison. The period-one application is separated in cor:graded-filter-comparison."
       }
     },
     {
@@ -11949,13 +11955,13 @@
       "proof": "sections/fixed_conic_completion.tex:thm:fixed-conic-normal-form",
       "dependencies": [
         "ALL-LINE-CONIC-AND-QUINTIC-WINDOWS",
-        "SCALAR-MINUS-STAR-NONZERO-WALSH",
+        "CONIC-QUANTUM-BRIDGE",
         "FROBENIUS-TENSOR",
         "PLANE-CUBIC-MARK-NORMALITY"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Checked all Schur blocks and common axis. The cubic identity extends on the open with constant rank 44. The cyclic anchor matches the internal comparison family and is smooth on the affine cone."
+        "date": "2026-12-14",
+        "scope": "The direct quantum bridge replaces the fixed horizontal-rank input. Compare all 256 entries and bound the tangent dimension again at the conic point."
       },
       "verification": [
         "computations/verify_fixed_conic_completion.py"
@@ -11998,11 +12004,12 @@
       "dependencies": [
         "FIXED-CONIC-NORMAL-FORM",
         "GRAPH-SHIFT-KOSZUL-CLASS",
-        "sections/global_component_coverage.tex:thm:finite-seventeen-two-component-filter"
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Checked relative Hilbert specialization of lines and degrees and openness of the conditions used in the normal form."
+        "date": "2026-12-14",
+        "scope": "Checked relative Hilbert specialization of lines and degrees and openness of the conditions used in the normal form. Only the explicit finite examples are required. Only the explicit finite examples are required."
       }
     },
     {
@@ -12077,19 +12084,24 @@
       "statement": "All smooth elliptic quartic graph windows with isolated length four belong to the union of pure square, Walsh, reversible and negative components. With translation shift and other residual structures, these four or actual period one suffice.",
       "proof": "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-four-known-components",
       "dependencies": [
-        "ELLIPTIC-MISSING-PURE-SQUARE",
-        "FULL-THIN-PARALLEL-COVER",
-        "RECTANGLE-UNRESTRICTED-COMPONENTS",
-        "RECTANGLE-COMPONENT-POINT-GEOMETRY",
-        "PARALLEL-INVERTIBLE-RECTANGLES",
-        "PARALLEL-SYMMETRIC-SURFACE",
-        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-quartic-klein-descent",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-missing-pure-square",
+        "sections/elliptic_quartic_klein_cover.tex:lem:elliptic-klein-row-restrictions",
+        "sections/klein_sparse_transverse.tex:thm:klein-sparse-transverse",
+        "sections/full_thin_parallel_cover.tex:thm:full-thin-parallel-cover",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/rectangle_unrestricted_components.tex:thm:rectangle-unrestricted-components",
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure",
         "sections/klein_two_doublet_supports.tex:prop:klein-two-doublet-supports",
-        "sections/klein_sparse_transverse.tex:thm:klein-sparse-transverse"
+        "sections/parallel_invertible_rectangles.tex:thm:parallel-invertible-rectangles",
+        "sections/parallel_support_fibers.tex:thm:parallel-support-fibers",
+        "sections/horizontal_rectangle_flags.tex:thm:horizontal-rectangle-flags",
+        "sections/parallel_symmetric_surface.tex:thm:parallel-symmetric-surface",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Checked scheme fixedness on four residual points and all 148 supports. The conditional graded cover is used only for the further consequence on period-one points."
+        "date": "2026-12-14",
+        "scope": "Residual length four forces parallel directions. The conditional consequence via the ordinary atlas belongs only to the later corollary."
       },
       "verification": [
         "computations/verify_elliptic_quartic_klein.py"
@@ -12158,18 +12170,17 @@
     {
       "id": "ELLIPTIC-QUARTIC-GLOBAL-COVER",
       "status": "proved_under_stated_hypotheses",
-      "statement": "One-dimensional AS graphs containing a smooth elliptic quartic have windows in the pure square, Walsh, reversible or negative components or of minimal period one. The pinned graded image cover then gives coverage by the known seventeen. No assumption on embedded, isolated or additional components.",
+      "statement": "One-dimensional AS graphs containing a smooth elliptic quartic have windows in the pure square, Walsh, reversible or negative components or of minimal period one. No assumption on embedded, isolated or additional components.",
       "proof": "sections/elliptic_quartic_klein_cover.tex:cor:elliptic-quartic-global-cover",
       "dependencies": [
         "ELLIPTIC-FOUR-KNOWN-COMPONENTS",
         "ELLIPTIC-ROTATION-PRODUCT",
         "ELLIPTIC-ORDER-THREE-IMPOSSIBLE",
-        "ELLIPTIC-INVERSION-PERIOD-ONE",
-        "ALL-GRADED-IMAGE-SEVENTEEN-COVER"
+        "ELLIPTIC-INVERSION-PERIOD-ONE"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "The last dependency is conditional only for the consequence on the seventeen, not for the four or period-one dichotomy."
+        "date": "2026-12-14",
+        "scope": "Only the intrinsic four-component or period-one alternative. For the further consequence under the graded cover see cor:graded-filter-comparison."
       }
     },
     {
@@ -12236,14 +12247,14 @@
         "FIXED-CONIC-NORMAL-FORM",
         "LARGE-INVARIANT-LINE-PERIOD-ONE",
         "PURE-CURVE-FINITE-DEFECT",
-        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
         "ISOLATED-LENGTH-COMPONENT-FILTER",
         "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
-        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality"
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Checked surfaces, degrees below four, nonreduced genus-one quartics, generization of isolated complete intersections and component maximality."
+        "date": "2026-12-14",
+        "scope": "Checked surfaces, degrees below four, nonreduced genus-one quartics, generization of isolated complete intersections and component maximality. Only the first twelve witnesses are needed."
       }
     },
     {
@@ -12527,11 +12538,11 @@
         "ISOLATED-TWO-QUARTIC-REDUCTION",
         "FIXED-NODE-DIGON",
         "TACNODE-LENGTH-TWO",
-        "SEVENTEEN-DISTINCT-AS-COMPONENTS"
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Generic membership and maximality. No existence assertion."
+        "date": "2026-12-14",
+        "scope": "For the negative component only its period-one witness in the twelve-component table is needed."
       }
     },
     {
@@ -27553,38 +27564,27 @@
       "statement": "Under the fixed as4 image cover all components through a quantum window or through an AS window with a four-shift invariant graph line are among the known seventeen.",
       "proof": "sections/quantum_all_incident.tex:thm:all-quantum-components-covered",
       "dependencies": [
-        "QUANTUM-PARTITION-CONES",
-        "RESONANT-ALL-AMBIENT-COMPONENTS",
-        "QUANTUM-ROTATION-FIXED-GERMS",
-        "POLYNOMIAL-ORBIT-ATTRACTOR-SIX",
-        "CENTRAL-PBW-SUPPORT-ZERO-GLOBAL-COMPONENTS",
-        "GLOBAL-AS-COMPONENT-GENERICS",
-        "NONFINITE-DOUBLE-SATURATION",
-        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
-        "EXTRA-INVARIANT-LINE-QUANTUM",
-        "sections/four_window.tex:prop:graded-period"
+        "QUANTUM-COVER-WITHOUT-AS4"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "All face multiplicities. Fixed as4 used only for the two rotation-fixed cases."
+        "scope": "The conditional statement follows from the stronger intrinsic version at this same label. Use its proof for the current classification."
       }
     },
     {
       "id": "SEPTIC-COMPONENT-CLOSURE",
       "status": "proved_under_stated_hypotheses",
-      "statement": "The framed smooth septic closure equals C65 under the fixed assumptions. It contains every integral septic AS window.",
+      "statement": "The framed smooth septic closure is an AS component of projective dimension 65. It contains every integral septic AS window. See COMPARE-SEPTIC-WITNESS for the fixed representative.",
       "proof": "sections/septic_component_closure.tex:thm:septic-component-closure",
       "dependencies": [
-        "SEPTIC-BIELLIPTIC-NORMAL-FORMS",
-        "INTEGRAL-SEPTIC-BOUNDARY",
-        "ALL-QUANTUM-COMPONENTS-COVERED",
-        "THIRTEENTH-SMOOTH-SIXTY-FIVE-COMPONENT",
-        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
-        "sections/septic_point_curves.tex:prop:commuting-three-point-graph"
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/septic_point_curves.tex:prop:commuting-three-point-graph",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+        "sections/integral_septic_boundary.tex:thm:integral-septic-boundary"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "A line specialization with Schur rank 190, equalling the dimension bound from the saturated family."
+        "scope": "The internal 65 dimensional closure uses saturation of the chart and the 190 independent Schur differentials. The separate identification with the fixed witness is in cor:compare-septic-witness."
       },
       "verification": [
         "python3 computations/verify_septic_component.py"
@@ -27634,18 +27634,18 @@
       "statement": "All AS windows with a point of tangent dimension three belong to the known union.",
       "proof": "sections/septic_component_closure.tex:prop:spatial-tangent-known-cover",
       "dependencies": [
-        "ALL-QUANTUM-COMPONENTS-COVERED",
-        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
-        "SPATIAL-TANGENT-PERIOD-ONE-COMPONENTS",
-        "ALL-COMPONENTS-PERIOD-ONE",
+        "sections/elliptic_tangent_windows.tex:thm:maximal-tangent-global-components",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/elliptic_ore_recognition.tex:prop:ore-mark-recognition",
         "sections/elliptic_ore_recognition.tex:thm:all-elliptic-ore-windows",
-        "sections/plane_graph_ore_windows.tex:thm:plane-ore-fixed-lines",
-        "sections/maximal_tangent_classification.tex:lem:ternary-point-graph-growth",
-        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality"
+        "sections/ternary_direct_cover.tex:cor:normal-linear-direct-cover",
+        "sections/ternary_direct_cover.tex:thm:ternary-inversion-septic",
+        "sections/ternary_direct_cover.tex:thm:four-exceptional-ternary-bases",
+        "sections/ternary_direct_cover.tex:lem:ternary-line-or-cycle"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Project from the marked point. An invariant line on the zero correction limit suffices. For cyclic triangles the entire ternary graph lifts into a plane."
+        "scope": "Use the finite tangent result, marked Ore bases, normal-linear case and three-cycle lifting. No graded terminal exhaustion is needed."
       }
     },
     {
@@ -27654,18 +27654,37 @@
       "statement": "Under the fixed as4 assumptions the seventeen components cover surfaces, dimension three, curves of degree at most four and all four marked cases.",
       "proof": "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
       "dependencies": [
-        "LOW-DEGREE-PERIOD-CONNECTION",
-        "ALL-QUANTUM-COMPONENTS-COVERED",
-        "SPATIAL-TANGENT-KNOWN-COVER",
-        "TWISTED-RIBBON-COMPONENT-CLOSURE",
-        "TWISTED-CUBIC-ALL-CONNECTION",
-        "QUARTIC-EMBEDDED-THREE",
-        "ALL-GRADED-IMAGE-SEVENTEEN-COVER",
-        "sections/all_as_semistability.tex:thm:all-as-semistable"
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/ternary_direct_cover.tex:cor:direct-low-degree-three",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/isolated_one_curve_reduction.tex:thm:low-degree-period-connection",
+        "sections/isolated_two_curve_reduction.tex:lem:quartic-zero-genus-connection",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-rotation-product",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-order-three-impossible",
+        "sections/quartic_direct_cover.tex:thm:quartic-planes",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-four-known-components",
+        "sections/quartic_single_embedded.tex:thm:nodal-quartic-negative-cover",
+        "sections/quartic_direct_cover.tex:prop:quartic-quantum-limits",
+        "sections/isolated_two_curve_reduction.tex:thm:cuspidal-triple-two",
+        "sections/isolated_one_curve_reduction.tex:lem:quartic-node-permutation",
+        "sections/quartic_polygon_period.tex:lem:quartic-fixed-conormal-minors",
+        "sections/quartic_polygon_period.tex:thm:four-isolated-finite-or-period-one",
+        "sections/reduced_quartic_point_curves.tex:thm:reduced-quartic-point-curves",
+        "sections/quartic_polygon_period.tex:thm:quartic-digon-cover",
+        "sections/quartic_direct_cover.tex:thm:square-half-turn-negative",
+        "sections/isolated_two_curve_reduction.tex:thm:isolated-two-quartic-reduction",
+        "sections/isolated_one_curve_reduction.tex:thm:quartic-embedded-three",
+        "sections/quartic_single_embedded.tex:thm:quartic-tacnode-negative",
+        "sections/isolated_two_curve_reduction.tex:thm:fixed-node-digon",
+        "sections/isolated_two_curve_reduction.tex:thm:tacnode-length-two",
+        "sections/isolated_two_curve_reduction.tex:thm:ribbon-fixed-two",
+        "sections/septic_component_closure.tex:prop:twisted-ribbon-component-closure",
+        "sections/isolated_one_curve_reduction.tex:lem:singular-quartic-inversion"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use the pointwise conclusions of the fixed-length calculations, including the two parabolic cases with two-dimensional tangent."
+        "scope": "The elliptic quartic input is the isolated length-four assertion. In the embedded cases use the exclusions and calculations specified separately at each fixed length."
       }
     },
     {
@@ -27675,16 +27694,22 @@
       "proof": "sections/seventeen_global_cover.tex:lem:high-degree-seventeen-cover",
       "dependencies": [
         "LOW-DEGREE-SEVENTEEN-COVER",
-        "QUINTIC-PERIOD-CONNECTION",
-        "SKEW-LINES-SEXTIC-CONNECTION",
-        "SEXTIC-THREE-PIECE-REDUCTION",
-        "SEXTIC-PLANE-CONIC-TRISECANT",
-        "ALL-SEPTIC-CHARTS",
-        "sections/quintic_excess_directions.tex:thm:quintic-only-walsh"
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/quintic_septic_connection.tex:thm:quintic-period-connection",
+        "sections/quintic_excess_directions.tex:thm:quintic-only-walsh",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/quintic_septic_connection.tex:lem:skew-lines-sextic-connection",
+        "sections/quintic_septic_connection.tex:lem:orbit-residual-genus",
+        "sections/quartic_direct_cover.tex:prop:quartic-quantum-limits",
+        "sections/quartic_direct_cover.tex:thm:quartic-planes",
+        "sections/quintic_septic_connection.tex:thm:sextic-three-piece-reduction",
+        "sections/binary_sextic_exclusion.tex:cor:point-curve-high-coverage",
+        "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Track the quintic and residual quartic with two skew lines. Use the two-center theorem in degree seven."
+        "scope": "Use the marked reduction, then the two-center classification in degree seven and the residual pointwise arguments in degrees five and six."
       }
     },
     {
@@ -27693,17 +27718,11 @@
       "statement": "Under the fixed as4 assumptions exactly seventeen AS components cover all points. Only Walsh and reflection are generically finite. All meet period one.",
       "proof": "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
       "dependencies": [
-        "LOW-DEGREE-SEVENTEEN-COVER",
-        "HIGH-DEGREE-SEVENTEEN-COVER",
-        "ALL-COMPONENTS-PERIOD-ONE",
-        "NONFINITE-GENERIC-PERIOD-ONE",
-        "NONFINITE-DOUBLE-SATURATION",
-        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
-        "sections/global_component_coverage.tex:prop:as-components-generic-points"
+        "SEVENTEEN-DIRECT-COVER"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Constructibility only on the nonfinite stratum suffices to pass from closed points to all generic points."
+        "scope": "The conditional statement follows from the stronger intrinsic version at this same label. Use its proof for the current classification."
       }
     },
     {
@@ -27788,17 +27807,11 @@
       "statement": "With fixed as4, generic periods 1,2,4 occur on 12,4,1 components respectively. Finite tests give exact incidence and arbitrary multiple-intersection parameters.",
       "proof": "sections/global_as_orbits.tex:thm:global-component-parameters",
       "dependencies": [
-        "SEVENTEEN-GLOBAL-COVER",
-        "GLOBAL-INDEXED-PARAMETERS",
-        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
-        "sections/split_simple_surface.tex:thm:split-simple-surface",
-        "sections/zero_witness_local_period.tex:thm:thirteenth-generic-period-two",
-        "sections/rectangle_component_point_geometry.tex:cor:negative-component-period",
-        "sections/reversible_component.tex:cor:reversible-generic-period"
+        "INTRINSIC-COMPONENT-PARAMETERS"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Use geometric minimal primes meeting the AS open, dimensions and unique witnesses. No full prime decomposition run."
+        "scope": "The conditional statement follows from the stronger intrinsic version at this same label. Use its proof for the current classification."
       }
     },
     {
@@ -27927,11 +27940,12 @@
         "sections/split_regular_limits.tex:thm:extra-simple-all-regular",
         "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components",
         "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
-        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components"
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/isolated_split_component.tex:thm:isolated-split-component"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Common closed AS representatives suffice for exclusions. The mixed flip and extra simple full classifications give both positive intersections."
+        "scope": "Common closed AS representatives suffice for exclusions. The mixed flip and extra simple full classifications give both positive intersections. Use the intrinsic four elliptic components, including uniqueness at every semistable point."
       }
     },
     {
@@ -28124,14 +28138,11 @@
       "statement": "Subject to the fixed orbit closure theorem the AS open of the two adjacent rank loci is saturated for the projective quotient.",
       "proof": "sections/global_as_invariants.tex:prop:global-as-saturation",
       "dependencies": [
-        "GLOBAL-AS-RECOGNITION",
-        "COMMON-CLOSED-FORMATS",
-        "sections/all_as_semistability.tex:thm:all-as-semistable",
-        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+        "AFFINE-SATURATION-INTERNAL"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Closed orbit transfer uses fc-four(2). No enumeration of components is needed."
+        "scope": "The conditional statement follows from the stronger intrinsic version at this same label. Use its proof for the current classification."
       }
     },
     {
@@ -28702,7 +28713,7 @@
     {
       "id": "ALL-COMPONENT-PERIOD-SETS",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Under the fixed global hypotheses the period sets for the 17 components are {1}, {1,2}, {1,2,4} with counts 12,4,1. Period four occurs only off all other components in Walsh.",
+      "statement": "The period sets for the 17 components are {1}, {1,2}, {1,2,4} with counts 12,4,1. Period four occurs only off all other components in Walsh.",
       "proof": "sections/all_component_periods.tex:thm:all-component-period-sets",
       "dependencies": [
         "NEGATIVE-ALL-HALF-TURN",
@@ -28721,14 +28732,12 @@
         "sections/pbw_valuative_boundaries.tex:thm:all-mixed-flip-component-regular",
         "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
         "sections/isolated_split_component.tex:thm:isolated-split-component",
-        "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
-        "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
-        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
-        "sections/global_component_coverage.tex:thm:quantum-two-square-component-bridge"
+        "sections/global_component_coverage.tex:thm:quantum-two-square-component-bridge",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Entire AS loci, including nonclosed orbits. The period one closure strictly contains the twelve components."
+        "scope": "Entire AS loci, including nonclosed orbits. The period one closure strictly contains the twelve components. Use the intrinsic four elliptic components, including uniqueness at every semistable point."
       }
     },
     {
@@ -30001,18 +30010,11 @@
       "statement": "The four exceptional smooth ternary bases of linear order three or four exhaust the four split closed orbits on the last four components. Their central PBW lifts give all six indexed classes there.",
       "proof": "sections/ternary_direct_cover.tex:thm:four-exceptional-ternary-bases",
       "dependencies": [
-        "TERNARY-LINE-OR-CYCLE",
-        "TERNARY-INVERSION-SEPTIC",
-        "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
-        "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
-        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
-        "sections/elliptic_ore_recognition.tex:thm:all-elliptic-ore-windows",
-        "sections/regular_normal_linear.tex:thm:elliptic-central-line",
-        "sections/regular_normal_linear.tex:cor:elliptic-central-linear-slice"
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Individual fixed witnesses retained. Torsion count, derangement of fixed points, and the unit eigenvalue correction."
+        "scope": "The intrinsic statement uses the split classification. Comparison to the fixed four representatives has its own proof."
       },
       "verification": [
         "python3 computations/verify_elliptic_fixed_ore.py"
@@ -30213,19 +30215,19 @@
       "statement": "All AS points are covered by exactly seventeen components without assuming exhaustion by the ordinary graded terminals. Individual external witnesses remain.",
       "proof": "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
       "dependencies": [
-        "QUARTIC-PLANES",
-        "QUARTIC-QUANTUM-LIMITS",
-        "SQUARE-HALF-TURN-NEGATIVE",
-        "QUINTIC-ONLY-WALSH",
-        "DIRECT-LOW-DEGREE-THREE",
-        "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
-        "sections/seventeen_global_cover.tex:lem:high-degree-seventeen-cover",
-        "sections/finite_two_mark_overlap.tex:cor:all-components-period-one",
-        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components"
+        "LOW-DEGREE-SEVENTEEN-COVER",
+        "HIGH-DEGREE-SEVENTEEN-COVER",
+        "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/global_component_coverage.tex:prop:as-components-generic-points",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/septic_component_closure.tex:prop:septic-bell-direct"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Finite case uses only the finite assertion. For all nonfinite degrees the direct arguments replace the graded cover. Existing dependencies for the seventeen individual components remain."
+        "scope": "The two preceding lemmas and finite pair cover give pointwise exhaustion. The twelve, septic and four intrinsic witnesses give distinctness and period-one points."
       }
     },
     {
@@ -30270,14 +30272,12 @@
       "statement": "The entire K_mu Ore family including the exceptional mixed-flip Bell point lies on the septic component, directly by substitution. Its construction and local branch identification need no graded atlas coefficients.",
       "proof": "sections/septic_component_closure.tex:prop:septic-bell-direct",
       "dependencies": [
-        "sections/septic_component_closure.tex:thm:septic-component-closure",
-        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
-        "sections/global_component_coverage.tex:prop:order-sixteen-c-single-image",
-        "sections/c_ore_bell_boundary.tex:lem:hyperplane-curve-quadratic-rigidity"
+        "sections/c_ore_bell_boundary.tex:lem:bell-septic-coordinate",
+        "sections/c_ore_bell_boundary.tex:thm:c-ore-sixty-five-component"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Only the public Ore presentation, Bell comparison and quadratic obstruction are used, not the external origin of K1."
+        "scope": "The explicit Ore substitution and formal two-branch proof require no external witness."
       },
       "verification": [
         "python3 computations/verify_septic_component.py",
@@ -30291,15 +30291,24 @@
       "statement": "Naming, membership and generic periods of the seventeen components use the intrinsic septic and four split constructions. No external representative for the five additional components is required.",
       "proof": "sections/global_as_orbits.tex:thm:global-component-parameters",
       "dependencies": [
-        "INTRINSIC-ELLIPTIC-SPLITS",
-        "SEPTIC-BELL-DIRECT",
-        "SEVENTEEN-DIRECT-COVER",
-        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
-        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms"
+        "GLOBAL-INDEXED-PARAMETERS",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/reversible_component.tex:cor:reversible-generic-period",
+        "sections/rectangle_component_point_geometry.tex:cor:negative-component-period",
+        "sections/split_line_component_incidence.tex:thm:split-line-component-incidence",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/isolated_split_component.tex:thm:isolated-split-component",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover"
       ],
       "dependency_review": {
         "date": "2026-12-14",
-        "scope": "Original table and counts retained. Generic minimal Nakayama orders and external labels remain separate."
+        "scope": "Only the intrinsic labels are used in the membership test and generic period table. Ordered matching to a fixed external sign is not assumed."
       },
       "verification": [
         "python3 computations/verify_ternary_inversion_septic.py"
@@ -31519,6 +31528,142 @@
       "verification": [
         "python3 computations/verify_edge_syzygy_ranks.py"
       ]
+    },
+    {
+      "id": "CONIC-QUANTUM-BRIDGE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The cyclic three-block bridge h^2=(1+bp)(1+br), h invertible, lies in Walsh with both ranks six throughout.",
+      "proof": "sections/fixed_conic_completion.tex:lem:conic-quantum-bridge",
+      "dependencies": [
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/quantum_component_intersection.tex:thm:quantum-component-intersection",
+        "sections/quantum_ore_component_incidence.tex:thm:quantum-ore-incidence",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Cyclicity modulo a monic polynomial, minors, a quantum one-parameter limit at b=0, rank 180 modulo 97 and dimension 76. No claim of AS for the whole bridge."
+      },
+      "verification": [
+        "python3 computations/verify_fixed_conic_completion.py"
+      ]
+    },
+    {
+      "id": "BELL-ORE-REGULAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "K_lambda is a flat graded family of Koszul AS algebras of type 14641. The nonzero members are graded isomorphic.",
+      "proof": "sections/global_component_coverage.tex:lem:bell-ore-regular",
+      "dependencies": [
+        "LiuWangWuOre"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Two Ore extensions and a quadratic PBW basis."
+      }
+    },
+    {
+      "id": "BELL-SEPTIC-COORDINATE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The entire K family lies on the intrinsic septic component and its zero member is the mixed Bell class at a squared equal to minus one.",
+      "proof": "sections/c_ore_bell_boundary.tex:lem:bell-septic-coordinate",
+      "dependencies": [
+        "sections/global_component_coverage.tex:lem:bell-ore-regular",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/split_spectral_line_classification.tex:thm:split-spectral-line-classification"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Explicit substitution into the eight coefficients and monomial comparison at zero."
+      },
+      "verification": [
+        "python3 computations/verify_c_ore_bell_boundary.py"
+      ]
+    },
+    {
+      "id": "INTRINSIC-FINITE-FILTER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Among the seventeen explicitly constructed components only Walsh and reversible can contain a finite Frobenius window. Each has a reduced twenty-point example.",
+      "proof": "sections/global_component_coverage.tex:lem:intrinsic-finite-filter",
+      "dependencies": [
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/reversible_component.tex:thm:reversible-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Dimension bound applied to the fifteen remaining components."
+      }
+    },
+    {
+      "id": "GRADED-FILTER-COMPARISON",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Assuming the fixed graded cover, period-one points of isolated length at least thirteen lie in Walsh or reversible, and smooth elliptic quartic marks on one-dimensional graphs give known components.",
+      "proof": "sections/global_component_coverage.tex:cor:graded-filter-comparison",
+      "dependencies": [
+        "sections/terminal_image_reductions.tex:cor:all-graded-image-seventeen-cover",
+        "sections/four_cycle_quantum_component_germs.tex:thm:isolated-length-component-filter",
+        "sections/elliptic_quartic_klein_cover.tex:cor:elliptic-quartic-global-cover"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Conditional application of the ordinary cover only."
+      }
+    },
+    {
+      "id": "COMPARE-SEPTIC-WITNESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed source hypotheses the smooth 65-dimensional witness component is the intrinsic septic component.",
+      "proof": "sections/septic_component_closure.tex:cor:compare-septic-witness",
+      "dependencies": [
+        "sections/two_step_smooth_component.tex:thm:thirteenth-smooth-sixty-five-component",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/c_ore_bell_boundary.tex:prop:c-ore-bell-positive-incidence",
+        "sections/c_ore_bell_boundary.tex:thm:c-ore-sixty-five-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Unique branch of that dimension at K0."
+      }
+    },
+    {
+      "id": "BELL-ORDER-SIXTEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Under the fixed RO4 hypotheses both signs and all conjugates have the unique smooth septic membership.",
+      "proof": "sections/c_ore_bell_boundary.tex:cor:bell-order-sixteen",
+      "dependencies": [
+        "sections/global_component_coverage.tex:prop:order-sixteen-c-single-image",
+        "sections/c_ore_bell_boundary.tex:thm:c-ore-sixty-five-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Conditional application to the class K1."
+      }
+    },
+    {
+      "id": "COMPARE-FOUR-TERNARY-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Conditional on the fixed representatives the exceptional split classes agree in unordered pairs at orders three and four.",
+      "proof": "sections/ternary_direct_cover.tex:cor:compare-four-ternary-orbits",
+      "dependencies": [
+        "sections/ternary_direct_cover.tex:thm:four-exceptional-ternary-bases",
+        "sections/global_component_coverage.tex:thm:fourteenth-open-orbit-component",
+        "sections/global_component_coverage.tex:cor:fifteenth-conjugate-open-orbit-component",
+        "sections/global_component_coverage.tex:thm:seventeen-distinct-as-components",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/maximal_tangent_classification.tex:lem:ternary-point-graph-growth",
+        "sections/ternary_direct_cover.tex:lem:ternary-line-or-cycle",
+        "sections/central_pbw_components.tex:cor:sharp-pbw-global-component-as-open",
+        "sections/ternary_direct_cover.tex:thm:ternary-inversion-septic",
+        "sections/elliptic_tangent_windows.tex:thm:elliptic-tangent-classification",
+        "sections/regular_normal_linear.tex:cor:elliptic-central-linear-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Fixed source identifications only. No choice of signs."
+      }
     }
   ]
 }

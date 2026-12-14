@@ -103,6 +103,7 @@ Python ASTが一致する関数・モジュール、TeX/JSON/コード等での�
 ```sh
 python3 scripts/classification_dependencies.py --json > /tmp/nc-p3-proof-review.json
 python3 scripts/classification_dependencies.py --declared-only
+python3 scripts/check_classification_dependencies.py
 python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem:finite-pair-direct
 ```
 
@@ -113,7 +114,11 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 循環があれば非零終了する。--declared-only は台帳のみ、--trace は到達する経路の一例である。
 
 これは精査の順番を決めるための索引である。序文、無標識の議論、離れて置いた証明、
-ファイル全体や複数箇所を指す証明は別に照合する。逆に証明の一段落だけを引用しても
+定理の文中だけに記した条件は別に照合する。主原稿経由の旧ラベルも実際の節に寄せ、
+複数ラベルと節ファイル全体の指定は locations を通じて展開する。節全体の場合は
+定理・補題・命題・系のラベルを拾う。--declared-only では群の展開を止める。
+八項目と固定出典の比較は別々にたどる。後者の例は GRADED-FILTER-COMPARISON。
+逆に証明の一段落だけを引用しても
 他の段落の入力が含まれ得る。同ラベルに旧条件付き命題と直接証明が同居する場合
 （SEVENTEEN-GLOBAL-COVER と SEVENTEEN-DIRECT-COVER 等）は後者の実際の仮定を読む。
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。

@@ -21,7 +21,6 @@ ROOTS = (
 )
 PROOF = re.compile(r"\\begin\{proof\}(?:\[[^\]]*\])?(.*?)\\end\{proof\}", re.S)
 REF = re.compile(r"\\ref\{((?:thm|cor|lem|prop):[^}]+)\}")
-LOCATION = re.compile(r"(sections/[^: ]+\.tex):\s*([\w:.-]+)")
 SCRIPT = re.compile(r"(?:computations/|scripts/)?[\w.-]+\.py\b")
 
 
@@ -46,11 +45,39 @@ def index(root):
                 blocks[label] = block
                 files[label] = path.relative_to(root).as_posix()
 
+    # A proof may cite the master file, one section, or multiple named
+    # results. Only resolve labels whose physical source agrees.
+    by_file = defaultdict(list)
+    for label, path in files.items():
+        if label.startswith(('thm:', 'prop:', 'cor:', 'lem:')):
+            by_file[path].append(label)
+
+    def locations(address):
+        if address in by_file:
+            return by_file[address]
+        path, sep, tail = address.partition(':')
+        if not sep or not (path in by_file or path == 'papers/nc-p3.tex'):
+            return []
+        labels = []
+        for token in re.split(r'\s*(?:;|,| and )\s*', tail.strip()):
+            if token.startswith('sections/'):
+                path, _, token = token.partition(':')
+            if token not in files:
+                return []
+            if path != 'papers/nc-p3.tex' and files[token] != path:
+                return []
+            labels.append(token)
+        return labels
+
+    expansion = defaultdict(set)
+
     def canonical(key):
         address = records[key]['proof'] if key in records else key
-        loc = LOCATION.fullmatch(address)
-        if loc and files.get(loc[2]) == loc[1]:
-            return loc[2]
+        labels = locations(address)
+        if len(labels) == 1:
+            return labels[0]
+        if labels:
+            expansion[key].update(labels)
         return key
 
     members = defaultdict(list)
@@ -78,22 +105,22 @@ def index(root):
             citations[node].update(REF.findall(proof))
             scripts[node].update(SCRIPT.findall(proof.replace(r'\_', '_')))
         citations[node].discard(node)
-    return canonical, records, members, metadata, citations, files, scripts, internal
+    return canonical, records, members, metadata, citations, files, scripts, internal, expansion
 
 
 def trace(root, seeds, declared_only=False):
-    canonical, records, members, metadata, citations, files, scripts, internal = index(root)
+    canonical, records, members, metadata, citations, files, scripts, internal, expansion = index(root)
     pred = {}
     graph = {}
     for seed in seeds:
         v = canonical(seed)
-        if v not in members and v not in files:
+        if v not in members and v not in files and v not in expansion:
             raise ValueError(f'Unknown starting label or result {seed}')
         pred[v] = None
     queue = deque(pred)
     while queue:
         v = queue.popleft()
-        graph[v] = sorted(metadata[v] | (set() if declared_only else citations[v]))
+        graph[v] = sorted(metadata[v] | (set() if declared_only else citations[v] | expansion[v]))
         for u in graph[v]:
             if u not in pred:
                 pred[u] = v
@@ -106,15 +133,16 @@ def trace(root, seeds, declared_only=False):
         cycle = error.args[1]
     selected = {k for v in graph for k in members[v]}
     sources = {files[v] for v in graph if v in files}
-    unlinked = sorted(v for v in graph if v not in files and not members[v])
+    unlinked = sorted(v for v in graph if v not in files and not members[v] and not expansion[v])
     tests = sorted({s for v in graph for s in scripts[v]})
     summary = dict(nodes=len(graph), results=len(selected), labelled_sources=len(sources),
                    records_without_single_label=sum(len(members[v]) for v in graph if v not in files),
                    labels_without_record=sum(v in files and not members[v] for v in graph),
+                   grouped_sources=sum(bool(expansion[v]) for v in graph),
                    other_inputs=len(unlinked), script_mentions=len(tests),
                    same_label_edges=sum(len(internal[v]) for v in graph), cycle=cycle)
     details = {v: dict(source=files.get(v), records=members[v], internal=internal[v],
-                       declared=sorted(metadata[v]),
+                       declared=sorted(metadata[v]), locations=sorted(expansion[v]),
                        proof_refs=sorted(citations[v]), scripts=sorted(scripts[v])) for v in graph}
     report = dict(summary=summary, nodes=details, order=order, other_inputs=unlinked,
                   script_mentions=tests, statuses=Counter(records[k]['status'] for k in selected))

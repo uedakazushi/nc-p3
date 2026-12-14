@@ -1,18 +1,28 @@
 % !TeX root = ../papers/nc-p3.tex
 \subsection{C型Ore類の65次元成分への所属とBell境界}
-以下の $K_\lambda$ は命題\ref{prop:order-sixteen-c-single-image}の公開Ore族である。
-$\mathcal C_{65}$ は定理\ref{thm:thirteenth-smooth-sixty-five-component}の成分、
+以下の $K_\lambda$ は補題\ref{lem:bell-ore-regular}のOre族、
 $\mathcal M$ はBell片側反転の59次元成分とする。
+$\mathcal C_{65}$ は定理\ref{thm:septic-component-closure}の内在的な七次族の成分とする。
+この構成はBell境界の局所計算を使わない。
 
-\begin{proposition}[Bell特殊点への正の流入]
-\label{prop:c-ore-bell-positive-incidence}
-$\check K_0$ はBell片側反転族の $a^2=-1$ の類であり、
-$\mathcal M\cap\mathcal C_{65}$ に属する。
-後者の包含は、全点が標準Koszul左右AS正則で次数ごとに自由な
-一母数の通常graded族の特殊化によって実現できる。
-\end{proposition}
+\begin{lemma}[七次族の中のOre曲線とBell座標]\label{lem:bell-septic-coordinate}
+全ての $\check K_\mu$ が $\mathcal C_{65}$ に入り、$\check K_0$ は
+Bell片側反転族の $a^2=-1$ の類である。
+\end{lemma}
 \begin{proof}
-まずBell比較を明示する。$K_0$ の文字を $(u,t,b,c)$ と並べ、
+$i^2=-1$ とし、定理\ref{thm:septic-component-closure}の八係数で
+\[
+          \lambda=0,\qquad F=0,\qquad G=(\mu/i)r^2,\qquad D=h^2
+\]
+を取る。二位置の補文字 $x,y$ を同じ文字 $X$ と読むと、三交換子のほかは
+\[
+          X^2=h^2,\qquad Xr=rX,\qquad Xs+sX=(\mu/i)r^2 .
+\]
+転置で関係空間は同じである。$u=s,\ b=h,\ c=iX,\ t=r$ とすれば
+正確に $K_\mu$ の六関係になる。全次数AS性は補題\ref{lem:bell-ore-regular}による。
+従って三次・四次の交叉は所定の次元であり、同じ七次族の開部分への代入である。
+
+Bell比較を明示する。$K_0$ の文字を $(u,t,b,c)$ と並べ、
 最高交叉テンソルを辞書式で最初の非零係数が1となるよう規格化する。
 定理\ref{thm:split-spectral-line-classification}の $s=i$,
 $L=T(-i,1)A$ のテンソルへ、次の四位置の単項変換が移す。
@@ -28,7 +38,21 @@ $L=T(-i,1)A$ のテンソルへ、次の四位置の単項変換が移す。
 \]
 全256係数の等式であり、台だけの比較ではない。既存の同型則
 $a\sim-a\sim a^{-1}$ によって $a=i$ とも同じ類となる。
+\end{proof}
 
+以下の命題内に限り $\mathcal C_{65}$ は固定出典側の
+定理\ref{thm:thirteenth-smooth-sixty-five-component}による成分を表す。
+二つの構成の一致は系\ref{cor:compare-septic-witness}で示す。
+
+\begin{proposition}[Bell特殊点への正の流入]
+\label{prop:c-ore-bell-positive-incidence}
+$\check K_0$ はBell片側反転族の $a^2=-1$ の類であり、
+$\mathcal M\cap\mathcal C_{65}$ に属する。
+後者の包含は、全点が標準Koszul左右AS正則で次数ごとに自由な
+一母数の通常graded族の特殊化によって実現できる。
+\end{proposition}
+\begin{proof}
+Bell同型は補題\ref{lem:bell-septic-coordinate}で示した。
 $\mathcal C_{65}$ への包含には、新しい文字 $(p,q,v,b)$ と母数 $\tau$ を用い、
 次の六関係の族 $F_\tau$ を取る。$\{x,y\}=xy+yx$ と書く。
 \begin{equation}\label{eq:c-ore-cn-boundary-family}
@@ -94,7 +118,6 @@ $(f,g_1,\ldots,g_n)$ は正則パラメータ系であり、これを座標と�
 \label{thm:c-ore-sixty-five-component}
 $\lambda\ne0$ の全 $\check K_\lambda$ は周囲射影二切断階数スキームの滑らかな点であり、
 通過する唯一の成分は $\mathcal C_{65}$ である。
-従って固定RO4の両符号・全円分共役の高支持C型は全てこの成分に属し、他成分には属さない。
 
 $[\check K_0]$ での周囲スキームの完備局所環は
 \begin{equation}\label{eq:c-ore-bell-complete-local-ring}
@@ -127,7 +150,7 @@ $200\times256$ 行列 $L$ と、四位置の基底変換の微分 $O$ を作る�
  z_3z_0,\ z_3z_1,\ z_3z_2,\ z_3z_4,\ z_3z_5,\ z_3z_6,\ z_3z_7
 \end{equation}
 で張られる。最高核は最後の非零係数で規格化する。
-前命題のBell族を逆の単項変換で戻した曲線の法微分は $-i e_3$、
+補題\ref{lem:bell-septic-coordinate}のBell表示を逆の単項変換で戻した曲線の法微分は $-i e_3$、
 $K_\lambda$ の曲線の法微分は $-e_1$ である。
 \path{computations/verify_c_ore_bell_boundary.py} が全行列と両微分を再生成し、
 指定255独立行で解いた微分を全480行でも確認する。
@@ -136,7 +159,7 @@ $K_\lambda$ の曲線の法微分は $-e_1$ である。
 軌道の58変数を除いた形式環は8変数の $S/I$ となり、$I$ の二次部分は上の七式である。
 この消去で二次障害が変わるのは $\operatorname{im}L$ の項だけなので、
 上記の余核計算が全二次初項を与える。
-前命題により65次元成分 $\mathcal C_{65}$ が通り、形式横断切断には次元7の成分がある。
+補題\ref{lem:bell-septic-coordinate}により65次元成分 $\mathcal C_{65}$ が通り、形式横断切断には次元7の成分がある。
 代数的な成分の完備化はこの次元を保つので、その形式既約枝を一つ選べる。
 Bell曲線は非零法微分 $-i e_3$ により滑らかな形式曲線を与える。
 従って前補題を $s=z_3$ に適用でき、全形式環は式\eqref{eq:c-ore-bell-complete-local-ring}となる。
@@ -157,4 +180,13 @@ $K_\lambda$ の法微分 $-e_1$ はBellの接線とは異なる。
 周囲局所環は正則となる。従って通過成分は一意である。
 ここでは有限体の接上界だけから局所次元や所属を推定していない。
 通常graded Ore表示から全点の最小周期1を得る。
+\end{proof}
+
+\begin{corollary}[固定出典への適用]\label{cor:bell-order-sixteen}
+固定出典の高支持C型の全像は $\mathcal C_{65}$ の滑らかな点で、他成分には属さない。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:order-sixteen-c-single-image}により
+両符号・全円分共役が上の $K_1$ である。
+定理\ref{thm:c-ore-sixty-five-component}を適用する。
 \end{proof}

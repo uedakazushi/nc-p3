@@ -17,6 +17,46 @@ $x^tx=0$、グラフをその対角にできる。
 と置く。四位置の添字は法4、位置 $j$ の点の代表を
 $(x_j,s_j)$、$x_j=(u_j,z_j)$、$u_j$ は二成分の列とする。
 
+\begin{lemma}[二次曲線の比較族の直接包含]\label{lem:conic-quantum-bridge}
+$h^2=(1+bp)(1+br)$、$h\ne0$、$\alpha=p+r+bpr$ とする。
+文字 $x,y,z,v$ に対し $f_a=va+av$、$e_a=va-av$、
+$Q=x^2+y^2+bz^2+\alpha v^2$ と置く。
+順に $(f_x,[y,z],e_y)$、$(f_y,[z,x],e_x)$、$(f_z,Q,[x,y])$ を列 $U_j$ とし、
+四テンソル $\sum_j U_j^t H_j U_j$ の係数行列を次の順で与える。
+\[
+ \begin{pmatrix}p&1&0\\1&-b&h\\0&h&r-\alpha\end{pmatrix},\quad
+ \begin{pmatrix}r&1&0\\1&-b&-h\\0&-h&p-\alpha\end{pmatrix},\quad
+ \begin{pmatrix}b\alpha&h&1\\h&1&0\\1&0&-1\end{pmatrix}.
+\]
+全ての母数で両隣接階数は6であり、テンソルは $\mathcal W$ に属する。
+\end{lemma}
+\begin{proof}
+九方向は独立で、各行列式は零、二次小行列式に $-(1+bp),-(1+br),-1$ がある。
+巡回差の全係数は $h^2$ を $(1+bp)(1+br)$ に置換すると消える。
+従って第二切断でも階数6である。右辺の二因子は異なる素因子なので
+平方ではなく、母数空間は既約である。
+
+$(b,p,r,h)=(0,2,3,1)$ で文字を
+$(v,(x+\iota y)/2,(x-\iota y)/2,z)$ に替え、
+重み $(-1,-2,-2,-4)$ を掛ける。最小重みは $-9$、
+その部分は異なる四文字の全24語からなり、隣接する $i<j$ を交換した
+係数は元の係数の $-q_{ij}$ 倍である。辞書順に
+$q=(-\iota,\iota,-1,\iota,1,1)$ である。
+従って量子最高直線であり、三角積は
+$(-\iota,\iota,-\iota,\iota)$ だから定理\ref{thm:quantum-indexed-all}により
+定理\ref{thm:quantum-component-intersection}の量子類となる。
+定理\ref{thm:quantum-ore-incidence}の一径数流入を使うと
+この母数のテンソル自身が $\mathcal W$ に入る。
+
+\path{computations/verify_fixed_conic_completion.py} の
+\texttt{quantum\_limit} は上の巡回差と全語の重み・係数を検査し、
+両切断の左右核の積による200行の微分を97で還元する。
+階数6が保たれ、核の分母は単元で、微分の階数は180となる。
+従ってアフィン接次元は高々76で、通過するWalsh錐の次元76と一致する。
+この点は滑らかで通過成分は一つであり、既約性から全族が同じ成分に入る。
+ここでは比較族全体のAS性を仮定していない。
+\end{proof}
+
 \begin{theorem}[平面対角二次曲線の正規形]\label{thm:fixed-conic-normal-form}
 上の印を持つ標準AS窓で平面三次部分曲線のないものは全て次の一族に入る。
 平面三次部分曲線がある場合には定理\ref{thm:plane-cubic-mark-normality}の周期1表示を使う。
@@ -137,24 +177,16 @@ $B=\operatorname{diag}(2,1/2)$、$L=M=2$、$p=0$ を取る。これは巡回不�
  T=\operatorname{diag}(1,1,1,-\iota/2)+E_{43}/8
 \]
 を掛ける（行列添字は1始まり）。
-定理\ref{thm:scalar-minus-star-nonzero-walsh}の二水平階数を結ぶ比較族の
-\[
- (b,p_{\rm cmp},r,h)=(1,-5/4,-17/16,1/8),\qquad \alpha=-63/64
-\]
-と一致する。実際、$h^2=(1+p_{\rm cmp})(1+r)$ である。変換後の文字を
-$x,y,z,v$ と書き、$f_a=va+av$、$e_a=va-av$、$Q=x^2+y^2+z^2+\alpha v^2$ とする。
-比較族の三ブロックの順はそれぞれ
-$(f_x,[y,z],e_y)$、$(f_y,[z,x],e_x)$、$(f_z,Q,[x,y])$ で、
-$e_z$ 方向が零である。上記検算は各ブロックをこの順に展開し、
-全256係数を $\mathbb Q(\iota)$ 上で照合する。
-従ってこの一点は既知の周期1のAS点で $\mathcal W$ 上にある。
+補題\ref{lem:conic-quantum-bridge}の母数
+$(b,p,r,h)=(1,-5/4,-17/16,1/8)$、$\alpha=-63/64$ に一致する。
+実際 $h^2=(1+p)(1+r)$ で、上記の検算の \texttt{anchor} は
+変換後の全256係数を $\mathbb Q(\iota)$ 上で照合する。従ってこの一点は $\mathcal W$ にある。
 
 さらに同じ検算で $\iota\mapsto22$ として97で還元し、両切断の階数6を確認する。
 標数零で取った左右核基底の全積を元の語順に揃えた200行のSchur微分は、
 分母が全て単元で、還元後の階数は180である。従ってアフィン接次元は高々76、
 既知のWalsh錐の次元は76なので滑らかで唯一の成分が通る。
-これで全表示の包含が従う。ここでは比較族での全次数認証のみを既存入力とし、
-一般のgraded成分数は用いない。
+これで全表示の包含が従う。
 \end{proof}
 
 \begin{proof}[三次の関係による全次数認証]
@@ -274,7 +306,7 @@ $SO_2$ は等方基底で $\operatorname{diag}(t,t^{-1})$、反射は二文字�
 系\ref{cor:graph-shift-rational-forest}から四移動は恒等である。
 正規形の導出にはAS性のうち純関係の不在しか使わなかったため、
 この一般点も $\mathcal W$ に入る。既約成分の極大性により成分は $\mathcal W$ となるが、
-定理\ref{thm:finite-seventeen-two-component-filter}からその一般点は有限で矛盾する。
+定理\ref{thm:walsh-full-component}の有限例と有限性の開性からその一般点は有限で矛盾する。
 これは各特殊点での通過成分の一意性を仮定しない。
 \end{proof}
 
