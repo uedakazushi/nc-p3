@@ -26817,6 +26817,55 @@
         "date": "2026-12-14",
         "scope": "Compare dimensions with the generic odd rank."
       }
+    },
+    {
+      "id": "TWO-MARK-OPPOSITE-RECOVERY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "On the four-edge locus without trisecants, opposite single-block solutions determine S and δ from A,B with ordered eigenvalues. There is no common eigenline and δ is not one.",
+      "proof": "sections/finite_two_mark_forced_line.tex:lem:two-mark-opposite-recovery",
+      "dependencies": [
+        "TWO-MARK-ADJACENT-BASE",
+        "TWO-MARK-SINGLE-BLOCK"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare the coefficients of A and B in the two expressions for S."
+      }
+    },
+    {
+      "id": "TWO-MARK-FOUR-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The four-edge base without trisecants with opposite single-block solutions has dimension at most nineteen, with generic odd nullity at most eight in dimension nineteen.",
+      "proof": "sections/finite_two_mark_forced_line.tex:lem:two-mark-four-rank",
+      "dependencies": [
+        "TWO-MARK-OPPOSITE-RECOVERY",
+        "TWO-MARK-FIXED-COMMUTATOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "The top-dimensional inputs are irreducible. Verify a nonzero rank-24 minor by reduction at 101."
+      },
+      "verification": [
+        "python3 computations/verify_two_mark_four_edges.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-FORCED-LINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "At the geometric generic point of any extra generically finite asymmetric AS component every admissible pair has a trisecant in at least one position.",
+      "proof": "sections/finite_two_mark_forced_line.tex:thm:two-mark-forced-line",
+      "dependencies": [
+        "TWO-MARK-FOUR-RANK",
+        "TWO-MARK-ALL-FOUR-EDGES",
+        "TWO-MARK-LOCALIZED-EDGE",
+        "TWO-MARK-SINGLE-BLOCK",
+        "TWO-MARK-POLAR-RANK",
+        "TWO-MARK-NINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Exclude a direction in the eight-dimensional adjacent projection, forcing base dimension at least nineteen."
+      }
     }
   ]
 }

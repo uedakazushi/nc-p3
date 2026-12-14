@@ -1,0 +1,122 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{全許容二印における三割線の強制}
+\label{sec:finite-two-mark-forced-line}
+
+前定理で残った四辺の場合、反対頂点の二つの一組解から
+同じ行列 $S$ を二通りに表す。以下、三割線がないとは
+指定した二印について四位置のいずれにもないことをいう。
+
+\begin{lemma}[反対二頂点による復元]
+\label{lem:two-mark-opposite-recovery}
+四辺に印があり三割線がなく、$X,Z$ に一組解があるとする。
+$A,B$ に共通固有直線はない。順序付き固有値を適当に
+$(a,a'),(b,b')$ とすれば
+\[
+       \delta=\frac{ab}{ab+ab'+a'b-\operatorname{tr}(AB)},\qquad
+       S=\delta(b'A+a'B-a'b'I).
+\tag{1}
+\]
+ここで $\delta\ne1$ であり、重複する固有値も許す。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:two-mark-adjacent-base}の (5) の導出は
+$Y$ の一組解を使わない。従って $B=bI+\eta H,\ S=b A+\tau AHA$ と書ける。
+$A$ は $H$ の核と像をどちらも保たない。
+$B$ の全ての固有直線はこのいずれかなので共通固有直線はない。
+特に $I,A,B$ は線型独立である。
+$S-AB$ は階数1であるから $I-F=vu$ も階数1である。
+$uv$ も非零なら $\delta\ne1$ であるが、ここでは $uv=0$ も考慮する。
+
+二次の恒等式 $AHA=\operatorname{tr}(AH)A-\det(A)\operatorname{adj}H$ と
+$\det S=\delta\det(AB)$ を使うと
+\[
+ S=\delta b'A+\frac{\tau\det A}{\eta}(B-b'I),\qquad
+              b+\tau\operatorname{tr}(AH)=\delta b'.
+\]
+位置0と2を交換すると $S$ は変わらず、$A,B$ が交換される。
+従って $Z$ の一組解から同じ表示で $A,B$ を交換した式を得る。
+$B$ の係数比較で $\tau\det A/\eta=\delta a'$ となり、
+第二式に戻すと (1) を得る。
+
+$\delta=1$ なら $\operatorname{tr}((A-aI)(B-bI))=0$ である。
+非零の階数1行列二つの積の跡が零なら、一方の像が他方の核である。
+これらはそれぞれの固有直線だから矛盾する。
+\end{proof}
+
+\begin{lemma}[四辺における底の上界と等号の検査]
+\label{lem:two-mark-four-rank}
+前補題の底の次元は19以下で、次元19に達する族では一般に $d\le8$ である。
+\end{lemma}
+\begin{proof}
+順序付き固有値を持つ非スカラーの $A,B$ の入力は既約八次元である。
+実際、各行列を第一固有直線を指定した上三角行列で書ける。
+(1) で $S,\delta$ は決まり、$F,Y$ はともに根 $1,\delta$ を持つ。
+後者は (5) と交換した表示による階数1条件であり、
+必要ならその条件を満たす入力に制限すればよい。
+実際 (1) から $\tau/\eta=\delta/a$ で (5) が戻り、
+交換した表示も戻る。
+
+$E,W$ も根 $1,\delta$ を持つので各二自由度である。
+$K=E^{-1}W$ に対し $CD=KDC$ であり、$R=ECD$ となる。
+$K=I$ なら $E=W$ と可換対で合計八自由度以下である。
+$K\ne I$ なら補題\ref{lem:two-mark-fixed-commutator}から合計九自由度である。
+この後者の族は既約である。実際、根が相異なるので $E,W$ を独立に
+対角行列の共役で与えられ、その上の $C$ は跡超平面の開部分、
+$D$ は二次元の絡み合いの開部分である。
+$uv,vu,rs,sr$ は全て非零であり、
+二組の分解は前節と同じく各一倍率である。
+よって十九次元に達し得る入力は一つの既約族で覆える。
+
+\paragraph{有理点と階数}
+次の入力を用いる。
+\[
+ \begin{gathered}
+ A=\begin{pmatrix}2&1\\2&3\end{pmatrix},\quad
+ B=\operatorname{diag}(1,3),\quad (a,a')=(1,4),\quad(b,b')=(1,3),\\
+ C=\operatorname{diag}(2,3),\quad
+ D=\begin{pmatrix}1&1\\1&2\end{pmatrix},\quad
+ R=\begin{pmatrix}2&2\\2&1\end{pmatrix}.
+ \end{gathered}
+\]
+$\delta=-1/3$ であり、$C,D$ は非可換、$R-CD,R-DC$ は階数1である。
+分解には $P=I-E,Q=I-F$ または $P=I-W,Q=I-Y^t$ を使い、
+$P_{ij}Q_{kl}\ne0$ の添字で
+\[
+       P_{:j}Q_{k:},\qquad
+       Q_{:l}P_{i:}/(P_{ij}Q_{kl}\operatorname{tr}Q)
+\]
+を取る。コロンは列または行全体を表す。
+$\operatorname{tr}P=\operatorname{tr}Q\ne0$ なので両順の積は $P,Q$ となる。
+\path{computations/verify_two_mark_four_edges.py} で標数101に還元し、
+非零成分を行優先で選び、可逆条件と二段目、三段目の階数24を検算する。
+分母は全て還元可能で、同じ添字を使う有理入力で
+二十四次小行列式が非零となる。従って一般にも $d\le8$ である。
+\end{proof}
+
+\begin{theorem}[全許容二印に三割線がある]
+\label{thm:two-mark-forced-line}
+未知の一般有限非対称成分の幾何学的一般点では、任意の許容二印を結ぶ
+四位置の直線の少なくとも一本は第三点を含む。
+\end{theorem}
+\begin{proof}
+三割線がないと仮定する。定理\ref{thm:two-mark-all-four-edges}と
+定理\ref{thm:two-mark-single-block}から四辺に印があり、
+位置を選んで $X,Z$ に一組解がある。
+$(Z,T)$ への射影像は補題\ref{lem:two-mark-localized-edge}の八次元に入る。
+ところが $f=\phi\psi^t$ としたとき、その中の
+\[
+                         Z_z=(\phi^t z)I,\qquad T=0
+\]
+は三段目の解に延びない。実際、命題\ref{prop:two-mark-three-edges}の
+証明で $U=I$ とした部分は $h$ の可逆性を使わない。
+$Y_y$ の像が $\ker l$ に入り、$[X_x,B]$ が $\ker m$ を消すため
+$X_x$ は $B$ と可換となる。従って $\ker f$ を保つが、
+$\psi^t X_x=x^t g$ より $g$ は $\ker f$ を消すことになる。
+$g=-CmB^{-1}$、$\ker f$ は $B$ の固有直線、
+$\ker m$ はそうでないので矛盾する。
+
+ゆえに隣接射影の階数は7以下である。
+系\ref{cor:two-mark-polar-rank}から $26+l-b_0\le7$ となり、
+$b_0\ge19$ が必要である。これは前補題と
+定理\ref{thm:two-mark-nine}に反する。
+\end{proof}
