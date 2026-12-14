@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v542
+# 依存・一次文献・証明位置 — 2026-12-14 / v543
+
+## アフィン極限、飽和、交叉の共通入力
+
+as-decidability v0.63 固定 01e9ee6f74ddf0a4a3f92f65efc3deddbead6d08 の papers/sections/complementary-cuts.tex（blob cca357aa764aab1f87cd96c8e608de381cdb566a、cc-four の矩形評価）と four-closure.tex（blob 2175a8366e36fe6ca131b8cd0f60fcd2d53c21ec、fc-profile, fc-four の主張と一径数群の場合の証明）を参照。閉包結論と適合基底の方法は同出典の既知結果。affine_as_limits.tex では二行上界から六順序統計量を決め、三重の際は挿入した一文字の移動から直接証明。以後、旧台帳の fc-four(2) 依存は AFFINE-AS-LIMITS で置換できる。商の開性に必要な全点認識や、指定四重直線商に対する別の固定入力の検証とは区別する。再現は補題・定理の一般証明による。有限標本なし。
 
 ## 最小中山位数8の全軌道の内部証明
 

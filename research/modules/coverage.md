@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2242。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2243。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-最小中山位数8の全類・四根移送・全曲線のAS性を固定as4なしで決定。階数2は54チャートから一意。両対称三表示を直接構成し二つの極限を接続。
+閉極限の全次数AS性を四位置で直接証明。六つの関係重みを二行の階数で決定し、三角化と三生成への還元を適用。商の飽和と交叉から固定fc-fourの仮定を解消。
+
+AFFINE-SIX-WEIGHTS と AFFINE-AS-LIMITS は affine_as_limits.tex。AFFINE-SATURATION-INTERNAL は global_as_invariants.tex。
 
 EIGHTH-UNIPOTENT-DIRECT は eighth_intrinsic.tex。EIGHTH-PENCIL-THREE-TYPES、EIGHTH-RANK-TWO-UNIQUE、EIGHTH-INTRINSIC-EXISTENCE、EIGHTH-INTRINSIC-LIMITS は eighth_rank_two.tex。EIGHTH-SHARP-INTRINSIC は eighth_pencil_fibers.tex。
 
