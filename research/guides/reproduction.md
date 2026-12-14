@@ -397,6 +397,8 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 四辺有限の二十点と二印の検算
 
+python3 computations/verify_reflection_product_degree.py は[反転成分の積超曲面](../../sections/reflection_product_hypersurface.tex)の次数、一般有限性・有限被約性を有理対称行列の十一組について三通りの基底で確認し、重複度10の局所計算を終結式で検算する。degree_profile は二二次式完全交叉を仮定する。一般の証明と全鉛筆の判定は本文にある。
+
 python3 computations/verify_finite_ternary_twists.py は[二列の捩れ](../../sections/finite_ternary_pair_dimension.tex)の二次行列式、射影写像の二乗、階数二の両切断の符号と消去、二次曲線への制限を有理係数多項式環で検算する。型の尽性と階数の前提は本文で証明する。
 
 python3 computations/verify_two_ext_pairs.py は[二組の四端](../../sections/finite_two_ext_pairs.tex)で倍率1,2,−1の六式と両軸を有理数で検査する。交叉例では最高テンソルを √2 倍して記号化し、組分けの八置換と二列の符号で全係数を比較する。各共役軌道と四乗の特性多項式は整数で検査する。

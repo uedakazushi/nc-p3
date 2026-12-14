@@ -127,6 +127,7 @@ def main():
     extended = review_plan(ROOTS, extended=True)
     assert {'verify_scalar_quarter_witness', 'verify_bell_eighth_intrinsic'} <= set(extended)
     assert 'verify_trisecant_common_quadric_locus' in extended
+    assert 'verify_reflection_product_degree' in extended
     assert 'verify_finite_ternary_twists' in extended
     assert 'verify_two_ext_pairs' in extended
     assert 'verify_three_ext_pairs' in extended

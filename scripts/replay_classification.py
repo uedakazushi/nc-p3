@@ -14,6 +14,7 @@ import time
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'cor:reflection-product-gcd', 'thm:reflection-product-lines', 'thm:reflection-product-gluing',
     'cor:finite-pointwise-opposite-support', 'cor:finite-simple-pair-reflection',
     'prop:two-ext-fibers',
     'thm:three-ext-graded', 'cor:three-ext-no-walsh',

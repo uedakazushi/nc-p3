@@ -37053,6 +37053,96 @@
         "date": "2026-12-14",
         "scope": "Only the tangent calculation from the generic corollary is used. The maximal-tangent theorem is applied after the all-degree argument."
       }
+    },
+    {
+      "id": "REFLECTION-PRODUCT-GAUSS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転階数8の積写像は超曲面に双有理。一般接超平面の与える階数3の双一次形式から両因子を復元する。",
+      "proof": "sections/reflection_product_hypersurface.tex:thm:reflection-product-gauss",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-curve-invertible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use the connecting map of two sections without common zero and its twist by the inverse second bundle."
+      }
+    },
+    {
+      "id": "REFLECTION-PRODUCT-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "積の基点は反対鉛筆の順序付き一次因子対とスキームとして同型。全鉛筆で辺が正次元になるのは独立な二平方の場合だけ。",
+      "proof": "sections/reflection_product_hypersurface.tex:thm:reflection-product-base",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-curve-invertible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Dualize the plane part, including double lines. Lifting an annihilator generator forces flatness and lifts the other generator."
+      }
+    },
+    {
+      "id": "REFLECTION-PRODUCT-DEGREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "積超曲面の次数は固定部分の局所重複度から決まる。平方では8又は10、二平方では二段の吹上げにより次数6。",
+      "proof": "sections/reflection_product_hypersurface.tex:thm:reflection-product-degree",
+      "dependencies": [
+        "REFLECTION-PRODUCT-BASE",
+        "REFLECTION-PRODUCT-GAUSS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Use reductions, the rank-two chart, the four formal branches after division by the parameter, and the normal bundle degrees on both blowups."
+      },
+      "verification": [
+        "computations/verify_reflection_product_degree.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-PRODUCT-GCD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次小行列式が全て零なら次数6。それ以外は20から三次の最大公約因子の次数の二倍と二次の四倍を引く。",
+      "proof": "sections/reflection_product_hypersurface.tex:cor:reflection-product-gcd",
+      "dependencies": [
+        "REFLECTION-PRODUCT-DEGREE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Pivot at each square and compare the two orders of minors including infinity."
+      },
+      "verification": [
+        "computations/verify_reflection_product_degree.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-PRODUCT-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "積の基点が有限なら、各基点自由鉛筆での辺の有限性は積超曲面への非包含と交点の部分Cartier因子の有限性に同値。",
+      "proof": "sections/reflection_product_hypersurface.tex:thm:reflection-product-lines",
+      "dependencies": [
+        "REFLECTION-PRODUCT-DEGREE",
+        "REFLECTION-PRODUCT-BASE",
+        "REFLECTION-PRODUCT-GAUSS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "At each base point exclude base point free lines from the exceptional image using restrictions and orders on arcs."
+      }
+    },
+    {
+      "id": "REFLECTION-PRODUCT-GLUING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二平面の単純根でWalsh交叉は二次元の貼合せの跡零と同値。二印の接次元は長さ二の交叉での制限の余階数。重根ではWalsh外。",
+      "proof": "sections/reflection_product_hypersurface.tex:thm:reflection-product-gluing",
+      "dependencies": [
+        "REFLECTION-PRODUCT-BASE",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Compare restrictions on both conics, including nonreduced intersections and nonreduced conics."
+      }
     }
   ]
 }
