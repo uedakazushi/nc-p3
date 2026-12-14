@@ -32907,6 +32907,118 @@
         "date": "2026-12-14",
         "scope": "Single overlap, centralization, regular quotients and two affine charts."
       }
+    },
+    {
+      "id": "SPATIAL-SECANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3の相異なる二点は四移動不変直線を張る。曲線上の被約配置は空、一点、二点、直線、三角形の頂点、四面体の頂点のいずれか。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-secant",
+      "dependencies": [
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/elliptic_ore_recognition.tex:prop:ore-mark-recognition",
+        "sections/ternary_direct_cover.tex:lem:ternary-line-or-cycle",
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "PLANE-MARK-SCHEME",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "両評価像の共通一次元と平面切断"
+      }
+    },
+    {
+      "id": "SPATIAL-TRIANGLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線上で接次元3が非共線三点なら中心表示二型で同型・局所長が決まり最小周期1。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-triangle",
+      "dependencies": [
+        "SPATIAL-SECANT",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "交換係数1の数、補正の消去、非被約頂点の長さ2"
+      },
+      "verification": [
+        "python3 computations/verify_spatial_configurations.py"
+      ]
+    },
+    {
+      "id": "SPATIAL-LINE-DATA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線上で接次元3の点が直線を埋めるとき、二文字代数上の導分対と二次式列による必要十分条件、一定基底変更による同型判定を得る。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-line-data",
+      "dependencies": [
+        "SPATIAL-SECANT",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "混合四式の正規化と随伴次数での完全対合"
+      }
+    },
+    {
+      "id": "SPATIAL-LINE-PERIOD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3が直線を埋める曲線の場合は最小周期1。可換・反可換・Jordanの三型で同型判定を与える。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-line-period",
+      "dependencies": [
+        "SPATIAL-LINE-DATA"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "発散恒等式、内導分、点グラフの次元条件"
+      }
+    },
+    {
+      "id": "SPATIAL-BINARY-CUBICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "直線の可換型は共通中心七次と、独立な二元三次式対の最大公約式による三行で尽きる。全例外値を含め軌道を決定。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-binary-cubics",
+      "dependencies": [
+        "SPATIAL-LINE-PERIOD",
+        "THREE-PLANE-MARKS",
+        "sections/septic_eigenscheme.tex:thm:septic-cone-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "共通因子と残余二次式、出力の階数低下"
+      },
+      "verification": [
+        "python3 computations/verify_spatial_configurations.py"
+      ]
+    },
+    {
+      "id": "SPATIAL-PAIR-DATA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3の順序付き二点の全表示は二文字代数、自己同型と歪導分、九次元空間の可逆部分への制限で得られる。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-pair-data",
+      "dependencies": [
+        "SPATIAL-LINE-DATA",
+        "SPATIAL-SECANT",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "補正の漸化式、両向きの整域性とPBW"
+      }
+    },
+    {
+      "id": "SPATIAL-SINGLE-EDGE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元3の点か曲線上の平面三次の印を持つ標準AS窓の一辺の同型は全位置へ射影的に一意に延びる。",
+      "proof": "sections/spatial_configurations.tex:thm:spatial-single-edge",
+      "dependencies": [
+        "PLANE-MARK-SCHEME",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/elliptic_ore_recognition.tex:prop:ore-mark-recognition",
+        "sections/maximal_tangent_ore.tex:thm:ternary-ore-linear-space"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "印の内在性、正則性と左右の遷移核"
+      }
     }
   ]
 }

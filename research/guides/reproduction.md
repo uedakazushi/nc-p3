@@ -145,6 +145,13 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 Jacobi式と延長の障害を照合する。[印の全長と判定](../../sections/plane_mark_count.tex)
 で一辺の五次小行列式、平面七点への帰着、二印の全次数PBW条件を確認する。
 
+### 接次元3の点の配置
+
+`python3 computations/verify_spatial_configurations.py` で三角形の重なりと
+二元三次式の全三行を有理係数多項式で検査する。出力の階数低下は
+全小行列式の最大公約式で判定する。[配置と延長](../../sections/spatial_configurations.tex)
+で点グラフの次元条件、九次元線型関係と一辺からの復元を確認する。
+
 ### 全通常表示と計算の再現
 
 通常表示の有限還元は `sections/graded_fiber_torsion.tex` を参照する。

@@ -23,6 +23,7 @@ SUPPLEMENTS = (
     'thm:pullback-common-singularities', 'thm:pullback-ternary-restriction',
     'thm:septic-cone-orbits', 'thm:sixfold-scheme', 'thm:pullback-nilpotents',
     'thm:plane-mark-length', 'thm:plane-mark-pair',
+    'thm:spatial-single-edge', 'thm:spatial-pair-data', 'thm:spatial-binary-cubics', 'thm:spatial-triangle',
 )
 
 SUPPORT = 'verify_central_pbw_support_one_obstructions'
