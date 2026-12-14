@@ -159,6 +159,10 @@ python3 computations/verify_surface_fixed.py で有理数体上の固定イデ�
 平面では中心文字の八乗、二次曲面では各局所座標の六乗を加える根拠は固定長の上界である。
 [曲線固定長五の特殊化](../../sections/quintic_five_strata.tex) は母数上で直接証明した。
 
+[全次元での固定長五](../../sections/fixed_five_completion.tex) では七母数で
+回転差の二乗から非零一次式を復元する。曲面三類の確認には上記の固定イデアルを用い、
+滑らかさは法束と形式関数から示す。
+
 ### 固定長五の軌道
 
 [印付きの表と交換](../../sections/quintic_five_orbits.tex) に対し
