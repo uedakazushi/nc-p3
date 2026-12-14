@@ -106,6 +106,7 @@ def eighth_check():
     """Merge equal eigenvalues before checking possible 8-torsion."""
     n = 8
     seen = set()
+    ranks = set()
     for x in spectra(n, 4):
         available = Counter((a+b) % n for a in x for b in x)
         for pairs in combinations_with_replacement(range(n//2+1), 3):
@@ -124,6 +125,8 @@ def eighth_check():
                        if all(map(any,zip(*s)))):
                 continue
             seen.add(x)
+            if all(a%2 for a in x):
+                ranks.add((x, tuple(r.count(k) for k in (0,2,4))))
             if any(a % 2 == 0 for a in x):
                 i,j = [l for l,a in enumerate(x) if a % 2 == 0]
                 assert all(v.count(i)==v.count(j) for v in words)
@@ -131,6 +134,7 @@ def eighth_check():
     mixed = {(0,1,2,5),(0,1,5,6),(1,2,4,5),(1,4,5,6)}
     assert seen == odd | mixed
     print('Eighth supports:', sorted(seen))
+    return ranks
 
 
 if __name__ == '__main__':

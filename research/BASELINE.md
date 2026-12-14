@@ -1,4 +1,8 @@
-# 依存・一次文献・証明位置 — 2026-12-14 / v538
+# 依存・一次文献・証明位置 — 2026-12-14 / v539
+
+## 位数八の実支持と有限群
+
+通常分類の依存を二重二組に限定。固定as4 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/REPEATED22_COMPLETE.tex（thm:repeated22-complete、blob 7a105ff84497e8598d314cd5671d85c9bdb86624）と L_RESONANT22.tex（thm:rank-two22-complete、blob f5970d6ffe46e3567580918adb7a712b9047e4a7）で集約・射影階数別の対象を再照合。全証明の再監査ではない。四単純については verify_eighth_intrinsic.py が全支持から六関係を生成し、従来の外部検算器の旗と量子極限の関数を呼ぶ。係数表不要。二重二組の単冪排除に fc-four(2) を維持。固定の通常分類からの比較と内部還元を区別する。
 
 ## 周期一の最適中山位数上界
 

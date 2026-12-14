@@ -30483,6 +30483,97 @@
       "verification": [
         "python3 computations/verify_bell_eighth_intrinsic.py"
       ]
+    },
+    {
+      "id": "TRIPLE-EIGHTH-NORMAL-LINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The odd triple spectrum with relation multiplicities (0,3,0) forces a regular normal line and descends to F2.",
+      "proof": "sections/eighth_intrinsic.tex:lem:triple-eighth-normal-line",
+      "dependencies": [
+        "NORMAL-LINE-MINIMAL-FOUR",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/normal_line_recognition.tex:lem:ternary-finite-graph-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Both projections of the mixed relations are isomorphisms. The quotient cubic satisfies both graph conditions."
+      }
+    },
+    {
+      "id": "ONE-DOUBLE-EIGHTH-DESCENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "All three odd one-double types descend to F4 after a choice of eigenbasis and a diagonal twist.",
+      "proof": "sections/eighth_intrinsic.tex:prop:one-double-eighth-descent",
+      "dependencies": [
+        "PROJECTIVE-FOUR-NORMALIZATION",
+        "ORDER-SIXTEEN-SUPPORT-DROP"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Order-eight cyclic supports with short words, determinant tests, shears and weight twists."
+      },
+      "verification": [
+        "python3 computations/verify_eighth_intrinsic.py"
+      ]
+    },
+    {
+      "id": "SIMPLE-EIGHTH-INTRINSIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "The simple odd eighth spectrum has precisely the two Walsh classes and Q* outside F4, directly from support and exact normalization.",
+      "proof": "sections/eighth_intrinsic.tex:thm:simple-eighth-intrinsic",
+      "dependencies": [
+        "PROJECTIVE-FOUR-NORMALIZATION",
+        "BELL-EIGHTH-INTRINSIC",
+        "sections/global_as_invariants.tex:thm:walsh-sharp-eighth-fiber",
+        "sections/quantum_ore_component_incidence.tex:thm:quantum-ore-incidence"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Walsh proof uses only the edge argument with new intrinsic input. Two conjugate roots over the eighth cyclotomic field and the reduction at 97."
+      },
+      "verification": [
+        "python3 computations/verify_order_sixteen_support.py",
+        "python3 computations/verify_bell_eighth_intrinsic.py",
+        "python3 computations/verify_eighth_intrinsic.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-TWO-PLANE-FINITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Odd eighth spectra with two double eigenspaces outside F4 have finite projective graded automorphism group.",
+      "proof": "sections/eighth_intrinsic.tex:prop:eighth-two-plane-finite",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/terminal_image_reductions.tex:lem:torus-top-character-determinant",
+        "sections/global_as_invariants.tex:prop:global-as-saturation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Torus support span and rank-three obstruction. Unipotent exclusion uses the stated closed-limit hypothesis fc-four(2)."
+      },
+      "verification": [
+        "python3 computations/verify_eighth_intrinsic.py"
+      ]
+    },
+    {
+      "id": "EIGHTH-ALL-PRESENTATIONS-RESTRICTED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Every ordinary presentation of every minimum-eight object satisfies Nakayama fourth power minus identity and has finite projective graded group of exponent dividing four.",
+      "proof": "sections/eighth_intrinsic.tex:thm:eighth-all-presentations-restricted",
+      "dependencies": [
+        "INTRINSIC-ORDER-EIGHT-BOUND",
+        "TRIPLE-EIGHTH-NORMAL-LINE",
+        "ONE-DOUBLE-EIGHTH-DESCENT",
+        "SIMPLE-EIGHTH-INTRINSIC",
+        "EIGHTH-TWO-PLANE-FINITE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-14",
+        "scope": "Twists preserving positive-dimensional subgroups, all determinant primes, block capacities, Koszul characters and final order-three contradiction."
+      },
+      "verification": [
+        "python3 computations/verify_eighth_intrinsic.py"
+      ]
     }
   ]
 }

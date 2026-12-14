@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-14 / 数学版2238。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-14 / 数学版2239。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-周期1はF8と等しく上界8は鋭い。位数16四型の支持縮約とBell追加単純点の全二表示を直接証明。射影位数は4以下にできる。位数8が必要な全類のリストは固定入力を保持。
+最小位数8の全通常表示は中山四乗が負恒等で射影通常群は指数4以下の有限2群。六型のうち五型を直接決定。達成全類の尽性に使う通常分類を二重二組に限定。
+
+TRIPLE-EIGHTH-NORMAL-LINE、ONE-DOUBLE-EIGHTH-DESCENT、SIMPLE-EIGHTH-INTRINSIC、EIGHTH-TWO-PLANE-FINITE、EIGHTH-ALL-PRESENTATIONS-RESTRICTED は eighth_intrinsic.tex。
 
 ORDER-SIXTEEN-SUPPORT-DROP、INTRINSIC-ORDER-EIGHT-BOUND、PROJECTIVE-FOUR-NORMALIZATION は order_sixteen_support.tex。BELL-EIGHTH-INTRINSIC は global_as_invariants.tex。
 
