@@ -10,6 +10,8 @@
 
 ## 通常表示の参照スペクトル
 
+`computations/verify_triple_fourth.py` は[孤立文字四乗](../../sections/triple_fourth.tex)の消去、二次商、双対正規列、追加点、八根の全比較をSymPyで確認する。
+
 `computations/verify_fourth_simple_intrinsic.py` は[四単純根](../../sections/fourth_simple_intrinsic.tex)の全台と飽和長さをSymPyとSingularで検査し、Bell変形と曲線の全係数を再現する。外部入力不要。
 
 `computations/verify_quarter_triples.py` は[三重原始四乗根](../../sections/quarter_triples.tex)の両消去、反対切断、符号作用をSymPyで検査する。全次数証明は本文のコロンの等号による。
