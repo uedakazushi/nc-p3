@@ -1,41 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-14",
-  "mathematical_version": 2315,
+  "mathematical_version": 2316,
   "organization_revision": 6,
-  "scope": "有限一軸は非ASでもWalshのみで滑らか、失敗は固定軸ごとに三成分。二軸でも交代二形式で判定。無軸の標準中間座標はWalshの非AS因子を与える。",
+  "scope": "五行対称表示を非被約配置でも一辺から復元。回転で相異なる四つの非AS因子が有軸の全非AS点を覆う。一軸で二重・三重の横断交叉成分を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限一軸は非ASでもWalshのみで滑らか、失敗は固定軸ごとに三成分。二軸でも交代二形式で判定。無軸の標準中間座標はWalshの非AS因子を与える。"
+    "note": "五行対称表示を非被約配置でも一辺から復元。回転で相異なる四つの非AS因子が有軸の全非AS点を覆う。一軸で二重・三重の横断交叉成分を決定。"
   },
-  "source_baseline": "research/BASELINE.md v615",
+  "source_baseline": "research/BASELINE.md v616",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_axis_boundary.tex:lem:axis-universal-hom",
-      "sections/finite_axis_boundary.tex:thm:reflection-form-pairs",
-      "sections/finite_axis_boundary.tex:thm:single-axis-all-ambient",
-      "sections/finite_axis_boundary.tex:cor:axis-failure-three",
-      "sections/trisecant_walsh_divisor.tex:lem:trisecant-quadric-incidence",
-      "sections/trisecant_walsh_divisor.tex:thm:trisecant-walsh-divisor"
+      "sections/quintic_failure_divisors.tex:lem:finite-hankel-web",
+      "sections/quintic_failure_divisors.tex:prop:binary-trisecant-limit",
+      "sections/quintic_failure_divisors.tex:thm:axis-trisecant-cover",
+      "sections/quintic_failure_divisors.tex:thm:quintic-failure-crossing",
+      "sections/quintic_failure_divisors.tex:cor:trisecant-cofactor-degree"
     ],
-    "checked": "純一次元商と導来Hom、反転両方向での圧縮核、異なる型の有理四次、二次式階数層、単純印の持上げ、二印の上界、標本の微分下界と失敗集合の閉性を照合。",
+    "checked": "五行対称分解の第三Tor、零化三次式、非被約の場合の回復、二元商への形式変形、七次鉛筆の完全対合、接基底・偏導行列の持上げと既約因子の局所等号を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Use the stable hull or the trivial hull and the multiplicity-one cubic part.",
-      "The reverse projection needs a base point free quartic system only. Compare with the conic test.",
-      "Cross Hom vanishes by purity and distinct support types. Use both tangent bounds and irreducibility.",
-      "Reduced loci. The rank six plane recovers the marking.",
-      "Compare the rank five incidence with the dimension bounds for ranks three and four. Nonemptiness checked by the common quadric sample.",
-      "Lift two simple marks modulo 17. Check open chart conditions and characteristic zero upper bounds separately. Use the smooth source for the differential image."
+      "Use only the recovery part of the prior exclusion. The local complete intersection gives type one even for nonreduced input.",
+      "Lift the nine equations for a nondegenerate alternating form. Divide one column by the parameter and use density for decomposable forms.",
+      "Separate identical and distinct quartic structures. Use the septic complete intersection pairing to cover rank eight.",
+      "The four divisors have generic period four. Lower bounds on the tangent maps at four samples lift using the characteristic zero incidence and smoothness already established. No global converse from the gradient test.",
+      "Use the reduced sample, a common quadratic divisor on a plane, the Fitting ideal over the base ring and the top Chern number. The AS assumption in the cofactor exclusion is essential."
     ],
-    "retained_not_reexecuted": "既存4300件を保持、新規6件。",
+    "retained_not_reexecuted": "既存4306件を保持、新規5件。余因子排除に引き継いだAS仮定を明示。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -122,12 +120,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "純一次元商と導来Hom、反転両方向での圧縮核、異なる型の有理四次、二次式階数層、単純印の持上げ、二印の上界、標本の微分下界と失敗集合の閉性を照合。"
+      "scope": "五行対称分解の第三Tor、零化三次式、非被約の場合の回復、二元商への形式変形、七次鉛筆の完全対合、接基底・偏導行列の持上げと既約因子の局所等号を点検。"
     },
     {
-      "command": "python3 scripts/replay_classification.py --extended (twenty-seven selected groups)",
+      "command": "python3 scripts/replay_classification.py --extended (twelve selected groups)",
       "result": "PASS",
-      "scope": "Recognition clients, both axis tests and their dependencies, trisecant simple obstruction, dominance and the divisor."
+      "scope": "Axis forms, quartic pencil, binary and Hankel recovery, trisecant samples, the cofactor inputs and the tangent and quintic tests."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -147,12 +145,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4300 prior IDs retained, prior results unchanged. 4306 distinct results."
+      "scope": "All 4306 prior IDs retained, AS hypotheses clarified in six records and one duplicate proof replaced by an explicit reference. 4311 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1805 nodes, 1242 records, no cycle detected. Recursive statement review with supplementary roots, 2209 nodes, 1549 records, 20 section links. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1805 nodes, 1242 records, no cycle detected. Recursive statement review with supplementary roots, 2218 nodes, 1555 records, 20 section links. Separate context links and negative controls for the run checker."
     },
     {
       "command": "python3 computations/verify_binary_failure_crossing.py",
@@ -162,62 +160,42 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Finite recognition, axis boundary and trisecant divisor (8 pages), plan (5 pages), notes (224 pages). External references omitted in sectional build.",
+    "scope": "Quintic tests, divisor intersections, and the degree 21 counterexample (5 pages), plan (5 pages), notes (224 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:all-rank-recognition",
-      "cor:finite-binary-descent",
+      "cor:axis-failure-three",
       "cor:finite-component-dimension-bound",
-      "cor:finite-single-axis-ambient-smooth",
-      "cor:finite-walsh-twelve",
-      "cor:opposite-edge-finiteness",
       "cor:two-mark-open-walsh",
-      "lem:finite-joint-monad-bound",
-      "lem:finite-pair-direct",
-      "lem:parallel-residue-border",
-      "prop:axis-nonbinary-form",
       "prop:axis-quartic-pencil",
-      "prop:finite-axis-differential",
-      "prop:hilbert-edge-birational",
+      "prop:trisecant-common-quadric-locus",
+      "thm:all-finite-opposite-octics",
       "thm:all-finite-windows-semistable",
       "thm:axis-rank-pairs",
-      "thm:binary-apolar-rank-test",
-      "thm:binary-global-component",
       "thm:binary-linear-complex",
-      "thm:binary-reverse-orientation",
-      "thm:binary-secant-obstructions",
-      "thm:bisymmetric-six-or-eight",
-      "thm:bisymmetric-two-length-test",
       "thm:exclude-degree-twenty-hankel-pairs",
       "thm:finite-axis-forms",
-      "thm:finite-frobenius-low-opposite-as",
-      "thm:finite-rank-ten-instanton-boundary",
-      "thm:finite-reflection-curve-sheaf",
-      "thm:finite-square-tangent-instantons",
-      "thm:finite-symmetric-instanton-monad",
-      "thm:finite-symmetric-single-direction",
-      "thm:finite-walsh-reflection-test",
-      "thm:finite-walsh-two-torsion",
-      "thm:frobenius-tensor-reconstruction",
-      "thm:global-as-recognition",
+      "thm:finite-nineteen-excluded",
+      "thm:finite-quintic-web-exclusion",
+      "thm:finite-square-chart",
+      "thm:finite-wedge-nineteen-only",
+      "thm:general-common-quadric-trisecant-exclusion",
       "thm:graph-open-and-failure",
-      "thm:hilbert-edge-triple-obstruction",
-      "thm:main-domain-quartic-parameters",
-      "thm:main-regular-specialization",
-      "thm:reflection-all-component-points",
-      "thm:successively-central-cutoff",
+      "thm:quadric-conductor-quintic",
+      "thm:rank-two-surface-excess-curves",
+      "thm:reflection-form-pairs",
+      "thm:single-axis-all-ambient",
+      "thm:trisecant-middle-degeneracy",
       "thm:trisecant-middle-simple-obstruction",
-      "thm:two-simple-block-products",
-      "thm:walsh-full-component"
+      "thm:two-simple-block-products"
     ],
-    "visual_review": "Scoped pp. 4–8.",
+    "visual_review": "Scoped pp. 1–5.",
     "full_manuscript": "Full v2303 LuaLaTeX build converged, 4862 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3427, 3437, 3442, 3482, 3844 and 3845. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4306,
-    "current_description": "既存4300件を保持、新規6件。"
+    "result_count": 4311,
+    "current_description": "既存4306件を保持、新規5件。余因子排除に引き継いだAS仮定を明示。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -228,7 +206,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2315,
+    "version": 2316,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 499,
@@ -326,7 +304,7 @@
     "computations_base_tree": "d8353156de83a8cbc5be1f2cfcc5c66aca9e4016",
     "computations_delta_sha256": {
       "computations/finite_rank_recognition.py": "fcebdd7d23578767a41364aed0f46cad5ef7d0e4f94b28b386d67cb8d4b3ff93",
-      "computations/verify_axis_quartic_pencil.py": "4a4aba71292e09af38ac904a4e84c87fa64709c499e4e714fa4e725811d46ac2",
+      "computations/verify_axis_quartic_pencil.py": "790069db22e9bc70e893024fa00e1ff016134e68104028ccb35ac1bd61d6e578",
       "computations/verify_balanced_quarter_witness.py": "77d90744b08e303fc72ebb20c82a3b53acc9aa2b2821274591044818826cd7f1",
       "computations/verify_binary_conic.py": "597be8b9af9452b6e7b3b78d607a1bd08288a83c48b98ce1a166a5b247b2051e",
       "computations/verify_c_ore_bell_boundary.py": "3b7ab4198e596e82946c218d9117e2d943062242fdb6ee8ab773c40b79ee8937",
@@ -334,6 +312,7 @@
       "computations/verify_edge_syzygy_ranks.py": "3e25cf68d96a02533ab143a1c18cd422a28c5eb6fe58f47bdc6cecf32c369d14",
       "computations/verify_elliptic_quintic_as.py": "1a080a5264123d75cc101ef2922ec64bb0943f732c26c52fef7cd05c5e970970",
       "computations/verify_elliptic_quintic_socle.py": "59ca352e95722f62db6d379aafa87e92b4646fde4cddbed2dcc2c8eb320b8f37",
+      "computations/verify_finite_axis_boundary.py": "829dcf2b9fff52e86c2c1c4cff47f374a2b2b00b7a945f946987e428a6243d66",
       "computations/verify_finite_axis_forms.py": "f7f128e2a938910dd60e6d9d69ccdcd9bdca2d5cb28f9c4efeaf6da2d0c13f09",
       "computations/verify_finite_rank_recognition.py": "e70f61815635bb34c34e26debc5b3c12478df5b2b936ef0ae8f4bca7da390dfc",
       "computations/verify_fixed_five.py": "e24df5340341627edc0f3ba438b851ef84bf507c042151bf2751f0ccb1c18392",
@@ -374,6 +353,8 @@
       "computations/verify_ternary_tensor_bound.py": "1cab934bf658641cd9470976d7ab418565ebbf9940d40b516f0d894a755655b5",
       "computations/verify_triple_fourth.py": "a17f9b93f9a8d40d76cdf5fab05a6ae8e4badd0dbfb0725285022efbc04ae7e6",
       "computations/verify_trisecant_interpolation.py": "aa524463f4ef51b1437f9749f06906a1f03f16760c69ca1a334a94b0e4bc4450",
+      "computations/verify_trisecant_middle_simple_obstruction.py": "48d6a4a170e58f600dca8fef0561f584665e6ef1e2e7e6574463933211a6fc88",
+      "computations/verify_trisecant_walsh_divisor.py": "d0ecc4e84d9c250b84e1426fc1d882a64afe885d03b9b66669588572b52ab017",
       "computations/verify_twenty_point_companion.py": "e2ce2eab4d5be695e1fc808942d886e54ee963d65898005a24e28afe5c5f5822",
       "computations/verify_two_edge_determinants.py": "51db0e04496fe615db234ce60f471683fc1c7b6bc3cc693f092d801d1bb2c7d8",
       "computations/verify_two_mark_four_trisecants.py": "8bda05fcd70999296945885156a1e80cfdb7b8485804f465121baf053acbbe7e",
@@ -385,23 +366,22 @@
       "computations/verify_unconditional_edge_finiteness.py": "7d4b8b020f0e22cc54708a0884b81dc1320730bea431719447917f3fa8f96a1a",
       "computations/verify_universal_edge.py": "c7bd87c883b7c7a160ab5ffe4f61d9b5de86b5041f83f604dd0441693dd9cccc",
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf",
-      "computations/verify_finite_axis_boundary.py": "829dcf2b9fff52e86c2c1c4cff47f374a2b2b00b7a945f946987e428a6243d66",
-      "computations/verify_trisecant_walsh_divisor.py": "d0ecc4e84d9c250b84e1426fc1d882a64afe885d03b9b66669588572b52ab017",
+      "computations/verify_quintic_failure_divisors.py": "942c0d2b9da08389061eb32d3b77d17c3cf046f5940c3db9717ff479b75f4ef4",
       "computations/verify_external_open_orbit_component.py": "77c00f0bfc7aa94e07c0bd78218832ae88e97a7cacea65b005ea4d22d81d4ade"
     },
-    "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies.",
+    "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies. Added quintic tests, common quadric and nonreduced separation. Rechecked the modified samples and their dependents.",
     "reproduce": "research/guides/reproduction.md",
-    "extended_plan_sha256": "ac00cae82049d234267b397939b450a0d3754291a7923bdacf124e797d6484fa",
+    "extended_plan_sha256": "954b749eab2f34eda8526b27362ffd359ac93239d3ccf6dc34e5bb191b1efe47",
     "context": {
-      "additional_groups": 120,
-      "extra_zero_exit_count": 120,
+      "additional_groups": 123,
+      "extra_zero_exit_count": 123,
       "not_yet_confirmed": []
     },
     "limits": "The inspected count covers complete runs only. Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
     "inspected": {
-      "groups": 619,
-      "commands": 621,
-      "plan_sha256": "ac00cae82049d234267b397939b450a0d3754291a7923bdacf124e797d6484fa",
+      "groups": 622,
+      "commands": 624,
+      "plan_sha256": "954b749eab2f34eda8526b27362ffd359ac93239d3ccf6dc34e5bb191b1efe47",
       "superseded_failures": [
         {
           "group": "verify_walsh_symmetric_windows",
@@ -418,11 +398,13 @@
       ],
       "repeated_groups": [
         "verify_axis_quartic_pencil",
+        "verify_axis_quartic_pencil",
         "verify_balanced_quarter_witness",
         "verify_binary_apolar_rank_test",
         "verify_binary_conic",
         "verify_binary_conic",
         "verify_binary_conic",
+        "verify_binary_linear_complex",
         "verify_binary_linear_complex",
         "verify_binary_reverse_orientation",
         "verify_bisymmetric_finite_test",
@@ -432,6 +414,7 @@
         "verify_central_pbw_pure_square_quantum_attraction",
         "verify_central_pbw_support_zero_pure_square_surface_group",
         "verify_cyclic_sextic",
+        "verify_degree_twenty_hankel_pairs",
         "verify_edge_syzygy_ranks",
         "verify_edge_syzygy_ranks",
         "verify_edge_syzygy_ranks",
@@ -449,6 +432,7 @@
         "verify_elliptic_quintic_socle",
         "verify_elliptic_quintic_trisecants",
         "verify_exceptional_exchange_sheets",
+        "verify_finite_axis_forms",
         "verify_finite_axis_forms",
         "verify_finite_cubic_separators",
         "verify_finite_cubic_separators",
@@ -510,6 +494,7 @@
         "verify_primitive_quarter",
         "verify_primitive_quarter",
         "verify_pure_square_compact",
+        "verify_quadric_conductor_quintic",
         "verify_quantum_normal_slice",
         "verify_quantum_square_intersection",
         "verify_quantum_square_intersection",
@@ -545,7 +530,10 @@
         "verify_terminal_spectra",
         "verify_terminal_spectra",
         "verify_ternary_tensor_bound",
+        "verify_trisecant_middle_degeneracy",
         "verify_trisecant_middle_simple_obstruction",
+        "verify_trisecant_middle_simple_obstruction",
+        "verify_trisecant_walsh_divisor",
         "verify_two_edge_determinants",
         "verify_two_edge_determinants",
         "verify_two_edge_determinants",
@@ -589,6 +577,7 @@
         "verify_two_mark_unit_trace",
         "verify_unconditional_edge_finiteness",
         "verify_unconditional_edge_finiteness",
+        "verify_unrestricted_binary_formats",
         "verify_unrestricted_good_reduction",
         "verify_unrestricted_good_reduction",
         "verify_unrestricted_good_reduction"

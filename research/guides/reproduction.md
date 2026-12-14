@@ -471,6 +471,8 @@ verify_positive_rank_recognition.py
 
 ### 有限窓の失敗集合
 
+`python3 computations/verify_quintic_failure_divisors.py` は[四因子](../../sections/quintic_failure_divisors.tex)について法1009で接次元76、偏導条件がある位置と微分の独立数を調べる。標準中間座標、(6,10)、(8,8)、(6,8) の順で位置集合は {3}, {3}, {0,2}, {0,2,3}。有理標本と全点での所属証明が還元の正当化に必要である。`python3 computations/verify_trisecant_common_quadric_locus.py` で同標本の被約性を検算する。非AS窓での余因子曲線の次数21は平面切断と共通二次因子の入射から導く。
+
 `python3 computations/verify_finite_axis_boundary.py` で[両向きの階数対](../../sections/finite_axis_boundary.tex)を有理数上で二次錐と比較する。
 `python3 computations/verify_trisecant_middle_simple_obstruction.py` は単純表現の検算、
 `python3 computations/verify_trisecant_walsh_divisor.py` は同じ標本での[所属と次元](../../sections/trisecant_walsh_divisor.tex)の検算である。後者は法17で二印の単純性、開条件、接写像の階数を調べる。標数零への移行と全許容値への拡張は本文による。

@@ -7,7 +7,7 @@ def mul(a, b):
                       for i in range(len(a)+len(b)-1)])
 
 
-def main():
+def quartic_sample():
     a = [[2, -1, 3, 1], [1, 0, 1, 2]]
     d = [mul(f, e) for f in a for e in sp.eye(2).columnspace()]
     pencil = [[2, 1, 0, -2, 0, 2, 5, 3], [1, 1, 1, 0, 3, -2, -1, 1]]
@@ -19,6 +19,11 @@ def main():
     assert len(z) == 4
     products = [mul(f, g) for f in d for g in d]
     w = sp.Matrix(16, 16, lambda i, j: products[4*(i//4)+j//4].dot(z[j%4][i%4:i%4+9, :]))
+    return w, d, pencil
+
+
+def main():
+    w, d, pencil = quartic_sample()
     cut = sp.Matrix(16, 16, lambda i, j: w[4*(i//4)+j//4, 4*(i%4)+j%4])
     assert cut.rank() == 9
     assert axis(w, 0) is not None and axis(w, 1) is None

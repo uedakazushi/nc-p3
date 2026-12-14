@@ -117,6 +117,8 @@ def main():
     primary = jobs(report)
     extended = review_plan(ROOTS, extended=True)
     assert {'verify_scalar_quarter_witness', 'verify_bell_eighth_intrinsic'} <= set(extended)
+    assert 'verify_trisecant_common_quadric_locus' in extended
+    assert 'verify_quintic_failure_divisors' in extended
     assert 'verify_trisecant_walsh_divisor' in extended
     assert 'verify_finite_axis_boundary' in extended
     assert 'verify_axis_quartic_pencil' in extended

@@ -78,7 +78,7 @@ def common_quadric_transform():
     return transform
 
 
-def common_quadric():
+def common_quadric_data():
     transform = common_quadric_transform()
     hankel = [sp.Matrix(5, 5, lambda i, j: int(i+j == h)) for h in range(9)]
     equations = sp.Matrix.hstack(*(m.reshape(25, 1) for m in hankel+[-transform.T*h*transform for h in hankel]))
@@ -88,6 +88,11 @@ def common_quadric():
     first = (sp.eye(5)[:, :4], sp.eye(5)[:, 1:])
     blocks = [[u.T*transform.T*g*v for g in forms] for u in first for v in first]
     tensor = sp.Matrix(16, 16, lambda a, b: blocks[a%4][b%4][a//4, b//4])
+    return tensor, transform, forms
+
+
+def common_quadric():
+    tensor, transform, forms = common_quadric_data()
     standard_frobenius(tensor)
     # Every cyclic adjacent flattening has rank six over Q. Inspect both projections.
     indices = list(product(range(4), repeat=4))
