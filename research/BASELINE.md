@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v716
+# 依存・一次文献・証明位置 — 2026-12-15 / v717
+
+## 位数八と十二の定スペクトル成分
+
+通常の定スペクトル成分で半単純位数8は全18、位数12は全2。通常全体の下界149。
+[二平面](../sections/graded_eighth_double_planes.tex)、[交代型](../sections/graded_twelfth_skew.tex)、[鉛筆型](../sections/graded_twelfth_pencil.tex)、[検算](guides/twelfth-skew.md)。
+内部の有限安定群の復元、量子特殊化、良還元を使用。固定as4の通常側総数を仮定しない。
+
 
 ## 定スペクトルの単純固有値と位数十六・八の重複固有値
 
