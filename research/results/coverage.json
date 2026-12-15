@@ -37489,6 +37489,87 @@
         "date": "2026-12-15",
         "scope": "Apply the proof of the forward-fiber lemma before assuming Frobenius. Distinguish rejection for AS from failure of the finite window."
       }
+    },
+    {
+      "id": "RAW-GRAPH-POLARIZATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接階数6と両側評価階数3以上なら四辺は同型グラフで、曲線グラフの各成分の次数は一定。一因子を固定した純関係は比例する。",
+      "proof": "sections/graph_cubic_automatic.tex:lem:raw-graph-polarizations",
+      "dependencies": [
+        "sections/finite_cubic_automatic.tex:lem:cubic-evaluation-before-frobenius"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The endpoint contraction identifies the evaluation kernel bundle. Handle unequal bidegrees and the plane case separately."
+      }
+    },
+    {
+      "id": "EXTRA-CUBIC-NEGATIVE-VECTOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同仮定で純三文字がなければ余分な三次テンソルから各成分に接する負の捩りの零点のないベクトル場が生じる。",
+      "proof": "sections/graph_cubic_automatic.tex:lem:extra-cubic-negative-vector",
+      "dependencies": [
+        "RAW-GRAPH-POLARIZATIONS",
+        "FIFTH-CUBIC-INCIDENCE",
+        "FINITE-CUBIC-AUTOMATIC"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Subtract two local lifts modulo the tautological line. Differentiate a pencil of tensors using the local hyperplane incidence argument."
+      }
+    },
+    {
+      "id": "GRAPH-CUBIC-AUTOMATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの隣接切断の階数6と全辺両側の評価階数3以上の下で三次交差の次元超過は連続する非零純関係と同値。",
+      "proof": "sections/graph_cubic_automatic.tex:thm:graph-cubic-automatic",
+      "dependencies": [
+        "EXTRA-CUBIC-NEGATIVE-VECTOR",
+        "RAW-GRAPH-POLARIZATIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use tangency on each reduced component. On a conic a nonsplit extension yields a generically surjective map to a bundle of negative degree."
+      }
+    },
+    {
+      "id": "RAW-GRAPH-TWO-EDGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同仮定では指定対辺の純関係不在、四辺の純関係不在、標準有限Frobenius条件は同値であり、正次元ならAS性とも同値。",
+      "proof": "sections/graph_cubic_automatic.tex:cor:raw-graph-two-edges",
+      "dependencies": [
+        "GRAPH-CUBIC-AUTOMATIC",
+        "POINTWISE-FOURTH-AUTOMATIC",
+        "FINITE-SINGLE-OVERLAP",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only the reverse implication in positive dimension uses the existing global necessity and graph sufficiency theorems."
+      }
+    },
+    {
+      "id": "RAW-OPPOSITE-MINORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二隣接階数6だけで対辺の四行列判定が使える。有限なら一つの三次交差で全次数検査に進める。",
+      "proof": "sections/graph_cubic_automatic.tex:cor:raw-opposite-minors",
+      "dependencies": [
+        "RAW-GRAPH-POLARIZATIONS",
+        "RAW-TENSOR-RECOGNITION",
+        "sections/unconditional_edge_finiteness.tex:cor:opposite-edge-finiteness",
+        "sections/unconditional_edge_finiteness.tex:lem:quartic-edge-support",
+        "sections/unconditional_edge_finiteness.tex:thm:unconditional-edge-finiteness"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the two perfect pairings prior to the Frobenius tests. Test all three outcomes on finite edges and preserve the direct fallback for failed graph tests."
+      },
+      "verification": [
+        "computations/verify_positive_rank_recognition.py"
+      ]
     }
   ]
 }

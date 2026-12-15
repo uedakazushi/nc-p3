@@ -516,7 +516,8 @@ verify_positive_rank_recognition.py
 `finite_rank_recognition.py` の通常実行と `--as-only` は対辺で分岐し、有限なら別に全次数検査を行う。
 
 `python3 computations/finite_rank_recognition.py --graph-profile INPUT.json`
-で三検査後、四辺の第一の点の評価で三次小行列式の階数20を確認する。
+でも二つの隣接階数6の後に対辺で分岐する。正次元なら四辺の第一の点の評価で三次小行列式の階数20を確認する。
+[三次交差の復元](../../sections/graph_cubic_automatic.tex)によりグラフ条件の下で有限なら一組、正次元なら最大四組の64行48列の階数44を調べる。グラフ条件失敗時には窓の内外を直接法で区別する。verify_positive_rank_recognition.py は六平方の超過、有限の正例と負例、多項式環で直接法と照合する。
 [両側への含意](../../sections/one_sided_cubic_test.tex)を用い、
 [一辺の最大小行列式](../../sections/maximal_minor_profile.tex)の六次で有限性、
 最大公約式で曲面以上を判定し、曲線なら八次で次数・種数・有限余長を求める。入力は

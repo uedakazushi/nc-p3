@@ -16,6 +16,7 @@ import replay_inputs
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    "cor:raw-tensor-recognition", "cor:finite-cubic-six",
     'cor:reflection-nonplanar-third', 'thm:reflection-ribbon-three',
     'thm:reflection-dihedral-scheme', 'cor:reflection-polygon-quartic',
     'thm:reflection-polygon-vertical', 'thm:reflection-additive-vertical',

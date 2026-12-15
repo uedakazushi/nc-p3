@@ -1,7 +1,9 @@
 """Exact tests for the positive-dimensional branch and the all-edge API."""
 from itertools import permutations
+from unittest.mock import patch
 
-from finite_rank_recognition import (I, cubic_ideal_test, evaluation_cubics,
+from finite_rank_recognition import (I, cubic_ideal_test, direct_intersections,
+                                     evaluation_cubics, finite_window, overlap_dimension,
                                      point_fibers, rank_three_everywhere,
                                      recognize, reduction, sparse, sp)
 from verify_finite_rank_recognition import binary_sample, change, symmetric_sample
@@ -49,6 +51,24 @@ def both_projections(w):
     return point_fibers(edges)
 
 
+def verify_raw(w, finite, overlaps, direct, as_result):
+    edges = []
+    t = w
+    for _ in I:
+        edges.append([sparse(col) for col in t.columnspace()])
+        assert len(edges[-1]) == 6
+        assert t.reshape(4, 64).rank() == 4
+        t = sp.Matrix(16, 16, [t[64*(i % 4)+i//4] for i in range(256)])
+    assert t == w and finite_window(edges) == finite
+    assert point_fibers(edges)
+    assert [overlap_dimension(edges, i) for i in I] == [overlaps]*4
+    assert direct_intersections(edges) == direct
+    with patch("finite_rank_recognition.direct_intersections", side_effect=AssertionError), \
+            patch("finite_rank_recognition.overlap_dimension", wraps=overlap_dimension) as check:
+        assert recognize(w, as_only=True) == as_result
+        assert check.call_count == (1 if finite else 4)
+
+
 def main():
     # Quaternion multiplication is invertible at all nonzero real points.
     # The two extra rows leave its rank drop over C unchanged.
@@ -68,6 +88,15 @@ def main():
     print("PASS: independent quaternion extension, constant kernel, dependent rows")
     poly = skew([[1]*4 for _ in I])
     quantum = skew([[2, 3, 5, 7], [1, 1, 11, 13], [1, 1, 1, 17], [1]*4])
+    # Six independent squares in general linear position. All four graphs
+    # are finite, but each cubic intersection has dimension six.
+    square = sp.Matrix(16, 6, lambda i, j: (j+1)**(i//4+i%4))
+    for six in (square*square.T, change(square*square.T)):
+        verify_raw(six, True, 6, False, "outside-X")
+    verify_raw(symmetric_sample(), True, 4, True, True)
+    verify_raw(binary_sample(False), True, 4, True, False)
+    verify_raw(poly, False, 4, True, True)
+    print("PASS: single finite overlap, four positive overlaps, direct comparison")
     bad = singular_extension()
     for name, w, result in [('zero', sp.zeros(16), 'outside-X'),
                             ('polynomial', poly, True), ('quantum', change(quantum), True),

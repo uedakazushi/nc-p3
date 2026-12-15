@@ -4,7 +4,7 @@ Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
 one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
-finite_axis_forms,finite_axis_boundary,trisecant_growth}.tex.
+finite_axis_forms,finite_axis_boundary,trisecant_growth,finite_cubic_automatic}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -153,7 +153,7 @@ def finite_edge_by_minors(rel):
 
 
 def finite_window(edges):
-    """Opposite relation spaces of a standard finite Frobenius window suffice."""
+    """For a tensor with both adjacent ranks six, opposite relation spaces suffice."""
     return (_minor_test(edges[2], 4) and _minor_test(edges[2], 4, reverse=True)
             and finite_edge_by_minors(edges[0]))
 
@@ -664,17 +664,22 @@ def walsh(edges, *, compare_lifts=False):
     return []
 
 
-def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
-    if w.shape != (16, 16) or any(x.is_Rational is not True for x in w):
-        raise ValueError("Expected a rational 16 by 16 flattening")
-    edges = []
-    for _ in I:
-        cols = w.columnspace()
-        if len(cols) != 6 or w.reshape(4, 64).rank() != 4:
-            return "outside-X"
-        edges.append([sparse(c) for c in cols])
-        entries = list(w)
-        w = sp.Matrix(16, 16, [entries[64*(i % 4)+i//4] for i in range(256)])
+def overlap_dimension(edges, i):
+    """Kernel dimension of the 64 by 48 sum of adjacent inclusions over QQ."""
+    matrix = fmpq_mat(64, 48)
+    for j, rel in enumerate(edges[i]):
+        for k, value in rel.items():
+            for u in I:
+                matrix[4*k+u, 4*j+u] = value
+    for j, rel in enumerate(edges[(i+1) % 4]):
+        for k, value in rel.items():
+            for u in I:
+                matrix[16*u+k, 24+6*u+j] = value
+    return 48-matrix.rank()
+
+
+def direct_intersections(edges):
+    """Reference test, also used when fibers fail and outside-X is needed."""
     for i in I:
         for n, expected in [(3, 4), (4, 1)]:
             spaces = [sp.Matrix(6, 16, lambda a, b: edges[(i+j) % 4][a].get(b, 0)).nullspace()
@@ -683,11 +688,41 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
                 sp.eye(4**j), sp.Matrix.hstack(*s).T, sp.eye(4**(n-2-j)))
                 for j, s in enumerate(spaces)))
             if 4**n-rows.to_DM().rank() != expected:
+                return False
+    return True
+
+
+def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
+    if w.shape != (16, 16) or any(x.is_Rational is not True for x in w):
+        raise ValueError("Expected a rational 16 by 16 flattening")
+    edges = []
+    for _ in I:
+        cols = w.columnspace()
+        if len(cols) != 6:
+            return "outside-X"
+        edges.append([sparse(c) for c in cols])
+        entries = list(w)
+        w = sp.Matrix(16, 16, [entries[64*(i % 4)+i//4] for i in range(256)])
+    finite = finite_window(edges)
+    graph = finite or point_fibers(edges)
+    if graph:
+        starts = (0,) if finite else I
+        if any(overlap_dimension(edges, i) != 4 for i in starts):
+            return "outside-X"
+    else:
+        # Graph failure excludes AS. Keep the distinction between non-AS
+        # Frobenius windows and inputs outside the window parameter space.
+        tensor = w
+        for _ in I:
+            if tensor.reshape(4, 64).rank() != 4:
                 return "outside-X"
+            tensor = sp.Matrix(16, 16, [tensor[64*(i % 4)+i//4] for i in range(256)])
+        if not direct_intersections(edges):
+            return "outside-X"
     if profile:
-        return graph_profile(edges[0]) if point_fibers(edges) else "failed-point-fibers"
-    if not finite_window(edges):
-        return point_fibers(edges) if as_only else "positive-dimensional"
+        return graph_profile(edges[0]) if graph else "failed-point-fibers"
+    if not finite:
+        return graph if as_only else "positive-dimensional"
     g, h = axis(w, 0), axis(w, 1)
     if g is not None and h is not None:
         memberships = bisymmetric(w)
