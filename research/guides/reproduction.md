@@ -4,6 +4,11 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 固定有限辺の補完
+
+関連検算は `python3 scripts/replay_classification.py --extended --only verify_isolated_edge_descent --only verify_isolated_linear_completion --only verify_finite_pure_relation_locus --workers 2 --bind-sources --run /tmp/ncp3-fixed-finite` を新規出力先で実行する。
+[長さ六](../../sections/pure_six_growth.tex)の直接検算は有理数上で $F=t^6$ と $F=\prod_{a=0}^5(t-a)$ を使い、全位置で $1,t,t^2,t^3$ を取る。$R_{(i,j),k}$ を $t^{i+j}$ の $F$ による剰余の $k$ 次係数とする。$B$ の階数は54である。根を重複込みで0から番号付けし、三根を零点とするモニック三次式と残り三根の三次式を点対とする。第一の印を012、第二を012、013、345の順にして[二印行列](../../sections/finite_completion_fibres.tex)の階数は一点集中で36、36、36、六点で36、37、39となる。両商への射影は列行列の転置の核の基底を行に並べる。分母六方向を除く前の81行54列でSymPyの `to_DM().rank()` を使える。この標本はスキーム等式や全次数の証明に用いない。
+
 ## 二印による四移動
 
 [二印の行列](../../sections/two_point_shift_recovery.tex)の関連検算は `python3 scripts/replay_classification.py --extended --only verify_isolated_edge_descent --only verify_isolated_linear_completion --only verify_universal_edge --workers 2 --bind-sources --run /tmp/ncp3-two-mark` を新規出力先で実行する。

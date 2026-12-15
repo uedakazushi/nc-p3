@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 有限辺からの全補完
+
+[有限辺の補完](../../sections/finite_completion_fibres.tex)では、二印の一方を固定し、他方を全閉点で動かして最小階数を探す。非空なら最小点は一つである。核の一般元で開条件を検査し、核が二次元以上なら全補完がASから外れる。核直線の場合だけ復元後の全次数判定へ進む。[純関係の枝](../../sections/pure_six_growth.tex)はKoszul性で除けない。
+
 ### 二印による四移動
 
 [二印の行列](../../sections/two_point_shift_recovery.tex)は二切断階数6と全辺のグラフ条件下で、一始点の四次値35から固定点を経ずに一辺の同型を延長する。第二の印を任意に固定し、第一の印を最大小行列式で解いて核直線を取る。復元後のAS判定は別途行う。

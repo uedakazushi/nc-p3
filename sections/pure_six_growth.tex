@@ -1,0 +1,110 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{余分な三次交叉を持つ窓の全次数}
+\label{sec:pure-six-growth}
+
+二切断階数6で全辺がグラフである窓では、Koszul性を通過しても
+三次交叉を調べる必要がある。余分な交叉のある枝は実際に全てKoszulであり、
+その成長は明示できる。長さ六が一点に集中する場合も含める。
+
+\begin{lemma}[一般の二次元部分空間の移動]\label{lem:pure-six-moving-pencil}
+$D$ を長さ六の曲線状スキームの座標環、$U\subset D$ を任意の長さ四の
+商に同型に写る四次元部分空間とする。二つの有理写像
+\[
+ U\times U\dashrightarrow D,\quad(x,y)\longmapsto y/x,\qquad
+ D\dashrightarrow\Gr(2,U),\quad t\longmapsto K_U(t)=\{z\in U:tz\in U\}
+\]
+はいずれも支配的である。第一の写像では $x$ を単元に取る。
+\end{lemma}
+\begin{proof}
+$D$ は一変数の切断多項式環の直積なので、各因子の最高係数の和による
+完全積対合を取れる。$U^\perp$ は任意の長さ二の商に同型に写る。
+実際、余長二のイデアル $I$ の零化イデアルは長さ二であり、
+$U$ はその零化イデアルで割った長さ四の商に全射する。
+従って $I\cap U^\perp=0$ である。
+
+$U^\perp$ の一般元は単元なので、積対合を単元で調整し
+$U^\perp=\langle1,g\rangle$ とする。$g$ は異なる点で値が異なり、
+各重複因子で一次係数が非零だから $D=k[g]$ である。
+$K_U(t)$ の直交補は $\langle1,g,t,gt\rangle$ であり、
+$t=g^3$ でこれらは独立である。さらにこのとき $K_U(t)$ には単元がある。
+実際、冪基底で $g^5$ の係数を取る汎関数は全ての局所socleで非零である。
+これは積対合が反対角に1を持ちその手前が零だからである。
+この汎関数を元の完全対合で表す単元は $1,g,g^3,g^4$ と直交する。
+従って一般の $t$ に対し $K_U(t)$ は単元 $x$ を含む二平面であり、
+$y=tx$ とすれば第一の支配性を得る。
+
+一般の $t$ で $1,g,g^2,t,gt,g^2t$ は独立である。やはり $t=g^3$ が証人となる。
+従って $s,gs\in\langle1,g,t,gt\rangle$ を満たす $s$ は
+$\langle1,t\rangle$ に限る。$K_U(s)=K_U(t)$ となるファイバーは
+この二次元空間の非空開部分なので、像の次元は $6-2=4$ となる。
+\end{proof}
+
+\begin{theorem}[長さ六の積の線型分解]\label{thm:pure-six-linear-resolution}
+各位置で前補題の条件を満たす $U_i\subset D$ を取り、
+\[
+ E_{i,i}=k,\qquad E_{i,i+1}=U_i,\qquad E_{i,i+n}=D\quad(n\ge2)
+\]
+とし積を $D$ の積とする。この $\ZZ$-代数は一次生成、二次、Koszulである。
+位置間の周期性は不要である。
+\end{theorem}
+\begin{proof}
+$P_i=E_{i,*}$ とし、二平面 $W\subset U_i$ の生成する部分加群を $J_i(W)$ とする。
+一般の順序付き基底 $x,y$ を取り $t=y/x$ とする。
+補題\ref{lem:pure-six-moving-pencil}より $x$ は単元で、
+$W'=K_{U_{i+1}}(t)$ は一般の二平面である。従って
+\[
+ \dim(WU_{i+1})=\dim(U_{i+1}+tU_{i+1})=8-2=6 .
+\]
+よって $J_i(W)$ は長さ二以上の全成分を含む。特に $E$ は一次生成である。
+写像 $P_{i+1}^{\,2}\to J_i(W)$ を $(a,b)\mapsto xa+yb$ とすると、
+核は第二成分で $J_{i+1}(W')$ に同型に写る。
+実際、長さ零の入力で核は零、長さ一では $a=-tb$ より $b\in W'$、
+長さ二以上では任意の $b\in D$ を取れる。ここで $W'$ でも
+$W'U_{i+2}=D$ を使った。
+
+従って任意に指定した有限段数まで、一般の $J_i(W)$ は線型分解を持つ。
+厳密には段数で帰納し、次段の良い非空開集合を順序付き基底の空間へ引き戻す。
+上の二つの支配性で非空開であり、基底を忘れる開写像で再び非空開を得る。
+可算個の開集合の共通点は必要ない。
+
+頂点単純加群を $S_i$ とする。正長部分 $P_i^+$ について
+\[
+ 0\longrightarrow J_i(W)\longrightarrow P_i^+
+   \longrightarrow S_{i+1}^{\,2}\longrightarrow0,\qquad
+ 0\longrightarrow P_i^+\longrightarrow P_i\longrightarrow S_i\longrightarrow0
+\]
+を使う。全 $i$ の $S_i$ が第 $r$ 段まで線型なら、第一列のTor完全列で
+$P_i^+$ は頂点 $i+1$ から第 $r$ 段まで線型である。
+第二列で $S_i$ は第 $r+1$ 段まで線型となる。第零段から帰納でき、
+順序を逆にして左側も従う。第二段の線型性から関係は二次で生成される。
+\end{proof}
+
+\begin{corollary}[グラフ条件下のKoszul窓の二分法]\label{cor:pure-six-koszul-dichotomy}
+二切断階数6、全辺のグラフ条件の下で、ある $\dim W_{i,3}>4$ なら
+元の代数 $A$ も二次双対もKoszulであり、全始点で
+\[
+ \dim W_{i,n}=6\quad(n\ge2),\qquad
+ \dim A_{i,i+n}=3\cdot2^n-2\quad(n\ge0).
+\]
+従ってこのグラフ条件下のKoszul窓は、標準左右AS正則なものとこの指数成長枝に尽きる。
+特に一始点で四次値が46未満なら標準有限Frobenius条件が従う。
+\end{corollary}
+\begin{proof}
+正次元の場合は定理\ref{thm:raw-positive-automatic}で既に標準ASである。
+有限の場合は系\ref{cor:finite-pure-dichotomy}を使う。余分な交叉があれば
+定理\ref{thm:pure-six-classification}の表示で $U_i=f_i(V_i^*)$ を取る。
+$R_i$ は隣接積の転置像なので、定理\ref{thm:pure-six-linear-resolution}の
+二次性から $A^!=E$ である。Koszul双対性は各有限区間で線型分解の
+斉次部分を双対化すれば使える。実際、右Koszul複体の項は双対代数の
+成分の双対と元の代数の成分とのテンソル積であり、双対化すると逆順の
+左Koszul複体になる。従って $A$ もKoszulである。
+各開始位置で同じ次元列を持つ $E$ から、完全列の交代和により
+\[
+ \sum_{n\ge0}\dim A_{i,i+n}z^n
+ =\left(1-4z+\frac{6z^2}{1+z}\right)^{-1}
+ =\frac{1+z}{(1-z)(1-2z)}
+\]
+を得る。残る枝では有限Frobenius性が成立し、Koszulなら相補次数の完全対合で
+左右の線型分解の双対が互いに移り、標準AS条件を得る。四次値の主張には
+残る枝でのKoszul性は使わない。
+\end{proof}
