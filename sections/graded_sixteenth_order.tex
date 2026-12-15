@@ -1,0 +1,83 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{位数十六での固有直線の強制}
+\label{sec:graded-sixteenth-order}
+\begin{theorem}\label{thm:no-stationary-sixteen}
+中山の半単純部分が線型位数十六である定スペクトル成分は存在しない。
+\end{theorem}
+\begin{proof}
+単純スペクトルは補題\ref{lem:simple-stationary-equations}で除いた。
+補題\ref{lem:primary-nakayama-support}で半単純化し、
+二重固有空間を $U$、他の二文字を $b,c$ とする。
+先頭を末尾に回す倍率を順に $l,m,n$ と書く。
+原始十六乗根を $q$ とすれば $l=-q^{-1}$ は原始十六乗根で、
+他の二つも指数が奇数なので $l$ の対応する冪である。
+補題\ref{lem:stationary-spectrum-filter}の残存表から、次の三行だけを調べる。
+文字種の列は巡回を除き、$U$ の各位置には独立に二文字を入れる。
+\[
+\begin{array}{c|c|l|l}
+ (m,n)&(r_2,r_6,r_{10},r_{14})&\text{最高語の型}&\text{二次元の混合関係}\\\hline
+(l^5,l^9)&(1,2,2,1)&UUbc,\ UUcb,\ UbUc,\ Ubbb,\ bccc&Ub,bU\\
+(l^5,l^{13})&(2,1,1,2)&UUUc,\ Ubbb,\ Ubcc,\ Ucbc,\ Uccb&Uc,cU\\
+(l^9,l^{13})&(2,1,1,2)&UUUc,\ Ubbc,\ Ubcb,\ Ucbb,\ bccc&Uc,cU
+\end{array}
+\]
+実際、文字の指数和が法十六で零となる条件で列挙できる。
+各行で $U$ を一文字種とした三つの文字数は全て必要である。
+一つでも欠ければ等固有値の差を加えても階数が四にならないからである。
+最後の列はその対の和で許される全空間で、純関係がないこと
+（定理\ref{thm:all-as-semistable}）から混合関係は可逆なグラフになる。
+従って切断で $Ub$ の行から $bU$ の行へ、または $Uc$ の行から $cU$ の行へ
+左から掛ける可逆行列 $H$ がある。単冪部分はこのグラフを保つので
+$U$ 上で $H$ と可換である。
+
+\paragraph{第一行。}
+$A_{ij}=W_{ijbc},\ C_{ij}=W_{ibjc},\ P_i=W_{ibbb}$ と置く。
+$bc,cb$ は階数一の関係なので $W_{ijcb}=n^{-1} A_{ij}$ である。
+比は $W_{cbcc}=n^{-1} W_{bccc}$ から決まり、どの隣接位置にも使える。
+$U$ 上の任意の非零共変ベクトルでの左評価は三次元以上を要する。
+$UU$ 部分は $A$ の倍数だけなので $A$ は可逆である。
+列を $Uc,cU,bb$ の順にするとグラフ条件は
+\[
+ H\begin{pmatrix}C&l A^t&P\end{pmatrix}
+   =\begin{pmatrix}(mn)^{-1} A&l C^t&m^{-1}P\end{pmatrix}.
+\]
+従って $HAH^t=l^2 A$ であり、$H$ は $P\ne0$ を固有値 $m^{-1}$ で保つ。
+$m^{-2}\ne l^2$ だから、非退化性から他方の固有値は $l^2 m$ である。
+この固有基底で $A$ と $C=AH^t$ は反対角、$P$ は一文字だけに乗る。
+
+\paragraph{第二、第三行。}
+$T_{ijk}=W_{ijkc}$ とし、$M=nl^2 H$ とすれば
+\[
+                  T_{ijk}=\sum_a M_{ia}T_{jka}
+\]
+である。実際、列 $jk$ で $W_{cijk}=n^{-1}T_{ijk}$、
+$W_{icjk}=l^2T_{jki}$ となる。
+第二行では $bb,cc$ の関係が一本で両係数とも非零である。
+$W_{ibbb}$ の隣接する $bb$ のいずれを $cc$ に替えても同じ倍率だから、
+$W_{ibcc}=W_{iccb}=P_i$ と書け、$P\ne0$ である。
+$Q_i=W_{icbc}$ と置けば、列 $bc,cb$ から
+$HP=n^{-1}Q,\ HQ=n^{-1}P$ を得る。
+従って $M$ は $l^2$ または $-l^2$ を固有値に持つ。
+第三行では第一行と同じ $bc,cb$ の比により
+\[
+          W_{ibbc}=P_i,\quad W_{ibcb}=n^{-1}P_i,\quad W_{icbb}=n^{-2}P_i
+\]
+で $P\ne0$ となる。列 $bb$ で $H(n^{-2}P)=n^{-1}P$ だから
+$M$ は $n^2l^2=l^{12}$ を固有値に持つ。
+
+いずれの場合もこの固有値 $\alpha$ の位数は八または四である。
+$T$ は $M^{\otimes3}$ で固定され、$U$ の一つの直線の三乗に収まらない。
+実際、収まればその直線を殺す共変ベクトルで $UU$ 射影が消え、
+評価次元が二以下になる。従って $\alpha^3\ne1$ より他方の固有値
+$\beta$ は異なり、$\alpha^2\beta=1$ または $\alpha\beta^2=1$ が必要である。
+両方は起こらず、$\beta^3=1$ も起こらない。
+よって $T$ の文字数はこの固有基底で一種類である。
+第二行の $P,Q$ が独立なら $\beta=-\alpha$ となって上のどの積も一にならない。
+従って両行とも $P$ は一つの固有直線に属し、第二行で $Q$ もそこに入る。
+
+以上により三行とも $H$ の固有値は相異なり、可換な単冪部分は恒等である。
+固有基底で出現する文字数は四文字に対して三種類しかない。
+直交する非零の余指標のtwistで中山特性多項式が動く
+（補題\ref{lem:top-character-spectral-twist}）ため、定スペクトル成分の
+一般点にはなり得ない。
+\end{proof}

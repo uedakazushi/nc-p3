@@ -4,7 +4,7 @@
 
 続いて整数Hermite形、Smith形と円分体の根の指数で計算する。35行の全ての四元部分集合を列置換で縮約し、純四乗と二語反復の巡回条件、各和の関係次元と評価階数を使う。24次までの群環検査は `computations/verify_nakayama_support_bound.py` の positive と同じ必要条件だけを使う。一般に固有値が重なるときは単冪を戻す可能性があるため、共鳴語に等号の行も足して階数を計算する。
 
-単純スペクトルについては巡回軌道の全ての非空部分集合をマスクで列挙する。出力は位数、四固有値の指数、斜線の後に関係の逆指標対の三指数、台と評価階数の検査に残る個数、単項式及び二項式の消去後の個数。項の個数は行列式展開で相殺する前に数える。三項以上を無視する場合は上界に限る。位数7,14,20,28については各残存支持で三項以上の式がないことも確認し、正重み、原始根の取り替えで得る多重集合数、Smith因子積、六つの置換語以外の巡回代表を出力する。最後の remaining 行は未決定の候補の全入力である。原始根を固定して全ての成分を数えるときは単元倍の異なる多重集合を全て戻す。
+単純スペクトルについては巡回軌道の全ての非空部分集合をマスクで列挙する。出力は位数、四固有値の指数、斜線の後に関係の逆指標対の三指数、台と評価階数の検査に残る個数、単項式及び二項式の消去後の個数。項の個数は行列式展開で相殺する前に数える。三項以上を無視する場合は上界に限る。位数7,14,20,28については各残存支持で三項以上の式がないことも確認し、正重み、原始根の取り替えで得る多重集合数、Smith因子積、六つの置換語以外の巡回代表を出力する。最後の remaining 行はこの段階で残る32候補の全入力である。単純スペクトルは[次の検査](simple-stationary.md)で尽くす。原始根を固定して全ての成分を数えるときは単元倍の異なる多重集合を全て戻す。
 
 ```sh
 python3 - <<'PY'
@@ -152,8 +152,8 @@ def charts(n,x,b):
     return V,wt,index,P,R,S
 
 
-def filter_chart(n,x,b,I,P,R,t):
-    eq=[]; multi=0
+def equations(n,x,b,I,P,R,t):
+    eq=[]; higher=[]
     for s,h in R.items():
         if s>(-s)%n:continue
         for ar in combinations(P[s],h+1):
@@ -168,8 +168,15 @@ def filter_chart(n,x,b,I,P,R,t):
                 if len(terms)==2:
                     (a,u),(b1,v)=terms
                     eq.append([a.count(j)-b1.count(j) for j in t]+[(v-u+n)%(2*n)])
-                if len(terms)>2:multi+=1
+                if len(terms)>2:higher.append(terms)
     eq.append([0]*len(t)+[2*n])
+    return eq,higher
+
+def filter_chart(n,x,b,I,P,R,t):
+    ans=equations(n,x,b,I,P,R,t)
+    if ans is None:return None
+    eq,higher=ans
+    multi=len(higher)
     H=fmpz_mat(eq).hnf()
     if any(r[-1]%(2*n) and not any(r[:-1]) for r in H.tolist()):return None
     import math
