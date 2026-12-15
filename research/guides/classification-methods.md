@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 一辺の係数計算と二成分の交叉
+
+[印の有限代数](../../sections/edge_mark_algebra.tex)では入力体と出力の係数を区別する。印なしの出力では四次エタール代数が使える。[反転とWalshの交叉](../../sections/reflection_clean_intersection.tex)の滑らかさは他成分が通る点を含むが、全階数スキームの滑らかさは含意しない。
+
 ### 反転成分の判定
 
 [二重交代化](../../sections/reflection_edge_rank.tex)はAS辺で階数20または21である。前者の核が両対称窓を復元し、反対階数6なら反転成分の特異部分である。任意の六平面から始める場合は核形式の可逆性、評価下界と有限例外の検査を加える。

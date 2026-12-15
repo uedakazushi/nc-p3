@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 有理な固定印からの復元
+
+`python3 computations/marked_edge_completion.py INPUT.json` は `rows` に長さ16の独立な六行、`point` に第一点四成分を取る。いずれも整数または有理数文字列。`marked_tensor` は位置12に与えた辺を持つ0123順の四テンソルで、`null` は指定印での不成立。`--finite-support` では印不要で、非有限なら `null`、有限なら被約台の多項式と四座標を昇冪順で返す。`python3 computations/verify_marked_edge_completion.py` で二印比較と重複も検算する。[一般の降下と探索](../../sections/edge_mark_algebra.tex)は証明による。
+
 ### 全域での一辺の認識
 
 [固定スキームと主束](../../sections/universal_edge_extension.tex) の順に左右の評価、
