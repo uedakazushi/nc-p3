@@ -1,0 +1,249 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{位数三と六の対称切断と二重固有値の鉛筆}
+\label{sec:graded-symmetric-pencil}
+補題\ref{lem:stationary-spectrum-filter}のうち指数 $(1,1,2,0)$ を法三で、
+$(1,1,5,3)$ を法六で取る。順に $U,b,c$ とし、
+補題\ref{lem:primary-nakayama-support}で単冪を外す。
+回転倍率は $l,m=l^{-1},n=l^3$ で、$l^2+nl+1=0$、
+$n=-1,1$ の順である。第\ref{sec:graded-twelfth-pencil}節と同じ文字で
+$T,A,C,e,S,Q,V$ を書く。二つの表のうち第二はそのままである。
+第一は対称となり $C=C^t$、最下行は $(S^t,V^t/m,W_{cccc})$ となる。
+$n=1$ のとき $W_{cccc}=0$ を要する。
+
+\begin{lemma}\label{lem:symmetric-pencil-span}
+$A,C$ は可逆で、$T$ の両端の縮約 $L,R$ は第二の表の $UU$ 射影である二次元鉛筆 $D$ に入る。
+$D$ 上の二つの線型形式 $\beta,\gamma$ と $K=A C^{-1}$ により
+\[
+\begin{gathered}
+ A\in D,\quad S=L\beta,\quad Q=L\gamma=l^2R\beta,\quad V=l^2R\gamma,
+ \quad e=l^2\beta(A),\quad \gamma(A)=m\beta(A),\\
+ K A^t=m C,\quad K^2=m A A^{-t},\quad
+ V=K S,\qquad W_{cccc}=S^t C^{-1}S .
+\end{gathered}
+\]
+$L,R$ はともに階数二、または $n=-1$ で次の一表示である。
+\[
+ T=x(x+y)y,\quad A=xx-yy,\quad C=m(xy+yx),\quad
+ S=x,\quad Q=0,\quad V=-l y,\quad e=-l^2.
+\]
+\end{lemma}
+\begin{proof}
+定理\ref{thm:all-as-semistable}を使う。
+第二の表の議論は補題\ref{lem:twelfth-pencil-span}と同じで、
+$UU$ 射影 $D$ は二次元であり、残る二列は上記の形式で定まる。
+$L,R$ の階数はともに一かともに二である。
+
+第一の表を二次元の非退化対称形式のGram行列と見る。
+$C$ が特異なら $Ub,bU$ のそれぞれが高々一直線を張る。
+$A=0$ なら第二の表の $bb$ 行が零で、$b$ の左評価は
+$bU,bc$ から高々二次元しか得られない。
+従って $A=u v^t$ が階数一で $Ub,bU$ の射影はそれぞれ $v,u$ の直線となる。
+$C$ が可逆の場合は第一の表の階数二から $K A^t=m C$ と残りの式を得るので
+$A$ も可逆である。
+
+両縮約が階数二なら補題\ref{lem:twelfth-pencil-span}の鉛筆の議論から
+\[
+ D=\langle xx,yy\rangle,\quad \langle xy,yx\rangle,\quad
+ \langle xx,xy+r yx\rangle\ (r\ne0)
+\]
+のいずれかである。$A$ が階数一なら $v$ を殺す左評価で $D$ の像が
+一次元以下なので不可能である。
+
+両縮約が階数一の場合、同補題と同様に $T=x\otimes a\otimes y$、
+$a=x+y$、$A=\mu x a+\nu a y$ で $\mu\nu\ne0$ となる。
+実際、両端が比例すればその直線を消す評価で $Uc$ と $D$ の非零元が消え、
+中央が一端と比例すれば $D$ に共通の片側因子がある。
+また $A$ が特異なら $v$ を消す左評価か $u$ を消す右評価が
+$D$ の一方の生成元も消す。
+ここで $Q=0$ より $\gamma(ay)=\beta(xa)=0$、
+$\gamma(A)=m\beta(A)$ と純関係排除から
+$\gamma(xa),\beta(ay)$ は非零である。
+$z=\nu/\mu$ とすると $V=KS$ より $Kx=l^2 m z y=l z y$ を得る。
+$z\ne-1$ なら $A A^{-t}$ との可換性で
+\[
+ K=l\begin{pmatrix}0&-1\\z&-1-z\end{pmatrix}.
+\]
+$K A^t$ の対称性と $K^2=m A A^{-t}$ の右上から
+$z^2=-1,\ l^3z=1$ となり矛盾する。
+$z=-1$ なら $K^2=m I$ と対称性で $Ky=l x$ となり $l^3=-1$ となる。
+$T,A,S$ の各倍率は $U,b,c$ の倍率と全体倍率で任意に指定できる。
+$\mu=1,\ \beta(ay)=1$ として主張の表示を得る。
+\end{proof}
+
+以下、両縮約の階数が二の場合に $M=R L^{-1}$ とし、$L,R$ は同じ鉛筆基底を使う。
+純関係を避けるには $S\ne0$ が必要であり
+\[
+            Q=l^2 M S,\qquad K S=l^4 M^2 S .                 \tag{1}
+\]
+文中の行列式、三次元数及び存在検査の計算は
+\path{research/guides/symmetric-pencil.md} にまとめる。
+
+\begin{lemma}\label{lem:symmetric-pencil-roots}
+両縮約の階数が二である定スペクトル成分の一般点の候補は次の二系列に限られる。
+\begin{enumerate}
+\item $n=-1$ では
+\[
+\begin{gathered}
+ T=xyx+yxy\quad \text{または}\quad xxy-xyx+yxx,\qquad A=xy-yx,\quad S=(t,1)^t,\\
+ K=l^4\begin{pmatrix}kt-1&2t-kt^2\\k&1-kt\end{pmatrix}.
+\end{gathered}
+\]
+\item $n=1$ では $D=\langle xy,yx\rangle$ で
+$T=xyx+yxy,\ A=xy+yx,\ K=l I,\ S=x$ である。
+\end{enumerate}
+ここで $t,k$ はスカラーである。いずれも単冪部分は恒等である。
+\end{lemma}
+\begin{proof}
+まず二つの単根を持つとき、$T$ は基底の倍率で $xxx+yyy$ または $xyx+yxy$ である。
+どちらも $M^2=I$ だから $l^8$ が $K^2$ の固有値となる。
+前者の $A$ は対角で $l^8=m$ より $n=1$ を要する。
+後者で $A$ を $xy+r yx$ に規格化すると、
+$A A^{-t}=\operatorname{diag}(1/r,r)$ なので $r=n$ となる。
+$r=-1$ なら $K^2=-mI$ であり、$K A^t$ の対称性は $\operatorname{tr}K=0$ を与える。
+このとき $\gamma(A)=m\beta(A)$ は自動的に成り立つ。実際 $M$ は交換で
+$l^2=-m$ である。交換で $S$ の第二成分を非零にできる。
+$S$ の倍率は $U,b,c$ の倍率で $T,A$ の係数を保ちながら自由に調整できる。
+(1) とトレースから第一項の表示を得る。
+
+$n=1$ では $A$ は対称で $K$ は $A^{-1}$ に関し自己共役である。
+$W_{cccc}=0$ より固有ベクトル $S$ が等方である。
+$K^2=mI$ なので二つの異なる固有値を持てず $K=l I$ となる。
+$D=\langle xy,yx\rangle$ なら $S$ は座標軸上なので交換と倍率で第二項を得る。
+$D=\langle xx,yy\rangle$ では同様に $A=xx-t^2 yy,\ S=(1,t)^t$ となる。
+しかし二文字切断の各行を両側から一文字で延長した $128$ 行 $64$ 列の行列は
+$\mathbb Q(l,t)$ 上で階数 $42$ である。成分は $t$ の多項式なので
+全特殊値で三次元数が $22$ 以上となり不可能である。
+単根の場合に単冪が自明なのは二直線が保たれるためである。
+
+次に重根型とする。第\ref{sec:graded-twelfth-pencil}節と同じく
+\[
+ T=w xxx+xxy+r xyx+r^2 yxx,\quad A=f xx+xy+r yx,\quad
+ L=\begin{pmatrix}w&1\\r^2&0\end{pmatrix},\quad
+ R=\begin{pmatrix}w&r\\1&0\end{pmatrix}.
+\]
+$\gamma(xx)=l^2\beta(xx)/r^2$ なので純関係排除から $\beta(xx)\ne0$ である。
+倍率でこれを一とする。$r=1$ なら $M=I$ だから、先と同様に
+$n=1,K=l I$ である。$r=-1$ なら $K^2=m A A^{-t}$ は
+$f\ne0$ のとき非自明なJordan型である。このとき $K$ は上三角で
+対角が等しいが、$K A^t$ が対称なら対角は逆符号でなければならない。
+従って $f=0$ となる。$y$ に $x$ の倍数を足して $w=0$ とすると
+$M=\operatorname{diag}(-1,1)$、従って $l^8=-m$ より $n=-1$ となる。
+(1) とトレースより第一項の表示を得る。単冪は $xx$ と $T$ を保つので自明である。
+
+$r^2\ne1$ なら $K$ は $A A^{-t}$ と可換で上三角となる。
+$K A^t$ の対称性と平方の式から
+\[
+ K=k_0\begin{pmatrix}1&f(r-1)/(r+1)\\0&r\end{pmatrix},\quad
+ k_0^2=m/r .
+\]
+(1) の第二成分から $k_0=l^4/r^5$、よって $r^9=n$ である。
+$r^3\ne n$ で $1+r+r^2=0$ となり得るかに注意する。
+$r^9=n$ ならこの等式から $n=1=r^3$ なので、今は起こらない。
+従って $y$ に $x$ の倍数を足し $w=0$ とできる。
+$\beta=(1,t)^t$ とすると (1) の第一成分と $\gamma(A)=m\beta(A)$ は
+\[
+ \begin{pmatrix}
+ k_0-l^4 r^2 & k_0 r^2 (r-1)/(r+1)\\
+ l^2r-m & l^2/r^2-m
+ \end{pmatrix}\binom{t}{f}=0 .
+\]
+行列式の分子と $r^6+n r^3+1,l^2+nl+1$ の生成するイデアルは
+両符号で単位イデアルとなる。よって $t=f=0$ である。
+$C$ は反対角、$W_{cccc}=e=0$ なので文字数は $x^2yc,xyb^2,ybc^2$ のみである。
+$xx,A$ を保つ単冪は自明で、補題\ref{lem:top-character-spectral-twist}に反する。
+
+残りは $r^3=n$ であり、先に保留した $r=1$ も含む。
+$y$ で先頭を縮約した三次の三つの巡回の係数は
+\[
+\begin{array}{c|ccc}
+ &\text{代表}&\text{一回転}&\text{二回転}\\\hline
+ xxc&r^2&lr&l^2\\
+ bbx&l&1/k_0&r\\
+ ccb&l^4/r^2&l^2&r^2
+\end{array}
+\]
+である。$r=1$ でも $k_0=l^4/r^5=l$ が使える。
+倍率はいずれも $l/r$、その三乗は一なので
+定理\ref{thm:twelfth-pencil-exclusion}の最後と同じ純関係を得て矛盾する。
+\end{proof}
+
+\begin{theorem}\label{thm:symmetric-pencil-count}
+位数三で二重固有値が原始三乗根である定スペクトル成分は四つで、
+十七次元と十五次元が各二つである。位数六で二重固有値が原始六乗根である
+定スペクトル成分は二つで、ともに十五次元である。
+通常成分全体の下界は百五十五となる。
+\end{theorem}
+\begin{proof}
+まず補題\ref{lem:symmetric-pencil-span}の階数一の場合と
+補題\ref{lem:symmetric-pencil-roots}の二系列が実際にAS点を与えることを示す。
+後者の第一項ではまず重根で $t=k=1$ とする。
+三表示とも補題の式を満たす。これで二つの表は階数二である。
+第一は $C$ を使う消去、第二は $D$ 上のグラフで確認できる。
+$n=-1$ では $W_{cccc}=0$ は $A$ が交代で $KS=l^4 S$ である場合、
+または階数一表示の $C$ からも分かる。
+
+\paragraph{存在の検算。}
+$\mathbb Q(l)$ で最高を巡回展開する。
+$97$ を法とし $n=-1,1$ に順に $l=36,35$ を使う。
+三表示とも一文字切断の階数は四であり、六関係の左右一文字延長の和は階数
+$48-4$、最高の一文字縮約四本の左右一文字延長の和は階数 $32-1$ を持つ。
+従って標数零で三次、四次の交叉次元は高々四、一であり、
+縮約と最高そのもので等号になる。各始点は回転で同じである。
+これで定理\ref{thm:frobenius-tensor-reconstruction}の仮定を満たす。
+さらに片側の評価の三次小行列式は法 $97$ で階数二十を持ち、
+系\ref{cor:all-rank-recognition}の第一検査を通る。
+階数一表示では辺の極大小行列式の全二次単項式倍の階数は
+$\mathbb Q(l)$ で五十六なので、正次元でAS正則となる。
+
+残る二表示は、位置零に $\operatorname{diag}(l^2,l^2,n l,1)$ を作用させると
+零と二の交換に対称である。一と三についても回転で同様の同定がある。
+対称二次上での反対核の二元を $q_1,q_2$ とし、
+双対変数を同じ文字で書くと次の通りである。
+\[
+\begin{array}{c|cc|c}
+ n&q_1&q_2&\det\operatorname{Hess}(q_1+u q_2)\\\hline
+ -1&l(x^2-xy)+bc&xb+yb+c^2&l(l-8u^3)\\
+ 1&-l(xy+y^2)+bc&-xb+c^2&l(l+4u^3)
+\end{array}
+\]
+実際にこの二元が消え、法 $97$ で反対階数は八なのでこれで尽きる。
+同次化した四次式は無限遠を含め重根がない。
+辺が有限なら補題\ref{lem:finite-cone-binary}によりAS正則であり、
+正次元でも既に第一検査を通っている。
+
+\paragraph{重根から単根へ。}
+$n=-1$ の単根表示は $S\ne0$ と $K$ で定まり、
+$K/l^4$ は $S$ を固定するトレース零の対合である。
+$\beta=L^{-1}S$ と $\gamma=L^{-1}Q$ を用いれば二つの表の階数条件は自動的である。
+この族は基底変換込みで既約である。重根表示もこの族の閉包に入る。
+実際、$z=x+s y$ として
+\[
+ T_s=(zxz-xzx)/s,\qquad A_s=(xz-zx)/s=A
+\]
+とし $S,K$ は固定する。$s\ne0$ で両端の縮約は $xz,zx$ を張り、
+二つの係数が非零なので倍率で単根表示に戻る。
+$M_s^2=I$ で $\gamma(A_s)=m\beta(A_s)$ も単根表示の計算で成立する。
+$s=0$ の近くで鉛筆基底を $L_s$ の二行で取れるため、
+他の係数も正則であり重根表示に戻る。
+従って定理\ref{thm:global-as-recognition}の開性と縮約階数条件により、
+単根表示の一般点はAS正則である。
+
+\paragraph{成分の分離。}
+単根表示の $T,A$ を規格化した後の変換は有限個を除いて文字の倍率であり、
+$xyx,yxy$ の同一倍率条件から $x,y$ の倍率は同じである。
+$S$ の倍率を固定すると、$U,b,c$ の重みについて
+$3U+c=2U+2b=U+b+2c$ となり共通倍率しか残らない。
+階数一表示でも $T$ の三直線が固定され、同じ重み条件となる。
+特にこの場合も単冪を戻す余地がない。
+従っていずれも射影安定群は有限で、
+定理\ref{thm:all-moving-spectra}の動く成分には含まれない。
+$n=-1$ の単根表示だけに $t,k$ の二母数が残る。
+階数一表示では $A$ が対称で、単根表示の閉包では交代である。
+これは固有空間を局所的に自明化して判定できる閉条件であり、両者は包含し合わない。
+一般点候補を尽くしたので各閉包が成分である。
+各符号で二重固有値の選択は二通りある。
+定理\ref{thm:twelfth-skew-count}までの下界のうち
+定理\ref{thm:all-moving-spectra}までの定スペクトル成分には
+位数三、六がなく、その後の該当位数は単純スペクトルのみなので、
+新たに六を加える。
+\end{proof}
