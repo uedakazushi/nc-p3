@@ -492,6 +492,7 @@ verify_integral_sextic_exclusion.py
 verify_elliptic_quintic_koszul.py
 verify_smooth_sextic_exclusion.py
 verify_positive_rank_recognition.py
+verify_six_secant_component.py
 ```
 
 ### 有限窓の失敗集合

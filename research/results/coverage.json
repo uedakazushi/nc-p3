@@ -38058,6 +38058,118 @@
         "date": "2026-12-15",
         "scope": "Complementary ideals and split multiplication maps work over arbitrary test rings."
       }
+    },
+    {
+      "id": "NO-PURE-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断階数6で四辺有限なら純関係の長さ3は不可能。",
+      "proof": "sections/finite_short_pure.tex:thm:no-pure-three",
+      "dependencies": [
+        "PURE-SUPPORT-BOUND",
+        "sections/finite_short_pure.tex:lem:pure-increment"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "A moving factor gives an infinite edge. At a fixed simple factor or on a triple jet, lift a pure relation across one smaller extension."
+      }
+    },
+    {
+      "id": "PURE-INVERSE-PRODUCT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ4または5の仮定で、二つの逆切断の純関係への制限は共通の乗法により、零部分は長さ6−mで全ての長さ3部分に含まれる。",
+      "proof": "sections/finite_short_pure.tex:lem:pure-inverse-product",
+      "dependencies": [
+        "PURE-SUPPORT-BOUND",
+        "PURE-SIX-BOUND",
+        "sections/finite_short_pure.tex:lem:pure-pencil"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The annihilator pencil separates every length two. A unit and the multiple by a generator determine the map, and all length three restrictions force the kernel dimension."
+      }
+    },
+    {
+      "id": "NO-PURE-FOUR-FIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同仮定で純関係の長さ4,5は不可能。",
+      "proof": "sections/finite_short_pure.tex:thm:no-pure-four-five",
+      "dependencies": [
+        "PURE-INVERSE-PRODUCT",
+        "sections/finite_short_pure.tex:lem:pure-increment"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a socle in the zero scheme of the multiplier. Compare degree sums at a double point only when the opposite product is in the multiplier ideal."
+      }
+    },
+    {
+      "id": "NO-PURE-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同仮定で純関係の長さ1は不可能。",
+      "proof": "sections/finite_short_pure.tex:thm:no-pure-one",
+      "dependencies": [
+        "PURE-SUPPORT-BOUND",
+        "TEN-PLANE-PURE",
+        "FINITE-OVERLAP-UPPER-SIX",
+        "sections/finite_short_pure.tex:lem:small-segre-cut",
+        "sections/finite_cubic_automatic.tex:lem:cubic-evaluation-before-frobenius"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The restriction to two planes and the residual both embed as subschemes of finite Segre sections in projective three-space. Their lengths cannot sum to ten."
+      }
+    },
+    {
+      "id": "FINITE-PURE-DICHOTOMY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断階数6で四辺有限なら純関係は空か長さ6。各三次交差は順に次元4,6であり、後者の全表示は曲線状六点から得る。",
+      "proof": "sections/finite_short_pure.tex:cor:finite-pure-dichotomy",
+      "dependencies": [
+        "PURE-SUPPORT-BOUND",
+        "NO-PURE-THREE",
+        "NO-PURE-FOUR-FIVE",
+        "NO-PURE-ONE",
+        "PURE-SIX-CLASSIFICATION",
+        "PURE-SIX-HILBERT",
+        "FINITE-SINGLE-OVERLAP"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exhaust the lengths before identifying the two cubic ranks. The first case still needs the all-degree test."
+      }
+    },
+    {
+      "id": "SIX-SECANT-COMPONENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "六割線多様体は二切断階数6以下の射影77次元既約成分。両階数6でグラフ条件下の標準有限Frobenius条件はその補集合。標準ASならボーダーランク7以上。",
+      "proof": "sections/finite_short_pure.tex:thm:six-secant-component",
+      "dependencies": [
+        "FINITE-PURE-DICHOTOMY",
+        "RAW-POSITIVE-AUTOMATIC",
+        "sections/graph_cubic_automatic.tex:prop:raw-positive-pure-free",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Smooth a monic polynomial, count parameters with finite generic fiber, compare the normal rank lower bound modulo 1009 with the dimension."
+      },
+      "verification": [
+        "computations/verify_six_secant_component.py"
+      ]
+    },
+    {
+      "id": "NO-SEVEN-BORDER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両隣接階数6で両側評価下界3かつ純関係なしなら最高テンソルのボーダーランクは8以上。全標準AS対象に適用できる。",
+      "proof": "sections/finite_short_pure.tex:thm:no-seven-border",
+      "dependencies": [
+        "sections/finite_short_pure.tex:lem:small-segre-cut",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Specialize seven points together with the pair spans. No positive-dimensional Segre slice in the pair spans, hence no collapsed pair. Exclude minimal dependence before using the product pairing."
+      }
     }
   ]
 }
