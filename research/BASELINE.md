@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v692
+# 依存・一次文献・証明位置 — 2026-12-15 / v693
+
+## 共鳴商ファイバーの特殊化・正規化と交叉
+
+共鳴量子商の全軌道特殊化・正規性・正規化を決定。通過する成分は量子、Ore、負の三つ。Oreと負の各所属部分を被約化した後の交叉は被約で、次元60の二成分が次元57の三重交叉で会う。
+強エタール比較は thm:quantum-universal-chambers の商点でのファイバー積、切片は lem:resonant-common-equivariant-coordinates の正台を使う。全成分の判定は thm:component-nerve、thm:central-negative-ore-walsh、thm:quantum-component-intersection、thm:quantum-log-noncommutative による。通常分類からの成分数の転写は行わず、固定as4の追加使用なし。
+
 
 ## 固定射影と補完商の境界
 

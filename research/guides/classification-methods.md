@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 共鳴軌道の特殊化
+
+[共鳴閉包の表](../../sections/resonant_orbit_specializations.tex)ではまず二表示を共通の同変座標に直す。混合層の根には補正後の p+aCY/2 を使う。群(III)では出発点と到着点の両方に同一視を適用し、片端の向きと根比を同時に反転する。群(I)の判別式比が零でも別の行への同一視は増えない。表は指定した商ファイバー内での全軌道閉包を与える。三成分の所属と、所属部分を被約化した後の交叉も同じ節を使う。
+
 ### 一般点と全点の移行
 
 [全被覆](../../sections/seventeen_global_cover.tex)と[全次数認識](../../sections/global_as_orbits.tex)の依存を確認するときは以下の順序を使う。

@@ -4,6 +4,42 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 共鳴閉包の検算
+
+[共鳴全特殊化](../../sections/resonant_orbit_specializations.tex)の三つの消去式と正規化の恒等式を有理数上で確認する。判別式比 h と混合比 t は変数のままにする。第二式と第三式は非零の μ を Z に吸収している。μ=0 の混合族では Z=0 を置き、C,X,Y が自由である。P の μ は非零に限る。最初の式の補助変数 u は 1/(cr) で、ru が非零の部分が稠密である。閉包への包含は本文の稠密性と固有射の証明を使う。
+
+```sh
+python3 - <<'PY'
+from sympy import Matrix, eye, groebner, symbols, cancel, expand
+u,v,r,c,d,b,A,B,C,X,Y,Z,n,h,mu,t,z=symbols('u v r c d b A B C X Y Z n h mu t z')
+# h=delta. Free parameter included in the base ring.
+def eliminate(eq,aux,target,expected):
+    basis=groebner(eq,*aux,*target,order='lex',domain='QQ')
+    out=[p for p in basis if not (p.free_symbols & set(aux))]
+    assert groebner(out,*target,order='lex',domain='QQ')==groebner(expected,*target,order='lex',domain='QQ'),out
+    print(out,flush=True)
+eliminate([n-r,A-u,B-2*b*r*u,C-r**2*u*(h+b**2)],[r,b,u],[A,B,C,n,h],[4*A*C-B**2-4*h*n**2*A**2])
+# Z here denotes Z/mu. Auxiliary parameters satisfy v=cd, u=c/d.
+eliminate([n-C*c,X-v,Z-u,c**2-u*v],[u,v,c],[n,C,X,Z],[n**2-C**2*X*Z])
+eliminate([n-t*C*c,Y-c,X-v,Z-u,c**2-u*v],[u,v,c],[n,C,X,Y,Z,t],[n-t*C*Y,X*Z-Y**2])
+D=Matrix([[B/2,-A],[C,-B/2]])
+J=Matrix([[0,0],[1,0]])
+P=Matrix([[1,0],[b*r,r]])
+F=Matrix([[(B+2*A*b)/2,-A/r],[r*(C+B*b+A*b*b),-(B+2*A*b)/2]])
+assert (P*D*P.inv()-F).applyfunc(cancel).is_zero_matrix
+assert P*J*P.inv()==r*J
+assert expand((D.det()-h*((n*J*D).trace())**2).subs({A:z**2,B:2*z,C:1+h*z**2,n:1}))==0
+# Normalization of the trace-zero incidence.
+a=Matrix([u,v])
+N=a*Matrix([[-v,u]])*r
+L=a*Matrix([[b,c]])
+nu=L.trace()/2
+T=L-nu*eye(2)
+assert all(expand(e)==0 for e in [N.det(),(N*T).trace(),T.det()+nu**2,*(T*N-nu*N)])
+print('conjugation, specialization and normalization OK')
+PY
+```
+
 ## 固定射影の検算
 
 [固定射影](../../sections/finite_projection_section.tex)の重みは六文字から四つを取る十五組に各文字が十回ずつ現れることで確認できる。次項の二重点例では同じ六本を使うので既知の四次式のピボット十五行をそのまま使える。
