@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 有限非対称の一般点
+
+[四位置への延長](../../sections/finite_two_mark_overlap.tex)までを共通に使い、以後は同節の次元評価と[六方向の上界](../../sections/finite_six_directions.tex)の二通りで検査する。後者では三割線を持つ九相手の色付きグラフから完全マッチングを取り出す。
+
 ### 軸の次元と反転辺
 
 [固定軸](../../sections/finite_axis_size.tex)では四辺有限性を仮定してAS判定の前に一般点の一軸を排除できる。[反標準切断](../../sections/reflection_anticanonical.tex)は反転成分上の全AS辺でWalsh成分との交叉を与える。

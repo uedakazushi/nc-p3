@@ -1,0 +1,124 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{九相手の対応と六方向による有限非対称成分の検証}
+\label{sec:finite-six-directions}
+
+ここでは重なりを四位置へ延長した後の次元評価を使わずに、
+射影平面上の二次式二本で一般点を検査する。
+
+\begin{lemma}[二つの階数一行列による六方向の上界]
+\label{lem:six-direction-bound}
+三次正方行列の四次元空間 $M$ について、全ての非零列 $x,z$ で
+$\dim x^t M,\dim M z\ge2$ とする。独立な
+$A=a\alpha^t,B=b\beta^t\in M$ は階数1とし、$a,b$ と $\alpha,\beta$ はそれぞれ独立とする。
+\[
+ D=\{([x],[z])\in\mathbb P^2\times\mathbb P^2:x^t M z=0\}.
+\]
+第二射影像に $\alpha^t z\ne0$, $\beta^t z\ne0$ を同時に満たす点があれば、
+$D$ の相異なる点は高々六つである。
+\end{lemma}
+\begin{proof}
+両射影は点集合上単射である。$A,B$ を $C,E$ で基底に延長する。
+二直線 $a^t x=0,b^t x=0$ の交点を $[x_*]$ とする。
+仮定の $[z]$ に対応する点は $[x_*]$ である。
+両直線の外では対応先が $\ker\alpha^t\cap\ker\beta^t$ なので高々一点である。
+第一直線の交点以外では $\beta^t z=0$ が必要だから、
+$x^t C,x^t E$ の $\ker\beta^t$ への制限の行列式が消える。
+この二次式は交点で非零である。実際、そこでの二行の共通核は
+仮定の $[z]$ だけであり、$\ker\beta^t$ の外にある。
+従って高々二点である。第二直線も同様で $1+1+2+2=6$ を得る。
+\end{proof}
+
+\begin{lemma}[四位置で重なる辺は完全マッチング]
+\label{lem:nine-neighbor-matching}
+未知の一般有限非対称AS成分の幾何学的一般点を仮定する。
+二十印の許容グラフで四位置全てに三割線のある辺は完全マッチングをなす。
+各印は他のちょうど二つのマッチング辺に対する第三印となる。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:finite-generic-reduced}と定理\ref{thm:finite-cubic-separators}で
+四位置に共通な二十印を使う。印 $p$ を固定する。
+定理\ref{thm:two-mark-delta-one}による九相手を頂点として、
+位置 $i$ で $p,q,r$ が共線なら $q,r$ を色 $i$ で結ぶ。
+系\ref{cor:finite-no-four-on-line}で各色は部分マッチングである。
+同じ三印が隣接位置で共線になることは定理\ref{thm:two-mark-cross-ext}で、
+反対位置では定理\ref{thm:two-mark-trisecant}の証明で排除されている。
+定理\ref{thm:two-mark-forced-line}、定理\ref{thm:two-mark-only-triangles}と
+補題\ref{lem:two-mark-overlap-neighbors}、\ref{lem:two-mark-overlap-opposite}から、
+各頂点の次数は1か4である。
+
+\paragraph{隣り合う色の伝播}
+$X_i(q)$ を $p_i$ から射影した $q_i$ の方向とする。位置3を固定して
+\[
+       M(y)=w(-,y,-,p_3)
+\]
+を位置0と2の $p$ による商の間の行列と読む。
+定理\ref{thm:marked-point-commutators}から非零の左右評価は次元2以上である。
+実際、単位行列を含み、次元1なら共通不変直線か平面がある。
+色3で結ばれた $q,r$ について
+\[
+               X_0(q)^t M(y) X_2(r)=0\qquad(\text{全ての }y)
+\]
+となる。$p_3$ を $q_3,r_3$ の線型結合で表し、隣接零条件を使えばよい。
+従って左の方向から右の方向が一意に決まる。
+
+次数4の二頂点が色0で結ばれていれば、その色3の相手は相異なり、
+位置2の方向を共有するから色2で結ばれる。従ってこれらも次数4である。
+色1についても同じである。位置を巡回して繰り返すと、
+次数4同士の辺を含む連結成分は四正則になる。各色が完全マッチングなので
+この成分は偶数頂点で、単純グラフだから少なくとも六頂点を使う。
+一方、次数4の頂点数 $m$ は次数和 $9+3m$ より奇数である。
+従って四正則成分の外に少なくとも一つ、四つの次数1の相手を持つ頂点が要る。
+九頂点にはこの五頂点の星が一つだけ入り、四正則成分は入らない。よって $m=1$ である。
+
+以上を全ての $p$ に適用する。十本のマッチング辺には各四つの三角形があり、
+各三角形の残り二辺は一位置だけに現れる。これらは重複せず
+$10\cdot4\cdot2=80$ 本で残る辺を尽くす。
+$p$ の九相手のうち自分の組の相手と第三印四つを除いた四印は、
+$p$ を第三印とする二組をなす。
+\end{proof}
+
+\begin{theorem}[二印の最後の次元評価を使わない排除]
+\label{thm:walsh-six-directions}
+四辺有限で両反対非同定な幾何学的一般点を持つAS成分は $\mathcal W$ のみである。
+\end{theorem}
+\begin{proof}
+別の成分を仮定する。補題\ref{lem:nine-neighbor-matching}の $p$ とその組の相手 $q$
+を取る。九相手の色付きグラフの辺は六本で、各位置に少なくとも一本ある。
+従ってある位置では一本だけである。そこを位置0とすれば、
+位置0で九相手の方向は相異なる八点となる。
+
+前補題の $M$ を使う。系\ref{cor:finite-generic-no-opposite-zero}より
+$y\mapsto M(y)$ は単射である。九相手 $s$ の全てについて
+$X_0(s)$ と $X_2(s)$ はそれぞれ補題\ref{lem:six-direction-bound}の
+$D$ の第一、第二射影像に入る。対応する二点とは限らない。
+実際、定理\ref{thm:two-simple-block-products}の第二印に $s$ を取ると、
+$M$ の行列空間は $I,0\oplus C,Q_y$ で張られる（ここだけ $y$ は法方向）。
+第一行の張る次元は $1+\rk j$、第一列では $1+\rk k$ であり、
+定理\ref{thm:two-mark-all-four}よりいずれも2である。
+
+$p$ が位置 $i$ で第三印になる別の組を一つ取る。
+その組の位置 $i-1,i+1$ の第三印を $u,v$ とする。
+定理\ref{thm:two-mark-cross-ext}と定理\ref{thm:finite-cut-point-pairings}で
+\[
+      A=M(u_1)=a\alpha^t,\qquad B=M(v_1)=b\beta^t
+\]
+は階数1である。実際、隣接二位置の第三印間で得られる階数は、
+順序と位相に依存せず、零は上記の純テンソルの排除に反する。
+特に系\ref{cor:two-simple-marks-exist}により $u,v$ は九相手の外にある。
+$A,B$ は独立であり、$a,b$ も独立である。もし比例なら
+$\alpha,\beta$ は独立で、直線 $a^t x=0$ の外の方向は
+$\ker\alpha^t\cap\ker\beta^t$ に対応する高々一点だけである。
+直線上には定理\ref{thm:finite-plane-section-seven}より $p$ を除いて六印以下、
+一点には系\ref{cor:finite-no-four-on-line}より二印以下なので九相手に足りない。
+第二射影で同じ議論をすると $\alpha,\beta$ も独立となる。
+
+最後に $z=X_2(q)$ とし、色2で $q$ と結ばれる相手を $r$ とする。
+$M(y)z=0$ の解は二次元であり、隣接零条件から $q_1,r_1$ が基底である。
+もし $\alpha^t z=0$ なら $u_1$ もこの直線に入る。
+すると許容辺 $qr$ は位置2と1で三割線を持つ。
+前補題の証明からこれはマッチング辺だが、$q$ の相手は $p$ である。
+従って $\alpha^t z\ne0$、同じく $\beta^t z\ne0$ である。
+補題\ref{lem:six-direction-bound}より第一射影の八方向は不可能である。
+$\mathcal W$ 自身の存在と一般点の条件は
+定理\ref{thm:full-fifteen-component}と定理\ref{thm:walsh-full-component}から従う。
+\end{proof}
