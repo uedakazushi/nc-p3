@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 六次の不変直線
+
+`python3 computations/verify_sextic_line_overlap.py` で三文字の混合項と行列恒等式を照合する。固定長の局所計算は `python3 computations/verify_planar_fixed.py` による。
+
 ### 交換二直線
 
 `python3 computations/verify_swapped_skew_blocks.py` で二直線への全制限、二式の係数と二重被覆の符号を照合する。三次の排除は `python3 computations/verify_cubic_swapped_secants.py` で再現する。

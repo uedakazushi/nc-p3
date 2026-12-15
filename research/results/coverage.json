@@ -42290,6 +42290,69 @@
         "date": "2026-12-15",
         "scope": "Check coefficient vanishing over arbitrary base change and compare the two Veronese planes in projective seven-space."
       }
+    },
+    {
+      "id": "SEXTIC-DOUBLE-RESIDUAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全位置で平面三次を含まない局所平面六次AS点グラフの不変重複直線は、存在すれば余法束自明な二重直線で、残余は四直線か二本の二重直線。",
+      "proof": "sections/sextic_invariant_multiplicity.tex:lem:sextic-double-residual",
+      "dependencies": [
+        "sections/planar_fixed_differentials.tex:thm:planar-six-fixed",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use length four, adjunction and the general plane through the line, including multiplicities."
+      }
+    },
+    {
+      "id": "SEXTIC-FOUR-DIRECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "この重複直線と残余の一次近傍を全位置で比較すると、混合関係の交代項の係数は非零対称行列となる。",
+      "proof": "sections/sextic_invariant_multiplicity.tex:lem:sextic-four-directions",
+      "dependencies": [
+        "sections/sextic_invariant_multiplicity.tex:lem:sextic-double-residual",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the doubled sections over every local factor, and interpolate two cubics on a length-four divisor."
+      }
+    },
+    {
+      "id": "SEXTIC-INVARIANT-SIMPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全位置で平面三次を含まない局所平面六次AS点グラフでは四移動の不変直線は全て一般長一。",
+      "proof": "sections/sextic_invariant_multiplicity.tex:thm:sextic-invariant-simple",
+      "dependencies": [
+        "sections/sextic_invariant_multiplicity.tex:lem:sextic-four-directions",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw",
+        "sections/sextic_invariant_multiplicity.tex:lem:sextic-double-residual"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Reduce the normal commutator following one tangent letter. The common rank-one symmetric matrix forces a unipotent projective action."
+      },
+      "verification": [
+        "python3 computations/verify_sextic_line_overlap.py"
+      ]
+    },
+    {
+      "id": "SEXTIC-RESIDUAL-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ六次に不変直線が存在し、各不変直線から残余を射影すると唯一の水平成分で同型、他の被約成分は互いに交わらない固定点なしの直線。",
+      "proof": "sections/sextic_invariant_multiplicity.tex:cor:sextic-residual-pencil",
+      "dependencies": [
+        "sections/planar_fixed_differentials.tex:cor:planar-finite-components",
+        "sections/sextic_invariant_multiplicity.tex:thm:sextic-invariant-simple",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/sextic_invariant_multiplicity.tex:lem:sextic-double-residual"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the degree-one pencil on the residual curve and invariance of the component degrees."
+      }
     }
   ]
 }

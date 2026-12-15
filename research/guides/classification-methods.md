@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 六次の不変直線
+
+全位置で平面三次がない局所平面六次では、[一次近傍と混合項の比較](../../sections/sextic_invariant_multiplicity.tex)により不変直線が単純である。そこから残余を射影すると一成分を除いて直線に限られる。
+
 ### 交換される二直線
 
 [ねじれ二直線からの射影](../../sections/swapped_skew_line_projections.tex)により二直線外の辺条件を二つの二次写像と高さの比で判定する。六次の重複度一の二直線の排除には、別経路の四次残余の分類を使わずに済む。
