@@ -66,7 +66,7 @@ def verify_raw(w, finite, overlaps, direct, as_result):
     with patch("finite_rank_recognition.direct_intersections", side_effect=AssertionError), \
             patch("finite_rank_recognition.overlap_dimension", wraps=overlap_dimension) as check:
         assert recognize(w, as_only=True) == as_result
-        assert check.call_count == (1 if finite else 4)
+        assert check.call_count == (1 if finite else 0)
 
 
 def main():
@@ -96,7 +96,8 @@ def main():
     verify_raw(symmetric_sample(), True, 4, True, True)
     verify_raw(binary_sample(False), True, 4, True, False)
     verify_raw(poly, False, 4, True, True)
-    print("PASS: single finite overlap, four positive overlaps, direct comparison")
+    verify_raw(change(quantum), False, 4, True, True)
+    print("PASS: single finite overlap, no positive overlaps, direct comparison")
     bad = singular_extension()
     for name, w, result in [('zero', sp.zeros(16), 'outside-X'),
                             ('polynomial', poly, True), ('quantum', change(quantum), True),

@@ -1,43 +1,41 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2332,
+  "mathematical_version": 2333,
   "organization_revision": 6,
-  "scope": "点環が長さ20の一点支持で曲線状なら射影四位置安定群の位数は1または2。三次指標に隣接局所式と反対対合を加え、位数4,5,7,8,10を排除した。最小周期1なら射影安定群は自明で通常表示は一意。",
+  "scope": "二切断階数6で四辺有限なら純関係は長さ10の平面と同じスキーム。長さは0,1,3,4,5,6に限り、台が空間を張るなら0または6。長さ6の全表示と同値条件を復元し、正次元の認識実装で交差計算を省いた。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "点環が長さ20の一点支持で曲線状なら射影四位置安定群の位数は1または2。三次指標に隣接局所式と反対対合を加え、位数4,5,7,8,10を排除した。最小周期1なら射影安定群は自明で通常表示は一意。"
+    "note": "二切断階数6で四辺有限なら純関係は長さ10の平面と同じスキーム。長さは0,1,3,4,5,6に限り、台が空間を張るなら0または6。長さ6の全表示と同値条件を復元し、正次元の認識実装で交差計算を省いた。"
   },
-  "source_baseline": "research/BASELINE.md v632",
+  "source_baseline": "research/BASELINE.md v633",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/local_curvilinear_symmetry.tex:lem:curvilinear-normal-weights",
-      "sections/local_curvilinear_symmetry.tex:lem:curvilinear-no-five",
-      "sections/local_curvilinear_symmetry.tex:lem:curvilinear-no-seven",
-      "sections/local_curvilinear_symmetry.tex:thm:local-curvilinear-four",
-      "sections/local_curvilinear_symmetry.tex:lem:local-curvilinear-blocks",
-      "sections/local_curvilinear_symmetry.tex:thm:local-curvilinear-two",
-      "sections/local_curvilinear_symmetry.tex:thm:local-curvilinear-ordinary"
+      "sections/finite_ten_planes.tex:thm:ten-plane-pure",
+      "sections/finite_ten_planes.tex:cor:short-cubic-plane",
+      "sections/finite_ten_planes.tex:thm:pure-six-bound",
+      "sections/finite_ten_planes.tex:thm:pure-support-bound",
+      "sections/finite_ten_planes.tex:thm:pure-six-classification",
+      "sections/finite_ten_planes.tex:cor:pure-six-hilbert"
     ],
-    "checked": "局所完全交叉と重み20、反対位置の二次元対合、位数5の形式曲線、位数7の次数19を用いない交換比較、位数4の全64語、両側消去の全例外、通常表示の偶奇両側での固有値重複度を確認。",
+    "checked": "乗法の単元小行列と二次制限、両射影の逆、長さ4の独立性、三次行列代数の正則表現、閉点ごとの張る次元、双対加群での復元、零化イデアルの底変換と点対の逆構成を確認。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The two evaluations together have rank five. The opposite double contraction has rank two and kills the support and tangent on each side.",
-      "Missing weights force an adjacent pair missing 2 and 3. Initial coefficients then force a nonconstant formal curve in the finite edge.",
-      "Retain only the constant and first coefficients in t^7 after division. Square equality identifies the opposite spaces, and the weight -1 cubic overlap contradicts nonzero coefficients.",
-      "Weight 7 at order eight would have zero cube. Order ten contains order five.",
-      "Check the normalization of the rank-one factors, cyclic signs and consistency of the 64 words of total weight one.",
-      "Compare the coefficients of orders four through sixteen. The four rational charts include all exceptional parameters. Elimination by resultants uses only the necessary implication.",
-      "Use only twisted cyclicity from the line criterion. The nonscalar case forces an order-four automorphism. For a scalar cyclic matrix compare the local and odd-pair multiplicities of eigenvalue one."
+      "The two degree-two spaces are orthogonal. Use cubic evaluation to recover the unique partner over any local test ring.",
+      "Cubing a nonzero linear form at one support gives order at most eighteen.",
+      "Restrict the equations to the annihilator of a proper subspace, then cut out a length-three section and use its residual.",
+      "The common kernel at a closed point carries the regular representation of a length-three curvilinear algebra. Its rank-one scheme spans the kernel.",
+      "Recover the fourth factor by a split kernel tensored with the dual module. Deduce the perfect pairing before using ideal duality.",
+      "Complementary ideals and split multiplication maps work over arbitrary test rings."
     ],
-    "retained_not_reexecuted": "既存4397件を保持、新規7件。",
+    "retained_not_reexecuted": "既存4404件を保持、新規6件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -124,12 +122,27 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "局所完全交叉と重み20、反対位置の二次元対合、位数5の形式曲線、位数7の次数19を用いない交換比較、位数4の全64語、両側消去の全例外を確認。"
+      "scope": "乗法の単元小行列と二次制限、両射影の逆、長さ4の独立性、三次行列代数の正則表現、閉点ごとの張る次元、双対加群での復元、零化イデアルの底変換と点対の逆構成を確認。"
     },
     {
-      "command": "python3 scripts/check_classification_replay.py --extended --bind-sources (16 directories)",
+      "command": "python3 scripts/replay_classification.py --extended --bind-sources (16 affected groups)",
       "result": "PASS",
-      "scope": "Fresh 630 groups, 632 commands. Exact scope and seals in classification_replay.bound_review. This checks input files and output records, not mathematical completeness."
+      "scope": "The 630-group bound review covers v2331. For v2333, reran the finite recognition module and clients found by transitively matching literal module stems in computations/*.py. Positive graph tests compare with direct intersections. No assertion that every indirect import must be found by this search.",
+      "binding": {
+        "files": 2368,
+        "inputs_sha256": "b6a3c789422e1fce71a8bae12298b269c1a5f09a90c40a92549167dd94e97811",
+        "records_sha256": [
+          "11f2951fc48fbad54485e1597c56ce5008dc67cdc1bf266960249499d570054c"
+        ]
+      },
+      "review": {
+        "groups": 16,
+        "commands": 16,
+        "plan_sha256": "d02cef27dda1ba33801e68eeb93ff6e685a5f465af7b928542fa36317df4f671",
+        "superseded_failures": [],
+        "repeated_groups": [],
+        "scope": "Command and log checks only. No certification of proof scope or source versions."
+      }
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -149,40 +162,44 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4397 prior IDs retained, prior results unchanged. 4404 distinct results."
+      "scope": "All 4404 prior IDs retained, prior results unchanged. 4410 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
       "scope": "Eight roots, 1807 nodes, 1244 records, no cycle detected. Recursive statement review with supplementary roots, 2283 nodes, 1618 records, 20 section links. Separate context links and negative controls for the run checker."
-    },
-    {
-      "command": "python3 computations/verify_curvilinear_order_four.py",
-      "result": "PASS",
-      "scope": "Cyclic blocks for all 64 words and four rational charts. Monic gcds 1, D^2, y^2(y-1)^2 and (y+1)^6.",
-      "sha256": "4a381296754d4746c3bcd7bfa1aa1eb466488d028eb259c95daff2e7a7d5e673"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Curvilinear stabilizers and ordinary uniqueness (5 pages), plan (5 pages), notes (227 pages). External references omitted in sectional build.",
+    "scope": "Length-ten planes (4 pages), positive graph test (5 pages), plan (5 pages), notes (227 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:local-curvilinear-graded-fiber-bound",
-      "prop:eighth-square-recovery",
-      "thm:eighth-intrinsic-existence",
-      "thm:finite-cubic-separators",
-      "thm:finite-square-chart",
-      "thm:ordinary-line-minors"
+      "cor:finite-cubic-six",
+      "cor:opposite-edge-finiteness",
+      "cor:raw-tensor-recognition",
+      "lem:cubic-evaluation-before-frobenius",
+      "lem:fifth-cubic-incidence",
+      "lem:quartic-edge-support",
+      "prop:pointwise-fourth-automatic",
+      "thm:all-as-semistable",
+      "thm:cubic-evaluation-span",
+      "thm:curve-graph-single-pure",
+      "thm:finite-cubic-automatic",
+      "thm:finite-rank-recognition",
+      "thm:finite-single-overlap",
+      "thm:frobenius-tensor-reconstruction",
+      "thm:positive-rank-recognition",
+      "thm:unconditional-edge-finiteness"
     ],
-    "visual_review": "Local symmetry pp. 1–5.",
+    "visual_review": "Planes pp. 1–4, graph p. 5.",
     "full_manuscript": "Full v2330 LuaLaTeX build converged, 4960 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 37, 3862, 4044 and 4911. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4404,
-    "current_description": "既存4397件を保持、新規7件。"
+    "result_count": 4410,
+    "current_description": "既存4404件を保持、新規6件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -193,7 +210,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2332,
+    "version": 2333,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 499,
@@ -301,11 +318,12 @@
     "source_base": "094b3223d1d41e1b3196bcda4e6e5cec1b4340ed",
     "computations_base_tree": "d8353156de83a8cbc5be1f2cfcc5c66aca9e4016",
     "computations_delta_sha256": {
-      "computations/finite_rank_recognition.py": "2e79892ce54c508a826bf72332e5fdc6f6cdfe91ffeb8ea3cb588cb109dbdbda",
+      "computations/finite_rank_recognition.py": "ce9c8449f1b17183749b6865a435d5c88f15b7337ac5a1b5862124357edf8723",
       "computations/verify_axis_quartic_pencil.py": "790069db22e9bc70e893024fa00e1ff016134e68104028ccb35ac1bd61d6e578",
       "computations/verify_balanced_quarter_witness.py": "77d90744b08e303fc72ebb20c82a3b53acc9aa2b2821274591044818826cd7f1",
       "computations/verify_binary_conic.py": "597be8b9af9452b6e7b3b78d607a1bd08288a83c48b98ce1a166a5b247b2051e",
       "computations/verify_c_ore_bell_boundary.py": "3b7ab4198e596e82946c218d9117e2d943062242fdb6ee8ab773c40b79ee8937",
+      "computations/verify_curvilinear_order_four.py": "4a381296754d4746c3bcd7bfa1aa1eb466488d028eb259c95daff2e7a7d5e673",
       "computations/verify_cyclic_sextic.py": "40aee36eca59674949dceff1ac372c569168ac9469f29e1de7f87e2122c3f9c9",
       "computations/verify_edge_syzygy_ranks.py": "3e25cf68d96a02533ab143a1c18cd422a28c5eb6fe58f47bdc6cecf32c369d14",
       "computations/verify_elliptic_quintic_as.py": "1a080a5264123d75cc101ef2922ec64bb0943f732c26c52fef7cd05c5e970970",
@@ -327,7 +345,7 @@
       "computations/verify_ore_projective_quotient.py": "1da4742a5793ad2a4c163c4708dbd78bb2b507fffa1fd4e004b46a34ad08e4d9",
       "computations/verify_planar_fixed.py": "00024f995e898e6fade436807b77fcb9966cb02810ce47cc8dd7568d77c4d9f7",
       "computations/verify_plane_mark_count.py": "538afee7faf0d63c64c88830e8c8f3a5173afdb2826a84d285a082d79df1b2eb",
-      "computations/verify_positive_rank_recognition.py": "e20f61c9aa011f9f0fa006b03523f797e55079fd48bedfeb693f9cb59d8217f5",
+      "computations/verify_positive_rank_recognition.py": "236b338d796dea934c9581a8949b1d3dc4d606dfa8b262a3a0adcad7cb2c2fd4",
       "computations/verify_primitive_quarter.py": "45e08a13fc8cd23fd6dba09b4ff0a4881c47ac4235498eb80a7ae175c7673bc0",
       "computations/verify_pullback_nilpotents.py": "dcddca48b93a6ef88d78eac1d5b887ec7245f2a6963efd5666c7a9df667c3e2d",
       "computations/verify_pullback_scheme.py": "36ddd726b2887d608ae6404422aac86fc2f10d12f053c3fa66a3333f0883256a",
@@ -662,7 +680,7 @@
     "bound_review": {
       "status": "PASS",
       "source_commit": "c6aec8bade98809f8f9b6fc126354c435628ca57",
-      "scope": "Completed fresh replay in 16 disjoint runs. Interrupted v2326 and duplicate launch without a new directory excluded. The only subsequent calculation-source change is a new supplementary verifier, tested separately. The original bound inputs are recoverable from the stated commit.",
+      "scope": "Completed fresh replay in 16 disjoint runs. Interrupted v2326 and duplicate launch without a new directory excluded. As of v2332, the only subsequent calculation-source change is a new supplementary verifier, tested separately. The original bound inputs are recoverable from the stated commit.",
       "groups": 630,
       "commands": 632,
       "plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",

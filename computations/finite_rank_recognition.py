@@ -4,7 +4,8 @@ Input is a JSON list of 256 integers or rational strings, in lexicographic
 order of slots 0,1,2,3.  Geometry is tested over the algebraic closure.
 See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_ranks,
 one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
-finite_axis_forms,finite_axis_boundary,trisecant_growth,finite_cubic_automatic}.tex.
+finite_axis_forms,finite_axis_boundary,trisecant_growth,finite_cubic_automatic,
+graph_cubic_automatic}.tex.
 Modular shortcuts certify full rank only.
 """
 import argparse
@@ -706,8 +707,9 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
     finite = finite_window(edges)
     graph = finite or point_fibers(edges)
     if graph:
-        starts = (0,) if finite else I
-        if any(overlap_dimension(edges, i) != 4 for i in starts):
+        # In positive dimension the graph criterion already implies AS
+        # and recovers all cubic and quartic intersections.
+        if finite and overlap_dimension(edges, 0) != 4:
             return "outside-X"
     else:
         # Graph failure excludes AS. Keep the distinction between non-AS
