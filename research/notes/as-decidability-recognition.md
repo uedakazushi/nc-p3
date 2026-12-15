@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v43
+2026-12-15 / v44
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -71,6 +71,23 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 **相対完全性を仮定しない適用。** 既約被約な四窓の族で一般点が標準AS、閉点である始点・幅 $n$ の経路次元が $\binom{n+3}3$ を超えれば、対応する相対加群は非自由である。閉点で欠損が有界、経路代数が劣指数増大で、接続可能な非零斉次経路の積が常に非零とする。[frg-main、frg-path、frg-local](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/fraction-growth.tex) より、閉点のコバールの正のホモロジーの少なくとも一段は右有限生成でなく、左にも同じ結論がある。累積経路次元が多項式で上から抑えられれば、各側でこのような一段の最小生成元数は幅 $m$ まで累計で少なくとも $c m/\log(m+1)$ となり、$o(m)$ も不可能である。
 
 四頂点の対合、基本因子、冪指数、切断と商環の仮定を出典と照合し、第五点での数体上の再実行結果を確認した。これらの判定は全窓認識の定理や打切りの探索には依存しない。全成分での仮定の自動成立や、初回の失敗幅の一般上界は未確認である。
+
+## 四窓の初回幅で残す切れ目と一頂点上の判定
+
+二次14641型で最高対合が完全な四窓とし、その周期四の二次双対の経路代数を $A$ とする。固定出典は as-decidability v0.96 の [fd-top、fd-derive、fd-free](https://github.com/uedakazushi/as-decidability/blob/abfb58f8d8e528844bb4df7de3f195b62ce060b7/papers/sections/first-derivation.tex)、[rcu-compare、rcu-delta、rcu-one、rcu-action](https://github.com/uedakazushi/as-decidability/blob/abfb58f8d8e528844bb4df7de3f195b62ce060b7/papers/sections/retained-cuts.tex)。
+
+幅 $w-1$ まで全始点で合格し、$w\ge4$ とする。各始点で正の欠損の次元を $h_j$ とすると、残るのは $h_1,h_2$ だけである。任意の内部の切れ目を $r$ 個残して $r+1$ 個の区間の経路空間をテンソルし、隣接する二つの乗法全ての共通核を作る。同じ分割の可換四変数での次元との差を $\Delta_r$ とする。すると
+
+$$
+ \Delta_2=h_1-h_2=\dim A_{i,i+w}-\binom{w+3}{3},\qquad
+ \Delta_3=h_2,\qquad \Delta_r=0\quad(4\le r<w).
+$$
+
+従って幅 $w$ の判定には、各始点で経路次元と任意の一組の三つの切れ目での共通核次元の二つを標準値以下に抑えればよい。経路次元だけが標準値と一致する失敗には、同じ始点で $h_1=h_2>0$ が必要になる。接続できる非零斉次経路の積が常に非零なら、$h_2>0$ は幅 $4\lceil(w-2)/4\rceil$ の二本の閉路が自由代数を生成することを強制する。従ってこの積の仮定の下では、全幅・全始点の経路次元が標準値以下なら標準ASである。上界により増大は多項式であり自由閉路が不可能だからである。欠損の有界性も各列の有限生成性も使わない。
+
+もう一つの全幅判定では $B_a=A_{0,4a}$、$X_s(a)=A_{-s,4a}$、$Y_t(a)=A_{-4a,t}$ と取る。$B$ と両端加群の表示は幅八までで求まる。幅16までの元のbar合格と、$1\le s,t\le4$ の16組で $\operatorname{Tor}^B_j(X_s,Y_t)_a=0$ が $j=1,2$、全 $a\ge3$ で成立することが標準AS性と同値。実際、幅 $w>16$ は $w=s+t+4a$ と書け、その区間を周期で移したとき内部の $0,4,\ldots,4a$ を残すと両側barを得る。$a\ge3$ なので二段とも比較同型の範囲に入る。対象のTorの内部次数上界 $b$ が与えられれば $\max(16,8+4b)$ が打切りに使える。
+
+四窓への添字と符号、全始点での幅四の[有理数検算](https://github.com/uedakazushi/as-decidability/blob/abfb58f8d8e528844bb4df7de3f195b62ce060b7/code/verify_retained_cuts.py) を確認した。全成分での積の仮定や $b$ の直接計算は未確認。16だけを一様bar打切りとはしていない。既存の全窓認識と停止手順は独立である。
 
 ## 標準AS点を含む既約族の四窓と、閉点の両側イデアル
 
