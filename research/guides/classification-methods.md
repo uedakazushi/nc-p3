@@ -32,6 +32,10 @@
 
 [四次系の自由性](../../sections/main_domain_quartic_parameters.tex)では同節の整曲線次数と可動鉛筆の下界が必要である。ラベル間の明示参照だけでは同節内の依存を拾い切れない。[像の四型](../../sections/quartic_center_image_atlas.tex)の後は[重み付き直線と極因子](../../sections/center_pole_degree.tex)で足りる。自由性を得た後に[横断単純の推移性](../../sections/walsh_transverse_orbits.tex)で局所の印を省略する。移動で変わらないBrauer類と、一移動ごとに変化し得るKummer類を区別する。
 
+### Walshの周期と全通常表示
+
+[射影移動群](../../sections/walsh_divisor_shifts.tex)では移動量を整数で保つ。中心恒等の移動量を q の倍数とすれば、最小周期は q を、偏極自己同型のうちBrauer類を保つ群の中でのKummer類を保つ群の指数で割った数である。移動量1の上では中心作用の共役類を選び、さらに有限群のアフィン作用で割る。移動量零の核は位数16以下。AS窓でこの核は正規四次列のうち中心と残りの各射影直線から一つずつ取り戻せる。量子交点での全個数表は通常表示全体に対する[四面体の例](../../sections/quantum_indexed.tex)を中心作用ごとに分けたものである。
+
 ### 四辺有限で両対称化できない場合の認識
 
 [四次中心の三十五方向](../../sections/finite_rank_recognition.tex)を使う。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。

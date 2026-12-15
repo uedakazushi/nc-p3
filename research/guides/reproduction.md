@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### Walsh中心上の移動と正規列
+
+`python3 computations/verify_walsh_divisor_shifts.py` で[移動と切断数](../../sections/walsh_divisor_shifts.tex)の局所補正と量子交点を検算する。局所群は位数2,4の全指標、K3の特異点は19個以下。位相は指数を法4で計算し、四つの倍率の四乗について全五分割と全ての積を取る。三巡回と二重互換では核による巡回積の変化を調べる。作用の入力は `verify_quantum_component_intersection.py` の交代行列である。
+
 ### Walshの中心と横断型
 
 `python3 computations/verify_walsh_transverse.py` は位数2から4の巡回群のEuler行列の核と逆Cartan行列を有理数で検算する。列格子は位数倍の格子を含み、判別形式は偶整数を法として不変なので全剰余で足りる。寄与1以下の非負非零ベクトルは単位ベクトルに限る。大域の射影分解と幾何学的一般切断については[証明](../../sections/walsh_transverse_orbits.tex)を参照する。

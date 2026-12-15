@@ -40584,6 +40584,124 @@
         "date": "2026-12-15",
         "scope": "Regular multiples make transverse marks automatic. Compare determinants by resolving the Hom module on one common splitting gerbe."
       }
+    },
+    {
+      "id": "WALSH-DIVISOR-SHIFTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh射影移動群の中心作用の核はWeil類群。移動量零の核はその捩れ群で位数16以下。最小周期はWeil次数の正生成元をBrauer類とKummer類の安定群の指数で割ったもの。",
+      "proof": "sections/walsh_divisor_shifts.tex:thm:walsh-divisor-shifts",
+      "dependencies": [
+        "WALSH-CENTER-SHIFT-FIBER",
+        "WALSH-MARKED-CENTER",
+        "sections/four_window.tex:lem:all-isom-projective-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Keep the integer shift. Identify the common line implementing all block maps, then use trace orthogonality."
+      }
+    },
+    {
+      "id": "WALSH-GRADED-CENTER-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中心の自己同型の各許容共役類の上の全通常表示は有限アフィン作用の軌道であり高々16類。",
+      "proof": "sections/walsh_divisor_shifts.tex:cor:walsh-graded-center-fiber",
+      "dependencies": [
+        "WALSH-DIVISOR-SHIFTS",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Conjugation by the kernel first, followed by the affine action of the centralizer."
+      }
+    },
+    {
+      "id": "WALSH-NORMAL-FAMILIES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全長の正規直線列は自動的に射影四周期で、対応する次数のWeil類の射影切断空間の非交和をなす。",
+      "proof": "sections/walsh_divisor_shifts.tex:thm:walsh-normal-families",
+      "dependencies": [
+        "WALSH-DIVISOR-SHIFTS",
+        "sections/four_window.tex:lem:all-isom-projective-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Rescale along all integer positions before imposing strict four-periodicity. Compare all central powers, including the double cover."
+      }
+    },
+    {
+      "id": "WALSH-DIVISOR-SECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全Weil層は中間コホモロジーを持たず、反射的各捩りの切断数を横断指標で決定。",
+      "proof": "sections/walsh_divisor_shifts.tex:thm:walsh-divisor-sections",
+      "dependencies": [
+        "WALSH-DIVISOR-SHIFTS",
+        "WALSH-TRANSVERSE-ORBITS",
+        "sections/central_cut_kummer_classification.tex:thm:central-cut-kummer-classification",
+        "CENTER-HALF-PENCIL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a trace summand in the right corner. Compute local Riemann-Roch differences on the K3 stack, including the trivial class separately."
+      },
+      "verification": [
+        "computations/verify_walsh_divisor_shifts.py"
+      ]
+    },
+    {
+      "id": "WALSH-NORMAL-LINE-COUNT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walshの一次正規列は位置ごとに独立。三本あれば四本で唯一の量子交点。ここで捩れ群は四次巡回群の二乗。",
+      "proof": "sections/walsh_divisor_shifts.tex:cor:walsh-normal-line-count",
+      "dependencies": [
+        "WALSH-NORMAL-FAMILIES",
+        "WALSH-DIVISOR-SECTIONS",
+        "sections/quantum_component_intersection.tex:thm:quantum-component-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize one central line. Two commuting projective operators fixing it lift to commuting finite order matrices. Verify the torus kernel on the two primitive triples."
+      },
+      "verification": [
+        "computations/verify_walsh_divisor_shifts.py"
+      ]
+    },
+    {
+      "id": "WALSH-SHORT-NORMAL-SPACES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "AS性確認済みのWalsh窓の長さ3,4,6の正規列から中心恒等の射影自己同型群と移動量を復元。積は長さ7まで。",
+      "proof": "sections/walsh_divisor_shifts.tex:cor:walsh-short-normal-spaces",
+      "dependencies": [
+        "WALSH-NORMAL-FAMILIES",
+        "WALSH-DIVISOR-SECTIONS",
+        "WALSH-NORMAL-LINE-COUNT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use reduced images. Orthogonality separates their linear spaces. No regularity test from these lengths alone."
+      },
+      "verification": [
+        "computations/verify_walsh_divisor_shifts.py"
+      ]
+    },
+    {
+      "id": "WALSH-QUANTUM-CENTER-COUNTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子交点における中心作用ごとの通常表示の個数を全決定。共役類一つの上で16類が達成される。",
+      "proof": "sections/walsh_divisor_shifts.tex:thm:walsh-quantum-center-counts",
+      "dependencies": [
+        "WALSH-GRADED-CENTER-FIBER",
+        "WALSH-NORMAL-LINE-COUNT",
+        "sections/quantum_indexed.tex:thm:quantum-monomial-indexed-automorphisms",
+        "sections/quantum_indexed.tex:thm:quantum-monomial-graded-fibers",
+        "sections/quantum_indexed.tex:ex:quantum-tetrahedral-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Enumerate both primitive roots, all multiplicity patterns and product phases. Nonidentity permutations reduce by cycle products."
+      },
+      "verification": [
+        "computations/verify_walsh_divisor_shifts.py"
+      ]
     }
   ]
 }
