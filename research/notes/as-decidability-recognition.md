@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v47
+2026-12-15 / v48
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -77,6 +77,12 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 as-decidability v0.100 の [fop-main](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-pairing.tex)、[foge-certificate](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-general.tex)、[fom-moduli、fom-component](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-moduli.tex) を四窓に制限する。複素楕円曲線と標点を動かすと、互いに素な添字の候補は $k=1,3$。$Q_{4,3}$ は多項式環（Chirvasitu–Kanda–Smith, [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) Prop.5.5）であり、その窓は $Q_{4,1}$ の標点零でも得られる。従って両者の和集合は行列式点を通る既約な可構成集合で、全点で標準ASである。$Q_{4,1}$ は全標点で各始点の辺に少なくとも楕円曲線のグラフを持つ（[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Cor.5.9、$4\tau=0$ では多項式環の捩り）。[全窓認識](../../sections/global_as_orbits.tex) の正次元側に入り、左右の片側評価は全射影点で階数3以上となる。右正則加群の再帰では第二Torまでの上界は2でよい。
 
 所属の検査には $d=4,k=1$ の fom-relations の六次元の関係空間 $R$ を使う。交叉 $(R\otimes V^{\otimes2})\cap(V\otimes R\otimes V)\cap(V^{\otimes2}\otimes R)$ は直線で、その非零元の四つの独立な基底変換全体に行列式点の軌道を加える。これで曲線の退化や判別式零の候補を余分に含めず、この部分のindexed所属を有限判定できる。十七成分のどの成分を尽くすかは主張しない。
+
+**固定曲線上の交叉。** 複素楕円曲線 $C$ を固定する。as-decidability v0.103 の [fose-main](https://github.com/uedakazushi/as-decidability/blob/6f7178bbc1c07eb371ba4d28f3a85c1ec8ccdc17/papers/sections/fo-separation.tex)、[fodeg-main、fodeg-quotient、fodeg-frame](https://github.com/uedakazushi/as-decidability/blob/6f7178bbc1c07eb371ba4d28f3a85c1ec8ccdc17/papers/sections/fo-degree.tex) を $n=4,k=1$ に適用する。$C[4]$ の標準切断で正則化した $r_{ij}$ のうち $0\le i<j<4$ の六列で、全標点の関係空間を同時に生成できる。実際、標点零では六つの交換子で、束の外積の次数は $6\cdot8-48=0$。最高次直線による射 $\lambda:C\to\mathbb P^{255}$ の超平面次数は16である。商の像自体の次数とは区別する。全点が多安定で、indexed同型類への写像は有限、像の正規化は射影直線となる。
+
+$Q$ を二次14641型Frobenius候補、$K$ を標準AS部分とする。$S_C$ を射影軌道閉包が $\lambda(C)$ に会う候補、$Y_C$ をその $Q$ 内の閉包とすれば $Y_C\cap K=S_C$。従って [十七成分](../../sections/seventeen_global_cover.tex) から選んだ任意のリストの[共通部分](../../sections/higher_incidence.tex)が $Y_C$ 内に標準AS点を持つことは、選んだ全成分に同時に入る $\lambda(\tau)$ の存在と同値である。実際、成分は相対閉で基底変換不変だから共通の退化先を含む。逆は代表を取ればよい。この判定では退化元の全パラメータを消去する必要がない。
+
+各成分を射影閉包の次数 $D$ 以下の斉次式で検査するとき、解は全曲線か、$C[4]$ の平行移動を除き高々 $D$ 個である。非恒等な式の零点数が高々 $16D$ であり、条件が16元の自由な作用で保たれるからである。従って異なる $D+1$ 個の剰余類で成立すれば全標点で成立する。行列式点を通らない成分を一つでも指定すれば有限の場合しかない。指定外の成分を避ける条件、曲線自身の特異化にはこの議論を適用しない。二次双対の束の次数 $0,0,48,64,16$、標点零の六列、閉包と交叉の順序を点検した。成分別の消去と次数 $D$ の最適化は行っていない。
 
 有限側 (a) では次節で示す中心多項式環 $D$ 上の有限自由性から、[ctai-window、ctai-family](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/constant-tails.tex) の仮定も全ての正整数 $c$ で成立する。実際、折り畳み $A$ は左Noetherで、全非負次数で次元 $c$、左socle零の有限生成左加群 $U$ は $D$ 上有限生成である。次数を4で割った四剰余類ごとにHilbert多項式が定数なので、射影的な台は有限集合。これを避ける一般の四次中心元 $z$ では核と余核が有限次元になる。核は有限次元の左部分加群だからsocle条件で零。$U/zU$ の頂点単純による濾過とAS性により $\operatorname{Ext}^j_A(U/zU,A)=0$ が $j<4$ で成り立つ。従って $i<3$ で $\operatorname{Ext}^i_A(U,A)$ の $z$ 倍は次数移動を除き同型であり、有限生成射影加群による分解から内部次数に下限があると分かるため、このExtは零である。
 
