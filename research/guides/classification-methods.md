@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 四元群の二重被覆と証明の依存関係
+
+[二点の有理係数と証明の接続](proof-links.md)で全256係数、二次式の符号、階数10から一般点への移行と証明先の抽出を点検する。
+
 ### Walsh基底を持つ正則表示
 
 [全通常ファイバー](../../sections/walsh_ordinary_fibers.tex)は有限五層と無限三点。二つの安定な合流点には[列挙](walsh-fiber-check.md)末尾の対応表を使う。

@@ -1,37 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2399,
+  "mathematical_version": 2400,
   "organization_revision": 6,
-  "scope": "Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限五層で6,2,5,12,8類、無限三点の全母数、有限層の中山・右twist・根の置換と二合流点への特殊化を決定。",
+  "scope": "四元群の二重被覆に階数10の既知正則窓と階数16の行列式非零点を明示。六定理と五つの証明の続きの参照先を修復し、全体検証で使う計算の範囲を再抽出。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限五層で6,2,5,12,8類、無限三点の全母数、有限層の中山・右twist・根の置換と二合流点への特殊化を決定。"
+    "note": "四元群の二重被覆に階数10の既知正則窓と階数16の行列式非零点を明示。六定理と五つの証明の続きの参照先を修復し、全体検証で使う計算の範囲を再抽出。"
   },
-  "source_baseline": "research/BASELINE.md v699",
+  "source_baseline": "research/BASELINE.md v700",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_ordinary_fibers.tex:lem:walsh-low-monomial",
-      "sections/walsh_ordinary_fibers.tex:thm:walsh-finite-ordinary",
-      "sections/walsh_ordinary_fibers.tex:thm:walsh-infinite-ordinary",
-      "sections/walsh_ordinary_fibers.tex:prop:walsh-graded-mergers"
+      "sections/klein_elliptic_completion.tex:lem:klein-explicit-doublet-section"
     ],
-    "checked": "逆余因子・二文字組による低階数の復元、全単項作用、位数960の共役作用と線型持上げ、通常ファイバー・中山・右twist・根の作用・安定な二終点を点検。量子点は交換の向きを揃えて巡回積で処理。粗商のスキーム論的ファイバーとは区別。",
+    "checked": "四位置全256係数、二重被覆の二点での二次式・分母・切断を照合。階数10での既知AS性から一般点を経て階数16の特殊点の下界を得る向きを確認。十一の証明先と計算一覧を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Use the adjugate to separate a color in rank fifteen. Recover pairs from both kernels and split them by restricted singular values in rank fourteen.",
-      "Use the integer weight lattice and conjugation. At the exceptional point compare 960 automorphisms, realize each representative on the four slots, and calculate the cyclic product.",
-      "Compute the primitive torus and component actions. Use the oriented-face permutation group and all cycle products at the quantum point.",
-      "Compute deck permutations and specialization of every shift. Extend projective isomorphisms by the weight argument only at stable endpoints."
+      "Compare all four slots over Q(r), 5r^4=6, then both completions over Q. No regularity assumption on the second point."
     ],
-    "retained_not_reexecuted": "4780 earlier results preserved, four additions. Current command plan compared to stored 630 groups. No claim about all results.",
+    "retained_not_reexecuted": "4784 earlier results preserved, one addition. Added one calculation to the previously bound 630 groups. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -118,13 +112,13 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "逆余因子・二文字組による低階数の復元、全単項作用、位数960の共役作用と線型持上げ、通常ファイバー・中山・右twist・根の作用・安定な二終点を点検。量子点は交換の向きを揃えて巡回積で処理。粗商のスキーム論的ファイバーとは区別。"
+      "scope": "四位置全256係数、二重被覆の二点での二次式・分母・切断を照合。階数10での既知AS性から一般点を経て階数16の特殊点の下界を得る向きを確認。十一の証明先と計算一覧を点検。"
     },
     {
-      "command": "python3 - as in research/guides/walsh-fiber-check.md",
+      "command": "Both Python blocks in research/guides/proof-links.md",
       "result": "PASS",
-      "scope": "All finite orbits, centralizers, characteristic polynomials, twists, two component groups with connected torus, deck transformations and specializations. Reran from the guide and compared exact output. SHA256 covers the guide.",
-      "sha256": "1ee6f24d5f9f0b77c7d5529cbee5be51493f6bf2d9993a3ef4a5214500bab289"
+      "scope": "Two changes of bases at all 256 entries, rational discriminants, sign, denominators, opposite determinant, proof blocks and seven dependency edges. SHA256 covers the guide.",
+      "sha256": "d826b39e91f5f16abbf97c1cbc4f3bab56d809aedaec32a051dbfbd733874542"
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -144,43 +138,68 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4780 prior IDs retained, all prior records unchanged. 4784 distinct results."
+      "scope": "All 4784 prior IDs retained, all prior records unchanged. 4785 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1811 nodes, 1248 records, no cycle detected. Recursive statement review with supplementary roots, 2287 nodes, 1622 records, 20 section links. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1817 nodes, 1252 records, no cycle detected. Recursive statement review with supplementary roots, 2295 nodes, 1625 records, 20 section links. Separate context links and negative controls for the run checker."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Walsh ordinary fibers (4 pages), plan (5 pages), notes (235 pages). External references omitted in sectional build.",
+    "scope": "Thirteen sections including both Klein completions (30 pages), plan (5 pages), notes (235 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:finite-fiber-twisted-conjugacy",
-      "cor:quantum-monomial-cycle-strata",
-      "lem:top-character-spectral-twist",
-      "lem:walsh-inverse-color",
-      "lem:walsh-monomial-sparse",
-      "prop:walsh-split-color-axes",
-      "thm:finite-projective-graded-fiber",
-      "thm:quantum-monomial-graded-fibers",
-      "thm:rank-twelve-quantum-limit",
-      "thm:walsh-entire-orbits",
-      "thm:walsh-exceptional-group",
-      "thm:walsh-normalized-fixed-curves",
-      "thm:walsh-spectral-fibers",
-      "thm:walsh-symmetric-rank-orbits"
+      "cor:binary-hamiltonian-central-component",
+      "cor:clifford-three-family-closures",
+      "cor:finite-no-four-on-line",
+      "cor:global-graded-parameters",
+      "cor:klein-pi-specializations",
+      "cor:opposite-singular-rank-two",
+      "eq:seven-family",
+      "lem:pi-yoneda-bridges",
+      "prop:closed-formats-six",
+      "prop:euler-central-lifting",
+      "prop:twenty-conormal",
+      "sec:klein-generic-isomorphisms",
+      "sec:reversible-component",
+      "thm:central-cut-center-dichotomy",
+      "thm:central-negative-ore-walsh",
+      "thm:central-pbw-pure-square-commutative-centerless-ore",
+      "thm:central-pbw-pure-square-commutative-central-line",
+      "thm:central-square-ten",
+      "thm:component-nerve",
+      "thm:entire-pullback-component",
+      "thm:finite-cubic-separators",
+      "thm:finite-domain-specialization-parameters",
+      "thm:finite-marked-projection-symmetry",
+      "thm:finite-square-chart",
+      "thm:frobenius-tensor-reconstruction",
+      "thm:full-component-central-open",
+      "thm:full-fifteen-component",
+      "thm:global-indexed-parameters",
+      "thm:klein-all-pairings",
+      "thm:klein-generic-period-four",
+      "thm:klein-other-pairings",
+      "thm:ore-reflection-all",
+      "thm:planar-pullback-intersections",
+      "thm:polynomial-null-poisson",
+      "thm:rank-eight-finite-symmetry",
+      "thm:seven-image",
+      "thm:sixfold-five-orbits",
+      "thm:smooth-apolar-complete",
+      "thm:successively-central-cutoff"
     ],
-    "visual_review": "Walsh ordinary fibers pp. 1–4.",
+    "visual_review": "Scoped build pp. 13, 14, 17, 19, 20, 30.",
     "full_manuscript": "Full v2396 LuaLaTeX build converged, 5218 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3939, 4788, 4791, 4969. Existing font and obsolete-command warnings remain.",
-    "in_progress": "Third full pass underway. The second pass produced 5227 pages. New section added during this build. Sectional build authoritative for this save."
+    "in_progress": "Fourth full pass underway. The third pass produced 5231 pages. Edits during this build. Sectional build authoritative for this save."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4784,
-    "current_description": "既存4780件を保持、新規4件。"
+    "result_count": 4785,
+    "current_description": "既存4784件を保持、新規1件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -191,109 +210,13 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2399,
+    "version": 2400,
     "status": "CURRENT_BOUND_EXTENDED_PASS",
     "primary": {
       "groups": 499,
       "commands": 501,
-      "plan_sha256": "a553325c53aba78c3a33641e0b064a99f04bef116952132c364ff81a74977bc4",
-      "superseded_failures": [
-        {
-          "group": "verify_walsh_symmetric_windows",
-          "exit_codes": [
-            1
-          ]
-        },
-        {
-          "group": "verify_finite_rank_recognition",
-          "exit_codes": [
-            1
-          ]
-        }
-      ],
-      "repeated_groups": [
-        "check_marked_completion_frobenius",
-        "verify_c_ore_bell_boundary",
-        "verify_edge_syzygy_ranks",
-        "verify_edge_syzygy_ranks",
-        "verify_edge_syzygy_ranks",
-        "verify_edge_syzygy_ranks",
-        "verify_elliptic_quintic_as",
-        "verify_elliptic_quintic_as",
-        "verify_elliptic_quintic_as",
-        "verify_elliptic_quintic_koszul",
-        "verify_elliptic_quintic_overlaps",
-        "verify_elliptic_quintic_socle",
-        "verify_elliptic_quintic_trisecants",
-        "verify_finite_cubic_separators",
-        "verify_finite_cubic_separators",
-        "verify_finite_opposite_product_gap",
-        "verify_finite_rank_recognition",
-        "verify_finite_rank_recognition",
-        "verify_finite_rank_recognition",
-        "verify_finite_rank_recognition",
-        "verify_finite_square_chart",
-        "verify_finite_window_rigidity",
-        "verify_genus_two_quintic_ruling",
-        "verify_long_site_corner",
-        "verify_long_site_minus",
-        "verify_long_site_polar",
-        "verify_long_site_ratio",
-        "verify_long_site_sides",
-        "verify_long_site_uniform",
-        "verify_polynomial_sklyanin_open",
-        "verify_positive_rank_recognition",
-        "verify_positive_rank_recognition",
-        "verify_positive_rank_recognition",
-        "verify_positive_rank_recognition",
-        "verify_quintic_determinants",
-        "verify_quintic_determinants",
-        "verify_quintic_excess_directions",
-        "verify_quintic_excess_directions",
-        "verify_singular_integral_quintic",
-        "verify_ternary_tensor_bound",
-        "verify_two_mark_axis",
-        "verify_two_mark_axis",
-        "verify_two_mark_dominance",
-        "verify_two_mark_dominance",
-        "verify_two_mark_four_edges",
-        "verify_two_mark_four_edges",
-        "verify_two_mark_four_edges",
-        "verify_two_mark_four_trisecants",
-        "verify_two_mark_four_trisecants",
-        "verify_two_mark_neighbor_triangle",
-        "verify_two_mark_neighbor_triangle",
-        "verify_two_mark_neighbor_triangle",
-        "verify_two_mark_neighbor_triangle",
-        "verify_two_mark_neighbor_triangle",
-        "verify_two_mark_one_line",
-        "verify_two_mark_one_line",
-        "verify_two_mark_one_line",
-        "verify_two_mark_one_line",
-        "verify_two_mark_one_line",
-        "verify_two_mark_one_line",
-        "verify_two_mark_one_line",
-        "verify_two_mark_overlap",
-        "verify_two_mark_overlap",
-        "verify_two_mark_overlap",
-        "verify_two_mark_overlap",
-        "verify_two_mark_overlap",
-        "verify_two_mark_overlap",
-        "verify_two_mark_overlap",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_single_edge",
-        "verify_two_mark_three_edges",
-        "verify_two_mark_unit_trace",
-        "verify_two_mark_unit_trace",
-        "verify_two_simple_marks",
-        "verify_two_simple_marks"
-      ],
-      "scope": "Command and log checks only. No certification of proof scope or source versions."
+      "plan_sha256": "e90edd7ff89fff12a709a46ff505094f6d24ece94e462a8b3f5b15d48f6194cb",
+      "scope": "All commands checked as part of the bound extended replay. Earlier failures recorded separately."
     },
     "environment": "Linux x86_64, Python 3.12.14 with assertions, PYTHONHASHSEED=0, SymPy 1.14.0, python-flint 0.9.0, NumPy 2.3.5, gmpy2 2.3.2, pplpy 0.9.0, Singular 4.4.1",
     "source_base": "094b3223d1d41e1b3196bcda4e6e5cec1b4340ed",
@@ -447,14 +370,506 @@
     },
     "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies. Added quintic tests, common quadric and nonreduced separation. Rechecked the modified samples and their dependents. Rechecked the rank recognition clients and added free variables and the five-center bound. Rechecked seven adjacent equations and the overlap projection kernels. Universal rank 24 in the adjacent case. Replayed the new Ext and adjacent rank checks. Both periods for three disjoint double Ext pairs and the symmetric control passed. Repeated after adding product factorizations and the three-class fiber. Added two-pair matrices and the eight-class intersection. Added ternary twist identities on both cuts. Checked both minor gcds under three bases and the order-ten determinant. Added the integral and polygon checks including both local torsion exceptions. Checked vertical cubics and all 24 actions on the three-line double conic model.",
     "reproduce": "research/guides/reproduction.md",
-    "extended_plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",
+    "extended_plan_sha256": "0090b4eb9bdb89b8ee4baf00ea94b31dd5d4f96cce1c54851e2cd366fcb3f472",
     "context": {
-      "additional_groups": 131,
-      "extra_zero_exit_count": 131,
+      "additional_groups": 132,
+      "extra_zero_exit_count": 132,
       "not_yet_confirmed": []
     },
-    "limits": "Current extended replay covers the recursively assembled command plan. The previous unbound and bound results and 84-group refresh are historical. A wider section review is reported separately. Current extended replay covers the recursively assembled command plan. The previous unbound and bound results and 84-group refresh are historical. A wider section review is reported separately. Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
+    "limits": "Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
     "inspected": {
+      "groups": 631,
+      "commands": 633,
+      "plan_sha256": "0090b4eb9bdb89b8ee4baf00ea94b31dd5d4f96cce1c54851e2cd366fcb3f472",
+      "superseded_failures": [
+        {
+          "group": "verify_rank_fifteen_cubic_pencils",
+          "exit_codes": [
+            1
+          ]
+        }
+      ],
+      "repeated_groups": [],
+      "scope": "Command and log checks only. No certification of proof scope or source versions."
+    },
+    "bound_review": {
+      "status": "PASS",
+      "source_commit": "c6aec8bade98809f8f9b6fc126354c435628ca57",
+      "scope": "Historical full replay in 16 disjoint runs on the stated commit. Interrupted v2326 and duplicate launch without a new directory excluded. See refresh_review for the separate 84-group refresh on new inputs.",
+      "groups": 630,
+      "commands": 632,
+      "plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",
+      "superseded_failures": [],
+      "repeated_groups": [],
+      "binding": {
+        "files": 2367,
+        "inputs_sha256": "a55f67f0b6294f6ef5d40212f239b40ee413ce4a0aeb368d31b62a06b66cf00c",
+        "records_sha256": [
+          "5bd240d76b84035e3214dd044e4e0ab28b524958b6c5d250326e7531aaac31d2",
+          "eb385281e5d81fffcf1807e1368daad52e8b251ba730b6ab22809e2adbb6e73b",
+          "6d8781eb92d3ff94a5cef14745dd8f78a5c125238639a92b83875821649c6b15",
+          "e1a938250540231e96b7bd8cc4226ec9328ad71533a7eaf4cb8befefd4a1b67a",
+          "9c25598b634ee67ae188d9456c9ae9ba77ac5242718ee92bf5e9fe489af24ccc",
+          "87b47381aa36fc5af6e82f5f40cc5cf60aa64848ee8ad7c0e9d0178f38984c90",
+          "d1843862699219885f3351104e17e6551e6530be669975bb4a8efa2e846b9f3f",
+          "2ffac8b0417f06154e837cedc6568cfbdd4767a86807be30865d1b78ff0316b1",
+          "e35da6cfd6eab79c4387ba43911f444bc2daedc9c57adfae42c0803618031eb4",
+          "b0254874001ade91952e0b46586adac8b30b89493b8ce197c9bcd3416a68fab7",
+          "5991ee553bc76ed4608060bd4c27ce55e39ee58c3aafe3683439bd7322138284",
+          "c989a4b9cce5fe5bd5619b027c8ba9bf50eb21c13192445bb7eb03f044904660",
+          "34066d5e7456bd3af5e54ecfa7384fc4f644e413eca84d474399cc9c9f24cb79",
+          "36c2f2b46677ad8320af652b0346a2ced6b31d72b78b6deaca6bb7f6d7f90194",
+          "bc83dcf03885dbf2450a7e256826f89f40e786866d93e5cdfc5d63abb61cd57e",
+          "eb8ab4f1b3c2f1b0564df1cb711e4fdff0363937c728b6fadc378ca99d1cbf08"
+        ]
+      }
+    },
+    "refresh_review": {
+      "command": "python3 scripts/replay_classification.py --refresh --bind-sources --workers 4 --run <fresh-directory>",
+      "result": "PASS",
+      "scope": "84 complete groups on current inputs. Covers 62 new or modified verifiers, 19 related callers, and three comparison groups. 35 groups overlap the historical 630-group plan. No assumption of exhaustiveness for dynamic imports.",
+      "binding": {
+        "files": 2424,
+        "inputs_sha256": "fe228613a1c6b07d64fc1c1913b3ff9ee7595abcb1601989d57d986bf88e9342",
+        "records_sha256": [
+          "a5e1b06c561d955e9825873989d42894cd0f341ef38c9906fa010ed438856240"
+        ]
+      },
+      "review": {
+        "groups": 84,
+        "commands": 84,
+        "plan_sha256": "4c2b26d8d93eb38da0f7e2b490fd66cad23db760bdfb0e39e9ad928e39dceae9",
+        "superseded_failures": [],
+        "repeated_groups": [],
+        "scope": "Command and log checks only. No certification of proof scope or source versions."
+      },
+      "sha256": {
+        "computations/verify_axis_quartic_pencil.py": "790069db22e9bc70e893024fa00e1ff016134e68104028ccb35ac1bd61d6e578",
+        "computations/verify_binary_conic.py": "597be8b9af9452b6e7b3b78d607a1bd08288a83c48b98ce1a166a5b247b2051e",
+        "computations/verify_conic_contact.py": "aa3a6bcf953e5be1da38cd37cd34b2dfea00a15fa67675a41bb26fa8ef66c276",
+        "computations/verify_curve_cofactor.py": "6a0f4c31385dba94abcb778013887259cfa98fed7fd8664cc36afe36ecf14c8b",
+        "computations/verify_curvilinear_order_four.py": "4a381296754d4746c3bcd7bfa1aa1eb466488d028eb259c95daff2e7a7d5e673",
+        "computations/verify_double_site_blocks.py": "98201b9b4f00f9364876889a6f007803a1dd2dc7fc86114ef2bacbefa607602b",
+        "computations/verify_double_site_commuting.py": "ae393427deaf0140689c8e1f0daee163de7458b1e8efe0efb4b16a1a4fc08f15",
+        "computations/verify_double_site_cubic_fiber.py": "07e67d47d595e8ab99c4d396962a8560bcc16308219c79b57d2c36353a4bec33",
+        "computations/verify_double_site_cycle.py": "95fa73af2f4387d535c878c117580ec8d4314442dbf31ce044c06699e936131f",
+        "computations/verify_double_site_four_lines.py": "113a876b2e051e081e1349142eb1a8d99951083d5cc75201394744d47c9f1509",
+        "computations/verify_double_site_incidence.py": "7a242e0e3c63983aa3a7081cbf082f68b8d71542cf8080d3f1da2c233194bf40",
+        "computations/verify_double_site_last_edges.py": "25354daeb393a218a93f4ddff24936e358e0d2c5cf71413b3f0138dd61009930",
+        "computations/verify_double_site_low_spectrum.py": "e143b7cc27af5823b64742021b2f29d0a33b5552bc239a634ac62a5c8ed43b38",
+        "computations/verify_double_site_sextic_curve.py": "d202c94ffdd1abbe0a053e8c701537d6c984f0bcd1cbf430825c304ddd68d2ca",
+        "computations/verify_double_site_sextics.py": "e15524c50433820fbe13dbe23dfc4288d30710015c31afa1b93f7fd52e09d3a7",
+        "computations/verify_double_site_singular_section.py": "5231955587b1e7efdb4388dc5f7c65b95971bb6b43d1fb20b88e0795d182b326",
+        "computations/verify_double_site_symmetric.py": "6973052e0bdfb942d91a6e3d178fd7a86ad6e9fc5e4ca26d06eef2795023915b",
+        "computations/verify_double_site_triple.py": "f327c603bb693c72f26673af4bb1b9ce25efaeed5e9258d9e4bbbe6e41be7bf8",
+        "computations/verify_edge_klein_determinant.py": "f8c0b84273f1ffc016dfd842b189eef1c136a502fd88e242522ebaeeed258741",
+        "computations/verify_edge_linear_centers.py": "5f565e971b801a5bb94f21bf2168de04920aa8dd57b0b3a16798b5aecfac3dd6",
+        "computations/verify_edge_septic_contact.py": "2a3ab545c6f2bf4602b39386ea00b6234af74da3c8ede5ced5e15374891243dc",
+        "computations/verify_edge_shift_rank.py": "696a6f406c9925d39a6acd0f7a9256bade42250fceef276035f30c7ee6969a1c",
+        "computations/verify_edge_surface_twelve.py": "aace1ae48062cc2608142afbf36d2fe3f5f77c90b3023213acf421d8e2a82681",
+        "computations/verify_edge_syzygy_ranks.py": "3e25cf68d96a02533ab143a1c18cd422a28c5eb6fe58f47bdc6cecf32c369d14",
+        "computations/verify_edge_weight_fan.py": "f8f4d0b53d0a1109f42595b60ca2e1343ebe8163f29dbe99c9b5c1bf8a0d3262",
+        "computations/verify_finite_axis_boundary.py": "829dcf2b9fff52e86c2c1c4cff47f374a2b2b00b7a945f946987e428a6243d66",
+        "computations/verify_finite_axis_forms.py": "f7f128e2a938910dd60e6d9d69ccdcd9bdca2d5cb28f9c4efeaf6da2d0c13f09",
+        "computations/verify_finite_cofactor_pencil.py": "0dbf230738d65ca7cda9d1932df3b2043e99947849ee616a102d1656ec819bbc",
+        "computations/verify_finite_edge_residue.py": "88461f75236ce2c859ec430218fe1908f60ef4fa64a47986cb0807a1f8ab4877",
+        "computations/verify_finite_edge_stability.py": "ac8c04693cc5a34493efb39f2f734baee296bfafcdb6bf133d05fe857b1b373e",
+        "computations/verify_finite_eight_involution.py": "76b432f7dc05d85717d69f8548e7f4e3fdb4bf66334f353f3ed94527a04f5e38",
+        "computations/verify_finite_middle_pairing.py": "f1274205577a3a35c07a1a37b7c46aab3bf949062bf030a6ef072876ff7aec15",
+        "computations/verify_finite_multiplier_forms.py": "d857058de26dbd37cb475cb97955564954b6eae2375e90fb913b64a8f0f6a977",
+        "computations/verify_finite_opposite_multiplicities.py": "cfbd87e996c5baeea499783b6f7f27e0ab1666734339a45ce003ac64ea9eb6ad",
+        "computations/verify_finite_rank_recognition.py": "e70f61815635bb34c34e26debc5b3c12478df5b2b936ef0ae8f4bca7da390dfc",
+        "computations/verify_finite_trisecant_trace.py": "8e6d5cafc9797e1a27fc1ff19eb54f076b2b69dfcb07f26005ff7105c6a738d2",
+        "computations/verify_higher_incidence.py": "2e5a3ef10c652e2653625fe1ae9c4aed7e14cbffcb673a00f2104db62395ad58",
+        "computations/verify_long_site_corner.py": "e8c3481a7e6ab68f3d89c06dd0aa9cf2764f42f2db8c196953fec6003b948bd0",
+        "computations/verify_long_site_minus.py": "f5c318fa52d664dd89ae556adbb2b53d3146db44ea5389caee0269035f8d41f0",
+        "computations/verify_long_site_osculation.py": "daaa34983299fc7ba595a88c81fd969c40bdf52bd922426ff6e7888d0e20f33a",
+        "computations/verify_long_site_polar.py": "60a9c85e67d710a02a37178a35a1032c63c780e058571c1d022d8862187c3276",
+        "computations/verify_long_site_ratio.py": "8e93d7e60401a056860067f95c9a811274313cb76fb6b89a4896bd511862f802",
+        "computations/verify_long_site_return.py": "39c9fdda431383242b159ce4e349846e53b8c165094e14996fe523a9bb87cb4d",
+        "computations/verify_long_site_sides.py": "e31e229ac87327ee1dd7ed2ed81d701eb3ff609e1dfd9eb8e12c9aee40e16be0",
+        "computations/verify_long_site_square.py": "e6248f2bb6361b732e95ba89c547c5a80e6fe5249d624660f6fdc7fb12029586",
+        "computations/verify_long_site_uniform.py": "f0a9ab8dc6c2580fbe7fb0af2e0d635232e9fc552960c28a0d6a36ff58e954b0",
+        "computations/verify_marked_edge_completion.py": "5a772fa44b07605bcf0b2e454849f6a11264a9788a92ac009579f1328720bd21",
+        "computations/verify_middle_cut.py": "2531e8d81dc31adb189c757fc330a2c889cbbc408e60abc8b4d4a623a3a89977",
+        "computations/verify_negative_fixed_curves.py": "9f7ca19a07a4d71ce18012628ef8e2e3c69aa4c1e073c70e241e36bc352cc256",
+        "computations/verify_nine_colored_neighbors.py": "dfc28cd7101a575b8e692b09b457e7af3dd29aba444daedf670ecaa73b0eb21d",
+        "computations/verify_nine_extension_graphs.py": "200355eae977f09eea9868d9ad371d82f4a25caa787ada1fbda8873f36465d6f",
+        "computations/verify_nodal_quartic_orbits.py": "98b6d79a0dd030daf2d0c1f874b50791f62d0a36d980c16fc8db4bb8fd1b10cd",
+        "computations/verify_nodal_walsh.py": "30ccc08fceeba67b3fc4063745c801aed460343c973fc263343a13be8ecbc468",
+        "computations/verify_one_slot_extension.py": "99be42d53658e435cc65ba67e12a797b7446f4dea5611070e6e0eb458cce9c8a",
+        "computations/verify_period_one_cycle.py": "3b46529ab13af5ade35365f85d6efcc1cac2e5618982e3dfc76ebb1ae75e5229",
+        "computations/verify_planar_incident_lines.py": "ab8340ffe2d969b3c0ce826968794bf4282ecfd6125944c961673b79ccb64535",
+        "computations/verify_plane_triple_coefficients.py": "f5de6bdaf0d528bf1d81536504acc6f6ebcb57205f72a2137eed7ebcf29f1348",
+        "computations/verify_positive_rank_recognition.py": "236b338d796dea934c9581a8949b1d3dc4d606dfa8b262a3a0adcad7cb2c2fd4",
+        "computations/verify_primitive_shift_limits.py": "58d935a91ff0adaca34187541afeaa249988a8b0b6c90c76b66791380e0940f2",
+        "computations/verify_pure_planar_graphs.py": "7c121990516ef4426ed55ef24ed82399e25dc4fe68ad9f97cf448870ded5ff57",
+        "computations/verify_quadric_divisor_order.py": "e3eea8e5cd41d939e9d996d185a26bfa7254685a8b21304dee62ea13169f2775",
+        "computations/verify_quadric_graph_shifts.py": "832dd0ef5924ce1d46d2e2e3f37f2a737ffc65ec65408da15a42108fa9143d99",
+        "computations/verify_quintic_failure_divisors.py": "942c0d2b9da08389061eb32d3b77d17c3cf046f5940c3db9717ff479b75f4ef4",
+        "computations/verify_reflection_anticanonical.py": "1492aeecae1ba5dc7a63f48549e98330ed686466c74f6505fcf52a3e2b2ea9a3",
+        "computations/verify_reflection_edge_rank.py": "91fd90a64b539bd2686cd0a573a12485035139db95b37f146e1d4f7285454702",
+        "computations/verify_scalar_quarter_witness.py": "097491fbc6e3450a4566dccc7a961894d525f0e97bde3d4128f4f6dcd7fa915e",
+        "computations/verify_sextic_cross_ratios.py": "f35e3127a237e575e46caf278783bf4eb5a90c94249f9162577f3904cd30d130",
+        "computations/verify_sextic_line_overlap.py": "b33e0ca8e4915764bd3820f7fd3f45bcfe1663d1489f385907f1bbe4112b17bc",
+        "computations/verify_sextic_nonreduced.py": "68ebc0afc915a6812d403c718fdae1184fa8150168ac0443395d5ea0e68562bf",
+        "computations/verify_six_secant_component.py": "7f310890698d2228685e73fefbd88ade2104874b3e7e9e3cd4e2dfca53f4566e",
+        "computations/verify_swapped_skew_blocks.py": "a1acc16609839890b99c911fb2b31b5842c955ecf5e3e8b1edb3f251e92e54ad",
+        "computations/verify_three_ext_pairs.py": "09eb9c1e07b881966b0cbdb10842c040bf1f4b040ca027dfd43e0ebffd7bf6a4",
+        "computations/verify_triple_shift_normal.py": "7f6fc172a23d69946431711bfc28eaa35295ff74b51575bc76c5645da9fa066e",
+        "computations/verify_trisecant_growth.py": "2d0f82b0dfeb4159c6c5e88212df96a1fbf0ec66efff056a71ffe734085df3a0",
+        "computations/verify_trisecant_interpolation.py": "aa524463f4ef51b1437f9749f06906a1f03f16760c69ca1a334a94b0e4bc4450",
+        "computations/verify_two_edge_determinants.py": "51db0e04496fe615db234ce60f471683fc1c7b6bc3cc693f092d801d1bb2c7d8",
+        "computations/verify_two_ext_pairs.py": "437773c4dd3fcbe49a486906de15b4383209cde1e57709c741e6832c0c6e34c9",
+        "computations/verify_two_mark_four_trisecants.py": "8bda05fcd70999296945885156a1e80cfdb7b8485804f465121baf053acbbe7e",
+        "computations/verify_two_mark_trisecant.py": "a801067fe570ed687364c002c02c94f20d50b7970787e632f6fa95498e3da4de",
+        "computations/verify_two_square_projection.py": "2e8e0dc2ef822c22122465b8d5f2714b44b55906964cbee54dc4db40bb7e05f6",
+        "computations/verify_unconditional_edge_finiteness.py": "7d4b8b020f0e22cc54708a0884b81dc1320730bea431719447917f3fa8f96a1a",
+        "computations/verify_unscaled_mark_minor.py": "3e8efd83f1d856f83e442c13437cfa118fd566f23a9d7e6df2ee4322728a2315",
+        "computations/verify_walsh_divisor_shifts.py": "177be4fac4811de32af5f1e2cf5e574368a049756b0c9d47e4f3649292dad8ca",
+        "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc"
+      },
+      "source_commit": "e63906d1d1a6a35de370caf8b8fb47fbd43d54dc"
+    },
+    "current_bound_review": {
+      "groups": 631,
+      "commands": 633,
+      "plan_sha256": "0090b4eb9bdb89b8ee4baf00ea94b31dd5d4f96cce1c54851e2cd366fcb3f472",
+      "superseded_failures": [
+        {
+          "group": "verify_rank_fifteen_cubic_pencils",
+          "exit_codes": [
+            1
+          ]
+        }
+      ],
+      "repeated_groups": [],
+      "scope": "Command, log and local input checks only. External tools, runtime and mathematical scope require independent review.",
+      "binding": {
+        "files": 2426,
+        "inputs_sha256": "eeb2751d10d01f18b2354ce88efd28e5833e1b9bf7413df0a1a59c6ee644f359",
+        "records_sha256": [
+          "195d2915bf7ec9e269c0ad575cc45625376e3456fcc0659521bea69de8675436",
+          "37ebbaf715e979e66567939ede05f005b943baf7e6d1dfe05a7093a741f6ade5",
+          "cedfd9320add92a39d5691170a04cbc86eb3d6c2b0eccf776a70ec643294c166",
+          "3e6a2e841d825852fe5faf9129004c874bfbe0496faa9fa6a294c28af8c90651",
+          "acb90cb0e7ba13e3236099c37ad27409f6ae33211e0950769bd5df07d295309b",
+          "d67c96330a3abbdd45c64cb779a91db5bae1a6559829899b47b882a1f58d70f3",
+          "fc5cdf0e52eb30aac90b7875e30d55e2a9d75de846af006780fedc49391fa741",
+          "cae9a60dc6bf2065c7bee64039fea322e240470cf90533fa6222073fab46fb95"
+        ]
+      },
+      "status": "PASS_AFTER_RETRY",
+      "source_commit": "467b47b9bdc22fa1b3e8377928204f7eed88a943",
+      "workers": 4,
+      "groups_per_run": [
+        8,
+        1,
+        16,
+        32,
+        84,
+        180,
+        310,
+        1
+      ],
+      "last_group": "verify_klein_two_doublets, one worker, same computation inputs",
+      "retry": "BrokenProcessPool in verify_rank_fifteen_cubic_pencils in the initial 8. Repeated this group alone with unchanged commands and inputs before the other five batches. Root cause undetermined."
+    },
+    "section_review": {
+      "scope": "Expand every labelled result in each section cited from proofs, recursively, as independent audit roots. Includes collateral results. See research/guides/reproduction.md.",
+      "rounds": [
+        [
+          2295,
+          20
+        ],
+        [
+          2666,
+          29
+        ],
+        [
+          2681,
+          30
+        ],
+        [
+          2682,
+          33
+        ],
+        [
+          2691,
+          36
+        ],
+        [
+          2695,
+          39
+        ],
+        [
+          2701,
+          39
+        ]
+      ],
+      "expanded": {
+        "nodes": 2701,
+        "results": 1938,
+        "labelled_sources": 754,
+        "records_without_single_label": 82,
+        "labels_without_record": 748,
+        "grouped_sources": 91,
+        "other_inputs": 20,
+        "script_mentions": 790,
+        "same_label_edges": 8,
+        "cycle": []
+      },
+      "without_collateral_corollary": {
+        "nodes": 2367,
+        "results": 1655,
+        "labelled_sources": 737,
+        "records_without_single_label": 79,
+        "labels_without_record": 712,
+        "grouped_sources": 88,
+        "other_inputs": 1,
+        "script_mentions": 685,
+        "same_label_edges": 6,
+        "cycle": []
+      },
+      "excluded_seed": "cor:opposite-square-component-test",
+      "reason": "The reference in thm:octic-normal-defect uses only the square normalization from thm:four-square-common-model. The excluded corollary assumes separate source bounds.",
+      "restricted_plan_groups": 674,
+      "restricted_plan_sha256": "065e4d4c6ff2b533fce3f6f7f1bd3b77eac2151bbf134a717103e49ced951724",
+      "expanded_candidate_groups": 752,
+      "library_modules": [
+        "rank_fifteen_octic_field",
+        "rank_fifteen_octic_integral",
+        "rank_fifteen_octic_modular",
+        "rank_fourteen_dual"
+      ],
+      "external_verifiers_not_run": [
+        "verify_external_bell_monomial",
+        "verify_external_center_open",
+        "verify_external_center_tangent",
+        "verify_external_central_twist",
+        "verify_external_completion_rank_open",
+        "verify_external_cy_normal_line",
+        "verify_external_eighth_images",
+        "verify_external_eighth_pencil",
+        "verify_external_finite_window",
+        "verify_external_four_fixed_completion",
+        "verify_external_four_fixed_frame",
+        "verify_external_four_fixed_orientation",
+        "verify_external_graded_image",
+        "verify_external_open_orbit_component",
+        "verify_external_opposite_symmetry",
+        "verify_external_period_slice",
+        "verify_external_point_smoothing",
+        "verify_external_positive_two_frame",
+        "verify_external_pure_square_trace",
+        "verify_external_quartic_center",
+        "verify_external_reduced_frame",
+        "verify_external_relation_deformations",
+        "verify_external_relation_families",
+        "verify_external_relation_geometry",
+        "verify_external_relation_symmetries",
+        "verify_external_resonant_half_period",
+        "verify_external_split_attraction",
+        "verify_external_split_isolated",
+        "verify_external_tensor_monomial",
+        "verify_external_tensor_orbit_limit",
+        "verify_external_torus_reduction",
+        "verify_external_two_step_smoothness",
+        "verify_external_weighted_poisson",
+        "verify_external_zero_witness_period"
+      ],
+      "external_as4_not_run": [
+        "code/verify_moduli_primitive_cyclic_contraction.py",
+        "code/verify_moduli_primitive_length_two.py",
+        "code/verify_moduli_quarter_first_component.py"
+      ],
+      "status": "RUNNING",
+      "planned_groups": 83,
+      "plan_sha256": "11fe8dff069c4b61ea72dce3915ea9c54e0ea38417e54fe94eccc35dff4fe75d",
+      "restricted_scope": "After removing one collateral seed there are 674 executable groups, including 43 outside the standard 631. Does not include the additional whole-text scan.",
+      "batch": {
+        "groups": 84,
+        "plan_sha256": "14fac6b5c5b7ecbbba481d7100f59699f7ac56e1efdffef34e061a28201deb1c",
+        "overlap": [
+          "verify_klein_two_doublets"
+        ],
+        "scope": "The section batch was launched before one of its 84 groups moved to the extended plan. Replayed independently there."
+      },
+      "section_text": {
+        "scope": "All explicit references in files reached from section-level citations, including unlabelled theorems. Audit superset only.",
+        "section_files": 52,
+        "unlabelled": 27,
+        "extra_groups": [
+          "verify_rank_fifteen_fixed_center_obstruction",
+          "verify_rank_fifteen_generic_levels",
+          "verify_rank_fifteen_horizontal_specialization",
+          "verify_rank_fifteen_inner_collision_fan",
+          "verify_rank_fifteen_integral_annulus",
+          "verify_rank_fifteen_negative_unit_levels",
+          "verify_rank_fifteen_outer_pole",
+          "verify_rank_fifteen_outer_pole_fan",
+          "verify_rank_fifteen_pencil_ramified_ends",
+          "verify_rank_fifteen_pencil_trace_disks",
+          "verify_rank_fifteen_relative_trace_centers",
+          "verify_rank_fifteen_vertical_all_levels",
+          "verify_rank_fifteen_vertical_unit_levels"
+        ],
+        "plan_sha256": "a9d217afe87743e896440e958e6b718a995aa93cc0790ba34da48cf8b3bdb213",
+        "status": "RUNNING"
+      }
+    },
+    "rank_fifteen_review": {
+      "scope": "All remaining executable verify_rank_fifteen_* groups after the 631, 83 and 13 plans. Includes checks outside the logical minimum. See research/guides/rank-fifteen-check.md.",
+      "planned_groups": 20,
+      "extra_groups": [
+        "verify_rank_fifteen_branch_period",
+        "verify_rank_fifteen_coordinate_collisions",
+        "verify_rank_fifteen_coordinate_ends",
+        "verify_rank_fifteen_coordinate_regularity",
+        "verify_rank_fifteen_cubic_zero_disk",
+        "verify_rank_fifteen_first_center_products",
+        "verify_rank_fifteen_horizontal_fibers",
+        "verify_rank_fifteen_inner_collision",
+        "verify_rank_fifteen_negative_x_arcs",
+        "verify_rank_fifteen_negative_x_boundary",
+        "verify_rank_fifteen_negative_x_fold",
+        "verify_rank_fifteen_nonunit_pole",
+        "verify_rank_fifteen_nonunit_pole_strip",
+        "verify_rank_fifteen_opposite_kernels",
+        "verify_rank_fifteen_pencil_linear_residues",
+        "verify_rank_fifteen_pencil_unramified",
+        "verify_rank_fifteen_quadratic_dual",
+        "verify_rank_fifteen_truncated_central_freeness",
+        "verify_rank_fifteen_unit_quartic_towers",
+        "verify_rank_fifteen_vertical_one"
+      ],
+      "plan_sha256": "47906c3b48eca8c39e03d2a05899735638163345af14a20d803d8f0fad4f90c1",
+      "library_module": "verify_rank_fifteen_two_sided_cut",
+      "status": "RUNNING"
+    },
+    "proof_attachment_review": {
+      "scope": "2195 reachable theorem, lemma, proposition and corollary labels with source in the expanded index. Nine require a named proof. Eleven theorem headings fixed. Also linked the lower bound to the second completion and its rank eight collision. Attachment does not prove correctness or detect every implicit input.",
+      "status": "PASS_SCOPED",
+      "first_pass": [
+        "thm:algebraic-nine",
+        "thm:all-endpoint-ranks-two",
+        "thm:finite-marked-secant-pencil",
+        "thm:klein-elliptic-completion",
+        "thm:rank-nine-finite-symmetry",
+        "thm:rectangle-unrestricted-components"
+      ],
+      "continuations": [
+        "thm:finite-square-tangent-instantons",
+        "thm:fivefold-all",
+        "thm:noetherian-pi-window-cutoff",
+        "thm:parallel-third-rectangle",
+        "thm:growth-generic-extensions"
+      ],
+      "guide": "research/guides/proof-links.md"
+    },
+    "historical_primary_2399": {
+      "groups": 499,
+      "commands": 501,
+      "plan_sha256": "a553325c53aba78c3a33641e0b064a99f04bef116952132c364ff81a74977bc4",
+      "superseded_failures": [
+        {
+          "group": "verify_walsh_symmetric_windows",
+          "exit_codes": [
+            1
+          ]
+        },
+        {
+          "group": "verify_finite_rank_recognition",
+          "exit_codes": [
+            1
+          ]
+        }
+      ],
+      "repeated_groups": [
+        "check_marked_completion_frobenius",
+        "verify_c_ore_bell_boundary",
+        "verify_edge_syzygy_ranks",
+        "verify_edge_syzygy_ranks",
+        "verify_edge_syzygy_ranks",
+        "verify_edge_syzygy_ranks",
+        "verify_elliptic_quintic_as",
+        "verify_elliptic_quintic_as",
+        "verify_elliptic_quintic_as",
+        "verify_elliptic_quintic_koszul",
+        "verify_elliptic_quintic_overlaps",
+        "verify_elliptic_quintic_socle",
+        "verify_elliptic_quintic_trisecants",
+        "verify_finite_cubic_separators",
+        "verify_finite_cubic_separators",
+        "verify_finite_opposite_product_gap",
+        "verify_finite_rank_recognition",
+        "verify_finite_rank_recognition",
+        "verify_finite_rank_recognition",
+        "verify_finite_rank_recognition",
+        "verify_finite_square_chart",
+        "verify_finite_window_rigidity",
+        "verify_genus_two_quintic_ruling",
+        "verify_long_site_corner",
+        "verify_long_site_minus",
+        "verify_long_site_polar",
+        "verify_long_site_ratio",
+        "verify_long_site_sides",
+        "verify_long_site_uniform",
+        "verify_polynomial_sklyanin_open",
+        "verify_positive_rank_recognition",
+        "verify_positive_rank_recognition",
+        "verify_positive_rank_recognition",
+        "verify_positive_rank_recognition",
+        "verify_quintic_determinants",
+        "verify_quintic_determinants",
+        "verify_quintic_excess_directions",
+        "verify_quintic_excess_directions",
+        "verify_singular_integral_quintic",
+        "verify_ternary_tensor_bound",
+        "verify_two_mark_axis",
+        "verify_two_mark_axis",
+        "verify_two_mark_dominance",
+        "verify_two_mark_dominance",
+        "verify_two_mark_four_edges",
+        "verify_two_mark_four_edges",
+        "verify_two_mark_four_edges",
+        "verify_two_mark_four_trisecants",
+        "verify_two_mark_four_trisecants",
+        "verify_two_mark_neighbor_triangle",
+        "verify_two_mark_neighbor_triangle",
+        "verify_two_mark_neighbor_triangle",
+        "verify_two_mark_neighbor_triangle",
+        "verify_two_mark_neighbor_triangle",
+        "verify_two_mark_one_line",
+        "verify_two_mark_one_line",
+        "verify_two_mark_one_line",
+        "verify_two_mark_one_line",
+        "verify_two_mark_one_line",
+        "verify_two_mark_one_line",
+        "verify_two_mark_one_line",
+        "verify_two_mark_overlap",
+        "verify_two_mark_overlap",
+        "verify_two_mark_overlap",
+        "verify_two_mark_overlap",
+        "verify_two_mark_overlap",
+        "verify_two_mark_overlap",
+        "verify_two_mark_overlap",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_single_edge",
+        "verify_two_mark_three_edges",
+        "verify_two_mark_unit_trace",
+        "verify_two_mark_unit_trace",
+        "verify_two_simple_marks",
+        "verify_two_simple_marks"
+      ],
+      "scope": "Command and log checks only. No certification of proof scope or source versions."
+    },
+    "historical_inspected_2399": {
       "groups": 630,
       "commands": 632,
       "plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",
@@ -727,369 +1142,6 @@
         "verify_unrestricted_good_reduction"
       ],
       "scope": "Command and log checks only. No certification of proof scope or source versions."
-    },
-    "bound_review": {
-      "status": "PASS",
-      "source_commit": "c6aec8bade98809f8f9b6fc126354c435628ca57",
-      "scope": "Historical full replay in 16 disjoint runs on the stated commit. Interrupted v2326 and duplicate launch without a new directory excluded. See refresh_review for the separate 84-group refresh on new inputs.",
-      "groups": 630,
-      "commands": 632,
-      "plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",
-      "superseded_failures": [],
-      "repeated_groups": [],
-      "binding": {
-        "files": 2367,
-        "inputs_sha256": "a55f67f0b6294f6ef5d40212f239b40ee413ce4a0aeb368d31b62a06b66cf00c",
-        "records_sha256": [
-          "5bd240d76b84035e3214dd044e4e0ab28b524958b6c5d250326e7531aaac31d2",
-          "eb385281e5d81fffcf1807e1368daad52e8b251ba730b6ab22809e2adbb6e73b",
-          "6d8781eb92d3ff94a5cef14745dd8f78a5c125238639a92b83875821649c6b15",
-          "e1a938250540231e96b7bd8cc4226ec9328ad71533a7eaf4cb8befefd4a1b67a",
-          "9c25598b634ee67ae188d9456c9ae9ba77ac5242718ee92bf5e9fe489af24ccc",
-          "87b47381aa36fc5af6e82f5f40cc5cf60aa64848ee8ad7c0e9d0178f38984c90",
-          "d1843862699219885f3351104e17e6551e6530be669975bb4a8efa2e846b9f3f",
-          "2ffac8b0417f06154e837cedc6568cfbdd4767a86807be30865d1b78ff0316b1",
-          "e35da6cfd6eab79c4387ba43911f444bc2daedc9c57adfae42c0803618031eb4",
-          "b0254874001ade91952e0b46586adac8b30b89493b8ce197c9bcd3416a68fab7",
-          "5991ee553bc76ed4608060bd4c27ce55e39ee58c3aafe3683439bd7322138284",
-          "c989a4b9cce5fe5bd5619b027c8ba9bf50eb21c13192445bb7eb03f044904660",
-          "34066d5e7456bd3af5e54ecfa7384fc4f644e413eca84d474399cc9c9f24cb79",
-          "36c2f2b46677ad8320af652b0346a2ced6b31d72b78b6deaca6bb7f6d7f90194",
-          "bc83dcf03885dbf2450a7e256826f89f40e786866d93e5cdfc5d63abb61cd57e",
-          "eb8ab4f1b3c2f1b0564df1cb711e4fdff0363937c728b6fadc378ca99d1cbf08"
-        ]
-      }
-    },
-    "refresh_review": {
-      "command": "python3 scripts/replay_classification.py --refresh --bind-sources --workers 4 --run <fresh-directory>",
-      "result": "PASS",
-      "scope": "84 complete groups on current inputs. Covers 62 new or modified verifiers, 19 related callers, and three comparison groups. 35 groups overlap the historical 630-group plan. No assumption of exhaustiveness for dynamic imports.",
-      "binding": {
-        "files": 2424,
-        "inputs_sha256": "fe228613a1c6b07d64fc1c1913b3ff9ee7595abcb1601989d57d986bf88e9342",
-        "records_sha256": [
-          "a5e1b06c561d955e9825873989d42894cd0f341ef38c9906fa010ed438856240"
-        ]
-      },
-      "review": {
-        "groups": 84,
-        "commands": 84,
-        "plan_sha256": "4c2b26d8d93eb38da0f7e2b490fd66cad23db760bdfb0e39e9ad928e39dceae9",
-        "superseded_failures": [],
-        "repeated_groups": [],
-        "scope": "Command and log checks only. No certification of proof scope or source versions."
-      },
-      "sha256": {
-        "computations/verify_axis_quartic_pencil.py": "790069db22e9bc70e893024fa00e1ff016134e68104028ccb35ac1bd61d6e578",
-        "computations/verify_binary_conic.py": "597be8b9af9452b6e7b3b78d607a1bd08288a83c48b98ce1a166a5b247b2051e",
-        "computations/verify_conic_contact.py": "aa3a6bcf953e5be1da38cd37cd34b2dfea00a15fa67675a41bb26fa8ef66c276",
-        "computations/verify_curve_cofactor.py": "6a0f4c31385dba94abcb778013887259cfa98fed7fd8664cc36afe36ecf14c8b",
-        "computations/verify_curvilinear_order_four.py": "4a381296754d4746c3bcd7bfa1aa1eb466488d028eb259c95daff2e7a7d5e673",
-        "computations/verify_double_site_blocks.py": "98201b9b4f00f9364876889a6f007803a1dd2dc7fc86114ef2bacbefa607602b",
-        "computations/verify_double_site_commuting.py": "ae393427deaf0140689c8e1f0daee163de7458b1e8efe0efb4b16a1a4fc08f15",
-        "computations/verify_double_site_cubic_fiber.py": "07e67d47d595e8ab99c4d396962a8560bcc16308219c79b57d2c36353a4bec33",
-        "computations/verify_double_site_cycle.py": "95fa73af2f4387d535c878c117580ec8d4314442dbf31ce044c06699e936131f",
-        "computations/verify_double_site_four_lines.py": "113a876b2e051e081e1349142eb1a8d99951083d5cc75201394744d47c9f1509",
-        "computations/verify_double_site_incidence.py": "7a242e0e3c63983aa3a7081cbf082f68b8d71542cf8080d3f1da2c233194bf40",
-        "computations/verify_double_site_last_edges.py": "25354daeb393a218a93f4ddff24936e358e0d2c5cf71413b3f0138dd61009930",
-        "computations/verify_double_site_low_spectrum.py": "e143b7cc27af5823b64742021b2f29d0a33b5552bc239a634ac62a5c8ed43b38",
-        "computations/verify_double_site_sextic_curve.py": "d202c94ffdd1abbe0a053e8c701537d6c984f0bcd1cbf430825c304ddd68d2ca",
-        "computations/verify_double_site_sextics.py": "e15524c50433820fbe13dbe23dfc4288d30710015c31afa1b93f7fd52e09d3a7",
-        "computations/verify_double_site_singular_section.py": "5231955587b1e7efdb4388dc5f7c65b95971bb6b43d1fb20b88e0795d182b326",
-        "computations/verify_double_site_symmetric.py": "6973052e0bdfb942d91a6e3d178fd7a86ad6e9fc5e4ca26d06eef2795023915b",
-        "computations/verify_double_site_triple.py": "f327c603bb693c72f26673af4bb1b9ce25efaeed5e9258d9e4bbbe6e41be7bf8",
-        "computations/verify_edge_klein_determinant.py": "f8c0b84273f1ffc016dfd842b189eef1c136a502fd88e242522ebaeeed258741",
-        "computations/verify_edge_linear_centers.py": "5f565e971b801a5bb94f21bf2168de04920aa8dd57b0b3a16798b5aecfac3dd6",
-        "computations/verify_edge_septic_contact.py": "2a3ab545c6f2bf4602b39386ea00b6234af74da3c8ede5ced5e15374891243dc",
-        "computations/verify_edge_shift_rank.py": "696a6f406c9925d39a6acd0f7a9256bade42250fceef276035f30c7ee6969a1c",
-        "computations/verify_edge_surface_twelve.py": "aace1ae48062cc2608142afbf36d2fe3f5f77c90b3023213acf421d8e2a82681",
-        "computations/verify_edge_syzygy_ranks.py": "3e25cf68d96a02533ab143a1c18cd422a28c5eb6fe58f47bdc6cecf32c369d14",
-        "computations/verify_edge_weight_fan.py": "f8f4d0b53d0a1109f42595b60ca2e1343ebe8163f29dbe99c9b5c1bf8a0d3262",
-        "computations/verify_finite_axis_boundary.py": "829dcf2b9fff52e86c2c1c4cff47f374a2b2b00b7a945f946987e428a6243d66",
-        "computations/verify_finite_axis_forms.py": "f7f128e2a938910dd60e6d9d69ccdcd9bdca2d5cb28f9c4efeaf6da2d0c13f09",
-        "computations/verify_finite_cofactor_pencil.py": "0dbf230738d65ca7cda9d1932df3b2043e99947849ee616a102d1656ec819bbc",
-        "computations/verify_finite_edge_residue.py": "88461f75236ce2c859ec430218fe1908f60ef4fa64a47986cb0807a1f8ab4877",
-        "computations/verify_finite_edge_stability.py": "ac8c04693cc5a34493efb39f2f734baee296bfafcdb6bf133d05fe857b1b373e",
-        "computations/verify_finite_eight_involution.py": "76b432f7dc05d85717d69f8548e7f4e3fdb4bf66334f353f3ed94527a04f5e38",
-        "computations/verify_finite_middle_pairing.py": "f1274205577a3a35c07a1a37b7c46aab3bf949062bf030a6ef072876ff7aec15",
-        "computations/verify_finite_multiplier_forms.py": "d857058de26dbd37cb475cb97955564954b6eae2375e90fb913b64a8f0f6a977",
-        "computations/verify_finite_opposite_multiplicities.py": "cfbd87e996c5baeea499783b6f7f27e0ab1666734339a45ce003ac64ea9eb6ad",
-        "computations/verify_finite_rank_recognition.py": "e70f61815635bb34c34e26debc5b3c12478df5b2b936ef0ae8f4bca7da390dfc",
-        "computations/verify_finite_trisecant_trace.py": "8e6d5cafc9797e1a27fc1ff19eb54f076b2b69dfcb07f26005ff7105c6a738d2",
-        "computations/verify_higher_incidence.py": "2e5a3ef10c652e2653625fe1ae9c4aed7e14cbffcb673a00f2104db62395ad58",
-        "computations/verify_long_site_corner.py": "e8c3481a7e6ab68f3d89c06dd0aa9cf2764f42f2db8c196953fec6003b948bd0",
-        "computations/verify_long_site_minus.py": "f5c318fa52d664dd89ae556adbb2b53d3146db44ea5389caee0269035f8d41f0",
-        "computations/verify_long_site_osculation.py": "daaa34983299fc7ba595a88c81fd969c40bdf52bd922426ff6e7888d0e20f33a",
-        "computations/verify_long_site_polar.py": "60a9c85e67d710a02a37178a35a1032c63c780e058571c1d022d8862187c3276",
-        "computations/verify_long_site_ratio.py": "8e93d7e60401a056860067f95c9a811274313cb76fb6b89a4896bd511862f802",
-        "computations/verify_long_site_return.py": "39c9fdda431383242b159ce4e349846e53b8c165094e14996fe523a9bb87cb4d",
-        "computations/verify_long_site_sides.py": "e31e229ac87327ee1dd7ed2ed81d701eb3ff609e1dfd9eb8e12c9aee40e16be0",
-        "computations/verify_long_site_square.py": "e6248f2bb6361b732e95ba89c547c5a80e6fe5249d624660f6fdc7fb12029586",
-        "computations/verify_long_site_uniform.py": "f0a9ab8dc6c2580fbe7fb0af2e0d635232e9fc552960c28a0d6a36ff58e954b0",
-        "computations/verify_marked_edge_completion.py": "5a772fa44b07605bcf0b2e454849f6a11264a9788a92ac009579f1328720bd21",
-        "computations/verify_middle_cut.py": "2531e8d81dc31adb189c757fc330a2c889cbbc408e60abc8b4d4a623a3a89977",
-        "computations/verify_negative_fixed_curves.py": "9f7ca19a07a4d71ce18012628ef8e2e3c69aa4c1e073c70e241e36bc352cc256",
-        "computations/verify_nine_colored_neighbors.py": "dfc28cd7101a575b8e692b09b457e7af3dd29aba444daedf670ecaa73b0eb21d",
-        "computations/verify_nine_extension_graphs.py": "200355eae977f09eea9868d9ad371d82f4a25caa787ada1fbda8873f36465d6f",
-        "computations/verify_nodal_quartic_orbits.py": "98b6d79a0dd030daf2d0c1f874b50791f62d0a36d980c16fc8db4bb8fd1b10cd",
-        "computations/verify_nodal_walsh.py": "30ccc08fceeba67b3fc4063745c801aed460343c973fc263343a13be8ecbc468",
-        "computations/verify_one_slot_extension.py": "99be42d53658e435cc65ba67e12a797b7446f4dea5611070e6e0eb458cce9c8a",
-        "computations/verify_period_one_cycle.py": "3b46529ab13af5ade35365f85d6efcc1cac2e5618982e3dfc76ebb1ae75e5229",
-        "computations/verify_planar_incident_lines.py": "ab8340ffe2d969b3c0ce826968794bf4282ecfd6125944c961673b79ccb64535",
-        "computations/verify_plane_triple_coefficients.py": "f5de6bdaf0d528bf1d81536504acc6f6ebcb57205f72a2137eed7ebcf29f1348",
-        "computations/verify_positive_rank_recognition.py": "236b338d796dea934c9581a8949b1d3dc4d606dfa8b262a3a0adcad7cb2c2fd4",
-        "computations/verify_primitive_shift_limits.py": "58d935a91ff0adaca34187541afeaa249988a8b0b6c90c76b66791380e0940f2",
-        "computations/verify_pure_planar_graphs.py": "7c121990516ef4426ed55ef24ed82399e25dc4fe68ad9f97cf448870ded5ff57",
-        "computations/verify_quadric_divisor_order.py": "e3eea8e5cd41d939e9d996d185a26bfa7254685a8b21304dee62ea13169f2775",
-        "computations/verify_quadric_graph_shifts.py": "832dd0ef5924ce1d46d2e2e3f37f2a737ffc65ec65408da15a42108fa9143d99",
-        "computations/verify_quintic_failure_divisors.py": "942c0d2b9da08389061eb32d3b77d17c3cf046f5940c3db9717ff479b75f4ef4",
-        "computations/verify_reflection_anticanonical.py": "1492aeecae1ba5dc7a63f48549e98330ed686466c74f6505fcf52a3e2b2ea9a3",
-        "computations/verify_reflection_edge_rank.py": "91fd90a64b539bd2686cd0a573a12485035139db95b37f146e1d4f7285454702",
-        "computations/verify_scalar_quarter_witness.py": "097491fbc6e3450a4566dccc7a961894d525f0e97bde3d4128f4f6dcd7fa915e",
-        "computations/verify_sextic_cross_ratios.py": "f35e3127a237e575e46caf278783bf4eb5a90c94249f9162577f3904cd30d130",
-        "computations/verify_sextic_line_overlap.py": "b33e0ca8e4915764bd3820f7fd3f45bcfe1663d1489f385907f1bbe4112b17bc",
-        "computations/verify_sextic_nonreduced.py": "68ebc0afc915a6812d403c718fdae1184fa8150168ac0443395d5ea0e68562bf",
-        "computations/verify_six_secant_component.py": "7f310890698d2228685e73fefbd88ade2104874b3e7e9e3cd4e2dfca53f4566e",
-        "computations/verify_swapped_skew_blocks.py": "a1acc16609839890b99c911fb2b31b5842c955ecf5e3e8b1edb3f251e92e54ad",
-        "computations/verify_three_ext_pairs.py": "09eb9c1e07b881966b0cbdb10842c040bf1f4b040ca027dfd43e0ebffd7bf6a4",
-        "computations/verify_triple_shift_normal.py": "7f6fc172a23d69946431711bfc28eaa35295ff74b51575bc76c5645da9fa066e",
-        "computations/verify_trisecant_growth.py": "2d0f82b0dfeb4159c6c5e88212df96a1fbf0ec66efff056a71ffe734085df3a0",
-        "computations/verify_trisecant_interpolation.py": "aa524463f4ef51b1437f9749f06906a1f03f16760c69ca1a334a94b0e4bc4450",
-        "computations/verify_two_edge_determinants.py": "51db0e04496fe615db234ce60f471683fc1c7b6bc3cc693f092d801d1bb2c7d8",
-        "computations/verify_two_ext_pairs.py": "437773c4dd3fcbe49a486906de15b4383209cde1e57709c741e6832c0c6e34c9",
-        "computations/verify_two_mark_four_trisecants.py": "8bda05fcd70999296945885156a1e80cfdb7b8485804f465121baf053acbbe7e",
-        "computations/verify_two_mark_trisecant.py": "a801067fe570ed687364c002c02c94f20d50b7970787e632f6fa95498e3da4de",
-        "computations/verify_two_square_projection.py": "2e8e0dc2ef822c22122465b8d5f2714b44b55906964cbee54dc4db40bb7e05f6",
-        "computations/verify_unconditional_edge_finiteness.py": "7d4b8b020f0e22cc54708a0884b81dc1320730bea431719447917f3fa8f96a1a",
-        "computations/verify_unscaled_mark_minor.py": "3e8efd83f1d856f83e442c13437cfa118fd566f23a9d7e6df2ee4322728a2315",
-        "computations/verify_walsh_divisor_shifts.py": "177be4fac4811de32af5f1e2cf5e574368a049756b0c9d47e4f3649292dad8ca",
-        "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc"
-      },
-      "source_commit": "e63906d1d1a6a35de370caf8b8fb47fbd43d54dc"
-    },
-    "current_bound_review": {
-      "groups": 630,
-      "commands": 632,
-      "plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",
-      "superseded_failures": [
-        {
-          "group": "verify_rank_fifteen_cubic_pencils",
-          "exit_codes": [
-            1
-          ]
-        }
-      ],
-      "repeated_groups": [],
-      "scope": "Command, log and local input checks only. External tools, runtime and mathematical scope require independent review.",
-      "binding": {
-        "files": 2426,
-        "inputs_sha256": "eeb2751d10d01f18b2354ce88efd28e5833e1b9bf7413df0a1a59c6ee644f359",
-        "records_sha256": [
-          "195d2915bf7ec9e269c0ad575cc45625376e3456fcc0659521bea69de8675436",
-          "37ebbaf715e979e66567939ede05f005b943baf7e6d1dfe05a7093a741f6ade5",
-          "cedfd9320add92a39d5691170a04cbc86eb3d6c2b0eccf776a70ec643294c166",
-          "3e6a2e841d825852fe5faf9129004c874bfbe0496faa9fa6a294c28af8c90651",
-          "acb90cb0e7ba13e3236099c37ad27409f6ae33211e0950769bd5df07d295309b",
-          "d67c96330a3abbdd45c64cb779a91db5bae1a6559829899b47b882a1f58d70f3",
-          "fc5cdf0e52eb30aac90b7875e30d55e2a9d75de846af006780fedc49391fa741"
-        ]
-      },
-      "status": "PASS_AFTER_RETRY",
-      "source_commit": "467b47b9bdc22fa1b3e8377928204f7eed88a943",
-      "workers": 4,
-      "groups_per_run": [
-        8,
-        1,
-        16,
-        32,
-        84,
-        180,
-        310
-      ],
-      "retry": "BrokenProcessPool in verify_rank_fifteen_cubic_pencils in the initial 8. Repeated this group alone with unchanged commands and inputs before the other five batches. Root cause undetermined."
-    },
-    "section_review": {
-      "scope": "Expand every labelled result in each section cited from proofs, recursively, as independent audit roots. Includes collateral results. See research/guides/reproduction.md.",
-      "rounds": [
-        [
-          2287,
-          20
-        ],
-        [
-          2659,
-          29
-        ],
-        [
-          2674,
-          30
-        ],
-        [
-          2675,
-          33
-        ],
-        [
-          2684,
-          36
-        ],
-        [
-          2688,
-          39
-        ],
-        [
-          2694,
-          39
-        ]
-      ],
-      "expanded": {
-        "nodes": 2694,
-        "results": 1936,
-        "labelled_sources": 754,
-        "records_without_single_label": 82,
-        "labels_without_record": 743,
-        "grouped_sources": 91,
-        "other_inputs": 20,
-        "script_mentions": 790,
-        "same_label_edges": 8,
-        "cycle": []
-      },
-      "without_collateral_corollary": {
-        "nodes": 2360,
-        "results": 1653,
-        "labelled_sources": 737,
-        "records_without_single_label": 79,
-        "labels_without_record": 707,
-        "grouped_sources": 88,
-        "other_inputs": 1,
-        "script_mentions": 685,
-        "same_label_edges": 6,
-        "cycle": []
-      },
-      "excluded_seed": "cor:opposite-square-component-test",
-      "reason": "The reference in thm:octic-normal-defect uses only the square normalization from thm:four-square-common-model. The excluded corollary assumes separate source bounds.",
-      "restricted_plan_groups": 674,
-      "restricted_plan_sha256": "065e4d4c6ff2b533fce3f6f7f1bd3b77eac2151bbf134a717103e49ced951724",
-      "expanded_candidate_groups": 752,
-      "library_modules": [
-        "rank_fifteen_octic_field",
-        "rank_fifteen_octic_integral",
-        "rank_fifteen_octic_modular",
-        "rank_fourteen_dual"
-      ],
-      "external_verifiers_not_run": [
-        "verify_external_bell_monomial",
-        "verify_external_center_open",
-        "verify_external_center_tangent",
-        "verify_external_central_twist",
-        "verify_external_completion_rank_open",
-        "verify_external_cy_normal_line",
-        "verify_external_eighth_images",
-        "verify_external_eighth_pencil",
-        "verify_external_finite_window",
-        "verify_external_four_fixed_completion",
-        "verify_external_four_fixed_frame",
-        "verify_external_four_fixed_orientation",
-        "verify_external_graded_image",
-        "verify_external_open_orbit_component",
-        "verify_external_opposite_symmetry",
-        "verify_external_period_slice",
-        "verify_external_point_smoothing",
-        "verify_external_positive_two_frame",
-        "verify_external_pure_square_trace",
-        "verify_external_quartic_center",
-        "verify_external_reduced_frame",
-        "verify_external_relation_deformations",
-        "verify_external_relation_families",
-        "verify_external_relation_geometry",
-        "verify_external_relation_symmetries",
-        "verify_external_resonant_half_period",
-        "verify_external_split_attraction",
-        "verify_external_split_isolated",
-        "verify_external_tensor_monomial",
-        "verify_external_tensor_orbit_limit",
-        "verify_external_torus_reduction",
-        "verify_external_two_step_smoothness",
-        "verify_external_weighted_poisson",
-        "verify_external_zero_witness_period"
-      ],
-      "external_as4_not_run": [
-        "code/verify_moduli_primitive_cyclic_contraction.py",
-        "code/verify_moduli_primitive_length_two.py",
-        "code/verify_moduli_quarter_first_component.py"
-      ],
-      "status": "RUNNING",
-      "planned_groups": 84,
-      "plan_sha256": "14fac6b5c5b7ecbbba481d7100f59699f7ac56e1efdffef34e061a28201deb1c",
-      "restricted_scope": "After removing one collateral seed there are 674 executable groups, including 44 outside the standard 630 and within the additional 84. Does not include the additional whole-text scan.",
-      "section_text": {
-        "scope": "All explicit references in files reached from section-level citations, including unlabelled theorems. Audit superset only.",
-        "section_files": 52,
-        "unlabelled": 27,
-        "extra_groups": [
-          "verify_rank_fifteen_fixed_center_obstruction",
-          "verify_rank_fifteen_generic_levels",
-          "verify_rank_fifteen_horizontal_specialization",
-          "verify_rank_fifteen_inner_collision_fan",
-          "verify_rank_fifteen_integral_annulus",
-          "verify_rank_fifteen_negative_unit_levels",
-          "verify_rank_fifteen_outer_pole",
-          "verify_rank_fifteen_outer_pole_fan",
-          "verify_rank_fifteen_pencil_ramified_ends",
-          "verify_rank_fifteen_pencil_trace_disks",
-          "verify_rank_fifteen_relative_trace_centers",
-          "verify_rank_fifteen_vertical_all_levels",
-          "verify_rank_fifteen_vertical_unit_levels"
-        ],
-        "plan_sha256": "a9d217afe87743e896440e958e6b718a995aa93cc0790ba34da48cf8b3bdb213",
-        "status": "RUNNING"
-      }
-    },
-    "rank_fifteen_review": {
-      "scope": "All remaining executable verify_rank_fifteen_* groups after the 630, 84 and 13 plans. Includes checks outside the logical minimum. See research/guides/rank-fifteen-check.md.",
-      "planned_groups": 20,
-      "extra_groups": [
-        "verify_rank_fifteen_branch_period",
-        "verify_rank_fifteen_coordinate_collisions",
-        "verify_rank_fifteen_coordinate_ends",
-        "verify_rank_fifteen_coordinate_regularity",
-        "verify_rank_fifteen_cubic_zero_disk",
-        "verify_rank_fifteen_first_center_products",
-        "verify_rank_fifteen_horizontal_fibers",
-        "verify_rank_fifteen_inner_collision",
-        "verify_rank_fifteen_negative_x_arcs",
-        "verify_rank_fifteen_negative_x_boundary",
-        "verify_rank_fifteen_negative_x_fold",
-        "verify_rank_fifteen_nonunit_pole",
-        "verify_rank_fifteen_nonunit_pole_strip",
-        "verify_rank_fifteen_opposite_kernels",
-        "verify_rank_fifteen_pencil_linear_residues",
-        "verify_rank_fifteen_pencil_unramified",
-        "verify_rank_fifteen_quadratic_dual",
-        "verify_rank_fifteen_truncated_central_freeness",
-        "verify_rank_fifteen_unit_quartic_towers",
-        "verify_rank_fifteen_vertical_one"
-      ],
-      "plan_sha256": "47906c3b48eca8c39e03d2a05899735638163345af14a20d803d8f0fad4f90c1",
-      "library_module": "verify_rank_fifteen_two_sided_cut",
-      "status": "RUNNING"
-    },
-    "proof_attachment_review": {
-      "scope": "The static index does not recognize an intervening lemma unless the subsequent proof is explicitly named. Six theorem labels in the core need to be linked to existing proofs, plus at least five continuations. The bound 630-command-group audit covers the newly noticed projection test already.",
-      "status": "REVIEW_PENDING",
-      "first_pass": [
-        "thm:algebraic-nine",
-        "thm:all-endpoint-ranks-two",
-        "thm:finite-marked-secant-pencil",
-        "thm:klein-elliptic-completion",
-        "thm:rank-nine-finite-symmetry",
-        "thm:rectangle-unrestricted-components"
-      ],
-      "continuations": [
-        "thm:finite-square-tangent-instantons",
-        "thm:fivefold-all",
-        "thm:noetherian-pi-window-cutoff",
-        "thm:parallel-third-rectangle",
-        "thm:growth-generic-extensions"
-      ]
     }
   }
 }
