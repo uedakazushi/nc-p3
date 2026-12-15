@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 微分成分と七次成分
+
+[一次係数関係の閉部分](../../sections/edge_linear_centers.tex)では核次元1なら両中心の対応を検査する。微分表示は発散零に規格化し、全特殊化を十五次元表現の軌道閉包で比較する。三文字を指定する小解消の正次元ファイバーは三類に限る。
+
 ### 二次因子を持つ場合
 
 [全特殊化順序](../../sections/quadric_divisor_order.tex)で交代階数2と4を分ける。二次曲面が点グラフそのものになるのは階数4だけである。[特異な二種の通常表示](../../sections/quadric_graph_shifts.tex)と[滑らかな場合](../../sections/negative_shift_planes.tex)を使う。固定枠での余分な符号を通常表示の数に加算しない。

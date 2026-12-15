@@ -41736,6 +41736,116 @@
         "date": "2026-12-15",
         "scope": "Separate the smooth bare quadric from all other surface graphs by central scaling and semisimplification, and check polystability via the norm."
       }
+    },
+    {
+      "id": "EDGE-LINEAR-CENTERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "AS辺の左一次係数関係の次元は0,1,2,4であり、両中心は核の射影空間を線型に埋め込む。",
+      "proof": "sections/edge_linear_centers.tex:thm:edge-linear-centers",
+      "dependencies": [
+        "sections/edge_syzygy_ranks.tex:thm:edge-single-rank",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/edge_surface_twelve.tex:lem:edge-klein-quadric",
+        "sections/edge_surface_twelve.tex:lem:edge-klein-plane",
+        "sections/edge_saturation.tex:thm:edge-saturation-seven",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Combine the finite and curve computations with the full plane PBW equations, including the skew correction."
+      },
+      "verification": [
+        "computations/verify_edge_linear_centers.py"
+      ]
+    },
+    {
+      "id": "EDGE-OFF-GRAPH-SEPTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "七次成分は一次係数関係の核次元1で両中心が対応しない条件で検出できる。核がある他の場合は量子窓に特殊化する。",
+      "proof": "sections/edge_linear_centers.tex:cor:edge-off-graph-septic",
+      "dependencies": [
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/septic_transport.tex:prop:septic-no-quantum-reflection",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "On the common center locus remove horizontal terms by rescaling, then semisimplify one matrix."
+      },
+      "verification": [
+        "computations/verify_edge_linear_centers.py"
+      ]
+    },
+    {
+      "id": "EDGE-LINEAR-LOCUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一次係数関係を持つAS辺の閉部分は次元35,33,29,29の四成分で、各非空交叉は既約。",
+      "proof": "sections/edge_linear_centers.tex:thm:edge-linear-locus",
+      "dependencies": [
+        "sections/quadric_divisor_order.tex:thm:quadric-divisor-list",
+        "sections/edge_linear_centers.tex:cor:edge-off-graph-septic",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/elliptic_ore_recognition.tex:prop:ore-mark-recognition",
+        "sections/plane_graph_ore_windows.tex:thm:plane-ore-fixed-lines",
+        "sections/plane_graph_ore_windows.tex:thm:plane-ore-unmarked",
+        "sections/polynomial_ore.tex:thm:polynomial-ore-regular",
+        "sections/edge_linear_centers.tex:thm:edge-linear-centers",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Count the marked charts and their proper images. Distinguish changes of marking on the quadratic divisor stratum."
+      }
+    },
+    {
+      "id": "EDGE-S23-SMALL-RESOLUTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "S(2,3) の全AS点は微分型で、三文字の印が小解消を与え、被約成分の特異点は発散零代表の階数1以下の三類。",
+      "proof": "sections/edge_linear_centers.tex:thm:edge-s23-small-resolution",
+      "dependencies": [
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/polynomial_pullback_component.tex:cor:all-quadratic-derivations-s23",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Verify the projective fibers as schemes, the codimensions and the Jacobian divisor argument."
+      }
+    },
+    {
+      "id": "EDGE-S23-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "微分成分の全特殊化を発散零の十五次元表現、通常表示を通常自己同型群の共役類で判定し、中山を計算できる。",
+      "proof": "sections/edge_linear_centers.tex:cor:edge-s23-orbits",
+      "dependencies": [
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use properness and transitivity on the extra markings, then the nonzero full alternation of the signed cyclic tensor."
+      }
+    },
+    {
+      "id": "EDGE-LINEAR-ALGORITHM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "AS辺から微分成分と七次成分への所属を入力体上の線型代数で同時に決定できる。",
+      "proof": "sections/edge_linear_centers.tex:cor:edge-linear-algorithm",
+      "dependencies": [
+        "sections/edge_linear_centers.tex:cor:edge-off-graph-septic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two evaluations or recover a common alternating frame from two triples."
+      },
+      "verification": [
+        "computations/verify_edge_linear_centers.py"
+      ]
     }
   ]
 }
