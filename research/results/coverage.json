@@ -40702,6 +40702,84 @@
       "verification": [
         "computations/verify_walsh_divisor_shifts.py"
       ]
+    },
+    {
+      "id": "SPANNING-CURVE-TOP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両射影で非退化な整曲線の一方の一般ファイバーの一意性を用いると三次交叉から四次交叉の一次元性が従う。",
+      "proof": "sections/nodal_quartic_orbits.tex:lem:spanning-curve-top",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only one projection needs unique fibers on the generic point. The endomorphism preserves the relation plane."
+      }
+    },
+    {
+      "id": "NODAL-QUARTIC-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "節点の接次元二で枝を保つ整節点純四次は負成分のD≠0,1かつbc≠D²の三母数。AS性は全域で成立。同時符号と反転で同型分類、最小周期1はb²=Dc²、他は2。",
+      "proof": "sections/nodal_quartic_orbits.tex:thm:nodal-quartic-orbits",
+      "dependencies": [
+        "SPANNING-CURVE-TOP",
+        "sections/quartic_single_embedded.tex:thm:nodal-quartic-negative-cover",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the older Schur classification only for necessity and negative-component membership. Verify sufficiency by both point projections and symbolic minors. All coefficients include D=-1."
+      },
+      "verification": [
+        "computations/verify_nodal_quartic_orbits.py",
+        "computations/verify_nodal_quartic_component.py"
+      ]
+    },
+    {
+      "id": "NODAL-QUARTIC-GRADED-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ節点四次で全通常表示数は周期2で零、周期1で非零対なら二、零対ならD=-1で三、他で四。",
+      "proof": "sections/nodal_quartic_orbits.tex:cor:nodal-quartic-graded-fiber",
+      "dependencies": [
+        "NODAL-QUARTIC-ORBITS",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Conjugate on the normalization. Inversion on the one-shift stratum occurs only at the zero pair with D=-1."
+      }
+    },
+    {
+      "id": "QUARTIC-EMBEDDED-SUPPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "低次数被覆の四条件を除いた純四次の埋込み部分は零、長さ一の一点または長さ一の二点。孤立長は順に4,3,2。",
+      "proof": "sections/quartic_embedded_support.tex:thm:quartic-embedded-support",
+      "dependencies": [
+        "NODAL-QUARTIC-ORBITS",
+        "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
+        "sections/quartic_direct_cover.tex:thm:quartic-planes",
+        "sections/quartic_direct_cover.tex:prop:quartic-quantum-limits",
+        "sections/four_shift_fixed_length.tex:cor:quartic-fixed-local-loss",
+        "sections/quartic_polygon_period.tex:lem:quartic-fixed-conormal-minors",
+        "sections/isolated_one_curve_reduction.tex:thm:low-degree-period-connection",
+        "sections/isolated_two_curve_reduction.tex:thm:fixed-node-digon",
+        "sections/isolated_two_curve_reduction.tex:thm:tacnode-length-two",
+        "sections/isolated_two_curve_reduction.tex:thm:cuspidal-triple-two",
+        "sections/isolated_two_curve_reduction.tex:thm:ribbon-fixed-two",
+        "sections/reduced_quartic_point_curves.tex:thm:reduced-quartic-point-curves"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Trace the cases of the low-degree lemma, including the parabolic fixed tangent plane and the cusp tangent test. Apply the local length equality only after excluding smooth and multiple fixed points."
+      },
+      "verification": [
+        "computations/verify_additive_quartics.py",
+        "computations/verify_tacnode_length_two.py",
+        "computations/verify_singular_quartic_inversion.py",
+        "computations/verify_fixed_node_digon.py"
+      ]
     }
   ]
 }
