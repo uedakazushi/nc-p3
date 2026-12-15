@@ -397,6 +397,8 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 
 ## 四辺有限の二十点と二印の検算
 
+python3 computations/verify_reflection_integral_lines.py は[整な反対曲線](../../sections/reflection_integral_lines.tex)の二面体型の全共役、分岐と節点での局所式、および[環状境界](../../sections/reflection_reduced_lines.tex)の四点判定と三捩れの両端を検算する。係数は整数、有理数、四乗根・六乗根の体を用いる。支配分割の尽性、最高直線の倍率と垂直分割は本文の証明による。
+
 python3 computations/verify_reflection_product_degree.py は[反転成分の積超曲面](../../sections/reflection_product_hypersurface.tex)の次数、一般有限性・有限被約性を有理対称行列の十一組について三通りの基底で確認し、重複度10の局所計算を終結式で検算する。degree_profile は二二次式完全交叉を仮定する。一般の証明と全鉛筆の判定は本文にある。
 
 python3 computations/verify_finite_ternary_twists.py は[二列の捩れ](../../sections/finite_ternary_pair_dimension.tex)の二次行列式、射影写像の二乗、階数二の両切断の符号と消去、二次曲線への制限を有理係数多項式環で検算する。型の尽性と階数の前提は本文で証明する。

@@ -37143,6 +37143,173 @@
         "date": "2026-12-14",
         "scope": "Compare restrictions on both conics, including nonreduced intersections and nonreduced conics."
       }
+    },
+    {
+      "id": "REFLECTION-CARTIER-SPLITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "整な反対曲線の固定切断の分割は有限。正次元辺は一般繊維に所定の四点選択があることに同値。",
+      "proof": "sections/reflection_integral_lines.tex:lem:reflection-cartier-splits",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "REFLECTION-PRODUCT-LINES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "A rational function trivializing the difference of two subdivisions with identical pullbacks is constant."
+      }
+    },
+    {
+      "id": "REFLECTION-INTEGRAL-DIHEDRAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "整な反対曲線で正次元辺は位数4の平行移動と反転による二面体型に限る。Walsh交叉、最小周期1。",
+      "proof": "sections/reflection_integral_lines.tex:thm:reflection-integral-dihedral",
+      "dependencies": [
+        "REFLECTION-CARTIER-SPLITS",
+        "REFLECTION-PRODUCT-LINES",
+        "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-dihedral",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-integral-boundary"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Two one-point intersections force translation symmetry. Compare all possible orders dividing eight and normalize both orbits."
+      }
+    },
+    {
+      "id": "REFLECTION-INTEGRAL-FIBERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "整な二面体型は原点付き曲線と巡回四元部分群で分類される。滑らかなら通常6類、節点なら3類で全中山を決定。",
+      "proof": "sections/reflection_integral_lines.tex:thm:reflection-integral-fibers",
+      "dependencies": [
+        "REFLECTION-INTEGRAL-DIHEDRAL",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-integral-boundary",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-all-as"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use both cosets, the pencil determinant and descent of the fourth power along the involution."
+      },
+      "verification": [
+        "computations/verify_reflection_integral_lines.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-DIHEDRAL-SCHEME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二面体型の辺の曲線は反対曲線と同型な被約台を持つ。滑らかなら孤立4点、節点なら孤立3点と節点の長さ1の冪零部分。",
+      "proof": "sections/reflection_integral_lines.tex:thm:reflection-dihedral-scheme",
+      "dependencies": [
+        "REFLECTION-INTEGRAL-DIHEDRAL",
+        "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-dihedral",
+        "REFLECTION-CARTIER-SPLITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check simple splits, all collisions, and the two branches and leading cubics at the central nodal split."
+      },
+      "verification": [
+        "computations/verify_reflection_integral_lines.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-REDUCED-TWO-EXITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "可約被約な反対曲線で鉛筆を支配する四点選択には一点交叉が二つあり、その枝で束差の移動は有限位数。加法型では不可能。",
+      "proof": "sections/reflection_reduced_lines.tex:lem:reflection-reduced-two-exits",
+      "dependencies": [
+        "REFLECTION-INTEGRAL-DIHEDRAL",
+        "sections/additive_pencil_boundary.tex:cor:reduced-quartic-conductor",
+        "sections/additive_pencil_boundary.tex:thm:additive-degree-balance",
+        "REFLECTION-PRODUCT-LINES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use transitivity on each branch separately. The two unmatched points belong to the same branch."
+      }
+    },
+    {
+      "id": "REFLECTION-POLYGON-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "環状曲線の支配分割は二捩れの四点検査か、多重次数(3,1)の三捩れ単項式一類で尽きる。",
+      "proof": "sections/reflection_reduced_lines.tex:thm:reflection-polygon-lines",
+      "dependencies": [
+        "REFLECTION-REDUCED-TWO-EXITS",
+        "REFLECTION-PRODUCT-LINES",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exclude order four, descend the cubic root in a degree at most two extension, and count full and split sign pairs."
+      }
+    },
+    {
+      "id": "REFLECTION-POLYGON-QUARTIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二捩れの残り四点の検査を一枝と二枝の対称式で行える。",
+      "proof": "sections/reflection_reduced_lines.tex:cor:reflection-polygon-quartic",
+      "dependencies": [
+        "REFLECTION-POLYGON-LINES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Take the product of the allowed matching sums."
+      },
+      "verification": [
+        "computations/verify_reflection_integral_lines.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-POLYGON-VERTICAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "環状曲線で固定した積に動く分割があるのは両枝位数2の二節点が多重次数を尽くすときに限る。",
+      "proof": "sections/reflection_reduced_lines.tex:thm:reflection-polygon-vertical",
+      "dependencies": [
+        "REFLECTION-PRODUCT-LINES",
+        "sections/additive_pencil_boundary.tex:cor:reduced-quartic-conductor"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "After fixing all branch orders, remove edges where both factors vanish and compare multiplicative constants on each tree."
+      }
+    },
+    {
+      "id": "REFLECTION-ADDITIVE-VERTICAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "加法型可約曲線の全鉛筆で正次元辺を特異点での消滅位数と最低次係数により判定。",
+      "proof": "sections/reflection_reduced_lines.tex:thm:reflection-additive-vertical",
+      "dependencies": [
+        "REFLECTION-REDUCED-TWO-EXITS",
+        "REFLECTION-PRODUCT-LINES",
+        "sections/additive_pencil_boundary.tex:thm:additive-degree-balance"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Solve the two gluing constraints for two, three and four branches, including vanishing first jets."
+      }
+    },
+    {
+      "id": "REFLECTION-POLYGON-THIRD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三捩れ例外は通常一類で中山は負恒等。辺の被約部分は有理正規三次のグラフで両端の冪零部分が各長さ3。",
+      "proof": "sections/reflection_reduced_lines.tex:thm:reflection-polygon-third",
+      "dependencies": [
+        "REFLECTION-POLYGON-LINES",
+        "REFLECTION-INTEGRAL-FIBERS",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-reconstruction",
+        "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-polygons",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the multiplicative stabilizer and the inversion coset. Compare all triples and the local polynomial factors at both ends."
+      },
+      "verification": [
+        "computations/verify_reflection_integral_lines.py"
+      ]
     }
   ]
 }
