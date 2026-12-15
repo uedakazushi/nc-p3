@@ -193,6 +193,8 @@ def gradient(F, E, data, *, extended=False):
     f = coeff(F)
     v = W[:, 0]
     assert fm(W).rank() == N and not np.any((W.T @ eq @ v) % p)
+    # Solve for the three R entries other than the upper right, as in the text.
+    assert fm((eq @ v)[:, [16, 18, 19]]).rank() == 3
     assert fm((eq @ v)[:, [16, 17, 19]]).rank() == 3
     rules((W.T @ eq @ W * 51) % p)
     I = ar(fm((f @ v @ v * 51).reshape(16, 16)).inv())

@@ -47,7 +47,7 @@ def incidence(W, i, t):
     return [u + t * v, y + t * z, b * t * t + 2 * a * t - c, e * t * t + 2 * d * t - f]
 
 
-def evaluation(W, E, i, t):
+def evaluation(W, E, i, t, degree=8):
     Z, k = fm(np.array(incidence(W, i, t))).nullspace()
     assert k == 4
     P = ar(Z)[:, :4]
@@ -84,7 +84,7 @@ def evaluation(W, E, i, t):
         u, v, y, z = W[16 - 4 * i : 20 - 4 * i]
         r = r @ ((v - y) @ M.reshape(8, 64) % p).reshape(8, 8) % p
     A = {(): r}
-    for n in range(1, 9):
+    for n in range(1, degree + 1):
         T = mon(n)
         B = np.stack([A[q[1:]] for q in T])
         g = np.array([q[0] for q in T])
@@ -112,7 +112,7 @@ def verify():
     Y = ar(J)[:r]
     M = np.vstack([mul(Y, 7, i) for i in range(8)])
     assert fm(M).rank() == 1591
-    assert not np.any((M.astype(np.int64) @ Q[:, :8]) % p)
+    assert (fm(M) * fm(Q)).rank() == 0
     print("PASS: 852 and 1591 independent multiples mod 101.")
 
 
