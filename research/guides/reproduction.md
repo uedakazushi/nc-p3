@@ -4,6 +4,10 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 二十印の局所グラフ
+
+`python3 computations/verify_nine_extension_graphs.py` で二色の31代表の軌道の大きさの和を包除と比較し、残る二色を全補完する。次数三を許し、[表の順](../../sections/nine_extension_graphs.tex)で補完数は10、1、4、1。従来の `verify_nine_colored_neighbors.py` とは許す次数と拡大条件が異なる。
+
 ## 三生成商と一次拡大
 
 [内部証明](../../sections/regularity_inputs.tex) の次数帰納と重なりの持上げは計算に依存しない。適用例の係数比較は `python3 computations/verify_sklyanin_central_fibers.py`、`python3 computations/verify_central_pbw_boundary_family.py`、`python3 computations/verify_central_pbw_support_one_hzero_boundary_as.py` で再現する。

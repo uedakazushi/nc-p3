@@ -42744,6 +42744,60 @@
         "date": "2026-12-15",
         "scope": "The two orders each use two pairs. Compare the two distinct lines through the projected extension neighbors."
       }
+    },
+    {
+      "id": "NINE-EXTENSION-LIST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九近傍で各色三辺以上、伝播、拡大次数上界二の下では次数三を許しても局所四型のみ。",
+      "proof": "sections/nine_extension_graphs.tex:lem:nine-extension-list",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check all partial matchings on the 31 representatives, the orbit mass and forced paths. The counts are completions, not graph isomorphism classes."
+      },
+      "verification": [
+        "python3 computations/verify_nine_extension_graphs.py"
+      ]
+    },
+    {
+      "id": "NINE-EXTENSION-ORDER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九正則、四色の選択三角形、伝播、次数二以下の拡大グラフの三条件から頂点数は非負整数結合11a+12b。",
+      "proof": "sections/nine_extension_graphs.tex:thm:nine-extension-order",
+      "dependencies": [
+        "sections/nine_extension_graphs.tex:lem:nine-extension-list"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the shared degree at both ends of each edge, then the saturated eight-cycle, the incidence count and the four-cycle quotient."
+      }
+    },
+    {
+      "id": "NINE-EXTENSION-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九相手取得後に三色判定を使わず、四辺有限・両反対非同定の一般点を持つAS成分はWのみ。",
+      "proof": "sections/nine_extension_graphs.tex:cor:nine-extension-walsh",
+      "dependencies": [
+        "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+        "sections/finite_two_mark_four_lines.tex:thm:two-mark-delta-one",
+        "sections/finite_conic_transport.tex:lem:seven-directions-no-neighbors",
+        "sections/finite_two_mark_single_block.tex:thm:two-mark-cross-ext",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/nine_kernel_identification.tex:cor:nine-six-without-trisecants",
+        "sections/finite_two_mark_triangle.tex:thm:two-mark-line-triangle",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
+        "sections/nine_kernel_identification.tex:thm:nine-ext-identification",
+        "sections/nine_extension_graphs.tex:thm:nine-extension-order",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/finite_two_mark_all_four.tex:thm:two-mark-all-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check both orders of propagation by adjacent vanishing. This still uses the nine-partner inputs and both evaluation bounds."
+      }
     }
   ]
 }
