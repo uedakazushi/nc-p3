@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 四移動と長さ
+
+[二段目の成分と交叉](../../sections/finite_long_return.tex)は `python3 computations/verify_long_site_return.py` で再現する。SymPy で三代表の係数比較、鉛筆、階数15の点を検査し、Singular で三本の場合の分解と特異集合を計算する。`verify_long_site_obstructions.py` と `verify_long_site_projections.py` の消去と主元順を共用する。
+
 ### 奇行列の低階数
 
 [全低階数点](../../sections/finite_double_low_spectrum.tex)は `python3 computations/verify_double_site_low_spectrum.py` で両符号の標準基底とヤコビイデアルを照合する。`verify_double_site_symmetric.py` は省略行を検査し、`verify_double_site_last_edges.py` は両側の小行列式を同時に課した二つの商計算を含む。いずれも computations 内で Singular を使う。

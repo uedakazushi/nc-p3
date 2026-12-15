@@ -39545,6 +39545,116 @@
         "date": "2026-12-15",
         "scope": "Separate the invertible family by a closed symmetry. Use explicit two-frame formulas for both remaining components and their scheme intersection."
       }
+    },
+    {
+      "id": "LONG-SITE-RETURN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限、全中央支持4、両反対非同定、反対階数二以下有限のAS窓の曲線状の印で長さ三以上なら四移動の二次係数は乗数の和で零。σ=0 では残る辺の四次係数の非消滅が長さ四と同値。",
+      "proof": "sections/finite_long_return.tex:thm:long-site-return",
+      "dependencies": [
+        "CURVE-CONTRACTION-UNIQUE",
+        "CURVE-CONTRACTION-PARAMETERS",
+        "LONG-SITE-JET",
+        "FINITE-CUBIC-SEPARATORS",
+        "LONG-SITE-AT-LEAST-THREE",
+        "LONG-SITE-RETURN-PRODUCT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the identity as a scheme map. Compute the series after eliminating five equations."
+      }
+    },
+    {
+      "id": "LONG-SITE-RETURN-PRODUCT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "σ=0 で共通四次係数と乗数和は独立で積が二段目の式の包に入る。乗数和が零なら混合項の巡回和も零。",
+      "proof": "sections/finite_long_return.tex:lem:long-site-return-product",
+      "dependencies": [
+        "LONG-SITE-LINEAR-SYSTEMS",
+        "LONG-SITE-QUADRICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the three representatives by linear algebra, including the mixed columns and the quotient by translations."
+      },
+      "verification": [
+        "computations/verify_long_site_return.py",
+        "computations/verify_long_site_obstructions.py",
+        "computations/verify_long_site_projections.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-RETURN-NORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三本と四本で乗数和が零の二段目の族は平坦で全繊維と全体が正規既約な完全交叉。対合比が負一の二因子を同定。",
+      "proof": "sections/finite_long_return.tex:thm:long-site-return-normal",
+      "dependencies": [
+        "LONG-SITE-RETURN-PRODUCT",
+        "LONG-SITE-RETURN-THREE",
+        "LONG-SITE-QUADRICS",
+        "LONG-SITE-MINUS-EXCLUSION",
+        "LONG-SITE-RETURN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the independent singular-locus calculation on the three-column fiber. For four columns use a pencil over the projective line and proper specialization."
+      },
+      "verification": [
+        "computations/verify_long_site_return.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-RETURN-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "直交する三本では二段目は次数16、4、12の三成分の被約和。各成分と全交叉が正規既約。次数4の成分で一辺の階数が一。",
+      "proof": "sections/finite_long_return.tex:prop:long-site-return-three",
+      "dependencies": [
+        "LONG-SITE-RETURN-PRODUCT",
+        "LONG-SITE-QUADRICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use only the first and second layers. Check the quotient, intersections, minimal resolution and Jacobian dimensions independently of flatness."
+      },
+      "verification": [
+        "computations/verify_long_site_return.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-RETURN-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四本でσ=0なら次数四の正規二成分で交叉も正規既約。三本と四本の二段目の全体は乗数和零の族とσおよび四次係数零の族の被約和。",
+      "proof": "sections/finite_long_return.tex:cor:long-site-return-four",
+      "dependencies": [
+        "LONG-SITE-RETURN-NORMAL",
+        "LONG-SITE-RETURN-THREE",
+        "LONG-SITE-RETURN-PRODUCT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Keep the base parameter in the residual equation and check the ideal intersection by a nonzero divisor."
+      }
+    },
+    {
+      "id": "LONG-SITE-RETURN-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ三以上の印で四移動が選ぶ二段目の成分を決定。正規既約な平坦完全交叉。四次係数で長さ四と五以上を区別し、交叉上で三段目の階数を制限。",
+      "proof": "sections/finite_long_return.tex:cor:long-site-return-rank",
+      "dependencies": [
+        "LONG-SITE-RETURN-FOUR",
+        "LONG-SITE-RETURN-THREE",
+        "LONG-SITE-RETURN",
+        "LONG-SITE-SPECIAL-DIMENSION",
+        "LONG-SITE-QUADRICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use rank fifteen on the two special intersections, then compare with the dimension needed by a generic marked family."
+      },
+      "verification": [
+        "computations/verify_long_site_return.py",
+        "computations/verify_long_site_projections.py"
+      ]
     }
   ]
 }

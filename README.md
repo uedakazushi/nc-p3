@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-15 / 数学版2352・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺の24次式で同型判定](sections/edge_twenty_four.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-15 / 数学版2353・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺の24次式で同型判定](sections/edge_twenty_four.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -24,7 +24,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 標数零の代数閉体上の、標準14641型の四次元 quadratic Koszul 左右AS正則 indexed \(\mathbb Z\)-代数を、**添字保持同型**で完全分類します。一般対象に domain・noetherian・PBW・CY を追加仮定しません。
 
-完成には全点のAS判定、被覆、同型、周期、成分・交叉・特殊化の証明と検証が必要です。[周期1の模型](sections/period_one_cycle.tex)、[半安定商](sections/edge_stability_equivalence.tex)、[二重点の低階数](sections/finite_double_low_spectrum.tex)を参照。[六割線成分](sections/finite_short_pure.tex)はAS点を含みません。
+完成には全点のAS判定、被覆、同型、周期、成分・交叉・特殊化の証明と検証が必要です。[周期1の模型](sections/period_one_cycle.tex)、[半安定商](sections/edge_stability_equivalence.tex)、[四移動と長さ](sections/finite_long_return.tex)を参照。[六割線成分](sections/finite_short_pure.tex)はAS点を含みません。
 
 完全分類を目標とし、途中公表は行いません。
 
