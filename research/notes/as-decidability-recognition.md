@@ -1,8 +1,21 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v53
+2026-12-15 / v54
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 四窓の一段降下とKlein四元群による捩り
+
+全整数位置で一定の正の補助次元をとり、二次関係を保つ一文字の全射で何らかの標準三次元正則点へ降りられるかを考える。周期も補助次元の上限も課さない。位置別の文字の基底変更で不変であり、比較は補助空間をテンソルして合成できる。この条件は次の二群の四窓を分離する。
+
+- 数学版2347の [thm:sk-four-internal、thm:sk-four-all-fibers](https://github.com/uedakazushi/nc-p3/blob/32161814421b6fb561f09a24292d47abc8d413a9/sections/sklyanin_four_inputs.tex) の非退化な四生成Sklyanin表示で、楕円四次上の移動点が無限位数なら、全ての添字保持同型な表示で降りられない。倍点の無限位数と同値なので二捩れによる曖昧さは残らない。中心二次正則列で割った切断環は次数四であり、as-decidability v0.109 [ed-main、ed-curve](https://github.com/uedakazushi/as-decidability/blob/bddd191a5c824d63f896f242acc08897d58fdf34/papers/sections/elliptic-no-descent.tex) が適用できる。有限次元単純の有限性には同所の Smith–Staniszkis の外部入力が必要である。
+- [thm:quantum-indexed-all](https://github.com/uedakazushi/nc-p3/blob/32161814421b6fb561f09a24292d47abc8d413a9/sections/quantum_indexed.tex) の量子四窓は全て一文字を消して三変数量子多項式環へ降りる。比較先の可換性を要求しないので三角積の位数によらない。
+
+この分離は両側をそれぞれ有限アーベル群で有限回コサイクル捩りしても有効である。実際、積に $\alpha(g,h)$ を掛ける捩りで、捩った側から元の側へは [ft-transfer](https://github.com/uedakazushi/as-decidability/blob/bddd191a5c824d63f896f242acc08897d58fdf34/papers/sections/flag-twist.tex) の $P_gP_h=\alpha(g,h)P_{g+h}$ を使い、$u\otimes x_g$ を $x_g\otimes uP_g$ に送る。逆方向には $\alpha^{-1}$ の射影表現を使う。各々の一文字は同型で二次関係を保つ。従って前者の四窓から後者への比較も存在しない。この帰結は補助次元を固定したときの不変性を含まない。
+
+特に四文字のKlein次数を $0,(1,0),(0,1),(1,1)$ とすれば対をなす二項の次数が一致する。$\alpha((a,b),(c,d))=(-1)^{bc}$ には $P_{(a,b)}=Z^aX^b$、$Z=\operatorname{diag}(1,-1)$、$X$ は二座標の交換行列を両方向で使える。従ってこの捩りを施した無限位数の例では、可換二変数への直接比較は [mv-four](https://github.com/uedakazushi/as-decidability/blob/bddd191a5c824d63f896f242acc08897d58fdf34/papers/sections/moving-targets.tex) と合成してサイズ八で存在し、逆方向に合成すると全てのサイズ $m$ に $4\mid 2m$ が必要である。三次元を経る分解は全サイズで不可能である。最小の直接比較サイズまでは決定していない。
+
+四窓の表示、移動点の条件、二本の中心元、捩りと合成の向きを照合し、上の四行列の積を全16組で検算。全次数AS認識の既存証明を変更せず、有限位数のSklyanin表示にはこの排除を適用しない。
 
 ## 三角積で決まる全サイズと楕円型での排除
 
@@ -10,7 +23,7 @@
 
 一方、[mv-sklyanin、mv-four](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/papers/sections/moving-targets.tex) により、無限位数の四次元Sklyaninの標準四窓からは、全非零経路を可逆な一定サイズの行列に送る積を保つ線型評価がある三次元正則点には全サイズで降りない。さらに無限位数の三次元Sklyaninへ降りる場合は **$4\mid m$** が必要である。実際、[oa-elliptic](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/papers/sections/one-step-action.tex) で二変数へ降りるサイズ三の全射を合成すると、補助空間はテンソル積で、関係を保つ全射のサイズは $3m$。四次元から二変数への直接比較には $4\mid 3m$ が必要である。この議論では二段を合わせた写像には一段用の単射条件を課さない。
 
-数学版2345の量子同型判定の向きと置換、四つの位数、合成の向きと直接比較の仮定を照合。量子の場合は外部の [検算](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/code/verify_moving_targets.py) にこの三角積を含めた。楕円型で整除性を満たす比較の存在、全17成分の比較先の決定、上流全依存の再査読は未了。
+数学版2345の量子同型判定の向きと置換、四つの位数、合成の向きと直接比較の仮定を照合。量子の場合は外部の [検算](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/code/verify_moving_targets.py) にこの三角積を含めた。この整除条件を満たしても三次元へは降りないことは上の全比較先の排除で確定した。全17成分の比較先の決定、上流全依存の再査読は未了。
 
 ## 動く比較で三次元へ降りる条件と有限な辺
 
