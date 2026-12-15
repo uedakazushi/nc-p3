@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 交換子錐と八次因子
+
+[特異集合と法錐](../../sections/finite_double_incidence.tex)では `python3 computations/verify_double_site_incidence.py` を実行する。前半は二つの対称行列の行列式を可逆化して計算し、方向が一意でない点では主元の逆行列の定数部を使う。後半は `verify_double_site_invertible.py` の列順に戻して横断二次式と対合を検証する。局所環での生成は原稿の中山の補題と積表示を併用する。
+
 ### 長さ二で四辺が階数一の場合
 
 [二巡回と階数20の解](../../sections/finite_curvilinear_contractions.tex)は `python3 computations/verify_double_site_cycle.py` と `python3 computations/verify_double_site_four_lines.py` で検査する。後者は元の32行との比較を二つの有理枠で行い、混合型の主元を記号計算する。対角型では非零倍率を可逆化した多項式環で十五係数を照合する。平方零部分は行変更で係数を吸収し、二重次数 (1,d) の二行列の有理数上の階数差が順に3,8,10,0となることを確認する。高次消滅は原稿の生成元の証明による。

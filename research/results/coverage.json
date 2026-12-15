@@ -39335,6 +39335,86 @@
       "verification": [
         "computations/verify_double_site_four_lines.py"
       ]
+    },
+    {
+      "id": "DOUBLE-INCIDENCE-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二重点の十七次元錐の被約特異集合の正規性と小解消。局所表示 Tg=0 とヤコビ特異スキーム、横断二次式。",
+      "proof": "sections/finite_double_incidence.tex:thm:double-incidence-base",
+      "dependencies": [
+        "DOUBLE-SITE-INVERTIBLE-EDGE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Identify the normal invariant ring and verify both charts and the exceptional fibers."
+      }
+    },
+    {
+      "id": "DOUBLE-INCIDENCE-MINORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "被約特異集合の可逆部分で奇行列の24次を超える小行列式は二つの差の積イデアルの冪または零。",
+      "proof": "sections/finite_double_incidence.tex:thm:double-incidence-minors",
+      "dependencies": [
+        "DOUBLE-SITE-INVERTIBLE-EDGE",
+        "DOUBLE-INCIDENCE-BASE",
+        "DOUBLE-SITE-THREE-SYSTEMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare both fixed directions over Laurent rings, then generate all powers at the vertex using the four quadratic blocks."
+      },
+      "verification": [
+        "computations/verify_double_site_incidence.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-INCIDENCE-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交換子錐の特異点にある本節のAS窓は四辺可逆で規格化前のL0を含めて21次元以下。",
+      "proof": "sections/finite_double_incidence.tex:cor:double-incidence-as",
+      "dependencies": [
+        "DOUBLE-INCIDENCE-MINORS",
+        "DOUBLE-INCIDENCE-BASE",
+        "DOUBLE-SITE-SHARED-BOUND",
+        "DOUBLE-SITE-OPPOSITE-PAIR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the opposite pair at positions two and three before counting the two rank strata."
+      }
+    },
+    {
+      "id": "DOUBLE-INCIDENCE-JACOBI",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "十七次元錐全体で相補小行列式により八次因子上の階数28を六次行列の階数4で検出。局所的に四つの八次式を分離。",
+      "proof": "sections/finite_double_incidence.tex:prop:double-incidence-jacobi",
+      "dependencies": [
+        "DOUBLE-SITE-INVERTIBLE-EDGE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use complementary minors in the fraction field for the global rank condition and the local diagonal form, with no semisimplicity hypothesis."
+      }
+    },
+    {
+      "id": "DOUBLE-INCIDENCE-TRANSVERSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "半単純方向で両差非零なら八次因子上で局所的に階数28。法錐は非退化四変数二次錐二つの積で、点での重複度は4。",
+      "proof": "sections/finite_double_incidence.tex:thm:double-incidence-transverse",
+      "dependencies": [
+        "DOUBLE-INCIDENCE-BASE",
+        "DOUBLE-INCIDENCE-MINORS",
+        "DOUBLE-SITE-INVERTIBLE-EDGE",
+        "DOUBLE-INCIDENCE-JACOBI"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Test the four remaining rows to second order modulo the transverse quadric. Use the matrix factorization to descend the unit complement."
+      },
+      "verification": [
+        "computations/verify_double_site_incidence.py",
+        "computations/verify_double_site_invertible.py"
+      ]
     }
   ]
 }
