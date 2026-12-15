@@ -58,6 +58,13 @@ def test(inputs, symmetric):
         else:
             code.extend([restrict("Y"), "dim(std(J));"])
             expected.append("-1")
+    if symmetric:
+        # On the open set T,Y nonzero, ranks (1,2) and (2,1) cannot occur.
+        for one, two in [("L", "K"), ("K", "L")]:
+            code.extend([f"J=I+minor({one},2);", restrict("T"),
+                         f"J=J+minor({two},3);", restrict("Y"), restrict("T"),
+                         "dim(std(J));"])
+            expected.append("-1")
     proc = subprocess.run(["Singular", "-q"], input="\n".join(code+["quit;"]),
                           capture_output=True, text=True, check=True)
     out = [t.strip() for t in proc.stdout.splitlines() if t.strip() and not t.startswith("//")]

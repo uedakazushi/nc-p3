@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 奇行列の低階数
+
+[全低階数点](../../sections/finite_double_low_spectrum.tex)は `python3 computations/verify_double_site_low_spectrum.py` で両符号の標準基底とヤコビイデアルを照合する。`verify_double_site_symmetric.py` は省略行を検査し、`verify_double_site_last_edges.py` は両側の小行列式を同時に課した二つの商計算を含む。いずれも computations 内で Singular を使う。
+
 ### 三行列への射影の一般繊維
 
 [一般繊維の証明](../../sections/finite_double_cubic_fiber.tex)は `python3 computations/verify_double_site_cubic_fiber.py` で再現する。七変数の整数係数による曲線の代入と、六変数の有理関数体での行消去を行う。次に同じ有理点で標数1009の二次小行列式の係数階数465と四次部分の階数895を確認する。旧次元評価の検査は `python3 computations/verify_double_site_projection.py` にある。

@@ -46,7 +46,14 @@ def split(H):
         G=reduce_pivots(F,s.Integer(1))
         assert F.cols-G.cols==8
         blocks.append(G)
-    return blocks[0][[0,1,2,5],:],blocks[1][[0,1,2,3,4,5,6,7,8,9,11,13],:]
+    reduced=[]
+    for M,rows in zip(blocks,([0,1,2,5],[0,1,2,3,4,5,6,7,8,9,11,13])):
+        # Keep the whole row module, not just a submatrix giving lower bounds.
+        for i in set(range(M.rows))-set(rows):
+            assert not any(M.row(i)) or any(
+                M.row(i)==sign*M.row(k) for k in rows for sign in (1,-1))
+        reduced.append(M[rows,:])
+    return tuple(reduced)
 
 
 def code(name,M):

@@ -39472,6 +39472,79 @@
         "computations/verify_double_site_projection.py",
         "computations/verify_double_site_invertible.py"
       ]
+    },
+    {
+      "id": "DOUBLE-LOW-SPECTRUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "共通核なし・各辺非零で一辺可逆なら、階数24未満の必要十分条件を転置一致と自己共役条件および二行二列の行列式で決定。",
+      "proof": "sections/finite_double_low_spectrum.tex:thm:double-low-spectrum",
+      "dependencies": [
+        "DOUBLE-SITE-THREE-SYSTEMS",
+        "DOUBLE-SITE-INVERTIBLE-EDGE",
+        "DOUBLE-SITE-ADJACENT",
+        "DOUBLE-SITE-FOUR-EXCLUSION",
+        "FINITE-GENERIC-NO-DOUBLE-SITE",
+        "DOUBLE-SITE-SYMMETRIC-EXCLUSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use only the pointwise computations of the preceding generic-point proofs. Check both ideal quotients on the last edges and both eigenspaces of the reflection."
+      },
+      "verification": [
+        "computations/verify_double_site_low_spectrum.py",
+        "computations/verify_double_site_symmetric.py",
+        "computations/verify_double_site_last_edges.py",
+        "computations/verify_double_site_adjacent.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-LOW-NODE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両対の転置一致と自己共役条件下で階数20から24の小行列式イデアルを決定。行列式因子は既約正規で特異集合の横断型は四変数の非退化二次式。",
+      "proof": "sections/finite_double_low_spectrum.tex:prop:double-low-node",
+      "dependencies": [
+        "DOUBLE-LOW-SPECTRUM"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check direct sum ideals, a nondegenerate conic, the Jacobian ideal and four local parameters."
+      },
+      "verification": [
+        "computations/verify_double_site_low_spectrum.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-LOW-UNIFORM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全辺非零・共通核なしで階数24未満なら底は階数20で11次元以下、22で13次元以下。核込みで23次元以下。",
+      "proof": "sections/finite_double_low_spectrum.tex:cor:double-low-uniform",
+      "dependencies": [
+        "DOUBLE-LOW-SPECTRUM",
+        "DOUBLE-LOW-NODE",
+        "DOUBLE-SITE-RANK-ONE-SPECTRUM",
+        "DOUBLE-SITE-NO-FOUR-LINES",
+        "CURVE-CONTRACTION-DIMENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Count the base before the third group, with the normalization restored."
+      }
+    },
+    {
+      "id": "DOUBLE-LOW-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺非零・共通核なしの奇行列で階数24未満の被約部分を決定。十三次元三成分、二連結成分。階数20と22の全点で核込み次元23以下。",
+      "proof": "sections/finite_double_low_spectrum.tex:thm:double-low-components",
+      "dependencies": [
+        "DOUBLE-LOW-SPECTRUM",
+        "DOUBLE-LOW-NODE",
+        "DOUBLE-LOW-UNIFORM",
+        "DOUBLE-SITE-RANK-ONE-SPECTRUM"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Separate the invertible family by a closed symmetry. Use explicit two-frame formulas for both remaining components and their scheme intersection."
+      }
     }
   ]
 }
