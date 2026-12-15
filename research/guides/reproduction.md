@@ -6,6 +6,8 @@
 
 ## 添字保持族の復元と通常表示
 
+[固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。
+
 [量子点の十五枝と二移動](half-quantum.md)で位数4を必要とする台を検査する。
 
 [一移動の線型上界](formal-sixteen.md)と[二移動の五十検査](half-bound.md)は非被約な完備局所基底でも使える。
@@ -649,6 +651,8 @@ python3 scripts/replay_classification.py --extended --bind-sources --workers 3 -
 python3 scripts/check_classification_replay.py --extended --bind-sources /tmp/nc-p3-expanded
 ```
 
+数学版2406では[固定接平面の三次式](fixed-cubics.md)から重みの検査が加わり、拡張計画は632群634命令になった。追加の一群は `--extended --only verify_edge_weight_fan --bind-sources --workers 1` で実行し、以前の全記録と合わせて入力・出力を再照合した。主計画は502群504命令である。
+
 数学版2400では[二次元の第二補完](proof-links.md)を追加して631群633命令を照合した。追加前の数学版2392の照合対象は入力2,426ファイル、630群632命令。上の一括手順と同じ計画を、8、16、32、84、180、310群に分け、各群を `--only` で選び `--workers 4` を使った。最初の8群のうち `verify_rank_fifteen_cubic_pencils` はプロセスの途中終了で失敗し、その直後にこの一群だけ同じ入力で新規出力先へ再実行した。照合器へは先頭の8群、単独再実行、残り五組の順で渡した。成功記録と置換された失敗の双方を `research/validation.json` の `classification_replay.current_bound_review` に記録した。出力ハッシュには実行固有のログが含まれるので、新しい実行ではその実行の記録と照合する。
 
 複数の再現先を渡す場合は修正分を後ろに置く。照合器は現行のコマンド表を作り直し、
@@ -691,11 +695,11 @@ python3 scripts/check_classification_replay.py --extended --bind-sources /tmp/nc
 
 ### 引用された節にある他の結論まで含めた点検
 
-節番号を引用した先の全ての補題・定理・命題・系を検査の追加起点として反復する。数学版2400では20節から39節に増え、2,701項目で止まる。引用の周辺まで含むため、各項目が主証明に必要という意味ではない。
+節番号を引用した先の全ての補題・定理・命題・系を検査の追加起点として反復する。数学版2406では20節から39節に増え、2,711項目で止まる。引用の周辺まで含むため、各項目が主証明に必要という意味ではない。
 
-[八次の欠損](../../sections/finite_octic_defect.tex)が使うのは [四平方の共通表示](../../sections/finite_four_square_intersection.tex)の隣接平方の規格化である。同節の `cor:opposite-square-component-test` は追加の固定入力を使う別の系なので、この系だけを追加起点から外す場合も比較する。残る2,367項目では明記された台帳外の入力は `StacksCompletionExcellent` で、文献引用は別途確認する。なお呼び出しを通して使う四モジュールは単独実行に含めない。内部で追加実行する83群は `--refresh` とは別の集合であり、外部入力を要する追加の34検証器と固定as4の3本は実行対象に含めない。
+[八次の欠損](../../sections/finite_octic_defect.tex)が使うのは [四平方の共通表示](../../sections/finite_four_square_intersection.tex)の隣接平方の規格化である。同節の `cor:opposite-square-component-test` は追加の固定入力を使う別の系なので、この系だけを追加起点から外す場合も比較する。残る2,377項目では明記された台帳外の入力は `StacksCompletionExcellent` で、文献引用は別途確認する。なお呼び出しを通して使う四モジュールは単独実行に含めない。内部で追加実行する83群は `--refresh` とは別の集合であり、外部入力を要する追加の34検証器と固定as4の3本は実行対象に含めない。
 
-新規の出力先で次を実行する。再照合だけを行う場合は `subprocess.run` の一行を省く。先の631群の照合結果も別に必要である。旧84群を再照合する場合だけ、下の追加集合に `verify_klein_two_doublets` の一群を core から戻す。
+新規の出力先で次を実行する。再照合だけを行う場合は `subprocess.run` の一行を省く。先の632群の照合結果も別に必要である。旧84群を再照合する場合だけ、下の追加集合に `verify_klein_two_doublets` の一群を core から戻す。
 
 ```sh
 PYTHONPATH=scripts python3 -P - <<'PY'

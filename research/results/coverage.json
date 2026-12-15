@@ -27747,11 +27747,12 @@
         "sections/isolated_one_curve_reduction.tex:lem:singular-quartic-inversion",
         "FOUR-SHIFT-FIXED-LENGTH",
         "QUARTIC-FIXED-LOCAL-LOSS",
-        "FINITE-ORDER-FIXED-COMPLETE-INTERSECTION"
+        "FINITE-ORDER-FIXED-COMPLETE-INTERSECTION",
+        "sections/fixed_tangent_cubics.tex:cor:fixed-embedded-order"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Retain the calculation by fixed length on the pure part, separating the loss from the length of the whole fixed scheme. No finite order hypothesis in the cover."
+        "date": "2026-12-15",
+        "scope": "Retain the calculation by fixed length on the pure part, separating the loss from the length of the whole fixed scheme. No finite order hypothesis in the cover. Exclude fixed tangent dimension two at an embedded singularity via the independent cubic initial forms, even for embedded length four."
       }
     },
     {
@@ -44832,6 +44833,53 @@
       "dependency_review": {
         "date": "2026-12-15",
         "scope": "Lift from the model. Unequal valuations in the DVR and a neutral displacement over the dual numbers separately obstruct a permuting lift."
+      }
+    },
+    {
+      "id": "FIXED-TANGENT-CUBICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元2で四移動の接作用が恒等、二次核零、全接平面対への制限階数が4以上なら、三次核は二次元で最大公約因子は平方自由。",
+      "proof": "sections/fixed_tangent_cubics.tex:thm:fixed-tangent-cubics",
+      "dependencies": [
+        "sections/edge_stability_test.tex:lem:fixed-tangent-alternation",
+        "sections/affine_as_limits.tex:lem:affine-six-weights",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/quartic_direct_cover.tex:lem:quartic-plane-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the 0112 limit and two adjacent cuts. Distinguish simultaneous zeros of the four quadrics and common cubic roots off these zeros. Includes the case of an alternating coefficient matrix."
+      }
+    },
+    {
+      "id": "FIXED-EMBEDDED-ORDER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面三次のない一次元グラフで接作用が恒等な接次元2の特異埋込み点は通常二重点で埋込み長1。純部分が二二次完全交叉で四移動が非恒等なら存在しない。",
+      "proof": "sections/fixed_tangent_cubics.tex:cor:fixed-embedded-order",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/fixed_tangent_cubics.tex:thm:fixed-tangent-cubics",
+        "sections/quartic_polygon_period.tex:lem:quartic-fixed-conormal-minors"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two cubic generators with the product of the pure equation and the embedded ideal. Use the fixed Fitting ideal only for the genus one complete intersection."
+      }
+    },
+    {
+      "id": "FINITE-PLANAR-CUBIC-FORMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限、接次元2、二次核零の全局所環に対し三次部の最大公約因子に応じて三つの正規形、長さ、同型判定を得る。各型の窓での実現は仮定しない。",
+      "proof": "sections/fixed_tangent_cubics.tex:thm:finite-planar-cubic-forms",
+      "dependencies": [
+        "sections/finite_cubic_automatic.tex:thm:finite-single-overlap",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/fixed_tangent_cubics.tex:thm:fixed-tangent-cubics"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the scheme identity of the fourth shift, finite intersection length, formal coordinate changes and intrinsic Hilbert functions. No central support or opposite rank hypothesis."
       }
     }
   ]
