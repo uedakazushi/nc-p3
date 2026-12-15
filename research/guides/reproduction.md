@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 七次での動く二重接線の排除
+
+`python3 computations/verify_edge_septic_contact.py` は[七次異中心表示](../../sections/edge_stability_equivalence.tex)の三式で縦方向を根基とする非零平方の存在を排除する。共通二座標の零非零による四層を有理数係数で調べる。縦方向への帰着と同中心の場合は原稿を参照。
+
 ### 有限四辺の幾何学的安定性
 
 `python3 computations/finite_edge_stability.py INPUT.json` は `finite_rank_recognition.py` と同じ256項の有理数配列を受け取る。四辺有限な標準有限Frobenius窓で `stable` と共役点ごとの次数・局所長を出力する。`direction` は非安定性の証人で、長さ8未満の点は座標を復元せずに除外する。`not_four_finite` のときは有限判定の対象外である。安定な入力には別に全次数AS判定を行う。

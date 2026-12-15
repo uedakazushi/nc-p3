@@ -38807,6 +38807,127 @@
       "verification": [
         "computations/verify_finite_edge_stability.py"
       ]
+    },
+    {
+      "id": "EDGE-DOUBLE-CONTACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四枠が安定で一辺が安定でなければ、動く二重接点は局所平面曲線上にあり、直線も二次曲線も通らない。",
+      "proof": "sections/edge_stability_equivalence.tex:lem:edge-double-contact",
+      "dependencies": [
+        "EDGE-MOVING-TANGENT",
+        "EDGE-BINARY-LIMITS",
+        "sections/universal_edge_extension.tex:lem:edge-line-transport",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a redundant generator and the two normal equations on the second jet."
+      }
+    },
+    {
+      "id": "EDGE-CONIC-ALL-POINTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面三次のない一次元グラフで点ごとに固定される滑らかな二次曲線があれば全閉点が固定される。",
+      "proof": "sections/edge_stability_equivalence.tex:lem:edge-conic-all-points",
+      "dependencies": [
+        "sections/fixed_conic_completion.tex:thm:fixed-conic-normal-form"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the entire affine complement via two successive matrix products."
+      }
+    },
+    {
+      "id": "EDGE-SEPTIC-TANGENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "七次異中心表示は動く0123接点を持たない。",
+      "proof": "sections/edge_stability_equivalence.tex:lem:edge-septic-tangent",
+      "dependencies": [
+        "EDGE-DOUBLE-CONTACT",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/septic_transport.tex:thm:septic-transport",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the skew relation to force a vertical radical, then test all four affine strata over QQ."
+      },
+      "verification": [
+        "computations/verify_edge_septic_contact.py"
+      ]
+    },
+    {
+      "id": "EDGE-STABILITY-EQUIVALENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓で一辺のPlücker安定性と四枠の安定性が同値。",
+      "proof": "sections/edge_stability_equivalence.tex:thm:edge-stability-equivalence",
+      "dependencies": [
+        "EDGE-DOUBLE-CONTACT",
+        "EDGE-CONIC-ALL-POINTS",
+        "EDGE-SEPTIC-TANGENT",
+        "EDGE-WEIGHT-STABILITY",
+        "EDGE-BINARY-LIMITS",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/quintic_septic_connection.tex:thm:quintic-period-connection",
+        "sections/quintic_septic_connection.tex:thm:sextic-three-piece-reduction",
+        "sections/quintic_septic_connection.tex:thm:sextic-plane-conic-trisecant",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exclude surfaces and pure degrees one through seven, keeping embedded points separate."
+      }
+    },
+    {
+      "id": "EDGE-POLYSTABILITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "多重安定性は一辺と四枠で一致。一辺の半安定軌道極限は全てAS窓に延長でき、逆像は四枠の半安定軌道閉包。",
+      "proof": "sections/edge_stability_equivalence.tex:thm:edge-polystability",
+      "dependencies": [
+        "EDGE-STABILITY-EQUIVALENCE",
+        "EDGE-BINARY-LIMITS",
+        "EDGE-PLUCKER-WEIGHTS",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/universal_edge_extension.tex:thm:universal-edge-extension",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Centralize a maximal stabilizer torus. Cross a repeated minimum and reduce to binary directions."
+      }
+    },
+    {
+      "id": "EDGE-ALL-LIFTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺にアフィン極限を与える一径数群を、指定二位置を保って四枠へ延長できる。",
+      "proof": "sections/edge_stability_equivalence.tex:cor:edge-all-lifts",
+      "dependencies": [
+        "EDGE-POLYSTABILITY",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor",
+        "sections/affine_as_limits.tex:lem:affine-six-weights",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a graded section on the affine line and divisibility in the equal trace-free spectra."
+      }
+    },
+    {
+      "id": "EDGE-QUOTIENT-IDENTIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "射影閉包の半安定開においてAS四枠とその指定辺の像は飽和開であり、良い商は同型。",
+      "proof": "sections/edge_stability_equivalence.tex:cor:edge-quotient-identification",
+      "dependencies": [
+        "EDGE-POLYSTABILITY",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the common closed orbit and the categorical quotient of a torsor."
+      }
     }
   ]
 }
