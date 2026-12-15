@@ -1,37 +1,43 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2410,
+  "mathematical_version": 2411,
   "organization_revision": 6,
-  "scope": "可換点とPoisson錐を商の共通エタール近傍でスキームとして比較。六枝の一般安定群と全通常表示を決定し、これらを支配する通常成分は七、CY成分は六。指定点での局所分解と大域的合流を区別。",
+  "scope": "添字付き成分を支配する通常成分を全て決定。十二成分の上に三十一。さらに片側反転、追加単純と位数四の楕円成分に収まる十四成分を決定し、通常側の下界は四十五。中山のh乗を恒等に制限した通常成分総数は準多項式で最高項はh³/24。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "可換点とPoisson錐を商の共通エタール近傍でスキームとして比較。六枝の一般安定群と全通常表示を決定し、これらを支配する通常成分は七、CY成分は六。指定点での局所分解と大域的合流を区別。"
+    "note": "添字付き成分を支配する通常成分を全て決定。十二成分の上に三十一。さらに片側反転、追加単純と位数四の楕円成分に収まる十四成分を決定し、通常側の下界は四十五。中山のh乗を恒等に制限した通常成分総数は準多項式で最高項はh³/24。"
   },
-  "source_baseline": "research/BASELINE.md v710",
+  "source_baseline": "research/BASELINE.md v711",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/polynomial_etale_comparison.tex:lem:covariant-etale-approximation",
-      "sections/polynomial_etale_comparison.tex:thm:polynomial-strong-comparison",
-      "sections/polynomial_etale_comparison.tex:thm:polynomial-six-inertia",
-      "sections/polynomial_dominating_sources.tex:thm:polynomial-dominating-sources"
+      "sections/graded_dominant_components.tex:lem:bell-shift-reparametrization",
+      "sections/graded_dominant_components.tex:thm:all-dominant-graded-components",
+      "sections/graded_exceptional_sources.tex:lem:equivariant-shift-slice",
+      "sections/graded_exceptional_sources.tex:thm:bell-ordinary-completions",
+      "sections/graded_exceptional_sources.tex:thm:vertical-bell-elliptic",
+      "sections/graded_exceptional_sources.tex:thm:vertical-extra-simple",
+      "sections/graded_spectrum_count.tex:thm:graded-spectrum-count"
     ],
-    "checked": "共変式の有限生成とArtin近似、強エタール比較での冪零元、各形式の全安定群、四次の行列式と中山の符号、錐の拡大体での軌道分解と大域での合流を照合。",
+    "checked": "片側反転の二つの母数変更、法接の群作用、通常の変形環、二鎖の軌道閉包、各支配成分数と次数、固定行列ごとのtwistの可逆性、交叉の捩れ点数と唯一の三次寄与を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Finite presentation of covariants, Artin approximation in the henselization, Luna fundamental lemma including nilpotent structure.",
-      "Apply equivariant approximation to the signed cyclic slice with reversal. Use the diagonal stabilizer and fix the inverse convention for the shift.",
-      "Determine all components of stabilizers from singular curves, the plane configuration and the normalizer of a regular unipotent. Exact orbit checks in research/guides/poisson-etale.md.",
-      "Strict henselization along the indexed quotient. Scaling arc and marked elliptic curves, global diagonal twists and the doubling map. Only dominant components over the six targets."
+      "Compare 512 coefficients and 16 shift identities over Q(i,a,u,v), then the free action on triples. See research/guides/graded-dominance.md.",
+      "Use full shift conjugacy, generic stabilizers, connected torus twisting and the permutation fixed counts. This excludes smaller images.",
+      "Strongly etale slice for the group extended by rotation, induced equalizer and equivariant projection to the highest line.",
+      "Normal representations from both cuts over Q(i), equivariant simultaneous linearization of transverse branches and logarithms of characters.",
+      "Actual orbit dimensions and complete local rings with both signs and all nonzero shift parameters.",
+      "Use the primitive axes at the closed orbit and the exchange, distinguishing the two signs before transport. One overlap with the ten smaller images.",
+      "Finite resonance arrangement, connected centralizer, trivial top character for diagonal fourth roots, fixed-spectrum decomposition and torsion counting. No numerical lower coefficients assumed."
     ],
-    "retained_not_reexecuted": "4825 earlier results preserved. Four new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
+    "retained_not_reexecuted": "4829 earlier results preserved. Seven new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -118,14 +124,14 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "共変式の有限生成とArtin近似、強エタール比較での冪零元、各形式の全安定群、四次の行列式と中山の符号、錐の拡大体での軌道分解と大域での合流を照合。"
+      "scope": "片側反転の二つの母数変更、法接の群作用、通常の変形環、二鎖の軌道閉包、各支配成分数と次数、固定行列ごとのtwistの可逆性、交叉の捩れ点数と唯一の三次寄与を点検。"
     },
     {
-      "command": "Shell block in research/guides/poisson-etale.md",
+      "command": "Shell block in research/guides/graded-dominance.md",
       "result": "PASS",
-      "scope": "Six rational orbit matrices, determinant corrections, cyclic orders and S4 orbits, row products and duplication formula.",
+      "scope": "Two Bell reparametrizations, 512 coefficients, 16 projective shifts, normal eigenspaces at the two exceptional values. Integer checks h=1 to 24 supplement the proof for every h.",
       "digests_sha256": [
-        "2a54bf2e75a746c53ecd32c49555d798e1779a53a4ee509b2201ffdead935ba8"
+        "6cd98dcac6c879e144607566077f8b48626ac7e43fab4527cdfa9e4c580dc184"
       ]
     },
     {
@@ -146,7 +152,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4825 prior records unchanged. 4829 distinct results."
+      "scope": "All 4829 prior records unchanged. 4836 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -156,32 +162,41 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Etale comparison (4 pages), dominant sources (2 pages), plan (5 pages), notes (236 pages). External references omitted in sectional build.",
+    "scope": "Dominant sources (3 pages), smaller images (4 pages), spectral count (2 pages), plan (5 pages), notes (237 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "lem:polynomial-slice-artin",
-      "lem:star-product-transverse",
-      "prop:polynomial-fibre-cyclic-presentations",
-      "thm:finite-projective-graded-fiber",
-      "thm:formal-projective-four",
-      "thm:polynomial-poisson-slice",
-      "thm:polynomial-six-global-components-and-orbit-parameters",
+      "cor:all-rank-recognition",
+      "lem:bell-shift-reparametrization",
+      "lem:covariant-etale-approximation",
+      "lem:isolated-split-intrinsic-cy",
+      "lem:top-character-spectral-twist",
+      "thm:all-as-semistable",
+      "thm:all-dominant-graded-components",
+      "thm:all-mixed-flip-component-regular",
+      "thm:bell-eighth-intrinsic",
+      "thm:c-ore-sixty-five-component",
+      "thm:extra-simple-all-regular",
+      "thm:global-component-parameters",
+      "thm:intrinsic-elliptic-fibers",
+      "thm:intrinsic-elliptic-splits",
+      "thm:isolated-split-graded-fiber",
+      "thm:mixed-bell-all-shifts",
+      "thm:mixed-flip-slice",
+      "thm:polynomial-dominating-sources",
       "thm:polynomial-six-inertia",
-      "thm:polynomial-strong-comparison",
       "thm:projective-shift-descent",
-      "thm:septic-eigenscheme",
-      "thm:sk-four-all-fibers",
-      "thm:sk-four-converse",
-      "thm:unrestricted-polynomial-neighbourhood-as"
+      "thm:split-simple-surface",
+      "thm:vertical-bell-elliptic",
+      "thm:vertical-extra-simple"
     ],
-    "visual_review": "Scoped builds pp. 1–4 and 1–2.",
-    "full_manuscript": "Isolated v2409 (de432337) three-pass LuaLaTeX build converged at 5273 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3884, 3887, 3893, 3897. Font and obsolete-command warnings remain. Sectional builds for v2410."
+    "visual_review": "Scoped builds pp. 1–3, 1–4 and 1–2.",
+    "full_manuscript": "Isolated v2409 (de432337) three-pass LuaLaTeX build converged at 5273 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3884, 3887, 3893, 3897. Font and obsolete-command warnings remain. Sectional builds for v2411."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4829,
-    "current_description": "既存4825件を保持、新規4件。"
+    "result_count": 4836,
+    "current_description": "既存4829件を保持、新規7件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
