@@ -26,6 +26,12 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### Walshの正則特殊化と中心
+
+[正則特殊化](../../sections/main_regular_specialization.tex)は一般・特殊ともASの仮定で各次数の経路格子が自由になることから出発する。四隅の行列恒等式を特殊化し、[全単純の均衡性](../../sections/four_matrix_balanced_simples.tex)と[頂点への拡張](../../sections/pi_vertex_extension_criterion.tex)で頂点との混在を排除する。非薄単純が混在する場合は高々一つであり、片向きの消滅で完備格子を三角化できてしまう。有限中心化拡大からのNoether降下は付値環上の包含に適用する。剰余の単射性を仮定しない。[四行列の全正則性](../../sections/four_matrix_all_regular.tex)にも中心有限性・合成整域性への別経路がある。
+
+[四次系の自由性](../../sections/main_domain_quartic_parameters.tex)では同節の整曲線次数と可動鉛筆の下界が必要である。ラベル間の明示参照だけでは同節内の依存を拾い切れない。[像の四型](../../sections/quartic_center_image_atlas.tex)の後は[重み付き直線と極因子](../../sections/center_pole_degree.tex)で足りる。自由性を得た後に[横断単純の推移性](../../sections/walsh_transverse_orbits.tex)で局所の印を省略する。移動で変わらないBrauer類と、一移動ごとに変化し得るKummer類を区別する。
+
 ### 四辺有限で両対称化できない場合の認識
 
 [四次中心の三十五方向](../../sections/finite_rank_recognition.tex)を使う。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。

@@ -40474,6 +40474,116 @@
       "verification": [
         "computations/verify_finite_middle_pairing.py"
       ]
+    },
+    {
+      "id": "CENTER-POLE-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中心の四型で整曲線次数の整数性と可動鉛筆の次数下界2から、重み付き直線と極因子だけで基点を排除。",
+      "proof": "sections/center_pole_degree.tex:prop:center-pole-exclusion",
+      "dependencies": [
+        "sections/quartic_center_image_atlas.tex:thm:quartic-center-image-atlas",
+        "sections/main_domain_quartic_parameters.tex:lem:main-center-integral-degrees"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Conditional on numerical bounds. Binary weight-two directions include double roots. The sixth scroll section is verified in codimension one."
+      }
+    },
+    {
+      "id": "CENTER-DEGREE-CONGRUENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh全AS点のWeil次数の平方を一般K3の例外判別形式により8を法として決定。",
+      "proof": "sections/center_pole_degree.tex:thm:center-degree-congruence",
+      "dependencies": [
+        "WALSH-ALL-QUARTICS",
+        "sections/finite_center_divisor_torsion.tex:thm:finite-center-divisor-torsion",
+        "sections/central_cut_center_dichotomy.tex:thm:central-cut-center-dichotomy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Even K3 lattice and the inverse Cartan norm on the discriminant group."
+      },
+      "verification": [
+        "computations/verify_walsh_transverse.py"
+      ]
+    },
+    {
+      "id": "CENTER-HALF-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walshの二重被覆の底は階数3か5。次数二の可動類は階数3と同値で一意、一般K3上で種数一鉛筆。",
+      "proof": "sections/center_pole_degree.tex:thm:center-half-pencil",
+      "dependencies": [
+        "CENTER-POLE-EXCLUSION",
+        "CENTER-DEGREE-CONGRUENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Norm excludes rank four. Kummer cover and Bertini descend the doubled class. The rank-three relation reconstructs the pencil."
+      },
+      "verification": [
+        "computations/verify_walsh_transverse.py"
+      ]
+    },
+    {
+      "id": "WALSH-PROJECTIVE-SPREADING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh射影中心の連接窓加群は頂点射影の捩りで有限分解され、幾何学的一般切断で完全性を保つ。",
+      "proof": "sections/walsh_transverse_orbits.tex:lem:walsh-projective-spreading",
+      "dependencies": [
+        "WALSH-ALL-QUARTICS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use total path grading 4m-i on a left module. Incidence is a projective bundle followed by localization."
+      }
+    },
+    {
+      "id": "WALSH-TRANSVERSE-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "特異曲線の一般点の幾何学的単純は一Galois軌道。横断型はA1の2+2またはA3の四薄単純。",
+      "proof": "sections/walsh_transverse_orbits.tex:thm:walsh-transverse-orbits",
+      "dependencies": [
+        "WALSH-PROJECTIVE-SPREADING",
+        "WALSH-ALL-QUARTICS",
+        "sections/central_cut_index_and_transverse_type.tex:thm:central-cut-transverse-a-one"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Extend one simple over the function field of the curve. Rank zero and balanced vertex dimensions annihilate each Euler pairing. Count both edges for order two."
+      },
+      "verification": [
+        "computations/verify_walsh_transverse.py"
+      ]
+    },
+    {
+      "id": "WALSH-TRANSVERSE-CURVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh点曲線の既約成分は横断A3の中心曲線と一対一。各射の次数は4、d=e。",
+      "proof": "sections/walsh_transverse_orbits.tex:cor:walsh-transverse-curves",
+      "dependencies": [
+        "WALSH-TRANSVERSE-ORBITS",
+        "WALSH-THIN-DEGREES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use generic reducedness separately from the orbit calculation."
+      }
+    },
+    {
+      "id": "WALSH-CENTER-SHIFT-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh全AS点の添字保持同型は偏極中心とKummer類で決まる。固定Brauer類の非空ファイバーは移動軌道。中心恒等の移動量はWeil次数の像。",
+      "proof": "sections/walsh_transverse_orbits.tex:thm:walsh-center-shift-fiber",
+      "dependencies": [
+        "WALSH-TRANSVERSE-ORBITS",
+        "WALSH-PROJECTIVE-SPREADING",
+        "WALSH-MARKED-CENTER",
+        "WALSH-MARK-SHIFT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Regular multiples make transverse marks automatic. Compare determinants by resolving the Hom module on one common splitting gerbe."
+      }
     }
   ]
 }

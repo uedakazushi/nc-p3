@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### Walshの中心と横断型
+
+`python3 computations/verify_walsh_transverse.py` は位数2から4の巡回群のEuler行列の核と逆Cartan行列を有理数で検算する。列格子は位数倍の格子を含み、判別形式は偶整数を法として不変なので全剰余で足りる。寄与1以下の非負非零ベクトルは単位ベクトルに限る。大域の射影分解と幾何学的一般切断については[証明](../../sections/walsh_transverse_orbits.tex)を参照する。
+
 ### 中央対合の縮小
 
 [矢の下界と消去](../../sections/finite_middle_pairing.tex)は `python3 computations/verify_finite_middle_pairing.py` で検算する。`finite_middle_pairing.py` の `small_cut` と `middle_data` は四中心の方向を決めた後の検査。`lift_pairing` が有理数復元で不確定なら `recover` で有理数上の消去ができる。中央の方程式への再代入は `fits` による。適用には窓の仮定と中心性を別に確認する。一方向の失敗だけで非ASとは判定しない。
