@@ -1,41 +1,41 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2329,
+  "mathematical_version": 2330,
   "organization_revision": 6,
-  "scope": "一辺の十五の最大小行列式が共通因子を持たず、独立なものが十三以上なら三点四次式で外側枠を消去できる。有限辺全体と曲線の一部で、一位置の同型・軌道特殊化の分離次数を十二の十五乗とする。",
+  "scope": "正次元なら二隣接階数6と四つの片側三次係数階数20だけで全次数AS性と同値。曲線の印からの認識も復元前に適用できる。十七成分の閉包は正次元かつ最小周期1の九点の局所化で検出でき、この点数は最少。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "一辺の十五の最大小行列式が共通因子を持たず、独立なものが十三以上なら三点四次式で外側枠を消去できる。有限辺全体と曲線の一部で、一位置の同型・軌道特殊化の分離次数を十二の十五乗とする。"
+    "note": "正次元なら二隣接階数6と四つの片側三次係数階数20だけで全次数AS性と同値。曲線の印からの認識も復元前に適用できる。十七成分の閉包は正次元かつ最小周期1の九点の局所化で検出でき、この点数は最少。"
   },
-  "source_baseline": "research/BASELINE.md v629",
+  "source_baseline": "research/BASELINE.md v630",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/edge_triple_quartics.tex:thm:edge-twelve-specialization",
-      "sections/edge_triple_quartics.tex:lem:pfaffian-hyperplane-frame",
-      "sections/edge_triple_quartics.tex:lem:pfaffian-cut-quadrics",
-      "sections/edge_triple_quartics.tex:lem:pfaffian-cut-lift",
-      "sections/edge_triple_quartics.tex:thm:edge-twelve-hyperplane",
-      "sections/edge_triple_quartics.tex:cor:edge-twelve-hyperplane"
+      "sections/graph_cubic_automatic.tex:lem:four-line-middle-restriction",
+      "sections/graph_cubic_automatic.tex:prop:raw-positive-pure-free",
+      "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic",
+      "sections/curve_mark_duality.tex:thm:raw-curve-mark",
+      "sections/nine_component_points.tex:thm:nine-component-points",
+      "sections/nine_component_points.tex:cor:nine-local-primes"
     ],
-    "checked": "三重積の商、飽和格子、横断点での一次係数関係の全射、法線の階数2と4、一般切断、五次の行復元、外側枠と一位置の区別を確認。",
+    "checked": "連続四直線の両核の直交性、動く直線、正規化上の定次数零の商、縮約だけの両側複体、九点の下界と各例、局所化と縮約、開条件の次数を確認。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Recover the Pfaffian quotient from contraction and solve for the rows over the complement of the base locus.",
-      "Recover the open space of stars of dimension three and extend sections over the radical.",
-      "Use transversality, Kodaira vanishing and successive nonzerodivisors. Account for rank-four normals.",
-      "The syzygies span the normal quotient at each transverse point. Coefficient equations are split injections.",
-      "A pencil consisting of rank-two normals would force a third independent relation. Slice the generic image by Bertini.",
-      "Apply the quartic minor formula and one-edge descent. The lower bound concerns homogeneous frame invariants only."
+      "Evaluate on the two middle lines. The two one-dimensional kernels are orthogonal for the inverse pairing, so the projected matrix has rank four.",
+      "A pure relation on a curve gives a constant rank-two quotient on the normalization and forces a chain of lines. The direct argument does not assume AS.",
+      "Only use the forward-to-backward rank argument before restoration. Positive-dimensional sufficiency applies after restoration.",
+      "Use the contraction spaces in both complexes and recover the full intersections from exactness in internal degrees three and four.",
+      "Separate the nine-component block, the three-component path and five singletons. Each chosen support contains a component with positive-dimensional edges throughout.",
+      "Generalization stability and localization select reduced closures. Degree bounds apply to the incidence tests, not generators of the primes."
     ],
-    "retained_not_reexecuted": "既存4379件を保持、新規6件。",
+    "retained_not_reexecuted": "既存4385件を保持、新規6件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -122,7 +122,7 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "三重積の商、飽和格子、横断点での一次係数関係の全射、法線の階数2と4、一般切断、五次の行復元、外側枠と一位置の区別を確認。"
+      "scope": "連続四直線の両核の直交性、動く直線、正規化上の定次数零の商、縮約だけの両側複体、九点の下界と各例、局所化と縮約、開条件の次数を確認。"
     },
     {
       "command": "python3 scripts/replay_classification.py --extended --bind-sources (15 recognition groups)",
@@ -162,7 +162,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4379 prior IDs retained, prior results unchanged. 4385 distinct results."
+      "scope": "All 4385 prior IDs retained, prior results unchanged. 4391 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -172,25 +172,57 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Quartic reconstruction, Pfaffian sections and specialization (6 pages), plan (5 pages), notes (226 pages). External references omitted in sectional build.",
+    "scope": "Graph and lines (5 pages), raw mark and duality (5 pages), nine points and minimal primes (2 pages), plan (5 pages), notes (226 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:edge-24-specialization",
-      "cor:universal-edge-components",
-      "cor:universal-edge-determinant",
+      "cor:all-one-dimensional-point-graphs",
+      "cor:opposite-edge-finiteness",
+      "cor:period-nerve-complete",
+      "cor:raw-tensor-recognition",
       "cor:universal-edge-fibers",
-      "lem:bounded-orbit-equations",
-      "thm:edge-minor-six",
-      "thm:edge-plucker-presentations"
+      "lem:cubic-evaluation-before-frobenius",
+      "lem:fifth-cubic-incidence",
+      "lem:genus-one-quartic-mark",
+      "lem:quartic-edge-support",
+      "prop:as-components-generic-points",
+      "prop:pointwise-fourth-automatic",
+      "prop:surface-degree-bound",
+      "thm:all-as-semistable",
+      "thm:component-nerve",
+      "thm:conic-component-as-test",
+      "thm:cubic-evaluation-span",
+      "thm:curve-graph-pure-exclusion",
+      "thm:curve-graph-single-pure",
+      "thm:curve-strictly-semistable",
+      "thm:exact-support-periods",
+      "thm:finite-cubic-automatic",
+      "thm:finite-rank-recognition",
+      "thm:finite-single-overlap",
+      "thm:fixed-differential",
+      "thm:frobenius-tensor-reconstruction",
+      "thm:higher-incidence-table",
+      "thm:intrinsic-elliptic-splits",
+      "thm:isolated-split-component",
+      "thm:negative-reflection-closed",
+      "thm:plane-cubic-mark-normality",
+      "thm:plane-edge-resultant",
+      "thm:point-graph-curve-degree",
+      "thm:positive-rank-recognition",
+      "thm:pure-curve-defect",
+      "thm:raw-positive-automatic",
+      "thm:septic-total-incidence",
+      "thm:seventeen-global-cover",
+      "thm:ternary-point-subalgebras",
+      "thm:unconditional-edge-finiteness"
     ],
-    "visual_review": "Scoped pp. 1–6.",
+    "visual_review": "Lines pp. 3–5, mark pp. 3–4, nine points pp. 1–2.",
     "full_manuscript": "Full v2326 LuaLaTeX build converged, 4943 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3549, 3554, 3556, 3560 and 3564. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4385,
-    "current_description": "既存4379件を保持、新規6件。"
+    "result_count": 4391,
+    "current_description": "既存4385件を保持、新規6件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -201,7 +233,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2329,
+    "version": 2330,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 499,

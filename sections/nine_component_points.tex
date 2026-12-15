@@ -1,0 +1,101 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{全AS成分を検出する正次元の九点}
+\label{sec:nine-component-points}
+$S$ を四テンソルの256座標の多項式環、$I$ を
+$01\mid23,12\mid30$ の両切断の七次小行列式のイデアルとし、
+$Z=\operatorname{Proj}(S/I)$ と置く。以下の抽出は集合と被約閉包について行う。
+入力として経路積の方程式も通常graded成分の表も必要ない。
+証明には十七成分定理と交叉表を使うので、それらの独立な証明を与えるものではない。
+
+\begin{theorem}[正次元の九つの閉点]\label{thm:nine-component-points}
+AS閉点を選び、それらを通る成分を合わせて十七個全てを得るための最少点数は9である。
+各点に正次元の辺と最小周期1を要求してもこの数は変わらない。
+九点で尽くすとき、所属集合の組は順序を除いて次で尽きる。
+\begin{enumerate}
+\item $LQNPSE$ と $BCW$ が各一つ。記号は定理\ref{thm:higher-incidence-table}に従う。
+\item $D=\mathcal C_{65}$ とし、文字 $M,T$ はBell片側反転と追加単純を表す。
+この三成分に対しては
+\[
+                      (DM,MT),\qquad (D,MT),\qquad (DM,T)
+\]
+のどれか一組を取る。
+\item 孤立splitおよび $\mathcal C_{\rm op}^{\pm},\mathcal I_{3,1}^{\pm}$
+について各一つ。
+\end{enumerate}
+この三通りの各々が二条件を満たす九点で実現する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:component-nerve}により、上の三群の異なる群に属する成分に
+同時に入る点はない。第三群は五点を要する。第二群は $D,T$ が交わらず、
+二点で覆うための可能性は表示通りである。
+第一群の $S,E$ は $B,C,W$ のいずれとも交わらない。
+従って少なくとも二点を要し、二点なら $S,E$ が同じ点に、$B,C,W$ は他方の点にある。
+$N$ は $C,W$ と交わらないので前者に入る。
+定理\ref{thm:higher-incidence-table}の追加規則より $NS$ に $LQ$、
+$NSE$ に $P$ が加わる。極大集合の表からこれで両点の所属が確定する。
+
+これらの所属は全て定理\ref{thm:exact-support-periods}で最小周期1の点を持つ。
+いずれも $\mathcal W,\mathcal B$ 以外の成分にも属するので
+定理\ref{thm:seventeen-global-cover}により四辺とも正次元である。
+具体的には第一群で可換多項式窓と定理\ref{thm:negative-reflection-closed}の
+$(a,b)=(2,1)$ を取れる。後者の周期は系\ref{cor:period-nerve-complete}で1である。
+第二群で両方の交点を使う場合は定理\ref{thm:septic-total-incidence}の
+$a^2=-1,1$ とすればよい。残りの五点は
+定理\ref{thm:isolated-split-component}の六次式と
+定理\ref{thm:intrinsic-elliptic-splits}の四つの中央拡大で取れる。
+\end{proof}
+
+\begin{corollary}[二切断の極小素イデアルの選択]\label{cor:nine-local-primes}
+$I$ の幾何学的極小素イデアル $\mathfrak p$ に対して次は同値である。
+\begin{enumerate}
+\item $V_+(\mathfrak p)$ はAS成分の射影閉包である。
+\item $V_+(\mathfrak p)$ は前定理で選んだ固定九点の少なくとも一つを含む。
+\item $V_+(\mathfrak p)$ 上で、二隣接階数が6、四つの第一側三次小行列式の
+係数階数が各20、第一辺が正次元である点がある。
+\end{enumerate}
+第三条件に一位置の巡回移動との四位置射影同値を加えても同値である。
+特に十七成分の被約合併の射影閉包の斉次イデアルは、九点の斉次素イデアルの集合を
+$\mathcal A$ として
+\[
+           \bigcap_{\mathfrak a\in\mathcal A}
+                \bigl(\sqrt{ I S_{\mathfrak a}}\cap S\bigr)
+\]
+で与えられる。
+\end{corollary}
+\begin{proof}
+標準有限Frobenius部分は $Z$ で開である。二隣接階数6、一因子階数4の上で
+三次・四次交差には縮約から下界があり、等号は開条件だからである。
+AS部分は一般化で閉じているので、命題\ref{prop:as-components-generic-points}により
+AS点を通る全ての周囲成分がAS成分の閉包である。
+従って前定理で第一から第二、第二から第一が従う。正次元かつ最小周期1で
+選べば第一から強めた第三が従う。逆に第三の点には
+定理\ref{thm:raw-positive-automatic}が適用でき、その点自体がASである。
+四位置比較は定理\ref{thm:frobenius-tensor-reconstruction}による。
+局所化して根基を取るとその点を通る極小素イデアルだけが残り、
+各々の縮約は元の素イデアルである。これが表示式を与える。
+\end{proof}
+
+\paragraph{入力座標での次数}
+第三条件では新たな点変数を残す必要もない。各辺で切断の列から六本選び、
+独立な開集合を六次小行列式で指定する。
+これらを六関係として用いると八十行二十列の三次式の係数が
+テンソルに関して三次であり、階数20の開条件は六十次である。
+この段階で両側の点ファイバー条件が成立するから、第一辺の正次元性は
+定理\ref{thm:plane-edge-resultant}の十行十列行列式が第一側の全平面で
+消えることと同値である。実際、グラフの正次元な第一射影像は全平面に会い、
+有限射影像はある平面を避ける。平面の三枠を変数とし係数を取ればよい。
+枠の独立な部分は稠密で、各成分は選んだ六列で多重線型なので
+これもテンソルについて六十次である。従って一位置移動を課さない第三条件は
+斉次次数60以下の等式と非消滅条件の有限な組合せとなる。
+これは極小素イデアルそのものの生成次数を制限していない。
+
+\paragraph{通常表示との関係}
+系\ref{cor:universal-edge-fibers}の一移動を各点で選べば、
+九点とも通常graded表示で指定できる。逆に同じ添字保持類の異なる通常表示に
+替えても検出される成分は変わらない。四位置の基底群は連結であり
+各周囲成分を保つからである。九点で全ての成分に会うことと、
+各成分における通常像の稠密性は異なる。
+またこの方法で得る閉包にはAS条件を満たさない点が入り得る。
+任意の点の判定には、正次元なら定理\ref{thm:raw-positive-automatic}、
+有限なら定理\ref{thm:finite-single-overlap}と
+定理\ref{thm:finite-rank-recognition}を使う。

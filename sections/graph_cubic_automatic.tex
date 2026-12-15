@@ -139,6 +139,112 @@ $2-2g-\deg C=0$ であり、$C$ は滑らかな二次曲線となる。
 右辺の行列式の次数は $-1$ である。全ての三次小行列式が零となる矛盾を得る。
 \end{proof}
 
+\subsection{正次元なら純関係は自動的に消える}
+
+四移動で固定される直線を仮定せず、四つの連続位置だけでまず計算する。
+$L_j\subset\mathbb P V_j^*$ を直線、$N_j\subset V_j$ をその消滅二平面、
+$T_j=V_j/N_j$ とする。この段落の $T_j$ は直線上の二次元切断空間である。
+
+\begin{lemma}[連続四直線の中央制限]\label{lem:four-line-middle-restriction}
+二つの隣接切断の階数を6とする。連続する四位置 $0,1,2,3$ の直線を
+同じ射影直線で線型にパラメーター付けし、三つの隣接対が各辺の零点を与えるとする。
+その各対において左右の評価階数を3とする。最後から最初への条件は要らない。
+中央二位置で $w$ を制限すると
+\[
+       w|_{1,2}=\Delta_{12}\otimes C,\qquad
+       C\in R_3\cap(N_3\otimes N_0),\qquad \rk C=2
+\]
+となる。ここで $\Delta_{jk}$ は二点の対角の式で、因子は元の順に並べ直す。
+\end{lemma}
+\begin{proof}
+三つの対で制限した各 $R_j$ の像は対角の式一本である。
+零なら直線の直積が含まれ、評価階数が3にならない。
+完全対合から中央制限は $0\ne C\in R_3$ との積である。
+位置0と1を同じ点で評価し、位置2を別の点とすれば位置0での $C$ の評価が消える。
+位置2と3も同様だから $C\in N_3\otimes N_0$ である。
+
+$R_0$ を位置1の点で評価する束写像の核を $K$ とすると
+\[
+ 0\longrightarrow K\longrightarrow R_0\otimes\mathcal O
+ \longrightarrow V_0\otimes\mathcal O(1)\longrightarrow\mathcal O(2)
+ \longrightarrow0
+\]
+で、最後は対応する位置0の点での評価である。$K$ は階数3、次数 $-2$。
+位置2の対応点で $w$ を縮約すると $V_3^*\otimes\mathcal O\to K(1)$ が得られる。
+実際、位置1と2が隣接零点なので像はこの束に入り、
+$R_2$ の位置2での評価の転置により各点で階数3である。
+よって $K(1)$ は大域生成される。$K$ は自明束の部分束なので分裂型は
+$(0,-1,-1)$ となり、$R_0\to V_0\otimes T_1$ の核 $H_0$ は一次元である。
+逆順でも $R_2\to T_2\otimes V_3$ の核 $H_2$ は一次元である。
+
+$R_0$ と $R_2$ の間で $w$ の逆行列による完全対合を取ると
+$H_0,H_2$ は直交する。実際、位置2と3での制限により
+$w|_{2,3}=h_0\otimes\Delta_{23}$ を得る。
+位置1と2で同じ点を取ると $h_0$ は位置1の直線上で消えるので、
+$h_0$ は $H_0$ を張る。この元と対を取ることは
+$R_2$ を両直線に制限して対角の式の係数を取ることだから $H_2$ を消す。
+
+従って $w$ を $(R_0/H_0)\otimes(R_2/H_2)$ へ写した行列の階数は4である。
+実際、一方を割ると他方で直交超平面が像となり、さらにその中の直線を割る。
+この行列がまさに中央制限の $01\mid23$ 切断である。
+他方この切断で積の階数は $2\rk C$ なので主張を得る。
+\end{proof}
+
+\begin{proposition}[正次元での純関係の排除]\label{prop:raw-positive-pure-free}
+二つの隣接切断の階数6と両側の評価階数3以上の下で、
+一辺でも正次元なら全四辺で非零な純関係はない。
+\end{proposition}
+\begin{proof}
+$u\otimes v\in R_0$ を非零純関係とする。
+グラフの次元が3なら対のいずれの射影も超平面に入らず矛盾する。
+二次元なら一つの整曲面成分で位置0の $u$ または位置1の $v$ が恒等零である。
+その位置の像は平面であり、補題\ref{lem:raw-graph-polarizations}の
+随伴公式による議論から、前後にどこまでも平面が続き、同型は線型である。
+従って各位置に直線の列が取れる。
+
+一次元でもこのような列が得られることを示す。
+定理\ref{thm:curve-graph-single-pure}の束の議論を、窓の復元前に必要な形で記す。
+整曲線成分を一つ取り、語順を必要なら反転して位置0で $u$ が消えるとする。
+正規化上で各位置の超平面束の次数は同じ $d>0$ である。
+位置0での評価核 $K_a$ は補題\ref{lem:raw-graph-polarizations}により
+階数3、次数 $-2d$ で、一定の直線 $k(u\otimes v)$ を含む。
+位置3の前点の超平面束を $L_{-1}$ と書く。
+この位置3の点で $w$ を縮約して得る全射をさらに割ると
+\[
+ V_2^*\otimes\mathcal O\longrightarrow
+          (K_a/\mathcal O(u\otimes v))\otimes L_{-1}
+\]
+となる。右辺は階数2で行列式の次数が零なのでこの商のGrassmann写像は定数である。
+ところがその固定核二平面には、位置3の前点のさらに前の位置2の点が常に入る。
+従って位置2の像は直線であり、次数の一致で全位置が直線となる。
+
+こうして前後に続く直線列を取った。どの隣接辺でも片側の直線に制限した核は
+前補題の束の計算で一次元である。その生成元は階数2である。
+実際、位置1での制限核 $H_0$ は $w|_{2,3}$ の係数で張られる。
+位置 $1,2,3,4$ に前補題を適用すればこの係数の階数が2と分かる。
+位置0での制限核も逆順で同様である。
+しかし $u\otimes v$ は直線のグラフで消えるので一方の制限核に入り、矛盾する。
+\end{proof}
+
+\begin{theorem}[正次元での二切断と片側評価だけの判定]\label{thm:raw-positive-automatic}
+少なくとも一辺が正次元の射影四テンソルについて、
+標準Koszul左右AS正則な対象を与えるための必要十分条件は次の二つである。
+\begin{enumerate}
+\item 二つの隣接切断の階数が6である。
+\item 各辺で第一の点を変数とする評価行列の三次小行列式の係数行列の階数が20である。
+\end{enumerate}
+従って一因子階数、三次・四次交差、経路空間の計算は要らない。
+\end{theorem}
+\begin{proof}
+必要性は定理\ref{thm:frobenius-tensor-reconstruction}と
+定理\ref{thm:all-as-semistable}および定理\ref{thm:cubic-evaluation-span}による。
+逆に系\ref{cor:raw-tensor-recognition}の第一段だけで両側の評価階数は3以上である。
+前命題で純関係がなく、定理\ref{thm:graph-cubic-automatic}で全三次交差は次元4である。
+命題\ref{prop:pointwise-fourth-automatic}と定理\ref{thm:frobenius-tensor-reconstruction}
+により標準有限Frobenius窓となる。ここで初めて定理\ref{thm:positive-rank-recognition}の
+十分性を用い、全次数の結論を得る。
+\end{proof}
+
 \begin{corollary}[二つの対辺だけでの純関係の検査]\label{cor:raw-graph-two-edges}
 前定理と同じ仮定で、次の四条件は同値である。
 \begin{enumerate}
@@ -155,8 +261,8 @@ $2-2g-\deg C=0$ であり、$C$ は滑らかな二次曲線となる。
 定理\ref{thm:graph-cubic-automatic}、命題\ref{prop:pointwise-fourth-automatic}、
 定理\ref{thm:frobenius-tensor-reconstruction}による。
 第一から第四は有限なら定理\ref{thm:finite-single-overlap}、正次元なら
-定理\ref{thm:positive-rank-recognition}でAS性を得て定理\ref{thm:all-as-semistable}を使う。
-ここで用いた正次元での十分性とAS側の必要性は復元後の窓に対する既存の証明である。
+命題\ref{prop:raw-positive-pure-free}による。
+正次元では四条件が全て成立し、定理\ref{thm:raw-positive-automatic}でASとなる。
 有限側では定理\ref{thm:finite-rank-recognition}を適用する。
 \end{proof}
 

@@ -37661,6 +37661,106 @@
         "date": "2026-12-15",
         "scope": "Apply the quartic minor formula and one-edge descent. The lower bound concerns homogeneous frame invariants only."
       }
+    },
+    {
+      "id": "FOUR-LINE-MIDDLE-RESTRICTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三隣接対の直線グラフに沿う両評価階数3と二切断階数6から、中央二直線の制限の係数は階数2。四移動は直線を保つ必要がない。",
+      "proof": "sections/graph_cubic_automatic.tex:lem:four-line-middle-restriction",
+      "dependencies": [
+        "RAW-GRAPH-POLARIZATIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Evaluate on the two middle lines. The two one-dimensional kernels are orthogonal for the inverse pairing, so the projected matrix has rank four."
+      }
+    },
+    {
+      "id": "RAW-POSITIVE-PURE-FREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "正次元の辺があるとき二隣接階数6と全評価階数3以上から純関係が排除される。",
+      "proof": "sections/graph_cubic_automatic.tex:prop:raw-positive-pure-free",
+      "dependencies": [
+        "FOUR-LINE-MIDDLE-RESTRICTION",
+        "RAW-GRAPH-POLARIZATIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "A pure relation on a curve gives a constant rank-two quotient on the normalization and forces a chain of lines. The direct argument does not assume AS."
+      }
+    },
+    {
+      "id": "RAW-POSITIVE-AUTOMATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺が正次元なら標準ASテンソルである条件は二隣接階数6と四つの第一側三次小行列係数の階数20だけである。",
+      "proof": "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic",
+      "dependencies": [
+        "RAW-POSITIVE-PURE-FREE",
+        "GRAPH-CUBIC-AUTOMATIC",
+        "POINTWISE-FOURTH-AUTOMATIC",
+        "sections/one_sided_cubic_test.tex:thm:four-forward-fibers",
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only use the forward-to-backward rank argument before restoration. Positive-dimensional sufficiency applies after restoration."
+      }
+    },
+    {
+      "id": "RAW-CURVE-MARK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二隣接階数6と指定の曲線上の切断・級数・双対化束・両評価の仮定で全次数ASとなる。印の外の評価や三次四次交差の仮定は不要。",
+      "proof": "sections/curve_mark_duality.tex:thm:raw-curve-mark",
+      "dependencies": [
+        "MARK-DUAL-PRESENTATION",
+        "MARK-AUTOMATIC-AS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the contraction spaces in both complexes and recover the full intersections from exactness in internal degrees three and four."
+      }
+    },
+    {
+      "id": "NINE-COMPONENT-POINTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全十七成分を通過成分として検出するAS点の最少数は9。所属の組は三通りで全て正次元の辺と最小周期1で実現する。",
+      "proof": "sections/nine_component_points.tex:thm:nine-component-points",
+      "dependencies": [
+        "sections/component_nerve.tex:thm:component-nerve",
+        "sections/higher_incidence.tex:thm:higher-incidence-table",
+        "sections/higher_incidence.tex:thm:exact-support-periods",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/component_nerve.tex:thm:negative-reflection-closed",
+        "sections/negative_reflection_all.tex:cor:period-nerve-complete",
+        "sections/septic_transport.tex:thm:septic-total-incidence",
+        "sections/isolated_split_component.tex:thm:isolated-split-component",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Separate the nine-component block, the three-component path and five singletons. Each chosen support contains a component with positive-dimensional edges throughout."
+      }
+    },
+    {
+      "id": "NINE-LOCAL-PRIMES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断の七次小行列式の幾何学的極小素がAS成分の閉包を定める条件は九点のどれかを含むこと。斉次次数60以下の正次元検査の解を持つことでもよい。",
+      "proof": "sections/nine_component_points.tex:cor:nine-local-primes",
+      "dependencies": [
+        "NINE-COMPONENT-POINTS",
+        "RAW-POSITIVE-AUTOMATIC",
+        "sections/global_component_coverage.tex:prop:as-components-generic-points",
+        "sections/nonfinite_component_detector.tex:thm:plane-edge-resultant",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Generalization stability and localization select reduced closures. Degree bounds apply to the incidence tests, not generators of the primes."
+      }
     }
   ]
 }
