@@ -128,11 +128,95 @@ def analyze(w):
                            for M in edge_maps(mats,unit)])
 
 
+def curve_spaces(entries):
+    """Requires a one-dimensional graph. All spaces in cubic monomial coordinates."""
+    table = cofactors(entries)
+    matrices = []
+    rank = -1
+    for t in range(121):
+        f = moment(t)
+        M = contract(table, f, f)
+        r = M.rank()
+        if r > rank:
+            matrices.clear()
+            rank = r
+        if r == rank:
+            matrices.append((t,M))
+
+    def common(transpose):
+        # Intersect images by accumulating only independent annihilators.
+        rows = sp.zeros(0,20)
+        for _,M in matrices:
+            A = sp.Matrix((M if transpose else M.transpose()).tolist())
+            U = sp.Matrix.hstack(*A.nullspace())
+            rows = sp.Matrix.hstack(*rows.T.row_join(U).columnspace()).T
+        return sp.Matrix.hstack(*rows.nullspace())
+
+    t, M = matrices[0]
+    pivot = sp.Matrix(M.tolist())
+    pure = common(False)
+    opposite = common(True)
+    whole = sp.Matrix.hstack(*(pivot*v for v in opposite.T.nullspace())).columnspace()
+    K = sp.Matrix.hstack(*whole)
+    d = (20-rank)//2
+    g = d+1-K.cols
+    e = pure.cols-K.cols
+    assert rank == 20-2*d == 2*K.cols+e and e == 18-4*d+2*g
+    return dict(degree=d, arithmetic_genus=g, finite_defect=e, max_rank=rank), (
+        table, moment(t), pivot, pure, opposite, K)
+
+
+def defect_operators(data):
+    """Return slot 1 coordinate ratios acting on the finite-length ideal."""
+    table, f, pivot, pure, opposite, K = data
+    U = sp.Matrix.hstack(*K.T.nullspace())
+    # Pull the opposite whole-graph cubics back by transposition.
+    L = sp.Matrix.hstack(*(pivot.T*v for v in pure.T.nullspace())).columnspace()
+    W = sp.Matrix.hstack(*sp.Matrix.hstack(*L).T.nullspace())
+    P = U.T*pivot*W
+    rows = list(P.T.rref()[1])
+    cols = list(P.rref()[1])
+    inv = P.extract(rows,cols).inv()
+    ops = []
+    for i in I:
+        g = [int(j==i) for j in I]
+        N = sp.Matrix(contract(table,g,f).tolist())
+        ops.append((U.T*N*W).extract(rows,cols)*inv)
+    return ops
+
+
+def curve_data(w):
+    """Input hypothesis: a standard Frobenius window with point fibers, dim X=1."""
+    entries = list(w)
+    out, data = curve_spaces(entries)
+    e = out["finite_defect"]
+    out["isolated_length"] = out["embedded_length"] = 0
+    if not e:
+        return out
+    ops = defect_operators(data)
+    rotated, second = curve_spaces([entries[64*(i%4)+i//4] for i in range(256)])
+    assert all(out[k]==v for k,v in rotated.items())
+    powers = [ops[i]*ops[j]*ops[k] for i,j,k in CUBES]
+    cuts = [sum((c*M for c,M in zip(v,powers)), sp.zeros(e))
+            for v in second[3].columnspace()]
+    part = sp.eye(e)
+    for _ in range(e):
+        basis = sp.Matrix.hstack(*(M*part for M in cuts)).columnspace()
+        if not basis or len(basis)==part.cols:
+            break
+        part = sp.Matrix.hstack(*basis)
+    out.update(isolated_length=len(basis), embedded_length=e-len(basis))
+    return out
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file",type=Path)
+    parser.add_argument("--curve",action="store_true",
+                        help="requires point fibers and a one-dimensional graph")
     args = parser.parse_args()
     data = json.loads(args.file.read_text())
     if not isinstance(data,list) or len(data)!=256 or not all(type(x) in (int,str) for x in data):
         parser.error("Expected 256 rational entries")
-    print(json.dumps(analyze([sp.Rational(x) for x in data])))
+    method = curve_data if args.curve else analyze
+    print(json.dumps(method([sp.Rational(x) for x in data])))

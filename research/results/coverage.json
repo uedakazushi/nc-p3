@@ -39147,6 +39147,67 @@
         "date": "2026-12-15",
         "scope": "Work over local Artin rings with invertible pivots, keep relative tangent scalings, and use finite coverage only after generic reduction."
       }
+    },
+    {
+      "id": "CURVE-CUBIC-RESTRICTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一次元点グラフで三次式は全切断へ全射。反対三次式は偏極の商の全切断を与え、純部分への制限の転置像は反対位置の全グラフを消す三次式に一致。",
+      "proof": "sections/curve_cofactor.tex:lem:curve-cubic-restrictions",
+      "dependencies": [
+        "sections/four_cycle_quantum_component_germs.tex:thm:graph-shift-koszul-class",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare relative Koszul complexes with the graph of a moving point, including nilpotents. Use purity on one side of the diagonal."
+      }
+    },
+    {
+      "id": "CURVE-COFACTOR-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点曲線で二十行余因子の最大階数は20−2d。121標本で純部分と全体の三次式、算術種数と有限余長を復元。",
+      "proof": "sections/curve_cofactor.tex:thm:curve-cofactor-rank",
+      "dependencies": [
+        "CURVE-CUBIC-RESTRICTIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Interpolate augmented minors, use sections with distinct poles on a reduced component after taking a cyclic quotient at its generic point."
+      },
+      "verification": [
+        "computations/verify_curve_cofactor.py"
+      ]
+    },
+    {
+      "id": "CURVE-COFACTOR-DEFECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次式の商で得る余因子作用は有限台イデアルの座標乗法。二組の行列で孤立長と埋込み長を分離。",
+      "proof": "sections/curve_cofactor.tex:thm:curve-cofactor-defect",
+      "dependencies": [
+        "CURVE-COFACTOR-RANK"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use both annihilators, then multiply by cubics vanishing on the pure curve. Compare independent affine lengths for a line and a plane cubic."
+      },
+      "verification": [
+        "computations/verify_curve_cofactor.py"
+      ]
+    },
+    {
+      "id": "CURVE-COFACTOR-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "位置1の局所余長と加群を復元。曲線間の同次数特殊化で孤立長は増えず、種数も一定なら全てのイデアルべきの長さが増えない。",
+      "proof": "sections/curve_cofactor.tex:cor:curve-cofactor-limits",
+      "dependencies": [
+        "CURVE-COFACTOR-DEFECT",
+        "sections/nonfinite_component_detector.tex:thm:constant-degree-local-pairs"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use locally constant ranks on fixed numerical strata and the flat closure of the torsion in a constant-degree family."
+      }
     }
   ]
 }

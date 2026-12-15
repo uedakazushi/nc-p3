@@ -202,6 +202,12 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_finite_cofactor_pencil.py` は16個の作用素の恒等式と四つの核を五入力で検査する。零入力と多項式窓は非可逆の対照例。ここで使う行列式と、[次数360の不変式](../../sections/finite_trace_divisor.tex)は異なる。
 
+### 曲線の数値と孤立長
+
+`python3 computations/finite_cofactor_pencil.py --curve INPUT.json` は同じ入力で[点曲線の数値](../../sections/curve_cofactor.tex)を計算する。`finite_rank_recognition.py --graph-profile INPUT.json` で `dimension` が1と分かった窓に用いる。コマンド内で前提の検査は繰り返さない。`max_rank` は余因子の最大階数、`degree` と `arithmetic_genus` は純部分の数値、`finite_defect` は `isolated_length` と `embedded_length` の和である。
+
+`python3 computations/verify_curve_cofactor.py` は次数1、3、5、6、7を検算。次数1と3では別にアフィン開のGröbner基底で孤立部分の長さを数える。次数7の例は非被約である。
+
 ### 有限窓の三重根
 
 `python3 computations/verify_plane_triple_coefficients.py` は[三重根の局所長](../../sections/finite_triple_length.tex)で使う二合同式の差の係数を検算する。右下成分の全16配置を巡回で六つに分け、比の逆元を添加して一次条件のイデアルを比較する。比1の因数分解、比1以外の逆変換、二次の持上げを変数とした三次係数、四辺の積の消去を有理数上で確認する。`python3 computations/verify_plane_cycle_triple.py` は補完核の22通りの上界と階数63の証人を調べる。後者の証人にAS性は仮定しない。
