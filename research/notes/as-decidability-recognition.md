@@ -1,8 +1,20 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v59
+2026-12-15 / v60
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 整域窓の特殊化と単純のBetti数
+
+as-decidability v0.121 [fct-survive、fct-four、fct-main](https://github.com/uedakazushi/as-decidability/blob/96d05e5b074e86588a3b23ba9ee6fdb454aa58d5/papers/sections/fraction-cutoff.tex) と [tpw-product、tpw-growth](https://github.com/uedakazushi/as-decidability/blob/96d05e5b074e86588a3b23ba9ee6fdb454aa58d5/papers/sections/top-products.tex) を適用する。$E$ は標準有限二次Frobenius四窓の有限双対、$C$ は経路環、$S$ は四つの頂点単純の和とし、$\beta_n=\dim\operatorname{Tor}_n^E(S,S)$ は内部次数を全て合計した値とする。
+
+[十五次元閉包で有限四辺の候補](../../sections/finite_domain_specialization_parameters.tex) では、同節の thm:finite-domain-specialization-parameters の二条件に次の同値条件を追加できる。
+
+- 接続できる非零な斉次経路の積が消えず、$\liminf_n\beta_n/n^5=0$ となる。
+
+実際、標準正則で一隅が整域なら同定理の結論で積の条件が従い、$\beta_n=4\binom{n+3}{3}$ である。逆に、十五次元成分は一般点が標準正則なので fct-four で非正則性が排除される。積の条件を隅の二元の最高次成分に適用すると全隅が整域である。従ってこの増大と積の条件からも経路長48の中心元と有限検査の成立を得る。全幅の条件を含むので、元の有限検査の計算量の改善は主張しない。
+
+同じBetti数の隔たりは、一般点が標準正則な任意の四窓族の積の条件を満たす特殊化で成立する。経路環が劣指数増大で非正則なら、初回の欠損一の非零な頂点成分を任意の非零経路でつないで、各正の欠損に非零な類を作れる。さらに一隅の分数斜体で幅0と4の閉路の和から入力数 $L$ 以下の四則式で独立な四変数量子多項式環を作れるときは、閉包を使わず [上界の整数計算](https://github.com/uedakazushi/as-decidability/blob/96d05e5b074e86588a3b23ba9ee6fdb454aa58d5/code/fraction_cutoff.py) による幅 $N(4,L)$ のbar検査で足りる。$L=1$ では $2^{87}$。全窓にこの変数や積の条件を仮定しない。標準有限候補、閉包、経路とBetti数の次数、両方向の含意を確認した。上流の分類全体の監査、打切り幅までのbar計算、形式証明、専門家査読は未実施。
 
 ## 有限四辺での順次中心の検査と経路の積
 
