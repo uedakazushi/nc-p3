@@ -1,0 +1,113 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{有限射影を固定する線形切断と補完の境界式}
+\label{sec:finite-projection-section}
+
+$R\subset U\otimes V$ は有限な六平面、$X\subset\mathbb P(V^*)$ はその点対の
+$V$ 側への射影像とする。四次の消滅空間を $I_4\subset\Sym^4 V$ と書く。
+定理\ref{thm:finite-edge-contact-quartic-obstruction}の証明でも使ったように、これは次元15で $X$ のイデアル層を生成する。実際、評価行列の三ピボットで
+他端を消去でき、射影像は最大行列式で切られる。高さ3なので
+Eagon--Northcott分解により斉次イデアルは飽和し、四次の最小生成元は十五本である。
+また各点で三ピボットを除くと三式なので $X$ は局所完全交叉である。
+
+\begin{theorem}[射影を固定した全ての辺]\label{thm:finite-projection-linear}
+$W$ を四次元空間とし、$H=V\otimes W$ と置く。
+$\Gr(6,H)$ 上で、点対が有限かつその $V$ 側射影が $X$ である六平面 $S$ は、
+次の線形切断内の一つのアフィン主開集合である。族では射影は $X$ の定数族とする。
+\begin{enumerate}
+\item Pl\"uckerベクトルの任意の二重縮約を $\bigwedge^4 H$ から行列式写像で
+$\Sym^4 V\otimes\bigwedge^4W$ に送り、$I_4$ を法として零と置く。
+\item その上で
+\[
+        \det\bigl(J_V(S):\textstyle\bigwedge^4 S
+                           \longrightarrow I_4\otimes\bigwedge^4 W\bigr)\ne0
+\]
+を課す。この行列式は定数直線を除きPl\"ucker束の十乗の切断である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+二重縮約は局所基底で $\bigwedge^4 S$ を生成するので、最初の条件は
+十五個の四次式が $X$ 上で零という条件をスキームとして表す。
+有限で射影が $X$ ならこの条件を満たし、行列式は各剰余体で可逆である。
+逆に二条件から四次式が張るイデアル層は $X$ のものに等しい。
+
+幾何点上で $X$ の点における評価階数を $r$ とする。
+$r$ 個の単元ピボットを除くと $(6-r)\times(4-r)$ 行列が残り、
+その成分は全て極大イデアルに入る。最大行列式イデアルは高さ3なので、
+Eagon--Northcott分解は完全であり、成分の条件から極小である。
+よってイデアルの最小生成元数は $\binom{6-r}2$ である。
+局所完全交叉だからこれは3で、$r=3$ となる。
+この三ピボットは底の冪零変形でも使える。従って点対そのものが
+$X$ の定数族に同型に射影される。最後に各基底ベクトルが
+$\bigwedge^4 S$ に十回現れる。$I_4$ への線型射影を一つ選べば
+行列式はGrassmann多様体上にも延び、豊富な束の切断の非消滅なのでアフィンである。
+\end{proof}
+
+\begin{corollary}[補完を切る条件の分離]\label{cor:finite-projection-extension}
+$R$ の $U$ 側の一、二次元支持上限をそれぞれ零、一本とする。
+定理\ref{thm:finite-projection-linear}のアフィン部分上で
+\[
+     U\otimes S\longrightarrow ((U\otimes V)/R)\otimes W
+\]
+の21次小行列式が、窓へ延びる隣接辺をスキームとして切る。
+その閉部分は空か滑らか純次元 $h-20$ であり、$S$ の支持検査は不要である。
+$h$ は指定辺 $R$ を中央に置く四次経路次元である。
+\end{corollary}
+\begin{proof}
+この行列の階数20以下は三次交叉次元4以上を表す。
+定理\ref{thm:finite-neighbor-quartics}を逆順で使うと、幾何点では延長が存在し、
+階数は20である。両辺の支持条件は定理\ref{thm:opposite-support-reconstruction}
+で従う。挿入行列から最初の24ピボットを除いたものが表示の行列だから、
+系\ref{cor:adjacent-pair-torsor}の主束を使える。復元した窓からも
+点グラフの相対同型により射影は $X$ に戻る。
+従ってこの閉部分は定理\ref{thm:finite-completion-fibres}の
+$F_R$ を残る第四枠の射影変更だけで割ったもので、次元も従う。
+\end{proof}
+
+\begin{corollary}[平方根表示の検査]\label{cor:finite-root-single-determinant}
+補題\ref{lem:finite-root-open}で $W$ が単元を含み $\dim VW\ge10$ となる範囲では、
+定理\ref{thm:finite-projection-linear}の線形条件は恒等的に成立する。
+$\mathcal E$ は十乗の行列式の非消滅と上の21次小行列式で与えられる。
+$UVW=D$ なら行列式の非消滅だけでよい。
+\end{corollary}
+\begin{proof}
+$X$ が点対に入るため四次式は $X$ で消える。系\ref{cor:finite-projection-extension}により
+条件を通る点では $S$ の有限性と支持条件が自動であり、
+定理\ref{thm:finite-root-completion}の開条件に入る。
+最後の場合、表示の写像の像は階数40の束から階数20の束への
+三文字評価の核に入るから、21次小行列式は恒等的に零である。
+\end{proof}
+
+\begin{theorem}[一つの十五次式と符号被覆の連結成分]\label{thm:finite-completion-hypersurface}
+系\ref{cor:finite-projection-extension}の仮定で
+定理\ref{thm:finite-single-mark-quartics}を逆順で使う。
+一印の両階数が3なら、$I_4$ への任意の線型射影を四次式の十五列に施し、
+十五行十五列の行列式を $\Delta$ とする。この一つの斉次十五次式で
+\[
+                      F_R/G=D_+(\Delta)\subset\mathbb P K
+\]
+となる。特に補完商はアフィンである。
+
+非空かつ正次元で $\Delta$ の相異なる既約因子の次数を $d_1,\ldots,d_s$ とする。
+商のPicard群は位数 $\gcd(d_1,\ldots,d_s)$ の巡回群である。
+$n=\#X_{\rm red}(k)$ とすると定理\ref{thm:finite-root-completion}の符号被覆は
+少なくとも $2^{\max(0,n-s)}$ 個の連結成分を持つ。
+特に境界が既約なら被覆は自明であり、二十点が被約なら境界の分解によらず
+少なくとも32成分に分かれる。零次元の非空商では被覆は常に自明である。
+\end{theorem}
+\begin{proof}
+射影後に独立なら元も独立である。逆に元が独立なら窓へ延び、
+隣接辺の射影は $X$ だから十五列は $I_4$ の基底である。
+従って開部分は等しい。非空なら稠密性により全ての列が核空間上で
+恒等的に $I_4$ に入る。空ならどの射影でも零多項式である。
+次数は一印の定理による。
+
+射影空間から境界を除く因子類群の完全列で、境界の各素因子は次数 $d_j$ に写る。
+よってPicard群は表示の通りであり、単元群を定数で割ったものは
+$\mathbb Z^s\to\mathbb Z$ の核で自由階数 $s-1$ である。
+重複度込みの次数は15だから最大公約数は奇数である。
+従ってKummer完全列により二重エタール被覆の類の空間は
+$\mathbb F_2$ 上 $s-1$ 次元である。符号群の指標からこの空間へ送ると、
+核の各指標はモノドロミー像で自明である。その像の階数は高々 $s-1$、
+符号群の階数は $n-1$ なので軌道数の下界を得る。$s\le15$ を使う。
+非空なら指定辺の残りの支持条件も成立するので平方根の定理を適用できる。
+\end{proof}

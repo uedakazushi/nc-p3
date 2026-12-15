@@ -4,6 +4,10 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 固定射影の検算
+
+[固定射影](../../sections/finite_projection_section.tex)の重みは六文字から四つを取る十五組に各文字が十回ずつ現れることで確認できる。次項の二重点例では同じ六本を使うので既知の四次式のピボット十五行をそのまま使える。
+
 ## 有限辺の一印検査
 
 [一印検査](../../sections/finite_one_sided_completion.tex)の関連検算は `python3 scripts/replay_classification.py --extended --only verify_finite_cubic_separators --only verify_unconditional_edge_finiteness --only verify_nineteen_point_edge --only verify_isolated_linear_completion --workers 2 --bind-sources --run /tmp/ncp3-single-mark` を新規出力先で実行する。
@@ -569,6 +573,8 @@ python3 scripts/replay_classification.py --extended --bind-sources --workers 3 -
 python3 scripts/check_classification_replay.py --extended --bind-sources /tmp/nc-p3-expanded
 ```
 
+数学版2392の照合対象は入力2,426ファイル、630群632命令。上の一括手順と同じ計画を、8、16、32、84、180、310群に分け、各群を `--only` で選び `--workers 4` を使った。最初の8群のうち `verify_rank_fifteen_cubic_pencils` はプロセスの途中終了で失敗し、その直後にこの一群だけ同じ入力で新規出力先へ再実行した。照合器へは先頭の8群、単独再実行、残り五組の順で渡した。成功記録と置換された失敗の双方を `research/validation.json` の `classification_replay.current_bound_review` に記録した。出力ハッシュには実行固有のログが含まれるので、新しい実行ではその実行の記録と照合する。
+
 複数の再現先を渡す場合は修正分を後ろに置く。照合器は現行のコマンド表を作り直し、
 全コマンドと終了状態、空ログ、診断行を検査し、以前の失敗と再検算を区別して返す。
 両コマンドで --bind-sources を指定すると、computations と scripts 以下のキャッシュを除くファイル、
@@ -606,6 +612,105 @@ python3 scripts/check_classification_replay.py --extended --bind-sources /tmp/nc
 左矢行列を用い、独立に短い複体の階数も確認する。
 定理名を明記した証明は、間に他の補題を挟んでも指定定理からたどれる。
 
+
+### 引用された節にある他の結論まで含めた点検
+
+節番号を引用した先の全ての補題・定理・命題・系を検査の追加起点として反復する。数学版2392では20節から39節に増え、2,694項目で止まる。引用の周辺まで含むため、各項目が主証明に必要という意味ではない。
+
+[八次の欠損](../../sections/finite_octic_defect.tex)が使うのは [四平方の共通表示](../../sections/finite_four_square_intersection.tex)の隣接平方の規格化である。同節の `cor:opposite-square-component-test` は追加の固定入力を使う別の系なので、この系だけを追加起点から外す場合も比較する。残る2,360項目では明記された台帳外の入力は `StacksCompletionExcellent` で、文献引用は別途確認する。なお呼び出しを通して使う四モジュールは単独実行に含めない。内部で追加実行する84群は `--refresh` とは別の集合であり、外部入力を要する追加の34検証器と固定as4の3本は実行対象に含めない。
+
+新規の出力先で次を実行する。再照合だけを行う場合は `subprocess.run` の一行を省く。先の630群の照合結果も別に必要である。
+
+```sh
+PYTHONPATH=scripts python3 -P - <<'PY'
+import json
+from classification_dependencies import index
+from replay_classification import ROOT, ROOTS, SUPPLEMENTS, jobs, trace
+from pathlib import Path
+import subprocess, sys
+from check_classification_replay import check
+import replay_inputs
+d=Path('/tmp/ncp3-context-extra')
+files=index(ROOT)[5]
+seeds=set(ROOTS+SUPPLEMENTS)
+totals=[]
+while True:
+    report,_,_=trace(ROOT,sorted(seeds),include_statements=True)
+    assert not report['summary']['cycle']
+    sections={files[k] for k in report['context']['section_refs']}
+    new={k for k,v in files.items() if v in sections and k.startswith(('thm:','prop:','lem:','cor:'))}
+    totals.append((report['summary']['nodes'],len(sections)))
+    if new<=seeds:break
+    seeds.update(new)
+def commands(r):
+    r['script_mentions']=sorted(set(r['script_mentions'])|set(r['context']['block_scripts'])|set(r['context']['section_scripts']))
+    return jobs(r)
+plan=commands(report)
+core=json.loads(subprocess.check_output([sys.executable,'scripts/replay_classification.py','--extended']))
+additional={k:v for k,v in plan.items() if k not in core and k.startswith('verify_') and not k.startswith('verify_external_')}
+narrow,_,_=trace(ROOT,sorted(seeds-{'cor:opposite-square-component-test'}),include_statements=True)
+internal=commands(narrow)
+libraries=set(internal)-set(core)-set(additional)
+assert libraries=={'rank_fourteen_dual','rank_fifteen_octic_integral','rank_fifteen_octic_modular','rank_fifteen_octic_field'}
+for name in libraries:
+    assert any('from '+name+' import' in Path(v[0][0]).read_text() for k,v in internal.items() if k not in libraries)
+assert all((core|additional).get(k)==v for k,v in internal.items() if k not in libraries)
+print(totals,report['summary'],narrow['summary'],narrow['other_inputs'])
+print(len(core),len(additional),len(internal)-len(libraries))
+subprocess.run([sys.executable,'scripts/replay_classification.py',*sorted(seeds),'--extended','--workers','3','--bind-sources','--run',str(d)]+[a for k in sorted(additional) for a in ('--only',k)],check=True)
+print(check(additional,[d]))
+print(replay_inputs.compare(ROOT,[d]))
+PY
+```
+
+### 個別ラベルのない定理から先の参照
+
+さらに節番号の引用先では証明環境の外も調べる。前項の `plan=commands(report)` までを実行した後、同じPythonプロセスで次を実行する。52ファイルには個別ラベルのない定理・系などが27件あり、引用先の本文に含まれる計算からさらに13群が加わる。これは探索範囲を広げる操作であり、追加の全てが主定理に必須という意味ではない。新しい実行先で逐次実行する。再照合時は `directory.mkdir()` から `replay_inputs.finish` までを省く。
+
+```python
+import os,re,time
+from classification_dependencies import index,strip_tex_comment,SCRIPT
+from replay_classification import ROOT,ROOTS,SUPPLEMENTS,jobs
+_,_,members,meta,cites,files,tests,_,exp,ctx=index(ROOT)
+base=report
+queue=list(base['nodes'])+list(base['context']['section_refs'])
+seen=set();paths=set();total=set();nolabel=[]
+while queue:
+ v=queue.pop()
+ if v in seen:continue
+ seen.add(v)
+ queue.extend(meta[v]|cites[v]|exp[v])
+ total.update(tests[v])
+ if v not in files:continue
+ z=ctx[v]
+ queue.extend(z['section_refs']+z['statement_refs'])
+ total.update(z['block_scripts'])
+ if v.startswith('sec:') and files[v] not in paths:
+  p=files[v];paths.add(p)
+  t='\n'.join(strip_tex_comment(l) for l in (ROOT/p).read_text().splitlines())
+  queue.extend(re.findall(r'\\(?:ref|eqref)\{((?:thm|lem|prop|cor|sec):[^}]+)\}',t))
+  queue.extend(re.findall(r'\\label\{((?:thm|lem|prop|cor):[^}]+)\}',t))
+  total.update(SCRIPT.findall(t.replace(r'\_', '_')))
+  for k,q in re.findall(r'\\begin\{(lemma|proposition|corollary|theorem)\}(.*?)\\end\{\1\}',t,re.S):
+   if '\\label{' not in q:nolabel.append((p,k))
+print(len(paths),len(nolabel),len(seen),len(total))
+keys=sorted(set(jobs(dict(script_mentions=sorted(total))))-set(plan))
+assert len(keys)==13 and all(k.startswith('verify_rank_fifteen_') for k in keys)
+directory=Path('/tmp/ncp3-context-text')
+plan={k:[['computations/'+k+'.py']] for k in keys}
+directory.mkdir()
+before=replay_inputs.begin(ROOT,directory)
+(directory/'plan.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\n')
+for k,commands in plan.items():
+    t=time.monotonic()
+    with (directory/(k+'.log')).open('wb') as log:
+        code=subprocess.run([sys.executable,*commands[0]],cwd=ROOT,env=dict(os.environ,PYTHONHASHSEED='0'),stdout=log,stderr=subprocess.STDOUT).returncode
+    (directory/(k+'.json')).write_text(json.dumps([code])+'\n')
+    print(k,code,round(time.monotonic()-t,2),flush=True)
+replay_inputs.finish(ROOT,directory,plan,before)
+print(check(plan,[directory]))
+print(replay_inputs.compare(ROOT,[directory]))
+```
 
 ## Walsh全体での点の四移動と中心
 

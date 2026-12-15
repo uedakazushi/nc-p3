@@ -1,37 +1,47 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2391,
+  "mathematical_version": 2392,
   "organization_revision": 6,
-  "scope": "有限辺の全グラフ補完で四移動は恒等。任意の一印を使い、片側支持条件下で未知の辺の四次行列一つが延長を判定。補完核上の開条件を十五次式で与える。",
+  "scope": "長さ20の射影を固定する辺をPlücker線形切断のアフィン開部分で表示。全補完商は一つの十五次式の非消滅。平方根の符号被覆に連結成分数の下界を与えた。全630群632命令を同一の入力で再実行し照合。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限辺の全グラフ補完で四移動は恒等。任意の一印を使い、片側支持条件下で未知の辺の四次行列一つが延長を判定。補完核上の開条件を十五次式で与える。"
+    "note": "長さ20の射影を固定する辺をPlücker線形切断のアフィン開部分で表示。全補完商は一つの十五次式の非消滅。平方根の符号被覆に連結成分数の下界を与えた。全630群632命令を同一の入力で再実行し照合。"
   },
-  "source_baseline": "research/BASELINE.md v691",
+  "source_baseline": "research/BASELINE.md v692",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_one_sided_completion.tex:thm:finite-neighbor-quartics",
-      "sections/finite_one_sided_completion.tex:cor:finite-completion-diagonal",
-      "sections/finite_one_sided_completion.tex:thm:finite-single-mark-quartics",
-      "sections/finite_one_sided_completion.tex:prop:finite-neighbor-sections"
+      "sections/finite_projection_section.tex:thm:finite-projection-linear",
+      "sections/finite_projection_section.tex:cor:finite-projection-extension",
+      "sections/finite_projection_section.tex:cor:finite-root-single-determinant",
+      "sections/finite_projection_section.tex:thm:finite-completion-hypersurface",
+      "sections/finite_seventeen_site_pencils.tex:prop:fifteen-curvilinear-positive-marks",
+      "sections/finite_seventeen_site_pencils.tex:prop:fifteen-five-double-positive-marks",
+      "sections/finite_octic_defect.tex:thm:octic-normal-defect",
+      "sections/finite_seventeen_site_pencils.tex:prop:fifteen-curvilinear-positive-marks",
+      "sections/finite_seventeen_site_pencils.tex:prop:fifteen-five-double-positive-marks",
+      "sections/finite_octic_defect.tex:thm:octic-normal-defect",
+      "sections/global_component_coverage.tex:prop:as-components-generic-points",
+      "sections/constructible_as_recognition.tex:prop:constructible-as-cutoff",
+      "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+      "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct"
     ],
-    "checked": "三次交叉の両支持と評価核、直線からの次数3の射、恒等テンソル、対角の消去、十五次の斉次性、最大切断のFittingイデアルを点検。十個の二重点で階数と二倍時の行列式を照合。",
+    "checked": "三ピボットと極小分解、局所完全交叉、Plücker重み10、相対点グラフ、二十一階小行列式、境界の奇次数とKummer完全列を点検。再計算でのプロセス中断一件は同一入力で単独再実行し旧失敗を記録。 十四支持で外側七支持、残余長13の区別と後続の五二重点への依存方向を訂正。八次欠損で用いる完全跡の適用範囲を照合。 十四支持で外側七支持、残余長13の区別と後続の五二重点への依存方向を訂正。八次欠損で用いる完全跡の適用範囲を照合。 有限bar条件からの一般化、有限側の幾何学的一般点と非有限側の閉点への移行、構成可能性を得た後の一様化の順序を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Bound both supports of a cubic. The moving endpoint on a putative line would give an injective cubic map to a projective line.",
-      "Apply the shift theorem in each case of the pure dichotomy, then eliminate the constant rank block.",
-      "Use the six fixed pivots, the full last support, and the adjacent quartic criterion. Count columns of degrees zero, one and two.",
-      "Restrict a relative complete intersection and split the restriction on the quotient by its defining equations."
+      "Use the saturated height-three ideal from the contact quartic proof and minimal Eagon–Northcott after pivot reduction over each residue field.",
+      "Reverse the one-sided test, eliminate 24 columns, and divide by the fourth projective frame.",
+      "The embedded point scheme gives the linear section. Surjection makes the 21-minors vanish over any base.",
+      "Project quartics onto the fixed ideal. Use the divisor exact sequence and the Kummer sequence in characteristic zero."
     ],
-    "retained_not_reexecuted": "既存4734件を保持、新規4件。",
+    "retained_not_reexecuted": "4738 earlier results preserved, three metadata corrections, four additions. The extended replay is not a verification of every result.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -118,33 +128,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "三次交叉の両支持と評価核、直線からの次数3の射、恒等テンソル、対角の消去、十五次の斉次性、最大切断のFittingイデアルを点検。十個の二重点で階数と二倍時の行列式を照合。"
+      "scope": "三ピボットと極小分解、局所完全交叉、Plücker重み10、相対点グラフ、二十一階小行列式、境界の奇次数とKummer完全列を点検。再計算でのプロセス中断一件は同一入力で単独再実行し旧失敗を記録。"
     },
     {
-      "command": "python3 scripts/replay_classification.py --extended --only verify_finite_cubic_separators --only verify_unconditional_edge_finiteness --only verify_nineteen_point_edge --only verify_isolated_linear_completion --workers 2 --bind-sources --run <fresh-directory>",
+      "command": "python3 scripts/check_classification_replay.py --extended --bind-sources <8> <retry> <16> <32> <84> <180> <310>",
       "result": "PASS",
-      "scope": "Four groups on separators, edge finiteness, nineteen points and linear completion.",
-      "binding": {
-        "files": 2426,
-        "inputs_sha256": "eeb2751d10d01f18b2354ce88efd28e5833e1b9bf7413df0a1a59c6ee644f359",
-        "records_sha256": [
-          "80a5d3c7b323378927034f5edadf3c3944d72d386a89e0d27ee9ae340089f987"
-        ]
-      },
-      "review": {
-        "groups": 4,
-        "commands": 4,
-        "plan_sha256": "75c117014c039ce00b40442a7948caf1178485e02ba70fcbf78fcbc794dc511e",
-        "superseded_failures": [],
-        "repeated_groups": [],
-        "scope": "Command and log checks only. No certification of proof scope or source versions."
-      },
-      "sha256": {
-        "computations/verify_finite_cubic_separators.py": "9599705ec223614238c7be70675e2ccae93019b7b44486dd743cf686e96e4267",
-        "computations/verify_isolated_linear_completion.py": "66b3a0814818396860f3d2028d0d02ceb86968e0c1be82d4cb397c4ec155851f",
-        "computations/verify_nineteen_point_edge.py": "48dac21f8b693009bd85dca98a1e92cc473d929dc0bf3e9e2cbb59c695ef7f54",
-        "computations/verify_unconditional_edge_finiteness.py": "7d4b8b020f0e22cc54708a0884b81dc1320730bea431719447917f3fa8f96a1a"
-      }
+      "scope": "See classification_replay.current_bound_review for the seven input-bound runs including the one replaced failure."
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -164,7 +153,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4734 prior IDs retained, previous records unchanged. 4738 distinct results."
+      "scope": "All 4738 prior IDs retained, three metadata corrections in coverage.json, all previous proof locations retained. 4742 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -174,32 +163,27 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Finite one-mark test (3 pages), plan (5 pages), notes (234 pages). External references omitted in sectional build.",
+    "scope": "Fixed projection (2 pages), plan (5 pages), notes (234 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:finite-pure-dichotomy",
-      "cor:pure-six-shift-diagonal",
-      "lem:two-point-shift-completion",
-      "prop:cyclic-five-double-point-as",
-      "thm:adjacent-pair-reconstruction",
-      "thm:all-as-semistable",
-      "thm:finite-common-shift-scheme",
+      "cor:adjacent-pair-torsor",
+      "lem:finite-root-open",
       "thm:finite-completion-fibres",
-      "thm:finite-completion-irreducible",
-      "thm:finite-cubic-separators",
-      "thm:finite-rank-recognition",
-      "thm:fixed-mark-linear-completion",
-      "thm:opposite-support-reconstruction",
-      "thm:unconditional-edge-finiteness"
+      "thm:finite-edge-contact-quartic-obstruction",
+      "thm:finite-neighbor-quartics",
+      "thm:finite-root-completion",
+      "thm:finite-single-mark-quartics",
+      "thm:opposite-support-reconstruction"
     ],
-    "visual_review": "Finite one-mark test pp. 1–3.",
-    "full_manuscript": "Full v2389 LuaLaTeX build converged, 5190 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 48, 50, 3052, 3055 and 3057. Existing font and obsolete-command warnings remain."
+    "visual_review": "Fixed projection pp. 1–2.",
+    "full_manuscript": "Full v2389 LuaLaTeX build converged, 5190 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 48, 50, 3052, 3055 and 3057. Existing font and obsolete-command warnings remain.",
+    "in_progress": "Full manuscript v2392 re-run in progress, including the corrected fourteen-site count and the precise normalization reference."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4738,
-    "current_description": "既存4734件を保持、新規4件。"
+    "result_count": 4742,
+    "current_description": "既存4738件を保持、新規4件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -210,8 +194,8 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2391,
-    "status": "HISTORICAL_EXTENDED_AND_REFRESH_PASS_CURRENT_SCOPED_PASS",
+    "version": 2392,
+    "status": "CURRENT_BOUND_EXTENDED_PASS",
     "primary": {
       "groups": 499,
       "commands": 501,
@@ -472,7 +456,7 @@
       "extra_zero_exit_count": 131,
       "not_yet_confirmed": []
     },
-    "limits": "The inspected count covers complete runs only. Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
+    "limits": "Current extended replay covers the recursively assembled command plan. The previous unbound and bound results and 84-group refresh are historical. A wider section review is reported separately. Current extended replay covers the recursively assembled command plan. The previous unbound and bound results and 84-group refresh are historical. A wider section review is reported separately. Walsh reconstruction at lengths six and seven was checked separately, without relying on the slow exploratory rational elimination. Review implicit uses, external inputs, parameters, proof hypotheses and completeness separately. This is neither the as4 source comparison nor a clean-room proof audit.",
     "inspected": {
       "groups": 630,
       "commands": 632,
@@ -885,6 +869,182 @@
         "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc"
       },
       "source_commit": "e63906d1d1a6a35de370caf8b8fb47fbd43d54dc"
+    },
+    "current_bound_review": {
+      "groups": 630,
+      "commands": 632,
+      "plan_sha256": "afe0874a0717315276beb54f9753e4d0df5a5851551e866811ac3f37cb509c1c",
+      "superseded_failures": [
+        {
+          "group": "verify_rank_fifteen_cubic_pencils",
+          "exit_codes": [
+            1
+          ]
+        }
+      ],
+      "repeated_groups": [],
+      "scope": "Command, log and local input checks only. External tools, runtime and mathematical scope require independent review.",
+      "binding": {
+        "files": 2426,
+        "inputs_sha256": "eeb2751d10d01f18b2354ce88efd28e5833e1b9bf7413df0a1a59c6ee644f359",
+        "records_sha256": [
+          "195d2915bf7ec9e269c0ad575cc45625376e3456fcc0659521bea69de8675436",
+          "37ebbaf715e979e66567939ede05f005b943baf7e6d1dfe05a7093a741f6ade5",
+          "cedfd9320add92a39d5691170a04cbc86eb3d6c2b0eccf776a70ec643294c166",
+          "3e6a2e841d825852fe5faf9129004c874bfbe0496faa9fa6a294c28af8c90651",
+          "acb90cb0e7ba13e3236099c37ad27409f6ae33211e0950769bd5df07d295309b",
+          "d67c96330a3abbdd45c64cb779a91db5bae1a6559829899b47b882a1f58d70f3",
+          "fc5cdf0e52eb30aac90b7875e30d55e2a9d75de846af006780fedc49391fa741"
+        ]
+      },
+      "status": "PASS_AFTER_RETRY",
+      "source_commit": "467b47b9bdc22fa1b3e8377928204f7eed88a943",
+      "workers": 4,
+      "groups_per_run": [
+        8,
+        1,
+        16,
+        32,
+        84,
+        180,
+        310
+      ],
+      "retry": "BrokenProcessPool in verify_rank_fifteen_cubic_pencils in the initial 8. Repeated this group alone with unchanged commands and inputs before the other five batches. Root cause undetermined."
+    },
+    "section_review": {
+      "scope": "Expand every labelled result in each section cited from proofs, recursively, as independent audit roots. Includes collateral results. See research/guides/reproduction.md.",
+      "rounds": [
+        [
+          2287,
+          20
+        ],
+        [
+          2659,
+          29
+        ],
+        [
+          2674,
+          30
+        ],
+        [
+          2675,
+          33
+        ],
+        [
+          2684,
+          36
+        ],
+        [
+          2688,
+          39
+        ],
+        [
+          2694,
+          39
+        ]
+      ],
+      "expanded": {
+        "nodes": 2694,
+        "results": 1936,
+        "labelled_sources": 754,
+        "records_without_single_label": 82,
+        "labels_without_record": 743,
+        "grouped_sources": 91,
+        "other_inputs": 20,
+        "script_mentions": 790,
+        "same_label_edges": 8,
+        "cycle": []
+      },
+      "without_collateral_corollary": {
+        "nodes": 2360,
+        "results": 1653,
+        "labelled_sources": 737,
+        "records_without_single_label": 79,
+        "labels_without_record": 707,
+        "grouped_sources": 88,
+        "other_inputs": 1,
+        "script_mentions": 685,
+        "same_label_edges": 6,
+        "cycle": []
+      },
+      "excluded_seed": "cor:opposite-square-component-test",
+      "reason": "The reference in thm:octic-normal-defect uses only the square normalization from thm:four-square-common-model. The excluded corollary assumes separate source bounds.",
+      "restricted_plan_groups": 674,
+      "restricted_plan_sha256": "065e4d4c6ff2b533fce3f6f7f1bd3b77eac2151bbf134a717103e49ced951724",
+      "expanded_candidate_groups": 752,
+      "library_modules": [
+        "rank_fifteen_octic_field",
+        "rank_fifteen_octic_integral",
+        "rank_fifteen_octic_modular",
+        "rank_fourteen_dual"
+      ],
+      "external_verifiers_not_run": [
+        "verify_external_bell_monomial",
+        "verify_external_center_open",
+        "verify_external_center_tangent",
+        "verify_external_central_twist",
+        "verify_external_completion_rank_open",
+        "verify_external_cy_normal_line",
+        "verify_external_eighth_images",
+        "verify_external_eighth_pencil",
+        "verify_external_finite_window",
+        "verify_external_four_fixed_completion",
+        "verify_external_four_fixed_frame",
+        "verify_external_four_fixed_orientation",
+        "verify_external_graded_image",
+        "verify_external_open_orbit_component",
+        "verify_external_opposite_symmetry",
+        "verify_external_period_slice",
+        "verify_external_point_smoothing",
+        "verify_external_positive_two_frame",
+        "verify_external_pure_square_trace",
+        "verify_external_quartic_center",
+        "verify_external_reduced_frame",
+        "verify_external_relation_deformations",
+        "verify_external_relation_families",
+        "verify_external_relation_geometry",
+        "verify_external_relation_symmetries",
+        "verify_external_resonant_half_period",
+        "verify_external_split_attraction",
+        "verify_external_split_isolated",
+        "verify_external_tensor_monomial",
+        "verify_external_tensor_orbit_limit",
+        "verify_external_torus_reduction",
+        "verify_external_two_step_smoothness",
+        "verify_external_weighted_poisson",
+        "verify_external_zero_witness_period"
+      ],
+      "external_as4_not_run": [
+        "code/verify_moduli_primitive_cyclic_contraction.py",
+        "code/verify_moduli_primitive_length_two.py",
+        "code/verify_moduli_quarter_first_component.py"
+      ],
+      "status": "RUNNING",
+      "planned_groups": 84,
+      "plan_sha256": "14fac6b5c5b7ecbbba481d7100f59699f7ac56e1efdffef34e061a28201deb1c",
+      "restricted_scope": "After removing one collateral seed there are 674 executable groups, including 44 outside the standard 630 and within the additional 84. Does not include the additional whole-text scan.",
+      "section_text": {
+        "scope": "All explicit references in files reached from section-level citations, including unlabelled theorems. Audit superset only.",
+        "section_files": 52,
+        "unlabelled": 27,
+        "extra_groups": [
+          "verify_rank_fifteen_fixed_center_obstruction",
+          "verify_rank_fifteen_generic_levels",
+          "verify_rank_fifteen_horizontal_specialization",
+          "verify_rank_fifteen_inner_collision_fan",
+          "verify_rank_fifteen_integral_annulus",
+          "verify_rank_fifteen_negative_unit_levels",
+          "verify_rank_fifteen_outer_pole",
+          "verify_rank_fifteen_outer_pole_fan",
+          "verify_rank_fifteen_pencil_ramified_ends",
+          "verify_rank_fifteen_pencil_trace_disks",
+          "verify_rank_fifteen_relative_trace_centers",
+          "verify_rank_fifteen_vertical_all_levels",
+          "verify_rank_fifteen_vertical_unit_levels"
+        ],
+        "plan_sha256": "a9d217afe87743e896440e958e6b718a995aa93cc0790ba34da48cf8b3bdb213",
+        "status": "RUNNING"
+      }
     }
   }
 }

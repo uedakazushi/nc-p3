@@ -918,9 +918,14 @@
       "claim": "In the nonsymmetric fifteen-support window with five double factors, a positive-dimensional marked rank-one cut is a smooth conic, one isolated reduced point and one simple embedded contact. In both kernel coordinates its mark lies on the same secant of two double supports outside J. The proof includes the exceptional eight-support budget outside J. At opposite ranks ten and eleven, both parities cannot have finite marks, and if one does, it must have at least six positive marks on distinct double pairs.",
       "proof": "sections/finite_seventeen_site_pencils.tex:prop:fifteen-five-double-positive-marks",
       "dependencies": [
-        "FINITE-FIFTEEN-CURVILINEAR-REDUCED-FINITE"
+        "FINITE-FIFTEEN-CURVILINEAR-REDUCED-FINITE",
+        "FINITE-FIFTEEN-CURVILINEAR-POSITIVE-MARKS"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The five-double corollary invokes the general curvilinear positive-mark proposition for its contact pair."
+      }
     },
     {
       "id": "FINITE-FIFTEEN-CONTACT-PAIR-JETS",
@@ -1025,9 +1030,15 @@
       "claim": "In every nonsymmetric full-middle-support curvilinear fifteen-site window, a positive-dimensional marked rank-one cut is a smooth conic with one reduced isolated point and one simple embedded contact. The length budget includes curves with arbitrarily long curvilinear residual factors and eight distinct supports outside J.",
       "proof": "sections/finite_seventeen_site_pencils.tex:prop:fifteen-curvilinear-positive-marks",
       "dependencies": [
-        "FINITE-FIFTEEN-FIVE-DOUBLE-CONIC-CONTACT"
+        "FINITE-SIXTEEN-FOUR-DOUBLE-POSITIVE-MARKS",
+        "sections/finite_curvilinear_pencils.tex:prop:curvilinear-marked-pencils",
+        "sections/finite_seventeen_site_pencils.tex:lem:embedded-conic-contact-budget"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only the support-independent reduction to a conic with nonzero Q uses the sixteen-site argument. The plane bound gives at least seven sites outside J at fourteen sites and eight at fifteen. The residual length is at least thirteen in both cases. No use of the later five-double or fifteen-site conclusion."
+      }
     },
     {
       "id": "FINITE-FIFTEEN-CURVILINEAR-LOW-RANKS",
@@ -1889,12 +1900,18 @@
     },
     {
       "id": "FINITE-FOURTEEN-CURVILINEAR-POSITIVE-MARKS",
-      "claim": "The fifteen-support positive-slice theorem for curvilinear windows extends to fourteen supports. Each embedded contact plane consists of rank-at-most-two matrices, so cannot lie in the intersection containing the invertible marked matrix. The contact conic allocation and its length-two incidence therefore apply.",
+      "claim": "The fifteen-support positive-slice theorem for curvilinear windows extends to fourteen supports with at least seven sites outside J. Each embedded contact plane consists of rank-at-most-two matrices, so cannot lie in the intersection containing the invertible marked matrix. The contact conic allocation and its length-two incidence therefore apply.",
       "proof": "sections/finite_seventeen_site_pencils.tex:prop:fifteen-curvilinear-positive-marks",
       "dependencies": [
-        "FINITE-FIFTEEN-FULL-SUPPORT-ALL"
+        "FINITE-SIXTEEN-FOUR-DOUBLE-POSITIVE-MARKS",
+        "sections/finite_curvilinear_pencils.tex:prop:curvilinear-marked-pencils",
+        "sections/finite_seventeen_site_pencils.tex:lem:embedded-conic-contact-budget"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only the support-independent reduction to a conic with nonzero Q uses the sixteen-site argument. The plane bound gives at least seven sites outside J at fourteen sites and eight at fifteen. The residual length is at least thirteen in both cases. No use of the later five-double or fifteen-site conclusion."
+      }
     },
     {
       "id": "FINITE-FOURTEEN-SIX-DOUBLE-FINITE-CROSS-INCIDENCE",
@@ -43696,6 +43713,65 @@
       "dependency_review": {
         "date": "2026-12-15",
         "scope": "Restrict a relative complete intersection and split the restriction on the quotient by its defining equations."
+      }
+    },
+    {
+      "id": "FINITE-PROJECTION-LINEAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定した有限辺の射影と同じ射影を持つ全有限辺はPlücker線形切断内の十乗の行列式主開集合。",
+      "proof": "sections/finite_projection_section.tex:thm:finite-projection-linear",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the saturated height-three ideal from the contact quartic proof and minimal Eagon–Northcott after pivot reduction over each residue field."
+      }
+    },
+    {
+      "id": "FINITE-PROJECTION-EXTENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "外端の一、二次元支持条件下で窓へ延びる隣接辺は固定射影上の二十一階小行列式で切られ、非空なら滑らか純次元 h−20。",
+      "proof": "sections/finite_projection_section.tex:cor:finite-projection-extension",
+      "dependencies": [
+        "sections/finite_projection_section.tex:thm:finite-projection-linear",
+        "sections/finite_one_sided_completion.tex:thm:finite-neighbor-quartics",
+        "sections/opposite_support_reconstruction.tex:thm:opposite-support-reconstruction",
+        "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-torsor",
+        "sections/finite_completion_fibres.tex:thm:finite-completion-fibres"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Reverse the one-sided test, eliminate 24 columns, and divide by the fourth projective frame."
+      }
+    },
+    {
+      "id": "FINITE-ROOT-SINGLE-DETERMINANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "単元と積次元条件下の平方根で三文字評価が全射なら一つの行列式で延長を判定。",
+      "proof": "sections/finite_projection_section.tex:cor:finite-root-single-determinant",
+      "dependencies": [
+        "sections/finite_root_completion.tex:lem:finite-root-open",
+        "sections/finite_projection_section.tex:thm:finite-projection-linear",
+        "sections/finite_projection_section.tex:cor:finite-projection-extension",
+        "sections/finite_root_completion.tex:thm:finite-root-completion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The embedded point scheme gives the linear section. Surjection makes the 21-minors vanish over any base."
+      }
+    },
+    {
+      "id": "FINITE-COMPLETION-HYPERSURFACE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "支持条件下の有限辺の補完商は十五次主開集合。非空なら境界因子の次数でPicard群と符号被覆の連結成分数の下界が決まる。",
+      "proof": "sections/finite_projection_section.tex:thm:finite-completion-hypersurface",
+      "dependencies": [
+        "sections/finite_projection_section.tex:cor:finite-projection-extension",
+        "sections/finite_one_sided_completion.tex:thm:finite-single-mark-quartics",
+        "sections/finite_root_completion.tex:thm:finite-root-completion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Project quartics onto the fixed ideal. Use the divisor exact sequence and the Kummer sequence in characteristic zero."
       }
     }
   ]
