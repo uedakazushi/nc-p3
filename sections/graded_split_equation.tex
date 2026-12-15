@@ -1,0 +1,147 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二平面重みの通常表示と部分転置}
+\label{sec:graded-split-equation}
+補題\ref{lem:spectral-eight-slopes}の第七行で $V=X\oplus Y'$、
+$\dim X=\dim Y'=2$ とする。以下の中山は半単純化して考え、
+その後で単冪部分を戻す。二つの平面は順序付ける。
+
+\begin{lemma}\label{lem:split-spectrum-signs}
+一般スペクトルで各平面の二固有値は等しいか、符号が反対である。
+共通の逆倍率を除くと、中山を $K\oplus L$ として
+\[
+ K=\operatorname{diag}(1,\epsilon),\qquad
+ L=s\operatorname{diag}(1,\eta),\qquad
+ \epsilon,\eta\in\{\pm1\},\quad s^4=1
+\]
+とできる。
+\end{lemma}
+\begin{proof}
+共鳴の文字数は各平面に二文字ずつあり、各平面の第二文字の個数を
+$(i,j)$ とすれば $\{0,1,2\}^2$ の点となる。
+等固有値の式はこれらの差に対応する。
+定理\ref{thm:binary-torus-windows}により $XXY'Y'$ の係数は
+可逆二文字形式の積である。それぞれが対応する中山ブロックで相似変換される。
+一方の固有値比が符号以外ならその形式は反対角に限られる。
+もう一方も符号以外なら、共鳴点は $(1,1)$ を含み、
+それ以外は四隅に限られる。二つの独立な差があれば両比の平方は一となり矛盾する。
+もう一方が符号なら、形式の積に現れる点から第一座標を一つ変える共鳴は
+他方の符号の冪でしか相殺できない。従って第一座標は常に一で、
+等号条件を加えても階数三を得られない。これで両比が決まる。
+逆倍率で第一の固有値を一にした後、任意の共鳴点で $s^2=\pm1$ を得る。
+\end{proof}
+
+\begin{theorem}\label{thm:split-partial-transpose}
+$W_{XXY'Y'}=A\otimes B$ とし、交互語の係数を
+$P_{ij,kl}=W_{x_i y_j x_k y_l}$ とする。$P^\Gamma_{ij,kl}=P_{il,kj}$ と書く。
+所要の全表示は $A,B,P$ が可逆で次を満たすことで与えられる。
+\[
+\begin{gathered}
+ K A K^t=\alpha A,\qquad L B L^t=\alpha^{-1}B,\quad \alpha\ne0,
+ \qquad P=(K\otimes L)P^t,\\
+ P^\Gamma=-(A\otimes B^t)P^{-1}(A^t K^{-t}\otimes B).
+\end{gathered}
+\]
+同じ最高直線を表す重複は $A,B$ の逆倍率と $(A\otimes B,P)$ の共通倍率である。
+\end{theorem}
+\begin{proof}
+最初の行は巡回式の整合条件であり、これで残る四配置の係数も決まる。
+混合行列は $XY',Y'X$ の順に並べ、それぞれ平面内の添字を $X,Y'$ 順に記すと
+\[
+ \begin{pmatrix}
+ P&-(A^t K^{-t}\otimes B)\\
+ -(A\otimes LB^t)&-(I\otimes L)P^\Gamma
+ \end{pmatrix}.
+\]
+実際、右上は $XXY'Y'$ の先頭を末尾へ送り、
+左下は末尾を先頭へ送り、右下は交互語の末尾を先頭へ送る。
+交差部分はともに可逆なので階数四には $P$ の可逆性が必要で、
+消去すると最後の式となる。逆にこれらから色階数 $1,4,1$ を得る。
+もう一方の切断も巡回式で同じであり、
+純配置の係数から一文字縮約は単射である。
+定理\ref{thm:split-inverse-regularity}よりこれで全次数AS正則である。
+\end{proof}
+
+\begin{corollary}\label{cor:split-scalar-matrices}
+$K=I_2,\ L=\pm I_2$ とする。交代行列
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ で
+\[
+ E=J\otimes J,\quad T=P E,\quad g=A J,\quad h=B^t J,\quad
+ G=g\otimes h,\quad d=\det g\det h
+\]
+とする。$E$ に関する随伴を $\dagger$ と書く。
+\begin{enumerate}
+\item 正号なら $T^\dagger=T$ であり、条件は
+\[
+             G T G^{-1}=d\big((\operatorname{tr}T)I_4/2-T\big)^{-1}.
+\]
+\item 負号なら $T^\dagger=-T$ であり、
+$T=a\otimes I_2+I_2\otimes b$ と一意に書ける。
+$a,b$ はトレース零で、$\delta I_2=a^2-b^2$ とすれば条件は
+\[
+ \delta\ne0,\qquad \xi=d/\delta=\pm1,\quad
+ gag^{-1}=\xi a,\quad hbh^{-1}=\xi b .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+二次元で $J$ 随伴は随伴行列である。
+$P^\Gamma E$ は $T$ の第二因子だけを $J$ 随伴にしたものの負であり、
+右辺は $-G T^{-1}G^\dagger$ である。$G^\dagger=dG^{-1}$ を使う。
+両因子をスカラーとトレース零に分けると、正号では
+両方スカラーまたは両方トレース零の部分が残り、第一式となる。
+負号では片方がトレース零の項だけが残り、
+$(a\otimes I_2-I_2\otimes b)T=\delta I_4$ である。
+従って $\delta\ne0$ は可逆性と同値で、第二因子だけを随伴にしたものは
+$\delta T^{-1}$ となる。従って $GTG^{-1}=(d/\delta)T$ であり、
+$a,b$ の少なくとも一方の平方が非零なので $(d/\delta)^2=1$ を得る。
+\end{proof}
+
+\begin{theorem}\label{thm:split-negative-scalar}
+スペクトル $(t,t,-t^{-1},-t^{-1})$ の曲線を一般像とする $Y$ の成分は
+一つで基底付き次元十六である。系\ref{cor:split-scalar-matrices}の
+$\xi=-1,\ a,b\ne0$ の枝である。従って通常側は少なくとも七十一成分ある。
+\end{theorem}
+\begin{proof}
+中山の単冪部分を戻す四乗根を $P_X\oplus P_Y$ とする。
+補題\ref{lem:primary-nakayama-support}で半単純化した最高をこれは固定する。
+両方の行列式が一なので、$g,a$ と $h,b$ の同時中心化群にそれぞれ入る。
+実際、$A,B$ の線上での単冪作用は自明であり、
+$J$ による同一視で二重作用は共役になる。
+
+$\xi=1$ の場合、各平面の三行列 $a,g,P_X$ または $b,h,P_Y$ は可換である。
+$a=0$ または $b=0$ のときも該当平面の残る二行列は可換である。
+このような平面が一つでもあれば、通常表示はスペクトル像次元二以上の成分に入る。
+実際、平面の可換行列を同時対角化できれば、行列式一の対角トーラスが
+単冪を戻した後も最高を固定し、平面ごとの逆倍率と独立に中山を動かせる。
+対角化できなければ三行列を一つの $E_{12}$ と恒等の線型結合で書き、
+$E_{12}$ を $\left(\begin{smallmatrix}s&1\\0&-s\end{smallmatrix}\right)$ に置き換える。
+元が零の $a$ または $b$ は零のままにする。
+単冪を戻す行列は行列式一になるように補正し、
+$g$ または $h$ の共通倍率を $d=\xi\delta$ に合わせる。
+いずれも単元の平方根で原点で一に取れる。
+一般点では同時対角化でき、変形した行列で右twistしてからも同じトーラスが残る。
+
+$\xi=-1$ で $a,b$ がともに非零なら、
+$g,h$ はトレース零で、それぞれ
+$\operatorname{tr}(ga)=\operatorname{tr}(hb)=0$ を満たすことと反可換性が同値である。
+非零トレース零行列一つの中心化代数はその行列と恒等で張られるので、
+両方の単冪は恒等である。さらに両平面での通常射影安定群のLie環は零である。
+実際、各平面のトレース零部分を取り、$T$ の変化がそのスカラー倍なら
+$\delta\ne0$ によりその倍率は零である。従って $a,b$ を固定する。
+$g,h$ の直線を保てば行列式から両者も固定するので、反可換性で結論を得る。
+
+$a,b$ を動かす六次元既約開集合上で、$g,h$ はそれぞれ二次元の線型空間を動く。
+$\det g\det h=-\delta$ は一般ファイバーが幾何学的に既約な三次元条件である。
+実際、$a,b$ がともに半単純な一般点で、$g,h$ は反対角で、
+四つの単元の積が指定される。全ての点で $g$ のスカラー方向の微分が非零なので
+射影は滑らかであり、他の成分は生じない。
+逆倍率と最高直線の倍率を除けば固定中山部分で七次元を得る。
+方向トーラスのtwistと基底変換で動かせば、既約で次元 $7+1+8=16$ となる。
+規格化後のこの一族で全候補を含む。
+通常射影安定群は平面間の相対倍率の一次元なので、
+定理\ref{thm:ternary-spectrum-components}の安定群の議論で大きい像には入らない。
+同じ曲線を一般像とする成分は上の分解によりこれだけである。
+定理\ref{thm:all-dominant-graded-components}で十六次元の支配成分は
+$\mathcal M$ のみで、像次元二である。先に数えた小さい像十四個は十五次元であり、
+追加で数えた一母数方向は異なる。従って下界が一つ増える。
+\end{proof}
