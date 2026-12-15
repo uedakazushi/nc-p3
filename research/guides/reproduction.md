@@ -4,6 +4,10 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 忘却ファイバーの次元
+
+`python3 computations/verify_graded_fibre_dimension.py` は [例外群と三つの一形式](../../sections/graded_fibre_dimension.tex) を有理数上で検算する。単冪不変空間の次元は3、2、1、混合重複度の三行のブロック安定Lie代数はスカラー込みで各4次元となる。周辺検査は `python3 scripts/replay_classification.py cor:graded-forty-five cor:graded-spectral-twenty-one cor:fibre-exact-dimension thm:fibre-every-partition --only verify_graded_fibre_dimension --extended --only verify_graded_orbit_samples --only verify_polynomial_ore --only verify_period_four_symmetry --only verify_shift_fourth_order --only verify_nakayama_support_bound --workers 4 --bind-sources --run /tmp/ncp3-fibres` を新規出力先で実行する。
+
 ## 通常表示の代表次元
 
 `python3 computations/verify_graded_orbit_samples.py` は [三次一形式と重み平面](../../sections/graded_sample_projection.tex) の有理数上の独立検算を行う。中山と微分Ore表示の既存検査も含める場合は `python3 scripts/replay_classification.py cor:graded-forty-five cor:graded-spectral-twenty-one --extended --only verify_graded_orbit_samples --only verify_polynomial_ore --only verify_period_four_symmetry --only verify_shift_fourth_order --only verify_nakayama_support_bound --workers 4 --bind-sources --run /tmp/ncp3-ordinary` を新規出力先で実行する。閉軌道商の有限性は原稿の証明を使う。

@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 忘却ファイバーの次元
+
+[最小母数の公式](../../sections/graded_fibre_dimension.tex)では一移動空間を通常自己同型群の次元で分け、各層の次元から共役軌道の次元を引く。全て空なら周期1の表示はない。最大値が零なら有限、正なら1、2、3のいずれか。中山のJordan型まで指定しても同じ計算を行える。
+
 ### 通常表示と中山の特性多項式
 
 [通常代表14以下と45評価](../../sections/graded_sample_projection.tex)では二つの枠に同じ行列を作用させる。[特性多項式付きの商](../../sections/graded_spectral_quotient.tex)では通常閉軌道が有限に決まる。非閉添字類の全通常表示を求める際には単冪部分の共役を残す。循環三平方の例で差を確認できる。
