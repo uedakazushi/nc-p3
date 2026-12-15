@@ -39742,6 +39742,198 @@
         "date": "2026-12-15",
         "scope": "Intersect six lines and one conic and exclude the axes, without claiming existence of completions."
       }
+    },
+    {
+      "id": "RESIDUE-INTERPOLATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限辺の三次補間対合は非被約でも対角核の積が零で、隣接位置では互いに負の随伴。",
+      "proof": "sections/finite_edge_residue.tex:thm:residue-interpolation",
+      "dependencies": [
+        "FINITE-POINT-SQUARE-CHART",
+        "CUBIC-INTERPOLATION-INVOLUTION",
+        "EDGE-INTERPOLATION-ADJOINT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Work over the integral open set of six equations with finite zeros, then specialize. No AS smoothing required."
+      },
+      "verification": [
+        "computations/verify_finite_edge_residue.py"
+      ]
+    },
+    {
+      "id": "RESIDUE-EXTERIOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二印の重みを完全跡の核で延長。対角補正を含む縮約の跡と行和の式を決定。",
+      "proof": "sections/finite_edge_residue.tex:thm:residue-exterior",
+      "dependencies": [
+        "RESIDUE-INTERPOLATION",
+        "TWO-MARK-EXTERIOR-BASES",
+        "TWO-MARK-EXTERIOR-WEIGHTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize the diagonal kernel via the Koszul comparison with the residue field. Verify both corrections before specialization."
+      },
+      "verification": [
+        "computations/verify_finite_edge_residue.py"
+      ]
+    },
+    {
+      "id": "RESIDUE-SUMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所因子で積分した重みは自明化に依存せず、行和は長さとその九倍。",
+      "proof": "sections/finite_edge_residue.tex:cor:residue-sums",
+      "dependencies": [
+        "RESIDUE-INTERPOLATION",
+        "RESIDUE-EXTERIOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Trace of the two projections composed with the interpolation involution, change of frames and nilpotence."
+      }
+    },
+    {
+      "id": "RESIDUE-SELF",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線状二重点と三重点の自己寄与を接方向の三次式の二次係数で計算。",
+      "proof": "sections/finite_edge_residue.tex:thm:residue-self",
+      "dependencies": [
+        "RESIDUE-INTERPOLATION",
+        "RESIDUE-EXTERIOR",
+        "RESIDUE-SUMS",
+        "LONG-SITE-RETURN",
+        "FINITE-CUBIC-SEPARATORS",
+        "LONG-SITE-JET"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use local dual bases, truncated jets and the affine determinant in the specified edge coordinates."
+      },
+      "verification": [
+        "computations/verify_finite_edge_residue.py"
+      ]
+    },
+    {
+      "id": "RESIDUE-COLLISION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "重みが二値の場合の曲線状衝突の長さ制約と三点の比を決定。",
+      "proof": "sections/finite_edge_residue.tex:thm:residue-collision",
+      "dependencies": [
+        "RESIDUE-EXTERIOR",
+        "RESIDUE-SUMS",
+        "RESIDUE-SELF"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare valuations of the largest differences with the local Jacobian. Retain the nonvanishing hypotheses."
+      }
+    },
+    {
+      "id": "RESIDUE-TRIPLE-FAMILY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三重点の係数を任意に指定できる有限辺を構成。",
+      "proof": "sections/finite_edge_residue.tex:prop:residue-triple-family",
+      "dependencies": [
+        "RESIDUE-SELF",
+        "RESIDUE-COLLISION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check elimination and the rank one locus of the six equations. This is an auxiliary family."
+      },
+      "verification": [
+        "computations/verify_finite_edge_residue.py"
+      ]
+    },
+    {
+      "id": "RESIDUE-JOHNSON",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二元六次式の因数分解における重複度別の全ての台点と二種の重みを決定。",
+      "proof": "sections/finite_edge_residue.tex:prop:residue-johnson",
+      "dependencies": [
+        "RESIDUE-SUMS",
+        "TWO-MARK-EXTERIOR-WEIGHTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Specialize the idempotent sums of complementary subsets and single exchanges. No AS claim."
+      },
+      "verification": [
+        "computations/verify_finite_edge_residue.py"
+      ]
+    },
+    {
+      "id": "FINITE-UNIT-MULTIPLIERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三乗が同型の四空間への単元の射影群の作用は自由かつ固有で、軌道関係を最大小行列式で定義。",
+      "proof": "sections/finite_unlabelled_weights.tex:thm:finite-unit-multipliers",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Length bounds on the two quotients and relative elimination on rank nineteen charts."
+      }
+    },
+    {
+      "id": "FINITE-THREE-MULTIPLIERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全有限AS窓の添字保持同型を点環同型上の三つの行列で判定。",
+      "proof": "sections/finite_unlabelled_weights.tex:cor:finite-three-multipliers",
+      "dependencies": [
+        "FINITE-UNIT-MULTIPLIERS",
+        "FINITE-POINT-SQUARE-CHART"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the square chart to the first three positions with the same algebra isomorphism."
+      }
+    },
+    {
+      "id": "FINITE-WEIGHT-RELATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "五つの有限領域の関数体上で二印の重みの全線型関係を決定。",
+      "proof": "sections/finite_unlabelled_weights.tex:thm:finite-weight-relations",
+      "dependencies": [
+        "RESIDUE-SUMS",
+        "RESIDUE-SELF",
+        "FINITE-FIVE-MARK-GROUPS",
+        "ELLIPTIC-FIXED-MARKS",
+        "TWO-MARK-EXTERIOR-WEIGHTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Specialize to a simple tangent in the fixed elliptic pencil and apply the two transposition differences."
+      }
+    },
+    {
+      "id": "FINITE-WEIGHT-SPLITTING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "190個の重みの多項式から二十点と分解体を復元。係数体上でも群は二十文字の対称群。",
+      "proof": "sections/finite_unlabelled_weights.tex:cor:finite-weight-splitting",
+      "dependencies": [
+        "FINITE-WEIGHT-RELATIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Recover stars by their sums and use the faithful action on pairs. Bound bad integral evaluations by degrees."
+      }
+    },
+    {
+      "id": "FINITE-WEIGHT-COMPARISON",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "十九個の重みの多項式が点を分離する開部分で、体演算と零判定だけで添字保持同型と周期を決定。",
+      "proof": "sections/finite_unlabelled_weights.tex:thm:finite-weight-comparison",
+      "dependencies": [
+        "RESIDUE-INTERPOLATION",
+        "FINITE-THREE-MULTIPLIERS",
+        "FINITE-WEIGHT-SPLITTING",
+        "TWO-MARK-EXTERIOR-WEIGHTS",
+        "ONE-SLOT-ISOMORPHISMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use ordinary trace for the reduced algebra and the norm over one factor. The unique possible identification still requires the three tests."
+      }
     }
   ]
 }
