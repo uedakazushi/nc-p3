@@ -1,8 +1,23 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v49
+2026-12-15 / v50
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## スカラーの旗がある標準AS窓の閉条件
+
+as-decidability v0.105 [fl-main、fl-grade、fl-recognize](https://github.com/uedakazushi/as-decidability/blob/2eba56b7e9950d81adef28beafd46040a560582a/papers/sections/flag-limits.tex) を二次14641型Frobenius候補に適用する。各位置で文字の完全旗を取り、$h_i$ は順に $0,4,7,9,10$。幅 $i$ のKoszul交叉で先頭が $F_i$ に入る非零元を要求し、$\dim F_i V\le h_i$ とする。次の旗との条件 $\dim(F_{i-1}V+F_iF'_{i-1})\le h_{i-1}$ を全段で固有反復する。次の旗は段により変わってよい。全位置で旗が残る閉集合を $T$、残ったどれかに $\dim F_i V<h_i$ の段がある部分を $B$ とする。
+
+[全標準AS窓の辺の定理](https://github.com/uedakazushi/nc-p3/blob/0144431e61c6a3672eeb67401d7af07b46446f1d/sections/all_as_semistability.tex) （thm:all-as-semistable）から、標準AS窓では幅二に非零の純関係がなく、幅三の非零元の第一切断の階数は三以上である。後者は最高次に直前の一文字を代入し、点対応の射影ファイバーの線型核の次元が一以下であることを使う。幅一と四は自動。従って fl-main により、標準AS部分を $K$ とすれば
+\[
+               T\cap K=T\setminus B
+                 =\{\text{スカラーの動く旗の族を持つ候補}\}.
+\]
+特に右Noether性やgradeの仮定は不要で、標準AS点への特殊化では旗が残る。各成分や交叉にこの閉条件を課すときは、各点ごとに無限の旗の族を探索する必要がない。全標準AS窓がこの条件を満たすとは主張しない。
+
+[mt-main、mt-ci](https://github.com/uedakazushi/as-decidability/blob/2eba56b7e9950d81adef28beafd46040a560582a/papers/sections/matrix-transfer.tex) と [mb-main](https://github.com/uedakazushi/as-decidability/blob/2eba56b7e9950d81adef28beafd46040a560582a/papers/sections/clifford-bounds.tex) の別の応用もある。四文字の多項式環を四本の二次正則列で割った可換完全交叉の二次双対では、補助次元 $2^8=256$、周期四で行列係数により多項式環の四窓と比較できる。この比較を有限周期で行う補助次元は常に偶数である。一方、系の射影三平面は階数二以下の対称行列の軌跡（余次元三）に必ず会い、最小巡回商上界は一である。したがって点加群の存在だけではこの比較を補助次元一に縮められない。比較はbar条件を移すものであり、四窓同型判定の代用にはならない。二本の二次式のみで割る曲線の場合はこの適用の範囲外。
+
+四つの幅、五つの次元、階数二の余次元、指数と外部定理の範囲を照合。十七成分での旗の存在域の消去、最小の比較サイズの計算、上流全証明の第三者査読は未実施。
 
 ## 全四窓での隣接条件と幅五の微分
 
