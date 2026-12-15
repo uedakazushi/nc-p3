@@ -40168,6 +40168,132 @@
       "verification": [
         "computations/verify_finite_eight_involution.py"
       ]
+    },
+    {
+      "id": "OPPOSITE-NULL-CORRELATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次評価が同型で直線切断長3以下なら、平方根接方向の交代積の核には可逆な交代行列がない。",
+      "proof": "sections/finite_opposite_multiplicities.tex:thm:opposite-null-correlation",
+      "dependencies": [
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the length bound only as a hypothesis. The determinant of the symmetric square of the null correlation bundle vanishes twice, and a nonzero square gives length at most eighteen."
+      },
+      "verification": [
+        "computations/verify_finite_opposite_multiplicities.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-SIX-INDEPENDENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限Frobenius窓の軸で非零な平方根接方向は独立な交代積六列を与える。",
+      "proof": "sections/finite_opposite_multiplicities.tex:thm:opposite-six-independent",
+      "dependencies": [
+        "OPPOSITE-NULL-CORRELATION",
+        "FINITE-SQUARE-TANGENTS-AND-INSTANTON-COLLISIONS",
+        "FINITE-AXIS-FORMS",
+        "REFLECTION-FORM-PAIRS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exclude a decomposable kernel by an isotropic seven-space and by the binary bracket expression at rank six."
+      },
+      "verification": [
+        "computations/verify_finite_opposite_multiplicities.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-SIX-POWERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対座標積の第十一次から第十六次の小行列式は、軸の局所単項イデアルの一乗から六乗に一致。",
+      "proof": "sections/finite_opposite_multiplicities.tex:thm:opposite-six-powers",
+      "dependencies": [
+        "OPPOSITE-SIX-INDEPENDENT",
+        "FINITE-OPPOSITE-COORDINATE-PRODUCT-GAP",
+        "sections/finite_window_rigidity.tex:prop:finite-flip-obstructions",
+        "FINITE-UNIT-MULTIPLIERS",
+        "RESIDUE-INTERPOLATION",
+        "FINITE-SYMMETRIC-SINGLE-DIRECTION",
+        "AXIS-UNIVERSAL-HOM",
+        "FINITE-AXIS-FORMS",
+        "REFLECTION-FORM-PAIRS",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/finite_square_tangent_instantons.tex:cor:opposite-square-root-collision"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use two consecutive finite graphs over the base. Align square spaces, then reduce the six columns modulo the maximal ideal times the difference ideal. No division by a zero divisor."
+      }
+    },
+    {
+      "id": "OPPOSITE-THICK-AXES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限な反転成分とWの階数8のAS交叉で両方の最大小行列式を課すとW上の横断長は36。",
+      "proof": "sections/finite_opposite_multiplicities.tex:cor:opposite-thick-axes",
+      "dependencies": [
+        "OPPOSITE-SIX-POWERS",
+        "REFLECTION-FULL-LOCAL-RING",
+        "REFLECTION-AXIS-LOCAL-RING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Identify both axis ideals on the fixed slices and compute the intersection in the formal power series ring."
+      }
+    },
+    {
+      "id": "OPPOSITE-TRIPLE-POWERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三文字評価の軸近傍の小行列式を決定し、階数19の閉包からこの軸上のAS点を全て除外。",
+      "proof": "sections/finite_opposite_multiplicities.tex:thm:opposite-triple-powers",
+      "dependencies": [
+        "OPPOSITE-SIX-POWERS",
+        "sections/finite_three_slot_evaluations.tex:thm:finite-three-slot-evaluations",
+        "FINITE-AXIS-FORMS",
+        "REFLECTION-FORM-PAIRS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The first-order image of alternating columns is the second support. This has dimension four except in the binary orientation."
+      },
+      "verification": [
+        "computations/verify_finite_opposite_multiplicities.py"
+      ]
+    },
+    {
+      "id": "OPPOSITE-CANONICAL-LIMIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非同定部分の被約閉包に十六次元積空間が一意に延長し、境界値は平方根接方向で決まる。",
+      "proof": "sections/finite_opposite_multiplicities.tex:cor:opposite-canonical-limit",
+      "dependencies": [
+        "OPPOSITE-SIX-POWERS",
+        "OPPOSITE-TRIPLE-POWERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Saturate after restricting to the reduced closure. The axis equation is then a nonzero divisor."
+      }
+    },
+    {
+      "id": "OPPOSITE-NINETEEN-BOUNDARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Wでの三文字評価の階数19の存在と、その閉包の指定軸との交叉を二元商の全軌跡として決定。",
+      "proof": "sections/finite_opposite_multiplicities.tex:thm:opposite-nineteen-boundary",
+      "dependencies": [
+        "OPPOSITE-TRIPLE-POWERS",
+        "OPPOSITE-CANONICAL-LIMIT",
+        "sections/finite_window_rigidity.tex:prop:finite-flip-obstructions",
+        "sections/finite_three_slot_evaluations.tex:thm:finite-three-slot-evaluations",
+        "SINGLE-AXIS-ALL-AMBIENT",
+        "AXIS-FAILURE-THREE",
+        "FINITE-BINARY-LINEAR-COMPLEX-RANK-STRATIFICATION",
+        "GLOBAL-BINARY-CONTACT-FIFTEEN-COMPONENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Remove the fourth power on the smooth single-axis neighborhood. The divided determinant vanishes at a binary point and on no entire axis component. Extend by irreducibility, with no claim of AS regularity on the residual divisor."
+      }
     }
   ]
 }
