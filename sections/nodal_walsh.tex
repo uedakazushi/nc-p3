@@ -1,0 +1,136 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{動く四元群と四移動の微分による交叉判定}
+\label{sec:nodal-walsh}
+節\ref{sec:negative-walsh}の印付き表示を使う。
+印を持たない点とは、どの基底変更とどの付番でもこの表示が得られない点をいう。
+$G=\mathrm{PGL}_4^4$ とする。
+
+\begin{lemma}[極端な文字での三つの同値条件]\label{lem:negative-extreme-shift}
+負成分のAS閉代表 $w$ が印を持ち、$T=G_w^\circ$ は一次元トーラスで、
+印の四元群のある元が $T$ を反転するとする。
+各位置で原始余指標の重みを $-1,0,0,1$ に取れる。
+重み $-1$ の文字を $u_i$ とし、その双対座標点を取ると、四点は巡回点列となる。
+重み零の二文字に対応するその接二平面での四移動の微分を $A$ とする。
+次が同値である。
+\begin{enumerate}
+\item $w\in\mathcal W$。
+\item $A=I$。
+\item $\det(I-A)=0$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+重みには補題\ref{lem:negative-moving-mark}の安定化微分の計算を使う。
+ここで $w\in\mathcal W$ を先取りしない理由を確認する。
+系\ref{cor:negative-marked-small}でLie環は $\chi_1$ で固定され、
+反転元があるので文字1である。$\det U=0$ の排除は
+定理\ref{thm:singular-exchange-negative-quotient}と
+疎な台でのトーラスの排除だけによる。残るチャートの
+$sP=rQ,\ bP=cQ,\ yR=xS,\ dR=aS$ は $\Phi$ の値によらない。
+独立な二対の一方しか解を持てず、非零な対は両成分とも非零である。
+同補題の四行列は各位置で一つの二文字ブロックだけに作用し、
+固有値を $-1,0,0,1$ に揃えられる。従ってこの原始余指標の $-1$ での値は
+全位置で射影的に $\chi_1$ である。半安定性から $w$ 自身は重み零である。
+
+重み零の二次元空間を $M_i$ と書く。隣接関係 $R_i$ に純テンソルはなく、
+片側の任意の非零評価は階数3以上である（定理\ref{thm:all-as-semistable}）。
+重み $-2$ の関係はなく、双対座標点の組は辺上にある。
+重み $-1$ の関係は
+\[
+      M_i\otimes u_{i+1}\ \oplus\ u_i\otimes M_{i+1}
+\]
+の両項に単射で射影する。評価で第三の文字方向は高々一次元を加えるので
+両射影は同型である。従って一次式で $M_i^*$ から $M_{i+1}^*$ への
+同型 $A_i$ を得る。他の関係の一次部はこの部分で零であり、
+$A=A_3A_2A_1A_0$ となる。
+
+第一条件なら定理\ref{thm:walsh-scheme-identity}で第二条件を得る。
+第三条件から第一条件を示す。四位置を巡回する非零な
+$m_i\in M_i$ を $m_i=-A_i^*m_{i+1}$ で取る。四回の負号が消えるため可能である。
+各 $i$ で $m_i\otimes u_{i+1}+u_i\otimes m_{i+1}$ は重み $-1$ の関係に属する。
+そこで
+\[
+     v=\sum_{i=0}^3 u_0\otimes\cdots\otimes m_i\otimes\cdots\otimes u_3
+\]
+と置く。どちらの隣接切断でも二項ずつまとめると片側が関係なので、
+両切断のSchur微分は零である。重み $-3$ は軌道接には現れない。
+しかも $\chi_1$ で負であるから文字2と3の少なくとも一方で
+$\ker E_\nu/\operatorname{im} O_\nu\ne0$ である。
+系\ref{cor:negative-marked-small}と補題\ref{lem:negative-character-determinants}で
+第一条件となる。ここでは接方向自体の可積分性は使わない。
+\end{proof}
+
+\begin{theorem}[印を持たない流入の判定]\label{thm:negative-unmarked-shift}
+負成分の印を持たないAS点 $x$ の閉代表 $w$ の安定群が一次元なら、
+\[
+     x\in\mathcal W
+     \quad\Longleftrightarrow\quad
+     \sigma_x=1\ \text{（点スキーム上）}
+     \quad\Longleftrightarrow\quad w\in\mathcal W .
+\]
+\end{theorem}
+\begin{proof}
+定理\ref{thm:negative-walsh-global}の小安定群の証明で、
+強エタール切片内の $x$ はある印付き部分の $T$ 飽和の閉包に属する。
+可換の場合は補題\ref{lem:klein-mark-persistence}で $x$ 自身に印が残る。
+従って反転元があり、同じ証明の有限射で $w$ にもその印がある。
+最後の条件なら補題\ref{lem:negative-moving-mark}で最初の条件を得る。
+最初の二条件は定理\ref{thm:negative-fixed-curves}で同値であり、
+第一から最後は閉性による。さらに次の一次判定が得られる。
+
+切片の商ファイバーで $x$ の $T$ 軌道閉包は $w$ を含む。
+実際、安定群の連結成分は有限個で $w$ はその全てで固定される。
+余指標の向きを選んで $x$ を $w$ に流し、前補題の記号を使う。
+$R_i(x)$ の重みの小さい側からの初期空間は $R_i(w)$ である。
+切断の階数が極限でも6なので像空間を取る操作は極限と可換である。
+従って $R_i(x)$ には重み $-2$ の項がなく、
+重み $-1$ への射影は $R_i(w)$ の同じ重み部分である。
+ゆえに $u_i$ の双対座標点は $x$ でも巡回し、$M_i^*$ 上の微分は全て同じである。
+従って上の三条件は $x$ のこの接二平面に非零固定ベクトルが一つでもあることとも同値である。
+\end{proof}
+
+\begin{theorem}[両枝を保つ節点四次の通過成分]\label{thm:nodal-walsh}
+定理\ref{thm:nodal-quartic-orbits}の全域で、負成分以外に通る成分は次で尽きる。
+\[
+     \mathcal W\ \Longleftrightarrow\ D=-1,\qquad
+     \mathcal B\ \Longleftrightarrow\ D=-1,\ b=c=0 .
+\]
+後者は定理\ref{thm:negative-reflection-all}の唯一の非閉軌道である。
+\end{theorem}
+\begin{proof}
+Walshの必要性は純曲線の正規化で $\sigma(t)=-Dt$ であることと
+定理\ref{thm:walsh-scheme-identity}による。
+逆に $D=-1$ なら被約な整節点四次が固定部分に入る。
+従って定理\ref{thm:negative-fixed-curves}で全母数に対しWalsh所属が従う。
+埋込み部分や孤立部分まで固定されることはこの判定の帰結である。
+
+反転との交叉では定理\ref{thm:negative-reflection-all}で安定群位数が少なくとも8であり、
+Walshにも入る。従って零対だけが残る。実際このとき元の四テンソルは
+両方の反対位置の交換で不変なので、定理\ref{thm:reflection-all-component-points}で
+反転成分に入る。安定群位数8から非閉軌道である。
+
+その閉代表への特殊化を与える。$D=-1$ の全母数で
+四位置とも $(u,x,y,z)$ の重みを $(-1,0,1,0)$ とすれば、最上テンソルの
+全項は非負重みである。重み零部分を $w(b,c)$ とすると
+定理\ref{thm:affine-as-limits}でこれもASである。
+$w(0,0)$ の台の28語で一位置だけ異なる二語はなく、$u,y$ を全位置で
+$2^{1/4}$ 倍すると四位置の各Gram行列は $16I$ である。
+従って複素数上の最小ノルム判定と補題\ref{lem:common-closed-formats}の
+標数零への移行で閉となり、定理\ref{thm:negative-reflection-all}の
+$\lambda=0$ を得る。四つの一般線形群によるアフィン軌道微分は階数60であり、
+射影安定群次元は1である。従って一般の $w(b,c)$ も閉で安定群次元1である。
+実際、安定群次元が2以上の閉部分の商像は閉で、$w(0,0)$ の商点を含まない。
+この像の外でトーラスを持つ点は、真の軌道境界では安定群次元が増えるので閉である。
+元の節点型は一般に位数2の安定群しか持たず、前定理の適用例を与える。
+重み、零対での交換、Gram行列と軌道微分は
+\path{computations/verify_nodal_walsh.py} で検算する。
+Gram行列の対角項では倍率の平方の積が整数なので、有理数上の計算で足りる。
+
+定理\ref{thm:component-nerve}で残る $\mathcal L,\mathcal Q,\mathcal P$ のうち、
+定理\ref{thm:quantum-log-noncommutative}と\ref{thm:central-negative-ore-walsh}で
+負成分上ではいずれも $\mathcal Q$ に含まれる。
+定理\ref{thm:ore-edges-all}でその交叉の稠密族は量子関係の一対にだけ
+残る二文字の二次式を加える。変えた一対以外の座標を両側で零とすれば
+射影直線間の同型グラフが残る。第一射影像が直線を含む条件は閉である。
+実際、評価の四次小行列式の直線への制限を零とし、Grassmann多様体から射影すればよい。
+整節点四次と有限部分は直線を含まないので排除される。
+\end{proof}

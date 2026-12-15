@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 負成分の固定曲線
+
+[負成分全域](../../sections/negative_fixed_curves.tex)では四移動の固定部分に次数3以上の曲線があればWalshにも入る。切断の余法空間の共通部分に全固定点列のSegre像が入ることを使う。閉代表からの逆向きは動く印と大安定群の全流入表を要する。[節点型](../../sections/nodal_walsh.tex)ではこの判定を純部分に適用し、反転との交叉は別に二軸で検算する。
+
 ### 純四次の被覆と固定部分
 
 [低次数補題](../../sections/seventeen_global_cover.tex)の最初の四条件はAS点の被覆で使う。[正次元の認識](../../sections/positive_rank_recognition.tex)で使う直線・滑らかな二次曲線・平面三次・二二次完全交叉という印とは適用段階が違う。前者の四条件を除いた[純四次の埋込み長](../../sections/quartic_embedded_support.tex)は高々二。四移動が純曲線上で恒等である場合に有限固定長の公式を適用しない。[整節点の三母数](../../sections/nodal_quartic_orbits.tex)では三次交叉を有理係数の三つの小行列で検算できる。

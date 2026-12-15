@@ -40780,6 +40780,166 @@
         "computations/verify_singular_quartic_inversion.py",
         "computations/verify_fixed_node_digon.py"
       ]
+    },
+    {
+      "id": "NEGATIVE-FIXED-CONORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "小安定群の印付き負成分でWalsh外なら固定スキームは各対合の二固有直線上にある。",
+      "proof": "sections/negative_fixed_curves.tex:lem:negative-fixed-conormal",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/negative_walsh.tex:cor:negative-marked-small",
+        "sections/negative_walsh.tex:lem:negative-character-determinants"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The Segre map factors through the intersection of both conormals even over nonreduced rings. Rank loss is detected in the odd characters."
+      }
+    },
+    {
+      "id": "NEGATIVE-LARGE-FIXED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "安定群次元二以上の負成分の閉代表は全流入がWalshか固定曲線の次数が高々二。",
+      "proof": "sections/negative_fixed_curves.tex:lem:negative-large-fixed",
+      "dependencies": [
+        "sections/global_window_symmetry.tex:prop:closed-high-symmetry",
+        "sections/nonfinite_bell_components.tex:cor:nonquantum-split-all-components",
+        "sections/quantum_log_boundary.tex:thm:quantum-log-noncommutative",
+        "sections/global_window_symmetry.tex:thm:primitive-fiber-graph",
+        "sections/quantum_face_resonance.tex:thm:quantum-face-resonance",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/reflected_collision_fibers.tex:thm:reflected-collision-fibers",
+        "sections/split_repeated_surface.tex:thm:split-repeated-surface"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "At reflected collisions use all four cyclic ratios and both alternating pairs. At quantum points use row product one even with unit faces."
+      },
+      "verification": [
+        "computations/verify_negative_fixed_curves.py"
+      ]
+    },
+    {
+      "id": "NEGATIVE-FIXED-CURVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "負成分全域でWalsh所属と四移動の恒等性、Hilbert多項式4nの固定曲線、次数3以上の固定曲線の四条件は同値。",
+      "proof": "sections/negative_fixed_curves.tex:thm:negative-fixed-curves",
+      "dependencies": [
+        "NEGATIVE-FIXED-CONORMAL",
+        "NEGATIVE-LARGE-FIXED",
+        "sections/walsh_shift_rigidity.tex:thm:walsh-scheme-identity",
+        "sections/rectangle_component_point_geometry.tex:thm:negative-component-elliptic-graph",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/septic_transport.tex:prop:negative-closed-transport",
+        "sections/negative_walsh.tex:thm:negative-walsh-global",
+        "sections/all_component_periods.tex:lem:klein-mark-persistence",
+        "sections/negative_walsh.tex:lem:negative-moving-mark"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Specialize the selected curve in the relative Hilbert scheme. Transfer membership only by the specified moving mark argument or by the full large-stabilizer fiber."
+      }
+    },
+    {
+      "id": "NEGATIVE-OPPOSITE-HALVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "印付き表示で固有直線上の巡回点列は前後半を交互に取る。",
+      "proof": "sections/negative_fixed_curves.tex:lem:negative-opposite-halves",
+      "dependencies": [
+        "sections/septic_transport.tex:prop:negative-closed-transport",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Rank three in a same-half block forces a coordinate pair, then the first row of U contradicts the right evaluation bound."
+      }
+    },
+    {
+      "id": "NEGATIVE-TWO-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "負成分のWalsh外の全点に二二対合があり、固定部分は各固有直線で長さ二または全体。次数三の閾値は最良。",
+      "proof": "sections/negative_fixed_curves.tex:thm:negative-two-lines",
+      "dependencies": [
+        "NEGATIVE-FIXED-CONORMAL",
+        "NEGATIVE-LARGE-FIXED",
+        "NEGATIVE-FIXED-CURVES",
+        "NEGATIVE-OPPOSITE-HALVES",
+        "sections/negative_walsh.tex:cor:negative-marked-small",
+        "sections/negative_walsh.tex:lem:negative-character-determinants",
+        "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
+        "sections/reflected_collision_fibers.tex:thm:reflected-collision-fibers",
+        "sections/quantum_double_pair.tex:thm:quantum-double-pair",
+        "sections/central_pbw_components.tex:thm:central-pbw-resonant-two-charts",
+        "sections/generic_fixed_lengths.tex:thm:generic-fixed-lengths"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the action on the slice separately for every closed type. The odd local equations preserve fixed schemes. A nonsingular bilinear equation on each edge bounds finite lengths, and length four specializes sector by sector."
+      }
+    },
+    {
+      "id": "NEGATIVE-EXTREME-SHIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転する印と一次元トーラスがある負成分閉代表では極端文字での四移動微分の接二平面上の固有値1がWalsh所属と同値。",
+      "proof": "sections/nodal_walsh.tex:lem:negative-extreme-shift",
+      "dependencies": [
+        "sections/negative_walsh.tex:lem:negative-moving-mark",
+        "sections/negative_walsh.tex:cor:negative-marked-small",
+        "sections/negative_walsh.tex:lem:negative-character-determinants",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/walsh_shift_rigidity.tex:thm:walsh-scheme-identity",
+        "sections/klein_singular_exchange_corners.tex:thm:singular-exchange-negative-quotient"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only the stabilizer equations independent of the divisor are used. A cyclic insertion of weight minus three gives an odd tangent outside the orbit."
+      }
+    },
+    {
+      "id": "NEGATIVE-UNMARKED-SHIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "閉代表の安定群が一次元の印なし負成分点は閉代表とWalsh所属を共有する。",
+      "proof": "sections/nodal_walsh.tex:thm:negative-unmarked-shift",
+      "dependencies": [
+        "NEGATIVE-EXTREME-SHIFT",
+        "NEGATIVE-FIXED-CURVES",
+        "sections/negative_walsh.tex:thm:negative-walsh-global",
+        "sections/negative_walsh.tex:lem:negative-moving-mark",
+        "sections/all_component_periods.tex:lem:klein-mark-persistence"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the initial relation planes at the extremal letters, and exclude commuting marks by persistence."
+      }
+    },
+    {
+      "id": "NODAL-WALSH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "枝保存・接次元二の整節点四次で負成分以外の通過はD=-1でWalsh、さらにb=c=0で反転。この三重交叉点は唯一の非閉類。",
+      "proof": "sections/nodal_walsh.tex:thm:nodal-walsh",
+      "dependencies": [
+        "NEGATIVE-FIXED-CURVES",
+        "NEGATIVE-UNMARKED-SHIFT",
+        "sections/walsh_shift_rigidity.tex:thm:walsh-scheme-identity",
+        "NODAL-QUARTIC-ORBITS",
+        "NODAL-QUARTIC-GRADED-FIBER",
+        "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/septic_transport.tex:lem:common-closed-formats",
+        "sections/component_nerve.tex:thm:component-nerve",
+        "sections/quantum_log_boundary.tex:thm:quantum-log-noncommutative",
+        "sections/central_marks.tex:thm:central-negative-ore-walsh",
+        "sections/ore_horizontal.tex:thm:ore-edges-all"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Test the fixed integral curve, then both opposite axes at the zero pair. The other exclusions use a proper incidence of lines. Verify the balanced limit and orbit rank."
+      },
+      "verification": [
+        "computations/verify_nodal_walsh.py"
+      ]
     }
   ]
 }
