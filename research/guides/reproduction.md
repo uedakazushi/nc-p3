@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 恒等四移動の全域
+
+`python3 scripts/replay_classification.py cor:edge-twenty-specialization cor:walsh-identity-recognition` で[全域判定](../../sections/global_identity_shift.tex)の参照計画を取得する。Bellの軸は `python3 computations/verify_generic_fixed.py`、中央拡大の三次式は `python3 computations/verify_central_walsh.py` で検算する。量子の微分と可換極限の議論は[別節](../../sections/quantum_identity_shift.tex)にある。
+
 ### 負成分の固定曲線
 
 `python3 computations/verify_negative_fixed_curves.py` で反転付き重複の全28語と四つの移送比を有理関数体上で確認し、分子分母の例外を検査する。`python3 computations/verify_nodal_walsh.py` は節点の負重みの不在を全母数で、零対の二軸と閉極限のGram行列と軌道階数を有理数上で調べる。`python3 scripts/replay_classification.py thm:negative-two-lines thm:nodal-walsh` で依存計画を得る。

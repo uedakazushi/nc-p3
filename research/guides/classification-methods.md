@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 恒等四移動と二十点への変形
+
+[全域判定](../../sections/global_identity_shift.tex)では、可換窓を除き、四移動のスキーム上の恒等性がWalshと反転の和に入る条件になる。一辺からは[固定行列](../../sections/universal_edge_extension.tex)を使う。両軸が存在する場合は[鉛筆の差](../../sections/reflection_period_separation.tex)によって重複を判定する。[量子閉代表](../../sections/quantum_identity_shift.tex)の上では全面値の一致が必要であり、面値1のときは閉軌道だけとなる。
+
 ### 負成分の固定曲線
 
 [負成分全域](../../sections/negative_fixed_curves.tex)では四移動の固定部分に次数3以上の曲線があればWalshにも入る。切断の余法空間の共通部分に全固定点列のSegre像が入ることを使う。閉代表からの逆向きは動く印と大安定群の全流入表を要する。[節点型](../../sections/nodal_walsh.tex)ではこの判定を純部分に適用し、反転との交叉は別に二軸で検算する。

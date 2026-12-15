@@ -1,0 +1,162 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{量子閉代表を持つ全点での恒等四移動}
+\label{sec:quantum-identity-shift}
+四移動 $\sigma$ はFrobenius標準窓の点スキーム上で取る。
+通常表示の一歩を四回進めるときには、最高次の巡回の同定を含める。
+
+\begin{lemma}[二次式で切れない点スキーム]\label{lem:edge-not-quadratic}
+標準AS窓で点スキーム $X\subset\mathbb P^3$ が一次元以下なら、
+二次式だけで $X$ をスキームとして切ることはできない。
+特に隣接する二位置で点対応がある射影同型のグラフの制限なら
+$X$ は二次元以上である。
+\end{lemma}
+\begin{proof}
+有限なら長さ20（系\ref{cor:all-fixed-lengths}）であり、
+二次式三本の完全交叉の長さ8を超える。有限の共通零点なら一般の三本でよい。
+一次元として純曲線を $Y$、次数を $d$、算術種数を $g$ とする。
+二次式で切れると仮定すれば一般の二本は完全交叉曲線 $C$ を定める。
+$d\le4$ で $\omega_C=\mathcal O_C$ である。
+$d=4$ なら $Y=C=X$ だが、$g=1$ で定理\ref{thm:pure-curve-defect}の
+有限部分の長さ4に反する。
+
+$d<4$ とし、$C$ での $Y$ の残余曲線を $Z$ とする。
+定理\ref{thm:pure-curve-defect}の証明と同じ完全交叉内の双対性で
+$\mathcal I_{Y/C}=\omega_Z$ であり、Euler標数から $p_a(Z)=g+4-2d$ となる。
+残る二次式の一般の結合は $\mathcal O_Z\to\omega_Z(2)$ を与える。
+各一般点で $X=Y$ のため、二次式はそこでこの加群を生成する。
+次の議論で一般の一つの式で足りることを確かめる。
+
+まず $Y$ の台の外の $Z$ の一般点では $X$ を切る式の一つが単元である。
+$Y$ の各一般点で周囲の正則局所環は二次元であり、$Y$ の局所長は高々3である。
+埋込み次元が高々1ならイデアルは二生成なので一般の二本で尽くす。
+残る長さ3で極大イデアルの平方の場合は三生成であり、二本を除いた後は一生成である。
+従って一般の第三式で $Z$ の全一般点で全射となり、
+局所長の一致と純性で上記写像は単射である。
+その余核は $\mathcal I_{Y/C}(2)/\mathcal I_{X/C}(2)$ に全射するので、
+\[
+    18-4d+2g\le 2p_a(Z)-2+2(4-d)=14-6d+2g
+\]
+となり矛盾する。最後の主張は六関係を射影同型のグラフに制限すれば従う。
+\end{proof}
+
+\begin{lemma}[平面が固定される場合]\label{lem:plane-shift-identity}
+点グラフの一方の像が平面を含み、$\sigma=1$ なら可換多項式窓である。
+\end{lemma}
+\begin{proof}
+像が三次元なら可換窓である。平面成分なら
+定理\ref{thm:plane-surface-normal}と\ref{thm:plane-quotient-all-marked}で
+中心文字 $t$ の表示を取る。定理\ref{thm:plane-fixed-lengths}の証明で
+平面上の $\sigma$ は $H^{-t}$ なので $H=I$ とできる。
+その証明の $C=(M_{23}-M_{32},M_{31}-M_{13},M_{12}-M_{21})^t$ を使えば、
+一歩 $g$ に対し $\sigma=N^*g^4$、$N^*(p,t)=(p+t C,t)$ である。
+各位置の三文字の点座標を $p$ とすると、一辺の式は
+\[
+        t p'=t' p,\qquad p\times p'=t M^t p'+tt'b .
+\]
+ここで $\times$ は三成分の外積である。
+
+平面内の二次式 $p^tM^t p=0$ のスキーム上で局所座標をとり、
+$t=\epsilon$、$\epsilon^2=0$ とする。
+$p\times v=M^t p$ を局所的に解けるので、
+$(p+j\epsilon v,\epsilon)$ は連続する点列である。
+恒等性から $p\times(4v+C)=0$、従って
+$4M^t p+p\times C=0$ がこの二次式のスキームで成り立つ。
+式が零の場合も重複直線の場合も一次式は一つも消えないので行列として零である。
+$p\times C=(M-M^t)p$ だから $M=0$ を得る。
+
+$b\ne0$ なら $p^t b=0$ となる非零 $p$ と $p\times v=b$ を取り、
+$\epsilon^3=0$ で $(p+j\epsilon^2 v,\epsilon)$ を使う。
+$C=0$ なので四歩で戻らない。従って $b=0$ である。
+\end{proof}
+
+\begin{theorem}[多項式窓への非自明な流入]\label{thm:polynomial-shift-identity}
+可換多項式窓を閉代表とする全AS点で、$\sigma=1$ となるのは閉軌道だけである。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:polynomial-fibre-cyclic-presentations}と
+節\ref{sec:polynomial-null-poisson}の表示で、
+全辺で共通の $R_B$ を $[u,v]=B(u\wedge v)$ と書く。
+右辺は対称化した二次式である。符号付き巡回性で $\sigma=g^4$ となる。
+
+$\sigma=1$ とする。共通基底変更の余指標で $B$ を零に流す。
+これは同命題と閉軌道への余指標判定による。
+一歩のグラフの位置0への像の平坦閉包をこの一母数上で取り、
+その上で一歩の自己同型 $g$ を延長する。
+実際、関係の片側評価の階数はこの閉包上で3である。
+四次小行列式は稠密な穿孔部分で零なので全体で零であり、
+特殊点では可換関係の評価である。核直線への射は正則で、像が閉包に入ることも
+四乗が恒等となることもスキーム的稠密性による。
+特殊ファイバー上ではスキームとして $g=1$ である。
+基底母数を $s$ として $g=1\bmod s^n$ なら $g^4=1$ より
+$4(g-1)=0\bmod s^{n+1}$ である。従ってKrullの交叉定理で
+特殊ファイバーに沿う局所環で恒等となり、固有性で一般ファイバーでも恒等である。
+よって元の点グラフは対角である。
+
+補題\ref{lem:edge-not-quadratic}と\ref{lem:plane-shift-identity}により、
+非自明なら残るのは整二次曲面の場合だけである。
+対角上の二次式はその式 $Q$ の倍数だから
+$[u,v]=\Omega(u,v)Q$ と書ける。ここでも $Q$ は対称化で持ち上げる。
+$B\ne0$ を仮定するので $X$ はその二次曲面そのものである。
+$\Omega$ の階数が2なら $\Omega=p\wedge r$ の張る直線と二次曲面との交点を
+$[p]$ に取り直せる。
+交点を $[p_*]$ とし、その近傍で点を動かす。
+第一点を $p$ とし、$p\wedge p'=\lambda\Omega$ とする。
+$\lambda$ が対角上の余分な方向であり、関係はさらに
+$\lambda=Q(p,p')$ を課す。$\Omega$ の直線を定める二つの一次式を
+$l_1,l_2$ とすれば、$p$ の単元座標を使い $p'$ を同じ座標で規格化して
+$p'=p+\lambda r_0$ と書ける。ここで $r_0$ は $\Omega$ のその座標での縮約である。
+残りの交代式は $\lambda l_1=\lambda l_2=0$ となる。
+従って局所環は
+\[
+  \mathcal O_{\mathbb P^3,[p_*]}[\lambda]_{(\mathfrak m,\lambda)}
+  /(\lambda l_1,\lambda l_2,\lambda(1-Q(p,r_0))-Q(p,p))
+\]
+である。最後の式は $\lambda=0$ で非零多項式なので、これで割った環では
+$\lambda$ は非零因子である。従って
+さらに二式を課しても $\lambda$ は零にならない。これは対角性に反する。
+
+従って $\Omega$ は非退化である。交換子のJacobi恒等式で
+$\Omega(u,v)[Q,z]+\Omega(v,z)[Q,u]+\Omega(z,u)[Q,v]=0$ となり、
+$\Omega$ のシンプレクティック基底で $Q$ は中心である。
+一方、対称化した $Q$ と一次式の交換子を展開すれば、
+$Q$ に $\Omega$ と $Q$ の微分との縮約である一次式を掛けたものとなる。
+$Q$ と非零な一次式の積は零にならない。
+実際、上の余指標で関係の初期空間が交換子全体であり、
+対応する随伴次数環は可換多項式環の商で、Hilbert級数の一致で同型である。
+$Q$ 自身も $R_B$ がグラフなので非零である。
+ゆえに全方向で $Q$ の微分が零となり矛盾する。
+\end{proof}
+
+\begin{theorem}[量子商上の全判定]\label{thm:quantum-shift-identity}
+量子閉代表の面値を $h_i$ とする。この商点の上のAS点で四移動が点スキームで恒等となるのは
+次の場合に限り、各場合に十分である。
+\begin{enumerate}
+\item 全 $h_i=1$ で閉軌道自身。
+\item 全 $h_i=-1$ の商ファイバー全体。この全域が反転成分に入る。
+\item 全 $h_i$ が同じ原始四乗根の商ファイバー全体。この全域がWalsh成分に入る。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:quantum-universal-chambers}の行積1の枠で余重みを
+$\lambda_0<\lambda_1<\lambda_2<\lambda_3$ とする。
+各位置の関係は量子関係 $x_b x_a-q_{ab}x_a x_b$ に
+より高い重みの語を加えた基底で表せる。初期空間が量子の六平面だからである。
+従って座標点0の定数列は巡回する。座標0を1に規格化し、
+座標3の変位を零とした一次変位で、残るのは $01,02$ の二式だけである。
+実際、他の四関係の先頭重みは $\lambda_0+\lambda_2$ より大きい。
+座標1,2の接二平面に各一歩は三角に作用し、対角は $q_{01}^{-1},q_{02}^{-1}$ である。
+よって $\sigma=1$ なら $q_{01}^4=q_{02}^4=1$。
+補題\ref{lem:negative-large-fixed}の面値計算から $h_1=h_2=h_3$ である。
+
+ちょうど三つが等しいと仮定する。
+定理\ref{thm:quantum-triple-face}の符号付き巡回表示で $A_a=0$ となる位置を選ぶ。
+$t=0$ で $x_a$ の座標点は定数列を与え、
+他の二文字の変位は自由である。一次式は $x_a$ を含む二関係の交換部分だけで、
+一歩の対角は $Q,Q^{-1}$ である。$Q^4\ne1$ なので矛盾する。
+従って全てが等しく、積が1だから四乗根である。
+
+共通値1は前定理、$-1$ は定理\ref{thm:central-pbw-support-zero-attraction}と
+系\ref{cor:single-opposite-common-points}による。
+原始四乗根は定理\ref{thm:primitive-fiber-graph}と
+\ref{thm:walsh-scheme-identity}を使う。
+\end{proof}

@@ -40940,6 +40940,171 @@
       "verification": [
         "computations/verify_nodal_walsh.py"
       ]
+    },
+    {
+      "id": "EDGE-NOT-QUADRATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一次元以下のAS点スキームは二次式だけでは切れず、隣接点対応は射影同型の制限ではない。",
+      "proof": "sections/quantum_identity_shift.tex:lem:edge-not-quadratic",
+      "dependencies": [
+        "sections/surface_fixed_lengths.tex:cor:all-fixed-lengths",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use residual duality in a complete intersection of two quadrics. At lengths at most three the local ideal needs at most three generators."
+      }
+    },
+    {
+      "id": "PLANE-SHIFT-IDENTITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面を含む点スキーム上の恒等四移動は可換多項式窓だけ。",
+      "proof": "sections/quantum_identity_shift.tex:lem:plane-shift-identity",
+      "dependencies": [
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked",
+        "sections/surface_fixed_lengths.tex:thm:plane-fixed-lengths"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The linear constraint holds on the entire conic, including a doubled line. Test a constant correction modulo the cube of the plane parameter."
+      }
+    },
+    {
+      "id": "POLYNOMIAL-SHIFT-IDENTITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "多項式商ファイバーで四移動が恒等なら閉軌道。",
+      "proof": "sections/quantum_identity_shift.tex:thm:polynomial-shift-identity",
+      "dependencies": [
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/polynomial_null_poisson.tex:sec:polynomial-null-poisson",
+        "sections/quantum_identity_shift.tex:lem:edge-not-quadratic",
+        "sections/quantum_identity_shift.tex:lem:plane-shift-identity",
+        "sections/polynomial_null_poisson.tex:thm:polynomial-null-poisson",
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Extend one step over the flat closure under a contracting cocharacter. Use the local equation for the rank two alternating form, then Jacobi in rank four."
+      }
+    },
+    {
+      "id": "QUANTUM-SHIFT-IDENTITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "量子閉代表の上で四移動恒等は可換閉軌道、全面値−1の全体、全面値が同じ原始四乗根の全体。",
+      "proof": "sections/quantum_identity_shift.tex:thm:quantum-shift-identity",
+      "dependencies": [
+        "POLYNOMIAL-SHIFT-IDENTITY",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/negative_fixed_curves.tex:lem:negative-large-fixed",
+        "sections/quantum_triple_face.tex:thm:quantum-triple-face",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-attraction",
+        "sections/one_opposite_symmetric_evaluations.tex:cor:single-opposite-common-points",
+        "sections/global_window_symmetry.tex:thm:primitive-fiber-graph",
+        "sections/walsh_shift_rigidity.tex:thm:walsh-scheme-identity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The two lowest tangent directions force three equal face values, including the cases with unit faces. Use a zero square coefficient in the remaining chart."
+      }
+    },
+    {
+      "id": "SEPTIC-SHIFT-NONIDENTITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "七次成分では四移動は点スキーム上で恒等にならない。",
+      "proof": "sections/global_identity_shift.tex:lem:septic-shift-nonidentity",
+      "dependencies": [
+        "sections/septic_transport.tex:thm:septic-transport",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/surface_fixed_lengths.tex:cor:all-fixed-lengths"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The plane pair has a cubic minors ideal. Subtract the plane curve and bound the finite residual, including embedded points."
+      }
+    },
+    {
+      "id": "CENTRAL-SQUARE-IDENTITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非量子閉代表を持つ中央・純平方で恒等四移動なら反転またはWalsh。",
+      "proof": "sections/global_identity_shift.tex:lem:central-square-identity",
+      "dependencies": [
+        "sections/all_component_periods.tex:thm:central-twenty-all",
+        "sections/central_walsh.tex:thm:central-walsh-quartic",
+        "sections/all_component_periods.tex:cor:central-reflection-divisor",
+        "sections/square_incidence.tex:thm:square-all-other-incidence",
+        "sections/sklyanin_four_boundary.tex:thm:sk-four-stable",
+        "sections/central_marks.tex:thm:square-reflection-all",
+        "sections/sklyanin_four_inputs.tex:lem:sk-four-frobenius",
+        "sections/sklyanin_four_inputs.tex:thm:sk-four-internal"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The singular Hesse quotient has a three-cycle in the indicated chart. For stable squares use the four-torsion boundary and the cyclic top tensor."
+      }
+    },
+    {
+      "id": "GLOBAL-IDENTITY-SHIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "恒等四移動のAS軌跡はWalshと反転と可換軌道の和で閉。射影次元75,74,45。",
+      "proof": "sections/global_identity_shift.tex:thm:global-identity-shift",
+      "dependencies": [
+        "sections/walsh_shift_rigidity.tex:thm:walsh-scheme-identity",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/one_opposite_symmetric_evaluations.tex:cor:single-opposite-common-points",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/quantum_identity_shift.tex:thm:quantum-shift-identity",
+        "sections/septic_transport.tex:prop:closed-formats-six",
+        "sections/negative_fixed_curves.tex:thm:negative-fixed-curves",
+        "sections/generic_fixed_lengths.tex:thm:generic-fixed-lengths",
+        "sections/isolated_split_component.tex:thm:isolated-split-component",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/pbw_valuative_boundaries.tex:thm:all-mixed-flip-component-regular",
+        "sections/split_regular_limits.tex:thm:extra-simple-all-regular",
+        "sections/split_point_pencils.tex:thm:split-point-pencils",
+        "sections/split_two_eigenvalue_jordan.tex:thm:split-two-eigenvalue-jordan",
+        "sections/fivefold_points.tex:thm:fivefold-all",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "SEPTIC-SHIFT-NONIDENTITY",
+        "CENTRAL-SQUARE-IDENTITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check all seventeen components. Extend the second Bell axis identity as a regular projective map. Use a split degeneration for the Jordan class and finite fixed schemes on the exceptional elliptic closed orbits."
+      }
+    },
+    {
+      "id": "WALSH-IDENTITY-RECOGNITION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "恒等四移動で可換軌道を除くと二軸なしならWalsh。両軸ありなら反対階数八と鉛筆差の非自明二捩れで判定する。",
+      "proof": "sections/global_identity_shift.tex:cor:walsh-identity-recognition",
+      "dependencies": [
+        "GLOBAL-IDENTITY-SHIFT",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Require ideal membership on the full scheme. Use the all-point reflection intersection for the remaining two-axis cases."
+      }
+    },
+    {
+      "id": "EDGE-TWENTY-SPECIALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺の固定行列の最大小行列式と射影像で被約二十点を持つAS窓からの特殊化を判定できる。",
+      "proof": "sections/global_identity_shift.tex:cor:edge-twenty-specialization",
+      "dependencies": [
+        "sections/universal_edge_extension.tex:thm:edge-fixed-minors",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/global_identity_shift.tex:thm:global-identity-shift",
+        "sections/finite_walsh_reflection_test.tex:cor:walsh-elliptic-intersection-family"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a general base point free pencil on the elliptic intersection and Bertini. Flatness of every path quotient follows on the normalized curve from its constant Hilbert function."
+      }
     }
   ]
 }
