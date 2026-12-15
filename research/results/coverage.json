@@ -39655,6 +39655,93 @@
         "computations/verify_long_site_return.py",
         "computations/verify_long_site_projections.py"
       ]
+    },
+    {
+      "id": "LONG-SITE-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四本で乗数和が零の二段目の三標準形は二つの反対対合のうち非零な個数で決まり、特異集合の余次元で分離される。",
+      "proof": "sections/long_site_osculation.tex:thm:long-site-incidence",
+      "dependencies": [
+        "LONG-SITE-RETURN-NORMAL",
+        "LONG-SITE-LAURENT",
+        "LONG-SITE-SINGLE-SLICE",
+        "LONG-SITE-ZERO-LOW"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the displayed equations for the single pair, not the determinantal dimension estimates. Verify the orthogonal coordinate change before quotienting by translations."
+      },
+      "verification": [
+        "computations/verify_long_site_osculation.py",
+        "computations/verify_long_site_orthogonal.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-RESOLUTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三標準形は全て有理特異点を持ち、座標環は一意分解整域。",
+      "proof": "sections/long_site_osculation.tex:thm:long-site-resolution",
+      "dependencies": [
+        "LONG-SITE-INCIDENCE",
+        "LONG-SITE-RETURN-NORMAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Projectivize all coordinates of the first block. Resolve the two possible residual quadratic equations and apply the Koszul vanishing."
+      }
+    },
+    {
+      "id": "LONG-SITE-PLANES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両対合が零のとき最低重みを四位置の平面との接触と四次係数で復元。最低重み零の有限AS窓の印の長さはちょうど5。",
+      "proof": "sections/long_site_osculation.tex:prop:long-site-planes",
+      "dependencies": [
+        "LONG-SITE-INCIDENCE",
+        "LONG-SITE-RETURN",
+        "LONG-SITE-ZERO-LOW"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Eliminate five edge equations and contract the fourth normal term. Use the nonzero restricted cubic forced by finiteness."
+      },
+      "verification": [
+        "computations/verify_long_site_osculation.py",
+        "computations/verify_long_site_orthogonal.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-MINIMUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両対合が零の二段目で接触の五座標への射影の全繊維次元と三段目の最小階数を決定。",
+      "proof": "sections/long_site_osculation.tex:thm:long-site-minimum",
+      "dependencies": [
+        "LONG-SITE-INCIDENCE",
+        "LONG-SITE-PLANES",
+        "LONG-SITE-NONZERO-LOW"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check both extreme blocks, determinant, double zeros and Smith factors. The sharp lower bound is realized on the auxiliary base only."
+      },
+      "verification": [
+        "computations/verify_long_site_osculation.py",
+        "computations/verify_long_site_orthogonal_ranks.py"
+      ]
+    },
+    {
+      "id": "LONG-SITE-EIGHT-JETS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両対合零、長さ五以上で三段目の階数が九以下なら接触の四列は零または八方向。長さ六以上で階数八以上。",
+      "proof": "sections/long_site_osculation.tex:cor:long-site-eight-jets",
+      "dependencies": [
+        "LONG-SITE-PLANES",
+        "LONG-SITE-MINIMUM",
+        "LONG-SITE-RETURN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Intersect six lines and one conic and exclude the axes, without claiming existence of completions."
+      }
     }
   ]
 }

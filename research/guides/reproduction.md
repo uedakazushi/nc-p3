@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 接触平面
+
+[三標準形](../../sections/long_site_osculation.tex)では `python3 computations/verify_long_site_osculation.py` で座標、行列式、Smith標準形を照合する。`verify_long_site_orthogonal.py` が平面制限、`verify_long_site_orthogonal_ranks.py` が階数9以下の必要条件を検査する。三方向の全五標準形は `verify_long_site_three_open.py` で検査する。後三つも computations 内にあり Singular を使う。
+
 ### 四移動と長さ
 
 [二段目の成分と交叉](../../sections/finite_long_return.tex)は `python3 computations/verify_long_site_return.py` で再現する。SymPy で三代表の係数比較、鉛筆、階数15の点を検査し、Singular で三本の場合の分解と特異集合を計算する。`verify_long_site_obstructions.py` と `verify_long_site_projections.py` の消去と主元順を共用する。
