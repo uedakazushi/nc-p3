@@ -38436,6 +38436,98 @@
         "date": "2026-12-15",
         "scope": "Use a common strongly étale slice of the four-frame group enlarged by rotations. Subtract affine orbit directions by weight and compare all four fixed loci."
       }
+    },
+    {
+      "id": "FINITE-SHIFT-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限位数の中山共役類を固定した通常表示の相対閉不変族はその飽和像閉包の全閉代表を表示する。周期1の閉包上で閉代表は周期1。",
+      "proof": "sections/finite_shift_limits.tex:thm:finite-shift-limits",
+      "dependencies": [
+        "INCIDENCE-GRADED-MAP",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/optimal_spectra.tex:thm:optimal-spectra"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare minima in the cyclic eigenspace with the full moment map. Use nullcones and homogeneous finite generation, then recover the fixed Nakayama on the AS locus."
+      }
+    },
+    {
+      "id": "PRIMITIVE-SQUARE-LOCUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四乗根各一の作用で関係重複度が(1,1,2,0)の可換二次完全交叉の双対は反転合流像Jに入る。中央との交点も存在。",
+      "proof": "sections/finite_shift_limits.tex:lem:primitive-square-locus",
+      "dependencies": [
+        "CONIC-CONTACT-POINT",
+        "CONIC-CONTACT-SOURCE",
+        "CONIC-CONTACT-IMAGES",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart",
+        "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-polygons",
+        "sections/all_component_periods.tex:thm:central-twenty-all"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize the general negative plane and extend the other equations in the common pencil space over the gluing parameter. Check the split ternary example."
+      }
+    },
+    {
+      "id": "PRIMITIVE-SQUARE-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Jは量子・Oreと交わらず、純平方成分とはh^4=-1の一軌道だけで交わる。",
+      "proof": "sections/finite_shift_limits.tex:thm:primitive-square-limits",
+      "dependencies": [
+        "FINITE-SHIFT-LIMITS",
+        "PRIMITIVE-SQUARE-LOCUS",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/central_marks.tex:thm:ore-reflection-all",
+        "sections/central_marks.tex:thm:square-reflection-all",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-diagonal-full-classification",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-diagonal-as"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the two-step comparison with the axis, exclude permutations of order below four and check the exact multiplier and CI character at the exceptional class."
+      },
+      "verification": [
+        "computations/verify_primitive_shift_limits.py"
+      ]
+    },
+    {
+      "id": "PRIMITIVE-WALSH-SLICE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "原始スカラー中山の通常成分で一般像がWalsh内の安定かつ四位置射影安定群自明なら、その飽和像閉包は原始量子点を含まない。",
+      "proof": "sections/finite_shift_limits.tex:lem:primitive-walsh-slice",
+      "dependencies": [
+        "FINITE-SHIFT-LIMITS",
+        "sections/quantum_attraction_fiber.tex:thm:quantum-attraction-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Track a fixed rotation in the extended étale slice. Enumerate diagonal shifts and test both possible squares of double transpositions on the character lattice."
+      },
+      "verification": [
+        "computations/verify_primitive_shift_limits.py"
+      ]
+    },
+    {
+      "id": "PRIMITIVE-WALSH-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次曲線接点の原始Walsh二像は中央・Ore・量子のいずれとも交わらない。",
+      "proof": "sections/finite_shift_limits.tex:thm:primitive-walsh-limits",
+      "dependencies": [
+        "FINITE-SHIFT-LIMITS",
+        "PRIMITIVE-WALSH-SLICE",
+        "CONIC-CONTACT-IMAGES",
+        "sections/central_marks.tex:thm:central-negative-ore-walsh",
+        "sections/central_walsh.tex:thm:central-walsh-quartic",
+        "sections/plane_cubic_point_graphs.tex:thm:sklyanin-split-graded-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Reduce the remaining central locus to a closed split Sklyanin point. Remove shear directions and use weights on the local ring to preclude stable deformations."
+      }
     }
   ]
 }

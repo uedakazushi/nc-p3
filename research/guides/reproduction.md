@@ -192,6 +192,10 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
 
+### 有限位数表示の極限
+
+`python3 computations/verify_primitive_shift_limits.py` で[原始三像の交叉](../../sections/finite_shift_limits.tex)の十八指標の全固定台と二つのSmith形、純平方例外点の四次式を検証する。前者は量子流入切片の辞書順を使い、後者は原始十六乗根の八乗が負となる関係で厳密に比較する。
+
 ### 通常成分の接触
 
 `python3 computations/verify_conic_contact.py` で四乗根の全表示の重み表と階数変化を検証する。点グラフは四座標開で検査し、巡回語の短い軌道も固有値に応じて採用する。[二次曲線接点の証明](../../sections/conic_contact.tex)の局所環には別途、環状鉛筆のAS性と有限交叉の局所定理を使う。
