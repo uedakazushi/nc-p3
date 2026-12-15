@@ -4,6 +4,12 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 有限辺の一印検査
+
+[一印検査](../../sections/finite_one_sided_completion.tex)の関連検算は `python3 scripts/replay_classification.py --extended --only verify_finite_cubic_separators --only verify_unconditional_edge_finiteness --only verify_nineteen_point_edge --only verify_isolated_linear_completion --workers 2 --bind-sources --run /tmp/ncp3-single-mark` を新規出力先で実行する。
+
+末尾の二重点例はガウス有理数体で六本を列とする行列 S を作る。印を b,c として U=(b⊗I)S と V=(I⊗c)S の核基底を S で戻し u,v とする。v の三列を左に、u の三列を右に新しい三文字を添えて束ね、中央二文字のうちそれぞれ右、左で縮約した像を L,M とする。I₃⊗S⊗I₃ を両商へ射影すると階数47。A=(c⊗I)S の核基底にピボット列番号の標準ベクトルを添えた行列を B とし、D は単位行列の先頭行を c に変更する。D(I⊗y)SB の右下三次を t 倍し、四列ずつ辞書順で行列式を並べる。和4の非負整数四組 y を辞書順に走査し t=1 で独立な行を貪欲に十五本取り、同じ行で t=2 と行列式比を照合する。
+
 ## 隣接二辺と反転成分
 
 関連検算は `python3 scripts/replay_classification.py --extended --only verify_finite_window_rigidity --only verify_finite_rank_recognition --only verify_universal_edge --only verify_finite_square_chart --only verify_finite_square_tangent_instantons --workers 2 --bind-sources --run /tmp/ncp3-adjacent` を新規出力先で実行する。
