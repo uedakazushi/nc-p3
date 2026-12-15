@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 有限窓の三重根
+
+`python3 computations/verify_plane_triple_coefficients.py` は[三重根の局所長](../../sections/finite_triple_length.tex)で使う二合同式の差の係数を検算する。右下成分の全16配置を巡回で六つに分け、比の逆元を添加して一次条件のイデアルを比較する。比1の因数分解、比1以外の逆変換、二次の持上げを変数とした三次係数、四辺の積の消去を有理数上で確認する。`python3 computations/verify_plane_cycle_triple.py` は補完核の22通りの上界と階数63の証人を調べる。後者の証人にAS性は仮定しない。
+
 ### 七次での動く二重接線の排除
 
 `python3 computations/verify_edge_septic_contact.py` は[七次異中心表示](../../sections/edge_stability_equivalence.tex)の三式で縦方向を根基とする非零平方の存在を排除する。共通二座標の零非零による四層を有理数係数で調べる。縦方向への帰着と同中心の場合は原稿を参照。

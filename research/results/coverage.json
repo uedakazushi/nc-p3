@@ -38928,6 +38928,108 @@
         "date": "2026-12-15",
         "scope": "Use the common closed orbit and the categorical quotient of a torsor."
       }
+    },
+    {
+      "id": "TRIPLE-FLAG-COEFFICIENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全中央支持4の四辺有限候補の三重根で五係数条件を検証。四位置の右下成分が全て零と0123の旗の等号は同値。",
+      "proof": "sections/finite_triple_length.tex:lem:triple-flag-coefficients",
+      "dependencies": [
+        "PLANE-TRIPLE-COEFFICIENTS",
+        "TANGENT-BINARY-CUBIC",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check both parity restrictions, every support up to rotation and both ratio strata over QQ. Compare the terms of weight below six."
+      },
+      "verification": [
+        "computations/verify_plane_triple_coefficients.py"
+      ]
+    },
+    {
+      "id": "TRIPLE-SIX-SEVEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非空配置で長さ6と7を正規化比と隣接差から判定。",
+      "proof": "sections/finite_triple_length.tex:thm:triple-six-seven",
+      "dependencies": [
+        "TRIPLE-FLAG-COEFFICIENTS",
+        "TANGENT-BINARY-LENGTH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two second jets, the cubic coefficients P and 3P up to common scale, and weighted intersection multiplicities."
+      },
+      "verification": [
+        "computations/verify_plane_triple_coefficients.py"
+      ]
+    },
+    {
+      "id": "TRIPLE-EIGHT-PRODUCT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非空配置の長さ8以上で四辺の階数二関係の係数の交互積は一致。長さ8を四次係数で判定し、長さ9以上なら四係数は同一。",
+      "proof": "sections/finite_triple_length.tex:thm:triple-eight-product",
+      "dependencies": [
+        "TRIPLE-SIX-SEVEN",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the local leading equations. In length eight count omitted factors in the exterior plane sections without division by nilpotents."
+      },
+      "verification": [
+        "computations/verify_plane_triple_coefficients.py"
+      ]
+    },
+    {
+      "id": "TRIPLE-PENCIL-SQUARES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両反対非同定の有限AS窓、全中央支持4、非空三重根配置、長さ8以上で二列の三平方が反対位置で一致。行列式の支持長は2。",
+      "proof": "sections/finite_triple_length.tex:thm:triple-pencil-squares",
+      "dependencies": [
+        "TRIPLE-EIGHT-PRODUCT",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven",
+        "sections/finite_opposite_plane_rigidity.tex:thm:opposite-square-seven-gap",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/finite_opposite_conic_obstruction.tex:thm:opposite-no-rank-two-socle"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the line section off the mark, lift cubic identities on both sides and bound the remaining square by support length five."
+      }
+    },
+    {
+      "id": "TRIPLE-NORMAL-OPEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同条件で法座標と各二列の第一座標は印の外で単元であり、四つの隣接差は非零。",
+      "proof": "sections/finite_triple_length.tex:thm:triple-normal-open",
+      "dependencies": [
+        "TRIPLE-PENCIL-SQUARES",
+        "sections/finite_opposite_plane_rigidity.tex:thm:opposite-square-seven-gap",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two second relations through a common neighbor. Use the length four local Gorenstein plane cut to exclude a zero difference."
+      }
+    },
+    {
+      "id": "TRIPLE-LONG-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両反対非同定の全中央支持4の有限AS窓で非空配置・長さ8以上の三重根を持つ射影像の次元は71以下。",
+      "proof": "sections/finite_triple_length.tex:cor:triple-long-bound",
+      "dependencies": [
+        "TRIPLE-NORMAL-OPEN",
+        "PLANE-TRIPLE-GRAPH",
+        "FINITE-GENERIC-CURVILINEAR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two routes to fix two independent ratios. Retain the ten frame parameters inside each fiber."
+      }
     }
   ]
 }
