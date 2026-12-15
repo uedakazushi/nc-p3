@@ -1,8 +1,22 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v54
+2026-12-15 / v55
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 楕円四次の二段降下と一次行列の例外
+
+数学版2350の [lem:sk-four-pencil、thm:sk-four-internal、thm:sk-four-all-fibers](https://github.com/uedakazushi/nc-p3/blob/77ea4a27c7ad193c7cbced8150c2300b8e94c426/sections/sklyanin_four_inputs.tex) の非退化表示を使い、移動点 $e$ を無限位数とする。$C$ は楕円四次、$\sigma(q)=q+e$、$\mathcal L=\mathcal O_C(1)$、$o=(1:0:0:0)$ は曲線外の座標点とする。as-decidability v0.110 [ts-main、ts-effective、ts-four](https://github.com/uedakazushi/as-decidability/blob/16af03d53cf3c8ddae276c69aac8faf8943c102a/papers/sections/two-step-action.tex) で、この四窓には補助次元四の二変数への二段降下の有限証明書がある。直線束の切断を掛ける移動と $o$ での評価から作る移動を区別する。後者は $q$ の一つ前の点 $\sigma^{-1}q$ を使う。次節の一段降下の排除と両立する。
+
+**4行4列の一次行列の族。** $\mathcal F\in\operatorname{Pic}^4 C$ に対し
+$T(\mathcal F)=\ker[H^0(\mathcal F)\otimes\ker o\to H^0(\mathcal F\mathcal L)]$
+と取る。全点で次元四である。$\mathcal F\not\simeq\mathcal L$ では基点なしの鉛筆を使う。一致する場合も、この四窓では $Q_0=\sum X_i^2$ が曲線上で消えるので $X_0^2$ を除いた二次単項式で全切断を張る。実際、完全交叉の二つの独立な二次式を除いた次元は $10-2=8$ で、切断の次元と一致する。従って全点で束の基底を局所的に取り、包含を右の自由加群の写像 $A(-1)^4\to A^4$ に延ばせる。
+
+[ts-square、ts-exception](https://github.com/uedakazushi/as-decidability/blob/16af03d53cf3c8ddae276c69aac8faf8943c102a/papers/sections/two-step-action.tex) から、この行列は $\mathcal L$ の一点だけで非単射で、そこで内部次数二の核は一次元である。次数二での $40\times16$ の線型写像の階数が15となる点が、集合として例外を尽くす。同じ整域上の任意の4行4列の一次行列なら内部次数10で単射性を判定できる。階数軌跡のスキーム構造は主張しない。
+
+余核を $N(\mathcal F)$ とする。例外以外で級数は $4/(1-t)^3$ である。さらに $\mathcal F\not\simeq\mathcal L,(\sigma^{-1})^*\mathcal L$ で $N(\sigma^*\mathcal F)(-1)$ が単射で入り、商は生成元と関係と第二関係の数が $4,8,4$ の線型加群である。$\operatorname{Pic}^4 C$ 上でこの移動は $-4e$ による並進だから、通常表示を二捩れだけ変えても移動量は変わらない。これは倍点の条件から従う帰結で、移動量だけで四窓を分類する主張は含まない。
+
+次節のKlein捩りでは [ft-transfer](https://github.com/uedakazushi/as-decidability/blob/16af03d53cf3c8ddae276c69aac8faf8943c102a/papers/sections/flag-twist.tex) の次元二の完全関手をこの表示に適用する。写像は $8\times8$ になり、同じ一点で次数二の核が二次元、他では単射となる。これは関手が次数ごとに二重化し、自由加群を自由加群に移すためである。捩った曲線の点対応を仮定しない。表示と $Q_0$、並進の符号、自由加群のシフトを照合し、原典側の[係数検算](https://github.com/uedakazushi/as-decidability/blob/16af03d53cf3c8ddae276c69aac8faf8943c102a/code/verify_two_step_action.py)を確認した。有限位数への延長は未確認。
 
 ## 四窓の一段降下とKlein四元群による捩り
 
