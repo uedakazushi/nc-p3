@@ -1,8 +1,18 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v51
+2026-12-15 / v52
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 動く比較で三次元へ降りる条件と有限な辺
+
+複素数体上の標準14641型の二次Koszul左右AS正則な indexed 代数 $A$ を取る。as-decidability v0.107 [oa-moving](https://github.com/uedakazushi/as-decidability/blob/afa655c6cbfde51a535eba301d9aa0abc37f4b4f/papers/sections/one-step-action.tex) で、各位置に補助空間 $H_i$（共通次元 $m$）と全射 $L_i:H_i\otimes V_i\to W_i\otimes H_{i+1}$ を持ち、二次関係を保ち、先頭の $L_i$ が $H_i\otimes R_i$ 上で単射となる比較を考える。$W_i$ は標準AS三次元の比較先の文字空間。周期を要求せず、固定 $m$ ごとに比較先も量化した存在域が有効可構成である（同 [prop:three-dimensional-effective-open](https://github.com/uedakazushi/as-decidability/blob/afa655c6cbfde51a535eba301d9aa0abc37f4b4f/papers/sections/low-and-certificates.tex)）。比較自体が正則性の十分条件となり、四次元の全体認識を必要としない。
+
+**$m=1$ の存在条件は、指定した一辺で $xV_2=V_1y$ となる二直線 $[x],[y]$ の存在と同値である。** 実際、二全射の核をこの二直線とすると、六関係の像は三関係に入る。従って $x\otimes V_2+V_1\otimes y$ の七次元中少なくとも三次元が関係であり、$\dim(xV_2+V_1y)\le4$。数学版2344の [thm:all-as-semistable](https://github.com/uedakazushi/nc-p3/blob/a609eaafe5fc7907f27b8038954c4481645c130d/sections/all_as_semistability.tex) により純関係がないので各辺の積は四次元である。逆にこの等式から [lem:edge-normal-pair](https://github.com/uedakazushi/nc-p3/blob/a609eaafe5fc7907f27b8038954c4481645c130d/sections/edge_weight_limits.tex) と [thm:regular-normal-linear](https://github.com/uedakazushi/nc-p3/blob/a609eaafe5fc7907f27b8038954c4481645c130d/sections/regular_normal_linear.tex) により全位置での正則正規直線列とAS三次元の商を得る。商写像は純関係がないため先頭の単射条件も満たす。従って標準AS四窓の中では、上の階数四以下の閉条件を二つの射影空間から固有射で射影するだけでこの部分を認識できる。
+
+指定辺の点対のスキームが有限なら $m=1$ は不可能である。実際、商の二つの射影平面上で三本の双一次式を解くと、第一の平面上の係数行列の三次行列式は恒等零か曲線を持ち、いずれも元の辺に無限個の点対を与える。一方、一般の四変数可換二次完全交叉の二次双対ではこの辺は有限である。二次式の張る空間を $U\subset\operatorname{Sym}^2(V^*)$ とすると、点対の条件は積 $pq\in U$。$\mathbb P^9$ で階数二以下の対称行列の軌跡は余次元三（像の二平面に四次元、そこでの射影二次式に二次元）であり、一般の $\mathbb P(U)$ とは有限交叉で、各積の順序付き分解は射影的に高々二通りである。それでも同 [oa-clifford](https://github.com/uedakazushi/as-decidability/blob/afa655c6cbfde51a535eba301d9aa0abc37f4b4f/papers/sections/one-step-action.tex) により $m=256$ で三変数多項式環へ降りる。従って行列を許すと、この認証域は真に拡大する。
+
+両方向の仮定、二次双対の積条件、次元と固有性を照合した。256の最小性、全17成分での存在、一般の $m$ の閉性を主張しない。上流の全依存の再査読は未了。
 
 ## 群次数を保つ閉軌道と一辺での捩り
 
