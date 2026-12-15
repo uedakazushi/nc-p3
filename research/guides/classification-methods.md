@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 有限窓での九組の核
+
+[反対同定の二つの十分条件](../../sections/nine_kernel_identification.tex)は七方向または第一拡大の三相手を使う。九相手の存在と評価の条件が共通入力である。[二次曲線による経路](../../sections/finite_conic_transport.tex)との照合では、六方向上界に至る依存と局所グラフの二型を得る依存を分ける。
+
 ### 局所平面な純点曲線
 
 [全類の表](../../sections/pure_planar_point_graphs.tex)は次数5、6、7の通過成分と通常表示を判定する。純性と局所平面性の両方を使う。軌跡のAS内での相対閉包と一軌道の特殊化は別に記している。
