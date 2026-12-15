@@ -28,7 +28,7 @@
 
 ### Walsh基底を持つ正則表示
 
-[反対切断の退化域](../../sections/walsh_rank_divisor.tex)では正規化上の同時置換比較が全点で必要十分になる。正規化像の局所環との一致は仮定しない。反対階数16は [特異値による候補と軌道比較](../../sections/walsh_spectral_fibers.tex)へ進む。
+[反対切断の退化域](../../sections/walsh_rank_divisor.tex)と[可逆域](../../sections/walsh_invertible_orbits.tex)を合わせると、正則な全表示で正規化上の同時置換比較が必要十分になる。像の局所環との一致は仮定しない。任意入力からの表示の有無は[特異値による候補と軌道比較](../../sections/walsh_spectral_fibers.tex)へ進む。
 
 ### 反対階数15の規格化表示
 
