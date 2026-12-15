@@ -43465,6 +43465,176 @@
         "date": "2026-12-15",
         "scope": "Use the growth series and complement involution on the length-three Hilbert scheme."
       }
+    },
+    {
+      "id": "ADJACENT-PENCIL-EXCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接二辺の支持条件下で一端の評価で消える三次交叉は高々一次元、交叉全体は高々四次元。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+      "dependencies": [
+        "sections/opposite_support_reconstruction.tex:eq:exterior-edge-support"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Two independent cubics would give a projective plane of four by three matrices, forcing a pair of relations supported on a two-plane."
+      }
+    },
+    {
+      "id": "ADJACENT-PAIR-RECONSTRUCTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次交叉四次元だけで両切断の階数6と全辺のグラフ条件を復元し、標準有限Frobenius性を得る。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:thm:adjacent-pair-reconstruction",
+      "dependencies": [
+        "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic",
+        "sections/finite_short_pure.tex:cor:finite-pure-dichotomy",
+        "sections/opposite_support_reconstruction.tex:thm:opposite-support-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Evaluate the identity tensor at the last and the two outside positions first. Use zero pairs on the two newly constructed edges before concluding equality on the given pair."
+      }
+    },
+    {
+      "id": "ADJACENT-PAIR-TORSOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二辺の45次小行列式のスキーム上で窓は第四枠の射影枠主束をなす。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-torsor",
+      "dependencies": [
+        "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-pair-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Split 44 unit pivots on all local bases and use the universal cubic kernel."
+      }
+    },
+    {
+      "id": "ADJACENT-PAIR-CLASSIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接二辺から全次数を判定し三枠の射影軌道で全添字保持同型類を得る。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-classification",
+      "dependencies": [
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/opposite_support_reconstruction.tex:thm:opposite-support-reconstruction",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-pair-reconstruction",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The finite branch uses its own all-degree criterion. Extend the three frames by duality and repeat the four frames."
+      }
+    },
+    {
+      "id": "THREE-EDGE-LINEAR-ATLAS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "連続三辺の延長スキームは160行36列の最大小行列式で切れ、核直線が延長を与える。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:cor:three-edge-linear-atlas",
+      "dependencies": [
+        "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-pair-reconstruction",
+        "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-torsor"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the evaluation kernel bound at both ends. Every nonzero element induces an isomorphism, so no two independent solutions exist."
+      }
+    },
+    {
+      "id": "ADJACENT-REFLECTION-RANKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺の二つの24行行列と36行21列の行列はいずれも階数20以上で、AS辺では等号が各対称軸および反転成分を検出。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:thm:adjacent-reflection-ranks",
+      "dependencies": [
+        "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-pair-reconstruction",
+        "sections/adjacent_pair_reconstruction.tex:cor:three-edge-linear-atlas",
+        "sections/two_point_shift_recovery.tex:cor:two-point-shift-unique",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The third kernel is contained in the triple-edge kernel. Use asymmetric one-edge uniqueness to compare with any AS extension."
+      }
+    },
+    {
+      "id": "ADJACENT-REFLECTION-EDGE-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "任意の一辺から支持条件、階数20、有限側での二次錐の検査により反転成分へのAS延長を判定。",
+      "proof": "sections/adjacent_pair_reconstruction.tex:cor:adjacent-reflection-edge-test",
+      "dependencies": [
+        "sections/finite_rank_recognition.tex:lem:finite-cone-binary",
+        "sections/finite_walsh_reflection_test.tex:thm:finite-walsh-reflection-test",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-reflection-ranks",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the binary obstruction only to finite bisymmetric windows. Use the alternating form test separately for Walsh membership."
+      }
+    },
+    {
+      "id": "FINITE-ROOT-OPEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定有限辺の平方根の指定開部分で次の辺を得て、逆は局所因子ごとの符号を除き一意。",
+      "proof": "sections/finite_root_completion.tex:lem:finite-root-open",
+      "dependencies": [
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a maximal isotropic summand, the length twenty complete intersection and the trace hyperplane for the scalar stabilizer."
+      }
+    },
+    {
+      "id": "FINITE-ROOT-COMPLETION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "規格化した平方根のうち窓へ延びる部分は全補完商の有限エタール符号主束であり、空でなければ滑らか純次元h−35。",
+      "proof": "sections/finite_root_completion.tex:thm:finite-root-completion",
+      "dependencies": [
+        "sections/finite_completion_fibres.tex:thm:finite-completion-fibres",
+        "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-torsor",
+        "sections/opposite_support_reconstruction.tex:thm:opposite-support-reconstruction",
+        "sections/finite_short_pure.tex:cor:finite-pure-dichotomy",
+        "sections/finite_root_completion.tex:lem:finite-root-open",
+        "sections/finite_completion_fibres.tex:thm:finite-completion-irreducible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Descend the choices of normalized trivializations independently of the two outer frames. Fix the edge without quotienting its own automorphisms."
+      }
+    },
+    {
+      "id": "FINITE-ROOT-CLOSURE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三文字全射部分が非空ならそのスキーム閉包は全延長部分。空なら延長点の局所環で三文字評価の残余行列式は二乗零。",
+      "proof": "sections/finite_root_completion.tex:thm:finite-root-closure",
+      "dependencies": [
+        "sections/finite_root_completion.tex:thm:finite-root-completion",
+        "sections/finite_three_slot_evaluations.tex:thm:finite-three-slot-evaluations",
+        "sections/finite_hilbert_double_locus.tex:thm:hilbert-edge-triple-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the transitive action on components, then the product of the evaluation and insertion blocks in the local ring."
+      }
+    },
+    {
+      "id": "FINITE-ROOT-AS-SHARP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限AS辺で台がr点なら規格化された延長根は被約な2のr−1乗個。三文字全射の場合は平方根全体の被約孤立点。",
+      "proof": "sections/finite_root_completion.tex:cor:finite-root-as-sharp",
+      "dependencies": [
+        "sections/finite_completion_fibres.tex:thm:finite-completion-fibres",
+        "sections/finite_completion_fibres.tex:thm:finite-completion-irreducible",
+        "sections/finite_root_completion.tex:thm:finite-root-completion",
+        "sections/finite_root_completion.tex:thm:finite-root-closure"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The normalized roots counted here are those admitting extension. At full rank the inclusion is open."
+      }
     }
   ]
 }

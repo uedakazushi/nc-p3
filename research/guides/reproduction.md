@@ -4,6 +4,11 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 隣接二辺と反転成分
+
+関連検算は `python3 scripts/replay_classification.py --extended --only verify_finite_window_rigidity --only verify_finite_rank_recognition --only verify_universal_edge --only verify_finite_square_chart --only verify_finite_square_tangent_instantons --workers 2 --bind-sources --run /tmp/ncp3-adjacent` を新規出力先で実行する。
+[隣接二辺](../../sections/adjacent_pair_reconstruction.tex)の直接検算では `verify_finite_window_rigidity.py` の `verify_flip_obstructions()` が返す関係行列、その転置辺、外積六関係の各々を $R$ とする。$S=R^t$、$Q$ は $S$ の列を消す十行の基底とする。有理数上で $[R\otimes I,-I\otimes S]$ は階数44、$(I\otimes Q\otimes I)(R\otimes R)$ は階数35となる。前者の核の基底四列の上半分に $R\otimes I$ を掛けた64行4列を四テンソルとし、両隣接切断の階数6を確認する。
+
 ## 固定有限辺の補完
 
 関連検算は `python3 scripts/replay_classification.py --extended --only verify_isolated_edge_descent --only verify_isolated_linear_completion --only verify_finite_pure_relation_locus --workers 2 --bind-sources --run /tmp/ncp3-fixed-finite` を新規出力先で実行する。

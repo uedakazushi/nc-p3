@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 隣接二辺と反転成分
+
+[隣接二辺の復元](../../sections/adjacent_pair_reconstruction.tex)は各辺の両側で一、二、三次元に載る関係が高々零、一、三本なら使える。64行48列の階数44で三次核の双対を第四枠にする。三辺なら160行36列の階数35で核直線を使う。AS窓では一辺の二次小行列式の偏極が階数20なら反転成分である。一般の入力では有限側の全次数判定が別に要る。[平方根](../../sections/finite_root_completion.tex)から次の辺を作る場合、指定開部分で三文字全射なら三次交叉は自動である。余長一と四では挿入の残りを検査する。
+
 ### 有限辺からの全補完
 
 [有限辺の補完](../../sections/finite_completion_fibres.tex)では、二印の一方を固定し、他方を全閉点で動かして最小階数を探す。非空なら最小点は一つである。核の一般元で開条件を検査し、核が二次元以上なら全補完がASから外れる。核直線の場合だけ復元後の全次数判定へ進む。[純関係の枝](../../sections/pure_six_growth.tex)はKoszul性で除けない。

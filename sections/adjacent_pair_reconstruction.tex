@@ -1,0 +1,207 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{隣接二辺の一つの三次交叉からの復元}
+\label{sec:adjacent-pair-reconstruction}
+
+四テンソルも対辺間の対合も入力せず、隣接二辺から出発できる。
+四次元空間 $A,B,C$ の間の六平面
+$R\subset A\otimes B,\ S\subset B\otimes C$ にそれぞれ両側の支持条件
+\eqref{eq:exterior-edge-support}を課す。すなわち一因子を次元 $d=1,2,3$ の
+部分空間に制限すると、残る関係は順に高々 $0,1,3$ 本である。
+\[
+                T=(R\otimes C)\cap(A\otimes S)
+\]
+と置く。この節の線型代数では点対の次元や被約性を問わない。
+
+\begin{lemma}[一つの評価で消える三文字]\label{lem:adjacent-pencil-exclusion}
+$T$ の各非零元の両端支持次元はともに3以上である。
+任意の $0\ne a\in A^*$ に対して、評価 $T\to S$ の核は高々一次元である。
+$0\ne c\in C^*$ による逆向きでも同じである。特に $\dim T\le4$ となる。
+\end{lemma}
+\begin{proof}
+非零三文字の両端支持次元を $u,v$ とする。$u\le2$ なら $C$ 側で縮約した
+$v$ 本の関係は $R$ の二平面条件から一本以下である。
+$v=1$ なら $S$ に純関係が生じる。逆順でも同様である。
+
+$A'=\ker a$ とし、評価核に二平面 $P$ があると仮定する。
+各 $0\ne s\in P$ の $C^*$ による縮約像は
+$D=R\cap(A'\otimes B)$ に入り、次元が3以上なので $D$ と一致し三次元である。
+$A'$ 側の支持も $A'$ 全体である。従って
+\[
+       (A')^*\longrightarrow\operatorname{Hom}(D,B),
+       \qquad \alpha\longmapsto (r\mapsto r(\alpha))
+\]
+は単射である。三列四行行列で階数2以下の場所は余次元2なので、
+像の射影平面上に階数2以下の点がある。その $\alpha$ での像を $B'$ とすると
+$P$ の全ての元の $\alpha$ 縮約は $S\cap(B'\otimes C)$ に入る。
+しかも $P$ の各非零元は $A'$ 全体を支持とするので縮約は $P$ 上で単射である。
+これは $S$ の二平面条件に反する。逆順も同じである。
+
+最後に $R$ の零点対 $(a,b)$ を一つ取る。六次元のSegre多様体の
+六超平面切断なので存在する。$a$ による $T$ の評価は
+$S\cap(\ker b\otimes C)$ に入り三次元以下である。核の上界と合わせて結論を得る。
+\end{proof}
+
+\begin{theorem}[隣接二辺の判定]\label{thm:adjacent-pair-reconstruction}
+上の支持条件下で次は同値である。
+\begin{enumerate}
+\item $R\otimes C$ と $A\otimes S$ から $A\otimes B\otimes C$ への差の写像の
+$64\times48$ 行列は階数44以下である。
+\item $R,S$ は二つの隣接切断階数6で全辺がグラフである射影四テンソルの
+最初の二辺となる。
+\end{enumerate}
+このとき階数は44である。第四枠は $D=T^*$、テンソルは
+$T\otimes T^*$ の恒等テンソル $w$ でよく、第四枠の射影変更を除いて一意である。
+全辺の支持条件と標準有限Frobenius性が自動的に従う。
+\end{theorem}
+\begin{proof}
+第一条件と補題\ref{lem:adjacent-pencil-exclusion}から $\dim T=4$ である。
+恒等テンソルの二切断 $AB\mid CD,BC\mid DA$ の階数を $m,n$ とし、
+四像を順に $R'\subset R,S'\subset S,U\subset C\otimes D,V\subset D\otimes A$
+と書く。$\dim R'=\dim U=m,\ \dim S'=\dim V=n$ である。
+
+各 $0\ne d\in D^*$ で $w(d)$ は非零三文字であり、
+$U,V$ の $d$ 評価はともに次元3以上である。
+各 $0\ne a\in A^*$ で $w(a)$ を $D^*$ で縮約すると
+$S$ 内の次元3以上の部分空間を得る。これも前補題による。
+従って $V$ の $a$ 評価は次元3以上である。
+この部分空間の $B$ 支持は $S$ の二平面条件により次元3以上なので、
+$R'$ の $a$ 評価も次元3以上となる。同様に $U,S'$ の $c$ 評価も
+全ての $0\ne c\in C^*$ で次元3以上である。
+
+$V$ の零点対 $(d,a)$ を取る。$n\le6$ なので存在する。
+$w(a)$ を $B^*$ で縮約した像は、$R'$ の $a$ 評価と同じ次元を持ち、
+$U$ の $d$ 評価の核に入る。従って $3\le m-3$ であり $m=6$ となる。
+$U$ の零点対で逆順に同じ議論を行えば $n=6$ である。
+これで $R'=R,S'=S$ となり、全辺の両側評価下界が揃った。
+
+逆に第二条件では一文字の支持が全体であるため、第四文字の縮約で
+$T$ に四次元空間が入る。前補題で等号となり、復元の一意性も従う。
+正次元なら定理\ref{thm:raw-positive-automatic}で標準ASであり、
+有限なら $R$ に純関係がないので系\ref{cor:finite-pure-dichotomy}の第一の場合である。
+従ってどちらでも標準有限Frobenius性が成立し、
+定理\ref{thm:opposite-support-reconstruction}から全支持条件が従う。
+\end{proof}
+
+\begin{corollary}[隣接二辺の階数スキーム]\label{cor:adjacent-pair-torsor}
+支持条件を満たす隣接二辺の積の開部分で、上の45次小行列式で切る
+スキームを $Z$ とする。第四枠を固定すると、二切断階数6で全辺がグラフ、
+最初の二辺が支持条件を満たす射影四テンソルから $Z$ への射は、
+$T^*$ の射影枠の $\PGL_4$ 主束である。
+\end{corollary}
+\begin{proof}
+支持条件は各Grassmann多様体からの閉像を除く開条件である。
+$Z$ では補題\ref{lem:adjacent-pencil-exclusion}により
+44個の単元ピボットが局所的に取れ、45次小行列式により残りが零となる。
+従って $T$ は任意の基底変更に保たれる階数4の束である。
+射影枠から定理\ref{thm:adjacent-pair-reconstruction}の恒等テンソルを作ると、
+両切断は最初から与えた六平面に入るので七次小行列式は恒等的に消える。
+階数6の開条件は幾何点で確認済みである。
+逆に窓からは第四枠の縮約像が差の写像の核に階数4の直和因子として入る。
+従って45次小行列式は消え、この像は核そのものである。
+両操作はテンソルの局所的な単元倍に依存せず互いに逆である。
+\end{proof}
+
+\begin{corollary}[全次数判定と添字保持同型]\label{cor:adjacent-pair-classification}
+$Z$ のうち一辺が正次元の部分は全て標準ASである。
+有限な部分では復元後に定理\ref{thm:finite-rank-recognition}を適用する。
+こうして得た部分の $\PGL(A)\times\PGL(B)\times\PGL(C)$ 軌道が
+求める添字保持同型類を重複なく与える。
+\end{corollary}
+\begin{proof}
+全AS窓は定理\ref{thm:all-as-semistable}と
+定理\ref{thm:opposite-support-reconstruction}から支持条件を通る。
+逆は定理\ref{thm:adjacent-pair-reconstruction}の復元と
+定理\ref{thm:raw-positive-automatic}および有限側の検査による。
+添字保持同型は三枠の同型に制限され、逆に三枠の同型は核の双対を通して
+第四枠に延びる。得た四枠の同型は四周期に繰り返せる。
+\end{proof}
+
+\subsection{三辺と一辺の二つの対称性}
+
+\begin{corollary}[連続三辺の一階数条件]\label{cor:three-edge-linear-atlas}
+さらに $U\subset C\otimes D$ を同じ支持条件の六平面とする。ここで $D$ は固定した
+四次元空間である。写像
+\[
+       R\otimes U\longrightarrow A\otimes ((B\otimes C)/S)\otimes D
+\]
+の $160\times36$ 行列が非自明な核を持つことと、三辺が全辺グラフかつ
+二切断階数6の窓に延びることは同値である。延びれば核は一次元で、窓そのものである。
+さらにこの三辺への射は36次小行列式の切るスキームへの同型である。
+\end{corollary}
+\begin{proof}
+核の非零元 $w$ は $T\otimes D$ に入る。従って $D^*$ の一つの縮約から
+$A$ 支持次元が3以上であることを得る。今度は $A^*$ で縮約すると、
+$S,U$ の三次交叉に三次元以上の部分が入る。
+もし $D$ 支持が真部分空間なら、この部分を消す $D^*$ の非零評価があり、
+補題\ref{lem:adjacent-pencil-exclusion}に反する。従って $D$ 支持は全体である。
+定理\ref{thm:adjacent-pair-reconstruction}により $w$ は望む窓で、
+第三の辺も $U$ に含まれ次元が6なので一致する。
+逆は明らかである。核に二つの独立元があれば $D^*\to T$ の同型の鉛筆に
+特異な非零元があるから矛盾する。
+よって35個のピボットで核直線が基底変更と可換に復元できる。
+逆に窓からはこの写像で消える直線が得られるため最大次数の小行列式は消える。
+系\ref{cor:adjacent-pair-torsor}と同様に、これはスキーム上の逆操作である。
+\end{proof}
+
+$R\subset A\otimes B$ のみを入力とし、$R^t$ は因子交換で得る。
+次の三写像を $R$ の包含から自然な射影で作る。
+\[
+ \begin{split}
+ L_A &: R\otimes A\longrightarrow \bigwedge^2 A\otimes B,\\
+ L_B &: R^t\otimes B\longrightarrow \bigwedge^2 B\otimes A,\\
+ H &: \Sym^2 R\longrightarrow \bigwedge^2 A\otimes\bigwedge^2 B .
+ \end{split}
+\]
+前二者は両端を交代化し、最後は各行列の二次小行列式を偏極する。
+
+\begin{theorem}[一辺から読む反転の軸]\label{thm:adjacent-reflection-ranks}
+支持条件を満たす任意の $R$ で、$L_A,L_B,H$ の階数は全て20以上である。
+$L_A$ が階数20なら、$R,R^t$ から第一と第三の枠の交換に対称な窓を復元できる。
+$L_B$ でも順序を逆にして同様である。
+$36\times21$ 行列 $H$ が階数20なら核直線の非零元は全て
+$R^*\to R$ の同型で、両交換対称な窓を定める。各窓は標準有限Frobenius条件と
+全辺のグラフ条件を満たす。
+
+特に $R$ が標準AS窓の一辺なら、各 $24\times24$ 行列の階数20はそれぞれの
+対称軸の存在と同値であり、
+\[
+ [w]\in\mathcal B\quad\Longleftrightarrow\quad
+ \rk H=20\quad\Longleftrightarrow\quad
+ \rk L_A=\rk L_B=20.
+\]
+点対の有限性や単純点の存在は不要である。
+\end{theorem}
+\begin{proof}
+$L_A$ の核は $R,R^t$ の三次交叉のうち両端の交換に対称な部分である。
+実際、$R\otimes A$ で交換不変なら $A\otimes R^t$ にも入る。
+補題\ref{lem:adjacent-pencil-exclusion}より核次元は4以下で、
+等号なら交叉全体が対称である。従って定理\ref{thm:adjacent-pair-reconstruction}の
+テンソルも同じ対称性を持つ。$L_B$ では $R^t,R$ を用いる。
+
+一方、$\Sym^2(A\otimes B)$ の中で両交代成分を除けば
+$\Sym^2 A\otimes\Sym^2 B$ である。よって $H$ の核は
+$R,R^t,R$ の系\ref{cor:three-edge-linear-atlas}の核に含まれる。
+実際、両交換に不変なので中央二位置も $R^t$ に入る。
+同系から核は高々一次元であり、非零なら両切断が階数6となる。
+
+与えた辺に既にAS窓があれば、いま作った各窓は同じ辺で比較して
+系\ref{cor:two-point-shift-unique}によりその窓に射影同型である。
+ここで $L_B$ からの窓は $R$ が指定位置に来るように巡回させる。
+逆に一つの対称軸があれば交換する枠を同定して隣接二辺が転置になり、
+三次交叉の四方向が対応する $L$ の核に入る。
+両方あれば二同定は異なる位置で同時に行えるので $w$ 自身が $H$ の核に入る。
+定理\ref{thm:reflection-all-component-points}で所属との同値を得る。
+\end{proof}
+
+\begin{corollary}[反転成分の一辺による全入力判定]\label{cor:adjacent-reflection-edge-test}
+任意の六平面 $R$ が $\mathcal B$ のAS点の辺となるための必要十分条件は、
+支持条件と $\rk H=20$ を満たし、さらに有限辺の場合だけ核直線の窓で
+補題\ref{lem:finite-cone-binary}の検査を通ることである。
+有限で通過したときの $\mathcal W$ への同時所属は
+定理\ref{thm:finite-walsh-reflection-test}で決定できる。
+\end{corollary}
+\begin{proof}
+必要性は定理\ref{thm:adjacent-reflection-ranks}と全AS窓の支持条件による。
+逆に同定理で得た両対称窓は点対が正次元なら定理\ref{thm:raw-positive-automatic}、
+有限なら指定の検査で全次数ASとなる。最後は両対称AS窓への所属判定を適用する。
+\end{proof}
