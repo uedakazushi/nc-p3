@@ -22,6 +22,10 @@
 
 [四枠安定性の一辺判定](../../sections/edge_stability_test.tex)を使えば、四辺有限な未知成分の一般点で局所Hilbert関数が3以上になる場合を、接平面の配置次元を計算せずに除ける。非安定なら既知二成分の和に入るので、未知成分の生成点にはなれない。安定性からAS性を仮定することはできない。
 
+[曲線状の重複点の補完](../../sections/finite_curvilinear_contractions.tex)では印と接方向の相対倍率を含む枠に23変数を使い、二つの切断の四主元から47式を得る。一般被約性を示す前には解集合の射影次元52以上が未知成分の必要条件である。[補完条件の高さ29](../../sections/finite_trace_divisor.tex)は被覆確定後の帰結である。
+
+[長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
+
 ### 定理に基づく現在の被覆
 
 以下の「判定あり」は現行本文に必要十分性の証明があるという意味であり、全依存の独立監査済みを意味しない。

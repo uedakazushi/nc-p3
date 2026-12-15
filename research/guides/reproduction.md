@@ -196,6 +196,12 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 余因子からの四辺復元
+
+`python3 computations/finite_cofactor_pencil.py INPUT.json` には有限Frobenius三条件を通る四窓を `finite_rank_recognition.py` と同じ256個の有理数で与える。[反対余因子の節](../../sections/finite_cofactor_pencil.tex)により `four_finite` が真なら、`support` は幾何点数、`moment_parameters` は四位置の規格化に使った四整数、`edge_maps` は四辺の積を表す20行16列の有理行列である。列は隣接文字の辞書順で各右核が関係空間となる。AS性は別途検査する。
+
+`python3 computations/verify_finite_cofactor_pencil.py` は16個の作用素の恒等式と四つの核を五入力で検査する。零入力と多項式窓は非可逆の対照例。ここで使う行列式と、[次数360の不変式](../../sections/finite_trace_divisor.tex)は異なる。
+
 ### 有限窓の三重根
 
 `python3 computations/verify_plane_triple_coefficients.py` は[三重根の局所長](../../sections/finite_triple_length.tex)で使う二合同式の差の係数を検算する。右下成分の全16配置を巡回で六つに分け、比の逆元を添加して一次条件のイデアルを比較する。比1の因数分解、比1以外の逆変換、二次の持上げを変数とした三次係数、四辺の積の消去を有理数上で確認する。`python3 computations/verify_plane_cycle_triple.py` は補完核の22通りの上界と階数63の証人を調べる。後者の証人にAS性は仮定しない。

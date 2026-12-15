@@ -39030,6 +39030,123 @@
         "date": "2026-12-15",
         "scope": "Compare the two routes to fix two independent ratios. Retain the ten frame parameters inside each fiber."
       }
+    },
+    {
+      "id": "COFACTOR-PENCIL-FINITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "標準有限Frobenius窓の四辺有限性は反対余因子の二つの二十行行列式の非消滅で判定。各位置の局所長を指数に持つ積表示を得る。",
+      "proof": "sections/finite_cofactor_pencil.tex:thm:cofactor-pencil-finite",
+      "dependencies": [
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use both orientations before the point fiber hypothesis. Check the generator of the diagonal annihilator over every Artin factor."
+      },
+      "verification": [
+        "computations/verify_finite_cofactor_pencil.py"
+      ]
+    },
+    {
+      "id": "COFACTOR-PENCIL-RECOVERY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限なら一つの反対余因子の射影類から点環、四射影、元の窓を正則に復元。同型と相対軌道閉包を保存し反映。",
+      "proof": "sections/finite_cofactor_pencil.tex:thm:cofactor-pencil-recovery",
+      "dependencies": [
+        "COFACTOR-PENCIL-FINITE",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the cubic bases on both sides and the same twenty regular operators. Test all four kernels on five inputs."
+      },
+      "verification": [
+        "computations/verify_finite_cofactor_pencil.py"
+      ]
+    },
+    {
+      "id": "COFACTOR-PENCIL-RANKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "余因子行列の余階数は対応する切断長。正則表現の跡行列の階数は幾何的な台の数。",
+      "proof": "sections/finite_cofactor_pencil.tex:cor:cofactor-pencil-ranks",
+      "dependencies": [
+        "COFACTOR-PENCIL-RECOVERY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Test trace ranks over QQ with nonreduced factors and compare all sixteen operator products."
+      },
+      "verification": [
+        "computations/verify_finite_cofactor_pencil.py"
+      ]
+    },
+    {
+      "id": "EDGE-TRACE-DIVISOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "六関係のGrassmann多様体上のPlücker次数60の不変式が有限被約開を切り出す。",
+      "proof": "sections/finite_trace_divisor.tex:lem:edge-trace-divisor",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compute determinant of cohomology via the Koszul resolution and use the irreducible incidence of singular zeros to include all nonfinite edges."
+      }
+    },
+    {
+      "id": "FINITE-REDUCED-INVARIANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "標準有限Frobenius窓で有限被約性は次数360の四枠不変式の非消滅と同値。被約な底の有限開上で跡判別式の平方に単元を掛けたものである。",
+      "proof": "sections/finite_trace_divisor.tex:thm:finite-reduced-invariant",
+      "dependencies": [
+        "EDGE-TRACE-DIVISOR",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/unconditional_edge_finiteness.tex:cor:opposite-edge-finiteness"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Lift the invariant and polarize on the sixth compound. Compare the two flat families along the shared projections."
+      }
+    },
+    {
+      "id": "FINITE-RAMIFICATION-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限二成分で重複はCartier条件。非両対称有限AS点で階数スキームは被約局所完全交叉、分岐スキームは純次元74。",
+      "proof": "sections/finite_trace_divisor.tex:thm:finite-ramification-dimension",
+      "dependencies": [
+        "FINITE-REDUCED-INVARIANT",
+        "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/reversible_component.tex:thm:reversible-component",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
+        "sections/finite_four_slot_evaluations.tex:thm:finite-four-slot-rank",
+        "sections/global_as_orbits.tex:thm:global-as-recognition"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the actual local dimension and the twenty Schur identities, then generic smoothness and flatness to exclude embedded components."
+      }
+    },
+    {
+      "id": "CONTRACTION-HEIGHT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線状の重複印の完全交叉表示では補完四十七式は高さ29の局所完全交叉。微分階数は窓の接次元と二係数の変化で決まる。",
+      "proof": "sections/finite_trace_divisor.tex:thm:contraction-height",
+      "dependencies": [
+        "FINITE-RAMIFICATION-DIMENSION",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "CURVE-CONTRACTION-UNIQUE",
+        "CURVE-CONTRACTION-PARAMETERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Work over local Artin rings with invertible pivots, keep relative tangent scalings, and use finite coverage only after generic reduction."
+      }
     }
   ]
 }
