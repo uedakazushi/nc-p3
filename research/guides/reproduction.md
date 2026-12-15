@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 三行列への射影の一般繊維
+
+[一般繊維の証明](../../sections/finite_double_cubic_fiber.tex)は `python3 computations/verify_double_site_cubic_fiber.py` で再現する。七変数の整数係数による曲線の代入と、六変数の有理関数体での行消去を行う。次に同じ有理点で標数1009の二次小行列式の係数階数465と四次部分の階数895を確認する。旧次元評価の検査は `python3 computations/verify_double_site_projection.py` にある。
+
 ### 六次行列の一般切断
 
 [二曲線と十点](../../sections/finite_sextic_curve.tex)では `python3 computations/verify_double_site_sextic_curve.py` で次数五の補間、低次の極小生成元と四つの横断行列を検査する。標数101で各22方向と二組の追加指定を使う。`python3 computations/verify_double_site_sextics.py` は従来の各50方向で八次の全816列を照合する。八変数の基底と極化は `verify_double_site_singular_section.py` と共通である。

@@ -79,6 +79,9 @@ def expanded_tex(name, ancestors=(), main_directory=None):
     text = path.read_text(encoding='utf-8')
     clean = '\n'.join(re.split(r'(?<!\\)%', line, maxsplit=1)[0]
                       for line in text.splitlines())
+    if re.search(r'^[ \t]*(?:input|include)\s*\{', clean, re.M):
+        errors.append('missing backslash on TeX input in ' + name)
+
     def replace(match):
         child = match.group(1)
         if not child.endswith('.tex'):
