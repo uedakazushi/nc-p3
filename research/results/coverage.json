@@ -40054,6 +40054,120 @@
         "date": "2026-12-15",
         "scope": "Finite etale frame enumeration and gcd on a single torus. Count lifts after testing extension at the tensor level."
       }
+    },
+    {
+      "id": "EIGHT-INVOLUTION-BISYMMETRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "八点以上で台上自明な非自明自己同型があれば両対称。反対階数は6か8、最小周期は1か2。",
+      "proof": "sections/finite_eight_involution.tex:thm:eight-involution-bisymmetric",
+      "dependencies": [
+        "FINITE-SUPPORT-KERNEL",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "BISYMMETRIC-SIX-OR-EIGHT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the two opposite rank two relations even at a nonreduced external mark. Only the rank two part of the product gap is needed."
+      }
+    },
+    {
+      "id": "EIGHT-INVOLUTION-MODELS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "八点の対合の反対階数6の全窓を四つの二次式系で表示し例外値を決定。",
+      "proof": "sections/finite_eight_involution.tex:thm:eight-involution-models",
+      "dependencies": [
+        "EIGHT-INVOLUTION-BISYMMETRIC",
+        "SYMMETRIC-FROBENIUS-CHART"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Diagonalize the plane pencil, exclude the last chart via a Schur complement and pole cancellation, and test all basepoints."
+      },
+      "verification": [
+        "computations/verify_finite_eight_involution.py"
+      ]
+    },
+    {
+      "id": "EIGHT-INVOLUTION-LENGTHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四表示で四対の局所長を全パラメーターで決定。",
+      "proof": "sections/finite_eight_involution.tex:thm:eight-involution-lengths",
+      "dependencies": [
+        "EIGHT-INVOLUTION-MODELS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use formal elimination, exchange symmetry and the total intersection length."
+      },
+      "verification": [
+        "computations/verify_finite_eight_involution.py"
+      ]
+    },
+    {
+      "id": "EIGHT-INVOLUTION-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四表示で添字保持同型、射影安定群、通常graded同型での全忘却ファイバーを決定。",
+      "proof": "sections/finite_eight_involution.tex:thm:eight-involution-orbits",
+      "dependencies": [
+        "EIGHT-INVOLUTION-MODELS",
+        "FINITE-PROJECTIVE-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Force equality of the two plane changes, check signed permutations and square roots of the last multiplier. Shift acts trivially."
+      },
+      "verification": [
+        "computations/verify_finite_eight_involution.py"
+      ]
+    },
+    {
+      "id": "EIGHT-PLANE-DATA",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "八点の対合の全窓を平面の六対と混合式で表示。純関係と四変数四式を検査すれば全次数正則性を得る。",
+      "proof": "sections/finite_eight_plane_data.tex:thm:eight-plane-data",
+      "dependencies": [
+        "EIGHT-INVOLUTION-BISYMMETRIC",
+        "FINITE-SUPPORT-KERNEL",
+        "sections/exceptional_exchange_sheets.tex:lem:bisymmetric-reducible-quick-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two odd blocks and construct the even pairing. Use the product of the plane and external axes in the opposite kernel."
+      }
+    },
+    {
+      "id": "EIGHT-PLANE-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面の六対の一置換に対応する射影四位置同型は零個または二個。",
+      "proof": "sections/finite_eight_plane_data.tex:cor:eight-plane-transport",
+      "dependencies": [
+        "EIGHT-PLANE-DATA",
+        "ONE-SLOT-SIXTEEN"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use two projective plane frames, then the ratio and product of the two remaining multipliers."
+      }
+    },
+    {
+      "id": "EIGHT-PLANE-FAMILY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対階数8で八点の対合を持つ一変数族を実現。符号を除き同型を分離し、最小周期1、通常表示は二類または四類。",
+      "proof": "sections/finite_eight_plane_data.tex:thm:eight-plane-family",
+      "dependencies": [
+        "EIGHT-PLANE-DATA",
+        "EIGHT-PLANE-TRANSPORT",
+        "EIGHT-INVOLUTION-MODELS",
+        "EIGHT-INVOLUTION-ORBITS",
+        "FINITE-PROJECTIVE-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the pure tensor and affine exclusions, both opposite symmetries, the rank and the transpose representative."
+      },
+      "verification": [
+        "computations/verify_finite_eight_involution.py"
+      ]
     }
   ]
 }

@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 八点の対合
+
+`python3 computations/verify_finite_eight_involution.py` で[四表示](../../sections/finite_eight_involution.tex)の有理恒等式と標本の局所持上げ、特殊安定群を照合する。[反対階数8の族](../../sections/finite_eight_plane_data.tex)では記号的に四位置テンソルを作り、二つの切断の階数を定める小行列式の例外を確認する。全次数判定は可約な反対核での理論を参照。
+
 ### 単元の商と台の移送
 
 [単元の商](../../sections/finite_multiplier_forms.tex)の検算は requirements-symbolic.txt の環境で `python3 computations/verify_finite_multiplier_forms.py`。実装は [finite_multiplier_forms.py](../../computations/finite_multiplier_forms.py) で、各元を列、四空間を20行4列で与える。被約な点環上の `compare` は冪和が両側で同じ真部分次元なら `None` を返す。この場合の[八点以上の比較](../../sections/finite_support_transport.tex)は証明中の算法を使う。標識の全列挙はこの関数に含めていない。`verify_one_slot_extension.py` は一位置からの延長の有理例を検査する。
