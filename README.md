@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-15 / 数学版2420・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[二十印の四型](sections/nine_extension_graphs.tex)・[純点曲線](sections/pure_planar_point_graphs.tex)・[族の降下](sections/indexed_family_descent.tex)・[通常166以上](sections/graded_sixth_cross.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codexが[管理規則](AGENTS.md)に従い単独で担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-15 / 数学版2421・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[二十印の四型](sections/nine_extension_graphs.tex)・[純点曲線](sections/pure_planar_point_graphs.tex)・[族の降下](sections/indexed_family_descent.tex)・[通常170以上](sections/graded_sixth_limits.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codexが[管理規則](AGENTS.md)に従い単独で担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
