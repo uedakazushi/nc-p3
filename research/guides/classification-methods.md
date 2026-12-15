@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 点グラフの次元が1以下の場合
+
+[四点十二次式](../../sections/edge_klein_determinant.tex)を一辺から作り、第一位置だけの射影軌道で比較できる。曲面を含む比較には[二十四次式](../../sections/edge_twenty_four.tex)を使う。四点式は三点への制限の階数を仮定しない。
+
 ### 一辺の係数計算と二成分の交叉
 
 [印の有限代数](../../sections/edge_mark_algebra.tex)では入力体と出力の係数を区別する。印なしの出力では四次エタール代数が使える。[反転とWalshの交叉](../../sections/reflection_clean_intersection.tex)の滑らかさは他成分が通る点を含むが、全階数スキームの滑らかさは含意しない。

@@ -41409,6 +41409,79 @@
       "verification": [
         "computations/verify_marked_edge_completion.py"
       ]
+    },
+    {
+      "id": "EDGE-KERNEL-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限・曲線のAS辺は一般評価核の鉛筆で張られ、各鉛筆は外二乗の六成分から線型に戻る。",
+      "proof": "sections/edge_klein_determinant.tex:lem:edge-kernel-pencil",
+      "dependencies": [
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/edge_twenty_four.tex:lem:edge-24-nonzero"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the incidence of singular relations and extend regular coefficients across codimension two."
+      }
+    },
+    {
+      "id": "EDGE-KLEIN-SPAN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "外積の表から六成分は外枠・倍率と高々双対化を除き決定される。",
+      "proof": "sections/edge_klein_determinant.tex:lem:edge-klein-span",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exclude decomposable annihilators, then extend the isometry of the spans."
+      },
+      "verification": [
+        "computations/verify_edge_klein_determinant.py"
+      ]
+    },
+    {
+      "id": "EDGE-KLEIN-DUAL-LIMIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限・曲線のAS辺の双対鉛筆を収める六平面は存在しない。極限側のAS性も不要。",
+      "proof": "sections/edge_klein_determinant.tex:lem:edge-klein-dual-limit",
+      "dependencies": [
+        "sections/edge_klein_determinant.tex:lem:edge-kernel-pencil",
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/edge_twenty_four.tex:lem:edge-24-nonzero",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/edge_saturation.tex:thm:all-edge-four-regular"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The length on the variable plane is d+e-4 and is at least e+2. The ruling forced by duality then has constant evaluation determinant."
+      },
+      "verification": [
+        "computations/verify_edge_klein_determinant.py"
+      ]
+    },
+    {
+      "id": "EDGE-KLEIN-SEPARATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点グラフが有限または曲線の全AS点で、指定一辺の四点十二次行列式が添字保持同型・軌道特殊化・最小周期を判定する。",
+      "proof": "sections/edge_klein_determinant.tex:thm:edge-klein-separation",
+      "dependencies": [
+        "sections/edge_klein_determinant.tex:lem:edge-klein-span",
+        "sections/edge_klein_determinant.tex:lem:edge-kernel-pencil",
+        "sections/edge_klein_determinant.tex:lem:edge-klein-dual-limit",
+        "sections/two_edge_determinants.tex:thm:two-edge-determinants",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/two_edge_determinants.tex:cor:two-edge-sixty-two",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations",
+        "sections/edge_twenty_four.tex:cor:edge-24-specialization"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize the Gram matrix over a valuation ring and recover the limiting edge, including possible base points of the polynomial construction."
+      },
+      "verification": [
+        "computations/verify_edge_klein_determinant.py"
+      ]
     }
   ]
 }
