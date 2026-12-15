@@ -1,8 +1,21 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v57
+2026-12-15 / v58
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 半素な四窓では欠損三だけを調べる
+
+複素数体上の二次Frobenius四窓の有限双対を $E$、その二次双対を $C$、頂点環を $S$ とする。各始点で $E$ の次元は $1,4,6,4,1$ とする。一般点が標準ASである既約有限型の族のうち、$C$ が半素な閉点で次が成立する。
+
+$$
+\text{標準AS}\quad\Longleftrightarrow\quad
+\operatorname{Tor}^{E}_{n-3}(S,S)_n=0\quad(n\ge3).
+$$
+
+as-decidability v0.119 [lp-growth、lp-standard、lp-every、lp-four](https://github.com/uedakazushi/as-decidability/blob/d5669d7335824d69c22c84e4017316be4af7c4b7/papers/sections/lifted-pairs.tex) と [ds-reduced](https://github.com/uedakazushi/as-decidability/blob/d5669d7335824d69c22c84e4017316be4af7c4b7/papers/sections/derived-specialization.tex) を使用。経路次元が増せば半素性から欠損三が現れる。全幅で標準なら半素性により片側のsocleが零で、候補複体の第四段が消える。よって非標準ASなら全ての正の欠損が現れ、頂点単純の和のBetti数は全ての十分大きい段で指数的な下界を持つ。標準経路次元の場合のこの帰結には族の仮定も不要。欠損の有界性や正の列の有限濾過は要らない。第五点自体の半素性は仮定していない。
+
+全点でこの仮定を満たす有効可構成な部分族では、[全窓認識](../../sections/global_as_orbits.tex) の thm:global-as-recognition で非標準AS部分を先に計算する。[ri-search](https://github.com/uedakazushi/as-decidability/blob/d5669d7335824d69c22c84e4017316be4af7c4b7/papers/sections/rank-intersection.tex) により、その部分から欠損三が幅 $N$ までに現れる点を除いた差の空性を $N=3,4,\ldots$ と調べれば停止する。有限bar検査で他の欠損を省ける。半素性自体の判定、全四窓での同じ一列による検査、数値としての検査幅は未確認。一般定理の仮定と本研究での適用を点検した。全窓認識の上流の再監査、形式証明、専門家査読、新規性の確定は未了。
 
 ## 第五点での欠損の非有界性
 
