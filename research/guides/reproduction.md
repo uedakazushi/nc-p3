@@ -192,6 +192,14 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
 
+### 有限二印の次元上界の独立検査
+
+`python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
+
+### 三重交叉の一移動
+
+`python3 computations/verify_triple_shift_normal.py` で[三重交叉の分離](../../sections/triple_shift_separation.tex)のトーラス端点を検査する。係数は負・反転の閉代表から生成し、二軸の枠のまま第一切断の両核を使う。非閉軌道は切片上の特殊化、滑らかな反対曲線は点対応への作用から別に証明する。
+
 ### 有限位数表示の極限
 
 `python3 computations/verify_primitive_shift_limits.py` で[原始三像の交叉](../../sections/finite_shift_limits.tex)の十八指標の全固定台と二つのSmith形、純平方例外点の四次式を検証する。前者は量子流入切片の辞書順を使い、後者は原始十六乗根の八乗が負となる関係で厳密に比較する。

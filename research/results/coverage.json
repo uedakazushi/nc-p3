@@ -36550,8 +36550,8 @@
         "MARKED-POINT-COMMUTATORS"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "No division by either shear. The two exceptional factors force the same invariant line for the three matrices."
+        "date": "2026-12-15",
+        "scope": "No division by either shear. The two exceptional factors force the same invariant line for the three matrices. Independent check of the dimension bound with 12 unscaled equations, five hidden coordinates and nonzero pivots. See the supplementary check in research/guides/reproduction.md."
       },
       "verification": [
         "computations/verify_two_mark_overlap.py"
@@ -38527,6 +38527,98 @@
       "dependency_review": {
         "date": "2026-12-15",
         "scope": "Reduce the remaining central locus to a closed split Sklyanin point. Remove shear directions and use weights on the local ring to preclude stable deformations."
+      }
+    },
+    {
+      "id": "SHIFT-PICARD-SIGN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常反転の反対階数8で一移動のH^1倍率は局所定数。倍率1は全通常反転で開閉、Walsh内。",
+      "proof": "sections/triple_shift_separation.tex:lem:shift-picard-sign",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/finite_reflection_curve_sheaf.tex:thm:finite-reflection-curve-sheaf",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Recover the second embedding by the constant rank monad and use the group action on the connected Picard variety."
+      }
+    },
+    {
+      "id": "SHIFT-NORMAL-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対階数8で反転の接商に一移動固定部がなければ通常側の近傍全体が反転に入る。",
+      "proof": "sections/triple_shift_separation.tex:lem:shift-normal-test",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/reflection_local_equations.tex:lem:reflection-even-directions",
+        "GLOBAL-AS-RECOGNITION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use independent symmetric equations and generate the ideal of the smooth invariant locus by differences while allowing the shift to vary."
+      }
+    },
+    {
+      "id": "TRIPLE-SHIFT-SEPARATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "BCW全点で通常表示の倍率は符号。正なら反転内でWalshに留まり、負なら通常側の近傍で反転に留まる。",
+      "proof": "sections/triple_shift_separation.tex:thm:triple-shift-separation",
+      "dependencies": [
+        "SHIFT-PICARD-SIGN",
+        "SHIFT-NORMAL-TEST",
+        "sections/reflection_local_equations.tex:lem:reflection-even-directions",
+        "sections/reflection_integral_lines.tex:thm:reflection-integral-dihedral",
+        "sections/reflection_integral_lines.tex:thm:reflection-integral-fibers",
+        "sections/reflection_integral_lines.tex:thm:reflection-dihedral-scheme",
+        "sections/reflection_local_equations.tex:thm:reflection-full-local-ring",
+        "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+        "sections/component_nerve.tex:thm:negative-reflection-closed",
+        "sections/all_component_periods.tex:prop:period-one-nerve"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Track the factor swap on Koszul cohomology and on the edge curve. Check both mixed weights and the double negative line on all eight cosets at the torus end. Specialize nonclosed lifts in the affine slice."
+      },
+      "verification": [
+        "computations/verify_triple_shift_normal.py"
+      ]
+    },
+    {
+      "id": "SHIFT-REDUCIBLE-CONTACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常反転からWalsh・負の反転外交叉への接触は倍率1と原始四乗根を除けば可約な節点環状曲線上で倍率が負、負成分には入らない。",
+      "proof": "sections/triple_shift_separation.tex:prop:shift-reducible-contact",
+      "dependencies": [
+        "SHIFT-PICARD-SIGN",
+        "SHIFT-NORMAL-TEST",
+        "TRIPLE-SHIFT-SEPARATION",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/reflection_integral_lines.tex:thm:reflection-integral-dihedral",
+        "sections/reflection_integral_lines.tex:thm:reflection-integral-fibers",
+        "sections/reflection_integral_lines.tex:thm:reflection-dihedral-scheme"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exclude smooth and integral nodal curves including the nilpotent on the edge. Separate primitive Picard multipliers by closedness of BW."
+      }
+    },
+    {
+      "id": "TRIPLE-SHIFT-WINDING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常側から非零巻数を持つ閉路にはWalsh単独点と可約な反転接触の双方が必要。周期1の像の中では前者は不要。",
+      "proof": "sections/triple_shift_separation.tex:cor:triple-shift-winding",
+      "dependencies": [
+        "TRIPLE-SHIFT-SEPARATION",
+        "SHIFT-REDUCIBLE-CONTACT",
+        "sections/period_one_cycle.tex:thm:period-cycle-section",
+        "sections/incidence_topology.tex:thm:incidence-cycle",
+        "COMPONENT-NERVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two restricted closed covers with the triangle by pointwise inclusion of membership sets."
       }
     }
   ]

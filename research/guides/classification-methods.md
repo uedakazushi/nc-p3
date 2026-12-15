@@ -1,10 +1,10 @@
 # 分類に再利用する方法・障害・適用範囲
 
-2026-12-04 / 構成第1版。該当する方法を使う際の詳しい参照資料。
+2026-12-15 / 構成第2版。該当する方法を使う際の詳しい参照資料。
 通常起動時に全文を読む必要はない。成果の正本はリンク先の定理・ノートと結果レコードである。
 ここに示す限定枝の数値制約・途中の絞込みを、全対象の被覆や現在の未解決範囲と読み替えない。
 次の作業は課題カードで選び、過去に使われた方法の説明から自動選択しない。
-数学的な新しい認定や検証はこの整理では行っていない。
+この案内での照合は被覆の入口の仮定と結論に限る。個別証明の監査範囲は検証記録を参照する。
 
 ## 共通入力と有限判定
 
@@ -26,31 +26,39 @@
 
 | 対象領域・義務 | 現在使える結果 | 残る義務との境界 |
 |---|---|---|
-| 重み0123の周期1曲線とその流入 | `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。全b≠0,1,1/2で周囲正則・唯一B。b=1/2は全二枝が既知 | 大きい枝T0123とWalshの同定は未完。同次元や共通点だけで同一視しない |
+| 重み0123の周期1曲線とその流入 | `simple_weight_finite_windows.tex:prop:simple-weight-curve-all-component-germs`。全b≠0,1,1/2で周囲正則・唯一B。b=1/2は全二枝が既知 | 同節の thm:simple-weight-surface-in-walsh で大きい枝がWalshと一致する。第一族の全許容値はWalshに属する |
 | 四辺有限の全AS点 | `finite_two_mark_overlap.tex:cor:all-components-period-one` によりWalshと反転Bだけ | `finite_rank_recognition.tex:thm:finite-rank-recognition` で全次数と両成分への所属を判定 |
 | 正次元辺のある標準有限Frobenius候補 | `positive_rank_recognition.tex:thm:positive-rank-recognition` により左右評価階数下界3が必要十分 | 成分所属と軌道比較は別に `global_as_orbits.tex` で扱う |
 | 四辺有限な標準AS対象間の同型・最小周期 | `planar_point_flags.tex:thm:finite-all-window-keys`。非被約点も含む | 未認証候補のAS性は判定しない |
 | 十五次元成分閉包内の四辺有限候補 | `main_regular_specialization.tex:thm:main-regular-specialization`。経路14・中心剰余13・複体16までの必要十分検査 | 任意の候補がこの閉包に入るとはいわない |
 | 反対階数9以下、最大接点、対称・Ore等の個別認識枝 | 各枝の全パラメータ認証を再利用 | これらの和が全体を覆うことは未証明 |
 | 四辺有限・単純印・全中央支持4で一つの単独切断が正次元または有限長4 | 反対対称性を得て反対階数9以下と10の全次数判定を適用する。[隣接二母線の排除](../../sections/adjacent_ruling_regularity.tex) | 反対階数11以上では四切断とも有限長3以下。短い切断だけの候補は別途判定する |
-| 残る四辺有限候補 | 既知の認識枝の外で、正則性認識と明示的被覆が律速 | 同型・周期の一般判定を作り直すことは前提にしない |
+| 両対称化できない四辺有限候補 | [有限辺判定](../../sections/finite_rank_recognition.tex)の四次中心と矢作用を検査する。ASならWalshのみ | 両対称化できる場合は二元商の判定を使い、ASなら反転への所属とWalshとの交叉を別々に調べる |
 
-四辺有限候補の厳密半安定部分は正則と判定済みなので、残余認識は安定部分にある
+四辺有限窓の厳密半安定部分は正則と判定済みである
 （`finite_window_semistability.tex:thm:all-finite-windows-semistable`）。
 しかし `binary_linear_complex.tex:thm:binary-linear-complex` は、安定・周期4・被約二十点でも非正則な13次元族を与える。
 点数、安定性、周期、一般らしい階数を揃えるだけでは認証にならない。
 
-### 正則な一般点を開集合へ広げることを共通課題にする
+### 全点認識と十七成分被覆の依存関係
 
-研究ノート `sec:as-constructible-cutoff` は二窓候補空間上で次の同値を証明する。
-AS延長軌跡の開性、可構成性、一様有限bar判定次数の存在、有限代数的正証明書による全幾何学的点の被覆は同値である。
-従って「可構成性だけなら容易」とは扱わない。一方、判定次数の数値を先に求める必要もない。
+[全窓の認識](../../sections/global_as_orbits.tex)は、有限Frobenius条件を確認した入力について、有限辺と正次元辺で別々に必要十分性を示す。その後に構成可能性から開性と一様な有限bar判定の存在を導く。長さ14、16、21等の補助検査の上限から一様なbar打切りの数値は得ていない。
 
-未被覆な既約閉部分を一つ指定し、一般点が非正則なら有限次数の障害でその部分全体を排除する。
-一般点が正則なら、既存の中心パラメータ・片側Oreパラメータ・商・加群フィルトレーション等の
-有限証明書を見つけ、非空開集合を認証する。残る閉部分を明示して帰納する。
-すべての正則な一般点でこの認証が見つかることが未証明の核心であり、Noether性だけで停止は保証されない。
-各次数で別の開集合を得ることや、例外点を無限に追加することを次元降下と数えない。
+[十七成分の証明](../../sections/seventeen_global_cover.tex)での振り分けは次の順で照合する。正次元側の四条件は平面三次部分曲線、四移動不変直線、四移動が点ごとに固定する滑らかな二次曲線、接次元3の点を指す。四条件は選言である。
+
+| 入力と段階 | 使う含意 | 適用範囲 |
+|---|---|---|
+| 四辺有限のAS点 | [有限二成分の直接証明](../../sections/finite_two_mark_overlap.tex)で、通過する周囲成分の幾何学的一般点はASかつ四辺有限。反対同定の有無で反転またはWalshに限る | 全体でのAS開性も正次元の成分被覆も仮定しない。特殊点の二成分同時所属は可能 |
+| 一辺でも正次元の有限Frobenius窓 | [正次元の認識](../../sections/positive_rank_recognition.tex)で片側評価の階数下界3を左右全位置で確認 | 以下のAS点への被覆を正則性の十分条件の代用にしない |
+| ASで次元2以上、純次数3以下、または四条件のいずれか | [低次数の直接被覆](../../sections/ternary_direct_cover.tex)の cor:direct-low-degree-three | 四条件は純次数を問わない。以下は全て四条件を除いた一次元の場合 |
+| 純四次 | lem:low-degree-seventeen-cover の種数別証明。種数1で純部分上の固定長が有限なら [局所損失公式](../../sections/four_shift_fixed_length.tex) と照合 | 埋込み長と純部分上の固定長の一致は仮定しない。固定長3で接次元2なら埋込み長4の場合を含める |
+| 純五次 | [五次の絞込み](../../sections/quintic_septic_connection.tex)の thm:quintic-period-connection が滑らかな二類に限り、[全通過成分](../../sections/quintic_excess_directions.tex)が両方をWalshに入れる | 周期1から所属を推定しない |
+| 純六次 | [三部分への還元と三割線の排除](../../sections/quintic_septic_connection.tex)で残余なし | 最後の平面二次曲線が二直線に分かれる場合や交点一致も含む |
+| 純七次 | [七次の全表示](../../sections/septic_linear_syzygy.tex)で中心一致なら S(2,3)、異なれば65次元成分 | 滑らかな七次に限らない |
+
+純次数の上限7、既知各成分の相異性・極大性と周期1の証人は別の入力である。被覆後の全所属には [成分別の全点判定](../../sections/global_as_orbits.tex) または [局所判定](../../sections/local_component_test.tex) を使う。
+
+### 個別の十分証明書
 
 有限加群filtrationの十分証明書は、標準可換例と六パラメータ全域の量子多項式枝で実現した。
 `research/notes/beilinson_filtration.tex` と `research/notes/quantum_filtration.tex` に、
