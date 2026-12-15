@@ -40294,6 +40294,135 @@
         "date": "2026-12-15",
         "scope": "Remove the fourth power on the smooth single-axis neighborhood. The divided determinant vanishes at a binary point and on no entire axis component. Extend by irreducibility, with no claim of AS regularity on the residual divisor."
       }
+    },
+    {
+      "id": "TRISECANT-TRIPLE-TRACE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "標準中間座標では共通三割平面の随伴跡が三文字積を消す。非同定なら階数19で零化汎関数の支持長20。",
+      "proof": "sections/finite_trisecant_trace.tex:thm:trisecant-triple-trace",
+      "dependencies": [
+        "TRISECANT-WALSH-DIVISOR",
+        "sections/finite_three_slot_evaluations.tex:thm:finite-three-slot-evaluations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Identify the scheme with a rank-six zero locus on two projective three-spaces. A one-cocycle lift kills the iterated connecting map."
+      }
+    },
+    {
+      "id": "TRISECANT-FOUR-RANKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非AS因子D3の一般点では三文字評価は順に19,20,20,20。",
+      "proof": "sections/finite_trisecant_trace.tex:cor:trisecant-four-ranks",
+      "dependencies": [
+        "TRISECANT-TRIPLE-TRACE",
+        "ALL-CENTERS-MIXED-KERNEL",
+        "TRISECANT-WALSH-DIVISOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check one rational window with no axis. Use the rank lower bounds after adding the first central coordinate, with the trace for the upper bound."
+      },
+      "verification": [
+        "computations/verify_finite_trisecant_trace.py"
+      ]
+    },
+    {
+      "id": "TRISECANT-BINARY-TANGENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "軸と第二支持の三空間を保つ一次変形は二元表示から来る。枠付き接方向は74次元以下。",
+      "proof": "sections/finite_trisecant_trace.tex:lem:trisecant-binary-tangent",
+      "dependencies": [
+        "FINITE-AXIS-FORMS",
+        "REFLECTION-FORM-PAIRS",
+        "FINITE-SQUARE-TANGENTS-AND-INSTANTON-COLLISIONS",
+        "FINITE-BINARY-LINEAR-COMPLEX-RANK-STRATIFICATION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the bracket differential on every basis direction. The binary incidence is smooth also when the common factor is quadratic and shares a root with the fourth map."
+      },
+      "verification": [
+        "computations/verify_finite_trisecant_trace.py"
+      ]
+    },
+    {
+      "id": "TRISECANT-RESIDUAL-BINARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三文字階数19の閉包で指定軸に会う成分はD3だけ。全交点でW上の行列式は軸の四乗と単純因子の積。",
+      "proof": "sections/finite_trisecant_trace.tex:thm:trisecant-residual-binary",
+      "dependencies": [
+        "TRISECANT-TRIPLE-TRACE",
+        "TRISECANT-BINARY-TANGENT",
+        "OPPOSITE-NINETEEN-BOUNDARY",
+        "OPPOSITE-SIX-POWERS",
+        "BINARY-TRISECANT-LIMIT",
+        "TRISECANT-WALSH-DIVISOR"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Divide modulo the annihilator of the axis ideal. The image of the divided map over the possibly nonreduced axis is the second support. Compare tangent dimension with W."
+      }
+    },
+    {
+      "id": "TRISECANT-FULL-RING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二軸非ASの全点で局所方程式はds,es。Wと反転成分はともに滑らか。",
+      "proof": "sections/finite_trisecant_trace.tex:thm:trisecant-full-ring",
+      "dependencies": [
+        "TRISECANT-RESIDUAL-BINARY",
+        "REFLECTION-FORM-PAIRS",
+        "AXIS-UNIVERSAL-HOM",
+        "REFLECTION-EVEN-DIRECTIONS",
+        "OPPOSITE-THICK-AXES",
+        "ALL-BISYMMETRIC-AS-CLOSURE",
+        "SINGLE-AXIS-ALL-AMBIENT",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/binary_component_crossing.tex:thm:binary-component-crossing"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the mixed characters to split off the smooth branch and the fixed-axis equation to exclude further powers or embedded structure."
+      }
+    },
+    {
+      "id": "TRISECANT-BINARY-PAIR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両隣の圧縮を保つ一次変形でねじれ三次の座標は一致し、第二軸も保たれる。",
+      "proof": "sections/finite_trisecant_trace.tex:lem:trisecant-binary-pair",
+      "dependencies": [
+        "TRISECANT-BINARY-TANGENT",
+        "FINITE-AXIS-FORMS",
+        "sections/binary_apolar_rank_test.tex:thm:binary-apolar-rank-test",
+        "sections/binary_secant_obstructions.tex:thm:binary-secant-obstructions"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Differentiate the three quadrics. The syzygy on the twisted cubic and a coprime sextic pencil force their derivatives to vanish on the curve."
+      }
+    },
+    {
+      "id": "TRISECANT-ALL-CROSSINGS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二軸の二元点で通る非AS因子を四因子内で決定。両向きなら四本の法方向は独立。",
+      "proof": "sections/finite_trisecant_trace.tex:thm:trisecant-all-crossings",
+      "dependencies": [
+        "TRISECANT-RESIDUAL-BINARY",
+        "TRISECANT-FULL-RING",
+        "TRISECANT-BINARY-PAIR",
+        "OPPOSITE-NINETEEN-BOUNDARY",
+        "sections/binary_two_edge_rigidity.tex:thm:binary-two-edge-rigidity",
+        "sections/binary_reverse_orientation.tex:thm:binary-reverse-orientation",
+        "sections/double_binary_residual_regularity.tex:thm:double-binary-residual-regularity",
+        "sections/finite_window_semistability.tex:thm:all-finite-windows-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare both pairs of conormals using the two involutions. Use the resultant on the smooth Gram parameter space and generic reducedness of the complete intersection."
+      },
+      "verification": [
+        "computations/verify_double_binary_transversal.py"
+      ]
     }
   ]
 }

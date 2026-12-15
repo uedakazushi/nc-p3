@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 三割平面と階数十九
+
+[随伴跡と四因子の横断性](../../sections/finite_trisecant_trace.tex)の五括弧の微分は `python3 computations/verify_finite_trisecant_trace.py` で有理数上の全基底を検算する。同じコマンドが標準中間座標で四つの中央積表示を法1009で計算する。標本の五次式は `verify_quintic_failure_divisors.py`、両向きのGram微分の下界は `verify_double_binary_transversal.py` を使う。
+
 ### 反対座標積の重複度
 
 [六つの冪と三文字の境界](../../sections/finite_opposite_multiplicities.tex)の検算は `python3 computations/verify_finite_opposite_multiplicities.py`。交代四次行列と二元括弧の恒等式、および `verify_finite_axis_forms.py`、`verify_finite_axis_boundary.py` で用いる標本のうち一軸三例、二軸三例の両方向を検査する。階数19の実現は局所環の証明を参照。
