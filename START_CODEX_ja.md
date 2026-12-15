@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-15 / 数学版2398・構成第6版。
+2026-12-15 / 数学版2399・構成第6版。
 
 ## 目的と最初の作業
 
@@ -25,7 +25,7 @@ Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ
 正則性は regularity_inputs.tex、商は ore_projective_quotient.tex。四重直線商は lem:fourfold-direct-rigidity。
 
 **全17成分の直接証明は sections/seventeen_global_cover.tex。**
-階数15は rank_fifteen_signed_lines、Walsh全表示は walsh_invertible_orbits。
+階数15は rank_fifteen_signed_lines、Walsh全根は walsh_ordinary_fibers。
 十七AS成分と各周期1点を認証済み。CP=Walshを階数16の完成曲線で証明し、固定as4の38/38終端の全indexed像を十七成分で被覆した。全通常CY像は十一既知成分で被覆する。
 全点判定は global_as_orbits、positive_rank_recognition、edge_twelve_quotient。全通常表示は shift_tori.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。全交叉は sections/higher_incidence.tex。被約有限で一次Ext次元2なら反転。共鳴は resonant_orbit_specializations。
 Cloud Codexが分類本体の主担当として証明・計算・文献・原稿・保存を自律的に進める。

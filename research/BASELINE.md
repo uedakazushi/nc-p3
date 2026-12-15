@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v698
+# 依存・一次文献・証明位置 — 2026-12-15 / v699
+
+## Walsh表示の全通常ファイバーと二方向からの合流
+
+Walsh表示を持つ添字類の全通常gradedファイバーを決定。有限五層で6,2,5,12,8類、無限三点の全母数、有限層の中山・右twist・根の置換と二合流点への特殊化を決定。
+四窓の全移動模型、walsh_invertible_orbits、walsh_rank_divisor、quantum_indexed と rank_twelve_quantum_limit を使用。通常中山の向きを terminal_image_reductions の巡回式と照合。固定as4の尽性を使用しない。十五次元成分全体に対する類数表ではない。
+
 
 ## 可逆な反対切断によるWalsh全表示の分離と射影安定群
 
