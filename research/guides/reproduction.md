@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 一辺から反転補完
+
+`python3 computations/reflection_edge_rank.py INPUT.json` は各関係を行優先で並べた長さ16の独立な六行のリストを読む。係数は整数または有理数文字列。`reflection` が `null` なら反転成分内にAS補完はない。他の場合は所属と特異性の表示および四位置順のテンソルを返す。`python3 computations/verify_reflection_edge_rank.py` で基底変更と二次式の階数も検算する。
+
 ### 七次の切断と四正則性
 
 `python3 computations/edge_shift_rank.py INPUT.json` は有限階数判定と同じ四位置順の有理数256個を受ける。`outside-X`、`non-AS`、`polynomial`、`W-or-B`、`other-AS` を区別する。`python3 computations/verify_edge_shift_rank.py` は総次数七の八通りの表示と冪零変位を含む例を検算する。[証明](../../sections/edge_saturation.tex)の曲線の消滅と平面の残余は計算に依存しない。

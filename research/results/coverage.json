@@ -37538,7 +37538,7 @@
     {
       "id": "RAW-GRAPH-TWO-EDGES",
       "status": "proved_under_stated_hypotheses",
-      "statement": "同仮定では指定対辺の純関係不在、四辺の純関係不在、標準有限Frobenius条件は同値であり、正次元ならAS性とも同値。",
+      "statement": "二隣接切断の階数6と全辺両側の評価下界3の下で指定一辺、指定対辺、四辺の純関係不在と標準有限Frobenius条件は同値。正次元ならAS性とも同値。",
       "proof": "sections/graph_cubic_automatic.tex:cor:raw-graph-two-edges",
       "dependencies": [
         "GRAPH-CUBIC-AUTOMATIC",
@@ -37547,11 +37547,12 @@
         "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
         "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
         "sections/all_as_semistability.tex:thm:all-as-semistable",
-        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition"
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition",
+        "sections/graph_cubic_automatic.tex:prop:raw-positive-pure-free"
       ],
       "dependency_review": {
         "date": "2026-12-15",
-        "scope": "Only the reverse implication in positive dimension uses the existing global necessity and graph sufficiency theorems."
+        "scope": "Finite single overlap suffices on any specified edge. Positive dimensional graphs have no pure relations under the stated hypotheses."
       }
     },
     {
@@ -41196,6 +41197,91 @@
         "date": "2026-12-15",
         "scope": "Compare the preceding and following cofactor vectors on every local ring. Check the last six relations in a 700-dimensional space."
       }
+    },
+    {
+      "id": "SMALL-FLAT-PAIRING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両側の二・三次元支持上界の下で二重交代化の核が非零の階数五以下の形式を持つことと純関係の存在は同値。",
+      "proof": "sections/reflection_edge_rank.tex:lem:small-flat-pairing",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use differentiation and polarization, then self-adjoint extension and the Jacobi identity, including isotropic hyperplane normals."
+      }
+    },
+    {
+      "id": "REFLECTION-EDGE-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断と評価下界の下で指定一辺の二重交代化により有限Frobenius条件を判定。ASでは階数20が反転成分で、さらに交代行列の階数44がWalshとの交叉。",
+      "proof": "sections/reflection_edge_rank.tex:thm:reflection-edge-rank",
+      "dependencies": [
+        "sections/graph_cubic_automatic.tex:cor:raw-graph-two-edges",
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/graph_cubic_automatic.tex:lem:raw-graph-polarizations",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/universal_edge_extension.tex:thm:universal-edge-fixed-point",
+        "sections/isolated_linear_completion.tex:thm:fixed-mark-linear-completion",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/reflection_period_separation.tex:lem:reflection-half-turn-tangent",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "SMALL-FLAT-PAIRING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the low rank obstruction and uniqueness of completion with a fixed point."
+      },
+      "verification": [
+        "computations/verify_reflection_edge_rank.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-EDGE-SINGULAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転成分のAS部分は正規な局所完全交叉。特異スキームは完全対称化可能な点で滑らか、横断特異性は六変数の非退化二次錐。",
+      "proof": "sections/reflection_edge_rank.tex:thm:reflection-edge-singular",
+      "dependencies": [
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-rank",
+        "sections/reversible_component.tex:thm:reversible-component",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/reflection_local_equations.tex:lem:reflection-even-directions",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/frobenius_tensor.tex:thm:symmetric-frobenius-chart",
+        "sections/finite_cubic_automatic.tex:lem:edge-scalar-intertwiner",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Separate the infinitesimal equations by transposition and compute the residual Hessian on alternating columns."
+      },
+      "verification": [
+        "computations/verify_reflection_edge_rank.py"
+      ]
+    },
+    {
+      "id": "ARBITRARY-REFLECTION-EDGE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "任意の六平面から反転成分でのAS補完の存在と標準テンソル、特異部分とWalsh所属を体演算と零判定で決定できる。",
+      "proof": "sections/reflection_edge_rank.tex:cor:arbitrary-reflection-edge",
+      "dependencies": [
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-rank",
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/graph_cubic_automatic.tex:cor:raw-graph-two-edges",
+        "sections/unconditional_edge_finiteness.tex:thm:unconditional-edge-finiteness",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/finite_axis_boundary.tex:thm:reflection-form-pairs",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-singular",
+        "sections/reflection_local_equations.tex:lem:reflection-simple-torsion",
+        "sections/reflection_local_equations.tex:thm:reflection-axis-local-ring"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check both evaluations and the finite exceptional case. The minors cut out a reduced divisor on the reflection component."
+      },
+      "verification": [
+        "computations/verify_reflection_edge_rank.py"
+      ]
     }
   ]
 }
