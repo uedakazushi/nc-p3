@@ -42135,6 +42135,103 @@
         "date": "2026-12-15",
         "scope": "Compare third labels across adjacent slots and apply the incidence bound at the opposite endpoint."
       }
+    },
+    {
+      "id": "SEVEN-DIRECTIONS-ALTERNATING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "左右評価が次元2以上の三次正方行列四空間で、所定の九組の核方向と七つ以上の直交方向対があれば、左右同値で交代行列三空間に階数二以上の対称行列を加えた形となる。",
+      "proof": "sections/finite_conic_transport.tex:lem:seven-directions-alternating",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the Segre section, degrees of both projections, line components and simultaneous extension of the two line maps."
+      }
+    },
+    {
+      "id": "SEVEN-DIRECTIONS-NO-NEIGHBORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "仮想的な未知の一般有限非対称AS成分で、七方向以上の位置に隣接する位置にはその印を通る共線な許容三角形がない。",
+      "proof": "sections/finite_conic_transport.tex:lem:seven-directions-no-neighbors",
+      "dependencies": [
+        "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/finite_two_mark_four_lines.tex:thm:two-mark-delta-one",
+        "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/finite_two_mark_all_four.tex:thm:two-mark-all-four",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven",
+        "sections/finite_conic_transport.tex:lem:seven-directions-alternating",
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-same-side-images"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare conics, then recover both projectivities on six labels outside the cone."
+      }
+    },
+    {
+      "id": "SIX-DIRECTIONS-EVERYWHERE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ一般点では各印からの九相手の射影は全位置で六方向以下である。",
+      "proof": "sections/finite_conic_transport.tex:lem:six-directions-everywhere",
+      "dependencies": [
+        "sections/finite_conic_transport.tex:lem:seven-directions-no-neighbors",
+        "sections/finite_two_mark_triangle.tex:thm:two-mark-line-triangle",
+        "sections/finite_two_mark_forced_line.tex:thm:two-mark-forced-line",
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-same-side-images"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Count third labels across the two pairs of opposite slots, allowing a single admissible edge."
+      }
+    },
+    {
+      "id": "TWO-LOCAL-GRAPHS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "各印の色付きグラフは四色三頂点と次数二の六頂点の間のグラフ、または完全二部グラフK4,4と孤立点になる。",
+      "proof": "sections/finite_conic_transport.tex:lem:two-local-graphs",
+      "dependencies": [
+        "sections/finite_two_mark_four_lines.tex:thm:two-mark-delta-one",
+        "sections/finite_two_mark_triangle.tex:thm:two-mark-line-triangle",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/finite_two_mark_single_block.tex:thm:two-mark-cross-ext",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_conic_transport.tex:lem:six-directions-everywhere",
+        "sections/finite_two_mark_triangle.tex:cor:two-mark-double-triangle",
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the three-color implication, the involutions and the signed incidence count. Recompute the two possible supports among 131 candidates."
+      },
+      "verification": [
+        "python3 computations/verify_nine_colored_neighbors.py"
+      ]
+    },
+    {
+      "id": "WALSH-CONIC-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一般有限非対称AS成分はWalsh成分だけである。二十印の近傍により許容辺一本の排除と二位置の重なり計算を省ける。",
+      "proof": "sections/finite_conic_transport.tex:thm:walsh-conic-transport",
+      "dependencies": [
+        "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
+        "sections/finite_conic_transport.tex:lem:two-local-graphs",
+        "sections/finite_two_mark_triangle.tex:cor:two-mark-double-triangle",
+        "sections/finite_two_mark_single_block.tex:thm:two-mark-cross-ext",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Count incidences between the two types, prove equality of open neighborhoods at distance two and check component sizes."
+      }
     }
   ]
 }

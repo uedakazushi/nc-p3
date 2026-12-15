@@ -73,3 +73,17 @@ if __name__ == "__main__":
         hits = sum(feasible((15,) * m + rest) for rest in types)
         print(m, len(types), hits)
         assert hits == (4 if m == 2 else 0)
+
+    # Separate test: isolated vertices and opposite pairs are now allowed.
+    # Each color is used on at least six vertices and degree three is absent.
+    # 4m + 2(9-m) >= 24 forces m >= 3.
+    candidates = []
+    for m in range(3, 10):
+        for rest in combinations_with_replacement((0, 1, 2, 4, 8, 3, 5, 6, 9, 10, 12), 9 - m):
+            masks = (15,) * m + rest
+            if all(sum(t >> i & 1 for t in masks) in (6, 8) for i in range(4)):
+                candidates.append(masks)
+    assert len(candidates) == 131
+    allowed = [masks for masks in candidates if feasible(masks)]
+    assert allowed == [(15,) * 3 + (5,) * 3 + (10,) * 3, (15,) * 8 + (0,)]
+    print("Dense supports with possible isolates:", len(candidates), allowed)

@@ -1,35 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2376,
+  "mathematical_version": 2377,
   "organization_revision": 6,
-  "scope": "有限非対称の一般点を、隣接二位置だけで重なる場合の射影階数を使わず排除。九頂点の四色上界を手証明と全列挙で照合し、分離三次式の二平面から第三印を復元した。",
+  "scope": "有限非対称側の一般点を二次曲線と二十印の近傍で排除。許容辺一本の三割線も二位置だけの重なりも許し、残る二種類の近傍から総数が11と12の非負整数結合になることを示した。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限非対称の一般点を、隣接二位置だけで重なる場合の射影階数を使わず排除。九頂点の四色上界を手証明と全列挙で照合し、分離三次式の二平面から第三印を復元した。"
+    "note": "有限非対称側の一般点を二次曲線と二十印の近傍で排除。許容辺一本の三割線も二位置だけの重なりも許し、残る二種類の近傍から総数が11と12の非負整数結合になることを示した。"
   },
-  "source_baseline": "research/BASELINE.md v676",
+  "source_baseline": "research/BASELINE.md v677",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_separator_matching.tex:lem:nine-four-color-bound",
-      "sections/finite_separator_matching.tex:lem:two-separator-planes",
-      "sections/finite_separator_matching.tex:thm:walsh-separator-matching"
+      "sections/finite_conic_transport.tex:lem:seven-directions-alternating",
+      "sections/finite_conic_transport.tex:lem:seven-directions-no-neighbors",
+      "sections/finite_conic_transport.tex:lem:six-directions-everywhere",
+      "sections/finite_conic_transport.tex:lem:two-local-graphs",
+      "sections/finite_conic_transport.tex:thm:walsh-conic-transport"
     ],
-    "checked": "九頂点で両隣への伝播、四色対合の積と符号の計数を全列挙と照合。二平面では直線像の次数、二次曲線の除外、残部の方向対と二つ目の平面、十九印の上界を点検。反対二位置からの延長は既存証明を使う。",
+    "checked": "七方向からの二次曲線の復元と錐外の射影枠、第三印の個数、三色から四色への計算、八閉路、開近傍の同値類と二十印の算術を点検。孤立点を許す色集合も再列挙した。九正則性以前の証明の全監査は未了。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Conjugate the four matchings, count signed incidences and independently enumerate all mask multisets for two through nine full vertices.",
-      "Check both possible starting lines, the two residual pairs bound and the 19-label count.",
-      "Compare third labels across adjacent slots and apply the incidence bound at the opposite endpoint."
+      "Check the Segre section, degrees of both projections, line components and simultaneous extension of the two line maps.",
+      "Compare conics, then recover both projectivities on six labels outside the cone.",
+      "Count third labels across the two pairs of opposite slots, allowing a single admissible edge.",
+      "Check the three-color implication, the involutions and the signed incidence count. Recompute the two possible supports among 131 candidates.",
+      "Count incidences between the two types, prove equality of open neighborhoods at distance two and check component sizes."
     ],
-    "retained_not_reexecuted": "既存4640件を保持、新規3件。",
+    "retained_not_reexecuted": "既存4643件を保持、新規5件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -116,31 +120,31 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "九頂点で両隣への伝播、四色対合の積と符号の計数を全列挙と照合。二平面では直線像の次数、二次曲線の除外、残部の方向対と二つ目の平面、十九印の上界を点検。反対二位置からの延長は既存証明を使う。"
+      "scope": "七方向からの二次曲線の復元と錐外の射影枠、第三印の個数、三色から四色への計算、八閉路、開近傍の同値類と二十印の算術を点検。孤立点を許す色集合も再列挙した。九正則性以前の証明の全監査は未了。"
     },
     {
-      "command": "python3 scripts/replay_classification.py thm:walsh-separator-matching cor:two-mark-cross-symmetric --extended --only verify_nine_colored_neighbors --only verify_two_mark_cross_ext --only verify_two_mark_single_edge --workers 3 --bind-sources --run <fresh-directory>",
+      "command": "python3 scripts/replay_classification.py thm:walsh-conic-transport cor:two-mark-cross-symmetric --extended --only verify_nine_colored_neighbors --only verify_two_mark_cross_ext --only verify_trisecant_interpolation --workers 3 --bind-sources --run <fresh-directory>",
       "result": "PASS",
       "scope": "Exact two-mark checks.",
       "binding": {
         "files": 2417,
-        "inputs_sha256": "ce6d1e483b0f1dace218fb7edc9c19a51c0187c035dd0b77f4938e30657e3a25",
+        "inputs_sha256": "f6ffc7c3b4f9188c2bac8d2e9c936ee4864e43ce8db7bbd02f147f385291e2d3",
         "records_sha256": [
-          "12fdf8edd1f143eacaaf3b04640c1d8dba35b2e0b3df8980515cbf4ab99c32b8"
+          "699c32d298a9b46b1584f677ba4e0a13a817b85223f5cd18cfce92efb68f3127"
         ]
       },
       "review": {
         "groups": 3,
         "commands": 3,
-        "plan_sha256": "5fff06cc56c413077a1867b9a7692b42e4db457e204fc58cefc372f4357aeca7",
+        "plan_sha256": "b8ab1ffd276ee3b9f0739ec39062eec2583602932f157fbb3d5507720ac93027",
         "superseded_failures": [],
         "repeated_groups": [],
         "scope": "Command and log checks only. No certification of proof scope or source versions."
       },
       "sha256": {
-        "computations/verify_nine_colored_neighbors.py": "e26f7ab95a003145ec1748f79bc3713d7c2b24f884d4eeb57fcae98719464dd4",
-        "computations/verify_two_mark_cross_ext.py": "cecaa2ddda32c993d136ae120c58b06778673d699b567692ba2d0651d06a0f47",
-        "computations/verify_two_mark_single_edge.py": "c95e63cdf0b8f4d0bb1ad6bd4263e1737e37ff5962053eb7e7d129ce581e6637"
+        "computations/verify_nine_colored_neighbors.py": "dfc28cd7101a575b8e692b09b457e7af3dd29aba444daedf670ecaa73b0eb21d",
+        "computations/verify_trisecant_interpolation.py": "aa524463f4ef51b1437f9749f06906a1f03f16760c69ca1a334a94b0e4bc4450",
+        "computations/verify_two_mark_cross_ext.py": "cecaa2ddda32c993d136ae120c58b06778673d699b567692ba2d0651d06a0f47"
       }
     },
     {
@@ -161,7 +165,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4640 prior IDs retained, previous records unchanged. 4643 distinct results."
+      "scope": "All 4643 prior IDs retained, previous records unchanged. 4648 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -171,13 +175,15 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Separator planes (3 pages), plan (5 pages), notes (231 pages). External references omitted in sectional build.",
+    "scope": "Conic transport (4 pages), plan (5 pages), notes (231 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "cor:finite-generic-no-opposite-zero",
       "cor:finite-no-four-on-line",
+      "cor:two-mark-double-triangle",
       "cor:two-simple-marks-exist",
-      "lem:two-mark-overlap-opposite",
+      "lem:two-mark-line-sum",
+      "lem:two-mark-same-side-images",
       "thm:finite-cubic-separators",
       "thm:finite-cut-point-pairings",
       "thm:finite-generic-reduced",
@@ -188,19 +194,19 @@
       "thm:two-mark-cross-ext",
       "thm:two-mark-delta-one",
       "thm:two-mark-forced-line",
-      "thm:two-mark-only-triangles",
+      "thm:two-mark-line-triangle",
       "thm:two-mark-trisecant",
       "thm:two-simple-block-products",
       "thm:walsh-full-component"
     ],
-    "visual_review": "Separator planes pp. 1–3.",
+    "visual_review": "Conic transport pp. 1–4.",
     "full_manuscript": "Full v2374 LuaLaTeX build converged, 5138 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3571, 3577, 4158 and 4193. Existing font and obsolete-command warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4643,
-    "current_description": "既存4640件を保持、新規3件。"
+    "result_count": 4648,
+    "current_description": "既存4643件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -211,7 +217,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2376,
+    "version": 2377,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 499,
@@ -387,6 +393,7 @@
       "computations/verify_mixed_bell_shifts.py": "ac1ea366a64876b503e1b946c66dad23d6a21f0936f07e8507eaf542e04e00cd",
       "computations/verify_negative_fixed_curves.py": "9f7ca19a07a4d71ce18012628ef8e2e3c69aa4c1e073c70e241e36bc352cc256",
       "computations/verify_negative_shift_planes.py": "7803e42a912379ce19d094253efaba24cad9701bcbe1419a03820471e033822a",
+      "computations/verify_nine_colored_neighbors.py": "dfc28cd7101a575b8e692b09b457e7af3dd29aba444daedf670ecaa73b0eb21d",
       "computations/verify_nodal_quartic_orbits.py": "98b6d79a0dd030daf2d0c1f874b50791f62d0a36d980c16fc8db4bb8fd1b10cd",
       "computations/verify_nodal_walsh.py": "30ccc08fceeba67b3fc4063745c801aed460343c973fc263343a13be8ecbc468",
       "computations/verify_one_slot_extension.py": "99be42d53658e435cc65ba67e12a797b7446f4dea5611070e6e0eb458cce9c8a",
@@ -453,7 +460,6 @@
       "computations/verify_walsh_divisor_shifts.py": "177be4fac4811de32af5f1e2cf5e574368a049756b0c9d47e4f3649292dad8ca",
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf",
       "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc",
-      "computations/verify_nine_colored_neighbors.py": "e26f7ab95a003145ec1748f79bc3713d7c2b24f884d4eeb57fcae98719464dd4",
       "computations/verify_external_open_orbit_component.py": "77c00f0bfc7aa94e07c0bd78218832ae88e97a7cacea65b005ea4d22d81d4ade"
     },
     "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies. Added quintic tests, common quadric and nonreduced separation. Rechecked the modified samples and their dependents. Rechecked the rank recognition clients and added free variables and the five-center bound. Rechecked seven adjacent equations and the overlap projection kernels. Universal rank 24 in the adjacent case. Replayed the new Ext and adjacent rank checks. Both periods for three disjoint double Ext pairs and the symmetric control passed. Repeated after adding product factorizations and the three-class fiber. Added two-pair matrices and the eight-class intersection. Added ternary twist identities on both cuts. Checked both minor gcds under three bases and the order-ten determinant. Added the integral and polygon checks including both local torsion exceptions. Checked vertical cubics and all 24 actions on the three-line double conic model.",
