@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v61
+2026-12-15 / v62
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -220,7 +220,11 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 
 as-decidability v0.100 の [fop-main](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-pairing.tex)、[foge-certificate](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-general.tex)、[fom-moduli、fom-component](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-moduli.tex) を四窓に制限する。複素楕円曲線と標点を動かすと、互いに素な添字の候補は $k=1,3$。$Q_{4,3}$ は多項式環（Chirvasitu–Kanda–Smith, [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) Prop.5.5）であり、その窓は $Q_{4,1}$ の標点零でも得られる。従って両者の和集合は行列式点を通る既約な可構成集合で、全点で標準ASである。$Q_{4,1}$ は全標点で各始点の辺に少なくとも楕円曲線のグラフを持つ（[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Cor.5.9、$4\tau=0$ では多項式環の捩り）。[全窓認識](../../sections/global_as_orbits.tex) の正次元側に入り、左右の片側評価は全射影点で階数3以上となる。右正則加群の再帰では第二Torまでの上界は2でよい。
 
-所属の検査には $d=4,k=1$ の fom-relations の六次元の関係空間 $R$ を使う。交叉 $(R\otimes V^{\otimes2})\cap(V\otimes R\otimes V)\cap(V^{\otimes2}\otimes R)$ は直線で、その非零元の四つの独立な基底変換全体に行列式点の軌道を加える。これで曲線の退化や判別式零の候補を余分に含めず、この部分のindexed所属を有限判定できる。十七成分のどの成分を尽くすかは主張しない。
+所属の検査には $d=4,k=1$ の fom-relations の六次元の関係空間 $R$ を使う。交叉 $(R\otimes V^{\otimes2})\cap(V\otimes R\otimes V)\cap(V^{\otimes2}\otimes R)$ は直線で、その非零元の四つの独立な基底変換全体に行列式点の軌道を加える。これで曲線の退化や判別式零の候補を余分に含めず、この部分のindexed所属を有限判定できる。
+
+**第三成分と通常表示の内訳。** 複素数上で as-decidability v0.125 の [mft-component](https://github.com/uedakazushi/as-decidability/blob/483449d674cea1cb214188c5cd668f8bb8963210/papers/sections/fo-component.tex)、[mft-global](https://github.com/uedakazushi/as-decidability/blob/483449d674cea1cb214188c5cd668f8bb8963210/papers/sections/fo-main-components.tex) を用いる。全曲線の $Q_{4,1}$ の四位置基底変更による飽和 $U$ のアフィン閉包は行列式点を通る次元63の成分で、一般軌道次元61、添字保持類の次元2である。[多項式窓の六成分](../../sections/polynomial_window_poisson_components.tex) の thm:polynomial-poisson-slice、thm:polynomial-six-global-components-and-orbit-parameters では一般の添字保持類の次元が順に $3,3,2,7,6,0$ だから、ちょうど第三の $R(2,2)$ 型 Sklyanin 成分である。従って下の全曲線での境界条件はこの成分の標準AS部分全体に適用できる。$U$ 自身が全境界を含むとは言っていない。
+
+[mft-torelli、mft-stab、mft-graded](https://github.com/uedakazushi/as-decidability/blob/483449d674cea1cb214188c5cd668f8bb8963210/papers/sections/fo-torelli.tex) により、一般の添字保持類では一辺の射影安定化群は位数16で、標点は $T=4\tau$ まで復元される。一方、通常の次数付き同型では $S=2\tau$ が復元される。曲線と一般の $T$ の自己同型は自明なので、$2S=T$ の四解は相異なる四つの通常の楕円代数表示を与える。有限な逆像を全て一般の開集合に取れる。[focy-main](https://github.com/uedakazushi/as-decidability/blob/483449d674cea1cb214188c5cd668f8bb8963210/papers/sections/fo-calabi-yau.tex) でこの四類は真の中山自己同型が全て $+I$。同じ成分の二つの稠密可構成集合は共通の稠密開集合を持つので、[thm:sk-four-all-fibers](../../sections/sklyanin_four_inputs.tex) の第一行と照合できる。従って一般の忘却ファイバー16類のうち $+I$ の四類がちょうど $Q_{4,1}$ で、$-I$ の十二類はこの表示を持たない。ここでは特殊ファイバーの一致や両表示の座標間の具体的変換を仮定しない。成分の次元、倍写像と表の仮定を照合した。一般定理は研究草稿で、独立の専門家査読は未了。
 
 **固定曲線上の交叉。** 複素楕円曲線 $C$ を固定する。as-decidability v0.103 の [fose-main](https://github.com/uedakazushi/as-decidability/blob/6f7178bbc1c07eb371ba4d28f3a85c1ec8ccdc17/papers/sections/fo-separation.tex)、[fodeg-main、fodeg-quotient、fodeg-frame](https://github.com/uedakazushi/as-decidability/blob/6f7178bbc1c07eb371ba4d28f3a85c1ec8ccdc17/papers/sections/fo-degree.tex) を $n=4,k=1$ に適用する。$C[4]$ の標準切断で正則化した $r_{ij}$ のうち $0\le i<j<4$ の六列で、全標点の関係空間を同時に生成できる。実際、標点零では六つの交換子で、束の外積の次数は $6\cdot8-48=0$。最高次直線による射 $\lambda:C\to\mathbb P^{255}$ の超平面次数は16である。商の像自体の次数とは区別する。全点が多安定で、indexed同型類への写像は有限、像の正規化は射影直線となる。
 
