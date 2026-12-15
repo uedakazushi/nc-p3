@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 九頂点の部分マッチング
+
+`python3 computations/verify_nine_colored_neighbors.py` で四色頂点数2から9まで各色集合の多重集合を全て調べる。隣接色の伝播を満たすものは四色頂点数2で4通り、3以上で零。テンソルの実現可能性は判定しない。
+
 ### 反標準切断
 
 `python3 computations/verify_reflection_anticanonical.py` で二つの節点例の枠方向十五列、商の行列の階数と交叉の一次微分を有理数上で検査する。

@@ -30,6 +30,8 @@
 
 [四位置への延長](../../sections/finite_two_mark_overlap.tex)までを共通に使い、以後は同節の次元評価と[六方向の上界](../../sections/finite_six_directions.tex)の二通りで検査する。後者では三割線を持つ九相手の色付きグラフから完全マッチングを取り出す。
 
+[分離三次式の二平面](../../sections/finite_separator_matching.tex)を使えば、反対二位置からの延長だけで済む。九頂点の組合せの上界には手証明と独立な列挙がある。
+
 ### 軸の次元と反転辺
 
 [固定軸](../../sections/finite_axis_size.tex)では四辺有限性を仮定してAS判定の前に一般点の一軸を排除できる。[反標準切断](../../sections/reflection_anticanonical.tex)は反転成分上の全AS辺でWalsh成分との交叉を与える。
