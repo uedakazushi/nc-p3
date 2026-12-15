@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v45
+2026-12-15 / v46
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -71,6 +71,21 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 **相対完全性を仮定しない適用。** 既約被約な四窓の族で一般点が標準AS、閉点である始点・幅 $n$ の経路次元が $\binom{n+3}3$ を超えれば、対応する相対加群は非自由である。閉点で欠損が有界、経路代数が劣指数増大で、接続可能な非零斉次経路の積が常に非零とする。[frg-main、frg-path、frg-local](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/fraction-growth.tex) より、閉点のコバールの正のホモロジーの少なくとも一段は右有限生成でなく、左にも同じ結論がある。累積経路次元が多項式で上から抑えられれば、各側でこのような一段の最小生成元数は幅 $m$ まで累計で少なくとも $c m/\log(m+1)$ となり、$o(m)$ も不可能である。
 
 四頂点の対合、基本因子、冪指数、切断と商環の仮定を出典と照合し、第五点での数体上の再実行結果を確認した。これらの判定は全窓認識の定理や打切りの探索には依存しない。全成分での仮定の自動成立や、初回の失敗幅の一般上界は未確認である。
+
+## 四次中心元の側で右正則加群の再帰を作る
+
+as-decidability v0.98 の [psr-main、psr-short](https://github.com/uedakazushi/as-decidability/blob/59b25c5ab8dd9aa03e2aef7c1f92e8142af07d44/papers/sections/projective-recursion.tex)、[rc-chains、rc-regular](https://github.com/uedakazushi/as-decidability/blob/59b25c5ab8dd9aa03e2aef7c1f92e8142af07d44/papers/sections/recursive-chains.tex) を [全窓の認識](../../sections/global_as_orbits.tex) の thm:global-as-recognition の有限側 (a) に適用する。二次14641型の標準AS点で、その条件の四次中心元を $z_1,\ldots,z_4$、経路の折り畳み環を $A$ とする。
+
+$M_b=A/(z_1,\ldots,z_b)$ と置く。$M_4$ は各始点で次数13が零なのでそれ以後も零で、総級数は $4(1+t+t^2+t^3)^4$。その斉次基底を持ち上げて、四つの次数4の不定元を $z_i$ に写し多項式環上の自由加群から $A$ へ送る。幅の帰納で全射であり、両辺の級数は $4/(1-t)^4$ だから同型である。従って $b<4$ で
+
+$$
+ 0\longrightarrow M_b(-4)\xrightarrow{z_{b+1}} M_b
+   \longrightarrow M_{b+1}\longrightarrow0
+$$
+
+が右加群の完全列となる。$M_4$ は頂点単純で濾過できるので、5型と終端だけで右正則加群の正確な再帰となる。各型の第二Torまでの生成次数は8以下である。実際、多項式環上の最初の $b$ 変数によるKoszul分解を自由な $A$ に移せばよい。よって psr-main の有限証明書の対象になり、必要な根は各始点の $L_0,L_1$ で足りる。さらに $A$ は中心上有限ゆえ右Noetherで、斉次右イデアルの降鎖で測る右Krull次元は4である。
+
+ここでは (a) からの標準AS性に既存定理を使い、その上で再帰の存在と生成次数を証明した。幅8は上の補助加群のTorの上界であり、元のbar打切りではない。両交換に対称な側での同じ四元の存在や、全成分での再帰の存在は仮定しない。
 
 ## 四窓の二段の欠損を正の係数で測る方法
 
