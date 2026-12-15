@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v44
+2026-12-15 / v45
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -71,6 +71,23 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 **相対完全性を仮定しない適用。** 既約被約な四窓の族で一般点が標準AS、閉点である始点・幅 $n$ の経路次元が $\binom{n+3}3$ を超えれば、対応する相対加群は非自由である。閉点で欠損が有界、経路代数が劣指数増大で、接続可能な非零斉次経路の積が常に非零とする。[frg-main、frg-path、frg-local](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/fraction-growth.tex) より、閉点のコバールの正のホモロジーの少なくとも一段は右有限生成でなく、左にも同じ結論がある。累積経路次元が多項式で上から抑えられれば、各側でこのような一段の最小生成元数は幅 $m$ まで累計で少なくとも $c m/\log(m+1)$ となり、$o(m)$ も不可能である。
 
 四頂点の対合、基本因子、冪指数、切断と商環の仮定を出典と照合し、第五点での数体上の再実行結果を確認した。これらの判定は全窓認識の定理や打切りの探索には依存しない。全成分での仮定の自動成立や、初回の失敗幅の一般上界は未確認である。
+
+## 四窓の二段の欠損を正の係数で測る方法
+
+二次14641型で最高対合が完全な四窓で、二次双対を周期四で折り畳んだ環を $A$ とする。固定出典は as-decidability v0.97 の [bep-delta、bep-algebra](https://github.com/uedakazushi/as-decidability/blob/24b7b83fc360f59e1ba28ec6b1ad8fb8e09d979f/papers/sections/balanced-endpoints.tex)、[ti-end、ti-ideal、ti-prime](https://github.com/uedakazushi/as-decidability/blob/24b7b83fc360f59e1ba28ec6b1ad8fb8e09d979f/papers/sections/thin-ideal.tex)。
+
+次節の一頂点の $B,X_s,Y_t$ を用いる。$L_{0,s}=X_s,\ R_{0,t}=Y_t$ とし、$L_{1,s},R_{1,t}$ はそれぞれ線型複体の第二項から第一項への写像の余核とする。すなわち次数一の関係を生成元とし、その間の次数二の関係だけを取る。幅12まで合格したとき、初回失敗幅 $w=s+4a+t>12$、$1\le s,t\le4$ なら $a\ge2$ で、始点 $i=-s$ の正の欠損の次元を $h_j(i)$ として
+
+$$
+ \left(\dim(L_{p,s}\otimes_B R_{q,t})_a-\text{可換四変数での値}\right)_{0\le p,q\le1}
+ =\begin{pmatrix} h_1(i)-h_2(i)&h_2(i)\\h_2(i)&0\end{pmatrix}.
+$$
+
+両側で第零段を一部、第一段を二部ずつ取り、$X_4,Y_4$ を除いた直和を $L,R$ とする。対角が $\mathbb C,B,\mathbb C$、上三角の成分が $L,R,L\otimes_B R$ の三頂点の代数を作る。$B_1$ の重みは4、各端の生成元の重みは $s+4p,t+4q$ とする。除いた項はこの幅で端単独と $B$ を一度ずつ数えるため、全体の重み $w$ での超過は $\sum_{i=0}^3(h_1(i)+3h_2(i))>0$。よって幅12までの検査の後、この代数一つの重み別次元が計算可能な標準値以下であることを全幅で示せば十分かつ必要となる。
+
+別に、$A$ が劣指数増大で素、かつ幅別次元が非有界なら初回の $h_2(i)$ は全て零である。従って $A$ が素で全始点・全幅の経路次元が標準値なら標準ASである。一般の候補でも、経路次元が標準値なのに標準ASでなければ初回幅 $w$ に対して幅 $w-3$ に各幅の次元が有界な右イデアルを生成する非零元が存在する。半素ならそれが生成する両側イデアルでも同様である。
+
+四窓への添字、係数と境界を照合し、[係数の整数検算](https://github.com/uedakazushi/as-decidability/blob/24b7b83fc360f59e1ba28ec6b1ad8fb8e09d979f/code/verify_endpoint_series.py) も確認した。12だけを一様な打切りに使うことや各成分での素性は示していない。既存の全窓認識の証明とは独立である。
 
 ## 四窓の初回幅で残す切れ目と一頂点上の判定
 
