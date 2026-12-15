@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v42
+2026-12-15 / v43
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -71,6 +71,21 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 **相対完全性を仮定しない適用。** 既約被約な四窓の族で一般点が標準AS、閉点である始点・幅 $n$ の経路次元が $\binom{n+3}3$ を超えれば、対応する相対加群は非自由である。閉点で欠損が有界、経路代数が劣指数増大で、接続可能な非零斉次経路の積が常に非零とする。[frg-main、frg-path、frg-local](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/fraction-growth.tex) より、閉点のコバールの正のホモロジーの少なくとも一段は右有限生成でなく、左にも同じ結論がある。累積経路次元が多項式で上から抑えられれば、各側でこのような一段の最小生成元数は幅 $m$ まで累計で少なくとも $c m/\log(m+1)$ となり、$o(m)$ も不可能である。
 
 四頂点の対合、基本因子、冪指数、切断と商環の仮定を出典と照合し、第五点での数体上の再実行結果を確認した。これらの判定は全窓認識の定理や打切りの探索には依存しない。全成分での仮定の自動成立や、初回の失敗幅の一般上界は未確認である。
+
+## 標準AS点を含む既約族の四窓と、閉点の両側イデアル
+
+四窓について相対完全性を使わない別の判定がある。固定出典は as-decidability v0.95 の [if-corner、if-flat、if-main](https://github.com/uedakazushi/as-decidability/blob/642a04c9cf577fe83dc76f6c310fc41f10e81969/papers/sections/ideal-filter.tex) と [sd-semi、sd-depth、sd-five](https://github.com/uedakazushi/as-decidability/blob/642a04c9cf577fe83dc76f6c310fc41f10e81969/papers/sections/saturation-depth.tex)。四頂点での二次14641型と完全対合を仮定し、閉点の二次双対 $C$ は半素とする。閉点のコバールの正のホモロジーを $H_j$ とし、次の二条件を置く。
+
+- 欠損が有界である。
+- 各 $H_j$ は、内部次数を忘れた $C$ 双加群として $C$ の双部分商を層とする有限濾過を持つ。
+
+このとき非標準ASならば、最初の失敗幅 $w$ で現れる欠損は一だけである。実際、sd-semi の上界は $4-3=1$ になる。各始点のEuler標数から幅 $w$ の経路次元は $\binom{w+3}{3}$ にその始点の $(H_1)_w$ の次元を足した値となり、少なくとも一始点で真に超過する。従って経路次元が全始点・全幅で標準値以下なら標準ASである。
+
+特に既約被約な四窓の族で一般点が標準ASならば、if-flat で各幅の相対経路加群が当該閉点の局所環上で自由なので、各始点の経路次元は一般点と一致する。従ってこのような族の半素な閉点では、上の二条件と標準AS性が同値になる。逆向きには全ての $H_j$ が零である。この証明では閉点の経路の積の非消滅も、商環も、相対完全性も仮定しない。一般点が標準ASとなることは一つの標準AS点の存在から各有限bar条件の開性でも分かる。
+
+一方、片側相対完全性が既知なら、[id-acc](https://github.com/uedakazushi/as-decidability/blob/642a04c9cf577fe83dc76f6c310fc41f10e81969/papers/sections/ideal-detection.tex) と if-main により半素性と斉次両側イデアルの昇鎖条件だけで標準ASが従う。特異な局所基底を許す。[cl-first、cl-cutoff](https://github.com/uedakazushi/as-decidability/blob/642a04c9cf577fe83dc76f6c310fc41f10e81969/papers/sections/common-lift.tex) を使う場合は相対コバールの正の第一から第三段だけで左右の持上げの共通商を作り、この商の生成幅上界があれば閉点側の条件と合わせて一様打切りにできる。
+
+四窓の最高対合、各始点のEuler標数の符号、茎と剰余体、三段の範囲を照合した。全成分での仮定の成立、有限濾過の検査、共通商の生成幅の計算は未確認である。既存の全窓認識やその停止手順をこの判定に依存させない。
 
 ## 滑らかな族での全幅の平坦性と、失敗が残る側
 
