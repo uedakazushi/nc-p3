@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 反標準切断
+
+`python3 computations/verify_reflection_anticanonical.py` で二つの節点例の枠方向十五列、商の行列の階数と交叉の一次微分を有理数上で検査する。
+
 ### 平面上の交叉判定
 
 `python3 computations/verify_planar_incident_lines.py` で有理数・有理関数上の第二外積、重複留数、三重合流、例外の旗と零留数因子の外の点を検査する。一般の入力への適用手順は [本文](../../sections/planar_incident_lines.tex) にある。

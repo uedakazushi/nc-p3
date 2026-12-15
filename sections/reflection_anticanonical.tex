@@ -1,0 +1,76 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{反転成分上の反標準因子としてのWalsh交叉}
+\label{sec:reflection-anticanonical}
+定理\ref{thm:finite-axis-size}では四辺有限な固定軸の階数スキームを考えた。
+ここでは全AS辺のうち反転成分の像を $B$ とし、その上でWalsh成分にも入る
+スキーム交叉を $D$ とする。辺は $R\subset U\otimes V$ とし、
+$\mathcal R$ を普遍六平面、$K=\mathcal R^\perp$、$H=\det\mathcal R^*$ とする。
+以下、固定空間の行列式線は自明化して書く。
+
+\begin{theorem}[一辺での反標準切断]\label{thm:reflection-anticanonical}
+$B$ 上、二重交代化の核直線を $\lambda^{-1}$ とする。このとき
+\[
+ \lambda^6\simeq H^2,\qquad
+ \omega_B\simeq\lambda^{15}H^{-9},\qquad
+ \mathcal O_B(D)\simeq\omega_B^{-1},\qquad \omega_D\simeq\mathcal O_D .
+\]
+具体的には二つの階数45の束の間の写像の行列式が、重複度1で
+$D$ を切り出す。従って $2D$ の線束はPlücker束の八乗である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:reflection-edge-singular}により $B$ はGrassmann多様体上の
+$\delta:\operatorname{Sym}^2\mathcal R\to
+\bigwedge^2 U\otimes\bigwedge^2 V$ の階数20の場所で、
+余次元16の局所完全交叉である。
+核の各非零元は可逆な六次対称行列だから
+$\mathcal R^*\otimes\lambda^{-1}\simeq\mathcal R$、
+従って最初の等式を得る。
+$\delta$ の余核の行列式は $H^7\lambda^{-1}$ であり、
+法束は余核と $\lambda$ の積である。
+実際、二十次単元小行列で残る十六式は核直線から余核への成分で、
+正則列をなすから余法束を計算する。周囲の標準束は $H^{-16}$ であり、
+随伴公式から第二式を得る。この計算は $B$ の特異点も含む。
+
+$A=\operatorname{Sym}^2 U\otimes\bigwedge^2 V$ と置く。
+核テンソル $w$ の二つの $V$ 位置に行列を反対符号で作用させて
+\[
+  \mathfrak{sl}(V)\otimes\lambda^{-1}
+          \xrightarrow{\,j\,} A\otimes\mathcal O_B
+          \xrightarrow{\,r\,} \bigwedge^2 K^*
+\]
+を作る。$r$ は交代形式の制限である。
+$w$ は $U,V,U,V$ 順で両対称、行列 $M$ に対し
+$j(M\otimes w)=(M_1-M_3)w$ とする。位置は0から数える。
+$w$ の両切断の像が $R$ なので $rj=0$ である。
+$j$ は各点で単射である。実際、核なら $M_1w=M_3w$ で、
+$M$ を含む $I+tM$ が可逆な限り、二つの $V$ の間の対称化の別の同定を与える。
+定理\ref{thm:reflection-all-component-points}で同定は一意だから
+$M$ はスカラーで、跡零から消える。
+
+従って $\bar r:\operatorname{coker}j\to\bigwedge^2 K^*$ は両側階数45で、
+$\det K^*=H$ からその行列式は $H^9\lambda^{-15}$ の切断である。
+補題\ref{lem:reflection-half-turn-tangent}と
+定理\ref{thm:reflection-walsh-all-intersection}で、
+消滅の台は $D$ に一致し、その上で階数は44である。
+この台は既約であり、定理\ref{thm:reflection-clean-intersection}と
+定理\ref{thm:universal-edge-torsor}から交叉は一辺でも滑らかである。
+さらに $r$ の最大小行列式のイデアルは部分束 $j$ を局所的に分離すれば
+$(\det\bar r)$ に等しい。
+補題\ref{lem:reflection-simple-torsion}の二捩れを外す変形で
+一般点の消滅次数は1である。実際、同補題のアフィン両対称テンソルは
+$B$ 上の核直線の零切断を除いた空間であり、そこでの負方向への微分は
+$r$ 自身である。従ってこの切断の零因子は $D$ である。
+正規性により因子の一致で十分であり、あるいは局所完全交叉上の
+非零因子の商には埋込み成分がないことを使える。
+最後に $D$ の随伴公式と $\lambda^6=H^2$ から残る結論を得る。
+\end{proof}
+
+\paragraph{有理数上の検算}
+\path{computations/verify_reflection_anticanonical.py} は節点例で貼合せ係数を
+$2,c$ とし、$c=3,-2$ で $j$ の十五列の独立性と $rj=0$ を検査する。
+$j$ の主行を除いた余成分で $\bar r$ は順に階数45,44を持つ。
+後者では $R$ の基底行列を $P$ として $P K=0$ を微分し、
+$P\dot K=-\dot P K$ から核の枠を一次まで持ち上げる。
+商の補空間は同じ座標のまま使える。
+$\bar r$ の左右の核ベクトルで微分行列を挟んだ値が非零となることを確かめる。
+この具体例の確認とは別に全域での重複度は上の証明で与えた。

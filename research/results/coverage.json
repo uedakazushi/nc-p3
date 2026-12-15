@@ -41936,6 +41936,79 @@
       "verification": [
         "computations/verify_planar_incident_lines.py"
       ]
+    },
+    {
+      "id": "FINITE-AXIS-SMALL-PIECES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定軸の四辺有限Frobenius部分で三位置対称は次元54以下、二元商は58以下、両者の外でモナドが束にならない部分は59以下。",
+      "proof": "sections/finite_axis_size.tex:lem:finite-axis-small-pieces",
+      "dependencies": [
+        "sections/finite_three_slot_evaluations.tex:thm:finite-three-slot-evaluations",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/binary_linear_complex.tex:thm:binary-linear-complex",
+        "sections/finite_symmetric_instanton_monad.tex:thm:finite-symmetric-instanton-monad",
+        "sections/finite_instanton_sheaf_boundary.tex:thm:finite-instanton-sheaf-boundary",
+        "sections/finite_rank_ten_instanton_boundary.tex:thm:finite-rank-ten-instanton-boundary",
+        "sections/ternary_point_subalgebras.tex:thm:finite-frobenius-low-opposite-as",
+        "sections/finite_reflection_curve_sheaf.tex:lem:finite-quartic-point-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the uses of the rank hypothesis, then count choices of the support, the acyclic sheaf, the pencil and two frames."
+      }
+    },
+    {
+      "id": "FINITE-AXIS-SIZE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定軸の四辺有限Frobenius部分は射影次元59の局所完全交叉で、双対化層は自明である。",
+      "proof": "sections/finite_axis_size.tex:thm:finite-axis-size",
+      "dependencies": [
+        "sections/finite_axis_size.tex:lem:finite-axis-small-pieces",
+        "sections/finite_two_mark_overlap.tex:prop:finite-axis-differential",
+        "sections/reversible_component.tex:thm:reversible-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the alternating sign of the bundle pairing, a regular sequence of one hundred equations and adjunction."
+      }
+    },
+    {
+      "id": "FINITE-AXIS-INDEPENDENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限な標準有限Frobenius一般点で反対同定は片側だけには存在しない。",
+      "proof": "sections/finite_axis_size.tex:cor:finite-axis-independent",
+      "dependencies": [
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/finite_axis_size.tex:thm:finite-axis-size",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the projective dimensions 74 and 75 before imposing all-degree AS regularity."
+      }
+    },
+    {
+      "id": "REFLECTION-ANTICANONICAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転成分の一辺表示で全AS点にわたりWalsh交叉は反標準因子で、階数45の行列式で重複度1を含め決まる。",
+      "proof": "sections/reflection_anticanonical.tex:thm:reflection-anticanonical",
+      "dependencies": [
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-singular",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/reflection_period_separation.tex:lem:reflection-half-turn-tangent",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/reflection_clean_intersection.tex:thm:reflection-clean-intersection",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor",
+        "sections/reflection_local_equations.tex:lem:reflection-simple-torsion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two determinant lines and the transverse derivative removing two-torsion."
+      },
+      "verification": [
+        "computations/verify_reflection_anticanonical.py"
+      ]
     }
   ]
 }
