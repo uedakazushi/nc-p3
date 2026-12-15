@@ -37570,6 +37570,97 @@
       "verification": [
         "computations/verify_positive_rank_recognition.py"
       ]
+    },
+    {
+      "id": "EDGE-TWELVE-SPECIALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全十五式が独立で共通因子がなければ三点四次式から外側枠を除いて一辺を復元でき、二位置の特殊化と一位置の特殊化が同値。",
+      "proof": "sections/edge_triple_quartics.tex:thm:edge-twelve-specialization",
+      "dependencies": [
+        "sections/edge_triple_quartics.tex:lem:edge-pfaffian-frame",
+        "sections/edge_triple_quartics.tex:lem:edge-quartic-rows",
+        "sections/edge_plucker_presentations.tex:thm:edge-plucker-presentations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Recover the Pfaffian quotient from contraction and solve for the rows over the complement of the base locus."
+      }
+    },
+    {
+      "id": "PFAFFIAN-HYPERPLANE-FRAME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Pfaffian三次形式の超平面切断の同型は六空間の射影同型から一意に来る。",
+      "proof": "sections/edge_triple_quartics.tex:lem:pfaffian-hyperplane-frame",
+      "dependencies": [
+        "sections/edge_triple_quartics.tex:lem:edge-pfaffian-frame"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Recover the open space of stars of dimension three and extend sections over the radical."
+      }
+    },
+    {
+      "id": "PFAFFIAN-CUT-QUADRICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "指定した二つの次元条件の下で線型切断の最大特異成分は整なGrassmann切断で、その二次式と一次係数関係は十五次元と三十五次元。",
+      "proof": "sections/edge_triple_quartics.tex:lem:pfaffian-cut-quadrics",
+      "dependencies": [
+        "PFAFFIAN-HYPERPLANE-FRAME",
+        "sections/edge_triple_quartics.tex:lem:edge-pfaffian-frame"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use transversality, Kodaira vanishing and successive nonzerodivisors. Account for rank-four normals."
+      }
+    },
+    {
+      "id": "PFAFFIAN-CUT-LIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同条件で欠けた方向の偏微分と全三次形式を一意に延長でき、付値環上でも表示が延びる。",
+      "proof": "sections/edge_triple_quartics.tex:lem:pfaffian-cut-lift",
+      "dependencies": [
+        "PFAFFIAN-CUT-QUADRICS",
+        "sections/edge_triple_quartics.tex:lem:edge-pfaffian-frame"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The syzygies span the normal quotient at each transverse point. Coefficient equations are split injections."
+      }
+    },
+    {
+      "id": "EDGE-TWELVE-CUT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "独立四次式十三以上、または九以上で指定の次元条件を満たすとき、共通因子なしなら関係数の変化を含め一位置で分離と特殊化を判定できる。",
+      "proof": "sections/edge_triple_quartics.tex:thm:edge-twelve-hyperplane",
+      "dependencies": [
+        "EDGE-TWELVE-SPECIALIZATION",
+        "PFAFFIAN-CUT-QUADRICS",
+        "PFAFFIAN-CUT-LIFT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "A pencil consisting of rank-two normals would force a third independent relation. Slice the generic image by Bertini."
+      }
+    },
+    {
+      "id": "EDGE-TWELVE-AS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限AS辺と偏極比の二乗の一次コホモロジーが二次元以下の曲線辺を含む範囲で三点の式と共通62評価が使える。",
+      "proof": "sections/edge_triple_quartics.tex:cor:edge-twelve-hyperplane",
+      "dependencies": [
+        "EDGE-TWELVE-CUT",
+        "sections/edge_triple_quartics.tex:cor:edge-twelve-as",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/universal_edge_extension.tex:cor:universal-edge-determinant",
+        "sections/maximal_minor_profile.tex:thm:edge-minor-six",
+        "sections/edge_twenty_four.tex:cor:edge-24-specialization"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the quartic minor formula and one-edge descent. The lower bound concerns homogeneous frame invariants only."
+      }
     }
   ]
 }
