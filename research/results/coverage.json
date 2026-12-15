@@ -42353,6 +42353,165 @@
         "date": "2026-12-15",
         "scope": "Use the degree-one pencil on the residual curve and invariance of the component degrees."
       }
+    },
+    {
+      "id": "SEXTIC-FOUR-EIGENLINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面六次で全位置に平面三次がなく、不変直線との接合が四単点で交差比が異なるとき、混合行列の固有基底は接合四対から決まる。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-four-eigenlines",
+      "dependencies": [
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw",
+        "sections/sextic_invariant_multiplicity.tex:cor:sextic-residual-pencil"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the simple projection and the first order normal terms at the four points."
+      }
+    },
+    {
+      "id": "SEXTIC-TRANSPORT-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "この四対の連続する二列は同じ三重固有値型か、交差比が符号で異なる交互二列に限る。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-transport-rank",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:lem:sextic-four-eigenlines"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Interpolate both mixed cubic overlaps, including every rank drop of the eight-row matrix."
+      },
+      "verification": [
+        "python3 computations/verify_sextic_cross_ratios.py"
+      ]
+    },
+    {
+      "id": "SEXTIC-TRIPLE-EIGENVALUE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "この四対では三重固有値型は起こらない。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-triple-eigenvalue",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:lem:sextic-transport-rank"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two cubic ambiguities after shearing the normal terms."
+      }
+    },
+    {
+      "id": "SEXTIC-HORIZONTAL-POLES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交差比が異なるとき残余の水平成分は直線である。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-horizontal-poles",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:lem:sextic-triple-eigenvalue",
+        "sections/sextic_cross_ratios.tex:lem:sextic-transport-rank",
+        "sections/curve_graph_pure_exclusion.tex:thm:four-shift-line-pbw",
+        "sections/sextic_invariant_multiplicity.tex:cor:sextic-residual-pencil"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compute the four linear pole equations over the full open parameter set."
+      },
+      "verification": [
+        "python3 computations/verify_sextic_cross_ratios.py"
+      ]
+    },
+    {
+      "id": "SEXTIC-DISTINCT-CROSS-RATIOS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面六次の平面三次なし、四単点で交差比が異なる場合の全類は六直線族 p≠0,±1 modulo 符号。周期は p²=-1 で1、他で2。",
+      "proof": "sections/sextic_cross_ratios.tex:thm:sextic-distinct-cross-ratios",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:lem:sextic-horizontal-poles",
+        "sections/sextic_cross_ratios.tex:lem:sextic-four-eigenlines",
+        "sections/split_point_pencils.tex:thm:split-point-pencils",
+        "sections/split_point_pencils.tex:prop:split-simple-four-roots"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Verify PBW, all dual pairings and both quartic pencils, then account for axis exchange and label permutations."
+      },
+      "verification": [
+        "python3 computations/verify_sextic_cross_ratios.py"
+      ]
+    },
+    {
+      "id": "SEXTIC-MARKED-EMBEDDINGS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全位置で平面三次がない局所平面六次の接合は平面束にも埋め込まれ、残余上の射影束の二次切断は底から来る。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-marked-embeddings",
+      "dependencies": [
+        "sections/sextic_invariant_multiplicity.tex:lem:sextic-four-directions",
+        "sections/sextic_cross_ratios.tex:lem:sextic-four-eigenlines",
+        "sections/sextic_invariant_multiplicity.tex:cor:sextic-residual-pencil"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check triple points and the possibility of two doubled vertical lines."
+      }
+    },
+    {
+      "id": "SEXTIC-PROJECTIVE-CONTACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ六次の接合の二つの埋込みは射影同値でない。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-projective-contact",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:lem:sextic-marked-embeddings",
+        "sections/sextic_cross_ratios.tex:lem:sextic-four-eigenlines"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the quadratic sections and diagonalize on a smooth quadric."
+      }
+    },
+    {
+      "id": "SEXTIC-JET-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ六次で接合が非被約なら混合行列は規格化後全位置共通で恒等との差は階数一以下。",
+      "proof": "sections/sextic_cross_ratios.tex:lem:sextic-jet-transport",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:lem:sextic-projective-contact",
+        "sections/sextic_cross_ratios.tex:thm:sextic-distinct-cross-ratios"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check all four partitions by ideal membership over QQ, adjoining the inverse of the excluded slopes product."
+      },
+      "verification": [
+        "python3 computations/verify_sextic_nonreduced.py"
+      ]
+    },
+    {
+      "id": "SEXTIC-NO-PLANE-CUBIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全位置で平面三次がない局所平面六次AS点グラフでは多重接合もなく、全てが六直線族である。",
+      "proof": "sections/sextic_cross_ratios.tex:thm:sextic-no-plane-cubic",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:thm:sextic-distinct-cross-ratios",
+        "sections/sextic_invariant_multiplicity.tex:cor:sextic-residual-pencil",
+        "sections/sextic_cross_ratios.tex:lem:sextic-projective-contact",
+        "sections/sextic_cross_ratios.tex:lem:sextic-jet-transport",
+        "sections/sextic_cross_ratios.tex:lem:sextic-triple-eigenvalue"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check both cases of the rank-one correction and the immersion at the multiple point."
+      }
+    },
+    {
+      "id": "SEXTIC-GRADED-FIBRE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "六直線族で通常表示のある添字類は一つ。その通常graded同型類は結線の互換と四巡回による二つ。",
+      "proof": "sections/sextic_cross_ratios.tex:cor:sextic-graded-fibre",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:thm:sextic-no-plane-cubic",
+        "sections/sextic_cross_ratios.tex:thm:sextic-distinct-cross-ratios",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the lift of the Klein group, conjugation by relative scales, and the two classes of permutations."
+      }
     }
   ]
 }

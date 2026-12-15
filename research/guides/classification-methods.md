@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 六直線族
+
+[接合の埋込みと交差比](../../sections/sextic_cross_ratios.tex)で、全位置で平面三次を含まない局所平面六次を決定する。接合の被約性は結論であり、入力には課さない。添字保持同型では符号、周期判定では逆数を使う。
+
 ### 六次の不変直線
 
 全位置で平面三次がない局所平面六次では、[一次近傍と混合項の比較](../../sections/sextic_invariant_multiplicity.tex)により不変直線が単純である。そこから残余を射影すると一成分を除いて直線に限られる。
