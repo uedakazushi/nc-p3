@@ -1,0 +1,124 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四本の三割線から二つの平方への有限射影}
+\label{sec:two-mark-square-projection}
+
+九相手を得るために必要な次元差を二式で確保する。
+三段目の任意の行列の持上げと四段目の全切断は使わない。
+
+\begin{theorem}[二式の階数四の自由加群]\label{thm:two-mark-square-projection}
+補題\ref{lem:two-mark-line-sum}の表示が全四位置で成立する底を取り、
+三段目の解空間を $\mathcal K$、その次元を $d$ とする。
+四段目の斉次二次写像 $Q_4$ の出力の二つの線型座標と $\mathcal K$ 内の二平面を選び、
+その平面に沿った商と両座標を合わせると、階数4の有限平坦射
+\[
+            \mathcal K\longrightarrow (\mathcal K/k^2)\times\mathbb A^2
+\]
+となる。従って全出力を指定した各繊維から $\mathcal K/k^2$ への射は有限で、
+各点の上の長さは4以下、全繊維の次元は $d-2$ 以下である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:two-mark-full-kernel}の記号で $p_*$ を $p$ とし、
+$\psi,\theta,\phi,\rho$ は行とする。
+$A,B,C,D$ の各スカラー部分を引けば順に
+$e\psi,w\theta,\xi r\phi,\zeta p\rho$ である。
+$\sigma=\psi w,\epsilon=\theta e$ は非零で、定理\ref{thm:two-simple-block-products}より
+\[
+ [C,D]=-\epsilon r\rho+\sigma p\phi,
+ \quad g=r\theta,\quad f^t=\psi^t\phi,\quad i=e\rho,\quad h=wp^t .
+\]
+$v=e/\epsilon+w/\sigma,\ u=\psi/\sigma+\theta/\epsilon$ とし、次の二方向を取る。
+\[
+\begin{array}{c|cc}
+ &U&V\\ \hline
+ X_x&(x^tr)(I+w\theta/\sigma)&(x^tp)(I+w\theta/\epsilon)\\
+ Z_z&(\phi z)(I+e\psi/\epsilon)&(\rho z)(I+e\psi/\sigma)\\
+ Y_y&\xi(y^tv)(r\phi-(\phi r)I)&0\\
+ T_t&0&\zeta(ut)(p\rho-(\rho p)I)
+\end{array}
+\]
+$Y,T$ の非零成分から独立である。
+
+\paragraph{三段目}
+定理\ref{thm:marked-point-commutators}の交換子に
+定理\ref{thm:two-simple-block-products}の表示を入れる。
+$q$ の位置が0または2の式は $[A,Z_z]=[X_x,B]=0$ と
+$jT_t=lY_y=Y_y m=T_t k=0$ から従う。後者には
+$j,l$ の行が $\rho,\phi$ の倍、$m,k$ の列が $r,p$ の倍であることを使った。
+残りの二式は次の通りである。
+\[
+\begin{aligned}
+ x^t[C,T_t]z+(x^tr)\theta Z_z t-(\psi X_x t)(\phi z)&=0,\\
+ x^t[Y_y,D]z+(y^t X_x e)(\rho z)-(x^t p)y^t Z_z w&=0 .
+\end{aligned}
+\]
+$U$ の第一式は $\theta+\psi$、$V$ の第二式は $e+w$ を使う同項の相殺である。
+$U$ の第二式では交換子が $(y^tv)[C,D]$、
+$V$ の第一式では $(ut)[C,D]$ となり、残る二項がその負を与える。
+よって二方向は $\mathcal K$ に入る。
+
+\paragraph{二つの係数}
+四段目の斉次項は $y^t[X_x,Z_z]t+x^t[Y_y,T_t]z$ である。
+$\alpha U+\beta V$ 上で $x,z$ の係数を基底
+$r\phi,p\rho,r\rho,p\phi$ で取る。第二交換子は $[C,D]$ の倍なので、
+最初の二係数は第一交換子だけで決まり、順に
+\[
+ \alpha^2 J,\quad \beta^2 J,\qquad
+ J=\frac{[w\theta,e\psi]}{\sigma\epsilon}
+   =\frac{\epsilon w\psi-\sigma e\theta}{\sigma\epsilon}\ne0 .
+\]
+両方に $J$ を1に送る線型汎関数を施す。
+補空間の座標と二つの出力を係数環に移せば、
+$\alpha,\beta$ に関する二式の最高次項は $\alpha^2,\beta^2$ となる。
+次数順の単項式順序でこれらは互いに素であり、首係数が1なので、
+係数環上で $1,\alpha,\beta,\alpha\beta$ が自由基底となる。
+全出力を指定すればこの加群の商になるので各上界が従う。
+追加の式を課した後の平坦性は主張しない。
+
+\path{computations/verify_two_square_projection.py} は三次正方行列で三段目の
+全32成分と上記二係数を照合する。両列基底で
+$\epsilon=-\xi\zeta\phi p,\ \sigma=-\xi\zeta\rho r$ とし、
+有理数上の恒等式をこの二つの単元と行基底の行列式の非零域で用いる。
+固有値の差は分母にしない。
+\end{proof}
+
+\begin{corollary}[核次元が跳ぶ底での相対版]\label{cor:two-mark-square-relative}
+前定理の四位置の表示とその恒等式をスキーム上で与え、
+二組ずつの列と行が基底で、$\sigma,\epsilon,\xi,\zeta$ が単元とする。
+三段目の解スキームは底上局所的に二変数のアフィン空間と残りの線型解スキームの積となり、
+二出力を使う同じ射は核次元の一定性や底の被約性を仮定せず有限自由で階数4である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:two-mark-square-projection}の表で $U$ の $Y$ と $V$ の $T$ は
+各幾何学的点で零でない。各々の一成分が単元となる開集合で、この二成分を
+零とする補空間を三十二変数の中で取れる。二方向は底上で三段目を恒等的に消すので、
+三段目のイデアルは補空間の線型式だけで生成される。$J$ の座標も同様に選び、
+この残りの線型解の座標環上で同じ二つの首項による除法を使えばよい。
+\end{proof}
+
+\begin{corollary}[二式だけからの九正則性]\label{cor:two-mark-square-nine}
+未知の一般有限非対称AS成分の幾何学的一般点で全許容組の $\delta$ は1であり、
+各印の許容相手は九つである。
+\end{corollary}
+\begin{proof}
+$\delta\ne1$ なら定理\ref{thm:two-mark-four-trisecants}と
+補題\ref{lem:two-mark-line-sum}で四位置の表示がある。
+底の上界を確認する。$A=cI+e\psi,B=bI+w\theta$ は各四自由度以下で、
+$S=cB+bA-bcI$ も決まる。$C,D,R$ でも同様である。
+定理\ref{thm:two-simple-block-products}の二積の第一から
+\[
+ \det R/\det(CD)=\det S/\det(AB)
+ =1-\frac{\sigma\epsilon}{(c+\psi e)(b+\theta w)} .
+\]
+右辺は $c$ だけを動かしても非定数なので合わせて十五自由度以下である。
+$gi=R-CD$ は非零で、$g,i$ はそれぞれ列方向と行方向を含めて
+$g=r\theta, i=e\rho$ の形を持つため、固定した四行列の下では逆倍率しか残らない。
+実際、$e,\theta$ の方向は $A,B$ で決まり、$r,\rho$ の方向は積で決まる。
+$h^tf^t=R-DC$ も同様である。$j,k,l,m$ は隣接式から戻る。
+従って底は十七次元以下である。
+
+補題\ref{lem:two-mark-full-kernel}から $d\le10$ なので、
+定理\ref{thm:two-mark-square-projection}により補完は八次元以下である。
+全体で $17+8=25$ となり系\ref{cor:two-simple-dimension}の下界26に反する。
+従って $\delta=1$ である。定理\ref{thm:two-mark-all-spectra}で重み $c_{pq}$ は
+許容組の指示関数となり、定理\ref{thm:two-mark-exterior-weights}で行和は9である。
+\end{proof}

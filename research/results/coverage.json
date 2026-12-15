@@ -42798,6 +42798,112 @@
         "date": "2026-12-15",
         "scope": "Check both orders of propagation by adjacent vanishing. This still uses the nine-partner inputs and both evaluation bounds."
       }
+    },
+    {
+      "id": "TWO-MARK-SQUARE-PROJECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四位置の和の表示で三段目の解空間から二方向を除き四段目の二出力で置換すると有限自由で階数4。",
+      "proof": "sections/two_mark_square_projection.tex:thm:two-mark-square-projection",
+      "dependencies": [
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-full-kernel",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use only the two indicated directions and primitive leading squares. After the remaining equations the length bound, not flatness, persists."
+      },
+      "verification": [
+        "python3 computations/verify_two_square_projection.py"
+      ]
+    },
+    {
+      "id": "TWO-MARK-SQUARE-RELATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二平方の射影は核次元が跳ぶ底でも基底と単元の仮定のもと局所的に有限自由。",
+      "proof": "sections/two_mark_square_projection.tex:cor:two-mark-square-relative",
+      "dependencies": [
+        "sections/two_mark_square_projection.tex:thm:two-mark-square-projection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Split the two directions in the ambient linear space before forming the possibly non-flat kernel scheme."
+      }
+    },
+    {
+      "id": "TWO-MARK-SQUARE-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全三段解の持上げを使わず二平方の射影だけでδ=1と各印の九相手を導く。",
+      "proof": "sections/two_mark_square_projection.tex:cor:two-mark-square-nine",
+      "dependencies": [
+        "sections/finite_two_mark_four_lines.tex:thm:two-mark-four-trisecants",
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-full-kernel",
+        "sections/two_mark_square_projection.tex:thm:two-mark-square-projection",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-all-spectra",
+        "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-exterior-weights"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Bound the base by 17, use the kernel bound 10 and two independent outputs, then apply the weight sum."
+      }
+    },
+    {
+      "id": "AS-WINDOW-MODALITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全安定群次元で軌道次元を引いた上界は15。全AS軌道を代表する構成可能集合の最小次元は15。",
+      "proof": "sections/orbit_sample_projection.tex:thm:as-window-modality",
+      "dependencies": [
+        "sections/positive_rank_recognition.tex:cor:all-rank-recognition",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/global_window_symmetry.tex:prop:closed-high-symmetry",
+        "sections/global_window_symmetry.tex:thm:period-symmetry-bounds",
+        "sections/quantum_universal_chambers.tex:thm:quantum-universal-chambers",
+        "sections/central_pbw_components.tex:thm:central-pbw-ore-two-unit-layer",
+        "sections/central_pbw_components.tex:thm:central-pbw-resonant-two-charts",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_common_orbits.tex:thm:polynomial-minimum-orbit"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check closed orbits by quotient dimension and nonclosed ones over quantum and polynomial backgrounds. Obtain representatives by slicing each stabilizer stratum."
+      }
+    },
+    {
+      "id": "ORBIT-SAMPLE-JOIN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "代表の閉包と全体の結合を中心が避ける射影で軌道閉包包含を検出できる。",
+      "proof": "sections/orbit_sample_projection.tex:lem:orbit-sample-join",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Only one singleton fibre on each target orbit is needed. Projective images of closed sets are closed."
+      }
+    },
+    {
+      "id": "FORTY-SEVEN-EVALUATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "整数47評価で全AS辺に共通の十二次式の核による添字保持同型、特殊化、最小周期の判定ができる。",
+      "proof": "sections/orbit_sample_projection.tex:thm:forty-seven-evaluations",
+      "dependencies": [
+        "sections/global_as_orbits.tex:thm:one-slot-isomorphisms",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/orbit_sample_projection.tex:thm:as-window-modality",
+        "sections/orbit_sample_projection.tex:lem:orbit-sample-join",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations",
+        "sections/edge_twelve_quotient.tex:thm:edge-twelve-universal",
+        "sections/edge_surface_twelve.tex:thm:edge-surface-twelve",
+        "sections/positive_rank_recognition.tex:cor:all-rank-recognition"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the sample lemma with dimensions 30 and 15. The integer selection is effective, without a precomputed table or an optimality claim."
+      }
     }
   ]
 }

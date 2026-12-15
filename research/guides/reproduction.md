@@ -4,6 +4,26 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 一括検算後の変更と二平方の検算
+
+`python3 scripts/replay_classification.py --refresh --bind-sources --workers 4 --run /tmp/ncp3-refresh` は空いている新規ディレクトリに84群の記録を作る。入力を変更せず、終了後は次の手順で計画、終了コード、ログと入出力のハッシュを照合する。
+
+```sh
+PYTHONPATH=scripts python3 -P - <<'PY'
+from pathlib import Path
+from replay_classification import ROOT, refresh_plan
+from check_classification_replay import check
+import replay_inputs
+runs = [Path("/tmp/ncp3-refresh")]
+print(check(refresh_plan(), runs))
+print(replay_inputs.compare(ROOT, runs))
+PY
+```
+
+`--refresh` は c6aec8ba 以後の計算変更に対して数学版2384で固定した選択である。変更した検証本体62本、従来の拡張計画での関連呼出元19本、三割線関係3本を含む。将来の追加や動的依存を自動取得する機能ではない。八起点と拡張計画の全群を現行入力で再実行したという意味も持たない。
+
+`python3 computations/verify_two_square_projection.py` は [二方向の表](../../sections/two_mark_square_projection.tex) から三段目32式と四段目の二係数を直接計算する。分母は明記した単元だけである。
+
 ## 二十印の局所グラフ
 
 `python3 computations/verify_nine_extension_graphs.py` で二色の31代表の軌道の大きさの和を包除と比較し、残る二色を全補完する。次数三を許し、[表の順](../../sections/nine_extension_graphs.tex)で補完数は10、1、4、1。従来の `verify_nine_colored_neighbors.py` とは許す次数と拡大条件が異なる。

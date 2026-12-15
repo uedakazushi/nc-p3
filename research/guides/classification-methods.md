@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 全域の代表と47評価
+
+[次元15の代表と共通射影](../../sections/orbit_sample_projection.tex)では各目標軌道に一つだけ射影で分離される点を確保する。47評価で特殊化と同型を検査できる。全枠付き二点の分離が必要なら従来の62評価を使う。共通の整数評価点には停止する選択法があり、評価値だけを比較するのではなく第一枠を動かした像閉包を比較する。
+
 ### 二十印の三経路
 
 [重なりの排除](../../sections/finite_two_mark_overlap.tex)、[二次曲線による二型](../../sections/finite_conic_transport.tex)、[三色を許す四型](../../sections/nine_extension_graphs.tex)は有限非対称の一般点の被覆に至る。最後の経路は九相手を得た後に三色から四色への計算を使わず、代わりに第一拡大の相手数と局所グラフの有限探索を使う。全分類の八起点からの検算計画は第一の経路を保持する。
