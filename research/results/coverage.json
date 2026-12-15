@@ -37310,6 +37310,96 @@
       "verification": [
         "computations/verify_reflection_integral_lines.py"
       ]
+    },
+    {
+      "id": "REFLECTION-THICK-NO-HORIZONTAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非被約な反対曲線では基点自由鉛筆の幾何的一般切断に分割がない。",
+      "proof": "sections/reflection_vertical_cubics.tex:thm:reflection-thick-no-horizontal",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/nonreduced_quartic_pencils.tex:thm:nonreduced-quartic-pencils",
+        "REFLECTION-PRODUCT-LINES",
+        "REFLECTION-REDUCED-TWO-EXITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Count overlap lengths using generic thickness. An overlap of length one would force translation on a multiplicity-one component."
+      }
+    },
+    {
+      "id": "REFLECTION-VERTICAL-CUBICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定非零積の全曲線は両射影で平面三次以下。非被約反対曲線で二平方を除き、高々八点の三次小行列式の最大公約因子で有限性を決定。",
+      "proof": "sections/reflection_vertical_cubics.tex:thm:reflection-vertical-cubics",
+      "dependencies": [
+        "REFLECTION-THICK-NO-HORIZONTAL",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test",
+        "REFLECTION-PRODUCT-DEGREE",
+        "REFLECTION-PRODUCT-BASE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use local common zeros on the scheme. Exclude a plane graph via the generic reducedness of the binary base line."
+      },
+      "verification": [
+        "computations/verify_vertical_cubics.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-NONPLANAR-THIRD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対階数8の反転成分でWalsh外に非平面な既約辺曲線があるのは三捩れの一類だけ。",
+      "proof": "sections/reflection_vertical_cubics.tex:cor:reflection-nonplanar-third",
+      "dependencies": [
+        "REFLECTION-VERTICAL-CUBICS",
+        "REFLECTION-THICK-NO-HORIZONTAL",
+        "REFLECTION-INTEGRAL-DIHEDRAL",
+        "REFLECTION-POLYGON-THIRD",
+        "REFLECTION-POLYGON-LINES",
+        "REFLECTION-REDUCED-TWO-EXITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Separate the base, fixed nonzero products and dominant splittings."
+      }
+    },
+    {
+      "id": "REFLECTION-RIBBON-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二重二次曲線の全同型と周期を二元形式の作用で決定。辺曲線は高々三直線で二本以上なら周期1、一本では両周期が実現する。",
+      "proof": "sections/reflection_vertical_cubics.tex:thm:reflection-ribbon-lines",
+      "dependencies": [
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/nonreduced_quartic_pencils.tex:thm:nonreduced-quartic-pencils",
+        "REFLECTION-THICK-NO-HORIZONTAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize opposite derivations, use a Jacobian for the nilpotent part of multiplication and the double-cover involution for two lines."
+      },
+      "verification": [
+        "computations/verify_vertical_cubics.py"
+      ]
+    },
+    {
+      "id": "REFLECTION-RIBBON-THREE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二重二次曲線の三直線は添字保持一類。射影四位置群は四次対称群で通常五類の中山は恒等二、負恒等二、位数三が一。",
+      "proof": "sections/reflection_vertical_cubics.tex:thm:reflection-ribbon-three",
+      "dependencies": [
+        "REFLECTION-RIBBON-LINES",
+        "REFLECTION-INTEGRAL-FIBERS",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the determinant-normalized quadratic action and the sign on the nilpotent summand in the cyclic trace."
+      },
+      "verification": [
+        "computations/verify_vertical_cubics.py"
+      ]
     }
   ]
 }

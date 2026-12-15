@@ -11,9 +11,12 @@ import sys
 import tempfile
 import time
 
+import replay_inputs
+
 from classification_dependencies import DEFAULT_ROOT as ROOT, ROOTS, trace
 
 SUPPLEMENTS = (
+    'cor:reflection-nonplanar-third', 'thm:reflection-ribbon-three',
     'thm:reflection-dihedral-scheme', 'cor:reflection-polygon-quartic',
     'thm:reflection-polygon-vertical', 'thm:reflection-additive-vertical',
     'thm:reflection-polygon-third',
@@ -136,11 +139,19 @@ def main():
     parser.add_argument('--run', type=Path, help='create a fresh directory for logs and reports')
     parser.add_argument('--only', action='append', help='select one group by name, repeatable')
     parser.add_argument('--extended', action='store_true', help='follow statement references recursively and include block scripts')
+    parser.add_argument('--bind-sources', action='store_true',
+                        help='compare local calculation inputs before and after the run')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('roots', nargs='*', help='default: all eight review roots')
     args = parser.parse_args()
     if not __debug__ or os.getenv('PYTHONOPTIMIZE'):
         parser.error('enable Python assertions')
+    if args.bind_sources:
+        if args.run is None:
+            parser.error('--bind-sources requires --run')
+        for tree in ('computations', 'scripts'):
+            if (ROOT / tree) in (args.run.resolve(), *args.run.resolve().parents):
+                parser.error('keep the output directory outside the input trees')
     groups = review_plan(args.roots or ROOTS, args.extended)
     if args.only:
         missing = sorted(set(args.only)-groups.keys())
@@ -153,6 +164,8 @@ def main():
         return
     directory = args.run.resolve()
     directory.mkdir()
+    if args.bind_sources:
+        before = replay_inputs.begin(ROOT, directory)
     (directory/'plan.json').write_text(plan)
     print(len(groups), 'groups', sum(map(len, groups.values())), 'commands',
           sha256(plan.encode()).hexdigest(), flush=True)
@@ -176,6 +189,8 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(run, sorted(groups)))
+    if args.bind_sources:
+        replay_inputs.finish(ROOT, directory, groups, before)
     print('Groups with zero exit status:', sum(results), '/', len(results))
     sys.exit(not all(results))
 

@@ -7,6 +7,44 @@ from tempfile import TemporaryDirectory
 from classification_dependencies import DEFAULT_ROOT, ROOTS, trace
 from check_classification_replay import check
 from replay_classification import jobs, review_plan
+import replay_inputs
+
+
+def check_binding():
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for p in ('computations', 'scripts', 'run'):
+            (root / p).mkdir()
+        for name in ('requirements.txt', 'requirements-symbolic.txt', 'scripts/helper.py',
+                     'computations/trial.py', 'computations/data.json'):
+            (root / name).write_text('initial')
+        run = root / 'run'
+        plan = {'trial': [['computations/trial.py']]}
+        for name, data in [('plan.json', json.dumps(plan)), ('trial.json', '[0]'), ('trial.log', 'ok')]:
+            (run / name).write_text(data)
+        inputs = replay_inputs.begin(root, run)
+        helper = root / 'scripts/helper.py'
+        helper.write_text('changed')
+        try:
+            replay_inputs.finish(root, run, plan, inputs)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('mid-run input change accepted')
+        helper.write_text('initial')
+        replay_inputs.finish(root, run, plan, inputs)
+        assert replay_inputs.compare(root, [run])['files'] == 5
+        for p in (helper, root / 'computations/data.json', run / 'inputs.json',
+                  run / 'plan.json', run / 'trial.log', run / 'trial.json'):
+            old = p.read_text()
+            p.write_text(old+' ')
+            try:
+                replay_inputs.compare(root, [run])
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('source or output change accepted: '+str(p))
+            p.write_text(old)
 
 
 def check_logs():
@@ -127,6 +165,7 @@ def main():
     extended = review_plan(ROOTS, extended=True)
     assert {'verify_scalar_quarter_witness', 'verify_bell_eighth_intrinsic'} <= set(extended)
     assert 'verify_trisecant_common_quadric_locus' in extended
+    assert 'verify_vertical_cubics' in extended
     assert 'verify_reflection_integral_lines' in extended
     assert 'verify_reflection_product_degree' in extended
     assert 'verify_finite_ternary_twists' in extended
@@ -160,6 +199,7 @@ def main():
     assert {'verify_septic_twist_classes', 'verify_rank_fifteen_covers',
             'verify_third_rectangle_frames', 'verify_rank_fifteen_oriented_eighth_cut',
             'verify_klein_polystable_limits'} <= extended.keys() - primary.keys()
+    check_binding()
     check_logs()
     print('PASS: eight roots, comparison, contextual checks, script paths and replay records.')
     print('No inference about unstated dependencies or validity of proofs.')

@@ -313,13 +313,18 @@ quartic_plane_test は呼出元を実行する。Bell の固定出典入力は�
 ライブラリーは呼出元によって検査する。節全体の参照や明記されない前提の監査は別に行う。
 
 ```sh
-python3 scripts/replay_classification.py --extended --workers 3 --run /tmp/nc-p3-expanded
-python3 scripts/check_classification_replay.py --extended /tmp/nc-p3-expanded
+python3 scripts/replay_classification.py --extended --bind-sources --workers 3 --run /tmp/nc-p3-expanded
+python3 scripts/check_classification_replay.py --extended --bind-sources /tmp/nc-p3-expanded
 ```
 
 複数の再現先を渡す場合は修正分を後ろに置く。照合器は現行のコマンド表を作り直し、
 全コマンドと終了状態、空ログ、診断行を検査し、以前の失敗と再検算を区別して返す。
-対応するソースや外部ソフトの版は別に照合する。八項目だけなら両方で `--extended` を省く。
+両コマンドで --bind-sources を指定すると、computations と scripts 以下のキャッシュを除くファイル、
+二つの requirements ファイルについて、実行前後と照合時の SHA-256 を比較する。
+照合時にはコマンド表・各ログ・終了記録も完了時のハッシュと比較する。
+実行ごとに inputs.json と completed.json が必要になるため、同一のローカル入力群で再現する。
+旧記録を含めてコマンドとログだけを照合する場合はこの指定を省く。
+実行中の一時的な書換えや外部ソフトの版・数学的な証明範囲は別に確認する。八項目だけなら両方で `--extended` を省く。
 同じ保存先を再利用しない。巨大な実行ログはリポジトリに収録しない。
 
 `python3 computations/verify_walsh_symmetric_windows.py` は階数14の $H^2=4$ において
@@ -396,6 +401,8 @@ verify_elliptic_quintic_as と verify_elliptic_quintic_koszul を使う。
 一般の二元判定では二つの向きをそれぞれ試す。
 
 ## 四辺有限の二十点と二印の検算
+
+python3 computations/verify_vertical_cubics.py は[固定積の平面三次式](../../sections/reflection_vertical_cubics.tex)について二重二次曲線上の四鉛筆と全分岐点を有理数に四乗根を加えた体で検算し、三直線での安定群24元と五共役類、一次中山の三種の特性多項式を確認する。任意の曲線での三次式の適用条件と全分割の復元は本文を参照する。
 
 python3 computations/verify_reflection_integral_lines.py は[整な反対曲線](../../sections/reflection_integral_lines.tex)の二面体型の全共役、分岐と節点での局所式、および[環状境界](../../sections/reflection_reduced_lines.tex)の四点判定と三捩れの両端を検算する。係数は整数、有理数、四乗根・六乗根の体を用いる。支配分割の尽性、最高直線の倍率と垂直分割は本文の証明による。
 

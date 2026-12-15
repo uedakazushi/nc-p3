@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import re
 
-from replay_classification import ROOTS, review_plan
+from replay_classification import ROOT, ROOTS, review_plan
+import replay_inputs
 
 
 # In particular, Singular diagnostics can be present even on status zero.
@@ -64,10 +65,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('runs', type=Path, nargs='+', help='directories in run order, corrections last')
     p.add_argument('--extended', action='store_true')
+    p.add_argument('--bind-sources', action='store_true',
+                   help='require every run to match the local inputs and stored output hashes')
     p.add_argument('--root', action='append', help='select a result or label instead of the eight defaults')
     args = p.parse_args()
     plan = review_plan(args.root or ROOTS, args.extended)
-    print(json.dumps(check(plan, args.runs), indent=2))
+    bound = replay_inputs.compare(ROOT, args.runs) if args.bind_sources else None
+    result = check(plan, args.runs)
+    if bound is not None:
+        result['binding'] = bound
+        result['scope'] = ('Command, log and local input checks only. External tools, '
+                           'runtime and mathematical scope require independent review.')
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == '__main__':
