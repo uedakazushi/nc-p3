@@ -1,0 +1,231 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{低次Extと成長による全次数認識}
+\label{sec:depth-growth-recognition}
+この節の $B$ は標準有限Frobenius検査を通った二次窓の折り畳みで、
+$S=B/B_+=k^r$、通常は $r=4$ とする。二周期表示の $r=2$ でもよい。
+$V=B_1$、二次関係を $R$ と書き、経路のテンソル積は $S$ 上で取る。
+$E^j_R$ を右加群での $\underline{\operatorname{Ext}}^j_B(S,B)$、
+$E^j_L$ を左加群での対応物とする。添字の $R$ は右側を表す。
+
+\begin{theorem}[中間ホモロジーによる成長の下界]\label{thm:depth-growth-gap}
+全次数の標準Koszul左右AS正則性は
+\[
+ E^0_L=E^1_L=E^0_R=E^1_R=E^2_R=0,\qquad
+                  \operatorname{GKdim}B<5
+\]
+と同値である。左右を交換してもよい。上の五つの消滅のもとで非正則なら、
+ある $m$ が存在して全ての $n\ge m$ で
+\[
+ \dim_k B_n\ \ge\ r\binom{n+3}{3}+\binom{n-m+4}{4}.
+\]
+Noether性も中心有限性もここでは要らない。
+\end{theorem}
+\begin{proof}
+右標準複体を $K^R$ とする。位置0のホモロジーは $S$ であり、
+位置1は二次表示により完全である。有限Frobenius対合により位置4と3の
+ホモロジーは次数移動と頂点の置換を除いて $E^0_L,E^1_L$ である。
+実際、左標準複体の位置0から2までを環に値を取って双対化すればよい。
+その部分は単純の射影解消の冒頭として使え、最高テンソルを相補的長さに分ける
+完全対合で転置微分は右標準複体の微分となる。よって両位置とも完全である。
+
+$M=\operatorname{coker}(K^R_3\to K^R_2)$ は右射影解消
+\[
+             0\to K^R_4\to K^R_3\to K^R_2\to M\to0
+\]
+を持つ。右側三消滅と二つの短完全列から
+$\underline{\operatorname{Hom}}_B(S,M)=0$ となる。
+従って $M$ の部分加群 $T=H_2(K^R)$ にも右ソクルがない。
+$T_m\ne0$ ならその非零斉次元に少なくとも一つの矢を右から掛けて
+非零にできる。反復して全ての $j\ge m$ で $\dim T_j\ge1$ を得る。
+$H$ を全頂点のHilbert級数とするとEuler式は
+\[
+                     (1-t)^4H_B(t)=r+H_T(t)
+\]
+である。これで表示した評価が従い、累積次元は五次以上の成長を持つ。
+従って成長の仮定のもとでは $T=0$ である。右標準複体の完全性から
+単純間のTorは対角に集中し、左の極小解消も線型となる。
+有限Frobenius対合で両側のAS双対性が従い、長さ4のKoszul双加群解消と
+非零な第四Torから大域次元は4である。逆はAS条件と標準Hilbert級数による。
+\end{proof}
+
+\begin{corollary}[中心四元上の射影次元の飛躍]\label{cor:central-projective-gap}
+四つの正次数斉次中心元 $h_i$ を取り、
+$P=k[X_1,\ldots,X_4]$ を $X_i\mapsto h_i$ で作用させる。
+$\deg X_i=d_i=\deg h_i$ とし $Q=B/(h_1,\ldots,h_4)$ が有限次元とする。
+次は全て同値である。
+\begin{enumerate}
+\item $B$ は標準Koszul左右AS正則である。
+\item $B$ は $P$ 上自由である。
+\item $\operatorname{Tor}^P_2(k,B)=0$ である。
+\end{enumerate}
+特に有限な場合の射影次元1は生じない。$P\to B$ の単射性も自由階数も
+仮定する必要はない。
+\end{corollary}
+\begin{proof}
+有限性と次数帰納で $B$ は $P$ 上有限であり成長次元は高々4である。
+第一条件なら補題\ref{lem:normal-finite-necessity}の正則列により正のTorは零で、
+次数付き極小解消から自由となる。第二条件なら第三条件は明らかである。
+第三条件なら同じく極小解消により射影次元は高々1となる。
+従って $P_+$ での深さは3以上である。実際、自由表示の短完全列と
+$\operatorname{Ext}^j_P(k,P)=0$ ($j<4$) でよい。
+$P_+$ の中から斉次な長さ3の $B$ 上正則列を選べる。
+各段で深さが正なら有限個の斉次随伴素に $P_+$ はなく、
+各々を避ける斉次元を冪で同次数に揃えて一般線型結合を取ればよい。
+それらは両側の中心正則列であり、各段で正則元の二項解消による環変更を使えば
+左右とも $j<3$ のExtが消える。定理\ref{thm:depth-growth-gap}を適用する。
+\end{proof}
+
+\begin{theorem}[片側だけが有限な場合の二つの深さ]\label{thm:onesided-depth-gap}
+定理\ref{thm:onesided-parameter-cutoff}の重み付き反復Ore拡大 $P$ と
+その斉次準同型 $P\to B$ を取る。$k\otimes_P B$ が有限次元であれば、
+標準Koszul左右AS正則性は次と同値である。
+\[
+ \begin{aligned}
+ &\underline{\operatorname{Ext}}^j_P(k,{}_P B)=0 &&(0\le j<3),\\
+ &\underline{\operatorname{Ext}}^j_{P^{\rm op}}(k,B_P)=0 &&(0\le j<2).
+ \end{aligned}
+\]
+$B$ が右 $P$ 有限である必要はない。左の三消滅は
+$\operatorname{Tor}^P_2(k,B)=0$ で置き換えられる。
+両側有限なら、右の二消滅も同時に $\operatorname{Tor}^P_3(B,k)=0$ で
+置き換えられる。
+\end{theorem}
+\begin{proof}
+まず $P$ 自身の左右の深さは少なくとも4であることを確認する。
+一段 $A\subset A[x;\sigma,\delta]$ で $x$ の個数によるフィルトレーションを取る。
+随伴次数環は $C=A[x;\sigma]$ である。左側で
+$C\otimes_A k=k[x]$ なので誘導した自由解消により
+\[
+ \underline{\operatorname{Ext}}^j_C(k[x],C)
+     =\underline{\operatorname{Ext}}^j_A(k,A)\otimes_A C .
+\]
+ここでは $C$ が両側で $A$ 自由であり、自明加群の解消は各段有限に取れる。
+$k[x]$ の $x$ 倍から誘導される右辺の写像は単射である。
+実際、$A$ 上の解消に $\sigma^{-1}$ 半線型な鎖同型 $f$ を取る
+（極小解消を捩って比較する）。誘導した解消上では
+$b\otimes w\mapsto bx\otimes f(w)$ が持上げになる。
+従って値が $Ax^l$ に入る $A$ 上の余鎖は値が $Ax^{l+1}$ に入る余鎖に移り、
+係数上は $f$ での前合成と $\sigma$ での後合成による同型である。
+短完全列 $0\to k[x](-\deg x)\to k[x]\to k\to0$ から消滅範囲が一つ延びる。
+右側も反対環で同じである。
+
+フィルトレーションから元の環に戻す際は、前段からの誘導解消と
+$x$ 倍の持上げの錐を使う。誘導解消の基底に重み0を与え、
+持上げの始域だけ重みを1増やす。随伴次数で上の鎖写像となるよう
+自由基底ごとに持ち上げられる。実際、次数0で $x$ を取り、
+以後最高部を指定すると鎖写像の誤差は一段低いサイクルとなる。
+随伴次数の誘導解消の完全性でその最高部を順に消せる
+（位置0では増大の核で行う）。従って錐の随伴次数も解消であり、
+双対の随伴次数は有限自由性からその双対である。
+各内部次数では正の生成次数により重みの範囲が有限なので、
+随伴次数の双対で消える位置は元の双対でも消える。
+四段繰り返して深さの主張を得る。
+
+ASなら定理\ref{thm:onesided-parameter-cutoff}の証明により $B$ は左 $P$ 自由である。
+従って左の消滅が従う。右側では $k$ の右 $P$ 自由解消に $B$ を
+テンソルすると $k\otimes_P B$ の右 $B$ 自由解消となる。随伴により
+$\underline{\operatorname{Ext}}^j_{P^{\rm op}}(k,B_P)$ は
+この有限長加群から $B$ への右Extであり、$j<4$ で消える。
+両側有限なら反対環にも自由性を使える。
+
+逆に、まず $E^0_R=E^1_R=0$ を示す。右 $P$ の零次消滅から
+右 $B$ の零次消滅が従う。右 $B$ 線型写像 $B_+\to B$ を $P_+$ に
+引き戻すと、右 $P$ の一次消滅から左乗法で与えられる。
+これを引くと写像は $B_+/P_+ B$ を経由する。この右 $B$ 加群は
+有限長なので $E^0_R=0$ により写像は零である。
+よって左標準複体は上の二位置で完全となる。
+その位置3から位置2への余核は、左 $P$ に制限すると
+左 $P$ 加群 $B$ の有限直和の直和因子からなる長さ2の解消を持つ。
+左三消滅によりこの余核には左 $P$ ソクルがなく、左 $B$ ソクルもない。
+左有限性から成長次元は高々4なので、定理\ref{thm:depth-growth-gap}の
+成長評価を左複体で繰り返して結論を得る。
+
+最後に左の第二Torの消滅からは左射影次元が高々1となり、左三消滅が従う。
+右有限のとき右の第三Torの消滅からは同様に右射影次元が高々2となる。
+ここでは次数付き極小解消と冒頭の深さの計算を使った。必要性は上の自由性による。
+\end{proof}
+
+\subsection{中心交換式から作る六つのサイクル}
+左標準複体 $K_p=B\otimes W_p$ を用いる。$W_0=S,W_1=V,W_2=R$ で、
+$W_3=(V\otimes R)\cap(R\otimes V)$ である。微分 $\partial$ は
+最初の矢を左の係数に掛ける。$\bar K=Q\otimes_B K$ と置く。
+$i$ ごとに最後の一文字を分けて
+\[
+       v_i=\sum_a w_{ia}\otimes a\in K_1,\qquad \partial v_i=h_i
+\]
+とする。和は頂点付きの矢基底にわたり、頂点対角になるように取る。
+各矢 $a$ について
+\[
+      \partial T_i(a)=h_i\otimes a-a v_i,\qquad T_i(a)\in K_2
+\]
+を解く。右辺は中心性でサイクルであり、二次表示の位置1の完全性により
+常に同じ両端と内部次数 $d_i+1$ で解ける。$i<j$ に対し
+\[
+     c_{ij}=\sum_a w_{ja}T_i(a),\qquad
+     \partial c_{ij}=h_i v_j-h_j v_i .
+\]
+よって $\bar c_{ij}$ は $\bar K_2$ のサイクルである。
+
+\begin{theorem}[有限中心商における六組の生成判定]\label{thm:central-six-cycles}
+系\ref{cor:central-projective-gap}の有限商の仮定のもとで、
+標準Koszul左右AS正則性は次の二条件と同値である。
+\begin{enumerate}
+\item $H_1(\bar K)$ は $e_p\bar v_i$ を基底とする。
+\item $H_2(\bar K)$ は $e_p\bar c_{ij}$ で張られる。
+\end{enumerate}
+ここで $p$ は全頂点を動く。第二条件の生成系も成立時には基底となる。
+選択した持上げや方程式の解によらず判定でき、商の次元表もソクルも指定しない。
+\end{theorem}
+\begin{proof}
+中心Koszul複体の外積記号を $u_i$ とし、二重複体
+$K_p\otimes_k\bigwedge^q\langle u_1,\ldots,u_4\rangle$ を取る。
+全微分は $\partial+(-1)^p\delta$、$\delta u_i=h_i$ とする。
+水平を先に取ると位置0は $S$、位置1は零で、$S$ 上で中心微分は零である。
+従って全次数1のホモロジーは $S\otimes_k\langle u_i\rangle$ である。
+実際、水平次数0、垂直次数1の項には第二頁以後の出入りがない。
+その代表および次数2の外積の持上げは
+\[
+ \begin{aligned}
+      &1\otimes u_i-v_i,\\
+      &1\otimes(u_i\wedge u_j)+v_j\otimes u_i-v_i\otimes u_j+c_{ij}.
+ \end{aligned}
+\]
+表示した微分公式でいずれも全サイクルである。各々に左から頂点を掛ける。
+
+垂直を先に取ると第一頁は
+$\operatorname{Tor}_q^P(k,B)\otimes W_p$ である。
+$U=\operatorname{Tor}_1^P(k,B)$ として低次完全列は
+\[
+ H_2(\operatorname{Tot})\longrightarrow H_2(\bar K)
+ \xrightarrow{d_2} U/UB_+
+ \longrightarrow H_1(\operatorname{Tot})\longrightarrow H_1(\bar K)\longrightarrow0 .
+\]
+実際、第二頁の $(0,1)$ は矢の右倍で割った項で、入る微分は
+$(2,0)$ からの一本だけである。両端の比較は垂直次数0を $Q$ に落とす射である。
+第一条件で右端への射が同型、第二条件と全サイクルの表示で左端の射が全射となる。
+従って $U/UB_+=0$ であり、下に有界なので $U=0$ である。
+極小解消から $P$ 上自由で、前系を適用できる。
+
+逆にASなら $K$ が解消であり、水平を先に取ると全ホモロジーは
+$S$ と外積空間との積になる。垂直を先に取れば自由性により $\bar K$ の
+ホモロジーだけが残る。上の全サイクルは水平次数0への射影で外積基底に、
+垂直次数0からの射影で符号を除いて指定した生成系に移る。
+従って両方とも基底である。
+\end{proof}
+
+\begin{corollary}[四次中心での独立な検査]\label{cor:quartic-six-cycles}
+四元が四次なら、元の環では長さ5まで、有限商では長さ13までの計算で
+AS性と商の有限性の同時成立を判定できる。
+\end{corollary}
+\begin{proof}
+商の長さ13が非零なら両方は同時に成立しない
+（補題\ref{lem:normal-finite-necessity}）。零なら全ての商の矢乗法が分かる。
+$T_i$ までの計算には長さ5で足り、$c_{ij}$ の積は商で直接行う。
+定理\ref{thm:central-six-cycles}の第一条件は内部次数4、第二条件は
+内部次数8で指定の類を使い、それ以外は当該ホモロジーの消滅を調べる。
+位置2の最後の検査は内部次数14だが、係数は $Q_{11},Q_{12},Q_{13}=0$
+だけである。従って未切断の長い経路は不要である。
+Walsh成分では定理\ref{thm:walsh-all-quartics}の中心次元と三十五方向を
+保ち、各方向でこの同時判定を使える。系\ref{cor:middle-normal-six}の
+短い判定とは異なる証明で同じ判定結果を得る。
+\end{proof}
