@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 長さ二の共通核
+
+[共通核の階数評価](../../sections/finite_curvilinear_contractions.tex)では `python3 computations/verify_double_site_commuting.py` で三係数と定数項の変動を交換子条件の代入前に検証する。`python3 computations/verify_double_site_blocks.py` は有理数上で両型の Schur 補元、追加の二列と二行、反対位置の共通核と固有方向を照合する。比が零の場合は逆元を使う前に分ける。階数28の一点は閉条件が真であることだけに使う。
+
 ### 長い印の特殊比
 
 [三段目の共通行列](../../sections/long_site_square.tex)は `python3 computations/verify_long_site_square.py` で検査する。比を可逆化し、比1と−1の行列を別に作って全成分を照合する。四頂点では十行の残差と単項式表示の相互包含を確認する。

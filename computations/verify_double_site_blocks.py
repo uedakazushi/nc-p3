@@ -42,6 +42,7 @@ def check(M,N):
 def verify(i):
     L,T,U,W=inputs(i)
     H=system(L,T)[0]
+    assert H.subs({x:1,y:2,z:3,r:2,t:1,a:1,b:2,c:3,f:1,j:2}).rank()==28
     A=reduce_pivots(H,s.Integer(1))
     assert A.shape==(16,16)
     M=reduce_pivots(A,r)
@@ -67,6 +68,14 @@ def verify(i):
     extra=s.Matrix([[2*b*x+(c-a)*z,0,0,0]]) if i==2 else s.zeros(1,4)
     check(M[[k],J],extra+(-i)*((a*p.T).row_join(g*p.T)))
 
+    w=s.Symbol("w")
+    case={j:w**2,a:w*g,b:w*t*z,c:w*t*y if i==1 else w*(f-t*x)}
+    check((q-w*t*p).subs(case),s.zeros(2,1))
+    check(extra.subs(case),s.zeros(1,4))
+    line=v-w*e
+    for op in [U,W,T[1]+w*s.eye(2),T[3].T+r*w*s.eye(2)]:
+        check((op*line).subs(case),s.zeros(2,1))
+
     B=reduce_pivots(H.subs(r,0),s.Integer(1))
     assert B.shape==(16,16)
     C=[6,14,7,15,9,10]
@@ -82,6 +91,19 @@ def verify(i):
     J=[3,6] if i==1 else [2,3]
     check(B[J,C[:4]],s.zeros(2,4))
     check(B[J,C[4:]],(2*p).row_join(-q) if i==1 else s.Matrix([[-z,b],[2*x,c-a]]))
+    # Additional columns on the top eight rows and the two bottom rows.
+    check(B[8:,[8,11]],s.zeros(8,2))
+    check(B[rows,[8,9,11]],s.Matrix([
+        [0,0,-2*a],[-2*y,0,-c],[2*z,0,-b],[0,0,0]]) if i==1 else
+        s.Matrix([[-z,0,-b],[2*x,0,-a-c],[0,0,0],[z,0,-b]]))
+    check(B[J,[8,11]],s.zeros(2,1).row_join(-i*t*B[J,9]/2))
+    def lift(col):
+        return s.Matrix([col[0],col[1],0,col[0]]).T
+    pair=lift(W*v).col_join(j*lift(W*e))
+    check(B[[8,9],[0,1,2,12]],-pair if i==1 else -pair[[1,0],:])
+    # On the common kernel chart d=(w,1), the tail terms cancel.
+    same={a:w*g,b:w*t*z,c:w*t*y if i==1 else w*(f-t*x)}
+    check((q-w*t*p).subs(same),s.zeros(2,1))
     print('PASS: type',i,'over Q, both branches and all selected blocks.')
 
 

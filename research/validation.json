@@ -1,35 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2346,
+  "mathematical_version": 2347,
   "organization_revision": 6,
-  "scope": "有限部の長い印で対合比の共通行列を構成。全非零比で階数六以下の台と四頂点の局所環を決定し、比±1の階数6から9を小行列で再証明。比−1は二枝の共通切断上で比較する。",
+  "scope": "二重点で共通核の三位置連続を排除。節の仮定下の全AS点で共通核は奇数部分の階数24以上を強制し、規格化後の次元は23以下。冪零交換子の式の転置を訂正。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限部の長い印で対合比の共通行列を構成。全非零比で階数六以下の台と四頂点の局所環を決定し、比±1の階数6から9を小行列で再証明。比−1は二枝の共通切断上で比較する。"
+    "note": "二重点で共通核の三位置連続を排除。節の仮定下の全AS点で共通核は奇数部分の階数24以上を強制し、規格化後の次元は23以下。冪零交換子の式の転置を訂正。"
   },
-  "source_baseline": "research/BASELINE.md v646",
+  "source_baseline": "research/BASELINE.md v647",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/long_site_square.tex:lem:long-site-laurent",
-      "sections/long_site_square.tex:thm:long-site-square",
-      "sections/long_site_square.tex:cor:long-site-square-dim"
+      "sections/finite_curvilinear_contractions.tex:lem:double-site-shared-neighbors",
+      "sections/finite_curvilinear_contractions.tex:thm:double-site-shared-bound"
     ],
-    "checked": "比−1の圧縮前の変数消滅、全非零比での行列の復元、四頂点の単項式イデアル、二組の階数と特殊直線、比例条件の四段目を点検。低階数を別証明と照合。比1で不要な階数10候補を除き、比の特殊化では二次条件を外して階数3以下を排除。",
+    "checked": "三係数を第一群の代入前に展開し、r1の転置と可逆枝の行空間を訂正。同時倍率による次元と反対位置の定理は不変。三位置の禁止と定数項、両型での階数23以下の排除を点検。片方零では上八行の二列と下八行の二行を全域で照合。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Compare the full matrices after a fresh elimination at each exceptional ratio and recover all omitted rows and columns over the Laurent ring.",
-      "Check both ideal inclusions at each vertex, all rank allocations on pairs and on one side, and both directions of the exceptional linear conditions.",
-      "Use a weighted cone through the origin, verify the rank-two bound on one line in the four near coordinates, and bound all adjacent pairs in both signs."
+      "Rotate the opposite pair to each adjacent site and test the constant term on the common line.",
+      "On a nonzero ratio use the opposite common eigenline. At ratio zero project the two additional columns and compare the two bottom rows on both charts of the common kernel."
     ],
-    "retained_not_reexecuted": "既存4477件を保持、新規3件。",
+    "retained_not_reexecuted": "既存4480件を保持、新規2件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -116,33 +114,30 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "比−1の圧縮前の変数消滅、全非零比での行列の復元、四頂点の単項式イデアル、二組の階数と特殊直線、比例条件の四段目を点検。低階数を別証明と照合。比1で不要な階数10候補を除き、比の特殊化では二次条件を外して階数3以下を排除。"
+      "scope": "三係数を第一群の代入前に展開し、r1の転置と可逆枝の行空間を訂正。同時倍率による次元と反対位置の定理は不変。三位置の禁止と定数項、両型での階数23以下の排除を点検。片方零では上八行の二列と下八行の二行を全域で照合。"
     },
     {
-      "command": "python3 scripts/replay_classification.py thm:finite-generic-reduced --only verify_long_site_ratio --only verify_long_site_minus --only verify_long_site_polar --only verify_long_site_uniform --only verify_long_site_corner --only verify_long_site_sides --workers 3 --bind-sources --run <first-directory> && python3 scripts/replay_classification.py cor:long-site-square-dim --only verify_long_site_square --bind-sources --run <second-directory>",
+      "command": "python3 scripts/replay_classification.py thm:double-site-no-shared --only verify_double_site_commuting --only verify_double_site_blocks --only verify_double_site_odd_matrix --workers 2 --bind-sources --run <fresh-directory>",
       "result": "PASS",
-      "scope": "Laurent identities and exact standard bases, comparison with the original slice calculations.",
+      "scope": "Both ratio branches including special ranks.",
       "binding": {
         "files": 2383,
-        "inputs_sha256": "cf419c39895cc68ff4de9363f99e70117eee007b500d60f0a3ed172c4a4f8162",
+        "inputs_sha256": "3c65c921af9f2f5b1581a05725deb65d640ad8150fb01bec755c16c620999d0f",
         "records_sha256": [
-          "8934eeff2df9c9ba98a0af27310b2bccacd94d78ab2278974cbddb6f92c0e43c",
-          "506cab6929bfbb374deedbafbedb457d67150cd259075c1911023dfafe3220cf"
+          "500ab227a26298714fda4e97661b8e9aba66c3e06d479f4af41c768738126753"
         ]
       },
       "review": {
-        "groups": 7,
-        "commands": 7,
-        "plan_sha256": "8ecd514cd8991a56df918ebb47408fc09349919e62781ce5c2176b76d788865d",
+        "groups": 3,
+        "commands": 3,
+        "plan_sha256": "801eec1b85a4e1e78d27197da33296516b3e548748cf37f2ca3b63ff47ce5297",
         "superseded_failures": [],
         "repeated_groups": [],
         "scope": "Command and log checks only. No certification of proof scope or source versions."
       },
       "sha256": {
-        "computations/verify_long_site_minus.py": "f5c318fa52d664dd89ae556adbb2b53d3146db44ea5389caee0269035f8d41f0",
-        "computations/verify_long_site_ratio.py": "8e93d7e60401a056860067f95c9a811274313cb76fb6b89a4896bd511862f802",
-        "computations/verify_long_site_square.py": "e6248f2bb6361b732e95ba89c547c5a80e6fe5249d624660f6fdc7fb12029586",
-        "computations/verify_long_site_uniform.py": "f0a9ab8dc6c2580fbe7fb0af2e0d635232e9fc552960c28a0d6a36ff58e954b0"
+        "computations/verify_double_site_blocks.py": "98201b9b4f00f9364876889a6f007803a1dd2dc7fc86114ef2bacbefa607602b",
+        "computations/verify_double_site_commuting.py": "ae393427deaf0140689c8e1f0daee163de7458b1e8efe0efb4b16a1a4fc08f15"
       }
     },
     {
@@ -163,42 +158,36 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4477 prior IDs retained, prior results unchanged. 4480 distinct results."
+      "scope": "All 4480 prior IDs retained, two dependency reviews updated. 4482 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1807 nodes, 1244 records, no cycle detected. Recursive statement review with supplementary roots, 2283 nodes, 1618 records, 20 section links. Separate context links and negative controls for the run checker."
-    },
-    {
-      "command": "python3 computations/verify_long_site_ratio.py --upper && python3 computations/verify_long_site_minus.py --upper",
-      "result": "PASS",
-      "scope": "Reduced route combined with verify_long_site_square and verify_long_site_polar."
+      "scope": "Eight roots, 1809 nodes, 1246 records, no cycle detected. Recursive statement review with supplementary roots, 2285 nodes, 1620 records, 20 section links. Separate context links and negative controls for the run checker."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Low rank schemes (3 pages), long sites (14 pages), plan (5 pages), notes (228 pages). External references omitted in sectional build.",
+    "scope": "Double site contractions (40 pages), plan (5 pages), notes (228 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:curve-contraction-dimension",
-      "lem:long-site-uniform-chart",
-      "lem:long-site-unit-ratio",
-      "prop:curve-contraction-parameters",
-      "prop:double-site-three-systems",
-      "sec:finite-long-site",
-      "thm:curve-contraction-unique",
-      "thm:finite-generic-no-double-site",
-      "thm:long-site-minus-exclusion"
+      "cor:finite-edge-point-sequences",
+      "lem:finite-flat-conormals",
+      "thm:finite-cubic-separators",
+      "thm:finite-generic-curvilinear",
+      "thm:finite-nineteen-excluded",
+      "thm:finite-opposite-product-gap",
+      "thm:opposite-no-rank-two-socle",
+      "thm:opposite-square-seven-gap"
     ],
-    "visual_review": "Low rank schemes pp. 1–3, long sites pp. 12–14.",
+    "visual_review": "Double site contractions pp. 12, 14–17.",
     "full_manuscript": "Full v2330 LuaLaTeX build converged, 4960 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 37, 3862, 4044 and 4911. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4480,
-    "current_description": "既存4477件を保持、新規3件。"
+    "result_count": 4482,
+    "current_description": "既存4480件を保持、新規2件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -209,7 +198,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2346,
+    "version": 2347,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 499,
@@ -328,6 +317,8 @@
       "computations/verify_curve_cofactor.py": "6a0f4c31385dba94abcb778013887259cfa98fed7fd8664cc36afe36ecf14c8b",
       "computations/verify_curvilinear_order_four.py": "4a381296754d4746c3bcd7bfa1aa1eb466488d028eb259c95daff2e7a7d5e673",
       "computations/verify_cyclic_sextic.py": "40aee36eca59674949dceff1ac372c569168ac9469f29e1de7f87e2122c3f9c9",
+      "computations/verify_double_site_blocks.py": "98201b9b4f00f9364876889a6f007803a1dd2dc7fc86114ef2bacbefa607602b",
+      "computations/verify_double_site_commuting.py": "ae393427deaf0140689c8e1f0daee163de7458b1e8efe0efb4b16a1a4fc08f15",
       "computations/verify_edge_septic_contact.py": "2a3ab545c6f2bf4602b39386ea00b6234af74da3c8ede5ced5e15374891243dc",
       "computations/verify_edge_syzygy_ranks.py": "3e25cf68d96a02533ab143a1c18cd422a28c5eb6fe58f47bdc6cecf32c369d14",
       "computations/verify_edge_weight_fan.py": "f8f4d0b53d0a1109f42595b60ca2e1343ebe8163f29dbe99c9b5c1bf8a0d3262",

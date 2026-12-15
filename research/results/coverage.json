@@ -22516,9 +22516,12 @@
         "CURVE-CONTRACTION-DIMENSION"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Restrict to one normal direction. Use the absence of pure relations and count both ranks of the shifted normal matrix."
-      }
+        "date": "2026-12-15",
+        "scope": "Check the three normal coefficients before the commutator equations. The second coefficient uses the transpose of W. The simultaneous scaling argument is unchanged."
+      },
+      "verification": [
+        "computations/verify_double_site_commuting.py"
+      ]
     },
     {
       "id": "DOUBLE-SITE-COMMUTING",
@@ -22574,14 +22577,13 @@
       "statement": "At a length two mark of the geometric generic point of a generically four-finite asymmetric AS component no consecutive projected forms have a shared kernel at their common position.",
       "proof": "sections/finite_curvilinear_contractions.tex:thm:double-site-no-shared",
       "dependencies": [
-        "DOUBLE-SITE-OPPOSITE-PAIR",
+        "DOUBLE-SITE-SHARED-BOUND",
         "DOUBLE-SITE-COMMUTING",
-        "DOUBLE-SITE-THREE-SYSTEMS",
         "CURVE-CONTRACTION-DIMENSION"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Normalize a cyclic vector for the dependent pair and use two explicit block tests with or without its zero member. All strata have normalized dimension at most 23."
+        "date": "2026-12-15",
+        "scope": "Either use the all-point dimension bound or compare the all-point lower rank to the generic upper rank."
       },
       "verification": [
         "computations/verify_double_site_blocks.py"
@@ -39257,6 +39259,42 @@
       },
       "verification": [
         "computations/verify_long_site_square.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-SITE-SHARED-NEIGHBORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "本節の長さ二の印で三位置に共通核はなく、一位置でもあれば第三群の定数項は消えない。",
+      "proof": "sections/finite_curvilinear_contractions.tex:lem:double-site-shared-neighbors",
+      "dependencies": [
+        "DOUBLE-SITE-PAIRED-LINES",
+        "DOUBLE-SITE-OPPOSITE-PAIR",
+        "DOUBLE-SITE-THREE-SYSTEMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Rotate the opposite pair to each adjacent site and test the constant term on the common line."
+      },
+      "verification": [
+        "computations/verify_double_site_commuting.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-SITE-SHARED-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ仮定で一位置に共通核があれば全点で奇数部分は階数24以上。規格化後のデータの閉包は次元23以下。",
+      "proof": "sections/finite_curvilinear_contractions.tex:thm:double-site-shared-bound",
+      "dependencies": [
+        "DOUBLE-SITE-SHARED-NEIGHBORS",
+        "DOUBLE-SITE-OPPOSITE-PAIR",
+        "DOUBLE-SITE-THREE-SYSTEMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "On a nonzero ratio use the opposite common eigenline. At ratio zero project the two additional columns and compare the two bottom rows on both charts of the common kernel."
+      },
+      "verification": [
+        "computations/verify_double_site_blocks.py"
       ]
     }
   ]
