@@ -221,7 +221,7 @@
 
 ### 族での全次数平坦性と降下
 
-[固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。[共通方向が一つの全表示](single-direction.md)では二切断・第一辺・一移動を再計算する。[同時零二方向](two-base-directions.md)では例外階数と軸の作用、[二方向の指数](cubic-exponents.md)では四表示と十五例を照合する。
+[固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。[共通方向が一つの全表示](single-direction.md)では二切断・第一辺・一移動を再計算する。[同時零二方向](two-base-directions.md)では例外階数と軸の作用、[二方向の指数](cubic-exponents.md)では四表示と十五例を照合する。[相反型の通常表示](coprime-cubics.md)と[二方向型の作用](cubic-direction-action.md)で全ての残る周期を判定する。
 
 [量子点の十五枝と二移動](half-quantum.md)で位数4を必要とする台を検査する。
 
