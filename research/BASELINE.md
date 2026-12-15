@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v723
+# 依存・一次文献・証明位置 — 2026-12-15 / v724
+
+## 位数四の片側純と位数二の純反転四乗
+
+位数4の二重二組は定スペクトル全19成分。片側純十成分の稠密軌道は添字三類、通常全ファイバーは2,4,4。三重正符号の純反転四乗非零は通常八成分。通常全体の下界211。
+[直交共役と添字三類](../sections/graded_fourth_single_pure.tex)、[孤立文字の四乗](../sections/graded_signed_positive_pure.tex)、[検算](guides/fourth-single-pure.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f で research/proofs/SEMISIMPLE_FOURTH_ROOT_TWO_PLANES_SINGLE_PURE_COMPLETE.tex（ca423c82a1d47cdfcbbf32e536bbc85d9f60b0c5、全群の行）と SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE.tex（17674d607642219cd4d855ee8177c776f52bc7d2、1–93行）を比較。片側純の通常群の有限射影像とPH1の八類は既知。ここでは内部の二平面変換と有限辺判定で独立に導出し、添字同型と通常成分の分離を調べた。papers/as4-moduli.tex（20ab871c28532d2cc0c2bba63bdf557d78eed6f0、冒頭）と research/proofs/MODULI_COMPLETE.tex（3047ecc372e8478dedafa8763ca5a1079559f968、全体）の集計区分も照合。総数や全分類を仮定せず、固定源の全証明の監査はしていない。
+
 
 ## 位数四の二重二組と二つの切断
 
