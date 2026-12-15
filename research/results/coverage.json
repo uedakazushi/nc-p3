@@ -38170,6 +38170,147 @@
         "date": "2026-12-15",
         "scope": "Specialize seven points together with the pair spans. No positive-dimensional Segre slice in the pair spans, hence no collapsed pair. Exclude minimal dependence before using the product pairing."
       }
+    },
+    {
+      "id": "INCIDENCE-RETRACTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交叉の各既約成分で閉じた有限既約閉被覆から、生成点集合への強変形収縮を得る。",
+      "proof": "sections/incidence_topology.tex:lem:incidence-retraction",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Membership in every piece is preserved. Open sets are stable under generalization."
+      }
+    },
+    {
+      "id": "INCIDENCE-CYCLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "生成点を含む全AS空間は七連結成分で、六点の三角形と六孤立点へ強変形収縮する。53所属集合への写像もホモトピー同値。",
+      "proof": "sections/incidence_topology.tex:thm:incidence-cycle",
+      "dependencies": [
+        "INCIDENCE-RETRACTION",
+        "SIXTY-FOUR-CLOSURES",
+        "EXACT-SUPPORT-PERIODS",
+        "GLOBAL-AS-RECOGNITION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the same six-cycle and six other points in both posets, with and without the locus supported only on Walsh."
+      },
+      "verification": [
+        "computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "INCIDENCE-LOCUS-TOPOLOGY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "116交叉ではNP,QNP,LNP,LQNPだけが非連結。53指定層ではQE,QSEが三連結成分、LQSEが三角形に収縮し、他は可縮。",
+      "proof": "sections/incidence_topology.tex:thm:incidence-locus-topology",
+      "dependencies": [
+        "INCIDENCE-CYCLE",
+        "COMPONENT-NERVE",
+        "HIGHER-INCIDENCE-TABLE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply both predicates on the same specialization order. Check the six remaining comparisons on the exact LQSE locus."
+      },
+      "verification": [
+        "computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "INCIDENCE-ORBIT-TOPOLOGY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "共通の代数閉拡大上で添字保持同型の点を同一視する商で同じホモトピー型を得る。九成分の和と指定層LQSEの基本群は無限巡回。",
+      "proof": "sections/incidence_topology.tex:cor:incidence-orbit-topology",
+      "dependencies": [
+        "INCIDENCE-CYCLE",
+        "INCIDENCE-LOCUS-TOPOLOGY",
+        "GLOBAL-INDEXED-PARAMETERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Connectedness of the change of frame group preserves each piece, and the three contractible open stars have discrete overlaps."
+      }
+    },
+    {
+      "id": "INCIDENCE-SPLIT-COVERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九成分の和と指定層LQSEでは各既約成分上で自明な有限エタール被覆を次数の分割で分類できる。",
+      "proof": "sections/incidence_topology.tex:cor:incidence-split-covers",
+      "dependencies": [
+        "INCIDENCE-CYCLE",
+        "INCIDENCE-LOCUS-TOPOLOGY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Label sheets at a point on all components through it. The local systems descend along each comparison of continuous maps."
+      }
+    },
+    {
+      "id": "INCIDENCE-UNION-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九成分の和への包含がホモトピー同値となる部分和は156通り。全511通りの連結性、基本群および包含の効果を与える。",
+      "proof": "sections/incidence_topology.tex:thm:incidence-union-test",
+      "dependencies": [
+        "INCIDENCE-CYCLE",
+        "INCIDENCE-ORBIT-TOPOLOGY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the actual composite with the ambient retraction as well as the remaining order for every union."
+      },
+      "verification": [
+        "computations/verify_higher_incidence.py"
+      ]
+    },
+    {
+      "id": "INCIDENCE-MINIMUM-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS空間への包含がホモトピー同値となる最少九成分の選択は18通りで、全点周期2以下なら九通り。一般周期1の十二成分の和は七つの可縮な連結成分からなる。",
+      "proof": "sections/incidence_topology.tex:cor:incidence-minimum-nine",
+      "dependencies": [
+        "INCIDENCE-UNION-TEST",
+        "GLOBAL-COMPONENT-PARAMETERS",
+        "EXACT-SUPPORT-PERIODS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the separate three-component chain and five isolated components, and distinguish generic period one from the whole image."
+      }
+    },
+    {
+      "id": "INCIDENCE-GRADED-MAP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常graded関係から添字保持類への忘却写像を保つ有限部分空間への強変形収縮が両側に存在。有限個の不変構成可能部分を指定できる。",
+      "proof": "sections/incidence_topology.tex:thm:incidence-graded-map",
+      "dependencies": [
+        "INCIDENCE-RETRACTION",
+        "INCIDENCE-ORBIT-TOPOLOGY",
+        "sections/four_window.tex:prop:graded-period",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Realize ordinary relations by equality of the first three pairs. Alternate saturated closures with inverse images. New target dimensions strictly drop after the initial round."
+      }
+    },
+    {
+      "id": "INCIDENCE-WINDING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有効な係数体で通常表示の像、その閉包、通常同型類の空間の各連結成分から九成分の和への基本群の像を決める停止手順がある。",
+      "proof": "sections/incidence_topology.tex:cor:incidence-winding",
+      "dependencies": [
+        "INCIDENCE-GRADED-MAP",
+        "INCIDENCE-CYCLE",
+        "GLOBAL-COMPONENT-PARAMETERS",
+        "sections/global_as_orbits.tex:cor:global-graded-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the signed count of traversals of one edge on fundamental cycles. This gives an algorithm, not a numerical value for the entire ordinary locus."
+      }
     }
   ]
 }

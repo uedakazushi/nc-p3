@@ -195,6 +195,98 @@ def incidence():
         len(first),
         len(reached),
     )
+    topology(tags, closed, faces)
+
+
+def topology(tags, closed, faces):
+    """Order by specialization. Verify every deletion on the induced subposet."""
+    def reduce_space(order, nodes, image=None):
+        nodes = set(nodes)
+        if image is not None:
+            image.update({x: x for x in nodes})
+        while True:
+            for x in sorted(nodes, key=lambda name: (name == "C", name)):
+                lower = (nodes & order[x]) - {x}
+                upper = {y for y in nodes - {x} if x in order[y]}
+                targets = {y for y in lower if lower <= order[y]}
+                targets.update(y for y in upper if all(y in order[z] for z in upper))
+                if targets:
+                    if image is not None:
+                        for z in image:
+                            if image[z] == x:
+                                image[z] = min(targets)
+                    nodes.remove(x)
+                    break
+            else:
+                return {x: (order[x] & nodes) - {x} for x in nodes}
+
+    cycle = dict(Q={"QPB", "QPCW"}, B={"QPB", "BCW"}, C={"QPCW", "BCW"})
+    core = {**cycle, **{x: set() for x in "QPB QPCW BCW a b c d e t".split()}}
+    supports = set(tags.values())
+    coarse = {x: {y for y in supports if set(x) <= set(y)} for x in supports}
+    for order in (closed, coarse):
+        assert reduce_space(order, order) == core
+        assert reduce_space(order, set(order) - {"W"}) == core
+
+    pair_split = set()
+    assert len(faces) == 116
+    for word in faces:
+        done = reduce_space(closed, {x for x in tags if set(word) <= set(tags[x])})
+        assert done and not any(done.values())
+        if len(done) > 1:
+            assert len(done) == 2
+            pair_split.add(word)
+    assert pair_split == {"NP", "QNP", "LNP", "LQNP"}
+    for word in supports:
+        done = reduce_space(closed, {x for x in tags if tags[x] == word})
+        if word == "LQSE":
+            triangle = {"K" + k: set(ds) for k, ds in mergers.items()}
+            assert done == {**triangle, "D12": set(), "D13": set(), "D*": set()}
+        elif word in ("QE", "QSE"):
+            assert len(done) == 3 and not any(done.values())
+        else:
+            assert len(done) == 1
+    print("PASS: 64 and 53 points, with and without W-only; 116 closed and 53 exact cases")
+
+    # All unions of the nine components in the large connected piece.
+    image = {}
+    reduce_space(closed, closed, image)
+    totals = Counter()
+    for size in range(1, 10):
+        for chosen in combinations("LQNPSEBCW", size):
+            w = set(chosen)
+            nodes = {x for x in tags if w.intersection(tags[x])}
+            done = reduce_space(closed, nodes)
+            outer = "B" in w and bool(w & set("CW")) and bool(w & set("LQP"))
+            inner = {"N", "P"} <= w and not w & set("LQ")
+            high = {x for x in done if done[x]}
+            low = set(done) - high
+            assert all(done[x] <= low for x in high)
+            totals[len(done)] += 1
+            if outer and inner:
+                assert len(done) == 8
+                assert len(high & {"C", "W"}) == 1
+                tip, = high & {"C", "W"}
+                assert {x: done[x] for x in high} == {
+                    "B": {"BCW", "QNPB"}, tip: {"BCW", "QPCW"},
+                    "QN": {"QNPB", "low"}, "QP": {"QNPB", "QPCW", "low"}}
+                assert image["QN"] == image["QP"] == image["low"] == "Q"
+                high.remove("QN")
+                low.remove("low")
+            if outer:
+                # Composite: inclusion of a six-point subspace, then global retraction.
+                points = high | low
+                assert len(points) == 6 and {image[x] for x in points} == set("QBC") | {
+                    "QPB", "QPCW", "BCW"}
+                for x in points:
+                    assert {image[y] for y in done[x] & points} == core[image[x]]
+            elif inner:
+                assert len(high) == len(low) == 2 and all(done[x] == low for x in high)
+                assert all(image[x] == "Q" for x in high)
+            else:
+                assert not high and len(done) in (1, 2)
+    assert totals == {1: 290, 2: 33, 4: 20, 6: 156, 8: 12}
+    print("Union cores and inclusion maps:", sorted(totals.items()))
 
 
 def period_examples():

@@ -191,6 +191,11 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 （SEVENTEEN-GLOBAL-COVER と SEVENTEEN-DIRECT-COVER 等）は後者の実際の仮定を読む。
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
+
+### 全AS空間の特殊化
+
+`python3 computations/verify_higher_incidence.py` の `topology` は[全交叉表](../../sections/higher_incidence.tex)の64点の順序と53所属集合を使う。116交叉、53指定層、九成分の全511部分和を列挙し、各除去で真の下集合の最大元または真の上集合の最小元を確認する。[連結性と基本群](../../sections/incidence_topology.tex)に使う包含と収縮の合成も照合する。判定は集合演算で、点の記号と幾何学的閉包との対応には本文の証明を使う。
+
 ### 共通中心七次と引戻し成分の交叉
 
 `python3 computations/verify_pullback_scheme.py` は有理数上で階数1の方向の張る次元と
