@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 四辺有限で両対称化できない場合の認識
+
+[四次中心の三十五方向](../../sections/finite_rank_recognition.tex)を使う。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。
+
 ### 四辺有限の窓の同型と周期
 
 点環を得た後、[乗数の判定](../../sections/finite_unlabelled_weights.tex)では点環の同型を変数として三行列の階数を調べる。非被約点でも使える。[五つの線型形式](../../sections/finite_multiplier_forms.tex)は各位置の単元倍を商にする。被約で二印の重みの冪和が点環を生成すれば、点を並べず一つの候補だけで判定できる。生成しないことから非同型は導けない。

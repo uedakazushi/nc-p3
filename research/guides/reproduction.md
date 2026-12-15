@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 中央対合の縮小
+
+[矢の下界と消去](../../sections/finite_middle_pairing.tex)は `python3 computations/verify_finite_middle_pairing.py` で検算する。`finite_middle_pairing.py` の `small_cut` と `middle_data` は四中心の方向を決めた後の検査。`lift_pairing` が有理数復元で不確定なら `recover` で有理数上の消去ができる。中央の方程式への再代入は `fits` による。適用には窓の仮定と中心性を別に確認する。一方向の失敗だけで非ASとは判定しない。
+
 ### 三割平面と階数十九
 
 [随伴跡と四因子の横断性](../../sections/finite_trisecant_trace.tex)の五括弧の微分は `python3 computations/verify_finite_trisecant_trace.py` で有理数上の全基底を検算する。同じコマンドが標準中間座標で四つの中央積表示を法1009で計算する。標本の五次式は `verify_quintic_failure_divisors.py`、両向きのGram微分の下界は `verify_double_binary_transversal.py` を使う。

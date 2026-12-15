@@ -1,43 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2359,
+  "mathematical_version": 2360,
   "organization_revision": 6,
-  "scope": "指定軸に届く三文字階数19の成分は三割平面の非AS因子だけである。二軸非AS点の全局所環を決定。両向き二元点で四つの非AS因子は常に横断する。",
+  "scope": "四辺有限のWalsh認識で中央の非零矢の階数は合格時に34以上。長さ6までの商を使う既存の中央対合検査を、各始点で未知数440個以下に縮小。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "指定軸に届く三文字階数19の成分は三割平面の非AS因子だけである。二軸非AS点の全局所環を決定。両向き二元点で四つの非AS因子は常に横断する。"
+    "note": "四辺有限のWalsh認識で中央の非零矢の階数は合格時に34以上。長さ6までの商を使う既存の中央対合検査を、各始点で未知数440個以下に縮小。"
   },
-  "source_baseline": "research/BASELINE.md v659",
+  "source_baseline": "research/BASELINE.md v660",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_trisecant_trace.tex:thm:trisecant-triple-trace",
-      "sections/finite_trisecant_trace.tex:cor:trisecant-four-ranks",
-      "sections/finite_trisecant_trace.tex:lem:trisecant-binary-tangent",
-      "sections/finite_trisecant_trace.tex:thm:trisecant-residual-binary",
-      "sections/finite_trisecant_trace.tex:thm:trisecant-full-ring",
-      "sections/finite_trisecant_trace.tex:lem:trisecant-binary-pair",
-      "sections/finite_trisecant_trace.tex:thm:trisecant-all-crossings"
+      "sections/finite_middle_pairing.tex:thm:middle-arrow-lower",
+      "sections/finite_middle_pairing.tex:thm:middle-arrow-compression",
+      "sections/finite_middle_pairing.tex:cor:middle-arrow-kernel"
     ],
-    "checked": "三割平面の交叉と随伴跡、二元商の一次変形、軸の消去と零因子、二軸部分の滑らかさと四因子の微分を照合。共通根の重複も含めた。",
+    "checked": "長さ12のソクル判定、中央対合と第三ホモロジーの転置、自由基底上の矢の単射と440変数への消去を照合。七つの挿入階数、中央の元の式、独立の最上対合を比較。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Identify the scheme with a rank-six zero locus on two projective three-spaces. A one-cocycle lift kills the iterated connecting map.",
-      "Check one rational window with no axis. Use the rank lower bounds after adding the first central coordinate, with the trace for the upper bound.",
-      "Check the bracket differential on every basis direction. The binary incidence is smooth also when the common factor is quadratic and shares a root with the fourth map.",
-      "Divide modulo the annihilator of the axis ideal. The image of the divided map over the possibly nonreduced axis is the second support. Compare tangent dimension with W.",
-      "Use the mixed characters to split off the smooth branch and the fixed-axis equation to exclude further powers or embedded structure.",
-      "Differentiate the three quadrics. The syzygy on the twisted cubic and a coprime sextic pencil force their derivatives to vanish on the curve.",
-      "Compare both pairs of conormals using the two involutions. Use the resultant on the smooth Gram parameter space and generic reducedness of the complete intersection."
+      "Use the domain implication only for necessity. Inject the degree-one and degree-five generators over the fraction field. Omit ten rows.",
+      "Check the ranks 136,129,104,70,36,15,4 by direct insertion on the right and on dual left multiplication. Determine the second map on a growing basis. All constraints not used as pivots must still hold.",
+      "The deterministic coordinate basis completes any initial choice. Modular solutions are checked after rational reconstruction, including invertibility and a comparison with top multiplication."
     ],
-    "retained_not_reexecuted": "既存4541件を保持、新規7件。",
+    "retained_not_reexecuted": "既存4548件を保持、新規3件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -124,29 +116,30 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "三割平面の交叉と随伴跡、二元商の一次変形、軸の消去と零因子、二軸部分の滑らかさと四因子の微分を照合。共通根の重複も含めた。"
+      "scope": "長さ12のソクル判定、中央対合と第三ホモロジーの転置、自由基底上の矢の単射と440変数への消去を照合。七つの挿入階数、中央の元の式、独立の最上対合を比較。"
     },
     {
-      "command": "python3 scripts/replay_classification.py thm:trisecant-all-crossings thm:trisecant-full-ring cor:trisecant-four-ranks thm:quintic-failure-crossing thm:double-binary-residual-regularity --only verify_finite_trisecant_trace --only verify_quintic_failure_divisors --only verify_double_binary_transversal --workers 3 --bind-sources --run <fresh-directory>",
+      "command": "python3 scripts/replay_classification.py thm:middle-arrow-compression cor:middle-arrow-kernel cor:middle-normal-six cor:finite-walsh-twelve --only verify_finite_middle_pairing --only verify_middle_cut --only verify_finite_rank_recognition --workers 3 --bind-sources --run <fresh-directory>",
       "result": "PASS",
-      "scope": "Full five-bracket tangent and orbit over QQ. Four middle presentations and rank lower bounds modulo 1009. Transversality uses the attached Gram control.",
+      "scope": "Exact rational checks of four middle forms on each of two cuts, quantum rational solve and rational reconstruction on all Walsh starts. Negative controls include an invertible wrong pairing.",
       "binding": {
-        "files": 2395,
-        "inputs_sha256": "85de742d3d2753b4bda1e8fbc3779b391fe7297b52afe30993ee669f41268e96",
+        "files": 2397,
+        "inputs_sha256": "c9adc2a2c06c63b74f645751d60aa631a0675c1beda1a38261b60aed2341e6fb",
         "records_sha256": [
-          "e46f44da28ab8ea6294d1a0cf872041a51f91018ed9b79c021deb88325e563c4"
+          "e0dc6085e0c3ab212dda8d7d4cfd76d0aeb2979efc29b4d802783dd842a7b268"
         ]
       },
       "review": {
         "groups": 3,
         "commands": 3,
-        "plan_sha256": "359a99e199ee9fa49ead611c090b46b9df1519cf21a16f07d76fa640269c3259",
+        "plan_sha256": "b81c4fc62ee059d032ad8e681315960f6e14fd538863a1fe23733d33eea98680",
         "superseded_failures": [],
         "repeated_groups": [],
         "scope": "Command and log checks only. No certification of proof scope or source versions."
       },
       "sha256": {
-        "computations/verify_finite_trisecant_trace.py": "8e6d5cafc9797e1a27fc1ff19eb54f076b2b69dfcb07f26005ff7105c6a738d2"
+        "computations/finite_middle_pairing.py": "d59ef78c562992d00172caa7c74f36ecb154b57071bcf6c3fbc4ca32a99e321f",
+        "computations/verify_finite_middle_pairing.py": "f1274205577a3a35c07a1a37b7c46aab3bf949062bf030a6ef072876ff7aec15"
       }
     },
     {
@@ -167,7 +160,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4541 prior IDs retained, previous records unchanged. 4548 distinct results."
+      "scope": "All 4548 prior IDs retained, previous records unchanged. 4551 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -177,41 +170,25 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Trisecant trace (6 pages), plan (5 pages), notes (229 pages). External references omitted in sectional build.",
+    "scope": "Middle pairing compression (2 pages), plan (5 pages), notes (230 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:opposite-thick-axes",
-      "lem:axis-universal-hom",
-      "lem:reflection-even-directions",
-      "prop:binary-trisecant-limit",
-      "thm:all-bisymmetric-as-closure",
-      "thm:all-centers-mixed-kernel",
-      "thm:all-finite-windows-semistable",
-      "thm:binary-apolar-rank-test",
-      "thm:binary-component-crossing",
-      "thm:binary-linear-complex",
-      "thm:binary-reverse-orientation",
-      "thm:binary-secant-obstructions",
-      "thm:binary-two-edge-rigidity",
-      "thm:double-binary-residual-regularity",
-      "thm:finite-axis-forms",
-      "thm:finite-square-tangent-instantons",
-      "thm:finite-three-slot-evaluations",
-      "thm:opposite-nineteen-boundary",
-      "thm:opposite-six-powers",
-      "thm:quintic-failure-crossing",
-      "thm:reflection-form-pairs",
-      "thm:single-axis-all-ambient",
-      "thm:trisecant-walsh-divisor"
+      "cor:middle-normal-six",
+      "lem:finite-walsh-seventy",
+      "lem:normal-finite-necessity",
+      "thm:finite-walsh-thirty-five",
+      "thm:main-regular-specialization",
+      "thm:middle-arrow-gluing",
+      "thm:middle-relation-test"
     ],
-    "visual_review": "Trisecant trace pp. 1–6.",
+    "visual_review": "Middle pairing compression pp. 1–2.",
     "full_manuscript": "Full v2330 LuaLaTeX build converged, 4960 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 37, 3862, 4044 and 4911. Existing font warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4548,
-    "current_description": "既存4541件を保持、新規7件。"
+    "result_count": 4551,
+    "current_description": "既存4548件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -222,7 +199,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2359,
+    "version": 2360,
     "status": "EXTENDED_COMMANDS_PASS",
     "primary": {
       "groups": 499,
@@ -332,6 +309,7 @@
     "computations_delta_sha256": {
       "computations/finite_cofactor_pencil.py": "e55cdacd9d1a6caca91893c20d4ce05fcc750e97b363bf94f726dbe1c29f9629",
       "computations/finite_edge_stability.py": "ce2aae4c49b28a5fcdb9395a97cb2c261aeec2329c8b7d5615fd23c9e8c1e7d9",
+      "computations/finite_middle_pairing.py": "d59ef78c562992d00172caa7c74f36ecb154b57071bcf6c3fbc4ca32a99e321f",
       "computations/finite_multiplier_forms.py": "43854e1cd72e18c7128ec57a9e10926d2054ec207f49fe7c457afbef337ef75f",
       "computations/finite_rank_recognition.py": "ce9c8449f1b17183749b6865a435d5c88f15b7337ac5a1b5862124357edf8723",
       "computations/verify_axis_quartic_pencil.py": "790069db22e9bc70e893024fa00e1ff016134e68104028ccb35ac1bd61d6e578",
@@ -365,6 +343,7 @@
       "computations/verify_finite_edge_residue.py": "88461f75236ce2c859ec430218fe1908f60ef4fa64a47986cb0807a1f8ab4877",
       "computations/verify_finite_edge_stability.py": "ac8c04693cc5a34493efb39f2f734baee296bfafcdb6bf133d05fe857b1b373e",
       "computations/verify_finite_eight_involution.py": "76b432f7dc05d85717d69f8548e7f4e3fdb4bf66334f353f3ed94527a04f5e38",
+      "computations/verify_finite_middle_pairing.py": "f1274205577a3a35c07a1a37b7c46aab3bf949062bf030a6ef072876ff7aec15",
       "computations/verify_finite_multiplier_forms.py": "d857058de26dbd37cb475cb97955564954b6eae2375e90fb913b64a8f0f6a977",
       "computations/verify_finite_opposite_multiplicities.py": "cfbd87e996c5baeea499783b6f7f27e0ab1666734339a45ce003ac64ea9eb6ad",
       "computations/verify_finite_rank_recognition.py": "e70f61815635bb34c34e26debc5b3c12478df5b2b936ef0ae8f4bca7da390dfc",

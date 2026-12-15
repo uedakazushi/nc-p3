@@ -40423,6 +40423,57 @@
       "verification": [
         "computations/verify_double_binary_transversal.py"
       ]
+    },
+    {
+      "id": "MIDDLE-ARROW-LOWER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両対称化できない四辺有限AS窓で四次中心四元の有限商を取ると、全非零矢の長さ5から6への左右乗法は階数34以上。",
+      "proof": "sections/finite_middle_pairing.tex:thm:middle-arrow-lower",
+      "dependencies": [
+        "FINITE-WALSH-SEVENTY",
+        "sections/main_regular_specialization.tex:thm:main-regular-specialization",
+        "NORMAL-FINITE-NECESSITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the domain implication only for necessity. Inject the degree-one and degree-five generators over the fraction field. Omit ten rows."
+      }
+    },
+    {
+      "id": "MIDDLE-ARROW-COMPRESSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walshの四次中心による全次数認識で長さ6までの商を使う中央対合の未知数は各方向の各始点で440以下にできる。",
+      "proof": "sections/finite_middle_pairing.tex:thm:middle-arrow-compression",
+      "dependencies": [
+        "MIDDLE-ARROW-LOWER",
+        "MIDDLE-ARROW-GLUING",
+        "MIDDLE-RELATION-TEST",
+        "MIDDLE-NORMAL-SIX",
+        "FINITE-WALSH-THIRTY-FIVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the ranks 136,129,104,70,36,15,4 by direct insertion on the right and on dual left multiplication. Determine the second map on a growing basis. All constraints not used as pivots must still hold."
+      },
+      "verification": [
+        "computations/verify_finite_middle_pairing.py"
+      ]
+    },
+    {
+      "id": "MIDDLE-ARROW-KERNEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "先に矢の核ベクトルを使うと、未知数は各双対核の次元和と四矢像の余次元の十一倍との和以下。",
+      "proof": "sections/finite_middle_pairing.tex:cor:middle-arrow-kernel",
+      "dependencies": [
+        "MIDDLE-ARROW-COMPRESSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The deterministic coordinate basis completes any initial choice. Modular solutions are checked after rational reconstruction, including invertibility and a comparison with top multiplication."
+      },
+      "verification": [
+        "computations/verify_finite_middle_pairing.py"
+      ]
     }
   ]
 }
