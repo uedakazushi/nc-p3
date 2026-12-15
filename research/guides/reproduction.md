@@ -8,7 +8,7 @@
 
 [固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。[共通方向が一つの全表示](single-direction.md)では二切断・第一辺・一移動を再計算する。[同時零二方向](two-base-directions.md)では例外階数と軸の作用、[二方向の指数](cubic-exponents.md)では四表示と十五例を照合する。[相反型の通常表示](coprime-cubics.md)と[二方向型の作用](cubic-direction-action.md)で全ての残る周期を判定する。
 
-[多項式窓の六枝](poisson-etale.md)では一般安定群と、商で局所化する前後の通常成分を比較する。[支配と例外](graded-dominance.md)で母数変更と法接作用を検算する。
+[多項式窓の六枝](poisson-etale.md)では一般安定群と、商で局所化する前後の通常成分を比較する。[支配と例外](graded-dominance.md)で母数変更と法接作用を検算する。[中山の共鳴面と方向](spectrum-surfaces.md)では巡回ブロックと指標を照合する。
 
 [量子点の十五枝と二移動](half-quantum.md)で位数4を必要とする台を検査する。
 
@@ -740,10 +740,41 @@ assert all((core|additional).get(k)==v for k,v in internal.items() if k not in l
 print(totals,report['summary'],narrow['summary'],narrow['other_inputs'])
 print(len(core),len(additional),len(internal)-len(libraries))
 subprocess.run([sys.executable,'scripts/replay_classification.py',*sorted(seeds),'--extended','--workers','3','--bind-sources','--run',str(d)]+[a for k in sorted(additional) for a in ('--only',k)],check=True)
-print(check(additional,[d]))
+# 成功文中の数学用語 socle exception だけを全文一致で別に検査する。
+from check_classification_replay import ERROR,check,digest
+from pathlib import Path
+import replay_inputs,json
+def combined_check(groups,folders):
+    binding=replay_inputs.compare(Path.cwd(),folders)
+    name='verify_planar_four_pencils'
+    line=b'PASS: planar length-four ideals, isotropic directions, socle exception, and re-marking bounds\n'
+    assert line.strip() in Path('computations/'+name+'.py').read_bytes()
+    core=[]
+    seen={}
+    for p in folders:
+        batch=json.loads((p/'plan.json').read_text())
+        if name not in batch:
+            core.append(p)
+            continue
+        assert not seen
+        for k,c in batch.items():
+            assert c==groups[k]
+            assert json.loads((p/(k+'.json')).read_text())==[0]*len(c)
+            data=(p/(k+'.log')).read_bytes()
+            if k==name: assert data==line
+            else: assert data.strip() and not ERROR.search(data)
+            seen[k]=c
+    assert name in seen
+    rest=check({k:c for k,c in groups.items() if k not in seen},core) if core else {}
+    assert len(seen)+rest.get('groups',0)==len(groups)
+    return dict(groups=len(groups),commands=sum(map(len,groups.values())),plan_sha256=digest(groups),
+                binding=binding,exact_positive_log=name,other_batches=rest)
+print(combined_check(additional,[d]))
 print(replay_inputs.compare(ROOT,[d]))
 PY
 ```
+
+上の関数は入力・出力を原記録で照合する。通常の検査器が exception に反応した一件は、ソースの成功文との完全一致を要求する。その他の追加全件に同じ診断語検査を行う。全体では各節の計画を保持し、`combined_check(core | additional | text_plan | rank_plan, folders)` とする。後二集合は次項の13群と [階数十五](rank-fifteen-check.md) の20群、folders は各実行先の Path の列である。旧84群との合算時には重なる一件を別実行したディレクトリを外す。計748群750コマンド、計画の SHA-256 は `8625dbe9e54d09f6b3c817a596eb2e513ab3ff026ca4cb66a341fb5dd7998162`。初回のプロセス障害一件は再試行成功と区別して保存した。局所の入力2426ファイルと出力を照合した範囲であり、外部依存、全数学的証明の検証とは別である。
 
 ### 個別ラベルのない定理から先の参照
 
