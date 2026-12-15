@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v46
+2026-12-15 / v47
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -71,6 +71,18 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 **相対完全性を仮定しない適用。** 既約被約な四窓の族で一般点が標準AS、閉点である始点・幅 $n$ の経路次元が $\binom{n+3}3$ を超えれば、対応する相対加群は非自由である。閉点で欠損が有界、経路代数が劣指数増大で、接続可能な非零斉次経路の積が常に非零とする。[frg-main、frg-path、frg-local](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/fraction-growth.tex) より、閉点のコバールの正のホモロジーの少なくとも一段は右有限生成でなく、左にも同じ結論がある。累積経路次元が多項式で上から抑えられれば、各側でこのような一段の最小生成元数は幅 $m$ まで累計で少なくとも $c m/\log(m+1)$ となり、$o(m)$ も不可能である。
 
 四頂点の対合、基本因子、冪指数、切断と商環の仮定を出典と照合し、第五点での数体上の再実行結果を確認した。これらの判定は全窓認識の定理や打切りの探索には依存しない。全成分での仮定の自動成立や、初回の失敗幅の一般上界は未確認である。
+
+## 楕円代数に由来する四窓と最終定数の商
+
+as-decidability v0.100 の [fop-main](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-pairing.tex)、[foge-certificate](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-general.tex)、[fom-moduli、fom-component](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/fo-moduli.tex) を四窓に制限する。複素楕円曲線と標点を動かすと、互いに素な添字の候補は $k=1,3$。$Q_{4,3}$ は多項式環（Chirvasitu–Kanda–Smith, [1812.09550v3](https://arxiv.org/pdf/1812.09550v3) Prop.5.5）であり、その窓は $Q_{4,1}$ の標点零でも得られる。従って両者の和集合は行列式点を通る既約な可構成集合で、全点で標準ASである。$Q_{4,1}$ は全標点で各始点の辺に少なくとも楕円曲線のグラフを持つ（[1903.11798v4](https://arxiv.org/pdf/1903.11798v4) Cor.5.9、$4\tau=0$ では多項式環の捩り）。[全窓認識](../../sections/global_as_orbits.tex) の正次元側に入り、左右の片側評価は全射影点で階数3以上となる。右正則加群の再帰では第二Torまでの上界は2でよい。
+
+所属の検査には $d=4,k=1$ の fom-relations の六次元の関係空間 $R$ を使う。交叉 $(R\otimes V^{\otimes2})\cap(V\otimes R\otimes V)\cap(V^{\otimes2}\otimes R)$ は直線で、その非零元の四つの独立な基底変換全体に行列式点の軌道を加える。これで曲線の退化や判別式零の候補を余分に含めず、この部分のindexed所属を有限判定できる。十七成分のどの成分を尽くすかは主張しない。
+
+有限側 (a) では次節で示す中心多項式環 $D$ 上の有限自由性から、[ctai-window、ctai-family](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/constant-tails.tex) の仮定も全ての正整数 $c$ で成立する。実際、折り畳み $A$ は左Noetherで、全非負次数で次元 $c$、左socle零の有限生成左加群 $U$ は $D$ 上有限生成である。次数を4で割った四剰余類ごとにHilbert多項式が定数なので、射影的な台は有限集合。これを避ける一般の四次中心元 $z$ では核と余核が有限次元になる。核は有限次元の左部分加群だからsocle条件で零。$U/zU$ の頂点単純による濾過とAS性により $\operatorname{Ext}^j_A(U/zU,A)=0$ が $j<4$ で成り立つ。従って $i<3$ で $\operatorname{Ext}^i_A(U,A)$ の $z$ 倍は次数移動を除き同型であり、有限生成射影加群による分解から内部次数に下限があると分かるため、このExtは零である。
+
+よって $c$ を固定すると (a) の各点で ctai-window の探索が停止する。次数 $g$ 以下の生成元を指定し、次数 $a$ 以後の次元を $c$ とした右商は、求めた $b$ に対して $b+\max(a,g)$ までの切断で一意に延長される。さらに (a) 全体でこの上界は一様に探索できる。(a) は有限式であり、各 $b$ の検査も可構成で、長い区間の右端を切り出せるから単調である。複素数上の可算可構成被覆の有限化を使い、全点で成立する最初の $b$ を量化消去で探せばよい。全窓のbar打切りとは別の上界である。
+
+出典の二分割と旗、最高対合、四文字での交叉、四次の中心自由性と左Extの範囲を点検した。新しい外部結果の全依存の監査、独立査読、成分別の実際の消去は未実施である。
 
 ## 四次中心元の側で右正則加群の再帰を作る
 
