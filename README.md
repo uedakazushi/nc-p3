@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-15 / 数学版2370・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺の12次判定](sections/edge_twelve_quotient.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
+2026-12-15 / 数学版2371・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[一辺の12次判定](sections/edge_twelve_quotient.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。関連研究からの限定的な成果受け入れは [AGENTS.md](AGENTS.md) に従い、外部成果を待つ常時分担は設けません。実行状態は [STATE](research/STATE.json)、再開指示は [START_CODEX_ja.md](START_CODEX_ja.md) を正本とします。
 
 ## 最初に読む
 
@@ -33,7 +33,7 @@ python3 scripts/research_context.py task as4-component-complement
 ## 現在の大域結果と残る問題
 
 - **被覆の証明書** 有限Frobenius表示で全次数AS軌跡を \(\mathcal K=\bigcap_N U_N\) とすると、構成可能な領域 \(D\) について \(\mathcal K\subset D\) と、ある有限段階での \(U_N\subset D\) は同値です。この[大域被覆節](sections/global_component_coverage.tex)の同値は構成可能性を仮定しません。
-- **[正次元かつ最小周期1の九点で全17成分を検出](sections/nine_component_points.tex)。** [直線を要求すると十点](sections/line_component_points.tex)。[正次元の判定](sections/graph_cubic_automatic.tex)は二切断と片側評価だけで済みます。点グラフが1次元以下で[四点の十二次式](sections/edge_klein_determinant.tex)で同型・特殊化判定。通過成分はWalshと反転に限ります。[量子窓と不変直線](sections/quantum_all_incident.tex)を処理し、[七次成分の全AS点](sections/septic_complete_chart.tex)を八係数で分類しました。
+- **[正次元かつ最小周期1の九点で全17成分を検出](sections/nine_component_points.tex)。** [直線を要求すると十点](sections/line_component_points.tex)。[正次元の判定](sections/graph_cubic_automatic.tex)は二切断と片側評価だけで済みます。[二次因子のある窓の全特殊化](sections/quadric_divisor_order.tex)も決定しました。通過成分はWalshと反転に限ります。[量子窓と不変直線](sections/quantum_all_incident.tex)を処理し、[七次成分の全AS点](sections/septic_complete_chart.tex)を八係数で分類しました。
 - **Walsh成分の接続。** 射影表示75次元・一般商15次元の成分は、一般に安定な周期4のAS窓を持ち、周期1のAS量子窓も含みます。[全AS点で四次中心系は自由、指数4](sections/walsh_all_centers.tex)で、点の四移動は恒等、[点曲線は6次以下](sections/walsh_point_curve.tex)です。
 - **純平方のgraded比較。** 二つの17次元graded関係成分の像を四位置基底群で飽和した閉包は、同じ62次元indexed成分になります。[安定商と全通常表示](sections/sklyanin_four_boundary.tex)は楕円曲線と非零点で決まり、通常表示は16、8、14、13類です。証明・計算と点検状態は [中央PBW成分節](sections/central_pbw_components.tex) と [validation](research/validation.json) を参照します。
 

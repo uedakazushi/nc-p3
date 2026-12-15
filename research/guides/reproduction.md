@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 二次因子の特殊化と通常表示
+
+`python3 computations/verify_quadric_divisor_order.py` で11個の三階数の順序と13個の被覆関係を検算する。各族の小行列式の最大公約因子が単項式であることを有理係数で検査する。`python3 computations/verify_quadric_graph_shifts.py` は特異な二種で256語の巡回と倍率、単冪行列を含む例、24乗までの類数を検算する。全整数での類数は[固定点計算](../../sections/quadric_graph_shifts.tex)による。
+
 ### 全域の十二次式
 
 `python3 computations/verify_edge_surface_twelve.py` は平面二例、対称階数1から4、交代階数2と4、四点制限、補正係数とその逆符号、外枠の等号・違反などを有理数上で検算する。[外枠商の証明](../../sections/edge_twelve_quotient.tex)は標本によらない。

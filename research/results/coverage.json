@@ -41619,6 +41619,123 @@
         "date": "2026-12-15",
         "scope": "Apply homogeneous finiteness and separate the signs with the first frame fixed. No scheme length assertion."
       }
+    },
+    {
+      "id": "QUADRIC-GRAPH-BLOCKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純粋な二次曲面グラフでは二平面の交代面積の和と差が交互に現れ、制限二次形式の行列式が異なることがAS条件。",
+      "proof": "sections/quadric_graph_shifts.tex:thm:quadric-graph-blocks",
+      "dependencies": [
+        "sections/edge_surface_twelve.tex:lem:edge-klein-quadric",
+        "sections/edge_saturation.tex:thm:edge-saturation-seven",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/smooth_quadric_graphs.tex:thm:smooth-quadric-graphs",
+        "sections/universal_edge_extension.tex:thm:universal-edge-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the graph of cubic Clifford multiplication and the fourth dimension to prove regularity of the alternating sequence."
+      }
+    },
+    {
+      "id": "SINGULAR-QUADRIC-GRAPH-SHIFTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次曲面だけの特異な二種で全通常表示を共役で決定。最小中山位数は錐で2、二平面で1。",
+      "proof": "sections/quadric_graph_shifts.tex:thm:singular-quadric-graph-shifts",
+      "dependencies": [
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the centralizer, the remaining simultaneous sign and the cyclic scalar for nonsemisimple shifts."
+      },
+      "verification": [
+        "computations/verify_quadric_graph_shifts.py"
+      ]
+    },
+    {
+      "id": "EDGE-TWELVE-SHIFT-SIGN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "十二次式の第一枠安定群に残る指数2は交代階数2で補正非零の場合に限り、二次方程式で余分な符号を落とせる。",
+      "proof": "sections/quadric_graph_shifts.tex:cor:edge-twelve-shift-sign",
+      "dependencies": [
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/edge_surface_twelve.tex:lem:edge-klein-quadric",
+        "sections/edge_twelve_quotient.tex:cor:edge-twelve-outer",
+        "sections/edge_surface_twelve.tex:lem:edge-twelve-sign",
+        "sections/quadric_graph_shifts.tex:thm:quadric-graph-blocks"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the two outer orbits and the uniqueness of the diagonal comparison on a possibly doubled plane."
+      }
+    },
+    {
+      "id": "SINGULAR-QUADRIC-TORSION-COUNT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "中山のn乗が恒等の通常類数は錐で偶数なら2n+2、奇数なら零。二平面では2n²+nに偶数のとき2n+2を加える。",
+      "proof": "sections/quadric_graph_shifts.tex:cor:singular-quadric-torsion-count",
+      "dependencies": [
+        "sections/quadric_graph_shifts.tex:thm:singular-quadric-graph-shifts"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Count the four and eight element actions on the two eigenvalue sets."
+      },
+      "verification": [
+        "computations/verify_quadric_graph_shifts.py"
+      ]
+    },
+    {
+      "id": "QUADRIC-DIVISOR-LIST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次因子で交代階数2の全標準形は二中心元と二変数の非退化性で決まり、全て最小周期1。",
+      "proof": "sections/quadric_divisor_order.tex:thm:quadric-divisor-list",
+      "dependencies": [
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/quadric_graph_shifts.tex:cor:edge-twelve-shift-sign",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use central PBW extension and split the symmetric form relative to the central plane."
+      }
+    },
+    {
+      "id": "QUADRIC-DIVISOR-ORDER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次因子を持つ全AS窓からの特殊化は行列式比、三階数と二固有値の比で決まる。",
+      "proof": "sections/quadric_divisor_order.tex:thm:quadric-divisor-order",
+      "dependencies": [
+        "sections/quadric_graph_shifts.tex:thm:quadric-graph-blocks",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize the relative frame on a flat divisor. Verify all rank covers and the alternating rank drop."
+      },
+      "verification": [
+        "computations/verify_quadric_divisor_order.py"
+      ]
+    },
+    {
+      "id": "SURFACE-CLOSED-TARGET",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点グラフが二次元以上のAS窓で量子窓に特殊化しないものは滑らかな二次曲面そのもののグラフに限る。",
+      "proof": "sections/quadric_divisor_order.tex:cor:surface-closed-target",
+      "dependencies": [
+        "sections/quadric_divisor_order.tex:thm:quadric-divisor-order",
+        "sections/smooth_quadric_graphs.tex:thm:smooth-quadric-graphs",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/pbw_valuative_boundaries.tex:thm:pbw-valuative-boundaries"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Separate the smooth bare quadric from all other surface graphs by central scaling and semisimplification, and check polystability via the norm."
+      }
     }
   ]
 }

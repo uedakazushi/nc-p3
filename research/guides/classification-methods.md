@@ -26,7 +26,11 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
-### 点グラフの次元が1以下の場合
+### 二次因子を持つ場合
+
+[全特殊化順序](../../sections/quadric_divisor_order.tex)で交代階数2と4を分ける。二次曲面が点グラフそのものになるのは階数4だけである。[特異な二種の通常表示](../../sections/quadric_graph_shifts.tex)と[滑らかな場合](../../sections/negative_shift_planes.tex)を使う。固定枠での余分な符号を通常表示の数に加算しない。
+
+### 十二次式
 
 [四点十二次式](../../sections/edge_klein_determinant.tex)を一辺から作り、第一位置だけの射影軌道で比較できる。曲面を含む場合は[六点の十二次式](../../sections/edge_surface_twelve.tex)で同型・周期を、[同じ式の軌道閉包](../../sections/edge_twelve_quotient.tex)で全特殊化を判定する。固定枠の二符号も区別する場合には[二十四次式](../../sections/edge_twenty_four.tex)を使える。四点式は三点への制限の階数を仮定しない。
 
