@@ -1,8 +1,16 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v52
+2026-12-15 / v53
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 三角積で決まる全サイズと楕円型での排除
+
+数学版2345の [thm:quantum-indexed-all](https://github.com/uedakazushi/nc-p3/blob/5a4661992ef24d4eb5f67e4b2f0c9b2f84b0e8af/sections/quantum_indexed.tex) で使う三角積から、量子四窓を可換三変数多項式環へ降ろす [oa-moving](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/papers/sections/one-step-action.tex) の全補助次元を計算できる。比較行列は位置ごとに動かしてよい。四つの三文字集合に対し、向きを一つずつ選び三角積の位数を取る。**有限の位数の非負整数結合のうち正のもの**が答えである。実際、as-decidability v0.108 [mv-sizes](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/papers/sections/moving-targets.tex) の指数和零の格子は各三文字で階数二、三角積の位数 $h$ が有限なら交代形式の根基は格子の $h$ 倍であり指数は $h^2$ となる。向きの反転・添字の置換とも答えを変えない。例えば交換式 $x_i x_j=q_{ij}x_jx_i$ で $q_{01}=q_{02}=q_{03}=1,\ q_{12}=-1$ とし、$q_{13}=q_{23}$ を原始三乗根とすれば、位数は $2,3,3,2$ なので全ての $m\ge2$ が可能である。比較先を任意の三次元正則点に広げれば、一文字の削除で $m=1$ にもなる。
+
+一方、[mv-sklyanin、mv-four](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/papers/sections/moving-targets.tex) により、無限位数の四次元Sklyaninの標準四窓からは、全非零経路を可逆な一定サイズの行列に送る積を保つ線型評価がある三次元正則点には全サイズで降りない。さらに無限位数の三次元Sklyaninへ降りる場合は **$4\mid m$** が必要である。実際、[oa-elliptic](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/papers/sections/one-step-action.tex) で二変数へ降りるサイズ三の全射を合成すると、補助空間はテンソル積で、関係を保つ全射のサイズは $3m$。四次元から二変数への直接比較には $4\mid 3m$ が必要である。この議論では二段を合わせた写像には一段用の単射条件を課さない。
+
+数学版2345の量子同型判定の向きと置換、四つの位数、合成の向きと直接比較の仮定を照合。量子の場合は外部の [検算](https://github.com/uedakazushi/as-decidability/blob/1d545afcf74969570c859b4b4db8a1c168447e30/code/verify_moving_targets.py) にこの三角積を含めた。楕円型で整除性を満たす比較の存在、全17成分の比較先の決定、上流全依存の再査読は未了。
 
 ## 動く比較で三次元へ降りる条件と有限な辺
 
