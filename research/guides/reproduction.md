@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 単元の商と台の移送
+
+[単元の商](../../sections/finite_multiplier_forms.tex)の検算は requirements-symbolic.txt の環境で `python3 computations/verify_finite_multiplier_forms.py`。実装は [finite_multiplier_forms.py](../../computations/finite_multiplier_forms.py) で、各元を列、四空間を20行4列で与える。被約な点環上の `compare` は冪和が両側で同じ真部分次元なら `None` を返す。この場合の[八点以上の比較](../../sections/finite_support_transport.tex)は証明中の算法を使う。標識の全列挙はこの関数に含めていない。`verify_one_slot_extension.py` は一位置からの延長の有理例を検査する。
+
 ### 二印の重み
 
 [有限辺の跡](../../sections/finite_edge_residue.tex)では `python3 computations/verify_finite_edge_residue.py` で三重点の係数を有理数体上の多項式で照合する。二元六次式の二つの重複例では局所因子の直積上で外積と補間を独立に計算する。[乗数と分解体](../../sections/finite_unlabelled_weights.tex)の証明では例による一般化を行わない。

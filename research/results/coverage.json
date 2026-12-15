@@ -39934,6 +39934,126 @@
         "date": "2026-12-15",
         "scope": "Use ordinary trace for the reduced algebra and the norm over one factor. The unique possible identification still requires the three tests."
       }
+    },
+    {
+      "id": "MULTIPLIER-LOW",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの四空間間で射影乗数の階数1、2、3の部分の次元は順に4、8、13以下。",
+      "proof": "sections/finite_multiplier_forms.tex:lem:multiplier-low",
+      "dependencies": [
+        "FINITE-UNIT-MULTIPLIERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the Frobenius length of annihilators, independence of quadrics, and a flag for the rank one restriction."
+      }
+    },
+    {
+      "id": "MULTIPLIER-GRADIENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "五つの線型形式の行列式は絶対既約で、滑らかな零点の偏微分から単元倍を復元できる。",
+      "proof": "sections/finite_multiplier_forms.tex:thm:multiplier-gradient",
+      "dependencies": [
+        "MULTIPLIER-LOW",
+        "FINITE-UNIT-MULTIPLIERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Bound incidence dimensions for both kernels, then use the adjugate at corank one."
+      },
+      "verification": [
+        "computations/verify_finite_multiplier_forms.py"
+      ]
+    },
+    {
+      "id": "MULTIPLIER-QUOTIENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "射影形式の局所閉部分として相対商を構成。幾何学的繊維は非空なら滑らか既約45次元。三種の軌道関係式がスキームとして一致。",
+      "proof": "sections/finite_multiplier_forms.tex:thm:multiplier-quotient",
+      "dependencies": [
+        "MULTIPLIER-GRADIENT",
+        "FINITE-UNIT-MULTIPLIERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Descend closed subspaces on the open incidence with four good derivatives. Use local direct summands over arbitrary test schemes."
+      }
+    },
+    {
+      "id": "MULTIPLIER-TRIPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限AS窓の同型類を点環上の順序付き三つの射影形式で決定。",
+      "proof": "sections/finite_multiplier_forms.tex:cor:multiplier-triple",
+      "dependencies": [
+        "MULTIPLIER-QUOTIENT",
+        "FINITE-POINT-SQUARE-CHART"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use naturality only on triples arising from AS windows."
+      }
+    },
+    {
+      "id": "MULTIPLIER-MOMENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "重みの冪和の生成代数の次元が十九個の重みの多項式の種類数に等しい。全次元なら順序付き基底で比較。",
+      "proof": "sections/finite_multiplier_forms.tex:prop:multiplier-moments",
+      "dependencies": [
+        "FINITE-WEIGHT-COMPARISON",
+        "FINITE-THREE-MULTIPLIERS",
+        "MULTIPLIER-GRADIENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use ordinary trace only for reduced algebras. Test multiplication and all three spaces after basis transport."
+      },
+      "verification": [
+        "computations/verify_finite_multiplier_forms.py"
+      ]
+    },
+    {
+      "id": "FINITE-SUPPORT-FRAME",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "台が八点以上で射影枠を欠く場合は平面七点と外の一点または共点三直線。",
+      "proof": "sections/finite_support_transport.tex:lem:support-frame",
+      "dependencies": [
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the two sectional length bounds, a change of basis, and the four-vertex path."
+      }
+    },
+    {
+      "id": "FINITE-SUPPORT-KERNEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "八点以上の台を点ごとに固定する射影四位置安定群は自明または位数二。後者は八点で外の二印が交互に現れ、局所環は曲線状で全長奇数。",
+      "proof": "sections/finite_support_transport.tex:thm:support-kernel",
+      "dependencies": [
+        "FINITE-SUPPORT-FRAME",
+        "ONE-SLOT-SIXTEEN",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the two mixed rows in each split, compare opposite contractions, and count negative tangent and equation characters."
+      }
+    },
+    {
+      "id": "FINITE-SUPPORT-TRANSPORT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "台が八点以上なら分解なしで射影四位置同型数と最小周期を計算できる。一置換の持上げは点の座標上で高々二次。",
+      "proof": "sections/finite_support_transport.tex:thm:support-transport",
+      "dependencies": [
+        "FINITE-SUPPORT-KERNEL",
+        "ONE-SLOT-SIXTEEN",
+        "ONE-SLOT-ISOMORPHISMS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Finite etale frame enumeration and gcd on a single torus. Count lifts after testing extension at the tensor level."
+      }
     }
   ]
 }
