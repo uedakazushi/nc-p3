@@ -1,8 +1,17 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v55
+2026-12-15 / v56
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
+
+## 経路次元の跳躍と第五点の三重積
+
+as-decidability v0.111 [ds-flat、ds-cube、ds-reduced](https://github.com/uedakazushi/as-decidability/blob/8799fdd9665c480c41d5e3d489ac328b615623ab/papers/sections/derived-specialization.tex) を二項係数型四窓の特殊化に適用する。$E$ は幅四まで各始点で階数 $1,4,6,4,1$、最高対合が完全な二次代数の族で、$A=E^!$ とする。複素被約有限型基底で一般点が標準ASの既約族なら、閉点で経路次元が一か所でも増え、閉点の経路代数が半素のとき、必ず欠損三がある。実際、$d=4$ の ds-reduced で必要な消滅は欠損三だけである。全幅の相対完全性も増大の上界も使わない。
+
+[第五点](https://github.com/uedakazushi/as-decidability/blob/8799fdd9665c480c41d5e3d489ac328b615623ab/papers/sections/klein-early-obstruction.tex)（kst-first-obstruction、kst-simple-torsion）の $t_*=36107/31164$ では、半素性を調べずさらに強い結論を得る。[tp-klein](https://github.com/uedakazushi/as-decidability/blob/8799fdd9665c480c41d5e3d489ac328b615623ab/papers/sections/top-projection.tex) の $h_0$ は一様化元 $t-t_*$ に消される元の像で、どの正冪も非零である。始点零、幅四の欠損一の類 $\alpha$ を収縮が $h_0$ となるように取ると、ds-cube で $\alpha^3 h_0^{m-3}\ne0$（$m\ge3$）。従って全ての $m\ge3$ で特殊点の有限双対 $E_*$ は
+$\operatorname{Tor}^{E_*}_{4m-3}(S,S)_{4m}\ne0$ を満たす。$S$ は四頂点の次数零環である。初回幅四から無限個の幅への伝播であり、初回の上界への反例ではない。
+
+一様化元と始点、四次の対合、三つの積の符号を照合し、原典の[数体での検算](https://github.com/uedakazushi/as-decidability/blob/8799fdd9665c480c41d5e3d489ac328b615623ab/code/verify_klein_cube.py)で跡と三乗の検出値が非零になることを確認した。高い幅の非消滅は三文字のbarサイクルによる。nc-p3の分類本体の計算には変更を加えない。
 
 ## 楕円四次の二段降下と一次行列の例外
 
