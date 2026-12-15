@@ -192,6 +192,10 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
 
+### 通常成分の接触
+
+`python3 computations/verify_conic_contact.py` で四乗根の全表示の重み表と階数変化を検証する。点グラフは四座標開で検査し、巡回語の短い軌道も固有値に応じて採用する。[二次曲線接点の証明](../../sections/conic_contact.tex)の局所環には別途、環状鉛筆のAS性と有限交叉の局所定理を使う。
+
 ### 周期1の像の閉路
 
 `python3 computations/verify_period_one_cycle.py` で負交換の $z=-1$ の軸と反対行、量子端の付値、32項の剰余、24語への基底変更と全三角積を検証する。一移動には `python3 computations/verify_negative_shift_planes.py` と `python3 computations/verify_triple_one_step.py` も使う。全次数の正則性と通常像での接続は[証明](../../sections/period_one_cycle.tex)を参照。

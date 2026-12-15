@@ -38377,6 +38377,65 @@
         "date": "2026-12-15",
         "scope": "Map by membership in three closed unions. Compare the old and new triangles. Each ordinary component maps into a single indexed component. No compatibility of the shifts at the three seams is imposed."
       }
+    },
+    {
+      "id": "CONIC-CONTACT-POINT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二本の二次曲線を貼った鉛筆の指定点はBWだけを通る四辺有限安定点。射影群は巡回四元群、全通常表示は中山が四乗根の四類。",
+      "proof": "sections/conic_contact.tex:prop:conic-contact-point",
+      "dependencies": [
+        "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-polygons",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/reflection_integral_lines.tex:thm:reflection-integral-fibers",
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition",
+        "COMPONENT-NERVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the node weights and all curve symmetries. Restrict the norm minimization to the simultaneous block group, then use cyclic and order-four symmetry."
+      },
+      "verification": [
+        "computations/verify_conic_contact.py"
+      ]
+    },
+    {
+      "id": "CONIC-CONTACT-SOURCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "該当する通常関係の局所環は中山±1では滑らか23次元、±iでは横断する18次元二枝。通常六成分は相異なる。",
+      "proof": "sections/conic_contact.tex:thm:conic-contact-source",
+      "dependencies": [
+        "CONIC-CONTACT-POINT",
+        "INCIDENCE-GRADED-MAP",
+        "sections/reflection_local_equations.tex:thm:reflection-full-local-ring",
+        "sections/reflection_period_separation.tex:lem:reflection-half-turn-tangent",
+        "GLOBAL-AS-RECOGNITION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Take the cyclic fixed scheme of a crossing with invariant coordinates. Separate the transverse lines by explicit deformations. Check exact tangents by total weight."
+      },
+      "verification": [
+        "computations/verify_conic_contact.py"
+      ]
+    },
+    {
+      "id": "CONIC-CONTACT-IMAGES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ点を通る全五つの四枠飽和像閉包は68次元二つ、63次元三つ。局所全交叉を決定し、反転の合流像で一般二表示、他の四像で一般一表示。",
+      "proof": "sections/conic_contact.tex:thm:conic-contact-images",
+      "dependencies": [
+        "CONIC-CONTACT-SOURCE",
+        "CONIC-CONTACT-POINT",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use a common strongly étale slice of the four-frame group enlarged by rotations. Subtract affine orbit directions by weight and compare all four fixed loci."
+      }
     }
   ]
 }
