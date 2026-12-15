@@ -42232,6 +42232,64 @@
         "date": "2026-12-15",
         "scope": "Count incidences between the two types, prove equality of open neighborhoods at distance two and check component sizes."
       }
+    },
+    {
+      "id": "SKEW-EIGHT-BLOCKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四移動が交わらない二直線を交換する一次元AS点グラフの二直線外の辺条件を、八ブロックから二つの行列等式に帰着できる。",
+      "proof": "sections/swapped_skew_line_projections.tex:lem:skew-eight-blocks",
+      "dependencies": [
+        "sections/line_component_as_test.tex:thm:line-component-as-test",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the eight allowed words including the wrap, both mixed contractions and the coefficients over the rational polynomial ring."
+      },
+      "verification": [
+        "python3 computations/verify_swapped_skew_blocks.py"
+      ]
+    },
+    {
+      "id": "SWAPPED-SKEW-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "この設定で他の直線は結線または両者を避ける高々二本。直線でない成分は高々一つの滑らかな二次曲線で一般点は被約、両者に長さ一で会う。",
+      "proof": "sections/swapped_skew_line_projections.tex:thm:swapped-skew-components",
+      "dependencies": [
+        "sections/swapped_skew_line_projections.tex:lem:skew-eight-blocks",
+        "sections/isolated_two_curve_reduction.tex:thm:cubic-swapped-secants",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Project the two rank-one conics, analyze both deck branches and the graph of a ratio of quadratics, then exclude the stable rational normal cubic."
+      }
+    },
+    {
+      "id": "SEXTIC-SKEW-DIRECT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交換されるねじれ二直線の重複度が一で純次数が五以上なら、別の直線成分も必要である。",
+      "proof": "sections/swapped_skew_line_projections.tex:cor:sextic-skew-direct",
+      "dependencies": [
+        "sections/swapped_skew_line_projections.tex:thm:swapped-skew-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Sum the degrees with generic multiplicity, without any assumptions on residual singularities."
+      }
+    },
+    {
+      "id": "SWAPPED-SKEW-JOINS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交換ねじれ二直線の結線パラメータは長さ二以下。二直線外の点グラフは二次写像の一致と一変数の一次式で復元できる。",
+      "proof": "sections/swapped_skew_line_projections.tex:prop:swapped-skew-joins",
+      "dependencies": [
+        "sections/swapped_skew_line_projections.tex:lem:skew-eight-blocks"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check coefficient vanishing over arbitrary base change and compare the two Veronese planes in projective seven-space."
+      }
     }
   ]
 }

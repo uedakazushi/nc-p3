@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 交換される二直線
+
+[ねじれ二直線からの射影](../../sections/swapped_skew_line_projections.tex)により二直線外の辺条件を二つの二次写像と高さの比で判定する。六次の重複度一の二直線の排除には、別経路の四次残余の分類を使わずに済む。
+
 ### 有限非対称の一般点
 
 [二次曲線と二十印](../../sections/finite_conic_transport.tex)では九正則性、全四辺階数一、三割線の存在から、許容辺一本の三割線も許したまま一般点を排除する。二位置の重なりに対する射影階数の評価も使わない。以下は別経路である。

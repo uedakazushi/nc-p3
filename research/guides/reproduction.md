@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 交換二直線
+
+`python3 computations/verify_swapped_skew_blocks.py` で二直線への全制限、二式の係数と二重被覆の符号を照合する。三次の排除は `python3 computations/verify_cubic_swapped_secants.py` で再現する。
+
 ### 九頂点の部分マッチング
 
 `python3 computations/verify_nine_colored_neighbors.py` で四色頂点数2から9まで各色集合の多重集合を全て調べる。隣接色の伝播を満たすものは四色頂点数2で4通り、3以上で零。テンソルの実現可能性は判定しない。後半では孤立頂点と反対二色も許し、各色三辺以上、次数3なしの131候補から二つの色集合の多重集合だけが残ることを確認する。
