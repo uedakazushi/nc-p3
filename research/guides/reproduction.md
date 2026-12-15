@@ -196,6 +196,14 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 有限四辺の幾何学的安定性
+
+`python3 computations/finite_edge_stability.py INPUT.json` は `finite_rank_recognition.py` と同じ256項の有理数配列を受け取る。四辺有限な標準有限Frobenius窓で `stable` と共役点ごとの次数・局所長を出力する。`direction` は非安定性の証人で、長さ8未満の点は座標を復元せずに除外する。`not_four_finite` のときは有限判定の対象外である。安定な入力には別に全次数AS判定を行う。
+
+`python3 computations/verify_finite_edge_stability.py` で[三階数と二次核](../../sections/edge_stability_test.tex)を検算する。安定な二入力、重複点を持つ三窓での基底変換、二次拡大の跡、接次元3の局所六式を含む。最後の二つは部分手順の検査である。
+
+入力を束縛する再現には `python3 scripts/replay_classification.py prop:finite-edge-stability-code --only verify_finite_edge_stability --bind-sources --run 新規ディレクトリ` を使う。Hesse像成分の証明から参照される三つの `code/verify_moduli_*.py` は [固定as4出典](../BASELINE.md)に記録された外部入力である。再現器は既知の三つのパスを標準エラーに明記してローカル実行から区別する。外部入力を再実行済みとは数えない。
+
 ### 一辺の重みの九方向
 
 `python3 computations/verify_edge_weight_fan.py` で[一辺の半安定性](../../sections/edge_weight_limits.tex)の整数計算を検査する。十個の二文字和の差から全ての壁を作り、二壁の交線を原始化して順序錐で絞る。各方向での極限の存在は本文の階数条件で判定する。

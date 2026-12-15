@@ -80,16 +80,30 @@ FIXTURE = 'verify_one_return_involution'
 MARKED = 'check_marked_completion_frobenius'
 
 
+# These are citations of pinned external sources in hesse_image_component.tex.
+# Never guess a local command from the basename of an external citation.
+EXTERNAL_AS4 = frozenset({
+    'code/verify_moduli_primitive_cyclic_contraction.py',
+    'code/verify_moduli_primitive_length_two.py',
+    'code/verify_moduli_quarter_first_component.py',
+})
+
+
 def jobs(report):
     paths = {}
     for name in report['script_mentions']:
+        if name in EXTERNAL_AS4:
+            if name not in (ROOT/'research/BASELINE.md').read_text():
+                raise ValueError('unregistered external input: '+name)
+            print('External as4 reference, not executed: '+name, file=sys.stderr)
+            continue
         candidates = [p for p in (ROOT/name, ROOT/'computations'/name) if p.is_file()]
         if len(candidates) != 1:
             raise ValueError(name)
         path = candidates[0].relative_to(ROOT)
         if paths.setdefault(path.stem, str(path)) != str(path):
             raise ValueError(f'ambiguous basename: {name}')
-    for module in ('finite_rank_recognition', 'pbw_complex', 'rank_fourteen_function_field', 'rank_fifteen_signed_curve_field'):
+    for module in ('finite_edge_stability', 'finite_rank_recognition', 'pbw_complex', 'rank_fourteen_function_field', 'rank_fifteen_signed_curve_field'):
         if module in paths:
             if not any(('from '+module+' import ') in (ROOT/p).read_text()
                        for k, p in paths.items() if k != module):

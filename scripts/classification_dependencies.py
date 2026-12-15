@@ -24,7 +24,7 @@ NAMED_PROOF = re.compile(
     r'\\begin\{proof\}\[(?:定理|系|命題|補題)\\ref\{((?:thm|lem|prop|cor):[^}]+)\}'
     r'の[^\]]*証明\].*?\\end\{proof\}', re.S)
 REF = re.compile(r"\\ref\{((?:thm|cor|lem|prop):[^}]+)\}")
-SCRIPT = re.compile(r"(?:computations/|scripts/)?[\w.-]+\.py\b")
+SCRIPT = re.compile(r"(?:computations/|scripts/|code/)?[\w.-]+\.py\b")
 
 
 def index(root):

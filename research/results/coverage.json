@@ -38720,6 +38720,93 @@
         "date": "2026-12-15",
         "scope": "Use adjacent contractions in both orientations. Separate zero from square quadratic kernel and propagate the weight flag only at fixed points."
       }
+    },
+    {
+      "id": "FIXED-TANGENT-ALTERNATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元2の固定点で二次核零と0112等号が同値。一辺から全枠と全次数正則性を得る。",
+      "proof": "sections/edge_stability_test.tex:lem:fixed-tangent-alternation",
+      "dependencies": [
+        "EDGE-PLUCKER-WEIGHTS",
+        "EDGE-MOVING-TANGENT",
+        "sections/affine_as_limits.tex:lem:affine-six-weights",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use two consecutive tangent identifications, not invariance of all tangent vectors around the cycle."
+      }
+    },
+    {
+      "id": "EDGE-STABILITY-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓で指定辺による四枠安定性の必要十分条件。二段、固定点の二次核零、固定平方型の三階数を検査。",
+      "proof": "sections/edge_stability_test.tex:thm:edge-stability-test",
+      "dependencies": [
+        "FIXED-TANGENT-ALTERNATION",
+        "EDGE-MOVING-TANGENT",
+        "EDGE-BINARY-LIMITS",
+        "EDGE-WEIGHT-FAN",
+        "EDGE-WEIGHT-STABILITY",
+        "sections/universal_edge_extension.tex:thm:edge-fixed-minors",
+        "sections/universal_edge_extension.tex:lem:edge-line-transport",
+        "sections/affine_as_limits.tex:lem:affine-six-weights"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The full equality cocharacter identifies a fixed point before passing to rays on the specified edge."
+      }
+    },
+    {
+      "id": "FINITE-EDGE-STABILITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限候補で一辺と四枠の安定性は同値。非安定性と三種の点の存在が同値。",
+      "proof": "sections/edge_stability_test.tex:cor:finite-edge-stability",
+      "dependencies": [
+        "FIXED-TANGENT-ALTERNATION",
+        "EDGE-STABILITY-TEST",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/double_middle_finite_windows.tex:cor:all-nonstable-finite-two-component-cover"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use only point fibers and absence of pure relations before invoking the all-degree theorem for nonstable finite windows."
+      }
+    },
+    {
+      "id": "STABLE-LOCAL-WIDTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限候補の局所Hilbert関数が一か所でも3以上なら全次数正則かつWまたはB。安定な場合は一変数上の二生成表示と二因子長を得る。",
+      "proof": "sections/edge_stability_test.tex:cor:stable-local-width",
+      "dependencies": [
+        "FINITE-EDGE-STABILITY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Slice the two-variable complete intersection by a distinguished quadratic, complete the square, then use the determinant and content over a DVR."
+      }
+    },
+    {
+      "id": "FINITE-EDGE-STABILITY-CODE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有理係数四辺有限入力で安定性を全幾何点で検査。個々の点の座標計算には剰余次数2までで足りる。",
+      "proof": "sections/edge_stability_test.tex:prop:finite-edge-stability-code",
+      "dependencies": [
+        "FINITE-EDGE-STABILITY",
+        "sections/finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test",
+        "sections/maximal_minor_profile.tex:thm:edge-minor-six",
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition",
+        "sections/graph_cubic_automatic.tex:cor:raw-opposite-minors"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check cubic sections, the separating form bound, multiplicities in trace recovery, and the length threshold before residue-field enumeration."
+      },
+      "verification": [
+        "computations/verify_finite_edge_stability.py"
+      ]
     }
   ]
 }
