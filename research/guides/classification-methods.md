@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 反対階数15の規格化表示
+
+[六根と混標数の窓](../../sections/rank_fifteen_signed_lines.tex)と[付値域の検証表](rank-fifteen-check.md)を使う。剰余標数3の表示商は尖点の正規化である。添字を固定した移送では符号付きの四座標を使い、全始点の四中心商の上界だけを運ぶ場合は二座標で足りる。
+
 ### 五中心を同時に使う場合
 
 [五中心の表示](../../sections/five_central_presentation.tex)では長さ12の商、相補次数差と各剰余の大きさを先に調べる。単に五元商の小さいことだけでAS性を認証しない。一般点から未切断の標準下界を得られる場合は、関係の行列式の非消滅を使える。一般の有限Frobenius候補では矢の作用による閉性と基本関係も必要である。二次像の一隅検査にはAS性と四元での有限商の認証が先に要る。

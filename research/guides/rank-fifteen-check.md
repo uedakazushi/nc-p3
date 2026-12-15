@@ -1,0 +1,182 @@
+# 反対階数15の表示と全付値域の検証
+
+[六根と相対窓](../../sections/rank_fifteen_signed_lines.tex)の依存を、
+[通常点の全点定理](../../sections/rank_fifteen_all_ordinary.tex)の短い節参照から独立に確認する。
+以下の節名は `sections/rank_fifteen_` に続くファイル名である。
+表示変換の群は192元であり、窓の全自己同型群の計算ではない。
+
+## 被覆の順序
+
+標数零の任意の代数閉体で 3 進付値を延長し、零の付値を正の無限大とする。
+同じ窓を異なる剰余表示に移すとき、始点指定がある場合には p と q の符号を固定する。
+四始点全部での上界がある場合には巡回と反転も使える。
+
+| 領域 | 入力 | 照合する内容 |
+|---|---|---|
+| 通常表示を持たない4点 | formal_boundary | 周期1が二つ、周期2が二つ。表示の分岐は x=3 のみ |
+| ν(x) が負 | negative_x_fan | negative_x_boundary、negative_x_arcs、negative_x_fold を含む |
+| ν(x) が正で ν(y) が非零 | nonunit_pole_strip | x_zero、integral_depth、nonunit_pole と 3ν(x) から 5ν(x) の間 |
+| ν(x)=0 で ν(y) が負 | [極の定理](../../sections/rank_twelve_quantum_limit.tex) | ν(y) が 0 と 2ν(x) の双方より小さい |
+| ν(x)=0 で ν(y) が正 | inner_collision_fan | unit_pole_depth、outer_pole_fan、inner_collision から残る錐と半直線 |
+| x が整、y が単元 | signed_lines | 表示自体の整性、剰余の次元と全中心の持上げ |
+
+## 3 の上での計算
+
+剰余を X,Y とする。X が 0,1 の場合を先に分ける。残りで
+R=Y/(1−X)²、B=Y/X³ とする。個々の節で B が逆符号のことがある。
+特に quadratic_verticals の B はここでの −B である。
+
+* X=0 は residue_line、X=1 は vertical_all_levels と vertical_unit_levels。
+  後者の交換子の消去は文字0と1だけで停止する。各成分の一般点の下界は
+  residue_line の未変換の Pauli 表示で確認する。核全体の上界には
+  bivariate_word_paths の非消滅条件を使う。X=1 なら q²=−Y は非零である。
+* X=−1 は genus_two_unit_line と negative_unit_levels。X が素体外の九元体に入るときは
+  quadratic_verticals、二座標とも九元体に入る場合は unit_quartic_towers の有限体での24軌道。
+* R が九元体に入れば prime_parabolic_pencils と quadratic_parabolic_pencils の最初の定理。
+  分岐 R=1 では六根の一つが零なので32成分を使う。
+  それ以外の非素体の放物線で B が九元体なら既に X も九元体にある。
+* 残る B が九元体なら cubic_pencils。その他は bivariate_sixth_cut、bivariate_seventh_cut、
+  oriented_eighth_cut、ninth_character、all_ordinary を使う。七次までの全始点の証明書と
+  八次以後の符号付きの始点0の証明書を区別する。
+* `verify_rank_fifteen_all_ordinary.py` の奇数長11,13では、総和だけで文字0の上界は推論できない。
+  同じ `border_data` と第1方向を使う `verify_rank_fifteen_bivariate_border.py` の
+  文字別出力は順に [1,1,1,1] と [0,0,0,0] である。前者は文字0の小行列式を記録し、
+  他の文字へ移すときは中心四平面も動かす。共通曲線外の三軌道のほか、
+  `verify_rank_fifteen_signed_curve.py` の共通除外多項式の次数237、41因子から
+  九元体の三条件で除いた残り100軌道を同じ符号で調べる。
+* 同一の窓の四次中心の Grassmann 多様体で各次数・始点の非空開条件を交差させる。
+  未切断の道の一般点の下界と中心上の自由生成系の上界が一致して初めて全次数の結論を得る。
+
+## 六根の補助検算
+
+[再現環境](reproduction.md)で以下をリポジトリ直下から実行する。
+恒等式は有理関数または標数3の多項式として照合し、二つの位置置換は八つの独立変数で比較する。
+有限体の列挙は三値の平面上での標本検査である。六根が基礎体で開くことは要求せず、
+同じ平方には同じ根を取った幾何点の安定群を調べる。全体での主張は直線の交叉と固定環の証明による。
+最後に局所長を標準単項式で検算する。
+
+```sh
+PYTHONPATH=computations python3 -P - <<'PY'
+from collections import Counter
+from flint import fq_default_ctx
+from itertools import permutations, product
+from sympy import I, Poly, cancel, prod, symbols
+
+d, h, z = symbols("d h z")
+K, H = d/h, (d**2-h**2)/h
+U = K**2
+L = (2*h, d-h, -d-h)
+x, y, p = d**2+3*h**2, h**2*(d**2-h**2)**2, d*(d**2-9*h**2)
+q2 = (1-x)**2-4*y
+assert cancel(H**2*(U+3)/(U-1)**2-x) == 0
+assert cancel(H**6/(U-1)**4-y) == 0
+assert cancel(H**3*K*(U-9)/(U-1)**3-p) == 0
+assert (prod(1-l**2 for l in L)-q2).expand() == 0
+assert (prod(L)**2-4*y).expand() == 0
+assert (prod(L[i]-L[(i+1)%3] for i in range(3))-2*p).expand() == 0
+for i, rad in enumerate([
+    [-h**2*(U-1+j*2*H) for j in (1,-1)],
+    [-2*h**2*(K+j*H+1) for j in (1,-1)],
+    [2*h**2*(K-j*H-1) for j in (1,-1)],
+]):
+    for j,r in zip((1,-1),rad):
+        assert cancel(r-L[i-1]*L[i-2]*(1+j*L[i])) == 0
+assert cancel(h**6/prod(L)**2-1/(4*(U-1)**2)) == 0
+assert (prod(z-r for r in (2*d,-d+3*h,-d-3*h))-(z**3-3*x*z-2*p)).expand()==0
+assert Poly((h**3-h*d**2)**2-y,h,d,modulus=3).is_zero
+print("radicals and invariants OK")
+
+for prime in (3,5,7,11,13):
+    counts = Counter()
+    for u,v in product(range(prime),repeat=2):
+        t = tuple(int(l.subs({d:u,h:v}))%prime for l in L)
+        if not all(t): continue
+        # A choice of signs on nonvanishing roots, all chosen alike on equal pairs.
+        zeros = {(i,j) for i,j in product(range(3),(1,-1)) if (1+j*t[i])%prime==0}
+        order = 0
+        for w in permutations(range(3)):
+            sign = 1 if (w[0]+1)%3 == w[1] else -1
+            if any((sign*t[w[i]]-t[i])%prime for i in range(3)): continue
+            order += sum(1 for e in product((1,-1),repeat=len(zeros)) if prod(e)==1)
+        assert order in (1,2,3,12)
+        assert order == (3 if prime==3 and not u else 1)*2**max(len(zeros)-1,0)
+        counts[order]+=1
+    print(prime, sorted(counts.items()))
+
+from verify_rank_fifteen_parameter_orbits import pattern
+a,b,A,B,C,D,L,M=symbols("a b A B C D L M")
+g=pattern(a,b,L,M,A,B,C,D)
+rotation=[]
+reversal=[]
+for j in (0,3,2,1):
+    for u in range(4):
+        rotation.append(g[4*j+u]*(-1)**((u&j).bit_count()))
+for j in range(4):
+    for u in range(4):
+        reversal.append(g[4*j+u]*(-1)**((u&j).bit_count()+(u&2).bit_count()))
+assert tuple(rotation)==pattern(a,b,L,-M,A,-B,-D,C)
+assert tuple(reversal)==pattern(a,b,L,-M,-A,B,-C,D)
+print("Pauli checks OK")
+
+F=fq_default_ctx(3, 2, "i")
+E=[a+b*F.gen() for a,b in product(range(3),repeat=2)]
+counts=Counter()
+for u,v in product(E, repeat=2):
+    t=(2*v,u-v,-u-v)
+    if any(x.is_zero() for x in t):
+        continue
+    m=sum(1 for x in t if x*x==F.one())
+    count=0
+    for w in permutations(range(3)):
+        sign=1 if (w[0]+1)%3==w[1] else -1
+        if all(sign*t[w[j]]==t[j] for j in range(3)):
+            count+=sum(prod(e)==1 for e in product((1,-1),repeat=m))
+    assert count==(3 if u.is_zero() else 1)*2**max(m-1,0)
+    counts[count]+=1
+print(9, sorted(counts.items()))
+
+from sympy import groebner
+for generators,variables,prime,n in [
+    ([a*a,a*b,b*b],(a,b),0,3),
+    ([a**3],(a,),3,3),
+    ([a*a-z*z,b*b-z*z,a*b*z],(a,b,z),3,12),
+]:
+    G=groebner(generators,*variables,modulus=prime or None)
+    assert G.is_zero_dimensional
+    heads=[g.LM().exponents for g in G.polys]
+    assert all(any(e[j] and sum(e)==e[j]<=n for e in heads) for j in range(len(variables)))
+    assert sum(not any(all(i>=j for i,j in zip(w,e)) for e in heads)
+               for w in product(range(n),repeat=len(variables)))==n
+print("lengths 3 3 12")
+PY
+```
+
+九元体の行は `9 [(1, 48), (3, 6), (12, 2)]`、最終行は `lengths 3 3 12` となる。
+
+## 追加の実行群
+
+[再現手順](reproduction.md)の630群、引用節の追加84群、個別ラベル外の13群の
+各コマンド辞書を順に core、additional、plan とする。
+同じ Python プロセスで次を実行する。初回は新しい出力先を選び、照合だけなら
+最後の二行の前に実行用のコードを挿入しない。記録する SHA-256 は
+`classification_replay.rank_fifteen_review` に置く。
+
+```python
+done=set(core)|set(additional)|set(plan)
+keys=sorted(f.stem for f in (ROOT/'computations').glob('verify_rank_fifteen_*.py')
+            if f.stem not in done and '__main__' in f.read_text())
+priority=['unit_quartic_towers','nonunit_pole_strip','truncated_central_freeness',
+          'inner_collision','negative_x_boundary','negative_x_arcs','negative_x_fold','nonunit_pole']
+keys=list(dict.fromkeys(['verify_rank_fifteen_'+k for k in priority]+keys))
+plan={k:[['computations/'+k+'.py']] for k in keys}
+assert len(plan)==20
+directory=Path('/tmp/ncp3-rank-fifteen')
+# 新規実行時だけ、再現手順の13群と同じ directory.mkdir() から
+# replay_inputs.finish(ROOT,directory,plan,before) までをここに挿入する。
+print(check(plan,[directory]))
+print(replay_inputs.compare(ROOT,[directory]))
+```
+
+`verify_rank_fifteen_two_sided_cut.py` は呼出し専用であり、
+`verify_rank_fifteen_integral_annulus.py` などが利用する。
+実行群は暗黙の依存を含めて広く取っている。各計算が全点定理の論理的必要条件という意味ではない。
