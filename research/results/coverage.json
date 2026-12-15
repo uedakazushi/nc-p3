@@ -37761,6 +37761,105 @@
         "date": "2026-12-15",
         "scope": "Generalization stability and localization select reduced closures. Degree bounds apply to the incidence tests, not generators of the primes."
       }
+    },
+    {
+      "id": "BCW-NO-LINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "負・反転・Walshの三重交叉のAS点には点直線がない。閉端点の点スキームは二本の二次曲線と二つの節点上の長さ1の埋込み部分および孤立二点。",
+      "proof": "sections/line_component_points.tex:lem:bcw-no-line",
+      "dependencies": [
+        "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+        "sections/component_nerve.tex:thm:negative-reflection-closed",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/reflection_integral_lines.tex:thm:reflection-dihedral-scheme",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the smooth integral pencil off the endpoint and all fifteen minors over Q(i) at the endpoint. Projective lines persist under specialization."
+      }
+    },
+    {
+      "id": "TEN-LINE-COMPONENT-POINTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "十七成分を検出する点に直線を要求すれば最少十点となり、全て一本の直線を保つ通常表示で実現する。",
+      "proof": "sections/line_component_points.tex:thm:ten-line-component-points",
+      "dependencies": [
+        "BCW-NO-LINE",
+        "NINE-COMPONENT-POINTS",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/component_nerve.tex:thm:component-nerve",
+        "sections/septic_transport.tex:thm:septic-total-incidence",
+        "sections/mixed_bell_shifts.tex:thm:mixed-bell-all-shifts",
+        "sections/isolated_split_component.tex:thm:isolated-split-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "All nine-point choices require BCW. Exhibit three quantum, two mixed, one isolated split and four elliptic ordinary representatives."
+      }
+    },
+    {
+      "id": "LINE-QUADRATIC-TEST",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断階数6以下の四テンソルで指定直線列を持つ全次数AS性は各隣接対の制限だけの二次条件と同値。",
+      "proof": "sections/line_component_points.tex:lem:line-quadratic-test",
+      "dependencies": [
+        "FOUR-LINE-MIDDLE-RESTRICTION",
+        "RAW-CURVE-MARK"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use both neighboring graphs to bound the opposite supports. Recover full cut ranks and rank-three evaluations before applying the curve argument."
+      }
+    },
+    {
+      "id": "ORDINARY-LINE-MINORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "固定直線を保つ通常表示の最高テンソルは二切断上で五次以下の条件で検出でき、これでAS成分の極小素を選べる。",
+      "proof": "sections/line_component_points.tex:thm:ordinary-line-minors",
+      "dependencies": [
+        "LINE-QUADRATIC-TEST",
+        "TEN-LINE-COMPONENT-POINTS",
+        "NINE-LOCAL-PRIMES",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two end contractions and transport the whole line chain to the four-periodic window."
+      }
+    },
+    {
+      "id": "LINE-RETURN-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "標準四移動のn乗で点直線を保つAS点に会う成分は十三に、偶数なら二、三の倍数ならさらに二を加えた個数。",
+      "proof": "sections/line_component_points.tex:thm:line-return-components",
+      "dependencies": [
+        "TEN-LINE-COMPONENT-POINTS",
+        "LINE-QUADRATIC-TEST",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
+        "sections/intrinsic_elliptic_splits.tex:lem:elliptic-split-closed",
+        "sections/universal_edge_extension.tex:lem:edge-line-transport"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "A fixed line would give a weight-zero limit with a two-plus-two torus. The elliptic closed orbits therefore have cycles of lengths two and three. The remaining open orbits have no lines."
+      }
+    },
+    {
+      "id": "QUADRATIC-COMPONENT-SELECTOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三種の固定直線配置について二次条件の解の存在だけで、二切断の極小素から全AS成分の閉包を選べる。",
+      "proof": "sections/line_component_points.tex:cor:quadratic-component-selector",
+      "dependencies": [
+        "LINE-QUADRATIC-TEST",
+        "LINE-RETURN-COMPONENTS",
+        "NINE-LOCAL-PRIMES",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The three fixed points sum to a nonzero point, so the three concurrent lines span projective space. Each ordered configuration has a single orbit."
+      }
     }
   ]
 }
