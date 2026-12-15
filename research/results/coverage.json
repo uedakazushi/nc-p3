@@ -22667,14 +22667,15 @@
       "statement": "At a generic double site at least one of the four normal matrices is invertible.",
       "proof": "sections/finite_curvilinear_contractions.tex:thm:double-site-no-four-lines",
       "dependencies": [
+        "DOUBLE-SITE-NO-SHARED",
         "DOUBLE-SITE-RANK-ONE-COMMUTING",
-        "DOUBLE-SITE-RANK-ONE-CYCLE",
         "DOUBLE-SITE-EXTREMES",
-        "DOUBLE-SITE-NO-SHARED"
+        "DOUBLE-SITE-RANK-ONE-SPECTRUM",
+        "DOUBLE-SITE-TWENTY-FIBER"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Check both cycles with zero multipliers, the two possible nonzero ranks of X1, the diagonal exception, and the independence of the remaining column conditions."
+        "date": "2026-12-15",
+        "scope": "The lower rank in the mixed case leaves only the diagonal resonance, with normalized dimension at most 23 even before the quadratic test and 17 after excluding pure relations."
       },
       "verification": [
         "computations/verify_double_site_four_lines.py"
@@ -39295,6 +39296,44 @@
       },
       "verification": [
         "computations/verify_double_site_blocks.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-SITE-RANK-ONE-SPECTRUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全四辺階数一で共通核がなく第一群を満たす底では階数24未満は二つの非可換対の22または二つの可換対の20。両者の必要十分条件を決定。",
+      "proof": "sections/finite_curvilinear_contractions.tex:thm:double-site-rank-one-spectrum",
+      "dependencies": [
+        "DOUBLE-SITE-THREE-SYSTEMS",
+        "DOUBLE-SITE-RANK-ONE-CYCLE",
+        "DOUBLE-SITE-RANK-ONE-COMMUTING",
+        "DOUBLE-SITE-EXTREMES"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Close both directed cycles including the nilpotent lift. Check extra columns in both mixed charts and both directions at zero multipliers."
+      },
+      "verification": [
+        "computations/verify_double_site_cycle.py",
+        "computations/verify_double_site_four_lines.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-SITE-TWENTY-FIBER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "階数20の第三群の解スキームの全成分と長さ21の平方零根基を決定。純関係排除後に固定底で次元6以下。",
+      "proof": "sections/finite_curvilinear_contractions.tex:thm:double-site-twenty-fiber",
+      "dependencies": [
+        "DOUBLE-SITE-RANK-ONE-SPECTRUM",
+        "DOUBLE-SITE-EXTREMES",
+        "CURVE-CONTRACTION-PARAMETERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the fifteen Laurent coordinates, the radical by bidegree, both pure relations, and the length by symmetric powers and independent matrix ranks."
+      },
+      "verification": [
+        "computations/verify_double_site_four_lines.py"
       ]
     }
   ]

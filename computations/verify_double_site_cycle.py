@@ -56,6 +56,35 @@ def cycles():
     print('PASS: both closure matrices and eight column equations.')
 
 
+def resonance():
+    """Test the sign at both ends and lift the second nilpotent cycle."""
+    e,f,m,n,M,N=s.symbols("e f m n M N")
+    l,L=(f*m-e*n)/2,(e*M-f*N)/2
+    for c in [1,0]:
+        # Opposite matrix after transpose, in the same U basis.
+        A=s.Matrix([[l,m],[c*n,-l]])
+        B=s.Matrix([[-L,N],[c*M,L]])
+        # The top right of the opposite transpose is n', bottom left m'
+        # in the invertible case. In the nilpotent case bottom left is zero.
+        X=s.diag(-1,c)*s.Matrix([[c,e],[f,1]])
+        assert (A*B-B*A+(m*M-n*N)*X).expand()==s.zeros(2)
+
+    e=s.symbols('e:4')
+    p,q=s.symbols('p q', nonzero=True)
+    m=[p,q,1/p,1/q]
+    a=s.Symbol("a")
+    delta=[a,a/q,a*p/q,a*p]
+    d=[-v for v in delta]
+    h=[e[j-1]*delta[j] for j in range(4)]
+    for j in range(4):
+        i,k,l=(j+1)%4,(j+2)%4,(j-1)%4
+        assert s.cancel(delta[l]-m[j]*delta[j])==0
+        assert s.cancel(e[l]*h[l]-e[k]*m[j]*h[j])==0
+        assert s.cancel(e[j]*m[k]*d[k]+h[i]-e[l]*d[l]-m[j]*h[j])==0
+    print('PASS: both opposite determinants and the second cycle lift.')
+
+
 if __name__=='__main__':
     local()
     cycles()
+    resonance()
