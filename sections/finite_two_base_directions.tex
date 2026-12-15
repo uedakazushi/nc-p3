@@ -1,0 +1,141 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四つの二次式が二方向で消える有限窓}
+\label{sec:finite-two-base-directions}
+\begin{theorem}[長さ13の強制とWalsh成分]\label{thm:finite-two-base-directions}
+四辺有限の標準有限Frobenius窓の接次元2、$I_2=0$ の点 $p$ で、
+定理\ref{thm:fixed-tangent-cubics}の四二次式 $q_i$ に相異なる二つの共通零方向があるとする。
+これは四つの接平面の式の二次部についての内在的条件である。
+$p$ は一意な長さ13の点で、局所環は
+\[
+                  k[[x,y]]/(x^2y+y^5,xy^2+x^5)
+\]
+である。全て標準AS正則で $\mathcal W$ だけに属する。
+全表示は以下で定める $W_r(a,b,c,d,e,f,g)$ の四基底変更と全体倍率であり、
+母数範囲は $r(r^2+1)ab\ne0$ である。
+反対階数は $r=\pm1$ なら10、他は16である。
+\end{theorem}
+\begin{proof}
+\paragraph{二つの軸}
+定理\ref{thm:finite-cubic-separators}と定理\ref{thm:fixed-tangent-cubics}を使う。
+二方向を両座標軸に取り、各位置の $H$ の倍率を選ぶと
+\[
+ A_i=\begin{pmatrix}0&1\\r_i&0\end{pmatrix},\qquad B_i=A_{i+1}.
+\]
+隣同士が独立なので $r_0=r_2=r,\ r_1=r_3=-1/r$ で $r(r^2+1)\ne0$ となる。
+$U_0=U_2=1,\ U_1=U_3=r^2$ とする。
+$W_*$ は定理\ref{thm:finite-single-direction}と同じ文字順・重みで、
+$HEHE$ に $U_i$、$HEjl,HjEl,HjlE$ に順に
+$-1,1,-1$ 倍の $U_i(A_i)_{jl}$ を入れる。
+中央四文字は位置0から読んで $A_0\otimes A_2+r^2 A_1\otimes A_3$ とし、
+その他は零とする。これは二つの $q_i$ の一方が零形式となる $r=\pm1$ にも適用できる。
+
+\paragraph{二切断の上昇方向}
+同定理と同じ単位三角変換の主列消去を行い、同じ二切断のSchur補を解く。
+自由な語と係数は
+\[
+\begin{array}{c|c|c}
+ j&\text{自由な語}&\text{係数}\\ \hline
+ 1&3111,\ 3222 &a,b\\
+ 2&3131,\ 3232,\ 3330 &c,d,e\\
+ 3&3331,\ 3332 &f,g\\
+ 4&\text{なし}&
+\end{array}
+\]
+となる。これで $W_r$ を定義する。
+実際、単位三角群の二段の微分には大きさ16と4で値 $-4r^{21},-r^6$ の小行列式、
+残りの四段の線型系には大きさ $38,21,6,1$ で値
+$-4r^3,1/r,-1/r^2,1$ の小行列式がある。これらの主列を解いた結果は
+$\mathbb Q[r,r^{-1}]$ 上の七変数多項式で、両切断の全200式を満たす。
+従って解も一意性も特殊値を含めて成立する。
+消去と以下の係数比較は \path{research/guides/two-base-directions.md} に示す。
+
+\paragraph{長さ7の残余}
+前と同じ二点の記号で第一辺は
+\[
+\begin{aligned}
+ su-tx-byv/r+h(dv+gk)/r&=0,\\
+ sv-ty-axu+h(cu-e(r+1)v/r+fk)&=0,\\
+ sk-xv+yu/r=hu/r+kx=-hv/r+ky&=0,\\
+ ht-xv-ryu+ehk&=0.
+\end{aligned}
+\]
+$h,k$ の片方だけが零にはならない。両方零では $xv=yu=0$ を得る。
+両中央座標対が非零なら同じ座標軸に載り、対応する $a$ または $b$ が零となる。
+逆に $ab=0$ ならその軸と $E$ による直線のグラフがある。
+$ab\ne0$ では境界は両中央座標対が零の一点 $p$ である。
+
+$h=k=1$ では $u=-rx,\ v=ry,\ s=(r+1)xy,\ t=r(1-r)xy-e$ から
+\[
+ \begin{aligned}
+ -2r x^2y-b y^2+e x+d y+g/r&=0,\\
+ 2r^2 xy^2+ar x^2-cr x-er y+f&=0 .
+ \end{aligned}
+\]
+無限遠の二軸方向での一次部の独立性はそれぞれ $ar\ne0,b\ne0$ による。
+共通曲線はなく残余の長さは $9-2=7$ である。
+一位置巡回し $r^2$ で割り再消去すると
+$(r,a,b)$ は $(-1/r,a/r,-b/r)$ になる。よって全辺有限である。
+初期関係の重み1と3の両射影は同型で重み2の $A_i,B_i$ は非零だから、
+前と同じ最低項の議論で純関係がない。
+定理\ref{thm:finite-single-overlap}と定理\ref{thm:all-finite-windows-semistable}を使い、
+重みから1を引いた一径数群の非零極限により全次数AS性を得る。
+系\ref{cor:finite-edge-point-sequences}により $p$ の長さは $20-7=13$ である。
+
+$s=t=1$ で $u,v,h,k$ を解くと $u,v$ は一次で $x,y$ に等しく、
+$h,k$ の二次部は $(1+r)xy,(1-1/r)xy$ である。
+残る $hu/r+kx,-hv/r+ky$ の三次部は $2x^2y,-2xy^2/r$ である。
+第一式の純 $y^4$ は $x=0$ で $h,u$ の位数がそれぞれ3以上、2以上なので消える。
+同様に第二式の純 $x^4$ も消える。
+定理\ref{thm:finite-planar-cubic-forms}の証明の四次消去で両指数は5以上となり、
+長さ13からともに5である。
+
+\paragraph{反対切断}
+$02$ 対 $13$ の行列式は各項の重みが平均4なので初期項だけで計算でき、
+$r^8(r^2-1)^6(r^2+1)^2$ となる。
+$r=\pm1$ の初期項では階数10である。
+両値でその非零十次小行列式の一つは全母数で同じ値を保ち、
+そのSchur補が恒等零となることも上記検算で確認できる。
+補題\ref{lem:finite-pair-direct}で通る成分は $\mathcal W,\mathcal B$ に限られ、
+定理\ref{thm:all-bisymmetric-as-closure}の階数上界と閉性で $\mathcal B$ は除かれる。
+\end{proof}
+
+\begin{theorem}[二方向の交換と三乗根作用]\label{thm:two-base-direction-shift}
+定理\ref{thm:finite-two-base-directions}で $a=b=1$ に規格化できる。
+添字保持同型の必要十分条件は、残る $(r,c,d,e,f,g)$ が次の作用で移り合うことである。
+\[
+\begin{aligned}
+ (r,c,d,e,f,g)&\longmapsto(r,\zeta^2 c,\zeta d,e,\zeta f,\zeta^2g)
+                     &&(\zeta^3=1),\\
+ (r,c,d,e,f,g)&\longmapsto(1/r,r^2 d,r^2 c,r^2 e,-r^2 g,-r^2 f).
+\end{aligned}
+\]
+四位置の射影安定群はこの位数6の群で当該母数を固定する部分群である。
+全て最小周期2であり、通常graded表示はない。
+\end{theorem}
+\begin{proof}
+長さ13の点は一意である。各位置で $E$ の係数を1とし、その点と接平面を保つ
+変換を取る。中央の作用は一次の辺から四位置で同じであり、二つの共通方向を保つ。
+軸を固定する場合は $X,Y$ に $\lambda,\mu$ を掛ける。
+$HE-A_i$ の比較で $H$ の倍率は全て $\lambda\mu$ であり、$r$ は変わらない。
+全体を $(\lambda\mu)^2$ で割ると、七係数の倍率は
+\[
+         \lambda^2/\mu,\ \mu^2/\lambda,\ \lambda^2,\ \mu^2,\
+                       \lambda\mu,\ \lambda^2\mu,\ \lambda\mu^2
+\]
+である。よって $a=b=1$ にでき、残る $\lambda=\zeta,\mu=\zeta^2$ が第一作用を与える。
+
+軸を交換する場合は $X,Y$ を入れ替え $H_i$ を $r_i$ 倍し全体を $r^2$ で割る。
+再消去すると $r$ は逆数になり、七係数は
+$(b/r,a/r,d,c,e,-g/r,-f/r)$ となる。
+$\lambda=\mu=r$ で戻せば第二作用を得る。
+単位三角変換は各段で一意なので、これで全同型を尽くす。
+交換は三乗根作用を逆転し、交換の二乗は恒等である。
+射影安定群もこの作用で読み取れる。例えば $c=d=f=g=0$ なら
+$r\ne\pm1$ で位数3、$r=\pm1$ で位数6であり、
+それ以外では交換を含む元が固定するかに応じて位数2または1となる。
+
+一移動で $r$ は $-1/r$ となり、これは $r,1/r$ のどちらとも異なる。
+二移動を再消去すると $r$ は同じで七係数は
+$(-a,-b,c,d,e,-f,-g)$ となる。これは $\lambda=\mu=-1$ の作用である。
+これらの比較も \path{research/guides/two-base-directions.md} で全256係数を確認する。
+\end{proof}
