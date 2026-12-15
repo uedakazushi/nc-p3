@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### Walsh基底を持つ正則表示
+
+[反対切断の退化域](../../sections/walsh_rank_divisor.tex)では正規化上の同時置換比較が全点で必要十分になる。正規化像の局所環との一致は仮定しない。反対階数16は [特異値による候補と軌道比較](../../sections/walsh_spectral_fibers.tex)へ進む。
+
 ### 反対階数15の規格化表示
 
 [六根と混標数の窓](../../sections/rank_fifteen_signed_lines.tex)と[付値域の検証表](rank-fifteen-check.md)を使う。剰余標数3の表示商は尖点の正規化である。添字を固定した移送では符号付きの四座標を使い、全始点の四中心商の上界だけを運ぶ場合は二座標で足りる。

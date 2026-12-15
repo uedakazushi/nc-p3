@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v696
+# 依存・一次文献・証明位置 — 2026-12-15 / v697
+
+## 正則Walsh表示の階数低下域の全同型と正規化
+
+正則Walsh表示の反対切断が退化する全点で正規化ファイバーは集合として一点。階数8,10の全同型と周期、12,14,15の共通同型曲面・特異点と平坦な特殊化、正規化の移動固定曲線を決定。
+walsh_presentation_space、walsh_normal_quadrics、walsh_spectral_fibers の有限正規化と正則性判定を使用。低階数では rank_fifteen_global_invariants、rank_fifteen_all_ordinary、walsh_rank_fourteen_orbits、rank_twelve_quantum_limit の座標と照合。階数16の異なる正規化点の同型は従来の有限比較を保つ。固定as4の追加使用なし。
+
 
 ## 階数15の表示と剰余域
 
