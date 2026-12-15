@@ -4,6 +4,11 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 二印による四移動
+
+[二印の行列](../../sections/two_point_shift_recovery.tex)の関連検算は `python3 scripts/replay_classification.py --extended --only verify_isolated_edge_descent --only verify_isolated_linear_completion --only verify_universal_edge --workers 2 --bind-sources --run /tmp/ncp3-two-mark` を新規出力先で実行する。
+量子直線の二変数版では `computations/verify_universal_edge.py` のコピーで `reduce_units` の局所変数 `t` を改名し、記号 `t` を追加する。`D2` とその評価検査だけ `s` を `t` に変え、商のピボット探索は両変数を零に特殊化する。単元検査の `.has(s)` は全て `.has(s,t)` に変え、`target` の代入以降に代えて `print(rank,tail)` で47と本文末の四項を確認する。一般のイデアル等式は局所環上の証明による。
+
 ## 一切断からの復元
 
 [二直線の二重点への合流](../../sections/opposite_support_reconstruction.tex) は $y=(s^3,s^2t,st^2,t^3)$ を表の行列に代入し、三つの二次小行列式を有理数係数で展開すればよい。一次係数のイデアルは $s=1$ と $t=1$ の両方で単位となる。既存の点グラフ、有限性と正次元判定の関連検算は `python3 scripts/replay_classification.py --extended --only verify_point_graph_curves --only verify_positive_rank_recognition --only verify_unconditional_edge_finiteness --workers 2 --bind-sources --run /tmp/ncp3-opposite` を新規出力先で実行する。線織面の排除は原稿の証明を使う。
