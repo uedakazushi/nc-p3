@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 五中心を同時に使う場合
+
+[五中心の表示](../../sections/five_central_presentation.tex)では長さ12の商、相補次数差と各剰余の大きさを先に調べる。単に五元商の小さいことだけでAS性を認証しない。一般点から未切断の標準下界を得られる場合は、関係の行列式の非消滅を使える。一般の有限Frobenius候補では矢の作用による閉性と基本関係も必要である。二次像の一隅検査にはAS性と四元での有限商の認証が先に要る。
+
 ### 成長と中心有限性
 
 [低次Extと成長](../../sections/depth_growth_recognition.tex)では標準有限Frobenius検査後、成長次元が5未満なら左右の深さ3と2がAS性と同値になる。非中心の反復Ore環で左有限性しかない場合、左の第二Tor消滅に加え右の低次Extを調べる。有限中心商では六組の類による[独立な検算](central-cycle-check.md)を使える。

@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-15 / 数学版2394・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[二十印の四型](sections/nine_extension_graphs.tex)・[純点曲線](sections/pure_planar_point_graphs.tex)・[共鳴閉包](sections/resonant_orbit_specializations.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[深さと成長の判定](sections/depth_growth_recognition.tex)も参照。Cloud Codexが[管理規則](AGENTS.md)に従い研究全体を担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-15 / 数学版2395・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[二十印の四型](sections/nine_extension_graphs.tex)・[純点曲線](sections/pure_planar_point_graphs.tex)・[共鳴閉包](sections/resonant_orbit_specializations.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[深さ](sections/depth_growth_recognition.tex)と[五中心判定](sections/five_central_presentation.tex)。Cloud Codexが[管理規則](AGENTS.md)に従い研究全体を担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
