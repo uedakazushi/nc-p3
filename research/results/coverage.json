@@ -38311,6 +38311,72 @@
         "date": "2026-12-15",
         "scope": "Use the signed count of traversals of one edge on fundamental cycles. This gives an algorithm, not a numerical value for the entire ordinary locus."
       }
+    },
+    {
+      "id": "PERIOD-CYCLE-NEGATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "負成分だけを一般に通る通常既約族の添字保持像がBCWの生成点と原始四乗根量子点を含む。",
+      "proof": "sections/period_one_cycle.tex:lem:period-cycle-negative",
+      "dependencies": [
+        "sections/negative_pairing_boundary.tex:cor:negative-exchange-opposite-ranks",
+        "sections/negative_shift_planes.tex:thm:negative-plane-finite-lifts",
+        "sections/negative_exchange_end_values.tex:thm:negative-exchange-minus-one",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-component-points",
+        "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+        "sections/negative_walsh.tex:thm:negative-walsh-global",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/four_window.tex:prop:graded-period",
+        "COMPONENT-NERVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compute the axis identification over Q(a,b) and the quantum end over Q(i)[t]. The shift extends projectively after multiplying each arrow by a scalar."
+      },
+      "verification": [
+        "computations/verify_period_one_cycle.py",
+        "computations/verify_negative_shift_planes.py"
+      ]
+    },
+    {
+      "id": "PERIOD-CYCLE-REFLECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転成分だけを一般に通る通常既約族の像がBCWの閉点と全面値−1の量子点を含む。",
+      "proof": "sections/period_one_cycle.tex:lem:period-cycle-reflection",
+      "dependencies": [
+        "sections/negative_reflection_all.tex:thm:negative-reflection-all",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
+        "sections/all_component_periods.tex:prop:period-one-nerve",
+        "sections/reflection_integral_lines.tex:thm:reflection-integral-fibers",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-all-as",
+        "COMPONENT-NERVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The lift squares to one and negates the top. The pencil is in the positive eigenspace and can specialize to the coordinate squares."
+      },
+      "verification": [
+        "computations/verify_triple_one_step.py"
+      ]
+    },
+    {
+      "id": "PERIOD-CYCLE-SECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "生成点を含む周期1の像には全AS空間と包含でホモトピー同値な十二点がある。このような部分を像に含める通常成分は最少九個で、閉包でも同じ。",
+      "proof": "sections/period_one_cycle.tex:thm:period-cycle-section",
+      "dependencies": [
+        "PERIOD-CYCLE-NEGATIVE",
+        "PERIOD-CYCLE-REFLECTION",
+        "INCIDENCE-CYCLE",
+        "INCIDENCE-ORBIT-TOPOLOGY",
+        "INCIDENCE-UNION-TEST",
+        "INCIDENCE-GRADED-MAP",
+        "COMPONENT-NERVE",
+        "EXACT-SUPPORT-PERIODS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Map by membership in three closed unions. Compare the old and new triangles. Each ordinary component maps into a single indexed component. No compatibility of the shifts at the three seams is imposed."
+      }
     }
   ]
 }

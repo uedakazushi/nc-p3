@@ -192,6 +192,10 @@ python3 scripts/classification_dependencies.py GLOBAL-AS-RECOGNITION --trace lem
 scripts は文字列から拾った候補で、省略名や外部比較のコードを含む。実行リストではない。
 非循環性だけから証明の完全性、外部入力の不要性、有限計算の再現成功を判定しない。
 
+### 周期1の像の閉路
+
+`python3 computations/verify_period_one_cycle.py` で負交換の $z=-1$ の軸と反対行、量子端の付値、32項の剰余、24語への基底変更と全三角積を検証する。一移動には `python3 computations/verify_negative_shift_planes.py` と `python3 computations/verify_triple_one_step.py` も使う。全次数の正則性と通常像での接続は[証明](../../sections/period_one_cycle.tex)を参照。
+
 ### 全AS空間の特殊化
 
 `python3 computations/verify_higher_incidence.py` の `topology` は[全交叉表](../../sections/higher_incidence.tex)の64点の順序と53所属集合を使う。116交叉、53指定層、九成分の全511部分和を列挙し、各除去で真の下集合の最大元または真の上集合の最小元を確認する。[連結性と基本群](../../sections/incidence_topology.tex)に使う包含と収縮の合成も照合する。判定は集合演算で、点の記号と幾何学的閉包との対応には本文の証明を使う。
