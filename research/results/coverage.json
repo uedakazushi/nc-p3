@@ -37860,6 +37860,121 @@
         "date": "2026-12-15",
         "scope": "The three fixed points sum to a nonzero point, so the three concurrent lines span projective space. Each ordered configuration has a single orbit."
       }
+    },
+    {
+      "id": "CURVILINEAR-NORMAL-WEIGHTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線状一点支持で二次関係の六重みは両余接三重みから1を一つ除き20を加える。反対位置の法線二重みは最高指標の下で完全対をなす。",
+      "proof": "sections/local_curvilinear_symmetry.tex:lem:curvilinear-normal-weights",
+      "dependencies": [
+        "CURVILINEAR-STABILIZER-GRADED-FIBER",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The two evaluations together have rank five. The opposite double contraction has rank two and kills the support and tangent on each side."
+      }
+    },
+    {
+      "id": "CURVILINEAR-NO-FIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ20の曲線状一点支持で位数5の元は存在しない。",
+      "proof": "sections/local_curvilinear_symmetry.tex:lem:curvilinear-no-five",
+      "dependencies": [
+        "CURVILINEAR-NORMAL-WEIGHTS",
+        "CURVILINEAR-STABILIZER-GRADED-FIBER",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Missing weights force an adjacent pair missing 2 and 3. Initial coefficients then force a nonconstant formal curve in the finite edge."
+      }
+    },
+    {
+      "id": "CURVILINEAR-NO-SEVEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ20の曲線状一点支持で位数7の元は存在しない。",
+      "proof": "sections/local_curvilinear_symmetry.tex:lem:curvilinear-no-seven",
+      "dependencies": [
+        "CURVILINEAR-NORMAL-WEIGHTS",
+        "CURVILINEAR-STABILIZER-GRADED-FIBER",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Retain only the constant and first coefficients in t^7 after division. Square equality identifies the opposite spaces, and the weight -1 cubic overlap contradicts nonzero coefficients."
+      }
+    },
+    {
+      "id": "LOCAL-CURVILINEAR-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ20の曲線状一点支持で射影安定群の位数は4を割る。",
+      "proof": "sections/local_curvilinear_symmetry.tex:thm:local-curvilinear-four",
+      "dependencies": [
+        "CURVILINEAR-NO-FIVE",
+        "CURVILINEAR-NO-SEVEN",
+        "CURVILINEAR-STABILIZER-GRADED-FIBER",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Weight 7 at order eight would have zero cube. Order ten contains order five."
+      }
+    },
+    {
+      "id": "LOCAL-CURVILINEAR-BLOCKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "位数4を仮定した四つの切断の同時規格形。階数2のブロックの可逆な対角部分と巡回条件から、対向する係数一組をともに1に取れる。",
+      "proof": "sections/local_curvilinear_symmetry.tex:lem:local-curvilinear-blocks",
+      "dependencies": [
+        "CURVILINEAR-NORMAL-WEIGHTS",
+        "CURVILINEAR-STABILIZER-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the normalization of the rank-one factors, cyclic signs and consistency of the 64 words of total weight one."
+      },
+      "verification": [
+        "computations/verify_curvilinear_order_four.py"
+      ]
+    },
+    {
+      "id": "LOCAL-CURVILINEAR-TWO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ20の曲線状一点支持では四位置射影安定群の位数は1または2。通常表示の類数は高々2。実現性を主張しない。",
+      "proof": "sections/local_curvilinear_symmetry.tex:thm:local-curvilinear-two",
+      "dependencies": [
+        "LOCAL-CURVILINEAR-BLOCKS",
+        "LOCAL-CURVILINEAR-FOUR",
+        "CURVILINEAR-STABILIZER-GRADED-FIBER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the coefficients of orders four through sixteen. The four rational charts include all exceptional parameters. Elimination by resultants uses only the necessary implication."
+      },
+      "verification": [
+        "computations/verify_curvilinear_order_four.py"
+      ]
+    },
+    {
+      "id": "LOCAL-CURVILINEAR-ORDINARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点環が長さ20の曲線状一点支持なら通常gradedファイバーは空または一類。最小周期1なら射影四位置安定群は自明。",
+      "proof": "sections/local_curvilinear_symmetry.tex:thm:local-curvilinear-ordinary",
+      "dependencies": [
+        "LOCAL-CURVILINEAR-TWO",
+        "CURVILINEAR-STABILIZER-GRADED-FIBER",
+        "CURVILINEAR-NORMAL-WEIGHTS",
+        "ORDINARY-LINE-MINORS",
+        "sections/eighth_square.tex:prop:eighth-square-recovery",
+        "sections/eighth_rank_two.tex:thm:eighth-intrinsic-existence",
+        "sections/finite_point_chart.tex:thm:finite-square-chart"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use only twisted cyclicity from the line criterion. The nonscalar case forces an order-four automorphism. For a scalar cyclic matrix compare the local and odd-pair multiplicities of eigenvalue one."
+      }
     }
   ]
 }

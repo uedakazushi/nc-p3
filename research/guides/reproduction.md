@@ -527,3 +527,7 @@ verify_positive_rank_recognition.py
 一辺だけの例は四窓への延長の証明には使わない。
 全入力判定の再検算には同じディレクトリの
 `verify_finite_rank_recognition.py` と `verify_positive_rank_recognition.py` を使う。
+
+## 曲線状一点支持と位数4
+
+`python3 computations/verify_curvilinear_order_four.py` は [局所式](../../sections/local_curvilinear_symmetry.tex) の全64語の重複、五式の次数16までの再帰、四場合の有理式代入と終結式の最大公約数を有理数体上で検算する。出力は順に 1、D²、y²(y−1)²、(y+1)⁶ で、除外値の扱いは本文にある。この補足検算は十七成分の被覆に必要な計算群とは別である。
