@@ -41482,6 +41482,143 @@
       "verification": [
         "computations/verify_edge_klein_determinant.py"
       ]
+    },
+    {
+      "id": "EDGE-KLEIN-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "点グラフの曲面因子の総次数が1なら一般核の生成と外積復元が成立し、双対の六平面は存在しない。",
+      "proof": "sections/edge_surface_twelve.tex:lem:edge-klein-plane",
+      "dependencies": [
+        "sections/edge_klein_determinant.tex:lem:edge-kernel-pencil",
+        "sections/edge_klein_determinant.tex:lem:edge-klein-dual-limit",
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked",
+        "sections/edge_saturation.tex:thm:edge-saturation-seven",
+        "sections/edge_klein_determinant.tex:lem:edge-klein-span",
+        "sections/edge_klein_determinant.tex:thm:edge-klein-separation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Analyze the generic pencil on the affine chart and the right support after plane reduction."
+      },
+      "verification": [
+        "computations/verify_edge_surface_twelve.py"
+      ]
+    },
+    {
+      "id": "EDGE-KLEIN-QUADRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次因子なら五交代式と補正した一式で表され、四点式は交代補正の係数に依存しない。",
+      "proof": "sections/edge_surface_twelve.tex:lem:edge-klein-quadric",
+      "dependencies": [
+        "sections/edge_saturation.tex:thm:edge-saturation-seven",
+        "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-unmarked"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Include the double plane. Compute the four-point restriction in a moving frame."
+      },
+      "verification": [
+        "computations/verify_edge_surface_twelve.py"
+      ]
+    },
+    {
+      "id": "EDGE-TWELVE-SIGN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "可換辺の十二次式は既約で、二次因子の補正は係数の二乗で寄与し、符号は二枠で同型である。",
+      "proof": "sections/edge_surface_twelve.tex:lem:edge-twelve-sign",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compute the boundary determinant, the linear variation on its zero divisor and the simultaneous reversal of a bivector."
+      },
+      "verification": [
+        "computations/verify_edge_surface_twelve.py"
+      ]
+    },
+    {
+      "id": "EDGE-SURFACE-TWELVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓の同型と周期および非多項式窓への特殊化は一辺の十二次式で判定できる。",
+      "proof": "sections/edge_surface_twelve.tex:thm:edge-surface-twelve",
+      "dependencies": [
+        "sections/edge_klein_determinant.tex:thm:edge-klein-separation",
+        "sections/edge_surface_twelve.tex:lem:edge-klein-plane",
+        "sections/edge_surface_twelve.tex:lem:edge-klein-quadric",
+        "sections/edge_surface_twelve.tex:lem:edge-twelve-sign",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/two_edge_determinants.tex:cor:two-edge-sixty-two",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Pass through the nonzero four-point restriction and recover all possible limiting six-planes up to sign."
+      },
+      "verification": [
+        "computations/verify_edge_surface_twelve.py"
+      ]
+    },
+    {
+      "id": "EDGE-TWELVE-BASE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "任意の六平面で一辺の十二次式の非消滅は外枠半安定性と同値。",
+      "proof": "sections/edge_twelve_quotient.tex:thm:edge-twelve-base",
+      "dependencies": [
+        "sections/edge_twenty_four.tex:lem:edge-24-nonzero"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Differentiate the kernel incidence. Control pure relations and all rank strata including the divisor of two-planes."
+      },
+      "verification": [
+        "computations/verify_edge_surface_twelve.py"
+      ]
+    },
+    {
+      "id": "EDGE-TWELVE-POLYNOMIAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "可換窓の十二次式を与える全六平面は外枠を除き交代六平面に等しい。",
+      "proof": "sections/edge_twelve_quotient.tex:lem:edge-twelve-polynomial",
+      "dependencies": [
+        "sections/edge_surface_twelve.tex:lem:edge-twelve-sign"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Test pure relations, opposite evaluation and the mutually incident planes before recovering the diagonal."
+      }
+    },
+    {
+      "id": "EDGE-TWELVE-UNIVERSAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓で多項式窓を含め、十二次式の一位置軌道で全特殊化を判定できる。",
+      "proof": "sections/edge_twelve_quotient.tex:thm:edge-twelve-universal",
+      "dependencies": [
+        "sections/edge_surface_twelve.tex:thm:edge-surface-twelve",
+        "sections/edge_twelve_quotient.tex:thm:edge-twelve-base",
+        "sections/edge_twelve_quotient.tex:lem:edge-twelve-polynomial",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the projectivity of the outer quotient and closed images under a good quotient."
+      }
+    },
+    {
+      "id": "EDGE-TWELVE-OUTER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "外枠の射影商から十二次式への射は有限で、全AS値上の幾何点は二次因子で補正が非零の場合だけ二つ、他は一点。",
+      "proof": "sections/edge_twelve_quotient.tex:cor:edge-twelve-outer",
+      "dependencies": [
+        "sections/edge_surface_twelve.tex:lem:edge-klein-quadric",
+        "sections/edge_twelve_quotient.tex:thm:edge-twelve-base",
+        "sections/edge_twelve_quotient.tex:lem:edge-twelve-polynomial",
+        "sections/edge_surface_twelve.tex:thm:edge-surface-twelve"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply homogeneous finiteness and separate the signs with the first frame fixed. No scheme length assertion."
+      }
     }
   ]
 }

@@ -28,7 +28,7 @@
 
 ### 点グラフの次元が1以下の場合
 
-[四点十二次式](../../sections/edge_klein_determinant.tex)を一辺から作り、第一位置だけの射影軌道で比較できる。曲面を含む比較には[二十四次式](../../sections/edge_twenty_four.tex)を使う。四点式は三点への制限の階数を仮定しない。
+[四点十二次式](../../sections/edge_klein_determinant.tex)を一辺から作り、第一位置だけの射影軌道で比較できる。曲面を含む場合は[六点の十二次式](../../sections/edge_surface_twelve.tex)で同型・周期を、[同じ式の軌道閉包](../../sections/edge_twelve_quotient.tex)で全特殊化を判定する。固定枠の二符号も区別する場合には[二十四次式](../../sections/edge_twenty_four.tex)を使える。四点式は三点への制限の階数を仮定しない。
 
 ### 一辺の係数計算と二成分の交叉
 

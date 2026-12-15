@@ -414,6 +414,10 @@ python3 computations/verify_quintic_line_contact.py は有理四次と直線の�
 二中心の異なる七次では python3 computations/verify_planar_fixed.py で
 固定超平面の係数比較、許容行列式と両端の局所式を有理数上で再現する。
 
+### 全域の十二次式
+
+`python3 computations/verify_edge_surface_twelve.py` は平面二例、対称階数1から4、交代階数2と4、四点制限、補正係数とその逆符号、外枠の等号・違反などを有理数上で検算する。[外枠商の証明](../../sections/edge_twelve_quotient.tex)は標本によらない。
+
 ### 四点の十二次式
 
 `python3 computations/verify_edge_klein_determinant.py` で有理数上の五例を固定種で検算する。相補小行列式、六成分の張る空間、鉛筆の線型復元、行列式の変換と三点制限を比較する。[全パラメーターの証明](../../sections/edge_klein_determinant.tex)は標本抽出に依存しない。
