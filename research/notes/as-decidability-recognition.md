@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v41
+2026-12-15 / v42
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -60,13 +60,17 @@ as-decidability v0.92 の [lv-compute、lv-gap、lv-high、lv-betti、lv-test](h
 
 ## 曲線と曲面での非標準AS点と冪零イデアル
 
-固定出典は as-decidability v0.93 の [na-main、na-cut、na-dvr、na-one、na-pair、na-surface](https://github.com/uedakazushi/as-decidability/blob/43aa61cd78337884a01d0bdc82d6207bee8f8587/papers/sections/normal-annihilator.tex)。上と同じ四頂点の二次14641型Frobenius族で、片側の相対候補複体が全幅で増大先を分解するとする。相対二次双対 $A$ の coherent 性は不要である。
+固定出典は as-decidability v0.94 の [na-main、na-cut、na-dvr、na-one、na-pair、na-surface](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/normal-annihilator.tex)、[tp-top、tp-bound、tp-klein](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/top-projection.tex)。上と同じ四頂点の二次14641型Frobenius族で、片側の相対候補複体が全幅で増大先を分解するとする。相対二次双対 $A$ の coherent 性は不要である。
 
-- 滑らかな曲線の閉点で非標準ASなら、一様化元 $z$ に対して全幅の捩れの最小の正の指数 $r$ があり、$J=(0:_A z^r)$ は $J^3=0$ かつ閉点の二次双対 $C$ への像が非零である。従って $A$ と $C$ のいずれかが半素なら標準ASである。頂点対ごと、幅ごとに像の次元は指数 $r$ の基本因子の個数に等しい。任意次元の複素有限型基底でも閉点の欠損が高々一なら、非標準AS点の $C$ に三乗が零となる非零斉次両側イデアルがある。
-- 滑らかな曲面では、非標準AS点の $C$ に十六乗が零になる非零斉次両側イデアルがある。一般の直線に切った後の相対完全性は仮定しない。対角分解の長さが四なので、三ブロックのbarサイクルを五つの位置を指定して作り、印と切れ目を丸めて $2^{2\lfloor4/2\rfloor}=16$ を得る。滑らかな任意次元でも閉点の欠損が高々二なら同じ結論である。
-- 例えば [kst-simple-torsion](https://github.com/uedakazushi/as-decidability/blob/43aa61cd78337884a01d0bdc82d6207bee8f8587/papers/sections/klein-early-obstruction.tex) の $t_*$ では、幅四で各頂点に指数一の基本因子があるので、他の幅を調べず $r=1$ が確定する。この四本の閉路の像を $h_i\in e_i C_4 e_i$ とすると、片側相対完全性は $h_i a h_j b h_k=0$ を全ての接続可能な経路 $a,b$ に対して強制する。特に各 $h_i^3$ は幅十二で調べられ、一つでも非零ならこの曲線の全幅の相対完全性を排除できる。消滅の有限個の確認だけで相対完全性を結論できない。
+- 滑らかな曲線の閉点で非標準ASなら、一様化元 $z$ に対して全幅の捩れの最小の正の指数 $r$ があり、$J=(0:_A z^r)$ は $J^3=0$ かつ閉点の二次双対 $C$ への像は $\bar J\ne0$、$\bar J^2=0$ である。従って $A$ と $C$ のいずれかが半素なら標準ASである。頂点対ごと、幅ごとに像の次元は指数 $r$ の基本因子の個数に等しい。任意次元の複素有限型基底でも閉点の欠損が高々一なら、非標準AS点の $C$ に二乗が零となる非零斉次両側イデアルがある。
+- 滑らかな曲面では、非標準AS点の $C$ に四乗が零になる非零斉次両側イデアルがある。一般の直線に切った後の相対完全性は仮定しない。最高対合により対角分解の第四段からの射影が零なので、二ブロックで積を消せる。滑らかな任意次元でも閉点の欠損が高々二なら同じ結論である。
+- [ps-spectral、ps-torsionfree](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/parameter-socle.tex) より、曲線上で $Y=(0:_A z)$ には $\operatorname{Tor}^C_1(Y,Y)=\operatorname{Tor}^C_2(Y,Y)=0$ と $\operatorname{Tor}^C_3(Y,Y)\simeq Y^{\otimes_C 3}$ が必要である。滑らかな三次元で $A,C$ がともに半素なら標準ASとなる。さらに滑らかな任意次元で $C$ が半素でも非標準ASなら、[hc-main](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/higher-cuts.tex) で $N=3$ となり、第三段か第四段の係数のTorの一元生成部分加群から非零片側イデアルへの全射が必要である。左右で段は異なってよい。
 
-四頂点の対合、基本因子、冪指数と切断の仮定を出典と照合した。これらは族の特殊化に使う条件で、全窓認識の定理や打切りの探索を仮定していない。全成分の半素性も仮定の自動成立も主張しない。
+**既知の第五点の判定。** [kst-simple-torsion](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/klein-early-obstruction.tex) の $t_*=36107/31164$ では、幅四で各頂点に指数一の基本因子がある。始点零で関係挿入行列の導関数から取る像 $h_0\in e_0 C_4 e_0$ は冪零でない。[検算コード](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/code/verify_klein_cube.py) の基底で、二文字ずつの係数行列 $H$ と検出用の汎関数の行列 $S_\lambda$ は $\operatorname{tr}((S_\lambda H)^2)=-272317384912/141499521$ を与える。従って $h_0^2\ne0$。幅八まで片側の相対完全性が成り立てば、tp-bound でこの積は消えるので、左右とも幅八までに相対完全性を失う。初回幅の確定は不要である。
+
+**相対完全性を仮定しない適用。** 既約被約な四窓の族で一般点が標準AS、閉点である始点・幅 $n$ の経路次元が $\binom{n+3}3$ を超えれば、対応する相対加群は非自由である。閉点で欠損が有界、経路代数が劣指数増大で、接続可能な非零斉次経路の積が常に非零とする。[frg-main、frg-path、frg-local](https://github.com/uedakazushi/as-decidability/blob/d602a6ef747ab98227b0b4282dc2bf2996286025/papers/sections/fraction-growth.tex) より、閉点のコバールの正のホモロジーの少なくとも一段は右有限生成でなく、左にも同じ結論がある。累積経路次元が多項式で上から抑えられれば、各側でこのような一段の最小生成元数は幅 $m$ まで累計で少なくとも $c m/\log(m+1)$ となり、$o(m)$ も不可能である。
+
+四頂点の対合、基本因子、冪指数、切断と商環の仮定を出典と照合し、第五点での数体上の再実行結果を確認した。これらの判定は全窓認識の定理や打切りの探索には依存しない。全成分での仮定の自動成立や、初回の失敗幅の一般上界は未確認である。
 
 ## 滑らかな族での全幅の平坦性と、失敗が残る側
 
