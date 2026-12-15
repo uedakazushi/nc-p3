@@ -1,41 +1,45 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2386,
+  "mathematical_version": 2387,
   "organization_revision": 6,
-  "scope": "全忘却ファイバーの通常代表次元は3以下。中山の特性多項式を固定し相異なる根がd個なら4−d以下で、全分割で最適。各入力の最小次元を線型系と構成可能な層の次元で決定した。",
+  "scope": "一切断の二像の支持条件と他切断の階数上界から全辺評価と有限Frobenius性を直接復元。余分な三次交叉を線織面の自己交叉で排除し、直線を空間三次へ送る例外スキームの長さ上界2と二重点を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "全忘却ファイバーの通常代表次元は3以下。中山の特性多項式を固定し相異なる根がd個なら4−d以下で、全分割で最適。各入力の最小次元を線型系と構成可能な層の次元で決定した。"
+    "note": "一切断の二像の支持条件と他切断の階数上界から全辺評価と有限Frobenius性を直接復元。余分な三次交叉を線織面の自己交叉で排除し、直線を空間三次へ送る例外スキームの長さ上界2と二重点を決定。"
   },
-  "source_baseline": "research/BASELINE.md v686",
+  "source_baseline": "research/BASELINE.md v687",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/graded_fibre_dimension.tex:lem:fibre-modality",
-      "sections/graded_fibre_dimension.tex:lem:four-unipotent-modality",
-      "sections/graded_fibre_dimension.tex:lem:fibre-two-exceptions",
-      "sections/graded_fibre_dimension.tex:thm:graded-fibre-three",
-      "sections/graded_fibre_dimension.tex:thm:fibre-every-partition",
-      "sections/graded_fibre_dimension.tex:cor:fibre-exact-dimension"
+      "sections/opposite_support_reconstruction.tex:lem:opposite-six-lower",
+      "sections/opposite_support_reconstruction.tex:lem:opposite-ruled-surface",
+      "sections/opposite_support_reconstruction.tex:thm:opposite-support-reconstruction",
+      "sections/opposite_support_reconstruction.tex:cor:opposite-support-atlas",
+      "sections/opposite_support_reconstruction.tex:prop:opposite-twisted-lines",
+      "sections/opposite_support_reconstruction.tex:cor:opposite-double-line",
+      "sections/opposite_support_reconstruction.tex:thm:one-finite-opposite-graph",
+      "sections/opposite_support_reconstruction.tex:thm:opposite-graph-exact"
     ],
-    "checked": "中心化群の極大単冪部分群、四次と五次の例外の排除、順序付き固有値の有限射、全分割の下界、代表の切断と通常関係への移送を確認。",
+    "checked": "二つの切断を使う向き、核束の行列式、射影束の符号、有限像、四次交叉への移行、二平面の二次持上げと合流例の小行列式を点検。有限辺の全次数検査は別途必要。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Slice transversally and descend over a finite extension of each generic point.",
-      "Use the three outputs of the bracket and the centralizer of the rectangular group.",
-      "Conjugate into a maximal unipotent subgroup. Exclude the two large cases by horizontal cubic forms.",
-      "Use spectral finiteness on each semisimple coset and conjugation in each eigenvalue block.",
-      "Use the translation example, polynomial twists and the three mixed Poisson forms with their full block stabilizers.",
-      "Use stabilizer dimensions on all shifts and constructible spectral restrictions."
+      "First use the prescribed cut to control both missing edges. Only then use the other cut at a zero pair.",
+      "A fifth cubic gives a plane bundle. The kernel point moves in the finite case, while the determinant has negative self-intersection after a large shift in positive dimension.",
+      "The forward implication uses the ruled surface lemma in both orders. The converse uses absence of decomposables and the two-row bound.",
+      "Use an open subset of a projective bundle. The finite case still needs a regularity test.",
+      "Compute its tangent matrices and the full quadratic lifting obstruction.",
+      "Verify the three minors as polynomials over the rationals and the nonvanishing of their linear parts on both charts. No claim of extendibility.",
+      "A twisted cubic would map constantly to the finite image, violating full support.",
+      "Use the curve degree recurrence and the dualizing class on every integral surface."
     ],
-    "retained_not_reexecuted": "既存4696件を保持、新規6件。",
+    "retained_not_reexecuted": "既存4702件を保持、新規8件。",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -122,34 +126,31 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "中心化群の極大単冪部分群、四次と五次の例外の排除、順序付き固有値の有限射、全分割の下界、代表の切断と通常関係への移送を確認。"
+      "scope": "二つの切断を使う向き、核束の行列式、射影束の符号、有限像、四次交叉への移行、二平面の二次持上げと合流例の小行列式を点検。有限辺の全次数検査は別途必要。"
     },
     {
-      "command": "python3 scripts/replay_classification.py cor:graded-forty-five cor:graded-spectral-twenty-one cor:fibre-exact-dimension thm:fibre-every-partition --only verify_graded_fibre_dimension --extended --only verify_graded_orbit_samples --only verify_polynomial_ore --only verify_period_four_symmetry --only verify_shift_fourth_order --only verify_nakayama_support_bound --workers 4 --bind-sources --run <fresh-directory>",
+      "command": "python3 scripts/replay_classification.py --extended --only verify_point_graph_curves --only verify_positive_rank_recognition --only verify_unconditional_edge_finiteness --workers 2 --bind-sources --run <fresh-directory>",
       "result": "PASS",
-      "scope": "Six groups on ordinary representatives, unipotent invariants, mixed spectra and twists.",
+      "scope": "Three groups on edge finiteness, positive dimension and point graphs.",
       "binding": {
         "files": 2426,
         "inputs_sha256": "eeb2751d10d01f18b2354ce88efd28e5833e1b9bf7413df0a1a59c6ee644f359",
         "records_sha256": [
-          "ada5250923c5f42f3220b12b42137484c136c8e8a0b9e882383486a20f2f60d5"
+          "531174bf20ee3393d485391622d858074180117b4fcecf96b79775fe8a25826c"
         ]
       },
       "review": {
-        "groups": 6,
-        "commands": 6,
-        "plan_sha256": "0c65e44a5aff76f8733f9015bbee257751aa482d5067b78cb30d6dc9c9fe25b2",
+        "groups": 3,
+        "commands": 3,
+        "plan_sha256": "8698b094170c0a2e1a9e3e864888e43f9a7306238ee9275b24535f6184eba8a5",
         "superseded_failures": [],
         "repeated_groups": [],
         "scope": "Command and log checks only. No certification of proof scope or source versions."
       },
       "sha256": {
-        "computations/verify_graded_fibre_dimension.py": "91af471d24ff33c07099e810c8a91bdf9e7cb8e3769f6629ae1ccecb955f15ed",
-        "computations/verify_graded_orbit_samples.py": "b84ab89fe98d4f5be7b783cab485ef0489a4911e5fc49c6cf083113bbcbdb692",
-        "computations/verify_nakayama_support_bound.py": "bcd4523c9665ef5f14d1e3804f06809a9cdf288f0f59e0c0587fbfc70dba2986",
-        "computations/verify_period_four_symmetry.py": "9aace0e85fa60543045bf3ac4980db38e05a03c184777be778f43efb10860476",
-        "computations/verify_polynomial_ore.py": "a5ae699c2259648af17cfbc44716a065e567abb18259303daee44efea5f7f193",
-        "computations/verify_shift_fourth_order.py": "d749d496a19136b905ecea94a4dcd665bd2f57586ddb7220bdead20677bd2a0d"
+        "computations/verify_point_graph_curves.py": "8b4b89185b866db3f6b6f5629da546007042f739b40e042722f51ce018652982",
+        "computations/verify_positive_rank_recognition.py": "236b338d796dea934c9581a8949b1d3dc4d606dfa8b262a3a0adcad7cb2c2fd4",
+        "computations/verify_unconditional_edge_finiteness.py": "7d4b8b020f0e22cc54708a0884b81dc1320730bea431719447917f3fa8f96a1a"
       }
     },
     {
@@ -170,7 +171,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "All 4696 prior IDs retained, previous records unchanged. 4702 distinct results."
+      "scope": "All 4702 prior IDs retained, previous records unchanged. 4710 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -180,32 +181,29 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Fibre dimension (4 pages), plan (5 pages), notes (233 pages). External references omitted in sectional build.",
+    "scope": "Opposite supports (5 pages), plan (5 pages), notes (233 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:global-graded-parameters",
-      "lem:polynomial-six-parameters",
-      "lem:top-character-spectral-twist",
-      "lem:torus-top-character-determinant",
-      "prop:closed-high-symmetry",
-      "prop:graded-spectral-translations",
-      "prop:polynomial-fibre-cyclic-presentations",
-      "sec:graded-sample-projection",
-      "thm:as-window-modality",
-      "thm:graded-fiber-cardinality",
-      "thm:period-symmetry-bounds",
-      "thm:polynomial-null-poisson",
-      "thm:shift-coset-fibre",
-      "thm:shift-nakayama-coset"
+      "cor:opposite-edge-finiteness",
+      "lem:affine-six-weights",
+      "lem:raw-graph-polarizations",
+      "prop:pointwise-fourth-automatic",
+      "thm:all-as-semistable",
+      "thm:cubic-evaluation-span",
+      "thm:finite-rank-recognition",
+      "thm:finite-single-overlap",
+      "thm:frobenius-tensor-reconstruction",
+      "thm:positive-rank-recognition",
+      "thm:unconditional-edge-finiteness"
     ],
-    "visual_review": "Fibre dimension pp. 1–4.",
+    "visual_review": "Opposite supports pp. 1–5.",
     "full_manuscript": "Full v2381 LuaLaTeX build converged, 5159 pages with SyncTeX. No unresolved or duplicate references or overfull boxes. Visual review pp. 3565, 3803, 4010, 4015 and 4019. Existing font and obsolete-command warnings remain."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4702,
-    "current_description": "既存4696件を保持、新規6件。"
+    "result_count": 4710,
+    "current_description": "既存4702件を保持、新規8件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -216,7 +214,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2386,
+    "version": 2387,
     "status": "HISTORICAL_EXTENDED_AND_REFRESH_PASS_CURRENT_SCOPED_PASS",
     "primary": {
       "groups": 499,
@@ -380,6 +378,7 @@
       "computations/verify_fourfold_line_period_one.py": "cbfe232ec923f6f3278d4d438f6251981ce7a507825c24a54063722f4990bd2f",
       "computations/verify_fourth_simple_intrinsic.py": "19f8adddf54ad1a5d8d94ee3f7924168334ac23a72c3d33f96aed164160e5d1a",
       "computations/verify_generic_fixed.py": "6e5cce5d8d449f93663af58078014a738ef51cf1d9c6c005ffce0ad1bd4143ee",
+      "computations/verify_graded_fibre_dimension.py": "91af471d24ff33c07099e810c8a91bdf9e7cb8e3769f6629ae1ccecb955f15ed",
       "computations/verify_graded_orbit_samples.py": "b84ab89fe98d4f5be7b783cab485ef0489a4911e5fc49c6cf083113bbcbdb692",
       "computations/verify_higher_incidence.py": "2e5a3ef10c652e2653625fe1ae9c4aed7e14cbffcb673a00f2104db62395ad58",
       "computations/verify_long_site_minus.py": "f5c318fa52d664dd89ae556adbb2b53d3146db44ea5389caee0269035f8d41f0",
@@ -467,7 +466,6 @@
       "computations/verify_walsh_divisor_shifts.py": "177be4fac4811de32af5f1e2cf5e574368a049756b0c9d47e4f3649292dad8ca",
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf",
       "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc",
-      "computations/verify_graded_fibre_dimension.py": "91af471d24ff33c07099e810c8a91bdf9e7cb8e3769f6629ae1ccecb955f15ed",
       "computations/verify_external_open_orbit_component.py": "77c00f0bfc7aa94e07c0bd78218832ae88e97a7cacea65b005ea4d22d81d4ade"
     },
     "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies. Added quintic tests, common quadric and nonreduced separation. Rechecked the modified samples and their dependents. Rechecked the rank recognition clients and added free variables and the five-center bound. Rechecked seven adjacent equations and the overlap projection kernels. Universal rank 24 in the adjacent case. Replayed the new Ext and adjacent rank checks. Both periods for three disjoint double Ext pairs and the symmetric control passed. Repeated after adding product factorizations and the three-class fiber. Added two-pair matrices and the eight-class intersection. Added ternary twist identities on both cuts. Checked both minor gcds under three bases and the order-ten determinant. Added the integral and polygon checks including both local torsion exceptions. Checked vertical cubics and all 24 actions on the three-line double conic model.",

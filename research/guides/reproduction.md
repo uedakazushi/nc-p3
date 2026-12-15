@@ -4,6 +4,10 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 一切断からの復元
+
+[二直線の二重点への合流](../../sections/opposite_support_reconstruction.tex) は $y=(s^3,s^2t,st^2,t^3)$ を表の行列に代入し、三つの二次小行列式を有理数係数で展開すればよい。一次係数のイデアルは $s=1$ と $t=1$ の両方で単位となる。既存の点グラフ、有限性と正次元判定の関連検算は `python3 scripts/replay_classification.py --extended --only verify_point_graph_curves --only verify_positive_rank_recognition --only verify_unconditional_edge_finiteness --workers 2 --bind-sources --run /tmp/ncp3-opposite` を新規出力先で実行する。線織面の排除は原稿の証明を使う。
+
 ## 忘却ファイバーの次元
 
 `python3 computations/verify_graded_fibre_dimension.py` は [例外群と三つの一形式](../../sections/graded_fibre_dimension.tex) を有理数上で検算する。単冪不変空間の次元は3、2、1、混合重複度の三行のブロック安定Lie代数はスカラー込みで各4次元となる。周辺検査は `python3 scripts/replay_classification.py cor:graded-forty-five cor:graded-spectral-twenty-one cor:fibre-exact-dimension thm:fibre-every-partition --only verify_graded_fibre_dimension --extended --only verify_graded_orbit_samples --only verify_polynomial_ore --only verify_period_four_symmetry --only verify_shift_fourth_order --only verify_nakayama_support_bound --workers 4 --bind-sources --run /tmp/ncp3-fibres` を新規出力先で実行する。

@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 一切断からの復元
+
+[支持条件と自己交叉](../../sections/opposite_support_reconstruction.tex)では、二辺を独立に選んでから完全対合を変数として他切断の七次小行列式を課す。三次交叉の排除は点グラフ上の線織面で行う。片方が有限なら反対辺での両側の三次検査で四辺有限性を確認できる。全次数の有限側検査は残る。
+
 ### 忘却ファイバーの次元
 
 [最小母数の公式](../../sections/graded_fibre_dimension.tex)では一移動空間を通常自己同型群の次元で分け、各層の次元から共役軌道の次元を引く。全て空なら周期1の表示はない。最大値が零なら有限、正なら1、2、3のいずれか。中山のJordan型まで指定しても同じ計算を行える。
