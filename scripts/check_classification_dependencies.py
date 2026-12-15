@@ -195,7 +195,7 @@ def main():
     assert {'verify_conductor_pencil', 'verify_finite_planar_window_orbits',
             'verify_rank_fifteen_all_ordinary'} <= extended.keys() - primary.keys()
     assert not {'pbw_complex', 'rank_fourteen_function_field',
-                'rank_fifteen_signed_curve_field', 'finite_rank_recognition'} & extended.keys()
+                'rank_fifteen_signed_curve_field', 'finite_rank_recognition', 'edge_shift_rank'} & extended.keys()
     assert {'verify_septic_twist_classes', 'verify_rank_fifteen_covers',
             'verify_third_rectangle_frames', 'verify_rank_fifteen_oriented_eighth_cut',
             'verify_klein_polystable_limits'} <= extended.keys() - primary.keys()

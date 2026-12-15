@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 点スキームの切断
+
+[全辺の飽和](../../sections/edge_saturation.tex)で総次数七以上なら純次数では四次小行列式、混合次数では六関係の倍が消滅式の全てである。イデアル層の四正則性だけから元の生成式の倍で足りるとはいえない。AS確認後に四辺があれば、双次数 (4,3) の行列を使って次の判定を行える。
+
 ### 恒等四移動と二十点への変形
 
 [全域判定](../../sections/global_identity_shift.tex)では、可換窓を除き、四移動のスキーム上の恒等性がWalshと反転の和に入る条件になる。一辺からは[固定行列](../../sections/universal_edge_extension.tex)を使う。両軸が存在する場合は[鉛筆の差](../../sections/reflection_period_separation.tex)によって重複を判定する。[量子閉代表](../../sections/quantum_identity_shift.tex)の上では全面値の一致が必要であり、面値1のときは閉軌道だけとなる。

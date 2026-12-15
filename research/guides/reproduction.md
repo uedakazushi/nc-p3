@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 七次の切断と四正則性
+
+`python3 computations/edge_shift_rank.py INPUT.json` は有限階数判定と同じ四位置順の有理数256個を受ける。`outside-X`、`non-AS`、`polynomial`、`W-or-B`、`other-AS` を区別する。`python3 computations/verify_edge_shift_rank.py` は総次数七の八通りの表示と冪零変位を含む例を検算する。[証明](../../sections/edge_saturation.tex)の曲線の消滅と平面の残余は計算に依存しない。
+
 ### 恒等四移動の全域
 
 `python3 scripts/replay_classification.py cor:edge-twenty-specialization cor:walsh-identity-recognition` で[全域判定](../../sections/global_identity_shift.tex)の参照計画を取得する。Bellの軸は `python3 computations/verify_generic_fixed.py`、中央拡大の三次式は `python3 computations/verify_central_walsh.py` で検算する。量子の微分と可換極限の議論は[別節](../../sections/quantum_identity_shift.tex)にある。

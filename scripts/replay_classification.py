@@ -103,7 +103,7 @@ def jobs(report):
         path = candidates[0].relative_to(ROOT)
         if paths.setdefault(path.stem, str(path)) != str(path):
             raise ValueError(f'ambiguous basename: {name}')
-    for module in ('finite_cofactor_pencil', 'finite_edge_stability', 'finite_rank_recognition', 'pbw_complex', 'rank_fourteen_function_field', 'rank_fifteen_signed_curve_field'):
+    for module in ('edge_shift_rank', 'finite_cofactor_pencil', 'finite_edge_stability', 'finite_rank_recognition', 'pbw_complex', 'rank_fourteen_function_field', 'rank_fifteen_signed_curve_field'):
         if module in paths:
             if not any(('from '+module+' import ') in (ROOT/p).read_text()
                        for k, p in paths.items() if k != module):
