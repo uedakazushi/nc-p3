@@ -1,0 +1,202 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{中山の特性多項式を記録した忘却射}
+\label{sec:graded-spectral-quotient}
+
+ここでは通常表示の全軌道と、閉軌道を記録する商とを分ける。
+有限位数の仮定も半単純性の仮定も入力には置かない。
+$V=k^4$, $T=V^{\otimes4}$, $G=\mathrm{SL}(V)^4$, $H=\mathrm{SL}(V)$ とし、
+$H$ は対角的に作用させる。$\tau$ は末尾を先頭に移す巡回である。
+隣接二切断の階数がともに6以下の閉錐を $U\subset T$ とし、
+\[
+ Z=\{(w,n)\in U\times\mathrm{GL}(V):
+                   (n,I,I,I)\tau w=-w\}
+\]
+に $H$ を第二成分では共役で作用させる。
+$\chi(n)$ を特性多項式、$C=\mathbb A^3\times\mathbb G_m$ をその係数空間とする。
+次数は $w$ だけで数える。以下では多様体は被約とする。
+
+\begin{theorem}[通常閉軌道の判定]\label{thm:graded-spectral-closed}
+$(w,n)$ の $H$ 軌道が $Z$ で閉であることと、
+$n$ が半単純で $Gw$ が $U$ で閉であることは同値である。
+\end{theorem}
+\begin{proof}
+閉軌道の安定群は簡約的である。$n^{\otimes4}w=w$ なので $n$ の単冪部分も
+$w$ を保ち、行列式1である。これは対の安定群の中心に入るため恒等である。
+
+\paragraph{固有値の絶対値を揃える操作}
+$n$ が半単純ならその共役類は閉で、$n$ を固定したファイバーで
+$H_n=C_H(n)$ による閉性を調べればよい。実際共役類への軌道写像
+$H\to H/H_n$ で引き戻すと積になり、この写像は開全射である。
+$H_n$ 軌道が閉とする。定理\ref{thm:finite-shift-limits}と同様、
+有限生成定義体から複素数に移す。$n$ を対角とし、同じ固有値上では同じ四乗根を選んで
+$D^4=n$ とする。$g=(I,D,D^2,D^3)$ は $G$ を正規化し $H_n$ を中心化する。
+$g(n,I,I,I)\tau g^{-1}=D^{\otimes4}\tau$ なので、$gw$ の $H_n$ 軌道で
+最小ノルムの元 $v$ を取れば
+\[
+                 D^{\otimes4}\tau v=-v,\qquad n^{\otimes4}v=v .
+\]
+第二式により非零成分の四固有値の積は1である。
+一文字だけ異なる二つの非零成分ではその文字の固有値は同じだから、
+各位置の一文字Gram行列は $n$ と可換である。
+さらに第一式で各成分の巡回に伴う倍率は絶対値1で、
+Gram行列の各内積を作る二成分ではこの倍率も一致する。
+従って四行列は等しい。共通の跡零部分を $P$ とすると
+$P$ は $H_n$ のLie環のHermite元である。
+四位置同時の $P$ 方向でのノルム二乗の微分は $8\operatorname{tr}(P^2)$ なので
+$P=0$ となる。Kempf--Ness判定で $Gv$ は閉であり、$Gw$ も閉である。
+
+\paragraph{逆向き}
+$Gw$ が閉で $n$ が半単純とする。
+$s=-(n,I,I,I)\tau$ は半単純で $G$ を正規化し、$Gw$ を保つ。
+実際 $s^4=n^{\otimes4}$ は可逆半単純である。
+固定部分 $(Gw)^s$ の各点 $v$ で
+$\operatorname{Lie}(G)\to T_v(Gw)$ は全射であり、
+$s$ の共役作用と両立する。共役作用も半単純なので固定部分への制限も全射である。
+$G$ 内の固定群は対角の $H_n$ だから、$H_n v$ の接空間は
+固定部分の接空間を尽くす。従って次元比較で固定部分はそこで滑らかで
+各軌道は開である。他の全軌道も開なので各軌道は閉でもある。
+これで対の閉性が従う。
+\end{proof}
+
+\begin{theorem}[特性多項式付きの有限性]\label{thm:graded-spectral-finite}
+射 $(w,n)\mapsto(w,\chi(n))$ が誘導する二つの商の射
+\[
+ Z/\!/H\longrightarrow (U/\!/G)\times C,\qquad
+ \operatorname{Proj}k[Z]^H\longrightarrow (\operatorname{Proj}k[U]^G)\times C
+\]
+はいずれも有限である。
+\end{theorem}
+\begin{proof}
+$A=k[Z]^H$ とする。次数零部分は $w=0$ 上の共役不変式環 $k[C]$ である。
+これは対角行列上の対称Laurent多項式と正則半単純元の稠密性による。
+$k[U]^G$ の正次数部分が $A$ で生成するイデアルを $I$ とする。
+その零点に対応する $H$ 閉軌道では $w$ が $G$ 零錐に入る。
+定理\ref{thm:graded-spectral-closed}で $Gw$ は閉なので $w=0$ であり、
+$\sqrt I=A_{>0}$ となる。
+従って有限生成性から $A/I$ は $k[C]$ 上有限加群である。
+その斉次生成元の持上げは次数帰納で $A$ を $k[U]^G\otimes k[C]$ 上生成する。
+これでアフィンの主張が従い、十分割り切れるVeronese部分に移れば
+射影の主張も従う。
+\end{proof}
+
+\begin{theorem}[全スペクトルでの閉代表と像の境界]\label{thm:graded-spectral-limits}
+通常AS関係の空間を $D$ とし、四位置AS窓の空間を $K$ とする。
+\begin{enumerate}
+\item 通常graded軌道が $D$ 内で閉であることは、
+添字保持軌道が $K$ 内で閉で、真の中山が半単純であることと同値である。
+各通常軌道はその閉包内に唯一の閉軌道を持つ。
+\item $D$ 内で相対閉な通常同型不変部分 $D'$ を取る。
+その四位置飽和に中山の特性多項式を添えて $K\times C$ に入れる。
+その相対閉包に $([w],f)$ があれば、$[w]$ の閉代表は
+特性多項式 $f$ の半単純な中山を持つ $D'$ の表示を持つ。
+従って特性多項式を一つ固定した全表示に対してもこの結論が成り立つ。
+\item 閉じた添字保持軌道を固定すれば、中山の特性多項式を指定した
+通常graded同型類は、非半単純な中山も含め有限個である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:incidence-graded-map}の証明により
+$D$ は $K$ で三つの連続関係を一致させた閉部分である。
+この上で $n$ は補題\ref{lem:top-character-spectral-twist}の規約の真の中山である。
+一位置での完全階数から巡回式は $n$ に関して一意に解け、正則に動く。
+従って $Z$ の $w$ を射影化し $K$ に限ったものがちょうど $D$ である。
+
+定理\ref{thm:frobenius-tensor-reconstruction}と定理\ref{thm:global-as-recognition}より
+$K$ は $\mathbb P U$ の開集合である。実際、二切断と各一位置の階数を最大にした上で
+三次と四次の交叉次元は既に少なくとも4と1なので、等号は開条件である。
+定理\ref{thm:all-as-semistable}と定理\ref{thm:affine-as-limits}により
+$K$ は半安定で、半安定商のファイバーで飽和している。
+実際、閉代表がASなら開性と不変性からそのファイバー全体がASであり、
+逆もアフィン閉軌道への特殊化から従う。
+定理\ref{thm:graded-spectral-finite}の証明の根基の等式で、
+対の半安定性は $w$ の半安定性と同値である。よって両方の商を対応する開に制限できる。
+
+この半安定範囲ではアフィン閉軌道と射影半安定開での閉軌道が対応する。
+例えば、非零の正次数不変式を一つ選んで値を1にすれば、
+その射影開への写像は有限巡回群による商であり、アフィン軌道の閉包は
+もとの値を保つ。従って定理\ref{thm:graded-spectral-closed}が第一の主張を与える。
+第二の主張では $D'$ の良い商での像は閉であり、
+有限射で送った像も閉である。指定点の商像の上で $D'$ 内の通常閉代表を選べばよい。
+特性多項式の固定は閉条件である。係数の極限を要求せずに $C$ を投影で
+忘れたときの閉性は、この議論からは主張しない。
+
+第三の主張で、通常閉軌道は有限射の一点上にあるので有限個である。
+添字保持安定群 $H_B$ は簡約的である。
+定理\ref{thm:finite-projective-graded-fiber}の一移動を $s=zu$ とJordan分解する。
+半単純部分 $z$ も一移動であり、$u$ は $C_{H_B}(z)^\circ$ の単冪元である
+（定理\ref{thm:shift-coset-fibre}）。この連結群は簡約的なので
+$u$ を一径数群で恒等へ移せる。従って $s$ による通常表示から
+$z$ による通常表示へ特殊化し、特性多項式は変わらない。
+ここで関係は系\ref{cor:global-graded-parameters}の式で正則に動き、
+定理\ref{thm:shift-nakayama-coset}で $z$ の四乗が射影中山を与えるので後者の中山は半単純である。
+従って $z$ の共役類は上で得た有限個の通常閉軌道に対応する。
+各々の簡約中心化群の単冪共役類も有限個なので結論を得る。
+\end{proof}
+
+\begin{proposition}[特性多項式を固定しても三母数残る添字類]\label{prop:graded-spectral-translations}
+$U_3=\langle x_0,x_1,x_2\rangle$ とし、添字を3で巡回する。
+可換三文字に $t$ を付けた微分Ore表示
+\[
+              [t,x_i]=x_{i+1}^2
+\]
+の添字保持類を固定する。真の中山の特性多項式が $(X-1)^4$ となる
+通常graded同型類は
+\[
+   [t,x_i]=x_{i+1}^2-x_i v,\qquad
+   v\in U_3/\Gamma,\quad
+   \Gamma=\langle x_i\mapsto x_{i+1},              \operatorname{diag}(a,a^4,a^2)\ (a^7=1)\rangle
+\]
+で重複なく尽きる。$v=0$ 以外では中山のJordan型も全て $(2,1,1)$ である。
+これらの通常軌道は全て可換多項式環に特殊化する。
+\end{proposition}
+\begin{proof}
+導分は発散零で階数3であり、定理\ref{thm:polynomial-ore-regular}、\ref{thm:polynomial-differential-ore-isomorphism}と
+命題\ref{prop:polynomial-fibre-cyclic-presentations}から
+元の表示は標準正則で中山は恒等、可換三平面は一意である。
+実際 $t$ を動かす倍率で導分を零へ縮められ、符号付き巡回表示を使える。
+定理\ref{thm:polynomial-null-poisson}の通常表示の記述
+（または同命題の切片）により、全通常表示はこの巡回表示の
+射影安定群の共役類で与えられる。
+
+射影安定元の代表を $t\mapsto t+v,\ x\mapsto Bx$ と規格化する。
+$B$ は三平方の包を保つから単項で、$x_i\mapsto\lambda_i x_{\pi(i)}$ と書けば
+$\pi(i+1)=\pi(i)+1$ と $\lambda_{i+1}^2=\lambda_i$ が必要十分である。
+従って群は $U_3\rtimes\Gamma$ で $|\Gamma|=21$ である。
+四乗が射影的に単冪となるには $B^4=1$ が必要で、従って $B=1$ である。
+平行移動同士の共役はちょうど $\Gamma$ による。
+一移動の逆を第二因子に施すと表示の関係になる。
+平行移動は単冪なので最高直線上の指標は1で、
+補題\ref{lem:top-character-spectral-twist}で真の中山は平行移動の四乗である。
+最後に全表示で $t$ の倍率により右辺を一斉に零へ縮められる。
+\end{proof}
+
+\begin{corollary}[同じ添字類の残りの全通常表示]\label{cor:graded-spectral-twenty-one}
+前命題の添字類の残りの通常表示は二つの点と二本のアフィン直線である。
+$g=(v,B)$ に対し関係への作用を $1\otimes g^{-1}$ とする。
+\begin{enumerate}
+\item $v=0$ で $B=\operatorname{diag}(a,a^4,a^2)$、
+$a$ は原始七乗根を平方写像で割った二代表を取る。
+真の中山の固有値は $1,a,a^2,a^4$ である。
+\item $B$ は二つの非自明な巡回置換の一つ、
+$v=\lambda(x_0+x_1+x_2)$ で $\lambda\in k$ とする。
+真の中山の特性多項式は $(X-1)^2(X^2+X+1)$ で、
+$\lambda=0$ のときに限り半単純である。
+\end{enumerate}
+各表示は可換多項式環を $B$ で右twistした通常表示に特殊化し、
+それが通常閉代表である。ここで前命題の部分では $B=1$ とする。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:graded-spectral-translations}の群で線型部分の共役類を固定すると
+$C_\Gamma(B)$ による $U_3/(1-B)U_3$ の軌道を取ればよい。
+非自明な対角元では商は零であり、巡回共役が平方写像の生成する作用を与える。
+非自明な巡回置換に対して、対角七元群の中で可換なものは恒等だけなので、
+各置換に対する七つの積は全て共役で、中心化群はその置換の生成する三元群である。
+商は表示の固定直線で中心化群は自明に作用する。
+
+定理\ref{thm:polynomial-differential-ore-isomorphism}の証明の体積成分から
+最高直線の指標は $\det B=1$ であり、補題\ref{lem:top-character-spectral-twist}より
+中山は $g^4$ である。固定直線の平行移動は四倍になる。
+$t$ に重み0、三文字に重み1を与えると、元の導分と平行移動がともに零に縮み、
+線型部分は変わらない。極限の添字類は可換多項式窓であり、
+中山は半単純なので定理\ref{thm:graded-spectral-limits}を使えばよい。
+\end{proof}

@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 通常表示と中山の特性多項式
+
+[通常代表14以下と45評価](../../sections/graded_sample_projection.tex)では二つの枠に同じ行列を作用させる。[特性多項式付きの商](../../sections/graded_spectral_quotient.tex)では通常閉軌道が有限に決まる。非閉添字類の全通常表示を求める際には単冪部分の共役を残す。循環三平方の例で差を確認できる。
+
 ### 全域の代表と47評価
 
 [次元15の代表と共通射影](../../sections/orbit_sample_projection.tex)では各目標軌道に一つだけ射影で分離される点を確保する。47評価で特殊化と同型を検査できる。全枠付き二点の分離が必要なら従来の62評価を使う。共通の整数評価点には停止する選択法があり、評価値だけを比較するのではなく第一枠を動かした像閉包を比較する。

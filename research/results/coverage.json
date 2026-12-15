@@ -42904,6 +42904,165 @@
         "date": "2026-12-15",
         "scope": "Apply the sample lemma with dimensions 30 and 15. The integer selection is effective, without a precomputed table or an optimality claim."
       }
+    },
+    {
+      "id": "SMALL-TORUS-REPRESENTATIVES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "安定群次元hが1または2でトーラスを含めば添字保持類の代表次元は9+h以下。",
+      "proof": "sections/graded_sample_projection.tex:lem:small-torus-representatives",
+      "dependencies": [
+        "sections/global_window_symmetry.tex:lem:arbitrary-torus-profile",
+        "sections/binary_torus_windows.tex:thm:binary-torus-windows",
+        "sections/orbit_sample_projection.tex:thm:as-window-modality",
+        "sections/split_simple_surface.tex:cor:all-invertible-split-atlas",
+        "sections/split_two_eigenvalue_jordan.tex:thm:split-two-eigenvalue-jordan",
+        "sections/split_single_eigenvalue_jordan.tex:thm:split-single-eigenvalue-jordan",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/split_repeated_surface.tex:thm:split-repeated-surface",
+        "sections/universal_edge_extension.tex:thm:universal-edge-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use binary profiles, weight sums and the two independent frames."
+      }
+    },
+    {
+      "id": "POLYNOMIAL-SIX-PARAMETERS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "多項式窓の商ファイバーで安定群次元5から8の添字保持類は六母数以下。",
+      "proof": "sections/graded_sample_projection.tex:lem:polynomial-six-parameters",
+      "dependencies": [
+        "sections/polynomial_null_poisson.tex:thm:polynomial-null-poisson"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use invariant horizontal cubic forms and exact weight plane counts."
+      },
+      "verification": [
+        "python3 computations/verify_graded_orbit_samples.py"
+      ]
+    },
+    {
+      "id": "GRADED-FOURTEEN-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常表示の代表次元は14以下で、全通常関係の次元は29以下。",
+      "proof": "sections/graded_sample_projection.tex:thm:graded-fourteen-bound",
+      "dependencies": [
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/positive_rank_recognition.tex:cor:all-rank-recognition",
+        "sections/global_as_orbits.tex:cor:global-graded-parameters",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/graded_sample_projection.tex:lem:small-torus-representatives",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/global_window_symmetry.tex:prop:closed-high-symmetry",
+        "sections/global_window_symmetry.tex:thm:period-symmetry-bounds",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/orbit_sample_projection.tex:thm:as-window-modality",
+        "sections/graded_sample_projection.tex:lem:polynomial-six-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Stratify by the actual stabilizer and that of the closed representative."
+      }
+    },
+    {
+      "id": "GRADED-FORTY-FIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "共通の整数45評価の核で全通常同型と特殊化を判定できる。",
+      "proof": "sections/graded_sample_projection.tex:cor:graded-forty-five",
+      "dependencies": [
+        "sections/graded_sample_projection.tex:thm:graded-fourteen-bound",
+        "sections/orbit_sample_projection.tex:lem:orbit-sample-join",
+        "sections/global_as_orbits.tex:lem:bounded-orbit-equations",
+        "sections/orbit_sample_projection.tex:thm:forty-seven-evaluations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "For one simultaneous frame the sample join uses dimensions 29 and 14."
+      }
+    },
+    {
+      "id": "GRADED-SPECTRAL-CLOSED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "巡回対の通常閉性は四位置閉性と巡回行列の半単純性の連言に等しい。",
+      "proof": "sections/graded_spectral_quotient.tex:thm:graded-spectral-closed",
+      "dependencies": [
+        "sections/finite_shift_limits.tex:thm:finite-shift-limits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check norm minimization after taking coherent fourth roots and fixed orbit tangents in reverse."
+      }
+    },
+    {
+      "id": "GRADED-SPECTRAL-FINITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "特性多項式を記録した忘却はアフィン商と相対射影商で有限。",
+      "proof": "sections/graded_spectral_quotient.tex:thm:graded-spectral-finite",
+      "dependencies": [
+        "sections/graded_spectral_quotient.tex:thm:graded-spectral-closed"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the relative nullcone criterion over the Laurent characteristic ring."
+      }
+    },
+    {
+      "id": "GRADED-SPECTRAL-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS閉代表への特性多項式付き持上げと閉添字類での固定特性多項式の有限性。",
+      "proof": "sections/graded_spectral_quotient.tex:thm:graded-spectral-limits",
+      "dependencies": [
+        "sections/incidence_topology.tex:thm:incidence-graded-map",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/affine_as_limits.tex:thm:affine-as-limits",
+        "sections/graded_spectral_quotient.tex:thm:graded-spectral-finite",
+        "sections/graded_spectral_quotient.tex:thm:graded-spectral-closed",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/shift_tori.tex:thm:shift-coset-fibre",
+        "sections/global_as_orbits.tex:cor:global-graded-parameters",
+        "sections/shift_tori.tex:thm:shift-nakayama-coset"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use saturated AS opens, good quotients and reductive centralizers."
+      }
+    },
+    {
+      "id": "GRADED-SPECTRAL-TRANSLATIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "循環三平方の微分Ore例では特性多項式を固定しても三母数を要する。",
+      "proof": "sections/graded_spectral_quotient.tex:prop:graded-spectral-translations",
+      "dependencies": [
+        "sections/polynomial_ore.tex:thm:polynomial-ore-regular",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "sections/polynomial_null_poisson.tex:thm:polynomial-null-poisson",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Identify the translation group and the action of the group of order 21."
+      }
+    },
+    {
+      "id": "GRADED-SPECTRAL-TWENTY-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ添字保持類の他の全通常表示は二点と二直線であり閉代表を明示できる。",
+      "proof": "sections/graded_spectral_quotient.tex:cor:graded-spectral-twenty-one",
+      "dependencies": [
+        "sections/graded_spectral_quotient.tex:prop:graded-spectral-translations",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/graded_spectral_quotient.tex:thm:graded-spectral-limits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use order seven and order three centralizers, the volume character and a simultaneous degeneration."
+      }
     }
   ]
 }

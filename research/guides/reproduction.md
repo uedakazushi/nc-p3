@@ -4,6 +4,10 @@
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
+## 通常表示の代表次元
+
+`python3 computations/verify_graded_orbit_samples.py` は [三次一形式と重み平面](../../sections/graded_sample_projection.tex) の有理数上の独立検算を行う。中山と微分Ore表示の既存検査も含める場合は `python3 scripts/replay_classification.py cor:graded-forty-five cor:graded-spectral-twenty-one --extended --only verify_graded_orbit_samples --only verify_polynomial_ore --only verify_period_four_symmetry --only verify_shift_fourth_order --only verify_nakayama_support_bound --workers 4 --bind-sources --run /tmp/ncp3-ordinary` を新規出力先で実行する。閉軌道商の有限性は原稿の証明を使う。
+
 ## 一括検算後の変更と二平方の検算
 
 `python3 scripts/replay_classification.py --refresh --bind-sources --workers 4 --run /tmp/ncp3-refresh` は空いている新規ディレクトリに84群の記録を作る。入力を変更せず、終了後は次の手順で計画、終了コード、ログと入出力のハッシュを照合する。
