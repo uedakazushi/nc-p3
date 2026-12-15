@@ -24,7 +24,9 @@ def inputs():
     A = a[2] * a[7] - a[5] * a[10]
     assert (o[0] - A + a[12] * a[9] + a[13] * a[4] - a[12] * a[13]).expand() == 0
     assert (o[1] + A - a[15] * a[8] + a[16] * a[6]).expand() == 0
-    Y = compress(Y.xreplace(rename).subs(a[1], a[3]), a[2:])
+    Y = Y.xreplace(rename).subs(a[1], a[3])
+    assert not Y.has(a[0])
+    Y = compress(Y, a[2:])
     assert Y.shape == (16, 16) and (Y.free_symbols | o.free_symbols) == set(a[2:])
     return a, o, Y, v
 
@@ -81,10 +83,15 @@ def witnesses(a, o, Y, var):
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upper", action="store_true",
+                        help="r >= 10 only on the full base, use verify_long_site_square.py for lower ranks")
+    args = parser.parse_args()
     a, o, Y, v = inputs()
     small(a[2:], Y)
     witnesses(a, o, Y, v)
     with TemporaryDirectory() as tmp:
         exe = compile_cpp(tmp)
-        for r in range(12, 5, -1):
+        for r in range(12, 9 if args.upper else 5, -1):
             verify(exe, a[2:], o, Y, r, 16 - r, 8 if r == 10 else 0)

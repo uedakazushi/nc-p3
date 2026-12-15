@@ -196,6 +196,12 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 長い印の特殊比
+
+[三段目の共通行列](../../sections/long_site_square.tex)は `python3 computations/verify_long_site_square.py` で検査する。比を可逆化し、比1と−1の行列を別に作って全成分を照合する。四頂点では十行の残差と単項式表示の相互包含を確認する。
+
+[長い印](../../sections/finite_long_site.tex)の比1と−1の検算で上記を使う場合、`python3 computations/verify_long_site_ratio.py --upper` と `python3 computations/verify_long_site_minus.py --upper` で十五変数の階数6から9の切断を省ける。頂点零で比例条件と合わせる切断は残る。四段目の証人は `python3 computations/verify_long_site_polar.py` も使う。既定の再実行は従来の全切断も含める。
+
 ### 余因子からの四辺復元
 
 `python3 computations/finite_cofactor_pencil.py INPUT.json` には有限Frobenius三条件を通る四窓を `finite_rank_recognition.py` と同じ256個の有理数で与える。[反対余因子の節](../../sections/finite_cofactor_pencil.tex)により `four_finite` が真なら、`support` は幾何点数、`moment_parameters` は四位置の規格化に使った四整数、`edge_maps` は四辺の積を表す20行16列の有理行列である。列は隣接文字の辞書順で各右核が関係空間となる。AS性は別途検査する。

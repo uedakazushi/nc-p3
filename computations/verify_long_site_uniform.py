@@ -52,7 +52,7 @@ def kernel(M, rank):
 
 
 @lru_cache(None)
-def inputs():
+def inputs(include_full=False):
     sol, forms, J, (S, mixed, B) = solve([e, e, e, t * e])
     vs = [z for z in base if z not in sol]
     assert len(vs) == 24
@@ -153,6 +153,8 @@ def inputs():
         "PASS: regular charts, projection, equations, translations and polar direction",
         flush=True,
     )
+    if include_full:
+        return full.xreplace(sub), F, G
     return M, D, R, F, G
 
 

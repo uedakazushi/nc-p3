@@ -61,12 +61,17 @@ def small(a, Y):
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upper", action="store_true",
+                        help="r >= 10 only on the full base, use verify_long_site_square.py for lower ranks")
+    args = parser.parse_args()
     a, o, Y, _ = inputs()
     small(a, Y)
     with TemporaryDirectory() as tmp:
         exe = compile_cpp(tmp)
         verify(exe, a, o, Y, 13, 4, 0)
-        for r in range(6, 9):
+        for r in range(7 if args.upper else 6, 9):
             verify(exe, a, o, Y, r, 13 - r, 4 if r == 6 else 0, corners)
-        for r in range(12, 5, -1):
+        for r in range(12, 9 if args.upper else 5, -1):
             verify(exe, a, o, Y, r, 16 - r, 8 if r == 10 else 0)
