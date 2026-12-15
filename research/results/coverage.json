@@ -38620,6 +38620,106 @@
         "date": "2026-12-15",
         "scope": "Compare the two restricted closed covers with the triangle by pointwise inclusion of membership sets."
       }
+    },
+    {
+      "id": "EDGE-PLUCKER-WEIGHTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS窓の各辺はPlücker半安定。等号で文字重みが両側で一致し関係重みは外積型。",
+      "proof": "sections/edge_weight_limits.tex:thm:edge-plucker-weights",
+      "dependencies": [
+        "sections/all_as_semistability.tex:lem:relation-fiber-semistability",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/affine_as_limits.tex:lem:affine-six-weights"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use only the two-row rank estimates from the four-position argument, then sum the bounds in both orders."
+      }
+    },
+    {
+      "id": "EDGE-NORMAL-PAIR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺の長さ二で正規化する二つの一次直線は全位置の正則正規列に延びる。",
+      "proof": "sections/edge_weight_limits.tex:lem:edge-normal-pair",
+      "dependencies": [
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/regularity_inputs.tex:lem:direct-ore-regularity",
+        "sections/universal_edge_extension.tex:thm:universal-edge-extension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Eliminate a plane cubic, descend modulo an existing central element on a plane component, or construct the repeated quadratic presentation with two central letters on an integral quadric."
+      }
+    },
+    {
+      "id": "EDGE-BINARY-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二段の等号は接次元3、不変直線、正規対。各指定一径数群を四枠へ持ち上げられる。",
+      "proof": "sections/edge_weight_limits.tex:thm:edge-binary-limits",
+      "dependencies": [
+        "EDGE-PLUCKER-WEIGHTS",
+        "EDGE-NORMAL-PAIR",
+        "sections/universal_edge_extension.tex:lem:edge-line-transport",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/affine_as_limits.tex:lem:affine-six-weights",
+        "sections/affine_as_limits.tex:thm:affine-as-limits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Identify both ranks and bound the number of low letters in a nonzero tensor word by 1, 2 or 3, respectively."
+      }
+    },
+    {
+      "id": "EDGE-WEIGHT-FAN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "任意の一辺の一径数アフィン極限は九方向から高々三つによる逐次極限。",
+      "proof": "sections/edge_weight_limits.tex:prop:edge-weight-fan",
+      "dependencies": [
+        "EDGE-PLUCKER-WEIGHTS",
+        "EDGE-BINARY-LIMITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compute primitive intersections of all two-letter walls and use a common greedy basis, retaining ties."
+      },
+      "verification": [
+        "computations/verify_edge_weight_fan.py"
+      ]
+    },
+    {
+      "id": "EDGE-WEIGHT-STABILITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺が安定なら四枠は安定。逆の障害は接次元2で三方向のみ。",
+      "proof": "sections/edge_weight_limits.tex:cor:edge-weight-stability",
+      "dependencies": [
+        "EDGE-WEIGHT-FAN",
+        "EDGE-BINARY-LIMITS",
+        "EDGE-PLUCKER-WEIGHTS",
+        "sections/affine_as_limits.tex:lem:affine-six-weights"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Remove directions admitting a binary coarsening, and identify the common tangent filtration."
+      }
+    },
+    {
+      "id": "EDGE-MOVING-TANGENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四枠安定で一辺が非安定なら動く点で二次核が平方型となる0123方向のみ。有限点グラフなら安定性は同値。",
+      "proof": "sections/edge_weight_limits.tex:thm:edge-moving-tangent",
+      "dependencies": [
+        "EDGE-WEIGHT-STABILITY",
+        "EDGE-BINARY-LIMITS",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use adjacent contractions in both orientations. Separate zero from square quadratic kernel and propagate the weight flag only at fixed points."
+      }
     }
   ]
 }

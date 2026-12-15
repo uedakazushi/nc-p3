@@ -196,6 +196,10 @@ scripts は文字列から拾った候補で、省略名や外部比較のコー
 
 `python3 computations/verify_unscaled_mark_minor.py` は [三段目の四式](../../sections/finite_two_mark_line_projection.tex)から [七条件](../../sections/finite_two_mark_overlap.tex)の射影上界を再検算する。固有値差と倍率を形式変数として、有理数体上の有理関数で十二行を取る。下三角性と対角の積に加え、列外の未知の Z,T が消えていることを確認する。二つのせん断が零の点を含む。積の例外条件と四段目の検算は引き続き `python3 computations/verify_two_mark_overlap.py` による。
 
+### 一辺の重みの九方向
+
+`python3 computations/verify_edge_weight_fan.py` で[一辺の半安定性](../../sections/edge_weight_limits.tex)の整数計算を検査する。十個の二文字和の差から全ての壁を作り、二壁の交線を原始化して順序錐で絞る。各方向での極限の存在は本文の階数条件で判定する。
+
 ### 三重交叉の一移動
 
 `python3 computations/verify_triple_shift_normal.py` で[三重交叉の分離](../../sections/triple_shift_separation.tex)のトーラス端点を検査する。係数は負・反転の閉代表から生成し、二軸の枠のまま第一切断の両核を使う。非閉軌道は切片上の特殊化、滑らかな反対曲線は点対応への作用から別に証明する。
