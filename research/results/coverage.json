@@ -44607,6 +44607,126 @@
         "date": "2026-12-15",
         "scope": "Use mixed invariants, the four branch restrictions and the finite multiplicity argument in the strong slice."
       }
+    },
+    {
+      "id": "INDEXED-CUBIC-FLATNESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全幾何学的ファイバーが標準ASなら、各始点で長さ3の経路束が局所自由であることが全次数の局所自由性に必要十分。",
+      "proof": "sections/indexed_family_descent.tex:thm:indexed-cubic-flatness",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the alternating intersection complex in length four, then both Koszul complexes. Cubic flatness alone does not certify AS fibres."
+      }
+    },
+    {
+      "id": "TWO-CUT-UNIVERSAL-FLATNESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの階数6条件のスキームのAS開部分は被約化せず全次数平坦な普遍族を持つ。",
+      "proof": "sections/indexed_family_descent.tex:cor:two-cut-universal-flatness",
+      "dependencies": [
+        "sections/resonant_complete_scheme.tex:thm:resonant-complete-scheme",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/indexed_family_descent.tex:thm:indexed-cubic-flatness"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the single contractions to split the cubic kernel and the open recognition locus."
+      }
+    },
+    {
+      "id": "INDEXED-FAMILY-DESCENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "裸の添字保持族は最初の四束と最高直線の線型商に全位置の直線束の列を添えて復元できる。",
+      "proof": "sections/indexed_family_descent.tex:thm:indexed-family-descent",
+      "dependencies": [
+        "sections/four_window.tex:thm:canonical-four",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/indexed_family_descent.tex:cor:two-cut-universal-flatness",
+        "sections/indexed_family_descent.tex:thm:indexed-cubic-flatness"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two contractions to each cubic overlap. Only finite intervals need simultaneous trivializations."
+      }
+    },
+    {
+      "id": "INDEXED-RELATIVE-PERIOD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "族の周期と通常表示の全同型類を直線束の比と四同型で判定。全点で可換窓でも正周期のない族がある。",
+      "proof": "sections/indexed_family_descent.tex:cor:indexed-relative-period",
+      "dependencies": [
+        "sections/indexed_family_descent.tex:thm:indexed-family-descent",
+        "sections/four_window.tex:prop:graded-period",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Distinguish global linear maps and projective maps. Solve the scalar recurrences in global units."
+      }
+    },
+    {
+      "id": "PROJECTIVE-SHIFT-DESCENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "射影一移動の商スタックは通常関係の射影商と同値。通常の線型商は位置0の射影枠の線型持ち上げで得る。",
+      "proof": "sections/indexed_family_descent.tex:thm:projective-shift-descent",
+      "dependencies": [
+        "sections/indexed_family_descent.tex:thm:indexed-cubic-flatness",
+        "sections/four_window.tex:prop:graded-period",
+        "sections/indexed_family_descent.tex:cor:two-cut-universal-flatness"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Normalize three projective maps. Recover the last map from the two cubic contractions. Use constant-rank loci as schemes."
+      }
+    },
+    {
+      "id": "GRADED-FIBRE-CENTRAL-STACK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "射影残余gerbe上への通常表示の引戻しは射影一移動空間を位置0で線型に持ち上げた安定群で割ったもの。",
+      "proof": "sections/indexed_family_descent.tex:cor:graded-fibre-central-stack",
+      "dependencies": [
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/indexed_family_descent.tex:thm:projective-shift-descent"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Base change to the residual gerbe, preserving the central scalars in the graded stabilizer."
+      }
+    },
+    {
+      "id": "INDEXED-BRAUER-OBSTRUCTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "添字保持の四つのBrauer障害の必要関係を与え、通常表示での位数4の達成と添字保持での偶奇の相違を証明。",
+      "proof": "sections/indexed_family_descent.tex:prop:indexed-brauer-obstructions",
+      "dependencies": [
+        "sections/indexed_family_descent.tex:thm:indexed-family-descent",
+        "sections/full_thin_parallel_cover.tex:cor:minus-one-second-completion-periods",
+        "sections/equal_determinant_second_sheet.tex:thm:equal-determinant-generic-quotient"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use ranks, cyclic descent over a rational function field and the anticommuting lifts on the second completion."
+      }
+    },
+    {
+      "id": "FORMAL-PROJECTIVE-FOUR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "剰余体が基礎体の完備Noether局所環上で周期1の族は射影中山位数4以下にできる。有限個の等化スキームの軌道で記述。",
+      "proof": "sections/indexed_family_descent.tex:thm:formal-projective-four",
+      "dependencies": [
+        "sections/indexed_family_descent.tex:cor:indexed-relative-period",
+        "sections/terminal_image_reductions.tex:lem:top-character-spectral-twist",
+        "sections/nakayama_support_bound.tex:lem:primary-nakayama-support",
+        "sections/nakayama_support_bound.tex:prop:primary-four-sixteen",
+        "sections/order_sixteen_support.tex:cor:projective-four-normalization",
+        "sections/indexed_family_descent.tex:thm:indexed-family-descent"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use support over the full ring, characters at the closed point, comparison modulo the maximal ideal at order 32. No cancellation of nilpotents."
+      }
     }
   ]
 }
