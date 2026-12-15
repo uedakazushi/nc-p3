@@ -26,6 +26,10 @@
 
 [長さ三の非例外比](../../sections/finite_generic_reduced.tex)の全域検査では `verify_long_site_uniform.py` が第一段の八次主元式 `-t^3(t+1)`、二段・三段で使う左右の核の自由座標、15列への射影、極化条件の全行を確認する。`verify_long_site_sides.py` と `verify_long_site_corner.py` で頂点の零非零を分ける。比0と正負1の議論は[長い印](../../sections/finite_long_site.tex)を参照。
 
+### 局所平面な純点曲線
+
+[全類の表](../../sections/pure_planar_point_graphs.tex)は次数5、6、7の通過成分と通常表示を判定する。純性と局所平面性の両方を使う。軌跡のAS内での相対閉包と一軌道の特殊化は別に記している。
+
 ### 六直線族
 
 [接合の埋込みと交差比](../../sections/sextic_cross_ratios.tex)で、全位置で平面三次を含まない局所平面六次を決定する。接合の被約性は結論であり、入力には課さない。添字保持同型では符号、周期判定では逆数を使う。

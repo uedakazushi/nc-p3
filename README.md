@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-15 / 数学版2380・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[二十印](sections/finite_conic_transport.tex)・[六直線族](sections/sextic_cross_ratios.tex)・[一辺の12次判定](sections/edge_twelve_quotient.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。外部成果は[管理規則](AGENTS.md)に従って扱い、待たずに進めます。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-15 / 数学版2381・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[二十印](sections/finite_conic_transport.tex)・[純点曲線](sections/pure_planar_point_graphs.tex)・[一辺の12次判定](sections/edge_twelve_quotient.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定・二形式・五中心商・35方向](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**Cloud Codexが構造定理・証明・計算・文献・原稿・保存を自律的に進めます。外部成果は[管理規則](AGENTS.md)に従って扱い、待たずに進めます。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 

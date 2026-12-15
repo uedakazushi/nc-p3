@@ -42512,6 +42512,132 @@
         "date": "2026-12-15",
         "scope": "Check the lift of the Klein group, conjugation by relative scales, and the two classes of permutations."
       }
+    },
+    {
+      "id": "SEXTIC-CENTRAL-RESIDUAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面な六次AS点曲線に平面三次部分曲線はない。",
+      "proof": "sections/pure_planar_point_graphs.tex:lem:sextic-central-residual",
+      "dependencies": [
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/regular_normal_linear.tex:thm:regular-normal-linear",
+        "sections/intrinsic_elliptic_fibers.tex:lem:central-top-specialization",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/planar_fixed_differentials.tex:thm:planar-six-fixed"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The central character preserves the mark. Residual adjunction gives genus zero and fixed weight one, impossible even for shared components."
+      }
+    },
+    {
+      "id": "SEXTIC-BELL-PARAMETER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面六次は追加単純成分の b=-1/p² の全類で他成分は通らず、通常二類はともに中山位数8。",
+      "proof": "sections/pure_planar_point_graphs.tex:prop:sextic-bell-parameter",
+      "dependencies": [
+        "sections/sextic_cross_ratios.tex:thm:sextic-distinct-cross-ratios",
+        "sections/pure_planar_point_graphs.tex:lem:sextic-central-residual",
+        "sections/sextic_cross_ratios.tex:thm:sextic-no-plane-cubic",
+        "sections/split_inverse_windows.tex:thm:split-inverse-transporter",
+        "sections/split_bell_locus.tex:thm:split-bell-locus",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/split_surface_full_fibers.tex:thm:split-surface-full-fibers",
+        "sections/sextic_cross_ratios.tex:cor:sextic-graded-fibre",
+        "sections/global_as_invariants.tex:thm:bell-eighth-intrinsic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Check the Gram determinant and the orientation of the split, excluding the axis-switching branch."
+      },
+      "verification": [
+        "python3 computations/verify_pure_planar_graphs.py"
+      ]
+    },
+    {
+      "id": "SEPTIC-PLANAR-OPEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "異なる二中心の七次の接次元三は λ=f=e=0 と λ=g=d=0 で各一つ。局所平面七次は C65 のみを通る。",
+      "proof": "sections/pure_planar_point_graphs.tex:prop:septic-planar-open",
+      "dependencies": [
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark",
+        "sections/planar_fixed_differentials.tex:thm:septic-fixed-line",
+        "sections/septic_complete_chart.tex:thm:septic-exact-chart",
+        "sections/septic_transport.tex:thm:septic-total-incidence",
+        "sections/negative_walsh.tex:cor:all-pair-dimensions",
+        "sections/septic_complete_chart.tex:thm:septic-torus-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "The fixed hyperplane and the two affine charts exhaust potential rank drops. Check all weight pairs."
+      },
+      "verification": [
+        "python3 computations/verify_pure_planar_graphs.py"
+      ]
+    },
+    {
+      "id": "PURE-PLANAR-CLASSIFICATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面な純点曲線を持つAS対象は五次、六次、七次の三行で尽き、各点でAS成分は一意。多重交叉で純曲線なら接次元三のOre印がある。",
+      "proof": "sections/pure_planar_point_graphs.tex:thm:pure-planar-classification",
+      "dependencies": [
+        "sections/septic_complete_chart.tex:thm:septic-torus-fibers",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/planar_fixed_differentials.tex:thm:planar-five-rigidity",
+        "sections/elliptic_quintic_regularity.tex:thm:elliptic-quintic-regularity",
+        "sections/quintic_excess_directions.tex:thm:quintic-only-walsh",
+        "sections/pure_planar_point_graphs.tex:prop:sextic-bell-parameter",
+        "sections/pure_planar_point_graphs.tex:prop:septic-planar-open",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/elliptic_quintic_socle.tex:thm:elliptic-quintic-roots",
+        "sections/sextic_cross_ratios.tex:cor:sextic-graded-fibre",
+        "sections/integral_septic_boundary.tex:prop:automatic-spatial-tangent-mark"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Combine the three degree branches with the degree bound, including all indexed periods and ordinary lifts."
+      }
+    },
+    {
+      "id": "PURE-PLANAR-SMOOTHNESS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面な純点曲線で被約AS空間は滑らか。次数順に射影局所次元75,60,65で、通常表示がある場合の最小中山位数2,8,2。",
+      "proof": "sections/pure_planar_point_graphs.tex:cor:pure-planar-smoothness",
+      "dependencies": [
+        "sections/pure_planar_point_graphs.tex:thm:pure-planar-classification",
+        "sections/quintic_excess_directions.tex:cor:quintic-embedded-direction",
+        "sections/elliptic_quintic_socle.tex:cor:elliptic-quintic-stable",
+        "sections/pure_planar_point_graphs.tex:prop:sextic-bell-parameter",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/elliptic_quintic_socle.tex:thm:elliptic-quintic-roots",
+        "sections/septic_nakayama.tex:cor:septic-required-spectra",
+        "sections/septic_complete_chart.tex:thm:septic-exact-chart",
+        "sections/septic_complete_chart.tex:thm:septic-torus-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Separate the reduced local rings from the embedded direction and use the nonvanishing determinant for septic limits."
+      }
+    },
+    {
+      "id": "PURE-PLANAR-CLOSURE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "局所平面な純点曲線の軌跡とそのAS内の相対閉包には四つの互いに交わらない既約成分がある。",
+      "proof": "sections/pure_planar_point_graphs.tex:cor:pure-planar-closure",
+      "dependencies": [
+        "sections/pure_planar_point_graphs.tex:cor:pure-planar-smoothness",
+        "sections/split_simple_surface.tex:thm:split-simple-surface",
+        "sections/septic_complete_chart.tex:thm:septic-exact-chart",
+        "sections/pure_planar_point_graphs.tex:prop:septic-planar-open",
+        "sections/pure_planar_point_graphs.tex:thm:pure-planar-classification",
+        "sections/septic_transport.tex:thm:septic-total-incidence"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Use the two stable orbits and density in the two remaining components."
+      }
     }
   ]
 }
