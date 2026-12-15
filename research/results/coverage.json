@@ -37400,6 +37400,95 @@
       "verification": [
         "computations/verify_vertical_cubics.py"
       ]
+    },
+    {
+      "id": "POINTWISE-FOURTH-AUTOMATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの隣接階数6で両側評価が全て階数3以上なら、三次交差の連続二つが次元4で対応する四次交差は自動的に一次元。",
+      "proof": "sections/finite_cubic_automatic.tex:prop:pointwise-fourth-automatic",
+      "dependencies": [
+        "sections/finite_cubic_automatic.tex:lem:edge-scalar-intertwiner"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Compare the two endpoint actions using a Jordan chain."
+      }
+    },
+    {
+      "id": "FIFTH-CUBIC-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限で隣接階数6なら三次交差上で閉点の前後における両端評価核が一致。",
+      "proof": "sections/finite_cubic_automatic.tex:lem:fifth-cubic-incidence",
+      "dependencies": [
+        "sections/finite_cubic_automatic.tex:lem:cubic-evaluation-before-frobenius"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Restrict the incidence to the length twenty scheme. The hyperplane equation is regular on this restriction, including nonreduced points."
+      }
+    },
+    {
+      "id": "FINITE-CUBIC-AUTOMATIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限で隣接階数6なら三次交差の次元超過は連続純関係に同値。各印点に対応する純三文字を取れる。",
+      "proof": "sections/finite_cubic_automatic.tex:thm:finite-cubic-automatic",
+      "dependencies": [
+        "POINTWISE-FOURTH-AUTOMATIC",
+        "FIFTH-CUBIC-INCIDENCE",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "A rank-one polynomial in an endpoint operator produces a pure triple."
+      }
+    },
+    {
+      "id": "FINITE-OVERLAP-UPPER-SIX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同仮定で三次交差の次元は4以上6以下。5なら純三文字は一意で両端の被約台はそれぞれ平面に入る。",
+      "proof": "sections/finite_cubic_automatic.tex:cor:finite-cubic-six",
+      "dependencies": [
+        "FINITE-CUBIC-AUTOMATIC"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Exclude two-dimensional spaces of matrices of rank at most one. Six squares attain the upper bound."
+      }
+    },
+    {
+      "id": "FINITE-SINGLE-OVERLAP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限で隣接階数6なら一辺の純関係の不在、一組の三次交差次元4、標準有限Frobenius条件が同値。",
+      "proof": "sections/finite_cubic_automatic.tex:thm:finite-single-overlap",
+      "dependencies": [
+        "FINITE-CUBIC-AUTOMATIC",
+        "FIFTH-CUBIC-INCIDENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Reprove trace orthogonality and propagation of pure relations from the finite complete intersections alone."
+      }
+    },
+    {
+      "id": "RAW-TENSOR-RECOGNITION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "任意の四テンソルのAS判定は四次交差の計算を要さず、有限側では三次交差一つで既存の全次数検査に接続できる。",
+      "proof": "sections/finite_cubic_automatic.tex:cor:raw-tensor-recognition",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "POINTWISE-FOURTH-AUTOMATIC",
+        "FINITE-SINGLE-OVERLAP",
+        "sections/one_sided_cubic_test.tex:thm:four-forward-fibers",
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/unconditional_edge_finiteness.tex:thm:unconditional-edge-finiteness",
+        "sections/positive_rank_recognition.tex:cor:all-rank-recognition",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition"
+      ],
+      "dependency_review": {
+        "date": "2026-12-15",
+        "scope": "Apply the proof of the forward-fiber lemma before assuming Frobenius. Distinguish rejection for AS from failure of the finite window."
+      }
     }
   ]
 }
