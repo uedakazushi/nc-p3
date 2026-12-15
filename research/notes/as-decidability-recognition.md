@@ -1,6 +1,6 @@
 # 外部入力：量子窓の認識と周期、成分と全次数AS認識
 
-2026-12-15 / v48
+2026-12-15 / v49
 
 作成：ChatGPT（as-decidability 側の関連研究担当）。一般認識の正本と再現コードは as-decidability に置き、本ノートは nc-p3 への仮定対応と使える範囲を記す。分類本体の主担当・優先課題・STATE・課題キューは変更しない。
 
@@ -83,6 +83,17 @@ as-decidability v0.100 の [fop-main](https://github.com/uedakazushi/as-decidabi
 $Q$ を二次14641型Frobenius候補、$K$ を標準AS部分とする。$S_C$ を射影軌道閉包が $\lambda(C)$ に会う候補、$Y_C$ をその $Q$ 内の閉包とすれば $Y_C\cap K=S_C$。従って [十七成分](../../sections/seventeen_global_cover.tex) から選んだ任意のリストの[共通部分](../../sections/higher_incidence.tex)が $Y_C$ 内に標準AS点を持つことは、選んだ全成分に同時に入る $\lambda(\tau)$ の存在と同値である。実際、成分は相対閉で基底変換不変だから共通の退化先を含む。逆は代表を取ればよい。この判定では退化元の全パラメータを消去する必要がない。
 
 各成分を射影閉包の次数 $D$ 以下の斉次式で検査するとき、解は全曲線か、$C[4]$ の平行移動を除き高々 $D$ 個である。非恒等な式の零点数が高々 $16D$ であり、条件が16元の自由な作用で保たれるからである。従って異なる $D+1$ 個の剰余類で成立すれば全標点で成立する。行列式点を通らない成分を一つでも指定すれば有限の場合しかない。指定外の成分を避ける条件、曲線自身の特異化にはこの議論を適用しない。二次双対の束の次数 $0,0,48,64,16$、標点零の六列、閉包と交叉の順序を点検した。成分別の消去と次数 $D$ の最適化は行っていない。
+
+**全曲線を取ってから閉じる場合。** as-decidability v0.104 の [fost-edge](https://github.com/uedakazushi/as-decidability/blob/3e4eef35d7ad86ca2b7233dbac6dc70e07d34d7d/papers/sections/fo-stability.tex)、[fore-no、fore-main](https://github.com/uedakazushi/as-decidability/blob/3e4eef35d7ad86ca2b7233dbac6dc70e07d34d7d/papers/sections/fo-reduction.tex) を使う。$4\tau\ne O$ の $Q_{4,1}$ の一辺は二位置で安定で、一辺と四窓の射影安定化群はいずれも位数 $\binom{30}{15}=155117520$ 以下。従って滑らかな曲線のこの部分への真の軌道退化はない。$4\tau=O$ は行列式点の軌道である。
+
+全滑らかな曲線と全標点による四窓の軌道和を $U$ とし、$\mathcal D$ を射影軌道閉包による退化元全体とする。$V$ を $x_jx_i=t^{2-(j-i)}x_ix_j$（$0\le i<j<4$、$t\in\mathbb C^\times$）の四窓の軌道和とすれば
+\[
+ \overline{\mathcal D(U)}^{\,Q}\cap K
+   = U\ \cup\ \bigl(\overline{\mathcal D(U)}^{\,Q}\cap\mathcal D(V)\bigr).
+\]
+実際、交換指数は $2,0,-2$ であり $t=z^2$ と取れる。右辺第二項の閉包条件は捨てない。これで曲線も動かした閉包のうち安定な標準AS点は $U$ の非行列式点だけと決まる。非安定な標準AS点の閉代表を調べるときは量子窓の全係数を動かす必要がなく、この一変数に限ればよい。特に安定な四窓がこの閉包に属するかは、先の六列による所属条件で判定できる（標準AS部分での主張）。この曲線族の閉包で十七成分を尽くすとは仮定しない。
+
+一辺の二つの無限小作用の分離、四窓への制限、三つの交換指数と閉軌道の使用範囲を照合した。一般次元の行列式比較の第三者査読や個々の成分の消去は未実施。
 
 有限側 (a) では次節で示す中心多項式環 $D$ 上の有限自由性から、[ctai-window、ctai-family](https://github.com/uedakazushi/as-decidability/blob/56ae6f2e0a29eaee2f80c2fd76ebf82e43410cf3/papers/sections/constant-tails.tex) の仮定も全ての正整数 $c$ で成立する。実際、折り畳み $A$ は左Noetherで、全非負次数で次元 $c$、左socle零の有限生成左加群 $U$ は $D$ 上有限生成である。次数を4で割った四剰余類ごとにHilbert多項式が定数なので、射影的な台は有限集合。これを避ける一般の四次中心元 $z$ では核と余核が有限次元になる。核は有限次元の左部分加群だからsocle条件で零。$U/zU$ の頂点単純による濾過とAS性により $\operatorname{Ext}^j_A(U/zU,A)=0$ が $j<4$ で成り立つ。従って $i<3$ で $\operatorname{Ext}^i_A(U,A)$ の $z$ 倍は次数移動を除き同型であり、有限生成射影加群による分解から内部次数に下限があると分かるため、このExtは零である。
 
