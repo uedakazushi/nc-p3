@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2448。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2449。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二切断階数6の任意の四テンソルで、正次元かつ全次数ASであることを、隣接対の両評価階数が3となる十四位置の点列の中に完備曲線があることと同値化。等次数なら八位置で足り、次数7以下に取れる。
+
+[完備曲線](../../sections/complete_path_curve.tex)・[検算](../guides/complete-path-curve.md)。
 
 WalshのAS認証を固定二十方向、四辺有限では十八方向または適応的十五方向に短縮。一始点で選び一方向だけ全始点を検査。量子窓で補直線上の下界と全方向の次元を決定。
 
