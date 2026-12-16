@@ -81,6 +81,59 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 1 1/6 -1/4
 ```
 
+## 補助起点を含む分類計画
+
+数学版2480では八起点とスクリプト内の補助起点に次の42件を加える。
+下記はルートで実行する。既定では計画の照合だけを行う。
+全667群669コマンドを新規に実行する場合は、未使用の出力先を
+環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
+`--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
+初回からの全実行と過去の固定入力に対する検算の差分照合は区別する。
+独立の本文走査・外部入力・記載のない依存はこの計画の保証外である。
+
+```sh
+PYTHONPATH=scripts python3 -P - <<'PY'
+from pathlib import Path
+import os, subprocess, sys
+from check_classification_replay import check, digest
+from replay_classification import ROOT, ROOTS, SUPPLEMENTS, review_plan, trace
+import replay_inputs
+extra = '''
+ORBIT-PERIOD-ENDPOINTS FINITE-JUMPS-AT-MINUS RESONANT-JUMP-COMPONENTS
+DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD LONG-SITE-TEN-GATE
+LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE
+KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL
+REFLECTION-ALL-CENTER-FACTORS WALSH-AXIS-THIN-COUNT INCIDENCE-SIGNATURES
+INCIDENCE-BREADTH TWO-WINDOW-EXTENSION-SPLIT OPPOSITE-MINOR-BOUNDARY
+WINDOW-TEN-TWENTY WINDOW-TWENTY-GROWTH WINDOW-TRIPLES-FINITE
+TWISTED-EMBEDDED-SIX WINDOW-ONE-EDGE-EXTENSION TWISTED-DOMAIN-COMPONENTS
+TWISTED-DOMAIN-LIMITS SHIFT-PROPER-POLARIZATION SHIFT-SUPPORT-CONTACT
+SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
+FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
+THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
+OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
+EDGE-TWELVE-RELATIVE
+'''.split()
+seeds = [*ROOTS, *SUPPLEMENTS, *extra]
+report, _, _ = trace(ROOT, seeds, include_statements=True)
+print(report['summary'])
+assert not report['summary']['cycle']
+plan = review_plan(seeds, extended=True)
+print(len(plan), sum(map(len,plan.values())), digest(plan))
+assert digest(plan) == 'a42248e604f04f8775f8b03573559c4e48976e91d7daf66792d6ab22b8eafb3d'
+if os.getenv('NC_P3_RUN'):
+    out = Path(os.environ['NC_P3_RUN']).resolve()
+    assert not out.exists()
+    subprocess.run([sys.executable, 'scripts/replay_classification.py', '--extended',
+                    '--bind-sources', '--run', str(out), *seeds], check=True)
+    print(check(plan, [out]), replay_inputs.compare(ROOT, [out]))
+PY
+```
+
+この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
+`ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
+その範囲では2,483ラベルのうち14件が見出しによる接続を要する。
+
 ## 定理の後に別の補題が入る場合
 
 [依存関係の抽出](../../scripts/classification_dependencies.py)は、見出しに参照のある証明を元の定理に戻す。

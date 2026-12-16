@@ -1,45 +1,37 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2479,
+  "mathematical_version": 2480,
   "organization_revision": 6,
-  "scope": "二切断が階数6以下の入力で片側評価と長さ3,4の十六検査を分類。正次元で十分な12008組中、極小62組。対辺がグラフなら残る二直線の積は長さ6で次元100以上、四文字経路の八生成自由代数を与える。",
+  "scope": "第一枠を固定した十二次行列式の全AS値での逆像をスキームとして決定。多項式窓では長さ46の平方零厚化。二次因子の符号合流では交代階数2なら二重、階数4ならAS部分で被約。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "二切断が階数6以下の入力で片側評価と長さ3,4の十六検査を分類。正次元で十分な12008組中、極小62組。対辺がグラフなら残る二直線の積は長さ6で次元100以上、四文字経路の八生成自由代数を与える。"
+    "note": "第一枠を固定した十二次行列式の全AS値での逆像をスキームとして決定。多項式窓では長さ46の平方零厚化。二次因子の符号合流では交代階数2なら二重、階数4ならAS部分で被約。"
   },
-  "source_baseline": "research/BASELINE.md v779",
+  "source_baseline": "research/BASELINE.md v780",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/raw_graph_covers.tex:lem:raw-cover-rank",
-      "sections/raw_graph_covers.tex:thm:raw-cover-exception",
-      "sections/raw_graph_covers.tex:prop:one-edge-product-paths",
-      "sections/raw_graph_covers.tex:thm:raw-cover-tests",
-      "sections/raw_graph_covers.tex:cor:raw-cover-count",
-      "sections/raw_graph_covers.tex:cor:raw-cover-entry",
-      "sections/raw_graph_covers.tex:thm:raw-product-growth",
-      "sections/raw_graph_covers.tex:cor:raw-product-six"
+      "sections/edge_twelve_fiber.tex:lem:edge-four-fixed-tangent",
+      "sections/edge_twelve_fiber.tex:prop:edge-twelve-hessian",
+      "sections/edge_twelve_fiber.tex:thm:edge-twelve-scheme",
+      "sections/edge_twelve_fiber.tex:cor:edge-twelve-relative"
     ],
-    "checked": "切断階数の等号、混合五検査で有限Frobenius性を使う段階、例外の漏れと向き、全65536組、三辺の例の長さ5までと商の次元、核の共通部分とGrassmann接方向を照合。",
+    "checked": "有限辺ではbar開条件による生成点への移行と二軸の特殊化、Walsh所属から中心検査への必要性と自由性による十分性を区別。十二次射では六次元の包、核鉛筆、二次因子、二重数上のClifford比較、外枠切片を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Dimension inequality, five mixed tests and the surjective endomorphism.",
-      "Cyclic and reversed choices, raw part of the mixed proof, complete residual dichotomy and examples.",
-      "Exact quotient dimensions after inserting all relations.",
-      "Two sharp controls, third and fourth path counts in the exceptional case.",
-      "Cover counts and independent enumeration of all 65536 subsets.",
-      "Common graph, single edge and all-degree finite criterion.",
-      "Projected relations, kernel intersection, tangent maps and free products of paths.",
-      "Product obstruction, opposite edge criterion and positive recognition."
+      "Outer frame via exterior squares, span of pencils and the alternating hyperplane.",
+      "Integral chart, 15 outer directions and 1035 independent differences modulo 1009.",
+      "Entire geometric fibers, scheme lengths and the Clifford obstruction over dual numbers.",
+      "Nakayama at a singleton reduced fiber and the two frame torsors."
     ],
-    "retained_not_reexecuted": "5217 earlier results preserved. Six new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5225 earlier results preserved. Four new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -126,19 +118,23 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "切断階数の等号、混合五検査で有限Frobenius性を使う段階、例外の漏れと向き、全65536組、三辺の例の長さ5までと商の次元、核の共通部分とGrassmann接方向を照合。"
+      "scope": "有限辺ではbar開条件による生成点への移行と二軸の特殊化、Walsh所属から中心検査への必要性と自由性による十分性を区別。十二次射では六次元の包、核鉛筆、二次因子、二重数上のClifford比較、外枠切片を点検。"
     },
     {
-      "command": "python3 computations/verify_raw_graph_covers.py",
+      "command": "python3 computations/verify_edge_twelve_fiber.py",
       "result": "PASS",
-      "scope": "Rational paths through degree five, three projected quotient ranks and all 65536 test masks.",
+      "scope": "Projective Hessian of the alternating edge, all 1035 directions.",
       "inputs_sha256": {
-        "sections/raw_graph_covers.tex": "4b1a817c25705f895855c29ad96dac655e730b27ffdd4984469c96a723655d86",
-        "sections/opposite_graph_products.tex": "8068877037dfd65bfa8f6b8659d4290e17ea677ed88521fc4c3d71ad5807226f",
-        "sections/opposite_minor_spaces.tex": "c9319df4199bdbb7a9b11dcb728caadf9dca580c012fc7214768804d997931d3",
-        "sections/opposite_support_reconstruction.tex": "959e6373622779b0fc661f28f12244f327a8985b95645d86fabb86e6754dcbb8",
-        "sections/graph_cubic_automatic.tex": "9093fbd3ae1bd482ea4574dc9f3c6615bdf2180c04d0f506ef0476b75204eb2c",
-        "computations/verify_raw_graph_covers.py": "ee33b193d5196769ffe9bf505e1318e7105fafc666eec97bb973468aca52ab4c"
+        "sections/edge_twelve_fiber.tex": "1590d74023cda65c6046614bc69d50e9da1048d4926a640713bbc0b86536aaec",
+        "sections/edge_twelve_quotient.tex": "9368fa296e69004f0bb90c5f84a040e7fc35d4cad40f42d50697d82a2df68bb9",
+        "sections/edge_surface_twelve.tex": "8a69669a72b66882a39062fb7a2346e2dd92f5519ce42c6ce5afaafb8ff744b1",
+        "sections/edge_klein_determinant.tex": "12581f3d9d4cf1bb114005ace78f68580a34697f0e666dc5562ac305a25ae380",
+        "sections/quadric_graph_shifts.tex": "d831dbc37e6638e193b0b0ba0efe13d1e369668ff1a64f6fc80cb3e5175bcd1b",
+        "sections/quadric_divisor_order.tex": "ce81b3e6a592c45b1cd1728d27576b1f32c1c3cd01e28d6333c335e091ec4d30",
+        "sections/universal_edge_extension.tex": "54a4d979c95dc77ff92a18d3082da131bdb7083ad67dba867d9046e64b274567",
+        "computations/verify_edge_klein_determinant.py": "f8c0b84273f1ffc016dfd842b189eef1c136a502fd88e242522ebaeeed258741",
+        "computations/verify_edge_surface_twelve.py": "aace1ae48062cc2608142afbf36d2fe3f5f77c90b3023213acf421d8e2a82681",
+        "computations/verify_edge_twelve_fiber.py": "627dd3cf3e2fcb94936e5d9a7e589a13ab09c4c7a5b7f6fd3f6172278a9a0483"
       }
     },
     {
@@ -159,7 +155,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5217 prior records retained, eight new. 5225 distinct results."
+      "scope": "5225 prior records retained, four new. 5229 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -167,45 +163,41 @@
       "scope": "Eight roots, 1878 nodes, 1311 records, no cycle detected. Recursive statement review with supplementary roots, 2336 nodes, 1666 records, 20 section links. Separate context links and negative controls for the run checker."
     },
     {
-      "command": "Supplementary roots ORBIT-PERIOD-ENDPOINTS, FINITE-JUMPS-AT-MINUS, RESONANT-JUMP-COMPONENTS, DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD, LONG-SITE-TEN-GATE LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL REFLECTION-ALL-CENTER-FACTORS WALSH-AXIS-THIN-COUNT INCIDENCE-BREADTH INCIDENCE-SIGNATURES TWO-WINDOW-EXTENSION-SPLIT OPPOSITE-MINOR-BOUNDARY WINDOW-TEN-TWENTY WINDOW-ONE-EDGE-EXTENSION WINDOW-TWENTY-GROWTH WINDOW-TRIPLES-FINITE TWISTED-EMBEDDED-SIX TWISTED-DOMAIN-COMPONENTS TWISTED-DOMAIN-LIMITS SHIFT-PROPER-POLARIZATION SHIFT-SUPPORT-CONTACT SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY and RAW-PRODUCT-SIX",
+      "command": "Supplementary roots ORBIT-PERIOD-ENDPOINTS, FINITE-JUMPS-AT-MINUS, RESONANT-JUMP-COMPONENTS, DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD, LONG-SITE-TEN-GATE LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL REFLECTION-ALL-CENTER-FACTORS WALSH-AXIS-THIN-COUNT INCIDENCE-BREADTH INCIDENCE-SIGNATURES TWO-WINDOW-EXTENSION-SPLIT OPPOSITE-MINOR-BOUNDARY WINDOW-TEN-TWENTY WINDOW-ONE-EDGE-EXTENSION WINDOW-TWENTY-GROWTH WINDOW-TRIPLES-FINITE TWISTED-EMBEDDED-SIX TWISTED-DOMAIN-COMPONENTS TWISTED-DOMAIN-LIMITS SHIFT-PROPER-POLARIZATION SHIFT-SUPPORT-CONTACT SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX and EDGE-TWELVE-RELATIVE (research/guides/proof-links.md)",
       "result": "PASS",
-      "scope": "2563 nodes, 1880 records and 2460 labels. 632 historical groups, five at v2459, two at v2460, one each at v2461, v2462 and v2463 two at v2464 and two new groups at v2465. Rebound the corrected incidence group at v2467. Two additional groups in the v2468 graph and one new group at v2469. Repeated with the embedded sextic residual check at v2470. Added one group and repeated the six-term reduction at v2471. One more group each at v2473 through v2476. Seven more groups for interpolation and the thirty nodes at v2477. One new group for the three-edge example at v2478. One new group for path and test selection at v2479.",
-      "plan_sha256": "67b14f91812c16ee9b86719856cca2da3c5e73e6b68126af016cdc5a004c78b9"
+      "scope": "2586 nodes, 1903 records and 2483 labels. 632 historical groups, five at v2459, two at v2460, one each at v2461, v2462 and v2463 two at v2464 and two new groups at v2465. Rebound the corrected incidence group at v2467. Two additional groups in the v2468 graph and one new group at v2469. Repeated with the embedded sextic residual check at v2470. Added one group and repeated the six-term reduction at v2471. One more group each at v2473 through v2476. Seven more groups for interpolation and the thirty nodes at v2477. One new group for the three-edge example at v2478. One new group for path and test selection at v2479. Three further bound groups for the edge determinant fibers at v2480. Checked the combined plan (667 groups, 669 commands) against the new guide, not a fresh run of all historical groups.",
+      "plan_sha256": "a42248e604f04f8775f8b03573559c4e48976e91d7daf66792d6ab22b8eafb3d"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Raw graph covers and path growth (3 pages), plan (5 pages), notes (244 pages). External references omitted in sectional build.",
+    "scope": "Fibers of the degree twelve determinant (3 pages), plan (5 pages), notes (244 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:opposite-minor-boundary",
-      "cor:raw-graph-two-edges",
-      "cor:window-ten-twenty",
-      "lem:mixed-five-graph-tests",
+      "cor:edge-twelve-outer",
+      "cor:two-cut-universal-flatness",
+      "lem:cubic-evaluation-before-frobenius",
+      "lem:edge-kernel-pencil",
+      "lem:edge-klein-plane",
+      "lem:edge-klein-quadric",
+      "lem:edge-twelve-sign",
+      "lem:one-sided-transpose",
+      "lem:polynomial-slice-artin",
       "lem:raw-graph-polarizations",
-      "prop:one-edge-product-example",
-      "prop:opposite-graph-annihilator",
-      "prop:opposite-twisted-lines",
-      "prop:rank-z-one-asymmetric-negative-control",
-      "prop:window-scroll-realization",
-      "thm:all-as-semistable",
-      "thm:finite-rank-recognition",
-      "thm:four-forward-fibers",
-      "thm:graph-test-covers",
-      "thm:opposite-graph-products",
-      "thm:opposite-graph-six",
-      "thm:raw-positive-automatic",
-      "thm:window-scroll-alternative",
-      "thm:window-twenty-growth"
+      "thm:edge-klein-separation",
+      "thm:indexed-family-descent",
+      "thm:quadric-divisor-list",
+      "thm:quadric-graph-blocks",
+      "thm:universal-edge-torsor"
     ],
     "visual_review": "Scoped build pp. 1–3.",
-    "full_manuscript": "Isolated v2467 (20e17899) three-pass LuaLaTeX build converged at 5516 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 47, 355, 637, 4522, 4523. Font and obsolete-command warnings remain. Sectional builds for v2468 to v2479."
+    "full_manuscript": "Isolated v2479 (3590fcc6) three-pass LuaLaTeX build converged at 5560 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 72, 75, 366, 4000, 4051, 4172. Font and obsolete-command warnings remain. Sectional build for v2480."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5225,
-    "current_description": "既存5217件を保持、新規8件。"
+    "result_count": 5229,
+    "current_description": "既存5225件を保持、新規4件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -216,7 +208,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2479,
+    "version": 2480,
     "status": "PASS_HISTORICAL_WITH_SUPPLEMENT",
     "primary": {
       "groups": 506,
@@ -334,6 +326,7 @@
       "computations/verify_quintic_determinants.py": "96e245d591333c65e0a0de7dbb39444ae3e580ff2f5a5146f07f028ffc3c6aa0",
       "computations/verify_quintic_failure_divisors.py": "942c0d2b9da08389061eb32d3b77d17c3cf046f5940c3db9717ff479b75f4ef4",
       "computations/verify_quintic_line_contact.py": "18bb3f81ad7085ba44456b8e70f88fd560bb0850e51afacaf118b8b7cba378d2",
+      "computations/verify_raw_graph_covers.py": "ee33b193d5196769ffe9bf505e1318e7105fafc666eec97bb973468aca52ab4c",
       "computations/verify_reflection_anticanonical.py": "1492aeecae1ba5dc7a63f48549e98330ed686466c74f6505fcf52a3e2b2ea9a3",
       "computations/verify_reflection_center_rank.py": "7b837cebec9dbeb460cac95155454e6ebc03afde8a903a81b0ac19eae3f5397e",
       "computations/verify_reflection_edge_rank.py": "91fd90a64b539bd2686cd0a573a12485035139db95b37f146e1d4f7285454702",
@@ -387,7 +380,7 @@
       "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc",
       "computations/verify_window_scroll.py": "6bd59c40defed410f9fbfcf9c9044dc42cfcbc7da9cff90d72c1a9f4fba29f5e",
       "computations/verify_external_open_orbit_component.py": "77c00f0bfc7aa94e07c0bd78218832ae88e97a7cacea65b005ea4d22d81d4ade",
-      "computations/verify_raw_graph_covers.py": "ee33b193d5196769ffe9bf505e1318e7105fafc666eec97bb973468aca52ab4c"
+      "computations/verify_edge_twelve_fiber.py": "627dd3cf3e2fcb94936e5d9a7e589a13ab09c4c7a5b7f6fd3f6172278a9a0483"
     },
     "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies. Added quintic tests, common quadric and nonreduced separation. Rechecked the modified samples and their dependents. Rechecked the rank recognition clients and added free variables and the five-center bound. Rechecked seven adjacent equations and the overlap projection kernels. Universal rank 24 in the adjacent case. Replayed the new Ext and adjacent rank checks. Both periods for three disjoint double Ext pairs and the symmetric control passed. Repeated after adding product factorizations and the three-class fiber. Added two-pair matrices and the eight-class intersection. Added ternary twist identities on both cuts. Checked both minor gcds under three bases and the order-ten determinant. Added the integral and polygon checks including both local torsion exceptions. Checked vertical cubics and all 24 actions on the three-line double conic model.",
     "reproduce": "research/guides/reproduction.md",
@@ -1440,15 +1433,16 @@
       "scope": "Two supplemental groups with 2433 inputs. Compared the previous run against archived 20e17899. Added verify_opposite_minor_spaces.py. Corrected the adjacent edge names and removed an ambiguous diagnostic in two success messages in check_rank_z_one_boundary_family.py. Recognized general_cut_tor as an imported library in replay_classification.py. Verified the changes against the parent and repeated both callers."
     },
     "opposite_tables": {
-      "command": "python3 computations/verify_opposite_graph_products.py",
+      "command": "python3 computations/verify_raw_graph_covers.py",
       "result": "PASS",
-      "scope": "Exact rational ranks at zero and one. Scaling gives all other nonzero parameters.",
+      "scope": "Rational paths through degree five, three projected quotient ranks and all 65536 test masks.",
       "inputs_sha256": {
+        "sections/raw_graph_covers.tex": "4b1a817c25705f895855c29ad96dac655e730b27ffdd4984469c96a723655d86",
         "sections/opposite_graph_products.tex": "8068877037dfd65bfa8f6b8659d4290e17ea677ed88521fc4c3d71ad5807226f",
         "sections/opposite_minor_spaces.tex": "c9319df4199bdbb7a9b11dcb728caadf9dca580c012fc7214768804d997931d3",
         "sections/opposite_support_reconstruction.tex": "959e6373622779b0fc661f28f12244f327a8985b95645d86fabb86e6754dcbb8",
         "sections/graph_cubic_automatic.tex": "9093fbd3ae1bd482ea4574dc9f3c6615bdf2180c04d0f506ef0476b75204eb2c",
-        "computations/verify_opposite_graph_products.py": "2c223a23eaeeb7b97eba74c769686b508efff4bec9f2f274bc9af3bfb2d1dfe9"
+        "computations/verify_raw_graph_covers.py": "ee33b193d5196769ffe9bf505e1318e7105fafc666eec97bb973468aca52ab4c"
       }
     },
     "window_scroll": {
@@ -1651,6 +1645,27 @@
         ]
       },
       "scope": "One new bound group, 2441 inputs. Only verify_raw_graph_covers.py added since 8beb26a9."
+    },
+    "edge_twelve_scheme": {
+      "status": "PASS",
+      "plan_sha256": "754fdecb166b4e8e5ab470e5188ee786fa7de6a3f294f501a2a0f380e379030e",
+      "check": {
+        "groups": 3,
+        "commands": 3,
+        "plan_sha256": "754fdecb166b4e8e5ab470e5188ee786fa7de6a3f294f501a2a0f380e379030e",
+        "superseded_failures": [],
+        "repeated_groups": [],
+        "scope": "Command and log checks only. No certification of proof scope or source versions."
+      },
+      "binding": {
+        "files": 2442,
+        "inputs_sha256": "10e4c4c63b314aee3cd2b44c27328603679b66c638b3a4e7b49c1541fb929de7",
+        "records_sha256": [
+          "60046d014cc1c48f8f49eb2d1cf57da1b5d7ef5ea6d0173a0d616e86cca18704",
+          "d342eb723c3827a1e55963da98adcea16f513afdf082e5e4056ed9973f8284d6"
+        ]
+      },
+      "scope": "Three groups, 2442 inputs. Only verify_edge_twelve_fiber.py added since 3590fcc6."
     }
   }
 }

@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2479。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2480。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+第一枠を固定した十二次行列式の全AS値での逆像をスキームとして決定。多項式窓では長さ46の平方零厚化。二次因子の符号合流では交代階数2なら二重、階数4ならAS部分で被約。
+
+[十二次式の逆像](../../sections/edge_twelve_fiber.tex)・[二次項](../../computations/verify_edge_twelve_fiber.py)。
 
 二切断が階数6以下の入力で片側評価と長さ3,4の十六検査を分類。正次元で十分な12008組中、極小62組。対辺がグラフなら残る二直線の積は長さ6で次元100以上、四文字経路の八生成自由代数を与える。
 
