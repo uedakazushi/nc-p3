@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v725
+# 依存・一次文献・証明位置 — 2026-12-15 / v726
+
+## 二対二符号の単冪と三源の通常ファイバー
+
+二対二符号の非半単純表示は動く成分に入る。固定as4の有限群二定理で定スペクトルは四成分、通常下界228。DS1全点で添字群16、通常六類のうちSS1に一類、SI4に四類。SI4, SS1の一般点で各四類。
+[単冪](../sections/graded_sign_unipotent.tex)、[通常ファイバー](../sections/graded_sign_klein.tex)、[変形検算](guides/sign-unipotent.md)、[四位置検算](guides/sign-klein.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f で research/proofs/MODULI_SIGNED_FOUR_ODD.tex（b6573fb1b0a3525129be0cc8061b24c4a92938ca）と MODULI_SIGNED_TWO_ODD.tex（e75bab14705aeb5d53a5a7c7c7b03d0eec65583a）の thm:moduli-signed-four-odd, thm:moduli-signed-two-odd と末尾の被覆を使用。通常源の有限群表示の成分性、全次数と境界被覆は上記固定入力であり、独立監査ではない。新たに通常三源との対応を共通基底の反対切断で照合した。MODULI_RESIDUAL_COUNT.tex（a96e81149a27bca2ef177405dfc730b3630eda84、thm:moduli-all-unipotent-components）に既知の非半単純源の集計がある。ここでは二平面の単冪を切断から独立に変形し、通常源の総数は仮定しない。
+
 
 ## 三重符号の全成分と二つの通常軌道
 
