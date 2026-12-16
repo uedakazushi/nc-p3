@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2441。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2442。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常関係空間と通常同型類の空間から九成分側への基本群の像は零。添字保持類に移した後の周期一の像では全射。反転での行列式の比が両側の境界を分ける。
+
+[通常巻数](../../sections/graded_cycle_obstruction.tex)・[検算](../guides/graded-cycle.md)。
 
 有限な射影安定群の最大位数は960、768を超えるのはWalsh点Oのみ。二十点を保つ1920元のうち五組の偶置換が延長し、通常五類を点の巡回型で識別できる。
 
