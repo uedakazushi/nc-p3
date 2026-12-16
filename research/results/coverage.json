@@ -27748,11 +27748,12 @@
         "FOUR-SHIFT-FIXED-LENGTH",
         "QUARTIC-FIXED-LOCAL-LOSS",
         "FINITE-ORDER-FIXED-COMPLETE-INTERSECTION",
-        "sections/fixed_tangent_cubics.tex:cor:fixed-embedded-order"
+        "sections/fixed_tangent_cubics.tex:cor:fixed-embedded-order",
+        "sections/fixed_tangent_monodromy.tex:cor:fixed-singular-simple"
       ],
       "dependency_review": {
-        "date": "2026-12-15",
-        "scope": "Retain the calculation by fixed length on the pure part, separating the loss from the length of the whole fixed scheme. No finite order hypothesis in the cover. Exclude fixed tangent dimension two at an embedded singularity via the independent cubic initial forms, even for embedded length four."
+        "date": "2026-12-12",
+        "scope": "Use the singular simple fixed point corollary. The only residual fixed length three calculation uses the two conics with multiplier outside plus or minus one on the pure curve, without assuming total embedded length three. Prior alternative calculations retained for comparison."
       }
     },
     {
@@ -40787,11 +40788,12 @@
         "sections/isolated_two_curve_reduction.tex:thm:tacnode-length-two",
         "sections/isolated_two_curve_reduction.tex:thm:cuspidal-triple-two",
         "sections/isolated_two_curve_reduction.tex:thm:ribbon-fixed-two",
-        "sections/reduced_quartic_point_curves.tex:thm:reduced-quartic-point-curves"
+        "sections/reduced_quartic_point_curves.tex:thm:reduced-quartic-point-curves",
+        "sections/fixed_tangent_monodromy.tex:cor:fixed-singular-simple"
       ],
       "dependency_review": {
-        "date": "2026-12-15",
-        "scope": "Trace the cases of the low-degree lemma, including the parabolic fixed tangent plane and the cusp tangent test. Apply the local length equality only after excluding smooth and multiple fixed points."
+        "date": "2026-12-12",
+        "scope": "Use the singular simple fixed point corollary. The only residual fixed length three calculation uses the two conics with multiplier outside plus or minus one on the pure curve, without assuming total embedded length three. Prior alternative calculations retained for comparison."
       },
       "verification": [
         "computations/verify_additive_quartics.py",
@@ -47840,6 +47842,36 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Integral evaluation, polygon weights, additive square root and nonreduced quadrics."
+      }
+    },
+    {
+      "id": "FIXED-TANGENT-MONODROMY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "接次元二、固定点、二次核零、接平面対制限階数四以上では三次核は二次元か零で後者の接写像は負恒等。",
+      "proof": "sections/fixed_tangent_monodromy.tex:thm:fixed-tangent-monodromy",
+      "dependencies": [
+        "sections/edge_stability_test.tex:lem:fixed-tangent-alternation",
+        "sections/fixed_tangent_cubics.tex:thm:fixed-tangent-cubics",
+        "sections/affine_as_limits.tex:lem:affine-six-weights"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Transported cuts and cubic forms, both eigenline cases and triangular Jordan form."
+      }
+    },
+    {
+      "id": "FIXED-SINGULAR-SIMPLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面三次なし、純二二次完全交叉、非恒等四移動で、接次元二の特異埋込み点の固定長と埋込み長は一。",
+      "proof": "sections/fixed_tangent_monodromy.tex:cor:fixed-singular-simple",
+      "dependencies": [
+        "sections/quartic_polygon_period.tex:lem:quartic-fixed-conormal-minors",
+        "sections/quartic_direct_cover.tex:lem:quartic-plane-test",
+        "sections/fixed_tangent_monodromy.tex:thm:fixed-tangent-monodromy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Local ideal fJ, leading forms and the conormal fixed ideal."
       }
     }
   ]

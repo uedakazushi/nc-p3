@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2436。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2437。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四移動の接写像を任意として三次初期式の二分法を証明。平面三次なしの二二次完全交叉の特異な平面埋込み点では非恒等四移動なら固定長と埋込み長は一。低次数被覆の固定長三、四を縮約した。
+
+[接写像](../../sections/fixed_tangent_monodromy.tex)・[低次数](../../sections/seventeen_global_cover.tex)・[四次](../../sections/quartic_embedded_support.tex)。
 
 周期一の九母数二像の閉包を決定。一交換子の像は標識可能な直線で判定でき、正規化は一移動付き通常表示、枝は最大四本で同成分の通常類は最大三つ。二像外の反転成分の周期一は八母数で、交叉では七。通常分類の尽性は不要。
 
