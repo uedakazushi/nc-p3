@@ -1,0 +1,225 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二十の薄い中心指標による補間}
+\label{sec:thin-center-interpolation}
+初めに一般のWalsh窓を取る。経路長4の中心空間の双対射影空間を $\mathbb P^4$、
+その多項式環を $S$、中心四次式を $F$、三十節点を $D$ とする。
+そのうち頂点次元1の単純を持つ二十点を $T$ と書く。
+定理\ref{thm:twenty-minimal-characters}と\ref{thm:thirty-central-nodes}
+により、$T$ は有限点グラフ上で五つの中心元を評価するだけで得られる。
+各頂点で一つずつ矢の値を規格化すると、長さ4の経路に代入すべき値は
+四座標の積である。倍率は同じ四位置を一周するので射影点には影響しない。
+
+\begin{theorem}[薄い指標による条件の独立性]\label{thm:thin-center-interpolation}
+一般点で次が成り立つ。
+\begin{enumerate}
+\item $T$ における一次、二次、三次の評価の階数は順に $5$、$14$ 以上、$20$ である。
+特に二十点を通る二次式は高々一つである（倍率を除く）。
+\item $\mathcal H_T=\{G\in S_4\mid \nabla G|_T=0\}$ は $F$ を含み、次元は高々2である。
+\item $\mathcal H_T\cap I_D(4)=kF$ である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$J$ を $F$ の五偏微分の生成するイデアルとする。
+定理\ref{thm:thirty-node-center-map}の証明で三十点での三次評価は全射だから
+七次評価も全射で、$J_7\subset I_D(7)$ の次元は高々 $330-30=300$ である。
+$\ell=a+2b+3c+4d+5z$ とし、二つの線型写像
+\[
+ M:S_4^5\to S_7,\quad (H_i)\longmapsto\sum H_i F_i,\qquad
+ N:S_4\to k^{100},\quad G\longmapsto\nabla G|_T
+\]
+と、それらを使った
+\[
+ (H,G)\longmapsto (M(H)+\ell^3G,N(G))
+\]
+を取る。$F_i$ は偏微分であり、$T$ の点には個別に斉次代表を選ぶ。
+以下で $M$ の階数300、$N$ の階数68以上、最後の写像の階数369以上を示す。
+すると $J_7=I_D(7)$ である。$M$ の像で割った後の
+$G\mapsto(\ell^3G\bmod J_7,N(G))$ の核は高々一次元である。
+この核は $\mathcal H_T\cap I_D(4)$ を含み、$F$ 自身が非零なので結論を得る。
+ここで $\ell$ がどの点も避けることは不要である。
+
+\paragraph{標数零への移行。}
+\path{computations/verify_thin_center_interpolation.py} は
+定理\ref{thm:thirty-central-nodes}の局所座標で $p=2657$、
+精度 $p^5$ を用いる。剰余で二十点が分裂し、定理\ref{thm:twenty-minimal-characters}
+の計算と同じ有理点から始める。二切断のSchur補の微分は
+この素数でも階数180であることを確認する。従って標数零で滑らかな
+アフィン次元76の局所空間に対し、独立な180式の形式陰関数は
+$\mathbb Z_p$ 上に取れる。残る式も $\mathbb Q_p$ 上での同次元性により消える。
+自由変数の変化を $p$ の倍数にすると収束し、プログラムの逐次補正はこの点の桁を与える。
+辺で選ぶ六本、長さ5までの経路基底と中心五基底は単元ピボットで取る。
+各点列は位置ごとに一座標を1とし、24式の微分の十二ピボットで持ち上げる。
+番号付き点列がエタールであるから、ここも選んだ式が他を含意し、
+各桁で全式を照合する。
+
+四次式の計算には同じ局所座標での35個の中心特殊化と被約traceを使う。
+すなわち $a=1$、$b,c,d$ は非負整数で和が4以下とし、
+零番隅の自由階数64の上で第五中心元の正則作用の最初の四冪の跡を16で割る。
+定理\ref{thm:twenty-central-nodes}のノルム恒等式とNewton公式を用い、
+単元行列による補間でモニックな $F$ を得る。数表の入力の整数は
+\path{computations/verify_thirty_central_nodes.py} の種20883の自由変数を使う。
+ここで固定した係数は一つの証人で、確率的な推測は使わない。
+この計算が使う最初の四元の有限商と自由基底は有理点上のものを
+単元消去で持ち上げる。一般点での恒等式はこの座標で正則な等式として使用できる。
+
+検算の各行列で、法 $p$ の独立な行と列を選び単元ブロックを消去し、
+Schur補を $p$ で割るごとに精度を一桁減らす。
+付値 $0,1,2,3,4$ の順に確認したピボット数は
+\[
+\begin{array}{c|rrrrr}
+ &0&1&2&3&4\\\hline
+ S_1\text{ の評価}&5&0&0&0&0\\
+ S_2\text{ の評価}&8&5&1&0&0\\
+ S_3\text{ の評価}&8&8&4&0&0\\
+ M&268&0&32&0&0\\
+ N&40&25&3&0&0\\
+ \text{結合写像}&330&6&25&8&0
+\end{array}
+\]
+各和は標数零の階数の下界となる。$p$ 進点の存在で
+該当小行列式は一般点でも非零である。番号を替えても階数は変わらない。
+特に $N$ の階数が68に等しいとも、二十点が必ず二次式に載るとも
+この下界だけでは結論しない。
+\end{proof}
+
+\begin{theorem}[任意の二指標を通る直線]\label{thm:thin-center-chords}
+一般のWalsh窓で、異なる二つの薄い指標を通る直線と中心四次式の交叉は
+その二点を各々二重に取ったものである。従ってこの直線上で両端以外の
+どの方向でも四中心元による有限商を得る。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:walsh-marks-symmetric}の二重推移性から、幾何学的一般点で
+一本でも直線全体が含まれるなら全て含まれる。
+このとき $x\in T$ でのHessian二次式は、どの $y\in T$ でも零である。
+実際、$F(x+ty)$ の二次係数を取ればよい。
+定理\ref{thm:twenty-central-nodes}で各Hessianの階数は4、
+根基は $kx$ である。従って相異なる点での二次式は比例せず、
+定理\ref{thm:thin-center-interpolation}に反する。
+残る場合は両端での二重消滅で次数4を尽くす。命題\ref{prop:five-center-bad-hypersurface}
+の中心像による記述で有限性を得る。
+\end{proof}
+
+\begin{theorem}[特殊点を含む方向の選択]\label{thm:thin-center-directions}
+標準有限Frobenius窓で四辺有限、両対称にできない入力を考える。
+系\ref{cor:adaptive-fifteen-directions}の一始点の長さ8までの先行検査を行う。
+二次像の枝は同系の一方向とし、四次像の枝では以下の方向数で全次数AS性を判定できる。
+ここでは有限点の座標取得を許し、商の方向を試す回数を数える。
+\begin{enumerate}
+\item 一般のWalsh窓では任意の二つの薄い指標の割線から一方向。
+\item 全特殊値では最大12方向。相異なる指標が二点あれば9方向、
+非共線な三点があれば6方向で足りる。
+\item さらに、下記の $\mathcal H_T$ の次元まで減らせる。
+ここでは非被約構造を捨て、異なる指標だけを $T$ に入れてよい。
+\end{enumerate}
+一つの判定手順でこれらの上界を同時に満たせる。
+\end{theorem}
+\begin{proof}
+ASなら補題\ref{lem:finite-pair-direct}と定理\ref{thm:reflection-all-component-points}
+でWalshに入り、定理\ref{thm:finite-cubic-separators}により
+閉点の巡回点列は空でない。全列を取り、各点列での五中心値で射影指標を作る。
+各位置で一つは矢が非零だから四頂点各一次元の単純表現を与える。
+中心値は同一のスカラーであり、全て零なら定理\ref{thm:walsh-all-quartics}
+の中心系で割った有限次元斉次環の単純となってしまう。
+この環の正次数イデアルは冪零で矛盾する。
+従って列がない場合や全値が消える列がある場合は棄却できる。
+
+通常四次の枝で各指標は特異点である。
+実際、定理\ref{thm:walsh-center-lift}の証明の通り全中心上で滑らかな部分は
+Azumayaであり、その単純次元16に達しない。次数1の座標を可逆にすれば
+アフィン錐と射影チャートで特異性は同値である。
+従って $F\in\mathcal H_T$ である。
+
+取れる限り一次独立な三点までを選び、それらを通る射影平面を取る。
+点数を $r$ とする。補題\ref{lem:center-plane-line}で平面は中心に含まれない。
+従って $\mathcal H_T$ をこの平面に制限した像 $V$ が零なら棄却できる。
+平面の座標点に揃えた各点で、対応する変数の四乗と三乗に他の変数を掛けた二項、
+合計三つの係数が消える。これらは互いに異なるので
+\[
+       \dim V\le\min(15-3r,\dim\mathcal H_T).
+\]
+平面上の十五方向 $\Pi_4$ の評価を $V$ に制限し、双対基底をなす行だけを残す。
+二点あればまずその二点の代表の和での評価を先頭に加え、
+独立な行を先頭から選ぶ。一般点では定理\ref{thm:thin-center-chords}により
+先頭が非零で直ちに有限商を与える。
+全特殊値でも $F$ の制限が非零なら一方向は必ず像の外にある。
+よって定理\ref{thm:single-direction-certification}の第二段をこの順で行い、
+選んだ一方向で全始点を認証する。同定理の十分性は指標が実際に節点であることも
+入力のAS性も仮定しない。
+\end{proof}
+
+\begin{theorem}[一つの追加節点による復元]\label{thm:thin-extra-node}
+一般点で $y$ を $D\setminus T$ の任意の一点とすると
+\[
+                    \mathcal H_T\cap I_y(4)=kF .
+\]
+従って二十の薄い指標と、頂点次元2の単純の指標の任意の一つで、
+中心の射影方程式が一次方程式だけで決まる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:thin-center-interpolation}の計算を同時に十列に拡張する。
+$L_1=\ell$ とし、残る九つの一次式の係数は同じ検算で
+\texttt{Random(7091)} から順に $1,\ldots,2656$ の整数として固定する。
+特定の整数行列の階数の下界だけを用いる。
+\[
+ S_4^5\oplus S_4^{10}\longrightarrow S_7\oplus(k^{100})^{10},
+ \quad (H,(G_j))\longmapsto
+ \left(M(H)+\sum_{j=1}^{10} L_j^3 G_j,\ (N(G_j))_{j=1}^{10}\right).
+\]
+同じ精度でのピボット数は $(714,226,18,20,12)$ であり、和は990である。
+$\dim\mathcal H_T=1$ なら既に結論が成立する。次元2なら
+$M$ と十個の $N$ の寄与は $300+10\cdot68=980$ である。
+従って $(G_j)\in\mathcal H_T^{10}$ に制限した和の $S_7/J_7$ への像は
+次元10以上となる。これは $D$ での評価であり、$T$ 上で零だから
+残る十点での評価が全射である。どの一点でも $\mathcal H_T$ 全体は消えず、
+$F$ 自身は消えるので等号を得る。
+\end{proof}
+
+\begin{corollary}[薄い指標を固定した変形]\label{cor:thin-center-rigid}
+一般のWalsh窓で、二十指標を位置まで固定して三十節点を保つ中心の
+一次変形は射影的に自明である。中心の座標変更も許せば、この配置への写像は
+一般点で無限小変形を識別する（有限な標識を付けて考える）。
+\end{corollary}
+\begin{proof}
+$F+\epsilon G$ で $T$ の位置が変わらなければ $G\in\mathcal H_T$ である。
+残る節点 $y$ が $y+\epsilon v$ へ動いても $\nabla F(y)=0$ なので
+$G(y)=0$ が必要である。定理\ref{thm:thin-extra-node}から $G$ は倍率変化に限る。
+各節点の接方向もHessianの非退化性で決まる。
+配置を射影的に止めるには先に座標変更を差し引けばよい。
+実際、定理\ref{thm:thin-center-interpolation}の一次評価と
+定理\ref{thm:walsh-marks-symmetric}から任意の五点が一次独立で、
+六点を選べば射影枠になる。定理\ref{thm:thirty-node-center-map}の
+エタール局所比較を用いて窓の変形に戻る。
+\end{proof}
+
+\begin{theorem}[二十指標からの有限復元]\label{thm:thin-window-finite}
+Walsh成分の稠密開部分で、順序を忘れた二十の薄い指標の射影配置一つにつき、
+中心四次式は射影同値を除いて高々30個、窓は添字保持同型を除いて高々240個である。
+\end{theorem}
+\begin{proof}
+各定理の開条件を同時に満たす部分に制限する。
+一つの配置 $T$ に射影枠を揃え、$\dim\mathcal H_T=2$ の場合を扱えばよい。
+鉛筆の基底を $F_0,F_1$ とする。$\mathbb P^4$ で $T$ の二十点を吹き上げた
+$Y$ に超平面 $H$ と例外因子の和 $E$ を取る。
+$3H-E$ は基点を持たない。実際、一つの該当中心の五偏微分は
+三十点以外を避け、各例外因子上では通常二重点の非退化な二次主要部から
+共通零点がない。残る十点では定理\ref{thm:thirty-node-center-map}の
+三次評価の全射性を使う。
+
+$\mathbb P^1\times Y$ 上で $sF_0+tF_1$ の五偏微分は、
+例外因子を一度除き、$A+3H-E$ の切断となる（$A$ は第一因子の点の類）。
+孤立共通零点の数は
+\[
+          \int(A+3H-E)^5=5(3^4-20)=305
+\]
+以下である。基点がない線型系なので一般切断へ動かせばよい。
+孤立単純解はその変形でも残り、他に正次元成分があってもこの上界を使える。
+
+該当する各中心で $D\setminus T$ の十点は全て孤立単純解である。
+実際、各点 $y$ の方向で微分の階数はHessianにより4、その像は
+$y$ との対合が零になる超平面である。鉛筆方向の微分は
+独立な一員 $G$ について $\nabla G(y)$ であり、
+$y$ との対合 $4G(y)$ は定理\ref{thm:thin-extra-node}で非零である。
+ゆえに中心は高々 $\lfloor305/10\rfloor$ 個である。
+定理\ref{thm:thirty-node-dihedral-cover}の一般八重被覆まで開部分を縮めれば
+添字保持同型類の上界も得る。配置の自己同型で割っても個数は増えない。
+\end{proof}
