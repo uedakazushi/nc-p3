@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2463。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2464。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+Walshの全中心を持ち上げる小行列式と安定群による障害を決定。反転成分の一般四次中心は三次元、交叉の全AS中心は階数3の二次曲面の二重被覆。四辺有限で三元を保つ方向の二不変因子は等しく、楕円鉛筆の一般二捩れで一次。
+
+[反転と中心](../../sections/walsh_center_deformations.tex)・[検算](../guides/reflection-center.md)。
 
 二切断階数6のスキーム上で四次中心と導分の基底変換を証明。第二補完の二有理点でEuler判定を確認し、四変数、二変数、楕円曲線の中心計算を一括して別証明。
 
