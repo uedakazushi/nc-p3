@@ -50007,15 +50007,63 @@
       "proof": "sections/long_site_contact.tex:cor:long-site-contact-slice",
       "dependencies": [
         "sections/long_site_contact.tex:thm:long-site-contact-orders",
-        "sections/long_site_contact.tex:thm:long-site-contact",
-        "sections/finite_long_site.tex:thm:long-site-single-exclusion"
+        "sections/long_site_contact.tex:thm:long-site-contact"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Zero matrices, exact finite-field spans on eight small sections, lifting to characteristic zero and rational ranks on four cones."
+        "scope": "Zero matrices, exact finite-field spans on eight small sections, lifting to characteristic zero and rational ranks on four cones. The reference after the proof describes the application to single exclusion, which is not a premise."
       },
       "verification": [
         "computations/verify_long_site_contact.py"
+      ]
+    },
+    {
+      "id": "QUARTIC-EULER-FAMILY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二隣接切断が階数6のスキーム上、四次中心五次元、四中心自由性、四次導分次元140以下の標準AS点の開近傍でAS性、自由性と中心・導分の任意の基底変換が成立。",
+      "proof": "sections/klein_euler_open.tex:thm:quartic-euler-family",
+      "dependencies": [
+        "sections/quartic_euler_lifting.tex:prop:euler-central-lifting",
+        "sections/klein_doublet_boundary.tex:thm:klein-rational-period-four"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Local split Koszul complexes, Euler lifting, completion and finite generation of the kernel over the central polynomial algebra."
+      }
+    },
+    {
+      "id": "KLEIN-EULER-TWO-POINTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "第二補完の二つの有理点で上記の条件が成立し、文字を保つ族で四次中心の階数は近傍で (3,2,0,0)。",
+      "proof": "sections/klein_euler_open.tex:thm:klein-euler-two-points",
+      "dependencies": [
+        "sections/klein_doublet_boundary.tex:thm:klein-rational-period-four",
+        "sections/klein_two_doublets.tex:eq:doublet-completions",
+        "sections/klein_two_doublets.tex:thm:klein-two-doublets-generic",
+        "sections/klein_euler_open.tex:thm:quartic-euler-family"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Two rational rank-ten completions, center spaces, central quotients and four derivation ranks at each point."
+      },
+      "verification": [
+        "computations/verify_klein_euler_open.py"
+      ]
+    },
+    {
+      "id": "KLEIN-EULER-THREE-FIELDS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "第二補完の四変数族、二変数断面、指定した楕円曲線の各一般点で四次中心の文字別次元を二点から得る。",
+      "proof": "sections/klein_euler_open.tex:cor:klein-euler-three-fields",
+      "dependencies": [
+        "sections/klein_euler_open.tex:thm:klein-euler-two-points"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Comparison of relation spaces at the correct sign of the discriminant curve and on the two-parameter slice."
+      },
+      "verification": [
+        "computations/verify_klein_euler_open.py"
       ]
     }
   ]

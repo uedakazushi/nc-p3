@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2462。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2463。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二切断階数6のスキーム上で四次中心と導分の基底変換を証明。第二補完の二有理点でEuler判定を確認し、四変数、二変数、楕円曲線の中心計算を一括して別証明。
+
+[四次中心の持上げ](../../sections/klein_euler_open.tex)・[検算](../guides/klein-euler.md)。
 
 片側直交の三段目でも二次式と六次式の平方積を得た。交叉の一般階数14、階数13以下の次元上界10、階数11以下の最大四錐を決定。十六表示で高次消滅を使い、残る切断を最大792次元に縮約。
 

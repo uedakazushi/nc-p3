@@ -109,6 +109,7 @@
 
 [重なりの排除](../../sections/finite_two_mark_overlap.tex)、[二次曲線による二型](../../sections/finite_conic_transport.tex)、[三色を許す四型](../../sections/nine_extension_graphs.tex)は有限非対称の一般点の被覆に至る。最後の経路は九相手を得た後に三色から四色への計算を使わず、代わりに第一拡大の相手数と局所グラフの有限探索を使う。全分類の八起点からの検算計画は第一の経路を保持する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[四次中心のEuler判定](klein-euler.md)で第二補完の三つの関数体を扱う。
 [片側直交](long-contact.md)では六次式の高次消滅で切断を縮約する。
 [有限辺の一般被約性](long-small.md)の別証明で比を一括して扱う。
 [長い印の六次式](long-sextic.md)で三段目の行列式と四錐を検算する。
