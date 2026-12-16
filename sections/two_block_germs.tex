@@ -1,0 +1,330 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二ブロック対称点の全形式局所環}
+\label{sec:two-block-germs}
+
+対称完全交叉型で最細直交分解が二ブロックの全点を扱う。
+以下の局所環は軌道を割る前の射影四枠で、隣接二切断の階数スキームそのものについて取る。
+$\mathcal D$ を対称完全交叉型の69次元部分とする。
+$V=U\oplus W$、$L\subset\Sym^2 U^*\oplus\Sym^2 W^*$、
+$R=L^\perp\subset\Sym^2 V$ とし、$M$ は両ブロックで異なるスカラーとなる跡零作用とする。
+目標は三角商の特定の点の模型（定理\ref{thm:triangle-pbw-full-formal-model}）を
+全 $1+3$ 型に広げ、さらに $2+2$ 型を決定することである。
+
+\subsection{混合項の抽出}
+
+定理\ref{thm:reflection-half-turn-neighborhood}の証明で二交換に安定な切片を取り、
+同じ証明の完備化により、滑らかな枠の30変数のほかは半回転固定部分だけを扱う。
+実際、除いた30方向は半回転の負部分にあり、切片は正部分を全て含む。
+半回転固定テンソルを両正 $s$ と両負 $z$ の和とする。
+このとき $01\mid23$ での対称行列 $s+z,s-z$ にそれぞれ階数6を課せばよい。
+後者は一方の反対交換で移した条件である。
+$z=0$ は系\ref{cor:transpose-normal}により反転成分 $\mathcal B$ の芽になる。
+詳しくは、一方の軸の同定は核直線から一意に復元でき、両軸を固定した族から
+30個の枠を戻す写像はその成分の形式座標となる。
+逆に両正では辺の交代次元はこの点と同じ零である。
+
+定理\ref{thm:minimal-normal-tangent}で、$z$ の接方向は $z_M$ の一本だけである。
+各交換の作用を平均して余接基底を持ち上げ、枠も戻すと、完備局所環を
+\[
+ k[[x_1,\ldots,x_{75},y]]/I
+\]
+と書ける。ここで $y$ だけが負で、$(y)$ が $\mathcal B$ を切る。
+$x$ は $\mathcal B$ の接座標である。$I$ の奇な式は全て $yG(x,y^2)$ の形である。
+$G$ の一次項の張る空間を $H$ とする。
+二つの接方向をそれぞれ $\epsilon,\eta$ に掛けて足したとき、
+$\epsilon^2=\eta^2=0$ の下で混合項を補って持ち上げられるかを考える。
+一方を $y$、他方を $x$ の方向とすれば、条件はちょうど後者が $H$ を消すことである。
+実際、$I$ は二次以上であり、偶な式はこの混合項を持たない。
+
+\begin{lemma}[完全交叉方向に対する条件]\label{lem:block-ci-mixed}
+$H$ の $T\mathcal D$ への制限の次元は、$1+3$ では6、$2+2$ では8である。
+\end{lemma}
+\begin{proof}
+枠変更は混合項に条件を生じないので、定理\ref{thm:minimal-opposite-product}で
+四平面 $L_\epsilon$ を動かす。混合項の存在はこの二重数上で
+両負の接ベクトル $z_M$ が延びることである。実際、$\eta$ の係数は
+二重数上の接方程式に従い、その両負部分だけを射影で残せる。
+定理\ref{thm:minimal-normal-tangent}の両負の計算は二重数上でも同じである。
+両負で $(01)(23)$ に正の部分は両交代核上の消滅から零になり、残りは体積で表示される。
+従って必要十分条件は
+$M+\epsilon M'$ が $L_\epsilon$ の全形式で自己随伴となることである。
+
+固有値の差が単元だから、一次基底変更で $M'$ の非対角ブロックを消せる。
+すると自己随伴条件の非対角部分は $L_\epsilon$ がこの分解で直交という条件であり、
+逆にそれだけで $M'=0$ とできる。この分解の一次変化は $L_\epsilon$ から一意である。
+実際、二つあれば固定した $L$ での射影の一次差が $E(L)$ の非対角元になる。
+従って制限の核は、分解とブロック対角な系の同時変形の接空間に等しく、
+定理\ref{thm:minimal-normal-incidence}の次元式で63または61次元となる。
+\end{proof}
+
+残る六方向を内在的に扱う。$A=\bigwedge^2 V$、$J:A\to A^*$ を体積による外積対合とし、
+$w:R^*\longrightarrow R$ を基点の完全対称テンソルによる同型とする。
+$D=\operatorname{Hom}(R,A)$ に完全対合
+\[
+           (T,F)=\operatorname{tr}(w F^t J T)
+\]
+を入れ、$S\in\operatorname{End}(V)$ による
+$r\mapsto (S\otimes1-1\otimes S)r$ の張る空間を $D_0$ とする。
+
+\begin{lemma}[六方向への双対写像]\label{lem:block-mixed-dual}
+$T\mathcal B/T\mathcal D$ は $D_0^\perp/D_0$ と同定できる。
+隣接切断で $z_M$ の対称入力から交代出力への写像を
+$P:R^*\to A$ とする。$q,q'\in L$ について
+\[
+ C(q,q')_{ij,kl}=q_{ik}q'_{jl}+q'_{ik}q_{jl}-q_{il}q'_{jk}-q'_{il}q_{jk}
+\]
+を $A$ 上の対称形式とする。$H$ のうち $T\mathcal D$ を消す部分は、
+次の元の張る空間をこの対合で双対に移したものを含む。
+\[
+             F(q,q')=J^{-1}C(q,q')P w^{-1}\pmod{D_0}.
+\]
+\end{lemma}
+\begin{proof}
+$(01)(23)$ に負の両正接方向は、隣接行列で対称入力と交代入力を結ぶ
+非対角部分だけを持ち、接条件でその片側を $Tw$ と書ける。
+定理\ref{thm:reflection-edge-singular}の証明の交代六列がこの表示であり、
+その解次元は21、$D_0$ は15次元で制限対合の根基に入る。
+実際、同証明の列変化は基底列に $T$ を施して核形式を掛けたもので、
+二次式は定数倍を除き上の対合である。従って解は $D_0^\perp$ に等しい。
+$(01)(23)$ に正の両正方向は完全対称で、残る枠の差が $D_0$ である。
+
+$q,q'$ の二つの対への挿入を和で対称化し、三分割
+$01|23,02|13,03|12$ で得る四重形式を順に $B_1,B_2,B_3$ とする。
+$B_1-B_2+B_3$ は両正であり、隣接切断で $B_1$ は $L$ 同士、
+$B_3-B_2$ は交代同士で $-C(q,q')$ に対応する。
+従ってこの形式は隣接核上にあり、奇な方程式で任意の両負補正を消す。
+
+実際、二つの階数方程式で単元六行を消去して差を取り、
+混合項をこの形式に当てる。完全対称な一次変化と $z_M$ の積では
+対称と交代を結ぶ部分しかなく、寄与は零である。
+$Tw$ と $P$ の場合、Schur補行列の混合項は交代同士で符号を除き
+\[
+             Tw\, w^{-1}P^t+P w^{-1}w T^t
+\]
+となる。両方とも $L$ を消すため他の核ブロックには寄与しない。
+よって非零定数倍を除いて $\operatorname{tr}(P^t C(q,q')T)=(T,F(q,q'))$ を得る。
+枠方向では必ず持ち上がるのでこれは $D_0$ を消し、特に $F(q,q')\in D_0^\perp$ である。
+\end{proof}
+
+\subsection{二つの分割での階数}
+
+\begin{proposition}[一と三の混合階数]\label{prop:block-mixed-line}
+$1+3$ では補題\ref{lem:block-mixed-dual}の像の次元は3である。
+\end{proposition}
+\begin{proof}
+$V=kt\oplus W$ とし、定理\ref{thm:minimal-normal-incidence}の証明の
+三次式を $f\in\Sym^3 W$ とする。基底 $e_i$ で縮約列を $r_i$ とし、
+$R$ は交差項 $tW$ と $R_0=\langle r_i+\beta_i t^2\rangle$ に分かれる。
+$w$ は $tW$ と $R_0$ を対にする。実際、$t e_i$ と $r_i+\beta_i t^2$ を
+対にして足したテンソルは、$t e_i$ を対称化した和で取れば $f$ の対称性から完全対称で、
+完全交叉の双対直線に入る。
+$P$ は $(tW)^*$ を体積で $\bigwedge^2 W$ に移し、$R_0^*$ を消す。
+これは $M$ の二固有値の差を除き、交差項の交代化に体積を施す写像である。
+
+従って $F$ は $tW$ を消し、$R_0$ から $t\wedge W$ への行列として、
+非零共通定数倍を除き $q|_W,q'|_W$ の三行余因子行列の偏極となる。
+ここで入力の基底は $r_i+\beta_i t^2$、出力は $t\wedge e_i$ である。
+実際、二つの体積同定は添字 $i$ を残りの二添字の符号付き対に替えるので、
+表示した $C$ が二次小行列式の偏極を与える。
+この型の $D_0$ は $W\to kt$ からの三方向で、行列の空間は $\langle r_i\rangle$ である。
+実際、$tW$ で零なら $St$ は $t$ に比例し、$W$ 上の対角ブロックは同じスカラーであり、
+残る一次式による $r_i$ の縮約は $f$ の対称性からこの三方向を与える。
+
+$L$ で $t^2$ の係数が零の三次元部分を $W$ に制限した
+$L_0=\langle r_i\rangle^\perp$ は基点なしである。
+余因子の偏極は既に $L_0$ の二元だけで $\Sym^2 W/\langle r_i\rangle$ を張る。
+そうでなければ $0\ne B\in L_0$ があって
+$\det(B,Q,Q')=0$ が全 $Q,Q'\in L_0$ で成り立つ。ここで三引数は完全偏極を表す。
+階数3は $Q=Q'=B$ で消える。階数2も $Q=B$ とすれば残る一引数が
+核直線で零となり、基点を生じる。階数1では核二平面への全制限が特異である。
+二変数二次式の平方の射影錐曲線に直線は含まれないから、
+全制限が共通零点を持ち、やはり矛盾する。これで主張を得る。
+\end{proof}
+
+\begin{proposition}[二と二の混合階数]\label{prop:block-mixed-planes}
+$2+2$ では補題\ref{lem:block-mixed-dual}の像の次元は6である。
+\end{proposition}
+\begin{proof}
+$R=R_0\oplus X$ と書く。$X=U\otimes W$ は対称化した交差項、
+$R_0$ はブロック対角部分の二平面である。
+$L$ の各ブロックへの射影は三次元である。
+実際、基点なしなので二次元以上であり、二次元なら直交補の一本の二元二次式は
+平方でないから相異なる二直線の積である。従ってさらに直交分解できてしまう。
+よって $R_0$ の基底を $r_i+s_i$ と書けば $r_i\in\Sym^2 U$、
+$s_i\in\Sym^2 W$ は各々独立である。
+
+$w$ は片方のブロックの符号変更で不変である。直線は保たれ、
+もし負なら $R_0$ と $X$ の次元が異なるため対合が退化する。
+$R_0$ 上の係数行列を $g=(g_{ij})$ とし、$X$ 上の係数行列を $B$ とすると、
+$g,B$ ともに対称可逆で、完全対称性から
+\[
+             B=\sum_{i,j} g_{ij}r_i\otimes s_j
+\]
+である。ここでは $X$ を $u\otimes v+v\otimes u$ で埋め込む。
+二元二次式の行列式の偏極を二列 $r_i$ および $s_i$ に制限した二行行列を
+$K_U,K_W$ とする。これらは独立であり、
+$\operatorname{tr}(gK_U)=\operatorname{tr}(gK_W)=0$ である。
+実際、$\sum g_{ij}r_i\otimes r_j$ が完全対称となる条件は
+第一の跡の消滅である。二次式の対称二乗の次元6と四次式の次元5の差の一本が
+行列式だからである。他方も同様である。逆に両条件を満たす任意の対称行列から、
+表示式で $B$ を決めれば完全対称テンソルが得られる。
+全ての隣接像は $R$ に入るので、完全交叉の双対四次式の一意性から解次元は1である。
+これで独立性が従う。
+
+$X$ を交代化によって $U\wedge W$ とも同定し、そこへの $J$ の制限を $J_X$ とする。
+これは二つの二次元体積のテンソル積の非零倍である。
+$P$ は $R_0^*$ を消し、$X^*$ 上で非零定数倍を除き $J_X^{-1}$ となる。
+よって $F$ は $R_0$ で零、$X$ 上で
+\[
+             J_X^{-1}C_X J_X^{-1} B^{-1}
+\]
+の定数倍である。$C_X$ は $q_U\otimes q'_W+q'_U\otimes q_W$ であり、
+その張る空間は $\Sym^2 U^*\otimes\Sym^2 W^*$ 内の八次元超平面
+\[
+                 C_X(r_i,s_j)=C_X(r_j,s_i)
+\]
+である。実際、$L$ は二つの列への評価が互いに負となる組の全体で、
+評価の核の各直線を因子とする五次元部分と、評価後の二行対称行列全体を得る。
+
+この八次元像と $D_0$ の交わりは高々二次元である。
+まず $X$ を交代交差項へ移すには $S$ の非対角成分は零でなければならない。
+さらに $R_0$ を消すには $S_Ur_i,S_Ws_i$ が全て対称となる必要がある。
+各ブロックで独立な二条件である。実際、一つの二元対称行列 $r$ に対する
+$Sr$ の交代成分は $r\ne0$ なら恒等零にならない。
+従って共通スカラーを除いて高々三次元である。
+この三次元には交差項上の恒等行列があるが、これは八次元像に入らない。
+その逆像候補 $J_X B J_X$ の評価行列は非零定数倍を除き
+$K_U g K_W$ である。これは二次元体積を両側に掛けると二行余因子行列となることから従う。
+基底を替えて $g=1$ とすれば、独立な二つの跡零対称二行行列の積は対称でない。
+実際、対角成分と非対角成分からなる二列の行列式が交換子の非零成分を与える。
+ゆえに商で少なくとも六方向あり、全次元からちょうど六方向となる。
+\end{proof}
+
+\begin{theorem}[二ブロックの二枝とその交叉]\label{thm:two-block-germs}
+最細直交分解が二ブロックの対称完全交叉点で、射影四枠の完備局所環は次の通りである。
+太字の変数との積は各成分との積を表す。$\mathbf p,\mathbf q$ は各三変数である。
+\begin{enumerate}
+\item $1+3$ の場合は
+\[
+  k[[\mathbf u_{63},\mathbf a_6,\mathbf p,\mathbf q,y]]/
+     (\mathbf p\cdot\mathbf q,y\mathbf a,y\mathbf q).
+\]
+反転成分と中央成分の二枝で、それぞれの環内イデアルは $(y)$ と
+$(\mathbf a,\mathbf q)$ である。交叉は滑らかな66次元部分である。
+\item $2+2$ の場合は
+\[
+  k[[\mathbf u_{61},\mathbf a_8,\mathbf p,\mathbf q,y]]/
+     (\mathbf p\cdot\mathbf q,y\mathbf a,y\mathbf p,y\mathbf q).
+\]
+反転成分と純平方成分の二枝で、それぞれの環内イデアルは $(y)$ と
+$(\mathbf a,\mathbf p,\mathbf q)$ である。交叉は滑らかな61次元部分である。
+\end{enumerate}
+両方とも $\mathcal D$ は $(y,\mathbf p,\mathbf q)$ で切られ、
+埋め込まれた成分はない。
+\end{theorem}
+\begin{proof}
+$S=k[[x_1,\ldots,x_{75},y]]$ とする。補題\ref{lem:block-ci-mixed}、
+命題\ref{prop:block-mixed-line}、\ref{prop:block-mixed-planes}から
+$yG_i\in I$ で $G_i$ の一次項が独立なものを順に9本、14本取れる。
+$J=(G_i)$ とすると $S/J$ は順に67、62次元の正則環で $y$ もパラメーターの一つである。
+
+定理\ref{thm:minimal-normal-incidence}から、この点を通り反転成分に入らない大域成分として
+順に $\mathcal P,\mathcal N$ がある。その次元は順に67、62である
+（系\ref{cor:sharp-pbw-global-component-as-open}、定理\ref{thm:central-pbw-support-one-hzero-global-component}）。
+従って $S/I$ に同じ次元の $y$ を含まない極小素がある。
+実際、大域成分の局所環の完備化は等次元で、相異なる成分の交叉の局所次元は
+その成分より小さいから、交叉がその形式枝全体を含むことはない。
+この極小素の逆像は $J$ を含むから次元により $J$ に等しい。よって $I\subset J$。
+しかも
+\[
+        (I+(y))\cap J=I+yJ=I
+\]
+である。ここで $y$ は $J$ を法として非零因子である。
+これで全環は反転枝と滑らかな枝を $S/(J,y)$ に沿って貼ったファイバー積となった。
+特に各大域成分の被約な形式枝もこれで尽きる。実際、優良環の被約局所環の完備化は被約である。
+
+反転枝内のこの滑らかな交叉を $D'$ とする。
+$\mathcal D$ と $D'$ の共通接空間は補題\ref{lem:block-ci-mixed}で順に63、61次元である。
+実際、選んだ $G_i$ には同補題の独立な条件を全て含めている。
+共通部分には分解のある既約な63、61次元部分が入るので、共通部分自体が
+スキームとして滑らかでその次元である。特に第二の場合は $D'\subset\mathcal D$ である。
+
+定理\ref{thm:reflection-edge-singular}で反転枝を69変数と
+$\mathbf p\cdot\mathbf q=0$ で書き、$\mathcal D$ を $\mathbf p=\mathbf q=0$ とする。
+第二の場合は69変数内で $D'$ を座標化すればよい。
+第一の場合、$D'$ の接空間は六変数に三次元の全等方部分空間を射影像として持つ。
+実際、滑らかな部分の接空間は周囲の接錐に入る。従って二次形式の座標を選び
+この像を $\mathbf q=0$ とできる。69変数を共通部分の $\mathbf u$ と補う $\mathbf a$ に分けると、
+$D'$ は $\mathbf u,\mathbf p$ 上のグラフ
+$\mathbf a=A(\mathbf u,\mathbf p),\mathbf q=Q(\mathbf u,\mathbf p)$ である。
+$\mathbf p\cdot Q=0$ からKoszul関係により $Q$ は $\mathbf p$ に交代行列を掛けたものである。
+従って $\mathbf a,\mathbf q$ からそれぞれ $A,Q$ を引く変換は二次式と
+$\mathcal D$ を保ち、$D'$ を所望の位置に移す。
+滑らかな他方の枝は $D'$ の座標に $y$ を加えればよい。
+この二環のファイバー積が表示式を与える。
+\end{proof}
+
+\subsection{最小階数での全通過成分}
+
+\begin{theorem}[最小階数の全形式枝数と対称型の被約性]\label{thm:minimal-rank-branches}
+対称完全交叉点を通る各成分の幾何学的形式枝の数は次表で尽きる。
+$\mathcal L$ を量子成分とし、最後の列は周囲の階数スキームの冪零根基の冪零指数である。
+\[
+\begin{array}{c|rrrrr|c}
+ \text{最細分解}&\mathcal B&\mathcal P&\mathcal N&\mathcal Q&\mathcal L&\text{指数}\\\hline
+ 4&1&0&0&0&0&1\\
+ 1+3&1&1&0&0&0&1\\
+ 2+2&1&0&1&0&0&1\\
+ 1+1+2&1&2&1&1&0&3\\
+ 1+1+1+1&1&4&3&6&1&3
+\end{array}
+\]
+従って $\mathcal D$ 上で周囲が非被約となる部分はちょうど
+$\mathcal D\cap\mathcal P\cap\mathcal N$ である。
+もう一方の最小階数型である多項式窓では
+$L(1,1,1,1),L(1,1,2),R(2,2),R(1,3),S(2,3),E(3)$ が一枝ずつである。
+\end{theorem}
+\begin{proof}
+最初の三行は定理\ref{thm:minimal-normal-tangent}、\ref{thm:reflection-edge-singular}、
+\ref{thm:two-block-germs}から従う。
+四直線は定理\ref{thm:central-pbw-support-zero-global-components}と
+系\ref{cor:central-pbw-support-zero-actual-nil-index}であり、
+多項式窓は定理\ref{thm:polynomial-poisson-slice}と
+定理\ref{thm:polynomial-six-global-components-and-orbit-parameters}である。
+
+三ブロックの場合、二直線を $kt,ku$ とする。六関係にはブロック間の対称積五つがあり、
+残る一本は二平面上の二次式に $t^2,u^2$ の項を加えたものである。
+二平面での式の階数が1以下なら、二直線上の係数も平方根を取ることで
+ブロック間の積を法として全体が一つの平方になる。これは純関係の不在に反する。
+従って二平面に基底 $x,y$ を選び、残る一本を
+$xy+yx+\lambda t^2+\mu u^2$ と書ける。両係数が零なら四直線になる。
+$t,u$ を必要なら交換し、第二枠の $t$ の符号変更とスカラー変更を施すと
+命題\ref{prop:central-pbw-support-one-ore-four-family}の
+\[
+                (a,b,s,h)=(-1,1,s,0)
+\]
+の辺となる。一辺からの一意性（系\ref{cor:two-point-shift-unique}）で窓全体が分かる。
+$s=0$ は支持数一であり、$s\ne0$ は $u$ の拡縮で一軌道となる。
+
+支持数一では系\ref{cor:central-pbw-support-one-all-global-components}と
+定理\ref{thm:central-pbw-support-one-full-initial-and-actual-intersection}を使う。
+$s\ne0$ でもこの四成分を通る。反転、中央、純平方については
+定理\ref{thm:minimal-normal-incidence}と対称表示から従い、
+Oreについては上の式による。他の成分を通れば $s=0$ もそこに入るから不可能である。
+$\mathcal Q,\mathcal N$ は $s=0$ で滑らかなので $s\ne0$ でも滑らかである
+（定理\ref{thm:central-pbw-support-one-ore-global-component}、
+\ref{thm:central-pbw-support-one-hzero-smooth-component}）。
+$\mathcal P$ は定理\ref{thm:multiple-central-marks}、
+\ref{thm:central-mark-resolution}で二枝となる。
+
+最後に冪零根基層を $\mathcal J$ とする。$s=0$ で $\mathcal J^3=0$ なので
+その近傍でも零である。一方、系\ref{cor:central-pbw-support-one-nilradical-gluing}
+と命題\ref{prop:central-pbw-support-one-ore-nil-family}から、
+$s=0$ での完備化における $\mathcal J^2$ の台は
+$b=-1/a$ の三母数部分と枠方向の積である。
+有限型の局所環は優良なので、完備化で冪零根基は元の冪零根基の拡大であり、
+有限加群の台もこの平坦な引戻しで一致する。
+従って上の形式 $s$ 軸は全てこの台に入る。
+実際の係数曲線への台の逆像は閉であり、原点で完備化した曲線全体を含むから、
+曲線全体を含む。これで $s\ne0$ でも正確な指数が得られた。
+\end{proof}
