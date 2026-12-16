@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2477。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2478。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限Frobenius窓の片側評価八つのうち十分な組は四辺・四位置を覆う47組で、極小は10組。三辺だけが通る有理例を構成。第一切断の両像がグラフなら第二切断の階数は6以上、等号で全辺がグラフとなる障害は二直線の積だけ。
+
+[対辺と混合検査](../../sections/opposite_graph_products.tex)・[検算](../../computations/verify_opposite_graph_products.py)。
 
 Walsh一般点の薄い二十指標から中心は高々30個、添字保持同型類は高々240個。追加の任意の一節点で中心は一意。有限非両対称の四次枝で全特殊値を含めAS判定の方向数は最大12、一般点で割線から一つ。
 
