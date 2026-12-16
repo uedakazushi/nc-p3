@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2453。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2454。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+六次の交換二直線で三割線が滑らかな二次曲面を掃く。次数と固定長の差、接合上のトレースから十七成分被覆の六次部分を再証明した。
+
+[六次](../../sections/sextic_line_pencils.tex)・[検算](../guides/sextic-lines.md)。
 
 最小周期の特殊化は1から4を除く八組。二移動の周期条件は全ての商ファイバー内で閉じ、外からの跳びは安定な周期2から実現できる。
 
