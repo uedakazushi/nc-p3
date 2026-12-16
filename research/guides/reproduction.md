@@ -9,6 +9,7 @@
 [固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。
 [任意の接写像](fixed-tangent-monodromy.md)で非有限辺を含む三次核の二分法と純四次への適用を検算する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[反転とWalshの共通境界](graded-contact.md)で節点四配置の鉛筆と混合指標を検算する。
 [通常表示での閉路の障害](graded-cycle.md)で二つの両負の直線への作用を検算する。
 [有限安定群の最大値](sharp-stabilizer.md)で二十点の全置換群と通常五類を検算する。
 [六次の三次生成と七次検出](sextic-cubics.md)で、行列式の展開、二次曲面、Hilbert分子とChern類を検算する。[共通方向が一つの全表示](single-direction.md)では二切断・第一辺・一移動を再計算する。[同時零二方向](two-base-directions.md)では例外階数と軸の作用、[二方向の指数](cubic-exponents.md)では四表示と十五例を照合する。[相反型の通常表示](coprime-cubics.md)と[二方向型の作用](cubic-direction-action.md)で全ての残る周期を判定する。

@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2442。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2443。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+反転とWalshの通常側での接触を全判定。共通境界は滑らかな三成分、添字像は二つで全点が安定。
+
+[通常接触](../../sections/graded_contact_test.tex)・[検算](../guides/graded-contact.md)。
 
 通常関係空間と通常同型類の空間から九成分側への基本群の像は零。添字保持類に移した後の周期一の像では全射。反転での行列式の比が両側の境界を分ける。
 
