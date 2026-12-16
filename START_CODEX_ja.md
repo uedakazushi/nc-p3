@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-12 / 数学版2484・構成第6版。
+2026-12-12 / 数学版2485・構成第6版。
 
 ## 目的と最初の作業
 
@@ -22,7 +22,7 @@ AS軌跡の構成可能性を仮定せず、構成可能な既知領域への被
 Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ成分内で接続する。全AS点は指数4、四次中心系は自由、点曲線は6次以下。
 二成分被覆は sections/finite_two_mark_overlap.tex、標識群は sections/elliptic_mark_groups.tex。
 
-正則性は regularity_inputs.tex、商は ore_projective_quotient.tex。四重直線商は lem:fourfold-direct-rigidity。
+正則性は regularity_inputs.tex、商は ore_projective_quotient.tex。四重直線商は fourfold_line_classes。
 
 **全17成分の直接証明は sections/seventeen_global_cover.tex。**
 階数15は rank_fifteen_signed_lines、Walsh全根は walsh_ordinary_fibers。

@@ -1,0 +1,208 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{指定四重直線商の全持上げの同型と成分交叉}
+\label{sec:fourfold-line-classes}
+定理\ref{thm:fourfold-line-cubic-recognition}の商 $S(\boldsymbol\delta)$ を持つ
+全AS持上げを、商写像を忘れた添字保持同型で比べる。
+定理\ref{thm:fourfold-line-all-as-lifts-period-one}により $\delta$ は定数で
+最小周期は全て1である。以下では異なる定数の間でも比較できる。
+$\mathcal L,\mathcal Q,\mathcal N,\mathcal P,\mathcal S,\mathcal E$ は
+定理\ref{thm:polynomial-poisson-slice}の六成分を順に表す。
+
+\begin{theorem}[対称層の共鳴座標]\label{thm:fourfold-symmetric-orbits}
+純二変数関係が対称のとき、上記周期一の定理の基底で
+\[
+ vu=-uv,\quad [u,s]=[v,s]=0\ (s=w,z),\qquad
+ [z,w]_j=\alpha u^2+\beta v^2+(-1)^j\gamma uv
+\]
+とする。添字保持同型類は次表の右欄が一致することと同値である。
+\[
+\begin{array}{c|c|c}
+ &\#\{\text{非零な端係数 }\alpha,\beta\}&
+ \text{共鳴の代表}\\ \hline
+ \gamma=0&0,1,2&O T_\varnothing,\ O T_x,\ O T_{xz}\ \text{の順}\\
+ \gamma\ne0&0&O T_m\\
+ \gamma\ne0&1,2&O T_\lambda,\quad\lambda= -i\alpha\beta/\gamma^2
+\end{array}
+\]
+$i=a^2$ は $a^4=-1$ を一つ固定して全比較に共通に用いる。
+全点が $\mathcal Q,\mathcal C_-$ に属し、
+$O T_\varnothing$ に限ってさらに $\mathcal L$ に属する。その他の成分は通らない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:central-pbw-resonant-two-charts}の表示Bで $p=q=C=0$ とする。
+そこの文字を $(U,x,y,T)$ と書き、位置 $j$ から
+\[
+          U\mapsto z,\quad T\mapsto w,\quad
+          x\mapsto a^{-j}u,\quad y\mapsto a^j v
+\]
+と移す。得られる係数は
+\[
+           \alpha=iX/a,\qquad \beta=-iaZ,\qquad \gamma=iaY .
+\]
+実際、背景の $UTxy$ の係数は $-1$ で、末尾 $xy$ の縮約に
+$G_x,G_m,G_y$ はそれぞれ $ixx,ixy,-iyy$ を加える。
+次の位置では背景を規格化して各寄与に $i,-1,-i$ を掛ける。
+上の基底変更により二つの平方項は一定となり、混合項だけが符号を変える。
+\path{computations/verify_fourfold_line_classes.py} は四切断の各十六列を
+六関係の結合に書き、六次小行列式が単元であることも
+$\mathbb Q[a]/(a^4+1)$ 上の多項式として照合する。
+四位置後の基底変更の差は $u,v$ の同時負号なので以後も成立する。
+逆にこの係数変換は可逆である。
+定理\ref{thm:resonant-full-boundary-indexed-classes}の群(III)で
+$XZ/Y^2= -i\alpha\beta/\gamma^2$ を使えば表を得る。
+所属は定理\ref{thm:central-pbw-resonant-ore-membership}と
+系\ref{cor:resonant-exact-three}である。安定群は
+補題\ref{lem:resonant-common-equivariant-coordinates}でこの三係数を固定する群、
+特殊化は定理\ref{thm:resonant-orbit-order}の $O$ 行である。
+\end{proof}
+
+\begin{lemma}[二つの可換な導分]\label{lem:fourfold-derivation-split}
+純二変数関係が交代的なら $x,y$ は可換であり、補題\ref{lem:fourfold-direct-rigidity}
+の二導分 $D_s(h)=[h,s]$ は可換である。包の次元が1以下なら、
+$w,z$ の線型変更で $D_w=0$ とできる。このとき三文字 $x,y,w$ の
+可換環上の微分Ore拡大である。包の次元が2なら、必ず
+\[
+           [x,w]=x^2,\quad [y,z]=y^2,\quad [z,w]=cxy
+\]
+で他の交換子は零という形にできる。
+\end{lemma}
+\begin{proof}
+補題の通り曲率は一定で、導分は可換である。
+$D_w,D_z$ の値の列を $Px^2+Qy^2,P'x^2+Q'y^2$ と置く。
+交換子の $x^3$ 係数から $P_1P'=P'_1P$ となるので二列 $P,P'$ は比例する。
+実際、独立なら両第一成分が零となり矛盾する。同じく $Q,Q'$ は比例する。
+独立な導分なら従って補文字を取り直して $Px^2,Q'y^2$ の二つにできる。
+交換子の交差項から $P_2=Q'_1=0$ であり、倍率で規格化できる。
+$z$ への $x$ の加算と $w$ への $y$ の加算で曲率の平方二項を消せる。
+従属の場合は $f=[z,-]$ を三文字に制限すればよい。
+\end{proof}
+
+\begin{proposition}[二導分のPoisson表示]\label{prop:fourfold-poisson-chart}
+前補題の独立な場合の添字保持類は次の水平三次一形式に対応する。
+\[
+     \omega_c=(xy)^2\left[d(w/x+z/y)+c\left(\frac{dy}y-\frac{dx}x\right)\right].
+\]
+体積形式は全体の符号をこの式に合わせる。
+同型の比較では座標変換による引戻しをその行列式で割る。
+\end{proposition}
+\begin{proof}
+元の交換子を可換多項式上の二次双導分 $\pi_0$ とする。
+Jacobi恒等式は二導分の可換性から従う。
+$\Delta(x)=\Delta(y)=0,\ \Delta(w)=-x/2,\ \Delta(z)=-y/2$
+とする。$h=1+\Delta$（一次空間上）は元の通常表示の自己同型である。
+$w,z$ の加算分が全ての交換子を変えないことによる。
+右twistで $r*s=r h(s)$（一次式同士）とすると、その交換子グラフは
+\[
+                   \pi=\pi_0+\mathcal E_0\wedge\Delta
+\]
+となる。$\mathcal E_0$ は四文字のEuler場である。
+実際、$x,y$ と補文字の間では追加分は二つの純文字の積である。
+補文字同士では $z\Delta(w)-w\Delta(z)$ の各積を新しい積の対称化で書くと、
+二つの補正 $\Delta(z)\Delta(w)/2$ が相殺する。
+このtwistは補題\ref{lem:top-character-spectral-twist}により添字保持類を保つ。
+
+$\pi$ は発散零である。実際、$\sum_i\partial_i\pi_0(x_i,s)$ は
+$s=w,z$ で $2x,2y$、追加分は $4\Delta(s)$ である。
+$\mathcal E_0,\Delta$ は可換で、両方とも $\pi_0$ を保つので
+$\pi$ はPoissonである。体積とEuler場で順に縮約すると追加分は消え、
+表示した一形式を得る。
+$x,y$ に重み1、$w,z$ に重み0を置けば $\pi$ は重み1と2だけを持つ。
+定理\ref{thm:polynomial-null-poisson}の奇多項式同型で、関係グラフの
+座標空間の最大重みは2だから三次以上の項は消える。
+従ってこのPoisson構造に対応する符号付き巡回代表は厳密に上のtwistである。
+\end{proof}
+
+\begin{theorem}[独立な二導分の全通常表示と交叉]\label{thm:fourfold-rank-two-classes}
+命題\ref{prop:fourfold-poisson-chart}の族の添字保持同型条件は
+$c'=\pm c$ である。通過する全成分は次の通りである。
+\[
+ \begin{array}{c|c}
+ c\ne0&\mathcal L,\mathcal Q\\
+ c=0&\mathcal L,\mathcal Q,\mathcal N
+ \end{array}
+\]
+通常表示は同命題の巡回代表の右twistで得られる。
+$c\ne0$ では次の全てが重複なく代表を与える。
+\[
+      (x,y,w,z)\longmapsto (a x,y,a(w+r x),z+s y),
+          \qquad (a,r,s)\in k^\times\times k^2 .
+\]
+$c=0$ ではこの表で $(a,r,s)\sim(a^{-1},s,r)$ とし、さらに
+各 $b\in k$ につき一つ、$(1,b,0)$ の変換と
+$(x,y,w,z)\mapsto(y,x,z,w)$ の合成を加える。
+\end{theorem}
+\begin{proof}
+$\omega_c$ の不変超平面、すなわち制限が零となる超平面は $x,y$ の二つである。
+実際 $w,z$ に係数のある超平面では、$x,y$ を固定する非零定方向に対して
+$dw/x+dz/y$ は恒等的には消えない。$x,y$ の他の一次結合で切る場合も
+$dw$ 係数が消えない。両対を同時に交換すると $c$ の符号が変わる。
+従って各超平面を保つ場合だけを考える。
+$x'=a x,y'=b y$ とし、$dw,dz$ 係数を比較すると
+$w'=pa w+\ell,\ z'=pb z+m$、$\ell,m\in\langle x,y\rangle$ である。
+行列式は $p^2a^2b^2$ なので $p=p^2$、従って $p=1$ である。
+残る比較では $d(\ell/(ax)+m/(by))$ の二位の極が消えることから
+$\ell\in kx,m\in ky$、留数の比較から $c'=c$ である。
+共通倍率を除くと表示の可換群を得る。
+定理\ref{thm:polynomial-null-poisson}と系\ref{cor:finite-fiber-twisted-conjugacy}
+によりその射影安定群の共役類で十分である。
+交換がある場合、交換を含む側では可換群による共役で倍率を任意の平方倍にでき、
+二加算量には任意の $(v,-v)$ を加えられる。和だけが残り、交換もこれを保つ。
+
+所属は補題\ref{lem:polynomial-orbit-attractor-six}と同じPoisson対応を使う。
+まず $h\to0$ で二つの対数表示
+$\prod f_j\sum b_j\,df_j/f_j$ の極限を取る。
+\[
+\begin{array}{c|c}
+ (f_j)&(b_j)\\\hline
+ (x,y,x+hw,y+hz)&(-1/h-c,-1/h+c,1/h,1/h)\\
+ (x,y,xy+h(wy+zx))&(-1/h-c,-1/h+c,1/h)
+\end{array}
+\]
+いずれも重み付き留数和が零で、極限は $\omega_c$ である。
+展開は \path{computations/verify_fourfold_line_classes.py} にも与えた。
+$\mathcal N$ の錐は二次式の鉛筆の $g\,df-f\,dg$ で尽きる。
+実際、独立な二式では零にならないのでGrassmann多様体からの射影像は閉である。
+$c=0$ では $f=wy+zx,g=xy$ が与える。
+$c\ne0$ なら有理第一積分がない。射影関数体で
+$t=y/x,\ l=w/x+z/y,\ m=w/x$ を座標とすると、
+第一積分は $m$ に依存せず $(t\partial_t-c\partial_l)R=0$ を満たす。
+$k(l)((t))$ の各 Laurent 係数について $j R_j=cR'_j$ となり、
+非零有理関数の対数微分が非零定数にならないので定数だけが残る。
+
+$\mathcal P$ なら非零な一次Casimirがある。
+実際 $3g\,df-f\,dg$（$f$ は一次）の外微分は $df$ で割り切れ、
+その存在は射影的閉条件である。しかし上の $\pi$ で $x$ との括弧を取れば
+候補の $w,z$ 係数が消え、次に $w$ との括弧で $x,y$ 係数が消える。
+$\mathcal S$ なら一形式を消す非零な定方向があるが、
+$w,z$ の係数からその $x,y$ 成分は零となり、さらに残りも零である。
+最後に定理\ref{thm:exceptional-four-orbits}により、
+$\mathcal P,\mathcal S$ 外で $\mathcal L$ と $\mathcal E$ は交わらない。
+\end{proof}
+
+\begin{corollary}[指定商の表示間の照合]\label{cor:fourfold-line-comparison}
+定理\ref{thm:fourfold-symmetric-orbits}と
+定理\ref{thm:fourfold-rank-two-classes}の各族は互いに交わらず、
+次の二群とも交わらない。残る同型・所属は次の規則で尽きる。
+\begin{enumerate}
+\item 定理\ref{thm:fourfold-nonsymmetric-quantum-stratum}の $\kappa\ne0$ は
+$\kappa$ の一致で比較し、通過成分は $\mathcal L,\mathcal Q$ だけである。
+\item 補題\ref{lem:fourfold-derivation-split}の導分の包が一次元以下の場合は
+三文字の $f=[z,-]$ を使う。同じく $\kappa=0$ のJordan代表も
+三文字 $(x,w,z)$ で $f=(x^2,0,0)$ としてここで比べる。
+$f^0=f-\tfrac14(\operatorname{div}f)\mathcal E_3$ を作り、
+$\operatorname{Sym}^2(B) f^0=\lambda g^0 B$ を満たす
+$B\in\mathrm{GL}_3,\lambda\in k^\times$ の存在が同型条件である。
+$\mathcal S$ が必ず通り、定理\ref{thm:planar-pullback-intersections}
+の三変数の五つの閉包判定を $f^0$ に適用した全てが他の通過成分である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一群は量子二平面であり、面値が $1,1,q,q^{-1}$ で $q^2\ne1$ だから、
+定理\ref{thm:two-unit-reduced-germ}により結論を得る。
+第二群は定理\ref{thm:polynomial-differential-ore-isomorphism}そのものである。
+Jordan代表では $[y,x]=x^2$ であり、逆に $x,w$ を純二文字にして
+交代関係を持つ指定商を取れる。$[x,y]=-x^2$ はその商で零である。
+後者と独立二導分の族は多項式閉代表を共有するが、$\mathcal S$ 所属が異なる。
+第一群と対称層の閉代表はそれぞれ上の量子点と $q=-1$ の量子点だから、
+定理\ref{thm:quantum-indexed-all}と半安定商で他の重複もない。
+\end{proof}

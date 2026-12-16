@@ -83,9 +83,9 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2484では八起点とスクリプト内の補助起点に次の46件を加える。
+数学版2485では八起点とスクリプト内の補助起点に次の47件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
-全670群672コマンドを新規に実行する場合は、未使用の出力先を
+全673群675コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
 `--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
 初回からの全実行と過去の固定入力に対する検算の差分照合は区別する。
@@ -112,7 +112,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -120,7 +120,7 @@ print(report['summary'])
 assert not report['summary']['cycle']
 plan = review_plan(seeds, extended=True)
 print(len(plan), sum(map(len,plan.values())), digest(plan))
-assert digest(plan) == '29e09a60dc989bb195932da7cd4c4dd0ed5bc015e1081a7566da49593ae6632e'
+assert digest(plan) == 'bdb8942e603b20bace647fc5b94bdfe111f08937c15bbdf439f6cb783cac7411'
 if os.getenv('NC_P3_RUN'):
     out = Path(os.environ['NC_P3_RUN']).resolve()
     assert not out.exists()
@@ -132,7 +132,7 @@ PY
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,501ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,510ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 

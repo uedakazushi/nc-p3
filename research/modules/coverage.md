@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2484。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2485。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+指定四重直線商の全AS持上げの同型と成分所属を決定。対称層は共鳴Bの零根、可換二導分の独立層は符号を除く一母数で全通常表示を計算。Jordan重複を含む残りは三変数判定と量子二平面。
+
+[四重直線の全層](../../sections/fourfold_line_classes.tex)・[共鳴と対数極限](../../computations/verify_fourfold_line_classes.py)。
 
 負交換二平面で純四次を切る二方向は例外二表示を除いて可換な正則正規列。中山が原始四乗根スカラーの二表示では反可換となり、斉次正規元は次数が4の倍数で四乗は中心。最小次数4を実現。
 

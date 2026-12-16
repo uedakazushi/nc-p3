@@ -1,4 +1,12 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v784
+# 依存・一次文献・証明位置 — 2026-12-12 / v785
+
+## 指定四重直線商の表示間の比較
+
+指定四重直線商の全AS持上げの同型と成分所属を決定。対称層は共鳴Bの零根、可換二導分の独立層は符号を除く一母数で全通常表示を計算。Jordan重複を含む残りは三変数判定と量子二平面。
+[全層の比較](../sections/fourfold_line_classes.tex)では[位置剛性](../sections/global_component_coverage.tex)から
+[共鳴の同型表](../sections/resonant_fiber_classification.tex)と[多項式窓のPoisson対応](../sections/polynomial_null_poisson.tex)に帰着。
+[検算](../computations/verify_fourfold_line_classes.py)は四位置の単元小行列式と二つの対数極限を扱う。外部の商分類を仮定しない。
+
 
 ## 負交換と通常表示の正規元
 
