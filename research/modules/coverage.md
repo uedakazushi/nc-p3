@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2491。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2492。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+階数15の商曲面の二つの周期1点の全gradedファイバーは x=3/4 で2類、x=3 で6類。全8類で中山位数2、次数保存反対合を持つ。
+
+[通常表示](../../sections/rank_fifteen_graded_fibers.tex)。
 
 階数15で反対合の存在を完全判定。頂点固定は q=0、矢固定は p=0。周期1の二点で固有重複度3,1の反対合付き通常表示を構成。q の反転は全域で二コサイクル捻り。
 
