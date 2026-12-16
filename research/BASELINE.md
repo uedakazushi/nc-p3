@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v730
+# 依存・一次文献・証明位置 — 2026-12-15 / v731
+
+## 平方因子の接線と全鉛筆の成分所属
+
+平方因子接線と一関係補正極限の全添字同型、群、通常逆像と量子閉代表を決定。全独立鉛筆はAS域で負成分に入りOre外。割線p²+q²=1と接線2p²=1だけWalshにも入り、他は滑らかで成分一意。
+[接線](../sections/graded_sign_square_tangent.tex)・[成分](../sections/graded_sign_square_incidence.tex)・[検算](guides/sign-square-tangent.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/SEMISIMPLE_DIRECT343_PURE_SQUARE_PENCIL.tex（9f3da4f80860e4d019bbc16a15f909485ab1f186、thm:direct343-pure-square-pencil、SP1とSP2）の規格化と関係を参照。接線の全次数性は三次交叉の次元から再証明。群・添字同型・逆像・特殊化・成分所属は本文で証明。固定出典の網羅性は仮定していない。
+
 
 ## 対称一般化Weylと平方因子の割線
 
@@ -4089,7 +4096,7 @@ Pymの文献は既存PymQuantumP3のDefinition2.8/Proposition2.9と形式量子�
 
 RP2基準点(k,A,c)=(1,5/2,6)の六関係を固定RP2式から16語順に組み、外部JSONのrelationsへ渡す。verify_external_resonant_half_period.py --input PATHは全480交叉の最高核一次元、全256巡回、隣接6、反対16、97でSchur180・軌道61、全四射影層の有限点台を検証する。奇位置の(01)置換だけで位数4枠へ移り、s=deltaS=4/5,q=alpha beta=-4/25,deltaT=Delta=0,detS=detSgamma=-208/625を得る。F不変Lagrangeグラフの相対接空間は4次元、d(deltaT)は(-30/13,0,-15/13,24/13)。任意のh0,h1,h2,j0,j1,j2,q,sで行列式をqに保った普遍反シンプレクティック対合と、基準点から二倍率を独立に動かす恒等式を正確な有理関数体で確認する。deltaS側の微分消滅に依存せず、deltaT=tの相対滑らかさで共鳴点を五次元半周期族の閉包へ含めた。有限窓下界により唯一成分Walshとなり、既約源の全AS境界へ延長する。旧正負二周期探索・c=0,k=-1/2の局所精密化は不要になった。私有係数表・最高JSONは保存せず、固定出典と汎用検証器だけを保持する。
 
-MODULI_SIGNED_TWO_ODD/FOUR_ODDも全文再読。RP2へのDS2全係数・交代語零の唯一有限軌道の包含、有限群全体がSI4/SS1/DS1/RP2の四源に尽きることを採用した。全外部計算器の独立再実行とはしない。新系でこの全通常像と四源の全AS境界はC-とWalshに入る。任意の正次元群対象への被覆を含意しない。MODULI_TRIPLE_SIGNED_FINITEも次の残余入力として全文再読したが、今回そこから新たな包含は主張していない。
+MODULI_SIGNED_TWO_ODD/FOUR_ODDも全文再読。RP2へのDS2全係数・交代語零の唯一有限軌道の包含、有限群全体がSI4/SS1/DS1/RP2の四源に尽きることを採用した。全外部計算器の独立再実行とはしない。新系でこの全通常像と四源の全AS境界はC-とWalshの和集合に入る。SI4・SS1・DS1はC-、RP2はWalshへの包含である。任意の正次元群対象への被覆を含意しない。MODULI_TRIPLE_SIGNED_FINITEも次の残余入力として全文再読したが、今回そこから新たな包含は主張していない。
 
 続く三重符号終端の入口も固定refで確認済み：MODULI_TRIPLE_SIGNED_FINITE（91ae04c24abfa25d49c12e1583dbf53b55e631c0、全文）、SEMISIMPLE_DIRECT337_NEGATIVE_HYPERPLANE_COMPLETE（099ee2c7babb2f89787f903700bb7ffcc6c600ad、全文）、SEMISIMPLE_DIRECT338_POSITIVE_HYPERPLANE_COMPLETE（17674d607642219cd4d855ee8177c776f52bc7d2、全文）。これらの全源をindexed成分へ接続したとはしない。GitHubのcontentsディレクトリ一覧が先頭1000件で止まるため、そこにないファイルは検索でpathを確認して固定commitで読む。
 

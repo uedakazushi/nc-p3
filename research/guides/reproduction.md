@@ -14,6 +14,7 @@
 [SS1](sign-ss-fibres.md)で二次双対、二切断の共変量、全置換、SI4との合流を照合する。
 [TD1](sign-td-fibres.md)で共通双対、全ずらし、原始四乗根、平方因子との合流を照合する。
 [一般化Weyl](sign-weyl.md)と[平方因子の割線](sign-square-secant.md)で巡回・逆捻り、交叉と評価の小行列式、共変量と全添字群を照合する。
+[接線と成分判定](sign-square-tangent.md)で六関係、逆捻り、二切断のSchur微分と例外曲線上の階数を照合する。
 
 [量子点の十五枝と二移動](half-quantum.md)で位数4を必要とする台を検査する。
 

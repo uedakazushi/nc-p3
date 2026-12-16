@@ -1,0 +1,109 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{平方因子の全鉛筆に対する成分判定}
+\label{sec:graded-sign-square-incidence}
+ここでは $K,Y$ が対称で $K,L=KJ_0Y-YJ_0K$ が独立な表示を扱う。
+純項と交互語は定理\ref{thm:sign-td-square}の形で、
+$X=\operatorname{diag}(\det Y-\det K,1)$ とする。
+$K$ の階数一、可逆割線、可逆接線の三場合で尽きる。
+この節の計算証明書は\path{research/guides/sign-square-tangent.md}に置く。
+
+\begin{lemma}\label{lem:sign-square-all-negative}
+この表示の全AS点と $T_0(p)$ は $\mathcal C_-$ に属する。
+\end{lemma}
+\begin{proof}
+可逆割線で定理\ref{thm:sign-weyl-negative}と同じ逆捻りを施すと
+反対位置の両交換に対称となる。実際、最高の総文字は一で、
+各語に掛ける符号と交換後の係数の一致は上記証明書の全巡回で確認できる。
+第一切断の階数は色別に $(1,1,2,2)$ であり、奇位置に二を足して
+定理\ref{thm:klein-bisymmetric-irreducible}を適用する。
+一般の対称二形式対は同時合同によりこの表示となる。
+このとき前平面に $\operatorname{diag}(1,1/\det N)$ を合わせる変換は
+定理\ref{thm:sign-td-square}と同様である。
+最高の式は二形式の全空間で多項式なので閉包により残りも従う。
+\end{proof}
+
+\begin{lemma}\label{lem:sign-square-smooth}
+以下のAS点で、二つの隣接切断のSchur微分を合わせた階数は191である。
+従ってアフィン候補は滑らかで、通過成分は $\mathcal C_-$ だけである。
+\[
+ \rk K=1,\qquad
+ \text{可逆割線で }p^2+q^2\ne1,\qquad
+ T_1(p)\text{ で }2p^2\ne1 .
+\]
+ここで三条件は選択肢である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:rectangle-unrestricted-components}と前補題で局所次元は少なくとも65である。
+従って二百五十六変数で階数下界191を示せば正則局所環となる。
+
+各切断の左右の核の基底のテンソル積を百行ずつ取る。
+核基底は十行の単位小行列を持つ多項式列であり、特殊化でも基底である。
+零でない位置による行と列の二部グラフの各連結部分で、次の小行列を取る。
+表は行数、列数、取る小行列の大きさの順である。孤立列は省略した。
+\[
+\begin{array}{c|l}
+ \rk K=1 & 2(2,1,1),\ (48,62,46),\ 2(48,64,48),\ (52,64,47)\\
+ \text{割線} & (2,1,1),\ 2(48,64,48),\ (52,64,47),\ (50,63,47)\\
+ T_1 & 2(2,1,1),\ (96,128,96),\ (100,126,93)
+\end{array}
+\]
+係数は全て有理数上である。階数一では $K=\operatorname{diag}(1,0)$、
+$Y=\operatorname{diag}(p,1)$ としてよく、小行列式は非零定数である。
+接線では $2p^2-1$ 以外の因子は $p,p-1,p+1$ だけで、
+その三点では直接階数を確認する。
+
+割線では $p-q,p^2+q^2-1$ 以外の可能な因子は
+\[
+           pq(p^2-1)(q^2-1),\qquad p^2-pq+2q^2-2
+\]
+の因子だけである。第一式が非零なら交換で第二式とその交換式が同時に
+消える場合だけが残る。差から $p=-q$ となり $2p^2=1$ となって仮定に反する。
+第一式が零なら定理\ref{thm:sign-square-secant-fibres}で $p=0,1$ に帰着する。
+それぞれの一変数小行列式は、対角と除外した円錐曲線以外に
+$p=0$ では零点がなく、$p=1$ では $q=-1,-1/2$ だけを追加検査すればよい。
+両点とも所要階数を持つ。
+\end{proof}
+
+\begin{theorem}\label{thm:sign-square-incidence}
+上記三場合のAS点はいずれも $\mathcal Q$ の外にある。
+$\mathcal W$ に入るのは可逆割線の $p^2+q^2=1$ と接線の $2p^2=1$ に限る。
+一方 $T_0(p)$ は常に $\mathcal Q\cap\mathcal C_-$ に入り、
+$\mathcal W$ にも入るのは $2p^2=1$ のときに限る。
+この値では $T_1(p)$ を通るのは $\mathcal W,\mathcal C_-$ の二成分、
+$T_0(p)$ を通るのは $\mathcal W,\mathcal C_-,\mathcal Q,\mathcal P$ の四成分である。
+\end{theorem}
+\begin{proof}
+前補題の外の割線を考える。
+定理\ref{thm:sign-square-secant-fibres}の閉性と群次元により
+系\ref{cor:negative-marked-small}が使える。
+上の四十八行の二部分は後平面の文字を奇数個持つ列に対応し、
+補題\ref{lem:negative-character-determinants}の二つの負文字部分である。
+実際、最後の文字の平行移動は下位ビットだけを変え、
+両部分は総文字で分かれる。$p^2+q^2=1$ 上で
+\[
+          p=(1-s^2)/(1+s^2),\qquad q=2s/(1+s^2)
+\]
+とすると、各部分は $\QQ(s)$ 上で階数44となる。
+従って全曲線で階数は高々44であり、同補題から $\mathcal W$ に入る。
+接線と $T_0$ の閉代表は定理\ref{thm:sign-square-tangent-closed}により
+$2p^2=1$ と同値に全面値が同じ原始四乗根となる。
+定理\ref{thm:primitive-fiber-graph}と定理\ref{thm:quantum-component-intersection}から
+この場合に限って両者が $\mathcal W$ に入る。
+
+$\mathcal Q$ 上では命題\ref{prop:central-pbw-support-one-ore-four-family}と
+定理\ref{thm:central-pbw-support-one-ore-global-component}のトーラスのため、
+射影安定群の次元は少なくとも一である。従って残る接線と和非零の割線は入らない。
+和零の割線ではLie環が一次元であり、各位置でその跡零な生成元の核は $U$ である。
+一方、四母数族のトーラスの無限小生成元では隣接する二核の積の中に
+$tu-ut$ の関係直線がある。四位置の跡零行列の組の射影空間と関係直線の射影空間で
+極限を取れば、安定群のLie環に属する条件も、両行列のそれぞれで関係を殺す条件も閉である。
+従ってこの割線が $\mathcal Q$ に入れば $U\otimes U$ に非零関係がある。
+これは $K,L$ が独立なことに反する。
+
+最後に $T_0(p)$ では一般の $p$ で $H$ を対角化すると、
+量子関係のうち $wz$ だけに二文字の二次式を加えた表示である。
+二つの等値対の積が負一であり、定理\ref{thm:ore-edges-all}の一対補正により
+$\mathcal Q$ に入る。閉包で全母数に延びる。
+原始四乗根の場合は定理\ref{thm:primitive-fiber-graph}で
+$T_1$ は互いに交わらない二辺、$T_0$ は高々一辺であり、表から通過成分を得る。
+\end{proof}
