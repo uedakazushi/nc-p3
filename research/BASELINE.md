@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v726
+# 依存・一次文献・証明位置 — 2026-12-15 / v727
+
+## 二対二符号の可逆鉛筆
+
+二対二符号の可逆割線・接線の全添字同型と全通常ファイバーを六場合で決定。通常類数は2,2,4,3,2,8。有限添字群で中山の中心化群が二または四の巡回群なら全群に一致。
+[証明](../sections/graded_sign_pencil_fibres.tex)、[検算](guides/sign-pencil-fibres.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/ 内で SEMISIMPLE_DIRECT345_MIXED_RANK_TWO_PENCILS.tex（99f86f9d293ce513b9800e4f8bf6314198a0d6fe、RP2二チャート）、SEMISIMPLE_DIRECT345_SECANT_SURFACE.tex（c2f8833fcb08a9620264f02e1b24abef14d8cb7d、thm:direct345-secant-surface 冒頭）、SEMISIMPLE_DIRECT345_TANGENT_OPEN.tex（0f0c4aa53877ea3772e1150b2cd0235b48c78bcc、thm:direct345-tangent-open 冒頭）、MODULI_SIGNED_INVERTIBLE_PENCILS.tex（5326101d78bd69946b9b1a71edf539f33f204cdb、thm:moduli-signed-invertible-pencils）を参照。通常代表、全次数AS性と通常同型は固定入力で独立監査外。対称化と異なる通常類の添字同型、他の中山を含む全逆像は本稿で計算。
+
 
 ## 二対二符号の単冪と三源の通常ファイバー
 
