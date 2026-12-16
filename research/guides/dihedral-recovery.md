@@ -51,20 +51,21 @@ PY
 
 ## 通常分類との依存の切り分け
 
-数学版2511の監査。全通常成分の集計を比較用の独立した入力に移し、
+数学版2513の監査。全通常成分の集計を比較用の独立した入力に移し、
 三箇所の条件付き結論では必要な最大次元・最大成分数だけを仮定する。
 十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
 台帳、証明、命題文、展開指定のほか「前の補題」等を直前の同種の命題で補う。
 最後は候補を拾うための近似であり、数学的な参照の網羅や論証の正しさは保証しない。
 
-次の十六の入口からは共通して graded-source-totals に達しない。
-ordinary-maximal-internal だけが seventeen-distinct-as-components と固定版の個別結果に達する。
-実際に ordinary-dimension-internal、ordinary-dimension-residual、
-nonscalar-ordinary-dimension、eighth-stationary-total を通り、
-位数八の鉛筆の比較等に及ぶ。この入口に外部検算名57件がある。
-最大二成分の証明が全通常成分表を仮定しないことから、固定出典全体からの独立は導かない。
-
-残り十五入口の和は2200節点、694ファイル、スクリプト名620、外部検算名ゼロ。
+次の十七の入口の和は2416節点、759ファイル、スクリプト名636、外部検算名ゼロ。
+いずれも graded-source-totals と固定版を比較する旧証明 seventeen-distinct-as-components に達しない。
+通常最大成分の証明からは [位数八の直接上界](eighth-two-bound.md) と、
+他の位数の累積下界で使う eighth-stationary-total の両方に達する。
+後者の次元下界は通常表示の射影安定群で証明し、
+固定された鉛筆との比較を含む eighth-stationary-image は別の系にした。
+通常源の成分総数を含む検算は proof-links.md の追加入口で保つ。
+signed-positive-pure-count で挙げる DIRECT338 は同じ場合の内部での導出であり、
+twenty-one-spectra の後の固定七型との照合もこの定理の証明外である。
 class-coordinates、coordinates-incidence、ten-class-coordinates は順に2173、2174、2174節点。
 出典名の検索は証明後の比較段落まで含む。primary-four-sixteen の直後の direct323、325 は
 以前の帰着との比較で、intrinsic-order-eight-bound が別証明を与える。
@@ -110,7 +111,7 @@ for path in parts(ROOT/'papers/nc-p3.tex'):
 print(len(prev),len(paths),flush=True)
 from classification_dependencies import index
 canonical,records,members,meta,cites,files,scripts,internal,expansion,ctx=index(ROOT)
-ROOTS=(*ROOTS,"thm:global-as-recognition","cor:global-graded-parameters","thm:ordinary-maximal-internal","thm:dihedral-generic-field","thm:class-coordinates","cor:coordinates-incidence","thm:ten-class-coordinates","thm:dihedral-square-recovery")
+ROOTS=(*ROOTS,"thm:global-as-recognition","cor:global-graded-parameters","thm:ordinary-maximal-internal","thm:dihedral-generic-field","thm:class-coordinates","cor:coordinates-incidence","thm:ten-class-coordinates","thm:dihedral-square-recovery","thm:walsh-mark-splitting")
 r={canonical(k):1<<i for i,k in enumerate(ROOTS)}
 assert len(r)==len(ROOTS)
 q=collections.deque(r)
@@ -122,14 +123,10 @@ while q:
 print(len(r),[sum(bool(v&1<<i) for v in r.values()) for i,k in enumerate(ROOTS)],sorted(set(r)-set(files)-set(members)-set(x for x,v in expansion.items() if v)))
 
 assert "thm:graded-source-totals" not in r
-mask=1<<ROOTS.index("thm:ordinary-maximal-internal")
-assert r["thm:seventeen-distinct-as-components"]==mask
-assert all(v==mask for k,v in r.items() if k.startswith("research/"))
-external={s for k in r for s in scripts[k] if "verify_external_" in s}
-print("ordinary comparison",len(external))
-assert len(external)==57
-r={k:v for k,v in r.items() if v&~mask}
-print("remaining",len(r))
+assert 'thm:seventeen-distinct-as-components' not in r
+assert 'thm:eighth-stationary-total' in r and 'cor:eighth-stationary-image' not in r
+assert 'prop:eighth-two-bound' in r
+assert not any(k.startswith("research/") for k in r)
 flag=re.compile(r'(?i)as4|verify_external|57f6b7e|DIRECT[0-9]|MODULI_')
 print('files',len({files[k] for k in r if k in files}))
 for k in sorted(r):

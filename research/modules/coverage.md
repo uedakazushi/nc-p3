@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2512。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2513。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+半単純中山が位数8で二固有値なら、通常関係は次元23以下。三文字の両端の制約から直接評価し、最大二成分の証明を固定as4との鉛筆比較から分離。
+
+[二固有値](../../sections/eighth_two_bound.tex)。
 
 最大成分の一般類の四位置の指数4、四関係の指数2。代表の共通分裂次数の最大公約数4。標識体内の最小次数20、順序なしの部分集合は奇数個で分裂。
 
