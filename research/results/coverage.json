@@ -53849,6 +53849,149 @@
         "date": "2026-12-12",
         "scope": "Ideal sheaf equality on the adjacent rank-six open with graph and one pure-free edge."
       }
+    },
+    {
+      "id": "TRANSPOSE-PROPAGATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接二比較からスキーム上で四つの転置比較が復元でき、一辺の三辺行列で判定できる。",
+      "proof": "sections/transpose_patterns.tex:thm:transpose-propagation",
+      "dependencies": [
+        "sections/septic_transport.tex:lem:one-sided-transpose",
+        "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-classification",
+        "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-torsor",
+        "sections/adjacent_pair_reconstruction.tex:cor:three-edge-linear-atlas",
+        "sections/two_point_shift_recovery.tex:cor:two-point-shift-unique",
+        "sections/two_point_shift_recovery.tex:thm:two-point-raw-torsor",
+        "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Use only the raw torsor after the fiberwise comparison at the specified edge."
+      }
+    },
+    {
+      "id": "TRANSPOSE-NEGATIVE-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "転置比較上の交代次元は局所一定で、正なら七次成分、中心二文字の三類または多項式。",
+      "proof": "sections/transpose_patterns.tex:lem:transpose-negative-dimension",
+      "dependencies": [
+        "sections/transpose_patterns.tex:thm:transpose-propagation",
+        "sections/edge_linear_centers.tex:thm:edge-linear-centers",
+        "sections/edge_linear_centers.tex:cor:edge-off-graph-septic",
+        "sections/septic_transport.tex:thm:septic-transport",
+        "sections/edge_linear_centers.tex:thm:edge-linear-locus",
+        "sections/quadric_divisor_order.tex:thm:quadric-divisor-list"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "The marked-coordinate reduction within the linear locus theorem, including both constant Ore presentations."
+      }
+    },
+    {
+      "id": "TRANSPOSE-PATTERNS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "転置比較の位置集合を尽くし、四比較の閉部分の四つの既約成分を決定。",
+      "proof": "sections/transpose_patterns.tex:thm:transpose-patterns",
+      "dependencies": [
+        "sections/four_window.tex:cor:period-orbits",
+        "sections/universal_edge_extension.tex:cor:universal-edge-fibers",
+        "sections/transpose_patterns.tex:lem:transpose-negative-dimension",
+        "sections/transpose_patterns.tex:thm:transpose-propagation",
+        "sections/edge_linear_centers.tex:thm:edge-linear-centers",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-reflection-ranks",
+        "sections/global_component_coverage.tex:thm:twelve-distinct-as-components-period-one",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/minimal_opposite_stratum.tex:thm:minimal-opposite-product",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/quadric_divisor_order.tex:thm:quadric-divisor-order"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "On AS, dimensions 74, 65, 58, 45 before quotient."
+      }
+    },
+    {
+      "id": "TRANSPOSE-EDGE-SUM",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "正負の交叉次元の和二つで四比較を判定できる。",
+      "proof": "sections/transpose_patterns.tex:cor:transpose-edge-sum",
+      "dependencies": [
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-reflection-ranks",
+        "sections/edge_linear_centers.tex:thm:edge-linear-centers",
+        "sections/adjacent_pair_reconstruction.tex:lem:adjacent-pencil-exclusion",
+        "sections/transpose_patterns.tex:thm:transpose-propagation",
+        "sections/transpose_patterns.tex:thm:transpose-patterns"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "At an AS edge with independent orientations."
+      }
+    },
+    {
+      "id": "TRANSPOSE-POSITIVE-SMOOTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一比較で交代次元が正の部分と七次成分は全AS点で滑らか。",
+      "proof": "sections/transpose_patterns.tex:thm:transpose-positive-smooth",
+      "dependencies": [
+        "sections/transpose_patterns.tex:lem:transpose-negative-dimension",
+        "sections/transpose_patterns.tex:thm:transpose-patterns",
+        "sections/septic_linear_syzygy.tex:thm:all-septic-charts",
+        "sections/septic_bielliptic_forms.tex:thm:septic-bielliptic-forms",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Dual numbers, three commutators and the five leading overlaps. Exact tangent matrices for all four remaining orbits."
+      },
+      "verification": [
+        "research/guides/transpose-patterns.md"
+      ]
+    },
+    {
+      "id": "TRANSPOSE-NORMAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "対向比較はスキームとして等しい。四比較は正規な局所完全交叉で特異部分は対称完全交叉型。",
+      "proof": "sections/transpose_patterns.tex:cor:transpose-normal",
+      "dependencies": [
+        "sections/transpose_patterns.tex:thm:transpose-patterns",
+        "sections/universal_edge_extension.tex:cor:universal-edge-components",
+        "sections/minimal_opposite_stratum.tex:thm:minimal-opposite-product",
+        "sections/transpose_patterns.tex:thm:transpose-positive-smooth",
+        "sections/transpose_patterns.tex:thm:transpose-propagation",
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-rank",
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-singular"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Both involutions on the zero negative rank part. Smooth pullback along edge projection."
+      }
+    },
+    {
+      "id": "TRANSPOSE-UNION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一比較以上で六成分。各一比較は被約局所完全交叉で、和集合の三重交叉は三座標軸の横断型。",
+      "proof": "sections/transpose_patterns.tex:thm:transpose-union",
+      "dependencies": [
+        "sections/transpose_patterns.tex:thm:transpose-propagation",
+        "sections/transpose_patterns.tex:thm:transpose-patterns",
+        "sections/single_axis_instanton_dichotomy.tex:thm:single-axis-all-walsh",
+        "sections/transpose_patterns.tex:cor:transpose-normal",
+        "sections/transpose_patterns.tex:thm:transpose-positive-smooth",
+        "sections/adjacent_pair_reconstruction.tex:thm:adjacent-reflection-ranks",
+        "sections/adjacent_pair_reconstruction.tex:cor:adjacent-pair-torsor",
+        "sections/universal_edge_extension.tex:thm:universal-edge-torsor",
+        "sections/finite_symmetric_component_separation.tex:cor:finite-walsh-reflection-intersection",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/reflection_local_equations.tex:thm:reflection-axis-local-ring",
+        "sections/reflection_clean_intersection.tex:thm:reflection-clean-intersection",
+        "sections/reflection_edge_rank.tex:thm:reflection-edge-singular",
+        "sections/single_axis_instanton_dichotomy.tex:cor:single-axis-smooth"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Symmetric prolongation in the edge Grassmannian, complete intersection and generic reducedness on both branches, gluing along the common divisor."
+      }
     }
   ]
 }

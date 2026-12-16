@@ -1,39 +1,43 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2505,
+  "mathematical_version": 2506,
   "organization_revision": 6,
-  "scope": "最小反対階数は対称完全交叉型と可換多項式型で尽きる。両型は三切断階数六のAS部分で滑らかな開閉部分。指定辺の二行列だけで定義イデアルも復元。",
+  "scope": "転置比較は零、対向二つ、四つのいずれか。四比較の部分は次元74,65,58,45の四成分の非交和で正規。七次成分自体は全AS点で滑らか。一比較以上では六成分で三枝は共通因子に沿って交わる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "最小反対階数は対称完全交叉型と可換多項式型で尽きる。両型は三切断階数六のAS部分で滑らかな開閉部分。指定辺の二行列だけで定義イデアルも復元。"
+    "note": "転置比較は零、対向二つ、四つのいずれか。四比較の部分は次元74,65,58,45の四成分の非交和で正規。七次成分自体は全AS点で滑らか。一比較以上では六成分で三枝は共通因子に沿って交わる。"
   },
-  "source_baseline": "research/BASELINE.md v805",
+  "source_baseline": "research/BASELINE.md v806",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/minimal_opposite_stratum.tex:lem:all-pair-graph",
-      "sections/minimal_opposite_stratum.tex:thm:minimal-opposite-stratum",
-      "sections/minimal_opposite_stratum.tex:cor:minimal-opposite-edge",
-      "sections/minimal_opposite_stratum.tex:thm:minimal-opposite-product",
-      "sections/minimal_opposite_stratum.tex:cor:minimal-opposite-minors"
+      "sections/transpose_patterns.tex:thm:transpose-propagation",
+      "sections/transpose_patterns.tex:lem:transpose-negative-dimension",
+      "sections/transpose_patterns.tex:thm:transpose-patterns",
+      "sections/transpose_patterns.tex:cor:transpose-edge-sum",
+      "sections/transpose_patterns.tex:thm:transpose-positive-smooth",
+      "sections/transpose_patterns.tex:cor:transpose-normal",
+      "sections/transpose_patterns.tex:thm:transpose-union"
     ],
-    "checked": "反対位置の評価下界、交換前後のグラフ条件と片側だけの四次仮定、交換の二乗と三枠の整合、通常逆像、主束の差写像、核の単元消去を点検。",
+    "checked": "主束での転置比較の復元、交代核の全分岐、通常Ore表示と中心二文字、七次全点での一次変形、四比較と二重交代化のイデアル、有限四類の接空間、対称軸の二枝と三重交叉の局所環を検証。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Segre bounds and orthogonal evaluation images on a point pair.",
-      "Unique extension across the complementary edge after any adjacent transposition.",
-      "Both evaluation directions, nonzero solutions automatically invertible, abstract edge realizability and ordinary fibers.",
-      "Scheme product on the raw open, including nonreduced bases and orbit closures.",
-      "Ideal sheaf equality on the adjacent rank-six open with graph and one pure-free edge."
+      "Use only the raw torsor after the fiberwise comparison at the specified edge.",
+      "The marked-coordinate reduction within the linear locus theorem, including both constant Ore presentations.",
+      "On AS, dimensions 74, 65, 58, 45 before quotient.",
+      "At an AS edge with independent orientations.",
+      "Dual numbers, three commutators and the five leading overlaps. Exact tangent matrices for all four remaining orbits.",
+      "Both involutions on the zero negative rank part. Smooth pullback along edge projection.",
+      "Symmetric prolongation in the edge Grassmannian, complete intersection and generic reducedness on both branches, gluing along the common divisor."
     ],
-    "retained_not_reexecuted": "5344 earlier results preserved. Five new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5349 earlier results preserved. Seven new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -120,24 +124,37 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "反対位置の評価下界、交換前後のグラフ条件と片側だけの四次仮定、交換の二乗と三枠の整合、通常逆像、主束の差写像、核の単元消去を点検。"
+      "scope": "主束での転置比較の復元、交代核の全分岐、通常Ore表示と中心二文字、七次全点での一次変形、四比較と二重交代化のイデアル、有限四類の接空間、対称軸の二枝と三重交叉の局所環を検証。"
     },
     {
-      "command": "research/guides/minimal-opposite-stratum.md",
+      "command": "research/guides/transpose-patterns.md",
       "result": "PASS",
-      "scope": "Rational flattenings and twisted one-edge kernels of four quantum tensors.",
+      "scope": "Exact rational tangents, both orientations and kernel checks.",
       "inputs_sha256": {
-        "sections/all_as_semistability.tex": "3184c0cac41f2142c538dc39ece854cf2bcff12ea7718f0bd9a0daf60e3d78e8",
+        "sections/adjacent_pair_reconstruction.tex": "2ab1fa8757e53a69aba19dbbc0419432f417e593a2832c91458859dc943073b7",
+        "sections/edge_linear_centers.tex": "370d1ef90623089dc3125e4923cc8c2d216818b726a3c4ece1d4212417f32e04",
+        "sections/finite_symmetric_component_separation.tex": "bb0f44637e5efd7c168e89ebddc6ef17e3fac6d83d61cb4023e3de8f9aff920e",
         "sections/four_window.tex": "4101fa0b65dc2880d895dc01392779dbba6bbbca383c2cfd604562e0c4d01410",
-        "sections/frobenius_tensor.tex": "eddbd9f8842f689c6d750b38572f00d2473634ec11589edd77ee3a43c4921b7c",
-        "sections/graded_maximal_images.tex": "29d3b2032e3d1219eb439cb6d1deeea7d3678f42e052370cdf1a871d4652e375",
-        "sections/graph_cubic_automatic.tex": "9093fbd3ae1bd482ea4574dc9f3c6615bdf2180c04d0f506ef0476b75204eb2c",
+        "sections/global_component_coverage.tex": "fe997c47bda1eebfc539488f44424788ed002bfbf5535e7adea2b58f854b9506",
         "sections/minimal_opposite_stratum.tex": "d3df6fae7ff6ce0d4c8fc748d99960352897d844dae95422aaefa37ad5bcda45",
-        "sections/ternary_point_subalgebras.tex": "36204b8360777055ae14b79eb80cf7035fb968d3fbde1cf5ccc99a4982bc1cae",
+        "sections/quadric_divisor_order.tex": "ce81b3e6a592c45b1cd1728d27576b1f32c1c3cd01e28d6333c335e091ec4d30",
+        "sections/reflection_clean_intersection.tex": "3900d795ed3915aa529702aba17cd09f2813c9c38bd43cebde2a6fce353724cc",
+        "sections/reflection_edge_rank.tex": "5d04479cca394be1bae038d670552ba30040a7b6df72b7dc9817aadb9f616ed8",
+        "sections/reflection_local_equations.tex": "17ae31f612428fcaf3e6daf4ceee51e29c8f397998aef2930e6debd7b0bc52d2",
+        "sections/reflection_period_separation.tex": "982291db091534bf1b028ddf26d8854c18b3e9c558bc1876f1657890435eb4bb",
+        "sections/septic_bielliptic_forms.tex": "5fd5386c66798050e9a949f2cb615e191205306592027f484d6b5a3bef3b6e79",
+        "sections/septic_component_closure.tex": "a0ae4d02e1f0645e9a5e7204855c0834e22726da681d42d7f6b4231605f02281",
+        "sections/septic_linear_syzygy.tex": "c9465fb6e9754428c083ff612664cd151835d417e75766a1c6b7ce1831d35796",
+        "sections/septic_transport.tex": "aa2a77ac9623aef48731881456d044e77c55cd4c9310b142e420d6568a338cd5",
+        "sections/single_axis_instanton_dichotomy.tex": "a9a2721fcd84e433641c47cd8fa9a06c6c95cf4a48c68c520541e24359d613a3",
+        "sections/transpose_patterns.tex": "d3556cbb9c7f6dbcbc5e2dc649f56f64b338c90ac50730ea2d1ea8d657fc6b7b",
         "sections/two_point_shift_recovery.tex": "01b24b99f6bfa4870dc859a3191a1b0d97ea850815abcdf6a30135cbb0c9af25",
-        "research/guides/proof-links.md": "ab39483b6b454b0ee866c9138f5f6d1c741d3887531fd578d7066d9179f8f942",
-        "research/guides/minimal-opposite-stratum.md": "1bdc075a4af92684f8b3cd5962b2076e06e631543a83237a1108b361af325498",
-        "research/guides/minus-proportional-exclusion.md": "4215b4f45630513313ea31ededb7413366b14dda3f71218fd0f1810daeee5191"
+        "sections/universal_edge_extension.tex": "54a4d979c95dc77ff92a18d3082da131bdb7083ad67dba867d9046e64b274567",
+        "computations/verify_septic_point_curves.py": "fcfe99ae23b85973eb61d8be201715a4a2cdf410dbc0da609b3154e664c12366",
+        "computations/verify_finite_square_tangent_instantons.py": "f5900a6b2512e8577faa756854890b9c869da3ef8780cde28ac0bada36899423",
+        "research/guides/proof-links.md": "7a7ad95837be0e8b7c5797a69324534f0de80d2c54ccd8ea62b209ecec543e22",
+        "research/guides/transpose-patterns.md": "4cedb25a230992567cb0b814212ba38991809b34e227d7160d3d9fb6532c5fc9",
+        "research/guides/minimal-opposite-stratum.md": "1bdc075a4af92684f8b3cd5962b2076e06e631543a83237a1108b361af325498"
       }
     },
     {
@@ -158,7 +175,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5344 prior records retained, five added. 5349 distinct results."
+      "scope": "5349 prior records retained, seven added. 5356 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -174,29 +191,48 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Minimal opposite stratum and edge minors (3 pages), plan (5 pages), notes (248 pages). External references omitted in sectional build.",
+    "scope": "Transpose comparisons and the septic component (6 pages), plan (5 pages), notes (248 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:finite-fiber-twisted-conjugacy",
-      "cor:linear-alternating-test",
-      "cor:raw-graph-two-edges",
-      "cor:symmetric-chart-isomorphism",
+      "cor:adjacent-pair-classification",
+      "cor:adjacent-pair-torsor",
+      "cor:edge-off-graph-septic",
+      "cor:finite-walsh-reflection-intersection",
+      "cor:single-axis-smooth",
+      "cor:three-edge-linear-atlas",
       "cor:two-point-shift-unique",
-      "lem:adjacent-witness-rank-six",
-      "lem:graded-symmetric-diagonal",
-      "thm:all-as-semistable",
-      "thm:finite-frobenius-low-opposite-as",
-      "thm:symmetric-frobenius-chart",
-      "thm:two-point-raw-torsor"
+      "cor:universal-edge-components",
+      "cor:universal-edge-fibers",
+      "lem:adjacent-pencil-exclusion",
+      "lem:one-sided-transpose",
+      "thm:adjacent-reflection-ranks",
+      "thm:all-septic-charts",
+      "thm:edge-linear-centers",
+      "thm:edge-linear-locus",
+      "thm:minimal-opposite-product",
+      "thm:quadric-divisor-list",
+      "thm:quadric-divisor-order",
+      "thm:reflection-axis-local-ring",
+      "thm:reflection-clean-intersection",
+      "thm:reflection-edge-rank",
+      "thm:reflection-edge-singular",
+      "thm:reflection-walsh-all-intersection",
+      "thm:septic-bielliptic-forms",
+      "thm:septic-component-closure",
+      "thm:septic-transport",
+      "thm:single-axis-all-walsh",
+      "thm:twelve-distinct-as-components-period-one",
+      "thm:two-point-raw-torsor",
+      "thm:universal-edge-torsor"
     ],
-    "visual_review": "Scoped build pp. 1 through 3.",
-    "full_manuscript": "Isolated v2490 (78598329) three-pass LuaLaTeX build converged at 5592 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 639, 1074, 1078, 5109, 5112, 5116, 5592. Font and obsolete-command warnings remain. Sectional builds for v2491 through v2505."
+    "visual_review": "Scoped build pp. 1 through 6.",
+    "full_manuscript": "Isolated v2490 (78598329) three-pass LuaLaTeX build converged at 5592 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 639, 1074, 1078, 5109, 5112, 5116, 5592. Font and obsolete-command warnings remain. Sectional builds for v2491 through v2506."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5349,
-    "current_description": "既存5344件を保持、新規5件。"
+    "result_count": 5356,
+    "current_description": "既存5349件を保持、新規7件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -207,7 +243,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2505,
+    "version": 2506,
     "status": "PASS_HISTORICAL_WITH_SUPPLEMENT",
     "primary": {
       "groups": 507,
@@ -1966,16 +2002,16 @@
         "verify_rank_fifteen_vertical_unit_levels",
         "verify_rank_fifteen_x_zero"
       ],
-      "observed_in_unfinished_batch": "Exit zero for the quadratic and prime parabolic pencils, quadratic verticals, bivariate seventh and sixth cuts, truncated central freeness, residue line, vertical all levels, unit quartic towers, all ramification, boundary disks, branch center, branch period, coordinate collisions, coordinate ends, coordinate regularity, cubic zero disk, first center products, fixed center obstruction , Gaussian pencil, generic levels, horizontal fibers, horizontal specialization and inner collision. Not counted in the completed 738. Input and output binding for the full 72-group run pending."
+      "observed_in_unfinished_batch": "Exit zero for the quadratic and prime parabolic pencils, quadratic verticals, bivariate seventh and sixth cuts, truncated central freeness, residue line, vertical all levels, unit quartic towers, all ramification, boundary disks, branch center, branch period, coordinate collisions, coordinate ends, coordinate regularity, cubic zero disk, first center products, fixed center obstruction , Gaussian pencil, generic levels, horizontal fibers, horizontal specialization and inner collision. Independent jobs with matching input manifests completed x_zero, vertical_unit_levels, vertical_one, vertical_curves, variable_zero_disk and unit_residues. Not counted in the completed 738. Input and output binding for the full 72-group run pending."
     },
     "positive_ordinary": {
       "status": "PASS_DELTA",
-      "groups": 4,
-      "plan_sha256": "b56532fc17b13d91b0ebebae1558747fc3389b9e93f5fd2e2498365720802b66",
+      "groups": 6,
+      "plan_sha256": "6e4423f703532028fdb1cff58fad288e55d31b6dcf7340e140570c89190922e9",
       "check": {
-        "groups": 4,
-        "commands": 4,
-        "plan_sha256": "b56532fc17b13d91b0ebebae1558747fc3389b9e93f5fd2e2498365720802b66",
+        "groups": 6,
+        "commands": 6,
+        "plan_sha256": "6e4423f703532028fdb1cff58fad288e55d31b6dcf7340e140570c89190922e9",
         "superseded_failures": [],
         "repeated_groups": [],
         "scope": "Command and log checks only. No certification of proof scope or source versions."
@@ -1984,19 +2020,19 @@
         "files": 2446,
         "inputs_sha256": "f52fe409becbcceffc306fa7042545cc52d89371aafd3d67f230ec9d32648c12",
         "records_sha256": [
-          "8bf858fbb753d0c3ff84555f6c14eca9d4e5b6932263e0984a01dfa8e2e9647c"
+          "5176a4f10775d96fafb4b11d05486b372e223d55c7119df8a5bb5597e5b48335"
         ]
       },
-      "scope": "3187 nodes with implicit references , maximal ordinary components and the minimal opposite stratum, 21 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 893 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
+      "scope": "3220 nodes with implicit references, maximal ordinary components, minimal opposite stratum and transpose comparisons, 21 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 895 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
     },
     "total_plan": {
       "status": "PARTIAL_REPLAY",
-      "groups": 814,
-      "commands": 816,
-      "plan_sha256": "67a316b4dbf01b56f4d9ae18040ecabf10d60c1c7f1c2ab2debf8ba2965c9d8d",
-      "completed_groups": 742,
-      "completed_commands": 744,
-      "completed_plan_sha256": "0a06b0e490387d850ac2dcb192ce2faeaf902878f07fa245ac84eaf9fac55de9",
+      "groups": 816,
+      "commands": 818,
+      "plan_sha256": "2e44338ce5b4431f475c805afd0eacc1f42faee660dd73a37f5dd1d0ff6aa23c",
+      "completed_groups": 744,
+      "completed_commands": 746,
+      "completed_plan_sha256": "b976147ef51231859a170cbe169730d20543a7171886305ddd77a8b721e8be6b",
       "scope": "Disjoint union of bound_738, positive_ordinary and 72 pending rank fifteen groups. All 2446 input files match across completed batches."
     }
   }

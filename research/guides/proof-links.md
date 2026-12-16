@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2505では八起点とスクリプト内の補助起点に次の63件を加える。
+数学版2506では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -540,19 +540,21 @@ if os.getenv('NC_P3_COMPARE'):
     check_extra(thin,Path(os.environ['NC_P3_COMPARE']).resolve())
 ```
 
-## 通常類の最大母数と正次元対称群
+## 通常類の最大母数、正次元対称群と転置比較
 
 節全体の拡張の直後に以下を続ける。全座標と固定通常分類に条件付で依存する結論と
 その周辺も探索するため、外部入力を含むこの枝を別にする。
 暗黙参照候補を含む閉包で循環と不足を検査し、
-本文まで広げても内部計算の追加は次の4群だけであることを照合する。
-全体は814群816コマンドである。新規実行又は記録との照合では
-環境変数 `NC_P3_POSITIVE` にこの4群専用の出力先を与える。
+本文まで広げても内部計算の追加は次の6群だけであることを照合する。
+全体は816群818コマンドである。新規実行又は記録との照合では
+環境変数 `NC_P3_POSITIVE` にこの6群専用の出力先を与える。
+追加した二つは verify_edge_linear_centers と verify_quadric_divisor_order。
+[転置比較の接空間](transpose-patterns.md)の独立な計算はこの群数の外で別途行う。
 `verify_terminal_orders` は内蔵の二例のみで、外部表を入力する検査は含めない。
 外部検査器・固定 as4 出典の独立な検証状況は [BASELINE](../BASELINE.md) を参照。
 
 ```python
-roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS']
+roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION']
 r97,_,_=trace(ROOT,roots97,include_statements=True)
 assert not r97['summary']['cycle']
 nodes97=r97['nodes']
@@ -564,9 +566,9 @@ p97=review_plan(roots97,extended=True)
 local97={k:c for k,c in p97.items() if k.startswith('verify_') and not k.startswith('verify_external_')}
 assert all(expanded[k]==c for k,c in local97.items() if k in expanded)
 new97={k:c for k,c in local97.items() if k not in expanded}
-assert digest(new97)=='b56532fc17b13d91b0ebebae1558747fc3389b9e93f5fd2e2498365720802b66'
+assert digest(new97)=='6e4423f703532028fdb1cff58fad288e55d31b6dcf7340e140570c89190922e9'
 all_jobs=expanded|new97
-assert digest(all_jobs)=='67a316b4dbf01b56f4d9ae18040ecabf10d60c1c7f1c2ab2debf8ba2965c9d8d'
+assert digest(all_jobs)=='2e44338ce5b4431f475c805afd0eacc1f42faee660dd73a37f5dd1d0ff6aa23c'
 assert not expand(roots97,set())
 if os.getenv('NC_P3_POSITIVE'):
     out97=Path(os.environ['NC_P3_POSITIVE']).resolve()

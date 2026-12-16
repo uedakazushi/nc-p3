@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2505。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2506。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+転置比較は零、対向二つ、四つのいずれか。四比較の部分は次元74,65,58,45の四成分の非交和で正規。七次成分自体は全AS点で滑らか。一比較以上では六成分で三枝は共通因子に沿って交わる。
+
+[転置比較](../../sections/transpose_patterns.tex)・[接空間計算](../guides/transpose-patterns.md)。
 
 最小反対階数は対称完全交叉型と可換多項式型で尽きる。両型は三切断階数六のAS部分で滑らかな開閉部分。指定辺の二行列だけで定義イデアルも復元。
 
