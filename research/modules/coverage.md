@@ -1,10 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2472。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2473。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
 
-四移動の切断を支える部分曲線で、埋込みを許す純次数四以下の被覆を統一。曲線上で接次元2以下の非恒等な四移動が曲線を固定すれば純次数は4か5、純固定曲線は直線か滑らかな二次曲線。真の部分曲線への全偏極制限は非特殊。
+一次元点グラフの純曲線上で接次元2以下なら、四移動は全体で恒等か固定長0,4,8。指定辺の相異なる九対で固定行列の階数47を確認できることがWalsh・反転の和への所属と同値。例外には曲線上のOre印が必要。
+
+[二分法](../../sections/shift_support.tex)・[恒等四移動](../../sections/global_identity_shift.tex)。
 
 [四移動](../../sections/shift_support.tex)・[被覆](../../sections/seventeen_global_cover.tex)。
 
