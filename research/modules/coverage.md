@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2468。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2469。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+連続二窓で両側の評価と三次交差内の四次元部分空間の両端支持が3以上なら、四辺を復元できる場合と両端に有理正規三次曲線が生じる場合に二分される。三次式空間の次元は20と高々10で分かれる。
+
+[二窓の次数移送](../../sections/opposite_minor_spaces.tex)・[検算](../guides/two-windows.md)。
 
 連続二窓が有限で純関係を持たなければ三次交差は高々4次元。等号なら両切断は自動的に階数6で、四辺有限性の障害は各端の長さ4の直線切断を結ぶ高々五点。
 

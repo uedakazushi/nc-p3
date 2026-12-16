@@ -29,3 +29,20 @@ python3 computations/verify_opposite_minor_spaces.py
 ~~~sh
 python3 scripts/replay_classification.py --extended --only check_rank_z_one_boundary_family --only verify_opposite_minor_spaces --run /tmp/two-windows --bind-sources cor:opposite-minor-boundary
 ~~~
+
+## 正次元での別判定とその限界
+
+両入力で両側の評価階数が全点で3以上であることを先に確かめる。三次交差内の四次元部分空間 D を使う。AS延長があれば三次交差がちょうど四次元で D に等しい。
+
+* 片方の入力（位置0から1）が全ての曲線の次数を保つと分かっているとき、D の各非零元の位置2の支持次元だけを調べてよい。3以上なら切断階数6と全辺の両側の評価条件が従う。正次元なら全次数のAS性も従う。入力の共有位置で像の一致は仮定しない。
+* 次数の仮定がないとき、D の非零元の両端の支持次元がともに3以上なら、D から位置0を代入して R₁ に送る行列の三次小行列式の空間を調べる。11次元以上なら必ず20次元で、全辺の評価と切断階数が揃う。10次元以下なら、両端の有理正規三次曲線と D 内の射影二次曲面が現れてAS延長はない。D の元の支持次元と、点を代入した D 全体の像次元は異なる。
+* 標準有限Frobenius窓なら、後者の二次曲面は反対側の三次交差の次元9と矛盾する。四辺有限の場合の全次数判定は別に残る。
+
+[本文の二分法と特殊化](../../sections/opposite_minor_spaces.tex)で使う有理数の対照は次で再現できる。
+
+~~~sh
+python3 computations/verify_window_scroll.py
+python3 scripts/replay_classification.py --extended --only verify_window_scroll --run /tmp/window-scroll --bind-sources WINDOW-TEN-TWENTY
+~~~
+
+入力は三行四列三層を最終添字が最速の順で並べた36整数。疎な特殊化は三次交差の次元だけのために使い、両側評価の条件を満たさない。別の固定例では入力二辺で全三次式が生成され、反対の二辺で片側ずつ10次元となる。四つの三次交差は順に 4,6,9,6。可換例では全て4。例外で生じる二次曲面は三次交差の射影空間にあり、AS対象の点曲面の分類からは独立である。

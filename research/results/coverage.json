@@ -50558,6 +50558,111 @@
         "date": "2026-12-12",
         "scope": "Raw positive recognition versus finite reconstruction and the additional all-degree test."
       }
+    },
+    {
+      "id": "WINDOW-PENCIL-DEGREES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一端を消す鉛筆があり各元の両端支持が3以上なら反対側のグラフに次数3,6の射を得る。",
+      "proof": "sections/opposite_minor_spaces.tex:lem:window-pencil-degrees",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Constant rank on the pencil, determinant of the kernel."
+      }
+    },
+    {
+      "id": "WINDOW-DEGREE-TRANSFER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺が曲線の次数を保ち、三次交差内の四空間で反対端の支持が3以上なら両切断階数と全評価条件が従う。入力の両辺はグラフとする。",
+      "proof": "sections/opposite_minor_spaces.tex:thm:window-degree-transfer",
+      "dependencies": [
+        "sections/opposite_minor_spaces.tex:lem:window-pencil-degrees",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Transfer of degrees, both contractions and full cuts."
+      }
+    },
+    {
+      "id": "WINDOW-ONE-EDGE-EXTENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線の次数を保つ正次元の一辺を含む二窓の延長を入力の評価と反対端の支持軌跡の余次元で決定できる。",
+      "proof": "sections/opposite_minor_spaces.tex:cor:window-one-edge-extension",
+      "dependencies": [
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic",
+        "sections/cut_serre_criterion.tex:cor:two-window-extension",
+        "sections/opposite_minor_spaces.tex:thm:window-degree-transfer",
+        "sections/septic_transport.tex:lem:one-sided-transpose"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "General four-plane and positive sufficiency."
+      }
+    },
+    {
+      "id": "SINGLE-GRAPH-TEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "六関係のグラフで両次数が異なる曲線は成分であり各側で合計次数10以下。両次数10,6はない。",
+      "proof": "sections/opposite_minor_spaces.tex:lem:single-graph-ten",
+      "dependencies": [
+        "sections/smooth_quadric_quotients.tex:prop:surface-degree-bound",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Surface bound, isolated degrees and proper five-equation section."
+      }
+    },
+    {
+      "id": "WINDOW-SCROLL-ALTERNATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "連続二窓で両側の評価と三次交差内の四次元部分空間の両端支持が3以上なら、四辺を復元できる場合と両端に有理正規三次曲線が生じる場合に二分される。三次式空間の次元は20と高々10で分かれる。",
+      "proof": "sections/opposite_minor_spaces.tex:thm:window-scroll-alternative",
+      "dependencies": [
+        "sections/opposite_minor_spaces.tex:thm:window-degree-transfer",
+        "sections/opposite_minor_spaces.tex:lem:window-pencil-degrees",
+        "sections/opposite_minor_spaces.tex:lem:single-graph-ten"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Pencils, propagation with exceptional fibers, product embedding and the two shift matrices."
+      }
+    },
+    {
+      "id": "WINDOW-SCROLL-REALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三行四列三層の一般テンソルから作る二窓は両切断階数6、三次交差次元4で純関係がなくても次数の異なる有理曲線を持つ。",
+      "proof": "sections/opposite_minor_spaces.tex:prop:window-scroll-realization",
+      "dependencies": [
+        "sections/opposite_minor_spaces.tex:thm:window-scroll-alternative"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Dimension of each excluded incidence. Specialization of the intersection matrix only."
+      },
+      "verification": [
+        "python3 computations/verify_window_scroll.py"
+      ]
+    },
+    {
+      "id": "WINDOW-TEN-TWENTY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断階数6で例外なら各端の三次式は10次元、反対の三次交差は9次元。有限Frobenius窓なら例外はない。",
+      "proof": "sections/opposite_minor_spaces.tex:cor:window-ten-twenty",
+      "dependencies": [
+        "sections/opposite_minor_spaces.tex:thm:window-scroll-alternative",
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/opposite_minor_spaces.tex:prop:window-scroll-realization"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Two Hankel blocks, nine independent coefficients and two lower bounds."
+      },
+      "verification": [
+        "python3 computations/verify_window_scroll.py"
+      ]
     }
   ]
 }
