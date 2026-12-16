@@ -49717,6 +49717,128 @@
         "date": "2026-12-12",
         "scope": "Four trace matrices, the 180 independent conormal rows and four separate transverse evaluations."
       }
+    },
+    {
+      "id": "DOUBLE-WALSH-REFLECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ滑らかな二次超曲面で残る十八点の三巡回型を実現する。",
+      "proof": "sections/double_site_walsh.tex:lem:double-walsh-reflections",
+      "dependencies": [
+        "sections/finite_curvilinear_contractions.tex:lem:double-site-deform",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-odd-bound",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-octic",
+        "sections/double_site_constants.tex:thm:double-site-high-rank",
+        "sections/double_site_constants.tex:thm:double-site-simple-discriminant"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Rational reflections, length two chart and three reductions at 1009."
+      },
+      "verification": [
+        "computations/verify_double_site_walsh.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-WALSH-INCLUSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "単純分岐因子はWalsh成分に含まれ、一般反対階数16。",
+      "proof": "sections/double_site_walsh.tex:thm:double-walsh-inclusion",
+      "dependencies": [
+        "sections/double_site_walsh.tex:lem:double-walsh-reflections",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
+        "sections/finite_two_mark_dominance.tex:cor:two-mark-open-walsh"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Lift two cycles of simple marks and verify the open conditions in the two-mark presentation."
+      },
+      "verification": [
+        "computations/verify_double_site_walsh.py"
+      ]
+    },
+    {
+      "id": "WALSH-QUOTIENT-UPPER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh閉包の一文字階数4、両切断階数6で四次中心四元の商次元の標準上界を長さ13まで満たせば全次数で標準Koszul左右AS正則。",
+      "proof": "sections/double_site_walsh.tex:prop:walsh-quotient-upper",
+      "dependencies": [
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/parallel_third_rectangle.tex:lem:parallel-residue-border"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Use the path dimension lower bounds separately in each degree before applying the border lemma."
+      }
+    },
+    {
+      "id": "DOUBLE-WALSH-REGULAR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "単純分岐因子の幾何学的一般点はAS正則。",
+      "proof": "sections/double_site_walsh.tex:thm:double-walsh-regular",
+      "dependencies": [
+        "sections/double_site_walsh.tex:thm:double-walsh-inclusion",
+        "sections/double_site_walsh.tex:prop:walsh-quotient-upper",
+        "sections/double_site_constants.tex:thm:double-site-simple-discriminant",
+        "sections/quartic_center_order.tex:thm:quartic-center-order"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Lift five quartic central elements on the constant-rank open and bound the quotient by reduction."
+      },
+      "verification": [
+        "computations/verify_double_site_walsh.py"
+      ]
+    },
+    {
+      "id": "DOUBLE-WALSH-DECOMPOSITION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "残る十八点の幾何群はS18、全標識の分解群はS2×S18、惰性群はS2、上の素因子は190。",
+      "proof": "sections/double_site_walsh.tex:thm:double-walsh-decomposition",
+      "dependencies": [
+        "sections/two_mark_monodromy.tex:thm:walsh-marks-symmetric",
+        "sections/double_site_walsh.tex:lem:double-walsh-reflections",
+        "sections/two_mark_monodromy.tex:lem:two-mark-frobenius-sign",
+        "sections/double_site_constants.tex:thm:double-site-simple-discriminant",
+        "sections/double_site_walsh.tex:thm:double-walsh-regular",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Cycle types and signs on a smooth slice, then restriction to the divisor and henselian separation."
+      }
+    },
+    {
+      "id": "FOUR-CYCLE-STABILITY",
+      "statement": "切断階数6で両側の零点が有限なら四射影サイクルの安定性から四テンソルの安定性が従う。",
+      "proof": "sections/double_site_walsh.tex:lem:four-cycle-stability",
+      "status": "proved_under_stated_hypotheses",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Segre Chow form and saturation of both six-row bases. No AS hypothesis."
+      }
+    },
+    {
+      "id": "DOUBLE-WALSH-PERIOD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "因子の幾何学的一般点は四枠で安定で、単純点の射影安定群が自明。同型を除き次元14、最小周期4で通常像に入らない。",
+      "proof": "sections/double_site_walsh.tex:cor:double-walsh-period",
+      "dependencies": [
+        "sections/double_site_walsh.tex:thm:double-walsh-regular",
+        "sections/finite_point_chart.tex:thm:finite-square-chart",
+        "sections/double_site_walsh.tex:thm:double-walsh-decomposition",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/double_site_walsh.tex:thm:double-walsh-inclusion",
+        "sections/four_window.tex:cor:period-orbits",
+        "sections/double_site_walsh.tex:lem:four-cycle-stability"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Projective frames, normal subgroup, shift and opposite product gap."
+      }
     }
   ]
 }

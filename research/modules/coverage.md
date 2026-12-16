@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2458。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2459。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺の単純分岐因子はWalsh成分に属する。一般にAS正則、安定、最小周期4、同型を除き次元14。残る十八点の群は全対称群、二十点の分解群はS2×S18。
+
+[Walsh分岐](../../sections/double_site_walsh.tex)・[検算](../guides/double-walsh.md)。
 
 長さ二の印の定数項で次元16の四成分を決定。奇行列階数26以上の補完解で次元23の成分は一つ。射影四枠で四辺が同時に単純分岐する次元74の因子を得た。
 

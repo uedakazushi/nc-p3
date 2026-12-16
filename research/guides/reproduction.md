@@ -9,6 +9,7 @@
 [固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。
 [任意の接写像](fixed-tangent-monodromy.md)で非有限辺を含む三次核の二分法と純四次への適用を検算する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[Walsh成分の分岐因子](double-walsh.md)で所属・中心商・十八点を検算する。
 [四辺の単純分岐](double-discriminant.md)で長さ二の印の定数項と判別式を検算する。
 [平面印の双線型方程式](plane-incidence.md)で非曲線状部分の次元を調べる。
 [通常像の閉包](ordinary-boundary.md)で四行の判定と七変形を確認する。
