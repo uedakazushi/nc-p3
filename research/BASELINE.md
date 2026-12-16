@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v729
+# 依存・一次文献・証明位置 — 2026-12-15 / v730
+
+## 対称一般化Weylと平方因子の割線
+
+対称一般化Weylの全次数判定と負成分への包含。平方因子可逆割線の非AS二対、全添字同型・群・通常逆像・閉性を決定。和零では反転付きトーラスに増大する。
+[一般化Weyl](../sections/graded_sign_weyl.tex)と[割線](../sections/graded_sign_square_secant.tex)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/SEMISIMPLE_DIRECT343_PURE_SQUARE_PENCIL.tex（9f3da4f80860e4d019bbc16a15f909485ab1f186、thm:direct343-pure-square-pencil）と MODULI_MIXED_FIVE_EVEN_WEYL.tex（d5d68d4fa61ad34bc12a1400fe85125ad4a423b3、thm:moduli-mixed-five-even-weyl）を参照。表示と通常側の比較に限る。全次数判定、割線の例外値・同型と負成分への包含は各節の仮定で内部証明。固定出典全体の監査は含まない。
+
 
 ## TD1と原始四乗根の通常像の合流
 

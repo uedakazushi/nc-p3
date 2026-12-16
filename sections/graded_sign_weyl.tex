@@ -1,0 +1,152 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{対称二次形式を持つ一般化Weyl表示の全次数判定}
+\label{sec:graded-sign-weyl}
+平方因子の割線で二根の和が零になると、添字群にトーラスが現れる。
+この場合と定理\ref{thm:scalar-minus-five-weyl-negative-image}の通常表示を扱うため、
+二つの作用が互いに逆となる全表示を直接判定する。
+
+\begin{theorem}\label{thm:sign-weyl-criterion}
+$E=\langle x,y\rangle,\ T\in\mathrm{GL}(E)$ とし、$f,g\in\operatorname{Sym}^2 E$
+を対称テンソルとして取る。四文字 $x,y,u,v$ 上で
+\[
+       uh=T(h)u,\qquad vh=T^{-1}(h)v\quad(h\in E),
+       \qquad uv=f,\quad vu=g
+\]
+を関係とする通常代数 $A$ が標準14641型Koszul左右AS正則となる
+必要十分条件は
+\[
+                    f=(T\otimes T)g,\qquad \det g\ne0
+\]
+である。$f,g$ の一次独立性は不要である。
+$\delta=\det T$ とすると、最高で先頭を末尾へ移す係数倍率は
+$x,y,u,v$ の順に $1,1,-\delta^2,-\delta^{-2}$ である。
+\end{theorem}
+\begin{proof}
+\paragraph{必要な整合性。}
+$uv,vu$ は $E$ と可換である。次数三の語は $E$ だけの八語と、
+$u,v$ の片方だけを右端に一、二、三個置いた計十四語で張られる。
+$f\ne(T\otimes T)g$ なら $uvu,vuv$ の二通りの積がそれぞれ
+右端 $u,v$ 一個の部分で非自明な関係を一つずつ与える。
+さらに非零の二次形式と $E$ の交換子から八語の間に少なくとも一関係があり、
+次元は十九以下となる。以下では整合性を課す。
+$g=0$ は純関係の禁止（定理\ref{thm:all-as-semistable}）に反する。
+
+\paragraph{四次テンソル。}
+関係を $R_1=uv-f,\ R_2=vu-g,\ P(h)=uh-T(h)u,\ Q(h)=vh-T^{-1}(h)v$ とする。
+$\alpha,\beta$ を $\alpha\det f+\beta\det g=0$ となるように取り、
+\[
+\begin{split}
+ W={}&\alpha R_1 R_1+\beta R_2 R_2\\
+    &+\alpha(P\otimes Q)((1\otimes T)g)
+      +\beta(Q\otimes P)((T\otimes1)g)
+\end{split}
+\]
+と置く。ここで積はテンソルの連接である。
+$\alpha\beta\ne0$ なら先頭から回す係数倍率は $E$ で一、$u,v$ で
+$\beta/\alpha,\alpha/\beta$ である。
+実際 $E$ だけの部分 $\alpha ff+\beta gg$ は完全対称である。
+隣接する中央二文字の交換差が二形式の行列式の指定の和で消えるからである。
+残りは $uvuv$ と、$i,j$ を $E$ の文字として
+$uvij,\ vuij,\ uivj$ の巡回で尽きる。それらの係数は順に
+$\alpha,-\alpha f_{ij},-\beta g_{ij},\alpha((1\otimes T)g)_{ij}$ で、
+展開して上記巡回を得る。
+よって $W$ は全隣接対で関係空間に入る。
+$\det g=0$ なら $\alpha,\beta$ の比を自由に選べ、
+$uvuv,vuvu$ の係数で少なくとも二次元の四次交叉を得るから標準型ではない。
+
+\paragraph{全次数の基底。}
+以下 $\det g\ne0$ とする。
+$g$ は基底を替えて $xy+yx$ とでき、これが $E$ と可換であることは
+$x^2,y^2$ が共に $E$ と可換なことに等しい。
+従って基底を戻しても $E$ の全対称二次式は $E$ と可換である。
+この条件だけを課した二文字環を $S$ とする。
+$S$ は $C=k[x^2,y^2,xy+yx]$ 上 $1,x,y,xy$ を基底とする自由加群である。
+実際、独立な中心変数を三個加えて $xx,yy,yx$ を直すと、重なり
+$xxx,yyy,yxx,yyx$ は一致する。中心変数を消せば $S$ に戻る。
+$T$ は $S$ の自己同型となる。
+
+$S$ の元に右から $1,u^n,v^n$（$n\ge1$）を掛けた和で $A$ は張られる。
+独立性は $S[t,t^{-1};T]$ に $u=t,\ v=g t^{-1}$ と写して分かる。
+実際、各負冪の係数には
+$\prod_{j=0}^{n-1}T^{-j}(g)$ が掛かり、これは $C$ の非零元である。
+従って $A$ はこの部分環と同型であり
+\[
+       H_A(z)=\frac{(1+z)^2}{(1-z^2)^3}\frac{1+z}{1-z}
+             =(1-z)^{-4}.
+\]
+さらにこのLaurent環で $\lambda x,\lambda y\in A$ なら $\lambda\in A$ である。
+実際、次数 $m$ の係数に $T^m(x^2),T^m(y^2)$ を掛けたものは両方とも
+$A$ の同じ次数の係数加群に入る。二つは $C$ の互いに素な一次式であり、
+係数加群は上記の一つの中心元の倍の自由加群だから主張を得る。
+
+\paragraph{線型解消。}
+$\alpha=1,\ \beta=-\delta^2$ とする。
+$W$ は関係空間の二乗で非退化である。実際、対角二項のほかは
+可逆な二つの交叉行列である。また関係が左右に全四文字を使うので
+一対三と三対一の切断も全階数である。
+三次交叉は $\dim A_3=20$ より四次元だから $W$ の第一文字の収縮が基底となる。
+この四次直線までを使う左Koszul複体を取る。最上段は $u$ の正則性で単射である。
+次の段の核に入る四係数を $a_l\in A$ とし $l$ に線型に延ばす。
+二対二の非退化性から核の条件は各関係
+$\sum r_{lj}\,lj$ に対し
+\[
+                         \sum r_{lj}\,a_l j=0
+\]
+となる。Laurent環で $\lambda=a_u u^{-1}$ と置く。
+$P(h)$ の式から $a_{T(h)}=\lambda T(h)$、次に $R_2$ から
+$a_v u=\lambda g$ であり $a_v=\lambda v$ である。
+従って全て $a_l=\lambda l$ で、前段落から $\lambda\in A$ となる。
+これで上二段は完全である。下二段は生成と表示から完全であり、
+残る中央は級数の等式で全内部次数において完全である。
+従ってKoszulで四次交叉もこの直線に等しい。
+相補切断の完全対合から双対はFrobeniusで、左右AS正則性が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:sign-weyl-torus}
+上記のAS表示で $u,v$ をそれぞれ $r,r^{-1}$ 倍する自己同型による右twistは
+$(T,g)$ を $(r^{-1}T,rg)$ に移す。
+従って各添字類に $\det T=1$ と $\det T=i$ の通常表示が共存する。
+前者の中山は二対二符号、後者は負恒等である。
+\end{corollary}
+\begin{proof}
+第二文字に逆変換を施すと $uv$ の係数は $r$、$vu$ の係数は $r^{-1}$ となる。
+従って $g$ の新しい値は $rg$ である。混合式からは $T$ が $r^{-1}T$ になる。
+平方根を選べばよく、巡回倍率から中山が従う。
+\end{proof}
+
+\begin{theorem}\label{thm:sign-weyl-negative}
+定理\ref{thm:sign-weyl-criterion}の全AS表示の添字像は負64次元成分
+$\mathcal C_-$ に入る。それらの関係表示の閉包の全標準AS点も同じである。
+\end{theorem}
+\begin{proof}
+前系により $\det T=1$ に取る。
+$\mathrm{SL}_2$ と非退化対称形式の積は既約であり、
+関係の六列は全域で独立である。従って稠密開での計算でよい。
+$T$ の固有基底を取り、$g$ の両対角項を非零とする。
+二本の軸倍率により次のようにできる。
+\[
+ T=\operatorname{diag}(t,t^{-1}),\quad
+ g=\begin{pmatrix}1&b\\ b&t^2\end{pmatrix},\quad
+ f=\begin{pmatrix}t^2&b\\ b&1\end{pmatrix}.
+\]
+二平面で同時に和差行列を掛け、四文字をその順に二進二桁の番号とする。
+上位ビットは $u,v$ の共通符号、下位ビットは二平面での同時交換に対応する。
+最高は前者で不変、後者で負となるので総文字は一である。
+六関係の色別次元は $(1,1,2,2)$ である。
+実際、初めの二本は交換され、$P(E),Q(E)$ も交換される。
+第一切断の階数もこれらに等しい。
+
+さらに語 $j_0 j_1 j_2 j_3$ に
+\[
+               (-1)^{\sum_{a<b}(j_a)_1(j_b)_0}
+\]
+を掛ける。これは四元群の非自明コサイクルによる逆捻りであり、
+固定した第一切断の各色で行と列の倍率に分かれる。
+すると二つの反対位置交換の双方で対称である。
+上記 $W$ の式で $\alpha=1,\beta=-1$ とし、全語で直接確かめられる
+（\path{research/guides/sign-weyl.md}）。
+奇数位置二つの文字に二を足せば総文字と対称性を保ち階数は $(2,2,1,1)$ となる。
+この平行移動と捻りの順を交換したときの差は各位置の文字倍率と全体倍率である。
+従って定理\ref{thm:klein-bisymmetric-irreducible}が適用できる。
+関係から添字表示への写像は標準AS域で正則なので閉包の主張も従う。
+\end{proof}

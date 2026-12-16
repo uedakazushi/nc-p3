@@ -1,0 +1,163 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{平方因子の割線で二形式の一方が可逆な場合}
+\label{sec:graded-sign-square-secant}
+固定\path{thm:direct343-pure-square-pencil}の割線のうち
+$K$ が可逆な全域を扱う。階数一の場合は定理\ref{thm:sign-td-square}である。
+対称行列 $K,Y$ の鉛筆が二つの平方直線を持てば、二平方を座標にして
+$K=I,\ Y=\operatorname{diag}(p,q)$ とでき、$p\ne q$ である。
+定理\ref{thm:sign-td-square}と同じ偶数切断、交互語の表示で
+$X=\operatorname{diag}(pq-1,1)$ とし、
+$L=(q-p)\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ とする。
+
+\begin{theorem}\label{thm:sign-square-secant-as}
+上記割線の標準Koszul左右AS正則性の必要十分条件は
+\[
+              \{p,q\}\notin\bigl\{\{0,1\},\{0,-1\}\bigr\}
+\]
+である。AS域で通常同型は順序なし対の一致である。
+\end{theorem}
+\begin{proof}
+文字 $x,y,z,w$ を順に $0,1,2,3$ とする。
+先頭二文字の切断の像は次の列で張られる。
+\[
+\begin{gathered}
+ xy-yx+(q-p)(zw+wz),\qquad x^2+z^2+w^2,\\
+ zx+p xz-yw,\quad wx+q xw+yz,\quad
+ zy-xw-qwx,\quad wy+xz+pzx .
+\end{gathered}
+\]
+二対二で $00,01,02,03,12,13$ の主小行列式は負一である。
+全支持から一文字切断は単射であり、巡回で他位置でも同じである。
+以下の有限計算は全て\path{research/guides/sign-square-secant.md}に置く。
+
+\paragraph{交叉。}
+四元群の文字番号で次数を付けると最高の総文字は一である。
+六列の左または右に一文字を付けて集めた行列は、各色で十六行十二列である。
+最高を一文字縮約した四列がそれぞれ異なる色の交叉に入るので、階数は各十一以下である。
+同様にこの四列の左右の積は各色で六十四行八列であり、色一では最高のため階数七以下である。
+それぞれ上界の大きさの小行列を取り、$\QQ[p,q,(p-q)^{-1}]$ で
+色ごとに単位イデアルを得る。よって三次と四次の交叉は四次元と一次元であり、
+定理\ref{thm:frobenius-tensor-reconstruction}の三条件を満たす。
+
+\paragraph{点と評価。}
+左評価行列の四次小行列式は全て
+\[
+         x^2=pz^2+qw^2,\qquad y^2=q(1-p^2)z^2+p(1-q^2)w^2
+\]
+で消える。右辺の退化にかかわらずこの二式は正次元の射影零点を持つ。
+よって系\ref{cor:all-rank-recognition}の正次元側が適用できる。
+三次小行列式を三次多項式として列に書くと、色ごとに五行となる。
+五次小行列式から作った各イデアルが同じ局所化で $pq,\ p^2+q^2-1$ を含む。
+従って四つの順序付き例外以外は全射である。その四点では色零の全列の階数が四である。
+これで全次数の必要十分性が従う。
+
+\paragraph{通常同型。}
+中山で前後平面が定まり、前平面の純四次 $J_0\odot xx$ により
+$x$ の直線が定まる。$X$ の第二対角項が一、交叉項が零であるため
+$y$ に加える剪断も零である。
+前平面の倍率を $(1,m)$、後平面の変換を $N$ として純四次で規格化すると、
+$X$ の第二対角項の保存から $m\det N=1$ である。
+従って $K,Y$ は $N$ の同時合同だけで変わる。両方の根は相異なり
+$K^{-1}Y$ の固有値で復元できる。交換も実現する。
+\end{proof}
+
+\begin{lemma}\label{lem:sign-square-secant-group}
+上記AS点で $D,A$ を上位、下位ビットの符号指標とする。
+$p+q\ne0$ なら添字群は $\langle D,A\rangle$ である。
+$p+q=0$ なら、$U=(x,y)$ で恒等、$V$ の基底 $z+w,z-w$ で
+偶数位置は $(r,r^{-1})$、奇数位置はその逆で作用する列を $h_r$ とすると
+\[
+ H=\{h_r\}\rtimes\langle A\rangle,\qquad
+ Ah_r A=h_{r^{-1}},\qquad \varphi(h_r)=h_{r^{-1}},\quad\varphi(A)=A
+\]
+となる。ここで $\varphi$ は一位置ずらしである。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:sign-ss-separation}の二切断の二乗と三乗から四つの対角行列を作る。
+二つの文字の間で四対角差を取ると、組 $2,3$ 以外では $p-q$ で、
+この組では $(p-q)(p+q)$ で割れ、各組で割った後の四多項式は
+上記局所化で単位イデアルを生成する（同ガイド）。
+従って同時固有空間の置換は全位置で共通であり、和が零のときだけ
+後二文字の空間が重複する。
+
+\paragraph{単純な場合。}
+三回現れることのない唯一の文字は $y$ である。
+共通置換は $y$ を固定し、
+$y$ が一回、他の一文字が三回の語から $x$ も固定する。
+実際、総文字一ならこの相手は必ず $x$ である。
+最高で $0203,0212,0313$ の三巡回を除く四十語は全て非零である。
+定理\ref{thm:sign-ss-all-fibres}の文字格子のSmith形は
+一が十一個と二、二で、対角群は上記四元である。
+$V$ に偶数位置で $i$、奇数位置で $-i$ を掛けてから二文字を交換すると
+$(p,q)$ は $(-q,-p)$ に移り、四十語は変わらない。
+従ってこの置換が自己同型となるのは和が零のときだけである。
+
+\paragraph{重複する場合。}
+$V$ が保たれ、純 $U$ 項から $x,y$ の交換もない。
+各位置で $x$ の倍率を一とし、$0001$ の四巡回から $y$ の倍率は共通の $m$ となる。
+$V$ の変換を $N_j$、交換行列を $P$ と書く。
+$UUVV$ の $J_0\otimes I$ と $xx\otimes L$ の比較から
+\[
+ N_j N_{j+1}^t=I,\qquad N_j P N_j^{-1}=mP.
+\]
+従って $m=\pm1$ であり、必要なら $A$ を用いて一とする。
+$N_j$ は $P$ の固有基底で対角かつ二周期である。
+$yVyV$ の交代形式から $\det N_j=1$ である。
+逆にこの列は $I,P$ の隣接対を保ち、反対位置の交代形式と
+$Y=p\operatorname{diag}(1,-1)$ を保つので最高を固定する。
+\end{proof}
+
+\begin{theorem}\label{thm:sign-square-secant-fibres}
+上記割線の添字同型は順序なし対をさらに同時符号で割って得られる。
+$p+q\ne0$ では通常逆像は $1,D,A,DA$ の四類である。
+$p+q=0$ では通常逆像は一点と
+\[
+                    k^\times/(r\sim r^{-1})
+\]
+の非交和である。孤立させて書いた一点は元の表示であり、
+残る類は $h_r A$ である。この表示での通常射影群は
+$r\ne\pm1$ なら一次元トーラス、$r=\pm1$ でさらに反転が加わる。
+全域で添字軌道はAS域で閉である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:sign-square-secant-group}と系\ref{cor:finite-fiber-twisted-conjugacy}を使う。
+群が四元なら捩れ共役は自明である。後者の群ではトーラス上の捩れ共役は
+トーラスの平方による移動を含む。別の剰余類ではトーラスが自明に作用し
+$A$ は反転を行うので、通常射影群とともに表示を得る。
+$D$ の右twistでは $K,L$ が同時に負となり $Y$ は保たれる。
+$V$ の $i$ 倍による合同で $(p,q)$ は $(-p,-q)$ に移る。
+
+$A$ を含む代表では各位置の基底を運んでも前後平面が保たれる。
+純 $U$ の $0001$ の巡回倍率は正一に変わる。実際、$y$ には
+位置 $j$ で $(-1)^j$ が掛かる。
+従ってこの表示が元の割線型であれば新しい正の中山平面は旧 $V$ である。
+ところが旧 $V$ での純四次の隣接像は $I,P$ の張る割線型で、
+二つの純点を持つ。これは独立な二位置の基底変更でも保たれる。
+正平面に必要な $J_0,xx$ の張る接線型とは一致しない。
+これで必要十分性が従う。
+
+最後に四十語のうち $0001$ の巡回に二、$1213$ の巡回に四、
+残りに一を付けると、各位置で各文字の出現総数が等しくなる。
+文字格子は全階数であるから命題\ref{prop:sign-td-ss-stable}の
+最小ノルムの議論で閉性が従う。和が零のときは安定群が有限ではない。
+\end{proof}
+
+\begin{corollary}\label{cor:sign-square-secant-weyl}
+$p+q=0$ の全添字像は定理\ref{thm:sign-weyl-negative}の一般化Weyl表示を持つ。
+\end{corollary}
+\begin{proof}
+$u=z+w,\ v=z-w$ とし、$A$ による右twistを取る。
+$A$ は $u,v$ を交換し、$y$ だけに負号を掛ける。
+定理\ref{thm:sign-square-secant-as}の六列を変換すると、
+$E=\langle x,y\rangle$ として定理\ref{thm:sign-weyl-criterion}の表示で
+\[
+\begin{gathered}
+ T(x)=-px-y,\quad T(y)=(1-p^2)x-py,\\
+ f=-x^2-(xy+yx)/(2p),\qquad g=-x^2+(xy+yx)/(2p)
+\end{gathered}
+\]
+を得る。実際、混合式は $ux=T(x)u,\ uy=xu+pux$ と
+$vx=(-px+y)v,\ vy=-xv+pvx$ である。
+$p\ne0,\ \det T=1$ で $f=(T\otimes T)g$ が直接成り立つ。
+全次数性はこの表示からも独立に従う。
+\end{proof}
