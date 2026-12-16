@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2502。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2503。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+基底付き通常関係は次元24。全通常類と最小周期一の添字類は各九母数、最小の構成可能座標数は各十。固定as4の通常成分表を要しない。最大成分数の内部証明には復元の比例例外が残る。
+
+[通常次元](../../sections/minus_overlap_bound.tex)・[四次商](../guides/minus-overlap-bound.md)。
 
 負恒等の一般三変数切断は滑らか既約十八次元。通常次元24以上の追加候補は三次重なりがあるか、切断像17次元で復元六式が階数四以上の一式に比例。
 
