@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2478。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2479。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二切断が階数6以下の入力で片側評価と長さ3,4の十六検査を分類。正次元で十分な12008組中、極小62組。対辺がグラフなら残る二直線の積は長さ6で次元100以上、四文字経路の八生成自由代数を与える。
+
+[十六検査](../../sections/raw_graph_covers.tex)・[検算](../../computations/verify_raw_graph_covers.py)。
 
 有限Frobenius窓の片側評価八つのうち十分な組は四辺・四位置を覆う47組で、極小は10組。三辺だけが通る有理例を構成。第一切断の両像がグラフなら第二切断の階数は6以上、等号で全辺がグラフとなる障害は二直線の積だけ。
 

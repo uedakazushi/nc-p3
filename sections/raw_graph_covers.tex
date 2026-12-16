@@ -1,0 +1,214 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二切断の上界からの全入力判定と検査の最小性}
+\label{sec:raw-graph-covers}
+任意の射影四テンソルを入力とし、二つの隣接切断の階数をともに6以下とする。
+$R_i$ は位置 $i,i+1$ への縮約像、$h_i(n)$ はこれを関係にして
+四周期に並べた二次代数の経路次元である。有限Frobenius性も一因子切断の階数も仮定しない。
+前節と同じ八検査から選んだ集合を $S$ とする。
+各辺と各位置をそれぞれ少なくとも一度調べることを被覆条件と呼ぶ。
+
+\begin{lemma}[上界からの階数等号]\label{lem:raw-cover-rank}
+$S$ が被覆条件を満たし、指定検査が全て通れば両切断の階数は6である。
+\end{lemma}
+\begin{proof}
+$R_i$ の次元を $r_i=r_{i+2}$ とすれば、
+任意の $(x,y)\in\Gamma_i$ について
+\[
+                   b_i(x)+f_{i+1}(y)\le r_{i+1}\le6
+\]
+である。$x$ と位置 $i-1$ による縮約像は $R_{i+1}$ の $y$ での評価核に入る。
+どの $\Gamma_i$ も六次元Segreの六式以下による切断なので空でない。
+
+定理\ref{thm:graph-test-covers}の八角形の議論で極小の組を見ればよい。
+混合五検査を $b_0,b_1,b_2,f_2,f_3$ として、
+$\Gamma_1,\Gamma_2$ に上式を使えば $r_2=r_3=6$ となる。
+全て前向きなら定理\ref{thm:four-forward-fibers}の証明がそのまま通る。
+実際、各点対で $b_i(x)\le3$ により前点があり、閉集合の下降列で
+被約射影像の非交和上に全射自己射を得る。
+この射は曲線を潰さず、ファイバーは線型だから逆向きも全て通る。
+よって上式の両項は3以上であり等号を得る。逆向きも同様である。
+\end{proof}
+
+\begin{theorem}[被覆検査が見落とす全入力]\label{thm:raw-cover-exception}
+被覆条件を満たす $S$ が全て通ったとする。
+四辺のグラフ条件が破れることと、ある $j\bmod4$ について
+\[
+                 b_j,\ f_{j+2}
+\]
+だけが落ちて $R_j,R_{j+1}$ が定理\ref{thm:window-scroll-alternative}の第二の場合になることは同値である。
+その場合、両検査の三次式階数は10で、残りは全て20である。
+このとき経路次元は定理\ref{thm:window-twenty-growth}で始点を
+$j$ から数えた表と漸化式で決まる。
+該当する二検査がともに指定外なら、その $j$ の例外は実在する。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:raw-cover-rank}で二切断の階数は6である。
+同じ向きの四検査が通る場合は既に済んだ。
+それ以外は回転と反転で前節の混合五検査が通る。
+補題\ref{lem:mixed-five-graph-tests}の証明で $f_0$ を得るまでには、
+全八検査への最後の移行に使った有限Frobenius性は不要である。
+実際、そこで使うのは切断の階数、縮約像の包含、単独のグラフでの次数制約と
+定理\ref{thm:opposite-graph-products}である。
+従って連続する $\Gamma_3,\Gamma_0$ の両側と位置2の両方向が揃う。
+
+ここでは $j=3$ である。一般の番号に戻すと、位置 $j+3$ による縮約像 $D$ は
+$R_j,R_{j+1}$ の三次交叉内にある。
+その両端の支持次元は位置 $j+3$ の両評価階数だから非零の縮約点で3以上で、
+特に $D$ は四次元である。定理\ref{thm:window-scroll-alternative}の
+二分法と系\ref{cor:window-ten-twenty}で結論を得る。
+語順反転は落ちる二検査の順序を交換するが、
+連続二辺の最初を改めて $j$ として元の向きで二分法を適用できる。
+命題\ref{prop:window-scroll-realization}と同系により実現も従う。
+\end{proof}
+
+\begin{proposition}[三辺だけが通る例の経路次元]\label{prop:one-edge-product-paths}
+命題\ref{prop:one-edge-product-example}の非零母数の例で
+各始点から長さ4までの経路次元は $1,4,10,20,35$ である。
+長さ5の次元は始点順に $60,56,56,60$ である。
+\end{proposition}
+\begin{proof}
+基底変換で母数1にできる。\path{computations/verify_raw_graph_covers.py}
+では同命題の行列を有理数上で再構成し、
+長さ $n-1$ の商基底に四文字を付け、長さ $n-2$ の商基底の後に置く
+六関係の像を引く。最後の位置より前の挿入は既に割られているから、
+これで全ての関係を数える。長さ4の像の階数は各45、
+長さ5では順に $80,84,84,80$ となる。
+\end{proof}
+
+\begin{theorem}[十六検査の十分な組の完全決定]\label{thm:raw-cover-tests}
+少なくとも一辺が正次元とする。八つの片側評価のほかに
+\[
+                 h_i(3)\le20,\qquad h_i(4)\le35\qquad(i\bmod4)
+\]
+の八検査を許す。この十六個から固定した部分集合を選ぶ。
+その通過が全ての入力について標準Koszul左右AS正則性と同値になるのは、
+次の二条件が成り立つとき、かつそのときに限る。
+\begin{enumerate}
+\item 選んだ片側評価 $S$ は被覆条件を満たす。
+\item $b_j,f_{j+2}$ の両方を省いた各 $j$ について、
+始点任意の四次検査か、始点が $j$ 以外の三次検査を少なくとも一つ選ぶ。
+\end{enumerate}
+等号検査でも同じである。二切断を初めから階数6に限定しても同じである。
+\end{theorem}
+\begin{proof}
+標準AS窓で必要なのは定理\ref{thm:all-as-semistable}と標準Hilbert関数から従う。
+両条件があれば定理\ref{thm:raw-cover-exception}の例外は排除される。
+実際、例外の三次、四次の行は始点 $j$ から順に
+\[
+               (20,22,25,22),\qquad(40,55,55,40)
+\]
+である。よって補題\ref{lem:raw-cover-rank}と定理\ref{thm:raw-positive-automatic}
+で全次数の結論を得る。
+
+一位置を省けば命題\ref{prop:rank-z-one-asymmetric-negative-control}と
+系\ref{cor:opposite-minor-boundary}の例、一辺を省けば
+命題\ref{prop:one-edge-product-example}と\ref{prop:one-edge-product-paths}の例が、
+いずれも全ての三次・四次検査を通る。第二条件が破れた場合は
+先の二分法の実現例が通る。これらは全て少なくとも一辺が正次元で、
+一つ以上の片側評価が階数3に届かないので非ASである。
+\end{proof}
+
+\begin{corollary}[最小の検査と個数]\label{cor:raw-cover-count}
+十分な組は $12008$ 個で、包含極小のものは四検査二組、六検査六十組である。
+経路次元を一切調べずに済むのは35組である。
+\end{corollary}
+\begin{proof}
+被覆条件を満たす47組中、同じ向きの四検査を含むのは $16+16-1=31$ 組。
+残りは混合五検査八組と、前向き一つ後ろ向き一つを省く六検査八組である。
+六検査では $f_i$ とともに省けるのは $b_{i+2}$ または $b_{i+3}$ で、
+前者の四組だけが例外を見落とす。混合五検査では省く三つが
+回転・反転を除き $f_0,f_1,b_3$ なので見落とす対はちょうど一つである。
+
+よって35組では経路検査を任意に選べて、他の12組では
+八検査のうち指定された七つを全て省く二通りだけが許されない。
+総数は $35\cdot256+12\cdot254=12008$ である。
+極小のものは一方向の四検査二組、例外を見落とさない混合六検査四組、
+混合五検査に有効な経路検査を一つ加えた $8\cdot7$ 組である。
+実際、例外を見落とす六検査は同じ対を見落とす五検査を含む。
+\path{computations/verify_raw_graph_covers.py}でも全部分集合を照合する。
+\end{proof}
+
+\begin{corollary}[全入力の入口]\label{cor:raw-cover-entry}
+正次元を仮定せず、二切断の七次小行列式が全て零であることと、
+定理\ref{thm:raw-cover-tests}の任意の十分な組の通過を確認する。
+その後、任意の指定辺が正次元ならASである。有限なら指定辺だけの
+非零純関係の不在と定理\ref{thm:finite-rank-recognition}の判定を追加すれば
+全入力の必要十分条件となる。
+\end{corollary}
+\begin{proof}
+階数の等号と例外の排除までは辺の次元を使わないので全てのグラフ条件が成立する。
+補題\ref{lem:raw-graph-polarizations}で次元が揃い、
+正次元なら定理\ref{thm:raw-positive-automatic}、
+有限なら系\ref{cor:raw-graph-two-edges}で主張を得る。
+\end{proof}
+
+\subsection{一辺を省いたときの増大の下界}
+第一切断の階数が6で $\Gamma_0,\Gamma_2$ がグラフなら、
+定理\ref{thm:opposite-graph-six}から第二切断の階数も6である。
+以下の定理ではさらに $\Gamma_1$ が二直線の積 $L_1\times L_2$ を含む場合を扱う。
+$\Gamma_3$ に対しては二位置回転すればよい。
+
+\begin{theorem}[二直線の積と自由な四文字経路]\label{thm:raw-product-growth}
+$h_3(6)\ge100$ である。さらに、四周期に折り畳んだ代数の位置2の隅には
+長さ4の元で生成される八生成自由代数が入る。
+命題\ref{prop:opposite-twisted-lines}で $L_1,L_2$ に対応する
+二平面の少なくとも一方がそのスキームの被約点なら九生成にできる。
+\end{theorem}
+\begin{proof}
+位置順に $A,B,C,D$ と書く。$L_1,L_2$ の零化二平面を $U\subset B,V\subset C$ とし、
+位置1と2の文字空間をそれぞれ $\bar B=B/U,\bar C=C/V$ にした商を取る。
+$R_1$ は消え、$R_0,R_2$ の像を
+$J_0\subset A\otimes\bar B,J_2\subset\bar C\otimes D$ とするといずれも三次元である。
+核 $K_0,K_2$ は命題\ref{prop:opposite-graph-annihilator}の三空間である。
+$J_0,J_2$ は純テンソルを含まず、$K_0,K_2$ の位置1,2の支持はそれぞれ
+$U,V$ 全体である（命題\ref{prop:opposite-twisted-lines}）。
+
+$w$ の位置2だけを商に送ると $K_0\otimes J_2$ 内の階数3の対合テンソルになる。
+実際、$R_2$ から $J_2$ に写すとき第一切断での像は $K_0$ である。
+これを $U^*$ で縮約した二空間を $X$ とする。
+他方、位置1だけを商に送った $J_0\otimes K_2$ 内のテンソルを
+$V^*$ で縮約し二空間 $Y$ を得る。並べ替えると
+\[
+ X\subset (J_2\otimes A)\cap(\bar C\otimes R_3),\qquad
+ Y\subset (D\otimes J_0)\cap(R_3\otimes\bar B).
+\]
+$X$ の非零元の $\bar C$ 側の支持次元は2である。
+一次元なら $A$ の縮約で $J_2$ に非零純関係が生じる。$Y$ も同様である。
+
+三文字 $\bar C D A$ で残る次元は $32-12-12+\dim((J_2\otimes A)\cap
+(\bar C\otimes R_3))\ge10$ で、$D A\bar B$ でも同じである。
+二次関係が $\bar B\bar C$ の境界を越えないので、長さ6の
+$D A\bar B\bar C D A$ の商は二つの商のテンソル積となり下界を得る。
+
+四文字 $\bar C D A\bar B$ では両端を先に割ると次元は $5\cdot5$ である。
+残る $\bar C\otimes R_3\otimes\bar B$ の24式の像を引く。
+写像の核は $X\otimes\bar B$ と $\bar C\otimes Y$ の二つの四空間を含む。
+その共通部分の非零元は $\bar B^*\to X$ として必ず同型である。
+階数1なら $\bar C^*$ で縮約して $Y$ に支持次元1の非零元が生じる。
+従って行列式により共通部分は高々一次元で、
+残る次元は $25-24+4+4-1=8$ 以上である。
+
+さらに共通部分の非零元は $J_2\otimes J_0$ に属する。
+$U^*\simeq X\simeq\bar B^*$ を双対化した同型 $T:U\to\bar B$ で
+$K_0$ を移すと $J_0$ に入る。実際、共通元は $X$ を与えた
+$K_0\otimes J_2$ のテンソルの $U$ にこの同型を施したもので、
+$J_2^*$ で縮約すればよい。従って $T$ は
+命題\ref{prop:opposite-twisted-lines}の証明の非零接方向であり、
+逆側でも同じである。一方が被約点なら共通部分は零となる。
+
+最後に、この四文字の繰返しの商は常に四文字商のテンソル冪である。
+独立な長さ4の元を元の隅に持ち上げると、同じ次数の語は商で既に一次独立である。
+命題\ref{prop:one-edge-product-example}の母数1の例では
+\path{computations/verify_raw_graph_covers.py}が
+三文字二組と四文字について商の次元をそれぞれ $10,10,10$ と確認する。
+\end{proof}
+
+\begin{corollary}[対辺と二始点での次数六の判定]\label{cor:raw-product-six}
+第一切断が階数6で $\Gamma_0,\Gamma_2$ がグラフ、少なくとも一辺が正次元なら
+$h_1(6),h_3(6)\le99$ は全次数の標準AS正則性の必要十分条件である。
+\end{corollary}
+\begin{proof}
+必要性は標準次元84による。十分性は定理\ref{thm:raw-product-growth}で
+残る両辺に二直線の積がないことと、定理\ref{thm:opposite-graph-products}、
+定理\ref{thm:raw-positive-automatic}から従う。
+\end{proof}
