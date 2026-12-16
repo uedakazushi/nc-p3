@@ -1,4 +1,15 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v809
+# 依存・一次文献・証明位置 — 2026-12-12 / v810
+
+## 非安定なPI点と頂点拡張の消滅
+
+非安定な全AS窓では折り畳みのPI性と中心有限性が同値。有界PI部分の非Noether点は安定部分に閉じ込められ、Noether点では共通閉軌道により指数と中心級数が一致。
+[証明](../sections/torus_pi_descent.tex)・[有限範囲の検算](guides/torus-pi-descent.md)。
+三重の場合だけ三生成二次三次元AS正則代数のNoether性を既知定理として用いる。
+Artin, Tate and Van den Bergh, *Some algebras associated to automorphisms of elliptic curves*,
+The Grothendieck Festschrift I, 1990, pp. 33–85。今回の原典再照合は未了。
+一般行列のtrace環については prime_trace_specialization と同じ有限生成性を使う。
+重み付きの両端からの経路計算と非安定部分への降下は本文で証明する。新規性は未判定。
+
 
 ## 素な特殊化と有界PI次数の検査
 
