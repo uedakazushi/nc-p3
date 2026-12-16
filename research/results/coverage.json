@@ -54191,6 +54191,97 @@
         "date": "2026-12-12",
         "scope": "Symmetric points and the volume orbit. The nil index assertion concerns only the symmetric type."
       }
+    },
+    {
+      "id": "PRIME-TRACE-DENOMINATOR",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一般の被約traceが環内にあれば一つの分母で全trace積を払え、素な特殊側では分母不要。",
+      "proof": "sections/prime_trace_specialization.tex:lem:prime-trace-denominator",
+      "dependencies": [
+        "sections/noetherian_pi_window_cutoff.tex:thm:noetherian-pi-window-cutoff"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Use only the alternating polynomial calculation in the PI criterion."
+      }
+    },
+    {
+      "id": "PRIME-TRACE-SPECIALIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "素な特殊化で被約特性多項式とPI次数を保存、中心は全基底変換と可換。",
+      "proof": "sections/prime_trace_specialization.tex:thm:prime-trace-specialization",
+      "dependencies": [
+        "sections/prime_trace_specialization.tex:lem:prime-trace-denominator",
+        "sections/noetherian_pi_window_cutoff.tex:thm:noetherian-pi-window-cutoff"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Torsion free separated algebra over a characteristic zero DVR."
+      }
+    },
+    {
+      "id": "BOUNDED-PI-SEPARATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有界Noether PI部分で指数と全中心Hilbert級数の層は開閉。一隅が素なAS点に特殊化しても変わらない。",
+      "proof": "sections/prime_trace_specialization.tex:thm:bounded-pi-separation",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/noetherian_pi_window_cutoff.tex:thm:noetherian-pi-window-cutoff",
+        "sections/prime_trace_specialization.tex:thm:prime-trace-specialization"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Geometric fibers, no flatness assumption outside the AS locus."
+      }
+    },
+    {
+      "id": "TRACE-SHORT-WORDS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "行列代数の長さを標準語の部分語数で評価。",
+      "proof": "sections/prime_trace_specialization.tex:lem:trace-short-words",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Includes reducible images, no claim of optimality."
+      }
+    },
+    {
+      "id": "CUBIC-PI-CUTOFF",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "頂点指数上限uのNoether PI正則判定は経路長64u³以下で足り、中心級数も復元可能。",
+      "proof": "sections/prime_trace_specialization.tex:thm:cubic-pi-cutoff",
+      "dependencies": [
+        "sections/onesided_parameter_cutoff.tex:thm:onesided-parameter-cutoff",
+        "sections/prime_trace_specialization.tex:thm:bounded-pi-separation",
+        "sections/central_stabilizer_strata.tex:cor:polynomial-pi-window-cutoff",
+        "sections/prime_trace_specialization.tex:lem:trace-short-words",
+        "sections/central_stabilizer_strata.tex:thm:central-stabilizer-strata",
+        "sections/noetherian_pi_window_cutoff.tex:thm:noetherian-pi-window-cutoff"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Uniform estimate, not a smaller cutoff for every individual component."
+      },
+      "verification": [
+        "research/guides/prime-trace-specialization.md"
+      ]
+    },
+    {
+      "id": "WALSH-PRIME-CENTER-CHECK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh成分で一隅が素なAS特殊化における頂点指数と全中心Hilbert関数の保存。",
+      "proof": "sections/prime_trace_specialization.tex:cor:walsh-prime-center-check",
+      "dependencies": [
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/main_regular_specialization.tex:thm:main-regular-specialization",
+        "sections/prime_trace_specialization.tex:thm:bounded-pi-separation",
+        "sections/noetherian_pi_window_cutoff.tex:thm:noetherian-pi-window-cutoff"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Use generic input only. The finite-edge prime test uses the Noether descent argument in the proof."
+      }
     }
   ]
 }

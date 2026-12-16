@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2508。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2509。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有界Noether PI部分で頂点指数と全中心Hilbert級数の値は有限個で各層は開閉。一隅が素なAS特殊化でも保存される。指数上限uの検査を経路長64u³以下に短縮。
+
+[素な特殊化](../../sections/prime_trace_specialization.tex)。
 
 二ブロック対称型の全形式環を決定。反対階数6の全通過成分と枝数が判明。対称型では三ブロック以上でのみ周囲が非被約で冪零指数は3。
 
