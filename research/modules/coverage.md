@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2517。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2518。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+任意の通常成分交叉の添字像は射影四乗の位数が7以下の表示だけで尽きる。全所属と一回のtwistの隣接先を同時に保つ。
+
+[通常交叉](../../sections/graded_intersection_anchors.tex)。
 
 通常成分の特殊ファイバー次元を二つの群次元の跳躍で評価。全てで通常類が有限となる条件は一般の通常射影群が有限であること。支配31成分のうち19成分が該当。
 
