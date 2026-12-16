@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2456。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2457。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限非対称窓の非曲線状部分は射影四枠で次元74以下。二つの平面型の全方向を十六変数ずつの双線型方程式にまとめ、方向別の次元計算を経ずに一般点の曲線状性を再証明。
+
+[平面印](../../sections/plane_kernel_incidence.tex)・[検算](../guides/plane-incidence.md)。
 
 通常像の閉包を全AS点で判定。増分は全て安定な周期一から到達する。増分の閉包で共鳴二重対を通る大域成分は二つ、全面値が負一の閉軌道を通るのは五つ。後者に有限閉代表の二成分を同定した。
 

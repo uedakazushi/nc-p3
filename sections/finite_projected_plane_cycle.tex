@@ -420,6 +420,8 @@ $m=0$ で次元零なら斉次性により除いた原点以外に解がない�
 従って $18-r-\rk H\ge b$ の各階数層で所要の上界が従う。
 \end{proof}
 
+\input{../sections/plane_kernel_incidence}
+
 \begin{theorem}[一般の接次元二の印は三重根型]
 \label{thm:plane-cycle-triple-only}
 一般に四辺有限・両反対非同定のAS成分の幾何学的一般点で、
@@ -427,12 +429,18 @@ $m=0$ で次元零なら斉次性により除いた原点以外に解がない�
 \end{theorem}
 \begin{proof}
 定理\ref{thm:tangent-edge-forty-three}と定理\ref{thm:tangent-binary-cubic}により
-単根型と二重根型を除けばよい。定理\ref{thm:plane-cycle-dependent}より
+単根型と二重根型を除けばよい。
+系\ref{cor:finite-component-dimension-bound}で射影次元は75以上なので、
+定理\ref{thm:plane-joint-dimension}で従う。
+\end{proof}
+
+\begin{proof}[各方向での独立な次元検査による別証]
+定理\ref{thm:plane-cycle-dependent}より
 反対二対は従属する。$m=0,l=0$ なら各辺の二関係の包に純テンソルがあり、
 有限辺に反する。実際、両型で $x_i x_{i+1}$ が入る。
 純関係の排除は定理\ref{thm:finite-cubic-separators}の証明冒頭を参照。
 
-$k_0=b$ を固定する。前補題の次元に非零行列の倍率 $m$ と、
+$k_0=b$ を固定する。補題\ref{lem:plane-cycle-dependent-dimensions}の次元に非零行列の倍率 $m$ と、
 $\alpha_0=1$ とした後の $\alpha_1$ の一つを戻す。
 補完の自由度は高々 $b$ である。定理\ref{thm:plane-cycle-dependent}と同じ枠を使い、
 射影窓の像次元は
@@ -578,17 +586,24 @@ $(\lambda_0,\mu_0,\ldots,\lambda_3,\mu_3)=(1,2,\ldots,8)$ と取る。
 ここでの例がAS窓に延びることは必要ない。
 \end{proof}
 
-\begin{theorem}[一般の有限点スキームは曲線状]
-\label{thm:finite-generic-curvilinear}
-一般に四辺有限・両反対非同定のAS成分の幾何学的一般点で、
-点スキームの全局所環は $k[z]/(z^n)$ 型である（幾何学的一般点の体を $k$ とした）。
+\begin{theorem}[非曲線状な全点の次元上界]
+\label{thm:finite-noncurvilinear-bound}
+四辺有限、両反対非同定のAS窓のうち、点環に接次元2以上の局所因子があるものは、
+射影四枠で閉包の次元が74以下である。全中央支持4が破れるか
+各局所Hilbert関数の最大値のうち一つでも3以上なら73以下である。
 \end{theorem}
 \begin{proof}
-接次元の上界2と定理\ref{thm:plane-cycle-triple-only}により三重根型を除けばよい。
-定理\ref{thm:plane-cycle-dependent}と同じく各印の持上げを固定して
+中央支持の例外は系\ref{cor:finite-generic-no-opposite-zero}を使う。
+全中央支持4で局所Hilbert関数の最大値が3以上のときは、
+定理\ref{thm:tangent-edge-forty-three}で一辺の像が次元43以下である。
+定理\ref{thm:all-isolated-edge-descent}の主束の二枠を戻して73以下となる。
+残る印は接次元2で最大値2だから定理\ref{thm:tangent-binary-cubic}を使える。
+単根型と二重根型では定理\ref{thm:plane-joint-dimension}で足りる。
+三重根型を扱う。
+補題\ref{lem:plane-cycle-lift}の三行行列の導出と同じく印の持上げを固定して
 $\alpha_0=1$ とする。倍率を戻した $M_i$ の十二成分と $t$、
 さらに八定数で21パラメーターから始める。
-前二補題により係数条件の余次元を $d$ とすれば各層で $k_0-d\le3$ となる。
+補題\ref{lem:plane-triple-coefficients}と\ref{lem:plane-triple-graph}により係数条件の余次元を $d$ とすれば各層で $k_0-d\le3$ となる。
 
 射影枠の60次元を加えるとき、少なくとも十次元が繊維に入る。
 四位置で補う列の独立な倍率と、それぞれに $y$ 方向の列の倍を足す変更がある。
@@ -599,6 +614,18 @@ $\alpha_0=1$ とする。倍率を戻した $M_i$ の十二成分と $t$、
 接平面上の印を法とする変換、法方向の倍率と接方向への加算で
 これらの自由度を区別できる。
 従って射影窓の像次元は高々
-$21+3+60-10=74$ で、一般点には達しない。
-局所環は有限で接次元が高々1だから結論を得る。
+$21+3+60-10=74$ である。
+\end{proof}
+
+\begin{theorem}[一般の有限点スキームは曲線状]
+\label{thm:finite-generic-curvilinear}
+一般に四辺有限・両反対非同定のAS成分の幾何学的一般点で、
+点スキームの全局所環は $k[z]/(z^n)$ 型である（幾何学的一般点の体を $k$ とした）。
+\end{theorem}
+\begin{proof}
+系\ref{cor:finite-component-dimension-bound}で射影次元は75以上だから、
+定理\ref{thm:finite-noncurvilinear-bound}により局所環は有限で接次元が高々1である。
+極大イデアルが単項なので結論を得る。
+単根型と二重根型については定理\ref{thm:plane-cycle-triple-only}の別証でも
+同じ排除ができる。
 \end{proof}

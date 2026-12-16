@@ -22176,15 +22176,19 @@
       "statement": "Every planar mark at the geometric generic point of a four-finite asymmetric AS component has triple root tangent cubic and local length at least six.",
       "proof": "sections/finite_projected_plane_cycle.tex:thm:plane-cycle-triple-only",
       "dependencies": [
-        "PLANE-CYCLE-DEPENDENT-DIMENSIONS",
-        "PLANE-CYCLE-DEPENDENT",
-        "TANGENT-BINARY-CUBIC",
-        "TANGENT-EDGE-FORTY-THREE",
-        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-edge-forty-three",
+        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-binary-cubic",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/plane_kernel_incidence.tex:thm:plane-joint-dimension",
+        "sections/finite_projected_plane_cycle.tex:thm:plane-cycle-dependent",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-dependent-dimensions",
+        "sections/finite_projected_plane_cycle.tex:prop:plane-cycle-equations",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-simultaneous"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Restore all scales, the opposite coefficient and the affine completion bound. Both root types have projective image dimension at most seventy-four."
+        "date": "2026-12-12",
+        "scope": "Two alternative proofs with the projective lower bound stated separately."
       },
       "verification": [
         "computations/verify_plane_cycle_dependent.py"
@@ -22227,14 +22231,13 @@
       "statement": "Every local ring of the finite point scheme is curvilinear at the geometric generic point of every generically four-finite asymmetric AS component.",
       "proof": "sections/finite_projected_plane_cycle.tex:thm:finite-generic-curvilinear",
       "dependencies": [
-        "PLANE-TRIPLE-GRAPH",
-        "PLANE-CYCLE-TRIPLE-ONLY",
-        "FINITE-GENERIC-SUPPORT-DEFECT",
-        "FINITE-GENERIC-EDGE-STABILIZER"
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
+        "sections/finite_projected_plane_cycle.tex:thm:finite-noncurvilinear-bound",
+        "sections/finite_projected_plane_cycle.tex:thm:plane-cycle-triple-only"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Subtract ten frame freedoms including the radical translations. The projective image bound is seventy-four."
+        "date": "2026-12-12",
+        "scope": "Use the locus bound and the affine lower bound after projectivization. The former chart proof is retained for comparison."
       }
     },
     {
@@ -49563,6 +49566,72 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Wall supports and two distinct central pencil lines, reciprocal cross ratio, exceptional parameters."
+      }
+    },
+    {
+      "id": "PLANE-JOINT-KERNEL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "単根型と二重根型の補完核の各次元条件を十次元の共通核を除いた32行16列の行列により上から評価。",
+      "proof": "sections/plane_kernel_incidence.tex:lem:plane-joint-kernel",
+      "dependencies": [
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-filtration",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-simultaneous"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Three block rows and specialization at fixed normal matrices."
+      }
+    },
+    {
+      "id": "PLANE-JOINT-INCIDENCE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二つの双線型入射の次元は16。単根型で両組非零なら15以下。",
+      "proof": "sections/plane_kernel_incidence.tex:lem:plane-joint-incidence",
+      "dependencies": [
+        "sections/plane_kernel_incidence.tex:lem:plane-joint-kernel"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Degree six leading monomials, codimensions of the two projections and rational pencil."
+      }
+    },
+    {
+      "id": "PLANE-JOINT-DIMENSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全中央支持4の四辺有限AS窓で局所Hilbert関数の最大値2の平面印が単根型または二重根型なら四枠像次元74以下。",
+      "proof": "sections/plane_kernel_incidence.tex:thm:plane-joint-dimension",
+      "dependencies": [
+        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-binary-cubic",
+        "sections/finite_projected_plane_cycle.tex:prop:plane-cycle-equations",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-lift",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-simultaneous",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/plane_kernel_incidence.tex:lem:plane-joint-kernel",
+        "sections/plane_kernel_incidence.tex:lem:plane-joint-incidence"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Free normal scales and the remaining ratio on the small-kernel strata."
+      }
+    },
+    {
+      "id": "FINITE-NONCURVILINEAR-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限・両反対非同定のAS窓で点環に接次元2以上の局所因子があれば射影四枠像次元74以下。中央支持欠損または局所Hilbert関数に3以上があれば73以下。",
+      "proof": "sections/finite_projected_plane_cycle.tex:thm:finite-noncurvilinear-bound",
+      "dependencies": [
+        "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
+        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-edge-forty-three",
+        "sections/isolated_linear_completion.tex:thm:all-isolated-edge-descent",
+        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-binary-cubic",
+        "sections/plane_kernel_incidence.tex:thm:plane-joint-dimension",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-lift",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-triple-coefficients",
+        "sections/finite_projected_plane_cycle.tex:lem:plane-triple-graph"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All point strata, edge torsor, triple root chart and ten frame parameters."
       }
     }
   ]
