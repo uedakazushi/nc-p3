@@ -83,9 +83,9 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2485では八起点とスクリプト内の補助起点に次の47件を加える。
+数学版2486では八起点とスクリプト内の補助起点に次の49件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
-全673群675コマンドを新規に実行する場合は、未使用の出力先を
+全674群676コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
 `--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
 初回からの全実行と過去の固定入力に対する検算の差分照合は区別する。
@@ -112,7 +112,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -120,7 +120,7 @@ print(report['summary'])
 assert not report['summary']['cycle']
 plan = review_plan(seeds, extended=True)
 print(len(plan), sum(map(len,plan.values())), digest(plan))
-assert digest(plan) == 'bdb8942e603b20bace647fc5b94bdfe111f08937c15bbdf439f6cb783cac7411'
+assert digest(plan) == '98baf7bdeeff3207bfa13441d0717e603026967e39a6d516738c363d64c09723'
 if os.getenv('NC_P3_RUN'):
     out = Path(os.environ['NC_P3_RUN']).resolve()
     assert not out.exists()
@@ -132,7 +132,7 @@ PY
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,510ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,519ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 
@@ -189,4 +189,41 @@ PY
 
 ```sh
 python3 scripts/replay_classification.py --only verify_klein_two_doublets --bind-sources --run /tmp/ncp3-two-doublets
+```
+
+## 九つの有限切断の検算
+
+`sections/nine_finite_sections.tex` の次数と重複度の読み方を独立に照合する。
+階数6以下の次数は行列式と長方形のSchur多項式のWeyl次元積を比較する。
+後半は補題の小例であり、AS成分そのものの係数展開ではない。
+
+* 非平坦な場合には単項式環 $k[X,t,q,Y]=k[u^4,u^3v,uv^3,v^4]$ を使う。
+  $tq=XY,\ t^3=X^2q,\ q^3=Y^2t$ より原点のファイバーは
+  $1,t,q,t^2,q^2$ で張られ、各指数は $X,Y$ のいずれかを引くと半群を外れるので長さ5。
+  標準次数の錐で射影の核は錐と原点でしか交わらない。
+  一般階数は $t^4=X^3Y$ の $Y$ に関するEisenstein判定から4で、
+  $t+2q$ のノルム式の零根からも重複度4を得る。
+* 尖点曲線 $(r^2,r^3,0)$ と直線 $(0,0,z)$ には
+  $x+a y+a^2 z=s a^3$ を施し、$x+b y+b^2 z$ で分離する。
+  独立変数 $a,b,s$ 上では四根は相異なり、$s=0$ で原点への寄与は順に2と1。
+  尖点曲線のもう一つの交点は除外される。
+
+```sh
+python3 - <<'PY'
+from fractions import Fraction
+from math import prod
+import sympy as S
+N = S.Matrix(10,10,lambda i,j:S.binomial(25+j-i,15)).det()
+assert N == prod(Fraction(10+j-i,j-i) for i in range(1,11)
+                 for j in range(11,17)) == 495184044896651882705920
+X,Y,t,T,a,b,s,r = S.symbols('X Y t T a b s r')
+H = S.cancel(S.resultant(t**4-X**3*Y,T-t-2*t**3/X**2,t))
+assert H == T**4-8*X*Y*T**2+8*X**2*Y**2-X**3*Y-16*X*Y**3
+assert H.subs({X:0,Y:0}) == T**4 and S.discriminant(H,T) != 0
+F = S.resultant(r**3+r**2/a-s*a**2,T-r**2-b*r**3,r)
+G = T-s*a*b**2
+assert S.cancel(F.subs(s,0)-T**2*(T-1/a**2+b/a**3)) == 0
+assert G.subs(s,0) == T and S.gcd(F*G,S.diff(F*G,T),T) == 1
+print(N**2, 'PASS')
+PY
 ```

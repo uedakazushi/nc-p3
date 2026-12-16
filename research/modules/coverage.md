@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2485。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2486。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+十七成分の全所属と各被約成分の局所重複度を九つの有限代数の特性多項式で決定。共通チャートでは有理関数体上で各97変数以下。全射影閉包を判別する十七多項式の構成と次数上界も証明。
+
+[九切断と十七多項式](../../sections/nine_finite_sections.tex)・[一般被約性](../../sections/local_component_test.tex)。
 
 指定四重直線商の全AS持上げの同型と成分所属を決定。対称層は共鳴Bの零根、可換二導分の独立層は符号を除く一母数で全通常表示を計算。Jordan重複を含む残りは三変数判定と量子二平面。
 

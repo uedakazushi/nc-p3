@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-12 / 数学版2485・構成第6版。
+2026-12-12 / 数学版2486・構成第6版。
 
 ## 目的と最初の作業
 
@@ -9,7 +9,7 @@
 
 1. 最新mainと作業差分を確認し、他者の変更を保持する。
 2. `research/plan_ja.tex`、`AGENTS.md` を読み、下記で現在の課題を確認する。
-3. この再開指示の受領によりSTATEを `active` に更新し、数学研究に入る。
+3. STATEを `active` とし、研究を進める。
 
 ```sh
 python3 scripts/research_context.py status
@@ -27,8 +27,8 @@ Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ
 **全17成分の直接証明は sections/seventeen_global_cover.tex。**
 階数15は rank_fifteen_signed_lines、Walsh全根は walsh_ordinary_fibers。
 十七AS成分と各周期1点を認証済み。CP=Walshを階数16の完成曲線で証明し、固定as4の38/38終端の全indexed像を十七成分で被覆した。全通常CY像は十一既知成分で被覆する。
-全点判定は global_as_orbits、positive_rank_recognition、edge_twelve_quotient。全通常表示は shift_tori.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。全交叉は sections/higher_incidence.tex。被約有限で一次Ext次元2なら反転。共鳴は resonant_orbit_specializations。
-Cloud Codexが分類本体の主担当として証明・計算・文献・原稿・保存を自律的に進める。
+全点判定は global_as_orbits、positive_rank_recognition、edge_twelve_quotient。所属と重複度は nine_finite_sections。全通常表示は shift_tori.tex。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。全交叉は sections/higher_incidence.tex。被約有限で一次Ext次元2なら反転。共鳴は resonant_orbit_specializations。
+Cloud Codexが研究・原稿・保存を単独で担う。
 AGENTS.mdの「関連研究からの成果受け入れ」に従い、通常の保存・再開時に最新mainの外部入力を確認。検査 research/guides/proof-links.md、正規元は negative_normal_degrees。
 
 ## 大域課題に必要な入力の選択

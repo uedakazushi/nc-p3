@@ -29323,17 +29323,15 @@
     {
       "id": "SEVENTEEN-GENERIC-REDUCED",
       "status": "proved_under_stated_hypotheses",
-      "statement": "The adjacent minors scheme is generically smooth along each of the seventeen AS components under the fixed assumptions.",
+      "statement": "The adjacent minors scheme is generically smooth along each of the seventeen AS components, using the intrinsic witnesses.",
       "proof": "sections/local_component_test.tex:thm:seventeen-generic-reduced",
       "dependencies": [
-        "SEVENTEEN-GLOBAL-COVER",
+        "SEVENTEEN-DIRECT-COVER",
         "INTRINSIC-POISSON-CONE",
         "SIXFOLD-FIVE-ORBITS",
         "RECTANGLE-UNRESTRICTED-COMPONENTS",
-        "THIRTEENTH-SMOOTH-SIXTY-FIVE-COMPONENT",
-        "FOURTEENTH-OPEN-ORBIT-COMPONENT",
-        "FIFTEENTH-CONJUGATE-OPEN-ORBIT-COMPONENT",
-        "SEVENTEEN-DISTINCT-AS-COMPONENTS",
+        "sections/septic_component_closure.tex:thm:septic-component-closure",
+        "sections/intrinsic_elliptic_splits.tex:thm:intrinsic-elliptic-splits",
         "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice",
         "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
         "sections/split_line_component_incidence.tex:thm:split-line-component-incidence",
@@ -29341,8 +29339,8 @@
         "sections/isolated_split_component.tex:thm:isolated-split-component"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Full Pfaffian differential on horizontal forms over Q, generic points of the extended Rees ring and the other eleven smooth witnesses."
+        "date": "2026-12-12",
+        "scope": "Pfaffian differential and extended Rees proof retained. The last five components use the internal septic rank 190 and smooth order-three and order-four elliptic splits."
       },
       "verification": [
         "python3 computations/verify_poisson_generic_smoothness.py",
@@ -52272,6 +52270,98 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Three-variable tests for the differential Ore class including Jordan, distinct closed quantum representatives and separation by pullback membership."
+      }
+    },
+    {
+      "id": "MOMENT-FINITE-PROJECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "独立な評価点で切る一次式により無限遠と指定点の接錐を避ける有限射を作れる。連動する右辺の一般の切断は横断的。",
+      "proof": "sections/nine_finite_sections.tex:lem:moment-finite-projection",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Moment-curve projection, incidence dimensions and separability at simple nonzero roots."
+      }
+    },
+    {
+      "id": "MOMENT-NORM-MULTIPLICITY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限切断での追加一次式の特性多項式は特殊化でき、指定点での零根の重複度はその局所重複度に等しい。",
+      "proof": "sections/nine_finite_sections.tex:lem:moment-norm-multiplicity",
+      "dependencies": [
+        "sections/nine_finite_sections.tex:lem:moment-finite-projection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Integrality, completion at the image, the local generic ranks and reduction of the maximal ideal."
+      }
+    },
+    {
+      "id": "NINE-FINITE-SECTIONS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "標準AS点で九次元値の有限切断と孤立五成分の照合により全通過成分と各局所重複度が決まる。各方程式系は有理関数体上で97変数以下。",
+      "proof": "sections/nine_finite_sections.tex:thm:nine-finite-sections",
+      "dependencies": [
+        "sections/local_component_test.tex:thm:local-component-syzygy-test",
+        "sections/global_as_orbits.tex:thm:one-slot-isomorphisms",
+        "sections/nine_finite_sections.tex:lem:moment-finite-projection",
+        "sections/nine_finite_sections.tex:lem:moment-norm-multiplicity",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/local_component_test.tex:thm:seventeen-generic-reduced",
+        "sections/global_as_orbits.tex:thm:global-component-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Schur blocks, Wronskian compression, generic ranks, non-AS factors and isolated components."
+      }
+    },
+    {
+      "id": "NINE-SECTIONS-SKIP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "軌道次元と周囲接次元で九切断の候補を省略でき、横断切片に移すと切断母数数が軌道次元分減る。",
+      "proof": "sections/nine_finite_sections.tex:cor:nine-sections-skip",
+      "dependencies": [
+        "sections/local_component_test.tex:cor:local-component-compression",
+        "sections/nine_finite_sections.tex:thm:nine-finite-sections"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Etale local product and additivity on equidimensional reduced branches."
+      }
+    },
+    {
+      "id": "SEVENTEEN-UNIVERSAL-NORMS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断の十七AS成分の射影閉包の所属と重複度を判定する十七斉次多項式を九つの有限代数から構成できる。次数和は階数6行列多様体の次数の平方以下。",
+      "proof": "sections/nine_finite_sections.tex:thm:seventeen-universal-norms",
+      "dependencies": [
+        "sections/nine_finite_sections.tex:thm:nine-finite-sections",
+        "sections/nine_finite_sections.tex:lem:moment-finite-projection",
+        "sections/global_as_orbits.tex:thm:global-as-recognition",
+        "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
+        "sections/local_component_test.tex:thm:seventeen-generic-reduced",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/nine_finite_sections.tex:lem:moment-norm-multiplicity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Generic cone projection in a common chart, primitive elements, AS recognition, geometric factorization and degree bound."
+      }
+    },
+    {
+      "id": "UNIVERSAL-SECTION-COMPRESSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全AS入力に共通の所属・重複度検査も各97変数以下で構成できる。孤立五成分の別判定を使えば一変数因数分解も不要。",
+      "proof": "sections/nine_finite_sections.tex:cor:universal-section-compression",
+      "dependencies": [
+        "sections/nine_finite_sections.tex:thm:seventeen-universal-norms",
+        "sections/nine_finite_sections.tex:thm:nine-finite-sections",
+        "sections/nine_finite_sections.tex:lem:moment-norm-multiplicity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Independent pivot parameters, linear projection on the chart and rank-specific norm products."
       }
     }
   ]
