@@ -1,0 +1,156 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{補方向二次の直交行列と二つの通常軌道の合流}
+\label{sec:graded-signed-low}
+第\ref{sec:graded-signed-high}節と同じ記号で $[U222]=[2222]=0$ とする。
+$[U2U2]$ は可逆対称なので $S=xy+yx$ とできる。
+以下 $M=[UU22]$ とする。
+
+\begin{proposition}\label{prop:signed-low-table}
+全ての表示で
+\[
+ M=P,\quad M^t S M=l S,\qquad
+ [UUUU]=lR^t S R+PT^t+TP^t,\quad
+ R=\begin{pmatrix}lA&lB&lD&lE\\ C&F&lG&lH\end{pmatrix}
+\]
+と取れる。$M=P$ は二文字の係数としての等式である。
+$M$ は対角 $(1,l)$ または反対角 $(a,l/a)$ にできる。
+$T=(u,v,w,j)^t$ とし、八係数のうち次に記すもの以外を零とする。
+\begin{enumerate}
+\item 対角、$l=-1$ では $T$ は交代、八係数は全て零。
+対角、$l=1$ では $D=F$ は任意、$v=w,\ u+j=F^2$。
+\item 反対角では $a=1$ でのみ $A$、$a=l$ でのみ $H$ を任意とできる。
+$l=a=1$ なら $v=w=AH/2$、それ以外は
+\[
+ (a^2-1)u=(a^2-1)j=0,\qquad w=a^2v,\qquad (a^4+l)v=0 .
+\]
+\end{enumerate}
+全表示はAS正則であり、射影群に非自明な単冪はない。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:signed-high-pivots}で $20,21$ を消去する。
+主小行列は $l S$、$02,12$ との交叉は $lM$ なので $M^tSM=lS$ である。
+$22$ の残りは $M$ で $t$ の倍率によって $P$ にできる。
+等方直線の置換から対角か反対角で、対角なら $x,y$ の逆倍率で指定形にする。
+$02,12$ の残りが $P$ の倍数となる条件は
+\[
+ \begin{pmatrix}A&D&lC&G\\B&E&lF&H\end{pmatrix}-M^t S R
+           \quad\text{の両行が }kP^t\text{ に入ること}
+\]
+である。
+対角では $z\mapsto z+p x+o y$ により $l=-1$ では $(B,C)$ に
+$(o+p,o-p)$、$l=1$ では $(A,H)$ に $(2p,2o)$ を加えて消す。
+上式から $C=G,\ B=E,\ D=F=lD$ を得る。
+残りの二条件から $l=-1$ では $A=H=0$、
+$l=1$ では $B=C=0$ となる。
+反対角では上式は
+\[
+\begin{gathered}
+ (a-1)A=(a-l)H=0,\quad B=a C,\quad E=aG,\\
+ (a^2+1)l C=(a+l)D,\qquad (a^2+1)G=(a+1)F
+\end{gathered}
+\]
+となる。実際、同じ加法により $(C,D)$ は
+$p(l(a+l),a^2+1)/a$、$(G,F)$ は $o(a+1,a^2+1)/a$ だけ変わる。
+いずれも方向ベクトルは零にならないので両組を消せる。
+残る純四次に前節の巡回条件を代入すると記載の式となる。
+逆も同じ消去で従う。単冪なら二つの等方直線上で恒等、
+残る加法は今の一意性から自明である。
+\end{proof}
+
+\begin{lemma}\label{lem:signed-low-limits}
+対角の $l=1$ と反対角の $a=1$ は全て補方向次数三以上の閉包に入る。
+反対角の $a=l=-1$ も同様である。
+\end{lemma}
+\begin{proof}
+最後の行は $x,y$ の交換で $a=1$ になる。
+$\xi=[U222]=(r,h)^t$ を加え $[2222]=2lrh$ とし、$l=-1$ では $rh=0$ とする。
+同じ二軸で消去すると $22$ と $02,12$ の直交条件は
+\[
+                 M^t S\xi=l\xi
+\]
+である。実際、$22$ と $20,21$ の交叉は $l\xi^t$、
+$02,12$ との交叉は $\xi^t$ である。
+$P$ を $M$ の列表示から $R^t S\xi$ を引いたものに変え、
+$q$ は特殊値を指定して平方根を取る。可逆性は零の近くで保たれる。
+$02,12$ の消去後の両行は前命題の当該三行ではもともと零である。
+
+反対角、$l=-1,a=1$ なら $\xi=(s,0)^t$ として $P,T$ はそのままでよい。
+$l=1$ なら対角でも反対角でも $\xi=(s,s)^t$ とする。
+$P$ は対称のままで、$lR^t S R$ は対称二文字同士または
+$01,10$ の対称積である。後者を含めて
+$L=[UUUU]$ に必要な条件は $T$ を対称として $L_{00,11}=L_{01,10}$ だけである。
+$P$ の非零成分を使って $T$ の一係数を解き直せる。
+従って全ての特殊値で補方向次数を上げられる。
+\end{proof}
+
+\begin{theorem}\label{thm:signed-stationary-total}
+三重符号の定スペクトル成分は通常側で二十一である。
+補方向二次で新たに加わるのは次の二軌道の閉包に限る。
+\[
+\begin{array}{c|c|c|c}
+ l&M&T&q\\\hline
+ -1&xx-yy&xy-yx&i\\
+  1&-xy-yx&xx+yy&1
+\end{array}
+\]
+両軌道は添字保持で同型である。
+通常全体の下界は二百二十四となる。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:signed-low-table}と補題\ref{lem:signed-low-limits}で残る反対角で、
+$a^2\ne1$ なら $x,y$ の逆倍率は最高を保つ。
+補題\ref{lem:top-character-spectral-twist}から中山特性多項式が動く。
+従って定スペクトル成分の一般点にはならない。
+残る反対角は $l=1,a=-1$ である。
+$x,y$ の倍率を $b,c$ とし最高を $bc$ で割ると $u,j$ の倍率は $b^2,c^2$、
+交換で $q$ の符号も変わる。対角 $l=-1$ では共通倍率で交代係数を規格化し、
+$x\mapsto i y,\ y\mapsto -i x$ で $q$ の符号を変える。
+従って各行は記載の一稠密軌道を持ち、射影群は有限である。
+
+補題\ref{lem:graded-local-root}によりこの二点の変形は前節と同様に
+同じ半単純中山で調べられる。孤立文字の四乗非零の閉包は
+定理\ref{thm:signed-positive-pure-count}より十五次元軌道の有限和の閉包であり、
+別の十五次元軌道へは達しない。$S$ を局所的に固定すれば
+$M^tSM=lS$ と $M^tS\xi=l\xi$ は次数を上げる変形にも必要である。
+両行で $M^t S-lI$ は可逆なので $\xi=0$、従って $[2222]=0$ である。
+対角と反対角の間は移らず、反対角では $u,j$ が非零のため $a=-1$ に留まる。
+従って両閉包は成分である。定理\ref{thm:signed-high-count}と合わせて
+$8+11+2=21$ を得る。
+
+最後に $\gamma^2=i$ とする。第一行の最高の四位置で
+下の各行を指数にして $\gamma$ の冪を掛け、偶数位置だけ $x,y$ を交換する。
+\[
+ \begin{pmatrix}
+ 2&6&0&7\\6&6&0&1\\6&2&0&7\\2&2&0&1
+ \end{pmatrix}.
+\]
+結果は第二行の最高の負となる。実際、$U^4$ の八語、$U^2z^2$ の十二語、
+$U^2t^2$ の十二語の係数は、交換先の係数と元の係数の比の指数が
+四位置の和に四を加えたものに法八で一致する
+（\path{research/guides/signed-triples.md}）。
+各表示で最高の四つの隣接像が関係を与えるから四周期に延長して結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:signed-low-finite-comparison}
+前定理の二軌道の通常射影群は順に $\mu_2^2,\mu_2^3$ である。
+固定as4の三重符号有限群定理の二つの追加軌道がこの二つに当たる。
+従って両者の添字像は $\mathcal C_{65}$ の滑らかな点である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:signed-low-table}の正規化を保つには $z$ を固定して
+$x,y$ の倍率と交換だけを調べればよい。
+$q$ の符号から交換はできず、$t$ の倍率は符号である。
+第一行では $P$ から二倍率は等しく、$T$ からその平方は一である。
+第二行では二倍率は独立な符号である。
+
+切断の像のうち第一行の偶数部は
+$xx-yy,\ xz+zy,\ yz-zx,\ zz+tt+xy-yx$、
+奇数部は $tx-i yt,\ ty-i xt$ である。
+$y\mapsto-i y$ とし $z,t$ に順に平方が $-i,i$ である倍率を掛ける。
+第二行の偶数部は
+$xy+yx,\ xz-zx,\ yz-zy,\ zz+tt+xx+yy$、
+奇数部は $tx+xt,\ ty-yt$ なので $x,y$ を交換し $t\mapsto i t$ とする。
+これらが固定\path{MODULI_TRIPLE_SIGNED_FINITE.tex}の二表示である。
+補題\ref{lem:triple-filtered-exceptional-images}の滑らかさの結論を適用する。
+ここでの滑らかさは通常側についての主張ではない。
+\end{proof}
