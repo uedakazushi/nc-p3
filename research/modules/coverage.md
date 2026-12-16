@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2438。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2439。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+六次点曲線は非被約・非局所平面でも二次曲面に入らず、三次四式で定義される。滑らかな一点の反対縮約から追加仮定なしに三割線条件を得る。
+
+[六次](../../sections/sextic_cubic_generation.tex)・[検算](../guides/sextic-cubics.md)。
 
 有限辺の二十印の検証で、四色の三角形を法四の加法で記述。抽象的な位数はちょうど22a+12b。射影配置では十一点以上が共面になり、総数を使わず三次評価に反する。
 

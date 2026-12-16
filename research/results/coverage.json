@@ -12851,11 +12851,12 @@
         "ORBIT-RESIDUAL-GENUS",
         "sections/rational_quartic_exclusion.tex:thm:rational-quartic-exclusion",
         "sections/binary_sextic_exclusion.tex:cor:point-curve-high-coverage",
-        "sections/line_component_as_test.tex:thm:line-component-as-test"
+        "sections/line_component_as_test.tex:thm:line-component-as-test",
+        "sections/quintic_septic_connection.tex:cor:sextic-plane-section"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "No shared trisecant, complete degree and multiplicity counts, pairwise incidence lengths, including concurrent intersections. Use the direct skew exclusion in both partitions. No general point assumption. Include nonreduced common trisecant divisors."
+        "date": "2026-12-12",
+        "scope": "No shared trisecant, complete degree and multiplicity counts, pairwise incidence lengths, including concurrent intersections. Use the direct skew exclusion in both partitions. No general point assumption. Include nonreduced common trisecant divisors. Also use the plane section obstruction for the integral quartic."
       }
     },
     {
@@ -12866,11 +12867,12 @@
       "dependencies": [
         "SEXTIC-THREE-PIECE-REDUCTION",
         "SEXTIC-CONORMAL-TRISECANT",
-        "sections/curve_graph_pure_exclusion.tex:thm:curve-graph-pure-exclusion"
+        "sections/curve_graph_pure_exclusion.tex:thm:curve-graph-pure-exclusion",
+        "sections/quintic_septic_connection.tex:cor:sextic-plane-section"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Rank two on both smooth conics by the product span and multidegree. Scheme plane section and length one on each line, including concentration at the node."
+        "date": "2026-12-12",
+        "scope": "The plane section equals the specified conic as a scheme. Apply the general plane section obstruction."
       }
     },
     {
@@ -32841,18 +32843,20 @@
     {
       "id": "SEXTIC-CONORMAL-TRISECANT",
       "status": "proved_under_stated_hypotheses",
-      "statement": "For a degree six lci point curve off quadrics in a two-sided graph window, opposite rank two generically on every component at a smooth base point gives a Cartier divisor of length two spanning a contained line or an exact trisecant.",
+      "statement": "For any degree six point curve in a standard finite Frobenius window with both graph conditions, at any smooth base point the opposite matrix has generic rank two on every component and its rank drop cuts a Cartier divisor of length two spanning a contained line or an exact trisecant.",
       "proof": "sections/quintic_septic_connection.tex:thm:sextic-conormal-trisecant",
       "dependencies": [
         "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
         "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
         "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
         "SEPTIC-OPPOSITE-ZERO",
-        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor"
+        "sections/opposite_curve_divisor.tex:thm:opposite-curve-divisor",
+        "sections/sextic_cubic_generation.tex:lem:curve-opposite-generic-two",
+        "sections/sextic_cubic_generation.tex:thm:sextic-no-quadric"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "No reducedness assumption. Two divided kernels lift locally, determinant lies in product ideal, conormal bundle has rank two even on nonreduced divisor."
+        "date": "2026-12-12",
+        "scope": "The length two Cartier divisor forces embedding dimension at most two on its support. Only there is a free rank two conormal module needed."
       }
     },
     {
@@ -47913,6 +47917,65 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Even order, explicit regular completions and one alternating eight-cycle per color."
+      }
+    },
+    {
+      "id": "CURVE-OPPOSITE-GENERIC-TWO",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純点曲線の一点を固定した反対縮約は、特異点とその四移動を通る直線の場合を除き、各整成分で一般階数二。",
+      "proof": "sections/sextic_cubic_generation.tex:lem:curve-opposite-generic-two",
+      "dependencies": [
+        "sections/line_component_as_test.tex:thm:line-component-as-test",
+        "sections/curve_mark_duality.tex:cor:four-automatic-curve-marks",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Projection by three relations, product dimension five and the nonzero rank two diagonal relation on each line."
+      }
+    },
+    {
+      "id": "CURVE-OPPOSITE-CUBIC-GENERATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純点曲線の空間を張る純部分曲線上で固定点に対し各一般階数が二なら、族の反対三次式はその点で局所イデアルを生成する。",
+      "proof": "sections/sextic_cubic_generation.tex:prop:curve-opposite-cubic-generation",
+      "dependencies": [
+        "sections/sextic_cubic_generation.tex:lem:curve-opposite-generic-two"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Use the family over the full subscheme and the ideal modulo its maximal-ideal multiple, including nilpotent coefficients."
+      }
+    },
+    {
+      "id": "SEXTIC-NO-QUADRIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両側点条件の標準有限Frobenius窓の一次元六次点グラフはどの位置でも二次制限が同型。三行四列の一次行列の最大小行列式が斉次イデアルを生成する。",
+      "proof": "sections/sextic_cubic_generation.tex:thm:sextic-no-quadric",
+      "dependencies": [
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
+        "sections/plane_cubic_mark_normality.tex:thm:plane-cubic-mark-normality",
+        "sections/sextic_cubic_generation.tex:lem:curve-opposite-generic-two",
+        "sections/sextic_cubic_generation.tex:prop:curve-opposite-cubic-generation",
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Residual plane cubic, cone class group, generation at a point of a (2,4) divisor, and Hilbert–Burch."
+      }
+    },
+    {
+      "id": "SEXTIC-PLANE-SECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ六次で、一般に重複度一の不変な被約平面二次曲線だけを平面が切る配置は、可約なら二直線交換の下で存在しない。",
+      "proof": "sections/quintic_septic_connection.tex:cor:sextic-plane-section",
+      "dependencies": [
+        "sections/quintic_septic_connection.tex:thm:sextic-conormal-trisecant"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Intersection lengths on each component of a split conic, including a double point at the node."
       }
     }
   ]

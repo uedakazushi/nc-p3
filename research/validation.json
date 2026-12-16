@@ -1,35 +1,37 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2438,
+  "mathematical_version": 2439,
   "organization_revision": 6,
-  "scope": "有限辺の二十印の検証で、四色の三角形を法四の加法で記述。抽象的な位数はちょうど22a+12b。射影配置では十一点以上が共面になり、総数を使わず三次評価に反する。",
+  "scope": "六次点曲線は非被約・非局所平面でも二次曲面に入らず、三次四式で定義される。滑らかな一点の反対縮約から追加仮定なしに三割線条件を得る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限辺の二十印の検証で、四色の三角形を法四の加法で記述。抽象的な位数はちょうど22a+12b。射影配置では十一点以上が共面になり、総数を使わず三次評価に反する。"
+    "note": "六次点曲線は非被約・非局所平面でも二次曲面に入らず、三次四式で定義される。滑らかな一点の反対縮約から追加仮定なしに三割線条件を得る。"
   },
-  "source_baseline": "research/BASELINE.md v738",
+  "source_baseline": "research/BASELINE.md v739",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/nine_extension_graphs.tex:lem:nine-color-translation",
-      "sections/nine_extension_graphs.tex:thm:nine-additive-blocks",
-      "sections/nine_extension_graphs.tex:cor:nine-block-plane"
+      "sections/sextic_cubic_generation.tex:lem:curve-opposite-generic-two",
+      "sections/sextic_cubic_generation.tex:prop:curve-opposite-cubic-generation",
+      "sections/sextic_cubic_generation.tex:thm:sextic-no-quadric",
+      "sections/quintic_septic_connection.tex:cor:sextic-plane-section"
     ],
-    "checked": "有限辺での生成点、軸の次元下界と上界、被約性を用いる場所、九相手取得後の仮定を照合。局所四型の全探索を再実行し、三部の加法表示、逆構成と八閉路を検算。九相手取得以前の全補題の独立再証明は含まない。",
+    "checked": "六次の階数と局所生成を余接空間の一次近似に頼らず確認。二重平面、錐、非被約母線と長さ二の非被約因子を含む。七次検出の階数四排除を再計算。高次数の全補題の独立再証明は含まない。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Adjacent colors force the same translation in every column.",
-      "Local types, the common neighbors of a degree-three pair, extension cycles, and independent sums in three variables.",
-      "Even order, explicit regular completions and one alternating eight-cycle per color."
+      "Projection by three relations, product dimension five and the nonzero rank two diagonal relation on each line.",
+      "Use the family over the full subscheme and the ideal modulo its maximal-ideal multiple, including nilpotent coefficients.",
+      "Residual plane cubic, cone class group, generation at a point of a (2,4) divisor, and Hilbert–Burch.",
+      "Intersection lengths on each component of a split conic, including a double point at the node."
     ],
-    "retained_not_reexecuted": "4997 earlier results preserved. Three new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
+    "retained_not_reexecuted": "5000 earlier results preserved. Four new results, three earlier records revised. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -116,14 +118,14 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "有限辺での生成点、軸の次元下界と上界、被約性を用いる場所、九相手取得後の仮定を照合。局所四型の全探索を再実行し、三部の加法表示、逆構成と八閉路を検算。九相手取得以前の全補題の独立再証明は含まない。"
+      "scope": "六次の階数と局所生成を余接空間の一次近似に頼らず確認。二重平面、錐、非被約母線と長さ二の非被約因子を含む。七次検出の階数四排除を再計算。高次数の全補題の独立再証明は含まない。"
     },
     {
-      "command": "Shell blocks in research/guides/nine-additive.md",
+      "command": "Shell blocks in research/guides/sextic-cubics.md",
       "result": "PASS",
-      "scope": "Local enumeration, additive tables, forced edges and eight-cycles. Separate from the eight-root plan.",
+      "scope": "Determinant, divisor classes, Hilbert numerator and two Chow calculations. Separate from the eight-root plan.",
       "digests_sha256": [
-        "808425e9c44729fa355c1f005b56a0d38a25902bbb429f4c2bb60bf8f2297c8d"
+        "a28dba895df80506d70c8b4a231a73bb2a535172ed9685f9af1504a042da9e58"
       ]
     },
     {
@@ -144,49 +146,40 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "4997 prior IDs retained, one alternative proof extended. 5000 distinct results."
+      "scope": "5000 prior IDs retained, three prior records revised. 5004 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1840 nodes, 1275 records, no cycle detected. Recursive statement review with supplementary roots, 2307 nodes, 1637 records, 20 section links. Separate context links and negative controls for the run checker."
-    },
-    {
-      "command": "Review plan in research/guides/nine-additive.md",
-      "result": "PASS",
-      "scope": "Alternative finite proofs: 440 groups, 442 commands. 439 jobs match the combined internal review. Directly executed the remaining enumeration.",
-      "plan_sha256": "42551e8c11e324c259a24775987665bfe976184408fd9d2686f8ee6d4f311775"
+      "scope": "Eight roots, 1844 nodes, 1279 records, no cycle detected. Recursive statement review with supplementary roots, 2311 nodes, 1641 records, 20 section links. Separate context links and negative controls for the run checker."
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Four colors, additive description, inverse and coplanarity (4 pages), plan (5 pages), notes (239 pages). External references omitted in sectional build.",
+    "scope": "Generation, quadrics and trisecants (5 pages), plan (5 pages), notes (239 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:finite-no-four-on-line",
-      "cor:nine-six-without-trisecants",
-      "cor:two-simple-marks-exist",
-      "lem:seven-directions-no-neighbors",
-      "thm:finite-cubic-separators",
-      "thm:finite-cut-point-pairings",
-      "thm:finite-generic-reduced",
-      "thm:full-fifteen-component",
-      "thm:nine-ext-identification",
-      "thm:two-mark-all-four",
-      "thm:two-mark-cross-ext",
-      "thm:two-mark-delta-one",
-      "thm:two-mark-line-triangle",
-      "thm:two-mark-trisecant",
-      "thm:walsh-full-component"
+      "cor:four-automatic-curve-marks",
+      "cor:point-curve-high-coverage",
+      "cor:septic-opposite-zero",
+      "lem:orbit-residual-genus",
+      "thm:line-component-as-test",
+      "thm:opposite-curve-divisor",
+      "thm:plane-cubic-mark-normality",
+      "thm:point-graph-curve-degree",
+      "thm:pure-curve-defect",
+      "thm:rational-quartic-exclusion",
+      "thm:septic-linear-syzygy",
+      "thm:skew-lines-sextic-exclusion"
     ],
-    "visual_review": "Scoped builds pp. 1–4.",
-    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2438."
+    "visual_review": "Scoped builds pp. 1–5.",
+    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2439."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5000,
-    "current_description": "既存4997件を保持、新規3件。"
+    "result_count": 5004,
+    "current_description": "既存5000件を保持、新規4件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -197,7 +190,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2438,
+    "version": 2439,
     "status": "CURRENT_BOUND_EXTENDED_PASS",
     "primary": {
       "groups": 502,
@@ -786,7 +779,7 @@
       }
     },
     "proof_attachment_review": {
-      "scope": "2207 reachable theorem, lemma, proposition and corollary labels with source in the expanded index. Nine require a named proof. Eleven theorem headings fixed. Also linked the lower bound to the second completion and its rank eight collision. Attachment does not prove correctness or detect every implicit input.",
+      "scope": "2211 reachable theorem, lemma, proposition and corollary labels with source in the expanded index. Nine require a named proof. Eleven theorem headings fixed. Also linked the lower bound to the second completion and its rank eight collision. Attachment does not prove correctness or detect every implicit input.",
       "status": "PASS_SCOPED",
       "first_pass": [
         "thm:algebraic-nine",
