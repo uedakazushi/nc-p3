@@ -17,5 +17,18 @@ c を 1 増やした差が厳密な微分を与える。双対数の定数段と
 その一次変化の検査であり、全次数の正則性は[曲線上の評価列](../../sections/elliptic_reversible_pencil.tex)による。
 
 [全AS交叉](../../sections/reflection_period_separation.tex)の全点で三次元二次曲面の階数は3。
-二つの不変因子の結論は鉛筆パラメータ上の開近傍に限る。
-全交叉でのスキーム構造や各特別点の消滅次数には別の証明が要る。
+
+## 全次数での判定
+
+[二次双対の行列表示](../../sections/reflection_matrix_detection.tex)で次の範囲を扱う。
+
+- 反対階数8で整、節点環状、二枝・三枝加法型の鉛筆では、二次双対の全経路を検出できる。四次中心は非自明二捩れで5次元、その他は3次元である。四枝加法型・非被約型にはこの検出を適用しない。
+- 反転とWalshの全AS交叉では曲線は整または節点環状である。上の節点の一次計算を使わず、第二束を動かして全点で一次性を確認できる。
+- 頂点直線の逆像は滑らかな曲線の二捩れ商、一節点曲線、または二直線の環である。したがって四次分岐式の頂点直線への制限は零でない。
+- [被約な二成分の和の完備局所環](../../sections/reflection_clean_intersection.tex)で次数ごとの交換子の対角形を得る。四辺有限なら[全階数スキーム](../../sections/reflection_local_equations.tex)でも成立する。他の成分を含む全体への延長は別問題である。
+
+```sh
+python3 scripts/replay_classification.py --extended --only verify_reflection_center_rank --bind-sources --run build/center-rank thm:reflection-all-center-factors
+```
+
+これは既存の節点例との照合である。新しい全次数の証明は、評価核の単純性と二つの多重次数によるEuler数の比較、双対数上の束の復元、二単純の分岐の排除を使う。

@@ -50169,6 +50169,128 @@
         "date": "2026-12-12",
         "scope": "Vertical branch exclusion, divisibility at height one and contraction of the obstruction."
       }
+    },
+    {
+      "id": "REFLECTION-MATRIX-DETECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転の整・節点環状・二枝三枝加法型で二次双対の全経路を二行二列の乗法表示で検出できる。",
+      "proof": "sections/reflection_matrix_detection.tex:lem:reflection-matrix-detection",
+      "dependencies": [
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-all-as",
+        "sections/elliptic_reversible_pencil.tex:thm:elliptic-pencil-integral-boundary",
+        "sections/elliptic_reversible_pencil.tex:prop:elliptic-pencil-polygons",
+        "sections/additive_pencil_boundary.tex:thm:additive-degree-balance",
+        "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Evaluation bundles, their simplicity, two complementary multidegrees and the Euler characteristic of the generated subsheaf."
+      }
+    },
+    {
+      "id": "REFLECTION-CENTER-EXACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "上記反対階数8の全鉛筆で四次中心は二捩れなら5次元、他は3次元。無限位数なら全中心は二元の二次Veroneseである。",
+      "proof": "sections/reflection_matrix_detection.tex:thm:reflection-center-exact",
+      "dependencies": [
+        "sections/reflection_matrix_detection.tex:lem:reflection-matrix-detection",
+        "sections/walsh_center_deformations.tex:thm:reflection-three-products",
+        "sections/additive_pencil_boundary.tex:thm:additive-degree-balance",
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/positive_pi_four.tex:cor:walsh-all-regular"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Segre factors of the arrow representation and the filtration by the two central quadrics."
+      }
+    },
+    {
+      "id": "REFLECTION-CENTER-ALL-TRANSVERSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転とWalshの全AS交叉で第二束を動かす鉛筆空間上の二不変因子はともに二捩れの局所方程式である。",
+      "proof": "sections/reflection_matrix_detection.tex:thm:reflection-center-all-transverse",
+      "dependencies": [
+        "sections/reflection_period_separation.tex:thm:reflection-walsh-all-intersection",
+        "sections/walsh_center_deformations.tex:thm:reflection-center-invariants",
+        "sections/reflection_matrix_detection.tex:thm:reflection-center-exact",
+        "sections/reflection_matrix_detection.tex:lem:reflection-matrix-detection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Ordered ruling recovery over the dual numbers, independent of the pencil."
+      }
+    },
+    {
+      "id": "REFLECTION-CENTER-VERTEX",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "整な二捩れ鉛筆で射影中心の頂点直線の逆像は二次Picardの二捩れ商（節点では両端を貼る）で、二単純の被覆を復元できる。",
+      "proof": "sections/reflection_matrix_detection.tex:thm:reflection-center-vertex",
+      "dependencies": [
+        "sections/walsh_center_deformations.tex:cor:walsh-reflection-center-conic",
+        "sections/reflection_matrix_detection.tex:lem:reflection-matrix-detection",
+        "sections/walsh_all_centers.tex:thm:walsh-all-quartics",
+        "sections/positive_pi_four.tex:cor:walsh-all-regular",
+        "sections/reflection_matrix_detection.tex:thm:reflection-center-exact",
+        "sections/positive_pi_four.tex:thm:small-index-norm"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Degree of the determinant bundle, endpoint comparison and the vertex index bound."
+      }
+    },
+    {
+      "id": "WALSH-NO-BRANCH-SMOOTH-AXIS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh中心の特異曲線で完備局所形がA1と滑らかな曲線の積なら二単純を区別する拡大はそこで不分岐。",
+      "proof": "sections/reflection_matrix_detection.tex:lem:walsh-no-branch-smooth-axis",
+      "dependencies": [
+        "sections/positive_pi_four.tex:cor:walsh-all-regular",
+        "sections/minimum_central_characters.tex:prop:smooth-azumaya",
+        "sections/walsh_center_deformations.tex:thm:walsh-center-lift",
+        "sections/central_cut_index_and_transverse_type.tex:thm:central-cut-transverse-a-one",
+        "sections/walsh_transverse_orbits.tex:thm:walsh-transverse-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Purity on the regular double cover, descent and split sign representations over the Laurent series field."
+      }
+    },
+    {
+      "id": "REFLECTION-CENTER-POLYGON",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "節点環状二捩れ鉛筆で頂点逆像は多重次数 (2,2) なら整な一節点、他は二直線が二点で横断する。",
+      "proof": "sections/reflection_matrix_detection.tex:thm:reflection-center-polygon",
+      "dependencies": [
+        "sections/reflection_matrix_detection.tex:thm:reflection-center-vertex",
+        "sections/reflection_matrix_detection.tex:lem:reflection-matrix-detection",
+        "sections/reflection_matrix_detection.tex:lem:walsh-no-branch-smooth-axis"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Two orbits of multidegrees, branch points and the two triangular limits."
+      }
+    },
+    {
+      "id": "REFLECTION-ALL-CENTER-FACTORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反転とWalshの全AS交叉で被約二成分の和の完備局所環上、長さ4nの中心交換子の非零非単元の対角成分は全てWalshの局所方程式で、零列数は2n+1。",
+      "proof": "sections/reflection_matrix_detection.tex:thm:reflection-all-center-factors",
+      "dependencies": [
+        "sections/reflection_clean_intersection.tex:thm:reflection-clean-intersection",
+        "sections/positive_pi_four.tex:cor:walsh-all-regular",
+        "sections/walsh_center_deformations.tex:thm:walsh-center-lift",
+        "sections/reflection_matrix_detection.tex:thm:reflection-center-all-transverse",
+        "sections/walsh_center_deformations.tex:thm:walsh-center-obstruction",
+        "sections/walsh_center_deformations.tex:cor:walsh-reflection-center-conic",
+        "sections/reflection_matrix_detection.tex:thm:reflection-center-vertex",
+        "sections/reflection_matrix_detection.tex:thm:reflection-center-polygon",
+        "sections/walsh_center_deformations.tex:thm:reflection-three-products",
+        "sections/reflection_local_equations.tex:thm:reflection-full-local-ring"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Casimirs of the transverse bracket, relative geometric integrality and the reduced union local ring."
+      }
     }
   ]
 }
