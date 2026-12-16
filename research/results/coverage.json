@@ -50753,6 +50753,127 @@
       "verification": [
         "python3 computations/verify_twisted_cubic_residual.py"
       ]
+    },
+    {
+      "id": "TWISTED-DOMAIN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次超曲面でAS正則であるための必要十分条件は (e²−b²)(e²−h²)≠0。",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-domain",
+      "dependencies": [
+        "sections/twisted_cubic_residual.tex:thm:twisted-cubic-residual",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Two annihilator planes, rank one conic obstruction and absence of constant-kernel lines."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_domain.py"
+      ]
+    },
+    {
+      "id": "TWISTED-DOMAIN-SITES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次超曲面上のAS点の孤立部分はA,Eの非零個数だけの単点。純部分は三次曲線にe=0のときだけ割線を追加。",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-domain-sites",
+      "dependencies": [
+        "sections/twisted_cubic_residual.tex:thm:twisted-cubic-residual",
+        "sections/twisted_cubic_residual.tex:thm:twisted-embedded-six",
+        "sections/twisted_cubic_two.tex:thm:twisted-domain"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Disjoint divisors, common roots, tangent directions and the residual length bound."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_domain.py"
+      ]
+    },
+    {
+      "id": "TWISTED-DOMAIN-ORBITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二次超曲面の全AS軌道は射影三係数と孤立長で決まり、孤立長2,1,0の射影安定群は順に四元Klein群、位数2、トーラス正規化群。",
+      "proof": "sections/twisted_cubic_two.tex:cor:twisted-domain-orbits",
+      "dependencies": [
+        "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-orbits",
+        "sections/twisted_cubic_two.tex:thm:twisted-domain",
+        "sections/twisted_cubic_two.tex:thm:twisted-domain-sites",
+        "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-normal"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Unique cubic, projective simultaneous changes, stabilizers and rotation."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_domain.py"
+      ]
+    },
+    {
+      "id": "TWISTED-DOMAIN-COMPLETE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純部分が有理正規三次である全AS窓は二次超曲面のe非零の許容軌道と例外一類。接次元は2以下で周期は1か4。",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-domain-complete",
+      "dependencies": [
+        "sections/twisted_cubic_two.tex:cor:twisted-domain-orbits",
+        "sections/twisted_cubic_two.tex:cor:twisted-cubic-all-connection",
+        "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-normal",
+        "sections/twisted_cubic_two.tex:thm:twisted-domain",
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic",
+        "sections/twisted_cubic_two.tex:thm:twisted-domain-sites"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Elimination of the maximal tangent case and the remaining six-term tensor."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_domain.py"
+      ]
+    },
+    {
+      "id": "TWISTED-DOMAIN-COMPONENTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純有理正規三次で周期4ならWのみ、周期1ならBWとBの二類、通常逆像はそれぞれ2類、1類。",
+      "proof": "sections/twisted_cubic_two.tex:cor:twisted-domain-components",
+      "dependencies": [
+        "sections/twisted_cubic_two.tex:thm:twisted-domain-complete",
+        "sections/all_component_periods.tex:thm:all-component-period-sets",
+        "sections/septic_component_closure.tex:prop:twisted-ribbon-component-closure",
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/four_window.tex:thm:finite-projective-graded-fiber",
+        "sections/twisted_cubic_two.tex:cor:twisted-domain-orbits"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Period support, local dimension, exceptional Jacobian rank and shift conjugacy."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_domain.py"
+      ]
+    },
+    {
+      "id": "TWISTED-DOMAIN-LIMITS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "純有理正規三次での半安定軌道の真の特殊化は孤立長1から0への同一射影三係数の変形のみ。孤立長2は安定。",
+      "proof": "sections/twisted_cubic_two.tex:thm:twisted-domain-limits",
+      "dependencies": [
+        "sections/twisted_cubic_two.tex:thm:twisted-domain-complete",
+        "sections/twisted_cubic_two.tex:thm:twisted-cubic-two-normal",
+        "sections/twisted_cubic_two.tex:cor:twisted-domain-orbits",
+        "sections/twisted_cubic_two.tex:thm:twisted-domain-sites",
+        "sections/edge_weight_limits.tex:thm:edge-binary-limits",
+        "sections/edge_stability_test.tex:thm:edge-stability-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Four simple tangent jumps, all permutations and four extra words, closed orbits and one strict specialization."
+      },
+      "verification": [
+        "python3 computations/verify_twisted_cubic_domain.py"
+      ]
     }
   ]
 }

@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2470。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2471。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+純部分が有理正規三次の全AS点は射影三係数と孤立長の族および例外一類。周期4ならWのみ、周期1の二類はBWとBで通常逆像は順に2類と1類。二次超曲面全体のAS条件も決定。
+
+[全軌道](../../sections/twisted_cubic_two.tex)・[検算](../guides/two-windows.md)。
 
 二窓の例外では全点で切断階数6、共有位置は長さ20で交わる二本の有理六次。経路次元は長さ3以降四段ごとに20倍。有理正規三次の点グラフでは埋込み点も残余六点の平面切断で回収できる。
 
