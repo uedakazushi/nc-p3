@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2450。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2451。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全AS域で通常像は非閉。中山を負恒等に固定しても周期1から2へ跳ぶ。二重二次曲線の全鉛筆で周期1部分の閉包四成分、跳びの四母数と混合像の正規化（非零写像域）を決定。
+
+[周期の跳び](../../sections/ribbon_period_boundary.tex)・[検算](../guides/ribbon-boundary.md)。
 
 異なる二中心の七次成分に収まる通常39成分を内部で決定。添字像19種、閉包18種。周期1部分は閉じた五成分の和で、全交叉と交換型像の正規化を決定。
 
