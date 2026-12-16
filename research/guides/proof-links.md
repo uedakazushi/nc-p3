@@ -83,9 +83,9 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2488では八起点とスクリプト内の補助起点に次の52件を加える。
+数学版2489では八起点とスクリプト内の補助起点に次の53件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
-全674群676コマンドを新規に実行する場合は、未使用の出力先を
+全677群679コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
 `--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
 初回からの全実行と過去の固定入力に対する検算の差分照合は区別する。
@@ -112,7 +112,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -120,7 +120,7 @@ print(report['summary'])
 assert not report['summary']['cycle']
 plan = review_plan(seeds, extended=True)
 print(len(plan), sum(map(len,plan.values())), digest(plan))
-assert digest(plan) == '98baf7bdeeff3207bfa13441d0717e603026967e39a6d516738c363d64c09723'
+assert digest(plan) == 'bc23cbb47943503cfcf505e983763a38570dbfba783ba0e1f73a33eb76ad4003'
 if os.getenv('NC_P3_RUN'):
     out = Path(os.environ['NC_P3_RUN']).resolve()
     assert not out.exists()
@@ -132,7 +132,7 @@ PY
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,528ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,539ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 
@@ -297,15 +297,15 @@ PY
 * ファイルをまたぐ候補では、階数一の曲面排除・曲線次数・五次、次数18の余因子と母線、
   階数14の幾何学的還元・境界の結論を照合する。
   滑らかな判別式の相手平面については
-  [独立交換子](../../sections/marked_cubic_linear_system.tex)の安定束の議論と
+  [非被約基点の消去](../../sections/marked_companion_plane_reconstruction.tex)と[独立交換子](../../sections/marked_cubic_linear_system.tex)の安定束の議論と
   [可換二平面](../../sections/marked_commuting_plane_fibers.tex)が楕円曲線と二次曲線を与える。
   [二捩れの交叉](../../sections/elliptic_two_torsion_crossing.tex)で使う二成分の局所模型は
   [二元障害での交叉](../../sections/binary_component_crossing.tex)にある。
 
 下のコマンドで八起点と補助起点を含む計画に加わる19群を検査する。
-二つの補助モジュールは指定した呼出元で実行する。
+四基点の随伴行列と二元の反対行列式も独立に比較する。二つの補助モジュールは指定した呼出元で実行する。
 新規実行には `NC_P3_IMPLICIT` に未使用の出力先を指定する。
-上の674群も照合するにはその実行結果を別途使う。
+上の677群も照合するにはその実行結果を別途使う。
 
 ```sh
 PYTHONPATH=scripts python3 -P - <<'PY'
@@ -348,7 +348,7 @@ for path in parts(ROOT/'papers/nc-p3.tex'):
 
   prev.append(lab)
 print(len(prev),len(paths),flush=True)
-added={'prop:central-pbw-support-one-ore-relative-weights'}
+added={'prop:central-pbw-support-one-ore-relative-weights','thm:marked-fixed-commutator-adjugate','thm:binary-opposite-determinant'}
 while True:
  report,_,_=trace(ROOT,base+sorted(added),include_statements=True)
  nodes=report['nodes']
@@ -455,5 +455,118 @@ assert s.factor(K*(K+216)**3/(K-27)**3-16*(L+16)**3/L**2)==0
 assert s.factor((1+b**3+u)**3-27*b**3*u-
     (b-1)**2*(b*b+b+1)**4*(b*b+4*b+1)/(b+1)**3)==0
 print('PASS cyclic blocks, net and quotient')
+PY
+```
+
+## 位数2の反対階数と例外の指標
+
+[周期一の成分](../../sections/flag_period_planes.tex)で使う隣接商と反対切断を
+重み0で平方係数の多項式として検算する。続いて位数4作用のある一つの
+Weierstrass模型で全81語を生成し、巡回軌道ごとの列を有理数上で掃き出す。
+出力は巡回符号、重み、列数、階数、挿入を除いた次元の順であり、
+最終列は上から 0,1,1,1,2,1,1,2 となる。
+
+```sh
+python3 - <<'PY'
+import sympy as s
+from itertools import product
+C=s.symbols('c:3')
+def red(i,j):
+ if (j-i)%3!=1:return {(i,j):1}
+ k=(i+2)%3
+ return {(j,i):-1,(k,k):-C[k]}
+def make(sign):
+ words=[w for w in product(range(3),repeat=4) if sum(w)%3==0]
+ ro=lambda w,k:w[k:]+w[:k]
+ rows=[w for w in words if (w[1]-w[0])%3!=1 and (w[3]-w[2])%3!=1]
+ labels=[w for w in words if min(ro(w,i) for i in range(4))==w]
+ v=list(s.symbols("a:8"))
+ if sign==-1:v[0]=0
+ else:v[1]=0
+ Q=s.zeros(12,1);A=s.zeros(12,1)
+ for w in words:
+  l=min(ro(w,i)for i in range(4))
+  c=sign**next(i for i in range(4)if ro(w,i)==l)*v[labels.index(l)]
+  i,j,k,h=w
+  for M,(u,t,y,z) in [(Q,w),(A,(i,k,j,h))]:
+   for a,p in red(u,t).items():
+    for b,q in red(y,z).items():M[rows.index(a+b)]+=p*q*c
+
+ X,Y,Z=s.symbols('X Y Z')
+ if sign==1:
+  l=C[2]*X+C[1]*Y
+  coeff=[-l*C[0]**2,0,0,0,X,Y,l,l]
+  target=s.zeros(12,1)
+ else:
+  l=C[0]*Z/2
+  coeff=[0,l,-l,0,-C[1]*l/2,C[2]*l/2,0,Z]
+  target=s.zeros(12,1)
+  target[rows.index((1,1,2,2))]=Z*(1-s.prod(C))
+  target[rows.index((2,2,1,1))]=-Z*(1-s.prod(C))
+ sub=dict(zip(s.symbols('a:8'),coeff))
+ assert Q.subs(sub).applyfunc(s.expand)==s.zeros(12,1)
+ assert (A.subs(sub)-target).applyfunc(s.expand)==s.zeros(12,1)
+for sign in [1,-1]:make(sign)
+from collections import defaultdict, Counter
+I=range(3)
+def q(i,j):
+ return {(0,0):{(1,1):-1},(0,1):{(1,0):-1,(2,2):-1},(1,2):{(2,1):-1}}.get((i,j),{(i,j):1})
+def wt(w):return sum((0,2,1)[i] for i in w)%4
+for sign in [-1,1]:
+ cols=defaultdict(list)
+ for w in product(I,repeat=4):
+  c=[w[i:]+w[:i] for i in range(4)]
+  if w!=min(c) or (sign==-1 and len(set(c))==1):continue
+  p=Counter()
+  for l,(i,j,k,m) in enumerate(c):
+   for a,x in q(i,j).items():
+    for b,y in q(k,m).items():p[a+b]+=sign**l*x*y
+  cols[wt(w)].append(p)
+ for j in range(4):
+  v=cols[j]
+  A=s.Matrix([[p[k] for p in v] for k in sorted(set().union(*v))])
+  r=A.rank()
+
+  pair=([5,5,6,5],[4,3,4,4]) if sign<0 else ([8,5,6,5],[5,3,4,3])
+  assert (len(v),r)==(pair[0][j],pair[1][j])
+  print(sign,j,len(v),r,len(v)-r-(j!=3))
+PY
+```
+
+## 三角形の全有限台と対角安定群
+
+[通常ファイバーの上界](../../sections/flag_period_planes.tex)の三角形の場合を
+別の方法で照合する。各行の非空な台は7通りで、三つの頂点の有限条件を課す。
+非零の各係数を固定する対角群は重み格子の余核の双対であり、
+重みの和が各行で1なので共通スカラーを一意に調整した射影安定群の対角部分に一致する。
+三行小行列式の最大公約数で位数を求める。位数1が172通り、3が6通り、7が2通りである。
+交換が安定する条件と周期条件は別途係数を比較する。
+
+```sh
+python3 - <<'PY'
+from itertools import product,combinations
+from math import gcd
+from collections import Counter
+I=range(3)
+def weight(a,s):
+ v=[0]*3
+ v[a]=-1
+ v[(a+1)%3]=s
+ v[(a+2)%3]=2-s
+ return v
+def det(a,b,c):
+ return sum(a[i]*(b[i-2]*c[i-1]-b[i-1]*c[i-2]) for i in I)
+counts=Counter()
+for rows in product(range(1,8),repeat=3):
+ supp={(a,s) for a in I for s in I if rows[a]&(1<<s)}
+ if any(((j-1)%3,2) not in supp and ((j-2)%3,0) not in supp for j in I):continue
+ d=gcd(*(det(*cols) for cols in combinations([weight(*x) for x in supp],3)))
+ assert d in (1,3,7)
+ if d==7:assert any(supp=={(a,s) for a in I} for s in [0,2])
+ if d==3:
+  assert any({(a,0),((a+1)%3,2),((a+2)%3,2),((a+2)%3,0)}<=supp
+    <= {(a,0),((a+1)%3,2)}|{((a+2)%3,s) for s in I} for a in I)
+ counts[d]+=1
+print(sorted(counts.items()))
 PY
 ```
