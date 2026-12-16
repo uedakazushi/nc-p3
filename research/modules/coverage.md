@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2483。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2484。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+負交換二平面で純四次を切る二方向は例外二表示を除いて可換な正則正規列。中山が原始四乗根スカラーの二表示では反可換となり、斉次正規元は次数が4の倍数で四乗は中心。最小次数4を実現。
+
+[正規元の次数](../../sections/negative_normal_degrees.tex)・[点対応の二乗](../../computations/verify_negative_normal_degrees.py)。
 
 全AS域で非零経路との乗法を保つ移動の固有性を証明。負成分全点に互いに逆な位数4の射影二移動を構成。純部分が二二次完全交叉なら正規方向は二単点、通常表示への降下は可換性で判定。
 

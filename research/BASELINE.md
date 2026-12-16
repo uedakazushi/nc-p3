@@ -1,4 +1,12 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v783
+# 依存・一次文献・証明位置 — 2026-12-12 / v784
+
+## 負交換と通常表示の正規元
+
+負交換二平面で純四次を切る二方向は例外二表示を除いて可換な正則正規列。中山が原始四乗根スカラーの二表示では反可換となり、斉次正規元は次数が4の倍数で四乗は中心。最小次数4を実現。
+[証明](../sections/negative_normal_degrees.tex)は[二平面の全通常表示](../sections/negative_shift_planes.tex)、
+[純四次の印](../sections/normal_shift_proper.tex)、[最高指標の規約](../sections/terminal_image_reductions.tex)を使う。
+[二表示の点対応](../computations/verify_negative_normal_degrees.py)では逆向きの十二式を Laurent 環で照合する。
+
 
 ## 乗法を伴う移動の固有性
 
