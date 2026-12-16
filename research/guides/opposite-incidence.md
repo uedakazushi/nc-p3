@@ -74,3 +74,87 @@ for b in (a,i,s.Integer(1)):
    print(b,m,n,e,w,r,t)
 PY
 ```
+
+## 通常支配成分と反対操作
+
+[支配成分の定理](../../sections/opposite_dominant.tex)の補助照合。
+上の Python の定義を最初の `for b in (a,i,s.Integer(1)):` の直前まで使い、次を続ける。
+一移動 Y の反対を Y' として Y' J Y J = J² を同じ射影反転 J で全位置照合する。
+共役の検算では反転の対角因子の符号を負に固定した。正符号でも対角因子は可換なので同じである。
+最後は h が24以下の四元多重集合と符号付き軌道の直接列挙であり、全 h の証明は原稿による。
+
+```python
+for b in (a,i,s.Integer(1)):
+ for m in range(1 if b==a else 2):
+  for w in ([1,-1] if b==a else [1]):
+   H=P(b) if m else D(1,1)
+   Y=D(u,1 if m else v,w)*H*S(b)
+   J=R(b) if b==a else P(b)*R(b)
+   if b==a:T=D(1/v,1/u,-w)
+   elif m:T=D(1 if b==i else -1,(1 if b==i else -1)/u)
+   else:T=D((1 if b==i else -1)/u,1/v)
+   assert (T*H*S(b)*J*Y*J).desc()==(J*J).desc()
+   if b==a:continue
+   for e in (1,-1):
+    L=D(u,v,e)
+    N=D(U,V,-1)*J
+    sign=e if b==1 else 1
+    left=L*N
+    right=D(sign*U,sign*V,-1)*J*L
+    assert left.p==right.p and left.m==right.m
+from itertools import combinations_with_replacement
+from math import comb
+for h in range(1,25):
+ f=sum(sum(q)%h==0 and sorted(-v%h for v in q)==list(q)
+       for q in combinations_with_replacement(range(h),4))
+ assert f==comb(h//2+2,2)
+ if h%2:continue
+ def orb(b,c,e):
+  return {(b%h,c%h,e),((4*c-b)%h,c%h,-e),
+          ((4*c-b+h//2)%h,(c+h//2)%h,-e),((b+h//2)%h,(c+h//2)%h,e)}
+ cells={min(orb(b,c,e)) for b,c,e in product(range(h),range(h),(1,-1))}
+ assert len(cells)==h*h//2
+ assert sum(((b-4*c)%h,-c%h,-e) in orb(b,c,e) for b,c,e in cells)==2+2*(h%4==0)
+print('PASS 6 shifts, 8 conjugations and 24 levels')
+```
+
+## 追加単純成分の二鎖例外と全反転
+
+[反転軸](../../sections/opposite_axes.tex)で使う二鎖の恒等式は、
+同じ先頭の定義の後に次を実行する。e は移動、h は反転の符号である。
+
+```python
+for e,h in product((1,-1),repeat=2):
+ b=s.Integer(1)
+ Y=D(i*e*v,v,e)*S(b)
+ Z=D(U,V,h)*P(b)*R(b)
+ T=D(i/v,e/v,e)*S(b)
+ assert (T*Z*Y*Z).desc()==(Z*Z).desc()
+ print(e,h,(Y*Z*Y*Z).desc())
+```
+
+追加成分の通常の母数域では次の一つの有理関数計算を用いる。
+二つの切断の行列式は v² と −(v²−1)²/4 で、逆行列の分母は全域で非零。
+相補ブロックの倍率は再構成の定義に従う。先頭係数による比の分母が消え得る
+v²=−1 は二鎖と片側反転を別に扱う。定数体は有理数に i を加えた体である。
+
+```sh
+PYTHONPATH=computations python3 -P - <<'PY'
+from verify_split_simple_surface import surface, multiply, reconstruct, EXTRA, D0, V
+import sympy as s
+p=surface(s.I,V)
+maps=multiply(EXTRA,D0)
+W=reconstruct(p,maps)
+f=(V**2-1)/(2*V)
+r={(0,1):f,(2,3):1/f,(0,2):s.I/V,(1,3):-s.I*V,(0,3):1,(1,2):1}
+assert len(W)==32
+for q,v in W.items():
+ k=tuple(j for j,x in enumerate(q) if x<2)
+ assert s.cancel(W[q[::-1]]-v*r[k]*(-1)**(q[1]+q[2]))==0
+ assert s.cancel(v).as_numer_denom()[1].subs(V,s.I)!=0
+for i in range(2):
+ from verify_split_inverse_windows import cut
+ print(s.factor(cut(p,i).det()))
+print('PASS',len(W))
+PY
+```

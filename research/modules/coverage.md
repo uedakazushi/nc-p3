@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2493。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2494。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常支配31成分の反対固定は9、一般通常類の固定は6。17成分の一般点で許す反転軸は両偶奇6、偶数のみ1、奇数のみ3、なし7。追加単純成分は全点で頂点を固定する反対合を持つ。
+
+[反転軸](../../sections/opposite_axes.tex)と[通常支配成分](../../sections/opposite_dominant.tex)。
 
 反対窓は17成分のうち楕円型二対を交換し、他の13成分は各々反対合付き通常像と交わる。所属53・閉集合64・周期込み72は反対を同一視して51・62・70。
 
