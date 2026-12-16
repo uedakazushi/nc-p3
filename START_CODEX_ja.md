@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-12 / 数学版2504・構成第6版。
+2026-12-12 / 数学版2505・構成第6版。
 
 ## 目的と最初の作業
 
@@ -17,15 +17,14 @@ python3 scripts/research_context.py task GLOBAL-005
 python3 scripts/research_context.py task as4-component-complement
 ```
 
-入口は `sections/global_component_coverage.tex` の被覆有限証明書・AS成分の一般点・周期1成分被覆である。
-AS軌跡の構成可能性を仮定せず、構成可能な既知領域への被覆を有限段階へ還元する。
+AS軌跡の構成可能性を仮定しない被覆証明書・一般点・周期1被覆は `sections/global_component_coverage.tex`。
 Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ成分内で接続する。同成分の全AS点は指数4、四次中心系は自由、点曲線は6次以下。
 二成分被覆は sections/finite_two_mark_overlap.tex、標識群は sections/elliptic_mark_groups.tex。
 
 正則性は regularity_inputs.tex、商は ore_projective_quotient.tex。四重直線商は fourfold_line_classes。
 
 **全17成分の直接証明は sections/seventeen_global_cover.tex。**
-通常最大は minus_proportional_exclusion、Walshは walsh_ordinary_fibers。
+反対階数6は minimal_opposite_stratum、通常最大は minus_proportional_exclusion、Walshは walsh_ordinary_fibers。
 十七AS成分と各周期1点を認証済み。CP=Walshを階数16の完成曲線で証明し、固定as4の38/38終端の全indexed像を十七成分で被覆した。全通常CY像は十一既知成分で被覆する。
 全点判定は global_as_orbits、positive_rank_recognition、edge_twelve_quotient。所属は nine_finite_sections、旗は finite_intrinsic_stability_test、flag_period_planes。通常表示は shift_tori。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。交叉は higher_incidence。階数15は rank-fifteen-check.md。被約有限で一次Ext次元2なら反転。共鳴は resonant_orbit_specializations。
 Cloud Codexが研究・原稿・保存を単独で担う。

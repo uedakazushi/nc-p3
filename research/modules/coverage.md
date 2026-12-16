@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2504。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2505。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+最小反対階数は対称完全交叉型と可換多項式型で尽きる。両型は三切断階数六のAS部分で滑らかな開閉部分。指定辺の二行列だけで定義イデアルも復元。
+
+[階数六](../../sections/minimal_opposite_stratum.tex)・[二行列](../guides/minimal-opposite-stratum.md)。
 
 復元の比例例外を排除。最大通常成分は24次元二つ、周期一の最大添字像閉包は69次元二つ、通常九母数の族の閉包は引戻しを加え三つ。通常分類の成分表を仮定しない。
 
