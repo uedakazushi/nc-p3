@@ -109,6 +109,7 @@
 
 [重なりの排除](../../sections/finite_two_mark_overlap.tex)、[二次曲線による二型](../../sections/finite_conic_transport.tex)、[三色を許す四型](../../sections/nine_extension_graphs.tex)は有限非対称の一般点の被覆に至る。最後の経路は九相手を得た後に三色から四色への計算を使わず、代わりに第一拡大の相手数と局所グラフの有限探索を使う。全分類の八起点からの検算計画は第一の経路を保持する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[七次の通常成分](septic-images.md)で三十九成分と像の合流を検算する。
 [点列中の完備曲線](complete-path-curve.md)で正次元の全点判定を検算する。
 [中心の平面と補直線](central-plane-line.md)で方向の選択と量子点の全層を検算する。
 [中央対合と中心方向](central-direction.md)で三例の全始点と無限商の次元を検算する。

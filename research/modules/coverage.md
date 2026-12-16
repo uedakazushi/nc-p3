@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2449。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2450。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+異なる二中心の七次成分に収まる通常39成分を内部で決定。添字像19種、閉包18種。周期1部分は閉じた五成分の和で、全交叉と交換型像の正規化を決定。
+
+[七次の像](../../sections/septic_graded_images.tex)・[検算](../guides/septic-images.md)。
 
 二切断階数6の任意の四テンソルで、正次元かつ全次数ASであることを、隣接対の両評価階数が3となる十四位置の点列の中に完備曲線があることと同値化。等次数なら八位置で足り、次数7以下に取れる。
 
