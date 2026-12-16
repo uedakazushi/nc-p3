@@ -9,7 +9,7 @@
 [固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。
 [任意の接写像](fixed-tangent-monodromy.md)で非有限辺を含む三次核の二分法と純四次への適用を検算する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
-[反転と中心](reflection-center.md)でWalshとの交叉の全次数の対角形を調べる。
+[反転と中心](reflection-center.md)でWalshとの交叉の全次数の対角形と中心からの逆判定を調べる。
 [四次中心のEuler判定](klein-euler.md)で第二補完の三つの関数体を扱う。
 [片側直交](long-contact.md)では六次式の高次消滅で切断を縮約する。
 [有限辺の一般被約性](long-small.md)の別証明で比を一括して扱う。

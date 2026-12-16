@@ -32,3 +32,21 @@ python3 scripts/replay_classification.py --extended --only verify_reflection_cen
 ```
 
 これは既存の節点例との照合である。新しい全次数の証明は、評価核の単純性と二つの多重次数によるEuler数の比較、双対数上の束の復元、二単純の分岐の排除を使う。
+
+## 中心から反転所属を逆判定する
+
+対象はWalsh成分に属する標準AS点とする。中心の次数は長さを4で割る。
+[滑らかな逆像](../../sections/walsh_smooth_conic_converse.tex)と[節点の貼合せ](../../sections/walsh_conic_converse.tex)を使う。
+
+1. 一次中心の対称二乗から二次中心への乗法の核を取る。核が一次元で、その生成二次式の階数が3のときだけ次へ進む。
+2. 四辺有限ならこの時点で反転所属である。一般には二次中心で一次積の外の元を取り、その平方を一次積とこの元の一次式で表示して平方完成する。分岐四次式を頂点直線に制限し、零多項式でなければ反転に属する。重根は許す。
+3. 頂点逆像が滑らかなら滑らかな楕円鉛筆である。特異なら、その上の薄い単純を数え、本文の六行の表で曲線型を得る。
+
+[一辺の判定](../../sections/reflection_edge_rank.tex)は定義域が広く、逆判定の節点部分の証明でも使う。
+独立な判定の再実行は次の通りで、数値例だけから全交叉の必要十分性は得られない。
+
+```sh
+python3 computations/verify_reflection_edge_rank.py
+python3 computations/verify_curve_graph_pure_pair.py
+python3 computations/verify_walsh_transverse.py
+```

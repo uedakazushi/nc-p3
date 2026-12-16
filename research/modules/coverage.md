@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2465。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2466。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+Walsh成分の全AS点で反転所属を中心だけから逆判定。階数3の二次関係と被約な頂点逆像が必要十分で、四辺有限なら前者だけでよい。頂点上の薄い単純から反対曲線型も決まる。
+
+[反転所属の逆判定](../../sections/walsh_conic_converse.tex)・[照合](../guides/reflection-center.md)。
 
 反転鉛筆の二次双対を二行二列で全次数検出。Walshとの全AS交叉で頂点直線の逆像と二単純の被覆を決定し、二成分の和上の全次数の中心交換子を対角化。
 
