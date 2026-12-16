@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2497。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2498。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全添字類を16座標、通常類を15以下の座標で一意に表し、忘却・周期・反転・所属・特殊化を復元。周期1と通常類には各10座標以上が必要で、通常次元24以下なら各10で十分。
+
+[全類の座標](../../sections/class_coordinates.tex)・[核からの再現](../guides/class-coordinates.md)。
 
 添字保持安定群が正次元なら通常類の最大母数は9、等号は引戻しの支配成分のみ。全通常類の最大母数は基底付き全体の次元から15を引いた値。固定as4の次元表を使えば9で等号は三成分。
 

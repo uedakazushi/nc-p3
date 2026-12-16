@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2497では八起点とスクリプト内の補助起点に次の63件を加える。
+数学版2498では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -542,7 +542,7 @@ if os.getenv('NC_P3_COMPARE'):
 
 ## 通常類の最大母数と正次元対称群
 
-節全体の拡張の直後に以下を続ける。固定通常分類に条件付で依存する結論と
+節全体の拡張の直後に以下を続ける。全座標と固定通常分類に条件付で依存する結論と
 その周辺も探索するため、外部入力を含むこの枝を別にする。
 暗黙参照候補を含む閉包で循環と不足を検査し、
 本文まで広げても内部計算の追加は次の4群だけであることを照合する。
@@ -552,7 +552,7 @@ if os.getenv('NC_P3_COMPARE'):
 外部検査器・固定 as4 出典の独立な検証状況は [BASELINE](../BASELINE.md) を参照。
 
 ```python
-roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality']
+roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES']
 r97,_,_=trace(ROOT,roots97,include_statements=True)
 assert not r97['summary']['cycle']
 nodes97=r97['nodes']
