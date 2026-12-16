@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2466。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2467。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全AS点で64閉包の所属は最少19条件で決まり、周期込み72通り。交叉の値は空を含め89種類、閉包を選び直せば二元で足りる。位数3の二成分の検算用次元を59に訂正。
+
+[全交叉と所属](../../sections/incidence_verification.tex)・[検算](../guides/incidence.md)。
 
 Walsh成分の全AS点で反転所属を中心だけから逆判定。階数3の二次関係と被約な頂点逆像が必要十分で、四辺有限なら前者だけでよい。頂点上の薄い単純から反対曲線型も決まる。
 

@@ -42,7 +42,18 @@ def collisions():
 
 mergers = {"12": ("D12", "D*"), "23": ("D13", "D12"), "13": ("D13", "D*")}
 facets = "LQNPSE LQNPB LQPCW BCW Mh Mt a b c d e".split()
+# h = septic, M = Bell flip, t = Bell extra. a = isolated split,
+# b,c = order four, d,e = order three (intrinsic_elliptic_splits.tex).
 alphabet = "LQNPSEBCWMhtabcde"
+# Projective dimension, rational quotient dimension, generic minimal period.
+components = {
+    "L": (60, 3, 1), "Q": (62, 3, 1), "N": (62, 2, 1),
+    "P": (67, 7, 1), "S": (63, 6, 1), "E": (59, 0, 1),
+    "W": (75, 15, 4), "B": (74, 14, 2), "C": (64, 4, 2),
+    "M": (59, 1, 1), "t": (60, 1, 2), "a": (59, 0, 1),
+    "h": (65, 5, 2), "b": (60, 0, 1), "c": (60, 0, 1),
+    "d": (59, 0, 1), "e": (59, 0, 1),
+}
 rules = "LP:Q LN:Q NP:Q NS:LQ NE:LQP PE:LQ LE:Q LC:Q QW:PC PC:QW LB:QNP LW:QPC QB:P NPB:Q BC:W NSE:P NPS:E".split()
 
 
@@ -109,15 +120,10 @@ def incidence():
         Mh=58,
         Mt=58,
     )
-    table.update(
-        dict(
-            zip(
-                alphabet,
-                [60, 62, 62, 67, 63, 59, 74, 64, 75, 59, 65, 60, 59, 60, 60, 60, 60],
-                strict=True,
-            )
-        )
-    )
+    assert set(components) == set(alphabet)
+    table.update({key: value[0] for key, value in components.items()})
+    assert Counter(table[key] for key in alphabet) == {
+        59: 5, 60: 4, 62: 2, 63: 1, 64: 1, 65: 1, 67: 1, 74: 1, 75: 1}
     assert set(table) == {expand(w) for w in faces}
     assert Counter(map(len, faces)) == dict(enumerate([17, 30, 36, 24, 8, 1], 1))
     # Generic points of distinct irreducible pieces, labelled by exact support.
@@ -174,18 +180,7 @@ def incidence():
     assert Counter(
         {n: sum(counts[i, n] for i in range(3, 7)) for n in range(1, 5)}
     ) == {1: 62, 2: 3, 3: 1, 4: 3}
-    reached = set(alphabet)
-    while True:
-        more = set().union(
-            *(pieces(closed[i] & closed[j]) for i, j in combinations(reached, 2))
-        )
-        if more <= reached:
-            break
-        reached.update(more)
-    assert reached == set(tags)
-    for i, j in combinations(closed, 2):
-        common = closed[i] & closed[j]
-        assert common == set().union(*(closed[p] for p in pieces(common)))
+    reached = audit_lattice(tags, closed, dim, pieces, locus)
     print(
         "Nonempty intersections by arity and component count:", sorted(counts.items())
     )
@@ -196,6 +191,124 @@ def incidence():
         len(reached),
     )
     topology(tags, closed, faces)
+    return table, tags, dim, closed, faces
+
+
+def audit_lattice(tags, closed, dim, pieces, locus):
+    """Compare geometric splitting formulas with the specialization order."""
+    def check_pair(i, j, *parts):
+        assert pieces(closed[i] & closed[j]) == set(parts), (i, j)
+
+    for i, j in permutations(mergers, 2):
+        common, = set(mergers[i]) & set(mergers[j])
+        check_pair("K"+i, "K"+j, common, "U2")
+        central = ["U2"] + (["LQNPSE"] if j == "13" else [])
+        for k in "TR":
+            check_pair(k+i, "K"+j, common, *central)
+            check_pair(k+i, "T"+j, common, "LQPSE")
+        check_pair("R"+i, "R"+j, common, "LQPE")
+        check_pair("R"+j, "S", "T"+j)
+        check_pair("R"+j, "L", "K"+j, "LQPE")
+        check_pair("R"+j, "P", "LQPE")
+        check_pair("T"+j, "L", "K"+j, "LQPSE")
+        check_pair("T"+j, "P", "LQPSE")
+        check_pair("K"+j, "P", *central)
+    check_pair("U2", "LQNPSE", "low")
+    for key in "LE":
+        check_pair("Z", key, "LQNPE")
+    check_pair("Z", "S", "LQNPSE")
+    check_pair("Z", "B")
+    for key in alphabet:
+        assert closed[key] == locus(key)
+
+    current = set(alphabet)
+    layers = []
+    while True:
+        extra = set().union(
+            *(pieces(closed[i] & closed[j]) for i, j in combinations(current, 2))
+        ) - current
+        if not extra:
+            break
+        layers.append(len(extra))
+        current.update(extra)
+    assert current == set(tags) and layers == [34, 13]
+    counts = Counter()
+    strict = 0
+    for i, j in combinations(closed, 2):
+        common = closed[i] & closed[j]
+        parts = pieces(common)
+        assert common == set().union(*(closed[p] for p in parts))
+        counts[len(parts)] += 1
+        strict += i in common or j in common
+    assert strict == 380
+    assert counts == {0: 1150, 1: 786, 2: 64, 3: 8, 4: 8}
+    assert Counter(dim.values()) == {
+        54: 1, 55: 5, 56: 5, 57: 9, 58: 11, 59: 10, 60: 7, 61: 4, 62: 2,
+        63: 2, 64: 1, 65: 1, 66: 2, 67: 1, 73: 1, 74: 1, 75: 1}
+    print("Iterated layers, strict inclusions, binary intersections:",
+          layers, strict, sorted(counts.items()))
+    audit_subfamilies(tags, closed)
+    return current
+
+
+def audit_subfamilies(tags, closed):
+    """Only irredundant subfamilies need to be extended."""
+    ground = sorted(closed)
+    smaller = {(): set(ground)}
+    first = {}
+    sizes = []
+    while smaller:
+        layer = {}
+        for w, common in smaller.items():
+            for x in ground:
+                if w and x <= w[-1]:
+                    continue
+                z = w + (x,)
+                meet = common & closed[x]
+                if all(u in smaller and smaller[u] != meet for u in combinations(z, len(w))):
+                    layer[z] = meet
+                    first.setdefault(frozenset(meet), z)
+        if not layer:
+            break
+        sizes.append(len(layer))
+        empty = {frozenset(z) for z, meet in layer.items() if not meet}
+        if len(sizes) == 3:
+            assert empty == {frozenset(("B", i, j)) for i in ("C", "W", "CW")
+                             for j in ("L", "Q", "P", "LQ", "LQP", "QP")}
+        if len(sizes) == 4:
+            assert not empty
+            assert set(map(frozenset, layer)) == {
+                frozenset(("R12", "R13", "R23", j)) for j in ("S", "LS", "QS", "LQS", "SE")}
+            assert all(m == closed["LQPSE"] for m in layer.values())
+        smaller = layer
+    assert sizes == [64, 1636, 256, 5]
+    assert Counter(map(len, first.values())) == {1: 64, 2: 25}
+    # Generate the same family using intersections only, without decomposition.
+    necessary = set(alphabet) | {"Z", "D12", "D13", "D*"}
+    necessary.update(t+i for t in "RK" for i in mergers)
+    for y in first:
+        larger = [z for z in first if y < z]
+        assert (set(closed).intersection(*(set(z) for z in larger)) != y) == (
+            y in {frozenset(closed[x]) for x in necessary})
+    # Each point has a unique smallest closure. Compare all membership signatures.
+    tests = {p: {i for i in closed if p in closed[i]} for p in closed}
+    ambiguous = Counter(tags.values())
+    assert {s: n for s, n in ambiguous.items() if n > 1} == {
+        "QE": 3, "QSE": 3, "LQSE": 6, "LQPSE": 2, "LQNPSE": 2}
+    diffs = [tests[p] ^ tests[q] for p, q in combinations(ground, 2)]
+    inner = [d for d in diffs if not d.intersection(alphabet)]
+    answers = {frozenset(t) for t in combinations(sorted(set.union(*inner)), 3)
+               if all(d.intersection(t) for d in inner)}
+    assert answers == {frozenset(("R13", "R23", "K12")), frozenset(("R13", "R12", "K23"))}
+    isolated = set("abcde")
+    for i, j in combinations(alphabet, 2):
+        assert tests[i] ^ tests[j] == {i, j}
+    for ans in answers:
+        for i in alphabet:
+            selected = (set(alphabet) - {i}) | ans
+            assert all(d & selected for d in diffs) == (i in isolated)
+    print("Irredundant families, meets, generators, optimal tests:",
+          sizes, len(first), len(necessary), len(answers) * len(isolated))
 
 
 def topology(tags, closed, faces):
@@ -313,7 +426,103 @@ def period_examples():
     print("Exact primitive supports and periods: OK")
 
 
+def compare_manuscript(table, tags, dim, closed, faces, root):
+    """Additional source check. The geometric input to the tables is proved in TeX."""
+    import re
+
+    def statement(name, key):
+        body = (root / "sections" / (name + ".tex")).read_text()
+        assert body.count(r"\label{" + key + "}") == 1
+        return re.split(r"\\end\{(?:theorem|corollary)\}", body.split(r"\label{" + key + "}")[1])[0]
+
+    def grid(text, spec):
+        block = text.split(r"\begin{array}{" + spec + "}", 1)[1].split(r"\end{array}", 1)[0]
+        block = re.sub(r"\\(?:toprule|midrule|bottomrule|hline)", "", block)
+        for line in block.split(r"\\"):
+            if line.strip():
+                yield [x.strip() for x in line.split("&")]
+
+    names = {
+        "L(1,1,1,1)": "L", "L(1,1,2)": "Q", "R(2,2)": "N", "R(1,3)": "P",
+        "S(2,3)": "S", "E(3)": "E", r"\mathcal W": "W", r"\mathcal B": "B",
+        r"\mathcal C_-": "C", r"\text{Bell片側反転}": "M",
+        r"\text{Bell追加単純}": "t", r"\text{孤立split}": "a", r"\mathcal C_{65}": "h",
+        r"\mathcal C_{\rm op}^{\pm}": "bc", r"\mathcal I_{3,1}^{\pm}": "de",
+    }
+    rows = grid(statement("global_as_orbits", "thm:global-component-parameters"), "lrrr")
+    assert next(rows) == ["", "d", "m", "p"]
+    seen = {}
+    for name, d, m, p in rows:
+        for key in names.pop(name):
+            seen[key] = (int(d), int(m), int(p))
+    assert not names and seen == components
+
+    # The dimensions printed for intersections of the original nine components.
+    nine = "LQNPSEBCW"
+    pairs = grid(statement("negative_walsh", "cor:all-pair-dimensions"), "c|cccccccc")
+    assert next(pairs) == ["", *nine[1:]]
+    for i, row in zip(nine[:-1], pairs, strict=True):
+        assert row[0] == i
+        for j, entry in zip(nine[1:], row[1:], strict=True):
+            if nine.index(i) >= nine.index(j):
+                assert not entry
+                continue
+            if entry == "-":
+                assert i+j not in faces
+                continue
+            values = []
+            for item in entry.split(","):
+                if item.isdigit():
+                    values.append(int(item))
+                else:
+                    value, n = re.fullmatch(r"\((\d+)\)_(\d+)", item).groups()
+                    values.extend([int(value)] * int(n))
+            actual = table[expand(i+j)]
+            assert sorted(values) == sorted(actual if isinstance(actual, list) else [actual])
+
+    text = statement("higher_incidence", "thm:higher-incidence-table")
+    steps = grid(text, "c|l")
+    next(steps)
+    parsed = [a+":"+right for right, left in steps for a in left.split(",")]
+    assert sorted(parsed) == sorted(rules)
+    labels = {}
+    for a, b, c, d in grid(text, r"l|l@{\qquad}l|l"):
+        for group, value in [(a, b), (c, d)]:
+            for word in group.split(","):
+                assert word not in labels
+                labels[word] = value.replace(" ", "")
+    assert labels.keys() == {x for x in table if len(x) >= 2 and set(x) <= set(nine)}
+    for word, value in labels.items():
+        matches = {x for x in tags if set(word) <= set(tags[x])}
+        maxima = {x for x in matches if not any(x != y and x in closed[y] for y in matches)}
+        if value.isdigit():
+            assert maxima == {word} and dim[word] == int(value)
+        else:
+            expected = set()
+            for term in value.split(r"\cup"):
+                if term in {"K", "R", "T"}:
+                    expected.update(term + k for k in mergers)
+                else:
+                    expected.add(term)
+            assert maxima == expected, (word, maxima, expected)
+    # Independent support search, including the empty intersections.
+    bits = {x: 1 << i for i, x in enumerate(alphabet)}
+    masks = [sum(bits[c] for c in w) for w in set(tags.values())]
+    expected = {sum(bits[c] for c in w) for w in faces}
+    assert {s for s in range(1, 1 << len(alphabet))
+            if any(s & m == s for m in masks)} == expected
+    print("PASS: 17 triples, pair grid, implications, decomposition grid, all 131071 subsets")
+
+
 if __name__ == "__main__":
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tables", action="store_true", help="compare with the current manuscript")
+    args = parser.parse_args()
     collisions()
-    incidence()
+    data = incidence()
     period_examples()
+    if args.tables:
+        compare_manuscript(*data, Path(__file__).resolve().parents[1])

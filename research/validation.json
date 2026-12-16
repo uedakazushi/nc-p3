@@ -1,45 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2466,
+  "mathematical_version": 2467,
   "organization_revision": 6,
-  "scope": "Walsh成分の全AS点で反転所属を中心だけから逆判定。階数3の二次関係と被約な頂点逆像が必要十分で、四辺有限なら前者だけでよい。頂点上の薄い単純から反対曲線型も決まる。",
+  "scope": "全AS点で64閉包の所属は最少19条件で決まり、周期込み72通り。交叉の値は空を含め89種類、閉包を選び直せば二元で足りる。位数3の二成分の検算用次元を59に訂正。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walsh成分の全AS点で反転所属を中心だけから逆判定。階数3の二次関係と被約な頂点逆像が必要十分で、四辺有限なら前者だけでよい。頂点上の薄い単純から反対曲線型も決まる。"
+    "note": "全AS点で64閉包の所属は最少19条件で決まり、周期込み72通り。交叉の値は空を含め89種類、閉包を選び直せば二元で足りる。位数3の二成分の検算用次元を59に訂正。"
   },
-  "source_baseline": "research/BASELINE.md v766",
+  "source_baseline": "research/BASELINE.md v767",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_smooth_conic_converse.tex:lem:walsh-half-pencil",
-      "sections/walsh_smooth_conic_converse.tex:lem:walsh-axis-connection",
-      "sections/walsh_smooth_conic_converse.tex:prop:walsh-vertex-sections",
-      "sections/walsh_smooth_conic_converse.tex:thm:walsh-smooth-conic-converse",
-      "sections/walsh_conic_converse.tex:lem:walsh-axis-nodes",
-      "sections/walsh_conic_converse.tex:prop:walsh-axis-endomorphisms",
-      "sections/walsh_conic_converse.tex:thm:walsh-conic-converse",
-      "sections/walsh_conic_converse.tex:cor:walsh-axis-thin-count"
+      "sections/incidence_verification.tex:thm:incidence-breadth",
+      "sections/incidence_verification.tex:thm:incidence-signatures"
     ],
-    "checked": "二経路列の正則性、符号被覆での水平化、楕円曲線の行列式による復元、節点でのtraceと余長、格子変更、中間直線と束の延長、一辺への閉条件、六つの曲線型を照合。",
+    "checked": "幾何的合流・各交叉分解、射影次元、全2016組、削除不能族、所属条件の下界と全最小系、周期を照合。位数3の二成分は定理通り各59。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Half of a hyperplane, compatible shifts and transfer of regular sequences from the squares.",
-      "Equivariant connection on the punctured regular cover and horizontal trivialization.",
-      "Azumaya descent to the connected cover, simple rank two bundles and the alternating contraction.",
-      "Two dual central equations, fixed divisors, pencil recovery and absence of pure relations.",
-      "Transitivity and exclusion of ramification on the smooth axis.",
-      "Trace equality, saturation of the colength bound, two gluing types and elementary modification.",
-      "Smoothing the three bundles and one edge, closed determinantal test and transverse A3 exclusion.",
-      "Complementary degree two supports and the two semisimple gluing types."
+      "Specialization subsets and the exhaustive recursion for irredundant intersections.",
+      "All ambiguous supports, isolated components and the two triples of extra tests."
     ],
-    "retained_not_reexecuted": "5138 earlier results preserved. Eight new results. Historical inputs compared with archived sources and supplemental inputs with the current tree. No claim about all results.",
+    "retained_not_reexecuted": "5146 earlier results preserved. Two new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -126,16 +114,20 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "二経路列の正則性、符号被覆での水平化、楕円曲線の行列式による復元、節点でのtraceと余長、格子変更、中間直線と束の延長、一辺への閉条件、六つの曲線型を照合。"
+      "scope": "幾何的合流・各交叉分解、射影次元、全2016組、削除不能族、所属条件の下界と全最小系、周期を照合。位数3の二成分は定理通り各59。"
     },
     {
-      "command": "Bound checks for the center and reflection edge, research/guides/reflection-center.md",
+      "command": "python3 computations/verify_higher_incidence.py --tables and research/guides/incidence.md",
       "result": "PASS",
-      "scope": "Revalidated archived logs and inputs. The converse uses no additional numerical test.",
-      "digests_sha256": [
-        "57010025956eb20ecf977705688574318113b9042405071b569e09e18e6eb7e1",
-        "7b837cebec9dbeb460cac95155454e6ebc03afde8a903a81b0ac19eae3f5397e"
-      ]
+      "scope": "17 component triples, 131071 choices, 2016 pairs. Four negative controls rejected.",
+      "inputs_sha256": {
+        "computations/verify_higher_incidence.py": "45251e78d17e503e5fa4c2740181a1f0f18b678f86852744b2a5d9537d861646",
+        "research/guides/incidence.md": "72c8b84b6fdb4dbf848d3ce8b19a6fc051c85e58f3495320fa4dad2ae99854c8",
+        "sections/negative_walsh.tex": "92f8101ac3fcd4f3bc25b00cc3a65998825c7895c7e43f62cbd4e240d2f121a9",
+        "sections/higher_incidence.tex": "5b7b9a0be694958b987c3dd390b65caab864a0adc5cd4aa7b5f51b316914df6b",
+        "sections/global_as_orbits.tex": "4422172cac05ce2014fa4eb508c520e9241515be743a7a7da54e8759518b3105",
+        "sections/incidence_verification.tex": "cd8f5654275129628ce2c35b3c45a79e0c72b8a81c6c2a6cf96be3650b33bb8d"
+      }
     },
     {
       "command": "python3 scripts/check_project.py",
@@ -155,7 +147,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5138 prior records retained, eight new. 5146 distinct results."
+      "scope": "5146 prior records retained, two new. 5148 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -163,47 +155,33 @@
       "scope": "Eight roots, 1855 nodes, 1290 records, no cycle detected. Recursive statement review with supplementary roots, 2322 nodes, 1652 records, 20 section links. Separate context links and negative controls for the run checker."
     },
     {
-      "command": "Supplementary roots ORBIT-PERIOD-ENDPOINTS, FINITE-JUMPS-AT-MINUS, RESONANT-JUMP-COMPONENTS, DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD, LONG-SITE-TEN-GATE LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL REFLECTION-ALL-CENTER-FACTORS and WALSH-AXIS-THIN-COUNT",
+      "command": "Supplementary roots ORBIT-PERIOD-ENDPOINTS, FINITE-JUMPS-AT-MINUS, RESONANT-JUMP-COMPONENTS, DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD, LONG-SITE-TEN-GATE LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL REFLECTION-ALL-CENTER-FACTORS WALSH-AXIS-THIN-COUNT INCIDENCE-BREADTH and INCIDENCE-SIGNATURES",
       "result": "PASS",
-      "scope": "2437 nodes, 1763 records and 2335 labels. 632 historical groups, five at v2459, two at v2460, one each at v2461, v2462 and v2463 two at v2464 and two new groups at v2466.",
+      "scope": "2439 nodes, 1765 records and 2337 labels. 632 historical groups, five at v2459, two at v2460, one each at v2461, v2462 and v2463 two at v2464 and two new groups at v2465. Rebound the corrected incidence group at v2467.",
       "plan_sha256": "b2b254e6603fd02eeb0635a50e5f35ffaa9d59ae78c625d9fe001312c1fef055"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Walsh center recognition (6 pages), plan (5 pages), notes (243 pages). External references omitted in sectional build.",
+    "scope": "Incidence and signatures (2 pages), plan (5 pages), notes (243 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:walsh-all-regular",
-      "cor:walsh-reflection-center-conic",
-      "lem:central-pbw-quadratic-central-dual",
-      "lem:normal-finite-necessity",
-      "lem:walsh-no-branch-smooth-axis",
-      "prop:elliptic-pencil-polygons",
-      "prop:positive-pi-small-simples",
-      "prop:smooth-azumaya",
-      "thm:elliptic-pencil-all-as",
-      "thm:elliptic-pencil-integral-boundary",
-      "thm:reflection-all-component-points",
-      "thm:reflection-center-polygon",
-      "thm:reflection-center-vertex",
-      "thm:reflection-edge-rank",
-      "thm:reflection-three-products",
-      "thm:reflection-walsh-all-intersection",
-      "thm:walsh-all-quartics",
-      "thm:walsh-divisor-shifts",
-      "thm:walsh-normal-families",
-      "thm:walsh-thin-degrees",
-      "thm:walsh-transverse-orbits"
+      "cor:sixty-four-closures",
+      "lem:four-lines-central-limits",
+      "thm:exact-support-periods",
+      "thm:global-component-parameters",
+      "thm:higher-incidence-table",
+      "thm:intrinsic-elliptic-splits",
+      "thm:three-planar-restrictions"
     ],
-    "visual_review": "Scoped build pp. 1–6.",
-    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2466."
+    "visual_review": "Scoped build pp. 1–2.",
+    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2467."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5146,
-    "current_description": "既存5138件を保持、新規8件。"
+    "result_count": 5148,
+    "current_description": "既存5146件を保持、新規2件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -214,13 +192,13 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2466,
+    "version": 2467,
     "status": "PASS_HISTORICAL_WITH_SUPPLEMENT",
     "primary": {
       "groups": 502,
       "commands": 504,
       "plan_sha256": "5d4fca74ffe84ed13d0a83749fedcdecf4e799beef3fbed0b583f94a4d1cdddd",
-      "scope": "Historical bound extended replay with the unchanged primary plan. Earlier failures recorded separately."
+      "scope": "Historical bound replay. The corrected incidence group is checked separately. Earlier failures recorded separately."
     },
     "environment": "Linux x86_64, Python 3.12.14 with assertions, PYTHONHASHSEED=0, SymPy 1.14.0, python-flint 0.9.0, NumPy 2.3.5, gmpy2 2.3.2, pplpy 0.9.0, Singular 4.4.1",
     "source_base": "094b3223d1d41e1b3196bcda4e6e5cec1b4340ed",
@@ -285,7 +263,7 @@
       "computations/verify_generic_fixed.py": "6e5cce5d8d449f93663af58078014a738ef51cf1d9c6c005ffce0ad1bd4143ee",
       "computations/verify_graded_fibre_dimension.py": "91af471d24ff33c07099e810c8a91bdf9e7cb8e3769f6629ae1ccecb955f15ed",
       "computations/verify_graded_orbit_samples.py": "b84ab89fe98d4f5be7b783cab485ef0489a4911e5fc49c6cf083113bbcbdb692",
-      "computations/verify_higher_incidence.py": "2e5a3ef10c652e2653625fe1ae9c4aed7e14cbffcb673a00f2104db62395ad58",
+      "computations/verify_higher_incidence.py": "45251e78d17e503e5fa4c2740181a1f0f18b678f86852744b2a5d9537d861646",
       "computations/verify_klein_euler_open.py": "93e51b3197b96e5856732b2db1f80dd6482b0c07f8de695599a0ec1064681ff9",
       "computations/verify_long_site_contact.py": "f2857209896bdcdd76f31f88a83fe6ec89c86acc401aa8ba93185e7f77293ff3",
       "computations/verify_long_site_minus.py": "f5c318fa52d664dd89ae556adbb2b53d3146db44ea5389caee0269035f8d41f0",
@@ -1387,6 +1365,26 @@
         ]
       },
       "scope": "Three groups with 2432 inputs. Verified the identical computation tree as at 3cb079e0. Two new inputs for this proof graph and one repeated nodal example."
+    },
+    "incidence": {
+      "status": "PASS",
+      "plan_sha256": "313d9ce7c93e3037d9032074f13e5af194423ca6bf9facc58ce6a8f7d4605152",
+      "check": {
+        "groups": 1,
+        "commands": 1,
+        "plan_sha256": "313d9ce7c93e3037d9032074f13e5af194423ca6bf9facc58ce6a8f7d4605152",
+        "superseded_failures": [],
+        "repeated_groups": [],
+        "scope": "Command and log checks only. No certification of proof scope or source versions."
+      },
+      "binding": {
+        "files": 2432,
+        "inputs_sha256": "0791ac4b624dad5597bea60cda347edae49c7b606957c75941328851d1b045f1",
+        "records_sha256": [
+          "fba66efa49b0375c4cb668951c739badadb85703add2e9def684875e94a16cf1"
+        ]
+      },
+      "scope": "One corrected group with 2432 inputs. Only verify_higher_incidence.py changed from archived 369f9f5d. Replaces the old dimension entries for the two order-three components."
     }
   }
 }
