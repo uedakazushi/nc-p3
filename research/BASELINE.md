@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v728
+# 依存・一次文献・証明位置 — 2026-12-15 / v729
+
+## TD1と原始四乗根の通常像の合流
+
+特異接線TD1の全次数性と通常同型を内部証明し、全添字同型・群・通常逆像を決定。原始四乗根の一母数全域と重根二類、平方因子の階数一表示への合流を同定。TD1, SS1, DS1全軌道は安定。
+[証明](../sections/graded_sign_td_fibres.tex)、[検算](guides/sign-td-fibres.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/MODULI_SIGNED_TWO_ODD.tex（e75bab14705aeb5d53a5a7c7c7b03d0eec65583a、thm:moduli-signed-two-odd のTD1特殊値）と MODULI_SIGNED_FOUR_ODD.tex（b6573fb1b0a3525129be0cc8061b24c4a92938ca、thm:moduli-signed-four-odd の平方因子段落）を参照。全次数性、通常同型、添字像の合流と安定性は新節で内部証明した。平方因子は本文指定の階数一対称表示だけであり固定出典の被覆全体の監査は含まない。
+
 
 ## SS1の中心正則列と全添字同型
 
