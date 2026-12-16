@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2447。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2448。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+WalshのAS認証を固定二十方向、四辺有限では十八方向または適応的十五方向に短縮。一始点で選び一方向だけ全始点を検査。量子窓で補直線上の下界と全方向の次元を決定。
+
+[固定リスト](../../sections/central_plane_line_test.tex)・[検算](../guides/central-plane-line.md)。
 
 五中心上有限のAS窓で全方向の商の次元式と捩れ対合を決定。WalshのAS点では中央方程式の解次元は1または16以上。長さ十二の小行列式の共通因子も決定。
 

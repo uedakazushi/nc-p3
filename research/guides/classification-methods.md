@@ -109,6 +109,7 @@
 
 [重なりの排除](../../sections/finite_two_mark_overlap.tex)、[二次曲線による二型](../../sections/finite_conic_transport.tex)、[三色を許す四型](../../sections/nine_extension_graphs.tex)は有限非対称の一般点の被覆に至る。最後の経路は九相手を得た後に三色から四色への計算を使わず、代わりに第一拡大の相手数と局所グラフの有限探索を使う。全分類の八起点からの検算計画は第一の経路を保持する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[中心の平面と補直線](central-plane-line.md)で方向の選択と量子点の全層を検算する。
 [中央対合と中心方向](central-direction.md)で三例の全始点と無限商の次元を検算する。
 [周期一と周期二の全接触](walsh-period-incidence.md)で平行移動核と二指標を検算する。
 [通常像と反転の交叉](walsh-period-one.md)で二指数の全28組と二反転の五軌道を検算する。
@@ -200,7 +201,7 @@
 
 ### 四辺有限で両対称化できない場合の認識
 
-[四次中心の三十五方向](../../sections/finite_rank_recognition.tex)を使う。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。[全矢の像と二本商](middle-arrows.md)で補助探索を許せば平面で164、直線で222以下となる。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。
+[従来の三十五方向](../../sections/finite_rank_recognition.tex)は[固定十八方向または適応的十五方向](central-plane-line.md)に縮められる。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。[全矢の像と二本商](middle-arrows.md)で補助探索を許せば平面で164、直線で222以下となる。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。
 
 ### 四辺有限の窓の同型と周期
 

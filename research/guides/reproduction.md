@@ -9,6 +9,7 @@
 [固定接平面の三次式](fixed-cubics.md)で有限辺の高位数候補を反対階数によらず排除できる。
 [任意の接写像](fixed-tangent-monodromy.md)で非有限辺を含む三次核の二分法と純四次への適用を検算する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[中心の平面と補直線](central-plane-line.md)で方向の選択と量子点の全層を検算する。
 [中央対合と中心方向](central-direction.md)で三例の全始点と無限商の次元を検算する。
 [周期一と周期二の全接触](walsh-period-incidence.md)で平行移動核と二指標を検算する。
 [通常像と反転の交叉](walsh-period-one.md)で二指数の全28組と二反転の五軌道を検算する。
