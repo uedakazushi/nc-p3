@@ -1,0 +1,271 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{六十四閉集合の一般周期と通常像}
+\label{subsec:incidence-generic-periods}
+全ての閉包は射影テンソルの標準AS開部分で取る。
+$P_1$ は最小周期1の点全体、すなわち定理\ref{thm:projective-shift-descent}による
+四位置基底変更で飽和した通常像とする。$C=\mathcal C_-$、$W=\mathcal W$、$B=\mathcal B$ と書く。
+
+\begin{lemma}[負交換表示は全域で閉軌道]\label{lem:negative-exchange-closed}
+定理\ref{thm:negative-pairing-boundary}の負交換表示
+$zD(z^2-1)\ne0$ の全AS点は半安定域内で閉軌道を持つ。
+従ってこの表示で $\overline{P_1}$ への所属と $P_1$ への所属は一致し、
+$p=a+d,\ q=a-d,\ r=zb+c,\ t=zb-c$ として
+\[
+                         (r+p)(r+zp)=0
+\]
+が必要十分である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:klein-elliptic-completion}の行列表示を使う。
+総文字零の語のうち、上位ビットが1の位置が二つの48語は全て非零である。
+実際、薄い二色の成分と、厚い二色の交差ブロックに当たる。
+上位ビットが全て零の語も全て1の語もそれぞれ少なくとも一つある。
+$M_0$ の左上 $A_0$ と右下 $Y_{-1} A_0^{-1}X_{-1}$ はともに可逆だからである。
+
+四位置の総和零の対角重みで、残る全語の重みが非負とする。
+48語は各位置の各文字を同じ回数含むから全て重み零である。
+上位ビット列を一つ固定すると下位ビット列は偶数パリティの八通りを全て動く。
+各位置での下位ビットの符号を掛けて平均すると、他の三位置の寄与は消える。
+従って同じ上位ビットの二文字への重みは等しい。各位置で二つの値は互いに逆符号であり、
+上位ビット1の二位置の選択を変えると四位置とも同じ重み対になる。
+全て零と全て1の両方の語からこの重みも零となる。
+よって原点は重み多面体の内部にあり、定理\ref{thm:klein-polystable-limits}の
+対角最小化により全群で閉軌道となる。
+
+半安定商上の一移動は自己同型なので、その固定点集合は閉である。
+従って $\overline{P_1}$ の閉軌道は一移動で自身に移る。
+定理\ref{thm:negative-pairing-unmarked-quotient}と
+定理\ref{thm:negative-pairing-boundary}で表示式が従う。
+$q=t=0$ でも左辺は $4z(a+zb)(a+b)$ となる。
+\end{proof}
+
+\begin{proposition}[負・Walsh交叉内の通常表示]\label{prop:cw-ordinary-conics}
+上の表示で $CW$ に属する点のうち、通常表示を持つものは各 $z$ で
+二つの滑らかな二次曲線の許容部分である。
+\[
+\begin{array}{ll}
+ r=-p,  &(z+1)(zq^2+t^2)=(z-1)^2p^2,\\
+ r=-zp, &(z+1)(zq^2+t^2)=z(z-1)^2p^2 .
+\end{array}
+\]
+両曲線は所属を与える二次曲面上で二点で横断する。
+$z$ も動かして四位置で飽和したこの通常部分は既約で、閉包の次元は62である。
+$CW$ 自体の一般点は最小周期2で $\overline{P_1}$ の外にある。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:negative-walsh-global}の左辺 $H$ を書き換えると
+\[
+      4zH=4zpr+(z+1)\bigl(z(p^2-q^2)+r^2-t^2\bigr).
+\]
+補題\ref{lem:negative-exchange-closed}の二平面で切ればよい。
+両式とも三変数で階数3であり、交点は $p=r=0,\ t^2=-zq^2$ である。
+ここで $4D=-2q^2\ne0$ であり、定理\ref{thm:exceptional-exchange-eight-lines}の
+八直線のいずれも $(a,-b,-c,d)$ を含まない。
+実際 $d=-a,\ c=-zb,\ ab\ne0$ より、各直線の二式から $z=-1$ が必要となる。
+$t$ に関する偏微分が非零なので $q=1$ で $p,r$ が局所座標になり、切断は横断的である。
+
+各曲線族は $z$ の許容域上で既約である。一般繊維が幾何学的に整で、
+全繊維で同じ階数の平面二次式なので垂直成分はない。
+定理\ref{thm:negative-pairing-unmarked-quotient}の $U$ は
+$(z,p,q,r,t)$ を $(1/z,p,q,r/z,-t/z)$ に移すので両族を交換する。
+同型判定の境界は定理\ref{thm:negative-pairing-boundary}で含まれる。
+従って二族の飽和は一致する。一般には $qt\ne0$ であり、
+同じ頂点復元から有限安定群と有限同一視を得るので次元は $60+2$ となる。
+最後に補題\ref{lem:negative-horizontal-divisor}と定理\ref{thm:negative-walsh-global}により
+$CW$ はこの負交換表示の $H=0$ 部分の飽和閉包で既約63次元である。
+その稠密な表示で二平面の外は周期2であり、閉軌道の結論も使えば主張を得る。
+ここでは表示外の通常部分が全てこの62次元閉包に入るとは主張しない。
+\end{proof}
+
+\begin{theorem}[交叉の負交換表示の三座標]\label{thm:cw-three-coordinates}
+$CW$ のうち上の負交換表示を持つ全点の添字保持同型類は
+\[
+                (s,\alpha,\beta)\in(k\setminus\{2,-2\})\times(k^\times)^2
+\]
+と一対一に対応する。一位置移動は $\alpha,\beta$ を交換する。
+$\alpha\ne\beta$ なら通常表示はない。$\alpha=\beta=e$ のとき
+通常graded同型で数えた忘却ファイバーは次の通りである。
+\[
+\begin{array}{c|c}
+ e=-(s+2)/4 & 6\text{類}\\
+ 16e^2=s^2-4 & \text{一点と } k^\times/(v\sim v^{-1})\text{ の非交和}\\
+ \text{その他}&4\text{類}
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+次の量を取る。
+\[
+\begin{gathered}
+ X=r+p,\quad Y=r+zp,\qquad L=XY,\quad V=zp^2-r^2,\quad T=zq^2-t^2,\\
+ N=V-T=4zD,\quad s=z+1/z,\qquad u=L/N,\quad v=V/N,\\
+ \alpha=v-u-(s+2)/4,\qquad \beta=v+u-(s+2)/4 .
+\end{gathered}
+\]
+$H=0$ は $zX^2+Y^2=(z+1)(zq^2+t^2)$、また $Y^2-zX^2=(z-1)V$ である。
+まず八直線を除く前で $N\ne0$ とする。
+定理\ref{thm:negative-pairing-unmarked-quotient}の変換のうち $z$ を固定する群は
+$q,t$ の独立な符号変更と同定理の第四生成元で生成される。
+実際、最初の三変換の合成で二つの符号変更があり、第四生成元は
+\[
+          (X,Y,q,t)\longmapsto(z-1)(-Y,zX,-t,-zq)
+\]
+で、これらで八元を得る。従って $L,V,T$ は共通倍率で変わる。
+$z$ を逆数にする $U$ では三つとも $1/z^2$ 倍である。
+一位置移動では順に $zL,-zV,-zT$ となるので主張の交換を得る。
+
+逆に $s$ から $z$ を一つ選び、$u,v$ を任意に与え、$N=1$ に規格化する。
+$XY=u,\ Y^2-zX^2=(z-1)v$ の解は常にある。
+実際 $X^2$ は $zZ^2+(z-1)vZ-u^2=0$ の根で、$Y^2$ も決まり、
+平方根の符号を積に合わせればよい。二根は $X^2,-Y^2/z$ で、
+第四生成元により規格化後この二つが交換される。
+各根で $(X,Y)$ は全体符号を除き一意である。これは $u=0$ や重根でも同様である。
+残りは $zq^2+t^2=(zX^2+Y^2)/(z+1)$ と $T=v-1$ から決まり、
+二つの符号は自由である。よって境界を含めて一軌道であり、
+定理\ref{thm:negative-pairing-boundary}で同型類に戻せる。
+
+八直線の表に $(a,-b,-c,d)$ を代入すると、左の四本で
+$4(V-L)-(s+2)N$、右の四本で $4(V+L)-(s+2)N$ が恒等零である。
+全て $H=0$ 上にある。各四直線は相異なり、この滑らかな二次曲面上で
+それぞれ次数4を使い尽くす。実際、今示した $u,v$ の任意性から両二次式とも
+曲面全体では消えない。従って許容域は正確に $\alpha\beta\ne0$ である。
+
+対角では $U$ を使い $r=-p$ としてよい。$p=r=0$ ならば、かつそのときに限り
+$v=0$ であり、このとき $t^2=-zq^2\ne0$ である。
+他の場合は $q=0$ なら $v=(z+1)/(2z)$、$t=0$ なら $v=(z+1)/2$ となる。
+逆も二次曲線の式と $T=v-1$（規格化後）から従う。
+この二値に対応する $e$ は $\pm(z-1/z)/4$ である。
+両方が零の場合はなく、二つの特殊条件も $s\ne\pm2$ で交わらない。
+従って定理\ref{thm:negative-plane-finite-lifts}と
+定理\ref{thm:negative-plane-torus-lifts}が表を与える。
+\end{proof}
+
+\begin{theorem}[負交換表示の有限群商と交叉因子]\label{thm:negative-exchange-affine-quotient}
+$zD(z-1)\ne0$ とし、今度は $z=-1$ も含める。
+前定理の $s,u,v$ を使い、さらに
+\[
+ w=\frac{zX^2+Y^2}{N},\qquad b_0=\frac{zq^2+t^2}{N},\qquad
+ c_0=b_0^2,\qquad d_0=\frac{z+1}{z}w b_0
+\]
+とする。$G=(s-2)v^2+4u^2,\ M=(s+2)c_0$ と書く。
+負交換パラメーターの有限群商は次の正規超曲面である。
+\[
+          (s,u,v,c_0,d_0)\in\mathbb A^5,\qquad
+               s\ne2,\qquad d_0^2=GM .
+\]
+この中で標準ASの添字保持同型類は次の二つの閉集合を除いた開部分で尽きる。
+\[
+           d_0=M,\qquad c_0=v^2-2v+(s+2)/4,\qquad v\pm u=(s+2)/4 .
+\]
+一移動は $u$ だけを負にする。Walshにも入る部分は
+\[
+                       d_0=G=M
+\]
+であり、被約なこの因子は滑らかである。
+その二倍は主因子で、因子自身はその上の $M=0$ の点でちょうど非Cartierとなる。
+以上は表示の有限群商に関する記述で、全AS空間でのスキーム交叉の重複度の主張ではない。
+\end{theorem}
+\begin{proof}
+八直線を除く前で計算する。定理\ref{thm:cw-three-coordinates}で使った変換は
+$z=-1$ でも定義される。第四生成元では $(w,b_0)$ が同時に符号を変え、
+$U$ では $(w/z,b_0)$、一移動では $(-w,-b_0)$ となる。
+$w^2=zG$ より表示の方程式を得る。
+
+写像は有限である。実際 $z$ は $z^2-sz+1=0$ を満たし、$z$ と $z-1$ は
+可逆である。$N=1$ の二重被覆で考えると、$X^2,Y^2$ は前定理の二次式により整で、
+$q^2,t^2$ も $T=v-1,\ b_0^2=c_0$ から整である。$p,r$ は $X,Y$ から復元できる。
+よって有限個の生成元全てが整であり、全体符号を割った後も有限である。
+係数環 $k[s,1/(s-2),u,v,c_0]$ 上で $GM$ は平方因子を持たない。
+実際 $G$ は $u$ の二次式として原始的かつ分離的で、$s+2,c_0$ のいずれでも割り切れない。
+従って超曲面は整かつ正規である。余次元1では非分岐か単純分岐で、
+超曲面なのでSerre条件 $S_2$ が成り立つ。
+
+次元は双方4なので有限写像は全射である。一般点で $z$ を選べば $w,b_0$ は
+同時符号を除いて決まり、その符号は第四生成元で変えられる。
+$N=1$ として $w,V$ から $X^2,Y^2$ が、$u$ からその積 $XY$ が決まる。
+$b_0,T$ から $q^2,t^2$ が決まるので、残る符号は既に群内にある。
+従って有限群商からの射は標数零で双有理であり、正規性により同型となる。
+同型分類に使う群は $z\ne-1$ では定理\ref{thm:negative-pairing-boundary}、
+$z=-1$ では定理\ref{thm:negative-exchange-minus-one}による。後者の符号変更と交換も
+同じ生成元から得られ、両域の間に同型はない。
+
+$H=0$ は $w=(z+1)b_0$ であり、これは $d_0=G=M$ と同値である。
+逆向きは $(w-(z+1)b_0)^2/z=G+M-2d_0$ による。
+従って定理\ref{thm:negative-walsh-global}から交叉条件を得る。
+$s\ne-2$ での除外条件は前定理の二直線であり、
+$v\pm u=(s+2)/4$ を代入して $G=M$ を解けばよい。
+$s=-2$ では $d_0=0$ で、重み付き座標を $A+B-C=1$ に取ると
+\[
+             A=(v+u)/2,\quad B=(v-u)/2,\quad C=v-1,\quad
+             L_{\rm wt}=((v-1)^2-c_0)/4 .
+\]
+定理\ref{thm:negative-exchange-minus-one}の二つの除外式がちょうど表示の式になる。
+
+交叉因子は四変数内の $G=M$ に同型である。偏微分が全て消えるのは
+$s=-2,\ u=v=c_0=0$ だけであり、これは除外済みである。
+$s\ne-2$ では $c_0$ が解け、$s=-2$ 上に垂直成分はない。
+この特殊繊維は $u=\pm v$ の二平面の許容部分であり、
+$u=v=0,\ c_0\ne0$ で二平面が交わる。
+$G+M-2d_0$ の零集合はこの因子だけで、$M\ne0$ の近くでは
+\[
+                 G+M-2d_0=(d_0-M)^2/M
+\]
+となるから主因子は二倍である。ここでは $d_0-M$ が被約因子を切る。
+$G=M=d_0=0$ では周囲の式の一次部が零であるのに対し、
+$G-M,d_0-M$ の一次部は先の滑らかさから独立である。
+従って因子のイデアルはそこで単項にならない。
+\end{proof}
+
+\begin{corollary}[交叉の負交換表示の全端点]\label{cor:cw-exchange-ends}
+$D\ne0$ の負交換表示が $CW$ に与える添字保持同型類は
+定理\ref{thm:cw-three-coordinates}の三座標と次の二つの端点の非交和である。
+\begin{enumerate}
+\item $z=-1$ では $u^2=v^2,\ j\in k^\times$ の三座標 $(u,v,j)$。
+一移動は $u$ だけを負にする。対角の $u=v=0$ が最小周期1で反対階数8、
+他は周期2で反対階数10である。
+\item $z=0$ では $(A,B)\in\mathbb A^2$ で $A,B\ne1,\ A+B\ne1$。
+一移動は二座標を交換し、対角でのみ周期1である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$z=-1$ では定理\ref{thm:negative-exchange-affine-quotient}で
+$j=c_0-v^2+2v$ を使う。階数は定理\ref{thm:negative-exchange-minus-one}による。
+$z=0$ では定理\ref{thm:negative-walsh-global}の $H=0$ が
+$D+c(p+2b)=0$ となる。従って $c=1$ とでき、
+$(a-d)^2=p^2+4p+4b$ である。
+定理\ref{thm:zero-exchange-projective-quotient}の二除外式は $b\ne1,\ p+b\ne0$ となり、
+$D\ne0$ と合わせ $A=b,\ B=p+b+1$ とすればよい。
+同定理の一移動も主張の交換に移る。両端を他の表示と区別できることも両定理による。
+$z=1$ は命題\ref{prop:zero-exchange-vertical-identification}で除外される。
+\end{proof}
+
+\begin{theorem}[交叉の各既約閉集合と通常像の閉包]\label{thm:incidence-generic-periods}
+系\ref{cor:sixty-four-closures}の集合 $\mathscr F$ の各元の幾何学的一般点の
+最小周期は、順に次の表で尽きる。
+\[
+\begin{array}{c|c|l}
+ \text{周期}&\text{個数}&\text{該当する元}\\\hline
+ 4&1&W\\
+ 2&6&B,\ C,\ \mathcal C_{65},\ \mathcal T,\ BW,\ CW\\
+ 1&57&\text{残りの全て}
+\end{array}
+\]
+各元 $F$ について $F\subset\overline{P_1}$ と $F\subset P_1$ は同値で、
+表の周期1の行に限る。全ての $F$ は、真に小さい元を全て除いた後も $P_1$ に会う。
+この開部分で実現する最小周期はその行の周期の正の約数の全てであり、それ以外はない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:incidence-signatures}の最小元による区分と
+定理\ref{thm:exact-support-periods}を使う。最小元の選択が複数ある五つの所属では常に周期1で、
+他は所属から最小元が決まるので、各開部分での周期の候補と実現は表の通りである。
+単独成分の一般周期と通常像の閉包への包含は定理\ref{thm:global-component-parameters}による。
+$CW$ は命題\ref{prop:cw-ordinary-conics}で済む。
+$BW$ は定理\ref{thm:higher-incidence-table}と系\ref{cor:sixty-four-closures}で
+既約73次元である。一方、通常像の閉包の次元は高々69である。
+実際、定理\ref{thm:ordinary-dimension-internal}で通常関係は高々24次元、
+四位置変更のうち同時変更の15次元は通常側に吸収できる。
+よって $BW$ の一般点も周期2である。
+最後に $\mathscr F$ の二元の包含は十七成分への所属を逆に包含させるから、
+表の上二行のいずれかを含む元も上二行に限られる。
+従って残る57個では特殊点に至るまで周期1である。
+\end{proof}
