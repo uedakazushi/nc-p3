@@ -60,7 +60,7 @@ def check_completion_and_edges():
     G0,F0,Q0,P0=family(sp.Integer(0));xi=sp.Matrix([u,w,0])
     Fxi=sum((xi[i]*F0[i]for i in range(3)),sp.zeros(3))
     assert zero(v.T*Fxi-u*v.T) and Q0[2]*xi==sp.zeros(3,1)
-    print('PASS opposite-edge projective lines for every tau, and the extra first-edge line at tau=0.')
+    print('PASS projective lines on adjacent edges R3 and R0 for every tau, and the extra line on R1 at tau=0.')
     point=family(sp.Integer(1));G,F,Q,P=point
     assert [traceless_centralizer_dimension(T)for T in(G,F,Q,P)]==[0]*4
     rot=point
@@ -121,7 +121,7 @@ def check_uniform_growth():
     assert (left*insertions).applyfunc(sp.expand)==sp.zeros(4,24)
     assert left[:,12:16]==sp.eye(4)
     assert insertions.subs(tau,1).rank()==12
-    print('Q[tau]-PASS: outer relations killed by constant 2-dimensional quotients.',flush=True)
+    print('Q[tau]-PASS: outer relations vanish under constant 2-dimensional quotients.',flush=True)
     print('Q[tau]-PASS: inner 16x24 insertion has a constant rank4 left quotient; rank12 at tau=1.',flush=True)
     print('All tau: block quotient dimension >=4, hence path growth >=4^m and non-AS.',flush=True)
 

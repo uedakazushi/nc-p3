@@ -50471,6 +50471,93 @@
       "verification": [
         "python3 computations/verify_higher_incidence.py"
       ]
+    },
+    {
+      "id": "OPPOSITE-MINOR-SPACES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "対辺で十五四次式が独立なら二点縮約の係数から各次数の小行列式空間を復元できる。",
+      "proof": "sections/opposite_minor_spaces.tex:thm:opposite-minor-spaces",
+      "dependencies": [
+        "sections/unconditional_edge_finiteness.tex:thm:unconditional-edge-finiteness"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Exterior powers of the contraction, both factorizations."
+      }
+    },
+    {
+      "id": "FINITE-OPPOSITE-ISOLATED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺が有限なとき対辺の両側の三次式で四辺有限性を決められる。対辺が非有限ならその孤立部分は長さ16以下。",
+      "proof": "sections/opposite_minor_spaces.tex:thm:finite-opposite-isolated",
+      "dependencies": [
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/graph_cubic_automatic.tex:cor:raw-opposite-minors",
+        "sections/opposite_minor_spaces.tex:thm:opposite-minor-spaces"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Scheme inclusions at good pairs, complete curves, determinantal bound."
+      }
+    },
+    {
+      "id": "OPPOSITE-MINOR-BOUNDARY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺が有限でも対辺の両側の検査が必要。反対階数15の標本では共有位置の長さ20が孤立部分15と階数2の一点の局所長5に分かれる。",
+      "proof": "sections/opposite_minor_spaces.tex:cor:opposite-minor-boundary",
+      "dependencies": [
+        "sections/rank_z_one_boundary.tex:prop:rank-z-one-asymmetric-negative-control",
+        "sections/opposite_minor_spaces.tex:thm:opposite-minor-spaces",
+        "sections/opposite_minor_spaces.tex:thm:finite-opposite-isolated"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Exact coefficient spaces and the three affine charts, including the nonreduced site."
+      },
+      "verification": [
+        "python3 computations/verify_opposite_minor_spaces.py"
+      ]
+    },
+    {
+      "id": "TWO-WINDOW-FIVE-SITES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "連続二窓が有限で純関係を持たなければ三次交差は高々4次元。等号なら両切断は自動的に階数6で、四辺有限性の障害は各端の長さ4の直線切断を結ぶ高々五点。",
+      "proof": "sections/opposite_minor_spaces.tex:thm:two-window-five-sites",
+      "dependencies": [
+        "sections/finite_edge_symbolic_powers.tex:thm:finite-edge-symbolic-powers",
+        "sections/finite_cubic_automatic.tex:thm:finite-cubic-automatic",
+        "sections/opposite_minor_spaces.tex:thm:opposite-minor-spaces",
+        "sections/finite_cubic_automatic.tex:thm:finite-single-overlap",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/opposite_minor_spaces.tex:cor:opposite-minor-boundary",
+        "sections/opposite_minor_spaces.tex:thm:finite-opposite-isolated"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Four-secant supports, scalar endomorphisms in rank three, dimension of the tensor space and both contraction images."
+      },
+      "verification": [
+        "python3 computations/verify_opposite_minor_spaces.py"
+      ]
+    },
+    {
+      "id": "TWO-WINDOW-EXTENSION-SPLIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次交差が四次元の二窓からの標準AS延長を、有限辺の数で分けて有限判定できる。",
+      "proof": "sections/opposite_minor_spaces.tex:cor:two-window-extension-split",
+      "dependencies": [
+        "sections/finite_rank_recognition.tex:thm:finite-rank-recognition",
+        "sections/cut_serre_criterion.tex:cor:two-window-extension",
+        "sections/all_as_semistability.tex:thm:all-as-semistable",
+        "sections/graph_cubic_automatic.tex:lem:raw-graph-polarizations",
+        "sections/finite_cubic_automatic.tex:thm:finite-single-overlap",
+        "sections/opposite_minor_spaces.tex:thm:two-window-five-sites",
+        "sections/graph_cubic_automatic.tex:thm:raw-positive-automatic"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Raw positive recognition versus finite reconstruction and the additional all-degree test."
+      }
     }
   ]
 }
