@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2454。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2455。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+商ファイバー内で周期一が閉でないのは全面値が負一のときだけ。加わる三成分は安定群が有限。一軌道の閉包に現れる最小周期は元と閉代表の値に尽きる。
+
+[軌道](../../sections/fiberwise_period_one.tex)・[検算](../guides/fiber-period.md)。
 
 六次の交換二直線で三割線が滑らかな二次曲面を掃く。次数と固定長の差、接合上のトレースから十七成分被覆の六次部分を再証明した。
 
