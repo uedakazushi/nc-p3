@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2499。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2500。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+スカラー中山が負恒等でなく一移動が曲線を固定しないWalsh通常表示は基底付き次元23以下。三変数への制限で有限グラフの四次評価核条件を除去。
+
+[三変数制限](../../sections/ternary_dimension_cut.tex)・[階数検算](../guides/ternary-dimension-cut.md)。
 
 通常関係空間の次元24以上の成分はスカラー中山に限る。新しい最大候補は反転外のWalshで添字群有限、有限グラフなら指定指標の評価核が三次元以上。
 
