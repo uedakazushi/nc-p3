@@ -47707,10 +47707,9 @@
     {
       "id": "GRADED-TWO-MAXIMAL-IMAGES",
       "status": "proved_under_stated_hypotheses",
-      "statement": "周期一の九母数の二像は相異なり、固定通常分類の下で最大族の閉包を尽くす。",
+      "statement": "周期一の九母数の二像は相異なり、通常最大次元24かつ最大二成分なら最大族の閉包を尽くす。",
       "proof": "sections/graded_maximal_images.tex:cor:graded-two-maximal-images",
       "dependencies": [
-        "sections/graded_source_totals.tex:thm:graded-source-totals",
         "sections/graded_maximal_images.tex:lem:graded-symmetric-diagonal",
         "sections/graded_maximal_images.tex:thm:graded-one-chord",
         "sections/finite_reflection_curve_sheaf.tex:thm:reflection-all-pencil-classification",
@@ -53083,11 +53082,10 @@
     {
       "id": "GRADED-POSITIVE-NINE",
       "status": "proved_under_stated_hypotheses",
-      "statement": "正次元添字安定群の上の通常類は九母数、最大は引戻し支配成分のみ。全域は dim Y−15、固定as4の最大次元と表を仮定すれば九母数で最大三族。",
+      "statement": "正次元添字安定群の上の通常類は九母数、最大は引戻し支配成分のみ。全域は dim Y−15、通常最大次元24かつ最大二成分なら九母数で最大三族。",
       "proof": "sections/graded_positive_modality.tex:thm:graded-positive-nine",
       "dependencies": [
         "sections/four_window.tex:thm:finite-projective-graded-fiber",
-        "sections/graded_source_totals.tex:thm:graded-source-totals",
         "sections/graded_maximal_images.tex:cor:graded-two-maximal-images",
         "sections/graded_positive_modality.tex:lem:positive-away-poly",
         "sections/graded_positive_modality.tex:lem:positive-poly-null",
@@ -53100,7 +53098,7 @@
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Sharp positive-symmetry result independent of ordinary exhaustiveness. Global numerical conclusion conditional on the pinned ordinary component theorem."
+        "scope": "Sharp positive-symmetry result independent of ordinary exhaustiveness. The numerical comparison needs only maximum dimension 24 and two components of that dimension."
       }
     },
     {
@@ -53192,8 +53190,7 @@
       "proof": "sections/class_coordinates.tex:thm:ten-class-coordinates",
       "dependencies": [
         "sections/graded_maximal_images.tex:cor:graded-two-maximal-images",
-        "sections/class_coordinates.tex:thm:class-coordinates",
-        "sections/graded_source_totals.tex:thm:graded-source-totals"
+        "sections/class_coordinates.tex:thm:class-coordinates"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -54348,6 +54345,54 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Finite matrix identities are tested on all paths for closedness. The finite test for PI alone concerns nonstable points."
+      }
+    },
+    {
+      "id": "ORBIT-POLYNOMIAL-SELECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "各有限軌道をその安定群が実現できる表現へ構成可能かつ同変に埋め込む有限選択。",
+      "proof": "sections/dihedral_class_recovery.tex:lem:orbit-polynomial-selection",
+      "dependencies": [
+        "sections/class_coordinates.tex:lem:relative-invariant-projection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Degree at most seven interpolation, avoiding at most 28 hyperplanes."
+      }
+    },
+    {
+      "id": "DIHEDRAL-SQUARE-RECOVERY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一移動と反転を忘れた一軌道から全ての添字保持類を三回以下の平方根で復元。",
+      "proof": "sections/dihedral_class_recovery.tex:thm:dihedral-square-recovery",
+      "dependencies": [
+        "sections/dihedral_class_recovery.tex:lem:orbit-polynomial-selection",
+        "sections/class_coordinates.tex:lem:finite-root-coordinates",
+        "sections/global_as_orbits.tex:cor:global-graded-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "The entire quotient point is given, not a projection. Distinct solutions, including degeneracies."
+      },
+      "verification": [
+        "research/guides/dihedral-recovery.md"
+      ]
+    },
+    {
+      "id": "DIHEDRAL-GENERIC-FIELD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "Walsh一般点で復元に三平方根が必要。最終座標だけ可変かつ不変部分が有限ファイバーなら最小十六座標。",
+      "proof": "sections/dihedral_class_recovery.tex:thm:dihedral-generic-field",
+      "dependencies": [
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/global_as_orbits.tex:thm:global-component-parameters",
+        "sections/opposite_axes.tex:cor:opposite-axes-total",
+        "sections/dihedral_class_recovery.tex:thm:dihedral-square-recovery",
+        "sections/class_coordinates.tex:thm:class-coordinates"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Uses generic inequivalence of four configurations only. No claim of a lower bound of sixteen without the invariant prefix."
       }
     }
   ]

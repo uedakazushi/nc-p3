@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2510。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2511。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一移動と反転を忘れた一軌道から、全添字類を三回以下の平方根で復元。Walsh一般点では位数八の二面体拡大で三回必要。全点分類の座標と通常成分表の依存を分離。
+
+[二面体復元](../../sections/dihedral_class_recovery.tex)。
 
 非安定な全AS窓では折り畳みのPI性と中心有限性が同値。有界PI部分の非Noether点は安定部分に閉じ込められ、Noether点では共通閉軌道により指数と中心級数が一致。
 
