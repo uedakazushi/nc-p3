@@ -42812,11 +42812,13 @@
         "sections/nine_extension_graphs.tex:thm:nine-extension-order",
         "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
         "sections/walsh_full_component.tex:thm:walsh-full-component",
-        "sections/finite_two_mark_all_four.tex:thm:two-mark-all-four"
+        "sections/finite_two_mark_all_four.tex:thm:two-mark-all-four",
+        "sections/nine_extension_graphs.tex:cor:nine-block-plane",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
       ],
       "dependency_review": {
-        "date": "2026-12-15",
-        "scope": "Check both orders of propagation by adjacent vanishing. This still uses the nine-partner inputs and both evaluation bounds."
+        "date": "2026-12-12",
+        "scope": "Propagation uses both evaluation bounds. The extra contradiction uses coplanarity of a whole block and cubic separation. Both routes require the nine partners."
       }
     },
     {
@@ -47872,6 +47874,45 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Local ideal fJ, leading forms and the conormal fixed ideal."
+      }
+    },
+    {
+      "id": "NINE-COLOR-TRANSLATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九相手の局所伝播の下、三行以上四列の完全二部部分の色は行と列の標識の法四の和。",
+      "proof": "sections/nine_extension_graphs.tex:lem:nine-color-translation",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Adjacent colors force the same translation in every column."
+      }
+    },
+    {
+      "id": "NINE-ADDITIVE-BLOCKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "九正則の三条件の下で三色以上の組は完全三部グラフ K(3,4,4), K(4,4,4) の和。全三つ組は加法の色を持ち、残る辺と選択三角形にも逆構成がある。",
+      "proof": "sections/nine_extension_graphs.tex:thm:nine-additive-blocks",
+      "dependencies": [
+        "sections/nine_extension_graphs.tex:thm:nine-extension-order",
+        "sections/nine_extension_graphs.tex:lem:nine-extension-list",
+        "sections/nine_extension_graphs.tex:lem:nine-color-translation"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Local types, the common neighbors of a degree-three pair, extension cycles, and independent sums in three variables."
+      }
+    },
+    {
+      "id": "NINE-BLOCK-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "抽象グラフの位数はちょうど22a+12b。共線性を実現すれば各位置で各組全体が共面で、非空なら三次評価は全射でない。",
+      "proof": "sections/nine_extension_graphs.tex:cor:nine-block-plane",
+      "dependencies": [
+        "sections/nine_extension_graphs.tex:thm:nine-additive-blocks"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Even order, explicit regular completions and one alternating eight-cycle per color."
       }
     }
   ]
