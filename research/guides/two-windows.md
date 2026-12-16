@@ -46,3 +46,15 @@ python3 scripts/replay_classification.py --extended --only verify_window_scroll 
 ~~~
 
 入力は三行四列三層を最終添字が最速の順で並べた36整数。疎な特殊化は三次交差の次元だけのために使い、両側評価の条件を満たさない。別の固定例では入力二辺で全三次式が生成され、反対の二辺で片側ずつ10次元となる。四つの三次交差は順に 4,6,9,6。可換例では全て4。例外で生じる二次曲面は三次交差の射影空間にあり、AS対象の点曲面の分類からは独立である。
+
+## 共有位置と経路の計算
+
+例外族でも二つの切断は常に階数6であり、上の「高々10」は10に等しい。共有位置での二つの射影像を重複込みで交わらせると、三点列は長さ20となる。長さ3以上の経路次元は4段ごとに20倍となる。四文字を一つの位置から反復して得る代数についての主張である。
+
+~~~sh
+python3 scripts/replay_classification.py --extended --only verify_window_scroll --only verify_twisted_cubic_residual --run /tmp/window-residual --bind-sources WINDOW-TWENTY-GROWTH TWISTED-EMBEDDED-SIX
+~~~
+
+verify_window_scroll の double_site で四つの係数行列を固定した。両方向で三行四列の核を取り、随伴行列の第一行から反対の核の二次曲線条件を得る。次数と最大公約数により無限遠点も含めて共通因子を調べる。二十次式の根は二重根一つと単純根十八。経路の計算では、前段までの関係を商にしてから最後の二文字に関係を挿入し、各始点から長さ7まで表と照合する。全次数の証明は[二窓の末節](../../sections/opposite_minor_spaces.tex)の束の計算を使う。
+
+[有理正規三次の残余六点](../../sections/twisted_cubic_residual.tex)は一辺で純曲線の両射影が有理正規三次となる別の問題である。verify_twisted_cubic_residual は二式の恒等式と重み計算を検査する。埋込み点での残余イデアルと平面切断の同型は本文の吹上げで証明する。全辺の点ファイバー条件を満たす標準有限Frobenius窓では、六点全部が曲線から離れる場合は微分の捩れ長に反する。
