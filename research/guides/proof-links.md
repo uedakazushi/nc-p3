@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2513では八起点とスクリプト内の補助起点に次の63件を加える。
+数学版2514では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -545,9 +545,10 @@ if os.getenv('NC_P3_COMPARE'):
 節全体の拡張の直後に以下を続ける。全座標と固定通常分類に条件付で依存する結論と
 その周辺も探索するため、外部入力を含むこの枝を別にする。
 暗黙参照候補を含む閉包で循環と不足を検査し、
-本文まで広げても内部計算の追加は次の7群だけであることを照合する。
-全体は817群819コマンドである。新規実行又は記録との照合では
-環境変数 `NC_P3_POSITIVE` にこの7群専用の出力先を与える。
+本文まで広げても内部計算の追加は次の8群だけであることを照合する。
+全体は818群820コマンドである。新規実行又は記録との照合では
+環境変数 `NC_P3_POSITIVE` にこの8群専用の出力先を与える。
+成分群の上界からの追跡で verify_walsh_spectral_fibers を含めた。
 素な特殊化の検査は verify_quantum_parameter_cutoff を含む。
 転置比較で追加した二つは verify_edge_linear_centers と verify_quadric_divisor_order。
 [転置比較の接空間](transpose-patterns.md)の独立な計算はこの群数の外で別途行う。
@@ -555,7 +556,7 @@ if os.getenv('NC_P3_COMPARE'):
 外部検査器・固定 as4 出典の独立な検証状況は [BASELINE](../BASELINE.md) を参照。
 
 ```python
-roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE']
+roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group']
 r97,_,_=trace(ROOT,roots97,include_statements=True)
 assert not r97['summary']['cycle']
 nodes97=r97['nodes']
@@ -567,9 +568,9 @@ p97=review_plan(roots97,extended=True)
 local97={k:c for k,c in p97.items() if k.startswith('verify_') and not k.startswith('verify_external_')}
 assert all(expanded[k]==c for k,c in local97.items() if k in expanded)
 new97={k:c for k,c in local97.items() if k not in expanded}
-assert digest(new97)=='316728c5b30113307388ae01fc5d500851060ace53419fa5abda317be8a6cee7'
+assert digest(new97)=='ded3a8b2b8a41dd52c8aa25e0acbb2b4a2fe28ce5e9abdfdb1eec7b8458bc5ab'
 all_jobs=expanded|new97
-assert digest(all_jobs)=='2caf28aea0f71d3a203c907d9a1bb76b799a7e5a110573a57afbed9d72a609f1'
+assert digest(all_jobs)=='113b3df855c843711ff13c466fd5541b5997d34015cc55a14257fe0518d92733'
 assert not expand(roots97,set())
 if os.getenv('NC_P3_POSITIVE'):
     out97=Path(os.environ['NC_P3_POSITIVE']).resolve()
