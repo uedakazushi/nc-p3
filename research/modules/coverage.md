@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2439。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2440。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限の非両対称枝で中央対合の未知数を一始点164以下に縮小。補助探索を直線に限るなら222以下。二本の矢による商の上界4と、斜体での三次元増加を使用。
+
+[矢の商](../../sections/middle_arrow_subspaces.tex)・[検算](../guides/middle-arrows.md)。
 
 六次点曲線は非被約・非局所平面でも二次曲面に入らず、三次四式で定義される。滑らかな一点の反対縮約から追加仮定なしに三割線条件を得る。
 

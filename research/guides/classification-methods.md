@@ -193,7 +193,7 @@
 
 ### 四辺有限で両対称化できない場合の認識
 
-[四次中心の三十五方向](../../sections/finite_rank_recognition.tex)を使う。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。
+[四次中心の三十五方向](../../sections/finite_rank_recognition.tex)を使う。[長さ12のソクル](../../sections/normal_socle_cut.tex)の代わりに[長さ6の中央対合](../../sections/middle_relation_test.tex)も選べる。[中央の矢の階数](../../sections/finite_middle_pairing.tex)は後者の未知数を440以下にする。[全矢の像と二本商](middle-arrows.md)で補助探索を許せば平面で164、直線で222以下となる。中央で三文字の評価を点環と同一視する必要はない。三文字評価そのものは[三割平面の因子](../../sections/finite_trisecant_trace.tex)の一般点で一方向だけ階数19に落ちる。
 
 ### 四辺有限の窓の同型と周期
 

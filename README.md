@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-15 / 数学版2439・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[二像閉包](sections/graded_chord_model.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codexが[管理規則](AGENTS.md)に従い単独で担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-15 / 数学版2440・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[二像閉包](sections/graded_chord_model.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codexが[管理規則](AGENTS.md)に従い単独で担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
@@ -85,7 +85,7 @@ python3 scripts/check_research_structure.py
 python3 -m unittest discover -s tests
 ```
 
-[四色](research/guides/nine-additive.md)・[六次](research/guides/sextic-cubics.md)・[接写像](research/guides/fixed-tangent-monodromy.md)。
+[対合](research/guides/middle-arrows.md)・[六次](research/guides/sextic-cubics.md)・[接写像](research/guides/fixed-tangent-monodromy.md)。
 
 入口の容量、主張の二重登録、参照、課題カードと問い合わせの出力量は [構成検査](scripts/check_research_structure.py) が検査します。[入口の予算](research/context_policy.json)は入口の役割を保つための基準で、証明・ノート・計算資産の容量を制限しません。新しい成果を入口へ追記せず、該当する本文・成果レコードと現在の課題を更新します。
 
