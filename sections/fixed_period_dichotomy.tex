@@ -1,0 +1,185 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{固定曲線からの通常表示の検出}
+\label{sec:fixed-period-dichotomy}
+標準AS窓の四移動を $\sigma$、点グラフを $X$、固定スキームを $F$ とする。
+最小周期は添字移動について測る。以下で $\sigma\ne1$ はスキーム上の条件である。
+
+\begin{theorem}[共鳴商の二つの二次式]\label{thm:resonant-fixed-axes}
+定理\ref{thm:central-pbw-resonant-two-charts}の $a^4=-1$, $i=a^2$ で、
+$F$ は第一位置の二直線 $U=(u,t),V=(x,y)$ 上の次の零スキームの非交和である。
+ここだけ $X$ を表示の係数にも使う。
+\[
+\begin{array}{c|cc}
+ &U&V\\\hline
+ \mathrm A,\ q=0 & Au^2+But+Ct^2 & Xx^2\\
+ \mathrm B,\ C=0 & qt^2 & iXx^2+Yxy-Zy^2\\
+ \mathrm B,\ 2q=CY & Ct^2 & iXx^2+Yxy-Zy^2
+\end{array}
+\]
+零式なら直線全体を取る。表示Aで $q\ne0$ なら第二行の $Y=Z=0$ を使う。
+位置 $j$ では順に $(u,t)$ と $(x,(-i)^j y)$ を取る。
+\end{theorem}
+\begin{proof}
+全語で $u,t$ の総数は偶数である。従って全位置でこの二文字に負号を付ける
+対合がある。上記定理の余指標 $(0,1,-2,1)$ または $(0,2,2,3)$ で
+背景に縮め、母数 $s$ の直線上で四辺の巡回点列の閉スキームを取る。
+特殊ファイバーでは補題\ref{lem:negative-large-fixed}の量子計算で
+固定部分は被約な二直線であり、実際に背景の各辺で
+$t u'-u t'=0$ または $x y'+i y x'=0$ に沿う二直線がこれを尽くす。
+
+この対合は全族で自明に作用する。実際、各位置で固有座標を一つずつ
+非零としたアフィンチャートの環を $D$ とすると、特殊ファイバーで
+対合が自明だから負固有空間は $D^-=sD^-$ である（負部分に射影する）。
+$D^-$ の生成するイデアルは特殊ファイバーに沿って中山の補題で零となる。
+その台は固有な族の閉部分であり、底の倍率作用に対し不変なので空である。
+よってスキームとして各位置で二固有直線の和に入り、二直線を混ぜる経路も
+同じ固有性で空となる。ここでは固定スキームの平坦性を要しない。
+
+各辺で残る二文字を固定して縮約する。$U$ では残りを $xy$ とすると
+第二行では $t u'-u t'-iqtt'$ が符号を除いて得られ、他の縮約もその倍数である。
+一歩は $(u+iqt,t)$、四歩で $4iqt^2=0$ を課すので制限上は一歩も恒等である。
+第一、第三行では $t u'-u t'$ が得られる。第三行の補正は残りを
+$ut$ として得る $Ctt'$ の倍数である。
+$V$ では残りを $tu$ として $xy'+iyx'$ が得られる。
+第一行での補正は残りを $xy$ として得る $Xxx'$ の倍数である。
+こうして各射影同型のグラフに制限すると残りの式は表の主イデアルを生成する。
+\path{computations/verify_resonant_fixed_axes.py} は三行の各四回転、各二軸で
+グラフ式の包含と代入後のイデアルの等号（第二行左欄では一歩の式との等号）を
+$a^4+1$ を加えた有理数上の多項式環で簡約Gr\"obner基底により検算する。
+母数も変数であり、特殊値を除かない。
+\end{proof}
+
+\begin{corollary}[共鳴交叉の幾何判定]\label{cor:resonant-fixed-intersection}
+共鳴商上で $\mathcal C_-$ に属する点に限れば、
+$\mathcal Q$ にも属する必要十分条件は $F$ が直線を含むことである。
+混合二族では常に $U$ 上は二重点、$V$ 上は第一族では相異なる二点、
+第二族では $1+4i\mu=0$ のときだけ二重点で、他は相異なる二点である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:central-pbw-resonant-ore-membership}により負成分は
+定理\ref{thm:resonant-fixed-axes}の第一、第三行の和で、交叉条件は
+どちらかの式が恒等零となることである。命題\ref{prop:central-pbw-resonant-mixed-period-two}
+の二族で判別式 $Y^2+4iXZ$ を計算すれば残りも従う。
+\end{proof}
+
+\begin{lemma}[最大接次元と閉代表の余指標]\label{lem:spatial-closed-weight}
+点グラフに接次元3の点があれば、商の閉代表は各位置の重みが
+$(1,1,1,-3)$ の余指標で固定される枠を持つ。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:spatial-tangent-period-one-components}の証明で
+この余指標による非零なアフィン極限を取る。さらに四つの特殊線形群の積での
+余指標の中心化群で閉軌道へ移す。半安定なので零に行かず、余指標の固定空間に留まる。
+複素数上でこの群のモーメント写像を零にすると、各Gram行列は重み空間別の
+ブロック対角であり、中心化群に各位置独立のブロック対角特殊線形変換を全て含むので
+スカラーである。従って全群でも閉軌道である。補題\ref{lem:common-closed-formats}
+の体の移行と閉代表の一意性を使えばよい。
+\end{proof}
+
+\begin{proposition}[負成分の最大接次元]\label{prop:negative-spatial-quantum}
+$\mathcal C_-$ の点グラフが接次元3の点を持てば、商の閉代表は量子型である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:spatial-closed-weight}の余指標を $\lambda$ とする。
+閉代表は補題\ref{lem:common-closed-formats}で負成分のAS点である。
+四位置射影安定群の次元 $h$ は正で、命題\ref{prop:closed-high-symmetry}
+により3以上なら結論を得る。2なら連結成分はトーラスで、
+非量子なら定理\ref{thm:noflip-all-components}と系\ref{cor:nonquantum-split-all-components}
+から反転付き重複型だけが残る。定理\ref{thm:reflected-collision-fibers}
+の28語の枠では $c^2=1$ を含めて各位置の文字が $e_1,e_2,-e_1,-e_2$
+のトーラスがある。これは次元から恒等成分全体であり、どの非自明な余指標でも
+三つの重みは一致し得ない。
+
+$h=1$ と仮定する。命題\ref{prop:negative-closed-transport}の枠を取り、
+色を $K=\mathbb F_2^2$、全語共通の総色を $\tau\ne0$ とする。
+全位置同時の $K$ の指標は射影安定群に入り、その恒等成分である
+$\lambda$ の像を正規化する。重みの重複度3と1から反転はできず、従って可換である。
+各位置で一次元の固有空間と相補な三次元固有空間がともに指標で保たれるから
+$\lambda$ は対角である。位置 $j$ で重み $-3$ の色を $\delta_j$ とする。
+重み零より各台語で $a_j=\delta_j$ となる位置はちょうど一つである。
+捻りは台を変えず、反対二位置の交換は台を保つ。
+従って二位置の重みを交換した余指標もテンソルを固定し、
+一次元性と同じ重複度から元の余指標に等しい。
+ゆえに $\delta_0=\delta_2,\ \delta_1=\delta_3$ である。
+
+位置ごとに色を $\delta_j$ だけ平行移動しても総色は変わらない。
+各語は零色を一つ持ち、残る非零三色（重複を許す）の和は $\tau$ である。
+三色が相異なれば和は零なので、$\tau$ が一回または三回現れる。
+そこで $\tau$ に重み3、他に $-1$ を置くと全語の重みは0か8である。
+この極限はアフィン閉軌道内にあり、元の余指標と今の余指標がともに固定する。
+両者は独立なので $h=1$ に矛盾する。
+\end{proof}
+
+\begin{theorem}[負成分の周期二と接次元]\label{thm:negative-spatial-period}
+$\mathcal C_-\setminus\mathcal W$ の最小周期2のAS点で、
+接次元3の点があるのは共鳴商の混合二族で $\theta\ne0$ の場合に限り、
+逆も成り立つ。このとき接次元3の点はちょうど一つである。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:negative-spatial-quantum}と定理\ref{thm:quantum-log-noncommutative}
+で面値は $(c,c,d,d)$、$cd=-1$ である。
+$c=d$ なら定理\ref{thm:quantum-shift-identity}により全域がWalshに入り、
+異なる非単位なら定理\ref{thm:quantum-double-pair}により全域で最小周期1になる。
+従って $\{c,d\}=\{1,-1\}$ であり、定理\ref{thm:central-pbw-resonant-exact-period}
+と命題\ref{prop:central-pbw-resonant-mixed-period-two}で述べた二族だけが残る。
+これらは定理\ref{thm:central-pbw-resonant-ore-membership}により負成分だけに属する。
+
+逆に混合二族では定理\ref{thm:resonant-fixed-axes}で $u$ の定数点列があり、
+定理\ref{thm:central-pbw-resonant-opposite-exclusion}の証明で
+反対切断の核は $E_{uu}$ と $E_{xy}+E_{yx}-p(E_{ut}+E_{tu})$ で張られる。
+後者を非零倍率で含むと $xy$ ブロックの階数は2である。
+接次元3なら命題\ref{prop:automatic-spatial-tangent-mark}で固定され、
+命題\ref{prop:spatial-tangent-period-one-components}の証明で反対縮約が消えるため
+この点列しかない。
+実際に点列 $(a,b,c,d)$ で $w(a,-,c,-)=0$ なら接次元は3である。
+対向辺の関係空間 $R_0,R_2$ の双対間の完全対合で、
+$R_0^*$ の $a$ による片側評価像と $b$ による他側評価像は
+ともに $R_2^*$ の $c$ による評価像を消す（後者は隣接辺による）。
+三像は各三次元なので前二者は一致する。辺の微分の階数は3となり主張を得る。
+\end{proof}
+
+\begin{theorem}[非恒等四移動の固定曲線と最小周期]\label{thm:fixed-curve-period}
+全標準AS域で $\sigma\ne1$ かつ $\dim F>0$ なら最小周期は1である。
+より詳しく、$\sigma\ne1$ で最小周期が1より大きければ、
+周期は2、点グラフは一次元で、通過成分はただ一つである。
+全ての可能性は次の通りである。
+\[
+\begin{array}{c|c|l}
+ \text{通過成分}&\ell F&F\\\hline
+ \mathcal C_-&4&\text{二本の交わらない直線上に長さ2ずつ}\\
+ \mathcal T&4&\text{被約四点}\\
+ \mathcal C_{65}&8&\text{三つの二次式の完全交叉と同型}
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+定理\ref{thm:exact-support-periods}と定理\ref{thm:global-identity-shift}
+を組み合わせると、周期と所属はこの三行に限られ、各行が実現される。
+定理\ref{thm:finite-cubic-separators}で有限グラフは除かれ、
+曲面以上では定理\ref{thm:plane-surface-normal}、
+\ref{thm:regular-normal-linear}、\ref{thm:smooth-quadric-quotients}、
+\ref{thm:quadric-cone-quotients}と可換の場合から最小周期1である。
+
+第一行で接次元3の点があれば定理\ref{thm:negative-spatial-period}
+と系\ref{cor:resonant-fixed-intersection}で有限である。
+なければ定理\ref{thm:shift-support-dichotomy}で有限である。
+いずれも定理\ref{thm:negative-two-lines}から表を得る。
+
+第二行は定理\ref{thm:extra-simple-all-regular}、\ref{thm:mixed-flip-slice}、
+\ref{thm:split-simple-surface}から $b=(t^2-1)^2/(4t^2)\notin\{0,1,-1\}$ の
+追加単純表示である。最初の定理の反対行列式の式で零となるのは
+$b=-1,1$ だけなので接次元3はなく、やはり固定部分は有限である。
+系\ref{cor:all-fixed-lengths}、定理\ref{thm:fixed-eight-components}と
+定理\ref{thm:generic-fixed-lengths}の $D_5$ の所属から長さ4である。
+定理\ref{thm:generic-fixed-lengths}の証明で二軸の四積はともに射影的に
+$\operatorname{diag}(1,-1)$ となる。この等式は全域で成り立つ。
+実際、表示の各純関係が可逆で軸上の一歩が正則に定まり、
+一般点での射影行列の等式を延長できる。従って両軸に二点ずつあり、長さを尽くす。
+
+最後の行は定理\ref{thm:septic-component-closure}の稠密族で
+定理\ref{thm:septic-linear-syzygy}の $40\times24$ 行列の階数が24未満なので、
+閉性から今の一次元グラフでも七次である。
+定理\ref{thm:all-septic-charts}で中心は相異なり、
+定理\ref{thm:septic-fixed-line}で固定部分が正次元なら最小周期1になる。
+残る場合は同定理と定理\ref{thm:fixed-eight-components}による。
+\end{proof}
