@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2440。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2441。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限な射影安定群の最大位数は960、768を超えるのはWalsh点Oのみ。二十点を保つ1920元のうち五組の偶置換が延長し、通常五類を点の巡回型で識別できる。
+
+[安定群](../../sections/sharp_finite_stabilizer.tex)・[二十点](../guides/sharp-stabilizer.md)。
 
 四辺有限の非両対称枝で中央対合の未知数を一始点164以下に縮小。補助探索を直線に限るなら222以下。二本の矢による商の上界4と、斜体での三次元増加を使用。
 
