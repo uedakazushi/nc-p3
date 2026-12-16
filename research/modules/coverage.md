@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2434。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2435。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一添字類の通常関係逆像は滑らかで純15次元。固定as4を仮定し通常277成分中支配31、非支配246、周期1,2,4の最大母数は9,14,15。周期一の九母数の二像と表示上の全忘却逆像を決定。
+
+[次元](../../sections/graded_orbit_dimensions.tex)・[通常表](../../sections/graded_source_totals.tex)・[周期別](../../sections/graded_period_modality.tex)・[二像](../../sections/graded_maximal_images.tex)。
 
 SI4表示の全AS点で添字同型・群・通常逆像を決定。Oreと負成分の交叉を二次補正と共鳴表で覆い、SI4との変換、半正規性、滑らかな正規化、導手と商の二重被覆を証明。
 

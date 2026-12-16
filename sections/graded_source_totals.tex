@@ -1,0 +1,92 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{固定した通常分類との照合と支配しない成分の次元別内訳}
+\label{sec:graded-source-totals}
+ここで外部入力の範囲を明示する。固定as4の通常関係点の成分定理
+\path{thm:moduli-complete} とその次元表および一般群の認定を仮定する。
+固定版、照合した補助定理と表の再集計は
+\path{research/guides/graded-source-totals.md} に置く。
+定理\ref{thm:seventeen-global-cover}の証明にこの通常分類の尽性は必要ない。
+
+\begin{theorem}\label{thm:graded-source-totals}
+上の通常分類の下で、通常関係空間 $Y$ の成分のうち
+添字付き成分を支配しないものはちょうど二百四十六個である。
+一般点の中山で分け、射影群は通常射影自己同型群を指す。
+\[
+\begin{array}{l|r|r|r}
+ &\text{全体}&\text{支配}&\text{非支配}\\\hline
+ \text{特性多項式が動く}&63&10&53\\
+ \text{一定、非スカラー半単純部、射影群有限}&159&16&143\\
+ \text{一定、非スカラー半単純部、射影群正次元}&1&0&1\\
+ \text{スカラー、射影群有限}&48&3&45\\
+ \text{スカラー半単純部、非自明な単冪部}&6&2&4
+\end{array}
+\]
+下二行を半単純部 $I,-I,iI,-iI$ の順に分けると
+$(14,20,7,7)$ と $(3,1,1,1)$ である。
+さらに $r$ を各通常成分の一般添字像の有理商次元とすると次表を得る。
+\[
+\begin{array}{c|rrrrrrrrrr}
+ r&0&1&2&3&4&5&6&7&8&9\\\hline
+ \text{全体}&148&69&27&18&7&1&2&1&2&2\\
+ \text{支配}&24&1&2&2&0&0&1&1&0&0\\
+ \text{非支配}&124&68&25&16&7&1&1&0&2&2
+\end{array}
+\]
+特に百四十八成分がそれぞれ一般に一添字類に写る。
+このうち百十二は通常でも一軌道が開で、三十六は通常で一母数を要する。
+表では同じ添字類や同じ像閉包を持つ通常成分も別々に数える。
+\end{theorem}
+\begin{proof}
+\paragraph{対象の照合。}
+固定版の $V$ は四次元、関係点は $\Gr(6,V^{\otimes2})$ にあり、
+大域次元四、級数 $(1-t)^{-4}$ のAS正則性を課す。
+極小解消の第二項は純二次であり、AS双対性で最後のシフトは四、
+第三項は純三次となるのでKoszulである。通常表示を全位置に繰り返せば
+左と右の解消がそのまま移る。逆も定理\ref{thm:projective-shift-descent}による。
+従って被約な関係点は同じである。$Y$ は局所閉なので通常関係点の被約閉包と
+成分が対応し、次元も保存する。以下で外部の非被約構造は用いない。
+
+\paragraph{中山による分割。}
+一般点で通常群に非スカラートーラスがあれば、
+補題\ref{lem:top-character-spectral-twist}で特性多項式は動く。
+実際、トーラスは中山と可換で、少なくとも二つの重みが異なるから、
+共通の指標を除いても四乗で差が残る。一般点からの連結な変形なので
+元の成分に入る。逆に特性多項式が動くなら幾何学的一般点の
+半単純中山の冪の閉包の恒等成分に非スカラートーラスがある。
+固有値の比が全て根なら、最高の固定から一つの固有値の四乗も根となるためである。
+定理\ref{thm:all-moving-spectra}の六十三は固定版
+\path{cor:moduli-torus-total}と一致する。
+
+残る一般射影群が正次元なら非自明な単冪一径数群がある。
+中山が半単純のままならこの群で捩って非半単純にできる。
+一般点でのJordan型の開層に反する。逆に単冪部が残れば冪の閉包から群は正次元である。
+固定版\path{thm:moduli-all-unipotent-components}の七つのうち
+$Z_{3,\mathrm{diff}}$ が定理\ref{thm:third-stationary-total}の
+単冪部を持つ十七次元の行に当たる。実際、七つの中でこの次元は一つである。
+残りは順に
+\[
+ \{Z_{\mathrm{Ore}},Z_{J,\mathrm{II}},Z_{31,\mathrm{II}}\},\
+ \{Z_{\mathrm{Ore},-}\},\ \{Z_{211,i}\},\ \{Z_{211,-i}\}
+\]
+である。最初の三つはそれぞれ微分Ore、正則単冪、三鎖で、
+後三つは反射付き微分Oreと二つの一鎖長二の型である。
+射影群有限の部分では単冪部は自明であり、固定版
+\path{cor:moduli-residual-count}で非スカラーは百五十九、
+\path{thm:moduli-cy-finite-complete}、
+\path{cor:moduli-minus-finite-complete} と
+\path{thm:moduli-complete}の原始四乗根の七源ずつを用いる。
+従って系\ref{cor:sign-balanced-count}までの下界に対し、
+既計上のスカラー半単純部五個を除いた $48+6-5=49$ 個が加わる。
+
+\paragraph{支配と次元。}
+定理\ref{thm:all-dominant-graded-components}で、動くものは
+対数二成分、片側反転、孤立split、位数三の二成分への各三つである。
+残る位数四の二成分への各八つは定理\ref{thm:intrinsic-elliptic-fibers}の式で
+非スカラーかつ有限群である。定理\ref{thm:polynomial-dominating-sources}と
+定理\ref{thm:polynomial-six-inertia}で、$R(2,2)$ の正負と $R(1,3)$ は
+スカラーかつ有限群である。$S(2,3),E(3)$ はCY表示からの
+正次元単冪群の捩りであり、一般には単冪部が残る。
+これで第一表の列を得る。第二表は通常の次元表と支配表の各次元から
+系\ref{cor:graded-image-dimension}により十五を引いた。
+$r=0$ の通常群の内訳は固定版の一般群次元一と二の二行群を合計したものである。
+\end{proof}

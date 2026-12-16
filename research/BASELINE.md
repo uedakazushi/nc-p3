@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v734
+# 依存・一次文献・証明位置 — 2026-12-15 / v735
+
+## 通常成分と周期別の母数
+
+一添字類の通常関係逆像は滑らかで純15次元。固定as4を仮定し通常277成分中支配31、非支配246、周期1,2,4の最大母数は9,14,15。周期一の九母数の二像と表示上の全忘却逆像を決定。
+[次元](../sections/graded_orbit_dimensions.tex)・[通常表](../sections/graded_source_totals.tex)・[周期別](../sections/graded_period_modality.tex)・[二像](../sections/graded_maximal_images.tex)。
+固定as4 57f6b7e615d4b97135d688f11752f98841d9eb6f の thm:moduli-complete と一般族表を外部入力とした。照合箇所、blob、数値表のハッシュと再集計は[固定入力一覧](guides/graded-source-totals.md)。通常分類の尽性は通常成分総数、周期一上界と最大族の尽性に使用。添字側17成分の尽性には使わない。Luna切片と有理商の一般論を使用。
+
 
 ## SI4のOre因子と六十一次元交叉
 
