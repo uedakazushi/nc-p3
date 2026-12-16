@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2503。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2504。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+復元の比例例外を排除。最大通常成分は24次元二つ、周期一の最大添字像閉包は69次元二つ、通常九母数の族の閉包は引戻しを加え三つ。通常分類の成分表を仮定しない。
+
+[通常最大二成分](../../sections/minus_proportional_exclusion.tex)・[比例例外](../guides/minus-proportional-exclusion.md)。
 
 基底付き通常関係は次元24。全通常類と最小周期一の添字類は各九母数、最小の構成可能座標数は各十。固定as4の通常成分表を要しない。最大成分数の内部証明には復元の比例例外が残る。
 
