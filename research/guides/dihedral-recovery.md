@@ -51,13 +51,13 @@ PY
 
 ## 通常分類との依存の切り分け
 
-数学版2513の監査。全通常成分の集計を比較用の独立した入力に移し、
-三箇所の条件付き結論では必要な最大次元・最大成分数だけを仮定する。
-十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
+数学版2517の監査。十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
 台帳、証明、命題文、展開指定のほか「前の補題」等を直前の同種の命題で補う。
-最後は候補を拾うための近似であり、数学的な参照の網羅や論証の正しさは保証しない。
+掲載順は節の中にある入力も展開する。同じ主張に付いた二番目のラベルにも
+暗黙の参照を移し、掲載順では一度だけ数える。現在の7275件には内側の225件を含み、ラベル数は7279である。
+この方法による暗黙の参照は候補を拾うための近似であり、数学的な参照の網羅や論証の正しさは保証しない。
 
-次の十七の入口の和は2416節点、759ファイル、スクリプト名636、外部検算名ゼロ。
+二十五の入口の和は2479節点、774ファイル、スクリプト名642、外部検算名ゼロ。
 いずれも graded-source-totals と固定版を比較する旧証明 seventeen-distinct-as-components に達しない。
 通常最大成分の証明からは [位数八の直接上界](eighth-two-bound.md) と、
 他の位数の累積下界で使う eighth-stationary-total の両方に達する。
@@ -72,6 +72,21 @@ class-coordinates、coordinates-incidence、ten-class-coordinates は順に2173�
 moduli_jets と moduli_certificate は当リポジトリの検算とその入力である。
 外部計算の実行や未記載の依存の排除を意味しない。
 
+式番号などの149参照も調べた。定理等のブロック外を指す30件は16ラベルである。
+内訳は式14個、指定Clifford点の模型の再掲、位数12の例である。式には関係の定義、
+楕円曲線上の切断の式、標識付きテンソル、標準四移動の対合、bar開集合などがある。
+再掲の証明は clifford-full-miniversal-cone 自身にあり、逆向きの証明依存はない。
+例の群の決定は直前の上界と全ファイバーの定理を明記して追う。
+共鳴二表示の作用式は内側のファイルの同変座標の補題に戻る。
+式の属するブロックが同じでも、式の使用がブロック全体を前提にするとは限らない。
+
+定理文の参照を全て辺に入れると複数節点の強連結部分が九個できる。
+下の preview は後続の強化、別証明、成分性、所属・同型判定への予告十三箇所である。
+それぞれ参照先も検査集合に含めた上で、証明辺と台帳の前提には含まれないことを検査する。
+例えば二成分被覆の主張末尾で所属と同型の完全判定を案内するが、被覆の成立にはどちらも使わない。
+この区別と例の二辺を入れた検査で8250辺の有向グラフを順序付けられる。
+このグラフは階数15などの補足計算を加えた [再計算の集合](proof-links.md) とは範囲が異なる。
+
 ```bash
 PYTHONPATH=scripts python3 -P - <<'PY'
 from classification_dependencies import ENV_RE,LABEL_RE,NAMED_PROOF,PROOF,strip_tex_comment
@@ -80,38 +95,57 @@ import collections,itertools,re
 def read(p):
  return '\n'.join(strip_tex_comment(l) for l in p.read_text().splitlines())
 def parts(p):
- for x in re.findall(r'\\input\{([^}]+)\}',read(p)):
-  y=(ROOT/'papers'/x).with_suffix('.tex').resolve()
-  if y.parent.name=='sections':yield y
-  else:yield from parts(y)
-prev=[];bodies={}
+ t=read(p)
+ last=0
+ for m in re.finditer(r'\\input\{([^}]+)\}',t):
+  if p.parent.name=='sections':yield p,t[last:m.start()]
+  y=(ROOT/'papers'/m[1]).with_suffix('.tex').resolve()
+  yield from parts(y)
+  last=m.end()
+ if p.parent.name=='sections':yield p,t[last:]
+prev=[];bodies={};owner={};outside={};eq=collections.defaultdict(set)
 link=collections.defaultdict(set)
 paths={}
 pattern=re.compile('前(の|述の|記の|段の|二|三|四|ふたつの)?(定理|補題|命題|系)')
 pos={}
-for path in parts(ROOT/'papers/nc-p3.tex'):
- t=read(path)
+for path,t in parts(ROOT/'papers/nc-p3.tex'):
  attach=collections.defaultdict(str)
  for m in NAMED_PROOF.finditer(t):attach[m[1]]+=m[0]
  t=NAMED_PROOF.sub('',t)
  ofs=[m.start() for m in ENV_RE.finditer(t)]+[len(t)]
+ for name in LABEL_RE.findall(t[:ofs[0]]):outside[name]=path.stem
  for i,j in zip(ofs,ofs[1:]):
   block=t[i:j]; lab=next((k for k in LABEL_RE.findall(block) if k.startswith(('lem:','thm:','prop:','cor:'))),None)
-  if not lab:continue
+  if not lab:
+   for name in LABEL_RE.findall(block):outside[name]=path.stem
+   continue
+  for name in LABEL_RE.findall(block+attach[lab]):owner[name]=lab
   paths[lab]=path.stem; bodies[lab]=block+attach[lab]
   pos[lab]=len(prev)
   z='\n'.join(PROOF.findall(block+attach[lab]))
+  for name in re.findall(r'\\(?:eqref|ref|pageref)\{([^}]+)\}',z+block.partition(r'\end{')[0]):
+   if not name.startswith(('lem:','prop:','cor:','thm:','sec:')):eq[lab].add(name)
   for m in pattern.finditer(z):
    typ={'定理':'thm','補題':'lem','命題':'prop','系':'cor'}[m[2]]
    count={'二':2,'三':3,'四':4,'ふたつの':2}.get(m[1],1)
    for x in itertools.islice((l for l in reversed(prev) if l.startswith(typ+':')),count):
     link[lab].add(x)
 
+  for alias in LABEL_RE.findall(block):
+   if alias!=lab and alias.startswith(('lem:','prop:','thm:','cor:')):
+    link[alias].update(link[lab])
+    pos[alias]=pos[lab]
+    paths[alias]=path.stem
+    bodies[alias]=bodies[lab]
+    eq[alias].update(eq[lab])
   prev.append(lab)
 print(len(prev),len(paths),flush=True)
 from classification_dependencies import index
 canonical,records,members,meta,cites,files,scripts,internal,expansion,ctx=index(ROOT)
 ROOTS=(*ROOTS,"thm:global-as-recognition","cor:global-graded-parameters","thm:ordinary-maximal-internal","thm:dihedral-generic-field","thm:class-coordinates","cor:coordinates-incidence","thm:ten-class-coordinates","thm:dihedral-square-recovery","thm:walsh-mark-splitting")
+
+ROOTS=(*ROOTS,'COMPONENT-FIBER-BOUND','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES','GRADED-DOMINANT-FINITE','GRADED-POLYNOMIAL-JUMP','thm:all-dominant-graded-components','thm:component-nerve')
+assert all(k in paths for k in files if k.startswith(('lem:','thm:','cor:','prop:')))
 r={canonical(k):1<<i for i,k in enumerate(ROOTS)}
 assert len(r)==len(ROOTS)
 q=collections.deque(r)
@@ -134,5 +168,69 @@ for k in sorted(r):
     if flag.search(line):print(k,line[:110])
 assert not any('verify_external_' in s for k in r for s in scripts[k])
 print('script names',len({s for k in r for s in scripts[k]}))
+
+from graphlib import TopologicalSorter
+# Statement previews enter the inventory. Do not use them as proof dependencies.
+preview={
+    ('cor:excess-twelve-ninth', 'cor:veronese-conic-elimination'),
+    ('prop:central-pbw-support-one-ore-four-family', 'thm:central-pbw-support-one-ore-branch'),
+    ('prop:central-pbw-support-zero-actual-test-kernel', 'cor:central-pbw-support-zero-actual-nil-index'),
+    ('prop:central-pbw-support-zero-actual-test-kernel', 'thm:central-pbw-support-zero-socle-dimension'),
+    ('thm:central-pbw-resonant-two-component-cover', 'cor:resonant-whole-fiber-indexed-classification'),
+    ('thm:central-pbw-resonant-two-component-cover', 'thm:central-pbw-resonant-ore-membership'),
+    ('thm:integral-apolar-alternatives', 'thm:all-conductor-pencils-excluded'),
+    ('thm:isolated-length-component-filter', 'thm:sharp-isolated-length-ten'),
+    ('thm:nonore-five', 'thm:nonore-generic-two'),
+    ('thm:one-slot-isomorphisms', 'thm:finite-stabilizer-9600'),
+    ('thm:one-slot-isomorphisms', 'thm:one-slot-sixteen'),
+    ('thm:sharp-isolated-length-ten', 'thm:isolated-nine-ten-line'),
+    ('thm:symmetric-presentation-product', 'thm:symmetric-open-all'),
+}
+context_only={
+    'conj:clifford-model',
+    'eq:central-pbw-support-one-first-family',
+    'eq:central-pbw-support-two-eight-family',
+    'eq:clifford-rules',
+    'eq:even-divisor-section',
+    'eq:global-coverage-bar-opens',
+    'eq:marked-completion-commutators',
+    'eq:marked-completion-tensor',
+    'eq:nakayama-pair',
+    'eq:nine-family',
+    'eq:nine-quadratics',
+    'eq:nonore-five',
+    'eq:quantum-oriented-face-values',
+    'eq:seven-family',
+    'eq:triangle-pbw-seven-family',
+    'ex:central-pbw-twelve-sharp',
+}
+used=set()
+dag={}
+fringe=set()
+for k in r:
+ base=meta[k]|cites[k]|expansion[k]|link[k]
+ dag[k]=set(base)
+ for x in ctx.get(k,{}).get('statement_refs',[]):
+    if (k,x) in preview:
+        assert x not in base
+        used.add((k,x))
+    else:dag[k].add(x)
+ for name in eq[k]:
+    if name in owner:
+        x=owner[name]
+        if x!=k:dag[k].add(x)
+    else:
+        assert outside[name]
+        fringe.add((k,name))
+# Example 12 obtains the automorphism group by these two theorems.
+dag['prop:sharp-clifford-nine-dimensional-image'].update(
+ ['thm:central-pbw-twelve-bound','thm:sklyanin-central-pbw-full-fiber'])
+assert used==preview
+assert {x for k,x in fringe}==context_only
+print('outside DAG',{w for v in dag.values() for w in v if w not in dag})
+assert all(w in dag for v in dag.values() for w in v)
+TopologicalSorter(dag).prepare()
+print('DAG',len(dag),sum(map(len,dag.values())),len(used),len(fringe),len(context_only))
+print('all',sum(len(eq[k]) for k in r))
 PY
 ```

@@ -10031,15 +10031,21 @@
       "proof": "sections/terminal_image_reductions.tex:prop:four-fixed-three-rank-seventeen-open",
       "dependencies": [
         "sections/terminal_image_reductions.tex:prop:four-fixed-veronese-completion",
-        "sections/terminal_image_reductions.tex:cor:four-fixed-three-completion-fibers"
+        "sections/terminal_image_reductions.tex:cor:four-fixed-three-completion-fibers",
+        "sections/terminal_image_reductions.tex:thm:scalar-minus-five-balanced-unique-component",
+        "sections/terminal_image_reductions.tex:cor:four-fixed-balanced-p-orientation",
+        "sections/terminal_image_reductions.tex:prop:cy-p-four-fixed-branch",
+        "sections/terminal_image_reductions.tex:thm:four-fixed-walsh-anchor",
+        "sections/half_period_frame.tex:prop:positive-four-fixed-frame"
       ],
       "verification": [
-        "computations/verify_external_completion_rank_open.py"
+        "computations/verify_external_completion_rank_open.py",
+        "research/guides/graded-special-fibres.md"
       ],
       "status": "proved_under_stated_hypotheses",
       "dependency_review": {
         "date": "2026-12-10",
-        "scope": "Single-researcher proof review. Exact rational full degree5 matrices give a negative standard-Hilbert certificate. Nonzero finite jets are lifted using the already proved smooth14 frame and unit34 pivots; no all-order vanishing inferred from jets. Existing source AS inputs retained."
+        "scope": "Single-researcher proof review. Exact rational full degree5 matrices give a negative standard-Hilbert certificate. Nonzero finite jets are lifted using the already proved smooth14 frame and unit34 pivots; no all-order vanishing inferred from jets. Existing source AS inputs retained. Balanced anchor frame smoothness uses the eight Jacobian ranks and two tangent kernels in graded-special-fibres.md with the same external input."
       }
     },
     {
@@ -54692,6 +54698,87 @@
       },
       "verification": [
         "research/guides/graded-fibre-charts.md"
+      ]
+    },
+    {
+      "id": "GRADED-SPECIAL-JUMPS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "通常成分と基底付き逆像との交叉の局所次元は十五から添字群の次元増加を引いた数以上。半単純な一移動なら通常群の増加でも同じ。",
+      "proof": "sections/graded_special_fibres.tex:thm:graded-special-jumps",
+      "dependencies": [
+        "sections/graded_orbit_dimensions.tex:cor:graded-image-dimension",
+        "sections/indexed_family_descent.tex:thm:projective-shift-descent",
+        "sections/graded_orbit_dimensions.tex:thm:graded-based-fibre"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Specialization of connected subgroups over a DVR. Local dimensions on the reduced sets."
+      },
+      "verification": [
+        "research/guides/graded-special-fibres.md"
+      ]
+    },
+    {
+      "id": "GRADED-COMPONENT-FINITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一通常成分からの全特殊ファイバーが通常同型で有限となることは一般通常射影群の有限性と同値。各々70656類以下。",
+      "proof": "sections/graded_special_fibres.tex:thm:graded-component-finite",
+      "dependencies": [
+        "sections/graded_special_fibres.tex:thm:graded-special-jumps",
+        "sections/graded_fiber_torsion.tex:thm:finite-shift-anchors",
+        "sections/graded_orbit_dimensions.tex:thm:graded-based-fibre",
+        "sections/graded_orbit_dimensions.tex:cor:graded-image-dimension",
+        "sections/graded_fibre_dimension.tex:lem:fibre-modality",
+        "sections/shift_tori.tex:thm:shift-nakayama-coset",
+        "sections/graded_fibre_charts.tex:thm:graded-fibre-charts",
+        "sections/component_group_classes.tex:thm:component-class-bound",
+        "sections/component_group_classes.tex:cor:component-fiber-bound"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Bounded projective powers specialize and fixed spectra give a uniform bound."
+      },
+      "verification": [
+        "research/guides/graded-special-fibres.md"
+      ]
+    },
+    {
+      "id": "GRADED-DOMINANT-FINITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "添字成分を支配する通常31成分中19成分は全ファイバーが通常同型で有限、他の12成分は一般像上で無限。",
+      "proof": "sections/graded_special_fibres.tex:cor:graded-dominant-finite",
+      "dependencies": [
+        "sections/graded_special_fibres.tex:thm:graded-component-finite",
+        "sections/graded_fiber_torsion.tex:thm:finite-shift-anchors",
+        "sections/graded_dominant_components.tex:thm:all-dominant-graded-components",
+        "sections/graded_orbit_dimensions.tex:cor:graded-image-dimension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Use the dimension and count columns for exponent 1680, independently of the full ordinary component list."
+      },
+      "verification": [
+        "research/guides/graded-special-fibres.md"
+      ]
+    },
+    {
+      "id": "GRADED-POLYNOMIAL-JUMP",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "R(1,3)の支配通常成分は可換点で基底付き逆像との局所交叉次元が零となる。",
+      "proof": "sections/graded_special_fibres.tex:prop:graded-polynomial-jump",
+      "dependencies": [
+        "sections/graded_special_fibres.tex:thm:graded-special-jumps",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-six-global-components-and-orbit-parameters",
+        "sections/polynomial_dominating_sources.tex:thm:polynomial-dominating-sources",
+        "sections/graded_orbit_dimensions.tex:thm:graded-based-fibre",
+        "sections/graded_special_fibres.tex:thm:graded-component-finite"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Sharpness of the jump inequality at the polynomial point."
+      },
+      "verification": [
+        "research/guides/graded-special-fibres.md"
       ]
     }
   ]

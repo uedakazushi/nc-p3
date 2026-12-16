@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2516では八起点とスクリプト内の補助起点に次の63件を加える。
+数学版2517では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -290,6 +290,10 @@ PY
 
 ## 掲載順による暗黙の参照候補
 
+節の中の入力を掲載位置に展開する。一命題に二つのラベルがあるときは
+どちらを参照しても同じ暗黙の依存をたどる。
+[式番号を含む検査](dihedral-recovery.md)では二十五の主要な結論に絞って予告も分ける。
+
 「前定理」などをラベルの代わりに用いた箇所を点検する。
 主原稿の入力順を展開し、証明中の対象語から同じ種類の直近のラベルを取り、
 明示参照の外に出る候補を起点に加えて反復する。候補は検算範囲を広げるためのものである。
@@ -333,17 +337,20 @@ base=[*ROOTS,*SUPPLEMENTS,*s]
 def read(p):
  return '\n'.join(strip_tex_comment(l) for l in p.read_text().splitlines())
 def parts(p):
- for x in re.findall(r'\\input\{([^}]+)\}',read(p)):
-  y=(ROOT/'papers'/x).with_suffix('.tex').resolve()
-  if y.parent.name=='sections':yield y
-  else:yield from parts(y)
+ t=read(p)
+ last=0
+ for m in re.finditer(r'\\input\{([^}]+)\}',t):
+  if p.parent.name=='sections':yield p,t[last:m.start()]
+  y=(ROOT/'papers'/m[1]).with_suffix('.tex').resolve()
+  yield from parts(y)
+  last=m.end()
+ if p.parent.name=='sections':yield p,t[last:]
 prev=[]
 link=collections.defaultdict(set)
 paths={}
 pattern=re.compile('前(の|述の|記の|段の|二|三|四|ふたつの)?(定理|補題|命題|系)')
 pos={}
-for path in parts(ROOT/'papers/nc-p3.tex'):
- t=read(path)
+for path,t in parts(ROOT/'papers/nc-p3.tex'):
  attach=collections.defaultdict(str)
  for m in NAMED_PROOF.finditer(t):attach[m[1]]+=m[0]
  t=NAMED_PROOF.sub('',t)
@@ -360,6 +367,11 @@ for path in parts(ROOT/'papers/nc-p3.tex'):
    for x in itertools.islice((l for l in reversed(prev) if l.startswith(typ+':')),count):
     link[lab].add(x)
 
+  for alias in LABEL_RE.findall(block):
+   if alias!=lab and alias.startswith(('lem:','prop:','thm:','cor:')):
+    link[alias].update(link[lab])
+    pos[alias]=pos[lab]
+    paths[alias]=path.stem
   prev.append(lab)
 print(len(prev),len(paths),flush=True)
 added={'prop:central-pbw-support-one-ore-relative-weights','thm:marked-fixed-commutator-adjugate','thm:binary-opposite-determinant'}
@@ -557,11 +569,15 @@ if os.getenv('NC_P3_COMPARE'):
 外部検査器・固定 as4 出典の独立な検証状況は [BASELINE](../BASELINE.md) を参照。
 
 ```python
-roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES']
-r97,_,_=trace(ROOT,roots97,include_statements=True)
-assert not r97['summary']['cycle']
-nodes97=r97['nodes']
-assert not {w for v in nodes97 for w in link[v] if w not in nodes97}
+roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES','GRADED-DOMINANT-FINITE','GRADED-POLYNOMIAL-JUMP']
+while True:
+    r97,_,_=trace(ROOT,roots97,include_statements=True)
+    assert not r97['summary']['cycle']
+    nodes97=r97['nodes']
+    missing=sorted({w for v in nodes97 for w in link[v] if w not in nodes97})
+    print(len(nodes97),missing,flush=True)
+    if not missing:break
+    roots97+=missing
 TopologicalSorter({k:set(v['declared']+v['proof_refs']+v['locations'])|link[k]
                    for k,v in nodes97.items()}).prepare()
 print(len(nodes97),r97['other_inputs'])
