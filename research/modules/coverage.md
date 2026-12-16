@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2521。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2522。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+負交換表示で両端の通常逆像とtwistを分類。通常像閉包との違いはz=c=0かつp(2b+p)≠0で、固定軌道からの特殊化と区別した。
+
+[両端](../../sections/exchange_end_lifts.tex)。
 
 64閉集合の一般周期は1,2,4が57,6,1個。通常像の閉包に含まれるものは全点が通常。負交換表示の有限群商と交叉因子を決定し、交叉の一般域の三座標で通常逆像を分類。
 
