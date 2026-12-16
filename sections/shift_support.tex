@@ -1,0 +1,252 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四移動の切断を支える部分曲線}
+\label{sec:shift-support}
+左右点ファイバー条件を満たす標準有限Frobenius窓で、点グラフ $X$ の次元を1、
+純曲線を $Y$、四移動を $\sigma$ とする。ここでは固定スキーム $F=X^\sigma$ が
+曲線を含んでもよい。定理\ref{thm:graph-shift-koszul-class}の
+$D=L_0L_3(L_1L_2)^{-1}$ と切断 $\theta$ を使う。
+
+\begin{lemma}[切断の消滅イデアルと算術種数]\label{lem:shift-support-genus}
+純曲線 $Y$ 上で多重次数零の可逆層 $M$ を取り、
+$0\ne s\in H^0(Y,\omega_Y\otimes M)$ とする。
+$Z=V(\operatorname{Ann}_{\mathcal O_Y}s)$ は空でない純部分曲線であり、
+\[
+ 0\longrightarrow\mathcal O_Z\xrightarrow{s}\omega_Z\otimes M|_Z
+    \longrightarrow C_s\longrightarrow0,\qquad
+ \ell C_s=2p_a(Z)-2 .
+\]
+特に各連結部分の算術種数は1以上である。
+$\sigma\ne1$ なら $s=\theta,\ M=D$ に適用できる。
+\end{lemma}
+\begin{proof}
+$\mathcal O_Z$ は双対化層のひねりの部分層となるから有限台の部分を持たない。
+その像は有限射の双対性により
+$\mathcal Hom_Y(\mathcal O_Z,\omega_Y)\otimes M=\omega_Z\otimes M|_Z$
+に入る。各一般点で双対化加群の長さは局所環の長さに等しいので
+余核は有限台である。連結部分ごとに双対性とEuler標数を使えば式を得る。
+四移動が恒等でないときは固定イデアルが零でなく、それを生成する係数を与える
+$\theta$ も零でない。定理\ref{thm:point-graph-curve-degree}により $D$ は多重次数零である。
+\end{proof}
+
+\begin{theorem}[純次数四までの一括判定]\label{thm:shift-support-low}
+$\deg Y\le4$ とし、平面三次部分曲線がないとする。
+このとき $Y$ は次のいずれかである。
+\begin{enumerate}
+\item 全ての多重次数零の可逆層 $M$ で $H^1(Y,M)=0$。
+この場合、孤立・埋込み部分を含む $X$ 上で四移動は恒等である。
+\item $Y$ は各位置で二二次完全交叉である。この場合
+$H^1(Y,M)$ は $M$ が自明なときだけ一次元、他は零である。
+特に四移動が恒等でなければ $D|_Y$ は自明である。
+\end{enumerate}
+後者はちょうど算術種数1の場合である。
+\end{theorem}
+\begin{proof}
+$H^1(Y,M)\ne0$ なら双対性と補題\ref{lem:shift-support-genus}を
+$M^{-1}$ に使う。得られた $Z$ の次数は4でなければならない。
+実際、次数 $d\le3$ の純曲線を一般平面で割った斉次座標環のHilbert関数は
+飽和後の長さ $d$ の断面の関数以上で、次数 $n$ で $\min(n+1,d)$ 以上である。
+総和から算術種数は $(d-1)(d-2)/2$ 以下、三次で等号なら一次で
+商の次元が2なので平面三次である。従って $Z=Y$ である（差が有限台なら純性を使う）。
+定理\ref{thm:pure-curve-defect}により種数は1である。
+
+逆に種数1なら $h^1(\mathcal O_Y)=h^0(\mathcal O_Y)>0$ で、
+同じ理由で $\omega_Y$ の非零切断は全て $\mathcal O_Y\simeq\omega_Y$
+を与える。従って $H^0(\mathcal O_Y)=k$ である。実際、ある閉点で値を引けば
+消える点を持つ切断となる。任意の $M$ でも非消滅なら同様に
+$\mathcal O_Y\simeq\omega_Y\otimes M^{-1}$ なので $M$ は自明である。
+補題\ref{lem:genus-one-quartic-mark}から各位置で完全交叉となる。
+四移動については補題\ref{lem:shift-support-genus}をそのまま使えばよい。
+\end{proof}
+
+\begin{theorem}[曲線を含む固定スキームの有限部分]\label{thm:shift-support-length}
+$X$ の $Y$ 上での接次元を2以下とし、$\sigma\ne1$ とする。
+$\mathcal E=\ker(\mathcal O_X\to\mathcal O_Y)$ とし、$\mathcal E_F$ も
+$F$ で同様に取る。純部分が空なら構造層全体を取る。
+$Z,C_\theta$ は補題\ref{lem:shift-support-genus}のものとする。このとき
+\[
+ Z=V(\operatorname{Ann}_{\mathcal O_X}I_{F/X}),\qquad
+ \ell_p\mathcal E_F=\ell_p\mathcal E+\ell_p C_\theta+
+                \ell_p(\mathcal E\otimes_{\mathcal O_X} C_\theta)
+\]
+が各点で成り立つ。特に $F$ が曲線を含むとき最後の項は常に零で、
+\[
+ \ell\mathcal E_F=\ell\mathcal E+2p_a(Z)-2 .
+\]
+\end{theorem}
+\begin{proof}
+孤立点では固定イデアルは零なのでよい。
+定理\ref{thm:four-shift-fixed-length}の局所公式の証明と同じく、
+点グラフの方程式から三座標を消去し、さらに接次元の仮定で一座標を消去する。
+この手順には $F$ の有限性は要らない。二次元正則完備局所環 $S$ 上で
+残る二式は $fa,fb$ となり、$f=0$ が純曲線、$J=(a,b)$ は単位イデアルか
+有限余長の母数イデアルである。従って $E=S/J$ が $\mathcal E$ を表す。
+一次サイクルは $(-b,a)$ の倍で境界はその $f$ 倍である。$\theta$ をこの生成元で
+$h\bmod f$ と書けば、固定スキームの周囲でのイデアルは
+\[
+                 (f,h)J=g(r,t)J,\qquad
+                 g=\gcd(f,h),\quad f=gr,\quad h=gt
+\]
+である。よって純固定曲線の式は $g$ で、
+$(fJ:hJ)=(r)$ である。実際、$J:J=S$ であることは高さ1での局所化と正規性から従う。
+これは $S/(f)$ 上の $h$ の零化イデアルの逆像でもある。
+$\omega_Y$ の中で $r$ に消される部分の生成元は $g$ 倍であり、
+$C_\theta$ は $S/(r,t)$ となる。以上は $r$ または $g$ が単元でも成り立つ。
+
+従って $\mathcal E_F$ は局所的に $S/J(r,t)$ である。
+$C=S/(r,t)$ と置く。両イデアルが真なら $J/J(r,t)$ は $C\to C^2$
+の余核で、写像は $(-b,a)$、核は $0:_C J$ である。
+Artin完全交叉の双対性でこの核の長さは $\ell(C/JC)$ に等しい。
+$S/J$ への射の核を数えて局所公式を得る。単位イデアルがあれば直接従う。
+
+$F$ が曲線を含めば $Z$ は真の純部分曲線である。
+$\deg Y\ge6$ なら定理\ref{thm:pure-curve-defect}で $\mathcal E=0$。
+$\deg Y\le5$ なら $Z$ の次数は4以下である。
+同定理の証明の平面断面の上界より、非平面四次の算術種数は1以下であり、
+平面四次は点グラフに入らない。実際、算術種数3なので両位置で平面に入るが、
+両平面の積で六関係の一般三式の完全交叉は両次数3である。
+三次以下でも前定理の上界を使えば $p_a(Z)=1$ なので $C_\theta=0$ である。
+\end{proof}
+
+
+\begin{theorem}[真の部分曲線上の偏極]\label{thm:shift-proper-polarization}
+任意の真の純部分曲線 $T\subsetneq Y$ で
+$H^1(T,L_i|_T)=0$ である。従って非平面なら $p_a(T)\le\deg T-3$ である。
+また七次のとき各 $i$ で
+\[
+                 0\longrightarrow L_{i+1}\longrightarrow\omega_Y
+                  \longrightarrow k(P_i)\longrightarrow0
+\]
+がある。$P_i$ は位置 $i$ の三交換子の中心である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:septic-linear-syzygy}より七次以外では
+$H^1(Y,L_i)=0$ であり、制限先の一次コホモロジーも零となる。
+七次なら定理\ref{thm:pure-curve-defect}で $X=Y$、種数5である。
+同じ一次係数関係の定理の証明で
+$H^0(\omega_Y\otimes L_{i+1}^{-1})$ の生成元は
+六関係の間の一次係数のKoszulサイクルそのものである。
+実際、複体の項から一次ホモロジー層へ送る辺写像で、
+大域的サイクルを局所的に境界を法として読む。従って係数制限は三つの独立な
+一次式と零三個である。$P_i$ の外で一つは単元で、
+そこでは対応する $L_{i+1}\to\omega_Y$ は分裂単射である。
+一般点で長さが等しいので純性から核は全体で零、余核は $P_i$ のみに支持され、
+Euler標数差は $4-3=1$ である。これで完全列を得る。
+$T$ の双対化層への非零写像があれば、有限射の双対性で
+$L_{i+1}\to\omega_Y$ の非零写像を得るが、これは $I_{T/Y}$ に消され、
+単射に反する。最後に非平面なら四切断が独立なのでRiemann--Rochで上界を得る。
+\end{proof}
+
+\begin{theorem}[固定部分が曲線を含む非恒等の場合]\label{thm:shift-support-bound}
+定理\ref{thm:shift-support-length}の仮定で $F$ が曲線を含むとする。
+$G$ を $F$ の純部分とする。このとき次の表に限られる。
+\[
+ \begin{array}{cc|cc|c}
+ \deg Y&p_a(Y)& Z&G&\ell\mathcal E_F=\ell\mathcal E\\ \hline
+ 4&1&\text{平面三次}&\text{直線}&4\\
+ 5&2&\text{平面三次}&\text{平面二次}&2\\
+ 5&2&\text{二二次完全交叉}&\text{直線}&2
+ \end{array}
+\]
+全行で $\omega_Z=\mathcal O_Z,\ D|_Z=\mathcal O_Z$ である。
+初めの二行では平面三次を切る平面式を $l$ とすると $I_X:l=I_F$ である。
+この表は必要条件で、各行の実現は仮定しない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:positive-rank-recognition}でAS窓である。
+$\mathcal E=0$ なら系\ref{cor:planar-finite-components}で
+六次・七次は固定部分が有限、五次は滑らかな楕円曲線で非恒等なら同様なので矛盾する。
+定理\ref{thm:pure-curve-defect}で次数は5以下、五次なら種数2である。
+定理\ref{thm:shift-support-length}の証明により $Z$ の次数は3か4、種数は1で
+$\omega_Z\otimes D|_Z\simeq\mathcal O_Z$ である。
+局所式 $f=gr$ から $\deg G=\deg Y-\deg Z$ である。
+
+三次なら $Z$ は平面三次である。補題\ref{lem:plane-mark-directions}により
+$l$ は $I_{Z/X}$ を生成する。実際、中心表示の商の点グラフがこの三次である。
+局所式では $I_{Z/X}$ は $r$ で生成され、$C_\theta=0$ から
+$F$ の式は $gJ$ である。よって $(fJ:r)=gJ$ が主張のイデアル等式を与える。
+孤立点でも $l$ は単元である。従って
+\[
+           0\to\mathcal O_F(-1)\xrightarrow{l}\mathcal O_X
+                \to\mathcal O_Z\to0 .
+\]
+Euler標数と両有限部分の長さの一致から
+$p_a(Y)=p_a(G)+\deg G$ を得る。次数1なら $G$ は直線であり、
+次数2なら $p_a(G)=0$ なので前の平面断面の等号条件から平面二次である。
+
+四次なら $Z$ に平面三次 $T$ は含まれない。実際、含めば平面式の生成する
+イデアル $I_{T/Z}$ は直線 $B$ 上の $\mathcal O_B(-1)$ となる。
+これは $\mathcal O_Z(-1)$ の純次数1の商で、平面切断自体が $T$ だからである。
+しかしこの包含は
+$\mathcal Hom_Z(\mathcal O_B,\mathcal O_Z)
+=\omega_B\otimes D|_B=\mathcal O_B(-2)$ を通るので不可能である。
+従って $\omega_Z$ の非零切断に補題\ref{lem:shift-support-genus}の
+議論を使えば全曲線で生成し、定理\ref{thm:shift-support-low}の証明と同じく
+二二次完全交叉である。いずれの次数でも双対化束が自明なので $D|_Z$ も自明である。
+\end{proof}
+
+\begin{theorem}[純固定曲線上の埋込み長]\label{thm:shift-support-contact}
+定理\ref{thm:shift-support-bound}の平面二次は滑らかである。
+純固定曲線 $G$ 上で
+\[
+     \ell(\mathcal E\otimes\mathcal O_G)=
+     \ell(\mathcal E_F\otimes\mathcal O_G)=
+     \begin{cases}3&\deg Y=4,\\2&\deg Y=5.\end{cases}
+\]
+特に五次では孤立点がなく、$X,F$ の有限部分のイデアルはともに二乗零で、
+同じ長さ2の部分スキーム上の可逆加群になる。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:planar-thick-degrees}の行列式の議論を、埋込み点を落とさずに用いる。
+滑らかな有理成分 $B$ が $G$ にあり $Y$ での重複度が2以上なら、
+$X$ での余法層 $N$ は直線束である。実際、局所表示 $S/(fJ)$ で
+$B=(x)$ とすると $x^2$ が $f$ を割る。$n=\deg N,\ w=\deg_B\omega_Y$ とし、
+$e_B=\ell(\mathcal E\otimes\mathcal O_B)$ と置く。
+$H=L_1L_2,\ U=L_0L_3$ として、六関係の微分
+$R_1\otimes\mathcal O_B\to H\otimes\Omega_{\mathbb P^3\times\mathbb P^3}|_B$
+の核を $A$ とする。余核は $H\otimes\Omega_X|_B$、後者の微分層は
+$\Omega_B$ の $N$ による拡大だから
+$\deg(A\otimes U)=n-2$ で階数は2である。
+定理\ref{thm:planar-fixed-generators}の最初の項の証明は固定部分上の
+二点と完全対合だけを用いるので、ここでも
+$T_B\to A\otimes U$ は至る所零でない。
+$G$ が二重直線なら、その台 $B$ の第一無限小近傍は $G$ 自身であるから、
+同じ議論で $(\Omega_X|_B)^\vee\simeq A\otimes U$ となる。
+よって $n=2$ だが平面二重直線では $n=-1$ で矛盾する。
+
+以下 $G$ は被約である。$B$ をその既約成分とすると
+四次で $w=-1$、五次で $w=0$ となる。実際、
+$I_{Z/Y}=\omega_G\otimes\omega_Y^{-1}$ は局所式 $f=gr$ と双対性から従う。
+平面三次の場合これは $\mathcal O_G(-1)$ である。平面式による
+$\mathcal O_G(-1)$ からの全射は一般点で同型で、核が有限台だからである。
+平面二次の双対化束は $\mathcal O_G(-1)$、直線なら $\mathcal O_G(-2)$ である。
+残る五次で $G$ が直線のときは
+$\chi(I_{Z/Y})=\chi(\mathcal O_Y)-\chi(\mathcal O_Z)=-1$ から従う。
+
+$Y$ で $B$ が一般に被約なら、局所式を $f=x f'$ として
+$\Omega_X|_B$ の捩れは $(f'J)|_B$ の切る長さを持つ。
+実際、二式を微分して $B$ に制限すると $f'J\,dx$ が関係である。
+$f'$ の零因子は随伴公式で長さ $w+2$ なので、
+定理\ref{thm:fixed-differential}で $4=w+2+e_B$ を得る。
+
+一般重複度2以上なら $n$ を次のように決める。実際、$\theta$ は
+$\omega_Y\otimes D$ の切断であり、$C_\theta=0$ より局所係数は $g$ の単元倍である。
+$G$ が滑らかなら $(\omega_Y\otimes D)^{-1}|_B\to N$ は同型である。
+二直線の和なら、他の直線との交点で一次だけ消えるので $n=1-w$ となる。
+いずれも $n\le1$ である。
+Koszulサイクルの係数射を使うと
+\[
+          (\omega_Y\otimes D)|_B\longrightarrow A\otimes U
+\]
+の飽和像は次数 $w+e_B$ の直線部分束である。
+実際、四座標を消去した表示で係数は $(-b,a)$ であり、
+$B$ 上でその共通零因子の長さは $S/(J,x)$ の長さである。
+$T_B$ がこの部分束に入らなければ、商の次数から
+$2\le n-2-w-e_B$ となって不可能である。従って部分束に一致し
+$w+e_B=2$ となる。
+
+局所式で $\mathcal E,\mathcal E_F$ はどちらも $S/J$ なので同じ長さを与える。
+二直線なら両方の $e_B$ が2で全長に等しく、$J$ が両直線の式を含む必要がある。
+交点は被約一点なので矛盾する。従って $G$ は滑らかであり表示式が従う。
+五次では $J$ は $g$ を含み、両有限部分の零化イデアルは同じで、
+孤立点もない。局所表示 $fJ,gJ$ から二乗零性も従う。
+\end{proof}

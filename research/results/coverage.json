@@ -27729,8 +27729,6 @@
         "sections/all_as_semistability.tex:thm:all-as-semistable",
         "sections/ternary_direct_cover.tex:cor:direct-low-degree-three",
         "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
-        "sections/isolated_one_curve_reduction.tex:thm:low-degree-period-connection",
-        "sections/isolated_two_curve_reduction.tex:lem:quartic-zero-genus-connection",
         "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-rotation-product",
         "sections/elliptic_quartic_klein_cover.tex:thm:elliptic-order-three-impossible",
         "sections/quartic_direct_cover.tex:thm:quartic-planes",
@@ -27757,11 +27755,13 @@
         "QUARTIC-FIXED-LOCAL-LOSS",
         "FINITE-ORDER-FIXED-COMPLETE-INTERSECTION",
         "sections/fixed_tangent_cubics.tex:cor:fixed-embedded-order",
-        "sections/fixed_tangent_monodromy.tex:cor:fixed-singular-simple"
+        "sections/fixed_tangent_monodromy.tex:cor:fixed-singular-simple",
+        "SHIFT-SUPPORT-LOW",
+        "sections/pure_curve_finite_defect.tex:cor:integral-hull-high-degrees"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Use the singular simple fixed point corollary. The only residual fixed length three calculation uses the two conics with multiplier outside plus or minus one on the pure curve, without assuming total embedded length three. Prior alternative calculations retained for comparison."
+        "scope": "Direct cohomology reduction and the integral quartic torsion bound. Use the singular simple fixed point corollary. The only residual fixed length three calculation uses the two conics with multiplier outside plus or minus one on the pure curve, without assuming total embedded length three. Prior alternative calculations retained for comparison."
       }
     },
     {
@@ -30143,14 +30143,14 @@
         "QUANTUM-COVER-WITHOUT-AS4",
         "sections/septic_component_closure.tex:prop:spatial-tangent-known-cover",
         "sections/septic_component_closure.tex:prop:twisted-ribbon-component-closure",
-        "sections/twisted_cubic_two.tex:cor:twisted-cubic-all-connection",
         "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure",
         "sections/fixed_conic_completion.tex:thm:fixed-conic-normal-form",
-        "sections/fixed_conic_completion.tex:thm:five-isolated-finite-or-period-one"
+        "SHIFT-SUPPORT-LOW",
+        "TWISTED-DOMAIN-COMPLETE"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "In particular the six-term exceptional twisted cubic is bisymmetric."
+        "date": "2026-12-12",
+        "scope": "Uniform shift on degree at most three outside plane cubics. The exceptional six-term tensor is bisymmetric. No input from the component assignment for the completed twisted cubic list."
       },
       "verification": [
         "python3 computations/verify_twisted_cubic_two.py"
@@ -50874,6 +50874,101 @@
       "verification": [
         "python3 computations/verify_twisted_cubic_domain.py"
       ]
+    },
+    {
+      "id": "SHIFT-SUPPORT-GENUS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "多重次数零のひねりの双対化層の切断は純部分曲線Z上でその双対化層の同じひねりへの単射を与え、余長は2p_a(Z)−2。",
+      "proof": "sections/shift_support.tex:lem:shift-support-genus",
+      "dependencies": [
+        "sections/point_graph_curves.tex:thm:point-graph-curve-degree"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Finite duality, length at generic points and Euler characteristics."
+      }
+    },
+    {
+      "id": "SHIFT-SUPPORT-LOW",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "平面三次がない純次数四以下では二二次完全交叉か、全ての多重次数零の可逆層で一次コホモロジーが消え四移動が恒等。",
+      "proof": "sections/shift_support.tex:thm:shift-support-low",
+      "dependencies": [
+        "sections/shift_support.tex:lem:shift-support-genus",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/genus_one_point_marks.tex:lem:genus-one-quartic-mark"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Hyperplane bounds, a nowhere-zero generator, complete intersections and shift."
+      }
+    },
+    {
+      "id": "SHIFT-SUPPORT-LENGTH",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線上の接次元が2以下なら非恒等な四移動の固定スキームの有限部分の長さを各点で算出でき、固定曲線を持つときテンソル積補正は零。",
+      "proof": "sections/shift_support.tex:thm:shift-support-length",
+      "dependencies": [
+        "sections/shift_support.tex:lem:shift-support-genus",
+        "sections/four_shift_fixed_length.tex:thm:four-shift-fixed-length",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/shift_support.tex:thm:shift-support-low"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Coefficient ideal and its annihilator, product length formula, proper subcurve bound."
+      }
+    },
+    {
+      "id": "SHIFT-PROPER-POLARIZATION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "真の純部分曲線への偏極制限は非特殊。七次では隣の偏極が双対化層に入り余核は三交換子の中心の剰余体。",
+      "proof": "sections/shift_support.tex:thm:shift-proper-polarization",
+      "dependencies": [
+        "sections/septic_linear_syzygy.tex:thm:septic-linear-syzygy",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Edge map on a linear syzygy, generically injective restriction, duality and degree one difference."
+      }
+    },
+    {
+      "id": "SHIFT-SUPPORT-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "曲線上の接次元が2以下で非恒等な四移動が曲線を固定すれば純次数は4か5で、固定部分の有限余長は順に4,2。",
+      "proof": "sections/shift_support.tex:thm:shift-support-bound",
+      "dependencies": [
+        "sections/shift_support.tex:thm:shift-support-length",
+        "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
+        "sections/planar_fixed_differentials.tex:cor:planar-finite-components",
+        "sections/pure_curve_finite_defect.tex:thm:pure-curve-defect",
+        "sections/plane_mark_count.tex:lem:plane-mark-directions",
+        "sections/shift_support.tex:lem:shift-support-genus",
+        "sections/shift_support.tex:thm:shift-support-low"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Exclusion for pure graphs, colon by a cubic plane mark, genus and the residual alternatives."
+      }
+    },
+    {
+      "id": "SHIFT-SUPPORT-CONTACT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ仮定で純固定曲線は直線か滑らかな二次曲線。有限部分の制限長は3か2、五次では固定曲線上の同じ長さ2の部分が両有限部分を支える。",
+      "proof": "sections/shift_support.tex:thm:shift-support-contact",
+      "dependencies": [
+        "sections/shift_support.tex:thm:shift-support-bound",
+        "sections/planar_fixed_differentials.tex:lem:planar-thick-degrees",
+        "sections/planar_fixed_differentials.tex:thm:planar-fixed-generators",
+        "sections/point_graph_fixed_differentials.tex:thm:fixed-differential",
+        "sections/shift_support.tex:lem:shift-support-genus",
+        "sections/shift_support.tex:thm:shift-support-length"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Saturation of the cycle in the Jacobian kernel including embedded length, conormal degrees and reduced line pairs."
+      }
     }
   ]
 }
