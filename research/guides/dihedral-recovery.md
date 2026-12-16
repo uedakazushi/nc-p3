@@ -51,10 +51,10 @@ PY
 
 ## 通常分類との依存の切り分け
 
-数学版2517の監査。十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
+数学版2520の監査。十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
 台帳、証明、命題文、展開指定のほか「前の補題」等を直前の同種の命題で補う。
 掲載順は節の中にある入力も展開する。同じ主張に付いた二番目のラベルにも
-暗黙の参照を移し、掲載順では一度だけ数える。現在の7275件には内側の225件を含み、ラベル数は7279である。
+暗黙の参照を移し、掲載順では一度だけ数える。現在の7290件には内側の225件を含み、ラベル数は7294である。
 この方法による暗黙の参照は候補を拾うための近似であり、数学的な参照の網羅や論証の正しさは保証しない。
 
 二十五の入口の和は2479節点、774ファイル、スクリプト名642、外部検算名ゼロ。
@@ -86,6 +86,22 @@ moduli_jets と moduli_certificate は当リポジトリの検算とその入力
 例えば二成分被覆の主張末尾で所属と同型の完全判定を案内するが、被覆の成立にはどちらも使わない。
 この区別と例の二辺を入れた検査で8250辺の有向グラフを順序付けられる。
 このグラフは階数15などの補足計算を加えた [再計算の集合](proof-links.md) とは範囲が異なる。
+下記の Python 部分だけを同ガイドの nodes97 を得た節の末尾に続けると、
+二十五起点の検査に続き、外部資料を含む拡張集合でも同じ検査をする。
+後者は3309節点、11448辺。式などの参照162件のうち34件は命題外の18ラベルを指す。
+新たな二ラベルのうち exterior-edge-support は支持条件の定義であり、
+四面体量子窓の例を使う二箇所は巡回積による全ファイバーの定理にもつないだ。
+例外の台帳を変えても証明・明示依存の辺は取り除かない。
+
+拡張集合で preface に挙げる18参照は、うち16件が後続の主張の案内である。
+65次元成分の周期、共役な二表示、四母数像、八乗鉛筆、二平面、釣り合い型、
+四交差とP、HとIの各所属では、先に得る局所結果と後で決める同定を分ける。
+残る二件は i-free-pair-frame-open が行列 U と開条件 Ω の定義を指すもの。
+同系の証明では二次ジェットで U の主Pfaffianの四次係数を求め、
+二座標の一次係数と Δ の二次係数から Ω の非消失を得る。
+後の線型束・底の既約性やI枠の稠密性の結論を使わず、逆に後の底の命題がこの弧を使う。
+外部のジェット入力そのものの独立検証はこの順序付けの対象外である。
+
 
 ```bash
 PYTHONPATH=scripts python3 -P - <<'PY'
@@ -204,33 +220,64 @@ context_only={
     'eq:triangle-pbw-seven-family',
     'ex:central-pbw-twelve-sharp',
 }
-used=set()
-dag={}
-fringe=set()
-for k in r:
- base=meta[k]|cites[k]|expansion[k]|link[k]
- dag[k]=set(base)
- for x in ctx.get(k,{}).get('statement_refs',[]):
-    if (k,x) in preview:
-        assert x not in base
-        used.add((k,x))
-    else:dag[k].add(x)
- for name in eq[k]:
-    if name in owner:
-        x=owner[name]
-        if x!=k:dag[k].add(x)
-    else:
-        assert outside[name]
-        fringe.add((k,name))
-# Example 12 obtains the automorphism group by these two theorems.
-dag['prop:sharp-clifford-nine-dimensional-image'].update(
- ['thm:central-pbw-twelve-bound','thm:sklyanin-central-pbw-full-fiber'])
-assert used==preview
-assert {x for k,x in fringe}==context_only
-print('outside DAG',{w for v in dag.values() for w in v if w not in dag})
-assert all(w in dag for v in dag.values() for w in v)
-TopologicalSorter(dag).prepare()
-print('DAG',len(dag),sum(map(len,dag.values())),len(used),len(fringe),len(context_only))
-print('all',sum(len(eq[k]) for k in r))
+def check_network(r,preview,context_only):
+    used=set()
+
+    dag={}
+    fringe=set()
+    for k in r:
+     base=meta[k]|cites[k]|expansion[k]|link[k]
+     dag[k]=set(base)
+     for x in ctx.get(k,{}).get('statement_refs',[]):
+        if (k,x) in preview:
+            assert x not in base
+            used.add((k,x))
+        else:dag[k].add(x)
+     for name in eq[k]:
+        if name in owner:
+            x=owner[name]
+            if x!=k:dag[k].add(x)
+        else:
+            assert outside[name]
+            fringe.add((k,name))
+    # Example 12 obtains the automorphism group by these two theorems.
+    dag['prop:sharp-clifford-nine-dimensional-image'].update(
+     ['thm:central-pbw-twelve-bound','thm:sklyanin-central-pbw-full-fiber'])
+    for k,name in fringe:
+     if name=='ex:quantum-tetrahedral-graded-fiber':
+        dag[k].add('thm:quantum-monomial-graded-fibers')
+    assert used==preview
+    assert {x for k,x in fringe}==context_only
+    print('outside DAG',{w for v in dag.values() for w in v if w not in dag})
+    assert all(w in dag for v in dag.values() for w in v)
+    TopologicalSorter(dag).prepare()
+    print('DAG',len(dag),sum(map(len,dag.values())),len(used),len(fringe),len(context_only))
+    print('all',sum(len(eq[k]) for k in r))
+
+check_network(r,preview,context_only)
+preface={
+    ('cor:i-free-pair-frame-open', 'cor:negative-two-linear-fibration'),
+    ('cor:i-free-pair-frame-open', 'prop:negative-two-grassmann-base'),
+    ('cor:i-free-pair-frame-open', 'thm:i-carrier-image-in-walsh'),
+    ('cor:i-unique-graded-fiber', 'thm:i-carrier-image-in-walsh'),
+    ('thm:i-local-period-strata', 'thm:i-carrier-image-in-walsh'),
+    ('prop:cy-shared-square-five-center-branch', 'thm:cy-cross-sources-in-walsh'),
+    ('prop:i-grassmann-base-divisor', 'thm:i-carrier-image-in-walsh'),
+    ('prop:i-rational-anchor-and-obstruction', 'thm:i-carrier-image-in-walsh'),
+    ('thm:cy-cross-source-unique-components', 'thm:cy-cross-sources-in-walsh'),
+    ('thm:cy-zero-p-unique-component', 'thm:cy-zero-p-in-walsh'),
+    ('thm:four-fixed-walsh-anchor', 'thm:five-balanced-in-walsh'),
+    ('thm:fourth-two-planes-two-point-remainder', 'prop:fourth-two-planes-x-walsh-attraction'),
+    ('thm:hesse-graded-image-component', 'cor:hesse-image-in-walsh'),
+    ('thm:repeated-eighth-curves-reversible', 'thm:eighth-pencil-fibers'),
+    ('thm:scalar-minus-five-balanced-unique-component', 'thm:cy-zero-p-in-walsh'),
+    ('thm:thirteenth-component-witness', 'prop:zero-witness-alternating-period-one'),
+    ('thm:thirteenth-four-parameter-graded-image', 'thm:thirteenth-smooth-sixty-five-component'),
+    ('thm:thirteenth-smooth-sixty-five-component', 'thm:thirteenth-generic-period-two'),
+}
+
+if 'nodes97' in globals():
+    check_network(set(nodes97),preview|preface,
+                  context_only|{'eq:exterior-edge-support','ex:quantum-tetrahedral-graded-fiber'})
 PY
 ```

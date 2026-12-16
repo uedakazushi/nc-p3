@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2519では八起点とスクリプト内の補助起点に次の63件を加える。
+数学版2520では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -569,7 +569,7 @@ if os.getenv('NC_P3_COMPARE'):
 外部検査器・固定 as4 出典の独立な検証状況は [BASELINE](../BASELINE.md) を参照。
 
 ```python
-roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES','GRADED-DOMINANT-FINITE','GRADED-POLYNOMIAL-JUMP','GRADED-INTERSECTION-IMAGE','GRADED-MOVING-ANCHORS','FINITE-FORWARD-CHECKS','FINITE-FORWARD-CONVERSE','FINITE-CROSSING-SECANTS']
+roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES','GRADED-DOMINANT-FINITE','GRADED-POLYNOMIAL-JUMP','GRADED-INTERSECTION-IMAGE','GRADED-MOVING-ANCHORS','FINITE-FORWARD-CHECKS','FINITE-FORWARD-CONVERSE','FINITE-CROSSING-SECANTS','FINITE-EDGE-STAR','FINITE-EDGE-DOUBLE-STAR']
 while True:
     r97,_,_=trace(ROOT,roots97,include_statements=True)
     assert not r97['summary']['cycle']
@@ -784,3 +784,57 @@ for rows in product(range(1,8),repeat=3):
 print(sorted(counts.items()))
 PY
 ```
+
+## 再計算の入力と原稿の追加照合
+
+819群の all_jobs を作った後に続ける。計算とスクリプト等の2446ファイルの外にある
+五次曲線の証明書もここで照合する。三つの原稿との比較は引数なしの通常計算に含まれず、
+[交叉の照合手順](incidence.md)の追加検査である。
+以下の静的探索は先頭の実行ファイルから computations 内の同名モジュールへの明示的な import を追う。
+動的な読込みや外部プログラムを全て記録するものではない。
+898ファイルで26通りの読込み候補がある。矩形の因子表の読込みは直接実行の分岐だけにあり、
+この計画では同モジュールの関数だけを使う。引数 CERT は同じ群の先行コマンドの出力である。
+五次曲線では四組の各86ピボット、交叉では空集合を除く131071部分集合まで確認する。
+
+~~~python
+from pathlib import Path
+import ast,hashlib,subprocess,sys
+assert __debug__
+q={c[0] for commands in all_jobs.values() for c in commands}
+assert 'computations/verify_rectangular_surface_cut_charts.py' not in q
+assert all_jobs['verify_higher_incidence']==[['computations/verify_higher_incidence.py']]
+assert all_jobs['verify_uniform_positive_quintics']==[['computations/verify_uniform_positive_quintics.py']]
+seen=set()
+reads=set()
+while q:
+    file=q.pop()
+    if file in seen:continue
+    seen.add(file)
+    tree=ast.parse(Path(file).read_text())
+    for n in ast.walk(tree):
+        if isinstance(n,(ast.Import,ast.ImportFrom)):
+            for name in ([n.module] if isinstance(n,ast.ImportFrom) else [p.name for p in n.names]):
+                other='computations/'+name+'.py'
+                if Path(other).is_file():q.add(other)
+        if isinstance(n,ast.Call):
+            name=n.func.attr if isinstance(n.func,ast.Attribute) else getattr(n.func,'id','')
+            if name in ('read_text','read_bytes','open','load','exec','import_module','__import__'):
+                reads.add((file,ast.unparse(n)))
+        if isinstance(n,ast.Assert):
+            assert not isinstance(n.test,(ast.Tuple,ast.List,ast.Constant))
+print('static',len(seen),len(reads))
+print(*sorted(reads),sep='\n')
+bound_files=['research/fixed_quintic_pivot_certificate.json',
+             'sections/global_as_orbits.tex','sections/negative_walsh.tex',
+             'sections/higher_incidence.tex','computations/verify_higher_incidence.py',
+             'computations/verify_uniform_positive_quintics.py']
+def fingerprint():
+    return {p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in bound_files}
+fingerprints=fingerprint()
+print(fingerprints,flush=True)
+for args in (['computations/verify_higher_incidence.py','--tables'],
+             ['computations/verify_uniform_positive_quintics.py']):
+    subprocess.run([sys.executable,*args],check=True)
+assert fingerprints==fingerprint()
+print('PASS supplementary inputs')
+~~~
