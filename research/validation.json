@@ -1,37 +1,45 @@
 {
   "schema_version": 3,
   "date": "2026-12-15",
-  "mathematical_version": 2432,
+  "mathematical_version": 2433,
   "organization_revision": 6,
-  "scope": "SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合流、a²≠1かつauv非零の全添字同型四操作と群を決定。",
+  "scope": "SI4のa非零で全添字同型・群・通常逆像と閉性を決定。二つの特殊族でスカラー中山の正負恒等、正負i倍への合流を同定。全AS表示でOre所属はa=0に同値。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合流、a²≠1かつauv非零の全添字同型四操作と群を決定。"
+    "note": "SI4のa非零で全添字同型・群・通常逆像と閉性を決定。二つの特殊族でスカラー中山の正負恒等、正負i倍への合流を同定。全AS表示でOre所属はa=0に同値。"
   },
-  "source_baseline": "research/BASELINE.md v732",
+  "source_baseline": "research/BASELINE.md v733",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/graded_sign_si.tex:prop:sign-si-unit",
-      "sections/graded_sign_si.tex:thm:sign-si-as",
-      "sections/graded_sign_si_equivalence.tex:lem:sign-si-planes",
-      "sections/graded_sign_si_equivalence.tex:thm:sign-si-indexed"
+      "sections/graded_sign_si_roots.tex:lem:sign-si-extra",
+      "sections/graded_sign_si_roots.tex:thm:sign-si-finite-roots",
+      "sections/graded_sign_si_roots.tex:thm:sign-si-torus-roots",
+      "sections/graded_sign_si_zero.tex:lem:sign-si-closed",
+      "sections/graded_sign_si_zero.tex:thm:sign-si-two-tori",
+      "sections/graded_sign_si_zero.tex:thm:sign-si-asymmetric",
+      "sections/graded_sign_si_zero.tex:cor:sign-si-ore",
+      "sections/graded_sign_si_zero.tex:cor:sign-si-nonzero-complete"
     ],
-    "checked": "零母数のOre拡大と一般化Weylへの良還元、三四次交叉、評価行列を点検。反対核と共変量の分離、全巡回係数の四変換と零の自由倍率を有理関数体で検算。",
+    "checked": "四位置の追加列と最高倍率、スカラー中山、有限群・トーラスの捩れ共役を確認。零境界のLie小行列、安定群次元、二核の関係直線によるOreの排除を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Pure relations, signed permutations and the two fibre tables.",
-      "Ore and Weyl limits, both intersections and the two-sided evaluation criterion.",
-      "Opposite kernels and volume covariants, including coincident eigenvalues.",
-      "Pure terms, adjacent terms, alternating words and all sign choices."
+      "All cyclic coefficients and lifted matrices.",
+      "Twisted conjugacy modulo the commutator and fourfold shift products.",
+      "Inversion and the exceptional additional cosets.",
+      "Balanced weights and the exchange matrix.",
+      "Lie minor, torus normalizer and shift on two independent weights.",
+      "Specialization of off-diagonal Lie spaces, centralizers and incidence.",
+      "One corrected quantum relation and the kernel obstruction.",
+      "Closure types and the two unit charts."
     ],
-    "retained_not_reexecuted": "4959 earlier results preserved. Four new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
+    "retained_not_reexecuted": "4963 earlier results preserved. Eight new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -118,14 +126,14 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "零母数のOre拡大と一般化Weylへの良還元、三四次交叉、評価行列を点検。反対核と共変量の分離、全巡回係数の四変換と零の自由倍率を有理関数体で検算。"
+      "scope": "四位置の追加列と最高倍率、スカラー中山、有限群・トーラスの捩れ共役を確認。零境界のLie小行列、安定群次元、二核の関係直線によるOreの排除を点検。"
     },
     {
-      "command": "Shell blocks in research/guides/sign-si.md",
+      "command": "Shell blocks in research/guides/sign-si-roots.md",
       "result": "PASS",
-      "scope": "Volume covariants, exceptional curves and four transformations.",
+      "scope": "Lifts, twisted conjugation, cyclic coefficients and Lie minor.",
       "digests_sha256": [
-        "2f9d83f0bfd9f9c473e69fd85d77ec2307aa34480a91456119e2ef7e8056e350"
+        "3fb02711bb7b15f34ba9be4b4be433927346bacbfdecc0f47e7ba5b545c3d870"
       ]
     },
     {
@@ -146,7 +154,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "4959 prior records unchanged. 4963 distinct results."
+      "scope": "4963 prior records unchanged. 4971 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -156,31 +164,30 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "SI4 (5 pages), plan (5 pages), notes (238 pages). External references omitted in sectional build.",
+    "scope": "SI4 roots and zero parameters (4 pages), plan (5 pages), notes (238 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:sign-ss-si-four",
-      "lem:sign-ss-separation",
-      "prop:unrestricted-good-reduction",
-      "thm:four-forward-fibers",
-      "thm:frobenius-tensor-reconstruction",
-      "thm:klein-bisymmetric-irreducible",
-      "thm:negative-component-elliptic-graph",
-      "thm:positive-rank-recognition",
+      "cor:finite-fiber-twisted-conjugacy",
+      "lem:sign-si-planes",
+      "lem:sign-small-centralizer",
+      "prop:sign-si-unit",
+      "prop:sign-td-ss-stable",
+      "thm:ore-edges-all",
       "thm:sign-klein-diagonal",
-      "thm:sign-klein-two-generic",
-      "thm:sign-ss-all-fibres",
-      "thm:sign-weyl-criterion",
-      "thm:signed-three-sources-negative-component"
+      "thm:sign-si-as",
+      "thm:sign-si-indexed",
+      "thm:sign-square-incidence",
+      "thm:sign-square-tangent-closed",
+      "thm:sign-ss-all-fibres"
     ],
-    "visual_review": "Scoped builds pp. 1–5.",
-    "full_manuscript": "Isolated v2415 (2b1049e8) three-pass LuaLaTeX build converged at 5314 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4217, 4220, 4223. Font and obsolete-command warnings remain. Sectional builds for v2432."
+    "visual_review": "Scoped builds pp. 1–4.",
+    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2433."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 4963,
-    "current_description": "既存4959件を保持、新規4件。"
+    "result_count": 4971,
+    "current_description": "既存4963件を保持、新規8件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -191,7 +198,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2432,
+    "version": 2433,
     "status": "CURRENT_BOUND_EXTENDED_PASS",
     "primary": {
       "groups": 502,

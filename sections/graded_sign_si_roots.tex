@@ -1,0 +1,126 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{SI4の全通常逆像とスカラー中山への合流}
+\label{sec:graded-sign-si-roots}
+定理\ref{thm:sign-si-indexed}と同じAS域、同じ $A,T,B,C$ を使う。
+$x,y,Z,W$ の順とし
+\[
+ D=\operatorname{diag}(1,1,-1,-1),\quad
+ S=(01)(23),\quad R=\operatorname{diag}(1,-1,i,-i),\quad i^2=-1
+\]
+とする。置換は置換行列でも表す。以下の群は射影群であり
+$R^2=D$、$R$ は $S$ と可換である。$R$ は $t=0$ のときだけ用いる。
+一位置ずらしを $\varphi$ とする。全逆像には表示外を含め、
+系\ref{cor:finite-fiber-twisted-conjugacy}の規約で列 $g$ を指定する。
+すなわち位置 $j$ に $(g_{j-1}\cdots g_0)^{-1}$ を掛けて通常表示を得る。
+
+\begin{lemma}\label{lem:sign-si-extra}
+次の三条件をそれぞれ第一、第二、第三の場合とする。
+\[
+ \begin{array}{c|l|l}
+  &\text{条件}&\text{規格化}\\\hline
+ 1&T\ne0,\ A=-1,\ C=-B&a=i,\ z=iu\\
+ 2&T=0,\ A=-1&a=i\\
+ 3&T=0,\ C=-B&z=iu
+ \end{array}
+\]
+これらは互いに交わらない。各場合に次表の追加列 $G$ があり、
+$\varphi(G)=\beta G$ である。四つ組は基底の像を並べたもので、
+$\lambda$ は最高の倍率、第三行では $d^2=i/a$ である。
+\[
+\begin{array}{c|cc|cc}
+ &G_0&G_1&\lambda&\beta\\\hline
+ 1&(W,-Z,ix,-iy)&(-Z,W,-iy,ix)&i&S\\
+ 2&(x,y,W,Z)&(x,-y,iW,-iZ)&1&R^{-1}\\
+ 3&(Z,W,dx,dy)&(W,-Z,id y,-id x)&1/a&SR^{-1}
+\end{array}
+\]
+$G_{j+2}=G_j$ は第一行、$G_{j+2}=G_jD$ は残りの行である。
+共役で $S,D$ を固定し、後二行では $R$ を逆元にする。
+\end{lemma}
+\begin{proof}
+第二、第三条件が重なれば $B=-1,C=1$ で非ASである。
+母数の符号を選べば上の規格化ができる。
+定理\ref{thm:sign-si-indexed}の四操作で第一行以外に自分に戻るものは
+順に平面交換の $e=1$、交換なしの $e=-1$、交換の $e=-1$ である。
+$G$ はそれぞれこれを実現する。最高の全巡回、倍率と群の式の検算は
+\path{research/guides/sign-si-roots.md}に置く。
+\end{proof}
+
+\begin{theorem}\label{thm:sign-si-finite-roots}
+$C\ne0$ とする。定数列の部分群を
+\[
+ K=\begin{cases}\langle D,S\rangle&T\ne0,\\
+                 \langle R,S\rangle&T=0
+   \end{cases}
+\]
+とする。前補題の外では通常逆像は $K$ の各元一類ずつである。
+前補題の三場合では次の表となる。追加代表の右は各々の中山である。
+\[
+\begin{array}{c|r|r|l|r}
+ &|H|& K\text{ から}&\text{追加代表と中山}&\text{合計}\\\hline
+ 1&8&2&G,\ DG\quad(iD,iD)&4\\
+ 2&16&4&G,\ SG\quad(I,-I)&6\\
+ 3&16&4&G,\ RG\quad(-iI,iI)&6
+\end{array}
+\]
+$K$ からの類はちょうど定理\ref{thm:sign-si-indexed}の範囲にある通常表示である。
+特に第二、第三の場合にそれぞれ異なる二つのスカラー中山が同一添字類に現れる。
+\end{theorem}
+\begin{proof}
+同定理で第一行の自己同型はちょうど $K$ である。
+追加があれば $H=K\sqcup K G$ で、$\alpha$ を $G$ の共役とする。
+$K$ 上の捩れ共役は $k\mapsto\beta\alpha(k)$ だけであり、
+$K G$ 上では $J=\{k\alpha(k)^{-1}:k\in K\}$ および $\beta$ の積で割ればよい。
+実際 $K$ の作用が $J$ 倍で、$G$ はその商で $\beta$ 倍となる。
+第一行では $J=1$、残る二行で $J=\langle D\rangle$ であり、
+$\beta\notin J$ なので $K$ 上は二個ずつ対になる。
+これで表の代表と個数を得る。
+
+列 $g$ が最高を $\lambda$ 倍するなら、通常表示へ戻した巡回式では
+符号を除いた中山作用は
+\[
+                   \lambda^{-1}D g_3g_2g_1g_0
+\]
+となる。実際、先頭を末尾へ動かした後に各位置の逆変換の積から
+右端の $g_j^{-1}$ を一個ずつ取り出すと、最高の逆倍率を得る。
+$S$ の倍率は負一、$D,R$ では一であり、追加代表への代入は同ガイドに置く。
+$K$ の中山は $D$ または $-D$ である。
+
+定理\ref{thm:sign-si-indexed}の平方母数表では、
+四操作は $T=0$ なら四元群をなし、他は二元群である。
+その軌道の各項から $z$ の符号で二つの異なる通常類を得る。
+この合計は正確に $K$ からの個数で、表の追加代表は中山によりこれらと異なる。
+\end{proof}
+
+\begin{theorem}\label{thm:sign-si-torus-roots}
+$C=0$ とする。$h_r$ を $U$ で恒等、$V$ で
+偶位置に $(r,r^{-1})$、奇位置にその逆を掛ける列とする。
+次表で各単独代表は一点、$r$ 付きの各代表は $k^\times$ の反転商を表す。
+ただし最終行の $h_rG$ だけはさらに $r\sim-r$ とする。
+\[
+\begin{array}{c|l|l}
+ &\text{単独代表}&\text{母数付き代表}\\\hline
+ T\ne0 &1& h_r S\\
+ T=0,\ A\ne-1 &1,\ R& h_r S,\ h_r SR\\
+ T=0,\ A=-1 &1,\ SG& h_r S,\ h_rG
+\end{array}
+\]
+最終行の $G$ は補題\ref{lem:sign-si-extra}の第二行である。
+$1,R$ の中山は $D$、$SG$ では $-I$ である。
+$H_r=\operatorname{diag}(1,1,r,r^{-1})$ とすると、
+$h_r S,h_r SR$ では $-D H_{r^{-4}}$、$h_rG$ では $H_{r^{-4}}$ となる。
+\end{theorem}
+\begin{proof}
+四操作の表とその倍率から、全群は $\{h_r\}$ と $K$、最終行ではさらに
+$G$ で生成される。$D=h_{-1}$ で、$S$ と $G$ はトーラスを反転し、
+$R$ は可換である。ずらしはトーラスを反転し、$K$ を固定する。
+従ってトーラスを反転しない代表では捩れ共役が母数を平方倍で動かし、
+反転する代表ではトーラスによる捩れ共役は自明である。
+初めの二行で残る作用は $S$ による母数反転だけである。
+
+最終行ではトーラスを法とする商は $S,R,G$ の生成する八元の基本可換二群で、
+$G$ による捩れ共役は $R$ 倍になる。従って $1,S,G,SG$ の四つの剰余類に戻して
+$G$ を含まない元で比較すれば十分である。
+$S$ は母数を反転し、$R$ は $h_rG$ でだけ母数を負に変える。
+前定理の積の式から中山を得る。
+\end{proof}
