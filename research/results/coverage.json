@@ -22293,11 +22293,12 @@
         "CURVE-CONTRACTION-UNIQUE",
         "FINITE-GENERIC-CURVILINEAR",
         "FINITE-NINETEEN-EXCLUDED",
-        "FINITE-GENERIC-EDGE-STABILIZER"
+        "FINITE-GENERIC-EDGE-STABILIZER",
+        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Remove the four incident point and tangent flags and the three relative derivative scales."
+        "date": "2026-12-12",
+        "scope": "Projectivize the lower bound and remove twenty-three parameters for flags and relative tangent scales."
       }
     },
     {
@@ -22837,14 +22838,16 @@
       "statement": "At any generic double site the odd matrix has rank at most 24. Equality requires a base of dimension 17 and one quadratic equation on the kernel, with quadratic values in the span of K and the constant obstruction.",
       "proof": "sections/finite_curvilinear_contractions.tex:cor:double-site-odd-twenty-four",
       "dependencies": [
-        "DOUBLE-SITE-CONSTANT-SECTION",
-        "DOUBLE-SITE-SINGULAR-SECTION",
-        "DOUBLE-SITE-NO-FOUR-LINES",
-        "DOUBLE-SITE-ODD-TWENTY-FIVE"
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-no-shared",
+        "sections/double_site_constants.tex:thm:double-site-high-rank",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-no-four-lines",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-singular-section",
+        "sections/double_site_constants.tex:thm:double-site-constant-global",
+        "sections/finite_curvilinear_contractions.tex:cor:curve-contraction-dimension"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Check the kernel dimension, the two cases for the constant term and the evenness of all equations in the kernel variables."
+        "date": "2026-12-12",
+        "scope": "Use the high-rank bound, the dimension of the singular strata after removing common kernels, and the global constant bound."
       }
     },
     {
@@ -49632,6 +49635,87 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "All point strata, edge torsor, triple root chart and ten frame parameters."
+      }
+    },
+    {
+      "id": "DOUBLE-SITE-EDGE-DERIVATIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "定数項は反対二辺の積の和の微分であり、階数一では偶奇二位置ごとの二行二列で記述できる。",
+      "proof": "sections/double_site_constants.tex:lem:double-site-edge-derivative",
+      "dependencies": [
+        "sections/finite_curvilinear_contractions.tex:prop:double-site-three-systems"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Differentiate both edge products and compare every coefficient with the Schur formulas."
+      }
+    },
+    {
+      "id": "DOUBLE-SITE-DECOMPOSABLE-CONSTANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺が階数一、K非零で定数項が消える底は次元14以下。各位置で二つの方向が異なれば13以下。",
+      "proof": "sections/double_site_constants.tex:prop:double-site-decomposable-constant",
+      "dependencies": [
+        "sections/double_site_constants.tex:lem:double-site-edge-derivative",
+        "sections/finite_curvilinear_contractions.tex:lem:double-site-base"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Separated, coincident and mixed column lines, including exceptional ratios of commuting matrices."
+      }
+    },
+    {
+      "id": "DOUBLE-SITE-CONSTANT-GLOBAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交換子底でKと定数項の従属を課したスキームは次元16。最大次元成分は隣接二辺が零の四つ、各被約次数9、一般長6。",
+      "proof": "sections/double_site_constants.tex:thm:double-site-constant-global",
+      "dependencies": [
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-constant-section",
+        "sections/double_site_constants.tex:prop:double-site-decomposable-constant",
+        "sections/finite_curvilinear_contractions.tex:lem:double-site-base",
+        "sections/double_site_constants.tex:lem:double-site-edge-derivative"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Degree 108 in the normalized chart and the remaining rank-one or zero edges."
+      }
+    },
+    {
+      "id": "DOUBLE-SITE-HIGH-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "各辺とKが非零の三群の解で奇行列階数26以上なら最大次元23の成分は一つ。一般には階数28で八次因子上の二次超曲面。",
+      "proof": "sections/double_site_constants.tex:thm:double-site-high-rank",
+      "dependencies": [
+        "sections/finite_curvilinear_contractions.tex:prop:double-site-three-systems",
+        "sections/finite_curvilinear_contractions.tex:lem:double-site-base",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-octic",
+        "sections/double_site_constants.tex:thm:double-site-constant-global",
+        "sections/finite_curvilinear_contractions.tex:lem:double-site-deform",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-invertible-edge",
+        "sections/finite_curvilinear_contractions.tex:thm:double-site-singular-section",
+        "sections/double_site_constants.tex:prop:double-site-decomposable-constant"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Rank 26 or 27 cannot dominate either top singular stratum. Separate the identically vanishing last equations."
+      }
+    },
+    {
+      "id": "DOUBLE-SITE-SIMPLE-DISCRIMINANT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二切断の射影階数6軌跡に次元74の既約因子があり、周囲は一般に滑らかな次元75、四辺とも一般に長さ二と十八単純点。各判別式は位数一で互換を得る。AS性は主張しない。",
+      "proof": "sections/double_site_constants.tex:thm:double-site-simple-discriminant",
+      "dependencies": [
+        "sections/double_site_constants.tex:thm:double-site-high-rank",
+        "sections/finite_curvilinear_contractions.tex:lem:double-site-deform",
+        "sections/rectangle_unrestricted_components.tex:lem:finite-flat-conormals",
+        "sections/finite_curvilinear_contractions.tex:thm:curve-contraction-unique",
+        "sections/finite_curvilinear_contractions.tex:thm:curve-contraction-intersection",
+        "sections/finite_curvilinear_contractions.tex:prop:curve-contraction-parameters"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Four trace matrices, the 180 independent conormal rows and four separate transverse evaluations."
       }
     }
   ]

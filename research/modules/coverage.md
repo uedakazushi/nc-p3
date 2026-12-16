@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2457。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2458。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+長さ二の印の定数項で次元16の四成分を決定。奇行列階数26以上の補完解で次元23の成分は一つ。射影四枠で四辺が同時に単純分岐する次元74の因子を得た。
+
+[判別式](../../sections/double_site_constants.tex)・[検算](../guides/double-discriminant.md)。
 
 有限非対称窓の非曲線状部分は射影四枠で次元74以下。二つの平面型の全方向を十六変数ずつの双線型方程式にまとめ、方向別の次元計算を経ずに一般点の曲線状性を再証明。
 
