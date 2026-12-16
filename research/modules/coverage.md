@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2524。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2525。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+負成分内の通常像閉包は閉代表が周期1の全点であり、二因子の和。全通常像を閉じてから交わしても同じ。疎な印と動く印、高対称な流入を含む。
+
+[負閉包](../../sections/negative_ordinary_total.tex)。
 
 負成分で通常像閉包の因子は二つ、非閉軌道閉包の因子は一つ。一般の一差零の商点上で全軌道と通常逆像を決定。
 
