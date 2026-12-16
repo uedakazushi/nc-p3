@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2487。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2488。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限な三次元接点は全特殊点でも所属成分が一意。位数4の三生成基底では反対階数は12,14,15で尽き、14を与える平面三次曲線は滑らかな場合に基底曲線の二次商となる。
+
+[反対階数](../../sections/flag_opposite_net.tex)。
 
 辺の微分を同一列の反対位置の三行列で表示し、三次元接点と六組の二位置縮約が消える旗をスキームとして同定。有限Frobeniusの有限辺では旗の族が底へ閉埋込み。六次で階数83なら入力体上の被約一点、84なら空。
 

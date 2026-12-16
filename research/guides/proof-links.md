@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2487では八起点とスクリプト内の補助起点に次の50件を加える。
+数学版2488では八起点とスクリプト内の補助起点に次の52件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全674群676コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -112,7 +112,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -132,7 +132,7 @@ PY
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,524ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,528ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 
@@ -382,5 +382,78 @@ if os.getenv('NC_P3_IMPLICIT'):
                     '--workers','1','--bind-sources','--run',str(d),*seeds,
                     *[a for k in sorted(new) for a in ('--only',k)]],check=True)
     print(check(new,[d]),replay_inputs.compare(ROOT,[d]))
+PY
+```
+
+## 三次元接点の反対階数と二次商
+
+[位数4の基底](../../sections/flag_opposite_net.tex)について重み0の全巡回軌道を生成し、
+隣接商の全行と反対切断を照合する。他の二重みは変数の巡回置換で得る。
+積の条件は有理関数体上の多項式剰余で検査し、割るのは本文で零を除いた数式だけである。
+特に平方係数では割らない。最後は滑らかな場合の二次商の式を検査する。
+出力は `PASS cyclic blocks, net and quotient` である。
+
+```sh
+python3 - <<'PY'
+import sympy as s
+from itertools import product
+from collections import defaultdict
+I=range(3)
+b=s.symbols('b')
+C=s.symbols('c:3')
+def matrices(b,C,k):
+  K=defaultdict(list)
+  for v in product(I,repeat=4):
+    if sum(v)%3==k:
+      K[min(v[l:]+v[:l] for l in range(4))].append(v)
+  rows=[(i,j,l,m)for i,j,l,m in product(I,repeat=4) if (j-i)%3!=1 and (m-l)%3!=1 and (i+j+l+m)%3==k]
+  def red(i,j):
+    if (j-i)%3!=1:return {(i,j):s.S.One}
+    k=(i+2)%3
+    return {(j,i):-b,(k,k):-C[k]}
+  def dual(i,j):
+    return (1+b) if i==j else -C[(-i-j)%3]
+  labels=sorted(K.keys())
+  Q=s.zeros(len(rows),len(K));A=s.zeros(3,len(K))
+  for i,w in enumerate(labels):
+    for v in K[w]:
+      a,c,d,e=v
+      for p,f in red(a,c).items():
+        for q,g in red(d,e).items():
+          Q[rows.index(p+q),i]+=f*g
+      A[(-a-d)%3,i]+=dual(a,d)*dual(c,e)
+  return labels,Q,A
+labels,Q,A=matrices(b,C,0)
+assert [''.join(map(str,l)) for l in labels]=='0000 0012 0021 0102 0111 0222 1122 1212'.split()
+c,d,e=C
+a=s.symbols('a:8')
+v=s.Matrix(a)
+v[1]=0
+p,q,r,t,h,j,z=[v[i] for i in (0,2,3,4,5,6,7)]
+assert set(map(s.expand,Q*v))==set(map(s.expand,[
+ p+c*c*z,q-c*j+b*c*z,q-2*b*r,(1-b)*h-e*r,(1-b)*t-d*r,
+ j-e*t-d*h,(1+b*b)*z-2*b*j]))
+u=b*(1+b*b)/(1+b)
+r=c*(1-b*b)/(4*b*b)
+v=s.Matrix([-c*c,0,2*b*r,r,d*r/(1-b),e*r/(1-b),(1+b*b)/(2*b),1])
+def reduce_u(f):
+    return s.Poly(s.together(f).as_numer_denom()[0],c,d,e,domain=s.QQ.frac_field(b)).rem(
+        s.Poly(c*d*e-u,c,d,e,domain=s.QQ.frac_field(b))).is_zero
+fac=-(b-1)**2*(b*b+b+1)/b
+assert all(map(reduce_u,Q*v)) and all(map(reduce_u,A*v-fac*s.Matrix([c*c/b,1,1])))
+R=u**2/b**3
+w=(1+b**3+u)/b
+x=s.symbols('x')
+z=b*(b+1)/((b-1)**2*(b*b+4*b+1))
+assert s.factor(z+(b+1)/(6*b-w*(b+1)))==0
+f=-1+6*w*x-9*w*w*x**2+4*(w**3-27*u)*x**3
+a,h,j,n=map(s.factor,s.Poly(f.subs(x,x+z),x).all_coeffs())
+L=(b-1)**6*(b+1)**2*(b*b+1)*(b*b+4*b+1)**3/(16*b**2*(b*b+b+1)**6)
+K=(R+2)**3/R
+assert n==0 and s.factor(h*h/(a*j)-4-L)==0
+assert s.factor(K*(K+216)**3/(K-27)**3-16*(L+16)**3/L**2)==0
+assert s.factor((1+b**3+u)**3-27*b**3*u-
+    (b-1)**2*(b*b+b+1)**4*(b*b+4*b+1)/(b+1)**3)==0
+print('PASS cyclic blocks, net and quotient')
 PY
 ```
