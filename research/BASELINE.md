@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v731
+# 依存・一次文献・証明位置 — 2026-12-15 / v732
+
+## SI4の全母数判定と二平面の交換
+
+SI4表示の全次数AS条件を全母数で決定。a²=1のSS1・DS1への合流、a²≠1かつauv非零の全添字同型四操作と群を決定。
+[AS判定](../sections/graded_sign_si.tex)・[四操作](../sections/graded_sign_si_equivalence.tex)・[検算](guides/sign-si.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/MODULI_SIGNED_FOUR_ODD.tex（b6573fb1b0a3525129be0cc8061b24c4a92938ca、thm:moduli-signed-four-odd、SI4）で表示、一般群と通常比較を照合。表示上の全次数性と零境界・添字同型の証明は内部で行った。SI5等の閉包全体のAS判定を意味しない。
+
 
 ## 平方因子の接線と全鉛筆の成分所属
 
