@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2514。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2515。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+射影降下データと一位置の枠の下で代表の最小次数を決定。一辺の補完は円錐曲線の分裂と同値で高々二次。最大成分で反対二枠を一般に指定すると最小二次。
+
+[枠の分裂](../../sections/partial_frame_fields.tex)。
 
 極大トーラスを含む一位置の対角群の商は位数16以下。成分群の共役類数と有限忘却ファイバーは256以下、正次元安定群では184以下。通常twistの有限距離は369以下。
 
