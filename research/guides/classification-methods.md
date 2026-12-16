@@ -109,6 +109,7 @@
 
 [重なりの排除](../../sections/finite_two_mark_overlap.tex)、[二次曲線による二型](../../sections/finite_conic_transport.tex)、[三色を許す四型](../../sections/nine_extension_graphs.tex)は有限非対称の一般点の被覆に至る。最後の経路は九相手を得た後に三色から四色への計算を使わず、代わりに第一拡大の相手数と局所グラフの有限探索を使う。全分類の八起点からの検算計画は第一の経路を保持する。
 [有限辺被覆の仮定と四色の加法表示](nine-additive.md)で、局所四型、三部の色、射影配置の八閉路を検算する。
+[周期一と周期二の全接触](walsh-period-incidence.md)で平行移動核と二指標を検算する。
 [通常像と反転の交叉](walsh-period-one.md)で二指数の全28組と二反転の五軌道を検算する。
 [Walsh単独の最小周期二](walsh-period-two.md)で全交叉表と二法線の指標を検算する。
 [反転とWalshの共通境界](graded-contact.md)で節点四配置の鉛筆と混合指標を検算する。

@@ -1,39 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2445,
+  "mathematical_version": 2446,
   "organization_revision": 6,
-  "scope": "滑らかな反対曲線を持つ反転とWalshの交叉に接する通常成分は十個、添字像閉包は七個。交叉上での周期一は既約三成分、連結二成分。",
+  "scope": "滑らかな反対曲線で通常逆像とWalsh単独の周期二からの到達を同時判定。二反転の重複五通りと周期二の重複六通りの全交叉を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "滑らかな反対曲線を持つ反転とWalshの交叉に接する通常成分は十個、添字像閉包は七個。交叉上での周期一は既約三成分、連結二成分。"
+    "note": "滑らかな反対曲線で通常逆像とWalsh単独の周期二からの到達を同時判定。二反転の重複五通りと周期二の重複六通りの全交叉を決定。"
   },
-  "source_baseline": "research/BASELINE.md v745",
+  "source_baseline": "research/BASELINE.md v746",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_period_one_contact.tex:lem:walsh-one-eighth",
-      "sections/walsh_period_one_contact.tex:lem:walsh-one-negative",
-      "sections/walsh_period_one_contact.tex:thm:walsh-one-ten",
-      "sections/walsh_period_one_contact.tex:cor:walsh-one-seven-images",
-      "sections/walsh_period_one_contact.tex:thm:walsh-one-crossings"
+      "sections/walsh_period_incidence.tex:lem:walsh-translation-kernel",
+      "sections/walsh_period_incidence.tex:thm:walsh-double-reflection-incidence",
+      "sections/walsh_period_incidence.tex:thm:walsh-both-periods",
+      "sections/walsh_period_incidence.tex:cor:walsh-simultaneous-contact",
+      "sections/walsh_period_incidence.tex:thm:walsh-seven-incidence"
     ],
-    "checked": "二法線の固定条件、負交換の変形と接次元、十通常成分の安定切片、二反転の商と到達条件を照合。位数八の全28組と二反転の五軌道を検算。固定as4の次元二十三の総数だけは出典に条件付。",
+    "checked": "平行移動核による鉛筆の降下、二反転の積、二法線の指標、レベル八の標識、全交叉の実現と固定部分の同時線型化を点検。法四の全15部分群と指標で重複を検算。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Free translation and determinant signs under descent.",
-      "Negative exchange family and fixed loci on a stable slice.",
-      "Fixed germs, tangent bound and finite shift conjugacy.",
-      "Stable descent, smoothing two conics and conditional source totals.",
-      "Two involutions, level four and mixed characters."
+      "Quotient pencil, commutators and projective action.",
+      "Products of reflections, markings and a degree two pencil.",
+      "Conjugacy, mixed characters and descent to a cyclic quotient.",
+      "Sharpness and simultaneous contact.",
+      "Characters, opposite and adjacent weights, simultaneous linearization."
     ],
-    "retained_not_reexecuted": "5030 earlier results preserved. Five new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
+    "retained_not_reexecuted": "5035 earlier results preserved. Five new results. Unchanged replay plans and inputs compared with bound runs. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -120,14 +120,14 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "二法線の固定条件、負交換の変形と接次元、十通常成分の安定切片、二反転の商と到達条件を照合。位数八の全28組と二反転の五軌道を検算。固定as4の次元二十三の総数だけは出典に条件付。"
+      "scope": "平行移動核による鉛筆の降下、二反転の積、二法線の指標、レベル八の標識、全交叉の実現と固定部分の同時線型化を点検。法四の全15部分群と指標で重複を検算。"
     },
     {
-      "command": "Shell block in research/guides/walsh-period-one.md",
+      "command": "Shell block in research/guides/walsh-period-incidence.md",
       "result": "PASS",
-      "scope": "28 pairs, conjugacy and five double reflection orbits. Rechecked fixed as4 table digest and multiplicity at dimension 23.",
+      "scope": "All 15 subgroups of the four torsion, their projective kernels and both normal characters. Five multiple supports for X and six for Y.",
       "digests_sha256": [
-        "b34fc45afba51b1ea236c2c29ae811509d65823ef1a4186062465c18f43728a6"
+        "1e25ca500e661665c24d209775731943b220768385b7edd2b2e8d186ef80a635"
       ]
     },
     {
@@ -148,7 +148,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5030 prior IDs retained, no earlier records revised. 5035 distinct results."
+      "scope": "5035 prior IDs retained, no earlier records revised. 5040 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -158,47 +158,34 @@
     {
       "command": "Direct python3 reruns of computations/verify_curve_graph_pure_pair.py, computations/verify_triple_shift_normal.py, computations/verify_conic_contact.py, computations/verify_reflection_edge_rank.py, computations/verify_exchange_end_values.py, computations/verify_period_one_cycle.py, computations/verify_scalar_minus_reversal.py, computations/verify_separated_plane_exchange.py, computations/verify_terminal_orders.py, computations/verify_walsh_rank_fourteen_orbits.py",
       "result": "PASS",
-      "scope": "Add WALSH-ONE-CROSSINGS and WALSH-ONE-SEVEN-IMAGES. 2694 nodes, 1991 records and 2565 labels. 699 groups with 701 commands. 651 bound groups and ten direct reruns. 38 additional external groups and three as4 scripts not run. Conditional comparison only.",
+      "scope": "Add WALSH-SEVEN-INCIDENCE and WALSH-SIMULTANEOUS-CONTACT. 2699 nodes, 1996 records and 2570 labels. 699 groups with 701 commands. 651 bound groups and ten direct reruns from v2445 with unchanged scripts and plan. 38 additional external groups and three as4 scripts not run. Conditional comparison only.",
       "plan_sha256": "dd1fdaa5881a0c1e9400ee5c88eca4bd9fe5094d7f818297d4ecfff1e89508ea"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Ordinary components meeting the smooth elliptic opposite curve locus (6 pages), plan (5 pages), notes (240 pages). External references omitted in sectional build.",
+    "scope": "Period incidence on the smooth elliptic opposite curve locus (5 pages), plan (5 pages), notes (240 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:negative-marked-small",
-      "lem:negative-character-determinants",
-      "lem:negative-horizontal-divisor",
-      "lem:period-cycle-negative",
-      "lem:reflection-even-directions",
-      "lem:reflection-half-turn-tangent",
+      "lem:walsh-one-eighth",
+      "lem:walsh-one-negative",
       "lem:walsh-two-characters",
       "lem:walsh-two-elliptic",
-      "prop:elliptic-pencil-polygons",
-      "thm:conic-contact-images",
-      "thm:conic-contact-source",
-      "thm:elliptic-pencil-all-as",
       "thm:finite-projective-graded-fiber",
-      "thm:graded-contact-test",
-      "thm:graded-source-totals",
-      "thm:higher-incidence-table",
-      "thm:negative-pairing-unmarked-quotient",
-      "thm:negative-reflection-all",
-      "thm:projective-shift-descent",
-      "thm:reflection-dihedral-scheme",
+      "thm:reflection-integral-dihedral",
       "thm:reflection-integral-fibers",
-      "thm:triple-shift-separation",
+      "thm:walsh-one-crossings",
+      "thm:walsh-one-ten",
       "thm:walsh-two-seven"
     ],
-    "visual_review": "Scoped builds pp. 1–6.",
-    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2445."
+    "visual_review": "Scoped builds pp. 1–5.",
+    "full_manuscript": "Isolated v2432 (54fc7c7f) three-pass LuaLaTeX build converged at 5387 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 4284, 4291, 4293, 4296. Font and obsolete-command warnings remain. Sectional builds for v2446."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5035,
-    "current_description": "既存5030件を保持、新規5件。"
+    "result_count": 5040,
+    "current_description": "既存5035件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -209,7 +196,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2445,
+    "version": 2446,
     "status": "CURRENT_BOUND_EXTENDED_PASS",
     "primary": {
       "groups": 502,
