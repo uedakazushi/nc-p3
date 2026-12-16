@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2490では八起点とスクリプト内の補助起点に次の54件を加える。
+数学版2491では八起点とスクリプト内の補助起点に次の55件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全717群719コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -114,7 +114,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX RANK-FIFTEEN-RELATIVE-THREE
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX RANK-FIFTEEN-RELATIVE-THREE RANK-FIFTEEN-TWO-REFLECTIONS
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -434,6 +434,110 @@ if os.getenv('NC_P3_REPORTS'):
     runs=[Path(x).resolve() for x in os.environ['NC_P3_REPORTS'].split(os.pathsep)]
     print(check(all_jobs,runs),replay_inputs.compare(ROOT,runs))
 PY
+```
+
+## 節全体とラベルのない主張までの拡張
+
+直前の Python ブロックの末尾（終端の PY の前）に続ける。節として参照した先で、
+主張を全て追加して反復し、本文中の参照とプログラム名も再帰的に拾う。
+この追加は参照の周囲の独立な主張も含む。全てを被覆定理の仮定とはしない。
+四平方の同じ節にある別の系を追加起点から外す場合も比較する。
+[区別の根拠](reproduction.md)に従い、両方で外部資料を要する計算を除く。
+この本文走査では系を外した場合も同節本文の参照先は探索する。
+追加の内部計算は両方で同じ40群であり、上の計画と合わせて808群810コマンドとなる。
+
+新規計算では環境変数 `NC_P3_EXPAND` に未使用の出力先を指定する。
+照合では `NC_P3_REPORTS` に先の768群の全記録、
+`NC_P3_COMPARE` に追加40群の記録を指定する。
+成功文に数学用語 socle exception を含む一群だけを全文一致で検査する。
+他のログの異常語や空ログを許可しない。
+
+```python
+from classification_dependencies import index,SCRIPT
+from replay_classification import jobs
+import json
+files=index(ROOT)[5]
+def expand(seeds,omit):
+ seeds=set(seeds)
+ while True:
+  r,_,_=trace(ROOT,sorted(seeds),include_statements=True)
+  assert not r['summary']['cycle']
+  sections={files[k] for k in r['context']['section_refs']}
+  nextset={k for k,v in files.items() if v in sections and k.startswith(('thm:','prop:','lem:','cor:'))}-omit
+  print(len(r['nodes']),len(sections),len(nextset-seeds),len(r['other_inputs']),flush=True)
+  if nextset<=seeds:break
+  seeds.update(nextset)
+ _,_,members,meta,cites,files2,tests,_,exp,ctx=index(ROOT)
+ queue=list(r['nodes'])+list(r['context']['section_refs'])
+ seen=set();paths=set();total=set();nolabel=[]
+ while queue:
+  v=queue.pop()
+  if v in seen or v in omit:continue
+  seen.add(v)
+  queue.extend(meta[v]|cites[v]|exp[v])
+  total.update(tests[v])
+  if v not in files:continue
+  z=ctx[v]
+  queue.extend(z['section_refs']+z['statement_refs'])
+  total.update(z['block_scripts'])
+  if v.startswith('sec:') and files[v] not in paths:
+   p=files[v];paths.add(p)
+   t=read(ROOT/p)
+   queue.extend(re.findall(r'\\(?:ref|eqref)\{((?:thm|lem|prop|cor|sec):[^}]+)\}',t))
+   queue.extend(re.findall(r'\\label\{((?:thm|lem|prop|cor):[^}]+)\}',t))
+   total.update(SCRIPT.findall(t.replace(r'\_', '_')))
+   for k,q in re.findall(r'\\begin\{(lemma|proposition|corollary|theorem)\}(.*?)\\end\{\1\}',t,re.S):
+    if '\\label{' not in q:nolabel.append((p,k))
+ group=jobs(dict(script_mentions=sorted(total)))
+ extra={k:c for k,c in group.items() if k not in all_jobs and k.startswith('verify_') and not k.startswith('verify_external_')}
+ print(len(paths),len(nolabel),len(seen),len(total),len(group),len(extra),digest(extra),flush=True)
+ print(sorted(set(group)-set(all_jobs)-set(extra)))
+ print(sorted(extra))
+ assert all(c==all_jobs[k] for k,c in group.items() if k in all_jobs)
+ return extra
+thin=expand(seeds,{'cor:opposite-square-component-test'})
+broad=expand(seeds,set())
+assert thin.items()<=broad.items()
+
+import os,sys,time,json,subprocess
+from pathlib import Path
+from check_classification_replay import check,digest,ERROR
+import replay_inputs
+from replay_classification import ROOT
+def readplan(folder):return json.loads((folder/'plan.json').read_text())
+def check_extra(plan,directory):
+    assert readplan(directory)==plan
+    name='verify_planar_four_pencils'
+    line=b'PASS: planar length-four ideals, isotropic directions, socle exception, and re-marking bounds\n'
+    assert line.strip() in (ROOT/plan[name][0][0]).read_bytes()
+    for k,c in plan.items():
+        assert c==[['computations/'+k+'.py']]
+        assert (directory/(k+'.json')).read_text()=='[0]\n'
+        data=(directory/(k+'.log')).read_bytes()
+        if k==name: assert data==line
+        else: assert data.strip() and not ERROR.search(data),k
+    print(replay_inputs.compare(ROOT,[directory]))
+def run_extra(plan,directory):
+    directory.mkdir()
+    before=replay_inputs.begin(ROOT,directory)
+    (directory/'plan.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\n')
+    for k,commands in plan.items():
+        t=time.monotonic()
+        with (directory/(k+'.log')).open('wb') as log:
+            code=subprocess.run([sys.executable,*commands[0]],cwd=ROOT,env=dict(os.environ,PYTHONHASHSEED='0'),stdout=log,stderr=subprocess.STDOUT).returncode
+        (directory/(k+'.json')).write_text(json.dumps([code])+'\n')
+        print(k,code,round(time.monotonic()-t,2),flush=True)
+    replay_inputs.finish(ROOT,directory,plan,before)
+    check_extra(plan,directory)
+assert thin==broad and len(thin)==40
+assert digest(thin)=='fd806d2f069b6485d25eb58054a0e652d8e5dc6d97ad6246b09aafe645a5543b'
+expanded=all_jobs|thin
+assert len(expanded)==808 and sum(map(len,expanded.values()))==810
+assert digest(expanded)=='a5c326b974a61c933371436b03bc800d7fe5b8cecc76ca13b3313b161a3ac1ef'
+if os.getenv('NC_P3_EXPAND'):
+    run_extra(thin,Path(os.environ['NC_P3_EXPAND']).resolve())
+if os.getenv('NC_P3_COMPARE'):
+    check_extra(thin,Path(os.environ['NC_P3_COMPARE']).resolve())
 ```
 
 ## 三次元接点の反対階数と二次商

@@ -5,6 +5,66 @@
 以下の節名は `sections/rank_fifteen_` に続くファイル名である。
 表示変換の群は192元であり、窓の全自己同型群の計算ではない。
 
+## 反対合と二コサイクル
+
+[反対合の定理](../../sections/rank_fifteen_signed_lines.tex)で使う行列の恒等式を
+$\mathbb Z[i,1/2]$ 上の線型式として比較する。反転する二位置と、各行列に対応する
+行・列の順序は $(0,1),(2,3)$ である。二コサイクルでは分岐点の零係数を割らず、
+正規化前のWalsh和で文字和が零の64語を走査し、恒等的に零の28語も両側で確認する。
+正規化した35以下の台を別計算で補う必要はない。
+この検査は行列と係数の比較であり、反対合の必要性と通常化は同定理の証明を使う。
+
+```sh
+PYTHONPATH=computations python3 -P - <<'PY'
+from itertools import product
+import sympy as s
+from verify_rank_fifteen_parameter_orbits import pattern
+I=s.I
+U=s.Matrix([[0,-1,0,0],[-1,0,0,0],[0,0,-1,0],[0,0,0,1]])
+V=s.Matrix([[0,I,0,0],[-I,0,0,0],[0,0,1,0],[0,0,0,1]])
+assert U==U.T and U**2==V**2==s.eye(4)
+def pauli(h,z):
+ return s.Matrix(4,4,lambda a,b:int((a^b)==h)*(-1)**int(b&z).bit_count())
+beta=(0,3,2,1)
+a,b,L,M,A,B,C,D=s.symbols('a b L M A B C D')
+def T(*data,trans=False):
+ t=s.zeros(16)
+ for r,g in enumerate(pattern(*data)):
+  h,z=r%4,r//4
+  P=pauli(h,z)
+  t+=g*s.kronecker_product(P.T if trans else P,pauli(h,beta[z]))
+ return t
+z=(a,-a/2,L,M,A,B,I*A,-I*B)
+J=s.kronecker_product(U,V)
+assert (J*T(*z,trans=True)*J-T(*z)).applyfunc(s.expand)==s.zeros(16)
+R=T(a,b,L,M,A,B,C,-C)
+for i,j,k,t in product(range(4),repeat=4):
+ assert R[4*i+j,4*k+t]==R[4*t+k,4*j+i]
+def walsh(a,b,L,M,A,B,C,D):
+ gamma=pattern(a,b,L,M,A,B,C,D)
+ for w in product(range(4),repeat=4):
+  i,j,k,t=w
+  h=i^k
+  if h!=j^t: continue
+  f=sum((-1)**(((i^j)&1)*r+(u>>1)*(k>>1)+(beta[u]>>1)*(t>>1))*gamma[(h&2)+r+4*u] for r,u in product(range(2),range(h&1,4,2)))
+  if f.expand():yield w,f.expand()
+orig=dict(walsh(a,b,L,M,A,B,C,D))
+swap=dict(walsh(a,b,M,L,A,B,C,D))
+assert len(orig)==36 and orig.keys()==swap.keys()
+def e(g,h):return (g&1)*((h^(h>>1))&1)
+def local(p,g):return g in ((1,3),(3,),(),(1,))[p%4]
+def sign(p,w):
+ return (-1)**(sum(local(p+j,g) for j,g in enumerate(w))+sum(e(g,h) for j,g in enumerate(w) for h in w[j+1:]))
+for w in orig:
+ for p in range(4):
+  v=w[p:]+w[:p]
+  assert orig[w]*sign(p,v)==swap[w]
+for g,h,k in product(range(4),repeat=3):
+ assert (e(g,h)+e(g^h,k)-e(h,k)-e(g,h^k))%2==0
+print('PASS 256 + 256 entries, 4 x 36 terms, 64 triples')
+PY
+```
+
 ## 被覆の順序
 
 標数零の任意の代数閉体で 3 進付値を延長し、零の付値を正の無限大とする。
