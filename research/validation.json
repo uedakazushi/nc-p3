@@ -1,35 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2495,
+  "mathematical_version": 2496,
   "organization_revision": 6,
-  "scope": "Walsh全AS点の四次中心像を長さ6の対合から復元。44次小行列式で像方程式の指数は四次28、二次12。商の検査は適応的に一方向で足りる。",
+  "scope": "Walsh全AS点で長さ6の全対合から各ファイバー代数を復元。二次像は20点で中心元、計55点で分岐式を決定。移動と反転の射影中心作用は長さ5の五次元表現で区別できる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walsh全AS点の四次中心像を長さ6の対合から復元。44次小行列式で像方程式の指数は四次28、二次12。商の検査は適応的に一方向で足りる。"
+    "note": "Walsh全AS点で長さ6の全対合から各ファイバー代数を復元。二次像は20点で中心元、計55点で分岐式を決定。移動と反転の射影中心作用は長さ5の五次元表現で区別できる。"
   },
-  "source_baseline": "research/BASELINE.md v795",
+  "source_baseline": "research/BASELINE.md v796",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_center_six.tex:thm:walsh-center-six",
-      "sections/walsh_center_six.tex:cor:walsh-center-one-test",
-      "sections/walsh_center_six.tex:prop:walsh-center-six-quantum"
+      "sections/walsh_center_branch.tex:thm:walsh-fiber-products",
+      "sections/walsh_center_branch.tex:thm:walsh-branch-interpolation",
+      "sections/walsh_center_branch.tex:cor:walsh-center-comparison",
+      "sections/walsh_center_character.tex:thm:walsh-center-character",
+      "sections/walsh_center_character.tex:cor:walsh-shifts-five"
     ],
-    "checked": "全AS点での中心列の自由性、相対双対、切れ目の関係、外積の次数と可逆因子、分数体の階数上界、有限判定の両方向を確認。四面値が同じ原始四乗根の例を Q(i) 上で検算。",
+    "checked": "長さ12の商から全積を戻す全射、充満性、跡零の交換子と二次補間、滑らかな像上での跡の特殊化を確認。頂点交代符号、反転の鎖符号と剰余形式の比較、共役の底と通常ファイバーを点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Relative duality, universal linear equations and degree of the two Pluecker factors. Image only in degree two.",
-      "Adaptive choice after polynomial operations. Necessity for AS points, sufficiency by the central quotient test.",
-      "PBW multiplication, inverse residue orbits and exact minors on a line."
+      "Corner triple product, spanning by pairs and fullness at singular as well as smooth points.",
+      "Trace splitting of commutators, all ranks 3 to 5, interpolation including branch points.",
+      "Center only, two choices of square root.",
+      "Hochschild cycle, reversal signs, Azumaya comparison, normality and residue on both center models.",
+      "All AS points, projective shifts vs ordinary graded conjugacy."
     ],
-    "retained_not_reexecuted": "5290 earlier results preserved. Three new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5293 earlier results preserved. Five new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -116,12 +120,12 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "全AS点での中心列の自由性、相対双対、切れ目の関係、外積の次数と可逆因子、分数体の階数上界、有限判定の両方向を確認。四面値が同じ原始四乗根の例を Q(i) 上で検算。"
+      "scope": "長さ12の商から全積を戻す全射、充満性、跡零の交換子と二次補間、滑らかな像上での跡の特殊化を確認。頂点交代符号、反転の鎖符号と剰余形式の比較、共役の底と通常ファイバーを点検。"
     },
     {
       "command": "research/guides/walsh-center-six.md",
       "result": "PASS",
-      "scope": "Exact determinants and pivot minors over Q(i) on the specified line, nonzero minors for coordinate strata.",
+      "scope": "Exact interpolation for ranks 3, 4, 5 and the central action on the quantum example. Rechecked PBW determinants.",
       "inputs_sha256": {
         "sections/walsh_center_six.tex": "6558a6d3dfb61138433e5ede9600a1cfa8e11198d6af1419f151fa079cf1abd9",
         "sections/walsh_all_centers.tex": "a2af64378681156f0da1ab18f4049037cf08f742411d4e8c6b59ca6594573273",
@@ -133,8 +137,19 @@
         "sections/global_window_symmetry.tex": "2f7eb383a86bb1a8997f513ce303c26582c0b1c972195d44a5ddb0a430016ce2",
         "sections/finite_two_mark_overlap.tex": "924197d51048f814f06c7eeb55e1d637b0b73a21e342cd839616109c9d1b52a8",
         "sections/finite_reflection_curve_sheaf.tex": "f3c0d09b1013cd8db3b3f1248e4a7193f9a3e7ef6dfdf3211711db6033153e5b",
-        "research/guides/proof-links.md": "5ecaeb8a388742e8fc4fafeb874db3052f4aed0bbd252c3d31cbd325b7ba1fd0",
-        "research/guides/walsh-center-six.md": "79c689f8316e0e925cdce3b0d6b8786a3fb108556e2263dc54096d40d262a82a"
+        "sections/walsh_center_branch.tex": "5f2968b48da8c59acaaddfebf6e0c5e755294f775c0fb5255847bbdbc0aa9482",
+        "sections/walsh_center_character.tex": "e4cf69ed02705671563d57961589ec22b0e3da2d91d407b94a2c746b07a2cdab",
+        "sections/middle_socle_recognition.tex": "24b4f29cdfdc68d7357ab6f5df3036b8767c83306e577d03c09b25aaa7ebc211",
+        "sections/five_central_presentation.tex": "f5775618d15d990ceae6c584d72f58883d00bf6f3647dde9e77a1ad86169cd1b",
+        "sections/one_corner_clifford_classification.tex": "9fc9a1723b839d07554c4d8a712503d35690970dfb3d73a4ac1abf351a062d2a",
+        "sections/four_window.tex": "4101fa0b65dc2880d895dc01392779dbba6bbbca383c2cfd604562e0c4d01410",
+        "sections/central_stabilizer_strata.tex": "e20173f4c2ea782718e7051f23d8e54a4ad7c97d186c32fa242556a382524e97",
+        "sections/positive_pi_four.tex": "95d0e117c515ffa8c815495bd88c493398ae52385394273a88d34d99ec4f95d4",
+        "sections/walsh_divisor_shifts.tex": "918078908916231a7496a4f3b35f19d642203bfedabadbfbb8b55c7fd1716bc6",
+        "computations/verify_odd_prime_finite_indices.py": "95b94183cd42ccc74064a45d44efe109056bb09eeeceaf2a4df422aa69b3f26c",
+        "computations/verify_walsh_divisor_shifts.py": "177be4fac4811de32af5f1e2cf5e574368a049756b0c9d47e4f3649292dad8ca",
+        "research/guides/proof-links.md": "436048c2df86bd8821afe32a365f3af24fb16fccb29e1d663b4cfb64a1e97c70",
+        "research/guides/walsh-center-six.md": "fba6a42db783ea4204c933554365c1d8bcdea28f4c8601c80cdb8f7bc0e59839"
       }
     },
     {
@@ -155,7 +170,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5290 prior records retained, three added. 5293 distinct results."
+      "scope": "5293 prior records retained, five added. 5298 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -163,37 +178,42 @@
       "scope": "Eight roots, 1883 nodes, 1315 records, no cycle detected. Recursive statement review with supplementary roots, 2373 nodes, 1686 records, 27 section links. Separate context links and negative controls for the run checker."
     },
     {
-      "command": "Supplementary roots including RANK-FIFTEEN-RELATIVE-THREE, RANK-FIFTEEN-TWO-REFLECTIONS, RANK-FIFTEEN-GRADED-FIBERS, OPPOSITE-THIRTEEN, OPPOSITE-GENERIC-SOURCES, OPPOSITE-AXES-TOTAL, WALSH-CENTER-SIX-QUANTUM, WALSH-CENTER-ONE-TEST (research/guides/proof-links.md)",
+      "command": "Supplementary roots including RANK-FIFTEEN-RELATIVE-THREE, RANK-FIFTEEN-TWO-REFLECTIONS, RANK-FIFTEEN-GRADED-FIBERS, OPPOSITE-THIRTEEN, OPPOSITE-GENERIC-SOURCES, OPPOSITE-AXES-TOTAL, WALSH-CENTER-SIX-QUANTUM, WALSH-CENTER-ONE-TEST, WALSH-CENTER-COMPARISON, WALSH-SHIFTS-FIVE (research/guides/proof-links.md)",
       "result": "PASS",
-      "scope": "2727 nodes, 2017 records and 2623 labels. Verified combined plan (717 groups, 719 commands) against guide. Full replay pending.",
-      "plan_sha256": "5151aad433047ef61b6b3588f1c3cdd8e860517f283e844b830f8c36751fa664"
+      "scope": "2740 nodes, 2029 records and 2636 labels. Verified combined plan (719 groups, 721 commands) against guide. Full replay pending.",
+      "plan_sha256": "808bce9037c285e68618d3cc537fbb0873ac5299df7b8b8d16f00771232bcd35"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Walsh center pairing (3 pages), plan (5 pages), notes (247 pages). External references omitted in sectional build.",
+    "scope": "Walsh fibers, interpolation and central character (4 pages), plan (5 pages), notes (247 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:middle-normal-six",
-      "ex:quantum-tetrahedral-graded-fiber",
-      "lem:finite-pair-direct",
-      "lem:finite-walsh-seventy",
+      "cor:walsh-all-regular",
+      "cor:walsh-direction-gap",
+      "cor:walsh-graded-center-fiber",
+      "cor:walsh-short-normal-spaces",
+      "lem:all-isom-projective-four",
+      "lem:middle-socle-forms",
+      "prop:all-window-corner-center",
+      "prop:five-central-reflection",
+      "thm:canonical-four",
+      "thm:central-direction-filtration",
+      "thm:central-stabilizer-strata",
       "thm:central-window-cutoff",
-      "thm:finite-walsh-thirty-five",
-      "thm:middle-arrow-gluing",
-      "thm:middle-relation-test",
-      "thm:primitive-fiber-graph",
-      "thm:reflection-all-component-points",
-      "thm:walsh-all-quartics"
+      "thm:finite-projective-graded-fiber",
+      "thm:walsh-all-quartics",
+      "thm:walsh-center-six",
+      "thm:walsh-divisor-shifts"
     ],
-    "visual_review": "Scoped builds pp. 1 through 3.",
-    "full_manuscript": "Isolated v2490 (78598329) three-pass LuaLaTeX build converged at 5592 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 639, 1074, 1078, 5109, 5112, 5116, 5592. Font and obsolete-command warnings remain. Sectional builds for v2491 through v2495."
+    "visual_review": "Scoped build pp. 1 through 4.",
+    "full_manuscript": "Isolated v2490 (78598329) three-pass LuaLaTeX build converged at 5592 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 639, 1074, 1078, 5109, 5112, 5116, 5592. Font and obsolete-command warnings remain. Sectional builds for v2491 through v2496."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5293,
-    "current_description": "既存5290件を保持、新規3件。"
+    "result_count": 5298,
+    "current_description": "既存5293件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -204,7 +224,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2495,
+    "version": 2496,
     "status": "PASS_HISTORICAL_WITH_SUPPLEMENT",
     "primary": {
       "groups": 507,
@@ -1794,10 +1814,10 @@
     "implicit_refs": {
       "status": "PLAN_VERIFIED",
       "plan_sha256": "d23ef91b33c35e30ee773b7e9235afa2cd2ce56c7cc747b13d5723801b72d870",
-      "combined_plan_sha256": "87e7d8addcd9ce20df2038f1e023ce6d4f7ce51ec9b726c72ecf1802b762744b",
-      "groups": 737,
-      "commands": 739,
-      "scope": "2791 nodes including nearest named proof candidates and explicit comparison roots. Five imported helpers excluded. No cycle with grouped locations. Not a check of references omitted by the search."
+      "combined_plan_sha256": "675b3be27f05997151d37182c17f734e6719dbd9cd013ab538d4b67a65922fb1",
+      "groups": 739,
+      "commands": 741,
+      "scope": "2804 nodes including nearest named proof candidates and explicit comparison roots. Five imported helpers excluded. No cycle with grouped locations. Not a check of references omitted by the search."
     },
     "flag_fibers": {
       "status": "PASS",
@@ -1842,29 +1862,29 @@
     },
     "joint_replay": {
       "status": "PLAN_VERIFIED",
-      "groups": 768,
-      "commands": 770,
-      "plan_sha256": "331a1c50f7edf0ad4c4047e7fe858f12194ef3930622dbbfd9b3422dfd4429df",
-      "scope": "717 extended groups, 20 implicit and 31 further rank fifteen groups. 696 groups rechecked, 72 previously verified against archived commands and inputs are under fresh recalculation."
+      "groups": 770,
+      "commands": 772,
+      "plan_sha256": "f53f9eb9887aea1ea219d112559a40aa00cf44df63d9138b2cc0e32e40102d3b",
+      "scope": "719 extended groups, 20 implicit and 31 further rank fifteen groups. 698 groups rechecked, 72 previously verified against archived commands and inputs are under fresh recalculation."
     },
     "whole_text": {
       "status": "PASS_DELTA",
-      "groups": 808,
-      "commands": 810,
-      "plan_sha256": "a5c326b974a61c933371436b03bc800d7fe5b8cecc76ca13b3313b161a3ac1ef",
+      "groups": 810,
+      "commands": 812,
+      "plan_sha256": "eceee9c0e549cac3eb12d770340b5d209b737bf5a3cd0c6c302036133f3b05c4",
       "delta_groups": 40,
       "delta_sha256": "fd806d2f069b6485d25eb58054a0e652d8e5dc6d97ad6246b09aafe645a5543b",
-      "scope": "Both section and whole-text scans agree on 40 internal groups added to 768. All 40 checked including the exact positive log. Total plan contains all 748 historical groups. Excludes external programs. Cumulative replay covers 736 of 808 so far."
+      "scope": "Both section and whole-text scans agree on 40 internal groups added to 770. All 40 checked including the exact positive log. Total plan contains all 748 historical groups. Excludes external programs. Cumulative replay covers 738 of 810 so far."
     },
-    "bound_736": {
+    "bound_738": {
       "status": "PASS_WITHIN_SCOPE",
-      "groups": 736,
-      "commands": 738,
-      "plan_sha256": "c6d68cc33ea17caebbe29ac4c9b2c553e9dcdc9e39f874c7f545f27ee6adb94d",
+      "groups": 738,
+      "commands": 740,
+      "plan_sha256": "c1711c91867a5f8354f9b01886e95a2445a456891af68813fe1a18c6accc849f",
       "check": {
-        "groups": 696,
-        "commands": 698,
-        "plan_sha256": "a5e6d88ba134ffdbddb08edb6d20dec53a463b6d71d95239d2e524fea280601a",
+        "groups": 698,
+        "commands": 700,
+        "plan_sha256": "ea2f3303f59f39515001bd466282a9740d6d5a84aebcb83df905500f86caa431",
         "superseded_failures": [],
         "repeated_groups": [],
         "scope": "Command and log checks only. No certification of proof scope or source versions."
@@ -1878,6 +1898,7 @@
           "54ac78083a5068d698ae760e50bd7510c985b7cec98fac86b6cdecfc1a95ec22",
           "9dc30a47cc9af52419e52285737ad29119e1bdf37924bad557a915d9637f89e9",
           "9409d6ee9016df37b9e9bc271f2e813f799ff6251b9b9cb181143d62ea424d28",
+          "ffd211e4794f50e268914b17fbfe29414948d919109b38e40a59ac027cc96a1b",
           "7a930d9613e08240c9b95814110074b6fbe8dad3ae812542d156c930122b9392"
         ]
       },
@@ -1886,7 +1907,7 @@
         "plan_sha256": "fd806d2f069b6485d25eb58054a0e652d8e5dc6d97ad6246b09aafe645a5543b",
         "exact_positive_log": "verify_planar_four_pencils"
       },
-      "scope": "Disjoint runs of 673, 1, 2, 1, 19 and 40 groups, record digests in this order. The final 40 matched the whole-text supplement. Subtract the 72 groups below from the guide to recover this exact set of commands. No external verifier or as4 execution. Remaining rank fifteen recalculation pending.",
+      "scope": "Disjoint runs of 673, 1, 2, 1, 19, 2 and 40 groups, record digests in this order. The final 40 matched the whole-text supplement. Subtract the 72 groups below from the guide to recover this exact set of commands. No external verifier or as4 execution. Remaining rank fifteen recalculation pending.",
       "remaining_plan_sha256": "4aeea74b2d4da061f5c95d487b0c8f5e1e3a2f1491e7f597abf4cd0f26616708",
       "remaining_groups": [
         "verify_rank_fifteen_all_ramification",
@@ -1962,7 +1983,7 @@
         "verify_rank_fifteen_vertical_unit_levels",
         "verify_rank_fifteen_x_zero"
       ],
-      "observed_in_unfinished_batch": "Exit zero for the quadratic and prime parabolic pencils, quadratic verticals, bivariate seventh and sixth cuts, truncated central freeness and residue line. Not counted in the completed 736. Input and output binding for the full 72-group run pending."
+      "observed_in_unfinished_batch": "Exit zero for the quadratic and prime parabolic pencils, quadratic verticals, bivariate seventh and sixth cuts, truncated central freeness, residue line and vertical all levels. Not counted in the completed 738. Input and output binding for the full 72-group run pending."
     }
   }
 }

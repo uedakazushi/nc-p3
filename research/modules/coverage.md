@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2495。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2496。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+Walsh全AS点で長さ6の全対合から各ファイバー代数を復元。二次像は20点で中心元、計55点で分岐式を決定。移動と反転の射影中心作用は長さ5の五次元表現で区別できる。
+
+[分岐](../../sections/walsh_center_branch.tex)・[移動と反転](../../sections/walsh_center_character.tex)。
 
 Walsh全AS点の四次中心像を長さ6の対合から復元。44次小行列式で像方程式の指数は四次28、二次12。商の検査は適応的に一方向で足りる。
 

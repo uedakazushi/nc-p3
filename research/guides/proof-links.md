@@ -83,9 +83,9 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2495では八起点とスクリプト内の補助起点に次の61件を加える。
+数学版2496では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
-全717群719コマンドを新規に実行する場合は、未使用の出力先を
+全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
 `--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
 八次曲線の三つの補助モジュールは単体では計算を出力しない。呼出し元の検査を残し、
@@ -114,7 +114,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX RANK-FIFTEEN-RELATIVE-THREE RANK-FIFTEEN-TWO-REFLECTIONS RANK-FIFTEEN-GRADED-FIBERS OPPOSITE-THIRTEEN OPPOSITE-GENERIC-SOURCES OPPOSITE-AXES-TOTAL WALSH-CENTER-SIX-QUANTUM WALSH-CENTER-ONE-TEST
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX RANK-FIFTEEN-RELATIVE-THREE RANK-FIFTEEN-TWO-REFLECTIONS RANK-FIFTEEN-GRADED-FIBERS OPPOSITE-THIRTEEN OPPOSITE-GENERIC-SOURCES OPPOSITE-AXES-TOTAL WALSH-CENTER-SIX-QUANTUM WALSH-CENTER-ONE-TEST WALSH-CENTER-COMPARISON WALSH-SHIFTS-FIVE
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -127,7 +127,7 @@ for suffix, caller in [('field','center'),('integral','trace_disks'),('modular',
     assert 'from '+module+' import ' in (ROOT/plan[host][0][0]).read_text()
     plan.pop(module,None)
 print(len(plan), sum(map(len,plan.values())), digest(plan))
-assert digest(plan) == '5151aad433047ef61b6b3588f1c3cdd8e860517f283e844b830f8c36751fa664'
+assert digest(plan) == '808bce9037c285e68618d3cc537fbb0873ac5299df7b8b8d16f00771232bcd35'
 if os.getenv('NC_P3_RUN'):
     out = Path(os.environ['NC_P3_RUN']).resolve()
     assert not out.exists()
@@ -313,8 +313,8 @@ PY
 下のコマンドで八起点と補助起点を含む計画に加わる20群を検査する。
 四基点の随伴行列と二元の反対行列式も独立に比較する。追加の二つの補助モジュールは指定した呼出元で実行する。
 新規実行には `NC_P3_IMPLICIT` に未使用の出力先を指定する。
-上の717群とこの20群のほか、実行可能な階数15の検査で残る31群を加え、
-計768群770コマンドを照合する。残る31群には論理的に必須の範囲外の確認も含める。
+上の719群とこの20群のほか、実行可能な階数15の検査で残る31群を加え、
+計770群772コマンドを照合する。残る31群には論理的に必須の範囲外の確認も含める。
 `NC_P3_REST` を未使用の出力先に設定すると31群を実行する。
 照合だけの場合は `NC_P3_REPORTS` に全実行記録のディレクトリを
 `os.pathsep` で区切って渡す。群の集合とコマンドが同じなら実行時の分割順は問わない。
@@ -394,13 +394,13 @@ new={k:v for k,v in combined.items() if k not in old}
 assert combined==old|new
 print(len(added),len(new),digest(new),len(combined),digest(combined),flush=True)
 assert len(new)==20 and digest(new)=='d23ef91b33c35e30ee773b7e9235afa2cd2ce56c7cc747b13d5723801b72d870'
-assert len(combined)==737 and digest(combined)=='87e7d8addcd9ce20df2038f1e023ce6d4f7ce51ec9b726c72ecf1802b762744b'
+assert len(combined)==739 and digest(combined)=='675b3be27f05997151d37182c17f734e6719dbd9cd013ab538d4b67a65922fb1'
 remaining={f.stem:[['computations/'+f.name]] for f in sorted((ROOT/'computations').glob('verify_rank_fifteen_*.py'))
            if f.stem not in combined and '__main__' in f.read_text()}
 assert len(remaining)==31 and digest(remaining)=='96ad766ae32a82a18128d748253321a12e61fd934de0148fdd662bd871b027e7'
 all_jobs=combined|remaining
 print(len(all_jobs),sum(map(len,all_jobs.values())),digest(all_jobs))
-assert digest(all_jobs)=='331a1c50f7edf0ad4c4047e7fe858f12194ef3930622dbbfd9b3422dfd4429df'
+assert digest(all_jobs)=='f53f9eb9887aea1ea219d112559a40aa00cf44df63d9138b2cc0e32e40102d3b'
 if os.getenv('NC_P3_IMPLICIT'):
     from pathlib import Path
     d=Path(os.environ['NC_P3_IMPLICIT']).resolve()
@@ -444,10 +444,10 @@ PY
 四平方の同じ節にある別の系を追加起点から外す場合も比較する。
 [区別の根拠](reproduction.md)に従い、両方で外部資料を要する計算を除く。
 この本文走査では系を外した場合も同節本文の参照先は探索する。
-追加の内部計算は両方で同じ40群であり、上の計画と合わせて808群810コマンドとなる。
+追加の内部計算は両方で同じ40群であり、上の計画と合わせて810群812コマンドとなる。
 
 新規計算では環境変数 `NC_P3_EXPAND` に未使用の出力先を指定する。
-照合では `NC_P3_REPORTS` に先の768群の全記録、
+照合では `NC_P3_REPORTS` に先の770群の全記録、
 `NC_P3_COMPARE` に追加40群の記録を指定する。
 成功文に数学用語 socle exception を含む一群だけを全文一致で検査する。
 他のログの異常語や空ログを許可しない。
@@ -532,8 +532,8 @@ def run_extra(plan,directory):
 assert thin==broad and len(thin)==40
 assert digest(thin)=='fd806d2f069b6485d25eb58054a0e652d8e5dc6d97ad6246b09aafe645a5543b'
 expanded=all_jobs|thin
-assert len(expanded)==808 and sum(map(len,expanded.values()))==810
-assert digest(expanded)=='a5c326b974a61c933371436b03bc800d7fe5b8cecc76ca13b3313b161a3ac1ef'
+assert len(expanded)==810 and sum(map(len,expanded.values()))==812
+assert digest(expanded)=='eceee9c0e549cac3eb12d770340b5d209b737bf5a3cd0c6c302036133f3b05c4'
 if os.getenv('NC_P3_EXPAND'):
     run_extra(thin,Path(os.environ['NC_P3_EXPAND']).resolve())
 if os.getenv('NC_P3_COMPARE'):

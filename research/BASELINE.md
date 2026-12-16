@@ -1,4 +1,13 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v795
+# 依存・一次文献・証明位置 — 2026-12-12 / v796
+
+## 全ファイバー代数・分岐と射影中心への作用
+
+Walsh全AS点で長さ6の全対合から各ファイバー代数を復元。二次像は20点で中心元、計55点で分岐式を決定。移動と反転の射影中心作用は長さ5の五次元表現で区別できる。
+[分岐](../sections/walsh_center_branch.tex)は一隅の中心と五中心商の相補次数差、
+[中心作用](../sections/walsh_center_character.tex)は両側Koszul分解と滑らかなAzumaya部分での
+行列Morita同型、通常のHochschild–Kostant–Rosenberg同型を用いる。
+[検算](guides/walsh-center-six.md)は補間と量子例での符号。固定as4への依存の追加なし。
+
 
 ## Walshの中心像と一方向の検査
 
