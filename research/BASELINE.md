@@ -1,4 +1,11 @@
-# 依存・一次文献・証明位置 — 2026-12-15 / v727
+# 依存・一次文献・証明位置 — 2026-12-15 / v728
+
+## SS1の中心正則列と全添字同型
+
+反対角割線SS1の全次数AS性・通常同型を中心正則列から内部証明。全添字同型は同時符号と二操作。添字群4,8,16、通常逆像4,4,6類。中段のSI4との二つの合流を明示。
+[証明](../sections/graded_sign_ss_fibres.tex)、[検算](guides/sign-ss-fibres.md)。
+固定 uedakazushi/as4 の 57f6b7e615d4b97135d688f11752f98841d9eb6f の research/proofs/MODULI_SIGNED_TWO_ODD.tex（e75bab14705aeb5d53a5a7c7c7b03d0eec65583a、thm:moduli-signed-two-odd のSS1）と MODULI_SIGNED_FOUR_ODD.tex（b6573fb1b0a3525129be0cc8061b24c4a92938ca、thm:moduli-signed-four-odd のSI4）で表記と通常源を照合。SS1の全次数と通常同型は内部証明でも得た。通常成分数の下界に使用した有限群の全被覆、成分性、境界の尽性は引き続き固定入力。添字群、全逆像、SI4への変換はここで決定。
+
 
 ## 二対二符号の可逆鉛筆
 
