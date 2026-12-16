@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2486では八起点とスクリプト内の補助起点に次の49件を加える。
+数学版2487では八起点とスクリプト内の補助起点に次の50件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全674群676コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -112,7 +112,7 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
@@ -132,7 +132,7 @@ PY
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,519ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,524ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 
@@ -225,5 +225,162 @@ G = T-s*a*b**2
 assert S.cancel(F.subs(s,0)-T**2*(T-1/a**2+b/a**3)) == 0
 assert G.subs(s,0) == T and S.gcd(F*G,S.diff(F*G,T),T) == 1
 print(N**2, 'PASS')
+PY
+```
+
+## 有限辺での三次元接点の旗
+
+[三行表示と相対閉埋込み](../../sections/finite_intrinsic_stability_test.tex)の
+六次の判定を有理数上で照合する。第一例は[量子基底](../../sections/quantum_tangent_windows.tex)の
+$\zeta=-1$, 全行 $(1,0,0)$、始点0であり、三次元接点は第四座標点。
+第二例は既存のWalsh有理点である。十五行列式の六十偏微分を全三次単項式倍して
+係数行列を作る。行ごとに分母を払っても階数は変わらない。
+
+```sh
+PYTHONPATH=computations python3 -P - <<'PY'
+from itertools import combinations, combinations_with_replacement
+import sympy as S
+from flint import fmpq_mat
+from verify_finite_rank_recognition import walsh_sample
+
+x = S.symbols('x:4')
+a,b,c,z = x
+def mon(d):
+    return [tuple(w.count(i) for i in range(4))
+            for w in combinations_with_replacement(range(4),d)]
+def rank(M,n):
+    p = mon(n)
+    idx = {m:i for i,m in enumerate(p)}
+    rows = []
+    for t in combinations(range(6),4):
+        f = S.Poly(M[list(t),:].det(method='berkowitz'),*x)
+        for u in x:
+            g = f.diff(u)
+            if g.is_zero:
+                continue
+            terms = g.terms()
+            for v in mon(n-3):
+                r = [0]*len(p)
+                for e,h in terms:
+                    assert h.is_Integer
+                    r[idx[tuple(i+j for i,j in zip(v,e))]] = int(h)
+                rows.append(r)
+    return fmpq_mat(rows).rank() if rows else 0
+M = S.Matrix([[b,a,0,0],[0,c,b,0],[c,0,a,0],
+              [z,0,-c,-a],[-a,z,0,-b],[0,-b,z,-c]])
+N = S.Matrix.vstack(*[S.Matrix([x])*v.reshape(4,4)
+                      for v in walsh_sample().columnspace()])
+for D,expected in ((M,83),(N,84)):
+    D = D.applyfunc(S.expand)
+    for i in range(6):
+        den = S.lcm([S.denom(h) for f in D.row(i) for h in S.Poly(f,*x).coeffs()]+[1])
+        D[i,:] *= den
+    assert rank(D,6) == expected
+    print('PASS', expected)
+PY
+```
+
+## 掲載順による暗黙の参照候補
+
+「前定理」などをラベルの代わりに用いた箇所を点検する。
+主原稿の入力順を展開し、証明中の対象語から同じ種類の直近のラベルを取り、
+明示参照の外に出る候補を起点に加えて反復する。候補は検算範囲を広げるためのものである。
+特に「前節」、ラベルなしの主張、説明文中の前提、定理の一部分だけの利用はこの走査では決定できない。
+
+* [復元](../../sections/frobenius_tensor.tex)は次数5の消滅を命題に直接つないだ。
+  [有限窓の安定性](../../sections/finite_intrinsic_stability_test.tex)で三次元接点のある場合は、
+  三次元接点を仮定から除いている直前の定理を使えない。旗の負重み成分の消滅から証明した。
+* [平方零二母数族](../../sections/central_pbw_components.tex)では、重み別の全ブロックの命題を
+  参照していた箇所を、23次小行列の行番号を指定した相対Jacobianの命題に接続した。
+  逆行列は $k(a,s,h)$ 上で使う。基点では両ブロックの階数は21であり、
+  延長には約分後の分母 $a^3(a^2+1)^2$ を用いる。六重みの別計算も比較用に明示して残す。
+* ファイルをまたぐ候補では、階数一の曲面排除・曲線次数・五次、次数18の余因子と母線、
+  階数14の幾何学的還元・境界の結論を照合する。
+  滑らかな判別式の相手平面については
+  [独立交換子](../../sections/marked_cubic_linear_system.tex)の安定束の議論と
+  [可換二平面](../../sections/marked_commuting_plane_fibers.tex)が楕円曲線と二次曲線を与える。
+  [二捩れの交叉](../../sections/elliptic_two_torsion_crossing.tex)で使う二成分の局所模型は
+  [二元障害での交叉](../../sections/binary_component_crossing.tex)にある。
+
+下のコマンドで八起点と補助起点を含む計画に加わる19群を検査する。
+二つの補助モジュールは指定した呼出元で実行する。
+新規実行には `NC_P3_IMPLICIT` に未使用の出力先を指定する。
+上の674群も照合するにはその実行結果を別途使う。
+
+```sh
+PYTHONPATH=scripts python3 -P - <<'PY'
+from classification_dependencies import ENV_RE,LABEL_RE,NAMED_PROOF,PROOF,strip_tex_comment
+from replay_classification import ROOT,ROOTS,SUPPLEMENTS,review_plan,trace
+from check_classification_replay import check,digest
+import replay_inputs,os,sys,subprocess
+import collections,itertools,re
+s=(ROOT/'research/guides/proof-links.md').read_text().split("extra = '''")[1].split("'''")[0].split()
+base=[*ROOTS,*SUPPLEMENTS,*s]
+def read(p):
+ return '\n'.join(strip_tex_comment(l) for l in p.read_text().splitlines())
+def parts(p):
+ for x in re.findall(r'\\input\{([^}]+)\}',read(p)):
+  y=(ROOT/'papers'/x).with_suffix('.tex').resolve()
+  if y.parent.name=='sections':yield y
+  else:yield from parts(y)
+prev=[]
+link=collections.defaultdict(set)
+paths={}
+pattern=re.compile('前(の|述の|記の|段の|二|三|四|ふたつの)?(定理|補題|命題|系)')
+pos={}
+for path in parts(ROOT/'papers/nc-p3.tex'):
+ t=read(path)
+ attach=collections.defaultdict(str)
+ for m in NAMED_PROOF.finditer(t):attach[m[1]]+=m[0]
+ t=NAMED_PROOF.sub('',t)
+ ofs=[m.start() for m in ENV_RE.finditer(t)]+[len(t)]
+ for i,j in zip(ofs,ofs[1:]):
+  block=t[i:j]; lab=next((k for k in LABEL_RE.findall(block) if k.startswith(('lem:','thm:','prop:','cor:'))),None)
+  if not lab:continue
+  paths[lab]=path.stem
+  pos[lab]=len(prev)
+  z='\n'.join(PROOF.findall(block+attach[lab]))
+  for m in pattern.finditer(z):
+   typ={'定理':'thm','補題':'lem','命題':'prop','系':'cor'}[m[2]]
+   count={'二':2,'三':3,'四':4,'ふたつの':2}.get(m[1],1)
+   for x in itertools.islice((l for l in reversed(prev) if l.startswith(typ+':')),count):
+    link[lab].add(x)
+
+  prev.append(lab)
+print(len(prev),len(paths),flush=True)
+added={'prop:central-pbw-support-one-ore-relative-weights'}
+while True:
+ report,_,_=trace(ROOT,base+sorted(added),include_statements=True)
+ nodes=report['nodes']
+ unseen={(v,w) for v in nodes for w in link[v] if w not in nodes}
+ assert not report['summary']['cycle'] and report['other_inputs']==['StacksCompletionExcellent']
+ print(len(nodes),len(unseen),flush=True)
+ if not unseen:break
+ for v,w in sorted(unseen,key=lambda t:pos[t[0]]):
+  print(v,w,paths[v],paths[w])
+  added.add(w)
+
+from graphlib import TopologicalSorter
+TopologicalSorter({k:set(v['declared']+v['proof_refs']+v['locations'])|link[k]
+                   for k,v in nodes.items()}).prepare()
+seeds=base+sorted(added)
+combined=review_plan(seeds,extended=True)
+old=review_plan(base,extended=True)
+for helper,caller in (('rank_fourteen_dual','verify_rank_fourteen_geometric_reduction'),
+                      ('two_window_ext','verify_two_window_ext')):
+    assert 'from '+helper+' import ' in (ROOT/combined[caller][0][0]).read_text()
+    del combined[helper]
+new={k:v for k,v in combined.items() if k not in old}
+assert combined==old|new
+print(len(added),len(new),digest(new),len(combined),digest(combined),flush=True)
+assert len(new)==19 and digest(new)=='e3afdf16b05da13991a4db00e0b7fda78705abe3a36b02f4f1418d2e894a8fbc'
+if os.getenv('NC_P3_IMPLICIT'):
+    from pathlib import Path
+    d=Path(os.environ['NC_P3_IMPLICIT']).resolve()
+    assert not d.exists()
+    subprocess.run([sys.executable,'scripts/replay_classification.py','--extended',
+                    '--workers','1','--bind-sources','--run',str(d),*seeds,
+                    *[a for k in sorted(new) for a in ('--only',k)]],check=True)
+    print(check(new,[d]),replay_inputs.compare(ROOT,[d]))
 PY
 ```

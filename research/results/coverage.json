@@ -5139,7 +5139,7 @@
       "id": "FINITE-INTRINSIC-TWO-FLAG-STABILITY",
       "status": "proved_under_stated_hypotheses",
       "statement": "GIT stability on the entire finite Frobenius graph locus is decided by at most two intrinsic planar point flags, besides the always strictly semistable maximal tangents. The middle-double flag uses only the restrictions of two quadratic relations to tangent planes. The simple-flag test recovers its tangent line from the intrinsic square tangent cone. Only lengths at least nine or ten, respectively, need checking. Every all-curvilinear finite window is stable.",
-      "proof": "sections/finite_intrinsic_stability_test.tex",
+      "proof": "sections/finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test",
       "verification": [
         "computations/verify_finite_intrinsic_stability.py"
       ]
@@ -52362,6 +52362,63 @@
       "dependency_review": {
         "date": "2026-12-12",
         "scope": "Independent pivot parameters, linear projection on the chart and rank-specific norm products."
+      }
+    },
+    {
+      "id": "TRIPLE-FLAG-COTANGENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接階数6と全側評価下界3のもとで同一点列の反対縮約の三行表示は相対微分を表示する。",
+      "proof": "sections/finite_intrinsic_stability_test.tex:lem:triple-flag-cotangent",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Over arbitrary base schemes, split evaluation maps, graph propagation and the cokernel after removing one full block."
+      }
+    },
+    {
+      "id": "TRIPLE-FLAG-FITTINGS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三次元接点のスキームは三位置の全対縮約零でも四位置の全対縮約零でも定義できる。四移動が恒等で、重みの旗と一致する。",
+      "proof": "sections/finite_intrinsic_stability_test.tex:thm:triple-flag-fittings",
+      "dependencies": [
+        "sections/finite_intrinsic_stability_test.tex:lem:triple-flag-cotangent"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Fitting ideal, common kernels, the fourth edge, weight -3,1,1,1 and base change."
+      }
+    },
+    {
+      "id": "TRIPLE-FLAG-CUBICS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四次小行列式の偏微分イデアルで三次元接点を切り、九次で空性、有限辺では六次で長さを決定する。",
+      "proof": "sections/finite_intrinsic_stability_test.tex:cor:triple-flag-cubics",
+      "dependencies": [
+        "sections/finite_intrinsic_stability_test.tex:thm:triple-flag-fittings"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Euler formula, four cubic sections, Eagon–Northcott with shifts 4,5,6, exact sections on a finite scheme."
+      }
+    },
+    {
+      "id": "FINITE-FLAG-IMMERSION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "四辺有限な標準有限Frobenius窓では旗が底へ閉埋込みで、84行の最大小行列式が像を切る。階数83なら被約一点を入力体上で復元でき、全次数AS正則。",
+      "proof": "sections/finite_intrinsic_stability_test.tex:thm:finite-flag-immersion",
+      "dependencies": [
+        "sections/finite_intrinsic_stability_test.tex:cor:triple-flag-cubics",
+        "sections/finite_intrinsic_stability_test.tex:thm:finite-intrinsic-stability-test",
+        "sections/finite_intrinsic_stability_test.tex:thm:triple-flag-fittings",
+        "sections/finite_window_semistability.tex:thm:all-finite-windows-semistable",
+        "sections/maximal_tangent_classification.tex:thm:maximal-tangent-complete",
+        "sections/maximal_tangent_ore.tex:thm:maximal-tangent-ore",
+        "sections/reduced_ternary_point_graphs.tex:thm:reduced-ternary-graphs",
+        "sections/reduced_ternary_point_graphs.tex:lem:reduced-ternary-fourth-shift"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Polarization at the maximal tangent, faithful tangent action on a fixed branch, finite flat length twenty, base change for sections, and the zeroth Fitting ideal."
       }
     }
   ]

@@ -1,4 +1,13 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v786
+# 依存・一次文献・証明位置 — 2026-12-12 / v787
+
+## 三次元接点の相対的な旗
+
+辺の微分を同一列の反対位置の三行列で表示し、三次元接点と六組の二位置縮約が消える旗をスキームとして同定。有限Frobeniusの有限辺では旗の族が底へ閉埋込み。六次で階数83なら入力体上の被約一点、84なら空。
+[微分と旗](../sections/finite_intrinsic_stability_test.tex)で反対位置には同じ点列の二点を使う。
+[有限窓の半安定性](../sections/finite_window_semistability.tex)と
+[三生成基底の被覆](../sections/maximal_tangent_classification.tex)を用いる。
+Eagon–Northcott分解は最大小行列式イデアルが期待の高さ3を持つときに用いる。
+
 
 ## 十七成分の九切断による判定
 
