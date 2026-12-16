@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2496。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2497。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+添字保持安定群が正次元なら通常類の最大母数は9、等号は引戻しの支配成分のみ。全通常類の最大母数は基底付き全体の次元から15を引いた値。固定as4の次元表を使えば9で等号は三成分。
+
+[通常類の最大母数](../../sections/graded_positive_modality.tex)・[検算](../guides/graded-positive-modality.md)。
 
 Walsh全AS点で長さ6の全対合から各ファイバー代数を復元。二次像は20点で中心元、計55点で分岐式を決定。移動と反転の射影中心作用は長さ5の五次元表現で区別できる。
 
