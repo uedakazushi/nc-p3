@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2461。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2462。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+片側直交の三段目でも二次式と六次式の平方積を得た。交叉の一般階数14、階数13以下の次元上界10、階数11以下の最大四錐を決定。十六表示で高次消滅を使い、残る切断を最大792次元に縮約。
+
+[片側直交](../../sections/long_site_contact.tex)・[検算](../guides/long-contact.md)。
 
 長い印の三段目で全非零比の階数7,8,9以下の次元を6,7,8以下に抑えた。六次因子と十点の障害を合わせ、両対合が非零となった段階から有限非対称成分の一般被約性を別証明。
 
