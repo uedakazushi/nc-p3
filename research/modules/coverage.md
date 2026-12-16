@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2475。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2476。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+負成分上の全通過成分を、Walsh外では固定直線の本数、交叉上では接次元と被約次数または中心から決定。原始四乗根まで二対の通常表示を延長。負成分で固定部分が正次元の軌跡はWalsh交叉とOre交叉の和。
+
+[負成分の所属](../../sections/negative_pair_graph.tex)・[検算](../../computations/verify_negative_pair_graph.py)。
 
 全標準AS窓で四移動が非恒等かつ固定部分が正次元なら最小周期1。非恒等で周期2が残る三成分では固定長4,4,8。負成分での接次元3を量子型に帰着し、共鳴二表示の全固定スキームを決定。
 
