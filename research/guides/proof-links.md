@@ -83,11 +83,13 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2489では八起点とスクリプト内の補助起点に次の53件を加える。
+数学版2490では八起点とスクリプト内の補助起点に次の54件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
-全677群679コマンドを新規に実行する場合は、未使用の出力先を
+全717群719コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
 `--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
+八次曲線の三つの補助モジュールは単体では計算を出力しない。呼出し元の検査を残し、
+実行対象を下記の `--only` で指定する。単独実行の空ログは検証記録にならない。
 初回からの全実行と過去の固定入力に対する検算の差分照合は区別する。
 独立の本文走査・外部入力・記載のない依存はこの計画の保証外である。
 
@@ -112,27 +114,33 @@ SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION
 FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS
 THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX
 OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX
-EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX
+EDGE-TWELVE-RELATIVE AXIS-FIFTEEN QUARTIC-NORMAL-GRADED NEGATIVE-NORMAL-QUARTIC NEGATIVE-NORMAL-DEGREES FOURFOLD-LINE-COMPARISON NINE-SECTIONS-SKIP UNIVERSAL-SECTION-COMPRESSION FINITE-FLAG-IMMERSION FINITE-FLAG-EXCLUSIVE FLAG-OPPOSITE-ISOGENY FLAG-GRADED-SIX RANK-FIFTEEN-RELATIVE-THREE
 '''.split()
 seeds = [*ROOTS, *SUPPLEMENTS, *extra]
 report, _, _ = trace(ROOT, seeds, include_statements=True)
 print(report['summary'])
 assert not report['summary']['cycle']
 plan = review_plan(seeds, extended=True)
+for suffix, caller in [('field','center'),('integral','trace_disks'),('modular','ordinary')]:
+    module='rank_fifteen_octic_'+suffix
+    host='verify_rank_fifteen_octic_'+caller
+    assert 'from '+module+' import ' in (ROOT/plan[host][0][0]).read_text()
+    plan.pop(module,None)
 print(len(plan), sum(map(len,plan.values())), digest(plan))
-assert digest(plan) == 'bc23cbb47943503cfcf505e983763a38570dbfba783ba0e1f73a33eb76ad4003'
+assert digest(plan) == '5151aad433047ef61b6b3588f1c3cdd8e860517f283e844b830f8c36751fa664'
 if os.getenv('NC_P3_RUN'):
     out = Path(os.environ['NC_P3_RUN']).resolve()
     assert not out.exists()
     subprocess.run([sys.executable, 'scripts/replay_classification.py', '--extended',
-                    '--bind-sources', '--run', str(out), *seeds], check=True)
+                    '--bind-sources', '--run', str(out), *seeds,
+                    *[a for k in sorted(plan) for a in ('--only',k)]], check=True)
     print(check(plan, [out]), replay_inputs.compare(ROOT, [out]))
 PY
 ```
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,539ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,589ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 
@@ -302,10 +310,16 @@ PY
   [二捩れの交叉](../../sections/elliptic_two_torsion_crossing.tex)で使う二成分の局所模型は
   [二元障害での交叉](../../sections/binary_component_crossing.tex)にある。
 
-下のコマンドで八起点と補助起点を含む計画に加わる19群を検査する。
-四基点の随伴行列と二元の反対行列式も独立に比較する。二つの補助モジュールは指定した呼出元で実行する。
+下のコマンドで八起点と補助起点を含む計画に加わる20群を検査する。
+四基点の随伴行列と二元の反対行列式も独立に比較する。追加の二つの補助モジュールは指定した呼出元で実行する。
 新規実行には `NC_P3_IMPLICIT` に未使用の出力先を指定する。
-上の677群も照合するにはその実行結果を別途使う。
+上の717群とこの20群のほか、実行可能な階数15の検査で残る31群を加え、
+計768群770コマンドを照合する。残る31群には論理的に必須の範囲外の確認も含める。
+`NC_P3_REST` を未使用の出力先に設定すると31群を実行する。
+照合だけの場合は `NC_P3_REPORTS` に全実行記録のディレクトリを
+`os.pathsep` で区切って渡す。群の集合とコマンドが同じなら実行時の分割順は問わない。
+`check` と `replay_inputs.compare` はそれぞれ終了値・ログと入力の照合を行う。
+計算の仮定と被覆の範囲は[階数15の検証](rank-fifteen-check.md)で別に確認する。
 
 ```sh
 PYTHONPATH=scripts python3 -P - <<'PY'
@@ -370,10 +384,23 @@ for helper,caller in (('rank_fourteen_dual','verify_rank_fourteen_geometric_redu
                       ('two_window_ext','verify_two_window_ext')):
     assert 'from '+helper+' import ' in (ROOT/combined[caller][0][0]).read_text()
     del combined[helper]
+for plan in (old,combined):
+    for suffix, caller in [('field','center'),('integral','trace_disks'),('modular','ordinary')]:
+        module='rank_fifteen_octic_'+suffix
+        host='verify_rank_fifteen_octic_'+caller
+        assert 'from '+module+' import ' in (ROOT/plan[host][0][0]).read_text()
+        plan.pop(module,None)
 new={k:v for k,v in combined.items() if k not in old}
 assert combined==old|new
 print(len(added),len(new),digest(new),len(combined),digest(combined),flush=True)
-assert len(new)==19 and digest(new)=='e3afdf16b05da13991a4db00e0b7fda78705abe3a36b02f4f1418d2e894a8fbc'
+assert len(new)==20 and digest(new)=='d23ef91b33c35e30ee773b7e9235afa2cd2ce56c7cc747b13d5723801b72d870'
+assert len(combined)==737 and digest(combined)=='87e7d8addcd9ce20df2038f1e023ce6d4f7ce51ec9b726c72ecf1802b762744b'
+remaining={f.stem:[['computations/'+f.name]] for f in sorted((ROOT/'computations').glob('verify_rank_fifteen_*.py'))
+           if f.stem not in combined and '__main__' in f.read_text()}
+assert len(remaining)==31 and digest(remaining)=='96ad766ae32a82a18128d748253321a12e61fd934de0148fdd662bd871b027e7'
+all_jobs=combined|remaining
+print(len(all_jobs),sum(map(len,all_jobs.values())),digest(all_jobs))
+assert digest(all_jobs)=='331a1c50f7edf0ad4c4047e7fe858f12194ef3930622dbbfd9b3422dfd4429df'
 if os.getenv('NC_P3_IMPLICIT'):
     from pathlib import Path
     d=Path(os.environ['NC_P3_IMPLICIT']).resolve()
@@ -382,6 +409,30 @@ if os.getenv('NC_P3_IMPLICIT'):
                     '--workers','1','--bind-sources','--run',str(d),*seeds,
                     *[a for k in sorted(new) for a in ('--only',k)]],check=True)
     print(check(new,[d]),replay_inputs.compare(ROOT,[d]))
+
+if os.getenv('NC_P3_REST'):
+    from pathlib import Path
+    import time,json
+    directory=Path(os.environ['NC_P3_REST']).resolve()
+    assert not directory.exists()
+    plan=remaining
+    directory.mkdir()
+    before=replay_inputs.begin(ROOT,directory)
+    (directory/'plan.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\n')
+    for k,commands in plan.items():
+        t=time.monotonic()
+        with (directory/(k+'.log')).open('wb') as log:
+            code=subprocess.run([sys.executable,*commands[0]],cwd=ROOT,env=dict(os.environ,PYTHONHASHSEED='0'),stdout=log,stderr=subprocess.STDOUT).returncode
+        (directory/(k+'.json')).write_text(json.dumps([code])+'\n')
+        print(k,code,round(time.monotonic()-t,2),flush=True)
+    replay_inputs.finish(ROOT,directory,plan,before)
+    print(check(plan,[directory]))
+    print(replay_inputs.compare(ROOT,[directory]))
+
+if os.getenv('NC_P3_REPORTS'):
+    from pathlib import Path
+    runs=[Path(x).resolve() for x in os.environ['NC_P3_REPORTS'].split(os.pathsep)]
+    print(check(all_jobs,runs),replay_inputs.compare(ROOT,runs))
 PY
 ```
 

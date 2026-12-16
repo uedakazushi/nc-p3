@@ -34,7 +34,7 @@ R=Y/(1−X)²、B=Y/X³ とする。個々の節で B が逆符号のことが�
   quadratic_verticals、二座標とも九元体に入る場合は unit_quartic_towers の有限体での24軌道。
 * R が九元体に入れば prime_parabolic_pencils と quadratic_parabolic_pencils の最初の定理。
   分岐 R=1 では六根の一つが零なので32成分を使う。
-  それ以外の非素体の放物線で B が九元体なら既に X も九元体にある。
+  非素体の放物線で除外したのは後述の補助水準であり、B の値に条件を置かない。
 * 残る B が九元体なら cubic_pencils。その他は bivariate_sixth_cut、bivariate_seventh_cut、
   oriented_eighth_cut、ninth_character、all_ordinary を使う。七次までの全始点の証明書と
   八次以後の符号付きの始点0の証明書を区別する。
@@ -46,6 +46,69 @@ R=Y/(1−X)²、B=Y/X³ とする。個々の節で B が逆符号のことが�
   九元体の三条件で除いた残り100軌道を同じ符号で調べる。
 * 同一の窓の四次中心の Grassmann 多様体で各次数・始点の非空開条件を交差させる。
   未切断の道の一般点の下界と中心上の自由生成系の上界が一致して初めて全次数の結論を得る。
+
+## 放物線で除いた水準と三次曲線束の水準
+
+[放物線](../../sections/rank_fifteen_quadratic_parabolic_pencils.tex)で
+$R\in\mathbb F_9\setminus\mathbb F_3$ を取る。$r^2=R,a^3=r,b^2=1/X$ とし、
+放物線表示の補助変数を $q=v-ab$ とする。二つの量は次の通りである。
+
+| 変数 | 式 | 九元体に入るときの処理 |
+|---|---|---|
+| $q$ | $B_{\rm par}=-(q^3-q)^2=-(r-a)^2/X$ | $X$ も九元体なので縦切片へ移す |
+| $v$ | $B=(v^3-v)^2=Y/X^3$ | $R$ が九元体なら放物線が全てを覆う。残る場合だけ三次曲線束を使う |
+
+[放物線の計算](../../computations/verify_rank_fifteen_quadratic_parabolic_pencils.py)の
+`verify_pencil` が渡す変数は $q$。[降下](../../computations/verify_rank_fifteen_quadratic_verticals.py)
+の `descend` で $-(t^3-t)^2$ に $t=q$ を使い、放物線の `check` 内の
+`B` は $B_{\rm par}$ を指す。復元後の `split_unit_coordinates` は $v$ を別に求める。
+縦切片を計算する呼出しでは $t=v$ である。二つの呼出しを区別する。
+
+$B=R$ なら $X^3=(1-X)^2$ は九元体上で既約となる。従って
+$B$ が九元体なら $X$ も九元体という含意は成立しない。
+[符号付き表示での移送](../../sections/rank_fifteen_signed_lines.tex)では
+$B$ が九元体の交点も含めて $R$ の全水準を先に処理する。
+以下は全64組の交点の次数と、非素体の六つの $R$ に対する有理式の検算である。
+出力は `PASS 64 fibers and 6 parameter identities` となる。
+
+```sh
+python3 - <<'PYEND'
+from collections import Counter
+from flint import fq_default_ctx,fq_default_poly_ctx
+F=fq_default_ctx(3,4,'a')
+i=(-F.one()).sqrt()
+units=[s+t*i for s in range(3) for t in range(3) if s or t]
+assert len(units)==8 and all(b**9==b for b in units)
+G=fq_default_ctx(3,2,'j')
+S=fq_default_poly_ctx(G)
+x=S.gen()
+ratios=[s+t*G.gen() for s in range(3) for t in range(3) if s or t]
+for R in ratios:
+ counts=Counter()
+ for B in ratios:
+  f=x**3*B-(1-x)**2*R
+  assert f.gcd(f.derivative()).degree()==0
+  D=sorted(g.degree() for g,e in f.factor()[1])
+  W=[w for w in ratios if w*w==B/R]
+  assert D==([1,2] if not W else [1,1,1] if W[0]**3+W[0]==0 else [3])
+  if B==R:assert D==[3]
+  counts.update(D)
+ assert counts=={1:7,2:4,3:3}
+P=fq_default_poly_ctx(F)
+q=P.gen()
+for R in units:
+ if R**3==R:continue
+ r=R.sqrt()
+ a=r**27
+ k=-((r-a)**2)
+ assert k and k**9==k and a**3==r
+ b=(q-q**3)*(r-a)**(-1)
+ v=q+b*a
+ assert -(q**3-q)**2==b**2*k
+ assert (v**3-v)**2==(b**3-b)**2*R
+print('PASS 64 fibers and 6 parameter identities')
+PYEND
+```
 
 ## 六根の補助検算
 

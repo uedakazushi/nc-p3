@@ -1,6 +1,28 @@
 % !TeX root = ../papers/nc-p3.tex
 \section{正の固定曲線の通常階数15窓の全点分類}
 \label{sec:rank-fifteen-all-ordinary}
+\begin{lemma}[残る二変数領域]\label{lem:rank-fifteen-unit-reduction}
+正の固定曲線の通常階数15窓に対して、標数零の基礎体に3進付値 $\nu$ を延長する。
+各始点が共通の四中心四次式上で自由階数256となる標準正則性を示すには、
+$\nu(x)=\nu(y)=0$ で、剰余 $X,Y$ が次の条件を満たす場合だけでよい。
+\[
+ X\notin\mathbb F_9,\qquad R=Y/(1-X)^2\notin\mathbb F_9,\qquad
+ B=Y/X^3\notin\mathbb F_9 .
+\]
+\end{lemma}
+\begin{proof}
+超越基底上のGauss付値を代数拡大へ延長すればよい。
+$\nu(x)<0$ と $\nu(x)>0$ はそれぞれ定理\ref{thm:rank-fifteen-negative-x-fan}、
+\ref{thm:rank-fifteen-nonunit-pole-strip}で尽きる（$x=0$ には定理\ref{thm:rank-fifteen-x-zero}）。
+$\nu(x)=0$ で $\nu(y)<0$ なら定理\ref{thm:rank-fifteen-pole-cone}の厳密不等式を満たし、
+$\nu(y)>0$ なら定理\ref{thm:rank-fifteen-inner-collision-fan}を使える。
+単元対ではまず定理\ref{thm:rank-fifteen-all-quadratic-verticals}で $X\in\mathbb F_9$ を扱う。
+これで $X=1$ も終わるので $R,B$ は定義され、両者は非零である。
+次に定理\ref{thm:rank-fifteen-quadratic-parabolic-pencils}で全ての $R\in\mathbb F_9$、
+最後に定理\ref{thm:rank-fifteen-cubic-pencils}で残った $B\in\mathbb F_9$ を扱う。
+この順序では補題\ref{lem:rank-fifteen-level-overlap}の交点をすべて含む。
+\end{proof}
+
 \begin{theorem}\label{thm:rank-fifteen-all-ordinary}
 標数零で定理\ref{thm:rank-fifteen-covers}の正の固定曲線から来る二表示の
 全ての通常階数15窓は、標準14641型quadratic Koszul左右AS正則である。
@@ -14,9 +36,8 @@
 $x=3,3/4$ で $p=q=0$ の二点だけが周期1、その他は全て周期2である。
 \end{theorem}
 \begin{proof}[九次以後の四つの上界]
-第\ref{sec:three-center-pencil}節までの帰着と
-定理\ref{thm:rank-fifteen-ninth-character}により、剰余標数3の
-$X\notin\mathbb F_9$, $Y\ne0,(1-X)^2$ の単元対で、長さ10から13の
+補題\ref{lem:rank-fifteen-unit-reduction}と
+定理\ref{thm:rank-fifteen-ninth-character}により、補題の残る単元対で長さ10から13の
 始点0の上界 $10,4,1,0$ を示せばよい。$c^2=X$ の符号を指定し、
 $B=Y/X^3$、$(v^3-v)^2=B$ の六表示を使う。
 
@@ -34,7 +55,9 @@ $B=Y/X^3$、$(v^3-v)^2=B$ の六表示を使う。
 特殊化でこの分子が単元なら、初期表が定義される限り、途中の個々の消去を再現できなくても
 必要な原行の独立性が保証される。十一、十三次はWalsh文字の平行移動と
 定理\ref{thm:rank-fifteen-ninth-character}の四平面の開条件により、
-文字0だけでよい。偶数次は四文字の小行列式を同じ表示で全て使う。
+文字0だけでよい。\path{computations/verify_rank_fifteen_bivariate_border.py}の
+同じ四列での文字別次元は長さ11と13でそれぞれ $(1,1,1,1)$、$(0,0,0,0)$ である。
+長さ11の総次元4だけから特定の文字次元を結論する必要はない。偶数次は四文字の小行列式を同じ表示で全て使う。
 
 各次数に必要な因子だけを $(v,c)$ へ引き戻した平方自由積を $D$ とする。
 $D$ を $1,v,\ldots,v^5$ に展開した六係数の共通因子は、四行とも次の同じ多項式 $G(c,B)$
