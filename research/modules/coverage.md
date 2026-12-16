@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-15 / 数学版2433。閲覧案内。分類枝の被覆をこの案内で証明してはいない。
+2026-12-15 / 数学版2434。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+SI4表示の全AS点で添字同型・群・通常逆像を決定。Oreと負成分の交叉を二次補正と共鳴表で覆い、SI4との変換、半正規性、滑らかな正規化、導手と商の二重被覆を証明。
+
+[Ore因子](../../sections/graded_sign_si_ore.tex)・[交叉](../../sections/graded_sign_binary_ore.tex)・[正規化](../../sections/graded_sign_ore_normalization.tex)。
 
 SI4のa非零で全添字同型・群・通常逆像と閉性を決定。二つの特殊族でスカラー中山の正負恒等、正負i倍への合流を同定。全AS表示でOre所属はa=0に同値。
 
