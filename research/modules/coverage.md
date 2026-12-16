@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2481。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2482。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四移動不変な二二次完全交叉の印で、正規二次式の列を一辺のSegre切断で全決定。非空なら最小周期は1か2。印を保つ各通常表示での二段の商は固定点で判定する。
+
+[正規二次式の一辺判定](../../sections/quartic_normal_transport.tex)。
 
 三割平面の最後の矢に四変数が残ることを共通二次超曲面の直線から証明。非AS四因子で増大率は√2以上。有限有軸は長さ15の次元で必要十分、中心商は長さ7で四因子を検出。
 

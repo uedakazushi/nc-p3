@@ -1,37 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2481,
+  "mathematical_version": 2482,
   "organization_revision": 6,
-  "scope": "三割平面の最後の矢に四変数が残ることを共通二次超曲面の直線から証明。非AS四因子で増大率は√2以上。有限有軸は長さ15の次元で必要十分、中心商は長さ7で四因子を検出。",
+  "scope": "四移動不変な二二次完全交叉の印で、正規二次式の列を一辺のSegre切断で全決定。非空なら最小周期は1か2。印を保つ各通常表示での二段の商は固定点で判定する。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "三割平面の最後の矢に四変数が残ることを共通二次超曲面の直線から証明。非AS四因子で増大率は√2以上。有限有軸は長さ15の次元で必要十分、中心商は長さ7で四因子を検出。"
+    "note": "四移動不変な二二次完全交叉の印で、正規二次式の列を一辺のSegre切断で全決定。非空なら最小周期は1か2。印を保つ各通常表示での二段の商は固定点で判定する。"
   },
-  "source_baseline": "research/BASELINE.md v781",
+  "source_baseline": "research/BASELINE.md v782",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/trisecant_four_variables.tex:lem:trisecant-line-interpolation",
-      "sections/trisecant_four_variables.tex:thm:trisecant-four-variables",
-      "sections/trisecant_four_variables.tex:thm:trisecant-matrix-paths",
-      "sections/trisecant_four_variables.tex:cor:axis-fifteen"
+      "sections/quartic_normal_transport.tex:lem:quartic-normal-switch",
+      "sections/quartic_normal_transport.tex:lem:quartic-normal-rank",
+      "sections/quartic_normal_transport.tex:thm:quartic-normal-transport",
+      "sections/quartic_normal_transport.tex:thm:quartic-normal-period",
+      "sections/quartic_normal_transport.tex:cor:quartic-normal-graded"
     ],
-    "checked": "一辺の固定印の行列式、外枠主束の局所切片、通常表示の倍率を照合。三割平面では割線の次数、十二点の補間、十本の従属性、四変数の開条件、中心を除く前後の特殊化と長さ15,7の上界を点検。",
+    "checked": "低次数被覆の四次固定長と特異固定点、印の左右最小表示、二行四列の階数、長さ四の核、冪零を保つ移送、射影四周期性、通常表示への降下を照合。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Plucker degree six, cubic line parameters, balanced Lagrangian bundle and twelve transverse intersections.",
-      "Ten independent dependencies via binary sextics and a witness of rank 32 over Q.",
-      "Rank 16 of the full matrix span, products, positive center and semicontinuity.",
-      "Cyclic relabeling, axis cover and distinction between the graded growth test and the central quotient."
+      "Both minimal presentations for invariant marks and equality in the Hilbert estimates.",
+      "Rank bounds 3,5,6 on projections and 0,1,3 on intersections for ranks 1,2,3.",
+      "The rank test gives a locally split injection on the forbidden block, also over nonreduced bases.",
+      "Segre linear sections, cancellation and projective four-periodicity of every shift.",
+      "Both Hilbert series, descent of projective lines and shift dependence."
     ],
-    "retained_not_reexecuted": "5229 earlier results preserved. Four new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5233 earlier results preserved. Five new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -118,21 +120,22 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "一辺の固定印の行列式、外枠主束の局所切片、通常表示の倍率を照合。三割平面では割線の次数、十二点の補間、十本の従属性、四変数の開条件、中心を除く前後の特殊化と長さ15,7の上界を点検。"
+      "scope": "低次数被覆の四次固定長と特異固定点、印の左右最小表示、二行四列の階数、長さ四の核、冪零を保つ移送、射影四周期性、通常表示への降下を照合。"
     },
     {
-      "command": "python3 computations/verify_trisecant_four_variables.py",
+      "command": "Direct mathematical review of quartic normal directions",
       "result": "PASS",
-      "scope": "Hankel sum 14, rank 32 of the last arrow system, rank 16 of 64 triple products.",
+      "scope": "No numerical witness. Rank split and geometric and scheme fibers checked separately.",
       "inputs_sha256": {
-        "sections/trisecant_four_variables.tex": "73a5d2affa37ee13e618b9ea48ff40138a7e1fb5be2cd9849379b92b917b7de6",
-        "sections/trisecant_walsh_divisor.tex": "188a164afb138d52b72c1e45a85d3d435529a0b2ffb5911b70175621cf9c66c4",
-        "sections/trisecant_growth.tex": "e0552c5e71a682124f34e2316468723e4f852faf982a6b7899a38dc38afe3243",
-        "sections/trisecant_common_quadric_locus.tex": "75c5acc66a9607e72725fc78afa6ecf28d12474f0acd660913b74604644e04b3",
-        "sections/trisecant_middle_simple_obstruction.tex": "1eaf376a5b376cac85df071b07b8abb92745636e3af8dcb844df296306376ef5",
-        "sections/quintic_failure_divisors.tex": "4737d4ef732f8a7db0b29e1497e153548199c6b3d2d38e63c731fc7393fd28b8",
-        "computations/verify_trisecant_middle_simple_obstruction.py": "f89dc335556987e1058f4b52bc76c20311e4b2dff08a7812d25251cc799cd08a",
-        "computations/verify_trisecant_four_variables.py": "35fede9dc9739110f164b7c64b70686219fcbd12edc3c18a8cc81eb96588df49"
+        "sections/quartic_normal_transport.tex": "8f2f8e71a7f794aa0a89109f2092d7f1dc0c584098e3eab7ba14760a83e24a97",
+        "sections/curve_mark_duality.tex": "814b84d2f4bb74a6ad51f1071388c16508b9f45e3a04ab11b309d3b4f76480a0",
+        "sections/genus_one_point_marks.tex": "840e9373d5ee121061a0985be6eb406265ce2ac5e436fecf746b584e8383bfcd",
+        "sections/edge_weight_limits.tex": "3fc3b6c03fbb20e55cfbefa6dfbdfe1a69690898116f8b0bf7f72bf5fcae8a7f",
+        "sections/all_as_semistability.tex": "3184c0cac41f2142c538dc39ece854cf2bcff12ea7718f0bd9a0daf60e3d78e8",
+        "sections/affine_as_limits.tex": "7038fa6e865445c96e9ee857d13c2b50331af82cfe7cfa2554342563efdf98e7",
+        "sections/four_window.tex": "4101fa0b65dc2880d895dc01392779dbba6bbbca383c2cfd604562e0c4d01410",
+        "sections/seventeen_global_cover.tex": "316b141e1dfd69b563e9c59f48990f45c98c0a39e6466dece3c227539f893693",
+        "sections/fixed_tangent_monodromy.tex": "73af35ce3df0773f5749a58285b9bc5fe3653eaa3ba685f29b5acdeffdfb15b3"
       }
     },
     {
@@ -153,7 +156,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5229 prior records retained, four new. 5233 distinct results."
+      "scope": "5233 prior records retained, five new. 5238 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -161,36 +164,34 @@
       "scope": "Eight roots, 1878 nodes, 1311 records, no cycle detected. Recursive statement review with supplementary roots, 2336 nodes, 1666 records, 20 section links. Separate context links and negative controls for the run checker."
     },
     {
-      "command": "Supplementary roots ORBIT-PERIOD-ENDPOINTS, FINITE-JUMPS-AT-MINUS, RESONANT-JUMP-COMPONENTS, DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD, LONG-SITE-TEN-GATE LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL REFLECTION-ALL-CENTER-FACTORS WALSH-AXIS-THIN-COUNT INCIDENCE-BREADTH INCIDENCE-SIGNATURES TWO-WINDOW-EXTENSION-SPLIT OPPOSITE-MINOR-BOUNDARY WINDOW-TEN-TWENTY WINDOW-ONE-EDGE-EXTENSION WINDOW-TWENTY-GROWTH WINDOW-TRIPLES-FINITE TWISTED-EMBEDDED-SIX TWISTED-DOMAIN-COMPONENTS TWISTED-DOMAIN-LIMITS SHIFT-PROPER-POLARIZATION SHIFT-SUPPORT-CONTACT SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX EDGE-TWELVE-RELATIVE and AXIS-FIFTEEN (research/guides/proof-links.md)",
+      "command": "Supplementary roots ORBIT-PERIOD-ENDPOINTS, FINITE-JUMPS-AT-MINUS, RESONANT-JUMP-COMPONENTS, DOUBLE-SITE-SIMPLE-DISCRIMINANT DOUBLE-WALSH-PERIOD, LONG-SITE-TEN-GATE LONG-SITE-SQUARE-DIM LONG-SITE-SHORT-REDUCED LONG-SITE-CONTACT-SLICE KLEIN-EULER-THREE-FIELDS REFLECTION-CENTER-INVARIANTS WALSH-CONIC-PRINCIPAL REFLECTION-ALL-CENTER-FACTORS WALSH-AXIS-THIN-COUNT INCIDENCE-BREADTH INCIDENCE-SIGNATURES TWO-WINDOW-EXTENSION-SPLIT OPPOSITE-MINOR-BOUNDARY WINDOW-TEN-TWENTY WINDOW-ONE-EDGE-EXTENSION WINDOW-TWENTY-GROWTH WINDOW-TRIPLES-FINITE TWISTED-EMBEDDED-SIX TWISTED-DOMAIN-COMPONENTS TWISTED-DOMAIN-LIMITS SHIFT-PROPER-POLARIZATION SHIFT-SUPPORT-CONTACT SHIFT-SUPPORT-NINE FIXED-REDUCED-LIMIT FIXED-REDUCED-DETECTION FIXED-CURVE-PERIOD NEGATIVE-PERIOD-TWO-GEOMETRY THIN-CENTER-DIRECTIONS THIN-CENTER-RIGID THIN-WINDOW-FINITE GRAPH-TEST-COVERS OPPOSITE-GRAPH-SIX OPPOSITE-GRAPH-RECOGNITION RAW-COVER-COUNT RAW-COVER-ENTRY RAW-PRODUCT-SIX EDGE-TWELVE-RELATIVE AXIS-FIFTEEN and QUARTIC-NORMAL-GRADED (research/guides/proof-links.md)",
       "result": "PASS",
-      "scope": "2590 nodes, 1907 records and 2487 labels. 632 historical groups, five at v2459, two at v2460, one each at v2461, v2462 and v2463 two at v2464 and two new groups at v2465. Rebound the corrected incidence group at v2467. Two additional groups in the v2468 graph and one new group at v2469. Repeated with the embedded sextic residual check at v2470. Added one group and repeated the six-term reduction at v2471. One more group each at v2473 through v2476. Seven more groups for interpolation and the thirty nodes at v2477. One new group for the three-edge example at v2478. One new group for path and test selection at v2479. Three further bound groups for the edge determinant fibers at v2480. Added one group at v2481. Checked the combined plan (668 groups, 670 commands) against the new guide, not a fresh run of all historical groups.",
+      "scope": "2595 nodes, 1912 records and 2492 labels. 632 historical groups, five at v2459, two at v2460, one each at v2461, v2462 and v2463 two at v2464 and two new groups at v2465. Rebound the corrected incidence group at v2467. Two additional groups in the v2468 graph and one new group at v2469. Repeated with the embedded sextic residual check at v2470. Added one group and repeated the six-term reduction at v2471. One more group each at v2473 through v2476. Seven more groups for interpolation and the thirty nodes at v2477. One new group for the three-edge example at v2478. One new group for path and test selection at v2479. Three further bound groups for the edge determinant fibers at v2480. Added one group at v2481. No change to scripts or jobs in v2482. Checked the combined plan (668 groups, 670 commands) against the new guide, not a fresh run of all historical groups.",
       "plan_sha256": "c30e61f05616a6f0bb751727176fdd7d2bee7c2b52c4d30103a0fbc05ad0bd8e"
     }
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Four free variables and the length fifteen axis test (3 pages), plan (5 pages), notes (245 pages). External references omitted in sectional build.",
+    "scope": "Normal quadrics of invariant quartic marks (3 pages), plan (5 pages), notes (245 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:axis-polynomial-growth",
-      "cor:trisecant-homology-rate",
-      "lem:trisecant-free-arrows",
-      "lem:trisecant-quadric-incidence",
-      "prop:trisecant-common-quadric-locus",
-      "thm:axis-trisecant-cover",
-      "thm:trisecant-center-growth",
-      "thm:trisecant-growth",
-      "thm:trisecant-middle-simple-obstruction",
-      "thm:trisecant-walsh-divisor"
+      "lem:affine-six-weights",
+      "lem:all-isom-projective-four",
+      "lem:genus-one-quartic-mark",
+      "lem:mark-dual-presentation",
+      "thm:all-as-semistable",
+      "thm:edge-plucker-weights",
+      "thm:finite-projective-graded-fiber",
+      "thm:mark-automatic-as"
     ],
     "visual_review": "Scoped build pp. 1–3.",
-    "full_manuscript": "Isolated v2479 (3590fcc6) three-pass LuaLaTeX build converged at 5560 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 72, 75, 366, 4000, 4051, 4172. Font and obsolete-command warnings remain. Sectional builds for v2480 and v2481."
+    "full_manuscript": "Isolated v2479 (3590fcc6) three-pass LuaLaTeX build converged at 5560 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 72, 75, 366, 4000, 4051, 4172. Font and obsolete-command warnings remain. Sectional builds for v2480 through v2482."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5233,
-    "current_description": "既存5229件を保持、新規4件。"
+    "result_count": 5238,
+    "current_description": "既存5233件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -201,7 +202,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2481,
+    "version": 2482,
     "status": "PASS_HISTORICAL_WITH_SUPPLEMENT",
     "primary": {
       "groups": 506,
@@ -348,6 +349,7 @@
       "computations/verify_three_ext_pairs.py": "09eb9c1e07b881966b0cbdb10842c040bf1f4b040ca027dfd43e0ebffd7bf6a4",
       "computations/verify_triple_fourth.py": "a17f9b93f9a8d40d76cdf5fab05a6ae8e4badd0dbfb0725285022efbc04ae7e6",
       "computations/verify_triple_shift_normal.py": "7f6fc172a23d69946431711bfc28eaa35295ff74b51575bc76c5645da9fa066e",
+      "computations/verify_trisecant_four_variables.py": "35fede9dc9739110f164b7c64b70686219fcbd12edc3c18a8cc81eb96588df49",
       "computations/verify_trisecant_growth.py": "2d0f82b0dfeb4159c6c5e88212df96a1fbf0ec66efff056a71ffe734085df3a0",
       "computations/verify_trisecant_interpolation.py": "aa524463f4ef51b1437f9749f06906a1f03f16760c69ca1a334a94b0e4bc4450",
       "computations/verify_trisecant_middle_simple_obstruction.py": "f89dc335556987e1058f4b52bc76c20311e4b2dff08a7812d25251cc799cd08a",
@@ -373,8 +375,7 @@
       "computations/verify_walsh_symmetric_windows.py": "41b776951253a88b345ee4ccd7220f0e52bb5758c4b7e7d40b879444efe1f7bf",
       "computations/verify_walsh_transverse.py": "55a4376f9e7f346177435e0a6061941e2c882a44c5c9e60bf7e1fbe2c0274ebc",
       "computations/verify_window_scroll.py": "6bd59c40defed410f9fbfcf9c9044dc42cfcbc7da9cff90d72c1a9f4fba29f5e",
-      "computations/verify_external_open_orbit_component.py": "77c00f0bfc7aa94e07c0bd78218832ae88e97a7cacea65b005ea4d22d81d4ade",
-      "computations/verify_trisecant_four_variables.py": "35fede9dc9739110f164b7c64b70686219fcbd12edc3c18a8cc81eb96588df49"
+      "computations/verify_external_open_orbit_component.py": "77c00f0bfc7aa94e07c0bd78218832ae88e97a7cacea65b005ea4d22d81d4ade"
     },
     "scope": "The 483-group run had a degree ten failure in the exceptional Walsh orbit. Fixed representative and central sections passed under seeds 0 and 42. Fixed iteration over arrow images after a failed socle trial. Repeated all three recognition groups after truncating at degree twelve. Kept the initial exit records. Enlarged the plan via statement closure, additional roots and scripts in sections cited by number. Replayed Bell after replacing a floating zero. Included middle gluing, mixed shifts, central relations, single slot reconstruction and two-edge determinant tests. Added the local models, gluing matrices and four-shift calculations. Rechecked six groups after one-sided cubic and degree-six minor tests. Included the two pullback and sixfold scheme groups and both weight-block evaluations. Replayed both local jets and all 35 collinearities. Added triangles, cubic pencils and exceptional divisors. Tested the universal fixed ideal on a quantum line. The first dependency expansion reached an external as4 script via an unrelated component count in a multi-part corollary. The proof now cites the isolated-point theorem directly. Included both fixed hyperplane charts and the line-quartic contact. Replayed the fixed-length five construction and exchange. Added the surface ideals and replayed the missing plane Jordan group. Included generic fixed tests and repeated the isolated point scheme group. Repeated the generic group with the Bell intersection at a=1. Added the conic test and refreshed six groups using the recognition module. Included all cyclic sextic blocks. Tested the elliptic determinant divisors and repeated six quintic groups. Verified the characteristic zero socle and reread the three related groups. Added the generic quartic center and repeated both small dimension enumerations. Repeated the three groups for the Walsh center review. Replayed all four quintic groups for the central square. Repeated the two-edge group for both determinant sizes. Included h=0 boundary AS and repeated the family and split tests. Added both fourfold line checks. Repeated the polynomial family and verified the elliptic pencil and top tensor. Added the order four boundary and roots. Repeated the surface group and quantum attraction checks and verified the five restricted invariants. Added the cyclic quotient and two intersection equations. The first evidence merge lacked the filtered quantum valuations group. Ran it and repeated the merge. Replayed the quantum strata and added the normal slice and vertex contraction groups. Added the conductor and repeated both quantum families. Replayed six groups on the positive curve and polynomial arguments. Moved the singular sextic normalization computation to the supplemental queue, preserving its run in the extended plan. Replayed both monad groups, the tangent test and the two-mark overlap. Included the unmarked ternary count and Ore reconstruction and repeated separators and overlap. Checked both marked spaces and repeated the product gap, cubic separators and overlap. Added the interpolation test and repeated cubic separators, single edge and overlap. Rechecked three edge calculations and six long-site calculations. The first merge started before two jobs finished. The final merge uses all exit records. Included the ten-coordinate solution and four-axis ideal after correcting two diagonal multipliers in the trial check. Repeated the related groups after adding the missing unipotent rank test. Replayed the five groups on four positions, the single edge, noncollinear edge, adjacent triangles and the full overlap systems. Verified five exact pencils and the axis, dominance, unit trace, single edge, one line and two adjacent triangles. Added the full unipotent determinant, seven charts for each of two spectral types, the old special point over Q and the six related checks. Added eight groups for the 21 spectra and the pinned reference projection. Added positive-rank spectra, repeating the spectral index and fourth-power tests. Added primitive determinant with two internal open-orbit certificates and unrestricted good reduction, repeating the spectral index and shift-torus tests. Added signed triple charts and the two conic exceptions, repeating both primitive determinant components and the two reference tests. Added all simple fourth roots and repeated Bell shifts, good reduction, the support bound and the Bell intersection. Included the triple fourth power, repeating signed triple, simple fourth and bisymmetric tests. Verified the septic spectra and four related groups. Added negative shifts, both boundary checks and the smooth quadric, repeating the negative quotient, exchange exclusions and septic spectra. Added the balanced witness, repeating unrestricted good reduction and split windows. Added scalar and Bell eighth witnesses and repeated thirteen further groups for the two sharp covers. Replayed clients of the recognition module and added the unconditional edge test. Initial merge preceded completion of the edge ranks run. Repeated with all records. Added both axis groups and three checks for all-degree dependencies. Repeated recognition clients, the binary complex, tangent and extension. Verified all four reflection ranks, the trisecant divisor, the simple obstruction, dominance and the additional axis dependencies. Added quintic tests, common quadric and nonreduced separation. Rechecked the modified samples and their dependents. Rechecked the rank recognition clients and added free variables and the five-center bound. Rechecked seven adjacent equations and the overlap projection kernels. Universal rank 24 in the adjacent case. Replayed the new Ext and adjacent rank checks. Both periods for three disjoint double Ext pairs and the symmetric control passed. Repeated after adding product factorizations and the three-class fiber. Added two-pair matrices and the eight-class intersection. Added ternary twist identities on both cuts. Checked both minor gcds under three bases and the order-ten determinant. Added the integral and polygon checks including both local torsion exceptions. Checked vertical cubics and all 24 actions on the three-line double conic model.",
     "reproduce": "research/guides/reproduction.md",
@@ -1427,20 +1428,18 @@
       "scope": "Two supplemental groups with 2433 inputs. Compared the previous run against archived 20e17899. Added verify_opposite_minor_spaces.py. Corrected the adjacent edge names and removed an ambiguous diagnostic in two success messages in check_rank_z_one_boundary_family.py. Recognized general_cut_tor as an imported library in replay_classification.py. Verified the changes against the parent and repeated both callers."
     },
     "opposite_tables": {
-      "command": "python3 computations/verify_edge_twelve_fiber.py",
+      "command": "python3 computations/verify_trisecant_four_variables.py",
       "result": "PASS",
-      "scope": "Projective Hessian of the alternating edge, all 1035 directions.",
+      "scope": "Hankel sum 14, rank 32 of the last arrow system, rank 16 of 64 triple products.",
       "inputs_sha256": {
-        "sections/edge_twelve_fiber.tex": "1590d74023cda65c6046614bc69d50e9da1048d4926a640713bbc0b86536aaec",
-        "sections/edge_twelve_quotient.tex": "9368fa296e69004f0bb90c5f84a040e7fc35d4cad40f42d50697d82a2df68bb9",
-        "sections/edge_surface_twelve.tex": "8a69669a72b66882a39062fb7a2346e2dd92f5519ce42c6ce5afaafb8ff744b1",
-        "sections/edge_klein_determinant.tex": "12581f3d9d4cf1bb114005ace78f68580a34697f0e666dc5562ac305a25ae380",
-        "sections/quadric_graph_shifts.tex": "d831dbc37e6638e193b0b0ba0efe13d1e369668ff1a64f6fc80cb3e5175bcd1b",
-        "sections/quadric_divisor_order.tex": "ce81b3e6a592c45b1cd1728d27576b1f32c1c3cd01e28d6333c335e091ec4d30",
-        "sections/universal_edge_extension.tex": "54a4d979c95dc77ff92a18d3082da131bdb7083ad67dba867d9046e64b274567",
-        "computations/verify_edge_klein_determinant.py": "f8c0b84273f1ffc016dfd842b189eef1c136a502fd88e242522ebaeeed258741",
-        "computations/verify_edge_surface_twelve.py": "aace1ae48062cc2608142afbf36d2fe3f5f77c90b3023213acf421d8e2a82681",
-        "computations/verify_edge_twelve_fiber.py": "627dd3cf3e2fcb94936e5d9a7e589a13ab09c4c7a5b7f6fd3f6172278a9a0483"
+        "sections/trisecant_four_variables.tex": "73a5d2affa37ee13e618b9ea48ff40138a7e1fb5be2cd9849379b92b917b7de6",
+        "sections/trisecant_walsh_divisor.tex": "188a164afb138d52b72c1e45a85d3d435529a0b2ffb5911b70175621cf9c66c4",
+        "sections/trisecant_growth.tex": "e0552c5e71a682124f34e2316468723e4f852faf982a6b7899a38dc38afe3243",
+        "sections/trisecant_common_quadric_locus.tex": "75c5acc66a9607e72725fc78afa6ecf28d12474f0acd660913b74604644e04b3",
+        "sections/trisecant_middle_simple_obstruction.tex": "1eaf376a5b376cac85df071b07b8abb92745636e3af8dcb844df296306376ef5",
+        "sections/quintic_failure_divisors.tex": "4737d4ef732f8a7db0b29e1497e153548199c6b3d2d38e63c731fc7393fd28b8",
+        "computations/verify_trisecant_middle_simple_obstruction.py": "f89dc335556987e1058f4b52bc76c20311e4b2dff08a7812d25251cc799cd08a",
+        "computations/verify_trisecant_four_variables.py": "35fede9dc9739110f164b7c64b70686219fcbd12edc3c18a8cc81eb96588df49"
       }
     },
     "window_scroll": {

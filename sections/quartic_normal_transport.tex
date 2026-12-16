@@ -1,0 +1,154 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四次曲線を切る正規二次式と二移動}
+\label{sec:quartic-normal-transport}
+標準AS窓を取り、標準四移動で記号を四周期にする。
+点列の中に補題\ref{lem:genus-one-quartic-mark}の二二次完全交叉の印 $Y$ があり、
+四移動でスキームとして保たれるとする。例えば一次元グラフの純部分全体が
+この型であればよい。孤立点や埋込み点は許す。
+$V_i=A_{i,i+1}$、関係を $R_i$、印の全切断商を $D$、
+$J=\ker(A\to D)$、$W_i=J_{i,i+2}$ と置く。
+この二次元空間の射影直線のうち、どの点が全添字で正規な列に延びるかを調べる。
+
+\begin{lemma}[二つの乗法と一つの関係]\label{lem:quartic-normal-switch}
+長さ三で二つの乗法は同型
+\[
+ W_i\otimes V_{i+2}\ \xrightarrow{\ \sim\ }\ J_{i,i+3}
+ \ \xleftarrow{\ \sim\ }\ V_i\otimes W_{i+1}
+\]
+であり、左から右への合成を $T_i$ と書く。
+長さ四の乗法 $W_i\otimes A_{i+2,i+4}\to J_{i,i+4}$ と
+$A_{i,i+2}\otimes W_{i+2}\to J_{i,i+4}$ の核はともに
+$W_i\otimes W_{i+2}$ にある同じ階数二のテンソルの直線である。
+従って任意の $0\ne x\in W_i$ に対し、唯一の直線 $kz\subset W_{i+2}$ が
+\[
+                           x W_{i+2}=W_i z
+\]
+を満たす。対応 $[x]\mapsto[z]$ を $\tau_i$ と書くと射影同型である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:mark-dual-presentation}と定理\ref{thm:mark-automatic-as}を
+$r=t=2$ に適用する。印が不変なので逆に四移動した印の核も $W$ である。
+左右の最小表示で両生成元は次数二、唯一の関係は次数四で、
+その二係数は逆側の二生成元となる。従って二つの核は積の制限の核として一致する。
+基底 $x,y$ で関係を $x\otimes u-y\otimes z$ と書けば $u,z$ も基底である。
+よって表示の等式を得る。逆にこの等式なら $yz$ が $xW_{i+2}$ に入り、
+核直線から $kz$ が決まる。$z$ は $x$ を消す汎関数での縮約なので射影同型である。
+また任意の非零な $x$ の後に経路を掛ける写像は単射である。
+実際、同定理の上界証明の $h_n\le h_{n-2}+m_n$ が任意の $x$ で等号である。
+左側も同様である。
+\end{proof}
+
+\begin{lemma}[一辺の階数による消滅]\label{lem:quartic-normal-rank}
+$\widetilde W_i\subset V_i\otimes V_{i+1}$ を $W_i$ の逆像とする。
+$\alpha:V_{i+2}\to V_i$ が同型で、$B:V_{i+3}\to V_{i+1}$ が
+\[
+        (\alpha\otimes B)\widetilde W_{i+2}
+                \subset R_i+k\widetilde x,\qquad 0\ne x\in W_i
+\]
+を満たすなら $B=0$ である。ここで $\widetilde x$ は任意の持上げである。
+\end{lemma}
+\begin{proof}
+$b=\operatorname{rank}B$ とする。$b=4$ は $8>7$ で不可能である。
+$b=1,2,3$ では $R_{i+2}$ の第二因子を $b$ 次元へ全射した像の次元は
+それぞれ $3,5,6$ 以上である。順に片側評価、定理\ref{thm:edge-plucker-weights}の
+証明の二行四列の下界（補題\ref{lem:affine-six-weights}冒頭）、純関係の不在による（定理\ref{thm:all-as-semistable}）。
+一方 $R_i\cap(V_i\otimes\operatorname{im}B)$ の次元は
+補空間への射影で同じ下界を使えば $0,1,3$ 以下である。
+一本加えても $1,2,4$ 以下なのでいずれも矛盾する。
+\end{proof}
+
+$\mathbb P W_i\times\mathbb P W_{i+1}$ 上で
+\[
+ N_i=\{([x],[y]):\ xV_{i+2}=V_i y\}
+\]
+を、$T_i(x\otimes V_{i+2})$ の $V_i\otimes(W_{i+1}/ky)$ への射影が
+零という方程式で定める。等次元の直和因子なので包含は等号を与える。
+
+\begin{theorem}[正規二次式の一辺判定]\label{thm:quartic-normal-transport}
+$([x],[y])\mapsto([y],\tau_i[x])$ は $N_i$ から $N_{i+1}$ への
+スキーム同型である。従って一辺での一点から、全ての整数位置で
+$x_j V_{j+2}=V_j x_{j+1}$ を満たす直線列が一意に得られる。
+\end{theorem}
+\begin{proof}
+$N_i$ 上で局所的に基底を取り $z$ を $\tau_i[x]$ の代表とする。
+$w$ で $z$ を基底に補い、
+\[
+        x v=\alpha(v)y,\qquad
+        y v'=C(v')z+B(v')w
+\]
+と書く。ここで $v\in V_{i+2},v'\in V_{i+3}$ で、$\alpha$ は可逆である。
+$\widetilde W_{i+2}$ の元を $x$ の後に置いた積は
+補題\ref{lem:quartic-normal-switch}より $W_i z$ に入る。
+二度の交換で右に $w$ を出した係数は、長さ四の左表示の核のため
+$A_{i,i+2}$ 内で $kx$ に入る。実際、核を $x\otimes w-x'\otimes z$ と取れる。
+従って $\alpha,B$ は補題\ref{lem:quartic-normal-rank}の条件を満たす。
+この条件は $B$ に関する線型系で、各剰余体上で列階数16だから
+局所的に左逆を持つ。よって冪零を含めて $B=0$ である。
+これで次の辺への射を得る。
+逆順の代数では核テンソルが転置され、対応は $\tau_i^{-1}$ となる。
+同じ議論により $([y],[z])\mapsto(\tau_i^{-1}[z],[y])$ も射であり、互いに逆である。
+\end{proof}
+
+\begin{theorem}[全正規方向と周期]\label{thm:quartic-normal-period}
+$T_i$ を $V_{i+2},V_i$ の基底で二行二列のブロック十六個に分け、
+それらが張る $\operatorname{Hom}(W_i,W_{i+1})$ の部分空間の次元を $b_i$ とする。
+全正規方向は次表で尽きる。
+\[
+\begin{array}{c|l}
+ b_i&N_i\\\hline
+ 1&\text{射影同型のグラフ}\\
+ 2&\text{相異なる二点または一つの二重点}\\
+ 3&\text{被約一点または空}\\
+ 4&\text{空}
+\end{array}
+\]
+非空なら四周期で繰り返す正規直線列があり、$A$ の最小周期は1または2である。
+従って最小周期4なら全ての辺で $b_i\ge3$ であり、$b_i=3$ なら
+三つの独立な双一次式の共通核は階数二である。
+\end{theorem}
+\begin{proof}
+各ブロック $M$ に対して $y\wedge Mx=0$ を課すのでSegre曲面を
+$b_i$ 個の独立な超平面で切る。両射影の各幾何学的ファイバーは
+$T_i$ の可逆性から空か一点である。従って $b_i=1$ では唯一のブロック方向は
+可逆であり、$b_i=2$ の直線は曲面に含まれない。実際Segre曲面上の直線は一方の
+射影で潰れる。二次式の直線への制限、または $b_i=3$ の核点での評価により表を得る。
+
+定理\ref{thm:quartic-normal-transport}の列の代表を取り
+$x_j v=\alpha_j(v)x_{j+1}$ と置く。二文字を交換し、末尾の $x_{j+2}$ の
+右乗法が単射であることを使うと
+$(\alpha_j\otimes\alpha_{j+1})R_{j+2}=R_j$ となる。
+従って二移動同型がある。
+四回の移送は $N_i$ の自己同型で、射影直線の場合には固定点がある。
+有限の場合には全ての幾何学的点が固定される。実際、
+補題\ref{lem:all-isom-projective-four}により $[\alpha_{i+4}]=[\alpha_i]$ である。
+異なる二点が同じ射影写像を与えれば、代表を調整して
+$T_i(x\otimes v)=\alpha_i(v)\otimes y$ を二つの基底で同じ $\alpha_i$ で書ける。
+線型結合で射影直線全体が解となって有限性に反する。
+よって常に四周期の選択がある。正規列による二移動を持たないことだけから
+ここでは他の二移動を排除しない。
+\end{proof}
+
+\begin{corollary}[通常表示での二段の商]\label{cor:quartic-normal-graded}
+$N_i$ の点から得た正規列を割ると、残る $W_j/kx_j$ は再び正則正規な列となり、
+二段で $D$ を得る。さらに定理\ref{thm:finite-projective-graded-fiber}の
+一移動のうち $Y$ を保つものを固定する。この通常表示で印のイデアルが
+二次の正則正規列で生成されるための必要十分条件は、
+一移動が $N_i$ に誘導する自己同型が固定点を持つことである。
+従って $N_i$ が非空なら、失敗するのは相異なる二点の交換だけである。
+\end{corollary}
+\begin{proof}
+最初の商を $B$ とする。補題\ref{lem:quartic-normal-switch}で
+最初の列は左右とも正則だから各始点と各終点で
+$H_B=(1-z^2)/(1-z)^4$ である。右イデアルとしても左イデアルとしても
+$J$ は $W$ で生成されているので、残る一次元の列の左右の生成イデアルは一致する。
+$H_D=(1-z^2)H_B$ だから、各長さでの次元比較でこの列も左右正則となる。
+
+定理\ref{thm:quartic-normal-transport}で $N_i$ は全添字の直線列を表すので、
+位置を一つずらして一移動で同定すれば自己同型が得られる。
+通常表示の一つの正規二次式が与える列はこの作用で固定される。
+逆に固定された列は通常表示で一つの直線となり、その商では印を切る残りの
+直線も自動的に固定される。代表の倍率はイデアルにも正規性にも影響しない。
+定理\ref{thm:quartic-normal-period}の表で射影直線の自己同型には固定点があり、
+一点に支えられる場合は被約点が固定される。
+この判定は指定した通常表示と印の組についてのものである。
+\end{proof}
