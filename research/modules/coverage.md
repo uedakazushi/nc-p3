@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2498。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2499。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常関係空間の次元24以上の成分はスカラー中山に限る。新しい最大候補は反転外のWalshで添字群有限、有限グラフなら指定指標の評価核が三次元以上。
+
+[通常次元の残余](../../sections/ordinary_shift_characters.tex)・[指標検算](../guides/ordinary-shift-characters.md)。
 
 全添字類を16座標、通常類を15以下の座標で一意に表し、忘却・周期・反転・所属・特殊化を復元。周期1と通常類には各10座標以上が必要で、通常次元24以下なら各10で十分。
 

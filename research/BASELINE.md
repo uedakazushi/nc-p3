@@ -1,4 +1,18 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v798
+# 依存・一次文献・証明位置 — 2026-12-12 / v799
+
+## 通常次元の残余と一移動の局所跡
+
+通常関係空間の次元24以上の成分はスカラー中山に限る。新しい最大候補は反転外のWalshで添字群有限、有限グラフなら指定指標の評価核が三次元以上。
+[通常成分の上界](../sections/ordinary_shift_characters.tex)と[検算](guides/ordinary-shift-characters.md)には
+固定通常分類の尽性を用いない。全域での次元24と最大成分数2を
+独立に得るには同節の残余の上限23がなお必要である。
+[固定版](guides/graded-source-totals.md)で照合した範囲は
+`papers/as4-moduli.tex` 11080–11195行の通常Cliffordと負恒等一交換子が各24次元、
+`research/proofs/MODULI_FINITE_SCALAR_SECTIONS.tex` の冒頭の三切断、
+`research/proofs/MODULI_CY_FINITE_COMPLETE.tex` の定理
+`thm:moduli-cy-finite-complete` が中山恒等かつ通常射影群有限で十四成分、最大23次元を与えること。
+後者の証明の全依存は独立に再検証していない。新しい上界の証明にこの三入力は用いていない。
+
 
 ## 全同型類と忘却を表す座標数
 
