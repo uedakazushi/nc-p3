@@ -5511,7 +5511,7 @@
     {
       "id": "FINITE-EDGE-STRICT-MULTIPOINT-BOUND-AND-BINARY-SIMPLE-SEXTICS",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Every finite-edge length-twenty configuration, including nonreduced ones, has no degree 2m hypersurface in its m-th ideal sheaf power for any m>0. Its four-secant lines are pairwise skew. The six bilinears restrict dominantly to every integral surface times the other projective three-space. In the four-matrix residual every size-two simple has identically singular compressed six-by-six pencils at all four positions, even at nonreduced point configurations.",
+      "statement": "For a finite edge without nonzero pure relations, every associated length-twenty configuration, including nonreduced ones, has no degree 2m hypersurface in its m-th ideal sheaf power for any m>0. Its four-secant lines are pairwise skew and number at most five. Under the same assumption the six bilinears restrict dominantly to every integral surface times the other projective three-space. In the four-matrix residual every size-two simple has identically singular compressed six-by-six pencils at all four positions, even at nonreduced point configurations.",
       "proof": "sections/finite_edge_symbolic_powers.tex",
       "verification": [
         "computations/verify_finite_edge_symbolic_powers.py"
@@ -54889,6 +54889,109 @@
         "date": "2026-12-12",
         "scope": "Projectivization is finite on the allowed spectra."
       }
+    },
+    {
+      "id": "FINITE-FORWARD-CUBIC",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限辺と二位置先の片側階数三以上の下で、中間辺の第一射影は有限な台を持ち、直線ファイバー上の後点は有理正規三次曲線を描く。",
+      "proof": "sections/finite_forward_transfer.tex:lem:finite-forward-cubic",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Opposite contraction onto a fixed three-space on the entire line."
+      },
+      "verification": [
+        "research/guides/finite-forward-transfer.md"
+      ]
+    },
+    {
+      "id": "FINITE-FORWARD-TRANSFER",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限辺から二位置先の第一評価が全点で階数三以上なら中間辺も有限で、残る位置の両側の小行列式空間が各次数で一致する。",
+      "proof": "sections/finite_forward_transfer.tex:thm:finite-forward-transfer",
+      "dependencies": [
+        "sections/finite_forward_transfer.tex:lem:finite-forward-cubic",
+        "sections/opposite_minor_spaces.tex:thm:opposite-minor-spaces"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Both dimension inequalities and the spanning cubic. No pure relation exclusion."
+      },
+      "verification": [
+        "research/guides/finite-forward-transfer.md"
+      ]
+    },
+    {
+      "id": "FINITE-FORWARD-CHECKS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限辺から数えて二、三位置先の同方向の三次評価二検査で四辺の有限性が決まる。",
+      "proof": "sections/finite_forward_transfer.tex:cor:finite-forward-checks",
+      "dependencies": [
+        "sections/one_sided_cubic_test.tex:thm:cubic-evaluation-span",
+        "sections/finite_forward_transfer.tex:thm:finite-forward-transfer",
+        "sections/opposite_minor_spaces.tex:thm:finite-opposite-isolated"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Cubic minor spaces on each side and the isolated locus theorem."
+      },
+      "verification": [
+        "research/guides/finite-forward-transfer.md"
+      ]
+    },
+    {
+      "id": "FINITE-FORWARD-FIVE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "片側伝播で出発辺に純関係がなく残る位置で単射なら、残る評価の階数二以下の点は五つ以下で直線切断から求まる。",
+      "proof": "sections/finite_forward_transfer.tex:cor:finite-forward-five",
+      "dependencies": [
+        "sections/finite_forward_transfer.tex:thm:finite-forward-transfer",
+        "sections/finite_cubic_automatic.tex:thm:finite-single-overlap",
+        "sections/opposite_minor_spaces.tex:thm:two-window-five-sites"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Transfer of the pure-relation exclusion uses scheme equality at the shared site."
+      },
+      "verification": [
+        "research/guides/finite-forward-transfer.md"
+      ]
+    },
+    {
+      "id": "FINITE-FORWARD-CONVERSE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "出発辺が有限で非零純関係を含まず残る位置で単射なら、隣辺有限と二位置先の第一評価階数三以上は同値。",
+      "proof": "sections/finite_forward_transfer.tex:thm:finite-forward-converse",
+      "dependencies": [
+        "sections/finite_forward_transfer.tex:cor:finite-forward-five",
+        "sections/finite_forward_transfer.tex:thm:finite-forward-transfer",
+        "sections/opposite_minor_spaces.tex:thm:two-window-five-sites",
+        "sections/finite_edge_symbolic_powers.tex:thm:finite-edge-symbolic-powers"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "A pencil with a common annihilator would inject a four-space into a kernel of dimension at most three."
+      },
+      "verification": [
+        "research/guides/finite-forward-transfer.md"
+      ]
+    },
+    {
+      "id": "FINITE-CROSSING-SECANTS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限性だけでは四点直線は交わり得て、全曲面上の支配性も破れる。",
+      "proof": "sections/finite_edge_symbolic_powers.tex:prop:finite-crossing-secants",
+      "dependencies": [
+        "sections/finite_edge_symbolic_powers.tex:thm:finite-edge-symbolic-powers",
+        "sections/all_as_semistability.tex:thm:all-as-semistable"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Three fixed bilinears and three general hyperplanes on the Segre variety. No claim of failure of symbolic power vanishing."
+      },
+      "verification": [
+        "research/guides/finite-forward-transfer.md"
+      ]
     }
   ]
 }

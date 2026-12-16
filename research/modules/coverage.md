@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2518。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2519。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限辺から二位置先の片側評価だけで隣辺の有限性が従う。出発辺で純関係を除き残る位置で単射なら逆も成立。四点直線の主張の仮定を訂正。
+
+[片側伝播](../../sections/finite_forward_transfer.tex)。
 
 任意の通常成分交叉の添字像は射影四乗の位数が7以下の表示だけで尽きる。全所属と一回のtwistの隣接先を同時に保つ。
 
