@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2494。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2495。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+Walsh全AS点の四次中心像を長さ6の対合から復元。44次小行列式で像方程式の指数は四次28、二次12。商の検査は適応的に一方向で足りる。
+
+[中心像](../../sections/walsh_center_six.tex)と[検算](../guides/walsh-center-six.md)。
 
 通常支配31成分の反対固定は9、一般通常類の固定は6。17成分の一般点で許す反転軸は両偶奇6、偶数のみ1、奇数のみ3、なし7。追加単純成分は全点で頂点を固定する反対合を持つ。
 
