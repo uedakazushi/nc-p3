@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2667。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2668。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+可換零ファイバーの七次以上の項を有理型の滑らかな二初期形に限定。指定方向五次、逆方向九次以下の同型を証明し、他の五成分と全ての成分交叉では両方向を同時に五次へ短縮。
+
+[可換零ファイバーの五次打切り](../guides/poisson-null-truncation.md)。
 
 閉軌道に沿う完備化から完備局所商上の環と同変加群を復元。非被約な可換窓の六枝の交叉、Tor、一移動の固定条件に適用。強エタール比較の必要箇所を直接証明。
 
