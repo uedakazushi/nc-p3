@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2618。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2619。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常量子像の正規化から面値と中山スペクトルへの有限射は次数384、ガロア閉包の次数は147456。全局所長、総長、平坦域を決定し、四位置の可換点では正規化の有無による長さの差を算出した。
+
+[面値と中山スペクトルの同時指定](../guides/quantum-spectral-degree.md)。
 
 量子閉代表上で通常商の被約ファイバーの全成分を決定。全十七成分で特異曲線がある面値は六型で、各曲線と四巡回型の点数を明示した。
 
