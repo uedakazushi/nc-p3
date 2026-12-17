@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2680。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2681。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全ての反対階数六の両対称AS点で反転成分の横断方程式は階数六の二次錐。点スキームの一次コホモロジー消滅下で全局所環も同定し、純次数二以下の全所属を決定。
+
+[全対称完全交叉での二次障害](../guides/clifford-koszul-cone.md)。
 
 十七成分の一般の純次数と二枠軌道次数を全決定。純次数一、二では通過成分はWalshと反転に限られ、三ではさらにR(1,3)だけが候補となる。
 
