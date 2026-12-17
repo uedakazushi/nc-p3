@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2579。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2580。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四次中心の左右作用を結ぶホモトピーから長さ6までで144次行列を作り、次数64の行列式一つでWalsh成分のAS性を判定。内部次数8まで双対barを通る余次元2の非AS成分では極限四次式が曲線をなし、両側の乗法が単射の方向で逆対合候補は階数28以下。
+
+[中心のホモトピー](../guides/central-homotopy-determinant.md)。
 
 正次元辺がある標準有限Frobenius四窓では全始点の長さ9,16,41,49の経路次元が標準値以下であることが標準Koszul左右AS正則性と同値。内部次数51以下の双対bar検査を通る非AS点は四辺有限かつ軸なしのWalsh点に限る。
 

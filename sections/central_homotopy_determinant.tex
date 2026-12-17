@@ -1,0 +1,261 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四つのホモトピーと次数六十四の一行列式}
+\label{sec:central-homotopy-determinant}
+四次中心の商が長さ12で消えるかどうかを前提としない別の判定を与える。
+中心元の左右作用の差に対するホモトピーを一度作っておけば、
+方向に一次のテンソルから長さ6同士の逆対合の候補を直接読める。
+
+標準有限Frobenius四窓を巡回枠で四頂点に折り畳み $B$ とし、$S=k^4$ とする。
+$B_{p,j}=e_pB_j$、二次双対の第 $j$ 項の双対を $W_j$ とする。
+両側複体を
+\[
+ K_j=B\otimes_S W_j\otimes_S B,\qquad d_j=d_{\rm first}+(-1)^j d_{\rm last}
+\]
+と書く。初字を左に、末字を右に移す微分である。増大を除き $d_0=0$ とする。
+各四次中心元 $h$ について、内部次数4、ホモロジー次数1の両側線型写像 $H(h)$ を
+\begin{equation}\label{eq:quartic-central-homotopy}
+ dH(h)+H(h)d=h_{\rm left}-h_{\rm right}
+\end{equation}
+で求める。右辺は外側からの乗法の差である。
+$W_j$ の生成元上で未知係数の外側二長の和は3、方程式では4である。
+従って線型方程式に長さ5以上の積は要らない。中心性自体は長さ5で調べる。
+
+\begin{lemma}[短い完全性からの持上げ]\label{lem:quartic-central-homotopy}
+片側標準複体が正の内部次数8まで完全ならば、
+四次中心空間上で $H$ を線型に選べる。
+\end{lemma}
+\begin{proof}
+各内部次数で外側の一方の長さで下降濾過する。
+付随次数で他方を動かす片側複体を残せるため、長さ8まで $K$ は正の位置で完全である。
+零次の余核は文字の移し替えで $B$ である。
+まず位置0で右辺は増大で零なので持ち上がる。
+順に位置 $j$ で既知の $Hd$ を引けばサイクルであり、
+生成元では内部次数 $j+4\le8$ なので境界である。位置4ではそのサイクルが零である。
+頂点対ごとに持ち上げて両側線型に延ばし、中心空間の基底で行えばよい。
+\end{proof}
+
+\begin{proposition}[最高位置からの両側加群写像]\label{prop:central-homotopy-casimir}
+四中心元 $h_1,\ldots,h_4$ で式\eqref{eq:quartic-central-homotopy}が解けたとし、
+$D=B/(h_1,\ldots,h_4)$ とする。積
+\[
+ \frac1{24}\sum_{\sigma\in\mathfrak S_4}\operatorname{sgn}(\sigma)
+ H(h_{\sigma(1)})H(h_{\sigma(2)})H(h_{\sigma(3)})H(h_{\sigma(4)})
+\]
+を $\sum_i e_i\otimes e_i\in K_0$ に適用し、左右を $D$ に射影する。
+最高位置の基底を補題\ref{lem:cyclic-middle-ext}の $u_i$ で読み、
+中の $u_i$ を略すと、長さの和12のテンソル $C\in D\otimes_k D$ を得る。
+その第二因子を縮約すると両側 $D$ 加群写像
+\[
+             T:D^*(-12)\longrightarrow D
+\]
+が得られる。ここでは次数付き双対を使う。
+$B$ が標準Koszul左右AS正則で $D$ が有限ならば、どの解を使っても $T$ は同型である。
+\end{proposition}
+\begin{proof}
+$\bar K=D\otimes_B K\otimes_B D$ では各 $H$ は微分と反可換である。
+従って交代積は $H_0(\bar K)=D$ から $H_4(\bar K)\subset\bar K_4$ への両側写像を誘導する。
+$C=\sum x\otimes y$ は単位の像なので $\sum ax\otimes y=\sum x\otimes ya$ である。
+また $u_i=\sum_a a\otimes v_a$、$u_{i+1}=-\sum_a v_a\otimes a$ により、
+最高位置のサイクル条件は各矢について
+$\sum xa\otimes y=\sum x\otimes ay$ となる。頂点についても同じ式がある。
+従って $(a\phi b)(y)=\phi(bya)$ の作用で $T$ は両側線型である。
+
+次に正則かつ有限商とする。補題\ref{lem:normal-finite-necessity}で四元は正則列である。
+$D\otimes_B K$ は右 $B$ 射影解消であり、四中心元の右自由Koszul解消と比較する。
+後者の微分には $-h_i$ を用いる。位置0で単位を $\sum e_i\otimes e_i$ に送る。
+順序付き添字集合 $i_1<\cdots<i_j$ の外積を
+$H(h_{i_1})\cdots H(h_{i_j})$ をその像に適用したものへ送る。
+左側が $D$ なので、微分を各 $H$ の先へ送る式の残項は $-h_i$ の右乗法である。
+よってこれは恒等射の上の鎖写像である。順序を変えて外積の符号も変えた各写像も
+同じ射を誘導するから、平均しても同じである。
+右に $D$ をテンソルすると、最高位置のホモロジーで $D$ からの右加群同型となり、
+単位は $C$ に移る。従って $C$ の外側の右零化イデアルは零である。
+もし $T$ の像が真のイデアルなら、定理\ref{thm:cyclic-middle-trace}の完全対合により
+その左零化イデアルは非零である。これは $C$ の外側を左から消し、
+最初の式により右からも消すことになり矛盾する。よって $T$ は全射で次元も等しい。
+\end{proof}
+
+\begin{theorem}[一つの逆対合による認証]\label{thm:one-inverse-central-cut}
+各始点で全経路次元が標準値以上であるとする。特に四辺有限なら
+定理\ref{thm:finite-frobenius-ambient}の両成分の一般点がASなのでこの仮定は成立する。
+四次中心元四つについて、次が標準Koszul左右AS正則性と商の有限性の同時成立に必要十分である。
+\begin{enumerate}
+\item 全始点の長さ6までの経路次元が標準値で、$B$ には長さ1の左ソクルと
+長さ1,2の右ソクルがない。式\eqref{eq:quartic-central-homotopy}が解ける。
+\item 一始点 $p$ を固定する。$i=p,p+2$ の両方で
+$U_i:k^4\otimes B_{i,2}\to B_{i,6}$、$(x_j)\mapsto\sum h_j x_j$ が単射であり、
+前命題の
+\[
+              T_{p,6}:D_{p+2,6}^*\longrightarrow D_{p,6}
+\]
+が可逆である。ここで $D_{i,n}=e_iD_n$ とする。
+\end{enumerate}
+第二条件では第一条件での任意の解一組を使える。
+\end{theorem}
+\begin{proof}
+必要性は補題\ref{lem:quartic-central-homotopy}、命題\ref{prop:central-homotopy-casimir}と
+補題\ref{lem:normal-finite-necessity}による。逆を示す。
+$T_{i,n}$ は $D_{i+n,12-n}^*$ から $D_{i,n}$ への成分とする。
+まず $U_i$ の単射性から同じ始点で長さ1の係数による関係はない。
+右から任意の矢を掛ければよい。始点 $i+1$ の長さ1の関係でも左から矢を掛けて同じ結論を得る。
+従って全始点で長さ5の商次元は40、各隅の四元も独立で長さ4は31である。
+長さ6は偶差の二始点では44、他でも44以上である。
+
+像が両側イデアルなので $T_{p,7}$ と $T_{p-1,7}$ は全射である。
+その始域は40次元、終域は標準下界から $120-4\cdot20=40$ 次元以上なので両方とも同型となる。
+従って $T_{p+1,6}$ は単射である。実際、核の元 $\phi$ に左から任意の矢 $a:p\to p+1$ を掛ければ
+$T_{p,7}$ の核に入る。よって $\phi(ya)=0$ が全 $y\in D_{p+3,5}$ で成立する。
+右から掛けて $T_{p-1,7}$ を使えば $T_{p-1,6}$ も単射となる。
+二つの始域と終域の次元は入れ替わっているので両者とも同型である。
+同じ操作を繰り返すと全始点で $T_{i,6},T_{i,7}$ が同型となる。
+
+これで長さ7の商は全て40次元で、各始点で四元に長さ3の係数による関係がない。
+長さ2の係数の関係も右ソクル消滅により存在しない。よって長さ6は全て44である。
+像は全ての長さ6以上を含むので、各始点で
+\[
+       \dim D_{i,n}\le [z^n](1+z+z^2+z^3)^4
+\]
+となる。実際、長さ7以上では反対の $12-n$ の次元で抑えられ、12を超えると零である。
+$D$ の各次数の基底を持ち上げれば、四変数多項式環上の生成元になる。
+上の上界と $B$ の全次数下界から各次数で等号となり、関係はなく自由である。
+従って両側で四中心正則列を持ち、単純からのExtは位置3まで消える。
+成長次元は4なので定理\ref{thm:depth-growth-gap}で結論を得る。
+\end{proof}
+
+\begin{theorem}[百四十四次行列と方向の六十四次式]\label{thm:central-homotopy-determinant}
+前定理の経路の仮定と第一検査を課し、四次中心の任意の五空間 $V$ で
+ホモトピーを線型に選べたとする。体積を固定して
+$\bigwedge^4 V\simeq V^*$ とする。
+$i=p,p+2$ で $E_i=B_{i,2}$、$L_i=B_{i,6}$ とし、
+\[
+ M_i:V\otimes E_i\to L_i,\qquad
+ P_i(\lambda)=\lambda\otimes 1: V\otimes E_i\to E_i
+\]
+をそれぞれ乗法と縮約とする。命題\ref{prop:central-homotopy-casimir}の
+交代積で、商に射影する前の始点 $p$、両長6の行列を
+$A(\lambda):L_{p+2}^*\to L_p$ と書く。これは $\lambda\in V^*$ に一次である。
+\[
+ {\cal M}_p(\lambda)=
+ \begin{pmatrix}
+ A(\lambda)&M_p&0\\
+ M_{p+2}^{\mathsf t}&0&P_{p+2}(\lambda)^{\mathsf t}\\
+ 0&P_p(\lambda)&0
+ \end{pmatrix},\qquad R_p(\lambda)=\det{\cal M}_p(\lambda).
+\]
+$R_p$ は斉次次数64の式である。$0\ne\lambda$ について、$R_p(\lambda)\ne0$ と
+標準Koszul左右AS正則性および $B/(\ker\lambda)$ の有限性の同時成立は同値である。
+\end{theorem}
+\begin{proof}
+行と列の分割は $84,50,10$ である。行列式の各項には $P$ が各10回、
+$M$ が各40回、$A$ が44回現れる。各 $P$ は全射なので、
+分裂を取って両方の10本を消去すれば残るのは
+\[
+              \begin{pmatrix}
+                A & M_p|_{\ker P_p}\\
+                (M_{p+2}|_{\ker P_{p+2}})^{\mathsf t} &0
+              \end{pmatrix}
+\]
+である。二つの制限は前定理の $U_i$ である。
+両者の単射性と、右下以外の両脇を消去して残る
+$(\operatorname{coker}U_{p+2})^*\to\operatorname{coker}U_p$
+の可逆性が必要十分であり、これが定理\ref{thm:one-inverse-central-cut}の第二検査である。
+$A$ では外側の長さが各6に至る項だけを使うので、積の途中も長さ6を超えない。
+\end{proof}
+
+\begin{corollary}[Walsh全体での行列式と余因子]\label{cor:walsh-homotopy-adjugate}
+Walsh成分の標準有限Frobenius四窓で、長さ6までの次元とソクルを
+定理\ref{thm:one-inverse-central-cut}の通り調べる。四次中心が五次元以上あり、
+その一つの五空間で式\eqref{eq:quartic-central-homotopy}が解け、
+定理\ref{thm:central-homotopy-determinant}の $R_p$ が非零多項式であることを加える。
+これがAS性に必要十分である。五次元を超えれば直ちに排除してもよい。
+通過するとき、四次中心の像の既約方程式 $F$ とその次数 $d$、および
+定理\ref{thm:walsh-center-six}の $G$ の因子順を行列の向きに合わせると、
+それぞれ非零定数倍を除いて
+\[
+ R_p=F^{64/d},\qquad
+ \big(\operatorname{adj}{\cal M}_p\big)_{11}= F^{64/d-1}G .
+\]
+添字11は左上の $84\times84$ ブロックである。
+\end{corollary}
+\begin{proof}
+全経路の下界は正則一般点から従う。定理\ref{thm:walsh-all-quartics}により
+ASなら四次中心は五次元で、商が有限となる条件は $F(\lambda)\ne0$ である。
+従って補題\ref{lem:quartic-central-homotopy}と定理\ref{thm:central-homotopy-determinant}
+より判定と第一式が従う。定理\ref{thm:finite-walsh-thirty-five}の三十五方向で十分である。
+
+$F\ne0$ 上で逆行列の左上は、商への射影、$T_{p,6}^{-1}$、商の双対の包含の合成である。
+命題\ref{prop:central-homotopy-casimir}で $T^{-1}$ は両側同型である。
+その単位での値は巡回跡なので、定理\ref{thm:cyclic-middle-trace}の一意性により
+上の合成は $G$ の点ごとの非零スカラー倍である。
+倍率と逆倍率はそれぞれ非零の成分を使って局所的に計算でき、
+アフィン錐の $F\ne0$ 上の単元だから $F$ の整数冪の定数倍となる。
+逆行列の左上は次数 $-1$（余因子で $A$ が一つ減る）、$G$ は次数 $d-1$ なので
+倍率は定数倍を除き $F^{-1}$ である。分母を払えば全方向での式を得る。
+\end{proof}
+
+\begin{corollary}[全窓での内部次数四十九と追加の一行列式]\label{cor:bar-forty-nine-determinant}
+全標準有限Frobenius四窓で、次の二条件は標準Koszul左右AS正則性と同値である。
+\begin{enumerate}
+\item 二次双対の被約barは内部次数49まで対角に集中する。
+\item 四辺有限で二軸がないときだけ、四次中心の一つの五空間で
+$R_p$ が非零多項式であることを課す。
+\end{enumerate}
+第二条件が必要な領域では、第一条件を長さ6までの経路次元、ソクル、
+ホモトピーの検査に置換できる。
+\end{corollary}
+\begin{proof}
+正次元辺なら定理\ref{thm:positive-four-lengths}と
+系\ref{cor:finite-only-bar-residual}、二軸なら定理\ref{thm:reflection-short-paths}を使う。
+残りは定理\ref{thm:finite-frobenius-ambient}でWalsh成分に属する。
+第一条件から内部次数8まで標準複体が完全であり、各始点の標準次元と
+位置4での低次左右ソクル消滅を得る。補題\ref{lem:quartic-central-homotopy}で
+ホモトピーも取れる。よって系\ref{cor:walsh-homotopy-adjugate}を適用できる。
+\end{proof}
+
+\begin{theorem}[余次元二での四次関係と逆対合の階数]\label{thm:finite-indeterminate-quartics}
+有限Walsh部分の非AS集合の既約成分の一般点 $\eta$ で、二次双対のbarが
+内部次数8まで対角集中するとする。余次元が1でなければ次が成立する。
+\begin{enumerate}
+\item 余次元は2である。定理\ref{thm:finite-divisorial-center}の標準的な五空間 $V$ で、
+AS点の四次式 $[F^{4/d}]$ の極限全体は射影次元1の集合となる。
+\item さらに長さ16で全始点の経路次元が標準値なら
+$\operatorname{Sym}^4 V\to B_{16}$ の核は次元2以上である。
+\item 任意の方向で $U_p,U_{p+2}$ が単射ならば
+$T_{p,6}$ の階数は28以下である。ここでは下記の局所環から来るホモトピーを用いる。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:finite-eight-two}より余次元は2である。
+この局所環を $R$、閉点を除いた部分を $U$ とする。
+長さ8までの経路は自由である。実際、各次数の関係挿入は一般階数を保ち、底は整である。
+従って両側複体もこの範囲で分裂完全となり、補題\ref{lem:quartic-central-homotopy}の
+持上げを $R$ 上で行える。中心の基底は定理\ref{thm:finite-divisorial-center}から取る。
+$U$ はAS点だけからなり、定理\ref{thm:central-homotopy-determinant}の式 $R_p$
+はそこで各点ごとに非零、閉点では零多項式である。
+$U$ 上で $[R_p]=[F^{4/d}]^{16}$ だから、四次式の射影類は射となる。
+実際、十六乗の射影射は閉埋込みである。二つの冪の比例から元の比例が従い、
+微分も $f^{15}g$ の $f^{16}$ との比例を検査して単射であり、これは体拡大後も成り立つ。
+
+そのグラフの被約閉包を取る。閉繊維が零次元なら射影的かつ準有限なので有限である。
+このときその座標環は $R$ と $\Gamma(U,\mathcal O)=R$ の間に入り、グラフは底と同型である。
+よってある係数が単元の四次式 $f$ が $R$ 上で取れ、$R_p=a f^{16}$、$a\in R$ となる。
+$a$ は非零で閉点だけで消えるから主イデアル定理に反する。
+グラフは二次元整スキームなのでこれで第一項を得る。
+長さ16でも経路が自由なら、式を代入して零となる条件は閉である。
+全極限がその核に入るので第二項が従う。
+
+最後に $\mathcal M_p$ の左上ブロックに対応する行と列から各15本を任意に落とした小行列式を取る。
+$U$ 上の各点では、Jacobiの相補小行列式の公式と
+系\ref{cor:walsh-homotopy-adjugate}により、符号と定数を除き
+\[
+                F^{64/d-15}\cdot(\text{$G$ の十五次小行列式})
+\]
+であり、必ず $F^{4/d}$ で割り切れる。整除性は射影四次式の各点で
+その乗法の像に入る条件であり、乗法の階数が一定なので閉条件である。
+従って閉点では全ての極限四次式で割り切れる。非零多項式の斉次四次因子は
+代数閉包上でも比例を除いて有限個なので、第一項よりこれらの小行列式は全て零である。
+$U_p,U_{p+2}$ が単射のとき両脇の消去で各側の50本と左上の各40本、さらに末尾の各10本を使う。
+さらに左上の残りから $84-40-15=29$ 行と同数の列を残した全小行列式が零である。
+実際、左上の行と列の基底を変えても消滅は多重線型性により保たれる。
+従って商の逆対合候補の全ての二十九次小行列式が消えている。
+\end{proof}
