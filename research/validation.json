@@ -248,8 +248,8 @@
         "sections/finite_point_chart.tex": "d7ca1470994a6ed6dbfad3925ed339d30b3ec1162ca266fe4c5af85f0be23f21",
         "research/guides/proof-links.md": "40be5feaf4c514080cfc4c0c443c30d4d4b0f6e93c5d9b8a43c1c6268c8cfa29",
         "research/guides/orbit-linear-centers.md": "6a0fa91a194d474b9c519919676b808d23bdb8807827c15de2a51ae6fd0910af",
-        "research/guides/dihedral-recovery.md": "81ca491fb82fc70ded825759b7c8a0ff9dc4390f5a81f96fba95823e64f7e5b7",
-        "research/BASELINE.md": "62c264634332cf8c745a38405424c3fa5c6824692763e8cfd62524a4038b97d7",
+        "research/guides/dihedral-recovery.md": "c54efc15d48918911ec84bad467b4c7363fb49dd0c645fd26de3e6e53c346512",
+        "research/BASELINE.md": "5eacb36fcd28a3322bdbd019495362fb7007a885ac9e5bbff2e04e4f79c202ae",
         "papers/nc-p3.tex": "34007c101e8be78fe45f669fb2159cadf62fa28b558bfb3fb550298ab67c563d",
         "papers/parts/local-deformations.tex": "1ed7f9990d9ce745dc23abaf1641ce77c17e2055889175d883f95bc658c0c15e"
       }
@@ -288,7 +288,7 @@
     {
       "command": "PYTHONPATH=computations python3 -P frame.py INPUT.json (research/guides/graded-special-fibres.md)",
       "result": "PASS",
-      "scope": "Balanced four-fixed-point frame. Eight full Jacobian ranks and tangent kernel upper bounds 38+38. Supplied external orientation data, no independent reproduction of external source. Outside internal plan.",
+      "scope": "Balanced four-fixed-point frame. Eight full Jacobian ranks and tangent kernel upper bounds 38+38. Supplied external orientation data, no independent reproduction of external source. Outside internal plan. Historical input hash before the added jet check. See as4_primitive_replay.rational_jet for the updated manuscript.",
       "inputs_sha256": {
         "sections/terminal_image_reductions.tex": "ddb735fea78b5fb1592470edb510a33139f72184b662da0215238c5c7d6f5518",
         "sections/hesse_image_component.tex": "85de41666f2a16d0318d15fb6786d1ea47d1b8a3e26124faab24beb055b1353c",
@@ -2175,7 +2175,9 @@
       "code/verify_scalar_large_commutators.py": "2bea232dd16d7521b35b4ec248aad98878ba152f",
       "research/proofs/MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex": "8084727f61431a7f4c64b62becffb804439ae340",
       "research/proofs/MODULI_PRIMITIVE_LENGTH_TWO.tex": "1d17cba365a09a930b3e680f9ae6c97f746f46bc",
-      "research/proofs/MODULI_QUARTER_FIRST_COMPONENT.tex": "2e9f0598c628789e8c541011e2eb2059bb8fab07"
+      "research/proofs/MODULI_QUARTER_FIRST_COMPONENT.tex": "2e9f0598c628789e8c541011e2eb2059bb8fab07",
+      "code/verify_moduli_quarter_large_bases.py": "5e95b66a8ff0d63a2fadeb027dd247bb8e4c03aa",
+      "code/scalar_quarter_finite_three_simple_full_flag_family.py": "c886d46ba5ca461a576340ce3270f44c729bd73d"
     },
     "entry_points": [
       "code/verify_moduli_primitive_cyclic_contraction.py",
@@ -2185,10 +2187,35 @@
     "indexed_blobs": {
       "computations/verify_external_graded_image.py": "0e2a929c1837961fab1d9b711a2307a0a3f0e727",
       "computations/verify_external_quartic_center.py": "c26174db5ce38890d3c74716d45e61ad1a4d1d44",
-      "computations/verify_external_finite_window.py": "ac3a102783cc7aec864b4794aa4c544725c01965"
+      "computations/verify_external_finite_window.py": "ac3a102783cc7aec864b4794aa4c544725c01965",
+      "computations/verify_external_point_smoothing.py": "68239768680170dcd6f109925bc69002f38efa14",
+      "computations/verify_external_period_slice.py": "2127973973b9422b46b6dbc09ef57184d00b283f",
+      "computations/verify_external_center_open.py": "af57e4996743fa71916436ff08f7a6d7a355d699",
+      "computations/verify_external_center_tangent.py": "27ce594354d600668d25e3e5db819a0696aa8f21",
+      "computations/verify_quartic_center_order.py": "eca96636a3ae1c094a18b821a32d7bda0f2689c3",
+      "computations/verify_klein_elliptic_completion.py": "1212884055ae707a34fe4f1fdb7dd21cf8937be8",
+      "computations/verify_klein_period_four_center.py": "0c2b820f45ff6b4b7a6c7352f75b83c1309d0e12",
+      "computations/verify_klein_two_doublets.py": "dbcf066143a44243f58c51bb7b4ce8287ccccb1c"
     },
     "procedure": "research/guides/as4-primitive-replay.md",
-    "scope": "Fixed three entry points and signed H/I/C/W checks only. Separate from the internal replay. No independent proof of as4 classification, all-degree AS, or reducedness.",
-    "result": "PASS, both embeddings into F97, H and I quartic rank 135, H/I/C finite left supports, W central PBW over Q(i)."
+    "scope": "Three primitive entry points. A fourth large-base script provides the rational I point in the separate jet check. No independent certification of all as4 proofs, all-degree AS or generic reducedness.",
+    "result": "PASS, both embeddings into F97, H and I quartic rank 135, H/I/C finite left supports, W central PBW over Q(i).",
+    "rational_jet": {
+      "version": 2569,
+      "guide": "research/guides/as4-rational-jet.md",
+      "entry": "code/verify_moduli_quarter_large_bases.py",
+      "runtime": "Same as primitive replay, with numpy 2.3.5",
+      "status": "PASS",
+      "exact": "Q(i) alternating tangents 40, simultaneous local T1 rank 6, constants rank 4, 31 orbit directions killed. Exact 2-jet, leading Pfaffian degree 4 and delta degree 2. Conjugation gives the other sign.",
+      "reductions": "Both embeddings into F97: ranks, point checks, period slice, center tangent and center-open certificates.",
+      "scope": "Fixed rational point. No independent audit of the full as4 regularity proof.",
+      "typesetting": "Four pages covering the smoothing theorem and frame corollary. Scoped references omitted, no overfull boxes. Visual inspection pp. 2-4.",
+      "assets": {
+        "research/guides/as4-rational-jet.md": "a4cd95516bf2ccb2d7d7b9dd06a131bcbb773e552a45cd82199bf1e44a312843",
+        "sections/hesse_image_component.tex": "83d189a6ef474354503110cf55c3b1fc240e3e1315f6a4b9038b2973ca6c230f",
+        "research/guides/as4-primitive-replay.md": "43704d45eece33d6354d37ebde3310740aded16f6e0fe9f9f77df677ad203915"
+      }
+    },
+    "link_check": "103 single nested lists flattened without changing the 26 guide destinations. Four additional guide references for the rational I point. All other result fields identical."
   }
 }
