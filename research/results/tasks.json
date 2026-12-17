@@ -7,21 +7,21 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "反対階数六で一次コホモロジーが残る場合の全局所方程式を点検する。二軸を固定した環、反転成分、全二切断スキームの三者を区別する。"
+      "next_action": "対称完全交叉で余分な接方向が出る二つの分解条件を、中央成分と純平方成分への実際の所属に照合する。接次元から被約な別成分は推論しない。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "反対階数六で一次コホモロジーが残る場合の全局所方程式を点検する。二軸を固定した環、反転成分、全二切断スキームの三者を区別する。"
+      "next_action": "対称完全交叉で余分な接方向が出る二つの分解条件を、中央成分と純平方成分への実際の所属に照合する。接次元から被約な別成分は推論しない。"
     },
     {
       "id": "AS4-IMAGE-013",
       "priority": 3,
       "status": "period_one_spectrum_and_fibre_review",
       "objective": "標準14641型graded分類の利用可能な固定入力から、Φの像である最小周期1部分をindexed同型で整理する。自己同型twist係数を除いた被覆と、異なる係数族・全特殊値での重複判定を別々に証明する。",
-      "next_action": "反対階数六で一次コホモロジーが残る場合の全局所方程式を点検する。二軸を固定した環、反転成分、全二切断スキームの三者を区別する。"
+      "next_action": "対称完全交叉で余分な接方向が出る二つの分解条件を、中央成分と純平方成分への実際の所属に照合する。接次元から被約な別成分は推論しない。"
     },
     {
       "id": "AS4-FIBERS-012",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "反対階数六で一次コホモロジーが残る場合の全局所方程式を点検する。二軸を固定した環、反転成分、全二切断スキームの三者を区別する。",
+    "immediate_next_action": "対称完全交叉で余分な接方向が出る二つの分解条件を、中央成分と純平方成分への実際の所属に照合する。接次元から被約な別成分は推論しない。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "全ての反対階数六の両対称AS点で反転成分の横断方程式は階数六の二次錐。点スキームの一次コホモロジー消滅下で全局所環も同定し、純次数二以下の全所属を決定。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "対称完全交叉で最細共通直交分解を一意に復元。点スキームの一次コホモロジー次元はブロック数から一を引いた値。全五層の次元と閉包を決定。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,15 +267,19 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "反対階数六で一次コホモロジーが残る場合の全局所方程式を点検する。二軸を固定した環、反転成分、全二切断スキームの三者を区別する。",
+      "first_action": "対称完全交叉で余分な接方向が出る二つの分解条件を、中央成分と純平方成分への実際の所属に照合する。接次元から被約な別成分は推論しない。",
       "seed_sources": [
         {
-          "path": "sections/clifford_koszul_cone.tex",
-          "label": "cor:clifford-koszul-small"
+          "path": "sections/clifford_common_blocks.tex",
+          "label": "thm:clifford-block-strata"
         },
         {
-          "path": "sections/clifford_koszul_cone.tex",
-          "label": "lem:clifford-koszul-tangent"
+          "path": "sections/clifford_common_blocks.tex",
+          "label": "lem:clifford-block-algebra"
+        },
+        {
+          "path": "sections/clifford_common_blocks.tex",
+          "label": "thm:clifford-block-genus"
         },
         {
           "path": "sections/clifford_koszul_cone.tex",
@@ -286,12 +290,8 @@
           "label": "cor:clifford-koszul-ambient"
         },
         {
-          "path": "sections/edge_generic_degrees.tex",
-          "label": "cor:edge-small-degree-coverage"
-        },
-        {
-          "path": "sections/reflection_local_equations.tex",
-          "label": "thm:reflection-full-local-ring"
+          "path": "sections/finite_reflection_curve_sheaf.tex",
+          "label": "thm:reflection-all-component-points"
         }
       ],
       "assumptions": [
@@ -301,8 +301,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "全ての反対階数六の両対称AS点で反転成分の横断方程式は階数六の二次錐。点スキームの一次コホモロジー消滅下で全局所環も同定し、純次数二以下の全所属を決定。",
-      "verification": "Koszul余鎖の内部次数四、Schur補行列の完全交代化、境界と根基の一致、軸の正則復元と切片を点検。四平方の完全交叉で接空間とHessianを有理数上で直接検算。",
+      "dependency_state": "対称完全交叉で最細共通直交分解を一意に復元。点スキームの一次コホモロジー次元はブロック数から一を引いた値。全五層の次元と閉包を決定。",
+      "verification": "四式の有限射の微分、共通自己共役作用素の可換性、両負の指標、エタール代数の特殊化を点検。五つの分割で基点自由性と自己共役次元を有理数上で検算。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
