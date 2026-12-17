@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2584。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2585。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+純平方安定商への通常関係の忘却射は正規な二曲面・三曲線・六孤立点からの有限射。一般、非零二捩れ一般、A2点、A1点でファイバー長16,20,28,31。次数12のガロア閉包は位数192の等係数射影母数面で、二分岐因子の巡回型を決定。
+
+[純平方安定商への忘却射](../guides/elliptic-graded-forgetting.md)。
 
 非退化Stafford表示の全域でAS性を内部証明。gradedの印(E,e,t)は添字付きで(E,2e−t)に移り、全逆像中の12類または4類を占める。支持数一の四平面族の一様AS開も得た。
 
