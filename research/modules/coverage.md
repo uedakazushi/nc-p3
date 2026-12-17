@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2614。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2615。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+滑らかな二次曲面の近傍で通常商の忘却射と各添字保持類上の全通常表示を決定。両積非零の分岐では四類が二類に合流し、別の二類が現れ、各長さは三、三、一、一。
+
+[二次曲面近傍の通常商と忘却射](../guides/smooth-quadric-forgetting.md)。
 
 滑らかな二次曲面を含むエタール近傍で、商写像、全添字保持類、通常像とその閉包を決定。非平坦域は二次錐の頂点と平面の積の逆像で、各ファイバーに平方零の階数二の厚みがある。
 
