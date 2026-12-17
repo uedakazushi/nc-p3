@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2671。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2672。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二印の三段目の全零因子は幾何的に整な一因子の四倍。一般四積で完備化した因子の正規化、導手、四隅の独立な二重被覆を決定。
+
+[二印の単一因子と四隅の導手](../guides/two-mark-divisor-normalization.md)。
 
 二印の三段目を二つの極と第二の旗の境界に同時延長。一般の旗で四節点の整曲線を得て、種数五、両射影の分岐とモノドロミー、節点を含む余核束を決定。
 
