@@ -1,46 +1,46 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2652,
+  "mathematical_version": 2653,
   "organization_revision": 6,
-  "scope": "三割線が一位置の二平方の証明で第一式の lY 項を補い、単射時の二次元入力の持ち上げを明示した。混合項が非零となる条件の下で四方向の共通零点は四直線。補完の上界は維持される。",
+  "scope": "反対二位置の三割線で行列式比が1と異なり位置3に第三印がなければ、順序を選んだ射影核は必ず二次元。交換子が可逆なら二平面の混合項と底の例外を合わせて射影次元73以下。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "三割線が一位置の二平方の証明で第一式の lY 項を補い、単射時の二次元入力の持ち上げを明示した。混合項が非零となる条件の下で四方向の共通零点は四直線。補完の上界は維持される。"
+    "note": "反対二位置の三割線で行列式比が1と異なり位置3に第三印がなければ、順序を選んだ射影核は必ず二次元。交換子が可逆なら二平面の混合項と底の例外を合わせて射影次元73以下。"
   },
-  "source_baseline": "research/BASELINE.md v952",
+  "source_baseline": "research/BASELINE.md v953",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_trisecant_projection.tex:lem:trisecant-projection-rank",
-      "sections/finite_trisecant_projection.tex:lem:trisecant-projection-adjacent",
-      "sections/finite_trisecant_projection.tex:lem:trisecant-projection-loss",
-      "sections/finite_trisecant_projection.tex:thm:trisecant-projection-lift",
-      "sections/finite_trisecant_projection.tex:thm:trisecant-projection-mixed",
+      "sections/finite_opposite_projection.tex:lem:opposite-image-bound",
+      "sections/finite_opposite_projection.tex:lem:opposite-trace-plane",
+      "sections/finite_opposite_projection.tex:thm:opposite-projection-mixed",
+      "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
+      "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
+      "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel",
       "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
-      "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
-      "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
-      "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection",
-      "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
-      "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect",
-      "sections/finite_two_mark_constant.tex:lem:two-mark-scaling"
+      "sections/finite_opposite_nonscalar.tex:thm:opposite-pair-total",
+      "sections/finite_four_trisecant_bound.tex:thm:four-lines-all-bound",
+      "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
+      "sections/finite_opposite_nonscalar.tex:lem:opposite-two-directions",
+      "sections/finite_two_mark_constant.tex:lem:two-mark-scaling",
+      "sections/finite_opposite_nonscalar.tex:lem:opposite-base-ratio",
+      "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
     ],
-    "checked": "第一式で lY が消える範囲と隣接配置での Y=0 を区別。二行からの復元、混合項、二つの単射と四通りの混合評価を照合し、八件の台帳の依存を改訂。",
+    "checked": "局所の射影像を分離し、射影核の二つの交換子、二平面、可逆交換子での例外の底を検査。台帳五件を改訂。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Simple admissible pair in a standard finite Frobenius window with a simple third mark at position zero.",
-      "Adjacent positions only, h rank one, nonzero alpha, gamma, Jr and se, and the two independence conditions.",
-      "Only position zero, rank one on all edges, distinct determinant roots, nonzero beta and the displayed normalization with both incidence tests.",
-      "Same normalized data and injectivity of the projection to X,T.",
-      "Same data with invertible [C,D], both projections injective and the two auxiliary matrices noncommuting."
+      "Simple admissible marks, distinct opposite third marks, ratio different from one and no third mark at position three.",
+      "Assume the two rank one differences of the line sum lemma. No invertibility of the commutator required.",
+      "Hypotheses of the opposite pair bound, determinant ratio different from one, [C,D] invertible in the given order."
     ],
-    "retained_not_reexecuted": "5941 earlier results preserved. Five results on trisecant projections. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5946 earlier results preserved. Three results on opposite projections. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -127,22 +127,25 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "第一式で lY が消える範囲と隣接配置での Y=0 を区別。二行からの復元、混合項、二つの単射と四通りの混合評価を照合し、八件の台帳の依存を改訂。"
+      "scope": "局所の射影像を分離し、射影核の二つの交換子、二平面、可逆交換子での例外の底を検査。台帳五件を改訂。"
     },
     {
-      "command": "research/guides/finite-trisecant-projection.md",
+      "command": "research/guides/finite-opposite-projection.md",
       "result": "PASS",
-      "scope": "Corrected two-square proof, both lifts and all four mixed evaluations.",
+      "scope": "Opposite projection kernels, trace identities, two lifts and exceptional base.",
       "inputs_sha256": {
-        "sections/finite_cubic_separators.tex": "f6a04f68fa3bbc7dc5a99f5080d713002d63bce7d5fd697f72dd5f4cf5b76623",
-        "sections/finite_cut_point_pairings.tex": "f549b3b5859e269ac0c319a5a55498ec62ed0c16954e3be57925c12fe1044177",
-        "sections/finite_trisecant_projection.tex": "667f5b56575f4e0a4421487a35ce2bd7e7d83b23780fd22dfc13b40ea695fcfb",
+        "sections/finite_four_trisecant_bound.tex": "a5fdc725861b6acdb6681b820a56d7574a6396a1d5306c9599039e837d7ba91b",
+        "sections/finite_opposite_nonscalar.tex": "cc2326e11ee6aa67bf3c297686e930649c42798ca5115cc1bd506f59ae120896",
+        "sections/finite_opposite_projection.tex": "74d556ad9533c26355d1d67211cad005ca69b139a4f5f15eeca18d2e900f4de6",
         "sections/finite_two_mark_constant.tex": "c790f2ed6ae9b4ad36c5c71af43dfe2105308c0aaa8717811989d56b82e78110",
-        "sections/finite_two_mark_line_projection.tex": "9674fb0c90eeb2d40638d3f0c3f18e18505a21eb3534273a3e6b11a13650cc02",
-        "sections/finite_two_mark_single_block.tex": "4992aaaf2fccfb07d3d9909fcb3fe696e742e7c27678411b2bce6f65559c561c",
+        "sections/finite_two_mark_four_lines.tex": "b0cea8eeb50b9a290f2de7eaa28800c09372a41722285605ed2161b52e22c624",
+        "sections/finite_two_mark_overlap.tex": "2857d391c9267b4d384f8d1014fe3af881580879bf131043696fee72df9574b4",
+        "sections/finite_two_mark_reversal.tex": "c4f098b57ebdfafc2495c2866f03e0d77b1a2e83b6183657f912f7c15e56cadc",
         "sections/finite_two_mark_trisecant.tex": "598ad6e8dfa73c5af8cc01e4c4bfa4baf0793a7c337619f52517d317193cbaad",
         "sections/finite_two_simple_marks.tex": "9f567ebab6c143b2938d8a0d721a290680ed1aca0f72227302b7924d0bf08471",
+        "research/guides/finite-opposite-projection.md": "707efb03592ebe3a4b259015923e201b82196b9506b6814e57956732fb5a82c3",
         "research/guides/finite-trisecant-projection.md": "f2d3a648d16ed425d806797c9942c071cfc150da6cca504d07f34f1a95c896c2",
+        "sections/finite_trisecant_projection.tex": "667f5b56575f4e0a4421487a35ce2bd7e7d83b23780fd22dfc13b40ea695fcfb",
         "research/guides/finite-edge-support.md": "747439531e605c170ee724558983f1514d6c418e4c0a13c340f200d60cfad4da",
         "sections/finite_edge_support.tex": "54b334e5b03f56517612c22d895a532bfbdf6f18a18133d68bf3f2d05cfa56ca",
         "research/guides/finite-scalar-discriminant.md": "636c028f71459536a98adfb3eefbdf3503d8b7493b8cf98146ef0b7e2cb84805",
@@ -197,12 +200,10 @@
         "sections/finite_single_line_ratio.tex": "bae1c0b98d89408f5283b0f45344977d3b3f6daa02b3cced97f01546358112e2",
         "research/guides/finite-adjacent-pair-bound.md": "bc81956dd6046209946ab6e069dcc709fd5d9e4bd7f778d1168ef92d7f64c27b",
         "sections/finite_adjacent_pair_bound.tex": "d85b93c1f41f2267a9f8ad86a668eae068e7178e037ca1f0878c16d11389358f",
-        "research/guides/finite-opposite-nonscalar.md": "aa05217501bca4fa7336a6fe3afa07178f3d8d400e3cd9e51801df4dc3a07b88",
-        "sections/finite_opposite_nonscalar.tex": "e738bb924c4c3e64414118bbdbabfd783fe2a11943d1024ff33893158fecac14",
+        "research/guides/finite-opposite-nonscalar.md": "ff792d25384f0b662c086ab5633e2eac46ca004f24ba037092b78812e05209e2",
         "research/guides/finite-opposite-pair-bound.md": "c1cb967e902fbc0d278b4b2328ec5ba880016710594611998f73e305809818b3",
-        "sections/finite_opposite_pair_bound.tex": "800d81a1291641c94f411809869945808a83c4938e41585ffac9f00e9b7a2f54",
+        "sections/finite_opposite_pair_bound.tex": "56b101380c610c2a02e99dc1273787aa95eb18b0fc1d7096b3218da3a12316a4",
         "research/guides/finite-four-trisecant-bound.md": "b1e4d7dfc8a4cd9049404aec3b21171481fb07f11fa8b91778e57be8a5fa8a03",
-        "sections/finite_four_trisecant_bound.tex": "a5fdc725861b6acdb6681b820a56d7574a6396a1d5306c9599039e837d7ba91b",
         "research/guides/quantum-graded-lengths.md": "f6f2e5cfe6024d5be630d6acf1a4aca9ac73f4f991dcaffc2888581dfa8c28ad",
         "sections/quantum_graded_lengths.tex": "dd052b923b44cf2e0cbd3a2619161c90070983ff64299efa845fd7e48cc5d29b",
         "research/guides/quantum-graded-conductor.md": "51effeec1953c8f3642734c264a7cea495cbfa78a7c7aabc2ca796301c361383",
@@ -328,7 +329,7 @@
         "sections/binary_product_obstruction.tex": "7a40ff5119c2907c85c5823f1512bf5138436a0f8e6bd16d01bf61c3fefe6b08",
         "sections/bisymmetric_finite_path_test.tex": "8d65bfdb60845ba0ca637a5141e6c54ca3274b1273705e758c53a605efbefe63",
         "papers/parts/coverage-finite-windows.tex": "79e59c4bfdc095c11720bda3b83ff8cf5ef26b6797df3026d8404a40bbbf1cbf",
-        "research/guides/manuscript-links.md": "b12bff40dde8a471d85bde2c781df45b4b9d7c9753a7ac92175bcae720dcbfa0",
+        "research/guides/manuscript-links.md": "6aa1c552e9bf84572bc69246a63dfea0357800be873e8987f1ad0822cbca8454",
         "computations/verify_parallel_horizontal_moduli.py": "2f428274f835a43dc94cc337cfc91cc4a0d03960687ac183a53c4077e4c0a064",
         "sections/finite_seventeen_site_pencils.tex": "fd08b1d453ed1758cd9be7cc62e16fc0857c1da074f9d9e1b308a68224661614",
         "sections/finite_long_return.tex": "07916b324736e01d2ce07d3887fc6dc2cae19db693654d77cefb5608f3e8f6ef",
@@ -405,6 +406,7 @@
         "sections/thirty_central_nodes.tex": "eb20edd438a2018d3ba375e875f23d1f0088a25addeda7362fb59f0d1bf88527",
         "sections/finite_thin_basepoints.tex": "98542e8e480ea94fb6a0f052c3bef73634715c72521ad41d3835c1639315faaf",
         "research/guides/finite-trace.md": "ea4f5b791e8247ead9e8a4868b359bd204cfed46a25ca3bc3b05b85277c8be36",
+        "sections/finite_cut_point_pairings.tex": "f549b3b5859e269ac0c319a5a55498ec62ed0c16954e3be57925c12fe1044177",
         "sections/minimum_central_characters.tex": "e4977b6a74b18b018a3b72e6d1d111666d1ae574a7abe03b196e90a5d62e30cc",
         "sections/index_four_quartic_basepoints.tex": "77076e66b243786aae9bdb3895f8511b4d88502ffedd8de87d58a410422424bd",
         "sections/finite_trace_splitting.tex": "5fba68e13a231fad7348ee8e20f9c5febceafab3895e82748f6deaf33d417501",
@@ -423,14 +425,14 @@
         "sections/infinitesimal_edge_rigidity.tex": "43c3266744ae090388faa15ad5470c95dba5f40b6589083ffbe40a60deff2c57",
         "research/guides/infinitesimal-edge-rigidity.md": "ce5c7b97bce7fdee069a0ecdd50a1e5a7287bb1c46c3fd27007b74a1d7330674",
         "research/guides/two-mark-completion.md": "dcce2c21936556b4a217e2f4e4457d0783ecd8cc85969aa1ba851da300164756",
-        "research/guides/core-routes.md": "296ba77c754311e6cd56521cbbabfdcf9c3126a015a9ba9d37b6bc43f5d7d839",
+        "research/guides/core-routes.md": "6476739fcb34055a420088553875ea3baee62a55d8b5688dcd3b4dd210fa793e",
         "sections/finite_point_chart.tex": "d7ca1470994a6ed6dbfad3925ed339d30b3ec1162ca266fe4c5af85f0be23f21",
-        "research/guides/proof-links.md": "da70df7e0c9d0e63b5dd794856c6baaf922f2f466d383631f7112897f604cf4e",
+        "research/guides/proof-links.md": "e8ecd6d851eb1752e45fe7ccb2f3cde72beca2272dd7e8cc45d011d9916a95d9",
         "research/guides/balanced-edge-surfaces.md": "085a72338204e7c0b55a7cbaf276563a8677f064044ef814966f0d0ba4de8406",
-        "research/guides/dihedral-recovery.md": "5f23548d960774cd6b7ddcb42d4008c918bedc70ad5466d3888d19c8e8c65210",
-        "research/BASELINE.md": "72402c1e1ed9642d2a9bf1a0c9e3ca70c7a52f12fa2bc580b6027590f01ad584",
-        "papers/nc-p3.tex": "51359eb5c4f579b91e02a6869f11be15d0532525f86d0c02804a06f11ba37a59",
-        "papers/parts/local-deformations.tex": "8d22eba5a358477d89fba1f7d585bb2e7512fe6b2bbf2a82caa34f783f89b5fa"
+        "research/guides/dihedral-recovery.md": "ef68c479d541c413a89eee0e36d534b1a56a675b25f5f841bd1d4aeccbf006ea",
+        "research/BASELINE.md": "7d4707d00c96e8c09dc4b02f441485308a4494129818cdc297feb43d6b531929",
+        "papers/nc-p3.tex": "71c94fd36014901252ac89721f6491b93c26867180b084024a33e701861438b4",
+        "papers/parts/local-deformations.tex": "32dde10bbdedab75ef7c5dce95b8941bd4c8d2d801e224cd6ec9ce403af4f100"
       }
     },
     {
@@ -451,12 +453,12 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5941 prior records retained, eight records reviewed and updated, 5 added. 5946 distinct results."
+      "scope": "5946 prior records retained, five records reviewed and updated, 3 added. 5949 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1887 nodes, 1319 records, no cycle detected. Recursive statement review with supplementary roots, 2380 nodes, 1693 records, 27 section links. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1888 nodes, 1320 records, no cycle detected. Recursive statement review with supplementary roots, 2381 nodes, 1694 records, 27 section links. Separate context links and negative controls for the run checker."
     },
     {
       "command": "Supplementary roots including RANK-FIFTEEN-RELATIVE-THREE, RANK-FIFTEEN-TWO-REFLECTIONS, RANK-FIFTEEN-GRADED-FIBERS, OPPOSITE-THIRTEEN, OPPOSITE-GENERIC-SOURCES, OPPOSITE-AXES-TOTAL, WALSH-CENTER-SIX-QUANTUM, WALSH-CENTER-ONE-TEST, WALSH-CENTER-COMPARISON, WALSH-SHIFTS-FIVE (research/guides/proof-links.md)",
@@ -480,7 +482,7 @@
     {
       "command": "research/guides/dihedral-recovery.md, audit of 25 comparison roots and proof-links.md supplement",
       "result": "PASS",
-      "scope": "2486 nodes with 8263 edges for the direct audit and 3970 nodes with 14412 edges in the extended audit. Checked statement previews and two definition references."
+      "scope": "2487 nodes with 8265 edges for the direct audit and 3973 nodes with 14423 edges in the extended audit. Checked statement previews and two definition references."
     },
     {
       "command": "Supplementary input inspection and rerun (research/guides/proof-links.md)",
@@ -503,40 +505,30 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Trisecant projections and the corrected two-square proof (10 pages), plan (5 pages), notes (256 pages). External references omitted in sectional build.",
+    "scope": "Opposite projections and the exceptional base (6 pages), plan (5 pages), notes (256 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:finite-component-dimension-bound",
-      "cor:finite-no-four-on-line",
       "cor:two-simple-dimension",
-      "cor:two-simple-marks-exist",
+      "lem:four-lines-simple-sums",
+      "lem:opposite-base-ratio",
       "lem:two-mark-adjacent-recovery",
-      "lem:two-mark-fixed-commutator",
       "lem:two-mark-reverse-kernel",
       "lem:two-mark-scaling",
-      "lem:two-mark-unipotent-factors",
-      "prop:two-mark-adjacent-constant",
-      "prop:two-mark-edge-defect",
-      "prop:two-mark-neighbor-defect",
-      "sec:finite-two-mark-line-projection",
-      "thm:finite-cubic-separators",
-      "thm:finite-cut-point-pairings",
-      "thm:finite-generic-reduced",
+      "thm:four-lines-all-bound",
       "thm:opposite-pair-total",
-      "thm:opposite-scroll-trisecant",
-      "thm:two-mark-all-four",
-      "thm:two-mark-forced-line",
+      "thm:two-mark-nine",
+      "thm:two-mark-opposite-trisecants",
       "thm:two-mark-trisecant",
       "thm:two-simple-block-products"
     ],
-    "visual_review": "Ten pages including both projections, the corrected lift and the revised proofs for one or two positions.",
-    "full_manuscript": "Isolated v2650 (31668e79) three-pass LuaLaTeX build converged at 6013 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3785 through 3798. Font and obsolete-command warnings remain. Sectional builds for v2651 through v2652."
+    "visual_review": "Six pages including the image argument, trace lemma, mixed terms and five amended proofs.",
+    "full_manuscript": "Isolated v2650 (31668e79) three-pass LuaLaTeX build converged at 6013 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3785 through 3798. Font and obsolete-command warnings remain. Sectional builds for v2651 through v2653."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5946,
-    "current_description": "既存5941件を保持、新規5件。"
+    "result_count": 5949,
+    "current_description": "既存5946件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -547,7 +539,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2652,
+    "version": 2653,
     "status": "PASS_BOUND_INTERNAL_PLAN",
     "primary": {
       "groups": 506,
@@ -2259,7 +2251,7 @@
           "9fa57a42df58b3b59d32a118f1a43646a87f05b0f3e9f1957d4f4eccade02d28"
         ]
       },
-      "scope": "3970 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 22 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 914 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
+      "scope": "3973 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 22 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 914 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
     },
     "total_plan": {
       "status": "PASS",
@@ -2321,13 +2313,13 @@
       "guide": "research/guides/proof-links.md"
     },
     "equation_attachment_review": {
-      "version": 2652,
+      "version": 2653,
       "status": "PASS_SCOPED",
       "entry_points": 25,
-      "blocks": 7820,
-      "labels": 7824,
-      "nodes": 2486,
-      "edges": 8263,
+      "blocks": 7823,
+      "labels": 7827,
+      "nodes": 2487,
+      "edges": 8265,
       "previews": 13,
       "formula_and_other_refs": 149,
       "external_to_blocks": 30,
@@ -2335,8 +2327,8 @@
       "scope": "Nested inputs in manuscript order. The inferred graph includes two explicit edges for the order-twelve example and omits thirteen forward previews. All referenced conclusions retained. Does not establish completeness of references or correctness of proofs.",
       "guide": "research/guides/dihedral-recovery.md",
       "supplement": {
-        "nodes": 3970,
-        "edges": 14412,
+        "nodes": 3973,
+        "edges": 14423,
         "statement_links_outside_proofs": 31,
         "formula_and_other_refs": 170,
         "external_to_blocks": 39,
@@ -2384,9 +2376,9 @@
     },
     "manuscript_links": {
       "status": "PASS_SCOPED",
-      "version": 2652,
-      "vertices": 9101,
-      "edges": 26942,
+      "version": 2653,
+      "vertices": 9104,
+      "edges": 26953,
       "unlabelled": 71,
       "terminal": 60,
       "guide": "research/guides/manuscript-links.md",

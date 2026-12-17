@@ -27199,14 +27199,16 @@
       "statement": "Opposite trisecants for distinct roots force S=cB+bA−bcI, with independent columns and independent rows in the two rank-one differences.",
       "proof": "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
       "dependencies": [
-        "TWO-MARK-OPPOSITE-TRISECANTS",
         "TWO-MARK-TRISECANT",
         "TWO-SIMPLE-BLOCK-PRODUCTS"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Compare the two expressions for S using distinct third marks."
-      }
+        "date": "2026-12-12",
+        "scope": "Take opposite trisecants with distinct third marks as input and assume determinant ratio different from one."
+      },
+      "verification": [
+        "research/guides/finite-opposite-projection.md"
+      ]
     },
     {
       "id": "TWO-MARK-OPPOSITE-KERNEL",
@@ -27228,15 +27230,17 @@
       "statement": "For an extra generically finite asymmetric AS component every admissible pair with distinct roots at the geometric generic point would have trisecants at all four positions.",
       "proof": "sections/finite_two_mark_four_lines.tex:thm:two-mark-four-trisecants",
       "dependencies": [
-        "TWO-MARK-OPPOSITE-KERNEL",
-        "TWO-MARK-REVERSE-KERNEL",
         "TWO-MARK-NINE",
-        "TWO-MARK-OPPOSITE-TRISECANTS"
+        "TWO-MARK-OPPOSITE-TRISECANTS",
+        "sections/finite_opposite_projection.tex:lem:opposite-image-bound"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Use the four-dimensional test subspace of T when a third trisecant occurs."
-      }
+        "date": "2026-12-12",
+        "scope": "Use the local image bound after forcing two opposite marks."
+      },
+      "verification": [
+        "research/guides/finite-opposite-projection.md"
+      ]
     },
     {
       "id": "TWO-MARK-FULL-KERNEL",
@@ -27403,15 +27407,15 @@
       "proof": "sections/finite_two_mark_overlap.tex:lem:two-mark-overlap-rank",
       "dependencies": [
         "TWO-MARK-LINE-SUM",
-        "TWO-MARK-DOUBLE-TRIANGLE",
-        "TWO-MARK-ONLY-TRIANGLES"
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Direct elimination for the entire non-diagonal family, separate diagonal calculation."
+        "date": "2026-12-12",
+        "scope": "Assume the forms (3)-(5), the adjacent equations, nonzero factors and distinct nonzero eigenvalues in each pair directly."
       },
       "verification": [
-        "python3 computations/verify_two_mark_overlap.py"
+        "python3 computations/verify_two_mark_overlap.py",
+        "research/guides/finite-opposite-projection.md"
       ]
     },
     {
@@ -63219,15 +63223,15 @@
       "proof": "sections/finite_opposite_pair_bound.tex:lem:opposite-pair-algebra",
       "dependencies": [
         "sections/finite_four_trisecant_bound.tex:lem:four-lines-simple-sums",
-        "sections/finite_two_mark_overlap.tex:lem:two-mark-overlap-opposite",
         "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Two opposite simple third marks, no third marks in the remaining positions, determinant ratio one."
+        "scope": "Trace orthogonality is applied directly to the rank one commutator."
       },
       "verification": [
-        "research/guides/finite-opposite-pair-bound.md"
+        "research/guides/finite-opposite-pair-bound.md",
+        "research/guides/finite-opposite-projection.md"
       ]
     },
     {
@@ -63286,19 +63290,20 @@
     {
       "id": "OPPOSITE-TWO-DIRECTIONS",
       "status": "proved_under_stated_hypotheses",
-      "statement": "欠ける位置があれば射影像は6以下、射影核は零か二次元である。",
+      "statement": "行列式比が1と異なり位置3に第三印がないとき、順序を選べば射影像は6次元以下、射影核はちょうど二次元である。",
       "proof": "sections/finite_opposite_nonscalar.tex:lem:opposite-two-directions",
       "dependencies": [
-        "sections/finite_two_mark_four_lines.tex:thm:two-mark-four-trisecants",
-        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
-        "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel"
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel",
+        "sections/finite_opposite_projection.tex:lem:opposite-image-bound",
+        "sections/finite_opposite_projection.tex:lem:opposite-trace-plane"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Position three has no third mark. Uses the linear identities in the earlier proof, not its generic-component contradiction."
+        "scope": "In the selected order trace orthogonality forces dependence of the two commutators."
       },
       "verification": [
-        "research/guides/finite-opposite-nonscalar.md"
+        "research/guides/finite-opposite-nonscalar.md",
+        "research/guides/finite-opposite-projection.md"
       ]
     },
     {
@@ -65362,6 +65367,67 @@
       },
       "verification": [
         "research/guides/finite-trisecant-projection.md"
+      ]
+    },
+    {
+      "id": "OPPOSITE-IMAGE-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対二位置の第三印が異なり位置3に第三印がない場合、異なる二根なら順序を選び射影像は次元6以下で三段目の核は次元8以下。",
+      "proof": "sections/finite_opposite_projection.tex:lem:opposite-image-bound",
+      "dependencies": [
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum",
+        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Simple admissible marks, distinct opposite third marks, ratio different from one and no third mark at position three."
+      },
+      "verification": [
+        "research/guides/finite-opposite-projection.md"
+      ]
+    },
+    {
+      "id": "OPPOSITE-TRACE-PLANE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対二位置の二差で得る階数一の二行列は交換子と跡直交し、交換子が非零なら I,C,D の包に入る。",
+      "proof": "sections/finite_opposite_projection.tex:lem:opposite-trace-plane",
+      "dependencies": [
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-line-sum"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Assume the two rank one differences of the line sum lemma. No invertibility of the commutator required."
+      },
+      "verification": [
+        "research/guides/finite-opposite-projection.md"
+      ]
+    },
+    {
+      "id": "OPPOSITE-PROJECTION-MIXED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "反対二位置の三割線で行列式比が1と異なり交換子が可逆なら、射影次元は73以下。",
+      "proof": "sections/finite_opposite_projection.tex:thm:opposite-projection-mixed",
+      "dependencies": [
+        "sections/finite_opposite_nonscalar.tex:thm:opposite-pair-total",
+        "sections/finite_four_trisecant_bound.tex:thm:four-lines-all-bound",
+        "sections/finite_opposite_projection.tex:lem:opposite-image-bound",
+        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
+        "sections/finite_opposite_projection.tex:lem:opposite-trace-plane",
+        "sections/finite_two_mark_four_lines.tex:lem:two-mark-opposite-kernel",
+        "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
+        "sections/finite_opposite_nonscalar.tex:lem:opposite-two-directions",
+        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling",
+        "sections/finite_opposite_nonscalar.tex:lem:opposite-base-ratio",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Hypotheses of the opposite pair bound, determinant ratio different from one, [C,D] invertible in the given order."
+      },
+      "verification": [
+        "research/guides/finite-opposite-projection.md"
       ]
     }
   ]
