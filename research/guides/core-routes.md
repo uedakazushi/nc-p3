@@ -108,6 +108,8 @@
 
 [四積単位の八乗式と全域上界](finite-four-edges-identity.md)で行列式と極化の階数を確認する。
 
+[単冪二つの行列式と重根の全域上界](finite-four-edges-unipotent.md)で二つの非自明単冪まで重根を閉じる。
+
 [主原稿と台帳の参照網](manuscript-links.md)で、無標識の系も含めた検査を再実行できる。
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
 三つの判定の入口はそれぞれ異なる。[接方向と五関係](infinitesimal-edge-rigidity.md)および[平面点の外積](planar-edge-rigidity.md)で四次余剰の候補を絞り、[一辺定理](finite-edge-rigidity.md)で全て除く。[開集合全体の主束と十二次判定](graph-open-edge.md)でこの復元を使う。[正規化と六成分の接錐](edge-twelve-cones.md)で多項式点の像を調べる。[二符号の判別式](edge-quadric-images.md)で非正規値を識別する。[交代階数2の通過成分](edge-quadric-support.md)は三階数を使う。[交代階数4](edge-quadric-four.md)は共鳴表示と四移動で決める。
