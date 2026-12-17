@@ -1,0 +1,139 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{正規化前の量子表示のファイバーと長さ}
+\label{sec:quantum-graded-lengths}
+通常量子像 $Q_{\rm q}$ 自体で、まず四位置の量子像への射を考える。
+定理\ref{thm:quantum-graded-conductor}の曲線上では四位置側は常に可換点である。
+以下では通常側も四位置側も元の被約像を使い、ファイバーを取った後は被約化しない。
+
+\begin{lemma}[対数座標と導手上の加群]\label{lem:quantum-log-defect}
+曲線の点 $b$ で通常量子像とその正規化の完備環を $A\subset N$ とする。
+係数の基点からの比の対数を
+\[
+        \log(q'_{ij}/q_{ij})=x_i-x_j+z_k-z_l
+        \qquad(ijkl\text{ は偶置換}),\qquad \sum x_i=\sum z_i=0
+\]
+と表す。$B$ を係数の置換安定群、$c=(1,1,1,-3)$ とすると
+$N=k[[x,z]]^B$ であり、次が $A$ 加群の完全列である。
+\[
+ 0\longrightarrow A\longrightarrow N
+ \xrightarrow{\partial} L=k[[t]]\longrightarrow0,\qquad
+             \partial f=[v^2]f(tc,vc).
+\]
+$A$ は $f(tc,0)$ で $L$ に作用する。
+全ての閉点でこの曲線上の $A$ の深さは2である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:quantum-graded-conductor}のグラフ座標への変換は各対数に
+$-\tanh(s/2)$ を施す。上の二変数への制限では三文字間の巡回係数は
+すべて $4v$、残る文字への係数はすべて $4t$ となるから、
+二母数は独立に一次部の非零な奇級数で置換される。
+従って二次係数の消滅条件は保存される。互換により一次係数は常に零である。
+全射性も同定理から従う。$N$ は正則環の有限群不変環で深さ6である。
+実際、母数列は正則環でも母数列で、平均による直和因子に正則性が降りる。
+$L$ は曲線上で深さ1なので深さ補題を使えばよい。
+\end{proof}
+
+\begin{theorem}[可換点上の埋込部分]\label{thm:quantum-embedded-curve}
+補題\ref{lem:quantum-log-defect}の設定で、
+四位置の可換点の極大イデアルを $\mathfrak a$ とし、
+正規化が誘導するファイバーの環の射を取る。
+$\eta=[b=1]$ と書くと、次の完全列がある。
+\[
+ 0\longrightarrow k^{3\eta}
+ \longrightarrow A/\mathfrak a A\longrightarrow N/\mathfrak a N
+ \xrightarrow{\partial} L\longrightarrow0 .
+\]
+左端の像は平方零である。$A/\mathfrak a A$ の深さは $b=1$ なら0、
+それ以外では2である。曲線の外では正規化と同じである。
+\end{theorem}
+\begin{proof}
+対数において面値は $4z$、中山固有値の基点からの比は対数を取ると $4x$ である
+（定理\ref{thm:quantum-spectral-degree}）。
+補題\ref{lem:quantum-face-coinvariant}と定理\ref{thm:quantum-normal-length}に従い、
+$z$ の三座標を $u_1,u_2,u_3$ とする。基底は
+$(1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1)$ である。
+平方の基本対称式を $e,f,g$ とし、平方の差積と三座標の積を掛けて $J$ とする。
+$N$ 上では
+\[
+               \mathfrak a N=(e^2,f,g,J)N
+\]
+である。$A$ 上でもこの四式を使いたいが、
+例えば $ef$ は四位置側の極大イデアルに入りながら $e$ は $A$ に入らない。
+そこでまず四式の生成するイデアルを $I$ として計算する。
+
+四式は導手に入るので $IN\subset A$ であり、
+$IN/IA$ は $L^4$ を四式の $N$ 上の関係の係数の $\partial$ 像で割ったものになる。
+実際、四式による $N^4\to IN$ で $A^4$ の像を除けばよい。
+関係の最初の三成分はすべて $\partial$ で零になる。
+$z$ 次数2の係数が関与する総次数は6と8であり、
+この範囲で $J$ は現れない。最初の三式は $z$ の正則列なので
+関係はKoszul関係で生成され、係数に次数2は現れない。
+ここでは不変式を取る前の級数環で調べれば十分である。
+
+一方、$A$ における $\mathfrak a A$ の生成元は四式とその $e$ 倍の計八式で足りる。
+実際、四位置側で二次項のない不変級数は定数を除くと四式で割り振れ、
+係数のうち $e$ の定数倍以外は再び二次項のない不変級数である。
+$\partial e=3$ なので、追加の四式は $L^4$ の各成分から
+$C=\{a(tc,0):a\in A\}$ を除くことに対応する。
+$b\ne1$ なら $C=L$、$b=1$ なら $C=k[[t^2,t^3]]$ である。
+従って後者の場合にだけ各成分に $t$ が残り得る。
+
+第四成分の $t$ は関係で消える。実際
+\[
+                 H=\sum_i x_i(z_i^2-e)
+\]
+は置換不変で $\partial H=-24t$ である。
+$z_i^2-e$ は相異なる二つの $u_j$ の積の線型結合なので、
+補題\ref{lem:quantum-face-coinvariant}のソクル計算から
+$HJ\in(e^2,f,g)N$ である。係数の不変性は平均で確保できる。
+これで核が決まった。積については $(IN)^2\subset IA$ を使う。
+
+$N/\mathfrak a N$ は三次元で深さ3である。実際、
+$z$ 側の長さ91の環に $x$ の三変数を加え、$B$ 不変式を取ればよい。
+$x$ の対称な母数列は直和因子にも正則である。
+よって $L$ への全射の核は深さ2である。左端の加群が非零なら
+それは有限長なので全体の深さは0になる。曲線外は
+定理\ref{thm:quantum-graded-conductor}から従う。
+\end{proof}
+
+\begin{theorem}[元の二つの像での同時指定]\label{thm:quantum-actual-length}
+四位置量子像と中山スペクトルの積への $Q_{\rm q}$ からの有限射について、
+定理\ref{thm:quantum-spectral-length}の正規化前の底に対する式は次の表だけ修正する。
+ここで面値はすべて1、スペクトルは $(b,b,b,b^{-3})$ の順序を忘れたものである。
+局所長は導手曲線上の点で示す。
+\[
+\begin{array}{c|cc|cc|c}
+ &|E|&|B|&\text{正規化上}&\text{元の局所長}&\text{元の総長}\\ \hline
+ b^4\ne1&6&6&91&92&1457\\
+ b^4=1,\ b\ne1&24&6&364&366&1458\\
+ b=1&24&24&91&96&1461
+\end{array}
+\]
+平坦域は変わらない。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:quantum-log-defect}でさらにスペクトルを固定する。
+スペクトルの局所母数三式を $P$ と書く。$E=S_3$ なら単独欄の対数と
+他の三欄を中心化した二次、三次の冪和、$E=S_4$ なら次数 $2,3,4$ の冪和を取れる。
+$PL=t^rL$ とすると $r$ はそれぞれ1と2である。
+
+$N'=N/\mathfrak a N$、$A'=A/\mathfrak a A$ とし、$A'$ の $N'$ での像を $U$ とする。
+$P$ は $N'$ 上正則列なので $0\to U\to N'\to L\to0$ に対する
+Koszulホモロジーの完全列から
+\[
+ \operatorname{length}(U/PU)
+ =\operatorname{length}(N'/PN')-r+2r,\qquad
+ H_1(P;U)\simeq H_2(P;L).
+\]
+実際 $L$ 上では三式を可逆変換で $(t^r,0,0)$ にできる。
+さらに定理\ref{thm:quantum-embedded-curve}の核 $k^{3\eta}$ は
+$P$ で割っても全て残る。$z$ 次数を見ると、この核は次数6と8にあり、
+$H_1(P;U)$ は次数2に集中するから、接続写像は零である。
+ここで $\partial$ の行き先 $L$ に次数2を付け、$P$ は次数零とした。
+従って補正は $r+3\eta$ である。
+
+
+スペクトルの三重以上の値が $b$ を決めるので
+各総長には一度だけこれを加える。正規化側の総長は $384\cdot91/24$ で、
+補正は一般次数より長いところだけで起こる。
+\end{proof}
