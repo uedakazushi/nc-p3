@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2603。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2604。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限固定部分が局所完全交叉となる条件は長さが五以外であること。固定長五の環は三型で、印の固有直線と台の二切断を同じ跡零自己準同型で記述した。
+
+[固定長五の二切断](../guides/fixed-five-trace.md)。
 
 一次元点グラフで固定部分が正次元なら、接次元三の高々二点で二次までを調べてWalsh・反射の和集合への所属を判定。四次小行列式と長さ二十七以下の有限環で全次元の判定ができる。
 
