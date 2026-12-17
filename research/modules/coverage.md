@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2556。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2557。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+交代階数2の二次因子型の全AS点で通過成分を三階数と交代項から決定した。多項式点での階数一の補正の錐には、六成分の交叉イデアルがPoisson側の線型写像からそのまま引き戻される。
+
+[交代階数2の通過成分](../guides/edge-quadric-support.md)。
 
 十二次像でグラフ開集合から来る非正規値の閉包は二つの14次元成分の和で、交叉は滑らかな13次元である。共通判別式で全AS値を識別し、頂点での正規化の一次不足100とPoisson六成分に共通の二次関係35本を決定した。
 
