@@ -1,0 +1,95 @@
+# 十七成分と全点分類の証明を検査する順序
+
+以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
+三つの判定の入口はそれぞれ異なる。
+
+* **候補の認識**では [0](../../sections/frobenius_tensor.tex) の三条件で標準有限Frobenius四窓を復元する。ここではまだ全次数の正則性を得ない。
+  ASなら [1](../../sections/all_as_semistability.tex) により両側評価の階数が3以上である。
+  逆に二切断が定階数6の段階で [片側の評価](../../sections/one_sided_cubic_test.tex) から両側の評価と同じ点スキームを得る。相対版では七次小行列式の消滅を剰余体だけで確認してはならない。
+* **正次元の辺**では [2](../../sections/positive_rank_recognition.tex) の十分性を有限Frobeniusの仮定から使う。曲線の印を除いた後、五次は整局所完全交叉、六次は低次の印、七次は三文字の交換子で処理する。
+  [復元前の判定](../../sections/graph_cubic_automatic.tex) では先にグラフと三次・四次交差を確立する。
+* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。
+  [4](../../sections/finite_rank_recognition.tex) の両対称の分岐と四次中心切断で有限判定を得る。
+  [5](../../sections/positive_rank_recognition.tex) は二領域の合成、[6](../../sections/global_as_orbits.tex) は別の認識式と開性を与える。有限次数での経路次元の一致だけでASとはしていない。
+
+## 成分、軌道、周期を分離する
+
+[7](../../sections/seventeen_global_cover.tex) の被覆は2と3を使う。
+[楕円五次](../../sections/quintic_excess_directions.tex) の有限AS閉点の稠密性は
+[Walsh有限側の開性](../../sections/main_regular_specialization.tex) で足りる。
+閉点の有無を一般点の全次数正則性だけから推論しない。
+被覆から成分の個数へ進むには [生成点の議論](../../sections/global_component_coverage.tex) と相異性の証人が必要である。
+
+[8と9](../../sections/global_as_orbits.tex) は7を使わず全点を区別する。
+次数を揃えた核が軌道閉包そのものを復元し、既約閉包には稠密な軌道が一つしかない。
+閉包内の閉軌道の一致で代用しない。通常表示には [一移動構造](../../sections/four_window.tex) を選び直し、
+一行列で作用する六関係のPlücker点の軌道を取る。射影一移動の四乗を恒等に固定しない。
+
+10で成分別の所属と一般周期を得る。[11と12](../../sections/higher_incidence.tex) は
+指定外成分を除いた所属集合と周期の組61通り、交叉と分解で閉じた64閉集合を別々に扱う。
+[13](../../sections/class_coordinates.tex) が通常類の全逆像も含む共通の座標表示を与える。
+通常側の最大次元と最大成分数を使う場合は [内部証明](../../sections/minus_proportional_exclusion.tex) を併用する。
+固定as4での通常成分の全内訳の照合はこの経路の外にある。
+
+## 再現
+
+[二十五入口の検査](dihedral-recovery.md) 末尾のPython本体に次を続け、同じ環境で実行する。
+末尾の各行は入口番号、ラベル、到達節点数、辺数、到達した他の入口番号を示す。
+各入口を含め、同じ節点は一度だけ数える。
+参照先でどの結論だけを使うかによって実際に必要な証明範囲はさらに狭くなる。
+検査は同ガイドに定義した辺の到達可能性に限る。暗黙の依存の網羅、各補題の真偽、外部出典の再証明は含まない。
+
+```python
+def closure(*roots):
+    seen=set()
+    q=list(roots)
+    while q:
+        k=q.pop()
+        if k not in seen:
+            seen.add(k)
+            q.extend(edges[k])
+    return seen
+key=['thm:frobenius-tensor-reconstruction','thm:all-as-semistable','thm:positive-rank-recognition','lem:finite-pair-direct','thm:finite-rank-recognition','cor:all-rank-recognition','thm:global-as-recognition','thm:seventeen-global-cover','thm:global-indexed-parameters','cor:global-graded-parameters','thm:global-component-parameters','thm:exact-support-periods','cor:sixty-four-closures','thm:class-coordinates']
+for i,k in enumerate(key):
+    c=closure(k)
+    print('key',i,k,len(c),sum(len(edges[j]) for j in c),[j for j,x in enumerate(key) if x in c and x!=k])
+
+def excludes(source,*omit):
+    assert not (closure(key[source]) & {key[i] for i in omit})
+excludes(1,2,3,4,5,6,7)
+excludes(2,3,4,5,6,7)
+excludes(3,2,4,5,6,7)
+excludes(4,2,5,6,7)
+excludes(6,7)
+excludes(7,4,5,6,8,9,10,11,12,13)
+excludes(8,7,10,11,12,13)
+excludes(9,7,10,11,12,13)
+excludes(11,12)
+excludes(12,11)
+assert {key[2],key[3]} <= closure(key[7])
+assert {key[2],key[4]} <= closure(key[5])
+assert {key[7],key[8]} <= closure(key[10])
+assert {key[9],key[11],key[12]} <= closure(key[13])
+assert 'thm:main-regular-specialization' in edges['thm:quintic-only-walsh']
+assert 'thm:relative-raw-point-graph' in edges['thm:raw-positive-automatic']
+assert 'cor:raw-tensor-recognition' not in closure(key[7])
+print('PASS routes')
+```
+
+```
+key 0 thm:frobenius-tensor-reconstruction 7 6 []
+key 1 thm:all-as-semistable 222 411 [0]
+key 2 thm:positive-rank-recognition 312 627 [0, 1]
+key 3 lem:finite-pair-direct 1760 5177 [0, 1]
+key 4 thm:finite-rank-recognition 1771 5216 [0, 1, 3]
+key 5 cor:all-rank-recognition 1803 5317 [0, 1, 2, 3, 4]
+key 6 thm:global-as-recognition 1805 5327 [0, 1, 2, 3, 4, 5]
+key 7 thm:seventeen-global-cover 1904 5747 [0, 1, 2, 3]
+key 8 thm:global-indexed-parameters 1809 5336 [0, 1, 2, 3, 4, 5, 6]
+key 9 cor:global-graded-parameters 1810 5339 [0, 1, 2, 3, 4, 5, 6, 8]
+key 10 thm:global-component-parameters 1923 5830 [0, 1, 2, 3, 4, 5, 6, 7, 8]
+key 11 thm:exact-support-periods 2060 6602 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 12 cor:sixty-four-closures 2057 6581 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 13 thm:class-coordinates 2124 6863 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+PASS routes
+```
