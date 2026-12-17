@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2551。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2552。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限Walsh成分から非AS因子を全て除けば延長した五中心は全ての薄い指標で基点を持たない。単純表現の特殊化の強連結性と各頂点次元3以下での四文字跡の有界性を用いる。
+
+[薄い基点](../guides/finite-thin.md)。
 
 有限Walsh成分の全AS点で隅の四次の被約跡は点環への評価を経由し、薄い中心指標のスキーム像は射影四空間を張る。非AS因子を除けば五中心とこの分解は延びる。既知四因子の一般点も評価階数5を満たす。
 
