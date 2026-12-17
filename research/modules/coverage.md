@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2599。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2600。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一次元点グラフで固定部分が有限または純部分上の接次元が二以下なら、純部分の一固定点の二次までで四移動の恒等性を判定。接次元二以下で微分だけでは見逃す共点三直線の全添字類は三次元アフィン空間。
+
+[一固定点の二次判定と例外族](../guides/fixed-point-jets.md)。
 
 一次元点グラフで純部分上の接次元が二以下なら、制限階数条件を満たす純部分の一固定点で微分が恒等であることと、四移動の恒等性が同値。周期が1を超える場合の負成分も局所検出。
 
