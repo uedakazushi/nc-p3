@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2567。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2568。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常同型と軌道特殊化は最高直線の四次表示で分離次数4^15以下。一辺の十二次式と通常の関係の外積には階数一での消滅を使い、安定群の次数を含めた軌道次元別上界を得る。
+
+[分離次数](../guides/orbit-degree-bounds.md)。
 
 三検査の開集合で長さ8の四元商が標準次元なら、ASかつ四元商有限であることは一始点の長さ5、6、7のいずれか一つで相補長との積が片側に共通核を持たないことと同値。不合格時には長さ1から11に限られる自己双対両側イデアルがある。
 
