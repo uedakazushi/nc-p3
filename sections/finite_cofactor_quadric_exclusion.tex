@@ -1,0 +1,206 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二次錐の頂点と全余因子の最大公約因子}
+\label{sec:finite-cofactor-quadric-exclusion}
+
+定理\ref{thm:finite-cofactor-no-plane}の四辺有限・両反対非同定AS窓で
+残った既約二次式 $f$ を扱う。定理\ref{thm:finite-no-integral-quadric-divisor}
+の因数分解は、印の埋込み次元の仮定を使う前に、二つの表示のいずれかを与える。
+点環を $B$、入力と反対位置の座標を $x,w$ とし、$N|_X=ww^{\mathsf t}$ とする。
+
+\begin{lemma}[短い商の余法加群]\label{lem:finite-short-conormal-unit}
+$S=k[[u,v,t]]$、極大イデアルを $\mathfrak n$、
+$D=S/J$ を長さ4以下、埋込み次元2以上の局所環とする。
+ある $D$ 線型写像 $J/J^2\to D$ が $J\cap\mathfrak n^2$ の元を
+単元へ送るなら、$D$ は長さ4の平面的な完全交叉である。
+このとき $J$ は一次部が非零の一式と、残る二変数の独立な二次式二本で
+形式座標変換後に生成される。
+\end{lemma}
+\begin{proof}
+埋込み次元3なら $J=\mathfrak n^2$ である。
+任意の二次単項式 $ab$ に対して $c\ne a$ なる変数を使い
+$c(ab)=a(cb)$ とすれば、一次独立性により $ab$ の像は極大イデアルに入る。
+埋込み次元2なら $t\in J$ とでき、$\mathfrak n^2$ 内の元では
+$t$ の係数は単元にならない。長さ3では残る二変数に同じ議論を使える。
+長さ4で二次積対合の階数が1なら $J=(t,u^2,uv,v^3)$ と取れる。
+$v(u^2)=u(uv)$ と $v^2(uv)=u(v^3)$ からやはり全ての二次以上の生成元の像は
+非単元である。残る階数2なら $J=(t,u^2,v^2)$ となる。
+これらの二次式の選択は極大イデアルの三乗が既に零なので厳密である。
+\end{proof}
+
+\begin{theorem}[対称積表示の全点排除]\label{thm:finite-split-all-exclusion}
+既約二次式 $f$、一次列 $v$、定数対称行列 $C$ について
+$N=xv^{\mathsf t}+vx^{\mathsf t}+fC$ とは書けない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:finite-split-quadric-divisor}の等号までの議論を使う。
+$E=(w\wedge x)$ とすれば、$\operatorname{rank}C=3$ で
+\[
+ E^2=(f),\qquad \dim B/E=4,\quad
+ \dim E/E^2=10,\quad \dim (f)=6,\quad \dim fE=2 .
+\]
+特に乗法 $B/E\to(f)/fE$ は同型である。
+補題\ref{lem:finite-planar-four-conormal}を使う。$B/E$ の台にある印が全て埋込み次元2以下なら
+その局所因子だけに同補題を使って矛盾する。従ってこの台の上に埋込み次元3の印 $p$ がある。
+そこで $f\in E^2$ なので一次部は零、すなわち $f$ は $p$ を頂点とする
+二次錐である。これ以外の $B/E$ の台では埋込み次元は高々2である。
+
+$p$ で $S=\widehat{\mathcal O}_{\mathbb P^3,p}$、$B_p=S/I$ と置く。
+$I\subset\mathfrak n^2$ は三生成の完全交叉である。
+$x$ を消す三行を束の基底として選び、行列 $R$ に並べる。
+$z=Rw$、$P=RCR^{\mathsf t}$ とすれば
+\[
+               E_p=(z_1,z_2,z_3),\qquad zz^{\mathsf t}=fP .
+\]
+$P_0=P(p)$ は非零である。$z$ の微分の像を $W\subset k^3$、
+$k_0=\dim W$ と書く。まず $k_0\ge2$ を考える。
+$z$ の一次部の二次積は $\binom{k_0+1}2$ 次元を張り、
+$f$ の二次部を引いて失うのは高々一次元である。
+$I$ の二次部は三次元以下なので $k_0=3$ は不可能である。
+$k_0=2$ では $f$ の二次部は階数3ゆえ二変数の積の包に入らない。
+従って $P_0$ は $\Sym^2W$ に入る。そうでなければ四次元の関係を得る。
+
+このとき $z_1,z_2$ の一次部を独立に、$P_{11}$ を単元にできる。
+第一行に直交するよう残りを取り直してもこの独立性は保たれる。
+$S$ への持上げで
+\[
+        z_1^2-fP_{11},\qquad z_1z_2,\qquad z_2^2-fP_{22}
+\]
+は独立な二次部を持つので $I$ の最小生成系をなす。
+第一、第三式で割った環で $z_1z_2$ は非零因子である。
+従って $B_p$ で $\operatorname{Ann} z_1=(z_2)$ であり、
+$z_1 z_3=0$ から $E_p$ は二生成である。
+$p$ での余法加群の長さは $2\dim B_p/E_p$ 以下となる。
+ここで $\dim B_p/E_p\ge2$ なので他の局所商の長さの和は高々2である。
+他の各商は曲線状で周囲の埋込み次元は2以下だから寄与はその長さの二倍以下であり、
+合計10に届かない。
+
+残る $k_0\le1$ では $P_0\notin\Sym^2 W$ である。
+実際、階数1であれば $C$ の根基 $ka$ について $a^{\mathsf t}x(p)=0$ が必要である。
+さもなければ $x(p)$ を消す三空間への制限は非退化となる。
+そこで $R$ の一行を $a^{\mathsf t}-(a^{\mathsf t}x)e$、$ex=1$ と取る。
+$P_0$ の対応行は零だが、対応する $z$ の一次部は非零である。
+実際 $N e^{\mathsf t}$ にこの行を掛けると、$ew$ は単元であり、
+$f$ は二次以上なので、一次部は単元倍を除き
+\[
+                 a^{\mathsf t}v-(a^{\mathsf T}x)ev
+\]
+の一次部となる。$a^{\mathsf t}v,a^{\mathsf t}x$ は前記対称積の定理の
+証明で独立であり、ともに $p$ で零だからである。
+従って $W$ が一次元でも $P_0$ の像直線と一致しない。
+
+よって $\beta$ が $W$ を消し $\alpha P_0\beta^{\mathsf t}\ne0$ となる行
+$\alpha,\beta$ を取れる。$E_p/E_p^2$ に $\alpha z$ を掛けて
+$(f)/fE$ の局所因子へ送ると、$\beta z$ は単元倍の $f$ に写る。
+$J$ を $E_p$ の $S$ での逆像とすれば、$\beta z$ は $\mathfrak n^2$ から来る。
+$J/J^2$ からの全射と乗法同型を通じて補題\ref{lem:finite-short-conormal-unit}
+が使える。従って局所商は長さ4で、$J$ は一次部のある一式と二つの二次式で生成される。
+$f$ の二次部は階数3で、一次部の定める平面上で恒等零ではない。
+ゆえに $f\notin\mathfrak n J$ である。一方 $f\in I+J^2$ だから
+$E_p$ は二生成で、全長4がこの点にあることから再び余法加群の長さ10に反する。
+\end{proof}
+
+\begin{lemma}[二列の一致の全点排除]\label{lem:finite-two-columns-all}
+補題\ref{lem:finite-two-square-columns}の結論は、印の局所埋込み次元に
+制限を付けずに成立する。
+\end{lemma}
+\begin{proof}
+同補題の最後の母線との交叉を数える直前までは、局所埋込み次元の仮定は要らない。
+従って滑らかな場合は同じ証明で済み、二次錐の場合は頂点を $p$、
+固定母線を $L$、一般の他の母線を $L'$ として
+\[
+        6\le\operatorname{length}(X\cap(L\cup L'))
+        \le \operatorname{length}(X\cap L)+\operatorname{length}(X\cap L')
+        \le6
+\]
+となる。最後は系\ref{cor:finite-no-four-on-line}である。
+一般母線は頂点以外の印を避けるので、頂点だけで長さ3を切る。
+従って $p$ での $X$ の各局所方程式の次数2以下の各斉次部分は
+全母線の方向で消える。ゆえに全ての母線が頂点でちょうど長さ3を切り、
+どの母線にも他の印はない。
+
+局所方程式の三次部分を方向の滑らかな円錐曲線に制限すると、
+共通零点のない $\mathcal O_{\mathbb P^1}(6)$ の線型系を得る。
+共通零点があればその母線で長さ4以上となるからである。
+従ってこの系の射は定数でなく、固定方向と一般方向での評価は独立である。
+二直線の和の完備局所環 $k[[s,t]]/(st)$ で、
+局所方程式の像は $(s^3,t^3)$ に入り、その二つの先頭係数は全空間を張る。
+中山の補題により生成イデアルは $(s^3,t^3)$ である。
+従って交叉長は $1+2+2=5$ であり、矛盾する。
+\end{proof}
+
+\begin{lemma}[三変数の二次式の制限]\label{lem:finite-vertex-restriction}
+三変数の二次式の三次元空間 $W$ について、一次式 $h$ を一般に取る。
+$W$ の各元に共通する一次因子がないならば、$h=0$ への制限の階数は3である。
+\end{lemma}
+\begin{proof}
+階数が落ちれば一般の $h$ は $W$ 内の非零な二次式を割る。
+一つの二次式の一次因子は有限個なので、可約な二次式だけで
+$\mathbb P W$ の二次元を使う。従って全てが退化する。
+独立な二平方の和は階数2なので、階数2の元を取れて、これを $uv$ とする。
+任意の $q\in W$ について $uv+tq$ の行列式を変数 $u,v,z$ で取る。
+$t$ の一次係数から $q$ の $z^2$ 係数が零、二次係数から $uz,vz$ の係数の積が零である。
+従って全空間で一方が消え、例えば $q=q_0(u,v)+cuz$ と書ける。
+$c$ が恒等零なら $W$ は二変数の全二次式で一般の制限は単射である。
+そうでなければ $q$ 自身の行列式から全ての $v^2$ 係数が零となり、
+共通因子 $u$ が生じる。いずれも矛盾である。
+\end{proof}
+
+\begin{lemma}[十九次の場合の頂点での初期式]\label{lem:finite-vertex-initial}
+定理\ref{thm:finite-wedge-nineteen-only}の十九次の場合を仮定する。
+命題\ref{prop:finite-nineteen-quartic}、\ref{prop:finite-nineteen-integral}の
+既約四次式 $G$ は命題\ref{prop:finite-pencil-polar}により一点 $p$ を頂点とする錐である。
+$p$ が接次元3の印なら、$p$ を通る一般平面が $p$ で $X$ に切る長さは3である。
+\end{lemma}
+\begin{proof}
+$S=\widehat{\mathcal O}_{\mathbb P^3,p}$、$\mathfrak n$ をその極大イデアル、
+$I$ を $X$ のイデアルとする。$I\subset\mathfrak n^2$ で、
+三元 $F_i$ の正則列で生成される。
+$G\in I$ の $I/I^2$ における三係数は全て
+$\mathfrak n^3(S/I)$ に入る。実際、二独立一次式 $l_1,l_2$ について
+$l_iG\in I^2$ だから、係数は $(l_1,l_2)$ に殺される。
+この零化部分は命題\ref{prop:finite-pencil-polar}によって
+$G$ の偏導関数で線型に張られる。点環は局所因子の直積なので
+この主張は $p$ への制限後も成立し、三次切断の自明化は単元倍しか変えない。
+頂点での偏導関数は全て三次以上である。
+
+従って $G\in I^2+\mathfrak n^3 I\subset I^2+\mathfrak n^5$ となる。
+頂点を原点とするアフィン座標で $G$ は斉次四次式だから、$F_i$ の二次部の
+包 $W$ の元の二項積で張られる。$\dim W\le2$ なら二元二次式の分解により
+$G$ が可約となる。共通一次因子も同じ理由でない。
+従って補題\ref{lem:finite-vertex-restriction}で一般平面上の二次部は
+全二次式を張る。平面上のイデアルは中山の補題で極大イデアルの平方となる。
+\end{proof}
+
+\begin{theorem}[全点での余因子の有限性]\label{thm:finite-all-cofactor-finite}
+四辺有限・両反対非同定の全AS窓の各位置で、余因子は共通因子を持たず、
+階数2以下の軌跡 $Z_N$ は零次元である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:finite-cofactor-no-plane}で残る既約二次式には
+定理\ref{thm:finite-no-integral-quadric-divisor}の証明の
+二次曲面上の分解を使う。外二乗の原始分解のスカラーが平方の場合は
+定理\ref{thm:finite-split-all-exclusion}、平方でない場合は
+補題\ref{lem:finite-two-columns-all}で除かれる。
+これで共通因子はない。
+
+一次元の場合、定理\ref{thm:finite-wedge-nineteen-only}から
+二重化を含む次数19の純曲線を得る。
+命題\ref{prop:finite-nineteen-quartic}の一次式行列 $U$ の三次小行列式は
+長さ13の部分 $Y\subset X$ で消える。三次評価からその包は七次元以下である。
+命題\ref{prop:finite-nineteen-integral}と補題\ref{lem:finite-nineteen-inverse}により
+$U$ は三変数で書ける。この三変数の共通零点は既約な $\det U$ の頂点 $p$ である。
+また三次小行列式の包は七次元に等しい。実際、同補題の証明で
+一般直線上の対角四次元と、連結なグラフの全域木から得る微分の
+非対角三次元までは三変数でもそのまま使える。
+
+従って $V_p$ を $p$ で消える一次式の空間とすれば
+$\Sym^3 V_p$ の $Y$ での評価階数は $10-7=3$ 以下である。
+系\ref{cor:finite-vertex-direct}の証明の通り、
+一般の $h\in V_p$ による残余で独立な三本の $\Sym^2 V_p$ の元が消える。
+補題\ref{lem:finite-vertex-net}より残余長は9以下である。
+よって $p$ での一般平面切断長は $Y$ だけでも4以上である。
+$p$ での $Y$ の埋込み次元が2以下なら同系の証明末尾で矛盾する。
+そこでは $p$ の局所環にだけ次元仮定を使っている。
+埋込み次元3なら $X$ でも3であり、補題\ref{lem:finite-vertex-initial}で
+平面切断長が3に限られて矛盾する。最後に $X\subset Z_N$ なので空ではない。
+\end{proof}
