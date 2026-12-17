@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2615。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2616。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+十七成分の安定域で通常商の忘却射は有限。任意の既約部分で通常類の合流と到達不能な類を有限群から決定し、全ファイバーの局所環は固定部分を定めた後で五百七十五次までの計算に帰着した。
+
+[全安定点の忘却射と有限打切り](../guides/stable-graded-jets.md)。
 
 滑らかな二次曲面の近傍で通常商の忘却射と各添字保持類上の全通常表示を決定。両積非零の分岐では四類が二類に合流し、別の二類が現れ、各長さは三、三、一、一。
 
