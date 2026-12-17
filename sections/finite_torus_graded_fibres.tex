@@ -1,0 +1,181 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{四辺有限な窓の全通常表示と正次元安定群での三つの型}
+\label{sec:finite-torus-graded-fibres}
+この節の $H$ は射影四位置安定群、$T$ はその恒等成分である。
+通常表示を与える一移動には、定理\ref{thm:finite-projective-graded-fiber}の
+一移動の逆写像を使う。従って文字を位置 $j$ から $j-1$ に送る。
+共役の同値関係と中心化群は逆写像に取っても同じである。
+
+\begin{proposition}[有限群での計算]\label{prop:finite-torus-discrete}
+四辺有限で $H$ が有限なら、系\ref{cor:tensor-flags-count}を自己比較と一移動の
+比較に使って $H$ と一移動の集合 $M$ を求める。忘却ファイバーは
+$M$ の $H$ 共役類である。個数は
+\[
+           \frac{1}{|H|}\sum_{h\in H}|\{m\in M:hm=mh\}|
+\]
+であり、定義体上の四則演算と零判定及び整数演算だけで求まる。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:finite-projective-graded-fiber}と固定点平均による。
+数の計算では両方の比較で終域の旗だけでなく始域の旗も全て取る。
+各一致で定理\ref{thm:tensor-flags-normal}の十二列は階数12であり、
+Smith標準形で解く $x^n=a$ は $a\ne0$ なので有限エタール環で扱える。
+消去を戻して得た同型の行列を各位置で先頭非零項により割る。
+全ての旗の組にわたるこれらの行列成分が生成する部分代数を取れば、
+同じ射影同型は一度だけ数えられる。自己比較と一移動比較の二つの環の
+テンソル積上で、位置のずれを含む二つの積の各位置での比例を課す。
+商の次元が分子、自己比較の環の次元が分母となる。
+\end{proof}
+
+\begin{lemma}[一移動と真の中山]\label{lem:finite-torus-linear}
+左巡回の一移動 $Y$ の線型持上げが位置 $j$ に $A_j$ を使い
+$Yw=\rho w$ とする。$L=A_1A_2A_3A_0$ と置けば、
+対応する通常表示の一次中山は $-\rho L^{-1}$ である。
+射影graded自己同型群は $C_H(Y)$ である。
+\end{lemma}
+\begin{proof}
+位置1から3を $A_1,A_1A_2,A_1A_2A_3$ で位置0に運ぶ。
+四辺は同じ六関係に移り、左巡回に続き最後の位置にだけ $L$ を掛けると
+最高テンソルが $\rho$ 倍になる。よって右巡回を $\tau$ とすれば
+$\tau w=\rho^{-1}(L\otimes I^{\otimes3})w$ である。
+補題\ref{lem:top-character-spectral-twist}の規約で主張を得る。
+持上げを変えると $\rho,L$ は同じ倍率を受ける。
+射影的に可換な四位置自己同型は移送後に全位置で同じ射影変換になり、
+逆に通常の自己同型は反復して一移動と可換になる。
+実際、位置0での通常自己同型は全位置で反復でき、
+定理\ref{thm:universal-edge-extension}と一端での忠実性
+（系\ref{cor:universal-edge-fibers}）により射影延長は一意である。
+\end{proof}
+
+\begin{theorem}[正次元の場合の全ファイバー]\label{thm:finite-torus-three}
+四辺有限で $\dim H>0$ とする。以下の点と直線の非交和は
+通常graded同型類を与える。$t\in k^\times$ とし、表の直線は
+記載した関数の値でパラメータ付ける。中山は共役を除いて示す。
+\begin{enumerate}
+\item 定理\ref{thm:simple-weight-finite-windows}第一族の共通点 $w_*$ 以外では空である。
+第二族の $b\ne1/2$ では一点で、中山は $-I$ である。
+\item 共通点 $w_*$ では中山 $-I$ の一点と、
+\[
+     t+t^{-1},\qquad
+     \nu=-\operatorname{diag}(t^6,t^2,t^{-2},t^{-6})
+\]
+の一直線である。
+\item 定理\ref{thm:double-middle-finite-windows}の全有限母数では
+中山 $-I$ の相異なる二点と、$e=0,1$ で区別する二直線
+\[
+     t^2+t^{-2},\qquad
+     \nu=\operatorname{diag}(t^4,1,1,t^{-4})
+\]
+である。特に中山 $I$ は各直線上で二類ずつある。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:finite-no-additive}で $T$ は一次元トーラスで、
+この列挙は全ての場合を尽くす。共通の文字重みを $d=(0,1,2,3)$ または
+$(0,1,1,2)$ とし、四位置共通の $\operatorname{diag}(t^{d_j})$ を
+$\lambda(t)$ と書く。$S$ は補題\ref{lem:finite-inverting-shifts}の
+一移動とする。重みを反転し、線型に $S^4=1$ かつ $Sw=w$ である。
+以下の行列計算を \path{research/guides/finite-torus-graded-fibres.md} に載せる。
+
+第一族は共通点以外で周期4である。第二族では
+命題\ref{prop:finite-torus-period-all}の安定群の計算により
+$b\ne1/2$ なら $H=T$ である。従って $TS$ は二乗写像の全射性で一共役類である。
+共通点では重みを保つ群も $T$ である。実際、重みが相異なり、
+定理\ref{thm:simple-weight-finite-windows}の十二主元の格子は飽和である。
+ここで左巡回前の位置2の文字0に2、位置3の文字0に $1/2$ を掛け、
+他は変えず左巡回する一移動を $F$ とする。これは
+定理\ref{thm:torus-fiber-periods}の共通点の右巡回の逆である。
+$Fw=w$、$F^4=1$ で $F$ は $S$ と射影的に可換であり、
+$R=FS^{-1}$ は射影対合となる。$R$ は重みを反転し、
+$H=T\sqcup TR$ である。従って $TS$ は一類、
+$TF$ では $t\mapsto t^{-1}$ だけが働く。$F$ は重みを保ち
+$\lambda(t)$ は最高テンソルを $t^6$ 倍するから、
+補題\ref{lem:finite-torus-linear}で表の中山を得る。
+
+中央二重の場合は $a=\alpha$、$s^2=a$ とし、
+$D$ を全位置で文字2のみの符号を変える対合とする。
+命題\ref{prop:finite-torus-period-all}の証明から重みを保つ群は
+$T\sqcup TD$ である。重みを反転する $R$ を、各位置で
+次の行の倍率を文字に掛けてから $(03)(12)$ で置換する写像とする。
+\[
+ \begin{pmatrix}
+ 1&1&a&a\\1&a&a&a^2\\1&a&1&a\\1&1&1&1
+ \end{pmatrix}.
+\]
+$Rw=a^2w$ で $R^2$ は各位置でスカラーである。従って $H$ は
+$T,D,R$ で生成される。$c=-s^3/(a-1)^2$ とすると射影的に
+\[
+ RDR^{-1}=\lambda(-1)D,\qquad DS=SD,\qquad RS=\lambda(c)SR .
+\]
+実際、最後の二つの積の倍率の比は各位置で文字0の値で割ると
+$(1,c,c,c^2)$ であり、積は文字重みを保つ。$u^2=c$ として
+$S'=\lambda(u)S$ と置けば $S'$ は $R,D$ と射影的に可換である。
+$F=RS'$ と置く。$H/T$ は四元群で一移動による作用は自明である。
+よって各 $TD^eS'$ は共役で一類になり、二つは異なる。
+$TD^eF$ 上で $D$ は $t\mapsto-t$、$R$ は $t\mapsto(-1)^e/t$ を与える。
+これで二直線を得る。実際、逆数による同一視は和で、
+符号も許す場合は二乗の逆数との和で尽くされる。
+
+負の向きの各類は $D^eS$ で代表でき、$D$ は線型にも $S$ と可換で
+最高テンソルを固定するので中山は $-I$ となる。
+正の向きについて、まず $D^eRS$ の最高倍率は $a^2$、
+位置0での四乗は
+\[
+             -a^2\operatorname{diag}(c^{-2},1,1,c^2)
+\]
+である。ここで $D^eF$ への変更は射影的に左から $\lambda(u^{-1})$ を掛ける。
+さらに $\lambda(t)$ を掛けたとき、$D^eRS$ は重みを保つので
+四乗への因子は $\lambda(t/u)^4$、最高倍率への因子は $(t/u)^4$ である。
+$u^4=c^2$ より表の式を得る。
+\end{proof}
+
+\begin{corollary}[射影graded自己同型群]\label{cor:finite-torus-centralizers}
+定理\ref{thm:finite-torus-three}の孤立した各表示の射影graded自己同型群は
+第二族の共通点以外では $C_2$、共通点では $C_2^2$、
+中央二重では位数8の二面体群である。
+各直線上では次の例外を除き $T$ である。
+共通点の直線では $t^2=1$ のとき反転対合が加わる。
+中央二重の直線では $t^4=1$ のとき、
+$t^2=(-1)^{e+j}$ を満たす $j\in\{0,1\}$ に対して
+$T$ を反転する元 $D^jR$ が加わり、その平方は $\lambda((-1)^j)$ である。
+特に $j=1$ ならこの拡大は分裂しない。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:finite-torus-linear}により中心化群を取る。
+単重みでは $S$ と可換な $T$ の元は二捩れで、
+共通点ではこれに $R$ を加える。直線上の判定は逆数の不動点である。
+中央二重の $D^eS'$ では $T$ の二捩れ、$D$ と
+$\lambda(v)R$（$v^2=(-1)^e$）が中心化群を尽くす。
+実際、各 $H/T$ 剰余類で可換条件はトーラス変数の二乗を指定する。
+後二者は対合で交換子は $\lambda(-1)$ である。
+直線上では $D$ 単独はパラメータの符号を変えて固定点を持たず、
+$D^jR$ の作用の固定条件と平方は前定理の積の式で得る。
+反転元に $T$ を掛けても平方は変わらない。
+\end{proof}
+
+\begin{corollary}[通常の右twistの全隣接]\label{cor:finite-torus-twists}
+定理\ref{thm:finite-torus-three}の非空な各ファイバーで、現在の表示の
+graded自己同型による右twistのグラフは連結である。
+一点だけの場合を除き、各直線の内部は完全グラフであり、さらに次が成り立つ。
+\begin{enumerate}
+\item 共通点では孤立表示は直線の値 $\pm2$ と隣接する。直径は2で、
+一回で全表示を覆う最少出発点数は1である。
+\item 中央二重では二直線間に直接の辺はなく、二つの孤立表示は互いに隣接する。
+$D^fS'$ の表示が各直線で隣接するのは値 $2(-1)^f$ だけである。
+直径は4で、一回で覆う最少出発点数は2である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+補題\ref{lem:commuting-shift-domination}により逆向きの一移動も
+代表を可換に取れるかで判定できる。
+共通点では $TF$ は可換で、$S$ と可換な $\lambda(t)F$ は $t^2=1$ のときである。
+中央二重では $\lambda(t)D^eF$ と $\lambda(v)D^jF$ は
+$FDF^{-1}=\lambda(-1)D$ より $e=j$ のときに限り可換である。
+二つの $D^fS'$ は可換で、これと $\lambda(t)D^eF$ が可換な条件は
+$t^2=(-1)^f$ である。孤立表示の代表を固定してよく、他方の全代表を
+動かしたので隣接は尽くされる。
+二直線の値 $\pm2$ 以外の点同士を結ぶには各直線から隣接点を一つずつ経て
+少なくとも一つの孤立表示を通る必要があり、同じ孤立表示を使えば四歩で足りる。
+それぞれの直線から異なる符号の隣接点を一つずつ選べば一回で全体を覆い、
+一つの出発点では両直線の一般点に届かない。
+\end{proof}
