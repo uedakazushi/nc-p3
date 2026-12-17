@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2670。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2671。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二印の三段目を二つの極と第二の旗の境界に同時延長。一般の旗で四節点の整曲線を得て、種数五、両射影の分岐とモノドロミー、節点を含む余核束を決定。
+
+[二印の両極と種数五曲線](../guides/two-mark-joint-poles.md)。
 
 例外と中央を結ぶ三次共変式の係数と微分を決定。被約可換零ファイバーの同変同型とその逆を同時に四次以下で表すことは不可能。成分対応も反転同変性も仮定しない。
 

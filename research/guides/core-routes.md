@@ -176,6 +176,8 @@
 
 [六族の同時次数の下界](poisson-simultaneous-degree.md)で全置換縮約と五次の合成を検査する。
 
+[二印の両極と種数五曲線](two-mark-joint-poles.md)で四隅の階数と二つの四次式の分岐を検査する。
+
 [主原稿と台帳の参照網](manuscript-links.md)で、無標識の系も含めた検査を再実行できる。
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
 三つの判定の入口はそれぞれ異なる。[接方向と五関係](infinitesimal-edge-rigidity.md)および[平面点の外積](planar-edge-rigidity.md)で四次余剰の候補を絞り、[一辺定理](finite-edge-rigidity.md)で全て除く。[開集合全体の主束と十二次判定](graph-open-edge.md)でこの復元を使う。[正規化と六成分の接錐](edge-twelve-cones.md)で多項式点の像を調べる。[二符号の判別式](edge-quadric-images.md)で非正規値を識別する。[交代階数2の通過成分](edge-quadric-support.md)は三階数を使う。[交代階数4](edge-quadric-four.md)は共鳴表示と四移動で決める。
@@ -262,16 +264,16 @@ print('PASS routes')
 key 0 thm:frobenius-tensor-reconstruction 7 6 []
 key 1 thm:all-as-semistable 223 412 [0]
 key 2 thm:positive-rank-recognition 312 626 [0, 1]
-key 3 lem:finite-pair-direct 1761 5117 [0, 1]
-key 4 thm:finite-rank-recognition 1772 5156 [0, 1, 3]
-key 5 cor:all-rank-recognition 1804 5256 [0, 1, 2, 3, 4]
-key 6 thm:global-as-recognition 1806 5266 [0, 1, 2, 3, 4, 5]
-key 7 thm:seventeen-global-cover 1901 5674 [0, 1, 2, 3]
-key 8 thm:global-indexed-parameters 1810 5275 [0, 1, 2, 3, 4, 5, 6]
-key 9 cor:global-graded-parameters 1811 5278 [0, 1, 2, 3, 4, 5, 6, 8]
-key 10 thm:global-component-parameters 1920 5757 [0, 1, 2, 3, 4, 5, 6, 7, 8]
-key 11 thm:exact-support-periods 2057 6528 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 12 cor:sixty-four-closures 2054 6507 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 13 thm:class-coordinates 2122 6796 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+key 3 lem:finite-pair-direct 1762 5121 [0, 1]
+key 4 thm:finite-rank-recognition 1773 5160 [0, 1, 3]
+key 5 cor:all-rank-recognition 1805 5260 [0, 1, 2, 3, 4]
+key 6 thm:global-as-recognition 1807 5270 [0, 1, 2, 3, 4, 5]
+key 7 thm:seventeen-global-cover 1902 5678 [0, 1, 2, 3]
+key 8 thm:global-indexed-parameters 1811 5279 [0, 1, 2, 3, 4, 5, 6]
+key 9 cor:global-graded-parameters 1812 5282 [0, 1, 2, 3, 4, 5, 6, 8]
+key 10 thm:global-component-parameters 1921 5761 [0, 1, 2, 3, 4, 5, 6, 7, 8]
+key 11 thm:exact-support-periods 2058 6532 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 12 cor:sixty-four-closures 2055 6511 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 13 thm:class-coordinates 2123 6800 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 PASS routes
 ```
