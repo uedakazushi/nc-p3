@@ -1,0 +1,218 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{曲線上の有限固定部分の微分と全例外}
+\label{sec:fixed-spatial-class}
+標準AS窓で点グラフ $X$ が一次元とし、純部分を $Y$、四移動を $\sigma$、
+固定部分を $F$ とする。純部分上の固定点を調べる。
+
+\begin{lemma}[一周の導分]\label{lem:fixed-spatial-derivation}
+$p\in Y\cap F$ で $\dim T_pX=3,\ d\sigma_p=I$ とする。
+水平三文字を $x,y,z$ とし $u=(x,y,z)^t$ と書く。
+水平代数 $B$ は三次形式 $f$ と定数 $\lambda$ により
+\[
+             \nabla f+\lambda([y,z],[z,x],[x,y])^t=0
+\]
+で与えられる。微分は対称に持ち上げる。
+ある次数一の通常導分 $D$ が $B$ 上にあり、
+$k[[x,y,z]]$ 内の $X,F$ の二次初期式空間はそれぞれ
+\[
+        \langle\nabla f\rangle,\qquad
+        \langle\nabla f,\overline{D(u)}\rangle
+\]
+である。上線は代表の可換化であり、選択の差は偏微分に吸収される。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:spatial-tangent-rotation}により水平三次交叉の生成元は巡回不変である。
+定理\ref{thm:fixed-concurrent-normal}と同じ対称・交代の分解で表示を得る。
+各位置の高さ文字の値を1にし、水平文字を接写像に沿って選ぶ。
+四積が恒等なので四周期に選べる。命題\ref{prop:ore-mark-recognition}と
+定理\ref{thm:maximal-tangent-ore}で水平関係は一定となり、混合式は
+\[
+           u_{i+1}-u_i=d_i(u_i,u_{i+1})
+\]
+で、右辺は双一次の三成分である。三次での通過条件を四辺で足せば
+$D=\sum_i d_i:H\to B_2$ は水平生成空間 $H$ 上で
+$(D\otimes1+1\otimes D)(S)=0$ in $B_3$ を満たす。$S$ は水平関係空間である。
+よって導分に延びる。混合式で隣を消すと二次までは
+$u_{i+1}=u_i+d_i(u_i,u_i)$ となる。残る水平式と四歩の差の二次部を読めばよい。
+\end{proof}
+
+\begin{lemma}[長さ四での空間接点の排除]\label{lem:fixed-spatial-four}
+$F$ の長さが四なら、$Y$ 上に $F$ の接次元が三となる点はない。
+\end{lemma}
+\begin{proof}
+そのような点 $p$ では固定環は長さ四で極大イデアルの二乗が零である。
+補題\ref{lem:fixed-spatial-derivation}の六式は全二次式を張り、
+従って $\nabla f$ の三成分は独立である。
+定理\ref{thm:four-shift-fixed-length}の表と
+定理\ref{thm:four-shift-socle}で五次はあり得ない。
+実際、長さ四なら二つの有限部分の共通台はなく、局所長は高々二である。
+
+四次では $\omega_Y$ が可逆なので局所的に $Y$ は完全交叉である
+（同じ固定長公式の証明の極小Hilbert--Burch行列は二行）。
+ソクル次元三だから埋込み加群が非巡回であり、
+$Y$ の二式を $v,w$ とすると $X$ の三式は $(v,w)P$、$P$ の全成分は
+極大イデアルに入る。補題\ref{lem:fixed-smooth-multiplier}で $Y$ は特異である。
+従って三式の二次部には共通一次因子があるか、全て零である。
+前者でも $f$ はその一次因子の二乗で割れ、二文字の式になってしまう。
+
+六次では定理\ref{thm:pure-curve-defect}で $X=Y$ は純である。
+三つの独立な二次初期式は極小Hilbert--Burch行列の一次部の三つの小行列式である。
+従って $\nabla f$ に独立な二つの線型関係がある。
+実際、一次部の二列は小行列式が非零だから分数体上でも独立である。
+ゆえに平面三次 $f=0$ の射影線型安定群の次元は二以上である。
+各関係は $f$ を消す線型ベクトル場で、非零スカラー場は $f$ を消さない。
+標数零なのでLie代数で次元を読める。
+
+三次式は二文字に落ちないから重複因子も共点三直線もない。
+整三次なら滑らかな場合は次数三の束を保つ自己同型群は有限である。
+特異なら正規化上で特異点の逆像を保ち、さらに滑らかな変曲点の有限非空集合を保つので
+次元は高々一である。実際、節点なら正規化の二点だけでもよく、
+尖点なら $y^2z=x^3$ の無限遠点が唯一の滑らかな変曲点である。
+直線と二次曲線が横断すれば二次曲線上の二点を保つのでやはり高々一次元である。
+残るのは三角形と、二次曲線およびその接線である。
+
+三角形なら $f=xyz$ と取る。水平関係は巡回的に $xy=qyx$ の形となる。
+両係数は純関係の不在から非零であり、$q\ne1$ である。
+$D(x)$ における $x^2$ の係数を $a$ とする。
+$D(xy-qyx)$ で多重次数 $(2,1,0)$ を取ると $D(y)$ の $xy$ 項は相殺し、
+$a(1-q^{-1})x^2y=0$ を得る。よって $a=0$ である。
+また導分は可換化にも降り、その零根基を保つ。ここで可換化は三本の座標軸の和であり、
+各軸のイデアルも保たれる。従って $x$ 軸上で $D(y),D(z)$ も消えて六式の独立性に反する。
+一般に標数零で極小素イデアルが導分で保たれるのは、局所化して冪零元に
+形式指数写像を施し、剰余体上の冪級数に写せば分かる。
+
+接線の場合 $f=x^2z+xy^2$ とする。$\lambda=0$ なら水平関係に $x^2$ が入るので
+$\lambda\ne0$ である。$x,y,z$ に重み $0,1,2$ を与える。
+各交換子は重みが一つ低い二次式となるので、重み付随環は多項式環である。
+実際、可換環であり、各通常次数で水平AS代数のHilbert関数は多項式環と一致する。
+交換子の最高部のPoisson括弧は共通の非零倍率を除き
+$\{y,z\}=f_x,\ \{z,x\}=f_y,\ \{x,y\}=f_z$ である。
+
+可換化の被約台は $z$ 軸だから、$D(x),D(y)$ に $z^2$ は現れない。
+従って $D$ は重みを高々二つ上げ、その重み差二の部分は付随環で
+\[
+                V=(a xz+b y^2,\ c yz,\ d z^2)
+\]
+の形を持つ。導分則を交換子にも適用すれば $V$ はPoisson導分である。
+よって $d_{\rm DR}(Vf)=(\operatorname{div}V)d_{\rm DR}f$ となる。
+これは三つの括弧に対する導分則そのものである。
+さらに外微分を取れば $\operatorname{div}V=(a+c+2d)z$ は零である。
+そこで $Vf=0$ の $y^4,xy^2z,x^2z^2$ を読めば
+$b=0,\ a+2c=0,\ 2a+d=0$ となり、全係数は零である。
+特に $D(z)$ にも $z^2$ がなく、六式が全二次式を張れない。
+\end{proof}
+
+\begin{theorem}[固定長と局所完全交叉性]\label{thm:fixed-length-lci}
+$F$ が有限なら、局所完全交叉、局所Gorenstein、長さが四または八、
+という三条件は同値である。
+長さ五なら非Gorenstein点はただ一つでソクル次元二である。
+特に定理\ref{thm:four-shift-socle}のソクル次元三の枝は標準AS窓では生じない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:no-fixed-six-curve}の三つの長さを調べる。
+長さ八は定理\ref{thm:fixed-eight-components}による。
+長さ四なら定理\ref{thm:four-shift-fixed-length}で二つの有限部分に共通台はない。
+非巡回の枝では定理\ref{thm:four-shift-socle}の証明の極小二行四列表示により
+固定イデアルは三変数の極大イデアルの二乗に入り、
+補題\ref{lem:fixed-spatial-four}に反する。孤立点は常に完全交叉である。
+長さ五は定理\ref{thm:fixed-five-all}で共通台の点がただ一つある。
+そこではソクル次元二であり、他は長さ高々一の孤立点である。
+\end{proof}
+
+\begin{theorem}[接次元三で微分が恒等の全類]\label{thm:fixed-spatial-list}
+$F$ が有限で、$p\in Y\cap F$、$\dim T_p X=3$ とする。
+$d\sigma_p=I$ の全例は以下の互いに重ならない三行で尽きる。
+いずれも固定部分の台は $p$ のみで、最小周期は1である。
+\begin{enumerate}
+\item 純次数三、固定長八。$t$ は中心で
+\[
+       [y,z]+x^2=a t y,\qquad [z,x]+y^2=a t x,\qquad [x,y]=t^2 .
+                                                               \tag{K}
+\]
+$a\in k$ は任意、$p=[0:0:1:0]$ である。
+\item 純次数五、固定長五。定理\ref{thm:fixed-five-marked-table}の
+$k=1,\ l=3y/4,\ b=t,\ e=y^2$ の一つの添字類である。
+ここだけ $k$ は同定理の係数とする。通過成分は $\mathcal Q$ のみである。
+\item 純次数七、固定長八。定理\ref{thm:entire-pullback-component}の
+発散零の二次導分で三成分が射影共通零点を持たない全ての場合である。
+$p$ は錐頂点であり、同型は定理\ref{thm:polynomial-differential-ore-isomorphism}による。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+固定部分は $p$ で接次元三、長さ四以上である。
+定理\ref{thm:no-fixed-six-curve}と補題\ref{lem:fixed-spatial-four}で長さ五、八に限る。
+
+五なら定理\ref{thm:fixed-five-all}で $p$ は共通台の点である。
+定理\ref{thm:quintic-overlap-ore-form}と補題\ref{lem:central-rotation-linear}で、
+$X=1$ における通常の一歩の一次部は $x\mapsto x+s$、
+戻しの一次部は $x\mapsto x+b$ で、いずれも $y,t$ を保つ。
+従って $4s+b=4(lb)_y-3b=0$ が必要十分である。
+定理\ref{thm:fixed-five-marked-table}で $l=t$ は不可能であり、
+$l=a y$ のとき $b=t$ なら $4a=3$、$b=y$ なら $8a=3$、
+$b=y+t$ なら両方を要し不可能である。
+二解は定理\ref{thm:fixed-five-unmarked}で印を交換した同じ類である。
+固定部分の台は一点で、所属は定理\ref{thm:fixed-five-only-q}による。
+
+八なら定理\ref{thm:four-shift-fixed-length}の表で三次または七次である。
+七次は定理\ref{thm:all-septic-charts}を使う。
+中心が異なる場合は定理\ref{thm:septic-fixed-line}の証明により対合なので、
+恒等微分と有限固定部分は両立しない。
+共通中心の場合は定理\ref{thm:fixed-eight-components}の証明で
+ちょうど第三行となる。逆に基点のない三二次式は射影平面の二次自己射を与え、
+固定する曲線はない（その上で偏極の次数が二倍になる）。
+従って七次の条件を満たし、頂点では固定三式に一次部がない。
+
+三次は定理\ref{thm:fixed-concurrent-normal}と同じ中心表示で、
+固定部分の三つの対角二次式は今度は全て一次部が零である。
+従って $f_2=0,\ M_{iz}=0$ である。やはり $f_3$ は相異なる三根を持ち、
+交代係数は非零である。また $\beta_z\ne0$ である。
+実際、零なら対角式は $x,y,t$ の二式しかなく有限でない。
+前と同じく $f_3$ と交代項を揃え、$t$ の倍率で $\beta_z=1$ とする。
+$x,y$ に $t$ の倍数を加えて $M$ の対角項を消し、
+$z$ に $x,y$ の一次式を加えて $\beta_x,\beta_y$ を消せば (K) になる。
+
+逆に (K) で $t$ を消した商の三関係は (J) と同じであり、
+定理\ref{thm:central-twenty-all}が適用できる。
+$t\ne0$ の点はなく、$t=0$ の三直線上の移動も (J) と同じである。
+従って純部分はこの三直線で固定部分は有限である。
+対角三式は頂点で二次斉次、$t^2,x^2-aty,y^2-atx$ であり、
+長さ八の完全交叉である。よって固定部分はこれに等しく、微分は恒等である。
+\end{proof}
+
+\begin{proposition}[二つの共点族と通常同型]\label{prop:fixed-concurrent-fibers}
+(J) で一つの添字類の上の通常graded類数は
+定理\ref{thm:fixed-concurrent-orbits}の射影安定群が自明、位数二、三次対称群の順に
+$1,2,3$ である。
+(K) の添字類は $a^4$ で分類される。
+$a\ne0$ の通常ファイバーは $\mu_3\times k$ である。
+$a=0$ の通常ファイバーは集合として
+\[
+                 (k/\mu_4)\ \sqcup\ (k/\mu_2)\ \sqcup\ \{\text{四点}\}
+\]
+となる。根の群は乗法で作用する。
+\end{proposition}
+\begin{proof}
+純部分の張る平面から両表示で印が一意であり、
+定理\ref{thm:fixed-concurrent-orbits}と同様に $t$ を固定すると
+添字保持同型は全位置で同じになる。よって系\ref{cor:universal-edge-fibers}で
+通常ファイバーは射影安定群の共役類である。これで (J) は従う。
+
+(K) の可換部分の原始関数は
+$(x^3+y^3)/3-a txy-t^2z$ である。(J) と同じ記号で
+$f(Bv)=\mu f(v),\ d\det B=\mu$ で、$t^2z$ から $d=\mu$ となる。
+従って $B$ は行列式1の単項行列で、非零成分 $r,s$ は
+$r^3=s^3=\mu$ を満たす。$tx^2,ty^2$ の係数で $e=0$、
+$t^2x,t^2y$ で $L=0$ となり、$z$ に加える $ht$ は自由である。
+対角なら $rs=1$、反対角なら $rs=-1$ だから $\mu^2=rs$ であり、
+新しい係数は $a rs/\mu=a\mu$ である。四つの $\mu$ は全て実現する。
+従って $a\ne0$ の安定群は $\mu_3\times\mathbb G_a$ である。
+
+$a=0$ なら十二個の行列全てが残る。この群を $\Gamma$ と書く。
+平行移動への共役作用は $\mu$ またはその逆数（代入の向きによる）である。
+$\mu\ne1$ の元の平行移動部分は共役で消せる。
+$\mu=-1$ の三つの対角行列では負単位行列が一類、他二つが一類であり、
+$\mu=\pm i$ の反対角は各三つが対角共役で一類ずつである。
+$\mu=1$ では単位行列の上の平行移動は $\mu_4$ で割り、
+残る二つの対角行列は交換されるので一方を選び、その中心化群である
+対角群の像 $\mu_2$ で平行移動を割る。以上が全ての共役類である。
+\end{proof}
