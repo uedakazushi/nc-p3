@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2687。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2688。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限・両反対非同定AS窓の全点で余因子の共通平面を排除。局所埋込み次元二以下なら階数二以下の軌跡は有限。
+
+[有限辺の余因子の共通平面の排除](../guides/finite-cofactor-plane-exclusion.md)。
 
 有限辺の両反対非同定AS窓で、任意の純曲線と全印との交叉長は次数の三倍以下。有理正規三次では八以下。十印の二次評価を非被約も含めて直接検証。
 
