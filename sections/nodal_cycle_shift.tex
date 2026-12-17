@@ -1,0 +1,150 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{節点四次曲線の向きと埋込み点での乗数}
+\label{sec:nodal-cycle-shift}
+$X$ は標準AS窓の一次元点グラフ、$Y$ はその純曲線、
+$\sigma$ は標準四移動とする。ここでは埋込み部分の長さも接次元も制限しない。
+
+\begin{lemma}[ねじれ三次曲線と割線の両端交換]\label{lem:nodal-cycle-secant}
+$Y$ がねじれ三次曲線と相異なる二点で会うその割線の和なら、
+$\sigma$ はこの二点を個別に保つ。
+\end{lemma}
+\begin{proof}
+次数が異なるので両成分は保たれる。端点が交換されると仮定し、
+成分ごとに座標を選んで $t\mapsto1/t$ とする。
+各位置の点座標は順に
+\[
+         (1,t,t^2,q_jt^3),\qquad (1,0,0,t)
+\]
+にできる。実際、端点で値を合わせる完全系であり、割線の両端の倍率を揃えると、
+貼合せの倍率が三次曲線の末項に残る。
+定理\ref{thm:point-graph-curve-degree}の次数不変性により
+三次曲線は全位置でねじれ三次曲線である。滑らかな有理三次なので平面には入らない。
+同定理の束の式をこの貼合せ座標で書くと
+\[
+    q_j=lD^jK^{\binom j2},\qquad q_{j+4}=1/q_j .
+\]
+積 $q_jq_{j+4}$ の二階差、一階差、初項を順に取れば $K^2=D^2=l^2=1$ である。
+
+以下の小行列式計算は全八通りを有理数上で行う。
+四テンソルの各隣接対で他の二文字を固定し、二曲線を代入して次数別に零と置く。
+最後の対だけ後の変数を逆数とし、次数三または一で斉次化する。
+全256列の行列の核は四次元であり、核の座標を
+\[
+ (w_{0312},w_{1031},w_{1203},w_{0120})=(-a,Db,Kc,-lDKd)
+\]
+で定める。各辺で前の文字を $0$、後を $3$（最後だけ $0$）とすると
+残る全係数は順に $a,b,c,d$ の対応する一つの倍数である。
+よって頂点での評価階数三から $P=abcd\ne0$ である。
+
+二文字 $ij$ を $4i+j$ で番号付けし
+\[
+ I=(1,2,3,5,6,7,10,11),\qquad J=(0,1,2,4,5,6,8,9)
+\]
+とする。位置 $01|23$ の切断の $I,I$ 部分と $12|30$ の切断の
+$I,J$ 部分を順に $T,U$ とする。$D=-1$ では $\det T=4P^2$、
+$D=1,K=-1$ では $\det U=\pm4P^2$ で不可能である。
+$D=K=1$ では七次小行列式の最大公約因子が順に
+$P(a-c),P(b-d)$ である。従って $c=a,d=b$ である。
+このとき第一切断の各列を二文字で対称化すると全て
+\[
+                 x_1^2+x_2^2-x_0x_2-l x_1x_3
+\]
+の倍数になる。従ってこの滑らかな二次曲面の対角上で第一辺の全式が消え、
+一次元に反する。以上の計算は核の基底の選択に依存せず、
+指定した四係数、二つの部分行列と各64個の小行列式で再現できる。
+\end{proof}
+
+\begin{theorem}[全節点型での向き]\label{thm:nodal-cycle-orientation}
+$Y$ が被約な二二次完全交叉で、特異点は通常節点のみとする。
+$\sigma$ は $H^1(Y,\mathcal O_Y)$ および $H^0(Y,\omega_Y)$ 上で恒等である。
+特異なら有理曲線の巡回列で、双対グラフの置換は恒等か、
+二角形または四角形の半回転に限る。自己節点では二枝も区別して数える。
+\end{theorem}
+\begin{proof}
+完全交叉なので連結で $\omega_Y$ は自明である。
+滑らかな場合は定理\ref{thm:elliptic-rotation-product}、
+\ref{thm:elliptic-order-three-impossible}、\ref{thm:quartic-planes}から
+平行移動だけが残る。実際、平面三次があれば両二次式ともその平面上で零になってしまう。
+特異な場合は正規化で各成分の標準束に節点の逆像を加えた束が自明となる。
+従って各成分は有理で二つの端を持つ。
+向きが保たれれば正規化完全列と双対性で両作用の主張が従う。
+
+一角形の枝交換および二本の二次曲線を個別に保った節点交換は
+補題\ref{lem:singular-quartic-inversion}、\ref{lem:quartic-node-permutation}と
+定理\ref{thm:quartic-planes}で除かれる。二本を交換し両節点を固定する場合、
+一節点での二枝間の微分の積が一なら、二乗は両端を固定しそこで微分一なので恒等である。
+この対合も同じ反転の判定で除かれる。
+積が一でなければ、他端では逆数なので両節点とも単純固定点である。
+それ以外の固定点はなく、定理\ref{thm:fixed-node-digon}に反する。
+次数三と一の二角形は補題\ref{lem:nodal-cycle-secant}による。
+三角形では二次曲線が保たれ、二直線の交換は再び
+補題\ref{lem:quartic-node-permutation}と定理\ref{thm:quartic-planes}で除かれる。
+四角形では頂点が独立であり、系\ref{cor:reflected-quadrangle-orientation}を使う。
+\end{proof}
+
+\begin{lemma}[単純に固定される節点の局所環]\label{lem:nodal-cycle-local}
+前定理の仮定で、$\sigma$ が $X$ 上で非恒等、節点が両枝を保って
+$Y$ 上で単純に固定されるとする。この点での埋込み長を $e$ とする。
+両枝の正規化座標をそれぞれの他端で極を持つように選ぶ。
+このとき $1\le e\le4$ であり、ある $r\ne0,1$ により
+\[
+ \widehat{\mathcal O}_{X,p}
+   = k[[x,y,z]]/(xz,yz,xy-z^e),\qquad I_F=(x,y)
+\]
+となる。$x,y$ は上の枝座標の持上げで、
+\[
+ \sigma^*x=r x,\qquad \sigma^*y=r^{-1}y,\qquad
+ \sigma^*z=z+\kappa z^e
+\]
+とできる。$e=1$ では $\kappa=0$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:quartic-fixed-conormal-minors}で純曲線上の固定部分は有限、
+従って全体でも有限である。系\ref{cor:quartic-fixed-local-loss}で
+$E=\ker(\mathcal O_X\to\mathcal O_Y)_p$ は巡回であり、
+$\ell(E/E^2)=1$ である。非巡回なら純部分上の固定長が局所的に三になるためである。
+また定理\ref{thm:four-shift-fixed-length}の証明の二行表示で
+$C=0$ なので固定イデアルは $E$ の第零Fittingイデアル、
+従って $\operatorname{Ann}E$ である。
+
+$E$ の生成元を $z$ とする。$E/E^2$ の長さと冪零性から
+$z,\ldots,z^e$ が $E$ の基底になる。枝座標の持上げに $z$ を掛けると
+$E^2$ に入るから、$E$ の元だけ変更して $xz=yz=0$ とできる。
+すると $xy$ は $E$ 内で $z$ に消されるので $c z^e$ である。
+従って環は
+\[
+           k[[x,y,z]]/(xz,yz,xy-cz^e,z^{e+1})
+\]
+に一致する。実際、$z$ による商は同じ節点で核の長さも等しい。
+$c=0$ なら接次元三で極小関係が四つ必要である。
+点グラフは六変数の六式から一次部の独立な三式を消せるため不可能である。
+よって $z$ を再尺度化すれば主張の環となり、零化イデアルも直ちに従う。
+
+$e=1$ なら接次元二であり、補題\ref{lem:quartic-plane-test}と
+定理\ref{thm:fixed-plane-local-form}により二枝の倍率の積は一である。
+実際、二次初期式はなく、両倍率とも一でない。
+$e\ge2$ なら $\sigma^*z-z\in E\cap I_F=kz^e$ なので
+$z^e$ は不変である。$\sigma^*x,\sigma^*y$ は枝座標の定数倍に
+$kz^e$ の元を加えたものだから、$xy=z^e$ でやはり倍率の積は一である。
+$e=1$ でもこれで $z$ は不変となる。最後に $x,y$ の加法項は
+両倍率が一でないので $z^e$ の倍を加えて消せる。
+\end{proof}
+
+\begin{corollary}[共通倍率と有限位数]\label{cor:nodal-cycle-multiplier}
+定理\ref{thm:nodal-cycle-orientation}の特異な場合で、双対グラフの置換は恒等、
+$\sigma$ は $X$ 上で非恒等とする。各成分で向きに沿って両端を $0,\infty$ と取れば、
+全成分上で $t\mapsto rt$ となる共通倍率 $r\ne1$ がある。
+埋込み部分の台は全節点で、節点ごとの長さ $e_p$ の和は四以下である。
+$\sigma$ が有限位数となる必要十分条件は $r$ が一の冪根で、
+全節点で前補題の $\kappa$ が零となることである。
+その位数は $r$ の位数に等しい。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:quartic-fixed-conormal-minors}より固定される成分はなく、
+各成分の両端の微分は一でない。従って全節点は単純固定点であり、
+他には純曲線上に固定点がない。補題\ref{lem:nodal-cycle-local}で
+隣り合う成分の倍率は等しい。長さは定理\ref{thm:pure-curve-defect}による。
+$e_p\ge2$ では反復で $\kappa$ が反復数倍され、孤立部分では
+定理\ref{thm:four-shift-fixed-length}の証明から恒等である。
+従って各完備局所環と純部分での検査により位数の主張を得る。
+\end{proof}
