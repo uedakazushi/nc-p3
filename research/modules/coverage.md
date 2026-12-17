@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2609。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2610。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+非被約な二二次完全交叉でも四移動は双対化束の大域切断を固定する。錐の頂点と平面特異点での水平三次テンソル、三直線の鎖での四テンソルを使う。
+
+[全二二次完全交叉の不変微分](../guides/nonreduced-cycle-character.md)。
 
 一次元点グラフの純曲線が被約な二二次完全交叉なら、四移動は構造層の一次コホモロジーと双対化束の大域切断を固定する。
 
