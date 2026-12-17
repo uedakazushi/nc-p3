@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2604。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2605。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+固定長五の相対乗法を二つの平方で表示。孤立点を除く長さ四の平坦極限を構成し、二直線の一致と接次元の跳躍をスキームとして同定した。
+
+[固定長五の相対乗法](../guides/fixed-five-residual.md)。
 
 有限固定部分が局所完全交叉となる条件は長さが五以外であること。固定長五の環は三型で、印の固有直線と台の二切断を同じ跡零自己準同型で記述した。
 
