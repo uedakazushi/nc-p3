@@ -1,0 +1,212 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{隣接二辺だけが可逆な場合の行列式}
+\label{sec:finite-adjacent-pencil-formula}
+
+三割線のない単純な許容二印で $g,h$ が可逆、$f,i$ が階数1とする。
+定理\ref{thm:two-simple-block-products}の二段目を使い、
+$E,F,W,Y',u,v,r,s$ は第\ref{sec:finite-four-edges-identity}節に従う。
+四積 $E,F,W,Y'$ は全て非スカラーで、固有値は $1,\delta$ である。
+以下、$d$ は三段目の核次元のままとし $q=\delta-1$ と置く。
+
+\begin{lemma}[二つの行列対の座標]\label{lem:adjacent-formula-base}
+次の表示を使う。
+\[
+ J=\begin{pmatrix}1&1\\0&\delta\end{pmatrix},\qquad
+ H_x=\begin{pmatrix}\delta&0\\ x&1\end{pmatrix},\qquad
+ E=F=J,\quad W=H_x,\quad Y'=H_t .
+\]
+この表示は両方の対で固有値1の直線が異なり、さらに後者の1の直線が
+前者の $\delta$ の直線と異なる全域を覆う。
+$u,r$ の各倍率を除き、二つの分解は
+\[
+ u=\begin{pmatrix}-1-qz&z\\0&-1\end{pmatrix},\quad
+ v=\begin{pmatrix}0&1\\0&q\end{pmatrix},\quad
+ r=\begin{pmatrix}q&t\\ x&w\end{pmatrix},\quad s=-e_{11}
+\tag{1}
+\]
+と書ける。ここで $\mu=1+qz,\ \lambda=qw-xt$ は非零である。
+\end{lemma}
+\begin{proof}
+二本の1の直線を座標軸に取り、第一行列の右上を対角共役で1とする。
+対角成分は固有値で決まる。$uv=I-E,\ vu=I-F$ より
+$v$ の像と核は決まり、同じく $rs=I-W,\ sr=I-(Y')^t$ より
+$s$ の像と核は決まる。これらの代表を取って積を解くと (1) を得る。
+残る二倍率は補題\ref{lem:four-edges-unipotent-det}の証明の行と列の倍率により
+行列式を変えない。基底変更でも同様である。
+\end{proof}
+
+\begin{theorem}[二つの一次式の積]\label{thm:adjacent-formula-det}
+補題\ref{lem:adjacent-formula-base}の表示で $P^+=P_{12}+P_{22}$ と記し、
+\[
+\begin{gathered}
+ N_t=q^2-t,\qquad
+ b_D=w-x(\mu q-zt),\qquad b_C=b_D-(\delta+1)\mu N_t x,\\
+ L_C=b_C C^+-\delta^2\mu N_t(C_{11}-\delta C_{22}),\qquad
+ L_D=b_D D_{12}-\mu N_t(\delta D_{11}-D_{22})
+\end{gathered}
+\]
+と置く。三段目の係数行列 $M$ は、符号を除き
+\[
+       \det M=\delta^{-6}(\det(ABCD))^2
+                       (A^+ B_{12} L_C L_D)^4 .
+\tag{2}
+\]
+重根を含み、三割線の禁止も有限窓への補完もこの式には不要である。
+\end{theorem}
+\begin{proof}
+まず $\delta,t,x$ は独立変数とする。$q\ne0$ なので $u,r$ を $q$ 倍し
+$v,s$ を逆倍率で動かす。すると
+\[
+ qu=\begin{pmatrix}0&-1\\0&-q\end{pmatrix}
+       +\mu\begin{pmatrix}-q&1\\0&0\end{pmatrix},\qquad
+ qr=\binom{-q}{-x}(-q,-t)+\lambda e_{22}
+\]
+である。$M=M_0+\lambda P+\mu Q$ と記す。$P,Q$ はそれぞれ階数8であり、
+$M_0$ は四辺階数1なので補題\ref{lem:three-update-planes}で階数24以下である。
+
+\paragraph{旗上の二次式}
+補題\ref{lem:two-mark-flag-specialization}と
+補題\ref{lem:two-mark-flag-root}を用いる。
+$\det M/(\det(ABCD))^2$ は二つの旗で各々超平面切断となる式の四乗である。
+実際、同補題で乗じた行列式の八乗は今の座標では
+$(\lambda\mu)^8$ の定数倍である。
+根は各軸上で少なくとも二重に消えるので $(\lambda\mu)^2$ で割ることができる。
+こうして得た根は $\lambda,\mu$ について各二次以下である。
+さらに $\lambda^8$ の係数は $\mu$ によらない。
+実際、補題\ref{lem:two-mark-corner}の証明の核から余核への消去で、
+他方の分解は二つの行列式にしか現れず、その値はともに $\delta$ である。
+$\mu^8$ の係数も同様である。従って根で一方の次数が2なら他方の次数は0である。
+また $M_0$ の階数から行列式の原点での位数は8以上である。
+よって根は二元斉次二次式である。
+
+\paragraph{最高次係数の規格化}
+$\lambda^8$ の係数を $\mu=0$ で求める。
+補題\ref{lem:three-update-rank}の差 $P$ を使い
+$\psi=(1,0)B,\ \epsilon=(1,0)D,\ a=B^{-1}e_2,\ e=D^{-1}e_2$ と取る。
+$e_2$ は第二標準列である。列変数を
+\[
+          BX_x,\quad DY_y,\quad Z_z B^{-1},\quad T_t D^{-1}
+\]
+に替えると行列式倍率は相殺する。ここで添字 $z,t$ は法方向である。
+$P$ の八主元は符号を除き1で、その核で第三、第四式を
+$y=e_1,x=e_1$ に制限する。第一、第二式の $Y,X$ の項は
+それぞれ $DY_y,BX_x$ の第一行に
+$(1,0)BA/q,(1,0)DC/q$ を付けたものとなる。
+各四列を消去すると $q^{-8}$ を得て、残りは
+$t_0=\operatorname{adj}(BA)e_2,\ z_0=\operatorname{adj}(DC)e_2$
+での評価となる。実際、二行から一列を消す外積がこの評価である。
+
+前補題の表示で $BAB^{-1}=H_t^{-1}J A$ なので
+$\psi t_0=-(\det B) A^+/\delta$、同様に
+$\epsilon z_0=-(\det D) C^+/\delta$ である。
+上二式の残りは補題\ref{lem:three-update-rank}の $z',t'$ の式で、
+その行列式は
+\[
+           (\psi t_0\epsilon z_0)^4(\det(AC))^2\delta .
+\]
+実際、二列値の写像の変数を $z_0,t_0$ での値と補う一列で表せば、
+各一列には $A,C$ を用い、評価値同士の結合には
+定理\ref{thm:two-simple-block-products}の第一の積の左因子を用いる。
+下二式も同補題の (1) より
+$(a_1 e_1')^4(\det(BD))^2\delta$ である。
+ここで $a_1=-B_{12}/\det B,\ e_1'=-D_{12}/\det D$ は $a,e$ の第一成分である。
+合わせると $\det M$ の $\lambda^8$ の係数は符号を除き
+\[
+           \delta^{-6}q^{-8}(\det(ABCD))^2
+                    (A^+ B_{12} C^+ D_{12})^4 .
+\tag{3}
+\]
+
+\paragraph{残る二係数の決定}
+$\lambda=1$ とし $U=(M_0+P)^{-1}Q$ と置く。
+$\delta,t,x$ の有理関数体上で
+\[
+     r_C=-\delta^2 N_t C_{21}/C^+,\qquad
+     r_D=-N_t\big(q(\delta D_{11}-D_{22})+xD_{12}\big)/D_{12}
+\]
+とする。次の各旗八点の全ての組合せで
+\[
+            \operatorname{tr}U=4(r_C+r_D),\qquad
+            \operatorname{tr}(U^2)=4(r_C^2+r_D^2)
+\tag{4}
+\]
+となる。旗の入力には補題\ref{lem:four-distinct-general}の
+$\mathcal P(a,h,t,n)$ の最初の二行列を使い、第二の旗では $t$ を $x$ とする。
+各々 $(a,h,n)$ を
+\[
+ (0,0,0),(0,0,1),(0,1,0),(1,0,0),(-1,0,0),(0,1,-1),(0,2,0),(1,0,1)
+\]
+から取る。\path{research/guides/finite-adjacent-pencil-formula.md} に
+(4) の全消去を示す。各旗で行列のテンソル積八個は独立である。
+実際、$(\delta,t,x)=(5,1,5)$ への特殊化で既に独立である。
+
+$\det(I+\mu U)$ の対数の一次と二次の係数は
+$\operatorname{tr}U,-\operatorname{tr}(U^2)/2$ である。
+従って定数項を1とした四乗根の二次式は、これら64点で
+$(1+\mu r_C)(1+\mu r_D)$ と一致する。
+(3) による根の定数項の旗変数部分 $A^+ B_{12} C^+ D_{12}$ を戻せば、
+予想式も各旗で超平面切断である。
+各旗の線型包は八次元なので二つの根は全体で一致する。
+ここでは根を固定してから定数項で割っており、点ごとに異なる四乗根を
+選んで双線型補間することはない。
+
+\paragraph{特殊化}
+$K=J^{-1}H_x$ とすれば $CD=KDC$ なので
+$\operatorname{tr}((K^{-1}-I)C)=\operatorname{tr}((K-I)D)=0$ である。
+第一式は $C_{21}=q(C_{11}-\delta C_{22})+x C^+$ となる。
+第二式で $D_{21}$ を消すと、$\omega=(q,x)^t$ に対し
+\[
+       \det(\omega,D\omega)=(q^2-x)
+                \big(q(\delta D_{11}-D_{22})+x D_{12}\big)
+\]
+となり、これが検算で使う表示である。
+よって $C^+(\lambda+\mu r_C)=qL_C,\ D_{12}(\lambda+\mu r_D)=qL_D$
+から (2) が従う。
+$J^{-1}H_x,J^{-1}H_t$ は単位にならず、
+補題\ref{lem:two-mark-flag-specialization}の証明で使った
+二つの旗の相対空間は局所的に自明である。
+(2) は $\delta$ 以外に分母を残さないので、
+$q=0$ や $q^2=x,t$ を含め、全表示に延びる。
+\end{proof}
+
+\begin{corollary}[単一因子と小さい核]\label{cor:adjacent-formula-small}
+本節の三割線のない仮定で、表示 (1) に入る有限窓では
+$B_{12},L_C,L_D$ のうち少なくとも一つが零で、
+一つだけなら $d=4$ である。
+表示に入るかを問わず、$d\le4$ の部分の閉包は射影次元74以下である。
+\end{corollary}
+\begin{proof}
+まず補題\ref{lem:two-mark-scaling}の四段目の定数項は非零である。
+実際、$0\ne z\in\ker f^t$ で消えると仮定すれば
+\[
+        k(x,y)t^t l z=(y^t i z)x^t g t+(y^t j z)x^t m t
+\]
+となる。ここで $k(x,y)=x^t k y$ と書いた。
+$l z\ne0$ である。そうでなければ $\ker l$ は $C$ 不変となる。
+$i,j$ の像は独立である。実際 $j=-AiD^{-1}$ で、
+$\operatorname{im}i$ が $A$ 不変なら定理\ref{thm:two-mark-trisecant}の
+判定に反する。非零の $t$ で $t^t l z=0$ とすると、
+$g,m$ の可逆性から $iz=jz=0$ となり、$k$ の可逆性と矛盾する。
+従って補完には $d>0$ が必要で、定理\ref{thm:two-mark-global-divisor}で $d\ge4$ である。
+
+表示内では $A^+\ne0$ である。実際、前定理の $\psi t_0$ が零なら
+$A$ が $\ker f$ を保つ。各旗の二つの射影平面上で
+$B_{12}, L_C,L_D$ はそれぞれ非零の一次式である。
+$C_{21},D_{21}$ は跡条件で消去でき、$B_{21}$ も同様である。
+$N_t=0$ なら $q\ne0$ かつ $b_C=b_D=\lambda/q\ne0$ である。
+それ以外では $\mu N_t\ne0$ を使う。
+旗から各平面への射影は滑らかなので一因子だけ零なら
+定理\ref{thm:adjacent-formula-det}で行列式の消滅位数は4であり、$d\le4$ となる。
+
+最後に $\delta$ を固定すれば $A,B,S$ と $C,D,R$ に各九自由度、
+$u,r$ に各二自由度を許す。実際、非スカラーの共役類と
+補題\ref{lem:two-mark-fixed-commutator}を使い、分解では可逆な絡み合いを取る。
+いずれかの可換対があればその側は八次元以下である。
+従って $\delta=1$ または可換対がある部分は22次元以下となる。
+他は $\delta$ を動かして既約な23次元の入力で覆える。
+これは補題\ref{lem:four-distinct-count}の二つの旗の既約性と
+可逆な絡み合いの束による。一般には (1) に入り、(2) が非零なので
+$d>0$ の底はやはり22次元以下である。
+$d=4$ のとき定数項が非零なので補完は三次元以下となり、
+系\ref{cor:two-simple-dimension}から結論を得る。
+\end{proof}
