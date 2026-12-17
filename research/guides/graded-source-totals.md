@@ -61,7 +61,8 @@ PY
 
 ## 照合した固定版の箇所
 
-papers/as4-moduli.tex の blob は 20ab871c28532d2cc0c2bba63bdf557d78eed6f。
+papers/as4-moduli.tex の blob は 20ab871c28532d2cc0c2bba63bdf557d78eed6f0。
+11137行の位数7・14・20・28の剛性軌道16件は[内部での復元と境界](../../sections/large_order_components.tex)の数と一致する。
 次は research/proofs/MODULI_ に続くファイル名（末尾 .tex を省略）、blob、使用した主張。
 固定版からの入力であり、全証明の独立検証を意味しない。
 

@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2533。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2534。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常分類で既知の剛性十六軌道を内部でも復元。各通常成分の被約閉包は三係数の随伴束で互いに素。境界込み通常128類、開軌道の添字像は六類。
+
+[通常十六成分](../../sections/large_order_components.tex)。
 
 全有限忘却ファイバーで線型中山位数は最大28。射影通常自己同型群にトーラスがなければ有限位数12超は全通常十四類で尽きる。全ファイバーで位数の三分法を得る。
 
