@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2529。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2530。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限辺のWalsh通常四次で薄い指標のスキーム像は特異部分に入り長さ三以上。中心商によるAS認証は最大九方向、台が二点以上で七方向。
+
+[九方向](../../sections/thin_scheme_directions.tex)。
 
 四つの印を除いた埋込み四次は長さ一から二への唯一の真のAS特殊化で同型類を合流させず最小周期と全通過成分を保つ。整節点D=-1の極限は固定二次曲線を持つ。
 
