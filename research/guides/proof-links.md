@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2572では八起点とスクリプト内の補助起点に次の83件を加える。
+数学版2573では八起点とスクリプト内の補助起点に次の83件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -561,7 +561,7 @@ if os.getenv('NC_P3_COMPARE'):
 有限部分の二成分の照合には verify_binary_failure_crossing、verify_finite_edge_residue、
 verify_finite_opposite_multiplicities、verify_finite_trisecant_trace を含める。
 中央対合から verify_finite_middle_pairing、一辺の判定から verify_edge_septic_contact を含める。
-全体は833群835コマンドである。新規実行又は記録との照合では
+ここまでは833群835コマンド。[全参照の検査](manuscript-links.md)で水平族の1群を加える。新規実行又は記録との照合では
 環境変数 `NC_P3_POSITIVE` にこの22群専用の出力先を与える。
 転置不変な辺の一群には別の出力先を NC_P3_EDGE に指定する。
 [二対二の追加曲面](balanced-edge-surfaces.md)は同じ行列生成を別の空間で使い、上記の計画とは別に検査する。
@@ -803,7 +803,7 @@ PY
 
 ## 再計算の入力と原稿の追加照合
 
-833群の all_jobs を作った後に続ける。計算とスクリプト等の2446ファイルの外にある
+[全参照の検査](manuscript-links.md)で834群の all_jobs を作った後に続ける。計算とスクリプト等の2446ファイルの外にある
 五次曲線の証明書もここで照合する。三つの原稿との比較は引数なしの通常計算に含まれず、
 [交叉の照合手順](incidence.md)の追加検査である。
 以下の静的探索は先頭の実行ファイルから computations 内の同名モジュールへの明示的な import を追う。

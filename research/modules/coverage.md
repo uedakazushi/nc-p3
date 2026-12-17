@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2572。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2573。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全原稿の定理・補題・命題・系と台帳の参照網を検査し、11件の参照を訂正。無標識の71件を含む8764節点、25579辺で循環なし。水平族の計算を補い834群を照合。
+
+[全参照の検査](../guides/manuscript-links.md)。
 
 非自明な射影安定群を持つ全添字保持類は十三母数以下。Walsh成分の周期二の十四母数候補は一般に自明な安定群を持ち、四辺有限なら巡回四次商が二十五次元以上。
 

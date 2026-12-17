@@ -1762,12 +1762,17 @@
     {
       "id": "FINITE-FIFTEEN-422-ISOTROPIC-PAIR-SECANT-NO-MATCH",
       "claim": "With both isotropic marks and any used secant, a matched square plane would have cut length at least eight, so it is impossible. The rank-one defect and paired projections apply also to the three-contact isotropic pair with a used secant.",
-      "proof": "sections/finite_seventeen_site_pencils.tex:prop:fifteen-422-four-contacts-no-matched-tangent-plane",
+      "proof": "sections/finite_seventeen_site_pencils.tex:cor:fifteen-422-four-contacts-paired-projections",
       "dependencies": [
         "FINITE-FIFTEEN-422-ISOTROPIC-PAIR-SELF-MATCHING",
-        "FINITE-FIFTEEN-422-FOUR-CONTACTS-PAIRED-PROJECTIONS"
+        "FINITE-FIFTEEN-422-FOUR-CONTACTS-PAIRED-PROJECTIONS",
+        "FINITE-FIFTEEN-422-FOUR-CONTACTS-NO-MATCHED-TANGENT-PLANE"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "The proposition gives the exclusion. The corollary supplies its paired projections, also for three contacts."
+      }
     },
     {
       "id": "FINITE-FIFTEEN-422-ISOTROPIC-PAIR-EXTERIOR-SECANTS",
@@ -2006,19 +2011,31 @@
       "claim": "Opposite rank eleven is impossible for the curvilinear partition (3,3,2,2). Five used secants give two triangles whose contractions force a fixed plane with seven supports and the two fixed triple jets.",
       "proof": "sections/finite_seventeen_site_pencils.tex:cor:fourteen-3322-no-rank-eleven",
       "dependencies": [
-        "FINITE-FOURTEEN-FOUR-ANCHOR-NO-SIX-SECANTS",
-        "FINITE-FIFTEEN-FIVE-DOUBLE-NO-SIX"
+        "FINITE-FOURTEEN-FOUR-ANCHOR-NO-FIVE-SECANTS",
+        "sections/finite_seventeen_site_pencils.tex:cor:fourteen-curvilinear-finite-cross-and-small-ranks"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "The count of ten simple marks uses the preceding no-five-secants result and the exclusion of finite marks."
+      }
     },
     {
       "id": "FINITE-FOURTEEN-FOUR-ANCHOR-NO-FIVE-SECANTS",
       "claim": "Five used secants on four curvilinear anchors are impossible for (3,3,2,2) and (4,2,2,2). An internal quadruple tangent has its reduced scale fixed by short-support mixed products, so the overlapping-triangle argument applies to both partitions.",
       "proof": "sections/finite_seventeen_site_pencils.tex:prop:fourteen-four-anchor-no-five-secants",
       "dependencies": [
-        "FINITE-FOURTEEN-3322-NO-RANK-ELEVEN"
+        "sections/finite_seventeen_site_pencils.tex:prop:fifteen-422-saturated-plane-square-map",
+        "sections/finite_seventeen_site_pencils.tex:prop:fifteen-five-double-no-two-contact-triangles",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/finite_seventeen_site_pencils.tex:lem:finite-five-length-quadratic-restriction",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven"
       ],
-      "status": "proof_written"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Overlapping triangles and the length-seven bound precede the rank-eleven consequence."
+      }
     },
     {
       "id": "FINITE-FOURTEEN-4222-FOUR-CYCLES",
@@ -9096,7 +9113,7 @@
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/terminal_image_reductions.tex:prop:scalar-minus-nilpotent-transverse-bisymmetric",
       "dependencies": [
-        "sections/terminal_image_reductions.tex:thm:all-bisymmetric-as-closure"
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure"
       ],
       "verification": [
         "computations/verify_external_opposite_symmetry.py --input PATH"
@@ -9149,7 +9166,7 @@
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/terminal_image_reductions.tex:thm:scalar-minus-one-rank-four-bisymmetric",
       "dependencies": [
-        "sections/terminal_image_reductions.tex:thm:all-bisymmetric-as-closure"
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure"
       ],
       "verification": [
         "computations/verify_external_opposite_symmetry.py --input PATH"
@@ -9165,7 +9182,7 @@
       "status": "proved_under_stated_hypotheses",
       "proof": "sections/terminal_image_reductions.tex:prop:scalar-minus-one-nil-flag-bisymmetric",
       "dependencies": [
-        "sections/terminal_image_reductions.tex:thm:all-bisymmetric-as-closure"
+        "sections/marked_gram_smoothing.tex:thm:all-bisymmetric-as-closure"
       ],
       "verification": [
         "computations/verify_external_opposite_symmetry.py --input PATH"
@@ -39591,7 +39608,7 @@
         "CURVE-CONTRACTION-PARAMETERS",
         "LONG-SITE-JET",
         "FINITE-CUBIC-SEPARATORS",
-        "LONG-SITE-AT-LEAST-THREE",
+        "sections/finite_long_site.tex:cor:long-site-at-least-three",
         "LONG-SITE-RETURN-PRODUCT"
       ],
       "dependency_review": {
