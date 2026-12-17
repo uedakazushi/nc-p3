@@ -1,0 +1,209 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{対称軸を持つ全窓の成長の二分と長さ十八}
+\label{sec:axis-growth-dichotomy}
+標準有限Frobenius四窓を考える。ここでの対称軸は反対二位置を同定して
+その交換で最上テンソルが不変になることをいう。二軸を持つ場合も含める。
+双対文字を $U,Q,U,T$ の順に並べ、六次元空間 $E$ を用いると、
+隣接切断の階数分解は二つの全射
+\[
+ B:U\otimes Q\longrightarrow E,\qquad C:U\otimes T\longrightarrow E^*
+\]
+と恒等式
+\begin{equation}\label{eq:axis-path-pair}
+ \langle B(u,q),C(v,t)\rangle=\langle B(v,q),C(u,t)\rangle
+\end{equation}
+を与える。交換対称性から他の二辺の関係もこれらの積の転置で読める。
+従って全ての隣接積の核に入るテンソルを数えれば経路次元が得られる。
+$h_i(n)$ を始点 $i$ の長さ $n$ の経路次元とする。
+
+\begin{lemma}[対称軸での低階数の伝播]\label{lem:axis-path-rank-drop}
+非零文字による片側評価のどれかの階数が2以下なら、
+ある固定した $i$ で全ての $m\ge2$ に対して $h_i(4m+2)\ge6\cdot4^m$ である。
+\end{lemma}
+\begin{proof}
+まず $0\ne q\in Q$ に対し $H=\ker B(-,q)$ が次元 $a\ge2$ の場合を扱う。
+一文字切断から $a\le3$ である。式\eqref{eq:axis-path-pair}により
+$C(H,T)$ は $B(U,q)$ を消すので次元は $2+a$ 以下である。そこで
+\[
+ F=\ker(C|_{H\otimes T}),\qquad
+ Z=\{q'\in Q:B(H,q')=0\},\qquad z=\dim Z\ge1
+\]
+と置くと $f=\dim F\ge3a-2$ である。
+$H\otimes T\otimes H$ の両端対称な部分で一方の積を零とすれば
+他方も零であり、この解空間 $D$ は
+$4\binom{a+1}2-a(2+a)=a^2$ 次元以上である。
+
+一端を自由にした $U\otimes T\otimes H$ 内の経路双対を $D_0$ とする。
+最後の二文字を逆順の $F$ に制限して前二文字を掛けると、像は
+$E^*\otimes H$ 内で $e\otimes h\mapsto\langle B(h,q'),e\rangle$ ($q'\in Q$)
+により消える。これは式\eqref{eq:axis-path-pair}と $F$ の定義による。
+よって $\dim D_0\ge4f-6a+4-z$ である。
+次の並びでは各 $Z$ の隣が $H$ なので継ぎ目の積も消える。
+\[
+              D_0\otimes Z\otimes (D\otimes Z)^{\otimes(m-1)}\otimes F .
+\]
+長さは $4m+2$ で、$a=2$ なら $(8-z)z\ge7$ から次元は $7\cdot4^m$ 以上、
+$a=3$ なら $f\ge7,\ \dim D_0\ge10$ なので同じ下界がある。
+$T$ 側での階数低下も同様である。
+
+次に $0\ne u\in U$ で $K\subset\ker B(u,-)$ が二平面の場合を扱う。
+$C(u,-)$ の階数が3以上なら $B(U,K)$ は三次元以下である。
+次元が3であっても $q\in K$ に対する $U/ku\to B(U,K)$ の行列式が
+二元三次式なので、代数閉体上で非零の $q$ に零点がある。従って先の場合に戻る。
+
+残る場合には二平面 $L\subset\ker C(u,-)$ もある。
+もし一方の評価階数が1以下なら、対応する核を三次元以上のまま使い、
+長さ $4m+2$ を $U$ から始めて $U$ の全位置を $ku$ に固定し、
+$Q,T$ で交互に両核を使う。大きい方を先にして $3^{m+1}2^m$ を得る。
+これは $m\ge2$ で十分である。
+
+従って両階数を2とする。$F_B=\ker(B|_{U\otimes K})$ と
+$F_C=\ker(C|_{U\otimes L})$ はいずれも四次元以上である。
+実際、式\eqref{eq:axis-path-pair}により $B(U,K)$ は $C(u,T)$ を消し、
+他方も同様である。$J=\{v\in U:B(v,K)=0\}$ として $j=\dim J$ と置く。
+$T\otimes U\otimes K$ 内の経路双対 $D_1$ は
+\[
+          \dim D_1\ge4\dim F_B-12+4-j\ge 4\max(4,2j)-8-j\ge6
+\]
+を満たす。実際 $T\otimes F_B$ の前二文字の積は $E^*\otimes K$ 内で
+$B(v,-)|_K$ の与える $4-j$ 条件を満たし、$F_B$ は $J\otimes K$ を含む。
+長さ $4m+2$ の
+\[
+      F_C\otimes (ku\otimes K\otimes ku\otimes L)^{\otimes(m-1)}
+                   \otimes ku\otimes D_1^{\rm rev}
+\]
+で末尾の $D_1^{\rm rev}$ は逆順である。この並びの終端は $K,U,T$ であり、
+継ぎ目の積は全て零、次元は $4\cdot4^{m-1}\cdot6$ 以上である。
+\end{proof}
+
+\begin{lemma}[二元商での三文字の第四の解]\label{lem:axis-binary-four-block}
+四辺有限で一辺に二元商があるとき、ある固定した $i$ で
+$h_i(4m+2)\ge25\cdot4^{m-1}$ ($m\ge1$) である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:binary-linear-complex}の $Q,U,Q,S$ 表示を使う。
+$Q=P_3,\ U=P_2\oplus kz$ で $P_j=k[s,t]_j$ とし、
+$z$ による積を $L:P_3\to P_5$ とすると
+\[
+      S=\langle qL(r)-rL(q):q,r\in P_3\rangle^\perp\subset P_8^*
+\]
+は四次元である。$Q,S$ の積は $D\in S$ の $q$ による縮約である。
+定理\ref{thm:single-binary-edge-obstruction}の三文字の計算を強める。
+各 $U$ で $P_2$ を使い、両隣の $Q$ との対角式を一つずつ掛ける。
+各 $U$ の次数は尽き、隣の $Q$ の次数は2だけ残る。
+そこで $P_2\otimes S\otimes P_2$ の両端対称な部分で
+\[
+ \gamma:P_2\otimes S\longrightarrow P_6^*,\quad
+                p\otimes D\longmapsto (f\mapsto D(pf))
+\]
+を一端に施して零になる空間 $N$ を取る。
+他端からも零で、対角式の係数による一次倍を戻しても両隣接積は零である。
+
+この写像の始域は24次元、終域 $P_6^*\otimes P_2$ は21次元である。
+その像を消す汎関数を $M:P_2\to P_6$ として
+\[
+                 M(p)=sL(tp)-tL(sp)
+\]
+で与える。実際、$rM(p)+pM(r)$ は
+$r s L(tp)-tp L(rs)$ と $p s L(tr)-tr L(ps)$ の和である。
+$M=0$ なら $L(s^3),L(s^2t),L(st^2),L(t^3)$ は
+隣り合う二項ごとに $sL_{j+1}=tL_j$ を満たし、
+$s,t$ が互いに素なので $L$ は固定二次式による乗法となる。
+これは $S$ の次元に反する。よって $\dim N\ge24-20=4$ である。
+
+長さ $4m+2$ を $S,Q$ から始め、$U,Q,S,Q$ を $m$ 回続ける。
+左端の $S,Q$ は転置した $\gamma$ の核で五次元以上である。
+内部の $m-1$ 個の $Q,S,Q$ に $N$ を使う。
+右端の $Q,S,Q$ は最後の $Q$ だけ三次のままなので、
+$N$ の最終変数組での一次倍を使える。すなわち、最後の隣接積を検査する際には
+一次式と五次式の積が六次式になる。この空間も五次元以上である。
+実際 $sN,tN$ は同次元であり、一致すれば $N$ の全元が最後の変数組の
+$s$ で割れ、これを除いて繰り返すと零空間となる。
+各ブロックは別の変数組を用い、固定した全対角式の積による乗法は単射である。
+従って下界を得る。
+\end{proof}
+
+\begin{theorem}[対称軸があるときの一様な二分]\label{thm:axis-growth-dichotomy}
+標準有限Frobenius四窓が対称軸を少なくとも一つ持つとする。次は同値である。
+\begin{enumerate}
+\item 全次数で標準Koszul左右AS正則である。
+\item 全始点で $h_i(n)$ は多項式増大である。
+\item 全始点で $\limsup_{n\to\infty}h_i(n)^{1/n}<\sqrt2$ である。
+\item 全始点で $h_i(18)\le1330$ である。
+\end{enumerate}
+非ASなら、ある固定した始点で全ての $m\ge2$ に対して
+$h_i(4m+2)\ge6\cdot4^m$ である。
+\end{theorem}
+\begin{proof}
+ASなら各始点で $h_i(n)=\binom{n+3}3$ である。非ASでの下界を示せば
+$m=4$ で $1536>1330$、極限上界は少なくとも $\sqrt2$ なので十分である。
+正次元の辺があれば定理\ref{thm:positive-rank-recognition}で
+低階数評価があるから補題\ref{lem:axis-path-rank-drop}を適用できる。
+
+四辺有限とする。二軸なら定理\ref{thm:bisymmetric-two-length-test}の
+第三条件のうち失敗するのは二元商の禁止である。
+実際評価の階数は有限性から3以上で、純関係は
+定理\ref{thm:reflection-short-paths}の証明の三次交叉の議論で除ける。
+よって補題\ref{lem:axis-binary-four-block}を使う。
+
+一軸だけなら定理\ref{thm:axis-rank-pairs}と
+定理\ref{thm:finite-axis-forms}により、二元商があるか、階数対が $(8,8)$ である。
+前者には同じ補題を使う。後者では定理\ref{thm:axis-rank-pairs}の証明での
+二つの二変数空間 $A,B'$ による表示を用いる。すなわち
+\[
+      U=A\otimes B',\quad Q=\operatorname{Sym}^3 B',\quad T=\operatorname{Sym}^3 A
+\]
+であり、$U,Q$ の積は $B'$ 側の乗法、$U,T$ の積は $A$ 側の乗法を経る。
+ここでは $U,Q,T$ は双対文字を表す。各隣接組に対応する変数組の
+対角式を一つずつ掛ければ全ての積が零である。
+$Q$ から長さ $4m+2$ を取ると、最初の $Q$ に二次、最後の $U$ の
+片方に一次が残る。内部の $Q,T$ は合計 $2m$ 個で各々一次が残り、
+他の次数は使い切る。従って $3\cdot2\cdot2^{2m}$ 次元を得る。
+以上で全ての場合を尽くした。
+\end{proof}
+
+この判定では対称軸を与える同定の選び方や個数を入力する必要はない。
+軸の存在は別に確認する。軸を持たない窓の非AS性をこの経路長だけで判定する主張は含まない。
+
+\begin{proposition}[軸を仮定しない四因子の長さ十八]\label{prop:trisecant-shifted-length}
+定理\ref{thm:trisecant-walsh-divisor}の因子 $D_i$ 上の全点について
+$h_i(4m+2)\ge25\cdot4^{m-1}$ ($m\ge1$) である。
+従って軸がなくても、いずれかの因子上にあれば長さ18で1600以上となる。
+\end{proposition}
+\begin{proof}
+標準中間座標の一般点で $i=3$ とし、双対文字の順を $G,x,C,y$ とする。
+前の二元商の計算をここでは二組の変数で行う。
+$C$ は二つの一次式の空間のテンソル積に属する。
+$x,C$ で第一組の対角式、$C,y$ で第二組の対角式を掛ければ、
+四テンソルの式の $u_i x,u_j y$ の乗法から、この両辺では積が零となる。
+各三次式 $x,y$ に二次が残る。$G$ の両側では
+定理\ref{thm:trisecant-middle-simple-obstruction}の $\psi_G,\phi_G$ を使い、
+二次式でそれぞれを縮約して $P_6^*$ に送る。
+従って内部の $y,G,x$ で両方の積を消すには同定理の四十二式の核を使える。
+この核は定理\ref{thm:trisecant-four-variables}で四次元以上である。
+
+左端 $G,x$ では $4\cdot3-7=5$ 次元以上、右端 $y,G,x$ では
+最後の $x$ での一次倍により五次元以上となる。
+補題\ref{lem:axis-binary-four-block}と同じ独立性で下界を得る。
+経路次元の下界は各長さで閉条件なので、因子全体でも成立する。
+\end{proof}
+
+\begin{corollary}[単一の内部次数での検査]\label{cor:axis-bar-eighteen}
+軸を持つ窓と四因子の和集合上で、二次双対の被約barホモロジーが
+内部次数18において全始点で対角に集中することはAS性と同値である。
+非ASならある始点でこの次数の奇数ホモロジー次元の和は206以上である。
+四辺有限で有軸なら内部次数15、両対称なら辺の次元によらず13、
+両対称かつ四辺有限なら11だけでも対角集中の判定が使える。
+\end{corollary}
+\begin{proof}
+二次双対の標準次元列は $(1,4,6,4,1)$ である。
+各始点で内部次数 $n$ のbar複体のEuler標数は
+$(1+4t+6t^2+4t^3+t^4)^{-1}$ の $t^n$ 係数、すなわち
+$(-1)^n\binom{n+3}3$ である。実際、各正次数の分割で各項の次元は
+因子の次元の積となる。対角ホモロジーは隣接積の核の交叉であり、
+元の経路空間の双対なので次元は $h_i(n)$ である。
+定理\ref{thm:axis-growth-dichotomy}と命題\ref{prop:trisecant-shifted-length}を
+$n=18$ で使えば、非ASでの奇数項の下界は $1536-1330=206$ となる。
+短い場合には系\ref{cor:axis-fifteen}と定理\ref{thm:reflection-short-paths}を使う。
+逆向きはKoszul双対性による。
+\end{proof}

@@ -12,7 +12,7 @@
   [復元前の判定](../../sections/graph_cubic_automatic.tex) では先にグラフと三次・四次交差を確立する。
 * **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。[八次の対合と十二次の復元](finite-trace-pairing.md)は薄い単純を一つ選んで使う。[薄い基点](finite-thin.md)の排除には小さい表現の特殊化を使う。[四次の跡](finite-trace.md)から薄い中心指標の線型包を決める。[有限部全体の二成分](finite-ambient.md)では全次数判定前に被覆を得る。[共通三割線の排除](opposite-trisecant.md)で曲線状の印の四式を直接扱える。[長さ三の印](long-site-ranks.md)では階数を線型空間の次元に帰着する。
   [4](../../sections/finite_rank_recognition.tex) の両対称の分岐と四次中心切断で有限判定を得る。
-  [5](../../sections/positive_rank_recognition.tex) は二領域の合成、[6](../../sections/global_as_orbits.tex) は別の認識式と開性を与える。[両対称化できる枝](reflection-short-paths.md)では長さ13、四辺有限なら長さ11の単独判定がある。この打切りを全窓には用いない。
+  [5](../../sections/positive_rank_recognition.tex) は二領域の合成、[6](../../sections/global_as_orbits.tex) は別の認識式と開性を与える。[両対称化できる枝](reflection-short-paths.md)では長さ13、四辺有限なら長さ11の単独判定がある。[軸を持つ窓と四因子](axis-growth-dichotomy.md)では長さ18だけで足りる。これらの打切りを全窓には用いない。
 
 ## 成分、軌道、周期を分離する
 

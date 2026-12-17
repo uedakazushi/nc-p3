@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2574。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2575。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+対称軸を持つ標準有限Frobenius四窓と三割平面の四因子の和集合では、全次数AS、多項式増大、全始点で長さ18の経路次元が1330以下、内部次数18のbar対角集中は同値。
+
+[有軸と四因子の判定](../guides/axis-growth-dichotomy.md)。
 
 標準有限Frobenius四窓の両対称枝で、両始点の長さ13の経路次元が560以下なら、かつそのときに限り全次数AS。四辺有限なら長さ11で364以下と同値。
 
