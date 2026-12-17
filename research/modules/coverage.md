@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2562。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2563。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限Walsh部分の全AS点を含む長さ12以下の三検査の開集合では、非AS集合は空または純余次元1。余次元2では経路の底上の捩れを割り、交代和の五つの持上げから一様な四元を選び、長さ8の関係を下方に伝播させる。
+
+[三検査の開集合での純性](../guides/finite-failure-purity.md)。
 
 有限Walsh部分で長さ8まで各始点の経路次元が標準値なら、非AS集合の全既約成分は余次元2以下。余次元3では四の倍数の経路の表示を先に延ばし、二文字評価で四中心の関係を排除した。
 
