@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2577。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2578。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全始点で長さ9,16,41,49の経路次元が標準値以下の標準有限Frobenius四窓では、全射影の直線ファイバーの中心は有限個である。二直線の積があれば長さ9で250以上となる。
+
+[分岐の有限性](../guides/rectangle-paths.md)。
 
 五つの四次中心元に多項式関係があり商の長さ12が消えれば、二次双対barの内部次数51以下の対角集中は全次数AS性と同値。有限Walsh部分で四次中心が五次元なら商の消滅だけを追加すればよい。
 

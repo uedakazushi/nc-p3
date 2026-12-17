@@ -1,44 +1,53 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2577,
+  "mathematical_version": 2578,
   "organization_revision": 6,
-  "scope": "五つの四次中心元に多項式関係があり商の長さ12が消えれば、二次双対barの内部次数51以下の対角集中は全次数AS性と同値。有限Walsh部分で四次中心が五次元なら商の消滅だけを追加すればよい。",
+  "scope": "全始点で長さ9,16,41,49の経路次元が標準値以下の標準有限Frobenius四窓では、全射影の直線ファイバーの中心は有限個である。二直線の積があれば長さ9で250以上となる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "五つの四次中心元に多項式関係があり商の長さ12が消えれば、二次双対barの内部次数51以下の対角集中は全次数AS性と同値。有限Walsh部分で四次中心が五次元なら商の消滅だけを追加すればよい。"
+    "note": "全始点で長さ9,16,41,49の経路次元が標準値以下の標準有限Frobenius四窓では、全射影の直線ファイバーの中心は有限個である。二直線の積があれば長さ9で250以上となる。"
   },
-  "source_baseline": "research/BASELINE.md v877",
+  "source_baseline": "research/BASELINE.md v878",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/five_central_bar.tex:lem:five-central-low-tor",
-      "sections/five_central_bar.tex:thm:five-central-fifty-one",
-      "sections/five_central_bar.tex:cor:walsh-bar-fifty-one",
+      "sections/rectangle_paths.tex:lem:rectangle-overlaps",
+      "sections/rectangle_paths.tex:thm:rectangle-nine",
+      "sections/rectangle_paths.tex:prop:rectangle-forty-nine",
+      "sections/rectangle_paths.tex:cor:rectangle-plane-forty-one",
+      "sections/rectangle_paths.tex:lem:rectangle-two-impossible",
+      "sections/rectangle_paths.tex:cor:rectangle-bar-residual",
+      "sections/rectangle_paths.tex:thm:finite-branch-forty-nine",
+      "sections/endpoint_plane_growth.tex:thm:all-endpoint-ranks-two",
+      "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
       "sections/five_central_bar.tex:cor:bar-fifty-one-residual",
-      "sections/depth_growth_recognition.tex:cor:central-projective-gap",
-      "sections/depth_growth_recognition.tex:thm:depth-growth-gap",
-      "sections/finite_failure_purity.tex:thm:finite-failure-purity",
-      "sections/walsh_all_centers.tex:thm:walsh-all-quartics",
-      "sections/axis_growth_dichotomy.tex:cor:axis-bar-eighteen",
-      "sections/positive_rank_recognition.tex:thm:positive-rank-recognition",
-      "sections/finite_frobenius_ambient.tex:thm:finite-frobenius-ambient"
+      "sections/cubic_slice_growth.tex:thm:no-consecutive-pure-relations",
+      "sections/branching_curve_bound.tex:thm:branching-centers-curve",
+      "sections/branching_lines_only.tex:thm:branching-lines-only",
+      "sections/plane_branch_pencils.tex:thm:plane-branch-pencils",
+      "sections/plane_branch_pencils.tex:cor:rank-three-plane-branch-slice",
+      "sections/exclude_moving_plane_pencils.tex:thm:no-moving-plane-pencils",
+      "sections/five_central_bar.tex:thm:five-central-fifty-one"
     ],
-    "checked": "五中心のKoszulホモロジーの左右作用、位置4の左ソクル、二通りのフィルトレーション、自由表示の単射性、極限での長さ16の局所自由性を点検。",
+    "checked": "極大な零点の積、挿入空間の交叉、制限の二関係と三次重なり、中心曲線で引用する各証明の仮定、二重対角を含む経路の両端の基底を点検。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Both filtrations and the top left socle of central Tor.",
-      "Truncated linear strands, Euler formula to degree 17 and injectivity of the square presentation.",
-      "Specialize a quartic relation on the constant rank locus.",
-      "All central limits in the Grassmannian and the growth criterion under degree 16 flatness."
+      "Maximality and the two images under contraction.",
+      "Intersection caps including dimensions one and five, and both orders of the end blocks.",
+      "A change of cut for singleton factors, followed by extension at both ends.",
+      "Three relations with a common letter and the case of rank four on a plane.",
+      "Rank-one relations on two-by-two coefficients and splitting the triple overlap in the full rank case.",
+      "Both rank bounds, saturation and order reversal.",
+      "Transfer the surface arguments, exclude split relations by the adjacent rank, and extend evaluation over a nonreduced double correspondence."
     ],
-    "retained_not_reexecuted": "5619 earlier results preserved. Four results on central Tor and the degree 51 criterion. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5623 earlier results preserved. Seven results on rectangular path quotients and branch centers. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -125,30 +134,39 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "五中心のKoszulホモロジーの左右作用、位置4の左ソクル、二通りのフィルトレーション、自由表示の単射性、極限での長さ16の局所自由性を点検。"
+      "scope": "極大な零点の積、挿入空間の交叉、制限の二関係と三次重なり、中心曲線で引用する各証明の仮定、二重対角を含む経路の両端の基底を点検。"
     },
     {
-      "command": "research/guides/five-central-bar.md",
+      "command": "research/guides/rectangle-paths.md",
       "result": "PASS",
-      "scope": "All outgoing differentials, reverse filtration bounds and Euler coefficients over the integers.",
+      "scope": "Integer ranges for all maximal rectangles, the singleton reductions and path comparisons.",
       "inputs_sha256": {
-        "sections/axis_growth_dichotomy.tex": "6aafc7e76bf2f0d9cd673cbaa26088ddbef32caa57d0d8e141f970c0852564fa",
-        "sections/depth_growth_recognition.tex": "d4029cc3e5e2382fedadd863a8d7d803a277785135a1cca0e4c95bf4359a5be4",
-        "sections/finite_failure_purity.tex": "453929ac81b177193126a1a13667d46adb878792b5955a3bb88a6db9b845b828",
-        "sections/finite_frobenius_ambient.tex": "e8f55578a2b5c7eb6ef3a6f13e140eba4cc4676871474a5924e261419c0c4aa4",
+        "sections/branching_curve_bound.tex": "5171051e3cabb02da25b3dd3f61c4b4e5cfbb2823d6e7ef5f8c297936c474519",
+        "sections/branching_lines_only.tex": "1eacd189c6f6941a69e75dbc82056a8f56e02147c02e8d10702d07f28ccaa5f6",
+        "sections/cubic_slice_growth.tex": "1e493e77bd9e111922987ba0dfeb810deb3a084e1c9baa2ddbdd31f6aa75703c",
+        "sections/endpoint_plane_growth.tex": "866faa8fe351a5110ec6b27b5df5898eb066860ffc09471f995ec2d632cd4ac9",
+        "sections/exclude_moving_plane_pencils.tex": "7bd525d867f267b7b23373649212fa9e5d8b8e5c7fdbb4e5cf15f631b5aa59c7",
         "sections/five_central_bar.tex": "3687965d6420eadf9544ebd6f5a28652c77d97b6969460bbeb62a556c4bfceb9",
-        "sections/positive_rank_recognition.tex": "8ac6a1c5aa8b741422234306519f22216f5f61bea2809bccc900a5dabb02880c",
-        "sections/walsh_all_centers.tex": "a2af64378681156f0da1ab18f4049037cf08f742411d4e8c6b59ca6594573273",
+        "sections/frobenius_tensor.tex": "eddbd9f8842f689c6d750b38572f00d2473634ec11589edd77ee3a43c4921b7c",
+        "sections/plane_branch_pencils.tex": "755cf23cba4b0d37be0b1d3c770715bf828829dab9ec862771b30f71016abeaf",
+        "sections/rectangle_paths.tex": "ea5ece0914baec5a5817841433884e2290c55c2dc663565cfc5b5d5263ecc5cf",
+        "research/guides/rectangle-paths.md": "87b5001f243786adc686b2b5359a40f61e8542e8dafdb576dc4a9092f0b8522d",
+        "sections/raw_graph_covers.tex": "4b1a817c25705f895855c29ad96dac655e730b27ffdd4984469c96a723655d86",
         "research/guides/five-central-bar.md": "0a77bf10a4797864f53e22712f2b03436e67c54043b43c7b6cc497bcbf0e6913",
         "sections/finite_failure_ideal.tex": "f32a86b5a72917e7ce6f7dae2873bb3e38c284c6684009d65009fbb143c9a7dc",
         "sections/finite_failure_cyclic.tex": "01a73fc7653ed142f84a822159ec5c88832d41ba0ff97d46ecce064f7316bc7c",
         "sections/finite_failure_smith.tex": "00eeb0b589e96cf97bb85b2ab27243d6685b95bca2dc9225317aa6d6b1b6085f",
+        "sections/finite_failure_purity.tex": "453929ac81b177193126a1a13667d46adb878792b5955a3bb88a6db9b845b828",
         "sections/five_central_presentation.tex": "f5775618d15d990ceae6c584d72f58883d00bf6f3647dde9e77a1ad86169cd1b",
+        "sections/depth_growth_recognition.tex": "d4029cc3e5e2382fedadd863a8d7d803a277785135a1cca0e4c95bf4359a5be4",
+        "sections/walsh_all_centers.tex": "a2af64378681156f0da1ab18f4049037cf08f742411d4e8c6b59ca6594573273",
+        "sections/finite_frobenius_ambient.tex": "e8f55578a2b5c7eb6ef3a6f13e140eba4cc4676871474a5924e261419c0c4aa4",
         "research/guides/normal-three-coefficients.md": "4f4b0b8c437577c42088b71e7702a1470cd53b6ceb69f6796a1be673ddb82793",
         "sections/normal_socle_cut.tex": "efd63c38098bf86952b878d33271f76faf6319e98da614e27164de75ae4450af",
         "sections/normal_profile_three.tex": "46c47a5dbeeca180046a45b69809c65c0b036e34189df29a1cdcf12695a8e3fd",
         "sections/quotient_socle_recognition.tex": "8b3623528692bd13648d91e42b2b4bb87508ccd8bd91622c6edb80798df9e9eb",
         "research/guides/axis-growth-dichotomy.md": "984e4813e1081c2c59cb47f24624f27c4dbbd159b88310177272e9489f0e6aef",
+        "sections/axis_growth_dichotomy.tex": "6aafc7e76bf2f0d9cd673cbaa26088ddbef32caa57d0d8e141f970c0852564fa",
         "sections/axis_quartic_pencil.tex": "3716bb5c7770851e926e2012db3f576767c253f335d3158ec3a8871e20592bca",
         "sections/trisecant_walsh_divisor.tex": "188a164afb138d52b72c1e45a85d3d435529a0b2ffb5911b70175621cf9c66c4",
         "sections/trisecant_four_variables.tex": "73a5d2affa37ee13e618b9ea48ff40138a7e1fb5be2cd9849379b92b917b7de6",
@@ -162,7 +180,7 @@
         "sections/binary_product_obstruction.tex": "7a40ff5119c2907c85c5823f1512bf5138436a0f8e6bd16d01bf61c3fefe6b08",
         "sections/bisymmetric_finite_path_test.tex": "8d65bfdb60845ba0ca637a5141e6c54ca3274b1273705e758c53a605efbefe63",
         "papers/parts/coverage-finite-windows.tex": "79e59c4bfdc095c11720bda3b83ff8cf5ef26b6797df3026d8404a40bbbf1cbf",
-        "research/guides/manuscript-links.md": "dad4e8cf81c70cc80c845aec3b32b945838e7d9b1987996ea246c2773f2676c1",
+        "research/guides/manuscript-links.md": "46c9921d4a97e3fe4f3b6c157ecff6b059d2434ededaea82c7299f86ccfe028d",
         "computations/verify_parallel_horizontal_moduli.py": "2f428274f835a43dc94cc337cfc91cc4a0d03960687ac183a53c4077e4c0a064",
         "sections/finite_seventeen_site_pencils.tex": "fd08b1d453ed1758cd9be7cc62e16fc0857c1da074f9d9e1b308a68224661614",
         "sections/finite_long_return.tex": "07916b324736e01d2ce07d3887fc6dc2cae19db693654d77cefb5608f3e8f6ef",
@@ -258,14 +276,14 @@
         "sections/infinitesimal_edge_rigidity.tex": "43c3266744ae090388faa15ad5470c95dba5f40b6589083ffbe40a60deff2c57",
         "research/guides/infinitesimal-edge-rigidity.md": "ce5c7b97bce7fdee069a0ecdd50a1e5a7287bb1c46c3fd27007b74a1d7330674",
         "research/guides/two-mark-completion.md": "dcce2c21936556b4a217e2f4e4457d0783ecd8cc85969aa1ba851da300164756",
-        "research/guides/core-routes.md": "72787deedce19426a18a11d9667f25498f78a5c1573defdbe5e71c685c2d26bc",
+        "research/guides/core-routes.md": "aaa93d97afe9e9d74ca70b859fcc397213384559b22c8aa884895164840bdcd5",
         "sections/finite_point_chart.tex": "d7ca1470994a6ed6dbfad3925ed339d30b3ec1162ca266fe4c5af85f0be23f21",
-        "research/guides/proof-links.md": "42a7530dce4f643cb9dc3a0da53bdef3bcf4d390b291b8e55c077b7782620438",
+        "research/guides/proof-links.md": "bb911a109852b82e22d6204b1c2ffc3b6e043242b9b9702e2f0f59e4ca0f3b5d",
         "research/guides/balanced-edge-surfaces.md": "085a72338204e7c0b55a7cbaf276563a8677f064044ef814966f0d0ba4de8406",
-        "research/guides/dihedral-recovery.md": "e5ee148f34013560e7d38d0d486ae06da3db9b402346da3380996192a525fcf1",
-        "research/BASELINE.md": "60bb3d7a8c55e1e244d034f65a2b43e4f18cb4a44955802bcd31222a65c7a29f",
-        "papers/nc-p3.tex": "9ede7ade5fff31f7a1878b739e887959b2574f388902b739a22ca62d68f088ec",
-        "papers/parts/local-deformations.tex": "9a038880fa8519178ae68629826d9b5e29877ed2c365bb1c3cdd498d116bd347"
+        "research/guides/dihedral-recovery.md": "229b2b3b5f3094aa98eb9f2783bb0c7b6010b5f2859c745375fe61488c9263d4",
+        "research/BASELINE.md": "705f195c1cb310cba0cc522efb20c968450db0e7dc2f95a20aee56aa2f01b6cc",
+        "papers/nc-p3.tex": "3504669ac08f3ca4c1b0278a4da65789c2cc3a22f193278f7412f2df0e19d7d0",
+        "papers/parts/local-deformations.tex": "d6bb5e635a36fee8c22f77893012ea2524930e155a5b9987a91f0ef6d4ee9edd"
       }
     },
     {
@@ -286,7 +304,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5619 prior records retained, four added. 5623 distinct results."
+      "scope": "5623 prior records retained, seven added. 5630 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -315,7 +333,7 @@
     {
       "command": "research/guides/dihedral-recovery.md, audit of 25 comparison roots and proof-links.md supplement",
       "result": "PASS",
-      "scope": "2484 nodes with 8260 edges for the direct audit and 3606 nodes with 12959 edges in the extended audit. Checked statement previews and two definition references."
+      "scope": "2484 nodes with 8260 edges for the direct audit and 3613 nodes with 12983 edges in the extended audit. Checked statement previews and two definition references."
     },
     {
       "command": "Supplementary input inspection and rerun (research/guides/proof-links.md)",
@@ -338,25 +356,29 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Five central elements and bar truncation (3 pages), plan (5 pages), notes (252 pages). External references omitted in sectional build.",
+    "scope": "Rectangular path quotients and finite branch centers (5 pages), plan (5 pages), notes (252 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:axis-bar-eighteen",
-      "cor:central-projective-gap",
-      "thm:depth-growth-gap",
-      "thm:finite-failure-purity",
-      "thm:finite-frobenius-ambient",
-      "thm:positive-rank-recognition",
-      "thm:walsh-all-quartics"
+      "cor:bar-fifty-one-residual",
+      "cor:rank-three-plane-branch-slice",
+      "thm:all-endpoint-ranks-two",
+      "thm:branching-centers-curve",
+      "thm:branching-lines-only",
+      "thm:five-central-fifty-one",
+      "thm:frobenius-tensor-reconstruction",
+      "thm:no-consecutive-pure-relations",
+      "thm:no-moving-plane-pencils",
+      "thm:plane-branch-pencils",
+      "thm:raw-product-growth"
     ],
-    "visual_review": "All three pages on central Tor, the cutoff and the remaining cases.",
-    "full_manuscript": "Isolated v2576 (82ad5109) three-pass LuaLaTeX build converged at 5815 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 679, 4140, 4142 and 4195. Font and obsolete-command warnings remain. Sectional build for v2577."
+    "visual_review": "All five pages on growth and finite branch centers.",
+    "full_manuscript": "Isolated v2576 (82ad5109) three-pass LuaLaTeX build converged at 5815 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 679, 4140, 4142 and 4195. Font and obsolete-command warnings remain. Sectional builds for v2577 and v2578."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5623,
-    "current_description": "既存5619件を保持、新規4件。"
+    "result_count": 5630,
+    "current_description": "既存5623件を保持、新規7件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -367,7 +389,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2577,
+    "version": 2578,
     "status": "PASS_BOUND_INTERNAL_PLAN",
     "primary": {
       "groups": 506,
@@ -2079,7 +2101,7 @@
           "9fa57a42df58b3b59d32a118f1a43646a87f05b0f3e9f1957d4f4eccade02d28"
         ]
       },
-      "scope": "3606 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 21 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 912 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
+      "scope": "3613 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 21 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 912 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
     },
     "total_plan": {
       "status": "PASS",
@@ -2133,11 +2155,11 @@
       "guide": "research/guides/proof-links.md"
     },
     "equation_attachment_review": {
-      "version": 2577,
+      "version": 2578,
       "status": "PASS_SCOPED",
       "entry_points": 25,
-      "blocks": 7497,
-      "labels": 7501,
+      "blocks": 7504,
+      "labels": 7508,
       "nodes": 2484,
       "edges": 8260,
       "previews": 13,
@@ -2147,8 +2169,8 @@
       "scope": "Nested inputs in manuscript order. The inferred graph includes two explicit edges for the order-twelve example and omits thirteen forward previews. All referenced conclusions retained. Does not establish completeness of references or correctness of proofs.",
       "guide": "research/guides/dihedral-recovery.md",
       "supplement": {
-        "nodes": 3606,
-        "edges": 12959,
+        "nodes": 3613,
+        "edges": 12983,
         "statement_links_outside_proofs": 31,
         "formula_and_other_refs": 164,
         "external_to_blocks": 35,
@@ -2196,9 +2218,9 @@
     },
     "manuscript_links": {
       "status": "PASS_SCOPED",
-      "version": 2577,
-      "vertices": 8778,
-      "edges": 25619,
+      "version": 2578,
+      "vertices": 8785,
+      "edges": 25643,
       "unlabelled": 71,
       "terminal": 56,
       "guide": "research/guides/manuscript-links.md",

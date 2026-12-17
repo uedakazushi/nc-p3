@@ -59224,6 +59224,134 @@
       "verification": [
         "research/guides/five-central-bar.md"
       ]
+    },
+    {
+      "id": "RECTANGLE-OVERLAPS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "積の両側で極大化すると二つの三次交叉にそれぞれ余次元と同数の独立な縮約が入り、四文字商とその両端の経路次元に下界を与える。",
+      "proof": "sections/rectangle_paths.tex:lem:rectangle-overlaps",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Maximality and the two images under contraction."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
+    },
+    {
+      "id": "RECTANGLE-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一因子階数4・隣接階数6の四窓で二直線の積があれば長さ4の五生成自由代数が入り、長さ4m+5の経路次元の最大値は50・5^m以上。",
+      "proof": "sections/rectangle_paths.tex:thm:rectangle-nine",
+      "dependencies": [
+        "sections/rectangle_paths.tex:lem:rectangle-overlaps"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Intersection caps including dimensions one and five, and both orders of the end blocks."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
+    },
+    {
+      "id": "RECTANGLE-FORTY-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "積で切った四文字商の次元が2以上なら長さ49である始点の経路次元は22528以上。",
+      "proof": "sections/rectangle_paths.tex:prop:rectangle-forty-nine",
+      "dependencies": [
+        "sections/rectangle_paths.tex:thm:rectangle-nine",
+        "sections/rectangle_paths.tex:lem:rectangle-overlaps"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "A change of cut for singleton factors, followed by extension at both ends."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
+    },
+    {
+      "id": "RECTANGLE-PLANE-FORTY-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限Frobenius条件下で平面ファイバーがあれば長さ41での最大経路次元は17408以上。",
+      "proof": "sections/rectangle_paths.tex:cor:rectangle-plane-forty-one",
+      "dependencies": [
+        "sections/rectangle_paths.tex:thm:rectangle-nine",
+        "sections/endpoint_plane_growth.tex:thm:all-endpoint-ranks-two",
+        "sections/rectangle_paths.tex:lem:rectangle-overlaps"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Three relations with a common letter and the case of rank four on a plane."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
+    },
+    {
+      "id": "RECTANGLE-TWO-IMPOSSIBLE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "極大な点と直線の積で次の二辺の順評価がすべて所定の下界2を満たすとき、直線に制限した次の関係は三本以上。",
+      "proof": "sections/rectangle_paths.tex:lem:rectangle-two-impossible",
+      "dependencies": [
+        "sections/rectangle_paths.tex:lem:rectangle-overlaps",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Rank-one relations on two-by-two coefficients and splitting the triple overlap in the full rank case."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
+    },
+    {
+      "id": "RECTANGLE-BAR-RESIDUAL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "長さ9,41,49の全始点経路上界の下で直線ファイバーの中心は逆階数と次の制限階数が (2,4) か (3,3) となり、対応する核空間は縮約で復元できる。",
+      "proof": "sections/rectangle_paths.tex:cor:rectangle-bar-residual",
+      "dependencies": [
+        "sections/rectangle_paths.tex:thm:rectangle-nine",
+        "sections/rectangle_paths.tex:prop:rectangle-forty-nine",
+        "sections/rectangle_paths.tex:cor:rectangle-plane-forty-one",
+        "sections/rectangle_paths.tex:lem:rectangle-overlaps",
+        "sections/rectangle_paths.tex:lem:rectangle-two-impossible"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Both rank bounds, saturation and order reversal."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
+    },
+    {
+      "id": "FINITE-BRANCH-FORTY-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全始点で長さ9,16,41,49の経路次元が標準値以下の標準有限Frobenius四窓では、全射影の直線ファイバーの中心は有限個である。二直線の積があれば長さ9で250以上となる。",
+      "proof": "sections/rectangle_paths.tex:thm:finite-branch-forty-nine",
+      "dependencies": [
+        "sections/five_central_bar.tex:cor:bar-fifty-one-residual",
+        "sections/rectangle_paths.tex:cor:rectangle-bar-residual",
+        "sections/rectangle_paths.tex:cor:rectangle-plane-forty-one",
+        "sections/cubic_slice_growth.tex:thm:no-consecutive-pure-relations",
+        "sections/branching_curve_bound.tex:thm:branching-centers-curve",
+        "sections/branching_lines_only.tex:thm:branching-lines-only",
+        "sections/plane_branch_pencils.tex:thm:plane-branch-pencils",
+        "sections/rectangle_paths.tex:lem:rectangle-two-impossible",
+        "sections/plane_branch_pencils.tex:cor:rank-three-plane-branch-slice",
+        "sections/exclude_moving_plane_pencils.tex:thm:no-moving-plane-pencils",
+        "sections/five_central_bar.tex:thm:five-central-fifty-one"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Transfer the surface arguments, exclude split relations by the adjacent rank, and extend evaluation over a nonreduced double correspondence."
+      },
+      "verification": [
+        "research/guides/rectangle-paths.md"
+      ]
     }
   ]
 }
