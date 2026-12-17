@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2685。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2686。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+十九次の排除を点検。平方イデアルと直線の二式から共通四次因子が錐となることを証明し、頂点からの三次評価下界を反対位置の仮定なしで得た。
+
+[十九次の排除と頂点からの評価](../guides/finite-vertex-polar.md)。
 
 有限辺の被覆で二か所を局所証明に置換。短縮経路は1275節点で中央PBWの明示参照を使わない。接平面対での長さの二択も証明。
 
