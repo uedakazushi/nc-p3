@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2593。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2594。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+行列式が各原始四乗根の全通常表示は対応する楕円成分の二添字類のみ。通常十二成分は四連結成分をなす。各原始三乗根では通常五成分が互いに素で、定スペクトル三成分の全点は通常・添字付きの双方で安定。
+
+[原始行列式の全通常表示](../guides/graded-primitive-determinants.md)。
 
 真の中山の特性多項式の全像は行列式1、負1、原始三乗根二つと原始四乗根二つの六成分。方程式、正規化、導手を決定し、全通常成分と全交叉に同時に使える221個の特性多項式で全表示を復元。
 

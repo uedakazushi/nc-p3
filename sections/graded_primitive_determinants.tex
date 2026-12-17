@@ -1,0 +1,231 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{原始三乗根と原始四乗根の行列式からの添字像}
+\label{sec:graded-primitive-determinants}
+定理\ref{thm:graded-six-spectral-images}の四つの曲線について、
+通常の既約成分と添字保持類を比較する。
+$\delta=\det\nu$ を固定し、通常関係空間の該当する開閉部分を $Y_\delta$ とする。
+ここで通常成分の次元は基底付きである。
+
+\begin{lemma}[曲線上の動く成分と定スペクトル成分]\label{lem:graded-primitive-census}
+$\delta$ の位数を $d=3,4$ とする。各 $\delta$ ごとの通常成分数は
+\[
+\begin{array}{c|c|c}
+ d&\text{動く成分}&\text{定スペクトル成分}\\\hline
+ 3&2&3\\
+ 4&4&8
+\end{array}
+\]
+である。動く成分は全て定理\ref{thm:intrinsic-elliptic-splits}の
+位数 $d$ の分裂軌道上にある。
+\end{lemma}
+\begin{proof}
+動く成分はスペクトル曲線を支配するので方向は $(-3,1,1,1)$ しかない。
+定理\ref{thm:ternary-spectrum-components}と
+補題\ref{lem:ternary-finite-stabilizers}の番号で $g+h-k$ を法72で集めると
+\[
+\begin{array}{c|l}
+18&5,13,17,23\\
+54&4,12,18,25\\
+24&27,33\\
+48&28,32
+\end{array}
+\]
+である。定スペクトルについては補題\ref{lem:stationary-spectrum-filter}の
+三十六候補で指数の和を取ると、原始四乗根の候補の位数は $4,8,16$、
+原始三乗根の候補では $3,6,12$ である。
+位数八では三種類の固有値、位数十二では指数 $(1,1,5,9)$ の場合だけなので、
+補題\ref{lem:eighth-one-double}、定理\ref{thm:twelfth-pencil-exclusion}、
+\ref{thm:no-stationary-sixteen}で $8,12,16$ を除く。
+検算は \path{research/guides/graded-primitive-determinants.md} に置く。
+
+位数四は定理\ref{thm:fourth-three-values}で楕円の非分裂表示に限られる。
+定理\ref{thm:intrinsic-elliptic-fibers}の記号で $\delta=i$ であり、
+一つの非分裂添字類から $j=0,1,2,3$ と $s=\pm1$ による八成分が来る。
+分裂の同じ $j$ の四成分が動く（定理\ref{thm:vertical-bell-elliptic}）。
+
+位数三と六では指数が $(1,1,2,0)$ と $(1,1,5,3)$ の原始根変更に限られる。
+定理\ref{thm:symmetric-pencil-count}の二つと一つが各 $\delta$ で得られる。
+一方、位数三の楕円表示の $D$ は $D^3=\omega I$ で射影的に非自明である。
+その固有値が二種類なら行列式が原始九乗根となり、
+定理\ref{thm:intrinsic-elliptic-fibers}の $j=0$ が
+定理\ref{thm:graded-six-spectral-images}に反する。
+よって相異なる三根であり $\det D=\omega$ となる。
+$\delta=\omega^{1+4j}$ であるから、二つの楕円添字類のそれぞれで
+$j=0,1$ のうち一つが指定した $\delta$ を持つ。
+定理\ref{thm:all-dominant-graded-components}でこれらは異なる成分を与え、
+先の動く成分数に達する。各分裂軌道は添字付きAS開内で閉なので、
+その上の族を閉じても他の添字類には移らない。
+\end{proof}
+
+\begin{theorem}[原始四乗根の全点と交叉]\label{thm:graded-primitive-four}
+$\delta=i$ を原始四乗根とする。全通常表示は
+定理\ref{thm:intrinsic-elliptic-fibers}の位数四でこの $i$ を使う
+分裂と非分裂の二添字類の上に限る。逆にこの二類の全通常表示が入る。
+$Y_i$ は $j$ に対応する四つの連結成分に分かれる。
+各々は分裂の一成分と非分裂の二成分からなり、全て次元十五である。
+後二者は互いに交わらず、それぞれ分裂成分の $s=1,-1$ の一軌道で
+分裂成分と横断的に交わる。
+良い商は $\mathbb G_m$ の四つの直和であり、各々から
+スペクトル曲線への射はその正規化である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:graded-primitive-census}の全成分を使う。
+添字像は定理\ref{thm:intrinsic-elliptic-splits}の二軌道の和に入る。
+分裂の逆像は閉で、定理\ref{thm:graded-based-fibre}により
+一移動の四つの連結成分から来る互いに素な四成分である。
+その証明の $P\times^H T$ では $H$ の $T$ への作用が自明なので
+良い商は $T$ 自身である。
+非分裂の八通常軌道は、中心文字の平方の係数を零にすると
+それぞれ同じ $(j,s)$ の分裂点に特殊化する。
+その軌道は閉であり、通常の良い商のファイバー内で唯一の閉軌道である。
+非分裂の軌道は全て同次元なので別の非分裂軌道へ特殊化しない。
+従ってこれで交叉を尽くす。各交叉での完備局所環は
+定理\ref{thm:vertical-bell-elliptic}の証明の
+十四変数を除いた $k[[r,x]]/(rx)$ である。
+分裂部分の商は全商へ閉埋込みで写り、全閉点を含むので被約商を与える。
+スペクトルは $t=-i/s$ として定理\ref{thm:graded-spectral-conductors}の
+正規化に一致する。
+\end{proof}
+
+\begin{proposition}[原始三乗根の全点と分離]\label{prop:graded-primitive-three}
+$\delta$ が原始三乗根なら $Y_\delta$ の五つの既約成分は互いに素である。
+動く二成分は各々一つの位数三の楕円添字類上にあり、
+良い商はそれぞれ $\mathbb G_m$ でスペクトル曲線へ三次のエタール被覆を与える。
+定スペクトルの三成分は、位数三の二重固有値のもとでの階数一表示と
+交代な $A$ の族、位数六の一表示で、次元は順に $15,17,15$ である。
+各点の中山は半単純である。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:intrinsic-elliptic-splits}で位数三の楕円軌道は添字付きAS域で
+開かつ閉である。定理\ref{thm:intrinsic-elliptic-fibers}のその上の
+通常表示は各 $j$ でスペクトルが動く族の中にあり、
+前定理と同じく商は $s$ のトーラスとなる。
+定理\ref{thm:graded-spectral-conductors}の $u$ は $s^3$ である。
+定スペクトル成分はこの開閉部分に入らない。
+
+定理\ref{thm:symmetric-pencil-count}の三成分では、一般点で
+中山の三乗または六乗が恒等なので全点でもそうである。
+位数の異なる成分はスペクトルで分かれる。
+位数三の二成分は補題\ref{lem:symmetric-pencil-span}の $A$ が
+それぞれ対称と交代であり、各条件は固有空間を自明化した上で閉である。
+$A$ は全点で可逆なので二条件は交わらない。
+\end{proof}
+
+\begin{lemma}[交代成分の全点の二表示]\label{lem:graded-primitive-alternating}
+命題\ref{prop:graded-primitive-three}の交代成分では
+補題\ref{lem:symmetric-pencil-roots}第一項の単根、重根で全AS点を尽くす。
+各表示の係数は同補題と補題\ref{lem:symmetric-pencil-span}で戻し、
+AS域は有限Frobenius条件と定理\ref{thm:global-as-recognition}で取る。
+単根では $[S]$ と $K/l^4$ の負固有直線の順序付き対を
+$x,y$ の同時交換で割る。重根では $(t,k)$ を
+$(at,a^{-1}k)$、$a\ne0$ で割る。これが各々で通常同型の必要十分条件である。
+重根の $(0,0)$ はASでない。
+\end{lemma}
+\begin{proof}
+一般点の閉包であることを使う。固有空間の枠を合わせて考える。
+$T$ は両端の交換に対称で、$A$ は交代、$KS=l^4 S$ である。
+これらは全て閉条件である。両縮約が階数一なら $A$ が対称となるので、
+全点で階数二である。
+鉛筆 $D$ は交代行列を含むので、単根なら $\langle xy,yx\rangle$、
+重根なら $\langle xx,xy-yx\rangle$ である。
+従って $T$ は単根で $xyx,yxy$ の非零係数の和、
+重根で $xxx$ と $xxy-xyx+yxx$ の結合で後者の係数が非零となる。
+重根の $xxx$ は剪断で一意に消せる。
+$S$ は非零、重根の第二座標も非零である
+（補題\ref{lem:symmetric-pencil-roots}の証明の $\beta(xx)\ne0$）。
+単根では必要なら交換を行う。
+$T,A,S$ の各倍率は補題\ref{lem:symmetric-pencil-span}の証明と同じく
+独立に指定できるので、$S=(t,1)^t$ と取れる。
+$K$ の跡は零で、$K/l^4$ は正固有直線 $[S]$ の対合だから表示を得る。
+
+単根で二つの鉛筆の根を保つ変換は単項行列で、
+$T$ の二係数を合わせるため対角部はスカラーである。
+重根では重根と $T$ の条件から対角行列に限られる。
+$K$ は共役で変わるので、それぞれ主張の作用を得る。
+残りの倍率は常に合わせられ、他の係数も一意に戻る。
+逆にこの二表示でAS条件を満たせば、同じ添字類の仮定なしに
+交代成分に入る。実際、単根の母数空間は既約で一般点がこの成分に入り、
+重根は定理\ref{thm:symmetric-pencil-count}の $z=x+s y$ の変形による。
+一定階数の切断の開で閉包を取ればよい。
+
+重根の $t=k=0$ では先頭を $y$ で縮約する。
+三つの巡回代表 $xxc,bbx,ccb$ の係数は $1,l,l^4$ で、
+先頭を末尾へ回す倍率はどれも $-l$ である。
+この他の語はない。$(-l)^3=1$ なので、
+定理\ref{thm:twelfth-pencil-exclusion}の末尾の三文字の規格化と
+階数一縮約がそのまま使え、純関係を得る。
+\end{proof}
+
+\begin{theorem}[定スペクトル三成分の全点での安定性]\label{thm:graded-primitive-stability}
+原始三乗根の行列式での定スペクトル三成分の各点は、
+通常および添字付きの両方で閉軌道を与え、両射影安定群は有限である。
+従ってこの三成分の良い商から添字付き商への射は有限であり、
+その幾何ファイバーの点は実際の添字保持類ごとの通常同型類を表す。
+\end{theorem}
+\begin{proof}
+まず通常安定群を見る。交代成分では前補題で単根の変換は
+スカラーを除いて高々二つであり、重根でも $(t,k)\ne(0,0)$ のため
+残る対角比は固定される。残りの倍率は $T,A,S$ の三つから射影的に有限である。
+他の二成分でも補題\ref{lem:symmetric-pencil-span}の階数一表示と
+補題\ref{lem:symmetric-pencil-roots}第二項の一般軌道以外の点を確認する。
+階数一の軌道の閉包では $T$ の両端の縮約は階数一以下なので、
+同じ補題で再びその一表示となる。位数六の場合は閉包で $K=l I$ が保たれ、
+$A$ は対称である。両縮約は階数二であり、
+同補題の証明で重根は $r=1$ となり純関係で排除される。
+単根の対角鉛筆は同じ三次の次元超過によって排除され、
+$\langle xy,yx\rangle$ の場合はその一表示である。
+ここで対角鉛筆の $T$ は $xxx+yyy$ 型であり、
+$\langle xy,yx\rangle$ では $xyx+yxy$ 型である。
+いずれの一表示も通常安定群は射影的に有限である。
+従って三成分内で軌道次元を下げられず、各通常軌道はAS域で閉である。
+定理\ref{thm:graded-spectral-limits}により添字付き軌道も閉である。
+
+\paragraph{四乗の固定部分}
+添字付き射影安定群を $H$、そのLie代数を $\mathfrak h$ とする。
+$H$ は簡約的である。一移動の四乗は四位置の射影中山で
+（定理\ref{thm:shift-nakayama-coset}）、ここでは位数三である。
+その共役作用で固定される部分に一移動の固有ベクトルを取る。
+通常の枠では位置ごとに
+\[
+                     L,\ \epsilon L,\ \epsilon^2 L,\ \epsilon^3 L,
+                     \qquad \epsilon^4=1
+\]
+となる。実際、各成分は中山と可換で、枠を一巡する一箇所の
+中山共役は自明に働く。各行列は跡零で持ち上げる。
+$\epsilon=1$ は通常安定群の有限性で消える。
+残りでは最高テンソルへの微分作用は零である。
+最高直線上への微分指標が一移動の共役で不変なためである。
+
+$L$ は $U,b,c$ 上で $B,p,q$ と書ける。$A$ の式は
+\[
+                 BA+\epsilon AB^t+(\epsilon^2+\epsilon^3)pA=0 .
+\]
+$A$ は可逆で対称または交代である。$\epsilon^2=-1$ なら
+転置との連立で $B=pI$、$T$ の式で $q=p$ となる。
+$\epsilon=-1$ で $A$ が交代なら $BA=AB^t$ で $B$ はスカラーである。
+階数一のときは $T$ の三直線の保存から同じ結論となる。
+位数六の $xyx+yxy$ では $xxx,yyy$ の係数から $B$ は対角となり、
+残る二係数から両対角が等しい。
+いずれも $T,S$ の式で $q,p$ が同じスカラーとなり、跡零から全て消える。
+
+\paragraph{残る二固有空間}
+従って $\mathfrak h$ には位数三の作用の二つの非自明な固有空間しかない。
+両者の括弧は零で、同じ空間の二元の括弧は他方に入り、
+Jacobi恒等式で中心に入る。簡約性から $\mathfrak h$ は可換、
+従って $H^\circ$ はトーラスである。
+定理\ref{thm:one-slot-isomorphisms}で階数は高々三、
+固定部分がなく有理指標格子上の作用なので、正なら階数二となる。
+
+このとき四位置の特殊線型群への逆像の恒等成分を使う。
+定理\ref{thm:equivariant-path-characters}により四位置の文字の重み多重集合は同じで、
+関係の重みは外積の重みである。位数三の作用は文字の重みを置換するので、
+四重みは零と三個の非零重み $a,b',c'$ になり、
+$a+b'+c'=0$ で他に独立な関係はない。実際、固定重みは零に限られ、
+全て零なら忠実性に反する。
+相異なる二文字の六つの和は全て異なり、同じ文字の二倍とも異なる。
+よって各辺の六関係は重みを揃えた基底で各対の二語の線型結合一本ずつとなる。
+すると全位置で共通の三次元射影対角群が作用し、階数二に矛盾する。
+こうして $H$ も有限となる。
+最後の有限性は命題\ref{prop:graded-two-saturated-opens}で
+特性多項式が有限集合に入ることから従う。
+\end{proof}
