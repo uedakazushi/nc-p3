@@ -126,7 +126,7 @@
 
 [一組の二重消滅と有限成分の別証](finite-adjacent-proportional-limit.md)で一組の二重消滅から有限成分の別証を得る。
 
-[一つの零重みと四次条件の縮約](finite-opposite-trace-span.md)で底次元20の上界から一重消滅を排除する。
+[一つの零重みと四次条件の縮約](finite-opposite-trace-span.md)で規格化した全解の上界から一重消滅を排除する。
 
 [全辺可逆な二印と非零重みの排除](finite-invertible-trace-span.md)では全辺可逆での核の下界からスカラー入力と判別式を使い重みの消滅を導く。
 
@@ -143,6 +143,8 @@
 [反対二位置の射影核と例外の底](finite-opposite-projection.md)で二つの交換子と像の分解を検査する。
 
 [一組の重みによる有限被覆](finite-weight-cover.md)で底次元17と三通りの重みを照合する。
+
+[一重消滅の全解と一般の Walsh 成分](finite-mixed-weight.md)で一重消滅と Walsh 成分の許容二印を調べる。
 
 [主原稿と台帳の参照網](manuscript-links.md)で、無標識の系も含めた検査を再実行できる。
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。

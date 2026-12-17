@@ -1,8 +1,8 @@
 # 一組の重みによる有限被覆
 
-[主原稿](../../sections/finite_weight_cover.tex)。[主経路](../../sections/finite_two_mark_overlap.tex)と共通に、一般点の被約性と一軸の排除を使う。非零重みで使うのは[底を倍率で広げた後の上界](../../sections/finite_two_mark_unit_node.tex)まで。二項従属なら逆倍率で和を零にできる。二項独立なら移した先で二つの係数から二倍率が有限択に戻る。片方だけの消滅では縮約の包の次元が3、定数項が張る空間の次元は2以下である。
+[主原稿](../../sections/finite_weight_cover.tex)。[主経路](../../sections/finite_two_mark_overlap.tex)と共通に、一般点の被約性と一軸の排除を使う。両方非零の場合は[底次元21での単根1の共有](../../sections/finite_two_mark_equal_double.tex)までを使い、片方だけの消滅には[全解の上界](finite-mixed-weight.md)を使う。二項従属なら逆倍率で和を零にできる。二項独立なら移した先で二つの係数から二倍率が有限択に戻る。片方だけの消滅では縮約の包の次元が3、定数項が張る空間の次元は2以下である。
 
-[参照網](manuscript-links.md)の gather に thm:weight-cover-finite を渡して、thm:two-mark-twenty を含み thm:two-mark-eight、thm:two-mark-nine、thm:two-mark-zero-weight、thm:two-mark-walsh-only を含まないことを調べる。これは参照の検査である。
+[参照網](manuscript-links.md)の gather に thm:weight-cover-finite を渡して、thm:two-mark-equal-unit を含み thm:two-mark-twenty、 thm:two-mark-eight、thm:two-mark-nine、thm:two-mark-zero-weight、thm:two-mark-walsh-only を含まないことを調べる。これは参照の検査である。
 
 Python 3 と SymPy で第二の切断の二つの消去、二つの跡係数と次元不等式を照合する。記号行列での一般階数から全点での全射性は推論しない。全点での根拠は k,l の可逆性である。
 
