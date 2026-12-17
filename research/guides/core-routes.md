@@ -8,7 +8,7 @@
   逆に二切断が定階数6の段階で [片側の評価](../../sections/one_sided_cubic_test.tex) から両側の評価と同じ点スキームを得る。相対版では七次小行列式の消滅を剰余体だけで確認してはならない。
 * **正次元の辺**では [2](../../sections/positive_rank_recognition.tex) の十分性を有限Frobeniusの仮定から使う。曲線の印を除いた後、五次は整局所完全交叉、六次は低次の印、七次は三文字の交換子で処理する。
   [復元前の判定](../../sections/graph_cubic_automatic.tex) では先にグラフと三次・四次交差を確立する。
-* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。
+* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。[長さ三の印](long-site-ranks.md)では階数を線型空間の次元に帰着する。
   [4](../../sections/finite_rank_recognition.tex) の両対称の分岐と四次中心切断で有限判定を得る。
   [5](../../sections/positive_rank_recognition.tex) は二領域の合成、[6](../../sections/global_as_orbits.tex) は別の認識式と開性を与える。有限次数での経路次元の一致だけでASとはしていない。
 
@@ -80,16 +80,16 @@ print('PASS routes')
 key 0 thm:frobenius-tensor-reconstruction 7 6 []
 key 1 thm:all-as-semistable 222 411 [0]
 key 2 thm:positive-rank-recognition 312 627 [0, 1]
-key 3 lem:finite-pair-direct 1760 5177 [0, 1]
-key 4 thm:finite-rank-recognition 1771 5216 [0, 1, 3]
-key 5 cor:all-rank-recognition 1803 5317 [0, 1, 2, 3, 4]
-key 6 thm:global-as-recognition 1805 5327 [0, 1, 2, 3, 4, 5]
-key 7 thm:seventeen-global-cover 1904 5747 [0, 1, 2, 3]
-key 8 thm:global-indexed-parameters 1809 5336 [0, 1, 2, 3, 4, 5, 6]
-key 9 cor:global-graded-parameters 1810 5339 [0, 1, 2, 3, 4, 5, 6, 8]
-key 10 thm:global-component-parameters 1923 5830 [0, 1, 2, 3, 4, 5, 6, 7, 8]
-key 11 thm:exact-support-periods 2060 6602 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 12 cor:sixty-four-closures 2057 6581 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 13 thm:class-coordinates 2124 6863 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+key 3 lem:finite-pair-direct 1762 5179 [0, 1]
+key 4 thm:finite-rank-recognition 1773 5218 [0, 1, 3]
+key 5 cor:all-rank-recognition 1805 5319 [0, 1, 2, 3, 4]
+key 6 thm:global-as-recognition 1807 5329 [0, 1, 2, 3, 4, 5]
+key 7 thm:seventeen-global-cover 1906 5749 [0, 1, 2, 3]
+key 8 thm:global-indexed-parameters 1811 5338 [0, 1, 2, 3, 4, 5, 6]
+key 9 cor:global-graded-parameters 1812 5341 [0, 1, 2, 3, 4, 5, 6, 8]
+key 10 thm:global-component-parameters 1925 5832 [0, 1, 2, 3, 4, 5, 6, 7, 8]
+key 11 thm:exact-support-periods 2062 6604 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 12 cor:sixty-four-closures 2059 6583 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 13 thm:class-coordinates 2126 6865 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 PASS routes
 ```

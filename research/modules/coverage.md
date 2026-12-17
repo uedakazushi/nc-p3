@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2541。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2542。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一般有限成分からの長さ三の印の排除で、隣接対の四本の一次式と角での二行列を抽出。階数層の次元評価を基本変形と線型空間の被覆から導いた。
+
+[階数評価](../guides/long-site-ranks.md)。
 
 二切断での片側評価から任意の底上で点グラフを同定。十七成分の被覆から全域AS開性と有限四辺の認識定理への参照を除き、必要条件と十分条件を分けた。
 
