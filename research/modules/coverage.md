@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2664。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2665。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二重直線を含む相対二次曲線で全縮約値を数え、共通入力で長さ8−2e、退化母数で二基本因子の公式を証明。導手と追加中心が二直線内なら平面次数二以下を排除。
+
+[相対二次曲線と入力逆像の長さ](../guides/conic-input-lengths.md)。
 
 二辺の三段目に対する八次元上界を窓への延長前に証明。上界を達成し四次の行列式イデアルを持つ一母数族を構成。二辺判定と五箇所の節間参照を明示した。
 

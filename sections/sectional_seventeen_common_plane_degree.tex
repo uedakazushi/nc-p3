@@ -1,5 +1,5 @@
 % !TeX root = ../papers/nc-p3.tex
-\section{相対完全二次曲線と単一導手直線の場合の次数二排除}
+\section{相対完全二次曲線と導手が二直線に入る場合の次数二排除}
 \label{sec:sectional-seventeen-common-plane-degree}
 特殊繊維の被約性を仮定せず、完全相対入力系を先に取る。
 これにより、縮約端を持つ同一中根タクノードでも低い平面次数を共通に扱える。
@@ -34,9 +34,9 @@ $r$が同型である、補集合が有限の開集合で
 $\omega_Z\simeq\mathcal L^{-1}\otimes\mathcal O_Z(M)$である。
 正規面の双対化層は反射的なので、この可逆層への同定は$Z$全体へ延びる。
 さらに$H=r^*\mathcal L$から$r^*\omega_Z\simeq\omega_S$。
-従って$Z$はGorensteinで$r$はcrepantであり、特異点はDu Valとなる。
-これはDu Val特異点の標準的特徴付け
-\cite[Theorem 2.1(2)]{ReidDuVal}を使っている。
+従って$Z$はGorensteinで$r$はcrepantである。
+特異点の型は平面束へ埋め込んでから局所式で確認する
+（標準的特徴付け\cite[Theorem 2.1(2)]{ReidDuVal}と比較）。
 各縮約曲線は負の自乗と$K_SC=0$を持つため、随伴により滑らかな$(-2)$曲線である。
 その交点行列は負定値。$H,M$は交点$HM=2$, $M^2=0$から独立であり、
 全縮約曲線に直交するので、縮約曲線の本数は$\rho(S)-2=4$以下である。
@@ -86,6 +86,23 @@ Nakayamaの補題により全射で、$h$自身が閉埋込みとなる。
 $K_SH=-H^2+MH=-6$より
 $\chi(\mathcal O_S(H))=1+(8+6)/2=8$。
 従って$\deg\mathcal V=8-3=5$である。
+
+商直線の規約で平面束の相対超平面類を$\xi$とする。
+$Z$は滑らかな三次元多様体内の因子であり、一般繊維の次数と
+$8=\xi^2Z=2\deg\mathcal V+b$から$[Z]=2\xi+bM=2\xi-2M$。
+その三元二次式の行列式は$(\det\mathcal V)^2(-6)$の非零切断で、零因子の次数は四である。
+各零点で完備化し、一様化元を$t$とする。繊維式は恒等零にならない。
+最小付値の対角項を順次取り（交差項なら二基底の和・差を試す）、
+単元の平方根を吸収すれば局所式は
+\[
+             x^2+t^a y^2+t^b z^2=0,\qquad 0\le a\le b,\quad 1\le a+b\le4 .
+\]
+$a\ge2$なら二重直線全体で特異となり正規性に反する。
+$a=0$では交点で$uv=t^b$となり、$b=1$なら滑らか、残りは$A_{b-1}$。
+$a=1$では二重直線上で$t$の一次係数が消える点だけが特異である。
+$b=1$なら二つの単根でそれぞれ$A_1$。
+$b=2,3$なら$z=1$, $x=y=0$だけであり、順に
+$x^2+(t+y^2/2)^2-y^4/4$と$x^2+ty^2+t^3$から$A_3,D_4$を得る。
 \end{proof}
 
 \begin{lemma}\label{lem:relative-plane-finite-fibre-bound}
@@ -159,29 +176,20 @@ $\mathcal M$は整面上の捩れなし階数一層なので単射である。
 固定された印を通る平面へ一般切断の記述を特殊化してはいない。
 \end{proof}
 
+\input{../sections/conic_input_lengths}
+
 \begin{proposition}\label{prop:single-conductor-plane-degree-two-exclusion}
-前三補題の設定で、入力の二十印は被約、各印で$\operatorname{rank}N=1$、
+補題\ref{lem:genus-two-relative-complete-conics},
+\ref{lem:relative-plane-finite-fibre-bound}, \ref{lem:surface-finite-kernel-comparison}の設定で、
+入力の二十印は被約、各印で$\operatorname{rank}N=1$、
 各入力直線上の印は三個以下とする。
 一般切断グラフの正規化欠損の入力値と、核射を解消する追加吹上げ中心の入力値が
-一つの入力直線$L$に入ると仮定する。このとき$e=2$は不可能である。
-より具体的に、非鉛筆型での印数は高々十七、
-鉛筆型では高々十九、鉛筆の軸が$L$なら高々十六である。
+二つまでの入力直線に入るなら$e\ge3$である。
+とくに$e=2$でこれらの値を一直線に収める配置では、鉛筆型も含めて印数は十六以下となる。
 \end{proposition}
 \begin{proof}
-導手、追加中心値、入力非有限値の外では前補題により、
-各印の正規入力逆像はスキーム長三である。
-非有限値は垂直縮約値$Q_v$と、水平縮約値の入る$B_\Phi$だけである。
-従って前々補題から全印は
-\[
-                  L\cup B_\Phi\cup\Delta\cup Q_v
-\]
-に入る。$e=2$では退化因子の長さは三なので$\Delta$は高々三直線、
-$\#Q_v\le4$である。
-非鉛筆の次数二平面族は双対平面内の非退化二次曲線であり、$B_\Phi$は一点。
-よって印数は$3+1+3\cdot3+4=17$以下となる。
-鉛筆なら$B_\Phi$は軸直線なので$3+3+9+4=19$以下。
-軸が$L$なら最初の二項は三だけで$3+9+4=16$以下である。
-いずれも二十印と矛盾する。集合の重なりはこの上界を小さくするだけである。
+系\ref{cor:conic-mark-count}の例外集合にこの直線の和を取る。
+$e\le2$なら印数は$13+2\cdot3=19$以下で、一直線なら$13+3=16$以下となる。
 \end{proof}
 
 \begin{corollary}\label{cor:contracted-tacnode-plane-degree-at-least-three}
@@ -200,15 +208,15 @@ $H=\pi^*(P_5+M)-E_s=-K_S+M$、$H^2=8$、$\rho(S)=6$であり、
 入力への追加中心値はともに$L$にある。
 定理\ref{thm:sectional-cofactor-length}の等号型と
 節\ref{sec:sectional-seventeen-septic-graph}により、
-前補題の一般切断に関する仮定を満たす。その同定は表示の四生成元を
+補題\ref{lem:surface-finite-kernel-comparison}の一般切断に関する仮定を満たす。その同定は表示の四生成元を
 核束の四座標へ送るものであり、面上の核評価写像の制限と両立する。
 
 系\ref{cor:finite-no-four-on-line}は四辺有限な標準有限Frobenius窓の各位置で、
 任意の直線との交長を三以下とする。ここでは印が被約なので印数の上界となる。
 各印での階数一は反対根の構成
 （定理\ref{thm:opposite-root-triple-octics}）による。
-従って前命題が$e=2$を排除する。
-$e=1$は定理\ref{thm:du-val-genus-two-plane-lower-bound}で既に排除され、
+従って前命題が$e\le2$を排除する。
+
 上界五は相対束の次数から従う。
 \end{proof}
 
@@ -217,4 +225,4 @@ $e=1$は定理\ref{thm:du-val-genus-two-plane-lower-bound}で既に排除され�
 次数三と全鉛筆は節\ref{sec:sectional-seventeen-degree-three-fibres}でさらに排除する。
 定理\ref{thm:sectional-seventeen-contracted-no-five}は次数五も排除する。
 定理\ref{thm:sectional-seventeen-normal-cubic-no-two}は次数四も排除する。
-この窓の外の被覆と全次数のAS認識は引き続き別の証明義務である。
+この窓の外の被覆と全次数のAS認識は別途証明を要する。
