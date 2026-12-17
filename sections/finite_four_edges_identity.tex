@@ -1,0 +1,157 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{三割線のない四辺の重根と八乗式}
+\label{sec:finite-four-edges-identity}
+
+第\ref{sec:finite-four-edges-pure}節と同じく、単純な許容二印で
+三割線がなく四辺が階数1とする。一組解の存在は課さない。
+$E=R(CD)^{-1}, W=R(DC)^{-1}, F=S(AB)^{-1}, Y'=S(BA)^{-1}$
+と書く。$Y'$ と三段目の $Y$ は区別する。
+\[
+ u=gA^{-1},\quad v=jC^{-1},\quad r=h^tB^t,\quad s=(BA)^{-t}lD^{-1}
+\]
+と置けば $uv,vu,rs,sr$ は順に $I-E,I-F,I-W,I-(Y')^t$ である。
+
+\begin{lemma}[重根での同時消滅]\label{lem:four-edges-unit-sides}
+$\delta=1$ なら $E=W=I$ または $F=Y'=I$ である。
+さらに $E,W$ は一方だけが単位にはならず、$F,Y'$ も同様である。
+三段目の核次元 $d$ は8以下である。
+\end{lemma}
+\begin{proof}
+$E=I,W\ne I$ なら $[C,D]=h^t f^t$ は階数1で、
+その像 $\operatorname{im}h^t$ は $D$ 不変である。
+実際、跡零の階数1行列は像と核が等しく、$D$ との跡直交から主張が従う。
+従って $\ker h$ が $D^t$ 不変となり、位置3で
+定理\ref{thm:two-mark-trisecant}の判定に反する。
+逆の場合は $\operatorname{im}g$ が $C$ 不変となる。
+位置交換で $F,Y'$ についても従う。
+$uv,vu$ の少なくとも一方は零である。実際、両方非零なら
+階数1分解の二内積がともに非零で、共通の跡は非零となる。
+最後に、補題\ref{lem:four-edges-one-base}と巡回により一組解はどこにもなく、
+定理\ref{thm:four-edges-pure-bound}の証明の $d\ge9$ の議論で結論を得る。
+\end{proof}
+
+\begin{lemma}[四積が単位のときの行列式]\label{lem:four-edges-eighth}
+$E=W=F=Y'=I$ とする。三段目の係数行列を $M$ とし
+\[
+        \mathcal D(U,V)=\operatorname{tr}\big(V(u U v-r U^t s)\big)
+\]
+と書く。左辺の二引数の記号は底の行列 $D$ とは別に用いる。
+このとき行列式は符号を除いて
+\[
+        \det M=(\det A\det B\det C\det D)^2
+                   \big(\mathcal D(A,C) \mathcal D(B,D)\big)^4 .
+\tag{1}
+\]
+特に可逆な因子を除いて $\mathcal D(A,C)$ の八乗である。
+\end{lemma}
+\begin{proof}
+$A,B$ と $C,D$ はそれぞれ可換で、四行列とも非スカラーである。
+スカラーなら階数1の辺で三割線の判定が成立してしまう。
+$u,r$ は階数1で $v=\alpha\operatorname{adj}u,\ s=\gamma\operatorname{adj}r$ と書ける。
+$u(t),r(t)$ を $t=0$ で $u,r$ となり
+$\det u(t)=t/\alpha,\ \det r(t)=t/\gamma$ となる行列とする。
+各々一つの非零余因子の位置を動かせばよい。
+従って $t u(t)^{-1},t r(t)^{-1}$ の特殊値は $v,s$ となる。
+
+補題\ref{lem:two-mark-scalar-endpoints}と補題\ref{lem:two-mark-scalar-middle}を
+$t$ の関数体で使い、同補題の $\lambda$ を $t z$ とする。
+$z$ は独立な変数である。三段目の行列は $t=0$ で正則であり、
+そこでの行列は元の $v,s$ を $zv,zs$ に替えたものとなる。
+行列式は符号を除き
+\[
+ (\det A\det B\det C\det D)^2 z^8
+         \big(t^2 q_0+t^3 q_1 z+t^4 q_2 z^2\big)^4
+\]
+である。$t\Delta(U,V)$ は正則で特殊値が $\mathcal D(U,V)$ だから、
+$t^2 q_0$ は正則で特殊値が $\mathcal D(A,C)\mathcal D(B,D)$、
+$t^3q_1$ は $q_1=-q_0-\Delta(A_*,C_*)$ より特殊値零である。
+
+$z^{16}$ の係数から $(t^4 q_2)^4$ も正則である。
+ところが $t=0$ では $z$ を含むのは第一式の八行と $X$ の八列だけであり、
+$X$ の列の $z$ 係数は $fX_x,X_x i$ を通るため階数が6以下である。
+実際、$fN=Ni=0$ を満たす非零行列 $N$ の二倍率が核に入る。
+よって $z$ 係数行列は階数14以下で、十六次係数は消える。
+これで $t^4q_2$ の特殊値も零である。$z=1$ が (1) を与える。
+最後に $B,D$ はそれぞれ $A,C$ の一次式で一次係数は非零、
+$\mathcal D(I,V)=\mathcal D(U,I)=0$ なので八乗の主張を得る。
+\end{proof}
+
+\begin{lemma}[八乗の零点と定数項]\label{lem:four-edges-eighth-base}
+前補題の底は20次元以下で、$\mathcal D(A,C)=0$ は既約な19次元の入力で覆える。
+この入力で $V_1,V_2$ の従属は18次元以下、
+$V_1+V_2=0$ は17次元以下である。
+\end{lemma}
+\begin{proof}
+二つの非スカラー可換対に各六自由度、階数1の $u,r$ に各三自由度、
+$\alpha,\gamma$ に各一自由度を取る。三割線の両側判定を避ける開制限までとし、
+有限窓への補完はまだ課さない。
+$\mathcal D(A,C)$ は $\alpha,\gamma$ の一次式で両係数とも非零である。
+例えば $u=a b^t$ なら $\operatorname{adj}u$ の像は $\ker b^t$、
+核は $ka$ なので $\operatorname{tr}(Cu A\operatorname{adj}u)$ が零となるのは
+$\ker u$ が $A$ 不変か $\operatorname{im}u$ が $C$ 不変の場合だけである。
+しかし $\ker u=A\ker g$ で、$\ker g$ が $A$ 不変なら $B$ 不変でもあり、
+$\ker m$ が $B$ 不変となる。$\operatorname{im}u=\operatorname{im}g$ の
+$C$ 不変性も定理\ref{thm:two-mark-trisecant}に反する。
+$r$ については $\ker r=B^{-t}\ker h^t$ と
+$\operatorname{im}r=\operatorname{im}h^t$ で同様である。
+従って $\mathcal D(A,C)=0$ では一倍率を自由に選び他方を復元できる。
+
+補題\ref{lem:two-mark-scaling}の $V_1$ は $y,t$ の縮約が $[C,D]=0$、
+$V_2$ の同じ縮約は $kl-mj$ である。後者が可逆な例を次の証明で与える。
+一方、$V_1=0$ には $h^t\otimes f=i\otimes g$ が引数を揃えて必要なので
+\[
+          \operatorname{im}h^t=\operatorname{im}g,\qquad
+          \operatorname{im}h=\operatorname{im}i=\ker g
+\]
+である。これは $g$ を固定して $h$ の二直線を指定する独立な二条件である。
+実際、$g=uA,\ h^t=rB^{-t}$ の二つの階数1行列は
+上の倍率を選ぶ前に自由に動かせる。
+従って $V_1,V_2$ の従属は真の閉条件である。
+$V_1\ne0$ の従属部分で和が零なら、同補題の倍率がさらに一つ決まる。
+倍率は三段目の核次元を保ち、前補題により $\mathcal D(A,C)=0$ を保つ。
+これで全ての上界が従う。
+\end{proof}
+
+\begin{theorem}[四積単位の全域上界]\label{thm:four-edges-eighth-bound}
+三割線のない四辺階数1の場合、$E=W=F=Y'=I$ を満たす部分の閉包は
+射影次元74以下である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:four-edges-eighth}で行列式が非零なら補完は高々一点である。
+零の場合、補題\ref{lem:four-edges-unit-sides}から $d\le8$ である。
+補題\ref{lem:four-edges-eighth-base}の17次元以下の部分ではこれで十分である。
+定数項が非零なら四次条件は少なくとも一条件なので、
+底が18次元以下または $d\le7$ でも底と補完の合計は25次元以下である。
+
+\paragraph{最大次元の場合}
+残るのは19次元の既約入力で一般に $d=8$ となる場合である。
+そのとき一般に $Q_4$ の値の包が二次元以上であれば十分である。
+実際、核上で $V_1+V_2+Q_4$ の共通零点が余次元1の成分を持てば
+座標多項式は共通既約因子を持つ。定数項が非零の座標があるので
+その因子は原点で非零である。一次なら変数の符号反転でもう一つの異なる
+一次因子が得られ、二次ならそのままで、いずれも全座標が同じ二次式の倍数となる。
+従って値の包が二次元以上なら補完は $8-2=6$ 次元以下である。
+
+\paragraph{有理入力}
+次を用いる。
+\[
+\begin{gathered}
+ A=\operatorname{diag}(2,3),\quad B=\operatorname{diag}(5,7),\quad
+ C=\operatorname{diag}(2,5),\quad D=\operatorname{diag}(3,7),\\
+ g=\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
+ h^t=\begin{pmatrix}1&3\\5&15\end{pmatrix},\quad
+ j=15\operatorname{adj}(gA^{-1})C,\quad
+ l=\operatorname{adj}(h^t A^{-t})D .
+\end{gathered}
+\]
+残る四行列は定理\ref{thm:two-simple-block-products}の非対角式で戻す。
+四積は単位で、各非対角ブロックは階数1で全成分が非零なので
+対角行列の固有方向による三割線の判定を避ける。
+$\mathcal D(A,C)=0$ かつ $kl-mj$ は可逆である。
+三段目の階数は24、核の基底の全対に $Q_4$ の極化を適用した列の階数は6である。
+有理数上の検算は \path{research/guides/finite-four-edges-identity.md} に示した。
+一般に $d=8$ という場合分けの下では、標本も同じ次元なので
+階数一定の開部分上で核の基底を正則に選べる。
+従ってこの非消滅を一般点で使える。標本のAS性は用いない。
+最後に系\ref{cor:two-simple-dimension}により射影次元に戻す。
+\end{proof}

@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2635。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2636。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+三割線がなく四辺階数1、行列式比1なら一方の二積は同時に単位。四積全てが単位なら三段目の行列式は跡の八乗に可逆因子を掛けたもので、射影次元74以下。
+
+[四積単位の八乗式と全域上界](../guides/finite-four-edges-identity.md)。
 
 三割線のない許容二印で四辺が階数1なら、三段目に一組解がある部分は四段目の縮約により射影次元74以下。九次元下界を仮定しない。
 
