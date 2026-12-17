@@ -1,0 +1,193 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{三辺階数1と階数八の差}
+\label{sec:finite-three-edges-update}
+
+四辺有限な標準有限Frobenius窓で単純な許容二印の結線に
+第三印がないとする。$XY,YZ,TX$ が階数1で、$ZT$ が可逆の場合を扱う。
+$u,v,r,s,E,F,W,Y'$ は第\ref{sec:finite-four-edges-identity}節の記号とする。
+三段目の四式は第\ref{sec:finite-two-mark-line-projection}節の順に取る。
+まず比較に使う四辺階数1の入力で三段目を調べる。
+
+\begin{lemma}[各組を零にした四つの平面]\label{lem:three-update-planes}
+$\delta\ne1$ で四辺とも階数1とする。二段目までの入力で
+三段目の係数行列 $M_0$ は階数24以下である。
+一般には核は、四組の各一つを零とする二次元空間四つの直和である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:four-distinct-count}の既約性の証明は二段目までで成立する。
+従って一般入力を扱い、階数上界を閉性で延ばせばよい。
+$g=r_1\alpha,\ h^t=p b^t,\ i=e_1\rho,\ f^t=\psi^t\phi$ と置く。
+$\alpha,\psi,\phi,\rho$ は行とする。$K=[C,D], L=[A,B]$ は一般に可逆である。
+定理\ref{thm:two-simple-block-products}の積と行列式比から
+\[
+ K=(\psi b)p\phi-(\alpha e_1)r_1\rho,\qquad
+ L=(\delta-1)(B b\psi A-A e_1\alpha B)
+\]
+となる。ただし第二式では $\psi b=\alpha e_1=1$ と規格化した。
+実際、$R-DC,R-CD$ は非零なのでこの規格化ができ、
+$\phi C^{-1}D^{-1}p=\rho D^{-1}C^{-1}r_1=\delta-1$ である。
+
+\paragraph{$T=0$ の解}
+$U\in k[A]$ に対して、$\psi P=\alpha U$ を満たす $P\in k[B]$ を取る。
+一般に $\psi,\psi B$ は独立なので一意である。このとき
+\[
+                         P e_1=U b .
+\]
+実際、$L$ に $B^{-1},A^{-1},I$ を掛けて跡を取ると
+\[
+ \psi A b=\alpha A e_1,\qquad \psi B b=\alpha B e_1,\qquad
+ \psi AB b=\alpha BA e_1 .
+\]
+さらに上の $L$ の表示から $\psi L b+\alpha L e_1=0$ なので
+$\psi BA b=\alpha AB e_1$ でもある。従って $U=I,A$ で
+両辺に $\psi,\psi B$ を掛けた値は等しい。
+
+$J=r_1\phi-(\phi C^{-1}r_1)C$ は $lJ=Jm=0$ を満たす非零行列である。
+$\operatorname{tr}(K r_1\phi)=0$ より $J\in\langle I,C,D\rangle$ となる。
+実際、$K$ の跡直交空間はこの三次元空間である。
+一般に $[J,D]\ne0$ なので $J$ の倍数 $J_0$ で $[J_0,D]=K$ とできる。
+そこで
+\[
+        Z_z=(\phi z)U,\qquad X_x=(x^t r_1)P,\qquad
+        Y_y=(y^t U b)J_0,\qquad T=0
+\]
+とすれば四式を満たす。第四式はまさに $P e_1=U b$ と $K$ の表示である。
+
+\paragraph{一般性と独立性}
+$[J,D]=0$ なら $Y$ の一組解が生じる。
+補題\ref{lem:four-distinct-general}の有理入力では $K,L$ は可逆で、
+四組それぞれの八列は独立であり、$\psi,\psi B$ も独立である。
+従って一般に上の構成ができ、巡回して他の三組でも同じ次元下界を得る。
+この入力で核次元は8、各一組を零にした部分の次元は全て2で、和の次元は8である。
+\path{research/guides/finite-three-edges-update.md} に検算を示す。
+各一組を零にした核の次元は従って一般に2で、その階数一定の開部分で
+四部分空間の独立性も開条件なので主張が従う。
+\end{proof}
+
+\begin{lemma}[三辺の入力と定数項]\label{lem:three-update-input}
+三辺だけ階数1の本節の仮定では $\delta\ne1$ であり、四段目の定数項は非零である。
+$ka=\ker f,\ ke=\ker l$ とする。
+$B$ が $ka$ を保つことは $X$ の一組解の存在と同値で、
+$D$ が $ke$ を保つことは $Y$ の一組解の存在と同値である。
+\end{lemma}
+\begin{proof}
+$h,k$ が可逆なので $W,Y'$ は単位でない。$E=I$ なら
+$[C,D]=h^t f^t$ は階数1で、その核 $\ker f^t=C^{-1}ke$ は $C$ 不変となる。
+実際、跡零と $C$ との跡直交を使う。これは補題\ref{lem:two-mark-localized-edge}
+の非不変性に反する。同様に $F=I$ なら $[A,B]=k^t l^t$ の核
+$A^{-1}ka$ が $A$ 不変となる。よって $uv,vu$ はともに非零で、
+階数1の二因子の内積から $\delta\ne1$ となる。
+
+\paragraph{定数項}
+$xy$ と $zt$ で切る。定数項が零なら補題\ref{lem:two-mark-scaling}の記号で
+\[
+              h^t\otimes f+k\otimes l^t=i\otimes g+j\otimes m
+\]
+となる。右辺は二純テンソルで、$x$ 因子は $\operatorname{im}g,C^{-1}\operatorname{im}g$、
+$y$ 因子は $\operatorname{im}i,A\operatorname{im}i$ にあり、それぞれ独立である。
+$z$ 因子は $i,j$ の行、$t$ 因子は $g,m$ の行で、それぞれ独立である。
+これらは定理\ref{thm:two-mark-trisecant}の両側判定と
+$j=-AiD^{-1}, m=-C^{-1}gB$ による。
+従って切断は階数2で、$xy$ 側の二次元空間にある階数1の直線は二本だけである。
+一方 $l^t=-C^{-t}fA$ より $f,l^t$ の各位置の因子は独立である。
+ゆえに $zt$ 側で階数1の直線は $f,l^t$ の二本だけで、
+右辺の二項の $zt$ 因子はこの二本に対応する。
+係数の比較で $h^t,k$ が階数1となり矛盾する。
+
+\paragraph{一組解}
+$Ba=\beta a$ なら $B=\beta I+w\psi$ と書ける。
+ここで $\ker\psi=ka$、$w\ne0$ である。実際 $\ker m$ は $B$ 不変でない。
+$S-BA=k^t l^t=v_0\psi A$ とすれば
+\[
+               S-AB=(v_0+w)\psi A-Aw\psi=jm
+\]
+は階数1で、$\psi A,\psi$ は独立なので $\operatorname{im}j=kAw$、
+従って $\operatorname{im}i=kw$ である。$\operatorname{adj}(w\psi)$ は
+$B$ と可換で左から $f$、右から $i$ を掛けると零になる。
+これが $X$ の一組解を与える。逆は可換性から従い、$Y$ も位置交換で従う。
+\end{proof}
+
+\begin{lemma}[階数八の差と二つの射影]\label{lem:three-update-rank}
+前補題で指定した不変直線の個数を $n=0,1,2$ とする。
+三段目の核次元 $d$ は順に $0,6,10$ 以下であり、
+$(Z,T)$ への射影の核次元は $2n$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:three-update-input}より $rs,sr$ は共通の非零の跡 $1-\delta$ を持つ。
+$r_0=rsr/(1-\delta)$ と置く。$r_0$ は階数1で、$r_0s=rs,\ sr_0=sr$ である。
+$\ker s=kDe,\ \ker s^t=kBa$ なので $r-r_0$ は $(De)(Ba)^t$ の非零倍である。
+$r$ を $r_0$ に替えると $h,k$ だけが変わり、補題\ref{lem:three-update-planes}の
+$M_0$ が得られる。元の行列を $M=M_0+P$ とする。
+$h=B^{-1}r^t,\ k=-D^{-1}r$ より $P$ は第三式と第四式に
+共通の非零倍率を除き
+\[
+             (y^t Ba)x^t T_t e,\qquad -(x^t De)y^t Z_z a
+\]
+を加える。従って階数は8で、核では $Z_z a=T_t e=0$ となる。
+余核では第三式を $y=y_0$、第四式を $x=x_0$ に制限すればよい。
+ここで $y_0,x_0$ はそれぞれ $Ba,De$ に直交する非零列である。
+
+\paragraph{差の核から余核へ}
+$\ker P\to\operatorname{coker}P$ に $M_0$ が誘導する写像の核を調べる。
+$\ker\psi=ka,\ \ker\epsilon=ke$ とし、
+$Z_z=z'(z)\psi,\ T_t=t'(t)\epsilon$ と書く。
+第一式を $t_0=A^{-1}a$、第二式を $z_0=C^{-1}e$ で読むと
+\[
+ (\psi t_0)A z'(z)+j t'(t_0)\epsilon z=0,\qquad
+ (\epsilon z_0)C t'(t)+g z'(z_0)\psi t=0 .
+\]
+二係数は非零である。$z=z_0,t=t_0$ で
+定理\ref{thm:two-simple-block-products}の第一の積の左因子が可逆なので
+$z'(z_0)=t'(t_0)=0$、従って $Z=T=0$ である。
+最初の二式の残りから $X_x=a\alpha_x,\ Y_y=e\beta_y$ となり、
+制限した後二式は
+\[
+\begin{aligned}
+ (y_0^ta)\alpha_x B+(x^te)\beta_{y_0}m&=0,\\
+ (x_0^te)\beta_y D+(y^ta)\alpha_{x_0}i&=0 .
+\end{aligned}
+\tag{1}
+\]
+$n=0$ なら $x=x_0,y=y_0$ で
+同じ積の右因子の可逆性により $\alpha_{x_0}=\beta_{y_0}=0$、
+従って両組とも零である。$n=1$ で $y_0^ta=0$ なら
+$\alpha$ の四成分は自由で第二式が $\beta$ を決め、$\beta_{y_0}=0$ である。
+他方も同じである。$n=2$ なら $\beta_{y_0}m=\alpha_{x_0}i=0$ は
+各一条件である。従って誘導写像の核次元 $c$ は順に $0,4,6$ となる。
+
+\paragraph{制限前の二式}
+$\ker M_0\cap\ker P$ ではさらに後二式の全体を課す。
+これは補題\ref{lem:two-mark-localized-edge}の $N_{XY}$ に等しい。
+定理\ref{thm:two-mark-single-block}の証明で三辺階数1のときの
+二組の式から、この空間は両端の一組解の直和である。
+ここではその証明の $N_{XY}$ の計算だけを使い、未知成分の次元下界は使わない。
+補題\ref{lem:three-update-input}より次元は $2n$ であり、
+元の $M$ についても $(Z,T)$ への射影核は同じである。
+
+$\ker M$ 上で $P$ の像は $\operatorname{im}P\cap\operatorname{im}M_0$ に入る。
+$M_0$ の像は次元24以下であり、$\operatorname{coker}P$ への像だけでも
+$24-c$ 次元以上である。よって $d\le 2n+c$ となる。
+\end{proof}
+
+\begin{theorem}[三辺階数1の全域上界]\label{thm:three-update-global}
+三割線のない単純な許容二印でちょうど三辺が階数1なら、
+少なくとも一つの一組解がある。この部分の閉包は射影次元74以下である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:three-update-input}で定数項が非零なので $d>0$ が必要である。
+補題\ref{lem:three-update-rank}により $n\ge1$ である。
+補題\ref{lem:two-mark-adjacent-recovery}で有限な補完は $(Z,T)$ から戻るので、
+補完には $d-2n$ 自由度を許せばよい。
+
+$n=1$ なら $X$ に一組解があるとしてよい。
+補題\ref{lem:four-edges-one-base}の計数で $A,B,S$ に八自由度、
+$C,D,R$ に九自由度、$\delta$ に一自由度を許す。
+$u,v$ の選択には一倍率、$r,s$ の選択には
+補題\ref{lem:two-mark-adjacent-base}と同じく二自由度を許し、底は21次元以下である。
+従って底と補完を合わせ $21+4$ 以下である。
+
+$n=2$ なら補題\ref{lem:two-mark-adjacent-base}により底は20次元以下で、
+20次元に達する族では一般に $d\le6$ である。
+従って $20+2$ または $19+6$ 以下となる。
+系\ref{cor:two-simple-dimension}で射影次元に戻せばよい。
+\end{proof}
