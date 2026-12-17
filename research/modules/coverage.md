@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2661。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2662。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+発散零のJacobi式と可積分方程式をイデアルとして比較。共通因子を持つ部分は次元14,15,14の三成分で、交叉と対数型への包含を決定した。
+
+[因子を持つ可積分形式と三成分の交叉](../guides/poisson-divisorial-forms.md)。
 
 中心一次拡大に必要な巡回三生成商の正則性を、特異点でのPBW基底と滑らかな場合の三係数表示から直接示す。Hesse族の不変量も同じ規約で計算した。
 
