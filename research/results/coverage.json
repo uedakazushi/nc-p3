@@ -63331,7 +63331,10 @@
       "statement": "非対角八ブロックがすべて階数1の許容組について、行列式比1では二組の行と列のうち一組だけが消える。",
       "proof": "sections/finite_adjacent_pair_bound.tex:lem:adjacent-one-side",
       "dependencies": [
-        "sections/finite_two_mark_overlap.tex:prop:two-mark-adjacent-constant"
+        "sections/finite_two_mark_overlap.tex:prop:two-mark-adjacent-constant",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-rank",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -63350,8 +63353,8 @@
         "sections/finite_adjacent_pair_bound.tex:lem:adjacent-one-side",
         "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
         "sections/finite_two_mark_adjacent_lines.tex:prop:two-mark-neighbor-defect",
-        "sections/finite_two_mark_adjacent_lines.tex:lem:two-mark-neighbor-lines",
-        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-adjacent"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -63387,9 +63390,9 @@
       "proof": "sections/finite_single_line_ratio.tex:lem:single-line-ratio-base",
       "dependencies": [
         "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
-        "sections/finite_four_trisecant_bound.tex:lem:four-lines-simple-sums",
         "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
-        "sections/finite_two_mark_fixed_products.tex:lem:two-mark-fixed-commutator"
+        "sections/finite_two_mark_fixed_products.tex:lem:two-mark-fixed-commutator",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-rank"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -63402,22 +63405,22 @@
     {
       "id": "SINGLE-LINE-RATIO-SQUARES",
       "status": "proved_under_stated_hypotheses",
-      "statement": "第二係数が非零なら補完は7次元以下、交換子可逆なら6次元以下。",
+      "statement": "第二係数が非零なら核次元 d は8以下、補完は d-1 以下、交換子可逆なら d-2 以下。",
       "proof": "sections/finite_single_line_ratio.tex:lem:single-line-ratio-squares",
       "dependencies": [
         "sections/finite_single_line_ratio.tex:lem:single-line-ratio-base",
         "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect",
-        "sections/finite_two_mark_one_line.tex:lem:two-mark-noncollinear-edge",
-        "sections/finite_two_mark_forced_line.tex:prop:two-mark-two-scalar-directions",
-        "sections/finite_adjacent_pair_bound.tex:thm:adjacent-pair-bound",
-        "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery"
+        "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-loss",
+        "sections/finite_trisecant_projection.tex:thm:trisecant-projection-lift"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Same hypotheses, nonzero beta in the chosen order."
+        "scope": "Nonzero beta in the chosen order. Restrict the first equation to ker psi and use the two independent rows and the corrected lift. The old image inference omitted the lY term."
       },
       "verification": [
-        "research/guides/finite-single-line-ratio.md"
+        "research/guides/finite-single-line-ratio.md",
+        "research/guides/finite-trisecant-projection.md"
       ]
     },
     {
@@ -63427,10 +63430,10 @@
       "proof": "sections/finite_single_line_ratio.tex:thm:single-line-ratio-bound",
       "dependencies": [
         "sections/finite_single_line_ratio.tex:lem:single-line-ratio-base",
-        "sections/finite_two_mark_one_line.tex:lem:two-mark-noncollinear-edge",
         "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
         "sections/finite_single_line_ratio.tex:lem:single-line-ratio-squares",
-        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -63447,7 +63450,10 @@
       "proof": "sections/finite_single_line_unit.tex:lem:single-line-unit-split",
       "dependencies": [
         "sections/finite_two_mark_single_edge.tex:lem:two-mark-unipotent-factors",
-        "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect"
+        "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-rank",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -63479,8 +63485,8 @@
       "dependencies": [
         "sections/finite_single_line_unit.tex:lem:single-line-unit-split",
         "sections/finite_single_line_unit.tex:lem:single-line-unit-traces",
-        "sections/finite_two_mark_one_line.tex:lem:two-mark-noncollinear-edge",
-        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -63627,8 +63633,8 @@
       "proof": "sections/finite_single_line_invertible.tex:lem:single-invertible-traces",
       "dependencies": [
         "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
-        "sections/finite_four_trisecant_bound.tex:lem:four-lines-simple-sums",
-        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel"
+        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-rank"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -65270,6 +65276,92 @@
       },
       "verification": [
         "research/guides/finite-edge-support.md"
+      ]
+    },
+    {
+      "id": "TRISECANT-PROJECTION-RANK",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "単純な第三印に対応する階数一の二係数は同時には零でない。",
+      "proof": "sections/finite_trisecant_projection.tex:lem:trisecant-projection-rank",
+      "dependencies": [
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_cut_point_pairings.tex:thm:finite-cut-point-pairings",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Simple admissible pair in a standard finite Frobenius window with a simple third mark at position zero."
+      },
+      "verification": [
+        "research/guides/finite-trisecant-projection.md"
+      ]
+    },
+    {
+      "id": "TRISECANT-PROJECTION-ADJACENT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "隣接二位置のみで指定の二対が独立かつ四係数非零なら (X,Y) への射影は単射。",
+      "proof": "sections/finite_trisecant_projection.tex:lem:trisecant-projection-adjacent",
+      "dependencies": [
+        "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Adjacent positions only, h rank one, nonzero alpha, gamma, Jr and se, and the two independence conditions."
+      },
+      "verification": [
+        "research/guides/finite-trisecant-projection.md"
+      ]
+    },
+    {
+      "id": "TRISECANT-PROJECTION-LOSS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一位置のみで二係数非零、異なる二根、四辺階数一なら (X,T) 射影核の非消滅を行列の包で判定でき、そのとき射影階数は6以下。",
+      "proof": "sections/finite_trisecant_projection.tex:lem:trisecant-projection-loss",
+      "dependencies": [
+        "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection",
+        "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Only position zero, rank one on all edges, distinct determinant roots, nonzero beta and the displayed normalization with both incidence tests."
+      },
+      "verification": [
+        "research/guides/finite-trisecant-projection.md"
+      ]
+    },
+    {
+      "id": "TRISECANT-PROJECTION-LIFT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "同じ入力で単射なら二次元の線型入力を全て一意に持ち上げられ、四段目の斉次部分は二一次式の積の固定テンソル倍。",
+      "proof": "sections/finite_trisecant_projection.tex:thm:trisecant-projection-lift",
+      "dependencies": [
+        "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection",
+        "sections/finite_trisecant_projection.tex:lem:trisecant-projection-loss",
+        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Same normalized data and injectivity of the projection to X,T."
+      },
+      "verification": [
+        "research/guides/finite-trisecant-projection.md"
+      ]
+    },
+    {
+      "id": "TRISECANT-PROJECTION-MIXED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "両射影単射、可逆交換子で指定の二行列が可換でなければ四方向上の共通零点は四直線で補完次元は三段目の核次元より3以上小さい。",
+      "proof": "sections/finite_trisecant_projection.tex:thm:trisecant-projection-mixed",
+      "dependencies": [
+        "sections/finite_trisecant_projection.tex:thm:trisecant-projection-lift"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Same data with invertible [C,D], both projections injective and the two auxiliary matrices noncommuting."
+      },
+      "verification": [
+        "research/guides/finite-trisecant-projection.md"
       ]
     }
   ]

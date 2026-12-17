@@ -5,7 +5,6 @@
 位置0の結線だけが第三印を持ち、その印も単純とする。
 定理\ref{thm:two-simple-block-products}の表示で $\delta=\det S/\det(AB)\ne1$ とする。
 ここでは非対角八ブロックがすべて階数1と仮定する。
-これは定理\ref{thm:two-mark-all-four}で扱う未知成分の一般点における必要条件である。
 この節ではこの階数を入力とし、核次元について一般点の仮定をせず、この部分全体の次元を評価する。
 
 \begin{lemma}[二つの底と規格化]\label{lem:single-line-ratio-base}
@@ -26,7 +25,7 @@ $\beta\ne0$ の底は、$[C,D]$ が可逆の場合は次元20以下、
 $\beta=0$ のときは両上界が一つずつ下がる。
 \end{lemma}
 \begin{proof}
-定理\ref{thm:two-mark-trisecant}と補題\ref{lem:four-lines-simple-sums}の
+定理\ref{thm:two-mark-trisecant}と補題\ref{lem:trisecant-projection-rank}の
 階数3の議論で二つの係数は同時には零でない。
 $A$ がスカラーなら補題\ref{lem:two-mark-reverse-kernel}で逆順にして
 $BS^{-1}$ を使う。行列式の比較から $\psi We=1$ である。
@@ -60,64 +59,25 @@ $D$ は非スカラーな $C$ の一次式なのでこちらも既約である�
 
 \begin{lemma}[三段目の八次元と二平方]\label{lem:single-line-ratio-squares}
 補題\ref{lem:single-line-ratio-base}で $\beta\ne0$ とする。
-三段目の核次元は8以下、有限窓となる補完の次元は7以下である。
-$[C,D]$ が可逆なら後者は6以下である。
+三段目の核次元 $d$ は8以下、有限窓となる補完の次元は $d-1$ 以下である。
+$[C,D]$ が可逆なら後者は $d-2$ 以下である。
 \end{lemma}
 \begin{proof}
-八次元の上界を先に確認する。$(X,T)$ への射影は
-命題\ref{prop:two-mark-edge-defect}の位置1,2の八条件で次元8以下である。
-この射影の核が非零なら $Y$ だけの二平面に等しい。
-実際、補題\ref{lem:two-mark-noncollinear-edge}の $\beta\ne0$ の議論で、
-$X=T=0$ から $Z=0$ を得る。残りは $Y_y m=0,\ lY_y=0,\ [Y_y,D]=0$ で、
-各 $Y_y$ は像と核の指定から一方向に限られる。
-ここで三段目の核が9次元以上なら、同補題の二つのスカラー方向による
-射影上界6も使える。すなわち位置順 $(1,2,3,0)$ での
-命題\ref{prop:two-mark-two-scalar-directions}の証明で、
-新しい $g,k$ の像は旧 $k^t,i$ の像であり、
-$(\beta I-B)e$ と $e$ は独立である。
-さもなければ $B$ が $kw$ を保ち位置2に第三印が生じる。
-従って二方向とも失われ、$6+2=8$ に反する。
-これらの線型計算には他の印の被約性を使わない。
+$(X,T)$ への射影は命題\ref{prop:two-mark-edge-defect}の
+位置1,2の八条件で階数8以下である。この八条件の独立性には両位置の
+三割線の不在だけを使う。射影核が非零なら
+補題\ref{lem:trisecant-projection-loss}で $d\le6+2$、
+補題\ref{lem:two-mark-adjacent-recovery}で補完は $d-2$ 次元以下である。
+位置1と3を交換した射影にも同じ議論を使える。
 
-四段目の定数項が非零であることは
-定理\ref{thm:adjacent-pair-bound}と同じく $e$ を消す行と
-$p,D^{-1}p$ の独立性から従う。よって少なくとも一次元落ちる。
-核次元が8で、$(X,T)$ への射影の核が非零なら、
-補題\ref{lem:two-mark-adjacent-recovery}により補完は6次元以下である。
-位置1と3を交換した射影についても同様である。
-
-そこで $[C,D]$ が可逆で両射影が単射、核次元8とする。
-八条件の全解が持ち上がるので、任意の $L\in\langle I,B\rangle$ について
-\[
-                  X_x=(x^tr)L,\qquad T=0
-\]
-が持ち上がる。実際、第二式の $x^tr=0$ での制限と第三式の
-$t\in\ker m$ での制限はともに零である。
-第二式、第四式から
-\[
- s Z_z=(\phi z)\psi L,\qquad
-       [Y_y,D]z=p(y^t Z_z w)-(y^tLe)r\rho z .
-\]
-$\operatorname{tr}([C,D])=\operatorname{tr}(D[C,D])=0$ より
-$\phi p=\rho r,\ \phi Dp=\rho Dr$ である。
-第二の等式に同じ二つの跡を使うと、$p,Dp$ は独立だから
-$Z_z w=(\phi z)Le$ が従い、$Y_y$ は $I,C,D$ の包に入る。
-第一式より $Z_z e\in ke$ である。実際 $[A,Z_z]$ の像は $ke$ に入る。
-$se=1$ と $e,w$ の独立性から $Z_z=(\phi z)U$ となり、$U$ は $ke$ を保つ。
-
-一般の $L$ で $[L,U]\ne0$ である。実際、非スカラーな $L$ と可換なら
-$U$ は $B$ の一次式で、$Be\notin ke$ からスカラーになる。
-すると $\psi L$ は $s$ に比例するが、$\psi,\psi B$ は独立なので
-これは一般には起こらない。独立性は $\ker s$ の $B$ 非不変性と
-$s=\psi W$ による。
-
-従って一方向で四段目の斉次二次部分は $r\phi$ に非零行列を掛けたものになる。
-位置1と3を交換すると $A,B$ は転置され、$C,D$ は交換されるので
-もう一方向で $p\rho$ に非零行列を掛けたものになる。
-二方向の混合項は $r\rho,p\phi$ の包に入る。実際 $X,Z$ の混合項では明らかで、
-$Y,T$ の交換子も $[C,D]$ の倍である。
-$[C,D]$ の可逆性からこれら四つの外積は基底である。
-よって二つの独立な平方が取り出せる。残る六座標を固定すれば解は長さ4以下である。
+両射影が単射なら定理\ref{thm:trisecant-projection-lift}により、
+四段目の斉次二次部分は一方向で $r\phi$ に非零行列を掛けたものになる。
+従って少なくとも一次元落ちる。
+位置1と3を交換すれば別の入力で $p\rho$ に非零行列を掛けたものになる。
+$[C,D]$ が可逆ならこれら二方向の混合項は $r\rho,p\phi$ の包に入る。
+実際、$X,Z$ の混合項では明らかで、$Y,T$ の交換子も $[C,D]$ の倍である。
+四つの外積は基底なので二つの独立な平方が取り出せる。
+残る $d-2$ 座標を固定すれば解は長さ4以下である。
 \end{proof}
 
 \begin{theorem}[一位置だけにある異なる二根の上界]\label{thm:single-line-ratio-bound}
@@ -126,7 +86,7 @@ $[C,D]$ の可逆性からこれら四つの外積は基底である。
 \end{theorem}
 \begin{proof}
 補題\ref{lem:single-line-ratio-base}で $\beta=0$ の場合を先に考える。
-補題\ref{lem:two-mark-noncollinear-edge}の $\beta=0$ の証明では
+命題\ref{prop:two-mark-edge-defect}の辺 $YZ$ で
 八条件に対する二方向のうち少なくとも一つが失われ、
 射影階数7なら $R$ は $D$ と可換となる。
 実際 $\ker m$ を消す非零行を $\lambda$、$\ker\psi=kt_0$ として
@@ -134,7 +94,9 @@ $X_x=u(x^tr)B,\ T_t=v\lambda(t)I$ を代入し、第一式を $t_0$ で読む。
 $u,v$ の係数はそれぞれ $\phi,\rho D^{-1}$ の非零倍である。
 両行が比例すれば $R-DRD^{-1}$ は階数1以下で、
 非零ならその核は $D\ker\rho$ であり跡直交から $D$ 不変となって矛盾する。
-従って核次元の下界は不要である。位置交換で $C$ に対しても同様である。
+実際 $g$ の行を $\psi$ に規格化して $\lambda=\psi B$ と取ると
+第二式から $\psi Z_z=u(\phi z)\psi B$ である。
+$\psi Bt_0\ne0$ より先の二係数の主張を得る。位置交換で $C$ に対しても同様である。
 補完は補題\ref{lem:two-mark-adjacent-recovery}から7次元以下で、
 $[C,D]$ が可逆かつ $R$ が非スカラーなら6次元以下である。
 $R$ がスカラーなら $CD$ の固有値から有限選択で

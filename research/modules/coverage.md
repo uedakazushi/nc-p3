@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2651。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2652。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+三割線が一位置の二平方の証明で第一式の lY 項を補い、単射時の二次元入力の持ち上げを明示した。混合項が非零となる条件の下で四方向の共通零点は四直線。補完の上界は維持される。
+
+[一位置の三割線と四つの方向](../guides/finite-trisecant-projection.md)。
 
 三割線のない一辺の射影核を決定した。隣にも印があると二端の直和、孤立時は直線条件で零または一次元。三割線のない二重消滅の全分岐から一律の九次元下界への参照を外した。
 
