@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2547。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2548。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限の標準有限Frobenius窓で全始点の四次経路次元は35。一辺からの復元、同型、最小周期の判定が非被約でも成立し、補完に適合する規格化根は台の点数をsとして被約な2^(s−1)点。全次数AS認識は別に行う。
+
+[一辺定理](../guides/finite-edge-rigidity.md)。
 
 四辺有限の標準有限Frobenius窓で四次余剰があれば全非単純点は接次元2で局所Hilbert関数の最大値2。非単純点間の第一Extグラフは次数1以下で、その孤立点は三重根型に限る。動く中心の外積から一辺の補完を判定する。
 
