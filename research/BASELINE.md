@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v883
+# 依存・一次文献・証明位置 — 2026-12-12 / v884
+
+## Stafford表示の二捩れの印
+
+非退化Stafford表示の全域でAS性を内部証明。gradedの印(E,e,t)は添字付きで(E,2e−t)に移り、全逆像中の12類または4類を占める。支持数一の四平面族の一様AS開も得た。
+[証明](../sections/stafford_elliptic_marks.tex)・[検算](guides/stafford-elliptic-marks.md)。固定as4の同じtwist比較を再照合。原典Theorem 0.4の一次照合は未了で、この結論には不要。既知の正則性やtwistによる同定に新規性を主張しない。
+
 
 ## 十六行列式の消滅位数
 
@@ -4486,7 +4492,7 @@ Ore四族の全AS入力は Liu–Wang–Wu, *Twisted Calabi–Yau property of Or
 
 Andrew Phillip Davies, *Cocycle twists of algebras*, Ph.D. thesis, University of Manchester, 2014, [大学公開一次PDF](https://pure.manchester.ac.uk/ws/portalfiles/portal/54553770/FULL_TEXT.PDF)。2026-12-07に表題頁と、式(4.0.1),(4.0.2)（印刷p.89）、式(5.0.1)（p.115）、式(6.1.3)（pp.140–141）、Theorem6.1.10とその証明（pp.142–143）を主担当が確認した。S∞の定義は四つのSklyanin関係と二つの中心二次式であり、通常の四次元Sklyaninの六混合関係と混同しない。`prop:central-pbw-support-one-stafford` はこの定義へ明示的な可逆基底変更で直接比較し、全係数と双方のrank6を独立に検算する。原典AS定理はこの同型証明に不要である。
 
-J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans. Amer. Math. Soc. 341(2) (1994), 895–916, [DOI:10.1090/S0002-9947-1994-1148046-4](https://doi.org/10.1090/S0002-9947-1994-1148046-4)。書誌はCrossrefで照合したが、出版社PDFは403で原典本文を取得できていない。Daviesが引用するTheorem0.4の仮定・結論を一次確認済みとして採用しない。研究ノート `rem:central-pbw-support-one-hzero-as-dependency` は、明記したAS入力を追加仮定したときに有限被覆と直接境界ASを使って単一AS開へ移る条件付きの論証である。
+J. T. Stafford, *Regularity of algebras related to the Sklyanin algebra*, Trans. Amer. Math. Soc. 341(2) (1994), 895–916, [DOI:10.1090/S0002-9947-1994-1148046-4](https://doi.org/10.1090/S0002-9947-1994-1148046-4)。書誌はCrossrefで照合したが、出版社PDFは403で原典本文を取得できていない。Daviesが引用するTheorem0.4の仮定・結論を一次確認済みとして採用しない。研究ノート `rem:central-pbw-support-one-hzero-as-dependency` は、[四捩れ移動と境界の内部証明](../sections/stafford_elliptic_marks.tex)による一様AS開を参照する。
 
 有限Frobenius族の全Artin基底変更・形式基底での相対Koszul/AS性と幾何学的一般点ASは、既存 `lem:dual-artin-flatness` の内部次数別bar消去を再点検して得る。一様Zariski AS開性をこの論法だけで結論しない。n=0の対称双対完全交叉とsAB=0の反復Ore表示は本文で直接証明し、後者のAS入力は上記Liu–Wang–Wuの確認済み定理である。
 

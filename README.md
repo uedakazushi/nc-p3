@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-12 / 数学版2583・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[二像閉包](sections/graded_chord_model.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-12 / 数学版2584・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[二像閉包](sections/graded_chord_model.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
@@ -24,7 +24,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 標数零の代数閉体上の、標準14641型の四次元 quadratic Koszul 左右AS正則 indexed \(\mathbb Z\)-代数を、**添字保持同型**で完全分類します。一般対象に domain・noetherian・PBW・CY を追加仮定しません。
 
-全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証・十六行列式の消滅位数](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[Walshの移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
+全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証・Stafford表示の二捩れの印](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[Walshの移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
 
 完全分類を目標とし、途中公表は行いません。
 
@@ -71,7 +71,7 @@ python3 scripts/research_context.py task as4-component-complement
 | 出典 | [台帳](research/BASELINE.md)・[検算](research/guides/as4-primitive-replay.md) |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文の証明・自己点検・厳密計算・組版・独立監査を区別します。直接証明と固定出典の検証範囲は [validation](research/validation.json) が正本です。[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。Stafford原典Theorem 0.4の入力、全旧証明監査・形式証明・新規性確定は未確認です。
+本文の証明・自己点検・厳密計算・組版・独立監査を区別します。直接証明と固定出典の検証範囲は [validation](research/validation.json) が正本です。[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。[Stafford表示のAS性と一様開](sections/stafford_elliptic_marks.tex)は内部証明済みです。原典Theorem 0.4の一次照合、全旧証明監査、形式証明、新規性確定は未了です。
 
 ## 再現
 
@@ -87,7 +87,7 @@ python3 -m unittest discover -s tests
 
 [最大960](research/guides/sharp-stabilizer.md)・[六次](research/guides/sextic-cubics.md)・[接写像](research/guides/fixed-tangent-monodromy.md)。
 
-入口の容量、主張の二重登録、参照、課題カードと問い合わせの出力量は [構成検査](scripts/check_research_structure.py) が検査します。[入口の予算](research/context_policy.json)は入口の役割を保つための基準で、証明・ノート・計算資産の容量を制限しません。新しい成果を入口へ追記せず、該当する本文・成果レコードと現在の課題を更新します。
+[構成検査](scripts/check_research_structure.py)は入口容量・重複登録・参照・課題カード・出力量を調べます。[容量の基準](research/context_policy.json)は入口専用です。成果は本文・台帳・課題に反映します。
 
 ```sh
 python3 scripts/research_context.py commands "one_return"

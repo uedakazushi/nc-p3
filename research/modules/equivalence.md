@@ -22,7 +22,7 @@
 | 支持数2境界のH同変全形式環・特異集合 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-two-equivariant-formal-model`、`cor:central-pbw-support-two-singular-locus` |
 | 支持数0の全接環・22付随素・全15形式枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-zero-full-initial`、`cor:central-pbw-support-zero-full-tangent-nil`、`thm:central-pbw-support-zero-all-reduced-branches` |
 | 支持数1の全5形式枝・4大域成分と四枝被約配置 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-all-reduced-branches`、`prop:central-pbw-support-one-vzero-reduced-arrangement` |
-| 支持数1のh=0成分・Stafford比較と残余三平面 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-hzero-smooth-component`、`cor:central-pbw-support-one-residual-three-support` |
+| 支持数1のh=0成分・Stafford比較と残余三平面 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-hzero-smooth-component`、`cor:central-pbw-support-one-residual-three-support`、[四捩れ移動と一様開](../../sections/stafford_elliptic_marks.tex) |
 | 支持数1のOre成分・四次障害と残余接錐 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-ore-global-component`、`prop:central-pbw-support-one-quartic-cone-cut` |
 | 支持数1境界の中央PBW成分の二局所枝 | [central_pbw_components.tex](../../sections/central_pbw_components.tex)、`thm:central-pbw-support-one-pbw-self-intersection`、`prop:central-pbw-support-one-small-residual` |
 | 孤立split点の全graded表示 | [isolated_split_component.tex](../../sections/isolated_split_component.tex)、`thm:isolated-split-graded-fiber` |
