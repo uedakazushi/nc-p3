@@ -48,7 +48,7 @@ print(h,finite,184*384)
 下を frame.py に保存し、リポジトリ直下で
 `PYTHONPATH=computations python3 -P frame.py 入力.json` とする。
 係数表は転載しない。指定入力についての検算で、固定出典での全次数判定や
-その有理点と外部入力の同定は別の前提である。824群の内部計算には数えない。
+その有理点と外部入力の同定は別の前提である。825群の内部計算には数えない。
 
 ~~~python
 import json,sys

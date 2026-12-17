@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2526。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2527。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四次の接点交換型（固定長一、接次元二）は二母数の開平面で重複なし。一移動は符号反転。固定直線で通常二類、他は最小周期二。
+
+[接点型](../../sections/tacnode_quartic_orbits.tex)。
 
 最小周期がjを割る点の集合（j=1,2,4）の閉包は全64閉集合への制限と可換。閉代表の周期だけで閉包を判定できるのは順に61,63,64個。負・Walshの通常像閉包は既約62次元。
 
