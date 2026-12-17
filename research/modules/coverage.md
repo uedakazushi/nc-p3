@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2690。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2691。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限・両反対非同定の全AS点で、支持長二の階数二の反対積の入射は長さ二のHilbertスキームへ閉埋込みとなり、自然な対合を持つ。
+
+[支持長二の反対積の対合](../guides/finite-mixed-support-pairs.md)。
 
 四辺有限・両反対非同定の全AS点でGale対の各側は被約二根を持つ。標識付き四順序、同型類数、周期と三根による形式像を決定。
 
