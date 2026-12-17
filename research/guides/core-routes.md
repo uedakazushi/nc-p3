@@ -8,7 +8,7 @@
   逆に二切断が定階数6の段階で [片側の評価](../../sections/one_sided_cubic_test.tex) から両側の評価と同じ点スキームを得る。相対版では七次小行列式の消滅を剰余体だけで確認してはならない。
 * **正次元の辺**では [2](../../sections/positive_rank_recognition.tex) の十分性を有限Frobeniusの仮定から使う。曲線の印を除いた後、五次は整局所完全交叉、六次は低次の印、七次は三文字の交換子で処理する。
   [復元前の判定](../../sections/graph_cubic_automatic.tex) では先にグラフと三次・四次交差を確立する。
-* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。[薄い基点](finite-thin.md)の排除には小さい表現の特殊化を使う。[四次の跡](finite-trace.md)から薄い中心指標の線型包を決める。[有限部全体の二成分](finite-ambient.md)では全次数判定前に被覆を得る。[共通三割線の排除](opposite-trisecant.md)で曲線状の印の四式を直接扱える。[長さ三の印](long-site-ranks.md)では階数を線型空間の次元に帰着する。
+* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。[八次の対合と十二次の復元](finite-trace-pairing.md)は薄い単純を一つ選んで使う。[薄い基点](finite-thin.md)の排除には小さい表現の特殊化を使う。[四次の跡](finite-trace.md)から薄い中心指標の線型包を決める。[有限部全体の二成分](finite-ambient.md)では全次数判定前に被覆を得る。[共通三割線の排除](opposite-trisecant.md)で曲線状の印の四式を直接扱える。[長さ三の印](long-site-ranks.md)では階数を線型空間の次元に帰着する。
   [4](../../sections/finite_rank_recognition.tex) の両対称の分岐と四次中心切断で有限判定を得る。
   [5](../../sections/positive_rank_recognition.tex) は二領域の合成、[6](../../sections/global_as_orbits.tex) は別の認識式と開性を与える。有限次数での経路次元の一致だけでASとはしていない。
 
