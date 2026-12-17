@@ -1,0 +1,152 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{スカラー入力と三つの冪零行列}
+\label{sec:finite-scalar-polarization}
+
+全辺可逆な二印の底だけを取り、三段目の核 $\mathcal N$ で
+\[
+    d=\dim\mathcal N=8,\qquad Q_4(\mathcal N)\subset U=\langle V_1,V_2\rangle
+\tag{1}
+\]
+とする。補題\ref{lem:two-mark-scaling}の記号を用い、
+$Q_4=B_0+B_1$ の二項を順に $[X_x,Z_z]_{yt},[Y_y,T_t]_{xz}$ とする。
+$D_X,D_Y$ は $Q_4$ の値の $xz,yt$ 縮約がそれぞれ張る空間である。
+上線で跡零部分を表す。
+
+\begin{lemma}[二つの縮約の関係]\label{lem:scalar-polarization-traces}
+$[C,D]\ne0,\ \dim D_X=2$ なら $\dim D_Y=2$ で、
+$U$ 上で両縮約とも単射である。
+また $Y,T$ の各射影像は次元7以上である。
+\end{lemma}
+\begin{proof}
+(1) から $Q_4$ の値は $U$ を張る。
+定理\ref{thm:two-simple-block-products}で定数項の縮約は
+$V_1$ の $yt$ 側が $[C,D]$、$V_2$ の $xz$ 側が $[A,B]$ である。
+従って $D_Y\ne0,\ [A,B]\ne0$ である。
+補題\ref{lem:two-mark-single-projection}の射影核の評価を巡回すれば
+$Y,T$ の各射影核は高々一次元である。
+同じく補題\ref{lem:invertible-span-rank-one}と
+補題\ref{lem:invertible-span-scalars}を巡回すると、
+$\dim D_Y\le1$ なら $D_Y=0$ なので矛盾する。
+ここで巡回は反対位置の引数を交換すれば行列を転置し、
+交換子と縮約に生じる符号は階数に影響しない。
+\end{proof}
+
+\begin{lemma}[一つの冪零方向]\label{lem:scalar-polarization-direction}
+前補題の仮定で $n\in\mathcal N$ が
+\[
+        \bar X=0,\qquad \bar Z_z=(\eta^t z)N,\qquad
+          0\ne N\in\mathfrak{sl}_2,\quad 0\ne\eta\in k^2
+\]
+を満たすとする。さらに $n'$ が核を動くとき
+$x\mapsto [X'_x,N]$ が $\operatorname{im}(\operatorname{ad}N)$ に値を取る
+全ての線型写像を動くとする。このとき $0\ne a\in\ker\eta^t$ に対して
+$a\eta^t\in D_Y$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:scalar-polarization-traces}から、$B_0$ の値を $xz$ 縮約すれば
+$Q_4$ の値が戻り、従って $B_1$ も戻る。逆も同様で、
+この線型な復元は極化にも使える。
+$n$ で $B_0=0$ なので $B_1=0$ である。
+$n$ における微分 $dB_0$ の像は $xz\mid yt$ の順で
+\[
+       \{v\eta^t:v\in k^2\}\otimes \operatorname{im}(\operatorname{ad}N)
+\tag{2}
+\]
+である。従って $dB_1$ の像も四次元で、$dQ_4$ の像は
+(2) の $xz$ 縮約から $U$ 全体となる。
+
+$n$ の $\bar Y,\bar T$ の全成分は同じ直線 $kL$ に入る。
+実際、両組に非零成分があれば $B_1(n)=0$ と跡零行列の中心化環から従う。
+$\bar T=0$ で $\bar Y$ の二成分が独立なら、
+$T'$ 全体の上で $[Y_y,T'_t]$ の階数は6である。
+各 $t$ の基底元ごとに共通中心化環がスカラーだからである。
+$T'$ の射影像に制限しても階数5以上なので矛盾する。
+逆も同じで、両組とも零なら微分が零になってしまう。
+
+これで $dB_1$ の $xz$ 側は $\operatorname{im}(\operatorname{ad}L)$ に入る。
+$yt$ 縮約で $D_Y$ を尽くすので、この平面は $D_Y$ に等しい。
+(2) で $v=a$ とし第二因子に任意の非零元を取ると、
+$xz$ 縮約は零なので $dQ_4=0$、従って $dB_0=-dB_1$ である。
+よって $a\eta^t\in D_Y$ を得る。
+\end{proof}
+
+\begin{theorem}[全辺可逆な底での階数二の排除]\label{thm:scalar-polarization-plane}
+(1) で $[C,D]\ne0$ なら $[C,D]$ は可逆で、$D_X=0$ である。
+特に $[C,D]$ が階数1なら (1) を満たす底は存在しない。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:invertible-span-rank-one}、\ref{lem:invertible-span-scalars}により、
+$\dim D_X=2$ を排除すればよい。これを仮定する。
+補題\ref{lem:scalar-polarization-direction}の入力を全ての $\eta\ne0$ で作れば、
+$D_Y$ は $\eta=e_1,e_2,e_1+e_2$ に対する三つの独立な冪零行列を含むことになり、
+補題\ref{lem:scalar-polarization-traces}に反する。
+
+\paragraph{可逆な交換子}
+補題\ref{lem:two-mark-single-projection}の証明により $X$ は自由である。
+$X_x=(x^t\tau)I$ を取る。これとの極化から各 $Z_z$ について
+$[M,Z_z]\in D_X$ が全 $M$ で成立する。
+従って $\bar Z_z$ は跡対合で $D_X$ に直交する直線 $kN$ に入る。
+実際、非零の $\bar Z_z$ があればその交換子像が $D_X$ に一致する。
+
+$\tau\ne0$ なら $\bar Z$ は零にならない。零なら $dB_0=0$ で、
+両縮約の単射から $dB_1=0$ でもある。
+$B_1(n)=0$ なので、先の補題の中心化環の議論と同様に
+$\bar Y,\bar T$ は共通直線に入る。
+例えば $\bar Y_{y_0}\ne0$ なら $dB_1=0$ から全ての $t$ で
+$\bar T'_t$ は $\bar Y'_{y_0}$ の固定倍とこの直線の和に入る。
+従って $T'$ の自由度は商で二つ、直線上で二つ、スカラーで二つの計六つ以下で矛盾する。
+逆も同じだから全四組がスカラーとなる。
+しかし第\ref{sec:finite-two-mark-line-projection}節の (1) の第二式は
+\[
+          (x^t g t)(\rho^t z)=(x^t\tau)(z^t f t),\qquad
+          Z_z=(\rho^t z)I
+\]
+となり、$f,g$ が可逆なので不可能である。
+従って $\bar Z_z=(\eta^t z)N$ の $\tau\mapsto\eta$ は同型となり、
+$X'$ の自由性から所要の入力が得られる。
+
+\paragraph{階数一の交換子}
+補題\ref{lem:rank-one-contraction-symmetric}、\ref{lem:rank-one-contraction-null}の
+座標を使う。$e=e_1,\ \xi=e_2,\ E=e\xi^t$ とし
+\[
+ g=I,\quad h=\begin{pmatrix}a&b\\b&0\end{pmatrix},\quad
+ f=\begin{pmatrix}0&p\\q&r\end{pmatrix},\quad
+ C=\operatorname{diag}(C_1,C_2),\quad
+ D=\begin{pmatrix}D_1&w\\0&D_2\end{pmatrix}
+\]
+である。$bpw\ne0$ で、二つの対角差も非零である。
+$\alpha=e,\ \beta=e+s\xi,\ s=w/(D_1-D_2)$ とすると
+補題\ref{lem:invertible-span-rank-one}の証明の (1) は
+スカラー $X_x=(x^t\tau)I$ に対して $-bps\,\xi^t\tau=0$ となる。
+従って $X$ の像はこのスカラー方向を一つだけ含む超平面である。
+また任意の $X'$ をスカラー入力で補正してこの超平面に入れられるから
+$x\mapsto[X'_x,E]$ は必要な自由度を保つ。
+
+$\tau=e$ で $W_j=Z_{e_j}h$ とする。第二式と第四式の跡条件は
+\[
+\begin{aligned}
+ \sum_j e_j^t R W_j&=(Re)^t f h &&(R=I,C),\\
+ \sum_j W_j R^t e_j&=i R e &&(R=I,D).
+\end{aligned}
+\]
+最初の二行列から $W_1$ の第一行は $(bp,0)$、$W_2$ の第二行は零である。
+次の二行列と $ie=bp e$ から $W_1 e=bp e,\ W_2\xi=0$ となる。
+さらに $R=D$ の式で $w W_1\xi=0$ となるので
+$Z_e=pE,\ Z_\xi\in kE$ である。
+$X=0$ の一次元の核では同じ補題から $Z_z=(\xi^t z)E/b$ を取れる。
+二元の線型結合で $N=E$ と全ての $\eta$ が得られる。
+\end{proof}
+
+\begin{corollary}[全辺可逆な二印の可換性]\label{cor:scalar-polarization-commute}
+未知の一般有限非対称AS成分の幾何学的一般点で、
+全辺可逆な許容二印では両順で $AB=BA,\ CD=DC$ である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:two-mark-reverse-kernel}、定理\ref{thm:two-mark-all-spectra}、
+\ref{thm:two-simple-normal-base}から逆順でも全辺可逆である。
+ある順と位置で $CD\ne DC$ なら
+補題\ref{lem:two-mark-single-projection}と定理\ref{thm:two-mark-eight}で (1) を得る。
+定理\ref{thm:scalar-polarization-plane}より $D_X=0$ であり、
+定理\ref{thm:invertible-span-symmetry}で反対位置の交換が成立する。
+これは共通の隣接位置から点グラフを通じて反対二位置が同一視されることを意味し矛盾する。
+\end{proof}
