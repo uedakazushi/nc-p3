@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2532。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2533。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全有限忘却ファイバーで線型中山位数は最大28。射影通常自己同型群にトーラスがなければ有限位数12超は全通常十四類で尽きる。全ファイバーで位数の三分法を得る。
+
+[全大位数](../../sections/global_large_orders.tex)。
 
 有限四辺で接次元三の点があれば全通常表示の線型中山位数は最大28。12超は通常十四類、添字五類。最大値の窓は局所二乗零指標の二類。
 
