@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v965
+# 依存・一次文献・証明位置 — 2026-12-12 / v966
+
+## 四変数の閉二形式と六族の直接証明
+
+四変数の分解可能な二次係数閉二形式に一次解があることを証明し、可積分水平三次一形式の六族被覆を直接導出。接空間と像次元を別々に計算して六成分を確定。
+[証明](../sections/poisson_linear_incidence.tex)・[検算](guides/poisson-linear-incidence.md)。Cerveau–Lins Neto の次数二の葉層分類は比較用。新規性は主張しない。形式変形との比較には引き続き Kontsevich のアフィン形式性を用いる。
+
 
 ## 相対二次曲線と入力逆像の長さ
 
@@ -15,13 +21,13 @@
 ## 一次交換子からの六枝の分離
 
 可換窓近傍の全次数正則性を正次元の辺から証明。形式比較で六枝を分離し、一次交換子で五表示を回収した。例外型は一般一軌道。
-[証明](../sections/polynomial_six_recovery.tex)・[検算](guides/polynomial-six-recovery.md)。Pym の量子側の六族は比較対象に変更。Poisson側の次数二の葉層分類、Kontsevichのアフィン形式性を引き続き使用する。
+[証明](../sections/polynomial_six_recovery.tex)・[検算](guides/polynomial-six-recovery.md)。Pym の量子側の六族は比較対象に変更。Poisson側の六族は直接証明し、形式比較で Kontsevich のアフィン形式性を使用する。
 
 
 ## 因子を持つ可積分形式と三成分の交叉
 
 発散零のJacobi式と可積分方程式をイデアルとして比較。共通因子を持つ部分は次元14,15,14の三成分で、交叉と対数型への包含を決定した。
-[証明](../sections/poisson_divisorial_forms.tex)・[検算](guides/poisson-divisorial-forms.md)。葉層分類は複素数上の零集合が余次元二以上の開部分で使用。Cerveau–Lins Neto の分類と Pym の記述の原文再取得は未了。Loray–Pereira–Touzet による閉包への包含はここでは直接導出。
+[証明](../sections/poisson_divisorial_forms.tex)・[検算](guides/poisson-divisorial-forms.md)。この部分の三成分は六族の被覆とは独立に決める。Cerveau–Lins Neto の分類と Pym の記述の原文再取得は未了。Loray–Pereira–Touzet による閉包への包含はここでは直接導出。
 
 
 ## 巡回三生成商の正則性とHesse族
@@ -2528,7 +2534,7 @@ research/CLASSIFICATION_ATLAS.csv（blob e7936f57142f77f52b7d4fdd8619c95d42ecc6b
 
 ## 正次元辺と多項式窓の証明経路
 
-正次元の階数判定を有限Frobeniusの三定理へ直結。多項式窓で切片・Artin変形を分離し、星積とEuler降下から有理同変な完備環比較を適用。 Pym Proposition 2.9 は比較用。形式比較はKontsevichのアフィン形式性を使う。六枝の葉層分類と各代数族にはなお外部入力がある。自己双対の符号は本文で直接照合。先行性未確認。
+正次元の階数判定を有限Frobeniusの三定理へ直結。多項式窓で切片・Artin変形を分離し、星積とEuler降下から有理同変な完備環比較を適用。 Pym Proposition 2.9 は比較用。形式比較はKontsevichのアフィン形式性を使う。葉層の六成分は一般平面制限と接空間計算で直接決定。自己双対の符号は本文で直接照合。先行性未確認。
 
 
 ## Ore射影商と三曲線

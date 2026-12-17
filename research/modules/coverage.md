@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2665。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2666。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四変数の分解可能な二次係数閉二形式に一次解があることを証明し、可積分水平三次一形式の六族被覆を直接導出。接空間と像次元を別々に計算して六成分を確定。
+
+[四変数の閉二形式と六族の直接証明](../guides/poisson-linear-incidence.md)。
 
 二重直線を含む相対二次曲線で全縮約値を数え、共通入力で長さ8−2e、退化母数で二基本因子の公式を証明。導手と追加中心が二直線内なら平面次数二以下を排除。
 
