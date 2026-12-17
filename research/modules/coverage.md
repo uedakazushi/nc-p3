@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2569。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2570。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常最高直線から全通常AS点の軌道特殊化を同時に判定する一般の線型射影には26個の一次式が必要十分。添字付き側の32個と区別する。
+
+[通常側の最小性](../guides/ordinary-linear-minimum.md)。
 
 全AS点の軌道特殊化を射影後の閉包の包含で判定する一般の一次式は、一辺の十二次式で32個が必要十分。通常最高直線では26個以上33個以下。
 
