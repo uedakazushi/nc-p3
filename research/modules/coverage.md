@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2528。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2529。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四つの印を除いた埋込み四次は長さ一から二への唯一の真のAS特殊化で同型類を合流させず最小周期と全通過成分を保つ。整節点D=-1の極限は固定二次曲線を持つ。
+
+[節点極限](../../sections/nodal_digon_limits.tex)。
 
 純二重二次曲線（二二次完全交叉、四移動の固定長二）は接点交換型と同じ開平面で全て閉軌道。各接点型の軌道境界は同じ母数の一軌道のみ。
 
