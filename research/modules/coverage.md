@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2625。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2626。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+非対角八ブロックが階数1で三割線が一位置だけの場合、二印と第三印の単純性の下で行列式比が1と異なる部分は射影次元74以下となる。
+
+[一位置の三割線と異なる二根](../guides/finite-single-line-ratio.md)。
 
 非対角八ブロックがすべて階数1の許容二印で、隣接二位置だけの三割線は指定印の単純性の下で射影次元74以下。有限被約で両反対非同定な75次元以上の成分の一般点では、この階数条件を満たす各組の三割線は高々一位置である。
 
