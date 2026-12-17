@@ -168,6 +168,8 @@
 
 [四変数の閉二形式と六族の直接証明](poisson-linear-incidence.md)で八次行列と六つの接空間を検算する。
 
+[閉軌道の完備化と商上の交叉](equivariant-orbit-completion.md)で二つの完備化と非平坦な特殊化を確認する。
+
 [主原稿と台帳の参照網](manuscript-links.md)で、無標識の系も含めた検査を再実行できる。
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
 三つの判定の入口はそれぞれ異なる。[接方向と五関係](infinitesimal-edge-rigidity.md)および[平面点の外積](planar-edge-rigidity.md)で四次余剰の候補を絞り、[一辺定理](finite-edge-rigidity.md)で全て除く。[開集合全体の主束と十二次判定](graph-open-edge.md)でこの復元を使う。[正規化と六成分の接錐](edge-twelve-cones.md)で多項式点の像を調べる。[二符号の判別式](edge-quadric-images.md)で非正規値を識別する。[交代階数2の通過成分](edge-quadric-support.md)は三階数を使う。[交代階数4](edge-quadric-four.md)は共鳴表示と四移動で決める。
@@ -254,16 +256,16 @@ print('PASS routes')
 key 0 thm:frobenius-tensor-reconstruction 7 6 []
 key 1 thm:all-as-semistable 223 412 [0]
 key 2 thm:positive-rank-recognition 312 626 [0, 1]
-key 3 lem:finite-pair-direct 1758 5114 [0, 1]
-key 4 thm:finite-rank-recognition 1769 5153 [0, 1, 3]
-key 5 cor:all-rank-recognition 1801 5253 [0, 1, 2, 3, 4]
-key 6 thm:global-as-recognition 1803 5263 [0, 1, 2, 3, 4, 5]
-key 7 thm:seventeen-global-cover 1898 5671 [0, 1, 2, 3]
-key 8 thm:global-indexed-parameters 1807 5272 [0, 1, 2, 3, 4, 5, 6]
-key 9 cor:global-graded-parameters 1808 5275 [0, 1, 2, 3, 4, 5, 6, 8]
-key 10 thm:global-component-parameters 1917 5754 [0, 1, 2, 3, 4, 5, 6, 7, 8]
-key 11 thm:exact-support-periods 2054 6525 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 12 cor:sixty-four-closures 2051 6504 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 13 thm:class-coordinates 2119 6791 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+key 3 lem:finite-pair-direct 1761 5117 [0, 1]
+key 4 thm:finite-rank-recognition 1772 5156 [0, 1, 3]
+key 5 cor:all-rank-recognition 1804 5256 [0, 1, 2, 3, 4]
+key 6 thm:global-as-recognition 1806 5266 [0, 1, 2, 3, 4, 5]
+key 7 thm:seventeen-global-cover 1901 5674 [0, 1, 2, 3]
+key 8 thm:global-indexed-parameters 1810 5275 [0, 1, 2, 3, 4, 5, 6]
+key 9 cor:global-graded-parameters 1811 5278 [0, 1, 2, 3, 4, 5, 6, 8]
+key 10 thm:global-component-parameters 1920 5757 [0, 1, 2, 3, 4, 5, 6, 7, 8]
+key 11 thm:exact-support-periods 2057 6528 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 12 cor:sixty-four-closures 2054 6507 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 13 thm:class-coordinates 2122 6796 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 PASS routes
 ```

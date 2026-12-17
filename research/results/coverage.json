@@ -45117,10 +45117,12 @@
       "status": "proved_under_stated_hypotheses",
       "statement": "同変な錐頂点の形式同型を、指定した商の有限近傍で一致する商上の強エタール比較に移せる。",
       "proof": "sections/polynomial_etale_comparison.tex:lem:covariant-etale-approximation",
-      "dependencies": [],
+      "dependencies": [
+        "ORBIT-CARTESIAN-NEIGHBOURHOOD"
+      ],
       "dependency_review": {
-        "date": "2026-12-15",
-        "scope": "Finite presentation of covariants, Artin approximation in the henselization, Luna fundamental lemma including nilpotent structure."
+        "date": "2026-12-12",
+        "scope": "Finite presentation of covariants, Artin approximation in the henselization, comparison on completed local quotients. The Cartesian comparison is proved directly for affine schemes with nilpotents."
       }
     },
     {
@@ -45134,11 +45136,12 @@
         "sections/polynomial_window_poisson_components.tex:lem:star-product-transverse",
         "sections/polynomial_etale_comparison.tex:lem:covariant-etale-approximation",
         "sections/four_window.tex:thm:finite-projective-graded-fiber",
-        "sections/indexed_family_descent.tex:thm:formal-projective-four"
+        "sections/indexed_family_descent.tex:thm:formal-projective-four",
+        "ORBIT-CARTESIAN-NEIGHBOURHOOD"
       ],
       "dependency_review": {
-        "date": "2026-12-15",
-        "scope": "Apply equivariant approximation to the signed cyclic slice with reversal. Use the diagonal stabilizer and fix the inverse convention for the shift."
+        "date": "2026-12-12",
+        "scope": "Apply equivariant approximation to the signed cyclic slice with reversal. Use the diagonal stabilizer and fix the inverse convention for the shift. The Cartesian comparison is proved directly for affine schemes with nilpotents."
       }
     },
     {
@@ -45217,11 +45220,11 @@
       "proof": "sections/graded_exceptional_sources.tex:lem:equivariant-shift-slice",
       "dependencies": [
         "sections/indexed_family_descent.tex:thm:projective-shift-descent",
-        "sections/polynomial_etale_comparison.tex:lem:covariant-etale-approximation"
+        "ORBIT-CARTESIAN-NEIGHBOURHOOD"
       ],
       "dependency_review": {
-        "date": "2026-12-15",
-        "scope": "Strongly etale slice for the group extended by rotation, induced equalizer and equivariant projection to the highest line."
+        "date": "2026-12-12",
+        "scope": "Strongly etale slice for the group extended by rotation, induced equalizer and equivariant projection to the highest line. The Cartesian comparison is proved directly for affine schemes with nilpotents."
       }
     },
     {
@@ -66377,6 +66380,70 @@
       },
       "verification": [
         "research/guides/poisson-linear-incidence.md"
+      ]
+    },
+    {
+      "id": "ORBIT-FINITE-VECTORS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "閉軌道完備化の有限次元有理部分表現の和から完備局所商上の環が戻る。",
+      "proof": "sections/equivariant_orbit_completion.tex:lem:orbit-finite-vectors",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Affine scheme of finite type, reductive action in characteristic zero, a closed orbit."
+      },
+      "verification": [
+        "research/guides/equivariant-orbit-completion.md"
+      ]
+    },
+    {
+      "id": "ORBIT-MODULE-COMPLETION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "有限生成同変加群が完全テンソル圏同値で対応し、安定イデアルと全Torを保つ。",
+      "proof": "sections/equivariant_orbit_completion.tex:thm:orbit-module-completion",
+      "dependencies": [
+        "sections/equivariant_orbit_completion.tex:lem:orbit-finite-vectors"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Finite equivariant modules over the base change to the completed local quotient, with rational action on each orbit jet on the formal side."
+      },
+      "verification": [
+        "research/guides/equivariant-orbit-completion.md"
+      ]
+    },
+    {
+      "id": "ORBIT-CARTESIAN-NEIGHBOURHOOD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "閉軌道を同型に写しそこでエタールなら、商上で縮めて強エタールとなる。",
+      "proof": "sections/equivariant_orbit_completion.tex:cor:orbit-cartesian-neighbourhood",
+      "dependencies": [
+        "sections/equivariant_orbit_completion.tex:thm:orbit-module-completion"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Equivariant morphism of affine schemes of finite type with the stated orbit hypothesis."
+      },
+      "verification": [
+        "research/guides/equivariant-orbit-completion.md"
+      ]
+    },
+    {
+      "id": "POISSON-UNREDUCED-COMPLETION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非被約のまま六つの形式枝の交叉と等化子、行列の冪条件を完備局所商上で比較できる。",
+      "proof": "sections/equivariant_orbit_completion.tex:cor:poisson-unreduced-completion",
+      "dependencies": [
+        "sections/polynomial_window_poisson_components.tex:lem:star-product-transverse",
+        "sections/equivariant_orbit_completion.tex:thm:orbit-module-completion",
+        "sections/polynomial_window_poisson_components.tex:thm:polynomial-poisson-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Signed cyclic slice and quadratic Poisson scheme over their respective completed local quotients. No commutation of Tor with nonflat specialization asserted."
+      },
+      "verification": [
+        "research/guides/equivariant-orbit-completion.md"
       ]
     }
   ]
