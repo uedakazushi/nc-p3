@@ -1,0 +1,153 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{一辺に支えを持つ解の直和と孤立した印}
+\label{sec:finite-edge-support}
+
+許容二印に三割線がなく $XY$ に印があるとする。
+$ka=\ker f,\ ke=\ker l$ とし、三段目の一頂点だけに支えを持つ解の空間を
+$N_X,N_Y$ などと書く。一般点での核次元の下界は課さない。
+
+\begin{lemma}[一頂点の両側の直線]\label{lem:edge-support-lines}
+$i$ が階数1で $kw=\ker i^t$ とする。
+$Ba\in ka$ と $B^tw\in kw$ は同値で、そのとき固有値は等しい。
+さらに $A$ は $ka$ も $\operatorname{im}i$ も保たない。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:two-mark-localized-edge}で $A$ は $ka$ を保たない。
+$\operatorname{im}i$ を保つなら $A^tw\in kw$ で
+$j^tw=0$ なので定理\ref{thm:two-mark-trisecant}の位置0の判定に反する。
+定理\ref{thm:two-simple-block-products}より
+\[
+    S-AB=jm,\quad S-BA=k^t l^t,\quad
+    j=-AiD^{-1},\quad l^t=-C^{-t}fA .
+\]
+$\ker\psi=ka$ を満たす行 $\psi$ と $\operatorname{im}i$ を張る列 $u_0$ により
+$jm=A u_0\gamma,\ k^t l^t=v_0\psi A$ と書く。零の積も許す。
+
+$Ba=b a$ なら $B=bI+u_1\psi$ で、
+\[
+              A u_0\gamma=(v_0+u_1)\psi A-Au_1\psi .
+\]
+$\psi A,\psi$ の独立性から $u_1\in ku_0$ となる。
+逆に $w^tB=b w^t$ なら $B=bI+u_0\chi$ と書け、
+\[
+              v_0\psi A=A u_0(\gamma+\chi)-u_0\chi A .
+\]
+$A u_0,u_0$ の独立性から $\chi A\in k\psi A$ である。
+いずれの場合も $B-bI\in k u_0\psi$ となる。
+\end{proof}
+
+\begin{theorem}[射影核の正確な次元]\label{thm:edge-support-split}
+隣の少なくとも一辺にも印があるとする。三段目で $Z=T=0$ を課した部分は
+\[
+ N_{XY}=N_X\oplus N_Y,\qquad
+ \dim N_{XY}=2\mathbf 1_{\{\operatorname{rank} i=1,\ Ba\in ka\}}
+             +2\mathbf 1_{\{\operatorname{rank} m=1,\ De\in ke\}}
+\tag{1}
+\]
+である。ここで記号 $\mathbf 1$ は条件の指示関数である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:two-mark-localized-edge}の (2) を使い、
+$X_x=a\alpha_x,\ Y_y=e\beta_y$ とする。
+$X$ だけの解には $\alpha_x i=0$ が必要である。
+$i$ が階数1ならそのような $X_x$ は $a w^t$ の倍であり、
+$[X_x,B]=0$ を非零に満たせるのは補題\ref{lem:edge-support-lines}から
+$Ba\in ka$ のときに限り、そのとき二成分の倍率が自由である。
+位置順 $(1,0,3,2)$ により $Y$ の場合も同じである。
+
+両端の交換で $i$ を階数1とする。
+$e,De$ が独立なら、同じ (2) の第一式を $y^t a=0$ で読むと
+$\beta_y=0$ となるので $\beta_y=(y^t a)\beta$ と書ける。
+すると $\beta,\beta D$ がともに $i$ の行空間に入り、
+$\ker i$ が $D$ 不変でないので $\beta=0$ である。
+
+$De=d_0 e$ なら第一式を右から $e$ に掛けて $\alpha_x i e=0$ を得る。
+$ie\ne0$ で $i$ は階数1だから $\alpha_x i=0$ となる。
+従って $\beta_y(D-d_0I)=0$ であり、$D$ は $\ker i$ を保たないので非スカラーである。
+$Ba\in ka$ なら先の計算で $[X_x,B]=0$ である。
+そうでなければ $y^t a=0,\ y\ne0$ で第二式を読むと
+$\alpha_x=(x^t e)\alpha$ と書ける。
+$\alpha\ne0$ なら $\alpha$ は $w^t$ の倍で、同じ第二式から
+$\alpha,\alpha B$ はともに行 $\beta_y m$ の張る空間に属する。
+この空間は一次元以下だから補題\ref{lem:edge-support-lines}に反する。
+従っていずれも $\beta_y m=0$ で解が分かれる。
+\end{proof}
+
+\begin{theorem}[孤立した印の直線条件]\label{thm:edge-support-isolated}
+$i,m$ がともに可逆なら $N_X=N_Y=0$ であり、$\dim N_{XY}\le1$ である。
+$Ba\notin ka,\ De\notin ke$ なら零であり、
+少なくとも一つが不変なら端を交換して $De=d_0e$ とする。このとき
+\[
+                 \dim N_{XY}=1\quad\Longleftrightarrow\quad
+                  k B i e=k i C^{-1}e .
+\tag{2}
+\]
+\end{theorem}
+\begin{proof}
+最初の消滅は各辺の可逆性から明らかで、両方非不変の場合は
+補題\ref{lem:two-mark-localized-edge}を使う。
+$De=d_0 e$ の場合に同補題の (2) を解く。
+$D_0=D-d_0 I$ とする。第一式と $i$ の可逆性から
+$\alpha_x=(x^te)\alpha$、次に第二式から
+\[
+            \beta_y=\bigl((y^t Ba)\alpha-(y^ta)\alpha B\bigr)m^{-1}
+\]
+となる。残る式は全ての $y$ で
+\[
+                    (y^ta)\alpha i+\beta_y D_0=0
+\tag{3}
+\]
+である。右から $e$ を掛けて $\alpha i e=0$ を得るので次元は高々1である。
+
+$e'=C^{-1}e$ は $e$ と独立であり、$f^t e'=0$ である。
+定理\ref{thm:two-simple-block-products}の
+$CD+gi=DC+h^t f^t,\ g=-CmB^{-1}$ から
+\[
+                         D_0 e'=mB^{-1}i e'
+\]
+となる。従って (3) に $e'$ を掛けると二項が相殺して
+$(y^t Ba)\alpha B^{-1}i e'=0$ となる。
+$Ba\ne0$ なので残る条件は $\alpha B^{-1}i e'=0$ だけであり、
+非零の $\alpha$ が存在する条件はちょうど (2) である。
+\end{proof}
+
+\begin{corollary}[辺ごとの核の上界]\label{cor:edge-support-bound}
+印のある各辺ごとに、孤立なら $d\le9$、孤立しなければ
+$d\le8+2n$ である。ここで $n$ はその辺の両端のうち一組解がある頂点の数である。
+特に $d\ge10$ なら印のある辺は孤立せず、全て一組解のある頂点に接する。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:two-mark-localized-edge}の八条件と
+定理\ref{thm:edge-support-split}、\ref{thm:edge-support-isolated}による。
+\end{proof}
+
+\begin{proposition}[孤立した印での次元の跳び]\label{prop:edge-support-family}
+二段目の可逆条件と三割線の両側の禁止条件を保つ底の上で、
+孤立した印の射影核は零から一次元へ特殊化し得る。
+\end{proposition}
+\begin{proof}
+$\tau$ を変数として
+\[
+\begin{aligned}
+ A=C&=\begin{pmatrix}0&1\\1&0\end{pmatrix},&
+ B&=\begin{pmatrix}\tau&2\\1&1\end{pmatrix},&
+ D&=\begin{pmatrix}4&3\\0&1\end{pmatrix},\\
+ f&=e_{12},& i&=I,&
+ h^t&=\begin{pmatrix}3&-5+\tau/2\\-5+\tau/2&1+3\tau/2\end{pmatrix}
+\end{aligned}
+\]
+とする。$R=DC+h^t f^t,\ g=R-CD$ と置き、
+定理\ref{thm:two-simple-block-products}の四つの隣接式で $j,k,l,m$ を決める。
+直接掛けると
+\[
+ S=AB+jm=BA+k^tl^t=
+ \begin{pmatrix}4-2\tau+\tau^2/2&\tau\\2\tau-3&1\end{pmatrix}
+\]
+である。$\tau=0$ で $h,g,R,S$ の行列式は $-22,12,-8,4$ なので
+零の開近傍で $XY$ の印だけが残る。三割線については
+定理\ref{thm:two-mark-trisecant}で他の三辺が可逆であり、
+$\ker l=\ker f=ke_1$ を $C,A$ が保たない。
+$D$ は $ke_1$ を保ち、$Bi e_1=(\tau,1)^t,\ i C^{-1}e_1=e_2$ なので
+定理\ref{thm:edge-support-isolated}で結論を得る。
+ここでの族は底の族であり、四段目までの補完を仮定しない。
+\end{proof}

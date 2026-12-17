@@ -26566,15 +26566,15 @@
     {
       "id": "TWO-MARK-TRACE-RATIO",
       "status": "proved_under_stated_hypotheses",
-      "statement": "At d=8+l with zero yt trace, uABv and r(BA)^t s have rank at most one and are conjugate via CD^{-1}. If nonzero, C,D contribute at most four dimensions for a nonscalar ratio and five for a scalar ratio.",
+      "statement": "On the base with CD=DC, kl=mj and det(uv)=0, uABv and r(BA)^t s have rank at most one and are conjugate via CD^{-1}. If nonzero, C,D contribute at most four dimensions for a nonscalar ratio and five for a scalar ratio.",
       "proof": "sections/finite_two_mark_unit_trace.tex:lem:two-mark-trace-ratio",
       "dependencies": [
-        "TWO-MARK-EQUALITY-WEIGHTS",
+        "TWO-SIMPLE-BLOCK-PRODUCTS",
         "TWO-MARK-SINGULAR-CENTRALIZER"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Substitute the adjacent equations into kl=mj and use the centralizer."
+        "date": "2026-12-12",
+        "scope": "Use the product equations and centralizer only. Includes the prior zero yt trace case at d=8+l with the stated singular products."
       }
     },
     {
@@ -26887,11 +26887,11 @@
       "statement": "With adjacent single-block solutions and no trisecants, the three-edge base has dimension at most 20 with generic nullity at most six in dimension 20. The four-edge base has dimension at most 19.",
       "proof": "sections/finite_two_mark_two_edges.tex:lem:two-mark-adjacent-base",
       "dependencies": [
-        "TWO-MARK-THREE-EDGES",
+        "sections/finite_edge_support.tex:lem:edge-support-lines",
         "TWO-SIMPLE-BLOCK-PRODUCTS"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
+        "date": "2026-12-12",
         "scope": "Parametrize each side by a projective rank-one matrix and a trace equation, then verify a rank-26 minor."
       },
       "verification": [
@@ -26921,10 +26921,10 @@
       "proof": "sections/finite_two_mark_forced_line.tex:lem:two-mark-opposite-recovery",
       "dependencies": [
         "TWO-MARK-ADJACENT-BASE",
-        "TWO-MARK-SINGLE-BLOCK"
+        "sections/finite_edge_support.tex:lem:edge-support-lines"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
+        "date": "2026-12-12",
         "scope": "Compare the coefficients of A and B in the two expressions for S."
       }
     },
@@ -35330,12 +35330,12 @@
       "proof": "sections/finite_two_mark_forced_line.tex:cor:two-mark-seventeen-base",
       "dependencies": [
         "TWO-MARK-TWO-SCALAR-DIRECTIONS",
-        "TWO-MARK-SINGLE-BLOCK",
+        "sections/finite_edge_support.tex:thm:edge-support-split",
         "TWO-MARK-ADJACENT-BASE",
         "TWO-MARK-OPPOSITE-RECOVERY"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
+        "date": "2026-12-12",
         "scope": "The common determinant ratio removes one dimension even with repeated eigenvalues. The opposite factors each retain one scalar."
       }
     },
@@ -63990,7 +63990,7 @@
         "sections/finite_four_edges_pure.tex:lem:four-edges-pure-trace",
         "sections/finite_four_edges_pure.tex:lem:four-edges-one-base",
         "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
-        "sections/finite_two_mark_single_block.tex:thm:two-mark-single-block",
+        "sections/finite_edge_support.tex:thm:edge-support-split",
         "sections/finite_two_mark_forced_line.tex:cor:two-mark-seventeen-base",
         "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
         "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
@@ -64193,7 +64193,7 @@
       "proof": "sections/finite_four_edges_distinct.tex:lem:four-distinct-planes",
       "dependencies": [
         "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
-        "sections/finite_two_mark_single_block.tex:thm:two-mark-single-block"
+        "sections/finite_edge_support.tex:thm:edge-support-split"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -64289,7 +64289,7 @@
         "sections/finite_three_edges_update.tex:lem:three-update-planes",
         "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
         "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
-        "sections/finite_two_mark_single_block.tex:thm:two-mark-single-block"
+        "sections/finite_edge_support.tex:thm:edge-support-split"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -64605,8 +64605,7 @@
       "dependencies": [
         "sections/finite_two_mark_axis.tex:sec:finite-two-mark-axis",
         "sections/finite_three_edges_update.tex:lem:three-update-rank",
-        "sections/finite_two_mark_single_block.tex:thm:two-mark-single-block",
-        "sections/finite_three_edges_update.tex:lem:three-update-input"
+        "sections/finite_edge_support.tex:thm:edge-support-split"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -65183,6 +65182,94 @@
       },
       "verification": [
         "research/guides/finite-scalar-discriminant.md"
+      ]
+    },
+    {
+      "id": "EDGE-SUPPORT-LINES",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一辺と隣辺が階数1なら端の両不変直線条件が同値で固有値も一致する。",
+      "proof": "sections/finite_edge_support.tex:lem:edge-support-lines",
+      "dependencies": [
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Admissible pair without trisecants, marked XY, i of rank one."
+      },
+      "verification": [
+        "research/guides/finite-edge-support.md"
+      ]
+    },
+    {
+      "id": "EDGE-SUPPORT-SPLIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "三割線なしで隣にも印がある一辺の射影核は両端の一組解の直和で、各端が寄与する必要十分条件を決定。",
+      "proof": "sections/finite_edge_support.tex:thm:edge-support-split",
+      "dependencies": [
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
+        "sections/finite_edge_support.tex:lem:edge-support-lines"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Admissible pair without trisecants and a marked edge with at least one marked neighbor."
+      },
+      "verification": [
+        "research/guides/finite-edge-support.md"
+      ]
+    },
+    {
+      "id": "EDGE-SUPPORT-ISOLATED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "孤立した印での射影核は零または一次元で、一次元の条件は二直線の一致。",
+      "proof": "sections/finite_edge_support.tex:thm:edge-support-isolated",
+      "dependencies": [
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Admissible pair without trisecants and a marked edge with no marked neighbor."
+      },
+      "verification": [
+        "research/guides/finite-edge-support.md"
+      ]
+    },
+    {
+      "id": "EDGE-SUPPORT-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "各印のある辺で核次元は孤立なら9以下、他は8に一組解のある端の個数の二倍を加えた数以下。",
+      "proof": "sections/finite_edge_support.tex:cor:edge-support-bound",
+      "dependencies": [
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge",
+        "sections/finite_edge_support.tex:thm:edge-support-split",
+        "sections/finite_edge_support.tex:thm:edge-support-isolated"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Admissible pair without trisecants and any marked edge."
+      },
+      "verification": [
+        "research/guides/finite-edge-support.md"
+      ]
+    },
+    {
+      "id": "EDGE-SUPPORT-FAMILY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二段目と三割線禁止の範囲で孤立した印の射影核の次元が零から一へ跳ぶ族。",
+      "proof": "sections/finite_edge_support.tex:prop:edge-support-family",
+      "dependencies": [
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "sections/finite_edge_support.tex:thm:edge-support-isolated"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Identities on the base with invertibility and the two tests excluding trisecants only. No extension to a window asserted."
+      },
+      "verification": [
+        "research/guides/finite-edge-support.md"
       ]
     }
   ]
