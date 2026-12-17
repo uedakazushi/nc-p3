@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2662。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2663。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+可換窓近傍の全次数正則性を正次元の辺から証明。形式比較で六枝を分離し、一次交換子で五表示を回収した。例外型は一般一軌道。
+
+[一次交換子からの六枝の分離](../guides/polynomial-six-recovery.md)。
 
 発散零のJacobi式と可積分方程式をイデアルとして比較。共通因子を持つ部分は次元14,15,14の三成分で、交叉と対数型への包含を決定した。
 
