@@ -83,7 +83,7 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2571では八起点とスクリプト内の補助起点に次の83件を加える。
+数学版2572では八起点とスクリプト内の補助起点に次の83件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
 全719群721コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
@@ -557,12 +557,14 @@ if os.getenv('NC_P3_COMPARE'):
 節全体の拡張の直後に以下を続ける。全座標と固定通常分類に条件付で依存する結論と
 その周辺も探索するため、外部入力を含むこの枝を別にする。
 暗黙参照候補を含む閉包で循環と不足を検査し、
-本文まで広げても内部計算の追加は次の22群だけであることを照合する。
+本文まで広げても内部計算の追加は次の22群と転置不変な辺の曲面検査一群であることを照合する。
 有限部分の二成分の照合には verify_binary_failure_crossing、verify_finite_edge_residue、
 verify_finite_opposite_multiplicities、verify_finite_trisecant_trace を含める。
 中央対合から verify_finite_middle_pairing、一辺の判定から verify_edge_septic_contact を含める。
-全体は832群834コマンドである。新規実行又は記録との照合では
+全体は833群835コマンドである。新規実行又は記録との照合では
 環境変数 `NC_P3_POSITIVE` にこの22群専用の出力先を与える。
+転置不変な辺の一群には別の出力先を NC_P3_EDGE に指定する。
+[二対二の追加曲面](balanced-edge-surfaces.md)は同じ行列生成を別の空間で使い、上記の計画とは別に検査する。
 指定辺の降下の前提に verify_marked_edge_completion を含めた。
 成分群の上界からの追跡で verify_walsh_spectral_fibers を含めた。
 素な特殊化の検査は verify_quantum_parameter_cutoff を含む。
@@ -572,7 +574,7 @@ verify_finite_opposite_multiplicities、verify_finite_trisecant_trace を含め�
 外部検査器・固定 as4 出典の独立な検証状況は [BASELINE](../BASELINE.md) を参照。
 
 ```python
-roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES','GRADED-DOMINANT-FINITE','GRADED-POLYNOMIAL-JUMP','GRADED-INTERSECTION-IMAGE','GRADED-MOVING-ANCHORS','FINITE-FORWARD-CHECKS','FINITE-FORWARD-CONVERSE','FINITE-CROSSING-SECANTS','FINITE-EDGE-STAR','FINITE-EDGE-DOUBLE-STAR','CW-THREE-COORDINATES','INCIDENCE-GENERIC-PERIODS','CW-EXCHANGE-ENDS','EXCHANGE-MINUS-LIFTS','EXCHANGE-ZERO-LIFTS','EXCHANGE-ORDINARY-CLOSURE','CORNER-SHIFT-CLASSES','CORNER-ORDINARY-CONTACT','NEGATIVE-ORDINARY-DIVISORS','NEGATIVE-ORDINARY-TOTAL','PERIOD-CLOSURE-RESTRICTION','TACNODE-ORBITS','TACNODE-RIBBON-CLOSED','EMBEDDED-QUARTIC-CLOSURE','THIN-SCHEME-NINE','THIN-SQUARE-ZERO-PAIR','FLAG-LARGE-ORDERS','FIBRE-ORDER-TRICHOTOMY','LARGE-ORDER-MERGERS','LARGE-MERGER-TABLE','LARGE-MERGER-QUANTUM-LIFTS','LARGE-MERGER-TWO-LIFTS','LARGE-MERGER-ONE-LIFTS','CYCLIC-MIDDLE-RELATIVE','CYCLIC-MIDDLE-ONE','MIDDLE-ARROW-130','PAIR-QUOTIENT-DUALITY','PAIR-SIMPLE-CONICS','PAIR-PROFILE-PENCILS','PAIR-CLIFFORD-TABLE','PAIR-CLIFFORD-RECOVERY','TWO-MARK-ENUMERATION','TWO-MARK-QUARTIC-BOUND','REDUCED-EDGE-TEST','QUARTIC-PLANAR-SUPPORT','PLANAR-QUARTIC-MATCHING','FINITE-FROBENIUS-ONE-TEST','SCROLL-CURVE-CONTRACTION','GRAPH-FROBENIUS-SEVENTEEN','FINITE-TRACE-DIVISOR-TEST','FINITE-DIVISORIAL-CENTER','FINITE-THIN-NO-BASEPOINT','FINITE-THIN-TRACE-TWELVE','GRAPH-OPEN-TWELVE','EDGE-TWELVE-FINITE-MODEL','EDGE-POISSON-CONES','QUADRIC-IMAGE-CONDUCTOR','QUADRIC-QUANTUM-SUPPORT','QUADRIC-SUPPORT-IDEALS','QUADRIC-FOUR-INTERSECTION','FINITE-FOUR-CODIMENSION','FINITE-FAILURE-SIX','FINITE-SHORT-INCREASE','FINITE-EIGHT-TWO','FINITE-FAILURE-PURITY','FINITE-CYCLIC-EQUATIONS','FINITE-VOLUME-GRAPH','FINITE-SMITH-EXTRA','FINITE-PRODUCT-KERNEL','ORDINARY-TOP-PROJECTION','EDGE-ORBIT-BOUND','ORBIT-LINEAR-MINIMUM','ORDINARY-LINEAR-MINIMUM','POSITIVE-FIBRE-FIVE','PERIOD-MODALITY-SHARP']
+roots97=[*seeds,'GRADED-POSITIVE-FIBER-BASE','lem:four-unipotent-modality','COORDINATES-INCIDENCE','TEN-CLASS-COORDINATES','cor:ordinary-dimension-residual','ORDINARY-FIXED-CURVE-RESIDUAL','ORDINARY-NO-FIXED-CURVE','MINUS-TERNARY-RESIDUAL','MINUS-PROPORTIONAL-ONLY','ORDINARY-MAXIMAL-INTERNAL','MINIMAL-OPPOSITE-MINORS','TRANSPOSE-EDGE-SUM','TRANSPOSE-NORMAL','TRANSPOSE-UNION','RANK-SEVEN-GAP','MINIMAL-NORMAL-INCIDENCE','MINIMAL-RANK-BRANCHES','CUBIC-PI-CUTOFF','WALSH-PRIME-CENTER-CHECK','PI-CLOSED-ORBIT','DIHEDRAL-GENERIC-FIELD','GRADED-SOURCE-TOTALS','WALSH-MARK-SPLITTING','EIGHTH-STATIONARY-IMAGE','COMPONENT-FIBER-BOUND','prop:walsh-monomial-group','EDGE-QUADRATIC-FRAME','WALSH-OPPOSITE-FRAMES','GRADED-CHART-DEGREES','GRADED-DOMINANT-FINITE','GRADED-POLYNOMIAL-JUMP','GRADED-INTERSECTION-IMAGE','GRADED-MOVING-ANCHORS','FINITE-FORWARD-CHECKS','FINITE-FORWARD-CONVERSE','FINITE-CROSSING-SECANTS','FINITE-EDGE-STAR','FINITE-EDGE-DOUBLE-STAR','CW-THREE-COORDINATES','INCIDENCE-GENERIC-PERIODS','CW-EXCHANGE-ENDS','EXCHANGE-MINUS-LIFTS','EXCHANGE-ZERO-LIFTS','EXCHANGE-ORDINARY-CLOSURE','CORNER-SHIFT-CLASSES','CORNER-ORDINARY-CONTACT','NEGATIVE-ORDINARY-DIVISORS','NEGATIVE-ORDINARY-TOTAL','PERIOD-CLOSURE-RESTRICTION','TACNODE-ORBITS','TACNODE-RIBBON-CLOSED','EMBEDDED-QUARTIC-CLOSURE','THIN-SCHEME-NINE','THIN-SQUARE-ZERO-PAIR','FLAG-LARGE-ORDERS','FIBRE-ORDER-TRICHOTOMY','LARGE-ORDER-MERGERS','LARGE-MERGER-TABLE','LARGE-MERGER-QUANTUM-LIFTS','LARGE-MERGER-TWO-LIFTS','LARGE-MERGER-ONE-LIFTS','CYCLIC-MIDDLE-RELATIVE','CYCLIC-MIDDLE-ONE','MIDDLE-ARROW-130','PAIR-QUOTIENT-DUALITY','PAIR-SIMPLE-CONICS','PAIR-PROFILE-PENCILS','PAIR-CLIFFORD-TABLE','PAIR-CLIFFORD-RECOVERY','TWO-MARK-ENUMERATION','TWO-MARK-QUARTIC-BOUND','REDUCED-EDGE-TEST','QUARTIC-PLANAR-SUPPORT','PLANAR-QUARTIC-MATCHING','FINITE-FROBENIUS-ONE-TEST','SCROLL-CURVE-CONTRACTION','GRAPH-FROBENIUS-SEVENTEEN','FINITE-TRACE-DIVISOR-TEST','FINITE-DIVISORIAL-CENTER','FINITE-THIN-NO-BASEPOINT','FINITE-THIN-TRACE-TWELVE','GRAPH-OPEN-TWELVE','EDGE-TWELVE-FINITE-MODEL','EDGE-POISSON-CONES','QUADRIC-IMAGE-CONDUCTOR','QUADRIC-QUANTUM-SUPPORT','QUADRIC-SUPPORT-IDEALS','QUADRIC-FOUR-INTERSECTION','FINITE-FOUR-CODIMENSION','FINITE-FAILURE-SIX','FINITE-SHORT-INCREASE','FINITE-EIGHT-TWO','FINITE-FAILURE-PURITY','FINITE-CYCLIC-EQUATIONS','FINITE-VOLUME-GRAPH','FINITE-SMITH-EXTRA','FINITE-PRODUCT-KERNEL','ORDINARY-TOP-PROJECTION','EDGE-ORBIT-BOUND','ORBIT-LINEAR-MINIMUM','ORDINARY-LINEAR-MINIMUM','POSITIVE-FIBRE-FIVE','PERIOD-MODALITY-SHARP','PERIOD-TWO-DIVISOR-EXCESS']
 while True:
     r97,_,_=trace(ROOT,roots97,include_statements=True)
     assert not r97['summary']['cycle']
@@ -587,10 +589,13 @@ print(len(nodes97),r97['other_inputs'])
 p97=review_plan(roots97,extended=True)
 local97={k:c for k,c in p97.items() if k.startswith('verify_') and not k.startswith('verify_external_')}
 assert all(expanded[k]==c for k,c in local97.items() if k in expanded)
-new97={k:c for k,c in local97.items() if k not in expanded}
+edge72={'verify_transpose_edge_surfaces':[['computations/verify_transpose_edge_surfaces.py']]}
+assert all(local97[k]==c and k not in expanded for k,c in edge72.items())
+new97={k:c for k,c in local97.items() if k not in expanded and k not in edge72}
 assert digest(new97)=='a8299be6fbd2631ed27e8415e26abcef0ecb4540cd05733b088e0129bdac7c3d'
-all_jobs=expanded|new97
-assert digest(all_jobs)=='3d7f362208af6625e196ce9da23a7c67727bff889766fbe1fa5c69a1f58c6be6'
+all_jobs=expanded|new97|edge72
+assert digest(expanded|new97)=='3d7f362208af6625e196ce9da23a7c67727bff889766fbe1fa5c69a1f58c6be6'
+assert digest(all_jobs)=='bfae4be4e519baecdf850e721ce601c33439d068fcddb5ffa30a9541f387122a'
 assert not expand(roots97,set())
 if os.getenv('NC_P3_POSITIVE'):
     out97=Path(os.environ['NC_P3_POSITIVE']).resolve()
@@ -600,6 +605,14 @@ if os.getenv('NC_P3_POSITIVE'):
                         *[a for k in sorted(new97) for a in ('--only',k)]],check=True)
     assert readplan(out97)==new97
     print(check(new97,[out97]),replay_inputs.compare(ROOT,[out97]))
+if os.getenv('NC_P3_EDGE'):
+    out72=Path(os.environ['NC_P3_EDGE']).resolve()
+    if not out72.exists():
+        subprocess.run([sys.executable,'scripts/replay_classification.py','--extended',
+                        '--bind-sources','--run',str(out72),'PERIOD-TWO-DIVISOR-EXCESS',
+                        '--only','verify_transpose_edge_surfaces'],check=True)
+    assert readplan(out72)==edge72
+    print(check(edge72,[out72]),replay_inputs.compare(ROOT,[out72]))
 ```
 
 ## 三次元接点の反対階数と二次商
@@ -790,12 +803,12 @@ PY
 
 ## 再計算の入力と原稿の追加照合
 
-832群の all_jobs を作った後に続ける。計算とスクリプト等の2446ファイルの外にある
+833群の all_jobs を作った後に続ける。計算とスクリプト等の2446ファイルの外にある
 五次曲線の証明書もここで照合する。三つの原稿との比較は引数なしの通常計算に含まれず、
 [交叉の照合手順](incidence.md)の追加検査である。
 以下の静的探索は先頭の実行ファイルから computations 内の同名モジュールへの明示的な import を追う。
 動的な読込みや外部プログラムを全て記録するものではない。
-911ファイルで26通りの読込み候補がある。矩形の因子表の読込みは直接実行の分岐だけにあり、
+912ファイルで26通りの読込み候補がある。矩形の因子表の読込みは直接実行の分岐だけにあり、
 この計画では同モジュールの関数だけを使う。引数 CERT は同じ群の先行コマンドの出力である。
 五次曲線では四組の各86ピボット、交叉では空集合を除く131071部分集合まで確認する。
 

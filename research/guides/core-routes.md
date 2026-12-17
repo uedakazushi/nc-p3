@@ -33,6 +33,7 @@
 [13](../../sections/class_coordinates.tex) が通常類の全逆像も含む共通の座標表示を与える。
 通常側の最大次元と最大成分数を使う場合は [内部証明](../../sections/minus_proportional_exclusion.tex) を併用する。
 [正次元部分の五母数上界](positive-inertia-five.md)を使うと周期別の代表次元も内部で決まる。
+[一辺の対合の三曲面](balanced-edge-surfaces.md)で非自明な有限安定群を含む上界も得る。
 固定as4での通常成分の全内訳の照合はこの経路の外にある。
 
 ## 再現

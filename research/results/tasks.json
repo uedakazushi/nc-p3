@@ -7,21 +7,21 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "主分類の全点判定に至る依存を再点検し、正次元部分と有限安定群部分の境界を分離する。周期二で十四母数に達する候補は反転成分とWalsh成分内の素因子のみ。"
+      "next_action": "Walsh成分で周期二の素因子が存在するかを調べる。四辺有限なら両反対非同定かつ巡回四次商が25以上。正次元の点対応の場合はこの評価を仮定せず別に扱う。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "主分類の全点判定に至る依存を再点検し、正次元部分と有限安定群部分の境界を分離する。周期二で十四母数に達する候補は反転成分とWalsh成分内の素因子のみ。"
+      "next_action": "Walsh成分で周期二の素因子が存在するかを調べる。四辺有限なら両反対非同定かつ巡回四次商が25以上。正次元の点対応の場合はこの評価を仮定せず別に扱う。"
     },
     {
       "id": "AS4-IMAGE-013",
       "priority": 3,
       "status": "period_one_spectrum_and_fibre_review",
       "objective": "標準14641型graded分類の利用可能な固定入力から、Φの像である最小周期1部分をindexed同型で整理する。自己同型twist係数を除いた被覆と、異なる係数族・全特殊値での重複判定を別々に証明する。",
-      "next_action": "主分類の全点判定に至る依存を再点検し、正次元部分と有限安定群部分の境界を分離する。周期二で十四母数に達する候補は反転成分とWalsh成分内の素因子のみ。"
+      "next_action": "Walsh成分で周期二の素因子が存在するかを調べる。四辺有限なら両反対非同定かつ巡回四次商が25以上。正次元の点対応の場合はこの評価を仮定せず別に扱う。"
     },
     {
       "id": "AS4-FIBERS-012",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "主分類の全点判定に至る依存を再点検し、正次元部分と有限安定群部分の境界を分離する。周期二で十四母数に達する候補は反転成分とWalsh成分内の素因子のみ。",
+    "immediate_next_action": "Walsh成分で周期二の素因子が存在するかを調べる。四辺有限なら両反対非同定かつ巡回四次商が25以上。正次元の点対応の場合はこの評価を仮定せず別に扱う。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "正次元の添字安定群を持つ類は引戻し成分の外で五母数以下。通常逆像が一次元の底も五母数以下。周期別の最大母数9・14・15を通常成分表なしで証明。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "非自明な射影安定群を持つ全添字保持類は十三母数以下。Walsh成分の周期二の十四母数候補は一般に自明な安定群を持ち、四辺有限なら巡回四次商が二十五次元以上。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,35 +267,31 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "主分類の全点判定に至る依存を再点検し、正次元部分と有限安定群部分の境界を分離する。周期二で十四母数に達する候補は反転成分とWalsh成分内の素因子のみ。",
+      "first_action": "Walsh成分で周期二の素因子が存在するかを調べる。四辺有限なら両反対非同定かつ巡回四次商が25以上。正次元の点対応の場合はこの評価を仮定せず別に扱う。",
       "seed_sources": [
         {
-          "path": "sections/positive_inertia_five.tex",
-          "label": "lem:middle-four-inertia"
+          "path": "sections/nontrivial_inertia.tex",
+          "label": "lem:balanced-edge-surfaces"
         },
         {
-          "path": "sections/positive_inertia_five.tex",
-          "label": "thm:positive-inertia-five"
+          "path": "sections/nontrivial_inertia.tex",
+          "label": "thm:nontrivial-inertia-thirteen"
         },
         {
-          "path": "sections/positive_inertia_five.tex",
-          "label": "cor:positive-fibre-five"
+          "path": "sections/nontrivial_inertia.tex",
+          "label": "cor:period-two-divisor-excess"
+        },
+        {
+          "path": "sections/finite_generic_edge_stabilizer.tex",
+          "label": "lem:balanced-edge-pencil"
+        },
+        {
+          "path": "sections/finite_generic_edge_stabilizer.tex",
+          "label": "thm:finite-generic-half-turn-excess"
         },
         {
           "path": "sections/graded_period_modality.tex",
           "label": "thm:period-modality-sharp"
-        },
-        {
-          "path": "sections/graded_positive_modality.tex",
-          "label": "thm:graded-positive-nine"
-        },
-        {
-          "path": "sections/orbit_degree_bounds.tex",
-          "label": "thm:ordinary-top-projection"
-        },
-        {
-          "path": "sections/edge_twelve_quotient.tex",
-          "label": "thm:edge-twelve-universal"
         }
       ],
       "assumptions": [
@@ -305,8 +301,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "正次元の添字安定群を持つ類は引戻し成分の外で五母数以下。通常逆像が一次元の底も五母数以下。周期別の最大母数9・14・15を通常成分表なしで証明。",
-      "verification": "中央二重の混合切断、零交互語での三次の指標と交換行列、単冪二型の可積分条件、全一移動の相対次元、通常最大成分の内部証明と周期別の等号を点検。",
+      "dependency_state": "非自明な射影安定群を持つ全添字保持類は十三母数以下。Walsh成分の周期二の十四母数候補は一般に自明な安定群を持ち、四辺有限なら巡回四次商が二十五次元以上。",
+      "verification": "三つのSchubert曲面上の圧縮行列、補間と終結式、固有値分割、閉条件の特殊化、安定群の一辺への制限、二移動の固定表示と四次評価を点検。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
