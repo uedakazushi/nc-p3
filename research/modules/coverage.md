@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2531。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2532。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限四辺で接次元三の点があれば全通常表示の線型中山位数は最大28。12超は通常十四類、添字五類。最大値の窓は局所二乗零指標の二類。
+
+[旗の大位数](../../sections/flag_large_orders.tex)。
 
 有限辺Walsh通常四次で薄い指標の局所二乗零像は量子三角形の二類に限る。中心は共通のKlein四次式型で指標像は唯一の三重点の一次近傍。各々の通常表示は五類。
 
