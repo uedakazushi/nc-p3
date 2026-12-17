@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2619。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2620。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+通常量子像の非正規点は三文字の交換係数が一致する曲線全体である。導手はこの曲線を被約に切り出し、可換点に尖点を持つ。
+
+[通常量子像の非正規曲線と導手](../guides/quantum-graded-conductor.md)。
 
 通常量子像の正規化から面値と中山スペクトルへの有限射は次数384、ガロア閉包の次数は147456。全局所長、総長、平坦域を決定し、四位置の可換点では正規化の有無による長さの差を算出した。
 
