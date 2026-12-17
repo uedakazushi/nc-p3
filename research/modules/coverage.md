@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2660。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2661。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+中心一次拡大に必要な巡回三生成商の正則性を、特異点でのPBW基底と滑らかな場合の三係数表示から直接示す。Hesse族の不変量も同じ規約で計算した。
+
+[巡回三生成商の正則性とHesse族](../guides/cyclic-ternary-input.md)。
 
 有限窓の通常表示を全て回収する。射影安定群が正次元なら空、単点、単点と一直線、二点と二直線の四通りで、真の中山と射影graded自己同型群を決定。中央二重型で通常twistの直径は4。
 
