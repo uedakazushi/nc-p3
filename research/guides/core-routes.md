@@ -1,7 +1,7 @@
 # 十七成分と全点分類の証明を検査する順序
 
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
-三つの判定の入口はそれぞれ異なる。[被約有限辺](reduced-edge-rigidity.md)は全始点で四次経路次元35となる。[二印の補完核](two-mark-completion.md)は全次数ASを使わずに隣接二組から残りを復元する。被約二十点での[二印の比較](two-mark-stabilizer.md)は個別の同型と一移動に使える。
+三つの判定の入口はそれぞれ異なる。[接方向と五関係](infinitesimal-edge-rigidity.md)で四次余剰の候補を絞れる。[被約有限辺](reduced-edge-rigidity.md)は全始点で四次経路次元35となる。[二印の補完核](two-mark-completion.md)は全次数ASを使わずに隣接二組から残りを復元する。被約二十点での[二印の比較](two-mark-stabilizer.md)は個別の同型と一移動に使える。
 
 * **候補の認識**では [0](../../sections/frobenius_tensor.tex) の三条件で標準有限Frobenius四窓を復元する。ここではまだ全次数の正則性を得ない。
   ASなら [1](../../sections/all_as_semistability.tex) により両側評価の階数が3以上である。

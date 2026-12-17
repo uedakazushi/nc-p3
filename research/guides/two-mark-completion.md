@@ -1,6 +1,6 @@
 # 許容二印と四次の補完核
 
-被約な二十点では[射影による一辺復元](reduced-edge-rigidity.md)で四次経路次元は35となる。
+[被約二十点](reduced-edge-rigidity.md)に加え、他の点が非被約でも許容組があれば[五関係の比較](infinitesimal-edge-rigidity.md)で四次経路次元は35となる。
 
 [線型補完](../../sections/finite_two_simple_marks.tex)では位置0,1の G,Q を固定し、
 残り二組のスカラーを左上で消す。四変数は F の q での右下ブロックである。
