@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2590。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2591。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全通常成分の良い商から添字付き像と中山スペクトル像の直積へ有限全射を得た。正規化は有限被覆とトーラスの積の有限群商。添字付きAS域の上で通常の二つの射影境界は同じ極を検出し、そこへ達する通常成分は63個。
+
+[全通常成分のスペクトルとの直積](../guides/graded-spectral-products.md)。
 
 純平方安定域の全通常六関係の射影閉包を決定。二通常曲面は正規で一つの通常二重点を共有し交叉は被約。反転型の四端は別々で、最高直線の射影商との有理対応はどちら向きにも全域に延びない。
 
