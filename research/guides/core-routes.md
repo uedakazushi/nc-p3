@@ -128,11 +128,13 @@
 
 [一つの零重みと四次条件の縮約](finite-opposite-trace-span.md)で八次元の錐から一重消滅を排除する。
 
-[全辺可逆な二印と非零重みの排除](finite-invertible-trace-span.md)では二縮約の階数上界までの入力で重みの消滅を導く。
+[全辺可逆な二印と非零重みの排除](finite-invertible-trace-span.md)では八次元の錐からスカラー入力と判別式を使い重みの消滅を導く。
 
 [階数一交換子と等方直線](finite-rank-one-contraction.md)で交換子の階数一を二縮約の上界に先立って排除する。
 
 [スカラー入力と三つの冪零行列](finite-scalar-polarization.md)で全辺可逆な組の可換性を八次元の錐から得る。
+
+[共通スカラー四積の判別式](finite-scalar-discriminant.md)で核八次元以上の底を18次元以下に抑える。
 
 [主原稿と台帳の参照網](manuscript-links.md)で、無標識の系も含めた検査を再実行できる。
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。

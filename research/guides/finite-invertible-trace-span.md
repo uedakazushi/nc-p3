@@ -1,8 +1,8 @@
 # 全辺可逆な二印と非零重みの排除
 
-[主原稿](../../sections/finite_invertible_trace_span.tex)。[一重消滅を排除する系](finite-opposite-trace-span.md)と二縮約の階数上界を合わせる。非零の組に限り底次元20に矛盾することで九次元下界を得る。スカラー入力の極化には縮約の線型包が一次元以下であることが必要である。二次元の場合はこの操作からスカラー値は従わない。
+[主原稿](../../sections/finite_invertible_trace_span.tex)。[一重消滅を排除する系](finite-opposite-trace-span.md)と[三つの冪零方向](finite-scalar-polarization.md)を合わせる。非零の組に限り[判別式の評価](finite-scalar-discriminant.md)で九次元下界を得る。スカラー入力の極化には縮約の線型包が一次元以下であることが必要である。二次元の場合はこの操作からスカラー値は従わない。
 
-[参照網](manuscript-links.md)で gather(['cor:invertible-span-vanishing']) を調べる。thm:two-mark-small-traces、thm:two-mark-minimal-twenty、thm:two-mark-eight を使う。一律の下界 thm:two-mark-nine と従来の零重み定理は経由しない。
+[参照網](manuscript-links.md)で gather(['cor:invertible-span-vanishing']) を調べる。thm:two-mark-eight を使う。thm:two-mark-small-traces、thm:two-mark-minimal-twenty、一律の下界 thm:two-mark-nine と従来の零重み定理は経由しない。
 
 行列式の[両端の係数](../../sections/finite_two_mark_scalar_pencil.tex)ではスカラー四積を入力とする。三重線型形式を直接作り、巡回作用を求める。TWO-MARK-SCALAR-ENDPOINTS の依存先から、スカラー性を結論とする定理と三次形式の次元評価を除いた。補題の主張は変えていない。
 

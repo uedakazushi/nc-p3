@@ -64917,16 +64917,13 @@
         "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-all-spectra",
         "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
         "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
-        "sections/finite_two_mark_cycle.tex:thm:two-mark-eight",
-        "sections/finite_invertible_trace_span.tex:thm:invertible-span-symmetry",
-        "sections/finite_two_mark_injective_zero.tex:thm:two-mark-small-traces",
+        "sections/finite_scalar_polarization.tex:cor:scalar-polarization-commute",
         "sections/finite_two_mark_singular_base.tex:lem:two-mark-singular-centralizer",
         "sections/finite_two_mark_singular_base.tex:thm:two-mark-smooth-base",
         "sections/finite_two_mark_axis.tex:cor:two-mark-axis-test",
         "sections/finite_two_mark_scalar_weight.tex:lem:two-mark-double-ratio",
         "sections/finite_two_mark_axis.tex:thm:two-mark-axis-extension",
-        "sections/finite_two_mark_pair_plane.tex:thm:two-mark-minimal-twenty",
-        "sections/finite_invertible_trace_span.tex:lem:invertible-span-eightfold"
+        "sections/finite_scalar_discriminant.tex:cor:scalar-discriminant-nine"
       ],
       "dependency_review": {
         "date": "2026-12-12",
@@ -65112,6 +65109,80 @@
       },
       "verification": [
         "research/guides/finite-scalar-polarization.md"
+      ]
+    },
+    {
+      "id": "SCALAR-DISCRIMINANT-UNIT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "u=I で四乗根の最高係数は二つの交代成分の積を det r で割ったものの負。",
+      "proof": "sections/finite_scalar_discriminant.tex:lem:scalar-discriminant-unit",
+      "dependencies": [
+        "sections/finite_two_mark_zero_weight.tex:lem:two-mark-scalar-middle",
+        "sections/finite_two_mark_product_lines.tex:lem:two-mark-flag-lines",
+        "sections/finite_two_mark_scalar_pencil.tex:lem:two-mark-scalar-endpoints",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All edges invertible, four equal scalar products, u the identity. Sign of the fourth root as in the middle coefficient lemma."
+      },
+      "verification": [
+        "research/guides/finite-scalar-discriminant.md"
+      ]
+    },
+    {
+      "id": "SCALAR-DISCRIMINANT-REDUCED",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "定数係数非零では四乗根を二次式として取った判別式は重複因子を持たない。",
+      "proof": "sections/finite_scalar_discriminant.tex:lem:scalar-discriminant-reduced",
+      "dependencies": [
+        "sections/finite_scalar_discriminant.tex:lem:scalar-discriminant-unit"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Same coordinates with nonzero constant term. Discriminant taken in the scalar parameter lambda."
+      },
+      "verification": [
+        "research/guides/finite-scalar-discriminant.md"
+      ]
+    },
+    {
+      "id": "SCALAR-DISCRIMINANT-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全辺可逆で共通スカラー四積なら核次元八以上の底は次元18以下。",
+      "proof": "sections/finite_scalar_discriminant.tex:thm:scalar-discriminant-bound",
+      "dependencies": [
+        "sections/finite_invertible_trace_span.tex:lem:invertible-span-eightfold",
+        "sections/finite_two_mark_scalar_pencil.tex:lem:two-mark-scalar-endpoints",
+        "sections/finite_scalar_discriminant.tex:lem:scalar-discriminant-unit",
+        "sections/finite_scalar_discriminant.tex:lem:scalar-discriminant-reduced"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Invertible edges, four equal scalar products and kernel dimension at least eight, including scalar vertices, repeated eigenvalues and proportional pairs."
+      },
+      "verification": [
+        "research/guides/finite-scalar-discriminant.md"
+      ]
+    },
+    {
+      "id": "SCALAR-DISCRIMINANT-NINE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "未知成分で全辺可逆かつ四積が共通スカラーなら核次元は 9+l 以上。",
+      "proof": "sections/finite_scalar_discriminant.tex:cor:scalar-discriminant-nine",
+      "dependencies": [
+        "sections/finite_two_mark_cycle.tex:thm:two-mark-eight",
+        "sections/finite_scalar_discriminant.tex:thm:scalar-discriminant-bound",
+        "sections/finite_two_mark_quadrics.tex:thm:two-mark-projective-cone",
+        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Admissible pair on a hypothetical generic finite asymmetric AS component other than Walsh with invertible edges and four equal scalar products."
+      },
+      "verification": [
+        "research/guides/finite-scalar-discriminant.md"
       ]
     }
   ]

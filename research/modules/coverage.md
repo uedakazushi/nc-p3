@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2649。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2650。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+共通スカラー四積で四乗根の最高係数を決定し、核八次元以上の底を18次元以下に縮めた。八次元の錐から非零重みを排除する別証は底次元20の等号定理と二縮約の一般階数上界を使わない。
+
+[共通スカラー四積の判別式](../guides/finite-scalar-discriminant.md)。
 
 全辺可逆、三段目の核八次元、四次条件の二次部分が定数二項の包に入る底では階数一交換子は存在せず、可逆な交換子では対応する縮約が零。未知成分での可換性は八次元の錐から従う。
 

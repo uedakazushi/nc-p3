@@ -1,0 +1,159 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{共通スカラー四積における判別式の既約因子}
+\label{sec:finite-scalar-discriminant}
+
+全辺可逆な底で四積が同じスカラー行列とする。
+定理\ref{thm:two-simple-normal-base}と
+補題\ref{lem:two-mark-scalar-endpoints}の座標で
+$u=I,\ \lambda\ne0,1$ とする。可逆な二つの可換対を
+\[
+    A=aI+xU,\quad B=bI+yU,\quad C=cI+zV,\quad D=d_0 I+wV
+\]
+とし $U,V$ を跡零とする。記号を
+\[
+\begin{aligned}
+ \theta&=\operatorname{tr}(V(U-rU^tr^{-1})),&
+ \rho&=bx-ay,&\sigma&=d_0z-cw,\\
+ L&=\epsilon(B r A^t),& M_*&=\epsilon(D r^t C^t)
+\end{aligned}
+\]
+と置く。$\epsilon$ は右上から左下を引く写像である。
+
+\begin{lemma}[最高係数の単元]\label{lem:scalar-discriminant-unit}
+補題\ref{lem:two-mark-scalar-middle}の四乗根は
+\[
+   q=q_0-\lambda(q_0+\rho\sigma\theta)+\lambda^2\kappa L M_*,
+   \qquad q_0=xyzw\theta^2 ,
+\tag{1}
+\]
+ただし $\kappa=-1/\det r$ である。
+\end{lemma}
+\begin{proof}
+$H=B^{-1}r^t A^{-t},\ J=-D^{-1}r C^{-t}$ にそれぞれ $AB,CD$ による
+合同変換を施すと $A r^t B^t,-C r D^t$ を得る。
+従って同補題から $\kappa$ はパラメータ環で可逆である。
+この環は多項式環で $\det r$ と四頂点の行列式を逆にしたものである。
+各頂点の行列式は既約である。例えば
+$a^2+x^2\det U$ で $-\det U$ は三変数の階数3の二次式で平方でない。
+補題\ref{lem:two-mark-flag-lines}の倍率計算で $q^4$ は各頂点について
+四次斉次なので $q$ は各頂点について一次斉次である。
+従って $\kappa$ は各頂点について零次で、定数倍を除いて $\det r$ の整数冪である。
+
+$r$ を $t_0$ 倍すれば $h,k$ は $t_0$ 倍、$f,l$ は逆倍率になる。
+補題\ref{lem:two-mark-scalar-endpoints}の (3) で $X,Y$ を $t_0$ 倍すると
+第三、第四組だけが $t_0$ 倍になるので行列式は不変である。
+$q_0$ は変わらないので $q$ も不変であり、
+$LM_*$ の次数から $\kappa$ の冪は $-1$ である。
+
+定数は $A=B=r=I+e_{12},\ C=D=I+e_{21},\ \lambda=2$ で決める。
+$U=e_{12},\ V=e_{21},\ x=y=z=w=1$ とすれば
+$\theta=2,\ \rho=\sigma=0,\ L=1,\ M_*=-1$ である。
+三段目の非零解は
+\[
+\begin{gathered}
+ X_x=x_1 I/2,\qquad
+ Y_y=y_2(e_{11}+e_{12}),\qquad T_t=t_2(e_{11}+e_{12}),\\
+ Z_z=(z_1+z_2)(e_{11}+e_{12}-e_{22}) .
+\end{gathered}
+\]
+ここだけ下添字の文字は法方向を表す。実際
+$g=A,\ h=B^{-1}r^t,\ j=2C,\ k=-D^{-1}r,\ l=2(BA)^t r^{-1}D$ と
+定理\ref{thm:two-simple-block-products}の $m,i,f$ を代入して確かめられる。
+ゆえに $0=q(2)=-4-4\kappa$ である。
+以下の次元評価では定数が非零であれば十分である。
+\end{proof}
+
+\begin{lemma}[定数係数が非零の部分]\label{lem:scalar-discriminant-reduced}
+$q_0\ne0$ で $q$ の $\lambda$ に関する判別式は重複因子を持たない。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:scalar-discriminant-unit}により各頂点を倍率で動かして
+$x=y=z=w=1$ としてよい。$b=a+\rho,\ d_0=c+\sigma$ とする。
+単元 $\theta^2$ を除いて判別式は
+\[
+                   F=(\theta+\rho\sigma)^2-4\kappa L M_*
+\tag{2}
+\]
+となる。頂点行列式の局所化前に、$a$ の二次式として考える。
+最高係数は $-4\kappa\epsilon(r)M_*$ である。
+全係数を割る素因子は $\epsilon(r)$ または $M_*$ を割る。
+後者なら $(\theta+\rho\sigma)^2$ を割るが、$M_*$ は $\rho$ を含まず
+$\theta$ は可逆なので不可能である。前者も不可能である。
+$r=I,\ \rho=\sigma=0$ なら $F=\theta^2$ であり、
+$U=e_{12},\ V=e_{21}$ で $\theta=1$ だからである。
+
+さらに $a$ 以外の変数の関数体上で二重根を持たない。
+$\rho=\sigma=0$ にすると $L=\epsilon(r)\det A,\ M_*=-\epsilon(r)\det C$ となる。
+$U=e_{12}$ として $r$ を一般に取り、$V,c$ も一般なら
+$\epsilon(r)\theta\det C\ne0$ である。従って $F$ は非零定数と
+$a^2$ の非零倍の和になる。これで原始性と分離性が従う。
+\end{proof}
+
+\begin{theorem}[八次元以上の核の十八次元上界]\label{thm:scalar-discriminant-bound}
+全辺可逆で四積が同じスカラー行列の底で、三段目の核次元が8以上の部分は
+次元18以下である。特に補題\ref{lem:invertible-span-eightfold}の上界を一つ下げられる。
+\end{theorem}
+\begin{proof}
+$u$ の四自由度を含めて底は $4+4+6+6+1=21$ 次元である。
+規格化後の議論で余次元3を得ればよい。
+一組が両方ともスカラーならそれだけで四つ落ちる。
+それ以外は上のパラメータ表示で $U,V$ が各々倍率だけの自由度を持つので
+この表示で数えられる。補題\ref{lem:two-mark-scalar-endpoints}と
+補題\ref{lem:scalar-discriminant-unit}から行列式は単元を除き $q^4$ である。
+核次元8以上なら行列式は八重以上に消えるので
+$q=0,\ dq=0$ が全変数について成立する。
+
+\paragraph{$q_0\ne0$}
+$\lambda$ は二重根で、最高係数は非零である。
+平方完成から判別式とその微分がともに零となる。
+補題\ref{lem:scalar-discriminant-reduced}より標数零の滑らかなパラメータ空間で
+この条件は $\lambda$ を除いた底で余次元2以上である。
+$\lambda$ 自身も決まる。
+
+\paragraph{$q_0=0,\ \theta\ne0$}
+$\lambda\ne0$ で二重根なので三係数は全て零である。
+例えば $x=0$ なら $ay\ne0$ で $\sigma=0$、すなわち $C,D$ は比例する。
+この二条件の下でも $LM_*=0$ はさらに一条件である。
+実際、$M_*$ は可逆な倍率を除き $\epsilon(r)$ で、
+$L$ も可逆な二頂点を固定すると $r$ の非零一次式である。
+他の三つのうち一つが零になる場合も、同じ組の残る頂点が非スカラーなので
+他方の対の比例と $LM_*=0$ が必要である。
+
+\paragraph{$\theta=0$}
+この場合 $LM_*=0$ である。まず $L=M_*=0$ なら、
+$r$ が非対称のときは $\theta=0$ に加えて独立な二条件を得る。
+実際 $L,M_*$ は別々の頂点係数群に属し、$ab,cd_0$ の係数が非零である。
+$r$ が対称ならそれと $\theta=0$ で既に二条件となる。
+実際 $r=I$ で上の例から $\theta$ は恒等零でない。
+さらに $Ur=rU^t$ なら $Vr=rV^t$ も調べる。
+両方成立すれば固定した対称 $r$ の下で $U,V$ に各一条件で十分である。
+少なくとも一方が成立しなければ、対応する $L$ または $M_*$ が
+頂点係数について非零多項式であり、もう一条件を得る。
+これは例えば $L$ の $ay$ の係数が $\epsilon(Ur)$ であることから分かる。
+
+一方だけ零なら $\theta=0$ とその一方の零で二条件である。
+$r$ が対称なら既に上の二条件を使い、非対称なら $ab,cd_0$ の係数を使う。
+$\kappa LM_*$ の微分は $r$ を動かすだけでも非零である。
+$dq_0=0$ なので残る微分条件
+\[
+              \lambda\,d(\kappa LM_*)=\rho\sigma\,d\theta
+\]
+から $\lambda$ は高々一通りである。これで全場合を尽くす。
+\end{proof}
+
+\begin{corollary}[スカラー四積での局所下界]\label{cor:scalar-discriminant-nine}
+未知の一般有限非対称AS成分の幾何学的一般点で、
+許容二印が全辺可逆で四積が同じスカラー行列なら $d\ge9+l$ である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:two-mark-eight}より $d\ge8+l$ であるから
+定理\ref{thm:scalar-discriminant-bound}で底の像は次元18以下である。
+$V_1+V_2\ne0$ なら定理\ref{thm:two-mark-projective-cone}で結論を得る。
+和が零なら補題\ref{lem:two-mark-scaling}の倍率を使う。
+$V_1$ は全辺可逆なので非零であり、和が零になる倍率は一つだけである。
+従って倍率を加えれば像次元は一つ増す。
+倍率は $A,g,h$ を同じ倍率で動かし、$j,C,D,l,B$ を固定するので、
+定理\ref{thm:two-simple-normal-base}の $u,v,u',v'$ も四積も不変で、
+核次元も変わらない。よって元の像は次元17以下であり、
+再び定理\ref{thm:two-mark-projective-cone}で結論を得る。
+\end{proof}
