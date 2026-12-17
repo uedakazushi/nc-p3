@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2655。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2656。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二印の一般表示で四積を同時に拡大縮小すると、絡み合いと倍率の二次数 (4,4) の曲線ができる。二節点だけを持ち、正規化は種数7。四次鉛筆は被約三点で、それぞれ二十の単純分岐値と対称群 S4 を持つ。
+
+[同時倍率の曲線の三つの四次鉛筆](../guides/finite-radial-pencils.md)。
 
 一重消滅の底の上界を核次元に応じて23、22、21、20とし、四段目までの全解を25次元以下とした。Walsh成分の一般点の全許容二印で八ブロックが可逆となる。
 
