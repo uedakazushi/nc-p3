@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2582。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2583。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一般点がASで指定の四次中心四元による商が有限な離散付値環の族では、長さ10までの完全性から十六行列式の付値が始点に依存せず二係数で決まる。四階差分をTorの外積の分割から導き、次数2752の方程式と比較。
+
+[十六行列式の消滅位数](../guides/central-determinant-orders.md)。
 
 五つのホモトピーから四始点・四剰余の経路加群を一括表示。四辺有限で双対barが内部次数8まで通り各隅に単射な四次中心五空間を指定すると、一行列の可逆性でAS性と方向商有限性を同時判定できる。WalshのAS点では各行列の余核次元が中心像の特異点を検出する。
 
