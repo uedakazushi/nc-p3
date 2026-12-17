@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2616。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2617。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全十七成分で通常商の各被約ファイバーは正規で、二次元以下では滑らか。特異点は三次元の量子表示でのみ生じ、二種類の曲面特異点と直線の積、および四巡回の商の計三型で尽くされる。
+
+[通常商の全被約ファイバーの特異点](../guides/graded-fibre-singularities.md)。
 
 十七成分の安定域で通常商の忘却射は有限。任意の既約部分で通常類の合流と到達不能な類を有限群から決定し、全ファイバーの局所環は固定部分を定めた後で五百七十五次までの計算に帰着した。
 
