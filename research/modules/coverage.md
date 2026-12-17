@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2539。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2540。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四次中心切断の二矢商で点を持つ二次元の尾を薄い拡大の線型系で分類。Clifford型では非被約な直線スキームからも添字保持類を復元し、吹き上げの滑らかさを点対応で判定した。
+
+[薄い拡大と復元](../../sections/pair_point_extensions.tex)。
 
 斉次中心四元で有限に切れる標準AS窓で二本の矢の商の五つの次元列を四次までで判定し、二次元の尾の左右双対と、四次中心切断で点を持たない場合の単純加群との対応を得た。
 
