@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2679。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2680。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+十七成分の一般の純次数と二枠軌道次数を全決定。純次数一、二では通過成分はWalshと反転に限られ、三ではさらにR(1,3)だけが候補となる。
+
+[十七成分の一般辺の次数表](../guides/edge-generic-degrees.md)。
 
 外の二枠の軌道次数を全十五値に決定し、全ての標準AS実現例を提示。平面に沿う残余を四つの二次式で表し、第四式を落とすと誤る例を明示。
 

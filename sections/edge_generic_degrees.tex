@@ -1,0 +1,130 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{十七成分における一般の軌道次数}
+\label{sec:edge-generic-degrees}
+
+\begin{lemma}[例外成分と二つの Bell 成分の一般辺]
+\label{lem:edge-three-sixths}
+$E(3)$、Bell 片側反転成分、Bell 追加単純成分では、一般の点スキームは
+一次元で純曲線の次数は6である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:exceptional-four-orbits}と命題\ref{prop:exceptional-four-graphs}の
+三辺の場合、定理\ref{thm:split-line-component-incidence}と
+定理\ref{thm:mixed-bell-all-shifts}の係数表、
+定理\ref{thm:extra-simple-all-regular}の追加表示をこの順に使う。
+片側反転では $\iota a$ を不定元に取り直す。追加表示は
+$(1,-\iota a,\iota,a),\ L=ED_0$ とし、$a$ を不定元に取る。
+これは定理\ref{thm:split-simple-surface}で $b$ を非定数に動かす。
+三つの係数体は順に $\mathbb Q,\mathbb Q(a),\mathbb Q(\iota)(a)$ である。
+
+一辺の評価行列の十五個の最大小行列式で四変数多項式環を割り、
+Hilbert 級数に $(1-h)^2$ を掛ける。結果は最初の二つで
+\[
+          1+2h+3h^2+4h^3-8h^4+4h^5 ,
+\]
+最後の一つで
+\[
+          1+2h+3h^2+4h^3-7h^4+2h^5+h^6 .
+\]
+\path{research/guides/edge-generic-degrees.md} に計算を収録した。
+Bell の二表示では第一切断の列空間を取り六関係を得る。
+斉次 Gröbner 基底の先頭単項式の倍数を包除し、全次数の級数を計算する。
+無関係イデアルに関する飽和では有限長しか変わらず、各分子の1での値は6なので、
+射影スキームは一次元で次数6である。一般点についての計算であり、
+特殊な数値での次数から一般の次数を推定する操作はない。
+\end{proof}
+
+\begin{theorem}[一般の点曲線と二枠軌道]
+\label{thm:edge-generic-degrees}
+定理\ref{thm:global-component-parameters}の十七成分の一般の点スキームは
+有限または一次元である。有限のとき $d=0$、一次元なら純次数を $d$ とする。
+表の全行で、定理\ref{thm:edge-degree-spectrum}の $(m,r)$ は $(0,d)$ である。
+\[
+\begin{array}{c|l|r}
+ d &\text{成分}&e\\\hline
+ 0 & \mathcal W,\ \mathcal B&150752000\\
+ 3 & R(1,3)&145421552\\
+ 4 & R(2,2),\ \mathcal C_-&143644736\\
+ 5 & L(1,1,2),\ \text{孤立split},\ \mathcal C_{\rm op}^{\pm}&141867920\\
+ 6 & L(1,1,1,1),\ E(3),\ \text{Bell片側反転},\
+       \text{Bell追加単純},\ \mathcal I_{3,1}^{\pm}&140091104\\
+ 7 & S(2,3),\ \mathcal C_{65}&138314288
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+系\ref{cor:graph-open-edge-quotient}から最初の二成分は有限である。
+四次の行は補題\ref{lem:polynomial-six-models}の第一の族と
+補題\ref{lem:sk-four-pencil}、定理\ref{thm:negative-component-elliptic-graph}による。
+孤立splitは系\ref{cor:isolated-split-point-scheme}の五直線で、
+$\mathcal C_{65}$ は定理\ref{thm:septic-component-closure}の七次である。
+
+\paragraph{多項式窓を通る残りの族}
+補題\ref{lem:polynomial-six-models}の第二の族では中心文字 $z$ が
+非零のところは対角で $\partial_i g=0$ の三式になる。
+一般の $g$ では $g(0,X)$ が滑らかな三次曲線を与えるので、
+この三式は無限遠に共通零点を持たず、有限である。
+$z=0$ の三関係の評価行列式は三次で恒等的に零ではない。
+例えば $g(0,X)$ を三立方の和に取れば、座標点で行列は可逆となる。
+さらに商の点対は対角にならない。対角なら三つの偏導関数が消えるからである。
+従って中心三式から両側の高さが局所的に零と決まり、
+グラフ条件から三次行列式がそのまま射影像を定める。
+
+第三の族では三文字 $X$ が可換なので、$X\ne0$ で両側の $X$ を揃えると
+$D(X)$ が $X$ に比例することが条件で、高さの差は一意である。
+一般の二次場ではそのような方向は単純な七点である。
+実際、三座標を各々平方する場では非零座標を全て1とした七方向で、
+アフィンチャートでの二式は $s^2-s$ と $t^2-t$ である。
+発散を零にするには発散の四分の一と Euler 場の積を引けばよく、
+比例の条件は変わらない。方向の相対零点は射影的でこの例でエタールなので
+一般にも七点であり、各方向上で高さ一つが自由なため七直線を得る。
+
+補題\ref{lem:polynomial-six-log}の一般量子族は三角積がどれも1と異なり、
+六座標直線だけを持つ。二座標非零のところでは他の二座標が単純に消える。
+同補題の第二の族の文字を $x,y,z,w$ とする。
+$x,y$ とも非零ならその二座標を前後で等しく取れ、
+$u\ne v$ から $z=w=0$、残りは $F(x,y)=0$ である。
+$x$ だけが二座標中非零なら $z'=uz,w'=u^{-1}w$ で
+\[
+             (u^{-1}-u^2 v)zw=F(x,0).
+\]
+一般には滑らかな二次曲線となり、$z,w$ が非零のところで $y$ は単純に消える。
+$y$ だけ非零の場合も同様である。$x=y=0$ では $z,w$ の直線となり、
+$zw\ne0$ での二つの交換係数の不整合から $x,y$ が単純に消える
+（$u^3v,uv^3$ はどちらも1ではない）。よって次数は5である。
+
+\paragraph{楕円三次からの四成分}
+定理\ref{thm:intrinsic-elliptic-splits}の中心文字を $z$ とする。
+$z=0$ の楕円三次は非固定点での中心三式により一般に単純である。
+位数3の分裂表示では $z=1$ で対角となり、平面三次の三つの固定点の上の
+三直線とその頂点を得る。実際、$1-\alpha$ は次数3で微分が非零のため
+固定点は単純であり、頂点の外では対角とグラフの交叉をそのまま使える。
+位数4の開軌道では同定理の $R_0=z^2$ の表示で、$z=1$ における条件は
+\[
+ x_1^2-x_0^2=1,\qquad (1+\iota)x_1x_2=0,\qquad x_2^2=0 .
+\]
+従って一般に単純な二次曲線が加わる。共役な倍率でも同じである。
+
+\paragraph{重複度の確認}
+残る三成分には補題\ref{lem:edge-three-sixths}を用いる。
+既に一般に単純と分かった曲線には補正がない。
+同補題の三成分は定理\ref{thm:edge-spatial-exceptions}の
+Jordan 型の一軌道にはなり得ない。実際、Jordan 型では
+$w\mapsto c w,\ z\mapsto z+bw$ が二次元の射影安定群を与えるから、
+軌道次元は高々58であり、各成分の次元は59以上である。
+従って全行で $r=d$ となり、次数公式を使える。
+\end{proof}
+
+\begin{corollary}[一辺から得る通過成分の上界]
+\label{cor:edge-small-degree-coverage}
+多項式窓以外で $q=6m-m^2+r$ を入力から計算する。
+この点を通る成分は定理\ref{thm:edge-generic-degrees}で $d\le q$ の行に限られる。
+特に一次元で純次数が1または2なら、$\mathcal W,\mathcal B$ の和に入る。
+純次数3ならさらに $R(1,3)$ だけを候補に加えればよい。
+\end{corollary}
+\begin{proof}
+系\ref{cor:edge-plane-specialization}で $q$ は特殊化により減らない。
+成分内の指定点には一般点からの特殊化を取れる
+（正次元なら指定点を吹き上げて正規化し、例外因子で離散付値を取る）。
+純次数3以下では定理\ref{thm:edge-spatial-exceptions}で $q$ は純次数に等しい。
+\end{proof}
