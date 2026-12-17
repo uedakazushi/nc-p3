@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2657。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2658。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限AS窓の同型と射影安定群を四位置の旗で決定する。非被約なら高々90組、被約なら高々6840組の各々で消去は24回。旗の固定群は十二列の重み差行列から得られ、無印の同型空間の成分数も求まる。
+
+[全有限窓の四つの旗と同型空間](../guides/finite-tensor-flags.md)。
 
 長さ12以上で三次評価が全射なら射影照合の非零解は可逆で射影的に一意。有限AS窓の指定した点環同型を三つの階数で判定できる。素数1009の二桁の合同近傍で重みが全二十印を区別し最小周期は4、四桁で全380順序対の階数は28。
 
