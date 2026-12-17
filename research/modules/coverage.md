@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2644。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2645。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+固有直線の合流により隣接二辺だけ可逆な全域を決定。一つでも許容二印で両重みが零なら被約有限・両反対非同定の範囲は射影次元74以下。二重消滅から有限成分一意性を別証。
+
+[一組の二重消滅と有限成分の別証](../guides/finite-adjacent-proportional-limit.md)。
 
 隣接二辺だけ可逆で三割線なし、C,D 比例かつ A,B 非可換なら交換対称または射影次元74以下。同時対称化と階数8の差だけで重根も扱う。
 

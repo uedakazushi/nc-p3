@@ -1,0 +1,230 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{もう一方の比例対と固有直線の合流}
+\label{sec:finite-adjacent-proportional-limit}
+
+$g,h$ が可逆、$f,i$ は階数1とし、三割線のない単純な許容二印で
+$A,B$ が比例し、$C,D$ は非可換とする。
+位置0と2の第二印を逆倍率で変えて $B=A$ とする。
+従って $F=Y'$ である。前節と同様、計数では比例比を戻す。
+補題\ref{lem:adjacent-extension-lines}で $E,W$ の1の直線は異なる。
+二つの基底を選んで次の表示を取る。
+\[
+ \begin{gathered}
+ E=J_a,\quad W=H_\xi,\quad F=Y'=J_1,\qquad q=\delta-1,\\
+ u=\begin{pmatrix}-\mu&z\\0&-1\end{pmatrix},\quad
+ v=\begin{pmatrix}0&1\\0&q\end{pmatrix},\quad
+ r=\begin{pmatrix}-1&-q\\w&-\xi\end{pmatrix},\quad
+ s=\begin{pmatrix}0&0\\1&0\end{pmatrix},\\
+ \mu=a+qz,\qquad \lambda=\xi+qw,\qquad \lambda\mu\ne0 .
+ \end{gathered}
+\tag{1}
+\]
+ここで $J_a,H_\xi$ は補題\ref{lem:adjacent-extension-coefficients}の行列である。
+実際、非スカラーの $F$ は $J_1$ と相似で、$v,s$ の像と核は積から決まり、
+二倍率を合わせて解くと (1) となる。
+$\ker f=B^{-1}\ker s^t=B^{-1}ke_1$ なので $A_{21}\ne0$ である。
+そうでなければ $A$ が $\ker f$ を保ってしまう。
+
+\begin{theorem}[合流後の二因子]\label{thm:adjacent-limit-two}
+(1) で $\nu=(A_{11}+q A_{12}-A_{22})/A_{21}$ と置く。
+三段目の行列式は符号を除き
+\[
+\begin{aligned}
+ T_C&=w(C_{12}+a C_{22})-C_{11}+\delta C_{22}
+                  +(\delta\mu\nu-a-\delta z)C_{21},\\
+ T_D&=wD_{12}-\delta D_{11}+D_{22}
+                  +(\mu\nu-z+a)(D_{21}+\xi D_{11})/\delta,\\
+ \det M&=\delta^{-2}(\det(ABCD))^2
+                         (A_{21}B_{21} T_C T_D)^4 .
+\end{aligned}
+\tag{2}
+\]
+この式は $q=0$ も含む。
+\end{theorem}
+\begin{proof}
+まず $q\ne0$ とし、$A,F$ を固定する。動く第二の行列を $B_\epsilon$ とする。
+基底行列を
+$P=\left(\begin{smallmatrix}1&1\\0&\epsilon\end{smallmatrix}\right)$ とし、
+この基底で $A'=P^{-1}AP,\ P^{-1}FP=J_b,\ b=\epsilon-q$ と書く。
+$Y'_\epsilon=P H_\tau P^{-1}$ の $\tau$ を
+\[
+ b A'_{21}=q(A'_{11}-\delta A'_{22})+\tau U',
+ \qquad U'=A'_{12}+b A'_{22}
+\tag{3}
+\]
+で決める。これは $L_\epsilon=F^{-1}Y'_\epsilon$ に対する
+$\operatorname{tr}((L_\epsilon^{-1}-I)A)=0$ である。直接代入により
+\[
+ \epsilon U'\longrightarrow-\delta A_{21},\qquad
+ (q^2-b\tau)U'=\epsilon A_{21}(q\nu-1).
+\tag{4}
+\]
+従って $\tau=-q-\epsilon+O(\epsilon^2)$ で、$Y'_\epsilon$ は $F$ に戻る。
+
+\paragraph{元の二段目への延長}
+$A$ と $L_\epsilon^{-1}A$ は跡と行列式が一致し、特殊点で同じ非スカラー行列である。
+$A$ の巡回列を一つ選び、この列とその像から作る二つの基底を対応させれば、
+$I$ に戻る正則な共役行列 $V_\epsilon$ が得られる。
+従って $B_\epsilon=V_\epsilon B$ とすれば
+$B_\epsilon A=L_\epsilon^{-1}A B_\epsilon$ で、
+$S_\epsilon=F A B_\epsilon$ として二段目の積を作れる。
+
+$u,v$ は固定する。新基底に移して分解の倍率を合わせると
+$u'=uP/\epsilon,\ v'=\epsilon P^{-1}v$ で、補題\ref{lem:adjacent-extension-coefficients}
+の $\mu$ は $\mu/\epsilon$ となる。同補題の $r',s'$ は
+$\lambda$ を $\epsilon\lambda$ に替えて取り、
+$r_\epsilon=r'P^t/\epsilon,\ s_\epsilon=\epsilon P^{-t}s'$ とする。
+すなわち
+\[
+ r_\epsilon=
+ \begin{pmatrix}(q+\tau)/\epsilon&\tau\\
+   (\xi+(\epsilon\lambda+\xi\tau)/q)/\epsilon&
+   (\epsilon\lambda+\xi\tau)/q\end{pmatrix},
+ \qquad
+ s_\epsilon=\binom{-\epsilon}{1}(1,0).
+\]
+これは (1) に正則に戻る。以上で実際に合流する入力が得られた。
+
+\paragraph{二つの直線}
+同補題の (1) は $ab\ne0$ の場合も証明中に示している。
+$B'=P^{-1}B_\epsilon P$ とすると $\epsilon B'_{12}\to-B_{21}$ である。
+(4) で $G_C,G_D$ を各々 $\epsilon$ で割った極限は
+\[
+ \lambda(C_{12}+aC_{22})+\delta\mu(q\nu-1)C_{21},\qquad
+ \lambda D_{12}+\mu(q\nu-1)(D_{21}+\xi D_{11})/\delta
+\]
+となる。これらは同補題と定理\ref{thm:adjacent-extension-total}の証明で用いた二つの跡条件
+\[
+ \begin{aligned}
+ \xi(C_{12}+aC_{22})&=a C_{21}-q(C_{11}-\delta C_{22}),\\
+ \xi D_{12}&=a(D_{21}+\xi D_{11})-q(\delta D_{11}-D_{22})
+ \end{aligned}
+\]
+により $q T_C,q T_D$ である。従って (2) が従う。
+$q=0$ でも $K=J_a^{-1}H_\xi\ne I$ であり、
+補題\ref{lem:two-mark-flag-specialization}の証明の相対旗により
+$C,D$ 側は合流前の値から特殊化できる。
+$A=B$ 側では $A$ を自由に取れ、(2) の両辺は正則なので主張を得る。
+\end{proof}
+
+\begin{theorem}[逆側の比例対の全域上界]\label{thm:adjacent-limit-bound}
+四辺有限な標準有限Frobenius窓で本節の仮定が成り立つ部分の閉包は
+射影次元74以下である。
+\end{theorem}
+\begin{proof}
+まず定理\ref{thm:adjacent-limit-two}の $T_C,T_D$ は各平面上で
+非零の一次式である。$q\ne0$ なら証明中の極限表示で
+$C_{11},D_{22}$ を跡条件から消せば、$C_{12},D_{12}$ の係数は
+それぞれ $\lambda/q$ である。
+$q=0$ なら $a,\xi\ne0$ であり、$C_{21},D_{21}$ を消去して
+$C_{11},D_{22}$ の係数がそれぞれ $-1,1$ となる。
+従って $d\ge5$ なら両方が零である。実際、一方だけなら各平面への
+滑らかな射影を使い (2) の消滅位数は4となる。
+
+$d\le4$ は系\ref{cor:adjacent-formula-small}で済む。
+$d\ge5$ では旗の入射に二条件を課すので、
+定理\ref{thm:adjacent-extension-total}の証明と同じく二つの直線の積の上で
+旗の次元は1以下となる。底の次元は
+\[
+            1+2+4+5+(1+2)+4=19
+\]
+以下である。順に $\delta$、$F=Y'$、$E,W$、比例対、旗とその倍率、
+二つの可逆な絡み合いを数えた。
+補題\ref{lem:two-mark-single-projection}で $d\le8$ であり、
+補題\ref{lem:adjacent-cross-input}の切断の議論から定数二項は独立である。
+従って補完は6次元以下か、$d=8$ で7次元の場合だけが残る。
+後者では定理\ref{thm:adjacent-cross-total}と同じく
+$\langle Q_4\rangle=k(V_1+V_2)$ が必要である。
+補題\ref{lem:two-mark-scaling}の倍率は比例性と $d=8$ を保ち、
+定数二項の独立性から一意に戻るので、底は18次元以下となる。
+系\ref{cor:two-simple-dimension}で結論を得る。
+\end{proof}
+
+\begin{lemma}[両対が比例する場合]\label{lem:adjacent-limit-both}
+四辺有限な標準有限Frobenius窓で三割線のない単純な許容二印を取り、
+$g,h$ が可逆、$f,i$ が階数1で、両対が比例するとする。
+このとき位置1と3の交換に対称な表示がある。
+\end{lemma}
+\begin{proof}
+$B=A,\ D=C,\ u=I$ と取る。従って $F=Y'=E=W$ である。
+$A$ は $F$ のどの固有直線も保たない。
+実際、固有値1の直線は $\ker s^t=B\ker f$ なので
+$A$ がこれを保てば $\ker f$ も保つ。
+また固有値 $\delta$ の直線は $\operatorname{im}j$ である。
+いずれも定理\ref{thm:two-mark-trisecant}に反する。
+従って $[A,F]$ は可逆である。さもなければ可換であるか、
+階数1交換子の像が共通固有直線を与える。
+
+ここで $[A,S]=[A,F]A^2$ も可逆なので
+補題\ref{lem:adjacent-symmetric-center}の二つの線型条件を
+$A,S$ に使い、$A=B,S$ を同時に対称にできる。
+従って同補題の $r_0=A^2,\ s_0=A^{-2}(I-F)$ が交換対称な分解となる。
+$s=s_0$ として $r\ne r_0$ なら、
+補題\ref{lem:adjacent-symmetric-update}の証明で
+$B=A$ は $\ker f$ を保たず、$D=C$ は $\ker l$ を保たないので $d=0$ となる。
+この場合に使うのは対称な入力での階数24以下と、差の核から余核への同型だけである。
+系\ref{cor:adjacent-formula-small}の定数項の非消滅に反する。
+
+従って $r=r_0$ である。補題\ref{lem:two-mark-axis-alternating}で
+負固有ベクトルがあれば $j$ が可逆となり矛盾する。
+同証明のうち $j$ が特異で $m$ が可逆な場合までで足りる。
+そこで使う禁止条件は $\ker j=\ker l$ が $C$ 不変でないことと
+$m^t$ が可逆なことから従い、さらに余因子の零点の仮定は必要ない。
+よって三段目も交換に固定され、窓の対称性を得る。
+\end{proof}
+
+\begin{corollary}[隣接二辺だけが可逆な全域]\label{cor:adjacent-limit-total}
+四辺有限な標準有限Frobenius窓で三割線のない単純な許容二印があり、
+隣接二辺だけが可逆とする。
+この部分は反対二位置を交換する対称な表示を持つ部分と、
+射影次元74以下の閉集合との和に含まれる。
+\end{corollary}
+\begin{proof}
+位置を選んで $g,h$ を可逆にする。
+両対とも非比例なら定理\ref{thm:adjacent-reversal-total}、
+両対とも比例なら補題\ref{lem:adjacent-limit-both}を使う。
+一対だけ比例するとき、その対は逆順でも比例し、他方は非比例である。
+非比例な側は系\ref{cor:adjacent-extension-reduction}の証明から
+少なくとも一方の順で非可換となる。
+従って定理\ref{thm:adjacent-symmetric-bound}または
+定理\ref{thm:adjacent-limit-bound}を適用できる。
+\end{proof}
+
+\begin{theorem}[一組の二重消滅による次元上界]\label{thm:adjacent-limit-zero-pair}
+四辺有限で点グラフが被約、両反対が射影非同定な標準有限Frobenius窓で、
+一つでも許容二印について
+\[
+                       \det(I-E)=\det(I-W)=0
+\]
+なら、そのような窓の閉包は射影次元74以下である。
+\end{theorem}
+\begin{proof}
+三割線があれば系\ref{cor:single-trisecant-uniform}による。
+それ以外では $uv=I-E,\ rs=I-W$ なので向かい合う辺の各対で
+少なくとも一辺が階数1である。
+ここで四辺のブロックが零にならないことは
+第\ref{sec:finite-two-mark-single-block}節冒頭の通り、
+定理\ref{thm:marked-point-commutators}の既約性による。
+従って四辺階数1なら定理\ref{thm:four-distinct-total}、
+三辺なら定理\ref{thm:three-update-global}で済む。
+二辺なら残る二辺は隣接しており、系\ref{cor:adjacent-limit-total}を使う。
+交換対称な表示では共通の隣接位置から反対二位置への点の対応が一致する。
+実際、二つの隣接縮約の零条件は座標を揃えれば同じで、
+どちらもグラフである。従って非同定の仮定でこの場合は除かれる。
+\end{proof}
+
+\begin{corollary}[二重消滅からの有限成分の決定]\label{cor:adjacent-limit-walsh}
+一般に四辺有限で両反対非同定なAS成分は Walsh 成分に限られる。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:two-mark-walsh-only}の別証を与える。
+他の成分があればその幾何学的一般点は
+系\ref{cor:finite-as-minimal-component-unique}と
+定理\ref{thm:finite-generic-reduced}により射影次元75以上の成分上にあり、
+二十点は被約である。系\ref{cor:two-simple-marks-exist}で許容二印を一つ取る。
+定理\ref{thm:two-mark-zero-weight}と定理\ref{thm:two-mark-all-spectra}で
+その二印について前定理の二行列式が消える。
+これは定理\ref{thm:adjacent-limit-zero-pair}に反する。
+この別証では二重消滅までの結果を使い、その後の三割線の強制と
+第三印の組合せの決定は使わない。
+\end{proof}
