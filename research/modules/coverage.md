@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2612。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2613。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+滑らかな二次曲面への全特殊化を二重二直線と鎖の同型類に対応付けた。局所平面で動く非被約型の三母数域は負成分だけに属し、二重二直線の境界の一方でOre成分が加わる。
+
+[二重直線と滑らかな二次曲面の全逆像](../guides/doubled-quadric-incidence.md)。
 
 非被約な純二二次完全交叉で接次元三の点がなく四移動が非恒等な場合の全類を三母数域で決定。鎖では符号を除く一母数で、平方が負一のときだけ最小周期一で通常二類。鎖と交わる二重二直線の例外値も決定。
 
