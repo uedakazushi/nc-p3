@@ -1,0 +1,231 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{一位置だけの三割線で一辺が可逆な場合}
+\label{sec:finite-single-line-invertible}
+
+四辺有限な標準有限Frobenius窓で単純な許容二印を選ぶ。
+位置0の結線上に単純な第三印があり、位置1,2,3の結線上にはないとする。
+定理\ref{thm:two-simple-block-products}で $g$ が可逆、$h$ が階数1とする。
+位置1と3の交換で逆の場合も扱える。
+三段目の核 $N$ のうち $T$ の各行列が $C$ と可換な部分を先に調べる。
+ここで使う可換性は線型方程式を解くための補助条件である。
+
+\begin{lemma}[二つの跡と二つの行]\label{lem:single-invertible-traces}
+印の順序を選び、次のように書ける。
+\[
+\begin{gathered}
+ A=cI+e\psi,\quad a=c+\psi e,\quad S=cB+\beta e\psi,\quad W=\beta B^{-1}-I,\\
+ i=e\rho,\quad f=\phi^t\psi,\quad r=ge,\quad h=wp^t,\qquad \psi w=1,\\
+ J=\rho D^{-1},\qquad L=\phi C^{-1},\qquad z=\delta-1,\quad \delta=\det S/\det(AB),\\
+ R=CD+r\rho=DC+p\phi,\qquad
+ JC^{-1}r=LD^{-1}p=z,\qquad aJC^{-1}g=\psi W,\qquad We=azw .
+\end{gathered}
+\]
+$C,D$ は非スカラーで $[C,D]$ は可逆または零である。
+行または列とその行列による像が独立なとき巡回的と呼ぶ。
+$J,p$ は $D$ に関し、$L$ は $C$ に関し、$w$ は $B$ に関し巡回的である。
+さらに
+\[
+ \begin{gathered}
+ L P D^{-1}p=J P C^{-1}r\qquad(P\in k[C]),\\
+ v=gBe-(\psi Bw)r\ne0,\qquad JC^{-1}v=0 .
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+定理\ref{thm:two-mark-trisecant}、補題\ref{lem:four-lines-simple-sums}の
+階数3の議論と補題\ref{lem:two-mark-reverse-kernel}で $A$ を非スカラーに取れる。
+逆順では $g,h^t$ の代わりに $mS^{-1},k$ を使うので階数は保たれる。
+$g$ の可逆性から $r\ne0$ であり、$f,i$ は三割線から上の形になる。
+両側判定で $\rho,\phi$ はそれぞれ $D,C$ に関し巡回的であり、$p,w$ についても
+$\ker h,\ker k$ の判定を用いる。
+$[C,D]$ が階数1なら、$I,C,D$ との跡直交からその像と核は一致し両行列に不変である。
+ところが $[C,D]=h^tf^t-r\rho$ なので、その像は $kp$ または核は $\ker\rho$ となり矛盾する。
+特に $\psi w=0$ ならこの矛盾が生じ、倍率を選んで $\psi w=1$ とできる。
+残りの積の式は $j=-aeJ,\ l=-a\psi^t L$ と行列式の比較から従う。
+
+$P=I$ の等式は両辺が $z$、$P=C$ では
+$\operatorname{tr}(D^{-1}[C,D])=0$ による。
+$JC^{-1}v=0$ は $\psi WBe=\psi BWe=az\psi Bw$ から従う。
+$v=0$ なら $Be=(\psi Bw)e$ である。
+$We$ は $e$ に比例するので $w$ の巡回性から $We=0$、従って $Be=\beta e$。
+しかし $\psi(B-\beta I)$ は $e,w$ の両方を消し、
+$\psi W=aJC^{-1}g\ne0$ に反する。
+以上から $z\ne0$ なら $e$ は $B$ に関し巡回的、
+$z=0$ なら $Be=\beta e$ である。いずれも $[e\psi,B]\ne0$ である。
+実際、可換なら $Be$ は $e$ の倍であり、上と同様に $Be=\beta e$、
+従って $\psi B=\beta\psi$ となり矛盾する。
+\end{proof}
+
+\begin{lemma}[中心化環への制限]\label{lem:single-invertible-centralizer}
+$J$ の $C$ に関する非巡回性を $\epsilon_J=1$、巡回性を $\epsilon_J=0$ とし、
+同様に $L$ と $D$ に対し $\epsilon_L$ を定める。
+$b_0=1$ を $\beta=0$ の場合、他では $b_0=0$ とする。
+三段目の核から $(X,Y)$ への射影階数は $6+b_0$ 以下であり、
+$\epsilon_J=0$ なら核自体がこの上界を満たす。
+$C,D$ が可換なら上界は $5+b_0$ となる。
+非可換で $\epsilon_L=0$ なら、$LN_0=\phi$ を満たす唯一の $N_0\in k[D]$ を取り、
+\[
+                  s\in\operatorname{row}((C-N_0)C^{-1}g),\qquad s\ne0
+\]
+とする。このとき $\beta=0$ または $s,sB$ が独立なら上界は $5+b_0$ となる。
+\end{lemma}
+\begin{proof}
+$T_t\in k[C]$ をすべての $t$ で課す。これで失う次元は4以下である。
+第\ref{sec:finite-two-mark-line-projection}節の四式の第二式から、
+ある行列 $U$ で
+\[
+             Z_z=(\phi z)U,\qquad \psi X_x=x^t g U
+\]
+となる。以下、引数 $z$ は行列式比の差と区別する。
+第四式から $x^t v_y=y^t X_x e$ と書くと
+\[
+        [Y_y,D]=(y^t Uw)p\phi-v_y\rho .
+\]
+$I,D$ との跡を取り、$\operatorname{tr}([C,D])=\operatorname{tr}(D[C,D])=0$
+と $\rho,\rho D$ の独立性から $v_y=(y^t Uw)r$ を得る。従って
+\[
+ b=Uw,\qquad X_xe=(x^tr)b,\qquad Y_y-(y^tb)C\in k[D].
+\]
+$\psi X_xe$ の二表示より $Ue=(\psi b)e$。
+$\lambda=\psi U-(\psi b)\psi$ は $e,w$ をともに消す。
+$w$ が $e$ に比例するなら $We$ の式と $w$ の巡回性から $\beta=0$ である。
+従って $\lambda=0$ に制限して失う次元は高々 $b_0$ である。
+
+この制限で $U$ は $A$ と可換で、第一式はある行 $\theta$ により
+\[
+               JT_t=(\psi t)\theta,\qquad LY_y=(y^te)\theta
+\]
+となる。第三式は
+\[
+ y^t[X_x,B]t=x^tY_y C^{-1}gBt-(y^t Bw)x^tT_tD^{-1}p .
+\]
+標準基底を $e_i$ とし、跡と $B^{-1}$ を掛けた跡を使うと
+\[
+       \sum_i Y_{e_i} C^{-1}g Q e_i=T_{Qw}D^{-1}p,\qquad Q=B,I .
+\tag{1}
+\]
+$Q=B$ で左から $L$ を掛け、補題\ref{lem:single-invertible-traces}を使うと
+$\theta C^{-1}v=0$ となり、$\theta=m_* J$ と書ける。
+同補題で $P\in k[C]$ が $JP=0$ を満たせば $PD^{-1}p=0$ である。
+実際、この列は $J,L$ の両方で消え、$P\ne0$ なら $J$ は $C$ の固有行なので
+$L$ と独立である。よって $T_tD^{-1}p=m_*(\psi t)D^{-1}p$ である。
+$\epsilon_J=0$ なら $T_t=m_*(\psi t)I$ 自体が決まる。
+
+\paragraph{復元に必要な値}
+$m_*,b,Y$ が決まれば $X$ は一意である。
+実際、$e,w$ が独立なら $U$ が決まり、$\psi X_x,X_x e,[X_x,B]$ が決まる。
+二解の差は $\operatorname{adj}(e\psi)$ の倍で $B$ と可換なので零である。
+$e,w$ が従属なら $e$ が $B$ に関して巡回的なので $X_x e,[X_x,B]$ だけでよい。
+いずれも $X$ から $U$ と $Z$ も戻る。従って以下では $(X,Y)$ の次元を数え、
+$\epsilon_J=0$ のときだけ $T$ の復元も使う。
+
+\paragraph{$L$ が巡回的な場合}
+$LN_1=J$ を満たす $N_1\in k[D]$ を取れば
+\[
+               Y_y=(y^t b)(C-N_0)+(y^t e)m_* N_1 .
+\]
+非可換なら $C-N_0$ は非零で左から $L$ で消える。
+従って $m_*$ を固定すると (1) は $sb,sBb$ を指定する。
+残る自由度は高々一つ、二行が独立なら零である。
+$\beta=0$ なら $b$ は $ke$ に入り $e,Be$ が独立なのでこの場合も零となる。
+可換なら $r=p,\rho=\phi$ と選び、$N_0=C,\ N_1=CD^{-1}$ となる。
+(1) の $Q=B$ から $m_* D^{-1}v=0$ なので $m_*=0$ である。
+よって $Y=T=0$ で $X_x$ は $B$ と可換である。
+$e$ が巡回的なら $X_x$ は $x^t r$ の倍であり、
+$\psi X_x=x^t gU$ から $U$ の像は $ke$ に入る。
+$e$ が固有列なら $X_xe\in ke$ より $b\in ke$ であり、
+$e,w$ が独立なのでやはり $U$ の像は $ke$ に入る。
+$U$ は $A$ と可換なので $e\psi$ の倍であり、一自由度しかない。
+
+\paragraph{$L$ が巡回的でない場合}
+$Lk[D]=kL$ であり、$\phi=LC$ は $L$ と独立である。
+従って $LY_y=(y^te)m_*J$ と $Y_y-(y^tb)C\in k[D]$ より、
+$m_*$ を固定すると $b$ が決まる。残る $Y$ の差は $L$ で消える
+$k[D]$ の一つの非零行列 $P_0$ を使って $(y^tb')P_0$ と書ける。
+(1) の $Q=I$ により $P_0 C^{-1}g b'=0$ なので一自由度以下である。
+これで全ての上界を得る。
+\end{proof}
+
+\begin{lemma}[非巡回性の費用]\label{lem:single-invertible-base}
+$u_0=1$ を $\delta=1$ の場合、他では $u_0=0$ とする。
+可換対の底は $20-b_0-u_0$ 次元以下である。
+非可換対では
+\[
+                    21-b_0-u_0-\epsilon_J-\epsilon_L
+\tag{2}
+\]
+以下である。ただし $u_0=\epsilon_J=\epsilon_L=1$ のときは
+二つの非巡回性のうち一つだけを引く。
+非可換で $u_0=b_0=\epsilon_L=0$ なら $s,sB$ が従属な部分は
+(2) よりさらに一つ下がる。
+\end{lemma}
+\begin{proof}
+まず $C,D,R$ を数える。可換なら可換対の六自由度に $R-CD$ の
+階数1の三自由度を加え、$u_0=1$ なら行列式条件で一つ減る。
+非可換なら $[C,D]=p\phi-r\rho$ が可逆であり、
+$kr,kp$ を選ぶと二方向への分解で $R$ が決まる。
+行列対と二直線で十自由度である。
+$\epsilon_J=1$ なら $JC=\xi J$ となり、
+補題\ref{lem:single-invertible-centralizer}の $JP=0$ の議論を $P=C-\xi I$ に使って
+$D^{-1}p$ は $C$ の固有列となる。
+同じ跡の議論を $C,D$ と $r,p$ と $\rho,\phi$ を同時に交換して使えば
+$\epsilon_L=1$ では $C^{-1}r$ が $D$ の固有列となる。
+実際、交換後に必要な $J$ の $D$ に関する巡回性も成立している。
+各指定が独立に一自由度を失わせる。
+
+さらに $\delta=1$ なら、$kp$ を固定したとき $kr$ は有限選択である。
+実際 $p$ を消す行を $\eta$ とすると
+$\rho=-\eta[C,D]/(\eta r)$ であり、
+$\rho D^{-1}C^{-1}r=0$ が非自明な一次条件となる。
+$kr$ を先に固定しても同様である。一方の非巡回性だけなら、
+そちらが決める直線を先に選べばよい。
+
+$A,B,S$ は $u_0=b_0=0$ なら、$A$ と指定固有値、$\beta,B$ に
+$\psi We=az$ の一条件で八次元以下である。
+$b_0=1$ なら $\delta=c/a\ne1$ で七次元以下、
+$u_0=1$ なら $Be=\beta e$ で七次元以下である。
+$e,\psi$ の代表を選び、$r,\rho$ の一倍率に加え、
+$ge=r,\ aJC^{-1}g=\psi W$ により $g$ に一自由度を許す。
+$h,f$ には $p,\phi$ の一倍率と $u_0=1$ の場合だけ $w$ の一自由度がある。
+これで次元の計数を得る。
+
+最後の従属条件を調べる。$u_0=b_0=\epsilon_L=0$ とする。
+$P=\psi B^{-1}$ を先に指定すると $Pe=(az+\psi e)/\beta$ であり、
+$P$ が $\psi$ に比例する条件はすでに一自由度を失わせる。
+独立な場合は $P$ と $g$ までを固定して $PB=\psi$ の下で $B$ を動かす。
+$w$ は $B$ から戻り、巡回性は開条件である。
+$s$ はここで固定され、$P$ の倍なら $sB$ は $s$ と独立、
+そうでなければ $sB$ は自由に動く。従って従属性は少なくとも一条件となる。
+\end{proof}
+
+\begin{theorem}[一辺だけ可逆な一位置の三割線]\label{thm:single-invertible-bound}
+本節の部分の規格化係数の次元は25以下で、射影四枠を戻して74以下である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:single-invertible-centralizer}で $\epsilon_J=1$ の場合は
+補題\ref{lem:two-mark-adjacent-recovery}から射影の上界をそのまま使う。
+$\epsilon_J=0$ の場合には核全体に対する上界からさらに一つ引ける。
+実際、四段目の定数項に $e$ を消す非零行 $y^t$ と $\psi t=1$ の列を入れると
+\[
+                 (y^tw)p\phi+a(y^t Bw) D^{-1}pL
+\]
+となり、$p,D^{-1}p$ と $w,Bw$ の独立性から非零である。
+定数を加えた四次条件の解は従って空か、核の中で余次元1以上となる。
+
+可換対の場合は $\epsilon_J=0$ なので補題\ref{lem:single-invertible-base}と合わせ
+$20-b_0-u_0+5+b_0-1\le24$ である。
+非可換なら核または射影の上界を $5+b_0+\eta$ と書く。
+$\eta=1$ を要するのは $\epsilon_L=1$ または $b_0=0$ で $s,sB$ が従属な場合だけである。
+$u_0+\epsilon_L>0$ なら (2) と $1-\epsilon_J$ の減少を合わせて25以下となる。
+三つとも1の例外でも $19+6=25$ である。
+$u_0=\epsilon_L=0$ なら $\eta=1$ の場合に限り前補題の最後の一条件を使い、
+\[
+      (21-b_0-\epsilon_J-\eta)+(5+b_0+\eta)-(1-\epsilon_J)=25
+\]
+を得る。最後は系\ref{cor:two-simple-dimension}の計数による。
+\end{proof}
+
+これで系\ref{cor:single-line-walsh}の証明の全八階数の入力は、
+定理\ref{thm:adjacent-unit-total}と本定理により
+定理\ref{thm:two-mark-at-least-three}の「可逆な辺は高々一つ」まで弱められる。
+二辺とも可逆な場合の全域評価はここでは使っていない。
