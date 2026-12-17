@@ -1,41 +1,42 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2543,
+  "mathematical_version": 2544,
   "organization_revision": 6,
-  "scope": "有限四辺で許容二印を個別に固定する射影群は有限なら位数8以下。被約二十点では有限性は自動で、二印ごとに二倍率と二行列で添字保持同型と一移動を列挙できる。",
+  "scope": "許容二印のある有限Frobenius窓で48変数の線型補完核を二行二列の一行列に埋め込んだ。被約な二十点なら四次経路次元は全始点で35以上38以下。二印による排除の二箇所で四次次元35を不要にした。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限四辺で許容二印を個別に固定する射影群は有限なら位数8以下。被約二十点では有限性は自動で、二印ごとに二倍率と二行列で添字保持同型と一移動を列挙できる。"
+    "note": "許容二印のある有限Frobenius窓で48変数の線型補完核を二行二列の一行列に埋め込んだ。被約な二十点なら四次経路次元は全始点で35以上38以下。二印による排除の二箇所で四次次元35を不要にした。"
   },
-  "source_baseline": "research/BASELINE.md v843",
+  "source_baseline": "research/BASELINE.md v844",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_two_simple_marks.tex:lem:two-mark-edge-frame",
-      "sections/finite_two_simple_marks.tex:thm:two-mark-stabilizer-eight",
-      "sections/finite_two_simple_marks.tex:cor:two-mark-enumeration",
+      "sections/finite_two_simple_marks.tex:lem:commutator-line-image",
+      "sections/finite_two_simple_marks.tex:thm:two-mark-four-coordinates",
+      "sections/finite_two_simple_marks.tex:cor:two-mark-quartic-bound",
       "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
-      "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
-      "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+      "sections/finite_two_mark_quadrics.tex:cor:two-mark-polar-rank",
+      "sections/finite_two_mark_overlap.tex:lem:two-mark-adjacent-recovery",
+      "sections/finite_two_mark_overlap.tex:lem:two-mark-seven-equations",
+      "sections/finite_two_mark_overlap.tex:thm:two-mark-walsh-only",
       "sections/marked_point_commutators.tex:thm:marked-point-commutators",
-      "sections/universal_edge_extension.tex:thm:universal-edge-extension",
-      "sections/universal_edge_extension.tex:cor:universal-edge-fibers"
+      "sections/marked_completion_frobenius.tex:prop:marked-completion-quartic-obstruction"
     ],
-    "checked": "補間による相手の選択、二点の規格化と残る11次元の枠、辺の係数比較、有限群の指標と二次元表現、一移動と共役の区別を確認。",
+    "checked": "三次元既約族の交換子、三添字固定による強制零、核の単射と四次の始点、極化と隣接射影の復元を点検。重なりの十二式の主元も未規格化の交換子から再計算。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Ordered pair of distinct simple points with both contractions nonzero and mixed rank two.",
-      "Finite projective pointwise stabilizer of an admissible pair. Conditional bound, not realization of the groups.",
-      "Reduced finite graph. Relative edge isomorphisms modulo position scalars. Conjugacy still required for ordinary fibres."
+      "Cyclic vector argument and rank-one remainder.",
+      "Adjacent G and Q fixed, the other matrices taken modulo scalars. No regularity assumption.",
+      "Rotate the marked quartic obstruction to start at 3. A quartic bound, not an all-degree test."
     ],
-    "retained_not_reexecuted": "5491 earlier results preserved. Three new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "5494 earlier results preserved. Three new results. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -122,23 +123,25 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "補間による相手の選択、二点の規格化と残る11次元の枠、辺の係数比較、有限群の指標と二次元表現、一移動と共役の区別を確認。"
+      "scope": "三次元既約族の交換子、三添字固定による強制零、核の単射と四次の始点、極化と隣接射影の復元を点検。重なりの十二式の主元も未規格化の交換子から再計算。"
     },
     {
-      "command": "research/guides/two-mark-stabilizer.md",
+      "command": "research/guides/two-mark-completion.md",
       "result": "PASS",
-      "scope": "Determinant bounds for all residual character relations. The nonabelian argument is separate.",
+      "scope": "Original commutator system, 12 unnormalized triangular pivots and the row and column restrictions in the 81 by 48 completion problem.",
       "inputs_sha256": {
-        "sections/finite_two_simple_marks.tex": "f50f3fb37fc034f95c0136e941c21cafebeaf6fcb6bc0b65291720bf1b17aa17",
+        "sections/finite_two_mark_overlap.tex": "459ae9bc9aed309bd26b77bd3f94e068e9ebe64072df25b33dc663b56ab21bbe",
+        "sections/finite_two_mark_quadrics.tex": "d9a30b2bedf1b4a6221a64d54e01fca5d2a70173a26ac4afdc41ad375fade8d1",
+        "sections/finite_two_simple_marks.tex": "4f850999b2b8ea72005aa84e09c6a5def2c4455bf943123a3698153a075a7c23",
+        "sections/marked_completion_frobenius.tex": "e2a145bd262f12671826f1641e0ff39744ee66987aeb2eeeb0eaaa774a41ffcc",
         "sections/marked_point_commutators.tex": "47c5de3e03bfe4156ee39bdae10d263a2c6486e6a90489b760122d68e009ff0a",
-        "sections/universal_edge_extension.tex": "54a4d979c95dc77ff92a18d3082da131bdb7083ad67dba867d9046e64b274567",
-        "research/guides/core-routes.md": "6a39359f6bdcc46968851c9d02d3f1faf6598eb3b9000758cac99694d7158990",
+        "research/guides/core-routes.md": "dd72ed85ae462051f6bc9fe0d2946d42662a28e035e51c943a8426d214644295",
         "sections/finite_point_chart.tex": "d7ca1470994a6ed6dbfad3925ed339d30b3ec1162ca266fe4c5af85f0be23f21",
-        "research/guides/proof-links.md": "0a76a71838bbe31a7c185c97cbfc1594ac879555be0ba9cc2f1dd6b8f8964612",
-        "research/guides/two-mark-stabilizer.md": "2fd6f97c7222881b4fde649e11fdc6bc9b1f19ad621dacac6a877c10c8f909a9",
-        "research/guides/dihedral-recovery.md": "89ea01cc7378fd637040b298431cbfe1c4b059079a8066dc02fee7cdfc556bba",
-        "research/BASELINE.md": "91a6c9b2c0a52f0427ed6618864a78ba0d00a0909648a4d9c80eb7451b20a62e",
-        "papers/nc-p3.tex": "c20de4cb1b248e555b75419e82a97779a9e3ed10b537f99003c15ac16185b031",
+        "research/guides/proof-links.md": "d3039194d99ca50dfce0ec1264f8853d00595f05512ff2fdfb53c463bd566c1d",
+        "research/guides/two-mark-completion.md": "52bfe88b593c1fea9be48e6be2bcb874b0901325db967ae2801b39f0c3d4aa43",
+        "research/guides/dihedral-recovery.md": "47a9ea15d312c7d8c6062112a67285a0ce9320833dd69901a9f94eb0cb3eff91",
+        "research/BASELINE.md": "d3fe7ad648a9ce6009604767df9605906088192c836d38e60c00149a423d27a7",
+        "papers/nc-p3.tex": "752bcc0559ad5fdbf603fce03c5f83f65407580e0425597563a52f05ad4a081d",
         "papers/parts/local-deformations.tex": "5bd08289a00806359a5693de8b647b536b4b118096362d7fdf4e8b17c328e71d"
       }
     },
@@ -160,17 +163,17 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "5491 prior records retained, three added. 5494 distinct results."
+      "scope": "5494 prior records retained, three added. 5497 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
       "result": "PASS",
-      "scope": "Eight roots, 1883 nodes, 1315 records, no cycle detected. Recursive statement review with supplementary roots, 2376 nodes, 1689 records, 27 section links. Separate context links and negative controls for the run checker."
+      "scope": "Eight roots, 1885 nodes, 1317 records, no cycle detected. Recursive statement review with supplementary roots, 2378 nodes, 1691 records, 27 section links. Separate context links and negative controls for the run checker."
     },
     {
       "command": "Supplementary roots including RANK-FIFTEEN-RELATIVE-THREE, RANK-FIFTEEN-TWO-REFLECTIONS, RANK-FIFTEEN-GRADED-FIBERS, OPPOSITE-THIRTEEN, OPPOSITE-GENERIC-SOURCES, OPPOSITE-AXES-TOTAL, WALSH-CENTER-SIX-QUANTUM, WALSH-CENTER-ONE-TEST, WALSH-CENTER-COMPARISON, WALSH-SHIFTS-FIVE (research/guides/proof-links.md)",
       "result": "PASS",
-      "scope": "2743 nodes, 2032 records and 2639 labels. Verified combined plan (719 groups, 721 commands) against guide. Included in the completed 827-group replay.",
+      "scope": "2745 nodes, 2034 records and 2641 labels. Verified combined plan (719 groups, 721 commands) against guide. Included in the completed 827-group replay.",
       "plan_sha256": "808bce9037c285e68618d3cc537fbb0873ac5299df7b8b8d16f00771232bcd35"
     },
     {
@@ -189,7 +192,7 @@
     {
       "command": "research/guides/dihedral-recovery.md, audit of 25 comparison roots and proof-links.md supplement",
       "result": "PASS",
-      "scope": "2482 nodes with 8255 edges for the direct audit and 3411 nodes with 11988 edges in the extended audit. Checked statement previews and two definition references."
+      "scope": "2484 nodes with 8260 edges for the direct audit and 3414 nodes with 11996 edges in the extended audit. Checked statement previews and two definition references."
     },
     {
       "command": "Supplementary input inspection and rerun (research/guides/proof-links.md)",
@@ -212,26 +215,53 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Two marked points (7 pages), plan (5 pages), notes (250 pages). External references omitted in sectional build.",
+    "scope": "Two marked points, quadrics and overlap (21 pages), plan (5 pages), notes (250 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
+      "cor:all-defective-one-sym-finite",
+      "cor:finite-as-minimal-component-unique",
+      "cor:finite-generic-no-opposite-zero",
+      "cor:nonfinite-generic-period-one",
+      "cor:two-mark-double-triangle",
       "cor:universal-edge-fibers",
+      "lem:two-mark-line-sum",
+      "lem:two-mark-localized-edge",
+      "lem:two-mark-neighbor-lines",
+      "lem:two-mark-scaling",
+      "lem:two-mark-zero-twenty",
+      "prop:as-components-generic-points",
+      "prop:marked-completion-quartic-obstruction",
+      "sec:finite-two-mark-line-projection",
       "thm:finite-cubic-separators",
       "thm:finite-cut-point-pairings",
       "thm:finite-generic-reduced",
+      "thm:finite-opposite-product-gap",
+      "thm:finite-rank-ten-instanton-boundary",
       "thm:finite-square-chart",
+      "thm:finite-symmetric-instanton-monad",
+      "thm:full-fifteen-component",
       "thm:marked-point-commutators",
+      "thm:reversible-component",
       "thm:sharp-finite-stabilizer",
-      "thm:universal-edge-extension"
+      "thm:twelve-distinct-as-components-period-one",
+      "thm:two-mark-line-triangle",
+      "thm:two-mark-low-codimension",
+      "thm:two-mark-nine",
+      "thm:two-mark-only-triangles",
+      "thm:two-mark-rank-26",
+      "thm:two-mark-trisecant-bound",
+      "thm:two-mark-zero-constant",
+      "thm:universal-edge-extension",
+      "thm:walsh-full-component"
     ],
-    "visual_review": "Two marked points pp. 5 through 7.",
-    "full_manuscript": "Isolated v2539 (f59eb760) three-pass LuaLaTeX build converged at 5735 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 1, 388, 4143, 4145, 4152, 4154. Font and obsolete-command warnings remain. Sectional builds for v2540 through v2543."
+    "visual_review": "Completion and overlap pp. 5, 6, 9, 15, 16, 17.",
+    "full_manuscript": "Isolated v2539 (f59eb760) three-pass LuaLaTeX build converged at 5735 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 1, 388, 4143, 4145, 4152, 4154. Font and obsolete-command warnings remain. Sectional builds for v2540 through v2544."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 5494,
-    "current_description": "既存5491件を保持、新規3件。"
+    "result_count": 5497,
+    "current_description": "既存5494件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -242,7 +272,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2543,
+    "version": 2544,
     "status": "PASS_BOUND_INTERNAL_PLAN",
     "primary": {
       "groups": 506,
@@ -1835,7 +1865,7 @@
       "combined_plan_sha256": "675b3be27f05997151d37182c17f734e6719dbd9cd013ab538d4b67a65922fb1",
       "groups": 739,
       "commands": 741,
-      "scope": "2807 nodes including nearest named proof candidates and explicit comparison roots. Five imported helpers excluded. No cycle with grouped locations. Not a check of references omitted by the search."
+      "scope": "2809 nodes including nearest named proof candidates and explicit comparison roots. Five imported helpers excluded. No cycle with grouped locations. Not a check of references omitted by the search."
     },
     "flag_fibers": {
       "status": "PASS",
@@ -1954,7 +1984,7 @@
           "924f7756e36c526bae115fc0d637408eb91b56b23c401a7e1e4fbe1ffd9918cd"
         ]
       },
-      "scope": "3411 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery, 21 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 907 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
+      "scope": "3414 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery, 21 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 907 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
     },
     "total_plan": {
       "status": "PASS",
@@ -2004,13 +2034,13 @@
       "guide": "research/guides/proof-links.md"
     },
     "equation_attachment_review": {
-      "version": 2543,
+      "version": 2544,
       "status": "PASS_SCOPED",
       "entry_points": 25,
-      "blocks": 7367,
-      "labels": 7371,
-      "nodes": 2482,
-      "edges": 8255,
+      "blocks": 7370,
+      "labels": 7374,
+      "nodes": 2484,
+      "edges": 8260,
       "previews": 13,
       "formula_and_other_refs": 149,
       "external_to_blocks": 30,
@@ -2018,8 +2048,8 @@
       "scope": "Nested inputs in manuscript order. The inferred graph includes two explicit edges for the order-twelve example and omits thirteen forward previews. All referenced conclusions retained. Does not establish completeness of references or correctness of proofs.",
       "guide": "research/guides/dihedral-recovery.md",
       "supplement": {
-        "nodes": 3411,
-        "edges": 11988,
+        "nodes": 3414,
+        "edges": 11996,
         "statement_links_outside_proofs": 31,
         "formula_and_other_refs": 162,
         "external_to_blocks": 34,

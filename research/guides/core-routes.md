@@ -1,7 +1,7 @@
 # 十七成分と全点分類の証明を検査する順序
 
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
-三つの判定の入口はそれぞれ異なる。被約二十点での[二印の比較](two-mark-stabilizer.md)は個別の同型と一移動に使える。
+三つの判定の入口はそれぞれ異なる。[二印の補完核](two-mark-completion.md)は全次数ASを使わずに隣接二組から残りを復元する。被約二十点での[二印の比較](two-mark-stabilizer.md)は個別の同型と一移動に使える。
 
 * **候補の認識**では [0](../../sections/frobenius_tensor.tex) の三条件で標準有限Frobenius四窓を復元する。ここではまだ全次数の正則性を得ない。
   ASなら [1](../../sections/all_as_semistability.tex) により両側評価の階数が3以上である。
@@ -80,16 +80,16 @@ print('PASS routes')
 key 0 thm:frobenius-tensor-reconstruction 7 6 []
 key 1 thm:all-as-semistable 222 411 [0]
 key 2 thm:positive-rank-recognition 312 627 [0, 1]
-key 3 lem:finite-pair-direct 1762 5179 [0, 1]
-key 4 thm:finite-rank-recognition 1773 5218 [0, 1, 3]
-key 5 cor:all-rank-recognition 1805 5319 [0, 1, 2, 3, 4]
-key 6 thm:global-as-recognition 1807 5329 [0, 1, 2, 3, 4, 5]
-key 7 thm:seventeen-global-cover 1906 5749 [0, 1, 2, 3]
-key 8 thm:global-indexed-parameters 1811 5338 [0, 1, 2, 3, 4, 5, 6]
-key 9 cor:global-graded-parameters 1812 5341 [0, 1, 2, 3, 4, 5, 6, 8]
-key 10 thm:global-component-parameters 1925 5832 [0, 1, 2, 3, 4, 5, 6, 7, 8]
-key 11 thm:exact-support-periods 2062 6604 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 12 cor:sixty-four-closures 2059 6583 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 13 thm:class-coordinates 2126 6865 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+key 3 lem:finite-pair-direct 1764 5184 [0, 1]
+key 4 thm:finite-rank-recognition 1775 5223 [0, 1, 3]
+key 5 cor:all-rank-recognition 1807 5324 [0, 1, 2, 3, 4]
+key 6 thm:global-as-recognition 1809 5334 [0, 1, 2, 3, 4, 5]
+key 7 thm:seventeen-global-cover 1908 5754 [0, 1, 2, 3]
+key 8 thm:global-indexed-parameters 1813 5343 [0, 1, 2, 3, 4, 5, 6]
+key 9 cor:global-graded-parameters 1814 5346 [0, 1, 2, 3, 4, 5, 6, 8]
+key 10 thm:global-component-parameters 1927 5837 [0, 1, 2, 3, 4, 5, 6, 7, 8]
+key 11 thm:exact-support-periods 2064 6609 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 12 cor:sixty-four-closures 2061 6588 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 13 thm:class-coordinates 2128 6870 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 PASS routes
 ```

@@ -288,6 +288,95 @@ $\rk M\le 30-l$ となる。
 二印の選択は被約な開集合上の有限エタール被覆の開部分である。
 従って幾何学的一般点の各選択に対して、元の成分を支配する族で同じ議論ができる。
 \end{proof}
+
+\subsection{一辺からの補完核を一行列に写す}
+次の議論では全次数AS性は使わない。点の単純性も二点で足りる。
+
+\begin{lemma}[交換子の共通像]\label{lem:commutator-line-image}
+三次元空間の自己準同型の族 $\mathcal G$ は非零真部分空間を共通に保たないとする。
+ある $L$ に対して全ての $[G,L]$、$G\in\mathcal G$ の像が
+同じ直線 $km$ に入れば、$L$ はスカラーである。
+\end{lemma}
+\begin{proof}
+$[G,L]=m\lambda_G$ と書くと $\lambda_G L^i m=0$ である。
+実際これは $[G,L]L^i$ の跡である。$m$ が巡回なら全交換子が消え、
+$L$ の固有空間の不変性で従う。そうでなければ $m$ の生成する
+巡回部分空間を消す左固有ベクトル $b$ を取れる。$b[G,L]=0$ なので
+$bG$ は全て同じ左固有空間に入る。その次元は1ではない。
+従ってスカラーでなければ、スカラーを引いて $L=u\varphi$ と書ける。
+$u$ が $m$ の倍なら $Gu$ が全て $ku$ に入り、そうでなければ
+$(Gu)\varphi-u(\varphi G)$ を $km$ で割って $\varphi G\in k\varphi$ を得る。
+いずれも矛盾する。
+\end{proof}
+
+\begin{theorem}[一辺と一行列での補完]\label{thm:two-mark-four-coordinates}
+四辺有限な標準有限Frobenius窓で定理\ref{thm:two-simple-block-products}の
+縮約条件を満たす相異なる単純印を二つ取る。
+$G,Q$ を固定し、交換子の全81式を $F',P'$ について解く。
+各行列はスカラーを法とし、左上成分を零に選ぶ。解空間を $K$ とする。
+このとき
+\[
+                  F'_q=0\oplus B',\qquad P'_q=0\oplus D'
+\]
+となり、$K\to\operatorname{Mat}_2,\ (F',P')\mapsto B'$ は単射である。
+$h$ が階数1なら像は一つの超平面に入る。
+\end{theorem}
+\begin{proof}
+二印の取り方で他の点の被約性は不要である。実際、規格化に使う階数は
+定理\ref{thm:finite-cut-point-pairings}により二印の単純性と縮約条件から従う。
+行列の第一座標を $q$ とし、交換子式の添字を位置順に $a,b,c,d$ と書く。
+$(q,q,q,d),(q,q,c,q)$ の式により $F'_q,P'_q$ の第一行の右二成分は
+それぞれ $A,C$ を右から掛けると零になる。
+第一列の下二成分を順に $v,u$ とすると、$(a,q,q,q),(q,b,q,q)$ の式は
+\[
+             Cu+gv=0,\qquad ju+Av=0
+\]
+である。(1) の最初の積の左因子は元の窓で可逆なので $u=v=0$ となる。
+
+$B'=0$ とする。以下、$q$ は対応する三空間の第一座標列も表す。
+$c=q$ とすれば $[Q_b,P'_d]q=0$ が全ての $b,d$ で成り立つ。
+$Q_q=0\oplus C$ なので $P'_d q=0$、従って $P'_d Q_b q=0$ である。
+全ての $P'_d$ は $q$ と $\operatorname{im}k$ を消す。
+$k$ は非零である。零なら $Q$ が第一座標直線を保ち、
+定理\ref{thm:marked-point-commutators}に反する（スカラーの変更は不変性に影響しない）。
+
+$k$ が可逆なら $P'=0$ である。階数1の場合は
+$W=\langle q,\operatorname{im}k\rangle=\ker\mu$ として $P'_d=p_d\mu$ と書く。
+$Q$ が $W$ を保たないので、$c\in W$ で
+$m=(\mu Q_b c)_b\ne0$ となるものがある。$c$ の添字について線型に延ばすと
+\[
+                 [G_a,F'_c]_{bd}=m_b(p_d)_a .
+\]
+補題\ref{lem:commutator-line-image}により $F'_c$ はスカラーだから
+$p_d=0$ が全ての $d$ で成り立つ。いずれの場合も $P'=0$ となり、
+残る $F'_c$ は全ての $G_a$ と可換なので零である。
+
+最後に任意の解で $(a,b,q,q)$ の式は
+$B'h+k^t(D')^t=0$ を与える。元の $B,D$ は可逆なので $h,k$ は同階数であり、
+階数1なら $B'$ は $\operatorname{im} h$ を $\operatorname{im} k^t$ に送る。
+\end{proof}
+
+\begin{corollary}[四次経路の上界]\label{cor:two-mark-quartic-bound}
+前定理の設定で
+\[
+                 35\le\dim A_{3,7}=34+\dim K\le38 .
+\]
+$h$ が階数1なら上界は37となる。被約な有限二十点なら全始点で上界38が成立する。
+\end{corollary}
+\begin{proof}
+始点を3にすると四組は位置順に $P,G^t,Q,F^t$ となる。
+命題\ref{prop:marked-completion-quartic-obstruction}の補完核は
+左上を零とする代わりに跡零の代表を取った同じ核である。
+元の窓が非零解を与えるので定理\ref{thm:two-mark-four-coordinates}で従う。
+被約な場合は系\ref{cor:two-simple-marks-exist}により各始点で二印を選べる。
+この上界は四次での障害の評価であり、下限の等号だけから全次数AS性は従わない。
+\end{proof}
+
+実装では $B'$ の四列以外の44列が独立なので、非零小行列式で
+44変数を消去し、残る37行四列の核を取れる。主元の選択は入力ごとに行う。
+特に $B'$ まで固定すれば補完は存在するとき一意で、非零小行列式の開集合で
+係数から正則に戻る。ここでは射影化前の線型系を扱っている。
+
 \subsection{許容二印の比較と自己同型}
 以下では四辺有限な標準AS窓を取り、位置ごとの倍率を除く。
 系\ref{cor:two-simple-marks-exist}の二つの縮約条件を満たす
