@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2630。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2631。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一位置に三割線があり二辺が可逆な場合、A を非スカラーとした順で C,D が可換なら、反対交換に対称化できる窓と射影次元74以下の部分で覆われる。
+
+[二辺可逆な可換対と逆行列の差](../guides/finite-single-line-commuting.md)。
 
 一位置だけの三割線で一辺だけが可逆な全域も、指定印の単純性の下で射影次元74以下。中心化環への制限と二つの跡で隣接射影を評価し、核自体の次元と区別した。
 
