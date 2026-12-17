@@ -1,0 +1,142 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{グラフ開集合全体の一辺への降下と十二次判定}
+\label{sec:graph-open-edge-quotient}
+定理\ref{thm:graph-open-and-failure}の開集合を射影化して $U$ と書き、
+$K,F$ をAS部分、四辺有限部分とする。ここでは $U$ のスキーム構造を保つ。
+一辺の指定は順序付きで、文字の反転や巡回で割らない。
+
+\begin{theorem}[全開集合での主束]\label{thm:graph-open-edge-torsor}
+位置 $1,2$ の辺への射は局所閉部分スキーム
+$L^+\subset\operatorname{Gr}(6,V_1\otimes V_2)$ への
+$\mathrm{PGL}(V_0)\times\mathrm{PGL}(V_3)$ 主束である。
+定理\ref{thm:universal-edge-torsor}の二段階の認識で、
+最後に標準有限Frobenius条件と四辺のグラフ条件までを調べれば
+$L^+$ の全幾何点を認識できる。$K$ の像 $L$ は $L^+$ で稠密開である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:universal-edge-torsor}で復元の失敗を除いた辺の開近傍を $O$ とする。
+すなわち、点対の全点で予備階数と $\operatorname{rank}\Phi\ge47$ を課し、
+さらに階数47の印での復元がAS窓にならない閉部分の射影像を除いたものである。
+$L\subset O$ であり、$U$ での $O$ の逆像は $K$ に等しい。
+実際、非ASなら定理\ref{thm:graph-open-and-failure}で四辺有限で純関係がなく、
+系\ref{cor:finite-frobenius-one-test}により各印で階数47で元の窓が戻るからである。
+これは開部分の等式であり、被約化を要しない。
+
+一方、点対が有限な辺の開集合 $O_f$ の逆像は $F$ である。
+これはグラフの前後への延長による。この開集合上では
+系\ref{cor:finite-frobenius-one-test}と定理\ref{thm:all-isolated-edge-descent}の
+主束を使う。$O\cap O_f$ では二つの局所閉像はスキームとして一致する。
+実際、主束からの忠実平坦降下により、どちらも同じ射の層としての像を表す。
+従って $O\cup O_f$ で貼って所要の局所閉部分と主束を得る。
+幾何点の判定ではAS入力に対しては定理\ref{thm:edge-fixed-minors}と
+定理\ref{thm:universal-edge-fixed-point}を、ほかは上の有限辺の復元を使う。
+逆は復元した窓自身が証人である。稠密性は系\ref{cor:graph-frobenius-seventeen}による。
+\end{proof}
+
+\begin{corollary}[十七成分と二つの商]\label{cor:graph-open-edge-quotient}
+$L^+$ は十七成分を持つ。有限部分は被約で次元45と44の二成分からなり、
+その交叉は滑らかな次元43である。有限部分の各成分および交叉外の全体は局所完全交叉である。
+$U$ と $L^+$ における軌道特殊化は同値である。
+それぞれの射影閉包に被約構造を入れると、それぞれの半安定開の中で
+$U_{\rm red},L^+_{\rm red}$ は飽和開であり、両者の良い商は同型である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:graph-open-edge-torsor}の滑らかな開全射は
+幾何学的に既約な繊維を持つ。系\ref{cor:universal-edge-components}と同じく、
+成分とその交叉、軌道閉包を引き戻せる。有限部分では
+定理\ref{thm:finite-frobenius-ambient}から射影化の1と主束の30を引く。
+滑らかさ、被約性と体上の局所完全交叉性は滑らかな全射で降下する。
+AS軌道の半安定極限は定理\ref{thm:edge-polystability}と
+系\ref{cor:edge-quotient-identification}でそれぞれAS部分に留まる。
+他の点は定理\ref{thm:all-finite-windows-semistable}と
+系\ref{cor:finite-edge-stability}で双方とも安定である。
+従って各開部分は半安定で、各軌道の半安定な極限を全て含む。
+もし同じ商点に対応する外の点があれば閉補集合に共通の閉軌道が入るので矛盾する。
+主束を経由して二段階で圏論的商を取れば良い商の同型を得る。
+\end{proof}
+
+\subsection{有限辺における外枠の除去}
+$A=V_1,B=V_2$ とし、節\ref{sec:edge-klein-determinant}の
+$M(x),K_x,L_R(x,y),G_R$ を使う。
+\begin{lemma}[有限辺の全逆像]\label{lem:graph-open-finite-klein}
+$L^+$ の有限辺 $R$ では $G_R$ は非零で、任意の六平面 $S$ について
+$[G_S]=[G_R]$ なら $S$ は外枠 $B$ の変更で $R$ になる。
+\end{lemma}
+\begin{proof}
+純関係はなく両側の点射影は有限である。
+$D\subset B$ に対する $m(D)=\dim(R\cap(A\otimes D))$ の上界は
+$\dim D=1,2,3$ の順に $0,2,3$ である。
+最後は片側の評価階数による。二平面で三本あれば、直線
+$\mathbb P(D^\perp)$ 上で残り三本しかなく点対が正次元となる。
+二本の場合でも残り四本の行列式がこの直線上で少なくとも一点に消える。
+二本を持つ異なる二平面は交わらない。交われば純関係の不在から
+その和の三空間に四本が入り矛盾する。従ってそれらの零化直線も互いに交わらず、
+有限な点射影に会うから個数は有限である。
+
+これで補題\ref{lem:edge-kernel-pencil}の証明に必要な支持の上界を得た。
+特に一般の $K_x$ の一般元は階数3で、これらの鉛筆は $R$ を張り、
+$L_R$ は共通因子を持たず、鉛筆は $f(y)\wedge L_R(x,y)=0$ で復元される。
+補題\ref{lem:edge-klein-span}の証明も同じ上界だけで使える。
+従って六成分の値の包は非退化で次元5以上である。
+
+まずある六平面 $S\subset A\otimes B^*$ について
+$L_S$ が $*L_R$ の非零定数倍となる場合を除く。
+一般の平面 $\Pi\subset\mathbb P(A^*)$ に制限して両評価の核束を
+$E_R,E_S$、余核を $Q_R,Q_S$ とする。$Q_R=0$ であり、
+$L_S$ の共通因子がないから $Q_S$ は有限長 $e$ である。
+核は滑らかな面の第二シジジーなので局所自由である。一般の $y$ を
+$\Pi$ の外に取り、$y$ による評価とその転置で
+\[
+ 0\to E_R\to B\otimes\mathcal O_\Pi\to E_S^*\to J\to0
+\]
+を得る。実際、合成は二平面の直交から零で、両写像とも有限個の点の外で階数2である。
+$R$ 側の階数低下は $K_y$ の元が消える点で、一般の鉛筆には
+階数2の元は有限個、階数1の元はない。$S$ 側も二つの外積の比例から同じである
+（$Q_S$ の台は除く）。中央の核は再び局所自由で、有限個の点の外での同型が延びる。
+評価列から $\operatorname{ch}_2(E_R)=-2,\ \operatorname{ch}_2(E_S)=e-2$
+だから $\ell J=e-4$ である。一方、第二の矢は $S^*\otimes\mathcal O_\Pi$ を経由するので
+$J$ は評価列の双対から得る長さ $e$ の $\mathcal Ext^2(Q_S,\mathcal O_\Pi)$
+に全射し矛盾する。有限の場合、補題\ref{lem:edge-klein-dual-limit}の
+長さ2の追加分は不要である。
+
+値の包が五次元ならその直交補の反射が全ての値を固定し、
+星と反射の合成が外枠の変更から来るので、今除いた場合が生じる。
+従って包は六次元で $G_R$ は非零である。Gram行列の一致で
+$L_S$ は外枠を合わせて $L_R$ か $*L_R$ の定数倍となる。
+後者を除いたので $S$ の一般の評価核が $K_x$ に入り、
+それらが $R$ を張ることから結論を得る。
+\end{proof}
+
+\begin{theorem}[全開集合に共通な十二次判定]\label{thm:graph-open-twelve}
+$U$ の任意の二点で、添字保持同型と軌道特殊化をそれぞれ
+指定辺の十二次形式 $[D^{(1)}]$ の第一枠での軌道一致と軌道特殊化で判定できる。
+四始点での相異なる軌道閉包の個数が最小周期である。
+全体に共通の62評価と次数 $12^{15}$ で足りる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:edge-twelve-universal}の形式を使う。
+各辺の外枠に関する半安定性と十二次形式の非消滅は
+定理\ref{thm:edge-twelve-base}からも従う。
+有限辺では前補題の支持の上界が厳密不等式を与え、非有限辺はAS辺である。
+同じ形式を与える任意の六平面は二枠で同型である。実際、
+有限辺なら $(x,0),(y,t),(0,z)$ に制限して補題\ref{lem:graph-open-finite-klein}を使う。
+非有限辺なら系\ref{cor:edge-twelve-outer}の証明により、
+二つの符号が残る場合も定理\ref{thm:edge-surface-twelve}で二枠で同型になる。
+
+源の二枠軌道の外枠半安定部分での閉包を、外枠の良い商に写す。
+像は閉で、その商は射影的である。従って十二次形式への射での像も閉じており、
+目標の形式が特殊化で得られれば、その形式を与える六平面がこの閉包にある。
+先の逆像の記述から目標辺自体も源の二枠軌道の閉包にある。
+逆は共変性で、四枠との比較は系\ref{cor:graph-open-edge-quotient}による。
+軌道閉包の一致は軌道の一致と同値である。
+標準有限Frobenius窓では四位置の同型を周期的に延長でき、逆に
+添字保持同型は四次交叉の直線を運ぶので四枠の同型を与える。
+この比較を巡回移動に使えば周期の主張を得る。
+
+系\ref{cor:graph-frobenius-seventeen}の稠密性で十二次形式の像閉包は
+AS部分からのものに等しい。よって系\ref{cor:two-edge-sixty-two}の
+割線を避ける射影を定理\ref{thm:edge-surface-twelve}と同じ像閉包で使える。
+射影は閉包上で単射かつ固有なので位相的閉包を保存し反映する。
+一位置の行列の射影空間は次元15で形式は十二次だから
+補題\ref{lem:bounded-orbit-equations}より上記の次数で足りる。
+\end{proof}

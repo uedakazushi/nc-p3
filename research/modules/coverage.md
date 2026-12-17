@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2553。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2554。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+標準有限Frobenius条件とグラフ条件の開集合全体が一辺の局所閉部分への主束となる。全十七成分と交叉を降下し、非AS点も含めて添字保持同型・周期・軌道特殊化を一辺の十二次行列式で判定する。
+
+[一辺の商](../guides/graph-open-edge.md)。
 
 有限Walsh成分の非AS因子外で薄い単純に付随する全閉路の跡が正則に延びる。八次対合の階数は1,2,3,4,5,6,10の七通りで、指定点と対合から薄い因子、十二次までの跡から半単純表現が復元できる。
 
