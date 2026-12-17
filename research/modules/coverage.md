@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2586。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2587。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+純平方を支配する二通常成分の最高直線の商は全AS域で正規。非ASのフェルマー点だけで通常商の完備環はA1正規化の定数と二次以上の項からなり、導手は極大イデアルの平方。階数四点上の局所長は8と8,8,9。
+
+[通常商の局所環と導手](../guides/elliptic-graded-conductor.md)。
 
 純平方の二通常曲面の射影正規化、判別式上の五有理曲線、局所長と跡判別式を決定。最高直線の通常商への正規化は全単射で、量子境界の一般点の閉軌道数は3と5。
 
