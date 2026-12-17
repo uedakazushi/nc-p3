@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2598。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2599。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一次元点グラフで純部分上の接次元が二以下なら、制限階数条件を満たす純部分の一固定点で微分が恒等であることと、四移動の恒等性が同値。周期が1を超える場合の負成分も局所検出。
+
+[一固定点の微分による成分判定](../guides/fixed-point-detector.md)。
 
 三次初期式に共通方向があれば各方向は固定され、接写像の行列式は1で、二重方向なら固有値−1の非自明なジョルダン型。整尖点、接する二枝の保存を排除し、交換と二重曲線を非零偏極差へ一括縮約。
 
