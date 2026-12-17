@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2672。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2673。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+最大成分で順序付き二印を保つ添字保持類の関数体は十五変数の純超越体。代表を有理式で復元し、印を忘れた類と枠付き成分の双方に次数380の有理被覆を構成。有理標本の全次数AS性も証明。
+
+[最大成分の二印付き有理表示](../guides/walsh-ordered-pair-rationality.md)。
 
 二印の三段目の全零因子は幾何的に整な一因子の四倍。一般四積で完備化した因子の正規化、導手、四隅の独立な二重被覆を決定。
 
