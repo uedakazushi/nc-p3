@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2607。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2608。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+節点のみの被約な四次完全交叉で四移動が非恒等かつ空間節点があれば、水平二次曲線から三係数表示と全同型条件を得る。全て最小周期一で、埋込み長は各節点で二以下、加法項は消える。
+
+[空間節点を持つ四次の全表示](../guides/nodal-spatial-windows.md)。
 
 被約で節点のみの二二次完全交叉では、埋込み部分を許しても四移動は種数一の向きを保つ。回転のない非恒等移動の共通倍率、各節点の局所環と有限位数条件を決定。
 
