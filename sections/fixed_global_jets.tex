@@ -1,0 +1,287 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{正次元の固定部分を含む二次判定}
+\label{sec:fixed-global-jets}
+標準AS窓の点グラフ $X$ が一次元とし、純部分を $Y$、四移動を $\sigma$、
+固定スキームを $F$ とする。$p\in F$ で
+\[
+ J(p):\quad \sigma^*=1\quad\text{on }\mathcal O_{X,p}/\mathfrak m_p^3
+\]
+と記す。接次元三の一点での検査がどこまで効くかを先に決める。
+
+\begin{lemma}[接次元三の恒等微分からの閉代表]\label{lem:fixed-jet-quantum}
+$p\in Y\cap F$ で接次元三、$d\sigma_p=I$ なら、閉代表は量子型である。
+$\sigma\ne1$ なら、多項式窓または向き付き面値のちょうど三つが一致する量子窓に限る。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:fixed-spatial-derivation}の三次形式 $f$ を取る。
+$p$ は曲線上にあるので接錐に非零の方向があり、それを $z$ 軸に取れば
+$\nabla f(0,0,1)=0$ である。従って $f=z f_2(x,y)+f_3(x,y)$ となる。
+命題\ref{prop:spatial-tangent-period-one-components}の証明の極限で
+水平代数の中心多項式拡大 $B[t]$ を得る。
+ここでは $B$ の三次交叉が巡回的なので
+定理\ref{thm:central-twenty-all}の $M=\beta=0$ を使える。
+
+$x,y,z$ の重みを $1,1,-2$ とすると $f_3$ が消え、
+交代項と $zf_2$ が残る。$f_2$ の階数が一なら $f_2$ を $y^2$ にし、
+さらに重み $-1,1,0$ でこれも消せる。
+この場合と $f_2=0$ では交代係数は非零である。実際、水平関係を
+$z$ 軸で評価した階数は二以上であり、対称項からは $f_2$ の行列しか寄与しない。
+従って極限は多項式窓である。
+
+階数二なら $f_2$ を $xy$ の倍数とすればよい。
+同じ評価階数から残る二つの巡回語の係数はどちらも非零であり、
+極限は $x_bx_c=Qx_cx_b$（巡回順）、$t$ 中心の量子窓である。
+全ての極限は上記の表示そのものから最高テンソルの極限である。
+定理\ref{thm:quantum-universal-chambers}の証明で量子窓は閉じている。
+定理\ref{thm:quantum-indexed-all}の面値は $(Q^{-3},Q,Q,Q)$
+（向きによる反転を許す）であり、$Q^4=1$ なら
+定理\ref{thm:quantum-shift-identity}を適用する。$Q=1$ は多項式窓である。
+\end{proof}
+
+\begin{lemma}[多項式窓の上での一歩]\label{lem:fixed-polynomial-jet}
+閉代表が多項式窓なら、命題\ref{prop:polynomial-fibre-cyclic-presentations}の
+符号付き巡回表示の一移動を $g$ とする。$J(p)$ が成り立てば $g$ も
+$p$ およびその二次近傍を固定する。
+\end{lemma}
+\begin{proof}
+$\sigma=g^4$ である。二次近傍とその一歩、二歩、三歩の像の
+スキーム論的和 $Z$ は有限で、$g$ は $Z$ に位数が四を割る自己同型を誘導する。
+定理\ref{thm:polynomial-shift-identity}の証明と同じ共通基底変更の余指標で
+多項式窓へ流し、動く $Z$ の平坦閉包を取る。
+有限長のHilbertスキームの固有性から離散付値環上で有限平坦である。
+片側評価行列の四次小行列式が消え、特殊点では可換窓なので階数三である。
+よって核直線で一歩が延長され、閉包への因子化も四乗の恒等性も
+平坦性で従う。特殊ファイバーの一歩は可換窓の対角である。
+座標環上で平均 $(1+g^*+(g^*)^2+(g^*)^3)/4$ は特殊点で恒等だから
+全体で可逆な射影、従って恒等である。一般ファイバーに戻せばよい。
+\end{proof}
+
+\begin{lemma}[三つの特異型の内導分]\label{lem:fixed-cyclic-inner}
+補題\ref{lem:fixed-spatial-derivation}の表示で $\lambda=1$ とし、
+$f$ と三文字の重みを次のいずれかとする。
+\[
+\begin{array}{c|c}
+ f&(\mathrm{wt}\,x,\mathrm{wt}\,y,\mathrm{wt}\,z)\\\hline
+ x^3/3+y^2z&(1,0,3)\\
+ x^2z+xy^2&(0,1,2)\\
+ (x^3+y^3)/3&(0,0,1)
+\end{array}                                                     \tag{P}
+\]
+水平代数の次数一の導分 $\delta$ で、三文字の像の可換化が
+$\langle\nabla f\rangle$ に入るものは内導分である。
+\end{lemma}
+\begin{proof}
+交換子は偏微分と等号で結ばれているから、実際に $B_2$ の中で
+$\delta(u)=C\nabla f$ と書ける。$C$ の交代部分は一次式との交換子で除ける。
+以後 $C$ は対称とする。最後の行では $f_z=0$ なので、対称化の前に第三列を自由に選べる。
+従って第三行の非対角項も交代部分に入れ、第三行と第三列をともに零にできる。
+
+$f$ の重みは三重みの和より一小さい。補題\ref{lem:fixed-spatial-four}の接線の議論で
+重み付随環は多項式環、交換子の最高部は $f$ のJacobian括弧の符号違いである。
+$C\ne0$ として、$C_{ij}\ne0$ のうち
+$\mathrm{wt}\, f-\mathrm{wt}\,u_i-\mathrm{wt}\,u_j$ が最大の項だけを残した
+対称行列を $C_0$ とする。導分のその重み差での記号は
+$V=C_0\nabla f$ となり、Poisson導分である。
+ゆえに $d_{\rm DR}(Vf)=(\operatorname{div}V)d_{\rm DR} f$ となる。
+外微分を取ると $\operatorname{div}V=0$ である。
+実際、これが非零一次式なら $f$ はその一文字の式になってしまう。
+よって
+\[
+                   (\nabla f)^t C_0\nabla f=0.
+\]
+最初の二行はHessian行列式が非零多項式だから偏微分は代数的に独立であり、
+矛盾する。最後の行では $x^2,y^2$ の代数的独立性から
+左上二行二列が零となり、やはり矛盾する。
+\end{proof}
+
+\begin{theorem}[空間接点で二次まで動かない非恒等類]\label{thm:fixed-global-exceptions}
+$p\in Y\cap F$ において接次元三で $J(p)$ が成り立ち、$\sigma\ne1$ とする。
+このような点を持つ添字保持同型類は全て最小周期1で、次の重複のない一覧で尽きる。
+いずれも通常代数 $B[t]$ の添字化である。
+\begin{enumerate}
+\item $Q\in k^\times,\ Q^4\ne1$ を反転で割り、
+$m=0,1,2$ を取る。ただし $Q^3=1$ なら $m=0$ は除く。
+水平三関係は巡回順に
+\[
+    x_bx_c-Qx_cx_b=A_a x_a^2,\qquad
+    A_1,\ldots,A_m=1,\qquad A_{m+1},\ldots,A_3=0 .
+\]
+\item 補題\ref{lem:fixed-cyclic-inner}の (P) の三類。
+\end{enumerate}
+全ての行で $[0:0:0:1]$ の近くでは $\sigma$ は恒等であるが、
+$t=0$ 上に $J(q)$ が成り立たない固定点 $q\in Y$ がある。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:fixed-jet-quantum}で二つの場合を調べればよい。
+
+\paragraph{三面が一致する場合。}
+定理\ref{thm:quantum-triple-face}の表示で $A_3=0$ とする。
+$t=0$ での左評価の行列式は
+\[
+          (1-Q^3)xyz-Q A_1 x^3-Q A_2 y^3 ,
+\]
+ただし $x=x_1,y=x_2,z=x_3$ とする。これが恒等零なら平面が入るので除く。
+この三次上で四歩後に戻る点は $A_a=0$ の座標点だけである。
+実際、$xy\ne0$ なら $xy'=Qyx'$ で比が変わる。
+$x',y'$ がともに零になれば残りの二式も使って $x=y=0$ となるから
+反復できる。$x=0,\ y\ne0$ なら $A_2=0$ が必要であり、
+$y,z$ の間でも同じ比の議論ができる。$y=0$ も同様である。
+座標点ではこの平面内の二つの接方向が自由で一歩の倍率は $Q,Q^{-1}$
+（定理\ref{thm:quantum-shift-identity}の証明）。いずれも四乗は1でない。
+従ってこの平面に $p$ はなく、また $q$ には第三座標点を取れる。
+
+$t=1$ では一歩が対角であり、
+$(1-Q)x_bx_c-A_a x_a^2-B_a x_a-D_a=0$ の三式を得る。
+接次元三の点ではJacobi行列が零なので全 $x_a$ が零、さらに $B_a=D_a=0$ である。
+逆にそのとき原点の接次元は三であり、第三軸を含むので純部分上にある。
+このチャートには高々一次元の部分しかない。実際、$xy=0$ であり、
+$x=0$ なら $yz=0$、$y=0$ なら $xz=0$ である。
+定理\ref{thm:quantum-triple-face}の指標で非零な高々二つの $A_a$ の重みは
+独立だから、巡回置換も使えば $m$ だけが残る。向きの反転は二添字の交換で
+$Q$ を逆数にし、$m$ を保つ。面値の重複数三からこれ以外の背景の同一視はない。
+
+\paragraph{多項式窓が閉代表の場合。}
+補題\ref{lem:fixed-polynomial-jet}の表示で $p$ は一歩の固定点、
+接写像も恒等なので、同じ水平文字と高さ文字 $t$ を全位置に取れる。
+補題\ref{lem:fixed-spatial-derivation}の証明で四辺は同じであり、
+$[t,u]=\delta(u)$ は通常導分の関係となる。
+$J(p)$ から $\overline{\delta(u)}$ は偏微分の張る空間に入る。
+ここで水平三次形式 $f$ は特異である。もし通常二重点を持つなら
+補題\ref{lem:fixed-jet-quantum}の重み極限で $zf_2$ が残り、$Q\ne1$ となる。
+実際二つの巡回係数の和は非零である。量子閉軌道の一意性に反する。
+従って $\lambda\ne0$ である（階数一以下の $f_2$ の場合の評価を使う）。
+$f$ が零または重複因子を持つなら、$t=1$ で対角三式
+$\nabla f=0$ の台だけで二次元以上となる。
+実際、混合式右辺の可換化もそこで消える。
+
+従って $f$ は被約で、尖点、滑らかな二次曲線とその接線、共点三直線に限る。
+射影変換で (P) の各形に取れる。さらに表の重みで $f$ と交代項の重み差が一なので、
+全体の倍率と併せて $\lambda=1$ に揃えられる。
+補題\ref{lem:fixed-cyclic-inner}により $t$ から一次式を引いて中心にできる。
+
+逆に (P) の各行で水平三次テンソルは巡回不変で、三つの縮約は交代部から独立である。
+左評価行列は
+\[
+  \tfrac12\operatorname{Hess}(f)+
+  \begin{pmatrix}0&-z&y\\ z&0&-x\\-y&x&0\end{pmatrix}
+\]
+で右評価は転置となる。行列式は順に
+\[
+    x^3-xy^2+3y^2z,\qquad
+    -x(x^2-3xz-3y^2),\qquad x^3+y^3 .
+\]
+右下成分を含む二つの主小行列式がともに消えると $x=y=0$、
+そのとき左上の小行列式は $z^2$ である。
+よって定理\ref{thm:central-twenty-all}が使える。
+$t=1$ では対角で $\nabla f=0$ の一次元の錐を得るから、
+その頂点で接次元三かつ $J(p)$ が成り立つ。
+$t=0$ の平面三次上で $q=[0:0:1:0]$ は一歩の固定点である。
+$z=z'=1$ で一次部を読むと最初の二行はそれぞれ
+$(x',y')=(x-2y,y),\ (x,y+2x)$ である。
+第三行では定理\ref{thm:fixed-concurrent-normal}の商と同じであり、
+系\ref{cor:fixed-second-jet}の計算で二次までに非恒等である。
+よっていずれも $J(q)$ は成り立たない。
+
+これらの窓は表の重みを逆向きに使って多項式窓へ流れる。
+具体的に水平三式で交換子より右辺の重みが一低いので、
+重みの負を用いると交換子が残る。極限の四テンソルは交叉直線の一意性で決まる。
+互いの区別には $t=0$ の外で台が一本の直線であることを使う。
+純部分の被約台を一次空間に表示すると、三次の既約成分を持つ場合、
+二次と直線を持つ場合、全て直線の場合が区別できる。
+実際、第一の行列式は $z$ について一次で両係数が互いに素、
+第二の二次因子は滑らかである。これで一覧を得る。
+\end{proof}
+
+\begin{corollary}[全曲線の二次判定]\label{cor:fixed-all-curve-jets}
+標準AS窓で点グラフが一次元なら次の条件は同値である。
+\begin{enumerate}
+\item $\sigma=1$。
+\item $[w]\in\mathcal W\cup\mathcal B$。
+\item $Y\cap F\ne\varnothing$ で、そこにある全ての閉点で $J$ が成り立つ。
+\item $Y$ 上の接次元の最大値を取る固定点 $p$ があり、$J(p)$ が成り立ち、
+定理\ref{thm:fixed-global-exceptions}の一覧に属さない。
+\end{enumerate}
+第三条件で、$J$ を検査する点は孤立点まで増やしてもよい。
+第四条件の例外照合には、閉代表の選択をせず一覧の通常表示との
+系\ref{cor:universal-edge-fibers}による同型条件の存在判定を使ってもよい。
+\end{corollary}
+\begin{proof}
+第一と第二は定理\ref{thm:global-identity-shift}による。
+第一なら残りは明らかである。純部分上の接次元が二以下なら
+系\ref{cor:fixed-second-jet}で第三または第四から第一が従う。
+接次元三の点が純部分上にあれば命題\ref{prop:automatic-spatial-tangent-mark}で
+その点は固定される。非恒等で第三または第四なら、
+接次元三の検査点で定理\ref{thm:fixed-global-exceptions}が使える。
+同定理の結論は第三にも第四にも反する。
+\end{proof}
+
+\begin{lemma}[曲面上の検出]\label{lem:fixed-surface-jet}
+点グラフの次元が二なら、二次元成分上に $J(p)$ の成り立たない固定点がある。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:plane-surface-normal}の三種を調べる。
+射影線型変換が固定点で二次まで恒等なら恒等である。
+実際、局所表示 $v\mapsto Av/(1+l(v))$ で $A=I$、次いで $l=0$ となる。
+
+滑らかな二次曲面では定理\ref{thm:quadric-fixed-lengths}の証明で
+二つの射影直線上の射影線型変換の積である。
+定理\ref{thm:smooth-quadric-quotients}で少なくとも一方は非恒等だから、
+各因子の固定点の組で分かる。
+整二次錐では定理\ref{thm:quadric-cone-quotients}と同じ移送計算を使う。
+頂点で $w=1$ とした無跡行列の座標 $U$ において、
+非スカラー行列の共役なら一次部で分かる。
+残る場合は $U\mapsto U/(1+\operatorname{tr}(NU))$（逆向きも許す）で、
+$N$ は非零無跡行列である。錐の斉次座標環は整域だから
+$\operatorname{tr}(NU)U$ はそこで零でない。
+
+平面成分上での作用は定理\ref{thm:plane-fixed-lengths}の証明の
+$H^{-t}$ だから非恒等なら既に分かる。$H=I$ として
+補題\ref{lem:plane-shift-identity}の二つの検査を使う。
+平面上の全点で $J$ が成り立つと仮定する。
+最初の検査で $p^t M^t p=0$ の各点について
+$4M^t p+p\times C=0$ を得る。重複直線の場合には、さらに
+$p=p_0+\eta p_1,\ \eta^2=0$ として任意の横断方向を取れる。
+このとき同補題の $\epsilon$ と合わせた環は
+$k[\eta,\epsilon]/(\eta^2,\epsilon^2)$ で極大イデアルの三乗が零であり、
+$\epsilon\eta$ の係数まで検査できる。
+従って重複直線でも全空間で同じ一次式が消え、同補題の計算から $M=0$ である。
+第二の検査も $\epsilon^3=0$ だけを使うので $b=0$ となり、可換窓になって矛盾する。
+\end{proof}
+
+\begin{theorem}[全次元での二次判定]\label{thm:fixed-universal-jets}
+標準AS窓の点グラフを $X$、最大次元成分の台の和を $X_{\max}$ とする。
+全ての次元で次の三条件は同値である。
+\begin{enumerate}
+\item $\sigma=1$。
+\item $[w]\in\mathcal W\cup\mathcal B\cup\mathcal O_{\rm pol}$。
+\item $F\cap X_{\max}\ne\varnothing$ であり、そこにある全ての閉点 $p$ で
+\[
+ \dim_k\mathcal O_{F,p}/\mathfrak m_{F,p}^3
+ =\dim_k\mathcal O_{X,p}/\mathfrak m_{X,p}^3 .
+\]
+\end{enumerate}
+第三条件の等式を $F$ の全ての閉点に課しても同値である。
+局所検査は各点で高々九行二十四列の階数比較に帰着する。
+三乗を二乗に下げることはできない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:global-identity-shift}で最初の二条件は同値である。
+等式は自然な全射の同型性、従って $J(p)$ と同値である。
+有限なら定理\ref{thm:finite-cubic-separators}で恒等、長さ二十である。
+一次元では系\ref{cor:fixed-all-curve-jets}、二次元では
+補題\ref{lem:fixed-surface-jet}を使う。三次元なら可換窓である。
+
+各点で四位置のアフィン座標をとり、最初の位置の三変数を中心化する。
+各辺の六式のうち次位置の三座標について一次独立な三式を使い、
+次の点を二次まで求める。係数行列の定数部が可逆なので逐次一意に解ける。
+第一辺の残り三式の代入結果が $X$ の局所方程式を与え、
+四辺で得た最後の三座標と元の三座標の差を加えると $F$ の方程式になる。
+実際、点グラフ上で各辺の写像は一意で、四歩の合成が $\sigma$ である。
+定数項がないので各式と三変数による一次倍だけを取り、
+一次と二次の九単項式で三式なら十二列、六式なら二十四列を比較する。
+各座標と小行列式の選択は有限開被覆で行え、各階数の場合に分けて
+不一致点の有無を構成可能集合の空判定で調べられる。
+
+最後に定理\ref{thm:fixed-spatial-list}の (K) は唯一の固定点が純曲線上にあり、
+微分は恒等だが固定部分は有限である。
+\end{proof}

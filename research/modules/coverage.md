@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2601。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2602。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+全次元で四移動の恒等性を、最大次元成分上の固定点の存在と全固定点での二次までの一致で判定。各点では九行二十四列。曲線上の接次元三で一点の二次検査をすり抜ける全非恒等類も決定。
+
+[全次元での二次判定](../guides/fixed-global-jets.md)。
 
 曲線グラフの有限固定部分は長さ四、八で局所完全交叉、長さ五で唯一の非Gorenstein点を持つ。接次元三で微分が恒等の例外は三次、五次、七次の三行で尽き、共点三直線の両族の通常ファイバーを決定。
 
