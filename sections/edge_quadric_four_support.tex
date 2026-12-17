@@ -1,0 +1,88 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{交代階数四の通過成分と非正規値での交叉}
+\label{sec:edge-quadric-four-support}
+
+\begin{lemma}[特異二種と共鳴表示B]\label{lem:quadric-four-resonance}
+定理\ref{thm:central-pbw-resonant-two-charts}の表示Bで
+\[
+ Y=1,\quad X=Z=0,\quad C=c,\quad q_{\rm par}=c/2,\quad p=-ac/2
+\]
+とする。$c\ne0$ で点グラフは二次錐、$c=0$ で二平面の和であり、
+定理\ref{thm:quadric-graph-blocks}の交代階数4の特異二種を尽くす。
+\end{lemma}
+\begin{proof}
+語順を $u,x,y,t$ とし、第一辺の右枠で $x,y$ に $a^{-1},a$ を掛ける。
+得られる辺の基底は
+\[
+ [x,t],\ [y,t],\ [y,u],\ [x,u],\
+ xy+yx-a^3ct^2,\quad [u,t]-\tfrac{a^3}2[x,y]
+\]
+である。実際、テンソルの末尾二文字を順に
+$uy,ux,xt,yt,ut,xy$ に固定し、行を
+$xt,yt,yu,xu,xy,ut$ に取れば行列式は $-a$ となる。
+同じ行で表示した六本の係数行列は行列式1である。
+これを使って全十六列を六本で展開すると全係数が一致する。
+\path{research/guides/edge-quadric-four.md} で
+$\mathbb Q[a,c]/(a^4+1)$ 上の全256係数を照合する。
+
+交代部分の零化形式は $x\wedge y$ と $u\wedge t$ に
+$1,a^3/2$ を取り、混合項で零となる。従って非退化であり、
+対称式の階数は順に3と2である。定理\ref{thm:quadric-graph-blocks}で結論を得る。
+\end{proof}
+
+\begin{theorem}[交代階数四の全通過成分]\label{thm:quadric-four-support}
+交代階数4の二次因子型の全AS点で $\mathcal C_-$ が通る。
+二平面の和ではさらに $\mathcal Q$ が通り、ほかの所属はない。
+\end{theorem}
+\begin{proof}
+特異二種では補題\ref{lem:quadric-four-resonance}と
+定理\ref{thm:central-pbw-resonant-ore-membership}を使う。
+$c\ne0$ は $CY\ne0$ なので通過成分は $\mathcal C_-$ のみである。
+$c=0$ は両成分に入り、量子背景に特殊化するので
+定理\ref{thm:resonant-all-ambient-components}から残る候補は $\mathcal L$ だけである。
+しかし定理\ref{thm:resonant-full-boundary-indexed-classes}で
+$O T_m$ は背景とも $I T_\varnothing,R_\eta T_\varnothing$ とも異なり、
+定理\ref{thm:quantum-log-noncommutative}で除かれる。
+
+滑らかな場合は定理\ref{thm:negative-pairing-boundary}の証明により
+$\mathcal C_-$ に入る。実際、定理\ref{thm:smooth-quadric-graphs}の座標の
+$-2$ 以外が直接得られ、残る値も同じ正則な族の特殊化である。
+この窓は閉軌道で、量子型でなく正則正規一次直線列を持たない。
+従って命題\ref{prop:closed-formats-six}で
+$\mathcal L,\mathcal Q,\mathcal P$ は除かれる。
+定理\ref{thm:component-nerve}により残るのは
+$\mathcal W,\mathcal B$ で、後者なら閉軌道なので
+定理\ref{thm:negative-reflection-closed}より前者でもある。
+
+定理\ref{thm:smooth-quadric-shifts}の証明で無限列の対角グラフの枠を
+四位置に戻す補正は $J=\operatorname{diag}(1,1,-1,-1)$ である。
+従って四移動は曲面上で $J$ の射影作用となる。実際、同定理の
+第一行で $a=1$ の一移動は対角グラフの枠で位数2の交換であり、
+四位置での四乗にこの補正が残る。$m^2=-1$ でもこの行を使える。
+曲面は既約で二本の固定直線に含まれず、四移動は恒等でない。
+よって定理\ref{thm:negative-fixed-curves}で $\mathcal W$ も除かれる。
+\end{proof}
+
+\begin{corollary}[負成分の像とOre成分との交叉]\label{cor:quadric-four-intersection}
+定理\ref{thm:quadric-image-boundary}の非正規値のうちグラフ開集合から来る部分で、
+$\mathcal C_-$ の像はちょうど $N_4$ の $\Delta\ne0$ 部分である。
+ここで $\mathcal Q$ との交叉は被約で取ると二成分であり、
+\[
+   \operatorname{rank}\Omega=2,\qquad
+   \operatorname{rank}q=2
+\]
+でそれぞれ与えられる。次元は13と11で、共通部分は次元10である。
+両成分は滑らかで $N_4$ の中で横断的に交わる。
+共通部分はちょうど $\mathcal L$ も通る部分である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:quadric-poisson-support}、\ref{thm:quadric-quantum-support}、
+\ref{thm:quadric-four-support}を合わせる。
+$N_4$ では $s=0$ なので $\Delta\ne0$ なら $q$ の階数は2以上であり、
+交代階数2なら必ず $d=2$ である。従って条件は表示通りとなる。
+二つの階数条件は補題\ref{lem:quadric-image-embedding}の積の別の因子に課される。
+第一条件は滑らかな四次元Grassmann多様体、第二条件は台の二平面上で
+非退化二元二次式を射影的に選ぶ滑らかな六次元既約多様体である。
+共通部分にも $\Omega=X\wedge Y,q=xy$ があるので開条件で次元は変わらない。
+以上は第一枠を残した像の次元である。
+\end{proof}
