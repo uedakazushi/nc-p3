@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v932
+# 依存・一次文献・証明位置 — 2026-12-12 / v933
+
+## 比較直線の特殊点と巡回条件
+
+一位置の三割線で二辺可逆かつ非可換な場合、e,ψ が B に関し両側巡回なら β=0、J,L の従属・非巡回を含めて射影次元74以下。
+[証明](../sections/finite_single_line_comparison_extension.tex)・[検算](guides/finite-single-line-comparison-extension.md)。逆行列の縮約が消える場合も含める。
+
 
 ## 非可換な二辺の比較直線
 
