@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2536。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2537。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+標準四頂点での有限中心切断の対称跡を証明。中心冪から相対跡と対称な極小表示を復元し、全次数判定の中央方程式を一始点に集約。
+
+[巡回跡](../../sections/cyclic_middle_trace.tex)。
 
 合流表の十八類で十六通常成分に限らない全逆像を記述。交換移動の孤立した共役類、可換背景の単冪とJordan重複を含む。
 
