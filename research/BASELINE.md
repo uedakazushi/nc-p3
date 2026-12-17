@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v943
+# 依存・一次文献・証明位置 — 2026-12-12 / v944
+
+## 比例対の交換対称点と階数八の差
+
+隣接二辺だけ可逆で三割線なし、C,D 比例かつ A,B 非可換なら交換対称または射影次元74以下。同時対称化と階数8の差だけで重根も扱う。
+[証明](../sections/finite_adjacent_proportional_symmetry.tex)・[検算](guides/finite-adjacent-proportional-symmetry.md)。重根も同じ差の計算で扱う。
+
 
 ## 二印の順序と可換な側の交替
 
