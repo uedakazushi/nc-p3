@@ -1,0 +1,168 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{外の二枠の軌道次数の全十五値}
+\label{sec:edge-degree-spectrum}
+
+\subsection{平面の外と平面に沿う残余}
+\begin{lemma}[平面を除いた四つの二次式]
+\label{lem:edge-plane-four-quadrics}
+標準AS窓の点スキームが平面を成分に持つとする。
+定理\ref{thm:plane-surface-normal}、\ref{thm:plane-quotient-all-marked}
+の中央化を用い、二点を $(p,t),(y,s)$ と書く。
+三成分の列を使って関係を
+\[
+              ty=sp,\qquad p\times Ay=sL(p,t)
+\]
+とする。ここで $A$ は可逆、$L$ は一次式の列で、$\times$ は外積である。
+このとき第一射影像のイデアル層は
+\[
+              t(G_1,G_2,G_3,H),\qquad
+ G=p\times Ap-tL,\qquad H=p^{\mathsf T}L
+\]
+で生成される。四つの二次式に $p^{\mathsf T}G+tH=0$ がある。
+\end{lemma}
+\begin{proof}
+点対の式から $sG=0$、$sH=0$ となる。従って $ty=sp$ により
+$y$ の各成分に $tG,tH$ を掛けても零である。第二点は射影座標なので
+$tG,tH$ はスキームとして消える。
+
+逆に第一射影像は、これら六式の第二点についての係数行列の
+最大小行列式で定まる。上三行のうち二行以上を使う小行列式は、
+最後の列を元の行列に $(p,t)$ を掛けた列に替えると $t$ 倍になる。
+この列は上で零、下で $G$ となるので、展開して $t$ で割り戻せば
+$t(G_1,G_2,G_3)$ に入る。上の第 $i$ 行だけを使うと
+小行列式は $-t(\operatorname{adj}(A)p)_i H$ である。
+実際、$p$ との外積の行列の余因子行列は $pp^{\mathsf T}$ である。
+従って逆包含も成立する。特に平面に沿う寄与を計算するときも $H$ を保持する。
+例えば $[x,y]=0,\ [z,x]=x^2,\ [z,y]=xy+t^2$ と $t$ の中心性を課すと、
+$G$ のイデアルは $(x^2,xy+t^2)$、第四式は単元倍を除き $tx$ である。
+$y=1$ で $x=-t^2$ を代入すると第四式が余長を4から3に下げる。
+実際、この例は $k[x,y,t]$ 上の微分 Ore 拡大であり、
+三文字商も同様に二文字多項式環上の微分 Ore 拡大である。
+順序語基底と定理\ref{thm:regular-normal-linear}の PBW 条件が適用できる。
+\end{proof}
+
+\begin{proposition}[曲面を持つときの上界]
+\label{prop:edge-surface-residual}
+定理\ref{thm:edge-plane-profile}の $m=1$ なら $r\le3$、
+$m=2$ なら $r\le1$ である。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:graph-open-and-failure}によりAS性がある。
+平面があれば補題\ref{lem:edge-plane-four-quadrics}を使う。
+$m=1$ なら四式に共通因子はない。これらが与える有理写像
+$\phi:\mathbb P^3\dashrightarrow\mathbb P^3$ の像の次元は2以上である。
+実際、像点 $b$ のファイバーは一次関係により $b$ が指定する平面に入る。
+従って像は一点にならず、曲線なら一般ファイバーは対応する平面に稠密となる。
+異なる一般二平面の交線は全て基点に入る。平面上で写像の定義される全ての点は
+その同じ値を取るからである。基点の次元は高々1なので交線は有限通りである。
+像曲線の二乗は既約だから一般の交線は一定で、像曲線は直線となる。
+このとき独立な二式 $U,V$ で全成分が書け、一次関係は独立な一次式
+$l,l'$ による $lU+l'V=0$ となる。従って二式は一次の共通因子を持ち矛盾する。
+
+一般平面への制限でも像の次元は2である。
+一般点で階数2以上の微分を一般の二方向に制限すればよい。
+従って一般二式の平面上の交叉長4の一部は基点の外にある。
+命題\ref{prop:edge-plane-length}の簡約の証明は同じイデアル層を
+生成するこの四式にも使えるため、基点上の寄与 $r$ は3以下である。
+$m=2$ なら四式からさらに共通一次因子を除くと、残りは共通因子のない
+一次式なので、曲線が残るとしても単純な直線一本だけである。
+
+平面がなく $m=2$ なら整二次曲面がある。
+補題\ref{lem:edge-four-polarizations}の証明の通り両射影の偏極は
+この曲面上で同型であり、いずれも完全線型系である。
+そのためグラフを対角に取れる。関係六式は交代式六つと
+二次曲面の対称双一次式 $B$ の包に入る。
+全て交代式なら多項式窓なので、交代式である五式を選べる。
+この五式による条件は $x\wedge y$ がある固定直線 $k\omega$ に入ることである。
+残る式を $C(x,y)=B(x,y)+D(x,y)$ とし、$D$ は交代式とする。
+$\omega$ が分解不能なら $x\wedge\omega\ne0$ なので五式だけで対角となり
+残余はない。分解可能なら $\omega=e_0\wedge e_1$ とする。
+対応する直線の外では同じく対角である。
+直線上で $x_0=1$ とし、$y$ は射影化の前で
+$y=\lambda x+\mu e_1$ と書ける。残る条件は
+\[
+ x_2\mu=x_3\mu=0,\qquad \lambda B(x,x)+\mu C(x,e_1)=0 .
+\]
+これは五式のうち $02,03$ で二座標を消した表示である。
+従って最大小行列式のイデアルは $B(x,x)(x_2,x_3)$ であり、
+$x_1=1$ でも同様となる。よってこの場合も $r\le1$ である。
+\end{proof}
+
+\subsection{全ての値の実現}
+\begin{theorem}[十五通りの軌道次数]
+\label{thm:edge-degree-spectrum}
+グラフ開集合で可能な外の二枠の軌道次数は、標準AS窓で全て実現する。
+多項式窓の $88991296$ と、次の十四組に対する
+$150752000-6900448m-1776816(6m-m^2+r)$ がその全体である。
+\[
+\begin{array}{c|c}
+ m&r\\\hline
+ 0&0,1,2,3,4,5,6,7\\
+ 1&0,1,2,3\\
+ 2&0,1
+\end{array}
+\]
+これらは相異なる。従って軌道次数は点スキームの次元を決め、
+次元の異なる二点では高次元の方が次数は低い。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:edge-plane-profile}、系\ref{cor:edge-spatial-cover}、
+命題\ref{prop:edge-surface-residual}で表に限られる。
+各行で $r$ が増えると次数は真に減り、各行の最後の値は
+次の行の最初の値より大きい。最後の値は $120959760$ である。
+
+\paragraph{中央拡大で得る八組}
+三文字 $x,y,z$ の巡回順で
+\[
+ yz-\lambda zy=(1-\lambda)F_x,\quad
+ zx-\lambda xz=(1-\lambda)F_y,\quad
+ xy-\lambda yx=(1-\lambda)F_z
+\]
+とし、$t$ は中心で $F_i$ は $ti$ と $t^2$ の線型結合とする。
+商は三文字量子多項式環である。三次交叉の生成元は
+各二次関係の左に残りの文字を付けた和であり、右に付けた和とも等しい。
+従って定理\ref{thm:regular-normal-linear}の $h,b$ はともに零で、
+全て標準AS窓を与える。$\lambda$ は原始三乗根または $-1$ とする。
+$t\ne0$ では対角となり、残る式は $yz=F_x,zx=F_y,xy=F_z$ である。
+\[
+\begin{array}{c|c|c}
+ (F_x,F_y,F_z)&\lambda^3=1,\ \lambda\ne1\text{ での }r&
+ \lambda=-1\text{ での }r\\\hline
+ (t^2,t^2,t^2)&0&3\\
+ (tx,ty,0)&1&4\\
+ (t^2,0,0)&2&5\\
+ (0,0,0)&3&6
+\end{array}
+\]
+実際 $t=1$ での曲線は順に、なし、$z$ 軸、$x=0,yz=1$、
+三座標軸である。それぞれ一般点で単純であり、特に第二行では
+二つの一次条件の行列式は符号を除き $z^2-1$ である。
+$t=0$ では三乗根の場合は平面全体で、対角の点は三座標点だけである。
+従って補題\ref{lem:edge-plane-four-quadrics}で $G$ が平面上で消えるのは
+この三点だけで、$m=1$、平面内に残余曲線はない。
+$-1$ の場合は三角形で、各辺の一般点では前後の点は異なる。
+従って中心三式から $t=s=0$ が従い、第三座標とその次位置の座標は
+二つの独立な一次式で消える。この三直線は各々単純である。
+
+\paragraph{残る値}
+$m=2,r=0$ は定理\ref{thm:smooth-quadric-quotients}の
+第二の族で比を2とすればよい。$m=2,r=1$ には四文字のうち一対だけを
+反交換させ他は可換とした定理\ref{thm:quantum-indexed-all}の例を取る。
+五つの交代式の残りが反交換式なので、命題\ref{prop:edge-surface-residual}の二次小行列式の計算で
+二平面とその残余直線を得る。
+$m=0$ で $r=0$ は定理\ref{thm:walsh-full-component}の証明の有限例、
+$r=1$ は定理\ref{thm:sharp-isolated-length-ten}の等号例と
+定理\ref{thm:isolated-nine-ten-line}、$r=7$ は
+定理\ref{thm:edge-spatial-exceptions}の Jordan 型で得る。
+
+最後に $m=0,r=2$ には補題\ref{lem:conic-quantum-bridge}の
+$(b,p,r,h)=(0,2,3,1)$ を使う。補題の一径数極限が量子窓なので
+命題\ref{prop:global-as-saturation}のAS開性と枠不変性からASである。
+$v=0,\ x^2+y^2=0$ の対角二直線が含まれる。
+平面 $z=x+2y+3v$ で第一射影の最大小行列式を制限すると
+$x=1$ で $(y^2+1,v)$、$y=1$ で $(x^2+1,v)$、$v=1$ で単位イデアルである。
+\path{research/guides/edge-degree-spectrum.md} に有理数上の全計算を示す。
+従って曲面はなく、純曲線の次数は2である。
+実際、この平面はどの曲線成分も含まず、純曲線の切断長はその次数である。
+定理\ref{thm:edge-spatial-exceptions}で補正はない。
+\end{proof}

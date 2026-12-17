@@ -1,46 +1,51 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2678,
+  "mathematical_version": 2679,
   "organization_revision": 6,
-  "scope": "一次元の点スキームで純次数と重複度の差を全決定。直線に沿う反可換型とJordan型だけが差一、他は一致。接次元三の分岐後は平面計算で大域被覆の次数が分かる。",
+  "scope": "外の二枠の軌道次数を全十五値に決定し、全ての標準AS実現例を提示。平面に沿う残余を四つの二次式で表し、第四式を落とすと誤る例を明示。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "一次元の点スキームで純次数と重複度の差を全決定。直線に沿う反可換型とJordan型だけが差一、他は一致。接次元三の分岐後は平面計算で大域被覆の次数が分かる。"
+    "note": "外の二枠の軌道次数を全十五値に決定し、全ての標準AS実現例を提示。平面に沿う残余を四つの二次式で表し、第四式を落とすと誤る例を明示。"
   },
-  "source_baseline": "research/BASELINE.md v978",
+  "source_baseline": "research/BASELINE.md v979",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/edge_spatial_multiplicity.tex:lem:edge-spatial-reduction",
-      "sections/edge_spatial_multiplicity.tex:thm:edge-spatial-exceptions",
-      "sections/edge_spatial_multiplicity.tex:cor:edge-spatial-cover",
-      "sections/spatial_configurations.tex:thm:spatial-line-period",
-      "sections/spatial_configurations.tex:thm:spatial-line-data",
-      "sections/spatial_configurations.tex:thm:spatial-binary-cubics",
+      "sections/edge_degree_spectrum.tex:lem:edge-plane-four-quadrics",
+      "sections/edge_degree_spectrum.tex:prop:edge-surface-residual",
+      "sections/edge_degree_spectrum.tex:thm:edge-degree-spectrum",
+      "sections/quadric_cone_quotients.tex:thm:plane-surface-normal",
+      "sections/plane_quotient_normal_forms.tex:thm:plane-quotient-all-marked",
+      "sections/regular_normal_linear.tex:thm:regular-normal-linear",
       "sections/edge_plane_degrees.tex:thm:edge-plane-profile",
-      "sections/spatial_configurations.tex:thm:spatial-secant",
-      "sections/edge_plane_degrees.tex:prop:edge-plane-length",
       "sections/graph_failure_boundary.tex:thm:graph-open-and-failure",
-      "sections/point_graph_curves.tex:thm:point-graph-curve-degree",
-      "sections/seventeen_global_cover.tex:lem:low-degree-seventeen-cover",
-      "sections/seventeen_global_cover.tex:lem:high-degree-seventeen-cover",
-      "sections/edge_plane_degrees.tex:cor:edge-plane-specialization"
+      "sections/edge_plane_degrees.tex:prop:edge-plane-length",
+      "sections/edge_plane_degrees.tex:lem:edge-four-polarizations",
+      "sections/edge_spatial_multiplicity.tex:cor:edge-spatial-cover",
+      "sections/smooth_quadric_quotients.tex:thm:smooth-quadric-quotients",
+      "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+      "sections/walsh_full_component.tex:thm:walsh-full-component",
+      "sections/four_cycle_quantum_component_germs.tex:thm:sharp-isolated-length-ten",
+      "sections/four_cycle_quantum_component_germs.tex:thm:isolated-nine-ten-line",
+      "sections/edge_spatial_multiplicity.tex:thm:edge-spatial-exceptions",
+      "sections/fixed_conic_completion.tex:lem:conic-quantum-bridge",
+      "sections/global_as_invariants.tex:prop:global-as-saturation"
     ],
-    "checked": "直線の一般点で可換型をブローアップし、三つ目の式の所属を一次コホモロジーの消滅で降下。二つの例外の局所イデアルと外の各成分を点検し、平面で重複度と長さを別々に検算。",
+    "checked": "平面商で最大小行列式のイデアルを両方向に確認。残余写像の像次元、二次曲面の局所行列、中央拡大と全実現例を点検。次数表と二直線を有理数上で検算。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "At the generic point of the spatial line only. Characteristic zero, commutative horizontal algebra.",
-      "All standard AS windows with one dimensional point scheme. No assertion of local complete intersection at all closed points.",
-      "Graph open locus, plane test after the spatial branch. The bound on orbit degrees counts candidates only."
+      "Centralized plane quotient. Equality of ideal sheaves, not of unsaturated homogeneous ideals.",
+      "Windows in the graph open locus with a surface component and proper projected point scheme.",
+      "Degree of the orbit of the two exterior projective frames. Not a classification of orbits by degree."
     ],
-    "retained_not_reexecuted": "6036 earlier results preserved. Three results on multiplicity corrections. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "6039 earlier results preserved. Three results on the orbit degree spectrum. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -127,19 +132,27 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "直線の一般点で可換型をブローアップし、三つ目の式の所属を一次コホモロジーの消滅で降下。二つの例外の局所イデアルと外の各成分を点検し、平面で重複度と長さを別々に検算。"
+      "scope": "平面商で最大小行列式のイデアルを両方向に確認。残余写像の像次元、二次曲面の局所行列、中央拡大と全実現例を点検。次数表と二直線を有理数上で検算。"
     },
     {
-      "command": "research/guides/edge-spatial-multiplicity.md",
+      "command": "research/guides/edge-degree-spectrum.md",
       "result": "PASS",
-      "scope": "Rational multiplicities and colengths from the four plane tests and monomial powers through 32.",
+      "scope": "All coefficients of the one top row minors, fifteen integer values and complete rational Groebner bases on three charts for the degree two witness.",
       "inputs_sha256": {
+        "sections/edge_degree_spectrum.tex": "ee23b21e20c03fb6929cb13679a12d13f5e71125876aacc242f311c94366d3c3",
         "sections/edge_plane_degrees.tex": "e748beaced58c9173c156e18ca852363271f074279774408f66a8b2cf7aad1a8",
         "sections/edge_spatial_multiplicity.tex": "c83731f8b458e20fd977f5dc1c3c5fefe0d36701b1cfe8348cbe2928e5b3f8cd",
+        "sections/fixed_conic_completion.tex": "6c2690f886125f0c8c2a40cb9571a4215b328568bb304a26974baf18e34322eb",
+        "sections/four_cycle_quantum_component_germs.tex": "f891224ec53093495defece347b70e5c59a84c6ea9a87396a3e7f84527c6633e",
+        "sections/global_as_invariants.tex": "c35f82671acc4357f3588ff446b57ac31beec4d8dc882c01a9202637705a3c67",
         "sections/graph_failure_boundary.tex": "833bba912b9f40fa82c739d828638d82d05d5a88ecd0b0003a249aec5071a592",
-        "sections/point_graph_curves.tex": "4b9157b9cd51db950ae8d52b27eef307cc65f8f79336c89ad0e6185bd0d698be",
-        "sections/seventeen_global_cover.tex": "da33ddafecd416f475224d05654b0e2f17d743dc16c32804f770cfff73ef72d7",
-        "sections/spatial_configurations.tex": "89769cce2169149b56762b873878229ce6aac825e93816df83d41a07b064ff57",
+        "sections/plane_quotient_normal_forms.tex": "aa7c6c5bb187a6a1eef8220e77fabdab5284b2894b8cd1b6d12dc49dffd495c1",
+        "sections/quadric_cone_quotients.tex": "9b7d88eeecf8e525bdd7c320fad83dc80c5d62b803d2b8d5d526808640e0f283",
+        "sections/quantum_indexed.tex": "8605ad688742c88dc57981a15fa25d920f340b40ff49e56280073114229ca091",
+        "sections/regular_normal_linear.tex": "2331d06921bca0a17f30dcb8fb7d5f1e439fe4ab52839632f756b0072797e9a2",
+        "sections/smooth_quadric_quotients.tex": "3472d6b83aa7131b47e9ba900ea246290585e53eb00a7d671874dbcbb6f09284",
+        "sections/walsh_full_component.tex": "c9b24284785e4040a3518220b878e7396876e8304ff706d8adfd47528f0bb5f4",
+        "research/guides/edge-degree-spectrum.md": "df546769efa904a392f0046394bf5284b09d70ab67de6b644957ecd5215cd5cd",
         "research/guides/edge-spatial-multiplicity.md": "46c49382dbfcdebec520886071165ebe61a9de47b3d5e8b7535b002bc3727465",
         "research/guides/edge-plane-degrees.md": "40ed31d15fabc7ccea846ded83001b61139df3739c22bb43f864ebc5e4b99fdd",
         "research/guides/edge-frame-degrees.md": "5af686d9070f89a085044084398d8cdea8f978e4ae3b72bcdbd17b50cf18b1c2",
@@ -392,7 +405,7 @@
         "sections/binary_product_obstruction.tex": "7a40ff5119c2907c85c5823f1512bf5138436a0f8e6bd16d01bf61c3fefe6b08",
         "sections/bisymmetric_finite_path_test.tex": "8d65bfdb60845ba0ca637a5141e6c54ca3274b1273705e758c53a605efbefe63",
         "papers/parts/coverage-finite-windows.tex": "79e59c4bfdc095c11720bda3b83ff8cf5ef26b6797df3026d8404a40bbbf1cbf",
-        "research/guides/manuscript-links.md": "34e891cb46095bd5df3355dd92741dec5d7ac565ab91c06674beae40d64d0082",
+        "research/guides/manuscript-links.md": "c9fa4b17c0cd5c2b47e85542705c0099877b38c84964111dd69562347a701ee1",
         "computations/verify_parallel_horizontal_moduli.py": "2f428274f835a43dc94cc337cfc91cc4a0d03960687ac183a53c4077e4c0a064",
         "sections/finite_seventeen_site_pencils.tex": "fd08b1d453ed1758cd9be7cc62e16fc0857c1da074f9d9e1b308a68224661614",
         "sections/finite_long_return.tex": "07916b324736e01d2ce07d3887fc6dc2cae19db693654d77cefb5608f3e8f6ef",
@@ -485,14 +498,14 @@
         "sections/infinitesimal_edge_rigidity.tex": "43c3266744ae090388faa15ad5470c95dba5f40b6589083ffbe40a60deff2c57",
         "research/guides/infinitesimal-edge-rigidity.md": "ce5c7b97bce7fdee069a0ecdd50a1e5a7287bb1c46c3fd27007b74a1d7330674",
         "research/guides/two-mark-completion.md": "dcce2c21936556b4a217e2f4e4457d0783ecd8cc85969aa1ba851da300164756",
-        "research/guides/core-routes.md": "9ad2facb2a1af30143152a485e0727ee46bc1599f129ee3bf487ac4ff78ca0f8",
+        "research/guides/core-routes.md": "273be75bb11233cee4487f6df36f761d200c1400034931196c225a1d5849af19",
         "sections/finite_point_chart.tex": "d7ca1470994a6ed6dbfad3925ed339d30b3ec1162ca266fe4c5af85f0be23f21",
-        "research/guides/proof-links.md": "a99c440c8a316427cbf6f5f70d056562d079d4796f08c85cddf15bf534f112e7",
+        "research/guides/proof-links.md": "0f81457ee1a2edc27183c6339785de010ba5e677657bfa809a571c4c22a91959",
         "research/guides/balanced-edge-surfaces.md": "085a72338204e7c0b55a7cbaf276563a8677f064044ef814966f0d0ba4de8406",
-        "research/guides/dihedral-recovery.md": "b7a2497b081591c94f7dd32730e5de1b5eebc94ed35b11a642ad699cf610cd0e",
-        "research/BASELINE.md": "b00ee4cb77f4f94c530f18b1ed18432e0c7aa50c74c6308fe876d3b3768d7eb2",
-        "papers/nc-p3.tex": "81a5d3fd7fbb4addc126fa5a33f3fe23141ff4128152c1eaa0789fec4fed469a",
-        "papers/parts/local-deformations.tex": "ab0d26facc9d9c257d83727afa218a76cae7d28660597159114616454f804c7e"
+        "research/guides/dihedral-recovery.md": "44b93c31e27554540caf7e78f8b714eadeaa0ebede8073b66967244fe7780ac5",
+        "research/BASELINE.md": "44368dda331d7b36a9fad6998cd0b5671e43f2aab648360e0f4f2f7ec0648b00",
+        "papers/nc-p3.tex": "301974d8e2e2890c9fe28df784e7aa91838baef636d74f489cfcd377390be312",
+        "papers/parts/local-deformations.tex": "a95444f77c99575bf3aaa55d2494fa56d9e408e8aa372174f33bfe86e6df3566"
       }
     },
     {
@@ -513,7 +526,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "6036 prior records retained, 3 added. 6039 distinct results."
+      "scope": "6039 prior records retained, 3 added. 6042 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -542,7 +555,7 @@
     {
       "command": "research/guides/dihedral-recovery.md, audit of 25 comparison roots and proof-links.md supplement",
       "result": "PASS",
-      "scope": "2488 nodes with 8248 edges for the direct audit and 4064 nodes with 14729 edges in the extended audit. Checked statement previews and two definition references."
+      "scope": "2488 nodes with 8248 edges for the direct audit and 4067 nodes with 14750 edges in the extended audit. Checked statement previews and two definition references."
     },
     {
       "command": "Supplementary input inspection and rerun (research/guides/proof-links.md)",
@@ -565,30 +578,40 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Spatial generic points and multiplicities (4 pages), plan (5 pages), notes (258 pages). External references omitted in sectional build.",
+    "scope": "All exterior frame degrees (5 pages), plan (5 pages), notes (258 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
-      "cor:edge-frame-profile",
+      "cor:edge-plane-specialization",
+      "lem:conic-quantum-bridge",
+      "lem:edge-four-polarizations",
       "lem:high-degree-seventeen-cover",
       "lem:low-degree-seventeen-cover",
-      "prop:surface-degree-bound",
-      "thm:edge-degree-budget",
-      "thm:edge-frame-degree",
+      "prop:edge-plane-length",
+      "prop:global-as-saturation",
+      "thm:edge-plane-profile",
       "thm:graph-open-and-failure",
+      "thm:isolated-nine-ten-line",
+      "thm:plane-quotient-all-marked",
+      "thm:plane-surface-normal",
       "thm:point-graph-curve-degree",
+      "thm:quantum-indexed-all",
+      "thm:regular-normal-linear",
+      "thm:sharp-isolated-length-ten",
+      "thm:smooth-quadric-quotients",
       "thm:spatial-binary-cubics",
       "thm:spatial-line-data",
       "thm:spatial-line-period",
-      "thm:spatial-secant"
+      "thm:spatial-secant",
+      "thm:walsh-full-component"
     ],
-    "visual_review": "Four pages including plane degrees and the blowup, colength and coverage proofs.",
-    "full_manuscript": "Isolated v2673 (f3d84890) three-pass LuaLaTeX build converged at 6063 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3566 through 3573 and 4820 through 4823. Font and obsolete-command warnings remain. Sectional builds for v2674 through v2678."
+    "visual_review": "Five pages including spatial exceptions and all fifteen values with witnesses.",
+    "full_manuscript": "Isolated v2673 (f3d84890) three-pass LuaLaTeX build converged at 6063 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3566 through 3573 and 4820 through 4823. Font and obsolete-command warnings remain. Sectional builds for v2674 through v2679."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6039,
-    "current_description": "既存6036件を保持、新規3件。"
+    "result_count": 6042,
+    "current_description": "既存6039件を保持、新規3件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -599,7 +622,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2678,
+    "version": 2679,
     "status": "PASS_BOUND_INTERNAL_PLAN",
     "primary": {
       "groups": 506,
@@ -2311,7 +2334,7 @@
           "9fa57a42df58b3b59d32a118f1a43646a87f05b0f3e9f1957d4f4eccade02d28"
         ]
       },
-      "scope": "4064 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 22 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 914 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
+      "scope": "4067 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 22 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 914 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
     },
     "total_plan": {
       "status": "PASS",
@@ -2373,11 +2396,11 @@
       "guide": "research/guides/proof-links.md"
     },
     "equation_attachment_review": {
-      "version": 2678,
+      "version": 2679,
       "status": "PASS_SCOPED",
       "entry_points": 25,
-      "blocks": 7913,
-      "labels": 7917,
+      "blocks": 7916,
+      "labels": 7920,
       "nodes": 2488,
       "edges": 8248,
       "previews": 13,
@@ -2387,8 +2410,8 @@
       "scope": "Nested inputs in manuscript order. The inferred graph includes two explicit edges for the order-twelve example and omits thirteen forward previews. All referenced conclusions retained. Does not establish completeness of references or correctness of proofs.",
       "guide": "research/guides/dihedral-recovery.md",
       "supplement": {
-        "nodes": 4064,
-        "edges": 14729,
+        "nodes": 4067,
+        "edges": 14750,
         "statement_links_outside_proofs": 31,
         "formula_and_other_refs": 170,
         "external_to_blocks": 39,
@@ -2436,9 +2459,9 @@
     },
     "manuscript_links": {
       "status": "PASS_SCOPED",
-      "version": 2678,
-      "vertices": 9194,
-      "edges": 27257,
+      "version": 2679,
+      "vertices": 9197,
+      "edges": 27278,
       "unlabelled": 71,
       "terminal": 60,
       "guide": "research/guides/manuscript-links.md",
