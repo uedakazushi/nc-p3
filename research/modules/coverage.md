@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2535。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2536。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+合流表の十八類で十六通常成分に限らない全逆像を記述。交換移動の孤立した共役類、可換背景の単冪とJordan重複を含む。
+
+[全逆像](../../sections/large_merger_fibres.tex)。
 
 十六通常成分の全128類は境界込みで添字18類に合流。各類を通る全成分を決定し、全通常ファイバーの有限五例と無限十三例を区別。
 
