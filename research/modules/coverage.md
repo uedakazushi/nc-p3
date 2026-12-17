@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2668。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2669。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+例外Poisson錐と関係グラフの間の同変同型を四つの有理三次縮約で明示。加減で両向きの同型を与え、境界軌道と成分所属を保ち、どちらの向きも三次が最小。
+
+[例外成分の明示三次同型](../guides/exceptional-cubic-transport.md)。
 
 可換零ファイバーの七次以上の項を有理型の滑らかな二初期形に限定。指定方向五次、逆方向九次以下の同型を証明し、他の五成分と全ての成分交叉では両方向を同時に五次へ短縮。
 
