@@ -1,5 +1,11 @@
 # 依存・一次文献・証明位置 — 2026-12-12 / v867
 
+## 固定 as4 の原始四乗根の検算
+
+[通常側三本と添字付き側への接続](guides/as4-primitive-replay.md)を両符号で検算した。
+入力の識別子と範囲は [検証記録](validation.json) の as4_primitive_replay にある。
+通常分類の独立監査は未了。
+
 ## 特殊点の自己双対イデアルと積の共通核
 
 三検査の開集合で長さ8の四元商が標準次元なら、ASかつ四元商有限であることは一始点の長さ5、6、7のいずれか一つで相補長との積が片側に共通核を持たないことと同値。不合格時には長さ1から11に限られる自己双対両側イデアルがある。
@@ -3692,15 +3698,15 @@ s≠0ではL_s内の階数2以下の二次式の係数[A:B:C:D]はA,Dとも非�
 
 一般周期の再現は `verify_external_zero_witness_period.py --input PATH`。同じ固定六関係と、正符号では既定の `stabilizer_diagonal=[1,(1+I)/sqrt(2),-I,I]`、負符号ではその共役を使う。全最高核の非零台32・12重み・正平衡の最小24/79と、正規化した全八一移動の横断固定次元をQ(i,sqrt2)上で両符号確認した。本文の極分解の直接証明で閉軌道性を得た後、既存と同じLuna1973の強エタール切片定理を用いて全局所枝を尽くす。今回Numdam一次PDFへの接続は403で再読不能だったので、一次資料の新規再確認とは記録しない。先行研究の定理自体を新結果とはせず、今回のC65に対する具体的な全作用と周期の決定を分ける。MODULI_COMPLETEの固定blob3047ecc372e8478dedafa8763ca5a1079559f968を限定再読し、次の大域比較の七担体を確認した。
 
-巡回三次縮約Hの全像への直接入力は固定 `MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex`（blob8084727f61431a7f4c64b62becffb804439ae340、全文）と `code/verify_moduli_primitive_cyclic_contraction.py`（blobbc00a1a41b0dcf7b19eef6af0b16606243a10bf5、1–140行）である。前者のOreによる全次数AS、源既約18次元・通常商3次元・有限同型係数を採用。後者tangent()のP3、Q81、i22/75、三外側振幅1,2,3から外部で作った256剰余係数を `verify_external_finite_window.py --input PATH` のprime97とtensorに渡す。係数体はQ(i,theta)、3theta^3+26theta-3=0の指定素点。公開検証器は四層の有限台・二隣接階数・対向階数・接と軌道だけを再生成し、私有係数表・テンソルを保存しない。有限台を被約20点とは呼ばず、全次数ASをこの計算からは推定しない。有限窓の既存次元下界は主原稿のfinite_four_slot_evaluations節から採用し、今回その全依存を再監査したものではない。MODULI_QUARTER_LARGE_BASESは同固定blobの1–120行を次の系統比較用に再読した。
+巡回三次縮約Hの全像への直接入力は固定 `MODULI_PRIMITIVE_CYCLIC_CONTRACTION.tex`（blob8084727f61431a7f4c64b62becffb804439ae340、全文）と `code/verify_moduli_primitive_cyclic_contraction.py`（blobbc00a1a41b0dcf7b19eef6af0b16606243a10bf5、全文実行、接続箇所は1–140行）である。前者のOreによる全次数AS、源既約18次元・通常商3次元・有限同型係数を採用。後者tangent()のP3、Q81、i22/75、三外側振幅1,2,3から外部で作った256剰余係数を `verify_external_finite_window.py --input PATH` のprime97とtensorに渡す。係数体はQ(i,theta)、3theta^3+26theta-3=0の指定素点。公開検証器は四層の有限台・二隣接階数・対向階数・接と軌道だけを再生成し、私有係数表・テンソルを保存しない。有限台を被約20点とは呼ばず、全次数ASをこの計算からは推定しない。有限窓の既存次元下界は主原稿のfinite_four_slot_evaluations節から採用し、今回その全依存を再監査したものではない。MODULI_QUARTER_LARGE_BASESは同固定blobの1–120行を次の系統比較用に再読した。
 
 HとWalshの同定は `verify_cyclic_square_ore.py` で外部係数表なしに再現する。本文の独立な三平方巡回Ore表示について、三つの歪導分恒等式、Q(i)上の最高核と巡回縮約を厳密確認し、両符号のmod97有限点台・接76・軌道61・対向12を検算する。全次数ASは量子三空間の可逆Ore拡大と二次PBWから証明。固定H定理は非零の巡回縮約と有限graded群による認識にだけ使用する。Walsh所属には既存 `thm:quantum-ore-incidence` の全対角量子Ore条件を用い、背景の三角積は原始四乗根となる。二つの63次元像そのものの同一性を、この成分合流からは主張しない。
 
-Iの全像への直接入力は固定 `MODULI_QUARTER_FIRST_COMPONENT.tex`（blob2e9f0598c628789e8c541011e2eb2059bb8fab07、全文）と `code/verify_moduli_quarter_first_component.py`（blobdcd4825dadbbe9045f03a59ceb8e6bb736e522fc、全文）。既約18次元・通常商3次元・有限同型・選択点の全次数AS性を採用し、通常側のtheta階数検査は今回再実行しない。smooth_point()の巡回核再構成部分を用い、t3,f1、mod97でi22/75,w93,U12,s53,r69を選び、返す16×16 topを辞書式256整数として `verify_external_finite_window.py --input PATH` に入力する。標数零の係数体Q(i,w,U)は2w²+39w+27=0,U²=10+15w、s=(U−3)/2,r=w−2Uで指定する。両符号で全四層が有限、隣接6/6、対向12、接上界76、軌道下界61を得た。源の全同型分類・全AS証明の独立監査はしていない。私有関係・テンソル表は保存しない。
+Iの全像への直接入力は固定 `MODULI_QUARTER_FIRST_COMPONENT.tex`（blob2e9f0598c628789e8c541011e2eb2059bb8fab07、全文）と `code/verify_moduli_quarter_first_component.py`（blobdcd4825dadbbe9045f03a59ceb8e6bb736e522fc、全文）。既約18次元・通常商3次元・有限同型・選択点の全次数AS性を採用し、通常側のtheta階数検査も固定コードで再実行した。smooth_point()の巡回核再構成部分を用い、t3,f1、mod97でi22/75,w93,U12,s53,r69を選び、返す16×16 topを辞書式256整数として `verify_external_finite_window.py --input PATH` に入力する。標数零の係数体Q(i,w,U)は2w²+39w+27=0,U²=10+15w、s=(U−3)/2,r=w−2Uで指定する。両符号で全四層が有限、隣接6/6、対向12、接上界76、軌道下界61を得た。源の全同型分類・全AS証明の独立監査はしていない。私有関係・テンソル表は保存しない。
 
 補助検算 `verify_external_quartic_center.py --input PATH` は同じ入力で全四位置の次数1–5の経路商と896×140中心交換行列を生成する。Iと既存Hの選択点でmod97中心次元5を得た。これは標数零の中心次元の上界だけで、五つの中心の持上げやWalsh所属を認証しない。次の接続用に固定 `MODULI_QUARTER_TRANSVERSE_PARENTS.tex`（blobca54f212ddf0fba36192d56f3abfea538de0fcae）と `MODULI_QUARTER_BALANCED_BOUNDARIES.tex`（blobde0062eae07a002200726913286e3ed4dd394979）を全文確認した。前者は双対平方零二点・正比率横断親・六語非退化によるI認識であり、今回の75成分の認証には不要。C/W用の固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex` は1–150行を再読した。
 
-C/Wの全像には固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex`（blob1d17cba365a09a930b3e680f9ae6c97f746f46bc、1–150行）と `code/verify_moduli_primitive_length_two.py`（blobc4cf8eb6788402c29fd62b381073ac26a9aad8f2、全文）を使用。源C/Wの既約18/16次元・通常商3/1次元・C選択点AS・B1全五行包含を採用。コードのflat/orbit/topとW分裂曲線だけを外部で再構成し、ordinary theta階数・B1全表は今回再検算しない。Cはtop('C',1,3,2)、Wはtop('W',0,0,0)とその共役を使う。mod97のi22/75でC有限四層・接75・軌道61、W接68・軌道60を認証。Wに有限台検査を適用せず `--ranks-only` を使う。Cの所属は有限窓の構造的次元下界と既存の全両対称AS閉包定理から得る。
+C/Wの全像には固定 `MODULI_PRIMITIVE_LENGTH_TWO.tex`（blob1d17cba365a09a930b3e680f9ae6c97f746f46bc、1–150行）と `code/verify_moduli_primitive_length_two.py`（blobc4cf8eb6788402c29fd62b381073ac26a9aad8f2、全文）を使用。源C/Wの既約18/16次元・通常商3/1次元・C選択点AS・B1全五行包含を採用。固定コードでordinary theta階数・B1五表を含め再検算した。Cはtop('C',1,3,2)、Wはtop('W',0,0,0)とその共役を使う。mod97のi22/75でC有限四層・接75・軌道61、W接68・軌道60を認証。Wに有限台検査を適用せず `--ranks-only` を使う。Cの所属は有限窓の構造的次元下界と既存の全両対称AS閉包定理から得る。
 
 `verify_external_graded_image.py --input PATH` のcentral_potential入力はmode,relations（六行16列）、automorphism（正符号diag(i,1,−i,i)と負符号の共役）,central_index1,ore_index3。Wトップの転置の行簡約から六関係を得る。QQ_I上でgraded自己同型・右twist・中心y・可換二平面上のOre商・発散零・三次核の巡回性・対称中心補正（この点では零）を全行比較する。全次数正則性と中央67所属は既存のOre/PBWおよびcubic-potential-central-component定理から証明し、外部AS入力の有限検査への置換ではない。tensor_family入力は同固定コードtangent_and_w_curve()のW分裂族を256式とsymbols[t],point{t:0}で与える。QQ_I(t)で軌道61・微分追加62、t0で軌道60・微分追加61を両符号認証。私有係数・テンソルを公開保存しない。有限窓検証器の分離した線型部はC両符号とI正符号で回帰確認した。
 

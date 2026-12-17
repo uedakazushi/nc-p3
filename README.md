@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-12 / 数学版2567・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[二像閉包](sections/graded_chord_model.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codexが[管理規則](AGENTS.md)に従い単独で担当します。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-12 / 数学版2567・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[二像閉包](sections/graded_chord_model.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)（`--as-only`、`--graph-profile`）を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
@@ -68,7 +68,7 @@ python3 scripts/research_context.py task as4-component-complement
 | 知識の配置と依存の扱い | [構成の設計](research/classification_architecture.md) |
 | 仮定・同型・検証状態の区別 | [主張の規約](research/guides/claim-conventions.md) |
 | 再利用する方法・障害 | [方法上の注意](research/guides/research-methods.md) |
-| 文献・as4の限定した依存 | [BASELINE](research/BASELINE.md) の対象項目 |
+| 出典 | [台帳](research/BASELINE.md)・[検算](research/guides/as4-primitive-replay.md) |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
 本文の証明・自己点検・厳密計算・組版・独立監査を区別します。直接証明と固定出典の検証範囲は [validation](research/validation.json) が正本です。[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。Stafford原典Theorem 0.4の入力、全旧証明監査・形式証明・新規性確定は未確認です。
