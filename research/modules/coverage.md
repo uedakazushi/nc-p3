@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2682。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2683。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+反転成分の反対階数六で全成分所属を最細直交分解から決定。一次コホモロジーの非消滅と別の被約成分が通ることは同値。
+
+[対称完全交叉の分割と全交叉](../guides/clifford-block-incidence.md)。
 
 対称完全交叉で最細共通直交分解を一意に復元。点スキームの一次コホモロジー次元はブロック数から一を引いた値。全五層の次元と閉包を決定。
 
