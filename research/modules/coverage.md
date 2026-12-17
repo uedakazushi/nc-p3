@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2595。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2596。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有理数入力で全次数AS判定、有限側の所属、グラフ数値を300列以下の階数証明書で検査可能。整数化した係数の高さに線型な例外素数積の対数上界を得た。
+
+[全入力判定の階数証明書](../guides/rank-branch-certificate.md)。
 
 全AS窓で四辺同時に三角形の六座標を主元にできる。十七成分の集合論的所属式を、一辺の九段階の一般切断と有限代数のノルムで構成。線型消去後の辺の変数は最大31個。
 
