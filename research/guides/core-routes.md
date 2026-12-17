@@ -126,13 +126,13 @@
 
 [一組の二重消滅と有限成分の別証](finite-adjacent-proportional-limit.md)で一組の二重消滅から有限成分の別証を得る。
 
-[一つの零重みと四次条件の縮約](finite-opposite-trace-span.md)で八次元の錐から一重消滅を排除する。
+[一つの零重みと四次条件の縮約](finite-opposite-trace-span.md)で底次元20の上界から一重消滅を排除する。
 
-[全辺可逆な二印と非零重みの排除](finite-invertible-trace-span.md)では八次元の錐からスカラー入力と判別式を使い重みの消滅を導く。
+[全辺可逆な二印と非零重みの排除](finite-invertible-trace-span.md)では全辺可逆での核の下界からスカラー入力と判別式を使い重みの消滅を導く。
 
 [階数一交換子と等方直線](finite-rank-one-contraction.md)で交換子の階数一を二縮約の上界に先立って排除する。
 
-[スカラー入力と三つの冪零行列](finite-scalar-polarization.md)で全辺可逆な組の可換性を八次元の錐から得る。
+[スカラー入力と三つの冪零行列](finite-scalar-polarization.md)で全辺可逆な組の可換性を全辺可逆での核の下界から得る。
 
 [共通スカラー四積の判別式](finite-scalar-discriminant.md)で核八次元以上の底を18次元以下に抑える。
 
@@ -141,6 +141,8 @@
 [一位置の三割線と四つの方向](finite-trisecant-projection.md)で二平方の証明と混合項を検査する。
 
 [反対二位置の射影核と例外の底](finite-opposite-projection.md)で二つの交換子と像の分解を検査する。
+
+[一組の重みによる有限被覆](finite-weight-cover.md)で底次元17と三通りの重みを照合する。
 
 [主原稿と台帳の参照網](manuscript-links.md)で、無標識の系も含めた検査を再実行できる。
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。

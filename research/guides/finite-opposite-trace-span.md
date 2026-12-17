@@ -1,6 +1,6 @@
 # 一つの零重みと四次条件の縮約
 
-[主原稿](../../sections/finite_opposite_trace_span.tex)。[一組の二重消滅](finite-adjacent-proportional-limit.md)の排除と合わせ、未知成分で八次元の錐が必要な段階から全辺可逆性を得る。一重消滅の議論は四辺のうち第四の階数を指定しない。結論は二次写像の値の線型包に関するものである。
+[主原稿](../../sections/finite_opposite_trace_span.tex)。[一組の二重消滅](finite-adjacent-proportional-limit.md)の排除と合わせ、未知成分で[倍率で広げた底が20次元以下となる段階](finite-weight-cover.md)から全辺可逆性を得る。一重消滅の議論は四辺のうち第四の階数を指定しない。結論は二次写像の値の線型包に関するものである。
 
 以下は Python 3 と SymPy での記号検算。基底を合わせた固定直線での極化と、一般行列で二つの跡の差が行列式の符号を替えたものに等しいことを確認する。式 (3) の第二行の末項は列と行の積で、右から H に作用させた時だけ b を使う。
 

@@ -2,7 +2,7 @@
 
 [主原稿](../../sections/finite_scalar_polarization.tex)。[等方直線](finite-rank-one-contraction.md)までの二補題を使う。階数一の底が存在しないという結論には、そこでの次元計算は不要である。可逆な交換子については第一の縮約だけでなく、第二交換子の微分の像を使う。
 
-[参照網](manuscript-links.md)で gather(['cor:scalar-polarization-commute']) を調べると、八次元の錐までを経由する。底次元20の等号定理、二縮約の一般階数上界、一律の九次元下界を使わない。共通スカラー四積からの続きは[判別式の評価](finite-scalar-discriminant.md)を使う。
+[参照網](manuscript-links.md)で gather(['cor:scalar-polarization-commute']) を調べると、[全辺可逆な場合の下界](finite-weight-cover.md)を経由する。底次元20の等号定理、二縮約の一般階数上界、一律の九次元下界を使わない。共通スカラー四積からの続きは[判別式の評価](finite-scalar-discriminant.md)を使う。
 
 以下は Python 3 と SymPy による検算。C の対角を c,d、D の対角を u,v、右上を w とする。八つの跡で自由な成分を一つ残し、残り七つの係数行列の小行列式は w と対角差が非零な全域で消えない。s は左固有行の第二成分である。
 

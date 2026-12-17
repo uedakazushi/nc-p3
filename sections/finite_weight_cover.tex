@@ -1,0 +1,164 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{一組の重みで分ける有限成分の被覆}
+\label{sec:finite-weight-cover}
+
+定理\ref{thm:two-simple-block-products}の底で八ブロックは非零とする。
+$V_1,V_2,Q_4$ は補題\ref{lem:two-mark-scaling}の二定数項と斉次二次部分である。
+まず三段目以降の可解性を仮定しない。
+
+\begin{lemma}[一対が可逆で他対が特異な場合の定数項]\label{lem:weight-cover-seventeen}
+向かい合う二辺が可逆で、残る二辺の少なくとも一方が階数1とする。
+$V_1+V_2=0$ の部分は次元17以下、二項が従属な部分は次元18以下である。
+\end{lemma}
+\begin{proof}
+巡回して $H=h^t,f$ を可逆、$i$ を階数1とする。
+$j$ は階数1で $k,l$ は可逆である。定理\ref{thm:two-mark-zero-constant}の
+(1)--(3) を使う。$Z=Hf^t-gi=[C,D]$ は非零であり、
+二重縮約 $\operatorname{tr}Z=0$ を要する。
+八行列の共通テンソル条件だけでは四文字それぞれの基底変更が自由であり、
+$yt,xz$ の対合を可逆行列 $P,Q$ で動かすと二重縮約は
+\[
+             \operatorname{tr}\big(Q(HPf^t-gP^ti)\big)
+\]
+と書ける。これは非零の多項式である。
+以後、八行列での条件数は各基底変更軌道上で数える。
+実際、八行列と二つの基底変更の積で、変更を施した後の八行列を
+新たな座標に取れるので、各入力での余次元下界をそのまま使える。
+
+$g$ が可逆なら共通テンソルは零である。
+補題\ref{lem:two-mark-cycle}の最後の議論で、八行列は次元17以下、
+復元する $A,B,C,D$ は次元2以下である。二重縮約で一つ、
+復元の一斉倍率でさらに一つ落ちる。
+実際、隣接式は斉次であり、$[C,D]=Z\ne0$ が倍率の二乗を決める。
+
+$g$ が階数1なら八行列の次元は16以下である。列を使い
+\[
+ i=I_y I_z^t,\quad j=J_y J_z^t,\qquad
+ g=G_xG_t^t,\quad m=M_xM_t^t
+\]
+と書く。$A=-f^{-1}C^tl^t,\ B^t=-H^{-1}Dk$ を消去する。
+隣接式と交換子から
+\[
+ CM_x\parallel G_x,\qquad D^t J_z\parallel I_z,\qquad
+             \operatorname{tr}(CZ)=\operatorname{tr}(DZ)=0 .
+\]
+$C,D$ の各々で二条件が独立なら合わせて四自由度以下である。
+$Ai=-jD$ が二行列の相対倍率を固定し、交換子が一斉倍率を有限択にする。
+従って二重縮約と合わせ $16-1+4-2=17$ を得る。
+
+一方でも従属なら、八行列だけで余次元3以上になることを示す。
+$P$ を $t$ の、$Q^t$ を $z$ の基底変更として列に作用させれば、
+変更後の交換子は $Z(P)Q$ で
+\[
+           Z(P)=HPf^t-gP^ti=-kPl+mP^tj .
+\]
+第二の表示が重要である。$C$ の条件が従属なら、$Z(P)Q$ は
+像 $kM_x$、核 $kG_x$ の行列である。
+$M_x$ を消す非零行 $\alpha$ を取ると
+$\alpha Z(P)=-\alpha kPl=0$ は $k,l$ が可逆なので $P$ に二条件を課す。
+さらに $Z(P)\ne0$ なので $Z(P)QG_x=0$ が $Q$ に一条件を課す。
+$D$ の場合、変更後の直線条件は $D^t Q^t J_z\parallel Q^t I_z$ である。
+従属なら $Z(P)Q$ の行は $J_z^tQ$ に比例し、像は $\ker(I_z^tQ)$ となる。
+$J_z^t$ を消す非零列 $\beta$ を取れば
+$Z(P)\beta=-kPl\beta=0$ と $I_z^tQZ(P)=0$ で再び二条件と一条件を得る。
+ここでは二重縮約を別に引かず、$16-3+6-2=17$ となる。
+
+最後に $V_1,V_2$ はそれぞれ $yt$ 縮約が非零なので、
+従属なら補題\ref{lem:two-mark-scaling}の一倍率で和を零にできる。
+\end{proof}
+
+\begin{lemma}[補完の族の二倍率]\label{lem:weight-cover-scaling}
+八ブロックが非零で向かい合う二辺が可逆な、規格化した四段目までの
+解の既約な族を取る。底の像の次元を $b_0$、補題\ref{lem:two-mark-scaling}の
+作用で広げた像の次元を $b_*$、族の次元を $n$ とする。
+一般の底で $N$ を三段目の核、$d=\dim N$、
+$U=\langle V_1,V_2\rangle$ とし、
+\[
+               s=\dim\{u\in N:Q_4(u)\in U\}
+\]
+と置く。このとき
+\[
+ \begin{array}{c|c}
+  \text{一般の底での条件}& \text{上界}\\ \hline
+  V_1+V_2=0 & n\le b_0+s\\
+  V_1+V_2\ne0 & n\le b_0+s-1\\
+  \dim U=2 & n\le b_*+s-2
+ \end{array}
+\]
+である。最後の二行は該当する限り同時に使える。
+\end{lemma}
+\begin{proof}
+第一行は繊維次元による。第二行は核の元を $t\in k^\times$ 倍しても
+$Q_4$ の値から $t^2$ が戻ることによる。
+第三行ではさらに底と核に先の作用を倍率 $c$ で施す。
+到着点の底の二項を $V'_1,V'_2$ とすると、核の元の二次式の値は
+$-t^2 V'_1-t^2 c^{-1}V'_2$ である。よって二項の独立性から
+$c,t^2$ が戻り、作用の逆で元の解は有限択である。
+また $s$ はこの作用で変わらないので、$n+2\le b_*+s$ となる。
+\end{proof}
+
+\begin{theorem}[一方だけが零の補完次元]\label{thm:weight-cover-one}
+補題\ref{lem:weight-cover-scaling}で可逆な二辺の他に階数1の辺があれば
+\[
+ \begin{array}{ll}
+      n\le24 &(\dim U=1),\\
+      n\le\min(b_0+6,b_*+5)&(\dim U=2).
+ \end{array}
+\]
+特に $b_*\le20$ の族の射影像は四枠を戻しても次元74以下である
+（単純な許容二印で規格化し、規格化の残存枠を全て含む場合）。
+\end{theorem}
+\begin{proof}
+位置を選んで $g,i$ を可逆、$h$ を階数1とする。
+定理\ref{thm:opposite-span-full}で $d\le8$ であり、$d=8$ なら
+$x,z$ 縮約の包の次元は3なので $Q_4(N)\not\subset U$ である。
+いずれも $s\le7$ となる。
+補題\ref{lem:weight-cover-seventeen}の $17,18$ と
+補題\ref{lem:weight-cover-scaling}で二つの上界が従う。
+最後は系\ref{cor:two-simple-dimension}で $25+60-11=74$ による。
+\end{proof}
+
+\begin{proposition}[全辺可逆な場合の核]\label{prop:weight-cover-eight}
+補題\ref{lem:weight-cover-scaling}で全辺可逆、$b_*\le20$、
+$n\ge26+l$ とする。すると $d\ge8+l$ で、$d=8+l$ なら
+$Q_4(N)\subset U$ である。
+\end{proposition}
+\begin{proof}
+$V_1,V_2$ は各々、片方の切断で階数1と4のテンソルの差なので非零である。
+補題\ref{lem:two-mark-cycle}の全辺可逆の場合により和が零なら $b_0\le18$、
+従属なら一倍率を加えて $b_0\le19$ である。
+従って補題\ref{lem:weight-cover-scaling}の三行より $d\ge s\ge8+l$ であり、
+等号では二次式の逆像は核全体となる。
+\end{proof}
+
+\begin{theorem}[一組の二印での有限成分の決定]\label{thm:weight-cover-finite}
+四辺有限な標準 Koszul 左右 AS 正則点を通る周囲既約成分は
+$\mathcal W,\mathcal B$ のいずれかであり、両者が実際に現れる。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:as-components-generic-points}と四辺有限性の開性により、
+幾何学的一般点も四辺有限なAS点である。
+一組でも反対同定があれば系\ref{cor:finite-generic-axis}による。
+そこで両反対が非同定で $\mathcal W$ とも異なる成分を仮定する。
+系\ref{cor:finite-as-minimal-component-unique}で射影次元は $75+l,\ l\ge0$、
+定理\ref{thm:finite-generic-reduced}で点は被約な二十点である。
+系\ref{cor:two-simple-marks-exist}で許容二印を一組取る。
+
+系\ref{cor:invertible-span-vanishing}によりこの組で $b=b'=0$ である。
+この系に至る際、片方だけが零の場合には定理\ref{thm:weight-cover-one}を、
+両方が非零の場合には命題\ref{prop:weight-cover-eight}を使える。
+いずれも系\ref{cor:two-simple-dimension}と定理\ref{thm:two-mark-twenty}が
+$n\ge26+l,\ b_*\le20$ を与えるからである。
+一方、定理\ref{thm:two-mark-all-spectra}で $c\ne0$ として
+\[
+          \det(I-E)=1-\tau+\delta=b/c,\qquad
+          \det(I-W)=1-\sigma+\delta=b'/c .
+\]
+従って定理\ref{thm:adjacent-limit-zero-pair}の射影次元74以下に反する。
+最後に定理\ref{thm:walsh-full-component}と定理\ref{thm:reversible-component}が
+両者の例を与える。
+\end{proof}
+
+この経路では全許容組に対する八次元以上の錐や一律の九次元下界、
+各印の近傍数の決定を使わない。非零重みを検討するときの
+底次元20の上界には、従来の底のスペクトルと階数の解析を使っている。

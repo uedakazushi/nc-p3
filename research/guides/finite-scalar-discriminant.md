@@ -2,7 +2,7 @@
 
 [主原稿](../../sections/finite_scalar_discriminant.tex)。[非零重みの別証](finite-invertible-trace-span.md)で共通スカラー四積に到達したところに使う。八重根の評価を強め、核次元が八以上となる底に対し、定数項の和が非零なら次元18以下、零なら倍率の分だけさらに一つ下げる。
 
-[参照網](manuscript-links.md)の gather(['cor:invertible-span-vanishing']) で八次元の錐への依存と、底次元20の等号定理、二縮約の一般階数上界、一律の九次元下界、全許容二印の零重み定理を使わないことを照合する。
+[参照網](manuscript-links.md)の gather(['cor:invertible-span-vanishing']) で[全辺可逆な場合の下界](finite-weight-cover.md)への依存と、底次元20の等号定理、二縮約の一般階数上界、一律の九次元下界、全許容二印の零重み定理を使わないことを照合する。
 
 Python 3 と SymPy で有理数上の二入力を検算する。最初の入力の t=2 で明示解の二倍を代入する。行列式は行の順を固定し、二入力で複数の t を代入して四乗を確かめる。t=1 は係数多項式への代入だけに用いる。全域の公式には主原稿での単元と多重次数の議論を使う。
 

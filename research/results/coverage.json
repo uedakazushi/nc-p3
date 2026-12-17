@@ -64815,16 +64815,17 @@
         "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-all-spectra",
         "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
         "sections/finite_two_mark_single_block.tex:sec:finite-two-mark-single-block",
-        "sections/finite_two_mark_cycle.tex:thm:two-mark-eight",
-        "sections/finite_opposite_trace_span.tex:thm:opposite-span-full",
-        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling"
+        "sections/finite_two_mark_unit_node.tex:thm:two-mark-twenty",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_weight_cover.tex:thm:weight-cover-one"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Hypothetical generic finite asymmetric AS component other than Walsh. Uses the eight-dimensional cone."
+        "scope": "Use the normalized family of dimension at least 26+l and its scaled base of dimension at most 20. Mixed ranks use the two trace conditions and the three-dimensional span."
       },
       "verification": [
-        "research/guides/finite-opposite-trace-span.md"
+        "research/guides/finite-opposite-trace-span.md",
+        "research/guides/finite-weight-cover.md"
       ]
     },
     {
@@ -65109,16 +65110,19 @@
         "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-all-spectra",
         "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
         "sections/finite_two_mark_projection.tex:lem:two-mark-single-projection",
-        "sections/finite_two_mark_cycle.tex:thm:two-mark-eight",
         "sections/finite_scalar_polarization.tex:thm:scalar-polarization-plane",
-        "sections/finite_invertible_trace_span.tex:thm:invertible-span-symmetry"
+        "sections/finite_invertible_trace_span.tex:thm:invertible-span-symmetry",
+        "sections/finite_two_mark_unit_node.tex:thm:two-mark-twenty",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_weight_cover.tex:prop:weight-cover-eight"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Admissible pair with invertible edges at a hypothetical generic finite asymmetric AS component other than Walsh."
+        "scope": "Use the normalized family of dimension at least 26+l and its scaled base of dimension at most 20. All invertible edges use the kernel bound by two scalings."
       },
       "verification": [
-        "research/guides/finite-scalar-polarization.md"
+        "research/guides/finite-scalar-polarization.md",
+        "research/guides/finite-weight-cover.md"
       ]
     },
     {
@@ -65181,18 +65185,21 @@
       "statement": "未知成分で全辺可逆かつ四積が共通スカラーなら核次元は 9+l 以上。",
       "proof": "sections/finite_scalar_discriminant.tex:cor:scalar-discriminant-nine",
       "dependencies": [
-        "sections/finite_two_mark_cycle.tex:thm:two-mark-eight",
         "sections/finite_scalar_discriminant.tex:thm:scalar-discriminant-bound",
         "sections/finite_two_mark_quadrics.tex:thm:two-mark-projective-cone",
         "sections/finite_two_mark_constant.tex:lem:two-mark-scaling",
-        "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base"
+        "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
+        "sections/finite_two_mark_unit_node.tex:thm:two-mark-twenty",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_weight_cover.tex:prop:weight-cover-eight"
       ],
       "dependency_review": {
         "date": "2026-12-12",
-        "scope": "Admissible pair on a hypothetical generic finite asymmetric AS component other than Walsh with invertible edges and four equal scalar products."
+        "scope": "Use the normalized family of dimension at least 26+l and its scaled base of dimension at most 20. All invertible edges use the kernel bound by two scalings."
       },
       "verification": [
-        "research/guides/finite-scalar-discriminant.md"
+        "research/guides/finite-scalar-discriminant.md",
+        "research/guides/finite-weight-cover.md"
       ]
     },
     {
@@ -65428,6 +65435,105 @@
       },
       "verification": [
         "research/guides/finite-opposite-projection.md"
+      ]
+    },
+    {
+      "id": "WEIGHT-COVER-SEVENTEEN",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "向かい合う二辺が可逆で他対に階数一があれば、四段目の定数項が消える底は17次元以下で両項の従属は18次元以下。",
+      "proof": "sections/finite_weight_cover.tex:lem:weight-cover-seventeen",
+      "dependencies": [
+        "sections/finite_two_mark_constant.tex:thm:two-mark-zero-constant",
+        "sections/finite_two_mark_cycle.tex:lem:two-mark-cycle",
+        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Nonzero blocks in the two-mark base, one invertible opposite pair and at least one rank one edge."
+      },
+      "verification": [
+        "research/guides/finite-weight-cover.md"
+      ]
+    },
+    {
+      "id": "WEIGHT-COVER-SCALING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "規格化した補完族の次元は定数項の和が零なら b0+s、非零なら b0+s-1 以下で、二項独立ならさらに b*+s-2 以下。",
+      "proof": "sections/finite_weight_cover.tex:lem:weight-cover-scaling",
+      "dependencies": [
+        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Normalized irreducible solution family through the fourth equations with one invertible opposite pair and no zero block."
+      },
+      "verification": [
+        "research/guides/finite-weight-cover.md"
+      ]
+    },
+    {
+      "id": "WEIGHT-COVER-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "可逆な反対二辺と階数一の辺があれば二項従属で族は24次元以下、独立なら min(b0+6,b*+5) 以下。",
+      "proof": "sections/finite_weight_cover.tex:thm:weight-cover-one",
+      "dependencies": [
+        "sections/finite_weight_cover.tex:lem:weight-cover-scaling",
+        "sections/finite_opposite_trace_span.tex:thm:opposite-span-full",
+        "sections/finite_weight_cover.tex:lem:weight-cover-seventeen",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Same hypotheses with at least one rank one edge. Projective dimension includes the residual frames."
+      },
+      "verification": [
+        "research/guides/finite-weight-cover.md"
+      ]
+    },
+    {
+      "id": "WEIGHT-COVER-EIGHT",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全辺可逆、倍率で広げた底次元20以下の規格化した 26+l 次元以上の族では d が 8+l 以上で等号なら二次部分は定数二項の包に入る。",
+      "proof": "sections/finite_weight_cover.tex:prop:weight-cover-eight",
+      "dependencies": [
+        "sections/finite_weight_cover.tex:lem:weight-cover-scaling",
+        "sections/finite_two_mark_cycle.tex:lem:two-mark-cycle"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All edges invertible, scaled base dimension at most 20, normalized family dimension at least 26+l."
+      },
+      "verification": [
+        "research/guides/finite-weight-cover.md"
+      ]
+    },
+    {
+      "id": "WEIGHT-COVER-FINITE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "一組の二印の重みの場合分けで、四辺有限な標準 Koszul 左右 AS 正則点を通る成分は Walsh と反転成分に限られる。",
+      "proof": "sections/finite_weight_cover.tex:thm:weight-cover-finite",
+      "dependencies": [
+        "sections/global_component_coverage.tex:prop:as-components-generic-points",
+        "sections/finite_two_mark_overlap.tex:cor:finite-generic-axis",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
+        "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-marks-exist",
+        "sections/finite_invertible_trace_span.tex:cor:invertible-span-vanishing",
+        "sections/finite_weight_cover.tex:thm:weight-cover-one",
+        "sections/finite_weight_cover.tex:prop:weight-cover-eight",
+        "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+        "sections/finite_two_mark_unit_node.tex:thm:two-mark-twenty",
+        "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-all-spectra",
+        "sections/finite_adjacent_proportional_limit.tex:thm:adjacent-limit-zero-pair",
+        "sections/walsh_full_component.tex:thm:walsh-full-component",
+        "sections/reversible_component.tex:thm:reversible-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "AS point with four finite edges in the stated rank-six ambient space. No ungraded or ordinary source exhaustion is needed."
+      },
+      "verification": [
+        "research/guides/finite-weight-cover.md"
       ]
     }
   ]
