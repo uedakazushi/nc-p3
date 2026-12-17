@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2634。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2635。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+三割線のない許容二印で四辺が階数1なら、三段目に一組解がある部分は四段目の縮約により射影次元74以下。九次元下界を仮定しない。
+
+[四辺の一組解と四段目の縮約](../guides/finite-four-edges-pure.md)。
 
 四辺有限・被約・両反対非同定な標準有限Frobenius窓で、許容二印の結線が一位置以上で第三印を持つ部分の閉包は階数や行列式比を問わず射影次元74以下。
 

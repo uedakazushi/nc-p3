@@ -1,0 +1,98 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{三割線がない四辺の一組解と四段目の縮約}
+\label{sec:finite-four-edges-pure}
+
+四辺有限な標準有限Frobenius窓で単純な許容二印を取り、
+四位置のどこでも結線に第三印がないとする。
+第\ref{sec:finite-two-mark-single-block}節の四辺 $XY,YZ,ZT,TX$ が
+全て階数1、すなわち非対角八ブロックが全て階数1とする。
+三段目の核を $N$、その次元を $d$ とする。
+$X$ だけに支えを持つ非零解を $X$ の一組解と呼ぶ。他の頂点でも同様である。
+以下では未知の成分の一般点での下界を仮定しない。
+
+\begin{lemma}[一組解を消す縮約]\label{lem:four-edges-pure-trace}
+$X$ に一組解があれば、底を固定した補完の次元は $d-2$ 以下であり、
+\[
+                       [C,D]+kl-mj\ne0
+\tag{1}
+\]
+なら $d-3$ 以下である。
+\end{lemma}
+\begin{proof}
+第\ref{sec:finite-two-mark-line-projection}節の四式から
+$X$ だけの解は $X_x=(x^t v)N_*$ の形で、
+$N_*$ は $fN_*=N_*i=0$ を満たす固定した非零行列である。
+実際、$f,i$ の階数からその行列は一倍率であり、
+$[B,N_*]=0$ が成立するので $v$ は自由である。
+この二次元空間を $N_X$ とする。補題\ref{lem:two-mark-adjacent-recovery}により
+例えば $(Y,Z)$ への射影で補完を評価できるので、$N/N_X$ で数えれば十分である。
+四段目を補題\ref{lem:two-mark-scaling}の記号で
+$V_1+V_2+Q_4=0$ と書く。$y,t$ を縮約すると
+$[X_x,Z_z]$ は跡零なので、標準基底 $e_j$ によって
+\[
+           [C,D]+kl-mj+\sum_j[Y_{e_j},T_{e_j}]=0
+\]
+を得る。ここで $h^t f^t-gi=[C,D]$ を使った。
+これは $N/N_X$ の方程式であり、(1) の下では原点で非零である。
+\end{proof}
+
+\begin{lemma}[一頂点を指定した底]\label{lem:four-edges-one-base}
+$X$ に一組解があれば $\delta=\det S/\det(AB)\ne1$ である。
+底は20次元以下で、(1) が不成立の部分は19次元以下である。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:two-mark-adjacent-base}の (5) の導出は $X$ の一組解だけを使う。
+すなわち射影的な階数1行列 $H=\operatorname{adj}N_*$ の代表を固定し
+\[
+           B=bI+\eta H,\qquad S=bA+\tau AHA
+\]
+と書ける。$A$ は $H$ の核も像も保たないので、$S-AB,S-BA$ はともに階数1である。
+$\delta$ を固定すると
+$b+\tau\operatorname{tr}(AH)=\delta(b+\eta\operatorname{tr}H)$ により
+$(A,H,b,\eta,\tau)$ は八次元以下である。二つの跡は同時には消えない。
+
+$\delta=1$ なら $I-S(AB)^{-1}$ は非零冪零である。
+定理\ref{thm:two-simple-block-products}で $u=gA^{-1},v=jC^{-1}$ とすれば
+$vu=I-S(AB)^{-1}$ である。階数1行列の一方の順の積が非零冪零なら
+二つの内積の積が零なので逆順の積は零である。
+従って $uv=I-R(CD)^{-1}=0$、すなわち $gi=0$ となる。
+ところが $\ker g=\operatorname{im}i=\ker N_*$ は $B$ 不変であり、
+$m=-C^{-1}gB$ から $\ker m$ もこの直線に等しい。
+補題\ref{lem:two-mark-localized-edge}の証明の (1) に反する。
+
+従って $E=R(CD)^{-1}$ と $W=R(DC)^{-1}$ は
+固有値 $1,\delta$ の共役類を動き、各二自由度である。
+$E\ne W$ なら $CD=E^{-1}WDC$ を満たす対には
+補題\ref{lem:two-mark-fixed-commutator}から五自由度を許す。
+$E=W$ なら二行列の指定に合わせて二自由度、可換対に六自由度である。
+補題\ref{lem:two-mark-four-rank}と同じく、二つの積の分解には各一倍率を許す。
+$\delta$ を戻し、合計は $1+8+9+2=20$ 以下、可換対では19以下である。
+
+非可換対では補題\ref{lem:two-mark-scaling}の作用が
+$[C,D]+kl-mj$ を $[C,D]+c(kl-mj)$ に移す。
+この作用は二段目までの入力、階数、一組解の存在、三割線の両側判定を保つ。
+従って消滅部分と乗法群の積から入力への作用写像は準有限である。
+実際、像が与えられれば $[C,D]\ne0$ から倍率が一意に戻る。
+ここで有限窓に補完できることは入力に課さない。これでさらに一つ落ちる。
+\end{proof}
+
+\begin{theorem}[四辺階数1で一組解を持つ窓]\label{thm:four-edges-pure-bound}
+本節の仮定で三段目のどれか一頂点に一組解がある部分の閉包は射影次元74以下である。
+\end{theorem}
+\begin{proof}
+巡回して $X$ に一組解があるとしてよい。
+$d\le8$ なら補題\ref{lem:four-edges-pure-trace}と
+補題\ref{lem:four-edges-one-base}で規格化係数の次元は
+$20+8-3$ または $19+8-2$ 以下である。
+
+$d\ge9$ なら補題\ref{lem:two-mark-localized-edge}で
+各辺について両端だけに支えを持つ非零解がある。
+定理\ref{thm:two-mark-single-block}の証明の三辺以上の場合から、
+このような解は両端の一組解の和である。この段階では四辺が既に階数1であり、
+同証明で未知成分に課した九次元下界は今の仮定そのものである。
+従って一組解を持つ頂点の集合は各辺の少なくとも一端を含み、反対二頂点を含む。
+系\ref{cor:two-mark-seventeen-base}により底は17次元以下であり、
+補題\ref{lem:two-mark-localized-edge}の射影上界8と
+補題\ref{lem:two-mark-adjacent-recovery}で $17+8$ 以下である。
+系\ref{cor:two-simple-dimension}で射影次元に戻す。
+\end{proof}
