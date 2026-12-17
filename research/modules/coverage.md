@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2544。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2545。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限で被約二十点を持つ標準有限Frobenius窓では全始点の四次経路次元が35である。一辺から残る二枠を除いて一意に補完され、移動も一辺で比較できる。全次数ASは別に判定する。
+
+[一辺復元](../guides/reduced-edge-rigidity.md)。
 
 許容二印のある有限Frobenius窓で48変数の線型補完核を二行二列の一行列に埋め込んだ。被約な二十点なら四次経路次元は全始点で35以上38以下。二印による排除の二箇所で四次次元35を不要にした。
 
