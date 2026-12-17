@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2684。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2685。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限辺の被覆で二か所を局所証明に置換。短縮経路は1275節点で中央PBWの明示参照を使わない。接平面対での長さの二択も証明。
+
+[有限辺の証明と二つの接平面](../guides/finite-tangent-reduction.md)。
 
 反転成分の反対階数六の二ブロック全域で混合障害を決定。全完備局所環は被約で、二成分の交叉はスキームとして滑らか。
 
