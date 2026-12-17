@@ -1,0 +1,286 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{五つのホモトピーから直接得る十六表示}
+\label{sec:homotopy-sixteen-modules}
+標準有限Frobenius四窓で、五次元の四次中心部分空間 $V$ の基底を
+$h_0,\ldots,h_4$ とする。$P=\operatorname{Sym} V$ で対応する変数を $X_i$ と書き、
+ここでは各変数を次数1とする。前と同じ巡回枠を使い、
+式\eqref{eq:quartic-central-homotopy}の解を基底上で一組選ぶ。
+$i$ 番目を省いた四つを昇順に取り、命題\ref{prop:central-homotopy-casimir}の
+商に移る前のテンソルに $(-1)^i$ を掛ける。
+固定した始点 $p$ で両長 $j,12-j$ の成分を
+\[
+ C_{j,i}\in B_{p,j}\otimes B_{p+j,12-j},\qquad
+ C_j(X)=\sum_i X_i C_{j,i}
+\]
+とする。範囲外を零とする。
+
+\begin{lemma}[四項の交代積の左右恒等式]\label{lem:five-homotopy-telescope}
+全ての $j$ で
+\[
+             \sum_i (h_i\otimes1) C_{j,i}
+                =\sum_i C_{j+4,i}(1\otimes h_i)
+\]
+となる。特に $j>8$ で左辺は零である。
+\end{lemma}
+\begin{proof}
+五つのホモトピーの全順序の積の交代和はホモロジー次数5なので零である。
+微分との次数付き交換子を取る。各因子との交換子は中心元の左右作用の差で、
+他の全ての因子と可換である。一因子を除いた同じ順序の積には、
+その因子の五通りの場所から同符号で寄与がある。
+従って $5\cdot24$ で割り、単位の持上げに作用させて
+外側の長さ $j+4,12-j$ を読めばよい。
+\end{proof}
+
+\paragraph{行列の定義}
+$r=0,1,2,3$ に対し
+\[
+ E=B_{p,r},\quad L=B_{p,4+r},\quad
+ E'=B_{p+r,4-r},\quad L'=B_{p+r,8-r}
+\]
+とし、$M:V\otimes E\to L$ と $V\otimes E'\to L'$ を中心乗法とする。
+$r=0$ では各隅で $V$ が単射と仮定し、$E'$ でのその像も $V$ と書く。
+\[
+ J=\begin{cases}
+ V\otimes E' &(r>0),\\
+ (V\otimes E')/\bigwedge^2 V &(r=0)
+ \end{cases}
+\]
+と置く。外積は $u\otimes v-v\otimes u$ で入れる。第二の乗法は
+$M':J\to L'$ を誘導する。$\lambda\in V^*$ に対して
+$P_\lambda=\lambda\otimes1_E$ と書く。$J^*$ への列 $Q_\lambda$ を次で与える。
+\begin{itemize}
+\item $r>0$ なら $E'^*$ から $\phi\mapsto\lambda\otimes\phi$ とする。
+\item $r=0$ なら $V^\perp\subset E'^*$ から同じ式を使い、さらに一列
+$\lambda\otimes\widetilde\lambda$ を加える。ただし $\widetilde\lambda$ は
+線型に選んだ $E'^*$ への持上げである。持上げの変更は列の基本変形となる。
+\end{itemize}
+定理\ref{thm:central-homotopy-determinant}の行列を含む次の行列を取る。
+\[
+ \mathcal A_{p,r}(\lambda)=
+ \begin{pmatrix}
+ C_{4+r}(\lambda)&M&0\\
+ (M')^{\mathsf t}&0&Q_\lambda\\
+ 0&P_\lambda&0
+ \end{pmatrix}.
+\]
+行を生成元として順に $L,J^*,E$、生成次数は $1,2,0$、
+列を関係として順に $L'^*,V\otimes E$ と $Q$ の列、関係次数は $2,1,3$ とし、
+追加の二次列だけ4とする。経路次元が長さ8まで標準なら次の表となる。
+最後は両脇の消去で残る正方部分の大きさである。
+\[
+\begin{array}{c|rrr|rrr|r|r}
+ r&\dim L&\dim J&\dim E&\dim L'&5\dim E&\# Q&\text{総数}&\text{残り}\\\hline
+0&35&165&1&165&5&31&201&31\\
+1&56&100&4&120&20&20&160&40\\
+2&84&50&10&84&50&10&144&44\\
+3&120&20&20&56&100&4&160&40
+\end{array}
+\]
+
+\begin{lemma}[方向ごとの消去]\label{lem:homotopy-module-borders}
+表の仮定の下で行列式は次数64の斉次式である。
+$\lambda\ne0$、$H=\ker\lambda$、$D=B/(H)$ とする。
+行列が可逆であることは、次の二乗法が単射であり、
+$T_{p,4+r}:D_{p+r,8-r}^*\to D_{p,4+r}$ が同型であることと同値である。
+\[
+ H\otimes E\longrightarrow L,\qquad
+ \begin{cases}
+ H\otimes E'\longrightarrow L' &(r>0),\\
+ (H\otimes E')/\bigwedge^2 H\longrightarrow L' &(r=0).
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+列次数の和から行次数の和を引くと全て64である。
+$P_\lambda$ は全射、$Q_\lambda$ は単射である。
+$r=0$ で $\lambda\otimes\phi$ が $J^*$ に入る条件は
+$\phi|_V\in k\lambda$ である。従ってこの場合も $Q_\lambda$ の像は
+$H\otimes E'$ の $J$ での像の零化空間であり、
+$(H\otimes E')\cap\bigwedge^2 V=\bigwedge^2 H$ である。
+よって二つを消去すれば表示の乗法とその転置が残る。
+これらが単射とその転置であるとき、残る写像は
+$C_{4+r}(\lambda)$ を両側で商に送ったものとなる。
+これは体積の取り方を除き命題\ref{prop:central-homotopy-casimir}の写像である。
+\end{proof}
+
+\begin{theorem}[経路加群の自由表示]\label{thm:homotopy-sixteen-modules}
+標準Koszul左右AS正則で $B/(V)$ が有限なら、
+各 $\mathcal A_{p,r}(X)$ は $P$ 上の加群
+\[
+                  N_{p,r}=\bigoplus_{q\ge0}B_{p,4q+r}
+\]
+（右辺の次数は $q$）の長さ1の自由分解を与える。
+特にWalsh成分のAS点で $V$ が四次中心なら、中心像の既約式を $F$ として
+各行列は $F$ の行列分解の一方である。
+\end{theorem}
+\begin{proof}
+$B$ は $P$ 上有限で、五元の像の生成する環は次元4である。
+従って一般の $H$ で商は有限となり、
+補題\ref{lem:normal-finite-necessity}により $H$ の基底は正則列である。
+各隅への $V$ の単射性は命題\ref{prop:five-central-reflection}の証明の通り、
+残りの元が一つの隅で零なら全ての隅で零となることによる。
+補題\ref{lem:homotopy-module-borders}の二乗法で現れる唯一の関係は
+長さ8で除いた四元のKoszul関係である。
+命題\ref{prop:central-homotopy-casimir}から行列式は非零であり、
+従って $P$ 上単射である。
+
+三組の行を次のように $N_{p,r}$ に送る。$L$ はそのまま、$E$ は符号を逆にして送る。
+$J^*$ の元を $\sum_i h_i^*\otimes\phi_i$ と書き、
+\[
+                 -\sum_i (1\otimes\phi_i)C_{8+r,i}
+\]
+に送る。第二列群が零に写ることは定義による。第一列群は
+補題\ref{lem:five-homotopy-telescope}を $j=4+r$ で使って零に写る。
+第三列群は同補題の $j=8+r$ を使う。$r>0$ では直ちに零であり、
+$r=0$ では $V^\perp$ が $h_i$ を消す。追加列では
+$\widetilde X(h_i)=X_i$ なので符号を除き $\sum_i h_i C_{12,i}$ に帰着し、
+これも同補題で零となる。
+
+全射性は一つの良い方向の四元で割って調べればよい。
+その商では長さ $r,4+r,8+r$ だけが残り得る（$r=0$ では12も残る）。
+長さ $8+r$ で、$D_{p+r,4-r}^*$ の各元 $\phi$ を $E'^*$ に入れると
+$\lambda\otimes\phi$ は $J^*$ に属する。$r=0$ でも $\phi$ は $H$ を消すからである。
+従ってその像は逆対合の同型により必要な全空間を覆う。
+長さ12が残るときは $V/H$ の非零元の長さ8からの乗法が最上直線を覆う。
+これはその元が各隅で非零であることと商の完全対合から従う。
+以上で生成を得た。
+
+最後に各表の行で生成次数の単項式和から関係次数のそれを引くと
+\[
+             (1-t)^5\sum_{q\ge0}\binom{4q+r+3}3 t^q
+\]
+となる。実際、右辺は四次以下であり最初の五係数を比較すればよい。
+よって余核からの全射は同型である。Walshの場合は定理\ref{thm:walsh-all-quartics}
+より $F$ が余核を消す。自由項上で $F$ 倍を持ち上げれば、
+単射性から逆順の積も $F$ 倍となる。
+\end{proof}
+
+\begin{theorem}[十六のうち一つだけによる判定]\label{thm:homotopy-any-block}
+四辺有限で内部次数8まで二次双対barが対角集中する標準有限Frobenius窓において、
+各隅に単射な四次中心五空間 $V$ を指定する。
+任意の $p,r$ と任意の方向 $\lambda\ne0$ において、
+$\mathcal A_{p,r}(\lambda)$ が可逆であることは、標準Koszul左右AS正則性と
+$B/(\ker\lambda)$ の有限性の同時成立に同値である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:quartic-central-homotopy}で構成が可能である。
+標準下界は定理\ref{thm:finite-frobenius-ambient}による。
+必要性は補題\ref{lem:homotopy-module-borders}の二乗法に対する正則列の
+Koszul関係と、命題\ref{prop:central-homotopy-casimir}による。
+
+逆に行列が可逆とする。前記補題から $T_{p,4+r}$ は同型である。
+$T_{i,n}$ の全射性は $T_{i,n+1},T_{i-1,n+1}$ に、
+単射性は $T_{i,n-1},T_{i+1,n-1}$ に伝わる。
+実際、像が両側イデアルであることと、双対元を全ての矢で消せば短縮側の
+核の元が零になることによる。以下の低次関係の短縮では、内部次数8までの
+標準複体の位置4から長さ4までの両側ソクル消滅が使える。
+長さ $j<8$ の四元乗法が始点 $i$ で単射なら、
+$j>4$ の場合には長さ $j-1$ で始点 $i,i+1$ の乗法も単射である。
+関係の右または左に矢を掛ければよい。
+
+$r=2$ は定理\ref{thm:one-inverse-central-cut}そのものである。
+$r=3$ では長さ7で始点 $p$ の乗法が単射なので長さ6で $p,p+1$ の商次元は44である。
+$T_{p,7}$ の単射性から $T_{p,6}$ が単射で、その始域は次元44以上である。
+従って同型であり始点 $p+2$ でも長さ6の商次元は44となるから同定理を使える。
+
+$r=1$ では長さ7で始点 $p+1$、長さ5で始点 $p$ の乗法が単射である。
+短縮により全始点で長さ5の商次元は40である。
+$T_{p,5}$ の全射性から $T_{p,7}$ が全射となり、始域は40次元、終域は40次元以上なので同型である。
+従って長さ7で始点 $p$ の乗法も単射で、前段と同じである。
+
+$r=0$ では長さ8の始点 $p$ の関係は四元のKoszul関係だけである。
+長さ6で始点 $p$ に係数 $x_j$ の関係があれば、任意の二文字を右から掛けると
+$x_j$ の全ての右二文字倍は第 $j$ 元以外の三元の包に入る。
+補題\ref{lem:finite-two-products}の証明で、非零な二文字の右二文字倍の包は
+点列への評価だけでも次元4以上である。よって $x_j=0$ である。
+左二文字倍を使えば始点 $p+2$ でも同様である。
+従って $T_{p,4}$ の全射性から得る $T_{p,6}$ の全射は同型である。
+再び定理\ref{thm:one-inverse-central-cut}で結論を得る。
+\end{proof}
+
+\begin{corollary}[単射性によらない全行列の階数低下]\label{cor:homotopy-all-minors}
+定理\ref{thm:finite-indeterminate-quartics}の余次元2の場合、
+同じ局所環から選んだホモトピーを用いると、
+各 $\mathcal A_{p,r}(\lambda)$ の階数の上界は全方向で順に
+$185,144,128,144$ である。特に $r=2$ で二乗法の核次元を $a,b$ とすると、
+$T_{p,6}$ の階数は $28+a+b$ 以下である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:homotopy-sixteen-modules}の表示を一般点で適用する。
+定理\ref{thm:five-central-transpose}と系\ref{cor:walsh-sixteen-determinants}により
+行列式は単元倍を除き $F^{64/d}$ である。一般に自由表示の行列式は
+零次Fittingイデアルを生成するので余分な自由項の有無を問わない。
+逆行列は $F$ を掛ければ多項式になるから、任意の行と列を各 $k\le16$ 本落とした
+小行列式はJacobiの公式により $f^{16-k}$、$f=F^{4/d}$ で割り切れる。
+実際 $64/d-k\ge(4/d)(16-k)$ である。
+長さ8までの自由性と $V$ の各隅への分裂単射から行列全体が局所環で定義される。
+従って定理\ref{thm:finite-indeterminate-quartics}のグラフ上の整除性の議論を
+全ての $k=15$ の小行列式に適用でき、これらは特殊点で恒等零となる。
+これが全行列の上界である。
+$r=2$ の場合は $P_\lambda,Q_\lambda$ で20、残る両乗法で $80-a-b$ の階数を使い、
+その後に商上の $T_{p,6}$ の階数を加えるので最後の主張も従う。
+定理\ref{thm:octic-trace-purity}により、この場合が残り得るのは
+内部次数14までの対角集中が失敗するときだけである。
+\end{proof}
+
+\begin{theorem}[どの一隅からも見える中心像の特異点]\label{thm:homotopy-image-singular}
+Walsh成分のAS点で四次中心を $V$、その像の既約式を $F$、$d=\deg F$ とする。
+任意の $p,r$ で任意の非零方向 $\lambda$ における
+$\mathcal A_{p,r}(\lambda)$ の余核次元は次の通りである。
+\[
+\begin{array}{c|c}
+ F(\lambda)\ne0&0\\
+ {[\lambda]}\text{ が像の滑らかな点}&64/d\\
+ {[\lambda]}\text{ が像の特異点}&64/d\text{ より大}
+\end{array}
+\]
+$d=2$ で検出するのは二次像の特異点である。滑らかな像上での二重被覆の分岐は
+ここでの余核次元を増やさない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:homotopy-sixteen-modules}から余核は $N_{p,r}$ の繊維であり、
+これは経路の長さを忘れれば $e_p B e_{p+r}$ の繊維である。
+定理\ref{thm:walsh-all-quartics}により $A=P/(F)$ 上有限である。
+$A$ 上の階数は $64/d$ である。実際、定理\ref{thm:five-central-transpose}の
+表示と系\ref{cor:walsh-sixteen-determinants}による行列式の $(F)$ での位数が
+この値であり、余核は $F$ で消える。
+像上の閉点で局所化する。$P$ 上の長さ1の自由分解から深さは4であり、
+$A$ 上極大Cohen--Macaulayとなる。従って滑らかな点では自由である。
+逆に繊維次元が階数に等しければ、局所的に同じ階数の自由加群から全射でき、
+核は捩れかつ自由加群の部分加群なので零である。
+
+一隅がこの局所環上自由なら全ての隅が自由になる。
+実際、$\lambda\ne0$ によりある四次中心元が単元となる。
+その各隅の表示の各語は全頂点を通る。従って各頂点冪等元 $e_i$ に対し
+局所化した $B$ において $Be_iB=B$ である。
+$1=\sum_s a_s e_p b_s=\sum_t c_t e_{p+r}d_t$ と書くと、
+\[
+          b\longmapsto(e_p b_s b c_t e_{p+r})_{s,t},
+       \qquad (x_{st})\longmapsto \sum_{s,t}a_s x_{st}d_t
+\]
+の合成は恒等射である。よって $B$ は一隅の有限直和の直和因子であり自由となる。
+
+このとき $A$ も正則である。実際、自由な $B$ への左乗法の跡を
+その自由階数で割ると $A\to B$ が $A$ 加群として分裂する。
+$B$ は局所化後も大域次元4以下である。局所化前の両側Koszul解消を
+任意の右加群にテンソルすれば、左加群としては分裂完全だったので
+長さ4の射影解消となり、中心局所化でこの上界は保たれる。
+$A$ の剰余体を $B$ に誘導して解消し $A$ に戻せば、
+剰余体は射影次元有限の加群の直和因子となる。従って正則局所環の
+剰余体判定で結論を得る。非零点で斉次錐の滑らかさは射影像の滑らかさと同値である。
+\end{proof}
+
+\begin{corollary}[四面値が一定の量子窓での全余核]\label{cor:homotopy-quantum-coranks}
+命題\ref{prop:walsh-center-six-quantum}の例では
+$F=z^4+X_0 X_1 X_2 X_3$ の上で、十六行列の余核次元は
+非零の $X_i$ の個数が $4,3,2,1$ の順にそれぞれ $16,16,28,37$ である。
+\end{corollary}
+\begin{proof}
+四つとも非零なら滑らかなので定理\ref{thm:homotopy-image-singular}による。
+残りは $z=0$ である。各 $x_i^4$ の値を固定すれば指数は0から3の順序単項式で足り、
+各剰余類ごとに自由基底からの特殊化である。
+$z$ 倍の像は $X_i=0$ の全位置で指数が正の単項式の包に等しい。
+実際、他の位置では指数を巡回でき、係数も零にならない。
+$X_i\ne0$ の個数を $s$ とすれば、少なくとも一つの巡回できる指数で総和の剰余を指定できる。
+従って余核次元は $4^{s-1}(4^{4-s}-3^{4-s})$ である。
+\end{proof}
