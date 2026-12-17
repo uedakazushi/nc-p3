@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2605。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2606。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四移動が空間四角形の対辺を保つ反射となる全AS窓は曲面と六直線の二族。全値で添字同型と周期を決め、純四角形の頂点置換を恒等と半回転に限定した。
+
+[四角形の反射からの全延長](../guides/reflected-quadrangle.md)。
 
 固定長五の相対乗法を二つの平方で表示。孤立点を除く長さ四の平坦極限を構成し、二直線の一致と接次元の跳躍をスキームとして同定した。
 
