@@ -1,0 +1,148 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二対とも非可換な場合の全域上界}
+\label{sec:finite-adjacent-pencil-extension}
+
+$g,h$ が可逆、$f,i$ が階数1で、単純な許容二印の結線に第三印がないとする。
+$[A,B],[C,D]$ がともに非零なら、固有直線の位置によらず
+定理\ref{thm:adjacent-cross-total}の上界を得る。
+以下、法方向の変数との混同を避けて $H_\xi,H_\tau$ と書く。
+
+\begin{lemma}[固有直線の一致と三割線]\label{lem:adjacent-extension-lines}
+$E,W$ の固有値1の直線が同じなら $E=W$ であり、
+$F,Y'$ の固有値1の直線が同じなら $F=Y'$ である。
+$[A,B]\ne0$ なら $[A,B]$ は可逆である。
+\end{lemma}
+\begin{proof}
+$K=E^{-1}W,\ L=F^{-1}Y'$ と置けば
+$[C,D]=(K-I)DC,\ [A,B]=(L-I)BA$ である。
+$E,W$ が同じ1の直線を持つとき、$K\ne I$ なら $K-I$ の像はこの直線で、
+従って階数1交換子の跡直交から $C,D$ はこの直線を保つ。
+しかしこの直線は $\ker s=D\ker l$ なので $C$ が $\ker l$ を保つことになる。
+同様に $L\ne I$ で $F,Y'$ が同じ1の直線を持つなら、
+その直線は $\ker s^t=B\ker f$ であり $A$ が $\ker f$ を保つ。
+いずれも補題\ref{lem:two-mark-localized-edge}に反する。
+
+$L-I$ が階数1なら、$F-Y'$ も階数1で、
+$\operatorname{tr}(F-Y')=\operatorname{tr}((F-Y')F^{-1})=0$ である。
+後者は $\det L=1,\ \operatorname{tr}L=2$ による。
+よって $\ker(F-Y')$ は $F$ 不変であり、同じ固有値の共通固有直線となる。
+1の場合は既に除いた。他の場合、この直線は $\operatorname{im}j$ であり、
+$L-I$ の像でもあるから $A$ 不変となり、
+定理\ref{thm:two-mark-trisecant}に反する。
+\end{proof}
+
+\begin{lemma}[右上成分を自由にした四乗式]\label{lem:adjacent-extension-coefficients}
+両対が非可換とし、補題\ref{lem:adjacent-formula-base}の座標で覆えない場合を考える。
+$q=\delta-1\ne0$ であり、
+\[
+ J_a=\begin{pmatrix}1&a\\0&\delta\end{pmatrix},\qquad
+ (E,W,F,Y')=(J_a,H_\xi,J_b,H_\tau)
+\]
+と取れて $ab=0$ である。分解の二倍率を除き
+\[
+ u=\begin{pmatrix}-\mu&(b\mu-a)/q\\0&-1\end{pmatrix},
+ \quad v=\begin{pmatrix}0&b\\0&q\end{pmatrix},
+ \quad r=\begin{pmatrix}q&\tau\\ \xi&(\lambda+\xi\tau)/q\end{pmatrix},
+ \quad s=-e_{11}
+\]
+で、$\lambda\mu\ne0$ である。この表示で
+\[
+\begin{aligned}
+  N&=q^2-b\tau,\qquad U=A_{12}+b A_{22},\\
+  G_C&=\lambda(C_{12}+a C_{22})-\delta^2\mu N C_{21},\\
+  G_D&=\lambda D_{12}-\mu N (D_{21}+\xi D_{11})
+\end{aligned}
+\]
+とすれば、符号を除き
+\[
+        \det M=\delta^{-6}q^{-8}(\det(ABCD))^2
+                     (U B_{12} G_C G_D)^4 .
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+補題\ref{lem:adjacent-extension-lines}で各対の1の直線を両軸にできる。
+重根なら右上は非零なので、表示外では $q\ne0$ である。
+$v,s$ の像と核を用いて規格化し、積を解くと上の形になる。
+
+まず $ab\ne0$ とする。二つの空間でそれぞれ
+$\operatorname{diag}(a,1),\operatorname{diag}(b,1)$ の基底を使えば、
+定理\ref{thm:adjacent-formula-det}における
+$(x,t,\mu,\lambda)$ は順に
+$(a\xi,b\tau,b\mu/a,ab\lambda)$ となる。
+実際、基底変更後の $s$ を元の形に戻すため $r$ に $ab$ を掛ける。
+$A^+ B_{12}$ は新基底で $U B_{12}/b^2$ となる。
+さらに
+\[
+       q(\delta D_{11}-D_{22})=a\xi D_{11}+aD_{21}-\xi D_{12}
+\]
+が $\operatorname{tr}((K-I)D)=0$ から従うので、新基底での
+$qL_C,qL_D$ は $bG_C,bG_D$ となる。よって (1) を得る。
+$q\ne0$ なら $K,L$ が単位になることはなく、二つの旗の相対空間は
+補題\ref{lem:two-mark-flag-specialization}の証明で局所自明である。
+従って $ab=0$ にも正則に延びる。
+\end{proof}
+
+\begin{theorem}[非可換な二対]\label{thm:adjacent-extension-total}
+四辺有限な標準有限Frobenius窓で本節の二印があり、
+$[A,B],[C,D]$ がともに非零なら、その部分の閉包は射影次元74以下である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:adjacent-cross-total}と系\ref{cor:adjacent-formula-small}により、
+前補題の $ab=0,\ d\ge5$ を扱えばよい。
+$N=\delta(\operatorname{tr}L-2)$ は
+補題\ref{lem:adjacent-extension-lines}から非零である。
+$U\ne0$ は定理\ref{thm:adjacent-formula-det}の最高次係数の計算と同じく、
+$BAB^{-1}=H_\tau^{-1}J_b A$ の右上成分が $U/\delta$ で、
+$A$ が $B^{-1}ke_2=\ker f$ を保たないことによる。
+
+\paragraph{底を二条件で切る}
+$B_{12},G_C,G_D$ はそれぞれの旗の平面上で非零の一次式である。
+実際、$B,D$ の跡条件は対角成分を一つ消去でき、
+$B_{12},D_{12},D_{21}$ を自由に残せる。$D$ では $D_{22}$ を消せばよい。
+$C$ では
+\[
+       a C_{21}=q(C_{11}-\delta C_{22})+\xi(C_{12}+a C_{22})
+\]
+から $C_{11}$ を消せる。従って一因子だけ零なら (1) の位数は4であり、
+$d\ge5$ には二因子以上の消滅が必要である。
+別々の旗からなら二条件であり、同じ旗からでも二直線の積に非退化な
+三変数対の入射式が恒等零となることはない。
+実際、二次元空間の直交補は一次元である。
+従って旗の自由度は合わせて4以下となる。
+
+$\delta$ を固定して四つの共役類の積に八自由度を許すが、
+$ab=0$ は少なくとも一条件である。
+各対で前者の $\delta$ の直線と後者の1の直線の一致が一条件だからである。
+$\delta$ と旗、四行列の倍率、分解に各二自由度を戻せば
+$1+7+4+4+4=20$ 以下である。
+
+\paragraph{補完}
+補題\ref{lem:adjacent-cross-input}の定数二項の独立性と $d\le8$、
+補題\ref{lem:adjacent-cross-seven}の一組解と $d\le7$ の議論はここでも使える。
+実際、必要なのは $[A,B]$ の可逆性、$[C,D]\ne0$、三割線なし、
+各辺の階数と $\ker f=B^{-1}ke_2$ であり、いずれも満たされる。
+倍率は共役類の対と分解の射影類を保つ。
+従って定理\ref{thm:adjacent-cross-total}の証明の20次元以下の部分と同じく、
+$B_{12}=0$ では一組解を消した縮約を使い、$B_{12}\ne0$ では
+四段目の値の包が一次元の場合を倍率で切る。底と補完で25次元以下となる。
+系\ref{cor:two-simple-dimension}から結論を得る。
+\end{proof}
+
+\begin{corollary}[両順の可換対]\label{cor:adjacent-extension-reduction}
+本節で残るのは、$C,D$ または $A,B$ が比例する場合と、
+順序を選んで $C,D$ が可換、逆順で $A,B$ 側だけが可換になる場合に限られる。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:two-mark-reverse-kernel}の規格化で新たな $g,h^t$ は
+$mS^{-1},k$ であり、階数配置は変わらない。
+実際、残る二辺の階数は四積と可逆な二辺から決まる。
+従って定理\ref{thm:adjacent-extension-total}を両順で使える。
+
+両順で $C,D$ 側が可換なら、$E=W$ で、同補題により
+$CD^{-1}$ は $E$ と可換である。
+$CD^{-1}$ が非スカラーなら $C,D,E$ は全てその一次以下の多項式となる。
+従って $D,C$ とも $E$ の1の直線を保ち、
+補題\ref{lem:adjacent-extension-lines}の証明と同じく三割線を生じる。
+よって比例する。$A,B$ 側も $AB^{-1},F$ で同様である。
+\end{proof}
