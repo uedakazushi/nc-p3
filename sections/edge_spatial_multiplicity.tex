@@ -1,0 +1,134 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{曲線の次数に補正が入る二つの型}
+\label{sec:edge-spatial-multiplicity}
+
+一次元の点スキームを持つ標準AS窓を考える。
+純曲線の次数 $d$ は一般点の局所環の長さを使う。
+他方、定理\ref{thm:edge-plane-profile}の $r$ はその点での
+定義イデアルの重複度を使う。両者の違いを全窓で決定する。
+
+\begin{lemma}[可換な二文字のときの一般点]
+\label{lem:edge-spatial-reduction}
+定理\ref{thm:spatial-line-period}の第一の型で、
+接次元3の直線の一般点で点スキームは局所完全交叉である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:spatial-line-data}の表示で、点対の両方で $z=1$ とし、
+始点の $w=t$ を不定元とする。二つの水平座標を
+$p=(u,v)^{\mathsf T},p'$ とし、環 $R=k(t)[u,v]_{(u,v)}$ で計算する。
+$D(p,p')=M_D(p)p'$ は二つの導分値を双一次式にしたものであり、
+$E,F$ も同様に書く。$F$ はこの辺の $F_i$ とする。
+交換式から順に
+\[
+ p'=(1-M_D(p))^{-1}p,\quad w'=t-F(p,p'),\quad
+ K=tD(p,p')-E(p,p')+F(p,p')p=0 .
+\]
+残る式は $p\wedge p'=0$ である。二行の余因子公式から
+\[
+ p\wedge p'=\frac{P(p)}{\det(1-M_D(p))},\qquad
+ P(p)=p\wedge D(p,p),\qquad Q(p)=p\wedge E(p,p).
+\]
+定理\ref{thm:spatial-binary-cubics}により、補文字を替えて $P\ne0$ とできる。
+$K$ の二成分を $K_1,K_2$ として $P\in(K_1,K_2)$ を示す。
+
+まず原点をブローアップし、例外曲線を $B$ とする。
+その上で二つの二次初期部分 $tD(p,p)-E(p,p)$ が同時に消える方向は
+$D,E$ の共通零方向に限る。実際、二ベクトルの行列式が恒等的に零でなければ
+比例方向は定数体上の有限個なので $t$ の超越性から従う。
+恒等的に零なら $E=\lambda D$ と次数零の有理関数倍で書ける。
+$[E,D]=-D(\lambda)D$ は動径方向で、$P\ne0$ だから $D(\lambda)=0$。
+射影直線上で非零な有理ベクトル場が消す有理関数は標数零で定数だから、
+この場合も主張が従う。
+
+ブローアップの座標を $p=x b,\ b=(1,y)^{\mathsf T}$ とする。
+座標を交換して全方向を覆える。$e_2=(0,1)^{\mathsf T}$ として
+\[
+ p'/x=A b+x\,P(b)\det(1-M_D(p))^{-1}e_2,\qquad A|_B=1
+\]
+である。従ってある正則関数 $C$ により
+\[
+          b\wedge(K/x^2)=A(tP(b)-Q(b))+xP(b)C .
+\]
+上の共通零方向で $tP(b)-Q(b)$ の消滅位数は $P(b),Q(b)$ の
+位数の小さい方である。従ってこの近傍で $P(b)$ は
+$tP(b)-Q(b)$ の倍数で、右辺は後者の単元倍となる。
+これで $P/x^3$ は $K_1/x^2,K_2/x^2$ の生成イデアルに入る。
+他の例外方向ではそのイデアルは単位イデアルである。
+
+この局所表示を降ろす。ブローアップは局所底上固有なので
+例外曲線全体の開近傍は全体である。二式 $K_i/x^2$ の零点集合は
+例外曲線上では有限で、外では $P$ も消えるから空である
+（点スキームの直線の一般点で局所化している）。
+従って両式の間の関係は Koszul 関係で生成される。
+$\mathcal O(-3B)$ の部分層としての像を $\mathcal J$ と書くと
+\[
+ 0\longrightarrow\mathcal O(B)\longrightarrow
+ \mathcal O(-B)^2\xrightarrow{(K_1,K_2)}\mathcal J\longrightarrow0 .
+\]
+$H^1(\mathcal O(B))=0$ である。実際、構造層の一次コホモロジーは
+二つの標準アフィン開で零と分かり、商は
+$\mathcal O_{\mathbb P^1}(-1)$ である。
+従って $P\in H^0(\mathcal J)$ は $R$ 上でも二式で書ける。
+高さ二なのでこの二式は正則列となる。
+\end{proof}
+
+\begin{theorem}[純曲線の次数と重複度の差]
+\label{thm:edge-spatial-exceptions}
+一次元点スキームを持つ全標準AS窓では $r=d$ である。
+ただし次の二行に限って $r=d+1$ と読み替える。
+いずれも最小周期1である。
+\[
+\begin{array}{c|c|cc}
+ \text{定理\ref{thm:spatial-line-period}の型}&
+ \text{直線の一般点のイデアル}&d&r\\\hline
+ vu=-uv&(uv,u^3,v^3)&5&6\\
+ vu=uv+u^2&(u,v)^2&6&7
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+定理\ref{thm:edge-plane-profile}で $m=0$ なので $J=I_X$ である。
+曲線の一般点で接次元が3未満なら、周囲の射影三空間で
+微分が非零の局所方程式が一つあり、これで割った一般点の環は
+離散付値環である。従ってイデアルは正則列で生成され、
+重複度と長さは一致する。接次元3の点が曲線をなすなら
+定理\ref{thm:spatial-secant}で一本の直線に限り、
+定理\ref{thm:spatial-line-period}の三型のうち可換型には
+補題\ref{lem:edge-spatial-reduction}を使える。
+
+反可換型で $z=z'=1$ とすると $p'=p,\ w'=w-F(p,p)$ なので
+$uv=0$ と $uF=vF=0$ が残る。両平方の係数は非零ゆえ表の通りである。
+直線外では両水平文字が非零なら両補文字が零となり、
+$u=u'=1,\ v'=-v$ で $F=0$ は非零な二次式を課す。
+一方だけ非零な水平座標では平方の係数の条件に反する。
+従って純曲線の次数は表のイデアルの余長5である。
+このイデアルの $k$ 乗で $v$ の指数 $b$ に対する最小の $u$ 指数は
+$0\le b<k$ で $3k-2b$、$k\le b<3k$ で $\lceil(3k-b)/2\rceil$、
+それ以降は零である。実際、二境界線の不等式は各生成元の積で成立し、
+前半は $u^3,uv$、後半は $uv,v^3$ の積で達する。
+余長は $3k^2+2k$ だから重複度は6となる。
+
+Jordan型の直線の一般点では $w=w'=1$ とすると $p'=p,\ z'=z$ となり、
+$u^2=uv=v^2=0$ を得る。余長は3、重複度は4である。
+外では $w=w'=0$ で、$u=u'=1$ の部分は
+$v'=v-1,\ z'=z-2(v-1),\ z=v(v-1)$ で与えられる単純な二次曲線である。
+$v=v'=1$ で $u=0$ の近くでは
+$u'=u/(1-u),\ z'=z-1$ で残りは $u(zu-1+u)=0$ となる。
+従ってもう一本の直線も単純であり、合計 $3+2+1=6$ を得る。
+\end{proof}
+
+\begin{corollary}[大域被覆での次数分岐]
+\label{cor:edge-spatial-cover}
+グラフ開集合の一次元点スキームでは $1\le r\le7$ である。
+接次元3の点を持つ場合を先に処理すれば、残りの大域被覆では
+純次数の代わりに命題\ref{prop:edge-plane-length}の計算値を使える。
+従って多項式窓以外で軌道次数の候補は高々十七個である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:graph-open-and-failure}で正次元ならASである。
+定理\ref{thm:point-graph-curve-degree}と定理\ref{thm:edge-spatial-exceptions}
+を合わせれば上界を得る。補題\ref{lem:low-degree-seventeen-cover}の
+接次元3の分岐の後は例外がなく、同補題および
+補題\ref{lem:high-degree-seventeen-cover}で $r$ を使える。
+系\ref{cor:edge-plane-specialization}の $m=0$ の十一候補から三つが消える。
+\end{proof}

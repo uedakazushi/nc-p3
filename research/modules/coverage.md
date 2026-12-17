@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2677。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2678。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一次元の点スキームで純次数と重複度の差を全決定。直線に沿う反可換型とJordan型だけが差一、他は一致。接次元三の分岐後は平面計算で大域被覆の次数が分かる。
+
+[純曲線の次数と重複度の差](../guides/edge-spatial-multiplicity.md)。
 
 四辺の混合次数は一致し、外の二枠の軌道次数は多項式窓のほか高々二十通り。一般平面で長さ十六以下の乗法環から計算できる。
 
