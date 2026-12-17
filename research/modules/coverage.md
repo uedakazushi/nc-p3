@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2627。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2628。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+隣接二位置だけに三割線があり行列式比が1と異なる場合は、指定印の単純性だけで射影次元74以下となる。残る可逆ブロックを四表示の多項式消去で処理した。
+
+[隣接二位置の可逆ブロックと四表示](../guides/finite-adjacent-invertible.md)。
 
 八ブロックが階数1で三割線が一位置だけの行列式比1も射影次元74以下。これで有限被約かつ両反対非同定なら一つの許容組の三割線と八階数から排除でき、Walshの一意性に別証を得る。
 
