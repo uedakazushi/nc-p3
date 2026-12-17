@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2558。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2559。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限Walsh部分の非AS集合の既約成分の一般点で、四中心で有限商を持てば余次元は5以下。余次元7以上なら五中心は代数的に独立で、長さ12で五中心商が消え、折り畳みはその五変数多項式環上有限でGK次元5となる。
+
+[非AS集合の余次元](../guides/finite-failure-codimension.md)。
 
 交代階数4の二次因子型では常に負成分が通り、二平面の和でのみOre成分も通る。グラフ開集合から来る十二次像の非正規値で、両成分の交叉の被約像は次元13と11の二成分からなり次元10で横断的に交わる。
 
