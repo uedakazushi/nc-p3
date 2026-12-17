@@ -26756,13 +26756,11 @@
       "statement": "For scalar products (1−λ)I with invertible u,r, the normalized determinant polynomial after removing λ^8 has degree at most eight. Its constant coefficient is the square of four trace differences multiplied together up to sign, and its degree-eight coefficient is the fourth power of two skew factors up to a unit.",
       "proof": "sections/finite_two_mark_scalar_pencil.tex:lem:two-mark-scalar-endpoints",
       "dependencies": [
-        "TWO-MARK-SCALAR-WEIGHT",
-        "TWO-MARK-BINARY-CUBIC",
         "TWO-SIMPLE-BLOCK-PRODUCTS"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Use simultaneous diagonalization for the constant term and twisted cyclic determinants for the leading coefficient."
+        "date": "2026-12-12",
+        "scope": "Two commuting pairs and invertible u,r are inputs. The proof derives the cyclic operator directly from the block identities. It uses neither the scalar weight theorem nor the dimension bound for binary cubics."
       }
     },
     {
@@ -64838,6 +64836,126 @@
       },
       "verification": [
         "research/guides/finite-opposite-trace-span.md"
+      ]
+    },
+    {
+      "id": "INVERTIBLE-SPAN-RANK-ONE",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全辺可逆で交換子の階数が一なら八次元の核で第一縮約の線型包は二次元以上。",
+      "proof": "sections/finite_invertible_trace_span.tex:lem:invertible-span-rank-one",
+      "dependencies": [
+        "sections/finite_two_mark_projection.tex:lem:two-mark-single-projection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All edges invertible, rank-one [C,D], kernel dimension eight."
+      },
+      "verification": [
+        "research/guides/finite-invertible-trace-span.md"
+      ]
+    },
+    {
+      "id": "INVERTIBLE-SPAN-SCALARS",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "交換子可逆、全辺可逆で八次元の核と小さい縮約から二つのスカラー入力で対称な同定を復元する。",
+      "proof": "sections/finite_invertible_trace_span.tex:lem:invertible-span-scalars",
+      "dependencies": [
+        "sections/finite_two_mark_projection.tex:lem:two-mark-single-projection",
+        "sections/finite_two_mark_line_projection.tex:sec:finite-two-mark-line-projection"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All edges invertible, invertible [C,D], kernel dimension eight and first trace span at most one."
+      },
+      "verification": [
+        "research/guides/finite-invertible-trace-span.md"
+      ]
+    },
+    {
+      "id": "INVERTIBLE-SPAN-SYMMETRY",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "全辺可逆、非可換、核八次元で第一縮約の線型包が一次元以下なら全ての補完が交換対称。",
+      "proof": "sections/finite_invertible_trace_span.tex:thm:invertible-span-symmetry",
+      "dependencies": [
+        "sections/finite_two_mark_projection.tex:lem:two-mark-single-projection",
+        "sections/finite_invertible_trace_span.tex:lem:invertible-span-rank-one",
+        "sections/finite_invertible_trace_span.tex:lem:invertible-span-scalars",
+        "sections/finite_two_mark_constant.tex:lem:two-mark-scaling",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "All edges invertible and [C,D] nonzero. Any fourth-stage solution at equality under the first trace bound."
+      },
+      "verification": [
+        "research/guides/finite-invertible-trace-span.md"
+      ]
+    },
+    {
+      "id": "INVERTIBLE-SPAN-EIGHTFOLD",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "共通スカラー四積で四辺可逆かつ核八次元以上の底は19次元以下。",
+      "proof": "sections/finite_invertible_trace_span.tex:lem:invertible-span-eightfold",
+      "dependencies": [
+        "sections/finite_two_mark_scalar_pencil.tex:lem:two-mark-scalar-endpoints"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Both commuting pairs, common scalar products with neither zero nor one as eigenvalue."
+      },
+      "verification": [
+        "research/guides/finite-invertible-trace-span.md"
+      ]
+    },
+    {
+      "id": "INVERTIBLE-SPAN-BOUND",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "未知有限非対称成分で非零重みの許容二印なら両順に可換、四積スカラー、核次元は9+l以上。",
+      "proof": "sections/finite_invertible_trace_span.tex:thm:invertible-span-bound",
+      "dependencies": [
+        "sections/finite_opposite_trace_span.tex:cor:opposite-span-simultaneous",
+        "sections/finite_two_mark_exterior_basis.tex:thm:two-mark-all-spectra",
+        "sections/finite_two_simple_marks.tex:thm:two-simple-normal-base",
+        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
+        "sections/finite_two_mark_cycle.tex:thm:two-mark-eight",
+        "sections/finite_invertible_trace_span.tex:thm:invertible-span-symmetry",
+        "sections/finite_two_mark_injective_zero.tex:thm:two-mark-small-traces",
+        "sections/finite_two_mark_singular_base.tex:lem:two-mark-singular-centralizer",
+        "sections/finite_two_mark_singular_base.tex:thm:two-mark-smooth-base",
+        "sections/finite_two_mark_axis.tex:cor:two-mark-axis-test",
+        "sections/finite_two_mark_scalar_weight.tex:lem:two-mark-double-ratio",
+        "sections/finite_two_mark_axis.tex:thm:two-mark-axis-extension",
+        "sections/finite_two_mark_pair_plane.tex:thm:two-mark-minimal-twenty",
+        "sections/finite_invertible_trace_span.tex:lem:invertible-span-eightfold"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "A pair with at least one nonvanishing weight on a hypothetical generic finite asymmetric component other than Walsh."
+      },
+      "verification": [
+        "research/guides/finite-invertible-trace-span.md"
+      ]
+    },
+    {
+      "id": "INVERTIBLE-SPAN-VANISHING",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "非零重みの組だけでの矛盾から両重み消滅の別証。",
+      "proof": "sections/finite_invertible_trace_span.tex:cor:invertible-span-vanishing",
+      "dependencies": [
+        "sections/finite_invertible_trace_span.tex:thm:invertible-span-bound",
+        "sections/finite_two_mark_scalar_pencil.tex:thm:two-mark-scalar-symmetric",
+        "sections/finite_two_mark_zero_weight.tex:lem:two-mark-scalar-middle",
+        "sections/finite_two_mark_singular_base.tex:lem:two-mark-singular-centralizer",
+        "sections/finite_two_mark_singular_base.tex:thm:two-mark-smooth-base",
+        "sections/finite_two_mark_scalar_weight.tex:lem:two-mark-double-ratio",
+        "sections/finite_two_mark_axis.tex:cor:two-mark-axis-test"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Same hypothetical component. Uses the two trace bounds at equality."
+      },
+      "verification": [
+        "research/guides/finite-invertible-trace-span.md"
       ]
     }
   ]
