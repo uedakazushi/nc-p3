@@ -1,0 +1,116 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{二辺の射影に対する鋭い八次元上界}
+\label{sec:finite-two-mark-sharp-projection}
+ここでは二段目と三段目の係数だけを使う。四段目の解や点環の被約性は要求しない。
+
+\begin{theorem}[二辺の線型系]\label{thm:two-mark-sharp-projection}
+定理\ref{thm:two-simple-block-products}の二つのブロック積を満たす底を取る。
+$A,B,C,D,R,S,g,h,k,m$ は可逆、$f,l,i,j$ は階数1とする。
+印の両順序で、次の三直線はそれぞれ右側の行列で保たれないと仮定する。
+\[
+               (\ker l^t,A),\qquad(\ker l,C),\qquad(\ker i,D).
+\]
+このとき三段目の解空間の次元 $d$ は8以下である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:two-mark-reverse-kernel}で使う順序交換を明記する。新しい行列は
+\[
+\begin{aligned}
+ (A',B',C',D')&=(BS^{-1},AS^{-1},DR^{-1},CR^{-1}),\\
+ (g',h'^t,k'^t,m')&=(mS^{-1},k,h,gS^{-1}),\\
+ (f'^t,l',i',j')&=(S^{-t}lR^{-1},S^{-t}f^tR^{-1},jR^{-1},iR^{-1}).
+\end{aligned}
+\]
+これは旧基底で法方向を $x,y,R^{-1}z,S^{-1}t$ として二印を交換した係数であり、
+$R'=R^{-1}, S'=S^{-1}$ となる。実際、二段目の積の各非対角式と
+対角式を代入すればよい。法方向一個ずつの八行八列の階数4は、
+$p$ による四主元のSchur補が二段目の式で零になることそのものである。
+$q$ による四主元も可逆なので、同補題の行空間・列空間の証明で
+三段目の核が同型になる。特にこの操作は実際の窓への延長を使わない。
+
+$d\ge9$ とする。補題\ref{lem:two-mark-single-projection}から $CD=DC$ である。
+その証明の禁止条件は、$C,D$ の共通固有列 $e$ に $je=le=0$ が起きないことだけで、
+$\ker l$ が $C$ 不変でないことから従う。
+$u=gA^{-1}, v=jC^{-1}, r=h^t B^t, s=(BA)^{-t}lD^{-1}$ とする。
+二つの積から
+\[
+     I-uv=R(CD)^{-1}=R(DC)^{-1}=I-rs
+\]
+であり、$\ker v=\ker s$ である。
+$ke=\ker l,\ ka=\ker f$ と取ると $A$ は $ka=A\ker l^t$ を保たず、
+$D$ は $ke$ を保たない。実際 $D$ は $\ker i$ を保たないので非スカラーであり、
+$C$ はその一次以下の多項式である。また
+\[
+    kz_0=\ker f^t=C^{-1}D^{-1}\ker s
+                   =D^{-1}C^{-1}\ker v=\ker i
+\]
+は $D$ 不変でない。ここで $f^t=-A^{-t}lC,\ i=-A^{-1}jD$ を用いた。
+
+$(Z,T)$ への射影を考える。命題\ref{prop:two-mark-edge-defect}の隣接二組の式で
+$X,Y$ を消去すると、$0\ne t_0\in\ker l^t$ に対し
+\[
+     [C,T_t]z_0+g Z_{z_0}t=0,\qquad
+     [A,Z_z]t_0+jT_{t_0}z=0
+\]
+が残る。八条件は独立である。実際、$T_{t_0}z_0=Z_{z_0}t_0=0$ に固定しても
+$T_{t_0}Cz_0,Z_{z_0}At_0$ で二式の左辺の $t_0,z_0$ での値を指定できる。
+補う引数でも独立に指定できるからである。
+従って射影先は八次元空間で、射影核 $N_{XY}$ は非零となる。
+
+核では $X_x=a\alpha_x,\ Y_y=e\beta_y$ と書け、残る二式は
+補題\ref{lem:two-mark-localized-edge}の (2) である。第一式
+\[
+   (y^ta)\alpha_x i+(x^te)\beta_yD-(x^tDe)\beta_y=0
+\]
+を $y^ta=0$ で読むと $\beta_y=0$ なので $\beta_y=(y^ta)\beta$ となる。
+$e,De$ の独立性から $\beta,\beta D$ はともに $i$ の行空間に入り、
+$\ker i$ が $D$ 不変でないため $\beta=0$ である。
+よって $X_x i=0,\ [X_x,B]=0$ となり、非零な $X_x$ の像 $ka$ は $B$ 不変である。
+各 $X_x$ の行列空間は一次元で、$x$ に対する二係数は自由なので $\dim N_{XY}=2$ である。
+
+$f=\phi\psi^t$ と書く。八次元の射影先に
+\[
+           T=0,\qquad Z_z=(\phi^t z)U,\qquad U\in\langle I,A\rangle
+\]
+という二次元部分空間がある。$Z_{z_0}=0$ で $A$ は非スカラーである。
+これが解に延びれば $lY_y=0$ から $Y_y=e\beta_y$ であり、
+\[
+       x^t[Y_y,D]z+y^t X_x i z-y^t Z_z h x=0
+\]
+に $z=z_0$ を代入すると $[Y_y,D]z_0=0$ となる。
+$e,De$ と $z_0,Dz_0$ がそれぞれ独立なので $Y=0$ である。
+残る式から $[X_x,B]=0,\ \psi^t X_x=x^t g U$ が従う。
+もし $B$ が非スカラーなら $X_x$ は $B$ の一次以下の多項式で $ka$ を保つから、
+$\psi^ta=0$ と $g$ の可逆性から $Ua=0$ である。
+$a,Aa$ が独立なので $U=0$ であり、$d\le2+8-2=8$ となる。
+
+ゆえに $B$ はスカラーである。逆順でも同じ論証が成り立つので
+$AS^{-1}$ もスカラーである。すると $S-AB$ は $A$ の倍数だが、
+$S-AB=jm$ は階数1なので矛盾する。
+\end{proof}
+
+\begin{proposition}[八次元への跳び]\label{prop:two-mark-sharp-pencil}
+定理\ref{thm:two-mark-sharp-projection}の仮定を満たす底に、
+三段目の次元が一般に4、一点だけ8となる一母数族がある。
+階数28からの低下を検出する二十八次小行列式のイデアルはその点の四乗である。
+\end{proposition}
+\begin{proof}
+$J$ は二座標の交換行列、$H=\operatorname{diag}(1,0)$ とする。
+$t\ne0$ に対し $r=\operatorname{diag}(1,t)$ として
+\[
+\begin{gathered}
+ A=C=D=g=J,\qquad B=I,\qquad m=-I,\quad
+ j=-HJ,\quad i=JH,\quad h=r,\quad k=-Jr,\\
+ l=-JHJ,\qquad f=H,\qquad R=I+H,\quad S=RA
+\end{gathered}
+\]
+と取る。二つの積は直接成立する。どちらの順序でも禁止条件の直線は座標線で、
+対応する可逆行列は二線を交換する。
+定理\ref{thm:marked-point-commutators}で
+$[G_a,F_c]_{bd}+[Q_b,P_d]_{ac}$ のうち四添字の一つだけが印である
+三十二式を取り、三十二変数の行列を作る。
+$\mathbb Q[t]$ 上のSmith標準形は単元二十四個、$t-1$ が四個、零四個である。
+全入力と再現コードは \path{research/guides/finite-two-mark-sharp-projection.md} に置く。
+可逆変換の行列式は非零定数なので全ての標数零の特殊化で使える。
+この鋭さは三段目の線型系についてのものであり、四段目の整合性は課していない。
+\end{proof}

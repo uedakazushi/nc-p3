@@ -24,8 +24,8 @@
 * 二印では被約性を前段から受け取る。平方の随伴、切断対合、交換子、四点の非共線性、
   四移動は有限完全交叉と有限窓の条件で成立する。共通三割線の置換は前段と同じ。
   四次補完の計算と隣接復元には [一辺での剛性](finite-edge-rigidity.md)も使える。
-  線射影の節名は位置の参照である。二組の反転交叉の参照は隣の記述に由来し、
-  未知成分の一般点は二軸を持たない。Walsh例の二定理は既知成分の特定だけに使う。
+  線射影の節名は位置の参照である。[二辺の射影](finite-two-mark-sharp-projection.md)は二つの積と三本の非不変性だけを使う。
+  一組解と反対射影の上界は辺の支持と行列の線型条件を使う。Walsh例の二定理は既知成分の特定だけに使う。
 
 外部参照抽出では明記されない仮定を検出できない。
 上の置換を行う論拠、有限の点対応の用途、各段の上界の証明は原稿を参照する。
@@ -59,7 +59,7 @@ for k0 in ['thm:finite-noncurvilinear-bound','thm:finite-generic-reduced','thm:t
    else:out[x].add(k)
  print(k0,len(seen),len(out),len(set(paths[k] for k in seen)))
  for v in sorted(out):print(v,' '.join(sorted(out[v])))
- assert (len(seen),len(out),len(set(paths[k] for k in seen)))==dict(P=(11,6,2),C=(69,11,4),T=(267,16,69))[side(k0)]
+ assert (len(seen),len(out),len(set(paths[k] for k in seen)))==dict(P=(11,6,2),C=(69,11,4),T=(268,18,70))[side(k0)]
 for delta in [0,1]:assert 18+delta+60-4-delta==21+3+60-10==74<75
 assert 75-4*5-3==52 and 52-8-8-12==24 and 53-8-12==33
 assert 24<16+9<75-60+11==26
@@ -87,14 +87,17 @@ thm:finite-opposite-product-gap prop:double-site-paired-lines thm:curve-contract
 thm:opposite-no-rank-two-socle prop:double-site-paired-lines thm:curve-contraction-intersection thm:double-site-opposite-pair
 thm:opposite-square-seven-gap thm:double-site-opposite-pair
 thm:tangent-binary-cubic prop:curve-contraction-parameters
-thm:two-mark-walsh-only 267 16 69
+thm:two-mark-walsh-only 268 18 70
 FINITE-CUBIC-SEPARATORS cor:two-simple-marks-exist thm:two-mark-line-triangle thm:two-mark-trisecant
 FINITE-POINT-SQUARE-CHART thm:two-mark-trisecant
 MARKED-POINT-COMMUTATORS lem:two-mark-localized-edge lem:two-mark-reverse-kernel lem:two-mark-seven-equations prop:two-mark-edge-defect thm:two-mark-trisecant thm:two-mark-zero-constant thm:two-simple-block-products
 cor:finite-no-four-on-line cor:two-mark-triangle-parity
+lem:edge-support-lines lem:two-mark-adjacent-base lem:two-mark-opposite-recovery
+lem:opposite-image-bound thm:two-mark-four-trisecants
 marked_completion_quartic_kernel_defect cor:two-mark-polar-rank
 prop:marked-completion-quartic-obstruction lem:two-mark-adjacent-recovery
 sec:finite-two-mark-line-projection lem:two-mark-opposite-kernel prop:two-mark-neighbor-defect
+thm:edge-support-split cor:two-mark-seventeen-base
 thm:finite-cubic-separators cor:two-simple-marks-exist thm:two-mark-line-triangle thm:two-mark-trisecant
 thm:finite-cut-point-pairings cor:two-simple-marks-exist thm:two-mark-cross-ext thm:two-mark-four-coordinates thm:two-mark-line-triangle thm:two-simple-block-products
 thm:finite-generic-reduced cor:two-simple-dimension thm:two-mark-line-triangle thm:two-mark-trisecant
@@ -102,7 +105,6 @@ thm:finite-nineteen-excluded thm:two-mark-trisecant
 thm:finite-square-chart thm:edge-interpolation-adjoint thm:two-mark-trisecant
 thm:full-fifteen-component thm:two-mark-dominant-walsh thm:two-mark-walsh-only
 thm:marked-point-commutators cor:two-mark-single-quadric lem:two-mark-cone-reversal lem:two-mark-no-pure-plane lem:two-mark-pair-invertible lem:two-mark-reverse-kernel lem:two-mark-seven-equations prop:two-mark-edge-defect thm:two-mark-four-coordinates thm:two-mark-trisecant thm:two-simple-block-products
-thm:two-ext-walsh thm:two-mark-two-edges
 thm:walsh-full-component lem:two-mark-walsh-pencil thm:two-mark-walsh-only
 dimension checks passed
 ```

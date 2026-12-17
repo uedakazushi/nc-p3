@@ -26858,11 +26858,13 @@
         "TWO-MARK-LOCALIZED-EDGE",
         "TWO-MARK-REVERSE-KERNEL",
         "TWO-MARK-ADJACENT-COMMUTATION",
-        "TWO-MARK-NINE"
+        "TWO-MARK-NINE",
+        "TWO-MARK-SHARP-PROJECTION",
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Reverse the pair and remove two independent directions from the adjacent projection."
+        "date": "2026-12-12",
+        "scope": "Two-edge case. The earlier single-block reference was obscured by an intervening section. The sharp bound now includes the projection proof. The proportionality argument is retained for the position-zero trisecant."
       }
     },
     {
@@ -66189,6 +66191,43 @@
       },
       "verification": [
         "research/guides/polynomial-six-recovery.md"
+      ]
+    },
+    {
+      "id": "TWO-MARK-SHARP-PROJECTION",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "二段目の二つの積で g,h,k,m が可逆、f,l,i,j が階数一、両順序で三直線の不変性が禁止されると、三段目の核の次元は8以下。",
+      "proof": "sections/finite_two_mark_sharp_projection.tex:thm:two-mark-sharp-projection",
+      "dependencies": [
+        "sections/finite_two_simple_marks.tex:thm:two-simple-block-products",
+        "sections/finite_two_mark_reversal.tex:lem:two-mark-reverse-kernel",
+        "sections/finite_two_mark_projection.tex:lem:two-mark-single-projection",
+        "sections/finite_two_mark_single_block.tex:prop:two-mark-edge-defect",
+        "sections/finite_two_mark_single_block.tex:lem:two-mark-localized-edge"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Two block products with invertible diagonal blocks and the stated noninvariance in both orders. No solution of degree four assumed."
+      },
+      "verification": [
+        "research/guides/finite-two-mark-sharp-projection.md"
+      ]
+    },
+    {
+      "id": "TWO-MARK-SHARP-PENCIL",
+      "status": "proved_under_stated_hypotheses",
+      "statement": "この上界は二段目の底で鋭い。一母数族で核次元は4から8に跳び、最大非零小行列式のイデアルは跳躍点の四乗。",
+      "proof": "sections/finite_two_mark_sharp_projection.tex:prop:two-mark-sharp-pencil",
+      "dependencies": [
+        "sections/finite_two_mark_sharp_projection.tex:thm:two-mark-sharp-projection",
+        "sections/marked_point_commutators.tex:thm:marked-point-commutators"
+      ],
+      "dependency_review": {
+        "date": "2026-12-12",
+        "scope": "Characteristic zero on the punctured affine line. Sharpness for the third-stage linear system only."
+      },
+      "verification": [
+        "research/guides/finite-two-mark-sharp-projection.md"
       ]
     }
   ]

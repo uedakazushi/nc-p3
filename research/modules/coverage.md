@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2663。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2664。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二辺の三段目に対する八次元上界を窓への延長前に証明。上界を達成し四次の行列式イデアルを持つ一母数族を構成。二辺判定と五箇所の節間参照を明示した。
+
+[二辺の射影上界と階数の跳び](../guides/finite-two-mark-sharp-projection.md)。
 
 可換窓近傍の全次数正則性を正次元の辺から証明。形式比較で六枝を分離し、一次交換子で五表示を回収した。例外型は一般一軌道。
 

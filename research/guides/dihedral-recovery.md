@@ -51,13 +51,13 @@ PY
 
 ## 通常分類との依存の切り分け
 
-数学版2663の監査。十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
+数学版2664の監査。十座標の結論に必要な次元の仮定と、その仮定を満たすことの証明は別々に追う。
 台帳、証明、命題文、展開指定のほか「前の補題」等を直前の同種の命題で補う。
 掲載順は節の中にある入力も展開する。同じ主張に付いた二番目のラベルにも
-暗黙の参照を移し、掲載順では一度だけ数える。現在の7864件には内側の225件を含み、ラベル数は7868である。
+暗黙の参照を移し、掲載順では一度だけ数える。現在の7866件には内側の225件を含み、ラベル数は7870である。
 この方法による暗黙の参照は候補を拾うための近似であり、数学的な参照の網羅や論証の正しさは保証しない。
 
-二十五の入口の和は2495節点、779ファイル、スクリプト名642、外部検算名ゼロ。
+二十五の入口の和は2478節点、776ファイル、スクリプト名637、外部検算名ゼロ。
 いずれも graded-source-totals と固定版を比較する旧証明 seventeen-distinct-as-components に達しない。
 通常最大成分の証明からは [位数八の直接上界](eighth-two-bound.md) と、
 他の位数の累積下界で使う eighth-stationary-total の両方に達する。
@@ -66,14 +66,14 @@ PY
 通常源の成分総数を含む検算は proof-links.md の追加入口で保つ。
 signed-positive-pure-count で挙げる DIRECT338 は同じ場合の内部での導出であり、
 twenty-one-spectra の後の固定七型との照合もこの定理の証明外である。
-class-coordinates、coordinates-incidence、ten-class-coordinates は順に2186、2187、2187節点。
+class-coordinates、coordinates-incidence、ten-class-coordinates は順に2160、2161、2161節点。
 出典名の検索は証明後の比較段落まで含む。primary-four-sixteen の直後の direct323、325 は
 以前の帰着との比較で、intrinsic-order-eight-bound が別証明を与える。
 moduli_jets と moduli_certificate は当リポジトリの検算とその入力である。
 外部計算の実行や未記載の依存の排除を意味しない。
 
-式番号などの149参照も調べた。定理等のブロック外を指す30件は16ラベルである。
-内訳は式14個、指定Clifford点の模型の再掲、位数12の例である。式には関係の定義、
+式番号などの148参照も調べた。定理等のブロック外を指す29件は15ラベルである。
+内訳は式13個、指定Clifford点の模型の再掲、位数12の例である。式には関係の定義、
 楕円曲線上の切断の式、標識付きテンソル、標準四移動の対合、bar開集合などがある。
 再掲の証明は clifford-full-miniversal-cone 自身にあり、逆向きの証明依存はない。
 例の群の決定は直前の上界と全ファイバーの定理を明記して追う。
@@ -84,12 +84,12 @@ moduli_jets と moduli_certificate は当リポジトリの検算とその入力
 下の preview は後続の強化、別証明、成分性、所属・同型判定への予告十三箇所である。
 それぞれ参照先も検査集合に含めた上で、証明辺と台帳の前提には含まれないことを検査する。
 例えば二成分被覆の主張末尾で所属と同型の完全判定を案内するが、被覆の成立にはどちらも使わない。
-この区別と例の二辺を入れた検査で8294辺の有向グラフを順序付けられる。
+この区別と例の二辺を入れた検査で8230辺の有向グラフを順序付けられる。
 このグラフは階数15などの補足計算を加えた [再計算の集合](proof-links.md) とは範囲が異なる。
 下記の Python 部分だけを同ガイドの nodes97 を得た節の末尾に続けると、
 二十五起点の検査に続き、外部資料を含む拡張集合でも同じ検査をする。
-後者は4014節点、14579辺。式などの参照170件のうち39件は命題外の21ラベルを指す。
-追加した五ラベルのうち quartic-central-homotopy は中心元の左右作用の差を与える式、 exterior-edge-support は支持条件の定義、axis-path-pair は軸での二つの積の対合式である。
+後者は4016節点、14583辺。式などの参照170件のうち39件は命題外の21ラベルを指す。
+追加した六ラベルのうち quantum-oriented-face-values は面値の定義、 quartic-central-homotopy は中心元の左右作用の差を与える式、 exterior-edge-support は支持条件の定義、axis-path-pair は軸での二つの積の対合式である。
 quantum-two-plane-even-relations は二平面層の偶根の関係式で、二平面層の全表示定理に結ぶ。
 四面体量子窓の例を使う二箇所は巡回積による全ファイバーの定理にもつないだ。
 例外の台帳を変えても証明・明示依存の辺は取り除かない。
@@ -216,7 +216,6 @@ context_only={
     'eq:nine-family',
     'eq:nine-quadratics',
     'eq:nonore-five',
-    'eq:quantum-oriented-face-values',
     'eq:seven-family',
     'eq:triangle-pbw-seven-family',
     'ex:central-pbw-twelve-sharp',
@@ -283,6 +282,6 @@ preface={
 
 if 'nodes97' in globals():
     check_network(set(nodes97),preview|preface,
-                  context_only|{'eq:quartic-central-homotopy','eq:axis-path-pair','eq:exterior-edge-support','ex:quantum-tetrahedral-graded-fiber','eq:quantum-two-plane-even-relations'})
+                  context_only|{'eq:quantum-oriented-face-values','eq:quartic-central-homotopy','eq:axis-path-pair','eq:exterior-edge-support','ex:quantum-tetrahedral-graded-fiber','eq:quantum-two-plane-even-relations'})
 PY
 ```
