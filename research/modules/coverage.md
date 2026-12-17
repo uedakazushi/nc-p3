@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2565。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2566。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+三検査の開集合は既知の非AS四因子と交わらない。離散付値環上で四始点の中央八行列の最大指数eは共通で、四中心商の全次数の捩れを一様化元のe乗が消す。局所係数の付値は長さ12の捩れ長の44倍と中央行列式の付値の和となる。
+
+[共通指数と全次数の捩れ](../guides/finite-failure-smith.md)。
 
 三検査の開集合で次数63の巡回汎関数を正則に作り、中心像が四次なら688乗、二次なら1376乗に比例し、非ASなら恒等零となる次数2752の斉次式を得た。四次式のグラフ閉包上で非AS逆像を一つの局所方程式で切れる。
 

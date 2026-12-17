@@ -2,7 +2,7 @@
 
 以下の番号は末尾の参照表と共通。添字を固定した同型に限る。
 三つの判定の入口はそれぞれ異なる。[接方向と五関係](infinitesimal-edge-rigidity.md)および[平面点の外積](planar-edge-rigidity.md)で四次余剰の候補を絞り、[一辺定理](finite-edge-rigidity.md)で全て除く。[開集合全体の主束と十二次判定](graph-open-edge.md)でこの復元を使う。[正規化と六成分の接錐](edge-twelve-cones.md)で多項式点の像を調べる。[二符号の判別式](edge-quadric-images.md)で非正規値を識別する。[交代階数2の通過成分](edge-quadric-support.md)は三階数を使う。[交代階数4](edge-quadric-four.md)は共鳴表示と四移動で決める。
-[非AS成分の余次元](finite-failure-codimension.md)は四中心と五中心の有限性で分け、[交代サイクル](finite-failure-alternation.md)で上限6を得る。[短い経路の増加](finite-failure-short.md)で余次元4以上を検出する。[長さ8まで標準次元](finite-failure-corner.md)なら余次元は2以下。[三検査の開集合](finite-failure-purity.md)では純性が成り立ち、[一始点の巡回対合](finite-failure-cyclic.md)で因子の台を切り出す。[方向の斉次式](finite-failure-volume.md)は中心像の冪を与える。[被約有限辺](reduced-edge-rigidity.md)は全始点で四次経路次元35となる。[二印の補完核](two-mark-completion.md)は全次数ASを使わずに隣接二組から残りを復元する。被約二十点での[二印の比較](two-mark-stabilizer.md)は個別の同型と一移動に使える。
+[非AS成分の余次元](finite-failure-codimension.md)は四中心と五中心の有限性で分け、[交代サイクル](finite-failure-alternation.md)で上限6を得る。[短い経路の増加](finite-failure-short.md)で余次元4以上を検出する。[長さ8まで標準次元](finite-failure-corner.md)なら余次元は2以下。[三検査の開集合](finite-failure-purity.md)では純性が成り立ち、[一始点の巡回対合](finite-failure-cyclic.md)で因子の台を切り出す。[方向の斉次式](finite-failure-volume.md)は中心像の冪を与える。[共通最大指数](finite-failure-smith.md)で全次数の捩れを抑える。[被約有限辺](reduced-edge-rigidity.md)は全始点で四次経路次元35となる。[二印の補完核](two-mark-completion.md)は全次数ASを使わずに隣接二組から残りを復元する。被約二十点での[二印の比較](two-mark-stabilizer.md)は個別の同型と一移動に使える。
 
 * **候補の認識**では [0](../../sections/frobenius_tensor.tex) の三条件で標準有限Frobenius四窓を復元する。ここではまだ全次数の正則性を得ない。
   ASなら [1](../../sections/all_as_semistability.tex) により両側評価の階数が3以上である。

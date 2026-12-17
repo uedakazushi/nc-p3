@@ -1,0 +1,122 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{中央対合の最大指数と全次数の捩れ}
+\label{sec:finite-failure-smith}
+離散付値環 $R$ から $\mathcal H$ への族で一般点がASとし、
+一様化元を $\pi$ とする。系\ref{cor:finite-volume-graph}の原始四次式 $f$ を使い、
+特殊点で $f$ が消えず第三検査が通る方向を取り、$R$ に持ち上げて
+四元の空間を $L$、商を $D$ とする。
+これらは非空開条件である。$L$ は一般点で有限商を与える。
+長さ8までは補題\ref{lem:finite-eight-socle}により各次数の商は自由であり、
+ソクル消滅の表す矢の同時乗法は分裂単射である。
+
+一般点で $D_{p,12}$ 上の非零汎関数を取り、$D_{p,12}$ の像がちょうど $R$ となるように
+正規化する。これを $\ell_p$ と書く。
+定理\ref{thm:finite-one-cyclic}により他の始点へ巡回でき、全ての始点で
+同時にこの正規化が成り立つ。実際、長さ12の語の値の集合は巡回で変わらない。
+次の二対合の行列をそれぞれ $G_p,J_p$ とする。
+\[
+ D_{p,6}\times D_{p+2,6}\longrightarrow R,\qquad
+ D_{p,7}\times D_{p+3,5}\longrightarrow R,\qquad
+                      (x,y)\longmapsto\ell_p(xy).
+\]
+一般点で完全である。行列の最大指数とはSmith標準形の対角成分の付値の最大値とする。
+
+\begin{lemma}[八行列の共通最大指数]\label{lem:finite-smith-common}
+四始点の $G_p,J_p$ の最大指数は全て同じ $e$ である。
+$e=0$ は特殊点がASであることと同値である。
+\end{lemma}
+\begin{proof}
+最大指数が $b$ 以下とは、任意の $s\ge b$ について一方の元が他方全体と
+対をなして $\pi^s$ で割れるとき、その元が $\pi^{s-b}$ で割れることである。
+これは左右どちらで判定してもよい。
+定理\ref{thm:finite-one-cyclic}の伝播をこの形で使う。
+$G_p$ の最大指数を $b_p$、$J_p$ のそれを $c_p$ とする。
+$J_p$ の右の元が上の条件を満たせば、全ての左矢倍は $G_p$ の右で
+同じ条件を満たす。矢の同時乗法が分裂するから $c_p\le b_p$ である。
+次に $G_{p+1}$ の左の元から、巡回性でその左矢倍が $J_p$ の左の条件を満たすので
+$b_{p+1}\le c_p$ となる。一周すれば全て等号である。
+$e=0$ なら特殊点に降ろした巡回対合で前記定理が使える。
+逆に特殊点がASなら $f$ の条件から選んだ四元の商は有限で、
+特殊点の最上直線上で正規化した汎関数は非零であるから $e=0$ となる。
+\end{proof}
+
+\begin{theorem}[後半の一様消滅指数]\label{thm:finite-smith-tail}
+$n\ge6$ で
+\[
+ \alpha_{p,n}:D_{p,n}\longrightarrow (D_{12-n}e_p)^*,
+             \qquad x\longmapsto[y\mapsto\ell_p(xy)]
+\]
+とする。負次数は零とする。全ての核と余核は $\pi^e$ で消え、
+この一様指数は最小である。特に全次数の $D$ の $R$ 上の捩れと
+長さ13以上の $D$ 自身が $\pi^e$ で消える。
+\end{theorem}
+\begin{proof}
+右辺を $N_n$ とし、左矢乗法の双対で右加群と見る。
+$M_n=D_{p,n}$ と $N_n$ のどちらについても、$n\ge8$ で次の列が完全である。
+頂点によるテンソル積と経路の始終点を省略し、矢を $T$、二次関係を $Q$ と書く。
+\[
+           X_{n-2}\otimes Q\longrightarrow X_{n-1}\otimes T
+                    \longrightarrow X_n\longrightarrow0 .
+\]
+$M$ では四元が中心で、右加群関係は長さ4で生成されるから、
+最後の二文字に入れる二次関係だけが残る。
+$N$ での全射は長さ5以下の左ソクル消滅による。
+中央での完全性は定理\ref{thm:middle-arrow-gluing}の証明の転置そのものである。
+実際、特殊点での双対は内部次数 $16-n\le8$ の標準複体の位置3の前後となり、
+補題\ref{lem:finite-eight-socle}によりそこで完全である。
+負次数の場合も零項と読む。各項は自由で、最後の全射を分裂させて
+中山の補題を使えば $R$ 上でも完全となる。
+
+$\alpha$ は矢と可換である。長さ6と7で $\pi^e\alpha^{-1}$ は
+一般点から $R$ 上の写像 $\beta:N\to M$ に延び、この二次数の間の
+矢とも可換である。上の余核表示により順に全ての $n$ へ $\beta$ を延ばせる。
+実際、前二次数での可換性から左二項の正方形が可換となり、
+余核への誘導写像が次の次数の矢と可換になる。
+二つの合成は長さ6と7で $\pi^e$ 倍であり、全射から帰納的に
+\[
+                 \beta\alpha=\pi^e,\qquad \alpha\beta=\pi^e
+\]
+が全次数で成立する。特にこの等式は捩れ上でも成立する。
+最小性は長さ6の余核から従い、長さ6未満は自由である。
+\end{proof}
+
+\begin{corollary}[因子の局所係数の付値]\label{cor:finite-smith-valuation}
+系\ref{cor:finite-volume-graph}の局所係数について
+$t_p=\operatorname{length}_R (D_{p,12})_{\mathrm{tors}}$ とすると
+\[
+ \operatorname{ord}_\pi a_p
+      =44t_p+\operatorname{ord}_\pi\det G_p,\qquad
+ 0\le t_p\le30e,\qquad
+ e\le\operatorname{ord}_\pi a_p\le1363e .
+\]
+\end{corollary}
+\begin{proof}
+命題\ref{prop:finite-cyclic-volume}の $E\to B_{p,12}$ は
+一般点で階数454で余核は $D_{p,12}$ である。
+Smith標準形により最高外積は原始汎関数 $\ell_p$ の
+$\pi^{t_p}$ 倍に単元を掛けたものである。
+選んだ方向では $f$ の値が単元なので、44次行列式で第一式を得る。
+五中心商の長さ12が零であるから、四元に残りの一元 $z$ を加えると
+$D_{p,12}=zD_{p,8}$ であり、生成元は高々31個で足りる。
+自由階数は1なので捩れの基本因子は高々30個であり、前定理から第二式を得る。
+$G_p$ は少なくとも一つ単元成分を持つ。
+長さ12の語は二つの六文字に分けられ、その値が $R$ を生成するからである。
+よって行列式の付値は $e$ 以上 $43e$ 以下であり、最後の評価が従う。
+\end{proof}
+
+\begin{corollary}[既知の四因子との分離]\label{cor:finite-smith-extra}
+$\mathcal H$ は定理\ref{thm:quintic-failure-crossing}の四因子のいずれとも交わらない。
+$\mathcal H$ に非AS点があれば、そこを通る新たな非AS因子があり、
+逆にこの開集合と交わる非AS因子の存在は、上記の族で $e>0$ となるものの
+存在と同値である。
+\end{corollary}
+\begin{proof}
+第三検査の商は五中心商へ全射するから、長さ8で各始点の五中心商は31次元以下である。
+一方、既知の各因子では第一、第二検査を仮定すると、
+定理\ref{thm:trisecant-center-growth}と位置の回転により
+ある始点で45次元以上である。同定理の両対称でないという条件については、
+その証明での因子上の下界は一般点から閉条件で延び、両対称の特殊点にも使える。
+よって主張の分離を得る。次に定理\ref{thm:finite-failure-purity}で純性を使う。
+各因子の上に正規化の高さ一の点を取ると、その離散付値環で
+補題\ref{lem:finite-smith-common}が使える。逆も同補題から従う。
+\end{proof}
