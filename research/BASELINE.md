@@ -1,4 +1,10 @@
-# 依存・一次文献・証明位置 — 2026-12-12 / v1011
+# 依存・一次文献・証明位置 — 2026-12-12 / v1012
+
+## 欠損点での新交叉定理と跡曲線
+
+有限Walshの余次元2以上の非AS成分では、四次指標が零の極限の八文字跡の射影像は必ず曲線を含む。一頂点欠損型が一般の基点成分は非AS成分の余次元から一を引いた次元以上である。
+[証明](../sections/finite_trace_intersection.tex)・[検算](guides/finite-trace-intersection.md)。新交叉定理は外部の既知結果として用いる。P. Roberts, Multiplicities and Chern Classes in Local Algebra, Cambridge Tracts in Mathematics 133 (1998)。この版では当該書の本文照合を行っていない。曲線上の欠損点の不存在までは主張しない。
+
 
 ## 非中心な第四切断と跡の極限
 
