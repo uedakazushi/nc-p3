@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2697。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2698。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+六双一次式の射影の被約曲線次数和を九以下、分岐中心の反対位置での移動曲線の次数和を六以下とし、二条件を外しても分岐排除の七配置が変わらないことを別計算で確認した。
+
+[分岐列の二つの次数上界と七配置](../guides/corridor-degree-audit.md)。
 
 階数対(8,8)で長さ十三の次元が576以上となることを証明。有限四辺で対称軸があれば七次と十三次で全次数の正則性を判定できる。全入力の標準複体の一様打切りは少なくとも十次。
 
