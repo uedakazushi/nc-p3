@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2710。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2711。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限Walshの余次元2以上の非AS成分では、高次経路の次元を仮定せず、四次指標が零の極限に八文字跡の曲線または一頂点だけ欠ける単純と頂点単純の和が必要である。非中心な第四切断の左右商で逆対合を構成した。
+
+[非中心な第四切断と跡の極限](../guides/finite-trace-at-infinity.md)。
 
 有限Walshの余次元2以上の非AS成分の一般点では、四次指標の極限が全方向を覆う。各始点の長さ8の次元が165なら、八次指標の極限に四次中心の積が消える曲線が必要で、積の階数は13以下になる。
 
