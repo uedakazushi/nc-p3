@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2713。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2714。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+二つのAS入力を固定すれば、指定一位置の射影同型スキームは十一次以下で切れる。一般の比較には32個の方向微分から16本の十一次式を作れる。全入力共通の評価なら92個から76本で足りる。
+
+[一位置の同型スキームの十一次判定](../guides/edge-eleven.md)。
 
 同型と特殊化の線型出力を保ち、通常側では対角四次式、添字付きでは辺の点条件で軌道閉包の分離次数を下げた。全域上界は順に1054674400と11490885682331648で、非被約な辺を含む。
 
