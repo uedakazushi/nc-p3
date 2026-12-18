@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2695。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2696。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+一つの二元商で割った片側経路の偶数性を全長で証明し、七次の第二ホモロジーによる超過を四辺有限の全二元障害へ拡張。七次を通る対称軸の非正則候補は階数対(8,8)に限る。
+
+[単一の二元障害での七次超過](../guides/axis-binary-seven.md)。
 
 有限四辺の両対称標準有限Frobenius窓では、両始点の長さ七の経路次元が120以下であることと全次数AS正則性が同値。三次の消去元から第二ホモロジーを作り、六次まででは足りないことも証明。
 
