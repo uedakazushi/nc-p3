@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2694。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2695。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限四辺の両対称標準有限Frobenius窓では、両始点の長さ七の経路次元が120以下であることと全次数AS正則性が同値。三次の消去元から第二ホモロジーを作り、六次まででは足りないことも証明。
+
+[両対称有限辺における最適な七次判定](../guides/binary-seven-overlap.md)。
 
 有限辺の二元商を十八行十二列の行列で検出。印の閉埋込みと辺上の法空間を決定し、有理入力全体で一素数証明書の存在と標数零の全次数正則性の同値を証明。
 
