@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2708。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2709。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限Walsh部分で二次双対barの対角集中を内部次数9まで課せば、非AS集合は空または純余次元1である。中心商の逆対合から自由な直和因子を作り、四変数環上の深さで余分な関係を排除する。
+
+[逆対合と内部次数九での純性](../guides/finite-octic-nine.md)。
 
 四辺有限で射影同定のない反対二位置が、局所主イデアルで切られる同じ長さ3の部分をともに直線上に持つことはない。重複印と二印での三割線排除を、余因子の有限性から切り離した。
 
