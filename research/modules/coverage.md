@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2696。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2697。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+階数対(8,8)で長さ十三の次元が576以上となることを証明。有限四辺で対称軸があれば七次と十三次で全次数の正則性を判定できる。全入力の標準複体の一様打切りは少なくとも十次。
+
+[有限対称軸の七次と十三次の判定](../guides/axis-quartic-thirteen.md)。
 
 一つの二元商で割った片側経路の偶数性を全長で証明し、七次の第二ホモロジーによる超過を四辺有限の全二元障害へ拡張。七次を通る対称軸の非正則候補は階数対(8,8)に限る。
 
