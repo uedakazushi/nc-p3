@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2714。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2715。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+十一次同型判定の全入力共通の92標本を2の累乗根だけで指定した。固定した入力では係数体中の代数的数の次数上界があれば32標本でよい。独立な整数標本の失敗確率も次数から評価した。
+
+[消去を要しない同型判定の標本](../guides/edge-sample-tower.md)。
 
 二つのAS入力を固定すれば、指定一位置の射影同型スキームは十一次以下で切れる。一般の比較には32個の方向微分から16本の十一次式を作れる。全入力共通の評価なら92個から76本で足りる。
 
