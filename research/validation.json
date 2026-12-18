@@ -1,45 +1,51 @@
 {
   "schema_version": 3,
   "date": "2026-12-12",
-  "mathematical_version": 2709,
+  "mathematical_version": 2710,
   "organization_revision": 6,
-  "scope": "有限Walsh部分で二次双対barの対角集中を内部次数9まで課せば、非AS集合は空または純余次元1である。中心商の逆対合から自由な直和因子を作り、四変数環上の深さで余分な関係を排除する。",
+  "scope": "有限Walshの余次元2以上の非AS成分の一般点では、四次指標の極限が全方向を覆う。各始点の長さ8の次元が165なら、八次指標の極限に四次中心の積が消える曲線が必要で、積の階数は13以下になる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "有限Walsh部分で二次双対barの対角集中を内部次数9まで課せば、非AS集合は空または純余次元1である。中心商の逆対合から自由な直和因子を作り、四変数環上の深さで余分な関係を排除する。"
+    "note": "有限Walshの余次元2以上の非AS成分の一般点では、四次指標の極限が全方向を覆う。各始点の長さ8の次元が165なら、八次指標の極限に四次中心の積が消える曲線が必要で、積の階数は13以下になる。"
   },
-  "source_baseline": "research/BASELINE.md v1009",
+  "source_baseline": "research/BASELINE.md v1010",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/finite_octic_nine.tex:lem:punctured-casimir-summand",
+      "sections/finite_mixed_octic.tex:thm:punctured-three-homotopies",
+      "sections/finite_mixed_octic.tex:lem:five-unconditional-homotopies",
+      "sections/finite_mixed_octic.tex:cor:finite-every-quartic-limit",
+      "sections/finite_mixed_octic.tex:lem:four-early-one-late",
+      "sections/finite_mixed_octic.tex:thm:finite-octic-base-curve",
       "sections/finite_octic_nine.tex:thm:punctured-homotopy-extension",
-      "sections/finite_octic_nine.tex:lem:octic-nine-homotopy",
-      "sections/finite_octic_nine.tex:thm:finite-octic-nine",
-      "sections/normal_socle_cut.tex:lem:normal-finite-necessity",
       "sections/central_homotopy_determinant.tex:prop:central-homotopy-casimir",
-      "sections/central_homotopy_determinant.tex:lem:quartic-central-homotopy",
+      "sections/finite_octic_nine.tex:lem:punctured-casimir-summand",
+      "sections/finite_trace_splitting.tex:thm:finite-divisorial-center",
       "sections/finite_frobenius_ambient.tex:thm:finite-frobenius-ambient",
-      "sections/five_central_bar.tex:thm:five-central-fifty-one",
+      "sections/quartic_two_sites.tex:thm:finite-frobenius-edge-rigidity",
+      "sections/finite_octic_nine.tex:lem:octic-nine-homotopy",
+      "sections/walsh_all_centers.tex:thm:walsh-all-quartics",
+      "sections/octic_trace_purity.tex:lem:short-central-character-bound",
       "sections/octic_trace_purity.tex:prop:punctured-octic-cut",
       "sections/octic_trace_purity.tex:lem:finite-four-octic-lattice",
-      "sections/octic_trace_purity.tex:lem:short-central-character-bound"
+      "sections/finite_thin_basepoints.tex:thm:finite-thin-no-basepoint"
     ],
-    "checked": "捩れのある中心商からの持上げ、自由加群の積の延長、正の位置の深さ、内部長10の最高微分の分裂、指標閉包の格子に必要な長さを点検。",
+    "checked": "第四元の位置0の指定、三変数による深さと位置1のEuler式、位置1の両側微分の普遍性、第五元を最初に作用させる鎖条件、三超平面の交叉次元を検証。",
     "limits": "固定as4の独立監査・包括的検証・新規性・形式証明は未了。極小素とbar打切りの計算は実行していない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Finite modules over a Noetherian local domain of depth at least two with vector bundles off the closed point.",
-      "Standard finite Frobenius family in a cyclic frame over a local domain of depth at least two. Four positive homogeneous central cuts finite on the punctured spectrum with homotopies over the base.",
-      "Same local setting, AS off the closed point and both standard complexes exact through internal degree nine at the closed point.",
-      "Finite Walsh locus restricted by reduced bar diagonal concentration through internal degree nine."
+      "Punctured AS family over a Noetherian local domain of depth at least two. Three homotopies on the base and a fourth cut central off the closed point.",
+      "Generic local ring of a non-AS component of codimension at least two in finite Walsh.",
+      "Same generic point, without any hypothesis on higher path dimensions.",
+      "Standard bimodule complex, characteristic zero and fixed positive finite representation dimension. The fifth element need not be central.",
+      "Same generic non-AS point in finite Walsh with standard dimension in length eight at all four starts."
     ],
-    "retained_not_reexecuted": "6139 earlier results preserved. Four results on central homotopy extension and purity in degree nine. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
+    "retained_not_reexecuted": "6143 earlier results preserved. Five results on mixed cuts and limit characters. Historical inputs compared with archived sources and supplemental inputs with their corresponding snapshots. No claim about all results.",
     "as4_fixed_input": {
       "commit": "57f6b7e615d4b97135d688f11752f98841d9eb6f",
       "path": "research/proofs/CY_ONE_COMMUTATOR_DOUBLE_SPLIT_TRIPLE_EIGHTH_NONISOTROPIC.tex",
@@ -126,19 +132,23 @@
     {
       "command": "Direct proof/dependency review",
       "result": "PASS_WITHIN_STATED_SCOPE",
-      "scope": "捩れのある中心商からの持上げ、自由加群の積の延長、正の位置の深さ、内部長10の最高微分の分裂、指標閉包の格子に必要な長さを点検。"
+      "scope": "第四元の位置0の指定、三変数による深さと位置1のEuler式、位置1の両側微分の普遍性、第五元を最初に作用させる鎖条件、三超平面の交叉次元を検証。"
     },
     {
-      "command": "research/guides/finite-octic-nine.md",
+      "command": "research/guides/finite-mixed-octic.md",
       "result": "PASS",
-      "scope": "Rational idempotent example, lengths for the five homotopy equations and 81 Hilbert polynomials.",
+      "scope": "Mixed cut polynomial of length 512, initial coefficients through 64, depth and projective rank bounds.",
       "inputs_sha256": {
         "sections/central_homotopy_determinant.tex": "625b13eadac30d83f64326de4b869eb0f67a4849c4a0af0c6de58bf54ce5bc4c",
         "sections/finite_frobenius_ambient.tex": "e8f55578a2b5c7eb6ef3a6f13e140eba4cc4676871474a5924e261419c0c4aa4",
+        "sections/finite_mixed_octic.tex": "449101bcce94f1945d7d47e02c924fc89ae49ca2dda7653675fa49142ca90c45",
         "sections/finite_octic_nine.tex": "aaec73326473d01494270cf233137f326146f41e812301fb5b08c3cef432f231",
-        "sections/five_central_bar.tex": "3687965d6420eadf9544ebd6f5a28652c77d97b6969460bbeb62a556c4bfceb9",
-        "sections/normal_socle_cut.tex": "efd63c38098bf86952b878d33271f76faf6319e98da614e27164de75ae4450af",
+        "sections/finite_thin_basepoints.tex": "98542e8e480ea94fb6a0f052c3bef73634715c72521ad41d3835c1639315faaf",
+        "sections/finite_trace_splitting.tex": "5fba68e13a231fad7348ee8e20f9c5febceafab3895e82748f6deaf33d417501",
         "sections/octic_trace_purity.tex": "fcc352f06b58e59031722062ac19d5009c986cf13464fc25840f3eca6194f88b",
+        "sections/quartic_two_sites.tex": "1cc5980ab2bd472d4c6978d707aee485c91c767b6286bcb2efb170bb69b0af65",
+        "sections/walsh_all_centers.tex": "a2af64378681156f0da1ab18f4049037cf08f742411d4e8c6b59ca6594573273",
+        "research/guides/finite-mixed-octic.md": "534ae3b405263c4830a7163f6e810d65bb467e3fd62b0eecbfdfa8e4d8b7df2f",
         "research/guides/finite-octic-nine.md": "dcfc6088cba381c98bfe65e5dbe56b704c7e16add92982d72c6f8808188be285",
         "research/guides/finite-principal-trisecant.md": "23fb3ddf3a07c2dfc87474803d8af98c3b8db56398da690c0eace6c0534825bf",
         "sections/finite_principal_trisecant.tex": "1494d3272d5533f436d235c2c695a65d0788696fc570d42eb6b0f28f4cc3da63",
@@ -425,13 +435,14 @@
         "sections/plane_branch_pencils.tex": "755cf23cba4b0d37be0b1d3c770715bf828829dab9ec862771b30f71016abeaf",
         "sections/exclude_moving_plane_pencils.tex": "7bd525d867f267b7b23373649212fa9e5d8b8e5c7fdbb4e5cf15f631b5aa59c7",
         "research/guides/five-central-bar.md": "0a77bf10a4797864f53e22712f2b03436e67c54043b43c7b6cc497bcbf0e6913",
+        "sections/five_central_bar.tex": "3687965d6420eadf9544ebd6f5a28652c77d97b6969460bbeb62a556c4bfceb9",
         "sections/finite_failure_ideal.tex": "f32a86b5a72917e7ce6f7dae2873bb3e38c284c6684009d65009fbb143c9a7dc",
         "sections/finite_failure_cyclic.tex": "01a73fc7653ed142f84a822159ec5c88832d41ba0ff97d46ecce064f7316bc7c",
         "sections/finite_failure_smith.tex": "00eeb0b589e96cf97bb85b2ab27243d6685b95bca2dc9225317aa6d6b1b6085f",
         "sections/finite_failure_purity.tex": "453929ac81b177193126a1a13667d46adb878792b5955a3bb88a6db9b845b828",
         "sections/depth_growth_recognition.tex": "d4029cc3e5e2382fedadd863a8d7d803a277785135a1cca0e4c95bf4359a5be4",
-        "sections/walsh_all_centers.tex": "a2af64378681156f0da1ab18f4049037cf08f742411d4e8c6b59ca6594573273",
         "research/guides/normal-three-coefficients.md": "4f4b0b8c437577c42088b71e7702a1470cd53b6ceb69f6796a1be673ddb82793",
+        "sections/normal_socle_cut.tex": "efd63c38098bf86952b878d33271f76faf6319e98da614e27164de75ae4450af",
         "sections/normal_profile_three.tex": "46c47a5dbeeca180046a45b69809c65c0b036e34189df29a1cdcf12695a8e3fd",
         "sections/quotient_socle_recognition.tex": "8b3623528692bd13648d91e42b2b4bb87508ccd8bd91622c6edb80798df9e9eb",
         "research/guides/axis-growth-dichotomy.md": "984e4813e1081c2c59cb47f24624f27c4dbbd159b88310177272e9489f0e6aef",
@@ -449,7 +460,7 @@
         "sections/binary_product_obstruction.tex": "7a40ff5119c2907c85c5823f1512bf5138436a0f8e6bd16d01bf61c3fefe6b08",
         "sections/bisymmetric_finite_path_test.tex": "8d65bfdb60845ba0ca637a5141e6c54ca3274b1273705e758c53a605efbefe63",
         "papers/parts/coverage-finite-windows.tex": "22d6a1634366ca9f332dafecf3b6708e9bce370c6adab3f72482062003e3b73b",
-        "research/guides/manuscript-links.md": "38a52610b85b59c72cb1d7e1da71d804f25377e637ba2569034de5574896379b",
+        "research/guides/manuscript-links.md": "e9c78409df141c188ff0d09d677ced8606475b2947fabd2c3d7f3a93af032496",
         "computations/verify_parallel_horizontal_moduli.py": "2f428274f835a43dc94cc337cfc91cc4a0d03960687ac183a53c4077e4c0a064",
         "sections/finite_seventeen_site_pencils.tex": "fd08b1d453ed1758cd9be7cc62e16fc0857c1da074f9d9e1b308a68224661614",
         "sections/finite_long_return.tex": "07916b324736e01d2ce07d3887fc6dc2cae19db693654d77cefb5608f3e8f6ef",
@@ -523,12 +534,10 @@
         "sections/finite_thin_trace_pairing.tex": "64559b2d3f40305db630b8d3d6f28026e3c4387fb23dd2e5684f84a0e5596d47",
         "research/guides/finite-thin.md": "159fae13cf1e1deb65aed17dd817d2186bfc24a1ae796545623941f050d122aa",
         "sections/thirty_central_nodes.tex": "eb20edd438a2018d3ba375e875f23d1f0088a25addeda7362fb59f0d1bf88527",
-        "sections/finite_thin_basepoints.tex": "98542e8e480ea94fb6a0f052c3bef73634715c72521ad41d3835c1639315faaf",
         "research/guides/finite-trace.md": "ea4f5b791e8247ead9e8a4868b359bd204cfed46a25ca3bc3b05b85277c8be36",
         "sections/finite_cut_point_pairings.tex": "f549b3b5859e269ac0c319a5a55498ec62ed0c16954e3be57925c12fe1044177",
         "sections/minimum_central_characters.tex": "e4977b6a74b18b018a3b72e6d1d111666d1ae574a7abe03b196e90a5d62e30cc",
         "sections/index_four_quartic_basepoints.tex": "77076e66b243786aae9bdb3895f8511b4d88502ffedd8de87d58a410422424bd",
-        "sections/finite_trace_splitting.tex": "5fba68e13a231fad7348ee8e20f9c5febceafab3895e82748f6deaf33d417501",
         "sections/walsh_center_deformations.tex": "4dc452f9e0edf9f92188f3fa63e527564887ae739da68b5d289c2a86ed9b0ec2",
         "computations/verify_trisecant_middle_simple_obstruction.py": "f89dc335556987e1058f4b52bc76c20311e4b2dff08a7812d25251cc799cd08a",
         "research/guides/opposite-trisecant.md": "3fdfcaea1f42d0f7eb9abdf250e5d13f70e72b925cda7f0a4422a12d8f300544",
@@ -543,14 +552,14 @@
         "sections/infinitesimal_edge_rigidity.tex": "43c3266744ae090388faa15ad5470c95dba5f40b6589083ffbe40a60deff2c57",
         "research/guides/infinitesimal-edge-rigidity.md": "ce5c7b97bce7fdee069a0ecdd50a1e5a7287bb1c46c3fd27007b74a1d7330674",
         "research/guides/two-mark-completion.md": "dcce2c21936556b4a217e2f4e4457d0783ecd8cc85969aa1ba851da300164756",
-        "research/guides/core-routes.md": "b0d67534003ca3f899f8c6d5f65838be8c705fafa822cfd35c67235231b7ba07",
+        "research/guides/core-routes.md": "69d10875a2bbfb9828463be1307d98c8850aefdda4332ab565a44f862f368fe2",
         "sections/finite_point_chart.tex": "d7ca1470994a6ed6dbfad3925ed339d30b3ec1162ca266fe4c5af85f0be23f21",
-        "research/guides/proof-links.md": "4602a62bde16f1f542ae55c776f4a12f51fb778b60439bce68811072e8d0e8ef",
+        "research/guides/proof-links.md": "2cf9fb95e454511767bae7a867b5b19e5ca5fc26d8a2e570b5b42505fb2b2a19",
         "research/guides/balanced-edge-surfaces.md": "085a72338204e7c0b55a7cbaf276563a8677f064044ef814966f0d0ba4de8406",
-        "research/guides/dihedral-recovery.md": "93ec11125d9c8196c1bce4d9f4ef8747f1e092a58445933b6af43a28dd800698",
-        "research/BASELINE.md": "41c0760113d67ab6830b0bcd0ffd2196d8a45bd9d1d43e7fe1b870f917ca3004",
-        "papers/nc-p3.tex": "cd0ed1a7dbbd44ad23349dd13495e07d3fb49a79e428facb597dd7c3594a1eed",
-        "papers/parts/local-deformations.tex": "c08c51ceb4a6e0fe3d7c16f751b8cbcd865adaadce78f59f17b84582ea434265"
+        "research/guides/dihedral-recovery.md": "1e970764c7e65b8386c97e5af8c46aa6b03d7b87683ea0089568ef12a15ae4e9",
+        "research/BASELINE.md": "960ae48b27858d66000f19027f1fe3691b50a888b6d0156739819b3a6c44b338",
+        "papers/nc-p3.tex": "73100893a0658755d116d76d92bd690295642b177164a3343bcb25556bb74029",
+        "papers/parts/local-deformations.tex": "5ea2615abdc398ae700aa2392ef6ed7926cfef9e44e2f1ecfb4d71226d55f5db"
       }
     },
     {
@@ -571,7 +580,7 @@
     {
       "command": "Prior records comparison",
       "result": "PASS",
-      "scope": "6139 prior records retained, 4 added. 6143 distinct results."
+      "scope": "6143 prior records retained, 5 added. 6148 distinct results."
     },
     {
       "command": "python3 scripts/check_classification_dependencies.py",
@@ -600,7 +609,7 @@
     {
       "command": "research/guides/dihedral-recovery.md, audit of 25 comparison roots and proof-links.md supplement",
       "result": "PASS",
-      "scope": "2488 nodes with 8248 edges for the direct audit and 4385 nodes with 15821 edges in the extended audit. Checked statement previews and two definition references."
+      "scope": "2488 nodes with 8248 edges for the direct audit and 4390 nodes with 15839 edges in the extended audit. Checked statement previews and two definition references."
     },
     {
       "command": "Supplementary input inspection and rerun (research/guides/proof-links.md)",
@@ -623,26 +632,30 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "A split Casimir image and purity through degree nine (2 pages), plan (5 pages), notes (260 pages). External references omitted in sectional build.",
+    "scope": "Three central homotopies and the base locus of the octic limit (2 pages), plan (5 pages), notes (260 pages). External references omitted in sectional build.",
     "overfull_boxes": 0,
     "omitted_external_labels": [
       "lem:finite-four-octic-lattice",
-      "lem:normal-finite-necessity",
-      "lem:quartic-central-homotopy",
+      "lem:octic-nine-homotopy",
+      "lem:punctured-casimir-summand",
       "lem:short-central-character-bound",
       "prop:central-homotopy-casimir",
       "prop:punctured-octic-cut",
+      "thm:finite-divisorial-center",
       "thm:finite-frobenius-ambient",
-      "thm:five-central-fifty-one"
+      "thm:finite-frobenius-edge-rigidity",
+      "thm:finite-thin-no-basepoint",
+      "thm:punctured-homotopy-extension",
+      "thm:walsh-all-quartics"
     ],
-    "visual_review": "Two pages on direct summands, free modules over four parameters, positive homology and octic homotopies.",
-    "full_manuscript": "Isolated v2689 (44f5ee66) three-pass LuaLaTeX build converged at 6095 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3333 through 3336 and 3396 through 3399. Font and obsolete-command warnings remain. Sectional builds for v2690 through v2709."
+    "visual_review": "Two pages on the ordered product, depth, first differential, all quartic directions and octic base curve.",
+    "full_manuscript": "Isolated v2708 (8d5c45ae) three-pass LuaLaTeX build converged at 6131 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3285 through 3288 and 4566 through 4569. Font and obsolete-command warnings remain. Sectional builds for v2709 through v2710."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6143,
-    "current_description": "既存6139件を保持、新規4件。"
+    "result_count": 6148,
+    "current_description": "既存6143件を保持、新規5件。"
   },
   "formal_proof": "not_done",
   "human_review": "not_claimed",
@@ -653,7 +666,7 @@
     "personal_hub": "uedakazushi/research-hub returned404 in the connector and repository-not-found via git; no write attempted."
   },
   "classification_replay": {
-    "version": 2709,
+    "version": 2710,
     "status": "PASS_BOUND_INTERNAL_PLAN",
     "primary": {
       "groups": 506,
@@ -2365,7 +2378,7 @@
           "9fa57a42df58b3b59d32a118f1a43646a87f05b0f3e9f1957d4f4eccade02d28"
         ]
       },
-      "scope": "4385 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 22 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 914 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
+      "scope": "4390 nodes with implicit references, maximal ordinary components, minimal opposite stratum, transpose comparisons, minimum rank normal spaces all minimum rank branches, prime trace specialization and nonstable PI windows , dihedral recovery representative fields and eighth-root dimension bounds , component group classes , partial frame descent , graded fibre charts, special fibres and simultaneous anchors in ordinary intersections, finite forward transfer and extremal sections including ten double points, generic periods, CW coordinates and endpoint lifts, embedded quartics, thin scheme directions, Klein centers, global Nakayama orders and rigid components with their mergers and full fibres, cyclic middle trace , arrow growth , pair profiles and Clifford recovery and finite ambient components with quartic trace descent and thin trace pairings and the graph open edge quotient , Poisson cones and quadric images with their rank two and four supports, 22 other inputs. Whole-text expansion reached 59 section files, 23 unlabelled statements, 914 script mentions. Additional internal checks only. Terminal orders without external atlas. No external or as4 rerun."
     },
     "total_plan": {
       "status": "PASS",
@@ -2429,11 +2442,11 @@
       "guide": "research/guides/proof-links.md"
     },
     "equation_attachment_review": {
-      "version": 2709,
+      "version": 2710,
       "status": "PASS_SCOPED",
       "entry_points": 25,
-      "blocks": 8017,
-      "labels": 8021,
+      "blocks": 8022,
+      "labels": 8026,
       "nodes": 2488,
       "edges": 8248,
       "previews": 13,
@@ -2443,8 +2456,8 @@
       "scope": "Nested inputs in manuscript order. The inferred graph includes two explicit edges for the order-twelve example and omits thirteen forward previews. All referenced conclusions retained. Does not establish completeness of references or correctness of proofs.",
       "guide": "research/guides/dihedral-recovery.md",
       "supplement": {
-        "nodes": 4385,
-        "edges": 15821,
+        "nodes": 4390,
+        "edges": 15839,
         "statement_links_outside_proofs": 31,
         "formula_and_other_refs": 173,
         "external_to_blocks": 42,
@@ -2492,9 +2505,9 @@
     },
     "manuscript_links": {
       "status": "PASS_SCOPED",
-      "version": 2709,
-      "vertices": 9298,
-      "edges": 27626,
+      "version": 2710,
+      "vertices": 9303,
+      "edges": 27644,
       "unlabelled": 71,
       "terminal": 60,
       "guide": "research/guides/manuscript-links.md",
