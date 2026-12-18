@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2693。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2694。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+有限辺の二元商を十八行十二列の行列で検出。印の閉埋込みと辺上の法空間を決定し、有理入力全体で一素数証明書の存在と標数零の全次数正則性の同値を証明。
+
+[二元商の印の閉埋込みと全有理入力の判定](../guides/binary-pencil-incidence.md)。
 
 有理数上の隣接階数と一素数での四窓、中心切断、右ソクルの有限検査から、中心の持上げなしに標数零の全次数の左右正則性を導出。順序付き二印を独立に認証。
 

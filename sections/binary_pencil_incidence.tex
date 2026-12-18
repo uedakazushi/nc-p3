@@ -1,0 +1,158 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{有限辺の二元商の行列鉛筆と印の閉埋込み}
+\label{sec:binary-pencil-incidence}
+
+六関係 $R\subset U^*\otimes Q^*$ の双対を $\mu:U\otimes Q\to R^*$ とし、
+$\dim U=\dim Q=4$ とする。辺 $\mu(x,y)=0$ は射影空間の積で有限であり、
+$R$ に非零純関係はないとする。向きを固定し、三平面 $H\subset U$ の上で
+\[
+ \Phi_H:\operatorname{Hom}(H,Q)\longrightarrow
+             \operatorname{Hom}(\bigwedge^2 H,R^*),\qquad
+ f\longmapsto ((a,b)\mapsto\mu(a,f(b))-\mu(b,f(a)))
+\]
+を取る。$P_i$ は二元 $i$ 次式空間とする。
+
+\begin{lemma}[十八行十二列の判定]\label{lem:binary-pencil-matrix}
+任意標数で、$\rk\Phi_H\le10$ は、この $H$ で
+$\mu|_{H\otimes Q}$ が $P_2\otimes P_3\to P_5$ となるための必要十分条件である。
+このとき階数は10で、核は一次式を掛ける二次元空間である。
+$H$ が係数体上にあれば、基底もその体上で選べる。
+\end{lemma}
+\begin{proof}
+純関係がないので制限は全射である。核に入る非零の $f$ は単射である。
+実際、階数 $r<3$ なら $\mu(\ker f,\operatorname{im} f)=0$ から
+辺に次元 $(2-r)+(r-1)=1$ の積が入る。この議論は代数閉包上で行う。
+四行三列の階数2以下の行列は余次元2なので核は高々二次元である。
+
+二次元のとき基底 $f,g$ に対し $sf+tg$ は射影直線上で
+$\mathcal O(-1)^3\to\mathcal O^4$ の部分束を与え、余核は $\mathcal O(3)$ である。
+大域切断で同型だから、余核への写像は三次の全単項式列に直せる。
+その一次関係は隣同士の差の三本で張られ、源の基底を直せば
+$f,g$ は二変数を掛ける二写像となる（符号と順は調整する）。
+順序単項式の添字を零から数え、$\mu_{ij}$ を積の値とすれば、
+$\mu_{ij}=\mu_{ji}$ と $\mu_{i,j+1}=\mu_{j,i+1}$ が $0\le i,j\le2$ で成立する。
+従って値は添字和だけで決まり、全射性で結論を得る。
+逆に二元乗法なら一次式倍は全て核に入る。
+\end{proof}
+
+三平面を動かし、十一行小行列式の零スキームを $J$ とする。
+辺を動かすときは、上記二条件を満たすGrassmann多様体の開部分を底とする。
+印付き点で $U=H\oplus kz$ と書き、$L(y)=\mu(z,y)$ と置く。
+\[
+ F_L:\bigwedge^2 P_3\longrightarrow P_8,\qquad
+             y\wedge y'\longmapsto yL(y')-y'L(y).
+\]
+$z$ の変更は $F_L$ を非零倍するだけで、二元座標の変更は鉛筆の基底変更と
+スカラーに由来する。実際、鉛筆の基底を固定すれば上の余核直線束の同型は
+スカラーしか動かない。
+
+\begin{theorem}[印の法空間と一意性]\label{thm:binary-pencil-immersion}
+$J$ は滑らかで、印を忘れる写像は固有である。
+$\rk F_L\ge5$ の印の上では、その辺の近傍でこの写像は
+余次元13の正則閉埋込みである。法空間は
+\[
+ \operatorname{Hom}(\ker\Phi_H,\operatorname{coker}\Phi_H)
+       \big/ d_H\Phi\big(\operatorname{Hom}(H,U/H)\big)
+\]
+で、分母は三次元である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:binary-pencil-matrix}を用い、階数10の小行列を消去すると、残る八行二列の全成分が定義式である。
+これは核の二平面を付加し、その二平面を消す条件を課す表示とスキームとして一致する。
+全射 $\mu$ を枠付きで動かし、$H$ と鉛筆を固定したとき、後者は独立な36式である。
+実際、上の単項式基底で十二個の値から六個の値に落とす六つの独立な等式を
+六成分で取る。従ってこの入射は滑らかで、鉛筆の選択が20次元なので
+$H$ も含む空間で余次元16となる。枠を忘れても同じである。
+$H$ は射影空間を動き、小行列式は閉条件なので射影は固有である。
+
+同じ辺の別の印を $A\oplus kz$ とする。ここで $A$ は二つの印の交わりで、
+$z$ は第二の印から選び直す。その鉛筆の任意の $f$ と $a,b\in A$ に対し
+\[
+ L(f(a))=a f(z),\qquad a f(b)=b f(a).
+\]
+従って $F_L(f(a)\wedge f(b))=0$ である。$f(A)$ は定平面になれない。
+もし定平面なら二行正方の鉛筆が全ての射影点で可逆となる。
+よって $\dim\ker F_L\ge2$ となり矛盾する。
+
+固定辺の上で非零の接方向があれば、$\epsilon^2=0$ として印を
+$A+\langle r+\epsilon z\rangle$ と書ける。ただし $H=A\oplus kr$ である。
+階数10の消去から各一次式倍 $f$ は鉛筆の元 $f+\epsilon h$ に延びる。
+ここでは動く第三基底を $r$ で表示する。係数を比較すると
+\[
+ L(f(a))=a h(r)-r h(a),\qquad a h(b)=b h(a).
+\]
+$f$ が一次式倍であることから、やはり $F_L(f(a)\wedge f(b))=0$ で矛盾する。
+従って幾何学的ファイバーは被約一点である。固有性からその近くで有限であり、
+単位元がファイバーを生成するので中山の補題で閉埋込みとなる。
+両側の滑らかさと $H$ の三自由度から余次元が従う。
+残る十六式の微分は核から余核への写像なので、接方向の単射性と合わせて法空間も得る。
+\end{proof}
+
+\begin{corollary}[有限四窓上の相対的な印]\label{cor:binary-pencil-window}
+標数零の四辺有限な標準有限Frobenius窓の族で、一辺と向きを指定すれば、
+二元商の印のスキームは底の閉部分スキームとなる。
+その定義は任意の基底変更と可換である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:finite-single-overlap}により純関係はない。
+印のある各幾何点では定理\ref{thm:single-binary-edge-obstruction}で三次文字の側が
+反対交換に対称となる。従って三文字 $Q,U,Q$ の交叉は
+定理\ref{thm:binary-linear-complex}の証明により $(\operatorname{im}F_L)^\perp$ で、
+次元4から $\rk F_L=5$ である。定理\ref{thm:binary-pencil-immersion}を引き戻せばよい。
+印のない点では固有性により近傍でも空である。四窓上の余次元が13とは限らない。
+\end{proof}
+
+\begin{theorem}[有理入力全体での一素数証明書]\label{thm:binary-pencil-primes}
+原始整数四テンソルの隣接二切断が有理数上で階数6とする。
+次の三条件は同値である。
+\begin{enumerate}
+\item 標数零で標準Koszul左右AS正則である。
+\item ある素数で以下の検査に成功する。
+\item 有限個を除く全素数で以下の検査に成功する。
+\end{enumerate}
+素体で定理\ref{thm:residue-field-socle}の第一検査を課す。
+続いて次の三通りのいずれかでよい。空性と有限性は幾何学的に検査する。
+\begin{enumerate}
+\item[(a)] 有理数上で少なくとも一辺が正次元であり、
+素体で各辺の両側とも評価階数2以下の射影点がない。
+\item[(b)] 有理数上で二つの反対交換を同時に対称にできる。
+素体で四辺が有限であり、一辺の両向きで十一行小行列式の零スキーム $J$ が空である。
+\item[(c)] 素体で定理\ref{thm:residue-field-socle}の第二検査に成功する。
+この検査では長さ5までの標準次元と四次中心の次元5を追加してもよく、
+その場合は中心の行簡約で得る基底で定理\ref{thm:finite-walsh-thirty-five}の
+三十五方向に限ってよい。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一検査が通れば、局所環上での補題\ref{lem:residue-field-window}の
+交叉の議論から、有理数上の有限Frobenius条件が成立する。
+実際この部分は剰余体での全次数の完全性を使わない。
+(a) では評価の悪い点のスキームが射影的なので一般ファイバーでも空であり、
+定理\ref{thm:positive-rank-recognition}を使える。
+(b) では次元の上半連続性で標数零でも四辺有限となる。
+$J$ は三平面の射影空間内の閉条件なので、標数零でも両向きで空である。
+両対称表示ではどの辺もこの辺または逆順の辺と同型である。
+定理\ref{thm:finite-single-overlap}と補題\ref{lem:binary-pencil-matrix}により
+純関係も二元商もない。有限性で両評価階数は3以上だから
+定理\ref{thm:bisymmetric-two-length-test}を適用できる。
+(c) は定理\ref{thm:residue-field-socle}そのものである。
+
+逆に標数零で正則とする。有限個の行列の階数は有限個の素数を除いて保存される。
+従って第一検査が通る。正次元辺があれば (a)、
+四辺有限で両対称なら (b) が有限個の素数を除いて通る。
+実際、標数零での空性と有限性には上と同じ定理を使い、
+悪いファイバーの閉集合から生成点を除ける。
+両対称化は二つの線型系の核の中で可逆元を探すので、
+有理数上でも行える。残りの場合、定理\ref{thm:finite-rank-recognition}と
+定理\ref{thm:finite-walsh-thirty-five}により、有理数上で三十五方向の一つが
+有限次元の商を与える。定理\ref{thm:quotient-socle-recognition}の必要性で
+商次元とソクル条件が成立する。中心の自由列を固定する行簡約も含め、
+有限個の演算と零判定だけでこの成功を確認できる。
+よってここでも有限個を除いて成功する。
+\end{proof}
+
+(a) の正次元検査には補題\ref{lem:finite-edge-121}を使える。
+(b) の空性は各標準アフィンチャートで $H$ にグラフ基底を取り、
+小行列式イデアルに1が入るかで決まる。不成功の一票で棄却してはならない。
+定理\ref{thm:rank-branch-primes}の多数決と異なり、
+ここでは有理数上で指定した条件を保持する代わりに成功票一つで十分である。
