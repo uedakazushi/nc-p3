@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2707。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2708。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限で射影同定のない反対二位置が、局所主イデアルで切られる同じ長さ3の部分をともに直線上に持つことはない。重複印と二印での三割線排除を、余因子の有限性から切り離した。
+
+[局所主イデアルで切る三点と有限被覆](../guides/finite-principal-trisecant.md)。
 
 固定接平面の最低重みで二行列から残る対を射影的に一意に復元した。四辺有限で接次元2、二次初期式なしなら一辺の像は43次元以下で、四次経路次元35の一始点があれば窓は射影73次元以下である。
 
