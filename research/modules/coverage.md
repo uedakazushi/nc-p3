@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2698。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2699。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+三次列の中央曲線で両向きの五重接触が同時には集中しないことを証明。二直線への制限の直和と併せ、分岐の七配置のうち三次列を含む四配置を排除した。
+
+[五重接触と三次列の四配置](../guides/corridor-fifth-contact.md)。
 
 六双一次式の射影の被約曲線次数和を九以下、分岐中心の反対位置での移動曲線の次数和を六以下とし、二条件を外しても分岐排除の七配置が変わらないことを別計算で確認した。
 

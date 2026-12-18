@@ -7,21 +7,21 @@
       "priority": 1,
       "status": "active_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "分岐列を排除する各幾何的矛盾の依存を分離し、正次元辺から半安定性への経路を検査する。"
+      "next_action": "残る三配置のうち二次列の過剰接触と四本の二直線列を調べ、分岐排除の幾何的議論に必要な仮定を切り分ける。"
     },
     {
       "id": "AS4-COMPONENTS-014",
       "priority": 2,
       "status": "active_global_component_comparison",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "分岐列を排除する各幾何的矛盾の依存を分離し、正次元辺から半安定性への経路を検査する。"
+      "next_action": "残る三配置のうち二次列の過剰接触と四本の二直線列を調べ、分岐排除の幾何的議論に必要な仮定を切り分ける。"
     },
     {
       "id": "AS4-IMAGE-013",
       "priority": 3,
       "status": "period_one_spectrum_and_fibre_review",
       "objective": "標準14641型graded分類の利用可能な固定入力から、Φの像である最小周期1部分をindexed同型で整理する。自己同型twist係数を除いた被覆と、異なる係数族・全特殊値での重複判定を別々に証明する。",
-      "next_action": "分岐列を排除する各幾何的矛盾の依存を分離し、正次元辺から半安定性への経路を検査する。"
+      "next_action": "残る三配置のうち二次列の過剰接触と四本の二直線列を調べ、分岐排除の幾何的議論に必要な仮定を切り分ける。"
     },
     {
       "id": "AS4-FIBERS-012",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "分岐列を排除する各幾何的矛盾の依存を分離し、正次元辺から半安定性への経路を検査する。",
+    "immediate_next_action": "残る三配置のうち二次列の過剰接触と四本の二直線列を調べ、分岐排除の幾何的議論に必要な仮定を切り分ける。",
     "known_obstruction": "個別証人と通常源比較の外部依存を区別する。交叉の全非空条件だけでは各点の所属は決まらない。全点判定は別の定理を使用。",
-    "state_of_claim": "六双一次式の射影の被約曲線次数和を九以下、分岐中心の反対位置での移動曲線の次数和を六以下とし、二条件を外しても分岐排除の七配置が変わらないことを別計算で確認した。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
+    "state_of_claim": "三次列の中央曲線で両向きの五重接触が同時には集中しないことを証明。二直線への制限の直和と併せ、分岐の七配置のうち三次列を含む四配置を排除した。 全38終端の像被覆と、全indexed点被覆には別々の証明を使う。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,27 +267,27 @@
       "status": "active_seventeen_components_global_comparison",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "分岐列を排除する各幾何的矛盾の依存を分離し、正次元辺から半安定性への経路を検査する。",
+      "first_action": "残る三配置のうち二次列の過剰接触と四本の二直線列を調べ、分岐排除の幾何的議論に必要な仮定を切り分ける。",
       "seed_sources": [
+        {
+          "path": "sections/corridor_fifth_contact.tex",
+          "label": "cor:corridor-no-cubic-row"
+        },
+        {
+          "path": "sections/corridor_fifth_contact.tex",
+          "label": "lem:corridor-contact-restriction"
+        },
+        {
+          "path": "sections/corridor_fifth_contact.tex",
+          "label": "thm:corridor-split-defect"
+        },
         {
           "path": "sections/corridor_degree_audit.tex",
           "label": "prop:corridor-unlabelled"
         },
         {
-          "path": "sections/corridor_degree_audit.tex",
-          "label": "lem:corridor-nine"
-        },
-        {
-          "path": "sections/corridor_degree_audit.tex",
-          "label": "lem:corridor-six"
-        },
-        {
-          "path": "sections/unrestricted_corridor_exclusion.tex",
-          "label": "thm:unrestricted-corridor-exclusion"
-        },
-        {
-          "path": "sections/branch_cubic_contact.tex",
-          "label": "thm:branch-cubic-contact"
+          "path": "sections/cubic_corridor_jets.tex",
+          "label": "thm:cubic-corridor-jets"
         }
       ],
       "assumptions": [
@@ -297,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "六双一次式の射影の被約曲線次数和を九以下、分岐中心の反対位置での移動曲線の次数和を六以下とし、二条件を外しても分岐排除の七配置が変わらないことを別計算で確認した。",
-      "verification": "五式の余核の純性と第六式の独立性、直線内外の鉛筆、三階差の添字と逆順、予約下界、重複度、追加八通りに対する両端の過剰接触を確認。",
+      "dependency_state": "三次列の中央曲線で両向きの五重接触が同時には集中しないことを証明。二直線への制限の直和と併せ、分岐の七配置のうち三次列を含む四配置を排除した。",
+      "verification": "後続直線の全点の前点、三次小行列式の位数、両方向の切捨て、混合八係数の行列式、二本の直線への制限の直和と両三次曲線への逆像を照合。",
       "authorization": "ユーザーの2026-12-09の研究継続指示によりCloud Codexが単独で研究全体を担当。従来のChatとの分担は解除。",
       "external_input": {
         "repository": "uedakazushi/as4",
