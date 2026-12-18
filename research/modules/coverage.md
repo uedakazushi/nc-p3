@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2703。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2704。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+端支持一次元なら長さ18の次元が1377以上である。曲面射影がなく曲線射影がある標準有限Frobenius候補では全始点での長さ7、18、24、39の次元上界が全次数AS性と同値になる。
+
+[曲線射影での四つの長さの判定](../guides/endpoint-eighteen.md)。
 
 両側中心で一次近傍の両側に三文字を残し、長さ七で次元147以上を得た。端支持二以上の二切断候補では、両側中心は長さ七、二十四、三十九のいずれかで標準次元を超える。
 
