@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2702。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2703。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+両側中心で一次近傍の両側に三文字を残し、長さ七で次元147以上を得た。端支持二以上の二切断候補では、両側中心は長さ七、二十四、三十九のいずれかで標準次元を超える。
+
+[両側中心の七文字の下界](../guides/endpoint-seven-growth.md)。
 
 中心の型と欠損の区間を列挙せずに分岐を排除した。次数列の多重集合5740個を移動と接触で5個に絞り、巡回後の四配置を直接排除した。
 
