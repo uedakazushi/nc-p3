@@ -1,0 +1,115 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{有限四辺での六次の階数と中心ホモトピーの特殊化}
+\label{sec:finite-six-automatic}
+
+\begin{theorem}\label{thm:finite-six-automatic}
+四辺有限な標準有限Frobenius窓で $b_{i,n}=\dim B_{i,n}-\binom{n+3}3$ とする。
+長さ2の非零経路を消す直前の文字の空間は高々二次元である。逆も同様である。
+内部長6、始点 $i$ の片側第三微分の階数は左右それぞれ70以下で、
+左係数 $B_{i,3}\otimes W_{i+3,3}$ からの階数を $r_i$、
+右係数 $W_{i,3}\otimes B_{i+3,3}$ からの階数を $s_i$ と書くと
+\[
+ 2(b_{i,6}+70-r_i)\ge5 b_{i,5},\qquad
+ 2(b_{i,6}+70-s_i)\ge5 b_{i+1,5},\qquad b_{i,5}\ge0 .
+\]
+\end{theorem}
+\begin{proof}
+補題\ref{lem:cubic-evaluation-before-frobenius}で各辺を一つの有限スキームに移し、
+座標環を $D$ とする。連続二位置の座標を $L,M\subset D$ とし、一次束は自明化する。
+定理\ref{thm:finite-single-overlap}の証明の完全交叉計算により長さ1,2の経路は
+点列への評価で埋め込まれ、適切な完全跡で $(LM)^\perp=LM$ である。
+$0\ne b\in LM$ なら $\dim Db\ge2$ である。一次元なら $Db=kb$ は
+完全跡で $LM$ と直交するが、$LM$ に単元があるため不可能である。
+直前の文字のうち三本の独立なものが $b$ を消せば、
+$D/\operatorname{ann}(b)$ はその位置の射影空間の一点にスキームとして含まれ矛盾する。
+単元の存在から長さ1,2には左右ソクルもない。
+
+系\ref{cor:finite-quintic-hilbert-test}とその反対側から
+$b_{i,5}\ge4\max(b_{i,4},b_{i+1,4})\ge0$ を得る。
+長さ6の第四微分は上のソクル消滅により単射である。
+従って第三ホモロジー次元は左係数では $4\cdot20-10-r_i$ となる。
+二次表示なので位置0,1は完全であり、Euler式から
+\[
+ b_{i,6}+70-r_i=4b_{i,5}-6b_{i,4}+\dim H_2
+                    \ \ge\ (4-6/4)b_{i,5}.
+\]
+逆向きには右辺の $b_{i,5},b_{i,4}$ が $b_{i+1,5},b_{i+2,4}$ になる。
+定理\ref{thm:finite-three-slot-evaluations}の通り三文字の評価には核があり得るので、
+長さ5の第三ホモロジー消滅をそのまま長さ6には使わない。
+\end{proof}
+
+\begin{proposition}\label{prop:finite-seven-lift}
+四辺有限な標準有限Frobenius窓で両側複体 $K$ の $d_4$ は内部長7で単射である。
+さらにWalsh成分上で全始点の長さ5が標準次元、四次中心が五次元、全 $r_i=70$ ならば
+式\eqref{eq:quartic-central-homotopy}は全四次中心に対して線型に解ける。
+\end{proposition}
+\begin{proof}
+核の元を外側の二長で分ける。左長0の係数を $y$ とし、左長1の係数の
+初字を任意の汎関数 $\ell$ で縮約したものを $y_\ell$ とする。
+微分の外長 $(1,3)$ で、矢 $a$ に双対な三次交叉の成分を取り、
+初字を $\ell$ で縮約すれば
+\[
+                    \ell(a)y=a y_\ell .
+\]
+ここで起点ごとに分け、補題\ref{lem:cyclic-middle-ext}の最高テンソルの符号を使う。
+従って $y_\ell$ は $\ker\ell$ で消え、定理\ref{thm:finite-six-automatic}で零である。
+よって $y$ も零である。以後、最小左長の項の右係数は全ての直前の文字で消えるので、
+同じ定理のソクル消滅から順に零となる。
+
+被約既約な有限Walsh部分上で考える。長さ5までの経路と四次中心は
+仮定の点の近傍で束になる。実際、定理\ref{thm:finite-frobenius-ambient}、
+定理\ref{thm:walsh-all-quartics}で一般点の次元を保ち、中心性は長さ5で決まる。
+ホモトピーを生成元 $W_j$ 上で $j=0,1,2,3$ の順に決める。
+必要な $d_{j+1}$ は内部長 $4+j$ で、その定義域と値域は外長の和が3と4なので束である。
+それぞれの階数は一定である。実際、$j=3$ は上の単射性、
+$j\le2$ は位置 $j+1$ 以上での完全性から降順に分かる。
+この完全性には内部長6の位置3,4と内部長5以下の正の位置で十分であり、
+右外長で下降濾過して左係数の複体に帰着する。
+長さ6では定理\ref{thm:finite-six-automatic}の証明と $r_i=70$、
+それ以下では系\ref{cor:finite-quintic-hilbert-test}とその反対側を用いる。
+
+各段で既知の項を引いた右辺は一般点で像に入る。一般点はASで、
+補題\ref{lem:quartic-central-homotopy}の証明は既に選んだ任意の低い段の解から続けられる。
+余核が束であるため近傍でも像に入り、局所的に線型に持ち上がる。
+最後の $j=4$ の等式も外長の和4の束で一般点から延びる。
+\end{proof}
+
+\begin{theorem}\label{thm:finite-six-recognition}
+四辺有限な標準有限Frobenius窓で二軸がないとする。
+始点 $p$ を任意に固定する。全次数の標準Koszul左右AS正則性は次の条件と同値である。
+\begin{enumerate}
+\item 全 $r_i=70$、$s_p=s_{p+2}=70$ とし、$p,p+2$ で長さ6の経路次元が84以下で、
+四次中心が五次元である。
+\item 定理\ref{thm:central-homotopy-determinant}の $R_p$ が
+定理\ref{thm:finite-walsh-thirty-five}の三十五方向のどれかで非零となる。
+\end{enumerate}
+計算には長さ6を超す経路空間を要しない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:finite-frobenius-ambient}よりWalsh成分にあり、全経路次元は標準値以上である。
+必要性は片側完全性と系\ref{cor:walsh-homotopy-adjugate}による。
+逆に第一条件から定理\ref{thm:finite-six-automatic}で全始点の長さ5までと
+指定した二始点の長さ6が標準次元となり、命題\ref{prop:finite-seven-lift}で
+ホモトピーを取れる。第二条件の方向で行列の両脇を消去すると
+定理\ref{thm:one-inverse-central-cut}の第二検査が成立する。
+同定理の証明では未指定の二始点の長さ6には下界だけでよい。
+実際、最初に $T_{p,7},T_{p-1,7}$ を同型とする段では長さ5の商次元40と
+長さ7の下界だけを使う。次に未指定の二始点での長さ6の写像が互いに
+始域と終域の次元を交換して単射となるため同型となり、全始点で長さ7の商次元40を得る。
+長さ3の係数による関係がないので、長さ2の右ソクル消滅から長さ6の商次元が
+全て44となり、元の経路次元も84である。よって同定理を適用できる。
+\end{proof}
+
+\begin{corollary}\label{cor:global-thirty-nine}
+全標準有限Frobenius候補で正則性を次のように判定できる。長さだけを指定した標準上界は全始点で課す。
+\begin{enumerate}
+\item 一辺でも正次元なら長さ $7,18,24,39$ の標準上界を課す。
+\item 四辺有限で二軸なら長さ7の標準上界を課す。
+\item 四辺有限で他の場合は定理\ref{thm:finite-six-recognition}の二条件を課す。
+ちょうど一軸ならこれを長さ7と13の標準上界でも置換できる。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+順に定理\ref{thm:endpoint-positive}、系\ref{cor:binary-seven-sharp}、
+定理\ref{thm:finite-six-recognition}と定理\ref{thm:axis-quartic-thirteen}を使う。
+\end{proof}

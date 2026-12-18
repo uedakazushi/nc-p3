@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2705。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2706。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+四辺有限で六次の第三微分の階数から経路超過を評価し、両側第四微分が長さ7で単射となる。二軸でなければ第三微分の六つの階数、対向二始点の長さ6、四次中心次元と一行列式で判定できる。全候補の必要経路長は39以下である。
+
+[有限四辺の両端と全候補の判定](../guides/finite-six-automatic.md)。
 
 互いに交わらない三直線から九次元の三次交叉が生じることを示し、各位相各向きの中心を高々二つに制限した。正次元辺を持つ全標準有限Frobenius候補で長さ7、18、24、39の上界と全次数AS性が同値である。
 
