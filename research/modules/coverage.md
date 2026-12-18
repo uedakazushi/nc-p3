@@ -1,8 +1,12 @@
 # 被覆の構造と有限辺の補完
 
-2026-12-12 / 数学版2712。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
+2026-12-12 / 数学版2713。閲覧案内。[二十印の四型](../../sections/nine_extension_graphs.tex)・[純点曲線](../../sections/pure_planar_point_graphs.tex)・[族の降下](../../sections/indexed_family_descent.tex)。分類枝の被覆をこの案内で証明してはいない。
 
 ## 孤立部分と非有限辺を含む一辺降下
+
+同型と特殊化の線型出力を保ち、通常側では対角四次式、添字付きでは辺の点条件で軌道閉包の分離次数を下げた。全域上界は順に1054674400と11490885682331648で、非被約な辺を含む。
+
+[点条件による軌道の分離次数](../guides/orbit-incidence-bounds.md)。
 
 有限Walshの余次元2以上の非AS成分では、四次指標が零の極限の八文字跡の射影像は必ず曲線を含む。一頂点欠損型が一般の基点成分は非AS成分の余次元から一を引いた次元以上である。
 
