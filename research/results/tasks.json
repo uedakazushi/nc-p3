@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "点対の指定を外し、六平面からの復元を検算する。有限辺の点環と正次元辺の一般切断を扱い、基礎体に点がない場合の幾何的判定、代表とその係数体、境界での棄却を区別して確認する。"
+      "next_action": "有理点のない有限辺を中心に、選んだ剰余体での四窓の復元と全次数認識を検算する。印の最小次数、補完の係数体、幾何的な肯否を区別し、重複点と非ASの棄却も調べる。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "点対の指定を外し、六平面からの復元を検算する。有限辺の点環と正次元辺の一般切断を扱い、基礎体に点がない場合の幾何的判定、代表とその係数体、境界での棄却を区別して確認する。",
-    "known_obstruction": "有理係数の実装は点対の第二点を入力する。一般のエタール代数上の復元は理論の段階。全点分類の依存の総合点検は継続中、独立監査は未実施。",
-    "state_of_claim": "一辺の任意の点対から四移動を線型行列で切り、非被約点でも長さ一の加群で行き先と補完を復元。固定点探索を使わず、AS判定から全所属・周期・通常表示・特殊化までの比較を統合。",
+    "immediate_next_action": "有理点のない有限辺を中心に、選んだ剰余体での四窓の復元と全次数認識を検算する。印の最小次数、補完の係数体、幾何的な肯否を区別し、重複点と非ASの棄却も調べる。",
+    "known_obstruction": "剰余体上の点対だけではAS性を判定しない。正次元では選んだ切断の有理点の有無と点対全体の有理点の有無は別。全点分類の依存の総合点検は継続中、独立監査は未実施。",
+    "state_of_claim": "点対の指定なしで六関係から有限切断を選び、点対の全剰余体と局所層を回収。空・正次元の誤採用を排除し、一般切断の次数と最初に得る切断の長さを区別。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,19 +267,19 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "点対の指定を外し、六平面からの復元を検算する。有限辺の点環と正次元辺の一般切断を扱い、基礎体に点がない場合の幾何的判定、代表とその係数体、境界での棄却を区別して確認する。",
+      "first_action": "有理点のない有限辺を中心に、選んだ剰余体での四窓の復元と全次数認識を検算する。印の最小次数、補完の係数体、幾何的な肯否を区別し、重複点と非ASの棄却も調べる。",
       "seed_sources": [
         {
-          "path": "sections/edge_transport.tex",
-          "label": "thm:edge-transport-comparison"
+          "path": "sections/edge_sites.tex",
+          "label": "cor:edge-site-pairs"
+        },
+        {
+          "path": "sections/edge_sites.tex",
+          "label": "thm:edge-site-traces"
         },
         {
           "path": "sections/edge_transport.tex",
-          "label": "thm:edge-transport-pencil"
-        },
-        {
-          "path": "sections/edge_mark_algebra.tex",
-          "label": "lem:finite-edge-mark-algebra"
+          "label": "cor:edge-transport-recovery"
         },
         {
           "path": "sections/edge_mark_algebra.tex",
@@ -297,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "一辺の任意の点対から四移動を線型行列で切り、非被約点でも長さ一の加群で行き先と補完を復元。固定点探索を使わず、AS判定から全所属・周期・通常表示・特殊化までの比較を統合。",
-      "verification": "三次積と右解消の双対、線型行列と従来の二印の写像の余核、局所環でのFittingイデアル、任意の点対からの復元と全次数AS判定の順序を確認。通常反復と一移動の全軌道、二枠と一枠の特殊化を区別した。",
+      "dependency_state": "点対の指定なしで六関係から有限切断を選び、点対の全剰余体と局所層を回収。空・正次元の誤採用を排除し、一般切断の次数と最初に得る切断の長さを区別。",
+      "verification": "切断後の完全交叉の飽和、二次数と一次式による空・正次元の排除、小行列式積による整数の探索範囲、跡と局所長、冪零根基の五生成元を確認。各因子の点対を六式で照合。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -308,7 +308,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "有理係数の実装は点対の第二点を入力する。一般のエタール代数上の復元は理論の段階。全点分類の依存の総合点検は継続中、独立監査は未実施。"
+      "remaining_obligations": "剰余体上の点対だけではAS性を判定しない。正次元では選んだ切断の有理点の有無と点対全体の有理点の有無は別。全点分類の依存の総合点検は継続中、独立監査は未実施。"
     },
     {
       "id": "isolated-graded-roots",

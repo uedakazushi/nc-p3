@@ -16,33 +16,33 @@ def columns(vectors):
 
 
 def finite_support(rows):
+    """All reduced sites, using the trace polynomials of edge_sites."""
+    from edge_sites import section, support
+    s = section(rows, finite_only=True)
+    if s is None:
+        return None
+    data = support(s)
+    d = data.modulus.degree()
+    return {"modulus": [str(data.modulus[i]) for i in range(d+1)],
+            "point": [[str(x[i]) for i in range(d)] for x in data.normalized_first()]}
+
+
+def finite_support_gram(rows):
     """Square-free univariate representation of the first projection, or None.
 
     The two preliminary rank tests apply to arbitrary six-planes. No window,
     algebraic root or rational point is required.
     """
-    from finite_rank_recognition import (finite_edge_by_minors, fmpq_mat, maximal_minors,
-                                         monomials, reduction, sparse)
+    from edge_sites import section_maps
+    from finite_rank_recognition import finite_edge_by_minors, fmpq_mat, maximal_minors, sparse
     if rows.shape != (6, 16) or rows.rank() != 6 or any(x.is_Rational is not True for x in rows):
         raise ValueError("expected a rational six-plane")
     rel = [sparse(row) for row in rows.tolist()]
     if not finite_edge_by_minors(rel):
         return None
-    minors = maximal_minors(rel)
-    words = monomials(4)
-    indices = {w: i for i, w in enumerate(words)}
-    free, _ = reduction(({indices[k]: c for k, c in m.items()} for m in minors), 35)
-    target = {w: i for i, w in enumerate(monomials(5))}
-
-    def times(j, w):
-        return target[tuple(sorted((j,)+w))]
-
-    relations = ({times(j, k): c for k, c in m.items()} for m in minors for j in I)
-    basis, images = reduction(relations, 56)
-    if len(free) != 20 or len(basis) != 20:
+    maps = section_maps(maximal_minors(rel), 4, 4)
+    if not maps or maps[0].nrows() != 20:
         raise ArithmeticError("finite section ranks")
-    maps = [fmpq_mat([[images[times(j, words[k])].get(i, 0) for k in free]
-                     for i in range(20)]) for j in I]
 
     def combination(t, matrices):
         return sum((m*(t**i) for i, m in enumerate(matrices)), fmpq_mat(20, 20))
