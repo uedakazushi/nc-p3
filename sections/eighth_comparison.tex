@@ -1,0 +1,172 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{四本の比較直線から巡回指標を求める}
+\label{sec:eighth-comparison}
+
+定理\ref{thm:eighth-graded-forms}で現れた $\chi$ を、比較を取るための体を先に選ばずに読み取る。
+体は引き続き標数零の $k$ とする。入力は $Q_*$ の上の通常表示の六関係であり、
+その条件は定理\ref{thm:split-inverse}と命題\ref{prop:repeat-positive-edge}で判定できる。
+基準の有理形式と添字付き同型かどうかも未知でよい。
+
+\begin{lemma}[五本の二次式と十六本の三次式]\label{lem:eighth-comparison-lines}
+二つの通常関係 $R,R'$ を取り、線型中山を $\nu,\nu'$ とする。関係上の中山の固定次元が
+どちらも $j$ であるとする。$R'$ を核とする商写像を $\pi'$ とし、
+\[
+ \begin{aligned}
+ V&=\{F\in\operatorname{Mat}_4(k): F\nu=\nu' F\},\qquad U(F)=\nu' F,\\
+ \mathcal Q&=\left\langle\bigl(\pi'(F\otimes F)|_R\bigr)_{ab}
+                              \mid 1\le a\le10,\ 1\le b\le6\right\rangle
+                              \subset\operatorname{Sym}^2 V^*
+ \end{aligned}
+\]
+と置く。$\dim V=4$、$\dim\mathcal Q=5$、$\dim(V^*\mathcal Q)=16$ である。
+代数閉包上、$V$ は四つの通常比較の直線の直和であり、$U$ はこれらを巡回させる。
+$(V^*\mathcal Q)^\perp$ はこの四直線の三乗で張られる。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:split-eighth-norm}から、代数閉包上で二入力を同じ $G_j$ の通常表示に
+同定できる。通常同型は四次の直線の巡回式から線型中山を絡める。
+基準で $\nu=\nu'=N$、$N$ の特性多項式は $X^4+1$ である。
+これは重根を持たないから $V$ の基底は $I_4,N,N^2,N^3$ であり、
+その各直線が射影通常自己同型を一つずつ与える。
+
+この基底の座標を $x_0,x_1,x_2,x_3$ と書き、$s=1-j$ とする。このとき
+$\mathcal Q$ の基底は
+\[
+ \begin{gathered}
+ x_0x_2,\quad x_1x_3,\quad x_0x_1-x_2x_3,\qquad
+ x_0x_3+s x_2x_3,\quad x_1x_2-s x_2x_3 .
+ \end{gathered}
+\]
+実際、補題\ref{lem:split-graded-shifts}の通常六列を $E$、その左零空間の十行を $D$ として、
+$a\le b$ の十列に $D(N^a\otimes N^b)E$ の成分を置き、$a<b$ なら
+$a,b$ を入れ替えたものを加える。この $60\times10$ 行列は階数5、
+上の五行を加えた行列も階数5である。
+三次ではこの五式に四変数を掛けた二十行の階数は16となる。
+直接にも、$x_2x_3$ に $x_0,x_1$ を掛ければ最初の二式の倍であり、
+$x_2,x_3$ を掛けるときは第三式で先に $x_0x_1$ に変えればよい。
+従って相異なる二変数を含む十六単項式すべてが生成される。
+三乗四つだけが残り、双対ではこれら四つの評価が基底となる。
+二入力の独立な通常基底変更は $V$ の可逆な線型変換を誘導するので結論は任意の枠で成立する。
+\end{proof}
+
+\begin{theorem}[四次多項式とその巡回作用]\label{thm:eighth-character-polynomial}
+通常表示一つから、線型代数だけで分離的四次多項式 $p$ と三次以下の多項式 $q$ を構成できる。
+$q$ は $p$ の根を一巡させ、すべての根 $x$ について
+\[
+                      \sigma(x)=q^{\circ\chi(\sigma)}(x)
+                      \qquad(\sigma\in\Gamma)
+\]
+を満たす。特に一根の生成体が $\chi$ の核に対応する体である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:eighth-comparison-lines}で $R'$ を同じ $j$ の基準表示とする。
+三次式の消滅空間を対称三テンソルとして取り、任意の一位置を縮約して得る
+対称行列の空間を $\mathcal D$ とする。具体的には三次の単項式 $x_a x_b x_c$ での値を
+その順序によらず $(a,b,c)$ 成分とする。二つの空間
+\[
+       \mathcal D\subset V\otimes V,\qquad
+       \mathcal L=\{X\in\operatorname{End}V: XC=CX^{\mathsf t}
+                                           \text{ for all }C\in\mathcal D\}
+\]
+はいずれも四次元である。実際、代数閉包上で比較直線の基底を取れば、
+$\mathcal D$ は四つの対角行列単位で張られる。よって $\mathcal L$ は対角行列環となる。
+
+$\mathcal L$ の $k$ 上の基底を $X_0,\ldots,X_3$ とし、
+$X=\sum_{i=0}^3 t^i X_i$ の特性多項式 $p$ が重根を持たないように
+$t=0,\ldots,18$ から選ぶ。二つの対角成分の差は恒等的には消えず、
+それぞれ高々三値を除けばよいからである。$U$ が直線を巡回させるので
+$UXU^{-1}$ は $\mathcal L$ に入る。$I,X,X^2,X^3$ は基底だから
+\[
+                            UXU^{-1}=q(X)
+\]
+で $q$ が決まる。
+
+定理\ref{thm:eighth-graded-forms}で基準への比較を $f$ とする。
+$F_i=N^i f$ の直線での $X$ の固有値を $x_i$ と書くと、
+$U$ が第 $i$ 直線を第 $i+1$ 直線に移すことから $q(x_i)=x_{i-1}$ である。添字は4を法として読む。
+降下の規約 $[f({}^\sigma f)^{-1}]=[N]^{\chi(\sigma)}$ より
+$\sigma$ は $F_i$ の直線を $F_{i-\chi(\sigma)}$ の直線に移す。
+$X$ は $k$ 上にあるので、固有値に対しても同じ置換を得る。
+\end{proof}
+
+\begin{theorem}[二回の平方判定と比較行列の復元]\label{thm:eighth-two-squares}
+同じ $j$ の二入力 $R,R'$ を取る。線型代数と高々二回の平方判定により、
+$k$ 上の添字付き同型および通常同型を順に決定できる。
+肯定の場合は対応する平方根を用いて実際の比較行列を得る。
+添字付き同型を与える最小拡大の次数は高々2、
+通常同型を与える最小拡大の次数は高々4である。両上限は同じ有理入力対で達する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:eighth-character-polynomial}と同じ $\mathcal D,\mathcal L$ を
+二入力の間で作る。比較直線の基底に移ると $U$ は直線を巡回させるので、
+\[
+                      S\in\mathcal L,\qquad SU=-US
+\]
+は一次元の線型解空間を持つ。非零解の対角成分は順に $a,-a,a,-a$ なので
+$S^2=dI,\ d=a^2\in k^\times$ となる。二入力の基準への比較を $f,g$ とすると、
+比較直線は $g^{-1}N^i f$ の直線である。
+従ってそれらへのGalois作用は二指標の差による巡回作用である。
+$d$ が平方であることは偶奇の二組がそれぞれ保存されることに等しく、
+系\ref{cor:eighth-indexed-forms}から添字付き同型と同値となる。
+
+$d$ が平方の場合、またはその平方根を添加した後、
+$P=\ker(S-\sqrt d\,I)$ を取る。この二平面には二本の比較直線があり、
+$\mathcal L$ の制限はそれらで対角となる二次元の行列環である。
+非スカラーの制限を選び、その跡の半分を引いたものを $Y$ とする。
+$Y^2=cI_P,\ c=-\det Y\ne0$ である。
+$c$ が平方なら二本の比較直線は個々に定義され、逆も成り立つ。
+もう一方の平面は $U$ で移り合うため、そちらだけに有理な比較がある場合もない。
+従ってこれが通常同型の判定であり、平方の場合は
+$\ker(Y-\sqrt c\,I_P)$ の非零元が所要の行列となる。
+二つの体はそれぞれ指標差の偶奇と指標差自体の核に対応するので、
+同型を実現する任意の代数拡大に含まれる。命題\ref{prop:eighth-cyclotomic}の
+同じ $j$ で $e=0,1$ を比較すると、差の指標の像は位数4である。
+従って添字付きで次数2、通常で次数4を同時に要する。
+
+\paragraph{第一段階だけが通る場合の二枠}
+$P$ は代数閉包上で $F_0,(\nu')^2 F_0$ の形の二本で張られる。
+ここで $F_0$ はそのうちの一つの通常比較である。
+従って $P$ の任意の可逆元は添字付き比較の第一枠となる。
+実際、$bI+b'(\nu')^2$ の可逆なものは、目標を基準表示で見れば
+定理\ref{thm:split-eighth-norm}のトーラスに入る。
+$P$ の基底 $A,B$ で $\det(A+tB)$ は非零多項式なので $t=0,\ldots,4$ で足りる。
+選んだ第一枠を $F$ とし、$(F\otimes F')R\subset R'$ を $F'$ について線型に解く。
+解空間には可逆行列があり、射影的に一意である。実際、
+定理\ref{thm:universal-edge-extension}で四窓に移り、
+定理\ref{thm:split-eighth-norm}の安定群は第一枠で忠実である。
+可逆な解は開集合をなすので解空間は直線であり、非零元を一つ取ればよい。
+\end{proof}
+
+\begin{corollary}[固定次元の異なる入力]\label{cor:eighth-switch}
+二入力の $j$ が異なるときも、線型代数と一回の平方判定で添字付き同型を決め、
+肯定の場合はその平方根を用いて二枠を復元できる。
+\end{corollary}
+\begin{proof}
+通常同型は定理\ref{thm:eighth-graded-forms}により不可能である。
+第一入力 $R$ を同じ $j$ の基準表示に比較する定理\ref{thm:eighth-character-polynomial}の
+$\mathcal D$ を使う。もう一方の基準表示の関係を $R_{2-j}$ とし、
+$V$ の $k$ 上の基底を $E_a$ とする。次の線型系で新しい関係空間を作る。
+\[
+ R^\dagger=\left\{v\in k^4\otimes k^4:
+       \sum_{a,b}C_{ab}(E_a\otimes E_b)v\in R_{2-j}
+                                      \quad(C\in\mathcal D)\right\}.
+\]
+代数閉包上では四つの比較 $N^i f$ のテンソル平方での逆像の交わりである。
+$N$ は $R_{2-j}$ も保つから四つの逆像は同じであり、
+$R^\dagger=(f^{-1}\otimes f^{-1})R_{2-j}$ となる。
+従ってこれは $k$ 上で定義された六平面で、線型中山と指標は元と同じである。
+
+さらに基準の両表示の間には第一枠が恒等の添字付き比較がある。
+実際、第二枠に $G_{2-j}^{-1}G_j$ を用いればよい。
+移送後も第一枠は恒等であり、前定理の射影一意性から第二枠は $k$ 上に取れる。
+そこで $R^\dagger$ と第二入力に定理\ref{thm:eighth-two-squares}を適用して
+得た第一枠は、そのまま元の二入力の間で使える。
+第二枠の線型系だけを元の二入力で解けばよい。
+\end{proof}
+
+\paragraph{検算}
+\path{computations/eighth_comparison.py} は有理数上で $p,q$、二つの平方判定、
+比較枠の計算を行う。\path{computations/verify_eighth_comparison.py} は二次式の符号と
+三次式の空間を検査し、命題\ref{prop:eighth-cyclotomic}の入力について、
+巡回の向きを $\zeta\mapsto\zeta^3$ と直接照合する。
+二つの通常型の全順序対と四つの指標差では、復元した行列を元の関係空間に作用させる。
