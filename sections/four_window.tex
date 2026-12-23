@@ -318,6 +318,17 @@ $(g_i\otimes g_{i+1})R_i^B=R_{i+p}^D$ は代表の倍率によらず、
 $B\simeq D(p)$ を得る。
 \end{proof}
 
+\paragraph{形式化した線型代数の範囲。}
+\path{lean/FourWindow/Proportionality.lean} の \texttt{projectiveFour} は
+隣り合う二直線の保存から非零倍率を取り出し、巡回と縮約を経て
+式\eqref{eq:projective-four-proportionality}を与える。
+\path{lean/FourWindow.lean} の \texttt{ofPerfect} は
+三次交叉の基底と埋込み、二つの完全な縮約 $L_i,U_i$ を入力とし、
+第五位置を $L_iU_i^{-1}$ で戻して両縮約を一致させる。
+\texttt{fourFactors} はこの標準座標で生成元の巡回と全三因子の双対からの全射性も導き、
+五つの写像のうち両端が比例することを示す。
+解消からの完全性、最上直線の構成とその保存、商代数への逆構成は本文で証明した部分である。
+
 \begin{theorem}[裸の周期性の有限判定]\label{thm:finite-period-test}
 Frobenius標準四窓$(R_0,R_1,R_2,R_3)$に対して$C\simeq C(p)$であることは、
 四つの可逆写像$g_i:V_i\to V_{i+p}$が

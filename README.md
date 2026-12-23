@@ -71,11 +71,11 @@ python3 scripts/research_context.py task as4-component-complement
 | 出典 | [台帳](research/BASELINE.md)・[検算](research/guides/as4-primitive-replay.md) |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文の証明・自己点検・厳密計算・組版・独立監査を区別します。直接証明と固定出典の検証範囲は [validation](research/validation.json) が正本です。[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。[Stafford表示のAS性と一様開](sections/stafford_elliptic_marks.tex)は内部証明済みです。原典Theorem 0.4の一次照合、全旧証明監査、形式証明、新規性確定は未了です。
+本文の証明・自己点検・厳密計算・組版・独立監査を区別します。直接証明と固定出典の検証範囲は [validation](research/validation.json) が正本です。[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。[Stafford表示のAS性と一様開](sections/stafford_elliptic_marks.tex)は内部証明済みです。原典Theorem 0.4の一次照合、全証明の監査・形式化、新規性確定は未了です。
 
 ## 再現
 
-すべてリポジトリのルートで実行します。Pythonの依存は [requirements-symbolic.txt](requirements-symbolic.txt)、環境の説明は [Cloud環境](docs/cloud_codex_ja.md) にあります。
+射影四周期性の[Lean検証](lean/README.md)。以下はリポジトリ直下で実行します。Pythonの依存は [requirements-symbolic.txt](requirements-symbolic.txt)、環境の説明は [Cloud環境](docs/cloud_codex_ja.md) にあります。
 
 ```sh
 python3 -m pip install -r requirements-symbolic.txt

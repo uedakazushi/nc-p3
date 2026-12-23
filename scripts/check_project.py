@@ -9,6 +9,8 @@ from research_index import ResearchIndex
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     'README.md', 'AGENTS.md', 'START_CODEX_ja.md', 'papers/nc-p3.tex',
+    'lean/README.md', 'lean/lean-toolchain', 'lean/lakefile.toml', 'lean/lake-manifest.json',
+    'lean/FourWindow/Proportionality.lean', 'lean/FourWindow.lean', 'lean/Audit.lean',
     'sections/elliptic_ore_family.tex', 'sections/ore_complete.tex',
     'sections/isogeny_invariant.tex', 'sections/nonore_family.tex',
     'sections/nonore_period_two.tex',
@@ -108,7 +110,8 @@ try:
     if state['next_task_id'] not in ids:
         errors.append('next task not present')
     for path in ROOT.rglob('*.json'):
-        if 'build' not in path.parts:
+        # Lake dependencies include third-party JSONC. Still check lean/lake-manifest.json.
+        if 'build' not in path.parts and not path.is_relative_to(ROOT / 'lean/.lake'):
             json.loads(path.read_text(encoding='utf-8'))
 except (OSError, ValueError, KeyError) as exc:
     errors.append('JSON/state validation: ' + str(exc))
