@@ -1,6 +1,6 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-12 / 数学版2715・構成第6版。
+2026-12-23 / 数学版2716・構成第6版。
 
 ## 目的と最初の作業
 
@@ -9,7 +9,7 @@
 
 1. 最新mainと作業差分を確認し、他者の変更を保持する。
 2. `research/plan_ja.tex`、`AGENTS.md` を読み、下記で現在の課題を確認する。
-3. STATEを `active` とし、研究を進める。
+3. STATEを `active` とし、4段階の未完箇所から進める。
 
 ```sh
 python3 scripts/research_context.py status
@@ -18,7 +18,7 @@ python3 scripts/research_context.py task as4-component-complement
 ```
 
 AS軌跡の構成可能性を仮定しない被覆証明書・一般点・周期1被覆は `sections/global_component_coverage.tex`。
-Walshを含む射影75次元成分は一般周期4で、周期1のAS量子窓へ成分内で接続する。同成分の全AS点は指数4、四次中心系は自由、点曲線は6次以下。
+Walsh成分は一般周期4で周期1点を含む。詳細は研究方針を参照。
 二成分被覆は sections/finite_two_mark_overlap.tex、標識群は sections/elliptic_mark_groups.tex。
 
 正則性は regularity_inputs.tex、商は ore_projective_quotient.tex。四重直線商は fourfold_line_classes。

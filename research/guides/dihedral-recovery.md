@@ -213,7 +213,6 @@ context_only={
     'eq:global-coverage-bar-opens',
     'eq:marked-completion-commutators',
     'eq:marked-completion-tensor',
-    'eq:nakayama-pair',
     'eq:nine-family',
     'eq:nine-quadratics',
     'eq:nonore-five',
@@ -221,6 +220,7 @@ context_only={
     'eq:triangle-pbw-seven-family',
     'ex:central-pbw-twelve-sharp',
 }
+assert owner['eq:nakayama-pair']=='thm:canonical-four'
 def check_network(r,preview,context_only):
     used=set()
 

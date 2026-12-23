@@ -5,26 +5,30 @@
   "results": [
     {
       "id": "PERIOD4",
-      "claim": "Standard 14641 objects have canonical Frobenius 4-periodicity; geometric isomorphism classes do not depend on the trace choice.",
-      "proof": "papers/nc-p3.tex:thm:canonical-four",
-      "status": "proof_written"
+      "claim": "Contraction against the common length-three space compares consecutive top lines, giving the natural projective four-shift. Linear lifts from traces equal the inverse dual Nakayama shifts and are scalar-conjugate.",
+      "proof": "sections/four_window.tex:thm:canonical-four",
+      "status": "proof_written",
+      "dependencies": [
+        "INDEXED-CHAIN-PAIRING",
+        "sections/four_window.tex:prop:period-relations"
+      ]
     },
     {
       "id": "FOUR-WINDOW",
       "claim": "Marked four-periodic quadratic presentations form the four-window GL4^4 action groupoid.",
-      "proof": "papers/nc-p3.tex:thm:four-window",
+      "proof": "sections/four_window.tex:thm:four-window",
       "status": "proof_written"
     },
     {
       "id": "CANONICAL-MATRIX",
       "claim": "Canonical marking is P_i^T=Q_i with suitable traces.",
-      "proof": "papers/nc-p3.tex:prop:canonical-matrix",
+      "proof": "sections/four_window.tex:prop:canonical-matrix",
       "status": "proof_written"
     },
     {
       "id": "FINITE-FROBENIUS",
       "claim": "Frobenius can be checked in degrees 0..5; this alone does not imply Koszulity.",
-      "proof": "papers/nc-p3.tex:prop:finite-frobenius",
+      "proof": "sections/four_window.tex:prop:finite-frobenius",
       "status": "proof_written"
     },
     {
@@ -34,11 +38,12 @@
       "status": "proof_written",
       "dependencies": [
         "PERIOD4",
-        "sections/four_window.tex:prop:period-relations"
+        "sections/four_window.tex:prop:period-relations",
+        "sections/four_window.tex:lem:all-isom-projective-four"
       ],
       "dependency_review": {
-        "date": "2026-12-07",
-        "scope": "Selected internal proof inputs located in the cited TeX. Completeness, cited external literature and proofs of the inputs were not audited."
+        "date": "2026-12-23",
+        "scope": "Both contraction and scalar-conjugation arguments. The reverse construction uses all four edges."
       }
     },
     {
@@ -57,7 +62,7 @@
     {
       "id": "FINITE-ISOM",
       "claim": "The same finite format tests indexed isomorphism of two certified standard AS objects.",
-      "proof": "papers/nc-p3.tex:cor:finite-isom-test",
+      "proof": "sections/four_window.tex:cor:finite-isom-test",
       "status": "proof_written"
     },
     {
@@ -104,8 +109,13 @@
     {
       "id": "FROBENIUS-TENSOR",
       "claim": "Canonical finite-Frobenius four windows are equivalent to projective 4-tensors with single-factor ranks four, adjacent-pair ranks six and W3/W4 dimensions four/one; Koszul/AS remains an extra condition.",
-      "proof": "papers/nc-p3.tex:thm:frobenius-tensor-reconstruction",
-      "status": "proof_written"
+      "proof": "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+      "status": "proof_written",
+      "dependencies": [
+        "sections/frobenius_tensor.tex:prop:frobenius-degree-four",
+        "sections/four_window.tex:cor:canonical-slice",
+        "PERIOD4"
+      ]
     },
     {
       "id": "OPPOSITE-RANK-SPLIT",
@@ -225,8 +235,8 @@
         "sections/four_window.tex:prop:period-relations"
       ],
       "dependency_review": {
-        "date": "2026-12-11",
-        "scope": "Selected original proof reread. Metadata corrected from finite to finite-type; no finiteness of the general group is claimed. The original theorem and positive-dimensional torus applications are unchanged."
+        "date": "2026-12-23",
+        "scope": "Consecutive top lines, common contraction and projective periodicity, all scalar lifts and the polynomial example. No prescribed fourth power or closed-orbit restriction."
       }
     },
     {

@@ -1,8 +1,8 @@
 # 四窓の鎖双対と任意基底での族の復元
 
-[主原稿](../../sections/indexed_family_duality.tex)。[有限四窓](../../sections/four_window.tex)と[テンソル復元](../../sections/frobenius_tensor.tex)の確認順を記す。
+[体上の鎖双対と有限四窓](../../sections/four_window.tex) → [テンソル復元](../../sections/frobenius_tensor.tex) → [任意基底の族](../../sections/indexed_family_duality.tex)の順に確認する。
 
-1. thm:four-window は四移動を指定した群oidである。標準型で四移動を作る前提は prop:indexed-chain-pairing の右解消の双対から得る。右解消で末字、左解消で初字を掛けるため双対文字の順は反転させない。
+1. thm:four-window は四移動を指定した群oidである。標準型で四移動を作る前提は prop:indexed-chain-pairing の右解消の双対から得る。右解消で末字、左解消で初字を掛けるため双対文字の順は反転させない。双対微分の位置 j から j+1 へは V_j の基底を使う。
 2. thm:canonical-four の跡の比は始点を分子に置く。頂点スカラーは四剰余類ごとに正負の向きへ解く。prop:canonical-matrix は局所中山写像の列を未知数にすると転置した第一対合が第二対合と未知行列の積になる。cor:canonical-slice の結論は体上の同型類についてである。
 3. prop:finite-frobenius は双対の次数五から先の消滅を生成性で導く。prop:frobenius-degree-four は次数五の二通りの切断と一因子階数四からその仮定を短縮する。thm:frobenius-tensor-reconstruction では回転した四本が三次と四次の全交叉を生成することを次元で照合する。全次数の正則性は別の証明義務として残す。
 4. 族では切断の真の階数と基底変更を確認し、局所分裂で商の各次数が局所自由であることを示す。一次束の同型に現れる比は最上交叉の次の位置を分子に取る。体上で幾何学的同型類を判定するときは消える選択も全自己同型群には残る。
