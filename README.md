@@ -18,7 +18,7 @@ python3 scripts/research_context.py task GLOBAL-005
 python3 scripts/research_context.py task as4-component-complement
 ```
 
-[STATE](research/STATE.json) と課題カードから必要な依存だけを取得します。
+[STATE](research/STATE.json) と課題カードで依存を確認します。[四窓の射影周期性と Lean 証明](lean/README.md)。
 
 ## 研究対象と完成条件
 

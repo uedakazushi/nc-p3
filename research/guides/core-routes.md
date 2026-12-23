@@ -204,11 +204,11 @@
 
 [対称完全交叉の二ブロックでの全局所環](clifford-two-block-ring.md)で偏極差と混合障害を検算する。
 
-[有限辺の証明と二つの接平面](finite-tangent-reduction.md)で経路3の二つの参照を局所証明に置き換える。
+[有限辺の証明と二つの接平面](finite-tangent-reduction.md)で固定接平面の二つの入力を局所証明に置き換える別証を検証する。
 
-[十九次の排除と頂点からの評価](finite-vertex-polar.md)で平方イデアルと頂点評価の議論を追う。
+[十九次の排除と頂点からの評価](finite-vertex-polar.md)で余因子曲線に対する平方イデアルと頂点評価の議論を追う。経路3ではこの排除を使わない。
 
-[有限辺の全印と曲線の交叉長](finite-curve-contact.md)で十印の二次評価を置き換えた有限辺の経路を検証する。
+[有限辺の全印と曲線の交叉長](finite-curve-contact.md)で長さ十の二次評価の別証を検証する。
 
 [有限辺の余因子の共通平面の排除](finite-cofactor-plane-exclusion.md)で特殊点での平面排除を検査する。
 
@@ -276,7 +276,7 @@
   逆に二切断が定階数6の段階で [片側の評価](../../sections/one_sided_cubic_test.tex) から両側の評価と同じ点スキームを得る。相対版では七次小行列式の消滅を剰余体だけで確認してはならない。
 * **正次元の辺**では [2](../../sections/positive_rank_recognition.tex) の十分性を有限Frobeniusの仮定から使う。曲線の印を除いた後、五次は整局所完全交叉、六次は低次の印、七次は三文字の交換子で処理する。
   [復元前の判定](../../sections/graph_cubic_automatic.tex) では先にグラフと三次・四次交差を確立する。
-* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は [二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。[八次の対合と十二次の復元](finite-trace-pairing.md)は薄い単純を一つ選んで使う。[薄い基点](finite-thin.md)の排除には小さい表現の特殊化を使う。[四次の跡](finite-trace.md)から薄い中心指標の線型包を決める。[有限部全体の二成分](finite-ambient.md)では全次数判定前に被覆を得る。[共通三割線の排除](opposite-trisecant.md)で曲線状の印の四式を直接扱える。[長さ三の印](long-site-ranks.md)では階数を線型空間の次元に帰着する。
+* **四辺有限**では、既にASなら [3](../../sections/finite_two_mark_overlap.tex) により候補は二成分。一般化では各次数のbar開条件を個別に使う。一般点で反対同定のある場合とない場合を分ける。後者は[接平面による次元上界](finite-tangent-pencil.md)から全局所環の曲線状性を得る。[同じ長さ三の切断の排除](finite-principal-trisecant.md)を経て、[二十点の被約性](../../sections/finite_generic_reduced.tex) と二標識が主要な検証対象である。[八次の対合と十二次の復元](finite-trace-pairing.md)は薄い単純を一つ選んで使う。[薄い基点](finite-thin.md)の排除には小さい表現の特殊化を使う。[四次の跡](finite-trace.md)から薄い中心指標の線型包を決める。[有限部全体の二成分](finite-ambient.md)では全次数判定前に被覆を得る。[共通三割線の排除](opposite-trisecant.md)で曲線状の印の四式を直接扱える。[長さ三の印](long-site-ranks.md)では階数を線型空間の次元に帰着する。
   [4](../../sections/finite_rank_recognition.tex) の両対称の分岐と四次中心切断で有限判定を得る。[順次正規四元の判定](normal-three-coefficients.md)は次数が異なる場合にも使える。
   [5](../../sections/positive_rank_recognition.tex) は二領域の合成、[6](../../sections/global_as_orbits.tex) は別の認識式と開性を与える。[両対称化できる枝](reflection-short-paths.md)では長さ13、四辺有限なら長さ11の単独判定がある。[軸を持つ窓と四因子](axis-growth-dichotomy.md)では長さ18だけで足りる。[五中心の条件下でのbar検査](five-central-bar.md)は内部次数51まで。これらの打切りを全窓には用いない。 [直線ファイバーの中心の有限性](rectangle-paths.md)は長さ9、16、41、49で保証できる。 同じ四長で[正次元辺の全判定](positive-four-lengths.md)ができる。四辺有限で二軸がないときは[一始点の行列式](central-homotopy-determinant.md)でもよい。低次の準備を含めて長さ6までで済む。 [八次中心と純性](octic-trace-purity.md)により、内部次数14までの双対bar検査を通る有限Walshの非AS点は非AS因子に限る。 [十六表示](homotopy-sixteen-modules.md)では、各剰余での方向判定と像の特異点の検出を扱う。
 
@@ -307,7 +307,8 @@
 
 [二十五入口の検査](dihedral-recovery.md) 末尾のPython本体に次を続け、同じ環境で実行する。
 末尾の各行は入口番号、ラベル、到達節点数、辺数、到達した他の入口番号を示す。
-各入口を含め、同じ節点は一度だけ数える。
+各入口を含め、同じ節点は一度だけ数える。ここで使うのは二十五入口から作った edges である。
+[本文全体の参照網](manuscript-links.md)の alldag は無標識の主張と端点も含む。例えば入口3はここでは892節点、全体の網では912節点となる。変更前後の比較には後者を使う。
 参照先でどの結論だけを使うかによって実際に必要な証明範囲はさらに狭くなる。
 検査は同ガイドに定義した辺の到達可能性に限る。暗黙の依存の網羅、各補題の真偽、外部出典の再証明は含まない。
 
@@ -345,23 +346,25 @@ assert {key[9],key[11],key[12]} <= closure(key[13])
 assert 'thm:main-regular-specialization' in edges['thm:quintic-only-walsh']
 assert 'thm:relative-raw-point-graph' in edges['thm:raw-positive-automatic']
 assert 'cor:raw-tensor-recognition' not in closure(key[7])
+assert {'cor:finite-tangent-direct','thm:principal-trisecant'} <= closure(key[3])
+assert not {'thm:finite-nineteen-excluded','thm:finite-generic-edge-stabilizer'} & closure(key[13])
 print('PASS routes')
 ```
 
 ```
-key 0 thm:frobenius-tensor-reconstruction 7 6 []
-key 1 thm:all-as-semistable 223 412 [0]
-key 2 thm:positive-rank-recognition 312 626 [0, 1]
-key 3 lem:finite-pair-direct 1762 5121 [0, 1]
-key 4 thm:finite-rank-recognition 1773 5160 [0, 1, 3]
-key 5 cor:all-rank-recognition 1805 5260 [0, 1, 2, 3, 4]
-key 6 thm:global-as-recognition 1807 5270 [0, 1, 2, 3, 4, 5]
-key 7 thm:seventeen-global-cover 1902 5678 [0, 1, 2, 3]
-key 8 thm:global-indexed-parameters 1811 5279 [0, 1, 2, 3, 4, 5, 6]
-key 9 cor:global-graded-parameters 1812 5282 [0, 1, 2, 3, 4, 5, 6, 8]
-key 10 thm:global-component-parameters 1921 5761 [0, 1, 2, 3, 4, 5, 6, 7, 8]
-key 11 thm:exact-support-periods 2058 6532 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 12 cor:sixty-four-closures 2055 6511 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
-key 13 thm:class-coordinates 2123 6800 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+key 0 thm:frobenius-tensor-reconstruction 9 10 []
+key 1 thm:all-as-semistable 225 416 [0]
+key 2 thm:positive-rank-recognition 314 632 [0, 1]
+key 3 lem:finite-pair-direct 892 2503 [0, 1]
+key 4 thm:finite-rank-recognition 1203 3383 [0, 1, 3]
+key 5 cor:all-rank-recognition 1251 3532 [0, 1, 2, 3, 4]
+key 6 thm:global-as-recognition 1253 3542 [0, 1, 2, 3, 4, 5]
+key 7 thm:seventeen-global-cover 1545 4640 [0, 1, 2, 3]
+key 8 thm:global-indexed-parameters 1257 3552 [0, 1, 2, 3, 4, 5, 6]
+key 9 cor:global-graded-parameters 1258 3555 [0, 1, 2, 3, 4, 5, 6, 8]
+key 10 thm:global-component-parameters 1564 4724 [0, 1, 2, 3, 4, 5, 6, 7, 8]
+key 11 thm:exact-support-periods 1706 5509 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 12 cor:sixty-four-closures 1703 5488 [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
+key 13 thm:class-coordinates 1771 5777 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 PASS routes
 ```

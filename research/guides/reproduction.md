@@ -1,6 +1,6 @@
 # 対象を選ぶ再現ガイド
 
-2026-12-08 / 現行版。
+2026-12-23 / 現行版。
 
 研究の実行状態は `research/STATE.json` に従う。コマンドの記載は実行済み・数学的検証済みを意味しない。全検算を毎回の起動条件にせず、対象の主張・入力・仮定に関係するものを選ぶ。
 
@@ -696,6 +696,42 @@ quartic_plane_test は呼出元を実行する。Bell の固定出典入力は�
 ```sh
 python3 scripts/replay_classification.py --extended --bind-sources --workers 3 --run /tmp/nc-p3-expanded
 python3 scripts/check_classification_replay.py --extended --bind-sources /tmp/nc-p3-expanded
+```
+
+四辺有限の被覆とWalsh交叉に関する選択検算だけを再現する場合は、[検証台帳](../validation.json)の
+`current_plan.selected_execution` を使う。`current_checks` の二つの検算一覧と追加指定の和から
+拡張計画にある群を選ぶ。未作成の保存先なら実行し、既存なら記録だけを照合する。
+43群43コマンド、入力2,446ファイルが対象で、上の全群の検査とは範囲が異なる。
+各ログは実行終了時の値と照合する。最後の行は元の検証台帳と今回のログ等の一致を示す。
+異なる場合は環境・出力の差を調べる。計算の適用範囲は別に証明と照合する。
+
+```sh
+PYTHONPATH=scripts python3 -P - /tmp/nc-p3-four-steps <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+from check_classification_replay import check, digest
+from replay_classification import ROOT, ROOTS, review_plan
+import replay_inputs
+v = json.loads((ROOT / 'research/validation.json').read_text())
+sel = v['current_plan']['selected_execution']
+groups = set(sel['additional_groups'])
+for entry in v['current_checks']:
+    groups.update('verify_' + name for name in entry.get('names', []))
+full = review_plan(ROOTS, extended=True)
+plan = {k: full[k] for k in sorted(groups & full.keys())}
+assert digest(plan) == sel['plan_sha256']
+out = Path(sys.argv[1])
+if not out.exists():
+    subprocess.run([sys.executable, 'scripts/replay_classification.py',
+                    '--extended', '--bind-sources', '--workers', '2', '--run', str(out),
+                    *[a for k in plan for a in ('--only', k)]], check=True)
+result = check(plan, [out])
+bound = replay_inputs.compare(ROOT, [out])
+assert all(result[k] == sel[k] for k in ('groups', 'commands', 'plan_sha256'))
+assert all(bound[k] == sel['binding'][k] for k in ('files', 'inputs_sha256'))
+print(result['groups'], result['commands'], bound['files'])
+print('same record:', bound['records_sha256'] == sel['binding']['records_sha256'])
+PY
 ```
 
 数学版2406では[固定接平面の三次式](fixed-cubics.md)から重みの検査が加わり、拡張計画は632群634命令になった。追加の一群は `--extended --only verify_edge_weight_fan --bind-sources --workers 1` で実行し、以前の全記録と合わせて入力・出力を再照合した。主計画は502群504命令である。

@@ -19,7 +19,7 @@ python3 scripts/replay_classification.py --extended --only verify_long_site_smal
 ```
 
 二証明の参照差は次で調べる。台帳と明示参照からのコマンド比較であり、関数の再利用や暗黙の依存は別に確認する。
-数学版2461で従来経路だけにある実行群は long_site の sides, minus, ratio, corner の四つ、別証明だけにあるのは square, small, sextic の三つである。
+従来経路は189群、別証明は188群である。従来経路だけにある実行群は long_site の sides, minus, ratio, corner の四つ、別証明だけにあるのは square, small, sextic の三つである。
 
 ```sh
 PYTHONPATH=scripts python3 -P - <<'PY'

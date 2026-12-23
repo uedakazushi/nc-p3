@@ -9,7 +9,7 @@
 
 1. 最新mainと作業差分を確認し、他者の変更を保持する。
 2. `research/plan_ja.tex`、`AGENTS.md` を読み、下記で現在の課題を確認する。
-3. STATEを `active` とし、4段階の未完箇所から進める。
+3. 四段階と総合検証は完了。次の指示を確認し、完了済みの作業を繰り返さない。
 
 ```sh
 python3 scripts/research_context.py status
@@ -56,7 +56,7 @@ as4は `research/BASELINE.md` の固定commit・path・labelから選択的に�
 証明記載・点検・計算・形式証明・組版・保存を区別し、実施結果をvalidationへ記録する。
 Stafford原典Theorem 0.4の未確認入力を既知扱いしない。
 
-停止指示と実際の実行枠・アクセス制約を尊重し、完了後は次の具体的命題へ進む。
+停止指示、AGENTSの終了条件、実行枠・アクセス制約を尊重する。
 15〜30分を目安に必要な検査を行い、通常コミットでmainへ保存する。
 対象repoの保存を確認してから共有hub、植田側では個人hubを更新し、各反映を読み戻す。
 force push・PR・GitHub Actionsの追加や起動は行わない。詳細な保存規則はAGENTSに従う。

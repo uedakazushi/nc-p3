@@ -1,6 +1,6 @@
 # 十九次の排除と頂点からの評価
 
-[主原稿](../../sections/finite_vertex_polar.tex)。[有限辺の被覆](finite-tangent-reduction.md)に現れる thm:finite-nineteen-excluded の検査。五次鉛筆の共通因子の既約性が得られれば、三次評価と長さ三以下の直線切断で行列式が錐になる。行列自体に対する lem:finite-nineteen-inverse は維持する。末尾の lem:finite-nineteen-vertex はこの節の系で置き換えられる。三つの二次式に共通の頂点があるので、方向の長さ三のスキームを一点ずつ濾過すれば足りる。一般の二次式を扱う lem:finite-ten-nonreduced は thm:finite-nine-cofactors と thm:finite-cofactor-product には残る。
+[主原稿](../../sections/finite_vertex_polar.tex)。[次数19の余因子曲線を除く定理](../../sections/finite_nineteen_hilbert_burch.tex) thm:finite-nineteen-excluded の検査。[四辺有限の直接被覆](finite-principal-trisecant.md)ではこの定理を使わない。五次鉛筆の共通因子の既約性が得られれば、三次評価と長さ三以下の直線切断で行列式が錐になる。行列自体に対する lem:finite-nineteen-inverse は維持する。末尾の lem:finite-nineteen-vertex はこの節の系で置き換えられる。三つの二次式に共通の頂点があるので、方向の長さ三のスキームを一点ずつ濾過すれば足りる。一般の二次式を扱う lem:finite-ten-nonreduced は thm:finite-nine-cofactors と thm:finite-cofactor-product には残る。
 
 Python 3 と SymPy で直線 x=y=0 と三つの局所完全交叉を有理数上で検算する。出力は元の商の次元、平方商の次元、平方商での直線の二式の共通核次元、その元の商への像の次元である。一般の包含は原稿の Tor 計算による。
 
