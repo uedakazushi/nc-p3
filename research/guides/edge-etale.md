@@ -43,4 +43,4 @@ python3 computations/verify_edge_etale.py
 python3 -m unittest discover -s tests -p 'test_edge_etale.py'
 ```
 
-通常の検算は全 60 式、二つの行列式、第一行列から根を戻せることを有理係数の有限代数で検査する。`python3 computations/verify_edge_etale.py --large` ではさらに既存の[巡回五次の完全交叉](../../sections/four_cycle_quantum_component_germs.tex)の s = 16 と −16/9 で各 120 個の射影自己同型を照合する。両方で既約因子の次数は 1, 4, 5, 5, 5, 10, 10, 20, 20, 20, 20 となる。個別入力の検算と全母数の分類は区別する。
+通常の検算は全 60 式、二つの行列式、第一行列から根を戻せることを有理係数の有限代数で検査する。`python3 computations/verify_edge_etale.py --large` ではさらに既存の[巡回五次の完全交叉](../../sections/four_cycle_quantum_component_germs.tex)の s = 16 と −16/9 で各 120 個の射影自己同型を照合する。両方で既約因子の次数は 1, 4, 5, 5, 5, 10, 10, 20, 20, 20, 20 となる。[全母数での証明と逆判定](cyclic-five.md)も参照。

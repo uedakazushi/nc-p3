@@ -1,32 +1,36 @@
 {
   "schema_version": 3,
   "date": "2026-12-24",
-  "mathematical_version": 2747,
+  "mathematical_version": 2748,
   "organization_revision": 6,
-  "scope": "任意の有限射影安定群で一辺から全同型を一変数に表示し、各定義体を復元。二位置の倍率を有限代数の三つの斉次部分で除く。対称化が一意なら二部分で足りる。",
+  "scope": "対称化できるAS辺で有限射影安定群の位数が5で割れるものを全分類。一つの母数と二例外で全同型、通常表示と持上げを記述し、有理係数の六関係から判定・復元。合流点と二重点の分岐も決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "任意の有限射影安定群で一辺から全同型を一変数に表示し、各定義体を復元。二位置の倍率を有限代数の三つの斉次部分で除く。対称化が一意なら二部分で足りる。"
+    "note": "対称化できるAS辺で有限射影安定群の位数が5で割れるものを全分類。一つの母数と二例外で全同型、通常表示と持上げを記述し、有理係数の六関係から判定・復元。合流点と二重点の分岐も決定。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/edge_etale.tex:thm:edge-etale",
-      "sections/edge_etale.tex:lem:edge-etale-symmetry"
+      "sections/cyclic_five_classes.tex:prop:cyclic-five-fibers",
+      "sections/cyclic_five_classes.tex:lem:cyclic-five-frame",
+      "sections/cyclic_five_classes.tex:lem:cyclic-five-colors",
+      "sections/cyclic_five_classes.tex:thm:cyclic-five-classes",
+      "sections/cyclic_five_classes.tex:cor:cyclic-five-all",
+      "sections/cyclic_five_classes.tex:prop:cyclic-five-parameter"
     ],
-    "checked": "階数30による有限性、行列式1の持上げの二つの四乗根作用、標準単項式の次数、第一位置による分離と余因子行の選択を点検。対称化と左右独立の倍率の両方で元の六十式、可逆性、根の一意性を有理係数で検査。",
-    "limits": "個別の消去の時間と必要なメモリは入力に依存する。正次元の同型集合では次元の正値を判定。全分類の論証点検と独立監査は未完。"
+    "checked": "合流点での階数と長さ、正規化から六関係への代入、二軌道を識別する補間、射影枠と例外の全群、線型持上げを点検。対称化の一意性と指標ごとの基点なしから逆向きを証明し、全位数5の元で係数比と通常表示の数を照合。",
+    "limits": "母数による分類は代数閉包上。復元された母数が有理数でも有理同型があるとは限らない。全分類の論証点検と独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The one-edge extension theorem and the one-sided linear test in both orientations. Infinitesimal stabilizers in characteristic zero can be exponentiated. A nonempty geometric isomorphism scheme is a translate of the stabilizer.",
-      "On determinant-one lifts the independent scalar fourth roots act freely. The degree-zero summand, two multiplication targets and a separating first-position coordinate give the finite algebra. The adjugate row evaluates all roots projectively.",
-      "Symmetrizer spaces are carried into one another. For invertible lines the second map is determined by the first. Verification uses the whole separable algebra to recover the parameter from the first projective matrix."
+      "The fixed six relations of the cyclic-five complete intersection, the finite-site stability test and component separation for finite symmetric windows. Ordered factors give the degree-twenty normalization.",
+      "The affine action on four different nonzero characters, projective frames of five rank-two forms and exact quadratic interpolation. The two exceptional actions are verified on the four quadrics. Ordinary presentations use conjugacy in the full projective group.",
+      "No pure tensor, the symmetrizer line and universal extension of a single AS edge. Order-five eigenspaces exhaust the base-point-free four-dimensional space of quadrics. Traces and averaging recover the parameter in the finite stabilizer algebra."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +632,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan, universal_edge_extension including edge_corner, edge_spectrum and edge_etale, separate edge_etale extract.",
+    "scope": "Plan, four_cycle_quantum_component_germs including cyclic_five_classes, separate extract with original family.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2745 (4fc11ece), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6245 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font-size and legacy-command warnings remain. SyncTeX gzip checked. This build precedes the correction to the nodal order-two proof. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6294,
-    "current_description": "既存6292件と証明資産を保持。全ての有限射影同型と定義体の復元、対称化での一方の消去を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 6300,
+    "current_description": "既存6294件と証明資産を保持。巡回五次の全母数と逆判定を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2889,8 @@
       ]
     },
     "after": {
-      "nodes": 9449,
-      "edges": 28268,
+      "nodes": 9455,
+      "edges": 28285,
       "sizes": [
         912,
         1274,
@@ -2920,12 +2924,20 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:edge-etale",
-        "lem:edge-etale-symmetry"
+        "prop:cyclic-five-fibers",
+        "lem:cyclic-five-frame",
+        "lem:cyclic-five-colors",
+        "thm:cyclic-five-classes",
+        "cor:cyclic-five-all",
+        "prop:cyclic-five-parameter"
       ],
       "sizes": [
-        1928,
-        1929
+        718,
+        719,
+        720,
+        721,
+        838,
+        1935
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2986,37 +2998,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2747,
+    "version": 2748,
     "results": [
       {
-        "command": "python3 computations/verify_edge_etale.py --large",
+        "command": "python3 computations/verify_cyclic_five_double_point_as.py and python3 computations/verify_cyclic_five_classes.py --recognize",
         "result": "PASS",
-        "scope": "Determinant-one quotient by one or two scalar groups. Compared 5, 6 and 20 projective pairs for symmetric AS edges, independent frame changes, the four conjugate doublet maps and an empty comparison. Also checked 120 projective pairs at each of 16 and -16/9. Checked determinants, sixty equations and separation in the full finite algebra. No extrapolation to other parameters."
+        "scope": "Schur complement, ramification and length twenty at the double sites. Ordered factors on the normalization, all four interpolation identities over the rational function field with fifth roots, both extra generators, anticommutation at -16/9 and the single-site change of basis. All order-five elements give the same parameter in each of the six AS examples. Different bases on the two positions and three excluded inputs also checked."
       },
       {
-        "command": "research/guides/edge-etale.md and research/guides/edge-spectrum.md",
+        "command": "research/guides/cyclic-five.md",
         "result": "PASS",
-        "scope": "Both guides including the test modules with nine and six tests. Compared the positive-dimensional, empty and finite outputs. A trial using a full power basis exceeded the decimal digit limit. The implemented adjugate row keeps a common projective scale. FLINT serialization was also tested above 4500 digits without changing global settings."
+        "scope": "Reproduced the command-line examples for 5/7, the one-site fiber and the excluded value 1. Six tests including the trace filter, absent diagonal, positive-dimensional stabilizer, singular input and both collisions."
       },
       {
         "command": "research/guides/manuscript-links.md, python3 scripts/check_classification_dependencies.py",
         "result": "PASS",
-        "scope": "Acyclic. The theorem and the symmetrizer lemma reach 1928 and 1929 nodes with no flagged results. Eight roots checked, four main closures unchanged. The combined plan for 852 groups is identical. No bulk replay."
+        "scope": "Acyclic. Six new proofs reach 718, 719, 720, 721, 838 and 1935 nodes, none flagged. Eight roots checked, four main closures unchanged. The combined plan for 852 groups is identical. No bulk replay."
       },
       {
         "command": "bash scripts/cloud_preflight.sh --tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 23-page collection with 45 external labels and seven-page extract with three external labels. SyncTeX and visual review of the three summands, determinant lifts and adjugate expression. No unresolved references, missing character or overfull box."
-      },
-      {
-        "command": "python3 research/elliptic_check.py, latexmk papers/elliptic-equivalences.tex, bash scripts/cloud_preflight.sh --tex",
-        "result": "PASS",
-        "scope": "After integrating 08c67719, checked both pencils, determinants, the affine quotient, nodal inversion, period and collision equations and isolated mixed ranks. The separate v1.1 paper compiled to 17 pages. Rebuilt the five-page plan. The two-branch negative node with tangent dimension two is distinct from the pure-square node with tangent dimension three. No category equivalence used as input."
+        "scope": "Five-page plan, 65-page section with 74 external labels and twelve-page extract with ten external labels. SyncTeX streams checked. Visual inspection of the ordered factors, interpolation, two exceptions and extraction. No unresolved references, missing character or overfull box."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py, python3 -m unittest discover -s tests, git diff --check",
         "result": "PASS",
-        "scope": "200 tests with Singular on PATH. No independent audit."
+        "scope": "206 tests with Singular on PATH. No independent audit."
       }
     ]
   }
