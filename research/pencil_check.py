@@ -1,4 +1,4 @@
-"""2026-12-24 v1.0. Exact example for pencil.tex, Python >=3.9, no packages."""
+"""2026-12-24 v1.1. Exact example for pencil.tex, Python >=3.9, no packages."""
 from itertools import product
 
 p = 53
@@ -55,6 +55,8 @@ def tensor(a, b):
 
 
 def value(a):
+    if a is None:
+        return [0, 0, 0, 1]
     x, y = a
     return [1, x, y, x*x % p]
 
@@ -178,6 +180,41 @@ def factor(A, h, R, other, u, g):
     assert (len(basis(lifts)) > rank) == (u == neg(u))
 
 
+def off_diagonal(r, x, y):
+    """Coefficients of r(u_i,y) + r(x,u_{i+1}) for two consecutive arrows."""
+    return ([sum(r[4*i+j]*y[j] for j in range(4)) for i in range(4)] +
+            [sum(r[4*i+j]*x[i] for i in range(4)) for j in range(4)])
+
+
+def point_windows(R, K, t, length):
+    """Upper triangular point actions in finite windows, modulo changes of lifts."""
+    counts = [0, 0, 0]
+    for a, b in product(points, repeat=2):
+        x, y = a, b
+        rows = []
+        gauge = [[0]*(4*length) for _ in range(length+1)]
+        for i in range(length):
+            gauge[i][4*i:4*i+4] = value(y)
+            gauge[i+1][4*i:4*i+4] = [-c for c in value(x)]
+            y = add(y, e)
+            if i < length-1:
+                block = [off_diagonal(r, value(x), value(y)) for r in R]
+                rows.extend([0]*(4*i) + row + [0]*(4*(length-2-i)) for row in block)
+            x = add(x, e)
+        assert not any(sum(c*d for c, d in zip(r, v)) % p for r in rows for v in gauge)
+        lifts = kernel(rows)
+        dim = len(lifts) - len(basis(gauge))
+        assert dim == int(a == b) + 2*int(add(b, t) == a)
+        # On the first pair of arrows test evaluation against the full K.
+        # R already vanishes, so this tests the map to (K/R)^*.
+        values = [off_diagonal(r, value(a), value(add(b, e))) for r in K]
+        evals = [[sum(c*d for c, d in zip(r, v[:8])) for r in values] for v in lifts]
+        assert len(basis(evals)) == 2*int(add(b, t) == a)
+        counts[dim] += 1
+    assert counts == [1520, 40, 40]
+    print(f"{length} arrows: counts by quotient dimension {counts}")
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError("Run without -O to enable the checks")
@@ -219,3 +256,5 @@ if __name__ == '__main__':
             counts[0] += 1
     assert len(lines) == 22 and counts == [32, 4, 4]
     print(f"F_{p}, e={e}, t={t}: {len(lines)} quotients, {counts} (ordinary, jet, switch)")
+    for length in (2, 3, 4):
+        point_windows(R, kernel(graph), t, length)

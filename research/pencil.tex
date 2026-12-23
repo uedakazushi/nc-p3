@@ -22,22 +22,26 @@
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \setlength{\emergencystretch}{1.7em}
-\title{四次元Sklyanin代数の二次曲面束と楕円ヘリックス\\
-\large 二つの射影、分岐点の一次微分、線形行列因子分解}
+\title{四次元Sklyanin代数の無標識アーベル圏と二次曲面束\\
+\large 二つの射影の復元、点の拡大、楕円ヘリックス}
 \author{}
-\date{2026年12月24日\quad 研究ノート v1.0}
+\date{2026年12月24日\quad 研究ノート v1.1}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-楕円正規四次曲線に付随するSklyanin代数について、中心二次式の鉛筆の
+複素数上で $4e\ne0$ とする。四次元Sklyanin代数 $S(E,e)$ の
+構造層も次数シフトも指定しないアーベル圏から、可換・非可換の二次曲面束を
+共通の二重被覆とともに復元する。二つの被覆対合の積が平行移動 $T_{2e}$ であり、
+$(E,2e)$ の同型類が線形アーベル圏同値類を分類する。
+上山の剛性定理を用いる構成に加え、点対象の拡大からの独立な判定を与える。
+中心二次式の鉛筆の
 各点に三次型ヘリックスの偶数部分を対応させる。滑らかな二次曲面では
 三本の次数2の直線束を明示し、特異な四枚では合流する四次元部分空間の
 一次微分が三本の関係を補う。共通の生成空間を持つ商代数の族からは
 全次数で周囲の代数を復元できる。また二行二列の順序付き線形行列因子分解の
 局所同型類を楕円曲線で表し、第一行列の可換行列式と非可換積から
-二つの二次曲面束への写像を得る。その像の滑らかな $(2,2)$ 曲線が
-添字を保つ同型類を決める。特異な中心商を固定すると、対応する余核の
+二つの二次曲面束への写像を得る。特異な中心商を固定すると、対応する余核の
 変形環は次数付き加群でも射影曲面上の層でも双対数環であり、一次自己拡大の
 二乗はもう一つの中心二次式で表され、次数付き特異圏でも非零である。
 \end{abstract}
@@ -81,6 +85,17 @@ $V^{\otimes2}$ 内での関係の等式、分岐での平坦な延長、基底�
 \cite[Thm.~5.6 の証明]{SV} にあり、抽象的な積も同論文の双対性と
 \cite[Prop.~3.5]{MUW} から計算できる。第\ref{sec:deform}節では
 この積を分岐点のパラメータと中心二次式に結び付ける。新規性は未確定である。
+
+\smallskip\noindent
+\textbf{圏からの復元の位置付け。}
+上山のプレプリント \cite[Prop.~2.9, Def.~3.1, Thms.~4.6--4.9]{U}
+は非可換射影三空間のアーベル圏から標準列を一斉移動まで復元する。
+従って本体 \path{sections/sklyanin_four_inputs.tex} の添字保持同型判定を
+使えば、圏同値の必要十分条件は既に従う。本稿の問題はその不変量を
+幾何的に取り出し、二つの射影と各中心商の圏を同時に同定することである。
+定理\ref{th:reconstruct}でこれを実行し、系\ref{cor:equiv}で分類を与える。
+定理\ref{th:points}では剛性定理を使わず点対象の間の拡大から同じ判定を得る。
+本稿の圏同値は $\CC$ 線形、共変とし、一般の導来同値は扱わない。
 
 \section{関係空間を動かす四つの二重被覆}\label{sec:split}
 $H=\OO_E(2[o])$、$M_a=\OO_E([o]+[a])$ と書く。
@@ -189,7 +204,8 @@ $\OO_P(-1)$ のコホモロジーは消え、中央から右への写像は積�
 \end{proof}
 
 この復元は共通の一次空間と積を持つ族からのものである。
-抽象圏の同値類の集合からの復元は主張しない。
+周囲のアーベル圏からは第\ref{sec:reconstruct}節で各位置の積も取り出す。
+個々の商圏の抽象同値類の集合だけを入力とするわけではない。
 
 \section{三次型ヘリックスの偶数部分}\label{sec:cubic}
 各 $z\in E$ に対し、直線束の列を
@@ -421,8 +437,8 @@ $(\iota_0\iota_1)^2\ne1$ となるものの
 $\operatorname{PGL}_2\times\operatorname{PGL}_2$ による軌道。
 \end{enumerate}
 順写像は定理\ref{th:mf}の可換行列式と中心積をこの順で取る。
-これは同型類の主張であり、自己同型群の一致や、標識を忘れた
-アーベル圏の同値類による分類までは含まない。
+ここでは代数の同型類を扱う。自己同値群と二射影の自己同型群の差は
+定理\ref{th:aut}で求める。
 \end{cor}
 \begin{proof}
 本体の \path{sections/sklyanin_four_inputs.tex} の定理
@@ -447,6 +463,320 @@ $2e=t$ を選ぶと仮定から $4e\ne o$ で、定理\ref{th:mf}はこの二つ
 両射影を保つ同型は対合の積を共役するので群同型部分が $t$ を $t'$ に送る。
 これで全射性と単射性が従う。
 \end{proof}
+
+\section{無標識アーベル圏からの復元}\label{sec:reconstruct}
+この節と次節では右加群を用いる。入力を
+$\mathcal C\simeq\operatorname{qgr} S(E,e)$ なる $\CC$ 線形アーベル圏とし、
+同値も、構造層も、シフトも入力には含めない。$\operatorname{qgr}$ は
+有限生成次数付き加群の有限次元加群による商とする。
+ここで二つの鉛筆を復元するとは、順序を付けた二つの射影直線と
+双方へ次数2で写る曲線を同型を除いて作り、さらに第二の各点に
+$\mathcal C$ の充満部分圏を対応させることをいう。
+圏同値に関してこの対応が自然であることも示す。
+
+\begin{lem}[標準列の認識、\cite{U}]\label{lem:standard}
+$\mathbb S$ を $D^b(\mathcal C)$ のSerre関手、$\kappa=\mathbb S^{-1}[3]$ とする。
+これは $\mathcal C$ を保つ。Euler形式を $\chi$ とし、階数を
+\[
+ \operatorname{rk}(X)=
+ \sqrt{\frac{3!}{4^3}\,[n^3]\chi(X,\kappa^n X)}
+\]
+で定める。次の条件で選んだ対象の同型類は標準列全体である。
+\begin{enumerate}
+\item 階数1で、階数零の非零部分対象を持たず、$\chi(X,X)=1$。
+\item 任意の $Y\in\mathcal C$ に対し十分大きな $n$ で
+$\operatorname{Ext}^1(\kappa^n Y,X)=0$。
+\end{enumerate}
+これらの間の非零射の向きから $X_i\simeq\OO(-i)$ と一斉移動を除き番号を付けられる。
+\end{lem}
+\begin{proof}
+\cite[Thm.~0.3]{SS} により $S$ は連結次数付きNoetherian AS正則、
+次元4、Hilbert級数 $(1-s)^{-4}$ である。従って
+\cite[式 (2.14), Prop.~2.9, Def.~2.11, Def.~3.1, Thm.~4.6]{U} が適用できる。
+最後は $\operatorname{Hom}(\OO(-j),\OO(-i))=S_{j-i}$ が $j\ge i$ の
+ときちょうど非零であることによる。任意の圏同値が列を一斉移動まで保つことは
+\cite[Thm.~4.7]{U} である。次数シフト関手自体の一意性は仮定しない。
+\end{proof}
+
+\begin{thm}[二つの鉛筆と中心商の埋め込み]\label{th:reconstruct}
+$\mathcal C$ から自然に、滑らかな種数一曲線 $D$、二つの射影
+\[
+             P_{\rm c}\ \xleftarrow{\ b\ }\ D\
+                    \xrightarrow{\ h\ }\ P_{\rm nc}
+\]
+および $w\in P_{\rm nc}$ ごとの充満部分圏 $\mathcal C_w\subset\mathcal C$
+を復元できる。標準表示では
+\[
+ \begin{aligned}
+ D&=\Pic^2(E),& b(M_z)&=\{\pm z\},& h(M_z)&=[\Omega(z)],\\
+ P_{\rm c}&=\PP\ker(\Sym^2 V\to H^0(L^2)),&
+ P_{\rm nc}&=\PP(W),&\mathcal C_{[f]}&=\operatorname{qgr} S/(f)
+ \end{aligned}
+\]
+となる。最後の等号は制限による本質像を意味する。異なる二枚の交わりは
+$\operatorname{coh} E$ の同じ本質像である。
+\end{thm}
+\begin{proof}
+\textbf{一つの位置での構成。}
+補題\ref{lem:standard}の列を取り、積は合成で
+\[
+ U_i=\operatorname{Hom}(X_{i+1},X_i),\qquad
+ R_i=\ker\big(U_i\otimes U_{i+1}\longrightarrow
+                      \operatorname{Hom}(X_{i+2},X_i)\big)
+\]
+とする。標準表示で各 $U_i=V$、$R_i=R$ となる。
+$R_i$ の双線形零点の一次元成分を $\Gamma_i$ とし、両射影の像を
+$E_i\subset\PP(U_i^\vee)$、$E_{i+1}\subset\PP(U_{i+1}^\vee)$ とする。
+隣接する表示で同じ添字の曲線は一致する。実際、標準表示では
+$\Gamma_i$ は $T_e$ のグラフである \cite{LS}。
+このグラフの同型を $\gamma_i:E_i\to E_{i+1}$ と書き、
+$L_i=\OO_{E_i}(1)$、$D_i=\Pic^2(E_i)$ とする。
+
+第一射影 $b_i$ は $N\in D_i$ に対し $N,L_iN^{-1}$ の切断の
+積行列の可換行列式を取る。値域は $E_i$ を含む通常の二次曲面束である。
+第二射影には次を用いる。
+\[
+ \begin{aligned}
+ K_i&=\ker\big(U_i\otimes U_{i+1}\to
+                  H^0(E_i,L_i\otimes\gamma_i^*L_{i+1})\big),&
+ W_i&=K_i/R_i,\\
+ Z_{i,N}&=\{(x,y)\mid\OO_{E_i}([x]+[\gamma_i^{-1}y])\simeq N\},\\
+ F_{i,N}&=H^0\big((L_i\boxtimes L_{i+1})(-\Gamma_i-Z_{i,N})\big),&
+ h_i(N)&=\im(F_{i,N}\to W_i).
+ \end{aligned}
+\]
+$Z_{i,N}$ はAbel写像のファイバーとして取る。$U_i=H^0(E_i,L_i)$
+は制限による同一視である。標準表示で $N=M_z$ のとき
+$Z_{i,N}$ は $x+y=z+e$ だから補題\ref{lem:split}より
+$\dim W_i=2$、$h_i(N)$ は $[\Omega(z)]$ に等しい直線である。
+一定階数の像なので $h_i$ は $\PP(W_i)$ への射である。
+特に定理\ref{th:mf}の二射影は異なる位置の一次空間を事前に同一視せずに得られる。
+
+\smallskip\noindent
+\textbf{位置の違いを消す操作。}
+$b_i,h_i$ の対合を $\beta_i,\rho_i$ と書く。差
+\[
+ \delta_i=\rho_i(N)\otimes\beta_i(N)^{-1}\in\Pic^0(E_i)
+\]
+は $N$ に依存しない。実際、標準表示で $\beta_i(z)=-z$、
+$\rho_i(z)=-z-t$ だから $\delta_i$ は $-t$ である。そこで
+\[
+  \lambda_i:D_i\longrightarrow D_{i+1},\qquad
+  N\longmapsto(\gamma_i^{-1})^*(N\otimes\delta_i)
+\]
+とする。$T_e^*M_z=M_{z-t}$ より、標準表示では
+$\lambda_i(M_z)=M_z$ である。従って二つの対合と可換で、両標的の間にも
+一意な同型を誘導する。この遷移で同一視したものを $D,P_{\rm c},P_{\rm nc}$
+とする。ここで $\delta_i$ を入れずにグラフだけで移ると、座標が $t$ だけずれる。
+
+代表 $X_i$ の同型の選択の差はスカラーであり、射影化と関係部分空間を
+変えない。列の起点の変更は上記の遷移で吸収される。圏同値は合成を保ち、
+各 $U_i$ の線形同型から逆双対で点の射影同型を、曲線の同型から逆写像の
+引き戻しでPicard多様体の同型を与える。上の操作は全てこれらと可換である。
+これで自然同型な同値は同じ写像を与え、同値の合成も保たれる。
+
+\smallskip\noindent
+\textbf{二次曲面上の対象。}
+$w\in P_{\rm nc}$ を各位置で
+$\ell_i(w)\subset W_i\subset\operatorname{Hom}(X_{i+2},X_i)$
+として表し、次の条件で $\mathcal C_w$ を定義する。
+\[
+  Y\in\mathcal C_w\ \Longleftrightarrow\
+  \operatorname{Hom}(X_i,Y)\otimes\ell_i(w)
+      \xrightarrow{\ \circ\ }\operatorname{Hom}(X_{i+2},Y)
+    \text{ が全ての十分大きな }i\text{ で零}.
+\]
+$Y=\pi M$ とすれば高い次数で $\operatorname{Hom}(X_i,Y)=M_i$
+となり \cite{AZ}、$w=[f]$ での合成は $f$ の右乗法である。
+従ってちょうど高い切断が $S/(f)$ 加群になる条件である。商からの
+制限は完全忠実である。実際、十分高い切断上で $S$ 線形写像と
+$S/(f)$ 線形写像は同じである。二つの異なる直線なら同時消滅は $W$
+全体による消滅であり、$S/(W)$ は楕円曲線の捩れ斉次座標環なので
+\cite[Thm.~1.3, Cor.~1.6]{AV} が適用できる。右加群版は反対環を
+取って得られる。なお本質像が周囲の圏の任意の拡大で閉じるとは主張しない。
+\end{proof}
+
+\begin{cor}[無標識の分類]\label{cor:equiv}
+$4e\ne0,\ 4e'\ne0$ とする。次は同値である。
+\begin{enumerate}
+\item $\operatorname{qgr} S(E,e)\simeq\operatorname{qgr} S(E',e')$。
+\item 順序を付けた二つの鉛筆とその共通の二重被覆が同型である。
+両標的には独立な射影同型を許す。
+\item 群同型 $\alpha:E\xrightarrow{\sim} E'$ で $\alpha(2e)=2e'$ となるものがある。
+\item 二つの $\check S$ が添字を保って同型である。
+\end{enumerate}
+第一項を全次数付き加群の捩れ商 $\operatorname{QGr}$ の同値に替えてもよい。
+従って系\ref{cor:22}の曲線の軌道はそのまま無標識アーベル圏の同値類を分類する。
+\end{cor}
+\begin{proof}
+第一項から第二項は定理\ref{th:reconstruct}、第二項から第四項の同値は
+系\ref{cor:22}による。特に $\beta_i\rho_i$ が $T_t$ を与える。
+添字保持同型から次数付き加群圏の同値が得られ、これは捩れと有限生成性を保つ。
+全加群の商の同値からはNoether対象への制限を取る。
+\end{proof}
+
+
+\begin{thm}[自己同値の作用]\label{th:aut}
+$G$ を $\mathcal C$ の線形アーベル自己同値の自然同型類の群、
+$H=\operatorname{Aut}(E,o)_t$ を $t$ の安定群とする。
+順序付き二射影の自己同型群への作用は非分裂完全列
+\[
+  1\longrightarrow \ZZ\times E[2]\longrightarrow G
+   \longrightarrow E[2]\rtimes H\longrightarrow1
+\]
+を与える。ここで $\ZZ$ は標準表示での次数シフトである。
+\end{thm}
+\begin{proof}
+$F(X_i)\simeq X_{i-c}$ となる $c\in\ZZ$ を取る。
+選んだ同型を使って $U_i\to U_{i-c}$ の逆双対が定める点の写像を
+$u_i$ とすると、系\ref{cor:22}の証明より
+\[
+ u_i(x)=\alpha(x)+a_i,\quad
+ \alpha\in H,\quad a_i=a+i(e-\alpha(e)),\quad a\in E[4].
+\]
+逆に各組 $(c,\alpha,a)$ から各位置の線形持ち上げを取れば、
+関係を保つため、番号を $i\mapsto i-c$ に移す添字付き代数の同型を得る。
+これに沿う加群の移送は所望の自己同値を与える。
+
+この組が同じなら二つの同値は自然同型である。実際、射影変換の一致により
+隣接する射空間での差はスカラーだけで、各 $X_i$ の同一視を両方向に
+再帰的に選び直せば全て消せる。全射空間は隣接射の合成で生成される。
+さらに $Y\mapsto(\operatorname{Hom}(X_i,Y))_{i\in\ZZ}$ は完全忠実である。
+標準表示でこれは商関手の右随伴である切断関手をNoether対象に制限したもの
+\cite{AZ} だからである。従って列上の自然同型は圏全体へ延長する。
+
+$D$ への作用は $N\mapsto(u_i^{-1})^*N$、すなわち
+$z\mapsto\alpha(z)+2a_i=\alpha(z)+2a$ となる。
+二射影の自己同型は両対合と可換な曲線の自己同型と同じで、
+$z\mapsto\alpha(z)+b$ がこれを満たす条件は $2b=0$ かつ $\alpha\in H$ である。
+$2a=b$ を解けば全射性が従う。核では $\alpha=1$、$a\in E[2]$ で
+$u_i$ は位置によらないから、シフトと可換であり直積となる。
+非零 $b\in E[2]$ による平行移動の位数2の持ち上げがあるとすれば、
+移動量 $c$ は群準同型で値が整数なので零である。ところが
+$\alpha=1$、$2a=b$ からこの持ち上げは位数4であり矛盾する。
+\end{proof}
+
+
+\section{点対象の間の拡大が検出する平行移動}\label{sec:points}
+ここでは標準列の剛性を経由せずに分類の必要条件を示す。
+右点加群の次数 $j$ での一次元空間から次への作用を表す点を
+$p+je$ とし、商圏での像を $P_p$ とする。従って
+$P_p(1)\simeq P_{p+e}$ である。四頂点では一定列を使う。
+
+\begin{thm}\label{th:points}
+楕円成分の点 $p,q\in E$ に対し
+\[
+ \dim_\CC\operatorname{Ext}^1_{\mathcal C}(P_p,P_q)=
+ \begin{cases}
+ 1 & q=p,\\
+ 2 & q=p-t,\\
+ 0 & \text{その他}.
+ \end{cases}
+\]
+$P_p$ を商、$P_{p-t}$ を部分対象とする非分裂拡大の中項は、
+ただ一つの $\mathcal C_w$ に属する。この対応は
+$\PP\operatorname{Ext}^1_{\mathcal C}(P_p,P_{p-t})\simeq P_{\rm nc}$
+を与える。任意の線形アーベル圏同値が楕円成分の点に誘導する写像は
+曲線の同型で、$T_{-t}$ を $T_{-t'}$ に移す。
+\end{thm}
+\begin{proof}
+\textbf{切断上の拡大。}
+$B=S/(W)$ とし $A=S,B$ のいずれについても、有限生成次数付き加群で
+\[
+ \varinjlim_m\operatorname{Ext}^j_{\operatorname{gr} A}(M_{\ge m},N)
+  \simeq \operatorname{Ext}^j_{\operatorname{qgr} A}(\pi M,\pi N)
+ \qquad(j\ge0)
+\]
+を使う。ここで左辺は第一変数の包含による引き戻しを取る。
+実際、$M_{\ge m}$ には各項の生成次数が $m$ 以上の有限型自由分解があり、
+左辺の各項は次数 $m$ 以上に集中した加群の圏で
+$M_{\ge m},N_{\ge m}$ の間の拡大を取っても同じである。
+この表示で遷移写像は両変数の切断である。
+有限生成加群の商圏の射は十分高い切断間の射で表され、
+等しい射も十分高い切断上で等しい。従って有限個の射と等式からなる図式を
+同時に持ち上げられ、完全性もホモロジーが有限次元なので十分高く切れば保たれる。
+Yoneda拡大とその同値を表す有限なジグザグにこれを適用すると公式が従う。
+
+\smallskip\noindent
+\textbf{二つの法方向。}
+$M,N$ を $p,q$ の右点加群とし、$B$ 加群として取る。
+中心正則列のKoszul分解から
+$\operatorname{Tor}_1^S(M_{\ge m},B)=M_{\ge m}(-2)\otimes W$ である。
+環変更の五項列を上の直極限に移すと、$\operatorname{qgr}B\simeq
+\operatorname{coh} E$ であるから
+\[
+ 0\longrightarrow \operatorname{Ext}^1_E(k_p,k_q)
+ \longrightarrow \operatorname{Ext}^1_{\mathcal C}(P_p,P_q)
+ \xrightarrow{\partial}
+ \operatorname{Hom}_E(k_{p-t},k_q)\otimes W^\vee
+ \longrightarrow \operatorname{Ext}^2_E(k_p,k_q)=0 .
+\]
+ここでは $P_p(-2)$ を $k_{p-t}$ と同一視した。直線上のスカラーの選択は
+射影化すれば消える。具体的に $\partial$ は
+$0\to N\to Y\to M_{\ge m}\to0$ に対し、$v$ の持ち上げ
+$\widetilde v$ に $f\in W$ を右から掛ける写像
+$v\otimes f\mapsto\widetilde v f$ である。
+これは $B$ とのテンソルの連結射そのもので、$NW=0$ より選択に依存しない。
+これで次元公式が従う。$q=p-t$ では $p\ne q$ なので $\partial$ は同型である。
+非零類の中項を高次数で殺す中心直線は線形形式の核に一致し、
+二次元空間の双対射影直線から元の射影直線への標準同型を得る。
+
+\smallskip\noindent
+\textbf{圏同値による点の認識。}
+$\kappa=\mathbb S^{-1}[3]$ の $K_0$ 上の作用の固定部分を考える。
+$T=[\OO(1)]$ と書くとき、加群として
+\[
+ K_0(\mathcal C)=\ZZ[T,T^{-1}]/(1-T)^4,\qquad
+ [\OO(i)]\leftrightarrow T^i,\qquad \kappa_*=T^4
+\]
+である。実際、有限自由分解により次数付き加群の $K_0$ はLaurent多項式で、
+有限次元加群の像は剰余体のシフト、すなわち $(1-T^{-1})^4$ の倍数で生成される。
+Serre関手の式は \cite[式 (2.14)]{U} による。従って固定部分は
+$(1-T^{-1})^3$ の張る階数一の格子である。その二つの原始生成元のうち
+対象で実現される方は、Hilbert多項式が定数1となる点類だけである。
+
+この類の対象の代表加群は十分高い各次数で一次元となり、
+次数1で生成される代数上の有限生成性から各段の作用は零でない。
+従って関係式の零点の列を得る。グラフと孤立四点の記述から列は双方向へ
+一意に延長され、対象全体は集合として $E$ と孤立四点である。
+異なる列は高い次数でも一致しない。これは任意の圏同値がこの集合に全単射を
+誘導することを示す。
+
+\smallskip\noindent
+\textbf{集合の全単射から曲線の同型へ。}
+$F:\mathcal C\to\mathcal C'$ を同値とし、$Y_i=F^{-1}\OO'(-i)$
+を $i=0,1$ で取る。どの点対象 $P$ に対しても
+$\operatorname{Hom}(\OO(-a),P)$ は一次元である。楕円成分では
+$\OO(-a)$ からの射は高い切断で $B(-a)$ を経由する。
+実際 $S_{\ge m}$ からの射は $S_{\ge m}W$ を殺すので、次数 $m+2$
+以上で $B$ に降りる。よって曲線上の直線束から点への射になる。
+孤立点では $P(1)\simeq P$ と高い次数での切断の一致から従う。
+いずれも $a\ge0$ なら点加群の次数 $a$ の元がこの射を与える。
+
+従って $\operatorname{Hom}(Y_i,P_p)$ は $p\in E$ ごとに一次元である。
+これらは $E$ 上の直線束のファイバーとなる。実際、$Y_i$ の代表と
+$\operatorname{Hom}(Y_1,Y_0)$ の有限基底を共通の高い切断で持ち上げ、
+非負の生成次数を持つ有限自由表示とその間の射を取る。
+点加群の第 $a$ 次の族は $\bigotimes_{j=0}^{a-1}T_{je}^* L$ であり、
+自由表示に $\operatorname{Hom}(-,P_p)$ を施すとそのような束の直和間の
+評価行列を得る。核は一定階数であるから直線束となる。前合成
+\[
+ S'_1\otimes\operatorname{Hom}(Y_0,P_p)
+ \longrightarrow \operatorname{Hom}(Y_1,P_p)
+\]
+も束の射で各点で全射である。射影化すると全単射の楕円成分への制限が
+$E\to\PP((S'_1)^\vee)$ という射になる。その像は既約で一点ではないから
+$E'$ に含まれる。逆同値にも適用して同型を得る。
+
+最後に、楕円成分内で各点から異なる点への非零一次拡大の行先はただ一つである。
+よって曲線の同型は $p\mapsto p-t$ を $p'\mapsto p'-t'$ に移す。
+平行移動部分を除けば $\alpha(t)=t'$ が従う。ここでは
+\cite{U} の標準列の剛性定理を用いていない。
+\end{proof}
+
+従って右点の拡大が定める移動は $\rho_i\beta_i$ であり、
+系\ref{cor:equiv}の $\beta_i\rho_i$ の逆である。
+二つの符号は右加群のシフトと、合成する対合の順序で区別される。
 
 \section{三次関係から作る族の全成分の平坦性}\label{sec:flat}
 ここまでの偶数部分の平坦性から、奇数位置を含む平坦性は直ちには従わない。
@@ -790,13 +1120,23 @@ $2y\partial_x+(3x^2-1)\partial_y$ で動かして連立一次式を解く。
 横断方向 $g$ への式 $B\,\delta A+\delta B\,A=g1_2$ も調べる。
 分岐四点では斉次解空間が八次元で非斉次解がなく、残りの36点では
 斉次解空間が七次元で非斉次解がある。
+
+点対象については、全1600順序対で連続する2、3、4本の各有限窓を取る。
+対角成分が $x_i=p+ie,\ y_i=q+ie$ の上三角作用の右上成分を $u_i$ と書く。
+各 $r\in R$ に対して $r(u_i,y_{i+1})+r(x_i,u_{i+1})=0$ を課し、
+$u_i\mapsto u_i+c_i y_i-c_{i+1}x_i$ による差を除く。
+各窓で商の次元は対角40組で1、$q=p-t$ の40組で2、他の1520組で零である。
+最初の二矢印で $K/R$ への評価の階数は $q=p-t$ のときだけ2で、他は零である。
+有限窓の次元だけで商圏の拡大を同定することはしていない。
 この検算は符号と添字の例示であり、標数零の証明も正標数での一般定理も
 有限体の試験だけからは従わない。
 
 \smallskip\noindent
 \textbf{範囲と再開点。}
-このノートは固定した $(E,e)$ に対する外部入力で、分類本体の独立な
-証明義務を置き換えない。前提は冒頭の文献と各証明中に示した。
+対象は複素数上の $4e\ne0$ のSklyanin型である。無標識の分類は
+系\ref{cor:equiv}、自己同値は定理\ref{th:aut}、点による別証は
+定理\ref{th:points}にある。一般の十七成分全体に対する圏同値判定は含まない。
+上山の定理を中心商自体や非Noetherianな添字付き代数に適用していない。
 原点や偏極の自明化を忘れて楕円曲線自体を動かす際の普遍対象の降下、
 $e$ が位数4のときに
 $2z=2z^*=o$ となる例外、楕円曲線自体の退化は別問題である。
@@ -805,6 +1145,9 @@ $2z=2z^*=o$ となる例外、楕円曲線自体の退化は別問題である�
 組版はリポジトリ直下で \texttt{latexmk research/pencil.tex} とする。
 
 \begin{thebibliography}{99}
+\bibitem{AV} M. Artin and M. Van den Bergh,
+\href{https://doi.org/10.1016/0021-8693(90)90269-T}{Twisted homogeneous coordinate rings},
+J. Algebra 133 (1990), 249--271.
 \bibitem{AZ} M. Artin and J.~J. Zhang,
 \href{https://doi.org/10.1006/aima.1994.1087}{Noncommutative projective schemes},
 Adv. Math. 109 (1994), 228--287.
@@ -832,5 +1175,7 @@ quantum projective Z-spaces, \arx{2307.15253}.
 Irreducible noncommutative quadrics, \arx{2606.24606}.
 \bibitem{Sm} S.~P. Smith, The four-dimensional Sklyanin algebras revisited,
 \arx{2610.25541}.
+\bibitem{U} K. Ueyama, Rigidity of noncommutative projective 3-spaces,
+\arx{2612.24782}, v1, 15 Dec 2026.
 \end{thebibliography}
 \end{document}

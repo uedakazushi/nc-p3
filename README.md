@@ -28,7 +28,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 完全分類を目標とし、途中公表は行いません。
 
-[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[二次曲面束とヘリックス](research/pencil.tex)。像の閉包、成分、全AS点を区別します。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
+[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[無標識アーベル圏からの二つの二次曲面束の復元と分類、ヘリックス](research/pencil.tex)。像の閉包、成分、全AS点を区別します。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 
