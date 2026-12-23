@@ -35,6 +35,19 @@ class IndexedComparisonTests(unittest.TestCase):
             self.assertEqual(ic.polar(ic.rotate(tuple(w), i)), ic.rotate(tuple(d), i))
         self.assertEqual(ic.rotate(tuple(w), 1)[1], w[4, 0])
 
+    def test_orbit_dimensions_at_equal_trace_signatures(self):
+        from component_charts import six_charts
+        charts = {c.name: c for c in six_charts()}
+        p = ic.ASWindow(charts['P'].point())
+        s = ic.ASWindow(charts['S'].point())
+        self.assertEqual(p.signature(0), s.signature(0))
+        self.assertEqual((p.orbit_dimension, s.orbit_dimension), (60, 57))
+        with patch.object(ic, '_geometric_test', side_effect=AssertionError):
+            self.assertIsNone(p.edge_equations(s))
+            self.assertFalse(p.isomorphic(s))
+        moved = ic.primitive(change(charts['Q'].point()) * sp.Rational(-2, 7))
+        self.assertEqual([ic.orbit_dimension(ic.rotate(moved, k)) for k in ic.I], [59]*4)
+
     def test_periods_and_changed_frames(self):
         period_one = ic.ASWindow(symmetric_sample())
         period_two = ic.ASWindow(nodal(3))

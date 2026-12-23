@@ -30,6 +30,18 @@ def rotate(v, i):
     return tuple(v[a + (256//size)*b] for a in range(256//size) for b in range(size))
 
 
+def orbit_dimension(tensor):
+    """Projective dimension for the four-frame action on an integral tensor."""
+    rows = []
+    for i in I:
+        w = rotate(tensor, i)
+        for a, b in PAIRS:
+            direction = [0]*256
+            direction[64*a:64*(a+1)] = w[64*b:64*(b+1)]
+            rows.append(rotate(direction, -i))
+    return fmpz_mat(rows).rank()-1
+
+
 def _alternating(stride, ordered=False):
     for q in permutations(I):
         if ordered and not q[1] < q[2] < q[3]:
@@ -199,11 +211,16 @@ class ASWindow:
             records.append(tuple(tables))
         return tuple(records)
 
+    @cached_property
+    def orbit_dimension(self):
+        return orbit_dimension(self.tensor)
+
     def _compatible(self, target, shift):
         if not isinstance(target, ASWindow):
             raise TypeError('Expected an ASWindow')
         return (bool(self.quartic) == bool(target.quartic)
-                and all(self.signature(i) == target.signature((i+shift) % 4) for i in I))
+                and all(self.signature(i) == target.signature((i+shift) % 4) for i in I)
+                and (self is target or self.orbit_dimension == target.orbit_dimension))
 
     def edge_equations(self, target, shift=0, start=0):
         """Return L, R, (F_j) for *all* projective isomorphisms on one edge.
