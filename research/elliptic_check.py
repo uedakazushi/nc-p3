@@ -251,6 +251,118 @@ def relative_surface():
 
 
 
+def digon_tangent():
+    """Two exact symbolic ranks, using only pivots invertible on the stated open."""
+    from functools import lru_cache
+    from verify_nodal_quartic_orbits import frame as nodal
+    q, u, v, D, p, r = s.symbols("q u v D p r")
+    kr = s.kronecker_product
+
+    @lru_cache(None)
+    def unit(f, exceptional):
+        # Expression already factored over QQ. Powers with negative exponents
+        # are allowed only for units. D=-1 is excluded only in the first test.
+        if f.is_number:
+            return f != 0
+        if f.is_Mul:
+            return all(unit(g, exceptional) for g in f.args)
+        if f.is_Pow:
+            return f.exp.is_integer and unit(f.base, exceptional)
+        return f in (D,D-1,q,q-1,q+1,q*q+1,u*v-1) or (exceptional and f == q**4+1)
+
+    @lru_cache(None)
+    def factor(f):
+        return s.factor(f)
+
+    def eliminate(M, exceptional):
+        # Each step divides only by a unit. The product of pivots equals a
+        # specified minor in pivot order. No random or numerical evaluation.
+        T = {ij:factor(f) for ij,f in M.todok().items()}
+        count, det = 0, s.S.One
+        while T:
+            rows, cols = [{} for _ in range(M.rows)], [{} for _ in range(M.cols)]
+            for (i,j),z in T.items():
+                rows[i][j] = cols[j][i] = z
+            options = [((len(rows[i])-1)*(len(cols[j])-1)+4*int(not z.is_number),i,j)
+                       for (i,j),z in T.items() if unit(z,exceptional)]
+            assert options, (count, list(T.items())[:4])
+            _,i,j = min(options)
+            count += 1
+            a = T[i,j]
+            det *= a
+            for k,x in cols[j].items():
+                if k == i:
+                    continue
+                for l,y in rows[i].items():
+                    if l == j:
+                        continue
+                    b = factor(T.get((k,l),0)-x*y/a)
+                    if b:
+                        T[k,l] = b
+                    else:
+                        T.pop((k,l),None)
+            for k in cols[j]:
+                T.pop((k,j))
+            for l in rows[i]:
+                T.pop((i,l),None)
+        return count, s.factor(det)
+
+    # The four displayed frames in sections/nodal_digon_limits.tex.
+    annihilator = []
+    for j in range(4):
+        m,n = (u,v) if j%2 == 0 else (v,u)
+        a = 1 if j < 3 else -1
+        rows = [{1:a,4:-q}, {2:1,5:-a*q,15:-a/q,7:-a*m,13:-a*n},
+                {3:a,12:-1/q}, {8:1,5:-a/q,15:-a*q,7:-a*n,13:-a*m},
+                {9:a,6:-1/q}, {11:a,14:-q}]
+        R = s.Matrix(6,16,lambda i,k: rows[i].get(k,0))
+        # Use the exact same column choice at every allowed specialization.
+        pivots = [1,2,3,5,6,11]
+        assert unit(factor(R[:,pivots].det()),False)
+        S = R[:,pivots].inv()*R
+        K = s.eye(16)
+        for i,k in enumerate(pivots):
+            K[k,:] -= S[i,:]
+        K = K[:,[k for k in range(16) if k not in pivots]]
+        assert (R*K).applyfunc(s.cancel) == s.zeros(6,10)
+        annihilator.append(K.T)
+    L0,L1,L2,L3 = annihilator
+    M = kr(L0,L2).col_join(kr(L1,L3)[:,[4*(i%64)+i//64 for i in range(256)]])
+    count,det = eliminate(M,True)
+    print("two cut differentials:",count,det,flush=True)
+    assert count == 191
+    assert s.cancel(det+2*q**16*(q**4-1)*(q**4+1)**17*(u*v-1)**2) == 0
+
+    # Normalized six relations on the node and their low weight part.
+    A = nodal(D,D*p,D*r)
+    w = [0,1,2,1]
+    wt = [w[i]+w[j] for i,j in product(range(4),repeat=2)]
+    B = A.copy()
+    for i,k in enumerate(pivots):
+        for j in range(16):
+            if wt[j] != wt[k]:
+                assert not A[i,j] or wt[j] == wt[k]+2
+                B[i,j] = 0
+    def exchange(y):
+        return s.Matrix([[0,0,1,0],[0,0,0,1],[1/y,0,0,0],[0,1/y,0,0]])
+    H = kr(exchange(s.S.One),exchange(D))
+    T = (B*H)[:,pivots]
+    assert unit(factor(T.det()),False)
+    assert (B*H-T*B).applyfunc(s.cancel) == s.zeros(6,16)
+    X = [B.diff(z) for z in (D,p,r)] + [A-B,T.inv()*(A-B)*H]
+    for i,j in product(range(4),repeat=2):
+        U = s.zeros(4)
+        U[i,j] = 1
+        X.extend([B*kr(U,s.eye(4)),B*kr(s.eye(4),U)])
+    # Project each variation to Hom(B,C^16/B) using the pivot columns.
+    rest = [j for j in range(16) if j not in pivots]
+    G = s.Matrix.vstack(*[(V-V[:,pivots]*B)[:,rest].reshape(1,60) for V in X])
+    count,det = eliminate(G,False)
+    print("edge orbits and five parameters:",count,det,flush=True)
+    assert count == 34
+    assert s.cancel(det+8*(D-1)**6/D**5) == 0
+
+
 def isolated():
     z = frame.z
     E = frame.evaluation().subs(frame.sample).applyfunc(s.expand)
@@ -273,6 +385,7 @@ if __name__ == "__main__":
     nodal_quotient()
     tate_frame()
     relative_surface()
+    digon_tangent()
     isolated()
     for side in (False, True):
         graph(side)
