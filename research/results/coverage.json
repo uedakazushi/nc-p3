@@ -36814,6 +36814,27 @@
       ]
     },
     {
+      "id": "SK-NODAL-EQUATIONS",
+      "status": "proof_written",
+      "claim": "On a nodal normalization two independent linear equations cut the six relations out of the eight graph equations. At order two the reduced vertex pairs give just one of them. Scaling and inversion respecting both polarizations and the marking give exactly all projective maps.",
+      "proof": "sections/sklyanin_model.tex:lem:sk-nodal-equations",
+      "dependencies": [
+        "SK-MODEL-FRAMES",
+        "SK-MODEL-GRAPH",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。"
+      },
+      "verification": [
+        "research/guides/sklyanin-boundary.md",
+        "computations/sklyanin_boundary.py",
+        "computations/verify_sklyanin_boundary.py",
+        "tests/test_sklyanin_boundary.py"
+      ]
+    },
+    {
       "id": "SK-MODEL-PERIOD",
       "status": "proof_written",
       "claim": "The nodal models have cyclic order four or dihedral order eight indexed projective automorphisms with four or five geometric graded classes. The cusp has trivial automorphisms and one class. Two square tests give the nodal arithmetic period even over a nonsplit torus.",
@@ -36824,17 +36845,118 @@
         "SK-MODEL-GRAPH",
         "SK-PENCIL-FORMS",
         "UNIVERSAL-EDGE-EXTENSION",
-        "PURE-SQUARE-FULL-AS-CLASSIFICATION"
+        "PURE-SQUARE-FULL-AS-CLASSIFICATION",
+        "SK-NODAL-EQUATIONS"
       ],
       "dependency_review": {
-        "date": "2026-12-23",
-        "scope": "二つの文字枠と頂点対、節点から量子及び尖点から可換への同時初期式、両方の次元比較による全次数性、特異点の埋込み長と孤立点、捩れたトーラスを含む有理周期を点検。八入力の両辺でAS補完を照合。"
+        "date": "2026-12-24",
+        "scope": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。"
       },
       "verification": [
         "research/guides/sklyanin-model.md",
         "computations/sklyanin_model.py",
         "computations/verify_sklyanin_model.py",
-        "tests/test_sklyanin_model.py"
+        "tests/test_sklyanin_model.py",
+        "research/guides/sklyanin-boundary.md",
+        "computations/sklyanin_boundary.py",
+        "computations/verify_sklyanin_boundary.py",
+        "tests/test_sklyanin_boundary.py"
+      ]
+    },
+    {
+      "id": "SK-FINITE-IMAGE",
+      "status": "proof_written",
+      "claim": "Each pure-square AS quotient fiber has exactly one orbit with finite indexed projective stabilizer. Besides the stable locus these are the three-correction quantum attractions and A31.",
+      "proof": "sections/sklyanin_boundary.tex:thm:sk-finite-image",
+      "dependencies": [
+        "SK-FOUR-STABLE",
+        "SK-MODEL-DOMAIN",
+        "SK-MODEL-PERIOD",
+        "SK-FOUR-COMPACT-TRIPLE",
+        "PURE-SQUARE-FULL-AS-CLASSIFICATION",
+        "sections/central_pbw_components.tex:thm:central-pbw-support-zero-pure-square-zero-product",
+        "CENTRAL-SQUARE-TEN",
+        "SQUARE-POISSON-DICTIONARY",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-commutative-centerless-ore",
+        "sections/central_pbw_components.tex:thm:central-pbw-pure-square-quantum-attraction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。"
+      },
+      "verification": [
+        "research/guides/sklyanin-boundary.md",
+        "computations/sklyanin_boundary.py",
+        "computations/verify_sklyanin_boundary.py",
+        "tests/test_sklyanin_boundary.py",
+        "computations/verify_square_null_stabilizers.py",
+        "computations/verify_central_pbw_pure_square_quantum_attraction.py"
+      ]
+    },
+    {
+      "id": "SK-BOUNDARY-PENCIL",
+      "status": "proof_written",
+      "claim": "Degree six recovers the quadratic pencil also at the finite-stabilizer boundary. The excess sheaf is invertible over the length-four vertex scheme including the multiple root.",
+      "proof": "sections/sklyanin_boundary.tex:lem:sk-boundary-pencil",
+      "dependencies": [
+        "SK-FINITE-IMAGE",
+        "SK-MODEL-GRAPH",
+        "SK-EDGE-RECOGNITION",
+        "EDGE-MINOR-SIX"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。"
+      },
+      "verification": [
+        "research/guides/sklyanin-boundary.md",
+        "computations/sklyanin_boundary.py",
+        "computations/verify_sklyanin_boundary.py",
+        "tests/test_sklyanin_boundary.py"
+      ]
+    },
+    {
+      "id": "SK-BOUNDARY-RECOGNITION",
+      "status": "proof_written",
+      "claim": "A rank-six edge belongs to this singular boundary exactly when the pencil and normalization tests, a 54 by 20 linear system and the two-frame relation comparison pass. A single quadratic extension suffices.",
+      "proof": "sections/sklyanin_boundary.tex:thm:sk-boundary-recognition",
+      "dependencies": [
+        "SK-BOUNDARY-PENCIL",
+        "SK-NODAL-EQUATIONS",
+        "SK-MODEL-DOMAIN",
+        "SK-FINITE-IMAGE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。"
+      },
+      "verification": [
+        "research/guides/sklyanin-boundary.md",
+        "computations/sklyanin_boundary.py",
+        "computations/verify_sklyanin_boundary.py",
+        "tests/test_sklyanin_boundary.py"
+      ]
+    },
+    {
+      "id": "SK-BOUNDARY-FORMS",
+      "status": "proof_written",
+      "claim": "Nodal forms, all rational indexed projective maps, periods and graded class counts are determined by the tangent field, fourth powers and norms even if the normalization has no rational point. The cusp has a unique form and trivial projective group.",
+      "proof": "sections/sklyanin_boundary.tex:thm:sk-boundary-forms",
+      "dependencies": [
+        "SK-BOUNDARY-RECOGNITION",
+        "SK-NODAL-EQUATIONS",
+        "SK-MODEL-PERIOD",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。"
+      },
+      "verification": [
+        "research/guides/sklyanin-boundary.md",
+        "computations/sklyanin_boundary.py",
+        "computations/verify_sklyanin_boundary.py",
+        "tests/test_sklyanin_boundary.py"
       ]
     },
     {
