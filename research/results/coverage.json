@@ -29472,6 +29472,133 @@
       ]
     },
     {
+      "id": "REFLECTION-FROBENIUS-NET",
+      "status": "proof_written",
+      "claim": "A projective ternary metric with a traceless self-adjoint three-plane and invertible commutator map is equivalent to a four-dimensional commutative Frobenius algebra with a unit-normalized functional. Reconstruction and lifting projective isomorphisms require no field extension.",
+      "proof": "sections/marked_reflection_triples.tex:lem:reflection-frobenius-net",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "交換子の余因子行列とJacobi恒等式から乗法を復元。Gram形式の倍率と両側の符号、全比較と印の忘却、二組の固有値の独立性を点検。六型の全36組で往復と移動を検算。基点で全次数ASと一辺の微分44を確認。"
+      },
+      "verification": [
+        "research/guides/reflection-frobenius.md",
+        "computations/reflection_frobenius.py",
+        "tests/test_reflection_frobenius.py"
+      ]
+    },
+    {
+      "id": "MARKED-REFLECTION-TRIPLES",
+      "status": "proof_written",
+      "claim": "Opposite-symmetric Gram windows at a simple marked zero with invertible commutators correspond to two ordered normalized commutative Frobenius algebras of length four and a projective isomorphism of their unit complements. Isomorphisms preserve this triple and the shift swaps factors and takes the adjoint.",
+      "proof": "sections/marked_reflection_triples.tex:thm:marked-reflection-triples",
+      "dependencies": [
+        "sections/marked_opposite_rank.tex:prop:marked-net-parameters",
+        "REFLECTION-FROBENIUS-NET"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "交換子の余因子行列とJacobi恒等式から乗法を復元。Gram形式の倍率と両側の符号、全比較と印の忘却、二組の固有値の独立性を点検。六型の全36組で往復と移動を検算。基点で全次数ASと一辺の微分44を確認。"
+      },
+      "verification": [
+        "research/guides/reflection-frobenius.md",
+        "computations/reflection_frobenius.py",
+        "tests/test_reflection_frobenius.py"
+      ]
+    },
+    {
+      "id": "MARKED-REFLECTION-WEIGHTS",
+      "status": "proof_written",
+      "claim": "All six product types, with repeated weights or nilpotents allowed, reduce the pointed comparison to finite operations and tori. For AS windows at most twenty target marks give all indexed comparisons, including the one-shifts and the graded fibre. The connected projective stabilizer is trivial or a one-dimensional torus.",
+      "proof": "sections/marked_reflection_triples.tex:cor:marked-reflection-weights",
+      "dependencies": [
+        "MARKED-REFLECTION-TRIPLES",
+        "sections/bisymmetric_finite_path_test.tex:thm:bisymmetric-two-length-test",
+        "ONE-SIDED-TRANSPOSE",
+        "UNIVERSAL-EDGE-FIBERS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "交換子の余因子行列とJacobi恒等式から乗法を復元。Gram形式の倍率と両側の符号、全比較と印の忘却、二組の固有値の独立性を点検。六型の全36組で往復と移動を検算。基点で全次数ASと一辺の微分44を確認。"
+      },
+      "verification": [
+        "research/guides/reflection-frobenius.md",
+        "computations/reflection_frobenius.py",
+        "tests/test_reflection_frobenius.py"
+      ]
+    },
+    {
+      "id": "MARKED-REFLECTION-RATIONALITY",
+      "status": "proof_written",
+      "claim": "The generic reflection class with one point marked is rational in fourteen coordinates with a rational representative. Forgetting that mark has degree twenty, also for the framed first edge and the full four-window.",
+      "proof": "sections/marked_reflection_triples.tex:thm:marked-reflection-rationality",
+      "dependencies": [
+        "REFLECTION-FROBENIUS-NET",
+        "MARKED-REFLECTION-TRIPLES",
+        "sections/marked_opposite_rank.tex:prop:marked-net-parameters",
+        "sections/reversible_component.tex:thm:reversible-component",
+        "sections/marked_opposite_rank.tex:thm:marked-opposite-eight",
+        "INDEXED-POLAR-FRAME",
+        "INDEXED-POLAR-FINITE-OPENS",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "交換子の余因子行列とJacobi恒等式から乗法を復元。Gram形式の倍率と両側の符号、全比較と印の忘却、二組の固有値の独立性を点検。六型の全36組で往復と移動を検算。基点で全次数ASと一辺の微分44を確認。"
+      },
+      "verification": [
+        "research/guides/reflection-frobenius.md",
+        "computations/reflection_frobenius.py",
+        "tests/test_reflection_frobenius.py"
+      ]
+    },
+    {
+      "id": "FINITE-EDGE-RATIONAL-COVERS",
+      "status": "proof_written",
+      "claim": "Rational parametrizations of the Walsh and reflection first-edge components have respectively 45 and 44 variables, with generic degrees 380 and 20. The homogeneous substitution kernels test all AS boundary points.",
+      "proof": "sections/marked_reflection_triples.tex:cor:finite-edge-rational-covers",
+      "dependencies": [
+        "MARKED-REFLECTION-RATIONALITY",
+        "WALSH-ORDERED-PAIR-RATIONALITY",
+        "UNIVERSAL-EDGE-EXTENSION",
+        "UNIVERSAL-EDGE-COMPONENTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "交換子の余因子行列とJacobi恒等式から乗法を復元。Gram形式の倍率と両側の符号、全比較と印の忘却、二組の固有値の独立性を点検。六型の全36組で往復と移動を検算。基点で全次数ASと一辺の微分44を確認。"
+      },
+      "verification": [
+        "research/guides/reflection-frobenius.md",
+        "computations/reflection_frobenius.py",
+        "tests/test_reflection_frobenius.py",
+        "research/guides/walsh-ordered-pair-rationality.md"
+      ]
+    },
+    {
+      "id": "REFLECTION-FOURTEEN-WITNESS",
+      "status": "proof_written",
+      "claim": "An explicit fourteen-coordinate example gives a smooth period-two standard AS window on the reflection component only. The first-edge parametrization is etale there, as witnessed by a rank 44 differential.",
+      "proof": "sections/marked_reflection_triples.tex:prop:reflection-fourteen-witness",
+      "dependencies": [
+        "MARKED-REFLECTION-TRIPLES",
+        "MARKED-REFLECTION-RATIONALITY",
+        "UNCONDITIONAL-EDGE-FINITENESS",
+        "FINITE-SINGLE-OVERLAP",
+        "REFLECTION-FORM-PAIRS",
+        "INDEXED-POLAR-FINITE-OPENS",
+        "UNIVERSAL-EDGE-COMPONENTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "交換子の余因子行列とJacobi恒等式から乗法を復元。Gram形式の倍率と両側の符号、全比較と印の忘却、二組の固有値の独立性を点検。六型の全36組で往復と移動を検算。基点で全次数ASと一辺の微分44を確認。"
+      },
+      "verification": [
+        "research/guides/reflection-frobenius.md",
+        "computations/reflection_frobenius.py",
+        "tests/test_reflection_frobenius.py"
+      ]
+    },
+    {
       "id": "LOCAL-COMPONENT-SYZYGY-TEST",
       "status": "proved_under_stated_hypotheses",
       "statement": "At any AS point all component incidences are given by the syzygies of 100 local equations, three determinantal tests, ideal quotients and saturation, with isolated orbit comparisons. No minimal prime decomposition is required.",
