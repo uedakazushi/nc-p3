@@ -1,0 +1,261 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{通常表示から基礎体上の添字付き類を読む}
+\label{sec:split-forms}
+
+標数零の体 $k$ で、添字付き対象は各位置の文字空間も $k$ 上で定義されたものを取る。
+ここでは幾何学的添字付き類を $\mathsf E,\mathsf I,Q_*$ のいずれかに指定し、
+前節の添字付き代表と $k$ 上で同型になるという仮定を外す。
+$\Gamma$ は $k$ の絶対Galois群とする。有限群への指標は連続とする。
+
+\begin{proposition}[正次元のAS辺を繰り返す検査]\label{prop:repeat-positive-edge}
+$R\subset V\otimes V$ が幾何学的に標準AS窓の一辺で、点グラフが正次元と分かっているとする。
+その二つの因子に与えた同じ枠で $T(V)/(R)$ が標準型となる必要十分条件は次の三つである。
+\begin{enumerate}
+\item $(R\otimes V)\cap(V\otimes R)$ が四次元である。
+\item $(R\otimes R)\cap(V\otimes R\otimes V)$ が直線であり、その生成元 $w$ が
+$01\mid23$ で階数6を持つ。
+\item $w$ は最後の文字で階数4で、可逆な $\nu$ について
+$(\nu\otimes1^{\otimes3})\tau w=-w$ となる。$\tau$ は末尾を先頭に移す。
+\end{enumerate}
+いずれも線型代数で決まる。特に上記三類への所属が
+定理\ref{thm:split-inverse}で分かれば、点グラフを別に調べる必要はない。
+\end{proposition}
+\begin{proof}
+必要性は定理\ref{thm:four-window}による。逆に最初の二条件で得た $w$ について、
+最後の条件の行列は、末尾の切断の四つの独立な列で一意に求まる。
+巡回式により全一文字は階数4で、どの隣接切断も階数6である。
+$w$ が三箇所の関係条件を満たすので前三辺は $R$ に一致する。
+末尾から先頭への辺は $(1\otimes\nu)R$ である。
+四回巡回して $\nu^{\otimes4}w=w$ なので $(\nu\otimes\nu)R=R$ も成り立つ。
+
+従って全位置に $R$ を置いた列から、整数位置 $4q+j$、$0\le j<4$ で
+$\nu^q$ を作用させると、この四辺の反復に移る。
+これで三次、四次の交わりの次元はすべての始点で同じとなる。
+定理\ref{thm:frobenius-tensor-reconstruction}の三条件が成り立つ。
+前提のAS辺では定理\ref{thm:all-as-semistable}から各側の非零点評価の階数は3以上であり、
+この条件は二枠を変えても保たれる。定理\ref{thm:positive-rank-recognition}により全次数の結論を得る。
+三つの例外類では純関係の一つだけが残るよう両側で他方の二平面を消せば、
+二本の射影直線間の非退化な双一次式のグラフが得られるので前提を満たす。
+\end{proof}
+
+\begin{lemma}[比較の降下]\label{lem:split-form-descent}
+$k$ 上の基準表示に幾何学的に同型な二入力が $k$ 上で同型であるための必要十分条件は、
+比較から得る次の射影行列の組を一致させられることである。
+また射影安定群に値を持つこの積の式の解が、線型行列でも積の式を満たすように
+持ち上がれば、固定基底を使って $k$ 上の形式を構成できる。
+\end{lemma}
+\begin{proof}
+以下、$k$ 上の入力から基準表示への幾何学的な比較を $f$ とし、
+\[
+                    c_\sigma=f({}^\sigma f)^{-1}
+\]
+を基準表示の射影安定群に取る。
+$c_{\sigma\tau}=c_\sigma\,{}^\sigma c_\tau$ であり、
+比較を左から $g$ で変えると $g c_\sigma({}^\sigma g)^{-1}$ となる。
+二入力が $k$ 上で同型であることは、比較を取り直して両者の $c$ を
+等しくできることに同値である。実際、等しければ二つの比較の差が不変であり、
+各枠の一成分を1にすれば $k$ 上の行列となる。添字付きの場合は
+定理\ref{thm:universal-edge-extension}で二枠から残りが一意に決まる。
+通常表示では一枠の比較を使う。
+
+線型持上げについても使う事実を記す。有限Galois拡大 $L/k$ 上の可逆行列 $C_\sigma$ が
+同じ積の式を線型に満たせば、$C_\sigma\,{}^\sigma F=F$ となる可逆行列 $F$ が取れる。
+実際、列 $v$ を動かし $\sum_\sigma C_\sigma\,{}^\sigma v$ を取ると、これらの列は
+$L$ 上で全体を張る。すべてを消す行があれば、各成分に関する相異なる体自己同型の
+線型独立性で各 $C_\sigma$ の全列を消すからである。この独立性は、最短の関係式を
+$x$ と $ax$ に適用し、一項を消去すれば従う。ここで $a$ は二つの自己同型が異なる値を取る元とする。
+従って独立な固定列を選べばよい。これらを基底にすれば、関係空間は共役で不変になるので、
+行簡約により $k$ 上の基底を得る。
+これは一次の場合を含むHilbertの定理90である。射影比較だけが与えられたときは、
+この線型持上げの存在を別に確かめる。
+\end{proof}
+
+\begin{theorem}[例外二鎖の全形式]\label{thm:jordan-indexed-forms}
+$\mathsf E$ の $k$ 上の添字付き類は、零でない二乗和で表せる
+$k^\times/k^{\times2}$ の元 $\delta$ に一対一に対応する。
+定理\ref{thm:split-inverse}で $\beta=0$ となる順序の $\alpha$ の平方類がこの $\delta$ である。
+各添字付き類の上の通常表示は定理\ref{thm:split-graded-tori}の同じ組 $(e,v)$ で
+重複なく尽くされ、一回の通常右twistで互いに移る。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:split-graded-tori}の記法で、射影安定群は添字付きでも通常でも
+\[
+              H=T\sqcup T B_0,\qquad B_0^2=T(-1)
+\]
+である。両枠で同じ作用をする。幾何学的な通常類が $k$ 上で実現すれば
+$(e,v)$ は一意なので $v\in k^\times$ である。従って各場合で $k$ 上の基準表示を使える。
+
+$c$ を $H/T$ に移すと二次指標が得られる。その核に対応する高々二次の拡大を $L$ とする。
+$L$ 上で $c$ は $T$ に値を取るので、補題\ref{lem:split-form-descent}の一次の場合を有限の定義拡大で用いると、
+比較を直して $L$ 上の射影比較を得る。指標が自明ならこれで終わる。
+二次の場合、$L/k$ の共役を上線で表すと、残る条件は
+\[
+                   c=T(z)B_0,\qquad z\bar z=-1 .
+\]
+二つの $z$ の比はノルム1なので $y/\bar y$ の形であり、$T(y)$ による取り直しで一致する。
+$L=k(h)$、$h^2=D$ として、$z=p+qh$ で $q\ne0$ なら $D=(p/q)^2+(1/q)^2$ である。
+$q=0$ なら $-1$ が平方なので任意の $D$ は二乗和である。
+逆に $D=a^2+b^2$ が非平方なら $z=(a+h)/b$ が使える。
+
+この場合の線型持上げと固定基底は
+\[
+ C=z^{-1}J\oplus Z,\qquad
+ F=\begin{pmatrix}1&h\\-1/z&h/z\end{pmatrix}\oplus\operatorname{diag}(1,h),
+ \qquad C\bar F=F
+\]
+である。基準通常表示の六関係に $F^{-1}\otimes F^{-1}$ を作用させると
+$k$ 上の部分空間に降りる。実際、その行簡約による基底は共役不変である。
+通常と添字付きで同じ $c$ を得るので、各指標をすべての $(e,v)$ で実現できる。
+$H$ は射影的に可換なのでその $k$ 点は比較の後にも $k$ 上で作用する。
+一移動間の差はこの $H(k)$ で尽きるため、右twistの主張も従う。
+
+最後に二平面の順序は定理\ref{thm:split-ordering-field}により $k$ 上で確定する。
+入力の第一部分跡 $A$ を基準の $Z$ に合わせるとき、共役のほかに倍率 $s$ を要し、
+$s^2\alpha=1$ である。$T$ は $Z$ を固定し、$B_0$ の第一平面への制限 $J$ は
+$Z$ を $-Z$ に送る。従って $s$ の符号に対する作用がまさに上記の二次指標である。
+\end{proof}
+
+\begin{proposition}[通常表示の混合関係の跡]\label{prop:split-graded-trace}
+$\mathsf E,\mathsf I$ の通常表示から、その幾何学的な通常類を次のように読み取れる。
+共通の文字空間で二平面を $X,Y$ とし、混合関係を
+\[
+                  x_i y_j+\sum_{k,l} F_{kl,ij}\,y_l x_k
+\]
+と書く。左右で\emph{同じ}基底を使い、純関係を単位行列に直す前の $F$ を取る。
+\begin{enumerate}
+\item $\mathsf E$ では前定理の順序を使う。$Y$ の純関係の転置の符号が $e$、
+$\operatorname{tr}F/2$ が $v$ である。
+\item $\mathsf I$ では定理\ref{thm:split-inverse}の $h$ を使う。
+定理\ref{thm:split-graded-tori}の射影座標は
+\[
+        \frac{2\operatorname{tr}F}{h-1}
+           =\frac{a-bh}{a+bh}
+\]
+により一意に求まる。二平面の順序を変えても同じ $[a:b]$ を得る。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+通常表示では定理\ref{thm:split-graded-tori}のトーラスが
+両位置で同じ作用をするため、無限小安定群の二行列は一致する。
+同じ基底変更では $F$ は二因子の共役を受ける。
+第一辺の混合グラフを $F_0$ とし、順序付き座標で第一枠が $P\oplus Q$ なら
+\[
+                    F=(P^{-1}\otimes I) F_0(I\otimes Q).
+\]
+補題\ref{lem:split-graded-shifts}の行列を代入する。
+例外二鎖で $(P,Q)=(P_e,vQ_e)$ とすれば跡は $2v$ であり、
+$Q^{-\mathsf t}$ の転置の符号は $e$ である。定理\ref{thm:jordan-indexed-forms}の
+基底変更も同じ共役だから結果を変えない。
+孤立型では $C(h)G_{\mathsf I}C(h)^{-1}$ の二ブロックを使うと跡は $(h-1)/2$ である。
+$U_{-3}(a,b)$ で動かせば倍率は $(a-bh)/(a+bh)$ となる。
+この右辺は $h$ を固定して射影座標を分離する。逆順では $h$ が $-h$ に変わり、
+基準表示で同じ計算を行うと比も逆数となる。よって座標は $k$ 上で一意に復元される。
+\end{proof}
+
+\begin{theorem}[追加単純の全通常形式]\label{thm:eighth-graded-forms}
+$Q_*$ の幾何学的添字付き類の上で、$k$ 上の通常同型類は次の組に一対一に対応する。
+\[
+ (j,\chi),\qquad j\in\{0,2\},\qquad
+ \chi\in\operatorname{im}\left(
+ \operatorname{Hom}(\Gamma,\mathbb Z/8)
+    \longrightarrow\operatorname{Hom}(\Gamma,\mathbb Z/4)\right).
+\]
+射は剰余を取る写像である。$j$ は関係空間の中山による固定次元とする。
+各通常右twistは $k$ 上の通常同型類を保つ。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:split-eighth-norm}により、二つの幾何学的な通常類は
+$k$ 上の基準表示 $G_j$ を持つ。どちらの射影通常自己同型群も
+$N$ の射影類を生成元とする定数巡回群である。
+よって $c_\sigma=[N]^{\chi(\sigma)}$ となり、比較の変更は指標を変えない。
+また定理\ref{thm:split-eighth-norm}の $H$ は射影的に可換なので、
+$M$ は形式を定義する $c$ と可換であり、移送後の射影添字自己同型も $k$ 上にある。
+$\varphi(M)M^{-1}=N$ だから、$N$ の任意の冪による右twistを
+$k$ 上で戻せる。文字上の全体倍率は通常同型で消える。
+
+$\chi$ が非自明として、その核に対応する巡回拡大を $L/k$、
+次数を $d=2,4$ とし、$\chi(\sigma)=4/d$ となる生成元を取る。
+比較の射影行列は $L$ 上にあるから、$L$ 上の線型行列 $F$ に持ち上がる。
+\[
+        F({}^\sigma F)^{-1}=c N^{4/d},\qquad
+        \operatorname{Norm}_{L/k}(c)=-1
+\]
+である。実際、$d$ 回の積を取れば $N^4=-I_4$ が残る。
+逆にノルム条件が満たされれば $c N^{4/d}$ を生成元での値として
+線型の積の式が満たされる。補題\ref{lem:split-form-descent}の固定列により $F$ が存在し、
+$F^{-1}\otimes F^{-1}$ による六関係の移送で所要の形式を得る。
+
+このノルム条件は $L$ が $k$ 上の次数 $2d$ の巡回拡大に入ることと同値である。
+実際、$c^2$ のノルムは1なので $\sigma(b)/b=c^2$ と書ける。
+$b$ が $L$ 上の平方なら、$c$ は符号を除き平方根の共役との比になり、
+$d$ が偶数なのでノルムは1となってしまう。
+従って $\sqrt b$ を添加すると真の二次拡大となり、
+$\sqrt b\mapsto c\sqrt b$ で $\sigma$ を延長すると $d$ 乗は符号変更である。
+逆に巡回拡大の生成元を $\sigma$ の上に選び、上の二次拡大の平方根生成元を取る。
+その像との比は位数2の元で不変だから $L$ に入り、ノルムが $-1$ となる。
+この巡回拡大の存在は $\chi$ の $\mathbb Z/8$ への持上げに等しい。
+実際、生成元の値 $4/d$ をそのまま $\mathbb Z/8$ に取れば位数は $2d$ である。
+自明指標では基準表示そのものを取れる。
+\end{proof}
+
+\begin{corollary}[周期一の形式と忘却写像]\label{cor:eighth-indexed-forms}
+$Q_*$ の $k$ 上で周期一の添字付き類は $\Gamma\to\mathbb Z/2$ で
+$\mathbb Z/8$ に持ち上がる指標に一対一に対応する。
+定理\ref{thm:eighth-graded-forms}の表示を忘れる写像は $(j,\chi)\mapsto\chi\bmod2$ である。
+固定した像の上で各 $j$ の通常類には、零でない二乗和の平方類の群が単純推移的に作用する。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:graded-period}の再構成は $k$ 上で周期一を与える同型をそのまま使える。
+従って像の同一視を調べればよい。どちらの $G_j$ でも基準添字付き対象への比較は
+第一枠が恒等であり、添字付き安定群 $H$ に値を取る $c$ は同じ $[N]^\chi$ となる。
+定理\ref{thm:split-eighth-norm}の $H/T$ は $N,M$ から生成される定数Klein四元群であり、
+ここへの像は $\chi\bmod2$ を区別する。
+
+二指標の差が $2\psi$、$\psi:\Gamma\to\mathbb Z/2$ とする。二つの持上げの差は
+$\mathbb Z/8$ の偶数部分に入るので、$\psi$ は $\mathbb Z/4$ へ持ち上がる。
+$\psi$ が非自明なら対応する二次体上で、前定理の証明により
+$c\bar c=-1$ となる元 $c$ がある。$1+c^2\ne0$ とできる。
+実際、ノルム1の元は $y/\bar y$ として無限にあり、これを掛ければよい。
+このとき
+\[
+              g=I_4+cN^2,\qquad [g]\in T,\qquad [g(\bar g)^{-1}]=[N^2]
+\]
+となる。最後の式は $N^4=-I_4$ から従う。
+よって二つの $c_\sigma$ は比較の変更で一致する。
+$\psi$ が自明なら変更も要らない。逆に四次へ持ち上がる任意の $\psi$ に対して、
+その持上げを二倍して加えれば所要の差を実現する。
+従って差の群は巡回四次拡大に入る二次拡大と自明なものの全体である。
+ノルム $-1$ の条件と定理\ref{thm:jordan-indexed-forms}の二乗和の計算から結論を得る。
+\end{proof}
+
+\begin{proposition}[十七乗根から得る二つの有理添字付き類]\label{prop:eighth-cyclotomic}
+$k=\mathbb Q$ とする。$Q_*$ には有理数体上で周期一となる添字付き類で、
+基準の有理類と異なるものがある。両方で $j=0,2$ のそれぞれに対し
+少なくとも二つずつの通常表示を、次の整数計算で与えられる。
+\end{proposition}
+\begin{proof}
+$\zeta$ を原始十七乗根とし、$\zeta\mapsto\zeta^3$ を $\sigma$ と書く。
+$3^8\equiv-1\pmod {17}$ なので $\sigma$ は位数16の生成元である。
+$e=1,2,3$ に対して
+\[
+                    B_e=\sum_{i=0}^{15}\zeta^{3^i} N^{-ei}
+\]
+と置く。$\sigma(B_e)=N^e B_e$ であり、$B_e B_{-e}=17I_4$ である。
+実際、積の中で二つの指数の差 $i-j$ を16を法として固定する。
+$\zeta^{3^i+3^j}$ の和は差8のとき16、他は $-1$ であり、
+$\sum_{l=0}^{15}N^{-el}=0$ なので主張を得る。
+
+補題\ref{lem:split-graded-shifts}の $G_j$ の通常最高テンソルを $w_j$ とする。
+$N^{\otimes4}w_j=w_j$ なので $B_e^{\otimes4}w_j$ は有理係数である。
+基準への比較は $B_e^{-1}$ だから、定理\ref{thm:eighth-graded-forms}の
+指標は $\sigma$ を $e\bmod4$ に送る。$e=0$ では $B_0$ の代わりに恒等行列を使う。
+系\ref{cor:eighth-indexed-forms}により $0,2$ が一つの添字付き類、
+$1,3$ が別の添字付き類を与える。通常同型では四つの値をすべて区別する。
+
+計算では第一位置の指数を零に固定して他の三つを走らせ、
+$\zeta^a$ の十六共役の和を $17\mid a$ に応じて $16,-1$ とすればよい。
+\path{computations/split_forms.py} がこの計算と二鎖例外の降下、
+命題\ref{prop:repeat-positive-edge}と命題\ref{prop:split-graded-trace}の復元を行う。
+\path{computations/verify_split_forms.py} は四位置に順に作用させる群環計算でも
+同じ原始整数列を得ることを確認する。
+\end{proof}

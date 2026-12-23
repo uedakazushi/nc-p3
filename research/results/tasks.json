@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "例外二鎖と追加単純 b=1 の通常表示について添字付き代表の固定を外す。幾何学的自己同型の降下と射影比較を線型行列へ持ち上げる条件を分離し、同じ添字付き類を与える形式を求める。"
+      "next_action": "追加単純 b=1 の任意枠の通常表示から基礎体上の比較を計算する。中山の絡作用素の四次元空間で六関係の比較式を三次に移し、四つの比較直線を分離して、添字付き同型と通常同型の差を二段の平方判定で読む。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "例外二鎖と追加単純 b=1 の通常表示について添字付き代表の固定を外す。幾何学的自己同型の降下と射影比較を線型行列へ持ち上げる条件を分離し、同じ添字付き類を与える形式を求める。",
-    "known_obstruction": "孤立型以外では指定した添字付き代表の上での結果。非分裂形式を含む通常類の比較、末尾の四成分の有理表示の統合、全分類の総合検証と独立監査は未了。",
-    "state_of_claim": "例外二鎖、孤立型、追加単純の b=1 の指定代表の上で、基礎体上の全通常表示を六関係で与えた。中山と右twistを求め、追加単純の二つの通常類を有理係数で実現し、各類内の有理同型を二乗和の平方類で判定。",
+    "immediate_next_action": "追加単純 b=1 の任意枠の通常表示から基礎体上の比較を計算する。中山の絡作用素の四次元空間で六関係の比較式を三次に移し、四つの比較直線を分離して、添字付き同型と通常同型の差を二段の平方判定で読む。",
+    "known_obstruction": "追加単純の基礎体上の添字付き形式は基礎体上で周期一の範囲。追加単純の通常表示間の指標比較の実装、末尾の四成分の有理表示の統合、全分類の総合検証と独立監査は未了。",
+    "state_of_claim": "正次元のAS辺を通常の六関係に使えるかを線型代数で判定。例外二鎖と追加単純 b=1 で添字付き代表の固定を外し、基礎体上の通常同型と忘却写像を決定。二鎖・孤立型は混合関係の跡で復元し、追加単純は十七乗根から二つの有理添字付き類を構成。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,23 +267,35 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "例外二鎖と追加単純 b=1 の通常表示について添字付き代表の固定を外す。幾何学的自己同型の降下と射影比較を線型行列へ持ち上げる条件を分離し、同じ添字付き類を与える形式を求める。",
+      "first_action": "追加単純 b=1 の任意枠の通常表示から基礎体上の比較を計算する。中山の絡作用素の四次元空間で六関係の比較式を三次に移し、四つの比較直線を分離して、添字付き同型と通常同型の差を二段の平方判定で読む。",
       "seed_sources": [
         {
-          "path": "sections/split_graded.tex",
-          "label": "lem:split-graded-shifts"
+          "path": "sections/split_forms.tex",
+          "label": "prop:repeat-positive-edge"
         },
         {
-          "path": "sections/split_graded.tex",
-          "label": "thm:split-graded-tori"
+          "path": "sections/split_forms.tex",
+          "label": "lem:split-form-descent"
         },
         {
-          "path": "sections/split_graded.tex",
-          "label": "thm:split-eighth-norm"
+          "path": "sections/split_forms.tex",
+          "label": "thm:jordan-indexed-forms"
         },
         {
-          "path": "sections/split_graded.tex",
-          "label": "cor:split-graded-orders"
+          "path": "sections/split_forms.tex",
+          "label": "prop:split-graded-trace"
+        },
+        {
+          "path": "sections/split_forms.tex",
+          "label": "thm:eighth-graded-forms"
+        },
+        {
+          "path": "sections/split_forms.tex",
+          "label": "cor:eighth-indexed-forms"
+        },
+        {
+          "path": "sections/split_forms.tex",
+          "label": "prop:eighth-cyclotomic"
         }
       ],
       "assumptions": [
@@ -293,8 +305,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "例外二鎖、孤立型、追加単純の b=1 の指定代表の上で、基礎体上の全通常表示を六関係で与えた。中山と右twistを求め、追加単純の二つの通常類を有理係数で実現し、各類内の有理同型を二乗和の平方類で判定。",
-      "verification": "五つの第一枠と一移動の第二枠、四次直線の階数35の方程式、末尾の辺と中山の巡回規約、トーラスと有限部分の共役作用、二乗和の平方類と有理パラメータの有限位数条件を照合。",
+      "dependency_state": "正次元のAS辺を通常の六関係に使えるかを線型代数で判定。例外二鎖と追加単純 b=1 で添字付き代表の固定を外し、基礎体上の通常同型と忘却写像を決定。二鎖・孤立型は混合関係の跡で復元し、追加単純は十七乗根から二つの有理添字付き類を構成。",
+      "verification": "正次元の辺の全次数認識と四窓の再構成、Galois比較の線型持上げ、ノルム条件、巡回二倍拡大、符号と平方類の忘却を照合。十七乗根の群環内で二通りの計算を比較。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -304,7 +316,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "孤立型以外では指定した添字付き代表の上での結果。非分裂形式を含む通常類の比較、末尾の四成分の有理表示の統合、全分類の総合検証と独立監査は未了。"
+      "remaining_obligations": "追加単純の基礎体上の添字付き形式は基礎体上で周期一の範囲。追加単純の通常表示間の指標比較の実装、末尾の四成分の有理表示の統合、全分類の総合検証と独立監査は未了。"
     },
     {
       "id": "isolated-graded-roots",

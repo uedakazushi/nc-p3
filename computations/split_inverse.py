@@ -171,7 +171,7 @@ def _mixed(a):
     return key('mixed', _number(domain, -q-domain.one/q))
 
 
-def _split_operator(edge, pair):
+def _split_blocks(edge, pair):
     a, b = pair
     delta = sp.trace(a*a)/4
     require(a*a == delta*sp.eye(4) and b*b == delta*sp.eye(4),
@@ -186,7 +186,11 @@ def _split_operator(edge, pair):
     require(out[:, :2].is_zero_matrix and out[:, 2:].det(), 'Not an invertible mixed graph')
     eye = _eye(2, domain)
     f = _tensor(r.inv().transpose(), eye)*out[:, 2:]*_tensor(eye, d.transpose())
-    return _dm(K, domain)*f
+    return _dm(K, domain)*f, r, d, out[:, 2:]
+
+
+def _split_operator(edge, pair):
+    return _split_blocks(edge, pair)[0]
 
 
 def _partial(a, side):
