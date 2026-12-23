@@ -1,0 +1,240 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{三つの例外類の通常表示を六関係で書く}
+\label{sec:split-graded}
+
+片側反転の全通常表示は定理\ref{thm:mixed-bell-all-shifts}で得られている。
+系\ref{cor:split-inverse-incidence}の三成分で、そのほかに通常表示を持つ
+添字付き類は例外二鎖 $\mathsf E$、孤立型 $\mathsf I$、追加単純の $b=1$ の類 $Q_*$ である。
+ここでは標数零の体 $k$ 上で、これらの\emph{指定した添字付き代表}の上の
+通常表示を、すべて $k$ 上の行列で与える。
+
+\paragraph{代表と文字の順序}
+定理\ref{thm:extra-rational-window}の $(u,v)=(1,0)$、定理\ref{thm:isolated-rational-window}、
+定理\ref{thm:extra-rational-window}の $t^2=-1$ をこの順に取る。
+後二つでは既に $C(h)$ で基底を変更した後の窓を使う。すなわち $h^2=d$ として
+\[
+ C(h)=\begin{pmatrix}I&hI\\J&-hJ\end{pmatrix},\qquad
+ U_d(a,b)=\begin{pmatrix}aI&dbI\\bI&aI\end{pmatrix},\qquad
+ D_d(a,b)=a^2-db^2
+\]
+と置き、$d=-3,-1$ に対して順に $(C(h)^{-1})^{\otimes4}W$ を用いる。
+$U_d(a,b)$ の引数は $D_d(a,b)\ne0$ となる $[a:b]\in\mathbb P^1(k)$ とし、
+射影行列を表す。$C(h)$ による共役でこれは二対角ブロックの倍率 $a+bh,a-bh$ になる。
+以下 $U_d$ の $b$ は成分の座標と独立な変数である。
+
+代表窓の第一辺を $R_0$ と書き、次の記法で通常の六関係を与える。
+\[
+      \mathcal A(G)=T(k^4)\big/\big((1\otimes G^{-1})R_0\big).
+\]
+$R_0$ は最高テンソルの第一切断の列空間なので、独立な六列を取ればよい。
+
+\begin{lemma}[五つの有理一移動]\label{lem:split-graded-shifts}
+以下の $G$ は一位置移動の最初の枠を与える。$\mathcal A(G)$ の線型中山自己同型を
+$\nu$ とすると表の通りである。$I$ は二次の単位行列である。
+\[
+\begin{gathered}
+ P_e=\begin{pmatrix}1&e\\e&-1\end{pmatrix},\qquad
+ Q_e=\begin{pmatrix}0&e\\1&0\end{pmatrix},\qquad e=\pm1,\\
+ G_{\mathsf I}=\begin{pmatrix}
+ 3&-3&9&-3\\0&0&-6&0\\-3&1&3&-3\\2&0&0&0
+ \end{pmatrix},\quad
+ N=\begin{pmatrix}
+ -1&1&0&0\\-1&1&1&0\\0&0&-1&1\\-1&0&-1&1
+ \end{pmatrix},\\
+ G_0=\begin{pmatrix}
+ -1&1&1&0\\0&0&-1&0\\1&0&1&-1\\-1&0&0&0
+ \end{pmatrix},\quad
+ G_2=\begin{pmatrix}
+ -2&2&0&0\\0&-1&0&1\\0&0&2&-2\\0&1&0&1
+ \end{pmatrix}.
+\end{gathered}
+\]
+\[
+\begin{array}{c|c|c}
+ & G &\nu\\\hline
+ \mathsf E&P_e\oplus Q_e&-J\oplus Z\\
+ \mathsf I&G_{\mathsf I}&I_4\\
+ Q_*&G_j,\ j=0,2&N
+\end{array}
+\]
+添字 $j$ は二次関係上で $\nu\otimes\nu$ に固定される部分空間の次元に等しい。
+\end{lemma}
+\begin{proof}
+第二辺を $R_1$ とする。$(G\otimes G')R_0=R_1$ の比較には
+$\mathsf E$ で $G'=P_e\oplus2Q_e$、$G_{\mathsf I},G_0,G_2$ に対して順に
+\[
+ \begin{pmatrix}0&-2&0&0\\-1&-3&3&3\\0&0&0&-2\\-1&-1&-1&-3\end{pmatrix},
+ \quad
+ \begin{pmatrix}0&1&0&1\\-1&0&1&2\\0&1&0&-1\\1&2&1&0\end{pmatrix},
+ \quad
+ \begin{pmatrix}0&0&-1&0\\1&1&-1&-1\\-1&0&0&0\\-1&-1&-1&-1\end{pmatrix}
+\]
+を取る。これらはすべて可逆である。比較の等式と以下の小行列の計算は
+\path{computations/verify_split_graded.py} でも検査する。
+具体的には $E_i$ を $R_i$ の六列、$F_i$ をその左零空間の十行とし、
+行列単位 $e_{rs}$ に対し $F_1(G\otimes e_{rs})E_0$ を縦一列に並べた
+$60\times16$ 行列を作る。各々階数15であり、上の $G'$ の成分を並べた列を消す。
+定理\ref{thm:universal-edge-extension}で残りの射影枠は一意に定まる。
+一意性から各枠は $k$ 上にあり、非零成分一つを1にして持ち上げられる。
+従って定理\ref{thm:finite-projective-graded-fiber}の再構成が使える。
+同定理の射影枠の反復と矢スカラーの漸化式は $k$ 上でそのまま成立する。
+
+中山の計算では $E=(1\otimes G^{-1})E_0$、$F$ をその左零空間の十行とし、
+\[
+                 (I_4\otimes F\otimes I_4)(E\otimes E)
+\]
+の核を取る。これは $160\times36$ の階数35の行列で、核を $E\otimes E$ で送ると
+四次の三箇所すべてに関係を持つ直線となる。原始整数列 $w$ の非零成分数と
+絶対値の最大値は $\mathsf E$ の両符号で $(56,1)$、
+$G_{\mathsf I},G_0,G_2$ で順に $(204,81),(162,8),(184,5)$ である。
+$w$ の $4\times64$ 行列が、$64\times4$ 行列の転置の左に
+$-\nu$ を掛けたものに等しいことを検査すれば巡回式を得る。
+従って通常座標の最初の三辺は同じ六平面、末尾から先頭への辺は
+その第二因子に $\nu$ を掛けたものになる。
+最後に $((N\otimes N)-I_{16})E$ の階数は順に $6,4$ である。
+\end{proof}
+
+\paragraph{一移動を作用で割る方法}
+以下の三点では、添字付き射影安定群 $H$ は第一枠への射影で単射である。
+実際、定理\ref{thm:split-inverse}の証明により、代数閉包上で $H^\circ$ は二平面の相対倍率を動かすトーラスであり、
+その正規化群は両枠の二平面を保つか、両方で交換する。
+従って第一枠が自明なら第二枠は二平面を保つ。二本の可逆な純関係を
+保つので各平面ではスカラーとなり、可逆な混合グラフを保つので二倍率も等しい。
+残りの枠の一意性は定理\ref{thm:universal-edge-extension}による。
+以下 $H$ を第一枠で書く。定理\ref{thm:finite-projective-graded-fiber}と
+系\ref{cor:finite-fiber-twisted-conjugacy}により他の第一枠は $Ga,\ a\in H(k)$ で尽きる。
+$h\in H$ の第二枠を $h_1$ とし $\varphi(h)=G^{-1}h_1G$ と置くと
+\[
+                       a\longmapsto\varphi(h)a h^{-1}
+\]
+が通常同型を与える作用である。ここでも $k$ 上の枠の一意性を使える。
+この三点では $H$ は可換であり、通常自己同型の射影像は $\varphi$ の固定群となる。
+その元 $c$ による通常右twistは $Ga$ を $Gac$ にする。
+
+\begin{theorem}[例外二鎖と孤立型の通常表示]\label{thm:split-graded-tori}
+指定した各代表の上で、次の行列が $k$ 上の通常表示を重複なく尽くす。
+\[
+ \begin{array}{c|c|c}
+ &G&\nu\\\hline
+ \mathsf E&P_e\oplus vQ_e,\quad e=\pm1,\ v\in k^\times&
+              -v^{-2}J\oplus v^2 Z\\
+ \mathsf I&G_{\mathsf I}U_{-3}(a,b)&
+              U_{-3}(a,b)^4/D_{-3}(a,b)^2
+ \end{array}
+\]
+それぞれの行のすべての表示が通常右twistで相互に移る。
+孤立型では $k$ 上の添字付き代表を指定する条件も外せる。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:split-graded-shifts}と系\ref{cor:finite-fiber-twisted-conjugacy}を使う。
+例外二鎖では $T(v)=I\oplus vI$ および $B_0=J\oplus Z$ が
+両枠に同じ作用を持ち第一辺を保つ。これが $H$ を生成することを示す。
+
+定理\ref{thm:split-inverse}の一次元の場合で二因子の役は異なり交換されない。
+補題\ref{lem:split-edge-operator}の共役を使うと、定理\ref{thm:extra-rational-window}の
+軸上で二つの部分跡は $Z,e_{21}$ である。ここだけ行列単位を1から数える。
+自己比較では両方に同じ倍率 $\lambda$ が掛かり、$Z$ により $\lambda=\pm1$ である。
+反交換因子 $X_0\otimes Z$ にも同じ符号が掛かる。第二因子では
+$e_{21}$ の核が保たれ、$Z$ が符号倍されるため、$Z$ の符号は正に限る。
+従って第二因子の射影行列は $I,Z$ のいずれかで、
+第一因子の射影行列は $Z,X_0$ の両方に符号 $\lambda$ を与える $I,J$ のいずれかである。
+実際、各組が行列環を生成するので指定した符号に対する射影行列は一意である。
+これで $H$ は $T$ と $B_0 T$ の二つに尽きる。
+
+$B_0$ は $P_e\oplus Q_e$ と反交換するので射影的に $\varphi$ は恒等である。
+$(P_1\oplus Q_1)B_0$ は $P_{-1}\oplus(-Q_{-1})$ と比例する。
+従って符号と $v$ は全表示を区別し、右twistが推移的に作用する。
+孤立型では定理\ref{thm:split-bell-locus}のトーラスだけが $H$ である。
+その $k$ 点はちょうど $U_{-3}(a,b)$ の射影類である。実際、射影直線の
+この開部分は代数閉包上で二つの倍率の比を一意に表す。
+両枠で同じ作用を持ち、$G_{\mathsf I}$ と可換なのでやはり $\varphi$ は恒等となる。
+さらに系\ref{cor:isolated-rational-uniqueness}を使える。
+
+両方で、基準通常表示の最高直線には各語に両平面の文字が二回ずつ現れる。
+実際、各位置のトーラス作用のもとで代表窓はこの重みにあり、
+基準一移動の全枠はトーラスの作用と射影的に可換である。
+二平面を交換すればトーラスに逆数で作用するので、各枠は二平面を保つ。
+従って二倍率を $s,t$ とすると最高直線の倍率は $s^2t^2$ である。
+補題\ref{lem:top-character-spectral-twist}で $\nu$ を $s^2t^2$ で割り、
+twist行列の四乗を掛けると表の式を得る。
+\end{proof}
+
+\begin{theorem}[追加単純の二つの通常類と平方類]\label{thm:split-eighth-norm}
+$Q_*$ の指定代表の上の $k$ 上の通常同型類を尽くす第一枠の代表は
+\[
+                    G_j U_{-1}(a,b),\qquad j=0,2
+\]
+である。二つが $k$ 上で通常同型である必要十分条件は $j$ が同じで、
+$a^2+b^2$ の $k^\times$ における平方類が同じことである。
+線型中山は常に $N$ であり、位数は8である。射影通常自己同型群は
+$N$ で生成される位数4の群で、各表示の通常右twistはその通常同型類を保つ。
+従って代数閉包上での定理\ref{thm:bell-eighth-intrinsic}の二類には
+どちらにも有理係数の代表がある。
+\end{theorem}
+\begin{proof}
+$T$ を $U_{-1}$ のトーラスとし $M=G_0^{-1}G_2$ とする。
+補題\ref{lem:split-graded-shifts}から $M$ は添字付き安定群 $H$ に属し、
+中山 $N$ も $G_0$ による通常表示の自己同型として $H$ に属する。
+線型行列として
+\[
+ \begin{gathered}
+ NM=-MN,\qquad N^2=U_{-1}(0,-1),\qquad
+ M^2=2U_{-1}(1,-1),\\
+ N^4=-I_4,\qquad U_{-1}(1,-1)^2=2N^2
+ \end{gathered}
+\]
+であり、両行列は $T$ と可換である。特に $N,M,NM$ はそれぞれ
+他の生成元と反交換するので $T$ に入らない。
+定理\ref{thm:split-rational-charts}の四つの剰余類をこれで尽くす。
+各類に $k$ 点があるから $H(k)$ は $T(k),N,M$ で生成され、射影的に可換である。
+
+系\ref{cor:finite-fiber-twisted-conjugacy}の作用を $G_0$ について計算すると
+\[
+         \varphi(t)=t^{-1}\quad(t\in T),\qquad
+         \varphi(N)=N,\qquad \varphi(M)=NM .
+\]
+最初の式は $T$ が両枠で同じで、$G_0$ が二平面を交換することから従う。
+他の二式は
+\[
+ (N\otimes G_0 N G_0^{-1})R_0=R_0,\qquad
+ (M\otimes G_0 N M G_0^{-1})R_0=R_0
+\]
+で確認できる。どちらも先の六列と十行による零判定である。
+固定群は $M$ の因子を持たず、$T$ 上の固定点は $1,N^2$ なので
+$\langle N\rangle$ である。通常同型で割る部分群は
+$T(k)^2\langle N\rangle$ である。これは固定群を含み、$T(k)$ との交叉は
+$N^2$ が射影的に平方であることからちょうど $T(k)^2$ となる。
+よって剰余の代表は $1,M$ にそれぞれ $T(k)/T(k)^2$ を掛けたものになる。
+通常右twistの主張も従う。代数閉包上では $T$ による共役で
+各 $U_{-1}(a,b)$ を消すことができ、共役行列の第一枠は $N$ と可換である。
+従って線型中山は元の枠でも $N$ に等しい。
+
+最後に $E=k[h]/(h^2+1)$ とし $\bar h=-h$ とする。
+$T(k)=E^\times/k^\times$ の $[a+bh]$ にノルムの平方類を対応させる。
+ノルムが $c^2$ なら $z=(a+bh)/c$ はノルム1である。$z\ne-1$ のとき
+$y=1+z$、$z=-1$ のとき $y=h$ とすれば $z=y/\bar y=y^2/(y\bar y)$ である。
+これは $E$ が分裂する場合にも成立する。よって核は正確に $T(k)^2$ である。
+\end{proof}
+
+\begin{corollary}[有理パラメータでの線型中山の位数]\label{cor:split-graded-orders}
+$k=\mathbb Q$ とする。例外二鎖では $v=\pm1$ で位数4、他は無限である。
+孤立型では $ab=0$ の二類で恒等、$a=\pm b,\pm3b$ の四類で位数3、残りは無限である。
+追加単純の上の二行では常に位数8で、各行の中には有理同型類が無限個ある。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:split-graded-tori}の例外二鎖で $v^2$ が1の冪根となるのは $v^2=1$ のときである。
+孤立型で $h^2=-3$ とすると線型中山の固有値は
+$(a+bh)/(a-bh)$ の平方とその逆数である。二次体内の1の冪根は
+$\pm1,(\pm1\pm h)/2$ に限る。実際、根の次数が2以下なので位数は
+$1,2,3,4,6$ に限り、この体は原始四乗根を含まない。
+各値を代入すると主張の六点を得る。
+定理\ref{thm:split-eighth-norm}の平方類が無限にあることは次から従う。
+有限個なら各代表の分子分母の素因子をすべて集め、その積を $m$ とする。
+$m^2+1$ は平方でなく、集めたどの素数でも割れないので新しい平方類を与える。
+\end{proof}
+
+\paragraph{再現}
+\path{computations/split_graded.py} は六関係、通常座標での最高直線、線型中山、
+有理数体とその代数閉包での通常同型、右twistの比較を与える。
+\path{computations/verify_split_graded.py} は五つの基準表示と安定群の作用を検算し、
+最高直線から四辺と線型中山を再計算する。
