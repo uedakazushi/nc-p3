@@ -78,7 +78,6 @@ class EdgeComparisonTests(unittest.TestCase):
         self.assertTrue(_eliminate(RATIONAL, _binary_equations(RATIONAL, forms, v, v), v, v))
         self.assertFalse(_eliminate(RATIONAL, _binary_equations(RATIONAL, forms, v, w), v, w))
 
-    @unittest.skipUnless(HAS_SINGULAR, 'requires Singular')
     def test_two_distinct_quadratic_fields(self):
         if find_spec('numpy') is None:
             self.skipTest('numpy needed for fast AS recognition of this example')

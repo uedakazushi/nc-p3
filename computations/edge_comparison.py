@@ -18,6 +18,7 @@ from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
                          transpose as matrix_transpose)
 from edge_field import I, ZERO, Linear, edges_of, rotate, transpose
 from edge_sites import load_rows
+from edge_spectrum import Maps, spectrum
 from indexed_comparison import polar
 
 
@@ -124,15 +125,31 @@ class Edge:
                                      % self.field.q))
         return tuple(entries)
 
+    def _spaces(self, other):
+        if self.finite != other.finite or self.dimension != other.dimension:
+            return None
+        if not all(self.signature(i) == other.signature(i) for i in I):
+            return None
+        return [_intertwiners(self.matrices(i), other.matrices(i), RATIONAL) for i in (1, 2)]
+
+    def projective_maps(self, other):
+        """All geometric maps as a finite etale algebra, or None outside this method."""
+        spaces = self._spaces(other)
+        if spaces is None:
+            return Maps.empty()
+        return spectrum(self.inner, other.inner, *spaces, RATIONAL)
+
     def isomorphic(self, other):
         """All comparisons between the two completed edges take place over QQ."""
-        if self.finite != other.finite or self.dimension != other.dimension:
-            return False
         if partner(ID, constraints(self.inner, other.inner, RATIONAL), RATIONAL) is not None:
             return True
-        if not all(self.signature(i) == other.signature(i) for i in I):
+        spaces = self._spaces(other)
+        if spaces is None:
             return False
-        spaces = [_intertwiners(self.matrices(i), other.matrices(i), RATIONAL) for i in (1, 2)]
+        if min(map(len, spaces)) > 1:
+            data = spectrum(self.inner, other.inner, *spaces, RATIONAL)
+            if data is not None:
+                return bool(data.count)
         return compare(self.inner, other.inner, RATIONAL, *spaces)
 
     def _fixed_frame(self, shift):
@@ -158,16 +175,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('target', type=Path, nargs='?')
+    parser.add_argument('--maps', action='store_true',
+                        help='also enumerate projective maps when the contraction test applies')
     parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
     args = parser.parse_args()
     try:
         source = Edge(load_rows(args.source), use_places=not args.exact)
         if args.target:
             target = Edge(load_rows(args.target), use_places=not args.exact)
-            result = dict(indexed_isomorphic=source.isomorphic(target),
-                          completion_degrees=[source.degree, target.degree])
+            maps = source.projective_maps(target) if args.maps else None
+            same = bool(maps.count) if maps is not None else source.isomorphic(target)
+            result = dict(indexed_isomorphic=same, completion_degrees=[source.degree, target.degree])
         else:
             result = dict(minimum_period=source.minimum_period(), completion_degree=source.degree)
+            maps = source.projective_maps(source) if args.maps else None
+        if args.maps:
+            result['projective_maps'] = None if maps is None else maps.record()
     except (ValueError, KeyError, TypeError, OSError, ZeroDivisionError, RuntimeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result))
