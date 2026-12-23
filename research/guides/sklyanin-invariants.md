@@ -32,6 +32,8 @@ print(f['first']['geometric_key'], f['first']['rational_period'], t['first']['in
 PY
 ```
 
+[逆向きの計算](sklyanin-model.md)では標点と曲線の係数、または正規化後の商座標から二組の六関係を作れる。
+
 - `geometric_key` は安定商での比較用で、二つの辺が代数閉包上で添字保持同型であることと一致が同値になる。最初と二番目の比較は同じ j 値を使う。
 - `rational_marked_jacobian_scales` は原点と標点を保つ有理同型の倍率だけを返す。存在しても、指定された曲線や二つの辺の有理同型には[捩れと偏極の照合](sklyanin-pencils.md)が要る。三番目の組では標点付きの有理同型すら存在しない。
 - `rational_period` は有理な辺の最小周期である。曲線だけを与えたときは、それを二射影に持つ有理な辺が存在すれば全てに共通する値である。`geometric_graded_classes` は代数閉包上で通常表示を graded 同型で割った個数である。

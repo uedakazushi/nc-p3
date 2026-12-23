@@ -21,6 +21,17 @@ def _square(x):
     return x >= 0 and isqrt(x.p)**2 == x.p and isqrt(x.q)**2 == x.q
 
 
+def quotient_key(a, u, v):
+    a, u, v = map(Rational, (a, u, v))
+    if u:
+        return 'u', a/u**2, v**2/u**3
+    if a:
+        return 'a', v**4/a**3
+    if v:
+        return ('v',)
+    raise ValueError('Expected a nonzero weighted point')
+
+
 def section(a, u, v):
     """Equation of the two projections x and (y-v)/(x-u)."""
     return Matrix([[0, 0, 1], [-1, 0, u], [u, -2*v, u**2+a]])/2
@@ -66,11 +77,7 @@ class Parameters:
     @property
     def key(self):
         """Equal keys characterize geometric indexed equivalence."""
-        if self.u:
-            return 'u', self.a/self.u**2, self.v**2/self.u**3
-        if self.a:
-            return 'a', self.v**4/self.a**3
-        return ('v',)
+        return quotient_key(self.a, self.u, self.v)
 
     def rational_scales(self, target):
         """Scales of the marked Jacobian only. No assertion about the torsor."""
