@@ -78,6 +78,16 @@ def mixed_data(t):
     return mixed_blocks(q, 1, t/q), frames
 
 
+def exceptional_data(m, t):
+    """On either exceptional class, prescribe the quadratic field of the singletons."""
+    q = -sp.Rational(m)/2
+    c = (1+t)/(1-t) if q == 1 else -sp.S.One
+    b = Matrix([[1, t], [1, -t]])
+    frames = (sp.diag(b, b), sp.diag(Z*b, (1+q/c)*b),
+              sp.diag(Z*b, (1+q*c)*b), sp.diag(b, b))
+    return mixed_blocks(q, c, 1-1/c), frames
+
+
 def extra_data(t):
     f = Matrix([[1-t, 0, 0, 0], [t-1, 1, 0, -1],
                 [t-1, 0, (1-t)/(1+t), (t-1)/(1+t)], [0, 0, 0, 1/(1+t)]])
@@ -135,6 +145,13 @@ def isolated_window():
     return sp.ImmutableMatrix(w)
 
 
+@lru_cache(None)
+def _exceptional_window(m):
+    blocks, frames = exceptional_data(m, T)
+    w = change_frames(split_window(*blocks), frames)
+    return sp.ImmutableMatrix(w.applyfunc(_even))
+
+
 def _rational(x):
     q = sp.Rational(x)
     if not q.is_Rational:
@@ -169,9 +186,19 @@ def describe(component, value=None):
     return result
 
 
-def representative(component, value=None, *, window=False):
+def representative(component, value=None, *, window=False, order_square=None):
     name, v = key(component, value)
-    if name == 'isolated':
+    if order_square is not None:
+        if name != 'mixed' or v not in (2, -2):
+            raise ValueError('Use an ordering square only at m = 2 or -2')
+        delta = _rational(order_square)
+        if not delta:
+            raise ValueError('The ordering square must be nonzero')
+        if sp.sqrt(delta).is_Rational:
+            w = split_window(*mixed_blocks(-v/2, 0, sp.S.One))
+        else:
+            w = _exceptional_window(v).xreplace({S: delta})
+    elif name == 'isolated':
         w = isolated_window()
     elif name == 'jordan':
         w = split_window(*boundary_blocks(sp.S.One, sp.S.Zero))
@@ -244,13 +271,17 @@ def main():
     choice.add_argument('--jordan', action='store_true')
     choice.add_argument('--isolated', action='store_true')
     parser.add_argument('--export', choices=('edge', 'window'))
+    parser.add_argument('--order-square', help='at m = 2 or -2, prescribe the ordering extension')
     args = parser.parse_args()
     name = next(x for x in ('mixed', 'extra', 'jordan', 'isolated') if getattr(args, x))
     value = getattr(args, name) if name in ('mixed', 'extra') else None
     try:
         if args.export:
             window = args.export == 'window'
-            result = list(map(int if window else str, representative(name, value, window=window)))
+            w = representative(name, value, window=window, order_square=args.order_square)
+            result = list(map(int if window else str, w))
+        elif args.order_square:
+            parser.error('An ordering square requires --export')
         else:
             result = describe(name, value)
         print(json.dumps(result))

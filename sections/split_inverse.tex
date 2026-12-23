@@ -1,0 +1,234 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{三成分への所属と座標を一辺から直接求める}
+\label{sec:split-inverse}
+
+入力は標数零の体 $k$ 上の六平面 $R\subset V\otimes V'$、$\dim V=\dim V'=4$ である。
+四窓、二平面分解、正則性のいずれも仮定しない。以下で「三成分」は
+系\ref{cor:split-fields-of-definition}の三成分を指す。
+
+\begin{theorem}[無限小安定群からの三成分の判定]\label{thm:split-inverse}
+次の検査は $R$ が三成分のAS点の第一辺となるために必要十分で、
+通れば系\ref{cor:split-fields-of-definition}の型と座標を与える。
+必要なのは線型代数、四次以下の一変数多項式の最大公約数と
+高々一つの平方根である。出力の座標は $k$ に属する。
+\end{theorem}
+\begin{proof}[三十変数の線型系]
+まず
+\[
+ \mathfrak h=\{(g,g')\in\mathfrak{sl}(V)\oplus\mathfrak{sl}(V'):
+           (g\otimes1+1\otimes g')R\subset R\}
+\]
+を計算する。すなわち六列を変換し、$R$ を消す十行の基底を左から掛けた
+六十成分を零にする。$e=\dim\mathfrak h$ が1か2でなければ除外する。
+
+実際、標数零では二枠の射影安定群の次元は $e$ であり、
+定理\ref{thm:universal-edge-extension}で四位置の射影安定群と同じである。
+片側反転は全て $e=2$ である。定理\ref{thm:mixed-bell-all-shifts}より、
+その二つの独立な倍率は二本の単独文字に掛かり、残りの二文字は同じ重みを持つ。
+残りは全て $e=1$ であり、二平面の相対倍率がこの方向を与える。
+これは定理\ref{thm:split-rational-charts}の証明と、例外二鎖における
+定理\ref{thm:extra-rational-window}の軌道次元59による。
+重みの多重集合は、両側で跡を零にした後も両側で一致する。
+以下、ある検査が失敗したら指定した順序の候補を除外する。
+\end{proof}
+
+\begin{proof}[二次元の場合]
+$\mathfrak h$ の基底を $u,v$ とし、$u+jv,\ j=0,1,2,3$ の中で
+左右の特性多項式が等しく、重複度が $1,1,2$ で、両行列とも対角化可能なものを取る。
+必要な場合に必ず見付かる。相異なる三重みのうち各二つが一致する値は高々一つだからである。
+重根は導関数との最大公約数から $k$ 上で得られ、残る二根には平方根一つで足りる。
+
+左右の同じ固有値を対応させ、二つの単純固有線の生成元を左で $x,z$、右で $x',z'$、
+重複度二の固有空間を $Y,Y'$ とする。
+$R$ が次の各部分の直和であることを検査する。$y$ は $Y'$ の列ベクトルである。
+\[
+   xz'-pzx',\qquad xy-(T_x y)x',\qquad zy-(T_z y)z',\qquad N_0\in Y\otimes Y'.
+\]
+$p\ne0$ とし、$T_x,T_z:Y'\to Y$ と $N_0$ の三行列は可逆とする。
+さらに
+\[
+   A=p^{-1}T_xT_z^{-1},\quad N=N_0T_z^{\mathsf t},\qquad
+   \operatorname{tr} A=0,\quad N=N^{\mathsf t},\quad AN=NA^{\mathsf t}
+\]
+を要求する。通れば片側反転で、
+\[
+                  q=-\det A,\qquad m=-q-1/q
+\]
+である。
+
+実際、右の $x'$ を $1/p$ 倍し、$Y'$ に $T_z$ を作用させると
+$p=1,T_z=I,T_x=A,N_0=N$ の表示になる。
+単独文字と二つの純直線の生成元の選択を変えても、
+$A$ への作用は共役、$N$ への作用は同じ基底変更の合同と共通倍率である。
+単独文字を交換すれば $A$ は逆行列になり、$N$ は $AN$ の倍率に変わる。
+定理\ref{thm:mixed-rational-window}の元の表示では $A=\iota a Z,N=I$ にでき、
+いずれの順でも全検査を通る。逆に固有値が相異なる $A$ を対角化すると
+$AN=NA^{\mathsf t}$ から $N$ は対角となる。
+両対角成分は非零なので、固有線の倍率で $N=I$ に取れ、同定理の表示が戻る。
+\end{proof}
+
+\begin{proof}[一次元の場合]
+$\mathfrak h$ の生成元を $(g,g')$ とし、$g^2=(g')^2=\delta I_4,\ \delta\ne0$ を要求する。
+両側の固有値 $\sqrt{\delta},-\sqrt{\delta}$ の順に二平面を取る。
+純部分がそれぞれ可逆な一行列の作る直線、混合部分が両射影の可逆な
+四平面であり、三部分の直和が $R$ であることを検査する。
+補題\ref{lem:split-edge-operator}の $L$ を計算する。
+具体的には、純行列が $R_0,D_0$、元の枠での混合グラフが $F_0$ のとき、
+\[
+              L=K(R_0^{-\mathsf t}\otimes I)F_0(I\otimes D_0^{\mathsf t})
+\]
+である。以下の二検査を、必要なら二平面の順序を交換して繰り返す。
+
+\paragraph{跡が零でないとき}
+$G=4L/\operatorname{tr}L,\ G'=16G^{-1}$ として
+$\operatorname{tr}G'=4$ を検査する。
+定理\ref{thm:isolated-rational-window}の半分の部分跡から $A,A',B,B'$ を作り、
+$h=(3+\det A)/2$ とする。
+$h^2=-3$、両組の平方と積の跡、十六の跡の表が同定理の通りなら孤立型である。
+表の導出と行列環の基底の証明が両向きを与える。追加単純と例外二鎖は
+下の跡零の式で平方が非零スカラーなので、順序を変えてもこの場合に入らない。
+
+\paragraph{跡が零のとき}
+半分の部分跡を $A,B$ とし、$\alpha=-\det A,\ \beta=-\det B$ とする。
+次の検査を行う。
+\[
+ \begin{gathered}
+ \alpha(\alpha-\beta)(\alpha+\beta)\ne0,\qquad B\ne0,\\
+ H=(A\otimes B-\alpha I_4)^{-1}(L-A\otimes I-I\otimes B),\\
+ H^2=\alpha^{-1}I_4,\qquad
+ H(A\otimes I)=-(A\otimes I)H,\quad H(I\otimes B)=-(I\otimes B)H .
+ \end{gathered}
+\]
+また $H_{ij,kl}$ を $ik,jl$ の順に並べた行列の階数が1であることを要求する。
+逆行列は $(A\otimes B)^2=\alpha\beta I_4$ によって存在する。
+ここで $A,B$ は跡零なので $A^2=\alpha I,\ B^2=\beta I$ を使った。
+最後の階数は $H=H_1\otimes H_2$ と書けることに等しく、両因子は可逆である。
+
+$\beta\ne0$ なら追加単純の開部分で、座標は
+\[
+             b=-\left(\frac{\beta-\alpha}{\beta+\alpha}\right)^2 .
+\]
+これは定理\ref{thm:extra-rational-window}の $N$ の比較そのものである。
+実際、反交換する可逆行列の各組で両行列も積も跡零なので、
+$N$ の半分の部分跡は指定の $A,B$ である。
+$\beta=0$ なら例外二鎖である。実際、全体の倍率で $\alpha=1$、
+因子の逆倍率で $H_i^2=I$ とできる。$A,H_1$ を $Z,X_0$ にし、
+$H_2$ を対角化する。零でない $B$ と反交換するので $H_2$ は固有値 $1,-1$ を持つ。
+$B$ は一つの非対角成分だけが非零で、対角共役でその成分を1にできる。
+従って前記の二母数表示の軸上の非零点になる。逆にその軸の表示は実際にこの検査を通る。
+
+各検査は $L$ の二因子共役と倍率に依存しない。
+特に $L$ の倍率を $c$ とすると $\alpha,\beta$ は $c^2$ 倍、$H$ は $c^{-1}$ 倍になる。
+逆向きの同定は幾何学的な基底変更の存在だけを使っている。
+検査自体にこれらの基底変更やそのための平方根は要らない。
+復元した値が $k$ に属することは系\ref{cor:split-fields-of-definition}による。
+\end{proof}
+
+\begin{corollary}[一辺から読む交叉と特殊化]\label{cor:split-inverse-incidence}
+正の判定の後、二入力の代数閉包上での添字保持同型は型と値の一致で判定できる。
+一位置移動は追加単純の開部分で $b\mapsto1/b$、他では恒等である。
+他成分との交点は片側反転の $m=-2$ で七次成分、$m=2$ で追加単純成分に限る。
+一軌道を固定した真のAS特殊化は例外二鎖から $m=2$ への一つだけである。
+\end{corollary}
+\begin{proof}
+同型は定理\ref{thm:split-inverse}と系\ref{cor:split-fields-of-definition}による。
+定理\ref{thm:split-simple-surface}の一位置移動では平方座標の対
+$\{-1,b\}$ が $\{-1,1/b\}$ に移る。
+残りの軌道は周期1である。交点は定理\ref{thm:septic-total-incidence}と
+定理\ref{thm:isolated-split-component}による。
+三成分内のAS点は定理\ref{thm:split-regular-limits}により半安定である。
+孤立型、片側反転および追加単純の開部分は半安定部で閉軌道であり、
+例外二鎖だけが定理\ref{thm:extra-rational-window}の原点へ移る。
+他にその閉軌道へ移る類が三成分内にないので主張を得る。
+\end{proof}
+
+\begin{theorem}[固有空間を個別に定義する体]\label{thm:split-ordering-field}
+定理\ref{thm:split-inverse}の三成分の $k$ 上の一辺を取る。
+二つの単純固有線、または二つの固有平面を左右とも個別に定義する最小の体を $E$ とする。
+$E=k(\sqrt{\Delta})$ と書いたときの平方類は次の通りである。
+\[
+\begin{array}{c|c}
+ \text{型}&\Delta\\\hline
+ \text{片側反転、}m\ne\pm2&m^2-4\\
+ \text{追加単純、}b\ne0,-1&-b\\
+ \text{例外二鎖}&1\\
+ \text{孤立split}&-3
+\end{array}
+\]
+片側反転の $m=2,-2$ では、それぞれ $k^\times$ の全ての平方類が実現する。
+従ってこれらの値では、幾何学的に同型な辺でも、指定した体上での同型に
+相異なる障害が生じる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:split-inverse}の固有空間は $\mathfrak h$ の同時重み空間だから内在的である。
+単独文字の交換は $q$ を逆数にする。$q$ は $T^2+mT+1$ の根なので、
+根が異なる場合はその二根の交換と固有線の交換は同値である。
+同様に追加単純では $L^2$ が非零スカラーで、順序の交換は
+$r=\beta/\alpha$ を逆数にする。$r\ne0,\pm1$ であるから、
+これは $(r-1)/(r+1)$ の符号変更と同値である。
+例外二鎖では二つの部分跡のうち一方だけが冪零で、順序の交換は起こらない。
+孤立型では $G$ が因子交換と共役を除き $G'$ に移る。
+従って $A$ の平方の $3-2h$ が $B$ の平方の $3+2h$ に替わる。
+二平面の交換は $h^2=-3$ の二根の交換と同値である。
+
+\paragraph{片側反転の二つの例外値}
+体が $k$ 自身となる表示は定理\ref{thm:mixed-rational-window}で得た。
+$\Delta$ が非平方のとき $t^2=\Delta$ と置き、同定理で
+\[
+ q=-m/2,\qquad
+ c=\begin{cases}(1+t)/(1-t)& q=1,\\-1&q=-1,\end{cases}\qquad
+ \lambda=1-1/c
+\]
+を取る。$c\bar c=1,\ c^2\ne q$ であり、$\bar\lambda/\lambda=-c$ である。
+四位置の新基底を、同じ $B=\left(\begin{smallmatrix}1&t\\1&-t\end{smallmatrix}\right)$ で
+\[
+  B\oplus B,\qquad ZB\oplus(1+q/c)B,\qquad
+  ZB\oplus(1+qc)B,\qquad B\oplus B
+\]
+とする。二つの括弧の倍率は非零である。
+対応する共役の行列は順に
+\[
+  X_0\oplus X_0,\qquad -X_0\oplus(q/c)X_0,\qquad
+  -X_0\oplus(qc)X_0,\qquad X_0\oplus X_0 .
+\]
+これらが $\bar W$ を $W$ に送る。実際、$XYXY,YXYX$ の比較には
+$X_0\bar A=\operatorname{diag}(1,q)$ および
+$X_0\bar M\operatorname{diag}(1,q)=(q/c) M$ を使う。
+二つの単位交差成分の倍率は1であり、$YYXX,XXYY$ の倍率は
+$-\bar\lambda/(c\lambda)$ とその逆数である。
+従って四窓は $k$ 上に降りる。この共役は両位置の二本の単独文字を入れ替えるので、
+最小の体は指定した二次拡大である。
+\end{proof}
+
+\begin{corollary}[孤立型の基礎体上の一意性]\label{cor:isolated-rational-uniqueness}
+標数零の任意の体 $k$ 上で、孤立splitの二つの代表辺は
+$k$ 上の二枠で同型である。代表四窓についても $k$ 上で同型である。
+\end{corollary}
+\begin{proof}
+$E=k(h),\ h^2=-3$ とする。まず $E$ 上で二枠同型が取れる。
+実際、定理\ref{thm:split-ordering-field}により二平面は $E$ 上にあり、順序は
+定理\ref{thm:isolated-rational-window}の $3-2h$ に合わせられる。
+定理\ref{thm:split-inverse}で照合した二組の行列基底の比較には $2h Z$ の二固有線とその一方のベクトルの選択で足りるので、
+二因子での共役も $E$ 上で取れる。残る倍率は右の二平面の相対倍率で消せる。
+
+$E/k$ が二次のとき、二枠同型を $f$ としてその共役との差を考える。
+終域の全射影安定群は定理\ref{thm:split-bell-locus}により、
+両位置で最初の平面に1、次の平面に $a$ を掛ける $T(a)$ の全体である。
+従って $\bar f f^{-1}=T(a)$ と書け、$\overline{T(a)}=T(\bar a^{-1})$ なので $a\in k^\times$ となる。
+第一枠の行列持上げを $f_0$ とし、終域の二平面への射影を $p_1,p_2$ とすれば
+\[
+             \bar f_0 f_0^{-1}=z(p_1+a p_2),\qquad z\in E^\times.
+\]
+両平面は共役で交換されるので、共役との積から $z\bar z a=1$ を得る。
+よって $T(z^{-1})f$ は共役で固定される。
+各枠の非零成分一つを1にすれば $k$ 上の比較を得る。
+四窓でも、定理\ref{thm:universal-edge-extension}から
+他の二位置の射影比較は一意である。従って各々Galois不変で $k$ 上に取れる。
+\end{proof}
+
+\paragraph{実装と検算}
+\path{computations/split_inverse.py} は有理係数の六列を受け取り、
+型、座標、周期、所属成分、順序を定める平方類と一軌道の特殊化を返す。
+\path{computations/verify_split_inverse.py} は二枠と関係基底を別々に動かし、
+四始点の比較、二軸と原点、七次成分からの入力、
+および期待した安定群次元を保つ不適合例を検算する。
