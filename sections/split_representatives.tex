@@ -1,0 +1,432 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{二平面分解の三成分を同型類の定義体上で書く}
+\label{sec:split-representatives}
+
+ここでは、片側反転、追加単純、孤立splitの三成分を扱う。
+例えば孤立型は幾何学的にはただ一類だが、これまでの代表には六次方程式と
+虚数単位を用いた。三成分とも、幾何学的な添字保持類を指定する値だけから
+四テンソルと一辺を構成できることを示す。以下 $k$ は標数零の任意の体とし、
+類の比較は代数閉包上で行う。
+
+\begin{lemma}[混合四式を一つの作用素で表す]\label{lem:split-edge-operator}
+二平面分解を固定し、辺の二つの純関係が可逆、混合部分の両射影も可逆とする。
+順序付き分解を保つ二枠同型類は、下で構成する四次正方行列 $L$ の
+共通倍率と二つの二次正方行列のテンソル積による共役で分類される。
+順序を逆にすると、二つの因子を交換した $L^{-1}$ の類に移る。
+\end{lemma}
+\begin{proof}
+左右の文字を $X\oplus Y,\ X^*\oplus Y^*$ と書く。右の同定には二本の純関係を使い、
+それぞれの係数行列を単位行列にする。左と右の文字の順はともに二文字ずつ $X,Y$ の順とする。
+混合四式を
+\[
+ x_i y_j^*+\sum_{k,l=0}^1 F_{kl,ij}\,y_l x_k^*
+ \qquad(0\le i,j\le1)
+\]
+と書く。出力側は $X^*,Y$ の順である。以下
+\[
+ I=I_2,\quad X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \quad Z=\operatorname{diag}(1,-1),\quad J=ZX_0,\quad
+ K=J\otimes J,\qquad L=KF
+\]
+とし、$S$ を二因子の交換とする。純関係の直線を保つ比較は
+左を $P,Q$ とすれば、右は独立な倍率を除き $P^{-\mathsf t},Q^{-\mathsf t}$ である。
+従って $F$ は倍率を除き
+\[
+     (P^{-\mathsf t}\otimes Q) F (P\otimes Q^{-\mathsf t})^{-1}
+\]
+に移る。$J$ の恒等式から $L$ は倍率を除き $P\otimes Q^{-\mathsf t}$ による共役に移る。
+任意の倍率も右の二倍率の比で実現する。分解交換は $F$ を $SF^{-1}S$ にするので、
+$L$ では $K$ による共役を除き主張の式を得る。
+\end{proof}
+
+\paragraph{四窓の共通の作り方}
+以下の構成には $F$ と二次正方行列 $R,D$ の三つを使う。
+各位置の文字を二文字ずつに分け、各文字のビットを $i,j,k,l$ とする。
+最高テンソル $W(F,R,D)$ の色ごとの係数を次の通りに取る。表外は零である。
+\[
+\begin{array}{c|ccc}
+ & XYXY & YXYX & XYYX,\ YXXY\\ \hline
+ ijkl &(F^{-1})_{ij,kl}& F_{ji,lk}&\delta_{il}\delta_{jk}
+\end{array}
+\qquad
+\begin{array}{c|cc}
+ & XXYY & YYXX\\ \hline
+ ijkl&\delta_{ij}D_{kl}&\delta_{ij}R_{kl}
+\end{array}
+\]
+第一切断の混合部分は出力の順を直すと
+$\left(\begin{smallmatrix}F^{-1}&1\\1&F\end{smallmatrix}\right)$ となり、
+第一辺は前補題のものになる。第二切断で
+\[
+ P_{jk,il}=(F^{-1})_{ij,kl},\qquad Q_{jk,il}=F_{ji,lk}
+\]
+と並べれば、混合ブロックは
+$\left(\begin{smallmatrix}P&I\otimes R\\ I\otimes D&Q\end{smallmatrix}\right)$
+である。従って三行列の可逆性と
+\begin{equation}\label{eq:split-model-schur}
+             P(I\otimes D^{-1})Q=I\otimes R
+\end{equation}
+だけを確認すれば両切断で色階数 $(1,4,1)$ になる。純二式は全位置で可逆なので
+各文字も全階数である。定理\ref{thm:split-inverse-regularity}が全次数の正則性を与える。
+
+後で同型類を特定するのに定理\ref{thm:universal-edge-extension}を使う。
+元のBell表示について第一対応を恒等、第二対応を $M_0,\ldots,M_3$ とし、
+最初の交代成分 $XYXY$ の第一切断を $C$ とする。このとき
+\begin{equation}\label{eq:split-old-operator}
+          L=K(M_0^{-1}\otimes I)C^{-1}(I\otimes M_1^{\mathsf t})
+\end{equation}
+を使える。実際、元の混合射影の出力側を上の順にすれば左下ブロックが単位行列なので
+グラフの行列は $C^{-1}$ である。二本の純関係は射影的に $M_0^{\mathsf t}, M_1$ であり、
+右二枠を変えて単位行列に戻すと式を得る。
+
+\begin{theorem}[片側反転の全ての値]\label{thm:mixed-rational-window}
+片側反転の座標を $m=a^2+a^{-2}$ とする。
+全ての $m\in k$ で $k$ 上の代表があり、$m\ne\pm2$ では
+$s=(m+2)/(m-2)$ として次の六式でよい。$ij$ は文字 $i,j$ の二文字語である。
+\[
+\begin{array}{ll}
+01+10,&02-2\cdot20+21-30,\\
+03-s\cdot20-31,&12-s\cdot20+2\cdot21+31,\\
+13+s(21+30),&22+s^{-1}\cdot33 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+定理\ref{thm:mixed-bell-all-shifts}の係数表で $v=\iota a$, $\iota^2=-1$ と書く。
+第一辺は
+\[
+ 01-10,\quad02+20,\quad03-v^{-1}\cdot30,\quad
+ 11+22,\quad 13-31,\quad23-32
+\]
+である。二平面の文字を $(0,3),(1,2)$ の順に取り直す。
+右の文字0を $v$ 倍すると第一純式は $J$、二本の単独文字を左から右へ送る
+混合書換えの二行列は $vZ,I$ になる。
+$q=v^2$ とし、$c^2\ne q$ として
+\[
+ A=\begin{pmatrix}0&q\\1&0\end{pmatrix},\quad
+ M=\begin{pmatrix}q&c\\c&1\end{pmatrix}
+\]
+と置く。同時の二文字基底変更で $vZ$ を $A$ に、第二純式を $M$ にできる。
+実際、列ベクトル $(v,1)^{\mathsf t},(-v,1)^{\mathsf t}$ に
+それぞれ平方が $(1+c/v)/2,(1-c/v)/2$ である倍率を掛ければよい。
+純式を単位行列に戻せば次の $F$ を得る。残る二行列も併記する。
+\[
+ F=-(J\otimes I)\operatorname{diag}(A,I)(I\otimes M^{\mathsf t}),\qquad
+ R=\lambda\operatorname{diag}(q,1),\qquad
+ D=\lambda^{-1}\begin{pmatrix}0&-1\\-1/q&0\end{pmatrix}.
+\]
+$m=\pm2$ では $q=-m/2,c=0,\lambda=1$ を取る。
+他では $t^2=s$ として $q=(1+t)/(1-t), c=1,\lambda=t/q$ と置く。
+実際 $m=-q-1/q$ であり、いずれも $q(q-c^2)\lambda\ne0$ となる。
+行列式は順に $-q(q-c^2)^2,\lambda^2 q,-1/(\lambda^2q)$ で、
+式\eqref{eq:split-model-schur}は直接代入で成り立つ。
+
+後者では $B=\left(\begin{smallmatrix}1&t\\1&-t\end{smallmatrix}\right)$ として
+\[
+ B\oplus B,\qquad ZB\oplus(1-t)B,\qquad ZB\oplus(1+t)B,\qquad B\oplus B
+\]
+を順に各位置の新基底とする。得た四テンソルは $t\mapsto-t$ で不変である。
+実際、新基底を元の基底で書いた行列を $N_i$ とすると
+$N_i(t)N_i(-t)^{-1}$ は順に
+\[
+ X_0\oplus X_0,\quad -X_0\oplus q^{-1}X_0,\quad
+ -X_0\oplus q X_0,\quad X_0\oplus X_0
+\]
+となる。これらが $W$ の六色をそれぞれ $-t$ から $t$ へ送る。
+よって基底変更後の係数は $s$ の有理式であり、分母の素因子は $s,s-1$ に限られる。
+第一切断の列を $01,02,03,12,13,22$ に制限し、定理の六列により元へ戻せば
+全ての行で一致する。六列の指定部分が単位行列なので主張を得る。
+全類を尽くすことと重複がないことは定理\ref{thm:all-mixed-flip-component-regular}による。
+\end{proof}
+
+\begin{theorem}[追加単純と二種類の正則な境界]\label{thm:extra-rational-window}
+定理\ref{thm:extra-simple-all-regular}の各 $b\in k^\times$ で
+全ての幾何学的類に $k$ 上の四窓がある。$b=-1$ の閉軌道と例外二鎖は
+同じ有理二母数表示の原点と座標軸上の非零点になる。
+\end{theorem}
+\begin{proof}[作用素の同定]
+$\alpha\beta\ne0$ とし、二つの跡零行列 $A,B$ と可分テンソル $H$ について
+\[
+ A^2=\alpha I,\quad B^2=\beta I,\quad
+ H=H_1\otimes H_2,\qquad H^2=\alpha^{-1}I_4
+\]
+とする。$H_1,H_2$ はそれぞれ $A,B$ と反交換するものとする。
+次の作用素を使う。
+\[
+       N=A\otimes I+I\otimes B+(A\otimes B-\alpha I_4)H .
+\]
+$N^2=2(\alpha+\beta)I_4$ である。
+射影的な二枠による共役類は $\beta/\alpha$ だけで決まる。
+実際、$A,B$ を同じ倍率で、$H$ をその逆数で変えれば $N$ に同じ倍率が掛かる。
+まず $\alpha=1$ とし、二因子間の逆倍率で $H_1^2=H_2^2=I$ にする。
+各因子で $A$ または $B$ の固有線を相手の反交換行列が入れ替えるので、
+固有ベクトルの倍率でその行列を $X_0$ にできる。
+
+定理\ref{thm:split-simple-surface}の追加表示
+$(1,-\iota v,\iota,v)$、第二対応 $(Z,X_0,I,X_0 Z)$ を使う。
+$x=\iota/v$ とし、式\eqref{eq:split-old-operator}を計算すると、
+$4L/(1-\iota)$ が次の $N$ である。
+\[
+ A=-\iota(x+1)J,\qquad B=(x-1)J,\qquad H=(X_0\otimes Z)/(x+1).
+\]
+従って
+\[
+ r=\beta/\alpha=-\frac{(x-1)^2}{(x+1)^2},\qquad
+             \left(\frac{r-1}{r+1}\right)^2=-b,\qquad b=(v-1/v)^2/4 .
+\]
+$b\ne0,-1$ のとき $r\ne0,\pm1$ である。
+$v$ の逆数または符号の変更で二つの $r$ を取り直せる。
+\end{proof}
+
+\begin{proof}[代表の降下]
+$t^2=-b\ne0,1$ とし、$r=(1+t)/(1-t)$ とする。次の三行列を使う。
+\[
+ F=\begin{pmatrix}
+ 1-t&0&0&0\\
+ t-1&1&0&-1\\
+ t-1&0&(1-t)/(1+t)&(t-1)/(1+t)\\
+ 0&0&0&1/(1+t)
+ \end{pmatrix},\quad
+ R=\begin{pmatrix}-1&1\\-1-t&1\end{pmatrix},\quad
+ D=\begin{pmatrix}1&1-t\\-1&-1\end{pmatrix}.
+\]
+行列式は $r^{-2},t,-t$ で、式\eqref{eq:split-model-schur}が成り立つ。
+ここで $(1+r)KF=N$ となる。実際、
+\[
+ A=\begin{pmatrix}0&1/(1+t)\\1&0\end{pmatrix},\quad
+ B=A(-t),\quad H=\frac{1-t^2}{t}\big((I+A)Z\big)\otimes\big(B(I+B)Z\big)
+\]
+と置けば $\alpha=1/(1+t),\ \beta=1/(1-t)$ で、上記の反交換条件も満たされる。
+よって一辺の比較で元の追加表示の類である。
+
+四位置の全てで同じ新基底
+\[
+       C(t)=\begin{pmatrix}I&tI\\J&-tJ\end{pmatrix}
+\]
+を使う。上線は $t\mapsto-t$ による代入とする。
+$C(t)C(-t)^{-1}=\left(\begin{smallmatrix}0&-J\\J&0\end{smallmatrix}\right)$
+は二色を交換する。
+\[
+        L S\bar L S=I_4,\qquad R=J\bar D J^{\mathsf t}
+\]
+であるから、この交換は $\bar W$ を $W$ に移す。
+実際、混合対の両側で交換の行列は $-KS$ で、
+$F^{-1}=KS\bar F SK$ が最初の式に相当する。よって
+$(C(t)^{-1})^{\otimes4} W$ は $k$ 上にある。
+これらは有理式の恒等式なので $t$ が既に $k$ にある場合も同じ構成を使える。
+\end{proof}
+
+\begin{proof}[座標軸と原点]
+$u,v$ を新たな二変数として $r=uv\ne\pm1$ とし、
+\[
+       F=\begin{pmatrix}
+       -u&1&u&-1\\1&-v&1&-v\\-u&-1&-u&-1\\1&v&-1&-v
+       \end{pmatrix},\quad
+       R=-J,\qquad D=\frac{r-1}{r+1} Z
+\]
+を取る。$\det F=4(r+1)^2$ で式\eqref{eq:split-model-schur}が成り立つ。
+$KF$ は $A=Z,\ B=\left(\begin{smallmatrix}0&v\\u&0\end{smallmatrix}\right)$,
+$H=X_0\otimes Z$ の $N$ である。従って $uv\ne0$ なら上記の
+$b=-((r-1)/(r+1))^2$ の類であり、座標軸も追加成分のAS点である。
+各軸の非零点は第二因子の対角共役によってそれぞれ一軌道である。
+原点、$(1,0),(0,1)$ で四位置の射影軌道次元は $58,59,59$ となる。
+これは四位置の行列単位を一つずつ作用させた64列の階数がそれぞれ
+$59,60,60$ であることから得る。
+
+追加成分では $b\ne-1$ の全軌道は閉で次元59である。
+一方、$b=-1$ の片側反転は次元58であり、もう一類はこの軌道へ真に特殊化する。
+従って原点は $m=2$ の片側反転であり、両軸の非零点は原点に真に特殊化するので、
+定理\ref{thm:extra-simple-all-regular}により同じ例外二鎖である。
+\end{proof}
+
+\begin{theorem}[孤立splitの有理代表]\label{thm:isolated-rational-window}
+孤立splitは $\mathbb Q$ 上の四窓を持つ。
+特にその第一辺は次の六関係で与えられる。
+\[
+\begin{aligned}
+ &3\cdot00+13+20-33,\qquad 00+11,\qquad 22+33,\\
+ &02+13+20+31,\qquad03-3\cdot12+4(13+20)-21+3\cdot30,\\
+ &3(01+3\cdot10+2\cdot12-2\cdot30+32)+23 .
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}[二次体の座標]
+$h^2=-3$ とする。次の $L$ を用いて $F=KL$ とする。
+\[
+\begin{aligned}
+ 12L&=\begin{pmatrix}
+ 3-3h&0&0&h+3\\
+ 18-12h&3h+3&3h-9&6\\
+ 18-12h&3h-9&3h+3&6\\
+ 27+9h&0&0&3-3h
+ \end{pmatrix},\\
+ R&=\frac12\begin{pmatrix}2&0\\3+h&-1-h\end{pmatrix},\qquad
+ D=\frac12\begin{pmatrix}h-1&h-3\\0&2\end{pmatrix}.
+\end{aligned}
+\]
+$F,R,D$ の行列式は $1,-(1+h)/2,(h-1)/2$ である。
+式\eqref{eq:split-model-schur}に加え、$h$ の符号変更を上線で表すと
+$L S\bar L S=I_4,\ R=J\bar D J^{\mathsf t}$ である。従って前定理の $C(h)$ を
+四位置に使うと四テンソルは有理係数となる。その第一切断を列簡約すれば、
+定理の六列の張る空間を得る。
+\end{proof}
+
+\begin{proof}[六次式との比較]
+定理\ref{thm:isolated-split-component}の第二対応四つと
+定理\ref{thm:split-bell-locus}の第三型から式\eqref{eq:split-old-operator}で
+得る行列を $L_*$ とする。$(d^2+1)^3=4d^3$ として
+\[
+ h=(d^5-d^4+2d^3-8d^2+5d-1)/2
+\]
+なら $h^2=-3$、$\operatorname{tr}L_*=-\iota/2$ である。
+$G=8\iota L_*$ と $G=4L$ を比較する。
+どちらも $\operatorname{tr}G=\operatorname{tr}G'=4$ で、ここで $G'=16G^{-1}$ とする。
+第一因子に残す半分の部分跡を $p$、第二因子に残すものを $q$ とする。
+すなわち $p(A\otimes B)=A\operatorname{tr}(B)/2$ とし $q$ も同様とする。
+\[
+      A=p(G)-I,\quad A'=p(G')-I,\qquad B=q(G')-I,\quad B'=q(G)-I .
+\]
+組 $(A,A')$ は
+\[
+ A^2=(3-2h)I,\quad (A')^2=(3+2h)I,\quad \operatorname{tr}(AA')=6
+\]
+を満たし、$(B,B')$ では $h$ の符号を変えた式になる。
+$P=(I,A,A',AA'-3I), Q=(I,B,B',BB'-3I)$ とすると、両 $G$ で共通に
+\[
+ \left(\frac{\operatorname{tr}(G(P_i\otimes Q_j))}{4}\right)_{ij}=
+ \begin{pmatrix}
+ 1&3&3-2h&0\\
+ 3-2h&4h+3&2h+3&0\\
+ 3&2h-9&4h+3&-12\\
+ 0&12&0&-12h
+ \end{pmatrix}.
+\]
+これらは四次行列の積で検算できる。具体的には
+$G'=-(G^3-4G^2-64I_4)/16$ を掛けて $16I_4$ を確認し、
+旧表示では各係数を $d$ の六次式で割った余りに直す。
+新表示では $h^2+3$ で割る。手順を
+\path{computations/verify_split_representatives.py} に収めた。
+
+$AA'-3I$ は $A$ と反交換し、平方は $-12I$ なので $2h Z$ にできる。
+$A$ は両固有線を入れ替えるので右上成分を1に取れる。
+すると $A$ の左下成分は $3-2h$、$A'$ も積から決まる。
+これは $P$ の四成分が行列環の基底になることも示す。
+第二因子でも同じで、二つの組を同時にそれぞれの標準形にしたとき、
+上の十六の跡が四次行列を一意に決める。
+従って両 $G$ は二因子の共役で一致する。
+補題\ref{lem:split-edge-operator}と一辺の比較から求める同型を得る。
+\end{proof}
+
+\begin{corollary}[全点での定義体と重複]\label{cor:split-fields-of-definition}
+三成分の合併で、絶対Galois群が固定する幾何学的な添字保持類は全て
+$k$ 上の四窓を持つ。全ての類に必要なデータは次の通りである。
+\[
+\begin{array}{c|c|c}
+ \text{型}&\text{座標}&\text{幾何学的最小周期}\\\hline
+ \text{片側反転}&m&1\\
+ \text{追加単純の開部分}& b\ne0,-1 & b=1\ \text{なら1、他は2}\\
+ \text{例外二鎖}&\text{なし}&1\\
+ \text{孤立split}&\text{なし}&1
+\end{array}
+\]
+各座標を有理数体に添加した体が最小定義体である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:all-mixed-flip-component-regular}、
+定理\ref{thm:extra-simple-all-regular}と定理\ref{thm:isolated-split-component}を用いる。
+最後の成分のAS点は定理\ref{thm:split-regular-limits}から全て半安定なので一軌道である。
+その軌道は他成分と交わらない。片側反転と追加単純の交点は
+$m=2$ の閉軌道で、上表の第一行に入れた。例外二鎖は非閉軌道である。
+周期は定理\ref{thm:mixed-bell-all-shifts}、\ref{thm:split-simple-surface}、
+\ref{thm:split-two-eigenvalue-jordan}および孤立型の定理による。
+直前の三定理の式は各座標だけで定義され、一つの行の異なる値を同一視しない。
+従って類を固定することはその座標を固定することと同値である。
+\end{proof}
+
+\begin{theorem}[三成分の枠の規格化]\label{thm:split-rational-charts}
+三成分には次表の有理被覆がある。変数の数は目標の次元であり、右端は一辺に対する
+一般次数である。全四位置の枠を使った四窓への被覆でも同じ一般次数となる。
+\[
+\begin{array}{c|rr|r|r}
+&\text{一辺}&\text{四窓}&\text{一辺のPlücker次数の上界}&\text{一般次数}\\\hline
+\text{片側反転}&29&59&16&2\\
+\text{追加単純}&30&60&19&4\\
+\text{孤立split}&29&59&12&1
+\end{array}
+\]
+全て $\mathbb Q$ 上であり、特に孤立型では一辺も四窓も有理多様体である。
+一辺の斉次代入核は境界を含むAS辺で各成分への所属を判定する。
+\end{theorem}
+\begin{proof}[安定群の有限部分]
+定理\ref{thm:universal-edge-extension}により、二枠の射影安定群は
+全四位置での射影安定群と同じである。片側反転の一般点では
+定理\ref{thm:mixed-bell-all-shifts}の $D$ により、
+恒等成分は二つの単独文字を独立に拡大する二次元トーラスで、成分数は2である。
+孤立型の安定群は定理\ref{thm:split-bell-locus}の一次元トーラスである。
+
+追加単純の開部分では定理\ref{thm:split-simple-surface}の証明により、
+恒等成分は二平面の相対倍率を変える一次元トーラスで、二平面を交換する自己比較もない。
+従って安定群の元は全て二平面を保つ。
+補題\ref{lem:split-edge-operator}の共役を使う。純行列を単位行列に直した後の
+二因子の射影行列を決めれば、二純式の倍率の比はグラフから決まり、
+自由度はちょうど上記のトーラスとなる。
+
+定理\ref{thm:extra-rational-window}の $N$ が共役で $\lambda N$ になるとする。
+各反交換因子 $H_1,H_2$ と $AH_1,BH_2$ は跡零なので、
+二方向の部分跡を取ると $A,B$ は同じ $\lambda$ 倍になる。
+従って $\lambda=\pm1$ である。$\alpha\ne\beta$ より
+$A\otimes B-\alpha I_4$ は可逆であり、$H$ も $\lambda$ 倍となる。
+$H_1,H_2$ の個々の倍率はそれぞれ符号で、積が $\lambda$ である。
+二つの可逆な反交換行列は二次行列環を生成し、両行列への独立な符号変更は
+これらの行列による共役で得られる。従って二因子の射影行列対は
+$\lambda$ ごとにちょうど二通り、合計四通りである。
+\end{proof}
+
+\begin{proof}[有理な枠と次数]
+上記の各四窓に二枠または四枠の作用を施す。第一位置の枠を $g$ とし、残りの各枠は
+左上成分を1とする。次の通りに $g$ の第一行を一部固定する。添字は0から数える。
+\[
+\begin{array}{c|c}
+ \text{片側反転}&g_{00}=1,\ g_{01}=0,\ g_{02}=1\\
+ \text{追加単純、孤立split}&g_{00}=1,\ g_{02}=0
+\end{array}
+\]
+片側反転では最初の二つの列が張る空間に対応する二本の単独文字と、
+第二平面内の一つのベクトルに対して値を指定している。
+実際、新基底 $B\oplus B$ に戻した単独文字二本の上で指定値は各 $1/2$ であり、
+列2での値は1である。後二型では $C(t)$ または $C(h)$ の列0と2が、
+それぞれの平面の最初のベクトルとその $J$ 像の張る空間を張る。
+その二本に対する指定値は非零である。
+従って一般の枠から出発して、恒等成分の作用と共通倍率で、この指定を満たす枠が
+各連結成分につき一つだけある。残りの枠で左上成分が零にならないことも、
+有限個の比較の全てで空でない開条件である。
+座標は各一般類を一回ずつ与えるので、前段の成分数が被覆の一般次数である。
+これは標数零での一般ファイバーの計算である。
+
+一辺の六列は片側反転で定理\ref{thm:mixed-rational-window}のものを使う。
+追加単純では $s=-b$ とし、$E=22+33,\ V=-12+2\cdot20+30+2\cdot31$ と置けば
+\[
+\begin{aligned}
+ &00-22/s,\qquad 01+10+V-(2E+23+32)/s,\qquad 02+20+2\cdot31-2E/s,\\
+ &03+s\cdot10+V-21-32+2(s-2)E/s,\qquad 11+(2\cdot22+33)/s,\\
+ &13-31+2E/s
+\end{aligned}
+\]
+である。実際、四テンソルの第一切断の各列を $00,01,02,03,11,13$ に制限し、
+この六列で戻せば全ての行で一致する。孤立型では定数列を使う。
+一列ずつ分母を払うと、六列の次数の和は順に $4,7,0$ である。
+二枠から各列に2が加わるので表の次数上界を得る。
+微分は両曲線では $s=2$、各枠では指定以外を単位行列の成分にした点で、
+一辺への階数がそれぞれ $29,30,29$ となる。
+定理\ref{thm:all-mixed-flip-component-regular}、\ref{thm:extra-simple-all-regular}と
+孤立型の開軌道により像は稠密なので、系\ref{cor:universal-edge-components}から
+所属の主張も従う。
+\end{proof}
+
+\paragraph{計算の再現}
+\path{computations/split_representatives.py} は表の各類について、
+第一切断の六列と最高テンソルの両方を返す。
+\path{computations/verify_split_representatives.py} は
+式\eqref{eq:split-model-schur}、新基底での符号不変性、追加表示と孤立表示の
+射影比較、六列からの全行の復元、二枠の微分と二切断の接次元を検算する。
+標本のAS判定は、可逆二平面分解での全パラメーターの証明と別に実施する。
