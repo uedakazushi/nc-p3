@@ -1,0 +1,131 @@
+# 添字保持同型と最小周期を計算する
+
+[一辺からの延長と部分跡](../../sections/universal_edge_extension.tex)の
+`thm:indexed-polar-comparison`、`prop:indexed-polar-frame`、`cor:indexed-polar-finite-opens` に対応する。
+リポジトリ直下で `requirements-symbolic.txt` の依存を使う。
+
+## 入力と出力
+
+```sh
+python3 computations/indexed_comparison.py INPUT.json
+python3 computations/indexed_comparison.py INPUT.json TARGET.json
+python3 -m unittest discover -s tests -p 'test_indexed_comparison.py'
+```
+
+各ファイルには四位置を順に並べた辞書式順の256成分を一次元JSON配列で入れる。
+値は整数または有理数の文字列で、例えば `"1/3"` を使う。
+入力ごとに [全次数認識](../../computations/finite_rank_recognition.py) の
+`recognize(w, as_only=True)` を実行し、標準AS窓を与えない入力はエラーにする。
+一つの入力なら `minimum_period` が 1, 2, 4 のいずれかを返す。
+二つなら `indexed_isomorphic` が添字を固定した同型の存否を返す。
+有理入力に対し、同型は代数閉包で調べる。移動を自動で許さない。
+
+四次式がともに零なら線型比較の制限を外す。ともに非零なら
+各部分跡とその二乗の跡を比較し、行列の絡み合いの式を解く。
+可逆な候補が射影的に一つに限られる位置があれば、次の位置の核を取る。
+残る場合は一辺の双線型方程式に左枠の行列式の逆元を加え、
+右枠の第一列の一成分を1とする四つのアフィン開集合で単位イデアルを判定する。
+係数が大きい場合の有理数上の認識と、対称性が残る場合の消去には時間を要し得る。
+
+## 通常表示を含む例
+
+このPython部分をファイルに保存し `PYTHONPATH=computations python3 -P ファイル名` で実行する。
+生成する入力は順に対称例、節点例、Walsh例、その枠と全体の倍率を変えた例である。
+
+```python
+from pathlib import Path
+import json
+from verify_finite_rank_recognition import change, nodal, symmetric_sample, walsh_sample
+from indexed_comparison import ASWindow
+out = Path('build')/'indexed'
+out.mkdir(parents=True, exist_ok=True)
+ws = {'ci': symmetric_sample(), 'node': nodal(3), 'pair': walsh_sample(),
+      'moved': -3*change(walsh_sample())}
+for key, w in ws.items():
+    (out/(key+'.json')).write_text(json.dumps([str(x) for x in w]))
+ci = ASWindow(ws['ci'])
+for shift in (0, 1):
+    L, R, forms = ci.edge_equations(ci, shift)
+    assert (L.cols, R.cols, len(forms)) == (1, 1, 60)
+    assert all(not a[0] for a in forms)
+g = L.reshape(4, 4)
+from sympy import eye, kronecker_product
+ordinary = kronecker_product(eye(4), g.inv())*ci.edge(0)
+assert ordinary.rank() == 6
+```
+
+`window.edge_equations(target, shift=0, start=0)` は、始点 `start` の辺を相手の
+`start+shift` の辺へ移す全射影同型を表す。`None` は空を意味する。
+返り値が `L, R, forms` のときは、列ベクトル `x, y` を各々射影化し、
+全ての `F` に対し `x.T*F*y = 0` と `det(g) != 0` を課す。解が空の場合もある。
+ここで `g, h` は `L*x, R*y` を行順に四次正方行列に戻したものとする。
+解では自動的に `h` も可逆になる。自分自身を相手に `start=0` で
+`shift=0` の解を作用群、`shift=1` の解を一移動として
+`cor:universal-edge-fibers` の全軌道を取る。
+上の対称例ではいずれも一点であり、一移動の最初の写像を用いて通常表示の六関係を復元している。
+一般の場合に全軌道を列挙するコードはここには含めていない。
+
+```sh
+set -eu
+for name in ci node pair moved; do
+    python3 computations/indexed_comparison.py "build/indexed/$name.json"
+done
+python3 computations/indexed_comparison.py build/indexed/pair.json build/indexed/moved.json
+python3 computations/indexed_comparison.py build/indexed/pair.json build/indexed/node.json
+```
+
+```text
+{"minimum_period": 1}
+{"minimum_period": 2}
+{"minimum_period": 4}
+{"minimum_period": 4}
+{"indexed_isomorphic": true}
+{"indexed_isomorphic": false}
+```
+
+## 二つの有限成分での非消滅
+
+[順序対の有理点](walsh-ordered-pair-rationality.md)で点の認証を別に確認する。
+次の検算には同ガイドのPythonブロック冒頭から
+`T=sy.Matrix(16,16,[val(*v) for v in product(range(-1,3),repeat=4)])` の行までを取り、
+`import finite_rank_recognition as fr` の前で切る。
+続けて次を同じファイルに入れ、新しいプロセスで `PYTHONPATH=computations python3 -P ファイル名` を実行する。
+
+```python
+from flint import nmod_mat
+from indexed_comparison import polar, primitive, rotate
+from verify_finite_rank_recognition import nodal
+p = 65521
+def invariant_table(tensor):
+    w = primitive(tensor)
+    d = polar(w)
+    h = sum(x*y for x, y in zip(w, d)) % p
+    assert h
+    def matrix(x, i):
+        return nmod_mat(16, 16, [a % p for a in rotate(x, i)], p)
+    def partial(x):
+        return nmod_mat(4, 4, [sum(x[4*i+b, 4*j+b] for b in range(4))
+                               for i in range(4) for j in range(4)], p)
+    rows = []
+    for slot in range(4):
+        m = matrix(w, slot)*matrix(d, slot).transpose()*pow(h, -1, p)
+        a, b = partial(m**2), partial(m**3)
+        words = [nmod_mat(4, 4, [int(j % 5 == 0) for j in range(16)], p)]
+        for x in words:
+            for y in (a, b):
+                z = x*y
+                if nmod_mat([r.entries() for r in words+[z]], p).rank() > len(words):
+                    words.append(z)
+        assert len(words) == 16
+        sq = a*a
+        rows.append(int(sum(sq[j, j] for j in range(4))))
+    return h, rows
+assert invariant_table(T) == (61783, [42482, 19289, 57444, 4267])
+assert invariant_table(nodal(3)) == (19020, [41844, 14526, 41844, 14526])
+print('two points, eight full matrix algebras')
+```
+
+最後に `two points, eight full matrix algebras` と出る。
+語の線型包が増える間だけ追加し、各例の四位置で階数16を検査する。
+素数65521の還元で確認するのは、原始整数係数を使った四次式・語の小行列式・跡の差の非消滅である。
+AS性の十分条件は各例の認証を参照する。
