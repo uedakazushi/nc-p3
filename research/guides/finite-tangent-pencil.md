@@ -2,9 +2,9 @@
 
 [主原稿](../../sections/finite_tangent_pencil.tex)。Python 3 と SymPy を使う。四文字を辞書順に並べ、両端の零式を除く。重根では消去後の八行に対し、行集合と列集合をそれぞれ辞書順として行集合を外側にした直積を0から数える。整数係数の組で小行列式を足し、必要な多項式を恒等的に得る。共通倍率、交代行列、二重根を含み、有限体への特殊化はない。
 
-[非曲線状の上界](../../sections/finite_projected_plane_cycle.tex)では次の経路も使える。
+[非曲線状の上界](../../sections/finite_projected_plane_cycle.tex)では次の経路を使う。
 
-- 最大値3以上の因子があり全中央支持4なら接次元3は反対核の純テンソルで除外され、接次元2で二次初期式がない。新しい系の前半を適用する。一般点だけで使う箇所では後半で十分である。
+- 最大値3以上の因子があり全中央支持4なら接次元3は反対核の純テンソルで除外され、接次元2で二次初期式がない。cor:finite-tangent-direct の前半を適用する。一般点だけで使う箇所では後半で十分である。
 - 平面型の従属条件と曲線状の入力の次元下界75は cor:finite-as-minimal-component-unique から直接取る。自由な安定群は仮定しない。二枠の加算を要する箇所は印を指定して一意復元を使う。
 - 従来の[四接平面の整合](../../sections/finite_opposite_plane_rigidity.tex)は四つの接平面の共通切断の記述を含み、独立の検算として残す。
 
@@ -59,42 +59,35 @@ pivot -2
 identities OK 43
 ```
 
-[主原稿の参照網](manuscript-links.md)の構築に続けて下記を実行できる。非曲線状の上界と有限二成分の参照先を上の通りに替え、残る参照を数える。明示的な参照についての比較で、数の減少だけから証明の正しさは従わない。
+[主原稿の参照網](manuscript-links.md)の構築に続けて下記を実行できる。
+本文と台帳を併せた実際の参照先を検査する。明示的な参照の比較だけから証明の正しさは従わない。
 
 ```python
-for z207 in ['lem:finite-tangent-pencil','thm:finite-tangent-edge-direct','cor:finite-tangent-direct','thm:finite-noncurvilinear-bound','lem:finite-pair-direct']:
- print('test207',z207,len(gather([z207])))
-dag207={k:set(v) for k,v in alldag.items()}
-for x,y,z in [
- ('thm:finite-noncurvilinear-bound','thm:tangent-edge-forty-three','cor:finite-tangent-direct'),
- ('thm:finite-noncurvilinear-bound','thm:all-isolated-edge-descent','cor:finite-tangent-direct'),
- ('thm:plane-cycle-triple-only','thm:tangent-edge-forty-three','cor:finite-tangent-direct'),
- ('thm:plane-cycle-dependent','thm:finite-generic-edge-stabilizer','cor:finite-as-minimal-component-unique'),
- ('cor:curve-contraction-dimension','thm:finite-generic-edge-stabilizer','cor:finite-as-minimal-component-unique')]:
-    dag207[x].discard(y)
-    dag207[x].add(z)
+for x,y in [
+ ('thm:finite-noncurvilinear-bound','cor:finite-tangent-direct'),
+ ('thm:plane-cycle-triple-only','cor:finite-tangent-direct'),
+ ('thm:plane-cycle-dependent','cor:finite-as-minimal-component-unique'),
+ ('cor:curve-contraction-dimension','cor:finite-as-minimal-component-unique')]:
+    assert y in alldag[x]
+
 def route207(k):
-    q=[k]
-    s=set()
-    while q:
-        x=q.pop()
-        if x not in s:
-            s.add(x)
-            q.extend(dag207.get(x,()))
-    assert 'cor:finite-tangent-direct' in s
+    s=gather([k])
+    assert {'cor:finite-tangent-direct','thm:finite-tangent-edge-direct',
+            'lem:finite-tangent-pencil'} <= s
     assert not s & {'thm:tangent-edge-forty-three','thm:finite-generic-edge-stabilizer'}
-    TopologicalSorter({x:dag207.get(x,set()) for x in s}).prepare()
-    print('short207',k,len(s))
+    TopologicalSorter({x:alldag.get(x,set()) for x in s}).prepare()
+    return s
+
+for k in ['lem:finite-tangent-pencil','thm:finite-tangent-edge-direct','cor:finite-tangent-direct']:
+    print(k,len(gather([k])))
 for k in ['thm:finite-noncurvilinear-bound','lem:finite-pair-direct']:
-    route207(k)
+    print(k,len(route207(k)))
 ```
 
 ```text
-test207 lem:finite-tangent-pencil 1
-test207 thm:finite-tangent-edge-direct 46
-test207 cor:finite-tangent-direct 372
-test207 thm:finite-noncurvilinear-bound 1435
-test207 lem:finite-pair-direct 1785
-short207 thm:finite-noncurvilinear-bound 436
-short207 lem:finite-pair-direct 1266
+lem:finite-tangent-pencil 1
+thm:finite-tangent-edge-direct 48
+cor:finite-tangent-direct 373
+thm:finite-noncurvilinear-bound 437
+lem:finite-pair-direct 909
 ```

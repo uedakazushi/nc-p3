@@ -5,8 +5,10 @@
 四辺有限な標準有限Frobenius窓で、反対二位置 $U,W$ が射影同定できないとする。
 点スキーム $X$ の長さ3の部分 $E$ が両位置で直線に入り、その定義イデアル
 $\mathcal I$ が $X$ 上で局所主であると仮定する。
-生成元が零因子でもよい。$X$ は有限完全交叉である。
-反対平方を揃え、直線の式を $a,b$ と $c,d$ とする。
+生成元が零因子でもよい。系\ref{cor:finite-edge-point-sequences}と
+定理\ref{thm:finite-cubic-separators}により、四位置は同じ長さ20の有限完全交叉 $X$ の
+閉埋込みである。定理\ref{thm:finite-opposite-product-gap}の証明のように反対平方を揃え、
+直線の式を $a,b$ と $c,d$ とする。
 系\ref{cor:finite-no-four-on-line}でどちらの対も $\mathcal I$ を生成する。
 二つのスクロール、$S,H,L,F,\mathcal T$ は補題\ref{lem:scroll-evaluation}の設定を使う。
 
@@ -18,14 +20,18 @@ $2H-F$ の切断は残余への制限が単射である。
 \end{lemma}
 \begin{proof}
 局所的に $\mathcal I=(u)$ とすれば、点環の完全跡に $u$ を掛けた対合の根基は
-$\operatorname{ann}(u)$ で、残余の長さは $(u)$ の長さである。
-$a,b$ を $u$ で割った比は残余上で定まり、少なくとも一成分が単元なので
+$\operatorname{ann}(u)$ である。従って残余上で完全な対合を得る。
+局所環を $D$ と書けば、乗法 $D/\operatorname{ann}(u)\to (u)$ は加群同型で、
+残余の全長は $20-3=17$ となる。
+$a=u a',b=u b'$ と書くと $a',b'$ はこの商上で一意であり、
+$(a,b)=(u)$ から残余上で単位イデアルを生成する。従ってその比が
 吹上げへの射を与える。残余が空の局所因子は無視する。
 同じ生成元で $c,d$ も割ると、七座標はいずれも
 $\langle a,b\rangle U=\langle c,d\rangle W$ の各元を $u$ で割った値となる。
 
 各平面束のファイバーが切る残余の長さは、元の平面切断長から3を引いた数である。
-実際、平面の式を $uf$ とすれば $(u)/(uf)$ の長さがその差を与える。
+実際、平面の式を $uf$ とすれば、残余上での $f$ による商は上の加群同型で
+$(u)/(uf)$ に移り、その長さは $D/(uf)$ と $D/(u)$ の長さの差である。
 よって定理\ref{thm:finite-plane-section-seven}で高々4である。
 この切断は元の平面にも同型に写り、長さ4なら直線に入らない。
 従って平面の二次式で分離される。補題\ref{lem:scroll-evaluation}の証明と同じく
@@ -39,19 +45,32 @@ $\mathcal O^5\oplus\mathcal O(-1)$ である。
 \begin{theorem}\label{thm:principal-trisecant}
 このような $E$ は存在しない。特に反対二位置の共通三割線があれば、
 その長さ3の切断の少なくとも一つの台点で、切断イデアルの最小生成数は2である。
+従って $X$ の全局所環が曲線状なら、反対二位置の座標射 $\pi_i,\pi_{i+2}$ について
+\begin{equation}\label{eq:finite-opposite-line-length}
+ \operatorname{length}\bigl(\pi_i^{-1}(\ell)\cap\pi_{i+2}^{-1}(\ell')\bigr)\le2
+ \qquad(\ell,\ell'\text{ は任意の射影直線})
+\end{equation}
+となる。交叉は $X$ の中でスキームとして取る。
 \end{theorem}
 \begin{proof}
 補題\ref{lem:principal-scroll-lift}で補題\ref{lem:scroll-alternating}の
 母線平面上の論証がそのまま成立し、共通の可分解な二次式が一つ取れる。
-階数3なら基底変更後に $a^2=c^2, ab=cd,b^2=d^2$ である。
+各側でこれは二列を選んだ行列式であり、$U$ 側では二空間
+$A=\langle a,b\rangle,\ P=\langle p_1,p_2\rangle\subset U$ の積が四成分、
+$W$ 側では $B=\langle c,d\rangle,\ G=\langle g_1,g_2\rangle\subset W$ の積が四成分である。
+二次評価は単射なので $A=P$ なら階数3、それ以外では四成分が独立で階数4である。
+同じ二次式の偏微分の包を取れば両側で成分の包が一致する。
+階数3なら滑らかな平面二次曲線の二つの表示を基底変更で合わせ、
+共通倍率を吸収して $a^2=c^2, ab=cd,b^2=d^2$ とできる。
 $(u)$ の各因子で $u^2$ を除き $\operatorname{ann}(u^2)$ を法として読むと、
 両列は単元成分を持ち同じ射影比を与えるので、掛け戻して $ad-bc=0$ となる。
 $u^2=0$ の因子でも同じ結論で、定理\ref{thm:finite-opposite-product-gap}に反する。
 
 階数4なら二直線族を使い、二列ずつの行列式の成分を対応させる。
-転置の場合には $a,b$ と $W$ 側の補助二列の行列式を、
-$c,d$ と $U$ 側の補助二列の全成分が消す。$U$ 側の補助二列の包は
-$\langle a,b\rangle$ と異なるので、支持は $E$ 内で長さ1以下となり
+転置の場合には $ap_1=cg_1,\ ap_2=dg_1,\ bp_1=cg_2,\ bp_2=dg_2$ となり、
+$ag_2-bg_1$ を $p_1,p_2,c,d$ の全てが消す。
+$c,d$ の切断は $E$ であり、$P\ne A$ だから $U$ 側でその直線上に
+非零一次式をさらに課す。従って支持は $E$ 内で長さ1以下となり
 補題\ref{lem:scroll-small-support}に反する。従って独立な二本ずつで
 \[
             a p_j=c g_j,\qquad b p_j=d g_j,\qquad j=1,2
@@ -87,27 +106,43 @@ $\mathcal O(-2)$ である。同時消滅がないのでこれは部分束であ
 どちらの場合も $\mathcal M(-1)$ の切断は $2H-F$ の切断であり、
 $R$ 上では $p_1,p_2$ によって消される。これは底上局所的に $k_i$ の倍の和だからである。
 $R$ はGorensteinで、直線切断長は3以下だからこの零化空間は高々三次元である。
+実際、残余の環上での完全跡により零化空間は $p_1,p_2$ による商の双対である。
 補題\ref{lem:principal-scroll-lift}の単射性に反する。
+
+これで局所主の場合が除かれた。切断イデアルは一方の直線の二式 $a,b$ だけで生成されるので、
+共通三割線があればいずれかの台点で二生成元が必要である。
+曲線状の局所環 $k[z]/(z^n)$ の任意のイデアルは $(z^b)$（$0\le b\le n$）である。
+従って全支持点が曲線状なら、式\eqref{eq:finite-opposite-line-length}が破れたとき
+系\ref{cor:finite-no-four-on-line}により両直線の切断は同一の長さ3の部分となり、
+先ほど除外した局所主の場合となる。
 \end{proof}
+
+\paragraph{余因子の零点との関係。}
+反対平方の同一視から、一方の座標の平方を他方の対称行列に移すとする。
+その階数2以下の軌跡 $Z_N$ が有限であるという従来の仮定からも
+式\eqref{eq:finite-opposite-line-length}は従う。
+実際、直線上の長さ3の部分への二次式の制限は非被約でも同型である。
+従って共通の長さ3があれば、他方の直線を与える二次元空間の対称二乗を法として、
+この行列の全成分は一方の直線上で恒等零となる。
+直線全体が $Z_N$ に入るから矛盾である。
+この含意には曲線状性を要しない。
 
 \begin{corollary}\label{cor:principal-finite-route}
 四辺有限で両反対非同定なAS成分の一般点を扱うとき、
 重複印の排除と許容二印の三割線判定に、反対変換の余因子の零点の有限性は不要である。
 \end{corollary}
 \begin{proof}
-定理\ref{thm:finite-generic-curvilinear}までで各局所環は曲線状だから
-全てのイデアルは局所主である。射影次元75以上には系\ref{cor:finite-as-minimal-component-unique}
-を使う。定理\ref{thm:principal-trisecant}により、反対二位置で同じ部分が
-直線に入る長さは2以下である。
-従って定理\ref{thm:curve-contraction-intersection}の二列の共通零点の長さは2以下、
-命題\ref{prop:long-site-jet}の両法方向の同時消滅は禁止される。
-この二つの置換の詳細は系\ref{cor:scroll-curve-contraction}の証明にある。
-二重点の二行列式にも同じ長さ上界を使う。
-これで系\ref{cor:curve-contraction-dimension}の $75-20-3=52$ と
-定理\ref{thm:finite-generic-reduced}の重複印の排除に必要な入力が得られる。
+系\ref{cor:finite-as-minimal-component-unique}で射影次元は75以上であり、
+定理\ref{thm:finite-generic-curvilinear}は点スキームの\emph{全}支持点に適用される。
+従って定理\ref{thm:principal-trisecant}により両反対対で
+式\eqref{eq:finite-opposite-line-length}が成り立つ。
+ここまででは二十点が被約であることも、有限辺の成分被覆も使っていない。
 
-被約な二十点では、定理\ref{thm:two-mark-trisecant}の両側の固有ベクトルの判定は
-隣接縮約とグラフ条件だけによる。最後の共通固有直線があれば
-同じ三点が反対二位置で共線になるので、上の長さ上界で排除できる。
-その巡回形による禁止条件も同じである。
+以後の適用箇所を記す。定理\ref{thm:curve-contraction-intersection}と
+命題\ref{prop:double-site-paired-lines}では二列の共通零点の長さが2以下であり、
+命題\ref{prop:long-site-jet}では両法方向の同時消滅が禁止される。
+系\ref{cor:curve-contraction-dimension}の下界 $75-20-3=52$ と合わせ、
+定理\ref{thm:finite-generic-reduced}に至る重複印の排除に使える。
+その後、許容二印については定理\ref{thm:two-mark-trisecant}の
+共通固有直線とその巡回形を、同じ切断長の上界が排除する。
 \end{proof}

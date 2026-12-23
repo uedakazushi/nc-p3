@@ -3,14 +3,14 @@
   "date": "2026-12-23",
   "mathematical_version": 2716,
   "organization_revision": 6,
-  "scope": "四窓による全同型・周期・一移動の全軌道を改稿。隣接する二つの最上直線の保存から一次写像の比例までをLeanで検証。",
+  "scope": "四窓の改稿、比例までのLean検証、四辺有限AS点を通る全周囲成分の二成分被覆を点検。接平面の直接計算と共通三割線の局所主切断による別証を採用。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "active in this chat; no separate task launched",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "四窓による全同型・周期・一移動の全軌道を改稿。隣接する二つの最上直線の保存から一次写像の比例までをLeanで検証。"
+    "note": "四窓の改稿、比例までのLean検証、四辺有限AS点を通る全周囲成分の二成分被覆を点検。接平面の直接計算と共通三割線の局所主切断による別証を採用。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
@@ -28,16 +28,36 @@
       "sections/seventeen_global_cover.tex:thm:seventeen-global-cover",
       "sections/global_as_orbits.tex:thm:global-component-parameters",
       "lean/FourWindow/Proportionality.lean:projectiveFour",
-      "lean/FourWindow.lean:fourFactors"
+      "lean/FourWindow.lean:fourFactors",
+      "sections/finite_tangent_pencil.tex:thm:finite-tangent-edge-direct",
+      "sections/finite_tangent_pencil.tex:cor:finite-tangent-direct",
+      "sections/finite_projected_plane_cycle.tex:thm:finite-noncurvilinear-bound",
+      "sections/finite_projected_plane_cycle.tex:thm:finite-generic-curvilinear",
+      "sections/finite_principal_trisecant.tex:lem:principal-scroll-lift",
+      "sections/finite_principal_trisecant.tex:thm:principal-trisecant",
+      "sections/finite_curvilinear_contractions.tex:thm:curve-contraction-intersection",
+      "sections/finite_curvilinear_contractions.tex:cor:curve-contraction-dimension",
+      "sections/finite_curvilinear_contractions.tex:prop:double-site-paired-lines",
+      "sections/finite_long_site.tex:prop:long-site-jet",
+      "sections/finite_two_simple_marks.tex:cor:two-simple-dimension",
+      "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+      "sections/finite_two_mark_singular_base.tex:lem:two-mark-singular-types",
+      "sections/finite_two_mark_axis.tex:thm:two-mark-axis-extension",
+      "sections/finite_two_mark_adjacent_lines.tex:thm:two-mark-opposite-trisecants",
+      "sections/finite_two_mark_overlap.tex:thm:two-mark-walsh-only",
+      "sections/finite_two_mark_overlap.tex:cor:finite-generic-axis",
+      "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct"
     ],
-    "checked": "右解消からの鎖比較と標準化、一移動の全軌道を本文で確認。Leanでは共通の三次交叉の埋込み、両完全縮約、二直線の保存を入力に、巡回、全双対による縮約、比例を検証。",
-    "limits": "解消からの完全性、最上直線の構成と保存、逆構成、分類全体の形式化は含まない。第3・4段階と参照網比較・総合検証が残る。"
+    "checked": "四窓から周期・全軌道までとLeanの入力を切り分けた。有限辺では全支持点の曲線状性、非被約な長さ3の切断、一般点での同定と二印の選択を確認。四枠を残した射影次元と規格化係数の次元を別々に比較した。",
+    "limits": "Leanは完全縮約と隣接二直線の保存を仮定。分類座標から19点排除へWalsh交叉を通る経路が残る。第4段階と総合検証が未了。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
       "Standard right minimal linear resolutions and AS duality over a field. The finite Frobenius test by itself does not certify all degrees.",
       "Two consecutive top lines with cyclic generators and full first contraction in standard coordinates.",
-      "All integer arrow scalars are allowed in the graded fibre."
+      "All integer arrow scalars are allowed in the graded fibre.",
+      "Four-finite AS window and an arbitrary ambient component through it. Degreewise bar opens, proper edge graphs and the non-bisymmetric lower bound of 75 in projective frames.",
+      "Quartic path dimension 35 for actual completion. At a geometric generic point with neither opposite pair identified, first prove every local factor curvilinear and then exclude common opposite-line sections of length three. Reduced marks enter only after generic reducedness."
     ],
     "retained_not_reexecuted": "The bound calculation plan and reference checks refer to their own source versions. The current scope is listed in current_checks.",
     "as4_fixed_input": {
@@ -638,8 +658,8 @@
   ],
   "tex": {
     "status": "PASS_SCOPED",
-    "scope": "Introduction, graded-comparison, four_window, frobenius_tensor, indexed_family_duality with bibliography. 43 pages with SyncTeX, no overfull boxes. References outside the selection unresolved in this build. Plan 5 pages.",
-    "visual_review": "Scoped pp. 1, 14, 18, 19, 21, 24, 37 and pp. 21–22 after adding the Lean correspondence.",
+    "scope": "Introduction, graded-comparison, four_window, frobenius_tensor, indexed_family_duality with bibliography. 43 pages with SyncTeX, no overfull boxes. References outside the selection unresolved in this build. Plan 5 pages. Twelve finite-edge sections, 108 pages with SyncTeX, no overfull boxes.",
+    "visual_review": "Scoped pp. 1, 14, 18, 19, 21, 24, 37 and pp. 21–22 after adding the Lean correspondence. Finite-edge selection pp. 11–13, 23, 60, 77, 82, 84, 86, 89, 95, 100–102, 104, 108.",
     "full_manuscript": "Isolated v2708 (8d5c45ae) three-pass LuaLaTeX build converged at 6131 pages with SyncTeX. No unresolved or duplicate references, label changes or overfull boxes in the final pass. Visual review pp. 3285 through 3288 and 4566 through 4569. Font and obsolete-command warnings remain. Sectional builds for v2709 through v2715."
   },
   "preservation": {
@@ -2729,6 +2749,49 @@
       "command": "cd lean && lake env lean Audit.lean && lake env lean -t0 Audit.lean",
       "result": "PASS",
       "scope": "Six declarations, only standard Lean axioms. The two outputs agree. No proof gaps or new axioms in the project sources."
+    },
+    {
+      "command": "research/guides/finite-tangent-pencil.md",
+      "result": "PASS",
+      "scope": "Identities and dimension 43. Checked the actual dependencies of the noncurvilinear bound."
+    },
+    {
+      "command": "research/guides/finite-principal-trisecant.md",
+      "result": "PASS",
+      "scope": "8100 monomial local tests, residual length 17 and bundle bounds 4. Separate argument for arbitrary principal ideals. Checked both routes on the actual graph."
+    },
+    {
+      "command": "research/guides/two-mark-completion.md",
+      "result": "PASS",
+      "scope": "12 triangular pivots and the 81 by 48 system."
+    },
+    {
+      "command": "python3 computations/verify_<name>.py",
+      "result": "PASS",
+      "scope": "16 selected checks, including their stated specialisations and rank samples. No inference from a sample to all parameters.",
+      "names": [
+        "finite_instanton_boundary",
+        "finite_symmetric_instanton_monad",
+        "long_site_obstructions",
+        "long_site_projections",
+        "long_site_three_open",
+        "plane_cycle_dependent",
+        "plane_cycle_filtration",
+        "plane_cycle_triple",
+        "plane_triple_coefficients",
+        "two_mark_axis",
+        "two_mark_four_edges",
+        "two_mark_four_trisecants",
+        "two_mark_neighbor_triangle",
+        "two_mark_overlap",
+        "two_mark_singular_base",
+        "two_simple_marks"
+      ]
+    },
+    {
+      "command": "python3 scripts/check_classification_dependencies.py",
+      "result": "PASS",
+      "scope": "Eight roots, comparison, contextual and script links, replay records. No full replay."
     }
   ],
   "manuscript_links": {
@@ -2758,6 +2821,26 @@
         "thm:two-mark-walsh-only",
         "lem:two-mark-overlap-opposite",
         "thm:two-mark-trisecant",
+        "thm:finite-nineteen-excluded"
+      ]
+    },
+    "after_finite": {
+      "nodes": 9324,
+      "edges": 27728,
+      "sizes": [
+        909,
+        1273,
+        1572,
+        2177
+      ],
+      "shortest_to_finite_nineteen": [
+        "thm:class-coordinates",
+        "thm:opposite-incidence",
+        "thm:higher-incidence-table",
+        "cor:all-pair-dimensions",
+        "thm:negative-walsh-global",
+        "lem:negative-character-determinants",
+        "thm:finite-generic-edge-stabilizer",
         "thm:finite-nineteen-excluded"
       ]
     }

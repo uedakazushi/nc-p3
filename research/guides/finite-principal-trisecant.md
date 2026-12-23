@@ -5,7 +5,7 @@
 - [二つのスクロール](../../sections/opposite_trisecant_scroll.tex)では、残余の持上げと共通の可分解な一式の存在までを使う。一般母線で従属する場合は直線束の次数が正なので、二列の対応が有限個であることは不要である。
 - [曲線状の重複印](../../sections/finite_curvilinear_contractions.tex)の四式の完全交叉、二重点の二行列式と[三重点以上の法方向](../../sections/finite_long_site.tex)では、反対二位置での同じ長さ3の直線切断だけを排除する。二重点の二行列式では長さの上界が必要であり、相異なる三点の禁止だけでは足りない。
 - [被約な許容二印](../../sections/finite_two_mark_trisecant.tex)の禁止条件では固有直線から反対二位置で同じ三点が出る。特異な底での巡回形と、隣接する三割線の場合にも適用する。
-- [接平面の直接検証](finite-tangent-pencil.md)と合わせる。曲線状の局所環のイデアルは全て主なので従来の共通三割線禁止をこの結果から導いてもよい。
+- [接平面の直接検証](finite-tangent-pencil.md)と合わせる。一般点で全ての局所因子が曲線状となった後に、各因子の全イデアルが主であることを使う。指定した一点の曲線状性だけでは他の因子には適用できない。
 
 ```python
 from itertools import product
@@ -37,40 +37,31 @@ print('local checks',n,'residual',20-3,'image lower bounds',4,3*1+1)
 local checks 8100 residual 17 image lower bounds 4 4
 ```
 
-[接平面の参照検査](finite-tangent-pencil.md)を実行した同じ Python プロセスで次を続ける。既存の仮定から局所主性が従う箇所に限って置き換える。明示された参照の集計で、暗黙の依存がないことは保証しない。
+[接平面の参照検査](finite-tangent-pencil.md)と同じ Python プロセスで次を続ける。
+重複印の排除と二成分被覆では局所主の証明だけを使う。別の重み付き被覆には独立なスクロールの証明も残っている。
+これは実際に明示された参照の集計で、文章中の暗黙の依存がないことは保証しない。
 
 ```python
 for x in ['thm:two-mark-trisecant','thm:curve-contraction-intersection',
-          'cor:curve-contraction-dimension','prop:long-site-jet']:
-    dag207[x].discard('thm:finite-nineteen-excluded')
-    dag207[x].add('thm:principal-trisecant')
+          'cor:curve-contraction-dimension','prop:long-site-jet','prop:double-site-paired-lines']:
+    assert 'thm:principal-trisecant' in alldag[x]
 for x in ['lem:principal-scroll-lift','thm:principal-trisecant','cor:principal-finite-route']:
-    print('test208',x,len(gather([x])))
+    print(x,len(gather([x])))
 for k in ['thm:finite-generic-reduced','lem:finite-pair-direct','thm:weight-cover-finite']:
-    route207(k)
-dag207['thm:opposite-scroll-trisecant']={'thm:principal-trisecant'}
-for x in ('thm:finite-generic-reduced','lem:finite-pair-direct','thm:weight-cover-finite'):
-    s=set()
-    q=[x]
-    while q:
-        p=q.pop()
-        if p not in s:
-            s.add(p)
-            q.extend(dag207.get(p,()))
-    assert not s & {'thm:finite-nineteen-excluded','lem:scroll-unique-determinant'}
-    assert 'thm:principal-trisecant' in s
-    TopologicalSorter({y:dag207.get(y,set()) for y in s}).prepare()
-    print('short208',x,len(s))
+    s=route207(k)
+    assert {'thm:principal-trisecant','thm:finite-generic-curvilinear'} <= s
+    assert not s & {'thm:finite-nineteen-excluded','prop:ambient-generic-curvilinear',
+                    'cor:principal-finite-route','thm:global-as-recognition','thm:seventeen-global-cover'}
+    if k != 'thm:weight-cover-finite':
+        assert not s & {'thm:opposite-scroll-trisecant','lem:scroll-unique-determinant'}
+    print(k,len(s))
 ```
 
 ```text
-test208 lem:principal-scroll-lift 105
-test208 thm:principal-trisecant 486
-test208 cor:principal-finite-route 1554
-short207 thm:finite-generic-reduced 618
-short207 lem:finite-pair-direct 908
-short207 thm:weight-cover-finite 932
-short208 thm:finite-generic-reduced 618
-short208 lem:finite-pair-direct 908
-short208 thm:weight-cover-finite 931
+lem:principal-scroll-lift 107
+thm:principal-trisecant 487
+cor:principal-finite-route 629
+thm:finite-generic-reduced 619
+lem:finite-pair-direct 909
+thm:weight-cover-finite 933
 ```

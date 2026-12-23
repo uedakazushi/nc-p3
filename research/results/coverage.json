@@ -22158,11 +22158,11 @@
         "PLANE-CYCLE-SIMULTANEOUS",
         "PLANE-CYCLE-FILTRATION",
         "PLANE-CYCLE-LIFT",
-        "FINITE-GENERIC-EDGE-STABILIZER"
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Normalize the last entries of the four marked contractions. Bound all completions including positive-dimensional intersections and subtract frame redundancies."
+        "date": "2026-12-23",
+        "scope": "The independent count only uses the non-bisymmetric lower bound 76 affine, hence 75 projective. No assumption on a generic edge stabilizer."
       },
       "verification": [
         "computations/verify_plane_cycle_filtration.py"
@@ -22203,7 +22203,6 @@
       "statement": "Every planar mark at the geometric generic point of a four-finite asymmetric AS component has triple root tangent cubic and local length at least six.",
       "proof": "sections/finite_projected_plane_cycle.tex:thm:plane-cycle-triple-only",
       "dependencies": [
-        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-edge-forty-three",
         "sections/finite_opposite_plane_rigidity.tex:thm:tangent-binary-cubic",
         "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound",
         "sections/plane_kernel_incidence.tex:thm:plane-joint-dimension",
@@ -22211,11 +22210,13 @@
         "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
         "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-dependent-dimensions",
         "sections/finite_projected_plane_cycle.tex:prop:plane-cycle-equations",
-        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-simultaneous"
+        "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-simultaneous",
+        "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
+        "FINITE-TANGENT-DIRECT"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Two alternative proofs with the projective lower bound stated separately."
+        "date": "2026-12-23",
+        "scope": "Use the generic conclusion of the direct pencil bound, full middle support and the binary cubic. The simultaneous dimension estimate and the direction-wise count remain separate proofs."
       },
       "verification": [
         "computations/verify_plane_cycle_dependent.py"
@@ -22263,8 +22264,8 @@
         "sections/finite_projected_plane_cycle.tex:thm:plane-cycle-triple-only"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Use the locus bound and the affine lower bound after projectivization. The former chart proof is retained for comparison."
+        "date": "2026-12-23",
+        "scope": "Projective dimension at least 75 excludes the closure of the locus with even one bad support. Every local factor is a truncated polynomial ring."
       }
     },
     {
@@ -22284,17 +22285,17 @@
     {
       "id": "CURVE-CONTRACTION-INTERSECTION",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Under finite opposite cofactor loci the four projected forms from a curvilinear multiple site form a complete intersection.",
+      "statement": "For a curvilinear multiple mark on a four-finite AS window with full middle supports and both opposite pairs nonidentified, the four projected forms are a complete intersection if no length-three subscheme is collinear in both embeddings of an opposite pair. Finite opposite cofactor loci suffice.",
       "proof": "sections/finite_curvilinear_contractions.tex:thm:curve-contraction-intersection",
       "dependencies": [
         "CURVE-CONTRACTION-PARAMETERS",
-        "OPPOSITE-NO-RANK-TWO-SOCLE",
-        "FINITE-NINETEEN-EXCLUDED",
-        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap"
+        "SCROLL-SMALL-SUPPORT",
+        "PRINCIPAL-TRISECANT",
+        "FINITE-GENERIC-CURVILINEAR"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "An excess divisor would identify four pencils. The opposite determinant then has support of length at most one by a strict local valuation inequality."
+        "date": "2026-12-23",
+        "scope": "The marked factor is curvilinear. Separately impose the opposite-line bound, including nonreduced intersections. The bound is supplied at generic points by all-support curvilinearity and the principal-ideal theorem."
       }
     },
     {
@@ -22319,13 +22320,13 @@
       "dependencies": [
         "CURVE-CONTRACTION-UNIQUE",
         "FINITE-GENERIC-CURVILINEAR",
-        "FINITE-NINETEEN-EXCLUDED",
-        "FINITE-GENERIC-EDGE-STABILIZER",
-        "sections/finite_four_slot_evaluations.tex:cor:finite-component-dimension-bound"
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
+        "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Projectivize the lower bound and remove twenty-three parameters for flags and relative tangent scales."
+        "date": "2026-12-23",
+        "scope": "For a generically nonreduced point scheme all supports are curvilinear at the geometric generic point. Use projective dimension 75, a finite choice of mark, flags of dimension 20, three relative tangent scales and unique completion."
       }
     },
     {
@@ -22529,13 +22530,13 @@
       "statement": "At a double site a shared normal kernel forces a residual length two on a line and a second common pair of distinct points on opposite lines, hence one of two explicit conditions.",
       "proof": "sections/finite_curvilinear_contractions.tex:prop:double-site-paired-lines",
       "dependencies": [
-        "CURVE-CONTRACTION-INTERSECTION",
-        "OPPOSITE-NO-RANK-TWO-SOCLE",
-        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap"
+        "SCROLL-SMALL-SUPPORT",
+        "PRINCIPAL-TRISECANT",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Use the cubic restriction isomorphism twice with the rank two support bound and no common opposite collinear triple."
+        "date": "2026-12-23",
+        "scope": "The second determinant has support of length at least two and is killed by all four forms. Their common length is at most two, exactly one at the marked factor."
       }
     },
     {
@@ -22993,11 +22994,12 @@
       "proof": "sections/finite_long_site.tex:prop:long-site-jet",
       "dependencies": [
         "CURVE-CONTRACTION-PARAMETERS",
-        "FINITE-GENERIC-CURVILINEAR"
+        "FINITE-GENERIC-CURVILINEAR",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Use the unit pivots, the third coefficient of B and the restriction of N to a line."
+        "date": "2026-12-23",
+        "scope": "The two vanishing normal directions would put the same length-three jet on both tangent lines. Its ideal is (z³) at the mark, possibly zero, and the unit ideal elsewhere."
       }
     },
     {
@@ -23414,8 +23416,8 @@
         "TWO-SIMPLE-MARKS-EXIST"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Eleven residual frame parameters and fiber dimension."
+        "date": "2026-12-23",
+        "scope": "After generic reducedness, the two ordered marks are a finite choice. The 11-dimensional freedom is in the normalized frames, even if the underlying window has stabilizers."
       }
     },
     {
@@ -23790,19 +23792,19 @@
     {
       "id": "TWO-MARK-TRISECANT",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Two-sided criterion for a third point on the line of an admissible pair. With finite cofactor loci a common C,D eigenline cannot lie in both kernels of j and l.",
+      "statement": "Two-sided criterion for a third point on the line of an admissible pair. If no triple of marks is collinear at both positions 1 and 3, a common C,D eigenline cannot lie in both kernels of j and l. This includes the case of finite cofactor loci.",
       "proof": "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
       "dependencies": [
         "MARKED-POINT-COMMUTATORS",
         "TWO-SIMPLE-BLOCK-PRODUCTS",
         "FINITE-POINT-SQUARE-CHART",
         "FINITE-CUBIC-SEPARATORS",
-        "FINITE-NINETEEN-EXCLUDED",
-        "FINITE-GENERIC-REDUCED"
+        "FINITE-GENERIC-REDUCED",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Adjacent Schur pivots on each side and simultaneous collinearity in the opposite square spaces."
+        "date": "2026-12-23",
+        "scope": "The two-sided test uses the adjacent equations. The forbidden eigenline would give the same third mark on the two opposite lines. Both pairs satisfy the length bound after generic reducedness."
       }
     },
     {
@@ -23915,15 +23917,16 @@
     {
       "id": "TWO-MARK-SINGULAR-TYPES",
       "status": "proved_under_stated_hypotheses",
-      "statement": "With reduced finite marks and finite cofactor loci, a singular admissible base has invertible factors and is simultaneously diagonal or of dual number type, in dimensions at most 18 or 17.",
+      "statement": "With reduced finite marks and no common opposite trisecant, a singular admissible base has invertible factors and is simultaneously diagonal or of dual number type, in dimensions at most 18 or 17.",
       "proof": "sections/finite_two_mark_singular_base.tex:lem:two-mark-singular-types",
       "dependencies": [
         "TWO-MARK-SINGULAR-CENTRALIZER",
-        "TWO-MARK-TRISECANT"
+        "TWO-MARK-TRISECANT",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Four forbidden common eigenlines, a matching spectrum and the two normal forms."
+        "date": "2026-12-23",
+        "scope": "The four cyclic prohibitions use the same third mark, preceded by generic reducedness in the component argument. No cofactor finiteness is required."
       }
     },
     {
@@ -23951,11 +23954,12 @@
         "TWO-MARK-SINGULAR-MIXED",
         "TWO-MARK-RANK-26",
         "TWO-SIMPLE-DIMENSION",
-        "TWO-MARK-SIX-SATURATION"
+        "TWO-MARK-SIX-SATURATION",
+        "TWO-MARK-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "At most 17 plus eight parameters on a singular base."
+        "date": "2026-12-23",
+        "scope": "Reduced finite marks and both opposite-line bounds give the cyclic prohibitions. The remaining dimension comparison is in normalized coordinates."
       }
     },
     {
@@ -24007,16 +24011,17 @@
     {
       "id": "TWO-MARK-AXIS-ALTERNATING",
       "status": "proved_under_stated_hypotheses",
-      "statement": "For reduced finite marks with finite cofactor loci and one opposite swap fixing the base, a nonzero negative odd vector forces invertible off-diagonal blocks and a normalization fixing both swaps on the base.",
+      "statement": "For reduced finite marks with no common opposite trisecant and one opposite swap fixing the base, a nonzero negative odd vector forces invertible off-diagonal blocks and a normalization fixing both swaps on the base.",
       "proof": "sections/finite_two_mark_axis.tex:lem:two-mark-axis-alternating",
       "dependencies": [
         "TWO-SIMPLE-BLOCK-PRODUCTS",
         "TWO-MARK-TRISECANT",
-        "TWO-MARK-SINGULAR-TYPES"
+        "TWO-MARK-SINGULAR-TYPES",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Two traces, an eight-variable determinant, singular blocks and congruence."
+        "date": "2026-12-23",
+        "scope": "The four cyclic prohibitions use the same third mark, preceded by generic reducedness in the component argument. No cofactor finiteness is required."
       },
       "verification": [
         "python3 computations/verify_two_mark_axis.py"
@@ -24025,16 +24030,17 @@
     {
       "id": "TWO-MARK-AXIS-EXTENSION",
       "status": "proved_under_stated_hypotheses",
-      "statement": "If one opposite swap fixes the admissible two-mark base in a normalized frame, the full window has an opposite symmetry on at least one side, under the same reduced and finite cofactor hypotheses.",
+      "statement": "If one opposite swap fixes the admissible two-mark base in a normalized frame, the full window has an opposite symmetry on at least one side, for reduced finite marks without a common opposite trisecant.",
       "proof": "sections/finite_two_mark_axis.tex:thm:two-mark-axis-extension",
       "dependencies": [
         "TWO-MARK-AXIS-ALTERNATING",
         "TWO-SIMPLE-BLOCK-PRODUCTS",
-        "TWO-MARK-TRISECANT"
+        "TWO-MARK-TRISECANT",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-13",
-        "scope": "Two simultaneous involutions and the fourth-layer cross terms at equal opposite arguments."
+        "date": "2026-12-23",
+        "scope": "The four cyclic prohibitions use the same third mark, preceded by generic reducedness in the component argument. No cofactor finiteness is required."
       },
       "verification": [
         "python3 computations/verify_two_mark_axis.py"
@@ -27186,11 +27192,12 @@
         "TWO-MARK-REVERSE-KERNEL",
         "TWO-MARK-TRISECANT",
         "TWO-MARK-NEIGHBOR-DEFECT",
-        "TWO-MARK-POLAR-RANK"
+        "TWO-MARK-POLAR-RANK",
+        "PRINCIPAL-TRISECANT"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "The missing direction on projection to X,Y requires dimension at least nineteen after normalization. The rank-24 example is an independent check."
+        "date": "2026-12-23",
+        "scope": "Once the adjacent case is excluded, the two third marks must differ by the opposite-line bound. Only the reduced case is used here."
       },
       "verification": [
         "python3 computations/verify_two_mark_one_line.py"
@@ -27435,11 +27442,14 @@
         "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
         "TWO-SIMPLE-DIMENSION",
         "TWO-MARK-SEVEN-EQUATIONS",
-        "TWO-MARK-ADJACENT-RECOVERY"
+        "TWO-MARK-ADJACENT-RECOVERY",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
+        "FINITE-GENERIC-REDUCED",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Seven adjacent constraints and regular recovery give 16+9 < 26. No quartic fibre bound used."
+        "date": "2026-12-23",
+        "scope": "Compare the same normalized coefficient family. The 16-dimensional base includes two ordered pairs of lines, eight eigenvalues and up to four further parameters. The remaining dimension is at most nine by projection and recovery. The required lower bound is 26."
       }
     },
     {
@@ -31197,18 +31207,21 @@
     {
       "id": "FINITE-PAIR-DIRECT",
       "status": "proved_under_stated_hypotheses",
-      "statement": "Exactly W and B meet the four-finite AS locus, independently of AS openness, positive-edge coverage and the graded census.",
+      "statement": "Every ambient irreducible component through any four-finite AS point is W or B. Both contain AS windows with reduced finite point graphs. The argument is independent of global AS openness, the positive-edge cover and the graded census.",
       "proof": "sections/finite_two_mark_overlap.tex:lem:finite-pair-direct",
       "dependencies": [
         "sections/global_component_coverage.tex:prop:as-components-generic-points",
         "FINITE-GENERIC-AXIS",
         "sections/finite_two_mark_overlap.tex:thm:two-mark-walsh-only",
         "sections/walsh_full_component.tex:thm:walsh-full-component",
-        "sections/reversible_component.tex:thm:reversible-component"
+        "sections/reversible_component.tex:thm:reversible-component",
+        "sections/frobenius_tensor.tex:thm:frobenius-tensor-reconstruction",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Use the general point only. Exclude a single generic symmetry via monads without the axis divisor, global membership for special points or the elliptic octic parameter count."
+        "date": "2026-12-23",
+        "scope": "Every ambient component through the given AS point, using bar opens degree by degree and openness of the four finite fibres. Split by opposite identifications only at the geometric generic point. No global AS openness, positive-edge cover or graded exhaustion."
       }
     },
     {
@@ -35238,8 +35251,8 @@
         "sections/finite_rank_ten_instanton_boundary.tex:thm:finite-rank-ten-instanton-boundary"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "一般点で反対核に純テンソルなし。十未満は両軸となり、十ならモナドから次元矛盾。"
+        "date": "2026-12-23",
+        "scope": "Two axes imply membership in B at the generic point. One axis has at most 59 projective parameters in the symmetric locus and 15 for one frame. The lower bound 75 is for framed projective tensors."
       },
       "verification": [
         "python3 computations/verify_finite_instanton_boundary.py"
@@ -49655,17 +49668,16 @@
       "proof": "sections/finite_projected_plane_cycle.tex:thm:finite-noncurvilinear-bound",
       "dependencies": [
         "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
-        "sections/finite_opposite_plane_rigidity.tex:thm:tangent-edge-forty-three",
-        "sections/isolated_linear_completion.tex:thm:all-isolated-edge-descent",
         "sections/finite_opposite_plane_rigidity.tex:thm:tangent-binary-cubic",
         "sections/plane_kernel_incidence.tex:thm:plane-joint-dimension",
         "sections/finite_projected_plane_cycle.tex:lem:plane-cycle-lift",
         "sections/finite_projected_plane_cycle.tex:lem:plane-triple-coefficients",
-        "sections/finite_projected_plane_cycle.tex:lem:plane-triple-graph"
+        "sections/finite_projected_plane_cycle.tex:lem:plane-triple-graph",
+        "FINITE-TANGENT-DIRECT"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "All point strata, edge torsor, triple root chart and ten frame parameters."
+        "date": "2026-12-23",
+        "scope": "On the entire locus, the pure-tensor exception has projective dimension at most 73. Otherwise use the pointwise tangent calculation and the first part of the direct corollary. The three remaining binary cubic types give at most 74."
       }
     },
     {
@@ -68825,11 +68837,12 @@
         "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
         "sections/finite_cubic_automatic.tex:thm:finite-single-overlap",
         "sections/finite_tangent_reduction.tex:lem:finite-plane-length-gap",
-        "sections/finite_tangent_pencil.tex:lem:finite-tangent-pencil"
+        "sections/finite_tangent_pencil.tex:lem:finite-tangent-pencil",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Standard finite Frobenius windows with four finite edges. Includes opposite identifications and arbitrary scheme structure."
+        "date": "2026-12-23",
+        "scope": "Both graph projections and the fixed shift identify the tangent directions. With I₂=0, checked the two pencil forms, the lifts and the dimension bound 43 for the image of any one edge."
       },
       "verification": [
         "research/guides/finite-tangent-pencil.md"
@@ -68844,11 +68857,13 @@
         "sections/finite_tangent_pencil.tex:thm:finite-tangent-edge-direct",
         "sections/isolated_linear_completion.tex:thm:fixed-mark-linear-completion",
         "sections/clifford_complete_deformation.tex:cor:finite-as-minimal-component-unique",
-        "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero"
+        "sections/finite_ternary_pair_dimension.tex:cor:finite-generic-no-opposite-zero",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "An additional degree-four dimension equality at one start for the projective bound. Generic consequence only for asymmetric AS components."
+        "date": "2026-12-23",
+        "scope": "For an actual completion with one quartic path space of dimension 35, the two outer frames add at most 30 to the single-edge bound. Separately, absence of opposite pure tensors excludes tangent dimension three. A local Hilbert value at least three forces tangent dimension two and I₂=0."
       },
       "verification": [
         "research/guides/finite-tangent-pencil.md"
@@ -68861,11 +68876,15 @@
       "proof": "sections/finite_principal_trisecant.tex:lem:principal-scroll-lift",
       "dependencies": [
         "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven",
-        "sections/opposite_trisecant_scroll.tex:lem:scroll-evaluation"
+        "sections/opposite_trisecant_scroll.tex:lem:scroll-evaluation",
+        "sections/opposite_evaluation.tex:cor:finite-edge-point-sequences",
+        "sections/finite_cubic_separators.tex:thm:finite-cubic-separators",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Four finite edges and one nonidentified opposite pair. Conditional construction on a hypothetical common trisecant cut out by a locally principal ideal."
+        "date": "2026-12-23",
+        "scope": "Local multiplication identifies the residual ring with the principal ideal as a module, also for a zero divisor. The residual length and the fibre lengths follow before using the bundle calculation."
       },
       "verification": [
         "research/guides/finite-principal-trisecant.md"
@@ -68880,11 +68899,12 @@
         "sections/finite_principal_trisecant.tex:lem:principal-scroll-lift",
         "sections/opposite_trisecant_scroll.tex:lem:scroll-alternating",
         "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
-        "sections/opposite_trisecant_scroll.tex:lem:scroll-small-support"
+        "sections/opposite_trisecant_scroll.tex:lem:scroll-small-support",
+        "sections/finite_nodal_cuspidal_marks.tex:cor:finite-no-four-on-line"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Four finite edges in a standard finite Frobenius window and one nonidentified opposite pair. Local principality is imposed only on the ideal of the length-three subscheme."
+        "date": "2026-12-23",
+        "scope": "Residual length 17, the two ranks of the common determinant, and both generic ranks of the multiplication sheaf. Applied to every support, this gives the scheme length bound for two opposite lines. Finiteness of a cofactor locus is a separate sufficient condition."
       },
       "verification": [
         "research/guides/finite-principal-trisecant.md"
@@ -68901,14 +68921,14 @@
         "sections/finite_principal_trisecant.tex:thm:principal-trisecant",
         "sections/finite_curvilinear_contractions.tex:thm:curve-contraction-intersection",
         "sections/finite_long_site.tex:prop:long-site-jet",
-        "sections/opposite_trisecant_scroll.tex:cor:scroll-curve-contraction",
         "sections/finite_curvilinear_contractions.tex:cor:curve-contraction-dimension",
         "sections/finite_generic_reduced.tex:thm:finite-generic-reduced",
-        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant"
+        "sections/finite_two_mark_trisecant.tex:thm:two-mark-trisecant",
+        "DOUBLE-SITE-PAIRED-LINES"
       ],
       "dependency_review": {
-        "date": "2026-12-12",
-        "scope": "Geometric generic points of AS components with four finite edges and both opposite pairs nonidentified."
+        "date": "2026-12-23",
+        "scope": "Summary of the applications after the lower bound and the all-support theorem. Never an input to curvilinearity, generic reducedness or the two-component argument."
       },
       "verification": [
         "research/guides/finite-principal-trisecant.md"
