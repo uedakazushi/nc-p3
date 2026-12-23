@@ -6,18 +6,25 @@ NC_P3_PARALLEL に新規出力先の絶対パスを与えると水平族の1群�
 
 ## 数え方と範囲
 
-数学版2715でラベル付き8043ブロック、8047ラベル。台帳の正規化した識別子と複合参照先を併せた9253節点に、
+数学版2716でラベル付き8043ブロック、8047ラベル。台帳の正規化した識別子と複合参照先を併せた9253節点に、
 65ファイルの無標識の71件を加える。ファイル全体を参照する記録からはその無標識の結果にも辺を引く。
 定理・補題・命題・系の出現順を保ち、「前系」などに対して同種の直近の候補も加える。
 表明中に後続結果を予告する場合や定義を指定する場合の40対を除いた。追加9対は尖点、節点、円錐、交代形、鉛筆の各結果で、
-証明内にも同じ参照があれば検査を止める。計9324節点の出辺27704本について位相整列が通る。
+証明内にも同じ参照があれば検査を止める。計9324節点の出辺27755本について位相整列が通る。
 端点60個は別に数え、式で所属先がある場合は所属先への辺も確認する。
 
-25起点から2515節点、拡張起点から4442節点に届く。検出したローカルの verify_ 群は順に622、810。
+25起点から2177節点、拡張起点から4442節点に届く。検出したローカルの verify_ 群は順に562、810。
 水平族の追加は、十七成分被覆、低次数被覆、楕円曲線、水平矩形、第一の矩形の枠、同じファイルの無標識の系を通って
 定理 thm:parallel-horizontal-moduli に至る参照が契機。水平族の検査は一般点での同型検査である。
 ファイル単位の参照と近接候補には余分な辺があり得る。各辺が必須という主張、文章だけの暗黙の依存の網羅、
 全原稿中の全計算の再実行、外部出典や数学的証明の正しさはこの検査の範囲外。
+
+四つの起点自身と外の端点を含め、`gather` の大きさと `shortest` による最短経路を
+[検証台帳](../validation.json) の `manuscript_links` に記す。改稿前には、有限二成分の補題と
+Walsh交叉の必要性を経る別々の経路があった。現行の経路は
+[接平面](finite-tangent-pencil.md)と[局所主切断](finite-principal-trisecant.md)の検査も続けて照合する。
+旧版を調べるときはその版の参照網を作り、下の `shortest` から `print('focus',...)` までを使う。
+引き続く表明は現行の経路についての検査である。
 
 ## 数学版2573で対応を修正した箇所
 
@@ -112,6 +119,29 @@ def gather(seed):
 for v in ['thm:class-coordinates','thm:seventeen-global-cover','thm:period-modality-sharp','thm:nontrivial-inertia-thirteen','cor:fifteen-noncurvilinear-finite-marks']:
  sel=gather([v])
  print("route",v,len(sel),len(sel&fringe),len([k for k in sel if k.startswith('@')]))
+# Compare with the clean source indicated by manuscript_links in research/validation.json.
+def shortest(source,target):
+ queue=collections.deque([[source]])
+ seen={source}
+ while queue:
+  route=queue.popleft()
+  if route[-1]==target:return route
+  for nxt in sorted(alldag.get(route[-1],())):
+   if nxt not in seen:
+    seen.add(nxt)
+    queue.append(route+[nxt])
+focus=['lem:finite-pair-direct','thm:global-as-recognition',
+       'thm:seventeen-global-cover','thm:class-coordinates']
+old='thm:finite-nineteen-excluded'
+for start in focus:
+ print('focus',start,len(gather([start])),shortest(start,old))
+assert all(old not in gather([start]) for start in focus)
+negative='lem:negative-character-determinants'
+assert negative in gather([focus[-1]])
+assert {'thm:full-fifteen-component','thm:walsh-full-component'} <= alldag[negative]
+assert not {'thm:finite-generic-edge-stabilizer','thm:reflection-half-turn-neighborhood'} & gather([negative])
+for start in ('lem:all-isom-projective-four','thm:finite-projective-graded-fiber'):
+ assert not {'thm:universal-edge-extension','thm:seventeen-global-cover'} & gather([start])
 from classification_dependencies import SCRIPT
 from replay_classification import jobs
 assert all(owner[x] in vs or owner[x]==k for k,vs in alldag.items() for x in vs & fringe if x in owner)

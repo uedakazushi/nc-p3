@@ -111,6 +111,18 @@ def main():
         ('thm:positive-rank-recognition', 'cor:sextic-low-mark'),
         ('thm:positive-rank-recognition', 'thm:septic-linear-syzygy'),
         ('lem:finite-pair-direct', 'cor:finite-generic-axis'),
+        ('lem:finite-pair-direct', 'prop:as-components-generic-points'),
+        ('thm:finite-noncurvilinear-bound', 'cor:finite-tangent-direct'),
+        ('cor:finite-tangent-direct', 'thm:finite-tangent-edge-direct'),
+        ('cor:finite-tangent-direct', 'thm:fixed-mark-linear-completion'),
+        ('thm:curve-contraction-intersection', 'thm:principal-trisecant'),
+        ('prop:double-site-paired-lines', 'lem:scroll-small-support'),
+        ('prop:long-site-jet', 'thm:principal-trisecant'),
+        ('thm:two-mark-trisecant', 'thm:principal-trisecant'),
+        ('thm:walsh-full-component', 'thm:full-fifteen-component'),
+        ('thm:walsh-full-component', 'thm:rank-fifteen-covers'),
+        ('thm:full-fifteen-component', 'thm:unrestricted-doublet'),
+        ('thm:full-fifteen-component', 'cor:klein-four-configurations'),
         ('thm:two-mark-forced-line', 'cor:two-mark-seventeen-base'),
         ('thm:two-mark-delta-one', 'thm:two-mark-four-axes'),
         ('thm:two-mark-four-axes', 'prop:two-mark-ten-exact'),
@@ -196,9 +208,26 @@ def main():
             'verify_rank_fifteen_all_ordinary'} <= extended.keys() - primary.keys()
     assert not {'pbw_complex', 'rank_fourteen_function_field',
                 'rank_fifteen_signed_curve_field', 'finite_rank_recognition', 'edge_shift_rank', 'marked_edge_completion', 'reflection_edge_rank'} & extended.keys()
-    assert {'verify_septic_twist_classes', 'verify_rank_fifteen_covers',
+    assert {'verify_rank_fifteen_covers', 'verify_walsh_full_component',
+            'verify_klein_full_rank_configurations', 'verify_unrestricted_doublet_deformations',
+            'verify_twenty_conormal_identities'} <= primary.keys()
+    assert {'verify_balanced_edge_pencil', 'verify_common_tangent_octad',
+            'verify_finite_connected_regularity', 'verify_finite_high_order_half_turn',
+            'verify_septic_twist_classes',
             'verify_third_rectangle_frames', 'verify_rank_fifteen_oriented_eighth_cut',
             'verify_klein_polystable_limits'} <= extended.keys() - primary.keys()
+    # At a double site the proof cites the length equation. Its theorem owner is
+    # checked in manuscript-links, and the result index names that theorem.
+    assert 'thm:principal-trisecant' in nodes['prop:double-site-paired-lines']['declared']
+    # Also check the full coordinates route, including the Walsh intersection.
+    coordinates, _, _ = trace(DEFAULT_ROOT, ['thm:class-coordinates'])
+    current = coordinates['nodes']
+    determinants = current['lem:negative-character-determinants']
+    assert not coordinates['summary']['cycle']
+    for field in ('declared', 'proof_refs'):
+        assert {'thm:full-fifteen-component', 'thm:walsh-full-component'} <= set(determinants[field])
+    assert not {'thm:finite-nineteen-excluded', 'thm:finite-generic-edge-stabilizer',
+                'thm:tangent-edge-forty-three'} & current.keys()
     check_binding()
     check_logs()
     print('PASS: eight roots, comparison, contextual checks, script paths and replay records.')

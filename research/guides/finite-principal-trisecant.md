@@ -59,9 +59,9 @@ for k in ['thm:finite-generic-reduced','lem:finite-pair-direct','thm:weight-cove
 
 ```text
 lem:principal-scroll-lift 107
-thm:principal-trisecant 487
-cor:principal-finite-route 629
-thm:finite-generic-reduced 619
-lem:finite-pair-direct 909
-thm:weight-cover-finite 933
+thm:principal-trisecant 490
+cor:principal-finite-route 632
+thm:finite-generic-reduced 622
+lem:finite-pair-direct 912
+thm:weight-cover-finite 936
 ```

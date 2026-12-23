@@ -83,9 +83,9 @@ Matrix([[4, 1], [8/3, 4/5]]) Matrix([[123/98, 1], [8/3, 89/44]])
 
 ## 補助起点を含む分類計画
 
-数学版2715では八起点とスクリプト内の補助起点に次の83件を加える。
+数学版2716では八起点とスクリプト内の補助起点に次の63件を加える。
 下記はルートで実行する。既定では計画の照合だけを行う。
-全719群721コマンドを新規に実行する場合は、未使用の出力先を
+全723群725コマンドを新規に実行する場合は、未使用の出力先を
 環境変数 `NC_P3_RUN` に指定し、[再現環境](reproduction.md)を用意する。
 `--extended` に起点を明示すると既定の補助起点は自動追加されないので、三組を全て渡す。
 八次曲線の三つの補助モジュールは単体では計算を出力しない。呼出し元の検査を残し、
@@ -127,7 +127,7 @@ for suffix, caller in [('field','center'),('integral','trace_disks'),('modular',
     assert 'from '+module+' import ' in (ROOT/plan[host][0][0]).read_text()
     plan.pop(module,None)
 print(len(plan), sum(map(len,plan.values())), digest(plan))
-assert digest(plan) == '808bce9037c285e68618d3cc537fbb0873ac5299df7b8b8d16f00771232bcd35'
+assert digest(plan) == 'a908d16fbfa3ef23ddd952d8cafdd3ceeea1397c88f59dc7923a7c30be0e2b3e'
 if os.getenv('NC_P3_RUN'):
     out = Path(os.environ['NC_P3_RUN']).resolve()
     assert not out.exists()
@@ -140,14 +140,14 @@ PY
 
 この起点列を下の見出し照合でも使うには、上の `extra` を同じブロックへ入れ、
 `ROOTS+SUPPLEMENTS` を `ROOTS+SUPPLEMENTS+tuple(extra)` とする。
-その範囲では2,589ラベルのうち14件が見出しによる接続を要する。
+その範囲では2,707ラベルのうち14件が見出しによる接続を要する。
 
 ## 定理の後に別の補題が入る場合
 
 [依存関係の抽出](../../scripts/classification_dependencies.py)は、見出しに参照のある証明を元の定理に戻す。
 同じブロックにある証明か、参照で戻る証明があることを八起点と補助起点から確認する。
 これは形式的な接続の検査である。参照を省略した論証や見出しの誤帰属までは排除しない。
-数学版2439では2,211ラベルのうち9件は見出しによる接続を要する。
+数学版2716では2,346ラベルのうち9件は見出しによる接続を要する。
 下の最後の検査では台帳の依存と証明本文での参照を区別する。
 
 ```sh
@@ -314,10 +314,10 @@ PY
   [二捩れの交叉](../../sections/elliptic_two_torsion_crossing.tex)で使う二成分の局所模型は
   [二元障害での交叉](../../sections/binary_component_crossing.tex)にある。
 
-下のコマンドで八起点と補助起点を含む計画に加わる20群を検査する。
+下のコマンドで八起点と補助起点を含む計画に加わる16群を検査する。
 四基点の随伴行列と二元の反対行列式も独立に比較する。追加の二つの補助モジュールは指定した呼出元で実行する。
 新規実行には `NC_P3_IMPLICIT` に未使用の出力先を指定する。
-上の719群とこの20群のほか、実行可能な階数15の検査で残る31群を加え、
+上の723群とこの16群のほか、実行可能な階数15の検査で残る31群を加え、
 計770群772コマンドを照合する。残る31群には論理的に必須の範囲外の確認も含める。
 `NC_P3_REST` を未使用の出力先に設定すると31群を実行する。
 照合だけの場合は `NC_P3_REPORTS` に全実行記録のディレクトリを
@@ -405,7 +405,7 @@ for plan in (old,combined):
 new={k:v for k,v in combined.items() if k not in old}
 assert combined==old|new
 print(len(added),len(new),digest(new),len(combined),digest(combined),flush=True)
-assert len(new)==20 and digest(new)=='d23ef91b33c35e30ee773b7e9235afa2cd2ce56c7cc747b13d5723801b72d870'
+assert len(new)==16 and digest(new)=='e6c7152ec4d2d8db891e1efc3f794abd41fcc74da0d7adb88538047c06d8f2e5'
 assert len(combined)==739 and digest(combined)=='675b3be27f05997151d37182c17f734e6719dbd9cd013ab538d4b67a65922fb1'
 remaining={f.stem:[['computations/'+f.name]] for f in sorted((ROOT/'computations').glob('verify_rank_fifteen_*.py'))
            if f.stem not in combined and '__main__' in f.read_text()}

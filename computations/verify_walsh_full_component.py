@@ -3,6 +3,7 @@
 from itertools import product
 
 from flint import nmod, nmod_mat
+from sympy import I, QQ, sqrt
 
 from verify_klein_elliptic_completion import coeffs
 from verify_rank_fifteen_root_exchange import coefficients
@@ -18,9 +19,24 @@ def vector(values):
     return tuple(int(x) * pow(int(first), -1, P) % P for x in values)
 
 
+def sample(one, ell, imag, q):
+    # n = 3i selects the specified prime above 53 together with the three signs.
+    a, b, r, p, n = one, 3*one, 4*one, 5*one, 3*imag
+    assert (ell**2, imag**2, q**2) == (-10*one, -one, 17*one)
+    assert r**2 + ell**2 == 2*a*b
+    assert (p**2, imag**2) == (b**2 + r**2, b**2 + ell**2)
+    assert (q**2, n**2) == (a**2 + r**2, a**2 + ell**2)
+    matrix = [[a+b, p, n], [imag, -b, ell], [-q, r, -a]]
+    return matrix, (q+r, n+ell, p+imag)
+
+
+def modular_sample():
+    return sample(*(nmod(x, P) for x in (1, 19, 23, 21)))
+
+
 def matrices():
-    matrix = [[4, 5, 16], [23, -3, 19], [-21, 4, -1]]
-    values = {(i, i ^ b, i ^ b ^ e, i ^ e): (-1)**((i >> 1)*((b ^ e) & 1))*matrix[b][e]
+    matrix, _ = modular_sample()
+    values = {(i, i ^ b, i ^ b ^ e, i ^ e): (-1)**((i >> 1)*((b ^ e) & 1))*int(matrix[b][e])
               for i, b, e in product(K, range(3), range(3))}
     def cut(index):
         return nmod_mat([[values.get(index(i,j,k,l),0) for k,l in product(K,repeat=2)]
@@ -80,16 +96,34 @@ def tangent_characters(first, second):
     assert sum(result) == 76
 
 
+def check_chart(s, t, root):
+    one = s / s
+    z, lam = s**4, (t/s)**2
+    k, m = coefficients(z, lam)
+    assert (s*s*k, s*s*m) == (7*one, 26*one)
+    assert root**4 + (one - z*k*k)*root**2 + z*m*m == 0*one
+    a, b, e, f = one+root, k+m/root, one-root, k-m/root
+    co, px, qy = coeffs(a, b, z*b, a, z, lam)
+    x, y = a*a-z*f*f, e*e-z*b*b
+    assert all(v != 0*one for v in (
+        z, lam, z*z-one, lam*lam-one, (lam*z)**2-one, lam*lam*z-one,
+        a*a-z*b*b, e*e-z*f*f, x, y, px[0], qy[0],
+    ))
+    assert (co[0]+co[1]*x, co[2]+co[3]*x) == (f, z*f)
+    assert (co[4]+co[5]*y, co[6]+co[7]*y) == (e, e)
+    assert px[0]*x*x + px[1]*x + px[2] == qy[0]*y*y + qy[1]*y + qy[2] == 0*one
+    derivative = 2*px[0]*x + px[1]
+    assert derivative == -(2*qy[0]*y + qy[1]) != 0*one
+    return z, lam, a, b, e, f, px[0], qy[0], derivative, a*a-z*b*b, e*e-z*f*f
+
+
 def elliptic_chart():
-    s,t,n = [nmod(i,P) for i in (25,35,28)]
-    z, lam = s**4,(t/s)**2
-    k,m = coefficients(z,lam)
-    a,b,e,f = 1+n,k+m/n,1-n,k-m/n
-    _, px, qy = coeffs(a,b,z*b,a,z,lam)
-    x,y = a*a-z*f*f,e*e-z*b*b
-    assert all(v != 0 for v in (a*a-z*b*b,e*e-z*f*f,z*z-1,lam,z,px[0],qy[0]))
-    assert px[0]*x*x+px[1]*x+px[2] == qy[0]*y*y+qy[1]*y+qy[2] == 0
-    assert 2*px[0]*x+px[1] == -(2*qy[0]*y+qy[1]) == 7
+    field = QQ.algebraic_field(I, sqrt(17), sqrt(-10))
+    _, params = sample(field.one, *(field.from_sympy(x) for x in (sqrt(-10), I, sqrt(17))))
+    check_chart(*params)
+    _, params = modular_sample()
+    assert tuple(map(int, params)) == (25, 35, 28)
+    assert tuple(map(int, check_chart(*params))) == (15, 38, 29, 1, 26, 17, 4, 36, 7, 31, 51)
 
 
 def verify_period_branches():

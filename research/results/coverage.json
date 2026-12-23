@@ -95,7 +95,17 @@
       "proof": "sections/unrestricted_doublet_deformations.tex",
       "verification": [
         "computations/verify_unrestricted_doublet_deformations.py"
-      ]
+      ],
+      "dependencies": [
+        "sections/klein_doublet_boundary.tex:thm:klein-rational-period-four",
+        "sections/klein_elliptic_completion.tex:prop:klein-rational-full-opposite",
+        "sections/klein_generic_isomorphisms.tex:thm:klein-generic-period-four",
+        "sections/reversible_component.tex:thm:reversible-component"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "Rational tangent calculation at the two specified regular points. In particular the quotient of the unrestricted tangent at the rank-sixteen point by the affine orbit tangent has character dimensions (5,2,4,4)."
+      }
     },
     {
       "id": "SINGLE-CONFIGURATION-GENERIC-FINITENESS",
@@ -29659,14 +29669,15 @@
       "proof": "sections/negative_walsh.tex:lem:negative-character-determinants",
       "dependencies": [
         "NEGATIVE-HORIZONTAL-DIVISOR",
-        "FINITE-GENERIC-EDGE-STABILIZER",
-        "REFLECTION-HALF-TURN-NEIGHBORHOOD",
         "sections/rectangle_component_point_geometry.tex:thm:klein-bisymmetric-irreducible",
-        "sections/klein_singular_exchange_corners.tex:thm:klein-singular-exchange-corners"
+        "sections/klein_singular_exchange_corners.tex:thm:klein-singular-exchange-corners",
+        "sections/klein_elliptic_completion.tex:thm:klein-elliptic-completion",
+        "sections/twenty_conormal_component.tex:thm:full-fifteen-component",
+        "sections/walsh_full_component.tex:thm:walsh-full-component"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Determinant ratios and support divisors."
+        "date": "2026-12-23",
+        "scope": "Determinant ratios and boundary divisors. For necessity the two kernels of dimension 16 are orbit tangents. On the invariant transverse intersection the difference ideal equals its maximal-ideal multiple. Nakayama and the smooth base change of the ambient action give a neighborhood with nontrivial involutions. Contradiction uses the geometric generic point of the fifteen-dimensional quotient component, not the Walsh presentation family or a special window."
       },
       "verification": [
         "python3 computations/verify_negative_walsh_marks.py",

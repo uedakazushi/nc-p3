@@ -57,7 +57,7 @@ PY
 暗黙の参照を移し、掲載順では一度だけ数える。現在の8043件には内側の225件を含み、ラベル数は8047である。
 この方法による暗黙の参照は候補を拾うための近似であり、数学的な参照の網羅や論証の正しさは保証しない。
 
-二十五の入口の和は2488節点、779ファイル、スクリプト名637、外部検算名ゼロ。
+二十五の入口の和は2150節点、671ファイル、スクリプト名579、外部検算名ゼロ。
 いずれも graded-source-totals と固定版を比較する旧証明 seventeen-distinct-as-components に達しない。
 通常最大成分の証明からは [位数八の直接上界](eighth-two-bound.md) と、
 他の位数の累積下界で使う eighth-stationary-total の両方に達する。
@@ -66,37 +66,37 @@ PY
 通常源の成分総数を含む検算は proof-links.md の追加入口で保つ。
 signed-positive-pure-count で挙げる DIRECT338 は同じ場合の内部での導出であり、
 twenty-one-spectra の後の固定七型との照合もこの定理の証明外である。
-class-coordinates、coordinates-incidence、ten-class-coordinates は順に2170、2171、2171節点。
+class-coordinates、coordinates-incidence、ten-class-coordinates は順に1818、1819、1819節点。
 出典名の検索は証明後の比較段落まで含む。primary-four-sixteen の直後の direct323、325 は
 以前の帰着との比較で、intrinsic-order-eight-bound が別証明を与える。
 moduli_jets と moduli_certificate は当リポジトリの検算とその入力である。
 外部計算の実行や未記載の依存の排除を意味しない。
 
-式番号などの148参照も調べた。定理等のブロック外を指す29件は15ラベルである。
-内訳は式13個、指定Clifford点の模型の再掲、位数12の例である。式には関係の定義、
-楕円曲線上の切断の式、標識付きテンソル、標準四移動の対合、bar開集合などがある。
+式番号などの157参照も調べた。定理等のブロック外を指す27件は14ラベルである。
+内訳は式12個、指定Clifford点の模型の再掲、位数12の例である。式には関係の定義、
+楕円曲線上の切断の式、標識付きテンソル、bar開集合などがある。
 再掲の証明は clifford-full-miniversal-cone 自身にあり、逆向きの証明依存はない。
 例の群の決定は直前の上界と全ファイバーの定理を明記して追う。
 共鳴二表示の作用式は内側のファイルの同変座標の補題に戻る。
 式の属するブロックが同じでも、式の使用がブロック全体を前提にするとは限らない。
 
-定理文の参照を全て辺に入れると複数節点の強連結部分が九個できる。
-下の preview は後続の強化、別証明、成分性、所属・同型判定への予告十三箇所である。
+定理文の参照を全て辺に入れると複数節点の強連結部分が八個できる。
+下の preview は後続の強化、別証明、成分性、所属・同型判定への予告十二箇所である。
 それぞれ参照先も検査集合に含めた上で、証明辺と台帳の前提には含まれないことを検査する。
 例えば二成分被覆の主張末尾で所属と同型の完全判定を案内するが、被覆の成立にはどちらも使わない。
-この区別と例の二辺を入れた検査で8248辺の有向グラフを順序付けられる。
+この区別と例の二辺を入れた検査で7273辺の有向グラフを順序付けられる。
 このグラフは階数15などの補足計算を加えた [再計算の集合](proof-links.md) とは範囲が異なる。
 下記の Python 部分だけを同ガイドの nodes97 を得た節の末尾に続けると、
 二十五起点の検査に続き、外部資料を含む拡張集合でも同じ検査をする。
-後者は4411節点、15899辺。式などの参照173件のうち42件は命題外の22ラベルを指す。
+後者は4411節点、15942辺。式などの参照183件のうち40件は命題外の21ラベルを指す。
 追加した七ラベルのうち quantum-oriented-face-values は面値の定義、 quartic-central-homotopy は中心元の左右作用の差を与える式、 exterior-edge-support は支持条件の定義、axis-path-pair は軸での二つの積の対合式である。
 quantum-two-plane-even-relations は二平面層の偶根の関係式で、二平面層の全表示定理に結ぶ。
 四面体量子窓の例を使う二箇所は巡回積による全ファイバーの定理にもつないだ。
 walsh-veronese-fifty-four の二参照は素体53の分裂標本を指定する。補足計算で verify_veronese_rank_differential と各参照元の二計算を照合する。
 例外の台帳を変えても証明・明示依存の辺は取り除かない。
 
-拡張集合で preface に挙げる18参照は、うち16件が後続の主張の案内である。
-65次元成分の周期、共役な二表示、四母数像、八乗鉛筆、二平面、釣り合い型、
+拡張集合で preface に挙げる19参照は、うち17件が後続の主張の案内である。
+制限階数十二の九次階数表、65次元成分の周期、共役な二表示、四母数像、八乗鉛筆、二平面、釣り合い型、
 四交差とP、HとIの各所属では、先に得る局所結果と後で決める同定を分ける。
 残る二件は i-free-pair-frame-open が行列 U と開条件 Ω の定義を指すもの。
 同系の証明では二次ジェットで U の主Pfaffianの四次係数を求め、
@@ -190,7 +190,6 @@ print('script names',len({s for k in r for s in scripts[k]}))
 from graphlib import TopologicalSorter
 # Statement previews enter the inventory. Do not use them as proof dependencies.
 preview={
-    ('cor:excess-twelve-ninth', 'cor:veronese-conic-elimination'),
     ('prop:central-pbw-support-one-ore-four-family', 'thm:central-pbw-support-one-ore-branch'),
     ('prop:central-pbw-support-zero-actual-test-kernel', 'cor:central-pbw-support-zero-actual-nil-index'),
     ('prop:central-pbw-support-zero-actual-test-kernel', 'thm:central-pbw-support-zero-socle-dimension'),
@@ -221,6 +220,8 @@ context_only={
     'ex:central-pbw-twelve-sharp',
 }
 assert owner['eq:nakayama-pair']=='thm:canonical-four'
+assert owner['eq:finite-opposite-line-length']=='thm:principal-trisecant'
+assert 'eq:finite-opposite-line-length' in eq['prop:double-site-paired-lines']
 def check_network(r,preview,context_only):
     used=set()
 
@@ -261,6 +262,7 @@ def check_network(r,preview,context_only):
 
 edges=check_network(r,preview,context_only)
 preface={
+    ('cor:excess-twelve-ninth', 'cor:veronese-conic-elimination'),
     ('cor:i-free-pair-frame-open', 'cor:negative-two-linear-fibration'),
     ('cor:i-free-pair-frame-open', 'prop:negative-two-grassmann-base'),
     ('cor:i-free-pair-frame-open', 'thm:i-carrier-image-in-walsh'),

@@ -87,7 +87,7 @@ for k in ['thm:finite-noncurvilinear-bound','lem:finite-pair-direct']:
 ```text
 lem:finite-tangent-pencil 1
 thm:finite-tangent-edge-direct 48
-cor:finite-tangent-direct 373
-thm:finite-noncurvilinear-bound 437
-lem:finite-pair-direct 909
+cor:finite-tangent-direct 377
+thm:finite-noncurvilinear-bound 440
+lem:finite-pair-direct 912
 ```
