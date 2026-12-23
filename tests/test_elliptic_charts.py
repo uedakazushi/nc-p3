@@ -1,13 +1,17 @@
+from importlib.util import find_spec
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'computations'))
 
-import elliptic_charts as ec
-from split_inverse import _eye, _same, _tensor
+HAS_FLINT = find_spec('flint') is not None
+if HAS_FLINT:
+    import elliptic_charts as ec
+    from split_inverse import _eye, _same, _tensor
 
 
+@unittest.skipUnless(HAS_FLINT, 'requires python-flint')
 class EllipticTests(unittest.TestCase):
     def test_two_quadratic_fields(self):
         for m in (3, 4):

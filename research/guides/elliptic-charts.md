@@ -1,6 +1,6 @@
 # 楕円四成分を最小定義体上で表示する
 
-[証明と座標](../../sections/elliptic_charts.tex)の位数三・四とそれぞれの両符号を扱う。[定義体の検算](component-fields.md)と同じ三関係から始める。以下はリポジトリ直下で SymPy と python-flint を用いる。
+[証明と座標](../../sections/elliptic_charts.tex)の位数三・四とそれぞれの両符号を扱う。[定義体の検算](component-fields.md)と同じ三関係から始める。[一辺からの復元](elliptic-inverse.md)には任意枠の六関係を使える。以下はリポジトリ直下で SymPy と python-flint を用いる。
 
 ## 表示を作る
 

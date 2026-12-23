@@ -62839,6 +62839,93 @@
       ]
     },
     {
+      "id": "ELLIPTIC-EDGE-MINORS",
+      "status": "proof_written",
+      "claim": "The quartic maximal minors of one elliptic edge recover four cubics and a three- or two-dimensional linear syzygy space. A pure second or third power isolates the first central letter by linear algebra.",
+      "proof": "sections/elliptic_inverse.tex:lem:elliptic-edge-minors",
+      "dependencies": [
+        "ELLIPTIC-OPEN-CHARTS",
+        "COMPONENT-FIELD-MODELS",
+        "ELLIPTIC-QUARTIC-CHARTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "三次式と一次関係の表を元の関係の小行列式の直接評価と照合。中心直線の両側復元、補空間の一意性、巡回行列の符号、代表からの再構成、二枠の比による反復と中山の巡回式を点検。"
+      },
+      "verification": [
+        "research/guides/elliptic-inverse.md",
+        "computations/elliptic_inverse.py",
+        "computations/verify_elliptic_inverse.py",
+        "tests/test_elliptic_inverse.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-EDGE-COMMON-FRAME",
+      "status": "proof_written",
+      "claim": "The first central letter determines the other letter, the projective identification of the two factors and the complement with vanishing linear correction.",
+      "proof": "sections/elliptic_inverse.tex:lem:elliptic-edge-common-frame",
+      "dependencies": [
+        "ELLIPTIC-EDGE-MINORS",
+        "sections/regular_normal_linear.tex:cor:elliptic-central-linear-slice"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "三次式と一次関係の表を元の関係の小行列式の直接評価と照合。中心直線の両側復元、補空間の一意性、巡回行列の符号、代表からの再構成、二枠の比による反復と中山の巡回式を点検。"
+      },
+      "verification": [
+        "research/guides/elliptic-inverse.md",
+        "computations/elliptic_inverse.py",
+        "computations/verify_elliptic_inverse.py",
+        "tests/test_elliptic_inverse.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-EDGE-INVERSE",
+      "status": "proof_written",
+      "claim": "All four signed elliptic AS edge loci can be recognized, with orientation, splitting, model and frames, using linear algebra and zero tests on any six-plane. The final comparison with the reconstruction requires no prior AS assumption.",
+      "proof": "sections/elliptic_inverse.tex:thm:elliptic-edge-inverse",
+      "dependencies": [
+        "ELLIPTIC-EDGE-MINORS",
+        "ELLIPTIC-EDGE-COMMON-FRAME",
+        "ELLIPTIC-CUBIC-CHARTS",
+        "ELLIPTIC-QUARTIC-CHARTS",
+        "ELLIPTIC-POWER-FORMS",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "三次式と一次関係の表を元の関係の小行列式の直接評価と照合。中心直線の両側復元、補空間の一意性、巡回行列の符号、代表からの再構成、二枠の比による反復と中山の巡回式を点検。"
+      },
+      "verification": [
+        "research/guides/elliptic-inverse.md",
+        "computations/elliptic_inverse.py",
+        "computations/verify_elliptic_inverse.py",
+        "tests/test_elliptic_inverse.py"
+      ]
+    },
+    {
+      "id": "ELLIPTIC-EDGE-REPETITION",
+      "status": "proof_written",
+      "claim": "For an elliptic edge the ratio of the two recovered frames decides whether ordinary repetition is standard AS. It recovers the twist and Nakayama matrix and separates graded classes.",
+      "proof": "sections/elliptic_inverse.tex:cor:elliptic-edge-repetition",
+      "dependencies": [
+        "ELLIPTIC-EDGE-INVERSE",
+        "ELLIPTIC-POWER-FORMS",
+        "INTRINSIC-ELLIPTIC-FIBERS",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "三次式と一次関係の表を元の関係の小行列式の直接評価と照合。中心直線の両側復元、補空間の一意性、巡回行列の符号、代表からの再構成、二枠の比による反復と中山の巡回式を点検。"
+      },
+      "verification": [
+        "research/guides/elliptic-inverse.md",
+        "computations/elliptic_inverse.py",
+        "computations/verify_elliptic_inverse.py",
+        "tests/test_elliptic_inverse.py"
+      ]
+    },
+    {
       "id": "FIXED-DOUBLE-DIRECTION",
       "status": "proved_under_stated_hypotheses",
       "statement": "二次初期式が零で制限階数が四以上、三次初期式が二次元で共通方向があれば各方向は固定され、接写像の行列式は1。二重方向なら固有値−1の非自明なジョルダン型。",

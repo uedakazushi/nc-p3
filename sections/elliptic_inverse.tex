@@ -1,0 +1,177 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{任意の一辺から楕円四成分を復元する}
+
+六平面 $R\subset V\otimes V'$ を与え、二つの四次元空間の枠も、六平面の基底も
+自由に取る。$R$ の第一位置を変数で評価した $4\times6$ 行列を考える。
+その最大小行列式の張る空間を $J\subset S^4V$ とし、二段の線型計算で
+\[
+ G=\{g\in S^3V:Vg\subset J\},\qquad
+ L=\ker(G\otimes V\longrightarrow S^4V)
+\]
+を作る。$L$ の各元は、$G$ の各基底に付く一次式を縦に並べて表示する。
+スキームの被約化やイデアルの飽和を行わない。
+
+\begin{lemma}[三次式と一次の関係からの中心直線]\label{lem:elliptic-edge-minors}
+楕円四成分の各辺で
+\[
+             (\dim J,\dim G,\dim L)=(10+m,4,6-m).
+\]
+位数三では $G^*$ の元による $L$ の縮約が階数1となる射影点はただ一つで、
+像が第一位置の中心直線である。位数四では $L$ の元で行列階数2となる射影点が
+ただ一つある。この行列の行空間を $P\subset V$、列空間を $C\subset G$ とすると
+\[
+ C=Q P,\qquad
+ kQ=\{B\in S^2V:BP\subset C\},\qquad
+ kT=P\cap\langle\partial Q\rangle .
+\]
+ここで $\langle\partial Q\rangle$ は一次偏微分全体の張る空間である。
+$Q/T$ が第一位置の中心直線を張る。これらは全て係数体上の線型計算で得られる。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:elliptic-open-charts}の全軌道で標準代表に戻して計算する。
+三文字を $x,y,t$、中心文字を $z$ とする。位数三の標準代表は
+補題\ref{lem:component-field-models}、位数四は
+補題\ref{lem:elliptic-quartic-charts}で $u=v=1$、$w=0,1$ とする。
+位数三で $b=1+2q$ と書くと、$G$ の順序付き基底と $L$ の三列は
+\[
+\begin{aligned}
+ & xyz,\quad (x+y)t^2-btx^2-x^3+x^2y-xy^2,\\
+ & ytz,\quad z(t^2-btx-x^2),\\[2pt]
+ &\begin{pmatrix}
+ -t&x-y&bt+x\\
+ 0&-z&0\\
+ x&t&-t\\
+ 0&x&y
+ \end{pmatrix}.
+\end{aligned}
+\]
+位数四で $A=x^2-y^2+wz^2$ とすると、同様に
+\[
+ ytz,\quad xt^2+yA,\quad t^2z,\quad zA,
+ \qquad
+ \begin{pmatrix}
+ -t&0\\0&-z\\y&x\\0&y
+ \end{pmatrix}
+\]
+を得る。各表で、十五本の四次式の係数行列の階数は $13,14$ である。
+その行列の左核を各変数倍の $35\times20$ 行列に掛けて縦に積むと階数16となり、
+表示した四つの三次式を消す。この四つに四変数を掛けた十六列の階数は順に
+$13,14$ で、上記の一次式による関係が独立である。
+この計算と以下の小行列式の係数は
+\path{computations/verify_elliptic_inverse.py} で両符号とも二次体上で検算する。
+
+位数三で四成分の行ベクトルを表の左から掛け、得られる三つの一次式の
+$3\times4$ 係数行列を取る。二次小行列式の張る空間は、第二成分の平方を除く
+九つの二次単項式の張る空間に一致する。従って第二成分だけの点に限られ、像は $kz$ である。
+位数四では二列を $a,c$ で線型結合して得た四つの一次式の係数行列で
+三次小行列式が $a^2c,ac^2,c^3$ の張る空間を与える。
+従って一列目だけが残る。任意の枠でも小行列式の係数行列の核はそれぞれ
+純粋な二乗、三乗の直線であり、一位置を残す縮約から元の直線を取れる。
+位数四で $P=\langle y,t\rangle,\ C=ztP$ であり、$B$ の条件から $Q=zt$、
+偏微分との交わりは $kt$ になる。これで $kz$ が復元された。
+\end{proof}
+
+\begin{lemma}[二位置の同定と補空間]\label{lem:elliptic-edge-common-frame}
+前補題の中心直線から、第二位置の中心直線、二位置の射影同定、
+一次補正の消える三次元補空間を線型計算で一意に復元できる。
+\end{lemma}
+\begin{proof}
+第一位置で中心の生成元 $z$ を選び、$\bar V=V/kz$ とする。
+$\bar V\otimes V'$ への $R$ の射影は単射で、像 $R'$ は
+$\bar V\otimes z'$ を含む。これは通常の中心表示で明らかであり、
+その商が三文字の三関係である。もし $V'$ に独立な二本の解があれば
+三関係が $\bar V$ と一本の文字とのテンソル積になる。
+これは三次交叉の両側縮約が全階数であることに反する。
+従って $z'$ の直線は $\bar V\otimes z'\subset R'$ を解けば得られる。
+
+$z'$ を一つ選ぶ。$x\in V$ に対し $\bar x\otimes z'$ の $R$ への一意な逆像は
+\[
+                        x\otimes z'-z\otimes T(x)
+\]
+の形になる。$T(z)=z'$ であり、通常代表で確認すると $T$ は両位置を同定する
+同型である。生成元の変更は $T$ の共通倍率だけを変える。
+
+第二位置に $T^{-1}$ を掛け、$\bar V$ の一つの持上げを取る。
+三関係を $S\subset\bar V^{\otimes2}$ とし、各 $r\in S$ の持上げの一次補正、
+すなわち一つの $z$ を含む二部分の係数の和を $\alpha(r)$ とする。
+これは中心交換子の選び方によらない。
+持上げを $x\mapsto x+\ell(x)z$ と替えて一次補正が消える条件は
+\[
+           (\ell\otimes1+1\otimes\ell)r=\alpha(r)\qquad(r\in S)
+\]
+である。解は通常代表から存在し、系\ref{cor:elliptic-central-linear-slice}で一意である。
+\end{proof}
+
+\begin{theorem}[楕円四成分への一辺の所属と逆表示]\label{thm:elliptic-edge-inverse}
+任意の六平面から、四成分のいずれかのAS辺であるかを、AS性を仮定せずに
+係数体の四則演算と零判定で決められる。肯定の場合には $m,q$、分裂の有無、
+補題\ref{lem:elliptic-cubic-charts}または補題\ref{lem:elliptic-quartic-charts}の
+係数と二つの枠 $A,B$ を復元できる。
+従って幾何的な添字保持同型は $m,q$ と分裂の有無で決まり、
+係数体上では定理\ref{thm:elliptic-power-forms}の冪類を加えて決まる。
+\end{theorem}
+\begin{proof}
+前二補題の次元・階数・一意性・可逆性を各段階で検査し、失敗すれば棄却する。
+$m=\dim J-10$ とし、復元した $S$ から三次交叉
+$(S\otimes\bar V)\cap(\bar V\otimes S)$ の生成元 $f$ を取る。
+一次元性と両端での全階数を要する。最後を先頭に送る $\tau$ に対し
+$(D'\otimes I\otimes I)\tau f=f$ を解く。
+実際、関係の列行列を $R_S$ とすると、$f$ の二つの展開
+\[
+      f=(R_S\otimes I)\operatorname{vec}(X)
+       =(I\otimes R_S)\operatorname{vec}(Y)
+\]
+で、行優先に並べた係数から $D'=Y(X^{\mathsf t})^{-1}$ となる。
+上記の二つの通常代表では $D'=D$ である。位数三で $a$ が動いても
+幾何的枠変更 $v(D)$ が $D$ と可換であり、位数四の対角変更も同様である。
+
+位数三では $D'^3=qI$ で符号を読み、$q^2+q+1=0$ を要する。
+$D'$ を $D$ に移す基底は巡回ベクトルから作れる。候補を
+$(1,i,i^2)^{\mathsf t}$、$0\le i\le6$ に取ればよい。
+相異なる二固有直線が張る三つの平面を避ければよい。各平面の方程式に候補を代入すると、
+三式の積は $i$ の次数6以下の多項式で恒等的には消えない。
+この基底で $f$ を $f_1,f_d,f_{d^2}$ の線型結合に展開する。
+三本の独立性は係数で確認できる。三列の行 $012,020,021$ を取ると
+\[
+                    \begin{pmatrix}1&0&0\\0&-1&1\\-q&0&q\end{pmatrix}
+\]
+になる。基底の残る自由度は $D$ と可換な行列、すなわち $F^\times$ なので、
+補題\ref{lem:elliptic-cubic-charts}からこの展開は必ず存在し、得た $a$ は単元である。
+
+位数四では三つの固有値は $1,-1,-q$ であり、$q=-\operatorname{tr}D'$ と読める。
+$q^2+1=0$ を確かめ、三固有直線をこの順に並べる。残る自由度は各列の倍率のみである。
+関係を $00,12,22,0z,1z,2z$ の座標で単位行列に正規化する。
+$22$ 列の $01$ 係数を $q$ で割れば $u$、$00$ 列の $11$ 係数を $-u^2$ で割れば
+$v$、同じ列の $zz$ 係数が $w$ である。$uv\ne0$ を要する。
+
+最後にこの母数と得た二枠で通常代表の六平面を移し、入力との一致を必ず課す。
+従って途中の検査にだけ通る別の族があっても混入しない。逆に四成分の辺は上の
+各操作に通り、残る基底変更の自由度は全て母数に吸収されるから、必ず一致する。
+同型については定理\ref{thm:universal-edge-extension}も使う。
+\end{proof}
+
+\begin{corollary}[同一の六関係を繰り返せる条件]\label{cor:elliptic-edge-repetition}
+$V=V'$ とする。前定理に通った六平面を通常の二次関係とするとき、
+標準型ASとなるための必要十分条件は
+\[
+        [B^{-1}A]=[D^j\oplus s],\qquad 0\le j<m,\quad
+        s\ne0,\qquad s^2=1\ \text{（非分裂のとき）}
+\]
+である。肯定時の通常同型判定では、一辺の同型不変量にこの $j,s$ を加える。
+中山行列は $A$ による $(s^{-1}D^{1+4j})\oplus s^3$ の共役である。
+\end{corollary}
+\begin{proof}
+代表の通常辺を $R_0$ とする。同じ六関係の反復が標準型なら、
+定理\ref{thm:universal-edge-extension}で $(A,B)$ は添字同型へ延びる。
+次の二枠 $(B,C)$ も同じ二辺 $R_0,R$ の間の同型なので、
+$(A^{-1}B,B^{-1}C)$ は $R_0$ の安定群に入る。
+その群は定理\ref{thm:intrinsic-elliptic-fibers}の定数列の制限である。
+逆に表示の条件を満たせば、$H=D^j\oplus s$ として
+$R=(A\otimes A)(1\otimes H^{-1})R_0$ だから通常右twistである。
+定理\ref{thm:elliptic-power-forms}の代表間の比較行列は $H$ と可換であり、
+基底選択によらず同じ $j,s$ が得られる。従って同型と中山の式も従う。
+\end{proof}
+
+\paragraph{計算}
+\path{computations/elliptic_inverse.py} で二次体上の任意枠に対し
+一辺の所属、通常反復の可否、二辺間の比較を行える。
