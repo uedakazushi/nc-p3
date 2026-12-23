@@ -17,6 +17,7 @@ from flint import fmpq, fmpq_mat
 from sympy import Matrix, Rational, eye, kronecker_product, zeros
 
 from edge_sites import load_rows
+from sklyanin_invariants import parameters
 from finite_rank_recognition import (I, add, evaluation_cubics, maximal_minors,
                                      minor_cokernel, monomials, reduction, sparse)
 
@@ -281,13 +282,20 @@ class Stable:
     def opposite_rank(self):
         return 6 if self.extension is not None else 8
 
+    @property
+    def parameters(self):
+        values = parameters(self.equation)
+        if (6 if not values.v else 8) != self.opposite_rank or values.killed_by_four != self.four_torsion:
+            raise ArithmeticError('Inconsistent graph, Hilbert value and marked Jacobian')
+        return values
+
     def record(self):
         return dict(stable_pure_square=True, opposite_rank=self.opposite_rank,
                     mark_killed_by_four=self.four_torsion,
                     left_pencil=[_numbers(a) for a in self.left],
                     right_pencil=[_numbers(a) for a in self.right],
                     graph=_numbers(self.graph), quotient_lifts=_numbers(self.quotient),
-                    equation=_numbers(self.equation),
+                    equation=_numbers(self.equation), marked_jacobian=self.parameters.record(),
                     graph_pullback=_numbers(self.extension) if self.extension is not None else None)
 
 

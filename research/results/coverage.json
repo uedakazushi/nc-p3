@@ -36572,6 +36572,75 @@
       ]
     },
     {
+      "id": "SK-EDGE-INVARIANTS",
+      "status": "proof_written",
+      "claim": "The ordered bidegree (2,2) equation has polynomial invariants of degrees two, three and four with an explicit section. On smooth inputs they recover over the base field the Jacobian with the difference of the two line bundles and a specified differential.",
+      "proof": "sections/sklyanin_invariants.tex:thm:sk-edge-invariants",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "九係数で判別式、三不変式、微分を含む標準化の符号を照合。代表の族の局所持上げ、三切断の特別ファイバー、体跡による平坦性の障害、三固有値と境界の閉軌道を点検。幾何同型と標点付き有理同型を分離。"
+      },
+      "verification": [
+        "research/guides/sklyanin-invariants.md",
+        "computations/sklyanin_invariants.py",
+        "computations/verify_sklyanin_invariants.py",
+        "tests/test_sklyanin_invariants.py"
+      ]
+    },
+    {
+      "id": "SK-EDGE-PARAMETERS",
+      "status": "proof_written",
+      "claim": "The invariants of a recognized stable edge give the weighted geometric class, projective automorphism orders, graded class count and the arithmetic period criterion over the input field.",
+      "proof": "sections/sklyanin_invariants.tex:cor:sk-edge-parameters",
+      "dependencies": [
+        "SK-EDGE-INVARIANTS",
+        "SK-EDGE-RECOGNITION",
+        "SK-EDGE-EQUATION",
+        "SK-FOUR-STABLE-QUOTIENT",
+        "SK-PENCIL-PROJECTIONS",
+        "SK-PENCIL-LIFTS",
+        "SK-PENCIL-FORMS",
+        "SK-FOUR-ALL-FIBERS",
+        "SK-FOUR-TORSION-ROOTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "九係数で判別式、三不変式、微分を含む標準化の符号を照合。代表の族の局所持上げ、三切断の特別ファイバー、体跡による平坦性の障害、三固有値と境界の閉軌道を点検。幾何同型と標点付き有理同型を分離。"
+      },
+      "verification": [
+        "research/guides/sklyanin-invariants.md",
+        "computations/sklyanin_invariants.py",
+        "computations/verify_sklyanin_invariants.py",
+        "tests/test_sklyanin_invariants.py",
+        "computations/sklyanin_edge.py"
+      ]
+    },
+    {
+      "id": "SK-REPRESENTATIVE-COVER",
+      "status": "proof_written",
+      "claim": "Every field point has a representative. The minimum generic degree of a finite integral local cover carrying an indexed family is the marked symmetry order 1, 2, 3 or 4. At 3 and 4 there is no reduced finite flat surjective cover carrying it.",
+      "proof": "sections/sklyanin_invariants.tex:thm:sk-representative-cover",
+      "dependencies": [
+        "SK-EDGE-INVARIANTS",
+        "SK-EDGE-PARAMETERS",
+        "SK-PENCIL-GRAPH",
+        "SK-EDGE-RECOGNITION",
+        "SK-EDGE-EQUATION",
+        "SK-FOUR-STABLE-QUOTIENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "九係数で判別式、三不変式、微分を含む標準化の符号を照合。代表の族の局所持上げ、三切断の特別ファイバー、体跡による平坦性の障害、三固有値と境界の閉軌道を点検。幾何同型と標点付き有理同型を分離。"
+      },
+      "verification": [
+        "research/guides/sklyanin-invariants.md",
+        "computations/sklyanin_invariants.py",
+        "computations/verify_sklyanin_invariants.py",
+        "tests/test_sklyanin_invariants.py"
+      ]
+    },
+    {
       "id": "SK-FOUR-COMPACT-TRIPLE",
       "status": "proved_under_stated_hypotheses",
       "statement": "三つの平方値を順不同・同時倍率まで見ると純平方商の正規化P(1,2,3)となる。二値一致が量子境界、二値零は階数4。",
@@ -36653,6 +36722,30 @@
       },
       "verification": [
         "python3 computations/verify_pure_square_compact.py"
+      ]
+    },
+    {
+      "id": "SK-EQUATION-COMPACT",
+      "status": "proof_written",
+      "claim": "The ordered bidegree GIT quotient is the normalization of the projective pure-square quotient. The three eigenvalues of the equation operator are the three square values. Closed boundary orbits are two graphs, a double graph, or four rulings. The inverse extends exactly off the non-AS point.",
+      "proof": "sections/sklyanin_four_compact.tex:prop:sk-equation-compact",
+      "dependencies": [
+        "SK-EDGE-INVARIANTS",
+        "SK-EDGE-PARAMETERS",
+        "SK-EDGE-EQUATION",
+        "SK-FOUR-COMPACT-TRIPLE",
+        "SK-FOUR-COMPACT-IDENTIFICATION",
+        "SK-FOUR-COMPACT-LOCAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "九係数で判別式、三不変式、微分を含む標準化の符号を照合。代表の族の局所持上げ、三切断の特別ファイバー、体跡による平坦性の障害、三固有値と境界の閉軌道を点検。幾何同型と標点付き有理同型を分離。"
+      },
+      "verification": [
+        "research/guides/sklyanin-invariants.md",
+        "computations/sklyanin_invariants.py",
+        "computations/verify_sklyanin_invariants.py",
+        "tests/test_sklyanin_invariants.py"
       ]
     },
     {

@@ -1,6 +1,6 @@
 # 印のない六関係から純平方成分の安定域を認識する
 
-[主原稿の証明](../../sections/sklyanin_edge.tex)と[二つの鉛筆](sklyanin-pencils.md)を使う。入力は [AS 補完](edge-completion.md)と同じ、順序付きの隣接二位置の六関係である。各行は行優先の 16 成分とし、有理数を整数または文字列で与える。SymPy と python-flint を使う。この判定は有理点の選択や Singular による消去を要しない。
+[主原稿の証明](../../sections/sklyanin_edge.tex)と[二つの鉛筆](sklyanin-pencils.md)を使う。入力は [AS 補完](edge-completion.md)と同じ、順序付きの隣接二位置の六関係である。各行は行優先の 16 成分とし、有理数を整数または文字列で与える。SymPy と python-flint を使う。この判定は有理点の選択や Singular による消去を要しない。出力の marked_jacobian は[標点付きヤコビ曲線と商座標](sklyanin-invariants.md)を与える。
 
 ```sh
 work=$(mktemp -d)
