@@ -1,0 +1,177 @@
+"""Geometric indexed comparison and minimum period from rational edges alone.
+
+One input asks for the period. Two inputs ask for isomorphism without a shift.
+Each input is a JSON object with a six by sixteen array named rows. An edge
+must admit AS completion. Point fields need not agree, even up to isomorphism.
+"""
+from __future__ import annotations
+
+import argparse
+from functools import cached_property, lru_cache
+import json
+from pathlib import Path
+
+from flint import fmpq, fmpq_poly, fmpq_mat
+
+from edge_completion import complete
+from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
+                         transpose as matrix_transpose)
+from edge_field import I, ZERO, Linear, edges_of, rotate, transpose
+from edge_sites import load_rows
+from indexed_comparison import polar
+
+
+RATIONAL = Linear(fmpq_poly([0, 1]))
+
+
+def _entry(v):
+    return fmpq_poly([fmpq(x) for x in v])
+
+
+def _rational(x):
+    if x.degree() > 0:
+        raise ArithmeticError('Inconsistent descent to the input field')
+    return x[0]
+
+
+def _equations(a, b):
+    # Unknown u with u*a = b*u. Each matrix is a list in row-major order.
+    for i, j in PAIRS:
+        yield [(a[4*d+j] if i == c else ZERO)-(b[4*i+c] if j == d else ZERO)
+               for c, d in PAIRS]
+
+
+def _intertwiners(source, target, field):
+    rows = (row for a, b in zip(source, target, strict=True) for row in _equations(a, b))
+    return field.kernel(rows, 16)
+
+
+def _inner(rows):
+    return [{i: fmpq_poly(fmpq(str(c))) for i, c in enumerate(row) if c} for row in rows.tolist()]
+
+
+def _dimension(edge):
+    # Infinitesimal orbit of the edge under the two inner frame changes.
+    a = constraints(edge, edge, RATIONAL)
+    # Use the same annihilator basis for both sides, transposed for the second test.
+    right = equations(ID, a, RATIONAL)
+    left = equations(ID, [(matrix_transpose(x), matrix_transpose(y)) for x, y in a], RATIONAL)
+    return fmpq_mat([[_rational(x) for x in l+r] for l, r in zip(left, right)]).rank()
+
+
+def _product(a, bt, modulus):
+    return [[sum((x*y for x, y in zip(row, col)), ZERO) % modulus for col in bt] for row in a]
+
+
+class Edge:
+    """The indices of the given six-plane are always 1 and 2."""
+
+    def __init__(self, rows, *, use_places=True):
+        data = complete(rows, use_places=use_places, window=True)
+        if not data['geometric_as']:
+            raise ValueError('Input edge does not admit geometric AS completion')
+        self.inner = _inner(rows)
+        self.field = Linear(_entry(data['modulus']))
+        self.top = [_entry(x) for x in data['tensor']]
+        self.edges = edges_of(self.top, self.field)
+        self.finite = data['finite']
+        self.degree = self.field.degree
+
+    @cached_property
+    def dimension(self):
+        return _dimension(self.inner)
+
+    @cached_property
+    def dual(self):
+        return [x % self.field.q for x in polar(self.top)]
+
+    @cached_property
+    def quartic(self):
+        return sum((x*y for x, y in zip(self.top, self.dual)), ZERO) % self.field.q
+
+    @lru_cache(maxsize=8)
+    def matrices(self, i):
+        if not self.quartic:
+            return ()
+        field = self.field
+        v, dual = self.top, self.dual
+        for _ in range(i):
+            v, dual = rotate(v), rotate(dual)
+
+        def square(x):
+            return [x[j:j+16] for j in range(0, 256, 16)]
+
+        inv = field.inverse(self.quartic)
+        m = _product(square(v), square(dual), field.q)
+        m = [[field.times(x, inv) for x in row] for row in m]
+        mt = transpose(m)
+        power, result = m, []
+        for _ in (2, 3, 4):
+            power = _product(power, mt, field.q)
+            c = [sum((power[4*a+k][4*b+k] for k in I), ZERO) for a, b in PAIRS]
+            if i in (1, 2):
+                for x in c:
+                    _rational(x)
+            result.append(c)
+        return result
+
+    @lru_cache(maxsize=8)
+    def signature(self, i):
+        entries = []
+        for c in self.matrices(i):
+            entries.append(_rational(sum((c[5*k] for k in I), ZERO)))
+            entries.append(_rational(sum((c[4*a+b]*c[4*b+a] for a, b in PAIRS), ZERO)
+                                     % self.field.q))
+        return tuple(entries)
+
+    def isomorphic(self, other):
+        """All comparisons between the two completed edges take place over QQ."""
+        if self.finite != other.finite or self.dimension != other.dimension:
+            return False
+        if partner(ID, constraints(self.inner, other.inner, RATIONAL), RATIONAL) is not None:
+            return True
+        if not all(self.signature(i) == other.signature(i) for i in I):
+            return False
+        spaces = [_intertwiners(self.matrices(i), other.matrices(i), RATIONAL) for i in (1, 2)]
+        return compare(self.inner, other.inner, RATIONAL, *spaces)
+
+    def _fixed_frame(self, shift):
+        return any(partner(ID, constraints(self.edges[i], self.edges[(i+shift) % 4],
+                                            self.field), self.field) is not None for i in I)
+
+    def _shift(self, shift):
+        if not all(self.signature(i) == self.signature((i+shift) % 4) for i in I):
+            return False
+        spaces = [_intertwiners(self.matrices(i), self.matrices((i+shift) % 4), self.field)
+                  for i in I]
+        i = min((1, 2, 3, 0), key=lambda k: len(spaces[k])*len(spaces[(k+1) % 4]))
+        return compare(self.edges[i], self.edges[(i+shift) % 4], self.field,
+                       spaces[i], spaces[(i+1) % 4])
+
+    def minimum_period(self):
+        if self._fixed_frame(1) or self._shift(1):
+            return 1
+        return 2 if self._fixed_frame(2) or self._shift(2) else 4
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('target', type=Path, nargs='?')
+    parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
+    args = parser.parse_args()
+    try:
+        source = Edge(load_rows(args.source), use_places=not args.exact)
+        if args.target:
+            target = Edge(load_rows(args.target), use_places=not args.exact)
+            result = dict(indexed_isomorphic=source.isomorphic(target),
+                          completion_degrees=[source.degree, target.degree])
+        else:
+            result = dict(minimum_period=source.minimum_period(), completion_degree=source.degree)
+    except (ValueError, KeyError, TypeError, OSError, ZeroDivisionError, RuntimeError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result))
+
+
+if __name__ == '__main__':
+    main()

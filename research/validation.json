@@ -1,33 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-23",
-  "mathematical_version": 2739,
+  "mathematical_version": 2740,
   "organization_revision": 6,
-  "scope": "任意の順序付き六関係から印を指定せず幾何的AS補完を決定。正次元では斉次余剰の一次元層から四移動を抽出し、二切断と四つの三次評価で全次数を判定。有理点のない六直線でも二次の固定印と四次の動く印を復元。",
+  "scope": "行列環の共役で降下する六十次元空間から同型スキームを復元。安定群に制限なく、一方の環同型を固定すれば他方は線型に一意。二つの補完の体を合成せず入力二位置で同型を判定。印のない辺で最小周期1,2,4を検算。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "任意の順序付き六関係から印を指定せず幾何的AS補完を決定。正次元では斉次余剰の一次元層から四移動を抽出し、二切断と四つの三次評価で全次数を判定。有理点のない六直線でも二次の固定印と四次の動く印を復元。"
+    "note": "行列環の共役で降下する六十次元空間から同型スキームを復元。安定群に制限なく、一方の環同型を固定すれば他方は線型に一意。二つの補完の体を合成せず入力二位置で同型を判定。印のない辺で最小周期1,2,4を検算。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/homogeneous_transport.tex:lem:transport-syzygies",
-      "sections/homogeneous_transport.tex:thm:homogeneous-transport",
-      "sections/homogeneous_transport.tex:cor:unmarked-edge-completion"
+      "sections/edge_corner.tex:lem:edge-corner-kernel",
+      "sections/edge_corner.tex:thm:edge-corner-descent",
+      "sections/edge_corner.tex:cor:edge-polar-descent"
     ],
-    "checked": "九行の縮約に対する二次双対の消滅、余剰加群の生成次数と層の長さ、Hilbert級数による打切りを確認。剰余での候補と標数零での必要十分判定を区別。切断上の共役点、非被約平面と移動の向きを検算。",
-    "limits": "有理入力で認識と一つの補完を実装。正次元での全所属と最小係数体までを出力しない。全分類の証明依存の総合点検は継続、独立監査は未実施。"
+    "checked": "像と零化条件を二方向の片側比較に分離。局所的に十五方向ずつ消去し、最大小行列式のイデアルと単位元の規格化を確認。二つの二次体から同じ有理比較に戻し、Walshの四射影同型を全六関係で検算。",
+    "limits": "同型と周期は幾何的に判定。任意の入力で全射影同型のリストや有理点を出力するものではない。正次元側の全所属の実装、分類の全証明点検と独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The first Hom differential and absence of pure relations rule out symmetric bilinear obstructions. Tor over the four-variable polynomial ring bounds the relation degrees.",
-      "The transpose pencil sheaf on the possibly nonreduced point scheme and its kernel of length one. Hilbert numerators with a common denominator and homogeneous normal forms distinguish the graded kernel from the sheaf.",
-      "A single closed point, exact rank-47 reconstruction, and all four forward evaluations on a candidate known to have a positive-dimensional edge. Split-prime interpolation supplies trials only."
+      "The right ideal of endomorphisms with image in an edge and its subspace vanishing on that edge. Both the edge and its annihilator have full support in each slot.",
+      "The one-sided lemma applied in both directions, including the determinantal ideal after two pivot eliminations. The inverse exists already over the local determinantal scheme. Descent by the two outer projective comparisons.",
+      "Conjugation of normalized polar contractions. For indexed comparison the matrices on the two input slots are rational, while the geometric period test can use the single completion field."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan, two_point_shift_recovery including edge_transport and homogeneous_transport, separate extract of homogeneous_transport.",
+    "scope": "Plan, universal_edge_extension including edge_corner, separate extract of edge_corner.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2735 (bc88fdba), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6216 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font-size and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested by sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6264,
-    "current_description": "既存6261件と証明資産を保持。印のない一辺の斉次判定と復元を三主張で追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 6267,
+    "current_description": "既存6264件と証明資産を保持。行列環での一辺比較、係数降下と二入力の判定を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 9419,
-      "edges": 28155,
+      "nodes": 9422,
+      "edges": 28165,
       "sizes": [
         912,
         1274,
@@ -2921,14 +2921,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:transport-syzygies",
-        "thm:homogeneous-transport",
-        "cor:unmarked-edge-completion"
+        "lem:edge-corner-kernel",
+        "thm:edge-corner-descent",
+        "cor:edge-polar-descent"
       ],
       "sizes": [
-        365,
-        372,
-        1923
+        749,
+        1406,
+        1926
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2989,32 +2989,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2739,
+    "version": 2740,
     "results": [
       {
-        "command": "python3 computations/verify_edge_completion.py --full",
+        "command": "python3 computations/verify_edge_comparison.py",
         "result": "PASS",
-        "scope": "Recovered fixed and moving points, including a nonreduced plane with excess two in degree four and one in degree five, and a quadratic number field directly in characteristic zero. A four-cycle of six lines without rational points gave fixed and moving points over fields of degrees two and four. Checked both by three further incidences after lifting from split primes. The moving coordinates also agreed with iteration of the original relations."
+        "scope": "Built both image and annihilator conditions for the 256 unknowns on a thick plane and two skew edges. Ranks 255 and 256. Verified the adjoint in each positive case. Two Walsh inputs gave distinct quadratic fields and all four geometric projective maps on the rational inner edges. Minimum periods 1, 2 and 4."
       },
       {
-        "command": "research/guides/edge-completion.md and tests/test_edge_completion.py",
+        "command": "research/guides/edge-comparison.md and tests/test_edge_comparison.py",
         "result": "PASS",
-        "scope": "Three shell blocks and nine tests for unmarked inputs, both recognition routes, rejected deformations, bad modular trial and missing software. Parsed the recovered tensor and rechecked the specified edge and all four cubic matrices."
+        "scope": "Two shell blocks. Eight tests with Singular, including a vanishing quartic and geometric tests over QQ and a quadratic field. The vanishing-quartic fixture first selected a moving mark without Singular, then a change of frame gave a fixed mark. Five tests passed without Singular with three explicit skips."
       },
       {
         "command": "research/guides/manuscript-links.md, python3 scripts/check_classification_dependencies.py",
         "result": "PASS",
-        "scope": "Acyclic. Three new blocks reach 365, 372 and 1923 nodes with no flagged results. Eight roots checked and four main closures unchanged. The combined plan for 852 groups is identical. No bulk replay."
+        "scope": "Acyclic. Three new blocks reach 749, 1406 and 1926 nodes with no flagged results. Eight roots checked and four main closures unchanged. The combined plan for 852 groups is identical. No bulk replay."
       },
       {
         "command": "bash scripts/cloud_preflight.sh --tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, fourteen-page collection with 25 external labels, separate seven-page extract with nine external labels. SyncTeX and visual review of both new pages. No unresolved references, missing character or overfull box."
+        "scope": "Five-page plan, eighteen-page collection with 44 external labels, separate seven-page extract with eight external labels. SyncTeX and visual review on three pages. No unresolved references, missing character or overfull box."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py, python3 -m unittest discover -s tests, git diff --check",
         "result": "PASS",
-        "scope": "Entry limits, references, paths and 152 tests with Singular on PATH. No independent audit."
+        "scope": "Entry limits, references, paths and 160 tests with Singular on PATH. No independent audit."
       }
     ]
   }

@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "一辺からの復元で剰余体が異なる場合も添字保持同型と最小周期を判定する。入力二位置へ部分跡を戻し、外枠の選択に依らない比較と例外時の一辺検査を検算する。"
+      "next_action": "六十式の線型核から全射影同型を列挙できる条件を求める。一評価が単射のとき、残る行列を共通固有空間へ帰着し、固有値の重複と非可逆な因子を含めて判定する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "一辺からの復元で剰余体が異なる場合も添字保持同型と最小周期を判定する。入力二位置へ部分跡を戻し、外枠の選択に依らない比較と例外時の一辺検査を検算する。",
-    "known_obstruction": "有理入力で認識と一つの補完を実装。正次元での全所属と最小係数体までを出力しない。全分類の証明依存の総合点検は継続、独立監査は未実施。",
-    "state_of_claim": "任意の順序付き六関係から印を指定せず幾何的AS補完を決定。正次元では斉次余剰の一次元層から四移動を抽出し、二切断と四つの三次評価で全次数を判定。有理点のない六直線でも二次の固定印と四次の動く印を復元。",
+    "immediate_next_action": "六十式の線型核から全射影同型を列挙できる条件を求める。一評価が単射のとき、残る行列を共通固有空間へ帰着し、固有値の重複と非可逆な因子を含めて判定する。",
+    "known_obstruction": "同型と周期は幾何的に判定。任意の入力で全射影同型のリストや有理点を出力するものではない。正次元側の全所属の実装、分類の全証明点検と独立監査は未完。",
+    "state_of_claim": "行列環の共役で降下する六十次元空間から同型スキームを復元。安定群に制限なく、一方の環同型を固定すれば他方は線型に一意。二つの補完の体を合成せず入力二位置で同型を判定。印のない辺で最小周期1,2,4を検算。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,11 +267,15 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "一辺からの復元で剰余体が異なる場合も添字保持同型と最小周期を判定する。入力二位置へ部分跡を戻し、外枠の選択に依らない比較と例外時の一辺検査を検算する。",
+      "first_action": "六十式の線型核から全射影同型を列挙できる条件を求める。一評価が単射のとき、残る行列を共通固有空間へ帰着し、固有値の重複と非可逆な因子を含めて判定する。",
       "seed_sources": [
         {
-          "path": "sections/homogeneous_transport.tex",
-          "label": "cor:unmarked-edge-completion"
+          "path": "sections/edge_corner.tex",
+          "label": "cor:edge-polar-descent"
+        },
+        {
+          "path": "sections/edge_corner.tex",
+          "label": "thm:edge-corner-descent"
         },
         {
           "path": "sections/universal_edge_extension.tex",
@@ -279,15 +283,11 @@
         },
         {
           "path": "sections/universal_edge_extension.tex",
-          "label": "prop:indexed-polar-frame"
-        },
-        {
-          "path": "sections/universal_edge_extension.tex",
           "label": "cor:universal-edge-fibers"
         },
         {
-          "path": "sections/edge_transport.tex",
-          "label": "thm:edge-transport-comparison"
+          "path": "sections/edge_sites.tex",
+          "label": "thm:edge-site-traces"
         }
       ],
       "assumptions": [
@@ -297,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "任意の順序付き六関係から印を指定せず幾何的AS補完を決定。正次元では斉次余剰の一次元層から四移動を抽出し、二切断と四つの三次評価で全次数を判定。有理点のない六直線でも二次の固定印と四次の動く印を復元。",
-      "verification": "九行の縮約に対する二次双対の消滅、余剰加群の生成次数と層の長さ、Hilbert級数による打切りを確認。剰余での候補と標数零での必要十分判定を区別。切断上の共役点、非被約平面と移動の向きを検算。",
+      "dependency_state": "行列環の共役で降下する六十次元空間から同型スキームを復元。安定群に制限なく、一方の環同型を固定すれば他方は線型に一意。二つの補完の体を合成せず入力二位置で同型を判定。印のない辺で最小周期1,2,4を検算。",
+      "verification": "像と零化条件を二方向の片側比較に分離。局所的に十五方向ずつ消去し、最大小行列式のイデアルと単位元の規格化を確認。二つの二次体から同じ有理比較に戻し、Walshの四射影同型を全六関係で検算。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -308,7 +308,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "有理入力で認識と一つの補完を実装。正次元での全所属と最小係数体までを出力しない。全分類の証明依存の総合点検は継続、独立監査は未実施。"
+      "remaining_obligations": "同型と周期は幾何的に判定。任意の入力で全射影同型のリストや有理点を出力するものではない。正次元側の全所属の実装、分類の全証明点検と独立監査は未完。"
     },
     {
       "id": "isolated-graded-roots",

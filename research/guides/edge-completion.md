@@ -25,7 +25,7 @@ python3 computations/edge_completion.py "$work/moving.json" --exact
 * 正次元の場合は[有限切断](edge-sites.md)から一つの閉点を取る。`point_modulus` でその剰余体、`local_length` で切断上の各共役点の長さを示す。
 * `fixed` は最初の点自体で二印の核を得る場合。`lift` は分裂素数での斉次計算から候補を持ち上げた場合。`primes` の順に `layers` があり、各列は対応する全根を小さい順に並べたときの使用次数。正次元側で還元だけから合否を決めることはない。
 * `homogeneous` は標数零の斉次計算で `layer` が使用次数。`--exact` は素数による近道を省く。次数ごとの余剰が一定値に達する時期は辺により異なる。稠密な係数での標数零の Gröbner 基底には時間がかかる。
-* 正次元の成功時には `successor_first` を出す。四移動後の第一点を元の枠で与えたもの。点対スキームが非被約でも同じ操作でよい。正次元の成分名や同型類の比較はこのコマンドの出力に含めない。
+* 正次元の成功時には `successor_first` を出す。四移動後の第一点を元の枠で与えたもの。点対スキームが非被約でも同じ操作でよい。正次元の成分名は出力しない。添字保持同型と最小周期は[一辺の比較](edge-comparison.md)を使う。
 
 ```sh
 python3 computations/edge_completion.py "$work/lines.json" --window > "$work/w.json"
