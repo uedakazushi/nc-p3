@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "全点分類の直接の根拠を確認する。AS認識、成分所属、添字保持同型、最小周期、通常表示と特殊化を同じ入力から出す手順を統合し、一般点から境界への飛躍、判定の順序、各証明と検算の依存を点検する。"
+      "next_action": "点対の指定を外し、六平面からの復元を検算する。有限辺の点環と正次元辺の一般切断を扱い、基礎体に点がない場合の幾何的判定、代表とその係数体、境界での棄却を区別して確認する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "全点分類の直接の根拠を確認する。AS認識、成分所属、添字保持同型、最小周期、通常表示と特殊化を同じ入力から出す手順を統合し、一般点から境界への飛躍、判定の順序、各証明と検算の依存を点検する。",
-    "known_obstruction": "有理曲線の定義域は開部分で、任意の一移動を同時に延長する主張はない。固定軌道と成分内移動を区別する。分類の総合検証は継続中、独立監査は未実施。",
-    "state_of_claim": "十七成分を最小定義体上で単有理表示。代数閉体で任意の有限個のAS点を一本の開有理曲線で結べる条件、周期1点への接続、最短鎖を全所属・周期で決定。固定軌道の特殊化は独立に有限列で判定。",
+    "immediate_next_action": "点対の指定を外し、六平面からの復元を検算する。有限辺の点環と正次元辺の一般切断を扱い、基礎体に点がない場合の幾何的判定、代表とその係数体、境界での棄却を区別して確認する。",
+    "known_obstruction": "有理係数の実装は点対の第二点を入力する。一般のエタール代数上の復元は理論の段階。全点分類の依存の総合点検は継続中、独立監査は未実施。",
+    "state_of_claim": "一辺の任意の点対から四移動を線型行列で切り、非被約点でも長さ一の加群で行き先と補完を復元。固定点探索を使わず、AS判定から全所属・周期・通常表示・特殊化までの比較を統合。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,27 +267,27 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "全点分類の直接の根拠を確認する。AS認識、成分所属、添字保持同型、最小周期、通常表示と特殊化を同じ入力から出す手順を統合し、一般点から境界への飛躍、判定の順序、各証明と検算の依存を点検する。",
+      "first_action": "点対の指定を外し、六平面からの復元を検算する。有限辺の点環と正次元辺の一般切断を扱い、基礎体に点がない場合の幾何的判定、代表とその係数体、境界での棄却を区別して確認する。",
       "seed_sources": [
         {
-          "path": "sections/global_as_orbits.tex",
-          "label": "thm:global-as-recognition"
+          "path": "sections/edge_transport.tex",
+          "label": "thm:edge-transport-comparison"
         },
         {
-          "path": "sections/seventeen_global_cover.tex",
-          "label": "thm:seventeen-global-cover"
+          "path": "sections/edge_transport.tex",
+          "label": "thm:edge-transport-pencil"
         },
         {
-          "path": "sections/class_coordinates.tex",
-          "label": "thm:class-coordinates"
+          "path": "sections/edge_mark_algebra.tex",
+          "label": "lem:finite-edge-mark-algebra"
         },
         {
-          "path": "sections/higher_incidence.tex",
-          "label": "thm:exact-support-periods"
+          "path": "sections/edge_mark_algebra.tex",
+          "label": "thm:edge-mark-algebra"
         },
         {
-          "path": "sections/as_connections.tex",
-          "label": "cor:chart-specialization-witness"
+          "path": "sections/partial_frame_fields.tex",
+          "label": "cor:edge-quadratic-frame"
         }
       ],
       "assumptions": [
@@ -297,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "十七成分を最小定義体上で単有理表示。代数閉体で任意の有限個のAS点を一本の開有理曲線で結べる条件、周期1点への接続、最短鎖を全所属・周期で決定。固定軌道の特殊化は独立に有限列で判定。",
-      "verification": "母数体での四窓補完、グラフ閉包の曲線切断と射影座標の共通冪、有限拡大後のジェット補間、全次数の族の復元を確認。所属表から独立に距離を再計算し最短性、周期1接点、分岐を検算。",
+      "dependency_state": "一辺の任意の点対から四移動を線型行列で切り、非被約点でも長さ一の加群で行き先と補完を復元。固定点探索を使わず、AS判定から全所属・周期・通常表示・特殊化までの比較を統合。",
+      "verification": "三次積と右解消の双対、線型行列と従来の二印の写像の余核、局所環でのFittingイデアル、任意の点対からの復元と全次数AS判定の順序を確認。通常反復と一移動の全軌道、二枠と一枠の特殊化を区別した。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -308,7 +308,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "有理曲線の定義域は開部分で、任意の一移動を同時に延長する主張はない。固定軌道と成分内移動を区別する。分類の総合検証は継続中、独立監査は未実施。"
+      "remaining_obligations": "有理係数の実装は点対の第二点を入力する。一般のエタール代数上の復元は理論の段階。全点分類の依存の総合点検は継続中、独立監査は未実施。"
     },
     {
       "id": "isolated-graded-roots",

@@ -76,7 +76,12 @@ def finite_support(rows):
     raise ArithmeticError("separating element bound exceeded")
 
 
-def marked(rows, p):
+def marked(rows, p, *, second_point=None):
+    """Use P on the first side, optionally the second side of a different Q.
+
+    For AS recovery the pair must satisfy P = shift^4(Q).
+    Omission retains the original diagonal (fixed-mark) test.
+    """
     if (rows.shape != (6, 16) or p.shape != (1, 4)
             or any(x.is_Rational is not True for x in (*rows, *p))
             or rows.rank() != 6 or p.is_zero_matrix):
@@ -87,7 +92,10 @@ def marked(rows, p):
     line = first.T.nullspace()
     if len(line) != 1:
         return None
-    second = sp.kronecker_product(sp.eye(4), line[0].T)*r
+    c = line[0].T if second_point is None else second_point
+    if c.shape != (1, 4) or c.is_zero_matrix or any(x.is_Rational is not True for x in c):
+        raise ValueError("expected four rational coordinates for the second point")
+    second = sp.kronecker_product(sp.eye(4), c)*r
     if second.rank() != 3:
         return None
     d1 = r*columns(first.nullspace())
@@ -117,8 +125,8 @@ def marked(rows, p):
     return w[:, [i if j == 0 else 4+3*i+j-1 for i in I for j in I]]
 
 
-def recover(rows, p):
-    w = marked(rows, p)
+def recover(rows, p, *, second_point=None):
+    w = marked(rows, p, second_point=second_point)
     if w is None or recognize(w, as_only=True) is not True:
         return None
     middle = sp.Matrix(16, 16, lambda i, j: w[4*(j % 4)+i//4, 4*(i % 4)+j//4])

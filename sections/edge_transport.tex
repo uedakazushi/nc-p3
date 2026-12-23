@@ -1,0 +1,223 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{動く一点からの四移動と補完を線型行列で求める}
+
+一辺の六平面と、その上の任意の一点対 $Q$ を入力とする。
+固定点でない $Q$ からも、四移動の行き先と二つの外枠まで入力体上で求められる。
+とくに一点対が既知なら、別の点を見つけるための体拡大を要しない。
+前節の二印の行列では未知の第一点ごとに二つの束の枠を選んだ。
+ここでは未知の四座標に線型な一つの行列を作り、加群の一次元部分を取り出す。
+
+\paragraph{入力辺による二つの商}
+標数零の体上で $R\subset V_1\otimes V_2$ とし、両評価の階数下界3を課す。
+点対のスキーム $X$ は第一射影像と同一視する。
+$Q$ の第二座標を $c$ として、補題\ref{lem:two-point-shift-completion}の
+$D_2(c),H_0=D_2(c)^*,v,L$ を作る。次を定める。
+\[
+ \begin{split}
+ U&=(H_0\otimes V_1)/L,\\
+ S&=\operatorname{im}(H_0\otimes R\longrightarrow U\otimes V_2),
+       \qquad B=(U\otimes V_2)/S,\\
+ d&:U\longrightarrow\operatorname{Hom}(V_2,B),
+       \qquad d(u)(y)=[u\otimes y],\\
+ \delta&:\operatorname{Hom}(V_1,U)\longrightarrow\operatorname{Hom}(R,B),
+       \qquad \delta(T)(r)=[(T\otimes 1)r].
+ \end{split}
+\]
+未知の第一点 $p$ による評価を $e_p:R\to V_2$ とする。
+
+\begin{lemma}[一つの印に付随する積]\label{lem:transport-products}
+幾何的に標準AS補完があれば
+\[
+     \dim U=9,\quad\dim S=17,\quad\dim B=19,\qquad
+     \ker\delta=\{x\mapsto[h\otimes x]:h\in H_0\}\simeq H_0 .
+\]
+任意の非零 $p\in V_1^*$ に対して
+$U\to\operatorname{Hom}(\operatorname{im}e_p,B)$ は単射である。
+従って $d$ は単射であり、
+$F=\operatorname{coker}d,\ J=\operatorname{coker}\delta$ は次元67と81を持つ。
+\end{lemma}
+\begin{proof}
+代数閉包で補完を選び、$P_*=\sigma Q$ とする。
+その第一座標を $p_*$、直前の点を $a\in\mathbb P(V_0^*)$ とする。
+補題\ref{lem:two-point-shift-completion}の同定で
+$H_0=\ker a$、$L=(H_0\otimes V_1)\cap R_0$ は三次元である。
+よって $U$ は $A_{0,2}$ で $a\otimes p_*$ の切る超平面である。
+
+$H_0\otimes R\to U\otimes V_2$ の核は
+三次交叉 $W_{0,3}$ の $a$ による評価核である。
+最高テンソルの最後の位置での縮約は $W_{0,3}$ と同一視でき、
+$a$ で評価すると $D_1(p_*)$ が得られる。従って核は $kv$ である。
+さらに $B\to A_{0,3}$ は単射である。実際、$U\otimes V_2$ の像で割ると
+$V_2/e_{p_*}(R)$ が残り、次元20の経路空間内で像次元は19となる。
+
+命題\ref{prop:indexed-chain-pairing}で使った頂点1の右解消を
+$P_0$ へ双対化した複体の冒頭は
+\[
+ 0\longrightarrow V_0\longrightarrow\operatorname{Hom}(V_1,A_{0,2})
+            \longrightarrow\operatorname{Hom}(R,A_{0,3})
+\]
+で、初めの二項で完全である。$T$ の像を $U$ に限ると、
+左乗法 $x\mapsto hx$ が残るのは $a(h)p_*=0$ のときに限る。
+よって $\ker\delta$ を得る。ここで $h\ne0$ の左乗法の階数は3以上である。
+補題\ref{lem:raw-graph-polarizations}により一因子を固定した純関係は高々一本だからである。
+他方、$u\in U$ が $e_p(R)$ を右から掛けて零になるなら
+$x\mapsto p(x)u$ が $\ker\delta$ に入り、階数は高々1である。よって $u=0$ となる。
+\end{proof}
+
+\begin{theorem}[四移動を切る線型行列と長さ一の加群]\label{thm:edge-transport-pencil}
+前補題の仮定の下で、次の $81\times67$ 行列は $p$ の四座標に線型である。
+\[
+           \Lambda(p): F\to J,\qquad [f]\longmapsto[f e_p].
+\]
+$X$ 上での階数は $P_*=\sigma Q$ で47、それ以外で48である。
+四十八次小行列式は $X$ 上で $P_*$ のイデアルを生成する。とくに $X$ が非被約でも
+この切断は被約な一点である。
+
+$Y=\operatorname{im}e_p$ を $X$ 上の三次元部分束、$C=V_2/Y$ とする。
+定数束の記号には構造層を省略した。
+\[
+ \mathcal N=\operatorname{coker}
+ \left(J^*\otimes\mathcal O_X(-1)\xrightarrow{\ \Lambda^{\mathsf t}\ } F^*\right)
+\]
+と置くと、自然な全射 $\mathcal N\to C\otimes B^*$ がある。
+その核 $\mathcal T$ は $P_*$ の剰余体と同型である。
+\end{theorem}
+\begin{proof}
+$d(u)e_p=\delta(x\mapsto p(x)u)$ だから表示は定まる。
+$X$ 上で $\operatorname{Hom}(C,B)$ が $F$ に階数19の部分束として入り、
+$\Lambda$ はこれを零に送る。商は
+$\bar F=\operatorname{Hom}(Y,B)/d(U)$ で階数48である。
+これは補題\ref{lem:transport-products}により局所直和である。
+従って主張の全射が得られ、核は残る $81\times48$ 行列
+$\bar\Lambda$ の転置の余核となる。以下では位置ごとの枠と $p$ の倍率を局所的に固定する。
+
+$\bar\Lambda$ の余核を二通りに計算する。$D=\ker e_p$ と書けば、
+$\operatorname{Hom}(R,B)$ を $e_p$ 経由の写像で割ると
+$\operatorname{Hom}(D,B)$ が残る。さらに $\delta$ の像で割るのは、
+$U\otimes V_2\otimes D^*$ を
+\[
+                  S\otimes D^* + U\otimes M
+\]
+で割ることと同じである。実際 $M\subset V_2\otimes D^*$ は
+$D$ を第一の文字で縮約した像で、$T$ を動かすと
+$(T\otimes1)|_D$ の全体が $U\otimes M$ である。
+
+逆に $U\otimes M$ を先に除くと、余核を与えるのは
+$H_0\otimes R\otimes D^*\to U\otimes (V_2\otimes D^*/M)$ である。
+これは定理\ref{thm:two-point-shift-graph}の $\Psi_{P,Q}$ で分母の六方向も残した写像である。
+従って $\operatorname{coker}\bar\Lambda=\operatorname{coker}\Psi_{P,Q}$ が
+局所環上で成り立つ。両行列とも行数81、列数48なので最大小行列式イデアルは
+どちらもこの余核の第33 Fittingイデアルである。
+同定理のグラフを $Q$ で引き戻すと、これが $P_*$ のイデアルである。
+階数も一致し、$P_*$ で47個の単元ピボットを消せば一列が残る。
+転置の余核はその成分で割った局所環なので、長さ一の主張も従う。
+\end{proof}
+
+\begin{corollary}[一点を与えた一辺の認識と復元]\label{cor:edge-transport-recovery}
+標数零の入力体で六平面とその点対 $Q$ の第二座標を与える。
+幾何的に標準AS補完があるかどうかを体演算と零判定で決定し、
+あれば入力体上で $P_*$ と最高テンソルを求められる。
+点対を求め直す必要はなく、$\Lambda$ の小行列式も展開しない。
+\end{corollary}
+\begin{proof}
+体上で与えた第二点の評価階数が4なら入力条件に合わない。
+まず定理\ref{thm:cubic-evaluation-span}で両側の評価を調べ、
+補題\ref{lem:transport-products}の次元と二つの写像の階数を確認する。
+必要条件を外れたら棄却する。
+
+第一射影の四つのアフィン座標を順に用い、三変数の多項式環で計算する。
+$X$ のイデアル $I$ は $e_p$ の四次小行列式でよい。
+実際、三次の単元小行列で第二点を消去できる。
+$E=e_p\otimes1_{B^*}:R\otimes B^*\to V_2\otimes B^*$ とする。
+$\mathcal T$ は
+\[
+            E(\ker(d^{\mathsf t}E))\ \bmod\
+            (I F^*+\Lambda^{\mathsf t}J^*)
+               \quad\text{を } F^*=\ker d^{\mathsf t}\text{ 内で取ったもの}
+\]
+である。実際 $C\otimes B^*$ への核を取るには $E$ の像との交叉を取ればよい。
+$d^{\mathsf t}E$ は全アフィン空間で全射である。
+その双対が前補題の $u\mapsto d(u)e_p$ だからである。
+従ってこの核は $I$ で割る前に計算してよい。全射性を別に仮定して
+不適切な入力を受理することはなく、以下はAS補完があるときの必要条件として使う。
+
+この式の分子の生成元は九行の行列のシジジーから取り、
+分母のGröbner基底で正規形を求める。全て零の座標域は飛ばし、全域で零なら棄却する。
+非零の正規形 $h$ を一つ取れば、残る正規形と三変数をそれぞれ
+$h$ に掛けた正規形は全て $h$ の定数倍でなければならない。
+前定理は代数閉包への拡大後に使えばよく、一次元性は元の体に戻る。
+三つの乗法の倍率が求める点の座標となる。
+その点で階数と評価を確認し、補題\ref{lem:two-point-shift-completion}の
+二印の核直線からテンソルを作る。定理\ref{thm:two-point-shift-graph}により
+補完があれば必ず復元できる。逆には指定辺の一致と
+系\ref{cor:raw-tensor-recognition}の全次数検査を行う。
+よって不適切な入力では候補点が出ても十分性を誤らない。
+\end{proof}
+
+\begin{theorem}[任意の一辺から全点の比較まで]\label{thm:edge-transport-comparison}
+標数零で順序付きの六平面を与える。固定印を探索せず、以下の手順で
+標準AS補完の存在と、存在する場合の全所属、添字保持同型、最小周期、
+全ての通常表示とその同型、指定軌道からの特殊化を幾何的に決定できる。
+\begin{enumerate}
+\item 入力辺の任意の一点対から前系を使う。点対が与えられていない場合は、
+入力体上の一つの有限エタール代数を取り、その上で復元すればよい。
+\item 全次数検査を通った辺で、成分の各有理表示の像閉包を検査する。
+軌道特殊化には指定辺を固定して二枠だけの像閉包を使う。
+\item 復元した隣辺との比較から周期と一移動を求める。
+両位置を同一視する行列も与えられていれば、そのまま反復できるかを判定できる。
+\end{enumerate}
+添字保持同型のみを比較する段階では両側とも最初の辺で足りる。
+\end{theorem}
+\begin{proof}
+第一段階で両側の評価を調べた後、六つの双一次式の零点対は
+六次元のSegre多様体を六超平面で切るから空でない。
+有限性には定理\ref{thm:unconditional-edge-finiteness}を、
+有限な場合の点対には補題\ref{lem:finite-edge-mark-algebra}を使える。
+この場合に限れば定理\ref{thm:isolated-shift-separation}から、
+AS補完があれば $P_*=Q$ である。
+
+正次元なら第一射影像の非空なアフィン座標域で、その次元個の一般一次式を加える。
+射影閉包で無限遠を避け有限非空となる選択がある。
+整数係数を高さ順に試し、標準単項式で有限非零を確かめればよい。
+商の跡対合の根基を除いて有限エタール代数を得る。標数零では代数閉包上の
+局所因子ごとに跡が剰余値の局所長倍だからである。
+三次単元小行列で第二点を解ける。$\Lambda$ の計算も含め、
+係数の逆を取る際に乗法写像の核と像で代数を二つの直積因子に分ければ、
+系\ref{cor:edge-transport-recovery}を各因子で実行できる。
+どの幾何点対でも補完がある場合には必ず成功し、一つでも真の補完を得れば十分である。
+この方法は固定印を使う定理\ref{thm:edge-mark-algebra}と異なり、
+正次元の辺でも点対の選択に四移動の条件を課さない。
+係数体そのものへの外枠の降下には別に系\ref{cor:edge-quadratic-frame}がある。
+
+第二段階では命題\ref{prop:seventeen-rational-covers}と
+系\ref{cor:chart-specialization-witness}で十七個の所属式と軌道閉包の式を得る。
+この幾何的判定では共役な成分を区別するため、必要な二次の定数を固定する。
+同じ辺を持つ補完は外枠の変更だけで一致し、任意の二位置同型も延びる
+（定理\ref{thm:universal-edge-extension}）。
+また系\ref{cor:universal-edge-components}の開全射による閉包の対応で、
+二枠の比較は軌道特殊化にも必要十分である。
+
+最後に系\ref{cor:universal-edge-fibers}の一つの行列で、
+指定辺から一つ先、二つ先への射影比較を順に検査する。
+成功する最初の移動が最小周期で、両方とも失敗なら4となる。
+第一位置の射影同型 $a:V_1\to V_2$ で第二の文字を戻した
+$(1\otimes a^{-1})R$ が反復可能である条件は、
+同系の一移動集合 $T$ に $a$ が入ることである。
+実際、反復可能ならその一移動を指定辺で恒等の比較によって補完へ移せる。
+逆は一移動に沿った一次空間の同一視である。
+全ての $a\in T$ を同系の安定群作用で割り、重複のない通常類の集合には
+系\ref{cor:global-graded-parameters}の一行列による軌道閉包の式を使う。
+通常類の特殊化もその式の包含で決まる。
+反復条件には一移動の四乗を固定する条件を加えない。
+\end{proof}
+
+\paragraph{第二点を与える検算}
+\path{computations/edge_transport.py} では有理係数の六平面と第二点から始める。
+まず $Q$ 自身の第一点で階数47かを調べる。有限なら上記により、
+ここで階数47でないとき棄却できる。正次元では必要に応じ、
+有限体で求めた候補を有理数に戻し、元の体で評価と階数47を確かめる。
+この候補を取ってよいのは、補完があれば該当する点がただ一つだからである。
+候補が得られなければ有理数の加群計算へ戻る。
+最終的に必ず二印の補完と全次数判定を行う。
+\path{computations/verify_edge_transport.py} では長さ20の一点で
+元の接空間が三次元、階数条件を加えると零であることも検算する。

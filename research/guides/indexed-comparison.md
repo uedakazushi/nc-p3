@@ -4,6 +4,12 @@
 `thm:indexed-polar-comparison`、`prop:indexed-polar-frame`、`cor:indexed-polar-finite-opens` に対応する。
 リポジトリ直下で `requirements-symbolic.txt` の依存を使う。
 
+[一点対から復元した四窓](edge-transport.md)では、位置12に入力辺の枠が残る。
+一位置の写像を恒等に固定できる場合は、四つの始点で順に
+`cor:universal-edge-fibers` の行列を作り、他位置の写像の核直線を確認する。
+成功すれば肯定できる。四回とも不成功なら一般の比較を続ける。
+周期判定ではこの検査で一移動を先に拾える。
+
 ## 入力と出力
 
 ```sh

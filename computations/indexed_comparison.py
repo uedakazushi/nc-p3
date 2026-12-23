@@ -241,6 +241,11 @@ class ASWindow:
             return None
         return left, right, _edge_forms(self.edge(i), target.edge(j), left, right)
 
+    @lru_cache(maxsize=16)
+    def _identity_slot(self, target, shift):
+        """Positive certificate only. One frame can already be in place."""
+        return any(_identity_edge(self.edge(i), target.edge((i+shift) % 4)) for i in I)
+
     def isomorphic(self, target, shift=0):
         """Compare self to the target shifted by shift, with indices fixed."""
         if not isinstance(target, ASWindow):
@@ -251,6 +256,8 @@ class ASWindow:
             return True
         if not self._compatible(target, shift):
             return False
+        if self._identity_slot(target, shift):
+            return True
         candidates = []
         for i in I:
             j = (i+shift) % 4
@@ -267,9 +274,24 @@ class ASWindow:
 
     def minimum_period(self):
         """Orbit size of the class under cyclic rotation."""
+        # In a recovered window only the supplied edge may retain the
+        # identification of an ordinary presentation.
+        if self._identity_slot(self, 1):
+            return 1
         if not self.isomorphic(self, 2):
             return 4
         return 1 if self.isomorphic(self, 1) else 2
+
+
+def _identity_edge(source, target):
+    """Only on AS inputs. With the first frame fixed, the kernel is zero
+    or a line of invertible maps up to scale (cor:universal-edge-fibers).
+    """
+    perp = _kernel([[int(a) for a in row] for row in target.T.tolist()])
+    tests = [perp[:, j].reshape(4, 4).T for j in range(perp.cols)]
+    relations = [source[:, i].reshape(4, 4) for i in range(source.cols)]
+    system = [[int(x) for x in q*r] for q, r in product(tests, relations)]
+    return fmpz_mat(system).rank() < 16
 
 
 def _edge_forms(source, target, left, right):
