@@ -37,7 +37,7 @@ python3 computations/edge_transport.py "$work/plane-input.json"
 * `entire_finite_edge` が真なら点対全体を取っている。偽なら `slice_basis` の列が張る切断空間との交わりを返す。小さい整数から試して最初に成功した切断を使う。一般切断の次数を求める手続きとは異なる。
 * `length` は切断の長さ、`support_size` は相異なる幾何点の個数。`residue_degrees_and_lengths` の各行は剰余体次数と一幾何点の局所長。`--hilbert` で同じ順に極大イデアルの連続する冪の商の次元を返す。
 * `chosen` は次数が最小の因子の一つ、`--all-pairs` の `pairs` は全因子を含む。`modulus` と `first`, `second` の各成分は低次から並べた係数である。座標はこの多項式を法とした剰余体で読む。
-* `chosen` が有理点のとき `transport_input` をそのまま四移動の計算に渡せる。剰余体が全て有理数体より大きくても幾何的AS補完の有無は別に判定する。正次元では切断の外に有理点がある可能性も残る。
+* `chosen` が有理点のとき `transport_input` をそのまま四移動の計算に渡せる。有限辺なら有理点がなくても[幾何的AS補完と全所属](finite-completion.md)を判定できる。正次元では切断の外に有理点がある可能性も残る。
 
 ```sh
 python3 computations/verify_edge_sites.py

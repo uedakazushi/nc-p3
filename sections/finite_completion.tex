@@ -1,0 +1,107 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{有限な一辺の肯定・棄却と一つの素点}
+順序付き六平面 $R$ の点対が有限とする。ここでは入力を一辺だけとし、
+他の三辺、点対の座標、有限Frobenius性のどれも与えない。
+両対称な場合を先に分けると、残る場合も全点対の共通係数体へ移る必要はない。
+
+\begin{theorem}[一つの閉点で足りる有限辺の判定]\label{thm:finite-unmarked-completion}
+標数零の体 $k$ 上、有限辺の幾何的なAS補完と全所属は次のように決まる。
+\begin{enumerate}
+\item 二重交代化 $\delta_R$ の階数が19以下、または20で核の対称形式が退化していれば棄却する。
+20で非退化ならその形式から作る反転窓だけを調べればよい。
+肯定時は $k$ 上に補完があり、所属は $\mathcal B$ または
+$\mathcal B\cap\mathcal W$ である。
+\item 階数21なら任意の一閉点の剰余体を $K$ とする。
+その点対で固定印の線型補完を行い、両隣接階数6と位置12での $R_K$ の一致を課す。
+次に各一文字階数4、各始点で長さ1から5の標準経路次元、
+隣接する三文字縮約を一文字ずつ延ばした二空間の和の次元31を課す。
+四次中心の次元が5で、三十五方向の少なくとも一つで四中心商の各始点の次元が
+長さ0から13で $(1+t+t^2+t^3)^4$ の係数に等しく、12未満に右ソクルがないことを調べる。
+全て通れば、またそのときに限りAS補完がある。所属は $\mathcal W$ だけである。
+\end{enumerate}
+第二の場合にも $[K:k]\le20$ である。補完候補の残る三辺について
+射影ファイバーや点対の有限性を調べ直す必要はない。
+\end{theorem}
+\begin{proof}
+補完があれば定理\ref{thm:all-as-semistable}により全辺でグラフ条件が成立し、
+定理\ref{thm:isolated-shift-separation}により全辺が有限で四移動は恒等となる。
+定理\ref{thm:reflection-edge-rank}をこの補完に適用すれば、
+最初の棄却と反転成分への所属条件を得る。
+
+実際、関係の基底を列に置いた行列を $D$、非退化な核の生成元を $G$ とすると
+$DGD^{\mathsf t}$ は反対二位置の両交換に対称である。
+辺は $R,R^{\mathsf t},R,R^{\mathsf t}$ の順となり、有限性から四辺でグラフ条件が成立する。
+回転して $R$ を位置12に置く。AS補完が一つでもあれば、それだけで四次値が35だから
+系\ref{cor:two-point-shift-unique}により今作った窓に一致する。
+従ってこの窓の判定は棄却にも使える。
+定理\ref{thm:reflection-edge-rank}で有限Frobenius性も成立し、
+定理\ref{thm:reflection-form-pairs}の二方向の階数対が
+$(0,0)$ なら反転だけ、$(8,8)$ なら交叉、6を含めば非ASである。
+
+階数21のとき系\ref{cor:edge-site-pairs}で $K$ と点対を得る。
+定理\ref{thm:fixed-mark-linear-completion}の二つの縮約像が次元3で
+$\rk\Phi=47$ であることを確認して核直線を使う。
+AS補完があればどの点対も固定されるためこの手順で必ず復元される。
+一次式の持上げによる六方向は、元の54列でその六方向の独立な六座標を取って
+その座標を零に固定すれば除ける。両対称にはできないので
+定理\ref{thm:finite-rank-recognition}と定理\ref{thm:finite-walsh-thirty-five}、
+定理\ref{thm:quotient-socle-recognition}の必要性が残りの検査を与える。
+
+逆に候補が通れば、命題\ref{prop:residue-center-certificate}の冒頭の次元計算で
+標準有限Frobenius窓が得られる。この段階にグラフ条件は使わない。
+長さ13で零なので商は有限で、定理\ref{thm:quotient-socle-recognition}で
+全次数AS性が従う。従って初めに述べた必要条件も全て満たす。
+\end{proof}
+
+\begin{proposition}[閉点の剰余体からの二種類の証明書]\label{prop:finite-edge-places}
+$k=\mathbb Q$ とし、定理\ref{thm:finite-unmarked-completion}の第二の場合に
+$K=\mathbb Q[z]/(q)$ を使う。$q$ はモニック既約とする。
+$q$ の係数が $p$ で整で、$q\bmod p$ に単根 $r\in\mathbb F_p$ があるとする。
+$z\mapsto r$ で、使う係数の分母が全て単元である計算だけを行う。
+\begin{enumerate}
+\item 入力六行の独立性、二評価とその核から作る二縮約の階数3を剰余でも確認する。
+剰余で $\Phi$ が階数48なら標数零のAS補完は存在しない。
+\item $K$ 上で復元した候補の両隣接階数6と入力辺の一致を $K$ 上で確認する。
+剰余で命題\ref{prop:residue-center-certificate}の二条件が通れば
+標数零のAS補完が存在する。
+\end{enumerate}
+この種の素点は無限にある。標数零で $\Phi$ が定義されて階数48なら第一の証明書が、
+AS補完があれば第二の証明書が、それぞれ有限個を除く全てのこの種の素点で得られる。
+\end{proposition}
+\begin{proof}
+単根をHenselの補題で持ち上げると $K\hookrightarrow\mathbb Q_p$ が得られる。
+第一の検査では剰余の各三次単元小行列を使って二評価の核と二縮約の像を
+$\mathbb Z_p$ 上で選べる。評価の階数上界は点対であること、
+縮約の階数上界はその評価に使った点が縮約の核に入ることによる。
+従って六方向を除く前の $81\times54$ 行列の剰余の非零な48次小行列式は
+標数零でも非零であり、固定印の必要条件に反する。
+第二の検査では命題\ref{prop:residue-center-certificate}の剰余体上の証明を使い、
+命題\ref{prop:unrestricted-good-reduction}を $\mathbb Z_p$ に適用する。
+幾何的な条件は体拡大により変わらない。
+剰余だけで得た階数6から標数零の上界を結論する箇所はない。
+
+分母を払った非定数整数多項式 $F$ の値を割る素数は無限にある。
+有限個ならその積を $N$、$a=F(b)\ne0$ として
+$F(b+aNt)/a$ は整数係数で $N$ を法として1である。
+絶対値が1を超える値の素因子が矛盾を与える。
+$q$ の分母と判別式を割る素数を除けば単根が得られる。
+各検査の行簡約で使った有限個の分母と非零元のノルムを割る素数も除く。
+すると第一の場合は48次小行列式が残る。第二の場合は四次中心の行簡約基底と
+成功する一方向が残り、ソクルの検査を含め有限個の階数が一致する。
+\end{proof}
+
+\paragraph{係数の計算}
+\path{computations/finite_completion.py} は小数近似を用いない。
+有限個の素数を試し、どちらの証明書も得られない場合は $K$ 上の検査に戻る。
+$\Phi$ の階数47だけから肯定せず、剰余の中心の検査が通らないだけで棄却もしない。
+\path{computations/edge_field.py} では、次数 $d$ の体での行簡約を
+有理数の行簡約で代用する場合がある。各行の $1,z,\ldots,z^{d-1}$ 倍を
+座標ごとに $d$ 列の組で並べる。先頭から各組までへの射影の階数は
+体上の階数の $d$ 倍であり、主列は常に組全体で現れる。
+各主列の組の先頭の簡約行を読むと体上の簡約行を得る。
+
+\path{computations/verify_finite_completion.py} のWalsh例の点対は
+次数 $2,2,16$ の三閉点で、二つの二次体は
+$\mathbb Q(\sqrt{30}),\mathbb Q(\sqrt{210})$ である。
+どちらの印からも有理数上の既知の窓との外枠の比較を計算できる。
+点対の最小次数2に対し、印のない補完の最小次数は1である。
