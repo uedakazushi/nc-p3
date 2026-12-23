@@ -15,6 +15,7 @@
 
 二窓からは `U` の基底と双対基底の標準テンソルを四位置の入力とし、二つの隣接切断の像が元の六平面であることも確認する。
 全窓の認識には [三検査](../../sections/frobenius_tensor.tex) と [全入力の階数判定](../../sections/positive_rank_recognition.tex) を使える。
+四辺有限で軸がなければ[一素数での認証](indexed-comparison.md)を先に試す。不成功なら有理数上で検査する。
 有理数入力の書式は [有限四辺の節](../../sections/finite_rank_recognition.tex) 末尾にある。
 `python3 computations/finite_rank_recognition.py --as-only INPUT.json` は全窓の判定で、幾何学的な階数低下は代数閉包上で検査する。
 同じ入力の `--graph-profile` は左右の評価検査後に [一辺の数値復元](../../sections/edge_syzygy_ranks.tex) で次元、曲面次数または純曲線の次数・算術種数・有限余長を返す。

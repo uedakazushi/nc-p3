@@ -129,3 +129,72 @@ print('two points, eight full matrix algebras')
 語の線型包が増える間だけ追加し、各例の四位置で階数16を検査する。
 素数65521の還元で確認するのは、原始整数係数を使った四次式・語の小行列式・跡の差の非消滅である。
 AS性の十分条件は各例の認証を参照する。
+
+## 一素数での全次数認証
+
+[有限辺の節](../../sections/finite_rank_recognition.tex)の `prop:residue-center-certificate` と
+[実装](../../computations/residue_center.py) に対応する。
+`certify_by_reduction(w, prime=65521)` は有理数の四テンソルに対する十分条件を試す。
+素数は 2 以上 65521 以下で、NumPy の符号付き64ビット整数で扱う。
+積和は毎回還元し、項数は高々64、各積の絶対値は 2 の32乗未満である。
+関係と経路は非主元列を残す行簡約を用い、中心は長さ5の四頂点の交換式の核から取る。
+
+* 入力を原始整数化し、二つの隣接階数を整数行列で確認する。
+  同じ剰余でも有理数上の階数が違えば結論が変わる。
+* 剰余で各縮約階数と三次・四次の交叉を検査する。中心の五次元基底を
+  `g0,...,g4` として四つの `gj-aj*g0` を課し、成功した方向 `(a1,a2,a3,a4)` を返す。
+  検査するのは長さ13までの商次元と長さ12未満の右ソクルである。
+  中心の基底や切断方向を有理数に持ち上げる必要はない。
+* `None` は判定保留を表す。全入力判定の有限辺・軸なしの分岐では、
+  認証できた場合だけこの結果を採用する。NumPy がない場合も有理数上の検査へ進む。
+  成分への所属には別途、標数零での有限性と対称軸の判定を使う。
+
+次をファイルに保存し、`PYTHONPATH=computations python3 -P ファイル名` を実行する。
+素数3で不合格となる正則例、階数を変えた反例、二成分の交叉、初めの切断が失敗する二例を含む。
+
+```python
+from itertools import product
+from sympy import Matrix, eye
+from finite_rank_recognition import recognize
+from indexed_comparison import ASWindow
+from residue_center import certify_by_reduction, primitive
+from verify_finite_rank_recognition import change, nodal, walsh_sample
+from verify_parallel_third_rectangle import third_rectangle
+
+w = walsh_sample()
+assert certify_by_reduction(w, 3) is None
+assert certify_by_reduction(-w/53, 53) == (0, 0, 0, 0)
+assert recognize(w) == ['W']
+bad = Matrix(16, 16, primitive(w)) + 65521*eye(16)
+assert bad.rank() == 16 and certify_by_reduction(bad) is None
+assert recognize(bad) == 'outside-X'
+node = nodal(-2)
+assert certify_by_reduction(node) == (0, 0, 0, 0)
+assert recognize(node) == ['B', 'W']
+for args in ((1, 2, 3), (2, 3, 5)):
+    data = third_rectangle(*args)
+    r = Matrix(16, 16, [data.get(k, 0) for k in product(range(4), repeat=4)])
+    assert certify_by_reduction(r) == (0, 0, 1, 0)
+    assert recognize(r) == ['W']
+print('two primes, rank guard, intersection and two later cuts')
+```
+
+順序対の有理点については、上の非消滅検算と同じく `T` を作る行までを取り、
+その直後に次を入れて新しいプロセスで実行する。ここでは全次数判定と添字保持同型判定も行う。
+
+```python
+from finite_rank_recognition import recognize
+from indexed_comparison import ASWindow
+from residue_center import certify_by_reduction
+from verify_finite_rank_recognition import change
+assert certify_by_reduction(T) == (0, 0, 0, 0)
+assert recognize(T) == ['W']
+win = ASWindow(T)
+assert win.minimum_period() == 4
+assert win.isomorphic(ASWindow(-3*change(T)))
+print('ordered pair: W, period four, isomorphic after change of frames')
+```
+
+他の比較には `python3 -m unittest discover -s tests -p 'test_residue_center.py'` を使う。
+標数零での別検算は `python3 computations/verify_finite_rank_recognition.py` で実行できる。
+後者は収録例について `compare_lifts=True` を指定し、良還元による短縮を使わない。

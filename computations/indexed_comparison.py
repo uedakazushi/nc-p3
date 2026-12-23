@@ -10,28 +10,18 @@ import argparse
 from functools import cached_property, lru_cache
 from itertools import combinations, permutations, product
 import json
-from math import gcd, lcm
+from math import gcd
 from pathlib import Path
 
 from flint import fmpz_mat
 import sympy as sp
 
 from finite_rank_recognition import recognize
+from residue_center import primitive
 
 
 I = range(4)
 PAIRS = tuple(product(I, repeat=2))
-
-
-def primitive(v):
-    """Integer representative of a rational projective point."""
-    den = lcm(*(int(x.q) for x in v))
-    w = [int(x*den) for x in v]
-    first = next((a for a in w if a), 0)
-    if not first:
-        raise ValueError('Zero projective point')
-    scale = gcd(*w) * (1 if first > 0 else -1)
-    return tuple(a//scale for a in w)
 
 
 def rotate(v, i):

@@ -6,7 +6,8 @@ See sections/{finite_rank_recognition,positive_rank_recognition,edge_syzygy_rank
 one_sided_cubic_test,maximal_minor_profile,unconditional_edge_finiteness,
 finite_axis_forms,finite_axis_boundary,trisecant_growth,finite_cubic_automatic,
 graph_cubic_automatic}.tex.
-Modular shortcuts certify full rank only.
+The one-prime shortcut certifies AS only by good reduction with checked
+rational adjacent ranks. Failure always falls back to the rational test.
 """
 import argparse
 from itertools import combinations, combinations_with_replacement, permutations, product
@@ -16,6 +17,8 @@ from pathlib import Path
 
 import sympy as sp
 from flint import fmpq, fmpq_mat, nmod_mat
+
+from residue_center import certify_by_reduction, directions
 
 I = range(4)
 ONE = fmpq(1)
@@ -528,14 +531,6 @@ class Paths:
         return centers
 
 
-def directions():
-    """Unisolvent simplex in x4=0. An integral quadric or quartic cannot contain this hyperplane."""
-    for d in range(5):
-        for a in product(range(d+1), repeat=3):
-            if sum(a) == d:
-                yield (*a, 0)
-
-
 def solve_block_system(system, unknowns, step):
     """Eliminate each connected block, carrying all lower terms at once."""
     adjacent = {k: [] for k in unknowns}
@@ -730,6 +725,10 @@ def recognize(w, as_only=False, profile=False, *, compare_lifts=False):
         memberships = bisymmetric(w)
     elif g is not None or h is not None:
         memberships = ["W"] if axis_ranks(w, int(g is None)) == (10, 10) else []
+    elif not compare_lifts and certify_by_reduction(w) is not None:
+        # Both axes have been excluded over QQ. A certified AS point with
+        # four finite edges in this branch belongs only to the Walsh component.
+        memberships = ["W"]
     else:
         memberships = walsh(edges, compare_lifts=compare_lifts)
     return bool(memberships) if as_only else memberships
