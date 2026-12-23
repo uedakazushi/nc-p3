@@ -28,7 +28,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 完全分類を目標とし、途中公表は行いません。
 
-[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)も参照。像の閉包、像を含む成分、成分内の全AS点を区別します。出典は [研究ノート](research/notes/graded_image_fibers.tex)、as4の限定した外部入力は [BASELINE](research/BASELINE.md) にまとめています。
+[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[二次曲面束とヘリックス](research/pencil.tex)。像の閉包、成分、全AS点を区別します。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 

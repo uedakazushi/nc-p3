@@ -1,0 +1,836 @@
+% !TeX program = lualatex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.7em}
+\title{四次元Sklyanin代数の二次曲面束と楕円ヘリックス\\
+\large 二つの射影、分岐点の一次微分、線形行列因子分解}
+\author{}
+\date{2026年12月24日\quad 研究ノート v1.0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+楕円正規四次曲線に付随するSklyanin代数について、中心二次式の鉛筆の
+各点に三次型ヘリックスの偶数部分を対応させる。滑らかな二次曲面では
+三本の次数2の直線束を明示し、特異な四枚では合流する四次元部分空間の
+一次微分が三本の関係を補う。共通の生成空間を持つ商代数の族からは
+全次数で周囲の代数を復元できる。また二行二列の順序付き線形行列因子分解の
+局所同型類を楕円曲線で表し、第一行列の可換行列式と非可換積から
+二つの二次曲面束への写像を得る。その像の滑らかな $(2,2)$ 曲線が
+添字を保つ同型類を決める。特異な中心商を固定すると、対応する余核の
+変形環は次数付き加群でも射影曲面上の層でも双対数環であり、一次自己拡大の
+二乗はもう一つの中心二次式で表され、次数付き特異圏でも非零である。
+\end{abstract}
+
+\section{対象と先行研究}
+基礎体を $\CC$ とする。原点 $o$ の楕円曲線 $E$ と $4e\ne o$ なる点 $e$ を固定し、
+$S=S(E,e)$ の関係を第一変数 $x$、第二変数 $y=x+e$ で評価する。
+$e$ に無限位数は仮定しない。$t=2e$ と置く。$\check B_{ij}=B_{j-i}$
+を次数付き代数に付随する $\ZZ$-代数とする。三次型の $\ZZ$-代数 $A$ の
+偶数部分を $A^{\mathrm{ev}}_{ij}=A_{2i,2j}$ と書く。
+
+Smith--Stafford \cite{SS} の正則性と中心正則列、Levasseur--Smith
+\cite[Thms.~1.1--1.2]{LS} のグラフと孤立四点による復元を用いる。
+中心二次式の二次元空間を $W$ とする。$V=S_1$、$R=\ker(V^{\otimes2}\to S_2)$
+とすれば $\dim V=4,\ \dim R=6$ であり、$S/(W)$ は
+$L=\OO_E(4[o])$ と $T_e$ に対する捩れ斉次座標環である。
+Smith--Van den Bergh \cite[§10]{SV} の左直線加群の規約で
+$z=p+q$ に対応する中心直線を $\CC\Omega(z)$ と書く。
+\[
+  z^*=-z-t,\qquad [\Omega(z)]=[\Omega(z^*)],\qquad
+  Q_z=S/(\Omega(z)).
+\]
+ここで等号は中心元の張る直線に対するものとする。
+$Q_z$ の非可換射影曲面が特異になるのは $2z=-t$ のときである
+\cite[Thm.~10.2]{SV}。有限位数も含む通常の係数域の特異商の同型と
+滑らかな商のstandard性については \cite[Thm.~5.17]{MUW} も参照。
+本稿は中心直線のパラメータを保つ。異なるパラメータの抽象代数が
+同型になることを妨げない。
+
+無限位数かつ十分一般の商の双加群による記述は \cite[Prop.~12.2]{StV}、
+三次型の楕円四つ組と偶数部分の計算は \cite[§§5--7]{V}、
+通常次数付き三次Sklyaninの第二Veroneseは \cite[Thm.~7.1]{DL} にある。
+\cite[Rem.~6.4]{RSS} も両理論の関係を指摘する。
+標準的な滑らかな二次曲面の圏論的ヘリックスは
+\cite[Thm.~5.16]{MU}、その仮定下の三次元AS正則 $\ZZ$-代数との
+圏同値は \cite[Thm.~6.13]{MN} にある。
+線形行列因子分解による二つの母線族の記述は \cite{MUW} にある。
+本稿では固定した $S$ に対して、$z$ から直線束への具体式、共通の
+$V^{\otimes2}$ 内での関係の等式、分岐での平坦な延長、基底変換を許す
+行列の分類を証明する。特異な場合の自己拡大の存在は既に
+\cite[Thm.~5.6 の証明]{SV} にあり、抽象的な積も同論文の双対性と
+\cite[Prop.~3.5]{MUW} から計算できる。第\ref{sec:deform}節では
+この積を分岐点のパラメータと中心二次式に結び付ける。新規性は未確定である。
+
+\section{関係空間を動かす四つの二重被覆}\label{sec:split}
+$H=\OO_E(2[o])$、$M_a=\OO_E([o]+[a])$ と書く。
+$M_a$ は次数2で因子和が $a$ の直線束で、$T_e^*M_a=M_{a-t}$ である。
+直線束の等号は同型を表す。$E^2$ 上で
+\[
+ d=y-x,\quad m=x+y,\quad \Gamma=d^{-1}(e),\quad D_u=m^{-1}(u)
+\]
+と書き、$V=H^0(E,L)$ と同一視する。以下の空間はすべて
+$V^{\otimes2}=H^0(E^2,L\boxtimes L)$ 内で考える。
+\[
+ K=H^0\big((L\boxtimes L)(-\Gamma)\big),\qquad
+ F_u=H^0\big((L\boxtimes L)(-\Gamma-D_u)\big).
+\]
+$K$ は楕円曲線上の捩れた乗法の核である。$k:E\to P=|H|\simeq\PP^1$ は
+$u\mapsto[u]+[-u]$ とする。
+
+\begin{lem}\label{lem:split}
+$\eta\in\Pic^0(E)[2]$ ごとに
+$B_\eta=H^0(H(-[e])\otimes\eta)$、$C_\eta=H^0(H\otimes\eta)$ と置く。
+次の分解が同時に成立する。
+\[
+ K=\bigoplus_\eta B_\eta\otimes C_\eta,\qquad
+ F_u=\bigoplus_\eta B_\eta\otimes H^0(H\otimes\eta(-[u])),\qquad
+ R=\bigoplus_{\eta\ne0}B_\eta\otimes C_\eta .
+\]
+$\dim B_\eta=1,\ \dim C_\eta=2$ である。自明指標の成分は
+$S_2$ 内の $W$ に同型に写り、その中の $F_u$ の直線が
+$u=z+e$ に対して $\CC\Omega(z)$ に写る。
+\end{lem}
+\begin{proof}
+$q=(d,m)$ は核が対角 $E[2]$ の同種写像である。平方定理から
+$q^*(H\boxtimes H)=L\boxtimes L$ である。双対写像の核は
+$(\eta,\eta)$ 全体だから、エタール被覆の指標分解により
+$q_*\OO=\bigoplus_\eta\eta\boxtimes\eta$ を得る。
+射影公式で最初の二式が従う。各直線束の切断の次元はRiemann--Rochによる。
+
+自明指標を確認する。$L=[2]^*\OO_E([o])$ の切断のうち
+零因子が $[2]^{-1}(a)$ であるものを $f_a$ とする（$a\in E[2]$）。
+四つは異なる指標の固有切断である。実際、同一指標なら比が
+$[2]$ で降下し、楕円曲線上に単純極一つの非定数関数を得る。
+$f_a\boxtimes f_a$ の零因子は $m-d=a$ と $m+d=a$ の二因子の和の
+引き戻しである。この和は平方定理と $2a=0$ により
+$|H\boxtimes H|$ に属する。従って四つの対角テンソルは
+$q$ の自明指標成分を張る。
+四頂点はこの基底の双対座標点である
+\cite[Prop.~2.5]{Sm}。よって $K$ 内で四頂点の対角評価を
+零にする条件は自明指標成分の消滅である。これが $R$ を与える。
+この分解は \cite[Prop.~3.12]{Sm} とも一致する。
+
+$s_a\in H^0(H)$ を零因子が $[a]+[-a]$ の非零切断とすれば
+自明指標の直線は $s_e(d)s_u(m)$ である。これが主張の中心元であることは
+\cite[式 (5-4), (5-5), Thms.~5.4, 5.10]{Sm} による。
+\end{proof}
+
+\begin{thm}[二点の和と分岐での一次微分]\label{th:jet}
+$u=z+e$ とする。$Q_z$ の二次関係の七次元空間 $J_z$ は
+\[
+ J_z=\begin{cases}
+ F_u+F_{-u}&2u\ne o,\\
+ F_u+\langle s'(u)\mid s\text{ は }F\text{ の局所切断}\rangle&2u=o.
+ \end{cases}
+\]
+下段で $s$ は固定空間 $K$ に値を取り、局所座標で微分する。
+$F_u$ を法とした微分の階数はちょうど3である。
+\end{thm}
+\begin{proof}
+各成分の直線 $H^0(H\otimes\eta(-[u]))\subset C_\eta$ は、
+線形系 $|H\otimes\eta|$ の二重被覆を与える。
+$\eta$ を点と同一視すれば対合は $u\mapsto\eta-u$ である。
+$u\ne-u$ のとき $u,-u$ が同じ直線を与えるのは $\eta=0$ の場合に限る。
+$u=-u$ では、この写像の微分が零になる条件が $2u=\eta$ である。
+従って非自明な三成分では常に二次元、自明成分では一次元を得る。
+補題\ref{lem:split}によりこれは $R$ と中心元の持ち上げの和である。
+\end{proof}
+
+\begin{cor}[鉛筆からの復元]\label{cor:pencil}
+$\cF\subset K\otimes\OO_E$ を $F_u$ の束とする。
+\[
+ \cR=\im\left((k_*\cF^\vee)^\vee\longrightarrow K\otimes\OO_P\right)
+       \simeq R\otimes\OO_P\ \oplus\ \OO_P(-1)
+\]
+は関係の部分束である。$P$ 上の次数付き代数
+$\cQ=T(V\otimes\OO_P)/(\cR)$ について
+\[
+ H^0(P,\cR)=R,\qquad \bigoplus_{n\ge0}H^0(P,\cQ_n)\simeq S
+\]
+が成立する。異なる二枚の関係空間の共通部分も $R$ である。
+\end{cor}
+\begin{proof}
+表示した写像は定数の線形形式を $\cF$ に制限して順像を取った写像の双対である。
+$k$ は有限平坦であるから、その像のファイバーは二点での値の張る空間、
+分岐では長さ二の点での値と一次微分の張る空間である。
+正確にはファイバー上の写像にこの説明を適用し、
+定理\ref{th:jet}の階数一定性と $P$ の被約性から像が部分束であると結論する。
+自明指標成分の直線は $\PP(W)$ の恒等パラメータに関する普遍直線である。
+これで直和分解と共通部分の主張を得る。
+中心正則列の基底を取り替えても正則であり、各次数で
+\[
+ 0\longrightarrow S_{n-2}\otimes\OO_P(-1)
+ \xrightarrow{\ \Omega_{\mathrm{univ}}\ }S_n\otimes\OO_P
+ \longrightarrow\cQ_n\longrightarrow0
+\]
+を得る（負次数は零）。各ファイバーで左が単射なので余核は局所自由である。
+$\OO_P(-1)$ のコホモロジーは消え、中央から右への写像は積を保つ。
+\end{proof}
+
+この復元は共通の一次空間と積を持つ族からのものである。
+抽象圏の同値類の集合からの復元は主張しない。
+
+\section{三次型ヘリックスの偶数部分}\label{sec:cubic}
+各 $z\in E$ に対し、直線束の列を
+\begin{equation}\label{eq:M}
+  N_{2i}=M_{-z-it},\qquad N_{2i+1}=M_{z-it}\qquad(i\in\ZZ)
+\end{equation}
+とする。$N_{j+2}=T_e^*N_j$、$N_j N_{j+3}=N_{j+1}N_{j+2}$ である。
+$V_j=H^0(N_j)$ を矢印空間とし、三次関係
+\[
+ I_j=\ker\left(V_j\otimes V_{j+1}\otimes V_{j+2}
+        \longrightarrow H^0(N_j N_{j+1}N_{j+2})\right)
+\]
+で定める $\ZZ$-代数を $A(z)$ とする。
+
+\begin{thm}\label{th:even}
+$2z\notin\{o,-t\}$ なら $(E,M_{-z},M_z,M_{-z-t})$ は
+Van den Berghの許容四つ組であり、$A(z)$ は三次型AS正則で
+\[
+                  A(z)^{\mathrm{ev}}\cong\check Q_z .
+\]
+特に滑らかな鉛筆の各メンバーはこのように得られる。
+$2z=-t$ のときは三次関係だけではこの等式は成立しない。
+\end{thm}
+\begin{proof}
+次数2の二直線束が相異なるとき、対応する二重被覆の対合は異なる。
+従って積写像は点と接ベクトルを分離し、滑らかな $(2,2)$ 曲線への
+同型を与える。$2z\ne o,-t$ は隣接二本が異なる条件であり、
+$N_0\ne N_2$ は $t\ne o$ から従う。三次型の主張は
+\cite[Lemma~5.4.8, Thms.~5.5.6--5.5.7]{V} による。
+$2z=o$ なら $2z^*=-2t\ne o$ であり、$z^*$ に替えればよい。
+
+以下の関係の計算には $2z\ne o$ のみ仮定する。
+$V_{2i}\otimes V_{2i+1}\to H^0(T_{ie}^*L)$ は同型である。
+実際、次数2の束 $N$ の評価列の核は
+$\det H^0(N)\otimes N^{-1}$ であり、相異なる次数2の束との積は同型になる。
+偶数位置から始まる四文字の関係は
+\[
+                 I_0\otimes V_3+V_0\otimes I_1 .
+\]
+これらの平行移動が偶数部分の全関係を生成する。偶数長の語の三次関係に
+前または後の一文字を添えれば必ず二文字ずつの区切りに合うからである
+\cite[Lemma~7.3 の証明]{V}。
+
+$x,w$ を二つの偶数ブロックの変数とし、$y=w+e$ として
+第二ブロックを $V$ に戻す。$N=M_a$ に対して基底 $s_0,s_1$ の交代積
+\[
+  \delta_N(x,w)=s_0(x)s_1(w)-s_1(x)s_0(w)
+\]
+の零因子は対角と $x+w=a$ の和である。実際、次数2写像の
+同一ファイバー条件であり、両成分の一般点で被約である。
+評価列から $I_0\otimes V_3$ は
+\[
+ \delta_{N_2}(x,w)\cdot H^0(LN_2^{-1})(x)\otimes H^0(N_3)(w)
+\]
+と書ける。$V_0\otimes I_1$ は同様に
+\[
+ \delta_{N_1}(x,w)\cdot H^0(N_0)(x)\otimes
+ H^0((T_e^*L)N_1^{-1})(w)
+\]
+である。従って $u=z+e$ とすると各々 $F_{-u}$ と $F_u$ に等しい。
+零因子で割った後の全切断を取っているので、ここで得るのは等号である。
+定理\ref{th:jet}を各位置に適用すればよい。$2z=-t$ のとき
+二つは同じ四次元空間となり、偶数部分の次数2の次元は $12$ で
+$Q_z$ の $9$ と異なる。
+\end{proof}
+
+\begin{cor}\label{cor:inverse}
+一つの標識付き四つ組からは
+$N_0 N_2^{-1}\in\Pic^0(E)$ として $t$ が戻る。
+逆に滑らかな種数一曲線上の任意の許容四つ組でこの差が二捩れでなければ、
+原点を選び直すことで \eqref{eq:M} が適用できる。
+\end{cor}
+\begin{proof}
+$N_0N_1=\OO(4[o])$ となる原点を取り、$N_1=M_z$ とする。
+$N_0=M_{-z}$ となり、$2e=t$ を選べば三本目も一致する。
+ヘリックスの漸化式が残りを決める。二つの半分の差 $\epsilon$ は二捩れである。
+各位置で $T_{i\epsilon}$ の射影延長を使うとグラフが対応し、
+四頂点も個別に固定されるので、六関係から $\check S$ の同型を得る。
+原点を別の四分点に替えても、偏極を保つ平行移動が四頂点を置換するだけである。
+\end{proof}
+
+\section{二行二列の行列が与える二つの射影}\label{sec:mf}
+鉛筆 $\PP(W)$ 上の局所同型類を次のように定める。
+基底スキーム $T$ 上で中心直線の局所生成元を $f$ とし、
+$V$ に係数を持つ二行二列の行列対 $(A,B)$ で
+\[
+                        AB=BA=f\,1_2\quad\text{in }S_2
+\]
+を満たすものを取る。行列の順序を保ち、
+$(A,B)\mapsto(P A Q^{-1},Q B P^{-1})$ で同一視する。
+$P,Q$ は基底上の可逆行列である。$f$ を $\lambda f$ に替えるときは
+$B$ を $\lambda B$ に替える。これらの局所同型類のZariski層化を
+$\mathcal M$ と書く。$S$ の自己同型では割らない。
+
+\begin{thm}\label{th:mf}
+$\mathcal M$ は $E$ で表現され、構造射は $z\mapsto[\Omega(z)]$ である。
+第一行列は局所的に
+\[
+ D(z)=(a_i b_j)_{i,j=1,2},\qquad
+ (a_i)\text{ は }H^0(M_{-z})\text{ の基底},\quad
+ (b_j)\text{ は }H^0(M_z)\text{ の基底}
+\]
+である。ここで積は曲線上の切断の積である。行列を交換すると $z^*$ に移る。
+可換多項式環 $\Sym V$ で取る $\det A$ は、$E\subset\PP(V^\vee)$ を含む
+通常の二次曲面束への射影 $z\mapsto\{z,-z\}$ を与える。
+特にこの二つの射影の積は $E$ を滑らかな $(2,2)$ 曲線として埋め込む。
+\end{thm}
+\begin{proof}
+まず $z$ から行列対を作る。$A=D(z)$ とし、
+$B_0$ の第一因子は $T_e^*M_{-z^*}=M_z$ により、引き戻した基底が
+$(b_2,-b_1)^{\mathrm{tr}}$ となるように取る。第二因子には $M_{z^*}$ の基底を使う。
+従って $B_0$ は $D(z^*)$ の基底を指定したものである。
+$AB_0$ をテンソルの行列として書くと、各成分は
+\[
+       a_i(x)\,\delta_{M_z}(x,y-e)\,c_j(y)
+       \qquad(c_j\in H^0(M_{z^*}))
+\]
+である。これら四つは $F_{z+e}$ の基底をなす。
+補題\ref{lem:split}により、$S$ 内では $AB_0=G f$ で、
+$G$ は零でない定数行列である。
+
+$G$ が可逆であることを確認する。四つの係数の $W$ への射影は
+$H^0(M_{-z})\otimes H^0(M_{z^*})$ 上の、直線に値を持つペアリングである。
+二捩れによる同時平行移動は各束を保ち、交代積をスカラー倍する。
+$R$ も保存するから、左根基は $H^0(M_{-z})$ の射影的な二捩れ作用で不変となる。
+不変な一次元部分空間があればその次数2の零因子は位数4の自由な群作用で不変となり、
+矛盾する。従って根基は零である。
+$B=B_0 G^{-1}$ とすれば $AB=f1_2$ を得る。
+$S$ はNoether整域なので分数斜体で逆行列を取り $BA=f1_2$ も従う。
+この構成はパラメータ曲線上でPoincaré束と切断の局所基底を用いて行える。
+逆順の等式も被約な曲線上で成立するので任意の基底変換後に成立する。
+
+逆に任意の行列対を考える。まず幾何点上で $A(x)B(x+e)=0$ である。
+これは $f$ がグラフ上で消えることによる。
+$E$ は非退化なので、両行列とも一般点で非零、従って階数1である。
+$A$ の四成分の張る空間の次元は3以上である。実際、2以下なら
+$\PP(\operatorname{Mat}_2)$ 内の像の閉包は一点または階数1の直線となる。
+後者でもSegre曲面の一方の射影が定数なので、定数係数の行または列の
+関係を得る。$E$ の非退化性によりこれは $S_1$ 上での関係であり、
+$AB=BA=f1_2$ と矛盾する。
+
+共通零因子を除いて得る二つの射影はどちらも非定数だから各々の次数が
+2以上である。和は $\deg L=4$ 以下なので、両次数は2で共通零因子もない。
+$B$ も同様である。特にすべての点で階数1である。
+
+この議論から、非被約な基底でも $E_T$ の局所環で $A$ と $T_e^*B$ は
+それぞれ単元の成分を持つ。積が零なので、余因子行列を掛けると両方の
+行列式は零である。よって両射はスキームとしてSegre曲面を経由する。
+$A$ の行列成分を列ベクトル $a$ と行ベクトル $b^{\mathrm{tr}}$ の積に分け、
+二つの射影の直線束を $N_a,N_b$ と書く。
+$N_aN_b=L$ であり、$N_b$ の相対Picard類が一意な $z:T\to E$ を与える。
+各束の順像は階数2で基底変換と可換であり、二つの座標切断は
+各ファイバーで基底だから基底上でも基底である。従って基底からの
+直線束を局所自明化すれば $A$ は基底変換により $D(z)$ となる。
+
+$T_e^*B$ の列の射影は $b^{\mathrm{tr}}$ の核である。局所的に
+$(b_2,-b_1)^{\mathrm{tr}}$ を使えるので、$B$ の第一、第二因子の
+Picard類はそれぞれ $M_{z+t}, M_{-z-t}$ となる。
+実際、列の射影の一致は $\OO(1)$ の引き戻しと二座標切断を同一視する。
+原点で剛性化したPoincaré束を使えば直線束の選択の差は基底から来て、
+$\pi:E_T\to T$ に対し $\pi_*\OO_{E_T}=\OO_T$ なので自明化の差の単元も基底から来る。
+従って $B=B_0 G'$ で $G'$ は基底上の可逆行列である。
+先に作った普遍対の積の式を引き戻せば $f$ は $\Omega(z)$ と同じ
+部分直線を張る。$A$ と $f$ を固定すると $B$ は一意である。
+実際 $A(B-B')=0$ に左から $B$ を掛け、中心元の乗法の単射性を使う。
+この単射性は系\ref{cor:pencil}の局所自由性から任意の基底変換で保たれる。
+以上の二つの構成は局所同型類の層上で互いに逆である。
+
+$\det D(z)$ は $2z\ne o$ のとき二つの線形系
+$|M_{-z}|,|M_z|$ のSegre二次曲面を与える。$2z=o$ では基底を揃えると
+対称行列となり、その三成分は独立なので階数3の円錐を与える。
+従って通常の射影は $z\mapsto\{z,-z\}$ である。これと中心射影の
+対合は $t\ne o$ により異なり、積が埋め込みとなる。
+\end{proof}
+
+\begin{cor}[分岐の無限小構造]\label{cor:dual}
+特異な中心直線を固定したとき $\mathcal M$ のファイバーは
+$\operatorname{Spec}\CC[\varepsilon]/(\varepsilon^2)$ である。
+唯一の幾何点には、一次で非自明で二次まで延長できない変形がある。
+\end{cor}
+\begin{proof}
+$z=-e+\omega$, $\omega\in E[2]$ で対合が符号を変える局所変数 $r$ を取る。
+商の完備局所変数は $r^2$ である。ファイバー内で $r\mapsto\varepsilon$
+とすれば $\CC[\varepsilon]/(\varepsilon^3)$ への持ち上げはない。
+\end{proof}
+
+第一行列の二つの因子には順序がある。式\eqref{eq:M}の
+$V_0\otimes V_1\to V$ が $D(z)$、$V_1$ を次の因子の第一空間に
+交代形式で接続したものが $AB_0$ である。$z$ と $z^*$ の順序を忘れると
+二つの母線族を区別できない。定理\ref{th:mf}は行列対の局所同型類に関する。
+ホモトピー圏での同型類を分類したとは主張しない。
+
+\begin{cor}[基底の変更を記憶する場合]\label{cor:gerbe}
+$\ell\subset W\otimes\OO_T$ を中心直線とする。
+二つの階数2のベクトル束 $U,F$ と
+\[
+ A:U\longrightarrow F\otimes V,\qquad
+ B:F\otimes\ell\longrightarrow U\otimes V
+\]
+からなり、局所基底で上記の積条件を満たす対象を考える。
+射は二つの行列と可換な両束の同型とする。
+このスタックは $\PP(W)$ 上で $E\times B\mathbb G_m$ と同値である。
+\end{cor}
+\begin{proof}
+パラメータ曲線 $E$ 上で $M_{\pm z}$ の正規化した普遍束を取り、
+切断の順像を $U_\pm$ とする。二束の積は固定した $L$ の引き戻しとなる。
+実際、各曲線への制限が $L$ であり、原点での剛性化で基底からの因子を除ける。
+従って $U=U_+$、$F=U_-^\vee$ とすれば乗法 $U_-\otimes U_+\to V\otimes\OO_E$
+が普遍第一行列を与える。$\ell$ を中心射影による普遍直線の引き戻しとすると、
+第二行列は定理\ref{th:mf}の局所構成と一意性から貼り合わさる。
+
+安定化群は共通スカラーである。実際 $PA=AQ$ ならば $P$ は $A(x)$ の
+像の直線を全て保つ。この射影は各幾何ファイバーで次数2の全射である。
+基底の各点の近傍で、三つの定数点 $x$ をその三像が対ごとに異なるように選べる。
+二直線を基底にすれば第三の両座標は単元なので、非被約基底でも $P$ は
+スカラーとなる。行側にも同じ議論を使い $Q$ も同じスカラーとなる。
+従って任意の対象と普遍対象の引き戻しの間の局所同型は
+$\mathbb G_m$-トーサーをなし、両束に同じ直線束を掛ける操作で全てを得る。
+\end{proof}
+
+\begin{cor}[二つの射影による添字保持同型類の表示]\label{cor:22}
+複素数上で次の二つの集合は自然に一対一に対応する。
+\begin{enumerate}
+\item $4e\ne o$ なる四次元Sklyanin代数 $S(E,e)$ に付随する
+$\check S$ の添字を保つ同型類。
+\item 滑らかな $(2,2)$ 曲線 $C\subset\PP^1\times\PP^1$ で、第一、第二射影の
+被覆対合を順に $\iota_0,\iota_1$ とするとき
+$(\iota_0\iota_1)^2\ne1$ となるものの
+$\operatorname{PGL}_2\times\operatorname{PGL}_2$ による軌道。
+\end{enumerate}
+順写像は定理\ref{th:mf}の可換行列式と中心積をこの順で取る。
+これは同型類の主張であり、自己同型群の一致や、標識を忘れた
+アーベル圏の同値類による分類までは含まない。
+\end{cor}
+\begin{proof}
+本体の \path{sections/sklyanin_four_inputs.tex} の定理
+「二倍点と全通常表示」の同型判定をここで確認する。
+点対応を保つ位置ごとの射影同型は楕円成分上で
+$x\mapsto\alpha_i(x)+a_i$ と書け、偏極から $4a_i=0$ である。
+グラフとの整合により群同型は $\alpha_i=\alpha$ と一定で
+$a_{i+1}-a_i=e'-\alpha(e)$ となる。四頂点上の置換も一定であるから
+この差による移動は四頂点を個別に固定する。四捩れ移動は
+$[2]^{-1}(b)$ を $[2]^{-1}(b+2a)$ に送るので、補題\ref{lem:split}の
+四固有切断の双対点を個別に固定する条件は $2a=0$ である。
+逆に $\alpha(2e)=2e'$ なら $a_i=i(e'-\alpha(e))$ として射影同型を延長し、
+グラフと四頂点の対角評価から六関係を回収できる。
+
+二つの対合は $z\mapsto-z$ と $z\mapsto-z-t$ だから、その積は
+$T_t$ である。従って上記の群同型があれば両射影を同時に同一視できる。
+逆に任意の右辺の曲線は随伴公式で種数一で、第一射影の分岐の上の点を
+原点に取ると $\iota_0=[-1]$ となる。第二射影の各ファイバーの
+因子和を $-t$ とすれば $\iota_1(z)=-z-t$ である。
+$2e=t$ を選ぶと仮定から $4e\ne o$ で、定理\ref{th:mf}はこの二つの
+商写像を与える。原点を動かしても平行移動 $T_t$ の差は変わらない。
+両射影を保つ同型は対合の積を共役するので群同型部分が $t$ を $t'$ に送る。
+これで全射性と単射性が従う。
+\end{proof}
+
+\section{三次関係から作る族の全成分の平坦性}\label{sec:flat}
+ここまでの偶数部分の平坦性から、奇数位置を含む平坦性は直ちには従わない。
+この節でそれを示す。$z$ の動く楕円曲線の上で式\eqref{eq:M}の
+直線束にはPoincaré束を使う。基底からの直線束によるテンソルは各位置での
+自明化の違いだけを生み、関係部分束の指定を変えない。
+
+\begin{thm}\label{th:flat}
+$E$ 上で、一般には $A(z)$ となる次の $\ZZ$-代数族 $\cA$ が存在する。
+\begin{enumerate}
+\item $2z\ne o$ の開集合では三次関係 $I_j$ に加え、偶数始点の四文字に
+$J_z$ を二文字ずつの積で引き戻した七次元の関係を課す。
+$2z=-t$ では独立な追加関係は三本である。
+\item $2z\ne -t$ では一位置ずらして同じ構成を使う。
+\end{enumerate}
+各 $\cA_{i,i+n}$ は局所自由で、その階数は
+\[
+  n=2m:\ (m+1)^2,\qquad n=2m+1:\ (m+1)(m+2)
+\]
+である。八つの例外点ではこの補正後の代数自身は三次型AS正則ではない。
+\end{thm}
+\begin{proof}
+$2z\ne o$ では三文字中に積が同型となる隣接対が必ずあり、さらに
+次数4と2の積は評価列から全射である。従って三次核は階数2の部分束となる。
+偶数ブロックの積で引き戻す関係束は系\ref{cor:pencil}から得る。
+二文字ずつの積の同一視に伴う基底上の可逆関数は関係を保つ。
+$2z\ne-t$ でもあるとき追加関係は三次関係から従う。
+一位置ずらした列は $2b=-e$ を満たす $b$ を選び $T_b^*$ を施すと
+$w=-z-e$ における列となる。実際 $T_b^*M_a=M_{a+e}$ である。
+よって二つの開集合は $E$ を覆い、共通部分で両方のイデアルは
+三次関係だけで生成され、一致する。一般ファイバーでの階数は
+\cite[Thm.~5.5.7]{V} の分解、すなわち母関数
+$1/((1-s)^2(1-s^2))$ から従う。各有限長の語について余核の次元は
+上半連続なので、特殊ファイバーでは上からの評価を示せばよい。
+
+$2z=-t$ を考える。他方は添字移動に帰着する。
+\[
+ P_i=N_{2i-1}=N_{2i},\qquad U_i=H^0(P_i),\qquad H_i=P_iP_{i+1}.
+\]
+$P_i\ne P_{i+1}$ であり、矢印空間の列は
+$\ldots,U_0,U_0,U_1,U_1,U_2,U_2,\ldots$ となる。
+三次核は同一の二文字の交代積と前か後の一文字の積である。
+これは包含と次元2から分かる。偶数部分は $D=\check Q_z$ である。
+実際、偶数部分に課される四文字の関係は定義により $J_z$ で、偶数長の語に
+現れる三次関係はすべてこの中に入る。
+$D_{ij}$ を、残る独立な中心二次式 $g$ で割った空間は
+\[
+   \overline D_{ij}=H^0(H_i\cdots H_{j-1})\quad(i\le j)
+\]
+である。これは $H_i=T_{ie}^*L$ による表示である。
+以下、偶数ブロックの左端を0に揃える。すべての添字を同時に動かしても
+平行移動で同じ計算になる。
+
+\smallskip\noindent
+\textbf{片端に一文字ある場合。}
+長さ $2m+1$ のうち右に一文字残す空間を $X_m$ とすると、$m\ge1$ で
+\[
+ X_m=\operatorname{coker}\left(
+ D_{0,m-1}\otimes U_{m-1}\otimes\bigwedge^2 U_m
+ \longrightarrow D_{0,m}\otimes U_m\right).
+\]
+写像は $\bigwedge^2 U_m$ を二文字に展開し、最初の二文字
+$U_{m-1}\otimes U_m$ を直前の語に掛ける。
+表示の根拠は、末尾をまたぐ最後の三次関係以外はすべて偶数部分で処理済みなことである。
+$m\ge2$ で $D$ を $\overline D$ に置き換えると余核は
+$H^0(H_0\cdots H_{m-1}P_m)$ となる。
+実際、$P_m$ の評価列による核の係数は
+$H^0(H_0\cdots H_{m-2}P_{m-1})$ であり、
+$\overline D_{0,m-1}\otimes U_{m-1}$ から全射で得られる。
+ここで次数4以上の束と次数2の束との切断の積は評価列と $H^1$ の消滅で全射である。
+元の余核からこの余核への核は $X_{m-2}$ の像である。
+実際、偶数ブロック語の先頭に $g$ を挿入すればよい。
+$P_{i+2}=T_{2e}^*P_i$ で右端を揃えると末端の交代関係は保たれ、
+偶数部分での核が $gD$ だからこの像で尽くす。
+従って
+\[
+       \dim X_m\le\dim X_{m-2}+4m+2 .
+\]
+左に一文字残す場合も末尾に $g$ を挿入し、$P_0$ の評価列を用いると
+同じ上界を得る。初期値はどちらも $2,6$ である。
+
+\smallskip\noindent
+\textbf{両端に一文字ずつある場合。}
+奇数始点で長さ $2m$ の空間を $Y_m$ とする。$m\ge2$ で
+$U_0\otimes D_{0,m-1}\otimes U_{m-1}$ を以下の二空間の像で割る。
+\[
+ \begin{split}
+ &\textstyle\bigwedge^2 U_0\otimes U_1\otimes D_{1,m-1}\otimes U_{m-1},\\
+ &\textstyle U_0\otimes D_{0,m-2}\otimes U_{m-2}\otimes\bigwedge^2 U_{m-1}.
+ \end{split}
+\]
+$m\ge3$ とする。$\overline D$ へ移り、まず右を処理すれば片端の場合と同様に
+$U_0\otimes H^0(H_0\cdots H_{m-2}P_{m-1})$ を得る。
+左端の関係の係数写像は
+\[
+ U_1\otimes H^0(H_1\cdots H_{m-2})\otimes U_{m-1}
+ \longrightarrow H^0(P_1H_1\cdots H_{m-2}P_{m-1})
+\]
+であり、中央の束の次数が4以上なので全射である。
+従って $P_0$ の評価列から、余核は
+$H^0(P_0H_0\cdots H_{m-2}P_{m-1})$ で次元は $4m$ となる。
+核には $Y_{m-2}$ から全射がある。これを明示するため、$T_{ie}^*$
+で $U_i$ を一定の二次元空間 $U$ に、$D_{ij}$ を $(Q_z)_{j-i}$ に戻す。
+$U\otimes (Q_z)_{m-3}\otimes U$ の中央因子に $g$ を掛ける。
+左端の交代関係には右から、右端の交代関係には左から掛ければよく、
+中心性により同じ写像になる。$m=3$ では始域に端の関係がない。
+像は中央因子の商への核の像を尽くす。
+従って $\dim Y_m\le\dim Y_{m-2}+4m$ である。
+$Y_1$ は二文字の全空間、$Y_2=\Sym^2 U_0\otimes\Sym^2 U_1$ なので
+初期値は $4,9$ である。以上の帰納と偶数部分の次元から全ての上界が
+一般値と一致する。被約な基底上の有限行列の階数が一定なので各成分は局所自由である。
+
+最後に同じ二文字の交代積は二次関係を課さないため非零であり、両側から
+任意の矢を掛けると零になる。これは射影加群の単純部分加群を与え、
+正の次元のAS正則性に必要な次数零の $\operatorname{Ext}$ の消滅に反する。
+\end{proof}
+
+\noindent
+\textbf{二つの延長の区別。}
+$2z=-t$ では偶数部分を、$2z=o$ では奇数部分を中心商と同一視できる。
+反対の側には上の交代積が残る。特に $\cA^{\mathrm{ev}}$ を
+全 $E$ 上で $\cQ$ の引き戻しと同一視してはならない。
+$2z=o$ の滑らかな中心商を見るには $z^*$ を使えばよい。
+$2z=-t$ では $z^*=z$ なのでこの回避はできない。
+従って補正は三次型AS正則性を境界まで主張する操作ではなく、
+平坦な語空間と指定した中心商を保つ操作である。
+
+\section{行列の余核と奇数位置}\label{sec:mixed}
+$2z\ne o$ とし、$\cA(z)$ を定理\ref{th:flat}のファイバーとする。
+$Q=Q_z$ とおく。次の主張には $z=z^*$ も含まれる。
+
+\begin{thm}\label{th:mixed}
+$T_{ie}^*$ により二位置ずつの平行移動を固定する。
+左 $Q$-加群 $X$ の次数 $m$ を $\cA(z)_{-2m,1}$ とすると、
+$X$ は $D(z^*)$ と定数基底変換で同値な行列の余核である。
+その最小自由分解は定理\ref{th:mf}の二行列を交互に用いる。
+また、右加群の捩れ商圏について
+\[
+             \operatorname{QGr}\cA(z)\simeq\operatorname{QGr} Q
+\]
+が成り立つ。従ってNoether対象の部分圏も同値である。
+\end{thm}
+\begin{proof}
+二位置進む同一視は関係を保つので積により左作用が定まる。
+右端にだけ一文字残す語を考える。末端の三次関係以外は全て
+偶数部分の関係に含まれるから、行ベクトルの右から行列を掛ける規約で
+\[
+       Q(-1)\otimes I_0\longrightarrow Q\otimes V_0
+           \longrightarrow X\longrightarrow0
+\]
+を得る。ここで最後の三次関係 $I_{-2}$ は平行移動で $I_0$ に戻した。
+$V_0\otimes V_1=V$ に対して $I_0\subset V\otimes V_2$ は
+$H^0(LN_2^{-1})\otimes\bigwedge^2 V_2$ から評価列で得られる。
+$N_2=M_{z^*}$、$LN_2^{-1}=M_{-z^*}$ なので
+行列の成分はちょうど二つの基底の全ての積である。交代形式による
+列の入れ替えと符号は基底変換に吸収できる。
+この議論は $V_1=V_2$ の場合にも有効である。
+行列対を $(A,B)$ とし、$Q$ 上で $vA=0$ なら $S$ への持ち上げに対し
+$\widetilde v A=w f$ と書ける。右から $B$ を掛けて $f$ を消去すると
+$\widetilde v=wB$ を得る。逆向きも同じなので、各段に一次のシフトを
+入れた交代複体は完全であり、行列の成分は正次数なので最小である。
+
+後半は偶数位置への制限を使う。右加群の各斉次元が十分遠い位置への
+全ての道で消えるとき捩れと呼ぶ。制限は完全で捩れを保ち、制限後に
+捩れならもともと捩れである。実際、有限本の矢を掛ければ奇数位置からも
+偶数位置へ移り、任意の長い道はそのように分解できる。
+制限の左随伴は偶数部分 $D$ の加群 $N$ を
+$N\otimes_D(\cA(z)_{2i,j})_{i,j}$ に送る誘導である。
+単位は同型で、余単位は制限後に同型だから核と余核が捩れである。
+誘導は制限後に恒等となるため捩れ核・捩れ余核の射を同種の射へ送る。
+従って両関手は商圏で互いに逆となる。最後に $D=\check Q$ を用いる。
+\end{proof}
+
+特異点でも余核と捩れ商は保たれる。一方、奇数始点に残る二文字の交代積は
+捩れであり、圏同値から境界でのAS正則性は従わない。
+
+\section{分岐での加群の変形と自己拡大}\label{sec:deform}
+$[f]\in\PP(W)$、$Q=S/(f)$ とし、定理\ref{th:mf}の行列対の第一行列を
+$A$ とする。左加群の行ベクトルに右から掛けて
+$M=\operatorname{coker}(Q(-1)^2\xrightarrow{A}Q^2)$ とする。
+次数付き左加群と内部次数零の射を用いる。特異点では $z=z^*$ だから
+定理\ref{th:mixed}の $X$ がこの $M$ である。
+
+\begin{thm}\label{th:deform}
+剰余体 $\CC$ の可換局所Artin環上で特殊ファイバーの同一視を付け、
+$Q$ を固定した次数付き平坦変形の同型類を考える。
+この変形関手は滑らかなメンバーで $\CC$、特異なメンバーで
+$\CC[r]/(r^2)$ により表現される。特異なメンバーでは
+\[
+ \dim_\CC\operatorname{Ext}^1_{\operatorname{gr} Q}(M,M)=1,\qquad
+ 0\ne\xi\in\operatorname{Ext}^1_{\operatorname{gr} Q}(M,M)
+      \ \Longrightarrow\ \xi^2\ne0 .
+\]
+二乗は次数付き特異圏でも消えない。
+\end{thm}
+
+\begin{proof}
+局所Artin環を $T$、その極大イデアルを $\mathfrak m$ とする。
+$Q_T=Q\otimes T$ 上の変形に対して特殊ファイバーの最小自由分解の
+最初の三項を持ち上げる。実際、次数零の二生成元を持ち上げると
+$\mathfrak m$ の冪零性により全射となる。核は $T$ 上平坦で
+剰余体への制限と可換だから、次数1の二関係、次に次数2の二つの
+シジジーにも同じ操作を行える。得られる線形行列を順に $A_T,B'_T$ とする。
+一次成分は $S_1\otimes T$ そのもので、$S\otimes T$ 内では
+$B'_T A_T=fG$ となる。$G$ は剰余体上で単位行列なので可逆である。
+$B_T=G^{-1}B'_T$ なら逆順の積も $f1_2$ となる。実際 $B_T$ の
+左からの乗法は $\mathfrak m$ の各随伴次数で単射であるから、
+$B_T(A_TB_T-f1_2)=0$ から従う。
+
+逆に、持ち上がった行列対の余核は平坦である。$S\otimes T$ 上での
+$A_T$ の行ベクトルに対する作用は各次数で剰余体上単射なので分裂単射であり、
+余核は $f$ で消えるので $Q_T$ 上の余核と同じである。
+変形の同型は、次数零の生成空間と一次関係の基底の変更を与え、
+第二行列は一意である。逆も成立する。特殊ファイバーの自己同型は
+系\ref{cor:gerbe}の証明から共通スカラーのみで、どの変形にも持ち上がる。
+従って特殊ファイバーの同一視を変えても同じ変形類を得る。
+局所環上では直線束は自明なので、求める関手は定理\ref{th:mf}の
+$[f]$ 上のファイバーの指定点での完備化である。一次変形と自己拡大の対応は
+$r$ の作用を商から部分加群への同一視とすることで得られる。
+
+次に $2z=-t$ とする。$W$ の基底を $f,g$ とし、中心直線を $f+s g$
+と書く。二重被覆上の完備局所変数を $s=r^2$ となるように選び、
+普遍行列対を引き戻す。交代分解の隣接する微分を
+$D_i(r)=D_i+rH_i+r^2K_i+\cdots$ と書く。$D_1=A,D_2=B$ であり、
+行ベクトルの規約から
+\[
+ D_i(r)D_{i-1}(r)=(f+r^2g)1_2\quad(i\ge2).
+\]
+$Q$ 上で一次係数は $H_i D_{i-1}+D_iH_{i-1}=0$ を満たすので、
+$H$ は分解上の次数1の閉射である。$r^2=0$ での分解の
+二つの層の間の非対角成分が $H$ だから、これは符号を除き
+一次変形の生成元を表す。二次係数の比較で
+\[
+       H_iH_{i-1}=g1_2-D_iK_{i-1}-K_iD_{i-1}.
+\]
+従って二乗は、二段の周期を使った $g$ による乗法の類である
+（シフトの符号規約により全体の符号は変わり得る）。
+
+この類が零なら、拡大を分解から $M$ への写像で計算して
+$Q(-2)^2\to Q^2\to M$ の $g1_2$ による写像が境界となる。
+$Q(-1)^2\to M$ を自由加群 $Q^2$ に持ち上げ、残りを $A$ の像に取れば、
+$Q$ 上で $g1_2=B U+V' A$ と書ける。$U,V'$ は一次行列である。
+$S$ に戻すと差は $f$ の定数行列倍なので $BA=f1_2$ で $U$ に吸収できる。
+従って $\epsilon^2=0$ 上で
+\[
+             (B+\epsilon V')(A+\epsilon U)=(f+\epsilon g)1_2 .
+\]
+逆順でも成立することは上と同じ単射性による。
+これは分岐点から基底の非零接ベクトルへの持ち上げであり、
+$s=r^2$ に矛盾する。
+
+最後に交代分解を双対化しても、逆側から同じ消去を行えば完全である。
+従って射影加群 $P$ に対し $\operatorname{Ext}^{>0}(M,P)=0$ である。
+正の次数 $j$ に対して $M\to M[j]$ が完全複体を法として零なら、
+Verdier商の零射の判定から有界射影複体を経由する。
+前半の射は上記消滅により通常の複体の射で表せ、後半も始域が有界射影なので
+同様である。この合成は次数の位置により零である。
+よって正次数の拡大は次数付き特異圏でも単射に写る。
+\end{proof}
+
+\begin{cor}[射影曲面への移行と既知の双対性との比較]\label{cor:tails}
+$\pi$ を有限生成次数付き左加群から有限次元加群を除く商関手、
+$\mathcal X=\pi M$ とする。固定した $Q$ 上で $\pi$ は $M$ と $\mathcal X$
+の平坦変形関手の同型を誘導する。さらに、内部次数零で
+\[
+ \operatorname{Ext}^*_{\operatorname{gr} Q}(M,M)
+ \xrightarrow{\ \sim\ }\operatorname{Ext}^*_{\operatorname{qgr} Q}(\mathcal X,\mathcal X)
+ \cong
+ \begin{cases}
+ \CC&\text{滑らかな場合},\\
+ \CC[\xi],\quad |\xi|=1&\text{特異な場合}
+ \end{cases}
+\]
+である。積は結合的なYoneda積である。
+\end{cor}
+\begin{proof}
+まず $n\ge0$ について $\mathcal O=\pi Q$ から $\mathcal X(n)$ への
+射の空間は $M_n$ であり、高次拡大は零であることを示す。
+$Q$ は次元3、パラメータ2のAS Gorenstein代数である
+\cite[§10.2]{SV}。$F=Q/Q_{\ge d}$ とすると、$a\ge0$ に対し
+$\operatorname{Ext}^j_{\operatorname{gr} Q}(F,Q(a))=0$ が全ての $j$ で成立する。
+実際、組成因子 $\CC(-s)$ は $s\ge0$ で、唯一あり得る第3拡大も
+$\CC(2)_{a+s}=0$ である。第二行列の余核を $M'$ として、交代分解から
+\[
+ 0\longrightarrow M(n)\longrightarrow Q(n+1)^2
+       \longrightarrow M'(n+1)\longrightarrow0
+\]
+および $M,M'$ を交換した完全列がある。よって次数を一つずつ下げて
+$\operatorname{Ext}^j_{\operatorname{gr} Q}(F,M(n))=0$ を得る。
+$j=0$ では自由加群への単射を使う。従って
+$Q_{\ge d}\hookrightarrow Q$ による制限は $M(n)$ を係数とする全ての
+拡大で同型であり、商圏のコホモロジーの直極限公式 \cite[§7]{AZ} が主張を与える。
+交代分解の各項に $\pi$ を施すと $\mathcal X$ への高次拡大が消え、
+通常の射は変わらない。従って $\pi$ は全次数の自己拡大に同型を誘導する。
+計算には全加群の商圏を使える。局所Noether圏ではNoether対象間の
+Yoneda拡大はNoether対象内で計算できるからである。
+
+変形とは剰余体上の同一視を持つ $T$ 作用付き対象で、有限 $T$ 加群との
+テンソルが完全なものとする。$\mathcal X$ の変形 $\mathcal Y$ に対し
+有限 $T$ 加群 $U$ の組成列を使うと $\mathcal Y(n)\otimes_T U$ は
+$n\ge0$ で高次コホモロジーを持たない。従って大域切断はこの範囲で
+$U$ について完全であり、有限表示を取れば $U$ とのテンソルと可換である。
+よって非負次数の切断の直和は $T$ 上平坦で、剰余体上で $M$ に戻る。
+極大イデアルの冪零性から二つの生成元の持ち上げで生成される。
+商圏に戻すと切断関手の随伴により $\mathcal Y$ を得る。逆方向でも
+平坦変形からその像の非負次数切断への自然射は剰余体上で同型なので
+平坦性と冪零性から同型である。これで変形関手を比較できた。
+
+最後に抽象的な積を確認する。左加群なので \cite[Props.~5.2--5.4,
+Thm.~5.6]{SV} を反対環に適用する。反対積はグラフを反転し、曲線上の
+$x\mapsto-x$ で戻せる。これは四頂点の集合を保ち、$s_e(d)s_u(m)$ の
+直線も保つ。交代分解とその双対の完全性から $M$ は極大Cohen--Macaulayで、
+系\ref{cor:gerbe}のスカラー性から直既約である。実際、任意の自己準同型は
+適当なスカラーを加えると可逆になる。従って安定圏での双対性は $M$ を
+二次元単純加群に送る。正次数の拡大は極大Cohen--Macaulay加群の安定圏で
+シフトへの射として計算できる。対応する有限次元代数は滑らかな場合は
+半単純、特異な場合は $M_2(\CC[h]/(h^2))$ である
+\cite[Prop.~3.5]{MUW}。後者で森田同値を施すと単純加群の分解は
+$h$ 倍の繰り返しである。一段の平行移動が一次生成元を与え、その反復が
+各次数の基底となる。双対性は積の順序を反転するが一生成元の結論は同じである。
+次数零は上記のスカラー性による。
+\end{proof}
+
+\section{検証範囲と次の問題}
+\noindent
+\textbf{有限体上の整合性検査。}
+\texttt{python3 research/pencil\_check.py}（Python 3.9以上、標準ライブラリのみ）で
+$\mathbb F_{53}$ 上の $y^2=x^3-x$、$e=(2,18)$、$t=(43,21)$ を検算できる。
+$L$ の基底を $1,x,y,x^2$ とし、グラフでの評価と四頂点での対角評価から
+$K,R$ を得る。各頂点は和を固定した割線の共通点として求める。
+$M_a$ の基底は $a\ne o$ のとき $1,(y+y_a)/(x-x_a)$、
+$a=o$ のとき $1,x$ とする。$M_{-z}M_z$ の積を $L$ に戻す倍率は
+$z\ne o$ のとき $x-x_z$ である。分岐では第二変数を不変ベクトル場
+$2y\partial_x+(3x^2-1)\partial_y$ で動かして連立一次式を解く。
+
+全40有理点の内訳は通常32、微分を要する4、他方の表示に移る4である。
+得られる中心直線は22本であり、各点で次数3の中心性を検査する。
+さらに第一行列を固定し、$AB=BA=\lambda f1_2$ を $B,\lambda$ の
+線形方程式として解く。解が一次元で非零解の $\lambda$ は非零であり、
+第二行列の可換行列式が $z^*$ のものと比例することを確認する。
+横断方向 $g$ への式 $B\,\delta A+\delta B\,A=g1_2$ も調べる。
+分岐四点では斉次解空間が八次元で非斉次解がなく、残りの36点では
+斉次解空間が七次元で非斉次解がある。
+この検算は符号と添字の例示であり、標数零の証明も正標数での一般定理も
+有限体の試験だけからは従わない。
+
+\smallskip\noindent
+\textbf{範囲と再開点。}
+このノートは固定した $(E,e)$ に対する外部入力で、分類本体の独立な
+証明義務を置き換えない。前提は冒頭の文献と各証明中に示した。
+原点や偏極の自明化を忘れて楕円曲線自体を動かす際の普遍対象の降下、
+$e$ が位数4のときに
+$2z=2z^*=o$ となる例外、楕円曲線自体の退化は別問題である。
+次に、偏極だけを指定した族で系\ref{cor:gerbe}の普遍行列対が降下する条件を調べる。
+本文の論証は研究段階であり、外部査読、形式検証および網羅的な優先権調査は未了である。
+組版はリポジトリ直下で \texttt{latexmk research/pencil.tex} とする。
+
+\begin{thebibliography}{99}
+\bibitem{AZ} M. Artin and J.~J. Zhang,
+\href{https://doi.org/10.1006/aima.1994.1087}{Noncommutative projective schemes},
+Adv. Math. 109 (1994), 228--287.
+\bibitem{SS} S.~P. Smith and J.~T. Stafford,
+\href{https://sites.math.washington.edu/~smith/Research/spsjts-compos.pdf}{Regularity of the four dimensional Sklyanin algebra},
+Compositio Math. 83 (1992), §§0, 2--5.
+\bibitem{LS} T. Levasseur and S.~P. Smith,
+\href{https://doi.org/10.24033/bsmf.2200}{Modules over the 4-dimensional Sklyanin algebra},
+Bull. Soc. Math. France 121 (1993), §§1, 3, 6.
+\bibitem{StV} J.~T. Stafford and M. Van den Bergh,
+Noncommutative curves and noncommutative surfaces, \arx{math/9910082}.
+\bibitem{V} M. Van den Bergh, Non-commutative quadrics, \arx{0807.3753}.
+\bibitem{SV} S.~P. Smith and M. Van den Bergh,
+Non-commutative quadric surfaces, \arx{1108.1552}.
+\bibitem{DL} K. De Laet, On the center of 3-dimensional and 4-dimensional
+Sklyanin algebras, \arx{1612.06158}.
+\bibitem{RSS} D. Rogalski, S.~J. Sierra and J.~T. Stafford,
+Some noncommutative minimal surfaces, \arx{1807.09889}.
+\bibitem{MU} I. Mori and K. Ueyama,
+\href{https://ems.press/content/serial-article-files/30862}{A categorical characterization of quantum projective spaces},
+J. Noncommut. Geom. 15 (2021).
+\bibitem{MN} I. Mori and A. Nyman, A categorical characterization of
+quantum projective Z-spaces, \arx{2307.15253}.
+\bibitem{MUW} I. Mori, K. Ueyama and W. Wu,
+Irreducible noncommutative quadrics, \arx{2606.24606}.
+\bibitem{Sm} S.~P. Smith, The four-dimensional Sklyanin algebras revisited,
+\arx{2610.25541}.
+\end{thebibliography}
+\end{document}
