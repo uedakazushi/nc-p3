@@ -8,13 +8,14 @@ import argparse
 from dataclasses import dataclass
 from itertools import combinations, product
 import json
+from pathlib import Path
 
 from flint import nmod_mat
 import sympy as sp
 
 from component_charts import tangent_and_orbit
-from finite_rank_recognition import (maximal_minors, minor_cokernel, overlap_dimension,
-                                     recognize, reflection_ranks, sparse)
+from finite_rank_recognition import (finite_edge_by_minors, maximal_minors, minor_cokernel,
+                                     overlap_dimension, recognize, reflection_ranks, sparse)
 from indexed_comparison import ASWindow, primitive
 
 CYCLIC = ((1, 2), (2, 0), (0, 1))
@@ -227,6 +228,78 @@ def marked_triple(w):
     return result, g, h, alpha
 
 
+def failed_socles(d, e, f):
+    """Count geometric one-dimensional ideals ks with rank m_(F s) less than three.
+
+    f is the map from the first unit complement to the second. The routine
+    works with arbitrary rational forms, including nonsplit and nonreduced
+    algebras. All rank and gcd tests are in characteristic zero.
+    """
+    matrices = d.matrices()
+    gram = sp.Matrix(4, 4, lambda i, j: (matrices[i]*matrices[j]).trace())
+    radical = gram.nullspace()
+    if radical:
+        stacked = sp.Matrix.vstack(*[linear_combination(matrices, x) for x in radical])
+        socle = sp.Matrix.hstack(*stacked.nullspace())
+    else:
+        socle = sp.eye(4)
+    r = socle.cols
+    assert r == gram.rank()
+    pivots = list(socle.T.rref()[1])
+    back = socle[pivots, :].inv()
+    z = sp.Symbol('z')
+    for h in range(r*(r-1)+1):
+        m = matrices[1]+h*matrices[2]+h*h*matrices[3]
+        c = back*(m*socle)[pivots, :]
+        assert m*socle == socle*c
+        chi = sp.Poly(c.charpoly(z).as_expr(), z, domain=sp.QQ)
+        if chi.is_sqf:
+            break
+    else:
+        raise ArithmeticError('Could not separate the socle lines')
+    directions = f*socle[1:, :]*(z*sp.eye(r)-c).adjugate()
+    op = e.matrices()[1:]
+    for j in range(r):
+        a = linear_combination(op, directions[:, j])
+        if not any(a):
+            continue
+        for minor in a.adjugate():
+            chi = chi.gcd(sp.Poly(minor, z, domain=sp.QQ))
+            if chi.degree() == 0:
+                return 0
+    return chi.degree()
+
+
+def recognize_triple(triple):
+    """All-degree test. Report memberships only when all edges are finite."""
+    triple.u.validate()
+    triple.v.validate()
+    if triple.t.shape != (3, 3) or not triple.t.det():
+        raise ValueError('The connecting matrix must be invertible')
+    bad = [failed_socles(triple.u, triple.v, triple.t.inv()),
+           failed_socles(triple.v, triple.u, triple.dagger().inv())]
+    if any(bad):
+        return dict(regular=False, failed_socles=bad, finite=False)
+    r = triple.edge()
+    if not finite_edge_by_minors([sparse(r[:, i]) for i in range(6)]):
+        return dict(regular=True, failed_socles=bad, finite=False)
+    ranks = reflection_ranks(r)
+    if ranks not in ((0, 0), (8, 8), (6, 8), (8, 6), (6, 6)):
+        raise ArithmeticError('Unexpected axis ranks for a finite marked triple')
+    components = [] if 6 in ranks else ['B', 'W'] if ranks == (8, 8) else ['B']
+    return dict(regular=bool(components), failed_socles=bad, finite=True,
+                axis_ranks=list(ranks), components=components)
+
+
+def load_marked(path):
+    """Input in opposite-symmetric frames with the chosen mark at (e0,e0)."""
+    data = json.loads(path.read_text())
+    if (not isinstance(data, list) or len(data) != 256 or
+            not all(type(x) in (int, str) for x in data)):
+        raise ValueError('Expected 256 integers or rational strings')
+    return marked_triple(sp.Matrix(16, 16, list(map(sp.Rational, data))))[0]
+
+
 def _residue(c, modulus):
     return int(c.p)*pow(int(c.q), -1, modulus) % modulus
 
@@ -297,11 +370,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--sample', action='store_true', help='export the rational witness')
     mode.add_argument('--parameters', nargs=14, help='construct a tensor from 14 rational inputs')
+    mode.add_argument('--window', type=Path,
+                      help='test a symmetric marked tensor at (e0, e0) in JSON format')
+    parser.add_argument('--check', action='store_true', help='test the parameters for AS regularity')
     args = parser.parse_args()
-    if args.sample or args.parameters:
+    if args.sample or args.parameters or args.window or args.check:
         try:
-            print(json.dumps(primitive(chart(args.parameters or SAMPLE).tensor())))
-        except (TypeError, ValueError, ZeroDivisionError) as exc:
+            triple = load_marked(args.window) if args.window else chart(args.parameters or SAMPLE)
+            if args.window or args.check:
+                print(json.dumps(recognize_triple(triple)))
+            else:
+                print(json.dumps(primitive(triple.tensor())))
+        except (OSError, TypeError, ValueError, ZeroDivisionError) as exc:
             parser.error(str(exc))
     else:
         verify()
