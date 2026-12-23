@@ -39,3 +39,5 @@ python3 computations/verify_cyclic_five_double_point_as.py
 python3 computations/verify_cyclic_five_classes.py --recognize
 python3 -m unittest discover -s tests -p 'test_cyclic_five.py'
 ```
+
+[位数7と8の検算](symmetric-high-orders.md)では、ここで得た位数5の全ての型についても通常表示の中山位数を調べる。
