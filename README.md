@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-23 / 数学版2745・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-24 / 数学版2745・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
@@ -24,11 +24,11 @@ python3 scripts/research_context.py task as4-component-complement
 
 標数零の代数閉体上の、標準14641型の四次元 quadratic Koszul 左右AS正則 indexed \(\mathbb Z\)-代数を、**添字保持同型**で完全分類します。一般対象に domain・noetherian・PBW・CY を追加仮定しません。
 
-全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証・消去を要しない同型判定の標本](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[Walshの移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
+全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証と無消去判定例](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[Walshの移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
 
-完全分類を目標とし、途中公表は行いません。
+完全分類まで途中公表は行いません。
 
-[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[無標識アーベル圏からの二つの二次曲面束の復元と分類、ヘリックス](research/pencil.tex)。像の閉包、成分、全AS点を区別します。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
+[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[位数4を含む二束と全同値](research/pencil.tex)・[独立稿 v1.0　純平方・負の圏同値と点](papers/elliptic-equivalences.tex)。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 

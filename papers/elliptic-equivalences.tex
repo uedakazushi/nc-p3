@@ -1,0 +1,670 @@
+% !TeX program = lualatex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{prop}[thm]{命題}
+\renewcommand{\proofname}{証明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\qgr}{\operatorname{qgr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setlength{\emergencystretch}{2em}
+\title{非可換射影三空間の標準列の剛性と楕円四次曲線\\
+\large 純平方成分の全域と負成分の二つの法方向}
+\author{}
+\date{2026年12月24日\quad 研究草稿 v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準型の右NoetherianなAS正則 $\ZZ$-整域について、無標識の線形アーベル圏から
+標準列を一斉移動まで復元する。通常の次数付き環での上山の証明を、次数1の
+シフト関手を使わずに移す。主稿の添字保持分類を入力に、純平方成分では境界を
+含めて圏同値と添字保持同型が一致することを示す。負成分の滑らかな楕円四次の
+軌跡では、二つの正規二次式から同じ剛性定理を適用できる。一般に添字の起点を
+忘れる写像は二対一であり、圏同値類の関数体は四変数の純超越拡大である。
+追加の二母数を切断の乗法核にある二本の直線として記述する。
+\end{abstract}
+
+\section{同型問題と先行研究}
+基礎体は $\CC$、圏同値は共変な $\CC$ 線形アーベル圏同値とする。
+指定された構造層、シフト、例外列を仮定しない。導来圏を使うのは
+このアーベル圏同値の不変量を抽出するためである。
+
+上山 \cite[§§3--4]{U} は通常の連結次数付き環に対し、階数一の捩れなし対象の
+モナドと自己Euler標数から標準列を認識した。森・Nyman
+\cite[Lem.~6.10, Thm.~6.11]{MN} は右連接なASF$^{++}$正則
+$\ZZ$-代数に対し生成とヘリックスを調べている。以下では標準14641型の
+左右Koszul解消、AS双対性、右Noether性、零因子の不在だけから必要な双対性を
+四項で確かめる。上山の次数の比較はそのまま使えるが、次数の正規化、
+切断加群の射影次元と負側の消滅には別の議論を与える。
+特に最小周期2の負成分を一周期の環に置き換えずに扱える。
+同じ一般化の先行例を網羅したとの主張はしない。
+
+主稿 \cite{N} から使う結果は各所で節ファイルとラベルを示す。
+第\ref{sec:rigidity}節の剛性自体には十七成分の分類を用いない。
+第\ref{sec:pure}節ではSklyanin型の安定域の分類を確認し、純平方成分の
+非閉軌道まで扱う。二つの二次曲面束、同値関手の合成と点による別証は
+\cite{P} に置く。第\ref{sec:negative}節以下で負成分を扱う。
+
+\section{一斉移動までの剛性}\label{sec:rigidity}
+$A$ を主稿の標準14641型の二次Koszul左右AS正則 $\ZZ$-代数とする。
+具体的には $A_{ij}=0$ ($j<i$)、$A_{ii}=\CC$、$A_{i,i+1}$ が生成し、
+$e_i A$ の単純商 $k_i$ の最小右解消は位置 $i,\ldots,i+4$ の
+自由加群を順に $1,4,6,4,1$ 個使う。双対は左単純 $k_{i+4}$ の解消で
+あり、左右交換しても同様とする。$\dim A_{ij}=\binom{j-i+3}{3}$ ($j\ge i$) である。
+整域とは合成可能な二つの非零斉次元の積が非零という意味である。
+各 $e_i A$ がNoetherianであるとき、有限生成右加群の圏 $\gr A$ の
+有限次元対象による商を $\cC=\qgr A$ と書き、$P_i=\pi e_i A$、
+$\OO(a)=P_{-a}$ と置く。これは対象の記号である。
+
+\begin{thm}\label{th:rigidity}
+$A,A'$ はこの型の右Noetherian整域とする。任意の同値
+$F:\qgr A\to\qgr A'$ は唯一の整数 $c$ に対し $F(P_i)\simeq P'_{i-c}$
+を全 $i$ で満たす。自然同型を除いた全同値は、各 $c$ に対する
+\[
+ (A_{ij})\xrightarrow{\sim}(A'_{i-c,j-c})
+\]
+の添字保持同型を、各矢空間での独立なスカラーで割ったものに一致する。
+\end{thm}
+
+\begin{lem}\label{lem:duality}
+$\Hom(P_i,P_j)=A_{ji}$ であり、正次数の拡大は次数3以外で消え、
+$\dim\Ext^3(P_i,P_j)=\dim A_{i+4,j}$ となる。任意の $Y\in D^b(\cC)$ に対し
+合成は完全対
+\[
+ \Hom(P_i,Y[k])\otimes\Hom(Y[k],P_{i+4}[3])
+ \longrightarrow\Ext^3(P_i,P_{i+4})\simeq\CC
+\]
+を与える。$Y\in\cC$ なら $i\gg0$ で $\Ext^{>0}(P_i,Y)=0$ であり、
+$Y=\pi M$ に対し $M_i\to\Hom(P_i,Y)$ はこの範囲で同型となる。
+\end{lem}
+\begin{proof}
+有限生成加群には有限階の極小自由解消がある。各段で右Noether性を使い、
+左単純との $\Tor$ を左解消でも計算すれば長さは4以下である。
+高い切断上で有限図式の射と等式を同時に表し、有限次元のホモロジーを
+切り捨てると、Yoneda拡大とその同一視から
+\[
+ \Ext^k_{\cC}(\pi M,\pi N)
+   =\varinjlim_m\Ext^k_{\gr A}(M_{\ge m},N)
+\]
+を得る。右辺では第一変数の最小解消の生成位置が $m$ 以上なので
+$N$ も同時に切れる（\cite[第6節]{P}）。
+有限次元 $T$ に対して $\Ext^k_{\gr A}(T,e_j A)$ は $k=4$ のみで、
+次元は $\dim T_{j-4}$ である。これは単純のAS双対性と組成列による。
+$T=e_i A/(e_i A)_{\ge m}$ に適用すれば次数3の遷移は十分先で同型となり、
+最初の公式を得る。任意の $M$ について有限自由解消にこの公式を使うと、
+$i\gg0$ で各項の高次が消えて第 $i$ 成分の複体を得るので最後の主張も従う。
+
+$P_i,\ldots,P_{i+3}$ は生成する。実際、単純の解消を射影化すると、
+連続四項から前後一項ずつを作れ、有限自由解消から任意の対象を作れる。
+上の対をこの四項と全シフトで検査すると、両因子とも $Y=P_i,k=0$
+のほかは零で、この場合は恒等射との積である。長完全列により全対象に延びる。
+\end{proof}
+
+$K_0$ は任意の連続四項を基底とする。生成性は解消で従い、
+Euler行列は三角で対角が1である。$C(n)=\binom{n+3}{3}$ を多項式とし
+\[
+ \chi(\OO(a),\OO(b))=C(b-a),\qquad
+ [Y]=\sum n_a[\OO(a)],\qquad r(Y)=\sum n_a,\quad d(Y)=\sum a n_a
+\]
+と書く。$Y$ のHilbert多項式 $\sum n_a C(m+a)$ の上二係数で
+$r,d$ は一意に決まり、対象では $r\ge0$、$r=0$ なら $d\ge0$、
+多項式が零なら対象も零である。数値作用素 $T$ を
+$\chi(x,y)=-\chi(y,T x)$ で定めると $T[P_i]=[P_{i+4}]$ であるから
+\[
+ [n^3]\chi(Y,T^{-n}Y)=4^3 r(Y)^2/6 .
+\]
+従って圏同値は階数と、階数零の非零部分対象を持たないという性質（捩れなし性）を保つ。
+整域性から各 $P_i$ は捩れなしである。実際、その非零部分対象は高い切断で
+一つの非零斉次元を含み、それが生成する自由加群の像を含む。
+
+\begin{lem}[シフトを使わないモナド]\label{lem:monad}
+標準対象を同じ仮定を満たす別の圏から同値で移したものを $Y$ とする。
+有限直和 $U,V,W$（各項は $\OO(a)$）と完全列
+\[
+ 0\to U\to K\to Y\to0,\qquad 0\to K\to V\to W\to0
+\]
+が存在する。
+\end{lem}
+\begin{proof}
+$Y=F(P_i)$ とし $Z_j=F^{-1}P'_j$ とする。補題\ref{lem:duality}は
+$Z_j$ にも成り立つので、二回の双対で
+\[
+ \Ext^1(Z_{j-4},P_i)\simeq\Ext^2(P_i,Z_j)^\vee
+ \simeq\Ext^1(Z_j,P_{i+4}).
+\]
+従って $j=r-4n$、$0\le r<4$ とおくと
+$\Ext^1(Z_j,P_i)\simeq\Ext^2(P_{i+4n-4},Z_r)^\vee$ は $n\gg0$ で消える。
+正側の消滅も同補題による。以下、到着側でプライムを省き、
+$H^k_* Q=\bigoplus_j\Ext^k(P_j,Q)$ と書く。
+$H^1_*Y$ の有限斉次基底を拡大類とする
+$0\to Y\to Q\to W\to0$ を取る。対応する直和因子の包含が基底へ写るので
+$H^1_*Q=0$ である。
+
+$Y$ は捩れなし階数一ゆえ、非零射 $\OO(a)\to Y$ は単射である。
+像の階数が正で核の階数が零だからである。余核から $a\le d(Y)$ となる。
+従って $H^0_*Y$ は下に有界であり、$H^0_*Q$ もそうである。
+高い切断で代表加群と一致するから $H^0_*Q$ は有限生成で、射影化は $Q$ となる。
+この加群の有限極小自由解消を射影化し、最初の核を $U$、自由項を $V$ とする。
+各核の $H^0_*$ は左完全性と $H^0_*P_i=e_i A$ により元の加群の対応する核である。
+各段で切断は全射だから $H^1_*U=H^2_*U=0$ で、以後の核も同様である。
+もし解消長が2以上なら、最後の短完全列は
+$0\to V_d\to V_{d-1}\to U'\to0$ と書け、$H^2_*U'=0$ である。
+補題\ref{lem:duality}により $\Ext^1(U',V_d)=0$ で分裂し、切断を取ると
+極小性に反する。よって $U$ は標準対象の和である。$Y\subset Q$ の
+$V$ における逆像が求める $K$ となる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:rigidity}の証明]
+$U,V,W$ の次数の多重集合を順に $(a_i),(b_j),(c_l)$ とし、
+$\Lambda=\{a_i\}\sqcup\{c_l\}\sqcup\{d(Y)\}$ とする。
+$\Lambda$ と $(b_j)$ は個数と総和が等しい。上山
+\cite[Props.~4.2, 4.4]{U} の比較を記す。$V$ の次数上位 $s$ 項の和と
+$0\subset U\subset K\subset V$ を交わらせる。得られる商は $U,Y,W$ の部分対象である。
+さらに $U,W$ の各直和因子で濾過すると、非零商はそれぞれ階数一で次数は
+その因子の次数以下である。$Y$ の非零部分対象でも同じ評価が成り立つ。
+非零商はちょうど $s$ 個なので、$(b_j)$ の上位 $s$ 項の和は
+$\Lambda$ の上位 $s$ 項の和以下である。一方、$C$ の奇数次の項を
+打ち消すと
+\[
+ 1=\chi(Y,Y)=1+2\left(\sum b_j^2-\sum_{\lambda\in\Lambda}\lambda^2\right).
+\]
+最初の等号は同値による。二乗の狭義凸性と優越順序の等号条件から
+$V\simeq U\oplus W\oplus\OO(d(Y))$ となる。
+二つの完全列に $\Hom(\OO(d(Y)),-)$ を施せば
+$\dim\Hom(\OO(d(Y)),Y)\ge1$ である。非零射は単射で、余核は
+Hilbert多項式が零だから同型である。
+
+逆同値にも適用し、非零射で定まる全順序を使えば標準列の対応は一斉移動である。
+合成によって $\Hom(P_j,P_i)=A_{ij}$ から添字付き同型を得る。逆は加群の移送である。
+隣接射でのスカラーの差は各 $P_i$ の同一視を順次取り直して消せる。
+このとき自然同型は全圏へ一意に延びる。実際、$H^0_*$ を取ると全ての射は
+次数付き加群の射になり、高い切断で元の対象と射を回収できる。
+\end{proof}
+
+\section{純平方成分の境界までの分類}\label{sec:pure}
+\begin{thm}\label{th:pure}
+純平方成分 $\cN=R(2,2)$ の全AS点 $A,A'$ について
+\[
+ \qgr A\simeq\qgr A'\quad\Longleftrightarrow\quad A\simeq_{\mathrm{ind}} A'.
+\]
+特に閉軌道への特殊化だけでは圏同値にならない。安定域では
+原点付き楕円曲線と非零点 $(E,t)$ の群同型類、同値な言い方で
+滑らかな $(2,2)$ 曲線の $\operatorname{PGL}_2^2$ 軌道が分類する。
+非可換量子閉軌道の各ファイバーでは閉軌道を含む五類、
+可換閉軌道のファイバーでは十七類がそれぞれ異なる圏を与える。
+\end{thm}
+\begin{proof}
+主稿の \path{sections/central_pbw_components.tex}、
+\path{thm:pure-square-full-as-classification} と
+\path{sections/sklyanin_four_boundary.tex}、
+\path{thm:sk-four-stable} を使う。全点で周期1であり、閉軌道は安定な
+楕円表示か、可換を含む量子多項式表示である。前者は $2e=t\ne0$ であり、
+\cite[第5節]{P} により二つの中心正則元で割ると楕円曲線の捩れ切断環になる。
+切断環はNoetherian整域で、中心正則元を戻してもこの性質は保たれる。
+後者は可逆な係数による交換関係を持つ反復歪多項式環なので同様である。
+
+非閉AS点では同じファイバーの閉軌道は量子型である。
+四テンソルのアフィン錐で $\mathrm{SL}_4^4$ を作用させ、
+Hilbert--Mumford の閉軌道への退化定理 \cite{HM} により基底変更後に一つの余指標で
+その閉代表へ移す。半安定性により極限は零でない。
+矢の整数重みを四周期に繰り返し、経路では重みを加える。
+最低重みを初期形とする減少濾過を取る。隣接関係は最高テンソルの縮約像であり、
+極限でも各階数が6のため初期関係は閉代表の六関係そのものである。
+従って閉代表から随伴次数代数へ全射がある。両者の全経路次元が
+$\binom{j-i+3}{3}$ で一致するので同型である。
+初期形の積は消えず、右部分加群の初期加群の有限斉次生成元を持ち上げれば、
+両端固定の経路に現れる重みは有限個なので生成が従う。左側も同様である。
+ここで余指標が次数1のシフトと可換である必要はない。
+
+定理\ref{th:rigidity}と周期1から主張を得る。各ファイバーの個数は上記の主稿の
+分類から従う。安定域の二射影への書き換え、位数4を含む同値関手の明示式は
+\cite[第5節、全安定域での分類と全同値の合成]{P} による。
+\end{proof}
+
+\section{負成分における圏同値と添字の移動}\label{sec:negative}
+負成分 $\cC_-$ のうち点グラフが一次元で純部分が滑らかな楕円四次曲線 $E$
+であるAS点を扱う。これを $\mathcal U$ とする。
+これは一般点を含む（主稿 \path{sections/rectangle_component_point_geometry.tex} の
+\path{thm:negative-component-elliptic-graph}）。
+点列に従って全ての曲線を一つの $E$ で表示し、各位置の偏極を $L_i$ とする。
+$L_{[i,j)}=\bigotimes_{i\le a<j} L_a$ と置き、
+$D_{ij}=H^0(E,L_{[i,j)})$ ($i\le j$) を全切断代数とする。
+
+\begin{lem}\label{lem:noeth}
+$\mathcal U$ の各 $A$ は両側Noetherian整域である。
+\end{lem}
+\begin{proof}
+主稿 \path{sections/normal_shift_proper.tex} の
+\path{thm:negative-normal-shifts}、\path{cor:negative-normal-quartic}、
+\path{sections/quartic_normal_transport.tex} の
+\path{lem:quartic-normal-switch}、\path{cor:quartic-normal-graded} によると、
+$A\to D$ は全射で、二つの異なる正規二次式の列 $x_i^0,x_i^1$ を
+順に割った商である。いずれの順でも左右正則である。
+各列について $x_i v=g_i(v)x_{i+1}$、$g_i:A_{i+2,i+3}\to A_{i,i+1}$
+は同型である。二段目でも一次空間は変わらない。
+
+$D$ は整曲線の切断からなるので整域である。$e_iD$ の右部分加群の
+各切断の零点イデアルの和は $E$ 上有限個の切断で生成される。
+これらの切断の位置を $j_\nu$ とすると、対応する
+$\bigoplus_\nu L_{[i,j_\nu)}^{-1}\to\OO_E$ の核を $L_{[i,m)}$ で捩った
+$H^1$ は $m\gg0$ で消える。実際、固定束を直線束の逐次拡大に分解して
+次数を見ればよい。従って全ての高い位置で選んだ切断だけで右生成できる。
+左側も同じである。
+
+一段の商 $B=A/(x)$ からの持上げを記す。正規性と正則性により
+$X_j^n=x_jx_{j+2}\cdots x_{j+2n-2}$ を通した交換は各経路空間の同型となる。
+実際、矢を移して得た線形写像の積は右消去により関係式を保ち、
+全射で逆方向にも交換できる。$x_{j+2}$ は $x_j$ に移るので
+商上にも同型を誘導する。特に
+$(x)^n_{i,j+2n}=A_{ij}X_j^n$ であり、二元の最高可除次数における係数の積は
+片方をこの同型で移した $B$ の積である。よって整域性が戻る。
+
+右部分加群 $I\subset e_i A$ について
+\[
+ (I_n)_j=\{\bar a\in B_{ij}\mid a\in A_{ij},\ aX_j^n\in I\}
+\]
+と置く。交換同型により $I_n$ は右部分加群であり、右端にもう一本掛けると
+$I_n\subset I_{n+1}$ となる。$B$ 上で停止するまでの各段で有限生成元を
+$aX_j^n\in I$ に持ち上げる。停止以後は末尾に必要な本数を掛ければよい。
+これらの右倍を引いて可除次数を上げれば、終点固定で有限回で終わる。
+左側も同様であり、二度適用して結論を得る。
+\end{proof}
+
+\begin{thm}\label{th:negative}
+$\mathcal U$ 内の二点の圏が同値であるための必要十分条件は、第一辺が
+相手の第一辺または第二辺と二つの文字空間の独立な基底変更で一致することである。
+一般の圏同値類はちょうど二つの添字保持同型類からなる。
+$\mathcal U$ のどの圏も純平方成分のAS点の圏とは同値にならない。
+\end{thm}
+\begin{proof}
+補題\ref{lem:noeth}と定理\ref{th:rigidity}により起点を忘れた同型を調べればよい。
+正規列が二移動同型を与え、主稿 \path{sections/universal_edge_extension.tex}
+の \path{thm:universal-edge-extension} で指定した一辺の射影同型が一意に
+全体へ延びる。一般最小周期は2である
+（\path{sections/rectangle_component_point_geometry.tex} の
+\path{cor:negative-component-period}）。
+純平方成分の非交叉は主稿 \path{sections/component_nerve.tex} の交叉表による。
+実際、純平方成分の全点の周期が1なので、移動後にこの成分の点に同型なら
+移動前からその点に添字保持同型となる。
+\end{proof}
+
+\subsection{四つの有理座標}
+\begin{thm}\label{th:rational}
+負成分の一般の圏同値類の有理商は四次元の有理多様体である。
+この商での関数体を次の四元が生成する。
+\end{thm}
+\begin{proof}
+主稿 \path{sections/negative_pairing_unmarked_quotient.tex}、
+\path{thm:negative-pairing-unmarked-quotient} の座標
+$(z,[a:b:c:d])$ を用いる。$p=a+d,r=zb+c,q=a-d,t=zb-c$ とする。
+ここでの $t$ は楕円曲線の点を表さない。$z(z^2-1)(ad-bc)qt\ne0$
+かつ同定理の正則開集合に制限する。指定始点の同型群のうち独立な二符号と
+$z$ の反転を先に除くと、残る体は
+\[
+ \CC(Z,x,u,v),\quad
+ Z=(z+1)^2/z,\quad x=r/((z+1)p),\quad u=q^2/p^2,\quad v=t^2/(zp^2)
+\]
+である。残る生成元 $B$ と、今回さらに割る一位置移動 $J$ は $Z$ を保ち
+\[
+ \begin{aligned}
+ B:\ &(x,u,v)\mapsto(b(x),b'(x)v,b'(x)u),&
+ b(x)&=-\frac{1+2x}{2+Zx},\\
+ J:\ &(x,u,v)\mapsto(j(x),-j'(x)v,-j'(x)u),&
+ j(x)&=\frac1{Zx}.
+ \end{aligned}
+\]
+実際、上記主稿の $J(p,r,q,t)=(r,zp,-t,zq)$ を代入すればよい。
+$G=\langle b,j\rangle$ は四元群であり、二つの変換も可換な対合である。
+$\epsilon_+$ は $b,j$ 上で順に $1,-1$、$\epsilon_-$ は $-1,1$ を取る指標とし、
+\[
+ I=\sum_{g\in G}g(x),\qquad I_\pm=\sum_{g\in G}\epsilon_\pm(g)g(x)
+\]
+と置く。すると求める四元は
+\[
+            Z,\qquad I,\qquad I'I_+(u+v),\qquad I'I_-(u-v)
+\]
+である。実際 $u\pm v$ は $\epsilon_\pm(g)g'(x)$ 倍され、
+$I'(g(x))g'(x)=I'(x)$ が成り立つ。四つの分数一次式の極は
+$\infty,-2/Z,0,-1/2$ と相異なる。従って $I_\pm$ は非零で、$I$ は次数4である。
+$x$ を戻せば元の体を得るので、四元が張る体の上の次数は高々4、
+$G$ の作用によりちょうど4である。これで生成性と独立性が従う。
+定理\ref{th:negative}よりこの体が求めるものとなる。
+特殊点を含む判定には上記の有理式を使わず二辺を直接比較する。
+\end{proof}
+
+\section{二つの追加母数の幾何学的意味}\label{sec:lines}
+$E$ 上の次数4の直線束を $L,M$ とし、加法記法を使う。
+$J_E=\Pic^0 E$、$T=\{\delta\in J_E:2\delta=M-L\}$ と置く。
+原点を選び $L,M$ の因子和を $l,m$ とする。
+$2b=l$ の各 $b$ について $[2]^{-1}(b)$ を零因子とする切断の直線を
+$V_b\subset H^0(L)$ とし、$2c=m$ に対し $V'_c\subset H^0(M)$ を同様に定める。
+\[
+ K_\delta=\ker\left(\bigoplus_{2b=l} V_b\otimes V'_{b+\delta}
+          \longrightarrow H^0(L+M)\right).
+\]
+添字 $b,c$ は原点を変えると同時に同じ量だけ動き、差 $\delta$ は変わらない。
+主稿 \path{sections/elliptic_quartic_klein_cover.tex}、
+\path{thm:elliptic-quartic-klein-descent} によりこれらは乗法核の二捩れ群に
+関する四つの二次元成分である。実際 $[2]$ の指標分解で両切断空間は
+各指標を一度ずつ含み、積の行先には各指標が二度ずつ現れる。
+具体的には $V_b$ は $[2]^*\OO_E([b])$ の引き戻し切断であり、
+$b$ を二捩れだけ変えると降下の指標が対応する二捩れ指標だけ変わる。
+第二因子にも同じ対応を使うので、積の指標は $c-b$ で指定できる。
+
+\begin{thm}\label{th:lines}
+負成分の一般の添字保持同型類は、曲線の同型による次のデータの同型類と
+双有理に対応する。
+\[
+ (E,L,M,\ \Delta=\{\delta,\delta+h\}\subset T,
+      (\ell_\gamma\subset K_\gamma)_{\gamma\in\Delta}),
+ \qquad 0\ne h\in J_E[2],\quad \dim\ell_\gamma=1 .
+\]
+$L,M$ の順序を保ち、$\Delta$ の順序は付けない。
+復元式は
+\[
+ R=\bigoplus_{\gamma\notin\Delta}K_\gamma
+       \ \oplus\bigoplus_{\gamma\in\Delta}\ell_\gamma .                 \tag{1}
+\]
+圏同値ではさらに
+$(L,M,\Delta,\ell_\gamma)\mapsto(M,L,-\Delta,\ell_\gamma^{\,t})$
+で割る。ここで上付き $t$ は二因子の交換である。
+\end{thm}
+\begin{proof}
+一般の点グラフの孤立長は4なので、上記の四元群定理が適用できる。
+関係次元の組は $0222$ または $2211$ の置換で、前者は同ファイルの
+\path{thm:elliptic-missing-pure-square} により純平方成分に入ってしまう。
+従って (1) の表示が必要である。曲線と二つの偏極は点グラフの両射影の制限である。
+データの同型は完全線形系を通して射影同型を与えるので、
+一辺への制限の全単射性から、データが同じなら添字保持同型である。
+
+十分一般のデータの実現も確認する。原点を取り直して $L=4[o]$ とし、
+$\Delta$ の一元を選ぶ。非零二捩れ $h$ を持つ楕円曲線の母空間は
+Legendre族で覆われ既約である。その上で $\delta$ を動かし
+$M=L+2\delta$ と置くと、二次元の既約な基底上で二本の射影直線が独立に動く。
+これは一般の曲線での有限な選択を除いて全データを覆う。
+従ってデータの同型類の有理商は既約四次元である。
+一方、負成分の一般商も四次元である。上の抽出は代数的である。実際、
+滑らかな曲線と四つの孤立点が分離する開集合上で相対的な曲線を取り、
+有限エタール局所で原点と半点を選べば、乗法核と交わりは一定階数の核である。
+よって有理商の間に一般に単射な有理写像を得る。次元と標数零より双有理である。
+任意の特殊な二直線の選択にAS性を主張してはいない。
+
+一般の次の辺は転置と射影同型である。実際、主稿の
+\path{thm:negative-component-elliptic-graph} の証明末尾の両対称表示で、
+捻り前の次辺は転置である。捻りによる比
+$\mu(i,j)\mu(j,i)=q(i)q(j)q(i+j)$、$q(i)=\mu(i,i)$ のうち、
+前二因子は基底変換、最後は同一指標の関係の共通倍率である。
+従って $\gamma$ を $-\gamma$ に移して二因子を交換するのが一移動である。
+定理\ref{th:negative}より最後の主張を得る。
+\end{proof}
+
+\begin{cor}[一般の楕円データを固定した商]\label{cor:fiber}
+一般の $(E,L,M,\Delta)$ を固定する。二本の射影直線の積において、
+添字保持同型は $J_E[2]$ の対角作用で割ることに相当する。
+圏同値はさらに一方だけへの $h$ の作用で割ることに相当し、
+この有限群は $(\ZZ/2)^3$ である。
+\end{cor}
+\begin{proof}
+$L\ne M$ のとき、$K_\gamma$ は四座標のうち任意の二座標に同型に射影する。
+実際、二つの積が同じ零因子を持つことはないので、相補二列が独立である。
+よって射影直線上に四つの異なる座標零点がある。
+一般の $M-L$ を固定する原点固定自己同型は自明だから、$(E,L,M)$ を
+保つ自己同型は四捩れ平行移動である。その四座標への作用は両方で
+$b\mapsto b+2a$ であり、射影直線の自己同型は三点の像で決まる。
+従って有効な対角作用はちょうど $J_E[2]$ である。
+
+$2a=l+\delta$ を満たす $a$ を取り、$\iota(x)=a-x$ とする。
+$\iota^*M=L,\ \iota^*L=M$ なので、転置の後に $\iota^*$ で戻せる。
+元の $\gamma$ の四座標には $b\mapsto 2a-b-\gamma=b+\delta-\gamma$
+として作用する。これは第一の直線上では恒等、第二ではちょうど $h$ の作用となる。
+$\delta$ の選び直しは対角作用に吸収される。これで結論が従う。
+\end{proof}
+
+
+\subsection{孤立点を片側だけ観測する場合}
+\begin{prop}\label{prop:four}
+一般の $(E,L,M)$ と第一射影上の四孤立点の集合を固定する。
+このデータを与える負成分の添字保持同型類は一般に四つである。
+両側の四点集合を指定すると、対応を指定しなくても一般に一意である。
+また孤立点の一対を対応ごと指定するだけでも一般に一意である。
+\end{prop}
+\begin{proof}
+固有切断に双対な座標を $x_i,y_i$ とする。第一側の添字を
+$0,1,2,3$ とし、$h$ の加算は $0,1$ と $2,3$ をそれぞれ交換するように取る。
+第二側を並べて、$\Delta$ の二色をそれぞれ次の四単項式で表す。
+\[
+ \begin{array}{cccc}
+ x_0y_2&x_1y_3&x_2y_0&x_3y_1\\
+ x_0y_3&x_1y_2&x_2y_1&x_3y_0
+ \end{array}
+\]
+各行の関係式の最初の二係数の比を順に $s,r$ とすると、最後の二係数の比は
+$f(s),g(r)$ と書ける。任意の二座標への射影が同型なので $f,g$ は分数一次式で、
+零点も極も $0,\infty$ と異なる。
+
+第一側で $x_2=x_3=0$、第二側で $y_0=y_1=0$ とすると他の二色は自動的に消える。
+$\lambda=x_1/x_0,\nu=y_3/y_2$ は $s+\lambda\nu=r\nu+\lambda=0$ を満たす。
+ブロックを交換した二点も同様で、順に
+\[
+ \begin{aligned}
+ A&=(x_1/x_0)^2=sr, & B&=(x_3/x_2)^2=f(s)g(r),\\
+ Y&=(y_3/y_2)^2=s/r, & Z&=(y_1/y_0)^2=f(s)/g(r).
+ \end{aligned}
+\]
+四点は異なり、楕円四次曲線から外れる。実際、二つの固有切断は共通零点を持たない。
+従ってこれらが四孤立点の全てである。一つの対応対を知れば、
+座標の非零な二ブロックの差の集合が $\Delta$ を与え、
+上の二式またはその交換から各関係直線を一意に回収できる。
+
+左四点だけでも二ブロックの分割、従って $h$ が分かる。$\Delta$ の候補は二つである。
+各候補について $r=A/s$ を代入すると $f(s)g(A/s)$ は一般の $A$ で
+次数2の有理式である。相殺を起こす $A$ は有限個しかない。
+従って $A,B$ は独立で、各候補から二解を得る。
+一般の $(E,L,M)$ の自己同型は四捩れ移動のみであり、両位置の添字に
+同じ平行移動を誘導する。非自明な添字の移動はブロックを交換するか、
+各ブロックの座標比を定数倍の逆数にする。従って一般の $A,B$ を保てず、
+残る二捩れ移動は両直線に自明に作用する。このため四解は異なる。
+
+右の集合を加えると、同じ $\Delta$ で $s^2=AY$ であるから、残る可能性は
+$(-s,-r)$ のみである。$f(-s)g(-r)=f(s)g(r)$ は一般に成り立たない。
+実際、成り立てば $f(-s)/f(s)$ は定数であり、零点の条件に反する。
+もう一つの $\Delta$ では右の二ブロックを交換して同じ計算をする。
+解があれば $s'^2=AZ$、$r'=A/s'$ となる。一般の楕円データを固定した
+有理関数体 $\CC(s,r)$ で $AZ$ は $s=0$ に沿って付値1なので非平方である。
+従って共役解 $(-s',-r')$ も同じ両側の四点を与える。
+$A,B$ の独立性から $s',r'$ も独立であり、今の同符号の排除に矛盾する。
+以上は定理\ref{th:lines}の双有理対応の開集合上の計算である。
+除いた低次元集合は四次元の観測データの一般点を支配しない。
+\end{proof}
+
+
+\section{点対象が見る二つの法方向}\label{sec:arrows}
+以下では負成分の一般の点を取る。$p\in E$ の点列を $p_i(p)$ とし、
+対応する右点加群の像を $S_p$ と書く。四つの孤立点にも同様に記号を使う。
+$\pi e_iA$ と区別するため $S$ を使う。$J=\ker(A\to D)$ と置く。
+正規列の交換同型は $p_i$ の引き戻しにより、曲線の自己同型
+\[
+ p_{i+2}(\rho_a p)=(g_i^a)^*p_i(p),\qquad a=0,1
+\]
+を定める。右辺は射影双対の向きである。実際、同型が関係を保ち、
+点グラフの唯一の一次元成分を移すので、位置によらず一つの $\rho_a$ を得る。
+
+\begin{thm}\label{th:ext}
+楕円曲線上で
+\[
+ \dim\Ext^1_{\qgr A}(S_p,S_q)
+  ={\bf1}_{q=p}+{\bf1}_{q=\rho_0 p}+{\bf1}_{q=\rho_1 p}.
+\]
+二つの移動は平行移動で、差は非零二捩れである。一般に三つの行先は全て異なる。
+楕円曲線上の任意の連接層の像と各孤立点との間の拡大は、両方向で全次数にわたり消える。
+\end{thm}
+\begin{proof}
+まず $\qgr D\simeq\operatorname{coh} E$ を確認する。
+$B_0=\OO_E$、$B_{i+1}=B_i\otimes L_i$ とし、層 $Y$ に
+$H^0(Y\otimes B_j)$ の高い切断を対応させる。束の次数が無限大に向かうので
+高い位置で $H^1$ は消え、大域生成される。これは固定した層の直線束による
+濾過と有限長部分で確かめられる。$B_i^{-1}$ は $e_iD$ に対応し、十分大きな
+$i$ の $B_i^{-1}$ の和で任意の層を表示できる。逆に有限表示の行列を
+対応する束の間で取り、その余核を取れば高い位置で加群が戻る。
+射も高い切断の自由表示の間で持ち上げられ、二つの持上げの差は関係を経由する。
+高い位置で零の層射は大域生成により零である。これで同値を得る。
+制限 $\qgr D\to\qgr A$ は高い切断上で射が一致するので完全忠実である。
+
+左 $D$ 加群として $J/J^2$ は二列に対応する和であり、終点 $i+2$ の部分は
+\[
+       (J/J^2)_{-,i+2}=\bigoplus_{a=0,1}D_{-,i}\,x_i^a .
+\]
+実際、主稿 \path{sections/quartic_normal_transport.tex} の
+\path{lem:quartic-normal-switch} の証明で使う左最小表示では
+関係の係数は $J$ に入る。$D\otimes_A J$ を取ると関係が消える。
+右作用は $x_i^a v=g_i^a(v)x_{i+1}^a$ である。
+$p$ の点加群の高い切断 $M$ に対し
+$\Tor_1^A(M,D)=M\otimes_D(J/J^2)$ であるから、その射影化は
+$S_{\rho_0 p}\oplus S_{\rho_1 p}$ である。
+環変更の五項列を切断について直極限に移すと
+\[
+ 0\to\Ext^1_E(k_p,k_q)\to\Ext^1_{\qgr A}(S_p,S_q)
+ \to\bigoplus_a\Hom_E(k_{\rho_a p},k_q)\to\Ext^2_E(k_p,k_q)=0
+\]
+となる。ここで $M$ を位置 $m$ 以上で切れば $\Tor_1$ の二項はそれぞれ位置 $m+2$
+以上の点加群で、遷移は通常の切断包含になる。$D$ 上の拡大の切断表示には
+右Noether性による各段有限生成の解消と有限図式の持上げだけを使う。
+従って補題\ref{lem:duality}の切断表示が適用できる。
+
+標準四移動で $p_{i+4}=p_i\circ\sigma$ と書く。
+\path{thm:negative-normal-shifts} の二移動の合成則より
+\[
+ \rho_0\rho_1=\rho_1\rho_0=\sigma^{-1},\qquad
+ \rho_a^2=\sigma^{-1} H ,
+\]
+ここで $H$ は位置0で $\operatorname{diag}(1,1,-1,-1)$ の誘導する対合である。
+主稿の一般表示の二つの対角二次式で、最初または最後の二座標をともに
+零とすれば残りも零となる。従って $H$ は固定点のない二捩れ平行移動である。
+四元群降下定理より $\sigma=T_q$ は平行移動で
+$2(q+D_1)=0$、$D_1=L_1-L_0$ である。
+定理\ref{th:lines}より $D_1$ は一般で、特に $2q\ne0$ である。
+ゆえに一般の $j$ で $\rho_a$ は平行移動である。
+実際、線形部が反転なら平方は恒等となる。差は $H$ となり、両者とも恒等でない。
+さらに $L_i$ の因子和を $l_i$ とし $\rho_0=T_s$ と書くと
+$4s=l_2-l_0$ である。一方 $2s=H-q$（$H$ を移動点と同一視）なので
+$l_2-l_0=-2q=2D_1$ となる。同じ計算を各位置で行えば
+\[
+                       l_i=l_0+iD_1 .
+\]
+従って楕円曲線と全偏極列を残しても、定理\ref{th:lines}の二母数は残る。
+
+最後に、$x_i^a$ は完全自己同値 $T_a$ から恒等関手への自然変換を与える。
+ここで $(T_a M)_{i+2}=M_i$ であり、矢の作用を $g_i^a$ で移し、
+変換は右乗法とする。$D$ 上ではこれは零である。孤立点に対しては
+いずれかの列の値が非零でなければ点が $D$ に由来してしまう。
+一箇所で非零なら交換式と各段の一次作用の非消滅からその列は全位置で非零である。
+その自然変換は孤立点で同型となる。導来圏でこの自然変換を射の前後に作用させれば
+両方向の消滅を得る。
+\end{proof}
+
+\begin{prop}[四つの孤立点]\label{prop:spherical}
+一般の負成分の四つの孤立点は、互いに直交する3球面対象である。
+\end{prop}
+\begin{proof}
+二点 $p,q$ に対応する点列の、十分高い連続二矢印での拡大を考える。
+$S_q$ を部分対象、$S_p$ を商に取る。各段でベクトル空間の分裂を取り、
+右加群を行ベクトルで表し、商の持上げを先に置く。
+上三角作用の非対角成分を $v_i,v_{i+1}$ とする。関係が課す六式は
+\[
+       R_i(v_i,q_{i+1})+R_i(p_i,v_{i+1})=0 .
+\]
+三つのスカラー $s_i,s_{i+1},s_{i+2}$ で商の持上げを変えると各 $v_j$ は
+$s_j q_j-s_{j+1}p_j$ だけ変わる。よって分裂変更の像の次元は異なる
+二点なら3、同一点なら2である。この窓で分裂すれば以後も分裂する。
+実際、$v_{i+1}=0$ のとき階数3の点対応から $v_{i+2}$ は
+$p_{i+2}$ の倍数であり、$s_{i+3}$ で消せる。
+
+主稿 \path{thm:negative-component-elliptic-graph} の左評価行列を
+$R(X,-)$ とし、$(a,b,c,d,z)=(5,2,3,7,3)$ で計算する。
+$r=\sqrt3$、$\epsilon=\pm1$ として点対は
+\[
+ (1,\epsilon,0,0)\mapsto(0,0,-\epsilon,1),\qquad
+ (0,0,\epsilon r,1)\mapsto(-\epsilon r,1,0,0).
+\]
+六行八列の上記線形系は $\CC$ 上、相異なる十二対で階数5、同一四対で階数6
+となる（第\ref{sec:check}節の有理二次体上の検算）。分裂変更で与えた上限なので、
+この階数は一般にも成立する。始点を十分高い4の倍数に取れば標準四移動で同じ検査に戻る。
+従って全ての一次拡大が零である。
+
+$D^b(\cC)$ はSerre関手 $\mathbb S$ を持つ。実際、連続四項の和は
+補題\ref{lem:duality}により生成的なtilting対象で、自己準同型環は
+有限次元の有向代数だから大域次元は有限である。導来森田同値 \cite{K} の下で
+双対双加群との導来テンソルを移せばよい。補題より
+$\mathbb S P_i=P_{i+4}[3]$ である。従って $\mathbb S[-3]$ は心を保つ。
+実際、任意の有界複体の第 $k$ コホモロジーの消滅は
+$i\gg0$ で $P_i$ からの次数 $k$ の射が消えることと同値である。
+同補題の高次消滅と切断の回収を各コホモロジーに使えばよい。
+特に心の拡大は次数3を超えて消える。
+孤立点 $S$ は単純で、$\chi(S,S)=0$ である。後者はHilbert多項式が定数1ゆえ
+$\chi(\OO(a),S)=1$ が全 $a$ で成立し、$S$ の階数が零であることによる。
+$\Ext^1(S,S)=0$ から $\Ext^3(S,S)\ne0$、従って
+$S\to \mathbb S(S)[-3]$ に非零射があり単純性から同型である。
+Serre双対性が二次の消滅と三次の次元、相異なる点の全直交性を与える。
+\end{proof}
+
+\section{検証と残る問題}\label{sec:check}
+組版はリポジトリ直下で \texttt{latexmk papers/elliptic-equivalences.tex}、
+検算は \texttt{python3 research/elliptic\_check.py} とする。
+後者は主稿と同じSymPy、python-flintを使う。
+定理\ref{th:rational}の分数一次作用と二指標の恒等式、
+命題\ref{prop:spherical}の十六個の階数を厳密計算する。
+点グラフの左右両側についても主稿の評価行列から、
+関数体上の包含と標本の四つのアフィンチャートでの逆包含を検査する。
+逆包含では互いに交わらない三部分のイデアルの積を用いる。
+この検算だけでAS性や全同型の尽性を示すものではない。
+既存の入力のうち位数4と二移動については
+\path{computations/verify_sklyanin_four_boundary.py}、
+\path{computations/verify_negative_normal_shifts.py} を参照されたい。
+
+定理\ref{th:negative}は負成分で楕円四次曲線の残る指定範囲での判定であり、
+定理\ref{th:lines}の母数表示の十分性は稠密開集合上の主張である。
+次の問題は (1) が正則な窓を持つための必要十分条件を
+二本の射影直線上の因子で記述することである。
+先に各 $K_\gamma$ の座標零点と孤立点の合流条件を計算し、
+主稿の正則開集合の補集合と比較する。
+全偏極列と二つの移動を知っても、固定された一般の $E,L,M$ に対して
+移動点の候補は有限個なので、二母数を回収できない。
+また孤立点と楕円曲線の間の拡大から直接これを回収する方法は
+定理\ref{th:ext}で排除される。標準列への評価を使う場合の復元に必要な孤立点の情報量を命題\ref{prop:four}で決定した。
+非楕円境界での負成分の全圏同値、任意の導来同値、族の降下は未解決である。
+本稿は主稿の表示・被覆を入力とする研究段階の論証で、全入力の独立監査、
+形式検証、外部査読、初出性の確定は行っていない。
+
+\begin{thebibliography}{9}
+\bibitem{N} 共同研究主稿 \path{papers/nc-p3.tex}、添字保持同型の分類。
+本文で参照する定理ラベルと節ファイルは同一リポジトリのものとする。
+\bibitem{P} 四次元Sklyanin代数の無標識アーベル圏と二次曲面束、
+\path{research/pencil.tex}、特に第5--6節。
+\bibitem{U} K. Ueyama, Rigidity of noncommutative projective 3-spaces,
+\href{https://arxiv.org/abs/2612.24782}{arXiv:2612.24782}, §§3--4.
+\bibitem{MN} I. Mori and A. Nyman, A categorical characterization of quantum
+projective $\ZZ$-spaces, \href{https://arxiv.org/abs/2307.15253}{arXiv:2307.15253}, §6.
+\bibitem{K} B. Keller, On differential graded categories,
+\href{https://arxiv.org/abs/math/0601185}{arXiv:math/0601185}, Thm.~3.8.
+\bibitem{HM} M. Bate, S. Herpel, B. Martin and G. R\"ohrle,
+Cocharacter-closure and the rational Hilbert-Mumford Theorem,
+\href{https://arxiv.org/abs/1411.7849}{arXiv:1411.7849}, §1.
+\end{thebibliography}
+\end{document}
