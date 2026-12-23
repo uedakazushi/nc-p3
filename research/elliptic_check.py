@@ -126,6 +126,131 @@ def nodal_quotient():
     print("nodal inversion, shift, period and collision equations: OK")
 
 
+def tate_frame():
+    """Exact Laurent coefficients, the central 6-plane and four low orders."""
+    d, p, r, a = s.symbols("d p r a", nonzero=True)
+    D = d**2
+    n = s.symbols("n", integer=True)
+    for i in range(4):
+        def val(h, j):
+            return 2*h*(h-1)+h*j
+        assert s.expand(val(n,i)+4*n+i-val(n+1,i)) == 0
+        j = (i+1) % 4
+        # In a_0^(4)=Q coordinates. Translation by a_0, then by a_0^2.
+        assert s.expand(4*val(n,i)+4*n+i-4*val(n+(i+1)//4,j)-i) == 0
+        assert s.expand(2*val(n,i)+4*n+i-2*val(n+(i+2)//4,(i+2)%4)-(0,1,2,1)[i]) == 0
+        assert s.expand(val(n,i)-val(int(i==0)-n,(-i)%4)) == 0
+    # We store the first eight t-coefficients of the sixteen ordered products.
+    # n>=3 and n<=-2 have Q-valuation at least 6, for i=0,...,3.
+    order = 3
+    mult = [s.zeros(8,16) for _ in range(order+1)]
+    for i,j,h,k in product(range(4),range(4),range(-1,3),range(-1,3)):
+        t = i+j+4*(h+k)
+        power = val(h,i)+val(k,j)
+        if 0 <= t < 8 and power <= order:
+            mult[power][t,4*i+j] += D**k
+    # Odd-indexed rows and even-indexed rows have full rank at the node.
+    assert mult[0].extract([1,3,5,7],[4,9,12,14]).det() != 0
+    even = [0,2,4,6]
+    dep = [0,5,10,15]
+    free = [2,8,7,13]
+    mats = [M.extract(even,dep) for M in mult]
+    inv = mats[0].inv()
+    lifts = []
+    for k in range(order+1):
+        rhs = mult[k].extract(even,free)
+        for j in range(1,k+1):
+            rhs += mats[j]*lifts[k-j].extract(dep,range(4))
+        val_k = s.zeros(16,4)
+        for i,pos in enumerate(dep):
+            val_k[pos,:] = (-inv*rhs).row(i).applyfunc(s.cancel)
+        if k == 0:
+            for i,pos in enumerate(free):
+                val_k[pos,i] = 1
+        lifts.append(val_k)
+        check = sum((mult[j]*lifts[k-j] for j in range(k+1)),s.zeros(8,4))
+        assert check.applyfunc(s.cancel) == s.zeros(8,4)
+    # Evaluate the six rows independently of the basis chosen by elimination.
+    b,c = D*p,D*r
+    rows = [
+        {1:1,4:-1,14:D-1},
+        {2:1,7:b/D-c,8:-1,10:c*(1-1/D),13:(c-b)/D,15:D-1},
+        {3:1,9:(1-D)/D,12:-1/D},
+        {5:1,7:-c,8:-1,10:c+b/D,13:-b/D,15:D},
+        {6:1,9:-1}, {11:1,14:-1}]
+    R = s.Matrix(16,6,lambda i,j: rows[j].get(i,0))
+    assert (mult[0]*R).applyfunc(s.cancel) == s.zeros(8,6)
+    assert R.extract([1,2,3,5,6,11],range(6)) == s.eye(6)
+    P = R.extract(free,[1,3])
+    assert P[:2,:].det() != 0
+    assert (P[2:,:]-s.Matrix([[p,D*r],[r,p]])*P[:2,:]).applyfunc(s.cancel) == s.zeros(2)
+    # Compute the determinant pencil as a polynomial in m^2 at each order.
+    def calc(sign):
+        l = sign/d
+        v0,v1 = s.Matrix([1,l,0,0]),s.Matrix([0,0,1,l])
+        z = s.symbols("z")
+        entries = [(L*(v0+z*v1)).reshape(4,4) for L in lifts]
+        ans = []
+        for k in range(order+1):
+            pair = []
+            for i in (0,1):
+                pol = s.cancel(sum(entries[j][i,i]*entries[k-j][i+2,i+2]
+                                   -entries[j][i,i+2]*entries[k-j][i+2,i]
+                                   for j in range(k+1)))
+                pol = s.Poly(pol, z)
+                assert pol.degree() <= 2 and pol.nth(1) == 0
+                pair.append((pol.nth(0),pol.nth(2)*d))
+            ans.append(s.Matrix(pair))
+        return ans
+    plus,minus = calc(1),calc(-1)
+    J = s.Matrix([[0,1],[-1,0]])
+    dets = [sum((plus[i].T*J*minus[k-i] for i in range(k+1)),s.zeros(2)).applyfunc(s.cancel)
+            for k in range(order+1)]
+    assert (d*dets[0]-s.Matrix([[-4,-1],[1,0]])).applyfunc(s.cancel) == s.zeros(2)
+    for k,F in enumerate(dets):
+        assert s.cancel(F[0,1]+F[1,0]) == 0
+        if k:
+            assert s.cancel(F[1,1]+dets[k-1][0,0]) == 0
+    # Divide the constant coefficient by the coefficient of xi to obtain kappa.
+    kappa = []
+    for i in range(order+1):
+        kappa.append(s.cancel((-dets[i][0,0]-sum(kappa[j]*dets[i-j][1,0]
+                                                for j in range(i)))/dets[0][1,0]))
+    assert kappa == [4,-16,56,-160]
+    for l in (1/d,-1/d):
+        v = s.Matrix([1,l,p+D*r*l,r+p*l])
+        assert s.cancel(v[3]-l*v[2]) == 0
+        # Apply inversion / shift / translation, then compare the slope.
+        inv = s.Matrix([v[0],D*v[1],v[3],v[2]])
+        assert (inv[2:,:]-s.Matrix([[r,p/D],[p,r]])*inv[:2,:]).applyfunc(s.cancel) == s.zeros(2,1)
+        assert s.cancel((v[2]/(d*v[1]))-(d*r+d*p*l)) == 0
+        assert s.cancel((a**2*v[0])/(a**4*v[3])-1/(a**2*l*v[2])) == 0
+    print("Tate basis, nodal six relations, determinant modulo Q^4, slopes: OK")
+
+
+def relative_surface():
+    x,y,Q,k,p,r,d = s.symbols("x y Q k p r d")
+    F = x-y-k*(1-Q*x*y)
+    R,S,Z = (1-Q*x*y)/F,(x+y)/F,(1+Q*x*y)/F
+    N,W = S**2,S*Z
+    assert s.cancel(W**2-N*(R**2+Q*(N-(1+k*R)**2))) == 0
+    for var in (R,N,W):
+        assert s.cancel(var.xreplace({x:1/(Q*x), y:1/(Q*y)})-var) == 0
+    change = {x:-y,y:-x}
+    for var,sgn in ((R,1),(N,1),(W,-1)):
+        assert s.cancel(var.xreplace(change)-sgn*var) == 0
+    node = {Q:0,k:4,x:(p+d*r)**2/d,y:(p-d*r)**2/d}
+    R0 = 1/(4*(p*r-1))
+    assert s.cancel(R.xreplace(node)-R0) == 0
+    assert s.cancel(W.xreplace(node)-2*(p**2+d**2*r**2)*R0**2/d) == 0
+    a = s.symbols("a")
+    lam = ((1-a)/(1+a))**2
+    j = 256*(1-lam+lam**2)**3/(lam**2*(1-lam)**2)
+    assert s.cancel(j-16*(1+14*a**2+a**4)**3/(a**2*(1-a**2)**4)) == 0
+    print("relative hypersurface, two descents, nodal coordinates, j: OK")
+
+
+
 def isolated():
     z = frame.z
     E = frame.evaluation().subs(frame.sample).applyfunc(s.expand)
@@ -146,6 +271,8 @@ if __name__ == "__main__":
     quotient()
     two_pencils()
     nodal_quotient()
+    tate_frame()
+    relative_surface()
     isolated()
     for side in (False, True):
         graph(side)
