@@ -61,6 +61,8 @@ class IndexedComparisonTests(unittest.TestCase):
         poly = ic.ASWindow(skew([[1]*4 for _ in ic.I]))
         self.assertNotEqual(poly.quartic, 0)
         self.assertEqual(w.quartic, 0)
+        self.assertIsNone(w.trace_tables())
+        self.assertIsNone(poly.trace_tables())
         self.assertEqual(w.minimum_period(), 1)
         self.assertFalse(w.isomorphic(poly))
         self.assertEqual(poly.minimum_period(), 1)
@@ -82,6 +84,52 @@ class IndexedComparisonTests(unittest.TestCase):
             ref = ic.ASWindow(nodal(3))
             self.assertTrue(ref.isomorphic(ref, 2))
             self.assertFalse(ref.isomorphic(ref, 1))
+
+    def test_trace_tables_and_reconstruction(self):
+        from flint import fmpq, fmpq_mat
+        w = nodal(3)
+        source = ic.ASWindow(w)
+        tables = source.trace_tables()
+        self.assertIsNotNone(tables)
+        self.assertEqual(tables[:2], tables[2:])
+        self.assertNotEqual(tables[0], tables[1])
+        self.assertEqual(tables, ic.ASWindow(-sp.Rational(5, 7)*change(w)).trace_tables())
+        moved = sp.Matrix(16, 16, ic.rotate(tuple(w), 1))
+        self.assertEqual(tables[1:]+tables[:1], ic.ASWindow(moved).trace_tables())
+
+        # Check both right multiplications and reconstruct the first edge.
+        bases = []
+        inv_grams = []
+        for i in (0, 1):
+            gens = source.matrices(i)[:2]
+            words = ic._word_basis(gens)
+            basis = fmpq_mat([(fmpq_mat(a)/fmpq(d)).entries() for a, d in words]).transpose()
+            self.assertEqual(basis.rank(), 16)
+            bases.append(basis)
+            gram, t2, t3, _ = [fmpq_mat(16, 16, v) for v in tables[i]]
+            inv_grams.append(gram.inv())
+            for table, (gen, den) in zip((t2, t3), gens):
+                right = fmpq_mat([(fmpq_mat(a*gen)/fmpq(d*den)).entries()
+                                  for a, d in words]).transpose()
+                self.assertEqual(basis*inv_grams[i]*table, right)
+
+        mixed = fmpq_mat(16, 16, tables[0][3])
+        coords = inv_grams[0]*mixed*inv_grams[1].transpose()
+        flat = bases[0]*coords*bases[1].transpose()
+        m = fmpq_mat(16, 16, [flat[4*a+c, 4*b+d] for a, b in ic.PAIRS for c, d in ic.PAIRS])
+        edge = source.edge(0)
+        joint = [m.tolist()[j]+[int(x) for x in edge.row(j)] for j in range(16)]
+        self.assertEqual(m.rank(), 6)
+        self.assertEqual(fmpq_mat(joint).rank(), 6)
+
+    def test_word_selection_does_not_drop_bad_reductions(self):
+        from flint import fmpz_mat
+        p = 65521
+        # Both generators reduce to zero while generating the full algebra over QQ.
+        a = fmpz_mat(4, 4, [p*i if i == j else 0 for i, j in ic.PAIRS])
+        b = fmpz_mat(4, 4, [p if (i+1) % 4 == j else 0 for i, j in ic.PAIRS])
+        self.assertEqual(len(ic._word_basis([(a, 1), (b, 1)])), 16)
+        self.assertIsNone(ic._word_basis([(a, 1), (a*a, 1)]))
 
     def test_elimination_over_the_algebraic_closure(self):
         unit = sp.eye(4)

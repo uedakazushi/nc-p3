@@ -109,6 +109,7 @@ def invariant_table(tensor):
     rows = []
     for slot in range(4):
         m = matrix(w, slot)*matrix(d, slot).transpose()*pow(h, -1, p)
+        assert m.rank() == 6
         a, b = partial(m**2), partial(m**3)
         words = [nmod_mat(4, 4, [int(j % 5 == 0) for j in range(16)], p)]
         for x in words:
@@ -126,7 +127,7 @@ print('two points, eight full matrix algebras')
 ```
 
 最後に `two points, eight full matrix algebras` と出る。
-語の線型包が増える間だけ追加し、各例の四位置で階数16を検査する。
+語の線型包が増える間だけ追加し、各例の四位置で語の階数16と元の作用素の階数6を検査する。
 素数65521の還元で確認するのは、原始整数係数を使った四次式・語の小行列式・跡の差の非消滅である。
 AS性の十分条件は各例の認証を参照する。
 
@@ -156,7 +157,6 @@ AS性の十分条件は各例の認証を参照する。
 from itertools import product
 from sympy import Matrix, eye
 from finite_rank_recognition import recognize
-from indexed_comparison import ASWindow
 from residue_center import certify_by_reduction, primitive
 from verify_finite_rank_recognition import change, nodal, walsh_sample
 from verify_parallel_third_rectangle import third_rectangle
@@ -198,3 +198,50 @@ print('ordered pair: W, period four, isomorphic after change of frames')
 他の比較には `python3 -m unittest discover -s tests -p 'test_residue_center.py'` を使う。
 標数零での別検算は `python3 computations/verify_finite_rank_recognition.py` で実行できる。
 後者は収録例について `compare_lifts=True` を指定し、良還元による短縮を使わない。
+
+## 自由軌道の表と代表の定義体
+
+[主原稿](../../sections/universal_edge_extension.tex)の
+`thm:orbit-linear-frames` は閉性を仮定せず、各位置の安定群で固定される行列の基底を作る。
+小行列式は入力点で消えても、その軌道上で恒等零でなければ使える。
+自由軌道での係数体の判定は `cor:free-orbit-algebras` を参照する。
+この一般の構成に必要な一様な次数の決定や中心的単純環の分裂判定は実装に含めていない。
+
+`prop:polar-trace-tables` の開集合では次を実行できる。
+冒頭の例で作った節点例を使う。
+四次式が零、二つの行列が全行列環を生成しない、または四つの作用素のいずれかが
+階数6でないとき、結果の `trace_tables` は `null` となる。窓の非同型や非正則性は意味しない。
+
+```sh
+python3 computations/indexed_comparison.py --trace-tables build/indexed/node.json
+```
+
+成功時は四位置の順に、各位置で四つの表 G, T2, T3, U を返す。
+各表は十六次正方行列で、出力は行順に並べた256個の有理数文字列である。
+一辺の両端の G, T2, T3 と始点の U の七表を比較すれば十分である。
+四位置の表を巡回させて元に戻る最小の正数が最小周期となる。
+係数が大きいと出力も大きくなる。通常の二入力の同型判定ではこの表を作らない。
+
+次を `PYTHONPATH=computations python3 -P ファイル名` で実行する。
+
+```python
+from indexed_comparison import ASWindow
+from verify_finite_rank_recognition import change, nodal
+w = nodal(3)
+tables = ASWindow(w).trace_tables()
+assert tables is not None and tables == ASWindow(-3*change(w)).trace_tables()
+assert tables[:2] == tables[2:] and tables[0] != tables[1]
+assert all(len(slot) == 4 and all(len(t) == 256 for t in slot) for slot in tables)
+```
+
+順序対の有理点のコードに続けるなら、次で最小周期4と枠変更の不変性を検算できる。
+
+```python
+tables = win.trace_tables()
+assert tables is not None and all(tables[0] != t for t in tables[1:])
+assert tables == ASWindow(-3*change(T)).trace_tables()
+```
+
+単体テストでは、G の逆行列と T2, T3 から二つの生成元の右乗法を復元する。
+両端の G と U から作用素 M を戻し、列空間が元の六関係と一致することも検査する。
+語の独立性の検査では素数65521で従属なら必ず有理数上で再計算する。

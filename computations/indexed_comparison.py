@@ -13,7 +13,7 @@ import json
 from math import gcd
 from pathlib import Path
 
-from flint import fmpz_mat
+from flint import fmpq, fmpz_mat, nmod_mat
 import sympy as sp
 
 from finite_rank_recognition import recognize
@@ -88,6 +88,31 @@ def _intertwiners(left, right):
     return _kernel(rows) if rows else sp.eye(16)
 
 
+def _word_basis(generators):
+    """Greedy shortlex basis; entries are pairs (numerator, denominator)."""
+    words = [(fmpz_mat(4, 4, [int(a == b) for a, b in PAIRS]), 1)]
+    prime = 65521
+    # The queue grows only when the selected word is independent. Extensions
+    # of a skipped word are combinations of earlier words of at most that length.
+    for mat, den in words:
+        for x, d in generators:
+            new = mat*x
+            rows = [a.entries() for a, _ in words]+[new.entries()]
+            mod = nmod_mat([[int(v % prime) for v in row] for row in rows], prime)
+            if mod.rank() < len(rows) and fmpz_mat(rows).rank() < len(rows):
+                continue
+            words.append((new, den*d))
+            if len(words) == 16:
+                return words
+    return None
+
+
+def _trace_entries(rows, left_den, right_den, scale=1):
+    """Normalize a 16x16 pairing, in row-major order."""
+    return tuple(fmpq(v, left_den[j//16]*right_den[j % 16]*scale)
+                 for j, v in enumerate(rows.entries()))
+
+
 class ASWindow:
     """A standard projective four-tensor after the AS test."""
 
@@ -135,6 +160,44 @@ class ASWindow:
         reduced, _, rank = fmpz_mat(16, 16, coeffs).rref()
         pivots = [next(j for j in range(16) if reduced[r, j]) for r in range(rank)]
         return sp.ImmutableMatrix(16, 16, coeffs)[:, pivots]
+
+    def trace_tables(self):
+        """Complete invariant on the two-generator, rank-six open locus.
+
+        Return four cyclic records (G, T2, T3, U) of flattened 16x16 trace
+        pairings over QQ. G,T2,T3 belong to this slot, U to the edge starting
+        here. None means the hypotheses fail. Compare with isomorphic() for
+        a decision even in that case. No elimination or floating point.
+        """
+        if not self.quartic:
+            return None
+        bases = []
+        for i in I:
+            words = _word_basis(self.matrices(i)[:2])
+            if words is None:
+                return None
+            dual = fmpz_mat([a.transpose().entries() for a, _ in words])
+            bases.append((words, dual, [d for _, d in words]))
+
+        records = []
+        for i in I:
+            w = fmpz_mat(16, 16, rotate(self.tensor, i))
+            d = fmpz_mat(16, 16, rotate(self.dual, i))
+            m = w*d.transpose()
+            if m.rank() != 6:
+                return None
+            # Regroup the two row and two column indices by tensor factor.
+            mixed = fmpz_mat(16, 16, [m[4*a+b, 4*c+e] for a, c in PAIRS for b, e in PAIRS])
+            words, a, da = bases[i]
+            _, b, db = bases[(i+1) % 4]
+            gram = a*fmpz_mat([r.entries() for r, _ in words]).transpose()
+            tables = [_trace_entries(gram, da, da)]
+            for gen, den in self.matrices(i)[:2]:
+                nxt = a*fmpz_mat([(r*gen).entries() for r, _ in words]).transpose()
+                tables.append(_trace_entries(nxt, da, da, den))
+            tables.append(_trace_entries(a*mixed*b.transpose(), da, db, self.quartic))
+            records.append(tuple(tables))
+        return tuple(records)
 
     def _compatible(self, target, shift):
         if not isinstance(target, ASWindow):
@@ -276,10 +339,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('target', type=Path, nargs='?')
+    parser.add_argument('--trace-tables', action='store_true',
+                        help='emit exact tables for a single window, null outside the open locus')
     args = parser.parse_args()
+    if args.trace_tables and args.target is not None:
+        parser.error('--trace-tables takes one window')
     try:
         source = load_window(args.source)
-        if args.target is None:
+        if args.trace_tables:
+            tables = source.trace_tables()
+            result = {'trace_tables': None if tables is None else
+                      [[[str(x) for x in table] for table in slot] for slot in tables]}
+        elif args.target is None:
             result = {'minimum_period': source.minimum_period()}
         else:
             result = {'indexed_isomorphic': source.isomorphic(load_window(args.target))}
