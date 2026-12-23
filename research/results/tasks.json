@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "一般の有限安定群について、行列式1の同型スキームの有限代数から二つの倍率を除き、単一の評価が単射にならない場合にも全同型を一変数で表示する。対称な入力では左右の線型同定を先に行う。"
+      "next_action": "巡回五次の既存の完全交叉について、階数二の二次式の配置で射影群を限定し、全母数の添字保持同型、通常表示と通過成分を決定する。位数120が出る二つの入力以外に例外があるかを判定する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "一般の有限安定群について、行列式1の同型スキームの有限代数から二つの倍率を除き、単一の評価が単射にならない場合にも全同型を一変数で表示する。対称な入力では左右の線型同定を先に行う。",
-    "known_obstruction": "ここでの逆判定は純平方成分の有限安定群の境界に適用する。他成分の全有限安定群の実装、全分類の論証点検、独立監査は未完。",
-    "state_of_claim": "純平方AS商の各点で有限安定群を持つ軌道は一つ。特異な境界の六平面を逆判定し、二枝を交換する形式も含め有理同型行列と通常類数を決定。二捩れで埋込み条件を補った。",
+    "immediate_next_action": "巡回五次の既存の完全交叉について、階数二の二次式の配置で射影群を限定し、全母数の添字保持同型、通常表示と通過成分を決定する。位数120が出る二つの入力以外に例外があるかを判定する。",
+    "known_obstruction": "個別の消去の時間と必要なメモリは入力に依存する。正次元の同型集合では次元の正値を判定。全分類の論証点検と独立監査は未完。",
+    "state_of_claim": "任意の有限射影安定群で一辺から全同型を一変数に表示し、各定義体を復元。二位置の倍率を有限代数の三つの斉次部分で除く。対称化が一意なら二部分で足りる。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,19 +267,27 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "一般の有限安定群について、行列式1の同型スキームの有限代数から二つの倍率を除き、単一の評価が単射にならない場合にも全同型を一変数で表示する。対称な入力では左右の線型同定を先に行う。",
+      "first_action": "巡回五次の既存の完全交叉について、階数二の二次式の配置で射影群を限定し、全母数の添字保持同型、通常表示と通過成分を決定する。位数120が出る二つの入力以外に例外があるかを判定する。",
       "seed_sources": [
         {
-          "path": "sections/edge_spectrum.tex",
-          "label": "thm:edge-spectrum"
+          "path": "sections/four_cycle_quantum_component_germs.tex",
+          "label": "prop:cyclic-five-double-point-as"
         },
         {
-          "path": "sections/edge_corner.tex",
-          "label": "thm:edge-corner-descent"
+          "path": "sections/finite_symmetric_component_separation.tex",
+          "label": "thm:finite-symmetric-component-separation"
         },
         {
-          "path": "sections/sklyanin_boundary.tex",
-          "label": "thm:sk-boundary-forms"
+          "path": "sections/edge_etale.tex",
+          "label": "thm:edge-etale"
+        },
+        {
+          "path": "sections/edge_etale.tex",
+          "label": "lem:edge-etale-symmetry"
+        },
+        {
+          "path": "sections/universal_edge_extension.tex",
+          "label": "cor:universal-edge-fibers"
         }
       ],
       "assumptions": [
@@ -289,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "純平方AS商の各点で有限安定群を持つ軌道は一つ。特異な境界の六平面を逆判定し、二枝を交換する形式も含め有理同型行列と通常類数を決定。二捩れで埋込み条件を補った。",
-      "verification": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。",
+      "dependency_state": "任意の有限射影安定群で一辺から全同型を一変数に表示し、各定義体を復元。二位置の倍率を有限代数の三つの斉次部分で除く。対称化が一意なら二部分で足りる。",
+      "verification": "階数30による有限性、行列式1の持上げの二つの四乗根作用、標準単項式の次数、第一位置による分離と余因子行の選択を点検。対称化と左右独立の倍率の両方で元の六十式、可逆性、根の一意性を有理係数で検査。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -300,7 +308,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "ここでの逆判定は純平方成分の有限安定群の境界に適用する。他成分の全有限安定群の実装、全分類の論証点検、独立監査は未完。"
+      "remaining_obligations": "個別の消去の時間と必要なメモリは入力に依存する。正次元の同型集合では次元の正値を判定。全分類の論証点検と独立監査は未完。"
     },
     {
       "id": "isolated-graded-roots",

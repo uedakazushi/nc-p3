@@ -1,36 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-24",
-  "mathematical_version": 2746,
+  "mathematical_version": 2747,
   "organization_revision": 6,
-  "scope": "純平方AS商の各点で有限安定群を持つ軌道は一つ。特異な境界の六平面を逆判定し、二枝を交換する形式も含め有理同型行列と通常類数を決定。二捩れで埋込み条件を補った。",
+  "scope": "任意の有限射影安定群で一辺から全同型を一変数に表示し、各定義体を復元。二位置の倍率を有限代数の三つの斉次部分で除く。対称化が一意なら二部分で足りる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "純平方AS商の各点で有限安定群を持つ軌道は一つ。特異な境界の六平面を逆判定し、二枝を交換する形式も含め有理同型行列と通常類数を決定。二捩れで埋込み条件を補った。"
+    "note": "任意の有限射影安定群で一辺から全同型を一変数に表示し、各定義体を復元。二位置の倍率を有限代数の三つの斉次部分で除く。対称化が一意なら二部分で足りる。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/sklyanin_model.tex:lem:sk-nodal-equations",
-      "sections/sklyanin_model.tex:thm:sk-model-period",
-      "sections/sklyanin_boundary.tex:thm:sk-finite-image",
-      "sections/sklyanin_boundary.tex:lem:sk-boundary-pencil",
-      "sections/sklyanin_boundary.tex:thm:sk-boundary-recognition",
-      "sections/sklyanin_boundary.tex:thm:sk-boundary-forms"
+      "sections/edge_etale.tex:thm:edge-etale",
+      "sections/edge_etale.tex:lem:edge-etale-symmetry"
     ],
-    "checked": "二捩れで純曲線と二孤立対の評価階数が9に留まるため、埋込みを含む第二条件を証明して自己同型と周期を再点検。量子流入と可換流入の全類、特異な鉛筆、正規化上の二枠、共役のノルム条件、実点のない例を含む全有理同型を照合。",
-    "limits": "ここでの逆判定は純平方成分の有限安定群の境界に適用する。他成分の全有限安定群の実装、全分類の論証点検、独立監査は未完。"
+    "checked": "階数30による有限性、行列式1の持上げの二つの四乗根作用、標準単項式の次数、第一位置による分離と余因子行の選択を点検。対称化と左右独立の倍率の両方で元の六十式、可逆性、根の一意性を有理係数で検査。",
+    "limits": "個別の消去の時間と必要なメモリは入力に依存する。正次元の同型集合では次元の正値を判定。全分類の論証点検と独立監査は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The polynomial nodal model, degeneration of two independent linear conditions and the local excess algebra. At order two the reduced vertex equations have rank one on the graph kernel.",
-      "The full quantum and commutative fibers, dimensions of the simultaneous stabilizers and the finite group of each polynomial model determine uniqueness.",
-      "The degree-six edge theorem and the multiple vertex scheme recover the left pencil. Projection from the vertex and the conic of directions recover both linear systems. Semilinear descent gives an explicit norm obstruction over a quadratic field."
+      "The one-edge extension theorem and the one-sided linear test in both orientations. Infinitesimal stabilizers in characteristic zero can be exponentiated. A nonempty geometric isomorphism scheme is a translate of the stabilizer.",
+      "On determinant-one lifts the independent scalar fourth roots act freely. The degree-zero summand, two multiplication targets and a separating first-position coordinate give the finite algebra. The adjugate row evaluates all roots projectively.",
+      "Symmetrizer spaces are carried into one another. For invertible lines the second map is determined by the first. Verification uses the whole separable algebra to recover the parameter from the first projective matrix."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -632,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan, sklyanin_four_inputs with sklyanin_four_boundary and sklyanin_four_compact including sklyanin_model and sklyanin_boundary, separate extract from the nodal lemma through the forms theorem.",
+    "scope": "Plan, universal_edge_extension including edge_corner, edge_spectrum and edge_etale, separate edge_etale extract.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
-    "full_manuscript": "v2735 (bc88fdba), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6216 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font-size and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested by sectional builds."
+    "full_manuscript": "v2745 (4fc11ece), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6245 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font-size and legacy-command warnings remain. SyncTeX gzip checked. This build precedes the correction to the nodal order-two proof. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6292,
-    "current_description": "既存6287件と証明資産を保持。節点の二条件により周期の証明を訂正。商点上の一意性、特異な鉛筆、六平面の認識と基礎体上の分類を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 6294,
+    "current_description": "既存6292件と証明資産を保持。全ての有限射影同型と定義体の復元、対称化での一方の消去を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2889,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 9447,
-      "edges": 28263,
+      "nodes": 9449,
+      "edges": 28268,
       "sizes": [
         912,
         1274,
@@ -2924,20 +2920,12 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:sk-nodal-equations",
-        "thm:sk-model-period",
-        "thm:sk-finite-image",
-        "lem:sk-boundary-pencil",
-        "thm:sk-boundary-recognition",
-        "thm:sk-boundary-forms"
+        "thm:edge-etale",
+        "lem:edge-etale-symmetry"
       ],
       "sizes": [
-        765,
-        766,
-        1681,
-        1684,
-        1685,
-        1686
+        1928,
+        1929
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2998,42 +2986,37 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2746,
+    "version": 2747,
     "results": [
       {
-        "command": "python3 computations/verify_sklyanin_boundary.py",
+        "command": "python3 computations/verify_edge_etale.py --large",
         "result": "PASS",
-        "scope": "Repaired the proof at the order-two marking. The pure graph, the reduced union and the full scheme impose ranks 8, 9 and 10. Verified projective point maps on both edges and changed frames for six models. Checked the norm obstruction on three pairs of forms with conjugate tangents."
+        "scope": "Determinant-one quotient by one or two scalar groups. Compared 5, 6 and 20 projective pairs for symmetric AS edges, independent frame changes, the four conjugate doublet maps and an empty comparison. Also checked 120 projective pairs at each of 16 and -16/9. Checked determinants, sixty equations and separation in the full finite algebra. No extrapolation to other parameters."
       },
       {
-        "command": "research/guides/sklyanin-boundary.md and research/guides/sklyanin-model.md",
+        "command": "research/guides/edge-etale.md and research/guides/edge-spectrum.md",
         "result": "PASS",
-        "scope": "Both guides including the two test modules, 6 and 5 tests. A modified six-plane with the same pure curve and vertex pairs fails the embedded test. Rechecked the polynomial model on both sides."
-      },
-      {
-        "command": "python3 computations/verify_square_null_stabilizers.py and python3 computations/verify_central_pbw_pure_square_quantum_attraction.py",
-        "result": "PASS",
-        "scope": "Checked Lie centralizers on the six brackets and two corrected graphs, parameter moves and the four nonempty support orbits. Uniqueness uses the full fiber theorems."
+        "scope": "Both guides including the test modules with nine and six tests. Compared the positive-dimensional, empty and finite outputs. A trial using a full power basis exceeded the decimal digit limit. The implemented adjugate row keeps a common projective scale. FLINT serialization was also tested above 4500 digits without changing global settings."
       },
       {
         "command": "research/guides/manuscript-links.md, python3 scripts/check_classification_dependencies.py",
         "result": "PASS",
-        "scope": "Acyclic. The nodal lemma, the corrected period theorem and four boundary results reach 765, 766, 1681, 1684, 1685 and 1686 nodes with no flagged results. Eight roots checked, four main closures unchanged. The combined plan for 852 groups is identical. No bulk replay."
+        "scope": "Acyclic. The theorem and the symmetrizer lemma reach 1928 and 1929 nodes with no flagged results. Eight roots checked, four main closures unchanged. The combined plan for 852 groups is identical. No bulk replay."
       },
       {
         "command": "bash scripts/cloud_preflight.sh --tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 35-page collection with 25 external labels and ten-page extract with 15 external labels. SyncTeX and visual review of the nodal equations, the group table, pencil, normalization and descent. No unresolved references, missing character or overfull box."
+        "scope": "Five-page plan, 23-page collection with 45 external labels and seven-page extract with three external labels. SyncTeX and visual review of the three summands, determinant lifts and adjugate expression. No unresolved references, missing character or overfull box."
       },
       {
-        "command": "python3 research/elliptic_check.py, python3 research/pencil_check.py, python3 computations/verify_sklyanin_pencils.py, latexmk papers/elliptic-equivalences.tex research/pencil.tex",
+        "command": "python3 research/elliptic_check.py, latexmk papers/elliptic-equivalences.tex, bash scripts/cloud_preflight.sh --tex",
         "result": "PASS",
-        "scope": "Integrated 22e10334. Both independent manuscripts preserved. Checked the generic negative chart identities, orbit sum and isolated mixed ranks, point windows over F53 and two marked pencils including order four. Separate 11- and 19-page builds. Navigation, entry checks and five-page plan repeated after fast-forward. The comparison with lem:orderfour, th:allfunctors and th:pure changes no proof links. The boundary results use the indexed classification directly. No audit of the category equivalences."
+        "scope": "After integrating 08c67719, checked both pencils, determinants, the affine quotient, nodal inversion, period and collision equations and isolated mixed ranks. The separate v1.1 paper compiled to 17 pages. Rebuilt the five-page plan. The two-branch negative node with tangent dimension two is distinct from the pure-square node with tangent dimension three. No category equivalence used as input."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py, python3 -m unittest discover -s tests, git diff --check",
         "result": "PASS",
-        "scope": "191 tests with Singular on PATH. No independent audit."
+        "scope": "200 tests with Singular on PATH. No independent audit."
       }
     ]
   }

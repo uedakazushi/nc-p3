@@ -16,6 +16,7 @@ from flint import fmpq, fmpq_poly, fmpq_mat
 from edge_completion import complete
 from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
                          transpose as matrix_transpose)
+from edge_etale import finite_maps
 from edge_field import I, ZERO, Linear, edges_of, rotate, transpose
 from edge_sites import load_rows
 from edge_spectrum import Maps, spectrum
@@ -133,11 +134,16 @@ class Edge:
         return [_intertwiners(self.matrices(i), other.matrices(i), RATIONAL) for i in (1, 2)]
 
     def projective_maps(self, other):
-        """All geometric maps as a finite etale algebra, or None outside this method."""
+        """All geometric maps, or None if the isomorphism scheme has positive dimension."""
         spaces = self._spaces(other)
         if spaces is None:
             return Maps.empty()
-        return spectrum(self.inner, other.inner, *spaces, RATIONAL)
+        if self.dimension < 30:
+            return None if self.isomorphic(other) else Maps.empty()
+        answer = spectrum(self.inner, other.inner, *spaces, RATIONAL)
+        if answer is not None:
+            return answer
+        return finite_maps(self.inner, other.inner, RATIONAL, *spaces)
 
     def isomorphic(self, other):
         """All comparisons between the two completed edges take place over QQ."""
@@ -176,7 +182,7 @@ def main():
     parser.add_argument('source', type=Path)
     parser.add_argument('target', type=Path, nargs='?')
     parser.add_argument('--maps', action='store_true',
-                        help='also enumerate projective maps when the contraction test applies')
+                        help='also enumerate all projective maps when the stabilizer is finite')
     parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
     args = parser.parse_args()
     try:
@@ -184,7 +190,10 @@ def main():
         if args.target:
             target = Edge(load_rows(args.target), use_places=not args.exact)
             maps = source.projective_maps(target) if args.maps else None
-            same = bool(maps.count) if maps is not None else source.isomorphic(target)
+            if args.maps:
+                same = maps is None or bool(maps.count)
+            else:
+                same = source.isomorphic(target)
             result = dict(indexed_isomorphic=same, completion_degrees=[source.degree, target.degree])
         else:
             result = dict(minimum_period=source.minimum_period(), completion_degree=source.degree)

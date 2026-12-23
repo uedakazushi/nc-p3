@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from itertools import combinations, permutations
 from math import comb
 
+from flint import fmpq
 from sympy import Matrix, Poly, Rational, Symbol, eye, symbols, zeros
 
 from edge_corner import constraints, equations
@@ -176,11 +177,15 @@ class Maps:
         return int(self.polynomial.degree())
 
     def record(self):
+        def rational(x):
+            # Avoid Python's decimal digit limit on coefficients from elimination.
+            return str(fmpq(int(x.p), int(x.q)))
+
         def entries(x):
             f = _poly(x)
-            return [str(f.nth(i)) for i in range(self.count)]
+            return [rational(f.nth(i)) for i in range(self.count)]
 
-        rec = dict(count=self.count, polynomial=list(map(str, reversed(self.polynomial.all_coeffs()))))
+        rec = dict(count=self.count, polynomial=list(map(rational, reversed(self.polynomial.all_coeffs()))))
         if self.count:
             rec.update(left=[entries(x) for x in self.left], right=[entries(x) for x in self.right])
         return rec
