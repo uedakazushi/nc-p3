@@ -1,0 +1,195 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{負交換の一辺の有理被覆と代表の定義体}
+
+定理\ref{thm:negative-pairing-unmarked-quotient}の有理商の関数体を考える。
+商の点を指定した後に、それと同じ体で六関係を選べるかを調べる。
+以下の議論は元の開条件 $zD(z^2-1)qt\ne0$ で行い、八例外直線を除く。
+$A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ とし、
+定理\ref{thm:negative-component-elliptic-graph}の評価の六行を
+それぞれ一列に戻して並べた行列を $M(A,z)$、列空間を $R(A,z)$ とする。
+$(p,r,q,t)$ は同じ有理商の定理の通りとする。
+
+\begin{proposition}[二枠と四変数]\label{prop:negative-edge-degree}
+$M(A,z)$ で $a=5$ を固定し、左右の射影枠を動かす。
+一辺の成分へのこの有理写像は $\mathbb Q$ 上の34変数からの一般次数64の被覆である。
+Plücker座標の多項式の次数は高々17でよい。この斉次代入核を使えば、
+負交換の開条件を課せないAS辺でも負成分への所属を判定できる。
+$(b,c,d,z)=(2,3,7,3)$ は周囲の四窓の二切断で滑らかな点を与え、
+一辺で二枠と四係数の微分は階数34である。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:rectangle-unrestricted-components}で表示は稠密である。
+$A$ に共通倍率 $u$ を掛けた辺には、代数閉包上で各側の初めの二文字に
+$\sqrt{u}$ を掛けて移れる。
+実際、初めの四列の上位二文字間の項にはその平方が掛かり、
+最後の二列では各項に同一倍率が掛かる。
+従って $a=5$ で十分で、この切断上の同型判定は射影座標の有限群による。
+定理\ref{thm:negative-pairing-unmarked-quotient}により一般には相異なる
+16個のパラメーター点が同じ添字保持類を与え、各点で射影安定群の位数は4である。
+定理\ref{thm:universal-edge-extension}により一辺の二枠の自由度はこれで尽きる。
+標数零だから次数は $16\cdot4$ である。
+各枠で一成分を1にする。六列の係数次数は順に高々 $1,1,1,1,1,0$、
+二枠で各列に2が加わる。従って全六行小行列式の次数に所要の上界を得る。
+稠密性と系\ref{cor:universal-edge-components}から所属の主張が従う。
+
+指定した有理点は定理\ref{thm:exceptional-exchange-eight-lines}による除外に当たらない。
+隣接二分割の左右の核の外積を並べて余接階数191、
+四枠軌道の次元60、一辺で左右二枠の微分の階数30、四変数を加えて34を得る。
+従って周囲の射影接次元は $255-191=64$ で成分次元に等しい。
+計算は \path{computations/negative_descent.py} に収めた。
+\end{proof}
+
+\begin{theorem}[二組の固有直線が同時に入れ替わる場合]\label{thm:negative-norm-obstruction}
+標数零の体 $K$、二次体 $L=K(\sqrt{\delta})$ とその共役を取る。
+$z\in K^\times$ で、
+\[
+                a,b\in L,\qquad c=z\bar b,\qquad d=\bar a
+\]
+とし、上記の開条件に加え射影安定群の位数が4であるとする。
+例えば $(p,r)\ne(0,0),\ t^2\ne-zq^2$ で十分である。
+このとき幾何学的な添字保持類は絶対Galois群で固定される。
+次の三条件は同値である。
+\begin{enumerate}
+\item この類に $K$ 上の一辺がある。
+\item この類に $K$ 上の四窓がある。
+\item $z$ が $L/K$ のノルムである。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$P$ を $0,1$ と $2,3$ を同時に交換する置換行列とし、
+\[
+ F_k=\operatorname{diag}(k,k,1/z,1)P,\qquad
+ G_k=\operatorname{diag}(k,zk,1,1)P,\qquad
+ A^*=\begin{pmatrix} d&c/z\\zb&a\end{pmatrix}.
+\]
+六列の比較は次の恒等式となる。
+\[
+ \begin{split}
+ (F_k\otimes G_k)M(A,z)&=M(zk^2 A^*,z)C_k,\\
+ C_k&=\operatorname{diag}\left(
+  \begin{pmatrix}0&1/z\\1&0\end{pmatrix},
+  \begin{pmatrix}0&1\\1/z&0\end{pmatrix},k,k\right).
+ \end{split}
+\]
+従って $\bar A=A^*$ より $zk^2=1$ で共役な二辺が幾何学的に同型になる。
+一辺の比較は定理\ref{thm:universal-edge-extension}により全窓の比較に等しい。
+
+\paragraph{必要性}
+四窓があれば第一辺がある。任意の $K$ 上の代表辺への幾何学的な二枠を取る。
+元の辺は四元群の同時対角符号を安定群に持つ。
+具体的には $i\in\mathbb F_2^2$ に対する二つの独立な指標を左右同時に掛ける。
+仮定と一辺の比較により、射影安定群はちょうどこの群である。
+従って $L$ を固定するGalois元に対し、二枠の各列の直線は不変である。
+実際、枠と共役枠の差がこの対角安定群に入る。
+$L$ に非自明に作用する元に対しては、上の比較と安定群から
+両方の列の直線が同じ $P$ で置換される。
+
+列の直線は $L$ 上で定義されるから、左右とも各組の一方に $L$ 上の基底を取り、
+他方にはその共役を取る。これらの枠で添字 $i$ を $i+2$ へ送る四語と
+$i+3$ へ送る四語の中の関係はそれぞれ一本である（加法は四元群で行う）。
+この二直線は共役で各々保たれるので、その生成元を共役で固定されるように取れる。
+実際、ある生成元とその共役の和が零なら、$\sqrt\delta$ 倍が固定される。
+係数を $u_i,v_i$ とすれば $\bar u_i=u_{i+1},\ \bar v_i=v_{i+1}$ である。
+もとの係数は $(1,1,1,z)$ と $(1,1,1,1)$ だから
+\[
+             z=\frac{u_2u_3v_0v_1}{u_0u_1v_2v_3}
+              =N_{L/K}\left(\frac{u_2v_0}{u_0v_2}\right).
+\]
+実際、左右の各文字の倍率と二つの生成元の倍率はこの比で全て消える。
+
+\paragraph{十分性}
+$w\bar w=z$ とし、$A$ を $wA$ に取り直す。$k=w/z=1/\bar w$ とすれば
+$zk^2\bar w=w$ で、上の恒等式は共役辺を元の辺に移す。
+さらに $F_k\overline{F_k}=I/z,\ G_k\overline{G_k}=I$ である。
+よって左では $wF_k$、右では $G_k$ を共役の後に作用させると、
+いずれも半線型の対合となり、二つ合わせて辺を保つ。
+その各々を $C$ と書けば、$i=0,2$ に対する
+\[
+              e_i+Ce_i,\qquad \sqrt{\delta}(e_i-Ce_i)
+\]
+で固定基底を得る。この二枠で関係空間の行簡約基底を取れば $K$ 上の一辺となる。
+
+ここで一辺に関する降下だけで済ませず、残る二位置にも枠を与える。
+$W(A,z)$ を定理\ref{thm:negative-component-elliptic-graph}で使った
+$A_0=A,\ A_1=-A,\ \lambda=-1$ の四テンソルとする。
+$G'_k=\operatorname{diag}(zk,k,1,1)P$ とすれば
+\[
+ (F_k\otimes G_k\otimes F_k\otimes G'_k)\,W(A,z)
+                 =k^2 W(zk^2 A^*,z).
+\]
+これは厚い二色と薄い二色の式に代入すればよく、
+\path{computations/negative_descent.py} でも全成分を記号的に検算する。
+$G'_k\overline{G'_k}=I$ も成立するので、第三、第四位置にも
+$wF_k,G'_k$ を使った同じ固定基底を取れる。
+これで最高直線は共役で不変となり、一つの非零成分を1にすれば $K$ 上の窓を得る。
+\end{proof}
+
+\begin{corollary}[奇数次の障害と八次の構成]\label{cor:negative-generic-descent}
+負成分の有理商の一般点は、有限奇数次のどの拡大でも一辺の代表を持たない。
+この主張は定数体を代数閉体にしても成り立つ。
+一方、有理四変数からなる八次拡大で一辺も四窓も取れる。
+\end{corollary}
+\begin{proof}
+定数体を標数零の $k$ とし、
+$K=k(\delta,x,y,u,v,z)$ を有理関数体とする。前定理で
+\[
+          a=x+y\sqrt\delta,\qquad b=u+v\sqrt\delta
+\]
+を使う。$\sqrt\delta$ を添加すれば $a,d$ と $b,c$ から
+$x,y,u,v$ が戻る。従って $[A],z$ は一般点で、射影安定群の仮定も満たす。
+有理商への像は共役で固定されるので、その関数体は $K$ に埋め込まれる。
+$z=0$ の付値で $K(\sqrt\delta)/K$ は剰余次数2、分岐指数1だから、
+ノルムの付値は偶数である。よって $z$ はノルムではない。
+これが奇数次拡大 $K'/K$ でノルムになれば、さらに $K$ へノルムを取って
+$z^{[K':K]}$ が元の二次拡大のノルムとなり、やはり矛盾する。
+商の関数体の有限奇数次拡大を $K$ に移せば、体因子の少なくとも一つは奇数次である。
+従って前定理から最初の主張を得る。
+
+八次の構成では $a=1$ に取り、$U:(A,z)\mapsto(A^{\mathsf t},1/z)$
+を使う。この対合で固定される体は
+\[
+               k\big(z+1/z,\ b+c,\ (b-c)/(z-1/z),\ d\big)
+\]
+である。実際、$z$ を戻せば全ての座標が戻る。
+位数16の群による有理商の上でこの体の次数は8である。
+$\rho=z-1/z$ とし
+\[
+ A_0=\operatorname{diag}(z,z,z,1),\quad
+ A_2=\operatorname{diag}(1,1,-1,-1/z),\quad
+ A_3=\operatorname{diag}(1,1,-1,-1)P
+\]
+と書く。前定理と同じ四テンソルの比較により
+\[
+ (A_0\otimes P\otimes A_2\otimes A_3)W(A,z)
+               =-z W(A^{\mathsf t},1/z).
+\]
+四行列とも $U$ による共役との積が恒等である。従って各位置で共役の後に
+表示行列の逆を掛ければ、最高直線を保つ半線型対合が得られる。
+固定基底を取るには、各座標ベクトルとその像の和および差の $\rho$ 倍から独立な四本を
+選べばよい。実際、これらは二次拡大上で全ての座標ベクトルを張る。
+これで八次の体の上で代表を得る。
+\end{proof}
+
+\begin{proposition}[値が有理な四例]\label{prop:negative-real-examples}
+定理\ref{thm:negative-norm-obstruction}で $K=\mathbb Q,\ L=\mathbb Q(i)$ とする。
+次の四例は全て正則で、幾何学的な類は有理数上で定まる。
+\[
+\begin{array}{c|r|r|c|cc}
+ z&a&b&\text{幾何学的最小周期}&\mathbb R\text{ 上の代表}&\mathbb Q\text{ 上の代表}\\ \hline
+ -2&2+i&1+i&1&\text{なし}&\text{なし}\\
+ -2&1+i&2+i&2&\text{なし}&\text{なし}\\
+ 3 &1+i&2+i&2&\text{あり}&\text{なし}\\
+ 2 &1+i&2+i&2&\text{あり}&\text{あり}
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+$D$ は順に $9,12,-13,-8$ で、全例で $q=2i,t=2zi$、
+$p\ne0,\ t^2\ne-zq^2$ となる。
+定理\ref{thm:exceptional-exchange-eight-lines}の八直線に $(a,-b,-c,d)$ を代入すると、
+いずれにも乗らない。定理\ref{thm:negative-pairing-unmarked-quotient}の周期1の二平面には
+初めの例だけが入る。実数上ではノルムの正値性を使う。$3$ が有理数の二平方和なら、
+分母を払って互いに素な三整数について $m^2+n^2=3l^2$ を得るが、
+3を法としてまず $m,n$、次いで $l$ も3で割り切れる。
+最後は $w=1+i$ がノルム2を持つ。
+\end{proof}

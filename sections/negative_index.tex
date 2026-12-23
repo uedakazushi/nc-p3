@@ -1,0 +1,239 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{負成分の一般の同型類を実現する最小拡大次数}
+
+前節の二次体による必要条件は奇数次を排除する。
+ここでは二種類の置換を同時に使い、残る二次の場合も決定する。
+$k$ を任意の標数零の体とし、幾何学的な同型は代数閉包上で取る。
+
+\begin{theorem}[一般点の最小次数は四]\label{thm:negative-index-four}
+負成分の添字保持類の有理商の関数体を $F$ とする。
+一般の幾何学的類が有限拡大 $F'/F$ 上の一辺を持てば $4\mid[F':F]$ である。
+さらに次数4で $k$ 上有理な拡大体上に、その一辺と四窓を取れる。
+従って一辺でも四窓でも、代表を持つ有限拡大の最小次数は4である。
+\end{theorem}
+\begin{proof}[四変数と群作用]
+定理\ref{thm:negative-pairing-unmarked-quotient}を用い、
+$A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ を射影行列として
+\[
+ p=a+d,\quad R=2p+(1+z)(b+c/z),\quad
+ Y=a-d,\quad V=(1-z)(b-c/z)
+\]
+と置く。本節の $R,Y,V$ はパラメーターである。$p=1$ と規格化して
+$E=k(z,R,Y,V)$ とする。$s=z+1/z,\ \xi=2-s,\ m=s+2$ と書く。
+$E$ 上で次の四変換を取る。特記しない文字は保つ。
+\[
+\begin{array}{c|l}
+ U & z\mapsto1/z\\
+ Q & Y\mapsto-Y\\
+ T & V\mapsto-V\\
+ B & (R,Y,V)\mapsto(\xi/R,V/R,\xi Y/R)
+\end{array}
+\]
+$U$ は $A$ を転置する。$B$ は
+\[
+ C_z=\begin{pmatrix}1&1\\-z&-1\end{pmatrix},\qquad
+ A\longmapsto C_z A C_{1/z}^{\mathsf t}/R
+\]
+である。実際、分母で割る前の四変数は $(R,\xi p,V,\xi Y)$ である。
+四変換は以下の一辺の恒等式から幾何学的類を保つ。
+$B$ は $Q,T$ を交換し、$U$ は他の三つと可換で、
+$Q,T,B$ は位数8の二面体群を生成する。
+従って相異なる16変換を得る。これは前記の有限群商の一般次数を尽くし、
+$F=E^{\langle U,Q,T,B\rangle}$ となる。
+
+\paragraph{四次での代表}
+$h^2=z$ を添加し、$U$ は $h$ を $1/h$ に移し、$Q,T$ は $h$ を固定する。
+$E(h)$ における $\langle U,Q,T\rangle$ の固定体は
+\[
+                  F_4=k(h+1/h,R,Y^2,V^2)
+\]
+であり、$[E(h):E]=2$ なので $[F_4:F]=4$ である。
+
+四テンソルには $A$ の代わりに $A'=YV A$ を使う。
+この取り直しは命題\ref{prop:negative-edge-degree}の通り幾何学的な類を保つ。
+$P_0,P_1$ をそれぞれ文字 $0,1$ と文字 $2,3$ の交換、$P=P_0P_1$ とする。
+$D(a,b,c,d)$ を対角行列とし、次の表の各行のテンソル積を $L_\sigma$ と書く。
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|cccc}
+ &0&1&2&3\\ \hline
+ U&D(z,z,z,1)&P&D(1,1,-1,-1/z)&D(1,1,-1,-1)P\\
+ Q&P_0&P_1&P_0&P_1\\
+ T&D(1,1,1/h,h)P_1&D(1/h,h,1,1)P_0&
+ D(1,1,1/h,h)P_1&D(h,1/h,1,1)P_0
+\end{array}
+\]
+$W'=W(A',z)$ に作用させると
+\[
+     L_U W'=-z\,U(W'),\qquad L_Q W'=Q(W'),\qquad L_T W'=T(W').
+\]
+実際、$U$ の式は系\ref{cor:negative-generic-descent}の比較であり、
+他の二行は $YV$ に負号が付くため、行列 $A'$ の変換がそれぞれ
+$(a',b',c',d')\mapsto(-d',-b',-c',-a')$ および
+$(-a',-c'/z,-zb',-d')$ となることを代入して得る。
+どの位置でも表示行列を $l_\sigma$ として
+\[
+ \sigma(l_\sigma)l_\sigma=I,\qquad
+ \sigma(l_\tau)l_\sigma=\tau(l_\sigma)l_\tau .
+\]
+従って $l_\sigma^{-1}\sigma$ は三つの可換な半線型対合であり、
+四位置を合わせて最高直線を保つ。
+実際に固定基底の列を与える。
+$\eta=h-1/h$ とし、二行二列の行列を
+\[
+   S(u)=\begin{pmatrix}1&u\\1&-u\end{pmatrix},\qquad
+   T_0(x)=\begin{pmatrix}1+x&V(1-x)\\1+1/x&V(1-1/x)\end{pmatrix}
+\]
+と置く。次の四行列を取ればよい。
+\[
+\begin{aligned}
+ M_0&=D(1/h,1/h,1/h,1)\big(S(Y)\oplus S(V)\big),\\
+ M_1&=T_0(1/h)\oplus S(Y\eta),\\
+ M_2&=S(Y)\oplus\big(\operatorname{diag}(\eta,h\eta)S(V)\big),\\
+ M_3&=T_0(h)\oplus\eta S(Y/\eta).
+\end{aligned}
+\]
+全て可逆で、対応する位置で $\sigma(M_i)=l_\sigma M_i$ となる。
+従って
+\[
+          (1/z-1)\Big(\bigotimes_{i=0}^3 M_i^{-1}\Big)\,W'
+\]
+は $F_4$ 上の四テンソルである。実際、$U$ による $1/z-1$ の倍率は $-z$ で、
+$L_U$ の式と打ち消し合う。これで四窓、従って第一辺を得る。
+構成は \path{computations/negative_descent.py} の \texttt{--quartic} で、
+$h+1/h,R,Y^2,V^2$ の有理値からも実行できる。
+\end{proof}
+
+\begin{proof}[二次の中間体と射影比較]
+$g=QT$ とし $F_0=E^{\langle U,g,B\rangle}$ とする。$[F_0:F]=2$ である。
+次の式を使う。
+\[
+ \begin{aligned}
+ t&=R+\xi/R,& b_*&=t^2-4\xi,\\
+ n&=(Y+V/R)^2,& l&=\frac{Y-V/R}{(Y+V/R)(R-\xi/R)},\\
+ e&=\det(A)/R,&
+ 4e&=\frac{4-t}{m}-\frac n{4\xi}\big(t(1+l^2b_*)-2lb_*\big).
+ \end{aligned}
+\]
+最後の等式は
+$4\det A=1-(R-2)^2/m-Y^2-V^2/\xi$ による。
+$F_0=k(s,t,n,l)$ であり、四変数は独立である。
+実際 $s,t,n,l$ は不変で、$z,\ R-\xi/R,\ Y+V/R$ を戻せば
+$E$ を得る。この三つを $U,B,g$ がそれぞれ独立に二通りに動かす。
+
+一般の一辺の幾何学的射影安定群は、左右同時に掛ける
+\[
+            H=D(-1,-1,1,1),\qquad J=D(1,-1,1,-1)
+\]
+で生成される四元群である。これは前節のノルム判定と同じである。
+$P^{(i)}$ を四元群での文字 $i$ の加法とする。
+$\alpha^2=e,\ h^2=z$ として、$R(A,z)$ から各共役辺への比較を次の二枠で取る。
+\[
+ \renewcommand{\arraystretch}{1.25}
+ \begin{array}{c|cc}
+ &0&1\\\hline
+ U&D(z,z,z,1)&P^{(1)}\\
+ g&D(1/h,1/h,1/z,1)P^{(1)}&D(1/h,h,1,1)P^{(1)}\\
+ B&D(\alpha/h,\alpha/z,1/h,1)P^{(2)}
+    &D(\alpha/z,\alpha/h,1/z,1/h)P^{(3)}
+ \end{array}
+\]
+初めの二行は前節の恒等式である。第三行で一般の $\alpha$ を使うと、
+六列は行列 $\alpha^2 C_z A C_{1/z}^{\mathsf t}/\det A$ に属する六列に移る。
+$\alpha^2=e$ が規格化を与える。いずれも置換は平行移動なので
+$H,J$ と射影的に可換である。
+
+まず記号上で $U$ だけが $h$ を $1/h$ に移し、$\alpha$ は固定するとして
+二枠を合成する。この規則で各行は射影的に二乗が恒等、行同士も射影的に可換である。
+例えば $B$ の二乗の倍率は $\alpha/z,\alpha/h^3$ であり、
+$U$ との二通りの積の比は位置ごとにスカラーである。
+以上の各表の恒等式を \path{computations/verify_negative_index.py} で検算する。
+
+\paragraph{安定群に残る符号}
+$F_0$ の絶対Galois群を取り、$a\in F_0^\times$ に対して
+$\sigma(\sqrt a)=(-1)^{\chi_a(\sigma)}\sqrt a$ と書く。
+各 $\sigma$ に対し、その $E$ への制限を上記の三行で表し、
+記号上の規則で一辺から共役辺への射影比較 $C_\sigma$ を作る。
+実際の共役では、$h=(z+1)/\sqrt m$ なので、記号上の変化のほかに
+$h$ に $\chi_m$、$\alpha$ に $\chi_e$ の符号変更がある。
+$h$ の反転は $g$ の行に $H$、$B$ の行に $J$ を掛け、
+$\alpha$ の反転は $B$ の行に $H$ を掛ける。
+従って $\sigma(C_\tau)C_\sigma$ と $C_{\sigma\tau}$ の差で、
+$H$ の指数は
+\begin{equation}\label{eq:negative-index-sign}
+       \chi_m(\sigma)\chi_n(\tau)+\chi_e(\sigma)\chi_{b_*}(\tau)
+                      \pmod 2
+\end{equation}
+である。実際、$g$ と $B$ を使うかどうかをそれぞれ $\chi_n,\chi_{b_*}$ が与える。
+
+今、$F_0$ の有限拡大 $K$ 上に代表があれば、そこへの同型とその共役から
+$\sigma\in\operatorname{Gal}(\bar K/K)$ に対する比較をコサイクル条件を満たすように選べる。
+例えば $f$ が代表への比較なら $\sigma(f)^{-1}f$ でよい。
+上記の $C_\sigma$ との差は $H,J$ の積であるから、
+式\eqref{eq:negative-index-sign}はこの部分群で
+$\epsilon_\sigma+\epsilon_\tau-\epsilon_{\sigma\tau}$ の形である。
+ここで $\epsilon_\sigma$ は補正に使う $H$ の指数である。
+\end{proof}
+
+\begin{proof}[次数の下界]
+$(a,b)$ を二生成元の平方が $a,b$ で相互に反交換する四元数代数とし、
+$F_0$ 上の十六次元代数
+\[
+                     \mathcal D=(m,n)\otimes(e,b_*)
+\]
+を取る。まず前の符号条件を満たす $K$ では
+$\mathcal D\otimes K\simeq M_4(K)$ であることを直接確かめる。
+$X=\operatorname{diag}(1,-1)$、$Z$ を二座標の交換行列とする。
+\[
+ T_\sigma=
+ X^{\chi_n(\sigma)}Z^{\chi_m(\sigma)}
+       \otimes X^{\chi_{b_*}(\sigma)}Z^{\chi_e(\sigma)}
+\]
+と置く。$ZX=-XZ$ より $T_\sigma T_\tau$ と $T_{\sigma\tau}$ の間の符号の指数は
+まさに式\eqref{eq:negative-index-sign}である。
+従って $(-1)^{\epsilon_\sigma}T_\sigma\sigma$ は四次元空間への半線型作用である。
+全ての比較と符号は有限Galois拡大で定まるので、線型降下で $K$ 上の四次元空間を得る。
+この空間の自己準同型環に
+\[
+   \sqrt m X\otimes I,\quad\sqrt n Z\otimes I,\quad
+       I\otimes\sqrt e X,\quad I\otimes\sqrt{b_*}Z
+\]
+が入る。実際、共役による各平方根の符号が行列の共役で消える。
+これらは所定の関係を満たし、各元を高々一回ずつ使う十六積は
+代数閉包上でも一次独立なので主張を得る。
+
+\paragraph{一般点での可除性}
+$\mathcal D$ は可除代数である。これを $n$ 進完備化で示す。
+$K_1=k(s,t,l)$ とし、$K_1((n))$ で
+$e$ の平方類は $e_0=(4-t)/(4m)$ と等しい。
+実際、$e/e_0$ の定数項は1であり、平方根の各係数を順に取れる。
+$m=s+2$ は $K_1$ で平方でない。$a^2=m$ とする。
+
+$K_1(a)=k(a,t,l)$ 上で $(e_0,b_*)$ が可除であることを見る。
+$b_*=t^2+4a^2-16$ は素元である。実際、射影閉包は滑らかな平面二次曲線である。
+この素元での剰余体には
+\[
+       t=4(1-u^2)/(1+u^2),\qquad a=4u/(1+u^2)
+\]
+を使え、$u=2a/(4+t)$ である。
+$e_0$ の剰余は $(1+u^2)/8$ であり、単純零点を持つので平方でない。
+一方、この付値で $x^2-b_*y^2$ が単元なら、二項の付値の偶奇が異なるので
+$x$ は単元、$y$ は整で、剰余は平方である。
+従って $e_0$ は $\sqrt{b_*}$ の二次拡大のノルムでない。
+これで四元数代数が可除となる。実際、そのノルム形式は
+二次体のノルム二つを用いた $N(x)-e_0 N(y)$ であり、非零元では零にならない。
+
+この可除代数を $D_1$ と書く。$a$ の符号を変え、第二四元数代数の二生成元を固定する
+自己同型を $\iota$ とする。完備化後の $\mathcal D$ は
+\[
+              D_1((n))\oplus D_1((n))j,\qquad
+             j^2=n,\quad jx=\iota(x)j\quad(x\in D_1)
+\]
+となる。$j$ の冪に並べると、積の最低次係数は片方に必要なら $\iota$ を施して
+最低次係数同士を掛けたもので、零にならない。従って零因子がなく、有限次元なので
+完備化後も、元の体上でも可除である。
+
+ゆえに上記の $K^4$ は $\mathcal D$ の左加群として $F_0$ 上の次元が16の倍数であり、
+$4\mid[K:F_0]$ が従う。最後に $F'\otimes_F F_0$ の各体因子にこの結論を適用する。
+代表は各因子の上にもあり、次数の和は $[F':F]$ なので、求める下界を得る。
+\end{proof}
