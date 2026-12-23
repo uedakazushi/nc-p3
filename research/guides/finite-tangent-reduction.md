@@ -50,5 +50,5 @@ print('review',len(check),len(set(check)&finite),len(set(check)&gather(['thm:cla
 ```text
 local 249 456
 removed 716 added 2
-review 162 0 0
+review 161 0 0
 ```

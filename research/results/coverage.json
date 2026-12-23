@@ -1915,7 +1915,7 @@
     },
     {
       "id": "FINITE-FOURTEEN-CURVILINEAR-POSITIVE-MARKS",
-      "claim": "The fifteen-support positive-slice theorem for curvilinear windows extends to fourteen supports with at least seven sites outside J. Each embedded contact plane consists of rank-at-most-two matrices, so cannot lie in the intersection containing the invertible marked matrix. The contact conic allocation and its length-two incidence therefore apply.",
+      "claim": "For at least fourteen supports the curvilinear positive-slice reduction gives a contact conic, an isolated point and a common length-two incidence. There are at least seven sites outside J. Each embedded contact plane has rank at most two and cannot lie in the intersection containing the invertible marked matrix.",
       "proof": "sections/finite_seventeen_site_pencils.tex:prop:fifteen-curvilinear-positive-marks",
       "dependencies": [
         "FINITE-SIXTEEN-FOUR-DOUBLE-POSITIVE-MARKS",
@@ -1927,6 +1927,31 @@
         "date": "2026-12-15",
         "scope": "Only the support-independent reduction to a conic with nonzero Q uses the sixteen-site argument. The plane bound gives at least seven sites outside J at fourteen sites and eight at fifteen. The residual length is at least thirteen in both cases. No use of the later five-double or fifteen-site conclusion."
       }
+    },
+    {
+      "id": "FINITE-CURVILINEAR-FOURTEEN-MARK-BOUND",
+      "status": "proof_written",
+      "claim": "四辺有限・全中央支持4・両反対非同定・全局所環が曲線状で14支持以上なら反対階数は12以上。五空間の正次元切断は両核、有限切断は割線の三角形から共通三割線を生じる。 各単純印で両側の和の次元はそれぞれ6以上。",
+      "proof": "sections/finite_seventeen_site_pencils.tex:thm:finite-curvilinear-fourteen-mark-bound",
+      "dependencies": [
+        "PRINCIPAL-TRISECANT",
+        "FINITE-FOURTEEN-CURVILINEAR-POSITIVE-MARKS",
+        "sections/finite_seventeen_site_pencils.tex:lem:embedded-conic-contact-budget",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap",
+        "sections/finite_rank_nine_all_marks.tex:thm:finite-rank-nine-all-marks",
+        "sections/finite_marked_secant_pencil.tex:thm:finite-marked-secant-pencil",
+        "sections/finite_marked_five_space_secants.tex:prop:single-quartic-slice-kernel-symmetry",
+        "sections/finite_marked_five_space_secants.tex:thm:finite-marked-five-space-secants",
+        "sections/finite_curvilinear_pencils.tex:prop:curvilinear-marked-pencils",
+        "sections/finite_plane_sections_and_tangent_incidence.tex:thm:finite-plane-section-seven"
+      ],
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "単純印での二つの和を別々に評価。正次元切断では相対鉛筆が同じ長さで両核を固定する。有限切断では二重節点が動くときの残余商、両超平面に入る剰余割線、三角形の数を点検。"
+      },
+      "verification": [
+        "research/guides/finite-principal-trisecant.md"
+      ]
     },
     {
       "id": "FINITE-FOURTEEN-SIX-DOUBLE-FINITE-CROSS-INCIDENCE",
@@ -4464,14 +4489,17 @@
     },
     {
       "id": "FINITE-FOURTEEN-32222-LOW-RANKS-EXCLUDED",
-      "claim": "The full-middle-support fourteen-support curvilinear partition (3,2,2,2,2) is impossible in nonsymmetric four-finite windows at opposite ranks ten and eleven. At rank eleven at least one side needs five secants, but neither the five-cycle nor the pendant four-cycle can occur.",
+      "claim": "A four-finite window with full middle support, no opposite identification and curvilinear partition (3,2,2,2,2) on fourteen sites has opposite rank at least twelve. The argument uses the marked sums and no transverse-double square comparison.",
       "proof": "sections/finite_seventeen_site_pencils.tex:cor:fourteen-32222-low-ranks-excluded",
       "dependencies": [
-        "FINITE-FOURTEEN-32222-NO-NINE-SECANTS",
-        "FINITE-FOURTEEN-32222-PENDANT-ONLY-ENUMERATION",
-        "FINITE-FOURTEEN-32222-PENDANT-LAST-ORBITS"
+        "FINITE-CURVILINEAR-FOURTEEN-MARK-BOUND",
+        "sections/finite_opposite_product_gap.tex:thm:finite-opposite-product-gap"
       ],
-      "status": "proof_review_required"
+      "status": "proof_written",
+      "dependency_review": {
+        "date": "2026-12-23",
+        "scope": "New proof by the two marked sums. This does not validate the earlier pendant and triangle implications, whose review flags are retained."
+      }
     },
     {
       "id": "FINITE-FOURTEEN-SIX-DOUBLE-TRIANGLE-PLANE",

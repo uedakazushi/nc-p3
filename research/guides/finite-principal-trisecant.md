@@ -65,3 +65,38 @@ thm:finite-generic-reduced 622
 lem:finite-pair-direct 912
 thm:weight-cover-finite 936
 ```
+
+## 十四支持以上の単純印
+
+[二つの和の下界](../../sections/finite_seventeen_site_pencils.tex)では、正次元の切断で固定される両核の長さを同じ相対鉛筆で測る。有限切断では割線の三角形が共通三割線を与え得る。四節点では一方の平面切断の外だけを数える。五、六節点では残余全体を数える。この区別により、三角形を許し得る超平面は順に一枚、二枚、二枚になる。
+
+次の検算は必要数以上の辺を使う単純グラフを全て調べる。節点と支持の対応、接線、二重節点が動く場合の長さの上界は本文の証明による。続いて[原稿の参照網](manuscript-links.md)の変数を用いて、旧横断二重点の比較を要する箇所が新証明に入らないことを明示参照について調べる。
+
+```python
+from itertools import combinations
+from pathlib import Path
+import json
+for k,lower,cap in [(4,7-2,1),(5,13-4-1,2),(6,13,2)]:
+    pairs=list(combinations(range(k),2))
+    tris=[set(combinations(t,2)) for t in combinations(range(k),3)]
+    counts=[sum(t<=set(edges) for t in tris)
+            for size in range(lower,len(pairs)+1)
+            for edges in combinations(pairs,size)]
+    assert min(counts)>cap
+    print(k,lower,len(counts),min(counts),cap)
+R=json.loads(Path('research/results/coverage.json').read_text())['results']
+pending={x['proof'].split(':',1)[1] for x in R if x['status']=='proof_review_required'}
+new='thm:finite-curvilinear-fourteen-mark-bound'
+last='cor:fourteen-32222-low-ranks-excluded'
+assert new in alldag[last] and 'thm:principal-trisecant' in alldag[new]
+assert not any(':fourteen-' in x for x in gather([new]))
+assert not pending & gather([last,'lem:finite-pair-direct','thm:class-coordinates'])
+print(len(gather([new])),len(gather([last])),len(pending))
+```
+
+```text
+4 5 7 2 1
+5 8 56 4 2
+6 13 121 12 2
+513 514 161
+```
