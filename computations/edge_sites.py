@@ -88,6 +88,10 @@ def _section(basis, maps):
     return None
 
 
+class LowEvaluationRank(ValueError):
+    """Some projective evaluation has rank less than three."""
+
+
 def section(rows, *, finite_only=False):
     if (rows.shape != (6, 16) or rows.rank() != 6
             or any(x.is_Rational is not True for x in rows)):
@@ -101,7 +105,7 @@ def section(rows, *, finite_only=False):
     if finite_only:
         return None
     if not all(rank_three_everywhere(rel, rev) for rev in (False, True)):
-        raise ValueError('Evaluation rank below three: no geometric AS completion')
+        raise LowEvaluationRank('Evaluation rank below three: no geometric AS completion')
     if not any(maximal_minors(rel)):
         return _section(sp.eye(4)[:, :1], [fmpq_mat([[1]])]+[fmpq_mat(1, 1) for _ in range(3)])
     for a in _slices():

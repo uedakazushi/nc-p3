@@ -1,0 +1,133 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{一つの斉次計算による移動と印のない辺の判定}
+
+定理\ref{thm:edge-transport-pencil}の剰余体を斉次座標で取り出す。
+四枚の座標域を別々に扱わずに済む。斉次加群自体には原点に支持された部分が
+残り得るので、層の長さ一と、計算する次数での次元一を区別する。
+
+\begin{lemma}[九行の縮約の関係次数]\label{lem:transport-syzygies}
+補題\ref{lem:transport-products}の仮定と記号を使い、
+$A=\operatorname{Sym}V_1$、$e:R\otimes A(-1)\to V_2\otimes A$ を普遍評価とする。
+次を斉次次数零の写像とする。
+\[
+ E=e\otimes 1_{B^*},\qquad
+ D=d^{\mathsf t}E:R\otimes B^*\otimes A(-1)\longrightarrow U^*\otimes A.
+\]
+$\operatorname{coker}D$ は次数0と1だけにあり、次元は順に9と3である。
+$\ker D$ は次数3以下で生成される。
+\end{lemma}
+\begin{proof}
+$D$ の一次の列空間は $\delta^{\mathsf t}$ の像であり、次元は33である。
+この空間の一次式倍を消す二次の双対ベクトルを、対称双線型写像
+$T:V_1\times V_1\to U$ とみなす。各 $y$ で $T(y,-)$ は $\ker\delta$ に入るから、
+ある線型写像 $h:V_1\to H_0$ によって $T(y,x)=[h(y)\otimes x]$ と書ける。
+$\dim H_0=3$ より $h(x)=0$ となる $x\ne0$ がある。
+対称性により全ての $y$ で $h(y)\otimes x\in L$ となる。
+代数閉包で補完を選べば $L\subset R_0$ であり、
+定理\ref{thm:all-as-semistable}によって純関係がないので $h=0$ である。
+従って二次以上は全て像に入る。
+
+一次の列から独立な33本を残す。除いた列は次数1の関係を与える。
+$M=\operatorname{coker}D$ の最小解消で、残した列の関係の最小生成元は
+$\operatorname{Tor}^A_2(M,k)$ で測られる。多項式環のKoszul複体で計算すれば
+その次数 $n$ の部分は $\bigwedge^2 V_1\otimes M_{n-2}$ の部分商であり、
+$n\ge4$ で消える。
+\end{proof}
+
+\begin{theorem}[次数ごとの余剰と四移動]\label{thm:homogeneous-transport}
+前補題の下で $I=I_4(e)$、$C_0=\operatorname{coker}e$ と置き、
+\[
+ G=(F^*\otimes A)/(\operatorname{im}\Lambda^{\mathsf t}+I F^*),
+ \qquad h_n=\dim G_n-19\dim(C_0)_n
+\]
+を作る。$n\ge3$ で $h_n\ge1$、十分大きな $n$ で $h_n=1$ である。
+分母 $(1-t)^4$ で書いた二つのHilbert級数の分子の次数をともに超える整数を
+$m$ とすれば、$4\le n\le\max(4,m)$ のどこかで $h_n=1$ となる。
+
+$h_n=1$ となる任意の $n\ge4$ を取る。$E(\ker D)$ の生成元の
+$G$ での像 $g$ と座標 $x_i$ を選び、$a=\deg g<n$、
+$u=x_i^{n-a}g\ne0$ とできる。このとき四本の比例式
+\[
+          x_j x_i^{n-1-a}g=c_j u\qquad(0\le j\le3)
+\]
+で得る $(c_0:c_1:c_2:c_3)$ が四移動後の第一点 $p_*$ である。
+\end{theorem}
+\begin{proof}
+$F^*=\ker d^{\mathsf t}\subset V_2\otimes B^*$ から
+$G\to C_0\otimes B^*$ が誘導される。
+実際、$\Lambda^{\mathsf t}$ は $E$ の $J^*$ への制限であり、
+余因子行列により $I$ は $C_0$ を消す。従って完全列
+\[
+ 0\longrightarrow H\longrightarrow G\longrightarrow C_0\otimes B^*
+    \longrightarrow\operatorname{coker}D\longrightarrow0
+\]
+を得る。最後の余核は $d^{\mathsf t}$ の全射性による。
+$H$ は $E$ の像と $F^*\otimes A$ の交わりを $G$ に写したもの、
+すなわち $E(\ker D)$ の像である。補題\ref{lem:transport-syzygies}より
+$H$ は次数3以下で生成され、$n\ge2$ で $\dim H_n=h_n$ である。
+
+両評価の階数下界から $I$ は射影的に $X$ を定め、
+$C_0$ の層は $X$ 上で $V_2/\operatorname{im}e$ である。
+従って定理\ref{thm:edge-transport-pencil}で $\widetilde H$ は $p_*$ の剰余体となる。
+この議論は代数閉包でよい。Hilbert多項式は定数1であり、
+分子の全係数が寄与する $n\ge m$ では係数は既に多項式に一致する。
+実際、分子の次数 $s$ の項の寄与には $\binom{n-s+3}{3}$ を掛ければよい。
+
+次数3以下の生成元のどれかが $p_*$ で非零であり、そこで非零の座標を掛ければ
+次数3以降も非零像がある。よって下界と $u$ の存在を得る。
+$h_n=1$ なら $H_n$ から層の切断への写像は同型なので、どの非零の $u$ でも
+$x_i(p_*)\ne0$ であり、比例係数は $x_j(p_*)/x_i(p_*)$ である。
+生成元と正規形を入力体上で取れるから、この式で点も入力体に戻る。
+\end{proof}
+
+\begin{corollary}[印を指定しない一辺の一括判定]\label{cor:unmarked-edge-completion}
+標数零で順序付き六平面を与える。点対が有限なら
+定理\ref{thm:finite-unmarked-completion}を使う。
+正次元なら次の判定が幾何的な標準AS補完の存在と同値である。
+\begin{enumerate}
+\item 両側の評価階数が3以上であることを調べ、
+系\ref{cor:edge-site-pairs}の切断から任意の一閉点 $Q$ を取る。
+\item その剰余体で補題\ref{lem:transport-products}の次元と階数を調べ、
+定理\ref{thm:homogeneous-transport}で第一点を求める。これが $X$ 上にあり、
+$Q$ の第二点との二印の核が直線となることを課す。
+\item 核から作るテンソルで、二つの隣接切断の階数6、位置12での指定辺の一致、
+さらに各辺の第一評価の三次小行列式の係数階数20を課す。
+\end{enumerate}
+第二段で先に任意の候補を試し、$X$ 上で二印の核が直線となれば、
+直ちに第三段へ進んでよい。第二段の斉次計算で必要条件を満たせなければ棄却する。
+\end{corollary}
+\begin{proof}
+AS補完があれば定理\ref{thm:all-as-semistable}で第一段が可能であり、
+前定理までにより第二段を通る。核の検査は補題\ref{lem:two-point-shift-completion}の
+六方向を除いた後に行う。定理\ref{thm:two-point-shift-graph}により、$X$ 上で
+その核が直線となる第一点は求める点に限られ、テンソルも外二位置の枠を除いて決まる。
+従って試した候補から第三段に進む場合も必要性が保たれる。
+逆に第三段を通れば指定辺は正次元なので、
+定理\ref{thm:raw-positive-automatic}で全次数の結論が従う。
+\end{proof}
+
+\paragraph{剰余体上の実行}
+\path{computations/edge_completion.py} は有理入力で最初に固定印を試す。
+正次元の移動の候補に限り、点の定義多項式が相異なる一次式に分裂する素数で
+全根における値を同じ座標で正規化し、補間して有理係数の復元を試す。
+これは候補の供給だけで、二印の核以降は標数零で検査する。
+候補が得られなければ剰余体そのもので斉次計算を行う。
+有限辺で用いる命題\ref{prop:finite-edge-places}とは役割が異なる。
+
+\path{computations/verify_edge_completion.py} の一例を記す。
+五乗根 $\zeta\ne1$ を取り、四つの列
+$(1,\zeta^r,\zeta^{2r},\zeta^{3r})^{\mathsf t}$ を $r=1,2,4,3$ の順に枠とする。
+この枠で巡回順の隣同士の交換係数を2、向かい合う位置の係数を $-1$ とし、
+関係の共役和で有理数体へ降ろす。隣の四式には $1,\zeta,\zeta^2,\zeta^3$ を、
+対向する二式には $1,\zeta$ を掛けて跡を取る。
+前者はVandermonde行列、後者は $\zeta+\zeta^{-1}$ の二つの共役が異なることから
+六関係を張る。どの三位置でも交換係数の巡回積は1にならないから、
+点の台は六本の座標直線の和である。実際、非零の二座標の比は交換式で決まり、
+三つ同時に非零ならその巡回積が1になる。Galois群は四座標を巡回するので
+非空で大きさ二以下の台を保てず、有理点はない。
+元の枠で第四座標を零とする切断では分離元の多項式が
+\[
+          (z^2-5z+5)(z^4-5z^3+15z^2-25z+25)
+\]
+となる。二次の点は固定され、四次の点は動く。復元した残り三辺を順に評価し、
+両方で斉次計算の点と照合できる。

@@ -26,7 +26,7 @@ python3 computations/finite_completion.py "$work/reject.json" --exact
 
 関係の成分は `4*i+j` の順、整数か有理数文字列を使う。
 `finite` が偽なら適用範囲外で `geometric_as` は `null` となる。
-このときは[有限切断で点対を求める](edge-sites.md)。
+このときは[正次元の辺も扱う判定](edge-completion.md)で[有限切断](edge-sites.md)から一閉点を使う。
 有限な場合は `geometric_as` が補完の存在を判定する。
 最初の例は `W`、二番目は非AS、三番目は `B`、最後は `B` と `W` の両方である。
 
