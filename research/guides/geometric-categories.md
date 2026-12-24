@@ -908,3 +908,20 @@ PY
 ```
 
 [偏極を忘れたときの重複](../../sections/reflection_fricke_kummer.tex) を、判別群の貼合せとは独立に、周期に直交する原始法線の列挙と二次形式の簡約で調べる。最後の例は超越格子のGram行列が対角成分 $4,210$ の場合で、法線の第一・第三成分が $(105,1),(35,3),(21,5),(15,7)$ の四つとなる。同じK3曲面上で二型を合わせて八つの導来同値類を得る。次数2のKummer曲面への有理写像の存在にはMorrisonの定理を用いる。この有理写像は圏の復元には不要である。
+
+## 楕円曲面上での偏極交換
+
+[共通の楕円曲面](../../sections/reflection_fibers_weierstrass.tex) を $y^2+(1+\beta t)xy+t^4y=x^3$ とする。
+[二次同種写像の座標](../../sections/reflection_fibers_parameter.tex) と $\beta^4=-64(s+2)$ で結ばれ、$\beta^4=0,-256$ を除く。$\beta^4=-81$ では三重被覆の側だけに直線が生じる。[二つの縮約の図と因子](../../sections/reflection_fibers_exchange.tex) で四次を同時に作り、偏極の平均を取ると種数5の完全交叉になる。
+
+```sh
+python3 computations/reflection_fibers.py
+python3 -m unittest discover -s tests -p test_reflection_fibers.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_fibers import cover_orders, degrees, polarizations
+for p,e in [(3,1),(5,3)]:
+    print(p, [(k,cover_orders(e)[k]) for k in degrees(polarizations()[p])])
+PY
+```
+
+交点格子で $F$ に二本の鎖の基本ウェイトを加える計算と、$I_{12},IV^*$ の基本ウェイトで表示する計算を照合する。図の $-P$ はコードで `Q` と書く。二つの偏極の交点数は12、平均の平方は8である。[三重と五重の被覆](../../sections/reflection_fibers_covers.tex) は順に $ty$ の三乗根、$t^3y$ の五乗根で与えられる。上の例では縮約しない曲線上の位数が順に $(3,-9,3,0)$ と $(10,5,-15,0)$ になる。三次同種写像の式と商の判別式も記号計算で照合する。
