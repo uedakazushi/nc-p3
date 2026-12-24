@@ -1133,6 +1133,27 @@ PY
 
 上の計算ではまず商が滑らかな楕円四次となる七例について、分岐の単純性、楕円対合の数と、指定した一つの対合に対する印の数を調べる。二つの [三角形](../../sections/septic_bielliptic_triangle.tex) の例は各三類を与える。次に [五点配置](../../sections/septic_humbert.tex) と [三組の六点](../../sections/septic_bielliptic_six.tex) に対して、点数、射影安定群の位数、軌道数、各軌道の長さを出力する。五点なら一点と残りの分割を選ぶ十五通り、六点なら一点を選ぶ六通りが対象である。空の場合を除く全ての枝数 $1,2,3,4,5,6,9,15$ が現れる。
 
+## 七次で標準曲線に節点がある場合
+
+[極と二重被覆](../../sections/septic_stable.tex) は安定な標準完全交叉全体で使える。極の条件は、曲線外の点で三二次式を極化して得る一次式の張る空間が一次元という条件である。[第二の極](../../sections/septic_stable_reflections.tex) があれば、圏が存在する限り分岐切断は二捩れで不変であり、極は三つまたは五つになる。五つのときは [五点のうち単純な一点](../../sections/septic_stable_humbert.tex) を指定する。
+
+極が三つなら商は [三角形と被約二次曲線](../../sections/septic_stable_triples.tex) となり、各辺が相異なる二点で交わる場合に [頂点でない一交点](../../sections/septic_stable_conic.tex) を指定する。二次曲線が二直線に割れる場合も同じである。[二本の楕円曲線を四点で貼る場合](../../sections/septic_stable_lines.tex) に最大六類となる。全体の [空でないファイバーの個数](../../sections/septic_stable_fibers.tex) は 1,2,3,4,6 である。これは実際に AS 条件を満たす印の数を同型で割ったものである。
+
+```sh
+python3 computations/septic_stable.py
+python3 -m unittest discover -s tests -p test_septic_stable.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_stable import conic_orbits, examples, net, orbits
+a,b = examples()[0]
+print(net(a,b))
+sizes = {len(orbits(a,b)[1]) for a,b in examples()}
+sizes.add(conic_orbits((-1,1),(-2,2)))
+print(sorted(sizes))
+PY
+```
+
+二直線を交点からの二つの方向で与え、二行を保つ三文字の置換と印の軌道を求める。有理数の例では、四、六、八節点での接空間上の二次形式の階数も検算する。三式に関して同時に自己共役な作用素の空間の次元は4となる。これは二変数の部分での一つの倍率と三つの極の各倍率で尽きる次元である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
