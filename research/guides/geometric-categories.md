@@ -269,3 +269,29 @@ PY
 
 [計算](../../computations/exceptional_moduli.py)の三列は元の j、分岐四次の正規化の種数、安定六次式から読み直した j である。
 `stable_j` の入力はこの族の安定曲線の像に属することを仮定する。一般の六次式が像に入るかの判定には使わない。
+
+## 二次錐の動く切断と共鳴
+
+[行列Ore表示](../../sections/ore_cone.tex)で外側二文字の積を重み2の座標とすると、
+共役と逆の取り替えまでの自己同型と滑らかな平面切断を得る。
+母線に誘導する自己同型の固定点での微分を κ、繊維方向の線型部と底の微分の比を λ とする。
+切断とその逆像の交わりを母線に写した因子の式は `A+Bz+Cz²` と書く。
+二固定点があれば `0,∞` に取る。四点が相異なるとき `w=B²/(AC)` と
+`j=256(w−3)³/(w−4)` が定まる。非零二捩れ点の印は j には残らない。
+
+```sh
+python3 computations/verify_ore_cone.py
+PYTHONPATH=computations python3 - <<'PY'
+from ore_cone import cone_profile, ribbon_relations
+from sympy import I
+for k, l, f in [(2,1,(1,0,1)), (I,-1,(2,-3,1)), (-1,1,(1,0,0))]:
+    profile = cone_profile(k,l,f)
+    print(profile.other_components, profile.w, profile.j)
+print(ribbon_relations(3,7))
+PY
+```
+
+[共鳴](../../sections/ore_cone_boundary.tex)では輸送が −1 の二重直線の配置を使う。
+線束の貼合せの二つの一次の差を入れると、三本の式の平行移動の量が得られる。
+二次因子は元の点対応と残る直線の交わりである。コードは幾何データから交叉と数値を取り出す。
+重根と取付点の一致を区別するには因子をそのまま保つ。κ=λ=1 は可換類への流入として別に扱う。

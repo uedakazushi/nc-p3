@@ -32044,6 +32044,161 @@
       }
     },
     {
+      "id": "ORE-TORUS",
+      "status": "proof_written",
+      "claim": "In the matrix Ore family with nonzero correction the standard torus is intrinsic up to conjugacy. The entire indexed comparison consists of simultaneous base change, a fourth root, scaling the binary form and exchange of the two outer generators.",
+      "proof": "sections/ore_cone.tex:lem:ore-torus",
+      "dependencies": [
+        "ORE-MATRIX-FAMILY-IN-COMPONENT",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "トーラスの共役、二文字の交換、一般化Weyl代数と錐の持上げ、四点の二重被覆を確認。面値と補正の全場合を照合。共鳴で線束の貼合せと残る二次因子、退化の平坦性を確認。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/ore_cone.py",
+        "computations/verify_ore_cone.py",
+        "tests/test_ore_cone.py"
+      ]
+    },
+    {
+      "id": "ORE-CONE",
+      "status": "proof_written",
+      "claim": "Unmarked categories of matrix Ore type with nonzero correction correspond to a quadric cone, a smooth plane section and an automorphism moving the section, up to conjugation and inversion.",
+      "proof": "sections/ore_cone.tex:thm:ore-cone",
+      "dependencies": [
+        "ALL-CATEGORY-DOMAINS",
+        "ALL-COMPONENT-PERIOD-SETS",
+        "ORE-TORUS",
+        "ORE-MATRIX-FAMILY-IN-COMPONENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "トーラスの共役、二文字の交換、一般化Weyl代数と錐の持上げ、四点の二重被覆を確認。面値と補正の全場合を照合。共鳴で線束の貼合せと残る二次因子、退化の平坦性を確認。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/ore_cone.py",
+        "computations/verify_ore_cone.py",
+        "tests/test_ore_cone.py"
+      ]
+    },
+    {
+      "id": "ORE-CONE-ELLIPTIC",
+      "status": "proof_written",
+      "claim": "The ruling has a degree-two divisor and two multipliers. With four distinct points the data are an elliptic curve with nonzero two-torsion and the two multipliers modulo independent inversions.",
+      "proof": "sections/ore_cone.tex:cor:ore-cone-elliptic",
+      "dependencies": [
+        "ORE-CONE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "トーラスの共役、二文字の交換、一般化Weyl代数と錐の持上げ、四点の二重被覆を確認。面値と補正の全場合を照合。共鳴で線束の貼合せと残る二次因子、退化の平坦性を確認。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/ore_cone.py",
+        "computations/verify_ore_cone.py",
+        "tests/test_ore_cone.py"
+      ]
+    },
+    {
+      "id": "ORE-CONE-INCIDENCE",
+      "status": "proof_written",
+      "claim": "The multipliers and harmonic condition read off incidence with the central, reflection, negative, Walsh and pure-square components away from the commutative closed class.",
+      "proof": "sections/ore_cone.tex:prop:ore-cone-incidence",
+      "dependencies": [
+        "ORE-CONE",
+        "ORE-SINGLE-FACE-COMPONENT-LAYER",
+        "CENTRAL-LOG-ALL",
+        "ORE-TORUS",
+        "ORE-REFLECTION-ALL",
+        "CENTRAL-NEGATIVE-ORE-WALSH",
+        "sections/central_marks.tex:eq:central-two-marks",
+        "ORE-EDGES-ALL",
+        "SQUARE-ALL-OTHER-INCIDENCE",
+        "sections/quantum_face_resonance.tex:thm:quantum-face-resonance",
+        "CLOSED-FORMATS-SIX",
+        "COMPONENT-NERVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "トーラスの共役、二文字の交換、一般化Weyl代数と錐の持上げ、四点の二重被覆を確認。面値と補正の全場合を照合。共鳴で線束の貼合せと残る二次因子、退化の平坦性を確認。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/ore_cone.py",
+        "computations/verify_ore_cone.py",
+        "tests/test_ore_cone.py"
+      ]
+    },
+    {
+      "id": "ORE-CONE-BOUNDARY",
+      "status": "proof_written",
+      "claim": "All categories of L(1,1,2) off the commutative closed class are recovered from quantum Picard data, the moving smooth section on the cone or a quadratic divisor on the line joining the two gluing points of nonreduced Picard data with holonomy minus one.",
+      "proof": "sections/ore_cone_boundary.tex:thm:ore-cone-boundary",
+      "dependencies": [
+        "QUANTUM-PICARD",
+        "sections/ore_cone.tex:thm:ore-cone",
+        "QUANTUM-PICARD-GLUING",
+        "sections/central_pbw_components.tex:eq:resonant-czero-graded-relations",
+        "sections/central_pbw_components.tex:thm:central-pbw-resonant-two-charts",
+        "sections/central_pbw_components.tex:thm:central-pbw-resonant-ore-membership",
+        "ALL-CATEGORY-DOMAINS",
+        "ALL-COMPONENT-PERIOD-SETS",
+        "sections/resonant_fiber_classification.tex:lem:resonant-common-equivariant-coordinates",
+        "QUANTUM-LOG-NONCOMMUTATIVE",
+        "ORE-EDGES-ALL",
+        "ORE-SINGLE-FACE-COMPONENT-LAYER",
+        "sections/quantum_indexed.tex:thm:quantum-indexed-all",
+        "sections/quantum_face_resonance.tex:thm:quantum-face-resonance",
+        "sections/central_pbw_components.tex:eq:central-pbw-ore-completed-coefficients",
+        "sections/ore_cone.tex:lem:ore-torus",
+        "sections/central_pbw_components.tex:thm:central-pbw-two-unit-indexed-classes",
+        "sections/resonant_fiber_classification.tex:thm:resonant-full-boundary-indexed-classes",
+        "sections/central_pbw_components.tex:eq:central-pbw-two-unit-relations",
+        "sections/ore_cone_boundary.tex:eq:ore-decorated-ribbon"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "トーラスの共役、二文字の交換、一般化Weyl代数と錐の持上げ、四点の二重被覆を確認。面値と補正の全場合を照合。共鳴で線束の貼合せと残る二次因子、退化の平坦性を確認。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/ore_cone.py",
+        "computations/verify_ore_cone.py",
+        "tests/test_ore_cone.py"
+      ]
+    },
+    {
+      "id": "ORE-RIBBON-SPECIALIZATION",
+      "status": "proof_written",
+      "claim": "Resonant decorated ribbons specialize in a flat two-parameter family to both the cone and the quantum loci and to a reduced configuration at the origin.",
+      "proof": "sections/ore_cone_boundary.tex:cor:ore-ribbon-specialization",
+      "dependencies": [
+        "sections/ore_cone.tex:cor:ore-cone-elliptic",
+        "sections/ore_cone_boundary.tex:eq:ore-decorated-ribbon"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "トーラスの共役、二文字の交換、一般化Weyl代数と錐の持上げ、四点の二重被覆を確認。面値と補正の全場合を照合。共鳴で線束の貼合せと残る二次因子、退化の平坦性を確認。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/ore_cone.py",
+        "computations/verify_ore_cone.py",
+        "tests/test_ore_cone.py"
+      ]
+    },
+    {
       "id": "CENTRAL-WALSH-QUARTIC",
       "status": "proved_under_stated_hypotheses",
       "statement": "Central meets Walsh in an irreducible 66-dimensional quartic locus in marked coordinates. Only the ternary potential matters, and for a smooth point cubic the condition is exact order four.",
