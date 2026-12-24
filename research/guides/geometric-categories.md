@@ -1471,6 +1471,34 @@ PY
 各下界は非空開部分で使い、特定の切断が滑らかかどうかをこれで判定しない。
 同じ圏からの全ての切断が同じ像を持つという主張もしていない。
 
+## 種数十一の平面切断を有理自己写像の二周期軌道として読む
+
+七次と平面七点に共通する因子の一般点では、[二次曲線](../../sections/product_conic.tex) 上の
+[二つの次数五の自己写像](../../sections/product_maps.tex) と四次式を使える。
+[二周期の十組](../../sections/product_cycles.tex) はCoble曲面の平面模型の十節点に当たる。
+鉛筆で動かすと [平面五次曲線](../../sections/product_quintic.tex) と
+[種数十六の二重被覆](../../sections/product_periods.tex) を得る。
+[二十点のモノドロミー](../../sections/product_wreath.tex) と
+[次数190の判別式](../../sections/product_dynatomic.tex) は分岐と次数低下を区別する。
+
+```sh
+python3 computations/product_dynamics.py
+python3 -m unittest discover -s tests -p test_product_dynamics.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_dynamics import discriminant
+print(sorted((int(e), f.degree()) for f, e in discriminant().factor_squarefree()[1]))
+PY
+```
+
+二つの3行5列の整数行列は、二次曲線の上の三つの四次式の係数を昇冪順に与える。
+二次曲線を $[1:x:x^2]$ として、二点を結ぶ直線を使った行列式と束の行列式を整数上で比較する。
+平面五次の三偏微分の倍は法1009で十次の66次元を張る。
+両端の二周期点の式は次数20で重根がない。
+一般の二周期点の式の判別式は鉛筆の母数で次数190以下なので、連続する191整数での整数判別式から復元する。
+重複度1、2、12で次数10、30、10に分かれる。
+最初と最後は固定点の倍率が負一の条件と二つの五次式の終結式に独立に照合する。
+固定点が無限遠になるときの共通最高次係数は先に割る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
