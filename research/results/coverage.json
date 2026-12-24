@@ -46105,6 +46105,137 @@
       ]
     },
     {
+      "id": "POINTED-BIVECTORS",
+      "status": "proof_written",
+      "claim": "For n at least seven every global algebraic bivector on the stable configuration quotient is the image of a linear combination of invariant bivectors on pairs, unique modulo differences of potentials.",
+      "proof": "sections/pointed_poisson.tex:thm:pointed-bivectors",
+      "dependencies": [
+        "sections/pointed_poisson.tex:eq:pointed-bivector",
+        "sections/pointed_poisson.tex:eq:pointed-obstruction"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "余次元三の台のコホモロジー、大域外積、三対の交代差、縦座標と三次の係数、勾配と接線、特異点の群の分解、テータ積による極限を点検。横座標の一致、三対の交代差の核、節点と尖点と原点の変更を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/pointed_poisson.py",
+        "tests/test_pointed_poisson.py"
+      ]
+    },
+    {
+      "id": "POINTED-JACOBI",
+      "status": "proof_written",
+      "claim": "Jacobi on the quotient is equivalent to expressing the squares of the alternating triple sums as sums of three symmetric pair values.",
+      "proof": "sections/pointed_jacobi.tex:lem:pointed-jacobi",
+      "dependencies": [
+        "sections/pointed_poisson.tex:eq:pointed-bivector",
+        "POINTED-BIVECTORS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "余次元三の台のコホモロジー、大域外積、三対の交代差、縦座標と三次の係数、勾配と接線、特異点の群の分解、テータ積による極限を点検。横座標の一致、三対の交代差の核、節点と尖点と原点の変更を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/pointed_poisson.py",
+        "tests/test_pointed_poisson.py"
+      ]
+    },
+    {
+      "id": "POINTED-WEIERSTRASS",
+      "status": "proof_written",
+      "claim": "The triple identities recover a short cubic equation and its marked coordinates polynomially, including tangent slopes at opposite marks.",
+      "proof": "sections/pointed_weierstrass.tex:lem:pointed-weierstrass",
+      "dependencies": [
+        "sections/pointed_weierstrass.tex:eq:pointed-slope",
+        "POINTED-JACOBI"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "余次元三の台のコホモロジー、大域外積、三対の交代差、縦座標と三次の係数、勾配と接線、特異点の群の分解、テータ積による極限を点検。横座標の一致、三対の交代差の核、節点と尖点と原点の変更を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/pointed_poisson.py",
+        "tests/test_pointed_poisson.py"
+      ]
+    },
+    {
+      "id": "POINTED-ELLIPTIC",
+      "status": "proof_written",
+      "claim": "Off the discriminant the global Poisson structures classify ordered smooth elliptic curves with a nonzero differential. Scaling the differential acts inversely on the bivector.",
+      "proof": "sections/pointed_elliptic.tex:thm:pointed-elliptic",
+      "dependencies": [
+        "POINTED-WEIERSTRASS",
+        "POINTED-BIVECTORS",
+        "POINTED-JACOBI"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "余次元三の台のコホモロジー、大域外積、三対の交代差、縦座標と三次の係数、勾配と接線、特異点の群の分解、テータ積による極限を点検。横座標の一致、三対の交代差の核、節点と尖点と原点の変更を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/pointed_poisson.py",
+        "tests/test_pointed_poisson.py"
+      ]
+    },
+    {
+      "id": "POINTED-BOUNDARY",
+      "status": "proof_written",
+      "claim": "On the discriminant the structures correspond to cyclically ordered multiplicative configurations with a scalar modulo reversal, or unordered additive configurations.",
+      "proof": "sections/pointed_boundary.tex:thm:pointed-boundary",
+      "dependencies": [
+        "sections/pointed_weierstrass.tex:eq:pointed-y",
+        "sections/pointed_weierstrass.tex:eq:pointed-A",
+        "sections/pointed_weierstrass.tex:eq:pointed-slope",
+        "sections/pointed_boundary.tex:eq:pointed-constant",
+        "POINTED-WEIERSTRASS",
+        "POINTED-BIVECTORS",
+        "POINTED-JACOBI"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "余次元三の台のコホモロジー、大域外積、三対の交代差、縦座標と三次の係数、勾配と接線、特異点の群の分解、テータ積による極限を点検。横座標の一致、三対の交代差の核、節点と尖点と原点の変更を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/pointed_poisson.py",
+        "tests/test_pointed_poisson.py"
+      ]
+    },
+    {
+      "id": "POINTED-SMOOTHING",
+      "status": "proof_written",
+      "claim": "The reduced Poisson cone is irreducible of dimension n+1 with projectivized smooth cubic locus M_{1,n}. Both boundary types occur as limits.",
+      "proof": "sections/pointed_smoothing.tex:thm:pointed-smoothing",
+      "dependencies": [
+        "POINTED-BOUNDARY",
+        "POINTED-ELLIPTIC",
+        "POINTED-WEIERSTRASS",
+        "sections/pointed_weierstrass.tex:eq:pointed-y",
+        "sections/pointed_weierstrass.tex:eq:pointed-A",
+        "sections/pointed_elliptic.tex:eq:pointed-zeta",
+        "sections/pointed_poisson.tex:eq:pointed-bivector"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "余次元三の台のコホモロジー、大域外積、三対の交代差、縦座標と三次の係数、勾配と接線、特異点の群の分解、テータ積による極限を点検。横座標の一致、三対の交代差の核、節点と尖点と原点の変更を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/pointed_poisson.py",
+        "tests/test_pointed_poisson.py"
+      ]
+    },
+    {
       "id": "SEPTIC-FIVE-COORDINATES",
       "status": "proof_written",
       "claim": "On the open septic locus where p q lambda is nonzero the geometric indexed orbits are closed in the AS locus and have stabilizer of order two. Two disjoint rational charts of dimensions five and four give all of them exactly once and exhibit a pure relation at vanishing norm.",

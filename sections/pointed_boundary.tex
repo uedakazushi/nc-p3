@@ -1,0 +1,90 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{境界にある巡回順序と加法群の配置}
+\label{sec:pointed-boundary}
+
+\begin{theorem}[判別式が零の全Poisson構造]\label{thm:pointed-boundary}
+$4A^3+27B^2=0$ における大域Poisson構造は、次の二種のデータと
+記載の同一視によって自然に分類される。
+\begin{enumerate}
+\item 節点の場合、$\lambda\in\mathbb C^\times$ を一つ取り、
+全ての番号を空でない組に分割して、組全体に巡回順序を付ける。
+各組で相異なる $w_i\in\mathbb C^\times$ を一斉の倍率を除いて指定する。
+これらの倍率は組ごとに独立である。
+全体で $\lambda\mapsto-\lambda$ とともに巡回順序を逆にし、
+全ての $w_i$ を逆数にする操作も同一視する。
+巡回順序を一箇所で切り、次で代表する。
+\[
+ c_{ij}=
+ \begin{cases}
+      \lambda(w_i+w_j)/(w_i-w_j)&\text{同じ組},\\
+      \lambda&\text{$i$ の組が $j$ の組より前},\\
+      -\lambda&\text{$i$ の組が $j$ の組より後}.
+ \end{cases}
+\]
+\item 尖点の場合、番号の集合を空でない組に分割し、
+各組で相異なる $v_i\in\mathbb C$ を組ごとの一斉の平行移動を除いて指定する。
+組全体には順序を付けない。同じ組では $c_{ij}=1/(v_i-v_j)$、
+異なる組では $c_{ij}=0$ とする。各組が一文字の場合は零構造である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}[特異点に送られる印を分ける]
+三次は $y^2=(x-r)^2(x+2r)$ と一意に書ける。$\lambda^2=3r$ とする。
+$0$ を含めて滑らかな点に行く番号の集合を $I$ とし、
+残りを $J$ とする。$i\in I\setminus\{0\}$ に対し
+\[
+              s_i=y_i/(x_i-r),\qquad x_i=s_i^2-2r,\qquad
+              y_i=s_i(s_i^2-3r)
+\]
+とする。$s_i$ は互いに異なり $\pm\lambda$ を避ける。
+式\eqref{eq:pointed-y}と式\eqref{eq:pointed-A}を使うと
+\[
+  a_{ij}=
+  \begin{cases}
+      s_i-s_j+(s_i s_j-\lambda^2)/(s_i-s_j)&i,j\in I\setminus\{0\},\\
+      s_i&i\in I\setminus\{0\},\ j\in J .
+  \end{cases}
+\]
+第一行で $s_j=-s_i$ のときにも接線の式で成立する。
+そこで $b_i=-s_i$、$b_0=b_j=0$（$j\in J$）として
+$c_{ij}\mapsto c_{ij}+b_i-b_j$ を行うと、
+$I,J$ の間の係数は零となり、$c_{0i}=s_i$ となる。
+両集合の各々の内部では
+\begin{equation}\label{eq:pointed-constant}
+           c_{ij}c_{jk}+c_{jk}c_{ki}+c_{ki}c_{ij}=-\lambda^2
+\end{equation}
+である。$I$ では上式の代入、$J$ では式\eqref{eq:pointed-slope}による。
+さらに $I$ から $J$ への係数を一斉に $\lambda$ にできる。
+これも許された変更であり、今度は全ての三文字で
+式\eqref{eq:pointed-constant}を得る。
+\end{proof}
+\begin{proof}[組と順序]
+$\lambda\ne0$ なら式\eqref{eq:pointed-constant}は
+\[
+               \prod_{\mathrm{cyc}}(c_{ij}+\lambda)
+                       =\prod_{\mathrm{cyc}}(c_{ij}-\lambda)
+\]
+と同値である。
+$c_{ij}\ne\pm\lambda$ の関係に等号 $i=j$ を加えると同値関係になる。
+実際、二辺が条件を満たせば第三辺も同様である。
+同じ組の中では $(c_{ij}+\lambda)/(c_{ij}-\lambda)$ の巡回積が1だから
+$w_i/w_j$ と一意に書ける。ただし全体の倍率を除く。
+異なる組の間では $\lambda$ か $-\lambda$ の値は組ごとに一定である。
+実際、一辺だけが組の中の三角形で上の積を取ればよい。
+組の間の向きで有向三角形がないから全順序が得られる。
+先頭の組を末尾に移すと、その組から他への係数だけが $-2\lambda$ 変わり、
+これは双ベクトルを変えない。
+$\lambda=0$ なら非零の辺による同じ関係が同値関係になり、
+組内で $1/c_{ij}$ の巡回和が零だから $v_i-v_j$ と書ける。
+
+逆に記載の式は式\eqref{eq:pointed-constant}を満たすから
+$u_{ij}=c_{ij}^2-2r$ と取ることができる。
+$0$ の組を先頭に取れば、$x_i=u_{0i}$ は他の組でちょうど $r$、
+同じ組では $s_i=c_{0i}$ を使って $s_i^2-2r$ である。
+前半の計算を逆にすれば補題\ref{lem:pointed-weierstrass}の
+$y_i,A,B$ は上のものになる。従って $r$ と同じ組に属する関係は、
+それぞれ三次と $u_{ij}\ne r$ から一意に読める。
+$0$ と同じ組では $s_i$ が戻り、別の組の中では $c_{ij}=t_{0ij}$ である。
+二つの別の組の前後は、$0$ の組を先頭にしたとき
+$t_{0ij}=\pm\lambda$ によって判定できる。
+これで倍率、平行移動、切る位置、$\lambda$ の符号のほかには自由度がない。
+\end{proof}

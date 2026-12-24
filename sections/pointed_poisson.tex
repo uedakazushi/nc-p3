@@ -1,0 +1,92 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{射影直線の配置空間のPoisson構造と有標三次曲線}
+\label{sec:pointed-poisson}
+
+七次と中央の圏を記述した空間 $G_n$ そのもののPoisson構造を調べる。
+線束の評価で得た楕円曲線と、中央成分の幾何に現れた正則微分を
+一つの大域切断から取り出すためである。
+ここでは $n\ge7$、印の番号は $0,1,\ldots,n-1$ とし、
+$G_n$ 上で正則な代数的双ベクトルを考える。
+この節のPoisson構造は $G_n$ 上のものである。
+同じ圏の表示から得る射影三空間のPoisson構造との区別が必要である。
+
+\subsection{二文字の係数ですべての双ベクトルを表す}
+\label{sec:pointed-bivectors}
+
+印のアフィン座標を $z_i$ と書く。交代的な係数 $c_{ij}=-c_{ji}$ に対して
+\begin{equation}\label{eq:pointed-bivector}
+       \pi_c=\sum_{i<j} c_{ij}(z_i-z_j)^2
+                   \frac{\partial}{\partial z_i}\wedge
+                   \frac{\partial}{\partial z_j}
+\end{equation}
+と置く。各項は無限遠でも正則で、射影変換群の一斉の作用で不変である。
+商に押し出した双ベクトルも同じ記号で表す。
+
+\begin{theorem}[大域双ベクトルの空間]\label{thm:pointed-bivectors}
+$G_n$ 上の大域双ベクトルは全て式\eqref{eq:pointed-bivector}から得られる。
+同じものを与える自由度は $c_{ij}\mapsto c_{ij}+b_i-b_j$ であり、
+空間の次元は $\binom{n-1}{2}$ である。
+\end{theorem}
+\begin{proof}[接束の外積]
+$X=(\mathbb P^1)^n$、$X^s$ を $G_n$ を作る安定な配置の開集合とし、
+$q:X^s\to G_n$ と書く。$\mathfrak g=\mathfrak{sl}_2$ とし、
+定ベクトル空間と自明束を同じ記号で表す。主束の接束の列から
+\[
+     0\longrightarrow\operatorname{Sym}^2\mathfrak g
+       \longrightarrow \mathfrak g\otimes T_{X^s}
+       \longrightarrow \bigwedge^2 T_{X^s}
+       \longrightarrow q^*\bigwedge^2 T_{G_n}\longrightarrow0
+\]
+を得る。中央の射の像を $\mathcal K$ とする。
+補集合の余次元が3以上なので $H^1(X^s,T_{X^s})=0$ である。
+また
+\begin{equation}\label{eq:pointed-obstruction}
+  \left(\operatorname{Sym}^2\mathfrak g\otimes H^2(X^s,\mathcal O)\right)^{\mathrm{SL}_2}=0
+\end{equation}
+が成り立つことを後半で示す。
+これらと不変部分を取る関手の完全性から
+$H^1(X^s,\mathcal K)^{\mathrm{SL}_2}=0$ を得る。
+よって商の全ての双ベクトルが不変な双ベクトルから来る。
+それらは $X$ 上に延び、異なる二因子の大域ベクトル場のテンソル積に
+不変部分がちょうど一次元ずつある。
+その生成元は式\eqref{eq:pointed-bivector}の各項である。
+
+$b_i-b_j$ を加えても、各 $i$ で二次式 $(z_i-z)^2$ の
+全ての印での評価は射影変換方向なので商で零となる。
+逆に零になるなら $c_{0i}=0$ とした上で、
+$z_0=z_i,\ z_j=z_k$ とし、両者の位置は異なるとして
+二つの差の微分に評価する。これらの微分は一斉の射影変換方向を消す。
+従って $c_{ij}=c_{ik}$ であり、交代性と合わせて全て零になる。
+\end{proof}
+\begin{proof}[余次元三の補集合の寄与]
+$n\ge9$ なら補集合の余次元は4以上で、式\eqref{eq:pointed-obstruction}は直ちに従う。
+$n=7,8$ では $Z=X\setminus X^s$ は四点の対角部分の合併である。
+$H^2(X^s,\mathcal O)=H_Z^3(X,\mathcal O)$ を
+台の合併のMayer--Vietorisスペクトル系列で調べる。
+$p+1$ 個の異なる四点対角部分の交わりを台とする次数 $q$ の群が
+全次数 $q-p$ に寄与する。
+
+交わりは一つの集合の $h\ge4$ 点の一致、または八点のときの
+互いに素な二つの四点の一致である。
+前者は余次元 $h-1$ の正則埋込みで、
+法束 $\mathcal N$ は一致点の因子上の $\mathcal O(2)$ の $h-1$ 個の和である。
+局所コホモロジー層は次数 $h-1$ にだけ現れ、増大する極の濾過の商は
+\[
+              \det\mathcal N\otimes\operatorname{Sym}^j\mathcal N
+                            \qquad(j\ge0)
+\]
+である。実際、正則な局所方程式の負冪の積で書き、
+全ての冪が負である部分の全極次数を使えばよい。
+各商には高次コホモロジーがなく、大域切断の既約成分の最高ウェイトは
+$2(h-1+j)\ge6$ である。
+後者は二つの独立な対角部分で同じ計算により $q=6$ のみ、
+$p=1$ なので全次数3には寄与しない。
+以上から最高ウェイトが0と4だけの $\operatorname{Sym}^2\mathfrak g$ との
+テンソル積に不変成分はない。これで式\eqref{eq:pointed-obstruction}を得る。
+\end{proof}
+
+\input{../sections/pointed_jacobi}
+\input{../sections/pointed_weierstrass}
+\input{../sections/pointed_elliptic}
+\input{../sections/pointed_boundary}
+\input{../sections/pointed_smoothing}

@@ -1296,6 +1296,23 @@ PY
 
 $y^2=x^3-25x$ の相異なる八点と十二点で、四つの平方根とそれ以外の一つの束の評価行列式を調べる。全ての相補小行列式の積から張る空間の次元を求める。核から余核への微分の行列式を用いると、五つの二次項の階数は順に $3,3,3,3,4$ になる。最後の出力は十二点の場合のこの列である。
 
+## 配置空間上の大域Poisson構造
+
+七点以上を載せた射影直線の安定な配置空間で、[全ての大域双ベクトル](../../sections/pointed_poisson.tex) を求める。[Jacobi恒等式](../../sections/pointed_jacobi.tex) を満たすと、[三次方程式](../../sections/pointed_weierstrass.tex) が戻る。非特異なら [正則微分付き有標楕円曲線](../../sections/pointed_elliptic.tex) が戻り、微分の倍率の逆がPoisson構造の倍率に一致する。
+
+[節点では巡回順序を持つ乗法群、尖点では順序を持たない加法群の組](../../sections/pointed_boundary.tex) を用いる。これらは全て [滑らかな楕円曲線からの極限](../../sections/pointed_smoothing.tex) である。対象は配置空間上のPoisson構造であり、圏の表示に伴う三次元空間上の括弧と区別する。
+
+```sh
+python3 computations/pointed_poisson.py
+python3 -m unittest discover -s tests -p test_pointed_poisson.py
+PYTHONPATH=computations python3 - <<'PY'
+from pointed_poisson import boundary, recover
+print(recover(boundary((2, 3, 2), 3)))
+PY
+```
+
+三文字の平方から二文字の係数を解き、横座標が同じ二点を含む七点、八点、十二点で有標曲線を復元する。三対の交代差の核の次元、原点や切る位置への独立性、節点・尖点・零構造とJacobi恒等式を外れた例を検査する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

@@ -1,0 +1,56 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{三点の勾配から作るWeierstrass方程式}
+\label{sec:pointed-weierstrass}
+
+$\pi_c$ をPoissonとする。一つの印 $0$ を選び $c_{0i}=0$ と規格化する。
+以下、$i,j,k$ は $0$ と異なる番号とし
+\[
+          a_{ij}=t_{0ij}=c_{ij},\qquad x_i=u_{0i}
+\]
+と置く。式\eqref{eq:pointed-squares}から
+$u_{ij}=a_{ij}^2-x_i-x_j$ であり、残る式は
+\begin{equation}\label{eq:pointed-slope}
+    x_i+x_j+x_k=-a_{ij}a_{jk}-a_{jk}a_{ki}-a_{ki}a_{ij}.
+\end{equation}
+
+\begin{lemma}[重なった横座標も含む三次方程式]\label{lem:pointed-weierstrass}
+次の $y_i,A,B$ は一意に定まり、$c$ の斉次多項式であり、
+その次数は順に $3,4,6$ である。
+\begin{align}
+       a_{ij}(x_i-x_j)&=y_i+y_j,\label{eq:pointed-y}\\
+       a_{ij}(y_i-y_j)&=x_i^2+x_i x_j+x_j^2+A,\label{eq:pointed-A}\\
+       y_i^2&=x_i^3+Ax_i+B .\label{eq:pointed-cubic}
+\end{align}
+平面三次の同じ滑らかな点が二つの番号に現れることはない。
+\end{lemma}
+\begin{proof}
+$b_{ij}=a_{ij}(x_i-x_j)$ は対称であり
+$b_{ij}+b_{kl}=b_{ik}+b_{jl}$ を満たす。
+実際、$x_i-x_j$ を式\eqref{eq:pointed-slope}で
+$(i,k,l)$ と $(j,k,l)$ の右辺の差に展開すれば、
+四つの $b$ から出る三次単項式は二つずつ符号を違えて現れる。
+従って $2y_i=b_{ij}+b_{ik}-b_{jk}$ として第一式を得る。
+
+式\eqref{eq:pointed-slope}の両辺の差に
+$(x_i-x_j)(x_j-x_k)(x_k-x_i)$ を掛け、第一式で置き換えると
+\[
+             \sum_{\mathrm{cyc}}(y_i^2-x_i^3)(x_j-x_k)=0 .
+\]
+よって相異なる横座標が二つ以上あれば、全ての
+$(x_i,y_i^2-x_i^3)$ は一つの非垂直な直線上にある。
+これを $v=Ax+B$ と書けば第三式を得る。
+第二式は相異なる横座標の対で直ちに従う。
+$x_i=x_j=x$ の場合は $y_j=-y_i$ である。
+$x_k\ne x$ を一つ選び、式\eqref{eq:pointed-slope}に
+$(x-x_k)^2$ を掛け、第一式と第三式で整理すると
+\[
+                  (x-x_k)(3x^2+A-2y_i a_{ij})=0
+\]
+である。これで第二式が常に成立する。
+
+全ての $x_i$ が同じ $r$ の場合、全ての $y_i$ は零であり、
+第二、第三式は $A=-3r^2,\ B=2r^3$ を与える。
+いずれの場合も第二式から任意の対を使って $A$ が多項式となり、
+$B$ も同様である。最後に同じ点が二度現れれば
+$y_i=0,\ 3x_i^2+A=0$ で特異点となる。
+\end{proof}
