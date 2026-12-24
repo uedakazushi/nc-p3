@@ -5505,6 +5505,41 @@
       ]
     },
     {
+      "id": "SPLIT-NOETHERIAN",
+      "status": "proof_written",
+      "claim": "With two commutative pairs and bijective products in both color orders, every indexed algebra is a two-sided Noetherian domain. Doubly saturated right ideals have free slices and rank increasing exactly by one from the first nonzero slice.",
+      "proof": "sections/split_noetherian.tex:thm:split-noetherian",
+      "dependencies": [
+        "sections/split_inverse_windows.tex:thm:split-inverse-regularity"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二方向の飽和とTor消滅、純方向のKoszul列の核、基底最高次数の一様性と主イデアルの全階数を点検。片側反転で四近傍の方程式、二線束の輸送、許容対の完全性、成分群と二つの交点を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md"
+      ]
+    },
+    {
+      "id": "WEIGHTED-DOMAIN-TRANSFER",
+      "status": "proof_written",
+      "claim": "Two-sided Noetherian domain properties lift from a standard AS weight limit. This covers the invariant-line lifts and all three split Bell components, including the exceptional two-chain.",
+      "proof": "sections/split_noetherian.tex:cor:weighted-domain-transfer",
+      "dependencies": [
+        "sections/invariant_line_filtered_lifts.tex:thm:invariant-line-filtered-lifts",
+        "SPLIT-NOETHERIAN",
+        "SPLIT-EDGE-INVERSE",
+        "EXTRA-RATIONAL-WINDOW"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二方向の飽和とTor消滅、純方向のKoszul列の核、基底最高次数の一様性と主イデアルの全階数を点検。片側反転で四近傍の方程式、二線束の輸送、許容対の完全性、成分群と二つの交点を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md"
+      ]
+    },
+    {
       "id": "SPLIT-ORDERING-FIELD",
       "status": "proof_written",
       "claim": "The minimal field ordering the weights of either frame has an explicit square class except at m=2 and m=-2, where every square class occurs in each geometric class.",
@@ -6052,6 +6087,92 @@
         "computations/verify_mixed_indexed.py",
         "tests/test_mixed_indexed.py",
         "computations/split_inverse.py"
+      ]
+    },
+    {
+      "id": "MIXED-REDUCED-GRAPH",
+      "status": "proof_written",
+      "claim": "For the mixed Bell component the reduced graph of six lines recovers the full relation space. The point correspondence is nonreduced precisely at m=-2.",
+      "proof": "sections/mixed_category.tex:lem:mixed-reduced-graph",
+      "dependencies": [
+        "sections/pbw_valuative_boundaries.tex:thm:all-mixed-flip-component-regular",
+        "MIXED-GRADED-ROOTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二方向の飽和とTor消滅、純方向のKoszul列の核、基底最高次数の一様性と主イデアルの全階数を点検。片側反転で四近傍の方程式、二線束の輸送、許容対の完全性、成分群と二つの交点を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "papers/elliptic-equivalences.tex",
+        "computations/mixed_category.py",
+        "computations/verify_mixed_category.py",
+        "tests/test_mixed_category.py"
+      ]
+    },
+    {
+      "id": "MIXED-PICARD-PAIR",
+      "status": "proof_written",
+      "claim": "Two ordered polarizations of multidegree one on the six-line curve with harmonic pairs are admissible by opposite transports on each pair. A loop recovers m and classifies all such triples.",
+      "proof": "sections/mixed_category.tex:prop:mixed-picard-pair",
+      "dependencies": [
+        "MIXED-REDUCED-GRAPH"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二方向の飽和とTor消滅、純方向のKoszul列の核、基底最高次数の一様性と主イデアルの全階数を点検。片側反転で四近傍の方程式、二線束の輸送、許容対の完全性、成分群と二つの交点を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "papers/elliptic-equivalences.tex",
+        "computations/mixed_category.py",
+        "computations/verify_mixed_category.py",
+        "tests/test_mixed_category.py"
+      ]
+    },
+    {
+      "id": "MIXED-CATEGORY",
+      "status": "proof_written",
+      "claim": "Unmarked C-linear abelian categories on the entire mixed Bell component correspond bijectively to the admissible polarized six-line curves. Product kernels invert reconstruction and all equivalences are described.",
+      "proof": "sections/mixed_category.tex:thm:mixed-category",
+      "dependencies": [
+        "MIXED-PICARD-PAIR",
+        "MIXED-REDUCED-GRAPH",
+        "INTRINSIC-STANDARD-OBJECTS",
+        "UNIVERSAL-EDGE-EXTENSION"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二方向の飽和とTor消滅、純方向のKoszul列の核、基底最高次数の一様性と主イデアルの全階数を点検。片側反転で四近傍の方程式、二線束の輸送、許容対の完全性、成分群と二つの交点を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "papers/elliptic-equivalences.tex",
+        "computations/mixed_category.py",
+        "computations/verify_mixed_category.py",
+        "tests/test_mixed_category.py"
+      ]
+    },
+    {
+      "id": "MIXED-CATEGORY-JUMPS",
+      "status": "proof_written",
+      "claim": "The identity component of polarized automorphisms is a two-torus. The component group jumps from C2 to C4 at the septic meeting and to V4 at the extra-simple meeting.",
+      "proof": "sections/mixed_category.tex:cor:mixed-category-jumps",
+      "dependencies": [
+        "SEPTIC-TOTAL-INCIDENCE",
+        "SPLIT-INVERSE-INCIDENCE",
+        "SEPTIC-CATEGORY-MEETING"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "二方向の飽和とTor消滅、純方向のKoszul列の核、基底最高次数の一様性と主イデアルの全階数を点検。片側反転で四近傍の方程式、二線束の輸送、許容対の完全性、成分群と二つの交点を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "papers/elliptic-equivalences.tex",
+        "computations/mixed_category.py",
+        "computations/verify_mixed_category.py",
+        "tests/test_mixed_category.py"
       ]
     },
     {
