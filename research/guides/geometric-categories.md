@@ -893,6 +893,26 @@ PY
 
 ## 反転の八点の圏から三次元の圏を復元する
 
+[分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
+
+1. [七巡回](../../sections/reflection_seven_period.tex) で三十六個の部分系から一つを固定し、Sylow部分群の共役で二本の標識を揃える。
+2. [節点と尖点](../../sections/reflection_seven_poles.tex) では周期の境界を使う。[三十六点の巡回軌道](../../sections/reflection_seven_cyclic.tex) により個々の母数の対応まで射影同型のグラフと高々可算個の例外に限られる。
+3. [直線の復元](../../sections/reflection_seven_lift.tex) では曲面の圏の周期を持ち上げ、原始群で不変な曲線を選び、八点の和を固定して引き戻す。順序を外すと元の線型系の直線が戻る。
+4. [位数56の最小の原始群](../../sections/reflection_seven_minimal.tex) では鉛筆は一意で、七つの二重被覆から同型な楕円曲線が得られる。三次元の圏は四点を除く射影直線で分類される。
+
+```sh
+python3 computations/reflection_seven.py
+python3 -m unittest discover -s tests -p test_reflection_seven.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_seven import four_sets, j_invariant
+print(four_sets()[-1], j_invariant((0, 1, 2, 4)))
+PY
+```
+
+符号を除く1,451,520通りで、指定した七巡回に保たれる巡回軌道は長さ1だけである。節点で分岐指数7のベクトルを鏡映すると非零の値が三種になる。最後の出力は一つの文字の台 `(0, 1, 2, 5)` と、七乗根の四点から得る `1792` である。
+
+### 交代群を含むときの指数による判定
+
 反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。
 
 ```sh
