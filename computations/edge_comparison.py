@@ -14,6 +14,7 @@ from pathlib import Path
 
 from flint import fmpq, fmpq_poly, fmpq_mat
 
+from edge_classes import classify
 from edge_completion import complete
 from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
                          transpose as matrix_transpose)
@@ -135,8 +136,15 @@ class Edge:
             return None
         return [_intertwiners(self.matrices(i), other.matrices(i), RATIONAL) for i in (1, 2)]
 
+    @cached_property
+    def _group(self):
+        return self._projective_maps(self)
+
     def projective_maps(self, other):
         """All geometric maps, or None if the isomorphism scheme has positive dimension."""
+        return self._group if self is other else self._projective_maps(other)
+
+    def _projective_maps(self, other):
         spaces = self._spaces(other)
         if spaces is None:
             return Maps.empty()
@@ -178,6 +186,14 @@ class Edge:
         spaces = [_intertwiners(self.matrices(i), other.matrices((i+shift) % 4), other.field)
                   for i in (1, 2)]
         return odd_maps(self.inner, other.edges[(1+shift) % 4], other.field, *spaces, shift)
+
+    def graded_classes(self, shift=1):
+        """The geometric graded quotient of the one-shift maps, with fields."""
+        return self._classes(self.neighbor_maps(self, shift))
+
+    def _classes(self, shifts):
+        group = self._group.record() if shifts is not None and shifts.count else None
+        return classify(group, shifts)
 
     def _matches_offset(self, other, shift):
         # The left edge and both its intertwining matrices have descended to QQ.
@@ -246,12 +262,14 @@ def main():
                         help='enumerate maps on the shared input position for this target offset')
     parser.add_argument('--graded-lifts', action='store_true',
                         help='one input, give ordinary relations at every shift root before quotienting')
+    parser.add_argument('--graded-classes', action='store_true',
+                        help='one input, compute the geometric graded quotient and its residue fields')
     parser.add_argument('--maps', action='store_true',
                         help='enumerate the unshifted projective maps when the stabilizer is finite')
     parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
     args = parser.parse_args()
-    if args.graded_lifts and args.target:
-        parser.error('--graded-lifts requires exactly one input edge')
+    if (args.graded_lifts or args.graded_classes) and args.target:
+        parser.error('--graded-lifts and --graded-classes require exactly one input edge')
     if args.up_to_shift and not args.target:
         parser.error('--up-to-shift requires two input edges')
     try:
@@ -272,9 +290,11 @@ def main():
             maps = source.projective_maps(source) if args.maps else None
         if args.maps:
             result['projective_maps'] = None if maps is None else maps.record()
-        if args.neighbor_maps is not None or args.graded_lifts:
+        if args.neighbor_maps is not None or args.graded_lifts or args.graded_classes:
             neighbors = source.neighbor_maps(target if args.target else source, args.neighbor_maps or 1)
             result['neighbor_maps'] = None if neighbors is None else neighbors.record()
+            if args.graded_classes:
+                result['graded_classes'] = source._classes(neighbors)
             if args.graded_lifts:
                 rows = graded_relations(source.inner, neighbors)
                 result['graded_relations'] = None if rows is None else [
