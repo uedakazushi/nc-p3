@@ -1,0 +1,141 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{一点での反復拡大と平面三次}
+\label{sec:point-completion}
+
+標準AS点の心を $\mathcal C$ とする。
+定理\ref{thm:derived-rigid-points}の長さ一の点 $P=S_p$ のうち
+\[
+                     \dim\operatorname{Ext}^1(P,P)=3
+\]
+となるものを取る。この条件と次の圏は標準列を選ばずに指定できる。
+$\mathcal U_p$ は全組成因子が $P$ である有限長対象のSerre部分圏とする。
+$\mathcal U_p[n]$ はそのうち根基を $n$ 回取ると零になる対象の充満部分圏とする。
+ここで根基は単純対象への全ての射の核の交わりをいう。
+これら二つの部分圏の定義自体は、自己拡大の次元を問わず使う。
+
+\begin{lemma}[一点からの三生成部分]\label{lem:point-completion-ore}
+辺の次元にかかわらず四位置の戻りは $p$ を固定する。
+この点を指定すると、$H=\operatorname{Ext}^1(P,P)^*$ として
+定理\ref{thm:maximal-tangent-ore}の表示
+\[
+ \begin{split}
+   &B=T(H)/(S),\qquad S\subset H\otimes H,\qquad \dim S=3,\\
+   &S=0,\qquad X_i h-h X_{i+1}=d_i(h),\qquad d_i:H\to B_2
+ \end{split}
+\]
+を取れる。$B$ は標準三次元二次AS正則であり、$H$ の同定は
+一つの位置の $X_i$ を規格化して取る。$d_i$ は
+式\eqref{eq:ternary-shift-derivation}を満たす。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:relative-raw-point-graph}により点列の全位置で片側評価は
+それぞれ階数3、グラフの接空間が三次元だから両方を合わせても階数3である。
+四位置の戻りを仮定する前に、定理\ref{thm:maximal-tangent-ore}の
+純粋な三次交叉の議論を使う。実際、各超平面 $H_i=\ker p_i$ だけで作る
+三次交叉は次元の下界から非零であり、第一位置の $p_i$ で消えるので
+$w(p_{i-1},-,-,-)$ の直線に入る。右端の支持は
+$\ker p_{i-2}$ であるから $H_{i+2}=\ker p_{i-2}$ を得る。
+よって命題\ref{prop:ore-mark-recognition}が適用できる。
+$p_i(X_i)=1$ とすれば $h$ の値の一次変分が接空間の座標であり、
+混合関係の一次部はこれらの座標を隣接位置で一致させる。
+\end{proof}
+
+$d_i$ を $H^{\otimes 2}$ に線型に持ち上げる。
+$z_i:H\to J$ に対し $S(z_i,z_{i+1})$ は各 $s\in S$ の二因子を
+この順で代入し積を取ったものを表す。$J$ は結合代数の冪零イデアルである。
+たとえば $d_i(h)(z_i,z_{i+1})$ の値もこの記法で書く。
+$T_{<n}(H)$ を長さ $n$ 以上を零としたテンソル代数とする。
+ここで $z_0(h)=h$ とし、
+\begin{equation}\label{eq:point-successive-letters}
+             z_{i+1}(h)-z_i(h)=d_i(h)(z_i,z_{i+1})
+\end{equation}
+で全ての $z_i$ を定める。片側を決めればもう片側が
+一次から順に一意に決まる。全ての $z_i$ の一次部は同じである。
+
+\begin{theorem}[反復拡大を表す局所代数]\label{thm:point-completion}
+次の有限次元局所代数とその射影極限を取る。
+\[
+ D_n=T_{<n}(H)/\big(S(z_0,z_1)\big),\qquad D_p=\varprojlim_n D_n .
+\]
+$\mathcal U_p[n]$ は $D_n$ の有限次元右加群圏に同値であり、
+$\mathcal U_p$ は $D_p$ の連続な有限次元右加群圏に同値である。
+ここで加群は離散位相とする。$\mathfrak m$ を $D_p$ の根基とすると
+\[
+     D_n=D_p/\mathfrak m^n,\qquad
+     \operatorname{gr}_{\mathfrak m}D_p\simeq B,\qquad
+     \dim D_n=\binom{n+2}{3}.
+\]
+特に $\mathcal U_p[3]$ の同値類から $B$ の通常の次数付き同型類が戻る。
+\end{theorem}
+\begin{proof}[一対の関係で十分であること]
+$R_i=S(z_i,z_{i+1})$ と書く。三文字における
+式\eqref{eq:ternary-shift-derivation}を持上げの上で書くと、
+各 $s\in S$ について
+\[
+             (d_i\otimes1+1\otimes d_{i+1})s
+                                      \in S\otimes H+H\otimes S .
+\]
+三位置を代入すれば、左辺は
+$s(z_{i+1},z_{i+2})-s(z_i,z_{i+1})$ である。
+右辺は $R_i$ の右に一文字、または $R_{i+1}$ の左に一文字を掛けた項の和である。
+従って $R_i=0$ なら $R_{i+1}$ の全成分がこれら自身の左からの
+$J$ 倍の和となり、冪零性により零である。逆向きにも同じである。
+これで一位置の関係が全位置の関係を与える。持上げの変更は
+既に零となった関係を足すだけなので、得る表示も同じである。
+\end{proof}
+
+\begin{proof}[圏の同定]
+任意の $M\in\mathcal U_p$ に対し、全位置で
+$M_i=\operatorname{Hom}(P_i,M)$ を取る。ここで $P_i$ は標準列の項である。
+定理\ref{thm:derived-point-arrows}の証明の消滅と拡大によって
+この操作は完全で、各 $X_i:M_i\to M_{i+1}$ は同型である。
+これで全位置を $M_0$ と同一視する。各 $h$ は組成列の上で狭義に
+次数を下げるので、その作用は共通の冪零イデアルに入る。
+右作用として書けば混合関係は式\eqref{eq:point-successive-letters}であり、
+純粋な関係は $R_i=0$ である。従って連続な $D_p$ 加群を得る。
+
+逆にそのような加群から、全位置で $X_i$ を恒等、$h$ を $z_i(h)$
+とする。十分先で切れば有限生成加群で、組成列から $\mathcal U_p$ に降りる。
+裾では切断の回収が成り立ち、全ての $X_i$ が可逆なので
+全位置の表示が戻る。射も裾で決まり、$X_i$ に沿って一意に戻る。
+よって同値である。完備自由代数の閉イデアルによる商として $D_p$ を書ける。
+次数 $n$ 以上の級数は長さ $n$ の有限個の語の右倍の和だから、
+$\mathfrak m^n$ で割ることがちょうど $D_n$ を取ることになる。
+加群の根基は $\mathfrak m$ の作用像なので、各 $n$ での同値も従う。
+局所代数 $D_n$ は唯一の単純の射影被覆の自己準同型代数として戻る。
+\end{proof}
+
+\begin{proof}[随伴次数の関係に余分なものがないこと]
+$T$ を完備自由代数、$F^j$ を長さ $j$ 以上の部分、$I$ を関係の閉イデアルとする。
+$R:S\to T$ を $s\mapsto s(z_0,z_1)$ と書く。
+関係の二次部は $S$ である。$m\ge3$ とし、$m$ 未満の次数で
+既に $\operatorname{gr}D_p=B$ が成り立つとする。
+$f\in I\cap F^m$ を
+\[
+                f=\sum_a R(s_a)b_a +g,\qquad g\in HI
+\]
+と書く。$s_a$ は $S$ の基底である。実際、左に文字のある項は $HI$ に入る。
+この表示は各有限切断で可能で、線型方程式の解の像は各切断で安定するので
+極限でも取れる。
+
+全ての $b_a$ が $F^j$ に入り $j<m-2$ とする。
+先頭の一文字を分け、後ろを $D_p$ に送って次数 $j+1$ で見ると、
+$b_a$ の次数 $j$ の類 $\bar b_a\in B_j$ は
+\[
+               \sum_a s_a\otimes\bar b_a
+                    \in\ker(S\otimes B_j\to H\otimes B_{j+1})
+\]
+を満たす。Koszul完全性によりこの核は三次交叉の生成元
+$w_B=\sum_a s_a\otimes h_a\in H\otimes S$ の右倍から来る。
+$j=0$ なら零とする。ところが
+\[
+                     \sum_a R(s_a)z_2(h_a)\in HI
+\]
+である。実際、$w_B$ に $z_0,z_1,z_2$ を代入し、末尾二文字の関係を使えばよい。
+従ってその右倍を $g$ に移し、さらに $b_a$ の $I$ に入る部分も
+$g$ に移して $b_a\in F^{j+1}$ とできる。
+繰り返すと $b_a\in F^{m-2}$ となる。残る $g$ は $H(I\cap F^{m-1})$ に属する。
+よって $f$ の次数 $m$ の項は $S$ の生成する斉次イデアルに入る。
+帰納法が閉じ、次元式は $B$ のHilbert級数から従う。
+三次未満の切断から二次関係が読めるので最後の主張を得る。
+\end{proof}

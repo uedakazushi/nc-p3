@@ -1,0 +1,90 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{拡大の積と三次で残る補正}
+\label{sec:point-third-order}
+
+\begin{proposition}[三生成部分の幾何]\label{prop:point-yoneda-cubic}
+$V=\operatorname{Ext}^1(P,P)$ とし、$v*w$ を商から順に $v,w$ で
+表した二拡大とする。積
+\[
+                  V\otimes V\longrightarrow\operatorname{Ext}^2(P,P)
+\]
+は全射であり、核は $S^\perp$ である。
+従って積から、$\mathbb P(V)$ 全体またはその中の平面三次 $C$ と、
+その自己同型 $\tau$ が得られる。逆に埋込みと $\tau$ から $B$ が戻る。
+\end{proposition}
+\begin{proof}
+$\sum_j v_j*w_j$ が零である条件を中間項 $P^{\oplus r}$ を通る
+二拡大の持上げで書く。二つの短完全列のうち、商を $P$ とする拡大が
+もう一つの中項に係数を持つ拡大に持ち上がることが、長完全列によって
+ちょうどこの条件である。これは三段の濾過を持ち、隣接する拡大が
+指定された対象の存在をいう。この対象も $\mathcal U_p[3]$ に入る。
+定理\ref{thm:point-completion}により、基底を取れば
+\[
+ h\longmapsto
+  \begin{pmatrix}0&(v_j(h))_j& *\\0&0&(w_j(h))_j\\0&0&0\end{pmatrix}
+\]
+で加群を与える条件に等しい。成立条件は
+$\sum_j(v_j\otimes w_j)(S)=0$ だけである。
+四移動が点を固定するから定理\ref{thm:derived-point-arrows}で
+第二拡大は三次元であり、積の階数と等しい。
+
+補題\ref{lem:ternary-point-graph-growth}により $S$ の共通零点は
+主張のグラフである。平面の場合は射影変換のグラフであり、
+それを消す双一次式は三次元である。三次の場合は平面の積で余次元3、
+三式の完全交叉である。Koszul列を $(1,1)$ だけ捻ると
+$\mathcal O(-1,-1),\mathcal O(-2,-2)$ の全コホモロジーが消えるから、
+ここでもグラフを消す双一次式の全体が $S$ である。非被約な三次も含む。
+\end{proof}
+
+次にこの幾何を固定する。定理\ref{thm:ternary-ore-linear-space}の
+$D=\operatorname{Hom}(H,B_2)$、$E\subset D$、
+$P_B=E/(L_H+R_H)$ と移動 $F_B$ を使う。
+$L_v(h)=vh,\ R_v(h)=hv$ である。
+$M=\operatorname{Hom}(S,B_3)$ とし、積を取って
+\[
+       \lambda d=(d\otimes1)|_S,\qquad
+       \rho d=(1\otimes d)|_S
+\]
+と書く。$\lambda d_i+\rho d_{i+1}=0$ であり、
+この条件を満たし両方向に延びる全ての列の一項のなす空間が $E$ である。
+
+\begin{theorem}[三次で見える部分]\label{thm:point-third-order}
+三生成部分 $B$ を固定し、余接空間 $H$ 上で恒等な同型を考える。
+このとき $D_4$ の同型類は
+\[
+        P_B/(1-F_B)P_B\ \lhook\joinrel\longrightarrow\
+                  M/(\lambda+\rho)D,\qquad [d_0]\longmapsto [\rho d_0]
+\]
+の左辺の元にちょうど対応する。従って $F_B=1$ なら
+$\mathcal U_p[4]$ だけで点を指定した圏が戻る。
+同定を選ばないときは前命題の偏極とグラフの同型を許す。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:point-completion}の関係の三次項を $B_3$ に送ると
+$\rho d_0$ となる。生成元を二次分 $\phi$ だけ変えると
+$(\lambda+\rho)\phi$ が加わる。三次項のうち
+$S\otimes H+H\otimes S$ は、既存の関係に一文字を掛けて消せる。
+従って右辺での一致が必要十分である。実際、恒等一次部を持つ同型は
+生成元の持上げを選べば切断自由代数の自己同型から来て、
+三次の変更は関係に寄与しない。
+
+$\ker\rho=R_H,\ \ker\lambda=L_H$ だから $L_H+R_H$ は零に行く。
+また $\lambda b+\rho b'=0$ なら
+$(\lambda+\rho)b=\rho(b-b')$ であり、表示の写像が定まる。
+逆に $d\in E$ が $\rho d=(\lambda+\rho)b$ を満たすなら
+$(b,b-d)$ は連続する二項の方程式を満たす。
+ここで $b$ も両側に延びることが重要である。
+$d_0=d$ の両側列を選び、$b_0=b$ から
+$b_{i+1}=b_i-d_i$ で前後に定める。
+$\lambda b_i+\rho b_{i+1}$ は位置に依存せず、位置零で零である。
+これで $b\in E$ かつ $[d]=(1-F_B)[b]$ となり、単射が従う。
+
+全ての $d\in E$ は同定理と定理\ref{thm:maximal-tangent-ore}により
+標準AS点で実現される。$F_B=1$ なら起点を動かしても同じ補正類であり、
+$B$ とこの類から全ての位置の表示が同型を除き復元される。
+通常次数付き自己同型のスカラー部分は $d$ の倍率にも作用するので、
+非零補正の比較では射影類とグラフの射影自己同型を使えばよい。
+\end{proof}
+
+特に $F_B-1$ が可逆なら三次までの局所代数は補正を全く検出しない。
+同じ $B$ の全ての点が圏同値だという結論にはならない。

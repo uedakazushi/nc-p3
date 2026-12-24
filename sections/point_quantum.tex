@@ -1,0 +1,107 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{拡大の積で読む四面体と二重直線}
+\label{sec:point-quantum}
+
+定理\ref{thm:quantum-picard}の開部分、すなわち $\mathcal L$ のうち
+閉代表が可換類でない全AS点で考える。
+ここでは長さ一の点のスキームの被約化と、選んだ点における
+命題\ref{prop:point-yoneda-cubic}の積を使う。
+埋込みや超平面束を指定せず、点を動かしたときの接方向は
+定理\ref{thm:derived-rigid-points}の自己拡大として読む。
+
+\begin{theorem}[四面の輸送]\label{thm:point-quantum-faces}
+点スキームが被約な場合、次の一点の積で四面の輸送が頂点の置換を除いて決まる。
+\begin{enumerate}
+\item 平面がなければ任意の三重点を、平面が一つなら平面の外の三重点を取る。
+\item 平面が二つなら、余分な直線とどちらかの平面との交点を取る。
+\end{enumerate}
+選んだ点 $p_a$ と他の頂点 $p_b$ を結ぶ方向の非零元を $v_b$ とすると
+\[
+              v_b*v_c=-T_{abc}\,v_c*v_b,\qquad v_c*v_b\ne0.
+\]
+二平面の交線上の二頂点は任意に取り直してよい。
+従って被約な点配置と積から両偏極の差である線束が戻る。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:quantum-indexed-all}の枠の変更で $q_{ab}=1$ を
+$b\ne a$ の全てについて実現すると、残る係数は $q_{bc}=T_{abc}$ になる。
+文字 $x_a$ は中心で、$p_a$ において $S$ の基底は
+$x_c x_b-T_{abc}x_b x_c$ である。
+命題\ref{prop:point-yoneda-cubic}の核の式から積は主張の通りである。
+三面から残る一面の輸送は向きを揃えた積が1という条件で決まる。
+平面が一つならその付着点が残る頂点である。
+二平面なら平面内の二方向の積は交代的であり、
+外の直線の方向との交換の倍率は平面内の全ての方向で同じである。
+従って平面の線型系による頂点の取り直しはこの記述を変えない。
+補題\ref{lem:quantum-picard-gluing}で線束が戻る。
+\end{proof}
+
+二重直線を含む場合には、同補題の $R$ とその二点 $p_i$ を使う。
+両側が平面三次なら被約配置の三角形のうち、三重点を通らない辺が $R$ である。
+片側が平面ならその外の二直線のうち、一般点で第一自己拡大が一次元の方が $R$ である。
+他方の一般点では二次元である。この方法で平面のない四面体などとも区別できる。
+
+\begin{theorem}[二重直線の二つの貼合せ]\label{thm:point-quantum-ribbon}
+$p_1$ を二重直線の側の点とする。$V=\operatorname{Ext}^1(P,P)$ の中で
+$R$ の接方向を $e$ とし、$W=V/\mathbb Ce$ と置く。
+以下の手順で定理\ref{thm:quantum-picard}の
+$(c,[d_1:d_2])$ が得られる。
+\begin{enumerate}
+\item $v*e=-e*\Psi v$ によって $W$ の自己同型 $\Psi$ を定める。
+その唯一の固有値が $c^{-1}$ である。
+\item 第二拡大を $e*V$ で割り、誘導された $W$ 上の積を $m$ とする。
+交代部 $A(v,w)=(m(v,w)-m(w,v))/2$ は非退化である。
+$m(v,v)=A(v,Kv)$ により跡零の $K$ を定める。
+\item $K\ne0$ であり、$c\Psi-1=bK$ と書ける。
+このとき $[d_1:d_2]=[1:1+b]$ である。
+\end{enumerate}
+もう一方も二重直線なら、そこで始めると $c$ が逆数になり
+二つの係数が交換される。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:quantum-picard}の一辺の第二位置で $U$ を $U-hT$ に替えて
+文字を揃えれば、関係は
+\[
+ tu=ut,\quad xt=tx,\quad yt=ty,\quad yx=cxy,\quad
+ xu=(u+d_1t)x,\quad yu=(u+d_2t)y
+\]
+となる。$p_1$ で補文字を $x$ とする。
+$x$ との交換で二位置の超平面を同一視するには、
+第二位置に $t,u-d_1t,cy$ を取ればよい。この基底で
+$S$ は次の三式である。
+\[
+       tu-ut+d_1t^2,\qquad yt-c^{-1}ty,\qquad
+       yu-c^{-1}(u+(d_2-d_1)t)y .
+\]
+双対基底を $T,U,e$ とすると、命題\ref{prop:point-yoneda-cubic}により
+$T*U,e*T,e*U$ は第二拡大の基底であり $e*e=0$ である。
+従って $W$ の元の持上げは任意でよく、$\Psi$ は一意に決まる。
+$T,U$ の $W$ における像も同じ文字で書くと
+\[
+ \begin{array}{ll}
+        c\Psi(T)=T+(d_2-d_1)U,& c\Psi(U)=U,\\
+        K(T)=d_1 U,& K(U)=0.
+ \end{array}
+\]
+実際、$m(T,T)=d_1m(T,U)$、$m(U,U)=0$ かつ
+$m(T,U)=-m(U,T)\ne0$ である。二次元では
+$v\mapsto A(v,Kv)$ が零なら $K$ はスカラーであるから、跡零の解は一意である。
+$d_1\ne0$ により主張を得る。$e$ の倍率はどちらの写像にも影響しない。
+\end{proof}
+
+\begin{corollary}[一点での判定と逆構成]\label{cor:point-quantum-cones}
+この開部分の二つの圏が無標識同値となる必要十分条件は、
+上で許した点の選択がそれぞれにあって
+$\mathcal U_p[3]$ が互いに同値となることである。
+このとき復元した三生成部分に一つの中心変数を加えることで、
+選んだ点を含めて元の圏が戻る。
+\end{corollary}
+\begin{proof}
+線束の同型があれば、四面体の頂点または二重直線の側の点を
+互いに対応するように取れる。逆に $\mathcal U_p[3]$ から $B$ が
+通常の次数付き同型を除いて決まる。上の二つの計算ではいずれも
+この一辺で $d_0=0$ である。すなわち、二重直線の場合も $x$ との三本の
+交換式を第二位置の基底の変更だけで揃えた。
+定理\ref{thm:ternary-ore-linear-space}により全ての $d_i$ を零にできるから、
+$\check{B[X]}$ が点を指定した表示である。従ってこの条件は十分である。
+\end{proof}

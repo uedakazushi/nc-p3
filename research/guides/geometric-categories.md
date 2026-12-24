@@ -721,3 +721,28 @@ PY
 ```
 
 [数値格子](../../sections/derived_lattice.tex)では標準列の移動、Serre関手、長さ一の球面捻りの行列を照合する。[点の拡大](../../sections/derived_rigid_points.tex)では $x_i x_j=q_{ij}x_j x_i$ とし、$i<j$ の六個の係数を辞書式順に $2,3,5,7,11,13$ と取る。辺 $01$ の比が1の点では四位置の戻りが $308/15$ であり、第三拡大が残る相手の比は $15/308$ になる。法方向の二つの相手については対辺の縮約の階数も第一拡大の次元も1である。四頂点と各辺上の四点の全順序対で、拡大を直接解き、縮約による式と比較する。
+
+## 一点の反復拡大から読む七点と四面体
+
+[第一自己拡大が三次元の点](../../sections/point_completion.tex)で、組成因子がその点だけの対象を取る。根基の三乗が零の部分圏から、[拡大の積と三生成部分](../../sections/point_third_order.tex)が得られる。全ての一次拡大の平方が零となる点の存在は、十七成分を通じて [S(2,3) の判定](../../sections/point_plane_seven.tex)になる。そこでは根基の四乗が零の部分圏から平面の葉層と固定因子が戻る。ほかの三生成部分では、三次で消える補正がある。
+
+```sh
+python3 computations/verify_point_completion.py
+python3 computations/klein_geiser.py
+python3 -m unittest discover -s tests -p test_point_completion.py
+PYTHONPATH=computations python3 - <<'PY'
+from verify_point_completion import plane, ribbon
+from klein_geiser import bitangents, orbits, conjugation
+print(plane()[1])
+g=bitangents(29,16)
+rows=orbits(g)
+print([(n,m) for _,n,m,_ in rows],conjugation(g,rows))
+print(ribbon(-1,2,-2))
+PY
+```
+
+三文字の可換と反可換の場合に、六次未満で切った局所代数で各層の次元が $1,3,6,10,15,21$ になることを有理数上の行消去で照合する。巡回する二乗の補正は前者で三次に残り、後者では三次までで消える。
+
+[Klein 四次](../../sections/point_klein.tex)が分岐曲線になる例は $(y^2,z^2,x^2)$ から作れる。曲線を保つ対合を円分多項式で検算し、区別できる28本の双接線上で三置換を求める。許容な七本組288個の軌道長は $8,168,56,56$ で、最後の二類を複素共役が交換する。これらは同じ分岐四次と互いに異なる導来圏を持つ。
+
+[四面体と二重直線](../../sections/point_quantum.tex)では根基の三乗までで十分である。二重直線の端で補空間と基底を変えても、実際の関係式の積から閉路の倍率と二つの加法的な貼合せの比が得られる。最後の例でどちらも $-1$ となり、二成分との交叉に当たる。
