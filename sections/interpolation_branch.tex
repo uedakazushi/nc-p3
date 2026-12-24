@@ -1,0 +1,88 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{特異点の反復と四つの二次錐}
+\label{sec:interpolation-branch}
+
+\begin{theorem}[番号付きの因子または鉛筆からの復元]\label{thm:interpolation-branch}
+奇数の場合の反標準因子、偶数の場合の半反標準系の鉛筆は、
+それぞれ元の有標楕円曲線を同型を除いて決定する。
+偶数の場合には、鉛筆の中の四つの分岐値を次のように認識できる。
+$e=d-2$ とし、$y\in W_e\setminus W_{e-1}$ を任意に取る。
+$W_e$ に横断的な四次元空間で各元の二次項を取る。
+これらは滑らかな楕円四次曲線を共通零点に持つ二次曲面の鉛筆をなす。
+階数3の四つの元はちょうど
+\[
+                     L^{2}\simeq\mathcal O_E(P)
+\]
+となる束に対応し、各錐の母線から $L$ 自体が戻る。
+\end{theorem}
+\begin{proof}
+奇数なら因子自身、偶数なら鉛筆の基底から始める。
+定理\ref{thm:interpolation-slice}により
+特異点集合を被約として取る操作を繰り返せば $\Gamma$ で止まる。
+この曲線は三点の一致を避けるから、
+定理\ref{thm:crossratio-inverse}によって有標楕円曲線を復元できる。
+逆向きは定理\ref{thm:interpolation-vanishing}で内在的にも定まる。
+
+偶数の場合、定理\ref{thm:interpolation-even}の微分の計算を
+$e=d-2$ で行う。核と余核がともに二次元なので、
+行列式の二次項は核から余核への一次部分の行列式である。
+$M=\mathcal O_E(P)A^{-2}$ とし、二つの次数2の線束を
+\[
+                       R=LA^{-1},\qquad S=L^{-1}(P)A^{-1}
+\]
+と書くと、$u\in H^0(E,M)^\vee$ に対するこの二次式は
+\[
+    \det\left(H^0(E,R)\times H^0(E,S)\longrightarrow\mathbb C,\quad
+                          (v,w)\longmapsto u(vw)\right)
+\]
+である。実際、$R$ の切断の持上げを拡大類 $u$ と掛け、
+$S$ の切断で評価すればよい。
+
+$R\not\simeq S$ なら乗法は同型である。
+二切断の評価列で核は $H^0(E,SR^{-1})=0$ だからである。
+従って二次式の階数は4で、二つの直線族は $|R|,|S|$ を
+$|M|$ の四次曲線に切る。
+$R\simeq S$ なら対称二乗の三次元がそのまま像であり、
+行列式は階数3の錐を与える。頂点は四次曲線に載らず、
+母線の族は次数2の系 $|R|$ を切る。
+実際、評価点の像は $|R|$ の二次Veronese像に射影される。
+従って錐から $R$ が分かり、$L=AR$ を得る。
+ここで $A$ は復元した有標曲線と $y$ から
+補題\ref{lem:interpolation-order}で一意に定まっている。
+
+これらの式は全て $|M|$ の四次曲線で消える。
+$L$ のいずれでも二次項が非零なので、鉛筆は二次式の鉛筆に同型に写る。
+独立な二元は共通成分を持たず、交叉次数4により基底は四次曲線自身である。
+最後に $R\simeq S$ は記載の二乗条件であり、四つの分岐値が得られる。
+\end{proof}
+
+\begin{corollary}[鉛筆から七次と中央の圏へ]\label{cor:interpolation-categories}
+$n=8,12$ で、$G_n$ の半反標準系の鉛筆を次の二条件で選ぶ。
+\begin{enumerate}
+\item 基底の被約化から出発し、被約な特異点集合への移行を $d-3$ 回行うと、
+滑らかな連結完備種数1曲線に到達する。
+この曲線は三点の一致を避け、全ての対角因子と交叉数1で会う。
+\item 鉛筆の全ての元はこの曲線に沿って少なくとも $d-2$ 次で消える。
+\end{enumerate}
+鉛筆に前定理の階数3となる元を一つ印し、対応する線束を $L$ とする。
+さらに次の指定をする。
+\begin{itemize}
+\item 八点では二文字の組を一つ指定し、
+定理\ref{thm:crossratio-categories}の第一の条件を課す。
+\item 十二点では $J^2=L$ となる次数3の束と正則微分を指定し、
+同定理の第二の条件を $J$ とその微分に課す。
+\end{itemize}
+これらのデータを番号の置換とそれが誘導する同型で割ると、
+それぞれ標準曲線が滑らかな七次、底と接触曲線が滑らかな中央の
+圏同値類に自然に一対一に対応する。導来同値でも同じである。
+\end{corollary}
+\begin{proof}
+第一条件で補題\ref{lem:crossratio-tangent}の開集合の中に曲線を得る。
+その複比の零因子は二対の一致の和なので次数2であり、
+定理\ref{thm:crossratio-inverse}が使える。
+第二条件と定理\ref{thm:interpolation-vanishing}により、その楕円曲線と
+印から元の鉛筆が一意に復元される。逆向きの二条件は
+定理\ref{thm:interpolation-slice}と定理\ref{thm:interpolation-even}および
+消滅次数による。従って前定理による四つの選択肢の復元と、
+定理\ref{thm:crossratio-categories}で両方向を得る。
+\end{proof}

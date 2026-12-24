@@ -1278,6 +1278,24 @@ PY
 
 $y^2=x^3-2$ 上の点 $(3,5)$ の整数倍を使う。最初の六点の和は三倍、七点の和は零。次数3の二つの鉛筆が六点で補間でき、七点目で区別できる。次数2の射を $x$ として、七点での値から四次元の接方向を除き、極の位置を動かした法方向と平面三次の座標の外積を曲線上で検算する。
 
+## 配置空間の反標準系と特異点の反復
+
+[値を替えた個数と射の次数の和](../../sections/interpolation_flags.tex) を最小にする。最小値が $m$ 以下の場所を $W_m$ とすると、[局所方程式](../../sections/interpolation_slice.tex) は楕円曲線の割線多様体から得られ、特異点集合はちょうど $W_{m-1}$ となる。重複度は [割線の次数](../../sections/interpolation_degree.tex) で決まる。
+
+- [奇数個の印](../../sections/interpolation_odd.tex) では反標準因子が一つ、[偶数個の印](../../sections/interpolation_even.tex) では半反標準系の鉛筆が得られる。どちらも [楕円曲線に沿う消滅次数](../../sections/interpolation_vanishing.tex) だけで決まる。
+- 逆に因子または鉛筆の基底から出発し、特異点集合を反復して最後に滑らかな楕円曲線を取り出す。[横断切断の階数3の二次錐](../../sections/interpolation_branch.tex) が四つの平方根を区別する。八点では七次の圏の線束、十二点では中央の圏の三次偏極の二乗が戻る。
+
+```sh
+python3 computations/interpolation_pencil.py
+python3 -m unittest discover -s tests -p test_interpolation_pencil.py
+PYTHONPATH=computations python3 - <<'PY'
+from interpolation_pencil import pencil
+print(pencil(6)[2])
+PY
+```
+
+$y^2=x^3-25x$ の相異なる八点と十二点で、四つの平方根とそれ以外の一つの束の評価行列式を調べる。全ての相補小行列式の積から張る空間の次元を求める。核から余核への微分の行列式を用いると、五つの二次項の階数は順に $3,3,3,3,4$ になる。最後の出力は十二点の場合のこの列である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
