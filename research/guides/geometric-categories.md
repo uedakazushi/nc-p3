@@ -532,3 +532,26 @@ for degrees in [(1,1,1,1),(2,1,1),(2,2),(3,1),(4,)]:
     print(degrees, pencil_kind(*pair), pair, edge)
 PY
 ```
+
+## 反転の特異層、偏極Enriques曲面と三次曲面
+
+[次数十の曲面と標準被覆](../../sections/reflection_enriques.tex)の条件は
+ノルムの引戻しに二重平面がないことを使う。
+[二束は順序を除き一意](../../sections/reflection_enriques_unique.tex)であり、
+[族からの復元](../../sections/reflection_enriques_family.tex)は非被約基底にも使える。
+[二つ目の埋込み](../../sections/reflection_reye.tex)で直線の合同を得る。
+滑らかな場合に [次数一の直線が十本](../../sections/reflection_lines_ten.tex)であれば、
+[三次曲面とHessian](../../sections/reflection_sylvester.tex)に移る。
+`sylvester` の入力は射影的な五数。`polar_cubics` には四変数の二次式の基底を与える。
+滑らかさを仮定せずに極三次式の空間の次元だけで直線数を判定しない。
+
+```sh
+python3 computations/verify_reflection_enriques.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_enriques import sylvester, permutations_to, polar_cubics
+for b in [(1,1,1,1,1), (1,2,3,5,7), (1,1,2,3,5)]:
+    f, web, hessian = sylvester(b)
+    g, = polar_cubics(web)
+    print(b, len(permutations_to(b,b)), (f/g).cancel())
+PY
+```

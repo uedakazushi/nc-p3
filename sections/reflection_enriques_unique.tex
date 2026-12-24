@@ -1,0 +1,74 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{ノルムの二つの持上げの一意性}
+\label{sec:reflection-enriques-unique}
+
+滑らかなK3曲面なら、豊富な類の直交補に平方 $-2$ の元がないことを使える。
+可約な場合、成分上で恒等的に消える切断があるため、同じ議論では足りない。
+
+\begin{lemma}[平面上の双対性]\label{lem:reflection-enriques-hom}
+同じ $(Y,F)$ で前節の条件を満たす二束 $H_1,H_2$ を標準被覆上に取る。
+$H_2$ から $H_1$ への非零射は同型である。
+\end{lemma}
+\begin{proof}
+$H_i'=\iota^*H_i$、$A=p^*F=H_i+H_i'$ とする。
+非零射 $b$ とその共役 $\iota^*b$ のテンソル積は
+$\mathcal O_S$ の大域切断だから、零か可逆である。可逆なら $b$ も可逆である。
+零の場合、$b$ の大域切断上の像を $U\subset H^0(H_1)$ と置く。
+$H_2$ が大域生成されるので $U\ne0$ である。
+一方、$U\otimes\iota^*U$ は切断の積で消える。
+補題\ref{lem:reflection-enriques-norm}と補題\ref{lem:reflection-enriques}より
+この核は対称部分に含まれる。よって $U$ は一次元である。
+
+$H^0(H_2)$ の核の三切断で切り出される部分スキームを $D$ とする。
+そのイデアルは $b$ を消すので $b$ は $H_2$ の $D$ への制限を経由する。
+$H_2$ を第一束とした積での表示によれば、$D$ は第一射影の一点のファイバーであり、
+第二空間の線型部分空間である。$\mathcal O_S(H_1)$ の非零部分層の台を含むから、
+純次元性により $D$ は平面である。
+$H_2|_D$ は自明、$A|_D=\mathcal O_D(1)$ で、$H_1,H_1'$ はともに大域生成されるので
+$H_1|_D=\mathcal O_D(d)$ で $0\le d\le1$ である。
+同次元の閉埋込みの双対性により
+\[
+   \mathcal H om_S(\mathcal O_D,\mathcal O_S)=
+   \mathcal H om_S(\mathcal O_D,\omega_S)\simeq \omega_D .
+\]
+よって $b$ は $H^0(D,\mathcal O_D(d-3))$ から来るはずであり、矛盾する。
+\end{proof}
+
+\begin{theorem}[反転成分の特異層と偏極曲面]\label{thm:reflection-enriques}
+反転成分 $\mathcal B$ 自身の特異層、すなわち反対階数6の全AS点において、
+無標識の複素線型アーベル圏の同値類は前節の条件を満たす偏極曲面 $(Y,F)$ の
+同型類と自然に一対一に対応する。被覆の二束は順序を除き一意である。
+偏極曲面の自己同型群は $J$ の射影安定群に自然に同型である。
+従って圏の自己同値群は自然同型で割って
+$\mathbb Z\times\operatorname{Aut}(Y,F)$ である。
+\end{theorem}
+\begin{proof}
+$H_1,H_2$ を補題\ref{lem:reflection-enriques-hom}の通りとし、
+$e=H_1-H_2,\ f=H_1-H_2'=H_1+H_2-A$ とする。
+$2H_i-A$ の平方は $-4$ である。従って
+\[
+                e^2+f^2=-4,\qquad
+       \chi(\mathcal O_S(e))+\chi(\mathcal O_S(f))=2 .
+\]
+後者には $\chi(\mathcal O_S(B))=2+B^2/2$ を使った。
+特異な完全交叉でもEuler標数の二次項は交点数の半分であり、
+双対化層が自明なので双対性から一次項は零である。
+よって $e,-e,f,-f$ のいずれかに非零切断があり、前補題からその束は自明である。
+$H_i$ と $H_i'$ は相互の交点数が自己交点数と異なるから同型ではない。
+従って解は交換し合う二つだけである。
+
+偏極曲面の同型を標準被覆に持ち上げる。持上げは二つあり、
+第一束を保つものはただ一つである。
+すると第二束上の作用も決まり、ノルムの核を移す射影同型が戻る。
+逆に射影同型の二因子への共通の作用は指定の同型を与える。
+両操作は合成を保ち、両枠は完備線型系なので互いに逆である。
+
+特異層の同定は定理\ref{thm:reflection-edge-singular}による。
+定理\ref{thm:reflection-all-component-points}と
+定理\ref{thm:reflection-all-pencil-classification}、定理\ref{thm:all-category-domains}から
+この層で圏の同値は $J$ の射影同型である。
+逆にノルムの核 $J$ から定理\ref{thm:symmetric-frobenius-chart}により
+$\operatorname{Sym}(X)/(J)$ の二次双対を使ってAS正則な窓が得られる。
+以上で両方向が従う。最後の主張には別稿 \path{papers/reflection.tex} の
+\path{t:classification} の第二の場合を適用する。
+\end{proof}

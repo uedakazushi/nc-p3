@@ -1,0 +1,76 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{滑らかな三次曲面からの構成とHessian}
+\label{sec:reflection-sylvester}
+
+\begin{theorem}[三次曲面、十本の直線、ヤコビ環]\label{thm:reflection-sylvester}
+定理\ref{thm:reflection-enriques}で滑らかな $Y$ を与える圏のうち、
+次は同じ部分を定める。
+\begin{enumerate}
+\item 偏極次数1の直線が十本ある。
+\item 二次双対を作る可換環 $\operatorname{Sym}(X)/(J)$ が
+滑らかな三次曲面のヤコビ環として与えられる。ここで同型は次数を保つ。
+\end{enumerate}
+この部分の無標識の圏の同値類は、
+\begin{equation}\label{eq:reflection-sylvester-cubic}
+       B_b:\quad \sum z_i=0,\qquad \sum z_i^3/b_i=0
+\end{equation}
+と書ける滑らかな三次曲面の抽象同型類と一対一に対応する。
+五面体を指定する必要はない。同じ条件は
+\[
+ b_i\ne0,\qquad
+             \sum_{i=1}^5\epsilon_i\sqrt{b_i}\ne0
+       \quad\text{（全ての符号の選択に対し）}
+\]
+を満たす射影的な五数を順序によらず取ることでも与えられる。
+三次曲面の自己同型群、偏極曲面の自己同型群はともに
+$[b_1:\ldots:b_5]$ の $\mathfrak S_5$ 内の安定群である。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:reflection-sylvester-cubic}を $\sum u_i=0$ の方向に微分すれば
+式\eqref{eq:reflection-lines-sylvester}の $t_i=3u_i/b_i$ を得る。
+従って全微分の共通零点がないことは $J_b$ の基点自由性に一致する。
+その共通零点では $z_i^2$ が $b_i$ に比例するから、条件は表示した符号条件である。
+よって十本から定理\ref{thm:reflection-lines-ten}で滑らかな三次曲面を得る。
+
+逆に滑らかな三次曲面の偏微分が $J$ を張れば、三次式の極化は
+$X^*\to J$ の同型を与える。次数1を取り替えればヤコビ環の同型からもこの状況になる。
+三重対称性により、この同型を通じて $e_x$ は $x$ での極二次式自身である。
+補題\ref{lem:reflection-lines-incidence}と定理\ref{thm:reflection-reye}の十節点から
+十本の直線を得る。
+
+式\eqref{eq:reflection-sylvester-cubic}の滑らかなものは全て
+この範囲に入ることも示す。$\sum z_i=0$ への対角形式 $\sum t_i z_i^2$ の制限は、
+台の大きさが4以下なら同じ階数を持ち、台が5なら階数は3以上である。
+従って $\mathbb P(J_b)$ の階数2以下の点は、二文字だけを台とする十点である。
+各点の根基では残る三座標が和零であり、その三つの平方が二元二次式全部を張る。
+係数の条件を初めの二文字で調整できるので $J_b$ からの制限は全射である。
+よって $Y$ は滑らかである。
+
+三次式の一意性を確かめる。四基底 $v_i=e_i-e_5$ で対称三重形式を $T$ と書く。
+各極形式が $J_b$ にあれば、$T_{ijk}$ は $i\ne j$ のとき $k$ だけで決まる。
+三文字を相異なるように取れば、その値は $k$ にもよらない。
+従って三次式は $\sum d_i z_i^3$ と書ける。極が $J_b$ に入る条件から
+$b_i d_i$ は全て等しい。よって $J_b$ の中に極を持つ三次式は比例を除き一意である。
+滑らかな三次曲面の埋込みは完全反標準系だから抽象同型は射影同型であり、
+$J$ の同型と同値である。最後に定理\ref{thm:reflection-lines-ten}の座標の一意性を
+用いれば同型と自己同型の主張が従う。
+\end{proof}
+
+\begin{corollary}[Hessian上の逆数変換]\label{cor:reflection-hessian}
+定理\ref{thm:reflection-sylvester}の標準被覆 $S_{J_b}$ は三次曲面のHessian四次の最小解消であり、
+被覆変換はその上の $[z_i]\mapsto[b_i/z_i]$ を解消したものである。
+\end{corollary}
+\begin{proof}
+二つの点の座標を $z_i,w_i$ とする。被覆の式は五つの $z_iw_i$ が $b_i$ に比例する条件である。
+座標が全て非零なら $w_i=b_i/z_i$ とでき、
+$\sum w_i=0$ から
+\[
+                   \sum_{i=1}^5 b_i\prod_{j\ne i}z_j=0
+\]
+を得る。$\sum z_i=0$ 上で対角行列 $\operatorname{diag}(z_i/b_i)$ を制限した
+行列式の式でもあり、三次式のHessianと一致する。
+この曲面は定理\ref{thm:reflection-reye}の十節点四次で、第一射影の例外曲線は
+十本の互いに交わらない直線である。滑らかなK3曲面に第一種例外曲線はないので
+この射影が最小解消である。被覆変換の主張も稠密開部分での式から従う。
+\end{proof}
