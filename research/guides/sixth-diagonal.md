@@ -70,7 +70,7 @@ opposite 12
 有理数体上で代表を一つずつ構成し、既存の全次数判定で所属成分を調べる。各行は所属、隣接階数、三次元数、反対階数である。特殊点が通過したことから一般点の存在を知り、ほかの成分に入らないことと有限辺の開性を使う。全特殊値の所属を三例から推定しない。
 
 ```sh
-python3 - <<'PY'
+PYTHONPATH=computations python3 - <<'PY'
 from itertools import product
 from flint import nmod_mat
 from sympy import Matrix,eye
@@ -102,7 +102,7 @@ def test(H,t,u,p,q):
     R=Matrix(16,16,[W.get(''.join(map(str,i)),0) for i in J])
     print("sample",recognize(R),R.rank(),64-kron(R,eye(4)).col_join(kron(eye(4),R)).to_DM().rank(),Matrix([[R[4*i+j,4*u+v] for j,v in I] for i,u in I]).rank())
 from sympy import kronecker_product as kron,Rational as F
-from computations.finite_rank_recognition import recognize
+from finite_rank_recognition import recognize
 v=Matrix([1,2])
 for H,q in [(eye(2),Matrix([2,F(-1,4)])),(2*v*v.T/5-eye(2),3*v/10)]:
     test(H,F(1),F(2),v,q)
