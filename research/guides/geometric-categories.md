@@ -977,3 +977,19 @@ PY
 ```
 
 プログラムは実現した格子と持上げの交点を入力とする。一つの `A1` と一つの `A3`、滑らかな二重被覆の奇偶の例を検算し、第二評価では像と核の階数と次数の絶対値の列が `(((3, 8),), ((3, 8),))` だけ残ることを調べる。独立稿 `th:double` の隣接核の第三成分の訂正は主稿の隣接評価の直後に記した。
+
+### 切断上で位数が下がる場合
+
+[四束の必要十分条件](../../sections/walsh_low_period.tex) では、各持上げに対して同じ傾きの階数1、2、3の根を調べる。位数に制限はない。[二つの評価の十分条件](../../sections/walsh_low_evaluation.tex) では、偏極に垂直な成分の符号を変えた平方の最小値を使う。値が2以上なら小階数の根の検査も省略できる。[二種類の位数、二種類の曲面と反例](../../sections/walsh_low_examples.tex) は解消の周期と格子を指定する。
+
+```sh
+python3 computations/walsh_low_period.py
+python3 -m unittest discover -s tests -p test_walsh_low_period.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_low_period import example, one_node_obstruction
+print(example(2, 1, 5))
+print(one_node_obstruction())
+PY
+```
+
+`example(2, 1, 5)` は一節点、解消の格子は対角成分 `4,-10,-2`、位数2で最小値は `5/2` となる。最後の計算は別の一節点で、偏極に直交する二つの根がどちらの持上げでも四束の存在を妨げることを確かめる。
