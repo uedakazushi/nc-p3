@@ -36,3 +36,25 @@ class IncidenceChartTests(unittest.TestCase):
         for k, dim in [('R23', 58), ('T23', 57), ('K23', 56), ('D*', 55),
                        ('low', 54)]:
             self.assertEqual(edge_ranks(rows[k]), (dim-30, dim-30))
+
+    def test_triple(self):
+        from indexed_comparison import rotate
+        from verify_incidence_charts import check_triple
+
+        check_triple()
+        family = next(h for h in charts.remaining() if h.name == 'BCW')
+        w = charts.window(family.relations.subs(family.base))
+        self.assertEqual(tuple(w), rotate(tuple(w), 1))
+        self.assertEqual(sum(bool(c) for c in w), 64)
+
+    def test_reflection_and_walsh(self):
+        from verify_incidence_charts import check_hesse, check_two_marks
+
+        check_two_marks()
+        check_hesse()
+        rows = list(charts.remaining())
+        self.assertEqual(len({h.name for h in rows}), 11)
+        for h in rows:
+            if h.name in {'PB', 'PW'}:
+                self.assertEqual(central_rank(h.relations.subs(h.base)), 6)
+                self.assertEqual(edge_ranks(h), (30, 36))

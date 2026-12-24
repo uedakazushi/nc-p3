@@ -60,3 +60,30 @@ PY
 `R`, `T`, `K` は各々 QE, QSE, LQSE からの三つの既約部分を添字で区別する。
 同じ所属の真に小さい閉集合も除く。一般点での所属は本文の証明による。
 正次元の母数空間で選んだ微分の計算点そのものには、さらに他の成分が通り得る。
+
+## 残る十一交叉と最小定義体
+
+同じ検算の後半で `remaining()` の十一行と表の差集合を照合する。
+二中心印で原始四乗根を消す変換、三つの純立方の係数を区別した四次不変式、
+BCW の巡回四窓を変数を残して確認する。PB, PW は中央表示の三関係の評価も検算する。
+最後の四行の先頭二数は、体がそれぞれ −1, −3 の平方根を含むとき 1 とする。
+続く四数は、体上の点を持つ幾何学的な所属集合、その最小周期付きの組、
+反復交叉の最小元、その最小周期付きの組の個数である。
+
+たとえば BCW は比を決める有理数 k を 2/3 とする。四つの位置の枠を揃えたまま
+下の呼び出しで六関係と 256 係数を取り出せる。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+from incidence_charts import remaining, window
+from indexed_comparison import rotate
+family = next(h for h in remaining() if h.name == 'BCW')
+r = family.relations.subs(family.base)
+w = window(r)
+assert tuple(w) == rotate(tuple(w), 1)
+print('BCW', r.shape, w.rank(), sum(bool(c) for c in w))
+PY
+```
+
+この出力は `BCW (16, 6) 6 64`。四窓の定義体に関する結論では周期を幾何学的に測る。
+既に指定した四窓の一移動を同じ体に降ろす問題については[奇数移動](edge-odd.md)を参照する。

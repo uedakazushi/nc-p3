@@ -7,11 +7,11 @@ compute a differential. Exact support is asserted for the general point.
 """
 from __future__ import annotations
 
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, product
 
 import sympy as sp
 
-from component_charts import X, CYCLES, Chart, bracket, frame_columns, sym
+from component_charts import X, CYCLES, Chart, bracket, frame_columns, sym, word
 from indexed_comparison import primitive
 from verify_septic_bielliptic_forms import intersections
 
@@ -141,3 +141,93 @@ def transverse(family):
     for k, (u, value) in enumerate(family.base.items(), 32):
         (base if k in pivots else fixed)[u] = value
     return Chart(family.name, base, family.relations.subs(fixed), None)
+
+
+def _two_pairs(name):
+    t, u, x, y = X
+    f = sp.S.Zero if name == 'LQC' else t*t+b*t*u+u*u
+    rel = [bracket(1, 0), bracket(2, 0, a), bracket(2, 1, 1/a),
+           bracket(3, 0, 1/a), bracket(3, 1, a), bracket(3, 2, -1)-sym(f)]
+    return chart(name, rel, {a: 2} if name == 'LQC' else {a: 2, b: 1})
+
+
+def _two_marks(name):
+    t, u, x, y = X
+    f = sp.S.Zero if 'L' in name else t*t+u*u
+    if 'L' not in name and 'N' not in name:
+        f += b*t*u
+    rel = [bracket(0, i) for i in (1, 2, 3)]
+    if 'W' in name:
+        # In the rational basis x+y and i(x-y) for the two noncommuting letters.
+        rel += [word(2, 1)-word(1, 3), word(3, 1)+word(1, 2),
+                sym(x*x+y*y-4*f)+bracket(2, 3)]
+    else:
+        rel += [bracket(2, 1, -1), bracket(3, 1, -1), bracket(3, 2, -1)-sym(f)]
+    return chart(name, rel, {b: 1} if f.has(b) else {})
+
+
+def _diagonal():
+    # The diagonal pure-square tensor in the partition 03 | 12.
+    w = sp.zeros(16)
+    for i, j, k, l in product(range(4), repeat=4):
+        letters = [i, j, k, l]
+        support = set(letters)
+        value = 0
+        if len(support) == 4:
+            value = 1
+        elif len(support) == 2:
+            p, q = sorted(support)
+            if p+q == 3 and letters.count(p) in (1, 3):
+                value = a
+            if p+q != 3 and letters.count(p) == 2:
+                value = a*a
+        w[4*i+j, 4*k+l] = value
+    pivots = w.subs(a, 2).rref()[1]
+    return Chart('NB', {a: 2}, w[:, pivots], None)
+
+
+def _hesse(name):
+    h = sp.symbols('h:5')
+    m = sp.Matrix([[h[0], h[1], h[2]], [h[1], h[3], h[4]], [h[2], h[4], 4]])
+    beta = (3, 2, 1)
+    if name == 'PB':
+        first, second, coeff = 1, 1, a
+    else:
+        first, second, coeff = a+1, a-1, (a**4-1)/a
+    rel = [bracket(0, i) for i in (1, 2, 3)]
+    for i, j, k in CYCLES:
+        r = first*word(j, k)+second*word(k, j)+(coeff if i == 1 else 1)*word(i, i)
+        rhs = t*t*beta[i-1]+sum(t*m[i-1, l-1]*X[l] for l in (1, 2, 3))
+        rel.append(r-sym(rhs))
+    return chart(name, rel, {a: 2, **dict(zip(h, (2, 1, 3, 5, -1), strict=True))})
+
+
+def triple_data():
+    """The second point where a line through (1,1) meets a^2+1=2h^2."""
+    k = sp.Symbol('k')
+    s = (4*k-2)/(1-2*k*k)
+    return k, 1+s, 1+k*s
+
+
+def _triple():
+    k, r, h = triple_data()
+    e = word
+    rel = [h*(e(0, 1)+e(1, 0))+e(2, 3)+e(3, 2),
+           h*(e(0, 0)-e(1, 1))+e(2, 2)+e(3, 3),
+           -e(0, 3)+r*e(1, 2)+h*(e(2, 1)+e(3, 0)),
+           -e(0, 2)-r*e(1, 3)+h*(e(2, 0)+e(3, 1)),
+           r*e(0, 2)-e(1, 3)+h*(e(2, 0)-e(3, 1)),
+           -r*e(0, 3)-e(1, 2)+h*(-e(2, 1)+e(3, 0))]
+    return chart('BCW', rel, {k: sp.Rational(2, 3)})
+
+
+def remaining():
+    """Eleven pieces with generic period one involving B, C or W."""
+    for name in ('LQC', 'QC'):
+        yield _two_pairs(name)
+    for name in ('LQPCW', 'QPCW', 'LQNPB', 'QNPB', 'QPB'):
+        yield _two_marks(name)
+    yield _diagonal()
+    yield _triple()
+    for name in ('PB', 'PW'):
+        yield _hesse(name)
