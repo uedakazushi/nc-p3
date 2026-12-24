@@ -344,3 +344,29 @@ for r,s in [(2,3),(1,3),(1,-1)]:
     print(p, elliptic(*p))
 PY
 ```
+
+## 負成分の共鳴と二つの楕円曲線
+
+[共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
+二つの二次因子と、積曲面の有理二形式および双標準形式を指定する。
+空の因子と零の場を許し、残る微分の留数で最小周期を読む。
+`resonant` は第一の場の係数、他の二つの場の係数の三つ組を順に受け、
+二平面一二次曲面型、四平面型への所属と最小周期を返す。
+
+[近くの反標準鉛筆](../../sections/negative_resonant_pencil.tex)では二つの四角形を取る。
+[二重被覆](../../sections/negative_kummer.tex)で現れる二つの楕円曲線には各々非零二捩れ点が付く。
+二捩れ点込みの同型で二角形の出現を判定し、K3曲面の切断群の階数で同種性を判定する。
+二つの複比不変量 w と反復留数の平方二つが圏を決めるのは、選んだ強エタール比較の解析的近傍で
+両方の四点がそれぞれ相異なる範囲である。次は線型切片の有理式の例で、近傍の大きさは判定しない。
+`fiber_profile` は有理楕円曲面の二角形と節点の個数、切断群の自由階数と捩れの不変因子を返す。
+
+```sh
+python3 computations/verify_negative_kummer.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_kummer import resonant, slice_point, marking, fiber_profile
+print(resonant(1,(0,0,1),(1,3,1)))
+for a,b in [(1,2),(1,1),(0,0)]:
+    assert marking(*slice_point(a,b,2,3)) == (a,b,2,3)
+    print(fiber_profile(a,b))
+PY
+```
