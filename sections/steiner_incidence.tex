@@ -1,0 +1,90 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{束の隣接関係と起点の移動}
+\label{sec:steiner-incidence}
+
+$\mathcal M(P)$ の点 $F$ に対し、評価核から得た四次元空間を $A_F$ と置く。
+一つの束に付随する二つの射影空間と、その上の束には対称性がある。
+式\eqref{eq:steiner-resolution}の二つの四次元因子を交換して
+$\mathbb P(A_F)$ 上の束を作る操作を $\tau$ と書く。二度行うと元に戻る。
+
+\begin{theorem}[二つの安定束のコホモロジー]\label{thm:steiner-incidence}
+同じ $P$ 上の $F,G\in\mathcal M(P)$ に対し
+\[
+ h^2(P,F^\vee\otimes G^\vee(-1))\le4,\qquad
+ h^1(P,F^\vee\otimes G^\vee(-1))=16+h^2(P,F^\vee\otimes G^\vee(-1))
+\]
+であり、他の次数のコホモロジーは消える。
+等号 $h^2=4$ の場合、評価列だけから第四の射影三空間と四窓を一意に構成できる。
+この四窓は点対のスキームが一辺でも正次元なら常にASであり、
+四辺有限なら定理\ref{thm:finite-rank-recognition}の全次数判定を課す。
+この条件を含めて $F$ と $G$ が隣接すると呼ぶ。
+$P$ を固定したまま、一つの $F$ に隣接する $G$ の同型類は高々一つである。
+\end{theorem}
+\begin{proof}
+$A=A_F,\ C=A_G,\ B=H^0(P,\mathcal O_P(1))^*$ と置く。
+係数全射の核を順に
+$R\subset A\otimes B,\ S\subset B\otimes C$ とし、
+$G$ の側は二因子を入れ替えて書いた。$I=R^\perp,\ J=S^\perp$ とする。
+評価列の双対同士をテンソルし $-1$ 捻る。
+$I\otimes J(-1)$ はコホモロジーを持たないため、
+全コホモロジーを次数1と2の二項
+\[
+ I\otimes C^*\oplus A^*\otimes J
+              \longrightarrow A^*\otimes B^*\otimes C^*
+\]
+で得る。左辺は次元80、右辺は次元64で、写像は二つの包含の差である。
+従って
+\begin{equation}\label{eq:steiner-incidence}
+ H^2(P,F^\vee\otimes G^\vee(-1))^*
+               =(R\otimes C)\cap(A\otimes S).
+\end{equation}
+補題\ref{lem:adjacent-pencil-exclusion}から上界を得る。
+等号のときはこの第二コホモロジー自体を第四位置にして、
+式\eqref{eq:steiner-incidence}の空間上の恒等射を使えばよい。
+ここで定理\ref{thm:adjacent-pair-reconstruction}と
+系\ref{cor:adjacent-pair-classification}の全条件が揃っている。
+
+二通りの隣接相手があれば、作った二つのAS窓で $A,B$ を共有し $R$ も一致する。
+定理\ref{thm:universal-edge-extension}によって第一、第二位置の恒等同型が
+第三位置にも延びる。そのため二つの $S$ は $B$ 側を動かさずに一致し、
+評価の余核を取って $G$ の同型を得る。
+\end{proof}
+
+\begin{theorem}[全十七成分の安定束による比較]\label{thm:steiner-categories}
+$P$ 上で隣接相手を持つ $F\in\mathcal M(P)$ を取り、
+組 $(P,F)$ の同型では射影空間の同型による引戻しを許し、束の枠を指定しない。
+\begin{enumerate}
+\item この組の同型類は、起点を保つ標準型AS窓の同型類と一対一に対応する。
+\item 隣接相手を $\nu(F)$ と書く。$\tau,\nu$ はともに対合で、
+$\rho=\tau\nu$ は $\rho^4=1$ を満たす。$\rho$ の軌道が
+無標識のアーベル圏の同値類に一対一に対応する。
+$\tau$ は圏の分類で逆向きの辺をとる操作を与える。
+\item 起点を仮に選んだ二つの圏について、自然同型を除いた同値関手は
+各整数移動量ごとに、その位置での束の同型類を対応させる射影空間の
+同型全体に対応する。特に移動量零の自己同値群は
+$\operatorname{Aut}(P,[F])$ である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:intrinsic-standard-objects}と定理\ref{thm:all-category-domains}によって
+どの圏からも起点を除く標準列が戻る。連続三項の間の合成から
+式\eqref{eq:steiner-resolution}を作る。さらに一項進んだ合成から
+共通の射の空間 $B$ を底にした $G$ を作れば、
+定理\ref{thm:steiner-incidence}によって二束は隣接する。
+評価核と全切断を取ると元の二つの合成が戻り、第四位置以降も戻る。
+逆に隣接相手を使って構成したAS窓からは指定した束が戻る。
+ここで付随する $A_F$ は元の第一位置と定数直線の因子を除き一致する。
+
+窓の順序を反転して積の順序を逆にする操作は左右のAS条件を保つ。
+よって隣接は対称で $\nu$ は対合となり、反転を一辺に施せば $\tau$ を得る。
+$\tau\nu$ は隣接する次の合成を右の射の空間の上に表示する操作だから、
+定理\ref{thm:all-component-period-sets}と第一の主張から第二の主張を得る。
+起点を忘れるときに $\tau$ を単独で同一視する条件は加えない。
+
+最後に射影空間の同型で $F$ が対応すれば、束の同型の選択は
+定理\ref{thm:steiner-stability}によりスカラー倍だけであり、
+評価列から二位置の射影同型が一意に決まる。逆も構成から明らかである。
+定理\ref{thm:universal-edge-extension}と別稿
+\path{papers/elliptic-equivalences.tex} の \path{th:rigidity}により、
+整数移動量を固定して全同値がちょうどこれで得られる。
+\end{proof}

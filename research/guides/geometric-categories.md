@@ -603,3 +603,24 @@ PY
 ```
 
 最後の例は平面三次の切断と、一次関係の縮約の二つの独立した計算。後者では二次Veroneseの十座標を辞書式順序に並べ、次数四の式をその二次式で表す。入力できる四次式は対称表示を持つものに限らない。これらの検算は局所双対性、非分裂性の一般証明や導来同値の判定を代行しない。
+
+## 全成分に共通する射影三空間の安定束
+
+二つの射の合成を固定し、後の射を動かす。零因子がないため、像の余核は射影三空間上で階数六のSteiner束になる。[第三外冪の切断](../../sections/steiner_prolongation.tex)は反転の反対階数六を検出する。[安定性](../../sections/steiner_stability.tex)はここだけ傾き半安定で、二因子の非分裂拡大としてGieseker安定になる。他はすべて傾き安定である。[束のモジュライ](../../sections/steiner_moduli.tex)で底を固定すると、45次元の中の余次元21の滑らかな軌跡がこの例外となる。
+
+[隣接する束](../../sections/steiner_incidence.tex)の双対のテンソル積を一つ負に捻った第二コホモロジーが四次元になれば、第四位置が戻る。四辺有限では新しい入力から始める場合だけ全次数検査を併用する。[対合のグラフ](../../sections/steiner_involution.tex)として現れる十七成分には同じ反転判定と可換判定が使える。起点の移動は対合を二つ合成した操作で、圏の全同値を決めるにはその整数移動量も保つ。
+
+```sh
+python3 computations/verify_steiner_bundles.py
+python3 -m unittest discover -s tests -p test_steiner_bundles.py
+PYTHONPATH=computations python3 - <<'PY'
+from steiner_bundles import quantum, second_powers, incidence, normal_rank
+system = quantum(1)
+print(incidence(system, system), second_powers(system))
+system[-1][3, 2] = 2
+print(incidence(system, [m.T for m in system]), second_powers(system))
+print(second_powers(quantum(-1)), normal_rank(quantum(-1)))
+PY
+```
+
+上の第二行は六つの交換関係のうち一組だけを変えた例である。第二対称冪のコホモロジーの次元は可換で4、非可換では高々2であり、この例で2を取る。最後の階数は第三外冪の退化条件を微分し、80次元から100次元への写像の余核で測った値である。
