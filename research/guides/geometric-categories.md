@@ -1330,6 +1330,23 @@ PY
 
 同時に何対も一致する有標曲線の零点で、商を取る前の双ベクトルと余接空間の制約の両方を微分する。七点、八点、十二点で倍率と符号を検査し、八点と十二点で行列式の比がCasimir関数であることを確認する。最後は五十五個の係数に対する有限個の零条件の階数が五十四になる。
 
+## 八点の分裂する葉と平面七点の圏
+
+偶数個の印で [分裂する葉から一つ忘れる](../../sections/pointed_split.tex) と、奇数個の配置空間で一つの葉の開部分になる。補間の核を評価すれば忘れた値が戻る。[全ての葉の有理性](../../sections/pointed_rational.tex) も従う。
+
+八点のときは [四つの閉包](../../sections/pointed_closures.tex) が楕円曲線で交わる。その一つから一文字を忘れると [七点の弱del Pezzo曲面](../../sections/pointed_octad.tex) から反標準写像が縮める曲線を除いた部分を得る。逆に [七点の圏と反標準曲線から八点目が決まる](../../sections/pointed_seven.tex)。復元した一点ともう一点に七次の条件を課し、二点を交換することで七次の圏に戻る。
+
+```sh
+python3 computations/pointed_split.py
+python3 -m unittest discover -s tests -p test_pointed_split.py
+PYTHONPATH=computations python3 - <<'PY'
+from pointed_split import roots, split_test
+print([split_test(q) for q in roots])
+PY
+```
+
+四つの平方根の各々で一つの配置を作り、八通りの忘却の後に全ての位置を戻す。階数、四点分割と三点直線の対応、残った七点での六点の二次曲線の不在を検査する。例では階数は全て2で、一つが四節点、三つは滑らかな分岐四次になる。境界の共通楕円曲線での八通りの評価も調べる。[二次曲面の網](../../sections/pointed_net.tex) の被覆対合を行列の転置で計算し、[忘れる印の交換](../../sections/pointed_exchange.tex) を鏡映の積で計算する。共線三点組の本数が零から六の各例で、八通りの表示の間の全合成が直接の変更と一致することを確認する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
