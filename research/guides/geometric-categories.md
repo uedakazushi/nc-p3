@@ -151,6 +151,23 @@ PY
 
 [検算](../../computations/cubic_theta_nodes.py) は二つの非退化な二次部分、符号付き四根のJacobian、極大放物部分群の位数を含む。解析的な族の規格化とAlbaneseの議論は本文の証明を用いる。
 
+### 滑らかな種数七曲線を一つ固定する
+
+[二重被覆と四つの平方根](../../sections/cubic_four_roots.tex) を用いる。各平方根が許す分岐式の錐は共通の射影八次元空間を張る。[二つの錐の交わり](../../sections/cubic_four_surface.tex) は次数四のVeronese曲面と次数十二の楕円線織曲面である。前者の分岐因子は全て二倍である。[三つ同時の排除](../../sections/cubic_four_triple.tex) は分岐の重複も許し、零でない切断全てに成立する。
+
+[圏の個数](../../sections/cubic_four_category.tex) には底の微分も固定する。許容な平方根は一般に一つで、二つあれば非零の微分では異なる二つの圏を得る。零微分を許すと同一視が増える場合がある。
+
+```sh
+python3 computations/cubic_four_roots.py
+python3 -m unittest discover -s tests -p test_cubic_four_roots.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_four_roots import example
+print(example())
+PY
+```
+
+[検算](../../computations/cubic_four_roots.py) は三根の比の二つの最終式、例外の場合の二次小行列式と明示例を扱う。明示例では平面三次が `x³+y³+z³=5xyz` で、三つのアフィン座標で分岐の特異点のイデアルがいずれも単位イデアルになる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
