@@ -822,3 +822,18 @@ PY
 ```
 
 上の計算ではまず商が滑らかな楕円四次となる七例について、分岐の単純性、楕円対合の数と、指定した一つの対合に対する印の数を調べる。二つの [三角形](../../sections/septic_bielliptic_triangle.tex) の例は各三類を与える。次に [五点配置](../../sections/septic_humbert.tex) と [三組の六点](../../sections/septic_bielliptic_six.tex) に対して、点数、射影安定群の位数、軌道数、各軌道の長さを出力する。五点なら一点と残りの分割を選ぶ十五通り、六点なら一点を選ぶ六通りが対象である。空の場合を除く全ての枝数 $1,2,3,4,5,6,9,15$ が現れる。
+
+## 反転の八点の圏から三次元の圏を復元する
+
+反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。
+
+```sh
+python3 computations/reflection_octads.py
+python3 -m unittest discover -s tests -p test_reflection_octads.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_octads import node_degree
+print(node_degree(4,4)*20160/4)
+PY
+```
+
+[三十六の部分系](../../sections/reflection_octad_weyl.tex) の根の交わりの大きさと直交する符号なし二根の組数を調べ、[Hurwitzの計算](../../sections/reflection_octad_hurwitz.tex) を検算する。分岐の巡回型の候補は正規化の種数が1なら7,029通り、0なら2,962通りである。各候補の被覆の存在は仮定しない。最後は [節点での四点の和](../../sections/reflection_octad_singular.tex) の次数の下限648を与える。尖点の場合は加法群上の差から下限1,260を得る。
