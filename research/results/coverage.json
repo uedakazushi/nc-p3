@@ -29614,6 +29614,155 @@
       ]
     },
     {
+      "id": "PLANE-FLOW-DIVISOR",
+      "status": "proof_written",
+      "claim": "A projective field with finite zeros up to scale and a line correspond to a length-three divisor of the affine line with a proper subdivisor, including repeated points.",
+      "proof": "sections/plane_seven_category.tex:lem:plane-flow-divisor",
+      "dependencies": [],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
+      "id": "PLANE-SEVEN-CATEGORY",
+      "status": "proof_written",
+      "claim": "Unmarked linear abelian categories on all of S(2,3) correspond bijectively to admissible plane schemes of length seven, affine cubic divisors with a subdivisor, plane conics with a point, or the commutative class.",
+      "proof": "sections/plane_seven_category.tex:thm:plane-seven-category",
+      "dependencies": [
+        "PLANE-FLOW-DIVISOR",
+        "ALL-CATEGORY-DOMAINS",
+        "ENTIRE-PULLBACK-COMPONENT",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "SEPTIC-EIGENSCHEME",
+        "sections/polynomial_pullback_component.tex:cor:all-quadratic-derivations-s23"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
+      "id": "PLANE-SEVEN-CENTRAL",
+      "status": "proof_written",
+      "claim": "Central membership is detected on these data by an invariant line with divergence condition, a four-term mean, a singular point of a conic or the commutative case.",
+      "proof": "sections/plane_seven_category.tex:cor:plane-seven-central",
+      "dependencies": [
+        "PLANE-SEVEN-CATEGORY",
+        "PLANAR-PULLBACK-INTERSECTIONS",
+        "ENTIRE-PULLBACK-COMPONENT",
+        "CENTRAL-GEOMETRIC-INCIDENCE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
+      "id": "PLANE-GEISER",
+      "status": "proof_written",
+      "claim": "For a finite zero scheme of the quadratic foliation the graph of the tangent map is the blowup at seven points and gives an anticanonical double plane after Stein factorization. The quartic is smooth exactly for reduced points without collinear triples.",
+      "proof": "sections/plane_geiser.tex:prop:plane-geiser",
+      "dependencies": [
+        "PLANE-SEVEN-CENTRAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
+      "id": "PLANE-BITANGENTS",
+      "status": "proof_written",
+      "claim": "On the smooth branch locus of S(2,3), the categories correspond to smooth quartics with seven bitangents admitting disjoint lifts. Dualizing these seven lines gives the original plane points.",
+      "proof": "sections/plane_geiser.tex:thm:plane-bitangents",
+      "dependencies": [
+        "PLANE-GEISER",
+        "PLANE-SEVEN-CATEGORY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
+      "id": "PLANE-GEISER-E7",
+      "status": "proof_written",
+      "claim": "Each smooth quartic has 288 admissible sets of seven bitangents before taking automorphisms. The exceptional curve monodromy over the smooth forms is W(E7).",
+      "proof": "sections/plane_geiser.tex:thm:plane-geiser-e7",
+      "dependencies": [
+        "PLANE-GEISER",
+        "PLANE-BITANGENTS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
+      "id": "PLANE-CREMONA-GEISER",
+      "status": "proof_written",
+      "claim": "For smooth branch the categories are equivalent exactly for linearly conjugate Geiser involutions. Conjugacy in the plane Cremona group keeps the isomorphism class of the quartic, generically joining 288 categories.",
+      "proof": "sections/plane_geiser.tex:cor:plane-cremona-geiser",
+      "dependencies": [
+        "PLANE-BITANGENTS",
+        "PLANE-GEISER-E7"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "既存の七点定理の仮定、固定因子を割った後の非被約固有因子、中央成分の所属を点検。接線の二重平面、七曲線の収縮、鏡映による次数降下、モノドロミーと二つの共役を照合。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/plane_geiser.py",
+        "computations/verify_plane_geiser.py",
+        "tests/test_plane_geiser.py"
+      ]
+    },
+    {
       "id": "ONE-SLOT-ISOMORPHISMS",
       "status": "proved_under_stated_hypotheses",
       "statement": "All projective four-slot isomorphisms are given in one PGL4 by equations of degrees 16 and 240. Finite stabilizers and the corresponding graded fibers have size at most 4854133484555664.",
