@@ -1364,6 +1364,33 @@ PY
 
 五次の線束に対して $1+uxy,x^2-1$ が張る鉛筆を取る。十一点の評価で商を取る微分を有理関数体上で解き、六行の交代行列を得る。そのPfaffianは $u(1-576u^4)$ である。第二の切断の零は無限遠と $x=\pm1$ にある四点なので、ここで第一の切断を評価した積に一致する。別に十二点による計算との一致と、十二通りの忘却の逆を検査する。
 
+## 標準曲線を含むK3曲面を全て戻す
+
+[Wahl写像](../../sections/product_wahl.tex) の余核の双対を使う。
+[二次式の二次の項](../../sections/product_extension.tex) まで一致するので、
+[二つの線束](../../sections/product_rulings.tex) が順序を除いて決まる。
+曲面は [二偏極の交点数](../../sections/product_ulrich.tex)、
+曲線は [異なる非常に豊富な残余対](../../sections/product_residual.tex)
+から積の中の完全交叉になる。Picard群が二束で生成される曲面なら、
+[全ての特殊線束の検査](../../sections/product_brill_noether.tex) で
+四切断以上の次数十の束もこの二点で尽きる。
+
+```sh
+python3 computations/product_wahl.py
+python3 -m unittest discover -s tests -p test_product_wahl.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_wahl import POLAR, contractions, symmetric_forms, rank_test
+print(len(list(contractions())), rank_test([*symmetric_forms(), POLAR.T]))
+PY
+```
+
+[斉次Weylの切断](../../sections/product_nodes.tex) でSegreの36個の二次式を制限する。
+三列の展開と転置から取った96個の関係式に、各二次式の変分として定数または一次式を代入する。
+二次式の独立数、定数解の次元、一次解の次元、周囲の十六方向の微分の階数が
+順に36、0、16、16になる。一次解では制限した二次式で割り、十六方向が
+全ての条件を満たすことも検査する。標数零の上界を検算するための二素数での階数であり、
+滑らかさや一般性をこの計算から推論しない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

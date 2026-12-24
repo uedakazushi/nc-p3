@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+[Wahl写像による延長](../../sections/product_extension.tex) で種数十一の標準曲線から全ての非常に豊富なK3延長とその周囲の積を復元する。[曲線の異なる残余対](../../sections/product_residual.tex) と [曲面の二偏極](../../sections/product_ulrich.tex) は非常に豊富なら数値から完全交叉になる。残余系を保って二束の順序を忘れると [積の転置](../../sections/product_rulings.tex) が加わる。
+
 [十七成分の往復と貼合せ](../../sections/geometric_classification.tex)に各行の許容条件、同一視と証明への入口をまとめた。以下の表の幾何には参照先の条件が付く。
 
 全行に共通する同型の検査には[階数六の安定束と隣接相手](../../sections/steiner_incidence.tex)が使える。第二コホモロジーから隣接相手を求め、二つの対合の合成による同一視を行う。射影三空間を固定すると[安定束のモジュライ](../../sections/steiner_moduli.tex)の中で[隣接関係が正則な対合のグラフ](../../sections/steiner_involution.tex)をなす。反転の反対階数6でのみ[傾き安定性が破れる](../../sections/steiner_stability.tex)。
