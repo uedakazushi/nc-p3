@@ -9,7 +9,7 @@
 
 例えば、[反転成分の定理1.1](papers/reflection.tex) では、反対階数8の場合に二つの二次曲面の完全交叉曲線、順序を忘れた二つの偏極、次数8の鉛筆を用います。
 
-[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転と八点](research/reflection.md)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
+[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転ノート](research/reflection.md)・[八点と次数2曲面の圏同値](papers/octads.tex)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
 ## 現在の到達点
 

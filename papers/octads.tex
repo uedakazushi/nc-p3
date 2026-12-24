@@ -1,0 +1,609 @@
+% !TeX program = lualatex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{prop}[thm]{命題}
+\renewcommand{\proofname}{証明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\qgr}{\operatorname{qgr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\coh}{\operatorname{coh}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\RH}{\mathbf R\mathcal Hom}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Db}{D^{\mathrm b}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cat}{\mathcal A}
+\newcommand{\RHom}{\mathbf R\!\operatorname{Hom}}
+\title{次数二の非可換del Pezzo曲面と射影三空間の八点}
+\author{}
+\date{2026年12月24日\quad 研究草稿 v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+反転成分の二次式商として得られる次数二の非可換del Pezzo曲面について、
+三ブロック例外列を忘れた複素線型アーベル圏の同値類を求める。
+八点を通る二次式の共通零点が整な四次曲線で、八点の和と超平面切断の二倍の差が
+位数 $2,3,4,6$ を持たないとき、射影同値、番号の変更、Gale双対と
+各段で定義できる四点の標準Cremona変換がちょうど同値関係を与える。
+また、点の差と四点の和から計算する $E_7$ 根格子の周期で同じ分類を記述する。
+除外した四つの位数でも、滑らかな曲線上では高々三次元の族を除いて同じ結論を得る。
+四点が平面に乗る配置を許すため、長さ一の対象から不等式を取り出し、
+変換の途中で点が衝突しないことを有限計算を用いて示す。
+\end{abstract}
+
+\section*{序}
+八点を指定した三ブロック列からは、隣り合う射の合成だけで元の八点を読める。
+列を忘れた圏がどれだけの八点表示を持つかが本稿の問題である。
+大川・植田の\cite[定理6.4]{OU}は印付きAS曲面に楕円曲線上のデータから
+有理な逆構成を与える。植田の共同研究報告\cite[予想1--3]{O}では、
+標識の数値的一意性、ヘリックスの変形、印を忘れた同値とアフィンWeyl群の
+関係が問われている。本稿の定理\ref{t:orbit}は次数二の $(8,1,1)$ 型のうち
+明示した範囲でこの最後の問題を扱う。階数一の数値的一意性には三次曲面の
+議論\cite{CU}と同じEuler形式の方法を使い、二単項は左直交から回収する。
+任意の例外対象を数値的に分類することは必要ない。
+
+点配置に対する変換の古典的背景はDolgachev--Ortland\cite{DO}にあり、
+Takenawa\cite[第2節、主張2.4、第4節]{T}は射影三空間の一般の八点に対する
+$E_7^{(1)}$ の作用と楕円曲線による座標を与えた。本稿では四点の変換を
+心の中の核と余核で実現する。さらに同値の数値作用と長さ一の対象を組み合わせると、
+実行できる変換だけで必要性まで証明できる。定理\ref{t:period}では
+Gale双対が根格子から双対格子への指数二の差を埋めることを使う。
+周期値の商は抽象群であって、一般に代数多様体としての商を主張しない。
+位数六で形式的な根の操作だけでは変換列が得られない例を第\ref{s:exception}節に示す。
+\section{八点と二つの単項}\label{s:input}
+体は $k=\CC$ とする。$X=([x_1],\ldots,[x_8])$ は $\PP U$ の相異なる八点で、
+$\dim U=4$ とする。射影変換と番号の変更は許す。
+本稿で\emph{許容}と呼ぶのは、八点を通る二次式がちょうど二次元で、
+その完全交叉 $C$ の滑らかな部分に八点があり、
+\[
+   D=\sum p_i,\quad L=\OO_C(1),\quad M=\OO_C(D)L^{-1},
+   \qquad \eta=ML^{-1}
+\]
+について $\eta$ が各成分で次数零の配置である。$p_i$ は曲線上の点である。
+$\eta\ne\OO_C$ である。実際 $L^2\simeq\OO_C(D)$ なら $D$ を切る切断を
+三本目の二次式に持ち上げられる。逆に、$C$ が整な種数一の四次完全交叉で
+$D$ が相異なる滑らかな八点、$\eta\ne\OO_C$ なら $H^0(L^2(-D))=0$ より許容である。
+
+$x_i$ を列とする行列の核を行空間に持つ階数四の行列の列を $y_i\in V$ とする。
+これがGale双対である。$B_X$ を頂点 $j\in\ZZ$、偶数から始まる矢 $U$、
+奇数から始まる矢 $V$、関係
+\[
+       x_i y_i=0,\qquad y_i x_i=0\qquad(1\le i\le8)
+\]
+の添字付き代数とし、積を経路順に書く。$\cat_X=\qgr B_X$ は有限生成右加群の
+有限次元加群による商である。
+$D$ を切る切断を含む基点自由な鉛筆を取れるので、
+\cite[定理1.1、1.2、5.1、命題5.3、定理6.1]{R}により
+これは反転成分の反対階数8の被約ファイバーから得られる曲面であり、
+逆にこのようなファイバーは全て許容である。Gale双対は $C$ の $M$ による表示で、
+添字を一つずらすだけでアーベル圏が同値になる。
+ここで用いるのは複素線型共変同値である。
+
+入力を明記する。$P_j=\pi e_j B_X$、$Q_{i,j}$ は $P_{j+1}\to P_j$ の
+余核で、矢は偶数なら $x_i$、奇数なら $y_i$ とする。
+$Q_i=Q_{i,0}$、$A=P_{-1},\ B=P_{-2}$ と書く。$B$ と代数 $B_X$ を区別する。
+\begin{equation}\label{e:frame}
+              ((Q_i)_{i=1}^8,A,B)
+\end{equation}
+は強完全例外列で、$Q_i$ は互いに直交する。前向きの射は順に $k,U$、
+合成は $U\to U/kx_i$ である。さらに
+\begin{equation}\label{e:factor}
+ 0\longrightarrow Q_i\longrightarrow A\longrightarrow R_i\longrightarrow0,
+ \qquad R_i=Q_{i,-1}\lhook\joinrel\longrightarrow B
+\end{equation}
+があり、後二射の合成は $x_i$ である。
+基礎列の添字を二つずつ下げて繰り返すと非常に強いヘリックスになる。
+大域次元は2、十分大きい $j$ の $P_j$ の有限和から任意の対象に全射でき、
+任意の固定した対象に対し十分大きい $j$ で $P_j$ からの高次拡大は全て消える。
+これらは\cite[第4--6節]{R}に証明がある。この入力には主稿の反転成分の
+パラメータ表示を使う。以下で同じ入力を別の型のAS曲面に仮定することはしない。
+
+\begin{lem}\label{l:heart}
+$S$ を導来圏のSerre関手とし $K=S[-2]$ とする。$K$ はアーベル圏に制限され、
+$P_j$ を $P_{j+2}$ に送る。二つの許容配置の間の導来同値が両方向で
+それぞれの基礎列を相手の心に送るなら、アーベル圏の同値を与える。
+\end{lem}
+\begin{proof}
+基礎列の直和から射を取ると有限次元有向代数の完全複体の圏を得る。
+有向性からこの代数の大域次元は有限で、Serre関手が存在する。
+心の任意の対象を移した複体のコホモロジーは次数 $0,1,2$ に限られ、
+射影複体への置換も一様な区間でできる。よって固定した三角関手で心を移すと、
+基礎列の有限個の像から一様な振幅の上界が得られる。
+
+十分大きい $j$ の $P_j$ を非正部分に送る関手は右 $t$ 完全である。
+実際、心の対象の像に正次数のコホモロジーがあれば、そのような $P_j$ の和からの
+全射の核でさらに一つ上の次数に非零のコホモロジーが出る。反復すると上界に反する。
+まず $K,K^{-1}$ にヘリックスの条件を使えば両者は右 $t$ 完全である。
+次に同値とその逆はSerre関手と可換で、$A,B$ の $K$ による移動で全 $P_j$ を尽くす。
+同じ議論で結論を得る。
+\end{proof}
+\section{数値類が印を決める範囲}\label{s:num}
+$K_0$ の基底を $e_i=[Q_i],u=[A],v=[B]$ と書く。
+Euler形式 $\chi$ と二つの整数値函数は
+\begin{equation}\label{e:chi}
+ \chi=\begin{pmatrix} I_8&\mathbf 1&3\mathbf 1\\0&1&4\\0&0&1\end{pmatrix},
+ \qquad
+ r=(1^8,2,2),\qquad d=(0^8,1,3),\qquad \chi-\chi^t=r\wedge d .
+\end{equation}
+$\mathbf1$ は縦の八成分が1の列とする。
+$\chi(P_n,E)$ は $n\gg0$ で $E$ の裾の次元であり、
+\[
+             h_E(n)=\tfrac12 r(E)n^2+(\tfrac32 r(E)+d(E))n+c(E)
+\]
+となる。実際、基底ではそれぞれ $\binom{n+2}{2},(n+2)^2,(n+3)^2$ であり、
+裾との比較は\cite[第4節]{R}の消滅から従う。
+任意の有限生成加群の三次の核が自由項と線型分解の余核の有限濾過を持ち、
+これらでの切断の比較と高次消滅を完全列で移せばよい。従って非零の対象では
+多項式の最高次係数は正である。$K$ は $n$ を $n-2$ に替えるので
+$d(KE)=d(E)-2r(E)$ である。
+
+\begin{lem}\label{l:rigid}
+アーベル圏同値は $r$ を保ち、$d$ を $d+cr$ に移す。ここで $c$ は整数である。
+また二つの同値がそれぞれの基礎列を一つの圏に移し、
+十個の数値類が項ごとに一致すれば、両配置は射影同値である。
+\end{lem}
+\begin{proof}
+$K$ の作用 $\chi^{-1}\chi^t$ から
+$(K-1)^2 x=2r(x)\delta$ で、$\delta=\sum e_i-6u+2v$、$\chi(\delta,-)=r$ となる。
+ゆえに $r$ は符号を除いて内在的で、心が正の符号を決める。
+交代部分と $r(e_i)=1$ から $d$ の主張も出る。
+
+階数零の非零部分対象がないとき無捩れと呼ぶ。
+$P_j$ は無捩れである。\cite[命題2.3]{R}の二中心元の共通商における非零斉次元の
+右倍の一次増大下界に、\cite[補題4.1]{E}の正則正規元を一つ戻す議論を適用すると、
+$B_X$ の非零斉次元の右倍は少なくとも二次増大する。
+商圏の部分対象は裾で部分加群により表せるので主張が従う。
+従って $Q_i$ も\eqref{e:factor}により無捩れである。
+
+階数一の無捩れ例外対象 $F,G$ の類が等しければ $F\simeq G$ である。
+非零射は必ず単射であり、$d(KF)<d(G)$ より
+$\Ext^2(F,G)=\Hom(G,KF)^*=0$ である。Euler数1から非零射を得て、
+余核のHilbert多項式が零だから同型である。よって二列の八項は揃う。
+八項の左直交は $A,B$ で生成され、四矢Kronecker箙の有界導来圏である。
+遺伝性から直既約は表現の移動であり、二射影の次元ベクトルを持つ直既約は
+それぞれその射影しかない。一方は単純で、他方では一次元から四次元への四矢の像が
+張らなければ直和に分かれる。類から移動は偶数、両方が心にあるため移動は零である。
+従って二単項も揃い、合成の八本の核が一致する。
+\end{proof}
+
+\subsection{アフィン根格子}
+$d$ のずれは添字を一つずらす同値とその逆で消せる。実際、
+$Q_i,A,B$ に対応する一つ先の項は $R_i,B,P_{-3}$ であり、
+$d$ は $r$ だけ増える。以後 $r,d$ を保つ等長写像を考える。
+\[
+ N=\ker(r,d)=\{(a_1,\ldots,a_8,-3b,b):\sum a_i=4b\},
+ \qquad h(x)=\chi(u,x)=b\quad (x\in N).
+\]
+$N$ は左右の対が等しい部分で、$h(\delta)=2$ である。
+$\bar x=(a_i-b/2)_i$ とすると $\chi|_N$ は通常の内積に移り、
+\[
+ N/\ZZ\delta\simeq
+ \Lambda=\{z\in\ZZ^8\ \text{または}\ z\in(\ZZ+\tfrac12)^8:\ \sum z_i=0\}.
+\]
+これは $E_7$ 根格子である。ノルム平方2の元は座標の差と
+$\beta_I=\mathbf1_I-\frac12\mathbf1$ ($|I|=4$) に限る。前者の持上げは
+$e_i-e_j$、後者は $\alpha_I=\sum_{i\in I}e_i-3u+v$ とする。
+$\alpha_I+\alpha_{I^c}=\delta$ である。
+根の持上げ $\alpha$ に対し $s_\alpha(x)=x-\chi(x,\alpha)\alpha$ と書く。
+
+\begin{lem}\label{l:group}
+$r,d$ を保つEuler等長群は $N$ に忠実に作用し、八点の置換と $s_{\alpha_I}$ で
+生成される。$\Lambda$ への像は $W(E_7)$、核は根格子の平行移動である。
+さらに $h\circ g^{-1}=h$ なら $g$ は置換である。
+\end{lem}
+\begin{proof}
+等長写像は $\delta$ を固定する。$\Lambda$ の全等長群は根を保ち、
+根に関する鏡映で生成される。実際、隣接差七本のうち最後を除いた六本
+$e_i-e_{i+1}$ と $-\beta_{\{1,2,3,4\}}$ は $E_7$ の単純根になる。
+これらは格子基底である。第八座標を最後の根で消せば残りは整数の差で書ける。
+この七本の相異なる二根の内積は非正なので、正負両方の係数を持つベクトルは
+ノルム平方が少なくとも4になる。従ってこれらが切る部屋は基本室である。
+部屋は隣接壁の鏡映で互いに移り、この図式に自己同型はない。
+
+$\Lambda$ 上恒等なら $\overline{ge_1-e_1}\in\Lambda$ は加法的な不変量である。
+これが零なら $ge_1=e_1+c\delta$ で自己Euler数から $c=0$。
+$N$ の元のずれも $e_1$ と対を取れば零である。
+最後に $u-2e_1$ のずれは $N$ と直交して $\ZZ\delta$ に入り、同じく零になる。
+これらは全格子を生成するので忠実性も従う。
+$s_{\alpha_{I^c}}s_{\alpha_I}$ は不変量 $\beta_I$ を与える。
+これらで全格子を得る。実際、半整数根の差から全ての座標差が得られる。
+$e_1$ と直交する持上げ $\alpha-\chi(e_1,\alpha)\delta$ を使えば
+有限群の分裂も得る。
+
+$h$ を保つと高さ零の根 $e_i-e_j$ の集合が保たれる。
+この $A_7$ の自己同型は置換と全体の符号に限る。符号反転だけを残したとすると
+$x=ge_i-e_i\in N$ について各座標差と対を取ると
+$\bar x=-2(\mathbf1_{\{i\}}-\tfrac18\mathbf1)$ が必要になり、
+$\Lambda$ に属さない。従って符号反転は起こらず、置換を除けば
+$N$ 上恒等になる。
+\end{proof}
+\section{四点を中心とする変換}\label{s:cremona}
+$I$ を四元部分集合、$J=I^c$ とする。$x_i$ ($i\in I$) が基底で
+$x_q=\sum_{i\in I}c_{iq}x_i$ ($q\in J$) の全係数が非零のとき、
+この四点を固定し、残る四点の座標を成分ごとに逆数にする操作を $c_I$ と書く。
+列の規格化と基底の比例に依存せず、二度行うと戻る。
+
+\begin{prop}\label{p:crem}
+$X$ と $X'=c_I X$ が許容なら、$\cat_{X'}\simeq\cat_X$ であり、
+基礎列の類の対応は $s_{\alpha_I}$ である。
+\end{prop}
+\begin{proof}
+$R=\bigoplus_{i\in I}R_i$、$R_{\hat i}=\bigoplus_{j\in I\setminus\{i\}}R_j$ とする。
+\eqref{e:factor}の列と行を使って
+\[
+ A'=\ker(R\to B),\qquad B'=\operatorname{coker}(A\to R),\qquad
+ Q'_i=\ker(R_{\hat i}\to B),\quad Q'_q=Q_q\quad (i\in I,\ q\in J)
+\]
+を作る。$A\to R$ は単射である。$B$ の四つのコピーとの合成が全矢であり、
+その核があれば左からの全矢で消える元があるが、二次の正則中心元がこれを排除する。
+$R_{\hat i}\to B$ は全射である。実際、次数付きで余核は初めの三矢で割った後
+一次で $x_i$ だけを残す。関係 $x_q y_q=0$ は $c_{iq}x_i y_q=0$ となる。
+$y_q$ ($q\in J$) はGale双対性から基底なので二次以上は零である。
+従って $R\to B$ も全射で、$0\to Q'_i\to A'\to R_i\to0$ も完全になる。
+この三つの構成から
+\[
+ [A']=u-\alpha_I,\qquad [B']=v-\alpha_I,\qquad [Q'_i]=e_i-\alpha_I
+\]
+を得る。
+
+新しい基礎列の積を確認する。まず
+$((Q_q)_{q\in J},A,(R_i)_{i\in I},B)$ は強完全例外列で、
+$A\to R_i\to B$ は一本ずつ、合成が $x_i$ である。
+これは\eqref{e:factor}に射を取れば分かる。特に $R_i$ 同士は直交する。
+最終六項内で、行から列への $\RHom$ は次の通りである。
+\[
+\begin{array}{c|ccc}
+    &Q'_j&A'&B'\\ \hline
+ A& k[-1]&0&k^4/k\mathbf1\\
+ R_i&\delta_{ij} k[-1]&0& k\\
+ B& k[-1]&k[-1]&0
+\end{array}
+\]
+例えば第一列の非零項を $B,R_j,A$ の順に制限する二写像は同型である。
+$B$ の恒等が $R_j\to B$ を経て $U/\langle x_i:i\ne j,\ i\in I\rangle$
+の $x_j$ に移るからである。
+表に三つの完全列を第一変数で適用すると $Q'_i$ は互いに直交する例外対象で、
+$Q'_i\to A'$ は一本、$A'\to B'$ は $A'\to R_i\to B'$ の四本を基底に持つ。
+$Q'_j\to B'$ では第 $j$ 成分だけが消える。詳しくは
+$\RHom(B',Q'_j)=\RHom(A',Q'_j)=0$ は表の二同型から従い、
+$\RHom(B',A')=0$、$\RHom(B',B')=k$ は
+$k^4\to k^4/k\mathbf1$ の核の計算を含む。$A'$ の自己射は
+$\RHom(B,A')[1]=k$ である。いずれも記した次数以外は消える。
+
+$Q_q$ から $R$ への射を $Q_q\to A$ の各成分で同定すると
+$Q_q\to A'$ は $(c_{iq})_i$ が張る。実際 $k^4\to U/kx_q$ の核である。
+全成分が非零なので $Q_q$ と $Q'_i$ は直交する。
+$Q_q$ から $B'$ への射は $k^4/k\mathbf1$ で、合成は
+$(t_i)\mapsto(c_{iq}t_i)\bmod k\mathbf1$、核は $(1/c_{iq})_i$ が張る。
+逆向きは元の半直交性で消え、前向きにも高次拡大は残らない。
+新しい列から $R_i$ が戻り、次いで $B,A$ が戻るので生成する。
+従って強完全例外列の直和を用いた導来森田同値で $X'$ からの同値を得る。
+
+逆方向でも基礎列が心に入ることを確かめる。
+新しい $A'\to B'$ の第 $i$ 射の像は $R_i$ である。
+実際 $R_i\to B'$ の核は $A$ における残る三つの $Q_j$ の交わりである。
+異なる二つでも交わりは零である。非零なら階数一なので
+$Q_j$ の他の $R_l$ への像が階数零となり、無捩れ性から零になるが、
+$Q_j\to R_l$ は非零である。
+従って同じ操作をもう一度行うと
+$\ker(R\to B')=A,\ \operatorname{coker}(A'\to R)=B$ となる。
+$R_{\hat i}\to B'$ は $A\to R_i$ の全射性から全射で核は $Q_i$ である。
+導来同値は $Q'_i\to A'$ の錐を $R_i$ と同定し、$A'\to B'$ の第 $i$ 射の因子化を移す。
+従って二回目の構成の三角は上の核と余核の短完全列から来る。
+これらの写像は基底の比例を選べば二度目の構成と一致する。
+従って逆同値も元の十項を心に送り、補題\ref{l:heart}が適用できる。
+\end{proof}
+
+\begin{lem}\label{l:curve}
+$C$ が整なら、$c_I$ が定義されるたびに変換後も許容で、同じ曲線上で
+加法記法により
+\[
+ a_I=\sum_{i\in I}p_i-L,\quad L'=L-2a_I,\quad
+ p'_i=p_i-a_I\ (i\in I),\qquad p'_q=p_q\ (q\in J),\quad \eta'=\eta .
+\]
+\end{lem}
+\begin{proof}
+整なGorenstein種数一曲線では次数一の可逆層はただ一つの滑らかな点を定める。
+Riemann--Rochと双対性で切断は一本、長さ一のCartier因子は滑らかな点だからである。
+また次数四の可逆層は任意の長さ二の部分スキームに全射する。
+イデアルを掛けても正次数無捩れ階数一で、構造層への射はない。
+よって四次埋込みを与え、二本の二次式の完全交叉になる。
+実際、次元から少なくとも二式あり、曲線が整で非退化なので共通平面を持たず、
+次数と純性から一致する。
+
+四座標切断の第 $i$ 切断の零は $I$ の他の三点と $p_i-a_I$ である。
+逆数変換を与える三切断の積から $2\sum_{i\in I}p_i$ を引く。
+残る第 $i$ 切断の零は $p_i+\sum_{j\in I\setminus\{i\}}p'_j$ となる。
+$a_I\ne0$ なので $p'_i$ で第 $i$ 切断だけが非零で、四本は基底になる。
+外の点との衝突は $c_{iq}\ne0$ により起きない。最後に $D'-2L'=D-2L$ である。
+\end{proof}
+\section{長さ一の対象と四点の壁}\label{s:descent}
+$C$ を整とする。各配置に対し同一平面に乗る四元集合の全体を $\mathcal F$ と書く。
+すなわち $I\in\mathcal F$ とは $a_I=0$ のことである。二つの異なる集合の
+交わりは一元または二元である。三元なら二点の一致を、零元なら $\eta=0$ を生じる。
+
+\begin{lem}\label{l:wall}
+$I\in\mathcal F$ なら $\alpha_I$ は $\cat_X$ の非零対象の類である。
+従って許容配置 $Y$ からのアーベル圏同値で $r,d$ を保つものの数値作用
+$g:K_0(\cat_Y)\to K_0(\cat_X)$ に対し、$h(g^{-1}\alpha_I)\ge1$ である。
+\end{lem}
+\begin{proof}
+$I$ 上の $x_i$ と $I^c$ 上の $y_i$ をそれぞれ消す非零汎関数を選ぶ。
+後者の存在はGale双対性による。ともに他の四点では消えない。
+実際、次数四の超平面切断には五点を含められない。
+全ての十分先の位置に $k$ を置き、交互に二つの汎関数で作用させれば
+二次関係を満たし対象 $Z$ が得られる。
+$\Hom(P_j,Z)=k$ で高次拡大は零である。まず十分先でこれが成立し、
+実際の添字の二移動で $Z$ が変わらないので全ての $j$ で成立する。
+$Q_i$ の線型解消に射を取ると二つのスカラーの片方だけが零なので
+$\chi(Q_i,Z)=\mathbf1_I(i)$ である。
+ゆえに\eqref{e:chi}から $[Z]=\alpha_I$ となる。
+$N$ の元のHilbert多項式は定数 $b=h$ なので、逆像の非零性から結論を得る。
+\end{proof}
+
+$g$ を補題\ref{l:group}の群の元とする。二つの表示の間の距離を測るため
+\begin{equation}\label{e:t}
+          h(g^{-1}x)=h(x)+t\cdot\bar x,\qquad x\in N
+\end{equation}
+で $t$ を定める。置換の左乗は $t$ を置換し、$s_{\alpha_I}$ の左乗は
+\begin{equation}\label{e:step}
+ t\longmapsto s_{\beta_I}t-\beta_I,\qquad
+ \Delta(t^2)=2+2t\cdot\beta_I
+\end{equation}
+を与える。従って $t\in\Lambda$ であり
+$t^2/2\equiv 2t_1\pmod2$ である。実際、両辺の変化はともに
+$1+t\cdot\beta_I$ に合同である。
+
+\begin{lem}[有限計算を使う降下]\label{l:finite}
+$I\in\mathcal F$ の全てで $t\cdot\beta_I\ge0$ とし、$t$ は上の格子と合同条件を
+満たし $t\ne0$ とする。$\eta$ の位数が $2,3,4,6$ のいずれでもなければ、
+ある四元集合 $S$ が存在して
+\begin{equation}\label{e:short}
+      |S\cap I|\le2\quad(I\in\mathcal F),\qquad t\cdot\beta_S\le-2
+\end{equation}
+となる。特に $c_S$ は定義される。
+\end{lem}
+\begin{proof}
+最後の主張は $S$ 自身とその一点を取り替えた全ての集合が
+$\mathcal F$ の外にあることによる。以下の有限検証の実装は
+\path{research/octad_descent.py} にある。添字集合を $0,\ldots,7$ にずらす。
+七十個の四元集合を辞書式に並べ、空族から一つずつ集合を加える。
+既にある各集合との交わりは一元か二元とする。
+全置換の下で、各像を集合番号の昇順にして辞書式最小を残す。
+空でない族では集合番号0を含む像だけを比べればよい。
+こうして得る族の数と後述の証明書を持つ族の数は次の通りである。
+\[
+\begin{array}{c|rrrrrrrrrr|r}
+|\mathcal F|&0&1&2&3&4&5&6&7&8&9&\text{合計}\\\hline
+\text{全体}&1&1&2&6&14&26&36&32&9&1&128\\
+\text{降下}&1&1&2&6&14&26&33&25&8&1&117
+\end{array}
+\]
+候補を $T=S^c$ で書き、各 $I$ と二点以上交わる全ての $T$ を取る。
+降下できなければ $t\cdot\beta_T\le1$ である。各座標 $i$ について
+\[
+   \pm(8\mathbf1_{\{i\}}-\mathbf1)
+   =\sum_I a_I'(-2\beta_I)+\sum_T b_T'(2\beta_T),
+ \qquad a_I',b_T'\ge0,\qquad \sum b_T'\le7
+\]
+という有理数の証明書を探す。実装では最後の不等式に余剰変数を加え、
+独立な七座標とこの一式で単体法の第一段階を行い、出力の非負性と等式は
+分母を払った整数で検算する。これで $8|t_i|\le14$ となる。
+従って $2t$ は全座標が $\{-3,-1,1,3\}$ に属するか、全てが $\{-2,0,2\}$ に属する。
+和が零で合同条件を満たす非零候補5446個について、壁の不等式と
+全ての $t\cdot\beta_T\le1$ を同時に満たすものがないことを検査した。
+ここで内積は二倍の根と二倍の候補を用いた整数演算である。
+
+残る十一族には非負の整数 $c_I$ で
+$\sum c_I\beta_I=0$、$\sum c_I=2m$ となるものがある。
+係数は同ファイルの \path{EXCEPTIONS} に記載し、$m=2,3,4,6$ の順に
+三、四、三、一族である。ゆえに $\sum c_I\alpha_I=m\delta$ となる。
+$N$ 上の準同型
+\begin{equation}\label{e:period}
+ \rho_X:N\to\Pic^0 C,\qquad (a,-3b,b)\longmapsto\sum a_i p_i-bL
+\end{equation}
+で $\alpha_I$ は零、$\delta$ は $\eta$ に移るので $m\eta=0$ となり矛盾する。
+\end{proof}
+\section{印を外した分類}\label{s:class}
+\begin{thm}\label{t:orbit}
+$X$ は許容、$C$ は整、$\eta$ は無限位数または位数が $2,3,4,6$ のいずれでもないとする。
+$Y$ は任意の許容配置とする。このとき
+$\cat_Y\simeq\cat_X$ となる必要十分条件は、射影変換、置換、Gale双対、
+その都度定義される $c_I$ の有限回の合成で $X$ から $Y$ に移れることである。
+このとき $Y$ も同じ仮定を満たす。
+\end{thm}
+\begin{proof}
+十分性は命題\ref{p:crem}と補題\ref{l:curve}による。
+逆に同値があれば、$Y$ 側で必要回数添字を移して $d$ を合わせる。
+数値作用を $g$ とする。$t=0$ なら補題\ref{l:group}と補題\ref{l:rigid}で終わる。
+そうでなければ補題\ref{l:wall}より $t\cdot\beta_I\ge0$ が全ての壁で成立する。
+補題\ref{l:finite}の $S$ で $X$ を取り替えると、
+$g$ は $s_{\alpha_S}g$ に替わり、\eqref{e:step}で $t^2$ が少なくとも2減る。
+曲線と $\eta$ は変わらないので帰納できる。
+\end{proof}
+
+\subsection{無限個の変換を直接比較する}
+$J_C=\Pic^0 C$ とし、以下の商は複素点の抽象群として取る。
+$\rho_X$ は
+\begin{equation}\label{e:reduced}
+        \bar\rho_X:\Lambda\longrightarrow J_C/\ZZ\eta
+\end{equation}
+を誘導する。以下では曲線同型を使ってPicard群を同定し、$\eta$ は符号まで記録する。
+\begin{thm}\label{t:period}
+定理\ref{t:orbit}の範囲では、圏の同値類は
+\[
+           (C,\ \{\eta,-\eta\},\ [\bar\rho_X]_{W(E_7)})
+\]
+の同型類と一対一に対応する。右辺の範囲は、許される整な種数一の四次完全交叉、
+上記の位数条件を満たす非零元、および
+$\rho:N\to J_C$ で $\rho(\delta)=\eta$ かつ $\rho(e_i-e_j)\ne0$ ($i\ne j$)
+となる持上げを一つ以上持つ準同型の軌道である。
+\end{thm}
+\begin{proof}
+まず $\rho_X$ 自体から順序付き偏極配置が戻る。
+滑らかな一点 $p_8$ を選び、$p_i=p_8+\rho_X(e_i-e_8)$ として
+$\rho_X(\alpha_I)$ から $L$ を定める。これらの差と一つの $\alpha_I$ が
+$N$ を生成する。$p_8$ の変更は同時平行移動で吸収できる。
+整な特異曲線でもこの議論は成立する。複素数上で整な算術種数一の特異曲線は
+正規化が射影直線で、長さ一の欠損を持つ節点または尖点である。
+滑らかな部分の乗法群または加法群の平行移動、群の反転は正規化の自己同型で、
+二点の同一視または一点で一次係数が零という条件を保つので曲線全体へ延びる。
+次数一の束と点の対応は補題\ref{l:curve}の通りである。
+従って右辺に指定した持上げからは必ず許容配置が作れる。
+
+補題\ref{l:curve}を\eqref{e:period}に代入すると
+$\rho_{c_I X}=\rho_X s_{\alpha_I}$ である。Gale双対では
+$\rho_{X^*}=-\rho_X j$ となる。ここで $j$ は $N$ 上で
+$(\bar x,h)\mapsto(-\bar x,h)$、すなわち $e_i-e_l$ をその負に、
+$\alpha_I$ を $\alpha_{I^c}$ に移す。最初の負号は曲線の反転で吸収できる。
+$-1\in W(E_7)$ なので、これらは全て表示された不変量を保つ。
+
+逆に二つの不変量を一致させる。必要なら曲線の反転を使って $\eta$ の符号を合わせる。
+有限Weyl群の作用は補題\ref{l:group}で持ち上がる。
+残る二つの持上げの差は $\Lambda\to\ZZ\eta$ であり、
+$\Lambda$ は自由なので $\Lambda\to\ZZ$ と $\eta$ 倍の合成である。
+補題\ref{l:group}の平行移動が $N$ に加えるのは
+$x\mapsto-(l\cdot\bar x)\delta$ ($l\in\Lambda$) である。
+これは $ge_1-e_1$ と $N$ との対から分かる。
+さらに $j$ と、$e_1$ を固定する $-1$ の持上げとの差で
+$\bar x\mapsto\pm 2\bar x_1$ が加わる。
+実際後者は $a_1=\bar x_1+b/2$ を保つので、$b$ は $b+4\bar x_1$ に変わる。
+$2(\mathbf1_{\{1\}}-\mathbf1/8)$ は双対格子に属し $\Lambda$ に属さない。
+$\Lambda$ は判別式8の $A_7$ の指数二の拡大なので判別式2であり、
+以上で双対格子を尽くす。$j$ は $\delta$ を固定して
+$s_{\alpha_I}$ を $s_{\alpha_{I^c}}$ に共役するので、
+Gale双対は必要なら最初に一度だけ使えばよい。
+
+よって曲線同型と必要なら $Y$ のGale双対の後、
+$\rho_Y=\rho_X g$ となる補題\ref{l:group}の $g$ がある。
+まだこの語が途中で定義できるとは限らない。そこでこの等式を満たす $g$ で
+\eqref{e:t}の $t^2$ が最小のものを選ぶ。
+$I\in\mathcal F$ に対して $h(g^{-1}\alpha_I)=0$ なら、
+$g^{-1}\alpha_I$ は座標差であり、$Y$ の相異なる二点が一致してしまう。
+負なら $\rho_X s_{\alpha_I}=\rho_X$ なので左乗して
+\eqref{e:step}により最小性に反する。
+従って再び全ての壁で $t\cdot\beta_I\ge0$ である。
+$t\ne0$ なら補題\ref{l:finite}の変換を一度行い、新しい最小値に帰納する。
+$t=0$ なら置換しか残らず、冒頭の復元を用いればよい。
+\end{proof}
+\subsection{小さい位数への拡張と同値類の稠密性}
+\begin{cor}\label{c:small}
+$\bar\rho_X$ が消す根の張る有理ベクトル空間の次元を $b_X$ とする。
+位数 $2,3,4$ では $b_X\le4$、位数 $6$ では $b_X\le5$ なら、
+定理\ref{t:orbit}、\ref{t:period}はそのまま成り立つ。後者の右辺にも同じ条件を課す。
+滑らかな $C$ の場合、この拡張後にも扱えない配置は、射影変換を除いて
+高々三次元の部分族に含まれる。位数六だけなら高々二次元である。
+\end{cor}
+\begin{proof}
+$b_X$ は置換、Gale双対、定義できる四点変換の全てで保たれる。
+この不変性は定理\ref{t:period}の証明の冒頭の公式から直接従い、降下を要しない。
+$\mathcal F$ の各 $\beta_I$ は $\bar\rho_X$ の核に入る。
+補題\ref{l:finite}の十一族について独立な部分族の最大サイズを
+Gram行列の有理階数で計算すると、$m=2,3,4,6$ の順に
+\[
+              (5,6,6),\qquad (5,6,6,7),\qquad (5,6,6),\qquad (6)
+\]
+である。実装は同じファイルで全ての部分族を検査する。
+$\eta$ の位数は $m$ を割るので、仮定の下ではどの段階でも十一族にならない。
+
+曲線を固定し、平行移動を除いた持上げを数える。
+$\delta$ は原始的で、$\rho(\delta)=\eta$ を満たす持上げ全体は
+$\Hom_{\ZZ}(\Lambda,J_C)\simeq J_C^7$ のトーサーである。
+位数を固定すれば $\eta$ は有限通りなので、独立な $b_X$ 本の根の値が
+$\ZZ\eta$ に入る条件は余次元 $b_X$ を与える。実際、整数行列をSmith標準形にすれば
+非零整数倍写像は有限である。根の組は有限通りであり、曲線の一母数を加えると結論を得る。
+\end{proof}
+
+\begin{cor}\label{c:dense}
+整な $C$ と無限位数の $\eta$ を固定する。平行移動を除く順序付き許容配置の空間で、
+各アーベル圏同値類は可算かつZariski稠密である。
+従ってこの空間上の分離的な有限型多様体への射で、同値類をちょうどファイバーに持つものはない。
+\end{cor}
+\begin{proof}
+上のトーサーで点の衝突を除いた開集合を使う。$\ZZ\eta$ は一次元の連結代数群
+$J_C$ で稠密だから、七重の直積も稠密である。
+その平行移動のうち開集合に入る全ての点は定理\ref{t:period}で同値になる。
+一方、定理\ref{t:orbit}で変換の語は可算個である。
+平行移動以外の曲線同型を考慮しても、$\eta$ を符号まで固定する原点保存自己同型は
+有限である。尖点の場合も加法群のスカラーは $\pm1$ に限られる。
+従って同値類は可算で、空間全体ではない。閉点の逆像は閉なので最後の主張が従う。
+\end{proof}
+
+\section{小さい位数での障害と適用範囲}\label{s:exception}
+位数六では周期の形式的な操作と、定義できる標準変換の列との間に
+実際に差がある。$\Aut(E,0)=\{\pm1\}$ の楕円曲線 $E$ 上で
+$h_0$ を位数六、$a$ を無限位数とする。次数を固定して束を点の和で表示し、
+\[
+ (p_1,\ldots,p_8)=(2h_0,a,a+h_0,a+2h_0,a+5h_0,a+4h_0,a+3h_0,0),
+ \quad L=3a+5h_0\quad(\deg L=4)
+\]
+と置く。$\eta=h_0$ である。四点の和を比べると壁は
+\[
+ 1234,\ 1256,\ 1357,\ 1467,\ 2368,\ 2478,\ 4568
+\]
+である。どの四元集合もいずれかの壁と少なくとも三点を共有する。
+実際、各壁に対してその一点以下の交換で得る集合の和集合を取ると七十個になる。
+Gale双対の壁は全て補集合に替わるので同様である。
+ところが $1238,1458,1678$ で順に補題\ref{l:curve}の式だけを作用させると、
+三根は互いに直交し、いずれも $-a_I=a+2h_0$ である。
+最後に $-3a$ だけ平行移動すると、番号を除き $a$ を $-a$ に替えた配置を得る。
+両端は許容で周期不変量も等しいが、途中では点が衝突する。
+両端の配置はGale双対まで許しても射影同値ではない。
+実際、曲線が復元され、六点を含む $\langle h_0\rangle$ の剰余類と
+残る二点の組を保つ必要がある。可能な写像は $x\mapsto -x+2h_0$ だけだが、
+$L$ と $M$ をそれぞれ $-3a+3h_0$ と $-3a+2h_0$ に移し、
+目標の $-3a+5h_0$ にはならない。
+この例は標準変換による証明の限界を示す。両圏が同値かどうかはこれだけでは決まらない。
+
+定理\ref{t:orbit}は印のないアーベル圏を扱う。全ての次数二型のAS曲面に
+\eqref{e:frame}が存在するか、可約な四次曲線を経る場合に何が起こるか、
+任意の導来同値から何が従うかは別の問題である。
+有限計算は降下の補題に限る。入力とする分類全体の独立監査と初出性の確認は未了である。
+\begin{thebibliography}{99}
+\bibitem{R} 非可換射影三空間の反転成分と八点の幾何、同リポジトリ
+\path{papers/reflection.tex}、v1.0、第1--6節。
+\bibitem{E} 非可換射影三空間の標準列の剛性と楕円四次曲線、同リポジトリ
+\path{papers/elliptic-equivalences.tex}、v1.8、補題4.1。
+\bibitem{OU} S. Okawa and K. Ueda, Marked Artin--Schelter surfaces of del Pezzo types,
+\arx{2508.04986}.
+\bibitem{O} K. Ueda (joint work with S. Okawa), Affine Weyl group actions on moduli spaces
+of marked noncommutative del Pezzo surfaces, Oberwolfach Report 44/2024,
+2557--2559, \url{https://publications.mfo.de/handle/mfo/4258}.
+\bibitem{T} T. Takenawa, Discrete dynamical systems associated with the configuration
+space of 8 points in $\PP^3(\CC)$, \arx{nlin/0303019}.
+\bibitem{DO} I. Dolgachev and D. Ortland, Point sets in projective spaces and theta functions,
+Ast\'erisque 165 (1988), \url{https://numdam.org/item/AST_1988__165__1_0/}.
+\bibitem{CU} 三次曲面の標識忘却に関する共同研究、
+\path{uedakazushi/nc-cubic-unmark}、\path{f18b858655ea2e5a88ac24bc636f850dff2d63e0}、
+\path{papers/sections/line_bundle_classification.tex}、\path{thm:intrinsic-line-criterion}。
+\end{thebibliography}
+\end{document}
