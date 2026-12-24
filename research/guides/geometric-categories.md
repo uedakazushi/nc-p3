@@ -959,3 +959,21 @@ PY
 ```
 
 格子の出力は正定値Gram行列の三成分、判別群の位数、図式と射影の置換群の位数、判別群への像の位数、向きを保つ等長群の位数、グラフの対の自己同型群の位数である。最後の例では合成の固定点を切る式が $8X^9Z$ と $-8X^5Z^5$ になり、二直線の交換と $i$ 倍を組み合わせた変換でグラフが移る。
+
+## Walshの正規K3切断を束を作る前に判定する
+
+[独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
+
+標準スタックの類のBrauer像が位数4なら、滑らかな部分に制限した持上げのうち法4で例外曲線の和だけ異なるものを試す。交点条件と平方条件のほか、解消で偏極との交点数1の平方零の類がなく、交点数2の平方零の類と持上げの交点数が全て奇数であることが必要十分である。Picard群を偏極で生成されるものに限らない。合格後に圏を比較する場合は独立稿 `c:compare-cuts` が使える。
+
+```sh
+python3 computations/walsh_lattice.py
+python3 -m unittest discover -s tests -p test_walsh_lattice.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_lattice import examples, check_bounds
+print([row[:2] for row in examples()])
+print(check_bounds())
+PY
+```
+
+プログラムは実現した格子と持上げの交点を入力とする。一つの `A1` と一つの `A3`、滑らかな二重被覆の奇偶の例を検算し、第二評価では像と核の階数と次数の絶対値の列が `(((3, 8),), ((3, 8),))` だけ残ることを調べる。独立稿 `th:double` の隣接核の第三成分の訂正は主稿の隣接評価の直後に記した。
