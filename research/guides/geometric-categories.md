@@ -357,6 +357,23 @@ for t in (0, -1, 1):
 PY
 ```
 
+## 例外の圏から反転、負、純平方へ
+
+例外の楕円曲線の族で種数二の不動曲線が滑らかなとき、[余分な自己同型の三つの値](../../sections/exceptional_marks.tex) を除き、反転の [十本の直線](../../sections/exceptional_marks_pentads.tex) のための六つの印は全て相異なる。六つの母数でそれぞれ一つが除かれ、合わせて九つの値で五類、他で六類となる。[二つの三角形のための十個の偶標数](../../sections/exceptional_marks_theta.tex) は一、三、六の三軌道となり、余分な自己同型の三値で七類、他で十類となる。二つの六枚の被覆は分岐型が異なる。
+
+[弦の二端のPrym](../../sections/exceptional_marks_prym.tex) を取るとレベル二で負号が付き、逆数にした二つの楕円曲線の不変量の和は 1/1728 となる。不動曲線とこの二端の差を共有する [負の圏](../../sections/exceptional_marks_negative.tex) は直線の開集合と乗法群の積に対応し、[周期一の軌跡](../../sections/exceptional_marks_elliptic.tex) は楕円曲線の開集合となる。点対応の楕円四次に双対の核を印すと、[像の各点で四つの周期一の圏](../../sections/exceptional_marks_modular.tex) が得られる。これらは異成分間の幾何的な対応であり、圏の一致を主張しない。
+
+```sh
+python3 computations/exceptional_marks.py
+python3 -m unittest discover -s tests -p 'test_exceptional_marks.py'
+PYTHONPATH=computations python3 - <<'PY'
+from exceptional_marks import prym
+print(prym().charpoly().as_expr())
+PY
+```
+
+六次式の判別式と除外の終結式、分割の作用、二次商との合成の特性多項式、周期一の二重被覆の分岐を確認する。
+
 ## 二次錐の動く切断と共鳴
 
 [行列Ore表示](../../sections/ore_cone.tex)で外側二文字の積を重み2の座標とすると、
