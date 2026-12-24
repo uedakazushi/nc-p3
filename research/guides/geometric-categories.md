@@ -1242,6 +1242,25 @@ PY
 
 三点直線が零本から六本までの例を平面の圏の逆構成に通し、四点への三十五の射で固定因子を除いた次数を計算する。節点では二枝の微分、尖点では二次と三次の係数を二つの複比から取り、行列式が消えないことを確認する。
 
+## 平面七点の圏を表す有標射影直線の空間内の曲面
+
+[七点の爆発](../../sections/crossratio_blowup.tex) を、七点を載せた射影直線の空間と [その安定化](../../sections/crossratio_surface.tex) の両方に埋め込む。三点が共線なら、そのうち二点の境界に残りの点の例外曲線が入る。
+
+- [標準類と境界の交叉表](../../sections/crossratio_lattice.tex) から、三対への分け方を使って七本の例外曲線を一意に決定する。
+- [圏への逆構成](../../sections/crossratio_intrinsic.tex) で要る六点の二次曲線の検査は、七つの線束に非零切断がないことで判定できる。
+- [曲面のHilbert開部分](../../sections/crossratio_strata.tex) では共線三点組を保つ変形が全てである。各組が次元を一つずつ下げる。
+
+```sh
+python3 computations/crossratio_surface.py
+python3 -m unittest discover -s tests -p test_crossratio_surface.py
+PYTHONPATH=computations python3 - <<'PY'
+from crossratio_surface import projection_kernel
+print(projection_kernel([(i*i, i, 1) for i in range(7)], (1, 1, 1)))
+PY
+```
+
+交叉表だけから百五通りの表示の独立性と単模基底を検算する。零組から六組の例で共線条件の微分の階数と、各中心で射影を比較する一次方程式の解空間を求める。最後は七点も中心も同じ二次曲線上に置いた対照例で、解空間が二次元になる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

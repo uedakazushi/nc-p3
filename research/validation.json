@@ -1,35 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-24",
-  "mathematical_version": 2843,
+  "mathematical_version": 2844,
   "organization_revision": 7,
-  "scope": "全複比が次数二で正規化が有理なら平面上の点と射影中心の動く直線を復元。整な算術種数一の軌跡は節点、尖点まで有標三次と対応。七点で三点の衝突も許すと、平面七点の圏と補助直線を復元。",
+  "scope": "補助直線を外し、被約平面七点の圏を有標射影直線の空間内の次数二の弱del Pezzo曲面の置換軌道で分類。境界の交叉表と切断の消滅から復元。Hilbert開部分は共線三点組を保つ配置の空間で、次元は六から組の数を引く。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "全複比が次数二で正規化が有理なら平面上の点と射影中心の動く直線を復元。整な算術種数一の軌跡は節点、尖点まで有標三次と対応。七点で三点の衝突も許すと、平面七点の圏と補助直線を復元。",
+    "note": "補助直線を外し、被約平面七点の圏を有標射影直線の空間内の次数二の弱del Pezzo曲面の置換軌道で分類。境界の交叉表と切断の消滅から復元。Hilbert開部分は共線三点組を保つ配置の空間で、次元は六から組の数を引く。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/crossratio_plane.tex:thm:crossratio-plane",
-      "sections/crossratio_singular.tex:thm:crossratio-singular",
-      "sections/crossratio_cubic.tex:thm:crossratio-cubic",
-      "sections/crossratio_integral.tex:thm:crossratio-integral",
-      "sections/crossratio_seven.tex:thm:crossratio-seven",
-      "sections/crossratio_seven_category.tex:cor:crossratio-seven-category"
+      "sections/crossratio_surface.tex:lem:crossratio-center",
+      "sections/crossratio_blowup.tex:thm:crossratio-blowup",
+      "sections/crossratio_lattice.tex:lem:crossratio-lattice",
+      "sections/crossratio_intrinsic.tex:thm:crossratio-intrinsic",
+      "sections/crossratio_strata.tex:thm:crossratio-strata"
     ],
-    "checked": "射影直線束の負切断、節点と尖点の局所環、整な三次への逆、法線束とHilbert開部分、三点の尾と六点への忘却を点検。節点と尖点の二つの係数および共線三点組が零から六の各配置を検算。",
-    "limits": "複素数上。七点以上で一般の像が滑らかな配置、整な軌跡。平面七点の圏は相異なる七点で六点が一つの二次曲線に載らない場合。"
+    "checked": "中央成分と三点一致の爆発、射影の比較二次式、交叉表からの縮約、複比の因子と双対数上の復元を点検。三対の分け方百五通り、共線三点組が零から六の各配置の微分と射影の核を検算。",
+    "limits": "複素数上。平面七点の圏で七点が相異なり、六点が一つの二次曲線に載らない場合。曲面は七点付き安定有理曲線の空間内に埋め込む。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Previous cross-ratio and plane category results. Stable pointed curves, ruled surfaces, integral Gorenstein cubics and embedded deformations. No independent audit or novelty claim."
+      "Previous reduced plane category and Geiser results. Stable marked curves, elementary incidence, classification of smooth rational and ruled surfaces, deformation and cohomology of vector bundles. No independent audit or novelty claim."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -631,15 +630,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and sections on integral traces, plane sevens, Geiser covers and nodal quartics.",
+    "scope": "Plan and sections on marked rational curves, plane sevens, nodal quartics and Hilbert opens of surfaces.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2837 (9a456340), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6772 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7028,
-    "current_description": "既存7022件と証明資産を保持。整な軌跡から射影中心の動く直線または三次を復元し、三点の衝突も含めて七点の圏との対応を記載。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7033,
+    "current_description": "既存7028件と証明資産を保持。安定な七点付き有理曲線の空間への曲面の埋込み、境界からの縮約と一次変形による逆を記載。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2888,8 +2887,8 @@
       ]
     },
     "after": {
-      "nodes": 10183,
-      "edges": 30922,
+      "nodes": 10188,
+      "edges": 30938,
       "sizes": [
         912,
         1274,
@@ -2923,20 +2922,18 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:crossratio-plane",
-        "thm:crossratio-singular",
-        "thm:crossratio-cubic",
-        "thm:crossratio-integral",
-        "thm:crossratio-seven",
-        "cor:crossratio-seven-category"
+        "lem:crossratio-center",
+        "thm:crossratio-blowup",
+        "lem:crossratio-lattice",
+        "thm:crossratio-intrinsic",
+        "thm:crossratio-strata"
       ],
       "sizes": [
-        4,
-        8,
-        7,
-        10,
-        10,
-        1791
+        1,
+        3,
+        3,
+        1788,
+        1789
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2997,27 +2994,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2843,
+    "version": 2844,
     "results": [
       {
-        "command": "python3 computations/crossratio_plane.py and tests/test_crossratio_plane.py",
+        "command": "python3 computations/crossratio_surface.py and tests/test_crossratio_surface.py",
         "result": "PASS",
-        "scope": "All counts 0 through 6 of collinear triples with four-point degrees, and two distinct branches and cusp jets from secant and tangent centers."
+        "scope": "All 105 pairings, unimodular basis, Jacobians of triple incidences and scalar projection kernels at the marks and away from them. The conic example has a larger kernel."
       },
       {
-        "command": "sections/crossratio_*.tex",
+        "command": "sections/crossratio_{surface,blowup,lattice,intrinsic,strata}.tex",
         "result": "PASS",
-        "scope": "Reviewed contraction to a ruled surface, local singularities, inverse by degree three embeddings, normal bundles, triple tails and six-point tests including reducible conics. No independent audit."
+        "scope": "Reviewed simultaneous blowup, exceptional contributions to boundaries, negative intersections and contraction, three special values and inverse over dual numbers. External labels in extracts supply numbers without hyperlink targets. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 6 additional closures of sizes 4, 8, 7, 10, 10, 1791 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 5 additional closures of sizes 1, 3, 3, 1788, 1789 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 23-page integrated sections with 14 external labels and 10-page extract with 7 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 28-page integrated sections with 14 external labels and 10-page extract with 3 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
