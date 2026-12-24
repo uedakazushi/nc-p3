@@ -1,0 +1,381 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{安定な多角形の通常表示と二乗}
+
+負成分の境界で、通常表示と周期2構造を比較する。
+独立稿 \path{papers/elliptic-equivalences.tex} 第17節
+（版 \path{1e974ec0} の \path{eq:other-edge}、\path{prop:other-infty}、
+\path{cor:stable-polygons}）の二角形と四角形を用いる。
+そこでの変数変換を添字保持同型の計算に用いる。
+ここでは曲線の台と射影対の決定も一辺から行い、
+両対称性から直接得られる第二の辺を使って二つの商を決める。
+全ての行列は文字空間に左から作用し、点の座標にはその転置が作用する。
+
+$V,W$ の順序付き基底を $(x,y,z,w),(X,Y,Z,W)$ とする。
+以下で最後の文字 $W$ とその属する空間を文脈で区別する。
+$d\ne0,\ d^2\ne1$ とし、$[c:b]\in\mathbb P^1$ を $n$ と書く。
+二角形は $a=1$ で $m$ は任意のスカラー、四角形は $(a,m)=(0,1)$ とする。
+以下では
+\[
+          \delta=a(d^3 b^2-c^2)+dmbc\ne0
+\]
+を課す。四角形では特に $bc\ne0$ である。
+\[
+\begin{array}{ll}
+ A=xZ-a(yY+wW),& A'=zX-a(yY+d^2wW),\\
+ F_\pm=A\pm A'/d,& G_\pm=yW\pm wY/d,\\
+ P_\pm=(xY-yX)\pm d(zW-wZ),&
+ T_\pm=(xW-wX/d^2)\mp(yZ-zY)/d .
+\end{array}
+\]
+このとき
+\[
+        R=\langle F_+,G_+,P_+,T_+,F_-+mG_-, bP_-+cT_-\rangle .
+\]
+番号は0から始め、$K e_j=e_{j+1\bmod 4}$ とする。
+\[
+ D=\operatorname{diag}(1,1,1/d,1/d),\quad B=(1\ 3),\quad L=D^{-1}BD,
+ \qquad S_*=(L\otimes B)\tau R
+\]
+と置く。$B$ は二文字の交換、$\tau$ は因子の交換である。
+
+\begin{lemma}[交互表示の直接構成]\label{lem:edge-polygon-alternation}
+$R,S_*$ を交互に繰り返す表示は負成分の標準AS対象である。
+\end{lemma}
+\begin{proof}
+二進二桁の加法を $\oplus$ とし、上位・下位ビットを $i_H,i_L$ とする。
+$H=\left(\begin{smallmatrix}I&I\\I&-I\end{smallmatrix}\right)$ として、
+関係の係数行列 $r$ を $H r D H$ に移し、$(i,j)$ 成分に
+$\mu(i,j)=(-1)^{i_H j_L}$ と $q_j=(-1)^{j_H j_L}$ を掛ける。
+後者は第二位置の文字の符号変更である。
+色 $g$ の係数を $(i,i\oplus g)$ の順に列にする。
+色0と1の二平面は次の $P,Q$ の列空間である。
+\[
+ P=\begin{pmatrix}1&0\\-a(d+1)&1\\-1&0\\-a(d+1)&-1\end{pmatrix},
+ \qquad Q=\begin{pmatrix}d&1\\-d&-1/d\\d&-1\\-d&1/d\end{pmatrix}.
+\]
+色2と3の関係は $\alpha=(u,-v,p,-q)^t,\ \beta=(s,-t,r,-l)^t$ の直線で、
+係数を
+\[
+\begin{aligned}
+ (u,v,p,q)&=(-1,a(1-d)-m,1,a(1-d)+m),\\
+ (s,t,r,l)&=(db-c,-db-c/d,db+c,-db+c/d)
+\end{aligned}
+\]
+とする。定理\ref{thm:klein-bisymmetric-irreducible}の記号で
+$M_2=\alpha\beta^t,\ M_3=M_2^t,\ M_1=M_0^t$ とし、
+\[
+ \begin{gathered}
+ U=\begin{pmatrix}ps&-ul\\-vr&qt\end{pmatrix},\qquad
+ V'=\begin{pmatrix}ur&-pt\\-qs&vl\end{pmatrix},\\
+ T=\begin{pmatrix}-1&0\\-2a(d+1)&-1\end{pmatrix},
+ \qquad M_0=\begin{pmatrix}T^{-1}V'&U\\V'&TU\end{pmatrix}.
+ \end{gathered}
+\]
+実際 $\det U=-\det V'=2(d-1)\delta/d$ で、
+$M_0$ の列は $P$ を張り、行は $Q$ を張る。
+後者は $Q$ を上二行と下二行 $Q_0,Q_1$ に分けて
+$(TU)^t=Q_1Q_0^{-1}(V')^t$ で分かる。
+従って両対称で隣接階数6のテンソルを得る。
+とくに反対切断の第一と第三の文字をともに0としたときと
+ともに2としたときの二次式は同じである。
+いずれも $01,10$ の係数は $r$、$23,32$ の係数は $-s$ となる。
+よって反対核は二つの平方の差、従って二つの一次式の積を含む。
+
+補題\ref{lem:bisymmetric-reducible-quick-test}を適用する。
+色0と1だけの非零関係は二つの対角ブロックがともに非零である。
+色2と3の係数が $\lambda,\eta$ なら、純テンソルには
+$\lambda^2uv=\eta^2st,\ \lambda^2pq=\eta^2rl$ が必要で、
+$\det U\ne0$ に反する。
+前半・後半のどちらにも非零成分を持つ点 $(z_0,z_1,z_2,z_3)$ では、
+$z_1,z_3$ がともに非零、$z_1$ のみ零、$z_3$ のみ零、ともに零の順に
+色0と1の四列の左右評価に
+\[
+       z_1 z_3^2,\quad z_0 z_3^2,\quad z_1^2 z_2,\quad z_0 z_2^2
+\]
+の非零倍の三次小行列式がある。評価先を行とすると行と列の番号は順に
+\[
+              (023,123),\quad (023,012),\quad (012,012),\quad (123,023)
+\]
+でよい。
+片方の半分だけならその半分の評価は階数2である。
+もう半分への評価が色2と3の両方で消えると
+$uv=st=0$ または $pq=rl=0$ となり、やはり $\det U\ne0$ に反する。
+これで逆捻り表示の全次数の正則性を得た。
+
+次の六平面は逆捻りでは転置である。捻り戻すときは
+同じ文字空間に同じ符号変更を使うから、
+$(j,i)$ の倍率で二つの $q_j$ が相殺し、
+$\mu(i,j)\mu(j,i)=q_iq_jq_{i\oplus j}$ が残る。
+最後の因子は色別の定数である。
+$\operatorname{diag}(q_i)$ をそれぞれ $H,HD$ の枠から戻すと $B,L$ となる。
+これで $S_*$ を得る。負成分への所属と捻りによる正則性の保存は
+定理\ref{thm:klein-bisymmetric-irreducible}による。
+\end{proof}
+
+\begin{proposition}[多角形を保つ全ての対]\label{prop:edge-polygon-pairs}
+$E=\operatorname{diag}(1,-1,1,-1),\ C=K^2$ とし、
+\[
+ \mathcal E=(E,E),\qquad \mathcal C=(C,D^{-2}C),\qquad
+ H_0=\langle\mathcal E,\mathcal C\rangle\simeq(\mathbb Z/2)^2
+\]
+と置く。$R$ の射影安定群 $G$ は次の二場合を除き $H_0$ である。
+例外ではいずれも $\mathbb Z/4\times\mathbb Z/2$ で、$H_0$ に次の一対を加える。
+\begin{enumerate}
+\item 二角形で $m=0$ かつ $n\in\{0,\infty\}$ の場合は
+$J=\operatorname{diag}(i,1,-i,-1),\ i^2=-1$ として $\mathcal J=(J,J)$。
+\item 四角形で $n^2=-\sigma d^3,\ \sigma=\pm1$ の場合は、$t^2=-d$ として
+\[
+ g_\sigma=\operatorname{diag}(1,1/t,\sigma,\sigma/t)K,\qquad
+ \mathcal F_\sigma=(g_\sigma,\operatorname{diag}(1,d^2,d^2,d^2)g_\sigma).
+\]
+\end{enumerate}
+同じ $d$ の二角形どうしの比較では、二対の斜率 $(m,n)$ が等しいか、
+ともに符号を変えれば等しいことが同型の必要十分条件である。
+\end{proposition}
+\begin{proof}
+式への代入で $\mathcal E,\mathcal C$ は常に作用する。
+まず六関係が切る点グラフの正次元部分の台だけを求める。
+二つの枝は
+\[
+\begin{array}{ll}
+ w=0,\quad xz=ay^2,& [X:Y:Z:W]=[x:y:z:0],\\
+ y=0,\quad xz=aw^2,& [X:Y:Z:W]=[d^2x:0:z:w].
+\end{array}
+\]
+実際に奇関係はある $\ell$ について
+\[
+ (xY-yX,zW-wZ,xW-wX/d^2,yZ-zY)=\ell(-c,c/d,b,db)
+\]
+と書ける。$y,w$ の片方だけ非零なら $G_+$ とこの式から $\ell=0$ である。
+両方零なら $xz=0$ の二点以外では $X=Z=0$ となり、上式は
+$[x:z]$ を高々有限通りに決める。
+
+残る $y=1,w=r\ne0$ で $Y=f,\ W=-rf/d$ とする。奇関係から
+\[
+ \begin{gathered}
+ X=xf+c\ell,\quad Z=zf+db\ell,\quad hxf=k\ell,\quad hzf=k'\ell,\\
+ h=r(d+1),\quad k=-d^2b-cr,\quad k'=-d^2br-c .
+ \end{gathered}
+\]
+偶関係を $xZ=fA_1,\ zX=fA_2$ と書くと
+$A_1=a(1-r^2/d)+mr/d,\ A_2=a(1-dr^2)-mr$ である。
+$f\ne0$ なら
+\[
+   0=k(k'+dbh)A_2-k'(k+ch)A_1=h(r^2-1)\delta .
+\]
+$f=0$ なら $\ell\ne0$ で $k=k'=0$、やはり $r^2=1$ となる。
+$r=e=\pm1$ とすると $z=e x,\ Z=-eX/d$ である。
+実際 $f\ne0$ では $k'=ek$ を使い、$f=0$ では $XZ\ne0$ より $x=z=0$ となる。
+残る式は二直線の積で
+\[
+ xX+(ea(d-1)+m)yY=0,\qquad
+ (db-ec)xY=(db+ec/d)yX
+\]
+となる。二式は独立で、共通曲線があれば一方の射影に正次元の
+ファイバーがある。これは前補題で得たAS性に反する。
+
+従って二角形では二つの節点と二つの成分の置換、
+四角形では四頂点の隣接関係を保つ置換がある。
+二角形の節点を入れ替えるには $\mathcal C$ を使える。
+四角形の巡回には $\mathcal F_+$ を使える。実際、任意の $n$ で
+$\mathcal F_\sigma$ は $n$ を $-\sigma d^3/n$ に移す。
+両図とも残る交換 $B$ には右で $\operatorname{diag}(d^2,1,1,1)B$ を合わせる。
+四角形ではさらに両位置で奇番号の文字を $t$ 倍する。
+これで $d$ は $1/d$ に、$n$ は $1/n$ に、二角形の $m$ は $-m/d$ に移る。
+これらは六式の変換で直接分かる。
+
+以上を除き置換のない対を、変換前後の母数にプライムを付け分けて比較する。
+左は対角である。二角形でも各枝の平面上で節点と二接線の交点が固定される。
+右もグラフにより対角であり、$w=0$ の枝では両位置の倍率が射影的に一致する。
+$y=0$ の枝から $d'^2=d^2$ と二位置の全倍率の一致が従う。
+四角形でも各直線の端点の倍率比を比較すれば同じである。
+$yW,wY$ の空間との交わりが $G_+$ の直線なので $d'=d$ となり、
+最初の置換に $B$ を一度用いる場合は除かれる。
+
+二角形では左は $\operatorname{diag}(z,1,1/z,e),\ e=\pm1$ の形になる。
+奇三式の空間と $\langle P_+,P_-\rangle,\langle T_+,T_-\rangle$ との交わりの
+少なくとも一方は正号の直線で、これから $z^2=e$ が必要である。
+このとき $(m',n')=(em,en)$ であり、$\mathcal J$ が同時符号反転を与える。
+四角形では左を $\operatorname{diag}(1,x_1,x_2,x_3)$ とすると
+$F_-+G_-$ と正号の二直線から
+\[
+ x_2=x_1x_3,\qquad x_1=x_2x_3,\qquad x_3=x_1x_2 .
+\]
+従って $x_1,x_3=\pm1,\ n'=(x_3/x_1)n$ である。
+巡回を偶数回使う場合は $\mathcal C$ と対角変換だけでよく、
+奇数回なら上記二通りの符号がちょうど $\mathcal F_\sigma$ を与える。
+最後に全生成元は射影的に可換で
+$\mathcal J^2=\mathcal E,\ \mathcal F_+^2=\mathcal C,\
+\mathcal F_-^2=\mathcal E\mathcal C$ である。
+\end{proof}
+
+\begin{theorem}[全通常表示と周期2構造の表]\label{thm:edge-polygon-square}
+二角形で $n^2\ne-d^3$ なら一移動はなく、他の場合は次の一移動 $U$ がある。
+\[
+\begin{array}{ll}
+ \text{二角形}& U=\operatorname{diag}(1,t,-d,-dt),\qquad t=-n/d,\\
+ \text{四角形}& U=\operatorname{diag}(1,1,-d,-d)K .
+\end{array}
+\]
+$G$ の元 $z$ の両位置を $g_z,h_z$ と書く。
+どの場合も枠付きの周期2表示は
+$(1\otimes g_z^{-1})S_*$ で尽き、各々が相異なる同型類を与える。
+一移動があるときは $S_*$ の代わりに $S_U$ を用い、
+命題\ref{prop:edge-two-quotient}の $S_{g_z}$ の類を $z$ と書く。
+この表示で二つの商と二乗は次の通りである。表の右端は
+像の一類への通常表示の類の個数である。
+\[
+\begin{array}{c|c|c|c|c}
+  & X/G & \rho\text{ の固定部分} & \text{二乗の像} & \text{個数}\\ \hline
+ G=H_0 & H_0 & H_0 & \{1\}&4\\
+ \mathcal F_+\in G & G & G & \{1,\mathcal C\}&4\\
+ \mathcal F_-\in G & G/\langle\mathcal E\rangle & H_0 & \{1,\mathcal C\}&2
+\end{array}
+\]
+ここで $X/G$ の元は $Ug_z$ に対応する。第三行で $\rho$ は
+$G\setminus H_0$ の元に $\mathcal E$ を掛ける。
+\end{theorem}
+\begin{proof}
+二角形で $t^2=-d$ とし、上の対角行列を $U_t$ と書く。
+$n$ を動かす辺を $R(n)$ とし、対応する第二の辺を $S_*(n)$ とすると
+\[
+  (U_t\otimes U_t^{-1})R(n)
+                 =(1\otimes E)S_*(-d^3/n).
+\]
+四角形では $(U\otimes U^{-1})R=(1\otimes CE)S_*$ である。
+これらは六関係への代入による。$0,\infty$ の交換も射影比で読む。
+定理\ref{thm:universal-edge-extension}により、一移動があることは
+$R$ と $S_*$ の間に射影対があることと同値である。
+二角形では前命題から $n^2=-d^3$ または $m=0,\ n^2=d^3$ が必要で、
+後者は $\delta=0$ となる。逆に表示した $U$ で第二の辺が
+$(1\otimes E)S_*$ または $(1\otimes CE)S_*$ となるとき、
+これは命題\ref{prop:edge-two-lifts}の二移動を添字保持自己同型と合成したものである。
+この交互表示は $U,U^{-1}$ で一位置ずつ移るので十分である。
+
+全ての第二の辺が重複なく得られることも同じ合成で分かる。
+$X$ が空なら $\mathcal E,\mathcal C$ は $S_*$ を保ち、
+$\mathcal J$ がある場合は $(BJB,LJL)=(EJ,EJ)$ なのでこれも保つ。
+$G$ は可換なので、全ての第二の辺が固定される。
+
+$X$ が空でなければ $g_{\theta z}=U^{-1}h_zU$ で $G$ の自己同型が定まる。
+実際に $H_0$ を各点で固定し、$\mathcal F_+$ は保ち、
+$\mathcal F_-$ は $\mathcal E\mathcal F_-$ に移す。特に $\theta^2=1$ である。
+命題\ref{prop:edge-two-quotient}で $G$ の作用を $z$ で書けば、通常表示では
+$\theta(x)x^{-1}$ の乗法、第二の辺では $\theta^2(x)x^{-1}$ の乗法となる。
+よって後者は自明であり、前者では表の商を得る。
+入れ替えと二乗は
+\[
+               z\longmapsto\theta(z),\qquad
+               [z]\longmapsto z\theta(z)
+\]
+となる。実際 $(Ug_z\otimes U^{-1})R=(U\otimes U^{-1}h_z^{-1})R$ である。
+前命題の平方の式を用いれば二行目と三行目のいずれも
+$G\setminus H_0$ は二乗で $\mathcal C$ に移る。
+\end{proof}
+
+\begin{corollary}[有理な同型類で実形のない通常表示]\label{cor:edge-polygon-real}
+母数を有理数とする。周期2構造は全て剰余体上で枠付きに実現する。
+$\mathcal J$ または $\mathcal F_-$ がある場合だけ、
+$H_0$ の外の四つの構造は $\mathbb Q(i)$ 上で二つの共役対になる。
+残りは全て有理である。
+
+通常表示の幾何的同型類は全て有理である。
+ただし $\mathcal F_-$ があるとき、$\mathcal C$ に写る二類は、
+枠を外しても実数上の次数付き代数として実現できない。
+これらの最小実現次数は2であり、残りの通常表示は全て有理な枠付き表示を持つ。
+\end{corollary}
+\begin{proof}
+$U$ は存在すれば有理に選んである。$\mathcal F_+$ では $t=-n/d$ を取れ、
+$\mathcal F_-$ では $t=i n/d$ を取れる。
+後者と $\mathcal J$ の場合だけ、複素共役は追加した生成元に $\mathcal E$ を掛ける。
+従って前定理から各類の剰余体と枠付きの実現体を得る。
+
+$\mathcal F_-$ があり $z\notin H_0$ の場合、
+$Ug_z$ で得た通常代数の複素共役は $Ug_{\mathcal E z}$ の通常代数である。
+命題\ref{prop:edge-odd-lifts}により両者を対応させる全てのgraded同型の
+一次部分は、射影的に $g_x,\ x\notin H_0$ で尽きる。
+ところが各々について
+\[
+             g_x\overline{g_x}=g_{\mathcal E x^2}=C
+                   \quad\text{in }\mathrm{PGL}(V)
+\]
+であり、恒等ではない。実形があればその共役作用を移して
+自乗が恒等の半線型同型を得るので矛盾する。
+\end{proof}
+
+以上の色の計算、反対核、グラフ上の恒等式と表示間の基底変換を
+\path{computations/verify_edge_polygons.py} で検算する。
+
+\begin{theorem}[二類の実現体の必要十分条件]\label{thm:edge-polygon-forms}
+$k$ を標数零の体とする。$r\in k^\times,\ r^4\ne1$ とし、
+四角形で $(d,n)=(r^2,r^3)$ とする。
+$\mathcal C$ に写る二つの通常表示の各々について、次は同値である。
+\begin{enumerate}
+\item 入力の枠を指定せずに、$k$ 上でこの類の次数付き代数を実現できる。
+\item $A,B_0\in k$ で $A^2+B_0^2=-1$ となるものがある。
+\end{enumerate}
+枠付きでの条件は $i=\sqrt{-1}\in k$ である。
+特に $k=\mathbb Q(\sqrt{-2})$ では $(A,B_0)=(\sqrt{-2},1)$ を使えて、
+いずれの類も枠を外して初めて $k$ 上に降りる。
+\end{theorem}
+\begin{proof}
+$t=ir$ とし、$F=\mathcal F_-$ と置く。
+$G=\langle F\rangle\times\langle\mathcal E\rangle$ である。
+$z=F,\mathcal C F$ が問題の二類の代表で、枠付きでは前定理の商を取る前の
+$z,\mathcal E z$ の二点を考える。
+絶対Galois群の元 $\gamma$ が $i$ の符号を変えるかを
+$\chi(\gamma)\in\mathbb Z/2$ とすると、
+$\gamma F=\mathcal E^{\chi(\gamma)}F$ である。
+これで枠付きの判定が分かる。$i\in k$ なら全て成立するので以下 $i\notin k$ とする。
+
+$k$ 上の表示があると仮定し、その半線型作用を $Ug_z$ の通常代数に移す。
+一次部分の線型因子は射影的に $g_{x_\gamma}$ であり、
+\[
+  x_{\gamma\eta}=x_\gamma\,\gamma(x_\eta),\qquad
+  \theta(x_\gamma)x_\gamma^{-1}=\mathcal E^{\chi(\gamma)}
+\]
+を満たす。第一式は作用の積、第二式は
+命題\ref{prop:edge-odd-lifts}による $\gamma z$ から $z$ への同型の条件である。
+$F$ の指数に射影すると、Galois作用はこの商で自明だから
+$\chi$ を持ち上げる $\mathbb Z/4$ への準同型を得る。
+同型の行列は有限拡大で定まるのでこれは連続であり、奇数値を取るから全射である。
+従って $k(i)$ を二次部分体とする巡回四次拡大がある。
+生成元を $\sigma$ とし、$\sigma^2 w=-w$ なる非零元を取ると
+$v=\sigma(w)/w$ は $k(i)$ に入り、$v\sigma(v)=-1$ である。
+$v=A+iB_0$ として必要性を得る。
+
+逆に $v=A+iB_0$ とし、$w^2=t/v$ と置く。
+$k(i)/k$ の共役を上線で書くと $\overline{t/v}=v^2(t/v)$ である。
+$w$ が $k(i)$ にあれば $\bar w=\pm v w$ となり、
+もう一度共役を取ると $w=-w$ で矛盾する。
+従って $\sigma(i)=-i,\ \sigma(w)=vw=t/w$ により
+$k(i,w)/k$ は巡回四次となり、$\sigma^2(w)=-w$ である。
+
+$g=g_-$ として一次部分で $w g\sigma$ を用いる。
+$F$ が $\mathcal E z$ から $z$ への同型を与えるため、
+この半線型写像は通常の六関係を保つ。
+ここで射影的な作用を線型に持ち上げるための倍率 $w$ は重要である。
+実際
+\[
+ M=\begin{pmatrix}
+ 1&i&w&iw\\
+ w/t&-iw/t&1&-i\\
+ 1&i&-w&-iw\\
+ -w/t&iw/t&1&-i
+ \end{pmatrix},
+ \qquad w g\sigma(M)=M,\qquad \det M=16w^2/t .
+\]
+従ってこの基底では成分ごとのGalois作用となる。
+\[
+       (M^{-1}\otimes(Ug_zM)^{-1})R
+\]
+の簡約行階段形は一意性により $k$ 係数である。
+この六関係が求める代数を与え、全次数の正則性は体拡大で確認できる。
+\end{proof}
+
+\path{computations/edge_polygon_forms.py} は上の二つの六平面を $k$ 上の演算で返す。
+第一の行階段形には $w^2=-r(B_0+iA),\ w^{-2}=(B_0-iA)/r$ を代入できる。
+第二は $M^{-1}CM$ を第二位置に作用させて得る。
+同じ検算で両者を元の辺に戻す。$w$ を不定元として $v=t/w^2$、
+$A=(v-1/v)/2,\ B_0=(v+1/v)/(2i)$ を用いるので、
+分母 $r(r-1)(r^2+1)w$ が消えない全ての許容値に通用する。
