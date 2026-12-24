@@ -453,3 +453,33 @@ for s in [-3,0,3]:
     print(s, sorted(limits(s,ribbon=True)), sorted(limits(s,ribbon=False)))
 PY
 ```
+
+## 節点四次と二角形から種数2の曲線へ
+
+[節点での二つの同型](../../sections/negative_nodal_pencils.tex)と
+[接点まで延びる二点](../../sections/negative_nodal_family.tex)を使う。
+`from_node(q,p,n)` は二角形の表示、`from_tacnode(t,h)` は接点の表示を入力とする。
+[五点と二次因子](../../sections/negative_five_points.tex)で三つの共通分岐値を
+∞, 0, 1 とする。`configuration(a,b,u)` で残り二値が a,b、因子の方程式は
+(X−a)(X−b)=u/4 である。`reflect()` は同型、`exchange()` は二つの楕円商を交換する。
+`classification()` は放物型、二点の合流、最小周期、Walsh、反転をこの順で返す。
+同じ指定から閉と非閉を一つずつ得る。`u=0` は導手なので `closed_point()` だけを使う。
+
+```sh
+python3 computations/verify_negative_five_points.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_five_points import configuration, from_node, from_tacnode
+z = from_tacnode(0,2)
+for p in [from_node(2,3,5),z,z.exchange()]:
+    print(p, p.divisor(), p.cover(), p.classification())
+for u in [0,5]:
+    print(u, [configuration(2,b,u).closed_point() for b in [-1,2]])
+PY
+```
+
+[四重被覆の代数](../../sections/negative_genus_two_limits.tex)は五点の衝突時も
+平坦である。[楕円商の二次同種写像](../../sections/negative_two_isogenies.tex)を通すと、
+導手で消えるのは位数4の巡回部分群の対応である。
+[次数5のdel Pezzo](../../sections/negative_bielliptic_surface.tex)は
+有理曲線上の五点を全て順序付けた側。三点が重なった四枝の被覆を安定曲線に
+替える際、二つの可動点の接近の比により極限が変化する。
