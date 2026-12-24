@@ -26,6 +26,7 @@ from edge_opposite import OppositeMaps, descend, two_relations
 from edge_outer import minimal_window
 from edge_sites import load_rows
 from edge_spectrum import Maps, spectrum
+from edge_two_classes import two_classes as classify_two
 from indexed_comparison import polar
 
 
@@ -275,6 +276,14 @@ class Edge:
             raise ArithmeticError('A two-periodic presentation must also be four-periodic')
         return [one, two, four]
 
+    def two_classes(self, shift=1):
+        """Two-periodic structures, rotation and squaring on the graded quotient."""
+        return self._two_classes(self.neighbor_maps(self, shift), self.opposite_maps(self))
+
+    def _two_classes(self, neighbors, opposite):
+        group = self._group.record() if opposite is not None and opposite.count else None
+        return classify_two(self, group, neighbors, opposite)
+
     def graded_classes(self, shift=1):
         """The geometric graded quotient of the one-shift maps, with fields."""
         return self._classes(self.neighbor_maps(self, shift))
@@ -356,6 +365,8 @@ def main():
                         help='enumerate the two-shift maps with residue fields')
     parser.add_argument('--period-degrees', action='store_true',
                         help='one input, minimum degrees for marked periods 1, 2 and 4')
+    parser.add_argument('--two-classes', action='store_true',
+                        help='one input, two-periodic isomorphism classes, rotation and squaring')
     parser.add_argument('--two-lifts', action='store_true',
                         help='one input, give the second six-plane of each two-periodic presentation')
     parser.add_argument('--graded-lifts', action='store_true',
@@ -368,6 +379,8 @@ def main():
     args = parser.parse_args()
     if args.period_degrees and args.target:
         parser.error('--period-degrees requires exactly one input edge')
+    if args.two_classes and args.target:
+        parser.error('--two-classes requires exactly one input edge')
     if args.two_lifts and args.target:
         parser.error('--two-lifts requires exactly one input edge')
     if (args.graded_lifts or args.graded_classes) and args.target:
@@ -393,18 +406,22 @@ def main():
         if args.maps:
             result['projective_maps'] = None if maps is None else maps.record()
         neighbors = opposite = None
-        if args.opposite_maps or args.two_lifts:
+        if args.opposite_maps or args.two_lifts or args.two_classes:
             opposite = source.opposite_maps(target if args.target else source)
             result['opposite_maps'] = None if opposite is None else opposite.record()
             if args.two_lifts:
                 rows = two_relations(source, opposite)
                 result['second_relations'] = None if rows is None else [
                     [[str(v[i]) for i in range(opposite.count)] for v in row] for row in rows]
-        if args.neighbor_maps is not None or args.graded_lifts or args.graded_classes:
+        if args.neighbor_maps is not None or args.graded_lifts or args.graded_classes or args.two_classes:
             neighbors = source.neighbor_maps(target if args.target else source, args.neighbor_maps or 1)
             result['neighbor_maps'] = None if neighbors is None else neighbors.record()
+            if args.two_classes:
+                data = source._two_classes(neighbors, opposite)
+                result['two_classes'] = data
             if args.graded_classes:
-                result['graded_classes'] = source._classes(neighbors)
+                result['graded_classes'] = (data['graded'] if args.two_classes and data is not None
+                                            else source._classes(neighbors))
             if args.graded_lifts:
                 rows = graded_relations(source.inner, neighbors)
                 result['graded_relations'] = None if rows is None else [
