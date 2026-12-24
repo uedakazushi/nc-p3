@@ -116,6 +116,24 @@ print(edge.rank(), pencil(edge))
 PY
 ```
 
+### 楕円曲線の六乗の中の鉛筆
+
+平面三次が滑らかなら、[六点の商](../../sections/cubic_six_points.tex) の孤立特異点を通る [反標準次数8未満の整曲線](../../sections/cubic_six_curves.tex) を使える。偏極と正則微分を保つ曲線同型が六点の商に誘導する同型を用いる。次数4か2の曲線からはその一点の六点配置を選んで反標準三次曲面を作り、三重平面を加えればよい。このとき孤立特異点は避ける。曲線を指定せず孤立特異点自体を与える場合が巡回三次の鉛筆に対応する。
+
+[退化した直線の合流](../../sections/cubic_six_lines.tex) に使う群は、六点の安定群のうち消える根の鏡映で生成される部分群である。[判別因子と完全線型系](../../sections/cubic_six_theta.tex) は商の上での重みと楕円曲線の六乗の偏極を結ぶ。二倍の偏極の不変部分が上の整曲線を指定する。ここでの商の重み付き射影表示は楕円曲線上のWeyl群の商の型E6の場合であり、その表示自体に新規性は主張しない。
+
+```sh
+python3 computations/cubic_six_points.py
+python3 -m unittest discover -s tests -p test_cubic_six_points.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_six_points import E, ROOTS, weyl_orbit
+lines = weyl_orbit(E[0])
+print(len(lines), len(weyl_orbit(ROOTS[0])))
+PY
+```
+
+七座標の交点形式は第一座標だけ正符号である。全根の対称積の和、二十七直線の置換、孤立特異点の上での17280通りの六点の標識を検算する。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
