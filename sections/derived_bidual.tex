@@ -1,0 +1,136 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{左右の双対と反標準方向の射の上界}
+\label{sec:derived-bidual}
+
+右加群の圏と左加群の圏を $\mathcal C_r,\mathcal C_l$ とする。
+標準対象を $P_i=\pi e_i A,\ Q_i=\pi A e_i$ と書く。
+左では負の向きが高い次数となる。左右の双対を同じ記号で
+\[
+ D M=\pi\bigoplus_j\operatorname{Hom}_{\mathcal C_r}(M,P_j),\qquad
+ D N=\pi\bigoplus_j\operatorname{Hom}_{\mathcal C_l}(N,Q_j)
+\]
+とする。加群構造には標準対象の射との合成を使う。
+以下の双対は心で取る。
+
+\begin{lemma}[二重双対は二段目の核]\label{lem:derived-bidual}
+$D$ は両側で定義された反変左完全関手で $DP_i=Q_i,\ DQ_i=P_i$ である。
+階数は保たれ、自然な評価射 $M\to D^2M$ の核と余核は階数零である。
+$D^2M$ は標準対象の有限和の間の射の核であり、$D^2$ は
+$s=\mathbb S[-3]$ と自然同型を除き可換である。
+\end{lemma}
+\begin{proof}
+標準対象の有限和による表示 $V_1\to V_0\to M\to0$ を取る。
+直和で書いた左加群は有限自由加群間の写像の核であり、
+定理\ref{thm:all-category-domains}の左Noether性により有限生成である。
+左から右も同様である。$D$ は左完全であり、標準対象の間では双対の射は
+$\operatorname{Hom}(P_i,P_j)=A_{ji}=\operatorname{Hom}(Q_j,Q_i)$
+によって与えられる。特に核を取る表示に $\operatorname{Hom}(Q_j,-)$ を施せば
+\[
+            \operatorname{Hom}(Q_j,DM)=\operatorname{Hom}(M,P_j)
+\]
+が全ての $j$ で成立する。左対象 $N$ も有限表示して核を取れば、
+$\operatorname{Hom}(N,DM)=\operatorname{Hom}(M,DN)$ を得る。
+これが評価射を定め、各 $M\to P_j$ は評価射を経由する。
+
+階数の主張を示す。命題\ref{prop:derived-generic-rank}の証明により
+任意の心の対象 $Z$ は階数 $r(Z)$ と同じ個数の標準対象の和を含み、
+余核は階数零である。従って $j\to-\infty$ で
+\[
+       \dim\operatorname{Hom}(Z,P_j)
+                \le r(Z)(-j)^3/6+O(j^2)
+\]
+となる。実際、標準対象には階数零の非零部分対象がないので、
+和への制限は単射である。$Z=M$ でこの上界を使い、
+さらに $Z=\ker(V_0\to M)$ で同じ上界を使って
+$\dim\operatorname{Hom}(V_0,P_j)$ から引けば、同じ主要項の下界を得る。
+従って $r(DM)=r(M)$ であり、左からも同様である。
+評価射の核は全ての $M\to P_j$ で零に写るから、像の双対と $DM$ は一致する。
+像の階数が $r(M)$ であること、従って核と余核の主張が従う。
+
+$DM$ を左の標準対象で表示すれば $D^2M$ に関する核の主張も従う。
+最後に左のSerre関手から作った $s_l$ は $Q_i$ を $Q_{i-4}$ へ送る。
+右の $s$ が矢に誘導する同型を使って左の標準対象を $Q_i\mapsto Q_{i+4}$
+と移す完全同値を $t$ とする。この同値は添字代数上の加群の移送で得られる。
+$\operatorname{Hom}(sM,P_{j+4})=\operatorname{Hom}(M,P_j)$ は
+矢の作用とも両立するので $Ds\simeq tD$ であり、
+同じ理由で $Dt\simeq sD$ となる。$t$ を $s_l^{-1}$ と同定する必要はない。
+\end{proof}
+
+\paragraph{負の添字での切断数}
+次の条件を考える。上界は $U$ に依存してよい。
+\begin{equation}\label{eq:derived-bounded-sections}
+  \text{任意の }U\in\mathcal C_r\text{ について}\quad
+  \dim\operatorname{Hom}(P_j,U)=O(1)\qquad(j\to-\infty).
+\end{equation}
+ここでの $P_j$ は可換な場合の $\mathcal O(-j)$ に当たる。
+
+\begin{theorem}[階数一を標準対象と判定する上界]\label{thm:derived-bidual-bound}
+条件\eqref{eq:derived-bounded-sections}を仮定する。
+$Y$ は階数一で、標準対象の有限和どうしの射の核とする。
+ある非負整数 $\delta$ が存在して
+\[
+ \chi(Y,Y)=1-2\delta,\qquad
+ \dim\operatorname{Hom}(Y,s^{-n}Y)=
+ \binom{4n+3}{3}-(4n+2)\delta+O(1)\qquad(n\to+\infty)
+\]
+となる。$\delta=0$ の必要十分条件は $Y$ が標準対象であることである。
+\end{theorem}
+\begin{proof}[数値の符号と等号条件]
+$0\to Y\to V\to W\to U\to0$ と書き、$V,W$ は標準対象の有限和とする。
+$Y$ は階数零の非零部分対象を持たない。$\operatorname{im}(V\to W)$ への
+$P_j$ からの射は $j\ll0$ で零なので、
+$\operatorname{Ext}^1(P_j,Y)$ はその範囲で消える。$j\gg0$ でも消える。
+よって定理\ref{thm:intrinsic-standard-objects}の証明で、自己Euler数の値を
+使う直前までのモナドと優越順序の議論がそのまま使える。
+すなわち $[Y]=\sum m_b[\mathcal O(b)]$、$d=\sum b m_b$ とすると、
+同証明の $B,\Lambda$ について
+\[
+   \delta=d^2-\sum b^2m_b
+       =\sum_{\lambda\in\Lambda}\lambda^2-\sum_{b\in B}b^2\ge0 .
+\]
+等号であれば同証明の最後の単射とHilbert多項式の比較から
+$Y=\mathcal O(d)$ が従い、逆は明らかである。
+$\sum m_b=1$ なので
+$\sum_{a,b}m_a m_b(b-a)^2=-2\delta$ であり、差の奇数乗の総和は消える。
+従って $\binom{4n+b-a+3}{3}$ を足し合わせると
+\[
+         \chi(Y,s^{-n}Y)=\binom{4n+3}{3}-(4n+2)\delta
+\]
+を得る。
+\end{proof}
+
+\begin{proof}[高次拡大の一様な上界]
+心の二対象の拡大は次数3を超えて消える。
+実際、第一変数を標準対象で有限解消すれば十分高次で消え、
+さらにSerre双対と $s$ の完全性から主張の範囲で消える。
+$j\ll0$ で $V,W$ から $P_j$ への正次数の拡大は全て零である。
+よって $q>0$ に対し
+\[
+ \operatorname{Ext}^q(Y,P_j)\simeq\operatorname{Ext}^{q+2}(U,P_j).
+\]
+$q\ge2$ なら零で、$q=1$ では双対空間が
+$\operatorname{Hom}(P_{j-4},U)$ となるので有界である。
+最後に $Y$ の有限な標準対象による解消を $s^{-n}$ で移し、
+$\operatorname{Hom}(Y,-)$ の超コホモロジーを取る。
+解消は非正次数にあり、各項の標準対象の添字は $-\infty$ に向かう。
+従って正次数では第一拡大だけが残り得て、その次元は有界である。
+先のEuler数から結論を得る。
+\end{proof}
+
+\paragraph{二重双対を取る理由}
+可換な $\mathbb P^3$ の直線と一点のイデアル層をそれぞれ $I,J$ とする。
+両者とも自己準同型層は $\mathcal O$ である。実際、補集合上の関数は
+余次元二以上を越えて一意に延び、元の層に掛けられる。
+従って $k\ge0$ での $k$ 捻りへの射の次元はどちらも $\binom{k+3}3$ である。
+一方Koszul解消から
+\[
+ [I]=2[\mathcal O(-1)]-[\mathcal O(-2)],\qquad
+ [J]=3[\mathcal O(-1)]-3[\mathcal O(-2)]+[\mathcal O(-3)]
+\]
+であり、上の数値 $\delta$ は順に $2,0$ となる。
+$I$ では $\operatorname{Ext}^1(I,I(k))$ が $2k+4$ 次元となり、
+射の次元だけではこの差が見えない。これは解消から $k\ge0$ で
+第二以上の拡大が零となることとEuler数による。
+$J$ では数値が一致しても標準対象ではない。
+実際 $H^1(J(-k))$ は $k>0$ の全域で一次元である。
+どちらも二重双対は $\mathcal O$ となる。

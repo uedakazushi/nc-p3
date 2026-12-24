@@ -30328,6 +30328,253 @@
       ]
     },
     {
+      "id": "DERIVED-GENERIC-RANK",
+      "status": "proof_written",
+      "claim": "The sum of the ranks of cohomology objects is invariant under every complex linear triangle equivalence. Exactly one degree of the images of the standard sequence has positive rank and is common to all positions.",
+      "proof": "sections/derived_generic_rank.tex:prop:derived-generic-rank",
+      "dependencies": [
+        "INTRINSIC-STANDARD-OBJECTS",
+        "ALL-CATEGORY-DOMAINS",
+        "sections/derived_reflexive.tex:eq:derived-reflexive-helix"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-GENERIC-DIVISION",
+      "status": "proof_written",
+      "claim": "The Verdier quotient by total rank zero is the bounded derived category of the division ring at the generic point. Its heart is preserved up to one shift.",
+      "proof": "sections/derived_generic_rank.tex:cor:derived-generic-division",
+      "dependencies": [
+        "DERIVED-GENERIC-RANK"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-BIDUAL",
+      "status": "proof_written",
+      "claim": "Opposite-side duals in the heart preserve ranks. The natural map to the bidual is an isomorphism modulo rank zero, and the bidual is a second syzygy and commutes with the canonical shift.",
+      "proof": "sections/derived_bidual.tex:lem:derived-bidual",
+      "dependencies": [
+        "ALL-CATEGORY-DOMAINS",
+        "sections/derived_generic_rank.tex:prop:derived-generic-rank"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-BIDUAL-BOUND",
+      "status": "proof_written",
+      "claim": "With bounded sections at negative indices a rank-one second syzygy has linear loss in its anticanonical Hom polynomial unless it is standard.",
+      "proof": "sections/derived_bidual.tex:thm:derived-bidual-bound",
+      "dependencies": [
+        "sections/derived_bidual.tex:eq:derived-bounded-sections",
+        "INTRINSIC-STANDARD-OBJECTS",
+        "DERIVED-BIDUAL",
+        "DERIVED-GENERIC-RANK"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-SECTION-TRANSFER",
+      "status": "proof_written",
+      "claim": "Boundedness at negative indices passes up a normal sequence and from a weight limit.",
+      "proof": "sections/derived_negative_sections.tex:lem:derived-section-transfer",
+      "dependencies": [
+        "WEIGHTED-DOMAIN-TRANSFER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-SECTION-COLORS",
+      "status": "proof_written",
+      "claim": "In an invertible two-color splitting, negative sections factor through the sum of two submodules killed by powers of the color ideals, and are bounded.",
+      "proof": "sections/derived_negative_sections.tex:lem:derived-section-colors",
+      "dependencies": [
+        "SPLIT-NOETHERIAN",
+        "sections/derived_bidual.tex:eq:derived-bounded-sections",
+        "DERIVED-SECTION-TRANSFER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-CURVE-SECTIONS",
+      "status": "proof_written",
+      "claim": "Negative sections are bounded for curve section algebras and for the tilted heart in reflection of opposite rank eight, including reducible and nonreduced genus-one curves.",
+      "proof": "sections/derived_curve_sections.tex:lem:derived-curve-sections",
+      "dependencies": [
+        "sections/derived_negative_sections.tex:lem:derived-section-transfer"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-BOUNDED-SECTIONS",
+      "status": "proof_written",
+      "claim": "At every AS point of all seventeen components Hom from a standard object to a fixed coherent object has bounded dimension as the index tends to minus infinity.",
+      "proof": "sections/derived_curve_sections.tex:thm:derived-bounded-sections",
+      "dependencies": [
+        "sections/derived_bidual.tex:eq:derived-bounded-sections",
+        "ALL-CATEGORY-DOMAINS",
+        "sections/derived_negative_sections.tex:lem:derived-section-transfer",
+        "DERIVED-CURVE-SECTIONS",
+        "TERNARY-GROWTH-DOMAIN",
+        "WALSH-ALL-REGULAR",
+        "WALSH-ALL-QUARTICS",
+        "SEPTIC-QUARTIC-CENTER",
+        "DERIVED-CLIFFORD",
+        "WEIGHTED-DOMAIN-TRANSFER",
+        "sections/derived_negative_sections.tex:lem:derived-section-colors",
+        "DERIVED-SECTION-TRANSFER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-ALL-COMPONENTS",
+      "status": "proof_written",
+      "claim": "For any complex linear triangle equivalence between standard spaces, the bidual of the generic cohomology recovers the standard sequence up to translation, including all maps and compositions, and gives a unique abelian equivalence with this action up to natural isomorphism.",
+      "proof": "sections/derived_all_components.tex:thm:derived-all-components",
+      "dependencies": [
+        "sections/derived_generic_rank.tex:prop:derived-generic-rank",
+        "sections/derived_bidual.tex:lem:derived-bidual",
+        "sections/derived_curve_sections.tex:thm:derived-bounded-sections",
+        "sections/derived_bidual.tex:thm:derived-bidual-bound",
+        "sections/derived_generic_rank.tex:cor:derived-generic-division",
+        "ALL-CATEGORY-DOMAINS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
+      "id": "DERIVED-GEOMETRIES",
+      "status": "proof_written",
+      "claim": "Across all seventeen components, bounded derived and abelian equivalence define the same relation. The cyclic geometric data and the full support and period are derived invariants.",
+      "proof": "sections/derived_all_components.tex:cor:derived-geometries",
+      "dependencies": [
+        "STEINER-CATEGORIES",
+        "PRODUCT-LINKS",
+        "DERIVED-ALL-COMPONENTS",
+        "UNMARKED-COMPONENT-SUPPORT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "階数総和の乗法性、一般点の射、左右の双対の有限性と評価射、第二係数とモナド、正規元・濾過・二色の移送、傾けた心の増大、全位置での合成と四移動を点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/verify_derived_bidual.py",
+        "tests/test_derived_bidual.py",
+        "papers/elliptic-equivalences.tex",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex"
+      ]
+    },
+    {
       "id": "GEOMETRIC-CLASSIFICATION",
       "status": "proof_written",
       "claim": "On every one of the seventeen components unmarked complex abelian equivalence classes correspond bijectively to the indicated intrinsic geometric data. Intersections are given by matching the cyclic incidence families of polarized K3 surfaces and genus eleven curves.",
@@ -30378,18 +30625,19 @@
     {
       "id": "GEOMETRIC-SUPPORT",
       "status": "proof_written",
-      "claim": "There are 53 exact supports. With one side in Walsh or reflection of opposite rank six the same geometric comparison detects derived equivalence across the whole space.",
+      "claim": "There are 53 exact supports. The same geometric comparison detects derived equivalence across all seventeen components, including all special points.",
       "proof": "sections/geometric_classification.tex:cor:geometric-support",
       "dependencies": [
         "COMPONENT-NERVE",
         "EXACT-SUPPORT-PERIODS",
         "GEOMETRIC-CLASSIFICATION",
         "DERIVED-WALSH-GLOBAL",
-        "DERIVED-CLIFFORD-GLOBAL"
+        "DERIVED-CLIFFORD-GLOBAL",
+        "DERIVED-GEOMETRIES"
       ],
       "dependency_review": {
         "date": "2026-12-24",
-        "scope": "十七成分と負の七行の各条件、起点選択と交叉、商の慣性、開集合での障害類、相対切断の旗と弧、閉路と同変降下を照合。"
+        "scope": "所属数と従来の二つの導来比較を保持し、導来同値からの復元を全十七成分に適用。"
       },
       "verification": [
         "research/guides/geometric-categories.md",

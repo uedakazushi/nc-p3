@@ -682,3 +682,23 @@ PY
 ```
 
 境界行列の階数は 10 と 19 で、辺は 30 本。起点固定、四回巡回、整数移動の順に、次数五の連結被覆は 1, 1, 6 個である。次数五までは可換で推移的な置換対を全て取り、共役の軌道の大きさで割った。次数十二の 1, 7, 28 個は公式からの計算である。スタックへの降下と滑らかな切断での閉路は本文で証明する。
+
+## 導来同値から標準列を得る
+
+[一般点](../../sections/derived_generic_rank.tex)で全ての標準対象の像に共通のコホモロジー次数を選ぶ。心で右から左、左から右と[二重双対](../../sections/derived_bidual.tex)を取る。階数一の対象の数値を四連続項で $(1-a-b-c,a,b,c)$ と書くと、各項の次数が $0,-1,-2,-3$ のとき二次の差は
+$(a+2b+3c)^2-a-4b-9c$ である。反標準方向へ $n$ 回動かすと、Euler数の補正はこの値の $4n+2$ 倍である。
+
+```sh
+python3 computations/verify_derived_bidual.py
+python3 -m unittest discover -s tests -p test_derived_bidual.py
+PYTHONPATH=computations python3 - <<'PY'
+from verify_derived_bidual import defect, line_ideal, tilt
+print(defect((-1,-2),(2,-1)),defect((-1,-2,-3),(3,-3,1)))
+print(line_ideal(4),line_ideal(8))
+print(tilt())
+PY
+```
+
+直線と点のイデアルの二次の差はそれぞれ 2 と 0 である。直線のイデアルでは 4 捻りへの射と第一拡大は 35 次元と 12 次元である。単項式を使って二生成の表示の階数を求める。反転の二次中心二つで割った商では、傾けた心の数値 $(a,d)$ を二位置で $(a,d-2a)$ に送る行列を照合する。
+
+有界性の証明は[正規元と二色](../../sections/derived_negative_sections.tex)、[種数一曲線と十七成分](../../sections/derived_curve_sections.tex)にある。数値と一般点での単射を組み合わせると、[二重双対で得られた標準対象間の射](../../sections/derived_all_components.tex)が全ての次数で戻る。Walsh同値稿が引用するMizunoの定理はこの証明の入力には使わない。存在の含意の初出性を主張しない。

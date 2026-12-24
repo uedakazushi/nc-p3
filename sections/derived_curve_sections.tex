@@ -1,0 +1,108 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{二つの種数一曲線の圏での切断数}
+\label{sec:derived-curve-sections}
+
+正規元を割った後に現れる曲線の圏には、連接層の心を使う場合と
+傾けた心を使う場合がある。特に反転成分で二偏極を持つ曲線は、
+そのままの心で計算すると標準列を取り違える。
+
+\begin{lemma}[曲線と傾けた心]\label{lem:derived-curve-sections}
+次の二代数では補題\ref{lem:derived-section-transfer}の有界性が成り立つ。
+\begin{enumerate}
+\item 純一次元射影スキーム $Y$ の非常に豊富な線束の列による
+別稿 \path{papers/elliptic-equivalences.tex} の \path{lem:growth} の
+切断代数 $D(Y)$。
+\item 反対階数8で、別稿 \path{papers/reflection.tex} の
+\path{l:center} の二つの二次中心元で割った代数 $T$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}[切断代数]
+$L_{[i,j)}$ を区間内の線束の積とする。
+十分先の位置 $n$ で $P_i^{D(Y)}$ は $H^0(L_{[i,n)})$ で表される。
+有限表示で $P_i^{D(Y)}$ に現れる束を
+$L_{[0,n)}$ を基準にして書くと、$i\le0$ では $L_{[i,0)}$、
+$i>0$ では $L_{[0,i)}^{-1}$ となる。表示の行列の余核を層 $\mathcal F$ とすると、
+与えられた加群は十分先で $H^0(\mathcal F\otimes L_{[0,n)})$ に一致する。
+実際、同補題の証明の消滅を表示の核と像に使えばよい。
+これらの層は十分先で大域生成でもある。
+固定した非常に豊富な線束の逆を掛けて同じ消滅を使えばよい。
+
+$j<0$ の切断は $\operatorname{Hom}_Y(L_{[j,0)},\mathcal F)$ に一致する。
+一方向には層の射から切断を取る。逆に十分高い切断の間の加群の射を取り、
+始域の高い一位置での全切断の評価全射を使う。得られた層の射は評価核を消す。
+実際、さらに高く捻った評価核は大域生成され、その各切断は加群での関係式になる。
+また評価全射は十分先の切断でも全射になるので元の射が戻る。
+最後に $L_{[j,0)}$ の一切断で $\mathcal F$ の随伴点を全て避ければ、
+$\mathcal F\otimes L_{[j,0)}^{-1}$ は $\mathcal F$ に単射で入る。
+従って $h^0(\mathcal F)$ が一様な上界となる。
+\end{proof}
+
+\begin{proof}[反転の商]
+\path{papers/reflection.tex} の \path{p:tilt} の同値を使う。
+曲線 $C$ は種数一の二二次完全交叉である。層のHilbert多項式を $s_0 n+d$
+と書き、複体には加法的に延ばす。傾き $-1/2$ で傾けた心 $\mathcal H$ では
+$a=s_0+2d$ は非負整数である。同稿の式 \path{e:pol} によれば
+対象 $V$ の加群のHilbert多項式は $a(V)n+d(V)$ となる。
+$a=0$ の非零対象は傾き $-1/2$ の半安定層 $F$ による $F[1]$ で $d>0$ である。
+添字を $2m$ だけ平行移動し $P_i^T$ を $P_{i+2m}^T$ に送る完全同値を
+$S_m$ と書く。$T$ は二周期なので存在し、
+\[
+              a(S_m V)=a(V),\qquad d(S_m V)=d(V)-2ma(V).
+\]
+
+各固定した $V$ の部分対象の $d$ には上界があり、商の $d$ には下界がある。
+実際、$a=0$ の最大部分対象がNoether性から存在し、
+この部分では部分対象の $d$ は全体の $d$ 以下である。
+これを除き、非零部分対象の最小の $a$ を持つもののうち包含で極大なものを取る。
+その非零部分対象は同じ $a$ を持つのでやはり $d$ は上に有界であり、
+残る商の $a$ は小さくなる。帰納法と $d$ の加法性で両方の主張が従う。
+
+$i=r-2m$、$r=0,1$ とする。
+$P_i^T$ の正の $a$ を持つ商では、$d$ は $P_r^T$ の商での下界に
+少なくとも $2m$ を足した値以上となる。従って $m\gg0$ では
+$P_i^T\to V$ の像は $a=0$ の最大部分対象 $Z$ に入る。
+$Z\ne0$ なら $S_m Z=F_m[1]$ と書け、
+$P_r^T$ は同別稿の傾き $-r/(2r+1)>-1/2$ の半安定束 $E_r$ である。
+従って $\operatorname{Hom}_C(E_r,F_m)=0$ であり、
+\[
+ \dim\operatorname{Hom}_{\mathcal H}(P_i^T,Z)
+   =\dim\operatorname{Ext}^1_C(E_r,F_m)
+   =(2r+1)d(S_m Z)+r s_0(S_m Z)=d(Z)
+\]
+を得る。第二の等式には束からの拡大のEuler数を用いた。
+よって大きな負の添字では切断数は一定である。
+\end{proof}
+
+\begin{theorem}[十七成分での切断数の上界]\label{thm:derived-bounded-sections}
+全ての標準AS点で式\eqref{eq:derived-bounded-sections}が成り立つ。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:all-category-domains}の証明の正規列、重みと
+中心上の有限性を使う。以下の商は全て右Noetherianであり、
+正規列で割るごとに補題\ref{lem:derived-section-transfer}を適用する。
+\begin{enumerate}
+\item $\mathcal L,\mathcal Q,\mathcal S,\mathcal E$ では重みで量子多項式に移る。
+そこでは四文字を順に正規元として割れる。
+$\mathcal N$ では別稿 \path{papers/elliptic-equivalences.tex} の
+\path{th:pure} の証明で、同じ重みの場合か、二つの二次中心元で割ると
+楕円曲線の切断代数になる場合である。後者では
+補題\ref{lem:derived-curve-sections}を使う。
+\item $\mathcal P$ と楕円例外の四成分では中心一次で割った後に
+補題\ref{lem:ternary-growth-domain}の証明を使う。
+可換多項式をほどいた場合か、三次の正規元で割ると平面三次の切断代数になる。
+\item $\mathcal C_-$ では同別稿 \path{lem:noeth} の証明により、
+可換多項式、正規元で割って可換な曲面の座標環、または正規元二段で
+平面三次もしくは二二次完全交叉の切断代数を得る。座標環では変数を
+全て割ればよく、切断代数には補題\ref{lem:derived-curve-sections}が使える。
+\item $\mathcal W$、$\mathcal C_{65}$、$\mathcal B$ の反対階数6では
+系\ref{cor:walsh-all-regular}と定理\ref{thm:walsh-all-quartics}、
+定理\ref{thm:septic-quartic-center}、補題\ref{lem:derived-clifford}の
+中心上の有限性をそれぞれ使う。
+$\mathcal B$ の反対階数8では二つの二次中心元と
+補題\ref{lem:derived-curve-sections}の第二の場合を使う。
+\item $\mathcal M,\mathcal T$ と孤立splitでは
+系\ref{cor:weighted-domain-transfer}の証明で用いた二色の分解と
+補題\ref{lem:derived-section-colors}を使う。
+\end{enumerate}
+よって全ての成分で、非閉軌道を含めて有界である。
+\end{proof}

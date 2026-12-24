@@ -7,13 +7,13 @@
 **全17既約成分のそれぞれについて、圏同値類と幾何的データの同型類との一対一対応を確立することです。**
 構造層・シフト・例外列を指定しないアーベル圏から復元し、特殊点と交叉を含めて逆構成を確かめます。
 
-[十七成分の一覧](research/guides/seventeen-geometries.md)と[往復の定理](sections/geometric_classification.tex)に全AS点での対応と交叉の比較をまとめました。[七次の二点ほかの計算例](research/guides/geometric-categories.md)・[反転の二偏極と鉛筆](papers/reflection.tex)。
+[十七成分の一覧](research/guides/seventeen-geometries.md)と[往復の定理](sections/geometric_classification.tex)に全AS点での対応と交叉の比較をまとめました。[有界導来圏でも同じ分類になります](sections/derived_all_components.tex)。[七次の二点ほかの計算例](research/guides/geometric-categories.md)・[反転の二偏極と鉛筆](papers/reflection.tex)。
 
 [Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転ノート](research/reflection.md)・[八点と次数2曲面の圏同値](papers/octads.tex)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
 ## 現在の到達点
 
-2026-12-24 / 数学版2795・構成第7版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-24 / 数学版2796・構成第7版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 

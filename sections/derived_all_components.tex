@@ -1,0 +1,71 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{全十七成分での導来同値からの標準列の復元}
+\label{sec:derived-all-components}
+
+\begin{theorem}[導来同値が定める標準列の間の同型]\label{thm:derived-all-components}
+複素数上で標準14641型の任意の二圏 $\mathcal C,\mathcal C'$ を取る。
+共変な複素線型三角同値 $F:D^b(\mathcal C)\to D^b(\mathcal C')$ に対し、
+命題\ref{prop:derived-generic-rank}の整数 $a$ と到着側での心の双対を用い
+\[
+                   Y_i=D^2\mathcal H^a(FP_i)
+\]
+と置く。ある一つの整数 $c$ で全ての $Y_i$ は $P'_{i-c}$ と同型となる。
+しかも関手 $D^2\mathcal H^a F$ の誘導する写像
+\[
+  \operatorname{Hom}_{\mathcal C}(P_j,P_i)
+            \longrightarrow \operatorname{Hom}_{\mathcal C'}(Y_j,Y_i)
+\]
+は全ての $i,j$ で同型で、合成を保つ。
+従って $F$ から、標準列上でこの作用を持つアーベル圏同値を
+自然同型まで一意に構成できる。一般点の斜体の圏に誘導する同値は
+$F[a]$ と自然に一致する。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:derived-generic-rank}と補題\ref{lem:derived-bidual}から
+$Y_i$ は階数一で標準対象の有限和の間の射の核となる。
+同じ補題の評価射の自然性から、非零射は $Y_j\to Y_i$ で
+階数零の核と余核を持つ射に移る。従って表示した線型写像は単射である。
+またSerre関手の一意性と二重双対との可換性から
+$Y_{i-4n}\simeq(s')^{-n}Y_i$ となる。
+
+$i$ から $i-4n$ への射を取る。定理\ref{thm:derived-bounded-sections}を
+到着側に使えば、定理\ref{thm:derived-bidual-bound}の非負整数 $\delta_i$ に対し
+\[
+  \binom{4n+3}{3}
+      \le \dim\operatorname{Hom}(Y_i,(s')^{-n}Y_i)
+       =\binom{4n+3}{3}-(4n+2)\delta_i+O(1)
+\]
+となる。従って $\delta_i=0$、すなわち $Y_i\simeq P'_{b_i}$ である。
+隣接する射空間が四次元以上だから $b_{i+1}-b_i\ge1$ である。
+一方 $b_{i+4}=b_i+4$ なので四つの差が全て1となる。
+これで $b_i=i-c$ が従い、任意の二位置で射空間の次元が一致する。
+関手から来た線型写像なので同型は合成を保つ。
+
+この標準列の同型から加群を移送して心の同値を得る。
+$Y_i$ の同型の選択は各位置のスカラーだけで、
+別稿 \path{papers/elliptic-equivalences.tex} の \path{th:rigidity} の
+最後の議論により、標準列上で一致する同値の自然同型は全圏に延びる。
+系\ref{cor:derived-generic-division}の商では、
+$F[a]$ の標準対象での作用は第零コホモロジーと自然に同型であり、
+評価射で $Y_i$ と同型になる。商の心の射は標準対象の射とその逆から
+有限和と合成で得られるので、両同値はこの心の上で自然に同型である。
+\end{proof}
+
+\begin{corollary}[分類における二つの同値関係]\label{cor:derived-geometries}
+全十七成分を合わせても、無標識の複素線型アーベル圏同値と
+有界導来圏の複素線型三角同値は同じ同値関係を定める。
+従って定理\ref{thm:steiner-categories}の安定束の巡回、
+定理\ref{thm:product-links}の偏極曲面と曲線の入射族の巡回は
+いずれも導来同値の完全不変量である。成分所属と最小周期も導来不変である。
+\end{corollary}
+\begin{proof}
+一方向は定理\ref{thm:derived-all-components}、逆は完全同値の導来化である。
+系\ref{cor:unmarked-component-support}により成分所属が保たれ、
+標準列の一斉移動は周期を変えない。
+\end{proof}
+
+この結論は個々の $F[a]$ がもとの心を保つことまでは意味しない。
+Walshの特異点での心の変化については別稿
+\path{papers/walsh-equivalences.tex} の \path{th:main} を参照。
+一方、$F$ が初めから心の同値の導来化なら、各 $FP_i$ は標準対象で
+評価射は同型なので、上の手順でその同値自身が自然同型まで戻る。
