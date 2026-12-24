@@ -14,6 +14,7 @@ from pathlib import Path
 
 from flint import fmpq, fmpq_poly, fmpq_mat
 
+from edge_adjoint import adjoint_maps, operator, signed_pairs
 from edge_classes import classify
 from edge_completion import complete
 from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
@@ -95,7 +96,7 @@ class Edge:
         return sum((x*y for x, y in zip(self.top, self.dual)), ZERO) % self.field.q
 
     @lru_cache(maxsize=8)
-    def matrices(self, i):
+    def polar_cut(self, i):
         if not self.quartic:
             return ()
         field = self.field
@@ -108,7 +109,14 @@ class Edge:
 
         inv = field.inverse(self.quartic)
         m = _product(square(v), square(dual), field.q)
-        m = [[field.times(x, inv) for x in row] for row in m]
+        return [[field.times(x, inv) for x in row] for row in m]
+
+    @lru_cache(maxsize=8)
+    def matrices(self, i):
+        m = self.polar_cut(i)
+        if not m:
+            return ()
+        field = self.field
         mt = transpose(m)
         power, result = m, []
         for _ in (2, 3, 4):
@@ -136,6 +144,33 @@ class Edge:
             return None
         return [_intertwiners(self.matrices(i), other.matrices(i), RATIONAL) for i in (1, 2)]
 
+    def _rational_maps(self, other, i, spaces):
+        """At position 1 use the original rational frame, even for a larger point field."""
+        target = other.inner if i == 1 else other.edges[i]
+        if i != 1 and other.degree != 1:
+            raise ValueError('A split target edge is required')
+        data = spectrum(self.inner, target, *spaces, RATIONAL)
+        if data is not None or not self.quartic or not other.quartic:
+            return data
+        inverse = _intertwiners(other.matrices(i), self.matrices(1), RATIONAL)
+        return adjoint_maps(operator(self, 1), operator(other, i), self.inner, target,
+                            spaces[0], inverse, RATIONAL,
+                            mixed=lambda: (operator(self, 1, True), operator(other, i, True)))
+
+    def _shift_test(self, other, i, spaces):
+        if not all(spaces):
+            return False
+        if other.degree == 1:
+            result = self._rational_maps(other, i, spaces)
+            if result is not None:
+                return bool(result.count)
+        elif len(spaces[0]) > 1:
+            pairs = signed_pairs(operator(self, 1), operator(other, i), self.inner,
+                                 other.edges[i], spaces[0], other.field)
+            if pairs is not None:
+                return bool(pairs)
+        return None
+
     @cached_property
     def _group(self):
         return self._projective_maps(self)
@@ -150,7 +185,7 @@ class Edge:
             return Maps.empty()
         if self.dimension < 30:
             return None if self.isomorphic(other) else Maps.empty()
-        answer = spectrum(self.inner, other.inner, *spaces, RATIONAL)
+        answer = self._rational_maps(other, 1, spaces)
         if answer is not None:
             return answer
         return finite_maps(self.inner, other.inner, RATIONAL, *spaces)
@@ -163,7 +198,7 @@ class Edge:
         if spaces is None:
             return False
         if min(map(len, spaces)) > 1:
-            data = spectrum(self.inner, other.inner, *spaces, RATIONAL)
+            data = self._rational_maps(other, 1, spaces)
             if data is not None:
                 return bool(data.count)
         return compare(self.inner, other.inner, RATIONAL, *spaces)
@@ -185,6 +220,10 @@ class Edge:
             return OddMaps.from_pair(shift, self.projective_maps(other), sym[0])
         spaces = [_intertwiners(self.matrices(i), other.matrices((i+shift) % 4), other.field)
                   for i in (1, 2)]
+        if other.degree == 1:
+            data = self._rational_maps(other, (1+shift) % 4, spaces)
+            if data is not None:
+                return OddMaps.from_pair(shift, data)
         return odd_maps(self.inner, other.edges[(1+shift) % 4], other.field, *spaces, shift)
 
     def graded_classes(self, shift=1):
@@ -206,10 +245,10 @@ class Edge:
             return True
         spaces = [_intertwiners(self.matrices(i), other.matrices((i+shift) % 4), field)
                   for i in (1, 2)]
-        if field.degree == 1 and min(map(len, spaces)) > 1:
-            data = spectrum(self.inner, target, *spaces, field)
-            if data is not None:
-                return bool(data.count)
+        if min(map(len, spaces)) > 1:
+            found = self._shift_test(other, (1+shift) % 4, spaces)
+            if found is not None:
+                return found
         return compare(self.inner, target, field, *spaces)
 
     def _offsets(self, other, indexed):
@@ -243,6 +282,10 @@ class Edge:
         spaces = [_intertwiners(self.matrices(i), self.matrices((i+shift) % 4), self.field)
                   for i in I]
         i = min((1, 2, 3, 0), key=lambda k: len(spaces[k])*len(spaces[(k+1) % 4]))
+        if len(spaces[i]) > 1 and len(spaces[(i+1) % 4]) > 1:
+            found = self._shift_test(self, (1+shift) % 4, spaces[1:3])
+            if found is not None:
+                return found
         return compare(self.edges[i], self.edges[(i+shift) % 4], self.field,
                        spaces[i], spaces[(i+1) % 4])
 

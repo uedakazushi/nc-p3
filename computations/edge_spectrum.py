@@ -70,7 +70,7 @@ def _generic(cols):
     return values
 
 
-def _choose(kernels):
+def _choose(kernels, *, quick=False):
     m, n = kernels[0].shape
     d = len(kernels)
     if d > m:
@@ -81,6 +81,14 @@ def _choose(kernels):
         inv = _inverse(e)
         if inv is not None:
             return cols, e, inv
+    if quick:
+        # A separate necessary conjugation test. Failure here is inconclusive.
+        for i in range(1, 4):
+            e = _evaluation(cols, [(j**3+7*i*j+3*i*i+4) % 17-8 for j in range(n)])
+            inv = _inverse(e)
+            if inv is not None:
+                return cols, e, inv
+        return None
     values = _generic(cols)
     if values is None:
         return None
@@ -208,11 +216,11 @@ def _combine(x, basis, p):
     return values.applyfunc(lambda w: (_poly(w)*scale).rem(p).as_expr())
 
 
-def _evaluate_maps(kernels, left, right):
+def _evaluate_maps(kernels, left, right, *, quick=False):
     if not kernels:
         return Maps.empty()
     for swap in (False, True):
-        choice = _choose(kernels)
+        choice = _choose(kernels, quick=quick)
         if choice is not None:
             break
         if len(left) < len(kernels) and len(right) < len(kernels):
