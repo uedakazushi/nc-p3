@@ -434,6 +434,37 @@ for n in range(3):
 PY
 ```
 
+## 負成分の良い還元と固定した有標楕円曲線の閉包
+
+[穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
+[二つの係数比](../../sections/negative_elliptic_ratios.tex) を同じ座標で取り、
+四切断を吹き上げて対角の狭義変換を除く。これが [AS延長の条件](../../sections/negative_elliptic_reduction.tex) である。
+[グラフの正規化](../../sections/negative_elliptic_graph.tex) から閉代表への写像は、[一本の射影直線、共鳴点では二本](../../sections/negative_elliptic_fibers.tex) を収縮する。
+非閉類の判定は別で、共鳴点ではなお独立稿の二方向を使う。
+
+[階数三の束](../../sections/negative_elliptic_bundle.tex) の二次曲面族の有限商で、
+有標楕円曲線を固定した三次元の閉包を得る。[収縮の芽](../../sections/negative_elliptic_cone.tex) では二次曲線の錐が現れる。
+[四次線織曲面](../../sections/negative_elliptic_scroll.tex) で分岐する二重被覆が、付番を保った三次元多様体の反標準模型である。
+[基本群と母線の条件](../../sections/negative_elliptic_torelli.tex) を使うと、閉包の抽象同型類だけから有標楕円曲線が決まる。
+[種数二の安定極限](../../sections/negative_elliptic_tail.tex) は同時合流の例外因子で二つの種数一曲線に分かれ、
+滑らかな二次曲面へ至る場合は一方の二次商が二葉層の接線方向の楕円曲線になる。
+
+[検算](../../computations/negative_elliptic_limits.py) は例外因子の両方向の式、Legendre曲線の二次商、
+二次曲線の錐と付番変更、束の行列式と分岐四次の母線の式を扱う。`corner` の第一変数が零なら
+`T_0` を、それ以外なら二重二次曲線の座標の組を返す。後者で `inverse` が二つの比に戻す。
+
+```sh
+python3 computations/negative_elliptic_limits.py
+python3 -m unittest discover -s tests -p 'test_negative_elliptic_limits.py'
+PYTHONPATH=computations python3 - <<'PY'
+from negative_elliptic_limits import corner, inverse
+print(corner(0, 1))
+for point in [(1,1), (1,2), (2,5)]:
+    c = corner(*point)
+    print(c, inverse(*c))
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
