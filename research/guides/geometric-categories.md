@@ -971,6 +971,30 @@ PY
 
 計算は非自明な1151元、数値の22行、種数と微分の条件を満たす10候補を経て、二つの符号が独立な三型に至る。生成する組の同時共役類の個数は `[3, 1, 1]`。慣性の持上げと固定部分の余次元も検算する。
 
+### Hesse鉛筆の二曲線と三捩れ
+
+上の三対性の分類には [複比一つでの逆構成](../../sections/reflection_triality_crossratio.tex) がある。Hesse鉛筆の滑らかな二曲線を `p,q` とし、九変曲点で三捩れを同定する。これは [Weil対を保つ三捩れの同型](../../sections/reflection_triality_hesse.tex) を持つ二楕円曲線の幾何である。
+
+* `φ(v)=(4−v³)/(3v²)` はHessianを取り、[固定した j=0 の楕円曲線上の √−3 倍](../../sections/reflection_triality_lattes.tex) からも得られる。`p,q` は相異なり、像も相異なり、互いを交換しないものを取る。
+* [第一の曲線](../../sections/reflection_triality_parameters.tex) を変曲点から射影した座標を `x` とし、`(x−p)(φ(x)−q)/((x−q)(φ(x)−p))` を使う。同時に三捩れの基底を替えても同じ鉛筆になる。全ての j で実例がある。`p=φ(q)` のときだけ追加の二次同種写像を選べる。
+* [三つの二次曲線網](../../sections/reflection_triality_net.tex) を入れ替える群は [S3 である](../../sections/reflection_triality_quartic.tex)。一節点への退化では二つが同じ基点自由な網で合流する。単独で残る一つは四次式に共通一次因子が生じ、曲線は滑らかなままか、有理曲線二本が二点で交わる。
+
+```sh
+python3 computations/reflection_triality_hesse.py
+python3 -m unittest discover -s tests -p test_reflection_triality_hesse.py
+PYTHONPATH=computations python3 - <<'PY'
+import sympy as sp
+from reflection_triality_hesse import ratio, x
+a = sp.Integer(3)
+b = (4-a**3)/(3*a**2)
+for l, m in ((a, 5), (a, b), (b, a)):
+    A, B = [sp.Poly(f, x) for f in sp.fraction(ratio(x, l, m))]
+    print([f.gcd(f.diff()).degree() for f in (A, B, A+3*B, 3*A+B)])
+PY
+```
+
+この三例の重複分の次数は順に `[0,0,0,0]`, `[1,0,2,0]`, `[0,1,0,2]`。行列式と余核の証明、二次同種写像と圏の復元は本文を参照する。
+
 ### 交代群を含むときの指数による判定
 
 反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。
