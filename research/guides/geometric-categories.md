@@ -1412,6 +1412,40 @@ PY
 非対称の係数の乗法は階数10である。二十本と対称な十本の次数は本文で計算した。
 特殊な切断で種数4、5が実現するとはこの計算からは言えない。
 
+## 双対な種数六の曲線から反転の圏を作る
+
+[対称な五式とその直交補](../../sections/product_duality.tex) から、
+[次数四と六の対応](../../sections/product_correspondence.tex) と
+[三点の和の二捩れ移動による交換](../../sections/product_triples.tex) ができる。
+[同種写像](../../sections/product_isogeny.tex) は転置との合成が4倍であり、
+二捩れ点を割ると [偏極付きの同型](../../sections/product_quotient.tex) になる。
+一方の曲線の [ノルムでない因子](../../sections/product_norms.tex) は
+反転の反対階数六で正規な商曲面を持つ圏と他方の曲線の切断を与える。
+
+```sh
+python3 computations/product_duality.py
+python3 -m unittest discover -s tests -p test_product_duality.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_duality import divisor_polynomials, norm_web, section
+q, a, b, c, d = section()
+print([f.degree() for f in divisor_polynomials([q, a, b, c, d])])
+print(norm_web([q, b, 2*c+3*a, d-a]))
+PY
+```
+
+有理数上の一つの五空間と直交補を使う。両切断の射影の五つの四次式と
+Jacobianの二行二列小行列式の倍は法1009で七次の120次元を張る。
+従って階数が二以下の射影点もなく、両切断とも滑らかである。
+最初の式を除くと、二次式の倍は五次で56次元、行列式四次の微分の倍は九次で220次元を張る。
+これで基点がなく、四次曲面も滑らかな例を得る。
+一方、最初の座標点で消える四空間を取ると55と219に下がり、この点が基点である。
+
+最初の式は二一次式の積である。両因子で消える直線では残り四式の評価の行列式が四点を切る。
+各因子の平面で残り四式を消す対称行列の鉛筆では、行列式が三点を切る。
+三つの多項式が重根を持たないことを有理数上で検算する。
+格子の検査は半格子元の置換を伴うシンプレクティック写像の一つの標準例であり、
+一般の同種性には本文の消滅サイクルによる証明を使う。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
