@@ -430,3 +430,26 @@ for c in (0,1,2):
     print(c, a, local_class(*b))
 PY
 ```
+
+## 接点の二つの方向と長さ二のスキーム
+
+[二重二次曲線と接する二本](../../sections/negative_tangent_clusters.tex)で
+共通の接点を一つ取る。四移動の微分が作る平行移動の四分の一を単位にする。
+孤立部分の射影で得る二点を (r,s), (−r,−s) とし、`k=s/r`, `l=rs` を取る。
+合流していれば接線を使う。`None` は無限遠である。
+[次数4の弱del Pezzo](../../sections/negative_cluster_surface.tex)から転置で
+割った次数6の面で `quotient` が u, σ と最小周期を返す。
+[無限遠の枝](../../sections/negative_cluster_limits.tex)で `limits` が返すのは
+反標準次数と、次数7の場合の吹上げ中心での固有値の比とその逆数との平均である。
+
+```sh
+python3 computations/verify_negative_clusters.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_clusters import cluster, limits, quotient, recover
+for k,l in [(None,4),(0,4),(-1,0),(3,3)]:
+    t,h = recover(k,l)
+    print(cluster(t,h), quotient(k,l))
+for s in [-3,0,3]:
+    print(s, sorted(limits(s,ribbon=True)), sorted(limits(s,ribbon=False)))
+PY
+```
