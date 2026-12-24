@@ -31079,11 +31079,12 @@
         "ENTIRE-PULLBACK-COMPONENT"
       ],
       "dependency_review": {
-        "date": "2026-12-14",
-        "scope": "Flag limits, inverse integrating factors of degree at most four, all singular values and line configurations."
+        "date": "2026-12-24",
+        "scope": "Flag limits, inverse integrating factors of degree at most four, all singular values and line configurations. At B=0 infinity has one simple and one double root. The simple root uniquely fixes the flag. Checked the correction and its use in identifying the affine changes."
       },
       "verification": [
-        "python3 computations/verify_planar_exceptional.py"
+        "python3 computations/verify_planar_exceptional.py",
+        "python3 computations/verify_exceptional_moduli.py"
       ]
     },
     {
@@ -31102,6 +31103,185 @@
       },
       "verification": [
         "python3 computations/verify_exceptional_graph.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-CURVES",
+      "status": "proof_written",
+      "claim": "Away from the planar and central components, the exceptional categories and their equivalences of fixed displacement correspond to ordered rational normal curve configurations with a common affine parameter and differential.",
+      "proof": "sections/exceptional_curves.tex:thm:exceptional-curves",
+      "dependencies": [
+        "ALL-CATEGORY-DOMAINS",
+        "EXCEPTIONAL-LOG-COMPONENTS",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations",
+        "EXCEPTIONAL-CUBIC-TRANSPORT",
+        "EXCEPTIONAL-FOUR-ORBITS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-SINGULAR-SEXTIC",
+      "status": "proof_written",
+      "claim": "The projective singular scheme of the dense exceptional Poisson orbit consists of a twisted cubic and its derivative conic and tangent line. A general plane cuts these curves in six of the seven singular points.",
+      "proof": "sections/exceptional_curves.tex:prop:exceptional-singular-sextic",
+      "dependencies": [
+        "EXCEPTIONAL-CURVES",
+        "PLANAR-PULLBACK-INTERSECTIONS"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-ELLIPTIC-LINE",
+      "status": "proof_written",
+      "claim": "Plane sections away from the marked point with no triple root yield precisely the exceptional one-parameter family. The categories recover pointed smooth or nodal genus-one curves. Automorphisms recover the reduced pointed automorphisms modulo a vector group.",
+      "proof": "sections/exceptional_curves.tex:thm:exceptional-elliptic-line",
+      "dependencies": [
+        "EXCEPTIONAL-SINGULAR-SEXTIC",
+        "EXCEPTIONAL-PLANE-INDEX",
+        "PLANAR-EXCEPTIONAL-LIST",
+        "PLANE-SEVEN-CATEGORY",
+        "sections/polynomial_pullback_component.tex:thm:polynomial-differential-ore-isomorphism",
+        "sections/polynomial_pullback_component.tex:prop:polynomial-fibre-cyclic-presentations"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-SIXTEEN",
+      "status": "proof_written",
+      "claim": "The sixteen other noncentral planar classes correspond to a frame with a length-four point, nine conic configurations and six logarithmic line arrangements.",
+      "proof": "sections/exceptional_curves.tex:lem:exceptional-sixteen",
+      "dependencies": [
+        "PLANAR-EXCEPTIONAL-LIST",
+        "PLANE-SEVEN-CATEGORY"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-ALL-GEOMETRY",
+      "status": "proof_written",
+      "claim": "These constructions, together with central incidence, classify all unmarked linear abelian categories in the exceptional component by geometric data.",
+      "proof": "sections/exceptional_curves.tex:cor:exceptional-all-geometry",
+      "dependencies": [
+        "EXCEPTIONAL-CURVES",
+        "CENTRAL-GEOMETRIC-INCIDENCE",
+        "EXCEPTIONAL-ELLIPTIC-LINE",
+        "EXCEPTIONAL-SIXTEEN",
+        "CENTRAL-EXCEPTIONAL-ALL",
+        "UNMARKED-COMPONENT-SUPPORT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-BINARY-SEXTIC",
+      "status": "proof_written",
+      "claim": "For the one-parameter family, projection of the integral branch quartic from its double point produces an explicit binary sextic. Its normalization has genus two except at j=0, 1728 and infinity.",
+      "proof": "sections/exceptional_moduli.tex:lem:exceptional-binary-sextic",
+      "dependencies": [
+        "EXCEPTIONAL-ELLIPTIC-LINE",
+        "PLANE-GEISER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-CREMONA",
+      "status": "proof_written",
+      "claim": "On this family birational conjugacy of the tangent involution, isomorphism of the normalized quartic and unmarked category equivalence are equivalent, including the special parameters.",
+      "proof": "sections/exceptional_moduli.tex:thm:exceptional-cremona",
+      "dependencies": [
+        "EXCEPTIONAL-BINARY-SEXTIC",
+        "EXCEPTIONAL-ELLIPTIC-LINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
+      ]
+    },
+    {
+      "id": "EXCEPTIONAL-STABLE-LINE",
+      "status": "proof_written",
+      "claim": "The stable completions of the fixed curves give a closed immersion from the pointed genus-one coarse line into the genus-two stable coarse space. The three exceptional values give one, one and two nodes respectively.",
+      "proof": "sections/exceptional_moduli.tex:thm:exceptional-stable-line",
+      "dependencies": [
+        "EXCEPTIONAL-BINARY-SEXTIC",
+        "EXCEPTIONAL-ELLIPTIC-LINE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "B=0の無限遠の二根を訂正し、単根の一意性で旗の証明を確認。切断の七点、標準二重被覆、判別式、三つの縮約、例外三値での正規化、安定極限と閉埋込みを点検。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "computations/exceptional_moduli.py",
+        "computations/verify_exceptional_moduli.py",
+        "tests/test_exceptional_moduli.py"
       ]
     },
     {
