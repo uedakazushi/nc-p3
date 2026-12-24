@@ -399,3 +399,34 @@ for p in [2,-1]:
 print(nodal_markings(I,2,2))
 PY
 ```
+
+## 負の二次曲面と二つの葉層
+
+[二つの特性葉層](../../sections/negative_contact_surface.tex)を順序なしで取り、共通特異点を
+高々二点吹き上げる。次数6のときは二点が一つの母線にあり、弱del Pezzo曲面に
+自己交点 −2 の曲線が残る。[偏極が一致する極限](../../sections/negative_contact_limits.tex)
+では四角形で平滑化されていた節点の一部を吹き上げる。
+[双有理共役](../../sections/negative_contact_cremona.tex)で閉代表を区別できない場合でも
+高々二つに限られる。`birational_pair(n)` は二つになる無限系列の閉代表母数を返す。
+
+[共鳴点への弧](../../sections/negative_contact_resonance.tex)では二つの頂点対で
+線型部の固有値の比が −1、1 に近づく。`resonant_arc` にその順で
+吹上げの有無を与え、共鳴点上の五係数 c,B,C,X,Y を与える。
+下例は同じ商の弧の極限が連続に動き、特殊点で最小周期が2へ上がる例である。
+`local_class` の引数は二次式の係数を降べきの順に並べた三つ組で、
+場としては一次項に負号を付ける。[近傍の二形式](../../sections/negative_local_period.tex)の
+線型表示で、周期と二平面一二次曲面型・四平面型への所属、共鳴点かどうかを返す。
+強エタール近傍の大きさは判定しない。例の t は形式母数である。
+
+```sh
+python3 computations/verify_negative_contact.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_contact import birational_pair, local_class, resonant_arc
+from sympy import Symbol
+print(birational_pair(2))
+for c in (0,1,2):
+    a = resonant_arc(Symbol("t"),1,0,c,0,1,0,1)
+    b = resonant_arc(0,1,0,c,0,1,0,1)
+    print(c, a, local_class(*b))
+PY
+```
