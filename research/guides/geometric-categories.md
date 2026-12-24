@@ -925,3 +925,21 @@ PY
 ```
 
 交点格子で $F$ に二本の鎖の基本ウェイトを加える計算と、$I_{12},IV^*$ の基本ウェイトで表示する計算を照合する。図の $-P$ はコードで `Q` と書く。二つの偏極の交点数は12、平均の平方は8である。[三重と五重の被覆](../../sections/reflection_fibers_covers.tex) は順に $ty$ の三乗根、$t^3y$ の五乗根で与えられる。上の例では縮約しない曲線上の位数が順に $(3,-9,3,0)$ と $(10,5,-15,0)$ になる。三次同種写像の式と商の判別式も記号計算で照合する。
+
+## 巡回被覆と種数二の曲線族
+
+四型の巡回被覆について、[固定点を除いた被覆](../../sections/reflection_cover_integral.tex) と例外曲線の法 $p$ の像から [超越格子の引戻しの指数](../../sections/reflection_cover_change.tex) を得る。$3+3+3+1$ 型だけに変化があり、判別式48の格子の法3の根基の直線が超越格子の法3の像に入るとき指数3、他では指数1となる。
+
+五重被覆では [トリゴナルな種数5の曲線](../../sections/reflection_pentagon_curves.tex) の位数5の部分群が一意に決まり、対合による [種数2の商と実乗法](../../sections/reflection_pentagon_quotient.tex) が得られる。商の式は $z^2=5r^6-4\alpha r^5+10r^3+1$ で、印のない曲線が $c=\alpha^3$ を決める。この曲線は $\overline{\mathcal M}_2$ 内の射影直線を動く。圏を復元するには、[この直線への次数4の射](../../sections/reflection_pentagon_moduli.tex) を源の同型を除いて取る。有限非零の分岐値が $d$ なら、楕円曲面の係数を $\beta^4=-256d/27$ で復元できる。
+
+```sh
+python3 computations/reflection_pentagon.py
+python3 -m unittest discover -s tests -p test_reflection_pentagon.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pentagon import X, Y, a, sextic, parameter
+g = sextic.subs(a,2).subs({X:X+2*Y, Y:3*X+Y}, simultaneous=True)
+print(parameter(g.expand()))
+PY
+```
+
+最後の例では座標変換後の二元六次式から $c=8$ を得る。三次と五次の写像の式、二面体群の対合、判別式、六次式の交代縮約、二節点の極限と四枚の写像の導関数を直接照合する。Jacobi多様体の自己準同型環を非常に一般の点で決定する証明には、消滅サイクルと実乗法の二つの固有空間のモノドロミーを用いる。
