@@ -782,3 +782,25 @@ PY
 ```
 
 [全表](../../sections/plane_ade_count.tex) の個数は分岐四次の射影自己同型で割る前の値。例えば節点一つでは相異なる七点が80通り、長さ2の点を持つものが96通りで、[平滑化での合流](../../sections/plane_ade_limits.tex) を込めると256通り。$A_6$ では長さ $4,3$ と長さ $7$ が各一通りで、合流を込めると36通り。$E_6$ は像に入らない。全表の各行は根の部分系で分類し、与えられた曲線には例外曲線の図と直線成分数を使う。
+
+## 七次の全域と純平方・反転の共通部分
+
+七次の圏の種数五の標準曲線は、[滑らかな種数一曲線または五種類の節点の輪](../../sections/septic_elliptic_pencil.tex) 上の二重被覆である。商曲線と次数四の線束と非自明二捩れを残すと、[純平方と反転の交叉](../../sections/square_picard.tex) を分類するデータが戻る。これは七次の圏から別の成分の圏への全射である。
+
+```sh
+python3 computations/septic_elliptic.py
+python3 -m unittest discover -s tests -p test_septic_elliptic.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_elliptic import from_chart
+from septic_category import key
+from septic_inverse import ordered_edge
+for seed in ["0101110","0101010","0001101","0101001","0001001","0000001"]:
+    z = tuple(map(int, seed+"1"))
+    data = from_chart(z)
+    print(seed, data.profile(), data.category_key() == key(ordered_edge(z)))
+PY
+```
+
+[八係数](septic-inverse.md) の順で入力する。二つの二元二次形式の判別因子について零点の重なりを検査し、商の節点数と各成分の次数を返す。二節点でも二次曲線二本の場合とねじれ三次と割線の場合がある。最後の列は [許される切断](../../sections/septic_elliptic_system.tex) から平方根の座標を加えた [二重被覆と二点による逆構成](../../sections/septic_elliptic_inverse.tex) を、元の六関係からの復元と比較する。
+
+二捩れで移り合う二点を動かすと、[楕円曲線上では非自明なトーサー](../../sections/septic_elliptic_fiber.tex)、[輪の各成分では自明な束](../../sections/septic_elliptic_cycles.tex) になる。上の最後の例で末尾の1を0に変えると四角形の向かい側の辺全体で切断が消え、Bell片側反転との交点になる。

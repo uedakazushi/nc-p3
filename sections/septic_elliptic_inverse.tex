@@ -1,0 +1,91 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{七次成分と純平方・反転の交叉を結ぶ忘却写像}
+\label{sec:septic-elliptic-inverse}
+
+\begin{theorem}[種数一の曲線上の七次成分全域]\label{thm:septic-elliptic-inverse}
+$\mathcal C_{65}$ の全AS点で、無標識の複素線型アーベル圏の同値類は
+\[
+                             (E,L,T,D,[\beta])
+\]
+の同型類に自然に一対一に対応する。初めの四つは前節のデータで、
+$[\beta]$ は式\eqref{eq:septic-elliptic-affine}の任意の一点である。
+同型は線束の類、二点の集合、切断の直線を保つ曲線同型とする。
+対応する二点付き標準曲線は
+\[
+         C=\operatorname{Spec}_E(\mathcal O_E\oplus L^{-1}),
+             \qquad L^{-2}\xrightarrow{\ \beta\ }\mathcal O_E
+\]
+と、$P,Q$ の上の二つの分岐点である。分岐の零スキームが
+成分を含むことも許す。
+\end{theorem}
+\begin{proof}[圏からの抽出]
+定理\ref{thm:septic-category}から得る三式を
+命題\ref{prop:septic-polar-pair}の標準形にする。
+$H$ を消すと式\eqref{eq:septic-split-pencil}の二式を得て、
+補題\ref{lem:septic-split-pencil}により $E$ と $\tau$ を得る。
+$H$ 自身は $p,q,t$ の一つが非零なので、残った四文字の二次式として
+$E$ 上で一意に決まる。$\tau$ の不変切断であり、
+$L=\mathcal O_E(1)$ として $\beta=H-\lambda rs$ が $h^2$ の値になる。
+残りの四文字が全て消える点はないので、この射影は上の有限平坦二重被覆である。
+標準曲線の二点の像 $P,Q$ は $r=s=0,\ v=\pm u$ だから入れ替わり、
+補題から滑らかである。$\mathcal O_E(Q-P)$ が所要の $T$ を与える。
+$H$ は両点で消え、$\beta$ も消える。
+上の二点で $C$ は滑らかだから、局所方程式 $h^2=\beta$ より零は単純である。
+従って補題\ref{lem:septic-elliptic-system}の許容切断を得た。
+
+定理\ref{thm:septic-torus-fibers}の証明によると、
+二点を保つ標準曲線のどの同型も、標準形の間では倍率と二組の交換、
+および一組の符号変更の合成である。それらは $h$ の符号反転と可換で、
+商では $\tau$ と可換であり、得られた線束と切断の直線を移す。
+特に曲線に別の種数一への射があるときもこの抽出は一意である。
+\end{proof}
+
+\begin{proof}[逆方向の構成]
+補題\ref{lem:septic-elliptic-system}の $r,s,u,v$ を用いる。
+$u,v$ は $P$ で同じ非零値を取る。$H=\beta_+$ を $\beta$ の不変部分とし、
+$\beta=H-\lambda rs$ とする。$r^2,s^2,H$ は $B_+(-D)$ の基底である。
+従って $E$ 上で
+\[
+                 ru,\quad sv,\quad (v^2-u^2)/4
+\]
+の三つはこの基底で書ける。$u$ に $r$ の倍、$v$ に $s$ の倍を加えて
+順に $ru$ の $r^2$ 係数と $sv$ の $s^2$ 係数を零にする。
+こうして
+\[
+      ru=fs^2+pH,\qquad sv=gr^2+qH,\qquad
+      (v^2-u^2)/4=dr^2+es^2+tH
+\]
+を得る。$p,q,t$ は同時には消えない。消えれば $E$ の二次関係が
+三つ独立となるからである。この三式から $H$ を消した鉛筆が
+$E$ の二次関係の全てであり、補題\ref{lem:septic-elliptic-system}によって
+行列式の共通零点がない。
+よって補題\ref{lem:septic-split-pencil}によるAS条件を満たす。
+$H=h^2+\lambda rs$ とすれば与えた二重被覆そのものが標準曲線になる。
+
+$\beta$ の定数倍は平方根の倍率で吸収され、データの同型も二点付き曲線の
+同型を誘導する。ここから二点を順に引いた二つの標準線束の切断の乗法を使う
+定理\ref{thm:septic-category}の逆構成で圏に戻る。
+両方向で $E,L,T,D,[\beta]$ も標準曲線と二点も元に戻るので結論を得る。
+\end{proof}
+
+\begin{corollary}[異なる成分の間の全射]\label{cor:septic-elliptic-forget}
+$(D,[\beta])$ を忘れると自然な全射
+\[
+ \{\mathcal C_{65}\text{ の圏}\}/{\simeq}
+             \longrightarrow
+ \{(\mathcal N\cap\mathcal B)\text{ の圏}\}/{\simeq}
+\]
+を得る。右辺は純平方と反転の共通部分である。
+$(E,L,T)$ の上では $E_{\rm sm}/\tau$ の各点に
+式\eqref{eq:septic-elliptic-affine}の空間を載せ、その全体を
+$\operatorname{Aut}(E,L,T)$ で割るとちょうどファイバーとなる。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:square-picard}の位数2の条件を使う。
+滑らかな場合と輪の場合がその全てであることは、同定理の証明で
+他の曲線の $\operatorname{Pic}^0$ が加法群であることからも分かる。
+どの $E$ にも滑らかな点があり、許容切断の空間は空でない。
+定理の同型条件により主張が従う。
+これは別の圏を作る対応である。七次と他成分で同じ圏が現れるのは
+系\ref{cor:septic-category-meeting}の一点に限られる。
+\end{proof}
