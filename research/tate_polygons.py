@@ -1,4 +1,4 @@
-"""Tate s-torsion cusp (nc-p3 v1.6). Run with Python 3 and SymPy."""
+"""Tate s-torsion cusp (nc-p3 v1.7). Run with Python 3 and SymPy."""
 assert __debug__, "Run without -O for exact checks."
 from itertools import permutations, product
 import sympy as S
@@ -262,3 +262,115 @@ def quotient_check():
 
 
 quotient_check()
+
+
+def stable_plus():
+    """Polarizations collide at d=+1. Verify both cut matrices and support table."""
+    d,m,b,c = S.symbols('d m b c')
+    p,q=b+c,b-c
+    for source,tau,mu in ((G,1,m),(square,0,1)):
+        blocks=[z.subs(d,1) for z in source]
+        H=S.Matrix([[p,-p,q,-q],
+                    [mu*q-4*tau*p,4*tau*p-mu*q,mu*p,-mu*p],
+                    [-p,p,-q,q],
+                    [-mu*q,mu*q,-mu*p-4*tau*q,mu*p+4*tau*q]])
+        L=S.Matrix([-1,mu,1,-mu])*S.Matrix([[q,p,p,q]])
+        for actual,expected in zip(blocks,[H,H.T,L,L.T]):
+            assert all(S.expand(x)==0 for x in actual-expected)
+        delta=tau*(b**2-c**2)+mu*b*c
+        assert S.expand(H.extract([0,1],[0,2]).det()-4*delta)==0
+        for h,k in product((1,0) if tau else (1,), (2,1,-1)):
+            if h==0 and k!=2:
+                continue
+            # After deleting the possible cancellations at 10,11,32,33
+            # all retained entries are constants or monomials in mu,p,q.
+            mask=[] if tau and h and k==2 else range(4)
+            sizes=support_test([z.subs({m:h,b:1,c:k}) for z in blocks],mask)
+            expected=((56,56) if mask==[] else
+                      (40,40) if not h else
+                      (36,32) if tau else
+                      (64,64) if k==2 else (32,32))
+            assert sizes==expected, (tau,h,k,sizes)
+    print("d=+1 cut minors, digon and square support table passed")
+
+
+stable_plus()
+
+
+def negative_root():
+    """Exact central coefficients and exceptional chart at d -> -1."""
+    import sympy as S
+    d,z,delta,l,f,m,n,b,c = S.symbols("d z delta l f m n b c")
+    H0 = S.Matrix([[1,-1-d,-1,-1-d],[0,1,0,-1]])
+    H1 = S.Matrix([[d,-d,d,-d],[1,-1/d,-1,1/d]])
+    T0 = (H0[:,:2].inv()*H0[:,2:]).applyfunc(S.cancel)
+    T1 = (H1[:,:2].inv()*H1[:,2:]).applyfunc(S.cancel)
+    assert T0==S.Matrix([[-1,-2*(d+1)],[0,-1]])
+    assert T1.diff(d).subs(d,-1)==S.Matrix([[1,-1],[1,-1]])/2
+    ds, ns = -1+delta*z, 1+l*z
+    L, K = delta+l, -2*delta-l
+    assert S.expand((ds+ns)/z-L)==0
+    assert S.cancel((-(ds**2-ns)/ds).diff(z).subs(z,0)-K)==0
+    A = (m-2)*(c-b)**2
+    B = (m+2)*(c+b)**2
+    assert S.expand(A-B+4*(b**2+c**2+m*b*c))==0
+    assert S.expand((c-b)**2-(c+b)**2+4*b*c)==0
+    M = f+L*K
+    t, h = (K-L)/(8*delta), M/(16*delta**2)
+    assert S.cancel(h+t**2-S.Rational(1,64)-f/(16*delta**2))==0
+    assert S.cancel(t+S.Rational(1,8)+L/(4*delta))==0
+    assert S.cancel(t-S.Rational(1,8)-K/(4*delta))==0
+    R=S.Matrix([[1,2],[1,-2]])
+    assert R*S.Matrix([[0,2],[S.Rational(1,2),0]])==S.diag(1,-1)*R
+    print("Other torsion at d=-1: mixed transfers, determinants and ribbon coordinates passed")
+
+
+negative_root()
+
+
+def polygon_normal_coordinate():
+    """Pluecker ratios, branch discriminants and the elliptic j-invariant."""
+    u, v, x, y, t, a, h, d = S.symbols('u v x y t a h d')
+    # v0=X, v1=Y, v2=X+uY, v3=X+vY; t=lambda*p23/p01.
+    discr = S.discriminant(x - t*(x+u)*(x+v)/(v-u), x)
+    r = -u/(v-u)
+    assert S.cancel(discr - (1+2*(2*r-1)*t+t**2)) == 0
+    z = ((a-h)/(a*h-1))**2
+    r0 = (2-a-1/a)/4
+    r1 = (2+h+1/h)/4
+    psi = r0*(1-r0)*r1*(1-r1)/(1-r0-r1)**2
+    assert S.cancel((1-z)**2/z-16*psi) == 0
+    w = (1-t)**2/(16*t)
+    assert S.cancel(16*(1+14*t+t**2)**3/(t*(1-t)**4)
+                    - 256*(1+w)**3/w**2) == 0
+    F = S.Matrix([[d,-d,d,-d],[1,-1/d,-1,1/d]])
+    def minor(i,j):
+        return F[:,[i,j]].det()
+    assert S.cancel(minor(0,2)*minor(1,3)/(minor(0,1)*minor(2,3))
+                    + 4*d/(d-1)**2) == 0
+    # Even-thick half: mixed minors are units in both planes for all d.
+    for c in (d+1,1-d):
+        F = S.Matrix([[1,-1,-c,-c],[0,0,1,-1]])
+        assert minor(0,1) == 0
+        assert all(minor(i,j)**2==1 for i in (0,1) for j in (2,3))
+    print("Thick planes, branch quadratics, normal coordinate and j passed")
+
+
+def good_collision():
+    """Good reduction with both weak coefficients vanishing."""
+    u,v,b,q,U,V,B,Q,L,K,f,delta = S.symbols("u v b q U V B Q L K f delta")
+    M = f+L*K
+    rel1 = u*U-v*V-b*B-M*q*Q
+    rel2 = u*V-v*U-L*b*Q-K*q*B
+    for e in (1,-1):
+        assert S.expand((u+e*v)*(U-e*V)-b*B+e*(L*b*Q+K*q*B)-M*q*Q
+                        -rel1+e*rel2)==0
+        assert S.expand((u+e*v)*B-(b+e*delta*q)*(U+e*V)
+                        -(u*B-b*U-delta*q*V)-e*(v*B-b*V-delta*q*U))==0
+    # t_*= (K-L)/(8 delta), H_*= f/(16 delta^2)
+    assert S.cancel(((K-L)**2/64+M/16-(K+L)**2/64)-f/16)==0
+    print("Good reduction: simultaneous collision and ribbon invariant passed")
+
+
+polygon_normal_coordinate()
+good_collision()

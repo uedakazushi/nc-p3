@@ -28,7 +28,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 完全分類まで途中公表は行いません。
 
-[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[位数4を含む二束と全同値](research/pencil.tex)・[独立稿 v1.6　純平方・負の圏同値、商の正規化と二種類のTate退化](papers/elliptic-equivalences.tex)・[比較ノート](research/elliptic.md)。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
+[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[位数4を含む二束と全同値](research/pencil.tex)・[独立稿 v1.7　純平方・負の圏同値と境界（第18節）](papers/elliptic-equivalences.tex)・[比較ノート](research/elliptic.md)。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 
