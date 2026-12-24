@@ -765,3 +765,20 @@ PY
 [分岐四次が非被約の場合](../../sections/plane_dynamics.tex)は埋込み次元2の点が一意で、そこからの射影で四つの場合に分かれる。例の二組は同じ二乗写像を与えるが、残りの二次曲線が滑らかか二直線かで区別され、対合の次数も3と2で異なる。
 
 [中心と軸の衝突](../../sections/plane_dynamics_harmonic.tex) から二直線一二次式の成分を、[対数微分の極](../../sections/plane_dynamics_log.tex) から四直線の成分を判定する。[二次と三次の鉛筆、例外型](../../sections/plane_dynamics_pencils.tex) では、既存の例外の有限表と中央二類を全てのアフィンチャートで検査して十一類を得る。コードの table_entry は本文の例外代表用であり、力学系の一般の分類と交叉条件は本文で証明する。
+
+## 二重平面、階数一の層と許される分岐四次
+
+引戻し成分の可換な一類を除く全域で、[二重平面とその上の層](../../sections/plane_spectral.tex) による同値な分類がある。被覆が非被約でも、一般点で自由階数一であり直像が接束の $-1$ 捻りになる層を使う。被約な分岐では、[解消上の直線類](../../sections/plane_ade_surface.tex) を [重なりのある七点](../../sections/plane_ade_inverse.tex) に戻すことができる。
+
+```sh
+python3 computations/ade_geiser.py
+python3 -m unittest discover -s tests -p test_ade_geiser.py
+PYTHONPATH=computations python3 - <<'PY'
+from ade_geiser import enumeration
+for r in enumeration():
+    if r.types in (('A1',),('A6',),('E6',)):
+        print(r.types,r.total,r.weight,r.histogram)
+PY
+```
+
+[全表](../../sections/plane_ade_count.tex) の個数は分岐四次の射影自己同型で割る前の値。例えば節点一つでは相異なる七点が80通り、長さ2の点を持つものが96通りで、[平滑化での合流](../../sections/plane_ade_limits.tex) を込めると256通り。$A_6$ では長さ $4,3$ と長さ $7$ が各一通りで、合流を込めると36通り。$E_6$ は像に入らない。全表の各行は根の部分系で分類し、与えられた曲線には例外曲線の図と直線成分数を使う。
