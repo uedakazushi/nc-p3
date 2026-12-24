@@ -1,21 +1,22 @@
 # nc-p3：Codexへの研究再開指示
 
-2026-12-24 / 数学版2769・構成第6版。
+2026-12-24 / 数学版2769・構成第7版。
 
 ## 目的と最初の作業
 
-標準14641型 quadratic Koszul 左右AS正則 indexed Z-代数を、添字保持同型で完全分類する。
-主優先は **十七成分の全点AS判定・同型・周期・交叉** である。
-
-1. 最新mainと作業差分を確認し、他者の変更を保持する。
-2. `research/plan_ja.tex`、`AGENTS.md` を読み、下記で現在の課題を確認する。
-3. 四段階と総合検証は完了。再開後は全点分類の検証を進める。
+**最重要研究課題は、全17既約成分の各々で圏同値類と幾何的データの同型類との一対一対応を確立すること。**
+最新mainと差分を確認し、他者の変更を保つ。`research/plan_ja.tex`、`AGENTS.md` を読み、次を実行する。
 
 ```sh
 python3 scripts/research_context.py status
-python3 scripts/research_context.py task GLOBAL-005
-python3 scripts/research_context.py task as4-component-complement
+python3 scripts/research_context.py task GEOM-015
 ```
+
+一成分を選び、圏からの復元・逆構成・標識を忘れた同一視のうち未証明の一つに着手する。
+
+## 添字付き分類の検証
+
+四段階と総合検証は終了。検証の続きは同じコマンドの `task GLOBAL-005` と `task as4-component-complement` で確認する。
 
 AS軌跡の構成可能性を仮定しない被覆証明書・一般点・周期1被覆は `sections/global_component_coverage.tex`。
 Walsh成分は一般周期4で周期1点を含む。詳細は研究方針を参照。
@@ -27,7 +28,6 @@ Walsh成分は一般周期4で周期1点を含む。詳細は研究方針を参�
 転置は transpose_patterns、階数6,7は minimal_opposite_stratum, minimal_rank_normal, two_block_germs、証明経路はcore-routes.md、通常最大は minus_proportional_exclusion。
 十七AS成分と各周期1点を認証済み。CP=Walshを階数16の完成曲線で証明し、固定as4の38/38終端の全indexed像を十七成分で被覆した。全通常CY像は十一既知成分で被覆する。
 全点判定は global_as_orbits、positive_rank_recognition、edge_twelve_quotient。所属は nine_finite_sections、旗は finite_intrinsic_stability_test、flag_period_planes。通常表示は shift_tori。最小中山位数8の全類は sections/eighth_pencil_fibers.tex。交叉は higher_incidence。階数15は rank-fifteen-check.md。被約有限で一次Ext次元2なら反転。共鳴は resonant_orbit_specializations。
-Cloud Codexが研究・原稿・保存を単独で担う。
 AGENTS.mdの「関連研究からの成果受け入れ」に従い、通常の保存・再開時に最新mainの外部入力を確認。検査 research/guides/proof-links.md、正規元は negative_normal_degrees。
 
 ## 大域課題に必要な入力の選択

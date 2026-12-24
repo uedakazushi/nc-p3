@@ -2,7 +2,18 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-24 / 数学版2769・構成第6版。正本は GitHub `main`。**完全分類は未完成です。通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。**[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+## 最重要研究課題
+
+**全17既約成分のそれぞれについて、圏同値類と幾何的データの同型類との一対一対応を確立することです。**
+構造層・シフト・例外列を指定しないアーベル圏からデータを復元し、逆にデータから圏を構成します。特殊点や成分の交叉も含めて、二つの操作が互いに逆になることを目指します。
+
+例えば、[反転成分の定理1.1](papers/reflection.tex) では、反対階数8の場合に二つの二次曲面の完全交叉曲線、順序を忘れた二つの偏極、次数8の鉛筆を用います。
+
+[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転と八点](research/reflection.md)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
+
+## 現在の到達点
+
+2026-12-24 / 数学版2769・構成第7版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
@@ -10,25 +21,16 @@
 
 ```sh
 python3 scripts/research_context.py status
-python3 scripts/research_context.py tasks
+python3 scripts/research_context.py task GEOM-015
 ```
 
-```sh
-python3 scripts/research_context.py task GLOBAL-005
-python3 scripts/research_context.py task as4-component-complement
-```
-
-[STATE](research/STATE.json) と課題カードで依存を確認します。[四窓の射影周期性と Lean 証明](lean/README.md)。
-
-## 研究対象と完成条件
+## 基礎となる添字付き分類
 
 標数零の代数閉体上の、標準14641型の四次元 quadratic Koszul 左右AS正則 indexed \(\mathbb Z\)-代数を、**添字保持同型**で完全分類します。一般対象に domain・noetherian・PBW・CY を追加仮定しません。
 
 全点のAS判定・被覆・同型・周期・成分・交叉・特殊化を検証します。[論証と無消去判定例](research/guides/core-routes.md)、[成分群](sections/component_group_classes.tex)、[反対階数6](sections/minimal_opposite_stratum.tex)、[階数7](sections/minimal_rank_normal.tex)、[全類の座標](sections/class_coordinates.tex)、[Walshの移動](sections/walsh_divisor_shifts.tex)、[最小階数の枝](sections/two_block_germs.tex)。[六割線](sections/finite_short_pure.tex)にAS点なし。
 
 完全分類まで途中公表は行いません。
-
-[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh二稿](research/walsh-equivalences.md)・[反転と八点](papers/reflection.tex)・[ノート](research/reflection.md)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 
@@ -47,7 +49,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 ## 課題別の入口
 
-[主題別の入口](research/modules/README.md)で対象を選びます。
+[主題別索引](research/modules/README.md)
 
 | 主題 | 入口 |
 | --- | --- |
@@ -71,7 +73,7 @@ python3 scripts/research_context.py task as4-component-complement
 | 出典 | [台帳](research/BASELINE.md)・[検算](research/guides/as4-primitive-replay.md) |
 | 実際に実施した検証の範囲 | [validation](research/validation.json) |
 
-本文の証明・自己点検・厳密計算・組版・独立監査を区別します。直接証明と固定出典の検証範囲は [validation](research/validation.json) が正本です。[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。[Stafford表示のAS性と一様開](sections/stafford_elliptic_marks.tex)は内部証明済みです。原典Theorem 0.4の一次照合、全証明の監査・形式化、新規性確定は未了です。
+[参照系](sections/optimal_spectra.tex)は周期1像で13、最小位数で14が最適。[Stafford表示のAS性と一様開](sections/stafford_elliptic_marks.tex)は内部証明済みです。原典Theorem 0.4の一次照合、全証明の監査・形式化、新規性確定は未了です。
 
 ## 再現
 
@@ -107,10 +109,10 @@ PDFとSyncTeXの出力先は `build/`。生成PDF・組版中間物・キャッ�
 
 ## 保存と共同研究
 
-現在の資料だけで再開できる構成を保ち、過去の会話・旧bundle・未commitの作業を前提にしません。通常コミットと `main` へのfast-forward pushは既存の保存許可に従い、他者の変更を保持します。force push、PR、GitHub Actionsの追加・起動は行いません。
+他者の変更を保ち、通常コミットで `main` に保存します。force push、PR、GitHub Actionsの追加・起動は行いません。
 
 GitHub保存成功時にLibraryへ定常的な二重保存やZIP作成はしません。push失敗時の緊急保存、または別途指示時に利用します。
 
 研究の区切りでは対象repoを先に保存し、その確認内容に基づき [共同研究hub](https://github.com/uedakazushi/research-hub-okawa) を更新します。植田個人の環境では共有済みの情報を [research-hub](https://github.com/uedakazushi/research-hub) に反映します。各保存の成否は別に確認します。
 
-Cloud Codexでの起動は [START_CODEX_ja.md](START_CODEX_ja.md)。研究の再開・停止はユーザーの現在の指示に従い、実行枠・権限・別タスクの稼働を文書だけから推定しません。
+研究の再開・停止はユーザーの現在の指示に従います。

@@ -6,35 +6,38 @@
 \usepackage{xurl}
 \title{nc-p3：現行研究方針と再開の入口}
 \author{}
-\date{2026年12月24日\quad 数学版2769・構成第6版}
+\date{2026年12月24日\quad 数学版2769・構成第7版}
 \begin{document}
 \maketitle
 
-\section{現在の実行状態と読む順序}
-\textbf{研究担当はCloud Codex単独。} 外部成果の受け入れは\path{AGENTS.md}に従う。
-正本は\path{research/STATE.json}、再開時は\path{START_CODEX_ja.md}の三コマンドから課題と直接入力を開く。
-\textbf{十七成分の全点AS判定・同型・周期・交叉}を優先。
-\path{GLOBAL-005} / \path{as4-component-complement}の四段階と総合検証は終了。
-検証範囲は\path{research/validation.json}を参照。
+\section{最重要研究課題}
+\textbf{全17既約成分のそれぞれについて、圏同値類と幾何的データの同型類との一対一対応を確立する。}
+主稿の成分被覆と添字保持同型の判定を基礎に、各成分の全AS点を対象とする。
+まず複素数上で、構造層・シフト・例外列を指定しない
+$\operatorname{qgr} A$ の共変な複素線形アーベル圏同値を考える。
+圏の定義に必要な条件と、剛性定理を使う際の右Noether性・整域性は適用域ごとに確かめる。
+導来同値は別に扱う。
 
-\noindent 二束は\path{research/pencil.tex}、純平方・負は\path{papers/elliptic-equivalences.tex}。
-Walshは\path{research/walsh-equivalences.md}で一区切り。
-反転は\path{papers/reflection.tex}。次は八点の印を外す。
+各成分で曲線、偏極、鉛筆、点配置などの幾何的データとその同型を定める。
+圏から補助的な表示に依存せずデータを復元し、許容されるデータから圏を構成する。
+標識を忘れた際の同一視を決定し、両方向の合成がそれぞれ同型・圏同値を除いて恒等となることを示す。
+一般点での対応と全域での対応を区別し、特殊点と成分の交叉で記述を照合する。
 
-\section{研究固有の目標と達成基準}
-標数零の代数閉体上の標準14641型の四次元quadratic Koszul左右AS正則
-indexed $\mathbb Z$-代数を、\textbf{添字保持同型}で完全分類する。
-一般対象にdomain・noetherian・PBW・CYを追加仮定せず、
-$qgr$同値、導来同値、添字移動の商、指定した周期構造の同型へ問題を置き換えない。
-完全分類を最上位目標とし、途中公表は行わない。
-完成には次を要する。
-\begin{enumerate}
-\item 全対象を覆う分類枝と所属条件、各枝の全パラメータのAS正則性の必要十分条件。
-\item 特殊値を含む枝内外の添字保持同型、重複、周期層の必要十分な記述。
-\item 必要な既約成分・次元・交差・特殊化の記述と、証明・依存・再現性の確認。
-\end{enumerate}
-未決定のAS条件を残す普遍方程式、有限次数を通る候補、一般点だけの分類を完成扱いしない。
-一様有限AS認識と、構成可能な既知領域への被覆の有限証明書を区別する。
+新しい幾何が見込める成分と、この対応の証明を妨げる問題に計算資源を集中する。
+算術・周期・局所構造の精密化は、対応やその基礎の検証に必要なものを優先する。
+再開時は\path{AGENTS.md}と\path{START_CODEX_ja.md}に従い、\path{GEOM-015}を参照。
+純平方・負は\path{papers/elliptic-equivalences.tex}、二束は\path{research/pencil.tex}、
+Walshは\path{research/walsh-equivalences.md}、反転は\path{papers/reflection.tex}。
+反転の二次式商と八点の問題は周囲の三次元圏の分類と区別する。
+
+\section{基礎となる添字付き分類の達成基準}
+主稿は標数零の代数閉体上の標準14641型の四次元quadratic Koszul左右AS正則
+indexed $\mathbb Z$-代数を\textbf{添字保持同型}で完全分類する。
+domain・noetherian・PBW・CYを追加仮定せず、特殊値を含む全対象の被覆・所属・AS判定、
+枝内外の同型・重複・周期、成分・次元・交叉・特殊化と証明の依存・再現性を検証する。
+有限次数の候補と全次数AS認識、構成可能な領域による被覆の有限証明書を区別する。
+途中公表は行わない。分類本体の実行状態は\path{research/STATE.json}、
+四段階と総合検証の範囲は\path{research/validation.json}を参照。
 
 \section{主要到達点と未解決の核心}
 \paragraph{全AS半安定性と純平方成分。}
@@ -49,21 +52,13 @@ $qgr$同値、導来同値、添字移動の商、指定した周期構造の同
 幾何学的依存の全量再監査は未了。
 
 \paragraph{大域被覆の還元。}
-有限Frobenius標準atlasの有限次数検査による減少開集合を$U_N$、
-全次数AS軌跡を$\mathcal K=\bigcap_N U_N$とする。
-構成可能な領域$D$について
-\[
- \mathcal K\subset D\quad\Longleftrightarrow\quad
- \text{ある }N\text{ について }U_N\subset D
-\]
-を証明した。AS軌跡自体の構成可能性は仮定しない。
-AS軌跡の既約成分は、幾何学的一般点がASである周囲atlasの成分から得られる。
-周期1点による成分被覆にも有限証明書への還元を与えたが、
-これだけでは一様な具体的検査次数は出ない。
-正本は\path{sections/global_component_coverage.tex}の
-\path{thm:constructible-cover-finite-certificate}、
-\path{prop:as-components-generic-points}、
-\path{cor:period-one-component-finite-certificate}である。
+標準atlasの有限次数検査域を$U_N$、全次数AS軌跡を$\mathcal K=\bigcap_N U_N$とする。
+構成可能な$D$に対し、$\mathcal K\subset D$と、ある$N$で$U_N\subset D$となることは同値。
+$\mathcal K$の構成可能性を仮定せず、幾何学的一般点と周期1点による被覆も扱う。
+一様な具体的検査次数はこの還元だけでは得られない。
+\path{sections/global_component_coverage.tex}の
+\path{thm:constructible-cover-finite-certificate}、\path{prop:as-components-generic-points}、
+\path{cor:period-one-component-finite-certificate}を参照。
 
 \paragraph{成分接続の実例と障害。}
 Walsh族を含む成分は射影表示次元75、一般商次元15で、一般点は安定なAS窓かつ最小周期4である。
@@ -77,14 +72,10 @@ Walsh三次元族の一般点は安定で周期2、AS軌道は閉。
 正本は上記大域被覆節と\path{sections/central_pbw_components.tex}であり、
 本文の証明と今回の独立点検・厳密計算の状態は\path{research/validation.json}で区別する。
 
-\paragraph{保持する分類資産。}
-一移動構造の有限四窓比較、孤立split・量子由来・中心PBW族の全gradedファイバー、
-位数12点と三角商の支持数3/2/1の全形式環・成分・認証済みAS域を保持する。
-支持数0では全初期イデアル、15被約形式枝、五大域成分とその交叉を決定した。
-実冪零根基は指数3で、12生成元・全生成元積・零化イデアルが既知であり、
-実socleは8次元、実付随素は22個である。
-局所証明は\path{sections/central_pbw_components.tex}、
-補足・出典は\path{research/notes/graded_image_fibers.tex}を参照。
+\paragraph{通常表示と局所分類。}
+一移動構造、孤立split・量子・中心PBW族の全gradedファイバー、
+位数12点と三角商の形式枝・認証域・冪零構造は
+\path{sections/central_pbw_components.tex}と\path{research/notes/graded_image_fibers.tex}を参照。
 
 \paragraph{到達点と検証範囲。}
 十七既約・七連結成分。全点の所属・添字保持同型・最小周期・交叉は
@@ -97,7 +88,7 @@ Walsh三次元族の一般点は安定で周期2、AS軌道は閉。
 有限Walshで次数9の純性、八文字跡曲線と付値二係数。全証明監査・形式化・査読・新規性未完。
 
 
-\section{優先する路線：全成分からas4系統への接続}
+\section{添字付き分類の検証とas4系統への接続}
 標準型の次数付き代数からの対応
 \[
  \Phi:[A]\longmapsto[\check A],\qquad \check A_{ij}=A_{j-i}
@@ -183,8 +174,7 @@ CP=Walshを同定し、固定as4の38終端の全indexed像を十七既知成分
 固定terminalの自己同型twistだけで全根を尽くすとは仮定せず、
 一般のtwisting systemとの比較と、任意の四周期構造への不要な制限の不在を確認する。
 具体操作は課題カードを正本とする。
-停滞時は障害を保存し、大域路線の別の命題へ進む。
-進捗は被覆義務、全母数認証、同型条件、未分類領域の縮小で評価する。
+停滞時は障害を残し、対応の証明に必要な別の命題へ進む。
 
 \section{資料の正本と検証}
 本文を持つ主原稿は\path{papers/nc-p3.tex}、部の構成は\path{papers/README.md}、
