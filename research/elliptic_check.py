@@ -217,6 +217,10 @@ def tate_frame():
         kappa.append(s.cancel((-dets[i][0,0]-sum(kappa[j]*dets[i-j][1,0]
                                                 for j in range(i)))/dets[0][1,0]))
     assert kappa == [4,-16,56,-160]
+    for i in range(order+1):
+        one = int(i==0)
+        assert plus[i].subs(d,1) == s.Matrix([[-one,kappa[i-1] if i else 0],[kappa[i],-one]])
+        assert minus[i].subs(d,1) == one*s.eye(2)
     for l in (1/d,-1/d):
         v = s.Matrix([1,l,p+D*r*l,r+p*l])
         assert s.cancel(v[3]-l*v[2]) == 0
@@ -497,6 +501,71 @@ def boundary_fibers():
     print("cycle and quantum fibers: 5/3/4/3; 19+4 and 11+2; both charts: OK")
 
 
+def collision_and_gram():
+    """Polarization collision, rank-one quotient and lifting with prescribed Gram."""
+    q, k, xi, eta = s.symbols("Q k xi eta")
+    a, b = (q*k*xi-1)*eta, k-xi
+    F = xi-eta-k*(1-q*xi*eta)
+    assert s.expand(a-b-F) == 0
+    T = ((xi+eta-k*(1+q*xi*eta))/F)**2
+    assert s.cancel(2*(T+1)/(T-1)-a/b-b/a) == 0
+    # Change of variables on the double cover at a smooth quadric.
+    U,V,h = s.symbols("U V h")
+    G = (h**2-1)/4
+    def cover(u,v,z):
+        f = 1-k*(u-v*G)
+        return u*v,(u-v*G)/f,(u+v*G)/f,z/f
+    Q,R,Z,S = cover(U,V,h)
+    assert all(s.cancel(x-y)==0 for x,y in zip(cover(-V*G,-U/G,-h),(Q,R,-Z,-S)))
+    assert s.cancel(Z**2-R**2-Q*(S**2-(1+k*R)**2)) == 0
+    # The four infinitesimal shears have simple obstruction at q^4=1.
+    z = s.symbols("z")
+    for d in (1,-1):
+        C = s.Matrix([[z**d,-z**(-d)],[z**(-d),-z**d]])
+        assert C.subs(z,1).rank()==1 and s.diff(C.det(),z).subs(z,1)==-4*d
+    # Sym^2 U / determinant and sl_2 have the same action.
+    A,B,C,r,u,v,w,z = s.symbols("A B C r u v w z")
+    P=s.Matrix([[u,v],[w,z]])
+    H=s.Matrix([[A,B/2],[B/2,C]])
+    J=s.Matrix([[0,-1],[1,0]])
+    f=H*J
+    p=s.Matrix([[0,0],[r,0]])
+    assert (P*H*P.T*J-P*f*P.adjugate()).applyfunc(s.expand)==s.zeros(2)
+    assert s.expand((p+f).det()-p.det()-f.det()-r*A)==0
+    assert s.expand(4*f.det()-4*A*C+B**2)==0
+    a,b,c,t = s.symbols("a b c t")
+    L = s.Matrix([[1,t],[a/2,b-t*a/2],[0,s.sqrt(c-2*t*b+t**2*a)]])
+    B0=s.Matrix([[0,1,0],[1,0,0],[0,0,1]])
+    assert (L.T*B0*L-s.Matrix([[a,b],[b,c]])).applyfunc(s.expand)==s.zeros(2)
+    # The four invariant monomials (eta^2,zeta)^t (Y^2,XZ).
+    powers = s.Matrix([[2,2,0,0],[0,0,1,1],[2,0,2,0],[0,1,0,1]])
+    assert powers.rank()==3 and powers*s.Matrix([1,-1,-1,1])==s.zeros(4,1)
+    assert s.Matrix([[1,2,-1,-2]])*powers==s.zeros(1,4)
+    for i,j,k,m in product(range(1,5),repeat=4):
+        # Input orders of eta, zeta, Y and XZ; twice the bounds are integral.
+        low,high = max(-2*i,-j),min(2*k,m)
+        assert low<high
+        gram=(2*i+low,j+low)
+        ends=(2*k-high,m-high)
+        assert min(gram)==min(ends)==0
+        val=[2*i+2*k,2*i+m,j+2*k,j+m]
+        assert min(val)==high-low
+        assert [v-min(val) for v in val]==[a+b for a in gram for b in ends]
+        for r2 in (low,s.Rational(low+high,2),high):
+            assert min(2*i+r2,j+r2,2*k-r2,m-r2)>=0
+            assert (min(2*i+r2,j+r2)==0)==(r2==low)
+            assert (min(2*k-r2,m-r2)==0)==(r2==high)
+    # Vertical degree recurrence and the cokernel of the n-gon intersection form.
+    assert [sum((-1)**j*s.binomial(4,j) for j in range(i+1))
+            for i in range(4)]==[1,-3,3,-1]
+    for n in range(3,25):
+        for i in range(n):
+            assert ((i-1)%n-2*i+(i+1)%n)%n==0
+        for m in range(1,n):
+            assert (n-m)%n!=0
+    print("collision, sl2, Gram lifts, 256 valuation patterns and n-gons: OK")
+
+
 def isolated():
     z = frame.z
     E = frame.evaluation().subs(frame.sample).applyfunc(s.expand)
@@ -523,6 +592,7 @@ if __name__ == "__main__":
     infinity_node()
     cycle_cut()
     boundary_fibers()
+    collision_and_gram()
     isolated()
     for side in (False, True):
         graph(side)
