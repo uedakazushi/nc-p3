@@ -101,7 +101,7 @@ def _adapt(edge, a, b, domain, eigenvalues):
     return _tensor(l.inv(), r.inv())*_dm(edge, domain)
 
 
-def _mixed_spaces(edge, lie):
+def _mixed_frames(lie):
     (a, b), (c, d) = lie
     # Each of the three possible joint-weight collisions excludes at most one n.
     for n in range(4):
@@ -119,9 +119,14 @@ def _mixed_spaces(edge, lie):
             continue
         domain, root = _quadratic(delta)
         mu = domain.convert(-p.nth(1)/2)
-        return _adapt(edge, x, y, domain,
-                      [(mu+root, 1), (mu-root, 1), (domain.convert(rho), 2)])
+        eigen = [(mu+root, 1), (mu-root, 1), (domain.convert(rho), 2)]
+        return _columns(_dm(x, domain), eigen), _columns(_dm(y, domain), eigen)
     raise Outside('No mixed flip weight pattern')
+
+
+def _mixed_spaces(edge, lie):
+    l, r = _mixed_frames(lie)
+    return _tensor(l.inv(), r.inv())*_dm(edge, l.domain)
 
 
 def _rows(m, rows):
@@ -150,7 +155,7 @@ def _pivot(edge, rows):
     raise Outside('Missing pure relation')
 
 
-def _mixed(a):
+def _mixed_data(a):
     domain = a.domain
     yy = [10, 11, 14, 15]
     m = _normalize(a, [1, 2, 3, 6, 7, _pivot(a, yy)])
@@ -163,11 +168,17 @@ def _mixed(a):
     p = -m[4, 0].element
     f, g = -_rows(m, [8, 12])[:, 1:3], -_rows(m, [9, 13])[:, 3:5]
     require(p and f.det() and g.det(), 'Singular mixed rewriting')
-    n = _pure(m, yy, 5)*g.transpose()
+    n0 = _pure(m, yy, 5)
+    n = n0*g.transpose()
     a = (f*g.inv()).scalarmul(domain.one/p)
     require(not _trace(a) and _same(n, n.transpose()) and _same(a*n, n*a.transpose()),
             'The two lines are incompatible with the pure plane')
-    q = -a.det()
+    return p, f, g, n0, a
+
+
+def _mixed(m):
+    domain = m.domain
+    q = -_mixed_data(m)[-1].det()
     return key('mixed', _number(domain, -q-domain.one/q))
 
 

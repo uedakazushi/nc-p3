@@ -4,6 +4,7 @@
 ここでは [全忘却ファイバー](../../sections/mixed_bell_shifts.tex) の三行を扱う。
 
 ## 対角型
+
 有理数上の六関係の構成、同型判定、二枠と一枠での証拠行列、逆計算ができる。
 [三成分の逆計算](split-inverse.md)は幾何学的な添字付き同型類を求めるときに使う。
 
@@ -89,3 +90,51 @@ PY
 
 最後に `-2 1/5 7` と `2 3 5` が出る。ここでの `identify` は二行のどちらかを復元する。
 いずれでもなければ `Outside` を送出する。
+
+## 添字付き形式と通常表示を与える全極小体
+
+[添字付き形式の主稿](../../sections/mixed_indexed.tex)では
+一辺の左右を独立に取り替えられる。入力は有理数上の任意の二枠の六関係。
+単独文字の二直線が個別に有理なら `Diagonal`、それ以外は
+`Nonsplit(m, delta, a, b)` に戻る。`identify` の二つの出力は、その表示と、
+表示から入力への左右の行列の対である。
+
+```sh
+python3 computations/verify_mixed_indexed.py
+```
+
+一般の根と両例外の三通りの恒等式、七つの非分裂形式の三辺の重なり、
+AS判定と各極小体の一移動、さらに五つの有理な通常表示からの忘却を検証する。
+二次体上での確認では体を固定し、二行列の可逆性と変換した六列との合併階数を調べる。
+
+`Nonsplit` の第二引数は二本の直線の順序体を定める平方類を指定する。
+表示の式には $m\ne\pm2$ なら $\Delta=m^2-4$、例外では符号を含めて
+平方因子を除いた整数を使う。$a,b$ はこの規約での純式の係数であり、既定値は $0,1$。
+判別式の平方類と `norm` の平方類は別のデータである。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+from mixed_forms import carries
+from mixed_indexed import Nonsplit, fields, isomorphism, ordinary, shifts
+from verify_mixed_indexed import over_field
+
+x = Nonsplit(-2, 2, 1, 3)
+print(fields(x))
+assert ordinary(x.edge()) is None
+assert isomorphism(x.edge(), x.translate(1).edge()) is None
+g = x.two_step()
+assert carries(x.edge(), x.translate(2).edge(), g, g)
+for d, (graded, pair) in shifts(x.edge()).items():
+    over_field(x.edge(), graded, pair, d)
+    left, right = pair
+    first = right*left.inv()
+    print(d, first.det().simplify())
+PY
+```
+
+この例で一移動を持つ極小体は $\mathbb Q(\sqrt{-2})$ と
+$\mathbb Q(\sqrt2)$。`fields` は平方根の中身を `(-2, 2)` と返す。
+有理数上に一移動があれば `(1,)` となる。`shifts` が返す各行列対を
+$L,R$ としたとき $RL^{-1}$ が一移動の最初の行列。
+`translate(i)` は非分裂表示の辺を整数 $i$ だけ移したもので、
+`two_step()` はその全位置で共通に使える二移動の行列である。

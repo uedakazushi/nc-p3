@@ -1,0 +1,257 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{片側反転で添字付き形式を固定したときの最小周期}
+\label{sec:mixed-indexed}
+
+\begin{theorem}[二本の直線が分裂しない形式]\label{thm:mixed-indexed-forms}
+標数零の体 $k$ で片側反転の母数 $m\in k$ と
+定理\ref{thm:split-ordering-field}の平方類 $[\Delta]$ を固定する。
+分裂時は命題\ref{prop:mixed-graded-forget}を用いる。
+非分裂時は $E=k(h),\ h^2=\Delta$ とし、共役を横棒で表す。
+$m\ne\pm2$ では $\Delta=m^2-4$、他の二点では平方類の代表を一つ選ぶ。
+次の表の $q,w,d$ を用いる。
+\[
+\begin{array}{c|ccc}
+ m&q&w&d\\ \hline
+ m\ne\pm2&(-m+h)/2&1+q&1/(2-m)\\
+ -2&1&1&1\\
+ 2&-1&h&-1/\Delta
+\end{array}
+\qquad C=\begin{pmatrix}0&1\\d&0\end{pmatrix}.
+\]
+このとき全ての添字付き $k$ 同型類の完全不変量は
+\[
+       \chi\in N_{L/k}(L^\times)/k^{\times2},
+       \qquad L=k[v]/(v^2-d)
+\]
+である。ただし $m=-2$ だけは $\chi$ と $[-1]\chi$ を同一視する。
+
+実際 $a,b\in k,\ b^2-da^2\ne0$ を取り
+\[
+  B=\begin{pmatrix}a&b\\b&da\end{pmatrix},\qquad
+  \chi=[-\det B],\qquad
+  t=\begin{cases}
+     I+wC & (q\ne1),\\
+     (I+C)/2+h(I-C)/2 &(q=1)
+     \end{cases}
+\]
+とする。左で $x=e_0+h e_3,\ z=e_0-h e_3$、右でも同じ式で $x',z'$ を取り、
+残りの二平面に $k$ 基底を取る。
+定理\ref{thm:split-inverse}の証明の六関係で
+\[
+                p=1,\qquad T_x=t,\qquad T_z=\bar t,\qquad N_0=B
+\]
+とすればよい。これは $k$ 上の関係空間を与える。
+\end{theorem}
+
+\begin{proof}[共役を保つ標準化]
+最初に任意の $k$ 形式を取る。定理\ref{thm:split-inverse}の記号で
+$x,z$ および $x',z'$ はそれぞれ共役な生成元を使い、
+純式 $N_0$ は $k$ 上で取る。
+すると $T_z=\overline{T_x},\ p\bar p=1$ である。
+$s/\bar s=p$ となる $s$ は $p\ne-1$ なら $1+p$、他は $h$ でよい。
+右の生成元を $s x',\bar s z'$ に替えると $p=1$ になり、
+$T_x,T_z$ はそれぞれ $s,\bar s$ で割られる。
+
+このとき
+\[
+  A=T_xT_z^{-1},\quad N=N_0 T_z^{\mathsf t},\qquad
+  \bar A=A^{-1},\quad \bar N=AN,\quad A^2=qI .
+\]
+実際 $\bar N=NA^{\mathsf t}=AN$ であり、
+$q=-\det A$ の共役は $1/q$ である。
+二根が相異なれば順序を選んで $q$ を表の値とする。
+$w/\bar w=q,\ q/w^2=d$ なので $A/w$ は $k$ 行列で二乗が $dI$ となる。
+跡が零なので左の平面の基底を取り直して $A=wC$ にできる。
+
+$t$ は可逆で $t=A\bar t$ を満たす。
+実際 $q\ne1$ なら $\det(I+A)=1-q$ であり、$q=1$ なら
+$C$ の固有値 $1,-1$ に対応して $t$ は $1,h$ を掛ける。
+右の平面の新基底を旧基底で表した列を並べて
+$Q=T_z^{-1}\bar t$ とする。共役は $T_x^{-1}t=Q$ だからこれは $k$ 上の操作である。
+これで $T_x,T_z$ は定理の形となり、純式の新しい行列は
+\[
+        N_0 Q^{-\mathsf t}=N\bar t^{-\mathsf t}.
+\]
+$N=N^{\mathsf t},\ CN=NC^{\mathsf t}$ であり $\bar t$ は $C$ の多項式なので、
+この行列も対称で同じ交換関係を満たす。従って $B$ の形である。
+
+逆に定理の六関係は共役で保たれる。
+具体的には $t=t_0+h t_1$ とし、右の平面の係数列を $y$ と書けば、
+単独文字の純式は $e_0e'_3-e_3e'_0$、混合式は
+\[
+   e_0 y=(t_0 y)e'_0+\Delta(t_1 y)e'_3,\qquad
+   e_3 y=(t_1 y)e'_0+(t_0 y)e'_3
+\]
+である。$C B=B C^{\mathsf t}$ から逆計算の全条件が従う。
+従って幾何学的には母数 $m$ の一辺であり、
+定理\ref{thm:universal-edge-extension}により添字付き同型は一辺で判定できる。
+ここでは同定理をまず代数閉包で使う。一辺を合わせる二つの $k$ 行列を固定すると、
+全位置での射影延長は一意なので各射影行列がGalois不変である。
+非零成分を一つ1にすれば $k$ 行列を取れ、各位置の倍率は独立に選べる。
+この議論は命題\ref{prop:mixed-graded-forget}の分裂時にも適用される。
+また各辺から $k$ 上の全次数の表示を作れることは以下で直接示す。
+\end{proof}
+
+\begin{proof}[残る自由度]
+順序を保つ変更で、二組の生成元の倍率をそれぞれ
+$\alpha,\bar\alpha$ と $\beta,\bar\beta$ とする。
+$p=1$ を保つために $\alpha/\beta\in k^\times$ である。
+左の平面の変更は $C$ を保つため $k[C]^\times$ に属し、
+右の平面の変更は $T_z=\bar t$ を保つため同じ行列の定数倍となる。
+逆に両平面に同じ $k[C]^\times$ の元を作用させてよい。
+従って $B$ はこの群による合同と定数倍で割る。
+定理\ref{thm:mixed-graded-roots}のノルムの計算で $q$ を $d$ に替えれば、
+順序を付けた完全不変量が $\chi$ であると分かる。
+
+$m\ne\pm2$ では $q$ を指定して順序を固定した。
+$m=-2$ では二組を同時に入れ替え、右の平面の基底を $C$ で変えれば
+$t,\bar t$ の順序が戻る。純式は $B C^{\mathsf t}$ となり、平方類には $[-1]$ が掛かる。
+$m=2$ では入れ替えて両平面を $\operatorname{diag}(1,-1)$ で変えると元の順序に戻り、
+平方類は変わらない。これで全てである。
+\end{proof}
+
+\begin{proof}[全位置の構成]
+非分裂時のまま
+\[
+ W=
+ \begin{cases}
+ I+2C &(m\ne\pm2),\\
+ (I+C)/2+\Delta(I-C)/2 &(m=-2),\\
+ C &(m=2)
+ \end{cases}
+\]
+と置く。$\bar t^2$ は順に $1+1/q,1,-2h$ を $W$ に掛けた行列である。
+各位置に同じ四文字を用い、辺 $i$ で前定理の $B$ だけを
+\[
+                       B_i=W^{-i}B\qquad (i\in\mathbb Z)
+\]
+に替える。これが実際に指定した一辺の補完を与えることを確認する。
+
+$E$ 上で $p=1,\ T_x=A=wC,\ T_z=I,\ N_0=B\bar t^{\mathsf t}$ の
+一定な辺を考える。$P=\operatorname{diag}(w,1)$ とすれば
+$P^{-1}AP=\left(\begin{smallmatrix}0&1\\q&0\end{smallmatrix}\right)$ であり、
+両位置の平面を $P$ で取り替えると純式は対称でこの行列と転置を介して交換する。
+従って定理\ref{thm:mixed-graded-roots}で $\lambda=1/q,\ \mu=1$ とした通常表示である。
+この一定な表示から位置 $i$ の平面に $\bar t^{-i}$ を作用させ、
+単独文字には恒等を作用させる。
+$t\bar t^{-i-1}=\bar t^{-i}A$ により混合式は所望の形であり、純式は
+\[
+ \bar t^{-i} B\bar t^{\mathsf t}(\bar t^{-i-1})^{\mathsf t}
+                    =\bar t^{-2i}B
+\]
+となる。これは $B_i$ の倍率である。よって全次数で標準正則な表示が得られ、
+元の辺からの一意性は定理\ref{thm:universal-edge-extension}による。
+
+全位置で平面に $W^{-1}$ を、単独文字に恒等を施せば二移動になる。
+\end{proof}
+
+\begin{theorem}[一移動を与える全拡大体]\label{thm:mixed-indexed-period}
+片側反転の添字付き $k$ 形式を一つ固定する。どの拡大体 $F/k$ に対しても、
+$F$ 上で一移動を持つ必要十分条件は
+\[
+       \Delta\in F^{\times2}
+       \quad\text{または}\quad
+       \bigl(m=-2\ \text{かつ}\ -\Delta\in F^{\times2}\bigr)
+\]
+である。条件が成り立たなければ $F$ 上の最小周期は2である。
+非分裂時、前定理の表示で一移動分だけ添字を替えると
+$\chi$ は $[\Delta]\chi$ に移る。
+
+従って固定した代数閉包の中で、通常表示を与える極小な体は
+$k(\sqrt\Delta)$ と、$m=-2$ のときに加える $k(\sqrt{-\Delta})$ のうち、
+包含に関して極小のもので尽きる。例えば $k=\mathbb Q,\ m=-2,\ \Delta=2$
+なら二つの異なる二次体が極小であり、最小の体はない。
+\end{theorem}
+
+\begin{proof}
+分裂時は命題\ref{prop:mixed-graded-forget}による。非分裂時にも
+定理\ref{thm:mixed-indexed-forms}の構成で二移動がある。
+そこで用いた $\det W$ は順に
+\[
+            \frac{m+2}{m-2},\qquad \Delta,\qquad 1/\Delta
+\]
+で、いずれも平方類は $[\Delta]$ である。従って隣り合う二辺の添字付き類が
+一致する条件は前定理より $[\Delta]=[1]$ または $m=-2$ で $[\Delta]=[-1]$
+となることである。この議論を $F$ 上で行えば主張を得る。
+\end{proof}
+
+\begin{corollary}[二つの型からの忘却と証拠行列]\label{cor:mixed-indexed-fiber}
+固定した添字付き形式の上の通常類は次で尽きる。
+\begin{enumerate}
+\item $dS$ 型は分裂時に限り、命題\ref{prop:mixed-graded-forget}の通りである。
+\item $m=-2$ での $dPS$ 型は $[\Delta]=[-1]$ のときに限る。
+定理\ref{thm:mixed-exchange-forms}の全ての許された $\lambda$ について、
+$\iota^2=-1$ が $k$ 内で解ければ分裂時の $\chi=[-\iota c]$、
+解けなければ $\Delta=-1$ を選んで非分裂時の $\chi=[-c]$ に対応する。
+\item $m=2$ での $dPS$ 型は分裂時に限り、
+全ての $\lambda\in k^\times$ について $\chi=[r]$ に対応する。
+\end{enumerate}
+特に許された型ごとに、これらの平方類を全て実現する。
+\end{corollary}
+
+\begin{proof}
+第一項は既に示した。第二項で交換型の文字を $X,Y,T,Z$ として
+\[
+   x=X-\iota Z,\quad z=X+\iota Z,\qquad x'=z,\quad z'=x,
+   \qquad u_\pm=p\pm\iota u
+\]
+と置く。単独文字の純式は $u_+ x^2+u_- z^2$ の倍率であり、
+混合式と平面の純式から
+\[
+ T_x=u_-\operatorname{diag}(1,-\iota),\qquad
+ T_z=u_+\operatorname{diag}(1,\iota),\qquad N_0=\operatorname{diag}(1,c)
+\]
+を得る。$A=\operatorname{diag}(-1,1)$ である。
+従ってこれらは内在的な二直線で、順序体は $k(\iota)$ である。
+分裂時には $-\det(N_0 T_z^{\mathsf t})$ から主張を得る。
+非分裂時には $h=\iota$ とし、$x',z'$ をそれぞれ
+$\iota u_-,-\iota u_+$ 倍すれば単独文字の係数は1、
+混合行列は $-t,-\bar t$ となる。ここで $C$ は対角基底で書いている。
+右平面を $-I$ で変えて $B=-N_0$ を得る。
+両平面で同じ基底変更をしても行列式は平方倍しか変わらない。
+
+第三項では $x=X,\ z=Z,\ x'=Z,\ z'=X$ で二直線が分裂している。
+交換型の行列を $C_0$、その $1/\lambda$ を $d_0$ とすると、
+\[
+ T_x=d_0 C_0,\qquad T_z=C_0J/(2r),\qquad
+ A=-J,\qquad N=(I+J)T_z^{\mathsf t}.
+\]
+実際、単独文字の係数は $-2d_0r$、$C_0J$ は対称である。
+$-\det N=1/r$ なので平方類は $[r]$ である。
+以上の二点で可能な通常形式の範囲は定理\ref{thm:mixed-exchange-forms}による。
+\end{proof}
+
+\begin{proof}[極小な二次体での具体的な比較]
+定理\ref{thm:mixed-indexed-forms}の表示から出発する。
+$h^2=\Delta$ の体では、対角型の
+$\lambda=\mu=1$ の表示からこの辺へ写す。
+$P=\operatorname{diag}(w,1),\ Q=\bar t^{-1}P$ を平面の左右の行列、
+単独文字の左右の像を $(x,z)$ と $(q x',z')$ とし、
+対角型の平面の純式を $P^{-1}B Q^{-\mathsf t}$ とすればよい。
+実際 $t Q=P\left(\begin{smallmatrix}0&1\\q&0\end{smallmatrix}\right)$、
+$\bar t Q=P$ である。
+
+$m=-2,\ s^2=-\Delta$ なら、今度は辺から交換型の
+$(p,u)=(1,0)$ へ写す。左右の行列を、単独文字 $e_0,e_3$ と平面に分けて
+\[
+ \begin{array}{c|cc}
+ &\text{左}&\text{右}\\\hline
+ \text{単独文字}&
+ \operatorname{diag}(1,-1/s)&\begin{pmatrix}0&1/s\\-1&0\end{pmatrix}\\[2pt]
+ \text{平面}&P_0=\begin{pmatrix}1&-1\\1&1\end{pmatrix}
+      &Q_0=-\operatorname{diag}(s,1)P_0
+ \end{array}
+\]
+とする。$P_0 C=\operatorname{diag}(-1,1)P_0$ なので、
+$h$ も添加すれば $x,z$ は上の証明の二直線に $\iota=h/s$ で移り、
+$x',z'$ はそれぞれ $\iota z,-\iota x$ に移る。
+従って混合式も一致する。純式は
+$P_0B Q_0^{\mathsf t}=-2\operatorname{diag}(s(a-b),a+b)$ だから
+$c=(a+b)/(s(a-b))$ でよい。
+この二行列は $h$ を含まず $s$ の体で定義される。
+
+一般の有理入力をこの表示へ戻す計算と、極小な各体での比較行列は
+\path{computations/mixed_indexed.py} に実装した。
+\path{computations/verify_mixed_indexed.py} では
+三辺からの重なりとAS判定、二移動、一移動の各体での六関係を検査する。
+\end{proof}
