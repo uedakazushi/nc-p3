@@ -1,0 +1,203 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{巡回五次で枠を外したときの最小次数}
+
+命題\ref{prop:edge-cyclic-fields}の族で、二枠の同定を要求しない
+通常表示の実現を考える。実現とは、体を拡大すれば指定された幾何的な
+graded同型類となる次数付き代数を与えることである。
+以下 $s\in\mathbb Q^\times,\ s\ne1$ とする。$s=0$ は同命題で既に
+全ての類が各々の剰余体上で実現している。
+
+\begin{proposition}[有理な枠の変更と残る一類]\label{prop:cyclic-rational-frame}
+補題\ref{lem:cyclic-five-frame}の順序で二次式の係数を
+\[
+     q_i=x_i^2-t_i x_{i+2}x_{i+3},\qquad (t_i)=(s,s,1/s,1)
+\]
+とした六関係を $R$ とする。これは元の母数 $s$ と幾何的に同型である。
+$\zeta$ を原始五乗根とし、
+\[
+ H=\operatorname{diag}(\zeta,\zeta^2,\zeta^4,\zeta^3),
+ \qquad (Px)_i=s^{[i=1]}x_{i+1}
+\]
+とすれば、$H,P$ はともに $R$ を保ち、$P^4=sI,\ PHP^{-1}=H^2$ である。
+$P^j,\ 0\le j<4$ による通常表示は有理である。
+$G_s=F_{20}$ なら残るのは $H$ による一類だけであり、
+二つの $S_5$ の場合にも $H$ は五巡回の類を与える。
+\end{proposition}
+\begin{proof}
+$\rho^5=s$ とすると元の二次式の $x$ を
+$D x,\ D=\operatorname{diag}(1,\rho,\rho^3,\rho^2)$ で置き換え、
+平方の係数を1に戻せばよい。
+命題\ref{prop:edge-cyclic-fields}の $M$ は $D^{-1}MD=\rho^{-2}P$ を満たし、
+$H$ は変わらない。従って表示した恒等式を得る。
+命題\ref{prop:edge-odd-lifts}での $(1\otimes P^{-j})R$ は有理である。
+定理\ref{thm:cyclic-five-classes}より $F_{20}$ ではこの四類と
+非自明な平行移動の一類で尽きる。$S_5$ では $P,P^3$ は同じ四巡回の類で、
+$P^2$ は二重互換である。
+\end{proof}
+
+\begin{theorem}[平行移動の降下とノルム]\label{thm:cyclic-translation-norm}
+前命題の $H$ の類を考える。標数零の体 $k$ で
+$e=[k(\zeta):k]$ と置く。この類が $k$ 上で実現するための必要十分条件は
+\[
+                  s\in N_{k(\zeta)/k}\big(k(\zeta)^\times\big)
+\]
+である。これは $G_s$ が $S_5$ となる例外でも成り立つ。
+\end{theorem}
+\begin{proof}
+$\gamma$ を $k$ の絶対Galois群の元として
+$\gamma(\zeta)=\zeta^{2^{j_\gamma}}$、$0\le j_\gamma<4$ と書く。
+$H$ の中心化群は両方の群で $\langle H\rangle$ である。
+従って $\gamma H$ から $H$ への同型は命題\ref{prop:edge-odd-lifts}と
+前命題により、一次部分が次の形のもので尽きる。
+\[
+             A_\gamma=\lambda_\gamma H^{a_\gamma}P^{-j_\gamma}.
+\]
+ここで $\lambda_\gamma$ はスカラーである。$k$ 上の実現から得る半線型作用には
+$A_\gamma\gamma(A_\eta)=A_{\gamma\eta}$ が必要である。
+$P^{-j_\gamma}\gamma(H)P^{j_\gamma}=H$ は行列の等式なので
+$a$ は $\mathbb Z/5$ への準同型となり、
+\[
+    \lambda_\gamma\gamma(\lambda_\eta)=
+       \lambda_{\gamma\eta}s^{\lfloor(j_\gamma+j_\eta)/4\rfloor}.
+\]
+有限Galois拡大内で計算してよい。$k(\zeta)$ を固定する部分群上で
+$\lambda$ は乗法的な1コサイクルである。従って同型の全体倍率を一つ変え、
+この部分群上で1にできる。実際、部分群上の和
+$\sum_\eta\lambda_\eta\eta(x)$ は体の相異なる埋込みの一次独立性により
+ある $x$ で非零となり、その元と共役との比が所要の倍率を与える。
+すると上の式の左右で部分群の元を掛けることにより、
+$\lambda$ は $k(\zeta)$ に値を取り、商群だけで定まる。
+$e>1$ のとき $j=4/e$ の生成元を $e$ 回掛ければ
+$\lambda$ のその値のノルムが $s$ となる。$e=1$ の条件は自明である。
+
+逆に $e>1$ とし、$\sigma$ をこの生成元、$\alpha$ をノルム $s$ の元とする。
+$\alpha P^{-4/e}\sigma$ は通常の六関係 $(1\otimes H^{-1})R$ を保つ半線型作用で、
+$e$ 乗が恒等である。この作用を $T$ とすると、$\sum_{j=0}^{e-1} T^j v$
+の全体は固定ベクトルであり、拡大体上で全空間を張る。
+実際これらを消す線型形式に対し、$v$ を全てのスカラー倍に替えて
+再び埋込みの一次独立性を使えば、恒等成分も零になる。
+固定基底での六関係の行階段形が $k$ に降りる。$e=1$ なら $H$ 自身が使える。
+\end{proof}
+
+\begin{lemma}[有理ノルムの判定]\label{lem:cyclic-fifth-norms}
+$L=\mathbb Q(\zeta)$、$K=\mathbb Q(\sqrt5)$ とする。素数 $p\ne5$ に対して
+$f_p$ を $p$ の5を法とする位数とし、$f_5=1$ とする。
+$s$ が $L$ からのノルムである条件は $s>0$ かつ
+全ての $p$ で $f_p\mid v_p(s)$ である。
+$K$ からのノルムである条件は $f_p=4$ となる全ての $p$ で
+$v_p(s)$ が偶数であることだけである。
+\end{lemma}
+\begin{proof}
+$\mathbb Z[\zeta]$ は絶対ノルムでEuclid整域である。
+実際、$\sum_{i=0}^4 c_i\zeta^i,\ c_i\in\mathbb Q$ に対し、
+$c_i+u$ に最も近い整数を $n_i$ とし $x_i=c_i+u-n_i$ と置く。
+$-1/2\le u\le1/2$ で平均すれば $\sum_i x_i^2$ の平均は $5/12$ である。
+この値以下となる $u$ を取る。$\sum_i\zeta^i=0$ なので
+差の四つの共役について
+\[
+ \sum_{j=1}^4 \left|\sum_{i=0}^4 x_i\zeta^{ij}\right|^2
+      =5\sum_i x_i^2-\left(\sum_i x_i\right)^2\le25/12<4 .
+\]
+相加相乗平均から差のノルムは1未満である。
+$\mathbb Z[\epsilon],\ \epsilon=(1+\sqrt5)/2$ でも二係数を丸めれば
+$|x^2+xy-y^2|\le3/4$ で同じことが成り立つ。
+
+前者で $p\ne5$ の剰余次数は原始五乗根を含む有限体の最小次数 $f_p$、
+後者では反転を同一視するので $p^j\equiv\pm1\bmod5$ となる最小の正整数 $j$ である。
+実際 $\epsilon=1+\zeta+\zeta^{-1}$ で符号を選べる。
+$p=5$ では両方で剰余次数1である。
+従って各素イデアルの生成元の絶対ノルムは $p$ のその次数乗となる。
+分数での素因数分解により主張を得る。
+符号については $L$ は総虚で、$K$ では $\epsilon$ のノルムが $-1$ である。
+\end{proof}
+
+\begin{theorem}[平行移動の最小実現次数]\label{thm:cyclic-minimum-degree}
+$H$ による通常表示を枠を外して実現できる有理数体の有限拡大の最小次数は
+\[
+ m=\operatorname{lcm}\left(
+     \begin{cases}1&s>0,\\2&s<0,\end{cases}
+     \quad \frac{f_p}{\gcd(f_p,v_p(s))}\ \ (p\mid \operatorname{num}(s)
+                                      \operatorname{den}(s))\right)
+\]
+である。実現できる全ての拡大の次数は $m$ の倍数である。
+従って $G_s=F_{20}$ では全通常表示の最小実現次数が決まった。
+\end{theorem}
+\begin{proof}
+実現体を $k$ とする。定理\ref{thm:cyclic-translation-norm}で得たノルムを
+さらに $\mathbb Q$ に下ろすと、推移性から
+$s^{[k:\mathbb Q]}\in N_{L/\mathbb Q}L^\times$ である。
+補題\ref{lem:cyclic-fifth-norms}で下界を得る。
+$m=1$ は同じ補題から十分で、$m=4$ なら $L$ を取ればよい。
+
+$m=2$ とする。このとき $s=N_{K/\mathbb Q} u,\ u\in K^\times$ と書ける。
+$\xi=\zeta^2-\zeta^{-2},\ \beta=\xi^2=(-5+\sqrt5)/2$ として、
+$L=K(\xi)$ である。次の値の $\sqrt5$ の係数を零にする。
+\[
+       D=\beta X^2+uY^2-\beta u Z^2,\qquad X,Y,Z\in K .
+\]
+得られる有理六変数の二次形式は非退化不定値である。
+実際、係数 $a+b\sqrt5$ の一項から得る対称行列は
+$\left(\begin{smallmatrix} b&a\\ a&5b\end{smallmatrix}\right)$ で、
+行列式は係数のノルムの負、第一項では $-5$ である。
+
+この形式が非自明零点を持つことはMeyerの定理である。
+ここで必要な場合の局所条件を明記する。
+実数上では不定値であり、各素数で対角化して各係数の付値を0または1とする。
+奇素数では同じ付値の三変数に限れば、共通因子を除いた剰余体上で非自明零点がある。
+実際、第三変数を1とし二つの平方の値の集合を移して交わらせると、
+各集合が剰余体の半分より大きい。これは滑らかな点で持ち上がる。
+素数2では必要なら全体を2倍して平方因子を除き、単元係数を三つ以上にする。
+単元二つの和が4の倍数ならその二変数を1とする。
+そうでなければ二単元と付値1の一項、付値1がなければ四単元を選ぶ。
+いずれも和が4の倍数で、余った単元の変数を0か2にして8の倍数にできる。
+奇数の変数一つを $2^{h-1}$ だけ変える操作で、$h\ge3$ について
+法 $2^h$ の解を法 $2^{h+1}$ に持ち上げられる。
+従ってHasse--Minkowskiの定理から非自明な有理解を得る。
+
+この解では $Y^2-\beta Z^2\ne0$ である。
+実際、両方零なら $\beta X^2$ は有理であり、
+$N_{K/\mathbb Q}\beta=5$ に反する。
+$D$ が $K$ の平方なら、零の場合も含めて
+\[
+             \alpha=\frac{\sqrt D+\xi X}{Y+\xi Z}
+\]
+の $L/K$ に関するノルムは $u$ となる。
+すると $s$ は $L$ からのノルムで $m=1$ となり矛盾する。
+よって $k=\mathbb Q(\sqrt D)$ は $L$ と交わりが有理数体の二次体である。
+上の $\alpha$ を $Lk$ で読むと $N_{Lk/Kk}\alpha=u$ で、
+$N_{Lk/k}\alpha=s$ となる。これで十分性が従う。
+\end{proof}
+
+\begin{proposition}[ノルム解から六関係を作る]\label{prop:cyclic-norm-model}
+$m=1,2$ で上の実現体 $k$ とノルム解 $\alpha$ を取り、
+$\sigma(\zeta)=\zeta^2,\ \alpha_j=\sigma^j(\alpha)$ と置く。
+$\ell=\sum_{a=0}^3\zeta^a x_a$ とする。
+\[
+      \ell^2-\frac{\alpha_0^2\alpha_1^2\alpha_2}{s}
+                               \sigma^2(\ell)\sigma^3(\ell)
+\]
+を $1,\zeta,\zeta^2,\zeta^3$ で展開した四つの二次式の対称テンソル内の
+消去空間を $R'$ とする。$\zeta$ の乗法行列を同じ基底で $J$ とすると、
+$(1\otimes J^{-1})R'$ が所要の六関係を与える。
+\end{proposition}
+\begin{proof}
+$k$ と $L$ は一次独立性を保つので、$\zeta$ は $k$ 上でも次数4である。
+$B$ を第 $j$ 行が $b_j\sigma^j(\ell)$ の係数となる行列とし、
+\[
+      (b_0,b_1,b_2,b_3)=
+      (1,\alpha_0,\alpha_0\alpha_1/s,\alpha_0\alpha_1\alpha_2/s)
+\]
+と置く。Vandermonde行列の非零な行倍率変更なので可逆であり、
+$\alpha P^{-1}\sigma(B)=B,\ HB=BJ$ である。
+$q_j(Bx)/b_j^2$ は表示した式の $\sigma^j$ による共役に等しい。
+従ってこれらと基底展開した四式は拡大体上で同じ空間を張り、
+$R'=(B^{-1}\otimes B^{-1})R$ となる。主張は $HB=BJ$ から従う。
+\end{proof}
+
+\path{computations/cyclic_unmarked.py} では
+二つのEuclid整域で素数と剰余因子の最大公約元を取り、必要なノルム解を構成する。
+六変数の等式は三つの二変数の値を記録して和を照合し、
+整数の探索範囲を倍にしながら非自明解を見つける。
+有理解の分母を払えるため停止する。四次が必要なら $H$ を直接用いる。
+例えば $s=11,4,2$ の平行移動では入力に二枠を固定した最小次数はいずれも4だが、
+枠を外すと順に $1,2,4$ である。
