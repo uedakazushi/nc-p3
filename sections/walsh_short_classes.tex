@@ -1,0 +1,92 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{短い類による有限個の障害}
+\label{sec:walsh-short-classes}
+
+定理\ref{thm:walsh-low-evaluation}の十分条件から外れる場合を調べる。
+結論では $\lambda(b)$ を求めなくてもよい。
+式\eqref{eq:walsh-lattice-spheres}の $b$ に対し $x_i=ih-b$ と書く。
+次の表のどれかに当たる $A\in\operatorname{Pic}(Y)$ と
+$i\in\mathbb Z$ があれば、その行の障害があると呼ぶ。
+合同式は $H^2(Y,\mathbb Z)$ 内で取る。
+\begin{equation}\label{eq:walsh-short-list}
+\begin{array}{c|c|c|l}
+ &hA&A^2&\text{条件}\\ \hline
+ \mathrm{I}&2&-2,-10,-18,-26&A+x_i\equiv0\pmod4\\
+ \mathrm{II}&0&-2,-6&A+x_i\equiv0\pmod2\\
+ \mathrm{III}&2&-2&A+x_i\equiv0\pmod2\\
+ \mathrm{IV}&2&-6&A+x_i\equiv0\pmod2,\
+                   ((A+x_i)/2)^2\equiv2\pmod4
+\end{array}
+\end{equation}
+四行とも $i$ は法4で十分である。
+平方と $h$ との交点を固定すると $A$ の候補は有限個である。
+
+\begin{lemma}[境界の一つの例外]\label{lem:walsh-short-residue}
+表\eqref{eq:walsh-short-list}に障害がないとする。
+式\eqref{eq:walsh-low-width}の候補で $-C_\perp^2<2$ となるものは、
+$t=2$ かつ $-C_\perp^2=7/4$ に限る。
+このとき $C$ に $h/2$ の整数倍を加えて $hC=1$ とすれば、
+$A=2C$ は $A^2=-6$ を満たす。
+$v_i$ を基準とした階数2（$r=1/2$）、$|d|=1$ の
+ベクトルにこの射影が現れれば、そのベクトルは球面ベクトルではない。
+\end{lemma}
+\begin{proof}
+$t=1,3$ なら符号を選んで $C-b/4$ を整数類とできる。
+$hC\equiv1/2\bmod\mathbb Z$ なので、$A=4C-ih$ が $hA=2$ を満たすように
+$i$ を選ぶ。$A^2=1+16C_\perp^2$ は $-31$ より大きく1以下であり、
+$x_i^2\equiv6\bmod8$ から行Iとなる。
+
+$t=2$ では $hC$ が整数なので、$A=2C-ih$ を
+$hA=0,2$ のどちらかに取れる。$A^2\equiv2\bmod4$ と
+$A^2=(hA)^2/4+4C_\perp^2$ より、平方は $-2$ または $-6$ である。
+行IIとIIIを除けば主張の唯一の場合が残る。
+ベクトル $(2,c,n)$ に対し $C=c-x_i/2$ なら、
+$d=hC=-1$ のとき $i$ を $i-1$ に変えて $d=1$ にしてよい。
+この $C$ を使い $A=2C$ とすると $c=(A+x_i)/2$ である。
+球面ベクトルなら $4n-c^2=2$ となって行IVに当たる。
+\end{proof}
+
+\begin{proposition}[表による十分性]\label{prop:walsh-short-sufficient}
+式\eqref{eq:walsh-lattice-spheres}と式\eqref{eq:walsh-lattice-degree}が成立し、
+表\eqref{eq:walsh-short-list}に障害がなければ (K1)--(K3) が成立する。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:walsh-low-spheres}の根は $-C_\perp^2\le13/8$ なので存在せず、
+(K1) が従う。
+補題\ref{lem:walsh-low-bounds}と定理\ref{thm:walsh-low-evaluation}の
+証明で非整数階数の不等式を使った箇所を確認する。
+新たな場合は補題\ref{lem:walsh-short-residue}から
+\[
+  r\in\mathbb Z+1/2,\qquad d\text{ は奇数},\qquad
+                 2rs\le(d^2+1)/4
+\]
+である。$r=1/2,\ |d|=1$ では、自己Euler数は偶数で2にはならないから
+$s\le-3/2$ となる。$k=|d|$ と置く。
+\begin{enumerate}
+\item $k/r\le4,\ k\le4$ なら $s\le k/2$ である。
+$k=1$ では $r\ge1/2$、$k=3$ では $r\ge3/2$ を使う。
+\item $k/r\le4/3,\ k<4$ なら $s\le k/6$ である。
+$k=1$ では $r\ge3/2$、$k=3$ では $r\ge5/2$ である。
+\item $k/r\le8/3,\ k\le8$ なら $s\le k/3$ かつ $s<r$ である。
+$k=1$ では小階数の改善または $r\ge3/2$ を使う。
+$k=3,5,7$ では順に $r\ge3/2,5/2,7/2$ なので、
+$s\le(k^2+1)/(8r)$ が十分である。
+\end{enumerate}
+これで二つの評価での全ての数値の上界が使える。
+双対列では $b'=-w_0b$ とする。$C$ の直交射影のノルムは保たれ、
+階数2の球面ベクトル $(2,c,n)$ は $(2,-w_0 c,n)$ に移り、
+基準の $i$ を $-i$ とすれば次数の符号だけが変わる。
+よって同じ不等式が使え、(K2),(K3) が成立する。
+\end{proof}
+
+\begin{lemma}[交点零の障害]\label{lem:walsh-short-perpendicular}
+行IIがあればその持上げに対して式\eqref{eq:walsh-low-root}の根がある。
+\end{lemma}
+\begin{proof}
+$c_\pm=(x_i\pm A)/2$ を取る。$A^2=-2$ のときは
+$c_+^2+c_-^2=(x_i^2+A^2)/2\equiv2\bmod4$ なので一方の平方は法4で2である。
+$A^2=-6$ のときにも、$hc_+$ が奇数なので $i$ を必要なら $i+2$ として
+$c_+^2\equiv2\bmod4$ にできる。
+選んだ $c$ で $w=(2,c,(c^2+2)/4)$ と取れば
+$C=\pm A/2$、$\chi(v_i,w)=(10+A^2)/4>0$ である。
+\end{proof}

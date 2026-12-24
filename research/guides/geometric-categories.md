@@ -993,3 +993,21 @@ PY
 ```
 
 `example(2, 1, 5)` は一節点、解消の格子は対角成分 `4,-10,-2`、位数2で最小値は `5/2` となる。最後の計算は別の一節点で、偏極に直交する二つの根がどちらの持上げでも四束の存在を妨げることを確かめる。
+
+### 全位数で三条件を検査する
+
+[全判定と全圏の分類](../../sections/walsh_lattice_classification.tex) では、基礎の合同式と次数1、2の鉛筆の条件に、[短い類の四行の表](../../sections/walsh_short_classes.tex) を加える。標準スタックの類を指定するときは、各例外鎖で合同式を解き、残りの判定には任意の一つの解が使える。Brauer類だけを指定するときは、解消のPicard群の法4の元を加えたものも対象にする。独立稿の `th:bare` の仮定の下では合格する持上げは偏極の倍数と例外鎖の巡回で移る。
+
+必要性には [移送した束の安定性](../../sections/walsh_short_deform.tex) と [小階数の束を経由する射](../../sections/walsh_short_necessity.tex) を使う。後者の平方が負の二十六の場合にWalshの合成整域性を使う。位数やPicard数を制限しない。圏を比べる際の切断の選び直しは残る。
+
+```sh
+python3 computations/walsh_short_classes.py
+python3 -m unittest discover -s tests -p test_walsh_short_classes.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_short_classes import short_examples
+for tag, failures in short_examples():
+    print(tag, sorted({x[0] for x in failures}))
+PY
+```
+
+`obstructions(g, basis, h, chains, b)` の入力は順に、周囲の整数格子の交点行列、原始的なPicard群の基底を列にした行列、同基底による偏極、同基底による例外鎖のリスト、滑らかな部分の類の任意の持上げの周囲の整数格子での座標である。幾何の仮定は別に確認する。返り値が空なら合格する。例の `IV` と `allowed` は同じPicard格子を使い、四束の存在と隣接評価までは同じで第二評価の条件で分かれる。
