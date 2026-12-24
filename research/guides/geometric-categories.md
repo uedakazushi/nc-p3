@@ -338,6 +338,25 @@ PY
 [計算](../../computations/exceptional_moduli.py)の三列は元の j、分岐四次の正規化の種数、安定六次式から読み直した j である。
 `stable_j` の入力はこの族の安定曲線の像に属することを仮定する。一般の六次式が像に入るかの判定には使わない。
 
+## 例外の三変曲点と二捩れの弦
+
+例外の一点付き種数一曲線の族は、[節点三次曲線と三点で接する二次曲線の接線](../../sections/exceptional_tangent.tex) で表せる。三変曲点に順序を付けると底は [レベル2のモジュライ直線](../../sections/exceptional_tangent_level.tex) になる。三変曲点と接線切断で [種数2の不動曲線を復元](../../sections/exceptional_tangent_branch.tex) し、[有理曲面の半安定な族](../../sections/exceptional_tangent_surface.tex) に延長できる。
+
+[次数零の線束の群](../../sections/exceptional_tangent_sections.tex) の自由部分は三接点からの階数3、捩れは四つの一価の分岐点からの位数8である。[レベルを忘れた六次式での降下](../../sections/exceptional_tangent_descent.tex) では三切断の和と非零二捩れが残る。[一次ホモロジーのモノドロミー](../../sections/exceptional_tangent_monodromy.tex) のZariski閉包は全シンプレクティック群である。
+
+[検算](../../computations/exceptional_tangent.py) では従来の六次式からの座標変換、交叉行列、衝突の交叉対、三切断の変換則を計算する。最後の例は各型での重根と単根の位置である。
+
+```sh
+python3 computations/exceptional_tangent.py
+python3 -m unittest discover -s tests -p 'test_exceptional_tangent.py'
+PYTHONPATH=computations python3 - <<'PY'
+from exceptional_tangent import sextic, x
+from sympy import factor
+for t in (0, -1, 1):
+    print(t, factor(sextic(x, t)))
+PY
+```
+
 ## 二次錐の動く切断と共鳴
 
 [行列Ore表示](../../sections/ore_cone.tex)で外側二文字の積を重み2の座標とすると、
