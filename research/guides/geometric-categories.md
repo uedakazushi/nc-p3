@@ -168,6 +168,22 @@ PY
 
 [検算](../../computations/cubic_four_roots.py) は三根の比の二つの最終式、例外の場合の二次小行列式と明示例を扱う。明示例では平面三次が `x³+y³+z³=5xyz` で、三つのアフィン座標で分岐の特異点のイデアルがいずれも単位イデアルになる。
 
+[種数七の像の正規化](../../sections/cubic_contact_moduli.tex) は六次元で、印の交換で枝が一つになるかを判定する。種数七が滑らかなら [有限の各特異曲面](../../sections/cubic_contact_smooth.tex) は通常二重点一つか尖点一つを持つ。[二十七直線の交点対応](../../sections/cubic_contact_prym.tex) から底の楕円曲線と二重被覆を復元する。対角との交点数18は全て三重平面から来る。
+
+[モノドロミー](../../sections/cubic_contact_rotations.tex) は通常二重点があればW(E6)全体。四尖点なら、[臨界点が同一平面上](../../sections/cubic_contact_tetrahedron.tex) のとき巡回三次で位数648、四面体なら行列式の核で位数25920となる。
+
+```sh
+python3 computations/cubic_contact_monodromy.py
+python3 computations/cubic_contact_tetrahedron.py
+python3 -m unittest discover -s tests -p test_cubic_contact_monodromy.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_contact_monodromy import rotations, REFLECTIONS
+print(len(rotations()),len(set(REFLECTIONS)))
+PY
+```
+
+最後の二数は240と36。積分解は21528組で、大きさ144、1944、19440の三軌道。第一軌道は直線に推移的でない。四面体の存在は法17でJacobianが14の解と最高次三次の滑らかさを使う。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
