@@ -115,3 +115,38 @@ assert smooth(g) and pencil(edge) == (g, -2)
 print(edge.rank(), pencil(edge))
 PY
 ```
+
+### 中央成分の全域と八交叉
+
+[全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
+
+* 切断を指定した三重曲線と双対化層の切断。平面三次が既に非被約でもよい。
+* アフィン二次曲面の鉛筆。二次部の階数と臨界点の有無で四種に分かれる。
+* 射影直線上の次数二の因子。中心印を忘れると無限遠も忘れる。
+* 射影直線上の相異なる二点の対と次数二の因子。対の順は問わず、二つの型は三形式の消滅で区別する。
+
+後二種には因子の代わりに零多項式も許す。反転は三形式の消滅、S(2,3) は非零の三形式と平行移動対称性で認識できる。
+滑らかな切断ではWalshとの交叉は与えられた非零微分について `c4 = 1296` の条件になる。
+
+### 楕円曲線上の被覆と二十七直線
+
+[接触曲線](../../sections/cubic_contacts.tex) からも圏を戻せる。楕円曲線と次数三の線束、微分を指定する。
+被覆の跡零部分を線束の逆の二乗に取り、方程式を四次式で与える。
+[Hesse形での実装](../../computations/cubic_contacts.py) は九変曲点での値から三つの平方の整合性と対称行列の階数を検査する。
+許容なら二次、一次の補正と四次式の倍率を返す。有理係数を入力し、同型は複素数上で取る。
+
+```sh
+python3 computations/verify_cubic_boundary.py
+python3 computations/verify_cubic_contacts.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_contacts import x, y, z, reconstruct, contact, simple_branch
+q, ell = x*y+2*y*z+3*z*x, x-5*y+4*z
+d = contact(2, q, ell)
+a, b, scale = reconstruct(2, -5*d)
+assert contact(2, a, b) == -5*scale*d and simple_branch(2, d)
+print(a, b, scale)
+PY
+```
+
+この例では十二の単純分岐点があり、アフィンJacobian環で三次式を掛ける作用の特性多項式は次数八で重根を持たない。
+一般の種数七曲線から鉛筆への次数27の射のモノドロミーを `W(E6)` とする根系の議論は本文の証明である。
