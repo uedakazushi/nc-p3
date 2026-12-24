@@ -465,6 +465,25 @@ for point in [(1,1), (1,2), (2,5)]:
 PY
 ```
 
+## 二つのPrymと種数二曲線のモノドロミー
+
+* [二つの有標楕円曲線](../../sections/negative_prym_pencil.tex) に対応する四点組を二つ取る。二点を共有させて残る一つの倍率を動かすと、良い還元で二次曲面に縮む曲線の種数二での像になる。[像の正規化](../../sections/negative_prym_normalization.tex) を取ると二つの有標母数は交換を除いて復元できる。[共鳴点](../../sections/negative_prym_graph.tex) での二本の像も調べ、安定曲線へのグラフを正規化した。
+* [三対分割](../../sections/negative_prym_triple.tex) を固定すると、三通りの選択の有標楕円曲線に極形式の積の符号を添えれば、その分割付き曲線が決まる。Gram行列式が零なら同じ曲線が五点表示にも現れる。
+* [分岐点のサイクル](../../sections/negative_prym_transvections.tex) を使い、[有標母数が異なるとき](../../sections/negative_prym_monodromy.tex) には分離節点での符号も加えて四次のシンプレクティック群を得る。[一致するとき](../../sections/negative_prym_split.tex) は変動する二つの楕円商があり、モノドロミーのザリスキー閉包の単位成分が二つの特殊線型群の直積か対角群になる。
+
+[検算](../../computations/negative_prym_pencils.py) は判別式による内積、一定な複比の四点集合、偶部分集合の張る次元と二次写像を扱う。次の例では二つの母数と三つ目の複比、Gram行列式を順に出す。
+
+```sh
+python3 computations/negative_prym_pencils.py
+python3 -m unittest discover -s tests -p 'test_negative_prym_pencils.py'
+PYTHONPATH=computations python3 - <<'PY'
+from negative_prym_pencils import b, cross, gram
+from sympy import Integer
+for q,lam,v in [(2,3,4),(12,3,2),(-1,-1,2)]:
+    print(b(q), b(lam), cross(q,lam,Integer(v)), gram(q,lam,v).det())
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
