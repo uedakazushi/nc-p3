@@ -702,3 +702,22 @@ PY
 直線と点のイデアルの二次の差はそれぞれ 2 と 0 である。直線のイデアルでは 4 捻りへの射と第一拡大は 35 次元と 12 次元である。単項式を使って二生成の表示の階数を求める。反転の二次中心二つで割った商では、傾けた心の数値 $(a,d)$ を二位置で $(a,d-2a)$ に送る行列を照合する。
 
 有界性の証明は[正規元と二色](../../sections/derived_negative_sections.tex)、[種数一曲線と十七成分](../../sections/derived_curve_sections.tex)にある。数値と一般点での単射を組み合わせると、[二重双対で得られた標準対象間の射](../../sections/derived_all_components.tex)が全ての次数で戻る。Walsh同値稿が引用するMizunoの定理はこの証明の入力には使わない。存在の含意の初出性を主張しない。
+
+## 曲線と点を除く心と、点対象どうしの拡大
+
+[Hilbert多項式の次数](../../sections/derived_filtration.tex)で定義した導来圏の部分圏を使う。[切断三角による障害の上界](../../sections/derived_divisorial.tex)から、アーベル圏同値とシフトを除いた後の差を一次元以下に限定できる。この取り方は[合成と両立](../../sections/derived_functorial.tex)する。
+
+```sh
+python3 computations/verify_derived_points.py
+python3 -m unittest discover -s tests -p test_derived_points.py
+PYTHONPATH=computations python3 - <<'PY'
+from verify_derived_points import move, normal_pair, pairing, extensions
+p=(1,1,0,0)
+print(move(p),move(p,-1))
+for k in (2,3):
+    q=normal_pair(0,1,k)
+    print(q,pairing(p,q),extensions(p,q))
+PY
+```
+
+[数値格子](../../sections/derived_lattice.tex)では標準列の移動、Serre関手、長さ一の球面捻りの行列を照合する。[点の拡大](../../sections/derived_rigid_points.tex)では $x_i x_j=q_{ij}x_j x_i$ とし、$i<j$ の六個の係数を辞書式順に $2,3,5,7,11,13$ と取る。辺 $01$ の比が1の点では四位置の戻りが $308/15$ であり、第三拡大が残る相手の比は $15/308$ になる。法方向の二つの相手については対辺の縮約の階数も第一拡大の次元も1である。四頂点と各辺上の四点の全順序対で、拡大を直接解き、縮約による式と比較する。

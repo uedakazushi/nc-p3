@@ -1,0 +1,88 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{全成分での余次元一の心の復元}
+\label{sec:derived-divisorial}
+
+\begin{lemma}[コホモロジー上の射を持ち上げる余次元]\label{lem:derived-linear-obstruction}
+任意の固定した有界複体 $X,Y$ に対し
+\[
+ \operatorname{Hom}(X,s^{-n}Y)\longrightarrow
+ \operatorname{Hom}(\mathcal H^0 X,s^{-n}\mathcal H^0 Y)
+\]
+の余核の次元は $O(n)$ である。
+\end{lemma}
+\begin{proof}
+$Z=s^{-n}Y$ と書く。まず $\mathcal H^0 X\to\mathcal H^0 Z$ を
+$\mathcal H^0 X\to\tau_{\le0}Z$ へ持ち上げる。
+障害は $\operatorname{Hom}(\mathcal H^0 X,(\tau_{<0}Z)[1])$ に入り、
+ここでは次数2以上の拡大だけを使うので定理\ref{thm:derived-divisorial-dual}の
+上界が適用できる。持上げ可能な線型空間上で持上げを線型に選び、
+$\tau_{\le0}X\to\mathcal H^0 X$ と合成する。
+次にこの射を $X$ へ延長する障害は
+$\operatorname{Hom}(\tau_{>0}X,(\tau_{\le0}Z)[1])$ に入る。
+各コホモロジーに分ければ、$p>0$、$q\le0$ に対する
+$p-q+1$ 次拡大で抑えられる。これも同定理で $O(n)$ である。
+最後に $\tau_{\le0}Z\to Z$ と合成すればよい。
+\end{proof}
+
+\begin{theorem}[曲線と点を除いた心の一致]\label{thm:derived-divisorial}
+定理\ref{thm:derived-all-components}の三角同値 $F$ に対し、
+そこで得たアーベル圏同値を $L_F$ とし、$G=F[a]$ と書く。
+到着側で $Q':\mathcal C'\to\mathcal C'/\mathcal C'_{\le1}$ を取ると、
+全ての $k$ について有界導来圏上で自然な同型
+\[
+           Q'\mathcal H^k G\simeq Q' L_F\mathcal H^k
+\]
+がある。従ってシフトを合わせれば任意の三角同値は、
+次元一以下を除いて得られた心を保つ。
+\end{theorem}
+\begin{proof}[標準対象の余分なコホモロジー]
+$X=GP_i,\ M=\mathcal H^0 X$ とし、評価を
+\[
+        M\twoheadrightarrow B\lhook\joinrel\longrightarrow
+              D^2M=P'_{i-c}=P
+\]
+と分ける。$P/B$ は定理\ref{thm:derived-divisorial-dual}により一次元以下である。
+到着側の反標準方向を $T=(s')^{-1}$ と書く。
+任意の固定した心の対象 $N$ について
+\[
+ \dim\operatorname{Hom}(M,T^nN)\ge
+       \dim\operatorname{Hom}(P,T^nN)-O(n).
+\]
+実際、右辺の射を $B$ に制限して $M$ からの射にすると、
+核は $P/B$ からの射で、像は $T^nN$ の最大の一次元以下の部分対象に入る。
+この部分は $N$ の同種の部分対象を $T^n$ で動かしたものである。
+$P/B$ を標準対象の有限和の商と書けば、Hilbert多項式により上界を得る。
+
+$k\ne0$ に対し $N=\mathcal H^k X$ とする。
+$\operatorname{Hom}(X,T^nX[k])$ は $n\gg0$ で零である。
+実際、$G$ で移す前の二つの標準対象の射で計算できる。
+補題\ref{lem:derived-linear-obstruction}で $Y=X[k]$ とすると
+$\dim\operatorname{Hom}(M,T^nN)=O(n)$ となる。
+従って上の不等式から $N$ のHilbert多項式は一次以下である。
+
+次に $N=\ker(M\to P)$ とする。
+$\operatorname{Hom}(M,T^nN)$ は $\operatorname{Hom}(M,T^nM)$ に入り、
+二重双対を取ると零になる。実際 $N$ の階数は零である。
+一方、$\operatorname{Hom}(X,T^n X)$ から来る部分空間では
+定理\ref{thm:derived-all-components}により二重双対は単射である。
+従ってこれらの交わりは零であり、補題\ref{lem:derived-linear-obstruction}と
+同じ不等式により $N$ はやはり一次元以下となる。
+これで標準対象については、射に関する自然性も含めて主張が従う。
+\end{proof}
+
+\begin{proof}[標準列からの延長]
+心の対象 $U$ を標準対象の有限和で有限解消する。
+$G$ で移してから各コホモロジーに $Q'$ を施したスペクトル系列では、
+先の計算により解消の各項からは次数零だけが残る。
+その列は $Q'L_F$ で移した解消に同型なので、
+$Q'\mathcal H^k G(U)=0$ ($k\ne0$) を得る。
+従って $Q'\mathcal H^0 G$ は心の上で完全であり、
+標準列上の同型は有限表示の余核を取って $U$ に延びる。
+自然性を確認するには、比較したい射の始域に十分高い位置からの表示を取る。
+別稿 \path{papers/elliptic-equivalences.tex} の \path{lem:duality} による
+第一拡大の消滅で、生成元の射を指定した終域の表示へ持ち上げられる。
+関係にもさらに高い位置を使えば同様である。
+恒等射に適用すると表示によらないことも従う。
+最後に任意の複体の切断三角を使えば $Q'\mathcal H^k G$ は
+その第 $k$ コホモロジーに $Q'\mathcal H^0 G$ を施したものと自然に同型である。
+\end{proof}

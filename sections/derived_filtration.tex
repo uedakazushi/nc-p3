@@ -1,0 +1,108 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{次元の濾過と余次元一での二重双対}
+\label{sec:derived-filtration}
+
+標準AS点の心 $\mathcal C$ で、非零対象の次元をHilbert多項式の次数
+$0,1,2,3$ とし、零対象を含む次元 $d$ 以下のSerre部分圏を
+$\mathcal C_{\le d}$ と書く。可換な場合には台の次元である。
+$\mathcal V_d$ を全コホモロジーが $\mathcal C_{\le d}$ に入る
+$D^b(\mathcal C)$ の充満部分圏とする。
+特に $\mathcal V_2$ は系\ref{cor:derived-generic-division}の $\mathcal V$ である。
+
+\begin{proposition}[次元の導来不変性]\label{prop:derived-filtration}
+$X\in\mathcal V_d$ となる必要十分条件は、全ての固定した
+$Y\in D^b(\mathcal C)$ に対して
+\[
+        \sum_k\dim\operatorname{Hom}(s^nY,X[k])=O(n^d)
+                       \qquad(n\to+\infty)
+\]
+が成り立つことである。従って任意の三角同値は各 $\mathcal V_d$ を保つ。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:derived-generic-rank}の最初の証明で $Y=P_i$ とすれば、
+左辺は十分先で各コホモロジーのHilbert多項式を $i+4n$ で評価した和となる。
+非零項の最高次係数は正だから消し合わない。
+標準対象からの生成と三角での劣加法性から全 $Y$ の条件に等しい。
+\end{proof}
+
+\begin{theorem}[評価射の余核と拡大の増大]\label{thm:derived-divisorial-dual}
+任意の心の対象 $M$ について、自然な評価 $M\to D^2M$ の核は
+最大の階数零部分対象で、余核は $\mathcal C_{\le1}$ に入る。
+また、任意の固定した心の二対象 $M,N$ について
+\[
+ \dim\operatorname{Ext}^2(M,s^{-n}N)=O(n),\qquad
+ \dim\operatorname{Ext}^3(M,s^{-n}N)=O(1)
+                       \qquad(n\to+\infty).
+\]
+\end{theorem}
+\begin{proof}[双対の次数]
+補題\ref{lem:derived-bidual}により双対は標準対象の有限和に入る。
+よって評価の核の主張を得る。さらに両側で
+$D M\to D^3 M$ は同型である。実際、評価射の双対が左逆であることは
+評価を定めた二つのHomの随伴による。直和補は階数零なので消える。
+
+$[M]=\sum_b m_b[P_{-b}]$ のとき $d(M)=\sum b m_b$ と書く。
+左では $Q_b$ の次数を $b$ とする。
+$r=r(M)$、$l\to+\infty$ とすると、標準対象の射の公式から
+\[
+ \begin{split}
+ \dim\operatorname{Hom}(M,P_{-l})&=
+   \frac r6 l^3+\left(r+\frac{d(DM)}2\right)l^2+O(l),\\
+ \chi(M,P_{-l})&=
+   \frac r6 l^3+\left(r-\frac{d(M)}2\right)l^2+O(l).
+ \end{split}
+\]
+上式は左加群の高い成分、下式は $\binom{l-b+3}{3}$ の和である。
+$M$ が標準対象の有限和の間の射の核なら、定理\ref{thm:derived-bidual-bound}の
+高次拡大の証明は階数に関係なく使え、
+定理\ref{thm:derived-bounded-sections}によって
+右辺の差は有界である。従って $d(M)+d(DM)=0$ となる。
+
+次に $M$ が階数零の非零部分対象を持たない場合を扱う。
+評価射を用いて標準対象の有限和 $V$ に入れ、余核を $U$ とする。
+第二拡大は $l\gg0$ で $\operatorname{Ext}^3(U,P_{-l})$ に等しく、
+双対性と定理\ref{thm:derived-bounded-sections}により有界である。
+第三拡大は同じ範囲で零となる。
+従って上の二つの式の差である第一拡大の次元と有界項の和から
+$d(M)+d(DM)\ge0$ を得る。
+一方、評価射の余核の階数が零だから
+\[
+             d(M)\le d(D^2M)=-d(D^3M)=-d(DM).
+\]
+よって全て等号であり、余核のHilbert多項式は一次以下となる。
+一般の $M$ も最大階数零部分を除けば双対は変わらないので主張が従う。
+\end{proof}
+
+\begin{proof}[二対象の拡大]
+今の等号から、標準対象の有限和の部分対象 $K$ では
+$\dim\operatorname{Ext}^1(K,P_{-l})=O(l)$ である。
+一般の $M$ を標準対象の有限和の商として書き、核を $K$ とすれば
+$l\gg0$ で $\operatorname{Ext}^2(M,P_{-l})=\operatorname{Ext}^1(K,P_{-l})$ となる。
+第三拡大の有界性は同じ双対性による。
+$N$ の有限な標準対象による解消を $s^{-n}$ で動かせば、
+次数2では各項の第二、第三拡大、次数3では第三拡大で上から抑えられる。
+\end{proof}
+
+\begin{corollary}[標準列の射は余次元一までで決まる]\label{cor:derived-divisorial-hom}
+$Q:\mathcal C\to\mathcal C/\mathcal C_{\le1}$ と書く。
+任意の心の対象 $M$ について
+\[
+  \operatorname{Hom}(M,P_i)
+                 \longrightarrow \operatorname{Hom}(QM,QP_i)
+\]
+は同型である。さらに $\mathcal C_{\le1}$ の対象から $P_i$ への
+第一拡大は全て零である。
+\end{corollary}
+\begin{proof}
+$0\to P_i\to E\to U\to0$、$U\in\mathcal C_{\le1}$ とする。
+定理\ref{thm:derived-divisorial-dual}により
+$P_i\to E\to D^2E=Y$ は単射で余核は一次元以下である。
+従って $Y$ は階数一、次数 $-i$ を持つ。
+定理\ref{thm:derived-bidual-bound}の記法では
+$Y/P_i$ のHilbert多項式の一次係数は $-\delta/2$ となる。
+実際、$\binom{l+b+3}{3}$ の一次係数は $b^2/2+2b+11/6$ である。
+負にはなり得ないので $\delta=0$、よって $Y\simeq P_i$ である。
+合成は非零なので同型であり、拡大が分裂する。
+また $U$ から $P_i$ への射も零である。従って商の射を表す
+$M$ の部分対象からの射は一意に $M$ 全体に延びる。
+\end{proof}

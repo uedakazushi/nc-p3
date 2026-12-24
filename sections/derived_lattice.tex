@@ -1,0 +1,79 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{移動と点の類による数値作用}
+\label{sec:derived-lattice}
+
+$K_0$ を標準列により $\mathbb Z[x,x^{-1}]/(x-1)^4$ と同定し、
+$[P_i]=x^{-i}$ とする。この表示は自由解消と単純のKoszul列による。
+積は数値を扱うための記号で、心にテンソル構造を指定しない。
+$e=(x-1)^3$ と置く。これはHilbert多項式が定数1の類である。
+実際、$\binom{n+3}{3}$ の第三前進差分は1である。
+
+\begin{theorem}[点の係数]\label{thm:derived-lattice}
+定理\ref{thm:derived-functorial}の記号を使い、
+$L_F(P_i)=P'_{i-c_F}$ とする。任意の三角同値 $F$ について一意な
+整数 $\lambda(F)$ があり、$K_0$ で
+\[
+          F_*(v)=(-1)^{a_F}x^{c_F}
+                          \big(v+\lambda(F) r(v)e\big)
+\]
+となる。$r$ は階数の交代和である。$\lambda$ は起点の取り方によらず、
+合成で加法的で、心の同値とコホモロジーのシフトで零である。
+$\lambda$ が得る全ての値は $K_{\le1}$ に制限しても得られる
+（異なる圏の間では、心の同値を使って片方に移す）。
+\end{theorem}
+\begin{proof}
+心の同値とシフトを除いた後で $F\in K_{\le1}$ としてよい。
+$F_*$ はSerre関手から来る $x^{-4}$ の乗法と可換である。
+有理数上で $x$ は $x^{-4}-1$ の多項式である。
+実際、$-1/4$ 乗の二項展開を三次で打ち切ればよい。
+よって $x$ とも可換で、$F_*$ は $F_*(1)$ による乗法である。
+
+定理\ref{thm:derived-divisorial}により $F_*(1)-1$ は一次元以下の類の和だから
+\[
+                F_*(1)=1+u(x-1)^2+v(x-1)^3
+\]
+と整数係数で書ける。各冪のHilbert多項式は次数が順に一ずつ減るからである。
+Euler数 $\chi(F_*(1),F_*(1))$ は
+定理\ref{thm:derived-bidual-bound}の数値計算により $1+4u$ となる。
+元の自己Euler数は1なので $u=0$ であり、$v=\lambda(F)$ を得る。
+$e^2=0,\ xe=e$ から全ての主張が従う。
+\end{proof}
+
+\begin{proposition}[球面捻りの整数]\label{prop:derived-spherical-index}
+$S$ が3球面対象なら $S\in\mathcal V_0$ であり、
+$[S]=m e$ と書ける。評価の錐による球面捻り $T_S$ は $K_{\le1}$ に入り
+\[
+                          \lambda(T_S)=m^2
+\]
+を満たす。さらに、この捻りは次元零を除けば全コホモロジーで恒等である。
+\end{proposition}
+\begin{proof}
+$\mathbb S S\simeq S[3]$ だから $s$ は各コホモロジーの同型類を保つ。
+よってそれらのHilbert多項式は四位置移動で不変であり、定数である。
+捻りは、別稿 \path{papers/walsh-equivalences.tex} の「安定性条件と捻りの大域化」で
+用いたSeidel--Thomasの球面捻りと同じく、
+\[
+ \mathbf R\operatorname{Hom}(S,X)\otimes S
+       \longrightarrow X\longrightarrow T_S X\longrightarrow
+\]
+で定まる。ここでは標準四項のtilting表示で微分次数付きの錐を使える。
+自己同値となる議論も記す。$V=\mathbf R\operatorname{Hom}(S,X)$ とすれば
+$\mathbf R\operatorname{Hom}(S,T_S X)\simeq V[-2]$ である。
+実際、$V\otimes(\mathbb C\oplus\mathbb C[-3])\to V$ の第一成分が恒等だから、
+境界と第二成分への射影でこの同型が得られる。
+従って $S$ からの全次数の射に捻りを施すと同型が得られる。
+これは $T_S S\simeq S[-2]$ と、上の同型が境界で自然に与えられることから、
+$S$ の恒等射の像を使えば分かる。
+$S$ に右直交する任意の $Y$ からの全次数の射でも、
+Serre双対で左直交し $T_SY=Y$ だから同型となる。
+捻りは右随伴を持つ。実際、第一項の関手の右随伴は
+$\mathbf R\operatorname{Hom}(S,-)\otimes\mathbb S S$ であり、
+右随伴の射のファイバーを取ればよい。
+従って単位射の錐は $S$ と右直交部分の双方からの全次数の射が消え、零である。
+充満忠実な捻りの像は $S$ と右直交部分を含むので同じ議論で本質的全射である。
+
+三角の第一項は $\mathcal V_0$ に入るので、コホモロジーの主張と
+定理\ref{thm:derived-functorial}から核への所属が従う。
+$\chi(e,v)=-r(v)$ なので
+$[T_S X]=[X]-\chi(S,X)[S]=[X]+m^2 r(X)e$ となる。
+\end{proof}
