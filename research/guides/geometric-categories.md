@@ -746,3 +746,22 @@ PY
 [Klein 四次](../../sections/point_klein.tex)が分岐曲線になる例は $(y^2,z^2,x^2)$ から作れる。曲線を保つ対合を円分多項式で検算し、区別できる28本の双接線上で三置換を求める。許容な七本組288個の軌道長は $8,168,56,56$ で、最後の二類を複素共役が交換する。これらは同じ分岐四次と互いに異なる導来圏を持つ。
 
 [四面体と二重直線](../../sections/point_quantum.tex)では根基の三乗までで十分である。二重直線の端で補空間と基底を変えても、実際の関係式の積から閉路の倍率と二つの加法的な貼合せの比が得られる。最後の例でどちらも $-1$ となり、二成分との交叉に当たる。
+
+## 七点の重なり、弦と射影直線の力学系
+
+非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
+
+```sh
+python3 computations/verify_plane_dynamics.py
+python3 -m unittest discover -s tests -p test_plane_dynamics.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_geiser import x, y, branch
+from verify_plane_dynamics import chord, noncurvilinear
+for f in [(x*x,y*y,x*y),(x*x,y*y,0)]:
+    print(noncurvilinear(f),branch(f),chord(f)[:2])
+PY
+```
+
+[分岐四次が非被約の場合](../../sections/plane_dynamics.tex)は埋込み次元2の点が一意で、そこからの射影で四つの場合に分かれる。例の二組は同じ二乗写像を与えるが、残りの二次曲線が滑らかか二直線かで区別され、対合の次数も3と2で異なる。
+
+[中心と軸の衝突](../../sections/plane_dynamics_harmonic.tex) から二直線一二次式の成分を、[対数微分の極](../../sections/plane_dynamics_log.tex) から四直線の成分を判定する。[二次と三次の鉛筆、例外型](../../sections/plane_dynamics_pencils.tex) では、既存の例外の有限表と中央二類を全てのアフィンチャートで検査して十一類を得る。コードの table_entry は本文の例外代表用であり、力学系の一般の分類と交叉条件は本文で証明する。
