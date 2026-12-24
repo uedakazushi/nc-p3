@@ -1,0 +1,960 @@
+% !TeX program = lualatex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{prop}[thm]{命題}
+\renewcommand{\proofname}{証明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\qgr}{\operatorname{qgr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\coh}{\operatorname{coh}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\RH}{\mathbf R\mathcal Hom}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\perf}{\operatorname{perf}}
+\newcommand{\RRH}{\mathbf R\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{捻られた四次K3曲面から非可換射影三空間へ\\
+\large Walsh成分の圏同値類を与える幾何的条件}
+\author{}
+\date{2026年12月24日\quad 研究草稿 v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Picard群が偏極で生成される四次K3曲面上で、位数4の捻りに関する二つの
+合同条件から、階数4の球面束の列を作る。隣接する射と二段の合成の核が定める
+二次代数は大域次元4のKoszul AS正則 $\ZZ$ 代数である。
+球面束の射の代数はその正則な四次関係による商になる。
+この代数は常にWalsh成分に属する。中心は孤立特異点のみを許す四次三次元多様体であり、
+その滑らかな反標準切断を一枚指定した組と、上記の捻られたK3曲面との全単射を得る。
+別にWalsh成分の退化を含む幾何的判定を与え、通常二重点の場合には
+吹上げ上の捻られた充満例外列の存在に読み替える。
+\end{abstract}
+
+\section{分類の両方向}
+体を $\CC$ とする。主稿\cite{main}の標準型、すなわち単純の線型解消が
+$(1,4,6,4,1)$ 型の二次Koszul左右AS正則 $\ZZ$ 代数を考える。
+$\cW$ は一般の最小周期が4、有理商次元が15の既約成分である。
+圏は有限生成次数付き右加群を有限次元加群で割る $\qgr A$ とし、
+同値は添字を指定しない複素線形共変同値とする。
+
+\cite[定理1.1]{eq}によれば、$\cW$ のAS点の圏同値類は
+射影中心 $X$ と $U=X_{\rm sm}$ 上のBrauer類 $\alpha$ で区別される。
+偏極 $H=-K_X$ は自動的に決まる。この結論は実現する組の間の判定である。
+本稿では右辺を、AS正則代数の存在に言及せずに定める。
+\begin{enumerate}
+\item 定理\ref{th:k3}は三次元多様体を与えずに、捻られたK3曲面から
+一つの非可換射影三空間を構成し、正則性まで証明する。
+定理\ref{th:marked}は切断を指定した組をK3曲面だけから復元する。
+四辺の有限性、標準四移動と偏極の一致、成分への所属は全て結論である。
+系\ref{c:unmarked}は孤立特異点を持つ四次超曲面型の全域で、
+切断の取替えによる商として圏同値類を記述する。
+\item 定理\ref{th:all}は二重被覆と特異曲線を含む全AS点に適用する。
+四つの捻られた束の存在、反射的Homの条件と評価写像、および一つの決定多様体の
+局所次元を使う。証人となる束の選択を分類の印に加えない。
+\item 定理\ref{th:blow}は通常二重点の場合のもう一つの判定である。
+中心の吹上げにある所定の例外対を、階数4の捻られたベクトル束四つで
+充満例外列に補完できるかを問う。この判定に関係空間の次元検査はない。
+\end{enumerate}
+どの判定も幾何点の同値類に関する。任意の族の間のモジュライスタックの
+同型や、節点の個数とBrauer群だけでの十分性は主張しない。
+
+\paragraph{先行研究と本稿の構成}
+Bondal--Polishchuk\cite{BP}の幾何的螺旋と三次元正則代数の対応は、
+曲線上の束から射と合成を取り出す動機である。
+ここではK3上で評価の複体を構成する。捻られた安定層の非空性には
+Yoshioka\cite[定義3.3、定理3.16]{Yo}、球面捻りには
+Seidel--Thomas\cite[命題2.10]{ST}を使う。四次の関係を外したときの
+全次数の完全性は第\ref{sec:lift}節で直接示す。
+最小の長さの例外列の変異と純性については
+Polishchuk\cite[第1節]{Po}を参照されたい。第\ref{sec:global}節では
+この議論を反射的Homの代数層にも使える形で記す。
+例外因子のLefschetz分解からの圏論的解消は
+Kuznetsov\cite[定理1、2]{Ku}による。節点での二対象と順方向の構成は
+主稿の \path{thm:thirty-node-dihedral-cover} に既にある。
+本稿では逆方向に必要な周期、射の次元、正則性、成分の判定を扱う。
+主稿の成分分類と\cite{eq}は研究草稿からの入力であり、依存を各段階で明記する。
+
+\section{四次K3上の球面束}\label{sec:k3}
+$S$ は滑らかな四次K3曲面、$\Pic S=\ZZ h$、$h^2=4$ とする。
+$\beta\in H^2(S,\mu_4)$ のBrauer像の位数を4とし、そのgerbe上の
+重み1の束を考える。位相的に重み1の直線束を一つ選び、その四乗の第一Chern類を
+$b\in H^2(S,\ZZ)$ とする。これはKummerの符号を合わせれば $\beta$ の持上げで、
+$H^3(S,\ZZ)=0$ により選べる。次の条件を置く。
+\begin{equation}\label{eq:cong}
+                  b^2\equiv6\pmod8,\qquad b h\equiv2\pmod4.
+\end{equation}
+$b$ に $4H^2(S,\ZZ)$ の元を加えても、さらに $h$ の整数倍を加えても
+条件の組は不変である。
+
+\begin{thm}\label{th:k3}
+上の仮定の下で各 $i\in\ZZ$ に対し
+\[
+ \rk E_i=4,\quad \det E_i=\OO_S(ih),\quad
+ \chi(\mathcal End E_i)=2
+\]
+を満たす重み1の束が同型を除き一意に存在する。$E_{i+4}\simeq E_i(h)$ である。
+$V_i=\Hom(E_i,E_{i+1})$、
+$R_i=\ker(V_i\otimes V_{i+1}\to\Hom(E_i,E_{i+2}))$ とすると
+$\dim V_i=4,\ \dim R_i=6$ であり、自由経路代数を $R_i$ で割った
+$A$ は標準型のAS正則 $\ZZ$ 代数になる。さらに
+$C_{ij}=\Hom(E_i,E_j)$（$i\le j$）は $A$ の正規正則な四次関係による商である。
+ここで正規正則とは、各 $i$ に $0\ne u_i\in A_{i,i+4}$ があって
+\[
+ \ker(A_{ij}\to C_{ij})=u_i A_{i+4,j}= A_{i,j-4}u_{j-4}
+\]
+であり、両側の表示で掛け算が単射となることをいう。負の長さは零とする。
+\end{thm}
+
+\begin{proof}[束の存在と一意性]
+位相的な重み1の直線束を外すと、階数4、行列式 $ih$ の束の通常の第一Chern類は
+$c=ih-b$ となる。Mukai平方が $-2$ となるための通常のベクトルは
+\[
+                      (4,c,(c^2+2)/8).
+\]
+全 $i$ で最後の成分が整数となる条件は $i=0,1$ を調べればよく、
+ちょうど \eqref{eq:cong} である。このベクトルは偶格子で平方 $-2$ なので原始的である。
+捻られた格子での代数性も確認する。Azumaya表示から重み1の補助束
+$G$ を取り、階数を $g$、同じ位相的直線束を外した第一Chern類を
+$\xi=c_1(\det G)-(g/4)b$ とする。
+\cite[補題3.3、注意3.2、定義3.3]{Yo}の表示では上記の通常のベクトルに
+$\exp(-\xi/g)$ を掛けたものが $G$ によるMukaiベクトルである。
+これは格子の等長同型であり、第二成分は
+$c-4\xi/g=ih-4c_1(\det G)/g$ なので代数的である。
+
+\cite[定理3.16]{Yo}により安定な捻られた捩れなし層が存在する。
+実際、重み1の正階数は行列式を取れば4の倍数であり、より小さい正階数での
+壁はない。従って傾き安定でもある。行列式は第一Chern類で決まる。
+二重双対も安定であり、余長 $l$ があればその自己Euler数は $2+8l$ となる。
+単純性とSerre双対でこれは2以下なので $l=0$ である。
+同じベクトルの二束の相互Euler数は2で、一方向に非零射があり、安定性から同型である。
+自己Extは次数0と2の各一次元だけで、従って球面的である。周期は一意性による。
+逆にこのような四束があれば、同じChern類の計算で \eqref{eq:cong} が必要である。
+\end{proof}
+
+\subsection{安定性と評価}
+基準を $P=E_i$ に固定する。捻られた層 $D$ に
+\[
+ r=\rk D/4,\quad \det D\otimes(\det P)^{-r}=\OO_S(dh),\qquad
+ s=\chi(P,D)-r
+\]
+を対応させる。以下この節の階数は $r$、傾きは $d/r$ で書く。
+Riemann--Rochを基準束と比較すると、二つの三つ組について
+\begin{equation}\label{eq:rr}
+ \chi(D,D')=rs'+r's-4dd',\qquad
+ v(E_{i+a})=(1,a,1+2a^2).
+\end{equation}
+実際、位相的に直線束を外した二つの第一Chern類は
+$r c_1(P^{\rm top})+dh$ と $r' c_1(P^{\rm top})+d'h$ である。
+Mukai対に代入し $\chi(P,P)=2$ を使えばよい。
+安定な層は自己Euler数が高々2である。
+
+\begin{lem}\label{l:adj}
+隣接束の順方向のHomは四次元で、高次Extは消える。評価は全射であり、
+\[
+ K_j=\ker\big(V_j\otimes E_j\to E_{j+1}\big)
+\]
+は安定な球面束である。
+\end{lem}
+\begin{proof}
+基準を $E_j$ にする。一次Extが非零なら双対により
+$0\to E_j\to D\to E_{j+1}\to0$ という非分裂拡大がある。
+傾き $1/2$ を妨げる階数1の部分層は $E_{j+1}$ に非零に写り、
+次数が1なので像は余長有限となる。有限長層から局所自由層への一次Extは零であり、
+その像上の分裂は全体の分裂を導く。ゆえに $D$ は安定であるが、
+$\chi(D,D)=12$ は不可能である。逆向きのHomは零なので次元4を得る。
+
+評価の核の任意の正階数部分層は傾きが負である。
+実際、$E_j^{\oplus4}$ は多重安定であり、傾き零の部分層があれば
+同じ傾きの安定部分層を取る。一成分への射影が非零ならその二重双対は
+$E_j$ と同型となる。核は束への写像の核なので反射的であり、
+$E_j$ からの非零射を得て評価の独立性に反する。
+評価は一般に全射である（階数1の二束間の非零射だからである）。
+像の次数は従って正であり、かつ1以下なので余核は有限長である。
+核の階数は3、次数は $-1$ で、上の負性から安定である。
+余核の長さを $l$ とすれば核の自己Euler数は $2+24l$ だから $l=0$ となる。
+\end{proof}
+
+\begin{lem}\label{l:middle}
+$P=E_i$、$K=K_{i+1}$ とする。$\RRH(P,K)$ は次数零の六次元である。
+評価 $P^{\oplus6}\to K$ は全射で、その核 $M$ は安定であり、
+$E_{i-2}\to V_{i-2}^*\otimes E_{i-1}$ の余核に同型である。
+\end{lem}
+\begin{proof}
+$v(K)=(3,2,3)$ であり、$\chi(P,K)=6$、$\Hom(K,P)=0$ となる。
+一次Extがあれば非分裂拡大
+$0\to P\to D\to K\to0$ を取る。$D$ は傾き $1/2$ で半安定である。
+実際、階数1または2の部分層で傾きが $1/2$ を超えるには、
+$P$ との交わりの次数が非正なので $K$ の安定性に反する。
+階数3で次数2以上の場合も $P$ と正階数で交われば同様であり、
+交わらなければ $K$ に余長有限で入るため拡大が分裂する。
+ところが $v(D)=(4,2,4)$ だから $\chi(D,D)=16$ である。
+安定でないときの二つの安定因子はともに $(2,1,s_a)$ で、
+$4s_a-4\le2$ と整性から $s_a\le1$ となり、和が4にならない。
+これで一次Extも消える。
+
+$T$ を評価の錐とする。これは $P$ の球面捻りを $K$ に施したものなので球面的である
+\cite[命題2.10]{ST}。捻られた場合も完全対と評価の錐による同じ証明が使える。
+核 $M$ と余核 $D'$ はともに剛体である。実際、自己Extのスペクトル系列
+\[
+ E_2^{p,q}=\bigoplus_a\Ext^p(\mathcal H^a T,\mathcal H^{a+q}T)
+       \Longrightarrow\Ext^{p+q}(T,T)
+\]
+の $(1,0)$ に入る微分も出る微分もないからである。
+$M\subset P^{\oplus6}$ の部分層の傾きは前補題と同じく負なので、
+評価像の次数は正である。階数1の像は $K$ の安定性に反し、
+階数2なら次数1である。このとき $M$ は階数4、次数 $-1$ で安定となる。
+一方 $v(D')=(1,1,s')$ で剛体性から $2s'-4\ge2$、
+$v(M)=(4,-1,3+s')$ となり $\chi(M,M)\ge44$ で矛盾する。
+よって像は階数3である。階数零の非零層なら自己Euler数が $-4d^2\le0$
+なので剛体になれず、$D'=0$ が従う。
+
+今や $M$ は $v(M)=(3,-2,3)$ の球面束である。安定でないとすると、
+負性と整数の傾き分子から、Harder--Narasimhan列は
+$0\to D_1\to M\to D_2\to0$ で階数が順に2と1、次数はともに $-1$ となる。
+両方とも安定で、$\Hom(D_1,D_2)=0$ である。逆方向の射は
+$M$ の平方零自己射を与えるのでやはり零である。従って
+$\chi(D_1,D_2)\le0$ である。さらに拡大は非分裂なので $\chi(D_1,D_2)\le-1$。
+$\chi(M,M)=2$ より両因子の自己Euler数はともに2でなければならない。
+しかし階数2の方で $4s_1-4=2$ は不可能である。
+双対の列に補題\ref{l:adj}を適用すれば主張の余核も同じベクトルの安定束である。
+相互Euler数2により同型を得る。
+\end{proof}
+
+\begin{cor}\label{c:complex}
+各 $i$ で次の完全列を得る。
+\begin{equation}\label{eq:14641}
+ 0\to E_i\to E_{i+1}^{\oplus4}\to E_{i+2}^{\oplus6}
+   \to E_{i+3}^{\oplus4}\to E_{i+4}\to0.
+\end{equation}
+全ての $a<b$ について $\Ext^{>0}(E_a,E_b)=0$ である。
+右から二つ目の微分の六列は $R_{i+2}$ の基底であり、
+左から二つ目の六行も $R_i$ の基底である。
+\end{cor}
+\begin{proof}
+補題\ref{l:middle}の基準を $E_{i+2}$ にして三列をつなぐ。
+$a<b-1$ なら $K_{b-1}$ の傾きは $E_{b-1}$ を基準に $-1/3$ なので
+$\Ext^2(E_a,K_{b-1})=0$ である。評価列の長完全列と隣接の場合から
+距離について帰納すれば消滅を得る。右側の六列は
+$\Hom(E_{i+2},K_{i+3})$ の基底で、補題\ref{l:middle}の消滅から
+二段の合成は全射である。
+左側についても双対で同じ議論が使えることを補足する。
+$M$ を同補題の核とすれば、その双対は双対列の隣接核である。
+$0\to K^*\to (P^*)^{\oplus6}\to M^*\to0$ において
+$\Hom(P^*,K^*)=\Ext^1(P^*,K^*)=0$ は傾きと双対性で従う。
+従ってこの六つも全射の基底を与える。
+\end{proof}
+
+\section{四次関係を外す操作}\label{sec:lift}
+\begin{proof}[定理\ref{th:k3}の代数部分の証明]
+$j=i+4$ とし、\eqref{eq:14641}に $\Hom(E_l,-)$ を適用する。
+$C_{la}=0$（$l>a$）とした次数零の行を、右端が次数零の鎖複体
+$K_C(l,j)$ とする。$n=j-l>0$ に対して
+\begin{equation}\label{eq:onehole}
+ H_r K_C(l,j)=
+ \begin{cases}
+ \CC &(n,r)=(4,1),\\
+ 0&\text{それ以外}
+ \end{cases}
+\end{equation}
+である。実際 $n>4$ では高次Extが全て消える。$n=4$ では左端の
+$\Ext^2(E_i,E_i)$ のみが余り、全複体が非輪状なので第三微分で
+右から二つ目のホモロジーと同型になる。$n=3$ では第二行の二項が
+余評価の双対により同型である。$n=2$ は二段の合成とその六次元核、
+$n=1$ は評価の定義である。逆向きにも同じ式を得る。
+
+従って $C$ は $V_i$ で生成される。二次代数 $A=T(V)/(R)$ を取り、
+$I=\ker(A\to C)$ とする。各微分の隣接する積は長さ2で零なので
+$K_A(l,j)$ も複体である。$n>0$ でその $H_0,H_1$ は零である。
+後者は自由経路での関係を最後の一文字より前の関係と、最後の二文字の関係に分け、
+後者がちょうど第二微分の像であることによる。
+項ごとに $0\to K_I\to K_A\to K_C\to0$ を取ると
+\[
+ H_0 K_I(l,j)= I_{lj}/(I_{l,j-1}V_{j-1})
+   \simeq H_1 K_C(l,j),\qquad H_1 K_I(l,j)=0 .
+\]
+両方向から $I$ は長さ4の各一次元 $I_{l,l+4}=\CC u_l$ で片側生成される。
+
+$u_l$ の左乗法が単射でない最小の長さ $n$ があれば $n>4$ である。
+$K_A(l+4,j)\to K_I(l,j)$ は次数零以外で同型、次数零で全射である。
+その核の複体の $H_0$ は零である。実際、左から $H_1 K_I=0$ が入り、
+右は $H_0 K_A(l+4,j)=0$ である。これは最小性に矛盾し、反対側も同様である。
+従って $K_I(l,j)=K_A(l+4,j)$ となり、\eqref{eq:onehole}と長完全列で
+$n$ に関する帰納により、$K_A(l,j)$ は $n>0$ で完全である。
+$n=4$ では余分な一次元が $H_0 K_I$ と同型になることを使う。
+
+こうして両側の単純の極小線型解消が得られた。項別の射影双対は
+\eqref{eq:14641}の同じ係数の反対向きの複体であり、最上で反対側の単純だけを残す。
+これが左右AS双対性である。線型解消から標準Koszul両側分解も完全である
+（固定した両端で外側の一方の長さで濾過すれば片側の完全性に帰着する）。
+よって大域次元は4、Hilbert級数は各始点で $(1-t)^{-4}$ である。
+\end{proof}
+
+ここでは $u_i$ の正規性までを使った。任意の捻られたK3について
+標準の四移動で $u_i$ が中心に入ることや、得られる代数のWalsh成分への所属は
+この証明から仮定しない。
+
+\section{捻られたK3切断とWalsh成分}\label{sec:center}
+まず主稿の二つの結果の使い方を整理する。以下、四周期は
+\path{thm:canonical-four} の最上関係直線からのものを用い、
+$Z_m$ は標準折り畳みの経路長 $4m$ の中心である。
+
+\begin{lem}\label{l:identify}
+標準型AS点で四辺全ての六つの双一次関係が
+$\PP^3\times\PP^3$ に定める零点が有限であり、
+$\operatorname{Sym}^2 Z_1\to Z_2$ の核に階数3以下の非零二次式がなければ、
+その点は $\cW$ に属する。
+逆に、標準折り畳みが中心上有限、中心が基点自由な長さ4の偏極を持ち、
+滑らかな部分でAzumayaかつ各頂点の一般行列階数が4で、
+中心の特異点が孤立していれば四辺は有限である。
+\end{lem}
+\begin{proof}
+主稿の \path{lem:finite-pair-direct} により有限四辺を通る成分は
+$\cW$ と反転成分に限る。後者の一般点では
+\path{thm:reflection-three-products} により三つの独立な中心元 $x,y,z$
+が $xz=y^2$ を満たす。この性質のうち三次元部分空間内の非零二次関係の存在は
+特殊化で保たれる（主稿 \path{cor:walsh-reflection-center-conic} の証明も参照）。実際、長さ4と8の経路空間はAS域上で束であり、
+長さ4の三平面が中心に入る条件と、その対称二乗の射影点の積が零になる条件は閉じている。
+相対Grassmann多様体と射影束からの射影は固有である。よって第一の主張を得る。
+
+第二について、主稿の点グラフの延長性（\path{thm:all-as-semistable} と
+\path{prop:surface-degree-bound} による共通点グラフの記述）により各点を点列に延ばす。
+中心の一次切断による商は有限次元なので、どれかの切断がこの列で非零に作用する。
+中心性と各矢ベクトルの非消滅から、その切断は全位置で非零に作用し、
+矢の射影点は四周期となる。切断を1に規格化して折り畳むと
+各頂点一次元の単純が得られる。実際、四位置の矢が全て非零であり、
+同型類から射影点も戻る。この単純は滑らかな点では存在できない。
+各特異点の有限次元ファイバーには有限種類の単純しかないので結論を得る。
+\end{proof}
+
+\begin{lem}\label{l:pointless}
+定理\ref{th:k3}の $A$ では、非零斉次経路二つの合成は、添字が合えば非零である。
+四辺は全て有限である。
+\end{lem}
+\begin{proof}
+$S$ の関数体における捻りは位数4である。実際、滑らかな整スキームのBrauer群は
+関数体のBrauer群に単射し、階数4の捻られた束が既にある。
+従って一般点で $E_a$ は単純であり、二束の間の非零射は一般点で同型となる。
+ゆえに $C$ は主張の積の性質を持つ。
+定理\ref{th:k3}の正規正則性により
+$u_i x=\nu(x)u_j$（$x\in A_{i+4,j+4}$）は
+$A_{i+4,j+4}\xrightarrow{\sim}A_{ij}$ を定め、
+$\nu(u_{i+4})=u_i$ である。従って $u$ の因子を全て左に寄せてから
+残りの積を $C$ で検査でき、$A$ にも同じ性質が従う。
+
+次に $C$ に各位置が一次元で矢の作用が各段で非零の点列がないことを示す。
+もしあれば、一位置 $a$ から四つおきに取って
+\[
+ B_a=\bigoplus_{m\ge0}H^0(S,\mathcal End(E_a)(mh))
+\]
+の各次数一次元の巡回加群を得る。これは $S$ の斉次環上有限である。
+従ってある $s\in H^0(S,\OO_S(h))$ がある位置で非零に作用する。
+$s$ は中心的で、毎段次数1の作用が非零だから、全段で非零に作用する。
+$s$ で局所化した次数零部は
+$\Gamma(S\setminus V(s),\mathcal End(E_a))$ の一次元加群となる。
+これは次数4のAzumaya代数なので不可能である。
+
+補題\ref{l:identify}の証明で使った共通点グラフ上で、
+$u_i$ の評価は連続する四位置の $\OO(1)$ の引戻しのテンソル積の切断である。
+この直線束は豊富である。どこかで評価が零なら
+$u_i V_{i+4}=V_i u_{i+1}$ と各段の矢の非消滅から、点列の全位置で評価が零になる。
+すると $C$ の点列となり矛盾する。豊富な直線束が消えない切断を持つから
+この射影グラフは有限である。
+\end{proof}
+
+\begin{lem}\label{l:scalar}
+定理\ref{th:k3}の $A$ の標準四移動は射影的に $E_i\mapsto E_i(h)$ に一致する。
+周期の同型の倍率を合わせると、標準折り畳みの中心から
+$S$ の斉次環への準同型が誘導される。次数1での核は高々一次元である。
+\end{lem}
+\begin{proof}
+補題\ref{l:pointless}と主稿 \path{lem:finite-pair-direct} より
+$A$ は $\cW$ または反転成分に属する。前者なら $\dim Z_1=5$、
+後者なら少なくとも3である（補題\ref{l:identify}の特殊化の議論）。
+非零な中心元 $z\in Z_1$ の各成分 $z_i\in A_{i,i+4}$ は非零である。
+実際、ある位置で零なら、中心性と補題\ref{l:pointless}で全位置で零になる。
+従って各 $Z_1\to C_{i,i+4}$ の核は高々一次元である。
+$\CC$ は非可算だから、全ての $i$ で像 $f_i:E_i\to E_i(h)$ が
+非零となる $z$ を一つ取れる。各 $f_i$ は一般点で同型である。
+
+標準四移動を $\tau$ とし $x\in A_{ab}$ の像を $\bar x$ と書く。
+写像の合成順で中心性を書くと
+\begin{equation}\label{eq:intertwine}
+              f_b\circ\bar x=\overline{\tau(x)}\circ f_a .
+\end{equation}
+従って $\tau$ は商の核を商の核へ移す。両端の商空間は同次元なので
+$C_{ab}\to C_{a+4,b+4}$ の同型を誘導する。$a$ を固定して
+$b=a+4m$、$m\gg0$ とすると、両辺のHom層は大域生成される。
+従って有理写像 $T\mapsto f_b T f_a^{-1}$ はこれらの層の同型になる。
+実際、切断空間を全単射で移すため、両方向で各茎を保つ。
+
+素因子の一般点で捻りをエタール局所的に解き、$f_a,f_b$ の基本因子の
+付値をそれぞれ $d_j,e_k$ とする。行列の格子全体が保たれるので
+全ての $k,j$ で $e_k-d_j=0$ である。従って $f_a$ は各素因子に沿って
+共通の零因子を取り除けば同型である。その有効因子を $D_a$ と書くと
+\[
+                 E_a\simeq E_a(h-D_a)
+\]
+が余次元1で、従って反射性により全体で成り立つ。
+行列式と $\Pic S=\ZZ h$ より $D_a\sim h$ である。
+$E_a$ は単純なので $f_a$ はスカラー切断 $s_a$ による掛け算となる。
+
+今度は $b=a+1$ とする。\eqref{eq:intertwine}より、幾何的な捻りで同一視した
+$\tau$ は $V_a$ 上で有理関数 $s_{a+1}/s_a$ の掛け算である。
+非零な有限次元空間を保つので、固有ベクトルを取ればこの比は定数である。
+各周期同型 $E_{i+4}\simeq E_i(h)$ の倍率を整数直線上で順次選び、
+二つの移動を一致させられる。従って $A\to C$ は折り畳み後も全射となる。
+折り畳んだ $C$ の中心は $S$ の斉次環である。十分高い捻りで全ての
+Hom層が大域生成されるから、中心元は各点で全行列と可換なスカラーであり、
+逆にスカラー切断は中心に入る。最後の主張は冒頭の核の評価による。
+\end{proof}
+
+\begin{thm}\label{th:marked}
+次の二集合の間に全単射がある。
+\begin{enumerate}
+\item $\cW$ のAS点から実現される組 $(X,\alpha)$ に
+$\Pic S=\ZZ h$ の滑らかな反標準切断 $S\subset U$ を指定した三つ組の同型類。
+ここで $h=H|_S$ とする。
+\item 滑らかな四次曲面 $S$、$\Pic S=\ZZ h$ となる超平面偏極 $h$、
+位数4で \eqref{eq:cong} を満たす $\gamma\in\Br(S)$ の三つ組の同型類。
+\end{enumerate}
+写像は $(X,\alpha,S)\mapsto(S,h,\alpha|_S)$ である。
+逆は定理\ref{th:k3}の二次代数を取る操作であり、中心の型や成分を別に検査する必要はない。
+得られる $X$ は特異点が孤立した四次超曲面である。
+\end{thm}
+\begin{proof}
+まずK3曲面から出発する。反転成分なら、補題\ref{l:identify}により
+三次元部分空間の三元が非零の二次関係を満たす。
+この関係の階数は3である。階数2以下なら一次式の積となり、
+補題\ref{l:pointless}による中心の整域性に反する。
+補題\ref{l:scalar}で三元の像の張る空間は少なくとも二次元となる。
+階数3の二次式は平面上に恒等的には消えないので、$S$ 上で非零の二次関係を得る。
+しかし四次曲面にはそのような関係はない。よって $A$ は $\cW$ に属する。
+
+ゆえに $\dim Z_1=5$、$Z_1\to H^0(S,\OO_S(h))$ は全射で、
+核は直線 $\CC u$ である。各隅で $u$ の成分は非零なので、
+定理\ref{th:k3}より折り畳んだ商は $A/(u)=C$ である。
+また中心上の準同型の核も $(u)$ である。実際、中心元が $u y$ と書ければ
+$u$ の正則性から $y$ も中心に入る。従って中心は $S$ の斉次環の
+正則な次数1の元 $u$ による拡張で、次数1で生成される。
+$S$ の四次式を持ち上げて $u$ の倍数を引くと四次関係が一つ得られ、
+Hilbert級数によりこれが全関係を生成する。
+従って $X$ は四次超曲面、$S=X\cap V(u)$ である。
+滑らかな切断は特異点を通らず、豊富なので $X$ の特異点は孤立している。
+層化するとAzumaya代数の制限は四束の行列状のHom代数だから、Brauer類も指定通りである。
+Kummer持上げを $nh$ だけ変える操作は根のgerbeの直線束で捻り行列式を
+$nh$ だけ変える操作である。束の一意性により添字の平行移動に帰着するので、
+復元した三つ組の同型類は変わらない。
+
+逆に第一の三つ組を取る。二重被覆型なら切断は二次曲面の二重被覆である。
+滑らかな二次曲面なら二つの罫線の引戻しによりPicard数は2以上、
+特異な二次曲面ならその頂点上で切断も特異である。従って $S$ は通常の四次曲面である。
+主稿 \path{thm:walsh-marked-center} の証明により、零番の行列式を
+自明化したgerbe上の頂点束の行列式は順に $iH$ である。
+反射的Homの全捻りの中間コホモロジーは零である（\cite[補題2.1]{eq}の証明）。
+切断の完全列とSerre双対から $\chi(\mathcal End(E_i|_S))=2$ となる。
+従って定理\ref{th:k3}の冒頭の計算で \eqref{eq:cong} が従う。
+Brauer像の位数が4でなければ、Kummer列により $b\bmod2$ は $0$ または
+$h\bmod2$ となり、$b^2\equiv2\bmod4$ と矛盾する。
+
+経路長 $a=1,2$ では切断への制限が同型である。
+核は長さ $a-4$ の切断空間なので零であり、余核は第一コホモロジーの消滅で零だからである。
+定理\ref{th:k3}の一意性により、制限から得た $V_i,R_i$ はもとの矢と関係に一致する。
+中心一次切断の制限の核は指定された超平面そのものである。
+以上の構成は同型で運ばれ、同型類の上で互いに逆となる。
+\end{proof}
+
+印を忘れた圏を比較するには、復元した中心とBrauer類の同型で割る。
+同じ三次元多様体の異なる切断が互いに同型であるとは要しない。
+
+
+\begin{cor}\label{c:unmarked}
+定理\ref{th:marked}の第二の集合を $\mathscr K$ とする。
+$k\in\mathscr K$ から得た組を $(X_k,\alpha_k)$ とし、
+$X_k$ の別の滑らかな超平面切断 $S'$ で $\Pic S'=\ZZ h'$ を満たすものにより
+\[
+           k\ \sim\ (S',h',\alpha_k|_{S'})
+\]
+と定める（同じ切断も許す）。これは同値関係である。
+$\mathscr K/{\sim}$ は、中心が孤立特異点だけを許す四次超曲面である
+$\cW$ のAS点の圏同値類と一対一に対応する。
+アーベル圏でも有界導来圏でも同じ商である。
+\end{cor}
+\begin{proof}
+そのような中心 $X$ で補題\ref{l:identify}により四辺は有限である。
+共通零点のない一般の四中心一次切断に対する有限自由性は主稿
+\path{thm:successively-central-cutoff} の必要性とHilbert級数による。
+よって \path{thm:central-cut-center-dichotomy} で中心環は有理特異点を持つ。
+次数1の切断を可逆にすれば対応する射影開集合と乗法群の積なので、
+$X$ 自身も有理特異点を持つ。
+従って解消 $\pi:\widetilde X\to X$ で
+$\pi_*\omega_{\widetilde X}=\omega_X=\OO_X(-1)$ となる。
+埋込み $f:X\hookrightarrow\PP^4$ に対し
+$(f_*\pi_*\omega_{\widetilde X})(1)=f_*\OO_X$ は大域生成される。
+Ravindra--Srinivas\cite[定理1]{RS}により、非常に一般の超平面切断で
+$\operatorname{Cl}(X)\xrightarrow{\sim}\operatorname{Cl}(S)=\Pic S$
+である。ここで孤立性とBertiniから $S$ は滑らかである。
+主稿 \path{thm:walsh-center-shift-fiber} の
+$4D=(H^2D)H$ よりこの群の階数は1である。
+K3格子の偶性と $h^2=4$ より $h$ は原始的だから $\Pic S=\ZZ h$ を得る。
+
+これで全ての組に印を付けられる。二つの切断から戻した組が同型なら、
+一方の切断をこの同型で運ぶことで上記の一回の取替えに帰着する。
+逆に取替えは定理\ref{th:marked}で組を保つ。
+従ってこの関係は組の同型と同値であり、\cite[定理1.1]{eq}で結論を得る。
+\end{proof}
+
+
+\subsection{与えられた節点中心の判定}
+\begin{thm}\label{th:quartic}
+$X\subset\PP^4$ は通常二重点以外の特異点を持たない整な四次三次元多様体とする。
+$U=X_{\rm sm}$、$H=\OO_X(1)$ とする。
+組 $(X,\alpha)$ が $\cW$ のAS点の圏から来るための必要十分条件は以下である。
+\begin{enumerate}
+\item 節点は30個で $\Pic U=\ZZ H$、$\Br(U)=\ZZ/4$、$\alpha$ は生成元である。
+\item $\alpha$ を $\beta\in H^2(U,\mu_4)$ に持ち上げる。非常に一般の
+$S\in |H|$ 上で $h=H|_S$ とすると、$\beta|_S$ が \eqref{eq:cong} を満たす。
+\item この $S,\beta|_S$ から定理\ref{th:marked}で復元した四次超曲面が
+$X$ と射影同型である。
+\end{enumerate}
+最後の二条件は、第一条件の下で $\Pic S=\ZZ h$ となる滑らかな
+$S\subset U$ を一枚選んで検査してもよい。
+合格したとき $\qgr A$ が求める圏である。
+\end{thm}
+\begin{proof}
+まず第一条件の下で非常に一般の切断のPicard群を確認する。
+節点の吹上げ $Y$ と例外因子 $Q_p$ に対し
+$\Pic Y$ は有理係数で $H$ と各 $Q_p$ により自由に生成される。
+実際、$U$ 上に制限し、例外上の二つの罫線の一方で次数を取ればよい。
+節点は有理特異点であり $H^1(Y,\OO)=H^2(Y,\OO)=0$ は四次式の完全列から従う。
+従って $b_4(Y)=b_2(Y)=31$ であり、例外を点に潰す相対ホモロジー列で
+$H_3(Q_p,\mathbb Q)=0$ を使えば $b_4(X)=1$ である。
+各節点で局所小解消を選び、補集合に解析的に貼れば小解消がある。
+従って\cite[定理1.1]{Kl}により非常に一般のK3切断のPicard数は1である。
+$h^2=4$ と偶性から $h$ は原始的である。
+さらに \eqref{eq:cong} が成立すれば $\beta|_S$ のBrauer像は位数4である。
+そうでなければKummer列により $b\bmod 2$ は $0$ または $h\bmod2$ となり、
+$b^2\equiv 2\bmod4$ と矛盾する。
+
+実現された $X$ については主稿の \path{cor:walsh-all-regular}、
+\path{thm:walsh-all-quartics} と補題\ref{l:identify}で四辺が有限である。
+一般の四つの中心一次切断は共通零点を持たないので、経路環がその上有限自由であることは
+\path{thm:successively-central-cutoff} の必要性とHilbert級数から従う。
+中心は四次超曲面環であるからパラメータ上の階数は4となり、
+\path{thm:nodal-center-special-values} を適用して第一条件を得る。
+
+第二、第三条件の必要性は定理\ref{th:marked}による。
+逆に一枚の切断で条件を満たせば、同定した $X$ 上に実現されるBrauer類は
+二つの生成元のいずれかである。反対窓は他方を与える
+（主稿 \path{thm:nodal-center-special-values} の証明末尾、標準関係の逆転は
+最大次元の成分を保つ）。従って指定した組が実現される。
+今度はこの実現に定理\ref{th:marked}を適用すれば、指定した $\beta|_S$ から
+作った圏がその組の圏であることも従う。
+\end{proof}
+
+第三条件における四次式の復元は関係空間を得た後の有限計算である。
+長さ4の対角経路が全ての矢と可換であるという長さ5の線型方程式を解き、
+四つの積を長さ16で比較する。すなわち
+$\operatorname{Sym}^4 Z_1\to Z_4$ の核を取る。
+K3上の束の具体的な作製や非常に一般の切断の選択を数値アルゴリズムと
+主張するものではない。
+
+\section{全AS点に対する束の判定}\label{sec:global}
+ここからは滑らかなK3切断を仮定しない。候補の $X$ は正規整な四次超曲面または
+整な三次元二次曲面上の四次分岐二重被覆で、後者は重み $(1^5,2)$ の
+$(2,4)$ 完全交叉とし、重み付き射影空間の頂点を避けるものとする。
+$H=\OO_X(1)=-K_X$、$H^3=4$、$U=X_{\rm sm}$、$j:U\hookrightarrow X$
+とする。$\alpha\in\Br(U)$ の関数体での指数を4とする。
+分裂のgerbeと重みは主稿の \path{thm:walsh-marked-center} の規約で取る。
+すなわち経路を左から右に書き、$i$ から $j$ への隅は束の $i$ から $j$ への写像である。
+通常の関数合成の自己準同型環と経路の積は逆順なので、逆のBrauer符号を
+採用する場合には入出力をともに反転する。
+
+\subsection{幾何的条件}
+$U$ 上で同じ捻りの階数4の束 $E_0,\ldots,E_3$ を取り、
+$E_{i+4}=E_i(H)$ とする。条件を次のように定める。
+\begin{enumerate}
+\item[(G1)] $\cF_{ab}=j_*\mathcal Hom(E_a,E_b)$ は極大Cohen--Macaulayである。
+添字 $0,\ldots,3$ の16個を調べればよい。積は合成の反射的延長である。
+\item[(G2)] $0\le b<a\le3$ なら $H^*(X,\cF_{ab})=0$、
+$H^*(X,\cF_{aa})=\CC$ は次数零の恒等射だけである。
+\item[(G3)] $b=4,5,6,7$ の各々について列 $(\cF_{ab})_{0\le a<4}$ から始め、
+$i=3,2,1,0$ の順に次の操作を行う。現在の列を $(L_a)_a$ とし、
+それを評価の錐の列
+\[
+   L'_a=\operatorname{Cone}\left(
+       \mathbf R\Gamma(X,L_i)\otimes_{\CC}\cF_{ai}
+                   \longrightarrow L_a\right)
+\]
+で置き換える。最後の全ての列が零になることを要する。
+評価は初期の合成写像とその錐に誘導される作用による。複体で実行するには、
+アフィン開被覆のČech複体と評価を用いればよい。
+\end{enumerate}
+最後に一つの局所次元を使う。(G1)--(G3)から以下で示す通り、
+$V_i=H^0(X,\cF_{i,i+1})$ は四次元、隣接合成の核 $R_i$ は六次元となる。
+$V_0\otimes\cdots\otimes V_3$ で $R_0,R_1,R_2$ を順に該当する二位置に置き、
+他の位置には全空間を置いた三空間の共通部分を $[w]$ と書く。これは直線となる。
+\begin{enumerate}
+\item[(G4)] 射影テンソル空間で、$01|23$ と $12|30$ の二つの平坦化が
+ともに階数6以下である決定多様体 $D$ について $\dim\OO_{D,[w]}=75$ とする。
+\end{enumerate}
+ここで局所次元は接空間次元とは異なる。二組の七次小行列式の局所環で測る。
+\begin{thm}\label{th:all}
+$\cW$ のAS点のアーベル圏同値類と、上記の候補のうち
+(G1)--(G4)を満たす四束が存在する組 $(X,\alpha)$ の同型類との間に全単射がある。
+同じ右辺がこの成分内の有界導来圏の同値類をも分類する。
+逆写像は、任意の証人を取り
+\[
+             A_{ab}=H^0(X,\cF_{ab})\quad(a\le b)
+\]
+を合成でつないで $\qgr A$ を取る操作である。特異点が孤立しており
+$X$ が四次超曲面または滑らかな二次曲面の二重被覆なら (G4) は不要である。
+\end{thm}
+
+\subsection{四項の例外列}
+$\cB$ を隅 $e_a\cB e_b=\cF_{ab}$ の四行四列の代数層、
+$P_i=\cB e_i$ を左射影とし $P_{i+4}=P_i(H)$ と延ばす。
+この左加群を使う理由は $\mathcal Hom_{\cB}(P_i,P_j)=\cF_{ij}$ である。
+\begin{lem}\label{l:full}
+(G1)--(G3)の下で $P_0,\ldots,P_3$ は $\perf(X,\cB)$ の充満例外列であり、
+この圏のSerre関手は $S=(-H)[3]$ である。
+\end{lem}
+\begin{proof}
+$U$ での行列traceによる双対は反射性と(G1)により
+$\cB\simeq\RH_X(\cB,\OO_X)$ に延びる。
+有限局所射影複体上の双対性と $\omega_X=\OO_X(-H)$ からSerre関手を得る。
+(G2)は例外列の条件である。(G3)の操作は
+$\RRH(P_i,L)\otimes P_i\to L$ の錐の各成分であり、
+例外列の生成部分への射影の余りを計算する。従ってその部分は
+$P_4,\ldots,P_7$ を含み、$H$ による捻りで閉じている。
+共通零点を持たない四つの $H$ 切断のKoszul列から、逆の捻りでも閉じる。
+よって全ての $P_i$ を含む。これらの右直交では、各コホモロジーの
+各頂点成分の十分正の捻りの切断が零なので対象は零である。
+有限例外列が生成する部分は許容的だから充満性を得る。
+\end{proof}
+
+\begin{lem}\label{l:pure}
+全ての連続四項は充満強例外列で、$a\le b$ なら $\Ext^{>0}(P_a,P_b)=0$、
+$a>b$ なら $\Hom(P_a,P_b)=0$ である。
+\end{lem}
+\begin{proof}
+$P_{i+4}=S^{-1}(P_i)[3]$ により連続四項は回転で得る。
+純性の議論を記す。例外対 $D,E$ について
+\[
+ L_D E\to\RRH(D,E)\otimes D\to E,\qquad
+ D\to\RRH(D,E)^*\otimes E\to R_E D
+\]
+を三角とする。この規約では変異は相互に逆である。
+四項の先頭 $D$ を右へ三回移せば $S^{-1}D[3]$ となる。
+実際、最後の対象は残る三項への射が全て零で、その左直交は $S^{-1}D$ で生成される。
+各三角から $D$ への導来Homは一段ずつ $[-1]$ だけ移るのでシフトも決まる。
+
+螺旋の任意の隣接対 $E,F$ を取る。
+$F$ を右へ一つ外に置き、直前の四項の末尾が $E$ となるようにする。
+先頭を右に二回変異した対象は $L_E F$ である。
+層を通る右変異は非正次数にある対象を非正次数に保ち、層を通る左変異は
+非負次数にある対象を非負次数に保つ。これは上の三角と標準の切断から従う。
+従って $L_E F$ は層で、第一の三角は短完全列であり、高次の $\Ext(E,F)$ は消える。
+この議論は層からなるどの充満四項にも適用できる。
+任意の二項の距離については後の項とその直前の項を左変異し、得た短完全列に
+前の項からのHomを適用すれば、二つの短い距離に帰着する。
+これで全ての四項の強性を得る。
+
+さらに長い距離では、強例外列の和を傾斜対象として、その自己準同型環 $D$ の
+完全複体へ移す。これは生成元上の導来自己準同型が次数零に集中することによる。
+$D$ は四頂点の有向代数なので大域次元は3以下である。従って
+$S^{-1}[3]=\RRH_D(D^*, -)[3]$ は非正次数を保つ。
+四項の射影からその任意の正回転への正次数の射は消える。負次数はもとの層で消える。
+逆方向のHomはSerre双対と、距離3以内の半直交性から消える。
+\end{proof}
+
+\begin{lem}\label{l:numeric}
+全ての整数 $a,b$ について
+$\chi(P_a,P_b)=\binom{b-a+3}{3}$（多項式の値）である。
+\end{lem}
+\begin{proof}
+$K_0\otimes\mathbb Q$ は四次元であり $H$ 捻り $T$ は $(T-1)^4=0$ を満たす。
+これは四切断のKoszul列による。$t=\log(T)/4$ とおく。
+$\chi(P_0,T^m P_0)$ は階数16、$H^3=4$ により最高係数 $64/6$ の三次式である。
+従って $[P_0]$ は巡回ベクトルであり、これを1として
+$K_0\otimes\mathbb Q=\mathbb Q[t]/(t^4)$ と表示できる。
+$\ell(v)=\chi(1,v)$ とすると $\chi(v,w)=\ell(v(-t)w(t))$ である。
+$f(x)=\ell(e^{xt})$ は最高係数 $1/6$、$f(0)=1$ で、
+Serre双対より $f(x)=-f(-4-x)$ である。この三条件から
+$f(x)=\binom{x+3}{3}$、特に $\ell(t^2)=2$、$\ell(t^3)=1$ となる。
+
+$[P_i]=v_i$ の定数項は一般階数比より1である。
+$\ell(v_i(-t)v_i(t))=1$ より対数の二次係数は零、
+$v_i=\exp(a_i t+c_i t^3)$ と書ける。$a_{i+4}=a_i+4$、$c_{i+4}=c_i$ となる。
+前補題から $0<j-i<4$ では
+\[
+ \dim\Hom(P_i,P_j)=\chi(P_i,P_j)+\chi(P_j,P_i)=2+2(a_j-a_i)^2.
+\]
+有理数の平方の二倍が整数ならその有理数は整数である。
+隣接する非零射は一般点で同型である。実際、捻りの指数4より
+一般点の重み1の階数4の束は単純である。この射が余次元1でも同型なら
+反射性で同型となり半直交性に反する。従って余核の台は因子を含み、
+$P_0$ からの層Homを施しても $U$ 上ではこれを検出する。
+ゆえに $\chi(P_0,T^m(P_{i+1}-P_i))$ の二次係数は正である。
+これは $8(a_{i+1}-a_i)$ であり、隣接四差の和は4なので各差が1となる。
+逆向きのEuler数が距離1で零だから $c_i=c_{i+1}$ でもある。結論が従う。
+\end{proof}
+
+\subsection{線型解消と四移動}
+\begin{lem}\label{l:linear}
+(G1)--(G3)の下で $A_{ij}=\Hom(P_i,P_j)$ は標準型AS正則である。
+\end{lem}
+\begin{proof}
+$i$ から $i+3$ の四項に限り、共変表現可能関手 $\Hom(P_j,-)$ を
+射影とする加群圏で、$i$ の単純の極小射影分解を取る。
+強性と充満性により、これを表現する複体は次数0から3にあり、
+\[
+ P_i\to D_1\to D_2\to D_3,\qquad
+        D_r\in\operatorname{add}(P_{i+r},\ldots,P_{i+3})
+\]
+の形である。この複体は $S^{-1}P_i=P_{i+4}[-3]$ と同型である。
+実際、四項への導来Homを取るとSerre双対でちょうど当該単純になる。
+したがって最後に余核を加えて完全列
+\[
+ 0\to P_i\to D_1\to D_2\to D_3\to P_{i+4}\to0
+\]
+となる。$P_{i+1},\ldots,P_{i+3}$ の各々からHomを取ると、
+全項への高次Extが消え、左端へのHomが零なので $D_1$ 以降は完全である。
+また $P_{i+4}$ から $D_1,D_2,D_3$ へのHomは零である。
+従って $D_1$ から右は、次の四項上で反変表現可能関手を射影に取った
+最後の単純の極小分解になる。極小性は同型成分がないことによる。
+今度は添字が逆に制約され $D_r\in\operatorname{add}(P_{i+1},\ldots,P_{i+r})$ である。
+ゆえに $D_r$ は $P_{i+r}$ の直和で、多重度は補題\ref{l:numeric}から順に $4,6,4$ である。
+
+さらに $l\le i$ なら $P_l$ から全列へ、$l\ge i+4$ なら全列から $P_l$ へ
+Homを取っても高次Extは消える。既に調べた四項と合わせると、
+全ての位置で両側の線型分解を得る。互いに射影双対であるから
+AS双対性も従う。これで次数一生成性、二次性も同時に証明された。
+\end{proof}
+
+\begin{lem}\label{l:period}
+この列の $H$ 捻りによる四移動は、射影的に最上直線による標準四移動である。
+標準折り畳みの射影中心とBrauer類は与えた $(X,\alpha)$ に一致する。
+\end{lem}
+\begin{proof}
+まず幾何的四移動で折り畳む。長さ $4m+b-a$ の隅は
+$H^0(X,\cF_{ab}(mH))$ である。負の長さでは補題\ref{l:pure}により零で、
+切断環上有限である。中心はこの切断環に等しい。
+実際、斉次中心元は局所自明化の下で高い捻りの全切断と可換なので
+$U$ 上でスカラーであり、正規性で延びる。逆にスカラー切断は全て中心に入る。
+層化は $\cB$ を戻し、右の $\qgr A$ は $\coh(X,\cB)$ と同値である
+（\cite[補題2.1]{eq}と同じ次数の付け替え）。
+従って右標準対象 $Q_i=\pi e_i A$ について $Q_{i+4}=Q_i(-H)$ であり、
+trace双対により完全複体上のSerre関手は $(-H)[3]$ となる。
+全ての対象が完全であることは、中心有限性と補題\ref{l:linear}の有限分解による。
+
+射の上での照合を記す。$V_i=A_{i,i+1}$ は $Q_{i+1}\to Q_i$ の空間である。
+$F$ を $i+1$ からの三次の関係交叉とし、最上直線の生成元を
+$w_i\in V_i\otimes F$、$w_{i+1}\in F\otimes V_{i+4}$ とする。
+$L(b)=(1\otimes b)w_i,\ D(b)=(b\otimes1)w_{i+1}$ とおく。
+\cite[補題2.2]{rig}の切断計算を $N=e_iA/(e_iA)_{\ge i+2}$ までで行うと、
+\[
+ \Ext^3(Q_i,Q_{i+5})\simeq\Ext^4_{\gr A}(N,e_{i+5}A)
+ \simeq V_i^* .
+\]
+実際さらに切ったときに加わる単純の位置は $i+2$ 以上で
+右辺の計算に寄与しない。$g\in V_i^*$ を $v\in V_i$ で前合成した
+最上類は $g(v)$ である。これは $V_i\otimes S_{i+1}\subset N$ への制限である
+（$S_a$ は位置 $a$ の単純）。
+
+一方 $u\in V_{i+4}$ で後合成した類は
+\[
+ \Ext^4_{\gr A}(N,e_{i+4}A)=
+ \frac{\CC\oplus(V_i^*\otimes V_{i+4})}
+ {\langle(\pm g(L(b)),g\otimes D(b)):\ g\in V_i^*,\ b\in F^*\rangle}
+\]
+の $(0,g\otimes u)$ である。符号は一つに固定する。この式は
+$0\to V_i\otimes S_{i+1}\to N\to S_i\to0$ の二つのKoszul分解を
+馬蹄補題でつないで得る。混合微分は長さ $a$ の関係交叉から
+先頭の一文字を切り出し $V_i$ と残りの長さ $a-1$ の交叉に入れる写像である。
+末字を掛ける微分と可換なので段ごとに交代符号を付ければよく、
+最終項の双対には先頭縮約と末尾縮約が上式の通りに現れる。
+この商での値は共通の非零倍を除いて $g(LD^{-1}u)$ である。
+Serreの跡の自然性から四移動は $DL^{-1}$ に比例する。
+これは主稿 \path{thm:canonical-four} の標準移動である。
+矢ごとの倍率は最上直線の生成元を整数上で順次選び直して吸収できるので、
+標準折り畳みも同じ中心とBrauer類を与える。
+\end{proof}
+
+\begin{proof}[定理\ref{th:all}の証明]
+主稿 \path{thm:frobenius-tensor-reconstruction} により補題\ref{l:linear}の
+最上交叉は直線であり、$[w]\in D$ となる。主稿
+\path{thm:global-component-parameters} とその証明により、AS域は
+$D$ の開部分であり、そこを通る成分のうち最大次元75を持つものは
+$\cW$ だけである。他は全て74以下である。よって交叉点を含め (G4) が
+$\cW$ 所属に同値である。最後の特別な場合は補題\ref{l:period}と
+補題\ref{l:identify}を適用する。四次超曲面に中心一次切断間の二次関係はなく、
+滑らかな二次曲面の二重被覆なら唯一の二次関係は階数5である。
+
+逆に $\cW$ のAS点からは主稿 \path{thm:walsh-marked-center} の四束を取る。
+(G1)は\cite[補題2.1]{eq}による。(G2)と充満性は
+左単純と右単純のKoszul分解を層化することで従う。
+実際、連続四項は前後の項を生成し、全ての捻りを含むから充満である。
+射と高次Extは\cite[補題2.2]{rig}の左版で求まる。
+従って (G3) の各錐は四回の評価後に零となる。
+(G4) は上で見た通りである。こうして組の像を両方向から決めたので、
+\cite[定理1.1]{eq}の単射と合わせて全単射を得る。
+\end{proof}
+
+\begin{cor}\label{c:finite}
+候補の束の反射的Homには一様な有界表示がある。共通零点のない四切断で
+$q:X\to\PP^3$ を定め、$a_r=[z^r](1+z+z^2+z^3)^4$ とおくと
+\[
+ q_*\cF_{ij}\simeq
+ \bigoplus_{0\le4l+j-i\le12}\OO_{\PP^3}(-l)^{a_{4l+j-i}}
+ \qquad(0\le i,j\le3).
+\]
+\end{cor}
+\begin{proof}
+正負の方向のExt消滅とSerre双対により全捻りの中間コホモロジーは零である。
+(G1)により有限直像は正則基底上の束である。従ってHorrocksの分裂判定で直線束の和になる。
+長さ $n$ の切断次元は $n\ge0$ で $\binom{n+3}3$、負では零なので、
+生成関数に $(1-z^4)^4$ を掛けると表示を得る。
+\end{proof}
+従って探索時にはこの16個の固定した分裂束上に、$q_*\OO_X$ の作用、
+単位、合成写像を置ける。これらは有限個の斉次多項式の係数で記述される。
+$U$ 上での行列環条件、指定された分裂の類と頂点階数を照合すれば、
+分裂のgerbe上で四束が戻る。これは有界性の記述であり、
+任意の入力形式のBrauer類の比較手順を与えるものではない。
+
+\section{節点の吹上げによるもう一つの判定}
+\begin{thm}\label{th:blow}
+$X$ は通常二重点だけを許す四次超曲面または滑らかな三次元二次曲面の
+四次分岐二重被覆とする。$U$ 上のBrauer類 $\alpha$ の関数体での指数を4とする。
+$\pi:Y\to X$ を全節点の吹上げ、$j_p:Q_p=\PP^1\times\PP^1\to Y$ を例外因子とする。
+$(X,\alpha)$ が実現されることと次の条件は同値である。
+
+$\alpha$ は $Y$ 上の $\widetilde\alpha$ に延びる。各 $Q_p$ で罫線の順序と
+捻りの自明化（重み1の直線束 $L_p$）を選ぶとき、ある選択で
+$D^b(Y,\widetilde\alpha)$ に次の形の充満例外列が存在する。
+\[
+ \left(
+ \left(j_{p*}(L_p\otimes\OO_{Q_p}(-1,-1)),
+       j_{p*}(L_p\otimes\OO_{Q_p}(0,-1))\right)_{p},
+             F_0,F_1,F_2,F_3\right).
+\]
+最後の四つは重み1の階数4のベクトル束とする。
+強性も行列式も仮定しない。この条件が成り立てば節点数は30である。
+\end{thm}
+\begin{proof}
+必要性は主稿 \path{thm:thirty-node-dihedral-cover} の解消上の構成と
+\path{thm:nodal-center-special-values} による。有限四辺と中心パラメータの条件は
+定理\ref{th:quartic}の証明と同じである。必要な四束は各頂点の分裂束である。
+完備節点の局所表示では全頂点で同じ二つの階数1因子が現れる。
+これを例外上で共通の直線捻りを除いて $\OO,\OO(1,0)$ に延ばす。
+主稿の延長では直和の四冪等元も延びる。実際、
+局所の $\mathcal End$ の各成分は $\OO,\OO(\pm1,0)$ 型なので
+例外に沿う極を許しても切断は増えない。従って直和の各射影が延びる。
+主稿の右加群・左加群と分裂の符号の取り方が逆なら、反対窓を先に取って
+指定した重みの向きに合わせる。異なる節点の対の間は完全直交である。
+
+逆に、この列の末尾の四束で生成される部分を $\cD$ とする。
+半直交性により $F_i|_{Q_p}\otimes L_p^{-1}$ は第一射影からの引戻しである。
+実際、$Q_p$ で第二因子の $\OO(-1),\OO$ による分解を取ると、
+前者に対応する部分は表示した二対象の押出し前の対が生成し、
+その左直交が第一射影からの引戻しである。従って $\cD$ の全対象に対し
+同じ制限条件が導来の意味で成立する。以下 $H$ は引戻しをも表す。
+$\cD$ は $\pm H$ の捻りで保たれ、
+$\omega_Y=\OO_Y(-H+\sum Q_p)$ である。$D,E\in\cD$ に対し
+\[
+ \RRH_Y(D,E(-H))\ \xrightarrow{\sim}\
+           \RRH_Y(D,E\otimes\omega_Y)
+\]
+となる。余りは各 $Q_p$ の上で第二因子に $\OO(-1)$ を含むためである。
+よって $\cD$ のSerre関手は $(-H)[3]$ である。
+
+補題\ref{l:pure}の証明はこの四項にも適用できる。
+純性には周囲の捻られた連接層の標準の切断を使えばよく、
+$\cD$ が切断で閉じることを要しない。ゆえに全 $m\gg0$ について
+$H^{>0}(Y,\mathcal Hom(F_a,F_b)(mH))=0$ である。
+Lerayと底のSerre消滅から $\mathcal Hom(F_a,F_b)$ の高次直像は零である。
+また $E_i=F_i|_U$ とすると
+\[
+             \pi_*\mathcal Hom(F_a,F_b)=j_*\mathcal Hom(E_a,E_b).
+\]
+実際、例外に $n\ge1$ の極を許すときの逐次商は第二因子に $\OO(-n)$ を持ち、
+切断がない。従って右辺は左辺から増えない。
+中間コホモロジーは全捻りで消える。順方向は補題\ref{l:pure}、逆方向は
+$\cD$ のSerre双対と半直交性を使う。捩れなしと射影双対性により
+これらの直像は極大Cohen--Macaulayである
+（\cite[補題2.1]{eq}と同じ層Extの消滅判定）。
+従って (G1)、(G2) を得る。
+
+$F_b$（$4\le b\le7$）に対して四項の評価で残りを取れば $\cD$ 内で零になる。
+$\mathbf R\pi_*\RH_Y(F_a,-)$ を施すと、これが正確に (G3) である。
+実際、最初の列と各評価の項で高次直像が消え、評価の係数は大域切断で得られ、
+射は $U$ 上の合成からの延長である。
+よって定理\ref{th:all}の末尾により実現される。節点数は必要性から従う。
+\end{proof}
+
+\section{判定の範囲}
+定理\ref{th:all}の右辺は四束の存在で定義した組の集合であり、
+別の四束があっても同じ組の上に圏同値類が増えることはない。
+定理\ref{th:blow}は滑らかな射影多様体上の例外列だけを使う。
+定理\ref{th:quartic}はさらに通常の四次超曲面で三次元上の存在条件を除いたが、
+指定した $X$ とK3から再構成した四次式の照合は残る。
+任意の入力 $X$ でこの照合が最初の二条件から従うか、
+二重被覆のK3切断で二つの罫線を含む格子に対し同じ評価列が得られるかは未解決である。
+以下の文献と主稿からの入力を含む論証の独立監査と初出性の確認は完了していない。
+
+\begin{thebibliography}{99}
+\bibitem{main} 標準14641型AS正則 $\ZZ$-代数の完全分類に向けて、
+\path{uedakazushi/nc-p3}、\path{papers/nc-p3.tex}、数学版2763。
+節内のラベルを参照した。
+\bibitem{rig} 非可換射影三空間の標準列の剛性と楕円四次曲線、
+同リポジトリ、\path{papers/elliptic-equivalences.tex}、v1.8。
+\bibitem{eq} 非可換射影三空間のWalsh成分における導来同値、
+同リポジトリ、\path{papers/walsh-equivalences.tex}、v1.0。
+\bibitem{BP} A.~Bondal and A.~Polishchuk,
+\href{https://www.mathnet.ru/eng/im877}{Homological properties of associative algebras: the method of helices}, Izv.\ RAN Ser.\ Mat.\ 57 (1993), no.~2, 3--50.
+\bibitem{Kl} R.~Kloosterman, Noether--Lefschetz theorem for hypersurface sections of singular threefolds,
+\href{https://arxiv.org/abs/1403.3609}{arXiv:1403.3609}.
+\bibitem{Ku} A.~Kuznetsov, Lefschetz decompositions and categorical resolutions of singularities,
+\href{https://arxiv.org/abs/math/0609240}{math/0609240}.
+\bibitem{Po} A.~Polishchuk, Simple helices on Fano threefolds,
+\href{https://arxiv.org/abs/0710.4195}{arXiv:0710.4195}.
+\bibitem{RS} G.~V.~Ravindra and V.~Srinivas,
+\href{https://doi.org/10.1016/j.jalgebra.2008.09.003}{The Noether--Lefschetz theorem for the divisor class group},
+J.~Algebra 322 (2009), 3373--3391.
+\bibitem{ST} P.~Seidel and R.~Thomas, Braid group actions on derived categories of coherent sheaves,
+\href{https://arxiv.org/abs/math/0001043}{math/0001043}.
+\bibitem{Yo} K.~Yoshioka, Moduli spaces of twisted sheaves on a projective variety,
+\href{https://arxiv.org/abs/math/0411538}{math/0411538}.
+\end{thebibliography}
+\end{document}

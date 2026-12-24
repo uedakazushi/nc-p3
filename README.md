@@ -28,7 +28,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 完全分類まで途中公表は行いません。
 
-[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh導来同値](papers/walsh-equivalences.tex)・[例外点](research/walsh-equivalences.md)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
+[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[導来](papers/walsh-equivalences.tex)・[Walsh逆構成](papers/walsh-geometry.tex)・[ノート](research/walsh-equivalences.md)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 
