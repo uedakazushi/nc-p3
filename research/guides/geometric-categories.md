@@ -837,3 +837,23 @@ PY
 ```
 
 [三十六の部分系](../../sections/reflection_octad_weyl.tex) の根の交わりの大きさと直交する符号なし二根の組数を調べ、[Hurwitzの計算](../../sections/reflection_octad_hurwitz.tex) を検算する。分岐の巡回型の候補は正規化の種数が1なら7,029通り、0なら2,962通りである。各候補の被覆の存在は仮定しない。最後は [節点での四点の和](../../sections/reflection_octad_singular.tex) の次数の下限648を与える。尖点の場合は加法群上の差から下限1,260を得る。
+
+## 心の差が残る有限集合と反復拡大
+
+[第一拡大の持上げと切断の左作用](../../sections/derived_two_actions.tex) が、[有限個の周期的な単純対象を除いた全コホモロジーの一致](../../sections/derived_finite_support.tex) を与える。標準対象の像で余分なコホモロジーが曲線に沿って残るなら、左作用の有限生成性から反標準方向の自己準同型の次元が非有界になる。一方、第一拡大の持上げとEuler数から有界となる。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+from sympy import Matrix, Symbol
+from verify_derived_bidual import hilbert
+n = Symbol("n")
+L = Matrix([[1,-2,1,0],[0,1,-2,1]])
+H = Matrix(4,4,lambda i,j: hilbert(4*n+j-i))
+print((L*H*L.T).applyfunc(lambda x: x.expand()))
+print((H*L.T)[0,:].applyfunc(lambda x: x.expand()))
+PY
+```
+
+二階差分どうしで零行列となり、階数一の標準対象からは $4n+3,4n+4$ が残る。これは [数値格子](../../sections/derived_lattice.tex) で基底を $1,x,x^2,x^3$ とした計算である。
+
+[最小の例外集合](../../sections/derived_periodic_test.tex) は移した標準列の四項から、非零次数のコホモロジーと零次の評価射の核、余核の組成因子を取り、反標準移動で閉じて作る。単純のHilbert多項式を定数1に限定しない。一軌道については [反復拡大のLoewy長の有界性](../../sections/derived_orbit_algebra.tex) が [非自明な捻りの存在](../../sections/derived_orbit_twist.tex) に必要十分である。基本代数 $B$ の次元と単純の定数Hilbert多項式 $d$ から、生成元による点の係数 $d^2\dim B$ が決まる。二つ以上の軌道での生成元や関係式がこれだけで決まるとは限らない。

@@ -21,9 +21,9 @@
 
 [安定束と同値の群oid](../../sections/geometric_stack.tex)では起点の移動を整数で保つ。四移動を忘れてから整数に戻す障害は各成分の非空開部分で位数4であり、点の慣性に制限した位数は最小周期を $p$ として $4/p$ である。[切断の族](../../sections/geometric_families.tex)では滑らかな曲線やK3を使った特殊化が必要十分になる。[九成分を周回する閉路](../../sections/geometric_monodromy.tex)は起点移動とは独立に被覆に作用する。
 
-[全十七成分の導来比較](../../sections/derived_all_components.tex)でも同じ表を使う。有界導来圏の共変な複素線型三角同値から、[一般点での階数](../../sections/derived_generic_rank.tex)を保つ次数を選び、[二重双対](../../sections/derived_bidual.tex)で標準列を復元する。[負方向の切断数](../../sections/derived_negative_sections.tex)の上界には[曲線の二つの心](../../sections/derived_curve_sections.tex)も使う。個々の三角同値による心の移動は別の問題である。
+[全十七成分の導来比較](../../sections/derived_all_components.tex)でも同じ表を使う。有界導来圏の共変な複素線型三角同値から、[一般点での階数](../../sections/derived_generic_rank.tex)を保つ次数を選び、[二重双対](../../sections/derived_bidual.tex)で標準列を復元する。[負方向の切断数](../../sections/derived_negative_sections.tex)の上界には[曲線の二つの心](../../sections/derived_curve_sections.tex)も使う。
 
-さらに、導来同値はシフトを合わせると[一次元以下を除いた全コホモロジー](../../sections/derived_divisorial.tex)で、得られたアーベル圏同値と自然に一致する。[同値関手の合成](../../sections/derived_functorial.tex)と両立し、[数値作用](../../sections/derived_lattice.tex)には点の類を何倍加えるかという整数が残る。[長さ一の点](../../sections/derived_rigid_points.tex)では被約な孤立点がちょうど球面対象を与え、一つでもあればこの整数は任意になる。動く点の間の拡大も同じ四位置の解消で計算できる。
+さらに、導来同値はシフトを合わせると[有限個の周期的な単純対象を除いた全コホモロジー](../../sections/derived_finite_support.tex)で、得られたアーベル圏同値と自然に一致する。[同値関手の合成](../../sections/derived_functorial.tex)と両立し、[数値作用](../../sections/derived_lattice.tex)には点の類を何倍加えるかという整数が残る。[長さ一の点](../../sections/derived_rigid_points.tex)では被約な孤立点がちょうど球面対象を与え、一つでもあればこの整数は任意になる。動く点の間の拡大も同じ四位置の解消で計算できる。[一軌道に支えられた自己同値](../../sections/derived_orbit_twist.tex)は、反復拡大のLoewy長が有界なら無限巡回群をなし、非有界なら恒等だけである。
 
 [一点での反復拡大](../../sections/point_completion.tex)による別の入口がある。三次元の第一自己拡大で全ての平方が零になる点があることは [S(2,3) への所属](../../sections/point_plane_seven.tex)に必要十分である。その一点から七点を得る。分岐が [Klein 四次](../../sections/point_klein.tex)なら圏は四類になる。対数型の非可換閉代表の上では [拡大の積](../../sections/point_quantum.tex)で四面の輸送や二重直線の貼合せを読める。
 
@@ -62,4 +62,4 @@
 
 当初は、古典曲面と大きな母数を結ぶ R(1,3) と S(2,3)、続いて負成分の非閉類と反転成分の特異な曲面を優先した。現在は全行の複素点で往復の証明を記した。[復元手順と計算例](geometric-categories.md) は個別の幾何と共通の比較の双方を扱う。
 
-導来同値では、心の差が曲線に残り得るか、点の間の拡大から他の成分でも何が復元できるかが問題である。幾何では、成分の交叉や退化が切断の曲線・曲面のどの性質で特徴付くか、反転の鉛筆のモノドロミーが小さいときも八点の圏から三次元の圏がどこまで戻るかが問題である。ここでの全域の分類は任意の底上で圏の族の同値を分類したという主張を含まない。
+導来同値では、複数の軌道でどのような捻りとその間の関係が現れるか、点の間の拡大から各成分で何が復元できるかが問題である。幾何では、成分の交叉や退化が切断の曲線・曲面のどの性質で特徴付くか、反転の鉛筆のモノドロミーが小さいときも八点の圏から三次元の圏がどこまで戻るかが問題である。ここでの全域の分類は任意の底上で圏の族の同値を分類したという主張を含まない。

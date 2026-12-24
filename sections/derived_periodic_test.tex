@@ -1,0 +1,88 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{有限な例外集合と恒等性の判定}
+\label{sec:derived-periodic-test}
+
+\begin{proposition}[最小の例外集合]\label{prop:derived-periodic-support}
+$G\in K_{\le1}$ に対し、全ての $k$ で
+$Q_E\mathcal H^k G\simeq Q_E\mathcal H^k$ となる最小の
+$E\subset\mathcal P$ が存在し、定理\ref{thm:derived-finite-support}の証明の集合に等しい。
+これを $E(G)$ と書くと
+\[
+    E(G^{-1})=E(G),\qquad E(G_2G_1)\subset E(G_1)\cup E(G_2).
+\]
+また心の自己同値 $L$ による共役で $E(G)$ は $L(E(G))$ に移る。
+$E(G)\subset E$ なら $G$ は全コホモロジーが $\mathcal C_E$ に入る
+充満部分圏を保ち、その上で自己同値を誘導する。
+\end{proposition}
+\begin{proof}
+条件を満たす集合で割ると、各 $GP_i$ の非零次数のコホモロジーは消える。
+$M=\mathcal H^0(GP_i)$ には商で $P_i$ への同型がある。
+系\ref{cor:derived-divisorial-hom}の証明と同じく、$P_i$ への射は
+この商でも一意に戻る。戻った射 $M\to P_i$ は評価射を経由し、
+$D^2M\simeq P_i$ だから評価の非零定数倍である。
+従って評価の核、余核も商で消える。
+これは前定理の証明で集めた全ての単純因子が必要なことを示す。
+残りは自然同型に逆関手を前から入れることと、合成、共役によって従う。
+最後の主張は、全ての $Q_E\mathcal H^k$ の共通の零対象を取ればよい。
+\end{proof}
+
+\begin{theorem}[周期的な単純だけでの検出]\label{thm:derived-periodic-test}
+$E$ を $E(G)$ を含む $\mathcal P$ の任意の部分集合とする。
+$G\in K_{\le1}$ が恒等関手に三角関手として同型となる必要十分条件は、
+全ての $S\in E$ に対して $GS$ が心に入ることである。
+像の単純性も全射性も仮定しない。
+特に一般の三角同値 $F$ は、
+全ての $S\in\mathcal P_{\rm per}$ が $F[a_F]$ で心に移るとき、
+かつそのときに限り $D^b(L_F)[-a_F]$ に同型となる。
+\end{theorem}
+\begin{proof}
+心の任意の $M$ に対し $X=G^{-1}M$ とする。
+命題\ref{prop:derived-periodic-support}により、
+非零次数のコホモロジーは $\mathcal C_E$ に入る。
+最高の非零次数が $u>0$ なら、その単純商を取ると
+$X\to S[-u]$ が非零となる。しかし $M\to GS[-u]$ は零である。
+最低次数 $v<0$ も、単純部分対象からの $S[-v]\to X$ が
+$GS[-v]\to M$ に移ることから同様に除かれる。
+従って $G^{-1}$ は心を心へ送る。切断三角を使うと $t$ 完全となり、
+同値であるから心の同値を誘導する。
+定理\ref{thm:derived-functorial}によりその心での作用は恒等に同型である。
+
+最後に標準列 $(P_{-j})_{j\in\mathbb Z}$ は
+\cite[Definition~A.1]{BondalOrlovReconstruction}の豊富列である。
+$j\ll0$ での評価の全射性と高次拡大の消滅は
+一次生成性、有限生成性と別稿 \path{papers/elliptic-equivalences.tex} の
+\path{lem:duality} による。$M$ から $P_{-j}$ への射の消滅は
+固定した標準対象の有限和から $M$ への全射を使えば分かる。
+従って同文献のProposition~A.3で恒等との同型が三角関手について得られる。
+最後の主張では $G=F[a_F]D^b(L_F^{-1})$ に適用する。
+$L_F$ は次元を保ち、Serre関手と可換なので周期的な単純を全単射に移す。
+\end{proof}
+
+\begin{corollary}[一軌道に支えられた核]\label{cor:derived-periodic-orbit}
+$E$ を $\mathcal P_{\rm per}$ の一つの $T$ 軌道とし、
+$K_E=\{G\in K_{\le1}\mid E(G)\subset E\}$ とする。
+各 $G\in K_E$ には一意な整数 $b(G)$ があり、ある $r$ を用いて
+\[
+                       GS\simeq T^r S[2b(G)]\qquad(S\in E)
+\]
+と書ける。$b:K_E\to\mathbb Z$ は単射準同型である。
+特に $S$ が球面対象なら $K_{\{S\}}$ はその球面捻りで生成される無限巡回群である。
+\end{corollary}
+\begin{proof}
+$Y=GS$ のコホモロジーの両端を $v\le u$ とする。
+最高次数から単純商を、最低次数から単純部分対象を取る。
+一軌道なので適当な $r$ によって両者を一致させられ、非零の射
+\[
+            Y\longrightarrow\mathcal H^uY[-u]
+             \longrightarrow T^r\mathcal H^vY[-u]
+             \longrightarrow T^rY[v-u]
+\]
+を得る。実際、第 $u$ 次に非零射を誘導する。
+$G$ で戻せば $S\to T^r S[v-u]$ なので $v=u$ で、射は同型である。
+しかも単純を経由するから $\mathcal H^uY$ も単純となる。
+$G$ が $T$ と可換なので移動とシフトは軌道で共通である。
+点の類は定理\ref{thm:derived-lattice}で固定されるからシフトは偶数である。
+これで加法性が分かり、単射性は定理\ref{thm:derived-periodic-test}から従う。
+球面捻りは命題\ref{prop:derived-spherical-index}の三角で例外集合が $\{S\}$ に入り、
+$S$ を $S[-2]$ に移すので $b=-1$ となる。
+\end{proof}

@@ -1,0 +1,117 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{移された標準対象の各コホモロジーに残る作用}
+\label{sec:derived-two-actions}
+
+ここから定理\ref{thm:derived-divisorial}で除いた曲線を戻す。
+中心上の有限性も、曲線上の加群の分類も使わない。
+そのために、第一拡大は複体から各コホモロジーへほぼ制限できることと、
+三角同値で移した標準列には、列の射による作用が残ることを使う。
+前者で自己拡大を上から、後者で自己準同型を下から抑える。
+
+$T=s^{-1}$ とする。$\mathcal C$ は任意の標準AS点の心とする。
+
+\begin{lemma}[第一拡大を持ち上げる障害]\label{lem:derived-first-lift}
+固定した有界複体 $X$ に対し、$N=\mathcal H^k X$ とすると
+\[
+ \dim\operatorname{Ext}^1(N,T^n N)
+       \le\dim\operatorname{Hom}(X,T^n X[1])+O(1)
+                    \qquad(n\to+\infty)
+\]
+である。
+\end{lemma}
+\begin{proof}
+$X$ をずらして $k=0$ とする。
+$B=\tau_{\le0}X,\ C=\tau_{<0}X,\ U=\tau_{>0}X$ と置く。
+$\alpha:N\to T^nN[1]$ を $N\to T^nB[1]$ へ持ち上げて
+$B\to N$ と合成し、さらに $X\to T^nB[1]$ へ延ばす。
+二段の障害は順に
+\[
+          \operatorname{Hom}(N,T^n C[2]),\qquad
+          \operatorname{Hom}(U,T^n B[2])
+\]
+に入る。いずれも各コホモロジーの間では第三以上の拡大だけを使い、
+定理\ref{thm:derived-divisorial-dual}で有界である。
+従って有界余次元の部分空間でこれらを線型に選べる。
+
+最後に $T^nX[1]$ に写す。この射が零なら元の $\alpha$ は零である。
+実際、$B$ に制限すると $B\to T^n B[1]$ が零になる。
+$\operatorname{Hom}(B,T^n U)=0$ だからである。
+$T^nN[1]$ に写せば $\alpha$ と $B\to N$ の合成が零となり、
+$\operatorname{Hom}(C[1],T^nN[1])=0$ から主張を得る。
+\end{proof}
+
+\begin{lemma}[切断の左からの有限生成]\label{lem:derived-left-sections}
+$G$ を $D^b(\mathcal C)$ の三角自己同値とする。
+以下の各列 $(N_j)$ を考える。
+\begin{enumerate}
+\item 固定した $k$ について $N_j=\mathcal H^k(GP_j)$。
+\item $G\in K_{\le1}$ のとき、自然な評価
+\[
+             \mathcal H^0(GP_j)\longrightarrow D^2\mathcal H^0(GP_j)
+\]
+の核の列および余核の列。
+\end{enumerate}
+このとき $N_{i-4n}\simeq T^nN_i$ である。各 $i$ について、有限個の整数
+$d$ と切断 $u_d:P_0\to T^dN_i$ を取れ、$n\gg0$ で
+\[
+ \bigoplus_d\operatorname{Hom}(T^dN_i,T^nN_i)
+        \longrightarrow\operatorname{Hom}(P_0,T^nN_i),\qquad
+             (b_d)\longmapsto\sum_d b_d u_d
+\]
+は全射となる。同じ $d$ の反復を許す。
+\end{lemma}
+\begin{proof}
+四位置の同型はSerre関手との可換性と補題\ref{lem:derived-bidual}による。
+位置 $j$ を減らす向きに
+$A_{hj}=\operatorname{Hom}(P_j,P_h)$ が $N_j$ から $N_h$ へ作用する。
+従って $\operatorname{Hom}(P_0,N_j)$ は左加群をなす。
+十分小さい $j$ の範囲に切ってこれが有限生成であることを示す。
+
+まず任意の有界複体 $Z$ に対し
+\[
+                      \bigoplus_{j\le j_0}\operatorname{Hom}(Z,P_j[k])
+\]
+は有限生成左加群である。$Z=P_l$ なら十分小さい $j$ では $k=0$ のみで
+自由左加群の切断となる。省いた有限範囲は有限次元である。
+全ての $k$ でこの性質を持つ $Z$ は、長完全列と
+定理\ref{thm:all-category-domains}の左Noether性により三角と直和因子で閉じる。
+よって標準列による生成から従う。
+
+第一の列では $j\ll0$ で
+\[
+ \operatorname{Hom}(P_0,\mathcal H^k(GP_j))
+    \simeq\operatorname{Hom}(P_0,GP_j[k])
+    \simeq\operatorname{Hom}(G^{-1}P_0,P_j[k]).
+\]
+最初の同型には、四位置ごとに $T$ で移した有限個のコホモロジー対象に対する
+高次消滅を使う。従って同型は切断の射に関して自然で、左作用も一致する。
+第二の列では二重双対の列は定理\ref{thm:derived-all-components}と
+定理\ref{thm:derived-functorial}により射ごと標準列に同型である。
+従って核では左Noether性を使える。余核についても、像の列がやはり
+四位置ごとに $T$ で移るので、十分先では切断が余核への全射を与える。
+
+この有限生成性を位置 $i-4n$ に制限する。
+生成位置 $l$ がこの剰余類にないなら、それ以下で一番近いこの剰余類の位置 $h$ へ
+$A_{hl}$ の基底で移す。一次生成性により $j\le h$ なら
+$A_{jh} A_{hl}=A_{jl}$ だから、有限個の新しい生成元で足りる。
+左作用による射は表示した全ての射の一部なので、主張の全射を得る。
+\end{proof}
+
+\begin{corollary}[自己準同型の増大と周期性]\label{cor:derived-left-growth}
+補題\ref{lem:derived-left-sections}の各列で $N=N_i$ とする。
+\begin{enumerate}
+\item $\dim\operatorname{Hom}(N,T^n N)$ が $n\to+\infty$ で有界ならば
+$N$ は次元零以下である。
+\item $N$ が次元零以下なら、全ての単純組成因子は $T$ で有限軌道を持つ。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+前補題の左辺の次元は有限個の $n-d$ での自己準同型の次元の和である。
+一方、右辺の次元は $N$ のHilbert多項式の $4n$ での値だから第一項が従う。
+第二項では、$n\gg0$ で $P_0$ からの切断が $T^n N$ を生成する。
+実際、$P_{4n}$ からの評価の全射性を $T^n$ で移せばよい。
+従って $T^n N$ は固定した有限個の $T^d N$ の有限直和の商である。
+次元零以下では定数Hilbert多項式の加法性と正値性により有限長である。
+よって組成因子 $S$ の $T^n S$ は有限個の同型類しか取らない。
+$T$ は同値なので軌道全体が有限となる。
+\end{proof}
