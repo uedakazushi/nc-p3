@@ -789,6 +789,25 @@ print(len(frozenset.union(*items[0])), len(items[0] & items[action[0]]))
 PY
 ```
 
+## 六つのペンタッドと判別式5
+
+[五次元格子を含むHessianの周期](../../sections/reflection_pentads_period.tex) を持つ三次曲面は、[滑らかな種数2曲線と許されたペンタッド](../../sections/reflection_pentads_cubic.tex) から構成できる。この部分で周期に直交する所定の直線は一意で、Picard数が高くても曲線と印が圏に戻る。抽象的なKummer被覆を固定する問題全体は [原始埋込み](../../sections/reflection_jacobian_transcendental.tex) を使う。
+
+[二種類の壁](../../sections/reflection_pentads_walls.tex) は積偏極と [判別式5の実乗法](../../sections/reflection_pentads_abelian.tex) である。実乗法の各作用は二捩れを四元体上の二次元空間にし、その [五本の直線](../../sections/reflection_pentads_field.tex) が一つのペンタッドを除く。除かれる印は [高々四つ](../../sections/reflection_pentads_pairs.tex) で、二つの作用は行列環か不定値四元数体を生成する。
+
+[検算](../../computations/reflection_pentads.py) では各候補の交代形式から五直線を取り、ペンタッドの二つの作り方を全ての印で照合する。次の例の五つの二平面は零以外で交わらない。計算は共通の周期を仮定しない。
+
+```sh
+python3 computations/reflection_pentads.py
+python3 -m unittest discover -s tests -p 'test_reflection_pentads.py'
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pentads import lines
+groups = lines((1, 1, 0, 0))
+print(sorted(groups))
+print(len(set.union(*groups.values())))
+PY
+```
+
 ## 反転の行列式四次、二次同種写像と線織面
 
 [四次曲面の全条件](../../sections/reflection_quartic_image.tex)から
