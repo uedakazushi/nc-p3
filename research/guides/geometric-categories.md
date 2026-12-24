@@ -1208,6 +1208,23 @@ PY
 
 八点の偶数部分集合を補集合を除いて取り、交叉形式、二点差で張る部分群、偏極型と次数を調べる。最後の二例は楕円曲線の独立な二点と位数4の一点の生成する群での計算である。二つの自由な点をそれぞれ符号で対にするか、符号を変えて位数4の点を足して対にする。さらにその倍の二捩れで移して八点を作る。
 
+## 全ての複比が次数二になる曲線
+
+七点以上の有標射影直線のモジュライで、滑らかな配置を一般点に持つ曲線を取り、どの四点に忘れても次数2となることを課す。[各対の合流](../../sections/crossratio_curves.tex) は一回で、三点以上を両側に持つ境界は通らない。正の種数なら [楕円曲線の埋込み](../../sections/crossratio_elliptic.tex) に限る。[二点和の逆](../../sections/crossratio_inverse.tex) で全ての点を戻せる。[Hilbertスキームの開部分](../../sections/crossratio_deformation.tex) は滑らかで M₁,ₙ と同型である。
+
+[番号を忘れた超楕円曲線の軌跡](../../sections/crossratio_hyperelliptic.tex) からも元の配置を戻せる。七次の八点では種数三、中央の十二点では種数五の軌跡を用いる。[二成分の圏](../../sections/crossratio_categories.tex) への逆は前者で平方根と二文字、後者で四乗根と微分を付ける。
+
+```sh
+python3 computations/crossratio_curves.py
+python3 -m unittest discover -s tests -p test_crossratio_curves.py
+PYTHONPATH=computations python3 - <<'PY'
+from crossratio_curves import recovery
+print(recovery([1,2,4,8,16,32,64,128],300))
+PY
+```
+
+五点、六点の制約の階数と七点への両立を確認する。楕円曲線内の巡回部分群を使い、七、八、十二点での同時衝突と八点で二十八の合流点が全て異なる場合の両方を検算する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
