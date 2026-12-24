@@ -1,0 +1,381 @@
+"""Outer matrix algebras and AS completion over a field of minimum degree.
+
+See sections/edge_outer.tex. All inputs have passed geometric AS recognition.
+The inner slots are 1,2. The outer algebra in slot 3 is over QQ, represented
+by matrices over the point field. No compositum of the two fields is needed.
+"""
+from itertools import combinations
+from math import gcd, lcm
+
+from flint import fmpq, fmpq_mat, fmpq_poly, fmpz, fmpz_mat
+from sympy.ntheory.residue_ntheory import sqrt_mod
+
+from edge_corner import PAIRS, dense, multiply
+from edge_field import I, ONE, ZERO, Linear, edges_of, sparse, transpose
+
+
+def centralizer(edge, field):
+    """A left K-basis of the rational maps on W that preserve the restricted edge.
+
+    Column (i,j,t) is the i-th entry on b^t e_j. The first edge slot is rational.
+    """
+    d = field.degree
+    b = fmpq_poly([0, 1])
+    perp = field.kernel(map(dense, edge), 16)
+    if len(perp) != 10:
+        raise ArithmeticError('Expected an AS edge of rank six')
+
+    def rows():
+        for row in edge:
+            v = dense(row)
+            for _ in range(d):
+                cuts = [[a[t] for a in v] for t in range(d)]
+                for u in perp:
+                    yield [sum((u[4*k+i]*w[4*k+j] for k in I), ZERO)
+                           for i, j in PAIRS for w in cuts]
+                v = [field.times(x, b) for x in v]
+
+    basis = field.kernel(rows(), 16*d)
+    if len(basis) != d:
+        raise ArithmeticError('The algebra of one-sided endomorphisms has the wrong dimension')
+    return basis
+
+
+def _double(basis, field):
+    """Commutation on four input columns suffices since the algebra is right K-stable."""
+    d = field.degree
+    b = fmpq_poly([0, 1])
+    data = fmpq_mat(16*d*d, 16*d)
+    for a, m in enumerate(basis):
+        for i, j in PAIRS:
+            start = (16*a+4*i+j)*d
+            for k in I:
+                v = m[(4*k+j)*d]
+                for t in range(d):
+                    w = m[(4*i+k)*d+t]
+                    for l in range(d):
+                        data[start+l, (4*i+k)*d+t] += v[l]
+                        data[start+l, (4*k+j)*d+t] -= w[l]
+                    v = field.times(v, b)
+    vectors = _nullspace(data)
+    if len(vectors) != 16:
+        raise ArithmeticError('The descended endomorphism algebra has the wrong dimension')
+    for v in vectors:
+        yield [fmpq_poly(v[d*i:d*i+d]) for i in range(16)]
+
+
+def outer_basis(edge, field):
+    """A rational basis, in the K-frame of the outer slot."""
+    if field.degree == 1:
+        return [[ONE if j == i else ZERO for j in range(16)] for i in range(16)]
+    return list(_double(centralizer(edge, field), field))
+
+
+def _combo(z, vectors):
+    return [sum((x*y for x, y in zip(z, col, strict=True) if x), ZERO)
+            for col in transpose(vectors)]
+
+
+def _rational(x):
+    if x.degree() >= 1:
+        raise ArithmeticError('Expected an entry over the input field')
+    return x[0]
+
+
+def _plane(edge, field):
+    """An invariant line, plane or hyperplane in the outer slot."""
+    rows = list(map(dense, edge))
+    first = [r[:4] for r in rows]
+    u = field.kernel(transpose(first), 6)
+    if len(u) == 3:
+        return [v for v in first if any(v)]
+    if len(u) != 2:
+        raise ArithmeticError('Expected evaluation rank three or four')
+    ker = [[x % field.q for x in _combo(v, rows)] for v in u]
+    for i in (4, 8, 12):
+        space = [r[i:i+4] for r in ker]
+        if any(map(any, space)):
+            return space
+    raise ArithmeticError('All contractions vanish on a nonzero kernel')
+
+
+def _kernel(equations, d):
+    """Sixteen unknowns over QQ. Each equation has d rational coordinates."""
+    a = fmpq_mat([[x[t] for x in row] for row in equations for t in range(d)])
+    return _nullspace(a)
+
+
+def _nullspace(a):
+    r, rank = a.rref()
+    n = a.ncols()
+    pivots = [next(j for j in range(n) if r[i, j]) for i in range(rank)]
+    out = []
+    for j in range(n):
+        if j not in pivots:
+            v = [fmpq(0)]*n
+            v[j] = fmpq(1)
+            for i, k in enumerate(pivots):
+                v[k] = -r[i, j]
+            out.append(v)
+    return out
+
+
+def _trace(m):
+    return sum(m[::5], ZERO)
+
+
+def _pair(x, y, field):
+    v = sum((x[4*i+j]*y[4*j+i] for i, j in PAIRS), ZERO) % field.q
+    return _rational(v)/2
+
+
+def _nonzero(vectors, field):
+    for x in vectors:
+        a = _pair(x, x, field)
+        if a:
+            return x, a
+    for x, y in combinations(vectors, 2):
+        a = 2*_pair(x, y, field)
+        if a:
+            return _combo((1, 1), (x, y)), a
+    raise ArithmeticError('Expected a nonzero quadratic form')
+
+
+def _short_basis(vectors, d):
+    """Short integral basis of the same QQ span, before integer factorization."""
+    rows = []
+    for v in vectors:
+        row = [x[t] for x in v for t in range(d)]
+        k = lcm(*(int(t.denominator) for t in row))
+        rows.append([int(k*t) for t in row])
+    a = fmpz_mat(rows)
+    # A basis for the lattice generated by the columns. Coordinates in it
+    # give a primitive row lattice. Only the rational span is used below.
+    base = fmpq_mat(a.transpose().hnf().tolist()[:len(rows)]).transpose()
+    coords = base.solve(fmpq_mat(a))
+    if any(t.denominator != 1 for t in coords.entries()):
+        raise ArithmeticError('Nonintegral coordinates in the column lattice')
+    small = fmpz_mat([[int(t) for t in row] for row in coords.tolist()]).lll()
+    return [[fmpq_poly(row[i:i+d]) for i in range(0, 16*d, d)] for row in small.tolist()]
+
+
+def conic(edge, algebra, field):
+    """Return a rank-one rational matrix or the two quaternion generators.
+
+    The generators have traceless restrictions to a two-plane. On it their
+    squares are a and b, and they anticommute.
+    """
+    plane = _plane(edge, field)
+    perp = field.kernel(plane, 4)
+    if len(perp) == 1:
+        # Rational matrices annihilating the hyperplane form a left ideal.
+        equations = ([sum((m[4*j+i]*v[i] for i in I), ZERO) % field.q
+                      for m in algebra] for j in I for v in plane)
+        z = _kernel(equations, field.degree)
+        if len(z) != 4:
+            raise ArithmeticError('Wrong dimension for the hyperplane ideal')
+        return [_combo(z[0], algebra)]
+
+    equations = [[sum((u[i]*m[4*i+j] for i in I), ZERO) % field.q for m in algebra]
+                 for u in perp for j in I]
+    if len(perp) == 3:
+        z = _kernel(equations, field.degree)
+        if len(z) != 4:
+            raise ArithmeticError('Wrong dimension for the line ideal')
+        return [_combo(z[0], algebra)]
+    equations.append([_trace(m) for m in algebra])
+    h = [_combo(z, algebra) for z in _kernel(equations, field.degree)]
+    if len(h) != 7:
+        raise ArithmeticError('Wrong dimension for the traceless plane ideal')
+    if field.degree > 2:
+        h = _short_basis(h, field.degree)
+    x, a = _nonzero(h, field)
+    y, b = _nonzero([_combo((1, -_pair(t, x, field)/a), (t, x)) for t in h], field)
+    return x, y, a, b
+
+
+def _squarefree(q):
+    """q = a*s^2 with squarefree integer a."""
+    if not q:
+        raise ArithmeticError('Degenerate conic')
+    n = int(q.numerator)*int(q.denominator)
+    if fmpz(abs(n)).is_square():
+        return 1 if n > 0 else -1, abs(q).sqrt()
+    a, s = (1 if n > 0 else -1), 1
+    for r in (abs(q.numerator), q.denominator):
+        if r.is_square():
+            s *= int(r.isqrt())
+            continue
+        for p, e in r.factor():
+            if not p.is_prime():
+                raise ArithmeticError('Incomplete factorization')
+            s *= int(p)**(e//2)
+            if e % 2:
+                a *= int(p)
+    if a*s*s != n or not a:
+        raise ArithmeticError('Invalid squarefree decomposition')
+    return a, fmpq(s, q.denominator)
+
+
+def _root(a, n):
+    """A centered root modulo squarefree n, or an obstructing prime."""
+    t, m = 0, 1
+    for p, e in fmpz(n).factor():
+        if e != 1 or not p.is_prime():
+            raise ArithmeticError('Expected distinct prime factors')
+        p = int(p)
+        if p > 2 and pow(a, (p-1)//2, p) == p-1:
+            return None, p
+        r = int(sqrt_mod(a, p))
+        t += m*((r-t)*pow(m, -1, p) % p)
+        m *= p
+    if m != n or (t*t-a) % n:
+        raise ArithmeticError('Invalid modular square root')
+    return t-n if t > n//2 else t, None
+
+
+def _reduce(point, a, b):
+    """Shorten an integral isotropic vector by reflection in a congruence lattice."""
+    d = gcd(*point)
+    x = [u//d for u in point]
+    m = max(map(abs, x))
+    if m <= 8*max(abs(a), abs(b)):
+        return x
+    i = next(j for j, t in enumerate(x) if abs(t) == m)
+    j, k = sorted({0, 1, 2}-{i})
+    mat = fmpz_mat([[m, 0], [0, m], [x[j], x[k]]]).hnf()
+    v, w = [list(map(int, row)) for row in mat.tolist()[:2]]
+    while True:
+        s, t = sum(u*u for u in v), sum(u*u for u in w)
+        if s > t:
+            v, w = w, v
+            s = t
+        h = sum(y*z for y, z in zip(v, w))
+        if 2*abs(h) <= s:
+            break
+        r = (2*h+s)//(2*s)
+        w = [z-r*y for y, z in zip(v, w)]
+    v.insert(i, 0)
+    f = (a, b, -1)
+    q = sum(c*u*u for c, u in zip(f, v))
+    if not q:
+        return [u//gcd(*v) for u in v]
+    h = 2*sum(c*u*z for c, u, z in zip(f, v, x))
+    y = [q*z-h*u for z, u in zip(x, v)]
+    if any(z % (m*m) for z in y):
+        raise ArithmeticError('Nonintegral reflection')
+    return [z//(m*m) for z in y]
+
+
+def _solve(a, b):
+    """Solve a*x^2+b*y^2=z^2 for nonzero squarefree integers a,b.
+
+    The norm descent records an obstruction if a necessary square root fails.
+    """
+    steps = []
+    while True:
+        if a == 1 or b == 1:
+            x, y, z = (1, 0, 1) if a == 1 else (0, 1, 1)
+            break
+        if a < 0 and b < 0:
+            return None, ('real', a, b)
+        if abs(a) > abs(b):
+            a, b = b, a
+            steps.append(None)
+        t, p = _root(a, abs(b))
+        if p is not None:
+            return None, ('residue', a, b, p)
+        c, r = divmod(t*t-a, b)
+        if r or not 0 < abs(c) < abs(b):
+            raise ArithmeticError('Invalid norm descent')
+        old = b
+        b, k = _squarefree(fmpq(c))
+        steps.append((a, old, t, b*int(k)))
+    for step in reversed(steps):
+        if step is None:
+            x, y = y, x
+        else:
+            # Multiply z + x*sqrt(a) by t + sqrt(a).
+            a, b, t, f = step
+            x, y, z = z+t*x, f*y, t*z+a*x
+            x, y, z = _reduce((x, y, z), a, b)
+    return (x, y, z), None
+
+
+def solve_conic(a, b):
+    """Return a rational point or coefficients for a quadratic point and the obstruction."""
+    a, b = fmpq(a), fmpq(b)
+    u, s = _squarefree(a)
+    v, t = _squarefree(b)
+    ans, reason = _solve(u, v)
+    if ans is None:
+        return (1/s, fmpq(0), u), reason
+    x, y, z = ans
+    point = x/s, y/t, fmpq(z)
+    if not any(point) or a*point[0]**2 + b*point[1]**2 != point[2]**2:
+        raise ArithmeticError('Invalid point on the conic')
+    return point, None
+
+
+def _rank_one(data, field):
+    """Write Y = Y0 + t Y1, with t the new field generator."""
+    rational = Linear(fmpq_poly([0, 1]))
+    if len(data) == 1:
+        return rational, [data[0]], {}
+    h, g, a, b = data
+    (x, y, z), reason = solve_conic(a, b)
+    result = dict(conic=[str(a), str(b)])
+    m = _combo((x, y), (h, g))
+    m2 = multiply(m, m, field)
+    if reason is None:
+        result['point'] = [str(x), str(y), str(z)]
+        v = _combo((1, z), (m2, m))
+        return rational, [v if any(v) else m], result
+    result['obstruction'] = list(map(str, reason))
+    return Linear(fmpq_poly([-z, 0, 1])), [m2, m], result
+
+
+def _right_ideal(algebra, rank_one, field, out):
+    """Select four independent matrices Y*D_i in the minimal right ideal."""
+    basis = []
+    vectors = []
+    for m in algebra:
+        y = [multiply(a, m, field) for a in rank_one]
+        vec = sparse([fmpq_poly([x[i] for x in entries])
+                      for entries in transpose(y) for i in range(field.degree)])
+        if len(out.echelon(vectors+[vec])) > len(vectors):
+            vectors.append(vec)
+            basis.append(y)
+            if len(basis) == 4:
+                return basis
+    raise ArithmeticError('The right ideal does not span four dimensions')
+
+
+def _tensor(basis, top, field, out):
+    """Span the rows, taking coefficients of K over QQ even when K contains E."""
+    def rows():
+        for i in I:
+            for j in I:
+                block = []
+                for n in range(16):
+                    col = top[64*i+4*n:64*i+4*n+4]
+                    for y in basis:
+                        block.append([sum((r[4*j+k]*col[k] for k in I), ZERO) % field.q
+                                      for r in y])
+                for t in range(field.degree):
+                    yield sparse([fmpq_poly([x[t] for x in entries]) for entries in block])
+    pivots = out.echelon(rows())
+    if len(pivots) != 4:
+        raise ArithmeticError('Unexpected rank of the descended window')
+    return [v.get(i, ZERO) for v in pivots.values() for i in range(64)]
+
+
+def minimal_window(field, top):
+    """A top in a field of minimum degree, with the conic test when needed."""
+    if field.degree == 1:
+        return Linear(fmpq_poly([0, 1])), top, {}
+    edge = edges_of(top, field)[2]
+    algebra = outer_basis(edge, field)
+    out, y, result = _rank_one(conic(edge, algebra, field), field)
+    basis = _right_ideal(algebra, y, field, out)
+    return out, _tensor(basis, top, field, out), result

@@ -40,7 +40,7 @@ print(answer['modulus'], answer['successor_first'])
 PY
 ```
 
-`--window` の成功時には `tensor` に位置0123の辞書順で256成分を出す。`modulus` は既約多項式、各成分はその剰余類。どちらも定数項からの係数列で、有理数体の場合にも一次式を指定する。剰余体はこの復元で使う体で、補完の最小係数体を意味しない。
+`--window` の成功時には `tensor` に位置0123の辞書順で256成分を出す。`modulus` は既約多項式、各成分はその剰余類。どちらも定数項からの係数列で、有理数体の場合にも一次式を指定する。剰余体はこの復元で使う体で、補完の最小係数体を意味しない。[補完の最小次数と代表](edge-outer.md)には `--minimal` を使う。
 
 ```sh
 python3 computations/verify_edge_completion.py --full

@@ -131,19 +131,24 @@ def marked():
 
 def example():
     m = Matrix([[260, 273*I, 377], [64, 252*I, 260], [252, 105*I, 273]])
+    return walsh_model(m, I)
+
+
+def walsh_model(m, s):
+    """Twist slots 1 and 2 using the involution s -> -s of a quadratic field."""
     w = zeros(16)
     for i, b, e in product(V, range(3), range(3)):
         j, k, l = i ^ b, i ^ b ^ e, i ^ e
         w[4*i+j, 4*k+l] = (-1)**((i >> 1)*((b ^ e) & 1))*m[b, e]
     p, d = action(1, 0, 1), character(1)
-    u = diag(*[Matrix([[1, 1], [I, -I]])]*2)
-    assert u.conjugate() == u*p and u.det()
+    u = diag(*[Matrix([[1, 1], [s, -s]])]*2)
+    assert u.subs(s, -s) == u*p and u.det()
     assert tensor(p, p)*w*tensor(p, p) == w
-    assert tensor(d, eye(4))*w*tensor(eye(4), d) == w.conjugate()
+    assert tensor(d, eye(4))*w*tensor(eye(4), d) == w.subs(s, -s)
     top = tensor(eye(4), u)*w*tensor(u.T, eye(4))
     j = p*d
-    assert tensor(j, eye(4))*top.conjugate()*tensor(eye(4), j.T) == top
-    assert j*j.conjugate() == -eye(4)
+    assert tensor(j, eye(4))*top.subs(s, -s)*tensor(eye(4), j.T) == top
+    assert j*j.subs(s, -s) == -eye(4)
     edge = Matrix(16, 16, lambda a, b: top[4*(b % 4)+a//4, 4*(a % 4)+b//4])
     opposite = Matrix(16, 16, lambda a, b: top[4*(a//4)+b//4, 4*(a % 4)+b % 4])
     assert top.rank() == edge.rank() == 6 and opposite.rank() == 16

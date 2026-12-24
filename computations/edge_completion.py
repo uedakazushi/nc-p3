@@ -11,7 +11,10 @@ from itertools import combinations, permutations, product
 import json
 from pathlib import Path
 
+from flint import fmpq, fmpq_poly
+
 from edge_field import I, ZERO, Linear, edges_of, pointed, sparse
+from edge_outer import minimal_window
 from edge_sites import LowEvaluationRank, load_rows, pair, section, support
 from edge_transport import Outside
 from finite_completion import _numbers, check_edge, complete as finite
@@ -96,14 +99,38 @@ def complete(rows, *, window=False, use_places=True):
     return positive(rows, data, data.factors()[0], window=window, use_places=use_places)
 
 
+def minimum(data, *, window=False):
+    """Take a positive result with its point-field window and minimize the degree."""
+    if not data['geometric_as'] or 'tensor' not in data:
+        raise ValueError('Expected a geometric AS completion with its tensor')
+
+    def entry(x):
+        return fmpq_poly([fmpq(c) for c in x])
+
+    field = Linear(entry(data['modulus']))
+    top = [entry(x) for x in data['tensor']]
+    out, tensor, info = minimal_window(field, top)
+    info.update(degree=out.degree, modulus=_numbers(out.q, out.degree+1))
+    if window:
+        info['tensor'] = [_numbers(x, out.degree) for x in tensor]
+    return info
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('file', type=Path)
     parser.add_argument('--window', action='store_true', help='include the recovered top')
+    parser.add_argument('--minimal', action='store_true',
+                        help='compute the least completion degree, and a model with --window')
     parser.add_argument('--exact', action='store_true', help='disable all residue shortcuts')
     args = parser.parse_args()
     try:
-        result = complete(load_rows(args.file), window=args.window, use_places=not args.exact)
+        result = complete(load_rows(args.file), window=args.window or args.minimal,
+                          use_places=not args.exact)
+        if args.minimal and result['geometric_as']:
+            result['minimum'] = minimum(result, window=args.window)
+            if not args.window:
+                del result['tensor']
     except (KeyError, OSError, ValueError, TypeError, ZeroDivisionError, RuntimeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result))
