@@ -1,0 +1,98 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{全ての滑らかな切断のBrill--Noether軌跡}
+\label{sec:product-slopes}
+
+ここでは定理\ref{thm:product-brill-noether}のPicard群の条件を外す。
+さらに一点を引いた二つの曲線族と、次数六の鉛筆の空間まで復元する。
+$C$ は定理\ref{thm:product-wahl}の曲線とする。
+定理\ref{thm:product-links}の延長の証明により、両射影が閉埋込みとなる
+滑らかなK3延長 $S$ を一つ選べる。記号は
+$\Xi=H+L,\ D=H|_C,\ D'=L|_C$ とし、曲面上の次数を $\Xi$ で測る。
+
+\begin{lemma}[低い次数と向井平方]\label{lem:product-slopes}
+$S$ 上の次数 $n>0$ の任意の線束 $B$ について
+\[
+ B^2\le b(n)=
+ \begin{cases}
+ -2&n\le5,\\
+ 0&6\le n\le9,\\
+ 4&n=10,11,\\
+ 2\lfloor n^2/40\rfloor&n\ge12 .
+ \end{cases}
+\]
+次数10で平方4なら $H,L$ のいずれかである。
+自明でなく有限個の点の外で生成される線束は次数6以上である。
+\end{lemma}
+\begin{proof}
+Hodge指数定理と偶性で最後の式は全ての $n$ で上界になる。
+動く零でない有効因子の次数は6以上である。
+実際、動く既約成分は平方が非負であり、算術種数が1以上なので
+各埋込みで少なくとも次数3である。
+平方が非負なら正次数とRiemann--Rochから二切断以上を持つので、
+固定部分を除いて同じ下界が得られる。
+
+平方2のとき $HB$ は3以上である。3なら $H-B$ は平方零で
+$H$ 次数1となり、Riemann--Rochにより有効となって不可能である。
+4なら $H-B$ は平方 $-2$ で $H$ 次数零となり、これも不可能である。
+$L$ についても同様なので $n\ge10$ である。
+平方4なら両次数は4以上、どちらかが4ならHodge指数定理の等号から
+$B=H$ または $L$ である。数値同値と線型同値はここで一致する。
+両次数5なら $B-H$ が平方 $-2$、$\Xi$ 次数零となり矛盾する。
+最後に $n=11,\ B^2=6$ なら両次数は5と6であり、
+次数5の側を $H$ とすると $B-H$ は平方零で $H$ 次数1になってしまう。
+\end{proof}
+
+\begin{proposition}[三切断と四切断の評価束]\label{prop:product-series}
+$(r,d_0)=(3,9),(4,10)$ とする。
+$C$ 上で $d\le d_0$ の次数の束 $M$ が基点自由な $r$ 次元切断空間を持てば、
+$d=d_0$ である。$r=4$ なら $M=D,D'$ のいずれかであり、
+$r=3$ ならその一つから一点を引いたものである。
+\end{proposition}
+\begin{proof}
+指定した切断空間で定理\ref{thm:product-brill-noether}の評価束 $F$ を作る。
+$K_C-M$ には切断があり、それらは全て持ち上がる。
+従って $F$ は有限集合の外で生成され、$\operatorname{Hom}(F,\mathcal O_S)=0$ である。
+傾きに関するHarder--Narasimhan列を安定因子まで細分し、
+各商の向井ベクトルを $(r_i,B_i,s_i)$、次数を $n_i$ とする。
+全ての商は捩れなしとする。最後の商は $F$ の商なので行列式は
+有限集合の外で生成され、自明でない。補題\ref{lem:product-slopes}と
+向井平方の下界で
+\[
+ \begin{gathered}
+  \sum r_i=r,\quad \sum n_i=20,\quad n_{\rm last}\ge6,\qquad
+  n_1/r_1\ge\cdots\ge n_{\rm last}/r_{\rm last},\\
+  r+10-d=\sum s_i,\qquad s_i\le
+                       \left\lfloor\frac{b(n_i)+2}{2r_i}\right\rfloor .
+ \end{gathered}
+\]
+従って全ての $n_i$ は正である。$r_1=1$ なら第一部分層は
+束の中で飽和だから線束である。正次数なので
+$F$ の中の自明な部分層の各成分への写像は零であり、
+曲線上で $B_1|_C\to K_C-M$ の非零写像を得る。よって $d\le20-n_1$ である。
+
+この小さな不等式系の確認のため、$d$ の上界を
+$r_1=1$ なら $u=\min(d_0,20-n_1)$、他では $u=d_0$ として
+\[
+             u+\sum_i\left\lfloor(b(n_i)+2)/(2r_i)\right\rfloor
+\]
+の最大値を示す。列のある場合だけを記した。
+最後の階数が1なら全体の傾きは6以上なので $r=4$ では除かれる。
+\[
+\begin{array}{c|cccc|cccc}
+ r&\multicolumn{4}{c|}{3}&\multicolumn{4}{c}{4}\\
+ (r_i)&(3)&(2,1)&(1,1,1)&(1,2)&(4)&(2,2)&(1,1,2)&(1,3)\\ \hline
+ \max&12&12&12&13&12&12&13&14
+\end{array}
+\]
+具体的には二項なら $6\le n_2\le\lfloor20r_2/r\rfloor$、
+三項なら $6\le n_3\le\lfloor20r_3/r\rfloor$ と
+$\lceil n_3/r_3\rceil\le n_2\le\lfloor(20-n_3)/2\rfloor$ を代入すればよい。
+$r+10$ に届く最後の列は両方とも $(n_i)=(10,10)$ だけで、
+$d=d_0,\ s_1=3$ が必要である。
+従って $B_1^2=4$ で、補題より $B_1=H,L$ のいずれかである。
+曲線上の非零写像の零因子は次数 $10-d$ だから主張を得る。
+\end{proof}
+
+\input{../sections/product_complete_series}
+\input{../sections/product_pencils}
+\input{../sections/product_excess}

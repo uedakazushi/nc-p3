@@ -1371,9 +1371,7 @@ PY
 [二つの線束](../../sections/product_rulings.tex) が順序を除いて決まる。
 曲面は [二偏極の交点数](../../sections/product_ulrich.tex)、
 曲線は [異なる非常に豊富な残余対](../../sections/product_residual.tex)
-から積の中の完全交叉になる。Picard群が二束で生成される曲面なら、
-[全ての特殊線束の検査](../../sections/product_brill_noether.tex) で
-四切断以上の次数十の束もこの二点で尽きる。
+から積の中の完全交叉になる。[Picard群が二束で生成されるときの証明](../../sections/product_brill_noether.tex) と、以下の全切断での証明がある。
 
 ```sh
 python3 computations/product_wahl.py
@@ -1390,6 +1388,29 @@ PY
 順に36、0、16、16になる。一次解では制限した二次式で割り、十六方向が
 全ての条件を満たすことも検査する。標数零の上界を検算するための二素数での階数であり、
 滑らかさや一般性をこの計算から推論しない。
+
+## 種数十一の二点、二本のAbel曲線、次数六の鉛筆
+
+[傾きと向井平方](../../sections/product_slopes.tex) で固定部分を除いた低次数の三切断と四切断を調べ、
+[二つのBrill--Noetherスキーム](../../sections/product_complete_series.tex) を全ての滑らかな切断で決める。
+[鉛筆の空間](../../sections/product_pencils.tex) は階数二の式で、
+[過剰交叉と二十本の例](../../sections/product_excess.tex) によって正次元の場合も比較できる。
+
+```sh
+python3 computations/product_pencils.py
+python3 -m unittest discover -s tests -p test_product_pencils.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_pencils import maxima, weyl_test
+print(maxima(3, 9)[1, 2], maxima(4, 10)[1, 3])
+print(weyl_test(1013))
+PY
+```
+
+傾き順の正の次数を足して20にする。必要な和に届くのは次数10と10の二項のみ。
+二重平面の標本では小行列式で割った次数3、4、5の次元が19、20、20となり、
+選んだ一次式の乗法は階数20、その逆と別の一次式の乗法の積には重複固有値がなく、
+非対称の係数の乗法は階数10である。二十本と対称な十本の次数は本文で計算した。
+特殊な切断で種数4、5が実現するとはこの計算からは言えない。
 
 ## 反転の八点の圏から三次元の圏を復元する
 

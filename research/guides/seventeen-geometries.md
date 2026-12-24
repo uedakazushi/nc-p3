@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+[二つの被約点と二本のAbel曲線](../../sections/product_complete_series.tex) はPicard群の制限なしに全ての滑らかな切断で成り立つ。[次数六の鉛筆](../../sections/product_pencils.tex) は一般の五切断で二十本、可換なら種数六の一曲線になる。
+
 [Wahl写像による延長](../../sections/product_extension.tex) で種数十一の標準曲線から全ての非常に豊富なK3延長とその周囲の積を復元する。[曲線の異なる残余対](../../sections/product_residual.tex) と [曲面の二偏極](../../sections/product_ulrich.tex) は非常に豊富なら数値から完全交叉になる。残余系を保って二束の順序を忘れると [積の転置](../../sections/product_rulings.tex) が加わる。
 
 [十七成分の往復と貼合せ](../../sections/geometric_classification.tex)に各行の許容条件、同一視と証明への入口をまとめた。以下の表の幾何には参照先の条件が付く。
