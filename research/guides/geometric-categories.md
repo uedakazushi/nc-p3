@@ -507,3 +507,28 @@ for data in [(-4,2,8),(-4,-5,-4),(1,0,4),(2,None,2)]:
         print(square_at_point(p.ratio,p.product))
 PY
 ```
+
+## 純平方全体と種数一の完全交叉
+
+[全域の定理と商の弧](../../sections/square_picard.tex)を使う。
+`pencil_kind(F,G)` は二次式の鉛筆から
+[一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
+この型だけで圏の同値は判定できない。
+滑らかな場合は楕円曲線と非零点が必要であり、
+[節点を持つ五つの輪](../../sections/square_polygons.tex)では多重次数と
+一周の輸送を逆数まで取る。`polygon` はこのデータから二次式と一辺を返す。
+[加法的な境界](../../sections/square_additive.tex)では同じ型の中で鉛筆自体を比較する。
+全て有理数の入力例で幾何的な類を扱う。
+
+```sh
+python3 computations/verify_square_picard.py
+PYTHONPATH=computations python3 - <<'PY'
+from square_picard import pencil_kind, polygon, x, y, z, w
+for pair in [(x*x+y*y+z*z+w*w, y*y+2*z*z+3*w*w),
+             (2*x*z+y*y,2*x*y+w*w), (x*x,x*y), (x*y,x*z)]:
+    print(pencil_kind(*pair))
+for degrees in [(1,1,1,1),(2,1,1),(2,2),(3,1),(4,)]:
+    pair, edge = polygon(degrees,-1)
+    print(degrees, pencil_kind(*pair), pair, edge)
+PY
+```
