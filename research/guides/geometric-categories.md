@@ -555,3 +555,28 @@ for b in [(1,1,1,1,1), (1,2,3,5,7), (1,1,2,3,5)]:
     print(b, len(permutations_to(b,b)), (f/g).cancel())
 PY
 ```
+
+## 反転の行列式四次、二次同種写像と線織面
+
+[四次曲面の全条件](../../sections/reflection_quartic_image.tex)から
+[三重点のない場合](../../sections/reflection_discriminant.tex)、
+[例外鎖を使う復元](../../sections/reflection_even_set.tex)、
+[三重点からの射影](../../sections/reflection_triple_point.tex)に進む。
+平面と滑らかな三次曲線の錐の組では非自明二捩れも使う。下の `cubic_cone`
+では三つの値を入れても行列式は同じである。
+[純平方との交叉](../../sections/reflection_two_cones.tex)では二次錐の例を
+`cones(a,b,c,d)` で作れる。二錐が横断的なら `two_cones` は
+[線織面の二つの底曲線](../../sections/reflection_ruled_limit.tex)を与える複比と
+二つの j 不変量を返す。五つの輪では b に零を入れる。
+
+```sh
+python3 computations/verify_reflection_discriminant.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_discriminant import cones, two_cones, cubic_cone
+print(two_cones(1,1,1,1))
+print(cones(1,0,1,1).det().factor())
+for m in (0,1,3):
+    Q = cubic_cone(3,m)
+    print(m,Q.det().factor(),Q[1:,1:].adjugate()[0,0].factor())
+PY
+```
