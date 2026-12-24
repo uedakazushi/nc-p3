@@ -1,0 +1,110 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{孤立splitにおける二つの等調和点と一次の厚み}
+\label{sec:isolated-category}
+
+系\ref{cor:isolated-split-point-scheme}の五直線の場合には、
+被約部分だけを使うと双一次式が一本多くなる。
+ここでは二つの埋込み部分の方向まで求め、いずれか一方を使って逆構成する。
+
+\paragraph{幾何データ}
+二本の主成分 $P,Q$ を三本の結線で結んだ抽象曲線を取る。
+各成分は射影直線、六交点は通常二重点とする。算術種数は2である。
+次の二つを与える。
+\begin{enumerate}
+\item 各成分で自明な線束 $F$ で、三本の結線を経る $Q$ から $P$ への
+輸送のうち二つは等しく、残る一つとの比が原始三乗根になるもの。
+これは系\ref{cor:extra-picard-partition}と同じ貼合せで位数三の線束となる。
+\item 各主成分に第四点を一つずつ置く。三交点に対して等調和であり、
+結線の与える三点の対応を延長した射影同型で二つの第四点は一致しないとする。
+\end{enumerate}
+同型は線束の同型類と第四点を保つ曲線同型とし、主成分の順序も結線の番号も忘れる。
+
+\paragraph{二つの埋込みへの持上げ}
+一つだけ異なる輸送を共通値で割ったものを $\omega$ とする。
+$\omega^2+\omega+1=0$ とし、$e_t=(1,t)^{\mathsf t}$、
+$e_\infty=(0,1)^{\mathsf t}$ とする。
+異なる輸送の結線に番号1を与え、他の二つに $0,\infty$ を付ける。
+$P$ の第四点を $-\omega$ とする番号付けは一意である。
+実際、第四点の候補は $t^2-t+1=0$ の二根であり、$0,\infty$ の交換で入れ替わる。
+$Q$ の第四点は従って $-\omega^2$ である。
+二つの射影三空間にそれぞれ二本のねじれ直線 $P,Q$ を置き、
+点を $[p:q]$ と表示する。順序付き二射影を持つ次の対応を、
+両位置の独立な射影同型を除いて取る。
+\begin{itemize}
+\item 二本で恒等とし、$t=0,\infty,1$ に対し
+$[z e_t:w e_t]$ を $[z e_t:\lambda_t w e_t]$ に移す。
+ここで $\lambda_0=\lambda_\infty=1,\ \lambda_1=\omega$ とする。
+\item $P$ の $p_*=e_{-\omega}$ と $Q$ の $q_*=e_{-\omega^2}$ に、
+次の二つの双対数点の像をスキームとして付け加える。$\eta^2=0$ とする。
+\[
+\begin{array}{ccc}
+ [p_*:\eta e_\infty]&\longmapsto &[p_*:\omega\eta e_0],\\
+ {[\omega\eta e_\infty:q_*]}&\longmapsto &[\eta e_0:q_*].
+\end{array}
+\]
+\end{itemize}
+二つの第四点は $t^2-t+1=0$ の相異なる根である。
+従って二本で三つの交点を対応させたときに互いに異なる等調和点を使う。
+$\omega$ の根を替えた対応は二本の交換で同型になる。
+
+\begin{theorem}[孤立splitの点対応からの逆構成]\label{thm:isolated-category}
+孤立splitの無標識の複素線型アーベル圏の同値類と上の種数二曲線、三捩れの線束と二つの第四点の組の同型類は
+それぞれ一つであり、一辺からの点対応と上の持上げを消す双一次式で相互に戻る。
+被約部分に加える一次の厚みはどちらか一方で十分で、両方を落とすと十分でない。
+起点の移動量を固定した全同値は、自然同型を除いて持上げた対応の射影同型で与えられ、
+この対応の自己同型群は一次元トーラスである。
+\end{theorem}
+
+\begin{proof}[五直線と二つの方向]
+補題\ref{lem:extra-eigen-arms}の表示で定理\ref{thm:isolated-rational-window}の
+$L$ を使う。$h=1+2\omega,\ a=h/3,\ c=-1/3$ とする。
+各々 $a,-a,c$ を $0,\infty,1$ に移す射影変換を
+\[
+       G_a=\begin{pmatrix}
+        a(c-a)&c-a\\ -a(c+a)&c+a
+       \end{pmatrix}
+\]
+とする。第一因子で $G_a$、第二因子で $G_{-a}$ を使えば
+\[
+       T=(G_a\otimes G_{-a})L^{\mathsf t}(G_a\otimes G_{-a})^{-1}
+       =\begin{pmatrix}
+         1&\omega&-1&0\\0&0&\omega&0\\
+         0&-\omega^2&-1&0\\0&\omega&-1&1
+       \end{pmatrix}.
+\]
+直接、$T(e_t\otimes e_t)=\lambda_t(e_t\otimes e_t)$ である。
+二つの厚みの式は
+\[
+ T(p_*\otimes e_\infty)=\omega p_*\otimes e_0,\qquad
+ T(e_0\otimes q_*)=\omega e_\infty\otimes q_*
+\]
+による。各双対数点は第一射影で直線に横断する。
+被約曲線上で右の超平面束を左の逆で捻れば、輸送は
+$Q$ 側での倍率を $P$ 側での倍率で割った $\lambda_t$ である。
+これが $F$ を復元し、二つの横断方向の支持が第四点を復元する。
+これで系\ref{cor:isolated-split-point-scheme}の三結線と二つの長さ一の埋込み部分を全て得た。
+\end{proof}
+
+\begin{proof}[逆と同値]
+両座標直線上への制限は合わせて階数6である。
+混合項は $p\otimes q',p'\otimes q$ の二組であるから、
+残りの階数は $p'\otimes q$ の張る空間の次元である。
+三本の結線では対称二次テンソルの三次元だけが現れ、
+双一次式の核は七次元である。
+どちらの双対数点も $p'\otimes q$ の一次の係数が非対称だから、
+一方を加えれば階数は10で核は六次元になる。この核が元の六関係である。
+
+系\ref{cor:weighted-domain-transfer}、定理\ref{thm:intrinsic-standard-objects}により
+圏から一辺を取れ、系\ref{cor:split-inverse-incidence}により起点で類は変わらない。
+逆に核のAS補完は上記の四窓を持ち、定理\ref{thm:universal-edge-extension}により
+添字保持同型を除いて唯一である。同じ定理と別稿
+\path{papers/elliptic-equivalences.tex} の \path{th:rigidity} によって同値の記述も従う。
+
+実際、対応の自己同型は三交点を持つ二本の組を保つ。
+倍率の二重値と単独値の比から $t=1$ の結線が区別でき、
+二本を交換するとこの比が逆数になるので、自己同型は交換できない。
+残る二点の同時交換は $t\mapsto1/t$ であり、
+埋込み部分の支持点を動かすからこれもできない。
+各直線上で恒等となり、共通の相対倍率だけが残る。
+これは二つの双対数点も保つ。
+\end{proof}

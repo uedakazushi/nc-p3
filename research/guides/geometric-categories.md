@@ -185,3 +185,34 @@ PY
 最初の計算は七点からの四次と双接線、対合の次数と基点、非被約な例、退化した固定因子等を調べる。
 また56本の交点数から互いに交わらない七本の集合を直接数え、鏡映の軌道と照合する。
 二番目は固有値が三重のときの三通りの部分因子である。最後の一つだけが中央成分にも入る。
+
+## Bell追加単純、孤立split、楕円例外の曲線
+
+[追加単純](../../sections/extra_category.tex) は二直線の上の四点ずつを四本で結んだ抽象曲線から戻る。
+交点の順序は付けない。四本のうちどの二本を同符号にするかは起点に依存する。
+[計算](../../computations/arm_curves.py)は有理数の同次座標を取り、結線を0から数え、0を含む側で分割を表す。
+
+```sh
+python3 computations/verify_arm_curves.py
+python3 computations/verify_elliptic_fixed_curves.py
+PYTHONPATH=computations python3 - <<'PY'
+from arm_curves import partitions, kernel, invariant
+from split_inverse import recover
+p = [(0,1), (1,0), (1,1), (2,3)]
+q = [(0,1), (1,0), (1,1), (2,1)]
+print(invariant(p,q))
+for pair in partitions(p,q):
+    print(pair, recover(kernel(p,q,pair)))
+PY
+```
+
+最後の例の無標識類は `(-17/4, 0)` で、第二座標は三重点数である。
+起点を取ると一辺から `-1/4` と `-4` が戻る。三重点数が一と二のときは前者が例外二鎖、
+後者が片側反転の `m=2` と共通の圏である。
+
+[孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
+二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
+どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
+[楕円例外](../../sections/elliptic_fixed_curves.tex) では位数3で三本の結線、
+位数4で二本の鎖または滑らかな二次曲線が現れる。後者の頂点は取付点での二接線の交点である。
+二番目の計算は位数4で分裂・非分裂を同時に扱い、頂点を使った三関係と中心の三交換子を確認する。
