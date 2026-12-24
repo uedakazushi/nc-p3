@@ -770,6 +770,25 @@ print([list((b.T*m*b).diagonal()) for m in forms])
 PY
 ```
 
+## Jacobi多様体のKummer曲面、三十一の商と十六の圏
+
+* Picard数17を仮定する。[自由対合と原始埋込み](../../sections/reflection_jacobian_quotients.tex) から [指数二の拡大](../../sections/reflection_jacobian_eight.tex) を取り、[MとE7への射影](../../sections/reflection_jacobian_extension.tex) を追う。[七次元の非零の指標](../../sections/reflection_jacobian_seven.tex) は63、28、36個の三軌道となり、[商曲面](../../sections/reflection_jacobian_count.tex) はそれぞれ15、6、10個となる。
+* [曲線上の印](../../sections/reflection_jacobian_marks.tex) はWeierstrass六点の三対分割、ペンタッド、偶シータ標数である。ペンタッドは全ての二点組を一度ずつ含む五つの三対分割であり、六つのペンタッドへの作用は六文字の外部自己同型で与えられる。[十六の圏](../../sections/reflection_jacobian_sixteen.tex) を与えるのは後二者である。三十一の個数についての先行研究候補は大橋氏のJacobi多様体のKummer曲面のEnriques商の研究である。今回一次資料を取得できず、個数も本文で導出した。既知結果との厳密な対照と新規性の判定は未了である。
+* 一般のPicard数では、五面体表示を持つ三次曲面について [直交補の階数六の格子](../../sections/reflection_jacobian_hessian.tex) から [二種類の超平面を除く周期領域](../../sections/reflection_jacobian_period.tex) を得る。[抽象K3曲面のみ固定したファイバー](../../sections/reflection_jacobian_transcendental.tex) は有限で、Picard数16で非空なら一つである。
+
+[検算](../../computations/reflection_jacobian_quotients.py) はE7の指標の全軌道、六文字の互換の作用、D6の直交条件、判別形式を扱う。次の例では一つのペンタッドと十五の二点組を一度ずつ使用することを確認する。
+
+```sh
+python3 computations/reflection_jacobian_quotients.py
+python3 -m unittest discover -s tests -p 'test_reflection_jacobian_quotients.py'
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_jacobian_quotients import pentads
+items, action = pentads()
+print(sorted(sorted(m) for m in items[0]))
+print(len(frozenset.union(*items[0])), len(items[0] & items[action[0]]))
+PY
+```
+
 ## 反転の行列式四次、二次同種写像と線織面
 
 [四次曲面の全条件](../../sections/reflection_quartic_image.tex)から
