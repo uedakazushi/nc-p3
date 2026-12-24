@@ -875,3 +875,18 @@ PY
 ```
 
 二頂点で $Z$ を $z$ の乗法、順方向の二本を $x,y$、逆を $a,b$ とする。$Z$ の中心性と、偶代数の二つの対角成分における $xb+ya=2Z^m,\ bx+ay=2Z^m$ を線型化する。これらは必要な関係なので、微分の核を基底変換の接空間で割った次元が零なら第一自己拡大も零である。$1\le m\le4,\ 0\le j\le3$ の両順序で自己準同型の次元 $m$ と剛性を検算する。最後の例での点の係数は $3,27,75$ となる。群の自由性と尽性は証明による。
+
+## 四次曲面の鎖と被覆
+
+反転の反対階数6で行列式四次が正規かつ三重点を持たない場合、特異点 $A_{2m_i-1}$ の組は10の分割に対応する。[滑らかな部分の線束の捩れ](../../sections/reflection_chain_codes.tex) を加えると46型となる。[三つの原始埋込みと鎖の切断](../../sections/reflection_chain_lattices.tex) で全てを実現する。捩れがある4型には、[種数7または11の偏極K3曲面を与える巡回被覆](../../sections/reflection_chain_covers.tex) があり、不変切断からもとの圏に戻る。鎖が $r$ 本なら型を保つ局所次元は $r-1$ である。
+
+```sh
+python3 computations/reflection_chains.py
+python3 -m unittest discover -s tests -p test_reflection_chains.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_chains import nearby
+print(sorted(a for a,k in nearby((9,1),3,(6,0)) if k>1))
+PY
+```
+
+巡回性を仮定せず、各分割で極小ノルムを使って等方的部分群を列挙する。三つの貼合せでは反等長性を判別群の全元で確かめる。[局所変形](../../sections/reflection_chain_families.tex) の計算では、切れ目の係数が整数になる捩れ元を数える。異なる型の間で特殊化できる組は推移的なものを含めて661組となる。最後の例で3重被覆が残るのは $9+1$ と $6+3+1$ と $3+3+3+1$ である。表の数値作用の生成元は $m_i$ の最大公約数である。
