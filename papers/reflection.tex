@@ -1,0 +1,850 @@
+% !TeX program = lualatex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{prop}[thm]{命題}
+\renewcommand{\proofname}{証明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\qgr}{\operatorname{qgr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\coh}{\operatorname{coh}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\RH}{\mathbf R\mathcal Hom}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Db}{D^{\mathrm b}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{非可換射影三空間の反転成分と八点の幾何}
+\author{}
+\date{2026年12月24日\quad 研究草稿 v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+反転成分の全AS正則点について、標準列を指定しないアーベル圏の同値類を求める。
+反対階数8のデータは種数一の四次曲線、順序を忘れた二偏極と次数八の鉛筆である。
+残る型は基点のない四次元の二次式系である。
+前者で二つの二次中心元の共通零点の圏を曲線上の傾けた心として構成し、
+非被約な場合も含めて整域性とNoether性を得る。
+中心元の一次式への分解から曲線と鉛筆をスキームとして復元する。
+各二次式商の導来圏は長さ八のファイバーの導来圏と例外対に半直交分解する。
+八点が相異なるときは強完全例外列の合成から八点の配置が戻り、
+その圏は八点を吹き上げた射影三空間の許容部分圏に実現する。
+この列から非常に強いヘリックスを構成し、被約なファイバーに対応する商が
+次数二del Pezzo型のArtin--Schelter曲面になることを示す。
+\end{abstract}
+
+\section{どのデータが圏に残るか}
+体は $k=\CC$ とする。主稿\cite{N}の標準14641型の二次Koszul左右AS正則
+$\ZZ$-代数 $A$ を扱う。添字は増加し、$A_{i,j}$ の積は経路順に書く。
+$e_iA$ の単純商 $k_i$ の極小解消は $i$ から $i+4$ の自由加群を
+$1,4,6,4,1$ 個使い、双対は左単純 $k_{i+4}$ の解消になる。
+$\qgr A$ は有限生成右加群を有限次元加群で割った圏、$\pi$ は商関手である。
+同値は共変な $k$ 線形同値とし、自然同型で割る。
+
+主稿の \path{thm:global-component-parameters} で有理商が十四次元の反転成分を
+$\cB$ と書く。矢空間を交互に $U,V$ と取り、六関係 $R\subset U\otimes V$
+と転置 $R^t$ を交互に使う表示がある。二重に対称な最上関係テンソルを
+$(0,2)\mid(1,3)$ で行列にした階数を反対階数という。
+$\PP H$ は直線の空間である。
+
+\begin{thm}\label{t:classification}
+$\cB$ の全AS点は両側Noetherianな整域である。
+$\qgr A$ の同値類は次の二種類のデータの同型類の非交和と全単射になる。
+\begin{enumerate}
+\item 反対階数8では
+\[
+       (C,\{L,M\}, W),\quad L\not\simeq M,\qquad
+       W\subset H^0(C,LM),\quad \dim W=2 .
+\]
+$C$ は $\PP^3$ の二二次式完全交叉、$L$ は埋込み束、$M$ は各被約既約成分上で
+$L$ と同じ次数の可逆層、$W$ は基点自由である。曲線同型で二束の組と鉛筆を移す。
+可約・非被約も許し、どちらの束も完全線型系で同種の埋込みを与える。
+\item 反対階数6では四次元空間 $X$ と基点自由な四次元部分空間
+$J\subset\Sym^2 X$ を射影座標変更で割る。
+\end{enumerate}
+第一の場合、$G=\Aut(C,\{L,M\},W)$ とし、$\epsilon:G\to\ZZ/2$ を二束の置換とすると
+\[
+ \Aut(\qgr A)\simeq
+ \{(c,g)\in\ZZ\times G\mid c\bmod 2=\epsilon(g)\}.
+\]
+第二の場合は $\ZZ\times\operatorname{Stab}_{\operatorname{PGL}(X)}(J)$ である。
+\end{thm}
+
+第一の型を詳しく調べる。二頂点に折り畳んで得る二次中心元のうち
+二経路を反転しても変わらないものを使う。これらの空間は $W^*$ であり、
+その射影化は圏から決まる。$f:C\to\PP W^*$ を評価とする。
+
+\begin{thm}\label{t:pencil}
+定理\ref{t:classification}の第一の型について次が成り立つ。
+\begin{enumerate}
+\item 反転不変な二次中心元の二つの一次式への順序付き分解を、
+各因子の比例を除いて並べると $C$ となり、積への写像は $f$ である。
+これは次数八の有限平坦射である。
+\item 共通商 $T=A/(W^*)$ の $\qgr T$ は $C$ のSimpson傾き $-1/2$ での
+傾けた心に同値である。特に $\Db(\qgr T)\simeq\Db(\coh C)$ で、
+$C$ が整ならアーベル圏の段階で $\coh C$ に同値である。
+\item $0\ne\lambda\in W^*$ に対応する元を $z_\lambda$、
+$B=A/(z_\lambda)$、$D=f^{-1}([\lambda])$ とする。
+$P_i=\pi e_i B$ とおけば
+\[
+     \Db(\qgr B)=\langle\Db(\coh D), P_{-1}, P_{-2}\rangle .
+\]
+$\qgr B$ の大域次元が有限となる必要十分条件は $D$ が被約であること。
+このとき長さ十の強完全例外列が得られる。
+\end{enumerate}
+\end{thm}
+
+\subsection{先行研究と入力}
+上山\cite[定理1.1]{U}は通常の次数付き環に対して次元四の剛性を示した。
+本稿で使うのは\cite[定理2.1]{E}の添字付き版であり、その仮定を第\ref{s:heart}節で満たす。
+主稿\cite{N}の \path{sections/finite_reflection_curve_sheaf.tex} の
+\path{thm:reflection-all-component-points} と
+\path{thm:reflection-all-pencil-classification} から、
+上の二型の\emph{順序付き}データによる添字保持分類、全次数の正則性、
+反対二位置を対称化する同定の射影的一意性を入力する。
+この大域分類の再証明は行わない。
+
+滑らかな楕円曲線で切断環の二次双対を自己同値で表す方法は
+Polishchuk\cite[命題2.3、定理2.4(c)]{P}にある。実際、反転 $j(x)=c-x$ で
+$j^*L=M$ とでき、$(-\otimes L)j^*$ による $\OO_C$ の軌道では
+Euler数4、数値作用の跡2になる。ここでは全境界で同じ積を扱うため、
+対角イデアルによる変換の半安定性定理\cite{H}を使って、
+二つの束を交互に用いる系列を直接構成する。
+主稿 \path{lem:reflection-matrix-detection} の評価核と対応する。
+
+Smith--Van den Bergh\cite[定理5.6、10.2]{SV}は二次式商の滑らかさを有限次元代数で調べ、
+四次元Sklyaninの場合に四枚の特異な二次曲面を得た。
+He--Ye\cite[定理5.1]{HY}は通常のKoszul AS正則環でClifford変形と
+極大Cohen--Macaulay加群の安定圏を比較した。
+Burke--Stevenson\cite[定理6.4]{BS}の一般化されたOrlov分解もこの問題の背景である。
+本稿では添字を指定したまま、ファイバーの層から作る余核の間の全拡大を計算する。
+この方法で非被約ファイバーも扱い、例外対への合成を明示する。
+
+定理\ref{t:dp}では、滑らかなメンバーが大川・植田\cite{OU}の意味での
+次数二del Pezzo型になることを示す。比較するのはKarpov--Nogin\cite{KN}の
+三ブロック列 (7.1) である。ここでは可換曲面の例外列の存在を入力にし、
+非可換側の三つの単純解消を八点の評価行列から与える。
+特に一般の八点を係数とするポテンシャルを二次式商として実現する。
+ここでいう二次式商に、三次型AS正則代数による非可換二次曲面の定義を課してはいない。
+
+\section{共通零点の圏と整域性}\label{s:heart}
+第一の型で $L_{2i}=L,L_{2i+1}=M$ とする。$X=H^0(L)$、$Y=H^0(M)$、
+$N=LM$、$U=X^*$、$V=Y^*$ とし、$\mu:X\otimes Y\to H^0(N)$ を積とする。
+第一関係は $R=\mu^*(W^\perp)$ である。
+$S_{i,j}=H^0(L_i\cdots L_{j-1})$ ($i\le j$) に切断の積を入れる。
+二次双対は矢の順を保って各空間を双対にし、関係を直交補に替える規約で取る。
+
+\subsection{評価核が作る系列}
+$C$ はGorensteinで $\omega_C=\OO_C$、$H^0(\OO_C)=k$ である。
+$L$ によるHilbert多項式を $sn+d$ とし、傾きを $d/s$、点支持では
+$+\infty$ とする。$d=\chi$ である。任意の層を $M$ で捻っても $L$ で捻っても
+$(s,d)$ は $(s,d+s)$ になる。実際、冪零イデアルによる濾過と正規化を使い、
+被約各成分での次数と点支持の項に帰着できる。
+$\OO_C$ は安定である。真の非零イデアルは切断を持たず、包含とSerre双対により
+$H^1\ne0$ だからである。特に $\eta=ML^{-1}$ は非自明な安定束で
+$H^0(\eta)=H^1(\eta)=0$ である。
+
+$\Phi$ を $C\times C$ 上の対角イデアルを核とする変換とする。
+\cite[命題1.3、1.9、1.13、定理1.20]{H}により、これは $\Db(\coh C)$ の自己同値で、
+半安定層は傾きが $1/4$ より大きければ次数零、それ以外ならコホモロジー次数1に
+集中する半安定層に移る。数値作用は $(s,d)\mapsto(4d-s,-d)$ である。
+用いる三角は
+\[
+ \Phi G\longrightarrow \mathbf R\Gamma(G)\otimes\OO_C
+             \longrightarrow G\longrightarrow \Phi G[1].
+\]
+$F_i=\Phi\circ(-\otimes L_i)$ と置き、$i\le j$ に対し
+$K_{ij}=F_i F_{i+1}\cdots F_{j-1}\OO_C$ とする。右端から作用させる。
+$n=j-i$ とすると、$K_{ij}$ は半安定束であり
+\[
+  \rk K_{ij}=2n+1,\qquad \det K_{ij}\text{ の多重次数}=-n\deg_{\rm multi} L,\qquad
+  \mu(K_{ij})=-n/(2n+1).
+\]
+実際、$G=K_{i+1,j}L_i$ は傾き $>1/2$ となり $H^1(G)=0$、従って
+\begin{equation}\label{e:ev}
+ 0\longrightarrow K_{ij}\longrightarrow H^0(G)\otimes\OO_C
+      \longrightarrow G\longrightarrow0
+\end{equation}
+が完全である。ここから階数、行列式、半安定性が帰納的に従う。
+
+\begin{lem}\label{l:prod}
+$S$ はKoszulで、$T=S^!$ と置くと $i<j$ に対し
+\[
+ T_{ij}=\Hom(K_{ij},\OO_C),\qquad \dim T_{ij}=4(j-i).
+\]
+$E_n=K_{0n}$ ($n\ge0$) とすれば $T_{ij}=\Hom(E_j,E_i)$
+($0\le i\le j$) で、積は合成である。
+\end{lem}
+\begin{proof}
+右端 $j$ を固定し、$i<j$ で $D_{ij}=H^0(K_{i+1,j} L_i)$ とする。
+\eqref{e:ev}をさらに左へ一文字以上の束の積で捻ると、左項は正の傾きを持ち
+大域切断上で完全である。捻りが零のときは中央から右への切断写像が恒等である。
+従って $S e_i\otimes D_{ij}$ を長さ $j-i$ の項に持つ左単純の線型解消が得られる。
+すなわち位置 $a<i$ の核は $H^0(K_{ij}L_a\cdots L_{i-1})$ で、次の項がこれに全射する。
+右単純も逆順で同じである。特に $S$ は一次生成二次関係である。
+
+$D_{ij}\subset\bigotimes_{i\le l<j}H^0(L_l)$ は各隣接積の核の交叉である。
+実際、$i+1$ からの交叉と第一文字をテンソルし、\eqref{e:ev}での
+$K_{i+1,j}$ の包含を使うと、残る条件は最初の二切断の積で消えることである。
+双対評価列とSerre双対により $D_{ij}^*=\Hom(K_{ij},\OO_C)$ となる。
+ここで $H^0(G^*)=0$ かつ $H^1(G^*)\to H^0(G)^*\otimes H^1(\OO_C)$ は同型である。
+次元は $\chi(G)=4n$ である。
+$F_0\cdots F_{i-1}$ を両側に施すと後半の同定を得る。
+一文字の射は評価核の包含をその文字の汎関数で縮約する写像である。
+これに左側の $F$ を順次施すと、評価の自然性から同じ文字の縮約になる。
+従って経路の合成は $D_{ij}$ の各文字への汎関数の適用であり、二次双対の積である。
+\end{proof}
+
+\begin{lem}\label{l:center}
+$W^*$ の元を $H^0(N)^*$ へ持ち上げ、$\mu^*$ とその転置で両頂点の経路を作ると、
+二頂点で中心になる。この二元の多項式環上で折り畳みは自由であり、共通商は $T$ である。
+\end{lem}
+\begin{proof}
+主稿 \path{thm:reflection-three-products} の議論を全曲線型に適用する。
+三文字経路の双対では左右どちらの隣接積も $W$ に入る。
+$W\otimes X\to H^0(NL)$ は鉛筆列から核 $H^0(M^{-1})=0$ を持つので、
+外側の因子を揃えた二つの部分積は一致する。$Y$ でも同じで、これが中心性である。
+共通商の関係は $\mu^* H^0(N)^*$ とその転置である。
+商の基底を斉次に持ち上げると、自由加群からの全射を得る。
+補題\ref{l:prod}より
+\[
+ (1+\textstyle\sum_{n\ge1}4nt^n)/(1-t^2)^2=(1-t)^{-4}
+\]
+と各始点で級数が一致するから自由である。
+\end{proof}
+
+\subsection{傾けた心}
+$\coh C$ で半安定因子の傾きが全て $-1/2$ より大きい部分を $\mathcal T$、
+全て $-1/2$ 以下の部分を $\mathcal F$ とする。
+Harder--Narasimhan濾過により捩れ対となる。そのHRS傾斜
+$\HH=\langle\mathcal F[1],\mathcal T\rangle_{\rm ext}$ を取る。
+
+\begin{prop}\label{p:tilt}
+$\HH$ はNoether圏であり、$H\mapsto(\Hom(E_n,H))_{n\gg0}$ は
+$\HH\simeq\qgr T$ を与える。$T$ は両側Noetherianで、非零経路の
+長さ $n$ の右倍の空間は $n\gg0$ で正の一次係数を持つ一次式を次元とする。
+\end{prop}
+\begin{proof}
+心の上で $a=s+2d$ は非負整数で、零となる非零対象は傾き $-1/2$ の半安定層を
+一つ移したものだけである。固定した対象の部分対象の増大列で $a$ は停止する。
+以後の商は $\mathcal F[1]$ にあるので、通常の $H^0$ は全射列、
+$H^{-1}$ は固定層内の増大列となる。ともに停止する。
+
+固定した $H\in\HH$ に対し、十分大きい $n$ で
+\begin{equation}\label{e:pol}
+ \Hom_{\Db(C)}(E_n,H[l])=0\quad(l>0),\qquad
+ \dim\Hom(E_n,H)=n a(H)+d(H).
+\end{equation}
+実際、$H^0(H)$ から $E_n$ への射は傾きにより消えるのでSerre双対が使え、
+$H^{-1}(H)[1]$ に対しては束からの二次以上の拡大が消える。
+Euler数は $\chi(E_n^*\otimes H)=(2n+1)d(H)+ns(H)$ である。
+この式は各被約成分上での束の次数を使い零次元部分を加えるか、評価列で帰納して得られる。
+$a=0$ で $H\ne0$ なら $d(H)>0$ なので、十分先の全ての項から非零射がある。
+任意の下限以後の項からの射の像の和は有限個で達成される。
+その余核が非零なら、\eqref{e:pol}を像に適用して余核への射を持ち上げられ、矛盾する。
+これで任意に先の項による有限生成と、全射に対する十分先での射の持上げが従う。
+
+$e_iT$ の右部分加群を取る。二周期性で $i\ge0$ としてよい。
+その元による $E_i$ 内の像の和を心で取り、有限個の元で実現する。
+対応する直和から像への全射の核に\eqref{e:pol}を使えば、
+部分加群の十分先の全ての元が選んだ元の右倍の和となる。よって右Noetherianである。
+対称な逆順の列で左も同じである。非零射 $E_j\to E_i$ の心での像は
+$H^{-1}=0$、従って $a>0$ である。像への全射に同じ議論を用いると
+右倍の次元の主張を得る。
+
+圏同値は豊富列の定理\cite[補題2.1、定理2.4]{AZ}の議論による。
+添字の向きを明示すると、\eqref{e:pol}から切断は裾で完全であり、
+$E_i$ の切断は $e_iT$ の裾である。有限個の低次数を切り捨てて生成位置を非負にしてから、有限表示を心での射に直して余核を取れば本質的全射を得る。
+裾の射は十分先の項による始域の表示を取り、各生成元の像を終域への射と読む。
+関係もさらに先の有限個の項から生成できるので、その合成は零である。
+ゆえに射は降下し、同じ生成性により一意である。有限次元の部分と余核を無視することは
+この裾での比較と同値である。
+\end{proof}
+
+任意の層は十分負の $L$ の冪の有限和の商であり、その核も $\mathcal F$ に入る。
+従って\cite[定理A]{CHZ}の余傾斜の場合から $\Db(\HH)\simeq\Db(\coh C)$ である。
+$C$ が整なら、次数3の束 $D_0$ による捻りは全ての傾きに $3/4$ を加える。
+$\Phi\circ(-\otimes D_0)$ は上の境界をちょうどWITの境界に移し、
+$\HH$ を $\coh C$ の中へ送る。有界な二つの心の包含は等号なので同値である。
+これで定理\ref{t:pencil}の第二項を得た。
+
+\begin{cor}\label{c:noeth}
+$\cB$ の全AS点で $A$ は両側Noetherianな整域である。
+\end{cor}
+\begin{proof}
+第一の型では補題\ref{l:center}の正則列に沿って
+\cite[補題4.1]{E}を二回使う。これは正則正規元を戻すと両側Noether性が保たれ、
+各非零斉次元の長さ $n$ の右倍の次元の下界 $c n^e$ の指数が一つ上がるという補題である。
+命題\ref{p:tilt}から指数3を得る。
+第二の型は $\Sym X/(J)$ の二次双対である。$J$ は正則列なので
+$J\otimes X\to\Sym^3 X$ が単射である。補題\ref{l:center}と同じ部分積の比較で
+$J^*$ は四つの二次中心元を与え、商は外積環となる。級数比較
+$(1+t)^4/(1-t^2)^4=(1-t)^{-4}$ から自由である。
+従って両側Noetherianで、非零元に中心単項式を掛けると偶数長で指数3が出る。
+奇数長では先に非零積を与える一文字を掛ければよい。全て零なら中心元も掛けられない。
+いずれの場合も\cite[補題4.2]{E}により整域となる。
+実際、有限自由解消によりHilbert多項式の三次係数の6倍は整数で、非零主右イデアルで
+既に1を使い切るので、非零斉次元による乗法の核は零である。
+\end{proof}
+
+\section{分解のスキームと圏同値}
+\begin{prop}\label{p:fact}
+反対階数8とする。二頂点の交換と語順の反転を組にした反自己同型で
+不変な長さ二の中心は、補題\ref{l:center}の $W^*$ に等しい。
+その積の分解を与える閉部分スキーム
+\[
+ \{([u],[v])\in\PP U\times\PP V\mid uv\in W^*\subset A_{02}\}
+\]
+は $C$ の二つの埋込みのグラフである。ここで $W^*$ は始点0への射影で同一視した。
+\end{prop}
+\begin{proof}
+$K=\ker\mu$、$\mathcal U=\ker(X\otimes\OO_C\to L)$ とする。
+$K=H^0(\mathcal U M)$ であり、$T_{02}=K^*$ である。
+反転不変な中心を $T$ に移した二成分を $(b,b^t)$ とする。
+$T_{03}^*=(K\otimes X)\cap (X\otimes K^t)$ の外側の二文字に関する
+交代部分は $H^0(\bigwedge^2\mathcal U\otimes M)$ である。
+実際、中央を $M$ の切断と読むと両端で評価が消える条件であり、評価を局所的に分裂すればよい。
+これを一端で任意の $u\in X^*$ により縮約したものは $K$ を張る。
+体積の定数因子を省けば、示すべき全射は
+\[
+ X^*\otimes H^0(\mathcal U^*\eta)\longrightarrow
+ H^0(\textstyle\bigwedge^2\mathcal U^*\otimes\eta)
+\]
+である。$0\to L^{-1}\to X^*\otimes\OO_C\to\mathcal U^*\to0$ から
+\[
+ 0\to L^{-2}\to\Sym^2 X^*\otimes\OO_C\to
+ X^*\otimes\mathcal U^*\to\textstyle\bigwedge^2\mathcal U^*\to0
+\]
+を得る。$\eta$ を掛けると中央の像の $H^1$ は $H^1(\eta)=0$ より零である。
+ゆえに全射である。一方、$bu=ub^t$ を交代部分で評価すると、
+左右は逆符号だから全ての縮約で $b$ は零となる。従って元の対は
+$W^*$ のみに由来する。反転不変性を外した商 $T$ の中心の消滅は用いない。
+
+分解の方程式は $K$ の双一次式である。$i:C\hookrightarrow\PP U$ とする。
+$i_*M$ は $H^1(M L^{-1})=0$ より0正則なので、その評価核は1正則である。
+実際、評価の切断上の全射と負の捻りのコホモロジー列を使えばよい。従って
+\[
+  K\otimes\OO_{\PP U}(-1)\longrightarrow Y\otimes\OO_{\PP U}
+     \longrightarrow i_*M\longrightarrow0
+\]
+が完全である。方程式はこの余核の一次元商の相対射影化を表す。
+局所的に $i_*M$ は閉部分スキームの構造層であるから、射影化は $C$ に等しく、
+第二射影は $M$ の評価である。積の値は $N$ の評価を $W$ に制限したもので、
+基点自由性により零にならない。
+$N=f^*\OO(1)$ は豊富なので $f$ は有限、$C$ は純な完全交叉なので
+$f_*\OO_C$ は無捩れである。よって平坦で次数は $\deg N=8$ である。
+\end{proof}
+
+\begin{proof}[定理\ref{t:classification}の証明]
+系\ref{c:noeth}と\cite[定理2.1]{E}により、圏同値はある一意の整数 $c$ で
+$\pi e_iA\mapsto\pi e_{i-c}A'$ を満たす。全同値はこの移動を伴う添字付き同型を
+各矢空間のスカラーで割ったものに一致する。
+最上関係の対称化の一意性から、どの連続四位置でも反対位置の射影基底変換は同じである。
+従って全列で二つの基底変換を交互に使える。その二つを線型に持ち上げて繰り返せば、
+二頂点の反転も尊重する。持上げを替えると長さ二では共通のスカラーが掛かるだけである。
+これで命題\ref{p:fact}の射影鉛筆と分解のスキームは圏から戻る。
+
+偶数移動は二束の順序を保ち、奇数移動は交換する。逆にそのような曲線同型は
+切断の積から全関係を移す。埋込みは完全線型系で $H^0(\OO_C)=k$ なので
+同じ曲線同型を与える二組の射影変換は一致する。射影変換が誘導する
+曲線上の順方向の同型を使えば合成も一致する。
+反対階数6では最上関係は完全対称である。任意の二位置を反対位置に置き直して
+同じ一意性を使えるので、全ての射影変換が一致する。双対の関係の対称部分が
+$J$ だから主張を得る。反対階数は添字の移動で変わらず、二種類の間に同値はない。
+\end{proof}
+
+\begin{cor}\label{c:fibre}
+滑らかな $C$ と次数八の被覆 $f$ を標的の座標変更まで固定する。
+$N=f^*\OO(1)$ としたとき、反対階数8の圏の集合は
+\[
+  \left(\left(\Pic^4 C\setminus\{L:L^2=N\}\right)/
+                   (L\sim NL^{-1})\right)/\Aut(C,f)
+\]
+である。ここで最後の群は標的の自己同型を許す。
+一般の被覆では括弧の中の四点を除いた射影直線がそのまま答えである。
+\end{cor}
+\begin{proof}
+定理\ref{t:classification}を適用する。一般の鉛筆の安定群は自明である。
+実際、$N$ を保つ自己同型群は有限で各非恒等元は $H^0(N)$ で非スカラーであり、
+Grassmann多様体上の固定部分は真の閉集合である。
+対合の固定点は四つの平方根で、Hurwitz公式により商は種数零である。一般の三つ組では主稿
+\path{thm:elliptic-edge-curve-quartic-entire-pencil} の行列式の母数に対応する。
+平方根では $C$ の二つの定義式と $W$ の二つの持上げが張る四空間が残り、
+どの二式で $C$ を切り出したかは第二の型のデータに含まれない。
+\end{proof}
+
+\section{一つの二次式と長さ八のファイバー}\label{s:one}
+反対階数8に限る。$a,b$ を $W$ の基底で $\lambda(a)=0,\lambda(b)=1$ とする。
+$D=(a=0)$、$\Lambda=H^0(D,\OO_D)$ とする。$D$ は曲線上のCartier因子であり、
+$\Lambda$ は長さ八の可換Artin Gorenstein環である。
+$B=A/(z_\lambda)$ の右自由加群を $F^B_i=e_iB$、その像を $P_i$ と書く。
+以下、次数付きの射と拡大は内部次数零で取る。
+\[
+ B^!=S/(a),\qquad H_B(t)=\frac{1+t}{(1-t)^3}.
+\]
+第一式は関係を直交補に替えればよく、第二式は正則性による。
+$B$ はKoszulである。例えば環変更のTorスペクトル系列で
+$\Tor^A_q(k_i,B)$ は $q=0,1$ に $k_i,k_{i+2}$ があるだけである。
+$B$ の最初の非線型項があれば、第零行から二つ前の第一行への微分は
+内部次数により零で、$A$ の非線型項が残る。矛盾である。
+環変更のExtと左右AS双対から
+\begin{equation}\label{e:as}
+ \Ext^p_{\gr B}(k_i,F^B_j)=
+ \begin{cases}k &p=3,\ j=i+2,\\0&\text{その他}\end{cases}
+\end{equation}
+となる。実際 $e_jB$ の二項 $A$ 解消を使うと
+$\underline{\Ext}^1_A(B,e_{j+2}A)=e_jB$ だけが残る。
+
+\subsection{線型行列因子分解}
+$F_i^A=e_i A$ と書く。位置0で始まる線型分解とは、
+\[
+  V_2\otimes F_2^A\xrightarrow{y} V_1\otimes F_1^A
+             \xrightarrow{x}V_0\otimes F_0^A,\qquad V_{i+2}=V_i
+\]
+を二移動で繰り返し、隣接合成が $z_\lambda$ 倍になるものをいう。
+射は係数空間の対の写像である。
+
+\begin{lem}\label{l:linear}
+これらの圏は $\coh D$ と同値である。
+$H\in\coh D$ に対し $Q_H=\operatorname{coker}x$ と書くと、
+$H\mapsto Q_H$ は $\gr B$ への完全忠実な完全関手である。
+$Q_H$ は両方向無限の線型完全列を持ち、双対列も完全である。
+同じことが任意の始点 $j$ で成り立つ。この場合は $Q_{j,H}$ と書く。
+\end{lem}
+\begin{proof}
+$x$ は $X$ の各元に $V_1\to V_0$ を、$y$ は $Y$ の各元に
+$V_0\to V_1$ を対応させる。積の条件を $R^\perp=\mu^{-1}(W)$ で評価すると、
+$\ker\mu$ は零で、$a,b$ の作用はそれぞれ零と恒等になる。逆向きの積にも同じことが成り立つ。
+従って係数は二頂点に折り畳んだ $S/(a,b-1)$ の左加群である。
+この環は $M_2(\Lambda)$ に同型である。実際、$b=1$ を課すことは各隅で
+$b$ 倍による直極限を取ることである。長さ $n\ge3$ では
+\begin{equation}\label{e:fiber}
+ (S/(a))_{i,i+n}=H^0(D,(L_i\cdots L_{i+n-1})|_D).
+\end{equation}
+これは $D$ を引いても正の傾きで $H^1=0$ だからである。
+$D$ 上で $b$ は $N$ を自明化する。$L|_D$ の基底とこれに対応する
+$M|_D$ の基底を取れば、積は行列単位を掛ける規則そのものとなる。
+
+$z_\lambda$ は正則なので各行列は $A$ 上単射であり、余核は $B$ 加群である。
+$B$ に移すと完全である。実際、$xv=z_\lambda w$ なら持上げて
+$xv=xyw$ となり、$v=yw$ を得る。逆側と双対も同様である。
+係数空間の短完全列に二項表示を使うと余核も完全である。
+余核間の射は次数零の生成元と一次の関係へ一意に持ち上がる。
+$x$ の単射性から持上げは $y$ とも可換である。
+よって完全忠実である。始点を替えると二頂点の役割を交換するだけである。
+\end{proof}
+
+\begin{lem}\label{l:syzygy}
+$B$ 上で $\Omega^3 k_{-3}\simeq Q_\Lambda$ であり、全ての $H,H'$ について
+\[
+ \Ext^l_{\Lambda}(H,H')\xrightarrow{\sim}
+ \Ext^l_{\gr B}(Q_H,Q_{H'})\qquad (l\ge0).
+\]
+ここで層を $\Lambda$ 加群と同一視した。
+\end{lem}
+\begin{proof}
+$k_{-3}$ のKoszul解消の第 $n$ 項の係数は
+$(S/(a))_{-3,-3+n}^*$ である。$n\ge3$ では\eqref{e:fiber}であり、
+微分の係数は末尾の切断を掛ける写像の双対である。
+$b$ により二移動を同定すると、これは補題\ref{l:linear}の行列対である。
+係数は可逆 $\Lambda$ 加群の $k$ 双対で、Gorenstein性により自由階数一である。
+従って三次の核は主張通りである。左右および始点を替えた場合も使える。
+
+完全列 $0\to Q_{H'}\to (F_{-1}^B)^r\to (F_{-2}^B)^r\to\cdots$ に
+$k_i$ の射影解消から射を取る。第一象限の二重複体で\eqref{e:as}から、
+非零になり得るのは自由加群側の項番号 $m\ge0$ が
+$i+2=-1-m$、拡大次数が3の場合だけである。従って
+\begin{equation}\label{e:tail}
+ \Ext^p_{\gr B}(k_i,Q_{H'})\ne0\quad\Longrightarrow\quad
+                 i\le-3,\quad p=-i .
+\end{equation}
+特に $Q_\Lambda$ から $Q_{H'}$ への正次数拡大は次元移動により零である。
+補題\ref{l:linear}の完全忠実性と完全性を用い、$H$ の自由 $\Lambda$ 解消に沿って
+次元移動すれば全次数の同型を得る。
+\end{proof}
+
+\subsection{商圏に降りる計算}
+次の消滅の使い方を記しておく。有限生成加群 $Z$ について
+$\Ext^p_{\gr B}(k_r,Z)=0$ が全ての $p\ge0,r\ge i$ で成立すれば
+\begin{equation}\label{e:tails}
+ \Hom_{\Db(\qgr B)}(P_i,\pi Z[l])=
+ \begin{cases} Z_i&l=0,\\0&l\ne0.\end{cases}
+\end{equation}
+実際、全次数付き加群の圏で極小入射解消を取る。有限長部分加群の合併である
+捩れ加群の入射包も捩れである。さもなければその中の有限生成部分加群で
+有限次元な最大捩れ部分に交わらない非零の高次切断を取れて、本質性に反する。
+よって入射項は捩れ入射項と捩れなし入射項に分かれ、後者は局所化により商の入射項となる。
+極小性から各入射項には $r\ge i$ の単純部分がない。従って捩れ部分の位置 $i$ は零であり、
+商での $P_i$ からの射はもとの位置 $i$ の成分で計算できる。
+ここで有限生成の対象間の拡大は全加群とその局所化で計算してよい。
+両方とも局所Noether圏で、有限個の端を持つYoneda拡大とその比較を
+有限生成部分に縮められるためである。具体的には右端から有限生成な持上げを順次取り、
+左端では核全体を含める。有限個の指定した部分対象も各段でその像とともに加えられる。
+
+\begin{thm}\label{t:sod}
+$H\mapsto\pi Q_H$ の導来関手は完全忠実である。
+その像を先頭にし、$P_{-1},P_{-2}$ を続けると定理\ref{t:pencil}の半直交分解になる。
+\end{thm}
+\begin{proof}
+\eqref{e:tail}, \eqref{e:tails}により、$i\ge-2$ で $P_i$ から
+$\pi Q_H$ への高次拡大はない。$i=-1,-2$ なら射もない。
+$Q_H$ の線型解消を第一変数に使うと、第二変数が $\pi Q_{H'}$ のとき
+射複体は次数付きの場合と一致する。ここでは各有限拡大次数で解消をそれより
+十分先で切ればよい。補題\ref{l:syzygy}より完全忠実性が従う。
+\eqref{e:as}, \eqref{e:tails}は $P_i$ から $P_j$ に対して $i\ge j-1$ なら
+通常の次数付き自由加群間と同じ答えを与える。これで例外対と半直交性が従う。
+
+生成を示す。$\mathcal Q_i$ を位置 $i$ の線型分解の余核の像全体とする。
+\[
+   0\to \pi Q_{i+1,H'}\to P_i^r\to \pi Q_{i,H}\to0
+\]
+で分解の左右をずらす操作は可逆である。従って $P_i$ と $\mathcal Q_i$ または
+$\mathcal Q_{i+1}$ があれば他方も得る。まず $\mathcal Q_{-1},\mathcal Q_{-2}$ が得られる。
+右単純 $k_j$ の解消を三次で切ると、商では
+\[
+ 0\to \pi\Omega^3 k_j\to P_{j+2}^7\to P_{j+1}^4\to P_j\to0 ,
+ \qquad \pi\Omega^3 k_j\in\mathcal Q_{j+3}.
+\]
+これで負方向を帰納できる。正方向には左単純 $k_j$ の解消を同じ位置で切り、
+双対にする。単純の双対拡大は有限長なので商で
+\[
+ 0\to P_j\to P_{j-1}^4\to P_{j-2}^7\to Z\to0,\qquad Z\in\mathcal Q_{j-2}.
+\]
+最後の添字は左の三次の核が $j-3$ で生成され、その双対が双対完全列の
+$(F^B_{j-2})^8\to(F^B_{j-3})^8$ の像になることによる。
+七本からこの像への写像は三次の左単純の双対拡大を余核に持ち、これは商で消える。
+$j=0$ から始めて全ての $P_i,\mathcal Q_i$ を得る。
+
+最後に任意の有限生成 $B$ 加群の三次の核は $A$ 上の射影次元が高々1である。
+実際、$B$ 自由項の $A$ 射影次元が1で $A$ の大域次元は4である。
+この核の極小 $A$ 表示 $F^1\xrightarrow{x}F^0$ の $x$ は単射であり、
+余核を消す $z_\lambda$ の作用を因子化すると $y$ が得られ、逆順の積も $z_\lambda$ になる。
+$y$ に定数の可逆成分があれば行と列の基本変形で分離でき、
+対応する $x$ は $z_\lambda$ 倍で余核は $B$ 自由である。
+残る対の全成分は正次数である。
+$F^0$ の生成次数 $u$ と $F^1$ の生成次数から1を引いた $v$ を使い、
+$x$ の成分は $u\le v$、$y$ の成分は $v\le u$ の場合だけ非零である。
+従って両方でこの整数が一定値以下の直和を取ると部分分解になり、
+各層は線型である。各層の $x$ も単射なので余核の濾過を得る。
+よって上記の対象で生成する。
+\end{proof}
+
+\begin{cor}\label{c:smooth}
+$\qgr B$ の大域次元は $D$ が非被約なら無限、被約なら2である。
+\end{cor}
+\begin{proof}
+非体の可換Artin局所環で剰余体の極小自由解消は終わらない。
+最後の非零微分があれば、その成分は極大イデアルに入り、socle上で単射にならない。
+従って剰余体の自己拡大は全次数で非零である。定理\ref{t:sod}を使えばよい。
+
+以下は被約とする。任意の固定した有限生成 $Z$ に対し、$i$ が十分大きいとき
+$P_i$ と $\mathcal Q_i$ の各対象から $\pi Z$ への正次数拡大は全て消える。
+まず標的が $P_j$ または $\pi Q_{j,H}$ なら、$i\ge j$ で
+\eqref{e:as}--\eqref{e:tails}と解消により次数付きの計算でよい。
+自由項を標的とする場合は双対列の完全性を使う。もう一方では
+$\Lambda$ が半単純なので、始域の $Q_{i,H'}$ は
+$\Omega^3 k_{i-3}$ の有限和の直和因子である。
+\eqref{e:tail}を $j$ だけ移すと $p>3$ で
+$\Ext^p(k_{i-3},Q_{j,H})=0$ となる。一般の標的については
+定理\ref{t:sod}の末尾の濾過と三次の核までの解消を使う。
+特に余核への移行では正次数消滅が保たれる。
+
+始域の有限次元捩れを除くと、$A$ 上で射影次元は高々3である。
+実際、極小解消の第四項が非零ならある位置で
+$\Tor^A_4(-,{}_A k_j)\ne0$ となり、左単純の解消の最終写像は
+全ての一次矢による右乗法なので、始域が単純部分加群を持つことになる。
+十分高い位置で切断しても同じである。この切断を $B$ 上で二次の核まで解消すると、
+その核は $A$ 上射影次元高々1であり、濾過の全ての生成位置は上の消滅範囲にある。
+よって上界2を得る。
+下界は $P_{-2}$ から $P_0$ への二次拡大で分かる。
+実際 $0\to (F^B_{-2})_{\ge-1}\to F^B_{-2}\to k_{-2}\to0$ と
+\eqref{e:as}で $\Ext^2_{\gr B}((F^B_{-2})_{\ge-1},F^B_0)=k$ となる。
+第一変数の解消の全項は位置 $-1$ 以上で生成されるので、\eqref{e:tails}により商でも同じである。
+\end{proof}
+
+\section{八点からの逆構成}
+以下 $D$ は被約である。$p\in D$ に対応する評価ベクトルを
+$x_p\in U,y_p\in V$ とし、$x_p y_p=z_\lambda$ となるように選ぶ。
+逆順でも同じ元になる。$Q_p=\pi Q_{k(p)}$ と書く。
+\begin{thm}\label{t:octad}
+$\Db(\qgr B)$ は強完全例外列 $((Q_p)_{p\in D},P_{-1},P_{-2})$ を持つ。
+最初の八項は互いに直交し、各 $p$ について前向きの合成は
+\[
+ \Hom(P_{-1},P_{-2})\otimes\Hom(Q_p,P_{-1})
+   \longrightarrow\Hom(Q_p,P_{-2}),\qquad
+ U\otimes k\longrightarrow U/kx_p
+\]
+である。従ってこの三ブロックを指定した導来圏の同型類から
+$\PP U$ の順序なし八点が復元され、逆も成り立つ。
+\end{thm}
+\begin{proof}
+定理\ref{t:sod}により残る計算は $Q_p$ から例外対への射だけである。
+線型解消と\eqref{e:tails}により次数付きの計算に一致し、
+双対列が完全なので高次拡大は零である。位置 $-1$ への射は $y_p$ で生成され、
+位置 $-2$ への射は $u y_p$ であり、その核は双対列の次の文字 $x_p$ が張る。
+これで全ての積が決まる。逆は強完全例外列の直和を生成対象とする導来森田同値による。
+具体的には導来自己準同型代数は次数零以外のコホモロジーが消え、
+非正切断を経てこの通常の代数と擬同型である。生成対象からの射を取ると
+その完全複体の圏を得る。三ブロックの指定は八項の並べ替えを許し、二つの単項は区別する。
+\end{proof}
+
+\begin{cor}\label{c:blow}
+$Z$ を $\PP U$ の八点 $[x_p]$ での吹上げとし、$g$ を吹下げ、$j_p$ を例外平面の包含とする。
+$\Db(\qgr B)$ は $\Db(\coh Z)$ の次の許容部分圏と同値である。
+\[
+ \left\langle (j_{p*}\OO_{\PP^2}(-1)[-1])_{p\in D},\
+       \OO_Z,\ g^*T_{\PP U}(-1)\right\rangle .
+\]
+\end{cor}
+\begin{proof}
+例外平面の法束は $\OO(-1)$ なので自己拡大の法方向の項は零で、
+異なる平面は交わらない。底からの逆向きの射は $\OO_{\PP^2}(-1)$ の消滅により零、
+前向きは因子の双対性で底の束の点でのファイバーを次数零に得る。
+$\mathbf Rg_*\OO_Z=\OO_{\PP U}$ とEuler列から底の二項は強例外対で、
+切断の評価はちょうど $U\to U/kx_p$ である。よって定理\ref{t:octad}の代数になる。
+滑らかな射影多様体の例外列が張る部分圏は許容である。
+\end{proof}
+
+\begin{prop}\label{p:inverse}
+$[x_p]$ と $[y_p]$ はGale双対な八点である。
+一般の射影三空間の八点は全てこのように得られる。
+一般の配置を固定したとき、埋込み側 $L$ とファイバーを指定した
+周囲の反転鉛筆の母数は $\PP^6$ から八つの超平面を除いたものである。
+\end{prop}
+\begin{proof}
+$L(-D)=M^{-1}$、$M(-D)=L^{-1}$ なので両方の評価行列は階数4である。
+$H^0(N)\to H^0(N|_D)$ は階数7で余核は $H^1(\OO_C)$ である。
+随伴によりその汎関数は各点で非零である。実際 $D$ は滑らかな点の和である。
+局所環の極大イデアルが $a$ 一元で生成されるからである。
+各点の座標の比例を調整すると
+\[
+              \sum_{p\in D}x_p\otimes y_p=0
+\]
+となる。これは二行列の行空間が互いに直交補であることを意味する。
+以下この規格化を使う。個々の積は先の $z_\lambda$ の非零倍でよい。
+$B$ の七関係はこれら八つの積の線型包である。
+実際 $H^0(N)$ からの制限の核は $ka$ であり、$\mu$ は全射である。
+
+八点を通る二次式は $C$ の二式に限る。これは $L^2(-D)=\eta^{-1}$ の切断消滅による。
+逆に二式が滑らかな完全交叉を切る八点なら、
+$L=\OO_C(1), M=\OO_C(D)L^{-1}$ として $M\ne L$ である。
+$N=\OO_C(D)$ とし、$a$ を $D$ の定義切断、$b$ を $D$ の各点で非零の切断とすればよい。
+この開条件は滑らかな楕円四次上で $D$ を $|L^2|$ の外に取れば非空なので、射影空間の一般配置で成立する。
+選択肢は $\PP(H^0(N)/ka)$ の八つの評価超平面の補集合である。
+$B$ 自体は $b$ に依存しない。一般配置の射影安定群は自明である。
+実際、一般の $C,N$ を固定しても $N$ を保つ有限群の各非恒等元は
+$|N|$ 上非自明であり、一般の $D$ を保たない。
+\end{proof}
+
+\section{次数二del Pezzo型のヘリックス}\label{s:helix}
+$D$ は引き続き被約とする。八点に任意に順序を入れる。
+\cite[定義1.1、3.1、5.2]{OU}の用語を使う。ここでいう型は可換な曲面上の
+非常に強いヘリックスの展開箙と、単純の極小解消の形によって指定する。
+
+\begin{thm}\label{t:dp}
+$\qgr B$ は次数二del Pezzo型のArtin--Schelter曲面である。
+定理\ref{t:octad}の列を二つずつ添字を下げて繰り返すと、周期十の非常に強い
+ヘリックスになる。折り畳んだ箙には八頂点 $p$ と二頂点 $u,v$ があり、
+矢は $a_p:p\to u$、$U:u\to v$（四本）、$b_p:v\to p$ である。
+巡回語を進む順に書くと、関係を与えるポテンシャルは
+\[
+                   \sum_{p\in D} a_p\, x_p\, b_p .
+\]
+ここで $x_p$ は $U$ 内の矢の線型結合である。一般の八点のポテンシャルがこの構成で得られる。
+\end{thm}
+
+\subsection{三つの完全列}
+$Q_{p,i}=\pi Q_{i,k(p)}$ とする。命題\ref{p:inverse}の規格化で次を得る。
+\begin{align}
+ 0&\to Q_{p,0}\to P_{-1}\to P_{-2}\to Q_{p,-2}\to0 ,
+       \label{e:a}\\
+ 0&\to P_0\to\bigoplus_p Q_{p,0}\to U\otimes P_{-1}\to P_{-2}\to0 ,
+       \label{e:b}\\
+ 0&\to P_1\to U^*\otimes P_0\to\bigoplus_p Q_{p,0}\to P_{-1}\to0 .
+       \label{e:c}
+\end{align}
+第一列は行列因子分解である。第二列の最初は商の対角、中央は $x_p\otimes y_p$、
+最後は全矢である。第三列の最後は $y_p$、中央は $x_p$ による評価と商、
+最初は全矢の列である。
+
+第二列を示す。次数付きで $U\otimes F^B_{-1}\to F^B_{-2}$ の核は
+八つの列 $x_p\otimes y_p$ で生成され、定数関係は対角の一つだけである。
+従って七列に減らした後の関係は、単純のKoszul解消から一次の八本で生成される。
+八列の第 $p$ 列に $x_p$ を右から掛けた八つがこれを与える。
+実際 $y_p x_p=0$ であり、対角を法とした一次独立性は
+全ての $c_p x_p$ が同じベクトルなら全て零であることによる。
+ゆえに各列の定義域を $Q_{0,k(p)}$ に落とすと中央の核は対角の像である。
+対角の単射性も従う。例えば $F^B_i,Q_{i,k(p)}$ の級数
+$t^i(1+t)/(1-t)^3,t^i/(1-t)^3$ で交代和を取ると
+右端の単純 $k_{-2}$ を含めて零となる。
+
+第三列では $k^8\to V$ の核はGale双対性から $U^*$ の像である。
+$V\otimes F^B_0\to F^B_{-1}$ の七関係 $y_p\otimes x_p$ は各成分で
+$Q_{0,k(p)}$ に移ると消える。よって中央からの像は最後の核を尽くす。
+最初の写像は全矢を左に掛けるので左単純部分加群の不在から単射である。
+合成は零で、上と同じ級数で右端 $k_{-1}$ を含めた交代和が零となる。
+商に移せば三列を得る。
+
+\subsection{例外列から添字付き代数へ}
+列を
+\[
+  \big((Q_{p,-2s})_{p\in D},P_{-1-2s},P_{-2-2s}\big)_{s\in\ZZ}
+              =(H_i)_{i\in\ZZ}
+\]
+と書く。前向きの高次拡大は系\ref{c:smooth}の証明での $i\ge j$ の計算から消える。
+隣り合う二周期にまたがる逆向きの消滅を確認する。
+$Q_{p,-2}$ から $P_{-1},P_{-2}$ へは\eqref{e:tails}と双対完全列で全て消える。
+実際、余核からの射は位置 $-3$ の自由項を通り、標的のそこは零である。
+従って\eqref{e:a}により $Q_{p,-2}$ から $Q_{q,0}$ への全拡大は
+$p=q$ の次数2の一本だけである。$P_{-3}$ から $P_{-2},Q_{q,-2}$ へ、
+$P_{-4}$ から $Q_{q,-2}$ へも\eqref{e:tails}で全て消える。
+これで連続十項は常に例外列である。
+
+\eqref{e:a}--\eqref{e:c}とその二移動は各 $i$ に対して
+\[
+    0\to H_{i-10}\to T_2\to T_1\to H_i\to0
+\]
+を与え、中間二項は間の九項の直和因子の和である。
+従って全ての十項が生成する。また $H_i\to H_{i-10}[2]$ の錐はその九項で生成され、
+九項から $H_{i-10}$ への全次数の射空間が零なので左変異が $H_{i-10}[2]$ になる。
+これが\cite[(3.9)]{OU}の規約でのヘリックス条件である。
+
+$\Gamma_{ij}=\Hom(H_{-j},H_{-i})$ ($i\le j$) とする。
+以下では有向部分の次数零の射を取り、後の項から前の項への成分を零と定める。
+上の完全列に $\Hom(H_j,-)$ を施すと $j<i$ で完全になる。
+各項が前向きの消滅または十項内の逆向きの消滅を満たすからである。
+実際、$j<i$ なら四項への正次数拡大が消え、完全列の像で二つに分けて長完全列を使える。
+$j=i$ の成分では最後の $k$ だけが残り、$j>i$ は全て零なので、
+これは対応する右単純の極小射影解消である。
+$\Hom(-,H_j)$ について $j>i-10$ で同じ議論を適用すると双対の左解消を得る。
+従ってAS次元3、パラメータ10である。
+各終点への最後の矢は三列の最後の非零写像であり、関係はその一つ前の列で生成される。
+すなわち $a_p x_p=0$、$x_p b_p=0$ と、各 $\xi\in U^*$ に対して
+$\sum_p\xi(x_p)b_p a_p=0$ である。よって定理の巡回微分と一致する。
+
+前向きHomの次元は $B$ の級数から二次以下である。
+始域が $Q$ なら自由な生成項からの射に制限して上から抑えられる。
+任意に負の添字を持つ $H_i$ の有限和から $\qgr B$ の任意の対象への全射を作れる。
+実際、$P_j$ たちだけで十分であり、有限生成加群を高次で切断すればよい。
+また系\ref{c:smooth}の証明で示した一様消滅により、
+十分負の $H_i$ からの射は任意に固定した全射に沿って持ち上がる。
+$\qgr B$ はNoether圏であるから、命題\ref{p:tilt}の最後の二段落を
+$E_n$ の代わりに $H_{-n}$ で適用すると、$\Gamma$ は右Noetherianで
+$\qgr\Gamma\simeq\qgr B$ である。
+有限生成右加群の極小解消は長さ3以下である。実際、左単純とのTorが
+それより上で消えるので、極小解消にそれより上の項はない。
+任意の右加群に対しても、入射解消の第三余シジジー $\operatorname{coker}(I^1\to I^2)$ の入射性を
+表現可能加群の商からの一次拡大で検査できるので同じ上界を得る。
+これは表現可能加群を生成系としたBaer判定である。
+これで\cite[第2節]{OU}の添字を反転した規約でのAS正則性と圏同値を得た。
+
+\subsection{可換な曲面との箙の照合}
+型の主張には、同じ箙が可換な次数二del Pezzo曲面上で得られることが必要である。
+滑らかな次数二del Pezzo曲面 $Y$ で、Karpov--Nogin\cite[23頁、(7.1)]{KN}の
+完全三ブロック列を使う。$h=-K_Y$ とし、傾きは $c_1 h/\rk$ とする。
+二つの単項 $E_7,T_7$ は階数2、傾き $1/2,3/2$、第三ブロックは
+傾き2の直線束八本である。最後の八本を $-h$ で捻って前へ回す。
+三ブロックの階数は $1,2,2$、傾きは $0,1/2,3/2$ となる。
+一周ごとに $h$ で捻って繰り返す。
+
+滑らかな反標準曲線 $J_0$ への任意の例外束の制限は単純である。
+自己Homの制限列とSerre双対性による。同じ議論で例外完全複体の制限も
+自己射の次数零が一次元になる。楕円曲線上の単純束は安定である。
+実際、異なる傾きのHarder--Narasimhan因子間の拡大は双対性で分裂し、
+同傾きで相異なる安定因子間の拡大も消える。同じ因子だけの長さ二以上の拡大なら
+単純な商と部分を通る非零冪零自己射ができる。
+一つの基礎列で前から後への導来Homは制限上で計算できる。
+逆方向が零なので、制限列の $-h$ 項が双対性で消えるからである。
+よって相異なるブロック間の前向き高次拡大は消え、隣接する三組で射の次元は
+階数の積と傾きの差の積、すなわち $1,4,1$ である。
+同一ブロック内は直交する。さらに先へは $h$ ずつ増やして制限列を使えばよい。
+同じ対象の最初の一周についても自己高次拡大が零であり、これで非常に強い。
+
+最後にブロックを飛び越す原始矢がないことを確かめる。
+連続三ブロックを $A',B',C'$ とし、$G\in C'$ に対して
+\[
+  K\longrightarrow\bigoplus_{F\in B'}\Hom(F,G)\otimes F
+                  \longrightarrow G\longrightarrow K[1]
+\]
+を取る。変異により $K$ は例外複体である。
+三ブロックの先頭が八本、$E_7$、$T_7$ の順に、$K$ の階数は
+$6,1,6$、傾きは周期の捻りを除き $1/6,1,11/6$ である。
+第三の場合は $8\cdot2-2\cdot(2+1/2)=11$ を使った。
+いずれも $A'$ の傾きより大きい。
+$J_0$ への制限は二項の単純複体で階数が正なので安定束である。
+実際、滑らかな曲線上の複体はコホモロジーに分裂し、可能な次数は0と1だけである。
+$D'\in A'$ なら $\Ext^1(D',K)=0$ が制限から従う。
+$D'\in B'$ でも評価の定義から同じ消滅があり、$D'\in C'$ なら
+$\Ext^1(D'(-h),K)=\Ext^1(K,D')^*=0$ が三角から従う。
+ここからさらに始域を $-h$ ずつ移すと、制限上での傾き比較と完全列で消滅が続く。
+ゆえに $B'$ より前の全ての項から $G$ への射は $B'$ を通る。
+これで展開箙が一致した。命題\ref{p:inverse}により一般の八点が得られ、
+三次の巡回語は各 $p$ ごとに $U$ の元を一つ選ぶ形で尽きる。
+以上で定理\ref{t:dp}を示した。
+
+\section{範囲と残る問題}
+周囲の三次元圏の定理\ref{t:classification}はアーベル圏の同値類に関するものである。
+定理\ref{t:octad}では一枚の商の導来圏に例外列を指定している。
+印を外した一枚の商の同値類や、族の商スタックをここから直ちには得られない。
+滑らかな曲線の一般の鉛筆では単純分岐が十六個ある。
+実際、次数八の完全線型系で三重零点を持つ切断と二つの二重零点を持つ切断は
+いずれも余次元二以上であり、一般の直線は避ける。あとはHurwitz公式による。
+従ってこの場合、十六枚で大域次元が無限になり、残る全てで次数二型の表示がある。
+二偏極の交換で八点のGale双対が現れるが、一般の印の変更をどこまで説明するかは未決である。
+本稿の主稿への全依存の独立監査と初出性の確認は完了していない。
+
+\begin{thebibliography}{99}
+\bibitem{N} 標準14641型AS正則 $\ZZ$-代数の完全分類に向けて、
+\path{uedakazushi/nc-p3}、\path{papers/nc-p3.tex}、数学版2767。本文中のラベルを参照。
+\bibitem{E} 非可換射影三空間の標準列の剛性と楕円四次曲線、同リポジトリ、
+\path{papers/elliptic-equivalences.tex}、v1.8、定理2.1、補題4.1、4.2。
+\bibitem{U} K. Ueyama, Rigidity of noncommutative projective 3-spaces,
+\arx{2612.24782}.
+\bibitem{P} A. Polishchuk, Noncommutative two-tori with real multiplication as
+noncommutative projective varieties, \arx{math/0212306}.
+\bibitem{H} D. Hern\'andez Ruip\'erez, A. C. L\'opez Mart\'in,
+D. S\'anchez G\'omez and C. Tejero Prieto, Moduli spaces of semistable sheaves
+on singular genus 1 curves, \arx{0806.2034}.
+\bibitem{AZ} A. Polishchuk, Noncommutative Proj and coherent algebras,
+\arx{math/0212182}.
+\bibitem{CHZ} X.-W. Chen, Z. Han and Y. Zhou, Derived equivalences via HRS-tilting,
+\arx{1804.05629}.
+\bibitem{SV} S. P. Smith and M. Van den Bergh, Non-commutative quadric surfaces,
+\arx{1108.1552}.
+\bibitem{HY} J.-W. He and Y. Ye, Clifford deformations of Koszul Frobenius algebras
+and noncommutative quadrics, \arx{1905.04699}.
+\bibitem{BS} J. Burke and G. Stevenson, The derived category of a graded Gorenstein ring,
+\arx{1507.00830}.
+\bibitem{KN} B. V. Karpov and D. Yu. Nogin, Three-block exceptional collections over
+Del Pezzo surfaces, \arx{alg-geom/9703027}.
+\bibitem{OU} S. Okawa and K. Ueda, Marked Artin--Schelter surfaces of del Pezzo types,
+\arx{2508.04986}.
+\end{thebibliography}
+\end{document}
