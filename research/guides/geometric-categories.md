@@ -995,6 +995,28 @@ PY
 
 この三例の重複分の次数は順に `[0,0,0,0]`, `[1,0,2,0]`, `[0,1,0,2]`。行列式と余核の証明、二次同種写像と圏の復元は本文を参照する。
 
+### 一節点の三対性と種数2の三重被覆
+
+Hesse鉛筆で片方の曲線が他方のHessianとなる場合には、[一点で全分岐する三重被覆](../../sections/reflection_cayley_cover.tex) が二つの向きと二次同種写像による追加をまとめる。
+
+* [種数2の抽象曲線](../../sections/reflection_cayley_stable.tex) は `r²=(t²−4)(t³−3t+a)`。被覆を忘れても不変量から `A=a²` が決まる。`A=4` の二節点と無限遠の一節点で安定化し、粗空間内の射影直線となる。
+* `A≠0,4` で [三本の曲線のうち一つと束の点を指定](../../sections/reflection_cayley_categories.tex) する。順に [Jacobi多様体の直交補](../../sections/reflection_cayley_complement.tex)、[符号の二次被覆](../../sections/reflection_cayley_hessian.tex)、三重被覆の標的であり、平面三次曲線、そのHessian、その [Cayleyan](../../sections/reflection_cayley_dual.tex) でもある。三捩れの貼合せも九変曲点と二次商で戻る。
+* [三本の具体式](../../sections/reflection_cayley_maps.tex) は `A=0` でも基点自由で、最初の二本が同型となる。この点は四対の全モノドロミーの範囲を出る。点の同一視は四次単位根まで増える。
+* 安定曲線の直線は [例外平面の直線](../../sections/exceptional_moduli.tex) と一節点の一点で異なる接線を持って交わり、[負成分の二つの楕円商の曲面](../../sections/reflection_cayley_negative.tex) と滑らかな四点と二節点の一点を共有する。ここで比較するのは補助曲線の同型類である。
+
+```sh
+python3 computations/reflection_cayley.py
+python3 computations/reflection_cayley_sextic.py
+python3 -m unittest discover -s tests -p test_reflection_cayley.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_cayley_sextic import b, c, parameter, sextic
+for f in (sextic(3), sextic(0), sextic(2), c*b*b*(b**3+c**3)):
+    print(parameter(f))
+PY
+```
+
+逆計算は `9, 0, 4, oo` を返す。この関数は像の上で用いる。任意の六次式の所属を判定する機能は含まない。
+
 ### 交代群を含むときの指数による判定
 
 反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。
