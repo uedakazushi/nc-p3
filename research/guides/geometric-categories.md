@@ -1011,3 +1011,18 @@ PY
 ```
 
 `obstructions(g, basis, h, chains, b)` の入力は順に、周囲の整数格子の交点行列、原始的なPicard群の基底を列にした行列、同基底による偏極、同基底による例外鎖のリスト、滑らかな部分の類の任意の持上げの周囲の整数格子での座標である。幾何の仮定は別に確認する。返り値が空なら合格する。例の `IV` と `allowed` は同じPicard格子を使い、四束の存在と隣接評価までは同じで第二評価の条件で分かれる。
+
+### 一つの非常に一般の四次K3を持つWalshの圏
+
+[局所同型の延長](../../sections/walsh_quartic_local.tex) で必要な条件は、一般の超平面での三次極式がJacobian環の二次から五次へ単射を与えることである。[圏の個数](../../sections/walsh_quartic_count.tex) では、Picard数1の計算と、同じ切断を持つ全ての中心が一般性の条件を満たす議論を分けた。非常に一般の一曲面に対し圏は274609471488個、中心はその半分である。[二つの中間被覆](../../sections/walsh_quartic_monodromy.tex) は順に中心を残す操作と切断のBrauer類の二倍を残す操作である。[反標準線型系](../../sections/walsh_quartic_incidence.tex) は圏や中心を固定すると現れる。特殊な周期で有限係数の被覆の全点を適合する切断と解釈することはできない。
+
+```sh
+python3 computations/walsh_quartic_jacobian.py
+python3 -m unittest discover -s tests -p test_walsh_quartic_jacobian.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_quartic_jacobian import counts
+print(counts(), counts()//2)
+PY
+```
+
+一つ目は `verify_thirty_central_nodes.central_form` で中心を再生成するため時間がかかる。付値ごとのピボット数が `[48, 0, 2]` となる。単元を全て消去した後の行列を素数で割るので、行列式全体の付値に比例する桁数を必要としない。
