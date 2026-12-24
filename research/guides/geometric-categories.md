@@ -793,7 +793,7 @@ PY
 
 [五次元格子を含むHessianの周期](../../sections/reflection_pentads_period.tex) を持つ三次曲面は、[滑らかな種数2曲線と許されたペンタッド](../../sections/reflection_pentads_cubic.tex) から構成できる。この部分で周期に直交する所定の直線は一意で、Picard数が高くても曲線と印が圏に戻る。抽象的なKummer被覆を固定する問題全体は [原始埋込み](../../sections/reflection_jacobian_transcendental.tex) を使う。
 
-[二種類の壁](../../sections/reflection_pentads_walls.tex) は積偏極と [判別式5の実乗法](../../sections/reflection_pentads_abelian.tex) である。実乗法の各作用は二捩れを四元体上の二次元空間にし、その [五本の直線](../../sections/reflection_pentads_field.tex) が一つのペンタッドを除く。除かれる印は [高々四つ](../../sections/reflection_pentads_pairs.tex) で、二つの作用は行列環か不定値四元数体を生成する。
+[二種類の壁](../../sections/reflection_pentads_walls.tex) は積偏極と [判別式5の実乗法](../../sections/reflection_pentads_abelian.tex) である。実乗法の各作用は二捩れを四元体上の二次元空間にし、その [五本の直線](../../sections/reflection_pentads_field.tex) が一つのペンタッドを除く。[二つの作用](../../sections/reflection_pentads_pairs.tex) は行列環か不定値四元数体を生成する。同時除外の格子による上界は四つで、以下の平面幾何から三つまで下がる。
 
 [検算](../../computations/reflection_pentads.py) では各候補の交代形式から五直線を取り、ペンタッドの二つの作り方を全ての印で照合する。次の例の五つの二平面は零以外で交わらない。計算は共通の周期を仮定しない。
 
@@ -805,6 +805,28 @@ from reflection_pentads import lines
 groups = lines((1, 1, 0, 0))
 print(sorted(groups))
 print(len(set.union(*groups.values())))
+PY
+```
+
+## 六点からの判定とHumbertの五角形
+
+種数2曲線の六つの分岐点から [二重平面](../../sections/reflection_humbert_plane.tex) を作る。一つのペンタッドに対応する [十二の五角形](../../sections/reflection_humbert_cycles.tex) のどれでも、頂点を通る二次曲線が残る一本に接すれば [その印を除く](../../sections/reflection_humbert_conics.tex)。この条件は [Segre三次の六座標](../../sections/reflection_humbert_brackets.tex) による [四次式](../../sections/reflection_humbert_quartic.tex) で判定できる。
+
+二つの印を除くとき、座標が一致すれば [分裂する四元数環](../../sections/reflection_humbert_split.tex) と [同型な二楕円商](../../sections/reflection_humbert_elliptic.tex) を得る。[全ての対と三重の除外](../../sections/reflection_humbert_pairs.tex) は二本の母数曲線で決まり、除外は最大三つで該当するのは二曲線。固定した種数2曲線からの [圏の個数](../../sections/reflection_humbert_counts.tex) は 1、3、4、5、6 のみである。これは十本の直線を持つ圏のうち上記の周期条件に属し、指定した曲線が戻る部分で数えている。
+
+[検算](../../computations/reflection_humbert.py) では二次曲線の接触判定と四次式の一致を三変数で、二楕円商の公式を一変数で確かめる。最後の例は二つずつ符号が逆の六点で、分裂する二作用により二つの印が除かれる。
+
+```sh
+python3 computations/reflection_humbert.py
+python3 -m unittest discover -s tests -p 'test_reflection_humbert.py'
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_humbert import coordinates, wall
+import sympy as sp
+xs = coordinates([(q*sp.sqrt(t), 1)
+                  for t in (3, -sp.Rational(1, 2), sp.Rational(2, 3))
+                  for q in (1, -1)])
+omitted = [i for i, x in enumerate(xs) if sp.expand(wall(xs, x)) == 0]
+print(omitted, sp.expand(sum(x*x for x in xs)/xs[omitted[0]]**2))
 PY
 ```
 
