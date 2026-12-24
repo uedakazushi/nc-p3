@@ -1344,6 +1344,26 @@ PY
 
 最後の例では座標変換後の二元六次式から $c=8$ を得る。三次と五次の写像の式、二面体群の対合、判別式、六次式の交代縮約、二節点の極限と四枚の写像の導関数を直接照合する。Jacobi多様体の自己準同型環を非常に一般の点で決定する証明には、消滅サイクルと実乗法の二つの固有空間のモノドロミーを用いる。
 
+## 五つの三次曲面が動く種数3曲線
+
+二つの型の [種数2曲線の族](../../sections/reflection_pentagon_moduli.tex) に対して、上のペンタッドによる [五次の射](../../sections/reflection_icosahedron_marks.tex) を取る。一般に一つの印が判別式5の実乗法で除かれ、他の五つから得られる三次曲面を正二十面体群が置換する。元の楕円曲面の底に戻すと [種数3の超楕円曲線](../../sections/reflection_icosahedron_curve.tex) になる。
+
+[八次式の条件](../../sections/reflection_icosahedron_octics.tex) は特別な二点を一意に定め、射を忘れた曲線から二つの型に各一つの圏を復元する。三つの [安定極限](../../sections/reflection_icosahedron_stable.tex) を含め [粗モジュライに閉埋込み](../../sections/reflection_icosahedron_boundary.tex) となる。[八点には交代群](../../sections/reflection_icosahedron_branch.tex) が作用し、[一次ホモロジー上ではZariski閉包が全シンプレクティック群](../../sections/reflection_icosahedron_monodromy.tex) になる。
+
+[検算](../../computations/reflection_icosahedron.py) は五点の残りの係数と除外値、八次式への変換、分岐と不変量、無限遠の二成分、二百十組の消滅サイクルの法2での線型包を確認する。最後の例は八次式の不変量から元の曲面の母数を取る。
+
+```sh
+python3 computations/reflection_icosahedron.py
+python3 -m unittest discover -s tests -p 'test_reflection_icosahedron.py'
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_icosahedron import b, invariants
+from sympy import expand
+i2, i3, ratio = invariants()
+parameter = expand((110224-18095*ratio/2)/7)
+print(parameter, parameter.subs(b, 2))
+PY
+```
+
 ## 反転の二曲線の三つの極限
 
 双対により固定される二次同種写像に向かうと、[四次曲面の二つの退化](../../sections/reflection_limits_quartic.tex) になる。$\kappa=-256$ では対称表示の基点が一つでき、$\kappa=0$ では二次曲面の二重被覆になる。後者の分岐曲線は [二つの三次写像のグラフ](../../sections/reflection_limits_graphs.tex) で、その合成の固定点は重複度 $(9,1)$ または $(5,5)$ となる。同じ重複度ごとに二組あり、四次偏極から来るのは位数4の対称性を持つ組である。[安定写像への延長](../../sections/reflection_limits_maps.tex) では、尖点 $\kappa=\infty$ だけが三乗写像と一次写像の貼合せになる。
