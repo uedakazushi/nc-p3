@@ -7,14 +7,14 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from flint import fmpq, fmpq_mat, fmpq_poly
+from flint import fmpq_mat, fmpq_poly
 from sympy import Matrix
 
 from edge_corner import ID, PAIRS, constraints, multiply, nonsingular, partner
 from edge_etale import _decode
 from edge_field import ONE, ZERO, Linear, transpose
 from edge_outer import _nullspace
-from edge_spectrum import Maps, _c, _evaluate_maps, _poly
+from edge_spectrum import Maps, _c, _evaluate_maps, _flint
 
 
 @lru_cache(maxsize=16)
@@ -164,12 +164,9 @@ def _test(candidates, source, target):
     if candidates is None or not candidates.count:
         return candidates
 
-    def poly(f):
-        return fmpq_poly([fmpq(int(x.p), int(x.q)) for x in reversed(_poly(f).all_coeffs())])
-
-    first = list(map(poly, candidates.left))
+    first = list(map(_flint, candidates.left))
     factors = []
-    for q, e in poly(candidates.polynomial.as_expr()).factor()[1]:
+    for q, e in _flint(candidates.polynomial.as_expr()).factor()[1]:
         if e != 1:
             raise ArithmeticError('Repeated adjoint candidate')
         q = q/q.leading_coefficient()

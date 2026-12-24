@@ -22,6 +22,8 @@ from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
 from edge_etale import _symmetrizers, finite_maps
 from edge_field import I, ZERO, Linear, edges_of, rotate, transpose
 from edge_odd import OddMaps, graded_relations, odd_maps
+from edge_opposite import OppositeMaps, descend, two_relations
+from edge_outer import minimal_window
 from edge_sites import load_rows
 from edge_spectrum import Maps, spectrum
 from indexed_comparison import polar
@@ -226,6 +228,53 @@ class Edge:
                 return OddMaps.from_pair(shift, data)
         return odd_maps(self.inner, other.edges[(1+shift) % 4], other.field, *spaces, shift)
 
+    def opposite_maps(self, other):
+        """All two-shift comparisons, without a marked point in their residue fields."""
+        if (self.finite != other.finite or self.dimension != other.dimension
+                or not all(self.signature(i) == other.signature((i+2) % 4) for i in I)):
+            return OppositeMaps.empty()
+        if self.dimension < 30:
+            same = self.minimum_period() != 4 if self is other else self._matches_offset(other, 2)
+            return None if same else OppositeMaps.empty()
+        sym = _symmetrizers(other.inner)
+        if len(sym) == 1 and sym[0].det():
+            return OppositeMaps.split(self.projective_maps(other), other.inner, 'alternating')
+        spaces = [_intertwiners(self.matrices(i), other.matrices((i+2) % 4), other.field)
+                  for i in (1, 2)]
+        if not all(spaces):
+            return OppositeMaps.empty()
+        if other.degree == 1:
+            data = self._rational_maps(other, 3, spaces)
+            if data is None:
+                data = finite_maps(self.inner, other.edges[3], RATIONAL, *spaces)
+            return OppositeMaps.split(data, other.edges[3])
+        pairs = signed_pairs(operator(self, 1), operator(other, 3), self.inner,
+                             other.edges[3], spaces[0], other.field) if len(spaces[0]) > 1 else None
+        return descend(self.inner, other, *spaces, pairs)
+
+    def period_degrees(self, *, neighbors=None, opposite=None):
+        """Minimum extension degree for each period, with the given six-plane fixed."""
+        if self.dimension < 30:
+            return None
+
+        def degree(maps):
+            return min((q.degree() for q, _ in maps.polynomial.factor()[1]), default=None)
+
+        if neighbors is None:
+            neighbors = self.neighbor_maps(self)
+        one = degree(neighbors)
+        if one == 1:
+            return [1, 1, 1]
+        if opposite is None:
+            opposite = self.opposite_maps(self)
+        two = degree(opposite)
+        if one is not None and (two is None or two > one):
+            raise ArithmeticError('A one-periodic presentation must also be two-periodic')
+        four = 1 if two == 1 else minimal_window(self.field, self.top)[0].degree
+        if two is not None and two < four:
+            raise ArithmeticError('A two-periodic presentation must also be four-periodic')
+        return [one, two, four]
+
     def graded_classes(self, shift=1):
         """The geometric graded quotient of the one-shift maps, with fields."""
         return self._classes(self.neighbor_maps(self, shift))
@@ -303,6 +352,12 @@ def main():
                         help='list the target offsets modulo four giving an indexed isomorphism')
     parser.add_argument('--neighbor-maps', type=int, choices=(1, 3),
                         help='enumerate maps on the shared input position for this target offset')
+    parser.add_argument('--opposite-maps', action='store_true',
+                        help='enumerate the two-shift maps with residue fields')
+    parser.add_argument('--period-degrees', action='store_true',
+                        help='one input, minimum degrees for marked periods 1, 2 and 4')
+    parser.add_argument('--two-lifts', action='store_true',
+                        help='one input, give the second six-plane of each two-periodic presentation')
     parser.add_argument('--graded-lifts', action='store_true',
                         help='one input, give ordinary relations at every shift root before quotienting')
     parser.add_argument('--graded-classes', action='store_true',
@@ -311,6 +366,10 @@ def main():
                         help='enumerate the unshifted projective maps when the stabilizer is finite')
     parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
     args = parser.parse_args()
+    if args.period_degrees and args.target:
+        parser.error('--period-degrees requires exactly one input edge')
+    if args.two_lifts and args.target:
+        parser.error('--two-lifts requires exactly one input edge')
     if (args.graded_lifts or args.graded_classes) and args.target:
         parser.error('--graded-lifts and --graded-classes require exactly one input edge')
     if args.up_to_shift and not args.target:
@@ -333,6 +392,14 @@ def main():
             maps = source.projective_maps(source) if args.maps else None
         if args.maps:
             result['projective_maps'] = None if maps is None else maps.record()
+        neighbors = opposite = None
+        if args.opposite_maps or args.two_lifts:
+            opposite = source.opposite_maps(target if args.target else source)
+            result['opposite_maps'] = None if opposite is None else opposite.record()
+            if args.two_lifts:
+                rows = two_relations(source, opposite)
+                result['second_relations'] = None if rows is None else [
+                    [[str(v[i]) for i in range(opposite.count)] for v in row] for row in rows]
         if args.neighbor_maps is not None or args.graded_lifts or args.graded_classes:
             neighbors = source.neighbor_maps(target if args.target else source, args.neighbor_maps or 1)
             result['neighbor_maps'] = None if neighbors is None else neighbors.record()
@@ -342,6 +409,8 @@ def main():
                 rows = graded_relations(source.inner, neighbors)
                 result['graded_relations'] = None if rows is None else [
                     [[str(v[i]) for i in range(neighbors.count)] for v in row] for row in rows]
+        if args.period_degrees:
+            result['period_degrees'] = source.period_degrees(neighbors=neighbors, opposite=opposite)
     except (ValueError, KeyError, TypeError, OSError, ZeroDivisionError, RuntimeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result))

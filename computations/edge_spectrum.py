@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from itertools import combinations, permutations
 from math import comb
 
-from flint import fmpq
+from flint import fmpq, fmpq_poly
 from sympy import Matrix, Poly, Rational, Symbol, eye, symbols, zeros
 
 from edge_corner import constraints, equations
@@ -172,6 +172,11 @@ def _univariate(y):
 
 def _poly(x):
     return Poly(x, Z, domain='QQ')
+
+
+def _flint(expr):
+    """Rational univariate expression to FLINT, independent of decimal digit limits."""
+    return fmpq_poly([fmpq(int(x.p), int(x.q)) for x in reversed(_poly(expr).all_coeffs())])
 
 
 @dataclass

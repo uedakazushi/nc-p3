@@ -4,12 +4,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from math import comb
 
-from flint import fmpq, fmpq_mat, fmpq_poly
+from flint import fmpq_mat, fmpq_poly
 
 from edge_corner import constraints, partner, reverse
 from edge_etale import _combinations, _solve, _unit
 from edge_field import I, ONE, ZERO
-from edge_spectrum import _poly, spectrum
+from edge_spectrum import _flint, spectrum
 
 
 @dataclass
@@ -36,28 +36,53 @@ class OddMaps:
         if not maps.count:
             return cls.empty(shift)
 
-        def poly(expr):
-            return fmpq_poly([fmpq(int(x.p), int(x.q)) for x in reversed(_poly(expr).all_coeffs())])
-
         matrix = maps.left if shift == 1 else maps.right
         if identification is not None:
             matrix = (identification if shift == 1 else identification.inv())*matrix
-        return cls(shift, poly(maps.polynomial.as_expr()), list(map(poly, matrix)))
+        return cls(shift, _flint(maps.polynomial.as_expr()), list(map(_flint, matrix)))
 
     @staticmethod
     def empty(shift):
         return OddMaps(shift, ONE, [])
 
 
-def _project(one, images, degree):
-    """Descend a separating projective factor, with degree copies per point."""
+def _affine_basis(values, images):
+    """Row reduce the affine functions, using the unit column to avoid n^2 entries."""
+    def pivots(a):
+        echelon, rank = a.rref()
+        return [next(j for j in range(a.ncols()) if echelon[i, j]) for i in range(rank)]
+
+    cols = pivots(values)
+    rows = pivots(values.transpose())
+    inv = fmpq_mat([[values[i, j] for j in cols] for i in rows]).inv()
+    n = values.nrows()
+    return [sum((x*images[j] for x, j in zip(row, cols) if x), fmpq_mat(n, n))
+            for row in inv.transpose().tolist()]
+
+
+def _project(one, images, degree, *, affine=False):
+    """Descend projective or affine coordinates with degree copies per point."""
     n = images[0].nrows()
     r, residue = divmod(n, degree)
     if residue or not r:
         raise ArithmeticError('Inconsistent number of conjugate maps')
-    unit = _unit(images)
-    for v in _combinations(images, comb(r, 2)):
-        z = unit.solve(v)
+    if isinstance(one, int):
+        power = fmpq_mat(n, 1)
+        power[one, 0] = 1
+    else:
+        power = one
+    values = fmpq_mat([(x*power).entries() for x in images]).transpose()
+    if affine:
+        images = _affine_basis(values, images)
+    unit = None if affine else _unit(images)
+
+    def candidates():
+        if affine:
+            yield sum(((i+1)*x for i, x in enumerate(images)), fmpq_mat(n, n))
+        yield from _combinations(images, comb(r, 2))
+
+    for v in candidates():
+        z = v if affine else unit.solve(v)
         f = z.charpoly()
         p = f//f.gcd(f.derivative())
         if p.degree() == r:
@@ -65,10 +90,8 @@ def _project(one, images, degree):
                 raise ArithmeticError('Unequal multiplicities in the descent')
             break
     else:
-        raise ArithmeticError('No separating element for the shared position')
+        raise ArithmeticError('No separating element for the comparison')
     # Columns of 1,Z,...,Z^(r-1) applied to the unit of the algebra.
-    power = fmpq_mat(n, 1)
-    power[one, 0] = 1
     rows = []
     for _ in range(r):
         rows.append(power.entries())
@@ -83,10 +106,11 @@ def _project(one, images, degree):
         return fmpq_mat([[m[i, j] for j in range(m.ncols())] for i in pivots])
 
     powers = powers.transpose()
-    values = unit.solve(fmpq_mat([[x[i, one] for x in images] for i in range(n)]))
+    if not affine:
+        values = unit.solve(values)
     answer = select(powers).solve(select(values))
     if powers*answer != values:
-        raise ArithmeticError('The common position did not descend')
+        raise ArithmeticError('The comparison coordinates did not descend')
     return p, answer.transpose()
 
 

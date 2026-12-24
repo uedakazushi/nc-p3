@@ -43,8 +43,8 @@ def _forced(source, target, left):
             for g in left]
 
 
-# Reduce only x_i b and y_j b with b of weight zero. The standard monomials
-# of weight (1,0) and (0,1) can be read off from these reductions.
+# Multiply weight-zero monomials by x_i, y_j and optionally the point parameter.
+# Read off the standard monomials of weight (1,0) and (0,1) from the reductions.
 _REDUCE = """
 option(redSB);
 option(redTail);
@@ -68,7 +68,7 @@ for(i=1;i<=n;i++)
  if((l%4==0) and (u%4==0))
  {
   "B|"+string(basis[i]);
-  for(j=1;j<=numxy;j++)
+  for(j=1;j<=outputs;j++)
   {
    f=reduce(var(j)*basis[i],gb);
    while (f!=0)
@@ -84,10 +84,12 @@ quit;
 """
 
 
-def _solve(field, forms, left, right, forced):
+def _solve(field, forms, left, right, forced, *, with_parameter=False):
     binary = shutil.which('Singular')
     if not binary:
         raise RuntimeError('Add Singular to PATH to enumerate the finite edge maps')
+    if with_parameter and field.degree < 2:
+        raise ValueError('No auxiliary variable for rational edges')
     variables = f'x(1..{len(left)})'
     equations = list(_binary_equations(field, forms, left, right))
     if forced:
@@ -108,7 +110,8 @@ def _solve(field, forms, left, right, forced):
     program = [f'ring r=0,({variables}),{ordering};', _map('g', 'x', left)]
     if not forced:
         program.append(_map('h', 'y', right))
-    program.extend(['ideal a='+','.join(equations)+';', f'int m={len(left)}; int numxy={count};', _REDUCE])
+    program.extend(['ideal a='+','.join(equations)+';', f'int m={len(left)}; int numxy={count};',
+                    f'int outputs={count+int(with_parameter)};', _REDUCE])
     p = subprocess.run([binary, '-q'], input='\n'.join(program), text=True, capture_output=True)
     lines = [s.strip() for s in p.stdout.splitlines() if s.strip()]
     if p.returncode or p.stderr.strip() or any(s.startswith('?') for s in lines):
@@ -117,15 +120,16 @@ def _solve(field, forms, left, right, forced):
         return None
     if len(lines) < 4 or lines[0] != 'START' or lines[-1] != 'END':
         raise ArithmeticError('Expected a finite edge isomorphism scheme: '+p.stdout[:200])
-    return _matrices(lines[2:-1], int(lines[1]), len(left), 0 if forced else len(right))
+    return _matrices(lines[2:-1], int(lines[1]), len(left), 0 if forced else len(right),
+                     with_parameter=with_parameter)
 
 
-def _matrices(lines, length, m, n):
+def _matrices(lines, length, m, n, *, with_parameter=False):
     """Images in each target summand span, as some linear combination is a unit."""
     d, residue = divmod(length, 16 if n else 4)
     if residue or not d:
         raise ArithmeticError('Wrong length for the free scalar action')
-    basis, first, second = [], {}, {}
+    basis, first, second, parameter = [], {}, {}, []
     images = [fmpq_mat(d, d) for _ in range(m+n)]
     for line in lines:
         fields = line.split('|')
@@ -134,6 +138,9 @@ def _matrices(lines, length, m, n):
         elif fields[0] == 'C':
             _, j, c, mon = fields
             j = int(j)-1
+            if with_parameter and j == m+n:
+                parameter.append((mon, len(basis)-1, fmpq(c)))
+                continue
             loc = first if j < m else second
             row = loc.setdefault(mon, len(loc))
             images[j][row, len(basis)-1] = fmpq(c)
@@ -141,7 +148,14 @@ def _matrices(lines, length, m, n):
             raise ValueError('Unexpected standard basis output')
     if len(set(basis)) != d or len(first) != d or (n and len(second) != d):
         raise ArithmeticError('Wrong size of a homogeneous summand')
-    return basis.index('1'), images[:m], images[m:]
+    result = basis.index('1'), images[:m], images[m:]
+    if not with_parameter:
+        return result
+    rows = {x: i for i, x in enumerate(basis)}
+    matrix = fmpq_mat(d, d)
+    for mon, j, c in parameter:
+        matrix[rows[mon], j] = c
+    return (*result, matrix)
 
 
 def _combinations(maps, degree):
