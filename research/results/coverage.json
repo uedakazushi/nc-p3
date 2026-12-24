@@ -31141,6 +31141,199 @@
       ]
     },
     {
+      "id": "CLIFFORD-KERNEL-LOCAL",
+      "status": "proof_written",
+      "claim": "At each completed point the transported regular module is a tilting complex with the same endomorphisms and unchanged on the punctured spectrum. These complexes detect the kernel element.",
+      "proof": "sections/clifford_kernel_local.tex:lem:clifford-kernel-local",
+      "dependencies": [
+        "DERIVED-FINITE-SUPPORT",
+        "DERIVED-GENERIC-RANK",
+        "DERIVED-PERIODIC-TEST",
+        "DERIVED-CLIFFORD"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-ORDER",
+      "status": "proof_written",
+      "claim": "At rank two the even order is the endomorphism algebra of the ring and a ruling ideal. Away from isolated rank-two points, local kernel complexes are regular modules.",
+      "proof": "sections/clifford_kernel_local.tex:lem:clifford-kernel-order",
+      "dependencies": [
+        "CLIFFORD-KERNEL-LOCAL",
+        "REFLECTION-DISCRIMINANT-LOCAL",
+        "DERIVED-CLIFFORD-GLOBAL",
+        "DERIVED-REFLEXIVE"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-DESCENT",
+      "status": "proof_written",
+      "claim": "Tilting complexes unchanged on the punctured spectrum with unchanged endomorphisms descend uniquely from width m to width one along the ramified finite free map.",
+      "proof": "sections/clifford_kernel_descent.tex:prop:clifford-kernel-descent",
+      "dependencies": [
+        "CLIFFORD-KERNEL-ORDER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-WORD",
+      "status": "proof_written",
+      "claim": "Using the ordinary node calculation, the resulting complexes are the images of the regular module by unique reduced words in the line bundle twists.",
+      "proof": "sections/clifford_kernel_descent.tex:cor:clifford-kernel-word",
+      "dependencies": [
+        "CLIFFORD-KERNEL-DESCENT"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-TWISTS",
+      "status": "proof_written",
+      "claim": "The thickened evaluation twists globalize, commute with ramified base change on the local models and have numerical coefficient m times the square of 2j+1.",
+      "proof": "sections/clifford_kernel_twists.tex:lem:clifford-kernel-twists",
+      "dependencies": [
+        "DERIVED-ORBIT-TWIST",
+        "DERIVED-FUNCTORIAL",
+        "DERIVED-LATTICE",
+        "CLIFFORD-KERNEL-ORDER",
+        "CLIFFORD-KERNEL-WORD"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-GROUP",
+      "status": "proof_written",
+      "claim": "On the entire opposite-rank-six locus the residual kernel is the product of a free group on the integers for each isolated rank-two quadric. Its numerical image is generated by the widths.",
+      "proof": "sections/clifford_kernel_group.tex:thm:clifford-kernel-group",
+      "dependencies": [
+        "DERIVED-FUNCTORIAL",
+        "sections/clifford_kernel_twists.tex:lem:clifford-kernel-twists",
+        "sections/clifford_kernel_local.tex:lem:clifford-kernel-local",
+        "sections/clifford_kernel_local.tex:lem:clifford-kernel-order",
+        "sections/clifford_kernel_descent.tex:prop:clifford-kernel-descent",
+        "sections/clifford_kernel_descent.tex:cor:clifford-kernel-word",
+        "REFLECTION-REYE",
+        "REFLECTION-DISCRIMINANT-NORMAL",
+        "REFLECTION-EVEN-SET"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-EXTENSION",
+      "status": "proof_written",
+      "claim": "There is a unique rigid middle term with the indicated copies of the two simple projective covers in their individual extension categories.",
+      "proof": "sections/clifford_kernel_action.tex:lem:clifford-kernel-extension",
+      "dependencies": [
+        "sections/clifford_kernel_twists.tex:lem:clifford-kernel-twists",
+        "REFLECTION-REYE",
+        "CLIFFORD-KERNEL-ORDER"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
+      "id": "CLIFFORD-KERNEL-ACTION",
+      "status": "proof_written",
+      "claim": "The derived automorphism group on the opposite-rank-six locus is a semidirect product with a free basis per isolated rank-two point indexed by the two orders of its planes and a nonnegative integer. The heart automorphisms permute this basis.",
+      "proof": "sections/clifford_kernel_action.tex:thm:clifford-kernel-action",
+      "dependencies": [
+        "REFLECTION-ENRIQUES",
+        "CLIFFORD-KERNEL-EXTENSION",
+        "sections/clifford_kernel_descent.tex:cor:clifford-kernel-word",
+        "sections/clifford_kernel_twists.tex:lem:clifford-kernel-twists",
+        "sections/clifford_kernel_group.tex:thm:clifford-kernel-group",
+        "DERIVED-FUNCTORIAL"
+      ],
+      "dependency_review": {
+        "date": "2026-12-24",
+        "scope": "局所代数、接続、厚さ一への降下と一意性、有限長の格子、評価射の基底変換、自由群の作用と基点の選択を点検。三十二の局所加群で剛性と点の係数を検算。"
+      },
+      "verification": [
+        "research/guides/geometric-categories.md",
+        "research/guides/seventeen-geometries.md",
+        "papers/reflection.tex",
+        "papers/walsh-equivalences.tex",
+        "computations/clifford_kernel.py",
+        "tests/test_clifford_kernel.py"
+      ]
+    },
+    {
       "id": "DERIVED-RIGID-POINTS",
       "status": "proof_written",
       "claim": "Length-one objects in the heart are parametrized by the point scheme with tangent space equal to first self Ext, and are three-spherical precisely at reduced isolated points. Any such point splits the map to the integer coefficient.",

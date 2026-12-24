@@ -1,0 +1,99 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{小解消の曲線から厚さ付きの大域の捻りを得る}
+\label{sec:clifford-kernel-twists}
+
+孤立した階数2の点の上を $p\in X$ とし、
+$B_m=\mathbb C[z]/(z^m)$ と置く。
+$\Lambda_1$ の $S_j$ は、$j\ge0$ なら次数零だけ、
+$j\le-1$ なら次数1だけにコホモロジーを持つ。
+実際、二頂点での値は $\mathcal O_C(j)$ と $\mathcal O_C(j-1)$ の
+コホモロジーである。その唯一の加群を $M_j$ と書けば
+\[
+     \dim M_j=r_j=|2j+1|,\qquad
+     M_{j,m}=M_j\otimes_{\mathbb C[[t]]}\mathbb C[[z]]
+                           \simeq M_j\otimes_{\mathbb C} B_m .
+\]
+$M_j$ は $R_1$ の極大イデアルで消えるので、最後は $B_m$ 加群としての同型である。
+有限長の右 $\Lambda_m$ 加群 $M_{j,m}$ は $p$ に支えられた
+$\mathcal C$ の対象 $U_{p,j}$ を一意に定める。
+実際、十分高い極大イデアルの冪で割れば完備化の前後で変わらない。
+$B_m$ は $U_{p,j}$ に左から作用する。
+
+\begin{lemma}[各整数の捻りと基底変換]\label{lem:clifford-kernel-twists}
+$U=U_{p,j}$ を用いる評価の錐
+\[
+ \mathcal T_{p,j} M=
+  \operatorname{Cone}\left(
+  \mathbf R\operatorname{Hom}_{\mathcal A}(U,M)
+            \otimes^{\mathbf L}_{B_m} U\longrightarrow M\right)
+\]
+は $K_{\le1}$ の元で、$\lambda(\mathcal T_{p,j})=m(2j+1)^2$ である。
+$p$ の外では恒等である。$M$ を $p$ で完備化した複体が
+$\Lambda_1$ の完全複体 $N$ の基底変換なら、
+$\mathcal T_{p,j} M$ の完備化は $T_j N$ の同じ基底変換となる。
+逆の捻りについても同様である。
+\end{lemma}
+\begin{proof}[大域の自己同値]
+$U$ からの導来Homは完備化後に計算できる。
+第一変数が局所的に完全で、射のコホモロジーの台は一点だけだからである。
+$sU\simeq U$ は局所的に捻りを自明化して得られる。
+$M_j$ は球面対象のシフトなので、平坦基底変換により
+\[
+       \operatorname{Ext}^q_{\mathcal A}(U,U)=
+       \begin{cases}
+              B_m & q=0,3,\\
+              0 & q\ne0 .
+       \end{cases}
+\]
+これは両側加群としての式である。両作用とも局所の中心変数の作用である。
+同じく $\operatorname{Hom}(P_i,U)$ は $B_m$ 上階数 $r_j$ の自由加群で、
+高次は消える。$P_i$ が局所的に正則加群に同型なことによる。
+よってSerre双対により
+$\mathbf R\operatorname{Hom}(U,P_i)\simeq B_m^{\oplus r_j}[-3]$ となる。
+
+ここで定理\ref{thm:derived-orbit-twist}の評価の議論を適用する。
+$U$ が部分圏の射影生成対象である必要はない。
+実際、標準列での計算により
+$R=\mathbf R\operatorname{Hom}(U,-)$ は完全右 $B_m$ 複体に値を取り、
+$\Phi=-\otimes_{B_m}^{\mathbf L}U$ の右随伴となる。
+前定理と同じく評価の錐は三角関手で右随伴を持ち、
+$R\mathcal T_{p,j}\simeq R[-2]$ を得る。
+また $\mathcal T_{p,j}U\simeq U[-2]$ は $B_m\to RU$ の錐が
+$B_m[-3]$ であることと、随伴の三角等式から従う。
+従って $U$ とその右直交部分からの検出で自己同値になる。
+$U$ の類は $mr_j e$ である。実際 $P_{4n}$ からの射の次元は $mr_j$ である。
+よって評価の三角と定理\ref{thm:derived-functorial}、
+定理\ref{thm:derived-lattice}から所属と数値を得る。
+\end{proof}
+
+\begin{proof}[捻り自体の基底変換]
+完備化で射の計算は評価も含めて一致する。
+具体的には $U$ の $B_m$ 作用を保って、第二変数の入射分解から取った
+Hom複体を、完備化した後の入射分解への比較で移す。
+評価の図式は可換であり、上で述べた射の比較により擬同型となる。
+
+$A=\mathbb C[[t]],\ A'=\mathbb C[[z]]$ と書く。
+$A'$ は $A$ 上有限自由で、$z^{m-1}$ の係数を取る線型形式による積の対は完全である。
+従って $\Lambda_1$ から $\Lambda_m$ への加群の誘導は余誘導に同型で、
+入射加群を入射加群に送る。$N$ の入射分解 $I^\bullet$ を取ると
+\[
+ \begin{split}
+ \operatorname{Hom}_{\Lambda_m}(M_{j,m}, I^\bullet\otimes_A A')
+    &\simeq\operatorname{Hom}_{\Lambda_1}(M_j,I^\bullet)\otimes_A A'\\
+    &\simeq\operatorname{Hom}_{\Lambda_1}(M_j,I^\bullet)
+                                        \otimes_{\mathbb C} B_m .
+ \end{split}
+\]
+最後の等式では $t$ が $M_j$ を消すことを使う。
+これに $M_{j,m}$ を $B_m$ 上でテンソルすれば、
+評価写像ごと $M_j$ による評価の平坦基底変換となる。
+$M_j$ をずらしても捻りは変わらないので正方向が従う。
+局所の評価の錐も、同じ自由性と有限長を持つ側の局所双対によって自己同値となる。
+詳しくは正則加群から $M_{j,m}$ への射が $B_m$ 上自由であることを使って
+大域の証明を繰り返せばよい。局所での右随伴は
+両側複体の右側での完全性により導来Homで取れる。
+実際、評価項の右随伴は $R$ の右随伴と $R$ の合成であり、
+$R$ の右随伴は $\Phi[3]$ である。
+これは有限長を持つ側の局所双対と対称代数 $B_m$ の完全複体での双対性による。
+よって局所の逆を使って逆方向の結論も得る。
+\end{proof}

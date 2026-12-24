@@ -857,3 +857,21 @@ PY
 二階差分どうしで零行列となり、階数一の標準対象からは $4n+3,4n+4$ が残る。これは [数値格子](../../sections/derived_lattice.tex) で基底を $1,x,x^2,x^3$ とした計算である。
 
 [最小の例外集合](../../sections/derived_periodic_test.tex) は移した標準列の四項から、非零次数のコホモロジーと零次の評価射の核、余核の組成因子を取り、反標準移動で閉じて作る。単純のHilbert多項式を定数1に限定しない。一軌道については [反復拡大のLoewy長の有界性](../../sections/derived_orbit_algebra.tex) が [非自明な捻りの存在](../../sections/derived_orbit_twist.tex) に必要十分である。基本代数 $B$ の次元と単純の定数Hilbert多項式 $d$ から、生成元による点の係数 $d^2\dim B$ が決まる。二つ以上の軌道での生成元や関係式がこれだけで決まるとは限らない。
+
+## 反転の二重被覆と捻りの自由基底
+
+[反対階数6の核](../../sections/clifford_kernel_group.tex) は、行列式四次の孤立した階数2の点ごとに一つの自由群を持つ。三重点と特異曲線は [完備局所代数](../../sections/clifford_kernel_local.tex) で除く。$A_{2m-1}$ の点では [傾斜複体を厚さ1に戻す](../../sections/clifford_kernel_descent.tex) ことにより、通常二重点だけで [Walsh独立稿](../../papers/walsh-equivalences.tex) の `l:conifold`, `l:stab` とその証明にある安定性条件の計算を使う。Todaの定理を厚さ2以上の点で仮定する必要はない。
+
+[二平面の順序と非負整数による基底](../../sections/clifford_kernel_action.tex) では、標準列の一位置の移動は順序を交換し、射影安定群は二平面を移す。小解消の曲線上の直線束から [評価の捻り](../../sections/clifford_kernel_twists.tex) を作り、順序を選んだときの生成元の一方を得る。局所では $B_m=\mathbb C[z]/(z^m)$ 上で頂点に階数 $j+1,j$ の自由加群を取り、二本の矢を次数 $j-1$ の二変数斉次式に対する二つの座標の乗法、逆向きの矢を零にする。これは直線束の切断上の表示である。
+
+```sh
+python3 computations/clifford_kernel.py
+python3 -m unittest discover -s tests -p test_clifford_kernel.py
+PYTHONPATH=computations python3 - <<'PY'
+from clifford_kernel import check
+for j in range(3):
+    print(check(3,j))
+PY
+```
+
+二頂点で $Z$ を $z$ の乗法、順方向の二本を $x,y$、逆を $a,b$ とする。$Z$ の中心性と、偶代数の二つの対角成分における $xb+ya=2Z^m,\ bx+ay=2Z^m$ を線型化する。これらは必要な関係なので、微分の核を基底変換の接空間で割った次元が零なら第一自己拡大も零である。$1\le m\le4,\ 0\le j\le3$ の両順序で自己準同型の次元 $m$ と剛性を検算する。最後の例での点の係数は $3,27,75$ となる。群の自由性と尽性は証明による。
