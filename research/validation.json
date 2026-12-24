@@ -1,32 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-24",
-  "mathematical_version": 2767,
+  "mathematical_version": 2768,
   "organization_revision": 6,
-  "scope": "Bell片側反転で通常表示の最小体は母数mから二本の根を分ける体。単独文字を保つ一移動の全通常類は三数とノルムの平方類で分類し、有理な六関係から復元。単独文字の分裂時の添字付き同型は二根の交換も含め判定。",
+  "scope": "片側反転の二つの例外値の交換型を分類。m=−2では通常母数が二平方和のときに限り実現し、形式は全平方類。m=2では通常母数は任意、形式が二平方和の平方類。これで三行の全通常形式と有理な六関係からの復元を得た。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Bell片側反転で通常表示の最小体は母数mから二本の根を分ける体。単独文字を保つ一移動の全通常類は三数とノルムの平方類で分類し、有理な六関係から復元。単独文字の分裂時の添字付き同型は二根の交換も含め判定。"
+    "note": "片側反転の二つの例外値の交換型を分類。m=−2では通常母数が二平方和のときに限り実現し、形式は全平方類。m=2では通常母数は任意、形式が二平方和の平方類。これで三行の全通常形式と有理な六関係からの復元を得た。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/mixed_forms.tex:thm:mixed-graded-roots",
-      "sections/mixed_forms.tex:prop:mixed-graded-forget",
-      "sections/mixed_forms.tex:cor:mixed-graded-inverse"
+      "sections/mixed_forms.tex:thm:mixed-exchange-forms",
+      "sections/mixed_forms.tex:cor:mixed-exchange-inverse"
     ],
-    "checked": "二符号と二根の対応、基底変換の行列式、二次エタール代数のノルム、固有線の交換、安定Lie代数による入力からの復元、同型証拠行列を点検。",
-    "limits": "現在の通常形式はdS型。例外二点の追加の型と単独文字が分裂しない添字付き形式の分類は別問題。全分類の依存監査・独立査読は未完。"
+    "checked": "交換型で右位置に施す変換、純式と混合式、Galois不変な三部分、二次エタール代数による共役と倍率を点検。二平面から二直線を復元する両手順と同型証拠を検査。",
+    "limits": "幾何学的な母数と通常類の実現と、添字付き形式を固定した通常化を区別。後者の非分裂の場合が次の課題。全分類の依存監査・独立査読は未完。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Full mixed Bell geometric fiber, normal form for the first edge and the stabilizers of ordinary presentations.",
-      "Ordering fields, mixed edge inverse and unique extension from the first edge."
+      "Mixed Bell graded fiber and its projective stabilizers. Edge for each of the two exceptional values.",
+      "Two-dimensional edge Lie algebra and separation of its graded directions."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +627,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan, split_regular_limits with the mixed Bell forms and a separate extract.",
+    "scope": "Plan, split_regular_limits with all three rows of mixed forms and exchange extract.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2763 (ae16790f), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6300 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6373,
-    "current_description": "既存6370件と証明資産を保持。片側反転の通常表示の体、対角型の全形式、二種の同型比較と逆算を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 6375,
+    "current_description": "既存6373件と証明資産を保持。片側反転の交換型の全形式、実現条件、基底変更の逆算を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2884,8 @@
       ]
     },
     "after": {
-      "nodes": 9528,
-      "edges": 28617,
+      "nodes": 9530,
+      "edges": 28621,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2919,12 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:mixed-graded-roots",
-        "prop:mixed-graded-forget",
-        "cor:mixed-graded-inverse"
+        "thm:mixed-exchange-forms",
+        "cor:mixed-exchange-inverse"
       ],
       "sizes": [
         752,
-        1602,
-        1603
+        1601
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,32 +2985,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2767,
+    "version": 2768,
     "results": [
       {
-        "command": "python3 computations/verify_mixed_forms.py",
+        "command": "python3 computations/verify_mixed_exchange.py",
         "result": "PASS",
-        "scope": "Symbolic substitution for both signs with nonvanishing monomial determinants, norm and exchange formulas. Six AS windows including both exceptional roots. Rational graded recovery, graded and indexed comparison checked directly on relation spaces."
+        "scope": "Checked both exchange-shift substitutions over a rational function field with the imaginary unit, determinants and anticommutation identities. All ten rational models passed AS and ordering tests. Recovered them from two common frames and dense relation changes. All 100 graded comparisons passed."
       },
       {
         "command": "research/guides/mixed-forms.md",
         "result": "PASS",
-        "scope": "Both shell blocks checked. Four additional tests include different left and right frames, singular and inexact data."
+        "scope": "All four shell blocks checked. Five additional tests include exact input, square classes, reconstruction and disjointness from the diagonal row."
       },
       {
         "command": "research/guides/manuscript-links.md and python3 scripts/check_classification_dependencies.py",
         "result": "PASS",
-        "scope": "Acyclic. Three additional closures of sizes 752, 1602 and 1603 with no flagged results. Eight roots checked, four main closures unchanged. Combined plan for 852 groups unchanged. No bulk replay."
+        "scope": "Acyclic. Two additional closures of sizes 752 and 1601 with no flagged results. Eight roots checked, four main closures unchanged. Combined plan for 852 groups unchanged. No bulk replay."
       },
       {
         "command": "bash scripts/cloud_preflight.sh --tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 29-page section with 21 external labels and seven-page extract with five external labels. SyncTeX streams checked. Visually reviewed three pages including the matrices. No unresolved references, missing character or overfull box. Separate 27-page Walsh geometry paper at c3502157 compiled, no audit of its claims. Full archive check as specified in tex."
+        "scope": "Five-page plan, 31-page section with 21 external labels and seven-page extract with three external labels. SyncTeX streams checked. Visually reviewed three pages including the matrices. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py, python3 -m unittest discover -s tests, git diff --check",
         "result": "PASS",
-        "scope": "288 tests with Singular on PATH. No independent audit."
+        "scope": "293 tests with Singular on PATH. No independent audit."
       }
     ]
   }

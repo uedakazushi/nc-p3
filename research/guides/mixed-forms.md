@@ -1,7 +1,9 @@
 # 片側反転の通常表示と基礎体
 
 [主稿](../../sections/mixed_forms.tex)で片側反転の通常表示の体を判定する。
-ここでは [全忘却ファイバー](../../sections/mixed_bell_shifts.tex) の第一行を扱う。
+ここでは [全忘却ファイバー](../../sections/mixed_bell_shifts.tex) の三行を扱う。
+
+## 対角型
 有理数上の六関係の構成、同型判定、二枠と一枠での証拠行列、逆計算ができる。
 [三成分の逆計算](split-inverse.md)は幾何学的な添字付き同型類を求めるときに使う。
 
@@ -45,3 +47,45 @@ PY
 基礎体上の添字付き比較の最初の二行列を返す。どちらも該当する同型がなければ `None`。
 `identify` は対象の型でない六関係には `Outside`、入力の寸法や係数の誤りには
 `ValueError` を送出する。
+
+## 例外二点で単独文字を交換する通常表示
+
+```sh
+python3 computations/verify_mixed_exchange.py
+```
+
+元の一移動の逆を右位置に掛けて六関係を比較する。出力の先頭二行は
+六列を変換する行列の行列式。続いて有理数上で十例のAS判定、共通の文字の基底と
+六関係の生成元を取り替えた後の復元、全ての対の通常同型判定を検査する。
+
+- `MinusTwo(p, u, c)` では $m=-2$、$\lambda=1/(p^2+u^2)$。`value` は $c$。
+  $c$ の既定値は1である。有理数上では例えば $\lambda=3$ は許されない。
+  互いに素な整数で分母を払った二平方和を3で還元すれば分子の二数とも3で割れ、
+  元の等式から分母も3で割れる。
+- `PlusTwo(lam, p, u)` では $m=2$、`value` は $r=(p^2+u^2)/2$。
+  $p,u$ の既定値は $1,-1$。$\lambda$ は任意の非零有理数でよい。
+
+両方とも `lam` が幾何学的な通常類の母数、`value` が平方類の代表。
+`compare` は一つの通常同型行列、存在しなければ `None` を返す。
+対角型とは別の関数なので、モジュール名に注意する。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+from sympy import Matrix, kronecker_product, sqrt
+from mixed_exchange import MinusTwo, PlusTwo, compare, identify
+from mixed_forms import carries
+
+g = Matrix(4, 4, lambda i, j: (i+1)**j)
+for x in [MinusTwo(2, -1, 7), PlusTwo(3, 1, 3)]:
+    a = kronecker_product(g, g)*x.edge()
+    y, f = identify(a)
+    assert carries(y.edge(), a, f, f)
+    h = compare(x, y)
+    assert carries(x.edge(), y.edge(), h, h)
+    assert sqrt(x.value/y.value).is_Rational
+    print(x.m, x.lam, x.value)
+PY
+```
+
+最後に `-2 1/5 7` と `2 3 5` が出る。ここでの `identify` は二行のどちらかを復元する。
+いずれでもなければ `Outside` を送出する。

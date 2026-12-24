@@ -161,3 +161,160 @@ $A_*=R^{\mathsf t}$ の基底になる。候補は二つの基底ベクトルと
 各公式と二つの符号の基底変換、通常同型と添字付き同型の判定を
 \path{computations/verify_mixed_forms.py} で検算する。
 \end{proof}
+
+\subsubsection{交換型の実現障害}
+
+\begin{theorem}[追加の二行の全通常形式]\label{thm:mixed-exchange-forms}
+定理\ref{thm:mixed-bell-all-shifts}の第二、第三行、すなわち $dPS$ 型を取る。
+各行の幾何学的母数 $z$ をここでは $\lambda$ と書き、$d=1/\lambda$ とする。
+標数零の体 $k$ 上の実現には $\lambda\in k^\times$ が必要である。
+以下のノルム群を使う。
+\[
+  L=k[j]/(j^2+1),\qquad
+  \mathcal N=N_{L/k}(L^\times)=\{p^2+u^2\ne0:p,u\in k\}.
+\]
+$U=(X,Z)^{\mathsf t},\ H=(Y,T)^{\mathsf t}$ として、二つの行列を置く。
+\[
+  J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+  C=\begin{pmatrix}p&u\\u&-p\end{pmatrix}.
+\]
+\begin{enumerate}
+\item $m=-2$ では $\lambda\in\mathcal N$ が実現の必要十分条件である。
+$p^2+u^2=d$ と取る。全ての形式は $c\in k^\times$ を使って
+\[
+  UY=YCU,\quad UT=TCJU,\qquad
+  U^{\mathsf t}CU=0,\quad Y^2+cT^2=0
+\]
+と書ける。固定した $\lambda$ に対し通常同型の完全不変量は
+$[c]\in k^\times/k^{\times2}$ である。
+\item $m=2$ では全ての $\lambda\in k^\times$ で実現できる。
+$p^2+u^2=2r\ne0$ と取る。全ての形式は
+\[
+  XH=dCHZ,\quad ZH=(2r)^{-1}CJHX,\qquad
+  X^2+2drZ^2=0,\quad H^{\mathsf t}(I+J)H=0
+\]
+と書ける。固定した $\lambda$ に対し通常同型の完全不変量は
+$[r]\in\mathcal N/k^{\times2}$ である。
+\end{enumerate}
+特に第一の場合、母数の上で実現できなければ実現の最小拡大次数は2である。
+\end{theorem}
+
+\begin{proof}[幾何学的な同定]
+まず代数閉包で計算する。$\iota^2=-1$ とし、
+定理\ref{thm:mixed-rational-window}の証明冒頭の文字を $x,y,t,z$ と書く。
+移動 $d(\lambda,1,1)PS$ で両位置の枠を合わせるには、
+右位置に次の変換の逆を施す。
+\[
+\begin{array}{c|c|c}
+ m&a&(x,y,t,z)\text{ の像}\\ \hline
+ -2&\iota&(z,y,-\iota t,\lambda x)\\
+ 2&1&(z,t,\iota y,-\lambda x)
+\end{array}
+\]
+$m=-2$ では
+\[
+ xy=d yz,\quad xt=\iota d tz,\quad zy=yx,\quad zt=-\iota tx,
+ \quad x^2+d z^2=y^2+\iota t^2=0 .
+\]
+ここで
+\[
+ x=X+\iota Z,\quad z=(X-\iota Z)/(p-\iota u),\quad
+ y=Y,\quad t=wT,\qquad \iota w^2=c
+\]
+とすれば定理の第一の表示になる。実際 $(1,\iota)C=(p+\iota u)(1,-\iota)$、
+$x^2+d z^2=2U^{\mathsf t}CU/(p-\iota u)$ である。
+
+$m=2$ では
+\[
+ xy=d tz,\quad xt=-\iota d yz,\quad zy=tx,\quad zt=\iota yx,
+ \quad x^2-\iota d z^2=0,\quad ty=\iota yt .
+\]
+$X=(1+\iota)x,\ Z=z,\ Y=y+t,\ T=\iota(y-t)$ とすれば
+第二の表示で $p=1,u=-1,r=1$ となる。
+
+同じ非零値 $n=p^2+u^2$ の二行列 $C_1,C_2$ は $k[J]^\times$ により共役である。
+実際 $P=nI+C_1C_2$ は $J$ と可換で $PC_2=C_1P$ を満たす。
+特異なら $C_1C_2$ は固有値 $-n$ を持ち、行列式 $n^2$、
+かつ二次エタール代数 $k[J]$ の元なので $-nI$ である。
+この場合は $P=J$ を使う。常に $P^{\mathsf t}P=(\det P)I$ である。
+また第二の表示で $X$ を $s$ 倍すれば $C$ は $sC$、$r$ は $s^2r$ に替わる。
+従って代数閉包上ではこの表示も全て同じ類を与える。
+両表示がGalois作用で母数 $\lambda$ をその共役へ移すので、
+幾何学的な類の一意性から $\lambda\in k$ が必要である。
+\end{proof}
+
+\begin{proof}[任意の形式を戻す]
+幾何学的な通常自己同型群は射影的に
+定理\ref{thm:mixed-bell-all-shifts}の $D^\tau$ である。
+第一の表示では $U$ の張る平面と $Y,T$ の張る二直線を個別に保ち、
+第二の表示では $H$ の張る平面と $X,Z$ の張る二直線を個別に保つ。
+これは旧文字での対角成分がそれぞれ
+$(s,1,\epsilon,s),(s,1,\epsilon,\epsilon s)$ であることによる。
+各表示とそのGalois共役の間にも前段の平面の共役と文字の倍率による比較がある。
+従って任意の $k$ 形式でこれらの空間を幾何学的な比較で戻すと、
+比較に依存せず $k$ 上に定義される。
+
+第一の表示で三空間の $k$ 基底を取る。混合関係を
+$UY=YAU,\ UT=TBU$ と書くと、両行列は同時共役だけを受けるので
+\[
+            A^2=B^2=dI,\qquad AB=-BA .
+\]
+従って $J_0=AB/d$ は二乗が $-I$、跡が零であり、$k$ 上で $J$ にできる。
+$A$ は $J$ と反交換するので表示通りの $C$ であり、$B=CJ$ である。
+これで $d\in\mathcal N$ が必要となる。
+$U$ 上の純式の対称行列 $S$ は
+$A^{\mathsf t}SA=dS,\ B^{\mathsf t}SB=-dS$ を満たす。
+この二式は元の表示から基底変更で保たれる。
+今 $A,B$ は対称なので $S$ は $A$ と可換で $B$ と反交換する。
+$A$ の可換環 $kI+kA$ の中で後者を満たすのは $kA$ だけである。
+他の純式は二直線の倍率だけを受けて $Y^2+cT^2$ となる。
+従って $[c]$ は不変であり、一致すれば倍率と前段の同時共役で同型となる。
+ノルム群は逆数で閉じ、$\iota$ を添加すれば全ての非零値がノルムになる。
+
+第二の表示で同様に $XH=MHZ,\ ZH=NHX$ と書く。
+平面の基底変更のほか、$X,Z$ の倍率の比 $s$ により $M,N$ は
+それぞれ $s,s^{-1}$ 倍される。純式を $X^2+\alpha Z^2$ として
+\[
+        M^2=d\alpha I,\qquad N^2=(d/\alpha)I,\qquad MN=-NM .
+\]
+ここでも $J_0=MN/d$ を $J$ にし、$C=M/d,\ r=\alpha/(2d)$ と置けば
+$C$ は表示通りで $N=CJ/(2r)$ になる。
+$J$ を合わせた後の平面の基底変更は幾何学的にも $J$ と可換なので、
+$H$ 上の純式の行列は $I+J$ の倍率である。
+従って $[r]$ は不変であり、一致すれば $s$ と前段の共役で同型となる。
+$2=1^2+1^2$ だから可能な $r$ はちょうど $\mathcal N$ である。
+\end{proof}
+
+\begin{corollary}[交換型の逆計算]\label{cor:mixed-exchange-inverse}
+共通の枠の六関係から、定理\ref{thm:mixed-exchange-forms}のどちらかの
+通常類かどうかを $k$ 上の線型代数と平方根の検査で判定できる。
+該当すれば母数と平方類の代表、表示から入力への同型行列が得られる。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:split-inverse}の二次元の射影安定Lie代数で両位置の
+成分が等しい方向は一次元である。実際、これは上で用いた $D^\tau$ の
+無限小部分であり、二つの固有平面は $U,H$ の平面である。
+ともに $k$ 上にあり、固有値も $k$ 上にある。両順序を試す。
+
+純式二本と混合関係を分け、後者を $U\otimes H$ から
+$H\otimes U$ への書換えとして読む。ここでは列の張る空間も同じ記号で書く。
+$H$ 上の純式が対称なら第一の表示を試す。
+書換えで $U$ の入力と出力の基底添字を固定して得る $H$ 上の四行列は、
+正しい基底では $A,B$ の対応する成分を並べた対角行列である。
+$A,B$ は一次独立なので対角全体を張る。非スカラーな一つの固有線で
+$Y,T$ を取り、その両順序を試す。
+
+$H$ 上の純式が非対称なら第二の表示を試す。
+今度は $H$ の入出力を固定する。$M,N$ は一次独立なので $U$ 上に得る
+四行列は正しい基底で二つの非対角行列単位を張る。
+従ってその二つの非零の交換子を一つ取れば $X,Z$ の直線が固有線となる。
+再び両順序を試す。
+
+第一の場合は $A^2$、第二の場合は $M^2/\alpha$ で $d$ を求め、
+前定理の通り $J_0$ を合わせる。具体的には行 $\ell$ と $\ell J_0$ が
+独立となるよう $\ell$ を取り、その二行の行列で文字の列を変換する。
+必要条件の一つでも失敗した順序は捨て、最後に表示と入力の六関係の空間を
+同じ基底変更で直接照合する。
+有理数上の実装は \path{computations/mixed_exchange.py}、
+両方の置換と逆計算の検査は \path{computations/verify_mixed_exchange.py} にある。
+\end{proof}
