@@ -643,3 +643,23 @@ PY
 ```
 
 二重平面の例の十対を有理数上のGröbner基底で調べる。`bad` は第四座標を含む小行列式が消える根に対応する最大公約数の次数である。滑らかさの証明では、整数行列を法1009で全階数と確認し、有理数上の全射性を得る。K3の二つの四次模型と曲線の二つの決定式表示を別々に検算する。
+
+## 二重平面を持つ二圏をCoble曲面で区別する
+
+[曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
+
+圏の識別には、一般切断の[十節点曲線を含む三次式](../../sections/product_coble_nodes.tex)を使う。それらの零点スキームはBordiga曲面で、随伴系で平面に戻せる。吹上げの中心は十の通常六重点であり、別の十点が通常節点である。後者が共線なら交換子の交代形式が指定した直線を核に含む。逆に[節点からの鉛筆と接超平面](../../sections/product_coble_inverse.tex)で圏を構成できる。ここでは指定した一般の六次から作るBordiga曲面上での十分性を示す。任意の有理六次に対する主張ではない。
+
+```sh
+python3 computations/verify_coble_sections.py
+python3 -m unittest discover -s tests -p test_coble_sections.py
+PYTHONPATH=computations python3 - <<'PY'
+from coble_sections import plane_equations, span_rank
+q, b, g, w = plane_equations()
+print(len(q), b.total_degree(), len(g), w.total_degree())
+print(span_rank([s.rem(b) for s in g]))
+print(sum(g[i]*g[i+3] for i in range(3)).is_zero)
+PY
+```
+
+`node_basis` は二次曲線の二点を根とする二次式の係数を未知数として、十本の割線を求める。`plane_equations` は四次式の座標、分岐六次式、反不変な六つの七次式、ノルム系に補う一つの十次式を返す。七次式のうち前の三本が六次式の倍数で、残りの三本は六次式を法として独立である。

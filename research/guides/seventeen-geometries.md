@@ -13,7 +13,7 @@
 
 全行に共通する同型の検査には[階数六の安定束と隣接相手](../../sections/steiner_incidence.tex)が使える。第二コホモロジーから隣接相手を求め、二つの対合の合成による同一視を行う。射影三空間を固定すると[安定束のモジュライ](../../sections/steiner_moduli.tex)の中で[隣接関係が正則な対合のグラフ](../../sections/steiner_involution.tex)をなす。反転の反対階数6でのみ[傾き安定性が破れる](../../sections/steiner_stability.tex)。
 
-全行の全AS点で、[二つの四次偏極を持つ滑らかなK3と種数十一の曲線](../../sections/product_k3.tex)が得られる。残余の線型系を付けた[入射の族の同型](../../sections/product_links.tex)で比較できる。[曲線の像](../../sections/product_nodes.tex)は種数六への二重被覆、滑らかな埋込み、十節点を持つ曲線の正規化のいずれかである。可換の圏と反転の反対階数六では[交換による二つの線型系](../../sections/product_reye.tex)がこれらの圏を結ぶ。
+全行の全AS点で、[二つの四次偏極を持つ滑らかなK3と種数十一の曲線](../../sections/product_k3.tex)が得られる。残余の線型系を付けた[入射の族の同型](../../sections/product_links.tex)で比較できる。[曲線の像](../../sections/product_nodes.tex)は種数六への二重被覆、滑らかな埋込み、十節点を持つ曲線の正規化のいずれかである。二重平面では[十節点が共線になるかで圏を区別](../../sections/product_coble_nodes.tex)し、[Coble曲面の鉛筆と接超平面から圏を復元](../../sections/product_coble_inverse.tex)する。可換の圏と反転の反対階数六では[交換による二つの線型系](../../sections/product_reye.tex)がこれらの圏を結ぶ。
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
