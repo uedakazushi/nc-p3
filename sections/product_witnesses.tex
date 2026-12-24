@@ -1,0 +1,83 @@
+% !TeX root = ../papers/nc-p3.tex
+\paragraph{一般階数の下界}
+次の計算ではAS性を小標数の検査で代用せず、標数零でASと分かっている
+窓で微分の小行列式の非消滅だけを確認する。
+
+\begin{lemma}[十七成分の微分の標本]\label{lem:product-witnesses}
+各成分に次の階数を下界として持つ標本が存在する。
+同じ行にまとめた三成分には共通の標本を使える。
+\[
+\begin{array}{c|rrr@{\qquad}c|rrr}
+    &r_4&r_5&r_{10}&&r_4&r_5&r_{10}\\ \hline
+ \mathcal L&24&27&27&\mathcal Q&24&29&29\\
+ \mathcal N&24&30&30&\mathcal P&24&30&30\\
+ \mathcal S&24&27&27&\mathcal E&24&29&29\\
+ \mathcal W,\mathcal B,\mathcal C_-&24&30&30&
+       \mathcal C_{65}&24&29&30\\
+ \text{Bell片側反転}&24&28&28&\text{Bell追加単純}&24&29&29\\
+ \text{孤立split}&24&29&29&\mathcal C_{\rm op}^{\pm}&24&30&30\\
+ \mathcal I_{3,1}^{\pm}&24&29&29&&&&
+\end{array}
+\]
+\end{lemma}
+\begin{proof}[標本の指定]
+添字は0から始める。関係の $ij$ は二文字の積を表す。
+\begin{itemize}
+\item $\mathcal L$ は定理\ref{thm:quantum-picard}の量子表示で
+$i<j$ の辞書式順に $ij-q_{ij}ji$ の係数を $(1,1,1,2,3,5)$ とする。
+$\mathcal Q$ は命題\ref{prop:central-pbw-matrix-ore-family}で
+$\sigma=\operatorname{diag}(2,3),\ f=u^2+ut+t^2$ とする。
+$\mathcal N$ は定理\ref{thm:sk-model-domain}の $(a,u,v)=(1,2,3)$ とする。
+\item $\mathcal P$ は最後の文字を中心 $z$ とし、
+三つの関係を添字 $j=0,1,2$ について
+$x_j^2+[x_{j+1},x_{j+2}]+(j+1)z^2$ とする。添字は法3で取る。
+命題\ref{prop:central-pencil-inverse}の滑らかなFermat三次と非零交代形式である。
+$\mathcal S$ は三文字を可換とし、
+$[z,x_j]=-x_j^2-2x_{j+1}x_{j+2}$ とする。
+定理\ref{thm:polynomial-differential-ore-isomorphism}の全係数の表示を使った。
+$\mathcal E$ は補題\ref{lem:exceptional-cubic-graph}で $c=0$ とする。
+\item 三重交叉には定理\ref{thm:negative-reflection-closed}の
+$(a,b)=(2,1)$ を捻った後の第一辺を使う。
+$\mathcal C_{65}$ では定理\ref{thm:all-septic-charts}の
+$(\lambda,f,p,g,q,d,e,t)=(2,1,1,3,2,5,7,4)$ とする。
+実際、四次元代数では $3b=a^2-5$、
+$a^4-10a^2-9a+88=0$ で、後者と $3(4-a+2b)$ の終結式は103842である。
+\item 片側反転には補題\ref{lem:mixed-reduced-graph}の $v=2$ を使う。
+追加単純と孤立splitはそれぞれ補題\ref{lem:extra-eigen-arms}の
+$k=2$ と定理\ref{thm:isolated-category}の証明の行列を使う。
+ともに二つの純関係と $p\otimes q'=T(p'\otimes q)$ を四行で使う。
+\item 最後の四成分は定理\ref{thm:intrinsic-elliptic-splits}の
+位数4の $t=1$ と、位数3の還元点 $(3,30)$ を使う。
+位数3では $y^2=x^3+1$ で $3(3,30)$ は法109で $(0,\pm1)$ の一方であり、
+同定理と同様に三倍写像のエタール性により標数零の同条件の点へ持ち上がる。
+剰余体の全108点で対を評価して階数6であり、
+対応する六行の単元小行列で三関係を持ち上げられる。
+\end{itemize}
+\end{proof}
+
+\begin{proof}[計算]
+法109で $\iota=33,76$、$\omega=45,63$ を使う。
+$\iota^2=-1,\ \omega^2+\omega+1=0$ である。
+関係六行を文字対の辞書式順で並べ、左からの既約行階段形で
+自由変数の順に零化空間の十基底を取る。
+次の行列の初めの四行、五行でその線型結合 $f$ を選び、
+最後は十基底全体を使う。
+\[
+\setlength{\arraycolsep}{3pt}
+ \begin{pmatrix}
+ 5&-21&9&-17&21&22&-14&-1&10&25\\
+ 26&3&27&2&-20&31&10&26&8&29\\
+ 1&-11&30&12&2&-1&-3&-13&29&12\\
+ 9&-27&-12&-5&-12&2&0&26&-28&16\\
+ 7&24&16&12&-4&21&23&-14&28&-11
+ \end{pmatrix}.
+\]
+各 $f$ と関係 $q$ ごとに二行列
+$(f q^{\mathsf t},q^{\mathsf t}f)$ の成分を三十二列の一行に並べる。
+これは微分の行であり、二つの行列変数の転置は枠の選び方で吸収した。
+\path{computations/product_variation.py} が上の各標本で
+六関係の独立性、係数五行の独立性と表の階数を確認する。
+零化空間も自由変数により持ち上がるので、全て標数零で下界となる。
+選んだ四式、五式自体の滑らかさは必要ない。
+非零小行列式の開条件は定理\ref{thm:product-k3}の開条件と同時に満たせる。
+\end{proof}

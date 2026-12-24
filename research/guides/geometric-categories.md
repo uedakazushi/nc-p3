@@ -1446,6 +1446,31 @@ Jacobianの二行二列小行列式の倍は法1009で七次の120次元を張�
 格子の検査は半格子元の置換を伴うシンプレクティック写像の一つの標準例であり、
 一般の同種性には本文の消滅サイクルによる証明を使う。
 
+## 残余線型系を忘れるときの十七成分の比較
+
+[切断の変形](../../sections/product_variation.tex) で枠を動かす写像の階数を見る。
+[二平面の同定](../../sections/product_plane_condition.tex) は七次と平面七点に共通する。
+[標本の明示](../../sections/product_witnesses.tex) に各関係の出典と五行の係数を、
+[成分別の次元](../../sections/product_dimensions.tex) と
+[切断を共有する圏](../../sections/product_common.tex) に幾何的帰結を記した。
+
+```sh
+python3 computations/product_variation.py
+python3 -m unittest discover -s tests -p test_product_variation.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_variation import samples, variation
+data = dict(samples())
+print(len(data), sum(3 if k == "W/B/negative" else 1 for k in data))
+print(variation([f.T for f in data["septic"]]))
+PY
+```
+
+順に四切断、五切断、十空間全体での微分の階数を法109で求め、標数零の下界とする。
+十空間では自己同値群から上界を得る。四切断は全て24で最大。
+五切断の階数は七次で29と十空間の30を下回り、他では十空間と等しい。
+各下界は非空開部分で使い、特定の切断が滑らかかどうかをこれで判定しない。
+同じ圏からの全ての切断が同じ像を持つという主張もしていない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
