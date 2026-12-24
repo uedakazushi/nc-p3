@@ -14,6 +14,10 @@
 第一コホモロジーの有限性を得る。これは表示を指定しない条件であり、有限列だけを使う算法ではない。
 双対性、モナド、全同値の移送は [別稿の第2節](../../papers/elliptic-equivalences.tex) による。
 
+[全成分での適用](../../sections/category_domains.tex) により、全ての対象の両側Noether性と整域性が従う。
+一辺と相手の連続する四辺のいずれかとの同型が、圏同値の必要十分条件である。
+この判定は異なる成分の表示同士でも使える。各成分の所属は起点の移動で変わらない。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
@@ -86,5 +90,28 @@ m, group, thick = category(d)
 assert m == Rational(-17,4) and group == 'C2' and not thick
 assert recover(kernel(d)) == key('mixed', m)
 print(m, group, thick)
+PY
+```
+
+## 中央成分の三次曲面
+
+[原始三重曲線と鉛筆](../../sections/cubic_pencil_category.tex) を参照。
+中心一次の印を選び、三生成商の巡回三次を可換化する。
+その零点が滑らかなら印は一意で、種数十の三重曲線と、被約曲線の正則微分が圏を決める。
+被約曲線がFermat三次に同型なら微分は非零とする。
+三生成商の点スキームが滑らかという条件とは異なる。
+
+* 余法線の次数は −3 である。被約曲線上でその逆に制限されるシータ特性の切断次元が4であることを課す。
+* 完備線型系による埋込みから三次曲面の鉛筆が戻る。任意の滑らかな一枚を取ると、被約曲線は反標準、三重曲線はその三倍である。
+* [印付き逆構成](../../computations/cubic_pencil_category.py) の入力は平面を `t=0` とした三次式と、剰余の分子の係数である。平面三次は非被約でもよいが、零多項式は除く。三次式と分子の共通倍率、`t³` の加算を無視する。実装は有理係数で、極の階数は代数閉包上で判定する。印と二位置の同定を仮定する。
+
+```sh
+python3 computations/verify_cubic_pencil_category.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_pencil_category import x, y, z, t, relations, pencil, smooth
+g = x**3+y**3+z**3+t*x*y+t**2*z
+edge = relations(-2*g+7*t**3, 4)
+assert smooth(g) and pencil(edge) == (g, -2)
+print(edge.rank(), pencil(edge))
 PY
 ```

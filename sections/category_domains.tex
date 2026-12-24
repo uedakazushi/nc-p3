@@ -1,0 +1,127 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{十七成分で使う整域性と起点の忘却}
+\label{sec:category-domains}
+
+体を $\mathbb C$ とする。ここでは定理\ref{thm:intrinsic-standard-objects}の仮定を
+全成分で確認する。中央成分で使う三生成商には、点三次が多重成分を含むものもある。
+三次元正則代数に関するArtin--Tate--Van den Berghの古典的な結果のうち、
+必要な部分の証明をこの状況で記す。
+
+\begin{lemma}[平面三次による増大度]\label{lem:ternary-growth-domain}
+三生成三関係の標準三次元二次Koszul左右AS正則代数 $B$ は
+両側Noetherianな整域である。
+\end{lemma}
+\begin{proof}[三次式を切る]
+補題\ref{lem:ternary-point-graph-growth}を使う。
+平面全体の自己同型のグラフなら、自己同型は射影線型で、
+グラフを消す双一次式は座標を合わせると三つの交換子で尽きる。
+従って添字をほどけば可換多項式の場合になり、主張を得る。
+斉次の片側イデアルの有限生成からは最高項で通常の有限生成も従う。
+
+以下、点対応は平面三次 $C$ 上の $\sigma$ のグラフとする。
+$L=\mathcal O_C(1),\ L_n=L\otimes\sigma^*L\otimes\cdots\otimes
+(\sigma^{n-1})^*L,\ L_0=\mathcal O_C$ とし、
+$T=\bigoplus_{n\ge0}H^0(C,L_n)$ に右の切断を左の次数だけ引き戻して積を入れる。
+各被約成分で $L_n$ の次数は $n$ 以上である。特に任意の連接層 $D$ に対し
+$H^1(D\otimes L_n)=0$ が十分大きい $n$ で成立する。
+実際 $\mathcal O_C(-d)$ の有限和から $D$ に全射を取り、
+$\omega_C=\mathcal O_C$ による双対性を用いる。
+各成分で負の次数なら切断がない。重複を込めて成分を一つずつ剥がすと、
+各商はその整成分への制限を、既に剥がした成分の次数だけ下げたものになるからである。
+同様に $n>0$ で $H^1(L_n)=0$、$\dim T_n=3n$ である。
+最後の等式にはEuler数の加法性と各因子の全次数3を使う。
+
+自然写像 $B\to T$ は次数一で同型である。
+次数二では関係評価の三行三列の行列の転置を使い、平面上で
+\[
+  0\longrightarrow\mathcal O(-1)^3\longrightarrow\mathcal O^3
+                       \longrightarrow i_*\sigma^*L\longrightarrow0
+\]
+を得る。$i:C\hookrightarrow\mathbb P^2$ は包含である。
+行列式が $C$ を切り、その上で階数がちょうど2なので余核は $C$ の線束で、
+右の点での三座標の評価がこれを同定する。
+一捻りして全切断を取れば次数二で全射となる。
+
+$n\ge3$ で右 $B$ 加群 $T$ に左単純のKoszul解消をテンソルした
+次数 $n$ の複体は、次の完全列の全切断である。
+\[
+ 0\longrightarrow L_{n-3}\longrightarrow L_{n-2}^{\oplus3}
+   \longrightarrow L_{n-1}^{\oplus3}\longrightarrow L_n\longrightarrow0 .
+\]
+各写像は順に $\sigma^{n-3},\sigma^{n-2},\sigma^{n-1}$ で移した点で
+一次式を評価する。合成は点対応上で消え、ファイバーの階数は
+両端の完全性と関係評価から順に $1,2,1$ なので、非被約でも完全である。
+$H^1(L_{n-2})=0$ により最後は切断でも全射で、$n>3$ なら
+$H^1(L_{n-3})=0$ によりその一つ前でも完全である。
+従って $B\to T$ は全射で、核 $K$ について
+$K/KB_{\ge1}=\operatorname{Tor}^B_1(T,\mathbb C)$ は次数3以下で生成される。
+Hilbert級数の差は $z^3/(1-z)^3$ なので $K=gB$ が三次の一元で自由になる。
+反対側でも $\sigma^{-1}$ を使って $K=Bg$ を得る。従って $g$ は正則正規である。
+\end{proof}
+
+\begin{proof}[片側イデアルと非零元の右倍]
+$T$ の斉次右イデアルの各次数の切断が生成する層を $L_n$ で割れば
+$\mathcal O_C$ のイデアルの増大列となる。右に掛ける線束が大域生成だからである。
+一定となる次数を $m$ とし、そこでの有限個の切断の評価核に
+$(\sigma^m)^*L_{n-m}$ をテンソルする。先の消滅から十分先で
+右イデアルの全ての元はその切断の右倍の和になる。左側も同様である。
+$T$ の非零斉次元の像層はある整成分の一般点で非零である。
+平面三次がCohen--Macaulayであるため、零次元部分層はない。
+従って次数 $n$ の右倍の次元は十分先で正定数倍の $n$ 以上である。
+実際、像層の高い捻りの全切断が右倍になり、
+成分ごとの次数の下界と、成分に沿う有限フィルトレーションで結論を得る。
+
+正則正規元 $g$ を戻す。$g$ 進の随伴次数環は $T$ 上の自己同型による
+歪多項式環なので両側Noetherianである。各全次数で有限な濾過から
+両側Noether性が戻る。また任意の非零斉次元の次数 $n$ の右倍は
+正定数倍の $n^2$ 以上の次元を持つ。
+実際、初期項の $T$ 係数の右倍の下界を、追加の $g$ の個数が
+$0$ から $\lfloor n/6\rfloor$ までの相異なる層で足せばよい。
+従って任意の非零斉次主右イデアルのHilbert多項式の二次係数は正である。
+有限自由解消からその係数は $1/2$ の整数倍で、全体の係数は $1/2$ である。
+よって非零斉次左乗法の核には非零斉次元がない。最高項を取れば整域性が従う。
+\end{proof}
+
+\begin{theorem}[全AS点での圏の定義と剛性]\label{thm:all-category-domains}
+標準14641型の二次Koszul左右AS正則 $\ZZ$-代数は全て両側Noetherianな整域である。
+従って $\qgr$ はアーベル圏で、その複素線型同値類から標準列が起点を除いて戻る。
+二圏が同値である必要十分条件は、一方の一辺が他方の連続四辺の少なくとも一辺と
+順序付き二位置の射影同型を持つことである。別成分間の同値にも適用できる。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:global-component-parameters}の表を使う。
+\begin{enumerate}
+\item $\mathcal L,\mathcal Q,\mathcal S,\mathcal E$ のAS閉代表は
+命題\ref{prop:closed-formats-six}により可換を含む量子多項式なので、
+反復歪多項式環の性質を使える。各AS点は一径数でAS閉代表に移せる。
+実際、補題\ref{lem:common-closed-formats}と
+別稿 \path{papers/elliptic-equivalences.tex} の \path{th:pure} の証明で用いた
+閉軌道へのHilbert--Mumford定理を四テンソルのアフィン錐に使う。
+系\ref{cor:weighted-domain-transfer}で元に戻す。
+\item $\mathcal P$ では定理\ref{thm:central-twenty-all}、
+末尾の四つの楕円例外成分では定理\ref{thm:four-exceptional-ternary-bases}と
+系\ref{cor:compare-four-ternary-orbits}により正則中心一次の商が補題\ref{lem:ternary-growth-domain}の形である。
+中心元の冪による随伴次数環は商の多項式拡大であり、各全次数で濾過は有限である。
+\item $\mathcal N,\mathcal C_-$ は上の別稿の \path{th:pure} の証明と
+\path{lem:noeth}、反転は \path{papers/reflection.tex} の \path{c:noeth} による。
+Walshは系\ref{cor:walsh-all-regular}と定理\ref{thm:walsh-all-quartics}で
+合成整域性と有限生成中心上の有限性がある。
+\item Bell二成分と孤立splitでは系\ref{cor:weighted-domain-transfer}、
+七次では定理\ref{thm:septic-quartic-center}を適用する。
+\end{enumerate}
+従って定理\ref{thm:intrinsic-standard-objects}が使える。
+逆向きは定理\ref{thm:universal-edge-extension}、
+四辺で足りることは定理\ref{thm:all-component-period-sets}による。
+\end{proof}
+
+\begin{corollary}[成分の所属は圏の性質]\label{cor:unmarked-component-support}
+各成分のAS部分は起点の移動で不変である。
+従って二つ以上の成分の圏の共通部分は、それらのAS交叉の圏と一致する。
+成分名を付けたまま複数の圏同値類を数える必要はない。
+\end{corollary}
+\begin{proof}
+回転は成分を置換し、射影次元、商次元、一般最小周期を保つ。
+定理\ref{thm:global-component-parameters}の表で一般周期が2以上の五行は
+この三数で各々一意である。他の十二行では全AS点で周期1なので、
+同じ成分に留まる。定理\ref{thm:all-category-domains}で圏同値は移動を除いた添字保持同型であるから結論を得る。
+\end{proof}
