@@ -580,3 +580,26 @@ for m in (0,1,3):
     print(m,Q.det().factor(),Q[1:,1:].adjugate()[0,0].factor())
 PY
 ```
+
+## 導来同値の一方をWalshまたは反転の反対階数6に固定する
+
+[反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
+
+反対階数6では[偶Clifford代数と特異曲線](../../sections/derived_clifford.tex)で剰余体条件を証明する。曲線が三重点を通れば因子の入替えの被覆はそこで分岐し、通らなければ楕円曲線の連結なエタール二重被覆となる。[反標準環と四元数代数](../../sections/derived_quaternion.tex)では、被覆三次元多様体の同型の持上げまで扱う。錐と平面の例外での二捩れが、吹上げの例外因子での一般Brauer類の留数に現れる。個々の導来同値の有限点での挙動を分類する主張は含まない。
+
+```sh
+python3 computations/verify_derived_clifford.py
+python3 -m unittest discover -s tests -p test_derived_clifford.py
+PYTHONPATH=computations python3 - <<'PY'
+from derived_clifford import residue_on_cubic, linear_syzygies, X
+for a in (0, 1, 3):
+    r = residue_on_cubic(3, a)
+    assert r == X-a
+    print(a, r)
+n, pivots = linear_syzygies({(0, 0): 1, (4, 4): 1, (7, 7): 1, (9, 9): 1})
+assert n == 64 and pivots == tuple(range(20))
+print(n, len(pivots))
+PY
+```
+
+最後の例は平面三次の切断と、一次関係の縮約の二つの独立した計算。後者では二次Veroneseの十座標を辞書式順序に並べ、次数四の式をその二次式で表す。入力できる四次式は対称表示を持つものに限らない。これらの検算は局所双対性、非分裂性の一般証明や導来同値の判定を代行しない。

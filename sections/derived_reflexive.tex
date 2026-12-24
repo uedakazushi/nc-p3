@@ -1,0 +1,155 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{導来同値の片側に代数層の表示があるとき}
+\label{sec:derived-reflexive}
+
+複素数上、定理\ref{thm:all-category-domains}の全対象を比較範囲とする。
+導来同値は有界導来圏の共変線型三角同値とする。
+別稿 \path{papers/walsh-equivalences.tex} の \path{l:local} で使われた
+局所議論を、相手側の中心を仮定せずに使う。
+同稿の \path{th:main} はWalsh成分内での同値を個々の関手まで調べている。
+ここでは相手を全十七成分から取り、有限点を越える復元に
+標準対象のモナドを使う。個々の導来同値が共通シフトを除いて全体で心を保つとは主張しない。
+
+$\mathcal C=\qgr A$ の標準対象を $P_i$ と書き、Serre関手を $\mathbb S$、
+$T=\mathbb S^{-1}[3]$ と置く。従って本節での $T$ の $K_0$ 上の作用は
+定理\ref{thm:intrinsic-standard-objects}の直前の $T$ の逆である。
+別稿 \path{papers/elliptic-equivalences.tex} の
+\path{lem:duality} より
+\begin{equation}\label{eq:derived-reflexive-helix}
+ \mathbb S P_i=P_{i+4}[3],\qquad
+ \dim\operatorname{Hom}(P_j,P_i)=\dim A_{ij}.
+\end{equation}
+ここでSerre関手は、連続四項が有限大域次元の有向自己準同型環を持つ
+生成的tilting対象であることから存在し、表示の式は同補題の完全対そのものである。
+
+\begin{theorem}[有限点を越えた標準列の復元]\label{thm:derived-reflexive}
+標準型の一つの圏 $\mathcal C$ が次を満たすとする。
+\begin{enumerate}
+\item 正規整Gorenstein射影三次元多様体 $X$、豊富な線束 $H$、
+$\mathcal O_X$ 上有限で極大Cohen--Macaulayな代数層 $\mathcal A$ があり、
+$\mathcal C\simeq\operatorname{coh}(X,\mathcal A)$ である。
+$P_i$ は局所射影右加群、$T$ は $H$ による捻りとなる。
+\item 余次元2以下の各点 $x\in X$ で
+$\mathcal A\otimes k(x)$ の単純右加群が同型を除いて一種類である。
+ここでは剰余体を代数閉包に替えない。
+\end{enumerate}
+他方の標準型の圏 $\mathcal C'$ にはこの二条件を課さない。
+$D^b(\mathcal C')$ と $D^b(\mathcal C)$ が同値なら、
+$\mathcal C'$ と $\mathcal C$ はアーベル圏として同値である。
+
+より詳しく、導来同値 $F:D^b(\mathcal C')\to D^b(\mathcal C)$ に対し
+整数 $a,d$ と有限閉点集合 $Z\subset X$ があり、
+各 $F(P'_i)[-a]$ は $X\setminus Z$ で $P_{i+d}$ に同型となる。
+これらの同型による標準列上の射の対応は、すべての射空間の同型であり合成を保つ。
+得られるアーベル圏同値は、$\mathcal C'$ に制限してから $X\setminus Z$ に
+制限した $F[-a]$ と自然に一致する。
+\end{theorem}
+
+\begin{proof}[標準列の像の局所化]
+$G_i=F(P'_i)$ とする。全対象は標準対象の有限複体とその直和因子で作れるから、
+$\mathcal A$ 上局所的に完全である。
+Serre関手が同値と可換なので $G_{i+4}=G_i(-H)$ である。
+式\eqref{eq:derived-reflexive-helix}と標準対象の拡大の計算から、固定した $i,j$ と
+$n\gg0$ に対して
+\[
+ \dim\operatorname{Hom}(G_j,G_i(nH)[k])
+   =\begin{cases}\binom{4n+j-i+3}{3}& k=0,\\ 0& k\ne0.\end{cases}
+\]
+局所から大域へのスペクトル系列でSerre消滅と大域生成を使えば
+$\mathbf R\mathcal H om_{\mathcal A}(G_j,G_i)$ は次数零に集中する。
+またその零次の層の台は $X$ 全体である。実際、切断の増大が三次である。
+
+余次元2以下の点で中心の局所環を完備化し、各 $G_i$ の極小射影複体を取る。
+完備局所環上有限な代数は半完全で、剰余体上の単純が一種類だから
+直既約射影が一種類である。極小複体の最初と最後の非零項の次数を $b<c$ とすれば、
+両端の一つずつの因子を同型で結んで他を零とすることで次数 $c-b$ の自己射を得る。
+微分の像は根基に入るのでこの射はホモトピーで消えず、先の消滅に反する。
+従って非零な一項だけである。忠実平坦性でコホモロジーの集中と射影性が降りる。
+後者は有限表示の全射の分裂をHomの余核で検査すればよい。
+有限表示により近傍でも同じことが成立する。
+
+集中次数は一般点で決まり、異なる $i,j$ でも零次の射の層が正階数なので同じである。
+四項についてこれらの近傍を合わせれば、残るのは有限閉点集合 $Z$ だけである。
+共通のシフト $[-a]$ の後、$U=X\setminus Z$ で全 $G_i$ が局所射影加群となる。
+以下、このシフトを施したものを $G_i$ と書く。
+\end{proof}
+
+\begin{proof}[反射的延長を標準対象と判定する]
+$Y_i$ を $\mathcal H^0(G_i)$ の $\mathcal O_X$ 上の二重双対とする。
+$U$ 上ではもとから反射的である。右作用は $U$ 上の作用を延長して得る。
+$K_0$ において $[G_i]-[Y_i]$ は有限点に支えられる層の類の整数結合である。
+各々は $T$ で固定される。従ってこの差を $v$ として
+$\chi(v,w)=-\chi(w,v)$ が成り立ち、
+\[
+        \chi(Y_i,T^nY_i)=\chi(G_i,T^nG_i)
+                         =\binom{4n+3}{3}
+\]
+となる。定理\ref{thm:intrinsic-standard-objects}の階数は1で自己Euler数も1である。
+
+階数零の対象は一般点で零である。実際、一般点で非零なら、四つの標準対象の
+少なくとも一つからそこへの射が一般点で非零である。これは四対象が生成することと
+局所射影性による。従ってその対象を $nH$ で捻ったものへの射の次元は
+$n\gg0$ で三次に増大し、階数零に反する。
+ゆえに反射的な $Y_i$ は階数零の非零部分対象を持たない。
+
+$\mathcal F=\mathcal H om_{\mathcal A}(P_j,Y_i)$ は局所的に $Y_i$ の
+有限和の直和因子で反射的である。$X$ はGorenstein三次元なので
+$\mathcal E xt^2_X(\mathcal F,\omega_X)=0$ である。
+実際、各茎で次元と2の小さい方以上の深さがあり、局所双対性を適用できる。
+よって双対性とSerre消滅から $n\gg0$ で
+\[
+ \operatorname{Ext}^1(P_{j-4n},Y_i)
+ =H^1(X,\mathcal F(-nH))
+ =\operatorname{Ext}^2_X(\mathcal F,\omega_X(nH))^*=0 .
+\]
+$0\le j<4$ でこれを使い、正の十分大きい添字での通常の消滅と合わせる。
+従って定理\ref{thm:intrinsic-standard-objects}の証明で標準対象を得るのに使った
+第一拡大の総和の有限性がある。同じモナドと優越順序の議論により
+$Y_i\simeq P_{d_i}$ となる。
+ここで次数の指標 $d_i$ は $\operatorname{Hom}$ の次元から一意である。
+\end{proof}
+
+\begin{proof}[制限で失う射がないこと]
+任意の $P'_j\to P'_i$ を移して $U$ に制限し、上記の同型を使う。
+標準対象間の射の層は反射的なので、一意に $X$ 上の射 $P_{d_j}\to P_{d_i}$ へ延びる。
+これが単射を与えることが肝要である。
+実際、もとの射の像が $U$ で零なら、
+$\mathcal H^0\mathbf R\mathcal H om_{\mathcal A}(G_j,G_i)$ の対応する切断は
+有限点に支えられる。従ってある $n>0$ と
+$0\ne s\in H^0(X,nH)$ で $s:G_i\to G_i(nH)$ を後に合成すると零になる。
+ここで射の空間は第一の証明の集中により零次の層の大域切断そのものである。
+しかし $s$ の作用は一般点で可逆なので、同値を戻せば
+$P'_i\to P'_{i-4n}$ の非零射となる。
+定理\ref{thm:all-category-domains}の合成整域性から、最初の射が零である。
+
+隣接する二項では四次元が単射で入るため $d_{i+1}\ge d_i+1$ である。
+また反射的延長は捻りと可換なので $d_{i+4}=d_i+4$ である。
+よって $d_i=i+d$ となり、すべての射空間で次元が等しく、単射は同型である。
+この対応は合成を保つから一斉移動を許した $\mathbb Z$-代数の同型を得る。
+
+最後に $\mathcal C'$ の任意の対象に標準対象の有限解消を取る。
+$F[-a]$ で移して $U$ に制限すると、各項が次数零に集中するので、
+移した射で作る複体のコホモロジーを得る。これは今作ったアーベル圏同値と
+制限を合成した完全関手での解消の像だから零次以外は消える。
+零次の同型は最後の表示の余核から自然である。
+実際、射の比較には標的の表示を先に選び、始域の生成元を高い位置で取って
+標的の表示の核への第一拡大を消すことで射を持ち上げられる。
+関係の生成元についても同じである。恒等射に適用すれば表示の選択にもよらない。
+\end{proof}
+
+\begin{corollary}[Walsh成分を越えた比較]\label{cor:derived-walsh-global}
+一方がWalsh成分の任意のAS点であれば、相手を全十七成分から取っても
+導来同値とアーベル圏同値は同じ関係を定める。
+従って他方もWalshに属し、別稿 \path{papers/walsh-equivalences.tex} の
+\path{th:main} の分類が使える。可換 $\mathbb P^3$ の圏についても同様に
+導来同値からアーベル圏同値が従う。
+\end{corollary}
+\begin{proof}
+Walshの場合、系\ref{cor:walsh-all-regular}、定理\ref{thm:walsh-all-quartics}と
+別稿の \path{l:order} による。実際、四位置をまとめた代数をその中心で層化して
+第一条件を得る。滑らかな点ではAzumayaであり、各特異曲線の一般点では
+定理\ref{thm:walsh-transverse-orbits}が幾何学的単純のGalois軌道の一意性を与える。
+半単純商の異なる単純因子からは異なる軌道が出るので、第二条件が従う。
+定理\ref{thm:derived-reflexive}と系\ref{cor:unmarked-component-support}を適用する。
+可換の場合は構造層を代数として $H=\mathcal O(4)$ を使う。
+\end{proof}
