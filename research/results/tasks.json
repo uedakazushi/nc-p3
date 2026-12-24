@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "有限射影安定群をもつ二入力について、奇数移動の全同型と剰余体を一つの入力行列から復元する。補完体の余分な次数を除き、節点四次と異なる二次体をもつWalshの例で降下を照合する。"
+      "next_action": "有限射影安定群で一移動の集合を元の辺の二枠の作用で割る。分裂体を作らず全通常表示の個数、各軌道の大きさと剰余体を計算し、同型類が有理な場合と有理な一移動を持つ場合を区別する。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "有限射影安定群をもつ二入力について、奇数移動の全同型と剰余体を一つの入力行列から復元する。補完体の余分な次数を除き、節点四次と異なる二次体をもつWalshの例で降下を照合する。",
-    "known_obstruction": "一般の移動付き比較は幾何点の有無を計算する。入力体上の全同型の計算には外枠の降下が残る。負成分への所属の認証と独立稿の仮定が圏同値への適用に必要。全分類の論証点検と独立監査は未完。",
-    "state_of_claim": "二辺の比較で起点の一致する全移動量を、片方の補完体だけで決定。負成分では独立稿の圏同値判定を適用。両枝を同定した整節点四次の全同型を一つの四次式と二つの係数条件で与え、幾何的周期と入力体上の周期を区別。",
+    "immediate_next_action": "有限射影安定群で一移動の集合を元の辺の二枠の作用で割る。分裂体を作らず全通常表示の個数、各軌道の大きさと剰余体を計算し、同型類が有理な場合と有理な一移動を持つ場合を区別する。",
+    "known_obstruction": "一移動を保つリストには通常graded同型での重複がある。正次元の安定群では同型集合の正次元性と空集合を判別する。全分類の論証点検と独立監査は未完。",
+    "state_of_claim": "印なしの二辺で有限安定群なら奇数移動の全射影同型と剰余体を入力の一行列から復元。補完体の埋め込みによる反復を除去し、通常表示の六関係を全一移動から構成。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,27 +267,27 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "有限射影安定群をもつ二入力について、奇数移動の全同型と剰余体を一つの入力行列から復元する。補完体の余分な次数を除き、節点四次と異なる二次体をもつWalshの例で降下を照合する。",
+      "first_action": "有限射影安定群で一移動の集合を元の辺の二枠の作用で割る。分裂体を作らず全通常表示の個数、各軌道の大きさと剰余体を計算し、同型類が有理な場合と有理な一移動を持つ場合を区別する。",
       "seed_sources": [
         {
-          "path": "sections/edge_shifts.tex",
-          "label": "prop:edge-shift-offsets"
+          "path": "sections/edge_odd.tex",
+          "label": "prop:edge-odd-lifts"
         },
         {
-          "path": "sections/edge_shifts.tex",
-          "label": "cor:edge-odd-field"
+          "path": "sections/edge_odd.tex",
+          "label": "thm:edge-odd-maps"
+        },
+        {
+          "path": "sections/four_window.tex",
+          "label": "thm:finite-projective-graded-fiber"
         },
         {
           "path": "sections/edge_etale.tex",
           "label": "thm:edge-etale"
         },
         {
-          "path": "sections/edge_mark_algebra.tex",
-          "label": "cor:edge-outer-descent"
-        },
-        {
-          "path": "sections/edge_shifts.tex",
-          "label": "thm:nodal-shift-fields"
+          "path": "sections/nodal_quartic_orbits.tex",
+          "label": "cor:nodal-quartic-graded-fiber"
         }
       ],
       "assumptions": [
@@ -297,8 +297,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "二辺の比較で起点の一致する全移動量を、片方の補完体だけで決定。負成分では独立稿の圏同値判定を適用。両枝を同定した整節点四次の全同型を一つの四次式と二つの係数条件で与え、幾何的周期と入力体上の周期を区別。",
-      "verification": "一辺の延長と部分跡の降下、移動量の符号・剰余類とGalois安定群を点検。独立稿の適用を複素数上の負成分に限定。節点の正規化で回転・反転・倍率を比較し、全四切断の各列を母数のまま両方向の枝で検算。",
+      "dependency_state": "印なしの二辺で有限安定群なら奇数移動の全射影同型と剰余体を入力の一行列から復元。補完体の埋め込みによる反復を除去し、通常表示の六関係を全一移動から構成。",
+      "verification": "補完体の全埋め込みで共有位置だけが同じ値を取ること、二倍率を除いた有限代数の次数と分離多項式を確認。元の六関係と逆行列を照合し、剰余体上の通常表示と入力枠付き同定の必要十分性を検査。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -308,7 +308,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "一般の移動付き比較は幾何点の有無を計算する。入力体上の全同型の計算には外枠の降下が残る。負成分への所属の認証と独立稿の仮定が圏同値への適用に必要。全分類の論証点検と独立監査は未完。"
+      "remaining_obligations": "一移動を保つリストには通常graded同型での重複がある。正次元の安定群では同型集合の正次元性と空集合を判別する。全分類の論証点検と独立監査は未完。"
     },
     {
       "id": "isolated-graded-roots",

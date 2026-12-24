@@ -17,8 +17,9 @@ from flint import fmpq, fmpq_poly, fmpq_mat
 from edge_completion import complete
 from edge_corner import (ID, PAIRS, compare, constraints, equations, partner,
                          transpose as matrix_transpose)
-from edge_etale import finite_maps
+from edge_etale import _symmetrizers, finite_maps
 from edge_field import I, ZERO, Linear, edges_of, rotate, transpose
+from edge_odd import OddMaps, graded_relations, odd_maps
 from edge_sites import load_rows
 from edge_spectrum import Maps, spectrum
 from indexed_comparison import polar
@@ -159,6 +160,25 @@ class Edge:
                 return bool(data.count)
         return compare(self.inner, other.inner, RATIONAL, *spaces)
 
+    def neighbor_maps(self, other, shift=1):
+        """All odd-shift maps on the common input position, or None for positive dimension."""
+        if shift not in (1, 3):
+            raise ValueError('Expected 1 or 3 as the neighbor offset')
+        if (self.finite != other.finite or self.dimension != other.dimension
+                or not all(self.signature(i) == other.signature((i+shift) % 4) for i in I)):
+            return OddMaps.empty(shift)
+        if self.dimension < 30:
+            same = self.minimum_period() == 1 if self is other else self._matches_offset(other, shift)
+            return None if same else OddMaps.empty(shift)
+        # If the target is symmetrizable, one constant symmetric window
+        # supplies both odd shifts directly in the two input frames.
+        sym = _symmetrizers(other.inner)
+        if len(sym) == 1 and sym[0].det():
+            return OddMaps.from_pair(shift, self.projective_maps(other), sym[0])
+        spaces = [_intertwiners(self.matrices(i), other.matrices((i+shift) % 4), other.field)
+                  for i in (1, 2)]
+        return odd_maps(self.inner, other.edges[(1+shift) % 4], other.field, *spaces, shift)
+
     def _matches_offset(self, other, shift):
         # The left edge and both its intertwining matrices have descended to QQ.
         # Only the target needs an outer frame, even for the opposite edge.
@@ -222,10 +242,16 @@ def main():
     parser.add_argument('target', type=Path, nargs='?')
     parser.add_argument('--up-to-shift', action='store_true',
                         help='list the target offsets modulo four giving an indexed isomorphism')
+    parser.add_argument('--neighbor-maps', type=int, choices=(1, 3),
+                        help='enumerate maps on the shared input position for this target offset')
+    parser.add_argument('--graded-lifts', action='store_true',
+                        help='one input, give ordinary relations at every shift root before quotienting')
     parser.add_argument('--maps', action='store_true',
                         help='enumerate the unshifted projective maps when the stabilizer is finite')
     parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
     args = parser.parse_args()
+    if args.graded_lifts and args.target:
+        parser.error('--graded-lifts requires exactly one input edge')
     if args.up_to_shift and not args.target:
         parser.error('--up-to-shift requires two input edges')
     try:
@@ -246,6 +272,13 @@ def main():
             maps = source.projective_maps(source) if args.maps else None
         if args.maps:
             result['projective_maps'] = None if maps is None else maps.record()
+        if args.neighbor_maps is not None or args.graded_lifts:
+            neighbors = source.neighbor_maps(target if args.target else source, args.neighbor_maps or 1)
+            result['neighbor_maps'] = None if neighbors is None else neighbors.record()
+            if args.graded_lifts:
+                rows = graded_relations(source.inner, neighbors)
+                result['graded_relations'] = None if rows is None else [
+                    [[str(v[i]) for i in range(neighbors.count)] for v in row] for row in rows]
     except (ValueError, KeyError, TypeError, OSError, ZeroDivisionError, RuntimeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result))

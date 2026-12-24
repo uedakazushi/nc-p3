@@ -15,6 +15,7 @@ from sympy import Matrix, Rational
 
 from edge_corner import _binary_equations, _map, constraints, dense
 from edge_spectrum import Maps, Z, _c, _poly
+from homogeneous_transport import _coefficient
 
 
 def _symmetrizers(rows):
@@ -52,7 +53,7 @@ if (reduce(poly(1),gb)==0) { "EMPTY"; quit; }
 if (dim(gb)!=0) { "INFINITE"; quit; }
 ideal basis=kbase(gb);
 int n=size(basis);
-int i,j,l,k;
+int i,j,l,k,u;
 intvec ex;
 poly f;
 "START";
@@ -62,10 +63,12 @@ for(i=1;i<=n;i++)
  ex=leadexp(basis[i]);
  l=0;
  for(k=1;k<=m;k++){ l=l+ex[k]; }
- if((l%4==0) and ((deg(basis[i])-l)%4==0))
+ u=0;
+ for(k=m+1;k<=numxy;k++){ u=u+ex[k]; }
+ if((l%4==0) and (u%4==0))
  {
   "B|"+string(basis[i]);
-  for(j=1;j<=nvars(r);j++)
+  for(j=1;j<=numxy;j++)
   {
    f=reduce(var(j)*basis[i],gb);
    while (f!=0)
@@ -93,10 +96,19 @@ def _solve(field, forms, left, right, forced):
         variables += f',y(1..{len(right)})'
         equations.append('det(h)-1')
     equations.append('det(g)-1')
-    program = [f'ring r=0,({variables}),dp;', _map('g', 'x', left)]
+    count = len(left)+(0 if forced else len(right))
+    if field.degree > 1:
+        # The extra coordinate runs through the embeddings of the completion
+        # field and is homogeneous of weight zero for both scalar actions.
+        variables += ',b'
+        ordering = f'(dp({count}),dp(1))'
+        equations.append(_coefficient(field.q))
+    else:
+        ordering = 'dp'
+    program = [f'ring r=0,({variables}),{ordering};', _map('g', 'x', left)]
     if not forced:
         program.append(_map('h', 'y', right))
-    program.extend(['ideal a='+','.join(equations)+';', f'int m={len(left)};', _REDUCE])
+    program.extend(['ideal a='+','.join(equations)+';', f'int m={len(left)}; int numxy={count};', _REDUCE])
     p = subprocess.run([binary, '-q'], input='\n'.join(program), text=True, capture_output=True)
     lines = [s.strip() for s in p.stdout.splitlines() if s.strip()]
     if p.returncode or p.stderr.strip() or any(s.startswith('?') for s in lines):
