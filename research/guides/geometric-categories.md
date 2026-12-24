@@ -804,3 +804,21 @@ PY
 [八係数](septic-inverse.md) の順で入力する。二つの二元二次形式の判別因子について零点の重なりを検査し、商の節点数と各成分の次数を返す。二節点でも二次曲線二本の場合とねじれ三次と割線の場合がある。最後の列は [許される切断](../../sections/septic_elliptic_system.tex) から平方根の座標を加えた [二重被覆と二点による逆構成](../../sections/septic_elliptic_inverse.tex) を、元の六関係からの復元と比較する。
 
 二捩れで移り合う二点を動かすと、[楕円曲線上では非自明なトーサー](../../sections/septic_elliptic_fiber.tex)、[輪の各成分では自明な束](../../sections/septic_elliptic_cycles.tex) になる。上の最後の例で末尾の1を0に変えると四角形の向かい側の辺全体で切断が消え、Bell片側反転との交点になる。
+
+## 七次で二点を忘れた種数五曲線
+
+滑らかな曲線に対して、[楕円対合と印](../../sections/septic_bielliptic_marks.tex) を調べると、七次成分の圏を与える組が分かる。粗モジュライの [五次元の像の正規化と四枝](../../sections/septic_normalization.tex) によって同じ曲線の上の圏の数を枝の数として読める。
+
+```sh
+python3 computations/septic_marks.py
+python3 -m unittest discover -s tests -p test_septic_marks.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_marks import examples, marks, rational_lift
+for name, L, Q in examples():
+    if name.startswith("triangle"):
+        keys = {rational_lift(L,Q,k).category_key() for k in marks(L,Q)}
+        print(name, len(keys))
+PY
+```
+
+上の計算ではまず商が滑らかな楕円四次となる七例について、分岐の単純性、楕円対合の数と、指定した一つの対合に対する印の数を調べる。二つの [三角形](../../sections/septic_bielliptic_triangle.tex) の例は各三類を与える。次に [五点配置](../../sections/septic_humbert.tex) と [三組の六点](../../sections/septic_bielliptic_six.tex) に対して、点数、射影安定群の位数、軌道数、各軌道の長さを出力する。五点なら一点と残りの分割を選ぶ十五通り、六点なら一点を選ぶ六通りが対象である。空の場合を除く全ての枝数 $1,2,3,4,5,6,9,15$ が現れる。
