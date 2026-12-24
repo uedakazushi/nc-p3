@@ -1,38 +1,38 @@
 {
   "schema_version": 3,
   "date": "2026-12-24",
-  "mathematical_version": 2838,
+  "mathematical_version": 2839,
   "organization_revision": 7,
-  "scope": "七次で安定な標準曲線から全ての圏を復元。極が三つなら三角形と被約二次曲線に頂点でない交点を指定する。極が五つで特異なら重複を含む五点に単純な一点を指定する。特異な安定曲線に付く圏は空でなければ一、二、三、四、六類。最大は二本の楕円曲線を四点で貼る型。",
+  "scope": "七次の安定曲線の像を正規化し、同じ成分に残る印を全て復元。整なら全枝となる。二点がともに二重零になる因子では種数三の超楕円曲線の二組を貼り、一般点で圏は残らない。境界の重複度は一、二、四。十二の臨界値を持つ鉛筆からPrymの全シンプレクティック群と一般のJacobi多様体の自己準同型環を得る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "七次で安定な標準曲線から全ての圏を復元。極が三つなら三角形と被約二次曲線に頂点でない交点を指定する。極が五つで特異なら重複を含む五点に単純な一点を指定する。特異な安定曲線に付く圏は空でなければ一、二、三、四、六類。最大は二本の楕円曲線を四点で貼る型。",
+    "note": "七次の安定曲線の像を正規化し、同じ成分に残る印を全て復元。整なら全枝となる。二点がともに二重零になる因子では種数三の超楕円曲線の二組を貼り、一般点で圏は残らない。境界の重複度は一、二、四。十二の臨界値を持つ鉛筆からPrymの全シンプレクティック群と一般のJacobi多様体の自己準同型環を得る。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/septic_stable.tex:lem:septic-stable-poles",
-      "sections/septic_stable.tex:thm:septic-stable-marks",
-      "sections/septic_stable_reflections.tex:thm:septic-stable-reflections",
-      "sections/septic_stable_triples.tex:thm:septic-stable-triples",
-      "sections/septic_stable_conic.tex:thm:septic-stable-conic",
-      "sections/septic_stable_conic.tex:cor:septic-stable-conic",
-      "sections/septic_stable_lines.tex:thm:septic-stable-lines",
-      "sections/septic_stable_humbert.tex:thm:septic-stable-humbert",
-      "sections/septic_stable_fibers.tex:thm:septic-stable-fibers"
+      "sections/septic_branches.tex:lem:septic-branches-double",
+      "sections/septic_branches.tex:thm:septic-branches",
+      "sections/septic_branches_limit.tex:cor:septic-branches-limit",
+      "sections/septic_branches_three.tex:thm:septic-branches-three",
+      "sections/septic_branches_generic.tex:thm:septic-branches-generic",
+      "sections/septic_branches_contact.tex:thm:septic-branches-contact",
+      "sections/septic_branches_pencil.tex:thm:septic-branches-pencil",
+      "sections/septic_branches_graph.tex:lem:septic-branches-graph",
+      "sections/septic_branches_prym.tex:thm:septic-branches-prym"
     ],
-    "checked": "極の直交性と二重被覆の平坦性、二鏡映と単純性、三平方の階数二と三、二直線での両枝、印の昇降と対称性、五点の重複と上限を点検。各個数の実例と節点の二次初項を検算。",
-    "limits": "複素数上の七次の実際のAS圏で標準曲線が安定な部分。特異な安定曲線での個数は許容な印を自己同型で割ったもの。粗モジュライの閉包の枝数は別問題。"
+    "checked": "相対二捩れの開条件、有限な印の閉包、正規性、超楕円被覆の逆と一般点、三因子の重複、六次射と十二の弧の交叉と生成、整数環の偶奇を点検。消去、節点の二次項、八次式と臨界値を検算。",
+    "limits": "複素数上。安定な標準完全交叉で極の商の同じ成分に印が残る開部分。可約曲線で印が別成分に分かれる枝は含めない。境界の重複度はスタック上。自己準同型環は非常に一般の曲線。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Earlier septic category reconstruction, two-torsion splitting and elliptic inverse, smooth bielliptic and Humbert marks, derived classification. Polar forms of quadrics, adjunction, nodal double covers, projective geometry of conics, finite permutation groups. No independent audit or novelty claim."
+      "Earlier septic elliptic reconstruction, polar points, smooth normalization, transvection and Hodge arguments. Nodal curves and their finite inertia, degree zero relative Picard, normalization, elliptic systems, double covers and Picard-Lefschetz. No independent audit or novelty claim."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -634,15 +634,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan, complete septic chart with stable curves and the three reflection quotient conic.",
+    "scope": "Plan, complete septic chart including stable normalization and monodromy of the Prym pencil.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2828 (dc9867f7), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6708 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6985,
-    "current_description": "既存6976件と証明資産を保持。七次の特異な安定曲線での極、三角形と二次曲線、二直線とHumbertの特異化、最大六類を記載。旧補助結果161件の確認状態は変えない。"
+    "result_count": 6994,
+    "current_description": "既存6985件と証明資産を保持。七次で印の正規化と超楕円種数三の因子、三つの重複度、六次射の鉛筆、Prymと自己準同型環を記載。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2891,8 +2891,8 @@
       ]
     },
     "after": {
-      "nodes": 10140,
-      "edges": 30783,
+      "nodes": 10149,
+      "edges": 30813,
       "sizes": [
         912,
         1274,
@@ -2926,26 +2926,26 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:septic-stable-poles",
-        "thm:septic-stable-marks",
-        "thm:septic-stable-reflections",
-        "thm:septic-stable-triples",
-        "thm:septic-stable-conic",
-        "cor:septic-stable-conic",
-        "thm:septic-stable-lines",
-        "thm:septic-stable-humbert",
-        "thm:septic-stable-fibers"
+        "lem:septic-branches-double",
+        "thm:septic-branches",
+        "cor:septic-branches-limit",
+        "thm:septic-branches-three",
+        "thm:septic-branches-generic",
+        "thm:septic-branches-contact",
+        "thm:septic-branches-pencil",
+        "lem:septic-branches-graph",
+        "thm:septic-branches-prym"
       ],
       "sizes": [
+        1788,
+        1835,
+        1836,
+        1833,
+        1840,
+        1835,
+        1834,
         1,
-        1798,
-        1799,
-        3,
-        1802,
-        1,
-        1803,
-        1801,
-        1823
+        1899
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -3006,32 +3006,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2838,
+    "version": 2839,
     "results": [
       {
-        "command": "python3 computations/septic_stable.py and tests/test_septic_stable.py",
+        "command": "python3 computations/septic_branches.py and tests/test_septic_branches.py",
         "result": "PASS",
-        "scope": "Self-adjoint operator dimensions, tangent spaces and Hessian ranks at nodes, directions and permutation orbits for split conics, single vertex on smooth conics and all five nonempty counts."
+        "scope": "Two fixed zeros, elliptic pencil, leading terms and hyperelliptic octic, moving sextic and its discriminant, degree twelve critical divisor and squarefreeness."
       },
       {
-        "command": "sections/septic_stable*.tex",
+        "command": "sections/septic_branches*.tex",
         "result": "PASS",
-        "scope": "Reviewed polar extraction, reflections and their fixed loci, rank three and rank two cases, inverse from triangle and conic, singular Humbert curves, orbits and sharp bound. No independent audit."
+        "scope": "Reviewed the open normalization, relative torsion, hyperelliptic inverse, lost mark and boundary orders, pencil and cellular matching arcs, Picard-Lefschetz, endomorphisms and gluing at two. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 9 additional closures of sizes 1, 1798, 1799, 3, 1802, 1, 1803, 1801, 1823 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 9 additional closures of sizes 1788, 1835, 1836, 1833, 1840, 1835, 1834, 1, 1899 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 37-page integrated sections with 25 external labels and 11-page extract with 8 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 44-page integrated sections with 27 external labels and 13-page extract with 13 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
         "result": "PASS",
-        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 6 targeted tests. No independent audit."
+        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 5 targeted tests. No independent audit."
       }
     ]
   },

@@ -1154,6 +1154,24 @@ PY
 
 二直線を交点からの二つの方向で与え、二行を保つ三文字の置換と印の軌道を求める。有理数の例では、四、六、八節点での接空間上の二次形式の階数も検算する。三式に関して同時に自己共役な作用素の空間の次元は4となる。これは二変数の部分での一つの倍率と三つの極の各倍率で尽きる次元である。
 
+## 七次の安定な極限と四次元のPrym
+
+[印を広げた空間](../../sections/septic_branches.tex) を [滑らかな枠付き母数](../../sections/septic_branches_normal.tex) で作る。これは像の正規化の開部分で、標準曲線が整なら [全ての枝](../../sections/septic_branches_limit.tex) を含む。同じ成分の上で印の二点が単純な分岐点なら圏が戻る。二重零になる因子の一般点では、[楕円商を持つ種数三の超楕円曲線](../../sections/septic_branches_three.tex) の二組の点を貼る。[像は滑らかでも圏は残らない](../../sections/septic_branches_generic.tex)。安定曲線の [境界の重複度](../../sections/septic_branches_contact.tex) は印の外の二重零で1、楕円商の節点で2、印の二点の二重零で4である。
+
+この最後の因子を通る [具体的な鉛筆](../../sections/septic_branches_pencil.tex) で、動く六点は楕円曲線の次数六の射のファイバーになる。[十二の消滅サイクル](../../sections/septic_branches_graph.tex) は反不変部分全体を張る。[モノドロミーのZariski閉包](../../sections/septic_branches_prym.tex) はPrymで全シンプレクティック群であり、非常に一般の種数五のJacobi多様体の自己準同型環は被覆対合で生成される。
+
+```sh
+python3 computations/septic_branches.py
+python3 -m unittest discover -s tests -p test_septic_branches.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_branches import critical
+h, _ = critical()
+print(h.as_expr())
+PY
+```
+
+二重零をほどいた超楕円八次式、固定部分の二次の値、動く六点の方程式と臨界値の十二次式を検算する。母数が零のとき消去に用いた座標は使えず、六次式の判別式の四次の因子は次数六の射の分岐に数えない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
