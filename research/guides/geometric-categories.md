@@ -1190,6 +1190,24 @@ PY
 
 Weierstrass三次上の二切断ずつの乗法で接錐の鉛筆を確認する。有限部分の三つの階数3の元に無限遠の一つを加える。具体的な八点から切断を復元し、一つの二捩れに対する四つの組を確認する。出力はこの二捩れでの組の個数で、曲線の全自己同型で割る前の値である。
 
+## 七次の一般型曲面に載る種数七の曲線
+
+Albanese多様体の楕円因子に送ると、八分岐点の二点和によって [合計112個の節点](../../sections/septic_bigonal.tex) が現れる。各ファイバーの対合で [種数七と種数三の二段の被覆](../../sections/septic_bigonal_fibers.tex) を得る。四節点では上の曲線は種数1と3または2と2の二成分となる。節点をほどく前の [反不変部分](../../sections/septic_bigonal_abelian.tex) は一定で、[正規化による同種写像](../../sections/septic_bigonal_lattice.tex) は [節点で重なる二点](../../sections/septic_bigonal_pairs.tex) の差を核に持つ。
+
+[節点を選んで圏を指定する条件](../../sections/septic_bigonal_marks.tex) には、曲線上での差の位数と反不変切断の零因子を使う。非常に一般には二十八の同種なPrymが全て異なり、一つだけが印を与える。種数三の部分の [モノドロミー](../../sections/septic_bigonal_monodromy.tex) はZariski稠密である。
+
+```sh
+python3 computations/septic_bigonal.py
+python3 -m unittest discover -s tests -p test_septic_bigonal.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_bigonal import examples
+for _, mult, split in examples():
+    print(4*sum(k*c for k,c in mult.items()), split)
+PY
+```
+
+八点の偶数部分集合を補集合を除いて取り、交叉形式、二点差で張る部分群、偏極型と次数を調べる。最後の二例は楕円曲線の独立な二点と位数4の一点の生成する群での計算である。二つの自由な点をそれぞれ符号で対にするか、符号を変えて位数4の点を足して対にする。さらにその倍の二捩れで移して八点を作る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
