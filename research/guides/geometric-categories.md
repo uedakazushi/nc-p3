@@ -483,3 +483,27 @@ PY
 [次数5のdel Pezzo](../../sections/negative_bielliptic_surface.tex)は
 有理曲線上の五点を全て順序付けた側。三点が重なった四枝の被覆を安定曲線に
 替える際、二つの可動点の接近の比により極限が変化する。
+
+## 安定な多角形と判別式4のK3
+
+[二つの線型系](../../sections/negative_polygon_systems.tex)を多角形と孤立部分の
+両方に制限し、切断の積の核で窓を復元する。
+[調和な四点](../../sections/negative_polygon_harmonic.tex)の式に従い、
+`polygon(d,m,n)` に二偏極の差の平方根 d と二傾き m,n を与える。無限遠は `None`。
+四角形では m が無限遠。返り値は α², a², b′², ab′, a/b′, 最小周期、合流数である。
+[K3曲面](../../sections/negative_polygon_k3.tex)への持上げの平方は、
+[比の楕円束](../../sections/negative_polygon_ratio.tex)で `square_at_point(h,t)` とする。
+この曲面は二点の商を二重に覆う。符号の選択を圏同値類に加えない。
+
+```sh
+python3 computations/verify_negative_polygons.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_polygons import polygon, ratio_chart, square_at_point
+for data in [(-4,2,8),(-4,-5,-4),(1,0,4),(2,None,2)]:
+    p = polygon(*data)
+    print(p)
+    if p.ratio not in (0,1,-1,None) and p.alpha2:
+        assert ratio_chart(p.alpha2,p.ratio,p.product)==p
+        print(square_at_point(p.ratio,p.product))
+PY
+```
