@@ -87,3 +87,39 @@ PY
 
 この出力は `BCW (16, 6) 6 64`。四窓の定義体に関する結論では周期を幾何学的に測る。
 既に指定した四窓の一移動を同じ体に降ろす問題については[奇数移動](edge-odd.md)を参照する。
+
+## 負交換の二平面から通常六関係へ
+
+$z,p,q,t$ の順で第一平面を指定する。`second=True` は同じ点を第二平面に移す。
+`lift_data` の返す平方類の代表を $\delta$ とすると、四つの通常同型類の各々の
+最小実現体は $\mathbb Q(\sqrt\delta)$。両平面を含めた計八例と有理式の恒等式を調べる。
+
+```sh
+python3 computations/verify_incidence_lifts.py
+```
+
+`quadric` は負成分の因子で平方類を指定した二次曲面から、
+`conic` は Walsh 成分と共通の通常部分で二次曲線から母数を作る。
+両関数は有理写像の値と $\delta=\eta X^2$ の $X$ を返す。
+開条件の検査は `plane` と `lift_data` を通して行う。計算には整数と有理数を使う。
+以下は二次曲線の点 $(1,1)$、傾き $2/3$、母数 $n=5/3$ による例である。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+from sympy import Rational
+from incidence_lifts import conic, lift_data, ordinary, plane
+from incidence_charts import window
+coords, x = conic(1, (1, 1), Rational(2, 3), Rational(5, 3))
+values = plane(*coords)
+delta, maps = lift_data(values)
+assert delta == x*x == Rational(1, 25)
+for bits, shift, edge in ordinary(values):
+    assert all(c.is_Rational for c in edge)
+    print(bits, edge.shape, window(edge).rank())
+PY
+```
+
+各行の後二項は `(16, 6) 6`。行は16個の二文字語、列は六関係である。
+平方類が自明でないときも `ordinary` は同じ形の二次体上の行列を返す。
+`window` は有理係数用なのでその場合には適用しない。
+ここでの二平方の和の制約は交換座標を有理数上に取ったときの結論である。

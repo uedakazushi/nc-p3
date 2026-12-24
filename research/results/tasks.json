@@ -7,7 +7,7 @@
       "priority": 1,
       "status": "open_all_point_recognition",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "next_action": "周期を指定した代表で、その最小移動自体も同じ体に取れるかを判定する。まず負交換の二平面で四つの通常表示の体を求め、負成分とWalsh交叉の通常因子で有理な移動を持つ点の稠密性を調べる。有限辺・七次・Bellと符号付きの表示も順に照合する。"
+      "next_action": "七十二組すべてで最小移動を最小定義体上に取れるかを判定する。片側反転を平方根なしの六関係で表し、例外二鎖と孤立型、有限辺・七次・追加単純・負交換・二鉛筆で一辺から最小移動を復元する。四つの符号付き成分と六多項式成分の表示も同じ基準で調べる。"
     },
     {
       "id": "AS4-COMPONENTS-014",
@@ -94,9 +94,9 @@
     "work_card_id": "as4-component-complement",
     "status": "active_all_point_review",
     "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-    "immediate_next_action": "周期を指定した代表で、その最小移動自体も同じ体に取れるかを判定する。まず負交換の二平面で四つの通常表示の体を求め、負成分とWalsh交叉の通常因子で有理な移動を持つ点の稠密性を調べる。有限辺・七次・Bellと符号付きの表示も順に照合する。",
-    "known_obstruction": "七十二組は幾何学的最小周期で分類。最小移動を伴う全指定層の有理点、各体上の全形式、全分類の依存監査・独立査読は未完。",
-    "state_of_claim": "反転・負・Walshを含む残り十一交叉を通常六関係で有理表示。全六十四閉集合は各最小定義体上で単有理的。最小元と周期を指定した全七十二組で最小定義体上の四窓が存在。十七成分の所属と周期の六十一組では五十七組が有理数上にある。",
+    "immediate_next_action": "七十二組すべてで最小移動を最小定義体上に取れるかを判定する。片側反転を平方根なしの六関係で表し、例外二鎖と孤立型、有限辺・七次・追加単純・負交換・二鉛筆で一辺から最小移動を復元する。四つの符号付き成分と六多項式成分の表示も同じ基準で調べる。",
+    "known_obstruction": "平方類の制約は負交換座標自体が基礎体上にあるとき。負成分の第二因子や交線は含めない。全指定層の最小移動、全分類の依存監査・独立査読は未完。",
+    "state_of_claim": "負交換の二平面の交線と境界を除き、四つの通常類の最小実現体は共通の平方類で決まる。基礎体上の交換座標を使うと、負成分の第一因子には任意の平方類が、Walshとの交叉には二平方の和の類がちょうど稠密に現れる。",
     "handoff_rule": "現行の具体的操作へ上書きし、時系列進捗や解決済み項目の列挙を蓄積しない。",
     "parallel_research_plan": "docs/autonomous_research_ja.md",
     "background_reading": [
@@ -267,27 +267,31 @@
       "status": "active_all_point_review",
       "title": "十七成分の全点分類とAS認識",
       "objective": "十七成分の全AS点・添字保持同型・周期・交叉・graded比較を決定し、依存結果とともに検証する。",
-      "first_action": "周期を指定した代表で、その最小移動自体も同じ体に取れるかを判定する。まず負交換の二平面で四つの通常表示の体を求め、負成分とWalsh交叉の通常因子で有理な移動を持つ点の稠密性を調べる。有限辺・七次・Bellと符号付きの表示も順に照合する。",
+      "first_action": "七十二組すべてで最小移動を最小定義体上に取れるかを判定する。片側反転を平方根なしの六関係で表し、例外二鎖と孤立型、有限辺・七次・追加単純・負交換・二鉛筆で一辺から最小移動を復元する。四つの符号付き成分と六多項式成分の表示も同じ基準で調べる。",
       "seed_sources": [
+        {
+          "path": "sections/incidence_lifts.tex",
+          "label": "prop:incidence-plane-fields"
+        },
+        {
+          "path": "sections/incidence_lifts.tex",
+          "label": "thm:incidence-plane-density"
+        },
         {
           "path": "sections/incidence_fields.tex",
           "label": "thm:incidence-field-realization"
         },
         {
-          "path": "sections/negative_shift_planes.tex",
-          "label": "thm:negative-plane-finite-lifts"
+          "path": "sections/split_representatives.tex",
+          "label": "thm:mixed-rational-window"
         },
         {
-          "path": "sections/negative_ordinary_total.tex",
-          "label": "thm:negative-ordinary-total"
+          "path": "sections/split_graded.tex",
+          "label": "lem:split-graded-shifts"
         },
         {
-          "path": "sections/period_closure_restriction.tex",
-          "label": "thm:cw-ordinary-total"
-        },
-        {
-          "path": "sections/incidence_generic_periods.tex",
-          "label": "prop:cw-ordinary-conics"
+          "path": "sections/mixed_bell_shifts.tex",
+          "label": "thm:mixed-bell-all-shifts"
         }
       ],
       "assumptions": [
@@ -297,8 +301,8 @@
       ],
       "completion_condition": "各成分の全点AS条件、所属、全同型、最小周期、交叉、全gradedファイバーを証明し検証する。",
       "fallback": "固定出典の検証に障害があれば、内部の全点判定、特殊化と交叉に必要な計算と証明を点検する。",
-      "dependency_state": "反転・負・Walshを含む残り十一交叉を通常六関係で有理表示。全六十四閉集合は各最小定義体上で単有理的。最小元と周期を指定した全七十二組で最小定義体上の四窓が存在。十七成分の所属と周期の六十一組では五十七組が有理数上にある。",
-      "verification": "原始四乗根の二中心印、二対面値、対角純平方、三重交叉の有理巡回四窓、異なる純立方係数の四次不変式、左評価、十一交叉の微分階数、四種類の実現個数を点検。",
+      "dependency_state": "負交換の二平面の交線と境界を除き、四つの通常類の最小実現体は共通の平方類で決まる。基礎体上の交換座標を使うと、負成分の第一因子には任意の平方類が、Walshとの交叉には二平方の和の類がちょうど稠密に現れる。",
+      "verification": "通常同型類のGalois作用、四位置共役、二次曲面射影、二平方の和の必要十分性、交叉の開条件、二平面の八例の六関係と四次重なりを照合。",
       "authorization": "2026-12-23の研究継続指示によりCloud Codexが単独で担当。共有済みの他スレッドの成果は最新mainとhubで照合する。",
       "external_input": {
         "repository": "uedakazushi/as4",
@@ -308,7 +312,7 @@
         "scope": "指定層の全AS点をFDC3/FRE4へ移す必要十分分類。固定出典の確認範囲はBASELINE。全FDCのindexed滑らかさは内部の厳密な全域証明で認証済み。"
       },
       "implementation_note": "verify_finite_edge_trace_square.py:edge_algebra(relations,linear_form)はQQ六関係の35次ブロックと三次小行列の単位イデアル条件を検査して点対代数を返す。trace_square_certificate(matrices,functional)は単位巡回基底・可換性・完全対合を確認し、全支持点数と単純点数を返す。全母数の幾何学的主張は本文、コードはQQ。Schur chart/一般incidence_differential、接触common_contact_differential_system/minor_certificate(d≥16)、全20点の置換輸送も保持。 verify_no_simple_normal_differential.py:normal_differential(P) returns the exact normal matrix and coefficient-space dimensions; characteristic_derivative(M,dM) returns the coefficient derivative; normal_on_allowed_tangents(P,B,J) restricts it to ker J. All QQ; the caller must certify the actual reduced-component tangent map. verify_finite_edge_primitive_tangent.py:primitive_tangent_data(R,ell,z,directions) reconstructs the finite edge, checks primitive Krylov rank20 and returns P,B via the35-by35 inverse derivative. Directions are6-by16 over QQ; finite edge certification does not certify a window or AS deformation. verify_cyclic_five_double_point_as.py gives the actual no-simple AS input R(-4), ell=(1,3,9,27), z=(1,4,16,64); the s direction has only row5,column5 (zero-based) equal to1. Its point polynomial is a square of a squarefree degree10 polynomial and the pulled-back normal rank is1. The all-degree AS proof is the regular quadratic CI, not the finite computation.",
-      "remaining_obligations": "七十二組は幾何学的最小周期で分類。最小移動を伴う全指定層の有理点、各体上の全形式、全分類の依存監査・独立査読は未完。"
+      "remaining_obligations": "平方類の制約は負交換座標自体が基礎体上にあるとき。負成分の第二因子や交線は含めない。全指定層の最小移動、全分類の依存監査・独立査読は未完。"
     },
     {
       "id": "isolated-graded-roots",
