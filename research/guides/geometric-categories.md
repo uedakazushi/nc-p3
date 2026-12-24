@@ -370,3 +370,32 @@ for a,b in [(1,2),(1,1),(0,0)]:
     print(fiber_profile(a,b))
 PY
 ```
+
+## 負の四角形と六直線
+
+[対角線への二延長](../../sections/negative_diagonals.tex)は、四角形の線束を対角線を加えた曲線に
+延ばす二点を記録する。`coordinate(P,r)` は一周の輸送と一つの三角形の輸送から、
+閉代表の二つのモジュライ曲線の座標を返す。
+`classes(P,N)` の第二引数は後者の四分の一に当たる独立稿の N₀ である。
+両対角線の二次因子の型の各代表を一度ずつ返し、`dimension` が1なら
+零を除く複比座標 w の全域を動く。0なら一類である。
+
+[四角形の部分平滑化](../../sections/negative_diagonal_curves.tex)では二次曲線と二直線、
+ねじれ三次曲線と割線が現れる。六直線では[小解消の二本の例外直線](../../sections/negative_small_modular.tex)
+に位数四の部分群が対応する。`nodal_markings` に d と二つの斜率を与えると
+Y₀(4) と X₀(2) の座標を返す。斜率の無限遠 `None` は幅2の尖点で整節点極限を与えない。
+二種類の印は二次錐への特殊化で保たれる。検算では二つの小解消の斜率、同時のグラフ、
+軌道の個数、二次式の関係を調べる。解析的比較や圏同値の尽性は原稿の証明を使う。
+
+```sh
+python3 computations/verify_negative_diagonals.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_diagonals import classes, coordinate, nodal_markings
+from sympy import I
+print(coordinate(-1,I))
+for p in [2,-1]:
+    reps = classes(p,1)
+    print(sum(t.dimension==0 for t in reps), sum(t.dimension for t in reps))
+print(nodal_markings(I,2,2))
+PY
+```
