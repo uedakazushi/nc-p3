@@ -950,6 +950,27 @@ PY
 
 四対を保つ置換で恒等以外の383個から18種の組が出る。五曲線の種数が許す八候補はどれも三分割を動かす分岐が高々二つである。
 
+### 三対性の鉛筆を分岐から作る
+
+[短根と長根の二つの三次写像](../../sections/reflection_triality_cubics.tex) は、座標を選べばどちらも `u³−3u` である。全分岐値を共有し、ほかにそれぞれ単純分岐値を二つ持つ。短根側の二値は役割で区別する。
+
+* [分岐の三型](../../sections/reflection_triality_profiles.tex) では、四値が相異なるときに三つ、一値を共有する二つの型で一つずつの [楕円曲線の鉛筆](../../sections/reflection_triality_descend.tex) が得られる。それぞれ同時二捩れ移動は自明である。
+* [重複度と二次同種写像](../../sections/reflection_triality_lifts.tex) から第二の型でちょうど一つの追加がある。束の点が奇数位数なら、有限個の例外を除いて各圏を与える母数は元の三つ、追加の六つとなる。
+* 二つの三次写像の値を等しくして [共役二点を持つ平面三次曲線](../../sections/reflection_triality_plane.tex) を作る。滑らかなときは非零二捩れ点を一つ指定し、節点なら二枝で分岐する二重被覆を使う。[三か所で対を選ぶ逆構成](../../sections/reflection_triality_trigonal.tex) で四枚と残る分岐四点を復元できる。楕円曲線の次数零の点を符号を除いて加えれば無標識の圏の分類になる。二倍が零の点は除く。この点が奇数位数なら、母数を忘れた八点の圏の任意の無限部分で三次元の圏が決まる。
+
+```sh
+python3 computations/reflection_triality_profiles.py
+python3 -m unittest discover -s tests -p test_reflection_triality_profiles.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_triality_profiles import candidates, counts, rows
+parts = rows()
+good = [v for v, ok in candidates(parts) if ok]
+print(len(parts), len(list(candidates(parts))), [counts(parts, v)[1152]//576 for v in good])
+PY
+```
+
+計算は非自明な1151元、数値の22行、種数と微分の条件を満たす10候補を経て、二つの符号が独立な三型に至る。生成する組の同時共役類の個数は `[3, 1, 1]`。慣性の持上げと固定部分の余次元も検算する。
+
 ### 交代群を含むときの指数による判定
 
 反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。

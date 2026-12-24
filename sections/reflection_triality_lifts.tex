@@ -1,0 +1,80 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{二重被覆による持上げと母数の個数}
+\label{sec:reflection-triality-lifts}
+
+\begin{lemma}[八枚の必ず偶数となる分岐]\label{lem:reflection-triality-lifts}
+定理\ref{thm:reflection-triality-descend}の $f_0$ のファイバーで
+全ての重複度が偶数であるものは、型 $\mathrm I$ では無く、
+型 $\mathrm{II}$ で二つ、型 $\mathrm{III}$ で一つである。
+\end{lemma}
+\begin{proof}
+前の慣性の各行について、$\lambda$ の上の一点での局所次数を $e$ とし、
+$h_0,f_0$ のこの点上での重複度の分割を記す。
+\[
+ \begin{array}{c|c|cc}
+  \text{行}&e&h_0&f_0\\\hline
+   1 &1\ (\text{三点})&2\,1^2 & 2^2\,1^4\\
+   4 &1&1^4&2\,1^6\\
+   5 &1&1^4&2^3\,1^2\\
+   4,5 &2&1^4&1^8\\
+   9 &3&1^4&1^8\\
+   12 &1&2\,1^2&4\,1^4\\
+   13 &1&2\,1^2&4\,2^2\\
+   12,13 &2&2^2&2^4
+ \end{array}
+\]
+計算は $g$ の短根の三組での一巡回から一組を取って、
+$g^e$ のその四軸と八根への置換を読むだけである。
+行の全ての元で同じ結果となることを
+\path{computations/reflection_triality_profiles.py} でも確認できる。
+命題\ref{prop:reflection-triality-profiles}の各型を代入して結論を得る。
+\end{proof}
+
+\begin{theorem}[もう一つの鉛筆と三次、六次の対応]\label{thm:reflection-triality-lifts}
+滑らかな曲線で四対の全モノドロミーを持ち $sC=C$ となる鉛筆は、
+定理\ref{thm:reflection-triality-descend}のものと、
+型 $\mathrm{II}$ に限って各々にもう一つ存在する次のもので尽くされる。
+前補題の二点で分岐する $\mathbb P^1_t\to\mathbb P^1_z$ により
+$f_0$ を引き戻し正規化する。
+後者の $E\to E_0$ は次数2の同種写像となる。
+
+いずれの鉛筆でも $\ell$ を $1$ より大きい奇数位数の点とする。
+有限個の例外を除き、同じ曲面の圏を与える母数は
+$\mathbb P^1_v$ での値が等しいもの全てであり、
+その個数は元の鉛筆で三つ、追加の鉛筆で六つである。
+\end{theorem}
+\begin{proof}
+$T_f$ が非自明ならば $f_0:E/T_f\to Z/B$ は前定理の鉛筆である。
+実際、$Z$ と $V$ がその条件を満たす。
+$\mathbb P^1_t=X/B\to\mathbb P^1_z$ の二次被覆からの引戻しの正規化は
+元の $E$ に等しい。一般の一点で二つの持上げが標的で区別されるからである。
+$E\to E_0$ はエタールなので、二つの分岐値上で
+$f_0$ の重複度は全て偶数でなければならない。
+実際、局所式 $u^m=w^2$ の正規化で $u$ 上の分岐は
+$m$ が奇数のときだけである。前補題で型と分岐値が決まる。
+
+逆に型 $\mathrm{II}$ のこの二次被覆を取る。
+これを $Z\to\mathbb P^1_z$ と合成体にしても $B$ は小さくならない。
+実際、もし二次部分体ならば $B$ の符号指標が
+$h_0$ の分割 $2^2$ の点の慣性に非自明でなければならない。
+この慣性は二つの互換で、それぞれに沿う符号の積は正である。
+これは $f_0$ の分割が $2^4$ であることによる。
+よって通常の二重互換と $B$ で共役で、どの二次指標にも自明に写る。
+これで引戻しの連結性と全モノドロミーが従う。
+偶数重複度から $E\to E_0$ はエタールであり、原点を合わせて同種写像となる。
+$q_0$ の対合の持上げで $t$ を保つものは
+$E_0$ 上で微分に負号を掛けるので、$E$ 上でも楕円対合である。
+この対合の固定点を原点に選べる。
+同種写像の核の平行移動は鉛筆を保ち、
+補題\ref{lem:reflection-triality-degree}から $T_f$ と一致する。
+従って引戻した順序付き被覆をこの移動で割ると $Z$ が戻り、
+定理\ref{thm:reflection-triality-extension}から $sC=C$ となる。
+二次被覆は分岐値で決まるので持上げも一意である。
+
+最後に系\ref{cor:reflection-triality-extension}の $J_f$ は
+$\mathcal F$ と可換である。
+定理\ref{thm:reflection-triality-descend}からその作用は既に
+$\mathcal F$ に含まれる。従って同じ圏を与える母数は有限例外を除き
+$X/B\to Z/\mathcal F$ の一つのファイバーをなし、
+その次数は $3|T_f|$ である。
+\end{proof}
