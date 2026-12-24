@@ -295,3 +295,26 @@ PY
 線束の貼合せの二つの一次の差を入れると、三本の式の平行移動の量が得られる。
 二次因子は元の点対応と残る直線の交わりである。コードは幾何データから交叉と数値を取り出す。
 重根と取付点の一致を区別するには因子をそのまま保つ。κ=λ=1 は可換類への流入として別に扱う。
+
+## 二次錐に残る場
+
+[可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
+交換子と外積を取って零になる跡零の線型場は唯一の直線を張る。
+型22と31でそれぞれ `ty−ux`, `2ty−x²` を重み2の不変式 F とする。
+錐の場が t,u に行列 C で作用するとき、F の像は `−tr(C)F+q` である。
+q の係数順は `t²,tu,u²` である。場の任意の倍率で割ると類を失う。
+
+```sh
+python3 computations/verify_ore_ruled.py
+PYTHONPATH=computations python3 - <<'PY'
+from ore_ruled import bracket, incident, recover, linear_directions
+for C,q in [([[1,0],[0,-1]],[0,0,1]), ([[-1,0],[0,-5]],[2,1,0]), ([[1,2],[3,4]],[1,2,3])]:
+    graph = bracket("31",C,q)
+    D, form = recover("31",graph)
+    print(len(linear_directions(graph)), incident("31",D,form))
+PY
+```
+
+[交叉判定](../../sections/ore_ruled_incidence.tex)の実装で `B4` は純平方の四重根、`E23` は例外の二辺、
+`None` はこの範囲の他成分の該当なしを示す。`recover` は二つの標準枠のいずれかで使う。
+`incident` は有理係数で C が正則な場合に用いる。`L` と返れば四平面型の分類に移る。
