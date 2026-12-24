@@ -930,6 +930,26 @@ PY
 
 正規化群での検査は三系列の480、360、60通りからそれぞれ2、3、1通りを残す。四表現では恒等以外の10,751元から21種の分岐寄与と三組の候補が出る。どれも種数の条件に反する。
 
+### 楕円対合の四対と三対性
+
+滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
+
+* [変動の階数四](../../sections/reflection_triality_pairs.tex) から相手の対合を検出する。周期で定数の三軸を保つ群は動く四次元空間で [W(F4)](../../sections/reflection_triality_roots.tex) を誘導する。
+* [次数と平行移動の比較](../../sections/reflection_triality_degree.tex) で残る異なる群の可能性は、[五つの中間曲線](../../sections/reflection_triality_spin.tex) の種数と三分割への作用で除ける。
+* 束を `4[0]±ℓ` と書く。ℓ が奇数位数で、[順序付き被覆の対称性が四次元表現とともに延長](../../sections/reflection_triality_extension.tex) されれば、母数を同一視する三次写像が現れる。
+
+```sh
+python3 computations/reflection_triality.py
+python3 -m unittest discover -s tests -p test_reflection_triality.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_triality import even_partner
+counts, moves, profiles = even_partner()
+print(sum(counts.values()), len(counts), len(profiles), max(n for _, n in profiles))
+PY
+```
+
+四対を保つ置換で恒等以外の383個から18種の組が出る。五曲線の種数が許す八候補はどれも三分割を動かす分岐が高々二つである。
+
 ### 交代群を含むときの指数による判定
 
 反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。
