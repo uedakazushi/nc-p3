@@ -1,0 +1,106 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{安定束の商と整数移動の障害}
+\label{sec:geometric-stack}
+
+点における同型類から、同値関手の合成と、局所的に起点を選んだときの降下へ進む。
+負成分での別稿 \path{papers/elliptic-equivalences.tex} の
+\path{th:negative-stack} の構成を、全成分とその交叉で扱う。
+$K$ は系\ref{cor:two-cut-universal-flatness}のAS窓のスキームとし、
+$G=\operatorname{PGL}_4$、$P=\mathbb P^3$ と書く。四位置を回転する群として
+$C_4=\mathbb Z/4$ と $\underline{\mathbb Z}$ を使う。どちらでも
+$1$ は先頭を末尾へ移す。二つの群スキームはいずれも定数とする。
+\[
+ \mathfrak I=[\mathcal H(P)/G],\quad
+ \mathfrak U_4=[K/(G^4\rtimes C_4)],\quad
+ \mathfrak U=[K/(G^4\rtimes\underline{\mathbb Z})].
+\]
+ここでは射影枠での商を取る。定理\ref{thm:indexed-family-descent}の
+線型な族では直線束の情報も残り、以下の商への持上げの問題とは異なる。
+
+\begin{theorem}[同値の群oidと移動の障害類]\label{thm:geometric-stack}
+基底変更と両立する同値
+\[
+ \mathfrak I\simeq[K/G^4],\qquad
+ \mathfrak U_4\simeq[\mathfrak I/C_4],\qquad
+ \mathfrak U\simeq[\mathfrak I/\underline{\mathbb Z}]
+\]
+がある。後二式では第一の表示から作用を移す。
+$\mathfrak U(\mathbb C)$ は、標準型の圏を対象とし全ての同値関手の
+自然同型類を射とする群oidと同値である。
+起点を仮に選び、対応する安定束を $F$、最小周期を $p$ とすれば
+自己同値群には分裂する完全列
+\[
+ 1\longrightarrow\operatorname{Aut}(P,[F])
+ \longrightarrow\operatorname{Aut}(\mathcal C)/{\simeq}
+ \xrightarrow{\ c\ }p\mathbb Z\longrightarrow 0
+\]
+がある。ここで $c$ は $P_j\mapsto P_{j-c}$ とする移動量である。
+
+$\mathfrak U\to\mathfrak U_4$ は $4\underline{\mathbb Z}$ をバンドとする
+gerbeである。その類を $\xi$ とすると次が成り立つ。
+\begin{enumerate}
+\item 複素点 $x$ の慣性群を $J_x$ とすると、
+$BJ_x\to\mathfrak U_4$ 上で $\xi$ の位数は $4/p$ である。
+\item 各成分の任意の非空開部分上で $\xi$ の位数は4である。
+特にWalshの一般周期4の開部分では、どの複素点の慣性でも検出できない。
+\item 非空な任意の多重交叉でも、成分所属をちょうど指定した
+非空な53の部分のいずれでも、$\xi$ の位数は4である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}[射と合成]
+定理\ref{thm:steiner-involution}の構成で $P$ の位置を固定すると、
+$K\to\mathcal H(P)$ は残り三つの射影枠を取る $G^3$ 主束である。
+評価核による枠の復元も第二コホモロジーの小行列式の消去も
+$G$ と可換である。よって第一の同値を得る。半直積の商から残りが従い、
+一回転は定理\ref{thm:steiner-categories}の $\tau\nu$ を誘導する。
+
+複素点ではトーサーの自明化を取れる。$x$ から $y$ への射 $(g,c)$ は
+$x$ の位置 $j+c$ を $y$ の位置 $j$ に $g_j$ で移す。
+補題\ref{lem:all-isom-projective-four}により全同型はこのように
+四つの射影同型で指定される。定理\ref{thm:all-category-domains}と
+定理\ref{thm:steiner-categories}から同値関手をちょうど尽くす。
+二つの射を合成すれば後から作用する射の移動量だけ先の四つの添字を
+回してから合成する。これは半直積の積である。
+整数への射の核は安定束の射影安定群で、像は周期の定義から決まる。
+$p$ の逆像を一つ選べば分裂する。分裂を標準とはしていない。
+\end{proof}
+
+\begin{proof}[点での位数と交叉への制限]
+$C_4$ への射影から来る主束 $\mathfrak I\to\mathfrak U_4$ の類を $\alpha$ とする。
+半直積は巡回群に沿う引戻しなので
+\[
+   \mathfrak U\simeq\mathfrak U_4
+              \times_{BC_4}B\underline{\mathbb Z}.
+\]
+実際、二つの主束と誘導された $C_4$ 主束の同型があれば、
+その上のファイバー積が持上げを与える。
+従って $\xi=\delta\alpha$ はfppfコホモロジーで
+$0\to4\underline{\mathbb Z}\to\underline{\mathbb Z}\to C_4\to0$
+の境界である。整数へ持ち上げた遷移関数の三重交叉でのずれがこの類を表す。
+
+$J_x$ は有限型である。$BJ_x$ 上の整数のトーサーは一点で自明化した後、
+$J_x$ から整数への準同型で定まり、連結成分が有限個なので自明である。
+従ってここでは $\delta$ が単射であり、$\alpha$ の位数は
+$J_x\to C_4$ の像の位数 $4/p$ に等しい。
+定理\ref{thm:exact-support-periods}により指定外を除いた全ての非空な層で
+$p=1$ の点がある。これで第三の主張も得る。
+\end{proof}
+
+\begin{proof}[成分の開集合]
+任意の成分で非空開部分を取り、$K$ での逆像を被約にしてさらに滑らかな
+稠密開部分 $D$ に制限する。系\ref{cor:unmarked-component-support}により
+これは $G^4\rtimes C_4$ で保たれ、既約である。
+正規整スキーム $D$ 上で整数のトーサーは自明である。
+実際エタール局所で切断があり、生成点ではGalois群から整数への連続準同型が
+零だから切断を取れる。この切断は任意の連結なエタール自明化近傍で
+一定の整数により延びる。近傍は正規整であり、重なりの各成分も生成点を
+覆うから延長は一致する。ここでエタール局所自明性には、
+エタール群のfppfトーサーがエタール代数空間であることを使った。
+
+従って $[D/(G^4\rtimes C_4)]$ 上での整数のトーサーは
+$(G^4\rtimes C_4)\times D$ 上の局所定数の降下写像で決まる。
+各連結成分で定数なので $C_4$ から整数への準同型となり零である。
+一方 $\alpha$ はこの降下表示で $C_4$ の恒等写像に当たり、
+$D$ 上での自明化を変えても変わらない。従って $\delta\alpha$ は位数4となる。
+$\xi$ は元から4倍で消えるので、制限前の位数も4である。
+\end{proof}

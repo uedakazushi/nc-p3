@@ -663,3 +663,22 @@ PY
 ```
 
 `node_basis` は二次曲線の二点を根とする二次式の係数を未知数として、十本の割線を求める。`plane_equations` は四次式の座標、分岐六次式、反不変な六つの七次式、ノルム系に補う一つの十次式を返す。七次式のうち前の三本が六次式の倍数で、残りの三本は六次式を法として独立である。
+
+## 交叉の一周と起点の一移動
+
+[全十七成分の比較](../../sections/geometric_classification.tex)では二つの圏の種数十一の曲線、次数十の束、標準系の五次元部分空間を照合する。起点を付ければ[切断の空間](../../sections/geometric_families.tex)から[安定束の商](../../sections/geometric_stack.tex)への射は滑らかである。起点を動かすときには、整数移動、四回巡回、それぞれの自己同型を区別する。
+
+[二つの置換](../../sections/geometric_monodromy.tex)は各既約成分の枠付きの空間で自明となる被覆だけを扱う。`verify_higher_incidence.facets` の負を C、反転を B、Walsh を W と表す。B から C または W へ進むときだけ 1 を足し、逆向きでは引く。三重交叉での和は零であり、Q、B、C、Q の閉路での和は 1 である。
+
+```sh
+python3 computations/verify_geometric_monodromy.py
+python3 -m unittest discover -s tests -p test_geometric_monodromy.py
+PYTHONPATH=computations python3 - <<'PY'
+from verify_geometric_monodromy import cocycle, cover_counts, enumerate_covers
+print(cocycle())
+print(enumerate_covers(5))
+print(cover_counts(12))
+PY
+```
+
+境界行列の階数は 10 と 19 で、辺は 30 本。起点固定、四回巡回、整数移動の順に、次数五の連結被覆は 1, 1, 6 個である。次数五までは可換で推移的な置換対を全て取り、共役の軌道の大きさで割った。次数十二の 1, 7, 28 個は公式からの計算である。スタックへの降下と滑らかな切断での閉路は本文で証明する。
