@@ -911,6 +911,25 @@ PY
 
 符号を除く1,451,520通りで、指定した七巡回に保たれる巡回軌道は長さ1だけである。節点で分岐指数7のベクトルを鏡映すると非零の値が三種になる。最後の出力は一つの文字の台 `(0, 1, 2, 5)` と、七乗根の四点から得る `1792` である。
 
+### 滑らかな鉛筆での母数の対と商
+
+滑らかな場合も [分解できない鉛筆の母数の照合](../../sections/reflection_pencil_signs.tex) は、同型のあるとき全ての該当するグラフと高々可算個の対を除いて一致する。差が有限位数なら対の例外も有限となる。[母数直線の有限商](../../sections/reflection_pencil_line.tex) は周期曲線の商から構成できる。
+
+[七次元の微分](../../sections/reflection_pencil_period.tex) を保つ群のうち、二点差の部分系を動かす元があれば [七巡回で生成した群](../../sections/reflection_pencil_groups.tex) の三系列を調べる。[二つの小さい型](../../sections/reflection_pencil_small.tex) では八枚と六十四枚の被覆、残りは [Fano平面で添字付けた七本の軸](../../sections/reflection_pencil_axes.tex) からの四表現を使う。
+
+```sh
+python3 computations/reflection_pencil_groups.py
+python3 computations/reflection_pencil_signs.py
+python3 -m unittest discover -s tests -p test_reflection_pencil_groups.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pencil_signs import answers, defects
+table = defects()
+print(sum(table.values()), len(table), len(answers(sorted(table))))
+PY
+```
+
+正規化群での検査は三系列の480、360、60通りからそれぞれ2、3、1通りを残す。四表現では恒等以外の10,751元から21種の分岐寄与と三組の候補が出る。どれも種数の条件に反する。
+
 ### 交代群を含むときの指数による判定
 
 反対階数8の鉛筆の被約ファイバーに付属する二次式商の圏を [八点稿](../../papers/octads.tex) の `t:period`, `c:small` で比較する。[母数も重複も忘れた集合からの復元](../../sections/reflection_octad_inverse.tex) は、整な種数一曲線上でモノドロミーが $S_8$ または $A_8$ のときに使える。比較相手の曲線や群にはこの制限はない。[二捩れによる二類](../../sections/reflection_octad_torsion.tex) は、一般の鉛筆で差の位数が4以上の偶数なら、母数を揃えても全ての被約ファイバーで同じ曲面の圏を与える。
