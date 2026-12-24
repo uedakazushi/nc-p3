@@ -1,5 +1,7 @@
 # 十七成分と全点分類の証明を検査する順序
 
+[無標識のアーベル圏と幾何データ](geometric-categories.md)で圏からの標準対象の復元と各成分への適用域を確認する。
+
 [十六行列式の消滅位数](central-determinant-orders.md)では二整数への帰着と次数2752の式への接続を確認する。
 
 [Stafford表示の二捩れの印](stafford-elliptic-marks.md)で通常像と添字付き像、非零の印の全逆像、四平面族の一様開を確認する。

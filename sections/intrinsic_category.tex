@@ -1,0 +1,98 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{無標識のアーベル圏から標準対象を選ぶ条件}
+\label{sec:intrinsic-category}
+
+ここでは $\mathbb C$ 上で、構造層もシフトも指定しない共変な複素線型同値を扱う。
+$A$ を標準型の右NoetherianなAS正則 $\ZZ$-整域とする。
+すなわち各 $e_i A$ はNoetherianで、合成できる非零斉次元の積は非零とする。
+$\mathcal C=\qgr A$ は有限生成右加群の圏を有限次元対象で割ったアーベル圏である。
+この仮定は適用先ごとに確認する。
+
+別稿 \path{papers/elliptic-equivalences.tex} 第2節の
+\path{lem:duality}、\path{lem:monad} と \path{th:rigidity} を使う。
+剛性は二つの表示の標準対象が一斉移動で対応することを与える。
+以下では一つの圏で、候補の対象を他の表示から移すという前提を外す。
+
+$K_0(\mathcal C)$ 上で、Euler形式 $\chi$ により $T$ を
+$\chi(v,w)=-\chi(w,Tv)$ と定める。$T$ は可逆である。
+対象 $Y$ の階数は次式で定める非負の数とする。
+\[
+             r(Y)^2=\frac6{4^3}[n^3]\chi(Y,T^{-n}Y).
+\]
+また $F_0,F_1,\ldots$ を、全ての $n\ge0$ と全ての対象 $M$ について
+\[
+        \dim\operatorname{Ext}^1(F_{n+1},M)
+               =\dim\operatorname{Ext}^2(M,F_n)
+\]
+を満たす任意の列とする。列の間の射も、列を動かす自己同値も指定しない。
+
+\begin{theorem}[標準対象の内在的な判定]\label{thm:intrinsic-standard-objects}
+次の三条件を全て満たす対象の同型類は、ちょうど $P_i=\pi e_i A$ の同型類である。
+\begin{enumerate}
+\item $r(Y)=1$ で、階数零の非零部分対象を持たない。
+\item $\chi(Y,Y)=1$ である。
+\item 上の任意の列に対し $n\gg0$ で $\operatorname{Ext}^1(F_n,Y)=0$ となる。
+開始番号は列に依存してよい。
+\end{enumerate}
+従ってこれらの対象を非零射の存在で並べれば、順序集合として起点のない
+$\ZZ$ が戻る。各対象から次に小さい対象への射を矢にし、合成を取れば
+$\ZZ$-代数が一斉移動と添字保持同型を除いて戻る。
+\end{theorem}
+\begin{proof}
+$P_i$ を使って性質を確認する。$\mathcal O(a)=P_{-a}$ と書く。
+連続四対象は $K_0$ の基底で、Euler形式は
+$\chi(\mathcal O(a),\mathcal O(b))=\binom{b-a+3}3$ である。
+これは自由解消による生成と別稿の双対性による。従って形式は単模で、
+$T[P_i]=[P_{i+4}]$ となる。$[Y]=\sum m_a[\mathcal O(a)]$ とすると
+$r(Y)=\sum m_a$、$d(Y)=\sum a m_a$ はHilbert多項式の上二係数から決まる。
+実際、三次の係数が $r/6$、二次の係数が $r+d/2$ である。
+階数は非負整数で、零なら $d\ge0$ である。
+$P_i$ の非零部分対象は高い切断で非零斉次元を含み、整域性で
+その右倍が自由だから階数一である。さらに $n>0$ で
+\[
+ \dim\operatorname{Ext}^1(F_n,P_i)
+ =\dim\operatorname{Ext}^2(P_i,F_{n-1})
+ =\dim\operatorname{Ext}^1(F_{n-1},P_{i+4}).
+\]
+反復すれば左辺は $\dim\operatorname{Ext}^2(P_{i+4n-4},F_0)$ となり、
+別稿の \path{lem:duality} によって十分先で零となる。
+
+逆に第三条件に $F_n=P_{j-4n}$ を $0\le j<4$ で用いる。
+これが許されることも同じ双対性による。大きい正の添字での消滅と合わせて
+$\bigoplus_j\operatorname{Ext}^1(P_j,Y)$ は有限次元である。
+これで別稿のモナドの証明を適用できる理由を記す。
+この空間の斉次基底を拡大類として
+$0\to Y\to Q\to W\to0$ を作る。$W$ は標準対象の有限和であり、
+全ての $j$ で $\operatorname{Ext}^1(P_j,Q)=0$ となる。
+第一条件により非零射 $\mathcal O(a)\to Y$ は単射で、
+余核の次数から $a\le d(Y)$ となる。
+従って $Q$ の全切断は下に有界で、高い部分では代表加群に一致するから有限生成である。
+その極小自由解消を圏へ移すと各段で全切断の列が完全になる。
+各正段の核では $P_j$ からの第一、第二Extが消える。解消長が2以上なら、
+最後の短完全列は第二Extの消滅と双対性で分裂し、全切断に戻して極小性に反する。
+よって標準対象の有限和 $U,V$ と $K$ を用いて
+\[
+          0\to U\to K\to Y\to0,\qquad
+          0\to K\to V\to W\to0
+\]
+を得る。$K$ は $V\to Q$ での $Y$ の逆像である。
+
+$V$ の各直和因子の次数の多重集合を $B$、$U,W$ のそれらに
+$d(Y)$ を一つ足したものを $\Lambda$ とする。個数と総和は等しい。
+$V$ の上位 $s$ 項を $0\subset U\subset K\subset V$ で切り、
+さらに $U,W$ の直和因子で切ると、非零な商はそれぞれ階数一で次数は
+該当する因子または $Y$ の次数以下である。従って $B$ の上位 $s$ 項の和は
+$\Lambda$ の上位 $s$ 項の和以下となる。一方、Euler式により
+\[
+    1=\chi(Y,Y)
+      =1+2\left(\sum_{b\in B}b^2-\sum_{a\in\Lambda}a^2\right).
+\]
+厳密凸性による優越順序の等号条件から $B=\Lambda$ である。
+従って $V\simeq U\oplus W\oplus\mathcal O(d(Y))$ であり、
+上の二列に $\operatorname{Hom}(\mathcal O(d(Y)),-)$ を用いれば $Y$ への非零射がある。
+単射で余核のHilbert多項式が零だから同型である。
+
+最後に $P_i\le P_j$ を $\operatorname{Hom}(P_j,P_i)\ne0$ と定めると、
+この射空間が $A_{ij}$ であることから結論が従う。
+これは圏から復元する条件であり、全ての列を走らせる有限算法を主張しない。
+\end{proof}
