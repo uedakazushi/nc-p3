@@ -714,6 +714,23 @@ for b in [(1,1,1,1,1), (1,2,3,5,7), (1,1,2,3,5)]:
 PY
 ```
 
+## 数値類からの反転の復元と抽象曲面を固定した個数
+
+* 滑らかなEnriques曲面の [標準被覆の反不変部分](../../sections/reflection_reye_period.tex) で、全てとの交叉が偶数の平方負四の代数的な類を取り、数値格子の法二の集合に移す。[平方十の豊富な数値類](../../sections/reflection_reye_numerical.tex) がこの集合に入り、正の等方類の次数が3以上なら、[四次曲面への二射](../../sections/reflection_reye_quartic.tex) が得られる。[二つのコホモロジーの消滅](../../sections/reflection_reye_vanishing.tex) と [対角を避ける完全交叉](../../sections/reflection_reye_bilinear.tex) から [圏へ戻す](../../sections/reflection_reye_inverse.tex)。切断の階数の仮定は不要である。
+* [次数三の十個の等方類](../../sections/reflection_reye_frames.tex) が法二の基底を与える。二つの和が上の集合に入るものを除き、[反不変部分のHodge等長群](../../sections/reflection_reye_glue.tex) で割れば、[固定した曲面に対応する全ての圏](../../sections/reflection_reye_fibers.tex) が得られる。[被覆のPicard数が11](../../sections/reflection_reye_count.tex) でこの集合が空でなければ13,056類である。[十個の等方類](../../sections/reflection_reye_nodes.tex) に対応する節点の二平面は、それぞれ合同上に同じ数値類の平面三次曲線を切る。
+* [検算](../../computations/reflection_reye_frames.py) は交叉数の候補、Hilbert多項式、全496個の剰余類の持上げを確認し、十個の和を固定して順序を忘れた基底を生成する。下の例では標準基底と六文字に関するトランスベクションの像で、第二の直交する剰余類が障害になるかを調べる。最後の行は三つの剰余類がある場合の入射する節点の添字を二進法で表す。
+
+```sh
+python3 computations/reflection_reye_frames.py
+python3 -m unittest discover -s tests -p 'test_reflection_reye_frames.py'
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_reye_frames import STANDARD, U, forbidden, lines, transform
+for frame in [STANDARD, transform(STANDARD, 63)]:
+    print(65 in forbidden(frame))
+print([format(a, '010b') for a in lines(STANDARD, {U, 7, U ^ 7})])
+PY
+```
+
 ## 反転の行列式四次、二次同種写像と線織面
 
 [四次曲面の全条件](../../sections/reflection_quartic_image.tex)から
