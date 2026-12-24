@@ -363,6 +363,140 @@ def digon_tangent():
     assert s.cancel(det+8*(D-1)**6/D**5) == 0
 
 
+def infinity_node():
+    """The tangent-three node, including the two exceptional parameter values."""
+    from verify_nodal_quartic_orbits import cut
+    a,M = s.symbols("a M")
+    D = a**2
+    C = cut(0,D/2,-a/2,D*M,D)
+    Y = s.Matrix(16,16,lambda i,j:C[4*(j%4)+i//4,4*(i%4)+j//4])
+    rows = [
+        {1:1,4:-1,14:D-1},
+        {2:1,5:-1-1/a,8:1/a,15:-1-a,7:M,13:M/a,10:-(1+1/a)*M},
+        {3:1,9:1/D-1,12:-1/D},
+        {7:1,13:-1/a,10:1/a-1},
+        {6:1,9:-1}, {11:1,14:-1}]
+    E = s.Matrix(6,16,lambda i,j: rows[i].get(j,0))
+    J = [1,2,3,7,6,11]
+    F = E.copy()
+    for i,j in product(range(6),range(16)):
+        if E[i,j]:
+            k = sum(divmod(j,4))-sum(divmod(J[i],4))
+            assert k%2 == 0
+            F[i,j] *= a**(k//2)
+    for V,X,e in ((E,C,16),(F,Y,6)):
+        assert V[:,J].det() == 1
+        assert s.cancel(X[J,J].det(method="domain-ge")+a**e/64) == 0
+        assert (X-V.T*V[:,J].T.inv()*X[J,:]).applyfunc(s.cancel).is_zero_matrix
+    triple = s.kronecker_product(E,s.eye(4)).col_join(s.kronecker_product(s.eye(4),F))
+    for parity,det in enumerate([a**(-4),(a+1)/a]):
+        cols = [j for j in range(64) if (j%4+(j//4)%4+j//16)%2 == parity]
+        A = triple[:,cols]
+        A = A[[j for j in range(48) if not A[j,:].is_zero_matrix],:]
+        assert A.shape == (24,32)
+        B = A.subs({a:2,M:3})
+        r,c = B.T.rref()[1],B.rref()[1]
+        assert len(r) == len(c) == 22
+        assert s.cancel(A.extract(r,c).det(method="domain-ge")-det) == 0
+    print("infinite slope: two principal minors and both triple minors: OK")
+
+
+def cycle_cut():
+    """Start from the nodal formula, take the two weighted limits as in the paper."""
+    from verify_nodal_quartic_orbits import cut
+    from itertools import permutations
+    q,u,v,t = s.symbols("q u v t",nonzero=True)
+    D = q**4
+    b,c = -u*q**5/t**2,-v*q**3/t**2
+    X = cut(1,b,c,b*b/D-c*c,D)
+    words = list(product(range(4),repeat=4))
+    J = [1,2,3,8,6,11]
+    T = {}
+    for w,z in zip(words,X.flat()):
+        weight = sum((0,1,2,1)[i] for i in w)
+        if weight < 4:
+            assert not z
+        if weight != 4:
+            continue
+        z = s.cancel(-q**(4-sum(j*i for j,i in enumerate(w)))*z*t**sum(i%2 for i in w))
+        assert not s.denom(z).has(t)
+        if z.subs(t,0):
+            T[w] = s.factor(z.subs(t,0))
+    extra = {(0,2,0,2):-1,(2,0,2,0):1,(1,3,1,3):v*v-u*u,(3,1,3,1):u*u-v*v}
+    assert set(T) == set(permutations(range(4))) | set(extra)
+    for w,g in extra.items():
+        assert s.cancel(T[w]-g) == 0
+    for w in permutations(range(4)):
+        assert any(s.cancel(T[w]/z) in (1,-1) for z in
+                   [p*q**i for p in (u,v) for i in range(-8,9)])
+    for j in range(4):
+        M = s.Matrix(16,16,[T.get(w[4-j:]+w[:4-j],0) for w in words])
+        assert s.cancel(M[J,J].det(method="domain-ge")-(-1)**(j+1)*u*u*v*v/q**2) == 0
+        m,n = (v,u) if j%2 else (u,v)
+        f = -1 if j == 3 else 1
+        rows = [{1:f,4:-q},{2:1,7:-f*m,13:-f*n},{3:f,12:-1/q},
+                {8:1,7:-f*n,13:-f*m},{9:f,6:-1/q},{11:f,14:-q}]
+        A = s.Matrix(6,16,lambda i,k:rows[i].get(k,0))
+        assert (M-A.T*A[:,J].T.inv()*M[J,:]).applyfunc(s.cancel).is_zero_matrix
+    from verify_split_repeated_surface import surface
+    f,g,i = (t*t-1)/(2*t),(t*t+1)/(2*t),s.I
+    R = surface(t,-i/q**2)
+    Xp = s.Matrix([[1/f,i*g/f**2,-i*t*g/(q*f**3),-i*t*g/(q**2*f**3)],
+                   [-i*q*f**2/g,i*q**2*f,i,1],
+                   [i*f/(t*g),i/t,-i*q,1],[-i*f/(q*g),1,1,1]])
+    assert set(R) == set(T)
+    for w in R:
+        scalar = s.prod(Xp[j,k] for j,k in enumerate(w))
+        assert s.cancel(R[w]*scalar-T[w].subs({u:1,v:i/f})) == 0
+    print("weighted cycle: 28 coefficients, four cuts and relations: OK")
+
+
+def boundary_fibers():
+    """Support orbits, the torus invariants and the nodal and quantum charts."""
+    def orbits(V,gens):
+        todo = set(V)
+        reps = []
+        while todo:
+            r = min(todo)
+            reps.append(r)
+            frontier = [r]
+            while frontier:
+                p = frontier.pop()
+                if p in todo:
+                    todo.remove(p)
+                    frontier.extend(g(*p) for g in gens)
+        return reps
+    axes = list(product([-1,0,1],repeat=2))
+    neg = lambda a,b:(-a,-b)
+    rot = lambda a,b:(-b,a)
+    swap = lambda a,b:(b,a)
+    assert [len(orbits(axes,g)) for g in ((neg,),(rot,),(neg,swap),(rot,swap))] == [5,3,4,3]
+    def reverse(a):
+        return (a&1)*4+(a&2)+(a>>2)
+    both = lambda a,b:(reverse(a),reverse(b))
+    supp = [(a,b) for a,b in product(range(8),repeat=2)
+            if a in (0,1,4) or b in (0,1,4)]
+    assert len(supp) == 39
+    for g,num,full in [((both,),23,4),((both,swap),13,2)]:
+        reps = orbits(supp,g)
+        assert len(reps) == num and sum(7 in p for p in reps) == full
+    A,B,C,H,l,n,d,k = s.symbols("A B C H l n d k")
+    U,V = A*B,C*H
+    Q = U*V
+    x,y,z = d*U*n**2,V*l**2/d,l**2*n**2
+    assert s.expand(x*y-Q*z) == 0
+    L = 1/(z-1-k*(x-y))
+    R,S,Z = L*(x-y),L*(1+z),L*(x+y)
+    assert s.cancel(Z**2-R**2-Q*(S**2-(1+k*R)**2)) == 0
+    b0,b1,b2,b3 = s.symbols("b:4")
+    tau = b1*b3/(b0*b2)
+    weights = {A:b1**2/(b0*b2), B:b3**2/(b0*b2), C:b2**2/(b1*b3),
+               H:b0**2/(b1*b3), l:tau, n:1/tau}
+    for m in [U*n**2,V*l**2,n*l,Q]:
+        assert s.cancel(m.subs(weights)-1) == 0
+    print("cycle and quantum fibers: 5/3/4/3; 19+4 and 11+2; both charts: OK")
+
+
 def isolated():
     z = frame.z
     E = frame.evaluation().subs(frame.sample).applyfunc(s.expand)
@@ -386,6 +520,9 @@ if __name__ == "__main__":
     tate_frame()
     relative_surface()
     digon_tangent()
+    infinity_node()
+    cycle_cut()
+    boundary_fibers()
     isolated()
     for side in (False, True):
         graph(side)
