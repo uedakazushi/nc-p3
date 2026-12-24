@@ -1261,6 +1261,23 @@ PY
 
 交叉表だけから百五通りの表示の独立性と単模基底を検算する。零組から六組の例で共線条件の微分の階数と、各中心で射影を比較する一次方程式の解空間を求める。最後は七点も中心も同じ二次曲線上に置いた対照例で、解空間が二次元になる。
 
+## 一つの有標楕円曲線を共有する七点の圏
+
+[曲面を一つ固定](../../sections/crossratio_incidence.tex) すれば整な算術種数1の軌跡は反標準系。軌跡を固定すれば、番号付き曲面は三次への埋込みで決まり、除く点は滑らかな場合に28、節点で14、尖点で7である。
+
+滑らかな場合に七点の配置空間で [全ての曲面の合併を閉じる](../../sections/crossratio_threefold.tex) と、この軌跡に沿って三重の [ただ一つの反標準因子](../../sections/crossratio_anticanonical.tex) が得られる。横断切断の [例外曲線](../../sections/crossratio_exceptional.tex) は自己交叉数が $-3$ の平面三次である。特異点集合から有標楕円曲線を戻し、[解消のAlbanese写像のファイバー](../../sections/crossratio_albanese.tex) を一つ指定して圏に戻る。
+
+```sh
+python3 computations/crossratio_threefold.py
+python3 -m unittest discover -s tests -p test_crossratio_threefold.py
+PYTHONPATH=computations python3 - <<'PY'
+from crossratio_threefold import marks, normal_matrix, pt
+print(marks, normal_matrix()[:, 2]/normal_matrix()[0, 2], pt(marks[2]))
+PY
+```
+
+$y^2=x^3-2$ 上の点 $(3,5)$ の整数倍を使う。最初の六点の和は三倍、七点の和は零。次数3の二つの鉛筆が六点で補間でき、七点目で区別できる。次数2の射を $x$ として、七点での値から四次元の接方向を除き、極の位置を動かした法方向と平面三次の座標の外積を曲線上で検算する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
