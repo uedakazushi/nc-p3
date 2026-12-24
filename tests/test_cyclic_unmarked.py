@@ -40,5 +40,13 @@ class CyclicFieldTests(unittest.TestCase):
         self.assertEqual(cy.models(16)['group'], 'S5')
         self.assertEqual(cy.models(2)['group'], 'F20')
 
+    def test_exceptions(self):
+        for s in (16, Rational(-16, 9)):
+            check.exceptional(s)
+        for s in (11, 1, 0, 16.0):
+            with self.assertRaises(ValueError):
+                cy.exceptional_models(s)
+        self.assertNotIn('extra', cy.models(2))
+
     def test_model(self):
         check.compare(4, 2)

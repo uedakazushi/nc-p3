@@ -195,6 +195,37 @@ def rational_shifts(s):
     return [_act(r, m**(-j)) for j in range(4)]
 
 
+def _exceptional_frame(s):
+    """Return R, a transposition and a disjoint three-cycle in rational coordinates."""
+    if s == 16:
+        e = eye(16)
+        # On sum y_i=0 the four quadrics are y_i^2-y_4^2 with y_4=-sum_{i<4} y_i.
+        row = Matrix(1, 16, list(eye(4)))
+        r = Matrix.vstack(*[
+            e[4*i+j, :]+e[4*j+i, :]-2*row/3
+            for i in range(4) for j in range(i+1, 4)])
+        x = eye(4)[[1, 0, 2, 3], :]
+        w = Matrix.vstack(eye(4)[[0, 1, 3], :], -Matrix.ones(1, 4))
+    elif s == Rational(-16, 9):
+        # Free entries in order 01, 03, 11, 12, 13, 33.
+        a, b, c, d, f, h = (eye(6)[i, :] for i in range(6))
+        g = 3*f+3*(c-h)/2
+        j = -2*(b+d)
+        r = Matrix.vstack(3*c, a, g, b, a, c, d, f, g, d, 6*c-3*h, j, b, f, j, h).T
+        delta = Matrix([[0, -3], [1, 0]])
+        x = diag(delta, delta)
+        w = diag(eye(2), (delta-eye(2))/2)
+    else:
+        raise ValueError('Expected 16 or -16/9')
+    return r, x, w
+
+
+def exceptional_models(s):
+    """The three additional rational representatives for either symmetric group."""
+    r, x, w = _exceptional_frame(_parameter(s))
+    return {key: _act(r, g.inv()) for key, g in [('2', x), ('3', w), ('3,2', x*w)]}
+
+
 def _symmetric_rows(lam):
     """Write the four coefficients of the conjugate quadrics in the basis 1,z,z^2,z^3."""
     ij = list(combinations_with_replacement(range(4), 2))
@@ -253,7 +284,7 @@ def _record(q, degree, d):
 
 
 def models(s):
-    """The four multiplier models and one translation, in the rational cyclic frame."""
+    """Represent all geometric classes over fields of least degree."""
     s = _parameter(s)
     cert = norm_element(s)
     f, r = _model(s, cert)
@@ -264,9 +295,16 @@ def models(s):
              rows=[[_record(q, degree, d) for q in row] for row in r.tolist()])
     if cert is not None:
         t['norm_witness'] = [_record(cert[1].coeff(Z, i), degree, d) for i in range(4)]
-    shifts = [[[str(c) for c in row] for row in m.tolist()] for m in rational_shifts(s)]
+
+    def encode(m):
+        return [[str(c) for c in row] for row in m.tolist()]
+
+    shifts = [encode(m) for m in rational_shifts(s)]
     group = 'S5' if s in (16, Rational(-16, 9)) else 'F20'
-    return dict(parameter=str(s), group=group, shifts=shifts, translation=t)
+    data = dict(parameter=str(s), group=group, shifts=shifts, translation=t)
+    if group == 'S5':
+        data['extra'] = {key: encode(m) for key, m in exceptional_models(s).items()}
+    return data
 
 
 def main():
