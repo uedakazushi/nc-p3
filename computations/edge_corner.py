@@ -120,4 +120,11 @@ def compare(source, target, field, left, right):
             g = [ONE if i == p[j] else ZERO for i, j in PAIRS]
             if partner(g, forms, field) is not None:
                 return True
+        # Scalar partial traces give no restriction. The diagonal torus
+        # often contains a geometric solution with no rational representative.
+        # The two restricted ideals can only certify a positive answer.
+        diagonal = [[ONE if i == j == k else ZERO for i, j in PAIRS] for k in range(4)]
+        for x, y in ((diagonal, right), (left, diagonal)):
+            if _eliminate(field, _binary_equations(field, forms, x, y), x, y):
+                return True
     return _eliminate(field, _binary_equations(field, forms, left, right), left, right)

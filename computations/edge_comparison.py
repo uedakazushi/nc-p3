@@ -1,6 +1,7 @@
 """Geometric indexed comparison and minimum period from rational edges alone.
 
 One input asks for the period. Two inputs ask for isomorphism without a shift.
+Use --up-to-shift with two inputs to list all matching target offsets modulo four.
 Each input is a JSON object with a six by sixteen array named rows. An edge
 must admit AS completion. Point fields need not agree, even up to isomorphism.
 """
@@ -158,6 +159,44 @@ class Edge:
                 return bool(data.count)
         return compare(self.inner, other.inner, RATIONAL, *spaces)
 
+    def _matches_offset(self, other, shift):
+        # The left edge and both its intertwining matrices have descended to QQ.
+        # Only the target needs an outer frame, even for the opposite edge.
+        if not all(self.signature(i) == other.signature((i+shift) % 4) for i in I):
+            return False
+        field = other.field
+        target = other.edges[(1+shift) % 4]
+        if partner(ID, constraints(self.inner, target, field), field) is not None:
+            return True
+        spaces = [_intertwiners(self.matrices(i), other.matrices((i+shift) % 4), field)
+                  for i in (1, 2)]
+        if field.degree == 1 and min(map(len, spaces)) > 1:
+            data = spectrum(self.inner, target, *spaces, field)
+            if data is not None:
+                return bool(data.count)
+        return compare(self.inner, target, field, *spaces)
+
+    def _offsets(self, other, indexed):
+        # Reversing source and target negates all offsets. Work in the
+        # smaller field, keeping the original orientation in the result.
+        if self.degree < other.degree:
+            return sorted(-j % 4 for j in other._offsets(self, indexed))
+        if indexed:
+            return list(range(0, 4, other.minimum_period()))
+        if self.finite != other.finite or self.dimension != other.dimension:
+            return []
+        # A nonempty answer is one coset. With zero already excluded, an
+        # even offset excludes both odd offsets, and conversely.
+        if self._matches_offset(other, 1):
+            return [1, 3] if self._matches_offset(other, 3) else [1]
+        if self._matches_offset(other, 2):
+            return [2]
+        return [3] if self._matches_offset(other, 3) else []
+
+    def matching_shifts(self, other):
+        """Sorted j in {0,1,2,3} with source[i] isomorphic to target[i+j]."""
+        return self._offsets(other, self.isomorphic(other))
+
     def _fixed_frame(self, shift):
         return any(partner(ID, constraints(self.edges[i], self.edges[(i+shift) % 4],
                                             self.field), self.field) is not None for i in I)
@@ -181,10 +220,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('target', type=Path, nargs='?')
+    parser.add_argument('--up-to-shift', action='store_true',
+                        help='list the target offsets modulo four giving an indexed isomorphism')
     parser.add_argument('--maps', action='store_true',
-                        help='also enumerate all projective maps when the stabilizer is finite')
+                        help='enumerate the unshifted projective maps when the stabilizer is finite')
     parser.add_argument('--exact', action='store_true', help='disable residue trials in AS recognition')
     args = parser.parse_args()
+    if args.up_to_shift and not args.target:
+        parser.error('--up-to-shift requires two input edges')
     try:
         source = Edge(load_rows(args.source), use_places=not args.exact)
         if args.target:
@@ -195,6 +238,9 @@ def main():
             else:
                 same = source.isomorphic(target)
             result = dict(indexed_isomorphic=same, completion_degrees=[source.degree, target.degree])
+            if args.up_to_shift:
+                offsets = source._offsets(target, same)
+                result.update(matching_shifts=offsets, isomorphic_up_to_shift=bool(offsets))
         else:
             result = dict(minimum_period=source.minimum_period(), completion_degree=source.degree)
             maps = source.projective_maps(source) if args.maps else None
