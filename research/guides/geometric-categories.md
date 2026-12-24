@@ -1225,6 +1225,23 @@ PY
 
 五点、六点の制約の階数と七点への両立を確認する。楕円曲線内の巡回部分群を使い、七、八、十二点での同時衝突と八点で二十八の合流点が全て異なる場合の両方を検算する。
 
+## 動く射影中心と平面七点
+
+正規化が有理で全複比が次数2のときは、[平面の点と直線](../../sections/crossratio_plane.tex) が戻る。全ての点が二次曲線に載ると [像は節点または尖点を持つ](../../sections/crossratio_singular.tex)。[整な平面三次からの構成](../../sections/crossratio_cubic.tex) がこれら二つの退化も含む。[Hilbertスキームの二つの開部分](../../sections/crossratio_integral.tex) は滑らかである。
+
+七点のときは三点の衝突も許し、一部の四点への次数が1になる。境界への交叉数と六点に忘れる七つの射の条件で [被約七点と補助直線](../../sections/crossratio_seven.tex) を認識できる。[圏への全射のファイバー](../../sections/crossratio_seven_category.tex) は直線の選択を自己同型で割ったものである。
+
+```sh
+python3 computations/crossratio_plane.py
+python3 -m unittest discover -s tests -p test_crossratio_plane.py
+PYTHONPATH=computations python3 - <<'PY'
+from crossratio_plane import conic_projection
+print(conic_projection(), conic_projection(True))
+PY
+```
+
+三点直線が零本から六本までの例を平面の圏の逆構成に通し、四点への三十五の射で固定因子を除いた次数を計算する。節点では二枝の微分、尖点では二次と三次の係数を二つの複比から取り、行列式が消えないことを確認する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
