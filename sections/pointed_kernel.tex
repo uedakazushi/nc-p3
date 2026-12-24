@@ -1,0 +1,101 @@
+% !TeX root = ../papers/nc-p3.tex
+\section{Poisson階数と補間の層、七次と中央の圏}
+\label{sec:pointed-kernel}
+
+定理\ref{thm:pointed-elliptic}の滑らかな場合を考える。
+$E,\omega,p_i$ から定まるPoisson構造を $\pi$ と書く。
+配置の文字は $1,\ldots,n$ に戻し、式\eqref{eq:interpolation-flags}の
+束 $F_y$ と $P=\sum p_i$ を使う。
+補間を定めるこの束が、Poisson構造の核も支配する。
+
+\subsection{留数と余接空間}
+\label{sec:pointed-residue}
+
+$V=\mathbb C^2$ とし、配置の代表を直線 $\lambda_i\subset V$ で書く。
+$\mathfrak b_i$ を $\mathfrak{sl}(V)$ の中で $\lambda_i$ を保つ部分代数、
+$\mathfrak n_i$ を $\lambda_i$ を零に送り像が $\lambda_i$ の中にある部分空間とする。
+跡の対により後者は前者の直交補である。従って
+\[
+ T_y G_n=\left(\bigoplus_i\mathfrak{sl}(V)/\mathfrak b_i\right)
+                    \big/\mathfrak{sl}(V),\qquad
+ T_y^*G_n=\{(r_i)\mid r_i\in\mathfrak n_i,\ \sum r_i=0\}.
+\]
+
+\begin{theorem}[核のLie代数と束の変形]\label{thm:pointed-kernel}
+$F=F_y$ と置く。跡零自己準同型を $V$ の有理自己準同型で表すと、
+留数により自然な同型
+\begin{equation}\label{eq:pointed-kernel}
+ H^0(E,\operatorname{End}_0 F)
+    \ \xrightarrow{\ \sim\ }\ \ker(\pi^\sharp_y:T_y^*G_n\to T_yG_n),\quad
+                  A\longmapsto(\operatorname{Res}_{p_i} A\omega)_i
+\end{equation}
+が得られる。ここで $\pi^\sharp(\alpha)=\pi(\alpha,-)$ とする。
+配置から束への微分
+\[
+       T_y G_n\longrightarrow H^1(E,\operatorname{End}_0 F)
+\]
+は全射で、核は $\operatorname{im}\pi^\sharp_y$ である。
+また $\alpha,\beta\in\ker\pi^\sharp_y$ に対し、
+$\pi(\alpha,\beta)$ の $y$ での微分は、
+式\eqref{eq:pointed-kernel}で対応する自己準同型の交換子の留数の負に等しい。
+ここでは $\alpha,\beta$ を任意に局所的に延ばしてよい。
+\end{theorem}
+\begin{proof}[核]
+$r=(r_i)\in T_y^*G_n$ に対し、単純極だけを許し留数が $r_i$ である
+跡零の $A\omega$ を取る。定数行列の自由を除き
+\[
+                   A(u)=\sum_j r_j\zeta_\Lambda(u-v_j)
+\]
+で与えられる。留数和が零なので楕円関数となる。
+各 $p_i$ で $\omega$ を積分した局所変数を使い、
+$A$ のLaurent展開の定数項を $A_i$ とする。
+$\pi^\sharp(r)$ は $(A_i\bmod\mathfrak b_i)_i$ の類である。
+実際、$\lambda_i$ の生成元を $(1,z_i)^{\mathsf t}$ とすると、
+$dz_j$ に対応する冪零行列は $(1,z_j)^{\mathsf t}(-z_j,1)$ であり、
+第 $i$ 番での作用の微分は $-(z_i-z_j)^2$ である。
+よって式\eqref{eq:pointed-zeta}と一致する。
+
+この類が零なら、定数行列を引いて全ての $A_i$ を
+$\mathfrak b_i$ に入れることができる。
+少なくとも三つの直線があるからその調整は一意である。
+局所変数 $t$ で $F$ の基底を $e_1,t e_2$ とし、$e_1$ が $\lambda_i$ を張るとする。
+このとき $A$ が $F$ を保つ条件は元の基底で
+\[
+                  A\in\begin{pmatrix}
+                   \mathcal O&t^{-1}\mathcal O\\
+                   t\mathcal O&\mathcal O
+                  \end{pmatrix}
+\]
+となることであり、留数と定数項の二条件にほかならない。
+これで核の同型を得る。
+\end{proof}
+\begin{proof}[変形と交換子]
+各 $\lambda_i$ を $1+\epsilon h_i$ で動かす。
+$F$ の遷移関数の変形は、穿孔近傍で $h_i$ を使ったČech類で表せる。
+実際、点の近くでこの行列を用いて二つの格子を同一視し、
+その外で恒等を使えばよい。
+Serre双対で $A\omega$ と組にすると、符号の約束を除き
+$\sum_i\operatorname{tr}(h_i r_i)$ となる。
+従って微分の双対は式\eqref{eq:pointed-kernel}であり、
+全射性と像方向の主張が従う。
+
+次に $\alpha=(r_i),\beta=(s_i)$ に対応する行列を $A,B$ とする。
+$\pi(\alpha,\beta)=\sum_i\operatorname{tr}(s_i A_i)$ を微分する。
+ゼータ関数の奇性により、$\dot A_i$ を含む項は
+$-\sum_i\operatorname{tr}(\dot r_i B_i)$ に等しい。
+留数和が恒等的に零なので、定数行列の選択にはよらない。
+$\dot r_i-[h_i,r_i]$ は $\mathfrak n_i$ にあり、$B_i$ との跡が零である。
+$s_i$ についても同様で、微分は
+\[
+ \begin{split}
+   \sum_i\operatorname{tr}\bigl([h_i,s_i]A_i-[h_i,r_i]B_i\bigr)
+       =-\sum_i\operatorname{tr}\bigl(h_i([A_i,s_i]+[r_i,B_i])\bigr)
+ \end{split}
+\]
+となる。右の括弧は $[A,B]\omega$ の留数である。
+\end{proof}
+
+\input{../sections/pointed_rank}
+\input{../sections/pointed_leaves}
+\input{../sections/pointed_casimir}
+\input{../sections/pointed_categories}

@@ -1313,6 +1313,23 @@ PY
 
 三文字の平方から二文字の係数を解き、横座標が同じ二点を含む七点、八点、十二点で有標曲線を復元する。三対の交代差の核の次元、原点や切る位置への独立性、節点・尖点・零構造とJacobi恒等式を外れた例を検査する。
 
+## 配置空間のPoisson階数と圏
+
+滑らかな楕円曲線の場合は [Poisson構造の核](../../sections/pointed_kernel.tex) が補間の束の跡零自己準同型である。[階数表](../../sections/pointed_rank.tex) から零スキームが元の楕円曲線の軌跡そのものとなり、[シンプレクティック葉](../../sections/pointed_leaves.tex) は補間の束の同型類を固定した部分の連結成分である。
+
+[最高外積](../../sections/pointed_casimir.tex) は奇数では反標準因子、偶数では鉛筆の微分を与える。零曲線の余法束への作用から正則微分の倍率まで復元する。[七次と中央への逆構成](../../sections/pointed_categories.tex) では、中央の微分はPoisson構造の直線上の線型汎関数となる。二点の一致する有限個の位置だけでこの直線は一意に決まる。
+
+```sh
+python3 computations/pointed_kernel.py
+python3 -m unittest discover -s tests -p test_pointed_kernel.py
+PYTHONPATH=computations python3 - <<'PY'
+from pointed_kernel import rigidity
+print(rigidity(12))
+PY
+```
+
+同時に何対も一致する有標曲線の零点で、商を取る前の双ベクトルと余接空間の制約の両方を微分する。七点、八点、十二点で倍率と符号を検査し、八点と十二点で行列式の比がCasimir関数であることを確認する。最後は五十五個の係数に対する有限個の零条件の階数が五十四になる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
