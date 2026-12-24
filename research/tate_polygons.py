@@ -1,4 +1,4 @@
-"""Tate s-torsion cusp (nc-p3 v1.7). Run with Python 3 and SymPy."""
+"""Tate s-torsion cusp (nc-p3 v1.8). Run with Python 3 and SymPy."""
 assert __debug__, "Run without -O for exact checks."
 from itertools import permutations, product
 import sympy as S
@@ -374,3 +374,94 @@ def good_collision():
 
 polygon_normal_coordinate()
 good_collision()
+
+
+def marked_pencil():
+    """Equations of the marked pencil, the two thick planes and the germ at o."""
+    A,B,r,s,a,c = S.symbols("A B r s a c")
+    psi = B/(A**2-4*B)
+    z = (A+2*S.sqrt(B))/(A-2*S.sqrt(B))
+    assert S.cancel((1-z)**2/(16*z)-psi)==0
+    j = 256*(1+c)**3/c**2
+    assert S.cancel(j.subs(c,psi)-256*(A**2-3*B)**3/(B**2*(A**2-4*B)))==0
+    assert S.cancel(j-(16/c+16)**3/(16/c))==0
+    assert S.cancel((j-1728)*c**2-64*(c-2)**2*(4*c+1))==0
+    assert S.cancel(S.diff(j,c)-256*(1+c)**2*(c-2)/c**3)==0
+
+    first = S.Matrix([[1,a*r,-1,0],[a*s,1,0,-1]])
+    def ratio(matrix):
+        def p(i,k):
+            return matrix[:,[i,k]].det()
+        return p(0,2)*p(1,3)/(p(0,1)*p(2,3))
+    for value in (ratio(first),1-ratio(first[:,[0,1,3,2]])):
+        assert S.cancel(value+a**2*r*s/(1-a**2*r*s))==0
+    x,y = S.symbols("r0 r1")
+    den = 1-x-y
+    num = den+2*x*y
+    assert S.expand(num**2-den**2-4*x*(1-x)*y*(1-y))==0
+
+    C,X,Y,H,V = S.symbols("C X Y H V")
+    p = S.Matrix([[0,s],[r,0]])
+    f = S.Matrix([[0,-A],[C,0]])
+    chi,zeta = p.det(),f.det()
+    eta = S.expand(((p+f).det()-chi-zeta)/2)
+    assert S.expand(2*eta-r*A+s*C)==0
+    K = S.Matrix([eta**2,zeta])*S.Matrix([[Y**2,-S.I*X**2]])
+    L = S.Matrix([[1,-chi],[0,1]])*K
+    assert S.expand(L.det())==0
+    assert S.expand(L[0,1]+S.I*(r*A+s*C)**2*X**2/4)==0
+    assert S.cancel(j.subs(c,(H**2-V)/(4*V))
+                    -64*(H**2+3*V)**3/(V*(H**2-V)**2))==0
+
+    # The axes require a nonzero next coefficient in V. Include the double member.
+    t = S.Symbol("t")
+    directions = ((0,1),(1,0),(1,2))
+    for (i,k),(l,h) in product(directions,repeat=2):
+        leading = S.Matrix([i,k])*S.Matrix([[l,h]])
+        curve = t**4*S.Matrix([i+t,k])*S.Matrix([[l,h+t]])
+        assert curve.det().expand()==0 and curve[0,1]!=0
+        assert (curve/t**4).applyfunc(lambda v: v.expand().subs(t,0))==leading
+        for value in (0,-S.Rational(1,4),2,1/t**3):
+            square = S.expand((1+4*value)*curve[0,1])
+            assert square.subs(t,0)==0
+            assert S.cancel((square-curve[0,1])/(4*curve[0,1])-value)==0
+    print("Marked pencil, resonant slice and 36 arc identities passed")
+
+
+marked_pencil()
+
+
+def nodal_pinch():
+    """Inverse of the nodal chart and the two boundary strata at x=2."""
+    d,Y,R,delta,h = S.symbols("d Y R delta h")
+    D = d**2
+    x,k = D+1/D,d+1/d
+    z = 2*Y*R/d
+    u = (x-2)*R
+    sigma = z-2*k*R
+    y,b = sigma**2,k*sigma
+    w = u*b
+    A = (x+2)/(x-2)
+    B = A+b/(2*u)
+    C = 2*B-A+(x-2)*y/(4*u**2)
+    for expr in (k**2-x-2, w**2-(x+2)*y*u**2, A-((D+1)/(D-1))**2,
+                 B-(D+1)*Y/(D-1)**2,C-Y**2/(D-1)**2,
+                 (x-2)/(4*u)-1/(4*R),2*(k-2)*R-2*u/(k+2),
+                 (d-1)**2*R-D*u/(d+1)**2):
+        assert S.cancel(expr)==0
+    p,r = S.symbols("p r")
+    assert S.cancel((z-4*R-1-2*(p-d*r)**2*R/d).subs(
+        {Y:p**2+D*r**2,R:1/(4*(p*r-1))}))==0
+    u0 = 4*delta**2
+    b0 = 2*(1+2*h**2-u0/2)
+    t2 = (b0-2+u0)/(64*u0)
+    hstar = (delta**2-1-h**2)/(64*delta**2)
+    assert S.cancel(t2-(-h/(8*delta))**2)==0
+    assert S.cancel(hstar+t2-S.Rational(1,64)+1/(16*u0))==0
+    # Quotient at T0=0 where the two branches are interchanged.
+    U,V,s = S.symbols("U V sigma")
+    assert S.expand((s*(U-V))**2-s**2*(U+V)**2+4*s**2*U*V)==0
+    print("Nodal chart, conductor equation, ribbon coordinates and quotient passed")
+
+
+nodal_pinch()
