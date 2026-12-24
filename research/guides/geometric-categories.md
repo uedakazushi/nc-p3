@@ -134,6 +134,23 @@ PY
 
 七座標の交点形式は第一座標だけ正符号である。全根の対称積の和、二十七直線の置換、孤立特異点の上での17280通りの六点の標識を検算する。
 
+### 三次元の基点から楕円曲線と圏を復元する
+
+[平面三次の特異点](../../sections/cubic_theta_plane.tex) から [局所の鏡映被覆](../../sections/cubic_theta_nodes.tex) を取る。平面切断は滑らかである。変曲接線上の二つのA2、Fermat三次でのD4の二種類でだけ完全交叉に通常二重点が生じる。九つの接線から6480点、Fermatの場合にはさらに810点を得る。
+
+[Albanese空間と偏極](../../sections/cubic_theta_albanese.tex) は基点の抽象三次元多様体から戻る。次数二の楕円曲線は平行移動を除き三十六本ある。これらに対応する対合からW(E6)を得る。[圏の分類](../../sections/cubic_theta_category.tex) で必要なのは、三次元多様体と、一形式の軌道と、商の中の曲線または孤立特異点である。埋込み、変曲点、Weyl群の基底の指定は不要である。
+
+```sh
+python3 computations/cubic_theta_nodes.py
+python3 -m unittest discover -s tests -p test_cubic_theta_nodes.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_theta_nodes import node_counts, parabolic_orders
+print(node_counts(), [51840//n for n in parabolic_orders()])
+PY
+```
+
+[検算](../../computations/cubic_theta_nodes.py) は二つの非退化な二次部分、符号付き四根のJacobian、極大放物部分群の位数を含む。解析的な族の規格化とAlbaneseの議論は本文の証明を用いる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
