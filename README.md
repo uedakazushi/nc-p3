@@ -28,7 +28,7 @@ python3 scripts/research_context.py task as4-component-complement
 
 完全分類まで途中公表は行いません。
 
-[四生成Sklyaninの全根](sections/sklyanin_four_inputs.tex)・[位数4を含む二束と全同値](research/pencil.tex)・[独立稿 v1.8　圏同値・二捩れと退化（第18節）](papers/elliptic-equivalences.tex)・[比較ノート](research/elliptic.md)。[出典](research/notes/graded_image_fibers.tex)・[as4の限定入力](research/BASELINE.md)。
+[Sklyanin](sections/sklyanin_four_inputs.tex)・[二束](research/pencil.tex)・[純平方と負](papers/elliptic-equivalences.tex)・[退化](research/elliptic.md)・[Walsh導来同値](papers/walsh-equivalences.tex)・[例外点](research/walsh-equivalences.md)・[出典](research/notes/graded_image_fibers.tex)・[as4](research/BASELINE.md)。
 
 ## 現在の大域結果と残る問題
 

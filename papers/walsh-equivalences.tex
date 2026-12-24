@@ -1,0 +1,714 @@
+% !TeX program = lualatex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{補題}
+\newtheorem{cor}[thm]{系}
+\newtheorem{prop}[thm]{命題}
+\renewcommand{\proofname}{証明}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\qgr}{\operatorname{qgr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\coh}{\operatorname{coh}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\RH}{\mathbf R\mathcal Hom}
+\title{非可換射影三空間のWalsh成分における導来同値\\
+\large 反標準中心の復元と三十節点の球面捻り}
+\author{}
+\date{2026年12月24日\quad 研究草稿 v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+標準型の非可換射影三空間のうち、一般の最小周期が4である成分を扱う。
+中心に関する分類定理を入力として、有界導来圏の同値、アーベル圏の同値、
+射影中心とその滑らかな部分のBrauer類の組の同型が同値であることを示す。
+三角同値は、一つのシフトを除けば全同値に共通の有限集合の外で完全である。
+この集合を代数層の導分で与える。
+他の特異点と共存する場合にも、通常二重点の寄与は直積因子になる。
+通常二重点のみを持つ所定の中心では、滑らかな部分で消える自己同値の群を
+三十個の可算無限階数自由群の直積として求める。
+局所安定性条件の被覆変換を大域化し、残るシフトを穴あき近傍との比較で除く。
+\end{abstract}
+
+\section{問題と結果}
+体は $\CC$ とする。二次Koszul AS正則 $\ZZ$ 代数で単純の解消が
+$(1,4,6,4,1)$ 型であるものを考える。主稿\cite{main}の
+\path{thm:global-component-parameters} において有理商の次元が15の
+成分を $\cW$ と書く。これは一般の最小周期が4である唯一の成分で、
+Walsh表示を持つ三母数族より大きい。以下 $A$ は $\cW$ のAS点を走る。
+$\cC_A=\qgr A$ は有限生成右加群を有限次元加群で割った圏、
+$\cD_A=D^b(\cC_A)$ とする。同値は線形共変とし、導来圏では三角同値を取り、
+自然同型で割る。標準列、添字の原点、次数移動の選択は課さない。
+
+四周期に折り畳んだ代数 $B$ の中心を $Z$ とし、経路長4を次数1とする。
+$X=\Proj Z$、$H=\OO_X(1)$、$U=X_{\rm sm}$ とおく。
+$\alpha\in\Br(U)$ は折り畳みの零番の隅のAzumaya類とする。
+添字を指定するときにはこの類の持上げが要る。
+その印が圏に残るか、特異点で圏の自己同値がどれだけ増えるかを問う。
+
+\begin{thm}\label{th:main}
+$\cW$ の全AS点について次の三条件は同値である。
+\[
+ \cD_A\simeq\cD_{A'}\qquad\Longleftrightarrow\qquad
+ \cC_A\simeq\cC_{A'}\qquad\Longleftrightarrow\qquad
+ (X,\alpha)\simeq(X',\alpha').
+\]
+右辺は $f:X\to X'$ が同型で $f^*\alpha'=\alpha$ となることをいう。
+任意の三角同値 $F$ に対し、唯一の整数 $n$ と唯一のアーベル圏同値 $G$ があり、
+有限個の特異閉点を除いた開集合上で $F[-n]$ は $t$ 完全で心への制限が
+$G$ の制限と同型になる。除く点は全同値に対して共通に取れる（定理\ref{th:uniform}）。
+特に次は分裂完全列である。
+\[
+ 1\longrightarrow K_A\longrightarrow\Aut_\triangle(\cD_A)
+ \longrightarrow\Aut_{\rm ab}(\cC_A)\times\ZZ\longrightarrow1.
+\]
+$K_A$ は $X$ に恒等に作用し、$U$ 上で心を保ち、その心に恒等に作用する核である。
+また $\Aut_{\rm ab}(\cC_A)$ は $\Aut(X,\alpha)$ の
+$\Pic(U)=\operatorname{Cl}(X)$ による拡大である。
+\end{thm}
+
+\begin{thm}\label{th:nodal}
+さらに主稿の \path{thm:nodal-center-special-values} の条件を課す。
+すなわち四辺が有限で、中心四パラメータの正則性・自由性の検査を満たし、
+その多項式環上で全中心は階数4の整な環とする。
+$X$ は四次超曲面または滑らかな三次元二次曲面の四次分岐二重被覆
+（中心環は重み $(1^5,2)$ の $(2,4)$ 完全交叉）で、特異点は通常二重点に限る。
+このとき
+\[
+ K_A \simeq \prod_{p\in X_{\rm sing}} \mathop{*}_{j\in\ZZ}\ZZ\,,
+ \qquad |X_{\rm sing}|=30 .
+\]
+各自由生成元は $p$ に台を持つ球面対象による捻りである。
+一般の特異点を許しても通常二重点から来る部分は直積因子になる（定理\ref{th:factor}）。
+特に $\cW$ の一般点では、同じ $X$ 上に導来同値類はちょうど二つあり、
+そのいずれについても
+\[
+ \Aut_\triangle(\cD_A)\simeq
+  \left(\mathop{*}_{j\in\ZZ}\ZZ\right)^{30}\times\ZZ^2 .
+\]
+\end{thm}
+
+\paragraph{先行研究と範囲}
+Bondal--Orlov\cite{BO}の復元で用いる反標準環を、ここでは自然変換環の
+被約商から得る。Mizuno\cite[定理4.20、系4.23]{Mi}は次数零環上で
+AS正則なNoether次数付き代数に対し、導来同値から $\qgr$ 同値の存在を導く。
+従ってこの含意自体の初出を主張しない。ここでは個々の同値が誘導する中心同型と
+心の変化を求めるため、選んだ構造層の像もFourier--Mukai表示も仮定せず直接証明する。
+非可換スキームの心の復元と森田理論については
+Burban--Drozd\cite[定理4.4、4.6、5.3]{BD}を参照されたい。
+Calabrese\cite[定理B、C]{Ca}はGorensteinの場合を含め、底上のBrauer類による
+捻りと相対的な自己同値を扱う。本稿の代数層は特異点でAzumaya性を失い、
+そこで大域的な心を変える同値が生じる。
+
+一つの通常二重点に関する安定性条件の被覆と捻りの計算は
+Toda\cite[付録]{To}による。自由群の記述はKeating--Smith\cite[定理4.9、図(4.1)]{KS}
+にも明示されている。Hirano--Wemyss\cite[定理1.5]{HW}は、完備局所底上で
+指定した正規化成分を保つ底線形Fourier--Mukai同値の群をより一般のフロップで決定した。
+本稿で必要な追加の議論は、特異点の外での同値を延長し、
+任意の大域三角同値から来る各局所作用を制約し、全ての局所生成元を大域化して
+尽性を示す部分である。本稿は主稿と標準列の剛性\cite{rig}に依存する。
+任意の抽象的な組 $(X,\alpha)$ が実現するための条件や、他成分を含む
+導来同値類全体は扱わない。
+
+\section{代数層と心の同値}
+\subsection{主稿からの入力}
+用いる結果をラベルで特定する。主稿の \path{cor:walsh-all-regular}、
+\path{thm:walsh-all-quartics} とその証明、\path{thm:walsh-transverse-orbits}
+によれば、点グラフの有限性を仮定せずに次が成立する。
+\begin{enumerate}
+\item $A$ は左右Noetherianな合成整域で $B$ は正規整中心上有限である。
+$X$ は正規四次超曲面または整三次元二次曲面の四次分岐二重被覆である。
+$H$ は豊富かつ基点自由で $Z$ はその切断環である。
+後者では重み2の変数の二乗が四次式であり、周囲の重み付き射影空間の頂点を避ける。
+従っていずれも随伴公式から $\omega_X=\OO_X(-H)$ である。
+\item $0\le i,j<4$ に対して $e_iB_m e_j=A_{i,4m+j}$ とおく。
+$\cA=\widetilde B$ は $U$ 上Azumayaで、零番の隅はそこで充満である。
+$\cA$ の中心は $\OO_X$ である。実際、一般点で中心的な元は
+分数体に入り、整性と正規性を使える。
+\item 各特異曲線の一般点で幾何学的単純は一つのGalois軌道になる。
+従ってその点の剰余体上では単純は一種類である。半単純商の各単純因子は
+標数零で分離的な中心を持ち、分裂体上でそれぞれ一軌道になるからである。
+\end{enumerate}
+
+\begin{lem}\label{l:order}
+$\cC_A\simeq\coh(X,\cA)$ である。$\cA$ は極大Cohen--Macaulayであり、
+全ての対象は局所的に有限射影分解を持つ。$\cD_A$ のSerre関手は
+$S=(-\otimes\OO_X(-H))[3]$ である。
+\end{lem}
+\begin{proof}
+$M$ に $N_m e_i=M_{4m+i}$ を対応させると有限生成次数付き右 $B$ 加群になり、
+添字を戻せば逆になる。中心について層化すると主張の同値を得る。
+実際、$H$ の次数1切断で覆えるので次数零部分により局所的な積と作用が戻る。
+連接加群からは十分高い全捻りの切断を取る。中心上のSerre対応は
+有限個の斉次生成元による作用とその関係にも適用でき、二つの合成は
+有限次元部分を除いて恒等である。
+
+$P_i=\pi e_i A$ は $0\le i<4$ で $e_i\cA$ に移り、
+$P_{i+4}=P_i(-H)$ である。有限生成加群は標準型の左右解消と
+Noether性により有限自由分解を持つ（\cite[補題2.2]{rig}の証明）。
+よって層化により有限分解を得る。
+同補題から
+\[
+ H^a(X,e_i\cA e_j(mH))=\Ext^a(P_j,P_i(mH))=0
+ \qquad(a=1,2,\ m\in\ZZ)
+\]
+である。$B$ は中心上捩れなしなので負の十分深い捻りの切断も零となる
+（一般点の基底と分母払いで直線束の直和に埋め込める）。
+双対性とSerre消滅から、$b>0$ に対し
+$\mathcal Ext^b_X(\cA,\omega_X)(mH)$ の切断は $m\gg0$ で
+$H^{3-b}(X,\cA(-mH))$ の双対となり零である。よって高次の層Extは消え、
+Gorenstein性によって極大Cohen--Macaulay性を得る。
+$U$ での被約trace対は反射性により両側加群の同型
+$\cA\simeq\RH_X(\cA,\OO_X)$ に延びる。
+従って局所射影加群上の行列の双対性を有限分解に適用すると
+\[
+ \RH_X(\RH_{\cA}(M,N),\omega_X[3])
+ \simeq\RH_{\cA}(N,M(-H)[3])
+\]
+となる。大域切断の双対性が結論を与える。
+\end{proof}
+
+\begin{prop}\label{p:heart}
+$\cC_A$ の同値類は実現する組 $(X,\alpha)$ の同型類で分類される。
+指定された組の同型の上にある同値の集合は $\Pic(U')$ の主等質空間で、
+$U$ 上への制限はこの集合から対応するAzumaya代数層の森田同値の集合への全単射である。
+\end{prop}
+\begin{proof}
+\cite[定理2.1]{rig}によって、無標識の同値は整数の添字移動を伴う射影同型で尽くされる。
+この整数を法4に落とさない。主稿の \path{thm:walsh-center-shift-fiber} は、
+中心の同定の下で $\alpha$ を固定した実現可能な印
+$\beta\in H^2_{\rm et}(U,\mu_4)$ が一つあれば、その全体が
+$\beta+\ZZ[H]$ であることを与える。$[H]$ は $-H$ の四乗根の類で、
+この加法が添字移動を表す。$H=-K_X$ だから偏極は自動で保たれる。
+指定した底同型の上で印を合わせると射影同型を得る
+（主稿 \path{thm:walsh-divisor-shifts} の証明冒頭）。
+
+同定を一つ選んだ後、差は中心に恒等な射影移動である。
+同定理はこれを $\operatorname{Cl}(X)=\Pic(U)$ と同定する。
+この対応が制限を与えることも確認する。分裂のgerbe上で四頂点の束を
+移動後の束に同定する行列は、重なりで共通のスカラーだけ異なる。
+右加群を輸送する局所的な同型の差もこのスカラーまたはその逆である。
+従って制限は同定理の直線束による捻り（右加群の輸送の向きにより逆）であり、
+全ての直線束を一度ずつ与える。一方、底に恒等なAzumayaの可逆両側加群は
+行列環に分裂した上で正則両側加群と局所同型で、その自己同型はスカラーである。
+降下すれば差はちょうど直線束である。
+\end{proof}
+
+\section{反標準環と台の内在性}
+$T=S^{-1}[3]$ とする。補題\ref{l:order}の表示では $T$ は $H$ による捻りである。
+\begin{lem}\label{l:center}
+次の環の被約商が $Z$ に同型であり、冪零根基の四乗は零である。
+\[
+ R(\cD_A)=\bigoplus_{m\ge0}\{\eta:\mathrm{Id}\Rightarrow T^m
+     \text{ 三角関手の自然変換}\mid \eta_{TM}=T\eta_M\}.
+\]
+従って三角同値は関手的に $X$ の同型を誘導し、コホモロジーの台の和集合を運ぶ。
+\end{lem}
+\begin{proof}
+積は $T$ で移して合成する。自然性と $T$ 可換性から可換である。
+心への制限を取る。$\cA$ での値は左乗法を与える $\cA(mH)$ の切断であり、
+全ての $\cA(-lH)$ での値もこれで決まる。
+$\cA(-lH)\to\cA$ の全てと可換だから $l\gg0$ での大域生成により切断は中心的である。
+どの連接右加群もこれらの有限直和の商であり、逆に中心切断は複体上で作用する。
+これで $R(\cD_A)\to Z$ は全射である。
+
+核は $P_3,P_2,P_1,P_0$ とそれらのコホモロジーシフトへの作用が零である。
+この順に並べた列は充満強例外列である。消滅は\cite[補題2.2]{rig}、
+生成は単純の長さ4の解消を層化した完全列で隣接する四項から前後を作り、
+補題\ref{l:order}の分解を使えばよい。任意の対象から最後の例外対象の全シフトによる
+評価を取り、その錐に対して前の対象で繰り返すと四段で零になる。
+核の元の作用は最初の評価上で零なので錐を経由する。次の作用を自然性でこの錐に移し、
+同じ議論を繰り返すと四つの積は零である。$Z$ は整域なのでこれが冪零根基となる。
+
+同値による共役は交換同型 $FT\simeq T'F$ とその反復を用いて環を運ぶ。
+実際 $\eta_{TM}=T\eta_M$ を運ぶ際に、$FTM$ を $T'FM$ と同定する
+交換同型そのものに対する自然性を使えば、移した変換も $T'$ と可換になる。
+交換同型の差は恒等関手の自然自己同型に帰着する。これはSerre関手と可換である。
+実際、自然変換 $z$ と $h:M\to SM$ に対し
+$\operatorname{tr}(z_{SM}h)=\operatorname{tr}(hz_M)
+=\operatorname{tr}(S(z_M)h)$ で、完全対を使えばよい。
+従って差は次数零の単元であり、被約商では次数ごとにスカラーの冪を掛けるだけである。
+
+正次数の中心切断 $s$ に対し $M|_{D_+(s)}=0$ と、ある $r$ で
+$s^r_M=0$ とは同値である。実際各コホモロジー層をある冪で消し、切断三角形に沿って
+冪を足せばよい。逆は開集合上の可逆性による。持上げを変えても冪零な差しかなく
+同じ条件になる。この開集合が位相の基をなすので台が決まる。
+\end{proof}
+
+\begin{lem}\label{l:loc}
+同値は対応する開集合への制限と両立する同値を誘導する。両側の心を保つ開集合では、
+誘導された心の同値は復元した底同型上の可逆両側加群による。
+\end{lem}
+\begin{proof}
+開埋込み $j:V\to X$ に対して、有界導来圏を補集合に台を持つ対象で割った
+Verdier商は $D^b(\coh(V,\cA|_V))$ である。ここで用いる局所化を説明する。
+有界複体は項別直像の中で、制限が元に一致する連接部分加群を各項で取り、
+微分の像を加えれば延長できる。これはNoetherスキーム上で準連接層が連接部分層の
+和であることと $\cA$ の有限性による。射は有界複体のホモトピー圏で、
+$V$ 上で擬同型となる射を逆にして計算する。両端をそれぞれの制限の直像の中の
+像で置き換えてよい。開集合上の屋根図式の中央を延長し、両端の逆像との共通部分に
+縮めると屋根が延びる。零を表す場合も、さらに左から合成して零ホモトピーを
+与える屋根を取り、その射とホモトピーの値が指定した連接部分に入るように
+始域を縮めればよい。有限個の次数で逆像を取り、微分の逆像とも交われば部分複体となる。
+等式は直像内で成立する。これで充満忠実性も従い、補題\ref{l:center}が使える。
+
+$D_+(s)$ 上の正則関数は同次分数 $t/s^k$ である。
+中心切断の作用を同値で運んだときの冪零の誤差は、対応する側で心に属する対象上では
+零である。局所的にも同じである。実際、心の対象を大域の層に延長してから制限すればよい。
+従って心の同値は底同型上線形である。対応する両側がアフィンであるような開集合上で
+正則右加群の像に左作用を入れ、有限表示を使えばテンソル表示を得る。
+制限の可換性により、局所化した左作用は分数にまで一意に延び、両側加群は貼り合わさる。
+逆同値にも同じことをすれば可逆性を得る。
+\end{proof}
+
+\section{有限個の点の外での完全性}
+同値 $F$ によって底を同定し、$E=F(\cA)$ とする。
+\begin{lem}\label{l:local}
+$E$ は $\cA'$ の局所的な完全複体で、各茎で自己拡大は次数零に集中し、
+その茎上の有限射影複体の圏を厚く生成する。
+$\cA'$ が剰余体上一種類の単純しか持たない点では、近傍で射影生成加群の
+シフトと同型である。
+\end{lem}
+\begin{proof}
+完全性は補題\ref{l:order}による。$m\gg0$ では
+\[
+ \Hom(E,E(mH)[i])\simeq H^i(X,\cA(mH))=0\qquad(i\ne0).
+\]
+左辺を $\RH_{\cA'}(E,E)$ の捻りから計算し、Serre消滅と大域生成を使うと
+そのコホモロジー層は次数零に集中する。生成については、$\cA(mH)$ が全体を
+厚く生成するので、$\cA'$ は $E(mH)$ 全体で厚く生成される。
+茎を取れば捻りが消える。中心の局所環で完備化しても両方の主張が成立する。
+
+完備化した有限代数は半完全環である。射影複体の可縮部分を除き、
+微分の像が根基に入る極小複体にする。単純が一種類なら直既約射影も一種類である。
+非零項の両端が $a<b$ にあるとき、次数 $a$ の項の一つの直和因子を
+次数 $b$ の同型な因子へ同型に写し他を零とすれば、次数 $b-a$ の
+自己射となる。ホモトピーで消える射は根基を法として零だから矛盾する。
+一項だけなら生成性から射影生成加群である。忠実平坦性で一項集中と射影性が降りる
+（有限表示の全射の分裂はHomの余核で検出する）。
+生成性も評価の像が単位元を含むことで判定できる。コホモロジーの消滅、分裂と
+この評価条件は全て有限表示により近傍に広がる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:main}の証明]
+補題\ref{l:local}の開集合は $U$ と各特異曲線の一般点を含む。
+$X$ は整であり、正規三次元なので補集合は有限個の特異閉点で、シフト $n$ は共通である。
+この開集合を $V$ とする。$V$ 内の任意の小さいアフィン開集合で、
+補題\ref{l:loc}の同値は正則加群を射影生成加群の $n$ シフトに送る。
+射影生成加群からの各次数のHomでコホモロジーの消滅を検出できるので、
+$F[-n]$ は $V$ 上で両方向に $t$ 完全である。$U$ 上での森田同値により
+$f^*\alpha'=\alpha$ を得る。
+
+命題\ref{p:heart}により $U$ 上の心への制限は一意に大域のアーベル圏同値 $G$ に延長する。
+この $G$ の底作用は $f$ である。実際、射影移動の中心作用は中心切断の
+乗法を運び、補題\ref{l:center}の作用と一致する。$V$ 上で二つの可逆両側加群は
+局所射影なので底の上で反射的であり、その同型は余次元2以上を越えて延び、
+両側の作用とも可換である。よって $G$ は $V$ 上でも指定通りになる。
+逆に組の同型から命題\ref{p:heart}で心の同値が得られ、その導来化が三角同値である。
+$U$ 上の制限とシフトは合成と両立し、$(G,n)\mapsto D^b(G)[n]$ が切断となる。
+\end{proof}
+
+\begin{lem}\label{l:zero}
+$F\in K_A$ が全ての閉点上の単純を心の単純に全単射に送るとき $F\simeq\mathrm{Id}$ である。
+\end{lem}
+\begin{proof}
+非零複体 $M$ の最高コホモロジー次数 $b$ は、ある閉点の単純 $L$ に対して
+$\Hom(M,L[-b])\ne0$ となる最大の $b$ である。最高の非零層はある閉点で
+非零のファイバーを持ち、その単純商を使える。従って $F$ は $t$ 完全で、
+定理\ref{th:main}から心上で恒等である。列 $\cA(iH)$ は
+\cite[定義A.1]{BO}の豊富列である。$i\ll0$ に対する評価の全射性と
+高次Ext消滅はSerreの定理であり、逆向きのHom消滅は固定した有限直和からの
+全射と $\cA$ の十分負の切断の消滅による。従って\cite[命題A.3]{BO}が適用できる。
+\end{proof}
+
+\section{通常二重点での二つの格子}
+局所計算は他の特異点に条件を課さずに行える。$N$ を $X$ の通常二重点の集合とする。
+これは孤立特異点の集合の部分集合なので有限である。定理\ref{th:nodal}の場合には、
+主稿の \path{thm:nodal-center-special-values} によって、$N$ は30点であり、
+単純の各頂点での次元の分割は二十点で $(1,3)$、十点で $(2,2)$ となる。
+以下の局所型にはこの計数を使わない。
+
+\begin{prop}\label{p:localnode}
+$\cW$ の任意のAS点で $p\in N$ とする。完備代数 $\widehat\cA_p$ は次の基本代数と森田同値である。
+\[
+ R=\CC[[a,b,c,d]]/(ab-cd),\quad I=(a,c),\qquad
+ \Lambda=\End_R(R\oplus I).
+\]
+二つの罫線の選択は座標で合わせる。
+\end{prop}
+\begin{proof}
+主稿の節点の証明のうち局所的な部分が使えることを示す。
+$D=\widehat\cA_p$、$W=\Spec R\setminus\{\mathfrak m\}$ とする。
+$W$ 上で $D$ は分裂する。実際、小解消 $Y\to\Spec R$ の例外曲線
+$C=\PP^1$ は正則な $Y$ の余次元2にあるから、絶対純性と固有基底変換により
+\[
+ H^2_{\rm et}(W,\mu_n)\simeq H^2_{\rm et}(Y,\mu_n)
+ \simeq H^2_{\rm et}(C,\mu_n).
+\]
+ここで $R$ は狭義Hensel局所環である。小解消の相対次数1の束が右辺を生成するので
+Kummer列から主張が従う。
+
+完備代数の全ての有限生成右加群は有限射影分解を持つ。実際、左単純は閉点での
+代数化された層であり、補題\ref{l:order}の左版の分解を完備化できる。
+有限生成右加群の極小分解を左単純とのTorで調べればよい。
+直既約右射影の分裂一般行列階数を $m_j$ とする。
+分数体上の単純の有限生成 $D$ 格子の射影分解を取れば $\gcd_j m_j=1$ である。
+一方どの単純も全頂点に非零成分を持つ。実際、$p$ で消えない中心一次切断で
+自明化すると、その各頂点成分は四頂点を経る経路の和であって単位として作用する。
+従って各頂点射影は全ての直既約射影を正の重複度で含む。
+その一般行列階数は4である（主稿 \path{cor:walsh-all-regular} の頂点指数と
+合成整域性。各隅は一般に可除環で、中心の次数変数を加えても次数は変わらない）。
+4の分割と最大公約数から、ある $m_j$ は1である。
+
+対応する原始冪等元 $e$ を取れば $eDe=R$、$D=\End_R(De)$ となる。
+実際、高さ1では行列環の計算であり、両辺は反射的である。
+$De$ は $R$ を直和因子に持つ極大Cohen--Macaulay加群なので、
+主稿 \path{thm:nodal-center-special-values} のKn\"orrer周期性による局所計算から、
+非自由な直既約因子は $I,I^*$ に限る。両方があれば $\End_R(De)$ に
+局所類群の二倍の類を持つ非極大Cohen--Macaulay因子が現れ矛盾する。
+全て自由でも、特異局所環の行列環となり単純の有限射影次元に反する。
+よって二型の一方だけが現れ、主張を得る。
+\end{proof}
+
+$p\in N$ を固定し、$\cD_p$ を $\cD_A$ のうちコホモロジーの台が $\{p\}$ に含まれる対象の充満部分圏とする。
+
+\begin{lem}\label{l:conifold}
+小解消 $Y\to\Spec R$、例外曲線 $C\simeq\PP^1$ に対し
+\[
+ \cD_p\simeq D^b_{\rm fl}(\mathrm{mod}\text{-}\Lambda)
+ \simeq D^b_C(\coh Y)
+\]
+である。添字 $\rm fl$ は有限長のコホモロジーを持つ充満部分圏を表す。
+また、$W=\Spec R\setminus\{\mathfrak m\}$ 上での制限は
+$K_0(\operatorname{perf}\widehat\cA_p)$ 上単射である。
+\end{lem}
+\begin{proof}
+$p$ のアフィン近傍への制限と完備化は有限長の層上の同値である。
+それらの間の全Extについても、層Extが一点に台を持つことと
+有限射影分解の平坦基底変換から同型になる。切断三角形による帰納で
+複体上の充満忠実性と本質的全射性を得る。
+
+小解消は、通常のアフィン二次錐の
+$\operatorname{Tot}_{\PP^1}(\OO(-1)^{\oplus2})$ による解消を
+頂点での完備化で引き戻したものである。$\PP^1$ からの次数1の
+直線束の引戻しを $L$ とし、向きを選んで直像が $I$ になるようにする。
+実際、$(a,c)$ の比を記録するブローアップではイデアルの引戻しの像が
+相対 $\OO(1)$ であり、余次元2の例外曲線を除いて切断を計算できる。
+この解消は正則であり、例外曲線の法束は $\OO_C(-1)^{\oplus2}$ である。
+これは二枚の通常のブローアップ座標、または例外曲線に沿う各無限小近傍が
+完備化前後で変わらないことから分かる。
+
+$\OO_Y\oplus L$ は傾斜束である。高次自己Extの消滅は完備化前に
+$H^{>0}(\PP^1,\OO(k))=0$（$k\ge-1$）で従い、平坦基底変換できる。
+$Y\to\PP^1$ はアフィンであり、直像と随伴により $\OO,\OO(1)$ の生成性から
+この束は準連接導来圏のコンパクト生成元である。その自己準同型環は
+穴あき部分での同定と反射性から $\Lambda$ である。
+従って完全複体について導来森田同値を得る。ここで、生成元上の全次数のHomの
+同型は錐・直和因子を取ってその厚い包に延びることを使った。
+$Y$ は正則で、有限長加群には第一の同値で使った大域分解から有限射影分解がある。
+穴あき部分で傾斜同値は通常の森田同値となるから台を指定した結論を得る。
+
+最後に $K_0(\operatorname{perf}\Lambda)$ は直既約射影二つの類を基底とする。
+$W$ 上で森田同値を取れば両者は $\OO_W,I|_W$ に移る。
+$I|_W$ は無限位数である。実際、自明になる冪があれば対応する $L$ の冪は
+正則な $Y$ の余次元2を越えて自明となり、$C$ 上の次数からその冪は零である。
+従って階数と行列式で二つの係数を検出できる。
+\end{proof}
+
+\begin{prop}\label{p:K}
+任意の $F\in K_A$ は各 $K_0(\cD_p)$ 上恒等である。
+\end{prop}
+\begin{proof}
+補題\ref{l:center}により $F$ は $\cD_p$ を保つ。$p$ 以外の特異点を含まない
+アフィン開集合 $V$ を取り、$D=\cA(V)$、$E=F_V(D)$ と書く。
+$F_V$ は補題\ref{l:loc}の同値である。$F_V$ が与える同型
+$D\to\End(E)$ は $\OO(V)$ 線形である。実際 $V\setminus\{p\}$ では
+心上の恒等同型によりスカラー作用は一致する。また
+$\End(E)\to\End(E|_{V\setminus\{p\}})$ は単射である。
+$F_V$ で戻せば正則加群の自己準同型の制限であり、$D$ は中心上捩れなしだからである。
+
+従って完備化により $\widehat D\simeq\End(\widehat E)$ を得る。
+ここで自己準同型は導来圏で取り、完全複体のHomの平坦基底変換を使った。
+$W$ 上で $\widehat E$ は左作用込みで正則右加群になる。
+実際、穴あき近傍上で $E$ は一項に集中し、心での同型は $D$ の左作用を保つので、
+引き戻しとスカラー拡大により $\widehat D$ の左作用も保つ。
+$\widehat D$ の各原始冪等元 $e$ による直和因子を取ると
+補題\ref{l:conifold}の単射から
+\[
+ [e\widehat E]=[e\widehat D]\quad\text{in } K_0(\operatorname{perf}\widehat D).
+\]
+この議論は同値 $F_V$ そのものの完備化を要しない。
+
+$M\in\cD_p$ を $V$ 上で考える。同値による
+$\Hom(E,F_VM[i])\simeq\Hom(D,M[i])$ は前合成の右 $D$ 作用と両立する。
+両者は有限長なので、この同型は完備化後の右 $\widehat D$ 作用とも両立する。
+$e$ 成分の次元の交代和を取ると
+\[
+ \chi(e\widehat D,\widehat{F_VM})
+ =\chi(e\widehat E,\widehat{F_VM})=\chi(e\widehat D,\widehat M).
+\]
+直既約射影と二つの単純とのEuler対は単位行列である。
+有界な有限長の心による $K_0(\cD_p)\simeq\ZZ^2$ の上で主張が従う。
+\end{proof}
+
+\section{安定性条件と捻りの大域化}
+補題\ref{l:conifold}の同値を各 $p$ で選び、$\OO_C(j)$ に対応する
+$\cD_p$ の対象を $S_{p,j}$ とする。これは $\cD_A$ において3球面的である。
+実際、自己Extの局所大域スペクトル系列で
+$H^r(C,\bigwedge^s N_{C/Y})$ の非零項は $(r,s)=(0,0),(1,2)$ の各一次元だけである。
+また $H$ は $p$ の近傍で自明だから $S(S_{p,j})\simeq S_{p,j}[3]$ である。
+従って\cite[命題2.10]{ST}により評価の錐
+\[
+ T_{p,j}(M)=\operatorname{Cone}\big(
+ \mathbf R\Hom(S_{p,j},M)\otimes_{\CC} S_{p,j}\longrightarrow M\big)
+\]
+は自己同値である。ここでは有界導来圏の標準の微分次数付き増強上で錐を取る。
+充満強例外列の直和の有限次元自己準同型環による表示でも同じ構成ができる。
+$p$ の外で恒等なので $T_{p,j}\in K_A$ である。
+実際、制限と捻りの合成は制限に自然同型で、閉点の台の作用から底同型も恒等である。
+補題\ref{l:conifold}の同値は制限、平坦基底変換と傾斜束の導来Homであり、
+評価と錐を運ぶので $\cD_p$ 上の作用は通常の $T_{\OO_C(j)}$ である。
+異なる節点の対象は両方向に完全直交し、捻りは可換である。
+
+\begin{lem}\label{l:stab}
+$\cD_p$ の $K_0$ 上恒等な任意の三角自己同値 $\Phi$ に対し、捻り
+$T_{\OO_C(j)}$ の語 $w$ と整数 $h$ が存在し、有限長の標準の心の両単純
+$L_0,L_1$ について
+\[
+                 w^{-1}\Phi(L_i)\simeq L_i[2h]\qquad (i=0,1)
+\]
+となる。さらにこれらの捻りは $j\in\ZZ$ を自由基底とする群を生成する。
+\end{lem}
+\begin{proof}
+ここで安定性条件は $\cD_p$ 全体に対する局所有限なものを取る。
+$Y$ は完備 $cA_1$ 特異点のクレパント小解消であり、一般超平面切断は
+$A_1$ の極小解消となる。実際、切断の二次形式は非退化で、
+ブローアップの各座標で一般一次式の引戻しは例外曲線上で微分が消えない
+（対応する二行二列行列が可逆）。随伴から例外曲線は自己交叉 $-2$ の一本である。
+従って\cite[定理7.2、7.3]{To}を適用できる。
+全空間は連結で、$x\in C$ の点類 $\delta=[\OO_x]$ の中心電荷を $-1$ に
+正規化した部分の指定連結成分 $\Sigma$ は
+\[
+                    \Sigma\longrightarrow\CC\setminus\ZZ
+\]
+の普遍被覆となる。座標は曲線上の複素化次数である。
+このとき $K_0=\ZZ^2$ で、傾斜束の二直和因子から $\OO_x$ へのHomを取ると
+$\delta=[L_0]+[L_1]$ である。$\OO_C$ の次元ベクトルは $(1,0)$ なので
+点と曲線の二つの数値で格子全体が読める。
+
+この被覆の群を明記しておく。上半平面に基点を置き、実軸の $(-1,0)$ と
+$(0,1)$ を一回ずつ横切って戻る原点の周りのループは
+\cite[定義7.4、補題7.5]{To}により $T_{\OO_C(-1)}$ に対応する
+（ループの向きにより逆）。ここでは一次自己Extが零だから普遍変形は一点である。
+$L$ のテンソルは幾何学的な上半平面をそのまま整数平行移動する。
+従って共役で得る $T_{\OO_C(j)}$ は、上半平面で基点から進み
+各整数を一周して戻るメリディアン全体に対応する。
+有限個ずつ囲む長方形でvan Kampenの定理を使い、
+任意のループとホモトピーの像がコンパクトであることを使うと、
+これらは被覆変換群の自由基底である。従って関手としても自由である。
+この計算は\cite[定理7.7]{To}、\cite[定理4.9]{KS}と整合する。
+
+ここからは $\Phi$ が局所モデル全体の自己同値に延長することも、
+Fourier--Mukai型であることも仮定しない。任意の三角自己同値は
+安定性条件に作用し、$\CC$ による位相と質量の変更と可換である。
+$\delta$ の中心電荷が零となる部分を除いた空間は連結である。
+実際、中心電荷の局所座標でこれは複素超平面の除去である
+（\cite[定理1.2]{Br}。有限長の心での座標空間は全 $\Hom(K_0,\CC)$
+であり、全空間の連結性を使う）。従って二つの正規化した点を結ぶ道をここに取り、
+$\delta$ の中心電荷の連続対数によって道に沿い正規化すれば、
+終点は偶数シフトを除き所望の点となる。
+特に $\Phi$ は $K_0$ に恒等だから、ある $[-2h]\Phi$ は $\Sigma$ を保ち、
+その作用は中心電荷を固定する被覆変換になる。これを実現する語 $w$ を選べば、
+$[-2h]w^{-1}\Phi$ は $\Sigma$ とその $\CC$ 軌道を点ごとに固定する。
+
+有限長の標準の心で両単純の電荷を $\sqrt{-1}$ に取る。
+全非零対象が同位相で半安定なこの心は有限長なので局所有限な安定性条件を与える。
+点類の電荷は $2\sqrt{-1}$ であり、上の道の議論からこの点は $\CC\Sigma$ に入る。
+従って補正後の同値は心を保ち、$K_0$ 作用から二単純を個別に保つ。
+ここでは安定性条件への作用から関手の同型を結論していない。
+\end{proof}
+
+\section{特異曲線に沿う一様な完全性}
+定理\ref{th:main}で除く点は実は同値に依存させずに選べる。
+閉点 $p$ での中心の極大イデアルを $\mathfrak m_p$ とする。次の集合を考える。
+\[
+ \Delta_A=\{p\in X_{\rm sing}\text{ 閉点}\mid
+ \partial(\mathfrak m_p)\subset\mathfrak m_p
+ \text{ for all }\partial\in\operatorname{Der}_{\CC}(\cA_p)\}.
+\]
+導分は中心を保つ。これは代数層の森田同値で不変である。実際、射影生成加群に
+自由加群から射影して導分に沿う接続を入れれば、接続との交換子が自己準同型環上の
+同じ中心導分の持上げを与える。逆向きにも同様である。
+
+\begin{thm}\label{th:uniform}
+$\Delta_A$ は有限であり、全ての三角同値 $F:\cD_A\to\cD_{A'}$ について
+定理\ref{th:main}の開集合に $X\setminus\Delta_A$ が取れる。
+特に $\Delta_A=\varnothing$ なら $K_A=1$ である。
+\end{thm}
+\begin{proof}
+まず各特異曲線の一般点 $\eta$ で、局所の中心元 $t$ と
+$\partial(t)=1$ を満たす代数の導分を作る。$H$ の基点自由性と豊富性により、その写像は有限である。
+基底 $s_0,\ldots,s_4$ を $\eta$ で $s_0\ne0$ となるように取り、
+$f_i=s_i/s_0$ とする。独立変数 $u_1,\ldots,u_4$ を入れて
+$\tau=\sum_{i=1}^4 u_i f_i$ とおくと、$\tau$ は曲線上非定数である。
+$\CC(u_i,\tau)$ 上のファイバーの式
+$\sum_{i>0}u_i s_i-\tau s_0=0$ は幾何学的一般超平面の式である。
+その体の代数閉包への拡大、$\eta$ 上の一点での局所化と完備化の合成は
+$\OO_{X,\eta}$ 上忠実平坦である。実際、独立変数の添加と局所化の後、
+一般ファイバーを取る操作は既に体 $\CC(u_i,\tau)$ の非零元を可逆にしており、
+残りは体拡大とNoether局所環の完備化である。
+
+主稿の \path{thm:walsh-all-quartics}、\path{thm:walsh-transverse-orbits} の
+横断模型によると、この基底変換後の中心と代数は $k=\overline{\CC(u_i,\tau)}$ 上で
+\[
+ k[[x,y]]^{\mu_m},\quad
+ \End_{k[[x,y]]^{\mu_m}}
+    \left(\bigoplus_{\chi} k[[x,y]]_\chi^{\,r_\chi}\right),
+ \qquad m=2,4
+\]
+である。ここで重みは $(1,-1)$、添字 $\chi$ は指標成分を表す。
+$\partial/\partial \tau$ は $u_i$ を固定して $k$ に延長し、
+係数を微分すれば両方に作用する。後者では加群の接続との交換子を取る。
+この導分を元の代数に制限すると、基底変換後の代数に値を取り
+$\sum u_i\partial(f_i)=1$ を満たす。
+
+ここで $R=\OO_{X,\eta}$、$D=\cA_\eta$、基底変換後の完備局所環を $R'$ と書く。
+自然な写像
+\[
+  \operatorname{Der}_{\CC}(D,D)\otimes_R R'
+ \longrightarrow\operatorname{Der}_{\CC}(D,D\otimes_R R')
+\]
+は同型である。実際、中心と代数の生成元の像を変数として、中心の関係、
+有限加群表示と積表にLeibniz則を課せば有限個の $R$ 線形方程式となる。
+中心の生成元の像が中心に入る条件も可換子で書け、分母には商の微分則を使える。
+従って核は平坦基底変換と可換である。もし元の全ての導分で全ての $f_i$ の像が
+極大イデアルに入れば、上の等式の左辺も $R'$ の極大イデアルに入って矛盾する。
+ゆえにある $t=f_i$ と導分を選び、単元で割って $\partial(t)=1$ とできる。
+さらに分母を払って開近傍に広げれば
+各閉点 $p$ で $\partial(t-t(p))=1$ である。これで有限性を得る。
+
+底を同定し、森田不変性と命題\ref{p:heart}により標的側で考える。
+シフトを補正した $E=F(\cA)[-n]$ が射影生成加群でない点は既に有限である。
+その一点 $p$ が $\Delta_{A'}$ に入らないと仮定し、局所環で単元を掛けて
+$\partial(t)=1$ とする。$E_p$ を有限射影複体で表し、各項に $\partial$ に沿う
+接続 $\nabla$ を入れる。すなわち $\nabla(va)=\nabla(v)a+v\partial(a)$ である。
+微分 $d$ との交換子 $[d,\nabla]$ は加群線形な次数1の閉射で、
+補題\ref{l:local}により境界 $[d,b]$ である。$\nabla-b$ に替えると
+微分と可換になる。この新しい接続を再び $\nabla$ と書く。全コホモロジーに接続を誘導する。
+有限長の加群にこのような接続があれば、$[\nabla,t]=1$ の複素線形traceを
+取って零加群であることが分かる。従って次数零以外のコホモロジーは全て消える。
+
+同じ理由で双対複体 $\Hom_{\cA'_p}(E_p,\cA'_p)$ にも
+$\phi\mapsto\partial\phi-\phi\nabla$ による接続が入り、正次数の
+コホモロジーが消える。よって $E_p$ は射影加群である。
+実際、完備化後の極小分解に正の分解長があれば最後の項の双対は
+その根基を法として非零の最高Extを与える。さらに全ての $\phi(v)$ の張る
+評価イデアルは導分で保たれ、商は有限長なので同じtraceの議論により零である。
+従って生成性も成立し矛盾する。最後は補題\ref{l:zero}による。
+\end{proof}
+
+この結果は曲線上の一般閉点で単純が複数ある場合にも適用される。
+孤立特異点では導分が特異部分の被約イデアルを保つため全て候補に残る
+（JacobianのFittingイデアルは導分で保たれ、標数零では根基も保たれる）。
+一般には $\Delta_A$ は上界である。通常二重点以外の候補で実際に心を変える同値の存在と
+生成元を決める問題が残る。
+
+\begin{thm}\label{th:factor}
+$\cW$ の任意のAS点について、$K_A^{\rm rem}$ を $N$ 上の各単純を固定する
+$K_A$ の部分群とすると
+\[
+ K_A\simeq\left(\prod_{p\in N}\mathop{*}_{j\in\ZZ}\ZZ\right)
+                  \times K_A^{\rm rem}.
+\]
+特に $\Delta_A\setminus N$ の各点で単純が一種類しかなければ
+$K_A^{\rm rem}=1$ である。
+\end{thm}
+\begin{proof}
+各点での捻りの自由性と他の点への作用が恒等であることから、
+表示した第一因子は $K_A$ に単射で入る。逆に $F\in K_A$ に
+命題\ref{p:K}と補題\ref{l:stab}を適用する。$N$ の各点で得られた語の逆を
+大域の捻りで合成したものを $G\in K_A$ と書く。
+各節点で $G(L_i)\simeq L_i[2h_p]$ となり、
+その安定性条件への作用は $\Sigma$ 上で $[2h_p]$ と一致する。
+
+命題\ref{p:K}の $V,D$ を取り $E=G_V(D)$ とおく。
+二単純へのHomは
+\[
+ \Hom(\widehat E,L_i[k])\simeq\Hom(D,L_i[k-2h_p])
+\]
+であり、$k=2h_p$ 以外で消える。極小射影複体から単純へのHomの微分は零で、
+全ての非零項はある単純に写る。従って $\widehat E$ は次数 $-2h_p$ の一項である。
+$W$ 上では正則加群が次数零にあるので $h_p=0$ である。
+これで $K_A$ の作用は各 $\Sigma$ を保ち、被覆変換群の直積への準同型を得る。
+その核は $K_A^{\rm rem}$ である。実際、$\Sigma$ 上で恒等なら
+補題\ref{l:stab}の有限長の心を保ち単純を固定する。逆に両単純を固定すれば
+拡大閉包の心と両電荷を $\sqrt{-1}$ とした点を保つ。その点を $\CC$ で移して
+$\Sigma$ に取れば、固定点を持つ被覆変換は恒等である。
+
+この分裂が直積になることを示す。核の元と第一因子の元の交換子は核に属し、
+従って $N$ 上の単純を全て固定する。他の閉点 $q$ では第一因子が
+$\cD_q$ 上で恒等であり、核の元も $\cD_q$ を保つから交換子は単純を固定する。
+補題\ref{l:zero}より交換子は恒等である。
+最後の主張は定理\ref{th:uniform}と補題\ref{l:local}による。
+実際、単純が一種類の点の近傍では核の各元はシフトなしで $t$ 完全で、
+滑らかな部分での恒等同型は反射性で延びる。再び補題\ref{l:zero}を使う。
+\end{proof}
+
+\begin{proof}[定理\ref{th:nodal}の証明]
+特異点が全て通常二重点なので定理\ref{th:factor}で残る因子は自明である。
+
+最後に主稿の \path{thm:thirty-node-dihedral-cover} により、一般の $X$ の
+自己同型群は自明で、八つの添字保持類は一つの窓と反対窓の各四移動である。
+$\Br(U)\simeq\ZZ/4$ の二つの生成元 $\alpha,-\alpha$ が両者を区別する。
+定理\ref{th:main}により導来同値類も二つである。
+$\Pic(U)=\ZZ H$ だから心の自己同値は $H$ の捻りで生成される。
+これは各節点近傍で自明であり全ての球面捻りと可換である。
+コホモロジーシフトも中心的なので直積公式を得る。
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{main} 標準14641型AS正則 $\ZZ$-代数の完全分類に向けて、
+\path{papers/nc-p3.tex}、\path{uedakazushi/nc-p3}、数学版2761。引用は節内のラベルによる。
+\bibitem{rig} 非可換射影三空間の標準列の剛性と楕円四次曲線、
+\path{papers/elliptic-equivalences.tex}、同リポジトリ、v1.8。
+\bibitem{BO} A.~Bondal and D.~Orlov, Reconstruction of a variety from the derived category and groups of autoequivalences, \href{https://arxiv.org/abs/alg-geom/9712029}{alg-geom/9712029}.
+\bibitem{Br} T.~Bridgeland, Stability conditions on triangulated categories,
+\href{https://arxiv.org/abs/math/0212237}{math/0212237}.
+\bibitem{BD} I.~Burban and Yu.~Drozd, Morita theory for non-commutative Noetherian schemes,
+\href{https://arxiv.org/abs/1911.01242}{arXiv:1911.01242}.
+\bibitem{Ca} J.~Calabrese, \href{https://johncalab.github.io/stuff/bo-prejournal.pdf}{Relative singular twisted Bondal--Orlov}.
+\bibitem{HW} Y.~Hirano and M.~Wemyss, Stability conditions for 3-fold flops,
+\href{https://arxiv.org/abs/1907.09742}{arXiv:1907.09742}.
+\bibitem{KS} A.~Keating and I.~Smith, \href{https://www.cambridge.org/core/journals/compositio-mathematica/article/symplectomorphisms-and-spherical-objects-in-the-conifold-smoothing/6BEBB401679F763B101B0526C84B868C}{Symplectomorphisms and spherical objects in the conifold smoothing}, Compos.\ Math.
+\bibitem{Mi} Y.~Mizuno, Bondal--Orlov's reconstruction theorem in noncommutative projective geometry,
+\href{https://arxiv.org/abs/2411.07813}{arXiv:2411.07813}.
+\bibitem{ST} P.~Seidel and R.~Thomas, Braid group actions on derived categories of coherent sheaves,
+\href{https://arxiv.org/abs/math/0001043}{math/0001043}.
+\bibitem{To} Y.~Toda, Stability conditions and Calabi--Yau fibrations,
+\href{https://arxiv.org/abs/math/0608495}{math/0608495}, Appendix, \S7.
+\end{thebibliography}
+\end{document}
