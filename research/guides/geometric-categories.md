@@ -1347,6 +1347,23 @@ PY
 
 四つの平方根の各々で一つの配置を作り、八通りの忘却の後に全ての位置を戻す。階数、四点分割と三点直線の対応、残った七点での六点の二次曲線の不在を検査する。例では階数は全て2で、一つが四節点、三つは滑らかな分岐四次になる。境界の共通楕円曲線での八通りの評価も調べる。[二次曲面の網](../../sections/pointed_net.tex) の被覆対合を行列の転置で計算し、[忘れる印の交換](../../sections/pointed_exchange.tex) を鏡映の積で計算する。共線三点組の本数が零から六の各例で、八通りの表示の間の全合成が直接の変更と一致することを確認する。
 
+## 楕円曲線のChow形式と鉛筆のGrassmann多様体
+
+[配置からのPoisson構造の延長](../../sections/pencil_poisson.tex) は一般に非退化で、最高外積は基点を持つ鉛筆の因子を切る。[葉](../../sections/pencil_leaves.tex) は非被約な基点の因子全体まで固定して得られる。零スキームは楕円曲線の対称積である。[逆形式の留数](../../sections/pencil_residue.tex) が微分を決め、[Chow形式から偏極を復元](../../sections/pencil_inverse.tex) できる。
+
+[中央の六次元のモデル](../../sections/pencil_central.tex) では、十一個の基点の条件を指定して選んだ十二点目を戻す。三次偏極は零スキームのAbel写像のファイバーとして指定する。十二点目の変更はPoisson双有理写像で行う。
+
+```sh
+python3 computations/pencil_poisson.py
+python3 -m unittest discover -s tests -p test_pencil_poisson.py
+PYTHONPATH=computations python3 - <<'PY'
+from pencil_poisson import affine_form
+print(affine_form())
+PY
+```
+
+五次の線束に対して $1+uxy,x^2-1$ が張る鉛筆を取る。十一点の評価で商を取る微分を有理関数体上で解き、六行の交代行列を得る。そのPfaffianは $u(1-576u^4)$ である。第二の切断の零は無限遠と $x=\pm1$ にある四点なので、ここで第一の切断を評価した積に一致する。別に十二点による計算との一致と、十二通りの忘却の逆を検査する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
