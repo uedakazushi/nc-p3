@@ -36,7 +36,7 @@ $J=\operatorname{diag}(1,1,-1,-1)$ を掛ける。
 \end{proof}
 
 \begin{theorem}[指定した平方類での稠密性]\label{thm:incidence-plane-density}
-前命題の $K$ 上の交換座標を用い、$\eta\in K^\times$ とする。
+命題\ref{prop:incidence-plane-fields}の $K$ 上の交換座標を用い、$\eta\in K^\times$ とする。
 $\delta\in\eta K^{\times 2}$ を課しても、所属が $C$ だけの四窓は、
 四位置の $K$ 枠を動かすと定理\ref{thm:negative-ordinary-divisors}の
 63次元因子 $\mathcal D$ に稠密である。
@@ -95,3 +95,135 @@ $2\eta$ もそうで、その表示の非零な一座標で割れば第一式に
 \path{computations/verify_incidence_lifts.py} では各例と $U$ で移した例で
 四つの六関係空間を作り、有理な場合はその重なりから得た四窓を
 四位置の枠変換と照合する。
+
+\subsubsection{最小移動を伴う全指定層の有理点}
+
+\begin{lemma}[Bell二成分の移動の代表]\label{lem:incidence-bell-shifts}
+片側反転 $M$ の $m=-(q+q^{-1})$ には、非零の $q$ を含む体上で
+次の通常表示がある。文字を $x,Y,X,z$ とする。
+\[
+ xY=Xx,\quad qxX=Yx,\quad qxz=zx,\quad
+ Y^2+qX^2=0,\quad Yz=zY,\quad Xz=zX .
+\]
+特に $q=1,-1$ でそれぞれ $DM,MT$ を得る。
+追加単純 $T$ の $b\ne0,-1$ では定理\ref{thm:extra-rational-window}の
+降下後の四窓に対して二移動の最初の二行列を
+\[
+ I_4,\qquad
+ \begin{pmatrix}
+ -1&-1&0&b\\1&1&0&0\\0&-1&-1&-1\\0&0&1&1
+ \end{pmatrix}
+\]
+に取れる。
+\end{lemma}
+\begin{proof}
+代数閉包で $v^2=q,\ \iota^2=-1,\ a=v/\iota$ とする。
+定理\ref{thm:mixed-bell-all-shifts}の一移動 $d(v,1,1)S$ を取る。
+位置0から1への写像は $\operatorname{diag}(v,1,1,1)$ である。
+従って定理\ref{thm:mixed-rational-window}の証明の最初の六関係で、
+右位置の文字0を $1/v$ 倍する。$x=x_0,\ z=x_3$ とし
+\[
+              Y=x_1+x_2,\qquad X=(x_1-x_2)/v
+\]
+と置けば、掲げた六式になる。AS性は体拡大後に判定できる。
+交点は定理\ref{thm:septic-total-incidence}による。
+
+第二の主張では $t^2=-b$ とし、同じ追加単純の定理の証明で
+$F,R,D$ を使う。補題\ref{lem:split-edge-operator}の順で
+位置0からの辺は純二式が $I,I$、混合四式が $F$ のグラフである。
+位置2からの辺は転置切断からそれぞれ $R,D,F^{\mathsf t}$ となる。
+直接計算で
+\[
+       (R^{\mathsf t}\otimes I)F=F^{\mathsf t}(I\otimes D^{\mathsf t})
+\]
+であるから、二行列 $I_4,R^{\mathsf t}\oplus D^{\mathsf t}$ は
+純二式も混合四式も送る。第二行列を $C(t)$ の基底で書くと掲げた
+行列で、行列式は $b$ である。定理\ref{thm:universal-edge-extension}
+により射影的に一意に延長でき、Galois共役で変わらない。
+各行列の一つの非零成分を1にすれば全位置で同じ体の一次写像を得る。
+\end{proof}
+
+\begin{theorem}[最小移動付きの七十二組]\label{thm:incidence-minimal-shifts}
+定理\ref{thm:incidence-field-realization}の四窓には、
+指定した幾何学的最小周期の移動も同じ最小定義体上にあるものを選べる。
+各 $F^\circ$ の一般最小周期ではこの条件を満たす点は稠密である。
+従って最小移動を要求した場合にも同定理の四種の個数は変わらない。
+\end{theorem}
+\begin{proof}
+最小周期を $e$ とする。最初の二位置から $e$ だけ先の二位置へ
+一辺を送る二行列があれば、補題\ref{lem:incidence-bell-shifts}の最後と同じ理由で十分である。
+四枠を基礎体上で動かしてもこの性質は保たれる。
+
+\paragraph{一般最小周期が1の五十七個}
+単独成分のうち $L,Q,N,P,S,E$ の六個は
+定理\ref{thm:six-rational-transversals}の四辺が同じ表示、
+$M$ は前補題でよい。実際 $q\mapsto m$ は支配的であり、
+$q^2\ne1$ では他の成分を避ける。
+孤立splitには補題\ref{lem:split-graded-shifts}の
+$G_{\mathsf I}$ を使う。符号付きの四個は定理\ref{thm:elliptic-power-forms}
+により、最小体上のどの四窓にもその体上の通常表示がある。
+交点 $DM,MT$ には前補題を使う。
+残る四十三個は命題\ref{prop:incidence-polynomial-models}と
+命題\ref{prop:incidence-mixed-models}の通常六関係を使えばよい。
+各場合でこれらの表示の四枠飽和が稠密なので、真に小さい閉集合を避けることができる。
+
+\paragraph{一般最小周期が2または4の七個}
+$W$ の四移動は定理\ref{thm:canonical-four}の縮約で定義できる。
+$B$ の一般の四窓では定理\ref{thm:marked-reflection-rationality}の
+証明の通り、射影安定群が自明である。
+従って二移動の射影類は一意で、有理な四窓ではこれも有理になる。
+$D$ と $BW$ はそれぞれ定理\ref{thm:septic-five-coordinates}と
+命題\ref{prop:incidence-bw-models}で第一辺と第三辺を同じに取れる。
+$T$ は前補題を用いる。
+$C,CW$ には命題\ref{prop:incidence-cw-models}と同じ負交換の
+Gram表示 $w$ を使う。$P$ が文字の $(01)(23)$ を表し、
+$J=\operatorname{diag}(1,1,-1,-1)$ なら
+\[
+              (I\otimes P)w(J\otimes JP)^{\mathsf t}=-w^{\mathsf t}
+\]
+が係数の恒等式である。従って $I,P$ が最初の二行列になる。
+以上の各表示で稠密性は定理\ref{thm:incidence-field-realization}と同じである。
+
+\paragraph{一般より小さい周期の八組}
+$B,W$ の周期1では補題\ref{lem:incidence-single-models}の
+巡回または符号付き巡回の例を使う。同じ補題の $W$ の周期2の例では、
+両位置に $\operatorname{diag}(1,-1,-1,1)$ を作用させると第三辺に移る。
+$BW$ の周期1では上記の第一の鉛筆の反転が有理であり、
+与えた切断の基底で両位置に $\operatorname{diag}(1,1,-1,-1)$ を使える。
+$D$ の周期1も同じ補題で有理数上にある。
+$T$ の周期1では例外二鎖に補題\ref{lem:split-graded-shifts}の
+$P_1\oplus Q_1$ を用いる。
+$C,CW$ の周期1は定理\ref{thm:incidence-plane-density}で $\eta=1$ とすればよい。
+
+一般最小周期の一覧と追加の組の尽性には
+定理\ref{thm:incidence-generic-periods}を使った。
+\path{computations/verify_incidence_shifts.py} で二成分の公式と
+負交換の恒等式を変数のまま、また十八例で二行列と関係空間を照合する。
+\end{proof}
+
+\begin{corollary}[基礎体上での最少点数]\label{cor:incidence-degree-nine}
+標数零の体 $K$ で、$-1,-3$ のうち $K$ で平方であるものの数を $s$ とする。
+$K$ 上のAS閉点を有限個取り、幾何学的にその上にある点で十七成分を覆う。
+このとき閉点の最少個数は $7+s$、剰余体次数の和の最小値は9である。
+各閉点で四辺が正次元で、剰余体上に一移動を持つことを要求しても、
+二つの最小値を同時に達成できる。
+次数の和が9の場合、次数1の点が $5+2s$ 個、次数2の点が $2-s$ 個である。
+十七成分全てを有理点で覆える最小の拡大体は
+$K(\sqrt{-1},\sqrt{-3})$ である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:component-fields}で、孤立した四つの符号付き成分以外の
+成分は全て個別に不変である。従って一閉点上の幾何点では、
+それら十三成分への所属集合は同じである。
+定理\ref{thm:nine-component-points}の証明により十三成分には五点を要し、
+残る二対は、各々平方根があれば二閉点、なければ少なくとも一閉点を要する。
+後者の剰余体は対応する平方根を含む。これらは孤立成分であり、
+平方根が同じ拡大体を生成しても二対を一閉点で覆うことはない。
+これで両下界と等号での次数が従う。
+
+同じ九点定理の三通りの所属で、それぞれ
+定理\ref{thm:incidence-minimal-shifts}を周期1で使う。
+各指定で最小体上の点があり、共役対には一方の点とその共役を使う。
+いずれも $B,W$ 以外の成分が通るので四辺とも正次元である。
+最後の主張も平方根の必要性とこの構成から従う。
+\end{proof}

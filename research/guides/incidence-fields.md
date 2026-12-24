@@ -123,3 +123,37 @@ PY
 平方類が自明でないときも `ordinary` は同じ形の二次体上の行列を返す。
 `window` は有理係数用なのでその場合には適用しない。
 ここでの二平方の和の制約は交換座標を有理数上に取ったときの結論である。
+
+## 最小移動も同じ体で指定する
+
+最初の二つの行列で、第一辺を指定周期だけ先の辺に送ることを検算する。
+AS窓に関する一辺からの一意延長を用いている。`is_shift` 自体はAS性の検査を含まない。
+
+```sh
+python3 computations/verify_incidence_shifts.py
+```
+
+全七十二組を、明示した十八例、前出の四十三族、残る十一の標準表示に分ける。
+十八例では六関係の張る空間もAS性も検査する。他のケースの所属と周期は
+主稿 `sections/incidence_lifts.tex` とそこで引用した定理を参照する。
+最後の四行は $-1,-3$ の平方根があるかに応じた閉点の最少個数と最小総次数を示す。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+from sympy import eye
+from incidence_charts import window
+from incidence_shifts import extra_matrix, is_shift, mixed
+from split_representatives import representative
+
+for q in (1, -1, 2):
+    edge = mixed(q)
+    print(q, edge.shape, is_shift(window(edge), 1, eye(4), eye(4)))
+w = representative('extra', 2, window=True)
+print('extra', is_shift(w, 2, eye(4), extra_matrix(2)))
+PY
+```
+
+三つの `q` は順に七次と片側反転の交点、片側反転と追加単純の交点、
+片側反転だけの点を与える。`extra_matrix` は追加単純での二移動の第二行列である。
+四つの判定は全て `True` になる。この存在命題では最小移動を持つ代表を選んでいる。
+他の基礎体上の表示を指定した場合には、移動に拡大体を要することがある。
