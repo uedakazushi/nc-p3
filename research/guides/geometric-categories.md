@@ -943,3 +943,19 @@ PY
 ```
 
 最後の例では座標変換後の二元六次式から $c=8$ を得る。三次と五次の写像の式、二面体群の対合、判別式、六次式の交代縮約、二節点の極限と四枚の写像の導関数を直接照合する。Jacobi多様体の自己準同型環を非常に一般の点で決定する証明には、消滅サイクルと実乗法の二つの固有空間のモノドロミーを用いる。
+
+## 反転の二曲線の三つの極限
+
+双対により固定される二次同種写像に向かうと、[四次曲面の二つの退化](../../sections/reflection_limits_quartic.tex) になる。$\kappa=-256$ では対称表示の基点が一つでき、$\kappa=0$ では二次曲面の二重被覆になる。後者の分岐曲線は [二つの三次写像のグラフ](../../sections/reflection_limits_graphs.tex) で、その合成の固定点は重複度 $(9,1)$ または $(5,5)$ となる。同じ重複度ごとに二組あり、四次偏極から来るのは位数4の対称性を持つ組である。[安定写像への延長](../../sections/reflection_limits_maps.tex) では、尖点 $\kappa=\infty$ だけが三乗写像と一次写像の貼合せになる。
+
+```sh
+python3 computations/reflection_limits.py
+python3 -m unittest discover -s tests -p test_reflection_limits.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_limits import cubic, fourth_order
+for b in (3,-1):
+    print(cubic(b), fourth_order(b))
+PY
+```
+
+格子の出力は正定値Gram行列の三成分、判別群の位数、図式と射影の置換群の位数、判別群への像の位数、向きを保つ等長群の位数、グラフの対の自己同型群の位数である。最後の例では合成の固定点を切る式が $8X^9Z$ と $-8X^5Z^5$ になり、二直線の交換と $i$ 倍を組み合わせた変換でグラフが移る。
