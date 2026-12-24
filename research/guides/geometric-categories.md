@@ -751,6 +751,25 @@ print(sorted(Counter(len(s) for s in flats(a) if len(s) >= 3).items()))
 PY
 ```
 
+## 反転の二つの三角形、種数二曲線、負成分
+
+* [反不変周期](../../sections/reflection_triangles_period.tex) でA7の [原始閉包](../../sections/reflection_triangles_glue.tex) を取るとE7の二倍になる。直交補を二で割った [許される周期](../../sections/reflection_triangles_domain.tex) は [積偏極でない主偏極アーベル曲面](../../sections/reflection_triangles_wedge.tex) の周期で、貼合せの印が [二捩れ上の二つの平面](../../sections/reflection_triangles_theta.tex) を与える。
+* [滑らかな種数二曲線と偶シータ標数](../../sections/reflection_triangles_curve.tex) で圏と往復できる。[標準被覆](../../sections/reflection_triangles_kummer.tex) はJacobi多様体のKummer曲面。同じ曲線上の [異なる二つの偶シータ標数](../../sections/reflection_triangles_negative.tex) を順に選び、二点を除いた商直線上の一点を添えると、負成分の楕円域のうち付随する種数二曲線が滑らかな全圏を得る。
+* [直接構成](../../sections/reflection_triangles_web.tex) では二平面の交線上の六点を使う。[二つの三角形からの逆](../../sections/reflection_triangles_diagonal.tex)、[法二の空間による共通の付番](../../sections/reflection_triangles_marking.tex) と [複比の剛性](../../sections/reflection_triangles_six.tex) により、[周期による対応と付番まで一致](../../sections/reflection_triangles_identity.tex) する。
+
+[検算](../../computations/reflection_triangles.py) の `web` は最初の三点と残る三点から四つの二次形式の行列と二組の三頂点を返す。次の例は二つの対角系の確認である。入力の各点は斉次座標を用いる。
+
+```sh
+python3 computations/reflection_triangles.py
+python3 -m unittest discover -s tests -p 'test_reflection_triangles.py'
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_triangles import web
+forms, a, b = web([(1, 0), (0, 1), (1, 1), (2, 1), (3, 1), (5, 1)])
+print([list((a.T*m*a).diagonal()) for m in forms])
+print([list((b.T*m*b).diagonal()) for m in forms])
+PY
+```
+
 ## 反転の行列式四次、二次同種写像と線織面
 
 [四次曲面の全条件](../../sections/reflection_quartic_image.tex)から
