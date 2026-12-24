@@ -318,3 +318,29 @@ PY
 [交叉判定](../../sections/ore_ruled_incidence.tex)の実装で `B4` は純平方の四重根、`E23` は例外の二辺、
 `None` はこの範囲の他成分の該当なしを示す。`recover` は二つの標準枠のいずれかで使う。
 `incident` は有理係数で C が正則な場合に用いる。`L` と返れば四平面型の分類に移る。
+
+## 節点四次での七本と楕円曲線の四捩れ
+
+[相異なる七点の分類](../../sections/plane_nodal_geiser.tex)には節点のみの被約平面四次を使える。
+節点を先に吹き上げてから分岐二重被覆を取る。七直線は節点をそれぞれ三本ずつ通り、
+一本ずつ選んだ持上げを互いに交わらないようにできることを課す。
+三本の三点直線を通す点は、対合の基点から消えても孤立不動点として戻る。
+[七本組の数](../../sections/plane_nodal_count.tex)の表は射影自己同型で割る前の数である。
+出力は節点数、直線成分数、直交根の組の軌道の大きさ、三点直線の配置数、七本組数の順である。
+
+[二平面一二次曲面型に入る七点](../../sections/plane_harmonic.tex)は中心一つと軸上の二点を固定し
+二組を交換する射影対合で判定できる。下では有理点を任意の枠で入力できる。
+[楕円曲線と位数四の巡回部分群](../../sections/plane_harmonic_elliptic.tex)の対応はこの交叉の
+二節点の場合に限る。位数二の点を残して部分群を忘れると同じ分岐四次になる二圏がある。
+`elliptic` は二つの座標 λ,h と正規化の j を返し、四次が可約なときは `None` を返す。
+
+```sh
+python3 computations/verify_nodal_geiser.py
+python3 computations/verify_plane_harmonic.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_harmonic import harmonic_points, identify, elliptic
+for r,s in [(2,3),(1,3),(1,-1)]:
+    p = identify(harmonic_points(r,s))
+    print(p, elliptic(*p))
+PY
+```

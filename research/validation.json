@@ -1,34 +1,41 @@
 {
   "schema_version": 3,
   "date": "2026-12-24",
-  "mathematical_version": 2780,
+  "mathematical_version": 2781,
   "organization_revision": 7,
-  "scope": "L(1,1,2)の全AS域の圏と幾何の対応を証明。可換類上では他の三成分を外すと冪零場が一意になり、二次錐のベクトル場の倍率が相対接線と底の接線で決まる。純平方と例外の各三類も切断と微分で判定。",
+  "scope": "相異なる七点と節点のみの任意の被約四次の許容な七本組の対応。直交根から全九型の個数を証明。消える基点は孤立不動点として回復。二平面一二次曲面型との交叉は調和な対合で、二節点の場合は楕円曲線の位数四の部分群と商上の一点で分類。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "L(1,1,2)の全AS域の圏と幾何の対応を証明。可換類上では他の三成分を外すと冪零場が一意になり、二次錐のベクトル場の倍率が相対接線と底の接線で決まる。純平方と例外の各三類も切断と微分で判定。",
+    "note": "相異なる七点と節点のみの任意の被約四次の許容な七本組の対応。直交根から全九型の個数を証明。消える基点は孤立不動点として回復。二平面一二次曲面型との交叉は調和な対合で、二節点の場合は楕円曲線の位数四の部分群と商上の一点で分類。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/ore_ruled.tex:lem:ore-linear-direction",
-      "sections/ore_ruled.tex:thm:ore-ruled",
-      "sections/ore_ruled_incidence.tex:thm:ore-ruled-incidence",
-      "sections/ore_ruled_incidence.tex:cor:ore-all-geometry"
+      "sections/plane_harmonic.tex:thm:plane-harmonic",
+      "sections/plane_harmonic.tex:thm:plane-harmonic-quartic",
+      "sections/plane_harmonic.tex:cor:plane-harmonic-incidence",
+      "sections/plane_harmonic_elliptic.tex:thm:plane-harmonic-elliptic",
+      "sections/plane_harmonic_elliptic.tex:cor:plane-harmonic-cremona",
+      "sections/plane_nodal_geiser.tex:lem:plane-nodes",
+      "sections/plane_nodal_geiser.tex:lem:plane-nodal-lattice",
+      "sections/plane_nodal_geiser.tex:thm:plane-nodal-inverse",
+      "sections/plane_nodal_geiser.tex:prop:plane-nodal-linear",
+      "sections/plane_nodal_geiser.tex:cor:plane-nodal-cremona",
+      "sections/plane_nodal_count.tex:thm:plane-nodal-count"
     ],
-    "checked": "線型方向の一意性、両型の不変式環と錐の変換、体積の倍率、Casimirと第二の跡零場、同値の持上げ、六つの交点の実際の関係グラフと平面および中央の判定を確認。",
-    "limits": "複素線型共変アーベル圏の全域。錐の場は可換類に流入するQからS、P、Lを除いた範囲。これら三成分との交叉では既存の平面、中央、長さ四の分類を使う。全域の族での同値や導来同値は主張しない。"
+    "checked": "七点での特殊化と全交叉、判別式、正規化と四捩れ、分岐値の選択、節点の同時解消と逆構成、孤立不動点、Cremona共役を点検。直交根と三点直線から二通りに七本組を数え全九型で一致。",
+    "limits": "複素線型共変アーベル圏。平面の相異なる七点では節点と七本組による分類。数表は四次の射影自己同型群で割る前の個数。位数四の構成は二平面一二次曲面型との交叉のうち二節点の部分であり、一般の二節点四次への主張ではない。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Signed cyclic fiber, Poisson cones, seven-dimensional horizontal forms, intrinsic standard objects, log split and exact commutator, additive invariants and lifts of automorphisms.",
-      "Rank-five Jacobian and exceptional two-edge graphs. Plane, central, noncommutative Ore and four-plane classifications."
+      "Seven-point reconstruction, three-point lines, planar incidence, Geiser net and its E7 lattice, graph of the anticanonical map.",
+      "Blowups and double covers, local simultaneous resolution of surface nodes, degree-two pencils on elliptic curves, adjunction and Riemann–Roch. Fixed loci, function fields of conic bundles and finite orthogonal-root enumeration."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -630,15 +637,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and Ore sections with the vector fields on the quotient cone.",
+    "scope": "Plan and planar sections with harmonic configurations, marked plane quartics and orthogonal roots.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2771 (f4eb4ee6), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6321 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 6453,
-    "current_description": "既存6449件と証明資産を保持。冪零場の商曲面と相対接線、純平方と例外の判定を追加し、全Ore圏を幾何で分類。旧補助結果161件の確認状態は変えない。"
+    "result_count": 6464,
+    "current_description": "既存6453件と証明資産を保持。平面七点と節点四次、楕円曲線の四捩れ、九場合の七本組の計数を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2887,8 +2894,8 @@
       ]
     },
     "after": {
-      "nodes": 9608,
-      "edges": 28917,
+      "nodes": 9619,
+      "edges": 28955,
       "sizes": [
         912,
         1274,
@@ -2922,16 +2929,30 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:ore-linear-direction",
-        "thm:ore-ruled",
-        "thm:ore-ruled-incidence",
-        "cor:ore-all-geometry"
+        "thm:plane-harmonic",
+        "thm:plane-harmonic-quartic",
+        "cor:plane-harmonic-incidence",
+        "thm:plane-harmonic-elliptic",
+        "cor:plane-harmonic-cremona",
+        "lem:plane-nodes",
+        "lem:plane-nodal-lattice",
+        "thm:plane-nodal-inverse",
+        "prop:plane-nodal-linear",
+        "cor:plane-nodal-cremona",
+        "thm:plane-nodal-count"
       ],
       "sizes": [
-        1772,
-        1774,
-        1776,
-        1810
+        1702,
+        1783,
+        1786,
+        1786,
+        1785,
+        1780,
+        1782,
+        1784,
+        1785,
+        1790,
+        1787
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2992,32 +3013,37 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2780,
+    "version": 2781,
     "results": [
       {
-        "command": "python3 computations/verify_ore_ruled.py",
+        "command": "python3 computations/verify_plane_harmonic.py",
         "result": "PASS",
-        "scope": "Both Jordan types with arbitrary coefficients, full changes of frame, determinant, Jacobi, inverse, three pure-square, three exceptional, two log representatives. The proof of exhaustion and the lifting of isomorphisms are in the manuscript."
+        "scope": "Seven zeros and conic minors, anticanonical net, both discriminants, diagonal conic splitting, branch choices and Legendre identity. Four tests on arbitrary frames, reconstruction, elliptic values and invalid data."
       },
       {
-        "command": "research/guides/geometric-categories.md and tests/test_ore_ruled.py",
+        "command": "python3 computations/verify_nodal_geiser.py",
         "result": "PASS",
-        "scope": "New guide example, four tests for reconstruction, directions, invariant sections, fixed points and invalid inputs. Visually checked three pages, then realigned the frame formula."
+        "scope": "63 root pairs, 576 blowdowns, full signed orthogonal configurations via the nine unsigned orbits. The count by labelled triples gives the same nine answers. Three further tests on counts, concurrence, sign and deck involution. The geometric interpretation and simultaneous resolution are manuscript arguments."
+      },
+      {
+        "command": "research/guides/geometric-categories.md",
+        "result": "PASS",
+        "scope": "Guide example for recognition of the harmonic quartic. Visually checked the marked elliptic construction, nodal reconstruction, birational cases and root count."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 1772, 1774, 1776, 1810 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 11 additional closures of sizes 1702, 1783, 1786, 1786, 1785, 1780, 1782, 1784, 1785, 1790, 1787 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 18-page integrated sections with 50 external labels and 9-page extract with 26 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 23-page integrated sections with 24 external labels and 14-page extract with 13 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
         "result": "PASS",
-        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 4 targeted tests. No independent audit."
+        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 7 targeted tests. No independent audit."
       }
     ]
   },
