@@ -413,6 +413,27 @@ for r,s in [(2,3),(1,3),(1,-1)]:
 PY
 ```
 
+## 負成分の楕円域とPrym
+
+[独立稿](../../papers/elliptic-equivalences.tex) の `th:criterion` と `th:elliptic-open` の開部分全体で次の対応を使える。
+
+* [乗法核の二直線](../../sections/negative_elliptic_configuration.tex) から分岐二組、相異なる追加二点、二組をそれぞれ交換する対合の商上の一点を取る。[逆構成](../../sections/negative_elliptic_inverse.tex) は倍写像を二つの二次同種写像に分け、二重被覆の持上げの違いを転置と四捩れで吸収する。
+* [周期1](../../sections/negative_elliptic_period.tex) は商への分岐または相手の組との重なりである。[種数2の曲線](../../sections/negative_elliptic_theta.tex) は整で、節点数0、1、2で分解数は90、24、6。特殊な曲線では自己同型による同一視を加える。
+* 滑らかなとき、非零二捩れと、その加算で偶のままである偶シータ標数を取る。[Prymの二次商](../../sections/negative_elliptic_prym.tex) が元の楕円四次となる。[等方旗](../../sections/negative_elliptic_flags.tex) は45本。一般の曲線上で各々が異なる楕円四次を与える。[商直線](../../sections/negative_elliptic_quotient.tex) が有理でも種数2の曲線を粗空間の一般点で族にすることには障害がある。
+
+[有限の検算](../../computations/negative_prym.py) は分解と旗を数え、八捩れの範囲内で降下、両方の持上げ、禁止因子、周期を比較し、座標交換を確認する。全域の主張には本文の証明を使う。
+
+```sh
+python3 computations/negative_prym.py
+python3 -m unittest discover -s tests -p 'test_negative_prym.py'
+PYTHONPATH=computations python3 - <<'PY'
+from negative_prym import decompositions
+for n in range(3):
+    rows = list(decompositions(n))
+    print(n, len(rows), sum(a in t or b in s for a,b,s,t in rows))
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
