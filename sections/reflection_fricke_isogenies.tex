@@ -1,0 +1,109 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{双対を同一視した二次同種写像}
+\label{sec:reflection-fricke-isogenies}
+
+\begin{theorem}[二次同種写像からの二つの圏]\label{thm:reflection-fricke-isogenies}
+楕円曲線の次数2の同種写像 $\phi:E\to E'$ を、両端の同型で作る可換図式と
+双対同種写像への交換で割る。$\phi$ がその双対と同型になる場合を除く。
+このデータの同型類と $\mathcal B_3$ の圏同値類の間にも、
+同じデータと $\mathcal B_5$ の圏同値類の間にも自然な全単射がある。
+複素解析的な粗モジュライ曲線はともに
+\[
+  \left(\mathbb H/\Gamma_0(2)^+\right)
+       \setminus\{[i/\sqrt2],[(1+i)/2]\}
+           \ \simeq\ \mathbb A^1_\mathbb C\setminus\{-2,2\}
+\]
+である。ここで $\mathbb H$ は上半平面、
+$\Gamma_0(2)^+$ は $\Gamma_0(2)$ に $w_2:\tau\mapsto-1/(2\tau)$ を加えた群である。
+同一のデータに付随する二つの圏は導来同値でもない。
+\end{theorem}
+\begin{proof}[周期への作用]
+補題\ref{lem:reflection-fricke-periods}の $\Omega$ の一方の成分を
+\[
+                       P(\tau)=(2\tau^2,\tau,1),\qquad \tau\in\mathbb H
+\]
+とする。$v$ の符号を替えると成分が入れ替わる。
+この成分を保つ $O(T)$ の射影像を求める。
+有理数上で定義された二次曲線の自己同型なので、
+$\tau$ への作用は正行列式の有理一次分数変換である。
+$g=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&\delta\end{smallmatrix}\right)$
+の等長作用は全体の符号を除き
+\[
+             P(\tau)\longmapsto
+    \frac{(\gamma\tau+\delta)^2}{\det g}\,P(g\tau)
+\]
+となる。実際、この式は二次式の係数比較で線型写像を与え、
+$(P(\tau),P(\sigma))=-2(\tau-\sigma)^2$ を保つ。
+$\Gamma_0(2)$ の元なら $\gamma$ は偶数なので係数は整数であり、
+$w_2$ なら $(u,v,w)\mapsto(w,-v,u)$ である。
+
+逆にこの二種で生成される群は $\mathbb P^1(\mathbb Q)$ に推移的である。
+既約分数の分母が偶数なら $\Gamma_0(2)$ で $\infty$ から移せる。
+奇数なら同群で $0$ から移せるので $w_2$ を先に使えばよい。
+従って $\infty$ を保つ元を調べれば十分である。
+$\tau\mapsto r\tau+s,\ r>0$ では $(1,0,0)$ が符号を除き $r$ 倍となるから
+原始性により $r=1$ で、$(0,0,1)$ の像から $s$ は整数である。
+これで射影像が分かった。
+\end{proof}
+
+\begin{proof}[除外する二つの軌道]
+どの軌道にも
+\[
+                 |\operatorname{Re}\tau|\le1/2,\qquad |\tau|^2\ge1/2
+\]
+を満たす点がある。実際、$w_2$ は $\Gamma_0(2)$ を正規化するので、
+虚部の最大値が取れる。虚部の分母は $|c\tau+d|^2$ またはその2倍で
+$c,d$ が整数だからである。そこで整数平行移動を使えば、$w_2$ でさらに
+虚部を大きくできないことから後の不等式も従う。
+この領域で $\operatorname{Im}\tau\ge1/2$ である。
+
+$t=(a,c/4,b)$ に直交する条件は
+\[
+        2b\tau^2-c\tau+a=0,\qquad
+        \tau=\frac{c+i\sqrt N}{4b},\qquad N=8ab-c^2=-4t^2,\qquad b>0
+\]
+である。符号は $b>0$ に取った。
+$N=8,4$ では $b=1$ となる。
+$|c|\le2$ と合同式により順に $c=0,\ \pm2$ となる。
+従って除く点は主張の二軌道である。これらは実際に異なる。
+一つの実周期平面に直交する二本の有理ベクトルの平方の比は有理数の平方だからである。
+\end{proof}
+
+\begin{proof}[同種写像との往復]
+$E_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)$ と置く。
+二次同種写像は核である非零二捩れ点の指定と同じである。
+格子の基底を選んでこの点を $1/2$ にすれば
+\[
+                 \phi_\tau:E_\tau\longrightarrow E_{2\tau},
+                           \qquad z\longmapsto2z
+\]
+となる。二捩れ点を保つ基底変更は $\Gamma_0(2)$ である。
+双対は $E_{2\tau}$ の $\tau$ を核とするので、これは $w_2$ の作用である。
+従って周期から同種写像が取れ、同種写像からは上の $P(\tau)$ と
+補題\ref{lem:reflection-fricke-periods}の構成でそれぞれの圏に戻る。
+全ての基底変更と貼合せの自由度が上の群で尽くされている。
+
+除外条件を同種写像だけで確認する。
+$y^2=x(x^2+Ax+B)$ において $(0,0)$ を核の非零点とする。
+$B\ne0,\ A^2\ne4B$ であり、$r=A^2/B$ は標識付き楕円曲線の完全な不変量である。
+実際、この形の間の同型は $x,y$ を重み2,3で拡大する。
+商と双対核は
+\[
+       A'=-2A,\qquad B'=A^2-4B,\qquad
+       x'=x+A+B/x,\quad y'=y(1-B/x^2)
+\]
+で与えられる。代入で式が確かめられ、残る二つの二捩れ点は $(0,0)$ に移る。
+よって $r'=4r/(r-4)$ で、$z_0=(r-4)/4$ は逆数に移る。
+双対による商は $s=z_0+z_0^{-1}$ であり、双対で固定されるのは $s=\pm2$ である。
+先の二軌道はともに固定される。$i/\sqrt2$ は $w_2$ の固定点、
+$(1+i)/2$ は $w_2$ で $-1$ だけ平行移動するからである。
+従って丁度この二つを除けばよい。
+
+粗モジュライの局所解析構造でもこの全単射を使える。
+定理\ref{thm:reflection-chain-families}の同時解消は型を保つ族に局所周期を与え、
+逆に周期の小円板上でK3曲面から対称行列の族を構成できた。
+有限安定群による同一視も、偏極を保つTorelli定理と上の貼合せにより
+周期への作用と一致する。最後に二つの型は行列式四次の特異点型が異なるから、
+定理\ref{thm:reflection-quartic-image}と系\ref{cor:derived-geometries}により
+導来同値でもない。
+\end{proof}

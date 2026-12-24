@@ -890,3 +890,21 @@ PY
 ```
 
 巡回性を仮定せず、各分割で極小ノルムを使って等方的部分群を列挙する。三つの貼合せでは反等長性を判別群の全元で確かめる。[局所変形](../../sections/reflection_chain_families.tex) の計算では、切れ目の係数が整数になる捩れ元を数える。異なる型の間で特殊化できる組は推移的なものを含めて661組となる。最後の例で3重被覆が残るのは $9+1$ と $6+3+1$ と $3+3+3+1$ である。表の数値作用の生成元は $m_i$ の最大公約数である。
+
+## 同じK3曲面上の二つの反転の型
+
+$A_{17}+A_1$ と $2A_9$ のうち、滑らかな部分の捩れがそれぞれ位数3と5の二曲線を取る。
+[除く周期と偏極を交換する際の壁](../../sections/reflection_fricke_periods.tex) は一致する。
+どちらの圏も [次数2の同種写像を双対で割ったデータ](../../sections/reflection_fricke_isogenies.tex) で復元できる。
+双対で固定される二点は除く。[同種写像の両端が同型になる一点](../../sections/reflection_fricke_lines.tex) だけで前者の四次に一本の直線が生じる。後者に直線はない。
+
+```sh
+python3 computations/reflection_fricke.py
+python3 -m unittest discover -s tests -p test_reflection_fricke.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_fricke import rectangular
+print(rectangular(105))
+PY
+```
+
+[偏極を忘れたときの重複](../../sections/reflection_fricke_kummer.tex) を、判別群の貼合せとは独立に、周期に直交する原始法線の列挙と二次形式の簡約で調べる。最後の例は超越格子のGram行列が対角成分 $4,210$ の場合で、法線の第一・第三成分が $(105,1),(35,3),(21,5),(15,7)$ の四つとなる。同じK3曲面上で二型を合わせて八つの導来同値類を得る。次数2のKummer曲面への有理写像の存在にはMorrisonの定理を用いる。この有理写像は圏の復元には不要である。
