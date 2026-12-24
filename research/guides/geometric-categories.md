@@ -624,3 +624,22 @@ PY
 ```
 
 上の第二行は六つの交換関係のうち一組だけを変えた例である。第二対称冪のコホモロジーの次元は可換で4、非可換では高々2であり、この例で2を取る。最後の階数は第三外冪の退化条件を微分し、80次元から100次元への写像の余核で測った値である。
+
+## K3と種数十一の曲線で任意の二つの圏を比較する
+
+[積の一般切断](../../sections/product_k3.tex)では、射の空間の積に基点のない十切断を得る。四つを選べば二つの四次偏極を持つK3、五つを選べば次数十の互いに残余な二束を持つ種数十一の曲線となる。どのAS点でも滑らかな切断が取れる。各々に残る六次元、五次元の切断部分空間も保つ。
+
+[曲線を共有する曲面の間の変更](../../sections/product_links.tex)を許すと、連結成分が一つの起点付きの類となる。曲線データの同型が一組あれば、対応する切断の族は同型である。起点を外すには安定束の二つの対合の合成による巡回を取る。[積の次数](../../sections/product_double_locus.tex)と[像の節点](../../sections/product_nodes.tex)から、可換性や曲面因子の総次数が二か否かを読める。[同じ曲面での二つの圏](../../sections/product_reye.tex)では、交換の対合の不変系から可換の圏、反不変系から反転の反対階数六が得られる。
+
+```sh
+python3 computations/verify_product_sections.py
+python3 -m unittest discover -s tests -p test_product_sections.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_sections import node_chart
+p, bad = node_chart()
+print(p.as_expr())
+print(p.degree(), p.is_sqf, bad)
+PY
+```
+
+二重平面の例の十対を有理数上のGröbner基底で調べる。`bad` は第四座標を含む小行列式が消える根に対応する最大公約数の次数である。滑らかさの証明では、整数行列を法1009で全階数と確認し、有理数上の全射性を得る。K3の二つの四次模型と曲線の二つの決定式表示を別々に検算する。
