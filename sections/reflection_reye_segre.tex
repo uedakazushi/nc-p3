@@ -1,0 +1,69 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{三次曲面からの変形とSegre三次多様体の十節点}
+\label{sec:reflection-reye-segre}
+
+\begin{theorem}[十本を保つ軌跡に横断する十超平面]\label{thm:reflection-reye-segre}
+定理\ref{thm:reflection-reye-cubic}の三次曲面の場合、
+十本を保つ局所部分は滑らかな四次元である。
+これに横断する五次元空間を $\sum_{i=1}^6 z_i=0$ と書くと、
+直線の残る軌跡は
+\[
+                 z_i+z_j+z_k=0,\qquad
+                       |\{i,j,k\}|=3
+\]
+という十超平面の和である。相補な二組は同じ式を与える。
+これはこの五次元空間の双対射影空間内のSegre三次多様体
+\[
+                 \sum_{i=1}^6 y_i=0,\qquad
+                 \sum_{i=1}^6 y_i^3=0
+\]
+の十節点に双対な配置である。ここでは和が零の空間とその双対を
+六座標の標準内積で同定する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:reflection-lines-ten}の二元部分集合の順を
+$12,13,14,15,23,24,25,34,35,45$ とする。
+各々について次の二文字に6を加えた三つの場所を1、他を $-1$ とし、
+表示の符号を掛ける。
+\[
+        +12,\ -13,\ -24,\ +34,\ -25,\ +45,\ -14,\ +23,\ +15,\ -35 .
+\]
+得た十ベクトルのGram行列は定理\ref{thm:reflection-reye-walls}の $2G$ である。
+実際、二つの三つ組が $a$ 点を共有すれば、符号を掛ける前の積は
+$4a-6$ であり、表示の符号を掛けて元の添字が交わらなければ2、
+交われば $-2$ を得る。
+全三つ組を相補を除いて尽くすので、張る空間は和が零の五次元空間である。
+二文字を一文字ずつ取り替えたときの差からも分かる。
+従って前定理で表示の超平面を得る。
+
+Segre三次多様体の特異点は六つの平方が全て同じで和が零だから、
+これら十ベクトルの射影点である。
+各点での対角Hessianを和が零の空間に制限すると、
+根基はその点の張る直線だけになる。
+従って全て通常二重点であり、表示の双対性を得る。
+\end{proof}
+
+\begin{corollary}[残せる直線集合の総数]\label{cor:reflection-reye-flats}
+定理\ref{thm:reflection-reye-table}の $A$ 型では、
+任意の部分集合をちょうど残せる。
+$D_4,D_5,E_6$ 型では残せる部分集合の個数を余次元ごとに数えると、
+次の多項式を得る。中心から全ての直線が消える場合も数えた。
+\[
+\begin{array}{c|l|r}
+   &\sum_I t^{\operatorname{codim}(I)}&\text{総数}\\ \hline
+  D_4&1+4t+6t^2+t^3 &12\\
+  D_5&1+6t+15t^2+11t^3+t^4 &34\\
+  E_6&1+10t+45t^2+75t^3+30t^4+t^5 &162
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+$A$ 型では補題\ref{lem:reflection-reye-roots}の二群を区別する
+符号列を $s$ とすると $G=2\operatorname{Id}+ss^{\mathsf t}$ で正定値である。
+他の場合には表の組で $G$ を作り、各部分集合について
+対応する列が張る部分空間を取る。
+その次元を $a$ とし、含まれる列の添字全体が初めの集合と等しい場合に限り
+$t^a$ を加える。これは定理\ref{thm:reflection-reye-walls}の条件そのものである。
+具体的な全数計算は \path{computations/reflection_reye_walls.py} で与える。
+例えば $E_6$ での余次元3は三本を残す60組と四本を残す15組からなる。
+\end{proof}

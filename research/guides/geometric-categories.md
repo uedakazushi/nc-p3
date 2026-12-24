@@ -731,6 +731,26 @@ print([format(a, '010b') for a in lines(STANDARD, {U, 7, U ^ 7})])
 PY
 ```
 
+## 反転の十四の直線配置とSegre三次多様体
+
+* [反不変な根系の一つの成分](../../sections/reflection_reye_roots.tex) のCoxeter数から2を引けば直線の本数となる。[法二での根の像](../../sections/reflection_reye_binary.tex) で、直線と十節点の [十四の入射配置](../../sections/reflection_reye_table.tex) を得る。可能な本数は0から6と10である。[標準被覆の周期](../../sections/reflection_reye_existence.tex) を指定して全行を実現し、その [非常に一般の点での個数](../../sections/reflection_reye_stabilizer.tex) も決められる。
+* [抽象Enriques曲面からの復元](../../sections/reflection_reye_cubic.tex) により、五面体表示を持つ滑らかな三次曲面に対応する条件は根系にE6成分があることである。六本の直線が二つの三角形を作る場合にも、曲面だけからこの型の圏が決まる。
+* [直線が変形後も残る条件](../../sections/reflection_reye_walls.tex) はGram行列で決まる。十本では [Segre三次多様体の十節点に双対な配置](../../sections/reflection_reye_segre.tex) が現れる。十本の一部だけが残る可能性は、空集合と全体も数えて162通りである。
+
+[根系の計算](../../computations/reflection_reye_roots.py) は基底を全て調べ、配置ごとのWeyl軌道とその大きさを出す。A7+ は法二の像が単射でない方である。[変形の計算](../../computations/reflection_reye_walls.py) は余次元と残る直線数を組にして数える。次の例はD5で六本のうち三本以上を残せる集合を本数ごとに数える。
+
+```sh
+python3 computations/reflection_reye_roots.py
+python3 computations/reflection_reye_walls.py
+python3 -m unittest discover -s tests -p 'test_reflection_reye_*.py'
+PYTHONPATH=computations python3 - <<'PY'
+from collections import Counter
+from reflection_reye_walls import examples, flats
+a = examples()['D5']
+print(sorted(Counter(len(s) for s in flats(a) if len(s) >= 3).items()))
+PY
+```
+
 ## 反転の行列式四次、二次同種写像と線織面
 
 [四次曲面の全条件](../../sections/reflection_quartic_image.tex)から

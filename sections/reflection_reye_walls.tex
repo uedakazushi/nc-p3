@@ -1,0 +1,77 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{直線が残るための局所方程式}
+\label{sec:reflection-reye-walls}
+
+特別な圏から出発して、変形の後でどの直線が残り得るかを求める。
+ここでは定理\ref{thm:reflection-enriques-family}のように中心ファイバーを同定し、
+反対階数6の滑らかな商曲面を与える四空間の局所切片で考える。
+直線を残すとは対応する直線の類が次数1の曲線で表されることとする。
+
+\begin{theorem}[交叉グラフからの局所変形]\label{thm:reflection-reye-walls}
+次数1の直線の集合を $\mathcal L$ とし、次の実対称行列を作る。
+\[
+       G_{ij}=
+         \begin{cases}
+             3&i=j,\\
+             1&i\ne j\ \text{で二直線が交わるとき},\\
+            -1&i\ne j\ \text{で二直線が交わらないとき}.
+         \end{cases}
+\]
+$G$ は半正定値である。Gram行列が $G$ となる実ベクトルを $n_i$ とし、
+$d=\operatorname{rank}G$ と置く。
+局所切片には原点を中心とする解析座標
+$(z,t)\in\mathbb C^d\times\mathbb C^{9-d}$ があって、
+残る直線がちょうど
+\[
+                         n_i\cdot z=0
+\]
+を満たすものである。十分小さい近傍で新たな直線は現れない。
+従ってある部分集合 $I$ だけを残せる必要十分条件は
+\[
+           I=\{j\in\mathcal L:n_j\in\langle n_i:i\in I\rangle\}.
+\]
+そのとき、そのような変形の余次元は $G$ の $I$ 上の主小行列の階数である。
+\end{theorem}
+\begin{proof}
+局所的にコホモロジーを同定する。
+定理\ref{thm:reflection-reye-count}の周期の議論により局所切片は、
+$\bar P$ の根 $\alpha$ に直交する反不変周期領域の開集合と
+局所解析的に同型である。ここでは微分が同型であることを使えばよい。
+平方 $-4$ の反不変整数ベクトルの直交超平面は
+この周期の近くで局所有限である。
+実際、正の二平面をコンパクトな近傍で動かすと、
+その直交補の負定値な形式の負は固定したEuclidノルムの二乗を
+一様に正の定数倍して下から抑える。
+従って原点の根の一部が残るだけである。
+
+直線 $i$ の剰余類に対する根 $\beta_i$ の符号を
+$(\alpha,\beta_i)=1$ となるように取る。
+ここで内積は第\ref{sec:reflection-reye-root-component}節の正の規約である。
+補題\ref{lem:reflection-reye-residues}の一意性と
+定理\ref{thm:reflection-reye-nodes}により、
+直線 $i$ が残る条件は $\beta_i$ が代数的な類であることである。
+実際、十個の等方類は数値類 $P$ とともに局所的に固定される。
+得られる直線は負の自己交点から一意であり、その特殊化も次数1の直線である。
+
+相異なる $i,j$ について $(\beta_i,\beta_j)=-1$ なら、
+和が根であり $\alpha$ との内積が2になるので $\beta_i+\beta_j=\alpha$ である。
+これは二つの剰余類が相補なことを意味し、共に重み7であることに反する。
+従って内積は0か1であり、法2での値から二直線の交点数に一致する。
+よって
+\[
+        n_i=\sqrt2(\beta_i-\alpha/2),\qquad
+        (n_i,n_j)=2(\beta_i,\beta_j)-1=G_{ij}
+\]
+と取れる。
+
+中心の周期を $\omega$ で表す。$\alpha,\omega,\bar\omega$ の直交補で
+$w$ を小さく取り、周期を次で表す。
+\[
+               \omega+w-\frac{(w,w)}{2(\omega,\bar\omega)}\bar\omega .
+\]
+これは周期二次式を満たす局所座標であり、各 $\beta_i$ は
+$\omega,\bar\omega$ に直交するから条件は $(w,n_i)=0$ に等しい。
+$n_i$ が張る実空間の正規直交座標を複素化すれば所望の表示となる。
+有限個の超平面はそれらに含まれない線型部分空間を覆わないので、
+最後の判定と余次元が従う。
+\end{proof}
