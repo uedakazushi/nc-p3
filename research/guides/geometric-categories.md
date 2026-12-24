@@ -1172,6 +1172,24 @@ PY
 
 二重零をほどいた超楕円八次式、固定部分の二次の値、動く六点の方程式と臨界値の十二次式を検算する。母数が零のとき消去に用いた座標は使えず、六次式の判別式の四次の因子は次数六の射の分岐に数えない。
 
+## 七次の一般型曲面と次数八の判定
+
+滑らかな標準曲線の範囲で、[四次元の偏極Prym](../../sections/septic_prym.tex) のシータの鉛筆を取る。[基底曲面](../../sections/septic_prym_base.tex) は四つの特異点を持ち、[射影接錐](../../sections/septic_prym_cones.tex) は同じ楕円四次となる。[解消](../../sections/septic_prym_resolution.tex) の上の [Gauss写像](../../sections/septic_prym_gauss.tex) で割線を記録し、対角以外の分岐から八点を得る。[原点を保つ偏極同型](../../sections/septic_prym_torelli.tex) はちょうど被覆同型から来る。
+
+[双対四次元多様体を生成する種数五曲線](../../sections/septic_prym_degree.tex) の偏極次数は8以上で、等号がこのPrymを特徴付ける。曲線は平行移動を除いて一意である。解消の [Albanese像の類](../../sections/septic_prym_albanese.tex) から積偏極を復元し、[抽象曲面だけ](../../sections/septic_prym_surface.tex) から被覆が戻る。七次の圏にはさらに [二点の印](../../sections/septic_prym_category.tex) を付ける。曲面は不正則数5、幾何種数28、標準類の平方176の一般型曲面である。
+
+```sh
+python3 computations/septic_prym.py
+python3 -m unittest discover -s tests -p test_septic_prym.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_prym import branch, cones, inverse
+print(cones())
+print(8*inverse(branch()[0]))
+PY
+```
+
+Weierstrass三次上の二切断ずつの乗法で接錐の鉛筆を確認する。有限部分の三つの階数3の元に無限遠の一つを加える。具体的な八点から切断を復元し、一つの二捩れに対する四つの組を確認する。出力はこの二捩れでの組の個数で、曲線の全自己同型で割る前の値である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
