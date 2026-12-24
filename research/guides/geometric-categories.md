@@ -484,6 +484,25 @@ for q,lam,v in [(2,3,4),(12,3,2),(-1,-1,2)]:
 PY
 ```
 
+## 負成分からのEnriques曲面と種数二の鉛筆
+
+* [平方二の束](../../sections/negative_enriques.tex) が滑らかな連結な元を持ち、互いに交わらない八本の滑らかな有理曲線に直交するとする。[標準被覆の二次曲面](../../sections/negative_enriques_branch.tex) は滑らかで、分岐曲線は各方向四本ずつの母線になる。[二つの種数一の鉛筆](../../sections/negative_enriques_grid.tex) と [積のKummer曲面](../../sections/negative_enriques_kummer.tex) から非零二捩れ付き楕円曲線の非順序対を得る。
+* [平方二の鉛筆](../../sections/negative_enriques_pencil.tex) で安定化が整な元を一つ取る。[曲面とその元](../../sections/negative_enriques_member.tex) から三対を戻し、[有限の印と商直線の一点](../../sections/negative_enriques_categories.tex) を加えると負の楕円域の全圏と往復できる。節点では主成分に二点で付く有理曲線まで含める。
+* [引戻しの偶奇](../../sections/negative_enriques_integral.tex) から [反不変格子](../../sections/negative_enriques_anti.tex) の中の112個の根を使うと、[抽象曲面から二つの有標曲線を復元](../../sections/negative_enriques_torelli.tex) できる。二曲線が同種でもよい。[数値的な56個の剰余類](../../sections/negative_enriques_roots.tex) が [平方十の非常に豊富な束の存在](../../sections/negative_enriques_ten.tex) を妨げる。従って反転の反対階数六での滑らかな曲面とは同型にならない。
+
+[検算](../../computations/negative_enriques.py) は二重被覆の式、印の選択、整数格子の引戻しと混合部分の九つの剰余類、正錐での等式を扱う。次では対合を一つ固定し、混合部分の類と根の個数、剰余類の総数とそのうち非等方なものの個数を出す。
+
+```sh
+python3 computations/negative_enriques.py
+python3 -m unittest discover -s tests -p 'test_negative_enriques.py'
+PYTHONPATH=computations python3 - <<'PY'
+from negative_enriques import parity_code, roots, residues
+print(roots(parity_code(), 1, 1))
+classes = residues()
+print(sum(classes.values()), sum(n for (w, q), n in classes.items() if q))
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
