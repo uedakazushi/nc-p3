@@ -604,6 +604,22 @@ PY
 
 十節点の括弧積、四つの局所座標と定数項での階数、重みによる四点の区別を調べる。
 
+### ペンタッドと三対の有限商
+
+[三対に対応するペンタッドの三対](../../sections/negative_segre_toric.tex) から [一つの二項式の射影模型](../../sections/negative_segre_toric_equation.tex) が得られる。[割当ての二重被覆](../../sections/negative_segre_toric_mark.tex) は分岐因子のほか特異直線上でも一点になる。[商直線の点も固定する](../../sections/negative_segre_toric_branch.tex) と、全三対を交換する対合の場合と、種数二曲線 y²=x⁵−x 上の一圏の場合だけが残る。
+
+```sh
+python3 computations/negative_segre_toric.py
+python3 -m unittest discover -s tests -p test_negative_segre_toric.py
+python3 - <<'PY'
+from computations.negative_split_pair import counts
+assert list(sorted(counts().values()))==[2,4,4]
+print(sum(counts().values()))
+PY
+```
+
+十六置換と指標、三乗和からの変換、三種類の節点像と位数四の例外を検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
