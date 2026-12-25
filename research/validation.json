@@ -1,33 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 2915,
+  "mathematical_version": 2916,
   "organization_revision": 7,
-  "scope": "平面対合を持つWalsh四次で二つの平面四次を交換する二面体群の対応を構成。反不変格子を二倍し、非常に一般には捻ったFourier–Mukai同値もなく、巡回四重被覆の六次元族で自己対応になる。",
+  "scope": "Walshの平面対合で符号を交換する印が、不動曲線の双接線と二重平面の例外曲線を選ぶ。七点成分の七十二の選択に接続し、二組の例外曲線への作用はW(E7)の直積。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "平面対合を持つWalsh四次で二つの平面四次を交換する二面体群の対応を構成。反不変格子を二倍し、非常に一般には捻ったFourier–Mukai同値もなく、巡回四重被覆の六次元族で自己対応になる。",
+    "note": "Walshの平面対合で符号を交換する印が、不動曲線の双接線と二重平面の例外曲線を選ぶ。七点成分の七十二の選択に接続し、二組の例外曲線への作用はW(E7)の直積。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_plane_duality.tex:prop:walsh-plane-duality",
-      "sections/walsh_plane_duality_integral.tex:lem:walsh-plane-duality-integral",
-      "sections/walsh_plane_duality_period.tex:cor:walsh-plane-duality-period",
-      "sections/walsh_plane_duality_cyclic.tex:prop:walsh-plane-duality-cyclic"
+      "sections/walsh_plane_bitangents.tex:lem:walsh-plane-bitangents",
+      "sections/walsh_plane_bitangents_line.tex:thm:walsh-plane-bitangents-line",
+      "sections/walsh_plane_bitangents_seven.tex:cor:walsh-plane-bitangents-seven",
+      "sections/walsh_plane_bitangents_monodromy.tex:prop:walsh-plane-bitangents-monodromy"
     ],
-    "checked": "二つの商、平坦な基本サイクルの特殊化、反不変格子と双対の像の指数、一般周期での非等長性、巡回四重被覆の分解を点検。",
-    "limits": "非常に一般とは反不変周期領域での意味。Fourier–Mukai同値の排除では出発側に捻った束を仮定。周期作用は交叉形式を二倍する。独立監査なし。"
+    "checked": "六次元商での対応、正規化した持上げと例外曲線の一意性、五十六曲線の剰余と二十八の奇二次形式、七本組、二つの判別式の周回を点検。",
+    "limits": "二成分の間には入射対応を構成。圏同値の主張ではない。印の計数は同定、Picard数と切断の取替えを区別。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Plane involution quotient and invariant lattice, integral kernel transform in this manuscript, ordinary cycle class specialization and the K3 period map. No independent audit."
+      "Dihedral lattice and sign refinement computed in the manuscript. Plane Geiser theorem, 56 exceptional curves and E7 monodromy from the plane-seven component. Ordinary transversality. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and Walsh plane involutions, the common cover, the integral correspondence, general periods and cyclic quartics.",
+    "scope": "Plan and exchanged plane quartics, symplectic quotient, incidence and monodromy.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2891 (21c3fb7f), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7031 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7453,
-    "current_description": "既存7449件と証明資産を保持。主稿に平面対合を持つ四次の交換と二面体群による整数格子での対応を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7457,
+    "current_description": "既存7453件と証明資産を保持。主稿にWalshと平面七点を結ぶ例外曲線と双接線、七本組と二つのWeyl群を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 10608,
-      "edges": 32256,
+      "nodes": 10612,
+      "edges": 32270,
       "sizes": [
         912,
         1274,
@@ -2921,16 +2921,16 @@
     },
     "additional_closures": {
       "roots": [
-        "prop:walsh-plane-duality",
-        "lem:walsh-plane-duality-integral",
-        "cor:walsh-plane-duality-period",
-        "prop:walsh-plane-duality-cyclic"
+        "lem:walsh-plane-bitangents",
+        "thm:walsh-plane-bitangents-line",
+        "cor:walsh-plane-bitangents-seven",
+        "prop:walsh-plane-bitangents-monodromy"
       ],
       "sizes": [
-        1834,
-        1835,
         1837,
-        1835
+        1839,
+        1841,
+        1842
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2991,27 +2991,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2915,
+    "version": 2916,
     "results": [
       {
-        "command": "python3 computations/walsh_plane_duality.py and tests/test_walsh_plane_duality.py",
+        "command": "python3 computations/walsh_plane_bitangents.py and tests/test_walsh_plane_bitangents.py",
         "result": "PASS",
-        "scope": "Checked both plane equations and the involutive exchange, the dihedral identities, cyclic operator, and lattice indices on a rank fourteen example."
+        "scope": "Verified every curve residue and associated odd form, the intersection pairing, 576 disjoint seven-sets, 288 underlying bitangent sets and all 28 incidence counts."
       },
       {
-        "command": "sections/walsh_plane_duality*.tex",
+        "command": "sections/walsh_plane_bitangents*.tex",
         "result": "PASS",
-        "scope": "Reviewed both quotients, cycle specialization, full rank images by the two projections and gluing, and the very general period and six-dimensional ball. No independent audit."
+        "scope": "Reviewed the normalizations, symplectic quotient, lift and bitangent construction, incidence and monodromy product using the two discriminants. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 1834, 1835, 1837, 1835 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 4 additional closures of sizes 1837, 1839, 1841, 1842 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 11-page integrated sections with 5 external labels and 8-page extract with 2 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 6 external labels and 8-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

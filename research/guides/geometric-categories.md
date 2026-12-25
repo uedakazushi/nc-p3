@@ -2520,6 +2520,23 @@ PY
 
 二面体群と方程式の恒等式のほか、平方二の直交基底二つと負の D₄ 三つの例で判別群と二つの指数を検算する。本文の格子の計算は交叉形式の倍率と二つの原始直交補の貼合せから従う。
 
+### 一つの双接線と七本組
+
+[反不変格子の六次元の商](../../sections/walsh_plane_bitangents.tex) は、交換した側の二重平面では反標準類に法二で直交する部分の商に移る。[一つの例外曲線と双接線](../../sections/walsh_plane_bitangents_line.tex) を選ぶのが符号を交換する印である。その双接線を含む [七十二の七本組](../../sections/walsh_plane_bitangents_seven.tex) を使って平面七点の成分の圏に対応させる。[二組の例外曲線のモノドロミー](../../sections/walsh_plane_bitangents_monodromy.tex) は二つの W(E₇) の直積である。
+
+```sh
+python3 computations/walsh_plane_bitangents.py
+python3 -m unittest discover -s tests -p test_walsh_plane_bitangents.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_bitangents import *
+rows, degrees = incidences()
+assert len(rows) == 288 and sum(degrees.values()) == 288*7
+print(sorted(set(degrees.values())))
+PY
+```
+
+七点の吹上げ基底で五十六曲線の剰余と二次精密化を全て調べる。交点数が零の七本組は 576 個で、二本ずつを対応する双接線に写すと 288 個の集合を得る。圏の対応は二成分の幾何データの間の入射を意味する。
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
