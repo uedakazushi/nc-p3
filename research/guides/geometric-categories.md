@@ -250,6 +250,24 @@ PY
 四十三列の独立性を有理数上で点検する。二つの曲面を固定したとき
 一般の鉛筆の候補が有限であることまでがこの微分から分かる。
 
+### K3 四枚と二点の曲線
+
+[標準被覆の直交群](../../sections/relative_orthogonal.tex) と
+[六つの因子の独立性](../../sections/relative_orthogonal_product.tex) を参照。
+
+```sh
+python3 computations/relative_orthogonal.py
+python3 -m unittest discover -s tests -p test_relative_orthogonal.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_orthogonal import dimensions, lattice
+print(3 + 20*41 + 4*dimensions(lattice())[2])
+PY
+```
+
+双曲平面二つと負の E7 から作った階数十一の格子で、整数等長変換の判別群上の作用と
+Lie 代数の生成を点検する。積の単位成分の次元は 1043 である。
+曲線上の周期の変化とモノドロミーを使う独立性は本文で証明する。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
