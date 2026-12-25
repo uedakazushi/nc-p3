@@ -1,0 +1,60 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{同値関手の全てと幾何的同型の持上げ}
+\label{sec:affine-equivalence}
+
+$S=\operatorname{Spec}R$ を空でない連結なNoetherアフィン複素スキームとし、
+$A,B$ を二つの標準AS族とする。非連結の場合は次の記述を成分ごとに取る。
+$P_i,P'_i$ は両方の圏の標準自由加群の像とする。
+
+\begin{theorem}[アフィン底上の同値の群oid]\label{thm:affine-equivalence}
+共変 $R$ 線型アーベル圏同値 $\mathcal C_A\to\mathcal C_B$ とその自然同型の
+群oidは、次の群oidと同値である。
+\begin{enumerate}
+\item 対象は整数 $c$、直線束 $L_i$ $(i\in\mathbb Z)$ と、
+単位と積を保つ全位置の同型
+\[
+       a_{ij}:A_{ij}\xrightarrow{\sim}
+             B_{i-c,j-c}\otimes L_i\otimes L_j^\vee .
+\]
+積では中間の直線束とその双対を縮約する。
+\item 射は $c$ が等しいときの、各 $a_{ij}$ と両立する $L_i$ の同型の列である。
+各対象の自己同型群は $R^\times$ である。
+\end{enumerate}
+先に $(c,L,a)$、次に $(d,M,b)$ を施せば、
+移動量は $c+d$、位置 $i$ の束は $L_i\otimes M_{i-c}$、
+同型は $a_{ij}$ に続けて $b_{i-c,j-c}$ を施したものとなる。
+底を指定しない複素線型同値では、さらに底の複素代数の同型を一つ取り、
+それに沿って両底を合わせればよい。
+\end{theorem}
+\begin{proof}
+$F$ を同値とする。有限表示による余核と可換なので、
+底上の平坦性、閉点の判定、直線束による作用を保つ。
+定理\ref{thm:affine-category-lines}の順序集合に誘導する同型は整数の平行移動であり、
+唯一の $c$ と
+\[
+ L_i=\operatorname{Hom}_{\mathcal C_B}(P'_{i-c},F(P_i)),\qquad
+ P'_{i-c}\otimes L_i\xrightarrow{\sim} F(P_i)
+\]
+を得る。補題\ref{lem:affine-category-center}でこの評価同型の間の射を取れば
+ちょうど $a_{ij}$ となる。自然同型は束の同型の列を与える。
+
+逆に次数付き右加群 $D$ に対し、位置 $i-c$ に $D_i\otimes L_i$ を置く。
+$B_{i-c,j-c}$ の右作用には
+\[
+ L_i\otimes B_{i-c,j-c}\xrightarrow{\sim}A_{ij}\otimes L_j
+\]
+を使う。これは $a_{ij}^{-1}$ から得られ、積との両立から結合律を満たす。
+逆の移動と対応する双対束を使えば逆関手を得る。
+この同値は有限生成性と高い次数での消滅を保つから商に降りる。
+$Q_i$ の像は $e_{i-c}B\otimes L_i$ で、左乗法による射の像は $a_{ij}$ である。
+
+標準自由加群の像での自然同型は定理\ref{thm:relative-category-functors}の証明と同じく、
+有限自由表示に施して余核を取ることで全体に一意に延びる。
+よって両構成は自然同型まで逆で、射も尽くす。
+自己同型は隣の二つの単元が矢との可換性で一致するので全ての位置で同じになる。
+合成則は $D_i$ に施す二つの捻りを順に読めばよい。
+最後に、複素線型同値は圏の中心の間に複素代数同型を誘導し、
+その同型に関して半線型である。逆に底の同型に沿った移送は同値である。
+\end{proof}
+
+\input{../sections/affine_equivalence_frames}

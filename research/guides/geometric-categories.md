@@ -92,6 +92,10 @@ PY
 連結なアフィン底 S ではその同型類を整数と Pic(S) の元が決める。
 剰余体の代数閉性は不要で、標準列の起点も事前に固定しない。
 
+[全ての同値と自然同型](../../sections/affine_equivalence.tex) は整数移動と、各位置の直線束の比を伴う経路の同型で記述される。
+[幾何的同型への射影](../../sections/affine_equivalence_frames.tex) は全射で、各ファイバーで Pic(S) が単純推移的に作用する。
+対象の側では [安定束と整数移動の商](../../sections/geometric_stack.tex) に起点を取れ、四位置の射影枠が線型に持ち上がることが必要十分である。
+
 ### 残余線型系を捨てた一次変形の復元
 
 [可換点の圏の接空間](../../sections/relative_periods.tex)、

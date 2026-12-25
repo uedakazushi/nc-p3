@@ -64,7 +64,7 @@
 アフィン底では [次数付き Noether 性の帰着](../../sections/affine_spread.tex) と [曲線族の切断環](../../sections/affine_spread_curves.tex) を使う。
 反転では [評価核の傾きによる一様性](../../sections/affine_reflection_kernels.tex) が必要になる。二色の場合は [飽和の最小次数](../../sections/affine_split.tex) で同じ問題を解く。
 [表示変更の有限性](../../sections/affine_marks.tex) は [曲面](../../sections/affine_marks_linear.tex) と [四次の印](../../sections/affine_marks_quartic.tex) を開集合上に広げるのに使う。
-[圏の中心](../../sections/affine_category.tex) がアフィン底を決める。[底上の標準対象](../../sections/affine_category_lines.tex) には底の直線束の自由度がある。
+[圏の中心](../../sections/affine_category.tex) がアフィン底を決める。[底上の標準対象](../../sections/affine_category_lines.tex) には底の直線束の自由度がある。[全同値と自然同型](../../sections/affine_equivalence.tex) から [安定束の同型への射影](../../sections/affine_equivalence_frames.tex) は全射で、各ファイバーを Pic(S) が分類する。
 
 ### 表示を指定しない微小変形
 
