@@ -96,6 +96,10 @@ PY
 [幾何的同型への射影](../../sections/affine_equivalence_frames.tex) は全射で、各ファイバーで Pic(S) が単純推移的に作用する。
 対象の側では [安定束と整数移動の商](../../sections/geometric_stack.tex) に起点を取れ、四位置の射影枠が線型に持ち上がることが必要十分である。
 
+[一つの射影三空間と二つの普遍束](../../sections/affine_brauer.tex) で四枠の持上げ条件を表せる。
+[三つの障害の独立性](../../sections/affine_brauer_independence.tex) は可換点の安定群と Walsh 成分の [二枠の定理](../../sections/walsh_frame_indices.tex) から従う。
+隣接相手は粗モジュライの点としては一意でも、実際の安定束としては片方だけを取れることがある。
+
 ### 残余線型系を捨てた一次変形の復元
 
 [可換点の圏の接空間](../../sections/relative_periods.tex)、
