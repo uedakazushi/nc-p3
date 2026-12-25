@@ -1470,6 +1470,28 @@ assert (equations(X)*Matrix(involution())).expand().is_zero_matrix
 PY
 ```
 
+### 七点成分の圏と反転成分の圏の入射
+
+[商の超平面切断](../../sections/plane_cayley_reye.tex) を二十八本のフロップで移すと、
+偏極に標準束を加えた Reye 合同が得られる。
+[二十八節点を通る線型系](../../sections/plane_cayley_reye_divisor.tex) は八平面から一意に決まる。
+滑らかな Enriques 曲面では、二十八点での吹上げが次数二の del Pezzo 曲面に
+次数六で写り、分岐因子は反標準類の二十倍である。
+[両側の切断の対応](../../sections/plane_cayley_reye_incidence.tex) で、滑らかな判別四次を
+持つ七点成分と、点対が有限な反転の反対階数六を結ぶ。
+[選択の空間](../../sections/plane_cayley_reye_fibres.tex) では自己同型による同一視を行う。
+この入射は二圏が同値となる条件ではない。
+
+```sh
+python3 computations/plane_cayley_reye.py
+python3 -m unittest discover -s tests -p test_plane_cayley_reye.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_reye import K, add, plane_groups, edges
+g = next(iter(plane_groups().values()))
+assert add(*edges(g).values()) == tuple(14*x for x in K)
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
