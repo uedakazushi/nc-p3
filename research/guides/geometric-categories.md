@@ -1530,6 +1530,22 @@ assert poly.is_sqf and poly.gcd(value).degree() == 0
 PY
 ```
 
+### 八重対応の置換群
+
+[一般の勾配写像の単純分岐](../../sections/plane_cayley_monodromy.tex) と
+[無限遠の双対曲線](../../sections/plane_cayley_monodromy_dual.tex) を使う。
+二つの分岐面に共通の成分がないので、停留点の方程式へ引き戻しても
+[全対称群](../../sections/plane_cayley_monodromy_eight.tex) が残る。
+
+```sh
+python3 computations/plane_cayley_monodromy.py
+python3 -m unittest discover -s tests -p test_plane_cayley_monodromy.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_monodromy import forms, collision
+assert forms().det() != 0 and collision() == (0, 0)
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
