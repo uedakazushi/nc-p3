@@ -5438,6 +5438,24 @@ PY
 一般座標で平方類を表す有理関数を照合し、九つの因子の位数を法二で求める。
 順序を付けた配置空間で行列が単位行列になることを検算する。
 
+### 偏極曲面から三点集合への自己同型の制限
+
+[持上げ](../../sections/septic_two_symmetry.tex)、
+[共通点の符号](../../sections/septic_two_symmetry_signs.tex)、
+[反交換する対合](../../sections/septic_two_symmetry_kernel.tex) を参照。
+
+```sh
+python3 computations/septic_two_symmetry.py
+python3 -m unittest discover -s tests -p test_septic_two_symmetry.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_symmetry import center
+print(center(3))
+PY
+```
+
+二重互換と反転で許される符号を列挙する。関係式で各生成元を順番に並べるときの
+交換数から乗法を計算し、核の位数と中心を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
