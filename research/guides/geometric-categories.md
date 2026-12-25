@@ -4749,6 +4749,24 @@ PY
 前の有理数配置で四直線から求める楕円曲線と補間で求める楕円曲線の
 j 不変量を全て比較する。関数の独立性は本文で各鉛筆の一般の直線を使って示す。
 
+### 一分岐点の移動を保つ同種対応
+
+[階数一の二次曲線と忘却射](../../sections/plane_node_vertical.tex)、
+[縦方向を保つ同種対応の剛性](../../sections/plane_node_vertical_rigidity.tex) を参照。
+
+```sh
+python3 computations/plane_node_vertical.py
+python3 -m unittest discover -s tests -p test_plane_node_vertical.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_vertical import matrices
+a, b = matrices([0, 1, 4, 7, 10, 12])
+print(a*b)
+PY
+```
+
+分岐点での留数対と忘却射の微分を点検し、縦方向での接線を記号計算する。
+同種対応への結論には本文の平坦接続と衝突時のモノドロミーを使う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
