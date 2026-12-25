@@ -3533,6 +3533,30 @@ PY
 二つの整数例で中間の対がともに階数五である。極四次に特異点 $[st]$ を課した例で一致因子の三倍条件を有理数上で解く。
 極と分岐の恒等式では八次式の係数も変数とする。
 
+### 線束を忘れた曲面と五次被覆
+
+[三重極の表示](../../sections/cubic_luroth_period.tex) を使い、
+[周期と二階までの微分](../../sections/cubic_luroth_period_span.tex) が二十次元の直交補を張ることを検証する。
+型 $(2,3)$ の全線型系に関する一般性を仮定せず、今回の五次元の族の中で
+[非常に一般の曲面の Picard 群](../../sections/cubic_luroth_period_picard.tex) を決める。
+Picard 数二なら、二つの種数一の鉛筆が対合で交換されるので
+[抽象 K3 曲面から五次被覆が復元される](../../sections/cubic_luroth_period_recovery.tex)。
+中央に付ける滑らかなファイバーと微分、七点に付ける一つの三次因子は残す。
+
+```sh
+python3 computations/cubic_luroth_period.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_period.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_period import rows, ranks
+r, d = rows()
+print(len(r), len(d), ranks())
+PY
+```
+
+必要なのは $k=2$ の行列である。三百九十行の完全微分の階数は 120、二階微分の四十五行を加えれば 140 列を張る。
+法 101 での全列階数は標数零での全列階数を保証する。$k=1,3$ は比較用である。
+この一例の Picard 数そのものは主張しない。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
