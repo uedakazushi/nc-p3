@@ -1,0 +1,82 @@
+% !TeX root = ../papers/nc-p3.tex
+\paragraph{一つの節点からの補間}
+五尖点の式を使い、分岐六点を $t_1,\ldots,t_5,\infty$ とし、
+$p=\prod(t-t_i)=t^5+c_4t^4+\cdots$ と書く。
+平面での係数は $X(s)=xs^2-us+v$ の規約に戻す。
+節点の一つを $A_0=[1:2e:v_0]$、
+両節点を通る直線を $v=\ell_0u+\ell_1x$ とする。
+以下、分母に現れる量が消えない一般の配置で計算する。
+$\delta=e^2-v_0$、$P(t)=(t-e)^2-\delta$ と置く。
+$A_0$ からの六方向は
+\[
+             [2(t_i-e):t_i^2-v_0],\qquad [1:\ell_0]
+\]
+となる。
+
+\begin{lemma}[行列式の微分と三次式]\label{lem:plane-cayley-polar-interpolation}
+$Y$ をこの六方向のSegre点とする。
+$d(t,r)$ の三次係数 $a(t)$ に対し
+\[
+        \partial_{t_i}\log dG_X(Y)
+             =\sum_{j\ne i,\ j\le5}\frac1{t_i-t_j}
+                        -\frac{2a(t_i)}{p'(t_i)}
+                  \qquad (1\le i\le5)
+\]
+が成り立つ。
+\end{lemma}
+\begin{proof}
+最初の節点からの射影を固定して、行列式の微分では
+六方向を固定する。補題\ref{lem:plane-cayley-polar}の行列は、
+二つの高々二次の多項式 $R,S$ を用いて
+\[
+        2(t-e)R(t)+(t^2-v_0)S(t)
+\]
+の五点での評価と、第六の条件 $R_2+\ell_0S_2$ を取る。
+ここで下添字二は二次の係数である。
+四次以下の零多項式を与える組は
+$(t^2-v_0,-2(t-e))$ の定数倍であり、第六の条件はこの核上で非零である。
+従って行列は可逆である。
+
+四次式を $p(t)/(t-t_i)$、第六の値を零として決まる組を
+$R_i,S_i$ とする。$i$ 行だけで値が $p'(t_i)$、他の行で零となるので、
+行列式の対数微分は
+\[
+   \frac{2(t_i-e)R_i'(t_i)+(t_i^2-v_0)S_i'(t_i)}{p'(t_i)}
+   =\sum_{j\ne i,\ j\le5}\frac1{t_i-t_j}
+     -\frac{2(R_i(t_i)+t_iS_i(t_i))}{p'(t_i)} .
+\]
+残る値の同定を行う。
+
+$p_e(t)=(p(t)-p(e))/(t-e)$ と置く。
+係数比較で $S_{i,2}=1,\ R_{i,2}=-\ell_0$ となり、
+三次の係数と $t=e$ での評価から
+\[
+ S_i(t)=(t-e)(t+e+t_i+c_4+2\ell_0)
+                  +\frac{p(e)}{\delta(e-t_i)}
+\]
+となる。従って $2(t_i-e)(R_i(t_i)+t_iS_i(t_i))
+=p'(t_i)+P(t_i)S_i(t_i)$ により、$R_i(t_i)+t_iS_i(t_i)$ は
+次の三次式の $t_i$ での値に等しい。
+\[
+        b(t)=\tfrac12\left(
+              p_e'(t)+P(t)(2t+e+c_4+2\ell_0)-p(e)/\delta
+                       \right).
+\]
+
+$b$ の三次と二次の係数は $3,2c_4+\ell_0$ であり、
+$a$ でも同じである。後者を確かめる。
+$a_2$ を二次の係数とすると、$d(t,r)$ の $t^4$ の係数は
+$a_2-2c_4-r$ である。従って第一座標が無限遠である二点のうち
+対角線外の点は、平面で $[0:1:a_2-2c_4]$ に写る。
+補題\ref{lem:plane-cayley-six}の証明でこの点は二節点を結ぶ
+直線上にあるから $\ell_0=a_2-2c_4$ である。
+さらに $P$ の二根を $\alpha,\beta$ とすると
+$d(\alpha,\beta)=d(\beta,\alpha)=0$ である。
+よって
+\[
+      a(\alpha)=\frac{p'(\alpha)}{2(\alpha-e)}
+                        -\frac{p(\alpha)}{2\delta}=b(\alpha)
+\]
+であり、$\beta$ でも同様である。
+以上で $b=a$ が示され、結論を得た。
+\end{proof}

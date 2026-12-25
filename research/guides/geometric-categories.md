@@ -3951,6 +3951,26 @@ PY
 一般の五根と二つの母数で十五本の一次関係を照合する。
 数値例では割線への三次式の制限を因数分解し、第三交点の位置を確かめる。
 
+### 割線の方向と正則二次微分のアフィン同型
+
+[極形式と二階微分の行列式](../../sections/plane_cayley_polar.tex) により、
+[接超平面外の方向を余接空間に移す](../../sections/plane_cayley_polar_affine.tex)。
+[一つの節点からの補間](../../sections/plane_cayley_polar_interpolation.tex) で
+[正則二次微分と規格化した対数微分の四倍を同定](../../sections/plane_cayley_polar_differential.tex) する。
+
+```sh
+python3 computations/plane_cayley_polar.py
+python3 -m unittest discover -s tests -p test_plane_cayley_polar.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_polar import sample
+print([4*i % 101 for i in sample(65, 19, 77, 69)])
+print([4*i % 101 for i in sample(77, 69, 65, 19)])
+PY
+```
+
+三点を規格化して二つの行列式恒等式を一般係数で調べる。
+補間の式を照合し、法 101 の五尖点の例で両線織から同じ五係数を回収する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。

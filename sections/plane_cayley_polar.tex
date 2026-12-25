@@ -1,0 +1,57 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{Segre三次の極形式から得る余接ベクトル}
+\label{sec:plane-cayley-polar}
+
+割線の方向と二次微分の対応をアフィン線型な式で同定する。
+$W=(w_i)_{i=1}^6$ は相異なる六点の順序付きの組、
+$w_i=(a_i,b_i)$ は二成分の表示とする。
+$X=\sigma(W)$ には行列式積で定まる五成分の列を使う。
+係数 $A,B,C,D,E$ の順に、補題\ref{lem:plane-cayley-segre}の
+五つの線型結合を取る。三次の方程式と交代積を
+\[
+        G=(AE-BD)(C-D)+B(A-D)(D-E),\qquad
+        \Delta(W)=\prod_{i<j}[ij]
+\]
+と書く。$dG_X(Y)$ は $X$ での微分を $Y$ に施した値である。
+
+\begin{lemma}[二つの行列式]\label{lem:plane-cayley-polar}
+別の順序付きの六点組 $U$ を $(c_i,d_i)$ で表し
+$Y=\sigma(U)$ とすれば
+\[
+\begin{split}
+ dG_X(Y)&=-\det\bigl(
+ a_i^2 c_i,\ a_i b_i c_i,\ b_i^2 c_i,\
+ a_i^2 d_i,\ a_i b_i d_i,\ b_i^2 d_i
+                    \bigr)_{i=1}^6,\\
+ \det\operatorname{Hess}_X(G)&=8\Delta(W).
+\end{split}
+\]
+特に $X$ は滑らかな点である。
+\end{lemma}
+\begin{proof}
+両辺は第一組の各点でそれぞれ次数二、五、第一式では
+第二組の各点で次数一である。二つの座標変更の行列式は
+第一式で六乗と三乗、第二式で十五乗で入る。
+従って各組で冒頭の三点を $0,\infty,1$ としてよい。
+第一組の残りを $x,y,z$、第二組の残りを $u,v,w$ とする。
+第一式の右辺は最初の二行を使って
+\[
+       -\det\begin{pmatrix}
+         1&1&1&1\\ x&x^2&u&xu\\ y&y^2&v&yv\\ z&z^2&w&zw
+       \end{pmatrix}
+\]
+となる。これに対し左辺は
+$X=(x-z,y-z,xy-z,xz-z,yz-z)$ を用いて
+$G_A(u-w)+G_B(v-w)+G_C(uv-w)+G_D(uw-w)+G_E(vw-w)$
+となる。展開すると一致する。
+同じ代入で二階微分行列の行列式は
+\[
+               -8xyz(x-1)(x-y)(x-z)(y-1)(y-z)(z-1)
+\]
+となり、第二式を得る。最後に
+$\operatorname{Hess}_X(G)X=2\,dG_X$ により微分は零でない。
+\end{proof}
+
+\input{../sections/plane_cayley_polar_affine}
+\input{../sections/plane_cayley_polar_interpolation}
+\input{../sections/plane_cayley_polar_differential}
