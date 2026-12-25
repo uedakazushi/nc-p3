@@ -2511,3 +2511,18 @@ PY
 ```
 
 接触平面での三重接触による尖点、二次錐の双対二次曲線と二直線の張る平面、一次式・二次式の次元とHilbert多項式を検算する。
+
+### 点対と二成分の選択
+
+[Hilbert多項式による平面二次曲線](../../sections/reflection_family_components.tex) の相対Hilbertスキームは [点対スキーム上の射影平面束](../../sections/reflection_family_components_pairs.tex) である。二次曲面の [極大平面上の切断](../../sections/reflection_family_components_sections.tex) で点対を復元する。二重曲線上の [二成分の選択](../../sections/reflection_family_components_cover.tex) は [例外の非零二捩れと純平方の被覆](../../sections/reflection_family_components_mark.tex) を与える。[特異繊維の被約軌跡の導来圏](../../sections/reflection_family_components_derived.tex) からも軌跡の標準環が戻る。
+
+```sh
+python3 computations/reflection_family_components.py
+python3 -m unittest discover -s tests -p test_reflection_family_components.py
+python3 - <<'PY'
+from computations.reflection_family_components import residual
+print(residual(5),residual(5,True))
+PY
+```
+
+二平面の場合と重なる場合で、片方の一次式を掛けて二次曲線の残余を確かめる。三つの数は二次曲線の座標環の指定次数の次元、乗法の階数、完全交叉の次の次数の次元である。二次被覆には二項二次式の二因子の外積を使う。
