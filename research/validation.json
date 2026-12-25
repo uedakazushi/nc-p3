@@ -1,35 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 2876,
+  "mathematical_version": 2877,
   "organization_revision": 7,
-  "scope": "一軸の全域で、二つの縮約を持つモデルの存在を条件に射影三空間の関数体上の種数一曲線だけから圏を復元。評価核双対を次数三のPicard曲線への交換と同定。",
+  "scope": "滑らかな楕円八次の次数三の直線束の一次関係で残余八次を埋込みごと復元。両曲線の積の型 (1,8) の偏極から二族の平面三次を持つ十六次曲面を得て、その逆構成を一軸の圏の分類に適用。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "一軸の全域で、二つの縮約を持つモデルの存在を条件に射影三空間の関数体上の種数一曲線だけから圏を復元。評価核双対を次数三のPicard曲線への交換と同定。",
+    "note": "滑らかな楕円八次の次数三の直線束の一次関係で残余八次を埋込みごと復元。両曲線の積の型 (1,8) の偏極から二族の平面三次を持つ十六次曲面を得て、その逆構成を一軸の圏の分類に適用。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_torsor.tex:lem:walsh-torsor",
-      "sections/walsh_torsor_model.tex:thm:walsh-torsor-model",
-      "sections/walsh_torsor_matrix.tex:lem:walsh-torsor-matrix",
-      "sections/walsh_torsor_degree.tex:lem:walsh-torsor-degree",
-      "sections/walsh_torsor_dual.tex:thm:walsh-torsor-dual",
-      "sections/walsh_torsor_inverse.tex:thm:walsh-torsor-inverse"
+      "sections/walsh_linkage.tex:lem:walsh-linkage",
+      "sections/walsh_linkage_syzygy.tex:thm:walsh-linkage-syzygy",
+      "sections/walsh_linkage_product.tex:prop:walsh-linkage-product",
+      "sections/walsh_linkage_image.tex:thm:walsh-linkage-image",
+      "sections/walsh_linkage_inverse.tex:thm:walsh-linkage-inverse"
     ],
-    "checked": "縮約と標準束、同型の延長、余核の制限、整な四次式と行列間の射、二つの直像、Poincaré束の交点数、Galois共役による差と同一視を点検。",
-    "limits": "一軸の全域。曲線は複素射影三空間の関数体上で取り、底の射影変換を許す。モデルの存在が条件。モデルどうしの導来同値はこの分類の仮定でも結論でもない。"
+    "checked": "完全交叉の残余、一次関係の一意性、積上の平面と二方向、正規化の次数、Hodge指数定理と逆構成を点検。",
+    "limits": "一軸の全ての束と各々の滑らかな零曲線。十六次曲面の単独の同型類は二本の曲線の組を指定する。同じ束での切断の選び直しが残る。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Canonical bundle of a projective bundle, common resolution of birational maps in characteristic zero, extension over codimension two, Riemann-Roch, duality on elliptic curves and comparison of Galois cocycles. No independent audit or novelty claim."
+      "Serre construction on an elliptic octic, evaluation syzygies, Poincare bundles, Hodge index, genus-one maps and the intersection form on an abelian surface. No independent audit or novelty claim."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -631,15 +630,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and sections on the genus-one model, its generic rigidity, the universal lines and the third Picard torsor.",
+    "scope": "Plan and sections on projective linkage, embedded third Picard curves, abelian normalizations and recovery from two families of plane cubics.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2864 (2e627999), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6916 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7265,
-    "current_description": "既存7259件と証明資産を保持。一般繊維からのモデルの剛性と次数三の交換による一軸の分類を記載。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7270,
+    "current_description": "既存7265件と証明資産を保持。二本の楕円八次の残余関係、対称な平面の射、十六次曲面の正規化と逆構成を記載。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2888,8 +2887,8 @@
       ]
     },
     "after": {
-      "nodes": 10420,
-      "edges": 31765,
+      "nodes": 10425,
+      "edges": 31780,
       "sizes": [
         912,
         1274,
@@ -2923,20 +2922,18 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:walsh-torsor",
-        "thm:walsh-torsor-model",
-        "lem:walsh-torsor-matrix",
-        "lem:walsh-torsor-degree",
-        "thm:walsh-torsor-dual",
-        "thm:walsh-torsor-inverse"
+        "lem:walsh-linkage",
+        "thm:walsh-linkage-syzygy",
+        "prop:walsh-linkage-product",
+        "thm:walsh-linkage-image",
+        "thm:walsh-linkage-inverse"
       ],
       "sizes": [
-        4,
-        5,
-        1851,
-        1852,
-        1853,
-        1856
+        1846,
+        1847,
+        1848,
+        1849,
+        1850
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2997,27 +2994,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2876,
+    "version": 2877,
     "results": [
       {
-        "command": "python3 computations/walsh_torsor.py and tests/test_walsh_torsor.py",
+        "command": "python3 computations/walsh_linkage.py and tests/test_walsh_linkage.py",
         "result": "PASS",
-        "scope": "Checked bidegrees on the incidence, the rank inequalities, the intersection calculation on normalized elliptic products and arithmetic of both possible torsor periods."
+        "scope": "Checked intersections on the product, polarization type, residual degree constraints on the normalization and the degree of the relation line."
       },
       {
-        "command": "sections/walsh_torsor*.tex",
+        "command": "sections/walsh_linkage*.tex",
         "result": "PASS",
-        "scope": "Reviewed rigidity of the birational model, the two relative contractions, matrix comparison even at the four branch points, the difference of the two degrees, descent of the Poincare identifications and the equivalence relation on generic curves. External labels in extracts supply numbers without hyperlink targets. No independent audit."
+        "scope": "Reviewed the scheme of the linked octics, the unique syzygies in degree three, the two evaluations defining a common plane, birationality and recovery from a degree sixteen surface. External labels in extracts supply numbers without hyperlink targets. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 6 additional closures of sizes 4, 5, 1851, 1852, 1853, 1856 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 5 additional closures of sizes 1846, 1847, 1848, 1849, 1850 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 72-page integrated sections with 34 external labels and 9-page extract with 11 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 75-page integrated sections with 34 external labels and 9-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

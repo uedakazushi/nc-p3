@@ -2370,3 +2370,18 @@ PY
 ```
 
 最後の式で二つの端の混合項の係数を四で割ると、二つの射の繊維での次数一と八が出る。
+
+### 二本の八次曲線と十六次曲面
+
+[二本の楕円八次を結ぶ四次の鉛筆](../../sections/walsh_linkage.tex) での残余を、[次数三の直線束の一次関係](../../sections/walsh_linkage_syzygy.tex) から埋込みごと取り戻す。各曲線の一点ずつを通る [平面の射](../../sections/walsh_linkage_product.tex) は正規化で、像は [二族の平面三次を持つ十六次曲面](../../sections/walsh_linkage_image.tex)。型 (1,8) の偏極付き正規化から両曲線が分かる。[逆構成](../../sections/walsh_linkage_inverse.tex) の条件は片方の族だけで検査でき、同じ束の滑らかな切断への交換で圏を分類する。
+
+```sh
+python3 computations/walsh_linkage.py
+python3 -m unittest discover -s tests -p test_walsh_linkage.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_linkage import intersection, N, F, G
+print([intersection(N-F,z) for z in [F,G,N-F,N]])
+PY
+```
+
+張る平面を引き戻し、楕円曲線を除くと残余の次数は十三。二成分なら六と七。有限射の次数は三の可能性が残るが、十六を割らないので排除できる。

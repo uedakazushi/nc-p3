@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+[二族の平面三次曲線を持つ十六次曲面](../../sections/walsh_linkage_inverse.tex) の一組から一軸の圏を復元できる。型 (1,8) のアーベル曲面が正規化。二本の楕円八次は [一次関係](../../sections/walsh_linkage_syzygy.tex) で互いの次数三のPicard曲線になる。
+
 [一般繊維だけによる一軸の分類](../../sections/walsh_torsor_inverse.tex) では、二つの縮約を持つモデルが存在するという条件の下で、射影三空間の関数体上の種数一曲線から出発できる。[次数三のPicard曲線への交換](../../sections/walsh_torsor_dual.tex) を許す。
 
 一軸では四次K3曲面上の種数三・次数六の [二つの線型系が中心の二枚](../../sections/walsh_sextic_vertices.tex) であり、[普遍直線束の障害が中心のBrauer類](../../sections/walsh_sextic_brauer.tex) を与える。[位数四](../../sections/walsh_sextic_torsor.tex) は特異な中心を含めて成立する。
