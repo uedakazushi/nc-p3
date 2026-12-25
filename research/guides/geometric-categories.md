@@ -5565,6 +5565,24 @@ PY
 横座標を二倍写像で押し出した二元三次式を作る。
 無限遠での微分、零を含む超平面の引戻し、そこから印を復元する係数を調べる。
 
+### 三節点の全体での有限例外
+
+[二組の終結式](../../sections/septic_three_embedding.tex) と
+[三曲線の分離](../../sections/septic_three_embedding_finite.tex) を参照。
+
+```sh
+python3 computations/septic_three_embedding.py
+python3 -m unittest discover -s tests -p test_septic_three_embedding.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_three_embedding import coefficients, v
+print([x.coeff(v, 8) for x in coefficients(0)])
+PY
+```
+
+標数101、分岐値 0,1,5,∞ で二つの印を選ぶ。
+同じ印の場合は対角で割り、接線を含めて調べる。
+二組の終結式の最大公約数と無限遠での像から全ての点対の分離を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
