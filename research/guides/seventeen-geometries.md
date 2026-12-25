@@ -64,7 +64,14 @@
 アフィン底では [次数付き Noether 性の帰着](../../sections/affine_spread.tex) と [曲線族の切断環](../../sections/affine_spread_curves.tex) を使う。
 反転では [評価核の傾きによる一様性](../../sections/affine_reflection_kernels.tex) が必要になる。二色の場合は [飽和の最小次数](../../sections/affine_split.tex) で同じ問題を解く。
 [表示変更の有限性](../../sections/affine_marks.tex) は [曲面](../../sections/affine_marks_linear.tex) と [四次の印](../../sections/affine_marks_quartic.tex) を開集合上に広げるのに使う。
-[圏の中心](../../sections/affine_category.tex) がアフィン底を決める。[底上の標準対象](../../sections/affine_category_lines.tex) には底の直線束の自由度がある。[全同値と自然同型](../../sections/affine_equivalence.tex) から [安定束の同型への射影](../../sections/affine_equivalence_frames.tex) は全射で、各ファイバーを Pic(S) が分類する。[射影三空間と隣接二束](../../sections/affine_brauer.tex) には [独立な三つの障害](../../sections/affine_brauer_independence.tex) がある。[起点を取った普遍圏](../../sections/affine_gerbe_origin.tex) は構成でき、[圏の形式](../../sections/affine_gerbe_twists.tex) の違いは標準対象の gerbe が表す。[起点を忘れる障害](../../sections/affine_shift.tex) があり、[普遍圏の降下](../../sections/affine_shift_universal.tex) には四段の移動が必要になる。各点は可換でも [節点を一周する族](../../sections/affine_nodal_family.tex) に同じ障害が現れる。起点と Azumaya 代数があれば [標準対象の有限直和での表示](../../sections/affine_matrix.tex) を使える。[大域切断圏の同値の復元](../../sections/affine_forms_recovery.tex) により、この範囲では安定束の幾何と一つの Brauer 類を同時に移動して分類する。
+[圏の中心](../../sections/affine_category.tex) がアフィン底を決める。
+[底上の標準対象](../../sections/affine_category_lines.tex) には底の直線束の自由度がある。[全同値と自然同型](../../sections/affine_equivalence.tex) から [安定束の同型への射影](../../sections/affine_equivalence_frames.tex) は全射で、各ファイバーを Pic(S) が分類する。
+[射影三空間と隣接二束](../../sections/affine_brauer.tex) には [独立な三つの障害](../../sections/affine_brauer_independence.tex) がある。
+[起点を取った普遍圏](../../sections/affine_gerbe_origin.tex) は構成でき、[圏の形式](../../sections/affine_gerbe_twists.tex) の違いは標準対象の gerbe が表す。
+[起点を忘れる障害](../../sections/affine_shift.tex) があり、[普遍圏の降下](../../sections/affine_shift_universal.tex) には四段の移動が必要になる。
+各点は可換でも [節点を一周する族](../../sections/affine_nodal_family.tex) に同じ障害が現れる。
+起点と Azumaya 代数があれば [標準対象の有限直和での表示](../../sections/affine_matrix.tex) を使える。
+[大域切断圏の同値の復元](../../sections/affine_forms_recovery.tex) により、この範囲では安定束の幾何と一つの Brauer 類を同時に移動して分類する。
 
 ### 表示を指定しない微小変形
 
@@ -225,7 +232,7 @@ WalshのPicard数1の切断は[向き付きの捻られたMukai格子](../../sec
 
 [安定束と同値の群oid](../../sections/geometric_stack.tex)では起点の移動を整数で保つ。四移動を忘れてから整数に戻す障害は各成分の非空開部分で位数4であり、点の慣性に制限した位数は最小周期を $p$ として $4/p$ である。[切断の族](../../sections/geometric_families.tex)では滑らかな曲線やK3を使った特殊化が必要十分になる。[九成分を周回する閉路](../../sections/geometric_monodromy.tex)は起点移動とは独立に被覆に作用する。
 
-[全十七成分の導来比較](../../sections/derived_all_components.tex)と [体上の形式の四対象](../../sections/affine_tilting.tex)でも同じ表を使う。有界導来圏の共変な複素線型三角同値から、[一般点での階数](../../sections/derived_generic_rank.tex)を保つ次数を選び、[二重双対](../../sections/derived_bidual.tex)で標準列を復元する。[負方向の切断数](../../sections/derived_negative_sections.tex)の上界には[曲線の二つの心](../../sections/derived_curve_sections.tex)も使う。
+[全十七成分の導来比較](../../sections/derived_all_components.tex)と [体上の形式の四対象](../../sections/affine_tilting.tex)、[捻りを含む導来分類](../../sections/affine_derived_forms.tex)でも同じ表を使う。有界導来圏の共変な複素線型三角同値から、[一般点での階数](../../sections/derived_generic_rank.tex)を保つ次数を選び、[二重双対](../../sections/derived_bidual.tex)で標準列を復元する。[負方向の切断数](../../sections/derived_negative_sections.tex)の上界には[曲線の二つの心](../../sections/derived_curve_sections.tex)も使う。
 
 さらに、導来同値はシフトを合わせると[有限個の周期的な単純対象を除いた全コホモロジー](../../sections/derived_finite_support.tex)で、得られたアーベル圏同値と自然に一致する。[同値関手の合成](../../sections/derived_functorial.tex)と両立し、[数値作用](../../sections/derived_lattice.tex)には点の類を何倍加えるかという整数が残る。[長さ一の点](../../sections/derived_rigid_points.tex)では被約な孤立点がちょうど球面対象を与え、一つでもあればこの整数は任意になる。動く点の間の拡大も同じ四位置の解消で計算できる。[一軌道に支えられた自己同値](../../sections/derived_orbit_twist.tex)は、反復拡大のLoewy長が有界なら無限巡回群をなし、非有界なら恒等だけである。
 
