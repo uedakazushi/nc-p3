@@ -2448,3 +2448,19 @@ PY
 ```
 
 四次式と八次式の単項式を数えて各行を検算する。最後の二数は対合の入射の次元上界からの余次元と、固定平面の交代跡で排除した場合を残すと得られてしまう弱い値である。上界の等号成立は仮定しない。
+
+### 反転の反対階数6と有理五次元多様体
+
+[二次式の射と直線の入射](../../sections/reflection_fivefold.tex) を取り、[二つの縮約を指定せずに逆構成](../../sections/reflection_fivefold_inverse.tex) する。[滑らかな超平面切断](../../sections/reflection_fivefold_section.tex) からも包含まで戻る。[射影直線束の二分法](../../sections/reflection_fivefold_bundles.tex) は反標準束の半分の完全線型系が三次元の像を持つ場合を扱う。四切断なら一軸、五切断ならこの五次元多様体の滑らかな切断となる。五次元多様体および後者の切断は [導来圏から復元](../../sections/reflection_fivefold_rigidity.tex) できる。[無標識の圏との全単射](../../sections/reflection_fivefold_category.tex) には五次元多様体の同型類だけを使う。
+
+```sh
+python3 computations/reflection_fivefold.py
+python3 -m unittest discover -s tests -p test_reflection_fivefold.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_fivefold import incidence
+flags,cut=incidence(5)
+print(sorted({(len(f),len(f & cut)) for f in flags.values()}))
+PY
+```
+
+小さい有限体で点に対応する二次曲面上の二種類の線型空間の大きさと、切断上の交わりが与える極性を調べる。交点数は普遍商束の第二Chern類に関する積から求める。導来圏による復元は標数零での証明を使う。
