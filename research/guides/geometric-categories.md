@@ -4524,6 +4524,26 @@ PY
 対角場の縮約、四次因子の候補、二つの二次曲線が一致する判別式、
 三重交叉で検出される等差数列と留数の重複を確認する。
 
+### 二重平面と二つの残る留数
+
+[二重平面の一意性](../../sections/log_double.tex) から
+[無標識の圏と留数の比](../../sections/log_double_category.tex) を得る。
+[長さ七と固定直線の二種類の極限](../../sections/log_double_scheme.tex) と
+[任意の接触次数での特殊化条件](../../sections/log_double_directions.tex) を参照。
+
+```sh
+python3 computations/log_double.py
+python3 -m unittest discover -s tests -p test_log_double.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_double import directions, m, n, s
+for a in [0, 1, -1, 2]:
+    print(a, [v.subs({m: 1, n: a}) for v in directions()])
+PY
+```
+
+二重平面への分離母数、四一次式の行列式と二つの法座標を確認する。
+平面の三係数については七点の値と接方向、留数が零のときの固定因子を照合する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
