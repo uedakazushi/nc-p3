@@ -3332,6 +3332,26 @@ PY
 Hesse 形の別の三例で平坦座標のヤコビ行列を用いた変換を確認する。
 環の剰余の三次単項式は単項式順序と係数に依存するため、$xyz$ 自身の剰余を使ってその値が一になるように汎関数を取る。
 
+### 八つの留数と種数三の三次微分
+
+値が相異なるとき、各値の重みを停留点での Hessian 行列式の逆数に取る。
+[中点での偏極](../../sections/cubic_critical_residue.tex) が、これらの重みと無限遠の Hesse パラメータの微分を結ぶ。
+[値と留数からの復元](../../sections/cubic_critical_residue_universal.tex) には無限遠の楕円曲線を指定しなくてよい。
+[超楕円曲線と三次微分](../../sections/cubic_critical_residue_hyperelliptic.tex) では八つの値に分岐し、無限遠の上の共役な二点で三次微分が消える。
+
+```sh
+python3 computations/cubic_critical_residue.py
+python3 -m unittest discover -s tests -p test_cubic_critical_residue.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_critical_residue import sample, differential
+print([(v, list(p), 1/h.det()) for v, p, h in sample()])
+print(differential()[1].monic())
+PY
+```
+
+例は $(x^3+y^3+z^3)/3+12yz-x-469y-1309z$ である。
+八点が全て有理なので、Hesse パラメータを含む八方向の評価行列と留数の関係を有理数で確認できる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
