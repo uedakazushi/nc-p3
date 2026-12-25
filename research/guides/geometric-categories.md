@@ -4793,6 +4793,24 @@ PY
 楕円曲面の無限遠の式と三倍・五倍の分割多項式の判別式を検算する。
 五倍では零と一を除く有限の分岐値が非実共役の二点である。一般の指数計算は本文による。
 
+### 五点のうち動く分岐値を忘れる
+
+[二つの射影の次数比](../../sections/harmonic_projection.tex) は半周期ごとに同じである。
+[開集合に残る尖点](../../sections/harmonic_projection_cusps.tex) と種数を使って
+[三点の外で分岐しない場合](../../sections/harmonic_projection_branch.tex) を決める。
+
+```sh
+python3 computations/harmonic_projection.py
+python3 -m unittest discover -s tests -p test_harmonic_projection.py
+PYTHONPATH=computations python3 - <<'PY'
+from harmonic_projection import profile
+print(profile(6))
+PY
+```
+
+出力は半周期の印、次数、開集合に入る尖点数、三点の外の分岐値数である。
+奇数周期では印がない。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
