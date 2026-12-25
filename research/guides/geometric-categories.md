@@ -3843,6 +3843,27 @@ PY
 一尖点の例で、型 (4,2) の曲線と交換した像との交叉から対角成分を除く計算を行う。
 法 101 のアフィン部分の残りの長さは十四、対角線で切ると一となる。
 
+### 七点を五尖点と二節点にする二十一通りの射影
+
+[五尖点の上限](../../sections/plane_cayley_cusps.tex) と
+[対角線と交わる六点での表示](../../sections/plane_cayley_cusps_normal.tex) を用いる。
+[横断性の例](../../sections/plane_cayley_cusps_open.tex) から
+[一般の七点の圏ごとに二十一通りの六次](../../sections/plane_cayley_cusps_choices.tex) を得る。
+
+```sh
+python3 computations/plane_cayley_cusps.py
+python3 -m unittest discover -s tests -p test_plane_cayley_cusps.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_cusps import model, octic, QUINTIC, CUBIC, recover
+d = model(QUINTIC, CUBIC)
+print(d, octic(QUINTIC, CUBIC))
+print(recover(d))
+PY
+```
+
+法 101 で分岐八次式の判別式が 38、導手の消去七次式の判別式が 83 となる。
+対角線の像で切ると指定した五点だけが残る。一般係数でも判別式の公式を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
