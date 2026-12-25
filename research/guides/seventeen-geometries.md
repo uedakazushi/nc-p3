@@ -106,7 +106,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [五空間の全分裂型](../../sections/product_quintic_moving_euler.tex) で対合が延びる。
 [三つの射の持上げ](../../sections/product_quintic_open.tex) により動く五空間の族全体がスタックの開部分になる。
 
-[線型包による圏の復元](../../sections/product_quintic_span_categories.tex) が相対次元 241 の族まで延び、全ての圏で [第二の Segre 多様体](../../sections/product_quintic_span_trilinear.tex) の逆像を使える。
+[線型包による圏の復元](../../sections/product_quintic_span_categories.tex) が相対次元 241 の族まで延び、全ての圏で [第二の Segre 多様体](../../sections/product_quintic_span_trilinear.tex) の逆像を使える。[乗法の余階数四](../../sections/product_quintic_determinant_k3.tex) が共通の K3 の存在を検出する。
 
 ## 成分別の証明と交叉
 
