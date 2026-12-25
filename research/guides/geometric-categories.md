@@ -792,6 +792,21 @@ PY
 
 四点による因数分解、三つの二次式、代表例の十六節点の接空間と二次形式の階数、一般と複素乗法の例の二つの整数格子を検算する。
 
+### 例外の二重平面と安定多角形の K3
+
+[位数四の作用の持上げ](../../sections/negative_incidence_torsor.tex) を用いると、例外の二重平面の上の K3 曲面に [切断のない種数一の構造](../../sections/negative_incidence_torsor_fibers.tex) が現れる。Jacobian は安定な多角形の K3 である。[判別式と正方格子](../../sections/negative_incidence_torsor_lattice.tex) の比較、Nikulin と K3 の大域 Torelli 定理により、[種数五の Kummer 曲面の次数二の有理自己写像](../../sections/negative_incidence_torsor_self.tex) を得る。
+
+```sh
+python3 computations/negative_incidence_torsor.py
+python3 -m unittest discover -s tests -p test_negative_incidence_torsor.py
+python3 - <<'PY'
+from computations.negative_incidence_torsor import change
+print(change().det())
+PY
+```
+
+二重被覆の式、格子基底での作用、固定点数、多重切断と切断条件、二つの根格子と判別式を検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
