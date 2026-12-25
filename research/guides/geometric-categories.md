@@ -2369,6 +2369,24 @@ PY
 重なり方の検算には射影変換では実現されない置換も含めている。
 中心化群は五つの奇標数で正規化した行列を列挙して確かめる。
 
+### 二つの四点と定数の根
+
+[動く二軸と定数の根](../../sections/reflection_pair_period.tex)、
+[二変数の曲線の平行移動](../../sections/reflection_pair_period_shift.tex)、
+[対合と束の候補](../../sections/reflection_pair_period_compare.tex) を参照。
+
+```sh
+python3 computations/reflection_pair_period.py
+python3 -m unittest discover -s tests -p test_reflection_pair_period.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pair_period import constants, dot
+print([s for s in constants() if all(abs(dot(s, r)) != 4 for r in constants())])
+PY
+```
+
+定数の根二十六本の各鏡映を全百二十六根に施し、二点の交換または四点の移動と一致することを検算する。
+束と核の二捩れの値は形式的に独立な二変数で比較する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
