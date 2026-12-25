@@ -565,6 +565,24 @@ PY
 起点を取ると一辺から `-1/4` と `-4` が戻る。三重点数が一と二のときは前者が例外二鎖、
 後者が片側反転の `m=2` と共通の圏である。
 
+### 端点から得る四つの二次式
+
+[分割の交代](../../sections/bell_center.tex) と
+[中心部分環上の自由性](../../sections/bell_center_finite.tex) を参照。
+
+```sh
+python3 computations/bell_center.py
+python3 -m unittest discover -s tests -p test_bell_center.py
+PYTHONPATH=computations python3 - <<'PY'
+from bell_center import crossings
+for t in crossings(2):
+    print(t)
+PY
+```
+
+二つの射影直線上の四点から混合関係を作り、二次式がもう一方の色の文字と
+交換または反交換することを確かめる。三重点が二つの場合も逆順を使えば分割の交代が強制される。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
