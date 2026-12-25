@@ -2572,3 +2572,19 @@ PY
 ```
 
 変換の三分割、正係数関係、非負整数解と合同式を整数と有理数で検算する。節点曲線の標本で、一組の射影が一致した場合の二余核と、平面三次の六点を切る二次曲線を素数1009で検査する。位数二と四では全被約配置を扱える。第六、十一族は位数三である。
+
+### 位数三の三角形と整な曲線での全周期
+
+[二つの星形の例外列](../../sections/octad_triangle.tex)、[平面の二次変換](../../sections/octad_triangle_arrows.tex)、[二つの平面三次の積の核](../../sections/octad_triangle_plane.tex) を使う。[降下の結論](../../sections/octad_triangle_period.tex) で整な四次曲線における八点稿の位数制限が外れる。
+
+```sh
+python3 computations/octad_triangle.py
+python3 -m unittest discover -s tests -p test_octad_triangle.py
+python3 - <<'PY'
+from computations.octad_triangle import fermat, walls
+x = fermat(moved=True)
+print(walls(x), walls(x[[0, 1, 2, 3, 6, 7, 4, 5]]))
+PY
+```
+
+数値作用と壁の核は厳密計算。第六族は節点曲線、第十一族はFermat三次の変曲点九つから一点を除いた標本を素数1009で用いた。移動後に周期が反転するので、二組の添字の巡回順をどちらも逆にすると元の壁の番号に戻る。四つの平面の二次曲線、積の核と射の非消滅、四次で消える二種類の余核を検査する。
