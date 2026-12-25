@@ -5528,6 +5528,24 @@ PY
 二つの二分岐の組、被覆変換の位数と二倍写像の分解を確認する。
 位数四の部分群の生成元は中間曲線で同じ点に移る。反転商の有理表示も検算する。
 
+### 三点を除いた射影直線の上の圏
+
+[三つの横座標](../../sections/septic_three_line.tex)、
+[実際の合流](../../sections/septic_three_line_collision.tex)、
+[三節点の全許容範囲](../../sections/septic_three_line_open.tex) を参照。
+
+```sh
+python3 computations/septic_three_line.py
+python3 -m unittest discover -s tests -p test_septic_three_line.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_three_line import cubic, x, d, v
+print(cubic(x, d, v).expand().collect(x))
+PY
+```
+
+第三対称積から反転商へ押し出して得る三次式を計算する。
+判別式の二因子、終結式、二因子が同時に消える場合の二重根と三重根も調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
