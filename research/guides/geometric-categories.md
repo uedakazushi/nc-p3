@@ -668,6 +668,22 @@ PY
 
 三つの分離で判別式の余分な因子の次数と二重被覆の判別因子の位数を分けて出力する。解消の二チャートと二組交換の不変式も検算する。
 
+### 二つの尖点での延長の障害
+
+[四点の二重被覆の成分群](../../sections/negative_cusp_position.tex) と [関係空間の偶奇](../../sections/negative_cusp_position_obstruction.tex) から、商直線の印が入れない場所を求める。[四点だけの鉛筆の二点の吹上げ](../../sections/negative_cusp_position_pencil.tex) で狭義変換の直線と他の二つのファイバーの一点ずつを除く。[六点模型と周期一](../../sections/negative_cusp_position_boundary.tex) に移すと、一方の尖点では分岐値を選ぶ周期一の族を全て除外できる。
+
+```sh
+python3 computations/negative_cusp_position.py
+python3 -m unittest discover -s tests -p test_negative_cusp_position.py
+python3 - <<'PY'
+from computations.negative_cusp_position import component_table
+assert sum(p!=q for p,q in component_table(9).values())==0
+print(len(component_table(9)))
+PY
+```
+
+混合した分離での消去、重根の条件、二根の付値、巡回群で残る中点と二捩れの符号を検算する。判定は必要条件。二つの追加点の位置はここで使用していない。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
