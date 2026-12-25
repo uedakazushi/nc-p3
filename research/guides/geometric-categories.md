@@ -4322,6 +4322,28 @@ PY
 Wronski 行列式の係数、第二 Hirzebruch 曲面を排除する四つの微分条件、
 二つの三次写像から消去した曲線の双次数と対角線への制限を検算する。
 
+### 四尖点曲線からの二つの同種写像
+
+[三重被覆の解消](../../sections/quantum_cuspidal.tex) には
+[四つの I₀* を持つ二本の楕円線織](../../sections/quantum_cuspidal_rulings.tex) がある。
+[j が 54000 と 0 の二曲線の積の Kummer](../../sections/quantum_cuspidal_kummer.tex) では
+[四尖点曲線の正規化からの射影](../../sections/quantum_cuspidal_sections.tex) が
+平方が −3 の自己同種写像から得られる。
+
+```sh
+python3 computations/quantum_cuspidal.py
+python3 -m unittest discover -s tests -p test_quantum_cuspidal.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_cuspidal import branch, d, reduce_d, t, x
+print(reduce_d(branch(d).subs(x, 3*d*t)/9))
+PY
+```
+
+二次の同種写像と両方の三次写像を検算する。
+底座標を `3*d` で割ると、分岐二重被覆の方程式は `y²=t⁴+3*d*t²−1` となる。
+`(0,i)` を原点にした三次写像の持上げは、第一座標を `phi_d(t)/(3*d)`、
+第二座標を `y*(t⁴−1)/(3*(t²+d)²)` とする。微分の倍率は `−3*d` である。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
