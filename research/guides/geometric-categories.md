@@ -620,6 +620,22 @@ PY
 
 十六置換と指標、三乗和からの変換、三種類の節点像と位数四の例外を検算する。
 
+### 二本の線束と圏の四次元のコンパクト化
+
+[有標曲線族](../../sections/negative_marked_bundle.tex) の [反標準束の切断](../../sections/negative_marked_bundle_lines.tex) を使い、商直線の一点を [二つの射影模型](../../sections/negative_marked_bundle_space.tex) へ延ばす。大きい係数では [八つの境界因子](../../sections/negative_marked_bundle_boundary.tex) があり、複比から一つの関係が得られる。小さい係数では一つの境界因子を縮める。
+
+```sh
+python3 computations/negative_marked_bundle.py
+python3 -m unittest discover -s tests -p test_negative_marked_bundle.py
+PYTHONPATH=computations python3 - <<'PY'
+from negative_marked_bundle import ranks, splittings
+assert sum(map(len,splittings()))==10
+print(ranks())
+PY
+```
+
+座標変更、縮む側の二点を指定した切断、衝突と分離の各軌道での複比の関数の位数を調べる。スクリプトの位数は標識を外す前のもので、同じ分岐組の二点の衝突では商を取ると二で割る。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
