@@ -5420,6 +5420,24 @@ PY
 原点での極を払って三係数を求め、楕円曲線の式で加法の恒等式を簡約する。
 法 101 の例でも貼合せの線束と分岐の平方根の差を照合する。
 
+### 九つの独立な交換と十八類のモノドロミー
+
+[縦座標の比](../../sections/septic_two_monodromy.tex)、
+[九つの因子](../../sections/septic_two_monodromy_divisors.tex)、
+[十八類の置換群](../../sections/septic_two_monodromy_group.tex) を参照。
+
+```sh
+python3 computations/septic_two_monodromy.py
+python3 -m unittest discover -s tests -p test_septic_two_monodromy.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_monodromy import divisors
+print(divisors().det())
+PY
+```
+
+一般座標で平方類を表す有理関数を照合し、九つの因子の位数を法二で求める。
+順序を付けた配置空間で行列が単位行列になることを検算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
