@@ -3375,6 +3375,32 @@ PY
 もう一つの検査は、991 で還元して五つの根ごとに直接計算した表との比較である。
 零点 $z$ の速度も微分する。値の原点はこの検査では移動していない。
 
+### 停留点の八点と射影直線
+
+滑らかな判別四次を持つ二次式の網に対して、
+[交代行列の核](../../sections/cubic_polar_net.tex) が非零なら
+[ねじれ三次曲線](../../sections/cubic_polar_net_twisted.tex) が無限遠平面の候補を与える。
+この曲線により、網とその変数はそれぞれ二元二次式、三次式に同定される。
+
+[八個の添字の対称性](../../sections/cubic_polar_net_binary.tex) から得る二元八次式を $F$ とする。
+射影直線上の一点を一次式 $b$ として、$A(bh)=F(h)$ を満たす二元九次式を双対空間で取る。
+[鉛筆と圏への逆構成](../../sections/cubic_polar_net_inverse.tex) は $A(w^3)$ による。
+無限遠は $F(b^2q^3)=0$ であり、正則微分はこの曲線上に指定する。
+一般の八次式の零点から種数三の超楕円曲線を得るが、臨界値の配置から得る方法とは別である。
+
+```sh
+python3 computations/cubic_polar_net.py
+python3 -m unittest discover -s tests -p test_cubic_polar_net.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_polar_net import F, Q, net, polar
+print(net())
+print(polar(F, Q))
+PY
+```
+
+核の次元二を例で確認し、極大小行列式と偏微分を記号計算する。
+判別四次、無限遠の三次、二元八次式には 101 を法に各射影チャートの特異点の不在を検査する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
