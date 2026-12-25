@@ -3579,6 +3579,27 @@ PY
 双曲平面で三通りの平方を代表する持上げを取り、指数三の核と Néron–Severi 格子の判別形式の符号反転を確認する。
 積分変換は二枚のパラメータ曲面の間のもの。中央側の微分を移す際には、反転は Brauer 類と微分を同時に負にする。
 
+### 二十四点から八組を検出する
+
+一般の五次被覆について、K3 曲面の二十四の特異値を底に残す。
+[幾何的モノドロミー](../../sections/cubic_luroth_values.tex) は八組の置換と組内の独立な置換の全体である。
+[九点の階数検査](../../sections/cubic_luroth_values_rank.tex) は順序も分割も指定しない二十四点から八組を検出する。
+[五次被覆と圏への逆構成](../../sections/cubic_luroth_values_recovery.tex) により、同じ抽象 Jacobian 上で許される三捩れ類は、該当する Picard 数二の場合にただ一対になる。
+
+```sh
+python3 computations/cubic_luroth_values.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_values.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_values import critical, results, orbit
+print(critical())
+print([(a, r, orbit(a)) for a, r in results().items() if r < 9])
+PY
+```
+
+整数例で、二十四次式は法 17 で既約となる。他の三つの法も使ってこの例の算術的な群を決める。
+三つの三点集合を取る 366101120 通りを 78 軌道に分け、法 17 の拡大体上で各代表を検査する。
+唯一の階数八の軌道は 56 通りで、他は全て階数九。標数零での階数は還元の階数以上となり、真の三組には上界八もある。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
