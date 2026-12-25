@@ -192,6 +192,26 @@ PY
 次数 8 の埋込みで割線を線型空間で切った座標における二次式の制限を比べる。
 後者の検算に使う特殊な被覆の滑らかさや単純分岐を仮定しない。
 
+### 二点の曲線のシンプレクティック群
+
+[二元部分集合の局所系](../../sections/relative_braid.tex)、
+[互いに素な互換の間の組紐](../../sections/relative_braid_chords.tex)、
+[モノドロミーの閉包](../../sections/relative_braid_group.tex) を参照。
+
+```sh
+python3 computations/relative_braid.py
+python3 -m unittest discover -s tests -p test_relative_braid.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_braid import Chords
+print(Chords(8).certificate())
+PY
+```
+
+二つずつ並べた互換を用いる。各変換の像の方向の個数、グラフの一つの連結成分の大きさ、
+各方向に他の変換の係数を代入した行列の階数を出す。
+次数 5 から 9 で組紐の手順と明示式も整数上で比較する。
+一般次数での証明は有限体での検算を使わない。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
