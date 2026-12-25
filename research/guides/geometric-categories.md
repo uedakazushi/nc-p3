@@ -1839,6 +1839,16 @@ K3 と五次曲線が族として戻る。これを [閉包の比較](../../sect
 閉部分の包含と同値である。一点を共有する二つの閉部分では、その点が構成の範囲にあるなら
 両方からその点の圏へ特殊化できる。
 
+### モジュライへの埋込み
+
+[分岐と平方根を取る族](../../sections/product_quintic_stack.tex) は
+起点付きスタックの上で相対次元 225 の滑らかな族となる。
+[Artin 局所環上の同型](../../sections/product_quintic_stack_rigidity.tex) は
+閉点での復元と線束の無限小変形の一意性で戻る。
+[局所閉埋込み](../../sections/product_quintic_stack_immersion.tex) には
+曲線上の族の延長も必要になる。これにより標準埋込みの空間の中では
+非被約構造も含めた軌跡を扱える。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
