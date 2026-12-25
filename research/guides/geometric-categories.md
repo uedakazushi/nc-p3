@@ -5456,6 +5456,24 @@ PY
 二重互換と反転で許される符号を列挙する。関係式で各生成元を順番に並べるときの
 交換数から乗法を計算し、核の位数と中心を確認する。
 
+### 二組の三点の粗モジュライと自己双対性
+
+[二重剰余類と有理性](../../sections/septic_two_self_dual.tex)、
+[自己双対な曲面と孤立点](../../sections/septic_two_self_dual_locus.tex)、
+[二つのFricke固定点](../../sections/septic_two_self_dual_fricke.tex) を参照。
+
+```sh
+python3 computations/septic_two_self_dual.py
+python3 -m unittest discover -s tests -p test_septic_two_self_dual.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_self_dual import fixed_points
+print(fixed_points())
+PY
+```
+
+対合で入れ替わる二組の三点で安定化群が自明な例、対称式への逆数の作用、
+楕円曲線の商の式、固定点の j 不変量を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
