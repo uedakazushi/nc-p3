@@ -3751,6 +3751,31 @@ PY
 五つの Sylow 部分群への共役作用、二つの五巡回の共役類、持上げの符号から得る六十四の指標と、跡の網での交代行列の非退化性を確認する。
 網の相違は偶シータ標数を含めたものである。
 
+### 七点の網と超楕円曲線上の安定束
+
+種数三の超楕円曲線と、対合の引戻しと同型でない行列式自明な階数二安定束を取る。
+[二因子を交換する対合の不変直像](../../sections/plane_cayley_spin.tex) が三つの独立な二次式を与える範囲を用いる。
+[八つの分岐点で直交束を修正](../../sections/plane_cayley_spin_modify.tex) して、
+[二つの線織から安定束を復元](../../sections/plane_cayley_spin_inverse.tex) できる。
+判別四次は被約なら特異でも可約でもよい。
+[印となる部分直線束と長さ八のスキーム](../../sections/plane_cayley_spin_mark.tex) によって、
+横断二次曲線を一つ付けた七点の圏と往復する。
+
+```sh
+python3 computations/plane_cayley_spin.py
+python3 -m unittest discover -s tests -p test_plane_cayley_spin.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_spin import NODE, LINES, modification
+print(NODE.det().expand())
+print(LINES.det().expand())
+print(modification())
+PY
+```
+
+分岐点で正負の二つの枠を対にして不変直像の修正を確かめる。
+一節点の判別四次と四直線からなる判別四次で、法 101 の横断性を確認する。
+一節点の例は根基で三つの微分の階数が二となり、残る六点が単純である。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
