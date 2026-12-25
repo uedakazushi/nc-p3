@@ -2573,6 +2573,25 @@ print(sorted((row, d, sorted(t)) for (row, d), t in wall_table().items()))
 PY
 ```
 
+### 交換先の次数一の直線束が定める因子
+
+平面を固定する対合を指定すると [周期の群](../../sections/walsh_plane_divisors.tex) は
+反不変格子で正の二平面の向きを保つ群全体となる。
+交換先の例外曲線をノルムに持つ直線束の平方 −2t ごとに
+[一つの原始的な既約因子](../../sections/walsh_plane_divisors_period.tex) がある。
+これらが [捻りが消える軌跡](../../sections/walsh_plane_divisors_image.tex) を尽くし、
+印が不適合となる軌跡は t = 1, 2, 3, 4, 5, 7 の六因子である。
+どちらもある印が存在する条件であり、圏の切断の選び直しを施す前の主張。
+
+```sh
+python3 computations/walsh_plane_divisors.py
+python3 -m unittest discover -s tests -p test_walsh_plane_divisors.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_divisors import multiples
+print([(t, multiples(t)) for t in (1, 6, 7)])
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、

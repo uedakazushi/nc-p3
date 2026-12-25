@@ -1,33 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 2918,
+  "mathematical_version": 2919,
   "organization_revision": 7,
-  "scope": "Walshの平面対合での適合性を双接線ごとに交換先の次数一の類の六つの平方で判定し、二次曲線対の因子で印を分類。",
+  "scope": "Walshの平面対合で捻りが自明となる印の存在を、交換先のK3における無限個の既約因子で特徴付けた。適合しない印があるのはそのうち六因子の和集合。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walshの平面対合での適合性を双接線ごとに交換先の次数一の類の六つの平方で判定し、二次曲線対の因子で印を分類。",
+    "note": "Walshの平面対合で捻りが自明となる印の存在を、交換先のK3における無限個の既約因子で特徴付けた。適合しない印があるのはそのうち六因子の和集合。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_plane_walls.tex:thm:walsh-plane-walls",
-      "sections/walsh_plane_walls_image.tex:cor:walsh-plane-walls-image",
-      "sections/walsh_plane_walls_contact.tex:prop:walsh-plane-walls-contact",
-      "sections/walsh_plane_walls_count.tex:thm:walsh-plane-walls-count"
+      "sections/walsh_plane_divisors.tex:lem:walsh-plane-divisors",
+      "sections/walsh_plane_divisors_period.tex:thm:walsh-plane-divisors-period",
+      "sections/walsh_plane_divisors_image.tex:cor:walsh-plane-divisors-image"
     ],
-    "checked": "障害のノルムへの置換、接触条件、格子の飽和、根の剰余と半数の切り分け、両四次の判別式を確認。",
-    "limits": "接触因子の個数は記載のPicard格子の場合。一般の交叉では各双接線で表を適用。独立監査なし。"
+    "checked": "判別形式と周期の群、原始超平面の軌道、四次への埋込みと代数的閉性、同じ因子の重複を点検。",
+    "limits": "指定した平面対合を持つ埋込み四次で切断を固定した主張。K3の周期、豊富錐、Saint-DonatとNikulinの標準定理を使用。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Norm and short obstruction criteria, Geiser monodromy, symplectic automorphism bound and smooth rational example in this manuscript. Hodge index theorem, local K3 periods and Riemann-Roch. No independent audit."
+      "Standard K3 periods, Torelli and ample chambers (HuybrechtsK3), quartic models (SaintDonatModels), indefinite lattice uniqueness and discriminant surjectivity (NikulinIntegral §1.14). Relative Hilbert schemes, local constancy of Chern classes and Riemann-Roch. Internal primitive orbit calculation and dihedral correspondence. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and Walsh norm criteria through the short squares and the contact divisor.",
+    "scope": "Plan and Walsh obstruction table through the exceptional norm divisors.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2900 (21558786), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7058 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7465,
-    "current_description": "既存7461件と証明資産を保持。主稿に双接線上の六つの障害平方と接触因子での分類を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7468,
+    "current_description": "既存7465件と証明資産を保持。主稿にWalshの平面対合の周期と無限個のノルム因子、六因子での不適合を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 10620,
-      "edges": 32293,
+      "nodes": 10623,
+      "edges": 32309,
       "sizes": [
         912,
         1274,
@@ -2921,16 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:walsh-plane-walls",
-        "cor:walsh-plane-walls-image",
-        "prop:walsh-plane-walls-contact",
-        "thm:walsh-plane-walls-count"
+        "lem:walsh-plane-divisors",
+        "thm:walsh-plane-divisors-period",
+        "cor:walsh-plane-divisors-image"
       ],
       "sizes": [
         1843,
-        1844,
-        1845,
-        1847
+        1853,
+        1856
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2991,27 +2988,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2918,
+    "version": 2919,
     "results": [
       {
-        "command": "python3 computations/walsh_plane_walls.py and tests/test_walsh_plane_walls.py",
+        "command": "python3 computations/walsh_plane_divisors.py and tests/test_walsh_plane_divisors.py",
         "result": "PASS",
-        "scope": "Checked all four rows of allowed squares, the root and exceptional classes modulo the canonical class, parity switches and both Picard determinants."
+        "scope": "All discriminant residues, exceptional vectors, examples of primitive hyperplanes, indices and the imprimitive overlap among six squares."
       },
       {
-        "command": "sections/walsh_plane_walls*.tex",
+        "command": "sections/walsh_plane_divisors*.tex",
         "result": "PASS",
-        "scope": "Reviewed both directions of the six-square criterion, contact tangency on the del Pezzo surface, rank-nine saturation and the count over the selected bitangent. No independent audit."
+        "scope": "Reviewed the period group, transitivity, saturation, excluded periods, closure using Hilbert schemes and the two loci. Uses standard K3 period, ample cone and Torelli theorems, Saint-Donat quartic models and Nikulin §1.14. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 1843, 1844, 1845, 1847 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 1843, 1853, 1856 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 11-page integrated sections with 9 external labels and 9-page extract with 8 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 11-page integrated sections with 12 external labels and 8-page extract with 10 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
