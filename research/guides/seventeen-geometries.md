@@ -68,7 +68,7 @@
 
 周期1。[二次錐](../../sections/ore_cone.tex)、[共鳴の二次因子](../../sections/ore_cone_boundary.tex)、[全域での往復](../../sections/ore_ruled_incidence.tex)。
 
-動く切断と自己同型。四点から楕円曲線と非零二捩れ点を復元。可換類上では[冪零場の商と相対接線](../../sections/ore_ruled.tex)。[平面七点と調和な対合](../../sections/plane_harmonic.tex)から[楕円曲線と四捩れ](../../sections/plane_harmonic_elliptic.tex)を復元。[Legendre族の節点と位数六の印](../../sections/harmonic_legendre_order.tex)。
+動く切断と自己同型。四点から楕円曲線と非零二捩れ点を復元。可換類上では[冪零場の商と相対接線](../../sections/ore_ruled.tex)。[平面七点と調和な対合](../../sections/plane_harmonic.tex)から[楕円曲線と四捩れ](../../sections/plane_harmonic_elliptic.tex)を復元。[Legendre族の節点と位数六の印](../../sections/harmonic_legendre_order.tex)。[有理楕円曲面と指定点を二等分する四つの生成元](../../sections/harmonic_surface_mw.tex)。
 
 純平方と例外の各三類は切断と場で区別。
 
