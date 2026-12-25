@@ -5546,6 +5546,25 @@ PY
 第三対称積から反転商へ押し出して得る三次式を計算する。
 判別式の二因子、終結式、二因子が同時に消える場合の二重根と三重根も調べる。
 
+### 三節点の半アーベルPrymの復元
+
+[次数八の曲線](../../sections/septic_three_torelli.tex)、
+[印を検出する因子](../../sections/septic_three_torelli_mark.tex)、
+[全ての相補曲線での一般の一意性](../../sections/septic_three_torelli_inverse.tex) を参照。
+
+```sh
+python3 computations/septic_three_torelli.py
+python3 -m unittest discover -s tests -p test_septic_three_torelli.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_three_torelli import extension_form, v, Y
+import sympy as sp
+print(sp.factor(extension_form(5).coeff(Y, 3)))
+PY
+```
+
+横座標を二倍写像で押し出した二元三次式を作る。
+無限遠での微分、零を含む超平面の引戻し、そこから印を復元する係数を調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
