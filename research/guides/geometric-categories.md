@@ -2537,6 +2537,22 @@ PY
 
 七点の吹上げ基底で五十六曲線の剰余と二次精密化を全て調べる。交点数が零の七本組は 576 個で、二本ずつを対応する双接線に写すと 288 個の集合を得る。圏の対応は二成分の幾何データの間の入射を意味する。
 
+### ノルムでの判定と直線の検出
+
+[次数一の類からの逆構成](../../sections/walsh_plane_norm.tex) と [印の同値関係](../../sections/walsh_plane_norm_marks.tex) を使うと、[交換先の K3 の直線束のノルム](../../sections/walsh_plane_norm_order.tex) で元の Brauer 像の位数を判定できる。[交換する二次曲線の対](../../sections/walsh_plane_norm_lines.tex) は相手の直線の対と対応する。
+
+```sh
+python3 computations/walsh_plane_norm.py
+python3 -m unittest discover -s tests -p test_walsh_plane_norm.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_norm import *
+assert all(unit_charts(F)) and all(unit_charts(G))
+print(sp.factor(G.subs(z, 0)))
+PY
+```
+
+有理係数の例では F = x²y² + z(x³ + y³) + z⁴、Q = xy − (x + 2y)²/2 + 2z² とした。F と G = Q² − F の滑らかさを有理数上のイデアルで検査する。z = 0 では二本の二次曲線に分かれる切断と、二本の直線を含む切断が互いに対応する。格子での指数は一つの例で検算し、印の分類は本文で証明する。
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
