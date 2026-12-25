@@ -2721,6 +2721,26 @@ print([j for j, n in enumerate(gram(2, next(iter(plane_groups().values())))[0]) 
 PY
 ```
 
+### 交換先の対合で保たれる階数二の球面束
+
+[全 Picard 数の傾き安定束](../../sections/walsh_plane_spherical.tex) を対合で不変な直線束の捻りまで調べる。
+七十二類が七点成分の例外束の引戻しである。ほかは滑らかな逆像を持つ例外曲線で決まる。
+二直線に割れると [二つの半安定な拡大](../../sections/walsh_plane_spherical_split.tex) が現れ、
+[不動曲線上の自己拡大](../../sections/walsh_plane_spherical_fixed.tex) が接点を復元する。
+検算では平面二次曲線 xy = s z² の上の次数一の束を二行二列の行列の余核で表示する。
+行列は各ファイバーで階数一である。s = 0 の二成分への多重次数が転置で入れ替わる。
+
+```sh
+python3 computations/walsh_plane_spherical.py
+python3 -m unittest discover -s tests -p test_walsh_plane_spherical.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_spherical import conic, types
+m, (x, y, z, s) = conic()
+assert m.det().subs({x:y, z:1}) == y*y-s
+assert sum(c for c, _ in types().values()) == 56
+PY
+```
+
 ### 交換した四次の間の二次有理写像
 
 Picard 数九でノルムの像の次元が零の側を S とする。
