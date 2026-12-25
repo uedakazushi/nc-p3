@@ -4302,6 +4302,26 @@ PY
 二十曲線の置換が交点行列を保ち十三軌道となることも確認する。
 導来同値は負成分で構成した核と曲面の同型を使う。
 
+### 等調和な中間楕円曲線での四尖点曲線
+
+[三巡回作用の固定集合](../../sections/quantum_equianharmonic.tex) から
+[十二本の境界を収縮](../../sections/quantum_equianharmonic_blowdown.tex) し、
+[二つの三次の鉛筆](../../sections/quantum_equianharmonic_pencils.tex) を決める。
+[対角線と四尖点曲線の補集合](../../sections/quantum_equianharmonic_category.tex) は
+中間の j が零である量子閉代表を分類する。
+
+```sh
+python3 computations/quantum_equianharmonic.py
+python3 -m unittest discover -s tests -p test_quantum_equianharmonic.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_equianharmonic import pullbacks, reduce_d, vertical_jets
+print((vertical_jets() * pullbacks()).applyfunc(reduce_d))
+PY
+```
+
+Wronski 行列式の係数、第二 Hirzebruch 曲面を排除する四つの微分条件、
+二つの三次写像から消去した曲線の双次数と対角線への制限を検算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
