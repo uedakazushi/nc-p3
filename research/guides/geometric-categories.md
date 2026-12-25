@@ -5148,6 +5148,25 @@ PY
 `v=y/x` と `m=x-1/x` を使うと残りの零は六次式で計算でき、`v=1` の二重零は `(2,2)` にある。
 局所的には `h²=t²` を二つの分枝に制限して長さ一の差を確かめる。
 
+### 四分岐被覆と型 (1,2) の鉛筆
+
+[四つの基点と積型](../../sections/septic_two_pencil.tex)、
+[正規化の埋込み](../../sections/septic_two_pencil_embed.tex)、
+[被覆の逆構成](../../sections/septic_two_pencil_inverse.tex) を参照。
+
+```sh
+python3 computations/septic_two_pencil.py
+python3 -m unittest discover -s tests -p test_septic_two_pencil.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_pencil import dual_kernel
+print(dual_kernel())
+PY
+```
+
+一節点の例と同じ楕円曲線で分岐切断を `y(x²-1)+(11x²-29y²)/12` に替える。
+印を交換する平行移動で不変になり、六次式の二重根に当たる二点も交換される。
+偏極と双対偏極の二捩れでの像と核は基本因子の座標で比較する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
