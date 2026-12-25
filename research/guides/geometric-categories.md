@@ -4579,6 +4579,24 @@ PY
 二つの二乗写像を使い三次式を作る。四枚のチャートで滑らかさを検査し、
 接平面切断が三直線になる点と、固定点が重なる別の例の特異点を確認する。
 
+### 乗数から作る二次曲面
+
+[五点の積の式](../../sections/plane_node_weights.tex)、
+[同じ二次曲面と逆数](../../sections/plane_node_weights_quadric.tex)、
+[余分な交点を除く条件](../../sections/plane_node_weights_boundary.tex) を参照。
+
+```sh
+python3 computations/plane_node_weights.py
+python3 -m unittest discover -s tests -p test_plane_node_weights.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_weights import indices
+print(indices([1, 3, 7, 13, 19]))
+PY
+```
+
+各乗数を一から引いた値の逆数を求める。係数比較の四本の式が、
+射影点とその座標ごとの逆数が同じ二次曲面上にある条件になることを検算する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
