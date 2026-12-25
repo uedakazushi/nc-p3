@@ -5583,6 +5583,24 @@ PY
 同じ印の場合は対角で割り、接線を含めて調べる。
 二組の終結式の最大公約数と無限遠での像から全ての点対の分離を確認する。
 
+### 拡大類の符号と順序を持つ曲線
+
+[四十八次被覆](../../sections/septic_three_signed.tex)、
+[七分岐値](../../sections/septic_three_signed_branch.tex) と
+[分岐値の合流](../../sections/septic_three_signed_special.tex) を参照。
+
+```sh
+python3 computations/septic_three_signed.py
+python3 -m unittest discover -s tests -p test_septic_three_signed.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_three_signed import genus
+print(genus([2]*7), genus([2]*4+[6]))
+PY
+```
+
+三次式を傾きの二次式として読んだ判別式と、三根における平方根の中身の積を求める。
+二つずつ分岐が重なる場合の接線と慣性指数から種数の変化を確かめる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
