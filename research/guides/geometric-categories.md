@@ -3992,6 +3992,27 @@ PY
 二つの数値例で六変数全ての微分を取り、三つの交代行列が階数六で和が零になることを確かめる。
 第三交点の計算で割線が三次に含まれる例と、第三交点が六点相異なる開集合を外れる例も検査する。
 
+### 七点の圏の余接空間と十六節点
+
+[Segre 三次の十節点の像](../../sections/plane_cayley_sixteen.tex) と
+[分岐六点を一つずつ動かす六方向](../../sections/plane_cayley_sixteen_infinity.tex) が
+割線の判別四次の十六節点となる。
+[十六平面の接触と節点からの射影](../../sections/plane_cayley_sixteen_planes.tex) で
+[次数一の Picard 多様体の Kummer 四次](../../sections/plane_cayley_sixteen_cover.tex) を復元する。
+
+```sh
+python3 computations/plane_cayley_sixteen.py
+python3 -m unittest discover -s tests -p test_plane_cayley_sixteen.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_sixteen import projected_nodes, linear
+for index, p in projected_nodes():
+    print(sorted(index), list(p), linear(p))
+PY
+```
+
+六点を 0, ∞, 1, 2, 3, 5 とし、六方向と十節点の像で四次の勾配と二階微分の階数を計算する。
+十六節点と十六平面の入射を座標で調べ、各平面に六点、各二平面に共通の二点があることを確かめる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
