@@ -1634,6 +1634,28 @@ PY
 
 正規化群での検査は三系列の480、360、60通りからそれぞれ2、3、1通りを残す。四表現では恒等以外の10,751元から21種の分岐寄与と三組の候補が出る。どれも種数の条件に反する。
 
+### 四点ずつを取るときの二次写像の取替え
+
+[変動の階数六](../../sections/reflection_quartet.tex) は滑らかな楕円曲線の四枚の原始被覆を、持上げのない対合で割る場合である。
+[六軸の符号付き置換](../../sections/reflection_quartet_roots.tex) に移し、[三軸の二つの表現](../../sections/reflection_quartet_indices.tex) の分岐を比較すると [組分けが戻る](../../sections/reflection_quartet_rigidity.tex)。
+[全ての相手](../../sections/reflection_quartet_twist.tex) は二束の同時変更と片方の四点だけの平行移動で [高々四類](../../sections/reflection_quartet_bound.tex)。
+[四類の実現](../../sections/reflection_quartet_example.tex) では二組の間に両側次数二の対応が必要となる。
+二束の差の位数が8以上の偶数なら、[全被約ファイバーの圏の集合が同じ四類](../../sections/reflection_quartet_equal.tex) がある。
+同じ四枚被覆で二次写像を動かすと [一類ずつ欠ける二集合](../../sections/reflection_quartet_missing.tex) も現れる。
+
+```sh
+python3 computations/reflection_quartet.py
+python3 -m unittest discover -s tests -p test_reflection_quartet.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_quartet import compatible_actions
+print([len(x)-1 for _, x in compatible_actions()])
+PY
+```
+
+全三元集合の計算は恒等を含め34種類の符号付き巡回型、三対から一つずつ選ぶ計算は1536元である。
+表では恒等と超過8より大きな行を除く。検算は各置換の実際の巡回数を独立に求める。
+八点を保つ作用は、標数101で虚数単位を10に送って三点の像から複比を比較した。相異なる八点のままであり、標数零の自己同型数の上界を与える。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。

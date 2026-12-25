@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+反転の八点の圏からの復元では、滑らかな楕円曲線で変動の階数六なら [四枚の被覆と二次写像を高々四類まで復元](../../sections/reflection_quartet_twist.tex) できる。[全被約ファイバーの圏の集合が一致する四類](../../sections/reflection_quartet_equal.tex) もある。
+
 種数十一の因子の一般の曲線を固定した [七次への補完](../../sections/product_septic_monodromy.tex) は既約六次元。二方向と比を一般に指定すると十二の楕円曲線が決まり、各々で [二重被覆の分岐切断が二次曲線を動く](../../sections/product_septic_branch.tex)。
 
 七次と平面七点が共有する種数十一の因子は [四点と三次曲線による表示で有理](../../sections/product_rationality.tex)。そのHessianから [反転の一節点の三対性に属する九つの圏](../../sections/product_reflection.tex) を構成する。うち三つは楕円曲線上の三角形で、[G₂ のWeyl群で割った三次元の底](../../sections/product_weyl.tex) を与える。
