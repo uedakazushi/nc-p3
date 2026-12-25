@@ -4013,6 +4013,26 @@ PY
 六点を 0, ∞, 1, 2, 3, 5 とし、六方向と十節点の像で四次の勾配と二階微分の階数を計算する。
 十六節点と十六平面の入射を座標で調べ、各平面に六点、各二平面に共通の二点があることを確かめる。
 
+### ねじれ三次上の六点と Kummer 四次の対称行列
+
+[射影三空間での Gale 変換](../../sections/plane_cayley_twisted.tex) により、
+[ねじれ三次上の六点が Segre 三次での第三交点](../../sections/plane_cayley_twisted_gale.tex) になる。
+[二次曲面の式](../../sections/plane_cayley_twisted_formula.tex) を偏極と正則二次微分で書くと、
+[Kummer 四次は四次対称行列の行列式](../../sections/plane_cayley_twisted_rank.tex) となる。
+
+```sh
+python3 computations/plane_cayley_twisted.py
+python3 -m unittest discover -s tests -p test_plane_cayley_twisted.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_twisted import matrix, QUINTIC, CUBIC, cotangent
+print(matrix(QUINTIC, cotangent(QUINTIC, CUBIC)))
+PY
+```
+
+六点 0, 1, 2, 3, 4, ∞ に対して方向の四変数を全て残し、
+極形式の対数微分、対称行列の行列式、三次からの射影の判別式を照合する。
+一般の二元六次式でねじれ三次への制限も確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
