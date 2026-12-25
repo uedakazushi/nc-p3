@@ -1778,6 +1778,32 @@ PY
 
 [最小の例外集合](../../sections/derived_periodic_test.tex) は移した標準列の四項から、非零次数のコホモロジーと零次の評価射の核、余核の組成因子を取り、反標準移動で閉じて作る。単純のHilbert多項式を定数1に限定しない。一軌道については [反復拡大のLoewy長の有界性](../../sections/derived_orbit_algebra.tex) が [非自明な捻りの存在](../../sections/derived_orbit_twist.tex) に必要十分である。基本代数 $B$ の次元と単純の定数Hilbert多項式 $d$ から、生成元による点の係数 $d^2\dim B$ が決まる。二つ以上の軌道での生成元や関係式がこれだけで決まるとは限らない。
 
+### 四対の偶数符号と二次同種写像
+
+[三つの枠](../../sections/reflection_spin.tex)で順序付きの四対を同時二捩れ移動で割る。
+[ずれを測る三つの準同型](../../sections/reflection_spin_character.tex)により一座標から
+全ての八点が決まるかどうかを調べる。[巡回表](../../sections/reflection_spin_branch.tex)の
+`v` は元の枠、`j,k` は残りの二つである。
+[四つの不動点の像](../../sections/reflection_spin_single.tex)が一点なら三枠とも鉛筆。
+二点なら[二次同種写像で割って](../../sections/reflection_spin_base.tex)
+[分岐の違う二重被覆](../../sections/reflection_spin_second.tex)が二本目を与える場合だけが残る。
+
+```sh
+python3 computations/reflection_spin.py
+python3 -m unittest discover -s tests -p test_reflection_spin.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_spin import CASES, example
+print([[x[0] for x in example(c)[1]] for c in CASES])
+PY
+```
+
+最後は `[[192, 96], [192, 192]]`。
+[二例](../../sections/reflection_spin_example.tex)とも元の八点と四文字で指数の和は16と6。
+二つ目では両側で全ての分岐値が共通の直線の同じ三点の上にあり、
+[圏の復元](../../sections/reflection_spin_categories.tex)の奇数位数5以上の条件で、
+全被約ファイバーの八点の圏の集合は等しく三次元の圏は異なる。
+計算は局所モノドロミーと群を検算する。圏の同値の判定には反転稿と八点稿を使う。
+
 ## 反転の二重被覆と捻りの自由基底
 
 [反対階数6の核](../../sections/clifford_kernel_group.tex) は、行列式四次の孤立した階数2の点ごとに一つの自由群を持つ。三重点と特異曲線は [完備局所代数](../../sections/clifford_kernel_local.tex) で除く。$A_{2m-1}$ の点では [傾斜複体を厚さ1に戻す](../../sections/clifford_kernel_descent.tex) ことにより、通常二重点だけで [Walsh独立稿](../../papers/walsh-equivalences.tex) の `l:conifold`, `l:stab` とその証明にある安定性条件の計算を使う。Todaの定理を厚さ2以上の点で仮定する必要はない。
