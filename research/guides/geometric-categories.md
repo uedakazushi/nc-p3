@@ -2274,6 +2274,26 @@ PY
 二捩れ点を含むときの差、二つの除外リストの全ての差の積、
 例外因子と相反多項式の互いに素なことを検査する。
 
+### 位数二を含めた階数三の最大数
+
+[残余二対の根の鏡映](../../sections/reflection_residual_wall.tex) で
+[二束の差が二捩れの場合](../../sections/reflection_residual_wall_two.tex) にも
+二類を実現する。[全位数の最大値](../../sections/reflection_residual_wall_table.tex)
+は曲面の圏の集合を全て与える場合にも、無限部分や非可算部分を使う場合にも適用できる。
+無限位数での後者には非可算性が必要である。
+
+```sh
+python3 computations/reflection_residual_wall.py
+python3 -m unittest discover -s tests -p test_reflection_residual_wall.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_residual_wall import bounds
+print([bounds(m) for m in (None, 2, 3, 4)])
+PY
+```
+
+位数二のときのずれを四捩れ上で調べ、全ての座標差と四点の根の周期を比較する。
+有限群上のテストは移動の公式だけを検査し、被約性は本文の選択による。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
