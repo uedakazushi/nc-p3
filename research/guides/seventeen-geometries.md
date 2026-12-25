@@ -49,6 +49,8 @@ Walshで対称軸が一つの全域を[四切断で生成される階数2の束]
 
 Walshの二重被覆でPicard格子が U(2) なら、[同じ超越Hodge格子を持つ二つの四次曲面](../../sections/walsh_eight_four.tex)と対応する。[次数八の楕円鉛筆を選ぶと罫線と持上げを復元](../../sections/walsh_eight_inverse.tex)でき、[一つの二重被覆から得られる対の数](../../sections/walsh_eight_number.tex)は自己同型群の位数で三種類になる。
 
+Walsh の正規切断では [二つの巡回群の同定](../../sections/walsh_period_character_cuts.tex) を印とすると偏極と捻りが戻る。[Picard 数一では超越格子だけで相手を二つの符号に限定](../../sections/walsh_period_character_partners.tex) し、非常に一般の四次曲面を固定すると中心まで復元する。
+
 Walshの[正規切断の周期空間](../../sections/walsh_period_image.tex)では、向きと[基底を忘れた部分格子](../../sections/walsh_period_recovery.tex)から例外鎖があっても復元する。向きを忘れるときの[三つの分岐因子のうち一つだけが許容点を持ち](../../sections/walsh_period_branch.tex)、そこでは[二次曲面の二重被覆と被覆対合](../../sections/walsh_period_orbits.tex)が得られる。
 
 WalshのPicard数1の切断は[向き付きの捻られたMukai格子](../../sections/walsh_mukai_torelli.tex)から偏極とBrauer類を復元できる。[四つの軌道と巡回順序](../../sections/walsh_mukai_cycle.tex)が起点を忘れた四束の位置を与える。[球面捻りの積](../../sections/walsh_mukai_twists.tex)は正規な適合切断の最小解消でも成立する。

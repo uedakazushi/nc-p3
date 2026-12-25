@@ -2468,7 +2468,23 @@ PY
 独立稿の四束の局所表現と各指標の直線束への移送を使う。
 [球面捻りの積](../../sections/walsh_mukai_twists.tex)は正規切断にも成り立つ。
 [比較の範囲](../../sections/walsh_mukai_comparison.tex)では、
-任意の三角同値に対する捻られた場合の表現可能性、整性と向きの外部入力を区別している。
+[捻った核から得る整性](../../sections/walsh_mukai_integral.tex) と、任意の三角同値に対する表現可能性および向きの外部入力を区別している。
+
+### 偏極の直交補と二つの巡回群
+
+[指標の核の判別群](../../sections/walsh_period_character.tex) の等方元は一つの位数四の群になる。この群と拡大後の判別群を同定すれば [偏極と捻りを同時に構成](../../sections/walsh_period_character_lift.tex) できる。[正規な適合切断の全域](../../sections/walsh_period_character_cuts.tex) でこの同定の二つの選び方が反対窓に対応する。[Picard 数一の場合](../../sections/walsh_period_character_partners.tex) では核の整 Hodge 格子だけで四次曲面と符号を除いた捻りを復元できる。非常に一般の四次曲面を固定すれば、この格子の同型類は中心の同型類に対応する。
+
+```sh
+python3 computations/walsh_period_character.py
+python3 -m unittest discover -s tests -p test_walsh_period_character.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_period_character import changes, possible, quotient
+assert len(quotient()) == 4 and possible() == [(2, 6)]
+print(sum(n for (p, q), n in changes().items() if p == q))
+PY
+```
+
+四つの等方元、拡大の三つの Smith 標準形、二つの巡回群への符号の作用、許される内積と平方の剰余を検算する。最後の 8 は二つの符号が一致する判別形式の自己同型の数である。
 
 ### 正規切断の十九次元の周期と二重被覆の因子
 
