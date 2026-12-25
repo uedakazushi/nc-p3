@@ -145,7 +145,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [一節点の族](../../sections/product_cubic_divisor.tex) は [相対 Cartier 因子](../../sections/product_cubic_divisor_scheme.tex) で、起点付きの圏の上で滑らかである。
 [種数 181 の曲線または主偏極 Jacobi 多様体の閉部分](../../sections/product_cubic_classes.tex) が全十七成分の共変同値類を分類する。
 [一次関係の変形](../../sections/product_cubic_stack.tex) と [三乗根の延長](../../sections/product_cubic_stack_limit.tex) で、二束の順序が局所閉部分上のエタール二重被覆となる。
-[閉部分の包含](../../sections/product_cubic_order.tex) で圏の特殊化を読み、[十七成分と変形](../../sections/product_cubic_order_components.tex) を得る。
+[閉部分の包含](../../sections/product_cubic_order.tex) で圏の特殊化を読み、[十七成分と変形](../../sections/product_cubic_order_components.tex) を得る。[可換点の共法線](../../sections/product_cubic_gap.tex) から [節点条件の差](../../sections/product_cubic_gap_normal.tex) を圏の一次変形上の線型形式として求める。
 
 ## 成分別の証明と交叉
 
