@@ -5383,6 +5383,25 @@ PY
 二対を交換する射影対合を有理数上で計算する。有限候補と一母数族の組数は
 配置の自己同型で割る前の数である。二つの三点集合の置換の積作用も点検する。
 
+### 双対偏極と三点集合の交換
+
+[正規化での二次微分](../../sections/septic_two_duality.tex)、
+[双対側の超楕円要素](../../sections/septic_two_duality_cover.tex)、
+[和と差](../../sections/septic_two_duality_addition.tex)、
+[二組の交換](../../sections/septic_two_duality_swap.tex) を参照。
+
+```sh
+python3 computations/septic_two_duality.py
+python3 -m unittest discover -s tests -p test_septic_two_duality.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_duality import multiplicities
+print(multiplicities((1, -1, 2, -2)))
+PY
+```
+
+二枝の二次微分の係数と、四次式の楕円曲線で二次式のグラフを使って
+得る残余交点の複比を記号計算する。二点ずつの一致を含む例も調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
