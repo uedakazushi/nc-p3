@@ -556,6 +556,22 @@ PY
 
 二次曲面の式での恒等式、二平面への制限、ラベル付きの重複の全型で対数標準性に用いた係数の和を調べる。
 
+### 三点ずつに分かれる極限
+
+[重み二分の一の安定六点](../../sections/negative_split_pair.tex) の十の分離では、三対の分かれ方に応じて [二平面](../../sections/negative_split_pair_planes.tex)、[二母線](../../sections/negative_split_pair_lines.tex)、[尖点](../../sections/negative_split_pair_wall.tex) が現れる。指定曲線の [係数が二分の一以下](../../sections/negative_split_pair_low.tex) では尖点のときだけ、一側の配置を忘れる。
+
+```sh
+python3 computations/negative_split_pair.py
+python3 -m unittest discover -s tests -p test_negative_split_pair.py
+python3 - <<'PY'
+from computations.negative_split_pair import counts
+assert sum(counts().values())==10
+print(counts()[2,1,0])
+PY
+```
+
+二平面で分岐の二組を左右で結ぶときは、共有直線上の中心を交換する。二つの構成の式と尖点での対数的食い違い係数を検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
