@@ -18,6 +18,26 @@
 一辺と相手の連続する四辺のいずれかとの同型が、圏同値の必要十分条件である。
 この判定は異なる成分の表示同士でも使える。各成分の所属は起点の移動で変わらない。
 
+### 局所環上の標準対象と全同値
+
+[高い切断と平坦性](../../sections/relative_category.tex)、
+[標準列の持上げ](../../sections/relative_category_lift.tex)、
+[同値関手](../../sections/relative_category_functors.tex) を参照。
+
+```sh
+python3 computations/relative_category.py
+python3 -m unittest discover -s tests -p test_relative_category.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_category import check
+print(check(-2, 2))
+PY
+```
+
+可換点から変わる量子多項式環で、次数 1 以上の切断からの Hom を計算する。
+底を有理数上の一変数の 1, 2, 3 乗による商とし、各結果は有理数上の次元である。
+乗法の単射性、像が全ての射を尽くすこと、第一 Ext の消滅を調べる。
+一般の局所環での証明には有限自由複体の分裂を使う。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
