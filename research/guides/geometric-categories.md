@@ -3776,6 +3776,27 @@ PY
 一節点の判別四次と四直線からなる判別四次で、法 101 の横断性を確認する。
 一節点の例は根基で三つの微分の階数が二となり、残る六点が単純である。
 
+### 七点の圏から選ぶ二次曲線
+
+[四次式の中間カタレクティカントから五次の共変式を作る](../../sections/plane_cayley_conic.tex)。
+[横断する開集合](../../sections/plane_cayley_conic_transverse.tex) で、
+七点の圏は [超楕円曲線上の線織面と自己交叉二の切断](../../sections/plane_cayley_conic_intrinsic.tex) に対応する。
+この組の同型には底の同型も含める。自己交叉二の切断の法束は非零切断を持たない。
+
+```sh
+python3 computations/plane_cayley_conic.py
+python3 -m unittest discover -s tests -p test_plane_cayley_conic.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_conic import NODE, LINES, quartic, covariant
+for g in (quartic(), NODE.det().expand(), LINES.det().expand()):
+    print(covariant(g))
+PY
+```
+
+法 101 で中間行列と二次曲線の行列式は順に `(92,91)`, `(5,31)`, `(5,55)` となる。
+三つのアフィンチャートで二式と勾配の小行列式の共通零点がないことを調べる。
+基底変換と階数五での双対性も別に確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
