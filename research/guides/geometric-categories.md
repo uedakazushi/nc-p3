@@ -4260,6 +4260,26 @@ PY
 四捩れ上で和と差の写像を計算し、十六節点の上の二点の符号と
 方程式の付値の偶奇で別々に六成分を決める。
 
+### 整数周期で復元する中間楕円曲線
+
+[二重被覆での可除性](../../sections/quantum_transcendental.tex) と
+[六節点の偶奇](../../sections/quantum_transcendental_parity.tex) から、
+[二点の K3 曲面の整数超越格子](../../sections/quantum_transcendental_lattice.tex) を決定する。
+[複素乗法のない場合の抽象曲面および導来圏](../../sections/quantum_transcendental_abstract.tex)
+から楕円曲線を取り出せる。
+
+```sh
+python3 computations/quantum_transcendental.py
+python3 -m unittest discover -s tests -p test_quantum_transcendental.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_transcendental import GRAM, BASIS
+print(BASIS.T*GRAM*BASIS)
+PY
+```
+
+六節点の全部分集合と八つの類について、法二の極形式を比較する。
+二十曲線の格子からの指数、二次形式の対称行列表示も照合する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
