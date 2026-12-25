@@ -100,6 +100,11 @@ PY
 [三つの障害の独立性](../../sections/affine_brauer_independence.tex) は可換点の安定群と Walsh 成分の [二枠の定理](../../sections/walsh_frame_indices.tex) から従う。
 隣接相手は粗モジュライの点としては一意でも、実際の安定束としては片方だけを取れることがある。
 
+[尾部の fppf 降下](../../sections/affine_gerbe.tex) は、有限個の等式を高い切断で同時に実現して行う。
+[起点を選んだ普遍圏](../../sections/affine_gerbe_origin.tex) は普遍束がなくても存在する。標準対象が存在する障害の隣接差は各矢の射影枠の Brauer 類である。
+[幾何を固定した形式](../../sections/affine_gerbe_twists.tex) は位置 0 の標準対象の乗法群 gerbe によって分類される。
+ここで扱う形式は局所表示付きの圏のスタックである。
+
 ### 残余線型系を捨てた一次変形の復元
 
 [可換点の圏の接空間](../../sections/relative_periods.tex)、
