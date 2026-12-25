@@ -4622,6 +4622,24 @@ PY
 
 射影座標の関係、三重点の母数の座標変換と、例外曲線上の四つの除外点に至る弧での位数を照合する。
 
+### 第二の幾何商の端点
+
+[平面で長さ三の二点を持つ圏](../../sections/log_endpoint.tex) と
+[同時符号で割ったチャート](../../sections/log_endpoint_chart.tex) を
+[三重点の直線の完備化](../../sections/log_endpoint_category.tex) で比較する。
+
+```sh
+python3 computations/log_endpoint.py
+python3 -m unittest discover -s tests -p test_log_endpoint.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_endpoint import chart, s, u, v
+r, f, a = chart()
+print((s**2*f).subs({u: 0, v: 0}))
+PY
+```
+
+二つの長さ三の点の接触条件と、三根の差から端点の偶次座標へのエタールな変換を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
