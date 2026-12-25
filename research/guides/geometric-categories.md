@@ -38,6 +38,26 @@ PY
 乗法の単射性、像が全ての射を尽くすこと、第一 Ext の消滅を調べる。
 一般の局所環での証明には有限自由複体の分裂を使う。
 
+### 表示を与えないアーベル圏の微小変形
+
+[消去条件と持上げ](../../sections/relative_deformation.tex)、
+[第二拡大と経路の復元](../../sections/relative_deformation_sequence.tex)、
+[アーベル圏同値の証明](../../sections/relative_deformation_equivalence.tex) を参照。
+
+```sh
+python3 computations/relative_deformation.py
+python3 -m unittest discover -s tests -p test_relative_deformation.py
+PYTHONPATH=computations python3 - <<'PY'
+from sympy import zeros, eye
+from relative_deformation import analyze
+print(analyze(eye(2), zeros(2, 2), eye(2)))
+PY
+```
+
+二重数上の箙の関係で、自己 Ext の 0, 1, 2 次の次元と持上げの可否を調べる。
+第一自己拡大の消滅だけでは存在は従わない。第二拡大が零でない場合にも
+障害類自体は零になり得る。一般の証明では、第二拡大の消滅は一段小さい底に戻して得る。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を

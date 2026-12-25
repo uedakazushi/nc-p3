@@ -1,0 +1,85 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{代数の表示を指定しないアーベル圏の変形}
+\label{sec:relative-deformation}
+
+$(R,\mathfrak m,k)$ は剰余体 $\mathbb C$ の可換Artin局所 $\mathbb C$ 代数とする。
+本節では本質的に小さい $R$ 線型アーベル圏 $\mathcal D$ を取り、
+$\mathcal D_S$ を商環 $S$ の核で消える対象の充満部分圏とする。
+これはアーベル圏で包含は完全である。有限加群 $N$ とのテンソル積は
+有限表示で、$\operatorname{Tor}^R_j(N,-)$ は $N$ の各段有限自由な解消で作る。
+両変数について長完全列があり、後の変数には圏の対象を入れる。
+
+変形の平坦性として、次の条件を使う。
+\begin{quote}
+任意の対象 $X$ と有限 $R$ 加群 $N$ に対して、ある全射 $E\to X$ が
+$\operatorname{Tor}^R_1(N,E)\to\operatorname{Tor}^R_1(N,X)$ を零にする。
+\end{quote}
+以下これを消去条件と呼ぶ。平坦な対象からの全射が常にあれば成立するが、
+その存在も、幾何や代数からの表示も初めには仮定しない。
+
+\begin{lemma}[小拡大での持上げ]\label{lem:relative-deformation}
+消去条件は $N=k$ だけで判定でき、どの商環 $S$ に対しても
+$\mathcal D_S$ に受け継がれる。消去条件を仮定し、$S=R/I$、$I\subset\mathfrak m$、
+$\mathfrak m I=0$ とする。$S$ 平坦な $P\in\mathcal D_S$ で
+\[
+                \operatorname{Ext}^2_{\mathcal D_S}(P,I\otimes_R P)=0
+\]
+ならば、$X\otimes_R S\simeq P$ となる $R$ 平坦な $X\in\mathcal D$ が存在する。
+\end{lemma}
+\begin{proof}
+短完全列 $0\to N'\to N\to N''\to0$ で両端について消去できれば、
+$N'$ に対して $E\to X$ を取り、次に $N''$ に対して $E'\to E$ を取る。
+長完全列から合成が $N$ に対する消去を与える。従って組成列を使えばよい。
+有限 $S$ 加群 $N$ と任意の $Y$ に対して自然な全射
+\[
+     \operatorname{Tor}_1^R(N,Y)\longrightarrow
+     \operatorname{Tor}_1^S(N,Y_S),\qquad Y_S=S\otimes_R Y
+\]
+がある。実際、$R^a\to N$ の全射の核を $U$ とすれば、
+$S^a\to N$ の核は $U/(\ker(R\to S))^a$ である。
+二つの表示をテンソルし、核を比べればよい。
+右の項 $Y^a\to Y_S^a$ の核は左の項の間の射の核からの像である。
+よって $X\in\mathcal D_S$ に対し消去を与える全射を $S$ に落とせばよい。
+
+小拡大の場合に戻り、$N=S$ として $P$ への全射 $E\to P$ を取り、
+核を $D$ とする。$J=I\otimes_R P=\operatorname{Tor}_1^R(S,P)$ と書くと
+\[
+                   0\to J\longrightarrow D_S\longrightarrow E_S
+                             \longrightarrow P\to0
+\]
+を得る。仮定からこの二拡大は零である。従って
+$0\to J\to D_S\to\ker(E_S\to P)\to0$ は、ある
+$0\to J\to T\to E_S\to0$ の引戻しである。
+これはYonedaの拡大の完全列で境界が接合になることによる。
+対応する包含を $b:D_S\to T$ として
+\[
+                  X=(E\times_{E_S}T)/\operatorname{im}
+                        (D\xrightarrow{(1,b\circ{\rm can})}E\times_{E_S}T)
+\]
+と置く。ここで最初の成分は $D\subset E$ である。
+$T$ 側の $J$ により $0\to J\to X\to P\to0$ となる。
+$I$ の作用を $E$ 上で計算すると $IE$ は $D$ に入り、$D_S$ では
+$J\to D_S$ の像になる。これは上の接続射が $I\otimes_R E\to D_S$ で
+誘導されるためである。従って $I\otimes_R X\to X$ は
+$J=I\otimes_R P$ への自然な全射と $J$ の負の包含の合成である。
+従って $IX=J$ で $X_S=P$ となる。$I^2=0$ なので今や
+$I\otimes_R X\to I\otimes_R P$ は同型であり、 $\operatorname{Tor}_1^R(S,X)=0$ を得る。
+
+最後に上の二つの表示で、$I\otimes_R X\to X$ の単射性によって
+$\operatorname{Tor}_1^R(N,X)\to\operatorname{Tor}_1^S(N,X_S)$ は単射でもある。
+実際、$U\otimes_R X$ から下の項への核は $I^a\otimes_R X$ の像で、
+これは $X^a$ に単射で写る。従って $N=k$ で零となり、組成列から平坦性を得る。
+\end{proof}
+
+第二拡大の条件は一般には省けない。二重数上で頂点 $0,1,2$、矢
+$a:0\to1,\ b:1\to2,\ c:0\to2$、関係 $ba=\epsilon c$ の表現を考える。
+道の基底から代数は自由で、有限表現の圏は消去条件を満たす。
+剰余で次元 $(1,0,1)$、$c=1$ の表現は第一自己拡大が零である。
+実際、自己拡大でも頂点1は零のまま、$c$ は可逆なので分裂する。
+しかし平坦な持上げでは依然として頂点1が零で、関係が成立しない。
+実際に、剰余での頂点射影を $U_i$ と書けば、この表現の射影解消は
+$U_2\to U_1\to U_0$ である。矢 $b,a$ による写像を取り、
+$U_1$ からの像が頂点1の単純となるので、第二自己拡大は一次元である。
+
+\input{../sections/relative_deformation_sequence}
+\input{../sections/relative_deformation_equivalence}

@@ -15,7 +15,7 @@
 複素点の分類は全行で境界を含む。最後の二列では今後比較する問題とその優先度を示す。
 成分名のリンクから、幾何的な復元の条件や交叉の証明をたどれる。
 有界導来圏の共変な複素線型三角同値が存在する条件もこの表で判定できる。
-各関手の決定や、任意の底上の族の分類は別の問題である。剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
+各関手の決定や、任意の底上の族の分類は別の問題である。剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。Artin 局所環では [消去条件](../../sections/relative_deformation.tex) の下で、表示を指定しない [圏の変形そのもの](../../sections/relative_deformation_equivalence.tex) が全て安定束と整数移動の商で分類される。
 
 ## 十七成分の評価
 
