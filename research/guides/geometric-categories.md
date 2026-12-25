@@ -588,6 +588,22 @@ PY
 
 自由な係数を一つ残した不変環と中央の二イデアルの共通部分を消去する。二点が重なる場合も含む両チャートと対数標準因子の平方を調べる。
 
+### 安定曲面対の二つの射影模型
+
+[ペンタッド表示のSegre三次多様体](../../sections/negative_segre_model.tex) の [十節点の吹上げ](../../sections/negative_segre_model_blowup.tex) と、追加二点を重くして得る [四つの小解消と六つの吹上げ](../../sections/negative_segre_model_weights.tex) を取る。標識を外す有限商が、指定の一母数族を受ける [分離的な像の正規化](../../sections/negative_segre_model_image.tex) になる。
+
+```sh
+python3 computations/negative_segre_model.py
+python3 -m unittest discover -s tests -p test_negative_segre_model.py
+python3 - <<'PY'
+from computations.negative_split_pair import counts
+assert counts()[1,1,1]+counts()[1,2,0]==6
+print(counts()[2,1,0])
+PY
+```
+
+十節点の括弧積、四つの局所座標と定数項での階数、重みによる四点の区別を調べる。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
