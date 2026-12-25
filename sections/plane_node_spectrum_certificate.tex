@@ -1,0 +1,44 @@
+% !TeX root = ../papers/nc-p3.tex
+\paragraph{重みを固定したファイバーでの検算}
+\begin{lemma}[六つの値を与える特殊化]\label{lem:plane-node-spectrum-certificate}
+標数 $1009$ で $w=(15,-105,280,-315,126)$ とする。
+補題\ref{lem:plane-node-weights}の重みの写像には $u_5=1$ として
+ヤコビアンが可逆な相異なる二十四の幾何学的逆像がある。
+これらで $g^2$ の固定点は単純で、$\tau_1=564$ である。
+$\tau_2$ は次の多項式の相異なる六根を各四回取る。
+\[
+         T^6+629T^5+396T^4+729T^3+427T^2+940T+710 .
+\]
+\end{lemma}
+\begin{proof}
+再計算のため、\texttt{computations/plane\_node\_degree.py} の
+\texttt{TABLE} の四行を定数項から並べた多項式 $A,B_2,B_3,B_4$ と読む。
+$A$ の次数は二十四で、一次の八因子と四次の四因子に重複なく分かれる。
+各根 $a$ について
+\[
+                     u=(a,B_2(a),B_3(a),B_4(a),1)
+\]
+を代入する。全座標が非零で平方は相異なり、
+五つの積の式が指定値を与えることを確認する。
+さらに $1\le i,j\le4$ として
+\[
+    J_{ii}=-2w_i\sum_{k\ne i}\frac{u_k}{u_i^2-u_k^2},
+    \qquad J_{ij}=\frac{2w_i u_i}{u_i^2-u_j^2}\quad (i\ne j)
+\]
+が積の式の微分で、二十四点で $\det J\ne0$ となる。
+
+$g(z)=N(z^2)/D(z^2)$ を補題\ref{lem:plane-node-weights}の偶奇分解で求め、
+次数四で斉次化して二度合成し $g^2=N_2/D_2$ とする。
+$zD_2-N_2$ をモニックにした $h$ はいずれも次数十七で $h'$ と互いに素である。
+従って無限遠は固定点でない。
+\[
+ M=(N_2'-zD_2')D_2^{-1}\bmod h,\qquad
+ \tau_k=[z^{16}]\bigl(M^k h'\bmod h\bigr).
+\]
+後の式は $h$ の根での Lagrange 補間の最高次係数を取ればよい。
+この手順で $\tau_1$ は一値、$\tau_2$ は六値を各四回与え、
+異なる値を $b$ として $\prod_b(T-b)$ を取ると表示式になる。
+その一次因子は $T-7,T-63$ で、残る四次式は既約である。
+行列式からこの積までの有限体での代入は
+\texttt{computations/plane\_node\_spectrum.py} に収めた。
+\end{proof}

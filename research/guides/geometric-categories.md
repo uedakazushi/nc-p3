@@ -4617,6 +4617,26 @@ PY
 定数項からの順で格納した。全根で五つの重みを再計算する。
 一般の個数の証明は本文の完全交叉と部分分数展開による。
 
+### 周期二の乗数の二乗和で六つを分離
+
+[二次の合成から戻す方法](../../sections/plane_node_spectrum.tex)、
+[六つの値の計算](../../sections/plane_node_spectrum_certificate.tex)、
+[復元と順序の不定性](../../sections/plane_node_spectrum_inverse.tex) を参照。
+
+```sh
+python3 computations/plane_node_spectrum.py
+python3 -m unittest discover -s tests -p test_plane_node_spectrum.py
+PYTHONPATH=computations python3 - <<'PY'
+from flint import nmod_poly
+from plane_node_spectrum import P, separate
+print(nmod_poly(separate()[1], P).factor())
+PY
+```
+
+前の二十四点で重みの微分を計算し、合成写像の固定点環で一乗と二乗の跡を取る。
+二乗の跡は各四回ずつ六つの値を取り、その多項式の因数次数は 1, 1, 4。
+六値の分離を標数零へ移すには本文のエタール性を使う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
