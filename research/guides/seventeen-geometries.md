@@ -124,7 +124,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 二重曲線と被覆
 
-もう一つの余階数三の型では [終結式曲面](../../sections/product_quintic_resultant.tex) の二重曲線の [正規化](../../sections/product_quintic_resultant_normal.tex) が種数 181 を持つ。[導手の正規化](../../sections/product_quintic_conductor.tex) は種数 421 である。二つの Segre 多様体の [結合の線型切断](../../sections/product_cubic_join.tex) は [標準束の三乗根と二つの分解](../../sections/product_cubic_join_ring.tex) を与える。
+もう一つの余階数三の型では [終結式曲面](../../sections/product_quintic_resultant.tex) の二重曲線の [正規化](../../sections/product_quintic_resultant_normal.tex) が種数 181 を持つ。[導手の正規化](../../sections/product_quintic_conductor.tex) は種数 421 である。二つの Segre 多様体の [結合の線型切断](../../sections/product_cubic_join.tex) は [標準束の三乗根と二つの分解](../../sections/product_cubic_join_ring.tex) を与える。[二次式の一次関係](../../sections/product_cubic_relations.tex) が 36 本と 9 本の二組を区別する。
 
 ## 成分別の証明と交叉
 
