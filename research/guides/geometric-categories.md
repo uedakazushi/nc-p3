@@ -4787,6 +4787,25 @@ PY
 長さ二の型ではトーラス階数一の群、滑らかな曲面、別の群の楕円商の積で十分。
 七つの積の同種類は一節点の両方の型で非常に一般の圏を識別する。
 
+### 五つの拡大類を全て忘れる効果
+
+[五点と三曲線](../../sections/plane_node_abelian.tex)、
+[七百二十通りの対応](../../sections/plane_node_abelian_matching.tex)、
+[同種なアーベル商の積の稠密性](../../sections/plane_node_abelian_density.tex) を参照。
+
+```sh
+python3 computations/plane_node_abelian.py
+python3 -m unittest discover -s tests -p test_plane_node_abelian.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_abelian import AFFINE, INFTY, SMOOTH, matches
+print(next(matches([(i,1) for i in AFFINE]+[INFTY], [(i,1) for i in SMOOTH])))
+PY
+```
+
+今回は二次曲線上の五点そのものを固定する。同じ五つの楕円商と主偏極付きの曲面を与え、
+二重被覆の対合が異なる七百二十通りを有理数で検査する。
+積の同種類だけを残したときの稠密性は周期写像の局所同型から従う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
