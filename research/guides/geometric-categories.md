@@ -4561,6 +4561,24 @@ PY
 `a D(a²,b²) - b N(a²,b²)` と分け、`[N:D]` を得る。
 二つの固定点因子の関係と、順序を交換したときの乗数の一致を確認する。
 
+### 二直線を持つ三次曲面と力学系
+
+[二つの接平面写像](../../sections/plane_node_cubic.tex)、
+[三次曲面からの逆構成](../../sections/plane_node_cubic_category.tex)、
+[零の乗数とEckardt点](../../sections/plane_node_cubic_eckardt.tex) を参照。
+
+```sh
+python3 computations/plane_node_cubic.py
+python3 -m unittest discover -s tests -p test_plane_node_cubic.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_cubic import smooth, singular
+print(smooth(), singular())
+PY
+```
+
+二つの二乗写像を使い三次式を作る。四枚のチャートで滑らかさを検査し、
+接平面切断が三直線になる点と、固定点が重なる別の例の特異点を確認する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
