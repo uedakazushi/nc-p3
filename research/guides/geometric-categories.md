@@ -762,6 +762,21 @@ PY
 
 三つの付番変更とその逆、非正規因子の正規化上での座標、特殊化の一致、単位元での写像と逆を検算する。二点が節点に近付く速さを変えた例も含む。
 
+### 周期一の二因子の閉包
+
+[分岐値と追加点の二因子](../../sections/negative_period_divisors.tex) を全曲面族の中で閉じる。[入射条件の特殊化](../../sections/negative_period_divisors_boundary.tex) を七つの層の表と比較すると、[最小周期一の閉代表全て](../../sections/negative_period_divisors_closure.tex) が周期一の楕円域から得られる。[入射因子の正規化](../../sections/negative_period_divisors_normal.tex) は付番を保つとアフィン直線束である。
+
+```sh
+python3 computations/negative_period_divisors.py
+python3 -m unittest discover -s tests -p test_negative_period_divisors.py
+python3 - <<'PY'
+from computations.negative_period_divisors import incidence, p, r
+print(incidence(r, 0, p))
+PY
+```
+
+二つのチャートでの追加点の式、付番変更、調和な四点と二角形の周期条件、単位元と二尖点の特殊化を検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
