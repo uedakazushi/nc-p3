@@ -4202,6 +4202,25 @@ PY
 二捩れ上で四基点、六つの交点対、スカラー作用を区別する。
 特異値の尽性は吹上げの Euler 数から証明する。
 
+### レベル四と二点の同時作用
+
+[四捩れ切断と複比](../../sections/quantum_modular.tex) を用いて巡回四次の全実現を示す。
+[同型の延長](../../sections/quantum_modular_extension.tex) により
+[底での八面体群と位数十六の核](../../sections/quantum_modular_group.tex)
+を得て、[二点の同時作用から量子閉代表を復元](../../sections/quantum_modular_category.tex) する。
+
+```sh
+python3 computations/quantum_modular.py
+python3 -m unittest discover -s tests -p test_quantum_modular.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_modular import modular
+print(modular().subs({'z': 2}))
+PY
+```
+
+Hermite 形式の短いベクトルから等長群を求める。基点での平行移動も合わせ、
+特異な六員の二捩れの上で像と核を計算する。複比から得る j の極の位数も確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
