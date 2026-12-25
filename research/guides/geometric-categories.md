@@ -4467,6 +4467,26 @@ PY
 長さ六の全ての二次曲線条件と射影の重複を計算する。
 長さ二の台と他の一点を結ぶ直線へ接線を変更したときの差も比べる。
 
+### 共線三点と三つの階数一の極限Prym
+
+[射影平面での整列](../../sections/plane_node_affine.tex)、
+[特殊値を含む全逆像](../../sections/plane_node_affine_inverse.tex)、
+[一般の一意性と二つの圏を持つ例](../../sections/plane_node_affine_generic.tex) を参照。
+
+```sh
+python3 computations/plane_node_affine.py
+python3 -m unittest discover -s tests -p test_plane_node_affine.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_affine import cases, solutions
+for row in sorted(solutions(*cases()[1])):
+    print(row)
+PY
+```
+
+各アフィン四点を整数の原始な四つ組に正規化する。
+最初の組を固定して残りの二組を並べ替え、共線条件と二次曲線の除外を検査する。
+一斉置換と三方向の交換を除いて逆像を列挙する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
