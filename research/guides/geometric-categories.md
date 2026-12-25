@@ -842,6 +842,22 @@ print((P**3)[4, 4])
 PY
 ```
 
+### 捻った変換と超越格子
+
+[核を位相的に直線束で補正](../../sections/walsh_mukai_integral.tex) し、[合成と対の保存](../../sections/walsh_mukai_integral_pairing.tex) から、積分変換による同値は Brauer 指標の核を整 Hodge 等長に移す。出発側に正の階数の捻ったベクトル束がある場合を扱う。Walsh の四束や通常の K3 ではこの条件が成り立つ。任意の三角同値の表現可能性と向きはここでは使わない。
+
+[負の四つの主等質空間から得る K3](../../sections/negative_incidence_transform_surfaces.tex) は楕円構造を忘れると三種類であり、例外の二重平面だけが Kummer 曲面になる。次の検算では二つの双曲平面に正方格子を埋め、Mukai 格子の中で指標の核と代数的部分の原始性、直交性と判別式を調べる。共通のユニモジュラーな直和因子を省略している。
+
+```sh
+python3 computations/twisted_kernel_lattices.py
+python3 -m unittest discover -s tests -p test_twisted_kernel_lattices.py
+python3 - <<'PY'
+from computations.twisted_kernel_lattices import *
+assert gram(graph(1, 1)) == 4*sp.eye(2)
+print([gram(graph(a, b)).det() for a, b in product(range(2), repeat=2)])
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
