@@ -2294,6 +2294,24 @@ PY
 位数二のときのずれを四捩れ上で調べ、全ての座標差と四点の根の周期を比較する。
 有限群上のテストは移動の公式だけを検査し、被約性は本文の選択による。
 
+### 階数一と二の反転の鉛筆
+
+[同じ変動を持つ点](../../sections/reflection_low.tex) から
+[平行移動と二重被覆の列](../../sections/reflection_low_pencil.tex) が決まる。
+[三次元の圏の分類](../../sections/reflection_low_moduli.tex) では、
+原点を変えると階数一なら二束、階数二なら最後の対合の印が変わる。
+
+```sh
+python3 computations/reflection_low.py
+python3 -m unittest discover -s tests -p test_reflection_low.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_low import subgroups
+print([sorted(g) for g in subgroups()[1]])
+PY
+```
+
+位数四以下の部分群、八捩れ上の原点の取り替え、二つの型での定数根を照合する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
