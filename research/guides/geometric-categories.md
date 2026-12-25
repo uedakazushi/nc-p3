@@ -1903,6 +1903,38 @@ PY
 [七百二十類と二百四十通りの全群](../../sections/reflection_hurwitz_result.tex)を得る。
 各直線の上の二捩れを選ぶ操作と、直線の選択を区別する。
 
+### 四極での次数一の曲面と縮約
+
+[反標準鉛筆の基点を避ける曲線](../../sections/reflection_sextic.tex)から
+[圏を復元](../../sections/reflection_sextic_categories.tex)する。
+六つの単根のときは[種数二の曲線への制限](../../sections/reflection_sextic_roots.tex)で
+根の六本組を三捩れの直線に移す。
+[四組ずつの直交](../../sections/reflection_sextic_pairing.tex)は極大等方群に対応する。
+
+```sh
+python3 computations/reflection_sextic.py
+python3 -m unittest discover -s tests -p test_reflection_sextic.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_sextic import incidence, table
+planes = incidence()[1]
+print(len(planes), [r[-1] for r in table()])
+PY
+```
+
+四つの A₂ を三元体の自己直交符号で貼った E₈ で、三つ組の座標を同時に巡回させる。
+根240本、六角形40組、互いに直交する四組の選び方40通りとなる。
+[根への作用](../../sections/reflection_sextic_group.tex)と
+四枚被覆の群は異なる。[合流](../../sections/reflection_sextic_limits.tex)では
+三枚被覆の組紐による独立の数え上げを
+[三乗の座標と曲線の表](../../sections/reflection_sextic_count.tex)に照合する。
+最後の出力は 40 と [240, 54, 12, 2] で、後者は全ての合流点で三重分岐する場合の本数である。
+
+[二本を縮約](../../sections/reflection_sextic_cubic.tex)すると
+[巡回三次曲面の直線](../../sections/reflection_sextic_lines.tex)が順に27、15、7本あり、
+全特異点を通るものが27、6、1本である。
+一対だけの合流では[楕円曲線上の三等分点](../../sections/reflection_sextic_division.tex)が
+三枚被覆を与える。圏を得るにはさらにその源の二捩れと直線上の印を使う。
+
 ## 反転の二重被覆と捻りの自由基底
 
 [反対階数6の核](../../sections/clifford_kernel_group.tex) は、行列式四次の孤立した階数2の点ごとに一つの自由群を持つ。三重点と特異曲線は [完備局所代数](../../sections/clifford_kernel_local.tex) で除く。$A_{2m-1}$ の点では [傾斜複体を厚さ1に戻す](../../sections/clifford_kernel_descent.tex) ことにより、通常二重点だけで [Walsh独立稿](../../papers/walsh-equivalences.tex) の `l:conifold`, `l:stab` とその証明にある安定性条件の計算を使う。Todaの定理を厚さ2以上の点で仮定する必要はない。

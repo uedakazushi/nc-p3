@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+四極の六分岐の[次数一の曲面と例外曲線](../../sections/reflection_sextic_categories.tex)で三枚被覆を選ぶ。E₈ の[四十組の六角形から次数九の同種写像](../../sections/reflection_sextic_pairing.tex)を得る。[合流を一つ選んで三次曲面に縮約](../../sections/reflection_sextic_cubic.tex)し、[変曲接線、節点での接線または直線成分](../../sections/reflection_sextic_lines.tex)から復元する。
+
 反転の四極から[三分割の平面三次と直線上の二点](../../sections/reflection_resolvent_flag.tex)を復元する。三つの非零二捩れが三枠。[六つの分岐値から一般に720類](../../sections/reflection_resolvent_degree.tex)。[全モノドロミー](../../sections/reflection_hurwitz_result.tex)は四十組の六直線を独立に置換し、二捩れの三つの印には非分裂拡大が作用する。[負の五点への対応](../../sections/reflection_resolvent_negative.tex)のファイバーは一つの母数を除きKummer曲面と双有理。
 
 反転の四つの不動点が同じ値に写る階数四では、[楕円曲線と井草四次の印](../../sections/reflection_poles_mark.tex)から復元する。奇数位数で印を忘れると[一類か三類](../../sections/reflection_poles_one.tex)。[種数二曲線のペンタッドと十本の直線](../../sections/reflection_poles_curve.tex)で反対階数六と結び、境界は標識付き楕円曲線二本または一本。
