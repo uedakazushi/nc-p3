@@ -5110,6 +5110,24 @@ PY
 出力は半周期の印、次数、開集合に入る尖点数、三点の外の分岐値数である。
 奇数周期では印がない。
 
+### 六分岐の楕円二重被覆とシータ基底曲線
+
+[四枚の不分岐被覆](../../sections/septic_six_theta.tex)、
+[型 (1,1,2) の中での像](../../sections/septic_six_theta_inverse.tex)、
+[同型の持上げ](../../sections/septic_six_theta_isom.tex) を参照。
+
+```sh
+python3 computations/septic_six_theta.py
+python3 -m unittest discover -s tests -p test_septic_six_theta.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_six_theta import base_curve
+print(base_curve())
+PY
+```
+
+平面三次曲線 `y²=x³-x` と二次曲線 `y²+x=2` の六交点を二倍写像で引き戻す。
+二十四点の被約性、種数と双対偏極の次数を調べる。直交補との整数格子の貼合せは交代形式の基底変換で確かめる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
