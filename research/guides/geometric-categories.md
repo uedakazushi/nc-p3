@@ -2282,3 +2282,27 @@ PY
 残余の鉛筆を新しい繊維と読むと束の射影同型類が保たれる。
 [二平面を動かすときの二つの類](../../sections/walsh_octic_density.tex)は
 切断付き圏ごとの数であり、固定した基底での二平面の個数とは区別する。
+
+### 四切断の二平面と中心への射影
+
+[普遍入射](../../sections/walsh_projection.tex)を使えば、
+行列式の四次曲面が特異でも四対象の順方向の積を固定できる。
+[随伴の単位の錐](../../sections/walsh_projection_boundary.tex)から
+[中心切断への線型写像](../../sections/walsh_projection_center.tex)が得られる。
+[二つの制限関手](../../sections/walsh_projection_match.tex)を比較し、
+Picard数2の滑らかな四次曲面を一枚得られるとき
+[中心への二重射影](../../sections/walsh_projection_degree.tex)を示す。
+
+```sh
+python3 computations/walsh_projection.py
+python3 -m unittest discover -s tests -p test_walsh_projection.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_projection import PROJECTION, Q, V
+print(list(PROJECTION*V), Q.rank())
+PY
+```
+
+交代形式を標準化した後に核の方向、二平面の直交補、反射の射影像を検算する。
+階数は外積形式が6、射影と像の二次形式が5である。
+開チャートで分岐の逆像は sv − tu + 1 = 0 となる。
+最後の出力は五個の零と5である。

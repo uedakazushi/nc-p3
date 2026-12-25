@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+四切断の束の[二平面から中心への射影](../../sections/walsh_projection_degree.tex)は、滑らかなPicard数2の四次曲面を一枚持つとき二重被覆である。二枚の交換は非退化交代形式による直交補である。
+
 WalshのPicard格子 U(2) の二重被覆では、[二平面付きの束と二つの対合](../../sections/walsh_octic_flags.tex)で切断付きの圏を分類できる。[四対象の積](../../sections/walsh_octic_arrows.tex)により一軸で反対階数10となり、切断を忘れる操作は二平面を忘れることに対応する。
 
 [四次のGrassmann写像の二成分](../../sections/axis_maps_components.tex)に[同じ二回乗法](../../sections/axis_maps_categories.tex)を施す。次元44の側でWalshの一軸、次元48の側で反転の階数6を尽くす。後者では[直交する二形式](../../sections/axis_maps_null.tex)の選択を忘れる。
