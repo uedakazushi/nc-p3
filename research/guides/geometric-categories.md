@@ -5365,6 +5365,24 @@ PY
 二組の三点集合の重なりと動く点の所属の七通りを取る。法 101 の楕円曲線の
 全有理点で複比の式を検算し、三点の持上げの符号と順序を変えたときの同型を確かめる。
 
+### 九つの印付き被覆に作用する二つの対称群
+
+[三対の交換](../../sections/septic_two_grid.tex)、
+[重なりと一母数](../../sections/septic_two_grid_overlap.tex)、
+[九枚のモノドロミー](../../sections/septic_two_grid_monodromy.tex) を参照。
+
+```sh
+python3 computations/septic_two_grid.py
+python3 -m unittest discover -s tests -p test_septic_two_grid.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_grid import candidates
+print(sorted(candidates({0, 1, 3}, {7, 12, 20})))
+PY
+```
+
+二対を交換する射影対合を有理数上で計算する。有限候補と一母数族の組数は
+配置の自己同型で割る前の数である。二つの三点集合の置換の積作用も点検する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
