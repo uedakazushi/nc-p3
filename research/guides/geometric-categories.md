@@ -3284,6 +3284,28 @@ PY
 記号計算では三次式の定数倍を揃え、線型項から三つの頂点を求める。
 群の計算では四対を $0,1$ から $6,7$ まで順に並べ、同符号の交換三つと逆符号の交換一つを使う。
 
+### 八停留点の置換群と特殊な鉛筆で残る長さ
+
+[二つの単純分岐の分離](../../sections/reflection_pencil_stationary.tex) では、二次項が偏微分で割って非零であることを使う。
+[全ての固定した二次項での群](../../sections/reflection_pencil_stationary_fermat.tex) は、二次項が非零なら Fermat 三次と一交差項のときだけ $S_2\times S_4$、ほかは $S_8$ となる。
+二次項が零なら Fermat 三次で独立な三つの符号変更、ほかは $W(D_4)$ である。
+
+各臨界値の重複度は [制限が零になる根の階数](../../sections/reflection_pencil_stationary_loss.tex) であり、
+[反転側から七点側に移れる条件と下界二の実現](../../sections/reflection_pencil_stationary_image.tex) が分かる。
+二は残る長さを表す。同じ台への合流や自己同型による同一視は別に行う。
+
+```sh
+python3 computations/reflection_pencil_stationary.py
+python3 -m unittest discover -s tests -p test_reflection_pencil_stationary.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pencil_stationary import roots, example
+print(roots(), example()[1:])
+PY
+```
+
+例は $xy+x^2y+y^3+xz^2$ である。Jacobi 環での乗法の特性多項式は $t^6(t^2-1/432)$ となる。
+別に、変曲点を原点にして六点を同じ非零二捩れとしたとき、制限が零の三十二根は階数六で、残る四十根は同じ非零二捩れに制限される。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
