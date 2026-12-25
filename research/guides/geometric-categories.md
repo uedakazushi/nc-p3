@@ -3797,6 +3797,30 @@ PY
 三つのアフィンチャートで二式と勾配の小行列式の共通零点がないことを調べる。
 基底変換と階数五での双対性も別に確認する。
 
+### 超楕円的な平面六次の導手
+
+[型 (4,2) の曲線](../../sections/plane_cayley_sextic.tex) の二根の順序を忘れると
+[共役点を結ぶ直線が一点に集まらない平面六次](../../sections/plane_cayley_sextic_lines.tex) が得られる。
+[正規化の導手の長さは七](../../sections/plane_cayley_sextic_conductor.tex) で、
+[局所長と根の一致](../../sections/plane_cayley_sextic_contact.tex) により枝と特異点の型が決まる。
+
+```sh
+python3 computations/plane_cayley_sextic.py
+python3 -m unittest discover -s tests -p test_plane_cayley_sextic.py
+PYTHONPATH=computations python3 - <<'PY'
+import sympy as sp
+from plane_cayley_sextic import EXAMPLE, MONOMIALS, incidence, branch, conductor
+F = EXAMPLE*sp.Matrix(MONOMIALS)
+print(incidence(F))
+print(branch(F))
+print(conductor(F))
+PY
+```
+
+順序付きの二根で評価する線型写像は階数十五で、核は一次式と恒等写像の積である。
+四変数の二次式の二階微分行列式を二次方程式の判別式と照合する。
+例では法 101 で分岐が八つ、導手は相異なる七点で、一点だけが対角線の像にある。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
