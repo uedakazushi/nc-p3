@@ -106,7 +106,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [五空間の全分裂型](../../sections/product_quintic_moving_euler.tex) で対合が延びる。
 [三つの射の持上げ](../../sections/product_quintic_open.tex) により動く五空間の族全体がスタックの開部分になる。
 
-[線型包による圏の復元](../../sections/product_quintic_span_categories.tex) が相対次元 241 の族まで延び、全ての圏で [第二の Segre 多様体](../../sections/product_quintic_span_trilinear.tex) の逆像を使える。[乗法の余階数四](../../sections/product_quintic_determinant_k3.tex) が共通の K3 の存在を検出する。[七つの分裂型](../../sections/product_quintic_roots.tex) のうち余階数二で [六十の二重点と二十の三重点](../../sections/product_quintic_roots_points.tex) が現れる。余階数三の [四重曲線](../../sections/product_quintic_fourfold.tex) の上には [種数 101 の曲線](../../sections/product_quintic_fourfold_monodromy.tex) がある。
+[線型包による圏の復元](../../sections/product_quintic_span_categories.tex) が相対次元 241 の族まで延び、全ての圏で [第二の Segre 多様体](../../sections/product_quintic_span_trilinear.tex) の逆像を使える。[乗法の余階数四](../../sections/product_quintic_determinant_k3.tex) が共通の K3 の存在を検出する。[七つの分裂型](../../sections/product_quintic_roots.tex) のうち余階数二で [六十の二重点と二十の三重点](../../sections/product_quintic_roots_points.tex) が現れる。余階数三の [四重曲線](../../sections/product_quintic_fourfold.tex) の上には [種数 101 の曲線](../../sections/product_quintic_fourfold_monodromy.tex) がある。[唯一の最小鉛筆](../../sections/product_quintic_torelli.tex) の押し出しで [転置を除く復元](../../sections/product_quintic_torelli_inverse.tex) ができる。
 
 ## 成分別の証明と交叉
 

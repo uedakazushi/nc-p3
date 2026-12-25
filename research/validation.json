@@ -1,31 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3134,
+  "mathematical_version": 3135,
   "organization_revision": 7,
-  "scope": "余階数三の型41でFano三次元多様体上の四重曲線を求めた。爆発で得る種数101の曲線から種数十一への四次被覆が一意となり、全対称群がモノドロミーになる。",
+  "scope": "種数101の抽象曲線から相対標準系で定二次曲線を復元。二十次の最小鉛筆は被約一点で、ファイバーを種数十一へ押せば有理正規四次曲線と残余五空間が戻り転置まで圏を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "余階数三の型41でFano三次元多様体上の四重曲線を求めた。爆発で得る種数101の曲線から種数十一への四次被覆が一意となり、全対称群がモノドロミーになる。",
+    "note": "種数101の抽象曲線から相対標準系で定二次曲線を復元。二十次の最小鉛筆は被約一点で、ファイバーを種数十一へ押せば有理正規四次曲線と残余五空間が戻り転置まで圏を決定。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/product_quintic_fourfold.tex:thm:product-quintic-fourfold",
-      "sections/product_quintic_fourfold_monodromy.tex:prop:product-quintic-fourfold-cover"
+      "sections/product_quintic_torelli.tex:lem:product-quintic-conic",
+      "sections/product_quintic_torelli.tex:thm:product-quintic-gonal",
+      "sections/product_quintic_torelli_inverse.tex:thm:product-quintic-torelli"
     ],
-    "checked": "爆発の狭義変換、導手の随伴、分岐と種数、エタール中間被覆の排除、二つの四次被覆の種数上界を点検。",
-    "limits": "一般の型41と、単純分岐を満たす四次被覆。複素点。独立監査なし。"
+    "checked": "相対随伴とトレースの核、積曲面での種数の等号、鉛筆のPetri写像、ファイバーの押し出しと二方向の同型を点検。",
+    "limits": "複素点。指定した単純分岐四次被覆を持つ抽象曲線。順序なしでは転置まで。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The graph of a pencil as a blowup, the binary quartic discriminant, finite duality, Lefschetz on the product of a curve and a line, and the genus bound on products. No independent audit."
+      "Relative duality and adjunction for a cover in a ruled surface, the pencil trick, Brill--Noether tangent spaces and the residual pair on the Segre section. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -627,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of product_quintic_fourfold, product_quintic_fourfold_monodromy.",
+    "scope": "Plan and integrated sectional checks of product_quintic_torelli, product_quintic_torelli_inverse.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3104 (6170cd7d), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7485 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8177,
-    "current_description": "既存8175件と証明資産を保持。主稿に四重曲線と種数101の四次被覆を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8180,
+    "current_description": "既存8177件と証明資産を保持。主稿に種数101の曲線からの逆構成を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2884,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11332,
-      "edges": 34420,
+      "nodes": 11335,
+      "edges": 34429,
       "sizes": [
         912,
         1274,
@@ -2919,12 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:product-quintic-fourfold",
-        "prop:product-quintic-fourfold-cover"
+        "lem:product-quintic-conic",
+        "thm:product-quintic-gonal",
+        "thm:product-quintic-torelli"
       ],
       "sizes": [
-        1878,
-        1879
+        1880,
+        1881,
+        1882
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2985,22 +2988,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3134,
+    "version": 3135,
     "results": [
       {
-        "command": "sections/product_quintic_fourfold*.tex",
+        "command": "sections/product_quintic_torelli*.tex",
         "result": "PASS",
-        "scope": "Checked the multiplicity and canonical divisor discrepancy, the 120 branch values and genus, transitivity of the inertia subgroup, and the strict genus comparison. No independent audit."
+        "scope": "Checked the trace sequence and the fixed conic, the equality case in the product genus bound, the Petri rank and recovery via the pushforward of the unique pencil. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 2 additional closures of sizes 1878, 1879 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 1880, 1881, 1882 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 8-page integrated sections with 4 external labels and 7-page extract with 3 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 8-page integrated sections with 6 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
