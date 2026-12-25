@@ -173,6 +173,25 @@ PY
 射影直線上に合わせて九点以上あれば、有理正規四次を消す二次式が戻る。
 一般の抽象曲線での次数四の結論はこの極限として現れる偏極についての主張である。
 
+### 楕円反転と純平方に共通する二点の曲線
+
+[第五の半標準束](../../sections/relative_trace.tex)、
+[反転成分の四次式の鉛筆との対応](../../sections/relative_trace_branches.tex) を参照。
+
+```sh
+python3 computations/relative_trace.py
+python3 -m unittest discover -s tests -p test_relative_trace.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_trace import dimensions
+print(dimensions(8))
+PY
+```
+
+一般の次数 8 の単純分岐被覆から作る曲線の種数を二元部分集合への作用から確認する。
+さらに具体的な平方比のファイバーにある二点を取り、割線の Plücker 座標と、
+次数 8 の埋込みで割線を線型空間で切った座標における二次式の制限を比べる。
+後者の検算に使う特殊な被覆の滑らかさや単純分岐を仮定しない。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
