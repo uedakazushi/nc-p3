@@ -4693,6 +4693,25 @@ PY
 横断線の一互換または二直線の交換で符号が変わり、座標の逆数では変わらない。
 標数1009の二十四点で両符号を点検し、終結式の係数を恒等式として検算する。
 
+### 乗数を動かしたときの六組と十二組
+
+[三つの特殊化](../../sections/plane_node_monodromy.tex)、
+[六次対称群](../../sections/plane_node_monodromy_group.tex)、
+[一斉に変わる順序](../../sections/plane_node_monodromy_order.tex) を参照。
+
+```sh
+python3 computations/plane_node_monodromy.py
+python3 -m unittest discover -s tests -p test_plane_node_monodromy.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_monodromy import SAMPLES, check
+print([check(*s)[1:] for s in SAMPLES])
+PY
+```
+
+各行で二十四点とヤコビアンを確認し、二つの複比の和の六次式を作る。
+同じ標数で判別式の平方剰余記号と重みの積の記号を別々に変える。
+幾何的モノドロミーへの移行は本文の推移性、正規部分群と平方類の議論を使う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

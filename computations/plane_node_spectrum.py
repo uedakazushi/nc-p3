@@ -4,12 +4,12 @@ from math import prod
 from plane_node_degree import fiber, P, WEIGHTS
 
 
-def jacobian(u):
+def jacobian(u, weights=WEIGHTS):
     """The first four indices in the chart with last point one."""
     rows = []
     for i, a in enumerate(u[:4]):
         diag = sum(-2*b/(a*a-b*b) for b in u if a != b)
-        rows.append([WEIGHTS[i]*(diag if a == b else 2*a/(a*a-b*b))
+        rows.append([weights[i]*(diag if a == b else 2*a/(a*a-b*b))
                      for b in u[:4]])
     value = 0
     for p in permutations(range(4)):

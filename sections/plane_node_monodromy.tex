@@ -1,0 +1,56 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{五つの乗数の上の幾何的モノドロミー}
+\label{sec:plane-node-monodromy}
+
+二直線の順序を忘れた六組に作用する置換群と、
+順序を記録する符号の関係を求める。
+重みを番号付きとし、$w_5=1-\sum_{i=1}^4 w_i$ とする。
+各組で
+\[
+                            b=\chi_l+\chi_c
+\]
+と置く。定理\ref{thm:plane-node-trace-branch}で積は重みから分かるので、
+命題\ref{prop:plane-node-elliptic-independence}から
+一般に $b$ は六つの異なる値を取る。
+これらを根とするモニック六次式を $H$ とする。
+六値の集合は基礎体上不変なので $H\in\mathbb Q(w_1,\ldots,w_4)[T]$ である。
+
+\begin{lemma}[同一の標数での三つの特殊化]\label{lem:plane-node-monodromy}
+下表の $\mathbb F_{1009}$ の点で $H$ の係数は正則である。
+左から重み、定数項からモニック項の直前までの係数、既約因子の次数、
+$P_w=\prod_i w_i$ の平方剰余記号である。どの行でも六根は単純である。
+\[
+\begin{array}{c|c|c|c}
+ (41,15,31,34,-120)&(811,654,150,289,647,313)&1,2,3&+\\
+ (47,32,35,25,-138)&(965,932,234,351,725,515)&1,5&+\\
+ (30,14,16,10,-69)&(628,422,827,936,313,929)&1,5&-
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+\texttt{computations/plane\_node\_monodromy.py} の三つの表を
+補題\ref{lem:plane-node-spectrum-certificate}と同じ形式で用いる。
+第一座標の二十四次式の各根で、五点の平方が相異なり非零であること、
+積の式の値が指定通りであること、重みのヤコビアンが可逆であることを確かめる。
+命題\ref{prop:plane-node-elliptic-independence}の記号で
+$\chi_l$ には微分の分子、$\chi_c$ には
+\[
+                  (b_0-ez)^2-4(a-dz)(c_0-kz)
+\]
+を用いる。ここで $b_0$ は $N$ の一次の係数で、
+上式は $N-zD$ の判別式である。$R=-N/D$ の負号は両根に同時に作用し
+複比を変えない。和の六値を各四回得る。
+それらを根とする六次式を作り、有限体で因数分解すると表を得る。
+
+係数の特殊化も確認する。各行で六値を一つずつ与える六点を選ぶ。
+重みの射の六重ファイバー積はこの点でエタールであり、
+各 $b$ はここで正則である。この局所環は
+$\mathbb Z[1/2,w_1,\ldots,w_4]$ の該当点の局所環上忠実平坦な整域である。
+その分数体で六つの値は相異なり、一般の六値を尽くすので、
+$H$ の係数はこの局所環に属する。忠実平坦性で底の局所環にも属する。
+実際、底の元の商 $a'/d'$ について分子が延長イデアル
+$(d')$ に入れば底で既に $(d')$ に入る。これで表が $H$ 自身の特殊化となる。
+\end{proof}
+
+\input{../sections/plane_node_monodromy_group}
+\input{../sections/plane_node_monodromy_order}
