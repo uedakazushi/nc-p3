@@ -3241,6 +3241,29 @@ assert [len(choices(examples(i))) for i in range(4)] == [2, 4, 6, 8]
 PY
 ```
 
+### 一つの中央成分の圏から反転と七点の圏へ
+
+[短い有理曲線への射](../../sections/reflection_square_pencil.tex) は非零二捩れごとに八重になる。
+滑らかな無限遠の平面三次を固定すると、[三重対称性](../../sections/reflection_square_pencil_symmetric.tex) によって反転側の一次項の転置が二重六の交換を表す。
+[行列式の展開](../../sections/reflection_square_pencil_fibres.tex) では対称部分が鉛筆の二次項を決め、交代部分を表すベクトルとその負が一つの三次曲面を決める。
+一般に [中央成分の一つの圏に反転の二十四類と七点の百九十二類が対応](../../sections/reflection_square_pencil_three.tex) する。異なる成分の圏の間で同じデータを共有することを数える。
+中央側の微分はこの入射条件から外している。
+
+```sh
+python3 computations/reflection_square_pencil.py
+python3 -m unittest discover -s tests -p test_reflection_square_pencil.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_square_pencil import fibre
+for p, (target, jac, c) in fibre().items():
+    print(p, target, jac, c)
+PY
+```
+
+例では $2G(b)=(5,5,5)$ とする。二式の差は $(x-y)(x+y-4z)$ とその巡回置換になる。
+三変数が全て異なれば三つの一次式が全て消えるので矛盾する。
+従って全て等しい二点と、二つが等しく残りがその三倍となる六点を得る。
+対称部分を対角成分 $1,2,3$ として四つの異なる定数項を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
