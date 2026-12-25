@@ -58,6 +58,27 @@ PY
 第一自己拡大の消滅だけでは存在は従わない。第二拡大が零でない場合にも
 障害類自体は零になり得る。一般の証明では、第二拡大の消滅は一段小さい底に戻して得る。
 
+### 残余線型系を捨てた一次変形の復元
+
+[可換点の圏の接空間](../../sections/relative_periods.tex)、
+[反不変部分への射影](../../sections/relative_periods_sign.tex)、
+[五枚の K3 または三本の曲線での復元](../../sections/relative_periods_inverse.tex) を参照。
+
+```sh
+python3 computations/relative_periods.py
+python3 -m unittest discover -s tests -p test_relative_periods.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_periods import matrix
+for dims in ([4]*5, [5]*3):
+    f = matrix(dims)
+    print(f.nrows(), f.rank())
+PY
+```
+
+特殊ファイバーとの同定を保つ一次変形を考える。各切断の変形は抽象多様体として比較する。
+有理数上の行列式の非消滅を有限体上で証明し、一般の切断の組では同時制限が同型と分かる。
+行列式の証人自体の滑らかさを使わない。高次の変形での同一性は別途証明が必要となる。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
