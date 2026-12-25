@@ -1865,6 +1865,12 @@ K3 と五次曲線が族として戻る。これを [閉包の比較](../../sect
 [対合は全ての微小変形に一意に延びる](../../sections/product_quintic_anti_involution.tex)。
 各小拡大で持上げのトーサーへの作用が自明なことを使う。
 
+[商曲面の接空間](../../sections/product_quintic_tangent.tex) では、
+二偏極の和が延びない K3 の変形と、和は延びて第一偏極が延びない変形を別々に使う。
+前者は因子を延ばす際に、後者は分岐を延ばす際に障害になる。
+[分岐の自由度](../../sections/product_quintic_tangent_branch.tex) が 169 なので、
+一般型曲面の全変形の接次元は 102 と 169 の和以下となる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
