@@ -5185,6 +5185,24 @@ PY
 偏極の核を `0,1,2,3` と書き、加法をビットごとの排他的論理和とする。
 主偏極の降下が積となる元を指定し、各切断の成分、分離する切断対の数、交叉行列とEuler数を検算する。
 
+### Kummer楕円曲面の四角形と二次同種写像
+
+[二つの楕円曲線の貼合せ](../../sections/septic_two_split.tex)、
+[符号の違う同型のグラフ](../../sections/septic_two_split_graphs.tex)、
+[対角上のFricke対合](../../sections/septic_two_split_moduli.tex) を参照。
+
+```sh
+python3 computations/septic_two_split.py
+python3 -m unittest discover -s tests -p test_septic_two_split.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_split import isogeny
+print(isogeny())
+PY
+```
+
+`y²=x³+ax²+bx` の `(0,0)` による商を代入し、座標 `z=a²/b` での変換 `4z/(z-4)` を調べる。
+対角で自己同型の符号を除き、非零二捩れ点を固定する同型の個数を比較する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
