@@ -777,6 +777,21 @@ PY
 
 二つのチャートでの追加点の式、付番変更、調和な四点と二角形の周期条件、単位元と二尖点の特殊化を検算する。
 
+### 負の楕円域の種数五の K3 曲面
+
+[四つの入射曲線](../../sections/negative_incidence_k3.tex) に沿う二重被覆は [二次同種な楕円曲線の積の Kummer 曲面](../../sections/negative_incidence_k3_cover.tex) である。[原始偏極と対合、商の曲線と二点](../../sections/negative_incidence_k3_recovery.tex) で楕円域の無標識アーベル圏と有界導来圏を復元する。[超越格子](../../sections/negative_incidence_k3_lattice.tex) の判別式は複素乗法のない場合に 32、例外の次数二の母数曲面の場合に 16 である。
+
+```sh
+python3 computations/negative_incidence_k3.py
+python3 -m unittest discover -s tests -p test_negative_incidence_k3.py
+python3 - <<'PY'
+from computations.negative_incidence_k3 import points
+print(len(list(points())))
+PY
+```
+
+四点による因数分解、三つの二次式、代表例の十六節点の接空間と二次形式の階数、一般と複素乗法の例の二つの整数格子を検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
