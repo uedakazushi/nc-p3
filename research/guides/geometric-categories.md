@@ -1452,6 +1452,24 @@ assert len(CUBICS) - 6 - rank(rows) == 1
 PY
 ```
 
+### 三次対合のグラフと八つの商特異点
+
+[三次対合](../../sections/plane_cayley_graph.tex) は頂点の種数三の六次を吹き上げると正則になる。
+[滑らかなグラフの抽象同型類](../../sections/plane_cayley_graph_cover.tex) から、
+ネフ錐の二辺を交換し有限個の固定点を持つ対合と八点を復元する。
+[商三次元多様体](../../sections/plane_cayley_graph_quotient.tex) においても商の滑らかな部分の普遍被覆で戻れる。
+[八特異点の吹上げ](../../sections/plane_cayley_graph_flop.tex) が二十八節点のもう一方の小解消である。
+
+```sh
+python3 computations/plane_cayley_graph.py
+python3 -m unittest discover -s tests -p test_plane_cayley_graph.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_graph import X, involution, equations
+from sympy import Matrix
+assert (equations(X)*Matrix(involution())).expand().is_zero_matrix
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
