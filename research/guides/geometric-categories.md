@@ -3222,6 +3222,25 @@ assert hilbert(6) == 6 and anticanonical().det().expand() == 0
 PY
 ```
 
+### 根を楕円曲線へ制限する条件
+
+[六点の商](../../sections/cubic_six_points.tex) の三次曲面の上で、
+[非零二捩れに制限される根](../../sections/reflection_square_roots.tex) の軌道が反転側の圏を分類する。
+像は [重み十二の反標準因子](../../sections/reflection_square_roots_divisor.tex) である。
+[三次曲面に貼合せを施した抽象曲面](../../sections/reflection_square_roots_forget.tex) が
+反対階数六の偏極を許す条件も同じで、一般の二つの圏は二重六を与える。
+[例外的な根の増加](../../sections/reflection_square_roots_pairs.tex) を
+六点の対から読み、自己同型群の商を取る。検算では複素楕円曲線の六十二捩れの群を使う。
+
+```sh
+python3 computations/reflection_square_roots.py
+python3 -m unittest discover -s tests -p test_reflection_square_roots.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_square_roots import choices, examples
+assert [len(choices(examples(i))) for i in range(4)] == [2, 4, 6, 8]
+PY
+```
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
