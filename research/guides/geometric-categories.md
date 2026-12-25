@@ -4564,6 +4564,25 @@ PY
 
 二つの互換の作用と切断の座標を検算し、例外直線を横切る三曲線を別々に求める。
 
+### 二組の合流とフロップの三直線
+
+[二つの二重点の圏への特殊化](../../sections/log_flop.tex) と
+[順序付き模型の通常二重点の小解消](../../sections/log_flop_geometry.tex) から
+[任意の二類の非分離性](../../sections/log_flop_limits.tex) を得る。
+
+```sh
+python3 computations/log_flop.py
+python3 -m unittest discover -s tests -p test_log_flop.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_flop import limits
+for a, b in [(0,1), (2,3), (3,-3)]:
+    print(limits(a,b))
+PY
+```
+
+与えた二つの母数に対し、同じ四留数の弧で二通りに対を作り、各極限を照合する。
+分割を固定した後は、二組の交換で母数の符号が変わる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
