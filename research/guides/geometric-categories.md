@@ -2645,6 +2645,25 @@ print([t for t in range(1, 8) if row(t)[0]])
 PY
 ```
 
+### 二つまたは十六の完全線型系
+
+Picard 数九の交換先に奇数次数の曲線があると
+[二つの系列](../../sections/walsh_plane_odd_period.tex) がある。
+[最小の奇数次数とその次数での最大算術種数](../../sections/walsh_plane_odd_curves.tex) を
+ともに実現する完全線型系が二つなら一本の双接線で位数が下がり、
+十六なら全てで位数四である。後者では [八つの平面](../../sections/walsh_plane_odd.tex)
+の任意の二つを一本の双接線がつなぎ、各頂点は七点成分のデータを与える。
+[種数零の場合の偶八本](../../sections/walsh_plane_odd_eight.tex) も線型系だけから復元する。
+
+```sh
+python3 computations/walsh_plane_odd.py
+python3 -m unittest discover -s tests -p test_walsh_plane_odd.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_odd import gram, plane_groups
+print([j for j, n in enumerate(gram(2, next(iter(plane_groups().values())))[0]) if n == 0])
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
