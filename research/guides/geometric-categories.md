@@ -2592,6 +2592,26 @@ print([(t, multiples(t)) for t in (1, 6, 7)])
 PY
 ```
 
+### 二つの Brauer 群と同時に位数の下がる双接線
+
+[対応の核](../../sections/walsh_plane_kernels.tex) は相手の del Pezzo 曲面の Picard 群を
+ノルムと反標準類で割った群。二つの像の次元の和が Picard 数から八を引いた数になる。
+同じ双接線では二倍の値が一定で、適合性の検査前に
+[全ての半分](../../sections/walsh_plane_kernels_fibres.tex) が等しい回数現れる。
+二つの七次元空間の部分空間は次元の和が十二以下なら
+[同時に稠密に実現](../../sections/walsh_plane_kernels_dense.tex) できる。
+[二十八本のうち何本か](../../sections/walsh_plane_kernels_counts.tex) は
+七点表示の例外曲線の像との共通部分で決まる。
+
+```sh
+python3 computations/walsh_plane_kernels.py
+python3 -m unittest discover -s tests -p test_walsh_plane_kernels.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_kernels import counts
+print(sorted(counts()[5].items()))
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
