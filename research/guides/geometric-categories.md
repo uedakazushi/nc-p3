@@ -1570,6 +1570,31 @@ PY
 五次、三次、Hessianの滑らかさは標数1009でJacobiイデアルが指定次数を埋めることから従う。
 三つの特異な元はいずれも階数2である。四点の全置換で、六つの差のラベルが二元部分集合の作用と一致することも検算する。
 
+## 同じ種数十一の曲線に七次の圏を持たせる
+
+[一般の五切断を共有する七次の全補完](../../sections/product_septic.tex) では、二つの固有方向と比を一般に固定すると [三つの右辺の同じ方向だけを変える直線](../../sections/product_septic_projection.tex) を得る。
+[十二次の式と十六の単純分岐](../../sections/product_septic_degree.tex) が直線の個数を決める。
+[十二の楕円曲線](../../sections/product_septic_elliptic.tex) は一般に異なり、各々で [分岐切断の二次曲線](../../sections/product_septic_branch.tex) が圏を決める。
+二つの固有方向と比を固定したこの範囲では重複はなく、一本ごとに周期一の点が二つある。
+[種数十一の曲線を固定した後の群](../../sections/product_septic_monodromy.tex) も全対称群であり、補完の空間は既約六次元である。
+固有方向と比を動かした全体の圏同値には七次の二点付き標準曲線の分類を使う。
+
+```sh
+python3 computations/product_septic.py
+python3 -m unittest discover -s tests -p test_product_septic.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_septic import projection, T, Z
+import sympy as sp
+p, q, f = projection()
+print(p, q)
+print(sp.degree(f, T), sp.degree(f, Z))
+PY
+```
+
+有理数上で、四次分母と分子の互いに素なこと、無限遠を含む六つの二重極と十六個の有限分岐値を検査する。
+同じ整数標本の z=0 で標数1009に落とし、長さ12の代数で二つの二行行列式から得る四次式の判別式が単元で、周期一の二根と分岐切断の係数も退化しないことを確認する。
+楕円曲線の j 不変量の冪の階数12が十二の曲線を分ける。数値近似や根の順序付けは不要である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

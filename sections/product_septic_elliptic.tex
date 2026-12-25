@@ -1,0 +1,70 @@
+% !TeX root = ../papers/nc-p3.tex
+\paragraph{固定される楕円曲線}
+十二解の一つを取り、$H_\mu$ を独立の記号 $H_*$ で置き換える。
+$r,s,u,v$ を座標とする射影空間で
+\begin{equation}\label{eq:product-septic-elliptic}
+ \begin{aligned}
+    ru &= a_r r^2+a_s s^2+cH_*,\\
+    sv &= b_r r^2+b_s s^2+(d/t)H_*,\\
+    v^2-u^2&=Y_r r^2+Y_s s^2+Y_2H_*
+ \end{aligned}
+\end{equation}
+から $H_*$ を消去した二つの二次式を取る。その共通零を $E$ と書く。
+
+\begin{proposition}[十二の異なる楕円曲線]\label{prop:product-septic-elliptic}
+一般の $C$、二方向と比に対して、十二解は滑らかな
+十二の $E$ を与え、それらの $j$ 不変量は相異なる。
+各解で $\mu\ne0$ の全てがAS条件を満たす。
+従ってこれらの補完はちょうど十二本の直線の各々から
+二点を除いたものとなる。
+\end{proposition}
+\begin{proof}
+$u,v$ の規格化と $h$ の平方完成を行っても、
+$H_*$ を消去して得る曲線は同型を除いて不変である。
+実際、平方完成の際には $H_*$ の倍率と $r^2,s^2$ の加法だけが変わる。
+補題\ref{lem:septic-split-pencil}により $E$ が滑らかなら
+全ての $\mu\ne0$ でAS条件が成り立つ。
+
+前命題の標本で $z=0$ とする。$e_0=d/t$、
+\[
+  d_r=Y_r-2b_s b_r+a_r^2,\quad
+  d_s=Y_s-b_s^2+2a_r a_s,\quad
+  g=Y_2-2b_s e_0+2a_r c
+\]
+と置く。$u-a_r r,v-b_s s$ への変更後、二次式の鉛筆の
+二つの二行行列式の四倍は母数 $\xi,\nu$ で
+\[
+ \begin{aligned}
+  &-e_0^2\xi^2+(2e_0 g-4c^2 b_r)\xi\nu+(4c^2d_r-g^2)\nu^2,\\
+  &-c^2\xi^2-4ce_0a_s\xi\nu+4c(ga_s-cd_s)\nu^2 .
+ \end{aligned}
+\]
+実際、第一式と第二式を $e_0,-c$ 倍して足したものと、
+第一式と第三式を $-g,c$ 倍して足したものを使った。
+
+積の四次式の五係数を順に $a,b,c',d',e'$ として
+\[
+   I=12ae'-3bd'+(c')^2,\qquad
+   J'=72ac'e'+9bc'd'-27a(d')^2-27b^2e'-2(c')^3
+\]
+と置く。$4I^3-(J')^2\ne0$ なら四根は相異なり、
+$E$ は滑らかで $j(E)=6912 I^3/(4I^3-(J')^2)$ である。
+この式は四点で分岐する二重被覆の式で、四点を
+$\infty,0,1,\lambda$ に移せば分かる。
+$E$ に使えることを確認する。
+鉛筆を同時対角化し、二式の係数を $1,\lambda_i$ とする。
+四座標の平方を取ると二つの一次式を満たす直線になり、
+座標が零の四点は $\lambda_i$ と同じ配置になる。
+実際、平方の四つ組は
+$(a'+b'\lambda_i)/\prod_{j\ne i}(\lambda_i-\lambda_j)$ で書ける。
+偶数個の符号変更は射影的に位数4の群であり、不動点を持たないので
+二捩れによる平行移動の全体である。従ってその商は $E$ と同型で、
+上の四点で分岐する二重被覆である。
+
+\path{computations/product_septic.py} で標数1009に落として
+$N(t)=0$ の代数を取ると、被約な長さは12である。
+分母は全て単元であり、$j$ の零乗から十一乗の階数が12となる。
+従って四根は相異なり、十二の $j$ も二つずつ異なる。
+これらは標数零の開条件を証明する。
+最後に補題\ref{lem:product-septic-projection}の一意性を使えばよい。
+\end{proof}
