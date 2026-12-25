@@ -5257,6 +5257,24 @@ PY
 普遍線束を一点で規格化した際の次数と二条件の交叉数を検算する。
 `y²=x³+6x²+x` の例では `b=±2` について `d=(y-bx)/(x+1)` と置き、分岐切断 `(y+x)(1-d)²` の反不変部分と二点の零因子を計算する。
 
+### 貼合せの二解の交換と超楕円曲線の例外
+
+[二解の例](../../sections/septic_two_sheets.tex)、
+[連結な二重被覆](../../sections/septic_two_sheets_generic.tex)、
+[超楕円の場合](../../sections/septic_two_sheets_hyperelliptic.tex) を参照。
+
+```sh
+python3 computations/septic_two_sheets.py
+python3 -m unittest discover -s tests -p test_septic_two_sheets.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_sheets import exchange
+print(exchange(2), exchange(-2))
+PY
+```
+
+前項の三次曲線で `-τ` が二つの零因子を交換することを両座標で確認する。
+超楕円で分岐切断が不変でない場合は最後に残る係数を調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
