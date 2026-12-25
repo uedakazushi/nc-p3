@@ -1977,6 +1977,13 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [同じ圏を与える曲面との同時変形](../../sections/product_quintic_curve_components_formal.tex) では、圏に消去条件を課す。
 曲線の部分の完備局所環に 225 変数、曲面の部分の完備局所環に 55 変数を加えると同型になる。
 
+### 終結式曲面の三重点とピンチ点
+
+型 32 では [二次式と三次式](../../sections/product_quintic_resultant.tex) の共通因子が特異曲線を決める。
+二次式が恒等的に零となる二十点では三つの座標平面が交わる。
+[共通二次因子を指定した正規化](../../sections/product_quintic_resultant_normal.tex) は種数 181 で、反標準束の制限は標準束の三乗根である。
+二次因子の判別式は 120 のピンチ点を与える。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

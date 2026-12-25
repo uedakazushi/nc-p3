@@ -122,6 +122,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [中間商と鉛筆の同時延長](../../sections/product_quintic_curve_limit.tex) により、曲線のスタックへの局所閉埋込みを得る。
 [十七成分と交叉](../../sections/product_quintic_curve_components.tex) を保ち、消去条件の下で [圏と曲線と曲面の同時変形](../../sections/product_quintic_curve_components_formal.tex) ができる。
 
+### 二重曲線と被覆
+
+もう一つの余階数三の型では [終結式曲面](../../sections/product_quintic_resultant.tex) の二重曲線の [正規化](../../sections/product_quintic_resultant_normal.tex) が種数 181 を持つ。
+
 ## 成分別の証明と交叉
 
 ### 追加単純の中心と分岐
