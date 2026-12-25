@@ -154,6 +154,25 @@ PY
 一次式、二次式、二つの平面族の束の切断の制限を有限体上で比べる。
 検算は有限個の二点で行い、任意の極限での復元はイデアル層の解消から証明する。
 
+### 楕円曲線への次数六の被覆
+
+[相対標準写像](../../sections/relative_abel.tex)、
+[次数六以下の楕円商の一意性](../../sections/relative_abel_unique.tex)、
+[偏極を忘れる次数](../../sections/relative_abel_four.tex) を参照。
+
+```sh
+python3 computations/relative_abel.py
+python3 -m unittest discover -s tests -p test_relative_abel.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_abel import kernels
+print(kernels(range(6), range(3, 9)))
+PY
+```
+
+底の 2 倍写像で自明化した後、相対標準像の六点ずつを通る二次式を計算する。
+射影直線上に合わせて九点以上あれば、有理正規四次を消す二次式が戻る。
+一般の抽象曲線での次数四の結論はこの極限として現れる偏極についての主張である。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
