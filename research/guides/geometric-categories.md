@@ -684,6 +684,22 @@ PY
 
 混合した分離での消去、重根の条件、二根の付値、巡回群で残る中点と二捩れの符号を検算する。判定は必要条件。二つの追加点の位置はここで使用していない。
 
+### Kummer 直線への忘却射
+
+[点の差の二倍公式](../../sections/negative_kummer_pencil.tex) で二組の交換を割る。[標的の曲面](../../sections/negative_kummer_pencil_surface.tex) は Hirzebruch 曲面の対合商から二つの節点の像を除いたもの。[二つのトーラスの座標と平方根の符号](../../sections/negative_kummer_pencil_torus.tex) により [既存の吹上げからの全射](../../sections/negative_kummer_pencil_graph.tex) が得られる。追加二点を自由に選べば、先の位置の必要条件は十分でもある。
+
+```sh
+python3 computations/negative_kummer_pencil.py
+python3 -m unittest discover -s tests -p test_negative_kummer_pencil.py
+python3 - <<'PY'
+from computations.negative_kummer_pencil import boundary
+assert boundary()[1]==boundary()[2]
+print(len(boundary()))
+PY
+```
+
+接線での二倍、二重互換と複比の逆転、狭義変換と二つの例外曲線、二尖点での座標変換、厚い側に合わせた符号を確認する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
