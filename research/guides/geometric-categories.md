@@ -4076,6 +4076,26 @@ PY
 行列式の六単根と階数の低下、二次曲面での線織交換を確認する。
 偏極の半分の整数性と制限の重複度は原稿で証明する。
 
+### 反標準分岐と双対 Kummer 曲面
+
+[割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
+[次数零の Kummer 四次](../../sections/plane_cayley_dual_jacobian.tex) の切断として表す。
+[その双対](../../sections/plane_cayley_dual_section.tex) は
+六点を通る二次曲面の線型系での行列式であり、
+滑らかな切断全体が正確に余接束の開集合に対応する。
+
+```sh
+python3 computations/plane_cayley_dual.py
+python3 -m unittest discover -s tests -p test_plane_cayley_dual.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_dual import QUINTIC, quartic
+print(quartic(QUINTIC))
+PY
+```
+
+二種類の分岐六次で二次微分の三係数を文字として残し、割線の式の判別式と照合する。
+一例で十六点の勾配と Hessian の階数、平面切断の滑らかさを計算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
