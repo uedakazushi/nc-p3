@@ -1856,6 +1856,15 @@ K3 と五次曲線が族として戻る。これを [閉包の比較](../../sect
 曲面の側で許すのはこの局所閉部分に入る変形であり、
 起点付きスタックの滑らかな表示と完備局所環を比較できる。
 
+### 一般型曲面の全変形
+
+[二偏極の Chern 類](../../sections/product_quintic_anti.tex) の作用は三倍の第一偏極で違いが見える。
+第一偏極との積が零になり、第二偏極との積は四次元の空間を覆う。
+これを [余接列](../../sections/product_quintic_anti_conormal.tex) に入れると
+二重被覆対合に反不変な一次変形は消える。
+[対合は全ての微小変形に一意に延びる](../../sections/product_quintic_anti_involution.tex)。
+各小拡大で持上げのトーサーへの作用が自明なことを使う。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
