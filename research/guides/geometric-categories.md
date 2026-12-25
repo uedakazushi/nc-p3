@@ -1511,6 +1511,25 @@ print([p for p, k in zip(fibre(), ranks()) if k == 3])
 PY
 ```
 
+### 平方を加える写像と三次式の停留点
+
+基点を避ける標準平面の平方を網に追加すると、反対階数六の圏が選択なしに決まる。
+[逆像](../../sections/plane_cayley_critical.tex) は平方の無限遠平面を外した
+二次写像のヤコビアンの停留点であり、ヤコビアンの値が零のものは除く。
+[一般の停留点](../../sections/plane_cayley_critical_eight.tex) は相異なる八点で、
+[射影同型を許しても八つの圏](../../sections/plane_cayley_critical_group.tex) がある。
+これは個々の圏を表示する Cayley 八点の内部で印を替える操作と区別する。
+
+```sh
+python3 computations/plane_cayley_critical.py
+python3 -m unittest discover -s tests -p test_plane_cayley_critical.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_critical import sample
+basis, poly, value = sample()
+assert poly.is_sqf and poly.gcd(value).degree() == 0
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
