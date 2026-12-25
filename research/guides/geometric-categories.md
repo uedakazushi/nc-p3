@@ -2603,3 +2603,19 @@ PY
 ```
 
 根格子の七生成元の等長性と全63対の次数、八文字の22分割で持上げの合同式、基本変換の原始ベクトル上の軌道を点検する。全ての位数での主張は整数計算の一般式と局所的な消滅サイクルの証明による。
+
+### 分岐四次の特異点と許される印
+
+[47 軌道](../../sections/octad_branch_types.tex) を用い、八点の圏の [実現条件](../../sections/octad_branch_types_result.tex) を特異点の型で記述した。位数二で二つの A3 がある場合と位数四で A7 がある場合には [二つの二次曲線が切る二捩れ](../../sections/octad_branch_types_conics.tex) を使う。横断直線上で残る印の空間は [判別式の比の巡回被覆](../../sections/octad_branch_types_cover.tex) で、平面の自己同型で割る前に有理である。
+
+```sh
+python3 computations/octad_branch_types.py
+python3 -m unittest discover -s tests -p test_octad_branch_types.py
+python3 - <<'PY'
+from computations.octad_branch_types import ROOTS, REFLECT
+assert len(ROOTS)==63 and all(all(w[w[i]]==i for i in range(63)) for w in REFLECT)
+print(len(REFLECT))
+PY
+```
+
+根を符号で同一視したときの反射で閉じた 107911 集合の軌道を数える。表には曲面で実現しない部分系も含む。
