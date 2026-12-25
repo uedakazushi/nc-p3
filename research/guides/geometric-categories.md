@@ -700,6 +700,22 @@ PY
 
 接線での二倍、二重互換と複比の逆転、狭義変換と二つの例外曲線、二尖点での座標変換、厚い側に合わせた符号を確認する。
 
+### 四つの曲面ファイバーと例外的な二重平面
+
+[忘却射の被約ファイバーの表](../../sections/negative_kummer_fibers.tex) は二尖点も含む。[二つの追加点の安定群](../../sections/negative_kummer_fibers_stabilizer.tex) が位数四の巡回群になる一点では、[二本の接線と二次曲線で分岐する二重平面](../../sections/negative_kummer_fibers_double.tex) から一本の曲線を除く。ここが [平坦でない唯一のファイバー](../../sections/negative_kummer_fibers_flat.tex) である。
+
+```sh
+python3 computations/negative_kummer_fibers.py
+python3 -m unittest discover -s tests -p test_negative_kummer_fibers.py
+python3 - <<'PY'
+from computations.negative_kummer_fibers import anticanonical
+assert anticanonical(1,-1)==(0,1,-2)
+print(anticanonical(1,-1))
+PY
+```
+
+曲面の式、反標準切断とその二倍の不変部分、対角と反対角の像、非零二捩れ上での自由作用、単位元上での二つの座標変換を検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
