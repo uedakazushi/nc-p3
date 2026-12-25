@@ -3557,6 +3557,28 @@ PY
 法 101 での全列階数は標数零での全列階数を保証する。$k=1,3$ は比較用である。
 この一例の Picard 数そのものは主張しない。
 
+### 指数三の鉛筆と捻った K3 曲面
+
+[節点を越えて延びる主等質空間](../../sections/cubic_luroth_jacobian.tex) と
+[指数三の条件](../../sections/cubic_luroth_jacobian_index.tex) によって、鉛筆に付随する Jacobian $J$ と三捩れ Brauer 類を得る。
+[相対積分変換](../../sections/cubic_luroth_jacobian_kernel.tex) は、核を与える部分格子を整 Hodge 格子として同定する。
+Picard 数二なら、[三を法とする平方](../../sections/cubic_luroth_jacobian_twist.tex) が一であることが次数三の平方二の束の存在条件である。
+そこで[型 $(2,3)$ の埋込みと極の判定](../../sections/cubic_luroth_jacobian_polar.tex) を使って、中央と七点に対応する部分を取り出す。
+
+```sh
+python3 computations/cubic_luroth_jacobian.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_jacobian.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_jacobian import lattices, discriminant
+for i in range(3):
+    c, k, ns, ker = lattices(i)
+    print(ns, ker, sorted(discriminant(ker).values()))
+PY
+```
+
+双曲平面で三通りの平方を代表する持上げを取り、指数三の核と Néron–Severi 格子の判別形式の符号反転を確認する。
+積分変換は二枚のパラメータ曲面の間のもの。中央側の微分を移す際には、反転は Brauer 類と微分を同時に負にする。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
