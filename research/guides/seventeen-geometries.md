@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+反転の四つの不動点が同じ値に写る階数四では、[楕円曲線と井草四次の印](../../sections/reflection_poles_mark.tex)から復元する。奇数位数で印を忘れると[一類か三類](../../sections/reflection_poles_one.tex)。[種数二曲線のペンタッドと十本の直線](../../sections/reflection_poles_curve.tex)で反対階数六と結び、境界は標識付き楕円曲線二本または一本。
+
 反転の四対で偶数符号なら[三つの八枚被覆から高々三類](../../sections/reflection_spin_categories.tex)。不動点の像が二点で[共通の直線への二重被覆が違う二類](../../sections/reflection_spin_second.tex)は二次同種写像で結び付く。
 
 反転の八点の圏からの復元では、滑らかな楕円曲線で変動の階数六なら [四枚の被覆と二次写像を高々四類まで復元](../../sections/reflection_quartet_twist.tex) できる。[全被約ファイバーの圏の集合が一致する四類](../../sections/reflection_quartet_equal.tex) もある。

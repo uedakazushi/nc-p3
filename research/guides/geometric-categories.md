@@ -1804,6 +1804,49 @@ PY
 全被約ファイバーの八点の圏の集合は等しく三次元の圏は異なる。
 計算は局所モノドロミーと群を検算する。圏の同値の判定には反転稿と八点稿を使う。
 
+### 四つの不動点が同じ値になる反転と井草四次
+
+[四つの極](../../sections/reflection_poles.tex)の主部の係数を平方に書き、
+平方根のどの符号付き和も零にならないことを検査する。
+この条件は変動の階数が4であることと同値である。
+[二元正四面体群も含む](../../sections/reflection_poles_groups.tex)
+[八点の圏の比較](../../sections/reflection_poles_compare.tex)が使える。
+[井草四次の六座標](../../sections/reflection_poles_igusa.tex)のうち
+初めの三つは相異なる。最初の一つが三次元の圏の印で、
+残りの組は楕円曲線の非零二捩れで添字を付ける。
+
+```sh
+python3 computations/reflection_poles.py
+python3 -m unittest discover -s tests -p test_reflection_poles.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_poles import igusa, reflection
+a = (1, 2, 4, 8)
+print(igusa(a), igusa(reflection(a)))
+PY
+```
+
+最後の二組では一番目と三番目だけが交換される。
+[印を忘れる操作](../../sections/reflection_poles_mark.tex)は、束のパラメータが奇数位数なら
+有限個を除く全ての八点の圏を残し、奇数位数5以上では全被約ファイバーを使える。
+[一類か三類か](../../sections/reflection_poles_one.tex)の例を併記した。
+テストは恒等式、三枠の群作用、局所置換の生成群を対象とする。
+
+井草四次の[三次の式と逆の二乗](../../sections/reflection_poles_dual.tex)で、
+[六点のペンタッド](../../sections/reflection_humbert_brackets.tex)を得る。
+[境界](../../sections/reflection_poles_boundary.tex)で共通の三つの値に退化しても
+三対を添字とする楕円曲線が残る。
+[逆構成と十本の直線との関係](../../sections/reflection_poles_curve.tex)で使う次数20の式は
+`check_boundary` が係数ごとに検算する。次の三例では
+`genus 2`、`two elliptic curves`、`one elliptic curve` の順に出力する。
+
+```sh
+PYTHONPATH=computations python3 - <<'PY'
+import sympy as sp
+from reflection_poles import stratum
+print([stratum(a) for a in [(1, 2, 4, 9), (1, 2, 4, 8), (1, sp.I, 2, 2*sp.I)]])
+PY
+```
+
 ## 反転の二重被覆と捻りの自由基底
 
 [反対階数6の核](../../sections/clifford_kernel_group.tex) は、行列式四次の孤立した階数2の点ごとに一つの自由群を持つ。三重点と特異曲線は [完備局所代数](../../sections/clifford_kernel_local.tex) で除く。$A_{2m-1}$ の点では [傾斜複体を厚さ1に戻す](../../sections/clifford_kernel_descent.tex) ことにより、通常二重点だけで [Walsh独立稿](../../papers/walsh-equivalences.tex) の `l:conifold`, `l:stab` とその証明にある安定性条件の計算を使う。Todaの定理を厚さ2以上の点で仮定する必要はない。
