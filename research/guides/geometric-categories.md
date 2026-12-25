@@ -3471,6 +3471,27 @@ PY
 
 指定した三次因子の二倍が固定点因子になることと、Pfaffian の一次変化が消えないことを記号計算し、滑らかな例でも八点の条件を検査する。
 
+### 古典的な次数五十四と標数を忘れたときの一意性
+
+[三十六の対称表示](../../sections/cubic_luroth_degree.tex) について Pfaffian の二乗の積を取る。
+[行列式の係数上の有限性](../../sections/cubic_luroth_degree_null.tex) を行列の最大階数から証明し、
+[特異四次に入る部分の像](../../sections/cubic_luroth_degree_support.tex) が余分な因子を与えないことを示す。
+[ノルムの次数](../../sections/cubic_luroth_degree_norm.tex) は 108 である。
+一般の Lüroth 四次の完全五辺形の与える偶シータ標数の個数を $m$、超曲面の次数を $\delta$ とすれば $2m\delta=108$ となる。
+[八点の全置換による決定](../../sections/cubic_luroth_degree_unique.tex) では $m$ は 1 または 36 に限るので、$m=1,\ \delta=54$ が従う。
+
+```sh
+python3 computations/cubic_luroth_degree.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_degree.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_degree import orbit
+print(sorted(orbit(15)))
+PY
+```
+
+十個の余因子と行列式の微分の階数を例で検査する。
+Pfaffian は第一行の余因子展開で計算し、三十六通りの標数を保つ計算と、三十五個の四対四分割を動かす計算を区別する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
