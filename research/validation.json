@@ -1,32 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3055,
+  "mathematical_version": 3056,
   "organization_revision": 7,
-  "scope": "三節点の符号付き曲線は平行移動の安定化群が自明。トーラスの行列と楕円曲線の同種写像で像が一致すれば、分岐と微分から印と貼合せの母数を復元できる。",
+  "scope": "三節点の七次で各印について高々可算個を除き半アーベル群の同種類だけから圏を復元。多様体の自己同型も決定。節点基底と偏極を保っても一致する二圏を構成。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "三節点の符号付き曲線は平行移動の安定化群が自明。トーラスの行列と楕円曲線の同種写像で像が一致すれば、分岐と微分から印と貼合せの母数を復元できる。",
+    "note": "三節点の七次で各印について高々可算個を除き半アーベル群の同種類だけから圏を復元。多様体の自己同型も決定。節点基底と偏極を保っても一致する二圏を構成。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/septic_three_rigidity.tex:lem:septic-three-rigidity",
-      "sections/septic_three_rigidity_group.tex:lem:septic-three-rigidity-group",
-      "sections/septic_three_rigidity_curve.tex:thm:septic-three-rigidity-curve"
+      "sections/septic_three_unmarked.tex:lem:septic-three-unmarked",
+      "sections/septic_three_unmarked_isogenous.tex:thm:septic-three-unmarked-isogenous",
+      "sections/septic_three_unmarked_variety.tex:cor:septic-three-unmarked-variety",
+      "sections/septic_three_unmarked_exception.tex:prop:septic-three-unmarked-exception"
     ],
-    "checked": "三座標の次数、二箇所の符号変換の固定点、有限有理行列群、商の分岐の保存を点検。",
-    "limits": "滑らかな楕円商の三節点の七次の符号付き拡大類の曲線。像の一致を仮定し、任意の一点での一致と区別する。独立監査なし。"
+    "checked": "群準同型の条件、同種写像と印の代数性、拡大類の独立性、正則関数と二つの特殊点の異同を点検。",
+    "limits": "複素数上、滑らかな楕円商を持つ整な三節点の七次。復元定理は固定した d 上 v が超越的な範囲。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The signed cover with its inertia and its coordinate maps to the complementary elliptic curve. No independent audit."
+      "The comparison of isogeny images, signed extension curve, gluing parameters and nodal extension description. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of septic_three_rigidity, septic_three_rigidity_group, septic_three_rigidity_curve.",
+    "scope": "Plan and integrated sectional checks of septic_three_unmarked, septic_three_unmarked_isogenous, septic_three_unmarked_variety, septic_three_unmarked_exception.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3019 (ecc9be97), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7337 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7954,
-    "current_description": "既存7951件と証明資産を保持。主稿に三節点の符号付き曲線の同種写像に対する剛性を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7958,
+    "current_description": "既存7954件と証明資産を保持。主稿に三節点の同種類からの復元と二つの特殊点を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 11109,
-      "edges": 33742,
+      "nodes": 11113,
+      "edges": 33754,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2921,16 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:septic-three-rigidity",
-        "lem:septic-three-rigidity-group",
-        "thm:septic-three-rigidity-curve"
+        "lem:septic-three-unmarked",
+        "thm:septic-three-unmarked-isogenous",
+        "cor:septic-three-unmarked-variety",
+        "prop:septic-three-unmarked-exception"
       ],
       "sizes": [
-        1995,
-        1,
-        1997
+        1910,
+        2000,
+        2001,
+        1993
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,27 +2991,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3055,
+    "version": 3056,
     "results": [
       {
-        "command": "python3 computations/septic_three_rigidity.py and tests/test_septic_three_rigidity.py",
+        "command": "python3 computations/septic_three_unmarked.py and tests/test_septic_three_unmarked.py",
         "result": "PASS",
-        "scope": "Checked the integral columns of norm squared four, the two reflection classes and the recovery of the modulus from the branch orbits."
+        "scope": "Verified the split divisor formula, factored the difference of the two repeated coordinates and tested both admissible slopes using the resultant over Q(i)."
       },
       {
-        "command": "sections/septic_three_rigidity*.tex",
+        "command": "sections/septic_three_unmarked*.tex",
         "result": "PASS",
-        "scope": "Reviewed the odd and even parts of the translation stabilizer, the finite action on the three differentials, its normalizer and descent of the curve isomorphism. No independent audit."
+        "scope": "Reviewed the character matrix convention, descent of elliptic isogenies, genericity over the marked field, endomorphisms, regular functions and the admitted collision. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 1995, 1, 1997 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 4 additional closures of sizes 1910, 2000, 2001, 1993 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 3 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 9 external labels and 7-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

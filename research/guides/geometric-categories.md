@@ -5619,6 +5619,27 @@ PY
 直交行列の半整数成分の制限、二種類の鏡映の共役類、
 分岐値の二つの平均と積からの母数復元を確認する。
 
+### 三節点で基底を忘れた半アーベル群
+
+[群準同型の条件](../../sections/septic_three_unmarked.tex)、
+[同種類からの復元](../../sections/septic_three_unmarked_isogenous.tex)、
+[多様体の自己同型](../../sections/septic_three_unmarked_variety.tex) と
+[基底付きでも一致する二点](../../sections/septic_three_unmarked_exception.tex) を参照。
+
+```sh
+python3 computations/septic_three_unmarked.py
+python3 -m unittest discover -s tests -p test_septic_three_unmarked.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_three_unmarked import p, repeated
+import sympy as sp
+print(sp.factor(repeated(p)-repeated(-p)))
+PY
+```
+
+前半の定理は貼合せの傾きが印の母数上で超越的な場合を扱う。
+後半の例で三次式の因数分解と二倍写像を検算する。
+二つの許容な傾きで、無限遠に一根を持つ同じ二元三次式が戻る。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
