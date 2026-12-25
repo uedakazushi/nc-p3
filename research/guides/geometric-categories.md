@@ -4411,6 +4411,24 @@ PY
 各型の印から得る切断の組を、六対における選択が二箇所ずつ異なる全ての組と比較する。
 同時反転を除いた八十組と九十六組、もう一方の射影との対応を検算する。
 
+### 対合付き射影直線から作る一節点四次
+
+[商写像のグラフと四次式](../../sections/plane_node_involution.tex) と
+[圏との全単射](../../sections/plane_node_involution_inverse.tex) を参照。
+
+```sh
+python3 computations/plane_node_involution.py
+python3 -m unittest discover -s tests -p test_plane_node_involution.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_involution import branch, a, b
+import sympy as sp
+print(branch(sp.prod(a-i*b for i in range(1, 7))))
+PY
+```
+
+任意の二元六次式から四次式を得る。一般係数で判別式と対合による積の等式を確認する。
+固定点を二つとも選ぶ例と、一軌道を二度使うため許容されない例を比較する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
