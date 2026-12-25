@@ -3885,6 +3885,29 @@ PY
 二次微分の分子の変換則を照合し、六点全てを順に無限遠に移して八次式を復元する。
 分子を五次式で割った余りと無限遠での最高次係数から極の係数も確かめる。
 
+### 六本の双接線とCremona変換
+
+[二節点を結ぶ直線の固有変換](../../sections/plane_cayley_six.tex) が
+反標準二重平面上の種数三の曲線に接する。
+[二節点と一尖点での二次変換](../../sections/plane_cayley_six_change.tex) は、種数二の余接ベクトルを保ち印を替える。
+[三十五の隣接圏](../../sections/plane_cayley_six_neighbors.tex) と
+[四組からの復元](../../sections/plane_cayley_six_recovery.tex) を得る。
+
+```sh
+python3 computations/plane_cayley_six.py
+python3 -m unittest discover -s tests -p test_plane_cayley_six.py
+PYTHONPATH=computations python3 - <<'PY'
+from collections import Counter
+from plane_cayley_six import incidence, graph
+p, w = incidence()
+print(Counter(map(len, w.values())))
+print(Counter(map(len, graph().values())))
+PY
+```
+
+次数二の del Pezzo 曲面の格子上で七本組を二次変換し、Geiser対合を除く。
+288 頂点、1008 個の六本組、各頂点で 35 近傍と共有数三を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
