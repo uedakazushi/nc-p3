@@ -4427,6 +4427,25 @@ PY
 三次式からの判別四次、鉛筆上の判別式、射影枠の全置換、二次曲線が
 零個、一個、二個可約な場合の平方根による逆構成を検算する。
 
+### 可換点での四面値の方向と七点の圏
+
+[強エタールな交換子の縮約](../../sections/log_direction.tex) と
+[被約七点で四平面が衝突しないこと](../../sections/log_direction_limits.tex) を使って
+[特殊化可能性と極限の一意性](../../sections/log_direction_arc.tex) を示す。
+[吹上げ上の族](../../sections/log_direction_extension.tex) が任意の接触次数に対応する。
+
+```sh
+python3 computations/log_direction.py
+python3 -m unittest discover -s tests -p test_log_direction.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_direction import flow
+print(flow((1, 1, -1, -1)))
+PY
+```
+
+行和零の交代行列と四面の接方向の相互変換、極限の導分の発散、
+Euler 場と体積による一形式、第七点での零点条件を検算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
