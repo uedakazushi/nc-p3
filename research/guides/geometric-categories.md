@@ -4140,6 +4140,27 @@ PY
 全ての分母と行簡約を検査し、一般点での非一致に使う。
 三元と四元の七元への延長数は二元体上で別途全列挙する。
 
+### 四つの Prym の積を偏極なしで使う判定
+
+[二捩れの独立な三元の割算](../../sections/plane_cayley_prym_isogeny.tex) から
+[同種対応の共通の指数](../../sections/plane_cayley_prym_isogeny_germ.tex) を取り出す。
+[二点の衝突の局所モノドロミー](../../sections/plane_cayley_prym_isogeny_collision.tex) で
+許容される写像を特定し、[非常に一般の三元](../../sections/plane_cayley_prym_isogeny_torelli.tex)
+と [八次元の積の同種類](../../sections/plane_cayley_prym_isogeny_product.tex) から復元する。
+
+```sh
+python3 computations/plane_cayley_prym_isogeny.py
+python3 -m unittest discover -s tests -p test_plane_cayley_prym_isogeny.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_prym_isogeny import ROOTS
+print(sorted(ROOTS))
+PY
+```
+
+基底の像となる根の三つ組を列挙し、置換と一斉反転だけが得られることを調べる。
+局所モデルの平滑化パラメータと変換の正冪、トーラスの割算との整合も確認する。
+同種対応での局所系の比較と非常に一般の点への移行は本文で証明する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
