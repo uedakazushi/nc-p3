@@ -4241,6 +4241,25 @@ PY
 二十曲線の行列から原始的な関係一つと十九次の小行列式を求める。
 ここでの判別式は曲線が生成する格子のものである。
 
+### 二点のK3曲面と二本の対角線を含む分岐
+
+[片側の対合の商](../../sections/quantum_kummer.tex) は
+中間楕円曲線の平方の Kummer 曲面を与える。
+[分岐は二本のグラフと六つの節点の例外曲線](../../sections/quantum_kummer_branch.tex)
+であり、[二つの平方根で方程式](../../sections/quantum_kummer_equation.tex) を書ける。
+
+```sh
+python3 computations/quantum_kummer.py
+python3 -m unittest discover -s tests -p test_quantum_kummer.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_kummer import fibres
+print(fibres()[(2, 0), (0, 2)])
+PY
+```
+
+四捩れ上で和と差の写像を計算し、十六節点の上の二点の符号と
+方程式の付値の偶奇で別々に六成分を決める。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
