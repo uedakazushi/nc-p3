@@ -4637,6 +4637,25 @@ PY
 二乗の跡は各四回ずつ六つの値を取り、その多項式の因数次数は 1, 1, 4。
 六値の分離を標数零へ移すには本文のエタール性を使う。
 
+### 全反復の乗数の和と二直線上の分岐四点
+
+[大域ベクトル場への作用の跡](../../sections/plane_node_trace.tex)、
+[反復の公式](../../sections/plane_node_trace_iterate.tex)、
+[二つの複比の積](../../sections/plane_node_trace_branch.tex) を参照。
+
+```sh
+python3 computations/plane_node_trace.py
+python3 -m unittest discover -s tests -p test_plane_node_trace.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_trace import index_trace, P
+print([(index_trace()**n-4**n) % P for n in range(1, 4)])
+PY
+```
+
+二十四点のそれぞれで三回目の反復まで固定点の乗数の和を計算し、
+微分の分子とファイバーの判別式から二組の複比も求める。
+全反復の公式は本文で留数を使って証明した。最小周期だけの和とは区別する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
