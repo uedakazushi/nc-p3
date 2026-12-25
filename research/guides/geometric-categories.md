@@ -1796,6 +1796,15 @@ PY
 Hodge 指数定理と、種数十一の曲線が二次式で切り出されることを使う。
 全てのファイバーが被約になるので、可約なものも成分を一度ずつ数えればよい。
 
+[Hodge 束](../../sections/product_quintic_hodge.tex) の最大傾き部分を取ると、
+滑らかな各ファイバーで必要な五次元の部分空間が戻る。
+相対 Brill–Noether スキームの二成分の一方を指定すれば、
+この段階で起点付きの類が分かる。
+[垂直因子による変更の排除](../../sections/product_quintic_hodge_vertical.tex) は
+二つの非常に豊富な束を同時に延ばすことを使う。
+[逆構成](../../sections/product_quintic_hodge_inverse.tex) で
+K3、二束、残余系、有理正規五次曲線とその間の同型が戻る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
