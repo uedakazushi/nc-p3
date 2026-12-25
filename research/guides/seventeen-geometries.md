@@ -31,7 +31,7 @@
 | [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。分解する鉛筆でも八点の圏から復元できるか | 高。曲面と三空間の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | [全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
 | Bell片側反転 | 1、母数 m と二交点 | [全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。二交点で輸送を比較 | 中。二つの交点が他の幾何を結ぶ |
-| Bell追加単純 | 1、b と逆数、境界の二類 | [全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[第三の分割と中心](../../sections/bell_center_finite.tex)。[二色の四元数代数](../../sections/bell_quaternion_center.tex)。[種数一の二重被覆と二つの多角形](../../sections/bell_cover_inverse.tex) で全域。射影中心の分岐との関係を調べる | 高。楕円曲線と Brauer 類を結ぶ |
+| Bell追加単純 | 1、b と逆数、境界の二類 | [全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。分岐の双有理不変性が問題 | 高。楕円曲線と Brauer 類を結ぶ |
 | 孤立split | 0、閉軌道一つ | [全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較 | 後続。被約化の限界と復元を証明 |
 | [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換で周期1,2 | [全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、種数七の被覆。特異Prymでの標識の復元 | 中。反転・純平方との交叉 |
 | 反対型 C_op⁺ | 0、閉・開各一類 | [全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数4の自己同型の二固定点を結ぶ二次曲線と楕円曲線。二直線への退化が分裂。拡大の平坦族が課題 | 中。拡大を接線から復元 |
@@ -69,6 +69,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 二点の曲線の [モノドロミーの閉包](../../sections/relative_braid_group.tex) は楕円部分の直交補で全シンプレクティック群となる。[抽象曲線からの楕円鉛筆の復元](../../sections/relative_hurwitz_inverse.tex) により [偏極を指定しない反転成分の分類](../../sections/relative_hurwitz_reflection.tex) を得る。分岐値の [四つの偏極 Enriques 曲面](../../sections/relative_quartet_inverse.tex) は一般に相異なり、二つを固定すると鉛筆の候補は有限になる。標準被覆の四つの直交群は二点の曲線の二つの因子とも [モノドロミーで独立](../../sections/relative_orthogonal_product.tex) になる。
 
 ## 成分別の証明と交叉
+
+### 追加単純の中心と分岐
+
+[第三の分割と中心](../../sections/bell_center_finite.tex)。[二色の四元数代数](../../sections/bell_quaternion_center.tex)。[種数一の二重被覆と二つの多角形](../../sections/bell_cover_inverse.tex) で全域。[分岐四次曲面による復元](../../sections/bell_ruled_inverse.tex)。
 
 ### 量子と対数型
 

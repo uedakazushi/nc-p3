@@ -619,6 +619,24 @@ PY
 種数一曲線と非零二捩れは二組の四点を復元する。境界では二角形と四角形が区別する。
 四角形の水平な二本のうち一本は無限遠にある。
 
+### 分岐四次曲面
+
+[二つの選択の消去](../../sections/bell_ruled.tex)、
+[Brauer 類の分岐](../../sections/bell_ruled_residue.tex)、
+[線織四次曲面から圏への逆構成](../../sections/bell_ruled_inverse.tex) を参照。
+
+```sh
+python3 computations/bell_ruled.py
+python3 -m unittest discover -s tests -p test_bell_ruled.py
+PYTHONPATH=computations python3 - <<'PY'
+from bell_ruled import join
+print(join(u=2), join(double=True))
+PY
+```
+
+二色と二頂点の交換が与える母数変更、四次式の射影的な不変性、
+結線への制限を検算する。一般の線織四次曲面では軸を二本とも特異点集合から取り戻せる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
