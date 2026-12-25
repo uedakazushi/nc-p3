@@ -4544,6 +4544,26 @@ PY
 二重平面への分離母数、四一次式の行列式と二つの法座標を確認する。
 平面の三係数については七点の値と接方向、留数が零のときの固定因子を照合する。
 
+### 二回の吹上げと可換点の上の曲面
+
+[対数型の二段の吹上げ](../../sections/log_proper.tex) と
+[切断と軌道](../../sections/log_proper_section.tex) で作る商は
+[分離性に関して極大](../../sections/log_proper_category.tex) となる。
+[可換点を覆う曲面](../../sections/log_proper_surface.tex) では
+節点三次曲線の非自明な二捩れ点が中心に対応する。
+
+```sh
+python3 computations/log_proper.py
+python3 -m unittest discover -s tests -p test_log_proper.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_proper import exceptional
+for t in [1, 0, -1]:
+    print((1,t), exceptional(1,t))
+PY
+```
+
+二つの互換の作用と切断の座標を検算し、例外直線を横切る三曲線を別々に求める。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
