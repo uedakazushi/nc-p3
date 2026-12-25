@@ -3352,6 +3352,29 @@ PY
 例は $(x^3+y^3+z^3)/3+12yz-x-469y-1309z$ である。
 八点が全て有理なので、Hesse パラメータを含む八方向の評価行列と留数の関係を有理数で確認できる。
 
+### 三次微分から共役な二点の印を復元する
+
+超楕円商で微分の六つの零点のうち一つが無限遠になる。
+別の零点 $z$ を無限遠に取り直せるなら
+[留数の微分関係が可積分](../../sections/cubic_critical_infinity.tex) になる。
+実際には一般に [残る五つの全てで非可積分](../../sections/cubic_critical_infinity_five.tex) なので、
+[超楕円曲線と反不変な三次微分の射影類だけで鉛筆が戻る](../../sections/cubic_critical_infinity_curve.tex)。
+中央側で指定する正則微分は復元した楕円曲線の上で別途記録する。
+
+```sh
+python3 computations/cubic_critical_infinity.py
+python3 -m unittest discover -s tests -p test_cubic_critical_infinity.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_critical_infinity import check, table
+f, b = check()
+print(f, f.gcd(b), table())
+PY
+```
+
+有理数の五次剰余環で外積の係数が単元であることを検査する。
+もう一つの検査は、991 で還元して五つの根ごとに直接計算した表との比較である。
+零点 $z$ の速度も微分する。値の原点はこの検査では移動していない。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
