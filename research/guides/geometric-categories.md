@@ -583,6 +583,24 @@ PY
 二つの射影直線上の四点から混合関係を作り、二次式がもう一方の色の文字と
 交換または反交換することを確かめる。三重点が二つの場合も逆順を使えば分割の交代が強制される。
 
+### 二色の四元数代数
+
+[偶数ずつの部分の積](../../sections/bell_quaternion.tex) と
+[全中心と射影的な関数体](../../sections/bell_quaternion_center.tex) を参照。
+
+```sh
+python3 computations/bell_quaternion.py
+python3 -m unittest discover -s tests -p test_bell_quaternion.py
+PYTHONPATH=computations python3 - <<'PY'
+from bell_quaternion import discriminant
+print(discriminant(3))
+PY
+```
+
+四文字の積で一文字目を動かした後は始点を替える。
+二次形式の判別式を二つの三重点の有無とともに検算する。
+中心上で次元十六の可除代数が二次拡大の後で四元数代数の行列環になる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。

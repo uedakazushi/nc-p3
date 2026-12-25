@@ -1,0 +1,63 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{追加単純の中心と二色の四元数代数}
+\label{sec:bell-quaternion}
+
+$\Lambda$ の第一頂点の隅 $R=e_0\Lambda e_0$ を取る。
+長さの半分を次数とし、各色の文字数がともに偶数の部分を $H$ とする。
+同じ文字を第一頂点での値にも使って
+\[
+      S=\mathbb C[A,B,C,D],\quad
+      \tau(A,B,C,D)=(A,-B,C,-D),\quad Z=S^\tau
+\]
+と置く。$S$ は $H$ の中心に入る。
+以下、$A,B,C,D$ はいずれも新しい次数では一次である。
+
+\begin{lemma}[二次式の跡零部分]\label{lem:bell-quaternion}
+補題\ref{lem:bell-center}の第一行では
+\[
+ \begin{gathered}
+      P=uA+B,\quad Q=vC+D,\quad
+      I=2(1-u)ab-P,\quad J=2(1-v)cd-Q,\\
+      f=P^2+4(1-u)AB,\qquad g=Q^2+4(1-v)CD,\qquad h=PQ
+ \end{gathered}
+\]
+と置く。第二行では $u=2$ とし $P,I,f$ は同じ式、
+$J=cd,\ g=CD,\ h=0$ とする。このとき
+\[
+         H=S\langle I,J\rangle/(I^2-f,\ J^2-g,\ IJ+JI-2h)
+\]
+で、$1,I,J,JI$ が自由基底である。$\Delta=fg-h^2$ は
+第一行と第二行でそれぞれ
+\[
+ \begin{split}
+   &4(u-1)\big\{ CD(u^2A^2+B^2)-AB(v^2C^2+D^2)\big\},\\
+   &(4A^2+B^2)CD
+ \end{split}
+\]
+となる。
+\end{lemma}
+\begin{proof}
+$(ab)^2=(A+ab)(B+uab)$ から第一の平方を得る。
+第二の平方も同様である。逆順に掛けた二色の基底も使えるので
+定理\ref{thm:bell-center-finite}の証明で自由基底の主張が従う。
+
+混合積の計算を記す。$X$ の二次式 $p$ に対し、
+始点 $r$ で $pY$ の $Y$ を左へ移す二行二列を $N_r(p)$ とする。
+$T=T_r,\ T'=T_{1-r}$ とすれば、$p=a^2,ab,b^2$ の順に
+\[
+  M_0(T')M_0(T),\qquad M_1(T')M_0(T),\qquad M_1(T')M_1(T)
+\]
+である。$q=\sum_{i\le j}q_{ij}Y_iY_j$ に対して
+\[
+             p q=\sum_{i\le j,k,l}q_{ij}Y_kY_l
+              N_1\bigl(N_0(p)_{ik}\bigr)_{jl}
+\]
+となる。最初の一文字を動かした後で始点が変わることに注意する。
+$p=I,\ q=J$ を入れて整理すると第一行では
+$2(vC+D)(uA+B)-JI$、第二行では $-JI$ である。
+この積の検算を \path{computations/bell_quaternion.py} に置く。
+三つの関係で自由基底まで簡約できるから表示が得られる。
+行列式の二式は展開による。
+\end{proof}
+
+\input{../sections/bell_quaternion_center}
