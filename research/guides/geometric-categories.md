@@ -4487,6 +4487,24 @@ PY
 最初の組を固定して残りの二組を並べ替え、共線条件と二次曲線の除外を検査する。
 一斉置換と三方向の交換を除いて逆像を列挙する。
 
+### 三つの階数一の極限Prymの像の正規化
+
+[四基点の鉛筆](../../sections/plane_node_image.tex)、
+[共線条件の像の正規化](../../sections/plane_node_image_normal.tex) と
+[二つの許容な枝の横断](../../sections/plane_node_image_local.tex) を参照。
+
+```sh
+python3 computations/plane_node_image.py
+python3 -m unittest discover -s tests -p test_plane_node_image.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_image import cases, incidence
+print(incidence(*cases()[1]))
+PY
+```
+
+複比の鉛筆の基点と特異値を検算する。
+アフィン四点の相対置換の全てで共線条件を調べ、二枝の例の余法線を比較する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
