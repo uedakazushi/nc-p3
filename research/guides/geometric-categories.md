@@ -4542,6 +4542,25 @@ PY
 五点のうち四点と射影中心を通る二次曲線の接線を求める。
 五つの方向と五つの接線が同じ対合で交換されることを検算する。
 
+### 逆向きの二重被覆と次数四の力学系
+
+[五点で決まる逆向きの写像](../../sections/plane_node_dynamics.tex)、
+[力学系から圏に戻る](../../sections/plane_node_dynamics_category.tex) と
+[二重被覆の順序の交換](../../sections/plane_node_dynamics_switch.tex) を参照。
+
+```sh
+python3 computations/plane_node_dynamics.py
+python3 -m unittest discover -s tests -p test_plane_node_dynamics.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_dynamics import a, b, return_map
+print(return_map(a*b*(a-b)*(a-2*b)*(a-4*b)))
+PY
+```
+
+最初の対合を符号変更に取る。五点を切る二元五次式を
+`a D(a²,b²) - b N(a²,b²)` と分け、`[N:D]` を得る。
+二つの固定点因子の関係と、順序を交換したときの乗数の一致を確認する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
