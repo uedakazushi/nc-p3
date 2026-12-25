@@ -105,6 +105,10 @@ PY
 [幾何を固定した形式](../../sections/affine_gerbe_twists.tex) は位置 0 の標準対象の乗法群 gerbe によって分類される。
 ここで扱う形式は局所表示付きの圏のスタックである。
 
+[起点を忘れた圏の形式](../../sections/affine_shift.tex) は、整数の主束の上の標準対象の gerbe の変化が射影枠の類と合うとき、かつそのときに存在する。
+[普遍圏が降りる最小の移動](../../sections/affine_shift_universal.tex) は四段である。
+起点を四を法として残す被覆と、移動群そのものを四次巡回群に変える操作は区別する。
+
 ### 残余線型系を捨てた一次変形の復元
 
 [可換点の圏の接空間](../../sections/relative_periods.tex)、

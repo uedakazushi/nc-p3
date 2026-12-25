@@ -1,0 +1,69 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{起点を忘れた幾何上に圏が存在する条件}
+\label{sec:affine-shift}
+
+起点を $m$ だけ進めると新しい位置 $i$ は以前の位置 $i+m$ になる。
+この操作を $\rho^m$ と書く。$m\ge1$ とし、
+$\Delta_m=\sum_{i=0}^{m-1}\alpha_i$ を $\mathfrak I$ の上で取る。
+乗法群gerbeの同値類の群を $\operatorname{Ger}(T)$ と書く。
+以下の障害は定理\ref{thm:geometric-stack}の、四を法とする移動を整数へ
+持ち上げる障害とは別に、整数移動が既に与えられた段階で現れる。
+
+\begin{theorem}[整数の主束に沿う降下]\label{thm:affine-shift}
+局所Noether複素スキーム $S$ 上で整数の主束 $T\to S$ を取り、
+その正の生成元の作用を $h$ とする。
+$v:T\to\mathfrak I$ と、$h^*v$ を $\rho^m v$ と同定する同型を与える。
+これにより移動量 $m$ で貼る $\mathfrak U$ の対象を得る。
+$m=1$ を許せば $\mathfrak U$ の任意の対象をこの形で扱える。
+この幾何を固定した圏の形式が存在するための必要十分条件は
+\[
+       (1-h^*)g=v^*\Delta_m
+                \qquad\text{となる }g\in\operatorname{Ger}(T)
+                \text{ が存在すること}
+\]
+である。$g$ は $T$ 上で位置0の標準対象のgerbeの類である。
+解 $g$ を一つ固定すると、対応する形式の同値類には
+\[
+             \operatorname{Pic}(T)/(1-h^*)\operatorname{Pic}(T)
+\]
+が単純推移的に作用する。
+\end{theorem}
+\begin{proof}
+主束の記述は $\mathfrak U=[\mathfrak I/\underline{\mathbb Z}]$ による。
+$m>1$ では与えた主束から整数の $m$ 倍写像で誘導する主束を用いる。
+$T$ 上での形式 $\mathcal D$ は定理\ref{thm:affine-gerbe-twists}で
+$g$ を与えれば同値まで決まる。
+降下には、指定した幾何的同型の上で
+\[
+                       E:\mathcal D\longrightarrow h^*\mathcal D
+\]
+が位置 $m$ を位置0に送る必要がある。
+両側でこの位置のgerbeの類はそれぞれ
+$g-v^*\Delta_m,\ h^*g$ である。
+これは定理\ref{thm:affine-gerbe-origin}による。
+従って等式は必要であり、逆に等しければ
+位置 $m$ を起点とした定理\ref{thm:affine-gerbe-twists}により $E$ を作れる。
+
+ここで四段の合成に恒等条件は課さない。
+正の冪には $E$ とその引戻しを順次合成し、
+負の冪には随伴同値として選んだ逆を使う。
+合成の比較には隣接する逆の組を単位または余単位で消せばよい。
+二通りの消去が可能なとき、互いに離れていれば可換であり、
+重なるときは三角恒等式が一致を与える。
+これで全ての比較が整合的になり、圏のスタックを降下できる。
+逆に任意の降下データも生成元の同値とこの構成から戻る。
+実際、もとの合成の比較で各冪を反復合成に同定でき、
+その整合性が上の消去との両立を与える。
+
+$E$ の選択の差は $T$ の直線束による共通の捻りである。
+これは局所的には定理\ref{thm:affine-equivalence-frames}であり、
+固定幾何上の自己同値は直線束の捻りを与える関手で尽きる。
+実際、直線束の群oidからこの自己同値の群oidへの関手は局所同値で、
+双方とも降下が成り立つ。
+$\mathcal D$ の同定を直線束 $M$ だけ変えると、
+$E$ は $h^*M\otimes M^\vee$ だけ変わる。
+逆にこの変化と自然同型は全ての冪の比較へ延びる。
+従って同値類を取ると表示した商が得られる。
+\end{proof}
+
+\input{../sections/affine_shift_universal}
