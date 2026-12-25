@@ -3648,6 +3648,26 @@ PY
 五次式の比を微分した分子と、同じ値を取る条件との終結式を計算し、分子の平方を除く。
 法 71 で残る二十四次式は既約である。組の交換と二組内の互換の対から生成される群の位数と、二捩れの交点形式を確認する。
 
+### 種数十一の曲線の全ての正種数の商
+
+[八つの平面の Lie 環](../../sections/cubic_luroth_prym.tex) を用いて、
+[八次元 Prym のシンプレクティック群](../../sections/cubic_luroth_prym_monodromy.tex) を得る。
+[種数十一の Jacobian の自己準同型環](../../sections/cubic_luroth_prym_ring.tex) は非常に一般の場合に、五を法として等しい二整数の環である。
+[真の正種数の商](../../sections/cubic_luroth_prym_quotients.tex) は行先の同型を除いて一意であり、商を指定しなくても元の五次被覆が戻る。
+
+```sh
+python3 computations/cubic_luroth_prym.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_prym.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_prym import dimensions
+print(dimensions(8))
+PY
+```
+
+二を法として、二平面の交換と二つの互換の作用から恒等を引く。
+四百二十個の行列は百三十五次元を張る。補助平面を別々に取った括弧積により残る一次元が得られる。
+二を法とするのは、節点の局所モノドロミーから得る整な Lie 環の元に対してである。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
