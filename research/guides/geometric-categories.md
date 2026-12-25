@@ -3626,6 +3626,28 @@ PY
 四つの例で二元八次式の重複度を計算し、二を法とした対称行列の独立性を確かめる。
 自己準同型環と曲線間の準同型に関する結論は非常に一般の点で用いる。
 
+### 分岐ファイバーの残る三点と種数十一
+
+[五次被覆の引戻し](../../sections/cubic_luroth_residual.tex) を正規化する。
+分岐する各ファイバーの残る三点ずつが種数十一の超楕円曲線の分岐点を与え、種数三への射は不分岐である。
+[三種類の退化](../../sections/cubic_luroth_residual_loops.tex) から
+[各組内の置換の符号の積が正](../../sections/cubic_luroth_residual_group.tex) となることと群の尽性を得る。
+[八次元の Prym](../../sections/cubic_luroth_residual_prym.tex) は、種数三の Jacobian と五捩れで貼り合わさる。
+
+```sh
+python3 computations/cubic_luroth_residual.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_residual.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_residual import residual
+w, z = residual()
+print(w.as_expr())
+print(z.as_expr())
+PY
+```
+
+五次式の比を微分した分子と、同じ値を取る条件との終結式を計算し、分子の平方を除く。
+法 71 で残る二十四次式は既約である。組の交換と二組内の互換の対から生成される群の位数と、二捩れの交点形式を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
