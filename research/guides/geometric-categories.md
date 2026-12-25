@@ -3600,6 +3600,32 @@ PY
 三つの三点集合を取る 366101120 通りを 78 軌道に分け、法 17 の拡大体上で各代表を検査する。
 唯一の階数八の軌道は 56 通りで、他は全て階数九。標数零での階数は還元の階数以上となり、真の三組には上界八もある。
 
+### 三つの超楕円曲線と判別四次
+
+五次被覆から、双対な二元八次式の根、臨界点、分岐値のそれぞれを使って種数三の超楕円曲線を得る。
+[三つの対応の次数](../../sections/cubic_luroth_octics.tex) は 1、14、8400 である。
+[八点の置換](../../sections/cubic_luroth_octics_groups.tex) を分けると、臨界点と分岐値だけが連動する。
+この二曲線の Jacobian の二捩れは自然に同型である。一方、
+[三種の退化](../../sections/cubic_luroth_octics_isogeny.tex) によって、判別四次も含め
+[四つの有理モノドロミーの独立性](../../sections/cubic_luroth_octics_product.tex) を得る。
+[第一の曲線での圏の記述](../../sections/cubic_luroth_octics_marks.tex) では、商直線の四次微分を用いて中央側の微分を運ぶ。
+
+```sh
+python3 computations/cubic_luroth_octics.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_octics.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_octics import II, III, octics, connected
+from sympy import factor
+for f in (II, III):
+    print([factor(p) for p in octics(f)[1:]])
+print(connected(5, 8)//120)
+PY
+```
+
+一般の分岐値を持つ被覆の個数は、標準生成系を固定して互換の積を数える。
+四つの例で二元八次式の重複度を計算し、二を法とした対称行列の独立性を確かめる。
+自己準同型環と曲線間の準同型に関する結論は非常に一般の点で用いる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
