@@ -4055,6 +4055,27 @@ PY
 六次元のシンプレクティック空間の七元集合を全て取り、二元集合との包含を調べる。
 二つの六点組の例では線織を入れ替えて双方の鉛筆の特異値を比較する。
 
+### 平面四次の不分岐二重被覆の Prym 多様体
+
+[接触二次曲線の行列式](../../sections/plane_cayley_prym.tex) の
+六零点からなる二重被覆を [二次錐の線織](../../sections/plane_cayley_prym_ruling.tex) で
+ノルムのファイバー内に写す。
+[シータ因子の二重の零点](../../sections/plane_cayley_prym_theta.tex) と交点数から
+[主偏極付きの同型](../../sections/plane_cayley_prym_jacobian.tex) を得る。
+
+```sh
+python3 computations/plane_cayley_prym.py
+python3 -m unittest discover -s tests -p test_plane_cayley_prym.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_prym import model, smooth, A, B, C
+print(smooth(model(a=C, b=B, c=A)[0]))
+PY
+```
+
+対角行列の例で平面四次の滑らかさを有理数上の微分イデアルで調べる。
+行列式の六単根と階数の低下、二次曲面での線織交換を確認する。
+偏極の半分の整数性と制限の重複度は原稿で証明する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
