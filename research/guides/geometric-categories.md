@@ -2321,3 +2321,20 @@ PY
 ```
 
 最後は核の次元、射影の階数、双対側に引き戻した二次式の階数。階数だけでは射影が四、二次式が三という場合が残る。特異曲線での可逆性を使うのがこの場合である。
+
+### 楕円八次の分岐点から中心を作る
+
+束の滑らかな零曲線を取り、[次数四の直線束の乗法の核](../../sections/walsh_contact.tex) の行列式で曲線を含む四次曲面の網に直線を引く。[二つの楕円鉛筆](../../sections/walsh_contact_pencils.tex) と [矢の行列式](../../sections/walsh_contact_lines.tex) でその上の二重被覆を中心の直線切断と比較する。網の中で [射影して動かない四点](../../sections/walsh_contact_branch.tex) から、[交代形式と四次の分岐因子](../../sections/walsh_contact_global.tex) が復元される。
+
+```sh
+python3 computations/walsh_contact.py
+python3 -m unittest discover -s tests -p test_walsh_contact.py
+PYTHONPATH=computations python3 - <<'PY'
+import sympy as sp
+from walsh_contact import binary_discriminant
+v=sp.Matrix([[1,0],[0,1],[1,1],[1,-3]])
+print(binary_discriminant(v),binary_discriminant(v*sp.diag(2,1))//binary_discriminant(v))
+PY
+```
+
+最後の比は4096で、変数変換の行列式の十二乗。直線を与える束の行列式の次数が負二なので [次数二十四の判別式](../../sections/walsh_contact_discriminant.tex) が得られる。特異な零曲線はちょうどこの上にある。[偶接触を持つ射からの逆構成](../../sections/walsh_contact_inverse.tex) では、直線の一致を課すことで余分な射影中心の選択を除いている。

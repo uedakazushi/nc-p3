@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+一軸の圏は [二次曲面に偶接触する四次の射](../../sections/walsh_contact_inverse.tex) で分類できる。一般の極大平面の逆像が連結で、楕円八次の定める直線が分岐超平面による切り口に一致することを要する。[四分岐点から中心を復元](../../sections/walsh_contact_global.tex) し、[次数二十四の判別式](../../sections/walsh_contact_discriminant.tex) で全ての特異な零曲線を検出。
+
 [Walsh成分での軸の個数](../../sections/walsh_norm_axes.tex) は、中心の一次切断の積に関係がなければ零、階数五の二次関係なら一、階数三なら二。最後が反転成分との交叉。一軸では [矢の行列式からの射影](../../sections/walsh_norm_rank.tex) が全域で二重になり、その分岐は中心の底の双対である。
 
 四切断の束の[二平面から中心への射影](../../sections/walsh_projection_degree.tex)は、滑らかなPicard数2の四次曲面を一枚持つとき二重被覆である。二枚の交換は非退化交代形式による直交補である。
