@@ -5329,6 +5329,24 @@ PY
 四分岐値の像を順に無限遠点、零、一、複比に正規化する。四元群の各軌道と
 商写像のファイバーの一致を小さな素体で検算する。無限遠点や固定点も含む。
 
+### 二節点の七次の圏を半アーベル多様体から復元する
+
+[貼合せの三つの評価](../../sections/septic_two_torelli.tex)、
+[七複比の分離](../../sections/septic_two_torelli_example.tex)、
+[一般の十八類の識別](../../sections/septic_two_torelli_inverse.tex) を参照。
+
+```sh
+python3 computations/septic_two_torelli.py
+python3 -m unittest discover -s tests -p test_septic_two_torelli.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_torelli import seven
+print(len(set(seven())))
+PY
+```
+
+法 101 で分岐値、印の一意性、貼合せの三評価と行列式、七値の分離を確認する。
+微分は楕円曲線の方程式に沿って取る。標数零への持上げと開条件の証明は本文にある。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
