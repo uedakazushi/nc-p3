@@ -4661,6 +4661,24 @@ PY
 長さ四の二局所型を二組の二重点に分離したときの汎関数を計算し、
 固定直線と三重点の二つの母数が同じ弧から独立に指定できることを検算する。
 
+### 二つの商上の曲面と尖点の反標準曲線
+
+[四節点三次の商](../../sections/log_exchange.tex) の
+[重み一と三の吹上げ](../../sections/log_exchange_weight.tex) で
+[尖点曲線と三次接触](../../sections/log_exchange_cusp.tex) を比較する。
+
+```sh
+python3 computations/log_exchange.py
+python3 -m unittest discover -s tests -p test_log_exchange.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_exchange import curve, z, factor
+print(factor(curve().subs(z, 0)))
+PY
+```
+
+三次変換後の基本対称式を求め、消去で生じる直線を除いてから平方完成し、
+二次錐上の曲線の尖点と付着点における接触次数を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
