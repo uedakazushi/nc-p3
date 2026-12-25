@@ -134,7 +134,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [単連結曲面](../../sections/product_cubic_pencil.tex) の [鉛筆の節点](../../sections/product_cubic_pencil_cycles.tex) は 1464 個で、可換の場合に対をなす。
 [方向の生成](../../sections/product_cubic_transvections.tex) により [三捩れの群](../../sections/product_cubic_transvections_group.tex) は非可換では全シンプレクティック群、可換では正負二群の直積になる。
 [テータ因子](../../sections/product_cubic_theta.tex) と [Prym 多様体](../../sections/product_cubic_theta_prym.tex) を使い、各非零軌道に非有効な三乗根を得る。
-各圏で一般の切断の [有効な三乗根の一意性](../../sections/product_cubic_unique.tex) が従い、抽象曲線で転置を除いて復元できる。非可換の場合、[射影の二点の族](../../sections/product_cubic_pairs.tex) で [一方だけが同じ像を持つ対](../../sections/product_cubic_pairs_base.tex) を選べる。
+各圏で一般の切断の [有効な三乗根の一意性](../../sections/product_cubic_unique.tex) が従い、抽象曲線で転置を除いて復元できる。非可換の場合、[射影の二点の族](../../sections/product_cubic_pairs.tex) で [一方だけが同じ像を持つ対](../../sections/product_cubic_pairs_base.tex) を選べる。[割線からの射影](../../sections/product_cubic_secant.tex) と [二点の爆発](../../sections/product_cubic_secant_surface.tex) で、この対を通る切断でも三乗根の一意性が従う。
 
 ## 成分別の証明と交叉
 

@@ -1,31 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3151,
+  "mathematical_version": 3152,
   "organization_revision": 7,
-  "scope": "非可換の各圏で九式の曲面の二射影に一次元の二重点の族がある。第一の一般の対では両射影の微分が単射で、第二の各ファイバーは一点、第一は二点だけである。",
+  "scope": "一般の対の割線から射影しても曲面は像に双有理で、微分は有限個の例外を除いて単射。対を通る切断で三捩れの全シンプレクティック群と有効な三乗根の一意性が残る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "非可換の各圏で九式の曲面の二射影に一次元の二重点の族がある。第一の一般の対では両射影の微分が単射で、第二の各ファイバーは一点、第一は二点だけである。",
+    "note": "一般の対の割線から射影しても曲面は像に双有理で、微分は有限個の例外を除いて単射。対を通る切断で三捩れの全シンプレクティック群と有効な三乗根の一意性が残る。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/product_cubic_pairs.tex:prop:product-cubic-pairs",
-      "sections/product_cubic_pairs_base.tex:lem:product-cubic-pairs-base"
+      "sections/product_cubic_secant.tex:lem:product-cubic-secant",
+      "sections/product_cubic_secant_surface.tex:prop:product-cubic-secant-surface",
+      "sections/product_cubic_secant_surface.tex:cor:product-cubic-secant-monodromy"
     ],
-    "checked": "二点と方向の入射の次元、有限双有理射、正規曲面との交点数の矛盾、割線の二点での接平面と第三の点の排除を点検。",
-    "limits": "複素数上。可換の一類を除く各起点付きの圏で一般の九式と対。独立監査なし。"
+    "checked": "基点の外の独立な評価、二種類の階数低下の非交叉、爆発の例外曲線の法方向、鉛筆の特異値と階数九を点検。",
+    "limits": "複素数上。可換を除く各圏で一般の対とそれを通る一般の切断。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Independent evaluations in a fibre of the Segre projection, the class of the inverse image of the second Segre variety, adjunction on a hypersurface and the product normalization. No independent audit."
+      "Rank one matrices, the surface incidence over a general secant, separation by the last row and column, normal directions on the blowup and the nodal pencil argument. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -627,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of product_cubic_pairs, product_cubic_pairs_base.",
+    "scope": "Plan and integrated sectional checks of product_cubic_secant, product_cubic_secant_surface.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3125 (0d9c6c72), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7517 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8215,
-    "current_description": "既存8213件と証明資産を保持。主稿に一方の射影だけで一致する二点を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8218,
+    "current_description": "既存8215件と証明資産を保持。主稿に割線を通る切断の三乗根を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2884,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11370,
-      "edges": 34524,
+      "nodes": 11373,
+      "edges": 34532,
       "sizes": [
         912,
         1274,
@@ -2919,12 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "prop:product-cubic-pairs",
-        "lem:product-cubic-pairs-base"
+        "lem:product-cubic-secant",
+        "prop:product-cubic-secant-surface",
+        "cor:product-cubic-secant-monodromy"
       ],
       "sizes": [
-        1886,
-        1887
+        1,
+        1889,
+        1901
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2985,22 +2988,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3151,
+    "version": 3152,
     "results": [
       {
-        "command": "sections/product_cubic_pairs*.tex",
+        "command": "sections/product_cubic_secant*.tex",
         "result": "PASS",
-        "scope": "Checked the incidence dimension and dominance, rank of tangent maps, numerical contradiction to isolated failure of an embedding, endpoint transversality and exclusion of additional fibre points. No independent audit."
+        "scope": "Checked conditional independence at three points, intersection of the critical sets, separation off the secant, the derivative on the exceptional lines, the rank of the linear system and extension of the vanishing cycle argument. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 2 additional closures of sizes 1886, 1887 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 1, 1889, 1901 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 9 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 8-page integrated sections with 8 external labels and 7-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
