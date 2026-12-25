@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+反転成分の被約二次式商で、整な四次曲線の八点を[二点同時に移動](../../sections/octad_coupled.tex)できる。[位数六の全周期](../../sections/octad_coupled_period.tex)でも圏を分類し、二束を三周期ずらした二つの鉛筆が全被約ファイバーで同値な商を与える。
+
 [反転の反対階数6](../../sections/reflection_fivefold_category.tex) の全域は、滑らかな四次元二次曲面上に楕円四次の族を持つ有理五次元多様体で分類できる。[射影直線束の二分法](../../sections/reflection_fivefold_bundles.tex) が一軸の四次元モデルと反転の五次元モデルの滑らかな切断を区別する。[判別四次とGauss写像の平方根](../../sections/reflection_gauss_inverse.tex) なら三重点や二重曲線でも同じ条件で復元できる。[楕円四次の族の j 不変量の極](../../sections/reflection_line_j_inverse.tex) は判別四次を決め、三次錐と平面の場合にだけ非零二捩れの印が要る。[特異繊維の被約軌跡](../../sections/reflection_line_reduced_inverse.tex) に替えても、極の重複度と周囲の二次曲面まで復元できる。[二次曲線の選択](../../sections/reflection_family_components_mark.tex) で例外の印と純平方の被覆を幾何的に読む。[十節点配置の上の圏](../../sections/reflection_ten_conics_fibers.tex) は十四配置中十一で一意、二配置で一次元、一配置で四次元。
 
 [一軸の圏と有理四次元多様体の導来同値類](../../sections/walsh_fourfold_category.tex) は一対一に対応する。一般繊維の次数三のPicard曲線への交換は、特異繊維を含む [大域的な核](../../sections/walsh_fourfold_glue.tex) で実現できる。[導来同値な滑らかな射影多様体](../../sections/walsh_partners_number.tex) は最小周期2で一つ、4で二つ。[一般に後者](../../sections/walsh_partners_general.tex) となる。

@@ -2541,3 +2541,19 @@ PY
 ```
 
 既存の十四配置の表から直接、三つ組の交わりと交点行列を検算する。五面体では十点での四次式の偏微分を評価して階数30を確認する。一次元の二配置は同じ十点を持つ四次曲面の鉛筆を与える。
+
+### 八点の二点同時移動と位数六
+
+[定理](../../sections/octad_coupled.tex) は二点を結ぶ直線からの六点の射影が相異なり、二点に周期を足しても六点と衝突しないときに適用する。[逆向きで必要な全射](../../sections/octad_coupled_heart.tex) と [周期降下](../../sections/octad_coupled_period.tex) を参照。独立稿 [octads](../../papers/octads.tex) の末尾の二つの圏は同値になる。
+
+```sh
+python3 computations/octad_coupled.py
+python3 -m unittest discover -s tests -p test_octad_coupled.py
+python3 - <<'PY'
+from computations.octad_coupled import joined_planes, evaluation
+assert joined_planes(5) == 4
+print(evaluation(True, 5), evaluation(False, 5))
+PY
+```
+
+直交三根と十五分割、位数六の例外の行列式と階数は整数で検算する。貼合せと二余核は節点曲線の乗法群で位数六の例を素数1009で還元して検査する。一次から四次でそれぞれ (3,2,1,0), (2,3,2,0)。この標本から一般の消滅を推論しない。有限降下の元の証明書は [独立稿の計算](../octad_descent.py) にある。
