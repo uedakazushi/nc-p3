@@ -3513,6 +3513,26 @@ PY
 整数係数の例で、三つの微分への一次式の積九本と Jacobian 一本の行列式を 101 を法に補間する。
 次数は二十四で、微分と共通根を持たない。六つのチャートでも全空間の滑らかさを確認する。
 
+### 二つの線束からの逆構成
+
+[Clebsch 四次の中間の対](../../sections/cubic_luroth_polar_k3.tex) と
+[極三次式の一意性](../../sections/cubic_luroth_polar_k3_unique.tex) により、K3 曲面に二つの線束を与えれば五次被覆が戻る。
+[中央と七点の圏への往復](../../sections/cubic_luroth_polar_k3_inverse.tex) では、前者に滑らかなファイバーと許される微分、後者に八つの三次因子の一つを指定する。
+[二重平面の例外](../../sections/cubic_luroth_polar_k3_double.tex) は判別四次が滑らかでも起こり、五次被覆とある同型の一致因子が三倍となる。
+
+```sh
+python3 computations/cubic_luroth_polar_k3.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_polar_k3.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_polar_k3 import SPECIAL, clebsch, coincidence
+print(clebsch(SPECIAL))
+print(coincidence(SPECIAL, (0, 1, 0)).det())
+PY
+```
+
+二つの整数例で中間の対がともに階数五である。極四次に特異点 $[st]$ を課した例で一致因子の三倍条件を有理数上で解く。
+極と分岐の恒等式では八次式の係数も変数とする。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
