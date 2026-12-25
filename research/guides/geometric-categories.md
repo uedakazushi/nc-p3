@@ -539,6 +539,23 @@ print(sum(classes.values()), sum(n for (w, q), n in classes.items() if q))
 PY
 ```
 
+### 組分けを固定した安定対
+
+[二平面への退化](../../sections/negative_stable_grid.tex) と [安定性](../../sections/negative_stable_grid_pair.tex) で、追加点と分岐点が衝突しても同じ組分けを使える。[指定曲線の標準系](../../sections/negative_stable_grid_inverse.tex) から全六点を戻し、曲線の同型の延長も決める。六点に三重以上の点がなければ曲面対が得られる。[楕円域の圏](../../sections/negative_stable_grid_categories.tex) に戻すには追加二点と分岐四点がそれぞれ相異なることを課し、追加点の付け方と商直線の点を取る。
+
+```sh
+python3 computations/negative_stable_grid.py
+python3 -m unittest discover -s tests -p test_negative_stable_grid.py
+python3 - <<'PY'
+from computations.negative_stable_grid import verify
+counts=verify()
+assert sum(counts.values())==76
+print(sum(v for (n,planes),v in counts.items() if planes))
+PY
+```
+
+二次曲面の式での恒等式、二平面への制限、ラベル付きの重複の全型で対数標準性に用いた係数の和を調べる。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
