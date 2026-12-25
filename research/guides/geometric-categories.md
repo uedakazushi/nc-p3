@@ -4393,6 +4393,24 @@ PY
 一つの負切断のある表示を原点にする。各ファイバーの選択の変更を六桁の二進数で表す。
 負切断のある表示は変更が偶数のものに対応する。吹上げの交点格子で全組を検算する。
 
+### 一節点四次の二種類の印
+
+[三つのファイバー](../../sections/plane_node_markings.tex)、
+[六つの成分と一つの指定](../../sections/plane_node_markings_double.tex)、
+[もう一方の鉛筆](../../sections/plane_node_markings_pencils.tex) を参照。
+
+```sh
+python3 computations/plane_node_markings.py
+python3 -m unittest discover -s tests -p test_plane_node_markings.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_markings import cliques, pencils
+print(list(cliques(7, 0, 4)), pencils(7, 0))
+PY
+```
+
+各型の印から得る切断の組を、六対における選択が二箇所ずつ異なる全ての組と比較する。
+同時反転を除いた八十組と九十六組、もう一方の射影との対応を検算する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
