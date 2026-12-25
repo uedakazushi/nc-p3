@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+[二周期の鉛筆からの復元](../../sections/product_restriction.tex) によって、平面五次曲線上の線型系から二次曲線と二つの自己写像を読む。因子の一般の曲線を固定して得る平面七点の圏の像は [四次元で有理](../../sections/product_separation.tex)。そのうち [中央成分にも入る十五点](../../sections/product_fifteen.tex) は異なる圏を与え、全対称群で動く。
+
 七次と平面七点が共有する曲線の因子には [二つの次数五の自己写像と四次式](../../sections/product_conic.tex) による双有理表示がある。[二周期の十組](../../sections/product_cycles.tex) が平面切断とCoble曲面の十節点になり、[その鉛筆](../../sections/product_quintic.tex) が種数六の平面五次曲線を与える。
 
 [残余系を忘れる写像の比較表](../../sections/product_dimensions.tex) は、各成分の一般の圏一つを固定して切断を動かす場合の表である。K3の像は全て18次元で稠密、曲線の像は純平方、中央、Walsh、反転、負、反対型の二つで25次元で稠密。七次は [二つの平面を同定する24次元の因子](../../sections/product_plane_condition.tex) に稠密で、平面七点の一般の圏と [同じ曲線を持たせられる](../../sections/product_common.tex)。

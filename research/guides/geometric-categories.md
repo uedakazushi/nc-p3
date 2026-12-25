@@ -1499,6 +1499,29 @@ PY
 最初と最後は固定点の倍率が負一の条件と二つの五次式の終結式に独立に照合する。
 固定点が無限遠になるときの共通最高次係数は先に割る。
 
+## 平面五次曲線で二次曲線と平面七点の圏を読む
+
+[次数十の基点のない鉛筆](../../sections/product_inverse_pencil.tex) の評価核の双対を取り、一つ負に捻る。
+一つ負に捻った直線束に切断がなく、束の双対が直線上で切断を持つ条件に滑らかな二次曲線が含まれることが [認識条件](../../sections/product_restriction.tex) になる。
+二つのファイバーを指定すると、一般にはこの二次曲線の次数五の二つの自己写像が戻る。種数十一にはほかに五次元の係数を残す。
+[平面七点の圏への全補完](../../sections/product_lifts.tex) は四次元射影空間から二超平面を除いたもの。一般の五切断では圏同値で割っても [一般に一対一](../../sections/product_separation.tex)。
+[中央成分に入る十五点](../../sections/product_fifteen.tex) は五次曲線の平面切断と鉛筆の一ファイバーの和に線型同値で、一般には全て異なる圏を与える。
+
+```sh
+python3 computations/product_lifts.py
+python3 -m unittest discover -s tests -p test_product_lifts.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_lifts import central_matrix, minors, U
+import sympy as sp
+print([sp.Poly(f, *U).total_degree() for f in minors(central_matrix())])
+PY
+```
+
+最初の計算は不安定な直線を一つの座標開集合で求める。逆順にした開集合を加え、残りの一点では階数5である。
+次に前項の二つの切断と制限の核の三切断を発散零にし、六行五列の行列の五次の最大小行列式六つで中央の条件を課す。
+無限遠を除外し、有理数上で消去して五次曲線上の長さ15、被約な長さ15、鉛筆の座標の冪の階数15を得る。
+この標本の計算は、一般の圏が相異なることやモノドロミーの証明には使わない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
