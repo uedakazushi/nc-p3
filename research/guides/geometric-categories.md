@@ -212,6 +212,25 @@ PY
 次数 5 から 9 で組紐の手順と明示式も整数上で比較する。
 一般次数での証明は有限体での検算を使わない。
 
+### 偏極を指定しない二点の曲線
+
+[最小次数の楕円商](../../sections/relative_hurwitz.tex)、
+[一般の楕円鉛筆の復元](../../sections/relative_hurwitz_inverse.tex)、
+[反転成分の分類への応用](../../sections/relative_hurwitz_reflection.tex) を参照。
+
+```sh
+python3 computations/relative_hurwitz.py
+python3 -m unittest discover -s tests -p test_relative_hurwitz.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_hurwitz import invariants
+print(invariants(8))
+PY
+```
+
+種数、楕円商の次数、相対標準写像に使う束の階数と有理正規曲線の次数を表示する。
+割線曲面の自己同型の降下で使う Klein 四元群の射影中心化群も点検する。
+楕円曲線と鉛筆の両方を動かす一般性の下で、抽象曲線だけから圏の族を取り戻す。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
