@@ -288,6 +288,23 @@ PY
 切断を規格化すると残余線型系を持たない抽象変形の組から元の圏が決まる。
 形式逆写像と圏の像の条件は本文で確認する。例のグラフが AS 条件を満たすことは用いない。
 
+### 圏が自明な最大の閉部分
+
+[九つの直線の持上げ](../../sections/relative_fixed.tex) と
+[切断を動かしたときの自明化のイデアル](../../sections/relative_fixed_locus.tex) を参照。
+
+```sh
+python3 computations/relative_fixed.py
+python3 -m unittest discover -s tests -p test_relative_fixed.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_fixed import T, eye, obstruction
+print(obstruction(eye(2)).series(T, 0, 6))
+PY
+```
+
+Schur 補行列の対称部分を消して交代部分を測る。例は二次まで消え、三次に初めて非零になる。
+局所的な階数条件の計算であり、この特別な例自体を滑らかな K3 や圏の族に使う必要はない。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を

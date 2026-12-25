@@ -1,33 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3097,
+  "mathematical_version": 3098,
   "organization_revision": 7,
-  "scope": "可換点の圏のArtin変形を、規格化した切断の五枚のK3または三本の種数十一の曲線から復元。二束の持上げを指定せず、抽象変形の組の中で圏の像と同値条件を決定。",
+  "scope": "切断の持上げを任意に取っても、圏の変形が自明な最大の閉部分は五枚のK3または三本の曲線の交換が全て延びる条件で決まる。K3では各九本の直線で足りる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "可換点の圏のArtin変形を、規格化した切断の五枚のK3または三本の種数十一の曲線から復元。二束の持上げを指定せず、抽象変形の組の中で圏の像と同値条件を決定。",
+    "note": "切断の持上げを任意に取っても、圏の変形が自明な最大の閉部分は五枚のK3または三本の曲線の交換が全て延びる条件で決まる。K3では各九本の直線で足りる。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/relative_formal.tex:lem:relative-formal",
-      "sections/relative_formal_cuts.tex:lem:relative-formal-cuts",
-      "sections/relative_formal_inverse.tex:thm:relative-formal-inverse",
-      "sections/relative_formal_inverse.tex:cor:relative-formal-categories"
+      "sections/relative_fixed.tex:prop:relative-fixed",
+      "sections/relative_fixed_locus.tex:thm:relative-fixed-locus",
+      "sections/relative_fixed_locus.tex:cor:relative-fixed-coordinates"
     ],
-    "checked": "一辺の縮約による正規化と整数移動、二束の持上げの一意性、形式切片の同時の逆写像と圏の像を点検。",
-    "limits": "剰余体が複素数のArtin局所環。消去条件を課し、切断では特殊ファイバーを同定。高次での同値比較には切断の規格化を使う。独立監査なし。"
+    "checked": "二束の相対完全系、直線と階数二の持上げ、Schur補行列と交換、動く切断のイデアルと接錐を点検。",
+    "limits": "可換点で消去条件を満たすArtin変形と一般の組。自明性の判定は任意の持上げで有効。高次の二圏の比較では規格化を用いる。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Single edge torsor, signed cyclic slice, abelian deformation theorem, Petri rigidity and the anti-invariant simultaneous restriction isomorphism. No independent audit."
+      "Formal edge and cutting spaces, ten elliptic pencils, simultaneous period interpolation and tangent cone via the signed cyclic slice. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of relative_formal, relative_formal_cuts, relative_formal_inverse.",
+    "scope": "Plan and integrated sectional checks of relative_fixed, relative_fixed_locus.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3083 (e55603e5), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7446 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8079,
-    "current_description": "既存8075件と証明資産を保持。主稿に規格化した切断による圏の高次変形の復元を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8082,
+    "current_description": "既存8079件と証明資産を保持。主稿に圏の変形が自明な閉部分と直線の持上げを追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11234,
-      "edges": 34089,
+      "nodes": 11237,
+      "edges": 34100,
       "sizes": [
         912,
         1274,
@@ -2921,16 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:relative-formal",
-        "lem:relative-formal-cuts",
-        "thm:relative-formal-inverse",
-        "cor:relative-formal-categories"
+        "prop:relative-fixed",
+        "thm:relative-fixed-locus",
+        "cor:relative-fixed-coordinates"
       ],
       "sizes": [
-        1836,
-        1845,
-        1847,
-        1849
+        1861,
+        1864,
+        1865
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2991,27 +2988,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3097,
+    "version": 3098,
     "results": [
       {
-        "command": "python3 computations/relative_formal.py and tests/test_relative_formal.py",
+        "command": "python3 computations/relative_fixed.py and tests/test_relative_fixed.py",
         "result": "PASS",
-        "scope": "Verified all coordinate matrices of the frame differential and exact normalization of truncated power series through order five including recovery after changing the second frame."
+        "scope": "Verified the odd Schur obstruction symbolically on a transverse model, a first nonzero term of order three via a minor and a rank two case where the obstruction vanishes identically."
       },
       {
-        "command": "sections/relative_formal*.tex",
+        "command": "sections/relative_fixed*.tex",
         "result": "PASS",
-        "scope": "Reviewed formal normalization, residual group and shifts, uniqueness of line bundle lifts, the complete intersection reconstruction, tangent decomposition and the image of the AS locus without taking its reduction. No independent audit."
+        "scope": "Reviewed higher order lifting over small extensions, the ideal generated by any nine line conditions, recovery over moving cuts with nilpotent base and the distinction between fixed cuts and arbitrary cuts. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 1836, 1845, 1847, 1849 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 1861, 1864, 1865 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 7 external labels and 8-page extract with 10 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 11-page integrated sections with 12 external labels and 7-page extract with 7 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
