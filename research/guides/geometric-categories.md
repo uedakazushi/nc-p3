@@ -2338,3 +2338,18 @@ PY
 ```
 
 最後の比は4096で、変数変換の行列式の十二乗。直線を与える束の行列式の次数が負二なので [次数二十四の判別式](../../sections/walsh_contact_discriminant.tex) が得られる。特異な零曲線はちょうどこの上にある。[偶接触を持つ射からの逆構成](../../sections/walsh_contact_inverse.tex) では、直線の一致を課すことで余分な射影中心の選択を除いている。
+
+### 四次曲面上の六次曲線からBrauer類を復元する
+
+[等方二平面の一般の四次曲面](../../sections/walsh_sextic.tex) 上で、超平面と六、片方の楕円鉛筆と四で交わる [平方四の類](../../sections/walsh_sextic_pair.tex) は二つある。[二つの線型系の被覆](../../sections/walsh_sextic_branch.tex) で底の二次曲面を正規化すると [中心そのもの](../../sections/walsh_sextic_vertices.tex) になる。両方とも基点がなく、一般元は種数三である。[普遍直線束の障害](../../sections/walsh_sextic_brauer.tex) が求めるBrauer類で、もう一つの楕円鉛筆に替えると被覆変換で符号が変わる。
+
+```sh
+python3 computations/walsh_sextic.py
+python3 -m unittest discover -s tests -p test_walsh_sextic.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_sextic import C, F, H, inner, pencils
+print([[inner(H,a),inner(C,a),inner(F,a)] for a in pencils(C)+pencils(F)])
+PY
+```
+
+[楕円八次の相対Picard曲線](../../sections/walsh_sextic_torsor.tex) によって普遍束の障害の位数が四であることを示す。一般繊維の因子の次数は全空間の二つの超平面から読み取れる。指数四の一般商だけから位数四とは言えない。

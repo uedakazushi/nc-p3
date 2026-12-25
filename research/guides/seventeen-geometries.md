@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+一軸では四次K3曲面上の種数三・次数六の [二つの線型系が中心の二枚](../../sections/walsh_sextic_vertices.tex) であり、[普遍直線束の障害が中心のBrauer類](../../sections/walsh_sextic_brauer.tex) を与える。[位数四](../../sections/walsh_sextic_torsor.tex) は特異な中心を含めて成立する。
+
 一軸の圏は [二次曲面に偶接触する四次の射](../../sections/walsh_contact_inverse.tex) で分類できる。一般の極大平面の逆像が連結で、楕円八次の定める直線が分岐超平面による切り口に一致することを要する。[四分岐点から中心を復元](../../sections/walsh_contact_global.tex) し、[次数二十四の判別式](../../sections/walsh_contact_discriminant.tex) で全ての特異な零曲線を検出。
 
 [Walsh成分での軸の個数](../../sections/walsh_norm_axes.tex) は、中心の一次切断の積に関係がなければ零、階数五の二次関係なら一、階数三なら二。最後が反転成分との交叉。一軸では [矢の行列式からの射影](../../sections/walsh_norm_rank.tex) が全域で二重になり、その分岐は中心の底の双対である。
