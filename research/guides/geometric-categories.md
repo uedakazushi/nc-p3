@@ -2426,6 +2426,24 @@ PY
 加法公式からの二次式の導出と二回合成が各点の二倍写像となることを多項式恒等式で確認する。
 四回転が作用する場合は二つの自己準同型による逆像の共通部分を数え、巡回部分群と四回転による像の交わりと比較する。
 
+### 階数二の最大数の実現
+
+[二つの固定点対](../../sections/reflection_pair_sharp.tex)、
+[平行移動による二次曲線の対応](../../sections/reflection_pair_sharp_graph.tex)、
+[位数ごとの最大数](../../sections/reflection_pair_sharp_count.tex) を参照。
+
+```sh
+python3 computations/reflection_pair_sharp.py
+python3 -m unittest discover -s tests -p test_reflection_pair_sharp.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pair_sharp import order_four
+print(order_four())
+PY
+```
+
+二重次数 `(2,2)` の曲線の判別式を求め、四分の一回転のグラフを代入して例外条件を検算する。
+補助楕円曲線で位数四の点を一つ確認し、束の差の位数が二の場合も含めて束の選択を比べる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
