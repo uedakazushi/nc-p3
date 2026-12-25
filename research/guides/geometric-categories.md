@@ -2220,6 +2220,24 @@ PY
 Legendre 方程式で平行移動を零の上の二捩れ点、もう一つの印を一の上に取り、
 動点の第一座標を p とする。二つの因子の比と対合の作用を確認する。
 
+### 二つの対合の固定点に現れる残余対
+
+[鉛筆の母数直線の対合](../../sections/reflection_residual.tex) から
+[二つの特別な八点](../../sections/reflection_residual_fibers.tex) を求める。
+[二点の差の条件](../../sections/reflection_residual_compare.tex) なら全被約二次式商の圏の集合が一致する。
+
+```sh
+python3 computations/reflection_residual.py
+python3 -m unittest discover -s tests -p test_reflection_residual.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_residual import J, value, d
+print(value(J, d**2))
+PY
+```
+
+母数直線への射影作用、基点のある四つの鉛筆の交換を検査し、
+四捩れ点の平行移動による残余二点の座標を加法公式と照合する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
