@@ -823,6 +823,25 @@ print(gram((1, 1)).det())
 PY
 ```
 
+### 非被約なファイバーを含む相対変換
+
+[グラフのイデアルの降下](../../sections/negative_incidence_transform.tex) で、切断の障害そのものが核を捻る。二つの随伴を使って [相対対角の自己同値](../../sections/negative_incidence_transform_diagonal.tex) を証明し、[四つの種数一曲面から多角形の K3 の捻った導来圏への同値](../../sections/negative_incidence_transform_global.tex) を得る。例外の二重平面から来るものは種数五の Kummer 曲面の導来圏に同値である。
+
+次は随伴の三角恒等式を使った後の直和消去の形と、零切断を使った自己変換の数値作用を点検する。三乗では特異ファイバーの根の符号が変わる。層の降下と関手の同値は本文を参照する。
+
+```sh
+python3 computations/negative_incidence_transform.py
+python3 -m unittest discover -s tests -p test_negative_incidence_transform.py
+python3 - <<'PY'
+from computations.negative_incidence_transform import *
+A, B, line = actions()
+P = -A*line
+assert P**3 != twist(-6)
+assert P**6 == twist(-12)
+print((P**3)[4, 4])
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
