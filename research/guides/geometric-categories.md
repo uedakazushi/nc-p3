@@ -3689,6 +3689,28 @@ PY
 法 101 で商代数の乗法の跡から三行列を計算し、線型独立性、行列式の滑らかさと分岐値、微分の五方向の独立性を確認する。
 同じ四次式の中で二次曲線に制限して得る八次式は、五次の鉛筆の判別式の定数倍になる。
 
+### 偏極付き Prym の復元と同種性
+
+[二分岐値の衝突](../../sections/cubic_luroth_prym_torelli.tex) では、Prym の局所モノドロミーの対数の階数が二つの互換の一致を検出する。
+[どの二被覆も一つの円板で分離できる](../../sections/cubic_luroth_prym_torelli_braid.tex)。
+そのため [Prym 写像は像に双有理](../../sections/cubic_luroth_prym_torelli_hodge.tex) となり、非常に一般の点では同種性まで許しても五次被覆が戻る。
+[圏への対応](../../sections/cubic_luroth_prym_torelli_inverse.tex) には被覆から復元された印の選択を残す。
+
+```sh
+python3 computations/cubic_luroth_prym_torelli.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_prym_torelli.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_prym_torelli import graph, components
+from collections import Counter
+print(Counter(components(t, 0) for t in graph()[0]))
+PY
+```
+
+検算では星形の互換の列から出発し、組紐群を作用させて同時共役を除いた 8400 個の頂点を得る。
+隣り合う全ての分岐値の対の階数を読み、その後に七つの生成元による移動先の分類を加えていく。
+分類数は 30、237、1582、5387、8092、8386、8400 となる。
+本証明では円板を構成する木の議論を使うため、この数え上げの完了には依存しない。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
