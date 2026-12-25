@@ -420,6 +420,25 @@ PY
 最初の四回で残る二圏の条件を対称式に入れ、第五、第六の差を比較する。
 六回の結論は六つの四点が相異なり、各二対が調和配置を避ける開部分で使う。
 
+### 四楕円曲線の関係と一変数ごとの写像
+
+[座標ごとのベクトル場](../../sections/ore_powers.tex)、
+[共通の指数](../../sections/ore_powers_maps.tex)、
+[座標置換](../../sections/ore_powers_permute.tex) を参照。
+
+```sh
+python3 computations/ore_powers.py
+python3 -m unittest discover -s tests -p test_ore_powers.py
+PYTHONPATH=computations python3 - <<'PY'
+from ore_powers import jets, p
+print(jets().subs(p, 1).nullspace())
+PY
+```
+
+逆数にした四母数の超曲面の法線を計算し、冪の指数を変数にして偏微分を二階まで取る。
+二つの行列式の共通根と指数一での核を検査する。
+曲面の閉包の一点で二十四の置換を二次式の終結式に代入する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、

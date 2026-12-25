@@ -1,0 +1,66 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{四つの曲線の母数を別々に変える写像}
+\label{sec:ore-powers}
+
+四曲線から非零二捩れ点の指定と反復順を忘れ、さらに同種までしか
+見ないときに何が残るかを調べる。
+$x_i=1/w_i$ と置く。命題\ref{prop:ore-iterates-four}の式から、
+四つの母数の像の閉包は次の既約な超曲面 $D\subset\mathbb A^4$ である。
+\[
+ \begin{gathered}
+                  x=tR,\qquad R=(1,1+d,R_3,R_4)^{\mathsf t},\\
+ R_3=1+d\frac{1+d+2u}{(1-u)^2},\qquad
+ R_4=(1+d)\left(1+d\frac{d+4u}{(1-2u)^2}\right).
+ \end{gathered}
+\]
+ここで $t=1/w_1$ である。以下で扱う局所写像は
+一変数代数関数の正則な分枝である。
+
+\begin{lemma}[座標ごとのベクトル場]\label{lem:ore-powers}
+$D$ の一般点の近傍で
+$\sum_{i=1}^4 b_i(x_i)\partial_{x_i}$ が $D$ に接しているとする。
+各 $b_i$ が一変数の代数関数なら、共通の定数 $c$ で
+$b_i(x_i)=c x_i$ である。
+\end{lemma}
+\begin{proof}
+$R,R_d,R_u$ を列とする行列から第 $i$ 行を除いた小行列式に
+$(-1)^{i-1}$ を掛けたものを $N_i$ とする。接する条件は
+\[
+                        \sum_i N_i b_i(tR_i)=0
+\]
+である。一般の $d,u$ の小近傍で $t$ を零の近くまで解析接続し、
+各 $b_i$ を収束する Puiseux 級数で展開する。
+実際、各代数関数の分岐値と極は有限個なので、
+中心でこれらの逆像を避ける道を選び、近傍を縮めれば共通の道と
+零の近くの扇形を使える。
+従って各指数 $p$ で、定数 $c_i$ による
+\[
+                          \sum_i c_i N_i R_i^p=0
+\]
+を得る。冪の分枝の選び方は係数に吸収する。
+
+この等式の値と偏微分を
+$1,\partial_d,\partial_u,\partial_d^2,\partial_u^2$ の順に並べ、
+第 $i$ 列を $R_i^p$ で割る。この五行四列の行列は $d,u,p$ の有理式となる。
+非零の係数関係があれば全ての四次小行列式は恒等的に零である。
+そこで $(d,u)=(1,0)$ に代入してよい。
+この点で $R=(1,2,3,4)^{\mathsf t}$、$N=(0,-12,16,-6)^{\mathsf t}$ であり、
+行番号を一から数えて、二つの小行列式は
+\[
+ \begin{aligned}
+  M_{1234}&=1536(p-1)(3p-4)^2,\\
+  M_{1345}&=-2048(p-1)(108p^3+261p^2-1659p+1438).
+ \end{aligned}
+\]
+計算は、例えば二階の行なら
+$N_{i,uu}+2pN_{i,u}R_{i,u}/R_i+
+pN_i R_{i,uu}/R_i+p(p-1)N_i(R_{i,u}/R_i)^2$
+を用いる。従って $p=1$ のみである。
+そのとき初めの三行三列の行列式は $1536$ であり、
+$\sum N_i R_i=0$ だから係数は全て等しい。
+この差商と微分の検算は \texttt{computations/ore\_powers.py} にある。
+級数と解析接続の一意性により主張を得る。
+\end{proof}
+
+\input{../sections/ore_powers_maps}
+\input{../sections/ore_powers_permute}
