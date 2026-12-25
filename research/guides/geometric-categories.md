@@ -3971,6 +3971,27 @@ PY
 三点を規格化して二つの行列式恒等式を一般係数で調べる。
 補間の式を照合し、法 101 の五尖点の例で両線織から同じ五係数を回収する。
 
+### 三交点の対称性と標準二形式
+
+[三交点の任意の二つから二次曲面上の六点を得る](../../sections/plane_cayley_triple.tex)。
+[十五平面と二次方程式による開条件](../../sections/plane_cayley_triple_open.tex) で、
+[三つの余接束の標準二形式の和が零](../../sections/plane_cayley_triple_forms.tex) となり、
+[各六点組を固定する三次元の族は全てラグランジュ](../../sections/plane_cayley_triple_leaves.tex) となる。
+
+```sh
+python3 computations/plane_cayley_triple.py
+python3 -m unittest discover -s tests -p test_plane_cayley_triple.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_triple import triple, form
+x, y, z = triple()
+print(z[0])
+print(form(x,y)+form(y,z)+form(z,x))
+PY
+```
+
+二つの数値例で六変数全ての微分を取り、三つの交代行列が階数六で和が零になることを確かめる。
+第三交点の計算で割線が三次に含まれる例と、第三交点が六点相異なる開集合を外れる例も検査する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
