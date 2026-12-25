@@ -4448,6 +4448,25 @@ PY
 基本対称式で表した残りの対合が五座標のうち三座標の符号を変えることを検算する。
 六文字の隣接互換と一対の符号交換で二種類の印の積に作用させ、全軌道を数える。
 
+### 一節点の七つのシータ曲線の安定極限
+
+[七点を射影する六方向](../../sections/plane_node_prym.tex)、
+[階数一の拡大とアフィン四点](../../sections/plane_node_prym_recovery.tex)、
+[滑らかな曲線と対合](../../sections/plane_node_prym_choices.tex) を参照。
+
+```sh
+python3 computations/plane_node_prym.py
+python3 -m unittest discover -s tests -p test_plane_node_prym.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_prym import double, tangent, profile
+print(profile(double, tangent))
+PY
+```
+
+共線三点を持つ七点と、指定された接線を持つ長さ二の点を含む例で、
+長さ六の全ての二次曲線条件と射影の重複を計算する。
+長さ二の台と他の一点を結ぶ直線へ接線を変更したときの差も比べる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
