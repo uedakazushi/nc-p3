@@ -807,6 +807,22 @@ PY
 
 二重被覆の式、格子基底での作用、固定点数、多重切断と切断条件、二つの根格子と判別式を検算する。
 
+### 切断の障害を表す二捩れ
+
+[巡回被覆からの降下](../../sections/negative_incidence_brauer.tex) で、Jacobian の作用を保つ四つの主等質空間を得る。[一般ファイバーからの延長](../../sections/negative_incidence_brauer_extension.tex) でこれが多角形の K3 曲面の二捩れ Brauer 群全体を尽くす。例外二重平面は [すべての自己同型が固定する唯一の非零類](../../sections/negative_incidence_brauer_lattice.tex) となる。
+次は降下、共役、正方格子の向きを保つ等長群と指標の核を調べる。延長と端写像の同型は本文で証明する。
+
+```sh
+python3 computations/negative_incidence_brauer.py
+python3 -m unittest discover -s tests -p test_negative_incidence_brauer.py
+python3 - <<'PY'
+from computations.negative_incidence_brauer import *
+assert orbit((1, 1)) == {(1, 1)}
+assert [gram(v).det() for v in characters()] == [4, 16, 16, 16]
+print(gram((1, 1)).det())
+PY
+```
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
