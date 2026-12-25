@@ -142,7 +142,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [割線からの射影](../../sections/product_cubic_secant.tex) と [二点の爆発](../../sections/product_cubic_secant_surface.tex) で、この対を通る切断でも三乗根の一意性が従う。
 [他の割線](../../sections/product_cubic_one_node.tex) を排除し、[一つの節点](../../sections/product_cubic_one_node_order.tex) で二つの束の順序を指定できる。
 可換の場合には [交換対合で対応する二つの節点](../../sections/product_cubic_exchange.tex) を持たせられる。
-[一節点の族](../../sections/product_cubic_divisor.tex) は [相対 Cartier 因子](../../sections/product_cubic_divisor_scheme.tex) で、起点付きの圏の上で滑らかである。[種数 181 の曲線または主偏極 Jacobi 多様体の閉部分](../../sections/product_cubic_classes.tex) が全十七成分の共変同値類を分類する。
+[一節点の族](../../sections/product_cubic_divisor.tex) は [相対 Cartier 因子](../../sections/product_cubic_divisor_scheme.tex) で、起点付きの圏の上で滑らかである。[種数 181 の曲線または主偏極 Jacobi 多様体の閉部分](../../sections/product_cubic_classes.tex) が全十七成分の共変同値類を分類する。[一次関係の変形](../../sections/product_cubic_stack.tex) と [三乗根の延長](../../sections/product_cubic_stack_limit.tex) で、二束の順序が局所閉部分上のエタール二重被覆となる。
 
 ## 成分別の証明と交叉
 
