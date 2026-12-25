@@ -5203,6 +5203,24 @@ PY
 `y²=x³+ax²+bx` の `(0,0)` による商を代入し、座標 `z=a²/b` での変換 `4z/(z-4)` を調べる。
 対角で自己同型の符号を除き、非零二捩れ点を固定する同型の個数を比較する。
 
+### 四本の切断から作る七次の二節点
+
+[十六本の分岐と平方根](../../sections/septic_two_reverse.tex)、
+[楕円K3曲面と偏極曲面の往復](../../sections/septic_two_reverse_polarization.tex)、
+[一ファイバーと二組の点](../../sections/septic_two_reverse_category.tex) を参照。
+
+```sh
+python3 computations/septic_two_reverse.py
+python3 -m unittest discover -s tests -p test_septic_two_reverse.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_reverse import support
+print(support(5, False), support(5, True))
+PY
+```
+
+切断とファイバー成分の交叉を組み、切断が通らない成分と四本の切断を抜き出す。
+二元関係の長さの制約と重みの合計、二重被覆の縮約による自己交叉の変化を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
