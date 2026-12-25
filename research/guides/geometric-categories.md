@@ -3401,6 +3401,52 @@ PY
 核の次元二を例で確認し、極大小行列式と偏微分を記号計算する。
 判別四次、無限遠の三次、二元八次式には 101 を法に各射影チャートの特異点の不在を検査する。
 
+### 同じ偶シータ標数を与える完全五辺形
+
+[二元八次式の双対性](../../sections/cubic_luroth.tex) で基点自由な二元五次式の鉛筆を作り、射影直線から射影直線への五次被覆 $h$ を取る。
+[同じファイバーに含まれる長さ二の因子の四次曲線](../../sections/cubic_luroth_trace.tex) が判別四次になる。
+一つのファイバーで二点が分岐するか、四以上の分岐指数が現れると特異になる。
+一つの三重分岐だけならその点で滑らかである。
+
+- [十頂点の和から得る偶シータ標数](../../sections/cubic_luroth_pentalateral.tex) は、Cayley 八点の網から定まる標数と同じである。
+- [四次曲線と偶シータ標数の組から五次被覆を復元](../../sections/cubic_luroth_theta.tex) できる。同じ標数を与える五辺形は全て同じ二次曲線に外接し、$h$ の不分岐ファイバーをちょうど一度ずつ使う。
+
+```sh
+python3 computations/cubic_luroth.py
+python3 -m unittest discover -s tests -p test_cubic_luroth.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth import F, pencil, inverse, trace_example
+print(inverse(*pencil(F)))
+print(trace_example())
+PY
+```
+
+五次式の鉛筆から戻る原始整数係数の八次式には全体の符号の自由度がある。例では網の行列式と五次被覆の二点の式の比は $1/119$ になる。
+三重分岐、四重分岐、二つの二重分岐を持つファイバーも別に調べる。
+
+### 同じ偶シータ標数を与える完全五辺形
+
+[二元八次式の双対性](../../sections/cubic_luroth.tex) で基点自由な二元五次式の鉛筆を作り、射影直線から射影直線への五次被覆 $h$ を取る。
+[同じファイバーに含まれる長さ二の因子の四次曲線](../../sections/cubic_luroth_trace.tex) が判別四次になる。
+一つのファイバーで二点が分岐するか、四以上の分岐指数が現れると特異になる。
+一つの三重分岐だけならその点で滑らかである。
+
+- [十頂点の和から得る偶シータ標数](../../sections/cubic_luroth_pentalateral.tex) は、Cayley 八点の網から定まる標数と同じである。
+- [四次曲線と偶シータ標数の組から五次被覆を復元](../../sections/cubic_luroth_theta.tex) できる。同じ標数を与える五辺形は全て同じ二次曲線に外接し、$h$ の不分岐ファイバーをちょうど一度ずつ使う。
+
+```sh
+python3 computations/cubic_luroth.py
+python3 -m unittest discover -s tests -p test_cubic_luroth.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth import F, pencil, inverse, trace_example
+print(inverse(*pencil(F)))
+print(trace_example())
+PY
+```
+
+例では網の行列式と五次被覆の二点の式の比は $1/119$ になる。
+三重分岐、四重分岐、二つの二重分岐を持つファイバーも別に調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
