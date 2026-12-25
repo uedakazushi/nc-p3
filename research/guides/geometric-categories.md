@@ -3730,6 +3730,27 @@ PY
 法 71 の二十四次拡大で、三点集合の 78 軌道と五点集合の 880 軌道を一代表ずつ調べる。
 幾何的モノドロミーの各軌道に対応する被覆の既約性を使う。これは還元に使った一つの整数例の全選択での階数の主張までは含まない。
 
+### 正二十面体の射影モノドロミーと最大部分直線束
+
+[五文字の作用からの二つの束](../../sections/cubic_luroth_icosahedral.tex) は超楕円対合で交換される。
+[射影表現からの逆構成](../../sections/cubic_luroth_icosahedral_inverse.tex) により、種数三の超楕円曲線上の行列式自明な階数二安定束を、
+射影表現の核が対合で保たれ、交代群に外部自己同型を誘導する条件の下で使える。
+二捩れ線束を掛ける操作と曲線同型を許す。
+[最大次数の部分直線束](../../sections/cubic_luroth_icosahedral_lines.tex) は跡の網の基点であり、
+[別の七点成分の圏](../../sections/cubic_luroth_icosahedral_categories.tex) を与える。
+
+```sh
+python3 computations/cubic_luroth_icosahedral.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_icosahedral.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_icosahedral import klein, fixed
+print(sorted(fixed(k) for k in klein()))
+PY
+```
+
+五つの Sylow 部分群への共役作用、二つの五巡回の共役類、持上げの符号から得る六十四の指標と、跡の網での交代行列の非退化性を確認する。
+網の相違は偶シータ標数を含めたものである。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
