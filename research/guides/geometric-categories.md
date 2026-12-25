@@ -731,6 +731,22 @@ PY
 
 標準形式の符号、四点の同時表示、反不変部分のイデアルの二乗、捩れを除いたチャートを確認する。
 
+### 多角形での追加二点の極限
+
+[薄色の部分和](../../sections/negative_cusp_marks.tex) の零点で、[二角形の二斜率](../../sections/negative_cusp_marks_mixed.tex) と [安定な多角形の調和な四点](../../sections/negative_cusp_marks_separate.tex) から追加点を読み戻す。ここでは境界の関数体で比較する。
+
+```sh
+python3 computations/negative_cusp_marks.py
+python3 -m unittest discover -s tests -p test_negative_cusp_marks.py
+python3 - <<'PY'
+import sympy as s
+from computations.negative_cusp_marks import project, T
+print([s.degree(g,T) for g in project()])
+PY
+```
+
+二つの固有空間への射影、Tate 座標の二つの極限、斜率と追加点の変換、対角と禁止式の対応を確認する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
