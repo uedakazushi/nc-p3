@@ -652,6 +652,22 @@ PY
 
 二つの射影直線の切断の同時合流、有限零点と吹上げの方向の等式、二重二次曲線の母数からの逆を検算する。判定は四分岐点が安定化後に相異なる範囲で閉代表を読むもの。
 
+### 周期一の分岐値の二重被覆
+
+[反標準切断の判別式](../../sections/negative_period_cover.tex) から余分な因子を除き、[複比の平方根](../../sections/negative_period_cover_normal.tex) で正規化する。四本の曲線上では [横断型 A1 の解消](../../sections/negative_period_cover_resolution.tex) が得られる。[商での有理性](../../sections/negative_period_cover_category.tex) と、[良い還元で周期一を保つ弧の全閉代表](../../sections/negative_period_cover_limits.tex) を求めた。
+
+```sh
+python3 computations/negative_period_cover.py
+python3 -m unittest discover -s tests -p test_negative_period_cover.py
+python3 - <<'PY'
+from computations.negative_period_cover import table
+assert [r[2] for r in table()]==[1,0,2]
+print(len(list(table())))
+PY
+```
+
+三つの分離で判別式の余分な因子の次数と二重被覆の判別因子の位数を分けて出力する。解消の二チャートと二組交換の不変式も検算する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
