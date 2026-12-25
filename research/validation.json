@@ -1,35 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 2884,
+  "mathematical_version": 2885,
   "organization_revision": 7,
-  "scope": "反転の反対階数6で楕円四次の族のj不変量の極因子から、二族を指定せず行列式四次を復元。接線と二重曲線の余法線、双対次数の制約を使い、必要なときだけ二捩れの印を加えて圏と一対一に対応。",
+  "scope": "反転の反対階数6で、特異繊維の被約軌跡を抽象三次元多様体として復元データに採用。Picard群で周囲の二次曲面を、余法線の旗と錐の配置で極の重複度を戻し、必要な場合の二捩れを除いて圏を復元。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "反転の反対階数6で楕円四次の族のj不変量の極因子から、二族を指定せず行列式四次を復元。接線と二重曲線の余法線、双対次数の制約を使い、必要なときだけ二捩れの印を加えて圏と一対一に対応。",
+    "note": "反転の反対階数6で、特異繊維の被約軌跡を抽象三次元多様体として復元データに採用。Picard群で周囲の二次曲面を、余法線の旗と錐の配置で極の重複度を戻し、必要な場合の二捩れを除いて圏を復元。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/reflection_line_j.tex:lem:reflection-line-j",
-      "sections/reflection_line_j_contact.tex:lem:reflection-line-j-contact",
-      "sections/reflection_line_j_divisor.tex:prop:reflection-line-j-divisor",
-      "sections/reflection_line_j_planes.tex:lem:reflection-line-j-planes",
-      "sections/reflection_line_j_dual.tex:prop:reflection-line-j-dual",
-      "sections/reflection_line_j_inverse.tex:thm:reflection-line-j-inverse"
+      "sections/reflection_line_reduced.tex:lem:reflection-line-reduced",
+      "sections/reflection_line_reduced_cone.tex:lem:reflection-line-reduced-cone",
+      "sections/reflection_line_reduced_conic.tex:lem:reflection-line-reduced-conic",
+      "sections/reflection_line_reduced_dual.tex:thm:reflection-line-reduced-dual",
+      "sections/reflection_line_reduced_inverse.tex:cor:reflection-line-reduced-inverse"
     ],
-    "checked": "線織の二重被覆、余法線の旗、一般接触と二枝での消滅の位数、平面の回収、平方根を使う双対次数と逆向きの接線の判定を点検。",
-    "limits": "反転の反対階数6の全域。極因子の重複度を使用。平面と滑らかな三次曲線の錐の場合には既存の非零二捩れの例外を保つ。"
+    "checked": "完全交叉と余次元1の重複度、アフィン補集合と指数列、一般の接触平面の三重接触、三次錐の双対次数、二重曲線の二次曲線と二直線の配置を点検。",
+    "limits": "反転の反対階数6。特異繊維の被約軌跡だけを使えば周囲と極は戻る。平面と滑らかな三次曲線の錐の場合には非零二捩れの印が残る。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Legendre double cover, pencil trick, projective biduality via the differential in characteristic zero, intersection numbers on a resolution, and the earlier determinant classification. No independent audit or novelty claim."
+      "Poincare duality, Morse theory for a smooth affine complement, the exponential sequence and projective analytic comparison, osculating planes, dual curves and complete intersections. No independent audit or novelty claim."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -631,15 +630,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and sections on reconstruction from the poles of the generic j invariant on the quadric of lines, including changes of orientation.",
+    "scope": "Plan and sections on the abstract reduced singular-fiber locus and intrinsic recovery of pole multiplicities.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2873 (28b12ee6), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6962 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7312,
-    "current_description": "既存7306件と証明資産を保持。極因子の余法線と双対次数、反転の圏への逆構成を記載。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7317,
+    "current_description": "既存7312件と証明資産を保持。特異繊維の被約軌跡の埋込みと極の復元、圏との往復を記載。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2888,8 +2887,8 @@
       ]
     },
     "after": {
-      "nodes": 10467,
-      "edges": 31902,
+      "nodes": 10472,
+      "edges": 31913,
       "sizes": [
         912,
         1274,
@@ -2923,20 +2922,18 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:reflection-line-j",
-        "lem:reflection-line-j-contact",
-        "prop:reflection-line-j-divisor",
-        "lem:reflection-line-j-planes",
-        "prop:reflection-line-j-dual",
-        "thm:reflection-line-j-inverse"
+        "lem:reflection-line-reduced",
+        "lem:reflection-line-reduced-cone",
+        "lem:reflection-line-reduced-conic",
+        "thm:reflection-line-reduced-dual",
+        "cor:reflection-line-reduced-inverse"
       ],
       "sizes": [
-        1767,
+        1770,
+        4,
         1,
-        1769,
-        2,
-        1773,
-        1885
+        1777,
+        1890
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2997,27 +2994,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2884,
+    "version": 2885,
     "results": [
       {
-        "command": "python3 computations/reflection_line_j.py and tests/test_reflection_line_j.py",
+        "command": "python3 computations/reflection_line_reduced.py and tests/test_reflection_line_reduced.py",
         "result": "PASS",
-        "scope": "Checked binary quartic invariants in the Legendre chart, discriminant orders at contact and crossing, weights under a basis change, and the tetrahedral duality with symbolic coordinates."
+        "scope": "Checked the triple-contact cusp, two lines of the dual configuration, the Hilbert polynomials of complete intersections of types (2,d) and their degree one and two pieces."
       },
       {
-        "command": "sections/reflection_line_j*.tex",
+        "command": "sections/reflection_line_reduced*.tex",
         "result": "PASS",
-        "scope": "Reviewed the conormal calculation, the generality of the single contact, the two generic pole orders, reconstruction of planes, the dual degree and the intrinsic incidence test. External labels in extracts supply numbers without hyperlink targets. No independent audit."
+        "scope": "Reviewed the scheme of singular fibers with reduced structure, recovery using the cohomology of the affine complement, osculating planes, exclusion of dual exchanges by conic incidence, and the inverse criterion. External labels in extracts supply numbers without hyperlink targets. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 6 additional closures of sizes 1767, 1, 1769, 2, 1773, 1885 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 5 additional closures of sizes 1770, 4, 1, 1777, 1890 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 22-page integrated sections with 18 external labels and 9-page extract with 7 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 24-page integrated sections with 19 external labels and 8-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

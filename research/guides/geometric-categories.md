@@ -2496,3 +2496,18 @@ PY
 ```
 
 二根が一般の接触で合流する場合と交叉する二枝に対応する場合を比べる。四面体の六つの稜の条件は一つの座標図では一つが単元となり、残る五つが二乗で現れる。双対図でも不変量は一致する。
+
+### 特異繊維のある被約三次元多様体
+
+[特異繊維の軌跡と埋込みの一意性](../../sections/reflection_line_reduced.tex) は型 (2,d) の完全交叉で d が6以上であることを使う。極の重複度を忘れると、直線の空間の双対により接線の因子が二重曲線に交わる直線の因子に移る可能性がある。[双対曲線と錐](../../sections/reflection_line_reduced_cone.tex) で残る候補を [二次曲線と二直線](../../sections/reflection_line_reduced_conic.tex) で除く。[二族の交換](../../sections/reflection_line_reduced_dual.tex) は四平面の場合だけで、[抽象スキームと必要な印](../../sections/reflection_line_reduced_inverse.tex) から圏が戻る。
+
+```sh
+python3 computations/reflection_line_reduced.py
+python3 -m unittest discover -s tests -p test_reflection_line_reduced.py
+python3 - <<'PY'
+from computations.reflection_line_reduced import polynomial
+print(polynomial(6),polynomial(12))
+PY
+```
+
+接触平面での三重接触による尖点、二次錐の双対二次曲線と二直線の張る平面、一次式・二次式の次元とHilbert多項式を検算する。
