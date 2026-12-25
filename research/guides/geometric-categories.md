@@ -4505,6 +4505,25 @@ PY
 複比の鉛筆の基点と特異値を検算する。
 アフィン四点の相対置換の全てで共線条件を調べ、二枝の例の余法線を比較する。
 
+### 三つの半アーベル曲面の積の同種類
+
+[局所双正則写像の射影性](../../sections/plane_node_isogeny.tex)、
+[同種対応と四基点](../../sections/plane_node_isogeny_single.tex)、
+[積の同種類からの復元](../../sections/plane_node_isogeny_product.tex) を参照。
+
+```sh
+python3 computations/plane_node_isogeny.py
+python3 -m unittest discover -s tests -p test_plane_node_isogeny.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_isogeny import mixed
+print(mixed())
+PY
+```
+
+直線の像の速度と加速度の比例式を係数比較し、混合偏微分から
+射影変換の分母を与える一次式の可積分条件を確認する。
+積と同種対応の議論は本文の証明を使う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
