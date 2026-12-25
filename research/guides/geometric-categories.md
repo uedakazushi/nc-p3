@@ -4715,6 +4715,26 @@ PY
 有理性を与える切断、接線の三次式、四角形の向かいの成分での補正、
 指定点の高さと半分を加えた格子の判別式を検算する。
 
+### Poncelet の二次曲線対と七点の圏
+
+[順序付きの三つの特異元を持つ鉛筆](../../sections/harmonic_poncelet.tex)
+から元の圏が戻る。[接線と弦の二つの対合](../../sections/harmonic_poncelet_translation.tex) と
+[六角形と特異な二次曲線](../../sections/harmonic_poncelet_boundary.tex) を参照。
+
+```sh
+python3 computations/harmonic_poncelet.py
+python3 -m unittest discover -s tests -p test_harmonic_poncelet.py
+PYTHONPATH=computations python3 - <<'PY'
+from harmonic_poncelet import step, h
+for i in range(1, 7):
+    print(i, step().subs(h, -3)**i)
+PY
+```
+
+巡回基底での二次曲線の行列式と特異元の階数を確認する。
+接する場合には外側を `2xy+z²=0` とし、点 `[-r²/2:1:r]` と同様に定めた
+もう一点を結ぶ弦が内側に接する条件を双対二次式で調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
