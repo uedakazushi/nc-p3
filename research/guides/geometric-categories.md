@@ -2387,6 +2387,27 @@ PY
 定数の根二十六本の各鏡映を全百二十六根に施し、二点の交換または四点の移動と一致することを検算する。
 束と核の二捩れの値は形式的に独立な二変数で比較する。
 
+### 二つのKummer座標、根と重み
+
+[根と重みの分布](../../sections/reflection_pair_kummer.tex)、
+[直線上の対合](../../sections/reflection_pair_kummer_necessary.tex)、
+[逆構成と反例](../../sections/reflection_pair_kummer_plane.tex) を参照。
+楕円曲線、束の差、核と束の二捩れの像を同定した後の判定である。
+
+```sh
+python3 computations/reflection_pair_kummer.py
+python3 -m unittest discover -s tests -p test_reflection_pair_kummer.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pair_kummer import Pair
+model = Pair(8, 0, 1)
+print(model.plane(1, 34), model.plane(33, 34))
+PY
+```
+
+八捩れの格子で点 `(i,j)` は `8*i+j` とする。`Pair(8,0,1)` は核の像が零で束の印が `(0,4)` の場合。
+根と重みの多重集合による分類と平面上の同一視を、全非順序対で両方向に比較する。
+重みを省いたときに失う二つの区別も数える。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。

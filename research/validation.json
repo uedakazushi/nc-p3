@@ -1,32 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3024,
+  "mathematical_version": 3025,
   "organization_revision": 7,
-  "scope": "反転の階数二で曲面の圏を非可算個共有する条件を決定。対合の変更は一つの二捩れ移動まで。集合の差は各側高々一類、無限位数で一意。",
+  "scope": "反転の階数二で個々の八点の周期軌道をKummer直線の対で判定。一本の直線上の対合を除き射影平面の点が戻る。根の多重集合で失う区別を五十六の重みで回復。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "反転の階数二で曲面の圏を非可算個共有する条件を決定。対合の変更は一つの二捩れ移動まで。集合の差は各側高々一類、無限位数で一意。",
+    "note": "反転の階数二で個々の八点の周期軌道をKummer直線の対で判定。一本の直線上の対合を除き射影平面の点が戻る。根の多重集合で失う区別を五十六の重みで回復。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/reflection_pair_period.tex:lem:reflection-pair-period",
-      "sections/reflection_pair_period_shift.tex:prop:reflection-pair-period-shift",
-      "sections/reflection_pair_period_compare.tex:thm:reflection-pair-period-compare"
+      "sections/reflection_pair_kummer.tex:lem:reflection-pair-kummer",
+      "sections/reflection_pair_kummer_necessary.tex:prop:reflection-pair-kummer-necessary",
+      "sections/reflection_pair_kummer_plane.tex:thm:reflection-pair-kummer-plane",
+      "sections/reflection_pair_kummer_plane.tex:cor:reflection-pair-kummer-counterexample"
     ],
-    "checked": "定数根の直交補の作用、周期からの二変数の持上げ、四点根の鏡映、可換な二つの対合の固定点を点検。",
-    "limits": "複素数上の反転で滑らかな最初の曲線と変動の階数二。全被約商の集合の一致は有限個の例外を要比較。独立監査なし。"
+    "checked": "百二十六根の係数、重み格子の指数二延長、二捩れ移動、定数の二鏡映と六軸の符号の変更を点検。",
+    "limits": "複素数上の反転で滑らかな最初の曲線、変動の階数二、有限位数。周期の比較は核と束の印の像を合わせて行う。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Rank-two pencil classification, component matching, lifted comparison of periods and the integral octad theorem. No independent audit."
+      "Rank-two constant roots, the six-axis period and the integral octad theorem. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of reflection_pair_period, reflection_pair_period_shift, reflection_pair_period_compare.",
+    "scope": "Plan and integrated sectional checks of reflection_pair_kummer, reflection_pair_kummer_necessary, reflection_pair_kummer_plane.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2998 (1ee85d8c), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7297 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7859,
-    "current_description": "既存7856件と証明資産を保持。主稿に反転の階数二の共通部分と対合の選択を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7863,
+    "current_description": "既存7859件と証明資産を保持。主稿に反転の階数二のKummer平面を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 11014,
-      "edges": 33481,
+      "nodes": 11018,
+      "edges": 33490,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2921,16 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:reflection-pair-period",
-        "prop:reflection-pair-period-shift",
-        "thm:reflection-pair-period-compare"
+        "lem:reflection-pair-kummer",
+        "prop:reflection-pair-kummer-necessary",
+        "thm:reflection-pair-kummer-plane",
+        "cor:reflection-pair-kummer-counterexample"
       ],
       "sizes": [
-        757,
-        792,
-        793
+        758,
+        759,
+        789,
+        790
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,27 +2991,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3024,
+    "version": 3025,
     "results": [
       {
-        "command": "python3 computations/reflection_pair_period.py and tests/test_reflection_pair_period.py",
+        "command": "python3 computations/reflection_pair_kummer.py and tests/test_reflection_pair_kummer.py",
         "result": "PASS",
-        "scope": "Checked the constant and moving root systems and all 3276 reflection values against coordinate swaps or quartet shifts."
+        "scope": "Enumerated the 126 root and 56 weight coefficients. Compared all unordered pairs in the eight-torsion grid for four types of marks. Found 161 versus 163 classes in the three order-two subgroup examples."
       },
       {
-        "command": "sections/reflection_pair_period*.tex",
+        "command": "sections/reflection_pair_kummer*.tex",
         "result": "PASS",
-        "scope": "Reviewed the kernel of the two-axis action, the periodic shifts, the converse by a reflection and the two fixed-point sets. No independent audit."
+        "scope": "Reviewed the two distributions, the index-two weight extension, the reflection construction, the line involution and a collision of root multisets. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 757, 792, 793 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 4 additional closures of sizes 758, 759, 789, 790 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 6 external labels and 7-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 7 external labels and 8-page extract with 3 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
