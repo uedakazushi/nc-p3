@@ -4364,6 +4364,26 @@ PY
 二次同種写像の選び方と、判別式 −20、−24 で積と平方が作る二種類の格子を確認する。
 ここで分類されるのは境界を忘れた K3 の同型である。
 
+### 二単位面の部分解消と二重直線の貼合せ
+
+[標準類を保つ部分解消](../../sections/quantum_crepant.tex) は
+[安定群次元三の圏](../../sections/quantum_crepant_category.tex) を分類する。
+[二つの頂点の衝突](../../sections/quantum_crepant_family.tex) で例外方向と貼合せの比が対応し、
+[Ore 成分、負成分との交叉](../../sections/quantum_crepant_incidence.tex) は固有変換になる。
+
+```sh
+python3 computations/quantum_crepant.py
+python3 -m unittest discover -s tests -p test_quantum_crepant.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_crepant import blowup
+(r, s), _ = blowup()
+print(r-s, r+s)
+PY
+```
+
+符号付き置換による三形式の不変性、共鳴点での二互換、
+エタール座標の指数、例外因子上の三補正と貼合せを確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
