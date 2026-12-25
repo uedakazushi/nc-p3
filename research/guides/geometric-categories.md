@@ -636,6 +636,22 @@ PY
 
 座標変更、縮む側の二点を指定した切断、衝突と分離の各軌道での複比の関数の位数を調べる。スクリプトの位数は標識を外す前のもので、同じ分岐組の二点の衝突では商を取ると二で割る。
 
+### 良い還元を与える印の開集合
+
+[四分岐点を残す吹上げ](../../sections/negative_marked_reduction.tex) 上で、追加二点が重なる場所と分離した側で一方の線だけを取る場所を除く。[得られる開集合](../../sections/negative_marked_reduction_open.tex) がちょうど良い還元の AS 延長を許す。[ベクトル場の零点と分岐点](../../sections/negative_marked_reduction_values.tex) で閉代表を計算し、[正規化を要しないグラフ](../../sections/negative_marked_reduction_graph.tex) を得る。
+
+```sh
+python3 computations/negative_marked_reduction.py
+python3 -m unittest discover -s tests -p test_negative_marked_reduction.py
+python3 - <<'PY'
+from computations.negative_marked_reduction import graph
+assert len(graph().polys)==3
+print(len(graph().polys))
+PY
+```
+
+二つの射影直線の切断の同時合流、有限零点と吹上げの方向の等式、二重二次曲線の母数からの逆を検算する。判定は四分岐点が安定化後に相異なる範囲で閉代表を読むもの。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
