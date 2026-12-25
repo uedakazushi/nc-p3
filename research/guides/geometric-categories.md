@@ -2206,3 +2206,29 @@ PY
 [普遍商による同値](../../sections/walsh_eight_transform.tex)を作ると、
 [次数 −4 と −3 の相対Picard](../../sections/walsh_eight_picard.tex)が
 順に二重被覆ともう一枚の四次曲面になる。前者の普遍層は逆のBrauer類で捻られる。
+
+### 対称軸が一つのWalshの圏と四つの切断
+
+[幾何側の条件](../../sections/axis_quartic.tex)は、射影三空間上の階数2の束で
+行列式が O(4)、全切断の次元が4、大域生成の三つである。
+[一次表示による復元](../../sections/axis_quartic_monad.tex)と
+[関係空間の評価](../../sections/axis_quartic_graph.tex)があるので、
+有限Frobenius条件や点スキームの次元を幾何側の条件に入れずに済む。
+[圏同値に対応する同一視](../../sections/axis_quartic_categories.tex)は射影変換と評価核の双対への交換である。
+
+```sh
+python3 computations/axis_quartic.py
+python3 -m unittest discover -s tests -p test_axis_quartic.py
+PYTHONPATH=computations python3 - <<'PY'
+from axis_quartic import dot, residual_classes
+fixed, extra, moving = next(residual_classes(2))
+print(dot(fixed, (1, 0), 2), dot(moving, (1, 0), 2))
+PY
+```
+
+反対切断の核の非零な二次式があれば対応する二次曲面上に一次捩りの切断が四本ある。
+[二平面では障害類の同時零化](../../sections/axis_quartic_planes.tex)、
+[整な二次曲面では零スキームの長さ](../../sections/axis_quartic_quadric.tex)で排除する。
+錐の解消で交点数だけから残る固定部と可動部は負切断と繊維のそれぞれ二倍で、
+負切断との交点数は −4 と 2 である。負切断への制限が最後の候補を排除する。
+既存の二十点の例の両辺から別々に加群を作ると、次元列 (4, 6, 4, 0) と反対階数10が得られる。

@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+Walshで対称軸が一つの全域を[四切断で生成される階数2の束](../../sections/axis_quartic_categories.tex)で分類する。行列式 O(4) と全切断が四次元という条件から[二つの電荷4のインスタントン](../../sections/axis_quartic.tex)が得られる。対称軸があって反対階数9のAS点は存在しない。
+
 Walshの二重被覆でPicard格子が U(2) なら、[同じ超越Hodge格子を持つ二つの四次曲面](../../sections/walsh_eight_four.tex)と対応する。[次数八の楕円鉛筆を選ぶと罫線と持上げを復元](../../sections/walsh_eight_inverse.tex)でき、[一つの二重被覆から得られる対の数](../../sections/walsh_eight_number.tex)は自己同型群の位数で三種類になる。
 
 Walshの[正規切断の周期空間](../../sections/walsh_period_image.tex)では、向きと[基底を忘れた部分格子](../../sections/walsh_period_recovery.tex)から例外鎖があっても復元する。向きを忘れるときの[三つの分岐因子のうち一つだけが許容点を持ち](../../sections/walsh_period_branch.tex)、そこでは[二次曲面の二重被覆と被覆対合](../../sections/walsh_period_orbits.tex)が得られる。
