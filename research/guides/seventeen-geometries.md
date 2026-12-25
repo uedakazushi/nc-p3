@@ -15,7 +15,7 @@
 
 ## 全域の比較と逆構成
 
-[反転の反対階数6](../../sections/reflection_fivefold_category.tex) の全域は、滑らかな四次元二次曲面上に楕円四次の族を持つ有理五次元多様体で分類できる。[射影直線束の二分法](../../sections/reflection_fivefold_bundles.tex) が一軸の四次元モデルと反転の五次元モデルの滑らかな切断を区別する。
+[反転の反対階数6](../../sections/reflection_fivefold_category.tex) の全域は、滑らかな四次元二次曲面上に楕円四次の族を持つ有理五次元多様体で分類できる。[射影直線束の二分法](../../sections/reflection_fivefold_bundles.tex) が一軸の四次元モデルと反転の五次元モデルの滑らかな切断を区別する。[判別四次とGauss写像の平方根](../../sections/reflection_gauss_inverse.tex) なら三重点や二重曲線でも同じ条件で復元できる。
 
 [一軸の圏と有理四次元多様体の導来同値類](../../sections/walsh_fourfold_category.tex) は一対一に対応する。一般繊維の次数三のPicard曲線への交換は、特異繊維を含む [大域的な核](../../sections/walsh_fourfold_glue.tex) で実現できる。[導来同値な滑らかな射影多様体](../../sections/walsh_partners_number.tex) は最小周期2で一つ、4で二つ。[一般に後者](../../sections/walsh_partners_general.tex) となる。
 

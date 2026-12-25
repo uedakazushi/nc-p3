@@ -2464,3 +2464,19 @@ PY
 ```
 
 小さい有限体で点に対応する二次曲面上の二種類の線型空間の大きさと、切断上の交わりが与える極性を調べる。交点数は普遍商束の第二Chern類に関する積から求める。導来圏による復元は標数零での証明を使う。
+
+### 判別四次のGauss写像と平方根
+
+[既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
+
+```sh
+python3 computations/reflection_gauss.py
+python3 -m unittest discover -s tests -p test_reflection_gauss.py
+python3 - <<'PY'
+from computations.reflection_gauss import tangent_net
+m,n=tangent_net()
+print(n.det().expand())
+PY
+```
+
+三次錐の例は既存の計算を使う。同じ判別式の同じ点で、Gauss写像の値と、三つの表示での核の値を比べる。最後の例は基点を持つ系で、三重点の射影接錐が節点を持ち、そこで一次部分の余階数が1になる。
