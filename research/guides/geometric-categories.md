@@ -1376,6 +1376,25 @@ PY
 
 [四面体と二重直線](../../sections/point_quantum.tex)では根基の三乗までで十分である。二重直線の端で補空間と基底を変えても、実際の関係式の積から閉路の倍率と二つの加法的な貼合せの比が得られる。最後の例でどちらも $-1$ となり、二成分との交叉に当たる。
 
+## 一点を指定した Cayley 八点と固定因子
+
+[射影三空間の基点スキーム](../../sections/plane_cayley.tex) と被約孤立点一つで
+S(2,3) の無標識圏を全域で分類する。固定直線側で平面の零スキームだけから消えた母数も戻る。
+[正次元の基点での再指定](../../sections/plane_cayley_poles.tex) は
+固定直線の場合に射影直線の四点のうち無限遠点を選び直す操作である。
+固定二次曲線では取り替えによって圏は変わらない。
+[指定点に対する標準平面](../../sections/plane_cayley_central.tex) を
+二次曲面の一成分とできることが中央成分との交叉を特徴付ける。
+
+```sh
+python3 computations/plane_cayley.py
+python3 -m unittest discover -s tests -p test_plane_cayley.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley import affine_orbits
+print(affine_orbits((0, 2, 4)))
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
