@@ -2350,6 +2350,25 @@ PY
 追加の自己同型には差の点を保ち、行列式一で跡が零または負一の行列を使う。
 二倍写像と巡回四次同種写像が一緒に現れるリストの個数も検算する。
 
+### 階数二の四枚被覆で共有する中間曲線
+
+[慣性群と種数](../../sections/reflection_pair_cover.tex)、
+[共通の楕円曲線と四回転](../../sections/reflection_pair_cover_elliptic.tex)、
+[平行移動からの核の復元](../../sections/reflection_pair_cover_match.tex) を参照。
+
+```sh
+python3 computations/reflection_pair_cover.py
+python3 -m unittest discover -s tests -p test_reflection_pair_cover.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_pair_cover import profiles
+print(sorted(profiles()))
+PY
+```
+
+二つの分岐集合の和を八文字に埋め、二乗が恒等となる全置換で慣性群の生成する部分群を計算する。
+重なり方の検算には射影変換では実現されない置換も含めている。
+中心化群は五つの奇標数で正規化した行列を列挙して確かめる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
