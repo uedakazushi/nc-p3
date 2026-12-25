@@ -4504,6 +4504,26 @@ PY
 四次から三次への座標変換、無限遠二点の差を計算する接線、
 除外条件と二捩れの両立不能、合流する二点の最初の法方向を検算する。
 
+### 一つの零留数と固定直線
+
+[直線と三固有点](../../sections/log_fixed_line.tex) で
+[零留数を許しても一意な四平面](../../sections/log_fixed_line_unique.tex) が得られる。
+[幾何商の延長](../../sections/log_fixed_line_space.tex) と
+[原点以外の全ての点](../../sections/log_fixed_line_elliptic.tex) を参照。
+
+```sh
+python3 computations/log_fixed_line.py
+python3 -m unittest discover -s tests -p test_log_fixed_line.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_fixed_line import arithmetic, differences
+for t in [(0,1,2), (0,1,3)]:
+    print(t, differences(t), arithmetic(t))
+PY
+```
+
+対角場の縮約、四次因子の候補、二つの二次曲線が一致する判別式、
+三重交叉で検出される等差数列と留数の重複を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
