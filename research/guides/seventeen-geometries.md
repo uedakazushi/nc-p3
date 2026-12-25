@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+WalshのPicard格子 U(2) の二重被覆では、[二平面付きの束と二つの対合](../../sections/walsh_octic_flags.tex)で切断付きの圏を分類できる。[四対象の積](../../sections/walsh_octic_arrows.tex)により一軸で反対階数10となり、切断を忘れる操作は二平面を忘れることに対応する。
+
 [四次のGrassmann写像の二成分](../../sections/axis_maps_components.tex)に[同じ二回乗法](../../sections/axis_maps_categories.tex)を施す。次元44の側でWalshの一軸、次元48の側で反転の階数6を尽くす。後者では[直交する二形式](../../sections/axis_maps_null.tex)の選択を忘れる。
 
 Walshで対称軸が一つの全域を[四切断で生成される階数2の束](../../sections/axis_quartic_categories.tex)で分類する。行列式 O(4) と全切断が四次元という条件から[二つの電荷4のインスタントン](../../sections/axis_quartic.tex)が得られる。対称軸があって反対階数9のAS点は存在しない。

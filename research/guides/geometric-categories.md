@@ -2257,3 +2257,28 @@ PY
 独立に入れ替えた四つで、接次元は48となる。
 [両成分の同じ三段の乗法](../../sections/axis_maps_categories.tex)により一軸の全圏と
 [反転の階数6の全圏](../../sections/axis_maps_cohomology.tex)を得る。
+
+### 四次K3の二平面とWalshの四対象
+
+Picard群が超平面と楕円八次で生成される四次曲面は、
+[四切断の束と二平面](../../sections/walsh_octic.tex)から得られる。
+二つの鉛筆の和は四倍の超平面である。Serre拡大に使うのは相対Quotから見た
+繊維の残余の鉛筆である。
+
+```sh
+python3 computations/walsh_octic.py
+python3 -m unittest discover -s tests -p test_walsh_octic.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_octic import SMALL, VERTICES, G
+for m in (SMALL, VERTICES):
+    print(list((-m.T*G*m)[0, 1:]))
+PY
+```
+
+[四対象の移送](../../sections/walsh_octic_vertices.tex)で四次曲面側の階数は 1, 3, 5, 7、
+移送後は全て4である。上の積の二出力は [4, 6, 4] と [4, 10, 20] となる。
+[二回乗法と頂点の積](../../sections/walsh_octic_arrows.tex)では起点が −3 で、
+[次数 −3 の相対Picardと双対による交換](../../sections/walsh_octic_flags.tex)では
+残余の鉛筆を新しい繊維と読むと束の射影同型類が保たれる。
+[二平面を動かすときの二つの類](../../sections/walsh_octic_density.tex)は
+切断付き圏ごとの数であり、固定した基底での二平面の個数とは区別する。
