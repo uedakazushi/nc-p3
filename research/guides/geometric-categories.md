@@ -2385,3 +2385,20 @@ PY
 ```
 
 張る平面を引き戻し、楕円曲線を除くと残余の次数は十三。二成分なら六と七。有限射の次数は三の可能性が残るが、十六を割らないので排除できる。
+
+### 曲線族で比較する二組の束
+
+[二対象のExtの次元](../../sections/walsh_relative.tex) は非被約な繊維を含めて一定である。[滑らかな曲線の積分変換](../../sections/walsh_relative_smooth.tex) で得た八次元の同定を [整な曲線での一次関係](../../sections/walsh_relative_integral.tex) により [全域に延長](../../sections/walsh_relative_extend.tex) する。行列式の微分とSerre双対で [全相対Ext代数](../../sections/walsh_relative_algebra.tex) が決まる。
+
+```sh
+python3 computations/walsh_relative.py
+python3 -m unittest discover -s tests -p test_walsh_relative.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_relative import Z, syzygy
+for mode in ('node','cusp'):
+    a,r,v=syzygy(mode)
+    print(mode,(a*r.reshape(12,1)).expand().is_zero_matrix,(v.T*r).expand().is_zero_matrix)
+PY
+```
+
+節点では定数項と最高次の係数を貼り、尖点では一次の係数を指定した正規化上の例を使う。元の八次と一次関係から得る八次には共通の四次式が二つある。この計算は関係と埋込みの式の検算であり、全ての曲線族の主張は本文の証明による。
