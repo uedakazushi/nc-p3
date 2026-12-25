@@ -4096,6 +4096,26 @@ PY
 二種類の分岐六次で二次微分の三係数を文字として残し、割線の式の判別式と照合する。
 一例で十六点の勾配と Hessian の階数、平面切断の滑らかさを計算する。
 
+### Abel–Prym 写像と十六の原点
+
+[切断の逆像の埋込みと Abel–Prym 写像の差](../../sections/plane_cayley_abel.tex) は
+[二線織の対の一方の引戻し](../../sections/plane_cayley_abel_mark.tex) である。
+[同じ被覆を与える切断](../../sections/plane_cayley_abel_translation.tex) は
+主偏極を同定すると二捩れ平行移動で移り合う。
+
+```sh
+python3 computations/plane_cayley_abel.py
+python3 -m unittest discover -s tests -p test_plane_cayley_abel.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_abel import fixed
+print(fixed(1, 8))
+PY
+```
+
+非直交な対ごとに固定される非零元と非零剰余の一意性を調べる。
+非零二捩れごとに十六の印への作用が単純推移的であることも確認する。
+部分集合としての切断が常に十六個相異なるとは主張しない。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
