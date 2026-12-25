@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+WalshのPicard数1の切断は[向き付きの捻られたMukai格子](../../sections/walsh_mukai_torelli.tex)から偏極とBrauer類を復元できる。[四つの軌道と巡回順序](../../sections/walsh_mukai_cycle.tex)が起点を忘れた四束の位置を与える。[球面捻りの積](../../sections/walsh_mukai_twists.tex)は正規な適合切断の最小解消でも成立する。
+
 四極の六分岐の[次数一の曲面と例外曲線](../../sections/reflection_sextic_categories.tex)で三枚被覆を選ぶ。E₈ の[四十組の六角形から次数九の同種写像](../../sections/reflection_sextic_pairing.tex)を得る。[合流を一つ選んで三次曲面に縮約](../../sections/reflection_sextic_cubic.tex)し、[変曲接線、節点での接線または直線成分](../../sections/reflection_sextic_lines.tex)から復元する。
 
 反転の四極から[三分割の平面三次と直線上の二点](../../sections/reflection_resolvent_flag.tex)を復元する。三つの非零二捩れが三枠。[六つの分岐値から一般に720類](../../sections/reflection_resolvent_degree.tex)。[全モノドロミー](../../sections/reflection_hurwitz_result.tex)は四十組の六直線を独立に置換し、二捩れの三つの印には非分裂拡大が作用する。[負の五点への対応](../../sections/reflection_resolvent_negative.tex)のファイバーは一つの母数を除きKummer曲面と双有理。

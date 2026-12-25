@@ -2123,3 +2123,30 @@ PY
 ```
 
 一つ目は `verify_thirty_central_nodes.central_form` で中心を再生成するため時間がかかる。付値ごとのピボット数が `[48, 0, 2]` となる。単元を全て消去した後の行列を素数で割るので、行列式全体の付値に比例する桁数を必要としない。
+
+### 四束と点の類を指定しない四次切断
+
+[捻られたMukai格子](../../sections/walsh_mukai.tex)では、まずPicard数1とする。
+ベクトルの座標順は球面束の根、偏極、点で、第一座標は通常の階数の四分の一である。
+[向きを保つHodge等長写像](../../sections/walsh_mukai_torelli.tex)は
+偏極とBrauer類を保つ曲面同型を与え、反転させるものはBrauer類の符号を変える。
+
+```sh
+python3 computations/walsh_mukai.py
+python3 -m unittest discover -s tests -p test_walsh_mukai.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_mukai import reduce_vector, orbit, root
+print(reduce_vector((4, 0, -1)))
+print([orbit(root(i)) for i in range(-1, 5)])
+PY
+```
+
+格子の行列式は −64、四つの反射の積は第一列が (1, −4, 10) の逆向き四移動になる。
+根と等方ベクトルの有限標本は[絶対値の降下と群の証明](../../sections/walsh_mukai_group.tex)の補助である。
+最後は一本の反射で点の負と、[四軌道の巡回順序](../../sections/walsh_mukai_cycle.tex)に従う 3, 0, 1, 2, 3, 0 が得られる。
+
+[正規切断の導来同値](../../sections/walsh_mukai_resolution.tex)には
+独立稿の四束の局所表現と各指標の直線束への移送を使う。
+[球面捻りの積](../../sections/walsh_mukai_twists.tex)は正規切断にも成り立つ。
+[比較の範囲](../../sections/walsh_mukai_comparison.tex)では、
+任意の三角同値に対する捻られた場合の表現可能性、整性と向きの外部入力を区別している。
