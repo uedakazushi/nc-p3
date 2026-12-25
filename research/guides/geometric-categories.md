@@ -2256,6 +2256,24 @@ PY
 二重被覆の分岐集合の交わりを終結式で調べ、固定点の式を法として
 二倍の座標と二捩れ移動の座標を検算する。偏極の比較は本文の証明による。
 
+### 全ての被約商を共有する階数三の例
+
+[差の四つの除外値](../../sections/reflection_residual_all.tex) が分かれば、
+[二捩れ点と四捩れ点の選択](../../sections/reflection_residual_all_choice.tex) で
+[任意の楕円曲線と位数三以上の点を持つ例](../../sections/reflection_residual_all_classes.tex) を作れる。
+
+```sh
+python3 computations/reflection_residual_all.py
+python3 -m unittest discover -s tests -p test_reflection_residual_all.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_residual_all import bad, d
+print(bad(d), bad(-d))
+PY
+```
+
+二捩れ点を含むときの差、二つの除外リストの全ての差の積、
+例外因子と相反多項式の互いに素なことを検査する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
