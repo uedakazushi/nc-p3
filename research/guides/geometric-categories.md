@@ -4640,6 +4640,27 @@ PY
 
 二つの長さ三の点の接触条件と、三根の差から端点の偶次座標へのエタールな変換を確認する。
 
+### 分離的幾何商を持つ全ての開集合
+
+[二組の合流が妨げる退化](../../sections/log_maximal.tex) と
+[平面の候補の全点検](../../sections/log_maximal_plane.tex) により
+[二つの極大な選択](../../sections/log_maximal_two.tex) で尽くす。
+一般の四位置商のファイバーでの軌道次元が、開集合を選ぶ際の制約になる。
+
+```sh
+python3 computations/log_maximal.py
+python3 -m unittest discover -s tests -p test_log_maximal.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_maximal import pair
+for x, y in [(1,1), (1,3)]:
+    for t in [0,2]:
+        print(pair(x,y,t))
+PY
+```
+
+長さ四の二局所型を二組の二重点に分離したときの汎関数を計算し、
+固定直線と三重点の二つの母数が同じ弧から独立に指定できることを検算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
