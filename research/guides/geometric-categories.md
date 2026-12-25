@@ -2683,6 +2683,22 @@ print([square_roots(4*t-3) for t in range(2, 5)])
 PY
 ```
 
+### 二次有理写像の同値類
+
+[両側の自己同型までの一対一対応](../../sections/walsh_plane_quotients.tex) は
+被覆対合の共役類、偶八本の軌道、法 4t−3 の −1 の平方根を符号まで取ったものを同定する。
+[二つの非同値な写像](../../sections/walsh_plane_quotients_curves.tex) を与える t = 22 の例では、
+二つの分岐の組が次数十三の有理曲線を五本共有する。
+
+```sh
+python3 computations/walsh_plane_quotients.py
+python3 -m unittest discover -s tests -p test_walsh_plane_quotients.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_quotients import A, CHANGE, DEG
+print(CHANGE[0][0]*DEG % A)
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
