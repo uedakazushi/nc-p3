@@ -4597,6 +4597,26 @@ PY
 各乗数を一から引いた値の逆数を求める。係数比較の四本の式が、
 射影点とその座標ごとの逆数が同じ二次曲面上にある条件になることを検算する。
 
+### 五つの乗数の上の十二組と六組
+
+[長さ二十四の交叉](../../sections/plane_node_degree.tex)、
+[順序と交換](../../sections/plane_node_degree_six.tex)、
+[許される点の十二本の直線](../../sections/plane_node_degree_directions.tex) を参照。
+
+```sh
+python3 computations/plane_node_degree.py
+python3 -m unittest discover -s tests -p test_plane_node_degree.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_degree import check_weights
+print(check_weights())
+PY
+```
+
+交点数を取り、標数1009の一例で二十四点を直接点検する。
+第五座標を一とし、第一座標のモニックな二十四次式と残る三座標の補間式を
+定数項からの順で格納した。全根で五つの重みを再計算する。
+一般の個数の証明は本文の完全交叉と部分分数展開による。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
