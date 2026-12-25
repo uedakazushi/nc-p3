@@ -2557,3 +2557,18 @@ PY
 ```
 
 直交三根と十五分割、位数六の例外の行列式と階数は整数で検算する。貼合せと二余核は節点曲線の乗法群で位数六の例を素数1009で還元して検査する。一次から四次でそれぞれ (3,2,1,0), (2,3,2,0)。この標本から一般の消滅を推論しない。有限降下の元の証明書は [独立稿の計算](../octad_descent.py) にある。
+
+### 四点同時移動と高さ二の根
+
+[二組を保つ例外列](../../sections/octad_double.tex) と [その心](../../sections/octad_double_heart.tex) を使う。[高さ二の根](../../sections/octad_double_conic.tex) は六点を通る二次曲線から作る。[九族の表](../../sections/octad_double_walls.tex) の番号は [独立稿の十一族](../octad_descent.py) の記載順。
+
+```sh
+python3 computations/octad_double.py
+python3 -m unittest discover -s tests -p test_octad_double.py
+python3 - <<'PY'
+from computations.octad_double import CERTIFICATES, certify
+print([(i, certify(i)[0]) for i in CERTIFICATES])
+PY
+```
+
+変換の三分割、正係数関係、非負整数解と合同式を整数と有理数で検算する。節点曲線の標本で、一組の射影が一致した場合の二余核と、平面三次の六点を切る二次曲線を素数1009で検査する。位数二と四では全被約配置を扱える。第六、十一族は位数三である。
