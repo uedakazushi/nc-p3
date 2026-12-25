@@ -716,6 +716,21 @@ PY
 
 曲面の式、反標準切断とその二倍の不変部分、対角と反対角の像、非零二捩れ上での自由作用、単位元上での二つの座標変換を検算する。
 
+### 標準被覆と平坦化
+
+[次数二の開曲面の標準被覆](../../sections/negative_kummer_flattening.tex) は次数四の開曲面である。[曲面全体の法束](../../sections/negative_kummer_flattening_normal.tex) は標準束二つの直和。[底と全空間の同時吹上げ](../../sections/negative_kummer_flattening_blowup.tex) で平坦となり、[支配的な基底変更に対して普遍性](../../sections/negative_kummer_flattening_universal.tex) を持つ。
+
+```sh
+python3 computations/negative_kummer_flattening.py
+python3 -m unittest discover -s tests -p test_negative_kummer_flattening.py
+python3 - <<'PY'
+from computations.negative_kummer_flattening import strict_transform
+print(len(strict_transform()))
+PY
+```
+
+標準形式の符号、四点の同時表示、反不変部分のイデアルの二乗、捩れを除いたチャートを確認する。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
