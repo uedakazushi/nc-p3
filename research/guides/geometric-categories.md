@@ -4446,6 +4446,25 @@ PY
 行和零の交代行列と四面の接方向の相互変換、極限の導分の発散、
 Euler 場と体積による一形式、第七点での零点条件を検算する。
 
+### 三表示の貼合せと四平面の幾何商
+
+[四平面を選ぶ正規化](../../sections/log_arrangement.tex) と
+[三通りの完全四辺形](../../sections/log_arrangement_three.tex) を調べる。
+[三つの枝に沿う正則関数の降下](../../sections/log_arrangement_glue.tex) によって、
+[方向の吹上げの幾何商](../../sections/log_arrangement_quotient.tex) を得る。
+
+```sh
+python3 computations/log_arrangement.py
+python3 -m unittest discover -s tests -p test_log_arrangement.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_arrangement import minor
+print(minor())
+PY
+```
+
+三表示が同じ一形式を与えること、三枝の接空間の和と、
+正規化からの降下に使う二十一行二十一列の小行列式を整数で調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
