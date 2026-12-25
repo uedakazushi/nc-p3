@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+反転の被約二次式商で周期が有限なら [平面四次、直線、巡回同種写像](../../sections/octad_del_pezzo_mark.tex) で圏を復元する。滑らかな分岐四次では平面七点の成分と同じ次数二のdel Pezzo曲面が現れ、[両方の印のモノドロミーは直積](../../sections/octad_del_pezzo_line.tex) となる。
+
 反転の反対階数8の被約二次式商は、整な四次曲線では[全ての非零周期で八点の圏を分類](../../sections/octad_triangle_period.tex)できる。位数三での [三角形の変換](../../sections/octad_triangle.tex) は、二つの三点軌道を保ち、一点を周期だけ移す。
 
 反転成分の被約二次式商で、整な四次曲線の八点を[二点同時に移動](../../sections/octad_coupled.tex)できる。[位数六の全周期](../../sections/octad_coupled_period.tex)でも圏を分類し、二束を三周期ずらした二つの鉛筆が全被約ファイバーで同値な商を与える。[二組の同時移動](../../sections/octad_double.tex) と [平面三次の二次曲線](../../sections/octad_double_conic.tex) により [位数二と四](../../sections/octad_double_walls.tex) でも八点を全分類する。

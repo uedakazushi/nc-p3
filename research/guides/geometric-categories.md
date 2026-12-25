@@ -2588,3 +2588,18 @@ PY
 ```
 
 数値作用と壁の核は厳密計算。第六族は節点曲線、第十一族はFermat三次の変曲点九つから一点を除いた標本を素数1009で用いた。移動後に周期が反転するので、二組の添字の巡回順をどちらも逆にすると元の壁の番号に戻る。四つの平面の二次曲線、積の核と射の非消滅、四次で消える二種類の余核を検査する。
+
+### 八点の圏に付随する平面四次と直線
+
+[弱del Pezzo曲面の制限](../../sections/octad_del_pezzo.tex) を使い、[平面四次と直線への対応](../../sections/octad_del_pezzo_mark.tex) を得る。位数を固定して [三十六の部分系](../../sections/octad_del_pezzo_lift.tex) を判定する。滑らかな分岐四次で [七点の圏と八点の圏の二つの印](../../sections/octad_del_pezzo_line.tex) は独立に動く。
+
+```sh
+python3 computations/octad_del_pezzo.py
+python3 -m unittest discover -s tests -p test_octad_del_pezzo.py
+python3 - <<'PY'
+from computations.octad_del_pezzo import mark_count, transvections
+print([(m, mark_count(m), transvections(m)) for m in (2, 3, 4, 6, 12)])
+PY
+```
+
+根格子の七生成元の等長性と全63対の次数、八文字の22分割で持上げの合同式、基本変換の原始ベクトル上の軌道を点検する。全ての位数での主張は整数計算の一般式と局所的な消滅サイクルの証明による。
