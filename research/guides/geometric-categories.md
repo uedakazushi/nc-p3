@@ -2503,6 +2503,23 @@ PY
 
 最後の三値は二形式を保つ対合の固定点数、その補集合の Euler 数、非自明表現の次元である。有限計算では不変格子の像を先頭八座標、双対を次の八座標とし、直交補に三つの双曲平面を使う。同型類数は切断の取替えを行う前の値である。
 
+### 二重平面の交換
+
+[位数八の二面体群](../../sections/walsh_plane_duality.tex) が作用する曲面から二つの K3 への二重被覆を作る。平面を固定する対合の不動曲線と商の反標準写像の分岐曲線を交換する。[整格子での像](../../sections/walsh_plane_duality_integral.tex) から、反不変な有理 Hodge 構造が一致するが交叉形式が二倍になる。[非常に一般の対では Fourier–Mukai 同値がない](../../sections/walsh_plane_duality_period.tex)。[巡回四重被覆](../../sections/walsh_plane_duality_cyclic.tex) では分解したグラフから位数四の作用が戻る。
+
+```sh
+python3 computations/walsh_plane_duality.py
+python3 -m unittest discover -s tests -p test_walsh_plane_duality.py
+python3 - <<'PY'
+from computations.walsh_plane_duality import *
+G, J = model()
+assert (sp.eye(14)-J)*(sp.eye(14)+J) == 2*sp.eye(14)
+print(factors(G))
+PY
+```
+
+二面体群と方程式の恒等式のほか、平方二の直交基底二つと負の D₄ 三つの例で判別群と二つの指数を検算する。本文の格子の計算は交叉形式の倍率と二つの原始直交補の貼合せから従う。
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、

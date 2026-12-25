@@ -49,7 +49,7 @@ Walshで対称軸が一つの全域を[四切断で生成される階数2の束]
 
 Walshの二重被覆でPicard格子が U(2) なら、[同じ超越Hodge格子を持つ二つの四次曲面](../../sections/walsh_eight_four.tex)と対応する。[次数八の楕円鉛筆を選ぶと罫線と持上げを復元](../../sections/walsh_eight_inverse.tex)でき、[一つの二重被覆から得られる対の数](../../sections/walsh_eight_number.tex)は自己同型群の位数で三種類になる。
 
-Walsh の滑らかな埋込み四次で反対窓と一致する切断は [平面を固定する対合と次数二の del Pezzo 曲面](../../sections/walsh_plane_involution.tex) から生じる族が [最大の十二次元](../../sections/walsh_plane_involution_dimension.tex) を与える。
+Walsh の滑らかな埋込み四次で反対窓と一致する切断は [平面を固定する対合と次数二の del Pezzo 曲面](../../sections/walsh_plane_involution.tex) から生じる族が [最大の十二次元](../../sections/walsh_plane_involution_dimension.tex) を与える。[二つの平面四次を交換する対応](../../sections/walsh_plane_duality.tex) は反不変格子の形式を二倍し、[巡回四重被覆の六次元族](../../sections/walsh_plane_duality_cyclic.tex) で自分に戻る。
 
 Walsh の正規切断では [二つの巡回群の同定](../../sections/walsh_period_character_cuts.tex) を印とすると偏極と捻りが戻る。[Picard 数一では超越格子だけで相手を二つの符号に限定](../../sections/walsh_period_character_partners.tex) し、非常に一般の四次曲面を固定すると中心まで復元する。
 
