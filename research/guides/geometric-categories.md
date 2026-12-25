@@ -2353,3 +2353,20 @@ PY
 ```
 
 [楕円八次の相対Picard曲線](../../sections/walsh_sextic_torsor.tex) によって普遍束の障害の位数が四であることを示す。一般繊維の因子の次数は全空間の二つの超平面から読み取れる。指数四の一般商だけから位数四とは言えない。
+
+### 埋込みを忘れた種数一曲線
+
+底は射影三空間。関数体上の種数一曲線に [二つの縮約を持つモデルの存在](../../sections/walsh_torsor.tex) を課す。曲線自体には原点も偏極も指定しない。[同型はモデルへ一意に延長](../../sections/walsh_torsor_model.tex) する。八次曲線上の [二つの普遍束の直像](../../sections/walsh_torsor_matrix.tex) には [次数差が一](../../sections/walsh_torsor_degree.tex) の関係があり、[評価核双対は次数三のPicard曲線](../../sections/walsh_torsor_dual.tex) を取る操作である。これが [一軸の無標識の圏の全分類](../../sections/walsh_torsor_inverse.tex) を与える。
+
+```sh
+python3 computations/walsh_torsor.py
+python3 -m unittest discover -s tests -p test_walsh_torsor.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_torsor import incidence_intersection
+import sympy as sp
+t=sp.Symbol('t')
+print(incidence_intersection(1,t).expand())
+PY
+```
+
+最後の式で二つの端の混合項の係数を四で割ると、二つの射の繊維での次数一と八が出る。
