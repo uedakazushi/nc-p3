@@ -2184,6 +2184,24 @@ PY
 二つの核を根への置換で生成し、四軸のうち格子条件で選ばれる二軸を検査する。
 被覆変換の比較と全ファイバーの圏の同値には本文の証明を使う。
 
+### 反転が二組を交換する場合の八点の圏
+
+[四枚被覆の比較](../../sections/reflection_lifted.tex) に続き、
+[全ての相手と母数の対応](../../sections/reflection_lifted_inverse.tex) を二束と対合の変更で記述する。
+[候補は高々四類](../../sections/reflection_lifted_bound.tex) で、二束の差が無限位数なら一意である。
+
+```sh
+python3 computations/reflection_lifted.py
+python3 -m unittest discover -s tests -p test_reflection_lifted.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_lifted import twists
+print(sorted(twists(8)[0]))
+PY
+```
+
+四つの直交軸の全ての鏡映の積を、八点差と四点和への作用で比較する。
+出力は対合と二束のずれである。四枚被覆の鉛筆を実際に保つ条件はさらに課す。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
