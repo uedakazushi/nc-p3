@@ -4754,6 +4754,26 @@ PY
 三倍の交点条件と二倍の公式を合成し、三角形の因子を外す。
 一般の個数は切断の交点重複度を付けて数え、三角形と六角形では重根も検査する。
 
+### Poncelet 作図の最小周期を固定した曲線
+
+[法二の標識と原始ベクトル](../../sections/harmonic_modular.tex)により成分を決め、
+[三つの尖点の置換](../../sections/harmonic_modular_genus.tex) から各成分の種数を読む。
+[単純接触に延びる点](../../sections/harmonic_modular_tangent.tex) は
+偶数周期のとき半周期が特定の二捩れ点になる成分に限られる。
+
+```sh
+python3 computations/harmonic_modular.py
+python3 -m unittest discover -s tests -p test_harmonic_modular.py
+PYTHONPATH=computations python3 - <<'PY'
+from harmonic_modular import components
+for points, cycles in components(8):
+    print(len(points), cycles)
+PY
+```
+
+三つの置換を直接作り、連結成分の分解、各成分の分岐の寄与を約数和と照合する。
+ここでの周期は調和な七点に伴う作図の周期である。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
