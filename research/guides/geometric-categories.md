@@ -2018,6 +2018,13 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [一般の鉛筆](../../sections/product_cubic_pencil_cycles.tex) は非可換の場合 1464 個の節点を別々に持ち、可換の場合は交換される二節点を 732 組持つ。
 その消滅サイクルが整係数の一次ホモロジー全体を生成する。
 
+### 三捩れの有限群
+
+[方向の生成](../../sections/product_cubic_transvections.tex) と [三捩れのモノドロミー](../../sections/product_cubic_transvections_group.tex) を使う。
+非可換のときは法 3 の 362 次元シンプレクティック群となる。
+可換のときは交換対合の正負の空間で 182 次元と 180 次元の群の直積となる。
+二つの群の独立性は方向の個数の差と非直交グラフを使って示す。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

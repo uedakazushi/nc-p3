@@ -131,7 +131,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 二つの Segre 多様体の [結合の線型切断](../../sections/product_cubic_join.tex) は [標準束の三乗根と二つの分解](../../sections/product_cubic_join_ring.tex) を与える。
 [二次式の一次関係](../../sections/product_cubic_relations.tex) が 36 本と 9 本の二組を区別する。
 [両偏極の復元](../../sections/product_cubic_inverse.tex) と [内在的判定](../../sections/product_cubic_inverse_test.tex) により転置を除いて逆構成できる。
-[単連結曲面](../../sections/product_cubic_pencil.tex) の [鉛筆の節点](../../sections/product_cubic_pencil_cycles.tex) は 1464 個で、可換の場合に対をなす。
+[単連結曲面](../../sections/product_cubic_pencil.tex) の [鉛筆の節点](../../sections/product_cubic_pencil_cycles.tex) は 1464 個で、可換の場合に対をなす。[方向の生成](../../sections/product_cubic_transvections.tex) により [三捩れの群](../../sections/product_cubic_transvections_group.tex) は非可換では全シンプレクティック群、可換では正負二群の直積になる。
 
 ## 成分別の証明と交叉
 
