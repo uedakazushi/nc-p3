@@ -3711,6 +3711,25 @@ PY
 分類数は 30、237、1582、5387、8092、8386、8400 となる。
 本証明では円板を構成する木の議論を使うため、この数え上げの完了には依存しない。
 
+### 種数十一の分岐点から直接戻る開条件
+
+[二つの四次式の共通根](../../sections/cubic_luroth_resolvent.tex) から、分岐点の三点ずつを同じ鉛筆のファイバーに補う。
+[二種類の階数条件](../../sections/cubic_luroth_resolvent_general.tex) は開で、一般の五次被覆で成り立つ。
+[次数五の種数三への射の一意性](../../sections/cubic_luroth_resolvent_quotient.tex) は、この開条件を満たす曲線なら個別に使える。
+相手が超楕円であることや商直線間の射が単純分岐であることは、別の候補を排除するときに仮定しない。
+
+```sh
+python3 computations/cubic_luroth_resolvent.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_resolvent.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_resolvent import cases
+print(len(cases(3)), len(cases(5)))
+PY
+```
+
+法 71 の二十四次拡大で、三点集合の 78 軌道と五点集合の 880 軌道を一代表ずつ調べる。
+幾何的モノドロミーの各軌道に対応する被覆の既約性を使う。これは還元に使った一つの整数例の全選択での階数の主張までは含まない。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
