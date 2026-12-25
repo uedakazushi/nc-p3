@@ -4731,6 +4731,24 @@ PY
 指定した有理配置では七百二十通り全てが許容される。
 各組で残る四つのアーベル商の楕円曲線の j 不変量を既約分数で比較する。
 
+### 二つの四点を結ぶ直線と三つ目のアーベル商
+
+[直線の鉛筆](../../sections/plane_node_pencil.tex)、
+[二次 Cremona 変換と独立性](../../sections/plane_node_pencil_separation.tex)、
+[一つの楕円曲線で復元](../../sections/plane_node_pencil_inverse.tex) を参照。
+
+```sh
+python3 computations/plane_node_pencil.py
+python3 -m unittest discover -s tests -p test_plane_node_pencil.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_pencil import plane, pencil_j, FRAME
+print(pencil_j(plane((0,2,7,11)), FRAME[:3]+[plane((0,4,49,121))]))
+PY
+```
+
+前の有理数配置で四直線から求める楕円曲線と補間で求める楕円曲線の
+j 不変量を全て比較する。関数の独立性は本文で各鉛筆の一般の直線を使って示す。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
