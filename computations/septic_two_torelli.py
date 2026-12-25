@@ -7,8 +7,8 @@ from septic_two_halves import affine, quotient, ratio
 P = 101
 T = (0, 0)
 TORSION = [None, T, (21, 0), (77, 0)]
-ELL = (8, 45)
-M = (36, 79)
+ELL = (8, 56)
+M = (36, 22)
 A = [(1, 45), (2, 27), (14, 35)]
 R = [None, T, (51, 69), (89, 56)]
 Z = [(2, 74), (83, 77)]
@@ -57,8 +57,8 @@ def projection(c, e):
     v, w = e
     k = w*inv(v) % P
     if x == v:
-        return (slope(c)-k) % P, 1
-    return (y-k*x)*inv(x-v) % P, 1
+        return (slope(c)+k) % P, 1
+    return (y+k*x)*inv(x-v) % P, 1
 
 
 def checks():
@@ -66,6 +66,8 @@ def checks():
     assert all(twice(c) is None for c in TORSION)
     assert len(set(R + Z)) == 6 and len(set(A + [add(c, T) for c in A] + R[:2])) == 8
     assert twice(add(add(A[0], A[1]), A[2])) != twice(add(ELL, M))
+    assert add(add(R[0], R[1]), add(R[2], R[3])) == twice(ELL)
+    assert add(*Z) == M
     for c in R[1:]:
         r = affine(projection(c, ELL), P)
         assert (r*r-c[0]+16*r) % P == 0
@@ -82,8 +84,8 @@ def residue(value):
 
 def evaluations():
     x, y, u, v, t, gamma = sp.symbols("x y u v t gamma")
-    r = (y-sp.Rational(45, 8)*x)/(x-8)
-    s = (y-(v/u)*x)/(x-u)
+    r = (y+sp.Rational(ELL[1], ELL[0])*x)/(x-8)
+    s = (y+(v/u)*x)/(x-u)
     f = ((r*r-x+16*r)*(1+t*s)**2
          -(sp.Rational(1, 8)-8*r*r/x+16*r)*(u*s+t)**2/u
          -gamma*(8*r*r-u*s*s))
