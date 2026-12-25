@@ -2165,6 +2165,25 @@ PY
 
 根を二倍した整数ベクトルで走査し、内積の分布、両空間の次元、三軸への八座標の射影を検査する。
 
+### 二次同種写像と四枚の原始被覆
+
+[動く三軸を固定する鏡映](../../sections/reflection_isogeny.tex) は
+[各点の定数移動](../../sections/reflection_isogeny_shifts.tex) を与える。
+[異なる核の排除](../../sections/reflection_isogeny_cover.tex) から
+[同種写像を経由する鉛筆を復元](../../sections/reflection_isogeny_inverse.tex) できる。
+
+```sh
+python3 computations/reflection_isogeny.py
+python3 -m unittest discover -s tests -p test_reflection_isogeny.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_isogeny import labels
+print(labels())
+PY
+```
+
+二つの核を根への置換で生成し、四軸のうち格子条件で選ばれる二軸を検査する。
+被覆変換の比較と全ファイバーの圏の同値には本文の証明を使う。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
