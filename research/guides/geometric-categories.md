@@ -3203,6 +3203,25 @@ PY
 
 小さい有限体で点に対応する二次曲面上の二種類の線型空間の大きさと、切断上の交わりが与える極性を調べる。交点数は普遍商束の第二Chern類に関する積から求める。導来圏による復元は標数零での証明を使う。
 
+### 平方を含む反転の系と楕円曲線上の六点
+
+反対階数六で平方を含む四次元系を取る。
+[無限遠の滑らかな平面三次](../../sections/reflection_square_cubic.tex) と非零二捩れが
+最高次部の三式を決める。この三次は変数の平面上で考える。
+[一次項と六点の因子](../../sections/reflection_square_cubic_six.tex) から圏を復元し、
+[正規化と導手](../../sections/reflection_square_cubic_normalization.tex) で
+非正規な偏極曲面を作る。反標準像は [ヤコビアン三次曲面](../../sections/reflection_square_cubic_surface.tex)
+となる。一次項が平行移動で消えるときは二成分を貼る。
+
+```sh
+python3 computations/reflection_square_cubic.py
+python3 -m unittest discover -s tests -p test_reflection_square_cubic.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_square_cubic import anticanonical, hilbert
+assert hilbert(6) == 6 and anticanonical().det().expand() == 0
+PY
+```
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
