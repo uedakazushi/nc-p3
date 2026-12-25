@@ -2433,3 +2433,18 @@ PY
 ```
 
 語に仕切りを挿入する複体の可縮性、Čechの積の反転符号、次数八の束と逆線束で移せる二種類のPicard曲線を検算する。核の貼合せには本文の証明を使う。
+
+### 有理四次元モデルと導来同値な全ての滑らかな射影多様体
+
+[反標準系の基点の回復と指数](../../sections/walsh_partners.tex) および [片側から第二の縮約を復元する補題](../../sections/walsh_partners_unique.tex) で相手を限定する。[最小周期による個数](../../sections/walsh_partners_number.tex) は1または2。[射の対称性](../../sections/walsh_partners_symmetry.tex) と [対合の不変接次元](../../sections/walsh_partners_bound.tex) から、四切断の44次元の空間で余次元6以上を除き [二つの非同型な有理四次元多様体](../../sections/walsh_partners_general.tex) を得る。
+
+```sh
+python3 computations/walsh_partners.py
+python3 -m unittest discover -s tests -p test_walsh_partners.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_partners import count_rows, tangent
+print(min(44-r[-1] for r in count_rows()),44-tangent(3,1,6)-6)
+PY
+```
+
+四次式と八次式の単項式を数えて各行を検算する。最後の二数は対合の入射の次元上界からの余次元と、固定平面の交代跡で排除した場合を残すと得られてしまう弱い値である。上界の等号成立は仮定しない。
