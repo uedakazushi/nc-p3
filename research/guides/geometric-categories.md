@@ -572,6 +572,22 @@ PY
 
 二平面で分岐の二組を左右で結ぶときは、共有直線上の中心を交換する。二つの構成の式と尖点での対数的食い違い係数を検算する。
 
+### 尖点を四直線の二重平面で置き換える
+
+[接方向の直線](../../sections/negative_split_tail.tex) で二重平面を貼り、[二次基底変更の後の代数](../../sections/negative_split_tail_cover.tex) で平坦な極限を構成した。[係数を二分の一まで下げるときの収縮](../../sections/negative_split_tail_stable.tex) と [二重平面からの配置の復元](../../sections/negative_split_tail_inverse.tex) が両方向を与える。[二分の一を超えるとき](../../sections/negative_split_tail_high.tex) は、安定有標曲線の全てを使える。
+
+```sh
+python3 computations/negative_split_tail.py
+python3 -m unittest discover -s tests -p test_negative_split_tail.py
+python3 - <<'PY'
+from computations.negative_split_tail import central, invariants
+assert len(central())==len(invariants())==6
+print(len(central()))
+PY
+```
+
+自由な係数を一つ残した不変環と中央の二イデアルの共通部分を消去する。二点が重なる場合も含む両チャートと対数標準因子の平方を調べる。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
