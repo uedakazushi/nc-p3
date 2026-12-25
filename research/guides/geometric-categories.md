@@ -4033,6 +4033,28 @@ PY
 極形式の対数微分、対称行列の行列式、三次からの射影の判別式を照合する。
 一般の二元六次式でねじれ三次への制限も確認する。
 
+### 平面四次の二捩れ、七元の集合と非退化平面
+
+[六十三の根の対](../../sections/plane_cayley_symplectic.tex) から
+[滑らかな判別四次を持つ七点の無標識圏](../../sections/plane_cayley_symplectic_seven.tex) と
+[種数二曲線の余接束の開集合](../../sections/plane_cayley_symplectic_pair.tex) を
+それぞれ対がすべて一の七元と二元で記述する。
+[第三の六特異値](../../sections/plane_cayley_symplectic_third.tex) が
+Segre 三次の第三交点を与える。
+
+```sh
+python3 computations/plane_cayley_symplectic.py
+python3 -m unittest discover -s tests -p test_plane_cayley_symplectic.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_symplectic import septads, pairing
+a = next(septads())
+print(a, [[pairing(x, y) for x in a] for y in a])
+PY
+```
+
+六次元のシンプレクティック空間の七元集合を全て取り、二元集合との包含を調べる。
+二つの六点組の例では線織を入れ替えて双方の鉛筆の特異値を比較する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
