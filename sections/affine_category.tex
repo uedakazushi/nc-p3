@@ -1,0 +1,79 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{無標識の圏からアフィン底と標準対象を復元する}
+\label{sec:affine-category}
+
+$A$ を定理\ref{thm:affine-noetherian}の族とし、
+$\mathcal C_A=\qgr A,\ Q_i=e_iA,\ P_i=\pi Q_i$ と置く。
+ここでは最初に $R$ の作用を指定しなくてもよい。
+閉点が有限型の複素点であることも仮定しない。
+
+\begin{lemma}[中心と局所化]\label{lem:affine-category-center}
+$\mathcal C_A$ の射は底の局所化と両立し、
+\[
+ A_{ij}\simeq\operatorname{Hom}_{\mathcal C_A}(P_j,P_i),\qquad
+ R\simeq\operatorname{End}(\operatorname{Id}_{\mathcal C_A})
+\]
+となる。任意のイデアル $\mathfrak a\subset R$ に対し
+$\mathfrak a$ で零になる対象の充満部分圏は $\qgr(A/\mathfrak a A)$ に同値である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:affine-noetherian}により有限生成加群の高い切断は有限表示を持つ。
+補題\ref{lem:relative-category}と同じく、射は切断間の次数付き射の帰納極限である。
+有限表示からの次数付き射は有限個の位置の項による核で表せるので、
+この表示から局所化との両立を得る。
+$\mathfrak a$ は有限生成なので、各生成元が商圏で消えるならば、
+十分高い一つの切断が既に $A/\mathfrak a A$ 加群となり、射も同じである。
+
+最初の同型は各極大イデアルで局所化して確かめる。
+定理\ref{thm:relative-category-lift}の最後の左乗法の計算は、
+任意の剰余体に対して、有限自由複体と単純のAS双対性だけを使う。
+従って全ての局所化で同型となり、大域的にも同型である。
+特に各 $P_i$ の自己準同型は $R$ である。
+恒等関手の自己準同型は、隣接射の加群が正の一定階数の束で忠実だから、
+全ての $P_i$ に同じ元で作用する。
+任意の対象への有限個の $P_i$ の和からの全射によりこれで作用は尽きる。
+\end{proof}
+
+\paragraph{標準対象を指定しない条件}
+今度は圏の中心として $R$ を取り、補題\ref{lem:relative-category}と同じく
+有限 $R$ 加群とのテンソル積を有限表示による余核で定める。
+平坦性はこのテンソル積が有限 $R$ 加群の短完全列を保つことをいう。
+次の二条件を課す。
+\begin{enumerate}
+\item $Y$ は平坦である。
+\item 任意の極大イデアル $\mathfrak m$ に対し、
+$Y\otimes_R\kappa(\mathfrak m)$ が $\mathfrak m$ で零になる圏の中で
+定理\ref{thm:intrinsic-standard-objects}の三条件を満たす。
+階数と拡大の次元はこの剰余体上で読む。
+\end{enumerate}
+以下、この条件を満たす対象を底上の標準対象と呼ぶ。
+
+\begin{lemma}[剰余体と閉点からの延長]\label{lem:affine-category-open}
+閉点で上の第二条件が成立する平坦な $Y$ は、
+その点のある主開近傍で一つの $P_i$ に同型である。
+\end{lemma}
+\begin{proof}
+まず剰余体 $k$ が代数閉でなくても内在的判定が使えることを確認する。
+全経路が体上のベクトル空間なので、整域性は代数閉包上から降り、
+Noether性は定理\ref{thm:affine-noetherian}による。
+独立稿 \path{papers/elliptic-equivalences.tex} の \path{lem:duality} は
+$k$ 上で同じ証明が通る。実際、切断からの拡大は次数付き拡大の帰納極限で、
+単純の有限自由解消とAS双対性による計算により
+連続四項との完全対が得られる。それらは単純の解消と有限生成加群の
+長さ4以下の自由解消により導来圏を生成するから全対象との完全対を得る。
+定理\ref{thm:intrinsic-standard-objects}の証明の残りは、
+拡大類の $k$ 基底による拡大、全切断の極小自由解消、
+階数と整数次数の優越順序、および余核のHilbert多項式の消滅である。
+これらに代数閉性は不要であり、判定から既に $k$ 上で $\bar P_i$ を得る。
+
+$Y=\pi M$ と書く。平坦性により $\mathfrak m\hookrightarrow R$ を用いると、
+十分高い全ての $j$ で $\operatorname{Tor}_1^R(k,M_j)=0$ である。
+したがって $R_{\mathfrak m}$ 上でこれらの項は自由である。
+定理\ref{thm:relative-category-lift}の持上げの証明をこの局所環で使えば
+$Y_{\mathfrak m}\simeq (P_i)_{\mathfrak m}$ となる。
+その同型と逆は補題\ref{lem:affine-category-center}により
+ある主開近傍で射として定義でき、二つの合成の等式もさらに縮めて成立する。
+ここで各次数の自由性を個別に開近傍へ広げてはいない。
+\end{proof}
+
+\input{../sections/affine_category_lines}
