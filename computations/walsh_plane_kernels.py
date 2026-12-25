@@ -41,7 +41,8 @@ def model(i, j):
     """Smith bases for M, M', with Phi and Psi multiplying to two."""
     if len(i) + len(j) > 12:
         raise ValueError("Picard number would exceed 20")
-    # Phi is twice identity on the first block, identity on the second.
+    # In each source put its own quotient first. Both maps swap the
+    # blocks and double the second source block.
     r = list(i) + [row << 7 for row in j]
     r_prime = list(j) + [row << 7 for row in i]
     return span(r), span(r_prime)

@@ -2612,6 +2612,23 @@ print(sorted(counts()[5].items()))
 PY
 ```
 
+### 印を指定した二曲面の特殊化
+
+[法四での相互の包含条件](../../sections/walsh_plane_specialization.tex) は、
+既存の Picard 格子を代数的に保つときの Brauer 群の全関係を制御する。
+元の切断にある適合性と不適合性は両方で保てる。
+二つの印を指定すると [位数の九通りと最小 Picard 数](../../sections/walsh_plane_specialization_mark.tex)
+が実現できる。Picard 数九では一本の双接線上で同じ像を与える印が百二十八個ずつに分かれる。
+
+```sh
+python3 computations/walsh_plane_specialization.py
+python3 -m unittest discover -s tests -p test_walsh_plane_specialization.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_specialization import line_pairs, orders
+print(sorted({orders(x, y) for x, y in line_pairs(4)}))
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
