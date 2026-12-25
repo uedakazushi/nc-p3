@@ -3821,6 +3821,28 @@ PY
 四変数の二次式の二階微分行列式を二次方程式の判別式と照合する。
 例では法 101 で分岐が八つ、導手は相異なる七点で、一点だけが対角線の像にある。
 
+### 射影中心としての拡大類
+
+[次数二の法束と二つの鉛筆](../../sections/plane_cayley_projection.tex) による次数六の埋込みを取る。
+[拡大の境界写像](../../sections/plane_cayley_projection_boundary.tex) で二つの鉛筆を同定し、
+[拡大類そのものを中心に射影](../../sections/plane_cayley_projection_centre.tex) する。
+[割線のスキーム](../../sections/plane_cayley_projection_secants.tex) により残りの七本の部分直線束が得られる。
+
+```sh
+python3 computations/plane_cayley_projection.py
+python3 -m unittest discover -s tests -p test_plane_cayley_projection.py
+PYTHONPATH=computations python3 - <<'PY'
+import sympy as sp
+from plane_cayley_projection import secant, centre
+print(secant())
+print(centre(sp.Matrix(2, 2, sp.symbols('s0:4'))))
+PY
+```
+
+二つの鉛筆の同定後の中心は交代行列であり、二根を交換した割線に乗る。
+一尖点の例で、型 (4,2) の曲線と交換した像との交叉から対角成分を除く計算を行う。
+法 101 のアフィン部分の残りの長さは十四、対角線で切ると一となる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
