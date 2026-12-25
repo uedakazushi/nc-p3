@@ -2480,3 +2480,19 @@ PY
 ```
 
 三次錐の例は既存の計算を使う。同じ判別式の同じ点で、Gauss写像の値と、三つの表示での核の値を比べる。最後の例は基点を持つ系で、三重点の射影接錐が節点を持ち、そこで一次部分の余階数が1になる。
+
+### 楕円四次の族の極因子
+
+[一般の鉛筆の四交点](../../sections/reflection_line_j.tex) から得る j 不変量の [極因子](../../sections/reflection_line_j_divisor.tex) は直線の空間で十二次である。[余法線が与える旗](../../sections/reflection_line_j_contact.tex) の第一因子と [平面成分の回収](../../sections/reflection_line_j_planes.tex) を使う。[二族の交換](../../sections/reflection_line_j_dual.tex) は四平面の場合に限る。[圏の復元](../../sections/reflection_line_j_inverse.tex) には平面と滑らかな三次曲線の錐の場合だけ交線の非零二捩れを加える。
+
+```sh
+python3 computations/reflection_line_j.py
+python3 -m unittest discover -s tests -p test_reflection_line_j.py
+python3 - <<'PY'
+import sympy as sp
+from computations.reflection_line_j import tetrahedron, invariants
+print(sp.factor(invariants(tetrahedron(*sp.symbols("a b c d"))[0])[-1]))
+PY
+```
+
+二根が一般の接触で合流する場合と交叉する二枝に対応する場合を比べる。四面体の六つの稜の条件は一つの座標図では一つが単元となり、残る五つが二乗で現れる。双対図でも不変量は一致する。
