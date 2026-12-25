@@ -2312,6 +2312,25 @@ PY
 
 位数四以下の部分群、八捩れ上の原点の取り替え、二つの型での定数根を照合する。
 
+### 階数一の六つの印
+
+[定数格子の六座標](../../sections/reflection_six_marks.tex) により
+[共通部分](../../sections/reflection_six_marks_match.tex) を比べる。
+[被約な商の圏の集合の一致](../../sections/reflection_six_marks_complete.tex) は
+二点の符号を替えて例外の母数を避けることで示す。
+
+```sh
+python3 computations/reflection_six_marks.py
+python3 -m unittest discover -s tests -p test_reflection_six_marks.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_six_marks import SixMarks
+print(SixMarks(2).groups())
+PY
+```
+
+出力は位数四の部分群と二束の指定点の組を六つの印でまとめたもの。
+原点の変更など三次元の圏での同一視を施す前の個数である。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
