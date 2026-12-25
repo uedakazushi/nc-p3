@@ -1522,6 +1522,31 @@ PY
 無限遠を除外し、有理数上で消去して五次曲線上の長さ15、被約な長さ15、鉛筆の座標の冪の階数15を得る。
 この標本の計算は、一般の圏が相異なることやモノドロミーの証明には使わない。
 
+## 五次曲線のJacobi多様体と二つの鉛筆
+
+滑らかな平面五次曲線を一つ固定する。平面の普遍商束の対称平方が [三倍シータ系の素因子](../../sections/product_theta.tex) を定める。
+シータとの交わりは二点の和と二点の和の差全体で被約。[原点の接錐](../../sections/product_tangent.tex) は対称三行の行列式の二乗。
+[一般点の線束から鉛筆を復元する定理](../../sections/product_jacobian.tex) は五次曲線の一般性を仮定しない。
+平面切断の二乗で捻った次数十の束の五行の線型表示で [交代化の核](../../sections/product_alternation.tex) を取り、その対称な積の核が定める二次曲線を使う。
+[四点を通る二次曲線の鉛筆](../../sections/product_bad_pencil.tex) と [次数七の射](../../sections/product_bad_pair.tex) が悪い部分の次元を抑える。
+反転した線束は転置行列から得る。二つのファイバーの交換とは別に作用する。
+
+```sh
+python3 computations/product_theta.py
+python3 -m unittest discover -s tests -p test_product_theta.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_theta import presentation, recover
+import sympy as sp
+m = presentation()
+a, b = (recover(x)[1] for x in (m, m.T))
+print(sp.Matrix.hstack(a.reshape(9, 1), b.reshape(9, 1)).rank())
+PY
+```
+
+前項と同じ標本で両方の交代化の階数は14、復元した二次式はともに非退化で互いに独立。
+対角行列でカップ積を六つの平方の基底で計算すると、行列式の二乗との比は −65536 である。
+検算は双有理性や全ての五次曲線についての証明から独立である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
