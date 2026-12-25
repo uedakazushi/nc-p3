@@ -150,7 +150,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 ### 可換点の節点と不変超平面
 
 [可換点の共法線](../../sections/product_cubic_gap.tex) から [節点条件の差](../../sections/product_cubic_gap_normal.tex) を圏の一次変形上の線型形式として求める。
-[不変超平面](../../sections/product_cubic_plane.tex) を検出し、[五点](../../sections/product_cubic_plane_frame.tex) で一次変形全体を復元する。
+[不変超平面](../../sections/product_cubic_plane.tex) を検出し、[五点](../../sections/product_cubic_plane_frame.tex) で一次変形全体を復元する。[二族の像の一致](../../sections/product_cubic_rulings.tex) は [十五本の節点条件](../../sections/product_cubic_rulings_nodes.tex) から高次でも復元できる。
 
 ## 成分別の証明と交叉
 
