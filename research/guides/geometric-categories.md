@@ -5221,6 +5221,24 @@ PY
 切断とファイバー成分の交叉を組み、切断が通らない成分と四本の切断を抜き出す。
 二元関係の長さの制約と重みの合計、二重被覆の縮約による自己交叉の変化を確認する。
 
+### ファイバー上の二捩れ条件と切断の高さ
+
+[四本の切断が与える高さ](../../sections/septic_two_sections.tex)、
+[二点の交換と候補数](../../sections/septic_two_sections_quotient.tex) を参照。
+
+```sh
+python3 computations/septic_two_sections.py
+python3 -m unittest discover -s tests -p test_septic_two_sections.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_sections import bounds
+print(list(bounds((1, 2))))
+PY
+```
+
+零切断とファイバー、各ファイバーの負定値な鎖を使って有理数上で直交射影を計算する。
+二倍の切断では零切断との交点を零とした場合の高さとの差から交点数を求める。
+`None` は全ての滑らかなファイバーで二捩れとなる場合である。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
