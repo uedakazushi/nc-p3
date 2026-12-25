@@ -3668,6 +3668,27 @@ PY
 四百二十個の行列は百三十五次元を張る。補助平面を別々に取った括弧積により残る一次元が得られる。
 二を法とするのは、節点の局所モノドロミーから得る整な Lie 環の元に対してである。
 
+### Prym の周期写像からの分岐値の読取り
+
+[五次被覆の跡の対](../../sections/cubic_luroth_trace_form.tex) は、一般に
+[滑らかな判別四次を持つ網](../../sections/cubic_luroth_trace_form_net.tex) を与える。
+[Prym の周期写像の微分](../../sections/cubic_luroth_trace_form_period.tex) をこの対で書くと、
+[階数三の八点](../../sections/cubic_luroth_trace_form_branch.tex) が分岐値の四次埋込みになる。
+八点から三点を張る平面を中心として射影すれば、残る点の複比が分かる。
+
+```sh
+python3 computations/cubic_luroth_trace_form.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_trace_form.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_trace_form import A, B, quartic
+print(A, B)
+print(quartic())
+PY
+```
+
+法 101 で商代数の乗法の跡から三行列を計算し、線型独立性、行列式の滑らかさと分岐値、微分の五方向の独立性を確認する。
+同じ四次式の中で二次曲線に制限して得る八次式は、五次の鉛筆の判別式の定数倍になる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
