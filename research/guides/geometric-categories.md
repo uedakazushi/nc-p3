@@ -79,6 +79,25 @@ PY
 有理数上の行列式の非消滅を有限体上で証明し、一般の切断の組では同時制限が同型と分かる。
 行列式の証人自体の滑らかさを使わない。高次の変形での同一性は別途証明が必要となる。
 
+### 十直線の持上げと二重ベクトル場
+
+[十個の楕円束](../../sections/relative_lines.tex)、
+[九つの独立な周期](../../sections/relative_lines_periods.tex)、
+[全直線の上での表示](../../sections/relative_lines_field.tex) を参照。
+
+```sh
+python3 computations/relative_lines.py
+python3 -m unittest discover -s tests -p test_relative_lines.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_lines import gram
+print(sum(map(sum, gram())))
+PY
+```
+
+十個の楕円束の交点行列と、五つの線型形式の平方差を使った検算である。
+各組の階数、総和による関係と五組での階数を調べる。
+検算の特殊な四式は線型条件を調べるために使い、K3 の滑らかさは一般の組に対して証明する。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
