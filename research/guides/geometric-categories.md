@@ -3908,6 +3908,27 @@ PY
 次数二の del Pezzo 曲面の格子上で七本組を二次変換し、Geiser対合を除く。
 288 頂点、1008 個の六本組、各頂点で 35 近傍と共有数三を確認する。
 
+### 二次曲面の六点と種数二の余接束
+
+[二つの鉛筆から二次曲面の六点へ移し](../../sections/plane_cayley_quadric.tex)、
+[横断性を外して六つの極を保つ](../../sections/plane_cayley_quadric_poles.tex)。
+[滑らかな判別四次全体での逆構成](../../sections/plane_cayley_quadric_open.tex) により
+[二組の六点付き直線との双有理対応](../../sections/plane_cayley_quadric_tangent.tex) が得られる。
+
+```sh
+python3 computations/plane_cayley_quadric.py
+python3 -m unittest discover -s tests -p test_plane_cayley_quadric.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_quadric import A, BRANCH, QUINTIC, determinant
+print(A)
+print(BRANCH.factor())
+print(determinant(QUINTIC, A))
+PY
+```
+
+八次式の根が一組衝突する例で残りの六次式の値と判別式は法 101 で 57, 100 になる。
+六つの印を選び直し、どの四次も滑らかでその二次曲線への制限が所定の八次式になることを調べる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
