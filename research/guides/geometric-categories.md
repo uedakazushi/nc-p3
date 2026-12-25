@@ -4180,6 +4180,28 @@ PY
 三変数を独立にして辺から面への写像と二十四通りの置換作用を確かめる。
 二重根の二組で二点が別成分にある条件、跡形式の判別式も確認する。
 
+### ガウス整数のアーベル曲面の六つの楕円曲線対
+
+[型 (1,2) の鉛筆](../../sections/quantum_gaussian.tex) に
+[滑らかな巡回平面四次](../../sections/quantum_gaussian_smooth.tex) と
+[六つの特異な員](../../sections/quantum_gaussian_six.tex) が現れる。
+[中間二重被覆の楕円線織](../../sections/quantum_gaussian_kummer.tex) は
+負成分の例外に現れた Kummer 曲面に載る。
+
+```sh
+python3 computations/quantum_gaussian.py
+python3 -m unittest discover -s tests -p test_quantum_gaussian.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_gaussian import PAIRS
+for m in PAIRS:
+    print(m, m.det().expand())
+PY
+```
+
+三つの分解の Hermite 行列と行列式のノルムを確かめる。
+二捩れ上で四基点、六つの交点対、スカラー作用を区別する。
+特異値の尽性は吹上げの Euler 数から証明する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
