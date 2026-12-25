@@ -4679,6 +4679,24 @@ PY
 三次変換後の基本対称式を求め、消去で生じる直線を除いてから平方完成し、
 二次錐上の曲線の尖点と付着点における接触次数を確認する。
 
+### 調和な七点と Legendre 族の節点
+
+[順序付き分岐値と商曲線](../../sections/harmonic_legendre.tex) を
+[尖点を持つ反標準曲線](../../sections/harmonic_legendre_cusp.tex) に延ばす。
+[節点三次曲線の乗法群](../../sections/harmonic_legendre_order.tex) で中央成分との交叉を読む。
+
+```sh
+python3 computations/harmonic_legendre.py
+python3 -m unittest discover -s tests -p test_harmonic_legendre.py
+PYTHONPATH=computations python3 - <<'PY'
+from harmonic_legendre import cusp
+for t in [-3, 0, 1]:
+    print(t, cusp(t))
+PY
+```
+
+二次同種写像、標識の交換、尖点の正規化と節点三次曲線上の印の位数を照合する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
