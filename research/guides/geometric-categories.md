@@ -4221,6 +4221,26 @@ PY
 Hermite 形式の短いベクトルから等長群を求める。基点での平行移動も合わせ、
 特異な六員の二捩れの上で像と核を計算する。複比から得る j の極の位数も確認する。
 
+### 中間の楕円曲線を固定した量子閉代表の K3 曲面
+
+[対角商の特異点](../../sections/quantum_diagonal.tex) を解消して
+[二本の曲線を収縮](../../sections/quantum_diagonal_minimal.tex) する。
+[二十曲線の交点格子](../../sections/quantum_diagonal_boundary.tex) と
+[開集合からの圏の復元](../../sections/quantum_diagonal_category.tex) を得る。
+
+```sh
+python3 computations/quantum_diagonal.py
+python3 -m unittest discover -s tests -p test_quantum_diagonal.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_diagonal import intersection
+print(intersection().det())
+PY
+```
+
+二形式が解消でどう変わるかを局所座標で照合する。
+二十曲線の行列から原始的な関係一つと十九次の小行列式を求める。
+ここでの判別式は曲線が生成する格子のものである。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
