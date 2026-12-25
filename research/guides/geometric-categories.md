@@ -3864,6 +3864,27 @@ PY
 法 101 で分岐八次式の判別式が 38、導手の消去七次式の判別式が 83 となる。
 対角線の像で切ると指定した五点だけが残る。一般係数でも判別式の公式を確認する。
 
+### 七点と種数二の余接束
+
+[六つの二重極に付随する二次微分](../../sections/plane_cayley_genus_two.tex) を引くと
+[種数二の曲線上の正則二次微分](../../sections/plane_cayley_genus_two_inverse.tex) が残る。
+一つの Weierstrass 点を付けると五尖点の六次曲線が戻る。
+[圏と余接束の間の次数は二十一と六](../../sections/plane_cayley_genus_two_incidence.tex) で、
+[種数三の一形式の十二の単純極](../../sections/plane_cayley_genus_two_period.tex) による復元もできる。
+
+```sh
+python3 computations/plane_cayley_genus_two.py
+python3 -m unittest discover -s tests -p test_plane_cayley_genus_two.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_genus_two import all_six, cotangent
+for p, a, b in all_six():
+    print(p, cotangent(p, a))
+PY
+```
+
+二次微分の分子の変換則を照合し、六点全てを順に無限遠に移して八次式を復元する。
+分子を五次式で割った余りと無限遠での最高次係数から極の係数も確かめる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
