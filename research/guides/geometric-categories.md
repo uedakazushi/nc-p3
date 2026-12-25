@@ -5239,6 +5239,24 @@ PY
 二倍の切断では零切断との交点を零とした場合の高さとの差から交点数を求める。
 `None` は全ての滑らかなファイバーで二捩れとなる場合である。
 
+### 二節点の位置を決める二条件
+
+[超楕円性と分岐切断](../../sections/septic_two_gluing.tex)、
+[対称平方上の第二Chern数](../../sections/septic_two_gluing_bundle.tex)、
+[非超楕円の場合の長さ二](../../sections/septic_two_gluing_length.tex) を参照。
+
+```sh
+python3 computations/septic_two_gluing.py
+python3 -m unittest discover -s tests -p test_septic_two_gluing.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_two_gluing import chern
+print(chern())
+PY
+```
+
+普遍線束を一点で規格化した際の次数と二条件の交叉数を検算する。
+`y²=x³+6x²+x` の例では `b=±2` について `d=(y-bx)/(x+1)` と置き、分岐切断 `(y+x)(1-d)²` の反不変部分と二点の零因子を計算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
