@@ -109,6 +109,10 @@ PY
 [普遍圏が降りる最小の移動](../../sections/affine_shift_universal.tex) は四段である。
 起点を四を法として残す被覆と、移動群そのものを四次巡回群に変える操作は区別する。
 
+[節点曲線と二次元トーラス](../../sections/affine_nodal_family.tex) の積に、各幾何点で同じ可換窓となる族を置く。
+節点を一周する移動量が四の倍数のときだけ圏の形式を持つ。
+[直線の両端での gerbe の比較](../../sections/affine_nodal.tex) により、共通の捻りでもこの条件は緩まない。
+
 ### 残余線型系を捨てた一次変形の復元
 
 [可換点の圏の接空間](../../sections/relative_periods.tex)、
