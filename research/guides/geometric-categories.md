@@ -1413,6 +1413,26 @@ print([lines()[0, i] for i in range(1, 8)])
 PY
 ```
 
+### 例外束とその射影化における最小切断
+
+七点の圏から [次数二の del Pezzo 曲面と階数二の例外束](../../sections/plane_cayley_bundle.tex) を得る。
+非分裂拡大の行列式に反標準類を足すと、七点への吹下げが定まる。
+[直線束での捻り](../../sections/plane_cayley_bundle_twist.tex) を許すと偶シータ標数に戻る。
+[二次曲面上の直線族](../../sections/plane_cayley_bundle_lines.tex) はその射影化であり、
+[法束の次数が最小な切断](../../sections/plane_cayley_bundle_sections.tex) が八点を復元する。
+
+```sh
+python3 computations/plane_cayley_bundle.py
+python3 -m unittest discover -s tests -p test_plane_cayley_bundle.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_bundle import plane_groups, minimal, inner, K
+g = next(iter(plane_groups().values()))
+d, lines, divs = minimal(g, 0)
+assert [inner(K, m) for m in lines] == [0]*8
+assert all(inner(d, e) == -1 for (i, j), e in divs.items() if i == 0)
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
