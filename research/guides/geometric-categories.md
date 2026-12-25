@@ -135,6 +135,25 @@ PY
 滑らかな楕円四次曲線の二点における行列式を計算し、鉛筆の錐の接空間と制限の核を比較する。
 法空間の次元と線型系の交点数の検算であり、グラフの閉包の同定には普遍切断の微分を使う。
 
+### 半標準極限の偏極と法方向
+
+[一意な二次超曲面](../../sections/relative_limit.tex)、
+[鉛筆と法方向への逆構成](../../sections/relative_limit_inverse.tex)、
+[四つの半標準束](../../sections/relative_limit_roots.tex) を参照。
+
+```sh
+python3 computations/relative_limit.py
+python3 -m unittest discover -s tests -p test_relative_limit.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_limit import ranks
+print(ranks(3))
+PY
+```
+
+楕円四次曲線上の次数 8 の写像で像が等しい二点の割線を使う。
+一次式、二次式、二つの平面族の束の切断の制限を有限体上で比べる。
+検算は有限個の二点で行い、任意の極限での復元はイデアル層の解消から証明する。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
