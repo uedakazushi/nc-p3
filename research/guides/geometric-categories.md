@@ -2145,6 +2145,26 @@ PY
 表では恒等と超過8より大きな行を除く。検算は各置換の実際の巡回数を独立に求める。
 八点を保つ作用は、標数101で虚数単位を10に送って三点の像から複比を比較した。相異なる八点のままであり、標数零の自己同型数の上界を与える。
 
+### 八点の変動が三次元となる反転の鉛筆
+
+[階数三の二型](../../sections/reflection_three.tex) は二次同種写像を先に取るか、
+分解不能な四枚被覆の後で対合の商を取る。
+[一定の根](../../sections/reflection_three_roots.tex) が二十四本か八本かで
+[母数を忘れた曲面の圏からも区別](../../sections/reflection_three_match.tex) できる。
+
+```sh
+python3 computations/reflection_three.py
+python3 -m unittest discover -s tests -p test_reflection_three.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_three import parts
+for sign in (1, -1):
+    constant, moving = parts(sign)
+    print(len(constant), len(moving))
+PY
+```
+
+根を二倍した整数ベクトルで走査し、内積の分布、両空間の次元、三軸への八座標の射影を検査する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
