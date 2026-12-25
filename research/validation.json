@@ -1,37 +1,39 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 2867,
+  "mathematical_version": 2868,
   "organization_revision": 7,
-  "scope": "Walshの正規な適合切断を、基底を持たない階数三の部分格子と向き付きMukai格子から復元。十九次元のIV型領域の許容部分の商を決定し、反対窓による商の全周期上の三分岐因子のうち、適合するものは二次曲面の二重被覆の因子だけと証明。",
+  "scope": "Walshの切断のPicard格子がU(2)のとき、切断と圏の組を、同じ超越格子を持つ二枚の四次K3曲面の対と対応させた。次数八の楕円鉛筆を使う相対Quotと二つの相対Picardで両方向を構成し、固定した二重被覆での個数を決定。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walshの正規な適合切断を、基底を持たない階数三の部分格子と向き付きMukai格子から復元。十九次元のIV型領域の許容部分の商を決定し、反対窓による商の全周期上の三分岐因子のうち、適合するものは二次曲面の二重被覆の因子だけと証明。",
+    "note": "Walshの切断のPicard格子がU(2)のとき、切断と圏の組を、同じ超越格子を持つ二枚の四次K3曲面の対と対応させた。次数八の楕円鉛筆を使う相対Quotと二つの相対Picardで両方向を構成し、固定した二重被覆での個数を決定。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_period.tex:lem:walsh-period",
-      "sections/walsh_period_recovery.tex:thm:walsh-period-recovery",
-      "sections/walsh_period_group.tex:lem:walsh-period-group",
-      "sections/walsh_period_image.tex:thm:walsh-period-image",
-      "sections/walsh_period_reflections.tex:lem:walsh-period-reflections",
-      "sections/walsh_period_branch.tex:thm:walsh-period-branch",
-      "sections/walsh_period_orbits.tex:prop:walsh-period-orbits",
-      "sections/walsh_period_orbits.tex:prop:walsh-period-deck"
+      "sections/walsh_eight.tex:lem:walsh-eight",
+      "sections/walsh_eight_basis.tex:lem:walsh-eight-basis",
+      "sections/walsh_eight_inverse.tex:thm:walsh-eight-inverse",
+      "sections/walsh_eight_isometries.tex:lem:walsh-eight-isometries",
+      "sections/walsh_eight_four.tex:thm:walsh-eight-four",
+      "sections/walsh_eight_number.tex:thm:walsh-eight-number",
+      "sections/walsh_eight_examples.tex:prop:walsh-eight-examples",
+      "sections/walsh_eight_quot.tex:lem:walsh-eight-quot",
+      "sections/walsh_eight_transform.tex:thm:walsh-eight-transform",
+      "sections/walsh_eight_picard.tex:cor:walsh-eight-picard"
     ],
-    "checked": "原始性、ネフな偏極の壁と例外鎖の持上げ、部分格子によるKummer類の復元、向きを忘れた反対窓、判別形式、鏡の全型と軌道、二次錐での対合を点検。法16での等長群と各鏡の代表を検算。",
-    "limits": "正規な適合切断の複素点を分類。許容部分は局所有限な超平面配置の条件で与え、開性は仮定しない。全周期の商の分岐因子を制限しており、余次元二以上の全固定部分は分類しない。"
+    "checked": "Kummer類の規格化、整基底と周期の向き、判別群の貼合せ、自己同型と三つの位数、整ファイバーでの安定な商、普遍層の捻りと同値、逆変換の次数を点検。行列と位数を検算。",
+    "limits": "切断のPicard格子がU(2)と等しい場合の複素点。固定曲面上の個数は切断を指定したまま数えたもの。切断を忘れたときの重複やPicard格子の拡大での同一視は別問題。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "K3 period and Torelli theorems, integral indefinite lattice theory as cited, previously established admissibility and lift criteria and walsh-geometry th:stack, reduction in two hyperbolic planes, and the cohomological trace of a finite double cover. The statements are about complex points. No independent audit or novelty claim."
+      "K3 period and Torelli theorems and Saint-Donat as cited, walsh-geometry th:double and spherical bundles, Serre duality, the local compactified Picard and relative spherical twist argument for integral Gorenstein genus one fibers, Riemann-Roch and the K3 Mukai lattice. Complex points. No independent audit or novelty claim."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -633,15 +635,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and sections on the type IV periods of admissible normal sections, exceptional chains, orientation and branch divisors.",
+    "scope": "Plan and sections on double covers, elliptic octics, transcendental Hodge lattices and universal quotients.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2864 (2e627999), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 6916 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7206,
-    "current_description": "既存7198件と証明資産を保持。全ての正規な適合切断の周期、向きと反対窓、分岐の三因子と二重被覆の証明を記載。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7216,
+    "current_description": "既存7206件と証明資産を保持。二重被覆の持上げと楕円八次、四次曲面対の逆構成、相対QuotとPicardの証明を記載。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2890,8 +2892,8 @@
       ]
     },
     "after": {
-      "nodes": 10361,
-      "edges": 31511,
+      "nodes": 10371,
+      "edges": 31538,
       "sizes": [
         912,
         1274,
@@ -2925,24 +2927,28 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:walsh-period",
-        "thm:walsh-period-recovery",
-        "lem:walsh-period-group",
-        "thm:walsh-period-image",
-        "lem:walsh-period-reflections",
-        "thm:walsh-period-branch",
-        "prop:walsh-period-orbits",
-        "prop:walsh-period-deck"
+        "lem:walsh-eight",
+        "lem:walsh-eight-basis",
+        "thm:walsh-eight-inverse",
+        "lem:walsh-eight-isometries",
+        "thm:walsh-eight-four",
+        "thm:walsh-eight-number",
+        "prop:walsh-eight-examples",
+        "lem:walsh-eight-quot",
+        "thm:walsh-eight-transform",
+        "cor:walsh-eight-picard"
       ],
       "sizes": [
-        1298,
-        1304,
-        1304,
-        1308,
-        1309,
-        1311,
         1312,
-        1312
+        1314,
+        1316,
+        1317,
+        1318,
+        1319,
+        1320,
+        1315,
+        1320,
+        1323
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -3003,27 +3009,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 2867,
+    "version": 2868,
     "results": [
       {
-        "command": "python3 computations/walsh_period.py and tests/test_walsh_period.py",
+        "command": "python3 computations/walsh_eight.py and tests/test_walsh_eight.py",
         "result": "PASS",
-        "scope": "Enumerated all 64 discriminant elements and 16 automorphisms with their lifts, the four reflective types and orbit representatives. Checked an elliptic example and the dual short-class substitution."
+        "scope": "Verified the unimodular basis and discriminant group actions, the normalized counts and the automorphism indices."
       },
       {
-        "command": "sections/walsh_period*.tex",
+        "command": "sections/walsh_eight*.tex",
         "result": "PASS",
-        "scope": "Reviewed integral lifts and Weyl corrections, orientation with no marked basis, period realization and gluing, the reflective locus, integral orbit reduction, double covers over smooth quadrics and cones. The statement concerns ambient divisorial ramification. External labels in extracts supply numbers without hyperlink targets. No independent audit."
+        "scope": "Checked both lattice constructions, orientation, the gluing argument and special periods, all three automorphism orders, stability for integral fibers, universal quotient, degree and sign in both relative Picard descriptions. External labels in extracts supply numbers without hyperlink targets. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 8 additional closures of sizes 1298, 1304, 1304, 1308, 1309, 1311, 1312, 1312 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 10 additional closures of sizes 1312, 1314, 1316, 1317, 1318, 1319, 1320, 1315, 1320, 1323 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 43-page integrated sections with 10 external labels and 11-page extract with 10 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 50-page integrated sections with 11 external labels and 12-page extract with 2 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

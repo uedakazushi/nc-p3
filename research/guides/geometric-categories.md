@@ -2175,3 +2175,34 @@ PY
 前者が[二次曲面の二重被覆](../../sections/walsh_period_branch.tex)を与える。
 [各因子の既約性と被覆対合の作用](../../sections/walsh_period_orbits.tex)では
 二次錐を含む。余次元2以上の全ての固定部分を列挙したわけではない。
+
+### Walshの二重被覆と二つの四次曲面
+
+切断のPicard格子が二つの罫線の引戻しの張る U(2) に等しいとする。
+[一方の罫線と二つの持上げの一方](../../sections/walsh_eight.tex)を選び、
+[Mukai格子の中で双曲平面を取り替える](../../sections/walsh_eight_basis.tex)と、
+捻りのない滑らかな四次曲面に次数8の楕円鉛筆が得られる。
+[逆行列による復元](../../sections/walsh_eight_inverse.tex)では
+二つの罫線に垂直で点と −1 で交わる等方元を零次に取る。
+
+```sh
+python3 computations/walsh_eight.py
+python3 -m unittest discover -s tests -p test_walsh_eight.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_eight import BASIS, LIFT, SWAP, discriminant_action
+print(BASIS.det(), discriminant_action(SWAP*LIFT))
+print([2**37 // m for m in (2, 4, 8)])
+PY
+```
+
+[超越格子からの貼合せ](../../sections/walsh_eight_isometries.tex)で四本の鉛筆と二曲面を数える。
+二つの操作の積は行列式 −1 の基底変更後、判別群で列 (3, 0), (0, 1) を持つ。
+[一方の変更は相手の四次曲面、両方の変更は同じ曲面の相手の鉛筆](../../sections/walsh_eight_four.tex)となる。
+最後の出力は二重被覆の曲面を固定した[切断と圏の組の個数](../../sections/walsh_eight_number.tex)である。
+[三つの位数の実現](../../sections/walsh_eight_examples.tex)には
+二次曲面の四隅での一次項と有理固有空間の次元を使う。
+
+[安定な制限の相対Quot](../../sections/walsh_eight_quot.tex)から
+[普遍商による同値](../../sections/walsh_eight_transform.tex)を作ると、
+[次数 −4 と −3 の相対Picard](../../sections/walsh_eight_picard.tex)が
+順に二重被覆ともう一枚の四次曲面になる。前者の普遍層は逆のBrauer類で捻られる。
