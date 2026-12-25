@@ -2238,6 +2238,24 @@ PY
 母数直線への射影作用、基点のある四つの鉛筆の交換を検査し、
 四捩れ点の平行移動による残余二点の座標を加法公式と照合する。
 
+### 種数五の残余対と主偏極付き Prym
+
+[二点の差](../../sections/reflection_residual_curve.tex) は四元群による商である。
+[五つの楕円因子](../../sections/reflection_residual_curve_jacobian.tex) のうち
+最初の二つは [Prym の主偏極込みでの積](../../sections/reflection_residual_curve_prym.tex) になる。
+
+```sh
+python3 computations/reflection_residual_curve.py
+python3 -m unittest discover -s tests -p test_reflection_residual_curve.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_residual_curve import branch, d
+print([u.subs(d, 3) for u in branch])
+PY
+```
+
+二重被覆の分岐集合の交わりを終結式で調べ、固定点の式を法として
+二倍の座標と二捩れ移動の座標を検算する。偏極の比較は本文の証明による。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
