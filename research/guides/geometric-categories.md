@@ -3492,6 +3492,27 @@ PY
 十個の余因子と行列式の微分の階数を例で検査する。
 Pfaffian は第一行の余因子展開で計算し、三十六通りの標数を保つ計算と、三十五個の四対四分割を動かす計算を区別する。
 
+### 五次被覆の上の K3 曲面
+
+五次被覆に対応する八次式 $F$ を固定する。$F(b^2q^3)=0$ は射影直線と射影平面の積の型 $(2,3)$ の曲面である。
+[相対特異スキーム](../../sections/cubic_luroth_k3.tex) は八つの三次因子の非交和である。
+[最小解消は K3 曲面](../../sections/cubic_luroth_k3_fibres.tex) で、点 $b$ での重複度の和 $n_b$ からファイバーの型 $I_{n_b}$ が分かる。
+[一般には二十四個の節点ファイバー](../../sections/cubic_luroth_k3_general.tex) となる。
+[二つの線束と接束](../../sections/cubic_luroth_k3_bundle.tex) により、中央側の正則微分まで含めた全パラメータが得られる。
+
+```sh
+python3 computations/cubic_luroth_k3.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_k3.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_k3 import nodes, surface
+print(surface())
+print(nodes())
+PY
+```
+
+整数係数の例で、三つの微分への一次式の積九本と Jacobian 一本の行列式を 101 を法に補間する。
+次数は二十四で、微分と共通根を持たない。六つのチャートでも全空間の滑らかさを確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
