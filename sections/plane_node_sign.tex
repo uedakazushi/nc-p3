@@ -1,0 +1,73 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{二直線の順序と五本の横断線の偶奇}
+\label{sec:plane-node-sign}
+
+一本の直線の楕円曲線を指定する方法とは別に、
+二直線の順序をちょうど一つの平方根として記述できる。
+これは重みの一致や Eckardt 点を許す。
+
+\begin{theorem}[五つの重みの積の平方根]\label{thm:plane-node-sign}
+滑らかな三次曲面上で順序付きの交わらない二直線 $l,c$ と
+五本の共通横断線の番号付けを与える。このとき自然に非零の数
+$\epsilon(l,c)$ が定まり、
+\[
+             \epsilon(l,c)^2=\prod_i w_i,\qquad
+             \epsilon(c,l)=-\epsilon(l,c)
+\]
+である。横断線の番号を置換すればその符号を掛ける。
+\end{theorem}
+\begin{proof}
+$Q:c\to l$ の被覆対合を $j(z)=-z$ として、横断線の $c$ との交点を
+$[x_i:y_i]$ と書く。定義は
+\[
+               \epsilon(l,c)=
+                \prod_{i<k}\frac{x_i y_k+x_k y_i}{x_i y_k-x_k y_i}.
+\]
+交点は相異なり $Q$ による像も相異なるので全因子が非零である。
+座標の定数倍では変わらず、逆数では十因子の全てが符号を変える。
+従って座標の選び方によらない。番号置換は分母の交代性から従う。
+補題\ref{lem:plane-node-weights}の $u_i$ はこの交点に一斉に $j$ を施した点であり、
+積に影響しない。その補題で $w_i$ を全て掛けると負号が十個出て平方の式を得る。
+
+交換の計算もまず一般の五点で行う。$s_i=u_i^2$、
+$r=N/D$ とし、命題\ref{prop:plane-node-elliptic-independence}の
+$\alpha,\beta,\gamma$ を使う。
+$R=-r$ の分岐点を $p,q$ とすると
+$\alpha t^2+\beta t+\gamma$ の根である。
+座標 $t\mapsto(t-p)/(t-q)$ によりこちらの被覆対合も符号変更となる。
+交換後の横断線との交点は $s_i$ だから、
+$\delta=\alpha(p-q)/2$ と置けば新たな各因子は
+\[
+ \frac{\alpha s_i s_k+(\beta/2)(s_i+s_k)+\gamma}{\delta(s_i-s_k)}
+       =\frac{D(s_i)D(s_k)}{\delta(u_i+u_k)^2(u_i-u_k)} .
+\]
+実際、左の分子は
+$(N(s_i)D(s_k)-N(s_k)D(s_i))/(s_i-s_k)$ に等しく、
+$r(s_i)=u_i$ である。
+
+$P=\prod_{i<k}(u_i+u_k)$ と置く。$D(s_i)=\prod_{k\ne i}(u_i+u_k)$
+より $\prod_i D(s_i)=P^2$ である。また
+\[
+                  \delta^2=\beta^2/4-\alpha\gamma
+                             =\operatorname{Res}(N,D)=-P .
+\]
+中央の等式は二次式の終結式を展開すればよい。
+最後は $u_i$ の斉次十次式であり、
+$u_i=-u_k$ なら $N,D$ に共通根があるから $P$ の定数倍である。
+$(1,2,3,4,5)$ を代入すると $P=38102400$、終結式はその負数となる。
+従って新旧の積の比は
+\[
+               \frac{\bigl(\prod_iD(s_i)\bigr)^4}{\delta^{10}P^3}
+                         =\frac{P^5}{(-P)^5}=-1 .
+\]
+
+最後に、五点の対合軌道が互いに異なる条件は既約な開集合を与える。
+両向きの写像はここで正則に変化する。実際、補題\ref{lem:plane-node-dynamics}の
+五条件を二次式の対に課した線型方程式は核が一次元である。
+共通因子を持たない解との交差積が五点で消えれば恒等的に零だからである。
+分岐点二つを局所的に分けて座標を選べば両向きの積は正則であり、
+逆数に関する不変性で貼り合う。
+従って平方と交換の等式は分岐点に横断線が来るときにも成立する。
+\end{proof}
+
+\input{../sections/plane_node_sign_order}

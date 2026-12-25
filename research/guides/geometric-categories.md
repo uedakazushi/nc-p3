@@ -4675,6 +4675,24 @@ PY
 標数1009の同じ重みの上の十二組で六十六対の微分の外積を調べる。
 一般の乗数では楕円曲線の同型類、非常に一般の乗数では同種類で一組に決まる。
 
+### 二直線の順序と横断線の偶奇
+
+[積の平方根の定義](../../sections/plane_node_sign.tex) と
+[番号を忘れた交代式](../../sections/plane_node_sign_order.tex) を参照。
+
+```sh
+python3 computations/plane_node_sign.py
+python3 -m unittest discover -s tests -p test_plane_node_sign.py
+PYTHONPATH=computations python3 - <<'PY'
+from math import prod
+from plane_node_degree import WEIGHTS, P
+print(prod(WEIGHTS) % P, 121**2 % P)
+PY
+```
+
+横断線の一互換または二直線の交換で符号が変わり、座標の逆数では変わらない。
+標数1009の二十四点で両符号を点検し、終結式の係数を恒等式として検算する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
