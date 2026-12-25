@@ -3447,6 +3447,30 @@ PY
 例では網の行列式と五次被覆の二点の式の比は $1/119$ になる。
 三重分岐、四重分岐、二つの二重分岐を持つファイバーも別に調べる。
 
+### 七点側の因子と八つの射影同型
+
+五次被覆 $h$ を、同じ二直線の間の射影同型 $m$ と比較する。
+[一致する因子が二倍となる同型](../../sections/cubic_luroth_categories.tex) は八つであり、
+その半分の三次因子は Cayley 八点と自然に対応する。
+[七点側の圏は一つの同型、中央側の圏は八因子を避ける一点と正則微分](../../sections/cubic_luroth_categories_fibres.tex) を指定する。
+被覆に自己同型があればこれによる同一視を行う。
+
+[網の Grassmann 多様体では Plücker 束の二乗](../../sections/cubic_luroth_categories_divisor.tex) による切断である。
+一点を指定した七点側は [有理な五次元の部分](../../sections/cubic_luroth_categories_rational.tex) になる。
+一般の三次因子を $0,1,\infty$ に正規化すれば、アフィン五次元空間の有限商が得られる。
+
+```sh
+python3 computations/cubic_luroth_categories.py
+python3 -m unittest discover -s tests -p test_cubic_luroth_categories.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_luroth_categories import normal, form
+a, b = normal((1, 2, 3, 4, 5))
+print(form(a), form(b))
+PY
+```
+
+指定した三次因子の二倍が固定点因子になることと、Pfaffian の一次変化が消えないことを記号計算し、滑らかな例でも八点の条件を検査する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
