@@ -2306,3 +2306,18 @@ PY
 階数は外積形式が6、射影と像の二次形式が5である。
 開チャートで分岐の逆像は sv − tu + 1 = 0 となる。
 最後の出力は五個の零と5である。
+
+### 中心の二次式でWalshの軸を数える
+
+[四つの矢の線型結合の行列式](../../sections/walsh_norm.tex) は五つの四次式になる。一軸では束の評価核の六つの座標を一つ射影したものに等しい。[非常に一般の旗における接錐の比較](../../sections/walsh_norm_cones.tex) で値と分岐を同時に得て、[行列式を特殊化](../../sections/walsh_norm_limits.tex) する。特異曲線に沿って半単純表現を特殊化すると [各点で可逆な矢が存在](../../sections/walsh_norm_base.tex) するので、[射影の階数は常に五](../../sections/walsh_norm_rank.tex) になる。[逆向きに二重被覆から対称性を復元](../../sections/walsh_norm_axes.tex) すれば、底の階数五は一軸、三は反転との交叉を特徴付ける。
+
+```sh
+python3 computations/walsh_norm.py
+python3 -m unittest discover -s tests -p test_walsh_norm.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_norm import specialization_table
+print([(k.cols, a.rank(), q.rank()) for k,a,q in specialization_table()])
+PY
+```
+
+最後は核の次元、射影の階数、双対側に引き戻した二次式の階数。階数だけでは射影が四、二次式が三という場合が残る。特異曲線での可逆性を使うのがこの場合である。

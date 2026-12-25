@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+[Walsh成分での軸の個数](../../sections/walsh_norm_axes.tex) は、中心の一次切断の積に関係がなければ零、階数五の二次関係なら一、階数三なら二。最後が反転成分との交叉。一軸では [矢の行列式からの射影](../../sections/walsh_norm_rank.tex) が全域で二重になり、その分岐は中心の底の双対である。
+
 四切断の束の[二平面から中心への射影](../../sections/walsh_projection_degree.tex)は、滑らかなPicard数2の四次曲面を一枚持つとき二重被覆である。二枚の交換は非退化交代形式による直交補である。
 
 WalshのPicard格子 U(2) の二重被覆では、[二平面付きの束と二つの対合](../../sections/walsh_octic_flags.tex)で切断付きの圏を分類できる。[四対象の積](../../sections/walsh_octic_arrows.tex)により一軸で反対階数10となり、切断を忘れる操作は二平面を忘れることに対応する。
