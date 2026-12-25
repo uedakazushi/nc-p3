@@ -4384,6 +4384,28 @@ PY
 符号付き置換による三形式の不変性、共鳴点での二互換、
 エタール座標の指数、例外因子上の三補正と貼合せを確認する。
 
+### 部分解消が幾何商になること
+
+[共通対角トーラスの固定部分](../../sections/quantum_geometric.tex) と
+[共鳴点を含む被約量子成分の切片](../../sections/quantum_geometric_slice.tex) を用いる。
+[比例する二行列の商](../../sections/quantum_geometric_model.tex) を貼り合わせ、
+[四位置窓の幾何商](../../sections/quantum_geometric_quotient.tex) として特殊化も示す。
+
+```sh
+python3 computations/quantum_geometric.py
+python3 -m unittest discover -s tests -p test_quantum_geometric.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_geometric import ranks
+kernel, gauge, faces, fixed = ranks()
+print(kernel-gauge, faces, fixed == gauge)
+PY
+```
+
+三文字の比較、末尾と先頭の交換、位置別基底変更から三つの自由度を確認する。
+二十四語の全隣接交換を直接課した場合の次元とも照合する。
+交換子の三成分と小行列式、非零冪零行列を通る切断での不変式を検算する。
+幾何商の主張は被約な量子成分に限る。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
