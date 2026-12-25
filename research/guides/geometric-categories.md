@@ -4406,6 +4406,27 @@ PY
 交換子の三成分と小行列式、非零冪零行列を通る切断での不変式を検算する。
 幾何商の主張は被約な量子成分に限る。
 
+### 七点成分と量子成分の交叉に現れる二つの二次曲線
+
+[四節点三次の射影](../../sections/log_cayley.tex) と
+[分岐四次](../../sections/log_cayley_branch.tex) により、
+[相異なる七点の圏](../../sections/log_cayley_category.tex) を
+[射影直線上の三点集合と二点集合](../../sections/log_cayley_five.tex) に移す。
+二つの集合の一致点は可約な二次曲線を表す。
+
+```sh
+python3 computations/log_cayley.py
+python3 -m unittest discover -s tests -p test_log_cayley.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_cayley import pair_sums, pencil_discriminant
+for points in [(1, 2, 3, -6), (1, -1, 2, -2), (1, 1, -1, -1)]:
+    print(pair_sums(points), pencil_discriminant(points))
+PY
+```
+
+三次式からの判別四次、鉛筆上の判別式、射影枠の全置換、二次曲線が
+零個、一個、二個可約な場合の平方根による逆構成を検算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
