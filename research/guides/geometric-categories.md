@@ -2232,3 +2232,28 @@ PY
 錐の解消で交点数だけから残る固定部と可動部は負切断と繊維のそれぞれ二倍で、
 負切断との交点数は −4 と 2 である。負切断への制限が最後の候補を排除する。
 既存の二十点の例の両辺から別々に加群を作ると、次元列 (4, 6, 4, 0) と反対階数10が得られる。
+
+### 四次のGrassmann写像の空間
+
+[零曲線の連結性](../../sections/axis_maps.tex)により、四次の射は
+[次元44と48の滑らかな二成分](../../sections/axis_maps_components.tex)に分かれる。
+後者のパラメータは[二次式の四空間と直交する二形式](../../sections/axis_maps_null.tex)である。
+
+```sh
+python3 computations/axis_maps.py
+python3 -m unittest discover -s tests -p test_axis_maps.py
+PYTHONPATH=computations python3 - <<'PY'
+from axis_maps import missing_monomials, tangent_count
+print(list(missing_monomials()))
+print(tangent_count(0), tangent_count(4))
+PY
+```
+
+[零相関束の二平面と双対](../../sections/axis_maps_lines.tex)を交代行列で検査する。
+二つの二次曲線の結合は次数4で、射の次数は16である。
+接次元の別の検算には、六つの四次式を変分してPlücker二次式の一次項を取る。
+その像は六式で生成されるイデアルの次数8であり、共通倍率を引く。
+座標の平方で引き戻した例では残る単項式は指数 3,1 と 3,1 の各組の位置を
+独立に入れ替えた四つで、接次元は48となる。
+[両成分の同じ三段の乗法](../../sections/axis_maps_categories.tex)により一軸の全圏と
+[反転の階数6の全圏](../../sections/axis_maps_cohomology.tex)を得る。

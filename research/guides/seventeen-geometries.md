@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+[四次のGrassmann写像の二成分](../../sections/axis_maps_components.tex)に[同じ二回乗法](../../sections/axis_maps_categories.tex)を施す。次元44の側でWalshの一軸、次元48の側で反転の階数6を尽くす。後者では[直交する二形式](../../sections/axis_maps_null.tex)の選択を忘れる。
+
 Walshで対称軸が一つの全域を[四切断で生成される階数2の束](../../sections/axis_quartic_categories.tex)で分類する。行列式 O(4) と全切断が四次元という条件から[二つの電荷4のインスタントン](../../sections/axis_quartic.tex)が得られる。対称軸があって反対階数9のAS点は存在しない。
 
 Walshの二重被覆でPicard格子が U(2) なら、[同じ超越Hodge格子を持つ二つの四次曲面](../../sections/walsh_eight_four.tex)と対応する。[次数八の楕円鉛筆を選ぶと罫線と持上げを復元](../../sections/walsh_eight_inverse.tex)でき、[一つの二重被覆から得られる対の数](../../sections/walsh_eight_number.tex)は自己同型群の位数で三種類になる。
