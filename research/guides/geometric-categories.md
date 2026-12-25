@@ -400,6 +400,26 @@ PY
 二次因子は元の点対応と残る直線の交わりである。コードは幾何データから交叉と数値を取り出す。
 重根と取付点の一致を区別するには因子をそのまま保つ。κ=λ=1 は可換類への流入として別に扱う。
 
+### 二次錐の反復切断と二捩れ点付き楕円曲線
+
+[反復公式](../../sections/ore_iterates.tex)、
+[四回の一般復元](../../sections/ore_iterates_four.tex)、
+[六回と五回の違い](../../sections/ore_iterates_six.tex) を参照。
+
+```sh
+python3 computations/ore_iterates.py
+python3 -m unittest discover -s tests -p test_ore_iterates.py
+PYTHONPATH=computations python3 - <<'PY'
+from ore_iterates import pair, difference
+for i in range(2, 5):
+    print(i, pair(i), difference(i))
+PY
+```
+
+反復切断の三係数を等比和で表し、二つの倍率の跡から二捩れ点付きの楕円曲線を計算する。
+最初の四回で残る二圏の条件を対称式に入れ、第五、第六の差を比較する。
+六回の結論は六つの四点が相異なり、各二対が調和配置を避ける開部分で使う。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
