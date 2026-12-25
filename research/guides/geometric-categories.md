@@ -747,6 +747,21 @@ PY
 
 二つの固有空間への射影、Tate 座標の二つの極限、斜率と追加点の変換、対角と禁止式の対応を確認する。
 
+### 閉代表のグラフと二つの比による AS 延長
+
+[四点の鉛筆の上の曲面族](../../sections/negative_cusp_family.tex) は、[単位元](../../sections/negative_cusp_family_section.tex) と [非正規な因子](../../sections/negative_cusp_family_node.tex) の貼合せを経て、[閉代表のグラフ全体](../../sections/negative_cusp_family_graph.tex) を再構成する。一般点が負の楕円域の弧では、[四点の許容位置と二つの比](../../sections/negative_cusp_family_arcs.tex) で AS 延長の必要十分条件と閉代表が得られる。非閉軌道の区別には楕円稿の表のラベルを残す。
+
+```sh
+python3 computations/negative_cusp_family.py
+python3 -m unittest discover -s tests -p test_negative_cusp_family.py
+python3 - <<'PY'
+from computations.negative_cusp_family import chart_checks, node_checks, unit_checks
+print(sum(len(list(g())) for g in (chart_checks,node_checks,unit_checks)))
+PY
+```
+
+三つの付番変更とその逆、非正規因子の正規化上での座標、特殊化の一致、単位元での写像と逆を検算する。二点が節点に近付く速さを変えた例も含む。
+
 ## 負成分の共鳴と二つの楕円曲線
 
 [共鳴点の上](../../sections/negative_resonant_forms.tex)では、二つの直線のうち片方に二点を取り、
