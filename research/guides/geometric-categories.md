@@ -2629,6 +2629,22 @@ print(sorted({orders(x, y) for x, y in line_pairs(4)}))
 PY
 ```
 
+### 六因子で印を忘れる
+
+[Picard 数九の全分布](../../sections/walsh_plane_admitted.tex) では、
+ある Brauer 類の上の適合印が全てなくなるのは t = 1, 2, 3 の場合だけである。
+t = 4, 5, 7 では自明な類の上の一部が失われる。
+ここで比較するのは固定した四次切断上での同定を保つ印である。
+
+```sh
+python3 computations/walsh_plane_admitted.py
+python3 -m unittest discover -s tests -p test_walsh_plane_admitted.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_admitted import row
+print([t for t in range(1, 8) if row(t)[0]])
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
