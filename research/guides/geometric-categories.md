@@ -1395,6 +1395,24 @@ print(affine_orbits((0, 2, 4)))
 PY
 ```
 
+### 偶シータ標数と八つの圏のデータ
+
+滑らかな [判別四次と二十八辺](../../sections/plane_cayley_theta.tex) から
+[二重平面の類の制限](../../sections/plane_cayley_theta_restriction.tex) で全シータ標数を得る。
+[頂点の六次曲線](../../sections/plane_cayley_theta_vertex.tex) は一点を忘れた Cayley 八点の
+偶シータ標数を与える。一つの偶シータ標数の上で八点に対称群全体が作用し、
+[六点で二重となる五次変換](../../sections/plane_cayley_theta_walsh.tex) で平面を取り替える。
+Walsh の十六の線型系の八対が、この一つの八点の頂点に対応する。曲線の自己同型があるときは同一視を行う。
+
+```sh
+python3 computations/plane_cayley_theta.py
+python3 -m unittest discover -s tests -p test_plane_cayley_theta.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_theta import lines
+print([lines()[0, i] for i in range(1, 8)])
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
