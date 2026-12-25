@@ -90,7 +90,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [K3 上の五次被覆](../../sections/product_quintic_surface.tex) では抽象的な一般型曲面から [種数十一の族](../../sections/product_quintic_surface_pencil.tex) が戻る。
 [Hodge 束](../../sections/product_quintic_hodge.tex) の一部が残余系を与え、二つの向きの一方を選べば [二偏極 K3](../../sections/product_quintic_hodge_inverse.tex) が戻る。
-[二重被覆](../../sections/product_quintic_double_recovery.tex) を使えば印のない双有理類一つから起点付きの類が決まる。各起点の [一般型曲面の軌跡](../../sections/product_quintic_moduli_locus.tex) を合わせた [被約閉部分](../../sections/product_quintic_moduli_period.tex) と無標識の圏は一対一に対応する。既約成分数は最小周期である。
+[二重被覆](../../sections/product_quintic_double_recovery.tex) を使えば印のない双有理類一つから起点付きの類が決まる。各起点の [一般型曲面の軌跡](../../sections/product_quintic_moduli_locus.tex) を合わせた [被約閉部分](../../sections/product_quintic_moduli_period.tex) と無標識の圏は一対一に対応する。既約成分数は最小周期である。滑らかな特殊化で両端が構成の範囲なら [線型系](../../sections/product_quintic_limit.tex) と [対合と分岐](../../sections/product_quintic_limit_quotient.tex) が延びる。
 
 ## 成分別の証明と交叉
 
