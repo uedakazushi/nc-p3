@@ -98,6 +98,25 @@ PY
 各組の階数、総和による関係と五組での階数を調べる。
 検算の特殊な四式は線型条件を調べるために使い、K3 の滑らかさは一般の組に対して証明する。
 
+### 半標準曲線と二次までの延長
+
+[切断の一意性](../../sections/relative_spin.tex)、
+[種数 21 の偏極曲線からの復元](../../sections/relative_spin_inverse.tex)、
+[可積分な場との違い](../../sections/relative_spin_obstruction.tex) を参照。
+
+```sh
+python3 computations/relative_spin.py
+python3 -m unittest discover -s tests -p test_relative_spin.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_spin import bounds
+print(bounds("E'"))
+PY
+```
+
+Koszul 解消の三項のコホモロジー下界と特性類を検算する。None は全消滅を表す。
+双対な二つの平面族を交換した後には、同じ曲線を消す切断がない。
+滑らかな曲線による分類では剰余との同定を忘れ、一次母数の非零定数倍を許す。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を

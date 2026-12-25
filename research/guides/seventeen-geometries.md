@@ -58,7 +58,7 @@
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
 Artin 局所環では [消去条件](../../sections/relative_deformation.tex) の下で、表示を指定しない [圏の変形そのもの](../../sections/relative_deformation_equivalence.tex) が全て安定束と整数移動の商で分類される。
-可換点の一次変形は、剰余との同定の下で [五枚の K3 または三本の種数 11 の曲線](../../sections/relative_periods_inverse.tex) の抽象変形から復元できる。K3 では [十個の楕円束のうち任意の九つの周期](../../sections/relative_lines_periods.tex) で足りる。
+可換点の一次変形は、剰余との同定の下で [五枚の K3 または三本の種数 11 の曲線](../../sections/relative_periods_inverse.tex) の抽象変形から復元できる。K3 では [十個の楕円束のうち任意の九つの周期](../../sections/relative_lines_periods.tex) で足りる。一般の一次変形は倍率を除き [種数 21 の半標準曲線](../../sections/relative_spin_inverse.tex) からも復元でき、[二次まで延長できない](../../sections/relative_spin_obstruction.tex)。
 
 ## 成分別の証明と交叉
 
