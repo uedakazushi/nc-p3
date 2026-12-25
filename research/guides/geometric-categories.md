@@ -2526,3 +2526,18 @@ PY
 ```
 
 二平面の場合と重なる場合で、片方の一次式を掛けて二次曲線の残余を確かめる。三つの数は二次曲線の座標環の指定次数の次元、乗法の階数、完全交叉の次の次数の次元である。二次被覆には二項二次式の二因子の外積を使う。
+
+### 二次曲線の族の射の上の全ての圏
+
+[十点配置の復元](../../sections/reflection_ten_conics.tex) と [節点を固定した四次の全族](../../sections/reflection_ten_conics_family.tex) により、相対Hilbertスキームの射の上の全ての圏を求める。[K3曲面の三つの四次表示](../../sections/reflection_ten_conics_surface.tex) で [自由度を測る因子](../../sections/reflection_ten_conics_lines.tex) を求め、[五面体と二つの鉛筆](../../sections/reflection_ten_conics_small.tex) と [二つの三角形](../../sections/reflection_ten_conics_triangles.tex) を区別する。[十節点の全表](../../sections/reflection_ten_conics_fibers.tex) では十一配置で一意、二配置で一次元、一配置で四次元となる。
+
+```sh
+python3 computations/reflection_ten_conics.py
+python3 -m unittest discover -s tests -p test_reflection_ten_conics.py
+python3 - <<'PY'
+from computations.reflection_ten_conics import configuration, fiber_dimension, rows
+print([(name,len(v)) for name,v in rows() if fiber_dimension(configuration(v))==1])
+PY
+```
+
+既存の十四配置の表から直接、三つ組の交わりと交点行列を検算する。五面体では十点での四次式の偏微分を評価して階数30を確認する。一次元の二配置は同じ十点を持つ四次曲面の鉛筆を与える。
