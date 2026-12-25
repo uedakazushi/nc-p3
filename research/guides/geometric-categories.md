@@ -3929,6 +3929,28 @@ PY
 八次式の根が一組衝突する例で残りの六次式の値と判別式は法 101 で 57, 100 になる。
 六つの印を選び直し、どの四次も滑らかでその二次曲線への制限が所定の八次式になることを調べる。
 
+### 三組の六点と Segre 三次上の割線
+
+[十五個の行列式積による三次超曲面](../../sections/plane_cayley_segre.tex) を用いる。
+[第六点の積の公式](../../sections/plane_cayley_segre_sixth.tex) により、
+[二つの線織の六点組を結ぶ割線の第三交点](../../sections/plane_cayley_segre_line.tex) が種数二の分岐六点を与える。
+[固定した曲線の二次微分と割線の方向](../../sections/plane_cayley_segre_direction.tex) が双有理に対応する。
+
+```sh
+python3 computations/plane_cayley_segre.py
+python3 -m unittest discover -s tests -p test_plane_cayley_segre.py
+PYTHONPATH=computations python3 - <<'PY'
+import sympy as sp
+from plane_cayley_segre import segre, G
+x, y, z = sp.symbols('x y z')
+print(segre([(1,0), (0,1), (1,1), (1,x), (1,y), (1,z)]).applyfunc(sp.expand))
+print(G)
+PY
+```
+
+一般の五根と二つの母数で十五本の一次関係を照合する。
+数値例では割線への三次式の制限を因数分解し、第三交点の位置を確かめる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
