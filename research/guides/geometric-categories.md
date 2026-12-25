@@ -1805,6 +1805,16 @@ Hodge 指数定理と、種数十一の曲線が二次式で切り出される�
 [逆構成](../../sections/product_quintic_hodge_inverse.tex) で
 K3、二束、残余系、有理正規五次曲線とその間の同型が戻る。
 
+### 向きも忘れる
+
+第一偏極の六倍を分岐にして [二重被覆](../../sections/product_quintic_double.tex) を取ると、
+種数五十一の曲線が現れる。ゴナリティは 12 であり、
+種数十一の商を与える対合は一つしかない。
+[双有理類からの復元](../../sections/product_quintic_double_recovery.tex) は
+ファイバーの交点数の上界が 11 であることを使う。
+被覆の底と分岐が戻るので、二偏極の順序も決まる。
+自己同型群には被覆の符号が残る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

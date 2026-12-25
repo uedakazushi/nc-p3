@@ -13,7 +13,7 @@
 候補や作業稿はその旨を記した。座標の一致だけで幾何からの逆構成を済ませない。
 
 [十七成分の往復と貼合せ](../../sections/geometric_classification.tex)に各行の許容条件、同一視と証明への入口をまとめた。以下の表の幾何には参照先の条件が付く。
-複素点の分類は全行で境界を含む。[K3 上の五次被覆](../../sections/product_quintic_surface.tex) では抽象的な一般型曲面から [種数十一の族](../../sections/product_quintic_surface_pencil.tex) が戻る。[Hodge 束](../../sections/product_quintic_hodge.tex) の一部が残余系を与え、二つの向きの一方を選べば [二偏極 K3](../../sections/product_quintic_hodge_inverse.tex) が戻る。最後の二列では今後比較する問題とその優先度を示す。
+複素点の分類は全行で境界を含む。最後の二列では今後比較する問題とその優先度を示す。
 成分名のリンクから、幾何的な復元の条件や交叉の証明をたどれる。
 有界導来圏の共変な複素線型三角同値が存在する条件もこの表で判定できる。
 各関手の決定や、任意の底上の族の分類は別の問題である。[局所環上の復元と微小変形](seventeen-geometries.md#局所環上の復元と微小変形) も参照。
@@ -85,6 +85,12 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 ### 楕円鉛筆と四つの Enriques 曲面
 
 二点の曲線の [モノドロミーの閉包](../../sections/relative_braid_group.tex) は楕円部分の直交補で全シンプレクティック群となる。[抽象曲線からの楕円鉛筆の復元](../../sections/relative_hurwitz_inverse.tex) により [偏極を指定しない反転成分の分類](../../sections/relative_hurwitz_reflection.tex) を得る。分岐値の [四つの偏極 Enriques 曲面](../../sections/relative_quartet_inverse.tex) は一般に相異なり、二つを固定すると鉛筆の候補は有限になる。標準被覆の四つの直交群は二点の曲線の二つの因子とも [モノドロミーで独立](../../sections/relative_orthogonal_product.tex) になる。
+
+## 一般型曲面からの復元
+
+[K3 上の五次被覆](../../sections/product_quintic_surface.tex) では抽象的な一般型曲面から [種数十一の族](../../sections/product_quintic_surface_pencil.tex) が戻る。
+[Hodge 束](../../sections/product_quintic_hodge.tex) の一部が残余系を与え、二つの向きの一方を選べば [二偏極 K3](../../sections/product_quintic_hodge_inverse.tex) が戻る。
+[二重被覆](../../sections/product_quintic_double_recovery.tex) を使えば印のない双有理類一つから起点付きの類が決まる。
 
 ## 成分別の証明と交叉
 
