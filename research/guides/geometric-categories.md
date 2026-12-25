@@ -2664,6 +2664,25 @@ print([j for j, n in enumerate(gram(2, next(iter(plane_groups().values())))[0]) 
 PY
 ```
 
+### 交換した四次の間の二次有理写像
+
+Picard 数九でノルムの像の次元が零の側を S とする。
+[偶八本からの押出し](../../sections/walsh_plane_nikulin.tex) の整数格子を使うと
+[判別式により向きが一意](../../sections/walsh_plane_nikulin_lattice.tex) である。
+[交換先の偶八本の存在](../../sections/walsh_plane_nikulin_criterion.tex) は
+十六の線型系と −1 が法 4t−3 で平方になることの二条件と同値。
+[この場合に限り](../../sections/walsh_plane_nikulin_map.tex) S から交換先への二次有理写像があり、
+どの偶八本で被覆しても縮約で偏極を忘れた S が得られる。超越格子への作用は符号を除き二面体対応になる。
+
+```sh
+python3 computations/walsh_plane_nikulin.py
+python3 -m unittest discover -s tests -p test_walsh_plane_nikulin.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_nikulin import square_roots
+print([square_roots(4*t-3) for t in range(2, 5)])
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
