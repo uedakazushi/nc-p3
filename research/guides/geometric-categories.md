@@ -601,6 +601,24 @@ PY
 二次形式の判別式を二つの三重点の有無とともに検算する。
 中心上で次元十六の可除代数が二次拡大の後で四元数代数の行列環になる。
 
+### 種数一の二重被覆と二つの多角形
+
+[判別曲線の被覆](../../sections/bell_cover.tex) と
+[無標識の圏への逆構成](../../sections/bell_cover_inverse.tex) を参照。
+
+```sh
+python3 computations/bell_cover.py
+python3 -m unittest discover -s tests -p test_bell_cover.py
+PYTHONPATH=computations python3 - <<'PY'
+from bell_cover import U, ratios
+print(sorted(value.subs(U, 3) for value in ratios()))
+PY
+```
+
+二色の判別式を二つの次数二の射のファイバー積に直し、二組を忘れない複比を計算する。
+種数一曲線と非零二捩れは二組の四点を復元する。境界では二角形と四角形が区別する。
+四角形の水平な二本のうち一本は無限遠にある。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
