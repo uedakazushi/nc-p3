@@ -1877,6 +1877,32 @@ PY
 通常は楕円曲線の自己積のKummer曲面と双有理、例外値では有理である。
 五点からの種数二曲線は常に二つの楕円商を持つ。井草四次からの曲線と区別する。
 
+### 四極の七百二十類の群
+
+[六つの互換の列への作用](../../sections/reflection_hurwitz.tex)が三枚被覆の40組を動かす。
+[偶奇の制約](../../sections/reflection_hurwitz_sign.tex)を二元体上の消去で求め、
+[四枚被覆の全群](../../sections/reflection_hurwitz_blocks.tex)を決める。
+
+```sh
+python3 computations/reflection_hurwitz.py
+python3 -m unittest discover -s tests -p test_reflection_hurwitz.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_hurwitz import actions, signs, multiply
+g = actions()[1][0]
+print(signs(multiply(g, multiply(g, g))).bit_count())
+PY
+```
+
+40文字の群の位数は25920、120文字は推移的で、最後は12。
+各極超平面から極自身を除いた40組のベクトルの階数は16であり、
+全ての向きを同時に変える検査の階数は係数104、拡大105となる。
+[臨界値の計算](../../sections/reflection_hurwitz_critical.tex)では同一の
+二元六次式の二表示を使う。三乗根を標数13で3と置く。
+[極超平面の入射](../../sections/reflection_hurwitz_incidence.tex)で臨界値を分離し、
+[直線の選択の独立性](../../sections/reflection_hurwitz_independence.tex)から
+[七百二十類と二百四十通りの全群](../../sections/reflection_hurwitz_result.tex)を得る。
+各直線の上の二捩れを選ぶ操作と、直線の選択を区別する。
+
 ## 反転の二重被覆と捻りの自由基底
 
 [反対階数6の核](../../sections/clifford_kernel_group.tex) は、行列式四次の孤立した階数2の点ごとに一つの自由群を持つ。三重点と特異曲線は [完備局所代数](../../sections/clifford_kernel_local.tex) で除く。$A_{2m-1}$ の点では [傾斜複体を厚さ1に戻す](../../sections/clifford_kernel_descent.tex) ことにより、通常二重点だけで [Walsh独立稿](../../papers/walsh-equivalences.tex) の `l:conifold`, `l:stab` とその証明にある安定性条件の計算を使う。Todaの定理を厚さ2以上の点で仮定する必要はない。
