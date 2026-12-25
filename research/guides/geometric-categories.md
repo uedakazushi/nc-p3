@@ -4712,6 +4712,25 @@ PY
 同じ標数で判別式の平方剰余記号と重みの積の記号を別々に変える。
 幾何的モノドロミーへの移行は本文の推移性、正規部分群と平方類の議論を使う。
 
+### 長さ二の型で階数一と滑らかな極限Prymを一つずつ固定
+
+[全単射の許容条件](../../sections/plane_node_mixed.tex)、
+[一般の七百二十組](../../sections/plane_node_mixed_cover.tex)、
+[残る楕円曲線の比較](../../sections/plane_node_mixed_sample.tex) を参照。
+
+```sh
+python3 computations/plane_node_mixed.py
+python3 -m unittest discover -s tests -p test_plane_node_mixed.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_mixed import solutions
+print(next(solutions()))
+PY
+```
+
+順列ごとに二次式の対を二度求め、商写像、被覆対合と禁止方向を検査する。
+指定した有理配置では七百二十通り全てが許容される。
+各組で残る四つのアーベル商の楕円曲線の j 不変量を既約分数で比較する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
