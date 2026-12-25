@@ -1,32 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3102,
+  "mathematical_version": 3103,
   "organization_revision": 7,
-  "scope": "Bell追加単純の全AS点の圏は射影中心とBrauer類から決まる。射影中心の二重被覆上で分岐する線織四次曲面の射影同型類だけで往復でき、三重点の二退化も区別できる。",
+  "scope": "アフィン底の次数付きNoether性を主開集合または有限個の元の全次数での一般平坦性に帰着。正規列と重み濾過の移送および重複成分を含む種数一曲線族の切断環の両側Noether性を証明。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Bell追加単純の全AS点の圏は射影中心とBrauer類から決まる。射影中心の二重被覆上で分岐する線織四次曲面の射影同型類だけで往復でき、三重点の二退化も区別できる。",
+    "note": "アフィン底の次数付きNoether性を主開集合または有限個の元の全次数での一般平坦性に帰着。正規列と重み濾過の移送および重複成分を含む種数一曲線族の切断環の両側Noether性を証明。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/bell_ruled.tex:lem:bell-ruled",
-      "sections/bell_ruled_residue.tex:prop:bell-ruled-residue",
-      "sections/bell_ruled_inverse.tex:thm:bell-ruled-inverse"
+      "sections/affine_spread.tex:lem:affine-spread",
+      "sections/affine_spread_normal.tex:lem:affine-spread-normal",
+      "sections/affine_spread_curves.tex:prop:affine-spread-curves"
     ],
-    "checked": "母数の生成変換、二頂点の隅の比較、素因子でのノルムと剰余体、特異二直線から得る二束の差と境界の分離を点検。",
-    "limits": "追加単純の全域。射影中心は指定の二周期表示で構成。分岐面の射影同型類を使う。双有理体だけでの分類は未主張。独立監査なし。"
+    "checked": "主開集合と閉部分での飽和、正規列の右端への交換、重みの各長さでの有限性、Euler数と一様消滅を点検。",
+    "limits": "可換Noetherアフィン底。切断環では幾何ファイバーの純性、Gorenstein性、自明な双対化層と大域関数の条件を用いる。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The two vertex presentation, the homogeneous division algebra, its quadratic splitting to a quaternion algebra, and the double cover classification. No independent audit."
+      "Noetherian induction, regular normal sequences, base change and duality for projective flat curves, and the Euler characteristic along components with multiplicities. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of bell_ruled, bell_ruled_residue, bell_ruled_inverse.",
+    "scope": "Plan and integrated sectional checks of affine_spread, affine_spread_normal, affine_spread_curves.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3083 (e55603e5), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7446 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8091,
-    "current_description": "既存8088件と証明資産を保持。主稿にBell追加単純の圏と線織四次曲面を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8094,
+    "current_description": "既存8091件と証明資産を保持。主稿にアフィン底でのNoether性の帰着を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11246,
-      "edges": 34126,
+      "nodes": 11249,
+      "edges": 34127,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:bell-ruled",
-        "prop:bell-ruled-residue",
-        "thm:bell-ruled-inverse"
+        "lem:affine-spread",
+        "lem:affine-spread-normal",
+        "prop:affine-spread-curves"
       ],
       "sizes": [
-        1621,
-        1623,
-        1625
+        1,
+        1602,
+        1
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,32 +2988,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3102,
+    "version": 3103,
     "results": [
       {
-        "command": "python3 computations/bell_ruled.py and tests/test_bell_ruled.py",
+        "command": "sections/affine_spread*.tex",
         "result": "PASS",
-        "scope": "Verified the two parameter changes on the crossing matrices and the projective quartic, restriction to every joining line and vanishing of all first derivatives along the two axes."
-      },
-      {
-        "command": "sections/bell_ruled*.tex",
-        "result": "PASS",
-        "scope": "Reviewed moving the starting vertex after central localization, uniqueness of the normal cover, the complete valuation and residue calculation and the recovery by the two rulings including both reducible cases. No independent audit."
+        "scope": "Reviewed finite prime filtrations, the saturated module modulo one element and its powers, transfer with line bundles not globally trivial, positivity on all components and base change for the relative section algebra. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 1621, 1623, 1625 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 1, 1602, 1 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 5 external labels and 7-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 5 external labels and 8-page extract with 2 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
         "result": "PASS",
-        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 3 targeted tests. No independent audit."
+        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. Proof only, no numerical test relied upon. No independent audit."
       }
     ]
   },
