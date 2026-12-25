@@ -1832,6 +1832,13 @@ K3、二束、残余系、有理正規五次曲線とその間の同型が戻る
 [対合と分岐](../../sections/product_quintic_limit_quotient.tex) は相対標準環と
 固定曲線の次数から戻る。商が単連結なので、分岐の六乗根に曖昧さがない。
 
+[二束の切断とその積](../../sections/product_quintic_closure.tex) から
+K3 と五次曲線が族として戻る。これを [閉包の比較](../../sections/product_quintic_closure_order.tex) に使う。
+曲面から起点付きの類への写像は開かつ連続で、どの部分集合についても逆像が相対閉包を保つ。
+[起点を忘れた特殊化](../../sections/product_quintic_closure_cycle.tex) は
+閉部分の包含と同値である。一点を共有する二つの閉部分では、その点が構成の範囲にあるなら
+両方からその点の圏へ特殊化できる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
