@@ -4465,6 +4465,25 @@ PY
 三表示が同じ一形式を与えること、三枝の接空間の和と、
 正規化からの降下に使う二十一行二十一列の小行列式を整数で調べる。
 
+### 四位置窓と被約七点の共通の商
+
+[留数空間による正規化](../../sections/log_quotient.tex) と
+[二種類の吹上げの比較](../../sections/log_quotient_comparison.tex) から
+[被約七点までの分離的な幾何商](../../sections/log_quotient_separated.tex) を得る。
+[二色の五点での対合](../../sections/log_quotient_involution.tex) は Ore 成分も通ることを判定する。
+
+```sh
+python3 computations/log_quotient.py
+python3 -m unittest discover -s tests -p test_log_quotient.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_quotient import quad
+print(quad(1, -1, 0).expand(), quad(0, 0, 1))
+PY
+```
+
+四文字の符号付き置換から三つの平方に誘導される全作用、二つの差積の比、
+二元を交換する対合と二元を個別に固定する対合の違いを確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
