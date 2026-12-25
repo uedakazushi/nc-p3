@@ -58,7 +58,15 @@
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
 Artin 局所環では [消去条件](../../sections/relative_deformation.tex) の下で、表示を指定しない [圏の変形そのもの](../../sections/relative_deformation_equivalence.tex) が全て安定束と整数移動の商で分類される。
-可換点の一次変形は、剰余との同定の下で [五枚の K3 または三本の種数 11 の曲線](../../sections/relative_periods_inverse.tex) の抽象変形から復元できる。K3 では [十個の楕円束のうち任意の九つの周期](../../sections/relative_lines_periods.tex) で足りる。一般の一次変形は倍率を除き [種数 21 の半標準曲線](../../sections/relative_spin_inverse.tex) からも復元でき、[二次まで延長できない](../../sections/relative_spin_obstruction.tex)。純平方の滑らかな鉛筆では [割線曲面](../../sections/relative_secants.tex) の [完全線型系が全ての極限を与える](../../sections/relative_secants_limit.tex)。[半標準極限から鉛筆と法方向へ戻す](../../sections/relative_limit_inverse.tex)。[同じ曲線に四つの偏極が現れる](../../sections/relative_limit_roots.tex)。[次数六の楕円商](../../sections/relative_abel.tex) を介し、[一般の極限でこの四つに尽きる](../../sections/relative_abel_four.tex)。分解可能な法方向では [反転成分に由来する第五の半標準束](../../sections/relative_trace.tex) と [四次超曲面の鉛筆](../../sections/relative_trace_branches.tex) が現れる。二点の曲線の [モノドロミーの閉包](../../sections/relative_braid_group.tex) は楕円部分の直交補で全シンプレクティック群となる。[抽象曲線からの楕円鉛筆の復元](../../sections/relative_hurwitz_inverse.tex) により [偏極を指定しない反転成分の分類](../../sections/relative_hurwitz_reflection.tex) を得る。分岐値の [四つの偏極 Enriques 曲面](../../sections/relative_quartet_inverse.tex) は一般に相異なり、二つを固定すると鉛筆の候補は有限になる。標準被覆の四つの直交群は二点の曲線の二つの因子とも [モノドロミーで独立](../../sections/relative_orthogonal_product.tex) になる。
+可換点の一次変形は、剰余との同定の下で [五枚の K3 または三本の種数 11 の曲線](../../sections/relative_periods_inverse.tex) の抽象変形から復元できる。[高次の復元](../../sections/relative_formal_inverse.tex) では一辺と各切断を規格化する。K3 では [十個の楕円束のうち任意の九つの周期](../../sections/relative_lines_periods.tex) で足りる。一般の一次変形は倍率を除き [種数 21 の半標準曲線](../../sections/relative_spin_inverse.tex) からも復元でき、[二次まで延長できない](../../sections/relative_spin_obstruction.tex)。
+
+### 純平方の極限と反転成分
+
+純平方の滑らかな鉛筆では [割線曲面](../../sections/relative_secants.tex) の [完全線型系が全ての極限を与える](../../sections/relative_secants_limit.tex)。[半標準極限から鉛筆と法方向へ戻す](../../sections/relative_limit_inverse.tex)。[同じ曲線に四つの偏極が現れる](../../sections/relative_limit_roots.tex)。[次数六の楕円商](../../sections/relative_abel.tex) を介し、[一般の極限でこの四つに尽きる](../../sections/relative_abel_four.tex)。分解可能な法方向では [反転成分に由来する第五の半標準束](../../sections/relative_trace.tex) と [四次超曲面の鉛筆](../../sections/relative_trace_branches.tex) が現れる。
+
+### 楕円鉛筆と四つの Enriques 曲面
+
+二点の曲線の [モノドロミーの閉包](../../sections/relative_braid_group.tex) は楕円部分の直交補で全シンプレクティック群となる。[抽象曲線からの楕円鉛筆の復元](../../sections/relative_hurwitz_inverse.tex) により [偏極を指定しない反転成分の分類](../../sections/relative_hurwitz_reflection.tex) を得る。分岐値の [四つの偏極 Enriques 曲面](../../sections/relative_quartet_inverse.tex) は一般に相異なり、二つを固定すると鉛筆の候補は有限になる。標準被覆の四つの直交群は二点の曲線の二つの因子とも [モノドロミーで独立](../../sections/relative_orthogonal_product.tex) になる。
 
 ## 成分別の証明と交叉
 

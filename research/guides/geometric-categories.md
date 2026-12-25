@@ -77,7 +77,7 @@ PY
 
 特殊ファイバーとの同定を保つ一次変形を考える。各切断の変形は抽象多様体として比較する。
 有理数上の行列式の非消滅を有限体上で証明し、一般の切断の組では同時制限が同型と分かる。
-行列式の証人自体の滑らかさを使わない。高次の変形での同一性は別途証明が必要となる。
+行列式の証人自体の滑らかさを使わない。高次では [切断の同時復元](../../sections/relative_formal_inverse.tex) を使う。
 
 ### 十直線の持上げと二重ベクトル場
 
@@ -267,6 +267,26 @@ PY
 双曲平面二つと負の E7 から作った階数十一の格子で、整数等長変換の判別群上の作用と
 Lie 代数の生成を点検する。積の単位成分の次元は 1043 である。
 曲線上の周期の変化とモノドロミーを使う独立性は本文で証明する。
+
+### 特殊ファイバーを固定した高次変形
+
+[正規化した一辺](../../sections/relative_formal.tex)、
+[二束の持上げの一意性](../../sections/relative_formal_cuts.tex)、
+[五枚の K3 または三本の曲線の同時復元](../../sections/relative_formal_inverse.tex) を参照。
+
+```sh
+python3 computations/relative_formal.py
+python3 -m unittest discover -s tests -p test_relative_formal.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_formal import normalize, sample
+frame, graph = normalize(sample(3))
+print([g.trace() for g in frame])
+PY
+```
+
+第一枠を固定し、第二枠を変えてグラフの縮約を消す。例では五次まで検算する。
+切断を規格化すると残余線型系を持たない抽象変形の組から元の圏が決まる。
+形式逆写像と圏の像の条件は本文で確認する。例のグラフが AS 条件を満たすことは用いない。
 
 ## 七次成分
 
