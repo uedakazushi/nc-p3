@@ -115,7 +115,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 余階数三の [四重曲線](../../sections/product_quintic_fourfold.tex) の上には [種数 101 の曲線](../../sections/product_quintic_fourfold_monodromy.tex) がある。
 [唯一の最小鉛筆](../../sections/product_quintic_torelli.tex) の押し出しで [転置を除く復元](../../sections/product_quintic_torelli_inverse.tex) ができる。
 [二次曲面切断](../../sections/product_quintic_orientation.tex) を使った [種数 241 の抽象曲線](../../sections/product_quintic_orientation_product.tex) では順序まで戻る。
-曲線または主偏極 Jacobi 多様体の [軌跡の閉包](../../sections/product_quintic_curves.tex) は、各成分が単有理で成分数が最小周期に等しい。[八次被覆の族](../../sections/product_quintic_hurwitz.tex) の [同型の復元](../../sections/product_quintic_hurwitz_maps.tex) は微小変形にも成り立つ。[行先の良還元](../../sections/product_quintic_reduction.tex) では分岐の合流も許す。
+曲線または主偏極 Jacobi 多様体の [軌跡の閉包](../../sections/product_quintic_curves.tex) は、各成分が単有理で成分数が最小周期に等しい。[八次被覆の族](../../sections/product_quintic_hurwitz.tex) の [同型の復元](../../sections/product_quintic_hurwitz_maps.tex) は微小変形にも成り立つ。[行先の良還元](../../sections/product_quintic_reduction.tex) では分岐の合流も許す。[中間商と鉛筆の同時延長](../../sections/product_quintic_curve_limit.tex) により、曲線のスタックへの局所閉埋込みを得る。
 
 ## 成分別の証明と交叉
 
