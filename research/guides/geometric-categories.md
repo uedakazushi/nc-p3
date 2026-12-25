@@ -4484,6 +4484,26 @@ PY
 四文字の符号付き置換から三つの平方に誘導される全作用、二つの差積の比、
 二元を交換する対合と二元を個別に固定する対合の違いを確認する。
 
+### 二次曲線の対から中間楕円曲線と一点へ
+
+Ore の外で、[被約七点の交叉](../../sections/log_elliptic.tex) を
+[無限遠二点の差](../../sections/log_elliptic_difference.tex) で分類する。
+[第二の冪のグラフ](../../sections/log_elliptic_graph.tex) の上で
+[三つの通常二重点](../../sections/log_elliptic_fiber.tex) が非零二捩れになる。
+
+```sh
+python3 computations/log_elliptic.py
+python3 -m unittest discover -s tests -p test_log_elliptic.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_elliptic import a, b, c, constants
+h, k, d = constants()
+print([z.subs({a:1,b:2,c:3}) for z in (h,k,*d)])
+PY
+```
+
+四次から三次への座標変換、無限遠二点の差を計算する接線、
+除外条件と二捩れの両立不能、合流する二点の最初の法方向を検算する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
