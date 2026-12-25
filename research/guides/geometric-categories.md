@@ -2418,3 +2418,18 @@ PY
 ```
 
 最後は逆向きの矢を一つだけ含むループが全ての矢と可換になる条件。各頂点に一本ずつ関係があるため、この二本を除いて零となる。二本矢の場合には消滅が使えない。
+
+### 一軸の有理四次元モデルの導来圏
+
+[二束の生成](../../sections/walsh_fourfold.tex) と [グラフ両側加群](../../sections/walsh_fourfold_graph.tex) から [局所の積上の核](../../sections/walsh_fourfold_kernel.tex) を作る。二対象での値を指定すると同型の選択が一意になり、[二モデルの導来同値](../../sections/walsh_fourfold_glue.tex) が特異な零曲線を含めて成立する。逆向きには [反標準環の復元](../../sections/walsh_fourfold_base.tex) と [点の像の行列式](../../sections/walsh_fourfold_curve.tex) を使う。[一軸の無標識の圏との全単射](../../sections/walsh_fourfold_category.tex) は圏の同値類を比較している。
+
+```sh
+python3 computations/walsh_fourfold.py
+python3 -m unittest discover -s tests -p test_walsh_fourfold.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_fourfold import reversal, picard
+print([reversal(i) for i in range(5)],sorted({min(x,8-x) for x in picard()}))
+PY
+```
+
+語に仕切りを挿入する複体の可縮性、Čechの積の反転符号、次数八の束と逆線束で移せる二種類のPicard曲線を検算する。核の貼合せには本文の証明を使う。
