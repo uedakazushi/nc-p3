@@ -2486,6 +2486,23 @@ PY
 
 四つの等方元、拡大の三つの Smith 標準形、二つの巡回群への符号の作用、許される内積と平方の剰余を検算する。最後の 8 は二つの符号が一致する判別形式の自己同型の数である。
 
+### 平面を固定する対合で反対窓と一致する切断
+
+[次数二の del Pezzo 曲面とその上の曲線](../../sections/walsh_plane_involution.tex) から滑らかな四次を構成する。二次曲面を被覆する因子から離れた場所で、符号を交換する自己同型がある。[六次元の空間での奇二次形式](../../sections/walsh_plane_involution_signs.tex) ごとに [印の個数](../../sections/walsh_plane_involution_size.tex) を求め、[この族の次元が最大](../../sections/walsh_plane_involution_dimension.tex) であることを示す。
+
+```sh
+python3 computations/walsh_plane_involution.py
+python3 -m unittest discover -s tests -p test_walsh_plane_involution.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_involution import *
+assert len(odd()) == 28
+assert all(lift_count(t)[0] == 8192 for t in odd())
+print(symplectic(2))
+PY
+```
+
+最後の三値は二形式を保つ対合の固定点数、その補集合の Euler 数、非自明表現の次元である。有限計算では不変格子の像を先頭八座標、双対を次の八座標とし、直交補に三つの双曲平面を使う。同型類数は切断の取替えを行う前の値である。
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
