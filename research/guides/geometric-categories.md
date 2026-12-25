@@ -4767,6 +4767,26 @@ PY
 分岐点での留数対と忘却射の微分を点検し、縦方向での接線を記号計算する。
 同種対応への結論には本文の平坦接続と衝突時のモノドロミーを使う。
 
+### 一節点の極限Prymの積の同種類
+
+[鉛筆からの縦方向の検出](../../sections/plane_node_product.tex)、
+[五次元の積による復元](../../sections/plane_node_product_torelli.tex)、
+[七つの極限Prymの積](../../sections/plane_node_product_all.tex) を参照。
+
+```sh
+python3 computations/plane_node_product.py
+python3 -m unittest discover -s tests -p test_plane_node_product.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_product import constraints
+print(constraints()[0].nullspace())
+PY
+```
+
+二つの一般の中心からの射影の微分について、共通の核が第六点の移動だけになることを点検する。
+同種対応の剛性と非捩れの拡大類を合わせるのは本文の証明による。
+長さ二の型ではトーラス階数一の群、滑らかな曲面、別の群の楕円商の積で十分。
+七つの積の同種類は一節点の両方の型で非常に一般の圏を識別する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
