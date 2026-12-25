@@ -458,6 +458,25 @@ PY
 最初の三曲線での一般の個数は、三回目までの二重性、三つの二捩れ点と六つの順序から出る。
 四因子の積の同種類に対する復元は非常に一般の圏についての主張である。
 
+### 中央成分と負成分に交わる二次錐の奇数回
+
+[二つの有理平面曲線](../../sections/ore_odd.tex)、
+[三つの印付き曲線が一致する Walsh との交叉](../../sections/ore_odd_walsh.tex)、
+[三因子の同種類での復元](../../sections/ore_odd_product.tex) を参照。
+
+```sh
+python3 computations/ore_odd.py
+python3 -m unittest discover -s tests -p test_ore_odd.py
+PYTHONPATH=computations python3 - <<'PY'
+from ore_odd import K, ratios
+print([[r.subs(K,0) for r in ratios(c)] for c in (True, False)])
+PY
+```
+
+第一、第三、第五の母数を比にし、七次と四次の曲線の三座標の零因子と微分を点検する。
+三因子の同種類の結論では二つの交叉のそれぞれで非常に一般の圏から出発する。
+Walsh の判定では非零二捩れ点の指定を残す。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、

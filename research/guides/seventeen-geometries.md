@@ -66,7 +66,7 @@
 
 ### 二次錐と切断
 
-周期1。[二次錐](../../sections/ore_cone.tex)、[共鳴の二次因子](../../sections/ore_cone_boundary.tex)、[全域での往復](../../sections/ore_ruled_incidence.tex)。[反復切断の二捩れ点付き楕円曲線四つで一般に復元](../../sections/ore_iterates_four.tex)。[調和と衝突を避ける六回での復元と五回の反例](../../sections/ore_iterates_six.tex)。[四曲線の関係を保つ局所写像の剛性](../../sections/ore_powers_maps.tex)。[印と順序を忘れた四因子の積の同種類で非常に一般の圏を復元](../../sections/ore_elliptic_product_inverse.tex)、[三曲線の同型類の組なら一般に三百二十四圏](../../sections/ore_elliptic_product_three.tex)。
+周期1。[二次錐](../../sections/ore_cone.tex)、[共鳴の二次因子](../../sections/ore_cone_boundary.tex)、[全域での往復](../../sections/ore_ruled_incidence.tex)。[反復切断の二捩れ点付き楕円曲線四つで一般に復元](../../sections/ore_iterates_four.tex)。[調和と衝突を避ける六回での復元と五回の反例](../../sections/ore_iterates_six.tex)。[四曲線の関係を保つ局所写像の剛性](../../sections/ore_powers_maps.tex)。[印と順序を忘れた四因子の積の同種類で非常に一般の圏を復元](../../sections/ore_elliptic_product_inverse.tex)、[三曲線の同型類の組なら一般に三百二十四圏](../../sections/ore_elliptic_product_three.tex)。[中央と負の交叉で奇数三回の積から復元](../../sections/ore_odd_product.tex)。[Walsh の交叉を位数四で識別](../../sections/ore_odd_walsh.tex)。
 
 動く切断と自己同型。四点から楕円曲線と非零二捩れ点を復元。可換類上では[冪零場の商と相対接線](../../sections/ore_ruled.tex)。[平面七点と調和な対合](../../sections/plane_harmonic.tex)から[楕円曲線と四捩れ](../../sections/plane_harmonic_elliptic.tex)を復元。[Legendre族の節点と位数六の印](../../sections/harmonic_legendre_order.tex)。[有理楕円曲面と指定点を二等分する四つの生成元](../../sections/harmonic_surface_mw.tex)。[Ponceletの二次曲線対と六角形](../../sections/harmonic_poncelet_boundary.tex)。[全ての最小周期の中央成分での交点数](../../sections/harmonic_polygons_count.tex)。[閉多角形のモジュラー曲線](../../sections/harmonic_modular.tex)。[全周期で相異なる中央成分の圏](../../sections/harmonic_betti_count.tex)。[二つ目の射影と三点分岐](../../sections/harmonic_projection_branch.tex)。
 
