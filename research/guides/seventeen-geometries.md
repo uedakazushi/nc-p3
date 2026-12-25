@@ -15,6 +15,8 @@
 
 ## 全域の比較と逆構成
 
+七次と平面七点が共有する種数十一の因子は [四点と三次曲線による表示で有理](../../sections/product_rationality.tex)。そのHessianから [反転の一節点の三対性に属する九つの圏](../../sections/product_reflection.tex) を構成する。うち三つは楕円曲線上の三角形で、[G₂ のWeyl群で割った三次元の底](../../sections/product_weyl.tex) を与える。
+
 任意の滑らかな平面五次曲線で [三倍シータ系の素因子](../../sections/product_theta.tex) の一般点から [鉛筆を復元](../../sections/product_jacobian.tex) できる。シータとの交わりは二点の和の差全体。[二周期の鉛筆からの復元](../../sections/product_restriction.tex) によって、平面五次曲線上の線型系から二次曲線と二つの自己写像を読む。因子の一般の曲線を固定して得る平面七点の圏の像は [四次元で有理](../../sections/product_separation.tex)。そのうち [中央成分にも入る十五点](../../sections/product_fifteen.tex) は異なる圏を与え、全対称群で動く。
 
 七次と平面七点が共有する曲線の因子には [二つの次数五の自己写像と四次式](../../sections/product_conic.tex) による双有理表示がある。[二周期の十組](../../sections/product_cycles.tex) が平面切断とCoble曲面の十節点になり、[その鉛筆](../../sections/product_quintic.tex) が種数六の平面五次曲線を与える。

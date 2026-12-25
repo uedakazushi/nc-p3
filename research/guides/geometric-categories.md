@@ -1547,6 +1547,29 @@ PY
 対角行列でカップ積を六つの平方の基底で計算すると、行列式の二乗との比は −65536 である。
 検算は双有理性や全ての五次曲線についての証明から独立である。
 
+## 二つの鉛筆から反転成分の九つの圏へ
+
+[共通の三次式](../../sections/product_cubic.tex) は五次曲線の束とその反転から得た二平面に制限して作る。
+[Hessianのエタール二重被覆](../../sections/product_elliptic_cover.tex) は共通の三次式が消す二次式の網の中の特異な元の二因子を選ぶ被覆であり、これから三次式が戻る。
+[二本の二次曲線の交わる四点](../../sections/product_frame.tex) で三次式を四つの立方の和にすると、束と五次曲線の族も、反転商も、種数十一の因子も [有理](../../sections/product_rationality.tex) と分かる。
+二本を結ぶ鉛筆の三つの特異な元に対し、二つずつの差で [反転成分の九つの圏](../../sections/product_reflection.tex) を得る。
+第三行の三つは楕円曲線上の三角形の辺として [G₂ のWeyl群による商から逆構成](../../sections/product_weyl.tex) できる。
+この構成は各成分の圏の間の対応である。異なる成分の一般の圏を同値とするものではない。
+
+```sh
+python3 computations/product_frame.py
+python3 -m unittest discover -s tests -p test_product_frame.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_frame import FIRST_Q, SECOND_Q
+print([(r*FIRST_Q+s*SECOND_Q).rank() for r,s in [(-2,1),(3,2),(1,3)]])
+PY
+```
+
+四係数 1, 2, 4, 7 は共通倍率を残した値である。
+二つの二次式、四つの一次式から行列を作り、転置の前後で二次式と埋込みを有理数上で復元する。
+五次、三次、Hessianの滑らかさは標数1009でJacobiイデアルが指定次数を埋めることから従う。
+三つの特異な元はいずれも階数2である。四点の全置換で、六つの差のラベルが二元部分集合の作用と一致することも検算する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
