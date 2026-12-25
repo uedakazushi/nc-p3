@@ -5128,6 +5128,26 @@ PY
 平面三次曲線 `y²=x³-x` と二次曲線 `y²+x=2` の六交点を二倍写像で引き戻す。
 二十四点の被約性、種数と双対偏極の次数を調べる。直交補との整数格子の貼合せは交代形式の基底変換で確かめる。
 
+### 七次の一節点と拡大類
+
+[ノルムの核と貼合せ](../../sections/septic_node_extension.tex)、
+[次数二十四の曲線](../../sections/septic_node_extension_curve.tex)、
+[印付きの半アーベル多様体との往復](../../sections/septic_node_extension_category.tex) を参照。
+
+```sh
+python3 computations/septic_node_extension.py
+python3 -m unittest discover -s tests -p test_septic_node_extension.py
+PYTHONPATH=computations python3 - <<'PY'
+from septic_node_extension import example
+print(example())
+PY
+```
+
+`y²=x³-3x²/2+x` 上の `L=O(4O)`、印 `O,(0,0)` を使う。平行移動は `(1/x,-y/x²)` で、印で消える二固有直線は `x,y` が張る。分岐切断
+`y(x²-1)+(20x²-29xy)/6` は印で単純に消え、反不変部分が `xy` の倍数である。
+`v=y/x` と `m=x-1/x` を使うと残りの零は六次式で計算でき、`v=1` の二重零は `(2,2)` にある。
+局所的には `h²=t²` を二つの分枝に制限して長さ一の差を確かめる。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
