@@ -1,32 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3009,
+  "mathematical_version": 3010,
   "organization_revision": 7,
-  "scope": "調和な七点で最小周期を固定したPoncelet対の曲線は奇数なら一成分、偶数なら半周期で区別する三成分。モジュラー曲線の種数と量子への延長を決定。",
+  "scope": "楕円対数から周期の変化分を引いた微分の指数を五つの特異ファイバーで求め、調和な七点の中央成分のPoncelet最小周期nの圏はJ2(n)/4個全て相異なると証明。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "調和な七点で最小周期を固定したPoncelet対の曲線は奇数なら一成分、偶数なら半周期で区別する三成分。モジュラー曲線の種数と量子への延長を決定。",
+    "note": "楕円対数から周期の変化分を引いた微分の指数を五つの特異ファイバーで求め、調和な七点の中央成分のPoncelet最小周期nの圏はJ2(n)/4個全て相異なると証明。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/harmonic_modular.tex:thm:harmonic-modular",
-      "sections/harmonic_modular_genus.tex:prop:harmonic-modular-genus",
-      "sections/harmonic_modular_tangent.tex:cor:harmonic-modular-tangent"
+      "sections/harmonic_betti.tex:lem:harmonic-betti",
+      "sections/harmonic_betti_node.tex:lem:harmonic-betti-node",
+      "sections/harmonic_betti_real.tex:thm:harmonic-betti-real",
+      "sections/harmonic_betti_count.tex:cor:harmonic-betti-count"
     ],
-    "checked": "順序付き分岐の一意性、原始列に対する法二の作用、尖点の置換と種数、節点での捩れ点の一意な延長を点検。",
-    "limits": "複素数上の調和な相異なる七点で最小周期三以上。内側の二次曲線は滑らか。独立監査なし。"
+    "checked": "対数の枠の変換、節点近くの周期積分と回転数、無限遠の偶性、実数と非実数での指数和および被覆の二点での位数を点検。",
+    "limits": "複素数上の調和な相異なる七点。指定座標を実数に固定するときも動く母数は複素数。UlmerとUrzúaの方法の一次資料は未照合。必要な指数計算は本文に記載。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The Legendre reconstruction and incidence involutions, lattice uniformization of elliptic curves and extension of multiplication on the smooth part of a nodal cubic. No independent audit."
+      "The explicit semistable surface, periods on a plumbing annulus and the degree formula for the index of a line bundle section. The approach follows Ulmer and Urzúa. External text not accessed, the index argument is proved here. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of harmonic_modular, harmonic_modular_genus, harmonic_modular_tangent.",
+    "scope": "Plan and integrated sectional checks of harmonic_betti, harmonic_betti_node, harmonic_betti_real, harmonic_betti_count.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2970 (9152cb0c), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7235 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7811,
-    "current_description": "既存7808件と証明資産を保持。主稿に閉多角形のモジュラー曲線を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7815,
+    "current_description": "既存7811件と証明資産を保持。主稿に調和な七点の実切断での横断性を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 10966,
-      "edges": 33341,
+      "nodes": 10970,
+      "edges": 33352,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2921,16 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:harmonic-modular",
-        "prop:harmonic-modular-genus",
-        "cor:harmonic-modular-tangent"
+        "lem:harmonic-betti",
+        "lem:harmonic-betti-node",
+        "thm:harmonic-betti-real",
+        "cor:harmonic-betti-count"
       ],
       "sizes": [
-        1790,
-        1791,
-        1866
+        1795,
+        1796,
+        1797,
+        1874
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,27 +2991,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3009,
+    "version": 3010,
     "results": [
       {
-        "command": "python3 computations/harmonic_modular.py and tests/test_harmonic_modular.py",
+        "command": "python3 computations/harmonic_betti.py and tests/test_harmonic_betti.py",
         "result": "PASS",
-        "scope": "Checked components, degrees, genus and cusp cycles by direct permutations through period 48 and checked smooth multiplicative specializations through 34."
+        "scope": "Checked the minimal double at infinity, the vertical line with real limiting coordinate, and the discriminants and central squarefreeness for the third and fifth division polynomials."
       },
       {
-        "command": "sections/harmonic_modular*.tex",
+        "command": "sections/harmonic_betti*.tex",
         "result": "PASS",
-        "scope": "Reviewed the identification of the sign quotient, the change of bases at even level, all three cusp counts and local uniqueness at the allowed nodal specializations. No independent audit."
+        "scope": "Reviewed the logarithm and its frame change, the annulus integral, the limiting multiplicative parameters, parity and the global degree argument for all real and nonreal slices. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 1790, 1791, 1866 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 4 additional closures of sizes 1795, 1796, 1797, 1874 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 11-page integrated sections with 5 external labels and 7-page extract with 3 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 13-page integrated sections with 6 external labels and 8-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
