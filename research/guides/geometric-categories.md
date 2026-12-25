@@ -4583,6 +4583,25 @@ PY
 与えた二つの母数に対し、同じ四留数の弧で二通りに対を作り、各極限を照合する。
 分割を固定した後は、二組の交換で母数の符号が変わる。
 
+### 三平面の合流と四本の逆フリップ
+
+[三重点ができる弧の必要十分条件](../../sections/log_triple.tex) を
+二次の補間で求める。[表示の局所的な一意性](../../sections/log_triple_inverse.tex) と
+[四本の曲線の法束と逆フリップ](../../sections/log_triple_flip.tex) を参照。
+
+```sh
+python3 computations/log_triple.py
+python3 -m unittest discover -s tests -p test_log_triple.py
+PYTHONPATH=computations python3 - <<'PY'
+from log_triple import interpolation, a, l
+for value in [0, 1, 2]:
+    print(interpolation()[2].subs({a: 2, l: 8*value}))
+PY
+```
+
+三つのモーメント、差からの復元、零留数で一次変形を排除する二次項と
+二つのチャートでの母数の一致を確認する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
