@@ -4524,6 +4524,24 @@ PY
 射影変換の分母を与える一次式の可積分条件を確認する。
 積と同種対応の議論は本文の証明を使う。
 
+### 長さ二の点と五点を通る二次曲線
+
+[対合と指定した接線](../../sections/plane_node_conic.tex)、
+[階数一の五群](../../sections/plane_node_conic_prym.tex)、
+[三次曲面の直線の十方向](../../sections/plane_node_conic_identity.tex) を参照。
+
+```sh
+python3 computations/plane_node_conic.py
+python3 -m unittest discover -s tests -p test_plane_node_conic.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_conic import matrix
+print(matrix([0, 2, 3, 4, 5])[0])
+PY
+```
+
+五点のうち四点と射影中心を通る二次曲線の接線を求める。
+五つの方向と五つの接線が同じ対合で交換されることを検算する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
