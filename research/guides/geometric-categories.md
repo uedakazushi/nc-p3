@@ -4735,6 +4735,25 @@ PY
 接する場合には外側を `2xy+z²=0` とし、点 `[-r²/2:1:r]` と同様に定めた
 もう一点を結ぶ弦が内側に接する条件を双対二次式で調べる。
 
+### 中央成分での閉多角形の個数
+
+[零切断との交点数](../../sections/harmonic_polygons.tex) から
+[特異値の補正](../../sections/harmonic_polygons_bad.tex) を求め、
+[全最小周期の個数](../../sections/harmonic_polygons_count.tex) を得る。
+[六角形の六類](../../sections/harmonic_polygons_six.tex) では全て重複度一である。
+
+```sh
+python3 computations/harmonic_polygons.py
+python3 -m unittest discover -s tests -p test_harmonic_polygons.py
+PYTHONPATH=computations python3 - <<'PY'
+from harmonic_polygons import hexagons, factor
+print(factor(hexagons))
+PY
+```
+
+三倍の交点条件と二倍の公式を合成し、三角形の因子を外す。
+一般の個数は切断の交点重複度を付けて数え、三角形と六角形では重根も検査する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。

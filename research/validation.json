@@ -1,32 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-25",
-  "mathematical_version": 3007,
+  "mathematical_version": 3008,
   "organization_revision": 7,
-  "scope": "調和な七点の圏と特異三元を順序付けたPonceletの二次曲線対を相互に復元した。内側が滑らかなら一歩は指定点の平行移動で、二曲線が一点で接するとき中央成分の交叉は最小周期六に一致する。",
+  "scope": "調和な七点の中央成分でPoncelet最小周期nの圏を指定切断と零切断の交点重複度で数えると、二次のJordan関数の四分の一。六角形の六類は全て相異なる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "調和な七点の圏と特異三元を順序付けたPonceletの二次曲線対を相互に復元した。内側が滑らかなら一歩は指定点の平行移動で、二曲線が一点で接するとき中央成分の交叉は最小周期六に一致する。",
+    "note": "調和な七点の中央成分でPoncelet最小周期nの圏を指定切断と零切断の交点重複度で数えると、二次のJordan関数の四分の一。六角形の六類は全て相異なる。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/harmonic_poncelet.tex:thm:harmonic-poncelet",
-      "sections/harmonic_poncelet_translation.tex:thm:harmonic-poncelet-translation",
-      "sections/harmonic_poncelet_boundary.tex:cor:harmonic-poncelet-boundary"
+      "sections/harmonic_polygons.tex:lem:harmonic-polygons",
+      "sections/harmonic_polygons_bad.tex:lem:harmonic-polygons-bad",
+      "sections/harmonic_polygons_count.tex:thm:harmonic-polygons-count",
+      "sections/harmonic_polygons_six.tex:cor:harmonic-polygons-six"
     ],
-    "checked": "巡回基底での逆構成、重根の頂点、二重被覆の分岐値の座標、節点での対合、閉多角形と二直線の退化を点検。",
-    "limits": "複素数上、調和な相異なる七点。三特異元の順序を含む。Poncelet作図による周期判定は二つの二次曲線が滑らかな範囲。独立監査なし。"
+    "checked": "高さと成分番号、四つの特殊値での乗法座標と接触次数、二重被覆での個数と約数の分離、三角形と六角形の全パラメータを点検。",
+    "limits": "複素数上の中央成分に入る調和な相異なる七点。一般の最小周期の個数には交点重複度を付ける。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The ordered four branch values and marked point, a cyclic self-adjoint operator for a pencil and the two deck involutions of the incidence curve. No independent audit."
+      "The height pairing, the cycle component groups in the explicit resolution, the nodal group, the doubling formula and the incidence interpretation of the marked point. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of harmonic_poncelet, harmonic_poncelet_translation, harmonic_poncelet_boundary.",
+    "scope": "Plan and integrated sectional checks of harmonic_polygons, harmonic_polygons_bad, harmonic_polygons_count, harmonic_polygons_six.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v2970 (9152cb0c), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7235 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 7804,
-    "current_description": "既存7801件と証明資産を保持。主稿にPonceletの二次曲線対と調和な七点の圏を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 7808,
+    "current_description": "既存7804件と証明資産を保持。主稿に中央成分のPoncelet多角形の交点数を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 10959,
-      "edges": 33324,
+      "nodes": 10963,
+      "edges": 33335,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2921,16 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:harmonic-poncelet",
-        "thm:harmonic-poncelet-translation",
-        "cor:harmonic-poncelet-boundary"
+        "lem:harmonic-polygons",
+        "lem:harmonic-polygons-bad",
+        "thm:harmonic-polygons-count",
+        "cor:harmonic-polygons-six"
       ],
       "sizes": [
-        1788,
-        1789,
-        1864
+        1799,
+        1868,
+        1869,
+        1870
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,27 +2991,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3007,
+    "version": 3008,
     "results": [
       {
-        "command": "python3 computations/harmonic_poncelet.py and tests/test_harmonic_poncelet.py",
+        "command": "python3 computations/harmonic_polygons.py and tests/test_harmonic_polygons.py",
         "result": "PASS",
-        "scope": "Checked the cyclic pencil determinant and singular ranks, the dual conic tangent equation and the exact six-step order at the central nodal parameter."
+        "scope": "Checked the derivative at the nodal specialization, squarefree factorization of the triangle and hexagon polynomial and the count identity through 48."
       },
       {
-        "command": "sections/harmonic_poncelet*.tex",
+        "command": "sections/harmonic_polygons*.tex",
         "result": "PASS",
-        "scope": "Reviewed projective equivalence including a double root, the projection through a simple common point, both double covers and the reduced seven-point boundaries. No independent audit."
+        "scope": "Reviewed component indices, all exceptional fibers, the involution on the base cover and the primitive counts with multiplicities, distinguishing the explicit six simple classes. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 1788, 1789, 1864 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 4 additional closures of sizes 1799, 1868, 1869, 1870 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 7 external labels and 7-page extract with 3 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 11-page integrated sections with 3 external labels and 8-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
