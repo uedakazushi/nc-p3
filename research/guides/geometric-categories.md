@@ -1847,6 +1847,36 @@ print([stratum(a) for a in [(1, 2, 4, 9), (1, 2, 4, 8), (1, sp.I, 2, 2*sp.I)]])
 PY
 ```
 
+### 四極の三分割と負成分の五点配置
+
+[平方を含まない四次の鉛筆と三枚被覆の往復](../../sections/reflection_resolvent.tex)で
+[平面三次と直線](../../sections/reflection_resolvent_net.tex)を作る。
+[三次元の圏](../../sections/reflection_resolvent_flag.tex)には
+直線上の射影中心ともう一点、三次曲線上の非零二捩れを指定する。
+[三つの枠](../../sections/reflection_resolvent_marks.tex)は
+[対称性で一致する場合](../../sections/reflection_resolvent_symmetry.tex)も含め、
+三分割の被覆を同定すれば非零二捩れを一度ずつ使う。
+[直線上の二点の交換](../../sections/reflection_resolvent_exchange.tex)は圏の同値類に作用する。
+
+```sh
+python3 computations/reflection_resolvent.py
+python3 -m unittest discover -s tests -p test_reflection_resolvent.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_resolvent import counts
+print([(6-2*k)*counts(k)[1] for k in range(3)])
+PY
+```
+
+[分岐値を固定した数](../../sections/reflection_resolvent_counts.tex)は
+置換の積と同時共役からも得られる。最後は `[720, 108, 12]`。
+[楕円曲線の指定](../../sections/reflection_resolvent_degree.tex)は一般の曲線を使い、
+この三つの数では標的を同定して数える。
+[負成分への対応](../../sections/reflection_resolvent_negative.tex)には
+直線と三次曲線の交点を一つ追加で指定する。二次因子の規格化は非零二捩れを使う。
+[対応のファイバー](../../sections/reflection_resolvent_kummer.tex)は
+通常は楕円曲線の自己積のKummer曲面と双有理、例外値では有理である。
+五点からの種数二曲線は常に二つの楕円商を持つ。井草四次からの曲線と区別する。
+
 ## 反転の二重被覆と捻りの自由基底
 
 [反対階数6の核](../../sections/clifford_kernel_group.tex) は、行列式四次の孤立した階数2の点ごとに一つの自由群を持つ。三重点と特異曲線は [完備局所代数](../../sections/clifford_kernel_local.tex) で除く。$A_{2m-1}$ の点では [傾斜複体を厚さ1に戻す](../../sections/clifford_kernel_descent.tex) ことにより、通常二重点だけで [Walsh独立稿](../../papers/walsh-equivalences.tex) の `l:conifold`, `l:stab` とその証明にある安定性条件の計算を使う。Todaの定理を厚さ2以上の点で仮定する必要はない。
