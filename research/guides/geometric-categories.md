@@ -1492,6 +1492,25 @@ assert add(*edges(g).values()) == tuple(14*x for x in K)
 PY
 ```
 
+### 八点が重なる場合の商と反転側の全域
+
+[三次元の商](../../sections/plane_cayley_degenerate.tex) では、固定点が有限なら
+[偏極と二重被覆](../../sections/plane_cayley_degenerate_dual.tex) が抽象スキームから決まる。
+[被覆の二束の一意性](../../sections/plane_cayley_degenerate_unique.tex) を超平面切断に帰着すると
+一点を指定した商から七点の圏を復元できる。
+[反対階数六の全圏と有限な基点の全退化](../../sections/plane_cayley_degenerate_fibre.tex)
+を結ぶ。有限射の指定点でのエタール性を要し、ほかの点での分岐は許す。
+基点が正次元なら一つの二次式の追加で基点自由にはできない。
+
+```sh
+python3 computations/plane_cayley_degenerate.py
+python3 -m unittest discover -s tests -p test_plane_cayley_degenerate.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_degenerate import fibre, ranks
+print([p for p, k in zip(fibre(), ranks()) if k == 3])
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
