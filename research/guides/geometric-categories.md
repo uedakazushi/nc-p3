@@ -3306,6 +3306,32 @@ PY
 例は $xy+x^2y+y^3+xz^2$ である。Jacobi 環での乗法の特性多項式は $t^6(t^2-1/432)$ となる。
 別に、変曲点を原点にして六点を同じ非零二捩れとしたとき、制限が零の三十二根は階数六で、残る四十根は同じ非零二捩れに制限される。
 
+### 八つの臨界値からの復元
+
+無限遠の楕円曲線を固定して、臨界値を平均零にし、共通の倍率を除くと
+[重み付き射影空間の超曲面](../../sections/cubic_critical_values.tex) を得る。
+値が相異なるところで順序と倍率を戻し、超曲面の枝を一つ取る。
+
+1. 法線の八成分を係数にして、各値の微分の平方を足す。[Jacobi 環での積](../../sections/cubic_critical_values_metric.tex) から非退化性が分かる。
+2. [倍率に適合する平坦な計量](../../sections/cubic_critical_values_flat.tex) を定数倍を除いて一意に取る。倍率を生成する場の共変微分から、一次項が変わる三方向を取り出す。
+3. 八つの微分をその三方向に制限したものが、平行移動を除いた八停留点になる。各点の値と微分で [三次式を一意に補間](../../sections/cubic_critical_values_inverse.tex) する。
+4. 一般点では一つの枝だけでよい。値が合流する場合を含めて [全ての非定数な鉛筆は超曲面の正規化](../../sections/cubic_critical_values_degree.tex) で分類する。圏を取り戻すには安定群で割った微分の指定も使う。
+
+```sh
+python3 computations/cubic_critical_values.py
+python3 -m unittest discover -s tests -p test_cubic_critical_values.py
+PYTHONPATH=computations python3 - <<'PY'
+from cubic_critical_values import marked, metric_and_points, matrix, hesse
+print(marked()[1].T)
+print(metric_and_points())
+print(matrix(hesse(2, (2, 7, -5), (-1, 4, 3))))
+PY
+```
+
+例では八点の二十係数に対する補間行列の階数は二十である。
+Hesse 形の別の三例で平坦座標のヤコビ行列を用いた変換を確認する。
+環の剰余の三次単項式は単項式順序と係数に依存するため、$xyz$ 自身の剰余を使ってその値が一になるように汎関数を取る。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
