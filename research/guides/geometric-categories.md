@@ -439,6 +439,25 @@ PY
 二つの行列式の共通根と指数一での核を検査する。
 曲面の閉包の一点で二十四の置換を二次式の終結式に代入する。
 
+### 印と順序を忘れた四楕円曲線の積
+
+[二つの退化値](../../sections/ore_elliptic_product.tex)、
+[四因子の同種類での復元](../../sections/ore_elliptic_product_inverse.tex)、
+[三因子の場合](../../sections/ore_elliptic_product_three.tex) を参照。
+
+```sh
+python3 computations/ore_elliptic_product.py
+python3 -m unittest discover -s tests -p test_ore_elliptic_product.py
+PYTHONPATH=computations python3 - <<'PY'
+from ore_elliptic_product import inverse_j
+print(inverse_j())
+PY
+```
+
+二捩れ点を持つ三次曲線の j と二つの極、印を忘れる写像の次数を検算する。
+最初の三曲線での一般の個数は、三回目までの二重性、三つの二捩れ点と六つの順序から出る。
+四因子の積の同種類に対する復元は非常に一般の圏についての主張である。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
