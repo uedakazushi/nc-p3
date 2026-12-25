@@ -15,7 +15,7 @@
 
 ## 全域の比較と逆構成
 
-一軸の二つの有理四次元モデルで [滑らかな八次曲線族の同値](../../sections/walsh_relative_smooth.tex) と [全ての繊維での相対Extの比較](../../sections/walsh_relative_algebra.tex) が成り立つ。
+一軸の二つの有理四次元モデルで [滑らかな八次曲線族の同値](../../sections/walsh_relative_smooth.tex) と [全ての繊維での相対Extの比較](../../sections/walsh_relative_algebra.tex) が成り立つ。[高次合成の比較](../../sections/walsh_higher_local.tex) は二頂点のHochschild群の消滅で延びる。
 
 [二族の平面三次曲線を持つ十六次曲面](../../sections/walsh_linkage_inverse.tex) の一組から一軸の圏を復元できる。型 (1,8) のアーベル曲面が正規化。二本の楕円八次は [一次関係](../../sections/walsh_linkage_syzygy.tex) で互いの次数三のPicard曲線になる。
 

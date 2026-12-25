@@ -2402,3 +2402,19 @@ PY
 ```
 
 節点では定数項と最高次の係数を貼り、尖点では一次の係数を指定した正規化上の例を使う。元の八次と一次関係から得る八次には共通の四次式が二つある。この計算は関係と埋込みの式の検算であり、全ての曲線族の主張は本文の証明による。
+
+### 二頂点と高次同型
+
+[Kronecker箙の双対両側加群の逆の冪](../../sections/walsh_higher.tex) と [二乗零の拡大のHochschild複体](../../sections/walsh_higher_weight.tex) を計算する。次数零に八本の矢を持つ今回の二対象では、線型項を固定した [高次同型の延長と一意性](../../sections/walsh_higher_gauge.tex) が従う。[極小模型への移送](../../sections/walsh_higher_transfer.tex) を使って [アフィン開集合での比較](../../sections/walsh_higher_local.tex) を得る。
+
+```sh
+python3 computations/walsh_higher.py
+python3 -m unittest discover -s tests -p test_walsh_higher.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_higher import relations
+m=relations(8)
+print(m.shape,m.to_DM().to_sparse().rank())
+PY
+```
+
+最後は逆向きの矢を一つだけ含むループが全ての矢と可換になる条件。各頂点に一本ずつ関係があるため、この二本を除いて零となる。二本矢の場合には消滅が使えない。
