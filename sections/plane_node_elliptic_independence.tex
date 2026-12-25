@@ -1,0 +1,40 @@
+% !TeX root = ../papers/nc-p3.tex
+\paragraph{十二組の二つずつの独立性}
+\begin{proposition}[分岐の複比の微分]\label{prop:plane-node-elliptic-independence}
+番号を付けた重みの空間の幾何学的一般点で、
+定理\ref{thm:plane-node-degree-six}の十二組に対する
+$\chi_l$ の値は二つずつ $\mathbb C$ 上代数的独立である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:plane-node-spectrum-certificate}の二十四点を再び用いる。
+$N(w)=aw^2+bw+c_0$, $D(w)=dw^2+ew+k$ と書く。
+$Q(z)=z^2$、$R=-N/D$ だから、$R$ の微分の分子から
+\[
+ \alpha=ae-bd,\quad \beta=2(ak-c_0d),\quad \gamma=bk-c_0e,\qquad
+ x=\chi_l=\frac{\beta^2}{\beta^2-4\alpha\gamma}
+\]
+を得る。二十四点で $x$ は各二回、次の十二次式の十二根を取る。
+\[
+ \begin{aligned}
+  T^{12}&+778T^{11}+770T^{10}+502T^9+380T^8+868T^7+539T^6\\
+        &+390T^5+643T^4+160T^3+349T^2+354T+60 .
+ \end{aligned}
+\]
+いずれも $1$ ではない。
+微分を重みの座標で比較するため、各点の列ベクトル $v$ を
+\[
+                 J^{\mathsf t}v=(\partial x/\partial u_j)_{1\le j\le4}
+\]
+で定める。$J$ は同補題の行列である。
+右辺は $F$ の微分 $-F(z)/(z-u_j)$ を偶奇分解して上式を微分すれば得られる。
+同じ $x$ の二点では $v$ も一致し、異なる値に対応する二列 $v,v'$
+では $v_1v'_2-v_2v'_1$ が六十六組全てで非零となる。
+途中の二次式の係数と消去は
+\texttt{computations/plane\_node\_elliptic.py} に記した。
+
+二十四点を並べたエタールな近傍で、これらの非消滅条件は開である。
+定理\ref{thm:plane-node-spectrum-inverse}の持ち上げと同様に
+幾何学的一般点で同時に成り立つ。逆数を取っても $x$ は変わらず、
+十二の異なる値があるからちょうど順序付きの十二組を尽くす。
+各二つの微分の外積が非零なので標数零で望む独立性を得る。
+\end{proof}

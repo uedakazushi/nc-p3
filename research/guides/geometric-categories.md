@@ -4656,6 +4656,25 @@ PY
 微分の分子とファイバーの判別式から二組の複比も求める。
 全反復の公式は本文で留数を使って証明した。最小周期だけの和とは区別する。
 
+### 一本の直線に付随する楕円曲線
+
+[二同種の構成](../../sections/plane_node_elliptic.tex)、
+[十二組の微分の比較](../../sections/plane_node_elliptic_independence.tex)、
+[楕円曲線の同種類からの復元](../../sections/plane_node_elliptic_inverse.tex) を参照。
+
+```sh
+python3 computations/plane_node_elliptic.py
+python3 -m unittest discover -s tests -p test_plane_node_elliptic.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_elliptic import verify
+print(verify()[1])
+PY
+```
+
+分岐点を与える二次式を五点の座標で微分し、重みについての偏微分に変換する。
+標数1009の同じ重みの上の十二組で六十六対の微分の外積を調べる。
+一般の乗数では楕円曲線の同型類、非常に一般の乗数では同種類で一組に決まる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
