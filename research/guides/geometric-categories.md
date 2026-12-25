@@ -1433,6 +1433,25 @@ assert all(inner(d, e) == -1 for (i, j), e in divs.items() if i == 0)
 PY
 ```
 
+### 反標準像に含まれる平面からの復元
+
+上の射影直線束から [二十八節点の三次直線複体](../../sections/plane_cayley_fano.tex) へは小解消になる。
+[平面の二種類](../../sections/plane_cayley_fano_planes.tex) から点を通る直線族を識別する。
+[七平面を通る条件](../../sections/plane_cayley_fano_seven.tex) で行列式を強制し、
+[一平面を指定した Fano 三次元多様体](../../sections/plane_cayley_fano_category.tex) から圏に戻る。
+逆定理では滑らかな四次元二次超曲面上の整な三次切断、特異点の有限性と
+平面が七つ以上あり、全ての平面のどの二つも一点で交わる条件を使う。
+
+```sh
+python3 computations/plane_cayley_fano.py
+python3 -m unittest discover -s tests -p test_plane_cayley_fano.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_fano import CUBICS, conditions, octad, rank
+rows = [r for p in octad() for r in conditions(p)]
+assert len(CUBICS) - 6 - rank(rows) == 1
+PY
+```
+
 ## 七点の重なり、弦と射影直線の力学系
 
 非被約な七点でも [平面対合](../../sections/plane_chord.tex) の一般点とその像を結ぶ弦から三次の網と七点が戻る。対合の次数から被約な固定曲線の総次数を引いた差が2であることが正確な像である。射影共役と双有理共役を区別する。
