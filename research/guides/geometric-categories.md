@@ -1871,6 +1871,16 @@ K3 と五次曲線が族として戻る。これを [閉包の比較](../../sect
 [分岐の自由度](../../sections/product_quintic_tangent_branch.tex) が 169 なので、
 一般型曲面の全変形の接次元は 102 と 169 の和以下となる。
 
+### 一つの単有理な成分
+
+[次数五の写像](../../sections/product_quintic_grassmann.tex) で
+種数十一の五つの双一次式を動かす。一般には五式全てが底の変数で一次となる。
+[二重被覆](../../sections/product_quintic_grassmann_presentation.tex) の同型からは
+動く五空間も含めた同型が復元できる。
+[曲面スタックの滑らかな近傍](../../sections/product_quintic_grassmann_versal.tex) では
+全ての微小変形がこのように得られる。周囲の同じ 271 次元の単有理な成分の中に
+十七成分と交叉が入る。粗空間での滑らかさは含意しない。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
