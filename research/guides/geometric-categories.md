@@ -2553,6 +2553,26 @@ PY
 
 有理係数の例では F = x²y² + z(x³ + y³) + z⁴、Q = xy − (x + 2y)²/2 + 2z² とした。F と G = Q² − F の滑らかさを有理数上のイデアルで検査する。z = 0 では二本の二次曲線に分かれる切断と、二本の直線を含む切断が互いに対応する。格子での指数は一つの例で検算し、印の分類は本文で証明する。
 
+### 双接線ごとの障害と二次曲線の出現
+
+[四つの障害の表](../../sections/walsh_plane_walls.tex) は、交換先で例外曲線をノルムに持つ
+次数一の類と、元の del Pezzo 曲面の根・例外曲線で読める。
+[少なくとも一つの印が失われる](../../sections/walsh_plane_walls_image.tex) 平方は
+−2, −4, −6, −8, −10, −14 の六つ。
+[二次曲線の対の因子](../../sections/walsh_plane_walls_contact.tex) では非常に一般に
+一本の双接線だけで位数が下がり、そこでの
+[適合する印の数](../../sections/walsh_plane_walls_count.tex) は同定を保てば 552960 個。
+ここでの接触は交換先の二重平面上の例外曲線と四次切断の分岐曲線の接触である。
+
+```sh
+python3 computations/walsh_plane_walls.py
+python3 -m unittest discover -s tests -p test_walsh_plane_walls.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_plane_walls import wall_table
+print(sorted((row, d, sorted(t)) for (row, d), t in wall_table().items()))
+PY
+```
+
 ### 正規切断の十九次元の周期と二重被覆の因子
 
 [原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
