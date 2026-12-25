@@ -6,7 +6,8 @@
 添字付き同型の被覆と判定は17成分で得られている。表の次元は一般の有理商の次元で、
 零でも境界の類数が一とは限らない。[全域の周期](../../sections/all_component_periods.tex)、
 [交叉](../../sections/component_nerve.tex) と [標準対象の復元](../../sections/intrinsic_category.tex) を併用する。
-[全域の両側Noether性と整域性](../../sections/category_domains.tex) により、全行で圏同値は起点を忘れた添字保持同型に一致する。
+[全域の両側Noether性と整域性](../../sections/category_domains.tex) により、複素点では全行で圏同値は起点を忘れた添字保持同型に一致する。
+[任意の可換 Noether 複素代数上の標準 AS 族の両側 Noether 性](../../sections/affine_noetherian_all.tex) により、底変更後の尾部の圏もアーベル圏になる。
 従って周期1の行では添字保持類そのものが戻る。各成分の所属と交叉も圏から決まる。
 圏の欄で「全域」は幾何点に関する証明がある範囲を指す。査読や独立監査は含意しない。
 候補や作業稿はその旨を記した。座標の一致だけで幾何からの逆構成を済ませない。
