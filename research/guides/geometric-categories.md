@@ -4280,6 +4280,28 @@ PY
 六節点の全部分集合と八つの類について、法二の極形式を比較する。
 二十曲線の格子からの指数、二次形式の対称行列表示も照合する。
 
+### 調和な中間楕円曲線での三つの K3 と捻った導来圏
+
+[二点の K3](../../sections/quantum_harmonic.tex) に非自明な二捩れの捻りが対応する。
+[二対合の同時商](../../sections/quantum_harmonic_square.tex) と
+[三つの中間商](../../sections/quantum_harmonic_middle.tex) により
+負成分の多角形と二重平面に接続する。
+[二十一曲線の補集合](../../sections/quantum_harmonic_category.tex) が
+中間の j が 1728 の量子閉代表を分類する。
+
+```sh
+python3 computations/quantum_harmonic.py
+python3 -m unittest discover -s tests -p test_quantum_harmonic.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_harmonic import boundary
+print(boundary((0, 2, 1, 3), True))
+PY
+```
+
+ガウス整数の場合の超越格子と指数二の偶な拡大を確認する。
+二十曲線の置換が交点行列を保ち十三軌道となることも確認する。
+導来同値は負成分で構成した核と曲面の同型を使う。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
