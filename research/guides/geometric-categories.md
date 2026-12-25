@@ -2150,3 +2150,28 @@ PY
 [球面捻りの積](../../sections/walsh_mukai_twists.tex)は正規切断にも成り立つ。
 [比較の範囲](../../sections/walsh_mukai_comparison.tex)では、
 任意の三角同値に対する捻られた場合の表現可能性、整性と向きの外部入力を区別している。
+
+### 正規切断の十九次元の周期と二重被覆の因子
+
+[原始な部分格子](../../sections/walsh_period.tex)を向き付きMukai格子に残し、
+[点と基底を指定せずに復元](../../sections/walsh_period_recovery.tex)する。
+[判別形式と二つの算術群](../../sections/walsh_period_group.tex)で使う元は、
+部分格子の双対ベクトルを16倍し、三座標を法16で取ったもの。
+
+```sh
+python3 computations/walsh_period.py
+python3 -m unittest discover -s tests -p test_walsh_period.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_period import mirrors
+print([(d, -2*n) for d, n, count, rep, lift in mirrors() if lift[-1]])
+PY
+```
+
+判別群の位数64、三つの列の候補数 (4, 8, 8)、等長群の位数16である。
+[許容周期](../../sections/walsh_period_image.tex)を取る前の二重被覆で
+[反射による分岐](../../sections/walsh_period_reflections.tex)の三つの型は、
+原始法線の可除度と平方の順で (2, −4), (4, −8), (8, −16) となる。
+後二者は短い類の表の行IIと次数1の平方零の類でそれぞれ除かれる。
+前者が[二次曲面の二重被覆](../../sections/walsh_period_branch.tex)を与える。
+[各因子の既約性と被覆対合の作用](../../sections/walsh_period_orbits.tex)では
+二次錐を含む。余次元2以上の全ての固定部分を列挙したわけではない。
