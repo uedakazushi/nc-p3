@@ -4375,6 +4375,24 @@ PY
 行列式の六単根と階数の低下、二次曲面での線織交換を確認する。
 偏極の半分の整数性と制限の重複度は原稿で証明する。
 
+### 一節点四次の六対の成分
+
+[種数二曲線と節点の二分枝](../../sections/plane_node_ruling.tex)、
+[二つの線織面](../../sections/plane_node_ruling_parity.tex)、
+[三十二本の切断](../../sections/plane_node_ruling_sections.tex) を参照。
+
+```sh
+python3 computations/plane_node_ruling.py
+python3 -m unittest discover -s tests -p test_plane_node_ruling.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_node_ruling import section, product
+print(product(section(3), section(5)))
+PY
+```
+
+一つの負切断のある表示を原点にする。各ファイバーの選択の変更を六桁の二進数で表す。
+負切断のある表示は変更が偶数のものに対応する。吹上げの交点格子で全組を検算する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
