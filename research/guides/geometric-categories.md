@@ -117,6 +117,24 @@ Koszul 解消の三項のコホモロジー下界と特性類を検算する。N
 双対な二つの平面族を交換した後には、同じ曲線を消す切断がない。
 滑らかな曲線による分類では剰余との同定を忘れ、一次母数の非零定数倍を許す。
 
+### 純平方の滑らかな鉛筆での極限
+
+[割線曲面](../../sections/relative_secants.tex)、
+[法空間と完全線型系](../../sections/relative_secants_system.tex)、
+[グラフの吹上げ](../../sections/relative_secants_limit.tex) を参照。
+
+```sh
+python3 computations/relative_secants.py
+python3 -m unittest discover -s tests -p test_relative_secants.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_secants import points
+print(next(points()))
+PY
+```
+
+滑らかな楕円四次曲線の二点における行列式を計算し、鉛筆の錐の接空間と制限の核を比較する。
+法空間の次元と線型系の交点数の検算であり、グラフの閉包の同定には普遍切断の微分を使う。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
