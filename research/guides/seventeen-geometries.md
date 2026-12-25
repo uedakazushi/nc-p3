@@ -131,7 +131,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 二つの Segre 多様体の [結合の線型切断](../../sections/product_cubic_join.tex) は [標準束の三乗根と二つの分解](../../sections/product_cubic_join_ring.tex) を与える。
 [二次式の一次関係](../../sections/product_cubic_relations.tex) が 36 本と 9 本の二組を区別する。
 [両偏極の復元](../../sections/product_cubic_inverse.tex) と [内在的判定](../../sections/product_cubic_inverse_test.tex) により転置を除いて逆構成できる。
-[単連結曲面](../../sections/product_cubic_pencil.tex) の [鉛筆の節点](../../sections/product_cubic_pencil_cycles.tex) は 1464 個で、可換の場合に対をなす。[方向の生成](../../sections/product_cubic_transvections.tex) により [三捩れの群](../../sections/product_cubic_transvections_group.tex) は非可換では全シンプレクティック群、可換では正負二群の直積になる。[テータ因子](../../sections/product_cubic_theta.tex) と [Prym 多様体](../../sections/product_cubic_theta_prym.tex) を使い、各非零軌道に非有効な三乗根を得る。
+[単連結曲面](../../sections/product_cubic_pencil.tex) の [鉛筆の節点](../../sections/product_cubic_pencil_cycles.tex) は 1464 個で、可換の場合に対をなす。
+[方向の生成](../../sections/product_cubic_transvections.tex) により [三捩れの群](../../sections/product_cubic_transvections_group.tex) は非可換では全シンプレクティック群、可換では正負二群の直積になる。
+[テータ因子](../../sections/product_cubic_theta.tex) と [Prym 多様体](../../sections/product_cubic_theta_prym.tex) を使い、各非零軌道に非有効な三乗根を得る。
+各圏で一般の切断の [有効な三乗根の一意性](../../sections/product_cubic_unique.tex) が従い、抽象曲線で転置を除いて復元できる。
 
 ## 成分別の証明と交叉
 
