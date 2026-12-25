@@ -4116,6 +4116,30 @@ PY
 非零二捩れごとに十六の印への作用が単純推移的であることも確認する。
 部分集合としての切断が常に十六個相異なるとは主張しない。
 
+### 三つの Prym と四つの主偏極付き曲面による復元
+
+[第三の特異値の十六候補](../../sections/plane_cayley_prym_triples.tex) を
+[一つの特殊化](../../sections/plane_cayley_prym_triples_separate.tex) で分離する。
+[一般の三つの Prym](../../sections/plane_cayley_prym_triples_torelli.tex) は
+元の四次と三つの印を決める。
+[七点の圏](../../sections/plane_cayley_prym_triples_four.tex) は
+七つのうち四つから復元でき、三つでは二つの可能性が残る。
+
+```sh
+python3 computations/plane_cayley_prym_triples.py
+python3 -m unittest discover -s tests -p test_plane_cayley_prym_triples.py
+PYTHONPATH=computations python3 - <<'PY'
+from plane_cayley_prym_triples import FIRST, SECOND, gale, invariant
+print(invariant(gale(FIRST, SECOND)))
+PY
+```
+
+最初の二組の六点の 720 の対応ごとに、Gale 変換と十五の割算を比較する。
+各候補の十五の四点不変量の多重集合を昇順に並べて直接比較し、
+合計 11,520 通りの相違を確かめる。
+全ての分母と行簡約を検査し、一般点での非一致に使う。
+三元と四元の七元への延長数は二元体上で別途全列挙する。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
