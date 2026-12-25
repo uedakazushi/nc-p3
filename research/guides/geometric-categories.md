@@ -4344,6 +4344,26 @@ PY
 `(0,i)` を原点にした三次写像の持上げは、第一座標を `phi_d(t)/(3*d)`、
 第二座標を `y*(t⁴−1)/(3*(t²+d)²)` とする。微分の倍率は `−3*d` である。
 
+### 二十曲線を忘れた K3 が識別する中間楕円曲線
+
+[複素乗法の判別式が奇のときだけ Kummer](../../sections/quantum_cm.tex) となる。
+[平方の張る周期格子](../../sections/quantum_cm_period.tex) は
+[抽象曲面または Fourier–Mukai 同値で見たファイバー](../../sections/quantum_cm_classification.tex)
+を決定する。[二つの例](../../sections/quantum_cm_examples.tex) で同一視の違いを比較する。
+
+```sh
+python3 computations/quantum_cm.py
+python3 -m unittest discover -s tests -p test_quantum_cm.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_cm import quotient_lines
+print(quotient_lines(1, 1, 1), quotient_lines(2, 1, 2))
+PY
+```
+
+原始線型形式の核と偶対角の部分格子の判別式を検算する。
+二次同種写像の選び方と、判別式 −20、−24 で積と平方が作る二種類の格子を確認する。
+ここで分類されるのは境界を忘れた K3 の同型である。
+
 ### 判別四次のGauss写像と平方根
 
 [既存の型別の分類](../../sections/reflection_quartic_image.tex) に対して、[接錐](../../sections/reflection_gauss.tex) と [接平面のグラフの正規化上の直線束](../../sections/reflection_gauss_graph.tex) を全ての型で使う。[余核の復元](../../sections/reflection_gauss_push.tex) には、二重曲線の一般点で二つの核の極限が独立であることが効く。逆に [偏微分の導手と完全対](../../sections/reflection_gauss_pairing.tex) から [対称な一次分解](../../sections/reflection_gauss_linear.tex) を作り、[接錐上での判定](../../sections/reflection_gauss_test.tex) を経て [全域の往復](../../sections/reflection_gauss_inverse.tex) を得る。平方根の同型類を使い、二乗の自明化の選択は不要である。
