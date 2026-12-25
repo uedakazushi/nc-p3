@@ -231,6 +231,25 @@ PY
 割線曲面の自己同型の降下で使う Klein 四元群の射影中心化群も点検する。
 楕円曲線と鉛筆の両方を動かす一般性の下で、抽象曲線だけから圏の族を取り戻す。
 
+### 一つの楕円鉛筆に属する四つの Enriques 曲面
+
+[二つの四次元系への微分](../../sections/relative_quartet.tex) と
+[偏極曲面の区別と置換群](../../sections/relative_quartet_inverse.tex) を参照。
+
+```sh
+python3 computations/relative_quartet.py
+python3 -m unittest discover -s tests -p test_relative_quartet.py
+PYTHONPATH=computations python3 - <<'PY'
+from relative_quartet import example
+m = example()
+print(m.to_DM().rank() - m[:, 13:].to_DM().rank())
+PY
+```
+
+二つの平方根に対応する切断の積を別々に作り、枠の微分三十列を含む
+四十三列の独立性を有理数上で点検する。二つの曲面を固定したとき
+一般の鉛筆の候補が有限であることまでがこの微分から分かる。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を

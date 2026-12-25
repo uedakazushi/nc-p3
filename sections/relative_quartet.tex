@@ -1,0 +1,66 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{同じ楕円鉛筆から得る四つのEnriques曲面}
+\label{sec:relative-quartet}
+
+次数8の $(E,N,P)$ に対し、$2L=N$ の各解ごとに
+\[
+      \mu_L:\operatorname{Sym}^2 H^0(L)\longrightarrow H^0(N),
+      \qquad J_L=\mu_L^{-1}P
+\]
+と置く。$\mu_L$ は切断の積である。$\ker\mu_L$ は楕円四次曲線を切る鉛筆で、
+$J_L$ は基点を持たない四次元の二次式系である。
+定理\ref{thm:reflection-enriques}で対応する偏極曲面を $(Y_L,F_L)$ とする。
+一般には滑らかである。実際、逆に一般の四次元系 $J$ の中に一般の
+二次元部分空間を取れば楕円四次曲線を切り、超平面束と
+残りの二次式の制限で上の表示が得られる。補題\ref{lem:reflection-enriques}を使う。
+
+\begin{lemma}[二つの四次元系への微分]\label{lem:relative-quartet}
+異なる $L_0,L_1$ を順に選んだ楕円鉛筆の既約な十三次元の母数から、
+二つの偏極曲面への写像は一般点で微分が単射である。
+一方ずつへの階数はともに9である。
+\end{lemma}
+\begin{proof}
+$L_0=4O$ となる原点を選び、$L_1=3O+T$ とする。
+非零の二捩れを $T=(0,0)$ に置き、座標を定数倍すれば
+\[
+       y^2=x(x^2+tx-1),\qquad t^2+4\ne0
+\]
+となる。これらの選択は有限である。$t$ と $P$ の母数は
+直線と $\Gr(2,8)$ の積の開集合で、既約性と次元が従う。
+二つの基底を順に $(1,x,y,x^2)$、$(1,x,y,y/x)$ とし、
+標的は $(1,x,x^2,x^3,x^4,y,xy,x^2y)$ とする。
+$\operatorname{div}(x)=2T-2O$ なので第二の積にだけ $x$ を掛ける。
+
+微分の単射性を示すため、行列の一つの小行列式を与える。
+$P$ を上二行が単位行列、下六行が $B$ の行列の像で書く。
+$Q=(-B\ \mathbf 1_6)$ とし、各 $L$ で $\mu=\mu_L$ と略記する。
+積の十列は添字 $i\le j$ の辞書式順に並べる。
+$Q\mu$ の被約階段形で自由変数に順に単位ベクトルを入れ、
+得る核の基底を列に持つ行列を $A$ とする。
+$W$ を $\mu A$ の上二行とする。接空間を
+$\operatorname{Hom}(J_L,H^0(N)/P)$ と書けば、母数の変化と
+射影枠の変化は順に
+\[
+       \dot B W-\dot t Q(\partial_t\mu)A,\qquad Q\mu\, d\operatorname{Sym}^2(X) A
+\]
+である。前者は $Q\mu A=0$ の微分、後者では積の一因子ずつに $X$ を施す。
+定理\ref{thm:reflection-enriques-family}により一般点で偏極曲面への
+微分の核を調べるには枠の変化で割ればよい。
+
+$t=1$、$B$ の行順の十二成分を $i^7\bmod 17$ の最小非負剰余
+$(1\le i\le12)$ に取る。二つの六行四列の出力を $L_0,L_1$ の順に
+それぞれ行順で並べ、列は $\dot t,\dot B,X_0,X_1$ の順、
+行列の成分は行順で $X_i$ では右下を省く。
+この $48\times43$ 行列の最初の43行の行列式は
+\[
+                  -1188102538490092579783/506195646208
+\]
+である。検算は \path{computations/relative_quartet.py} に置く。
+よって同時の微分は枠を含めて単射である。
+ここでは二次式系を作る写像上の開条件を示せばよく、
+計算点そのものの分岐型は問わない。既約性により一般点で結論を得る。
+一方ずつの主張は、上の $J$ 内の鉛筆による支配性と
+定理\ref{thm:reflection-enriques-family}の九次元の切片からも従う。
+\end{proof}
+
+\input{../sections/relative_quartet_inverse}
