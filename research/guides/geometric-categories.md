@@ -2331,6 +2331,25 @@ PY
 出力は位数四の部分群と二束の指定点の組を六つの印でまとめたもの。
 原点の変更など三次元の圏での同一視を施す前の個数である。
 
+### 同じ六つの印を与える三次元の圏の個数
+
+[三次元の圏での同一視](../../sections/reflection_six_fibers.tex) の後で
+[無限位数と奇数](../../sections/reflection_six_fibers_odd.tex)、
+[偶数位数](../../sections/reflection_six_fibers_even.tex)、
+[追加の自己同型](../../sections/reflection_six_fibers_extra.tex) を分ける。
+
+```sh
+python3 computations/reflection_six_fibers.py
+python3 -m unittest discover -s tests -p test_reflection_six_fibers.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_six_fibers import fibers
+print(fibers(4), fibers(3, True))
+PY
+```
+
+追加の自己同型には差の点を保ち、行列式一で跡が零または負一の行列を使う。
+二倍写像と巡回四次同種写像が一緒に現れるリストの個数も検算する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
