@@ -6849,6 +6849,18 @@ PY
 
 [並進の周期](../../sections/plane_leaf_suspension.tex) のうち複素共役側だけが [自明な直線束の非分裂拡大](../../sections/plane_leaf_suspension_bundle.tex) を与える。正四面体群の射影束は位相的にも非自明で [二倍写像](../../sections/plane_leaf_suspension_four.tex) で自明化される。被覆次数、正則な射影束、中心の超越次数で十個が判別できる。
 
+### 平面の六次巡回被覆
+
+[鉛筆の微分](../../sections/plane_cremona_elliptic.tex) と [三つの余り](../../sections/plane_cremona_elliptic_orders.tex) から、高い次数が残るのは位数二、三、六だけである。鉛筆の次数は [一般の直線の六重被覆から楕円曲線への次数](../../sections/plane_cremona_elliptic_sextic.tex) として測れる。
+
+### Eisenstein整数で測る写像の次数
+
+直線の巡回被覆から楕円曲線への写像のうち、被覆変換と六乗根の作用を保つものを [周期の格子](../../sections/plane_cremona_eisenstein.tex) に移す。[回転の平行移動部](../../sections/plane_cremona_eisenstein_periods.tex) を使うと、[重みの分割](../../sections/plane_cremona_eisenstein_collision.tex) で整性が残る条件も分かる。
+
+### 六つの回転と根
+
+[種数二からの二重被覆](../../sections/plane_cremona_eight.tex) が格子の規格化を決定する。[隣り合う二点を交換する組紐](../../sections/plane_cremona_eight_braid.tex) の式で交点を読み、次数を三で割ると [階数八の偶ユニモジュラー格子](../../sections/plane_cremona_eight_unimodular.tex) となる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

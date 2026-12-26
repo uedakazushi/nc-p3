@@ -328,6 +328,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 有限な三位数の逆数の和が一なら [標準切断の根](../../sections/plane_leaf_elliptic.tex) を取る。[楕円曲線から鉛筆](../../sections/plane_leaf_elliptic_base.tex) が戻り、[局所系で一般点を復元](../../sections/plane_leaf_elliptic_inverse.tex) できる。 [分裂性と接作用](../../sections/plane_leaf_euclidean.tex) による九個に [正四面体群](../../sections/plane_leaf_euclidean_tetrahedron.tex) を加えた [十個](../../sections/plane_leaf_euclidean_ten.tex) に尽きる。 [並進周期](../../sections/plane_leaf_suspension.tex) を [直線束の自己拡大](../../sections/plane_leaf_suspension_bundle.tex) に対応させ、[二倍写像と束の位相](../../sections/plane_leaf_suspension_four.tex) で正四面体の例も区別できる。
 
+[微分の等号](../../sections/plane_cremona_elliptic.tex) と [余りの表](../../sections/plane_cremona_elliptic_orders.tex) から四次以上では [平面上の六重被覆](../../sections/plane_cremona_elliptic_sextic.tex) が生じる。 [写像の格子](../../sections/plane_cremona_eisenstein.tex) を [回転の積](../../sections/plane_cremona_eisenstein_periods.tex) と [重みの分割](../../sections/plane_cremona_eisenstein_collision.tex) で記述する。 [種数二被覆の次数](../../sections/plane_cremona_eight.tex) と [組紐](../../sections/plane_cremona_eight_braid.tex) から [八次元の偶ユニモジュラー格子](../../sections/plane_cremona_eight_unimodular.tex) が得られる。
+
 ### 例外成分の境界
 
 ねじれ三次の切断の三点から一点付き種数一曲線を復元。[種数二の粗空間への閉埋込み](../../sections/exceptional_moduli.tex)と対合の双有理共役。[節点三次の接線](../../sections/exceptional_tangent.tex) と [レベル2の六分岐点](../../sections/exceptional_tangent_branch.tex) で復元。[三接点が切断の基底](../../sections/exceptional_tangent_sections.tex) を与え、[全シンプレクティック群](../../sections/exceptional_tangent_monodromy.tex) が現れる。[反転の二つの六枚の被覆](../../sections/exceptional_marks_theta.tex) と [弦の二端のPrym](../../sections/exceptional_marks_prym.tex) を介して [負の圏](../../sections/exceptional_marks_negative.tex) に接続。
