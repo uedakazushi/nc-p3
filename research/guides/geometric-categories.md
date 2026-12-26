@@ -1429,6 +1429,10 @@ PY
 
 [不変な三十一の被覆](../../sections/negative_lifts.tex) のうち [交換子のグラフが四角形](../../sections/negative_lifts_cycle.tex) になるものが、[七次の圏を与える](../../sections/negative_lifts_septic.tex)。曲線と二捩れだけを使うには、有効な偶シータ標数の差として二度現れることを課す。
 
+[二組に順序を付ければ](../../sections/negative_modular.tex) 二つの異なる印付き楕円曲線が得られる。[順序の交換は同時の Fricke 対合](../../sections/negative_modular_dual.tex) である。型 (1,2) の曲面のうち、積主偏極を与える降下が一つのものを双対化まで取っても同じ圏を分類する。
+
+[三十一のうち四角形を与える種数九の被覆](../../sections/negative_cycle.tex) には四つの楕円商があり、二次同種写像が二つずつ得られる。[Prym 上で四曲線は直交し、四つの印が重なる](../../sections/negative_cycle_isogeny.tex)。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
