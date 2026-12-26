@@ -748,6 +748,10 @@ PY
 
 [四乗根を有理関数で吸収](../../sections/bell_mixed_division.tex) できるので、[片側反転の双有理不変量](../../sections/bell_mixed_division_sign.tex) は六直線の母数の平方になる。[両成分で共通する唯一の一般点](../../sections/bell_mixed_division_meeting.tex) の上には二つの交点と追加単純の二角形の三類の圏がある。
 
+### 中心の直線に残る三点
+
+片側反転の母数の四乗が無限位数なら、一般点の中心は有理関数体である。[埋込みのときの奇数の局所次数](../../sections/bell_mixed_line.tex) で中心の射をすべて記述できる。[一般点は三点を自由に置換](../../sections/bell_mixed_line_action.tex) でき、アーベル圏から来る作用は恒等である。[全母数での四元群の作用](../../sections/bell_mixed_line_exclusion.tex) により、任意の次元の量子トーラスの商可除環への埋込みも排除できる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。

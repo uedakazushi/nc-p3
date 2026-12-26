@@ -258,7 +258,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### Bell 片側反転の双有理分類
 
-[四元群の二対合](../../sections/bell_mixed_field.tex) から [先頭項の付値と中心](../../sections/bell_mixed_field_center.tex) を求める。[埋込みの行列式](../../sections/bell_mixed_field_norm.tex) は奇数になる。 [四乗根を吸収](../../sections/bell_mixed_division.tex) することで [一般点が保つ六直線の母数の平方](../../sections/bell_mixed_division_sign.tex) を得る。[両 Bell 成分に共通する双有理類](../../sections/bell_mixed_division_meeting.tex) には三類の圏がある。
+[四元群の二対合](../../sections/bell_mixed_field.tex) から [先頭項の付値と中心](../../sections/bell_mixed_field_center.tex) を求める。[埋込みの行列式](../../sections/bell_mixed_field_norm.tex) は奇数になる。 [四乗根を吸収](../../sections/bell_mixed_division.tex) することで [一般点が保つ六直線の母数の平方](../../sections/bell_mixed_division_sign.tex) を得る。[両 Bell 成分に共通する双有理類](../../sections/bell_mixed_division_meeting.tex) には三類の圏がある。 [非捩れの中心の射](../../sections/bell_mixed_line.tex) から [三点の置換と圏の作用の差](../../sections/bell_mixed_line_action.tex) を得る。[量子トーラスへの埋込み](../../sections/bell_mixed_line_exclusion.tex) は全母数で存在しない。
 
 ### 量子と対数型
 
