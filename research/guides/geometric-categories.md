@@ -2336,6 +2336,12 @@ PY
 
 [二つの同種写像](../../sections/product_weak_fano_dual.tex) の合成は Jacobi 多様体上で負の二倍写像となる。滑らかな判別三次で接触因子から一次切断を引いた二捩れが、標準被覆の自由な対合を与える。
 
+### 接触六点と偶シータ標数
+
+[種数二曲線と六つの値](../../sections/product_weak_fano_six.tex) は二つの三角形の族を零関数に持つ。各接点の値が零ならその頂点の特異点が残る。
+[接触二次曲線の一意性](../../sections/product_weak_fano_six_unique.tex) は一般の許容対で成り立つ。
+[一節点を選んだ母数](../../sections/product_weak_fano_six_rational.tex) は有理で、一般の偶シータ標数上の六次元空間に双有理である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
