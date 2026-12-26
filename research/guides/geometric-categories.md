@@ -7245,6 +7245,10 @@ PY
 
 [四次](../../sections/plane_cremona_finite.tex) と [六次](../../sections/plane_cremona_finite_conic.tex) は非分裂の両符号にのみ現れる。六次では母数一の所で例外的な二次式が必要である。[対応表](../../sections/plane_cremona_finite_class.tex) は十個それぞれについて平面成分内の全ての圏を与える。
 
+[九型のトーラス階数](../../sections/plane_node_many.tex) は七点が相異なるときの分岐四次の型を区別する。[二つの視点での有限復元](../../sections/plane_node_many_two.tex) に加え、[五節点では一つの楕円曲線の拡大から全域で復元](../../sections/plane_node_many_grid.tex) し、六節点は一類になる。
+
+[四節点の二次曲線対と三点・二点に分けた五点](../../sections/plane_node_pair.tex) は、[二つの楕円曲線の二捩れの貼合せ](../../sections/plane_node_pair_gluing.tex) と同じ圏を記述する。[主偏極付き極限 Prym に残る曖昧さ](../../sections/plane_node_pair_fibres.tex) は六点の安定群で決まり、一般には一意で常に二類以下となる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
