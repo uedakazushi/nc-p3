@@ -7333,6 +7333,10 @@ PY
 
 [分離の局所次数](../../sections/plane_node_sheets.tex) により[鉛筆の二重被覆上の二点と節点付き圏の対応](../../sections/plane_node_sheets_inverse.tex) が全ての重なりで延びる。[節点の指定を外す](../../sections/plane_node_sheets_forget.tex) と無標識の圏になる。
 
+[重複付き十二点を共有する二曲面](../../sections/plane_node_weighted.tex) は[二つの商座標](../../sections/plane_node_weighted_parameter.tex) で区別される。[二つの正規化は巡回四次同種](../../sections/plane_node_weighted_cyclic.tex) である。
+
+[楕円因子の和積公式](../../sections/plane_node_factors.tex) で[正方格子の共通因子](../../sections/plane_node_factors_common.tex) が見える。[両曲面の準同型群](../../sections/plane_node_factors_hom.tex) は高々可算個を除きガウス整数の一つのイデアルである。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
