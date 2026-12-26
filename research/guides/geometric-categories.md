@@ -868,6 +868,24 @@ PY
 
 [計算](../../computations/quantum_critical_sections.py) は直線の方程式を代入した三次式を三乗根に関するノルムと比較する。判別群の生成元は I₂ の非恒等成分と新しい二本の切断の双対基底で、位数は順に 8, 4, 4 である。
 
+### 二つの良い還元による階数の上限
+
+[同時解消と跡](../../sections/quantum_critical_reduction.tex) から既知の階数 17 の直交補での [Frobenius 多項式](../../sections/quantum_critical_reduction_trace.tex) を求める。二つの四次部分の判別式の平方類が 5 進体上で異なるので [階数 17 と切断群の基底](../../sections/quantum_critical_reduction_rank.tex) が決まる。Tate 予想は要しない。
+
+```sh
+python3 computations/quantum_critical_reduction.py
+python3 -m unittest discover -s tests -p test_quantum_critical_reduction.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_critical_reduction import certificate, good
+for p in (19, 23):
+    s, t, f, d = certificate(p)
+    print(p, s, t, f, d)
+print(good(11), good(37))
+PY
+```
+
+[整数の畳込み](../../computations/quantum_critical_reduction.py) では Python の flint と SymPy を使う。位数表の全単射性を調べ、二次指標の和を三次拡大まで求める。小さな体では全列挙とも比較する。19 と 23 で十分であり、法 11 や法 37 のようにファイバー配置が変わる場合は含めない。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。

@@ -278,7 +278,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [判別因子の全同種写像での既約性](../../sections/quantum_critical_cover.tex) から [非常に一般の判別点の復元](../../sections/quantum_critical_cover_orbit.tex) を得る。同じ可除環の上で [特異な K3 の圏は一つ](../../sections/quantum_critical_cover_inverse.tex) である。
 
-[交換の商の三切断](../../sections/quantum_critical_sections.tex) と [最短切断の一意性](../../sections/quantum_critical_sections_minimal.tex) から [判別式128の原始格子](../../sections/quantum_critical_sections_lattice.tex) を得る。
+[交換の商の三切断](../../sections/quantum_critical_sections.tex) と [最短切断の一意性](../../sections/quantum_critical_sections_minimal.tex) から [判別式128の原始格子](../../sections/quantum_critical_sections_lattice.tex) を得る。 [二つの良い還元](../../sections/quantum_critical_reduction.tex) での [跡](../../sections/quantum_critical_reduction_trace.tex) と判別式の比較から、これが [Picard群の全体](../../sections/quantum_critical_reduction_rank.tex) である。
 
 全域で往復。二次曲面との交叉を比較できる。
 
