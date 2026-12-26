@@ -4255,6 +4255,12 @@ PY
 [安定性と一意性](../../sections/walsh_clifford_k3_unique.tex) はBrauer類が消える点でも成り立つ。
 [一般の四次曲面上の523776表示](../../sections/walsh_clifford_k3_dominant.tex) はWalshの有限被覆の小さい方の中間被覆を幾何的に実現する。
 
+### Picard数が増すときにも残る対称表示
+
+滑らかな四次K3で、選んだ法二の印を表す因子類の次数と平方を調べる。
+[次数零で平方が負六](../../sections/walsh_clifford_walls.tex) の類がないとき [特殊化の傾きを調整して](../../sections/walsh_clifford_walls_stable.tex) 二つの安定束を作れる。
+[次数二で平方が負六または負二](../../sections/walsh_clifford_walls_maps.tex) の類がなければ階数一の射もなく、[行列式から元の表示に戻る](../../sections/walsh_clifford_walls_inverse.tex)。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
