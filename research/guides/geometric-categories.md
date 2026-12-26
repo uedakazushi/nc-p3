@@ -2171,6 +2171,12 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [射の直像の反射性](../../sections/product_weak_fano_kernel_hom.tex) を使うと [導来同値](../../sections/product_weak_fano_kernel_equivalence.tex) が得られる。
 可換点では階数 2 の上にも八次元の部分があり、核にはこれを含める。例外直線上で射の束の次数は高々 1、例外因子は次数 −2 なので極が残らない。
 
+### 積の滑らかな射影導来同値先
+
+[反標準環の復元](../../sections/product_weak_fano_partners.tex) により、任意の滑らかな射影導来同値先は同じ反標準模型のクレパント解消になる。
+[射影的な全解消](../../sections/product_weak_fano_partners_all.tex) は各因子で独立に左右を選んだ積である。
+最初から積を仮定する必要はない。可換な位置での負の係数は固定因子を与え、零の係数は特異な模型を残すため除かれる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
