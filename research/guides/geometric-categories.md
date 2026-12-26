@@ -4187,6 +4187,11 @@ PY
 [中心上の薄い単純](../../sections/walsh_branch_code_trace.tex) は分岐面の二十九点のうち二つの語の共通部分に現れる。
 [二十四点を十二点ずつに分ける定理](../../sections/walsh_branch_code_size.tex) は、第一の型で三十一点ずつを通る二つの接触三次曲面を与える。第二の型では三十二点ずつの偶集合を得る。
 
+### 二十四点上の法四の値と無標識の圏
+
+[各点上の二直線の次数差](../../sections/walsh_branch_marks.tex) を全体の定数を除いて記録すると、位数四の巡回群が得られる。二つの生成元が互いに反対の圏に対応する。
+[曲面側の条件と逆構成](../../sections/walsh_branch_marks_inverse.tex) では、例外面とする側を指定すればこの印からBrauer類が定まり、二重被覆の平方根の符号には依存しない。許される節点での射影の取替えを含めると、無標識のアーベル圏同値類及び有界導来圏同値類と一対一となる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
