@@ -2260,6 +2260,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [圏の部分の狭義変換](../../sections/product_weak_fano_poisson.tex) は射影化した Poisson スキーム上の普遍直線束の零切断に沿う完備化である。被約化せずに例外因子との交叉を取れる。
 [極限の実現](../../sections/product_weak_fano_poisson_arcs.tex) では、復元される射影二重ベクトル場が Poisson であることが必要十分である。指定された六枝の共通部分から作る場合も、方向を対応する錐の共通部分に制限すればよい。
 
+### 滑らかな収縮直線空間と種数 21 の曲線
+
+[滑らかさの判定](../../sections/product_weak_fano_spin.tex) は Grassmann 多様体への射のファイバーが平面になるスキームを使う。非可換点では階数二の関係の曲線、可換点の極限では二重ベクトル場の接する直線のスキームが現れる。実際の AS 極限は必ず特異である。
+[二つの残余線型系](../../sections/product_weak_fano_spin_classes.tex) はそれぞれ次数 20 で、埋込み像を含む滑らかな二次超曲面は一つである。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
