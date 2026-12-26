@@ -3999,6 +3999,10 @@ PY
 
 [制限の消える根の壁は局所有限](../../sections/octad_chamber.tex) で、[有効性を保つ収縮](../../sections/octad_chamber_contraction.tex) によって [滑らかな反標準曲線付き有理曲面を全周期で復元する](../../sections/octad_chamber_period.tex)。法束の位数一と有限位数、根が消える場合も含む。
 
+[反標準曲線の補空間のホモロジー](../../sections/octad_residue.tex) で、根基の積分の全体は法束で広げた格子となる。[法束が自明なら対数二形式の直線を保つ補空間の双正則同型から、元の組の代数的同型が従う](../../sections/octad_residue_inverse.tex)。
+
+[多重ファイバーを局所的に替え](../../sections/octad_jacobian.tex)、[射影的な相対Jacobi曲面を得る](../../sections/octad_jacobian_projective.tex)。[法束が有限位数のとき補空間の双正則同型類は滑らかな一ファイバー付きのJacobi曲面で決まる](../../sections/octad_jacobian_period.tex)。[同じ解析的補空間の代数的実現](../../sections/octad_jacobian_lifts.tex) は巡回核の生成元と商周期で分類できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
