@@ -630,6 +630,8 @@ PY
 
 [偏極を忘れた周期像](../../sections/central_prym_isogenies.tex) の二次までを保つ [有理Hodge同型](../../sections/central_prym_isogenies_kernel.tex) の自由度は、底の同型以外に三乗根の体の非零元である。[同種対応の両射影](../../sections/central_prym_isogenies_incidence.tex) から、十二次元の族で [一般には偏極同型類、非常に一般には同種類](../../sections/central_prym_isogenies_generic.tex) による復元を得る。接触の部分での一般性は別に要る。
 
+[四次のKoszul関係](../../sections/central_prym_koszul.tex) の次元が六で縮約が二十四次元なら、接触の接空間から全変形の接空間が戻る。[二階微分の対称性](../../sections/central_prym_koszul_extension.tex) でもう一度この操作を行い、[偏極も巡回群も指定せずに復元](../../sections/central_prym_koszul_jets.tex) できる条件を得る。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
