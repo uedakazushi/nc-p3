@@ -418,7 +418,9 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [加法型を含む三成分までの評価変換](../../sections/octad_contract_heart.tex) で、整曲線と (3,1) は通常の心に戻り、残りは一成分の傾斜になる。 [縮約で生じる加法型のスタック曲線](../../sections/octad_perverse_stack.tex) は、尖点または接点の上で二枝の符号商を用いる。
 
-[偶 Clifford 代数による心の一様な表示](../../sections/octad_clifford.tex) は非被約な九型も含む。[全単純対象の次元](../../sections/octad_clifford_fibres.tex) は二次形式の階数だけで読める。 [四枝加法型と非被約二型は根スタックの平方零拡大](../../sections/octad_ribbon_cone.tex) になり、[頂点の像は根スタック上の束](../../sections/octad_ribbon_vertex.tex) である。 [四枝の複比から全単純を復元](../../sections/octad_cross_conic.tex) し、三つの衝突で[相補的な二枝の拡大](../../sections/octad_cross_limit.tex) を得る。 [全ての円錐で二移動は単純を固定し、平方零方向に微分で作用する](../../sections/octad_shear_action.tex)。[被約商の集合が一元になる鉛筆](../../sections/octad_all_constant.tex) では [四角形の複比](../../sections/octad_all_vertices.tex) が三次元の圏に残る。
+[偶 Clifford 代数による心の一様な表示](../../sections/octad_clifford.tex) は非被約な九型も含む。[全単純対象の次元](../../sections/octad_clifford_fibres.tex) は二次形式の階数だけで読める。 [四枝加法型と非被約二型は根スタックの平方零拡大](../../sections/octad_ribbon_cone.tex) になり、[頂点の像は根スタック上の束](../../sections/octad_ribbon_vertex.tex) である。 [四枝の複比から全単純を復元](../../sections/octad_cross_conic.tex) し、三つの衝突で[相補的な二枝の拡大](../../sections/octad_cross_limit.tex) を得る。 [全ての円錐で二移動は単純を固定し、平方零方向に微分で作用する](../../sections/octad_shear_action.tex)。
+
+[捻れたスタック曲線による共通商](../../sections/octad_spin_global.tex) と[一般階数二の四重直線の捻れた同変圏](../../sections/octad_spin_double.tex) で非被約も被覆する。 [捻りが不可欠なのは滑らかな点が一つもない五型](../../sections/octad_twist_necessity.tex) である。[被約商の集合が一元になる鉛筆](../../sections/octad_all_constant.tex) では [四角形の複比](../../sections/octad_all_vertices.tex) が三次元の圏に残る。
 
 [五点と四点の分岐](../../sections/octad_trace_curve.tex) は三角形と四角形で偏極の差が有限位数のとき、また三重点で、重根を許した二重被覆を与える。 三成分では [次数四の del Pezzo 曲面と節点付きの反標準曲線](../../sections/octad_quartic_branch.tex) を使い、三角形でだけ節点の一枝を取る。 四直線では [三角形付きの正規三次曲面](../../sections/octad_fricke_classes.tex) が四角形の有限位数と四重点を分類し、四角形でだけ三角形の一辺を取る。 [二次曲線が二直線に分かれる極限](../../sections/octad_edge_limit.tex) では、一枝の指定がどの辺を与えるかまで決まる。
 

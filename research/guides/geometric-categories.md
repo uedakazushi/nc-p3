@@ -3907,6 +3907,10 @@ PY
 
 [反転の円錐の共通商](../../sections/octad_shear.tex) で二移動は全単純の同型類を固定する。[開集合での中心](../../sections/octad_shear_center.tex) に対しては、[二束の差を係数とする微分](../../sections/octad_shear_action.tex) が平方零方向に現れる。
 
+[三つの平方根と射影表現](../../sections/octad_spin.tex) から[捻れたスタック曲線](../../sections/octad_spin_global.tex) を作る。一般階数二で残る[四重直線は元の曲線自身の捻れた同変圏](../../sections/octad_spin_double.tex) になる。
+
+[捻りなしで孤立した単純の射影被覆](../../sections/octad_twist.tex) を使うと、[Brauer 類が不可欠な五型](../../sections/octad_twist_necessity.tex) を無標識で判定できる。一般点に安定化群を許しても、階数一の二次式がある場合は捻りを除けない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
