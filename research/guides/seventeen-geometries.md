@@ -190,6 +190,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [四つの三次行列式](../../sections/product_weak_fano_cubics.tex) の完全交叉が反標準模型となり、[各辺の核を選ぶ 16 通りの小解消](../../sections/product_weak_fano_cubics_models.tex) を持つ。[フロップの同値](../../sections/product_weak_fano_edges.tex) で全てが結ばれ、これらが [滑らかな射影導来同値先](../../sections/product_weak_fano_edges_all.tex) を尽くす。
 [模型の反転](../../sections/product_weak_fano_dihedral.tex) は [圏の反変導来同値](../../sections/product_weak_fano_dihedral_reverse.tex) と対応し、[同値先の同型類](../../sections/product_weak_fano_dihedral_number.tex) は各成分の一般点で 4、5、6、7、16 個のいずれかである。
 
+### 非可換射影三空間の導来圏の埋込み
+
+[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。
+
 ### K3 自己同型と十節点への特殊化
 
 [三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。
