@@ -2551,6 +2551,10 @@ PY
 
 [有限の特異値の上界と四面体の復元](../../sections/product_quantum_complex.tex) は全量子係数で成り立つ。13 から 33 までで最初に滑らかになる整数を取れば、[複素準偏極 K3 曲面一枚](../../sections/product_quantum_complex_intrinsic.tex) から圏が復元できる。整数はデータに含めず、四次式の偏極または五平面の係数から復元する。これは複素点上の分類であり、選ぶ整数の変わる所をまたぐ族は別の問題である。
 
+### 母数を 13 に固定した正規 K3 模型
+
+[対数 Hessian](../../sections/product_quantum_fixed.tex) の階数が 1 以下のとき、実臨界値の絶対値は 8 以下である。[分裂点の局所式](../../sections/product_quantum_fixed_singularities.tex) では、絶対値が 8 を超える実母数に対し境界に A₁ と A₂ 以外の特異点はない。特異集合が射影的であることと合わせ、全係数で特異点は A 型の有理二重点に限り、最小解消は K3 曲面になる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
