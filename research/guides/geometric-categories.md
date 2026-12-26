@@ -818,6 +818,10 @@ PY
 
 有限個の単項式写像で引き戻すとき、二つの分岐因子の違いを [同時モノドロミーの直積](../../sections/quantum_joint_period.tex) に使う。[有理 Hodge 群](../../sections/quantum_joint_period_circle.tex) も解析的に非常に一般の点では直積になる。[同じ可除環に対する相異なる圏](../../sections/quantum_joint_period_inverse.tex) を有限個いくつ取ってもこの結論が適用できる。
 
+### 同じ可除環を与える K3 の積
+
+[特殊直交群の不変テンソル](../../sections/quantum_hodge_cycles.tex) を各因子で使えば、解析的に非常に一般の双有理類で、[各曲面十個までの積の有理 Hodge 類](../../sections/quantum_hodge_cycles_product.tex) は境界と対角線で生成される。異なる圏の個数には上限を課さない。[十一個で加わる最高外積](../../sections/quantum_hodge_cycles_det.tex) の代数性が任意の重複への延長に必要十分である。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
