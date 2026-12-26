@@ -4011,6 +4011,10 @@ PY
 
 [二つの母数を忘れた有理曲面の集合](../../sections/octad_union.tex) から [四次同種写像の例外](../../sections/octad_union_one.tex) も含めて [被約商の圏の集合と三次元の圏の候補を復元](../../sections/octad_union_three.tex) できる。
 
+[商楕円曲線で八点の差を揃え](../../sections/octad_projected.tex)、[八点の像の軌跡とノルム偏極](../../sections/octad_projected_trace.tex) を得る。[軌跡と入射の正規化](../../sections/octad_projected_normal.tex) は元の被覆と同種写像に共通な巡回作用による商を与える。
+
+[巡回基底変換で連結エタール被覆を得る条件](../../sections/octad_basechange.tex) と [特殊値を含む有限復元](../../sections/octad_basechange_inverse.tex) により、分解できない場合の開曲面の集合の全逆像が得られる。[一般の鉛筆で位数と逆像の個数を決める](../../sections/octad_basechange_count.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
