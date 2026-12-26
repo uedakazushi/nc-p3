@@ -30,7 +30,7 @@
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
-| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。非閉類を区別する退化の選択 | 高。K3と双有理変換を結ぶ |
+| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
 | [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | 二次錐上の動く切断と自己同型、楕円曲線の二捩れ・四捩れ。合流時の切断の比較 | 高。量子成分との境界を共有 |
 | R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。商の弧を固定して量子側の五類、可換側の十七類に退化。族での自然性が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
@@ -268,7 +268,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [六辺の一次ホモロジーの向き](../../sections/quantum_birational.tex) を使い [生成元の変換](../../sections/quantum_birational_triples.tex) から [全ての量子閉代表の双有理類](../../sections/quantum_birational_field.tex) を輸送の像と第三外積で判定する。 [同じ一般点を与える種数23の偏極 K3](../../sections/quantum_birational_k3.tex) は非捩れの場合に稠密となる。[二射影の交換](../../sections/quantum_birational_k3_opposite.tex) は第三外積の符号を変える。[両 Bell 成分との分離](../../sections/quantum_birational_k3_bell.tex) は全母数で成り立つ。
 
-[種数23の一変数の判別式](../../sections/quantum_period_branch.tex) と [節点での射影周期](../../sections/quantum_period_branch_cycle.tex) により [分岐を保つ平行移動](../../sections/quantum_period_branch_shift.tex) を排除する。 [位数48の全対称群](../../sections/quantum_period_group.tex) だけで [有限被覆による周期の一致](../../sections/quantum_period_group_cover.tex) と [非常に一般の有理超越 Hodge 構造の比較](../../sections/quantum_period_group_hodge.tex) が決まる。
+[種数23の一変数の判別式](../../sections/quantum_period_branch.tex) と [節点での射影周期](../../sections/quantum_period_branch_cycle.tex) により [分岐を保つ平行移動](../../sections/quantum_period_branch_shift.tex) を排除する。 [位数48の全対称群](../../sections/quantum_period_group.tex) だけで [有限被覆による周期の一致](../../sections/quantum_period_group_cover.tex) と [非常に一般の有理超越 Hodge 構造の比較](../../sections/quantum_period_group_hodge.tex) が決まる。 [輸送の像の共通部分](../../sections/quantum_period_inverse.tex) と [可除環の埋込み](../../sections/quantum_period_inverse_inclusion.tex) を使い、解析的に非常に一般の圏を [偏極なしの K3 と一般点で復元](../../sections/quantum_period_inverse_category.tex) する。
 
 全域で往復。二次曲面との交叉を比較できる。
 

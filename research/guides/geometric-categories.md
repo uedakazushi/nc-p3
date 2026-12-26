@@ -794,6 +794,10 @@ PY
 
 [三次元トーラスと分岐因子の全対称群](../../sections/quantum_period_group.tex) は四面の置換と一斉反転の位数 48 の群である。[有限被覆での分岐の引戻し](../../sections/quantum_period_group_cover.tex) が一致すれば、二つの写像はこの群で移る。[有理超越 Hodge 構造の非零写像](../../sections/quantum_period_group_hodge.tex) も解析的に非常に一般の点では同じ条件となる。Hodge 軌跡の代数性を使う強化は区別する。
 
+### 抽象 K3 と可除環から無標識の圏を復元する
+
+[輸送の像が有限指数の共通部分を持つ場合](../../sections/quantum_period_inverse.tex) を単項式の二つの有限被覆で比較する。[可除環の一方向の埋込み](../../sections/quantum_period_inverse_inclusion.tex) で向きが保たれるため、[偏極を忘れた周期と一般点による復元](../../sections/quantum_period_inverse_category.tex) が成立する。一方は解析的に非常に一般の量子閉代表とし、相手は任意の量子閉代表でよい。同じ一般点の上の可算稠密な族のうち、異なる圏の有理超越 Hodge 構造には非零写像がない。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
