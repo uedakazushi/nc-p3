@@ -7277,6 +7277,10 @@ PY
 
 [三対の双対](../../sections/plane_node_richelot.tex) が[Richelot対応](../../sections/plane_node_richelot_map.tex) を与え、[三つの楕円商は双対の曲線のエタールPrymの二次同種商](../../sections/plane_node_richelot_elliptic.tex) となる。
 
+[双対の三対のGram行列](../../sections/plane_node_gram.tex) を用い、滑らかな曲面を忘れた[三つの楕円商の一般の逆像は五十四の三対付き曲線と四百三十二の圏](../../sections/plane_node_gram_degree.tex) になる。
+
+[節点種数一曲線の群法則と向き](../../sections/plane_node_hexagon.tex) は全三角形型を分類する。[次数六のdel Pezzo曲面](../../sections/plane_node_hexagon_surface.tex) の境界に六角形が現れ、[階数一の二群で六個、三群で二個](../../sections/plane_node_hexagon_inverse.tex) の圏が一般に残る。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
