@@ -3903,6 +3903,10 @@ PY
 
 [判別因子の根スタック](../../sections/octad_ribbon.tex) の標準束方向に平方零拡大を取ると、[四枝加法型と二つの非被約円錐](../../sections/octad_ribbon_cone.tex) の共通商になる。[四枝の単純は全て非完全](../../sections/octad_ribbon_orbit.tex) で、[頂点の像](../../sections/octad_ribbon_vertex.tex) は根スタック上の階数二の束である。
 
+[四枝の複比](../../sections/octad_cross.tex) による安定層に対し、[矢の行列式が同じ複比の二次曲線](../../sections/octad_cross_conic.tex) になる。[三つの境界での二方向の拡大](../../sections/octad_cross_limit.tex) は二枝の対を入れ替えて得られる。
+
+[反転の円錐の共通商](../../sections/octad_shear.tex) で二移動は全単純の同型類を固定する。[開集合での中心](../../sections/octad_shear_center.tex) に対しては、[二束の差を係数とする微分](../../sections/octad_shear_action.tex) が平方零方向に現れる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
