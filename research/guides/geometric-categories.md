@@ -3787,6 +3787,11 @@ PY
 
 各組二点ずつの鏡映と二組の置換、Gale双対で [双対格子の平行移動](../../sections/reflection_conic_period.tex) を生成する。[最小の持上げ](../../sections/reflection_conic_period_minimal.tex) は長さ一の対象と同じ不等式を与える。これを用いて、位数二、三、四を除き [D6の周期と無標識のアーベル圏との一対一対応](../../sections/reflection_conic_period_classes.tex) が得られる。曲線の二成分が接する場合の値域は加法群である。
 
+### 二つの二次曲線で短縮が止まる配置
+
+通常の四点変換による降下が止まると、[四座標または六座標の閉路](../../sections/reflection_conic_obstructions.tex) か [位数四で一座標だけが動く場合](../../sections/reflection_conic_obstructions_four.tex) となる。[必要な三つの等長写像](../../sections/reflection_conic_obstructions_moves.tex) は直交する二鏡映または三鏡映の積と置換で書ける。
+[同時変換の終点](../../sections/reflection_conic_obstructions_target.tex) では八点は再び相異なり、必要な点差は二束の差で割った後でも消えない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
