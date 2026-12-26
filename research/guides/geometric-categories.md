@@ -610,6 +610,8 @@ PY
 
 [被覆上の反標準類](../../sections/central_marking.tex) はノルムが切断の偏極である三つの線束の一つになる。[二次変換](../../sections/central_marking_action.tex) がこれを保ち、切断の同定と倍率を保つ範囲で [17496枚の連結被覆が三つ](../../sections/central_marking_group.tex) 現れる。固定した切断の偏極を保つ平行移動は三成分を入れ替える。
 
+[八十一枚の連結被覆](../../sections/central_line_lifts.tex) は種数十九である。種数七の接触曲線が滑らかで、二十七直線の群が全Weyl群か行列式一の部分群なら、[平行移動部分](../../sections/central_line_lifts_kernel.tex) が全て現れ、[一本の鉛筆の上でも各17496枚が連結](../../sections/central_line_lifts_group.tex) となる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
