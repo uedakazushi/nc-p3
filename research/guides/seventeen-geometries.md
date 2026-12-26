@@ -316,6 +316,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。
 
+[放射状の点と不変直線三本](../../sections/plane_leaf_radial.tex) の場合は [各直線上の指数差の平方](../../sections/plane_leaf_radial_exponents.tex) が 0,1 を避けると [三点付き直線と三つの値で圏が分類](../../sections/plane_leaf_radial_inverse.tex) される。 [局所系](../../sections/plane_leaf_triangle.tex) の [三つの跡](../../sections/plane_leaf_triangle_trace.tex) で [射影モノドロミーの固定点](../../sections/plane_leaf_triangle_simple.tex) を判定する。 [二つの標準切断](../../sections/plane_leaf_pencil.tex) と [一次部](../../sections/plane_leaf_pencil_form.tex) により、非有理指数で固定点がなければ [一般点から三点の射影局所系が戻る](../../sections/plane_leaf_pencil_return.tex)。 圏から一般点への写像は [有限とアフィンの B3 型 Weyl 群による二つの商](../../sections/plane_leaf_weyl.tex) で、[指標の像](../../sections/plane_leaf_weyl_character.tex) と [対称群の変化](../../sections/plane_leaf_weyl_symmetry.tex) も分かる。
+
 ### 例外成分の境界
 
 ねじれ三次の切断の三点から一点付き種数一曲線を復元。[種数二の粗空間への閉埋込み](../../sections/exceptional_moduli.tex)と対合の双有理共役。[節点三次の接線](../../sections/exceptional_tangent.tex) と [レベル2の六分岐点](../../sections/exceptional_tangent_branch.tex) で復元。[三接点が切断の基底](../../sections/exceptional_tangent_sections.tex) を与え、[全シンプレクティック群](../../sections/exceptional_tangent_monodromy.tex) が現れる。[反転の二つの六枚の被覆](../../sections/exceptional_marks_theta.tex) と [弦の二端のPrym](../../sections/exceptional_marks_prym.tex) を介して [負の圏](../../sections/exceptional_marks_negative.tex) に接続。

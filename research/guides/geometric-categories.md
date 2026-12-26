@@ -6717,6 +6717,22 @@ PY
 
 [点爆発での葉層の標準束](../../sections/plane_field_canonical.tex) を使う。七点が単純で全固有値比が正の有理数を避ければ三本の標準切断がどの模型でも残る。[相手を成分全体で動かした復元定理](../../sections/plane_field_canonical_inverse.tex) は可除環から射影平面と七点を戻す。[仮定の例外](../../sections/plane_field_canonical_general.tex) は切断空間の可算個の真閉集合で覆える。
 
+### 放射状の点と三指数
+
+[放射状の点での爆発](../../sections/plane_leaf_radial.tex) で直線の束を得る。不変直線三本のそれぞれに残りの二点があり、接方向と法方向の [固有値比の平方](../../sections/plane_leaf_radial_exponents.tex) が一致する。値が 0 と 1 を避ける範囲で [三点と三つの値から圏を戻す](../../sections/plane_leaf_radial_inverse.tex)。順序は不要である。
+
+### 三点のモノドロミー
+
+[指数差が整数でない対数接続](../../sections/plane_leaf_triangle.tex) では射影モノドロミーの共役が有理なファイバーの同型を与える。[三つの跡](../../sections/plane_leaf_triangle_trace.tex) のうち無限遠だけに負号が付く。従って [固定点がある条件](../../sections/plane_leaf_triangle_simple.tex) は指数差を適当に符号付けした和が奇数になることである。
+
+### 一般点で残る二本の切断
+
+[二本の標準切断](../../sections/plane_leaf_pencil.tex) が残るので相手も直線の束を持ち、共役はその上の一次分数変換になる。[比較相手の一次部](../../sections/plane_leaf_pencil_form.tex) が零なら射影モノドロミーに固定点がある。三指数差が有理数でなく固定点もない場合、[一般点の同型は三点付き直線上の射影局所系の同型と同値](../../sections/plane_leaf_pencil_return.tex) であり、この条件は相手にも戻る。
+
+### アフィン Weyl 群と一般点
+
+[圏は符号付き置換、一般点はさらに偶数和の平行移動で割る](../../sections/plane_leaf_weyl.tex)。これは有限とアフィンの B3 型 Weyl 群を比較する写像である。各可除環の上に可算稠密な圏の集合がある。[三点の指標多様体](../../sections/plane_leaf_weyl_character.tex) に直接座標を取れる。[射影対称性と双有理対称性](../../sections/plane_leaf_weyl_symmetry.tex) はそれぞれ指数差の平方と余弦の平方を保つ三点の置換群になる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
