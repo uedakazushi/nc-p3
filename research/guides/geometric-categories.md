@@ -816,6 +816,10 @@ PY
 
 [正規三次式と曲線上の有限作用](../../sections/isolated_cubic.tex) から、四つの例外でもスカラー交換子群は有限である。[四乗根の交換子](../../sections/isolated_cubic_elliptic.tex) は定数補正の後にも残る。中央成分では滑らかな点三次の全域を孤立splitから分ける。
 
+[可除環での付値と二段の留数の比較](../../sections/isolated_tame.tex) により、非可換な剰余の中心が拡大するとき、[巡回群が保つ分岐付値](../../sections/isolated_tame_fixed.tex) が必ずある。
+
+中央成分は、[固定点での順序単項式と三辺の巡回](../../sections/isolated_triangle.tex) で分け、[量子トーラスで分岐が固定されないこと](../../sections/isolated_triangle_torus.tex) で除く。従って孤立splitの分数体を持つ圏は [全十七成分でちょうど三類](../../sections/isolated_triangle_full.tex)。上の二付値の非空部分集合で尽きる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
