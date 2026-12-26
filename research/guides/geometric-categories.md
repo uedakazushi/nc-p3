@@ -2285,6 +2285,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [一般の次数八の楕円鉛筆](../../sections/product_weak_fano_reflection.tex) の上で、中間 Jacobi 多様体を固定したまま Abel–Jacobi 像が次数 6 の楕円曲線の平行移動上を動く。原点を通らず、四つの二捩れ点が抜ける。
 [主偏極と一点](../../sections/product_weak_fano_reflection_inverse.tex) から無標識の圏が戻る。余次元三サイクルは無限位数も四以上の任意の偶数位数も取る。
 
+### 反転成分の四つの分岐と Enriques 曲面
+
+[四枚の Enriques 曲面の上の同一曲線](../../sections/product_weak_fano_enriques.tex) は第一偏極の二倍に標準束を加えた線型系に属する。標準束の制限が中間 Jacobi 多様体で除かれた四つの二捩れ点になる。
+[標準 K3 被覆の制限](../../sections/product_weak_fano_enriques_cover.tex) は種数 41 の連結エタール二重被覆を与え、十二切断の半標準束を持つ。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
