@@ -3886,6 +3886,10 @@ PY
 
 原始類も固定した一般のファイバーは [二十四平面に沿う二重被覆と四元群](../../sections/reflection_prym_grid.tex) で記述できる。[二つの線織の順次吹上げ](../../sections/reflection_prym_grid_lines.tex) のあと、三重点の直線を分離すれば [標準特異点だけを持つモデル](../../sections/reflection_prym_grid_cover.tex) を得る。ここで固定しているのは主偏極付きの積で、六点の持上げの偶奇は圏の側に残る。
 
+### 主偏極付き Prym の一般の逆像の双有理不変量
+
+[吹上げ上の線型系](../../sections/reflection_prym_volume.tex) の自己交点数と [四元群の跡](../../sections/reflection_prym_volume_trace.tex) から [一般型の三次元多様体](../../sections/reflection_prym_volume_forms.tex) を得る。楕円因子の原始類を固定し、十点は相異なるとする。滑らかな射影モデルの標準体積は 90、幾何種数は 14 で一次と二次の正則形式はない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
