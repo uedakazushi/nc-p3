@@ -1105,6 +1105,18 @@ PY
 三因子の同種類の結論では二つの交叉のそれぞれで非常に一般の圏から出発する。
 Walsh の判定では非零二捩れ点の指定を残す。
 
+### 二次錐の一般点
+
+[切断を忘れた自己同型](../../sections/ore_field.tex) は [乗法型と平行移動型](../../sections/ore_field_models.tex) に分かれる。前者の可除環は [二つの倍率の生成群](../../sections/ore_field_quantum.tex) で決まり、後者の可除環には交換子が一の対がある。
+
+### 一般点での交換子と特殊化
+
+[斉次分数の先頭項](../../sections/ore_field_specialization.tex) は非零元の積を保つ。このためスカラーになる交換子の積は [閉代表に移る](../../sections/ore_field_specialization_group.tex)。[定義体の代数閉包](../../sections/ore_field_specialization_countable.tex) に入ることから可算性も得られる。
+
+### 独立な二つの倍率
+
+[二つの乗法作用](../../sections/ore_field_pair.tex) の双有理共役は基底変更で与えられる。[二つの対数成分での相手](../../sections/ore_field_pair_closed.tex) を比較すると、二次錐の成分では各基底の上に [閉代表、アフィン直線と五類](../../sections/ore_field_pair_inverse.tex) がある。アフィン直線の一点では二点が合流する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
