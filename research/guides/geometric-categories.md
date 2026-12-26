@@ -4261,6 +4261,25 @@ PY
 [次数零で平方が負六](../../sections/walsh_clifford_walls.tex) の類がないとき [特殊化の傾きを調整して](../../sections/walsh_clifford_walls_stable.tex) 二つの安定束を作れる。
 [次数二で平方が負六または負二](../../sections/walsh_clifford_walls_maps.tex) の類がなければ階数一の射もなく、[行列式から元の表示に戻る](../../sections/walsh_clifford_walls_inverse.tex)。
 
+### 同じ四次K3を持つ反転の圏とWalshの圏を数える
+
+[切断を動かす接空間](../../sections/walsh_clifford_tangent.tex) から二次式の方向を復元し、
+[十節点を持つ唯一の一員](../../sections/walsh_clifford_tangent_nodes.tex) から倍率を固定する。
+[非常に一般の偏極四次K3](../../sections/walsh_clifford_tangent_count.tex) を持つ反転の反対階数六の無標識の圏は523776個であり、
+各々にWalshの圏が524288個、中心が262144個対応する。
+[法二の印の有理商](../../sections/walsh_clifford_tangent_quotient.tex) は偏極Enriques曲面の九次元の族と十次元射影空間の積に双有理である。
+
+```sh
+python3 computations/walsh_clifford_tangent.py
+python3 -m unittest discover -s tests -p test_walsh_clifford_tangent.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_clifford_tangent import recovery
+print(recovery())
+PY
+```
+
+標数101の階数は順に16、26、9である。初めの二つの差が切断の変形の次元であり、最後の核の直線が二次式を与える。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

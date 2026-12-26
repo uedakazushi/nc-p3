@@ -1,0 +1,51 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{一つの反転の圏における切断の識別}
+\label{sec:walsh-clifford-tangent}
+反対階数6の反転の圏に対し、切断を動かして同じ偏極K3を得ると、
+前節の個数がそのまま圏の個数になるとは限らない。
+この問題を切断の変形で調べる。
+
+\begin{lemma}[二次式の方向の復元]\label{lem:walsh-clifford-tangent}
+一般の四変数の一次対称行列 $M$ と一般の二次式 $k$ を取り、
+$G=\det M,\ F=G-k^2$ と書く。
+$R$ を四変数多項式環、$J_F$ を $F$ の偏微分で生成されるイデアルとすると
+\[
+     T=(J_F)_4+kR_2,\qquad
+     \dim T=26,\qquad
+     \{a\in R_2:aR_2\subset T\}=\mathbb C k .
+\]
+\end{lemma}
+\begin{proof}
+最初の次元は高々 $16+10$、最後は少なくとも1である。
+従って両方の等号を得るためには、まず一つの極大階数の小行列式で
+$T$ の階数26の開集合に移り、そこで商への写像
+\[
+              R_2\longrightarrow\operatorname{Hom}(R_2,R_4/T),
+                    \quad a\longmapsto (u\mapsto au\bmod T)
+\]
+の階数9を一例で示せばよい。整数係数の行列を取り、
+この二段の判定を法101で行う。小行列式を逆にするので
+法101で得た下界は標数零に移る。この例での滑らかさは必要ない。
+
+$k$ を四変数の平方和、$M$ の上三角の成分の係数を
+添字辞書順に次の十行とする。
+\[
+\begin{pmatrix}
+1&0&2&3\\3&1&0&2\\0&1&5&0\\2&0&2&1\\1&1&1&0
+\end{pmatrix},
+\qquad
+\begin{pmatrix}
+1&3&0&1\\1&1&0&3\\2&4&3&0\\3&1&1&0\\0&0&1&4
+\end{pmatrix}.
+\]
+\path{computations/walsh_clifford_tangent.py} で偏微分に各変数を掛けた
+十六行の階数は16、$k$ に各二次単項式を掛けた十行を足すと26である。
+この二十六行の右核の基底を列にした行列に、
+二次単項式二つの積の各行を掛ける。
+第一の単項式を未知係数の添字、第二の単項式と右核の列を条件の添字とした
+九十行十列の行列の階数が9となる。
+\end{proof}
+
+\input{../sections/walsh_clifford_tangent_nodes}
+\input{../sections/walsh_clifford_tangent_count}
+\input{../sections/walsh_clifford_tangent_quotient}
