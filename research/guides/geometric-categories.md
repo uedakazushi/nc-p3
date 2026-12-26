@@ -1229,6 +1229,22 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [二つの平坦線束](../../sections/ore_semiabelian.tex) は正の周期を輸送の対数で掛けた二点に対応する。[大域正則関数環](../../sections/ore_semiabelian_characters.tex) と [同種を経た分裂](../../sections/ore_semiabelian_split.tex) が二格子の交わりで決まる。分裂には虚数乗法が必要である。
 
+### 方向付き先頭項での二つの倍率
+
+[無限遠での値](../../sections/ore_wall_pair.tex) を使って単項式の埋込みを作る。[方向を移した合成](../../sections/ore_wall_pair_composition.tex) が成立し、[同じ重みの項の比較](../../sections/ore_wall_pair_reduction.tex) から二つの倍率の変化を測る差分方程式が得られる。
+
+### 二つの極限の比較
+
+[加法座標の無限遠と文字の重み](../../sections/ore_wall_weights.tex) を同時に変え、[一つの有理重みでの留数](../../sections/ore_wall_weights_local.tex) を加える。これで [定数項と二つの倍率が同時に一つの単項式による共役を受ける](../../sections/ore_wall_weights_jump.tex) ことが分かる。
+
+### 内部共役を除いて単項式を取る関手
+
+[単項式の埋込みへのレトラクション](../../sections/ore_monomial.tex) が方向によらず定まる。楕円型の [単項式自己同型の群](../../sections/ore_monomial_group.tex) は半アーベル多様体と原点保持群の半直積になり、線型部分が恒等なら [圏から来る作用に射影できる](../../sections/ore_monomial_action.tex)。
+
+### 同種の両側と線束の貼合せ
+
+線型部分の同種を固定した単項式の射は [同種の核の持上げ](../../sections/ore_monomial_fiber.tex) による商の主等質空間である。左右の合成が [核がCartier双対の同種](../../sections/ore_monomial_fiber_dual.tex) を与える。底での [二本の平坦線束](../../sections/ore_monomial_fiber_bundle.tex) が各有限射の上のトーラスを貼り合わせる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
