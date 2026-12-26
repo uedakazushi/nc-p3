@@ -3848,6 +3848,10 @@ PY
 
 [割線が固定部分となる場合の積](../../sections/reflection_secant_exchange.tex) は、ねじれ三次上での二次式が貼合せの長さ二の因子に沿って消えることから決まる。[逆向きの評価](../../sections/reflection_secant_exchange_heart.tex) を含めて心を保つ。[移動量](../../sections/reflection_secant_exchange_direction.tex) は多重次数の直交補では見えなくても全格子では非零になり得る。
 
+### ねじれ三次と割線の被約八点を全て分類する
+
+[十一の例外の列対](../../sections/reflection_secant_classes.tex) は、各壁が必ず割線の一点を含むことで五族に絞られる。[二点移動の降下](../../sections/reflection_secant_classes_descent.tex) はこの全てで有効であり、[全位数の E6 周期](../../sections/reflection_secant_classes_inverse.tex) が無標識のアーベル圏を復元する。相手の許容八点には型を仮定しない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。

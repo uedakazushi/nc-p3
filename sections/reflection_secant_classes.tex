@@ -1,0 +1,61 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{ねじれ三次と割線の全ての被約八点の圏}
+\label{sec:reflection-secant-classes}
+
+\begin{lemma}[十一族のうち割線を置けるもの]\label{lem:reflection-secant-classes}
+補題\ref{lem:reflection-secant-lattice-walls}の $t$ が非零で、
+ノルム平方を減らす四点変換がないとする。
+八点稿の \path{research/octad_descent.py} の \path{EXCEPTIONS} の順に、
+生じ得る番号、割線の二点、$t$ の方向は次の表に限る。
+方向は符号を除いて記し、$t$ はその非零整数倍である。
+\[
+\begin{array}{c|c|c}
+  \text{番号}&Q&\text{方向}\\ \hline
+  1,2 &18\text{ または }27&
+          \mathbf1_{\{1,8\}}-\mathbf1_{\{2,7\}}\\
+  3,9,10 &18&v_{\{1,8\}}
+\end{array}
+\]
+第一行では $\{1,8\}$ と $\{2,7\}$ のどちらの二点にも
+定理\ref{thm:reflection-secant-exchange-heart}が使える。
+\end{lemma}
+\begin{proof}
+共面な四点の集まりを壁とする。
+二つの異なる壁は三点を共有しない。また互いに補集合であれば
+$D=2L$ であるから、交わりは一元か二元に限る。
+この条件と高さの不等式、格子の合同式だけで、
+八点稿 \path{l:finite} の証明のうち117族での降下を適用できる。
+四点変換の定義域は命題\ref{prop:reflection-secant-curve-shift}による。
+
+残る十一族では、割線の二点が各壁とちょうど一点で交わる。
+すなわち壁を行とする零一行列で和が全て1の二列を探せばよい。
+八点稿の番号を1からに直すと、各族で該当する列対の個数は順に
+\[
+                         2,2,1,0,0,0,0,0,1,1,0
+\]
+であり、列対は表の通りである。具体的には
+各壁番号を $1234$ からの辞書式順序の四元集合に直し、
+各列 $i$ について、
+$i$ を含む行には一度も現れず、$i$ を含まない全行に現れる列を取ればよい。
+これら五族では補題\ref{lem:octad-double-walls}の証明の
+整数計算が使える。そこでは各壁との内積の不等式、
+短縮がないことと格子の合同式だけから $A_0(2t)=0$ を得ており、
+その核の方向が表の第三列である。
+
+第一行の二族の壁は
+\[
+             1234,\ 1256,\ 1357,\ 1467,\ 2368
+             \quad\text{と}\quad 2458\ \text{または}\ 4578
+\]
+である。どちらの対 $R$ もちょうど一点ずつ全ての壁と交わる。
+$R=Q$ なら条件は自動的である。そうでなければ、
+$R$ の一点 $s$ と同じ成分で比較すべき点 $p_i$ は $i=3,4,5,6$ だけである。
+各 $s$ に対して $s$ を含み $i$ を含まない壁があることが表示から分かる。
+もし $s+\eta=p_i$ なら、この壁で $s$ を $i$ に替えたものは
+$M$ の平面切断である。従って補集合は $L$ の壁となり、
+$R$ の二点をともに含むので矛盾する。
+これで条件\eqref{eq:reflection-secant-exchange-hyp}が成立する。
+\end{proof}
+
+\input{../sections/reflection_secant_classes_descent}
+\input{../sections/reflection_secant_classes_inverse}
