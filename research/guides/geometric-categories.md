@@ -3852,6 +3852,10 @@ PY
 
 [十一の例外の列対](../../sections/reflection_secant_classes.tex) は、各壁が必ず割線の一点を含むことで五族に絞られる。[二点移動の降下](../../sections/reflection_secant_classes_descent.tex) はこの全てで有効であり、[全位数の E6 周期](../../sections/reflection_secant_classes_inverse.tex) が無標識のアーベル圏を復元する。相手の許容八点には型を仮定しない。
 
+### 割線の圏から三次曲面の接平面へ
+
+有限位数なら [反標準曲線への制限](../../sections/reflection_secant_cubic.tex) を用いて、[正規な三次曲面と滑らかな一点](../../sections/reflection_secant_cubic_model.tex) を得る。接平面切断は整な節点三次で特異点を避ける。[六点の持上げ](../../sections/reflection_secant_cubic_lift.tex) では位数二かつ三組の二重点のときに割線の二点の分離も調べる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
