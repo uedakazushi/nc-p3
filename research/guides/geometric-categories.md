@@ -4295,6 +4295,13 @@ PY
 [安定束が存在し、対応する平面二次曲線がない印](../../sections/walsh_clifford_octad_inverse.tex) が有限基点の表示を分類する。
 [基点数ごとの既約な族](../../sections/walsh_clifford_octad_strata.tex) は零から六までと八点であり、八点のときはCayley八点配置である。反対階数六のAS点に対応するのは基点が空のときである。
 
+### 八基点の印から七点の圏へ
+
+[平面を固定する対合と偶シータ標数](../../sections/walsh_clifford_involution.tex) が八基点の印を分類する。
+[二十八の辺](../../sections/walsh_clifford_involution_edges.tex) はdel Pezzo曲面の二十八対の例外曲線を戻す。
+[一つの基点における核と像](../../sections/walsh_clifford_involution_seven.tex) で二つの階数二束を捻ると、
+Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線との同定を保てば、三十六印と各八点が七点成分の二百八十八通りの七本組を与える。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

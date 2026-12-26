@@ -308,7 +308,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 Walshの切断に必要な階数二と四の非空性には [種数二と四のK3への変形](../../sections/walsh_genus_four.tex)、[単純束の延長](../../sections/walsh_genus_four_family.tex)、[傾きの調整](../../sections/walsh_genus_four_semistable.tex) による [評価束からの直接証明](../../sections/walsh_genus_four_bundle.tex) がある。
 
-[次数二の因子の対](../../sections/walsh_clifford_octad.tex) と [階数一の射](../../sections/walsh_clifford_octad_points.tex) により [有限基点を許す表示](../../sections/walsh_clifford_octad_inverse.tex) を分類する。[零から六点と八点の各族](../../sections/walsh_clifford_octad_strata.tex) は既約である。
+[次数二の因子の対](../../sections/walsh_clifford_octad.tex) と [階数一の射](../../sections/walsh_clifford_octad_points.tex) により [有限基点を許す表示](../../sections/walsh_clifford_octad_inverse.tex) を分類する。[零から六点と八点の各族](../../sections/walsh_clifford_octad_strata.tex) は既約である。 [八点の場合](../../sections/walsh_clifford_involution.tex) は平面対合と偶シータ標数で決まる。[辺](../../sections/walsh_clifford_involution_edges.tex) は双接線の逆像を、[基点](../../sections/walsh_clifford_involution_seven.tex) は七点成分の例外束を与える。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
