@@ -842,6 +842,10 @@ PY
 
 [Serre 関手の三乗](../../sections/isolated_sign.tex) から [曲面と Brauer 類](../../sections/isolated_sign_reconstruction.tex) が戻る。[二つの点が個別に固定される](../../sections/isolated_sign_surface.tex) ため、[六代数の導来同値類は二つ](../../sections/isolated_sign_classes.tex) で、反対代数で交換される。両類で同じ対角環の圏、同じ平面の圏が半直交成分として現れる。
 
+### 分岐上の単純とシフト
+
+[三つの単純の巡回](../../sections/isolated_heart.tex) と [正則加群の像](../../sections/isolated_heart_shift.tex) により曲面の導来同値は共通の整数シフトを除き心を保つ。[可逆両側加群](../../sections/isolated_heart_bimodule.tex) による三角関手の同定では既稿と同じ Bondal–Orlov 命題 A.3 を用いる。今回の原典再取得はできていない。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
