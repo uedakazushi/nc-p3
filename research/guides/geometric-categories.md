@@ -2255,6 +2255,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [評価核の拡大](../../sections/product_weak_fano_slice.tex) がブローアップの法方向の微分を検出する。
 [形式近傍の同定](../../sections/product_weak_fano_slice_moduli.tex) により、底を固定した五次元スキームの全変形は非可換点で一枠を除いた辺の切片、境界で原点をブローアップした切片で表される。評価核が定数のままの部分が例外因子である。
 
+### 五次元の境界に現れる六つの成分
+
+[圏の部分の狭義変換](../../sections/product_weak_fano_poisson.tex) は射影化した Poisson スキーム上の普遍直線束の零切断に沿う完備化である。被約化せずに例外因子との交叉を取れる。
+[極限の実現](../../sections/product_weak_fano_poisson_arcs.tex) では、復元される射影二重ベクトル場が Poisson であることが必要十分である。指定された六枝の共通部分から作る場合も、方向を対応する錐の共通部分に制限すればよい。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
