@@ -1,0 +1,54 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{proposition}[第三Veroneseの中心]\label{prop:elliptic-nine-center}
+$R=B^{(3)}$ とし、その次数一で
+\[
+ \begin{aligned}
+ s&=a^3-b^3,\qquad l=ab^2,\\
+ h&=a^2 b+\big((q-1)za^2-(1+2q)b^2z-(2+q)bza+(1-q)aza\big)/3,\\
+ g&=qbza-aza-qabz+a^2z
+ \end{aligned}
+\]
+と置く。$Z(R)=S=\mathbb C[s,l,h]$ は多項式環であり、$R$ は
+$S$ 上で基底次数 $0,1^{\times7},2$ の自由加群である。
+$c_i=s,l,h$ を順に $i=0,1,2$ と番号付けすると
+\[
+ c_i x=q^i x c_i\quad (x=a,b,z),\qquad
+ -qg^3=s^2l+9ql^2h+3q^2sh^2=:\Phi .
+\]
+$g$ は曲線への制限の核を生成する正規元である。
+\end{proposition}
+\begin{proof}
+有限計算を明記する。語は $a<b<z$ の辞書式を使う。
+次数 $n$ の列は $B_{n-1}$ の基底に一字を付けたものとし、
+$B_{n-2}$ の基底に三関係を右から掛け、最後の文字の手前までを
+既知の基底に直した行で割る。最後の二文字より前で終わる関係は
+既に割ってあるので、これで全てである。最大の語から消去する。
+これで三つの交換式、$g\ne0$、九次の等式を得る。
+また $a^3(a^2z)-(a^2z)a^3$ は非零で、$a^5z$ の係数は1である。
+$g$ は三切断を $1,\sigma,\sigma^2$ の順に評価すると消えるから、
+補題\ref{lem:ternary-growth-domain}の証明で得た核の生成元である。
+
+交換式から $c_i$ は互いに可換で、$R$ の中心に属する。
+上の基底で $B_{n-3}c_i$ の和をさらに消去すると、残る語は
+\[
+ \begin{array}{c|l}
+ 0,1&1\quad;\quad a,b,z\\
+ 2&aa,ab,az,bb,bz,za\\
+ 3&aaa,aab,aaz,abz,aza,bbz,bza\\
+ 4&aaab,aaaz,aabz,aaza,abza,bbza\\
+ 5&aaabz,aaaza,aabza\\
+ 6&aaabza\\
+ 7&\varnothing
+ \end{array}
+\]
+となる。これらの消去とグラフでの評価は
+\path{computations/verify_elliptic_nine.py} で $\mathbb Q(q)$ 上再現できる。
+商は次数一生成なので次数七以降は零である。
+従って残った語を持ち上げて、次数三の形式的な三変数の多項式環上の
+自由加群から $B$ に右加群の全射を得る。
+その級数は $(1+u+u^2)^3/(1-u^3)^3=(1-u)^{-3}$ であり、
+$B$ の級数と一致する。従って全射は同型で、三変数は独立である。
+三の倍数の次数を取れば $R$ の主張を得る。
+一般点で九次元の非可換な可除環であるから中心次元は一である。
+$R$ の中心は $S$ 上整で、$S$ は整閉なので等号となる。
+\end{proof}

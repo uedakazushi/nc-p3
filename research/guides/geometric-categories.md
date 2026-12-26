@@ -996,6 +996,10 @@ PY
 
 [主部に一項だけ使う場合](../../sections/quantum_period_limits.tex) は、二つの固定できる単純直線のうち、主部で選んだものを記録する。留数が消える一方の特別な場合は平行移動をしない極限と一致する。三変数を保つ平行移動の範囲で、特殊圏の数は [通常四つ、一方が零または二つの値が符号を除き一致する場合で三つ](../../sections/quantum_period_limits_count.tex) となる。[有理第一積分](../../sections/quantum_period_limits_integral.tex) がこの特殊化で変わる例も得る。
 
+## 位数三の二圏と等調和曲線
+
+[非固定の変曲点から作る三生成環](../../sections/elliptic_nine.tex) の [第三 Veronese の中心](../../sections/elliptic_nine_center.tex) 上で、[三次の同種写像](../../sections/elliptic_nine_cubic.tex) が両方の圏に現れる。正規元の計算は `python3 computations/verify_elliptic_nine.py` で再現できる。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
