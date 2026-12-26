@@ -7267,6 +7267,8 @@ PY
 
 [印の許容範囲は十点を除いた射影直線](../../sections/plane_node_opposite.tex) である。[閉路の二捩れ基底](../../sections/plane_node_opposite_kernel.tex) から、四楕円因子が相異なり群自己同型が符号だけなら[逆像は一本または二本](../../sections/plane_node_opposite_double.tex) と分かる。二本は向かい合う複比の積が負の一になる因子に限る。
 
+[印の直線は任意の三射影で閉埋込み](../../sections/plane_node_mark.tex) となり、二射影で九節点を持つ。[二重値での像の分離](../../sections/plane_node_mark_separate.tex) を使い、一般および二重値因子の一般点で[一つの五次元半アーベル多様体と商の偏極から圏を復元](../../sections/plane_node_mark_extension.tex) した。[検算](../../computations/verify_plane_node_mark.py) は両配置とその間の射影同型を扱う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
