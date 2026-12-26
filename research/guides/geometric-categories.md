@@ -814,6 +814,10 @@ PY
 
 [基本群の指標で係数を捻る](../../sections/quantum_fixed_monodromy.tex) と、消滅サイクルが十四本の直交補を張ることが分かる。[非直交のグラフの連結性](../../sections/quantum_fixed_monodromy_roots.tex) と二つの鏡映の積を使えば、[モノドロミーの Zariski 閉包](../../sections/quantum_fixed_monodromy_group.tex) は符号 (2,9) の格子の複素直交群全体である。
 
+### 量子 K3 を同時に動かすときの直積
+
+有限個の単項式写像で引き戻すとき、二つの分岐因子の違いを [同時モノドロミーの直積](../../sections/quantum_joint_period.tex) に使う。[有理 Hodge 群](../../sections/quantum_joint_period_circle.tex) も解析的に非常に一般の点では直積になる。[同じ可除環に対する相異なる圏](../../sections/quantum_joint_period_inverse.tex) を有限個いくつ取ってもこの結論が適用できる。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
