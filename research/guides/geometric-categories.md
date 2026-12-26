@@ -3874,6 +3874,10 @@ PY
 
 根の部分系は 5079 個、軌道は 21 個である。位数二では六点だけが分離できる場合のうち D4 の十二通りで割線の二点が重なる。
 
+### 無限位数の離散な周期の印
+
+[一般ヤコビ群からの解析的な巡回被覆](../../sections/reflection_discrete_periods.tex) は、加法群なら指数写像、乗法群なら楕円曲線上の符号を忘れた原始ホモロジー類で決まる。[滑らかな反標準切断](../../sections/reflection_discrete_periods_models.tex) も使える。整な特異四次とねじれ三次に付く割線で [平面の分岐四次または三次曲面との対応](../../sections/reflection_discrete_periods_inverse.tex) がある。離散でない周期の商を楕円曲線として扱わない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
