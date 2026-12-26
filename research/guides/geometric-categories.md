@@ -2530,6 +2530,23 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [四つの六角形](../../sections/product_quantum_hexagons.tex) では、多重次数零の束の輸送は三角積の平方になる。二つの射影を残した III 型の中心ファイバーでは、十二本の例外直線での貼合せも使うと係数の一斉符号変更まで区別できる。
 [平滑化の一次の切断](../../sections/product_quantum_hexagons_smoothing.tex) はこの最後の符号も検出する。収縮した十四成分の曲面では、四つの六角形上の切断の頂点での値によって許容条件と逆構成を記述できる。
 
+### 一般の量子 K3 鉛筆の Picard 群
+
+[二十個の臨界値](../../sections/product_quantum_lefschetz.tex) を持つ場合、有限部分のモノドロミーは一つずつの反射で生成される。反射が代数的な類を動かせば、豊富な類に直交する平方 −2 の代数的な類が生じてしまう。
+[一般ファイバーの Picard 群](../../sections/product_quantum_lefschetz_picard.tex) は十四曲線で整数係数で生成され、階数 11、判別式の絶対値 128 である。
+
+```sh
+python3 computations/product_quantum_lefschetz.py
+python3 -m unittest discover -s tests -p test_product_quantum_lefschetz.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_quantum_lefschetz import coefficients, critical_polynomial
+f = critical_polynomial(coefficients(2, 3, 5))
+print(f.degree(), f.gcd(f.derivative()))
+PY
+```
+
+上三角の最初の三係数を 1 にする。残りを 2, 3, 5 とした場合の標数 1009 での計算が、標数零の開条件の証明書である。関数は六小行列式のいずれかが零の入力を除く。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
