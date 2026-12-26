@@ -6765,6 +6765,22 @@ PY
 
 [床関数と曲線次数](../../sections/plane_cremona_orders.tex) から高次には位数 2 が必要と分かる。[次数一の葉層に由来する鉛筆](../../sections/plane_cremona_orders_linear.tex) を使うと [高次の候補は 2,3,4,6,12 に限られる](../../sections/plane_cremona_orders_inverse.tex)。位数 2 の点がなければ平面成分全体に比較相手を広げても三点の分類が使える。
 
+### 二次の鉛筆を持つ圏
+
+[放物線の鉛筆](../../sections/plane_cremona_conic.tex) では一般ファイバー上で横断性が破れる。残る [二接点の鉛筆](../../sections/plane_cremona_conic_equation.tex) は底の三点を区別する。[その圏の全分類と存在](../../sections/plane_cremona_conic_inverse.tex) により、双曲型で位数 2 の点があれば必ず直線以外の模型がある。
+
+### 尖点三次の鉛筆
+
+[三次の模型](../../sections/plane_cremona_cusp.tex) では二重直線を含むファイバーと三重直線がある。[圏の母数](../../sections/plane_cremona_cusp_class.tex) は残る一点での指数の平方である。[位数 2 と 3 がそろうこと](../../sections/plane_cremona_cusp_fiber.tex) が三次の模型を持つための必要十分条件で、可除環には余弦の平方が残る。
+
+### 四次鉛筆の二次曲線
+
+二重の二次曲線が三重直線と残る直線の [交点を通る場合](../../sections/plane_cremona_quartic.tex) は二つの形がある。[交点を避ける場合](../../sections/plane_cremona_quartic_conic.tex) は一般ファイバーの有理性と [正規化上の横断性](../../sections/plane_cremona_quartic_third.tex) により一つの形だけが残る。
+
+### 四次の三つの母数直線
+
+[三つの配置と指数差](../../sections/plane_cremona_four.tex) のうち、交点を避ける配置だけに [母数の符号反転](../../sections/plane_cremona_four_class.tex) がある。[三次の模型との比較](../../sections/plane_cremona_four_cover.tex) では一次の同型、一つの二重被覆、分岐位置が違う二つの二重被覆の対応が現れる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
