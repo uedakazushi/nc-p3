@@ -4181,6 +4181,12 @@ PY
 [射影の分岐面](../../sections/walsh_branch_nodes_surface.tex) ではこれらの方向が標準種数四曲線上の四倍標準因子となる。
 [抽象曲面からの復元](../../sections/walsh_branch_nodes_inverse.tex) には標準束の唯一の平方根と、分岐被覆を分裂させる唯一の整な二次曲面を使う。節点を一つ選ぶごとに非同型の曲面が得られる。
 
+### 例外曲線の和が二で割れる条件
+
+[分岐二重被覆の跡](../../sections/walsh_branch_code.tex) で、超平面も許した節点の偶集合の符号は二次元となる。
+[中心上の薄い単純](../../sections/walsh_branch_code_trace.tex) は分岐面の二十九点のうち二つの語の共通部分に現れる。
+[二十四点を十二点ずつに分ける定理](../../sections/walsh_branch_code_size.tex) は、第一の型で三十一点ずつを通る二つの接触三次曲面を与える。第二の型では三十二点ずつの偶集合を得る。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
