@@ -7257,6 +7257,10 @@ PY
 
 [九因子の同種性の分離](../../sections/plane_node_nine.tex) で[群を忘れた一点付き種数九曲線](../../sections/plane_node_nine_inverse.tex) が一般の圏を区別する。[唯一の自由対合の Prym](../../sections/plane_node_nine_free.tex) は四つの楕円商の積から次数十六の同種写像で得られる。
 
+[四つの複比の積一](../../sections/plane_node_cycle.tex) を保つ[同種対応](../../sections/plane_node_cycle_isogeny.tex) から、非常に一般の四楕円商の積の同種類を固定すると[三本の有理曲線](../../sections/plane_node_cycle_three.tex) が残る。
+
+[四点で分岐する二次微分の比](../../sections/plane_node_three.tex) の次数二と三により[印を移す射影同型](../../sections/plane_node_three_rigidity.tex) が得られる。二節点の非常に一般の圏は[階数一の任意の三群の積の同種類](../../sections/plane_node_three_product.tex) から決まる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
