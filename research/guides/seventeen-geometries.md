@@ -41,12 +41,12 @@
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
 | Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。中心の作用の比較 | 中。二つの交点が他の幾何を結ぶ |
 | Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。[双有理分類](../../sections/bell_division_inverse.tex) で二境界が合流。圏の自己同値と可除代数の自己同型の差 | 中。楕円曲線と Brauer 類を結ぶ |
-| 孤立split | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較 | 後続。被約化の限界と復元を証明 |
+| 孤立split | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較。[等調和曲線の二鉛筆からも復元](../../sections/isolated_grid_pencils.tex) | 後続。被約化の限界と復元を証明 |
 | [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。特異Prymでの標識の復元 | 高。純平方と反転の共通部分への全射、Bell 片側反転との交叉 |
 | 反対型 C_op⁺ | 0、閉・開各一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数4の自己同型の二固定点を結ぶ二次曲線と楕円曲線。二直線への退化が分裂。積を独立に特殊化したときの余分な点を除く条件 | 中。拡大を接線から復元 |
 | 反対型 C_op⁻ | 0、閉・開各一類 | 周期1。[全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極と二次曲線。二取付点の接線から頂点を復元。共役な族と比較 | 中。複素共役で変わる幾何 |
-| 例外型 I_{3,1}⁺ | 0、閉一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数3の自己同型の三固定点から共通の頂点への結線。種数三の可約曲線と線束。標識忘却の対称性 | 後続。全域で往復 |
-| 例外型 I_{3,1}⁻ | 0、閉一類 | 周期1。[全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極、位数3の自己同型と三直線を持つ曲線。固定点は非共線。共役な配置と比較 | 後続。前行と同じ証明 |
+| 例外型 I_{3,1}⁺ | 0、閉一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数3の自己同型の三固定点から共通の頂点への結線。種数三の可約曲線と線束。標識忘却の対称性。[三圏を結ぶ次数二と三の線束](../../sections/isolated_grid_three.tex) | 後続。全域で往復 |
+| 例外型 I_{3,1}⁻ | 0、閉一類 | 周期1。[全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極、位数3の自己同型と三直線を持つ曲線。固定点は非共線。共役な配置と比較。[共通の一般点を持つ三類](../../sections/isolated_triangle_full.tex) | 後続。前行と同じ証明 |
 
 末尾四行の符号と原始根の対応は固定していない。[内在的な四成分](../../sections/intrinsic_elliptic_splits.tex)と
 [位数の比較](../../sections/ternary_direct_cover.tex)が与えるのは各位数で順序のない二成分である。
@@ -265,6 +265,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 位数三の楕円例外二成分にも、[非固定の変曲点](../../sections/elliptic_nine.tex) と [第三 Veronese の中心](../../sections/elliptic_nine_center.tex) を通じて [等調和三次への三重被覆](../../sections/elliptic_nine_cubic.tex) が現れる。 [跡の行列式](../../sections/elliptic_nine_order.tex) と [巡回剰余体](../../sections/elliptic_nine_order_local.tex) から、[完備化](../../sections/elliptic_nine_order_places.tex) を通じて [作用付きのBrauer類](../../sections/elliptic_nine_order_symbol.tex) まで一致する。 [巡回積](../../sections/elliptic_nine_field.tex) を戻すと [三成分の分数体が同型](../../sections/elliptic_nine_field_identity.tex) になるが、[二付値での一次の次元](../../sections/elliptic_nine_field_centers.tex) が (1,3)、(3,1)、(2,2) と分かれる。[三つの圏の復元](../../sections/elliptic_nine_field_classes.tex) は二付値の非空部分集合と一対一である。
 
 [二つの量子平面](../../sections/isolated_division.tex) と [中心式](../../sections/isolated_division_forms.tex) から [有理中心上の次数九の可除環](../../sections/isolated_division_center.tex) を得る。 [周期三の類](../../sections/isolated_branch.tex) から [三重被覆](../../sections/isolated_branch_residue.tex) を取ると [等調和楕円曲線と三捩れ](../../sections/isolated_branch_curve.tex) が現れる。 [残る類](../../sections/isolated_places.tex) と [曲線体上の記号](../../sections/isolated_places_curve.tex) で [縦の付値](../../sections/isolated_places_vertical.tex) を除き [二つの付値を内在的に特徴付ける](../../sections/isolated_places_intrinsic.tex)。 [正則微分の倍率](../../sections/isolated_transport.tex) と [三結線の貼合せ](../../sections/isolated_transport_curve.tex) が [二つの横断方向を含む逆構成](../../sections/isolated_transport_inverse.tex) を与える。 [四元の交換関係](../../sections/isolated_pairs.tex) と [曲線への特殊化](../../sections/isolated_pairs_symbol.tex) で [五成分](../../sections/isolated_pairs_closed.tex) を区別する。 [負の反交換](../../sections/isolated_index.tex) と [中心上の次数](../../sections/isolated_index_finite.tex) でさらに五成分と反転の反対階数六を除く。 [有限作用](../../sections/isolated_cubic.tex) と [中心一次の商](../../sections/isolated_cubic_elliptic.tex) から位数四の二成分と中央の滑らかな点三次も除く。 [反転鉛筆での次数の偶奇](../../sections/reflection_norm_degree.tex) により反転も全て除く。 [剰余可除環](../../sections/isolated_tame.tex) には [巡回群で保たれる分岐付値](../../sections/isolated_tame_fixed.tex) という制約もある。 中央成分の [固定点と三角形への分岐](../../sections/isolated_triangle.tex) 及び [三角形の回転](../../sections/isolated_triangle_torus.tex) で残りを除き、[全十七成分を通じたちょうど三つの圏](../../sections/isolated_triangle_full.tex) を得る。
+
+三圏は [一つの滑らかな (2,2) 曲線](../../sections/isolated_grid.tex) と [二つの回転](../../sections/isolated_grid_rotations.tex) からも作れる。[二鉛筆の積](../../sections/isolated_grid_pencils.tex) は孤立splitを与え、[片方を三次偏極にする操作](../../sections/isolated_grid_three.tex) は二つの楕円例外を与える。
 
 ### 量子と対数型
 

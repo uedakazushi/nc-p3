@@ -820,6 +820,10 @@ PY
 
 中央成分は、[固定点での順序単項式と三辺の巡回](../../sections/isolated_triangle.tex) で分け、[量子トーラスで分岐が固定されないこと](../../sections/isolated_triangle_torus.tex) で除く。従って孤立splitの分数体を持つ圏は [全十七成分でちょうど三類](../../sections/isolated_triangle_full.tex)。上の二付値の非空部分集合で尽きる。
 
+### 等調和曲線の二鉛筆
+
+[二色で作る (2,2) 曲線](../../sections/isolated_grid.tex) は滑らかで、[二つの回転](../../sections/isolated_grid_rotations.tex) の積は三捩れ平行移動である。[二つの鉛筆の積](../../sections/isolated_grid_pencils.tex) で五直線に対応する圏が戻り、[片方の鉛筆に他方の中心を加えた三次偏極](../../sections/isolated_grid_three.tex) で二つの楕円例外が戻る。`python3 computations/verify_isolated_grid.py` で二つの判別式と移動の式を再現できる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
