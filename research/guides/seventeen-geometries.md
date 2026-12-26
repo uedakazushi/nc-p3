@@ -302,7 +302,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [対称行列式の一般性](../../sections/walsh_thin_general.tex) により [種数六のエタール二重被覆の十次元の族と五次元の二倍標準因子族](../../sections/walsh_thin_general_moduli.tex) を得る。[二十一節点の一員](../../sections/walsh_thin_general_count.tex) は四十一個。
 
-[対称行列からの偶Clifford代数](../../sections/walsh_clifford_square.tex) の類は [位数四のBrauer類の二倍](../../sections/walsh_clifford_square_brauer.tex) である。一般の超平面からWalshと反転の反対階数六に共通の四次K3切断を得る。
+[対称行列からの偶Clifford代数](../../sections/walsh_clifford_square.tex) の類は [位数四のBrauer類の二倍](../../sections/walsh_clifford_square_brauer.tex) である。一般の超平面からWalshと反転の反対階数六に共通の四次K3切断を得る。 [階数二束の対](../../sections/walsh_clifford_k3.tex) と [安定性](../../sections/walsh_clifford_k3_unique.tex) を使うと [法二の中間被覆の523776点](../../sections/walsh_clifford_k3_dominant.tex) は一般の四次曲面の対称表示に対応する。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 

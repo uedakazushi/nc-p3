@@ -4248,6 +4248,13 @@ PY
 このため一般のWalsh中心の滑らかな部分でその類は [位数四のBrauer類の二倍](../../sections/walsh_clifford_square_brauer.tex) になる。
 一般超平面で切ると反転の反対階数六の中心を得る。二つの反標準切断は同じ四次K3で、二倍の等式が保たれる。
 
+### 四次K3の法二の印と対称表示
+
+四次K3を四行の対称行列式と二次式の平方の差で表す。四つの係数二次式は基点自由とする。
+[階数二束の対](../../sections/walsh_clifford_k3.tex) は二つの枚のClifford代数を分裂させる。
+[安定性と一意性](../../sections/walsh_clifford_k3_unique.tex) はBrauer類が消える点でも成り立つ。
+[一般の四次曲面上の523776表示](../../sections/walsh_clifford_k3_dominant.tex) はWalshの有限被覆の小さい方の中間被覆を幾何的に実現する。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
