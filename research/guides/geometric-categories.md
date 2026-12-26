@@ -4023,6 +4023,10 @@ PY
 
 [例外因子からの曲線の圏と相対例外対](../../sections/octad_relative.tex) に [変異](../../sections/octad_relative_mutation.tex) を施すと、[三次元の圏と共通商の圏による半直交分解](../../sections/octad_relative_inverse.tex) を得る。いずれも四次元多様体から作れる。
 
+[自己入射的な隅を持つ代数の有界加群](../../sections/octad_glue.tex) と [線型分解の射の計算](../../sections/octad_glue_matrix.tex) により、[非被約な全ファイバーで二次式商を吹き上げに実現](../../sections/octad_glue_fiber.tex) した。三成分を残せば長さ八のスキームの埋込みも戻る。
+
+[相対射の代数と各点への制限](../../sections/octad_sheaf.tex)、[有界連接加群による相対的な同値](../../sections/octad_sheaf_equivalence.tex)、[特異ファイバーへの制限の厚い生成](../../sections/octad_sheaf_special.tex) を区別する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
