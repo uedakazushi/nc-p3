@@ -628,6 +628,8 @@ PY
 
 [十二次元因子の周期の微分](../../sections/central_prym_jet.tex) から、[階数二の曲線と二本の等方直線](../../sections/central_prym_jet_rank.tex) で底と三捩れを取り出す。[底の変形が消える超平面](../../sections/central_prym_jet_branch.tex) で分岐を切る。[圏への逆](../../sections/central_prym_jet_categories.tex) では接触条件を課す前の楕円二重被覆の全変形を二次まで使う。
 
+[偏極を忘れた周期像](../../sections/central_prym_isogenies.tex) の二次までを保つ [有理Hodge同型](../../sections/central_prym_isogenies_kernel.tex) の自由度は、底の同型以外に三乗根の体の非零元である。[同種対応の両射影](../../sections/central_prym_isogenies_incidence.tex) から、十二次元の族で [一般には偏極同型類、非常に一般には同種類](../../sections/central_prym_isogenies_generic.tex) による復元を得る。接触の部分での一般性は別に要る。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
