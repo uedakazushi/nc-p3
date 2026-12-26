@@ -3987,6 +3987,10 @@ PY
 
 [次数一の平面](../../sections/octad_total_inverse.tex) を縮めて [冪零構造を含むグラフと二束を復元](../../sections/octad_total_inverse_graph.tex) する。[反対階数八の全域で二つの抽象四次元多様体の非順序対が無標識の圏を分類する](../../sections/octad_total_inverse_category.tex)。一つの多様体から相手を構成でき、最小周期一のときちょうど両者が同型となる。
 
+[八点の吹き上げの全次数の切断](../../sections/octad_halphen.tex) は二束の差の位数で決まる。[反標準束の平方根](../../sections/octad_halphen_ring.tex) の数値次元は三で、位数無限なら飯高次元は二。有限なら位数が基点自由になる最小正次数である。[反標準束自体の基点自由性で Walsh との交叉を判定する](../../sections/octad_halphen_walsh.tex)。
+
+[有限位数なら像は二つの射影直線の積の錐](../../sections/octad_cone.tex) である。[一般の母線には八点を吹き上げた二次曲面と種数一鉛筆が現れる](../../sections/octad_cone_pencil.tex)。[唯一の多重ファイバーの重複度と一般ファイバーの指数](../../sections/octad_cone_index.tex) は偏極差の位数である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
