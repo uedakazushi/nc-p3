@@ -37,7 +37,7 @@
 | [S(2,3)](seventeen-geometries.md#平面七点と二重平面) | 6、[三変数の二次導分](../../sections/polynomial_pullback_component.tex) | 周期1。[全域と固定因子の逆構成](../../sections/plane_seven_category.tex) | 長さ七の平面スキームと固定因子。次数2の del Pezzo、七双接線、Prymによる復元を特異曲線へ延ばす問題 | 高。E7と種数三の幾何 |
 | [E(3)](seventeen-geometries.md#例外成分の境界) | 0、例外稠密軌道と一母数族を含む境界 | 周期1。[有理正規曲線、平面、中央で全域](../../sections/exceptional_curves.tex) | ねじれ三次と切断、種数一・二の曲線、平面と中心的な境界。異なる成分からの退化を比較 | 中。例外軌道からの特殊化 |
 | [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | 偏極K3と切断から逆構成。特殊な周期での切断の重複と、補助偏極を忘れた場合の識別 | 高。捻った導来圏と周期写像 |
-| [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。分解する鉛筆でも八点の圏から復元できるか | 高。曲面と三空間の比較 |
+| [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。整曲線上の八点から復元。可約曲線での判定 | 高。曲面と三空間の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
 | Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。二交点で輸送を比較 | 中。二つの交点が他の幾何を結ぶ |
 | Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。分岐の双有理不変性が問題 | 高。楕円曲線と Brauer 類を結ぶ |
@@ -61,7 +61,7 @@
 
 優先度は、標識を忘れることで見える古典幾何、特殊化で複数の圏が現れる可能性、他成分に移せる復元法を重視して付けた。[復元手順と計算例](geometric-categories.md) は個別の幾何と共通の比較の双方を扱う。
 
-導来同値では、複数の軌道でどのような捻りとその間の関係が現れるか、点の間の拡大から各成分で何が復元できるかが問題である。幾何では、成分の交叉や退化が切断の曲線・曲面のどの性質で特徴付くか、反転の鉛筆が分解するときも八点の圏から三次元の圏がどこまで戻るかが問題である。ここでの全域の分類は任意の底上で圏の族の同値を分類したという主張を含まない。
+導来同値では、複数の軌道でどのような捻りとその間の関係が現れるか、点の間の拡大から各成分で何が復元できるかが問題である。幾何では、成分の交叉や退化が切断の曲線・曲面のどの性質で特徴付くか、反転で可約な曲線上の八点の圏から三次元の圏がどこまで戻るかが問題である。ここでの全域の分類は任意の底上で圏の族の同値を分類したという主張を含まない。
 
 ## 局所環上の復元と微小変形
 
@@ -299,6 +299,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [非常に一般の四次K3で圏の個数を決定](../../sections/walsh_quartic_count.tex)。[二つの中間被覆](../../sections/walsh_quartic_incidence.tex)。一軸では[二つの線型系とBrauer類](../../sections/walsh_sextic_brauer.tex)、[一般の種数一曲線](../../sections/walsh_torsor_inverse.tex)も使える。特殊な周期での切断の重複。
 
 ### 反転と二次式商
+
+[整な種数一曲線上での有限位数の復元](../../sections/reflection_octad_all.tex) は八点の周期像を有限写像で引き戻す。[推移群の固定点](../../sections/reflection_octad_all_infinite.tex) により、[無限位数では任意の非可算部分から一意に復元](../../sections/reflection_octad_all_unique.tex) できる。分解する鉛筆や節点・尖点を許す。
 
 [全域で二種の幾何と全単射](../../papers/reflection.tex)。[特異層全体は偏極曲面で復元](../../sections/reflection_enriques_unique.tex)。[二偏極の埋込みと七点の圏](../../sections/plane_cayley_reye.tex)。[全域での切断の入射](../../sections/plane_cayley_degenerate_fibre.tex)。[平方を持つ六次元の部分では一般に八つの七点の圏](../../sections/plane_cayley_critical_group.tex)。[非定数な鉛筆の全てで七点側へ移れる](../../sections/reflection_pencil_stationary_image.tex)。[楕円曲線と六点](../../sections/reflection_square_cubic_six.tex) から [非正規曲面の貼合せ](../../sections/reflection_square_cubic_normalization.tex) を復元。[三次曲面の根の制限](../../sections/reflection_square_roots.tex) と [偏極を忘れた曲面](../../sections/reflection_square_roots_forget.tex) で分類。像は [反標準因子](../../sections/reflection_square_roots_divisor.tex)。[転置が二重六を交換](../../sections/reflection_square_pencil_symmetric.tex)。
 
