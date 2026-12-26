@@ -3840,6 +3840,10 @@ PY
 
 [平面切断](../../sections/reflection_secant_curve.tex) は三点と一点の組を与える。[四点の逆数変換](../../sections/reflection_secant_curve_shift.tex) で二つの成分の次数が入れ替わる場合がある。[多重次数の方向とその直交補](../../sections/reflection_secant_curve_mark.tex) は組の変更にもかかわらず周期の計算を可能にする。接線も許す。
 
+### 六点と二点で E6 の周期を持ち上げる
+
+[平面六点の格子](../../sections/reflection_secant_lattice.tex) の判別式は三で、八点の根格子からの射影で双対格子全体を得る。[周期の持上げ](../../sections/reflection_secant_lattice_period.tex) は全等長群で比較する。[共面な四点の不等式](../../sections/reflection_secant_lattice_walls.tex) は同値からでも最小の持上げからでも得られる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。

@@ -13,7 +13,7 @@
 
 ## 現在の到達点
 
-2026-12-26 / 数学版3301・構成第7版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
+2026-12-26 / 数学版3302・構成第7版。正本は GitHub `main`。**完全分類は未完成です。** 通常分類の尽性を使わず[全17成分を決定](sections/seventeen_global_cover.tex)し、[通常支配表](sections/graded_source_totals.tex)・[SI4全逆像](sections/graded_sign_si_ore.tex)・[Ore交叉の正規化](sections/graded_sign_ore_normalization.tex)と[全交叉](sections/higher_incidence.tex)、[全入力判定](computations/finite_rank_recognition.py)と[同型比較](research/guides/indexed-comparison.md)を得ました。[Walsh表示全根](sections/walsh_ordinary_fibers.tex)・[証明の接続](research/guides/proof-links.md)。Cloud Codex[単独担当](AGENTS.md)。[状態](research/STATE.json)・[再開手順](START_CODEX_ja.md)。
 
 ## 最初に読む
 
