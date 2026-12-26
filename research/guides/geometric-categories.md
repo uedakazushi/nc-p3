@@ -3813,6 +3813,8 @@ PY
 
 [二平面の四点変換](../../sections/octad_split_move.tex) は、同じ直線上の二点を中心に含むと分裂する側を交換する。[交線での特殊化](../../sections/octad_split_move_period.tex) で周期への作用が決まり、[残る座標](../../sections/octad_split_move_signs.tex) で変換の定義域が分かる。
 
+[通常の変換だけで短縮できない配置](../../sections/octad_split_short.tex) は、位数二の閉路と位数四または二の一座標の場合に限る。[二対の選び方](../../sections/octad_split_short_pairs.tex) と [二鏡映の積の終点](../../sections/octad_split_short_product.tex) で、成分の変化と点の分離が決まる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
