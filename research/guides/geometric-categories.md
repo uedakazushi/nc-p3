@@ -804,6 +804,18 @@ PY
 
 二つの付値の [正則微分の倍率](../../sections/isolated_transport.tex) は異なる。各楕円曲線の固定三捩れ部分群から [三結線と二つの等調和点](../../sections/isolated_transport_curve.tex) を作り、[横断方向までの逆構成](../../sections/isolated_transport_inverse.tex) を得る。
 
+### 同時に残る二組の交換関係
+
+[四つの元の交代形式](../../sections/isolated_pairs.tex) を取ると、量子トーラスと整数値で可換な剰余体を持つ可除環では非退化性が保てない。[中心正則列の記号](../../sections/isolated_pairs_symbol.tex) と [閉代表での比較](../../sections/isolated_pairs_closed.tex) から五成分を分ける。
+
+### 二移動の比からの比較
+
+負成分で [二移動の比の平方](../../sections/isolated_index.tex) は非定数の中心元で、比自身は二固有空間を交換符号で分ける。[次数九との比較](../../sections/isolated_index_finite.tex) はWalsh、七次、Bell二成分、反転の反対階数六にも及ぶ。
+
+### 楕円商を持つ中心一次の表示
+
+[正規三次式と曲線上の有限作用](../../sections/isolated_cubic.tex) から、四つの例外でもスカラー交換子群は有限である。[四乗根の交換子](../../sections/isolated_cubic_elliptic.tex) は定数補正の後にも残る。中央成分では滑らかな点三次の全域を孤立splitから分ける。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
