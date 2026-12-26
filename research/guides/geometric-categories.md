@@ -3898,6 +3898,10 @@ PY
 
 法束が無限位数なら [消える根と境界外の曲線](../../sections/reflection_rational_boundary.tex) が対応し、[境界を縮めない収縮](../../sections/reflection_rational_boundary_contraction.tex) を両側で行える。[成分ごとの点差](../../sections/reflection_rational_boundary_abel.tex) で中心を合わせると、[曲面の組の同型](../../sections/reflection_rational_boundary_rigidity.tex) が得られる。ここでは一方が平面の九点の吹上げであるとして比較する。
 
+### 反標準因子の成分数と E8
+
+[零ベクトルを保つ平行移動](../../sections/reflection_rational_boundary_lattice.tex) により [一から三成分の類を標準化](../../sections/reflection_rational_boundary_lattice_basis.tex) でき、残る格子は E8、E7、E6 となる。[制限の実現と同型判定](../../sections/reflection_rational_boundary_lattice_plane.tex) は全ての非捩れ法束に適用できる。平面への収縮の存在を仮定する必要はない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
