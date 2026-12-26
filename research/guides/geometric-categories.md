@@ -620,6 +620,8 @@ PY
 
 [四つの特異点を解消](../../sections/central_prym_surface.tex) すると、標準束が豊富な [一般型曲面](../../sections/central_prym_surface_albanese.tex) が得られる。[抽象曲面からの復元](../../sections/central_prym_surface_intrinsic.tex) は二捩れによる四本の交換を除いて一意である。[余法線束の平方根と微分](../../sections/central_prym_surface_classes.tex) を一本に指定すれば、圏と三捩れを選んだ圏をそれぞれ分類できる。
 
+[二つの一般型曲面を結ぶ次数九の射](../../sections/central_prym_nine.tex) の分岐に [四本の種数七曲線とその持上げ](../../sections/central_prym_nine_branch.tex) が現れる。[中間曲面](../../sections/central_prym_nine_elliptic.tex) では有限な共役類を持つ基本群の元からエタール三重被覆を取り出し、[射を忘れても圏を復元](../../sections/central_prym_nine_inverse.tex) できる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。

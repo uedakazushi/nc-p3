@@ -1,33 +1,33 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3402,
+  "mathematical_version": 3403,
   "organization_revision": 7,
-  "scope": "標準束が豊富な二種類の曲面を構成し、楕円曲線の余法線束の平方根と微分で中央成分の圏と三重被覆を選んだ圏を分類した。",
+  "scope": "二曲面の間の次数九の射を構成し、分岐曲線を決定した。中間曲面から基本群を通して三重被覆と圏を復元した。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "標準束が豊富な二種類の曲面を構成し、楕円曲線の余法線束の平方根と微分で中央成分の圏と三重被覆を選んだ圏を分類した。",
+    "note": "二曲面の間の次数九の射を構成し、分岐曲線を決定した。中間曲面から基本群を通して三重被覆と圏を復元した。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/central_prym_surface.tex:prop:central-prym-surface",
-      "sections/central_prym_surface_albanese.tex:thm:central-prym-surface-albanese",
-      "sections/central_prym_surface_intrinsic.tex:thm:central-prym-surface-intrinsic",
-      "sections/central_prym_surface_classes.tex:cor:central-prym-surface-classes"
+      "sections/central_prym_nine.tex:prop:central-prym-nine",
+      "sections/central_prym_nine_branch.tex:prop:central-prym-nine-branch",
+      "sections/central_prym_nine_elliptic.tex:thm:central-prym-nine-elliptic",
+      "sections/central_prym_nine_inverse.tex:cor:central-prym-nine-inverse"
     ],
-    "checked": "被約四点の爆発、正規方向の評価、Albanese埋込みと像の類、楕円因子、四つの曲線の安定化群、二捩れ上の逆を確認した。",
-    "limits": "底と接触曲線が滑らかな範囲での抽象曲面の同型類を扱う。分岐を持つ楕円二重被覆が入力である。独立監査なし。"
+    "checked": "ノルムによる引戻し、Galois閉包の連結性、対角と楕円曲線の逆像、標準束の交点、共役類からの部分群と余法線の降下を確認した。",
+    "limits": "底と接触曲線が滑らかな場合の一般型曲面を扱う。中間曲面は対角の位数三の群による商である。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The intrinsic singular strata, dual curve reconstruction, the symmetric square and the pullback argument for the earlier genus five surface. No independent audit."
+      "Norms, the symmetric square construction, the conormal roots, the intrinsic genus nineteen quotients and the integral Albanese lattice. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +629,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of central_prym_surface, central_prym_surface_albanese, central_prym_surface_intrinsic, central_prym_surface_classes.",
+    "scope": "Plan and integrated sectional checks of central_prym_nine, central_prym_nine_branch, central_prym_nine_elliptic, central_prym_nine_inverse.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
-    "full_manuscript": "v3363 (d30e73ea8), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7922 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
+    "full_manuscript": "v3384 (0b38f3f38), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7992 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 9109,
-    "current_description": "既存9105件と証明資産を保持。主稿に一般型曲面と余法線の平方根による分類を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 9113,
+    "current_description": "既存9109件と証明資産を保持。主稿に次数九の分岐と中間曲面の復元を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2886,8 @@
       ]
     },
     "after": {
-      "nodes": 12264,
-      "edges": 37294,
+      "nodes": 12268,
+      "edges": 37308,
       "sizes": [
         912,
         1274,
@@ -2921,16 +2921,16 @@
     },
     "additional_closures": {
       "roots": [
-        "prop:central-prym-surface",
-        "thm:central-prym-surface-albanese",
-        "thm:central-prym-surface-intrinsic",
-        "cor:central-prym-surface-classes"
+        "prop:central-prym-nine",
+        "prop:central-prym-nine-branch",
+        "thm:central-prym-nine-elliptic",
+        "cor:central-prym-nine-inverse"
       ],
       "sizes": [
-        1902,
-        1906,
-        1914,
-        2021
+        1997,
+        2002,
+        2003,
+        2025
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2991,22 +2991,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3402,
+    "version": 3403,
     "results": [
       {
-        "command": "sections/central_prym_surface*.tex",
+        "command": "sections/central_prym_nine*.tex",
         "result": "PASS",
-        "scope": "Checked the exceptional ideal and conormal, integral Albanese map, cycle class root, elliptic direct factor, surface numbers, stabilizers of the four curves and pullback of square roots along an odd cover. No independent audit."
+        "scope": "Checked the pullback, connected ordered cover, local transpositions, the two types of lifts, canonical intersections, regular differential invariants, finite conjugacy subgroup and the descended conormal. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 1902, 1906, 1914, 2021 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 4 additional closures of sizes 1997, 2002, 2003, 2025 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 7 external labels and 8-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 7 external labels and 8-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
