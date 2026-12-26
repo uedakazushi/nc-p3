@@ -410,7 +410,9 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 ### 反転と二次式商
 
-[有限大域次元の二次式商の全分類](../../sections/octad_all.tex) は反対階数8で E7、E6、D6、D5、D4 の五型。反転不変な二次中心元による商を取る。[被約商の集合が一元になる鉛筆](../../sections/octad_all_constant.tex) では [四角形の複比](../../sections/octad_all_vertices.tex) が三次元の圏に残る。
+[有限大域次元の二次式商の全分類](../../sections/octad_all.tex) は反対階数8で E7、E6、D6、D5、D4 の五型。反転不変な二次中心元による商を取る。 [各被約商の集合から元の圏へ戻る十一型の表](../../sections/octad_summary.tex) では、一般の鉛筆で二類が戻るのは二束の差が四以上の偶数位数のときだけである。
+
+共通商の導来圏では [二つの Grothendieck 群](../../sections/octad_common.tex) から [非被約の九表示](../../sections/octad_common_models.tex) を絞れる。[被約商の集合が一元になる鉛筆](../../sections/octad_all_constant.tex) では [四角形の複比](../../sections/octad_all_vertices.tex) が三次元の圏に残る。
 
 [五点と四点の分岐](../../sections/octad_trace_curve.tex) は三角形と四角形で偏極の差が有限位数のとき、また三重点で、重根を許した二重被覆を与える。 三成分では [次数四の del Pezzo 曲面と節点付きの反標準曲線](../../sections/octad_quartic_branch.tex) を使い、三角形でだけ節点の一枝を取る。 四直線では [三角形付きの正規三次曲面](../../sections/octad_fricke_classes.tex) が四角形の有限位数と四重点を分類し、四角形でだけ三角形の一辺を取る。 [二次曲線が二直線に分かれる極限](../../sections/octad_edge_limit.tex) では、一枝の指定がどの辺を与えるかまで決まる。
 

@@ -3863,6 +3863,14 @@ PY
 
 三角形と割線での順序付き被覆では、[互換の固定点数](../../sections/octad_cycle_mark.tex) の差と [二つのアフィン鏡映](../../sections/octad_cycle_mark_reflections.tex) が組を混ぜる変換を排除する。[平行移動](../../sections/octad_cycle_mark_translation.tex) の可能性もなくなり、[一般の復元](../../sections/octad_cycle_mark_inverse.tex) では二束の差が四以上の偶数位数の場合だけ二類になる。
 
+### 反転の被約商からどこまで復元できるか
+
+[十一の型の表](../../sections/octad_summary.tex) は各被約商のアーベル圏だけを使う。一般の鉛筆から二類が戻るのは二束の差が四以上の偶数位数の場合だけで、この二類は母数を残しても同じ商を与える。特殊値では最大三母数の逆像があり、非被約曲線では集合は空である。
+
+### 二つの中心元の共通商
+
+[二つの Grothendieck 群](../../sections/octad_common.tex) から、単位成分の型、成分の数、重複度の最大公約数が戻る。[非被約の九表示](../../sections/octad_common_models.tex) で、これだけでは区別できないものを調べる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
