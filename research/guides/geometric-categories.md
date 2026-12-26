@@ -598,6 +598,8 @@ PY
 
 [二つの二次拡大の比較](../../sections/central_ninth.tex) で三歩の次数移動が逆Serre関手の二シフトと分かる。[三乗根は九つ](../../sections/central_ninth_roots.tex) で、共役で割ると九類または三類となる。[平面の圏と三乗根](../../sections/central_ninth_cones.tex) の組が位数九の四生成分裂中心拡大を分類する。被覆変換の向きはSerre関手が決める。
 
+[一点での延長](../../sections/central_del_pezzo.tex) を使うと平面の表示を直接持たない二次曲面も扱える。[全ての滑らかなdel Pezzo曲面での構成](../../sections/central_del_pezzo_order.tex) と [圏からの復元](../../sections/central_del_pezzo_classes.tex) で、曲面と滑らかな反標準曲線と非零三捩れの組が階数九の所定の代数のアーベル圏と有界導来圏を分類する。被覆だけでは三捩れの符号が消える。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
