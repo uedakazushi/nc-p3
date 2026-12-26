@@ -2230,6 +2230,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [左右の非同型性](../../sections/product_weak_fano_lines_sides.tex) は階数一の上の曲線で判定できる。点対応の曲面部分が次数二の場合には等方二平面の上の成分で判定する。
 [一意な持上げ](../../sections/product_weak_fano_lines_inverse.tex) により全非可換点で直線空間の抽象同型類が向きを含む起点付きの類を決定する。自己同型群も復元する。
 
+### 無標識の圏と直線空間の連結成分
+
+[許容条件と逆構成](../../sections/product_weak_fano_unmarked.tex) では一つの巡回に現れる相異なる直線空間を一回ずつ取る。その非交和が全十七成分の圏を分類し、連結成分数が最小周期になる。可換点では六次元の射影平面束が現れる。
+[Grassmann 多様体上の直像](../../sections/product_weak_fano_unmarked_sheaf.tex) は非可換点で一般階数二であり、負の Plücker 束による一次拡大は全て分裂する。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
