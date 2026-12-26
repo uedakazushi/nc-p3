@@ -4225,6 +4225,23 @@ PY
 [二次式と四次式の完全交叉](../../sections/walsh_thin_morse.tex) は薄い二十点だけを節点に持つ次数八の標準曲面である。
 平方、対称行列式、元の中心の三つを除くと、[各四次式の追加特異点](../../sections/walsh_thin_morse_member.tex) はあればただ一つの通常二重点である。
 
+### 種数六のエタール二重被覆のモジュライ
+
+[薄くない十点の二次補間と支配性](../../sections/walsh_thin_general.tex) により、一般の対称表示が現れる。曲線は滑らかで二因子を順序付ける被覆はエタールとなる。
+[十次元の被覆の族と五次元の二倍標準因子族](../../sections/walsh_thin_general_moduli.tex) でWalshの十五次元を説明できる。
+鉛筆の [ちょうど一つ節点の増える一員は四十一個](../../sections/walsh_thin_general_count.tex) である。
+
+```sh
+python3 computations/walsh_thin_general.py
+python3 -m unittest discover -s tests -p test_walsh_thin_general.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_thin_general import curve_euler, jumps
+print(curve_euler(), jumps())
+PY
+```
+
+最初のコマンドは `verify_thin_center_interpolation.py` の三次の乗数を、共通の一次式と十個の平方の積に替える。従来の入力と呼出し方法も保っている。有限精度の中心式の再計算に時間がかかる。ピボット総数は990であり、Euler数の確認だけなら最後の例を使える。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

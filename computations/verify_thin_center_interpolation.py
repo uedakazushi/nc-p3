@@ -76,7 +76,8 @@ def characters():
     return result
 
 
-def verify():
+def verify(*, residual=False):
+    """Interpolate the thin points, optionally testing quadrics at residual nodes."""
     points = characters()
     for degree in [1, 2, 3, 4]:
         mons = list(combinations_with_replacement(range(5), degree))
@@ -143,7 +144,10 @@ def verify():
     rng = random.Random(7091)
     forms = [L**3]
     for _ in range(9):
-        forms.append(sum(rng.randrange(1, p) * ring.gen(j) for j in range(5)) ** 3)
+        if residual:
+            forms.append(sum(rng.randrange(1, p) * ring.gen(j) for j in range(5)) ** 2 * L)
+        else:
+            forms.append(sum(rng.randrange(1, p) * ring.gen(j) for j in range(5)) ** 3)
     C = np.zeros((1050, 1330), dtype=np.int64)
     C[:350, :330] = M
     for i, pol in enumerate(forms):
@@ -153,6 +157,8 @@ def verify():
     counts = chart.lower_rank(C, digits)
     print("ten simultaneous blocks", counts, flush=True)
     assert sum(counts) == 990
+    if residual:
+        assert counts == [706, 234, 26, 12, 12]
 
 
 if __name__ == "__main__":

@@ -1,0 +1,79 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{一般の対称行列式と五次元の二倍標準因子族}
+\label{sec:walsh-thin-general}
+これまでの構成で現れる五次元の二次式空間がどれだけ動くかを決める。
+同じ曲線を持つ圏の変形を、曲線上の因子の変形と比較する。
+
+\begin{lemma}[残る十点での二次補間]\label{lem:walsh-thin-general-residual}
+一般のWalsh中心では $Z$ の十点は二次式に独立な条件を課す。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:thin-extra-node}の十列の検算で、七次式に移す乗数を
+$L_j^3$ から $\ell L_j^2$ に替える。
+具体的には同定理と同じ順序、同じ $\ell=L_1$ と乱数種7091の九式を用い、
+$M(H)$ を五つの偏微分と四次式五つとの積和、
+$N(B)$ を四次式 $B$ の二十点での勾配評価とし、
+\[
+               (H,(B_j))\longmapsto
+    \left(M(H)+\ell\sum_{j=1}^{10}L_j^2 B_j,\ (N(B_j))_{j=1}^{10}\right)
+\]
+の行列を作る。標数2657で法をその五乗まで取り、
+付値0から4までのピボット数は
+\[
+                   706,\qquad234,\qquad26,\qquad12,\qquad12
+\]
+である。合計990となる。
+\path{computations/walsh_thin_general.py} から
+\path{computations/verify_thin_center_interpolation.py} の
+\path{residual=True} を使う。入力の持上げと標数零での階数の下界への移行は
+定理\ref{thm:thin-center-interpolation}と同じである。
+
+一般点で $M$ の像は三十節点を通る七次式全体で次元300、
+$N$ の階数は定理\ref{thm:walsh-thin-pencil}で68である。
+従って $B_j\in\ker N=\langle F,K^2\rangle$ としたとき、
+第一成分の三十点での評価の階数は少なくとも
+$990-300-10\cdot68=10$ である。
+これは $Z$ 上の十個の $\ell K^2 L_j^2$ の評価に等しい。
+ゆえに共通因子を外しても十個の二次式の評価は独立である。
+\end{proof}
+
+\begin{theorem}[対称表示の一般性]\label{thm:walsh-thin-general}
+一般のWalsh中心から得られる $G$ は、四行四列の一次式の
+対称行列式全体の中で一般である。
+特に $\Gamma$ は滑らかな種数6曲線であり、
+$\widetilde\Gamma\to\Gamma$ は連結エタール二重被覆である。
+$\Gamma$ の外で $V(G)$ は滑らかである。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:thirty-node-center-map}で、座標を固定して式だけを
+射影化した中心成分の次元は39である。そこから $G$ を取る写像は有理的である。
+実際、節点とその薄い部分は有限の印とし、
+定理\ref{thm:walsh-thin-pencil-degenerate}の計算は線型代数と
+一次方程式による。印を忘れる際は
+定理\ref{thm:thirty-node-dihedral-cover}による一意性と標数零を使う。
+
+$G$ を固定すると中心は $G+Q^2$ の形であり、$Q$ は二次式である。
+倍率を取り直したので $Q$ は符号だけの違いを許して定まる。
+$Z$ の各点での値を微分すれば $2Q\,\dot Q$ が消える。
+ここで $Q$ はこの十点を避け、十点は前補題の条件を満たす。
+従って十点を印した局所変形の接空間の次元は高々 $15-10=5$ である。
+実際、十点は節点で各移動が一意である。
+ゆえに像は少なくとも34次元である。
+
+対称行列の射影空間は49次元で、合同の群 $\operatorname{PGL}_4$ は
+一般に十五次元の軌道を持つ。最初の二つの係数行列を単位行列と
+相異なる固有値の対角行列に同時に直せば、これらを共通倍率で保つ群は
+射影的に有限だからである。
+従って対称行列式の既約な像の次元は高々34であり、
+定理\ref{thm:walsh-thin-curve-symmetric}により支配性を得る。
+
+対称行列の $\mathbb P^9$ で階数1の軌跡は三次元、
+階数がちょうど2の軌跡は滑らかな余次元3の部分、
+階数3の軌跡は行列式の滑らかな部分である。
+一般の $\mathbb P^4$ は最初を避けて他の二つとは横断的に交わる。
+後は定理\ref{thm:walsh-thin-curve}と
+命題\ref{prop:walsh-thin-curve-genus}を使えばよい。
+\end{proof}
+
+\input{../sections/walsh_thin_general_moduli}
+\input{../sections/walsh_thin_general_count}

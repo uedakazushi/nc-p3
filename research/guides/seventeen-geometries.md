@@ -300,6 +300,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [偏極曲線と二次切断](../../sections/walsh_thin_torelli.tex) から [節点を指定せず圏に戻す](../../sections/walsh_thin_torelli_inverse.tex)。[二次式を止める変形](../../sections/walsh_thin_torelli_tangent.tex) により [二つの追加特異点で中心が一意](../../sections/walsh_thin_torelli_pair.tex) となり、一般点では [相対倍率も決まる](../../sections/walsh_thin_torelli_curve.tex)。[二十節点の標準曲面](../../sections/walsh_thin_morse.tex) を共有する鉛筆の [残る追加特異点](../../sections/walsh_thin_morse_member.tex) も節点になる。
 
+[対称行列式の一般性](../../sections/walsh_thin_general.tex) により [種数六のエタール二重被覆の十次元の族と五次元の二倍標準因子族](../../sections/walsh_thin_general_moduli.tex) を得る。[二十一節点の一員](../../sections/walsh_thin_general_count.tex) は四十一個。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。
