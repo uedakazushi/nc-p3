@@ -6797,6 +6797,26 @@ PY
 
 [七重直線での二式の比較](../../sections/plane_cremona_twelve.tex) によると、十二次の候補は [種数一](../../sections/plane_cremona_twelve_elliptic.tex) で除かれる。[全ての鉛筆と圏の分類](../../sections/plane_cremona_twelve_spectrum.tex) では双曲型の三点で位数 2 がなければ次数 1 だけ、2 があり 3 がなければ 1,2 の二つ、両方あれば 1,2,3,4,6 の五つが現れる。各次数の模型の間では、方向を三点の局所系に戻して可除環を比較する。
 
+### 放物型での標準切断
+
+共鳴する [局所方程式](../../sections/plane_leaf_parabolic.tex) では対数項が非零なら [無限位数の重み](../../sections/plane_leaf_parabolic_model.tex) で多重標準環が戻る。[平行な座標の比較](../../sections/plane_leaf_parabolic_gauge.tex) により射影局所系の同型は有理な変換に延びる。
+
+### 三点の指数差が整数になる場合
+
+[三つの跡による既約性と剛性](../../sections/plane_leaf_resonant.tex) は整数を含めても保たれる。可約なら [固定直線の次数](../../sections/plane_leaf_resonant_scalar.tex) を使って、放物型になる場合と射影的に自明になる場合を分ける。[放射状の圏](../../sections/plane_leaf_resonant_class.tex) は三点の作用が全て非自明なら平方が 0,1 でも三つの値から復元できる。
+
+### 例外切断を保つ放物型
+
+[アフィン型での整数指数](../../sections/plane_leaf_translation.tex) は全て非負である。三点とも放物型なら指数は 1,0,0 であり、[三つの平行移動量と一つの標識](../../sections/plane_leaf_translation_residue.tex) が圏を分類する。[一般点では標識が外れる](../../sections/plane_leaf_translation_inverse.tex)。相手は平面成分の全ての圏に許す。
+
+### 平行移動量と二捩れ点
+
+三つの留数を根に持つ三次式から [楕円曲線と非零の二捩れ点](../../sections/plane_leaf_modular.tex) を得る。一般点への写像は二捩れ点を忘れる。重根を許すと [節点と滑らかな二捩れ点](../../sections/plane_leaf_modular_node.tex) が二つの圏に対応する。[三重被覆の式](../../sections/plane_leaf_modular_map.tex) で除かれる j は 1728 だけである。
+
+### 同じ可除環で成分の数が変わる節点
+
+[閉じた有理一形式の分母](../../sections/plane_leaf_logarithmic.tex) は有理第一積分がなければ一意である。[平行移動型の二重極](../../sections/plane_leaf_logarithmic_limit.tex) が L(1,1,2) から来る条件は残る二つの留数が等しいことである。従って節点では [標識が節点か滑らかな二捩れ点かで二重交叉と三重交叉に分かれる](../../sections/plane_leaf_logarithmic_node.tex)。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
