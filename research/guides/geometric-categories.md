@@ -836,6 +836,10 @@ PY
 
 [三角行列の吹上げ](../../sections/isolated_blowup.tex) では分岐の狭義変換だけが残る。[一点の核の判定](../../sections/isolated_blowup_perfect.tex) により [例外対象が一つ増える](../../sections/isolated_blowup_sod.tex)。[次数七の del Pezzo 曲面での二通りの半直交分解](../../sections/isolated_blowup_link.tex) は平面に二つ、二次曲面に一つの例外対象を足す。比較するのは三生成商と対角環の曲面である。
 
+### 三重被覆の二点と五頂点の代数
+
+[例外対象からの射](../../sections/isolated_five.tex) は三重被覆で選んだ点を検出する。[平面での評価](../../sections/isolated_five_plane.tex) により [五頂点の箙](../../sections/isolated_five_quiver.tex) が得られ、[二組の三つの代数](../../sections/isolated_five_classes.tex) に分かれる。同じ倍率の三つは導来同値である。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
