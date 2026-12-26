@@ -7273,6 +7273,10 @@ PY
 
 [八点を独立にした被覆](../../sections/plane_node_level.tex) のPrym写像の[一般の逆像は種数一曲線の開部分](../../sections/plane_node_level_curve.tex) であり、[七点の圏の与える特別な点](../../sections/plane_node_level_point.tex) はその中で対合により切り出せる。
 
+[三節点の三角形](../../sections/plane_node_triangle.tex) は種数二曲線と三対の各々での一点の選択に対応する。[三つの拡大の表示](../../sections/plane_node_triangle_extensions.tex) で比較すると[逆像は一般に120、8、4、2](../../sections/plane_node_triangle_degree.tex) と減る。全反転は七つの極限Prymを保つ。
+
+[三対の双対](../../sections/plane_node_richelot.tex) が[Richelot対応](../../sections/plane_node_richelot_map.tex) を与え、[三つの楕円商は双対の曲線のエタールPrymの二次同種商](../../sections/plane_node_richelot_elliptic.tex) となる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
