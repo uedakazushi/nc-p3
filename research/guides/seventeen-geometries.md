@@ -39,7 +39,7 @@
 | [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | 偏極K3と切断から逆構成。特殊な周期での切断の重複と、補助偏極を忘れた場合の識別 | 高。捻った導来圏と周期写像 |
 | [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。整曲線上の八点から復元。可約曲線での判定 | 高。曲面と三空間の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
-| Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。二交点で輸送を比較 | 中。二つの交点が他の幾何を結ぶ |
+| Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。中心の作用の比較 | 中。二つの交点が他の幾何を結ぶ |
 | Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。[双有理分類](../../sections/bell_division_inverse.tex) で二境界が合流。圏の自己同値と可除代数の自己同型の差 | 中。楕円曲線と Brauer 類を結ぶ |
 | 孤立split | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較 | 後続。被約化の限界と復元を証明 |
 | [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。特異Prymでの標識の復元 | 高。純平方と反転の共通部分への全射、Bell 片側反転との交叉 |
@@ -258,7 +258,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### Bell 片側反転の双有理分類
 
-[四元群の二対合](../../sections/bell_mixed_field.tex) から [先頭項の付値と中心](../../sections/bell_mixed_field_center.tex) を求める。[埋込みの行列式](../../sections/bell_mixed_field_norm.tex) は奇数になる。
+[四元群の二対合](../../sections/bell_mixed_field.tex) から [先頭項の付値と中心](../../sections/bell_mixed_field_center.tex) を求める。[埋込みの行列式](../../sections/bell_mixed_field_norm.tex) は奇数になる。 [四乗根を吸収](../../sections/bell_mixed_division.tex) することで [一般点が保つ六直線の母数の平方](../../sections/bell_mixed_division_sign.tex) を得る。[両 Bell 成分に共通する双有理類](../../sections/bell_mixed_division_meeting.tex) には三類の圏がある。
 
 ### 量子と対数型
 

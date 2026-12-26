@@ -744,6 +744,10 @@ PY
 
 [有理直線の二対合と量子関係](../../sections/bell_mixed_field.tex) を使い、[先頭項による付値と中心](../../sections/bell_mixed_field_center.tex) を記述する。二つの対合には共通固定点がないので [可除代数の埋込み](../../sections/bell_mixed_field_norm.tex) は係数の体で剰余を保ち、二つの指数ベクトルの行列式は奇数になる。
 
+### 二つの Bell 成分の一般点の比較
+
+[四乗根を有理関数で吸収](../../sections/bell_mixed_division.tex) できるので、[片側反転の双有理不変量](../../sections/bell_mixed_division_sign.tex) は六直線の母数の平方になる。[両成分で共通する唯一の一般点](../../sections/bell_mixed_division_meeting.tex) の上には二つの交点と追加単純の二角形の三類の圏がある。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
