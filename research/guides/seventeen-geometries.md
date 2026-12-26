@@ -280,7 +280,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [交換の商の三切断](../../sections/quantum_critical_sections.tex) と [最短切断の一意性](../../sections/quantum_critical_sections_minimal.tex) から [判別式128の原始格子](../../sections/quantum_critical_sections_lattice.tex) を得る。 [二つの良い還元](../../sections/quantum_critical_reduction.tex) での [跡](../../sections/quantum_critical_reduction_trace.tex) と判別式の比較から、これが [Picard群の全体](../../sections/quantum_critical_reduction_rank.tex) である。
 
-[四つの偶拡大](../../sections/quantum_critical_overlattice.tex) から一つを内在的に選び、[法2の平面](../../sections/quantum_critical_overlattice_plane.tex) で元の格子に戻す。[選択は二十通り](../../sections/quantum_critical_overlattice_reverse.tex) である。
+[四つの偶拡大](../../sections/quantum_critical_overlattice.tex) から一つを内在的に選び、[法2の平面](../../sections/quantum_critical_overlattice_plane.tex) で元の格子に戻す。[選択は二十通り](../../sections/quantum_critical_overlattice_reverse.tex) である。 [主偏極の構成](../../sections/quantum_critical_jacobian.tex) と [等長写像の持上げ](../../sections/quantum_critical_jacobian_lift.tex) で [種数二の曲線](../../sections/quantum_critical_jacobian_curve.tex) が定まる。
 
 全域で往復。二次曲面との交叉を比較できる。
 

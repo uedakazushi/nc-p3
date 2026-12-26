@@ -890,6 +890,10 @@ PY
 
 [超越格子の四つの偶拡大](../../sections/quantum_critical_overlattice.tex) のうち、商が 2 で消えるものがただ一つある。これを L とすると、[法 2 の平面](../../sections/quantum_critical_overlattice_plane.tex) が決まる。逆に L を固定すれば [非退化平面の二十通りの選択](../../sections/quantum_critical_overlattice_reverse.tex) で元の格子を指定できる。K3 の格子への特定の埋込みをデータに含めない。
 
+### 主偏極と種数二
+
+一意な偶拡大の周期から [主偏極アーベル曲面](../../sections/quantum_critical_jacobian.tex) を作る。[原始二次の整等長写像の持上げ](../../sections/quantum_critical_jacobian_lift.tex) は外積と射影幾何で示す。Picard 数が 1 なので偏極因子は滑らかな [種数二の曲線](../../sections/quantum_critical_jacobian_curve.tex) となり、曲面はその Jacobi 多様体である。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
