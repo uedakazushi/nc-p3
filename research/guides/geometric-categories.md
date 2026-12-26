@@ -7305,6 +7305,10 @@ PY
 
 [五節点での十四選択](../../sections/plane_node_last.tex) のうち二つの合流型は各々[レベル二構造](../../sections/plane_node_last_order.tex) で分類できる。[六節点は合流を含め二つの圏](../../sections/plane_node_last_six.tex) となる。
 
+既約な節点四次では[支持別の接触直線](../../sections/plane_node_contact.tex) を使い、[三本ずつの二次式による平方根の障害](../../sections/plane_node_contact_sign.tex) と重みで[合流点まで含む全域の逆構成](../../sections/plane_node_contact_inverse.tex) ができる。
+
+既約三節点で[正規化の双対三対](../../sections/plane_node_cube.tex) から立方体を作ると、[四本の接触直線が四つの対頂点](../../sections/plane_node_cube_sign.tex) に対応し、[五十八選択を五軌道で分類](../../sections/plane_node_cube_all.tex) できる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

@@ -354,6 +354,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 二次曲線対の合流では[鉛筆の三特異元の順序](../../sections/plane_node_frame_order.tex) が残る。 [五節点の二つの合流型は各々レベル二構造](../../sections/plane_node_last_order.tex) となり、[六節点では二つの圏](../../sections/plane_node_last_six.tex) で尽くす。
 
+既約な節点四次では[重み付き接触直線と三本ずつの二次式の条件](../../sections/plane_node_contact_inverse.tex) で合流を含め全ての圏が決まる。 [三節点の五十八選択](../../sections/plane_node_cube_all.tex) は正規化の双対三対の立方体で五軌道に分かれる。
+
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。
