@@ -266,6 +266,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 四面体の辺の乗法的輸送と二重直線の一次の貼合せ。可換類に流入するときは双対空間の長さ四と汎関数、平面七点では完全四辺形。両側を結ぶ族の幾何には余地。
 
+[六辺の一次ホモロジーの向き](../../sections/quantum_birational.tex) を使い [生成元の変換](../../sections/quantum_birational_triples.tex) から [全ての量子閉代表の双有理類](../../sections/quantum_birational_field.tex) を輸送の像と第三外積で判定する。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断
