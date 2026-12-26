@@ -3995,6 +3995,10 @@ PY
 
 [二つの線織を交互に使う](../../sections/octad_walk.tex) と、線織の底では偏極差だけ動き、交点格子では E₈ の根による平行移動になる。[有限位数で線織が戻ると種数一鉛筆の底は固定される](../../sections/octad_walk_base.tex)。[例外曲線を使った移動量](../../sections/octad_walk_translation.tex) は二つの線織の差で測れる。
 
+[八点の E₇ の周期を E₈ に延長する表](../../sections/octad_roots.tex) を使うと、有限位数での [可約ファイバーの成分格子](../../sections/octad_roots_fibers.tex) と [一般ファイバーの Jacobi 曲線の有理点の群](../../sections/octad_roots_group.tex) が分かる。
+
+[制限の消える根の壁は局所有限](../../sections/octad_chamber.tex) で、[有効性を保つ収縮](../../sections/octad_chamber_contraction.tex) によって [滑らかな反標準曲線付き有理曲面を全周期で復元する](../../sections/octad_chamber_period.tex)。法束の位数一と有限位数、根が消える場合も含む。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
