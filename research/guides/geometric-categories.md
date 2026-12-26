@@ -2474,6 +2474,10 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 
 [グラフの構造層による導来同値](../../sections/product_weak_fano_segre_kernel.tex) を使うと、同じ十七次元多様体上に [元の向きと逆の向きの二つの圏](../../sections/product_weak_fano_segre_kernel_pair.tex) が現れる。両者は互いに反対三角圏と同値であり、中央の二項で生成される四本矢の Kronecker 箙の導来圏でちょうど交わる。二つの像の合併で生成される許容部分圏は長さ 6 の充満例外列を持つ。
 
+### 残余圏だけで反転の軸を検査する
+
+共通の Kronecker 箙を取り除くと、[二つの始点と二つの終点を持つ次数付き箙](../../sections/product_weak_fano_segre_residual.tex) が残る。その [例外列を忘れた三角同値類](../../sections/product_weak_fano_segre_residual_invariant.tex) は、二束の第二外冪から得る二つの次元の平方和で決まる。これは残余圏の第二 Hochschild コホモロジーの次元であり、連続する二つの起点でともに 32 になることと反転成分に入ることが同値である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
