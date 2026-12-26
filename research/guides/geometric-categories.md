@@ -3839,6 +3839,12 @@ PY
 
 [奇数の四つ組](../../sections/octad_star_fibres.tex) の交換まで許すと、[非可算個の共通部分](../../sections/octad_star_fibres_inverse.tex) だけで全ての商の集合が一致する。[一般値一、有限最大三](../../sections/octad_star_fibres_count.tex) で、直線の方向に和零の平方根を選べれば一母数族になる。
 
+### 四角形での商の集合の逆像
+
+[四つの有理関数](../../sections/octad_square.tex) に各辺の二点の比を記録する。[非可算個の商](../../sections/octad_square_orbit.tex) を共有すると、周期を持ち上げて得る曲線は可算群の一つの変換で一致する。除かれた値については同じ軌道の全ての持上げを調べる。
+
+[平行移動の候補の有限性](../../sections/octad_square_inverse.tex) はトーラスの部分群を使う。分岐値と節点の像を補うと [全逆像](../../sections/octad_square_inverse_maps.tex) が得られる。[三母数となる唯一の集合](../../sections/octad_square_inverse_bound.tex) は一辺だけで二点の比が動く例から得られる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
