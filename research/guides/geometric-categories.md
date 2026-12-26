@@ -810,6 +810,10 @@ PY
 
 [六次元トーラスでの Morse 理論](../../sections/quantum_fixed_picard.tex) を任意の冪の被覆で使い、[境界の小トーラス](../../sections/quantum_fixed_picard_boundary.tex) で二次コホモロジーの制限を測る。[面の値を動かした一般 Picard 群](../../sections/quantum_fixed_picard_lattice.tex) は十四本の境界曲線で整数係数で生成され、階数 11 となる。鉛筆の母数を動かす場合とは別の主張である。
 
+### 消滅サイクルが生成する直交群
+
+[基本群の指標で係数を捻る](../../sections/quantum_fixed_monodromy.tex) と、消滅サイクルが十四本の直交補を張ることが分かる。[非直交のグラフの連結性](../../sections/quantum_fixed_monodromy_roots.tex) と二つの鏡映の積を使えば、[モノドロミーの Zariski 閉包](../../sections/quantum_fixed_monodromy_group.tex) は符号 (2,9) の格子の複素直交群全体である。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
