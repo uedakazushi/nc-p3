@@ -3845,6 +3845,8 @@ PY
 
 [平行移動の候補の有限性](../../sections/octad_square_inverse.tex) はトーラスの部分群を使う。分岐値と節点の像を補うと [全逆像](../../sections/octad_square_inverse_maps.tex) が得られる。[三母数となる唯一の集合](../../sections/octad_square_inverse_bound.tex) は一辺だけで二点の比が動く例から得られる。
 
+[種数十七の順序付け](../../sections/octad_square_general.tex) では、直交する二つの半整数根の鏡映が誘導する二重互換を分岐値から排除できる。[一般の鉛筆](../../sections/octad_square_general_count.tex) は二束の差が四以上の偶数位数のときに二類、それ以外は一類に戻る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

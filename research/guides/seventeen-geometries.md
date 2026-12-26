@@ -416,7 +416,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [四重点の四つの判別式](../../sections/octad_star.tex) の像は放物線または直線である。 [非可算個の商を共有する条件](../../sections/octad_star_fibres_inverse.tex) から [一般値一、有限最大三と一母数族](../../sections/octad_star_fibres_count.tex) が得られる。
 
-[四角形での四つの有理関数](../../sections/octad_square.tex) と [可算群による曲線の比較](../../sections/octad_square_orbit.tex) で、非可算個の商を共有する条件が分かる。 [全逆像](../../sections/octad_square_inverse_maps.tex) は [高々三母数](../../sections/octad_square_inverse_bound.tex) で、この上限に達する集合は二束の差を固定すると一つである。
+[四角形での四つの有理関数](../../sections/octad_square.tex) と [可算群による曲線の比較](../../sections/octad_square_orbit.tex) で、非可算個の商を共有する条件が分かる。 [全逆像](../../sections/octad_square_inverse_maps.tex) は [高々三母数](../../sections/octad_square_inverse_bound.tex) で、この上限に達する集合は二束の差を固定すると一つである。 [種数十七での一般値](../../sections/octad_square_general_count.tex) は二束の差が四以上の偶数位数のときのみ二で、他は一である。
 
 [二頂点の二次中心](../../sections/reflection_bicenter.tex) は [偏極が一致する極限](../../sections/reflection_bicenter_clifford.tex) と [四重直線の持上げ](../../sections/reflection_bicenter_lift.tex) を用いると全鉛筆で反転不変である。 中心上有限な標準折り畳み全般に対し、[因子類群の制約](../../sections/reflection_center_curves.tex) と [中心が支配する曲線の有理性](../../sections/reflection_center_curves_rational.tex) を得る。 [中心の関数体](../../sections/reflection_center_base.tex) の中で [反転鉛筆の底が相対代数閉](../../sections/reflection_center_base_pencil.tex) になる。 [被約ノルムの等分](../../sections/reflection_norm.tex) を [冪零方向](../../sections/reflection_norm_nilpotent.tex) に持ち上げると [偏極の差の位数の二倍](../../sections/reflection_norm_degree.tex) が一般点の有限次数を割る。
 
