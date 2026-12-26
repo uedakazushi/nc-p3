@@ -3783,6 +3783,10 @@ PY
 [六つの符号付き座標](../../sections/reflection_conic_descent.tex) で四点の壁を読む。
 [負の値から出る道](../../sections/reflection_conic_descent_path.tex) を追うと、閉路が生じるのは二束の差が位数二か三のときに限る。片側の値が全て零なら [二捩れの個数](../../sections/reflection_conic_descent_zero.tex) で位数四の可能性だけが残る。[この三つの位数以外の軌道](../../sections/reflection_conic_descent_orbit.tex) は各段で定義される四点変換とGale双対で決まる。
 
+### D6の周期による無標識の分類
+
+各組二点ずつの鏡映と二組の置換、Gale双対で [双対格子の平行移動](../../sections/reflection_conic_period.tex) を生成する。[最小の持上げ](../../sections/reflection_conic_period_minimal.tex) は長さ一の対象と同じ不等式を与える。これを用いて、位数二、三、四を除き [D6の周期と無標識のアーベル圏との一対一対応](../../sections/reflection_conic_period_classes.tex) が得られる。曲線の二成分が接する場合の値域は加法群である。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
