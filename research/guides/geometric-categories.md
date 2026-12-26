@@ -3877,6 +3877,12 @@ PY
 
 [共通商の有界導来圏は抽象曲線](../../sections/octad_common_inverse.tex)、[アーベル圏は偏極曲線](../../sections/octad_common_inverse_heart.tex) と一対一に対応する。二成分では [単純対象の類](../../sections/octad_common_inverse_simple.tex) と完全複体の類で多重次数 (3,1) と (2,2) が区別できる。
 
+### 一つの二次式商への包含が伝える二束の差
+
+[共通商から増えた一次拡大](../../sections/octad_normal.tex) を表現する対象から、[完全複体の群に働く二移動](../../sections/octad_normal_action.tex) が戻る。[固定数値類のずれ](../../sections/octad_normal_difference.tex) は二束の差そのものである。
+
+[動く因子への射影](../../sections/octad_normal_inverse.tex) を用いると、完全複体の同値が Picard 群の単位成分に誘導する同型は代数的である。非被約でも [共通商の心と二移動の群作用](../../sections/octad_normal_inverse_pair.tex) に残るのは曲線と順序のない二束の組である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
