@@ -728,6 +728,10 @@ PY
 
 [完備体に移して残る類](../../sections/bell_valuation.tex) にもう一度留数を取る。曲面の [一点の上では正の種数が現れない](../../sections/bell_valuation_curve.tex)。分離した一変数の [零点と極の上](../../sections/bell_valuation_horizontal.tex) では滑らかな場合にもとのエタール二重被覆を取り戻す。ここで扱った付値は二変数の部分体で自明なものに限る。
 
+### 二段の分岐で現れる三つの中間曲線
+
+二変数の部分体で非自明な付値では [二つの平方類の独立性](../../sections/bell_vertical.tex) が必要である。[二つの母数の比](../../sections/bell_vertical_ratio.tex) による計算で候補は [三つの中間曲線への二重被覆](../../sections/bell_vertical_curves.tex) に限られ、それぞれに対応する付値を構成できる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
