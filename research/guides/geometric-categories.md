@@ -6877,6 +6877,14 @@ PY
 
 [十二次を除いて残る二点](../../sections/plane_cremona_spectrum.tex) では二次曲線を保つ [対合](../../sections/plane_cremona_spectrum_symmetry.tex) が式を固定し、分岐の奇数の位数と両立しない。[上限表](../../sections/plane_cremona_spectrum_all.tex) には直線、二次、三次、四次、六次のみが残る。
 
+### 二次と三次の分裂性
+
+[三指数の符号](../../sections/plane_cremona_sign.tex) を決めると、位数二を含む型で [二次鉛筆](../../sections/plane_cremona_sign_conic.tex) が全ての一般点に存在する。位数二、三、六では [三次の母数の一点](../../sections/plane_cremona_sign_cusp.tex) が分裂と非分裂の二符号の三つに分かれる。
+
+### 十個の可除環の上の全ての圏
+
+[四次](../../sections/plane_cremona_finite.tex) と [六次](../../sections/plane_cremona_finite_conic.tex) は非分裂の両符号にのみ現れる。六次では母数一の所で例外的な二次式が必要である。[対応表](../../sections/plane_cremona_finite_class.tex) は十個それぞれについて平面成分内の全ての圏を与える。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
