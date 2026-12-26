@@ -6837,6 +6837,18 @@ PY
 
 [分裂型の式](../../sections/plane_leaf_support.tex) に対しては、一般葉の次数から [閉形式の分母の一意性](../../sections/plane_leaf_support_unique.tex) が従う。[所属表](../../sections/plane_leaf_support_all.tex) は次数と留数だけで追加の成分を返す。モジュラー群の圏はどの次数でも平面成分だけである。
 
+### 標準切断から得る楕円曲線
+
+三つの有限位数の逆数の和が一なら [切断の根](../../sections/plane_leaf_elliptic.tex) を取ると楕円曲線上の線織面になる。[底と分岐の復元](../../sections/plane_leaf_elliptic_base.tex) により、正の次数の切断の比が全て定数でも [射影局所系との往復](../../sections/plane_leaf_elliptic_inverse.tex) ができる。
+
+### 十個の可除環
+
+三型で [分裂性と接作用の符号](../../sections/plane_leaf_euclidean.tex) が三通りずつ、三つとも位数三の場合にはさらに [正四面体群](../../sections/plane_leaf_euclidean_tetrahedron.tex) がある。[中心による区別](../../sections/plane_leaf_euclidean_ten.tex) では六個と四個に分かれる。
+
+### 射影束で十個を分離する
+
+[並進の周期](../../sections/plane_leaf_suspension.tex) のうち複素共役側だけが [自明な直線束の非分裂拡大](../../sections/plane_leaf_suspension_bundle.tex) を与える。正四面体群の射影束は位相的にも非自明で [二倍写像](../../sections/plane_leaf_suspension_four.tex) で自明化される。被覆次数、正則な射影束、中心の超越次数で十個が判別できる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
