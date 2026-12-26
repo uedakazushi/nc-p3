@@ -592,6 +592,8 @@ PY
 
 [二変曲接線の比](../../sections/central_flex.tex) から分岐の向き付き三捩れをもつ可除環を作る。[巡回三次曲面の二直線の差](../../sections/central_flex_order.tex) が平面上の階数九の代数を与え、単純の三枚被覆は元の三捩れから戻る。[誘導した加群の射](../../sections/central_flex_induction.tex) は三次曲面上の三つの線束のコホモロジーで計算できる。鉛筆の三次曲面と、この補助的な巡回三次曲面を区別する。
 
+[三つの軌道](../../sections/central_triad.tex) を、互いに交わらない三直線とその全てに会う三直線で作る。六点の吹上げで九線束の生成を示すと [三項の充満強例外列](../../sections/central_triad_full.tex) が得られる。[合成は三重被覆上の二線束の積](../../sections/central_triad_curve.tex) であり、二線束の差は非零の三捩れである。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
