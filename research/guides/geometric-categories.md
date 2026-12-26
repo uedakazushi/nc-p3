@@ -1968,6 +1968,10 @@ PY
 
 ## 純平方全体と種数一の完全交叉
 
+[完全交叉の族の切断空間](../../sections/square_diagonal.tex) に[対角イデアルによる作用素](../../sections/square_diagonal_kernel.tex) を作る。[行列式の微分から滑らかな楕円曲線の六関係](../../sections/square_diagonal_smooth.tex) が得られる。
+
+[四角形上の輸送係数](../../sections/square_transport.tex) と[輸送を保つ特殊化](../../sections/square_transport_family.tex) により、[五つの輪を含め六関係が同じ構成で戻る](../../sections/square_transport_inverse.tex)。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
