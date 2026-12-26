@@ -1,31 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3425,
+  "mathematical_version": 3426,
   "organization_revision": 7,
-  "scope": "一般の四角形では被約商の非可算個の共有から鉛筆が復元される。種数十七の分岐を使い、圏が二類戻る場合を四以上の偶数位数に絞った。",
+  "scope": "節点のある全五型で被約商の集合に対応する三次元の圏の全逆像を求め、八点の分配ごとの鋭い上限と三項式による実現を得た。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "一般の四角形では被約商の非可算個の共有から鉛筆が復元される。種数十七の分岐を使い、圏が二類戻る場合を四以上の偶数位数に絞った。",
+    "note": "節点のある全五型で被約商の集合に対応する三次元の圏の全逆像を求め、八点の分配ごとの鋭い上限と三項式による実現を得た。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/octad_square_general.tex:lem:octad-square-general",
-      "sections/octad_square_general_count.tex:thm:octad-square-general-count"
+      "sections/octad_cycle.tex:lem:octad-cycle",
+      "sections/octad_cycle_coefficients.tex:lem:octad-cycle-coefficients",
+      "sections/octad_cycle_cover.tex:prop:octad-cycle-cover",
+      "sections/octad_cycle_fibres.tex:thm:octad-cycle-fibres",
+      "sections/octad_cycle_fibres_trinomial.tex:prop:octad-cycle-fibres-trinomial",
+      "sections/octad_cycle_fibres_attain.tex:prop:octad-cycle-fibres-attain"
     ],
-    "checked": "八分岐値の独立性と種数上限、平行移動の消滅、二重互換の排除と同じ写像での二解の比較を確認した。",
-    "limits": "四角形の指定した非空開集合で相手の一般性を仮定しない。独立監査なし。"
+    "checked": "多重次数ごとの高さと向き、各成分で推移的な順序付け、両端の像が同じ場合の定数係数、互いに素な二極の位数と第三の分岐値を確認した。各辺の次数による母数上限、両端と零点の対応、三項式への制限、基点と重根の除外値、第三の節点が残る開集合を確認した。",
+    "limits": "乗法群の場合の全五型。比較は複素点の同値類の集合を使う。五つの環の三次元の圏と有限大域次元の商の集合。構成可能性は仮定しない。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The D4 affine action, the four double covers and the square root of the line bundle. No independent audit."
+      "The five period lattices, their heights and finite groups, and the fixed subgroups of the ordering action. The admissible reflection pencils, the finite families of character curves, and the parameter bounds for the quadrangle and the pair of conics. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -627,15 +631,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of octad_square_general, octad_square_general_count.",
+    "scope": "Plan and integrated sectional checks of octad_cycle, octad_cycle_coefficients, octad_cycle_cover, octad_cycle_fibres, octad_cycle_fibres_trinomial, octad_cycle_fibres_attain.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3405 (4e7d45b63), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8033 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 9197,
-    "current_description": "既存9195件と証明資産を保持。主稿に種数十七の曲線と四角形の一般の鉛筆を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 9203,
+    "current_description": "既存9197件と証明資産を保持。主稿に五つの環状曲線での全復元と鋭い母数上限を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2884,8 +2888,8 @@
       ]
     },
     "after": {
-      "nodes": 12352,
-      "edges": 37562,
+      "nodes": 12358,
+      "edges": 37586,
       "sizes": [
         912,
         1274,
@@ -2919,12 +2923,20 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:octad-square-general",
-        "thm:octad-square-general-count"
+        "lem:octad-cycle",
+        "lem:octad-cycle-coefficients",
+        "prop:octad-cycle-cover",
+        "thm:octad-cycle-fibres",
+        "prop:octad-cycle-fibres-trinomial",
+        "prop:octad-cycle-fibres-attain"
       ],
       "sizes": [
-        1799,
-        1800
+        1800,
+        1801,
+        1802,
+        1867,
+        1803,
+        1804
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2985,22 +2997,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3425,
+    "version": 3426,
     "results": [
       {
-        "command": "sections/octad_square_general*.tex",
+        "command": "sections/octad_cycle*.tex",
         "result": "PASS",
-        "scope": "Checked the degree and the genus of the normalization, the affine normalizer using the sign action, the product of two orthogonal half roots and the parity of the exponent lattice on the half sum. No independent audit."
+        "scope": "Checked the half-integral coset and branch convention, all cancellations in the coefficient invariants, constant coefficients when endpoints coincide, the critical value outside zero and infinity and all factor degrees. No independent audit."
+      },
+      {
+        "command": "sections/octad_cycle_fibres*.tex",
+        "result": "PASS",
+        "scope": "Checked both the upper bound and the bounds attained by trinomials for all exponents, including simultaneous branch values and coincidences between vertex images. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 2 additional closures of sizes 1799, 1800 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 6 additional closures of sizes 1800, 1801, 1802, 1867, 1803, 1804 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 5 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 16 external labels and 9-page extract with 14 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

@@ -3847,6 +3847,12 @@ PY
 
 [種数十七の順序付け](../../sections/octad_square_general.tex) では、直交する二つの半整数根の鏡映が誘導する二重互換を分岐値から排除できる。[一般の鉛筆](../../sections/octad_square_general_count.tex) は二束の差が四以上の偶数位数のときに二類、それ以外は一類に戻る。
 
+### 環状曲線の共通の復元
+
+[周期の曲線の有限性](../../sections/octad_cycle.tex) と [中間係数の冪](../../sections/octad_cycle_coefficients.tex) は節点のある整曲線から四角形まで共通である。零点と極、さらに一つの分岐値から [鉛筆の標的に残る自由度](../../sections/octad_cycle_cover.tex) は高々一と分かる。
+
+[被約商の全逆像の自由度](../../sections/octad_cycle_fibres.tex) は八点の分配が 8、6+2、4+4、4+2+2、2+2+2+2 の順に最大 0、1、1、2、3 となる。6+2 と 4+2+2 では [被覆が動く場合](../../sections/octad_cycle_fibres_trinomial.tex) に [三項式](../../sections/octad_cycle_fibres_attain.tex) が現れる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
