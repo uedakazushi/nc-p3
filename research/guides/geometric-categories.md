@@ -570,6 +570,26 @@ PY
 
 [自由分解の行列式](../../sections/central_simple.tex) を楕円曲線上で取り、非捩れ移動に矛盾する一次増大を除く。[中心の一般ファイバーの単純性](../../sections/central_simple_generic.tex) が従い、[付値の一意性](../../sections/central_simple_places.tex) から剰余条件を外せる。
 
+### 三重平面での剰余とOre可除環の区別
+
+[平面の可除環の唯一の付値](../../sections/central_residue.tex) では移動が三倍となる。[可換体上の一変数のOre拡大](../../sections/central_residue_ore.tex) と区別できる。この可除環が [三重の極での剰余](../../sections/central_residue_pole.tex) となる。
+
+### 有限の値での一次元表現と錐
+
+[有限の値での二つの核](../../sections/central_character.tex) のうち、一次元表現が付値から得られるなら [一次項の階数](../../sections/central_character_rank.tex) が零になる。[錐の頂点](../../sections/central_character_cone.tex) でちょうどこれが起こる。
+
+### 無限遠を見分ける二つの重み
+
+[二つの重み](../../sections/central_weights.tex) の不等号が真なら [記号環](../../sections/central_weights_symbols.tex) は中心変数を一つ加えたねじれ斉次座標環になる。[剰余可除環の作用](../../sections/central_weights_residue.tex) は分岐指数倍の平行移動である。
+
+### 一般点から直線と全ての曲面の一般点を復元する
+
+[有限ファイバーの付値](../../sections/central_line.tex) が一意となる条件から、[二段の付値で中心の射影直線の全点](../../sections/central_line_flags.tex) が得られる。錐以外では [無限遠とアフィン直線](../../sections/central_line_intrinsic.tex) が区別され、錐では二点の組と圏自身が戻る。
+
+### 二つの特別な値を区別する
+
+[各点の上の有理区間](../../sections/central_interval.tex) の座標は整数だけしか動かせない。[端点の法一での違い](../../sections/central_interval_order.tex) から錐でも無限遠と頂点は区別でき、[分数の二つの次数](../../sections/central_interval_degree.tex) も戻る。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
