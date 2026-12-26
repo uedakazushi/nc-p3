@@ -4302,6 +4302,12 @@ PY
 [一つの基点における核と像](../../sections/walsh_clifford_involution_seven.tex) で二つの階数二束を捻ると、
 Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線との同定を保てば、三十六印と各八点が七点成分の二百八十八通りの七本組を与える。
 
+### 滑らかな四次K3の二つの有限被覆の例外
+
+[法二からの持上げ](../../sections/walsh_clifford_lifts.tex) は、基点に対応する因子類の差の半分が張る空間を使って判定できる。
+[判別式12、24、28、44、76、108の六因子](../../sections/walsh_clifford_lifts_divisors.tex) の和集合でWalshの印が一部失われる。
+初めの三因子は基点自由な対称表示にも影響する。個数は曲面との同定を保った印について数える。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
