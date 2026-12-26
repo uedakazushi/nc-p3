@@ -4200,6 +4200,22 @@ PY
 
 滑らかな四次で差が非捩れのとき、[ファイバー上の置換と反転](../../sections/reflection_surface_deck.tex) が周期の安定化群を与える。可算個の例外を除いて [一つの商から得る曲面の数](../../sections/reflection_surface_deck_action.tex) は八、四、二であり、[三つとも同じ二束で実現](../../sections/reflection_surface_deck_examples.tex) できる。
 
+### 反転で不変と仮定しない中心の復元
+
+[二次双対での検出](../../sections/reflection_bicenter.tex) と [Clifford代数への極限](../../sections/reflection_bicenter_clifford.tex) を合わせると、商で反不変中心が現れ得るのは特別な四重直線だけである。[四重直線での積と持上げ](../../sections/reflection_bicenter_lift.tex) から、反対階数八で二次中心全体は鉛筆の双対に等しい。
+
+### 射影中心が支配する曲線
+
+標準四頂点折り畳みが多項式恒等式を満たせば、成分を問わず [因子類群の一定倍が有限生成](../../sections/reflection_center_curves.tex) である。直線束の引戻しと曲線への制限から [射影中心が支配する曲線は有理](../../sections/reflection_center_curves_rational.tex) と分かる。射影中心自体の有理性は仮定しない。
+
+### 鉛筆が途中で分解しないこと
+
+反対階数八で一般点が中心上有限なら [四頂点の射影中心の関数体](../../sections/reflection_center_base.tex) は一般点の中心である。[二次中心の次元による判定](../../sections/reflection_center_base_pencil.tex) は、この体の中で鉛筆の底の非自明な有限被覆を排除する。
+
+### 偏極の差の位数と一般点の次数
+
+[各成分で二つのノルムが等分する](../../sections/reflection_norm.tex) ことから、被約商での行列の階数を決める。[局所環で可逆な小行列](../../sections/reflection_norm_nilpotent.tex) を使うと、等分がCartier因子そのものに持ち上がる。一般点が中心上有限なら [二偏極の差の位数の二倍が次数を割る](../../sections/reflection_norm_degree.tex)。四枝加法型と非被約型でも必要条件が適用でき、いずれも中心上有限ではない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
