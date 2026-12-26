@@ -802,6 +802,10 @@ PY
 
 トーラス内の特異点も記録すると [六つの二次式の完全交叉](../../sections/quantum_critical_surface.tex) が現れる。無限遠は六十四直線で、[射影接錐](../../sections/quantum_critical_surface_cone.tex) に二次曲線と種数一曲線が現れる。[判別因子は既約](../../sections/quantum_critical_surface_branch.tex) で、一般の判別点ではただ一つの通常二重点がある。この完全交叉は分岐因子の双有理模型になる。
 
+### 判別曲面の標準模型
+
+[アフィン部分が滑らか](../../sections/quantum_critical_canonical.tex) であることは、臨界点の閉路条件の微分から従う。[無限遠の百二十個の通常二重点と十八点](../../sections/quantum_critical_canonical_points.tex) のうち後者を吹き上げると、[分岐因子の標準模型](../../sections/quantum_critical_canonical_model.tex) を得る。四面の順序を忘れる前であり、標準類の平方 504、幾何種数 93、不正則数 0 となる。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。

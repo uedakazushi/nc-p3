@@ -270,7 +270,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [種数23の一変数の判別式](../../sections/quantum_period_branch.tex) と [節点での射影周期](../../sections/quantum_period_branch_cycle.tex) により [分岐を保つ平行移動](../../sections/quantum_period_branch_shift.tex) を排除する。 [位数48の全対称群](../../sections/quantum_period_group.tex) だけで [有限被覆による周期の一致](../../sections/quantum_period_group_cover.tex) と [非常に一般の有理超越 Hodge 構造の比較](../../sections/quantum_period_group_hodge.tex) が決まる。 [輸送の像の共通部分](../../sections/quantum_period_inverse.tex) と [可除環の埋込み](../../sections/quantum_period_inverse_inclusion.tex) を使い、解析的に非常に一般の圏を [偏極なしの K3 と一般点で復元](../../sections/quantum_period_inverse_category.tex) する。
 
-[六つの二次式の完全交叉](../../sections/quantum_critical_surface.tex) と [六十四直線での射影接錐](../../sections/quantum_critical_surface_cone.tex) から、[判別因子の既約性と一般の節点の一意性](../../sections/quantum_critical_surface_branch.tex) を得る。
+[六つの二次式の完全交叉](../../sections/quantum_critical_surface.tex) と [六十四直線での射影接錐](../../sections/quantum_critical_surface_cone.tex) から、[判別因子の既約性と一般の節点の一意性](../../sections/quantum_critical_surface_branch.tex) を得る。 [アフィン部分の滑らかさ](../../sections/quantum_critical_canonical.tex) と [十八点を通る二次式](../../sections/quantum_critical_canonical_points.tex) により [順序付きの分岐因子の標準模型](../../sections/quantum_critical_canonical_model.tex) を得る。標準類の平方 504、幾何種数 93。
 
 全域で往復。二次曲面との交叉を比較できる。
 
