@@ -7269,6 +7269,10 @@ PY
 
 [印の直線は任意の三射影で閉埋込み](../../sections/plane_node_mark.tex) となり、二射影で九節点を持つ。[二重値での像の分離](../../sections/plane_node_mark_separate.tex) を使い、一般および二重値因子の一般点で[一つの五次元半アーベル多様体と商の偏極から圏を復元](../../sections/plane_node_mark_extension.tex) した。[検算](../../computations/verify_plane_node_mark.py) は両配置とその間の射影同型を扱う。
 
+[偏極次数二の楕円曲線四本の非分解な貼合せは二型](../../sections/plane_node_schottky.tex) であり、[Jacobi軌跡には入らない](../../sections/plane_node_schottky_curve.tex)。[楕円曲線のモジュライの有限商](../../sections/plane_node_schottky_moduli.tex) で像の二枝は一般に横断する。
+
+[八点を独立にした被覆](../../sections/plane_node_level.tex) のPrym写像の[一般の逆像は種数一曲線の開部分](../../sections/plane_node_level_curve.tex) であり、[七点の圏の与える特別な点](../../sections/plane_node_level_point.tex) はその中で対合により切り出せる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
