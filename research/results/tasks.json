@@ -7,7 +7,7 @@
       "priority": 0,
       "status": "open",
       "objective": "全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。",
-      "next_action": "有理指数の特異点を爆発し、標準束の固定部分から直線の束を内在的に復元する。三点の分母が与える軌道曲線の標準環と比較する。",
+      "next_action": "位数2の点を持つ双曲型の一般点について、二次鉛筆の二型を分けて不変曲線と三点の接続から平面模型の圏を分類する。",
       "completion_condition": "各成分の全AS域で圏の定義と適用仮定を確認し、復元と逆構成の両合成が同型・圏同値を除いて恒等となることを証明する。特殊点・交叉上の記述を照合する。",
       "references": [
         "research/plan_ja.tex",
@@ -16,100 +16,66 @@
         "papers/elliptic-equivalences.tex",
         "research/walsh-equivalences.md",
         "papers/reflection.tex",
-        "sections/plane_leaf_jacobi.tex",
-        "sections/plane_leaf_jacobi_plane.tex",
-        "sections/plane_leaf_jacobi_polynomial.tex",
+        "sections/plane_leaf_orbifold.tex",
+        "sections/plane_leaf_orbifold_ring.tex",
+        "sections/plane_leaf_orbifold_inverse.tex",
+        "sections/plane_cremona_pencil.tex",
+        "sections/plane_cremona_pencil_bound.tex",
+        "sections/plane_cremona_pencil_free.tex",
+        "sections/plane_cremona_orders.tex",
+        "sections/plane_cremona_orders_linear.tex",
+        "sections/plane_cremona_orders_inverse.tex",
         "sections/plane_leaf_affine.tex",
-        "sections/plane_leaf_affine_split.tex",
-        "sections/plane_leaf_affine_class.tex",
-        "sections/plane_leaf_reducible.tex",
-        "sections/plane_leaf_reducible_inverse.tex",
-        "sections/plane_leaf_reducible_fibers.tex",
-        "sections/plane_cremona_degree.tex",
-        "sections/plane_cremona_degree_local.tex",
-        "sections/plane_cremona_degree_minimal.tex",
-        "sections/plane_cremona_jacobi.tex",
-        "sections/plane_cremona_jacobi_map.tex",
-        "sections/plane_cremona_jacobi_family.tex",
+        "sections/plane_field_canonical.tex",
         "sections/plane_leaf_triangle.tex",
-        "sections/plane_leaf_triangle_trace.tex",
-        "sections/plane_leaf_radial.tex",
-        "sections/plane_leaf_pencil_form.tex",
-        "sections/plane_seven_category.tex",
-        "sections/plane_leaf_affine.tex",
-        "sections/plane_leaf_affine_class.tex",
-        "sections/plane_leaf_jacobi.tex",
-        "sections/plane_leaf_pencil_return.tex",
-        "sections/plane_leaf_reducible.tex",
         "sections/plane_leaf_reducible_inverse.tex",
-        "sections/plane_leaf_weyl.tex",
-        "sections/plane_cremona_degree.tex",
-        "sections/plane_cremona_degree_minimal.tex",
-        "sections/plane_leaf_jacobi_polynomial.tex"
+        "sections/plane_leaf_orbifold.tex",
+        "sections/plane_leaf_orbifold_ring.tex",
+        "sections/plane_field_residue_classification.tex",
+        "sections/plane_cremona_pencil.tex",
+        "sections/plane_cremona_pencil_bound.tex",
+        "sections/plane_cremona_pencil_free.tex",
+        "sections/plane_leaf_orbifold_inverse.tex"
       ],
-      "current_result": "三点の可約局所系で不変有理曲線とJacobi多項式を構成し、長さ四の特異点への双有理変換を得た。両側の一般点と圏を分類し、共役の次数を整数移動から求めた。",
-      "remaining_obligations": "複素数上、三指数は非整数で符号付き和が奇数。hが0,1の場合も含む。複素数上、一次部まで零となる一点から不変直線三本。残りの三指数は非整数。複素数上、三指数は全て有理数でない。可約で放射状の点または長さ四の点を持つ一方に対し相手は平面成分全体。非整数指数では束を保つ共役の式。非有理指数では全共役に適用。共役の構成は非整数指数、次数最小性および退化での可除環の区別は非有理指数。平坦性は代数の各次数。独立監査なし。",
-      "verification": "対数系の符号に対応する次数公式、符号選択の一意性、例外切断との単純交点、有限軌道の重心、微分方程式の対角係数を点検した。中心での二次部、六つの固有値比、無限遠の座標変換、部分束の延長、余核一次元と各層の非空性を点検した。固定点の接作用と分裂時の交換、相手の直線の束の復元、三指数の向き、固定和の格子と対称積での稠密性を点検した。射影束の行列の捻り、同時零点の排除、平面の式の共通因子、極の固有直線の対応と最小次数の等号条件を点検した。偏微分の符号、多項式の逆行列による有限点の正則性、無限遠の挙動、二曲線の像と各次数自由な族を点検した。",
+      "current_result": "双曲型の三点の一般点から局所位数を反映した多重標準環と鉛筆を復元した。一般点が同型な平面成分の全ての圏について、不変因子と対数接束から鉛筆の次数を制限した。",
+      "remaining_obligations": "三点の放射状とアフィンの二型で指数差が全て非整数。局所系の復元は双曲型の三点同士。複素数上の非整数三指数で軌道曲線の標準次数が正。相手は平面成分全体。三点は非整数指数の双曲型。高次の一覧は必要条件であり全ての存在はまだ仮定しない。独立監査なし。",
+      "verification": "正有理比の互除法、最後の例外曲線での底の座標の位数、底からの有理微分の引戻し、半整数の符号変更を点検した。局所の横断座標での周回、底の微分の次数、非不変成分の最小重複度、鉛筆の微分の飽和と全ての因子での対数接束の基底を点検した。床関数の剰余別の計算、次数一の葉層の三種のJordan形、一般ファイバーの整性、特殊ファイバーに必要な重複成分を点検した。",
       "current_inputs": [
         {
-          "path": "sections/plane_leaf_jacobi.tex",
-          "label": "lem:plane-leaf-jacobi"
+          "path": "sections/plane_leaf_orbifold.tex",
+          "label": "lem:plane-leaf-orbifold"
         },
         {
-          "path": "sections/plane_leaf_jacobi_plane.tex",
-          "label": "prop:plane-leaf-jacobi-plane"
+          "path": "sections/plane_leaf_orbifold_ring.tex",
+          "label": "thm:plane-leaf-orbifold-ring"
         },
         {
-          "path": "sections/plane_leaf_jacobi_polynomial.tex",
-          "label": "cor:plane-leaf-jacobi-polynomial"
+          "path": "sections/plane_leaf_orbifold_inverse.tex",
+          "label": "cor:plane-leaf-orbifold-inverse"
         },
         {
-          "path": "sections/plane_leaf_affine.tex",
-          "label": "lem:plane-leaf-affine"
+          "path": "sections/plane_cremona_pencil.tex",
+          "label": "lem:plane-cremona-pencil"
         },
         {
-          "path": "sections/plane_leaf_affine_split.tex",
-          "label": "lem:plane-leaf-affine-split"
+          "path": "sections/plane_cremona_pencil_bound.tex",
+          "label": "thm:plane-cremona-pencil-bound"
         },
         {
-          "path": "sections/plane_leaf_affine_class.tex",
-          "label": "thm:plane-leaf-affine-class"
+          "path": "sections/plane_cremona_pencil_free.tex",
+          "label": "cor:plane-cremona-pencil-free"
         },
         {
-          "path": "sections/plane_leaf_reducible.tex",
-          "label": "lem:plane-leaf-reducible"
+          "path": "sections/plane_cremona_orders.tex",
+          "label": "lem:plane-cremona-orders"
         },
         {
-          "path": "sections/plane_leaf_reducible_inverse.tex",
-          "label": "thm:plane-leaf-reducible-inverse"
+          "path": "sections/plane_cremona_orders_linear.tex",
+          "label": "lem:plane-cremona-orders-linear"
         },
         {
-          "path": "sections/plane_leaf_reducible_fibers.tex",
-          "label": "cor:plane-leaf-reducible-fibers"
-        },
-        {
-          "path": "sections/plane_cremona_degree.tex",
-          "label": "lem:plane-cremona-degree"
-        },
-        {
-          "path": "sections/plane_cremona_degree_local.tex",
-          "label": "thm:plane-cremona-degree-local"
-        },
-        {
-          "path": "sections/plane_cremona_degree_minimal.tex",
-          "label": "cor:plane-cremona-degree-minimal"
-        },
-        {
-          "path": "sections/plane_cremona_jacobi.tex",
-          "label": "lem:plane-cremona-jacobi"
-        },
-        {
-          "path": "sections/plane_cremona_jacobi_map.tex",
-          "label": "prop:plane-cremona-jacobi-map"
-        },
-        {
-          "path": "sections/plane_cremona_jacobi_family.tex",
-          "label": "cor:plane-cremona-jacobi-family"
+          "path": "sections/plane_cremona_orders_inverse.tex",
+          "label": "thm:plane-cremona-orders-inverse"
         }
       ]
     },

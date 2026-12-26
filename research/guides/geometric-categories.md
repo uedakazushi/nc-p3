@@ -6753,6 +6753,18 @@ PY
 
 [Jacobi 多項式を法とする逆元](../../sections/plane_cremona_jacobi.tex) を使って長さ四の点を作る。[平面写像](../../sections/plane_cremona_jacobi_map.tex) は不変有理曲線と一本の直線だけを縮める。指数が有理数でなければ [平坦な退化](../../sections/plane_cremona_jacobi_family.tex) で非分裂の圏を分裂した圏に移すと特殊ファイバーの可除環が変わる。
 
+### 三点の軌道曲線と多重標準環
+
+非整数の三指数について局所射影モノドロミーの位数を q とする。[正の有理比の解消](../../sections/plane_leaf_orbifold.tex) から [全模型で正則な多重標準環](../../sections/plane_leaf_orbifold_ring.tex) は三点に 1−1/q を付けた射影直線の標準環になる。[双曲型での射影局所系による分類](../../sections/plane_leaf_orbifold_inverse.tex) には有限位数の点も許す。ここでの比較は三点型同士である。
+
+### 別の平面に現れる鉛筆
+
+[不変でない成分の重複度](../../sections/plane_cremona_pencil.tex) は局所位数の倍数である。葉層に沿って底の座標を微分して [次数と三つの床関数の等式](../../sections/plane_cremona_pencil_bound.tex) を得る。三つの特別なファイバーに含まれる不変成分の被約な和を取ると [対数接束が二方向に分裂](../../sections/plane_cremona_pencil_free.tex) する。
+
+### 高次の鉛筆の制限
+
+[床関数と曲線次数](../../sections/plane_cremona_orders.tex) から高次には位数 2 が必要と分かる。[次数一の葉層に由来する鉛筆](../../sections/plane_cremona_orders_linear.tex) を使うと [高次の候補は 2,3,4,6,12 に限られる](../../sections/plane_cremona_orders_inverse.tex)。位数 2 の点がなければ平面成分全体に比較相手を広げても三点の分類が使える。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
