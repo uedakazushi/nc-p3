@@ -636,6 +636,8 @@ PY
 
 [接触の一般点でのTorelli](../../sections/central_prym_generic.tex) は比較相手に接触条件を課さない。[四つの因子](../../sections/central_prym_generic_four.tex) は一般に偏極同型でなく、非常に一般には互いに同種でない。[圏の比較](../../sections/central_prym_generic_category.tex) は一組の周期と復元した底上の微分で足りる。
 
+[全三捩れの被覆](../../sections/central_prym_ninefold.tex) から四十八次元の偏極Prymを得る。偏極の核で自明な群の固定部分として [四つの因子](../../sections/central_prym_ninefold_four.tex) が戻る。[偏極直積には分かれず](../../sections/central_prym_ninefold_product.tex)、[一般の圏の分類](../../sections/central_prym_ninefold_category.tex) に三捩れの指定が要らなくなる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
