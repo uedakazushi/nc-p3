@@ -602,6 +602,8 @@ PY
 
 [二線束からの逆構成](../../sections/central_quiver.tex) では三捩れの指標のほか、変曲点を三組に分けたうちの一組を記録する。[箙](../../sections/central_quiver_arrows.tex) の各始点は被覆への一つの持上げを選ぶ。[代数の同型と導来同値](../../sections/central_quiver_classes.tex) を比べると、自己同型のない三次曲面の三つ組では同じ導来圏を与える九頂点の代数がこの形で52488類ある。
 
+[双有理な反標準系](../../sections/central_crepant.tex) の切断環と一般点の復元は固定因子を許す。[非錐の三次曲面の最小解消](../../sections/central_crepant_cubic.tex) では合流した六点も含めて曲面と滑らかな平面切断と三捩れが導来圏から戻る。[収縮曲線の球面捻り](../../sections/central_crepant_twist.tex) は組紐関係を満たし、共通シフトを除いても心を保たない。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
