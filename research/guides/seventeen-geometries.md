@@ -296,7 +296,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [分岐面の偶集合](../../sections/walsh_branch_code.tex) で [節点の型](../../sections/walsh_branch_code_trace.tex) と [十二点ずつの二分割](../../sections/walsh_branch_code_size.tex) が決まる。[二十四点上の法四の印](../../sections/walsh_branch_marks.tex) と [射影の取替え](../../sections/walsh_branch_marks_inverse.tex) により、該当する無標識の圏と往復できる。
 
-[薄い二十点を通る一意な二次式](../../sections/walsh_thin_pencil.tex) と [二十点で二次主要部が退化する四次式](../../sections/walsh_thin_pencil_degenerate.tex) が定まる。
+[薄い二十点を通る一意な二次式](../../sections/walsh_thin_pencil.tex) と [二十点で二次主要部が退化する四次式](../../sections/walsh_thin_pencil_degenerate.tex) が定まる。[次数十の曲線](../../sections/walsh_thin_curve.tex) は [対称行列式](../../sections/walsh_thin_curve_symmetric.tex) の階数二以下の場所である。[二重被覆](../../sections/walsh_thin_curve_unique.tex) と [算術種数六の商](../../sections/walsh_thin_curve_genus.tex) が二十点から復元される。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 

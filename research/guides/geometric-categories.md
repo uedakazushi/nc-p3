@@ -4197,6 +4197,11 @@ PY
 [二つの接触三次式の積](../../sections/walsh_thin_pencil.tex) から、薄い二十点を通る唯一の二次式が得られる。この二次式の平方と中心の式は二十点で特異な四次式を全て張る。
 [二次主要部が退化する一員](../../sections/walsh_thin_pencil_degenerate.tex) が平方のほかにただ一つあり、その特異集合は二十点それぞれで滑らかな曲線になる。
 
+### 薄い二十点が定める種数六の曲線
+
+薄い二十点の射影配置から [次数十の既約曲線](../../sections/walsh_thin_curve.tex) を取り出す。二十点はこの曲線の二次切断である。
+[対称な四次行列式](../../sections/walsh_thin_curve_symmetric.tex) は [合同を除き一意](../../sections/walsh_thin_curve_unique.tex) であり、階数二の二次式の因子を順序付けると [算術種数十一の曲線と種数六の商](../../sections/walsh_thin_curve_genus.tex) を得る。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
