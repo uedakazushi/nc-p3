@@ -790,6 +790,10 @@ PY
 
 [一つの係数を動かす直線](../../sections/quantum_period_branch.tex) で母数 13 と −13 の判別式を見る。[消滅球面の周期と滑らかな部分に残る周期](../../sections/quantum_period_branch_cycle.tex) の比は通常二重点の近くで分岐する。この [射影周期の分岐を保つ平行移動](../../sections/quantum_period_branch_shift.tex) は恒等に限られる。
 
+### 偏極を忘れた周期を保つ有限被覆
+
+[三次元トーラスと分岐因子の全対称群](../../sections/quantum_period_group.tex) は四面の置換と一斉反転の位数 48 の群である。[有限被覆での分岐の引戻し](../../sections/quantum_period_group_cover.tex) が一致すれば、二つの写像はこの群で移る。[有理超越 Hodge 構造の非零写像](../../sections/quantum_period_group_hodge.tex) も解析的に非常に一般の点では同じ条件となる。Hodge 軌跡の代数性を使う強化は区別する。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
