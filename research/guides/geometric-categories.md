@@ -4308,6 +4308,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [判別式12、24、28、44、76、108の六因子](../../sections/walsh_clifford_lifts_divisors.tex) の和集合でWalshの印が一部失われる。
 初めの三因子は基点自由な対称表示にも影響する。個数は曲面との同定を保った印について数える。
 
+### 八基点と二組の三十六標数
+
+[印を保つ平面対合](../../sections/walsh_clifford_even.tex) は二移動を実現する。法二で決まる商の分岐四次の偶シータ標数に加え、[固定曲線の偶シータ標数](../../sections/walsh_clifford_even_pair.tex) を取る。
+[二つの標数の上の128候補](../../sections/walsh_clifford_even_marks.tex) は符号を忘れると64候補で、商の分岐曲線の二捩れが作用する。Picard数8なら全て適合し、固定曲線の標数がBrauer像を決める。特殊化で除くのは次数2で平方−26の因子類が表す印である。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
