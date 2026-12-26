@@ -612,6 +612,8 @@ PY
 
 [八十一枚の連結被覆](../../sections/central_line_lifts.tex) は種数十九である。種数七の接触曲線が滑らかで、二十七直線の群が全Weyl群か行列式一の部分群なら、[平行移動部分](../../sections/central_line_lifts_kernel.tex) が全て現れ、[一本の鉛筆の上でも各17496枚が連結](../../sections/central_line_lifts_group.tex) となる。
 
+[四周回を標準化](../../sections/central_cyclic_lifts.tex) すると第四成分に二次元が残る。[位数648の鉛筆](../../sections/central_cyclic_lifts_character.tex) で三捩れが回転に固定されると平行移動部分は位数27、他では729である。[固定点の引戻し](../../sections/central_cyclic_lifts_norm.tex) が指定する成分では [十一の連結成分](../../sections/central_cyclic_lifts_components.tex) に分かれる。残り二つでは各七つで、回転に固定されない三捩れなら各一つである。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。

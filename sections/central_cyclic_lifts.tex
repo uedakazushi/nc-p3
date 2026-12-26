@@ -1,0 +1,62 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{位数六百四十八の群と三捩れによる分解の違い}
+\label{sec:central-cyclic-lifts}
+
+定理\ref{thm:cubic-contact-tetrahedron}の $z^3+g_0(x,y)$ の場合を扱う。
+有限分岐は四つの $A_2$ で、$z$ の三乗根倍が
+切断 $D$ 上の位数三の自己同型 $u$ と直線の置換 $w$ を誘導する。
+$u$ は三点を固定し、$w$ は
+補題\ref{lem:cubic-contact-rotations}の $\mathcal U$ に入る。
+幾何的モノドロミー $G$ は $w$ の中心化群である。
+前節の $\Gamma$ と、六点を持ち上げた箙の被覆を計算する。
+
+\begin{lemma}[局所周回の四番目に残る二次元]\label{lem:central-cyclic-lifts}
+$F=\mathbb F_3$ とし、$P=\operatorname{Hom}(I,F)$、
+$M=\{c\in P:c(h)=0\}$ とする。
+有限の周回を適切に選び、直線の標識を合わせれば
+四つの巡回 $g_i$ は順に次の二根の鏡映の積に取れる。
+$e_{ijk}=e_i+e_j+e_k$ と略記する。
+\[
+\begin{array}{c|cc}
+ i&\alpha_i&\beta_i\\\hline
+ 1&e_3-e_1&e_3-e_2\\
+ 2&e_{345}-d&e_5-e_2\\
+ 3&e_{256}-d&e_6-e_1\\
+ 4&e_{346}-d&e_4-e_2
+\end{array}
+\]
+$\mathcal P_i$ を $g_i$ が固定する直線の類を殺す $M$ の部分空間とする。
+各 $\mathcal P_i$ は二次元である。
+各直線の上の三枚の原点を $P$ で替えると、
+八十一枚の局所周回は一意な $c\in\mathcal P_4$ を用い
+\[
+          (0,g_1),\quad(0,g_2),\quad(0,g_3),\quad(c,g_4)
+\]
+となる。ここで積は左作用の順で、$(b,g)$ は $(a,m)$ を
+$(ga,m+b(ga))$ に移す。
+\end{lemma}
+\begin{proof}
+表は \path{computations/verify_cubic_line_lifts.py} の
+\texttt{PAIRS} である。二十七直線の類に鏡映を作用させると、
+最初の三つで位数648の群を生成し、四つ目もこれに属する。
+積は $\mathcal U$ に入り、群内の $\mathcal U$ の中心元は二つで互いに逆である。
+従って補題\ref{lem:cubic-contact-rotations}の位数648の
+一つのHurwitz軌道をこれで代表できる。
+$\mathcal U$ が一つの共役類であることも用いた。
+
+補題\ref{lem:central-line-lifts}により、各周回の平行移動は
+$\mathcal P_i$ に入る。各 $g_i$ は三点の巡回に共役で、
+その場合に固定直線の類を消す条件は、他の三点と $d$ を消し、
+動く三点での値の和を零にすることである。
+従って次元は二である。原点の変更 $b\in P$ による各成分の差は
+$b-g_i b$ である。ただし $gb=b\circ g^{-1}$ とする。
+最初の三つについてこの写像の核は $G$ 不変な準同型であり、
+直線の推移性から全直線に一定値を取る。従って交点数 $h$ に
+比例する一次元だけである。
+よって六次元の像は最初の三つの直積全体であり、
+残る変更は四つ目にも作用しない。
+ここでは $r$ を替えてよいので $P$ 全体を使っている。
+\end{proof}
+\input{../sections/central_cyclic_lifts_character}
+\input{../sections/central_cyclic_lifts_norm}
+\input{../sections/central_cyclic_lifts_components}

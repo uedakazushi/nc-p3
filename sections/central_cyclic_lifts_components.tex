@@ -1,0 +1,47 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{theorem}[九頂点の箙の各成分の次数と種数]\label{thm:central-cyclic-lifts-components}
+位数648の場合、定理\ref{thm:central-marking-group}の
+各被覆を鉛筆に制限して滑らかに完備化すると、
+その連結成分は次表になる。最後の二列は
+有限の四周回の\emph{各々}と無限遠の周回の固定点数である。
+\[
+\begin{array}{c|r|r|r|rr}
+      &\text{個数}&\text{次数}&\text{種数}&\text{有限}&\text{無限遠}\\\hline
+ u^*\eta\ne\eta\ \ (\text{各 }r)&1&17496&11233&324&0\\\hline
+ u^*\eta=\eta,\ r=r_0&9&648&385&36&0\\
+                     &2&5832&3889&0&0\\\hline
+ u^*\eta=\eta,\ r\ne r_0\ \ (\text{各 }r)&6&1944&1225&54&0\\
+                     &1&5832&3889&0&0
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+最初の三周回を補題\ref{lem:central-cyclic-lifts}で規格化した
+標識の $h$ での値を $r_*$ とする。
+各枚は、互いに交わらない六直線の順序なしの組 $S$ と、
+その標識からの変更 $b\in P$ を同時移動で割った類の組である。
+実際、どの収縮でも $d$ と六点は $I$ の基底であり、
+順序の変更はその類を線型に移す。
+標識の $h$ での値は $r_*+b(h)$ である。
+従って一つの周回 $(c_i,g_i)$ の作用は
+\[
+                   (S,b)\longmapsto(g_i S,c_i+g_i b)
+\]
+となる。$c_i$ は最初の三つでは零で、最後だけ $c$ である。
+定理\ref{thm:central-cyclic-lifts-character}と前補題により
+$wc=c$ の場合は $r_*=r_0$ である。
+
+計算手順を記す。六本の組は例外曲線の組から単純鏡映で移して
+七十二個を得る。$P$ の各元は二十七直線での値の列にし、
+先頭の値を全項から引いて正規化する。
+同時移動が全直線での定数の加算なので、これで $3^6$ 列になる。
+上の四置換で組と列の対の軌道を取り、各軌道で各置換と四つの積の
+固定点を数えた結果が表である。
+\path{computations/verify_cubic_line_lifts.py} の
+\texttt{component\_table} がこれを行い、
+\path{tests/test_verify_cubic_line_lifts.py} では
+$c$ の非零八通り全てで表を照合する。
+五置換はそれぞれ三乗が恒等である。
+従って次数 $d$、五つの固定点数 $f_i$ に対する
+Hurwitzの公式は $g=1-d+\sum_i(d-f_i)/3$ となり、種数が従う。
+\end{proof}
