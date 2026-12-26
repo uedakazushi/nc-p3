@@ -4289,6 +4289,12 @@ PY
 この二つの階数で [Walshの切断に必要な非空性](../../sections/walsh_low_period.tex) が従う。
 任意階数の別証には従来の外部定理を残している。
 
+### 対称表示の基点が有限ならば
+
+[次数二で平方が負六の対](../../sections/walsh_clifford_octad.tex) が [階数一の射による被約基点](../../sections/walsh_clifford_octad_points.tex) と一致する。
+[安定束が存在し、対応する平面二次曲線がない印](../../sections/walsh_clifford_octad_inverse.tex) が有限基点の表示を分類する。
+[基点数ごとの既約な族](../../sections/walsh_clifford_octad_strata.tex) は零から六までと八点であり、八点のときはCayley八点配置である。反対階数六のAS点に対応するのは基点が空のときである。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
