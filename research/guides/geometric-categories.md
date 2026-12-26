@@ -847,6 +847,10 @@ PY
 
 [記号計算](../../computations/quantum_critical_elliptic.py) では三対の行列の積と判別式、Weierstrass 変換も確認する。残る八次式は法 7 で重根を持たない。法 11 には重根があり、同じ配置の還元とは扱えない。
 
+### 特異な種数23の模型の上で可除環から圏へ戻る
+
+無限遠の直線と通常二重点の例外曲線を回る六つの巻数から [全ての同種写像による判別因子の引戻しの既約性](../../sections/quantum_critical_cover.tex) が分かる。判別因子の非常に一般の点なら [有限指数の共通部分](../../sections/quantum_critical_cover_orbit.tex) で位数 48 の作用まで、[可除環の一方向の埋込み](../../sections/quantum_critical_cover_inverse.tex) で頂点の置換まで復元できる。同じ可除環を与える量子閉代表のうち、特異な K3 模型を与える圏は一類だけである。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。

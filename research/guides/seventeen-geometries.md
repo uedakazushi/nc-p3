@@ -276,6 +276,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [頂点の置換](../../sections/quantum_critical_quotient.tex) と [十八本の例外曲線の作用](../../sections/quantum_critical_quotient_elliptic.tex) を調べると [圏のモジュライの判別曲面](../../sections/quantum_critical_quotient_model.tex) は標準類の平方 21、幾何種数 7 の一般型になる。 [三つの対合](../../sections/quantum_critical_inversion.tex) を使って [二射影の交換まで許した商](../../sections/quantum_critical_inversion_field.tex) を求めると [楕円曲線の鉛筆](../../sections/quantum_critical_inversion_pencil.tex) が現れる。 [これは楕円 K3](../../sections/quantum_critical_elliptic.tex) で、[切断の高さ](../../sections/quantum_critical_elliptic_height.tex) の最小値 2/3 と [階数15の原始部分格子](../../sections/quantum_critical_elliptic_section.tex) を得る。
 
+[判別因子の全同種写像での既約性](../../sections/quantum_critical_cover.tex) から [非常に一般の判別点の復元](../../sections/quantum_critical_cover_orbit.tex) を得る。同じ可除環の上で [特異な K3 の圏は一つ](../../sections/quantum_critical_cover_inverse.tex) である。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断
