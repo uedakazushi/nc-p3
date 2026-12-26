@@ -187,6 +187,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [点と超平面の旗で四位置を結ぶ](../../sections/product_weak_fano_flags.tex) と、得られた弱 Fano 四十四次元多様体の [全同型](../../sections/product_weak_fano_flags_recovery.tex) が圏同値関手を自然同型と標準の四移動で割ったものになる。[全微小変形](../../sections/product_weak_fano_linked.tex) は四つの線型系を動かして得られる。[一つの束の第一コホモロジー](../../sections/product_weak_fano_jump.tex) の跳びと開条件で [十七成分と交叉を局所閉部分として復元](../../sections/product_weak_fano_jump_stack.tex) する。
 
+[四つの三次行列式](../../sections/product_weak_fano_cubics.tex) の完全交叉が反標準模型となり、[各辺の核を選ぶ 16 通りの小解消](../../sections/product_weak_fano_cubics_models.tex) を持つ。
+
 ### K3 自己同型と十節点への特殊化
 
 [三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。
