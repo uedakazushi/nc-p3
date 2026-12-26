@@ -2456,6 +2456,10 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [拡張の四本の列](../../sections/product_weak_fano_seventeen_deformations.tex) が延びると、隣接の小行列式は非被約な底でも消える。
 [十七次元多様体の変形](../../sections/product_weak_fano_seventeen_deformations_stack.tex) からは二つの射影束、第二の安定束、四本の拡張を順に復元できる。起点付きの射影枠の商は、滑らかで固有な局所射影的十七次元多様体の開部分を与える。偏極や部分圏を変形データに加えずに全ての交叉と無限小変形を保存する。
 
+### 三種類の変形を一緒に扱う
+
+[四項の自己準同型環](../../sections/product_weak_fano_seventeen_algebra.tex) は、Artin 局所環上の十七次元多様体の変形を、有限自由な結合代数の変形と結ぶ。代数に次数や冪等元は指定しない。射では内自己同型を除く。アーベル圏では剰余圏に起点を取り、Tor の消去条件を用いる。三つの群oidは同値であり、多様体のベクトル場と一次変形は、代数の一次と二次の Hochschild コホモロジーにそれぞれ一致する。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
