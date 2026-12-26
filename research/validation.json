@@ -1,32 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3342,
+  "mathematical_version": 3343,
   "organization_revision": 7,
-  "scope": "量子K3判別因子の滑らかな部分の基本群はトーラスの基本群に全射。非常に一般の判別点の可除環を持つ量子閉代表で特異なK3を与える圏は一つ。",
+  "scope": "量子判別曲面の二射影の交換による商で三本の共線な切断を構成。高さと最短切断の一意性から階数17で判別式128の原始格子を得る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "量子K3判別因子の滑らかな部分の基本群はトーラスの基本群に全射。非常に一般の判別点の可除環を持つ量子閉代表で特異なK3を与える圏は一つ。",
+    "note": "量子判別曲面の二射影の交換による商で三本の共線な切断を構成。高さと最短切断の一意性から階数17で判別式128の原始格子を得る。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/quantum_critical_cover.tex:lem:quantum-critical-cover",
-      "sections/quantum_critical_cover_orbit.tex:prop:quantum-critical-cover-orbit",
-      "sections/quantum_critical_cover_inverse.tex:thm:quantum-critical-cover-inverse"
+      "sections/quantum_critical_sections.tex:prop:quantum-critical-sections",
+      "sections/quantum_critical_sections_minimal.tex:lem:quantum-critical-sections-minimal",
+      "sections/quantum_critical_sections_lattice.tex:prop:quantum-critical-sections-lattice"
     ],
-    "checked": "各直線と一辺の消える通常二重点の巻数、同種写像の連結な引戻し、可算個の閉部分の除外、同じ一般点を与える相手の全称を点検した。",
-    "limits": "順序付きトーラスの判別因子の可算個の真閉部分を除く複素点。相手は全ての量子閉代表。独立監査なし。"
+    "checked": "三次式のノルム、切断の成分、共役による直交、最短切断の次数制約、飽和と逆行列を点検した。",
+    "limits": "二射影の交換を許した量子判別曲面の商に現れる楕円K3。原始性を含む下限。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Normal crossings meridians on the smooth locus of the ordered critical surface, the kernel of the face character covering comparison and the determinant orientation. No independent audit."
+      "Weierstrass cubic of the projection exchange quotient, multiplicative fiber resolution and the section height pairing. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of quantum_critical_cover, quantum_critical_cover_orbit, quantum_critical_cover_inverse.",
+    "scope": "Plan and integrated sectional checks of quantum_critical_sections, quantum_critical_sections_minimal, quantum_critical_sections_lattice.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3313 (c9ea2c1b4), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7807 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8716,
-    "current_description": "既存8713件と証明資産を保持。主稿に双有理類の上の唯一の特異K3模型を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8719,
+    "current_description": "既存8716件と証明資産を保持。主稿に二射影の交換の商の三切断と判別形式を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11871,
-      "edges": 36080,
+      "nodes": 11874,
+      "edges": 36088,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:quantum-critical-cover",
-        "prop:quantum-critical-cover-orbit",
-        "thm:quantum-critical-cover-inverse"
+        "prop:quantum-critical-sections",
+        "lem:quantum-critical-sections-minimal",
+        "prop:quantum-critical-sections-lattice"
       ],
       "sizes": [
-        2477,
-        2483,
-        2488
+        2487,
+        2487,
+        2489
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,27 +2988,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3342,
+    "version": 3343,
     "results": [
       {
-        "command": "sections/quantum_critical_cover*.tex",
+        "command": "python3 computations/quantum_critical_sections.py and tests/test_quantum_critical_sections.py",
         "result": "PASS",
-        "scope": "Checked the six integral winding directions using the exceptional divisors over nodes, connectedness after every power cover, elimination of all exceptional partners and recovery by a positive orientation. No independent audit."
+        "scope": "Verified the norm factorization over the three cube roots, values at the three reducible fibers, the projected height matrix, determinant, Smith factors and inverse Gram entries."
+      },
+      {
+        "command": "sections/quantum_critical_sections*.tex",
+        "result": "PASS",
+        "scope": "Checked collinearity, orthogonality using the field of definition, the degree obstruction for shortest sections, two saturation and the discriminant form. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 2477, 2483, 2488 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 2487, 2487, 2489 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 8-page integrated sections with 14 external labels and 7-page extract with 11 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 8-page integrated sections with 14 external labels and 7-page extract with 3 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
         "result": "PASS",
-        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. Proof only, no numerical test relied upon. No independent audit."
+        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 4 targeted tests. No independent audit."
       }
     ]
   },

@@ -851,6 +851,23 @@ PY
 
 無限遠の直線と通常二重点の例外曲線を回る六つの巻数から [全ての同種写像による判別因子の引戻しの既約性](../../sections/quantum_critical_cover.tex) が分かる。判別因子の非常に一般の点なら [有限指数の共通部分](../../sections/quantum_critical_cover_orbit.tex) で位数 48 の作用まで、[可除環の一方向の埋込み](../../sections/quantum_critical_cover_inverse.tex) で頂点の置換まで復元できる。同じ可除環を与える量子閉代表のうち、特異な K3 模型を与える圏は一類だけである。
 
+### 共線な三切断と原始格子
+
+[三本の切断](../../sections/quantum_critical_sections.tex) は一直線上にあり、和は零になる。二本と既知の最短切断を合わせた高さの行列式は 32/9 である。[最短切断が符号を除き一つ](../../sections/quantum_critical_sections_minimal.tex) であることから [階数 17 の原始格子](../../sections/quantum_critical_sections_lattice.tex) を得る。
+
+```sh
+python3 computations/quantum_critical_sections.py
+python3 -m unittest discover -s tests -p test_quantum_critical_sections.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_critical_sections import gram
+m = gram()
+i = [2, 15, 16]
+print(m.det(), 8*m.inv().extract(i, i))
+PY
+```
+
+[計算](../../computations/quantum_critical_sections.py) は直線の方程式を代入した三次式を三乗根に関するノルムと比較する。判別群の生成元は I₂ の非恒等成分と新しい二本の切断の双対基底で、位数は順に 8, 4, 4 である。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
