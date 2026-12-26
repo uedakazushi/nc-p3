@@ -7297,6 +7297,10 @@ PY
 
 同じ三次と割線で合流する七点は[五本の接線](../../sections/plane_node_sixty.tex) から戻る。[四十八選択は共線三接点と一つの指定](../../sections/plane_node_sixty_line.tex) に対応し、[十二と四十八の共通モノドロミーは射影F4](../../sections/plane_node_sixty_group.tex) である。
 
+[節点三次と割線での根の並び方](../../sections/plane_node_nodal.tex) と[非共線三接点](../../sections/plane_node_nodal_tangent.tex) により、[三十一の全選択と合流した七点の逆構成](../../sections/plane_node_nodal_all.tex) を得た。
+
+[零の指数差での平方完成](../../sections/plane_node_wall.tex) により、[一つの短根超平面から七選択](../../sections/plane_node_wall_seven.tex) が戻る。[全三十一のモノドロミーは対称群S4](../../sections/plane_node_wall_monodromy.tex) である。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
