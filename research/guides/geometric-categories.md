@@ -3844,6 +3844,10 @@ PY
 
 [平面六点の格子](../../sections/reflection_secant_lattice.tex) の判別式は三で、八点の根格子からの射影で双対格子全体を得る。[周期の持上げ](../../sections/reflection_secant_lattice_period.tex) は全等長群で比較する。[共面な四点の不等式](../../sections/reflection_secant_lattice_walls.tex) は同値からでも最小の持上げからでも得られる。
 
+### 割線上の二点の同時移動
+
+[割線が固定部分となる場合の積](../../sections/reflection_secant_exchange.tex) は、ねじれ三次上での二次式が貼合せの長さ二の因子に沿って消えることから決まる。[逆向きの評価](../../sections/reflection_secant_exchange_heart.tex) を含めて心を保つ。[移動量](../../sections/reflection_secant_exchange_direction.tex) は多重次数の直交補では見えなくても全格子では非零になり得る。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
