@@ -822,6 +822,10 @@ PY
 
 [特殊直交群の不変テンソル](../../sections/quantum_hodge_cycles.tex) を各因子で使えば、解析的に非常に一般の双有理類で、[各曲面十個までの積の有理 Hodge 類](../../sections/quantum_hodge_cycles_product.tex) は境界と対角線で生成される。異なる圏の個数には上限を課さない。[十一個で加わる最高外積](../../sections/quantum_hodge_cycles_det.tex) の代数性が任意の重複への延長に必要十分である。
 
+### 圏のモジュライでの判別因子の標準模型
+
+[頂点の置換と標準束](../../sections/quantum_critical_quotient.tex) の作用を [例外楕円曲線の上](../../sections/quantum_critical_quotient_elliptic.tex) まで調べる。四面の順序を忘れた [圏のモジュライの判別曲面](../../sections/quantum_critical_quotient_model.tex) は一般型で、標準類の平方 21、幾何種数 7、不正則数 0 となる。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。

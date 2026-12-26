@@ -274,6 +274,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 母数を 13 に固定し、[全空間のトーラス部分](../../sections/quantum_fixed_picard.tex) と [二重曲線の近くの小トーラス](../../sections/quantum_fixed_picard_boundary.tex) から [十四本による一般 Picard 群の生成](../../sections/quantum_fixed_picard_lattice.tex) を整数係数で得る。 [消滅球面の張る空間](../../sections/quantum_fixed_monodromy.tex) と [根の連結性](../../sections/quantum_fixed_monodromy_roots.tex) から [モノドロミーの閉包](../../sections/quantum_fixed_monodromy_group.tex) は直交群全体となる。 [同時モノドロミー](../../sections/quantum_joint_period.tex) と [Hodge 群](../../sections/quantum_joint_period_circle.tex) は [一つの双有理類での有限個の選択](../../sections/quantum_joint_period_inverse.tex) で独立に動く。 [直交群の不変量](../../sections/quantum_hodge_cycles.tex) により [各曲面十個までの積の有理 Hodge 予想](../../sections/quantum_hodge_cycles_product.tex) が従う。[十一個では最高外積](../../sections/quantum_hodge_cycles_det.tex) が加わる。
 
+[頂点の置換](../../sections/quantum_critical_quotient.tex) と [十八本の例外曲線の作用](../../sections/quantum_critical_quotient_elliptic.tex) を調べると [圏のモジュライの判別曲面](../../sections/quantum_critical_quotient_model.tex) は標準類の平方 21、幾何種数 7 の一般型になる。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断
