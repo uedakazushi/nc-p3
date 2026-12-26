@@ -614,6 +614,8 @@ PY
 
 [四周回を標準化](../../sections/central_cyclic_lifts.tex) すると第四成分に二次元が残る。[位数648の鉛筆](../../sections/central_cyclic_lifts_character.tex) で三捩れが回転に固定されると平行移動部分は位数27、他では729である。[固定点の引戻し](../../sections/central_cyclic_lifts_norm.tex) が指定する成分では [十一の連結成分](../../sections/central_cyclic_lifts_components.tex) に分かれる。残り二つでは各七つで、回転に固定されない三捩れなら各一つである。
 
+[分岐因子の三捩れ対称性の排除](../../sections/central_nineteen.tex) により、[種数十九の抽象曲線](../../sections/central_nineteen_quotient.tex) から二重被覆と三重被覆が同時に戻る。[偏極と微分を添える](../../sections/central_nineteen_classes.tex) と三捩れの部分群を選んだ圏を分類できる。[八十一枚の写像](../../sections/central_nineteen_map.tex) を残せば、全ての点で分岐する唯一のファイバーから偏極も戻る。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
