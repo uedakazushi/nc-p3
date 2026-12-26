@@ -3769,6 +3769,11 @@ PY
 [二つの推移群の固定点](../../sections/reflection_octad_all_infinite.tex) を使うと、無限位数での移動は曲線を保つ根方向に限られる。
 [非可算部分からの一意性](../../sections/reflection_octad_all_unique.tex) は、四点の鏡映でこの方向のずれを消して得られる。鉛筆の分解、節点と尖点も許す。
 
+### 滑らかな反転で全ての被約商を共有する圏の個数
+
+[四点二組の小さい位数の例](../../sections/reflection_octad_maximum.tex) では、二つの対合の全固定点が分岐値になる四枚被覆を使う。
+[変動の階数と束の差の位数ごとの最大数](../../sections/reflection_octad_maximum_table.tex) は全て達成できる。位数が無限なら一類、二なら最大四類、奇数なら三類、四以上の偶数なら八類である。最後の八類は変動が一次元の場合に限られる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
