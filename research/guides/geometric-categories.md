@@ -1415,6 +1415,12 @@ for n in range(3):
 PY
 ```
 
+### 商直線の標点も種数三曲線に組み込む
+
+[分岐八次の曲線](../../sections/negative_octic.tex) から、重根や三重根も含め楕円域全体を復元できる。滑らかなときの像は[超楕円モジュライの既約な因子](../../sections/negative_octic_divisor.tex) で、[一般の六圏の置換群](../../sections/negative_octic_six.tex) は正六角形の対称群である。
+
+[一つの奇シータ標数の Prym](../../sections/negative_octic_prym.tex) で[二つの相補的な楕円部分](../../sections/negative_octic_prym_elliptic.tex) を探す。[因子への所属](../../sections/negative_octic_prym_character.tex) が判定でき、[二つの非有効偶標数を加える](../../sections/negative_octic_prym_theta.tex) と圏まで戻る。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
