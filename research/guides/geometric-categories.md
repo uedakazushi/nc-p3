@@ -3890,6 +3890,10 @@ PY
 
 [吹上げ上の線型系](../../sections/reflection_prym_volume.tex) の自己交点数と [四元群の跡](../../sections/reflection_prym_volume_trace.tex) から [一般型の三次元多様体](../../sections/reflection_prym_volume_forms.tex) を得る。楕円因子の原始類を固定し、十点は相異なるとする。滑らかな射影モデルの標準体積は 90、幾何種数は 14 で一次と二次の正則形式はない。
 
+### 圏を区別する二重標準形式
+
+[標準写像](../../sections/reflection_prym_canonical.tex) は相対位置を復元し、六点の持上げの偶奇だけを忘れる。[像を直交三直線で有理化](../../sections/reflection_prym_canonical_rational.tex) できる。[二重標準形式](../../sections/reflection_prym_canonical_double.tex) なら十点が全て異なる範囲で圏を完全に区別する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
