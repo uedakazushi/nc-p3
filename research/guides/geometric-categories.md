@@ -4398,6 +4398,10 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 滑らかな平面四次と偶シータ標数の上の四乗根を動かす。[不適合な根](../../sections/walsh_cubic_smoothing.tex) は、接触三次が特異で [全節点を避ける場合](../../sections/walsh_cubic_smoothing_free.tex) に限る。
 [判別式の引戻し](../../sections/walsh_cubic_smoothing_contact.tex) の台は正規交叉で、適合する場合は枝ごとの重複度が四、不適合なら一である。[局所形](../../sections/walsh_cubic_smoothing_spin.tex) から根の空間の既約性と一般の平面四次での全2304根の適合性が従う。[圏の特殊化](../../sections/walsh_cubic_smoothing_categories.tex) は四束と隣接の射の積を同時に動かし、射影枠を取った窓の閉包で確認する。
 
+### 二つの三重被覆の分岐
+
+[一か所で全分岐する三重被覆](../../sections/walsh_cubic_ramification.tex) は、位数四の点付きの楕円曲線ごとに三例ある。対称群のGalois閉包から得るエタール二重被覆で添字付けられる。[相補被覆とPrymの方程式](../../sections/walsh_cubic_ramification_formula.tex) を使うと [両方が全分岐する場合](../../sections/walsh_cubic_ramification_moduli.tex) は位数四の自己同型を持つ楕円曲線での一例に限る。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
