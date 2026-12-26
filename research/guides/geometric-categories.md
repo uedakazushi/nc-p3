@@ -2507,6 +2507,10 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [第一無限小近傍](../../sections/product_weak_fano_segre_neighbourhood.tex) の拡張類は四次元のコホモロジー空間の恒等写像であり、同型は二束の積の射影同型に一致する。二束が異なればこれで収縮先の同型も戻る。
 [第二近傍での一意延長](../../sections/product_weak_fano_segre_neighbourhood_second.tex) では二次式から Segre 像の二方向を復元する。全ての高次近傍と形式完備化でも同じ結論である。二束が一致するときは第一近傍だけでは余分な自己同型が残る。
 
+### 向かい合う二位置を結ぶ線型系
+
+収縮先の特異部分で [直線束 M−2h の切断](../../sections/product_weak_fano_segre_opposite.tex) を制限すると、反対切断の核が与える双一次式になる。零次と一次のコホモロジーはともに 16 から反対階数を引いた次元で、相対直像複体が階数条件の小行列式も復元する。[二偏極と反標準束](../../sections/product_weak_fano_segre_opposite_linear.tex) では、反対階数 12 の滑らかな完全交叉の場合の K3 条件を記した。十七次元の両解消と収縮先の反標準束は nef でない。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
