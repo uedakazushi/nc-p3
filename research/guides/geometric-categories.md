@@ -624,6 +624,8 @@ PY
 
 [標準曲線の割線](../../sections/central_prym_dominance.tex) を使うと、第二対称積の有限エタール被覆からの射も [楕円曲線の射の引戻し](../../sections/central_prym_dominance_base.tex) に帰着する。[全支配射をノルムで表示](../../sections/central_prym_dominance_maps.tex) でき、[次数九と三の射は一意](../../sections/central_prym_dominance_nine.tex) になる。終域の同型を許す。
 
+[三捩れの全体で二因子を貼り合わせる](../../sections/central_prym_gluing.tex) と十八次元の偏極Prymになる。十二次元因子の [符号数が十二ずつの偶ユニモジュラー格子](../../sections/central_prym_gluing_lattice.tex) と [被覆変換群](../../sections/central_prym_gluing_group.tex) は偏極から決まる。格子の形式は全体の符号を除く。[貼合せの逆構成](../../sections/central_prym_gluing_inverse.tex) は次数三十六の曲線を使う。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
