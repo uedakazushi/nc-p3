@@ -2177,6 +2177,13 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [射影的な全解消](../../sections/product_weak_fano_partners_all.tex) は各因子で独立に左右を選んだ積である。
 最初から積を仮定する必要はない。可換な位置での負の係数は固定因子を与え、零の係数は特異な模型を残すため除かれる。
 
+### 全十七成分の導来同値先の個数
+
+[全点の計数](../../sections/product_weak_fano_count.tex) は起点の巡回と転置の作用を用いる。
+[一般点の表](../../sections/product_weak_fano_count_general.tex) では七成分で 1、九成分で 5、Walsh で 16 となる。
+この個数には自分自身と非許容な積を含める。
+Walsh の一般点で許容される二つの積は導来同値だが、対応する二つの元の圏は有界導来同値でも区別される。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
