@@ -740,6 +740,10 @@ PY
 
 滑らかな場合で中心の一変数の零の付値を固定する。[四分岐点を二対に分けた直線](../../sections/bell_residue_symmetry.tex) の自己同型は [可除代数から全て実現](../../sections/bell_residue_symmetry_lift.tex) する。[アーベル圏から来る作用](../../sections/bell_residue_symmetry_abelian.tex) の像は二元群であり、通常は指数二、調和な場合は指数四となる。
 
+### 片側反転の可除代数と四元群
+
+[有理直線の二対合と量子関係](../../sections/bell_mixed_field.tex) を使い、[先頭項による付値と中心](../../sections/bell_mixed_field_center.tex) を記述する。二つの対合には共通固定点がないので [可除代数の埋込み](../../sections/bell_mixed_field_norm.tex) は係数の体で剰余を保ち、二つの指数ベクトルの行列式は奇数になる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
