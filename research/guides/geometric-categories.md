@@ -3828,6 +3828,10 @@ PY
 
 [二つの四重被覆](../../sections/reflection_conic_hurwitz.tex) の分岐値が合計十二個なら、順序付き被覆は種数1153になる。[四点の比を保つ倍率](../../sections/reflection_conic_hurwitz_ratio.tex) で [周期曲線の種数](../../sections/reflection_conic_hurwitz_general.tex) を決める。種数が下がっても [トーラスの平行移動による対称性](../../sections/reflection_conic_hurwitz_translation.tex) は自明である。
 
+### 十二の単純分岐と二組の混合の排除
+
+[一つの鏡映の固定点数](../../sections/reflection_conic_mirror.tex) は 288、144、96 のいずれかで、128 の倍数にならない。[相手の順序付き被覆](../../sections/reflection_conic_mirror_compare.tex) は群の指数が高々二になる。[全ての候補](../../sections/reflection_conic_mirror_twist.tex) は二束の同時二捩れと双曲線の鉛筆の交換から得る。相手側に単純分岐の仮定は要らない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
