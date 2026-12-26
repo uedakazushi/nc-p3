@@ -1000,6 +1000,8 @@ PY
 
 [非固定の変曲点から作る三生成環](../../sections/elliptic_nine.tex) の [第三 Veronese の中心](../../sections/elliptic_nine_center.tex) 上で、[三次の同種写像](../../sections/elliptic_nine_cubic.tex) が両方の圏に現れる。正規元の計算は `python3 computations/verify_elliptic_nine.py` で再現できる。
 
+[跡の行列式](../../sections/elliptic_nine_order.tex) は三次式の六乗で、[分岐に沿う留数](../../sections/elliptic_nine_order_local.tex) が同種写像を表す。[直線の完備化](../../sections/elliptic_nine_order_places.tex) を使うと [次数零の類](../../sections/elliptic_nine_order_symbol.tex) は孤立split側の二段目の類と位数三の作用込みで一致する。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
