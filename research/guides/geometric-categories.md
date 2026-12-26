@@ -2397,6 +2397,11 @@ PY
 [二つの線束の乗法](../../sections/product_weak_fano_linked.tex) の核が点と超平面の旗を復元し、四つの射影束が族の中で戻る。
 [評価核の剛性](../../sections/product_weak_fano_linked_kernel.tex) から、四つの線型系を動かせば全変形が得られる。基点自由性だけを課した開スタックは滑らかで次元 180 である。
 
+### コホモロジーによる圏の位置の検出
+
+[階数 39 の評価核](../../sections/product_weak_fano_jump.tex) を四つの点の超平面束の和で捻る。両側の支持条件のもとで第一コホモロジーは高々一次元であり、非零ならその双対直線が四系を同時に復元する。
+[局所閉埋込み](../../sections/product_weak_fano_jump_stack.tex) は最大小行列式のスキーム構造を使う。四辺全て有限なら AS 開条件も課す。Artin 変形では第一コホモロジーが自由な階数 1 となる条件を使う。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
