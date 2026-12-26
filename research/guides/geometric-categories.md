@@ -3752,6 +3752,12 @@ PY
 [先に使う二次写像の一意性](../../sections/reflection_frame_involutions.tex) は、四次写像の被覆変換群に対する二捩れ点の共役作用を調べて得る。
 [全ての被約商が一致する四類](../../sections/reflection_frame_involutions_example.tex) は、楕円曲線を四点で分岐する二重被覆で作り、同じ二次写像の後に使う二つの対合の固定点を全て分岐値に入れる。
 
+### 三対性の枠を替えるための条件
+
+変動の階数 4 なら [同時反転](../../sections/reflection_frame_central.tex) がモノドロミーに必ず入る。
+[同じ鉛筆に戻る平行移動](../../sections/reflection_frame_central_translations.tex) は、成分の差が一つの巡回群の中なら同時二捩れ移動だけである。
+これらを使い、[異なる枠の照合](../../sections/reflection_frame_central_triality.tex) では束を表す点 ℓ 自身が奇数位数であることを示す。差の η が奇数位数という条件だけでは足りない。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
