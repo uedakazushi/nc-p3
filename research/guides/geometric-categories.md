@@ -2407,6 +2407,11 @@ PY
 [三次行列式の零点](../../sections/product_weak_fano_cubics.tex) は各辺で二つの超平面への制限を取って作る。階数が 1 以下と 0 の所を二平面への制限で評価する。
 [反標準模型](../../sections/product_weak_fano_cubics_models.tex) は端末特異点を持つ Fano 完全交叉である。四辺それぞれで選ぶ核を入れ替えて得る 16 通りの解消は可換点も含めて小さく、一辺ずつフロップで移れる。
 
+### フロップの同値核と滑らかな同値先
+
+[一辺のフロップ](../../sections/product_weak_fano_edges.tex) はグラフの閉包の構造層を核とする導来同値を与える。階数が落ちる所にも余分な成分はない。
+[十六の解消が全て](../../sections/product_weak_fano_edges_all.tex) であることは、相対豊富な束を各辺の点の超平面束で表し、相対 Proj を取ることによる。反標準模型への射を保ったときの個数である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
