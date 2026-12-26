@@ -640,6 +640,8 @@ PY
 
 [特異な二重被覆の一般化Prym](../../sections/central_prym_singular.tex) は、ノルムが自明な階数一捩れなし層の [安定化群の順序](../../sections/central_prym_singular_stabilizer.tex) から各特異点の因子を分けられる。[節点と尖点の拡大類](../../sections/central_prym_singular_extension.tex) で位置が戻り、[偏極と安定化群による復元](../../sections/central_prym_singular_torelli.tex) は正規化が六点以上で分岐すれば重複度を問わない。
 
+[正規化に分岐が残るとき](../../sections/central_prym_flex.tex) は九枚の被覆に引き戻す。[二つの完全線型系の変曲点](../../sections/central_prym_flex_augmentation.tex) を使う補助二重被覆なら、[滑らかな底の全域](../../sections/central_prym_flex_category.tex) で二偏極、偶数重の分岐と零切断を含めて圏を区別できる。補助Prymの次元は三十三と二十七である。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
