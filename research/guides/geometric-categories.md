@@ -3922,6 +3922,10 @@ PY
 
 整な四次で二束の差が無限位数なら、[推移群による平均](../../sections/reflection_surface_sets.tex) で周期の核が制限される。可算個の例外を除くと [境界外の曲線](../../sections/reflection_surface_sets_curve.tex) は滑らかな場合で一本、特異な場合で零本である。[印も母数もない有理曲面の集合](../../sections/reflection_surface_sets_inverse.tex) の任意の非可算部分から三次元のアーベル圏とその有界導来圏が復元できる。
 
+### 反転の鉛筆が持つ対称性と曲面の数
+
+滑らかな四次で差が非捩れのとき、[ファイバー上の置換と反転](../../sections/reflection_surface_deck.tex) が周期の安定化群を与える。可算個の例外を除いて [一つの商から得る曲面の数](../../sections/reflection_surface_deck_action.tex) は八、四、二であり、[三つとも同じ二束で実現](../../sections/reflection_surface_deck_examples.tex) できる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
