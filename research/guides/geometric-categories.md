@@ -2275,6 +2275,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [中間 Jacobi 多様体と Chow 群](../../sections/product_weak_fano_jacobian.tex) は滑らかな五次元空間で計算できる。
 [平面の法束と超過交叉](../../sections/product_weak_fano_jacobian_proof.tex) による分解は整数係数で任意の滑らかな射影多様体との直積にも保たれる。五次の原始部分は曲線の一次の Tate 捻りであり、余次元三のホモロジー的に自明な部分は Abel–Jacobi 写像で中間 Jacobi 多様体に同型となる。
 
+### 主偏極に加える余次元三のサイクル
+
+[平面ファイバーの族による三次式](../../sections/product_weak_fano_cycle.tex) は整コホモロジーで消え、Chow 群では Abel–Jacobi 像が二つの偏極の差になる。非可換点で滑らかな場合には二倍しても零にならない。
+[標識を付けた中間 Jacobi 多様体](../../sections/product_weak_fano_cycle_torelli.tex) はテータ因子とこの点から一辺を向きを除いて復元する。さらに平面ファイバーの Abel 像の平行移動類を残せば向きも戻る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

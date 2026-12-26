@@ -1,31 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3190,
+  "mathematical_version": 3191,
   "organization_revision": 7,
-  "scope": "滑らかな五次元空間でChow群の整係数の分解と五次Hodge構造の曲線への同定を得た。中間Jacobi多様体は種数二十一の曲線のJacobi多様体に主偏極込みで同型。",
+  "scope": "平面ファイバーの族が与える余次元三サイクルのAbel–Jacobi像は二偏極の差である。テータ因子とこの点で向きを除いた一辺が戻り、Abel曲線の平行移動類で向きも戻る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "滑らかな五次元空間でChow群の整係数の分解と五次Hodge構造の曲線への同定を得た。中間Jacobi多様体は種数二十一の曲線のJacobi多様体に主偏極込みで同型。",
+    "note": "平面ファイバーの族が与える余次元三サイクルのAbel–Jacobi像は二偏極の差である。テータ因子とこの点で向きを除いた一辺が戻り、Abel曲線の平行移動類で向きも戻る。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/product_weak_fano_jacobian.tex:lem:product-weak-fano-jacobian-normal",
-      "sections/product_weak_fano_jacobian.tex:thm:product-weak-fano-jacobian"
+      "sections/product_weak_fano_cycle.tex:thm:product-weak-fano-cycle",
+      "sections/product_weak_fano_cycle.tex:prop:product-weak-fano-cycle-ring",
+      "sections/product_weak_fano_cycle_torelli.tex:thm:product-weak-fano-cycle-torelli"
     ],
-    "checked": "超過直線束、法束の第二Chern数、局所化による全射、三つの逆対応、積と対角による整係数の同型および偏極の符号を点検。",
-    "limits": "滑らかな五次元の場合。一般一次変形方向に対応する滑らかな因子も含む。独立監査なし。"
+    "checked": "超過交叉公式による符号、項別のChern類、平面への制限の係数、テータ因子の対称性と強Torelliの符号を点検。",
+    "limits": "五次元空間が滑らかな場合の起点付き分類。テータ因子そのものと主偏極の類を区別する。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Excess intersection, projective bundle and localization formulas, the self intersection formula, action of integral correspondences on Hodge structures and Abel-Jacobi functoriality. No independent audit."
+      "Excess intersection, the projective bundle formula, degeneracy class, Abel maps, Riemann-Roch and strong Torelli for curves. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -627,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of product_weak_fano_jacobian, product_weak_fano_jacobian_proof.",
+    "scope": "Plan and integrated sectional checks of product_weak_fano_cycle, product_weak_fano_cycle_torelli.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3167 (76f6c921), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7573 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8295,
-    "current_description": "既存8293件と証明資産を保持。主稿に五次元空間の整Chow分解と中間Jacobi多様体を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8298,
+    "current_description": "既存8295件と証明資産を保持。主稿に三次式のAbel–Jacobi像と標識付きTorelliを追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2884,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11450,
-      "edges": 34809,
+      "nodes": 11453,
+      "edges": 34817,
       "sizes": [
         912,
         1274,
@@ -2919,12 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:product-weak-fano-jacobian-normal",
-        "thm:product-weak-fano-jacobian"
+        "thm:product-weak-fano-cycle",
+        "prop:product-weak-fano-cycle-ring",
+        "thm:product-weak-fano-cycle-torelli"
       ],
       "sizes": [
-        2331,
-        2332
+        2336,
+        2337,
+        2337
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2985,22 +2988,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3190,
+    "version": 3191,
     "results": [
       {
-        "command": "sections/product_weak_fano_jacobian*.tex",
+        "command": "sections/product_weak_fano_cycle*.tex",
         "result": "PASS",
-        "scope": "Checked the plane normal bundle, excess sign, integral inverse operators, functoriality under products and the cup product pairing in degree five. No independent audit."
+        "scope": "Checked the excess formula with sign, Chern and intersection coefficients, the intrinsic nef generators, symmetry and stabilizer of the theta divisor, and reconstruction with and without the Abel curve. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 2 additional closures of sizes 2331, 2332 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 2336, 2337, 2337 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 12 external labels and 7-page extract with 1 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 10-page integrated sections with 7 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
