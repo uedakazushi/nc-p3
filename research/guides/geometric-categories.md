@@ -2235,6 +2235,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [許容条件と逆構成](../../sections/product_weak_fano_unmarked.tex) では一つの巡回に現れる相異なる直線空間を一回ずつ取る。その非交和が全十七成分の圏を分類し、連結成分数が最小周期になる。可換点では六次元の射影平面束が現れる。
 [Grassmann 多様体上の直像](../../sections/product_weak_fano_unmarked_sheaf.tex) は非可換点で一般階数二であり、負の Plücker 束による一次拡大は全て分裂する。
 
+### 可換点へ近付くときの平坦極限
+
+[収縮直線の Hilbert スキームへのグラフ閉包](../../sections/product_weak_fano_blowup.tex) は、二枠で動かした可換部分に沿うブローアップになる。可換点の上には射影 44 空間が現れ、一次変形の方向に対応する因子が平坦極限になる。
+[AS 族への制限](../../sections/product_weak_fano_blowup_graph.tex) では引戻しイデアルを用いる。接触次数が高くても最初の非零法方向で決まる。全方向の AS 族への積分可能性は仮定しない。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
