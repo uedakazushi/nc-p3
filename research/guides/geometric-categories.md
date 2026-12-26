@@ -1425,6 +1425,10 @@ PY
 
 [五つの楕円曲線](../../sections/negative_humbert_glue.tex) を[十個の二捩れの関係](../../sections/negative_humbert_glue_kernel.tex) で貼ると Humbert 曲線の主偏極 Jacobi 多様体となる。[二因子は種数三の Prym、三因子は六圏の楕円四次](../../sections/negative_humbert_glue_prym.tex) に対応する。
 
+[十個の有効な偶シータ標数](../../sections/negative_theta.tex) の差と、[同種写像の核の四因子に支えを持つ元](../../sections/negative_theta_kernel.tex) から七次の十五の指定を得る。
+
+[不変な三十一の被覆](../../sections/negative_lifts.tex) のうち [交換子のグラフが四角形](../../sections/negative_lifts_cycle.tex) になるものが、[七次の圏を与える](../../sections/negative_lifts_septic.tex)。曲線と二捩れだけを使うには、有効な偶シータ標数の差として二度現れることを課す。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
