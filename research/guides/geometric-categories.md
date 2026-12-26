@@ -3823,6 +3823,12 @@ PY
 
 [被約八点の全五型](../../sections/octad_all.tex) は有限大域次元の商を尽くす。[全ての被約商が一致する条件](../../sections/octad_all_constant.tex) は、各成分で冪写像となる環状の鉛筆である。[一元集合の全逆像](../../sections/octad_all_vertices.tex) は四角形で節点の像の複比を残す。
 
+### 三成分と四成分の商を古典曲面に移す
+
+[五点と四点の跡](../../sections/octad_trace.tex) に [重複度の条件](../../sections/octad_trace_lifts.tex) を課すと、三角形と四角形で偏極の差が有限位数なら [種数二と一の二重被覆](../../sections/octad_trace_curve.tex) が得られる。三重点では三角形の二点の持上げを忘れる。
+
+[節点の接錐](../../sections/octad_quartic.tex) と [五次式からの逆構成](../../sections/octad_quartic_pencil.tex) で、上の種数二のデータは [次数四の del Pezzo 曲面と節点を持つ反標準曲線](../../sections/octad_quartic_branch.tex) に対応する。三角形では節点の一枝を指定し、三重点では枝を忘れる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
