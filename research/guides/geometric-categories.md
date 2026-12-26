@@ -4370,6 +4370,12 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [巡回型](../../sections/walsh_fourth_inverse.tex) では、[偏極平面三次とその上の長さ十二の因子](../../sections/walsh_cubic_moduli.tex) に原始四乗根の一方を指定する。各点の長さは四の倍数であり、各成分上の根の被覆は既約である。
 [中心の全自己同型](../../sections/walsh_cubic_moduli_automorphisms.tex) は四重被覆の生成元と可換である。[無標識の圏との一対一対応](../../sections/walsh_cubic_moduli_classification.tex) には切断の選択が残らず、反対窓から得る二つの向きが常に異なる。
 
+### 二つの楕円曲線の三捩れ
+
+巡回型で三次曲線が滑らかなら、各向きで [位数四の点を持つ楕円曲線上の曲面族](../../sections/walsh_cubic_elliptic.tex) が得られる。[次数一の del Pezzo 曲面](../../sections/walsh_cubic_elliptic_surface.tex) の四つの特異点は、楕円曲線からの次数三の巡回同種写像に対応する。
+[反標準鉛筆](../../sections/walsh_cubic_elliptic_hesse.tex) の基点と四つの特異曲線を除くと、もう一つの楕円曲線、[Weil対を反転する三捩れの同型と非零点](../../sections/walsh_cubic_elliptic_torsion.tex) で復元できる。双対平面での交換子から反転が決まる。
+[八点の吹上げ](../../sections/walsh_cubic_elliptic_rational.tex) を使うと、各向きでこの三次元のモジュライは有理的である。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
