@@ -2377,6 +2377,11 @@ PY
 [最上次交叉多項式と標準類](../../sections/product_weak_fano_families.tex) で因子ごとの二束が分かる。積分解を指定することなく各評価列がエタール局所で延びる。
 [安定束の商と置換](../../sections/product_weak_fano_families_descent.tex) で全ての変形を得る。隣接条件を課す前の一因子当たりのスタック次元は 30 となる。
 
+### 圏から作った積の特殊化
+
+[積の像の相対位相](../../sections/product_weak_fano_topology.tex) は無標識の圏の商位相と一致する。圏の特殊化は五次曲面や種数 181 の滑らかな曲線のモジュライで対応する閉部分の包含と同値になる。
+[像が局所閉にならない例](../../sections/product_weak_fano_topology_mixed.tex) は位数四の楕円曲線の成分にある。四因子の一つだけを先に特殊化した積が、異なる二つの圏の間に入る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

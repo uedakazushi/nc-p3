@@ -174,6 +174,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [反標準環](../../sections/product_weak_fano_partners.tex) から [積の全ての滑らかな射影導来同値先](../../sections/product_weak_fano_partners_all.tex) を決定する。
 [全点の計数](../../sections/product_weak_fano_count.tex) で [一般点の個数](../../sections/product_weak_fano_count_general.tex) は七成分で 1、九成分で 5、Walsh で 16 となる。
 
+全十七成分を含む弱 Fano の [積の変形](../../sections/product_weak_fano_families.tex) は安定束の変形と因子の置換で記述できる。
+[相対位相は圏の商位相](../../sections/product_weak_fano_topology.tex) となる。
+圏の間の真の特殊化の先では [像は局所閉にならない](../../sections/product_weak_fano_topology_mixed.tex)。
+
 ### K3 自己同型と十節点への特殊化
 
 [三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。
@@ -202,7 +206,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [滑らかな直線空間](../../sections/product_weak_fano_spin.tex) には種数 21 の半標準曲線が対応し、[二つの残余線型系](../../sections/product_weak_fano_spin_classes.tex) を持つ。
 [一次元の場合の起点付き分類](../../sections/product_weak_fano_ruling_inverse.tex) は半標準束と一つの全次数零の線束で非被約な曲線にも及ぶ。
 [滑らかな五次元空間の中間 Jacobi 多様体](../../sections/product_weak_fano_jacobian.tex) は主偏極込みでその曲線の Jacobi 多様体となる。
-[内在的な三次式](../../sections/product_weak_fano_cycle.tex) の Abel–Jacobi 像は線束の差となり、[標識付きの復元](../../sections/product_weak_fano_cycle_torelli.tex) に使える。[反転の楕円鉛筆](../../sections/product_weak_fano_reflection.tex) では一定の主偏極付き中間 Jacobi 多様体と [動く一点](../../sections/product_weak_fano_reflection_inverse.tex) で無標識の圏が戻る。[四つの二捩れ点](../../sections/product_weak_fano_enriques.tex) は同じ曲線を含む四枚の Enriques 曲面の標準束の制限である。それらが生成する [七つの非自明な被覆](../../sections/product_weak_fano_weyl.tex) は型 D₈ の根直線のモノドロミーを持つ。七つの Prym 部分と二点の曲線の直交補の [同時変動](../../sections/product_weak_fano_signed_group.tex) は八つのシンプレクティック群の直積になる。[中間被覆から鉛筆が戻る](../../sections/product_weak_fano_torelli_inverse.tex)。非常に一般なら一点を指定した中間 Jacobi 多様体から主偏極を忘れてよい。反対階数 6 の被約有限の全域では [直線を含む鉛筆の抽象曲面](../../sections/product_weak_fano_congruence_inverse.tex) から圏が戻る。一節点を選べば [共通の接触二次曲線と二本の平面三次](../../sections/product_weak_fano_contact_inverse.tex) だけで分類できる。[三次の鉛筆の二重底変換](../../sections/product_weak_fano_halves.tex) が標準 K3 被覆になる。滑らかな判別三次と半ファイバーは [双対な二次同種写像](../../sections/product_weak_fano_dual.tex) で結ばれる。六接点が異なる範囲で [偶シータ標数と六つの値](../../sections/product_weak_fano_six.tex) が分類を与え、[一節点を選んだ母数](../../sections/product_weak_fano_six_rational.tex) は有理である。Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_mordell_translation.tex) が Enriques 対合を与える。[有理楕円曲面と二分岐値、九切断](../../sections/product_weak_fano_split_inverse.tex) だけで圏と一節点が決まる。一つの商曲面上で [136 の種数一束に各 960 個の圏](../../sections/product_weak_fano_nine_count.tex) が現れる。[偶な二次細分の基本系](../../sections/product_weak_fano_azygetic.tex) が圏を与える。[平面の二次変換](../../sections/product_weak_fano_cremona.tex) を三回以内行えば任意の二圏を結べる。[忘却の Galois 閉包](../../sections/product_weak_fano_galois.tex) の群は有限体上の八次元シンプレクティック群である。全十七成分を含む弱 Fano の [積の変形](../../sections/product_weak_fano_families.tex) は安定束の変形と因子の置換で記述できる。
+[内在的な三次式](../../sections/product_weak_fano_cycle.tex) の Abel–Jacobi 像は線束の差となり、[標識付きの復元](../../sections/product_weak_fano_cycle_torelli.tex) に使える。
 
 ## 成分別の証明と交叉
 
@@ -259,6 +263,32 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 種数一の完全交叉、順序なし二束と鉛筆。反対階数6では偏極次数10、滑らかな場合は[Enriques曲面と平方十の数値類](../../sections/reflection_reye_inverse.tex)。[固定した曲面の全ファイバー](../../sections/reflection_reye_fibers.tex) は被覆のPicard数11で非空なら[13,056類](../../sections/reflection_reye_count.tex)。[十四の直線配置](../../sections/reflection_reye_table.tex) を全て実現。[十本で偏極を忘れた曲面から三次曲面を復元](../../sections/reflection_reye_cubic.tex)。[変形でSegre三次多様体の十節点](../../sections/reflection_reye_segre.tex)。[二つの三角形なら種数2曲線と偶シータ標数](../../sections/reflection_triangles_curve.tex) から [六点で直接構成](../../sections/reflection_triangles_identity.tex)。[Picard数17のJacobi多様体のKummer曲面で十六の圏](../../sections/reflection_jacobian_sixteen.tex)。[Hessianの周期での判定](../../sections/reflection_jacobian_period.tex)。[種数2曲線とペンタッドで特殊点まで復元](../../sections/reflection_pentads_cubic.tex)。[判別式5の実乗法と接触二次曲線](../../sections/reflection_humbert_conics.tex)。[最大三つを二曲線で除外](../../sections/reflection_humbert_pairs.tex)、[曲線ごとに1、3、4、5、6類](../../sections/reflection_humbert_counts.tex)。[正二十面体群と種数3曲線から二つの特異型を復元](../../sections/reflection_icosahedron_octics.tex)。[行列式四次の全像と一意性](../../sections/reflection_quartic_image.tex)。[正規で三重点のない場合の46型](../../sections/reflection_chain_lattices.tex)と[巡回被覆](../../sections/reflection_chain_covers.tex)。三重と五重の二曲線は[同じ二次同種写像](../../sections/reflection_fricke_isogenies.tex)で対応し、[楕円曲面上で偏極を交換](../../sections/reflection_fibers_exchange.tex)。[種数2の安定曲線族の分岐値から復元](../../sections/reflection_pentagon_moduli.tex)。[二次錐の対と安定束](../../sections/reflection_ruled_limit.tex)が純平方との交叉に現れる。
 
 反対階数6では[留数が二捩れを復元](../../sections/derived_quaternion.tex)。[全導来自己同値群](../../sections/clifford_kernel_action.tex)に孤立した二平面ごとの自由群。[反対階数8の八点の圏の集合](../../sections/reflection_octad_inverse.tex)から[整曲線で分解不能な全鉛筆を復元](../../sections/reflection_seven_lift.tex)し、[高々二類](../../sections/reflection_seven_inverse.tex)に絞る。[最小の原始群では j=1792](../../sections/reflection_seven_minimal.tex)。[全ての原始群で母数の商を復元](../../sections/reflection_pencil_line.tex)。[四点二組の階数六で高々四類](../../sections/reflection_quartet_bound.tex)。[階数三の二型を根系で区別](../../sections/reflection_three_match.tex)。[二次同種写像を経る場合は高々二類](../../sections/reflection_isogeny_inverse.tex)。[反転で二組を交換する場合の全候補](../../sections/reflection_lifted_inverse.tex)。[任意の楕円曲線での四類](../../sections/reflection_lifted_examples_four.tex)。[二つの残余対による全被約ファイバーの比較](../../sections/reflection_residual_compare.tex)。[種数五の曲線のPrymと五つの楕円因子](../../sections/reflection_residual_curve_prym.tex)。[二束の差を固定して全被約商が同じ四類または二類](../../sections/reflection_residual_all_classes.tex)。[階数三の全位数での最大数](../../sections/reflection_residual_wall_table.tex)。[階数一と二の鉛筆と標識](../../sections/reflection_low_moduli.tex)。[階数一の六つの印と被約商の圏の集合](../../sections/reflection_six_marks_complete.tex)。[同種写像の交換と各集合の個数](../../sections/reflection_six_fibers_even.tex)。[階数二の四枚被覆と核の復元](../../sections/reflection_pair_cover_match.tex)。[定数根と対合の取り替え](../../sections/reflection_pair_period_compare.tex)。[Kummer平面と五十六の重み](../../sections/reflection_pair_kummer_plane.tex)。[平面像の次数と四回転](../../sections/reflection_pair_image_gaussian.tex)。[階数二での全被約商の一致と鋭い上限](../../sections/reflection_pair_sharp_count.tex)。[四対の全置換と符号での復元と三対性](../../sections/reflection_triality_inverse.tex)。[共役二点を持つ平面三次曲線と二捩れから圏を構成](../../sections/reflection_triality_trigonal.tex)。[母数の三次、六次の商](../../sections/reflection_triality_lifts.tex)。[三捩れを同定した二楕円曲線から複比で鉛筆を作る](../../sections/reflection_triality_crossratio.tex)。[一節点で種数二、Hessian、Cayleyanから圏を復元](../../sections/reflection_cayley_categories.tex)。
+
+#### 楕円鉛筆と七つの被覆
+
+[反転の楕円鉛筆](../../sections/product_weak_fano_reflection.tex) では一定の主偏極付き中間 Jacobi 多様体と [動く一点](../../sections/product_weak_fano_reflection_inverse.tex) で無標識の圏が戻る。
+[四つの二捩れ点](../../sections/product_weak_fano_enriques.tex) は同じ曲線を含む四枚の Enriques 曲面の標準束の制限である。
+それらが生成する [七つの非自明な被覆](../../sections/product_weak_fano_weyl.tex) は型 D₈ の根直線のモノドロミーを持つ。
+七つの Prym 部分と二点の曲線の直交補の [同時変動](../../sections/product_weak_fano_signed_group.tex) は八つのシンプレクティック群の直積になる。
+[中間被覆から鉛筆が戻る](../../sections/product_weak_fano_torelli_inverse.tex)。
+非常に一般なら一点を指定した中間 Jacobi 多様体から主偏極を忘れてよい。
+
+#### 十節点と有理楕円曲面
+
+反対階数 6 の被約有限の全域では [直線を含む鉛筆の抽象曲面](../../sections/product_weak_fano_congruence_inverse.tex) から圏が戻る。
+一節点を選べば [共通の接触二次曲線と二本の平面三次](../../sections/product_weak_fano_contact_inverse.tex) だけで分類できる。
+[三次の鉛筆の二重底変換](../../sections/product_weak_fano_halves.tex) が標準 K3 被覆になる。
+滑らかな判別三次と半ファイバーは [双対な二次同種写像](../../sections/product_weak_fano_dual.tex) で結ばれる。
+六接点が異なる範囲で [偶シータ標数と六つの値](../../sections/product_weak_fano_six.tex) が分類を与え、[一節点を選んだ母数](../../sections/product_weak_fano_six_rational.tex) は有理である。
+
+#### 偏極を忘れる写像と Weyl 群
+
+Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_mordell_translation.tex) が Enriques 対合を与える。
+[有理楕円曲面と二分岐値、九切断](../../sections/product_weak_fano_split_inverse.tex) だけで圏と一節点が決まる。
+一つの商曲面上で [136 の種数一束に各 960 個の圏](../../sections/product_weak_fano_nine_count.tex) が現れる。
+[偶な二次細分の基本系](../../sections/product_weak_fano_azygetic.tex) が圏を与える。
+[平面の二次変換](../../sections/product_weak_fano_cremona.tex) を三回以内行えば任意の二圏を結べる。
+[忘却の Galois 閉包](../../sections/product_weak_fano_galois.tex) の群は有限体上の八次元シンプレクティック群である。
 
 ### 負成分の七層
 
