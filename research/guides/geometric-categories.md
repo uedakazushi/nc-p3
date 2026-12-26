@@ -4317,6 +4317,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 
 [二移動の捻り](../../sections/walsh_clifford_fixed.tex) は二つの四乗根のgerbeの差から取り出せる。固定曲線に降ろすと、交換対応で決めた偶シータ標数そのものになる。二段の射の十次元空間は全て曲線上で見える。
 
+### 対称表示を切断から延長するための補間
+
+[随伴行列の十成分](../../sections/walsh_clifford_normal.tex) は独立である。[階数二以下の長さ十の部分スキーム](../../sections/walsh_clifford_normal_pairs.tex) では二次補間が常に可能で、八基点の場合は十点が頂点に集中する。
+[法方向の係数比較](../../sections/walsh_clifford_normal_unique.tex) により全体の表示は切断上の表示で決まり、滑らかな切断への特殊化で係数に極はできない。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

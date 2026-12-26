@@ -312,6 +312,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [八基点のときの二移動](../../sections/walsh_clifford_even.tex) は平面対合で実現される。[固定曲線の偶シータ標数](../../sections/walsh_clifford_even_pair.tex) と商の分岐曲線の偶シータ標数ごとに [128の持上げ候補](../../sections/walsh_clifford_even_marks.tex) がある。 [固定曲線への制限](../../sections/walsh_clifford_fixed.tex) で二移動の捻りがこの曲線の偶シータ標数になる。
 
+[随伴行列](../../sections/walsh_clifford_normal.tex) の独立性と [長さ十の補間](../../sections/walsh_clifford_normal_pairs.tex) から [三次元への延長の一意性](../../sections/walsh_clifford_normal_unique.tex) を得る。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。
