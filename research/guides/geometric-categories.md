@@ -594,6 +594,8 @@ PY
 
 [三つの軌道](../../sections/central_triad.tex) を、互いに交わらない三直線とその全てに会う三直線で作る。六点の吹上げで九線束の生成を示すと [三項の充満強例外列](../../sections/central_triad_full.tex) が得られる。[合成は三重被覆上の二線束の積](../../sections/central_triad_curve.tex) であり、二線束の差は非零の三捩れである。
 
+[三項の延長](../../sections/central_nine.tex) の九歩は平面の三次捻りである。全次数の合成と十分先の生成から [位数九のSklyanin平面の尾部との同値](../../sections/central_nine_heart.tex) を得る。[平面のアーベル圏と有界導来圏](../../sections/central_nine_classes.tex) は楕円曲線と移動点の三倍が生成する部分群で分類される。分裂中心拡大では移動点そのものを要する。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
