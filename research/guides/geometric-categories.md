@@ -4322,6 +4322,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [随伴行列の十成分](../../sections/walsh_clifford_normal.tex) は独立である。[階数二以下の長さ十の部分スキーム](../../sections/walsh_clifford_normal_pairs.tex) では二次補間が常に可能で、八基点の場合は十点が頂点に集中する。
 [法方向の係数比較](../../sections/walsh_clifford_normal_unique.tex) により全体の表示は切断上の表示で決まり、滑らかな切断への特殊化で係数に極はできない。
 
+### 孤立特異点のある四次中心で二倍の類を取る
+
+通常の四次超曲面型で特異点が高々孤立する場合、[任意の滑らかな切断への単射](../../sections/walsh_clifford_global.tex) と [階数四と二の同時変形](../../sections/walsh_clifford_global_limit.tex) を使える。
+[基点自由な五変数の対称表示](../../sections/walsh_clifford_global_center.tex) で偶Clifford代数がBrauer類の二倍を表すものは、合同と符号を除いて一意である。どの滑らかな切断を使っても、その制限は法二の印に対応する。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

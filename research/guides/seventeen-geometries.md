@@ -312,7 +312,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [八基点のときの二移動](../../sections/walsh_clifford_even.tex) は平面対合で実現される。[固定曲線の偶シータ標数](../../sections/walsh_clifford_even_pair.tex) と商の分岐曲線の偶シータ標数ごとに [128の持上げ候補](../../sections/walsh_clifford_even_marks.tex) がある。 [固定曲線への制限](../../sections/walsh_clifford_fixed.tex) で二移動の捻りがこの曲線の偶シータ標数になる。
 
-[随伴行列](../../sections/walsh_clifford_normal.tex) の独立性と [長さ十の補間](../../sections/walsh_clifford_normal_pairs.tex) から [三次元への延長の一意性](../../sections/walsh_clifford_normal_unique.tex) を得る。
+[随伴行列](../../sections/walsh_clifford_normal.tex) の独立性と [長さ十の補間](../../sections/walsh_clifford_normal_pairs.tex) から [三次元への延長の一意性](../../sections/walsh_clifford_normal_unique.tex) を得る。 [制限の単射](../../sections/walsh_clifford_global.tex) と [束の同時変形](../../sections/walsh_clifford_global_limit.tex) により [孤立特異点の四次超曲面型の全域](../../sections/walsh_clifford_global_center.tex) でBrauer類の二倍を表す表示が存在する。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
