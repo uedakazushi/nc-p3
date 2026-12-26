@@ -3918,6 +3918,10 @@ PY
 
 [重なる二点で連結成分を表し](../../sections/reflection_surface_lifts.tex)、その二点に同じ量を加えて第三点から二倍を引けば、[一つの圏を与える曲面を尽くす](../../sections/reflection_surface_lifts_fiber.tex)。[順序のない有限集合と圏の往復](../../sections/reflection_surface_lifts_inverse.tex) が成立する。最大の大きさは滑らかな四次で八、二節点の二次曲線の対で四、接する対で二となる。
 
+### 有理曲面の集合から非可換射影三空間へ
+
+整な四次で二束の差が無限位数なら、[推移群による平均](../../sections/reflection_surface_sets.tex) で周期の核が制限される。可算個の例外を除くと [境界外の曲線](../../sections/reflection_surface_sets_curve.tex) は滑らかな場合で一本、特異な場合で零本である。[印も母数もない有理曲面の集合](../../sections/reflection_surface_sets_inverse.tex) の任意の非可算部分から三次元のアーベル圏とその有界導来圏が復元できる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
