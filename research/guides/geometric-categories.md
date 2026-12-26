@@ -3856,6 +3856,24 @@ PY
 
 有限位数なら [反標準曲線への制限](../../sections/reflection_secant_cubic.tex) を用いて、[正規な三次曲面と滑らかな一点](../../sections/reflection_secant_cubic_model.tex) を得る。接平面切断は整な節点三次で特異点を避ける。[六点の持上げ](../../sections/reflection_secant_cubic_lift.tex) では位数二かつ三組の二重点のときに割線の二点の分離も調べる。
 
+### 割線の八点を与える三次曲面の判定
+
+[消える根と三十六通りの選択](../../sections/reflection_secant_types.tex) を比べ、[正規三次曲面と一点の分類](../../sections/reflection_secant_types_cubic.tex) の特異点の表を得る。平面への収縮の選択はデータに含めない。原始根は逆数を同一視する。
+
+```sh
+python3 computations/reflection_secant_types.py
+python3 -m unittest discover -s tests -p test_reflection_secant_types.py
+PYTHONPATH=computations python3 - <<'PY'
+from reflection_secant_types import summary
+rows = list(summary())
+print(len(rows), sum(n for name, n, counts in rows))
+for m in (2, 3, 4, 6):
+    print(m, sorted(name for name, _, counts in rows if min(counts) > m))
+PY
+```
+
+根の部分系は 5079 個、軌道は 21 個である。位数二では六点だけが分離できる場合のうち D4 の十二通りで割線の二点が重なる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
