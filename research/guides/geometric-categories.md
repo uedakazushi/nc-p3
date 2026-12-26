@@ -904,6 +904,10 @@ PY
 
 [極大等方部分群による商](../../sections/quantum_critical_richelot.tex) の二次を 2 で割って引き戻すと、共通部分の指数は 2 になる。[残る三拡大](../../sections/quantum_critical_richelot_three.tex) は指定された三つのマッチングによる商に対応し、互いの共通部分の指数は 4 である。五次元の有理 Hodge 等長写像は符号しかないので、[四つの曲線は互いに同型でない](../../sections/quantum_critical_richelot_distinct.tex)。
 
+### 順序のない三つの曲線
+
+三つの商曲線の [どの二つからも共通の隣接曲線が一意に戻る](../../sections/quantum_critical_four_curves.tex)。四次の巡回群の一意な中間部分群が鍵である。[標識のない三曲線だけによる分類](../../sections/quantum_critical_four_curves_unmarked.tex) では同種写像も中心の曲線も指定しない。[中心を固定して二十通り](../../sections/quantum_critical_four_curves_twenty.tex) であり、平面の直交補を取ると各二分割の二つの選択が交換される。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
