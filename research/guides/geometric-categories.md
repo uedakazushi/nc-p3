@@ -3808,6 +3808,10 @@ PY
 
 二つの二次曲線なら、[推移群の平均](../../sections/reflection_conic_images.tex) は各組四点ずつで行う。平行移動が消えない場合には [二つの二次方程式の根の比](../../sections/reflection_conic_images_ratio.tex) を比較する。非可算個の共通類があれば、[二つの四点の組の平行移動](../../sections/reflection_conic_images_compare.tex) に帰着できる。ここまででは平行移動がファイバーごとに変わってよい。
 
+### 接する二つの二次曲線の鉛筆の一意性
+
+各成分で [四点の平均](../../sections/reflection_conic_tangent.tex) を引くと、四次式の二係数の次数が二と三になるか、一次の係数が現れる。極を含めて母数が決まり、最高次の三重因子から平行移動が一定となる。[三次元の圏の復元](../../sections/reflection_conic_tangent_unique.tex) には任意の非可算部分を使える。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
