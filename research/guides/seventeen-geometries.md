@@ -165,6 +165,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [二つの完全線型系](../../sections/product_meeting_intrinsic.tex) と [次元 9 の対応](../../sections/product_meeting_intrinsic_dual.tex) を因子から復元する。
 [射影三空間と安定束](../../sections/product_meeting_recovery.tex) を戻せるので、[抽象因子の非交和](../../sections/product_meeting_recovery_unmarked.tex) が全圏を分類する。
 
+### 弱 Fano 八次元多様体と四次超曲面
+
+[弱 Fano 八次元多様体](../../sections/product_weak_fano.tex) は [行列式四次の解消](../../sections/product_weak_fano_exceptional.tex) で、非可換の全点で小さい。
+
 ## 成分別の証明と交叉
 
 ### 追加単純の中心と分岐
