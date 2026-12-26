@@ -1,32 +1,31 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3217,
+  "mathematical_version": 3218,
   "organization_revision": 7,
-  "scope": "全十七成分の圏の三連続項を弱Fano八次元多様体上で実現し、第四項への射が退化する場所を点対の上の射影平面束として復元した。",
+  "scope": "全十七成分の圏の有界導来圏を、次元十八に点スキームの次元を足した滑らかな有理射影多様体の許容部分圏として実現した。抽象多様体から標準四対象と埋め込んだ部分圏を復元できる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "全十七成分の圏の三連続項を弱Fano八次元多様体上で実現し、第四項への射が退化する場所を点対の上の射影平面束として復元した。",
+    "note": "全十七成分の圏の有界導来圏を、次元十八に点スキームの次元を足した滑らかな有理射影多様体の許容部分圏として実現した。抽象多様体から標準四対象と埋め込んだ部分圏を復元できる。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/product_weak_fano_host.tex:lem:product-weak-fano-host",
-      "sections/product_weak_fano_host_points.tex:prop:product-weak-fano-host-points",
-      "sections/product_weak_fano_host_points.tex:cor:product-weak-fano-host-supplement"
+      "sections/product_weak_fano_embedding.tex:thm:product-weak-fano-embedding",
+      "sections/product_weak_fano_embedding_complement.tex:cor:product-weak-fano-embedding-recovery"
     ],
-    "checked": "射の向き、普遍商とSteiner束の乗法、左核直線のスキーム論的復元、補う切断の基点自由性と必要本数を点検した。",
-    "limits": "複素数上全十七成分の点スキーム。最小本数は指定した線束による補いに限る。独立監査なし。"
+    "checked": "評価の全射、三つの錐の次数、余核での合成、直交補、底の射影束への降下と標準類を点検した。",
+    "limits": "複素数上で標準四対象を選んだ構成。埋込み先には補助切断の自由度がある。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Projective bundle cohomology, the evaluation kernel and equality of neighbouring point schemes, and the dimension bound for a base-point-free system. No independent audit."
+      "Exceptional triples, the connecting homomorphism of the kernel of the surjection, tilting on four terms, projective bundle decompositions and mutations. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +627,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of product_weak_fano_host, product_weak_fano_host_points.",
+    "scope": "Plan and integrated sectional checks of product_weak_fano_embedding, product_weak_fano_embedding_complement.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3188 (2b9e198d), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7601 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8358,
-    "current_description": "既存8355件と証明資産を保持。主稿に八次元多様体上の三対象と点スキームの役割を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8360,
+    "current_description": "既存8358件と証明資産を保持。主稿に有理射影多様体上の許容部分圏としての実現を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2884,8 @@
       ]
     },
     "after": {
-      "nodes": 11513,
-      "edges": 35028,
+      "nodes": 11515,
+      "edges": 35033,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2919,12 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:product-weak-fano-host",
-        "prop:product-weak-fano-host-points",
-        "cor:product-weak-fano-host-supplement"
+        "thm:product-weak-fano-embedding",
+        "cor:product-weak-fano-embedding-recovery"
       ],
       "sizes": [
-        2436,
-        2437,
-        2438
+        2439,
+        2440
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,22 +2985,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3217,
+    "version": 3218,
     "results": [
       {
-        "command": "sections/product_weak_fano_host*.tex",
+        "command": "sections/product_weak_fano_embedding*.tex",
         "result": "PASS",
-        "scope": "Checked arrow order and all Ext groups for the first three terms, degeneracy over arbitrary bases, descent to the point scheme and the sharp number of correcting sections. No independent audit."
+        "scope": "Checked all four term compositions and higher Ext groups, lengths of both exceptional complements, descending isomorphisms on projective fibres and recovering the relative hyperplane class. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 2436, 2437, 2438 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 2 additional closures of sizes 2439, 2440 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 16 external labels and 7-page extract with 7 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 8 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

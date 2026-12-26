@@ -192,7 +192,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 非可換射影三空間の導来圏の埋込み
 
-[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。
+[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。全十七成分で [滑らかな有理射影多様体の許容部分圏として導来圏を実現](../../sections/product_weak_fano_embedding.tex) し、[多様体から部分圏を復元](../../sections/product_weak_fano_embedding_complement.tex) できる。次元は 18 に点スキームの次元を加えた値で足り、左右の直交補は例外列で生成される。
 
 ### K3 自己同型と十節点への特殊化
 
