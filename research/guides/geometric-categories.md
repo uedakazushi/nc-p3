@@ -2367,6 +2367,11 @@ PY
 [四節点のうち一つを射影の中心とし残る三点で二次変換する](../../sections/product_weak_fano_cremona.tex)。十個の等方類の格子では一つの根による鏡映である。
 [必要な回数](../../sections/product_weak_fano_cremona_distance.tex) は二圏の共通の束の数だけで決まり、最大三回となる。
 
+### 十節点の付番と Galois 閉包
+
+[同じ抽象 Enriques 曲面への忘却](../../sections/product_weak_fano_galois.tex) は一般に次数 13,056 で、Galois 閉包は十節点を順序付けた空間になる。
+[二つの極大部分群](../../sections/product_weak_fano_galois_maps.tex) は十節点と一つの束に対応する。圏とその一束の関数体の合成体は有理である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
