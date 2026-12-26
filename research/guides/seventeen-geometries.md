@@ -302,6 +302,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [対称行列式の一般性](../../sections/walsh_thin_general.tex) により [種数六のエタール二重被覆の十次元の族と五次元の二倍標準因子族](../../sections/walsh_thin_general_moduli.tex) を得る。[二十一節点の一員](../../sections/walsh_thin_general_count.tex) は四十一個。
 
+[対称行列からの偶Clifford代数](../../sections/walsh_clifford_square.tex) の類は [位数四のBrauer類の二倍](../../sections/walsh_clifford_square_brauer.tex) である。一般の超平面からWalshと反転の反対階数六に共通の四次K3切断を得る。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。

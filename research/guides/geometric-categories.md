@@ -4242,6 +4242,12 @@ PY
 
 最初のコマンドは `verify_thin_center_interpolation.py` の三次の乗数を、共通の一次式と十個の平方の積に替える。従来の入力と呼出し方法も保っている。有限精度の中心式の再計算に時間がかかる。ピボット総数は990であり、Euler数の確認だけなら最後の例を使える。
 
+### 同じ四次K3に制限する二つの成分
+
+[二重被覆上の偶Clifford代数](../../sections/walsh_clifford_square.tex) は薄い点で二つの直和因子の局所次数が一だけ違う。
+このため一般のWalsh中心の滑らかな部分でその類は [位数四のBrauer類の二倍](../../sections/walsh_clifford_square_brauer.tex) になる。
+一般超平面で切ると反転の反対階数六の中心を得る。二つの反標準切断は同じ四次K3で、二倍の等式が保たれる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
