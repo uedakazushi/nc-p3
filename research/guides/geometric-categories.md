@@ -4376,6 +4376,12 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [反標準鉛筆](../../sections/walsh_cubic_elliptic_hesse.tex) の基点と四つの特異曲線を除くと、もう一つの楕円曲線、[Weil対を反転する三捩れの同型と非零点](../../sections/walsh_cubic_elliptic_torsion.tex) で復元できる。双対平面での交換子から反転が決まる。
 [八点の吹上げ](../../sections/walsh_cubic_elliptic_rational.tex) を使うと、各向きでこの三次元のモジュライは有理的である。
 
+### 種数二の曲線から楕円曲線への三重被覆
+
+第二の楕円曲線のある部分では [三捩れのグラフで貼った主偏極アーベル曲面](../../sections/walsh_cubic_jacobian.tex) が得られる。指定した次数三の部分楕円曲線と直交補の加法の核から貼合せが戻る。
+[積となる三つの例外](../../sections/walsh_cubic_jacobian_split.tex) は非零二捩れ点で決まる。
+[種数二の曲線からの次数三の射](../../sections/walsh_cubic_jacobian_cover.tex) と、行先のヤコビ多様体上の位数四の点、Prym の非零点、向きで圏を分類できる。[コンパクト型の安定曲線](../../sections/walsh_cubic_jacobian_stable.tex) を許すと三つの例外も含む。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
