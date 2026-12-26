@@ -830,6 +830,23 @@ PY
 
 向かい合う三対の辺から [三つの射影対合](../../sections/quantum_critical_inversion.tex) を作る。合成の固有値から [二射影の交換まで許した商の二重平面](../../sections/quantum_critical_inversion_field.tex) が得られ、圏の判別曲面への二次拡大も分かる。[原点を通る直線の鉛筆](../../sections/quantum_critical_inversion_pencil.tex) が原点付きの楕円曲線を与える。
 
+### 判別曲面の商に現れる楕円 K3
+
+[楕円 K3 の特異ファイバー](../../sections/quantum_critical_elliptic.tex) は 0, −1, ∞ で I₂, I₆, IV*、他に I₁ が八本である。[高さの下限](../../sections/quantum_critical_elliptic_height.tex) は 2/3 で達成され、[原始的な切断](../../sections/quantum_critical_elliptic_section.tex) から階数 15、判別式の絶対値 24 の原始部分格子を得る。
+
+```sh
+python3 computations/quantum_critical_elliptic.py
+python3 -m unittest discover -s tests -p test_quantum_critical_elliptic.py
+PYTHONPATH=computations python3 - <<'PY'
+from quantum_critical_elliptic import modulo_residual, height_and_discriminant
+for p in (7,11):
+    print(p, modulo_residual(p).is_sqf)
+print(height_and_discriminant())
+PY
+```
+
+[記号計算](../../computations/quantum_critical_elliptic.py) では三対の行列の積と判別式、Weierstrass 変換も確認する。残る八次式は法 7 で重根を持たない。法 11 には重根があり、同じ配置の還元とは扱えない。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
