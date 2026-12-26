@@ -2250,6 +2250,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [直像層の自己拡大](../../sections/product_weak_fano_sheaf.tex) は非可換点でも可換点上の極限でも一次が 45 次元、二次以上は零である。極限では因子を動かす 44 方向と一次元の商が現れる。
 [局所 Artin 環上の対応](../../sections/product_weak_fano_sheaf_artin.tex) では、底の四次元二次曲面の同定を選ぶと抽象変形と層の平坦変形が同じになる。ここでは五次元空間自体の変形を扱う。
 
+### 五次元空間の局所モジュライ
+
+[評価核の拡大](../../sections/product_weak_fano_slice.tex) がブローアップの法方向の微分を検出する。
+[形式近傍の同定](../../sections/product_weak_fano_slice_moduli.tex) により、底を固定した五次元スキームの全変形は非可換点で一枠を除いた辺の切片、境界で原点をブローアップした切片で表される。評価核が定数のままの部分が例外因子である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
