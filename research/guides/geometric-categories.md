@@ -7281,6 +7281,10 @@ PY
 
 [節点種数一曲線の群法則と向き](../../sections/plane_node_hexagon.tex) は全三角形型を分類する。[次数六のdel Pezzo曲面](../../sections/plane_node_hexagon_surface.tex) の境界に六角形が現れ、[階数一の二群で六個、三群で二個](../../sections/plane_node_hexagon_inverse.tex) の圏が一般に残る。
 
+[共通三点を保つ同種対応](../../sections/plane_node_common.tex) は剛性を持つ。[積の同種類](../../sections/plane_node_common_product.tex) だけでも非常に一般に二拡大で六個、三拡大で二個である。
+
+[三本が一点で交わる型の接線対と二捩れ](../../sections/plane_node_concurrent.tex) から、[楕円曲線の連結二重被覆と持ち上げた三点による全域分類](../../sections/plane_node_concurrent_cover.tex) を得た。[ノルムによる平面写像](../../sections/plane_node_concurrent_image.tex) の二次曲線網が被覆を記憶する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

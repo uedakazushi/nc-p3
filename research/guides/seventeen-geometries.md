@@ -348,7 +348,9 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [種数九の被覆の四次元Prym](../../sections/plane_node_glue_inverse.tex) は八辺の閉路と偏極次数二の楕円曲線から一般に印以外のデータを決める。 四楕円曲線が相異なり群自己同型が符号だけなら[十点を除いた直線が一本または二本](../../sections/plane_node_opposite_double.tex) 残る。 一般および二重値因子の一般点で[一つの五次元半アーベル多様体と商の偏極](../../sections/plane_node_mark_extension.tex) が全ての許容な印を含めて圏を決める。 このPrymは[Jacobi軌跡の外](../../sections/plane_node_schottky_curve.tex) にあり、[四つのレベル二楕円曲線のモジュライで像の二枝が横断](../../sections/plane_node_schottky_moduli.tex) する。 八点を独立にした同じ分岐型の被覆の[種数一の逆像](../../sections/plane_node_level_curve.tex) の中で[圏から来る点](../../sections/plane_node_level_point.tex) を取り出せる。
 
-[三節点で三角形をなす場合](../../sections/plane_node_triangle.tex) は種数二曲線の三対の各々で一点を選ぶ。[七つの極限Prym](../../sections/plane_node_triangle_degree.tex) が忘れるのは一般に三対の全反転である。 [三つの楕円商はRichelot曲線のPrymの二次同種商](../../sections/plane_node_richelot_elliptic.tex) となる。 [楕円商だけなら一般に432の圏](../../sections/plane_node_gram_degree.tex) が残る。 [節点曲線の積と向き](../../sections/plane_node_hexagon.tex) からも圏が戻り、[次数六のdel Pezzo曲面](../../sections/plane_node_hexagon_surface.tex) にコンパクト化できる。
+[三節点で三角形をなす場合](../../sections/plane_node_triangle.tex) は種数二曲線の三対の各々で一点を選ぶ。[七つの極限Prym](../../sections/plane_node_triangle_degree.tex) が忘れるのは一般に三対の全反転である。 [三つの楕円商はRichelot曲線のPrymの二次同種商](../../sections/plane_node_richelot_elliptic.tex) となる。 [楕円商だけなら一般に432の圏](../../sections/plane_node_gram_degree.tex) が残る。 [節点曲線の積と向き](../../sections/plane_node_hexagon.tex) からも圏が戻り、[次数六のdel Pezzo曲面](../../sections/plane_node_hexagon_surface.tex) にコンパクト化できる。 [二つの拡大の積の同種類で六個、三つなら二個](../../sections/plane_node_common_product.tex) が非常に一般に残る。
+
+三節点で三本が一点に集まる型は[種数一曲線の自由対合と三点](../../sections/plane_node_concurrent_cover.tex) に対応し、[ノルムの二次曲線網](../../sections/plane_node_concurrent_image.tex) が現れる。
 
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
