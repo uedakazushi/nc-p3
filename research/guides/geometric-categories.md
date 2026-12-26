@@ -3821,6 +3821,8 @@ PY
 
 [四直線と三対性](../../sections/octad_four.tex) では、四角形の対辺が判別群の非零元を一つ決める。[二重互換による全ての平行移動](../../sections/octad_four_lift.tex) により [D4周期での分類](../../sections/octad_four_class.tex) が成立する。四重点では全ての三対性を使う。
 
+[被約八点の全五型](../../sections/octad_all.tex) は有限大域次元の商を尽くす。[全ての被約商が一致する条件](../../sections/octad_all_constant.tex) は、各成分で冪写像となる環状の鉛筆である。[一元集合の全逆像](../../sections/octad_all_vertices.tex) は四角形で節点の像の複比を残す。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

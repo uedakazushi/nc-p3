@@ -37,7 +37,7 @@
 | [S(2,3)](seventeen-geometries.md#平面七点と二重平面) | 6、[三変数の二次導分](../../sections/polynomial_pullback_component.tex) | 周期1。[全域と固定因子の逆構成](../../sections/plane_seven_category.tex) | 長さ七の平面スキームと固定因子。次数2の del Pezzo、七双接線、Prymによる復元を特異曲線へ延ばす問題 | 高。E7と種数三の幾何 |
 | [E(3)](seventeen-geometries.md#例外成分の境界) | 0、例外稠密軌道と一母数族を含む境界 | 周期1。[有理正規曲線、平面、中央で全域](../../sections/exceptional_curves.tex) | ねじれ三次と切断、種数一・二の曲線、平面と中心的な境界。異なる成分からの退化を比較 | 中。例外軌道からの特殊化 |
 | [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | 偏極K3と切断から逆構成。特殊な周期での切断の重複と、補助偏極を忘れた場合の識別 | 高。捻った導来圏と周期写像 |
-| [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。整曲線上の八点から復元。可約曲線での判定 | 高。曲面と三空間の比較 |
+| [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。[被約商は全五型](../../sections/octad_all.tex)。動く商から三次元の圏への逆像 | 高。曲面と三空間の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
 | Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。[一般点では母数の平方](../../sections/bell_mixed_division_sign.tex) が残る。中心の作用の比較 | 中。二つの交点が他の幾何を結ぶ |
 | Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。[双有理分類](../../sections/bell_division_inverse.tex) で二境界が合流。圏の自己同値と可除代数の自己同型の差 | 中。楕円曲線と Brauer 類を結ぶ |
@@ -409,6 +409,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 [非常に一般の四次K3で圏の個数を決定](../../sections/walsh_quartic_count.tex)。[二つの中間被覆](../../sections/walsh_quartic_incidence.tex)。一軸では[二つの線型系とBrauer類](../../sections/walsh_sextic_brauer.tex)、[一般の種数一曲線](../../sections/walsh_torsor_inverse.tex)も使える。特殊な周期での切断の重複。
 
 ### 反転と二次式商
+
+[有限大域次元の二次式商の全分類](../../sections/octad_all.tex) は反対階数8で E7、E6、D6、D5、D4 の五型。反転不変な二次中心元による商を取る。[被約商の集合が一元になる鉛筆](../../sections/octad_all_constant.tex) では [四角形の複比](../../sections/octad_all_vertices.tex) が三次元の圏に残る。
 
 [二頂点の二次中心](../../sections/reflection_bicenter.tex) は [偏極が一致する極限](../../sections/reflection_bicenter_clifford.tex) と [四重直線の持上げ](../../sections/reflection_bicenter_lift.tex) を用いると全鉛筆で反転不変である。 中心上有限な標準折り畳み全般に対し、[因子類群の制約](../../sections/reflection_center_curves.tex) と [中心が支配する曲線の有理性](../../sections/reflection_center_curves_rational.tex) を得る。 [中心の関数体](../../sections/reflection_center_base.tex) の中で [反転鉛筆の底が相対代数閉](../../sections/reflection_center_base_pencil.tex) になる。 [被約ノルムの等分](../../sections/reflection_norm.tex) を [冪零方向](../../sections/reflection_norm_nilpotent.tex) に持ち上げると [偏極の差の位数の二倍](../../sections/reflection_norm_degree.tex) が一般点の有限次数を割る。
 
