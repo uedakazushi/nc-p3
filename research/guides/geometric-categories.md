@@ -3895,6 +3895,10 @@ PY
 
 [行列の層の次元比較](../../sections/octad_stack.tex) から、滑らかな楕円曲線と節点環では[共通商を種数一のスタック曲線の連接層](../../sections/octad_stack_curve.tex) で記述できる。安定化群の位数は節点に残る単純の数である。[有界導来圏](../../sections/octad_stack_torelli.tex) だけでは位数二の一節点と二本の通常の環を区別しない。
 
+[重み零の枝に残る評価核](../../sections/octad_contract.tex) を使うと、楕円型・乗法型に加え加法型でも三成分までの共通商は[一成分上の傾斜](../../sections/octad_contract_heart.tex) に移る。整曲線と多重次数 (3,1) では通常の心が得られる。
+
+[縮約の生成束](../../sections/octad_perverse.tex) は二指標を持つ。[符号作用の商](../../sections/octad_perverse_local.tex) によって[加法型で三成分までの共通商](../../sections/octad_perverse_stack.tex) を記述する。粗曲線の尖点と接点の上にはそれぞれ四次と六次の二枝の特異点が来る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

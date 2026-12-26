@@ -1,34 +1,34 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3436,
+  "mathematical_version": 3437,
   "organization_revision": 7,
-  "scope": "反転とWalshの交叉で動く単純対象の二重被覆を節点まで延ばし、楕円型と乗法型の共通商を種数一のスタック曲線の連接層の圏として同定した。",
+  "scope": "加法型を含め三成分までの被約曲線で共通商を通常の心か一成分の傾斜に移し、尖点と接点の上のスタック曲線を決定した。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "反転とWalshの交叉で動く単純対象の二重被覆を節点まで延ばし、楕円型と乗法型の共通商を種数一のスタック曲線の連接層の圏として同定した。",
+    "note": "加法型を含め三成分までの被約曲線で共通商を通常の心か一成分の傾斜に移し、尖点と接点の上のスタック曲線を決定した。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/octad_vertex.tex:lem:octad-vertex",
-      "sections/octad_vertex_cover.tex:thm:octad-vertex-cover",
-      "sections/octad_stack.tex:prop:octad-stack",
-      "sections/octad_stack_curve.tex:thm:octad-stack-curve",
-      "sections/octad_stack_torelli.tex:cor:octad-stack-torelli"
+      "sections/octad_contract.tex:lem:octad-contract",
+      "sections/octad_contract_heart.tex:thm:octad-contract-heart",
+      "sections/octad_perverse.tex:lem:octad-perverse",
+      "sections/octad_perverse_local.tex:prop:octad-perverse-local",
+      "sections/octad_perverse_stack.tex:thm:octad-perverse-stack"
     ],
-    "checked": "位置ごとの評価とSerre双対、有限中心での層化、相対拡大の基底変換、両枝での中心指標と平方写像を点検した。二つの枝で同じ商因子を選ぶ操作、節点ごとの四条件と16n、歪群環の指標と不変行列、共通商の両方向の同値を点検した。",
-    "limits": "二捩れでWalshと交わる反転の全域。二次分岐は各正規化の枝での主張。共通商のスタック曲線モデルは楕円型と乗法型。加法型は含めない。独立監査なし。"
+    "checked": "真部分のEuler標数、滑らかな点を動かす消滅、特異点での大域生成、零次コホモロジーへの直交を点検した。順像の集中と忠実性、二つの非対角加群の積、二指標の基底、尖点と接点の不変座標を点検した。",
+    "limits": "被約で三成分まで。一般の非被約や四枝の加法型への主張ではない。最後の幾何的分類は加法型の三成分まで。節点の場合の局所表示では二枝をエタールに分ける。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The two-dimensional matrix detection lemma, the vertex curves and the equivalence with the tilted heart in papers/reflection.tex. The central double cover, matrix detection, common heart and path dimensions from papers/reflection.tex l:prod. No independent audit."
+      "The transform by the diagonal ideal from papers/reflection.tex s:heart and the conductor description for reduced quartics. The tilt supported on one branch and the explicit affine conductor of the additive quartics. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -630,15 +630,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of octad_vertex, octad_vertex_cover, octad_stack, octad_stack_curve, octad_stack_torelli.",
+    "scope": "Plan and integrated sectional checks of octad_contract, octad_contract_heart, octad_perverse, octad_perverse_local, octad_perverse_stack.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3405 (4e7d45b63), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8033 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 9243,
-    "current_description": "既存9238件と証明資産を保持。主稿に反転の共通商と種数一のスタック曲線を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 9248,
+    "current_description": "既存9243件と証明資産を保持。主稿に反転の加法型の共通商と符号商を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2887,8 +2887,8 @@
       ]
     },
     "after": {
-      "nodes": 12398,
-      "edges": 37723,
+      "nodes": 12403,
+      "edges": 37734,
       "sizes": [
         912,
         1274,
@@ -2922,18 +2922,18 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:octad-vertex",
-        "thm:octad-vertex-cover",
-        "prop:octad-stack",
-        "thm:octad-stack-curve",
-        "cor:octad-stack-torelli"
+        "lem:octad-contract",
+        "thm:octad-contract-heart",
+        "lem:octad-perverse",
+        "prop:octad-perverse-local",
+        "thm:octad-perverse-stack"
       ],
       "sizes": [
-        1995,
-        2009,
-        2010,
-        2012,
-        2013
+        1989,
+        1990,
+        1991,
+        1992,
+        2017
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2994,27 +2994,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3436,
+    "version": 3437,
     "results": [
       {
-        "command": "sections/octad_vertex*.tex",
+        "command": "sections/octad_contract*.tex",
         "result": "PASS",
-        "scope": "Compared the alternating contractions with Serre duality, checked the four-step restriction equivalence, the action on families and the specialization of all central ratios at the nodes. No independent audit."
+        "scope": "Checked partial supports, the dual of each closed point ideal, finiteness of the possible moving inclusions and the tilt supported on one branch. No independent audit."
       },
       {
-        "command": "sections/octad_stack*.tex",
+        "command": "sections/octad_perverse*.tex",
         "result": "PASS",
-        "scope": "Checked compatible choices of endpoint quotients, the four conditions at each node, high-degree equality, the local two-character generator and the converse using the same heart for any difference of the two bundles. No independent audit."
+        "scope": "Checked the vanishing of higher direct images, faithfulness and fullness of the relative functor, gluing off the exceptional point and the full multiplication on both characters. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 5 additional closures of sizes 1995, 2009, 2010, 2012, 2013 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 5 additional closures of sizes 1989, 1990, 1991, 1992, 2017 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 11 external labels and 9-page extract with 13 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 11-page integrated sections with 11 external labels and 9-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
