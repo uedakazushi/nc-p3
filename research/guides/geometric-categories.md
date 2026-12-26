@@ -3833,6 +3833,12 @@ PY
 
 [五次から四次への極限](../../sections/octad_edge.tex) で、[節点からの射影](../../sections/octad_edge_projection.tex) の三次曲面は三角形を持つ三次曲面に退化する。[指定する辺](../../sections/octad_edge_limit.tex) は固有変換の極限の二直線のうち、枝の指定点を通らない方である。全ての四角形の有限位数の鉛筆をこう実現できる。
 
+### 四重点での商の集合の全逆像
+
+[四つの判別式](../../sections/octad_star.tex) は放物線または直線を描く。[平行移動の剰余類](../../sections/octad_star_affine.tex) と [平方根の曲線の中心](../../sections/octad_star_center.tex) を使うと、原点を通る直線以外では余分な三対性が消える。
+
+[奇数の四つ組](../../sections/octad_star_fibres.tex) の交換まで許すと、[非可算個の共通部分](../../sections/octad_star_fibres_inverse.tex) だけで全ての商の集合が一致する。[一般値一、有限最大三](../../sections/octad_star_fibres_count.tex) で、直線の方向に和零の平方根を選べれば一母数族になる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
