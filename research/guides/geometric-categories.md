@@ -850,6 +850,8 @@ PY
 
 [平面](../../sections/isolated_picard_groups.tex) は位数27の群と整数の半直積、[二次曲面](../../sections/isolated_picard_groups_quadric.tex) は楕円曲線の二捩れと二方向の移動の半直積になる。[次数七](../../sections/isolated_picard_groups_seven.tex) の圏では有限位数の持上げが消え、階数三の自由アーベル群になる。五頂点の各代数の導来自己同値群はシフトを加えた階数四である。
 
+[共通の開部分の二端](../../sections/isolated_line.tex) を重み零の中心の関数体上で加える。[全ての束の分裂](../../sections/isolated_line_bundles.tex) から二頂点で生成でき、代数閉包上の箙は交互向きの六角形である。[自己同値の底での作用](../../sections/isolated_line_group.tex) は三次拡大のノルムによる拡大縮小に限る。元の三次元の圏を区別する最小層はこの共通の模型には含まれない。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
