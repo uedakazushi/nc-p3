@@ -1445,6 +1445,10 @@ PY
 
 [完全グラフの Prym は一定](../../sections/negative_complete.tex) で、[四回転で固定される印を持つ対角](../../sections/negative_complete_limit.tex) と一致する。[三十一被覆の表](../../sections/negative_complete_table.tex) では、次数二の楕円部分群の個数が 8 または 10 なら七次の圏が戻り、24 なら分割付き四点、60 なら一定となる。
 
+[台が交わらない二つの二次因子](../../sections/negative_cusps.tex) から、[安定な五極の七次全域を X₀(2) の異なる二点で表す](../../sections/negative_cusps_surface.tex)。同時の Fricke 対合を許す。一つの尖点なら [正規化成分の印](../../sections/negative_cusps_mark.tex) が残る。
+
+[節点を含めてエタールな被覆](../../sections/negative_semiabelian.tex) の [Prym の拡大類](../../sections/negative_semiabelian_class.tex) は一重複なら印の対を二度与える。[半アーベル群とアーベル商の主偏極](../../sections/negative_semiabelian_inverse.tex) だけで安定な五極の全域を分類できる。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
