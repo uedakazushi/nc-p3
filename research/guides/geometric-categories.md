@@ -2555,6 +2555,11 @@ PY
 
 [対数 Hessian](../../sections/product_quantum_fixed.tex) の階数が 1 以下のとき、実臨界値の絶対値は 8 以下である。[分裂点の局所式](../../sections/product_quantum_fixed_singularities.tex) では、絶対値が 8 を超える実母数に対し境界に A₁ と A₂ 以外の特異点はない。特異集合が射影的であることと合わせ、全係数で特異点は A 型の有理二重点に限り、最小解消は K3 曲面になる。
 
+### 種数 23 の偏極で量子圏を分類する
+
+[平方 44 の豊富な偏極](../../sections/product_quantum_genus_twenty_three.tex) から平方 4 の束が二つとも順序付きで戻る。第一射影が縮める曲線全体が滑らかな部分に入る点を使うと、特異な曲面でも四面体を復元できる。
+[全量子閉代表との往復](../../sections/product_quantum_genus_twenty_three_moduli.tex) では母数を 13 に固定する。データは偏極正規 K3 曲面だけであり、最小解消と引戻し準偏極でも同じ同型判定になる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
