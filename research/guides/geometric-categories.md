@@ -4015,6 +4015,10 @@ PY
 
 [巡回基底変換で連結エタール被覆を得る条件](../../sections/octad_basechange.tex) と [特殊値を含む有限復元](../../sections/octad_basechange_inverse.tex) により、分解できない場合の開曲面の集合の全逆像が得られる。[一般の鉛筆で位数と逆像の個数を決める](../../sections/octad_basechange_count.tex)。
 
+[偶ファイバーの本数](../../sections/octad_even.tex) と [巡回核の二捩れ条件](../../sections/octad_even_kernel.tex) から、[Walshとの交叉を含む場合の七類の上界](../../sections/octad_even_bound.tex) を得る。
+
+[二つの八重点](../../sections/octad_seven.tex) を使うと [次数二、四の基底変換の圏](../../sections/octad_seven_count.tex) と合わせて [同じ開曲面の集合を与える七類](../../sections/octad_seven_intersection.tex) が得られる。Walsh成分との交叉はこのうち一類である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
