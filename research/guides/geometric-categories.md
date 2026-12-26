@@ -846,6 +846,10 @@ PY
 
 [三つの単純の巡回](../../sections/isolated_heart.tex) と [正則加群の像](../../sections/isolated_heart_shift.tex) により曲面の導来同値は共通の整数シフトを除き心を保つ。[可逆両側加群](../../sections/isolated_heart_bimodule.tex) による三角関手の同定では既稿と同じ Bondal–Orlov 命題 A.3 を用いる。今回の原典再取得はできていない。
 
+[分岐のイデアルと線束](../../sections/isolated_picard.tex) が曲面上恒等な自己同値を与える。[曲面の作用は位数 27、12、3](../../sections/isolated_picard_base.tex) で、それぞれ三重被覆に持ち上げて [両側加群の有理次数](../../sections/isolated_picard_degree.tex) と組にすれば自己同値を区別できる。
+
+[平面](../../sections/isolated_picard_groups.tex) は位数27の群と整数の半直積、[二次曲面](../../sections/isolated_picard_groups_quadric.tex) は楕円曲線の二捩れと二方向の移動の半直積になる。[次数七](../../sections/isolated_picard_groups_seven.tex) の圏では有限位数の持上げが消え、階数三の自由アーベル群になる。五頂点の各代数の導来自己同値群はシフトを加えた階数四である。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
