@@ -310,7 +310,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [次数二の因子の対](../../sections/walsh_clifford_octad.tex) と [階数一の射](../../sections/walsh_clifford_octad_points.tex) により [有限基点を許す表示](../../sections/walsh_clifford_octad_inverse.tex) を分類する。[零から六点と八点の各族](../../sections/walsh_clifford_octad_strata.tex) は既約である。 [八点の場合](../../sections/walsh_clifford_involution.tex) は平面対合と偶シータ標数で決まる。[辺](../../sections/walsh_clifford_involution_edges.tex) は双接線の逆像を、[基点](../../sections/walsh_clifford_involution_seven.tex) は七点成分の例外束を与える。 [Walshへの持上げ](../../sections/walsh_clifford_lifts.tex) では [判別式12、24、28、44、76、108の六因子](../../sections/walsh_clifford_lifts_divisors.tex) で一部の印が失われる。
 
-[八基点のときの二移動](../../sections/walsh_clifford_even.tex) は平面対合で実現される。[固定曲線の偶シータ標数](../../sections/walsh_clifford_even_pair.tex) と商の分岐曲線の偶シータ標数ごとに [128の持上げ候補](../../sections/walsh_clifford_even_marks.tex) がある。
+[八基点のときの二移動](../../sections/walsh_clifford_even.tex) は平面対合で実現される。[固定曲線の偶シータ標数](../../sections/walsh_clifford_even_pair.tex) と商の分岐曲線の偶シータ標数ごとに [128の持上げ候補](../../sections/walsh_clifford_even_marks.tex) がある。 [固定曲線への制限](../../sections/walsh_clifford_fixed.tex) で二移動の捻りがこの曲線の偶シータ標数になる。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
