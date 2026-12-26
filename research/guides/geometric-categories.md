@@ -7263,6 +7263,10 @@ PY
 
 [二つのアフィン四点の接合](../../sections/plane_node_two.tex) では、一般に[対辺144と隣辺288の計432の圏](../../sections/plane_node_two_degree.tex) を得る。[置換群と積の同種類での可算無限性](../../sections/plane_node_two_monodromy.tex) により三つの必要性も分かる。[有理数での全候補の検算](../../computations/verify_plane_node_two.py) を付した。
 
+[四次元Prymの貼合せ](../../sections/plane_node_glue.tex) は八辺の閉路で記述できる。[偏極次数二の楕円部分多様体](../../sections/plane_node_glue_elliptic.tex) を使うと[一般の主偏極付きPrymから被覆が戻る](../../sections/plane_node_glue_inverse.tex)。
+
+[印の許容範囲は十点を除いた射影直線](../../sections/plane_node_opposite.tex) である。[閉路の二捩れ基底](../../sections/plane_node_opposite_kernel.tex) から、四楕円因子が相異なり群自己同型が符号だけなら[逆像は一本または二本](../../sections/plane_node_opposite_double.tex) と分かる。二本は向かい合う複比の積が負の一になる因子に限る。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

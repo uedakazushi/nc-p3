@@ -346,6 +346,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [二節点の二つの滑らかな Prym は一般に四つの圏](../../sections/plane_node_binodal_four.tex) を与え、[二面体群が作用する](../../sections/plane_node_binodal_group.tex)。 [アーベル商の追加で二候補、拡大一つで復元](../../sections/plane_node_rectangle_two.tex) できる。二候補は[同じ分岐四次を保つ二次変換](../../sections/plane_node_rectangle_odd.tex) で移り合う。 [八点の上の種数九曲線](../../sections/plane_node_eight_curve.tex) により、[九つの楕円曲線に分かれる Jacobi 多様体](../../sections/plane_node_eight_split.tex) を得る。 [一般の一点付き曲線だけから圏が戻り](../../sections/plane_node_nine_inverse.tex)、[自由対合の Prym が四つの楕円商をつなぐ](../../sections/plane_node_nine_free.tex)。 四つの楕円商の[積の同種類の逆像は非常に一般なら三本の有理曲線](../../sections/plane_node_cycle_three.tex) となる。 拡大類を残すと[階数一の任意の三群の積の同種類で非常に一般の圏を復元](../../sections/plane_node_three_product.tex) できる。 一般の二群の同型類だけでは[144と288、計432の圏](../../sections/plane_node_two_degree.tex) があり、積の同種類なら可算無限となる。
 
+[種数九の被覆の四次元Prym](../../sections/plane_node_glue_inverse.tex) は八辺の閉路と偏極次数二の楕円曲線から一般に印以外のデータを決める。 四楕円曲線が相異なり群自己同型が符号だけなら[十点を除いた直線が一本または二本](../../sections/plane_node_opposite_double.tex) 残る。
+
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。
