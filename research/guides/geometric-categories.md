@@ -1117,6 +1117,18 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [二つの乗法作用](../../sections/ore_field_pair.tex) の双有理共役は基底変更で与えられる。[二つの対数成分での相手](../../sections/ore_field_pair_closed.tex) を比較すると、二次錐の成分では各基底の上に [閉代表、アフィン直線と五類](../../sections/ore_field_pair_inverse.tex) がある。アフィン直線の一点では二点が合流する。
 
+### 二曲線の同種と剛性
+
+[同種対応の分岐](../../sections/ore_field_isogeny.tex) を二回の切断で比較し、[無限遠での局所系](../../sections/ore_field_isogeny_graph.tex) を使う。一定の比で動く二曲線が別の二曲線と各々同種なら、[座標も比も動かせない](../../sections/ore_field_isogeny_ratio.tex)。
+
+### 二回の切断で基底と反復回数を戻す
+
+[二つの反復の比の因子](../../sections/ore_field_indices.tex) が回数と二つの文字を決める。非常に一般の圏なら [可除環と楕円曲線二つの積の同種類](../../sections/ore_field_indices_pair.tex) でよい。[一回の場合と一般点を忘れた場合](../../sections/ore_field_indices_one.tex) のいずれにも無限個の圏が残る。
+
+### 偏極を忘れたKummer曲面からの復元
+
+二回の反復から得る [Kummer曲面の超越部分](../../sections/ore_field_kummer.tex) の間に [非零の有理Hodge射](../../sections/ore_field_kummer_factor.tex) があれば、非常に一般の側の二曲線を同種まで取り出せる。[一般点と併せると圏と二回の番号](../../sections/ore_field_kummer_inverse.tex) が決まる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
