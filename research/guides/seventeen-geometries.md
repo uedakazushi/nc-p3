@@ -316,6 +316,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 八基点の適合切断があれば [対合の延長](../../sections/walsh_double_web.tex) と [固定曲面の平方根](../../sections/walsh_double_web_theta.tex) から [二つの対称行列式の和が平方になる表示](../../sections/walsh_double_web_pair.tex) を得る。 [商のBrauer群](../../sections/walsh_double_descent.tex) と [分岐での基本変換](../../sections/walsh_double_descent_difference.tex) で、同定を保てば [二つの向きだけが残る](../../sections/walsh_double_descent_sign.tex)。
 
+滑らかな適合切断全般で、[四束の無限小近傍への延長](../../sections/walsh_atiyah.tex) が [中心方程式の係数](../../sections/walsh_atiyah_coordinates.tex) を決める。[Atiyah類の共通核](../../sections/walsh_atiyah_direction.tex) が法方向の直線となる。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。

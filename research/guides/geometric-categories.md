@@ -4339,6 +4339,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [固定曲面に沿う基本変換](../../sections/walsh_double_descent_difference.tex) により同じ二表示に対する類の差は商から来る。
 従って [中心の同定を保つときの残りは符号](../../sections/walsh_double_descent_sign.tex) である。符号を忘れることは反対窓への取替えを許すことに対応する。
 
+### 四つの球面束で中心の法方向を選ぶ
+
+[切断の無限小近傍](../../sections/walsh_atiyah.tex) への個々の束の延長を調べれば、隣接射の延長と二段の関係の保持は自動である。[中心座標の作用](../../sections/walsh_atiyah_coordinates.tex) によって方程式が同じ次数まで決まる。
+[四つのAtiyah類の共通核](../../sections/walsh_atiyah_direction.tex) は16次元の空間の中の一本の直線である。これは全ての滑らかな適合切断に使える。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
