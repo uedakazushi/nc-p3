@@ -1996,6 +1996,10 @@ PY
 
 [交叉の二端点](../../sections/square_fricke.tex) は安定曲線の境界と重複度一、二で交わる。[二つの曲線を交換する Fricke 対合](../../sections/square_fricke_dual.tex) は二端点を交換する。[二曲線が同型になる四圏](../../sections/square_fricke_fixed.tex) のうち二圏だけで有標同型が成り立つ。
 
+[五つの輪の二次被覆](../../sections/square_cover.tex) は座標を二乗して行列式の二因子の交線を与える。[反不変な層の自乗](../../sections/square_cover_trace.tex) は捩れを除くと節点のイデアルになる。[積を持つ層での逆構成](../../sections/square_cover_inverse.tex) が交叉の全圏に共通である。
+
+[相対対合](../../sections/square_norm.tex) と[ノルム](../../sections/square_norm_family.tex) により、[被覆上の偏極を一つ指定した族の往復](../../sections/square_norm_inverse.tex) が得られる。指定する偏極の類は二枚の有限エタール被覆であり、幾何点ではどちらの選択でも同じ圏となる。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。

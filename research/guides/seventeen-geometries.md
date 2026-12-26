@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。[偏極を忘れた一般の K3 と可除環](../../sections/quantum_period_inverse_category.tex)。非閉類での双有理判定 | 高。K3と双有理変換を結ぶ |
 | [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | 二次錐上の動く切断と自己同型、楕円曲線の二捩れ・四捩れ。合流時の切断の比較 | 高。量子成分との境界を共有 |
-| R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。商の弧を固定して量子側の五類、可換側の十七類に退化。族での自然性が課題 | 中。反転との交叉が二捩れで読める |
+| R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。[正規化の吹上げと交叉の族](seventeen-geometries.md#純平方の極限と反転成分)。三枝の貼合せを越える圏の族の降下が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
 | [S(2,3)](seventeen-geometries.md#平面七点と二重平面) | 6、[三変数の二次導分](../../sections/polynomial_pullback_component.tex) | 周期1。[全域と固定因子の逆構成](../../sections/plane_seven_category.tex) | 長さ七の平面スキームと固定因子。次数2の del Pezzo、七双接線、Prymによる復元を特異曲線へ延ばす問題 | 高。E7と種数三の幾何 |
 | [E(3)](seventeen-geometries.md#例外成分の境界) | 0、例外稠密軌道と一母数族を含む境界 | 周期1。[有理正規曲線、平面、中央で全域](../../sections/exceptional_curves.tex) | ねじれ三次と切断、種数一・二の曲線、平面と中心的な境界。異なる成分からの退化を比較 | 中。例外軌道からの特殊化 |
@@ -101,6 +101,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [二点付き種数一安定曲線の粗モジュライ](../../sections/square_marked_surface.tex) は正規化した射影商の可換点の重み (2,3) の吹上げである。 一つの弧で[最大の接触次数とその極限](../../sections/square_contact_maximum.tex)、[それ未満の全ての次数と極限](../../sections/square_contact_all.tex) を決定できる。
 
 [順序の反転による固定スキーム](../../sections/square_reversal_fixed.tex) を使うと、[反転成分との交叉](../../sections/square_reversal_scheme.tex) は非自明二捩れの被約な部分になる。 [二次同種写像の双対との交換](../../sections/square_fricke_dual.tex) は五つの輪の商点と非 AS 商点を交換し、[二曲線が同型になる四圏](../../sections/square_fricke_fixed.tex) を特定できる。
+
+[二次被覆の反不変な層と積](../../sections/square_cover_inverse.tex) で、滑らかな曲線と五つの輪の交叉を一様に復元できる。 [族の同値](../../sections/square_norm_inverse.tex) ではノルムを指定した二つの偏極の選択を残す。
 
 純平方の滑らかな鉛筆では [割線曲面](../../sections/relative_secants.tex) の [完全線型系が全ての極限を与える](../../sections/relative_secants_limit.tex)。[半標準極限から鉛筆と法方向へ戻す](../../sections/relative_limit_inverse.tex)。[同じ曲線に四つの偏極が現れる](../../sections/relative_limit_roots.tex)。[次数六の楕円商](../../sections/relative_abel.tex) を介し、[一般の極限でこの四つに尽きる](../../sections/relative_abel_four.tex)。分解可能な法方向では [反転成分に由来する第五の半標準束](../../sections/relative_trace.tex) と [四次超曲面の鉛筆](../../sections/relative_trace_branches.tex) が現れる。
 
