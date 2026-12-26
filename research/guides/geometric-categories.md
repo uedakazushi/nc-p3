@@ -616,6 +616,8 @@ PY
 
 [分岐因子の三捩れ対称性の排除](../../sections/central_nineteen.tex) により、[種数十九の抽象曲線](../../sections/central_nineteen_quotient.tex) から二重被覆と三重被覆が同時に戻る。[偏極と微分を添える](../../sections/central_nineteen_classes.tex) と三捩れの部分群を選んだ圏を分類できる。[八十一枚の写像](../../sections/central_nineteen_map.tex) を残せば、全ての点で分岐する唯一のファイバーから偏極も戻る。
 
+[シータの基底から順に特異点を取る](../../sections/central_prym_torelli.tex) と、最小の正次元の層から [割線の交点と双対多様体内の曲線](../../sections/central_prym_torelli_curve.tex) が得られる。[偏極同型の持上げ](../../sections/central_prym_torelli_group.tex) により、[六次元と十八次元の偏極Prym](../../sections/central_prym_torelli_classes.tex) から接触曲線とその三重被覆がそれぞれ戻る。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
