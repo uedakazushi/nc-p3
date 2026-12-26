@@ -156,7 +156,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 二族の交叉と量子形
 
-[全域の二族の交叉](../../sections/product_cubic_global.tex) の線型包が [量子形の特徴付け](../../sections/product_cubic_global_quantum.tex) を与える。
+[全域の二族の交叉](../../sections/product_cubic_global.tex) の線型包が [量子形の特徴付け](../../sections/product_cubic_global_quantum.tex) を与える。[量子形の共通部分](../../sections/product_cubic_triangles.tex) は四点、直線と二点、全空間の三種で、[射影枠](../../sections/product_cubic_triangles_frame.tex) は可換点を検出する。
 
 ## 成分別の証明と交叉
 

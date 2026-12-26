@@ -2120,6 +2120,12 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [量子形の判定](../../sections/product_cubic_global_quantum.tex) は交叉の台が第一の射影三空間を張ることと同値である。
 四点での二つの射影同型の比較から、面値が固有値の比として得られる。
 
+### 量子形の特殊値
+
+[二族に共通な部分](../../sections/product_cubic_triangles.tex) は四点、直線と二点、射影三空間のいずれかである。
+面値が 1 となる面が一つあるだけなら、点対応と違って共通部分の四点は変わらない。
+[相対判定](../../sections/product_cubic_triangles_frame.tex) では台の点に替えて切断を用いる。射影枠があれば基底の上で可換な一辺に戻る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
