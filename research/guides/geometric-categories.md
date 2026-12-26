@@ -2245,6 +2245,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [二つの線束と拡大](../../sections/product_weak_fano_direction.tex) は可換点での五次元極限が特異、可約あるいは非被約でも復元できる。
 [抽象同型と一次変形](../../sections/product_weak_fano_direction_inverse.tex) では方向が射影変換を除いて一意に戻る。非可換点の直線空間とは一次拡大の有無で区別できる。
 
+### 五次元空間の変形を層の変形で記述する
+
+[直像層の自己拡大](../../sections/product_weak_fano_sheaf.tex) は非可換点でも可換点上の極限でも一次が 45 次元、二次以上は零である。極限では因子を動かす 44 方向と一次元の商が現れる。
+[局所 Artin 環上の対応](../../sections/product_weak_fano_sheaf_artin.tex) では、底の四次元二次曲面の同定を選ぶと抽象変形と層の平坦変形が同じになる。ここでは五次元空間自体の変形を扱う。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
