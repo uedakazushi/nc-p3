@@ -3882,6 +3882,10 @@ PY
 
 [楕円二重被覆の上の六点](../../sections/reflection_discrete_prym.tex) を取ると、一般には [種数四の超楕円曲線とエタール二重被覆](../../sections/reflection_discrete_prym_cover.tex) を得る。[Prym の主偏極付き分解](../../sections/reflection_discrete_prym_split.tex) の二つの因子は楕円曲線と種数二のヤコビ多様体である。被覆を固定しても六点の持上げの偶奇は一般に二通り残る。
 
+### 同じ主偏極付き Prym を持つ商の圏
+
+原始類も固定した一般のファイバーは [二十四平面に沿う二重被覆と四元群](../../sections/reflection_prym_grid.tex) で記述できる。[二つの線織の順次吹上げ](../../sections/reflection_prym_grid_lines.tex) のあと、三重点の直線を分離すれば [標準特異点だけを持つモデル](../../sections/reflection_prym_grid_cover.tex) を得る。ここで固定しているのは主偏極付きの積で、六点の持上げの偶奇は圏の側に残る。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
