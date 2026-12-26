@@ -7321,6 +7321,10 @@ PY
 
 [双対の鉛筆からの復元](../../sections/plane_node_origin.tex) により、[三つの二次曲線と一本の持上げと一点](../../sections/plane_node_origin_inverse.tex) で圏に戻る。[原点の印を忘れた一般のファイバー](../../sections/plane_node_origin_degree.tex) は八類である。
 
+[自由な四元群を持つ種数五の超楕円曲線](../../sections/plane_node_five.tex) は[七次の双対Prymの鉛筆の二重被覆](../../sections/plane_node_five_pencil.tex) でもある。[二点の和](../../sections/plane_node_five_sum.tex) が圏を復元する。
+
+[二組の衝突での変動](../../sections/plane_node_variation.tex) は異なる。解析的に非常に一般には[準同型が消え](../../sections/plane_node_variation_hom.tex)、[二つのKummer曲面間に支配的有理写像もない](../../sections/plane_node_variation_k3.tex)。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
