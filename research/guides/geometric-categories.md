@@ -600,6 +600,8 @@ PY
 
 [一点での延長](../../sections/central_del_pezzo.tex) を使うと平面の表示を直接持たない二次曲面も扱える。[全ての滑らかなdel Pezzo曲面での構成](../../sections/central_del_pezzo_order.tex) と [圏からの復元](../../sections/central_del_pezzo_classes.tex) で、曲面と滑らかな反標準曲線と非零三捩れの組が階数九の所定の代数のアーベル圏と有界導来圏を分類する。被覆だけでは三捩れの符号が消える。
 
+[二線束からの逆構成](../../sections/central_quiver.tex) では三捩れの指標のほか、変曲点を三組に分けたうちの一組を記録する。[箙](../../sections/central_quiver_arrows.tex) の各始点は被覆への一つの持上げを選ぶ。[代数の同型と導来同値](../../sections/central_quiver_classes.tex) を比べると、自己同型のない三次曲面の三つ組では同じ導来圏を与える九頂点の代数がこの形で52488類ある。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
