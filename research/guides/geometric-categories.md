@@ -2525,6 +2525,11 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 
 [四平面の吹上げ](../../sections/product_quantum_kulikov.tex) で四面体の境界の重心細分が現れる。さらに全空間に残る二十四節点を六枚の二次曲面で小解消すると、[Kulikov 模型](../../sections/product_quantum_kulikov_model.tex) の二重曲線は全て両側で自己交叉 −1 となる。六枚の次数 4 の弱 del Pezzo 曲面に現れる収縮曲線は、小行列式の消滅で A₁ から A₂ に変わる。
 
+### 平滑化の一次の切断
+
+[四つの六角形](../../sections/product_quantum_hexagons.tex) では、多重次数零の束の輸送は三角積の平方になる。二つの射影を残した III 型の中心ファイバーでは、十二本の例外直線での貼合せも使うと係数の一斉符号変更まで区別できる。
+[平滑化の一次の切断](../../sections/product_quantum_hexagons_smoothing.tex) はこの最後の符号も検出する。収縮した十四成分の曲面では、四つの六角形上の切断の頂点での値によって許容条件と逆構成を記述できる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
