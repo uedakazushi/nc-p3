@@ -40,7 +40,7 @@
 | [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。整曲線上の八点から復元。可約曲線での判定 | 高。曲面と三空間の比較 |
 | [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
 | Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。二交点で輸送を比較 | 中。二つの交点が他の幾何を結ぶ |
-| Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。分岐の双有理不変性が問題 | 高。楕円曲線と Brauer 類を結ぶ |
+| Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。[双有理分類](../../sections/bell_division_inverse.tex) で二境界が合流。圏の自己同値と可除代数の自己同型の差 | 中。楕円曲線と Brauer 類を結ぶ |
 | 孤立split | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較 | 後続。被約化の限界と復元を証明 |
 | [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。特異Prymでの標識の復元 | 高。純平方と反転の共通部分への全射、Bell 片側反転との交叉 |
 | 反対型 C_op⁺ | 0、閉・開各一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数4の自己同型の二固定点を結ぶ二次曲線と楕円曲線。二直線への退化が分裂。積を独立に特殊化したときの余分な点を除く条件 | 中。拡大を接線から復元 |
@@ -254,7 +254,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 追加単純の中心と分岐
 
-[第三の分割と中心](../../sections/bell_center_finite.tex)。[二色の四元数代数](../../sections/bell_quaternion_center.tex)。[種数一の二重被覆と二つの多角形](../../sections/bell_cover_inverse.tex) で全域。[分岐四次曲面による復元](../../sections/bell_ruled_inverse.tex)。 [二色の次数](../../sections/bell_birational.tex) で [二つの四元数](../../sections/bell_birational_symbols.tex) に分解できる。[二つの境界の可除代数](../../sections/bell_birational_boundary.tex) は双有理に一致する。 [二段の分岐](../../sections/bell_valuation.tex) で [曲面の閉点の上](../../sections/bell_valuation_curve.tex) を除き、[一変数の零と極](../../sections/bell_valuation_horizontal.tex) から楕円曲線と二重被覆を得る。 他の付値からの候補は [二つの平方類](../../sections/bell_vertical.tex) と [母数の比](../../sections/bell_vertical_ratio.tex) により [三つの中間曲線への被覆](../../sections/bell_vertical_curves.tex) になる。
+[第三の分割と中心](../../sections/bell_center_finite.tex)。[二色の四元数代数](../../sections/bell_quaternion_center.tex)。[種数一の二重被覆と二つの多角形](../../sections/bell_cover_inverse.tex) で全域。[分岐四次曲面による復元](../../sections/bell_ruled_inverse.tex)。 [二色の次数](../../sections/bell_birational.tex) で [二つの四元数](../../sections/bell_birational_symbols.tex) に分解できる。[二つの境界の可除代数](../../sections/bell_birational_boundary.tex) は双有理に一致する。 [二段の分岐](../../sections/bell_valuation.tex) で [曲面の閉点の上](../../sections/bell_valuation_curve.tex) を除き、[一変数の零と極](../../sections/bell_valuation_horizontal.tex) から楕円曲線と二重被覆を得る。 他の付値からの候補は [二つの平方類](../../sections/bell_vertical.tex) と [母数の比](../../sections/bell_vertical_ratio.tex) により [三つの中間曲線への被覆](../../sections/bell_vertical_curves.tex) になる。 [座標の交点](../../sections/bell_division.tex) と [三つの中間曲線の分岐](../../sections/bell_division_axis.tex) を調べると、[一般点の可除代数](../../sections/bell_division_inverse.tex) は滑らかな範囲で圏を復元し、二つの境界だけを同一視する。
 
 ### 量子と対数型
 

@@ -732,6 +732,10 @@ PY
 
 二変数の部分体で非自明な付値では [二つの平方類の独立性](../../sections/bell_vertical.tex) が必要である。[二つの母数の比](../../sections/bell_vertical_ratio.tex) による計算で候補は [三つの中間曲線への二重被覆](../../sections/bell_vertical_curves.tex) に限られ、それぞれに対応する付値を構成できる。
 
+### Bell 追加単純の可除代数の同型判定
+
+[座標の零と極の交点](../../sections/bell_division.tex) からは正の種数の被覆は増えない。[三つの中間曲線の分岐](../../sections/bell_division_axis.tex) で、二段の留数から得る正の種数の被覆は滑らかな場合にただ一つである。[双有理分類](../../sections/bell_division_inverse.tex) では滑らかな範囲で圏を復元でき、二つの境界が一つに合流する。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
