@@ -3804,6 +3804,10 @@ PY
 
 二つの二次曲線では [全ての非零の差](../../sections/reflection_conic_classes.tex) で周期による往復が成立する。差が有限位数なら、位数と原始根の逆数対を固定し、[六点の因子の重複度](../../sections/reflection_conic_classes_six.tex) と [三つの標点を持つ二重被覆](../../sections/reflection_conic_classes_curve.tex) で判定できる。二つの標点の上の点を同時に反転しても同じ類になる。分岐に重複があれば特異または可約な被覆も使う。
 
+### 二成分の鉛筆で無限位数の周期をそろえる
+
+二つの二次曲線なら、[推移群の平均](../../sections/reflection_conic_images.tex) は各組四点ずつで行う。平行移動が消えない場合には [二つの二次方程式の根の比](../../sections/reflection_conic_images_ratio.tex) を比較する。非可算個の共通類があれば、[二つの四点の組の平行移動](../../sections/reflection_conic_images_compare.tex) に帰着できる。ここまででは平行移動がファイバーごとに変わってよい。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
