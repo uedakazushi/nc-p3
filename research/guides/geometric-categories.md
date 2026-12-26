@@ -2201,6 +2201,12 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [節点ごとの反射を含めた作用](../../sections/product_weak_fano_nodes_action.tex) の跡は偏極平面で 18、直交補で −20 となり、後者の作用そのものが −1 になる。
 [平坦極限と固定点](../../sections/product_weak_fano_nodes_family.tex) では節点のない場合の二乗の固定点の長さが 344 と分かる。重複度を含む。
 
+### 節点数が決める三つの力学
+
+[節点上の直線の格子](../../sections/product_weak_fano_entropy.tex) から、節点は十個以下で九個だけは起こらない。
+[自己同型の分類](../../sections/product_weak_fano_entropy_types.tex) は 0〜7 個で正のエントロピー、8 個で二つの次数が共に 4 の種数一の曲線束、10 個で交換対合となる。
+十個であることは四式を同時に対称にできることと同値である。各個数の実現は三重線型形式全体に対する主張である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
