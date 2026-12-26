@@ -7317,6 +7317,10 @@ PY
 
 [三分岐点と非退化な二捩れ部分群](../../sections/plane_node_kummer.tex) の対応から、[型 (1,4) の偏極アーベル曲面と一点](../../sections/plane_node_kummer_inverse.tex) で相異なる七点を分類できる。[除く四曲線](../../sections/plane_node_kummer_divisor.tex) は一つずつ通常三重点を持つ。
 
+[六接線の四重被覆](../../sections/plane_node_sextic.tex) から[三つの二次曲線で分岐するKummer曲面](../../sections/plane_node_sextic_model.tex) が現れ、[四本の共通接線の二つの持上げ](../../sections/plane_node_sextic_lines.tex) が四例外曲線と除く四曲線を区別する。
+
+[双対の鉛筆からの復元](../../sections/plane_node_origin.tex) により、[三つの二次曲線と一本の持上げと一点](../../sections/plane_node_origin_inverse.tex) で圏に戻る。[原点の印を忘れた一般のファイバー](../../sections/plane_node_origin_degree.tex) は八類である。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

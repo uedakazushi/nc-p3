@@ -358,7 +358,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 二節点では[種数一の曲線上の二対](../../sections/plane_node_halves.tex) と[線束の和](../../sections/plane_node_halves_sum.tex) が接触直線を決める。 [百四選択](../../sections/plane_node_klein_all.tex) は[四次元立方体の対称群](../../sections/plane_node_klein_group.tex) の四軌道に分かれる。
 
-一節点では[種数二の六分岐点と二捩れ](../../sections/plane_node_theta_all.tex) が八十と九十六の二軌道を与える。 相異なる七点は[型 (1,4) の偏極アーベル曲面と一点](../../sections/plane_node_kummer_inverse.tex) で分類され、[三重点を持つ四曲線](../../sections/plane_node_kummer_divisor.tex) を除く。
+一節点では[種数二の六分岐点と二捩れ](../../sections/plane_node_theta_all.tex) が八十と九十六の二軌道を与える。 相異なる七点は[型 (1,4) の偏極アーベル曲面と一点](../../sections/plane_node_kummer_inverse.tex) で分類され、[三重点を持つ四曲線](../../sections/plane_node_kummer_divisor.tex) を除く。 [三つの二次曲線の二重平面](../../sections/plane_node_sextic_model.tex) は十二節点と[四本の共通接線](../../sections/plane_node_sextic_lines.tex) を持つ。 [接線上の一本の持上げと一点](../../sections/plane_node_origin_inverse.tex) を添えると圏に戻り、[印を忘れると一般に八類](../../sections/plane_node_origin_degree.tex) が重なる。
 
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
