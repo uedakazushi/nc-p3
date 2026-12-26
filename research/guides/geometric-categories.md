@@ -2521,6 +2521,10 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [節点四面体の個数](../../sections/product_quantum_tetrahedron.tex) は、十節点の場合だけ五つで、それ以外は一つである。十節点の例外では、五平面表示の五つの係数のうち四つが一致し、残る一つが二つの圏を区別する。
 [量子閉代表の往復](../../sections/product_quantum_tetrahedron_polarized.tex) では、母数 λ を固定した幾何学的一般ファイバーの K3 曲面と平方 4 の準偏極一つを使う。四面体も頂点の名前も第二の射影も指定しない。母数の符号変更まで許すと可換類と反可換類が同一視される。
 
+### 十四成分のIII型退化
+
+[四平面の吹上げ](../../sections/product_quantum_kulikov.tex) で四面体の境界の重心細分が現れる。さらに全空間に残る二十四節点を六枚の二次曲面で小解消すると、[Kulikov 模型](../../sections/product_quantum_kulikov_model.tex) の二重曲線は全て両側で自己交叉 −1 となる。六枚の次数 4 の弱 del Pezzo 曲面に現れる収縮曲線は、小行列式の消滅で A₁ から A₂ に変わる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
