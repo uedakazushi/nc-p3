@@ -7,7 +7,7 @@
       "priority": 0,
       "status": "open",
       "objective": "全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。",
-      "next_action": "三次曲面の切断から現れる点三次と平行移動が他成分の一般点で現れる条件を比較する。",
+      "next_action": "次数と周期の差を使って、一般点で可換剰余体の付値を持つ成分から孤立splitを区別する。",
       "completion_condition": "各成分の全AS域で圏の定義と適用仮定を確認し、復元と逆構成の両合成が同型・圏同値を除いて恒等となることを証明する。特殊点・交叉上の記述を照合する。",
       "references": [
         "research/plan_ja.tex",
@@ -16,103 +16,85 @@
         "papers/elliptic-equivalences.tex",
         "research/walsh-equivalences.md",
         "papers/reflection.tex",
-        "sections/central_residue.tex",
-        "sections/central_residue_ore.tex",
-        "sections/central_residue_pole.tex",
-        "sections/central_character.tex",
-        "sections/central_character_rank.tex",
-        "sections/central_character_cone.tex",
-        "sections/central_weights.tex",
-        "sections/central_weights_symbols.tex",
-        "sections/central_weights_residue.tex",
-        "sections/central_line.tex",
-        "sections/central_line_flags.tex",
-        "sections/central_line_intrinsic.tex",
-        "sections/central_interval.tex",
-        "sections/central_interval_order.tex",
-        "sections/central_interval_degree.tex",
-        "sections/central_simple.tex",
-        "sections/central_simple_places.tex",
-        "sections/central_fibres_center.tex",
-        "sections/central_valuation_unique.tex",
-        "sections/central_valuation.tex",
-        "sections/central_fibres_surface.tex",
-        "sections/all_component_periods.tex",
-        "sections/central_fibres.tex",
-        "sections/central_character.tex",
-        "sections/central_character_cone.tex",
-        "sections/central_residue_pole.tex",
-        "sections/central_character_rank.tex",
-        "sections/central_residue.tex",
-        "sections/central_weights.tex",
-        "sections/central_weights_residue.tex",
-        "sections/central_valuation_inverse.tex",
-        "sections/central_weights_symbols.tex",
-        "sections/central_line_flags.tex"
+        "sections/isolated_division.tex",
+        "sections/isolated_division_forms.tex",
+        "sections/isolated_division_center.tex",
+        "sections/isolated_branch.tex",
+        "sections/isolated_branch_residue.tex",
+        "sections/isolated_branch_curve.tex",
+        "sections/isolated_places.tex",
+        "sections/isolated_places_curve.tex",
+        "sections/isolated_places_vertical.tex",
+        "sections/isolated_places_intrinsic.tex",
+        "sections/isolated_transport.tex",
+        "sections/isolated_transport_curve.tex",
+        "sections/isolated_transport_inverse.tex",
+        "sections/isolated_category.tex",
+        "sections/isolated_split_component.tex",
+        "sections/split_representatives.tex",
+        "sections/split_inverse_windows.tex",
+        "sections/category_domains.tex",
+        "sections/isolated_division_center.tex",
+        "sections/isolated_branch.tex",
+        "sections/isolated_branch_residue.tex",
+        "sections/isolated_branch_curve.tex",
+        "sections/isolated_places_intrinsic.tex"
       ],
-      "current_result": "中心の全ての点で付値と剰余可除環を決定した。付値の有理区間の座標を比較すると錐でも頂点と無限遠が区別でき、全有限切断の一般点が可除環だけから戻る。",
-      "remaining_obligations": "滑らかな点三次上の非捩れ移動。Ore拡大の係数は任意の可換体。滑らかな点三次で平行移動が非捩れ。生成元が非負の付値に限る。滑らかな点三次上の非捩れ移動。中心への制限が非自明な全正規化離散付値。滑らかな点三次上の非捩れ移動。圏の一般点だけによる圏の一意性は錐の場合。滑らかな点三次上の非捩れ移動。錐を含む。独立監査なし。",
-      "verification": "三次Veroneseの次数零部分、右加群の誘導、共役の非自明性と極の分岐指数を点検した。一次項の階数二での反復代入と階数一での三つの二変数三次、反可換性の矛盾を点検した。正負両方の重み、中心記号の超越性、正規化条件と重み零の分数を点検した。有限値での単元、錐の二付値、指数三の例外とアフィン直線の復元を点検した。中心上の正規化、零を通る区間、端点での直和分解と座標変換の整数性を点検した。",
+      "current_result": "孤立splitの一般点を有理中心上で次数九、周期三の可除環と決定した。二段の留数で選ぶ二つの付値から等調和楕円曲線と三捩れ点が戻り、五直線の貼合せと横断方向を復元できる。",
+      "remaining_obligations": "孤立splitの一圏の一般点。有限計算は表示と各等式に限る。孤立splitの一般点。まず選んだ二つの付値での計算。孤立splitの可除環の中心の全ての素因子付値。孤立splitの圏の同型類の復元。可除環の自己同型の全てを圏に持ち上げるとはしない。独立監査なし。",
+      "verification": "三十六組の移動、全ての三文字、中心式と二記号の関係をEisenstein整数で検算し、中心の拡大次数と次数零部分を点検した。記号の向きと三乗の除去、無限遠の位数、三変曲点の因子と非自明な被覆を点検した。一様化元の変更、曲線体への帰着、超越的な剰余の生成と二つの留数の符号を点検した。二つのKummer生成元、固定点での逆倍率、三点の巡回置換と輸送の向きを点検した。",
       "current_inputs": [
         {
-          "path": "sections/central_residue.tex",
-          "label": "lem:central-residue"
+          "path": "sections/isolated_division.tex",
+          "label": "lem:isolated-division"
         },
         {
-          "path": "sections/central_residue_ore.tex",
-          "label": "prop:central-residue-ore"
+          "path": "sections/isolated_division_forms.tex",
+          "label": "lem:isolated-division-forms"
         },
         {
-          "path": "sections/central_residue_pole.tex",
-          "label": "lem:central-residue-pole"
+          "path": "sections/isolated_division_center.tex",
+          "label": "thm:isolated-division-center"
         },
         {
-          "path": "sections/central_character.tex",
-          "label": "lem:central-character"
+          "path": "sections/isolated_branch.tex",
+          "label": "lem:isolated-branch"
         },
         {
-          "path": "sections/central_character_rank.tex",
-          "label": "lem:central-character-rank"
+          "path": "sections/isolated_branch_residue.tex",
+          "label": "lem:isolated-branch-residue"
         },
         {
-          "path": "sections/central_character_cone.tex",
-          "label": "cor:central-character-cone"
+          "path": "sections/isolated_branch_curve.tex",
+          "label": "thm:isolated-branch-curve"
         },
         {
-          "path": "sections/central_weights.tex",
-          "label": "lem:central-weights"
+          "path": "sections/isolated_places.tex",
+          "label": "lem:isolated-places"
         },
         {
-          "path": "sections/central_weights_symbols.tex",
-          "label": "lem:central-weights-symbols"
+          "path": "sections/isolated_places_curve.tex",
+          "label": "lem:isolated-places-curve"
         },
         {
-          "path": "sections/central_weights_residue.tex",
-          "label": "prop:central-weights-residue"
+          "path": "sections/isolated_places_vertical.tex",
+          "label": "lem:isolated-places-vertical"
         },
         {
-          "path": "sections/central_line.tex",
-          "label": "lem:central-line"
+          "path": "sections/isolated_places_intrinsic.tex",
+          "label": "thm:isolated-places-intrinsic"
         },
         {
-          "path": "sections/central_line_flags.tex",
-          "label": "thm:central-line-flags"
+          "path": "sections/isolated_transport.tex",
+          "label": "lem:isolated-transport"
         },
         {
-          "path": "sections/central_line_intrinsic.tex",
-          "label": "cor:central-line-intrinsic"
+          "path": "sections/isolated_transport_curve.tex",
+          "label": "prop:isolated-transport-curve"
         },
         {
-          "path": "sections/central_interval.tex",
-          "label": "lem:central-interval"
-        },
-        {
-          "path": "sections/central_interval_order.tex",
-          "label": "thm:central-interval-order"
-        },
-        {
-          "path": "sections/central_interval_degree.tex",
-          "label": "cor:central-interval-degree"
+          "path": "sections/isolated_transport_inverse.tex",
+          "label": "thm:isolated-transport-inverse"
         }
       ]
     },

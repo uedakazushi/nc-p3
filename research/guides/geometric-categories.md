@@ -788,6 +788,22 @@ PY
 
 片側反転の母数の四乗が無限位数なら、一般点の中心は有理関数体である。[埋込みのときの奇数の局所次数](../../sections/bell_mixed_line.tex) で中心の射をすべて記述できる。[一般点は三点を自由に置換](../../sections/bell_mixed_line_action.tex) でき、アーベル圏から来る作用は恒等である。[全母数での四元群の作用](../../sections/bell_mixed_line_exclusion.tex) により、任意の次元の量子トーラスの商可除環への埋込みも排除できる。
 
+### 孤立splitの一般点と二つの巡回代数
+
+[二つの量子平面](../../sections/isolated_division.tex) で [中心式と二組の三乗根](../../sections/isolated_division_forms.tex) を作る。一般点は [有理中心の上で次数九](../../sections/isolated_division_center.tex) の可除環である。前二段の係数は [整数環での検算](../../computations/verify_isolated_split_division.py) と [四つのテスト](../../tests/test_verify_isolated_split_division.py) で再現できる。`python3 computations/verify_isolated_split_division.py` を使う。
+
+### 三重被覆に残る楕円曲線と三捩れ点
+
+[周期三のBrauer類](../../sections/isolated_branch.tex) で一つの変数を分離し、[最初の留数](../../sections/isolated_branch_residue.tex) で決まる三重被覆を取ると、[等調和楕円曲線と非零三捩れ](../../sections/isolated_branch_curve.tex) が分岐とその被覆で得られる。
+
+### 正の種数の分岐が一本になる二つの付値
+
+[最初の留数の拡大上に残る類](../../sections/isolated_places.tex) は一様化元に依存しない。[曲線体上の記号](../../sections/isolated_places_curve.tex) で [係数体に非自明な付値](../../sections/isolated_places_vertical.tex) を除けば、[可除環だけから二つの付値と等調和曲線の被覆](../../sections/isolated_places_intrinsic.tex) が戻る。
+
+### 留数の向きと五直線
+
+二つの付値の [正則微分の倍率](../../sections/isolated_transport.tex) は異なる。各楕円曲線の固定三捩れ部分群から [三結線と二つの等調和点](../../sections/isolated_transport_curve.tex) を作り、[横断方向までの逆構成](../../sections/isolated_transport_inverse.tex) を得る。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。

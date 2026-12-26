@@ -1,0 +1,52 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{lemma}[中心式と二組の三乗根]\label{lem:isolated-division-forms}
+次の元を取る。
+\[
+   x=a+b,\quad y=c+d,\quad s=x^3,\quad t=y^3,\quad
+   U=ab^2,\quad V=c^2 d,\quad N=Uxy .
+\]
+行番号 $j$、列番号 $k$ を零から始め、
+行列 $(B_{jk})_{0\le j\le m,0\le k\le n}$ を
+$\sum B_{jk}c^j d^{m-j}a^k b^{n-k}$ と読んで
+\[
+ G=\begin{pmatrix}1&1+\omega&-1-\omega\\
+ 2&2+2\omega&1+\omega\\ \omega&2&1\end{pmatrix},\qquad
+ W=\begin{pmatrix}-1-\omega&0&0&-1-\omega\\
+ -2-2\omega&3+3\omega&3&1+\omega\\1&0&0&1\end{pmatrix}
+\]
+と置く。$s=a^3+b^3,\ t=c^3+d^3,\ G,\ U^3,\ V^3$ は中心にあり、
+$V U^{-1}$ も商可除環の中心に入る。さらに
+\[
+\begin{aligned}
+ G^3 &=s^2t^2+27(tVU^2+sV^2U),\\
+ xy&=\omega yx,\qquad NW=\omega WN,\qquad
+ [x,N]=[x,W]=[y,N]=[y,W]=0,\\
+ N^3&=U^3 st,\qquad W^3=s^3t^2+27s^2 V^2 U .
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+$ab=\omega ba$ と $cd=\omega dc$ から最初の二つの立方を得る。
+交換式で $X_i$ を $V$ の右へ、$U$ を $Y_j$ の右へ送ると
+それぞれ $\omega^2 V X_i,\ \omega^2 Y_j U$ である。
+従って $U,V$ は可換で、どちらを $Z$ としても
+$X_i Z=\omega^2 Z X_i,\ Y_j Z=\omega ZY_j$ となる。
+これで二つの三乗と比の中心性が分かる。
+また $xy=\omega yx$ と合わせて $N$ と $x,y$ の可換性及び
+$N^3$ の式を得る。
+
+残りは上の行列の積である。再現手順を記す。
+前補題の $C$ を用いて $X_i c^j d^{m-j}$ の最初の二文字を交換し、
+残りに繰り返す。新たに左に出た $d$ の後に $c$ が $v$ 個あれば
+係数に $\omega^{-v}$ を掛ける。次に左側の $a^k b^{n-k}$ の右端から
+この操作を繰り返し、右端に残った $a$ の前に $b$ が $u$ 個あれば
+$\omega^{-u}$ を掛ける。この段階の分母は $(1-\omega)^{mn}$ である。
+これで $s,t,G$ と四文字の交換子、$W$ と $x,y$ の交換子は全て零になる。
+$G^3$ は $s^2t^2$ の九項を除くと、添字 $(j,k)$ が
+$(2,2),(5,2),(4,1),(4,4)$ の四項だけで全係数が $27\omega$、
+$W^3$ は $s^3t^2$ を除くと $(4,1),(4,4),(4,7)$ に
+順に $27\omega,54\omega,27\omega$ が残る。
+これで立方の式を得る。$W$ の二色の次数差から $UW=\omega WU$ である。
+\path{computations/verify_isolated_split_division.py} は前補題の
+三十六組からこの計算までを $\mathbb Z[\omega]$ で検算する。
+\end{proof}
