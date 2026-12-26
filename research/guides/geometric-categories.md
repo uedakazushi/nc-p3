@@ -590,6 +590,8 @@ PY
 
 [各点の上の有理区間](../../sections/central_interval.tex) の座標は整数だけしか動かせない。[端点の法一での違い](../../sections/central_interval_order.tex) から錐でも無限遠と頂点は区別でき、[分数の二つの次数](../../sections/central_interval_degree.tex) も戻る。
 
+[二変曲接線の比](../../sections/central_flex.tex) から分岐の向き付き三捩れをもつ可除環を作る。[巡回三次曲面の二直線の差](../../sections/central_flex_order.tex) が平面上の階数九の代数を与え、単純の三枚被覆は元の三捩れから戻る。[誘導した加群の射](../../sections/central_flex_induction.tex) は三次曲面上の三つの線束のコホモロジーで計算できる。鉛筆の三次曲面と、この補助的な巡回三次曲面を区別する。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
