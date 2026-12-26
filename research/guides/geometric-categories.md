@@ -608,6 +608,8 @@ PY
 
 [自然変換の環](../../sections/central_derived_pencil.tex) で一歩の変換を三乗すると平面切断、[九乗で切る](../../sections/central_derived_pencil_residue.tex) と種数十の三重曲線が戻る。微分の値を付けた [曲面の圏による分類](../../sections/central_derived_pencil_classes.tex) は鉛筆の全ての三次曲面を許す。非零三捩れと一枚を選び直して得る三角同値類の集合は、二つの四生成圏が同値なら一致し、非同値なら交わらない。
 
+[被覆上の反標準類](../../sections/central_marking.tex) はノルムが切断の偏極である三つの線束の一つになる。[二次変換](../../sections/central_marking_action.tex) がこれを保ち、切断の同定と倍率を保つ範囲で [17496枚の連結被覆が三つ](../../sections/central_marking_group.tex) 現れる。固定した切断の偏極を保つ平行移動は三成分を入れ替える。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
