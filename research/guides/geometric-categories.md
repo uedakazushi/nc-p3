@@ -2280,6 +2280,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [平面ファイバーの族による三次式](../../sections/product_weak_fano_cycle.tex) は整コホモロジーで消え、Chow 群では Abel–Jacobi 像が二つの偏極の差になる。非可換点で滑らかな場合には二倍しても零にならない。
 [標識を付けた中間 Jacobi 多様体](../../sections/product_weak_fano_cycle_torelli.tex) はテータ因子とこの点から一辺を向きを除いて復元する。さらに平面ファイバーの Abel 像の平行移動類を残せば向きも戻る。
 
+### 反転成分の一定の周期と動く一点
+
+[一般の次数八の楕円鉛筆](../../sections/product_weak_fano_reflection.tex) の上で、中間 Jacobi 多様体を固定したまま Abel–Jacobi 像が次数 6 の楕円曲線の平行移動上を動く。原点を通らず、四つの二捩れ点が抜ける。
+[主偏極と一点](../../sections/product_weak_fano_reflection_inverse.tex) から無標識の圏が戻る。余次元三サイクルは無限位数も四以上の任意の偶数位数も取る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

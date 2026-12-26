@@ -202,7 +202,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [滑らかな直線空間](../../sections/product_weak_fano_spin.tex) には種数 21 の半標準曲線が対応し、[二つの残余線型系](../../sections/product_weak_fano_spin_classes.tex) を持つ。
 [一次元の場合の起点付き分類](../../sections/product_weak_fano_ruling_inverse.tex) は半標準束と一つの全次数零の線束で非被約な曲線にも及ぶ。
 [滑らかな五次元空間の中間 Jacobi 多様体](../../sections/product_weak_fano_jacobian.tex) は主偏極込みでその曲線の Jacobi 多様体となる。
-[内在的な三次式](../../sections/product_weak_fano_cycle.tex) の Abel–Jacobi 像は線束の差となり、[標識付きの復元](../../sections/product_weak_fano_cycle_torelli.tex) に使える。
+[内在的な三次式](../../sections/product_weak_fano_cycle.tex) の Abel–Jacobi 像は線束の差となり、[標識付きの復元](../../sections/product_weak_fano_cycle_torelli.tex) に使える。[反転の楕円鉛筆](../../sections/product_weak_fano_reflection.tex) では一定の主偏極付き中間 Jacobi 多様体と [動く一点](../../sections/product_weak_fano_reflection_inverse.tex) で無標識の圏が戻る。
 
 ## 成分別の証明と交叉
 
