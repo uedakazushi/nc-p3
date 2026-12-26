@@ -3824,6 +3824,10 @@ PY
 
 [有限位数の引戻し](../../sections/reflection_conic_inverse.tex) と [無限位数の比較](../../sections/reflection_conic_inverse_infinite.tex) を分ける。[商の圏の集合の逆像](../../sections/reflection_conic_inverse_bound.tex) は有限個の類と有限本の一母数族の有限同一視で尽きる。全ての非零の差でこの上限を達成する。無限位数では双曲線で二類、一つの次数の直線以外の残りで一意である。
 
+### 二節点の単純分岐と周期曲線の種数
+
+[二つの四重被覆](../../sections/reflection_conic_hurwitz.tex) の分岐値が合計十二個なら、順序付き被覆は種数1153になる。[四点の比を保つ倍率](../../sections/reflection_conic_hurwitz_ratio.tex) で [周期曲線の種数](../../sections/reflection_conic_hurwitz_general.tex) を決める。種数が下がっても [トーラスの平行移動による対称性](../../sections/reflection_conic_hurwitz_translation.tex) は自明である。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
