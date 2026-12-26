@@ -2332,6 +2332,10 @@ PY
 [三次の鉛筆の九回の吹上げ](../../sections/product_weak_fano_halves.tex) は有理楕円曲面となる。二本の値での二重底変換が標準 K3 被覆を与える。
 [交線を軸とする平面の鉛筆](../../sections/product_weak_fano_halves_fibres.tex) の固定成分を求めると、二十本の三次曲線が十組の半ファイバーとして戻る。
 
+### 分岐三次と半ファイバーの同種写像
+
+[二つの同種写像](../../sections/product_weak_fano_dual.tex) の合成は Jacobi 多様体上で負の二倍写像となる。滑らかな判別三次で接触因子から一次切断を引いた二捩れが、標準被覆の自由な対合を与える。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
