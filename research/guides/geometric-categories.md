@@ -1421,6 +1421,10 @@ PY
 
 [一つの奇シータ標数の Prym](../../sections/negative_octic_prym.tex) で[二つの相補的な楕円部分](../../sections/negative_octic_prym_elliptic.tex) を探す。[因子への所属](../../sections/negative_octic_prym_character.tex) が判定でき、[二つの非有効偶標数を加える](../../sections/negative_octic_prym_theta.tex) と圏まで戻る。
 
+[商直線の四分岐](../../sections/negative_humbert.tex) とその上の一点が[七次の Humbert 曲線の指定](../../sections/negative_humbert_polarization.tex) を与え、さらに純平方と反転の二つの有標曲線が戻る。[一般の一圏の上の二曲面](../../sections/negative_humbert_fibers.tex) は次数四の del Pezzo 曲面の開部分である。
+
+[五つの楕円曲線](../../sections/negative_humbert_glue.tex) を[十個の二捩れの関係](../../sections/negative_humbert_glue_kernel.tex) で貼ると Humbert 曲線の主偏極 Jacobi 多様体となる。[二因子は種数三の Prym、三因子は六圏の楕円四次](../../sections/negative_humbert_glue_prym.tex) に対応する。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
