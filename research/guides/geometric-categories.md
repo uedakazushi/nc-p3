@@ -3796,6 +3796,10 @@ PY
 
 [二点を除いた鉛筆](../../sections/reflection_conic_exchange.tex) と [八方向の特殊化](../../sections/reflection_conic_exchange_special.tex) を用いる。[位数二と四](../../sections/reflection_conic_exchange_double.tex) では二組の変異を行い、一般の積との一致と両方向の心を確認する。[位数三で二点が動く場合](../../sections/reflection_conic_exchange_two.tex) は二平面を同じ鉛筆に沿って貼る。位数三で残る型には三角形の操作が必要になる。
 
+### 二次曲線と直線の和で三角形の積を計算する
+
+位数三で二つの成分の最大の移動が異符号なら [四つの平面射影](../../sections/reflection_conic_triangle.tex) を使う。[第四の矢](../../sections/reflection_conic_triangle_kernel.tex) には積の核が描く二次曲線が必要である。[八点の組の特殊化](../../sections/reflection_conic_triangle_frame.tex) と [逆評価](../../sections/reflection_conic_triangle_inverse.tex) でアーベル圏同値を得る。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
