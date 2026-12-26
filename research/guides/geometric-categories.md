@@ -4333,6 +4333,12 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [正規四次曲面上の平方根の対称分解](../../sections/walsh_double_web_theta.tex) を固定曲面に使うと、[二つの行列式と二次式](../../sections/walsh_double_web_pair.tex) が決まる。
 どちらの平面切断でも曲線の偶シータ標数が復元される。中心の表示は最初の切断の選択を忘れる。
 
+### 二つの行列式から残る二つの向き
+
+[商の二重被覆](../../sections/walsh_double_descent.tex) の正則部分のBrauer群は位数二である。
+[固定曲面に沿う基本変換](../../sections/walsh_double_descent_difference.tex) により同じ二表示に対する類の差は商から来る。
+従って [中心の同定を保つときの残りは符号](../../sections/walsh_double_descent_sign.tex) である。符号を忘れることは反対窓への取替えを許すことに対応する。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
