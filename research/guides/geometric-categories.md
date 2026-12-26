@@ -1988,6 +1988,10 @@ PY
 
 [原始偏極の不変式環](../../sections/square_quotient.tex) は多項式環で、[商の重み付き座標](../../sections/square_quotient_image.tex) は既存の三値に一致する。[特異標点の境界](../../sections/square_quotient_boundary.tex) は点とその点で特異な二次曲面を使う二段の射影束で解消できる。
 
+[二標点を安定化で記録](../../sections/square_marked.tex) し、[二つの退化で接方向を確認](../../sections/square_marked_stack.tex) すると、[二点付き種数一安定曲線の粗モジュライ](../../sections/square_marked_surface.tex) は正規化した純平方射影商の可換点の重み (2,3) の吹上げになる。
+
+可換点に向かう一つの商の弧を固定する。[接触次数の上限](../../sections/square_contact.tex) では[安定極限の核に対応する全ての半安定鉛筆](../../sections/square_contact_maximum.tex) を得る。[上限未満の各非負有理数](../../sections/square_contact_all.tex) では全ての不安定鉛筆が可能になる。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
