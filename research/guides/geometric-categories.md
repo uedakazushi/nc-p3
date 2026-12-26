@@ -1245,6 +1245,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 線型部分の同種を固定した単項式の射は [同種の核の持上げ](../../sections/ore_monomial_fiber.tex) による商の主等質空間である。左右の合成が [核がCartier双対の同種](../../sections/ore_monomial_fiber_dual.tex) を与える。底での [二本の平坦線束](../../sections/ore_monomial_fiber_bundle.tex) が各有限射の上のトーラスを貼り合わせる。
 
+### 二つの同種の合成
+
+[積の定数因子](../../sections/ore_monomial_product.tex) は線束の貼合せに整合する。[合成は代数的な全射](../../sections/ore_monomial_product_bundle.tex) であり、[中間の圏が与える半アーベル多様体の主束](../../sections/ore_monomial_product_kernel.tex) となる。全埋込みについては単項式に移した後の分解を扱う。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
