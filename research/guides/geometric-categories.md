@@ -3906,6 +3906,10 @@ PY
 
 [成分を巡回する格子の作用](../../sections/reflection_rational_boundary_period.tex) は双対格子の全剰余類を与える。[境界の自己同型](../../sections/reflection_rational_boundary_period_boundary.tex) を併せると [無標識の有理曲面の周期](../../sections/reflection_rational_boundary_period_surface.tex) が得られる。三角形の奇置換では E6 とヤコビ群の負号が打ち消し合う。
 
+### 非捩れの八点の商と無標識の曲面
+
+[整な節点または尖点四次](../../sections/reflection_rational_boundary_octads_two.tex) では反標準因子が二成分の滑らかな有理曲面一つが圏を決める。[ねじれ三次と割線](../../sections/reflection_rational_boundary_octads_three.tex) では三成分の曲面を使う。三角形の場合だけ [各辺の三点を逆数に替える対合](../../sections/reflection_rational_boundary_octads.tex) で得る二曲面の順序を忘れる。単位円上に稠密な周期も含む。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
