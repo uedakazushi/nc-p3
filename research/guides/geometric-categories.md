@@ -6705,6 +6705,18 @@ PY
 二重被覆の対合が異なる七百二十通りを有理数で検査する。
 積の同種類だけを残したときの稠密性は周期写像の局所同型から従う。
 
+### 平面の葉層と微分作用素
+
+[S(2,3) の一般点](../../sections/plane_field_order.tex) は固定因子を除いた平面の葉層の有理方向から得る微分作用素の商可除環である。[微分次数と中心](../../sections/plane_field_order_formal.tex) を使い、係数体を有限拡大した形式級数環で [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を一変数の Laurent 級数体として記述する。
+
+### 係数体を指定しない可除環からの復元
+
+[係数体で次数が非自明](../../sections/plane_field_residue.tex) なら、剰余体は定数体の有限拡大上の有理関数体に入る。[自明な場合](../../sections/plane_field_residue_direction.tex) は剰余が方向を移す同型を与える。これで [複素曲面の有理方向の双有理類と可除環の同型](../../sections/plane_field_residue_classification.tex) が対応する。中心が一変数のときも、幾何学的一般葉の種数で場合を分けて双方を扱う。
+
+### 一般点から七点へ
+
+[点爆発での葉層の標準束](../../sections/plane_field_canonical.tex) を使う。七点が単純で全固有値比が正の有理数を避ければ三本の標準切断がどの模型でも残る。[相手を成分全体で動かした復元定理](../../sections/plane_field_canonical_inverse.tex) は可除環から射影平面と七点を戻す。[仮定の例外](../../sections/plane_field_canonical_general.tex) は切断空間の可算個の真閉集合で覆える。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
