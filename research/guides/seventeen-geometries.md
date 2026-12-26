@@ -268,6 +268,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [六辺の一次ホモロジーの向き](../../sections/quantum_birational.tex) を使い [生成元の変換](../../sections/quantum_birational_triples.tex) から [全ての量子閉代表の双有理類](../../sections/quantum_birational_field.tex) を輸送の像と第三外積で判定する。 [同じ一般点を与える種数23の偏極 K3](../../sections/quantum_birational_k3.tex) は非捩れの場合に稠密となる。[二射影の交換](../../sections/quantum_birational_k3_opposite.tex) は第三外積の符号を変える。[両 Bell 成分との分離](../../sections/quantum_birational_k3_bell.tex) は全母数で成り立つ。
 
+[種数23の一変数の判別式](../../sections/quantum_period_branch.tex) と [節点での射影周期](../../sections/quantum_period_branch_cycle.tex) により [分岐を保つ平行移動](../../sections/quantum_period_branch_shift.tex) を排除する。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断

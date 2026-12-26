@@ -786,6 +786,10 @@ PY
 
 量子閉代表から [偏極 K3 の個数](../../sections/quantum_birational_k3.tex) を数えると、輸送の像が無限なら可算無限個でこの三次元の族に稠密となる。[二射影の交換](../../sections/quantum_birational_k3_opposite.tex) で抽象曲面は同じになり、第三外積の符号は反転する。[指数と周期](../../sections/quantum_birational_k3_bell.tex) も使うと二つの Bell 成分との双有理同型が全て排除される。
 
+### 偏極を忘れた K3 の周期で面値の平行移動を検出する
+
+[一つの係数を動かす直線](../../sections/quantum_period_branch.tex) で母数 13 と −13 の判別式を見る。[消滅球面の周期と滑らかな部分に残る周期](../../sections/quantum_period_branch_cycle.tex) の比は通常二重点の近くで分岐する。この [射影周期の分岐を保つ平行移動](../../sections/quantum_period_branch_shift.tex) は恒等に限られる。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
