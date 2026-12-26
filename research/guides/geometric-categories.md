@@ -1449,6 +1449,10 @@ PY
 
 [節点を含めてエタールな被覆](../../sections/negative_semiabelian.tex) の [Prym の拡大類](../../sections/negative_semiabelian_class.tex) は一重複なら印の対を二度与える。[半アーベル群とアーベル商の主偏極](../../sections/negative_semiabelian_inverse.tex) だけで安定な五極の全域を分類できる。
 
+[負の楕円域で二つの追加点を忘れた底](../../sections/negative_exceptional.tex) は [重なる尖点の吹き上げの開部分](../../sections/negative_exceptional_blowup.tex) である。[二偏極が一致すると元の極は使えない](../../sections/negative_exceptional_boundary.tex)。同じ組の残る一点を極に選び直すと、一重複の七次の圏と対応する。
+
+[二組に順序を付けると双対側の一点が残る](../../sections/negative_universal.tex)。[順序を忘れると元の楕円曲線に非零二捩れと偏極差を付ければよい](../../sections/negative_universal_point.tex)。[二曲面が一つになる条件](../../sections/negative_universal_fibers.tex) は、差が指定以外の非零二捩れであるか、四回転が印を保ち差がその印に等しいことである。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
