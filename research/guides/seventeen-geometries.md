@@ -167,7 +167,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 弱 Fano 八次元多様体と四次超曲面
 
-[弱 Fano 八次元多様体](../../sections/product_weak_fano.tex) は [行列式四次の解消](../../sections/product_weak_fano_exceptional.tex) で、非可換の全点で小さい。
+[弱 Fano 八次元多様体](../../sections/product_weak_fano.tex) は [行列式四次の解消](../../sections/product_weak_fano_exceptional.tex) で、非可換の全点で小さい。[射影束の復元](../../sections/product_weak_fano_recovery.tex) と [積の一意性](../../sections/product_weak_fano_recovery_four.tex) から、滑らかな弱 Fano 三十二次元多様体の抽象同型類が全圏を分類する。
 
 ## 成分別の証明と交叉
 
