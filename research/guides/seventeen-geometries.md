@@ -92,6 +92,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [第一位置を固定](../../sections/square_relative.tex) して、[相対 Picard からの射](../../sections/square_relative_extension.tex) を非被約完全交叉にも延ばす。 [零切断の微分から鉛筆が戻り](../../sections/square_linear_plucker.tex)、[加法群の十四類](../../sections/square_linear_additive.tex) でも圏の対応が一致する。
 
+[正規化のうち完全交叉の範囲](../../sections/square_normal_open.tex) は相対 Picard から零切断を除いたもの。輸送 −1 の四角形で三つの巡回順序が残る。 [三枝の貼合せ](../../sections/square_pinch_conductor.tex) はこの被約軌道に沿う。
+
 純平方の滑らかな鉛筆では [割線曲面](../../sections/relative_secants.tex) の [完全線型系が全ての極限を与える](../../sections/relative_secants_limit.tex)。[半標準極限から鉛筆と法方向へ戻す](../../sections/relative_limit_inverse.tex)。[同じ曲線に四つの偏極が現れる](../../sections/relative_limit_roots.tex)。[次数六の楕円商](../../sections/relative_abel.tex) を介し、[一般の極限でこの四つに尽きる](../../sections/relative_abel_four.tex)。分解可能な法方向では [反転成分に由来する第五の半標準束](../../sections/relative_trace.tex) と [四次超曲面の鉛筆](../../sections/relative_trace_branches.tex) が現れる。
 
 ### 楕円鉛筆と四つの Enriques 曲面

@@ -1976,6 +1976,10 @@ PY
 
 [零切断の微分](../../sections/square_linear_plucker.tex) は Plücker 包含の非零定数倍である。[加法群となる十四類](../../sections/square_linear_additive.tex) で従来の Poisson 対応と新しい構成が同じ圏を与える。
 
+[第一位置を固定したときの逆像](../../sections/square_normal.tex) を調べ、[閉軌道の持ち上げ](../../sections/square_normal_closed.tex) を使うと、[正規化の開部分](../../sections/square_normal_open.tex) が相対 Picard の零切断の補集合になる。輸送が −1 の四角形でのみ、四頂点の巡回順序に応じて三点に分かれる。
+
+[正規化の非分岐性](../../sections/square_pinch.tex) と[三組の法方向の独立性](../../sections/square_pinch_tangent.tex) により、[三つの枝の貼合せ](../../sections/square_pinch_conductor.tex) は被約な四角形の軌道に沿う。良い商ではこの欠損が消える。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
