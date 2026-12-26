@@ -4019,6 +4019,10 @@ PY
 
 [二つの八重点](../../sections/octad_seven.tex) を使うと [次数二、四の基底変換の圏](../../sections/octad_seven_count.tex) と合わせて [同じ開曲面の集合を与える七類](../../sections/octad_seven_intersection.tex) が得られる。Walsh成分との交叉はこのうち一類である。
 
+[グラフのイデアルから二次関係を復元し](../../sections/octad_ambient.tex)、[Euler列で三次の合成を計算](../../sections/octad_ambient_euler.tex) する。[四つの束が三次元の圏の有界導来圏を許容部分圏として実現する](../../sections/octad_ambient_four.tex)。曲線もファイバーも非被約でよい。
+
+[例外因子からの曲線の圏と相対例外対](../../sections/octad_relative.tex) に [変異](../../sections/octad_relative_mutation.tex) を施すと、[三次元の圏と共通商の圏による半直交分解](../../sections/octad_relative_inverse.tex) を得る。いずれも四次元多様体から作れる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
