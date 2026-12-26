@@ -266,7 +266,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 四面体の辺の乗法的輸送と二重直線の一次の貼合せ。可換類に流入するときは双対空間の長さ四と汎関数、平面七点では完全四辺形。両側を結ぶ族の幾何には余地。
 
-[六辺の一次ホモロジーの向き](../../sections/quantum_birational.tex) を使い [生成元の変換](../../sections/quantum_birational_triples.tex) から [全ての量子閉代表の双有理類](../../sections/quantum_birational_field.tex) を輸送の像と第三外積で判定する。
+[六辺の一次ホモロジーの向き](../../sections/quantum_birational.tex) を使い [生成元の変換](../../sections/quantum_birational_triples.tex) から [全ての量子閉代表の双有理類](../../sections/quantum_birational_field.tex) を輸送の像と第三外積で判定する。 [同じ一般点を与える種数23の偏極 K3](../../sections/quantum_birational_k3.tex) は非捩れの場合に稠密となる。[二射影の交換](../../sections/quantum_birational_k3_opposite.tex) は第三外積の符号を変える。[両 Bell 成分との分離](../../sections/quantum_birational_k3_bell.tex) は全母数で成り立つ。
 
 全域で往復。二次曲面との交叉を比較できる。
 

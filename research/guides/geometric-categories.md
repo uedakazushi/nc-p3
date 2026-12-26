@@ -782,6 +782,10 @@ PY
 
 [六辺の一次ホモロジー](../../sections/quantum_birational.tex) は頂点の順序を忘れても向きを持つ。線束の輸送の像を複素数の乗法群の中で取り、正の基底の三つの値の第三外積を取る。[三つの生成元の取り替え](../../sections/quantum_birational_triples.tex) と最小項の指数を使うと、この組が [双有理類を完全に判定](../../sections/quantum_birational_field.tex) する。可換点と捩れ点を含む。
 
+### 同じ一般点の上の種数23の偏極 K3 曲面
+
+量子閉代表から [偏極 K3 の個数](../../sections/quantum_birational_k3.tex) を数えると、輸送の像が無限なら可算無限個でこの三次元の族に稠密となる。[二射影の交換](../../sections/quantum_birational_k3_opposite.tex) で抽象曲面は同じになり、第三外積の符号は反転する。[指数と周期](../../sections/quantum_birational_k3_bell.tex) も使うと二つの Bell 成分との双有理同型が全て排除される。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
