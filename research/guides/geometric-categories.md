@@ -2362,6 +2362,11 @@ PY
 [八次元の交代空間の偶な二次細分](../../sections/product_weak_fano_azygetic.tex) が 136 個の束を与える。どの三つの和も奇となる十個の集合が一意の圏を与える。
 [四つの束を共有する圏を結ぶグラフ](../../sections/product_weak_fano_azygetic_graph.tex) は連結で各頂点の次数は 210 である。
 
+### 四つの束を固定する平面の Cremona 変換
+
+[四節点のうち一つを射影の中心とし残る三点で二次変換する](../../sections/product_weak_fano_cremona.tex)。十個の等方類の格子では一つの根による鏡映である。
+[必要な回数](../../sections/product_weak_fano_cremona_distance.tex) は二圏の共通の束の数だけで決まり、最大三回となる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
