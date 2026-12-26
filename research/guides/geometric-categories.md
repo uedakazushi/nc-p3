@@ -7285,6 +7285,10 @@ PY
 
 [三本が一点で交わる型の接線対と二捩れ](../../sections/plane_node_concurrent.tex) から、[楕円曲線の連結二重被覆と持ち上げた三点による全域分類](../../sections/plane_node_concurrent_cover.tex) を得た。[ノルムによる平面写像](../../sections/plane_node_concurrent_image.tex) の二次曲線網が被覆を記憶する。
 
+[放射状特異点と一点付き二次曲線網](../../sections/plane_node_net.tex) が対応する。合流時にも残る六点は長さ三の二重被覆となり、[反標準分岐は鉛筆と判別三次の和](../../sections/plane_node_net_branch.tex) である。[七点が相異なるときの四点のファイバー](../../sections/plane_node_net_pair.tex) からも復元できる。
+
+[滑らかな判別三次の二次曲線網はノルム写像](../../sections/plane_node_norm.tex) から戻る。[双対六次と分岐源の三次は九点で接し](../../sections/plane_node_norm_sextic.tex)、[七点と接点対の二つの復元は一致する](../../sections/plane_node_norm_match.tex)。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
