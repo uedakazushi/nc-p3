@@ -185,7 +185,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [相対位相は圏の商位相](../../sections/product_weak_fano_topology.tex) となる。
 圏の間の真の特殊化の先では [像は局所閉にならない](../../sections/product_weak_fano_topology_mixed.tex)。
 
-[点と超平面の旗で四位置を結ぶ](../../sections/product_weak_fano_flags.tex) と、得られた弱 Fano 四十四次元多様体の [全同型](../../sections/product_weak_fano_flags_recovery.tex) が圏同値関手を自然同型と標準の四移動で割ったものになる。
+[点と超平面の旗で四位置を結ぶ](../../sections/product_weak_fano_flags.tex) と、得られた弱 Fano 四十四次元多様体の [全同型](../../sections/product_weak_fano_flags_recovery.tex) が圏同値関手を自然同型と標準の四移動で割ったものになる。[全微小変形](../../sections/product_weak_fano_linked.tex) は四つの線型系を動かして得られる。
 
 ### K3 自己同型と十節点への特殊化
 

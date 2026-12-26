@@ -2392,6 +2392,11 @@ PY
 [四位置の点と超平面](../../sections/product_weak_fano_flags.tex) を別々の旗にし、超平面と次の点を射影束で結ぶ。滑らかな有理弱 Fano 多様体の次元は 44 で、反標準類の係数が点・超平面・双一次式を区別する。
 [評価核と行列式](../../sections/product_weak_fano_flags_recovery.tex) から向きまで戻る。全同型に対応するのは圏同値関手を自然同型と標準の四移動で割ったものである。
 
+### 全変形で旗と相対評価を戻す
+
+[二つの線束の乗法](../../sections/product_weak_fano_linked.tex) の核が点と超平面の旗を復元し、四つの射影束が族の中で戻る。
+[評価核の剛性](../../sections/product_weak_fano_linked_kernel.tex) から、四つの線型系を動かせば全変形が得られる。基点自由性だけを課した開スタックは滑らかで次元 180 である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
