@@ -1209,6 +1209,26 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [錐で平行移動を持つ場合の全ての二次因子](../../sections/ore_global_fibers.tex) と、[自由階数二以上の全圏](../../sections/ore_global_fibers_quantum.tex) を求めた。[十七成分を通じた対応](../../sections/ore_global_fibers_all.tex) は、二条件を満たす一般点の上のアーベル圏と有界導来圏の同値類を全て与える。
 
+### 二つの周期を持つ分数体の埋込み
+
+[指数行列の方向からの独立](../../sections/ore_lattice_map.tex) により、埋込みから [合成と両立する周期の写像](../../sections/ore_lattice_map_composition.tex) が得られる。[最小の左右次数](../../sections/ore_lattice_map_degree.tex) は格子の指数であり単項式の埋込みで実現する。
+
+### 先頭項の定数を割り引く周期
+
+[差分作用素の両端の係数](../../sections/ore_wall.tex) を半線型写像の行列式で比べる。二差が有理独立な場合に [方向の変化による定数項の跳び](../../sections/ore_wall_constant.tex) は、線型係数で割ると対応する周期の整数倍となる。
+
+### 楕円曲線への関手と同種対応
+
+[原点を忘れた種数一曲線](../../sections/ore_affine_curve.tex) に移ると、一般点の埋込みは輸送のべきの条件を満たす有限射を与え、全てのその射を実現できる。[部分可除環の同型類](../../sections/ore_affine_curve_hecke.tex) は同種対応であり、[外自己同型の作用](../../sections/ore_affine_curve_automorphism.tex) は曲線の全自己同型を尽くす。
+
+### 圏から来る自己同型の像
+
+[アーベル圏の自己同値群](../../sections/ore_translations.tex) の [一般点での核](../../sections/ore_translations_kernel.tex) は階数三であり、通常表示の添字移動の像は位数四である。[導来自己同値による外自己同型の像](../../sections/ore_translations_derived.tex) も同じで、曲線には平行移動だけが作用する。
+
+### 半アーベル多様体としての像
+
+[二つの平坦線束](../../sections/ore_semiabelian.tex) は正の周期を輸送の対数で掛けた二点に対応する。[大域正則関数環](../../sections/ore_semiabelian_characters.tex) と [同種を経た分裂](../../sections/ore_semiabelian_split.tex) が二格子の交わりで決まる。分裂には虚数乗法が必要である。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
