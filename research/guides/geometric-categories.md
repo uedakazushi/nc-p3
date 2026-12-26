@@ -7253,6 +7253,10 @@ PY
 
 [長方形の各辺の楕円曲線](../../sections/plane_node_rectangle.tex) を使うと、一般の二節点では[四候補、同じ分岐を持つ二候補、拡大一つで一意](../../sections/plane_node_rectangle_two.tex) の三段階になる。[二次変換が唯一の非自明な被覆変換](../../sections/plane_node_rectangle_odd.tex) である。
 
+[同じ直線上の八点と一つの印](../../sections/plane_node_eight.tex) から[群作用付きの一点付き種数九曲線](../../sections/plane_node_eight_curve.tex) が得られる。その [Jacobi 多様体は九つの楕円曲線の積に同種](../../sections/plane_node_eight_split.tex) である。
+
+[九因子の同種性の分離](../../sections/plane_node_nine.tex) で[群を忘れた一点付き種数九曲線](../../sections/plane_node_nine_inverse.tex) が一般の圏を区別する。[唯一の自由対合の Prym](../../sections/plane_node_nine_free.tex) は四つの楕円商の積から次数十六の同種写像で得られる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
