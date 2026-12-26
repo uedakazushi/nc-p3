@@ -7329,6 +7329,10 @@ PY
 
 [残る節点の重みの保存](../../sections/plane_node_transition.tex) と[橋の上の二種類の平方根](../../sections/plane_node_transition_root.tex) から[一節点から二節点への百五十二の有限な特殊化](../../sections/plane_node_transition_table.tex) を得る。
 
+二組が重なるときも[算術種数五の曲線と四元群商](../../sections/plane_node_overlap.tex) から[四節点までの平面四次](../../sections/plane_node_overlap_quartic.tex) が戻る。[分割ごとに四選択](../../sections/plane_node_overlap_count.tex) がある。
+
+[分離の局所次数](../../sections/plane_node_sheets.tex) により[鉛筆の二重被覆上の二点と節点付き圏の対応](../../sections/plane_node_sheets_inverse.tex) が全ての重なりで延びる。[節点の指定を外す](../../sections/plane_node_sheets_forget.tex) と無標識の圏になる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

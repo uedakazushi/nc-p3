@@ -362,6 +362,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [七次の型 (1,2) の双対Prymの鉛筆](../../sections/plane_node_five_pencil.tex) を十二特異要素で二重被覆すると、型 (1,4) の曲面上の種数五の超楕円曲線が得られ、[その二点の和](../../sections/plane_node_five_sum.tex) で圏に戻る。 [衝突時の変動](../../sections/plane_node_variation.tex) は異なり、非常に一般には[非同種](../../sections/plane_node_variation_hom.tex) で、[Kummer曲面間の支配写像も存在しない](../../sections/plane_node_variation_k3.tex)。 [十二特異要素だけで両曲面が決まり](../../sections/plane_node_free_surface.tex)、[二点付き種数五曲線を固定した圏](../../sections/plane_node_free_points.tex) は一、二、三、五類である。 [一節点から二節点への特殊化](../../sections/plane_node_transition_table.tex) では百七十六選択のうち百五十二が有限な表示を保つ。
 
+[二組が重なる全範囲](../../sections/plane_node_overlap.tex) でも[四節点までの平面四次](../../sections/plane_node_overlap_quartic.tex) が生じ、[各分割に四選択](../../sections/plane_node_overlap_count.tex) がある。 [七次の鉛筆の二重被覆上の二点](../../sections/plane_node_sheets_inverse.tex) から節点を指定した圏を復元し、[節点の再指定](../../sections/plane_node_sheets_forget.tex) で圏そのものに戻る。
+
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。
