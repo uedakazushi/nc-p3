@@ -7325,6 +7325,10 @@ PY
 
 [二組の衝突での変動](../../sections/plane_node_variation.tex) は異なる。解析的に非常に一般には[準同型が消え](../../sections/plane_node_variation_hom.tex)、[二つのKummer曲面間に支配的有理写像もない](../../sections/plane_node_variation_k3.tex)。
 
+[十二点上の四元群は共役](../../sections/plane_node_free.tex) なので[十二特異要素で両曲面を復元](../../sections/plane_node_free_surface.tex) できる。[二点付き種数五曲線の上の圏](../../sections/plane_node_free_points.tex) は一、二、三、五類である。
+
+[残る節点の重みの保存](../../sections/plane_node_transition.tex) と[橋の上の二種類の平方根](../../sections/plane_node_transition_root.tex) から[一節点から二節点への百五十二の有限な特殊化](../../sections/plane_node_transition_table.tex) を得る。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
