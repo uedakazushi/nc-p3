@@ -6781,6 +6781,22 @@ PY
 
 [三つの配置と指数差](../../sections/plane_cremona_four.tex) のうち、交点を避ける配置だけに [母数の符号反転](../../sections/plane_cremona_four_class.tex) がある。[三次の模型との比較](../../sections/plane_cremona_four_cover.tex) では一次の同型、一つの二重被覆、分岐位置が違う二つの二重被覆の対応が現れる。
 
+### 六次の鉛筆の二式
+
+[二次式と三次式の微分](../../sections/plane_cremona_sextic.tex) を同時に正規化する。二次式が 1 となる曲面で [一次座標の微分](../../sections/plane_cremona_sextic_coordinate.tex) を調べると、[二次式は必ず非退化](../../sections/plane_cremona_sextic_split.tex) と分かる。
+
+### 六次鉛筆の三次曲線からの射影
+
+[種数四の完全交叉の特異点](../../sections/plane_cremona_projection.tex) から、平面三次曲線が特異で二次曲線との交点数が三以上の点を得る。[その点から射影](../../sections/plane_cremona_projection_form.tex) し [例外的な座標を除く](../../sections/plane_cremona_projection_exception.tex) と、二進三次形式は二重根と単根を持つ。
+
+### 六次の三つの模型
+
+[三次式からの指数差](../../sections/plane_cremona_six.tex) を求め、二次曲線に残る [二係数の三解](../../sections/plane_cremona_six_solutions.tex) を全て実現する。[無標識圏と有界導来圏](../../sections/plane_cremona_six_class.tex) は解の番号と一母数で分類される。三次の模型を持つ一般点には三解とも現れる。
+
+### 三つの局所位数で決まる全次数
+
+[七重直線での二式の比較](../../sections/plane_cremona_twelve.tex) によると、十二次の候補は [種数一](../../sections/plane_cremona_twelve_elliptic.tex) で除かれる。[全ての鉛筆と圏の分類](../../sections/plane_cremona_twelve_spectrum.tex) では双曲型の三点で位数 2 がなければ次数 1 だけ、2 があり 3 がなければ 1,2 の二つ、両方あれば 1,2,3,4,6 の五つが現れる。各次数の模型の間では、方向を三点の局所系に戻して可除環を比較する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
