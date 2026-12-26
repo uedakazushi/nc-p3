@@ -1441,6 +1441,10 @@ PY
 
 [対角には二十四本または六十本の楕円部分群](../../sections/negative_diagonal.tex) があり、[印を保つ同型と Fricke 対合](../../sections/negative_diagonal_inverse.tex) だけが同じ主偏極を与える。[失う情報は残る一点](../../sections/negative_diagonal_fiber.tex) である。
 
+[交換子の辺の両端の衝突](../../sections/negative_collision.tex) では、二つの種数三曲線が四つの節点で結ばれ、両枝で二重被覆が分岐する。[反不変な整格子と周期の極限](../../sections/negative_collision_prym.tex) が主偏極を決める。
+
+[完全グラフの Prym は一定](../../sections/negative_complete.tex) で、[四回転で固定される印を持つ対角](../../sections/negative_complete_limit.tex) と一致する。[三十一被覆の表](../../sections/negative_complete_table.tex) では、次数二の楕円部分群の個数が 8 または 10 なら七次の圏が戻り、24 なら分割付き四点、60 なら一定となる。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
