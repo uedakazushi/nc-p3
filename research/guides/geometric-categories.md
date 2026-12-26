@@ -4202,6 +4202,24 @@ PY
 薄い二十点の射影配置から [次数十の既約曲線](../../sections/walsh_thin_curve.tex) を取り出す。二十点はこの曲線の二次切断である。
 [対称な四次行列式](../../sections/walsh_thin_curve_symmetric.tex) は [合同を除き一意](../../sections/walsh_thin_curve_unique.tex) であり、階数二の二次式の因子を順序付けると [算術種数十一の曲線と種数六の商](../../sections/walsh_thin_curve_genus.tex) を得る。
 
+### 種数六曲線と二次切断から圏へ
+
+[曲線上で特異な四次式](../../sections/walsh_thin_torelli.tex) はただ一つである。
+[曲線側の条件と両構成](../../sections/walsh_thin_torelli_inverse.tex) を満たす範囲では、偏極曲線、二次切断、鉛筆の相対倍率とBrauer群の生成元が圏を分類する。
+一般のWalsh中心では [二次式を固定する一次変形](../../sections/walsh_thin_torelli_tangent.tex) を使うと、平方と特異曲線を持つ四次式を除いて [追加の特異点を二つ持つ一員](../../sections/walsh_thin_torelli_pair.tex) がただ一つとなる。
+従って [相対倍率を除ける](../../sections/walsh_thin_torelli_curve.tex)。薄い二十点から中心は一意に戻り、一般に二つの向きの圏がある。
+
+```sh
+python3 computations/walsh_thin_torelli.py
+python3 -m unittest discover -s tests -p test_walsh_thin_torelli.py
+PYTHONPATH=computations python3 - <<'PY'
+from walsh_thin_torelli import kernel_residue
+print(kernel_residue([[5, 10, 15], [1, 3, 9]], 5, 3))
+PY
+```
+
+標数2657の既存の二十点の持上げを用いる。評価行列に十四のピボットがあることと二次式の核の直線が非退化なことを確かめる。核が存在することは接触三次式の積を使う証明による。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

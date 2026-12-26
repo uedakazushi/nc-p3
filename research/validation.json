@@ -1,33 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3255,
+  "mathematical_version": 3256,
   "organization_revision": 7,
-  "scope": "Walshの薄い二十点から、これを二次切断に持つ次数十・算術種数六の整曲線を復元。曲線を階数二以下の場所とする四行四列対称表示は一意で、二因子の順序が算術種数十一の被覆を与える。",
+  "scope": "Walshの薄い二十点は一般中心を一意に復元。曲線と二次切断から鉛筆の相対倍率を消し、Brauer群の生成元を付けた偏極種数六曲線のデータと無標識の圏の往復を証明した。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walshの薄い二十点から、これを二次切断に持つ次数十・算術種数六の整曲線を復元。曲線を階数二以下の場所とする四行四列対称表示は一意で、二因子の順序が算術種数十一の被覆を与える。",
+    "note": "Walshの薄い二十点は一般中心を一意に復元。曲線と二次切断から鉛筆の相対倍率を消し、Brauer群の生成元を付けた偏極種数六曲線のデータと無標識の圏の往復を証明した。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_thin_curve.tex:thm:walsh-thin-curve",
-      "sections/walsh_thin_curve_symmetric.tex:thm:walsh-thin-curve-symmetric",
-      "sections/walsh_thin_curve_unique.tex:thm:walsh-thin-curve-unique",
-      "sections/walsh_thin_curve_genus.tex:prop:walsh-thin-curve-genus"
+      "sections/walsh_thin_torelli.tex:prop:walsh-thin-recovery",
+      "sections/walsh_thin_torelli_inverse.tex:thm:walsh-thin-recovery-inverse",
+      "sections/walsh_thin_torelli_tangent.tex:lem:walsh-thin-torelli-quadric",
+      "sections/walsh_thin_torelli_tangent.tex:lem:walsh-thin-torelli-tangent",
+      "sections/walsh_thin_torelli_pair.tex:thm:walsh-thin-torelli-pair",
+      "sections/walsh_thin_torelli_curve.tex:cor:walsh-thin-torelli-curve"
     ],
-    "checked": "分割と次数、錐の座標環での平方根、合同の一意性、完全交叉の被約性と双対化層の交換作用を点検した。",
-    "limits": "一般のWalsh中心。種数は算術種数で、エタール性の主張は階数一の点がない場合。独立監査なし。"
+    "checked": "乗法写像、Kummer持上げの局所奇偶、非退化な二次式、節点入射の一般滑らかさ、評価テンソルの階数と二次写像の分岐を点検した。",
+    "limits": "一般のWalsh中心。相対倍率を明記する場合は指定の復元条件。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The thin pencil, symmetric monodromy of the points, the degree nine intersection, unique factorization on a finite cover of the cone, Koszul cohomology and equivariant adjunction. No independent audit."
+      "Walsh cubic interpolation and geometry of the symmetroid, symmetric monodromy, Hensel lifting of thin characters and K3 cuts. The two independent manuscripts papers/walsh-geometry.tex th:quartic and papers/walsh-equivalences.tex th:main provide the categorical criterion. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -629,15 +631,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of walsh_thin_curve, walsh_thin_curve_symmetric, walsh_thin_curve_unique, walsh_thin_curve_genus.",
+    "scope": "Plan and integrated sectional checks of walsh_thin_torelli, walsh_thin_torelli_inverse, walsh_thin_torelli_tangent, walsh_thin_torelli_pair, walsh_thin_torelli_curve.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3230 (48e629c23), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7662 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8444,
-    "current_description": "既存8440件と証明資産を保持。主稿にWalshの薄い二十点の種数六曲線を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8450,
+    "current_description": "既存8444件と証明資産を保持。主稿に二十点と偏極種数六曲線によるWalshの圏の復元を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2886,8 +2888,8 @@
       ]
     },
     "after": {
-      "nodes": 11599,
-      "edges": 35292,
+      "nodes": 11605,
+      "edges": 35314,
       "sizes": [
         912,
         1274,
@@ -2921,16 +2923,20 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:walsh-thin-curve",
-        "thm:walsh-thin-curve-symmetric",
-        "thm:walsh-thin-curve-unique",
-        "prop:walsh-thin-curve-genus"
+        "prop:walsh-thin-recovery",
+        "thm:walsh-thin-recovery-inverse",
+        "lem:walsh-thin-torelli-quadric",
+        "lem:walsh-thin-torelli-tangent",
+        "thm:walsh-thin-torelli-pair",
+        "cor:walsh-thin-torelli-curve"
       ],
       "sizes": [
-        678,
-        679,
-        680,
-        681
+        682,
+        683,
+        677,
+        684,
+        685,
+        688
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2991,27 +2997,32 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3255,
+    "version": 3256,
     "results": [
       {
-        "command": "sections/walsh_thin_curve*.tex",
+        "command": "python3 computations/walsh_thin_torelli.py and tests/test_walsh_thin_torelli.py",
         "result": "PASS",
-        "scope": "Checked exclusion of singleton components, exact degrees, coprimality on the cone, the Schur complement and uniqueness of the two columns, invariant rings of the factor pair and the adjunction sign. No independent audit."
+        "scope": "Compute the primitive quadratic kernel line modulo 2657 from the twenty lifted characters, check pivot orders and the nonzero Hessian determinant 221. Test nonunit pivots, insufficient precision and consistency."
+      },
+      {
+        "command": "sections/walsh_thin_torelli*.tex",
+        "result": "PASS",
+        "scope": "Checked recovery with both signs, the exact displacement of the twenty thin points under first-order deformations, normalization of evaluation tensors, the line spanned by the two nonzero terms and its degree two map, and the uniqueness of the relative scale. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 4 additional closures of sizes 678, 679, 680, 681 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 6 additional closures of sizes 682, 683, 677, 684, 685, 688 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 10-page integrated sections with 5 external labels and 8-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 11-page integrated sections with 11 external labels and 9-page extract with 11 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
         "result": "PASS",
-        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. Proof only, no numerical test relied upon. No independent audit."
+        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 4 targeted tests. No independent audit."
       }
     ]
   },

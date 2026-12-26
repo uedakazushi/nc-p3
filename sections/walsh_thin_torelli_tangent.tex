@@ -1,0 +1,67 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{薄い二十点による一般中心の一意復元}
+\label{sec:walsh-thin-torelli}
+二十点で特異な四次式の鉛筆から中心をどのように選ぶかを決める。
+相手の圏を一般と仮定する必要はない。
+
+\begin{lemma}[二次式の非退化性]\label{lem:walsh-thin-torelli-quadric}
+一般のWalsh中心について定理\ref{thm:walsh-thin-pencil}の $K$ は階数5である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:thin-center-interpolation}の二十点の持上げのうち
+二次評価だけを使う。$p=2657$ として法 $p^5$ で計算する。
+同定理の局所族では定理\ref{thm:walsh-thin-pencil}により
+二次評価の階数は高々14である。実際、一般点での最大小行列式の消滅は
+点を番号付けしたこの族でも恒等式である。
+
+二十行十五列の行列の列は $0\le i\le j\le4$ の単項式を辞書順に取る。
+残る行列の成分で付値最小のものを取り、同じ付値なら先の行、次に先の列を優先する。
+行と列を交換して左上へ移し、単元倍でピボットを $p^e$ にした後、
+行の整数倍を引いてその下を零にする。付値は順に
+$0$ が八個、$1$ が五個、$2$ が一個である。
+従って階数は14であり、原始核ベクトルは最後の自由成分を1と規格化できる。
+実際、各行をそのピボットで割った法 $p$ の式は全て必要条件であり、
+十四行で自由成分以外を決定する。このとき二次式のHessianは法 $p$ で
+\[
+\begin{pmatrix}
+652&1111&0&0&1984\\
+1111&1368&0&0&491\\
+0&0&1437&467&0\\
+0&0&467&2420&0\\
+1984&491&0&0&2
+\end{pmatrix}
+\]
+となり、行列式は221である。
+\path{computations/walsh_thin_torelli.py} でこの消去を検算する。
+よって非退化性は標数零の開条件として成立する。
+\end{proof}
+
+\begin{lemma}[十点の三次補間と二次式を止める変形]\label{lem:walsh-thin-torelli-tangent}
+$X=V(F)$ を一般のWalsh中心、$Z$ を薄くない十節点とする。
+$V=H^0(\mathcal I_\Gamma(3))$ は十次元で、$Z$ での評価は同型である。
+さらに $R$ が $\Gamma$ と $Z$ を通る任意の四次式なら、
+$F+\varepsilon R$ は三十節点を保つ一次変形であり、
+動いた薄い二十点を通る二次式の射影類は不変である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:thirty-node-center-map}の補間により
+二十点を通る三次式の空間は十五次元で $Z$ に全射する。
+命題\ref{prop:walsh-thin-recovery}によりこれは
+$V\oplus K H^0(\mathcal O_{\mathbb P^4}(1))$ である。
+実際、曲線に制限し $D$ で割った切断は全て一次式である。
+$G=F+sK^2$ と書くと、全ての偏微分 $G_i$ は $V$ に属し、
+$Z$ への制限は $2sKK_i$ である。前補題により $K_i$ は一次式全体を張るので
+$V$ だけで全射となる。
+
+四次式 $R$ は三十点で消えるから、節点を保つ一次変形を与える。
+$p\in T$ での節点の移動を $\dot p$ とすると、局所座標で
+\[
+             \operatorname{Hess}_p(F)\dot p+dR_p=0 .
+\]
+$0\ne v\in T_p\Gamma$ を取ると、$dR_p(v)=0$ であり、
+$\operatorname{Hess}_p(G)$ は $v$ を消す。
+従って $2s\,dK_p(v)dK_p(\dot p)=0$ となる。
+定理\ref{thm:walsh-thin-curve}の横断性から $dK_p(\dot p)=0$ を得る。
+つまり動いた点も元の $K$ の上にある。
+評価階数14の開部分にいるから二次式の射影類の一次変分は零である。
+\end{proof}
