@@ -824,6 +824,10 @@ PY
 
 [二色で作る (2,2) 曲線](../../sections/isolated_grid.tex) は滑らかで、[二つの回転](../../sections/isolated_grid_rotations.tex) の積は三捩れ平行移動である。[二つの鉛筆の積](../../sections/isolated_grid_pencils.tex) で五直線に対応する圏が戻り、[片方の鉛筆に他方の中心を加えた三次偏極](../../sections/isolated_grid_three.tex) で二つの楕円例外が戻る。`python3 computations/verify_isolated_grid.py` で二つの判別式と移動の式を再現できる。
 
+### 対角環の曲面
+
+孤立splitの [対角環を二次式で切る](../../sections/isolated_diagonal.tex) と等調和曲線の三捩れ移動になる。[二次曲面上の階数九の代数](../../sections/isolated_diagonal_order.tex) の [分岐曲線はその移動による商](../../sections/isolated_diagonal_cover.tex) であり、[二つの直線の鉛筆](../../sections/isolated_diagonal_class.tex) で例外の二平面のBrauer類が移る。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
