@@ -634,6 +634,8 @@ PY
 
 [留数による五方向](../../sections/central_prym_ranks.tex) を [二偏極の点で計算](../../sections/central_prym_ranks_example.tex) し、[両方の枝の稠密開部分](../../sections/central_prym_ranks_open.tex) で三つの階数条件を得る。[局所周期の枝から偏極が戻る](../../sections/central_prym_ranks_branches.tex) ので、二つの圏を同じ周期の一点からは区別できない場所にも適用できる。
 
+[接触の一般点でのTorelli](../../sections/central_prym_generic.tex) は比較相手に接触条件を課さない。[四つの因子](../../sections/central_prym_generic_four.tex) は一般に偏極同型でなく、非常に一般には互いに同種でない。[圏の比較](../../sections/central_prym_generic_category.tex) は一組の周期と復元した底上の微分で足りる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
