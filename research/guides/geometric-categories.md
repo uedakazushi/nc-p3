@@ -622,6 +622,8 @@ PY
 
 [二つの一般型曲面を結ぶ次数九の射](../../sections/central_prym_nine.tex) の分岐に [四本の種数七曲線とその持上げ](../../sections/central_prym_nine_branch.tex) が現れる。[中間曲面](../../sections/central_prym_nine_elliptic.tex) では有限な共役類を持つ基本群の元からエタール三重被覆を取り出し、[射を忘れても圏を復元](../../sections/central_prym_nine_inverse.tex) できる。
 
+[標準曲線の割線](../../sections/central_prym_dominance.tex) を使うと、第二対称積の有限エタール被覆からの射も [楕円曲線の射の引戻し](../../sections/central_prym_dominance_base.tex) に帰着する。[全支配射をノルムで表示](../../sections/central_prym_dominance_maps.tex) でき、[次数九と三の射は一意](../../sections/central_prym_dominance_nine.tex) になる。終域の同型を許す。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
