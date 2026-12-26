@@ -554,6 +554,22 @@ PY
 
 最後の二数は240と36。積分解は21528組で、大きさ144、1944、19440の三軌道。第一軌道は直線に推移的でない。四面体の存在は法17でJacobianが14の解と最高次三次の滑らかさを使う。
 
+### 中心から作る第二の三次曲面の鉛筆
+
+[低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
+
+### 各有限ファイバーの無限遠と一般点の中心
+
+点三次が滑らかで平行移動が無限位数なら、[中心の二生成元](../../sections/central_fibres.tex) が戻る。[全ての有限ファイバー](../../sections/central_fibres_surface.tex) は整域で、無限遠に同じねじれ斉次座標環を持ち、[一般点の中心](../../sections/central_fibres_center.tex) は二つの三次式の比の有理関数体に等しい。
+
+### 一般点から点三次を取り戻す
+
+[ねじれ斉次座標環の両側イデアルと可換化](../../sections/central_valuation.tex) により、[中心上自明で剰余が可換な正規化離散付値](../../sections/central_valuation_unique.tex) は一意である。剰余と共役から [楕円曲線、平行移動、三生成商](../../sections/central_valuation_inverse.tex) が戻る。
+
+### 一般ファイバーの単純性
+
+[自由分解の行列式](../../sections/central_simple.tex) を楕円曲線上で取り、非捩れ移動に矛盾する一次増大を除く。[中心の一般ファイバーの単純性](../../sections/central_simple_generic.tex) が従い、[付値の一意性](../../sections/central_simple_places.tex) から剰余条件を外せる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
