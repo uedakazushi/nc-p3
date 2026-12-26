@@ -1437,6 +1437,10 @@ PY
 
 [主偏極次数二の楕円部分群は八本または十本](../../sections/negative_torelli.tex) である。直交しない対を結ぶと二つの曲面と共通の印が戻り、[主偏極 Prym だけから曲線と被覆、七次の圏を復元できる](../../sections/negative_torelli_prym.tex)。二つの因子が印を忘れれば同型でもよい。
 
+[一度だけ現れる差では四楕円商が全て同型](../../sections/negative_complement.tex) になる。[主偏極 Prym は二つの印付き因子が等しい対角](../../sections/negative_complement_prym.tex) に入り、五点のうち残る一点は動かしてよい。
+
+[対角には二十四本または六十本の楕円部分群](../../sections/negative_diagonal.tex) があり、[印を保つ同型と Fricke 対合](../../sections/negative_diagonal_inverse.tex) だけが同じ主偏極を与える。[失う情報は残る一点](../../sections/negative_diagonal_fiber.tex) である。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
