@@ -4402,6 +4402,10 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 
 [一か所で全分岐する三重被覆](../../sections/walsh_cubic_ramification.tex) は、位数四の点付きの楕円曲線ごとに三例ある。対称群のGalois閉包から得るエタール二重被覆で添字付けられる。[相補被覆とPrymの方程式](../../sections/walsh_cubic_ramification_formula.tex) を使うと [両方が全分岐する場合](../../sections/walsh_cubic_ramification_moduli.tex) は位数四の自己同型を持つ楕円曲線での一例に限る。
 
+### 接触三次とモジュラー曲線のカスプ
+
+位数四の点付き楕円曲線のTate標準形で [三つのカスプ](../../sections/walsh_cubic_cusps.tex) を消滅サイクル上の指標で区別する。母数は四乗根の空間で [正則に延びる](../../sections/walsh_cubic_cusps_function.tex)。適合する節点では零、不適合なら負の十六分の一になり、無限遠は現れない。[全てのファイバー](../../sections/walsh_cubic_cusps_fibres.tex) は被約既約である。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

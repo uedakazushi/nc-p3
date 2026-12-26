@@ -324,7 +324,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [節点の向き](../../sections/walsh_cubic_boundary.tex) で [既約節点三次](../../sections/walsh_cubic_boundary_nodal.tex)、[二次曲線と直線](../../sections/walsh_cubic_boundary_conic.tex)、[三角形とKlein四次](../../sections/walsh_cubic_boundary_triangle.tex) を分類し、[自己同値群](../../sections/walsh_cubic_boundary_group.tex) を決定した。 [三重点からの射影での留数](../../sections/walsh_cubic_residue.tex) は [位数四のBrauer群と向き](../../sections/walsh_cubic_residue_sign.tex) を与える。
 
-[不適合な根](../../sections/walsh_cubic_smoothing.tex) と [節点を避ける部分](../../sections/walsh_cubic_smoothing_free.tex) を区別し、[判別式の重複度](../../sections/walsh_cubic_smoothing_contact.tex) を決めた。[全2304根の族の既約性](../../sections/walsh_cubic_smoothing_spin.tex) を使い、巡回型全体を [種数二の被覆のある圏の特殊化](../../sections/walsh_cubic_smoothing_categories.tex) で得る。
+[不適合な根](../../sections/walsh_cubic_smoothing.tex) と [節点を避ける部分](../../sections/walsh_cubic_smoothing_free.tex) を区別し、[判別式の重複度](../../sections/walsh_cubic_smoothing_contact.tex) を決めた。[全2304根の族の既約性](../../sections/walsh_cubic_smoothing_spin.tex) を使い、巡回型全体を [種数二の被覆のある圏の特殊化](../../sections/walsh_cubic_smoothing_categories.tex) で得る。 [三つのカスプ](../../sections/walsh_cubic_cusps.tex) と [適合性の正則関数](../../sections/walsh_cubic_cusps_function.tex) で退化を識別でき、[全てのファイバー](../../sections/walsh_cubic_cusps_fibres.tex) は被約既約である。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
