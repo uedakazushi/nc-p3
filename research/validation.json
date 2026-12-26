@@ -1,32 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3344,
+  "mathematical_version": 3345,
   "organization_revision": 7,
-  "scope": "量子判別曲面の二射影交換の商でPicard群と切断群を決定。二つの還元の五次元の跡と四次部分の判別式から階数18を排除し、階数17と判別式128を得る。",
+  "scope": "量子判別曲面の商と同じPicard格子を持つK3で、超越格子の四つの指数八の偶拡大から一つを内在的に選び、法二の平面で元の格子に戻す。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "量子判別曲面の二射影交換の商でPicard群と切断群を決定。二つの還元の五次元の跡と四次部分の判別式から階数18を排除し、階数17と判別式128を得る。",
+    "note": "量子判別曲面の商と同じPicard格子を持つK3で、超越格子の四つの指数八の偶拡大から一つを内在的に選び、法二の平面で元の格子に戻す。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/quantum_critical_reduction.tex:lem:quantum-critical-reduction",
-      "sections/quantum_critical_reduction_trace.tex:lem:quantum-critical-reduction-trace",
-      "sections/quantum_critical_reduction_rank.tex:thm:quantum-critical-reduction-rank"
+      "sections/quantum_critical_overlattice.tex:lem:quantum-critical-overlattice",
+      "sections/quantum_critical_overlattice_plane.tex:lem:quantum-critical-overlattice-plane",
+      "sections/quantum_critical_overlattice_reverse.tex:prop:quantum-critical-overlattice-reverse"
     ],
-    "checked": "同時解消、二種の捻りの符号、三次拡大までの二次指標の和、相反式と二次空間の判別式を点検した。",
-    "limits": "量子判別曲面の二射影交換の商である楕円K3。法19と法23の良い還元を使う。独立監査なし。"
+    "checked": "判別群の等方部分群、符号付き三つの元、双曲平面と三次の行列、二次形式の根基、非退化平面の逆構成を点検した。",
+    "limits": "Picard格子が二射影の交換の商と等長な複素K3。等長写像を指定しない。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "Relative resolution of the three singularities, smooth proper base change, comparison, trace formula and the intersection lattice. No independent audit."
+      "The discriminant form of the section lattice, unimodularity of the K3 lattice and uniqueness for indefinite even lattices in the indicated range. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of quantum_critical_reduction, quantum_critical_reduction_trace, quantum_critical_reduction_rank.",
+    "scope": "Plan and integrated sectional checks of quantum_critical_overlattice, quantum_critical_overlattice_plane, quantum_critical_overlattice_reverse.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3313 (c9ea2c1b4), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7807 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8722,
-    "current_description": "既存8719件と証明資産を保持。主稿に二つの還元と量子判別曲面の商の全格子を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8725,
+    "current_description": "既存8722件と証明資産を保持。主稿に量子判別曲面の商の四拡大と二十平面を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11877,
-      "edges": 36096,
+      "nodes": 11880,
+      "edges": 36101,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:quantum-critical-reduction",
-        "lem:quantum-critical-reduction-trace",
-        "thm:quantum-critical-reduction-rank"
+        "lem:quantum-critical-overlattice",
+        "lem:quantum-critical-overlattice-plane",
+        "prop:quantum-critical-overlattice-reverse"
       ],
       "sizes": [
-        2490,
-        2491,
-        2492
+        2493,
+        2494,
+        2495
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,32 +2988,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3344,
+    "version": 3345,
     "results": [
       {
-        "command": "python3 computations/quantum_critical_reduction.py and tests/test_quantum_critical_reduction.py",
+        "command": "sections/quantum_critical_overlattice*.tex",
         "result": "PASS",
-        "scope": "Verified the reduction conditions including the excluded primes eleven and thirty seven, the character sums through cubic extensions, independent direct sums in small fields, Newton identities and both discriminant classes."
-      },
-      {
-        "command": "sections/quantum_critical_reduction*.tex",
-        "result": "PASS",
-        "scope": "Checked common Galois subspaces, removal of all trivial and section terms, reciprocal sign, exclusion of roots of unity and the alternating determinant calculation. No independent audit."
+        "scope": "Checked the complete list of isotropic classes and groups, the change of generators of the discriminant form, the radical and the reflection lifts of symplectic transvections. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 2490, 2491, 2492 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 2493, 2494, 2495 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 3 external labels and 7-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 4 external labels and 7-page extract with 1 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
         "result": "PASS",
-        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. 4 targeted tests. No independent audit."
+        "scope": "Structural checks and links of the seventeen-row survey and geometric guide. Proof only, no numerical test relied upon. No independent audit."
       }
     ]
   },

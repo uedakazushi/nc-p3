@@ -886,6 +886,10 @@ PY
 
 [整数の畳込み](../../computations/quantum_critical_reduction.py) では Python の flint と SymPy を使う。位数表の全単射性を調べ、二次指標の和を三次拡大まで求める。小さな体では全列挙とも比較する。19 と 23 で十分であり、法 11 や法 37 のようにファイバー配置が変わる場合は含めない。
 
+### 判別曲面の商と指数八の拡大
+
+[超越格子の四つの偶拡大](../../sections/quantum_critical_overlattice.tex) のうち、商が 2 で消えるものがただ一つある。これを L とすると、[法 2 の平面](../../sections/quantum_critical_overlattice_plane.tex) が決まる。逆に L を固定すれば [非退化平面の二十通りの選択](../../sections/quantum_critical_overlattice_reverse.tex) で元の格子を指定できる。K3 の格子への特定の埋込みをデータに含めない。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
