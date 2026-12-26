@@ -3819,6 +3819,8 @@ PY
 
 [三成分の向き](../../sections/octad_five.tex) は交点の順序と除いた座標の符号を一緒に使う。[五座標の双対格子](../../sections/octad_five_lift.tex) を持ち上げると [D5周期による一対一対応](../../sections/octad_five_class.tex) が全位数で成り立つ。三角形では周期全体の反転を独立に課さない。
 
+[四直線と三対性](../../sections/octad_four.tex) では、四角形の対辺が判別群の非零元を一つ決める。[二重互換による全ての平行移動](../../sections/octad_four_lift.tex) により [D4周期での分類](../../sections/octad_four_class.tex) が成立する。四重点では全ての三対性を使う。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
