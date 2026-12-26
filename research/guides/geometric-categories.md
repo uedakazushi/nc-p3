@@ -3894,6 +3894,10 @@ PY
 
 [標準写像](../../sections/reflection_prym_canonical.tex) は相対位置を復元し、六点の持上げの偶奇だけを忘れる。[像を直交三直線で有理化](../../sections/reflection_prym_canonical_rational.tex) できる。[二重標準形式](../../sections/reflection_prym_canonical_double.tex) なら十点が全て異なる範囲で圏を完全に区別する。
 
+### 自己交点零の反標準曲線と有理曲面の復元
+
+法束が無限位数なら [消える根と境界外の曲線](../../sections/reflection_rational_boundary.tex) が対応し、[境界を縮めない収縮](../../sections/reflection_rational_boundary_contraction.tex) を両側で行える。[成分ごとの点差](../../sections/reflection_rational_boundary_abel.tex) で中心を合わせると、[曲面の組の同型](../../sections/reflection_rational_boundary_rigidity.tex) が得られる。ここでは一方が平面の九点の吹上げであるとして比較する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
