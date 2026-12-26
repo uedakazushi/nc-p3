@@ -4220,6 +4220,11 @@ PY
 
 標数2657の既存の二十点の持上げを用いる。評価行列に十四のピボットがあることと二次式の核の直線が非退化なことを確かめる。核が存在することは接触三次式の積を使う証明による。
 
+### 二十節点の標準曲面
+
+[二次式と四次式の完全交叉](../../sections/walsh_thin_morse.tex) は薄い二十点だけを節点に持つ次数八の標準曲面である。
+平方、対称行列式、元の中心の三つを除くと、[各四次式の追加特異点](../../sections/walsh_thin_morse_member.tex) はあればただ一つの通常二重点である。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
