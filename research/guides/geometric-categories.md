@@ -828,6 +828,8 @@ PY
 
 孤立splitの [対角環を二次式で切る](../../sections/isolated_diagonal.tex) と等調和曲線の三捩れ移動になる。[二次曲面上の階数九の代数](../../sections/isolated_diagonal_order.tex) の [分岐曲線はその移動による商](../../sections/isolated_diagonal_cover.tex) であり、[二つの直線の鉛筆](../../sections/isolated_diagonal_class.tex) で例外の二平面のBrauer類が移る。
 
+[二付値での分解](../../sections/isolated_open.tex) から [二方向の局所化](../../sections/isolated_open_laurent.tex) を取り、[同じトーラス作用を持つ開部分](../../sections/isolated_open_model.tex) を得る。有限個の中心斉次元を逆にした Serre 商の同値である。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
