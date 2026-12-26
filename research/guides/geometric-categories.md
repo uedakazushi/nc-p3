@@ -908,6 +908,22 @@ PY
 
 三つの商曲線の [どの二つからも共通の隣接曲線が一意に戻る](../../sections/quantum_critical_four_curves.tex)。四次の巡回群の一意な中間部分群が鍵である。[標識のない三曲線だけによる分類](../../sections/quantum_critical_four_curves_unmarked.tex) では同種写像も中心の曲線も指定しない。[中心を固定して二十通り](../../sections/quantum_critical_four_curves_twenty.tex) であり、平面の直交補を取ると各二分割の二つの選択が交換される。
 
+### 一つのトーラス周期
+
+[留数で得る K3 の一つの周期](../../sections/quantum_torus_period.tex) は、全ての量子閉代表で鉛筆の無限遠の近くにとれる。三、四、六次の係数を [辺と閉路](../../sections/quantum_torus_period_cycles.tex) から計算すると、[二射影の交換まで復元](../../sections/quantum_torus_period_inverse.tex) できる。可換点と捩れ点も含み、重根のない条件は要らない。
+
+### 周期の一次変化で射影の順序を戻す
+
+六辺の一般 Jacobi 多様体は向き付きの整格子を持つ。[三つの係数の微分の交代積](../../sections/quantum_period_volume.tex) をその体積形式と比較すると、二射影を交換したときの符号を復元できる。[周期の二重被覆](../../sections/quantum_period_volume_double.tex) は全量子閉代表を分類する。[二つの分岐因子](../../sections/quantum_period_volume_opposite.tex) は重根と二組の逆数対である。ここでの微分は母数の三方向で取り、単一の冪級数の変数の微分とは区別する。
+
+### 周期の値から作る極大な分離的幾何商
+
+周期の二重被覆の可換点で、四つの座標を [重み 2, 4, 6, 9 で吹き上げる](../../sections/quantum_period_blowup.tex)。二単位面を表す [直線の固有変換を通常の意味で吹き上げる](../../sections/quantum_period_blowup_axis.tex) と、[極大な分離的幾何商の一つ](../../sections/quantum_period_blowup_moduli.tex) が得られる。既存の四面の順序を取る構成を、商の周期座標で直接実行できる。
+
+### 例外因子の二次曲線束
+
+[二つの分岐因子の接触](../../sections/quantum_period_conic.tex) は、周期の空間を二段階で吹き上げた例外因子を決める。残りの輸送 a とその逆数の和を C とすれば、その式は Z² = (C² − 4)AB である。[二つの二重直線](../../sections/quantum_period_conic_transport.tex) は C = ±2 にあり、可換点では二つの留数の比が残る。[第一段を省くと異なる圏が合流](../../sections/quantum_period_conic_loss.tex) する。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。

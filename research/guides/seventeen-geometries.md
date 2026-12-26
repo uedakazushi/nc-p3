@@ -284,6 +284,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [六点のマッチング](../../sections/quantum_critical_matchings.tex) による [九辺の分解](../../sections/quantum_critical_matchings_graph.tex) も残せば、[種数二曲線から判別曲面の商と同じ格子を持つK3を復元](../../sections/quantum_critical_matchings_inverse.tex) できる。 [Richelot同種写像](../../sections/quantum_critical_richelot.tex) は [他の三つの拡大](../../sections/quantum_critical_richelot_three.tex) を与え、[四曲線は互いに異なる](../../sections/quantum_critical_richelot_distinct.tex)。 [二つの商からの復元](../../sections/quantum_critical_four_curves.tex) を使って [三曲線の順序のない集合で分類](../../sections/quantum_critical_four_curves_unmarked.tex) できる。[中心を固定すると二十曲面](../../sections/quantum_critical_four_curves_twenty.tex) となる。
 
+[トーラス周期](../../sections/quantum_torus_period.tex) の [三、四、六次の係数](../../sections/quantum_torus_period_cycles.tex) だけで [全量子閉代表を二射影の交換まで復元](../../sections/quantum_torus_period_inverse.tex) できる。 [周期の一次変化](../../sections/quantum_period_volume.tex) から作る [二重被覆で順序も復元](../../sections/quantum_period_volume_double.tex) でき、[重根と二組の逆数対](../../sections/quantum_period_volume_opposite.tex) で分岐する。
+
+[周期の値の重み](../../sections/quantum_period_blowup.tex) と [二単位面を表す直線](../../sections/quantum_period_blowup_axis.tex) を使い [極大な分離的幾何商を二段の吹上げで得る](../../sections/quantum_period_blowup_moduli.tex)。 [二次曲線束](../../sections/quantum_period_conic.tex) で [貼合せと留数](../../sections/quantum_period_conic_transport.tex) を測り、[第一段を省いた時の合流](../../sections/quantum_period_conic_loss.tex) を説明する。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断
