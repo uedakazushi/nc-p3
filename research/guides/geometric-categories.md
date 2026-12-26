@@ -3829,6 +3829,10 @@ PY
 
 [節点の接錐](../../sections/octad_quartic.tex) と [五次式からの逆構成](../../sections/octad_quartic_pencil.tex) で、上の種数二のデータは [次数四の del Pezzo 曲面と節点を持つ反標準曲線](../../sections/octad_quartic_branch.tex) に対応する。三角形では節点の一枝を指定し、三重点では枝を忘れる。
 
+[三つの八項和](../../sections/octad_fricke.tex) と [三辺の判別式](../../sections/octad_fricke_triangle.tex) で、四角形の有限位数と四重点は [三角形付きの正規三次曲面](../../sections/octad_fricke_classes.tex) に対応する。[重根からの特異点](../../sections/octad_fricke_singular.tex) により、位数二の四角形でだけ D4 特異点を除く。
+
+[五次から四次への極限](../../sections/octad_edge.tex) で、[節点からの射影](../../sections/octad_edge_projection.tex) の三次曲面は三角形を持つ三次曲面に退化する。[指定する辺](../../sections/octad_edge_limit.tex) は固有変換の極限の二直線のうち、枝の指定点を通らない方である。全ての四角形の有限位数の鉛筆をこう実現できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。

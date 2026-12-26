@@ -412,7 +412,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [有限大域次元の二次式商の全分類](../../sections/octad_all.tex) は反対階数8で E7、E6、D6、D5、D4 の五型。反転不変な二次中心元による商を取る。[被約商の集合が一元になる鉛筆](../../sections/octad_all_constant.tex) では [四角形の複比](../../sections/octad_all_vertices.tex) が三次元の圏に残る。
 
-[五点と四点の分岐](../../sections/octad_trace_curve.tex) は三角形と四角形で偏極の差が有限位数のとき、また三重点で、重根を許した二重被覆を与える。 三成分では [次数四の del Pezzo 曲面と節点付きの反標準曲線](../../sections/octad_quartic_branch.tex) を使い、三角形でだけ節点の一枝を取る。
+[五点と四点の分岐](../../sections/octad_trace_curve.tex) は三角形と四角形で偏極の差が有限位数のとき、また三重点で、重根を許した二重被覆を与える。 三成分では [次数四の del Pezzo 曲面と節点付きの反標準曲線](../../sections/octad_quartic_branch.tex) を使い、三角形でだけ節点の一枝を取る。 四直線では [三角形付きの正規三次曲面](../../sections/octad_fricke_classes.tex) が四角形の有限位数と四重点を分類し、四角形でだけ三角形の一辺を取る。 [二次曲線が二直線に分かれる極限](../../sections/octad_edge_limit.tex) では、一枝の指定がどの辺を与えるかまで決まる。
 
 [二頂点の二次中心](../../sections/reflection_bicenter.tex) は [偏極が一致する極限](../../sections/reflection_bicenter_clifford.tex) と [四重直線の持上げ](../../sections/reflection_bicenter_lift.tex) を用いると全鉛筆で反転不変である。 中心上有限な標準折り畳み全般に対し、[因子類群の制約](../../sections/reflection_center_curves.tex) と [中心が支配する曲線の有理性](../../sections/reflection_center_curves_rational.tex) を得る。 [中心の関数体](../../sections/reflection_center_base.tex) の中で [反転鉛筆の底が相対代数閉](../../sections/reflection_center_base_pencil.tex) になる。 [被約ノルムの等分](../../sections/reflection_norm.tex) を [冪零方向](../../sections/reflection_norm_nilpotent.tex) に持ち上げると [偏極の差の位数の二倍](../../sections/reflection_norm_degree.tex) が一般点の有限次数を割る。
 
