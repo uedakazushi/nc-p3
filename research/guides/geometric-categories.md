@@ -798,6 +798,10 @@ PY
 
 [輸送の像が有限指数の共通部分を持つ場合](../../sections/quantum_period_inverse.tex) を単項式の二つの有限被覆で比較する。[可除環の一方向の埋込み](../../sections/quantum_period_inverse_inclusion.tex) で向きが保たれるため、[偏極を忘れた周期と一般点による復元](../../sections/quantum_period_inverse_category.tex) が成立する。一方は解析的に非常に一般の量子閉代表とし、相手は任意の量子閉代表でよい。同じ一般点の上の可算稠密な族のうち、異なる圏の有理超越 Hodge 構造には非零写像がない。
 
+### 種数23の K3 の判別因子
+
+トーラス内の特異点も記録すると [六つの二次式の完全交叉](../../sections/quantum_critical_surface.tex) が現れる。無限遠は六十四直線で、[射影接錐](../../sections/quantum_critical_surface_cone.tex) に二次曲線と種数一曲線が現れる。[判別因子は既約](../../sections/quantum_critical_surface_branch.tex) で、一般の判別点ではただ一つの通常二重点がある。この完全交叉は分岐因子の双有理模型になる。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
