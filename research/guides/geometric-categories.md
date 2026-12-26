@@ -3902,6 +3902,10 @@ PY
 
 [零ベクトルを保つ平行移動](../../sections/reflection_rational_boundary_lattice.tex) により [一から三成分の類を標準化](../../sections/reflection_rational_boundary_lattice_basis.tex) でき、残る格子は E8、E7、E6 となる。[制限の実現と同型判定](../../sections/reflection_rational_boundary_lattice_plane.tex) は全ての非捩れ法束に適用できる。平面への収縮の存在を仮定する必要はない。
 
+### E7 と E6 の双対格子の平行移動
+
+[成分を巡回する格子の作用](../../sections/reflection_rational_boundary_period.tex) は双対格子の全剰余類を与える。[境界の自己同型](../../sections/reflection_rational_boundary_period_boundary.tex) を併せると [無標識の有理曲面の周期](../../sections/reflection_rational_boundary_period_surface.tex) が得られる。三角形の奇置換では E6 とヤコビ群の負号が打ち消し合う。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
