@@ -830,6 +830,12 @@ PY
 
 [二付値での分解](../../sections/isolated_open.tex) から [二方向の局所化](../../sections/isolated_open_laurent.tex) を取り、[同じトーラス作用を持つ開部分](../../sections/isolated_open_model.tex) を得る。有限個の中心斉次元を逆にした Serre 商の同値である。
 
+[三生成環と対角環の層化](../../sections/isolated_surface_order.tex) の分岐で [三角行列の局所形](../../sections/isolated_surface_order_local.tex) を得る。[反射的な両側加群](../../sections/isolated_surface_order_morita.tex) を使うと二曲面の共通の開集合で分岐上も含めて加群圏が一致する。
+
+### 分岐を伴う次数七の del Pezzo 曲面
+
+[三角行列の吹上げ](../../sections/isolated_blowup.tex) では分岐の狭義変換だけが残る。[一点の核の判定](../../sections/isolated_blowup_perfect.tex) により [例外対象が一つ増える](../../sections/isolated_blowup_sod.tex)。[次数七の del Pezzo 曲面での二通りの半直交分解](../../sections/isolated_blowup_link.tex) は平面に二つ、二次曲面に一つの例外対象を足す。比較するのは三生成商と対角環の曲面である。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
