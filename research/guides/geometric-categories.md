@@ -3981,6 +3981,12 @@ PY
 
 [捻りなしで孤立した単純の射影被覆](../../sections/octad_twist.tex) を使うと、[Brauer 類が不可欠な五型](../../sections/octad_twist_necessity.tex) を無標識で判定できる。一般点に安定化群を許しても、階数一の二次式がある場合は捻りを除けない。
 
+## 動く八点の吹き上げ
+
+[鉛筆のグラフを吹き上げた四次元多様体](../../sections/octad_total.tex) は特異な八点を含む全ファイバーを持つ。[反標準束の一意な平方根の基底](../../sections/octad_total_base.tex) は曲線と直線の積で、偏極差の逆が制限として残る。[二つの線織の一方だけが射になる](../../sections/octad_total_ruling.tex) ので鉛筆の底は内在的である。
+
+[次数一の平面](../../sections/octad_total_inverse.tex) を縮めて [冪零構造を含むグラフと二束を復元](../../sections/octad_total_inverse_graph.tex) する。[反対階数八の全域で二つの抽象四次元多様体の非順序対が無標識の圏を分類する](../../sections/octad_total_inverse_category.tex)。一つの多様体から相手を構成でき、最小周期一のときちょうど両者が同型となる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
