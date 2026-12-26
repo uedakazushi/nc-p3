@@ -3800,6 +3800,10 @@ PY
 
 位数三で二つの成分の最大の移動が異符号なら [四つの平面射影](../../sections/reflection_conic_triangle.tex) を使う。[第四の矢](../../sections/reflection_conic_triangle_kernel.tex) には積の核が描く二次曲線が必要である。[八点の組の特殊化](../../sections/reflection_conic_triangle_frame.tex) と [逆評価](../../sections/reflection_conic_triangle_inverse.tex) でアーベル圏同値を得る。
 
+### 有限位数の八点の圏を算術種数二の被覆で比較する
+
+二つの二次曲線では [全ての非零の差](../../sections/reflection_conic_classes.tex) で周期による往復が成立する。差が有限位数なら、位数と原始根の逆数対を固定し、[六点の因子の重複度](../../sections/reflection_conic_classes_six.tex) と [三つの標点を持つ二重被覆](../../sections/reflection_conic_classes_curve.tex) で判定できる。二つの標点の上の点を同時に反転しても同じ類になる。分岐に重複があれば特異または可約な被覆も使う。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
