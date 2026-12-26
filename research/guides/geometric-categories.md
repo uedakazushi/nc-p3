@@ -2316,6 +2316,11 @@ PY
 [八つの単純因子と主偏極の一意性](../../sections/product_weak_fano_torelli.tex) は非常に一般の楕円鉛筆で成り立つ。曲線の自己同型群が被覆変換群に一致することは稠密開集合で成り立つ。
 [十六の抽象曲線](../../sections/product_weak_fano_torelli_inverse.tex) の各々から鉛筆と部分空間が戻る。非常に一般なら、非分岐の反転の圏の分類には偏極を忘れた中間 Jacobi 多様体と一点で足りる。
 
+### 直線を含む鉛筆の曲面
+
+[二つ目の直線の合同](../../sections/product_weak_fano_congruence.tex) は次数 40 で、二種類の Schubert 数が 12 と 28 になる。
+[抽象曲面の正規化と特異軌跡](../../sections/product_weak_fano_congruence_inverse.tex) から数値偏極と圏が戻る。点対スキームが被約有限な反対階数 6 の全域で、二十本の三次曲線の可約化も許す。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
