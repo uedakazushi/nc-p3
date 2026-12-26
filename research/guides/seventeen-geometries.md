@@ -100,6 +100,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [二点付き種数一安定曲線の粗モジュライ](../../sections/square_marked_surface.tex) は正規化した射影商の可換点の重み (2,3) の吹上げである。 一つの弧で[最大の接触次数とその極限](../../sections/square_contact_maximum.tex)、[それ未満の全ての次数と極限](../../sections/square_contact_all.tex) を決定できる。
 
+[順序の反転による固定スキーム](../../sections/square_reversal_fixed.tex) を使うと、[反転成分との交叉](../../sections/square_reversal_scheme.tex) は非自明二捩れの被約な部分になる。 [二次同種写像の双対との交換](../../sections/square_fricke_dual.tex) は五つの輪の商点と非 AS 商点を交換し、[二曲線が同型になる四圏](../../sections/square_fricke_fixed.tex) を特定できる。
+
 純平方の滑らかな鉛筆では [割線曲面](../../sections/relative_secants.tex) の [完全線型系が全ての極限を与える](../../sections/relative_secants_limit.tex)。[半標準極限から鉛筆と法方向へ戻す](../../sections/relative_limit_inverse.tex)。[同じ曲線に四つの偏極が現れる](../../sections/relative_limit_roots.tex)。[次数六の楕円商](../../sections/relative_abel.tex) を介し、[一般の極限でこの四つに尽きる](../../sections/relative_abel_four.tex)。分解可能な法方向では [反転成分に由来する第五の半標準束](../../sections/relative_trace.tex) と [四次超曲面の鉛筆](../../sections/relative_trace_branches.tex) が現れる。
 
 ### 楕円鉛筆と四つの Enriques 曲面

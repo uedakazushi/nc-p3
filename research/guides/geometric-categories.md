@@ -1992,6 +1992,10 @@ PY
 
 可換点に向かう一つの商の弧を固定する。[接触次数の上限](../../sections/square_contact.tex) では[安定極限の核に対応する全ての半安定鉛筆](../../sections/square_contact_maximum.tex) を得る。[上限未満の各非負有理数](../../sections/square_contact_all.tex) では全ての不安定鉛筆が可能になる。
 
+[第一位置を保つ反転](../../sections/square_reversal.tex) は標点の符号を替える。[固定スキーム](../../sections/square_reversal_fixed.tex) は可換点と二捩れからなり、[純平方と反転成分の交叉](../../sections/square_reversal_scheme.tex) は後者の主束としてスキームの意味でも被約である。
+
+[交叉の二端点](../../sections/square_fricke.tex) は安定曲線の境界と重複度一、二で交わる。[二つの曲線を交換する Fricke 対合](../../sections/square_fricke_dual.tex) は二端点を交換する。[二曲線が同型になる四圏](../../sections/square_fricke_fixed.tex) のうち二圏だけで有標同型が成り立つ。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
