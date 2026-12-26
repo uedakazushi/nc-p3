@@ -4192,6 +4192,11 @@ PY
 [各点上の二直線の次数差](../../sections/walsh_branch_marks.tex) を全体の定数を除いて記録すると、位数四の巡回群が得られる。二つの生成元が互いに反対の圏に対応する。
 [曲面側の条件と逆構成](../../sections/walsh_branch_marks_inverse.tex) では、例外面とする側を指定すればこの印からBrauer類が定まり、二重被覆の平方根の符号には依存しない。許される節点での射影の取替えを含めると、無標識のアーベル圏同値類及び有界導来圏同値類と一対一となる。
 
+### 二十点で特異な四次式の鉛筆
+
+[二つの接触三次式の積](../../sections/walsh_thin_pencil.tex) から、薄い二十点を通る唯一の二次式が得られる。この二次式の平方と中心の式は二十点で特異な四次式を全て張る。
+[二次主要部が退化する一員](../../sections/walsh_thin_pencil_degenerate.tex) が平方のほかにただ一つあり、その特異集合は二十点それぞれで滑らかな曲線になる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

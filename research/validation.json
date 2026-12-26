@@ -1,31 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3253,
+  "mathematical_version": 3254,
   "organization_revision": 7,
-  "scope": "Walshの五十三節点六次曲面の二十四点上で法四の次数差の巡回群を復元。生成元を一つ選び射影の取替えを許すと、該当する無標識アーベル圏同値類及び有界導来圏同値類と一対一となる。",
+  "scope": "Walshの薄い二十点を通る二次式の存在と一意性を証明。二十点で特異な四次式はその平方と中心式の鉛筆になり、二次主要部が退化する平方以外の一員が一意に定まる。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walshの五十三節点六次曲面の二十四点上で法四の次数差の巡回群を復元。生成元を一つ選び射影の取替えを許すと、該当する無標識アーベル圏同値類及び有界導来圏同値類と一対一となる。",
+    "note": "Walshの薄い二十点を通る二次式の存在と一意性を証明。二十点で特異な四次式はその平方と中心式の鉛筆になり、二次主要部が退化する平方以外の一員が一意に定まる。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_branch_marks.tex:thm:walsh-branch-marks",
-      "sections/walsh_branch_marks_inverse.tex:thm:walsh-branch-marks-inverse"
+      "sections/walsh_thin_pencil.tex:lem:walsh-thin-pencil-points",
+      "sections/walsh_thin_pencil.tex:thm:walsh-thin-pencil",
+      "sections/walsh_thin_pencil_degenerate.tex:thm:walsh-thin-pencil-degenerate"
     ],
-    "checked": "二直線上の差、定数商、非自明な法二の像、被覆変換の符号の相殺、K3切断の条件と圏への往復を点検した。",
-    "limits": "指定の一節点からの射影と切断条件を満たすWalsh中心の範囲。独立監査なし。"
+    "checked": "射影後の補間、接触三次曲面と二次曲面の積の平方根、鉛筆の判別式、特異集合の横断性を点検した。",
+    "limits": "一般のWalsh中心。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The intrinsic sextic reconstruction, the Brauer group and the two halves of the 24 directions. Realizability by papers/walsh-geometry.tex th:quartic and categorical reconstruction by papers/walsh-equivalences.tex th:main. No independent audit."
+      "The thin center interpolation, full symmetric monodromy of the twenty thin points, the two weakly even sets of 31 nodes and class group of the quartic. The existing interpolation certificates are used at their stated bounds. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -627,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of walsh_branch_marks, walsh_branch_marks_inverse.",
+    "scope": "Plan and integrated sectional checks of walsh_thin_pencil, walsh_thin_pencil_degenerate.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3230 (48e629c23), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7662 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 8437,
-    "current_description": "既存8435件と証明資産を保持。主稿にWalshの向きを記録した六次曲面による圏の分類を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 8440,
+    "current_description": "既存8437件と証明資産を保持。主稿にWalshの薄い二十点の四次式の鉛筆を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2884,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 11592,
-      "edges": 35274,
+      "nodes": 11595,
+      "edges": 35283,
       "sizes": [
         912,
         1274,
@@ -2919,12 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "thm:walsh-branch-marks",
-        "thm:walsh-branch-marks-inverse"
+        "lem:walsh-thin-pencil-points",
+        "thm:walsh-thin-pencil",
+        "thm:walsh-thin-pencil-degenerate"
       ],
       "sizes": [
-        257,
-        258
+        654,
+        676,
+        677
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2985,22 +2988,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3253,
+    "version": 3254,
     "results": [
       {
-        "command": "sections/walsh_branch_marks*.tex",
+        "command": "sections/walsh_thin_pencil*.tex",
         "result": "PASS",
-        "scope": "Checked the sign of the marked sheet, local intersection degrees, independence of the Kummer lift, reconstruction from the residue class, naturality under both choices of square root and the exact domain of the K3 criterion. No independent audit."
+        "scope": "Checked that the product has a global quartic square root on the resolved sextic, its restriction to the quadric, the nonzero scalar in the discriminant identity, and the invariance of the member at distinct projected points. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 2 additional closures of sizes 257, 258 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 654, 676, 677 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 4 external labels and 7-page extract with 6 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 11-page integrated sections with 17 external labels and 7-page extract with 5 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

@@ -290,7 +290,13 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 全域で往復し、非中央の平面十六配置も区別。[反転の種数二の直線と一節点で交わる](../../sections/reflection_cayley_stable.tex)。
 
-### Walshと偏極K3NEWLINE三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。[分岐面の偶集合](../../sections/walsh_branch_code.tex) で [節点の型](../../sections/walsh_branch_code_trace.tex) と [十二点ずつの二分割](../../sections/walsh_branch_code_size.tex) が決まる。[二十四点上の法四の印](../../sections/walsh_branch_marks.tex) と [射影の取替え](../../sections/walsh_branch_marks_inverse.tex) により、該当する無標識の圏と往復できる。
+### Walshと偏極K3
+
+三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
+
+[分岐面の偶集合](../../sections/walsh_branch_code.tex) で [節点の型](../../sections/walsh_branch_code_trace.tex) と [十二点ずつの二分割](../../sections/walsh_branch_code_size.tex) が決まる。[二十四点上の法四の印](../../sections/walsh_branch_marks.tex) と [射影の取替え](../../sections/walsh_branch_marks_inverse.tex) により、該当する無標識の圏と往復できる。
+
+[薄い二十点を通る一意な二次式](../../sections/walsh_thin_pencil.tex) と [二十点で二次主要部が退化する四次式](../../sections/walsh_thin_pencil_degenerate.tex) が定まる。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
