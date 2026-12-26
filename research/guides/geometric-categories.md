@@ -2133,6 +2133,12 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [二つの次数](../../sections/product_meeting_degree.tex) はともに 40 で、双対化層は非常に豊富である。
 一般点の交わりは被約な一点であり、解消の標準束と因子の双対化層の正値性を区別する。
 
+### 二つの Grassmann 多様体の向き
+
+[Picard 群と nef 錐](../../sections/product_meeting_intrinsic.tex) から二つの射影を復元する。
+[四通りの入射の比較](../../sections/product_meeting_intrinsic_dual.tex) で、両側で点を含む型だけが次元 9 になる。
+片側を超平面に替えると空で、両側を替えると元の点対応の台の対角が残る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
