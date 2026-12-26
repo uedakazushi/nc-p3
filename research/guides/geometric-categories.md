@@ -3855,6 +3855,10 @@ PY
 
 三角形では [二母数を残す三つの集合](../../sections/octad_cycle_extreme.tex) が、二点差の根、座標軸、四根の変動する三次元で区別される。ねじれ三次と割線では [全ての一母数族](../../sections/octad_cycle_extreme_secant.tex) が一つまたは二つの三項式から来る。
 
+### 三重点と接線の鉛筆
+
+[平均を引いた各組](../../sections/octad_tangent.tex) の大きさが異なると、周期曲線の中心は一意である。[点の和の傾き](../../sections/octad_tangent_lift.tex) が四点以上の組で戻るので、[ねじれ三次と接線では一類、三重点では一類または二類](../../sections/octad_tangent_residue.tex) になる。二類が戻る例では全ての被約値で個々の商の圏が同値である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
