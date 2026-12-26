@@ -422,6 +422,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [加法群の場合の平均と中心](../../sections/octad_tangent.tex) が、[接線で一類、三重点で一類または二類](../../sections/octad_tangent_residue.tex) という差を与える。
 
+環の三角形と割線で、[種数 145 と 2881 の固定点数](../../sections/octad_cycle_mark.tex) から [一般の鉛筆と残る二捩れ](../../sections/octad_cycle_mark_inverse.tex) が戻る。
+
 [二頂点の二次中心](../../sections/reflection_bicenter.tex) は [偏極が一致する極限](../../sections/reflection_bicenter_clifford.tex) と [四重直線の持上げ](../../sections/reflection_bicenter_lift.tex) を用いると全鉛筆で反転不変である。 中心上有限な標準折り畳み全般に対し、[因子類群の制約](../../sections/reflection_center_curves.tex) と [中心が支配する曲線の有理性](../../sections/reflection_center_curves_rational.tex) を得る。 [中心の関数体](../../sections/reflection_center_base.tex) の中で [反転鉛筆の底が相対代数閉](../../sections/reflection_center_base_pencil.tex) になる。 [被約ノルムの等分](../../sections/reflection_norm.tex) を [冪零方向](../../sections/reflection_norm_nilpotent.tex) に持ち上げると [偏極の差の位数の二倍](../../sections/reflection_norm_degree.tex) が一般点の有限次数を割る。
 
 [二次曲線の和](../../sections/reflection_conic_pair.tex) では [必須の二壁](../../sections/reflection_conic_pair_walls.tex) があり、[二点ずつの四点変換](../../sections/reflection_conic_pair_move.tex) と [D6の周期](../../sections/reflection_conic_pair_roots.tex) を使う。 [符号付き座標](../../sections/reflection_conic_descent.tex) で [閉路](../../sections/reflection_conic_descent_path.tex) と [片側の値が零の場合](../../sections/reflection_conic_descent_zero.tex) を調べ、[位数二、三、四以外の軌道](../../sections/reflection_conic_descent_orbit.tex) を決定した。 [双対格子](../../sections/reflection_conic_period.tex) と [最小の持上げ](../../sections/reflection_conic_period_minimal.tex) により [D6周期で無標識の圏を分類](../../sections/reflection_conic_period_classes.tex) できる。

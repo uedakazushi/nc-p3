@@ -3859,6 +3859,10 @@ PY
 
 [平均を引いた各組](../../sections/octad_tangent.tex) の大きさが異なると、周期曲線の中心は一意である。[点の和の傾き](../../sections/octad_tangent_lift.tex) が四点以上の組で戻るので、[ねじれ三次と接線では一類、三重点では一類または二類](../../sections/octad_tangent_residue.tex) になる。二類が戻る例では全ての被約値で個々の商の圏が同値である。
 
+### 種数 145 と 2881 の被覆
+
+三角形と割線での順序付き被覆では、[互換の固定点数](../../sections/octad_cycle_mark.tex) の差と [二つのアフィン鏡映](../../sections/octad_cycle_mark_reflections.tex) が組を混ぜる変換を排除する。[平行移動](../../sections/octad_cycle_mark_translation.tex) の可能性もなくなり、[一般の復元](../../sections/octad_cycle_mark_inverse.tex) では二束の差が四以上の偶数位数の場合だけ二類になる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
