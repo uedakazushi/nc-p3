@@ -7261,6 +7261,8 @@ PY
 
 [四点で分岐する二次微分の比](../../sections/plane_node_three.tex) の次数二と三により[印を移す射影同型](../../sections/plane_node_three_rigidity.tex) が得られる。二節点の非常に一般の圏は[階数一の任意の三群の積の同種類](../../sections/plane_node_three_product.tex) から決まる。
 
+[二つのアフィン四点の接合](../../sections/plane_node_two.tex) では、一般に[対辺144と隣辺288の計432の圏](../../sections/plane_node_two_degree.tex) を得る。[置換群と積の同種類での可算無限性](../../sections/plane_node_two_monodromy.tex) により三つの必要性も分かる。[有理数での全候補の検算](../../computations/verify_plane_node_two.py) を付した。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
