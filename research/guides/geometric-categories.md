@@ -4393,6 +4393,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [三重点から射影](../../sections/walsh_cubic_residue.tex) すると、中心の滑らかな部分のBrauer群は、各成分の四重被覆のモノドロミーに同じ係数を掛けた群に単射する。節点では二枝の和が零である。
 [法線円板を一周運ぶ計算](../../sections/walsh_cubic_residue_sign.tex) で単射は同型と分かる。群は位数四で、圏の向きを留数から回収できる。
 
+### 接触三次の判別式と圏の特殊化
+
+滑らかな平面四次と偶シータ標数の上の四乗根を動かす。[不適合な根](../../sections/walsh_cubic_smoothing.tex) は、接触三次が特異で [全節点を避ける場合](../../sections/walsh_cubic_smoothing_free.tex) に限る。
+[判別式の引戻し](../../sections/walsh_cubic_smoothing_contact.tex) の台は正規交叉で、適合する場合は枝ごとの重複度が四、不適合なら一である。[局所形](../../sections/walsh_cubic_smoothing_spin.tex) から根の空間の既約性と一般の平面四次での全2304根の適合性が従う。[圏の特殊化](../../sections/walsh_cubic_smoothing_categories.tex) は四束と隣接の射の積を同時に動かし、射影枠を取った窓の閉包で確認する。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

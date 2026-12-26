@@ -324,6 +324,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [節点の向き](../../sections/walsh_cubic_boundary.tex) で [既約節点三次](../../sections/walsh_cubic_boundary_nodal.tex)、[二次曲線と直線](../../sections/walsh_cubic_boundary_conic.tex)、[三角形とKlein四次](../../sections/walsh_cubic_boundary_triangle.tex) を分類し、[自己同値群](../../sections/walsh_cubic_boundary_group.tex) を決定した。 [三重点からの射影での留数](../../sections/walsh_cubic_residue.tex) は [位数四のBrauer群と向き](../../sections/walsh_cubic_residue_sign.tex) を与える。
 
+[不適合な根](../../sections/walsh_cubic_smoothing.tex) と [節点を避ける部分](../../sections/walsh_cubic_smoothing_free.tex) を区別し、[判別式の重複度](../../sections/walsh_cubic_smoothing_contact.tex) を決めた。[全2304根の族の既約性](../../sections/walsh_cubic_smoothing_spin.tex) を使い、巡回型全体を [種数二の被覆のある圏の特殊化](../../sections/walsh_cubic_smoothing_categories.tex) で得る。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。
