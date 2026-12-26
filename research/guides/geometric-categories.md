@@ -4327,6 +4327,12 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 通常の四次超曲面型で特異点が高々孤立する場合、[任意の滑らかな切断への単射](../../sections/walsh_clifford_global.tex) と [階数四と二の同時変形](../../sections/walsh_clifford_global_limit.tex) を使える。
 [基点自由な五変数の対称表示](../../sections/walsh_clifford_global_center.tex) で偶Clifford代数がBrauer類の二倍を表すものは、合同と符号を除いて一意である。どの滑らかな切断を使っても、その制限は法二の印に対応する。
 
+### 二つの対称行列式の和が平方となる中心
+
+八基点の適合する滑らかな切断から [三次元への対合の延長](../../sections/walsh_double_web.tex) を得る。
+[正規四次曲面上の平方根の対称分解](../../sections/walsh_double_web_theta.tex) を固定曲面に使うと、[二つの行列式と二次式](../../sections/walsh_double_web_pair.tex) が決まる。
+どちらの平面切断でも曲線の偶シータ標数が復元される。中心の表示は最初の切断の選択を忘れる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
