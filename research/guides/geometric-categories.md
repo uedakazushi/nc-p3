@@ -2352,6 +2352,11 @@ PY
 [有理楕円曲面と二つの滑らかな分岐ファイバー](../../sections/product_weak_fano_split.tex) で、二重底変換の Picard 数と反不変切断の高さを条件にする。
 [九切断の吹下げと接触二次曲線の復元](../../sections/product_weak_fano_split_inverse.tex) により、節点を一つ選んだ圏と両方向の対応を得る。
 
+### 136 個の種数一束と 960 通りの九切断
+
+[二分岐値を保つ自己同型](../../sections/product_weak_fano_nine.tex) を除いた九切断は E₈ の A₈ 部分格子に対応する。
+[Picard 数 11 の場合の数え上げ](../../sections/product_weak_fano_nine_count.tex) では、136 個の束の各々が 960 個の圏に現れ、一つの圏は十個の束を持つ。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
