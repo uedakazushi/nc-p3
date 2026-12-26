@@ -3910,6 +3910,10 @@ PY
 
 [整な節点または尖点四次](../../sections/reflection_rational_boundary_octads_two.tex) では反標準因子が二成分の滑らかな有理曲面一つが圏を決める。[ねじれ三次と割線](../../sections/reflection_rational_boundary_octads_three.tex) では三成分の曲面を使う。三角形の場合だけ [各辺の三点を逆数に替える対合](../../sections/reflection_rational_boundary_octads.tex) で得る二曲面の順序を忘れる。単位円上に稠密な周期も含む。
 
+### 滑らかな四次と二次曲線の対に付随する曲面
+
+反標準曲線と交わらない曲線の [連結成分](../../sections/reflection_surface_root.tex) を一つ選ぶ。[一根の直交補](../../sections/reflection_surface_root_lattice.tex) が E8 では E7、E7 では D6 になる。[連結成分付きの有理曲面から圏への写像](../../sections/reflection_surface_root_extension.tex) は全射であり、指数二の拡大のため同じ圏に複数の曲面が対応し得る。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
