@@ -3891,6 +3891,10 @@ PY
 
 [両端の半安定極限](../../sections/octad_chain.tex) で同じ組の安定因子を貼ると一節点曲線または二本の環になる。[拡大による分割の復元](../../sections/octad_chain_ext.tex) は偏極の偶奇がどのように特異点に残るかを示す。
 
+[直線束の単純対象と行列表示](../../sections/octad_vertex.tex) を同定し、[Walsh の特異曲線への二重被覆](../../sections/octad_vertex_cover.tex) を節点に延ばす。節点ごとの鎖の組は中心指標のファイバーになる。
+
+[行列の層の次元比較](../../sections/octad_stack.tex) から、滑らかな楕円曲線と節点環では[共通商を種数一のスタック曲線の連接層](../../sections/octad_stack_curve.tex) で記述できる。安定化群の位数は節点に残る単純の数である。[有界導来圏](../../sections/octad_stack_torelli.tex) だけでは位数二の一節点と二本の通常の環を区別しない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
