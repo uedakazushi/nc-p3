@@ -2321,6 +2321,12 @@ PY
 [二つ目の直線の合同](../../sections/product_weak_fano_congruence.tex) は次数 40 で、二種類の Schubert 数が 12 と 28 になる。
 [抽象曲面の正規化と特異軌跡](../../sections/product_weak_fano_congruence_inverse.tex) から数値偏極と圏が戻る。点対スキームが被約有限な反対階数 6 の全域で、二十本の三次曲線の可約化も許す。
 
+### 共通の接触二次曲線を持つ二本の三次曲線
+
+[判別三次から二次曲線のネットを戻す](../../sections/product_weak_fano_contact.tex)。
+[二つのネットの貼合せ](../../sections/product_weak_fano_contact_nodes.tex) により、残る九節点は二本の三次曲線の交叉で与えられる。
+[節点を選び直して得る分類](../../sections/product_weak_fano_contact_inverse.tex) は三次曲線が二次曲線を含む場合も許し、接点にある交点は二節点を与える。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
