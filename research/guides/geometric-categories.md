@@ -3778,6 +3778,11 @@ PY
 
 反転で二次曲線の和になる場合、[二枝を貼る長さ二のスキーム](../../sections/reflection_conic_pair.tex) によって点差は乗法群または加法群に入る。四点ずつの [二つの必須の壁](../../sections/reflection_conic_pair_walls.tex) は圏同値の数値作用を制限し、[各組から二点ずつの変換](../../sections/reflection_conic_pair_move.tex) は同じ可約曲線上で実現する。成分ごとの多重次数を使うと [D 型の階数六の周期格子](../../sections/reflection_conic_pair_roots.tex) が現れる。
 
+### D6の壁の降下
+
+[六つの符号付き座標](../../sections/reflection_conic_descent.tex) で四点の壁を読む。
+[負の値から出る道](../../sections/reflection_conic_descent_path.tex) を追うと、閉路が生じるのは二束の差が位数二か三のときに限る。片側の値が全て零なら [二捩れの個数](../../sections/reflection_conic_descent_zero.tex) で位数四の可能性だけが残る。[この三つの位数以外の軌道](../../sections/reflection_conic_descent_orbit.tex) は各段で定義される四点変換とGale双対で決まる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
