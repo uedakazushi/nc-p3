@@ -900,6 +900,10 @@ PY
 
 [種数二曲線と分解からの逆構成](../../sections/quantum_critical_matchings_inverse.tex) は、量子判別曲面で二射影の交換を許した商と同じ Picard 格子を持つ全 K3 に適用できる。曲線側では Jacobi 多様体の Picard 数を 1 とする。これは商の抽象 K3 を復元する結果で、交換前の点や二重被覆の選択は含まない。
 
+### 三つの Richelot 同種写像
+
+[極大等方部分群による商](../../sections/quantum_critical_richelot.tex) の二次を 2 で割って引き戻すと、共通部分の指数は 2 になる。[残る三拡大](../../sections/quantum_critical_richelot_three.tex) は指定された三つのマッチングによる商に対応し、互いの共通部分の指数は 4 である。五次元の有理 Hodge 等長写像は符号しかないので、[四つの曲線は互いに同型でない](../../sections/quantum_critical_richelot_distinct.tex)。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
