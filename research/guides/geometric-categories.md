@@ -4365,6 +4365,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [標準束の四乗根からの逆判定](../../sections/walsh_fourth_inverse_test.tex) で平方−26の除外は射影平面上の分裂条件に置き換わる。
 [全成分で既約または全成分で四分裂](../../sections/walsh_fourth_inverse_formula.tex) の二択となり、一成分に制限すれば判定できる。
 
+### 平面三次の因子による巡回型の分類
+
+[巡回型](../../sections/walsh_fourth_inverse.tex) では、[偏極平面三次とその上の長さ十二の因子](../../sections/walsh_cubic_moduli.tex) に原始四乗根の一方を指定する。各点の長さは四の倍数であり、各成分上の根の被覆は既約である。
+[中心の全自己同型](../../sections/walsh_cubic_moduli_automorphisms.tex) は四重被覆の生成元と可換である。[無標識の圏との一対一対応](../../sections/walsh_cubic_moduli_classification.tex) には切断の選択が残らず、反対窓から得る二つの向きが常に異なる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

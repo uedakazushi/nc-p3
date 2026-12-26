@@ -318,7 +318,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 滑らかな適合切断全般で、[四束の無限小近傍への延長](../../sections/walsh_atiyah.tex) が [中心方程式の係数](../../sections/walsh_atiyah_coordinates.tex) を決める。[Atiyah類の共通核](../../sections/walsh_atiyah_direction.tex) が法方向の直線となる。 [第二近傍での全域の判定](../../sections/walsh_atlas.tex) と [二つの網での一次判定](../../sections/walsh_atlas_pair.tex) により、[二つの網を固定した六十四の延長](../../sections/walsh_atlas_count.tex) を得る。
 
-[巡回四重被覆で一致する二標数](../../sections/walsh_fourth.tex) の上では [標準束の四乗根](../../sections/walsh_fourth_roots.tex) が六十四候補を区別し、[曲面のWeil類](../../sections/walsh_fourth_surface.tex) に延びる。 [三重点](../../sections/walsh_fourth_cubic.tex) と [射影](../../sections/walsh_fourth_cubic_relations.tex) により [四重接触する平面三次曲線](../../sections/walsh_fourth_cubic_contact.tex) が一意に戻る。 [接触から偶シータ標数を作り](../../sections/walsh_fourth_inverse.tex)、[適合性](../../sections/walsh_fourth_inverse_test.tex) を [四重被覆の分裂](../../sections/walsh_fourth_inverse_formula.tex) で判定する。
+[巡回四重被覆で一致する二標数](../../sections/walsh_fourth.tex) の上では [標準束の四乗根](../../sections/walsh_fourth_roots.tex) が六十四候補を区別し、[曲面のWeil類](../../sections/walsh_fourth_surface.tex) に延びる。 [三重点](../../sections/walsh_fourth_cubic.tex) と [射影](../../sections/walsh_fourth_cubic_relations.tex) により [四重接触する平面三次曲線](../../sections/walsh_fourth_cubic_contact.tex) が一意に戻る。 [接触から偶シータ標数を作り](../../sections/walsh_fourth_inverse.tex)、[適合性](../../sections/walsh_fourth_inverse_test.tex) を [四重被覆の分裂](../../sections/walsh_fourth_inverse_formula.tex) で判定する。 [平面三次と長さ十二の因子](../../sections/walsh_cubic_moduli.tex) から [中心と自己同型](../../sections/walsh_cubic_moduli_automorphisms.tex) を復元し、[原始四乗根を加えた四つ組](../../sections/walsh_cubic_moduli_classification.tex) で巡回型の無標識の圏を分類する。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
