@@ -4175,6 +4175,12 @@ PY
 
 格子の出力は正定値Gram行列の三成分、判別群の位数、図式と射影の置換群の位数、判別群への像の位数、向きを保つ等長群の位数、グラフの対の自己同型群の位数である。最後の例では合成の固定点を切る式が $8X^9Z$ と $-8X^5Z^5$ になり、二直線の交換と $i$ 倍を組み合わせた変換でグラフが移る。
 
+## Walshの一節点から五十三節点六次曲面へ
+
+[三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
+[射影の分岐面](../../sections/walsh_branch_nodes_surface.tex) ではこれらの方向が標準種数四曲線上の四倍標準因子となる。
+[抽象曲面からの復元](../../sections/walsh_branch_nodes_inverse.tex) には標準束の唯一の平方根と、分岐被覆を分裂させる唯一の整な二次曲面を使う。節点を一つ選ぶごとに非同型の曲面が得られる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。
