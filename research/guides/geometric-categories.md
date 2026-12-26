@@ -3816,6 +3816,10 @@ PY
 
 [節点の二つの像](../../sections/reflection_conic_nodes.tex) に応じた四次式から [定数項をそろえた六係数](../../sections/reflection_conic_nodes_normal.tex) を作る。[一母数の例](../../sections/reflection_conic_nodes_family.tex) はどの位数でも被約商の圏の集合が全く同じで、三次元の圏は有界導来圏でも異なる。節点の像が同じになる別の鉛筆もこの集合を与える。
 
+### 二節点で六係数の像を固定したときの曖昧さ
+
+[無限遠点の数](../../sections/reflection_conic_shapes.tex) を調べると、六係数の像の閉包からの復元に二種類の例外がある。[双曲線](../../sections/reflection_conic_shapes_hyperbola.tex) では同じ曲線を一回と三回たどる二つの鉛筆を区別する。[一つの次数だけの直線](../../sections/reflection_conic_shapes_line.tex) では一母数が残り、原点の圏だけを別に比較する。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
