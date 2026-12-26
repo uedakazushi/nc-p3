@@ -1972,6 +1972,10 @@ PY
 
 [四角形上の輸送係数](../../sections/square_transport.tex) と[輸送を保つ特殊化](../../sections/square_transport_family.tex) により、[五つの輪を含め六関係が同じ構成で戻る](../../sections/square_transport_inverse.tex)。
 
+[第一位置の枠を残した空間](../../sections/square_relative.tex) で、[可換点の完備環](../../sections/square_relative_cone.tex) と[相対 Picard からの射](../../sections/square_relative_extension.tex) を比較できる。非被約曲線にも交代部分の逆を延長する。
+
+[零切断の微分](../../sections/square_linear_plucker.tex) は Plücker 包含の非零定数倍である。[加法群となる十四類](../../sections/square_linear_additive.tex) で従来の Poisson 対応と新しい構成が同じ圏を与える。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
