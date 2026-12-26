@@ -2224,6 +2224,12 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 平方根の一意性には右核の二平面の入射、三点を通る直線の稠密性には左右の核を固定した平面三次曲線を使う。
 [同型条件](../../sections/product_weak_fano_trisecants_inverse.tex) は全ての非可換点で、一辺の向きを除いた起点付き分類に一致する。
 
+### 収縮直線の抽象五次元空間が向きを決める
+
+[直線空間の反標準模型](../../sections/product_weak_fano_lines.tex) は節点空間である。
+[左右の非同型性](../../sections/product_weak_fano_lines_sides.tex) は階数一の上の曲線で判定できる。点対応の曲面部分が次数二の場合には等方二平面の上の成分で判定する。
+[一意な持上げ](../../sections/product_weak_fano_lines_inverse.tex) により全非可換点で直線空間の抽象同型類が向きを含む起点付きの類を決定する。自己同型群も復元する。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

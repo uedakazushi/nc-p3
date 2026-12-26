@@ -176,7 +176,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### K3 自己同型と十節点への特殊化
 
-[三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。[解消の導来同値の制限](../../sections/product_weak_fano_twists.tex) は可換点で交換と十個の逆球面捻りを与える。[節点補正後の作用](../../sections/product_weak_fano_nodes_action.tex) は二偏極の直交補で −1 となる。[自己同型の型](../../sections/product_weak_fano_entropy_types.tex) は節点 0〜7 個で双曲型、8 個で放物型、10 個で Enriques 対合となる。[双曲型の周期曲線](../../sections/product_weak_fano_periodic.tex) は節点を通る平面と二次曲面で検出できる。[節点出現の因子](../../sections/product_weak_fano_chow_sections.tex) は各非可換点で次数 20 となり、点対応の曲面部分が次数 2 なら 10 と 10 に分かれる。[五次元の節点空間](../../sections/product_weak_fano_trisecants_inverse.tex) の抽象同型類から向きを除き一辺が戻る。
+[三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。[解消の導来同値の制限](../../sections/product_weak_fano_twists.tex) は可換点で交換と十個の逆球面捻りを与える。[節点補正後の作用](../../sections/product_weak_fano_nodes_action.tex) は二偏極の直交補で −1 となる。[自己同型の型](../../sections/product_weak_fano_entropy_types.tex) は節点 0〜7 個で双曲型、8 個で放物型、10 個で Enriques 対合となる。[双曲型の周期曲線](../../sections/product_weak_fano_periodic.tex) は節点を通る平面と二次曲面で検出できる。[節点出現の因子](../../sections/product_weak_fano_chow_sections.tex) は各非可換点で次数 20 となり、点対応の曲面部分が次数 2 なら 10 と 10 に分かれる。[五次元の節点空間](../../sections/product_weak_fano_trisecants_inverse.tex) の抽象同型類から向きを除き一辺が戻る。[収縮直線の抽象五次元空間](../../sections/product_weak_fano_lines_inverse.tex) からは向きも戻る。
 
 ## 成分別の証明と交叉
 
