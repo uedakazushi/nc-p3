@@ -2565,6 +2565,11 @@ PY
 [二つの族の間の全同型](../../sections/product_quantum_genus_stack.tex) は共通の置換と対角変換であり、非被約な底でも成り立つ。偏極は相対 Picard 層の類としている。
 [種数 23 の部分スタック](../../sections/product_quantum_genus_stack_image.tex) は相対四次式と第三次の Cremona 変換の条件で指定できる。圏同値類を比較するのに使えるが、圏の自己同値関手全体を与えるものではない。
 
+### 普遍直線束と種数 39
+
+[中央の重みと Brauer 障害](../../sections/product_quantum_genus_brauer.tex) は、四頂点の二重互換を持ち上げた二行列が反交換する例で検出できる。開集合に制限しても障害は消えない。
+[普遍直線束](../../sections/product_quantum_genus_brauer_open.tex) となる二射影の束の組合せは係数の偶奇が同じもの。種数 39 の偏極を使えば二つの射影の順序を区別したまま普遍直線束が得られる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

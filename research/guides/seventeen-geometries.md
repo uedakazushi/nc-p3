@@ -30,7 +30,7 @@
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
-| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | 二点付き巡回四次、長さ四の双対スキーム、平面七点。合流の選び方と分離商の関係 | 高。K3と双有理変換を結ぶ |
+| [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | [閉代表の種数 23 の偏極 K3](seventeen-geometries.md#量子鉛筆と十四成分の境界)、長さ四の双対スキーム、平面七点。非閉類を区別する退化の選択 | 高。K3と双有理変換を結ぶ |
 | [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | 二次錐上の動く切断と自己同型、楕円曲線の二捩れ・四捩れ。合流時の切断の比較 | 高。量子成分との境界を共有 |
 | R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。商の弧を固定して量子側の五類、可換側の十七類に退化。族での自然性が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
@@ -214,7 +214,11 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 量子鉛筆と十四成分の境界
 
-[量子閉代表での十四成分と Cremona 変換](../../sections/product_quantum_cremona.tex) から [二つの四次模型を持つ K3 鉛筆](../../sections/product_quantum_cremona_k3.tex) が得られ、各々の節点数は 16 から反対階数を引いた値となる。[節点四面体の復元](../../sections/product_quantum_tetrahedron.tex) によって、[母数を固定した一般の K3 曲面と一つの準偏極](../../sections/product_quantum_tetrahedron_polarized.tex) だけで全量子閉代表を分類できる。[四面体境界の重心細分](../../sections/product_quantum_kulikov.tex) を双対複体とする [III型退化](../../sections/product_quantum_kulikov_model.tex) に八枚の次数 6 と六枚の次数 4 の曲面が現れる。[四つの六角形の直線束](../../sections/product_quantum_hexagons.tex) と [平滑化の一次の切断](../../sections/product_quantum_hexagons_smoothing.tex) により、退化上でも圏を復元できる。[二十の相異なる臨界値](../../sections/product_quantum_lefschetz.tex) があるとき、[一般 K3 曲面の Picard 格子](../../sections/product_quantum_lefschetz_picard.tex) は境界曲線が生成する階数 11 の格子となる。[全係数での特異値の上界](../../sections/product_quantum_complex.tex) により、[複素数上の一枚の準偏極 K3 曲面](../../sections/product_quantum_complex_intrinsic.tex) からも全量子閉代表を復元できる。[対数 Hessian の階数](../../sections/product_quantum_fixed.tex) から、実母数を 13 に固定しても [A 型の有理二重点だけを許す正規 K3 模型の平坦族](../../sections/product_quantum_fixed_singularities.tex) が得られる。[種数 23 の偏極](../../sections/product_quantum_genus_twenty_three.tex) 一つから二射影が戻り、[固定母数での全量子閉代表との一対一対応](../../sections/product_quantum_genus_twenty_three_moduli.tex) となる。[非被約な底での偏極同型](../../sections/product_quantum_genus_stack.tex) と [像の相対的な条件](../../sections/product_quantum_genus_stack_image.tex) も得られる。
+[量子閉代表での十四成分と Cremona 変換](../../sections/product_quantum_cremona.tex) から [二つの四次模型を持つ K3 鉛筆](../../sections/product_quantum_cremona_k3.tex) が得られ、各々の節点数は 16 から反対階数を引いた値となる。[節点四面体の復元](../../sections/product_quantum_tetrahedron.tex) によって、[母数を固定した一般の K3 曲面と一つの準偏極](../../sections/product_quantum_tetrahedron_polarized.tex) だけで全量子閉代表を分類できる。[四面体境界の重心細分](../../sections/product_quantum_kulikov.tex) を双対複体とする [III型退化](../../sections/product_quantum_kulikov_model.tex) に八枚の次数 6 と六枚の次数 4 の曲面が現れる。[四つの六角形の直線束](../../sections/product_quantum_hexagons.tex) と [平滑化の一次の切断](../../sections/product_quantum_hexagons_smoothing.tex) により、退化上でも圏を復元できる。
+
+[二十の相異なる臨界値](../../sections/product_quantum_lefschetz.tex) があるとき、[一般 K3 曲面の Picard 格子](../../sections/product_quantum_lefschetz_picard.tex) は境界曲線が生成する階数 11 の格子となる。[全係数での特異値の上界](../../sections/product_quantum_complex.tex) により、[複素数上の一枚の準偏極 K3 曲面](../../sections/product_quantum_complex_intrinsic.tex) からも全量子閉代表を復元できる。[対数 Hessian の階数](../../sections/product_quantum_fixed.tex) から、実母数を 13 に固定しても [A 型の有理二重点だけを許す正規 K3 模型の平坦族](../../sections/product_quantum_fixed_singularities.tex) が得られる。
+
+[種数 23 の偏極](../../sections/product_quantum_genus_twenty_three.tex) 一つから二射影が戻り、[固定母数での全量子閉代表との一対一対応](../../sections/product_quantum_genus_twenty_three_moduli.tex) となる。[非被約な底での偏極同型](../../sections/product_quantum_genus_stack.tex) と [像の相対的な条件](../../sections/product_quantum_genus_stack_image.tex) も得られる。[位数 2 の Brauer 障害](../../sections/product_quantum_genus_brauer.tex) を消す [種数 39 の普遍直線束](../../sections/product_quantum_genus_brauer_open.tex) でも同じ分類になる。
 
 ### K3 自己同型と十節点への特殊化
 
