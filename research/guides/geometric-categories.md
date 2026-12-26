@@ -2478,6 +2478,11 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 
 共通の Kronecker 箙を取り除くと、[二つの始点と二つの終点を持つ次数付き箙](../../sections/product_weak_fano_segre_residual.tex) が残る。その [例外列を忘れた三角同値類](../../sections/product_weak_fano_segre_residual_invariant.tex) は、二束の第二外冪から得る二つの次元の平方和で決まる。これは残余圏の第二 Hochschild コホモロジーの次元であり、連続する二つの起点でともに 32 になることと反転成分に入ることが同値である。
 
+### 特異点を固定せずに収縮先を変形する
+
+[滑らかな開部分の変形](../../sections/product_weak_fano_segre_stack.tex) を使うと、各解消と収縮先の変形は剰余の同定を付ければ同じになる。収縮先の変形は局所的に自明である。
+[収縮先のモジュライ](../../sections/product_weak_fano_segre_stack_open.tex) は、起点付きの射影枠の商で二束を交換できるようにした商であり、平坦な局所射影的固有族で開条件を与える。解消の一方を選ぶ操作は、自己同型を残したスタック上で有限エタール二重被覆となる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
