@@ -638,6 +638,8 @@ PY
 
 [全三捩れの被覆](../../sections/central_prym_ninefold.tex) から四十八次元の偏極Prymを得る。偏極の核で自明な群の固定部分として [四つの因子](../../sections/central_prym_ninefold_four.tex) が戻る。[偏極直積には分かれず](../../sections/central_prym_ninefold_product.tex)、[一般の圏の分類](../../sections/central_prym_ninefold_category.tex) に三捩れの指定が要らなくなる。
 
+[特異な二重被覆の一般化Prym](../../sections/central_prym_singular.tex) は、ノルムが自明な階数一捩れなし層の [安定化群の順序](../../sections/central_prym_singular_stabilizer.tex) から各特異点の因子を分けられる。[節点と尖点の拡大類](../../sections/central_prym_singular_extension.tex) で位置が戻り、[偏極と安定化群による復元](../../sections/central_prym_singular_torelli.tex) は正規化が六点以上で分岐すれば重複度を問わない。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
