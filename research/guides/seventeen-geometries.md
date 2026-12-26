@@ -192,7 +192,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 非可換射影三空間の導来圏の埋込み
 
-[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。全十七成分で [滑らかな有理射影多様体の許容部分圏として導来圏を実現](../../sections/product_weak_fano_embedding.tex) し、[多様体から部分圏を復元](../../sections/product_weak_fano_embedding_complement.tex) できる。次元は 18 に点スキームの次元を加えた値で足り、左右の直交補は例外列で生成される。[補助切断の自由度](../../sections/product_weak_fano_extension.tex) と [全ての切断を使った実現の自己同型群](../../sections/product_weak_fano_extension_full.tex) も決まる。[隣接する二束の Ext](../../sections/product_weak_fano_seventeen.tex) を使うと、全成分で [十七次元の自然な実現](../../sections/product_weak_fano_seventeen_recovery.tex) が得られ、抽象多様体から起点付きの類と四項が戻る。自己同型群は移動量零の群に一致する。
+[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。全十七成分で [滑らかな有理射影多様体の許容部分圏として導来圏を実現](../../sections/product_weak_fano_embedding.tex) し、[多様体から部分圏を復元](../../sections/product_weak_fano_embedding_complement.tex) できる。次元は 18 に点スキームの次元を加えた値で足り、左右の直交補は例外列で生成される。[補助切断の自由度](../../sections/product_weak_fano_extension.tex) と [全ての切断を使った実現の自己同型群](../../sections/product_weak_fano_extension_full.tex) も決まる。[隣接する二束の Ext](../../sections/product_weak_fano_seventeen.tex) を使うと、全成分で [十七次元の自然な実現](../../sections/product_weak_fano_seventeen_recovery.tex) が得られ、抽象多様体から起点付きの類と四項が戻る。自己同型群は移動量零の群に一致する。[起点を忘れた圏に対する四因子の積](../../sections/product_weak_fano_seventeen_four.tex) では、四つの像が構造層で生成される一項を共有する。
 
 ### K3 自己同型と十節点への特殊化
 
