@@ -254,7 +254,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 追加単純の中心と分岐
 
-[第三の分割と中心](../../sections/bell_center_finite.tex)。[二色の四元数代数](../../sections/bell_quaternion_center.tex)。[種数一の二重被覆と二つの多角形](../../sections/bell_cover_inverse.tex) で全域。[分岐四次曲面による復元](../../sections/bell_ruled_inverse.tex)。
+[第三の分割と中心](../../sections/bell_center_finite.tex)。[二色の四元数代数](../../sections/bell_quaternion_center.tex)。[種数一の二重被覆と二つの多角形](../../sections/bell_cover_inverse.tex) で全域。[分岐四次曲面による復元](../../sections/bell_ruled_inverse.tex)。 [二色の次数](../../sections/bell_birational.tex) で [二つの四元数](../../sections/bell_birational_symbols.tex) に分解できる。[二つの境界の可除代数](../../sections/bell_birational_boundary.tex) は双有理に一致する。
 
 ### 量子と対数型
 
