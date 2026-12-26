@@ -4003,6 +4003,10 @@ PY
 
 [多重ファイバーを局所的に替え](../../sections/octad_jacobian.tex)、[射影的な相対Jacobi曲面を得る](../../sections/octad_jacobian_projective.tex)。[法束が有限位数のとき補空間の双正則同型類は滑らかな一ファイバー付きのJacobi曲面で決まる](../../sections/octad_jacobian_period.tex)。[同じ解析的補空間の代数的実現](../../sections/octad_jacobian_lifts.tex) は巡回核の生成元と商周期で分類できる。
 
+[二つの線織や八点の重なりを許す](../../sections/octad_norm.tex) と、[同種写像による八点の像の吹き上げが相対Jacobi曲面を与える](../../sections/octad_norm_image.tex)。[位数九以上では全ての有理楕円曲面と指定した滑らかなファイバーを得る](../../sections/octad_norm_lift.tex)。位数八での障害は零周期だけである。
+
+[線織を動かすと周期の全延長を得る](../../sections/octad_rulings.tex)。[二つの集合に有理曲面と反標準曲線の組が無限個共通することと、八点の圏の同値は同値](../../sections/octad_rulings_inverse.tex)。[一組に対応する圏は高々百二十で、上限に達する](../../sections/octad_rulings_count.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
