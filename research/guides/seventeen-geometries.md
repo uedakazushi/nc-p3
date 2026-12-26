@@ -282,6 +282,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [四つの偶拡大](../../sections/quantum_critical_overlattice.tex) から一つを内在的に選び、[法2の平面](../../sections/quantum_critical_overlattice_plane.tex) で元の格子に戻す。[選択は二十通り](../../sections/quantum_critical_overlattice_reverse.tex) である。 [主偏極の構成](../../sections/quantum_critical_jacobian.tex) と [等長写像の持上げ](../../sections/quantum_critical_jacobian_lift.tex) で [種数二の曲線](../../sections/quantum_critical_jacobian_curve.tex) が定まる。
 
+[六点のマッチング](../../sections/quantum_critical_matchings.tex) による [九辺の分解](../../sections/quantum_critical_matchings_graph.tex) も残せば、[種数二曲線から判別曲面の商と同じ格子を持つK3を復元](../../sections/quantum_critical_matchings_inverse.tex) できる。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断
