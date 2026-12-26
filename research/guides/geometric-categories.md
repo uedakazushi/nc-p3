@@ -3815,6 +3815,8 @@ PY
 
 [通常の変換だけで短縮できない配置](../../sections/octad_split_short.tex) は、位数二の閉路と位数四または二の一座標の場合に限る。[二対の選び方](../../sections/octad_split_short_pairs.tex) と [二鏡映の積の終点](../../sections/octad_split_short_product.tex) で、成分の変化と点の分離が決まる。
 
+[射影後の六点からの積](../../sections/octad_split_double.tex) を用い、直線の上に射影の中心を取る場合も扱う。[二段の特殊化](../../sections/octad_split_double_limit.tex) と [二単項を心に戻す証明](../../sections/octad_split_double_heart.tex) により、残る三場合を全てアーベル圏で短縮できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
