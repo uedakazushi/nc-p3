@@ -1193,6 +1193,22 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 二回の反復から得る [Kummer曲面の超越部分](../../sections/ore_field_kummer.tex) の間に [非零の有理Hodge射](../../sections/ore_field_kummer_factor.tex) があれば、非常に一般の側の二曲線を同種まで取り出せる。[一般点と併せると圏と二回の番号](../../sections/ore_field_kummer_inverse.tex) が決まる。
 
+### 中心の比を保つ特殊化
+
+[二経路の飽和格子](../../sections/ore_global.tex) で [純平方と反転の全AS点](../../sections/ore_global_center.tex) に非定数中心元が残る。中心が定数でスカラー交換子群が無限なら [全十七成分から二つの対数成分へ](../../sections/ore_global_support.tex) 絞れる。
+
+### 二重直線の貼合せと分数の同型
+
+[二つの一次の差](../../sections/ore_lattice.tex) は一般点で平行移動になる。[無限遠の最高係数](../../sections/ore_lattice_values.tex) でスカラー交換子群を取り、[二つの平行移動量の復元](../../sections/ore_lattice_isomorphic.tex) で分数の同型の全条件を得る。三角形の輸送が無限位数の場合を扱う。
+
+### 貼合せの差が周期を与える楕円曲線
+
+二差が実平面を張れば [基底付き楕円曲線と向きで決めた輸送](../../sections/ore_periods.tex) が圏を分類し、一般点はちょうど基底を忘れる。[実直線の二差](../../sections/ore_periods_real.tex) では稠密部分群と巡回群に分かれ、[反対可除環の判定](../../sections/ore_periods_exchange.tex) も得られる。解析的な周期の構成である。
+
+### 定数中心と無限スカラー交換子群の全分類
+
+[錐で平行移動を持つ場合の全ての二次因子](../../sections/ore_global_fibers.tex) と、[自由階数二以上の全圏](../../sections/ore_global_fibers_quantum.tex) を求めた。[十七成分を通じた対応](../../sections/ore_global_fibers_all.tex) は、二条件を満たす一般点の上のアーベル圏と有界導来圏の同値類を全て与える。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
