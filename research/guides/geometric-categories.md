@@ -3792,6 +3792,10 @@ PY
 通常の四点変換による降下が止まると、[四座標または六座標の閉路](../../sections/reflection_conic_obstructions.tex) か [位数四で一座標だけが動く場合](../../sections/reflection_conic_obstructions_four.tex) となる。[必要な三つの等長写像](../../sections/reflection_conic_obstructions_moves.tex) は直交する二鏡映または三鏡映の積と置換で書ける。
 [同時変換の終点](../../sections/reflection_conic_obstructions_target.tex) では八点は再び相異なり、必要な点差は二束の差で割った後でも消えない。
 
+### 二つの二次曲線で同時移動を実現する
+
+[二点を除いた鉛筆](../../sections/reflection_conic_exchange.tex) と [八方向の特殊化](../../sections/reflection_conic_exchange_special.tex) を用いる。[位数二と四](../../sections/reflection_conic_exchange_double.tex) では二組の変異を行い、一般の積との一致と両方向の心を確認する。[位数三で二点が動く場合](../../sections/reflection_conic_exchange_two.tex) は二平面を同じ鉛筆に沿って貼る。位数三で残る型には三角形の操作が必要になる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
