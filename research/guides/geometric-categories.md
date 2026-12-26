@@ -632,6 +632,8 @@ PY
 
 [四次のKoszul関係](../../sections/central_prym_koszul.tex) の次元が六で縮約が二十四次元なら、接触の接空間から全変形の接空間が戻る。[二階微分の対称性](../../sections/central_prym_koszul_extension.tex) でもう一度この操作を行い、[偏極も巡回群も指定せずに復元](../../sections/central_prym_koszul_jets.tex) できる条件を得る。
 
+[留数による五方向](../../sections/central_prym_ranks.tex) を [二偏極の点で計算](../../sections/central_prym_ranks_example.tex) し、[両方の枝の稠密開部分](../../sections/central_prym_ranks_open.tex) で三つの階数条件を得る。[局所周期の枝から偏極が戻る](../../sections/central_prym_ranks_branches.tex) ので、二つの圏を同じ周期の一点からは区別できない場所にも適用できる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。

@@ -1,0 +1,36 @@
+% !TeX root = ../papers/nc-p3.tex
+\subsection{五つの接触方向で足りることの証明}
+\label{sec:central-prym-ranks}
+
+楕円曲線 $D$ を固定して動く接触条件の接空間を $U_0$ とする。
+前節の三つの次元条件を、二つの許容偏極がある例で同時に検証する。
+全ての階数計算は\path{computations/verify_cubic_prym_jet.py}で再現できる。
+
+\begin{lemma}[動く分岐点での留数]\label{lem:central-prym-ranks}
+命題\ref{prop:cubic-four-span}の $G=G(U(\alpha),V(\alpha),w)$ を
+Hesse平面三次 $D=(F=0)$ に制限する。
+分岐が被約で $z=0$ を避けるとし、
+$z=1$ で $\partial=F_y\partial_x-F_x\partial_y$ と書く。
+$\alpha,w$ を動かす一次変化 $\dot G$ に対し、
+$U_0$ 内の行列の非対角部分は共通の非零定数を除き
+\[
+             (v,w')\longmapsto
+             \sum_{q\in B}
+                  \frac{v(q)w'(q)\dot G(q)}{(\partial G(q))^2}
+\]
+である。ここで $v,w'$ は前節の $M,N$ の切断で、
+積は $A^2=L^4$ の切断として同じアフィン座標で評価する。
+\end{lemma}
+\begin{proof}
+$\partial$ の双対の微分を $\Omega$ とする。
+$B$ の各点を動かすベクトルは $-\dot G(q)\partial/(\partial G(q))$ である。
+その変形と $v w'\Omega^2/G$ のSerre双対は
+このベクトルで縮約した一次微分の留数の和である。
+実際、各点を動かす局所ベクトル場と点の外での零との差が
+$H^1(D,T_D(-B))$ の変形類を表すからである。
+留数を取るとさらに $\partial G(q)$ で割るので、
+補題\ref{lem:central-prym-jet}から式を得る。
+\end{proof}
+\input{../sections/central_prym_ranks_example}
+\input{../sections/central_prym_ranks_open}
+\input{../sections/central_prym_ranks_branches}
