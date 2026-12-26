@@ -2497,6 +2497,11 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [相異なる傾き安定束の組](../../sections/product_weak_fano_holonomy_factors.tex) を取ることが、積の傾き安定性の必要十分条件になる。一次変形は各因子への部分トレースで分けられる。
 [積の自己準同型環の中の行列代数](../../sections/product_weak_fano_holonomy_factors_limit.tex) を固定した Hilbert 多項式で追跡すると、互いに可換な部分代数の組は各因子の自己準同型環に限る。局所自由性や飽和性を仮定しない。
 
+### 相異なる安定束の積の局所閉性
+
+[テンソル積の写像](../../sections/product_weak_fano_holonomy_immersion.tex) は、相異なる傾き安定な因子の順序を忘れた組から安定束のモジュライへの局所閉埋込みである。相対 Quot で延ばした行列代数を、完備離散付値環上で分裂させる。
+[二因子への適用](../../sections/product_weak_fano_holonomy_immersion_graph.tex) により、相異なる隣接二束に対応する収縮先は、階数 36 の安定束のモジュライでコホモロジーの跳躍を課した部分の AS 開集合を用いて、族としても扱える。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
