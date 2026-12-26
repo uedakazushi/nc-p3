@@ -2502,6 +2502,11 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [テンソル積の写像](../../sections/product_weak_fano_holonomy_immersion.tex) は、相異なる傾き安定な因子の順序を忘れた組から安定束のモジュライへの局所閉埋込みである。相対 Quot で延ばした行列代数を、完備離散付値環上で分裂させる。
 [二因子への適用](../../sections/product_weak_fano_holonomy_immersion_graph.tex) により、相異なる隣接二束に対応する収縮先は、階数 36 の安定束のモジュライでコホモロジーの跳躍を課した部分の AS 開集合を用いて、族としても扱える。
 
+### 収縮先の同型を延ばす次数
+
+[第一無限小近傍](../../sections/product_weak_fano_segre_neighbourhood.tex) の拡張類は四次元のコホモロジー空間の恒等写像であり、同型は二束の積の射影同型に一致する。二束が異なればこれで収縮先の同型も戻る。
+[第二近傍での一意延長](../../sections/product_weak_fano_segre_neighbourhood_second.tex) では二次式から Segre 像の二方向を復元する。全ての高次近傍と形式完備化でも同じ結論である。二束が一致するときは第一近傍だけでは余分な自己同型が残る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

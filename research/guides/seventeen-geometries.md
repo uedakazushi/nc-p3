@@ -210,7 +210,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 ### ホロノミーとテンソル積の一意分解
 
 [射影因子の持上げ](../../sections/product_weak_fano_holonomy.tex) と [ホロノミーの分類](../../sections/product_weak_fano_holonomy_six.tex) で、傾き安定な六次元の表現は可換点で普遍商の対称二乗、それ以外で全射影ユニタリ群となる。
-[任意個の Steiner 束のテンソル積の一意分解](../../sections/product_weak_fano_holonomy_tensor.tex) により、[特異部分の台と余法束](../../sections/product_weak_fano_holonomy_tensor_proof.tex) だけから収縮先が決まる。[積の安定性と部分トレース](../../sections/product_weak_fano_holonomy_factors.tex) に加え、[特殊化での各行列代数の一意性](../../sections/product_weak_fano_holonomy_factors_limit.tex) を得る。[相異なる傾き安定因子の組は積で局所閉埋込み](../../sections/product_weak_fano_holonomy_immersion.tex) を与え、[二束の隣接は階数 36 の安定束のコホモロジー条件](../../sections/product_weak_fano_holonomy_immersion_graph.tex) で扱える。
+[任意個の Steiner 束のテンソル積の一意分解](../../sections/product_weak_fano_holonomy_tensor.tex) により、[特異部分の台と余法束](../../sections/product_weak_fano_holonomy_tensor_proof.tex) だけから収縮先が決まる。[積の安定性と部分トレース](../../sections/product_weak_fano_holonomy_factors.tex) に加え、[特殊化での各行列代数の一意性](../../sections/product_weak_fano_holonomy_factors_limit.tex) を得る。[相異なる傾き安定因子の組は積で局所閉埋込み](../../sections/product_weak_fano_holonomy_immersion.tex) を与え、[二束の隣接は階数 36 の安定束のコホモロジー条件](../../sections/product_weak_fano_holonomy_immersion_graph.tex) で扱える。[第一無限小近傍](../../sections/product_weak_fano_segre_neighbourhood.tex) で積の射影同型が決まり、[第二近傍の同型](../../sections/product_weak_fano_segre_neighbourhood_second.tex) は全て収縮先に一意に延長する。
 
 ### K3 自己同型と十節点への特殊化
 
