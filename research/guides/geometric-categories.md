@@ -1002,6 +1002,8 @@ PY
 
 [跡の行列式](../../sections/elliptic_nine_order.tex) は三次式の六乗で、[分岐に沿う留数](../../sections/elliptic_nine_order_local.tex) が同種写像を表す。[直線の完備化](../../sections/elliptic_nine_order_places.tex) を使うと [次数零の類](../../sections/elliptic_nine_order_symbol.tex) は孤立split側の二段目の類と位数三の作用込みで一致する。
 
+[次数方向の巡回積](../../sections/elliptic_nine_field.tex) を取ると [三成分の一般点は同じ可除環](../../sections/elliptic_nine_field_identity.tex) になる。内在的な二付値で [一次の最小部分の次元](../../sections/elliptic_nine_field_centers.tex) を測り、1を超える付値を選ぶと [三つの圏が二点の非空部分集合に対応](../../sections/elliptic_nine_field_classes.tex) する。二点から五直線、一点から楕円曲線と三直線が復元される。一般点だけからの五直線の復元には孤立splitという所属を使う。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
