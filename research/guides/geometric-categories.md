@@ -736,6 +736,10 @@ PY
 
 [座標の零と極の交点](../../sections/bell_division.tex) からは正の種数の被覆は増えない。[三つの中間曲線の分岐](../../sections/bell_division_axis.tex) で、二段の留数から得る正の種数の被覆は滑らかな場合にただ一つである。[双有理分類](../../sections/bell_division_inverse.tex) では滑らかな範囲で圏を復元でき、二つの境界が一つに合流する。
 
+### 四分岐点に作用する二つの群
+
+滑らかな場合で中心の一変数の零の付値を固定する。[四分岐点を二対に分けた直線](../../sections/bell_residue_symmetry.tex) の自己同型は [可除代数から全て実現](../../sections/bell_residue_symmetry_lift.tex) する。[アーベル圏から来る作用](../../sections/bell_residue_symmetry_abelian.tex) の像は二元群であり、通常は指数二、調和な場合は指数四となる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
