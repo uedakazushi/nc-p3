@@ -7293,6 +7293,10 @@ PY
 
 [複素平面の四辺形の配置曲線](../../sections/plane_node_linkage.tex) が二重被覆になり、[対角線の平方](../../sections/plane_node_linkage_diagonal.tex) が四分岐点と二捩れを、[零と極](../../sections/plane_node_linkage_marks.tex) が割線の三交点を与える。
 
+[対角線の四分岐値と順序付き三交点](../../sections/plane_node_f4.tex) から、[F4の射影群と短根直線の固定群による商](../../sections/plane_node_f4_weyl.tex) と[十二類のモノドロミー](../../sections/plane_node_f4_twelve.tex) を得る。
+
+同じ三次と割線で合流する七点は[五本の接線](../../sections/plane_node_sixty.tex) から戻る。[四十八選択は共線三接点と一つの指定](../../sections/plane_node_sixty_line.tex) に対応し、[十二と四十八の共通モノドロミーは射影F4](../../sections/plane_node_sixty_group.tex) である。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
