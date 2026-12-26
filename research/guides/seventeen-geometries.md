@@ -174,6 +174,10 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 [反標準環](../../sections/product_weak_fano_partners.tex) から [積の全ての滑らかな射影導来同値先](../../sections/product_weak_fano_partners_all.tex) を決定する。
 [全点の計数](../../sections/product_weak_fano_count.tex) で [一般点の個数](../../sections/product_weak_fano_count_general.tex) は七成分で 1、九成分で 5、Walsh で 16 となる。
 
+### K3 自己同型と十節点への特殊化
+
+[三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。
+
 ## 成分別の証明と交叉
 
 ### 追加単純の中心と分岐
