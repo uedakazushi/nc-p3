@@ -4007,6 +4007,10 @@ PY
 
 [線織を動かすと周期の全延長を得る](../../sections/octad_rulings.tex)。[二つの集合に有理曲面と反標準曲線の組が無限個共通することと、八点の圏の同値は同値](../../sections/octad_rulings_inverse.tex)。[一組に対応する圏は高々百二十で、上限に達する](../../sections/octad_rulings_count.tex)。
 
+[開曲面の双正則同型類の集合](../../sections/octad_analytic.tex) は商楕円曲線の上のE₇周期を復元する。[各位数の八点の圏への持ち上げ](../../sections/octad_analytic_cover.tex) と [解析的な集合の全像](../../sections/octad_analytic_moduli.tex) を参照。
+
+[二つの母数を忘れた有理曲面の集合](../../sections/octad_union.tex) から [四次同種写像の例外](../../sections/octad_union_one.tex) も含めて [被約商の圏の集合と三次元の圏の候補を復元](../../sections/octad_union_three.tex) できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
