@@ -150,7 +150,13 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 ### 可換点の節点と不変超平面
 
 [可換点の共法線](../../sections/product_cubic_gap.tex) から [節点条件の差](../../sections/product_cubic_gap_normal.tex) を圏の一次変形上の線型形式として求める。
-[不変超平面](../../sections/product_cubic_plane.tex) を検出し、[五点](../../sections/product_cubic_plane_frame.tex) で一次変形全体を復元する。[二族の像の一致](../../sections/product_cubic_rulings.tex) は [十五本の節点条件](../../sections/product_cubic_rulings_nodes.tex) から高次でも復元できる。[四点の入射](../../sections/product_cubic_axes.tex) で量子形、[第五点の節点](../../sections/product_cubic_axes_quantum.tex) で圏の自明変形を判定する。
+[不変超平面](../../sections/product_cubic_plane.tex) を検出し、[五点](../../sections/product_cubic_plane_frame.tex) で一次変形全体を復元する。
+[二族の像の一致](../../sections/product_cubic_rulings.tex) は [十五本の節点条件](../../sections/product_cubic_rulings_nodes.tex) から高次でも復元できる。
+[四点の入射](../../sections/product_cubic_axes.tex) で量子形、[第五点の節点](../../sections/product_cubic_axes_quantum.tex) で圏の自明変形を判定する。
+
+### 二族の交叉と量子形
+
+[全域の二族の交叉](../../sections/product_cubic_global.tex) の線型包が [量子形の特徴付け](../../sections/product_cubic_global_quantum.tex) を与える。
 
 ## 成分別の証明と交叉
 

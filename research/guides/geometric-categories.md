@@ -2113,6 +2113,13 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [量子形の三変数](../../sections/product_cubic_axes_quantum.tex) は四点で第二の節点まで持ち上げる条件そのものを与える。
 第五点でさらに三本を検査すれば任意の Artin 局所環上で自明変形を検出できる。
 
+### 全 AS 点での共通部分
+
+[二族の Grassmann 多様体での交叉](../../sections/product_cubic_global.tex) では両側で点の線型独立性が一致する。
+共通な射影三空間二つが直線を含んで交わるなら、辺の評価が階数 2 以下になる。
+[量子形の判定](../../sections/product_cubic_global_quantum.tex) は交叉の台が第一の射影三空間を張ることと同値である。
+四点での二つの射影同型の比較から、面値が固有値の比として得られる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
