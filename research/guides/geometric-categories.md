@@ -3887,6 +3887,10 @@ PY
 
 [二つの部分圏と群の作用](../../sections/octad_diagram.tex) では二束の同時の二捩れを忘れる。[二つのファイバーの四関手](../../sections/octad_diagram_three.tex) では順序付きの二束が戻る。[全ての選択から図式を集めた集合](../../sections/octad_diagram_unmarked.tex) は、三次元の圏を反対階数 8 の全域で区別し、一つでも共通すれば一致する。
 
+[節点の環の単純対象](../../sections/octad_simple.tex) は、動く直線束と節点で切った鎖からなる。[任意階数の排除](../../sections/octad_simple_complete.tex) には節点の両方向の射を使う。[二移動](../../sections/octad_simple_shift.tex) は鎖を固定する。
+
+[両端の半安定極限](../../sections/octad_chain.tex) で同じ組の安定因子を貼ると一節点曲線または二本の環になる。[拡大による分割の復元](../../sections/octad_chain_ext.tex) は偏極の偶奇がどのように特異点に残るかを示す。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
