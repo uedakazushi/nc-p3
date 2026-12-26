@@ -7301,6 +7301,10 @@ PY
 
 [零の指数差での平方完成](../../sections/plane_node_wall.tex) により、[一つの短根超平面から七選択](../../sections/plane_node_wall_seven.tex) が戻る。[全三十一のモノドロミーは対称群S4](../../sections/plane_node_wall_monodromy.tex) である。
 
+[節点上での重み](../../sections/plane_node_frame.tex) と[共通接線対を交換する二重互換](../../sections/plane_node_frame_pair.tex) により、二次曲線対での合流は[鉛筆での三特異元の順序](../../sections/plane_node_frame_order.tex) に対応する。
+
+[五節点での十四選択](../../sections/plane_node_last.tex) のうち二つの合流型は各々[レベル二構造](../../sections/plane_node_last_order.tex) で分類できる。[六節点は合流を含め二つの圏](../../sections/plane_node_last_six.tex) となる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
