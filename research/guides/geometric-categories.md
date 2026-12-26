@@ -3747,6 +3747,11 @@ PY
 [同じ枠を使う照合](../../sections/reflection_frame_translation.tex) なら、各対の移動量は二捩れに限る。
 [二対を同時に移動する場合](../../sections/reflection_frame_translation_exchange.tex) には、二本の四次写像は共通の二次写像を先に使い、その先の射影直線上で可換な対合を取り替える。
 
+### 同じ枠での上界と四類の例
+
+[先に使う二次写像の一意性](../../sections/reflection_frame_involutions.tex) は、四次写像の被覆変換群に対する二捩れ点の共役作用を調べて得る。
+[全ての被約商が一致する四類](../../sections/reflection_frame_involutions_example.tex) は、楕円曲線を四点で分岐する二重被覆で作り、同じ二次写像の後に使う二つの対合の固定点を全て分岐値に入れる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
