@@ -4,7 +4,12 @@
 導来同値、添字を指定した同型、一移動まで許す同型は区別する。
 分類を用いるときは特に [課題の適用域](../plan_ja.tex) と [検証範囲](../validation.json) を確認する。
 
-[17成分の評価と独立稿の適用範囲](seventeen-geometries.md) を併用する。
+[17成分の評価と独立稿の適用範囲](seventeen-geometries.md) と [主稿の成分表](../../sections/geometric_dictionary.tex) を併用する。
+
+* [成分ごとの全単射と交叉の同一視](../../sections/geometric_classification.tex) から各行の証明へ進む。
+* [全成分に共通する射影三空間の安定束](geometric-categories.md#全成分に共通する射影三空間の安定束) から [K3 と種数十一の曲線](geometric-categories.md#k3と種数十一の曲線で任意の二つの圏を比較する) へ進む。
+* [部分族と閉包](../../sections/geometric_dictionary_subsets.tex) では起点を付けた族の成分ごとに、一般型曲面と種数 181 の曲線の軌跡を一つずつ取る。どちらの包含からも、圏の空間での閉包を復元できる。
+* [導来同値からの復元](geometric-categories.md#導来同値から標準列を得る) と [標準 AS 族の同値関手](../../sections/affine_equivalence.tex) では、同値の種類と底の条件を確認する。
 
 ## 共通の復元
 
@@ -2379,7 +2384,7 @@ PY
 
 ### 圏から作った積の特殊化
 
-[積の像の相対位相](../../sections/product_weak_fano_topology.tex) は無標識の圏の商位相と一致する。圏の特殊化は五次曲面や種数 181 の滑らかな曲線のモジュライで対応する閉部分の包含と同値になる。
+[積の像の相対位相](../../sections/product_weak_fano_topology.tex) は無標識の圏の商位相と一致する。圏の特殊化は標準偏極を持つ一般型曲面や種数 181 の滑らかな曲線のモジュライで対応する閉部分の包含と同値になる。
 [像が局所閉にならない例](../../sections/product_weak_fano_topology_mixed.tex) は位数四の楕円曲線の成分にある。四因子の一つだけを先に特殊化した積が、異なる二つの圏の間に入る。
 
 ## 二重平面を持つ二圏をCoble曲面で区別する

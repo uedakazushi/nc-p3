@@ -18,27 +18,34 @@
 有界導来圏の共変な複素線型三角同値が存在する条件もこの表で判定できる。
 各関手の決定や、任意の底上の族の分類は別の問題である。[局所環上の復元と微小変形](seventeen-geometries.md#局所環上の復元と微小変形) も参照。
 
+## 17成分に共通する使い方
+
+* [主稿の成分表](../../sections/geometric_dictionary.tex) には一般の自己同値群の次元と全ての最小周期を記した。移動量零の群を取り、自然同型で割っている。
+* 各行のデータから圏を作り直し、交叉で別の行のデータと比較するには [偏極 K3 と種数 11 の曲線の入射](../../sections/product_links.tex) を使える。[抽象的な弱 Fano 多様体一つ](../../sections/product_weak_fano_recovery_four.tex) でも比較できる。
+* [閉じた部分族の比較](../../sections/geometric_dictionary_subsets.tex) には、一般型曲面と種数 181 の曲線のモジュライ空間を使える。対応する既約成分の次元差は 153 で、閉包に含まれる圏から元の部分族が復元される。モジュライ空間への包含を残す。
+* [有界導来同値の判定](../../sections/derived_all_components.tex) と [同値関手、整数移動と障害類](../../sections/geometric_stack.tex) では対象とする射が異なる。前者は全ての導来同値関手の記述までは与えない。
+
 ## 十七成分の評価
 
 | 成分 | 次元・添字付き分類の手掛かり | 圏の到達点 | 幾何データと残る本質的な問題 | 価値・優先度 |
 |---|---|---|---|---|
 | [L(1,1,1,1)](seventeen-geometries.md#量子と対数型) | 3、量子閉軌道と対数型の退化 | 周期1。閉代表、貼合せと可換点上の全類 | 二点付き巡回四次、長さ四の双対スキーム、平面七点。合流の選び方と分離商の関係 | 高。K3と双有理変換を結ぶ |
 | [L(1,1,2)](seventeen-geometries.md#二次錐と切断) | 3、三係数の量子壁とその閉包 | 周期1。共鳴と可換点を含む | 二次錐上の動く切断と自己同型、楕円曲線の二捩れ・四捩れ。合流時の切断の比較 | 高。量子成分との境界を共有 |
-| R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | [全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。商の弧を固定して量子側の五類、可換側の十七類に退化。族での自然性が課題 | 中。反転との交叉が二捩れで読める |
+| R(2,2) 純平方 | 2、安定域と量子・可換の二境界型 | 周期1。[全域で添字保持類と一致](../../papers/elliptic-equivalences.tex)。[完全交叉と一般Jacobi多様体で全域](../../sections/square_picard.tex) | 種数一の偏極曲線と非零点、または平面と直線、空の指定。商の弧を固定して量子側の五類、可換側の十七類に退化。族での自然性が課題 | 中。反転との交叉が二捩れで読める |
 | [R(1,3) 中央](seventeen-geometries.md#中央成分と古典曲面) | 7、[巡回三次と中心一次拡大](../../sections/all_component_periods.tex) | 周期1。[全域の圏と八交叉](../../sections/cubic_boundary.tex) | 三重曲線、二十七直線、E6と種数七の曲線。特異化で標識をどこまで忘れられるか | 高。Prymと接触配置を比較 |
 | [S(2,3)](seventeen-geometries.md#平面七点と二重平面) | 6、[三変数の二次導分](../../sections/polynomial_pullback_component.tex) | 周期1。[全域と固定因子の逆構成](../../sections/plane_seven_category.tex) | 長さ七の平面スキームと固定因子。次数2の del Pezzo、七双接線、Prymによる復元を特異曲線へ延ばす問題 | 高。E7と種数三の幾何 |
 | [E(3)](seventeen-geometries.md#例外成分の境界) | 0、例外稠密軌道と一母数族を含む境界 | 周期1。[有理正規曲線、平面、中央で全域](../../sections/exceptional_curves.tex) | ねじれ三次と切断、種数一・二の曲線、平面と中心的な境界。異なる成分からの退化を比較 | 中。例外軌道からの特殊化 |
 | [Walsh](seventeen-geometries.md#walshと偏極k3) | 15、中心四次と二重被覆を含む | 周期1,2,4。中心とBrauer類で全域 | 偏極K3と切断から逆構成。特殊な周期での切断の重複と、補助偏極を忘れた場合の識別 | 高。捻った導来圏と周期写像 |
-| [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。分解する鉛筆でも八点の圏から復元できるか | 高。曲面と三空間の比較 |
-| [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | [全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
-| Bell片側反転 | 1、母数 m と二交点 | [全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。二交点で輸送を比較 | 中。二つの交点が他の幾何を結ぶ |
-| Bell追加単純 | 1、b と逆数、境界の二類 | [全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。分岐の双有理不変性が問題 | 高。楕円曲線と Brauer 類を結ぶ |
-| 孤立split | 0、閉軌道一つ | [全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較 | 後続。被約化の限界と復元を証明 |
-| [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換で周期1,2 | [全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、種数七の被覆。特異Prymでの標識の復元 | 中。反転・純平方との交叉 |
-| 反対型 C_op⁺ | 0、閉・開各一類 | [全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数4の自己同型の二固定点を結ぶ二次曲線と楕円曲線。二直線への退化が分裂。拡大の平坦族が課題 | 中。拡大を接線から復元 |
-| 反対型 C_op⁻ | 0、閉・開各一類 | [全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極と二次曲線。二取付点の接線から頂点を復元。共役な族と比較 | 中。前行と同じ証明 |
-| 例外型 I_{3,1}⁺ | 0、閉一類 | [全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数3の自己同型の三固定点から共通の頂点への結線。種数三の可約曲線と線束。標識忘却の対称性 | 後続。全域で往復 |
-| 例外型 I_{3,1}⁻ | 0、閉一類 | [全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極、位数3の自己同型と三直線を持つ曲線。固定点は非共線。共役な配置と比較 | 後続。前行と同じ証明 |
+| [反転](seventeen-geometries.md#反転と二次式商) | 14、反対階数8と6 | 周期1,2。反対階数別に全域で復元 | 種数一の完全交叉と二束、Enriques曲面と偏極。分解する鉛筆でも八点の圏から復元できるか | 高。曲面と三空間の比較 |
+| [負](seventeen-geometries.md#負成分の七層) | 4、二移動と七種の閉代表 | 周期1,2。[全域で起点の偶奇を除き分類](../../papers/elliptic-equivalences.tex) | 楕円四次、安定種数二曲線、Kummer曲面とBrauer類。異なる退化の族での同一視 | 中。七層の比較から族へ |
+| Bell片側反転 | 1、母数 m と二交点 | 周期1。[全域で全同値まで復元](../../sections/mixed_category.tex) | 調和な四点を含む六直線と二線束。閉路の輸送から母数が戻る。三重点が二つなら追加単純の曲線と一致する。二交点で輸送を比較 | 中。二つの交点が他の幾何を結ぶ |
+| Bell追加単純 | 1、b と逆数、境界の二類 | 周期1,2。[全域で曲線と全同値を復元](../../sections/extra_category.tex) | 二本の直線と四本の結線。複比の和は二、起点は二つの二捩れ点の一方。[種数一の二重被覆と多角形](seventeen-geometries.md#追加単純の中心と分岐)。分岐の双有理不変性が問題 | 高。楕円曲線と Brauer 類を結ぶ |
+| 孤立split | 0、閉軌道一つ | 周期1。[全域で五直線から復元](../../sections/isolated_category.tex) | 三捩れと二つの等調和点。どちらか一つの横断方向で失った一関係を回復できる。横断方向の選択を比較 | 後続。被約化の限界と復元を証明 |
+| [七次](seventeen-geometries.md#七次と二次同種写像) | 5、二つの中心の交換 | 周期1,2。[全域で全同値まで復元](../../sections/septic_category.tex) | 種数一曲線、二捩れと切断、二点付き種数五の標準曲線。特異Prymでの標識の復元 | 高。純平方と反転の共通部分への全射、Bell 片側反転との交叉 |
+| 反対型 C_op⁺ | 0、閉・開各一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数4の自己同型の二固定点を結ぶ二次曲線と楕円曲線。二直線への退化が分裂。積を独立に特殊化したときの余分な点を除く条件 | 中。拡大を接線から復元 |
+| 反対型 C_op⁻ | 0、閉・開各一類 | 周期1。[全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極と二次曲線。二取付点の接線から頂点を復元。共役な族と比較 | 中。複素共役で変わる幾何 |
+| 例外型 I_{3,1}⁺ | 0、閉一類 | 周期1。[全域で全同値まで復元](../../sections/elliptic_fixed_curves.tex) | 位数3の自己同型の三固定点から共通の頂点への結線。種数三の可約曲線と線束。標識忘却の対称性 | 後続。全域で往復 |
+| 例外型 I_{3,1}⁻ | 0、閉一類 | 周期1。[全域で前行の共役な倍率](../../sections/elliptic_fixed_curves.tex) | 三次偏極、位数3の自己同型と三直線を持つ曲線。固定点は非共線。共役な配置と比較 | 後続。前行と同じ証明 |
 
 末尾四行の符号と原始根の対応は固定していない。[内在的な四成分](../../sections/intrinsic_elliptic_splits.tex)と
 [位数の比較](../../sections/ternary_direct_cover.tex)が与えるのは各位数で順序のない二成分である。
@@ -298,7 +305,7 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 ### 七次と二次同種写像
 
-[種数一曲線、二捩れと切断](../../sections/septic_elliptic_inverse.tex)で全域を復元。純平方と反転の共通部分へ全射し、[二次同種写像の先の束](../../sections/septic_elliptic_fiber.tex)と[五つの輪、Bellとの交点](../../sections/septic_elliptic_cycles.tex)が現れる。
+[種数一曲線、二捩れと切断](../../sections/septic_elliptic_inverse.tex)で全域を復元。[純平方と反転の共通部分への全射](../../sections/septic_elliptic_inverse.tex) は分岐のデータを忘れて異なる圏を作る。七次自身が交わる相手は [Bell 片側反転のみ](../../sections/component_nerve.tex) である。[二次同種写像の先の束](../../sections/septic_elliptic_fiber.tex)と[五つの輪、Bellとの交点](../../sections/septic_elliptic_cycles.tex)が現れる。
 
 [滑らかな曲線の像を正規化](../../sections/septic_normalization.tex)し、[全ての枝数](../../sections/septic_humbert.tex)を決定。[特異な安定曲線](../../sections/septic_stable_fibers.tex) では一、二、三、四、六類。[三角形と二次曲線](../../sections/septic_stable_conic.tex) は商が二直線のときも有効。[正規化と印](../../sections/septic_branches.tex) を整な安定曲線で全て復元。[超楕円種数三の極限](../../sections/septic_branches_three.tex) と [Prymの全シンプレクティック群](../../sections/septic_branches_prym.tex)。[偏極Prymと一般型曲面](../../sections/septic_prym_category.tex) でも滑らかな範囲で往復。[次数八で判定](../../sections/septic_prym_degree.tex)。[六分岐と型 (1,1,2) の基底曲線](../../sections/septic_six_theta_inverse.tex)。[一節点の拡大類と印付き半アーベル多様体](../../sections/septic_node_extension_category.tex)。[二節点の正規化と型 (1,2) の鉛筆](../../sections/septic_two_pencil_inverse.tex)。[四切断を持つKummer楕円曲面](../../sections/septic_two_kummer_surface.tex)。[四角形とFricke対合](../../sections/septic_two_split_moduli.tex)。[四本の切断を持つ楕円K3曲面と二節点の圏の一対一対応](../../sections/septic_two_reverse_category.tex)。[切断の高さと印の候補](../../sections/septic_two_sections_quotient.tex)。[貼合せを与える長さ二のスキーム](../../sections/septic_two_gluing_length.tex)。[二解の交換と超楕円の例外](../../sections/septic_two_sheets_generic.tex)。[一般の双対Prym上の九被覆と十八類](../../sections/septic_two_degree_count.tex)。[拡大類の曲線と十二対の双接線](../../sections/septic_two_bitangents_plane.tex)。[二節点の半アーベル多様体の逆像](../../sections/septic_two_halves.tex)と[七つの複比](../../sections/septic_two_halves_ratio.tex)。[一般の十八類を拡大類で区別](../../sections/septic_two_torelli_inverse.tex)。[二組の三点で偏極曲面](../../sections/septic_two_triples_surface.tex)、[さらに一点で四分岐被覆](../../sections/septic_two_triples_cover.tex)。[三対の交換](../../sections/septic_two_grid.tex)と[九枚のモノドロミー](../../sections/septic_two_grid_monodromy.tex)。[双対は二組を交換](../../sections/septic_two_duality_swap.tex)。[貼合せの交換と楕円曲線の平方のKummer曲面](../../sections/septic_two_gluing_class_kummer.tex)。[独立な九交換と十八類のモノドロミー](../../sections/septic_two_monodromy_group.tex)。[偏極自己同型群と反交換する対合](../../sections/septic_two_symmetry_kernel.tex)。[粗モジュライと自己双対の二成分](../../sections/septic_two_self_dual_locus.tex)。三節点では[相補楕円曲線の二捩れ点](../../sections/septic_three_complement_dual.tex)と[拡大類の逆像](../../sections/septic_three_complement_inverse.tex)。[三節点の貼合せを与える平面の二次式](../../sections/septic_three_gluing_family.tex)。[巡回四次同種写像と反転商](../../sections/septic_three_isogeny_quotient.tex)。[全許容範囲は三点を除いた射影直線](../../sections/septic_three_line_open.tex)。[三つの拡大類による一般の復元](../../sections/septic_three_torelli_inverse.tex)。[三節点全体で例外は有限](../../sections/septic_three_embedding_finite.tex)。[符号付き被覆は種数37](../../sections/septic_three_signed_branch.tex)、[合流時は21](../../sections/septic_three_signed_special.tex)。[同種写像による符号付き曲線の剛性](../../sections/septic_three_rigidity_curve.tex)。[基底を忘れた同種類から非常に一般の圏を復元](../../sections/septic_three_unmarked_isogenous.tex)、[多様体と自己準同型環](../../sections/septic_three_unmarked_variety.tex)、[実際に区別できない二圏](../../sections/septic_three_unmarked_exception.tex)。[種数七の族の節点](../../sections/septic_bigonal_marks.tex) でも印を指定。[八点の複比の軌跡](../../sections/crossratio_categories.tex) から復元。[半反標準系の鉛筆と二次錐](../../sections/interpolation_branch.tex) で平方根を判定。[八点の分裂する葉](../../sections/pointed_octad.tex) から [平面七点の圏の反標準曲線](../../sections/pointed_seven.tex) による記述を得る。
 
