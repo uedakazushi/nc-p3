@@ -724,6 +724,10 @@ PY
 
 [二色の次数](../../sections/bell_birational.tex) で一変数を分離し、可除代数を [二つの四元数のテンソル積](../../sections/bell_birational_symbols.tex) として表す。指数は 4、Brauer 群での位数は 2 である。二角形と四角形の二つの境界は圏として異なるが、[可除代数は同型](../../sections/bell_birational_boundary.tex) になる。
 
+### 可除代数から曲線と二重被覆を取り出す
+
+[完備体に移して残る類](../../sections/bell_valuation.tex) にもう一度留数を取る。曲面の [一点の上では正の種数が現れない](../../sections/bell_valuation_curve.tex)。分離した一変数の [零点と極の上](../../sections/bell_valuation_horizontal.tex) では滑らかな場合にもとのエタール二重被覆を取り戻す。ここで扱った付値は二変数の部分体で自明なものに限る。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
