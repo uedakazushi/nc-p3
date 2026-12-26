@@ -924,6 +924,14 @@ PY
 
 [二つの分岐因子の接触](../../sections/quantum_period_conic.tex) は、周期の空間を二段階で吹き上げた例外因子を決める。残りの輸送 a とその逆数の和を C とすれば、その式は Z² = (C² − 4)AB である。[二つの二重直線](../../sections/quantum_period_conic_transport.tex) は C = ±2 にあり、可換点では二つの留数の比が残る。[第一段を省くと異なる圏が合流](../../sections/quantum_period_conic_loss.tex) する。
 
+### 一般の圏が同じになる平坦な延長
+
+[二次曲線束の一般点を保つ族](../../sections/quantum_period_extension.tex) は一つの微分 Ore 表示で書ける。[三変数を固定](../../sections/quantum_period_extension_lattice.tex) して第四の変数に一次式を加えるときの整性は二つの係数で決まる。[変更をしない極限](../../sections/quantum_period_extension_zero.tex) は固定直線を持ち、二次曲線束の可換点上の極限と圏が異なる。
+
+### 一つの比と特殊圏の数
+
+[主部に一項だけ使う場合](../../sections/quantum_period_limits.tex) は、二つの固定できる単純直線のうち、主部で選んだものを記録する。留数が消える一方の特別な場合は平行移動をしない極限と一致する。三変数を保つ平行移動の範囲で、特殊圏の数は [通常四つ、一方が零または二つの値が符号を除き一致する場合で三つ](../../sections/quantum_period_limits_count.tex) となる。[有理第一積分](../../sections/quantum_period_limits_integral.tex) がこの特殊化で変わる例も得る。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。

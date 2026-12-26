@@ -288,6 +288,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [周期の値の重み](../../sections/quantum_period_blowup.tex) と [二単位面を表す直線](../../sections/quantum_period_blowup_axis.tex) を使い [極大な分離的幾何商を二段の吹上げで得る](../../sections/quantum_period_blowup_moduli.tex)。 [二次曲線束](../../sections/quantum_period_conic.tex) で [貼合せと留数](../../sections/quantum_period_conic_transport.tex) を測り、[第一段を省いた時の合流](../../sections/quantum_period_conic_loss.tex) を説明する。
 
+[非閉類の平坦な延長](../../sections/quantum_period_extension.tex) は [三変数を固定](../../sections/quantum_period_extension_lattice.tex) しても一意でなく、[別の特殊圏](../../sections/quantum_period_extension_zero.tex) が現れる。 [一項の主部](../../sections/quantum_period_limits.tex) も含めて [三つまたは四つの特殊圏](../../sections/quantum_period_limits_count.tex) があり、[有理第一積分](../../sections/quantum_period_limits_integral.tex) が変化する。
+
 全域で往復。二次曲面との交叉を比較できる。
 
 ### 二次錐と切断
