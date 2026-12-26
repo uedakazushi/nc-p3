@@ -2488,6 +2488,10 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 [テンソル因子と対称二乗の持上げ](../../sections/product_weak_fano_holonomy.tex) により、階数六で傾き安定な束の [射影ホロノミー](../../sections/product_weak_fano_holonomy_six.tex) は可換点で PU(3) の対称二乗、それ以外で PU(6) になる。前者では点と直線の旗多様体から普遍商を復元する。傾き安定でない場合の二つの階数三の因子はそれぞれ PU(3) を与える。
 ここではコンパクト Kähler 多様体の傾き安定な正則ベクトル束に対する Donaldson–Uhlenbeck–Yau 定理を使う。出版社の原文は今回再照合できていない。
 
+### テンソル積から任意個の束を復元する
+
+[束の一意因子分解](../../sections/product_weak_fano_holonomy_tensor.tex) は隣接する二束に限らず、同じ射影三空間上の指定の Steiner 束の任意の有限個のテンソル積で成り立つ。安定因子の直和に替えてもよい。[共通のホロノミー群での証明と特異点への応用](../../sections/product_weak_fano_holonomy_tensor_proof.tex) では、基本指標を変数とする多項式環の一意分解を使う。Segre 錐の収縮先は、特異部分の被約な台と余法束のみで分類できる。第一無限小近傍の抽象同型類だけでも十分である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

@@ -23,6 +23,7 @@
 * [主稿の成分表](../../sections/geometric_dictionary.tex) には一般の自己同値群の次元と全ての最小周期を記した。移動量零の群を取り、自然同型で割っている。
 * 各行のデータから圏を作り直し、交叉で別の行のデータと比較するには [偏極 K3 と種数 11 の曲線の入射](../../sections/product_links.tex) を使える。[抽象的な弱 Fano 多様体一つ](../../sections/product_weak_fano_recovery_four.tex) でも比較できる。
 * [閉じた部分族の比較](../../sections/geometric_dictionary_subsets.tex) には、一般型曲面と種数 181 の曲線のモジュライ空間を使える。対応する既約成分の次元差は 153 で、閉包に含まれる圏から元の部分族が復元される。モジュライ空間への包含を残す。
+* [十七次元多様体への埋込み](seventeen-geometries.md#非可換射影三空間の導来圏の埋込み) では起点を保つ圏と多様体の変形が一致する。[二束を交換するフロップ](seventeen-geometries.md#二束の交換とフロップ) で逆向きの圏も比較できる。
 * [有界導来同値の判定](../../sections/derived_all_components.tex) と [同値関手、整数移動と障害類](../../sections/geometric_stack.tex) では対象とする射が異なる。前者は全ての導来同値関手の記述までは与えない。
 
 ## 十七成分の評価
@@ -192,7 +193,24 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 非可換射影三空間の導来圏の埋込み
 
-[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。全十七成分で [滑らかな有理射影多様体の許容部分圏として導来圏を実現](../../sections/product_weak_fano_embedding.tex) し、[多様体から部分圏を復元](../../sections/product_weak_fano_embedding_complement.tex) できる。次元は 18 に点スキームの次元を加えた値で足り、左右の直交補は例外列で生成される。[補助切断の自由度](../../sections/product_weak_fano_extension.tex) と [全ての切断を使った実現の自己同型群](../../sections/product_weak_fano_extension_full.tex) も決まる。[隣接する二束の Ext](../../sections/product_weak_fano_seventeen.tex) を使うと、全成分で [十七次元の自然な実現](../../sections/product_weak_fano_seventeen_recovery.tex) が得られ、抽象多様体から起点付きの類と四項が戻る。自己同型群は移動量零の群に一致する。[起点を忘れた圏に対する四因子の積](../../sections/product_weak_fano_seventeen_four.tex) では、四つの像が構造層で生成される一項を共有する。[普遍拡張の延長](../../sections/product_weak_fano_seventeen_deformations.tex) を通じて、起点付きの射影枠の商は [滑らかな十七次元多様体の開部分](../../sections/product_weak_fano_seventeen_deformations_stack.tex) となる。無限小変形まで一致する。[多様体、結合代数、アーベル圏の変形の同値](../../sections/product_weak_fano_seventeen_algebra.tex) は四項の自己準同型環を取る操作で与えられる。[接層と Hochschild コホモロジーの同型](../../sections/product_weak_fano_seventeen_obstruction.tex) は [小拡大の障害類](../../sections/product_weak_fano_seventeen_obstruction_class.tex) を一致させる。[二束の交換によるフロップ](../../sections/product_weak_fano_segre.tex) の [収縮先の抽象同型類](../../sections/product_weak_fano_segre_inverse.tex) は、順序を忘れた隣接二束を復元する。[グラフによる導来同値](../../sections/product_weak_fano_segre_kernel.tex) で [互いに反対の二つの像](../../sections/product_weak_fano_segre_kernel_pair.tex) が四本矢の Kronecker 箙の導来圏で交わる。[共通の二項を除く](../../sections/product_weak_fano_segre_residual.tex) と、[残余圏の三角同値類で反転の軸を検出](../../sections/product_weak_fano_segre_residual_invariant.tex) できる。[収縮先の全変形は局所自明](../../sections/product_weak_fano_segre_stack.tex) で、[解消の選択が有限エタール二重被覆](../../sections/product_weak_fano_segre_stack_open.tex) となる。[射影因子の持上げ](../../sections/product_weak_fano_holonomy.tex) と [ホロノミーの分類](../../sections/product_weak_fano_holonomy_six.tex) で、傾き安定な六次元の表現は可換点で普遍商の対称二乗、それ以外で全射影ユニタリ群となる。
+[八次元多様体上での三対象の実現](../../sections/product_weak_fano_host.tex) では次の射が [点スキームの上で退化](../../sections/product_weak_fano_host_points.tex) する。全十七成分で [滑らかな有理射影多様体の許容部分圏として導来圏を実現](../../sections/product_weak_fano_embedding.tex) し、[多様体から部分圏を復元](../../sections/product_weak_fano_embedding_complement.tex) できる。次元は 18 に点スキームの次元を加えた値で足り、左右の直交補は例外列で生成される。[補助切断の自由度](../../sections/product_weak_fano_extension.tex) と [全ての切断を使った実現の自己同型群](../../sections/product_weak_fano_extension_full.tex) も決まる。
+[隣接する二束の Ext](../../sections/product_weak_fano_seventeen.tex) を使うと、全成分で [十七次元の自然な実現](../../sections/product_weak_fano_seventeen_recovery.tex) が得られ、抽象多様体から起点付きの類と四項が戻る。自己同型群は移動量零の群に一致する。[起点を忘れた圏に対する四因子の積](../../sections/product_weak_fano_seventeen_four.tex) では、四つの像が構造層で生成される一項を共有する。
+
+### 多様体と圏の変形
+
+[普遍拡張の延長](../../sections/product_weak_fano_seventeen_deformations.tex) を通じて、起点付きの射影枠の商は [滑らかな十七次元多様体の開部分](../../sections/product_weak_fano_seventeen_deformations_stack.tex) となる。無限小変形まで一致する。
+[多様体、結合代数、アーベル圏の変形の同値](../../sections/product_weak_fano_seventeen_algebra.tex) は四項の自己準同型環を取る操作で与えられる。[接層と Hochschild コホモロジーの同型](../../sections/product_weak_fano_seventeen_obstruction.tex) は [小拡大の障害類](../../sections/product_weak_fano_seventeen_obstruction_class.tex) を一致させる。
+
+### 二束の交換とフロップ
+
+[二束の交換によるフロップ](../../sections/product_weak_fano_segre.tex) の [収縮先の抽象同型類](../../sections/product_weak_fano_segre_inverse.tex) は、順序を忘れた隣接二束を復元する。[グラフによる導来同値](../../sections/product_weak_fano_segre_kernel.tex) で [互いに反対の二つの像](../../sections/product_weak_fano_segre_kernel_pair.tex) が四本矢の Kronecker 箙の導来圏で交わる。
+[共通の二項を除く](../../sections/product_weak_fano_segre_residual.tex) と、[残余圏の三角同値類で反転の軸を検出](../../sections/product_weak_fano_segre_residual_invariant.tex) できる。
+[収縮先の全変形は局所自明](../../sections/product_weak_fano_segre_stack.tex) で、[解消の選択が有限エタール二重被覆](../../sections/product_weak_fano_segre_stack_open.tex) となる。
+
+### ホロノミーとテンソル積の一意分解
+
+[射影因子の持上げ](../../sections/product_weak_fano_holonomy.tex) と [ホロノミーの分類](../../sections/product_weak_fano_holonomy_six.tex) で、傾き安定な六次元の表現は可換点で普遍商の対称二乗、それ以外で全射影ユニタリ群となる。
+[任意個の Steiner 束のテンソル積の一意分解](../../sections/product_weak_fano_holonomy_tensor.tex) により、[特異部分の台と余法束](../../sections/product_weak_fano_holonomy_tensor_proof.tex) だけから収縮先が決まる。
 
 ### K3 自己同型と十節点への特殊化
 
