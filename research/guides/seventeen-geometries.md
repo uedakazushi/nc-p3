@@ -94,6 +94,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [正規化のうち完全交叉の範囲](../../sections/square_normal_open.tex) は相対 Picard から零切断を除いたもの。輸送 −1 の四角形で三つの巡回順序が残る。 [三枝の貼合せ](../../sections/square_pinch_conductor.tex) はこの被約軌道に沿う。
 
+[判別四次から作る三次曲線の群](../../sections/square_weierstrass.tex) は[完全交叉の相対 Picard](../../sections/square_weierstrass_picard.tex) を全ての鉛筆に延長する。 これが[正規化の可換点での吹上げ](../../sections/square_blowup_model.tex) であり、[二つの操作](../../sections/square_blowup_classes.tex) で平面と直線も含む全域を得る。
+
 純平方の滑らかな鉛筆では [割線曲面](../../sections/relative_secants.tex) の [完全線型系が全ての極限を与える](../../sections/relative_secants_limit.tex)。[半標準極限から鉛筆と法方向へ戻す](../../sections/relative_limit_inverse.tex)。[同じ曲線に四つの偏極が現れる](../../sections/relative_limit_roots.tex)。[次数六の楕円商](../../sections/relative_abel.tex) を介し、[一般の極限でこの四つに尽きる](../../sections/relative_abel_four.tex)。分解可能な法方向では [反転成分に由来する第五の半標準束](../../sections/relative_trace.tex) と [四次超曲面の鉛筆](../../sections/relative_trace_branches.tex) が現れる。
 
 ### 楕円鉛筆と四つの Enriques 曲面

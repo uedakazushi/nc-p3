@@ -1980,6 +1980,10 @@ PY
 
 [正規化の非分岐性](../../sections/square_pinch.tex) と[三組の法方向の独立性](../../sections/square_pinch_tangent.tex) により、[三つの枝の貼合せ](../../sections/square_pinch_conductor.tex) は被約な四角形の軌道に沿う。良い商ではこの欠損が消える。
 
+[鉛筆の判別四次](../../sections/square_weierstrass.tex) から作る三次曲線の群は、[微分を保つ延長](../../sections/square_weierstrass_log.tex) によって、[全完全交叉の相対 Picard](../../sections/square_weierstrass_picard.tex) を与える。共通因子を持つ場合にも同じ式で加法群が定まる。
+
+[共通因子を持つ鉛筆](../../sections/square_blowup.tex) の平面と直線も含め、[正規化の可換点を吹き上げた空間](../../sections/square_blowup_model.tex) は全鉛筆上の Weierstrass 族の滑らかな部分に同型である。[零切断の収縮と三枝の貼合せ](../../sections/square_blowup_classes.tex) で元の空間を得る。
+
 [全域の定理と商の弧](../../sections/square_picard.tex)を使う。
 `pencil_kind(F,G)` は二次式の鉛筆から
 [一般Jacobi多様体の型](../../sections/square_jacobian.tex)または共通平面と直線の位置を返す。
