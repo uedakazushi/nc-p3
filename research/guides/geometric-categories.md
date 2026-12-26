@@ -3836,6 +3836,10 @@ PY
 
 [二捩れを吸収する自己同型](../../sections/reflection_conic_counts.tex) は六係数の曲線で検出できる。[双曲線の二成分](../../sections/reflection_conic_counts_matrix.tex) で二類と四類の例がある。[十二の単純分岐の表](../../sections/reflection_conic_counts_maximum.tex) では無限位数、奇数位数、位数二なら一般値一で最大二。四以上の偶数位数なら一般値二で最大四。相手に単純分岐の条件は課さない。
 
+### ねじれ三次と割線の上の六点と二点
+
+[平面切断](../../sections/reflection_secant_curve.tex) は三点と一点の組を与える。[四点の逆数変換](../../sections/reflection_secant_curve_shift.tex) で二つの成分の次数が入れ替わる場合がある。[多重次数の方向とその直交補](../../sections/reflection_secant_curve_mark.tex) は組の変更にもかかわらず周期の計算を可能にする。接線も許す。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
