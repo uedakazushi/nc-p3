@@ -6817,6 +6817,26 @@ PY
 
 [閉じた有理一形式の分母](../../sections/plane_leaf_logarithmic.tex) は有理第一積分がなければ一意である。[平行移動型の二重極](../../sections/plane_leaf_logarithmic_limit.tex) が L(1,1,2) から来る条件は残る二つの留数が等しいことである。従って節点では [標識が節点か滑らかな二捩れ点かで二重交叉と三重交叉に分かれる](../../sections/plane_leaf_logarithmic_node.tex)。
 
+### 放物型を含む全ての双曲型
+
+[局所位数と横断性を使う次数制限](../../sections/plane_cremona_parabolic.tex) は放物型を含めても有効である。位数 2,3 と放物型の一点では [六次の二つの解が合流する場合](../../sections/plane_cremona_parabolic_high.tex) がある。[非自明な三点の双曲型に対する分類](../../sections/plane_cremona_parabolic_class.tex) では、同じ可除環を持つ平面成分内の圏を全て求めた。
+
+### モジュラー群と五つの鉛筆
+
+[j が 1728t の楕円曲線の二つの周期](../../sections/plane_leaf_period.tex) の比を変換すると [全モジュラー群を持つ放射状の七点](../../sections/plane_leaf_period_triangle.tex) が得られる。[一つの可除環に五種類の鉛筆](../../sections/plane_leaf_period_division.tex) があり、各次数で導来同値類も可算無限個である。
+
+### 双曲型の一般葉
+
+[有限モノドロミーの一般葉](../../sections/plane_leaf_genus.tex) は底の正規被覆になり種数は少なくとも 2 である。[例外型からの平面制限](../../sections/plane_leaf_genus_exception.tex) では六次の積分があり、鉛筆の極限にも種数 2 以上の成分はない。[双曲型の三点で S と交わり得るのは対数二成分だけ](../../sections/plane_leaf_genus_exclude.tex) となる。
+
+### 一般ファイバーの不変微分
+
+[閉じた一形式の制限](../../sections/plane_leaf_invariant.tex) の極は鉛筆の次数の四倍を超えない。[有限群の軌道の個数](../../sections/plane_leaf_invariant_orbit.tex) と合わせると、交叉が可能なのは [二点を固定する群か三つの平行移動](../../sections/plane_leaf_invariant_group.tex) に限られる。
+
+### 双曲型三点の所属
+
+[分裂型の式](../../sections/plane_leaf_support.tex) に対しては、一般葉の次数から [閉形式の分母の一意性](../../sections/plane_leaf_support_unique.tex) が従う。[所属表](../../sections/plane_leaf_support_all.tex) は次数と留数だけで追加の成分を返す。モジュラー群の圏はどの次数でも平面成分だけである。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
