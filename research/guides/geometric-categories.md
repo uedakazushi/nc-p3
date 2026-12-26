@@ -806,6 +806,10 @@ PY
 
 [アフィン部分が滑らか](../../sections/quantum_critical_canonical.tex) であることは、臨界点の閉路条件の微分から従う。[無限遠の百二十個の通常二重点と十八点](../../sections/quantum_critical_canonical_points.tex) のうち後者を吹き上げると、[分岐因子の標準模型](../../sections/quantum_critical_canonical_model.tex) を得る。四面の順序を忘れる前であり、標準類の平方 504、幾何種数 93、不正則数 0 となる。
 
+### 母数を 13 に固定した量子 K3 の Picard 群
+
+[六次元トーラスでの Morse 理論](../../sections/quantum_fixed_picard.tex) を任意の冪の被覆で使い、[境界の小トーラス](../../sections/quantum_fixed_picard_boundary.tex) で二次コホモロジーの制限を測る。[面の値を動かした一般 Picard 群](../../sections/quantum_fixed_picard_lattice.tex) は十四本の境界曲線で整数係数で生成され、階数 11 となる。鉛筆の母数を動かす場合とは別の主張である。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
