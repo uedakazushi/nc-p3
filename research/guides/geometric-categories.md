@@ -2218,6 +2218,12 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [階数二以下の形式の五次元多様体](../../sections/product_weak_fano_chow.tex) は各非可換点で次数 20 である。点対応の曲面部分が重複込みで次数 2 のときに限り、次数 10 の二成分に分かれる。
 [節点出現の Chow 因子](../../sections/product_weak_fano_chow_sections.tex) にも同じ分解が現れる。どの階数二の形式を指定しても、それだけを節点とする切断が取れる。
 
+### 五次元の節点空間を抽象スキームとして読む
+
+[双対化層と三点を通る直線](../../sections/product_weak_fano_trisecants.tex) によって、偏極も行列も指定せずに行列式四次超曲面を復元する。
+平方根の一意性には右核の二平面の入射、三点を通る直線の稠密性には左右の核を固定した平面三次曲線を使う。
+[同型条件](../../sections/product_weak_fano_trisecants_inverse.tex) は全ての非可換点で、一辺の向きを除いた起点付き分類に一致する。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
