@@ -169,7 +169,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [弱 Fano 八次元多様体](../../sections/product_weak_fano.tex) は [行列式四次の解消](../../sections/product_weak_fano_exceptional.tex) で、非可換の全点で小さい。
 [射影束の復元](../../sections/product_weak_fano_recovery.tex) と [積の一意性](../../sections/product_weak_fano_recovery_four.tex) から、滑らかな弱 Fano 三十二次元多様体の抽象同型類が全圏を分類する。
-[二つの小解消](../../sections/product_weak_fano_flop.tex) はフロップで結ばれ、[反標準模型](../../sections/product_weak_fano_flop_cycle.tex) は一辺の転置まで圏を記憶する。
+[二つの小解消](../../sections/product_weak_fano_flop.tex) はフロップで結ばれ、[反標準模型](../../sections/product_weak_fano_flop_cycle.tex) は一辺の転置まで圏を記憶する。[生成系](../../sections/product_weak_fano_kernel.tex) と [射の直像](../../sections/product_weak_fano_kernel_hom.tex) を計算し、[ファイバー積の核](../../sections/product_weak_fano_kernel_equivalence.tex) による導来同値を得る。
 
 ## 成分別の証明と交叉
 

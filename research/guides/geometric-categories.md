@@ -2165,6 +2165,12 @@ Artin 局所環上で二つの中間被覆が戻り、種数 101 の鉛筆の動
 [四つの反標準模型の積](../../sections/product_weak_fano_flop_cycle.tex) は無標識の圏を矢の順序の反転まで記憶する。
 この反転は一辺の積を転置してから尾部の圏を作る操作である。
 
+### 二つの解消を結ぶ導来同値
+
+通常のファイバー積の構造層を核とし、[二つの生成系](../../sections/product_weak_fano_kernel.tex) を三式の Koszul 解消で対応させる。
+[射の直像の反射性](../../sections/product_weak_fano_kernel_hom.tex) を使うと [導来同値](../../sections/product_weak_fano_kernel_equivalence.tex) が得られる。
+可換点では階数 2 の上にも八次元の部分があり、核にはこれを含める。例外直線上で射の束の次数は高々 1、例外因子は次数 −2 なので極が残らない。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
