@@ -604,6 +604,8 @@ PY
 
 [双有理な反標準系](../../sections/central_crepant.tex) の切断環と一般点の復元は固定因子を許す。[非錐の三次曲面の最小解消](../../sections/central_crepant_cubic.tex) では合流した六点も含めて曲面と滑らかな平面切断と三捩れが導来圏から戻る。[収縮曲線の球面捻り](../../sections/central_crepant_twist.tex) は組紐関係を満たし、共通シフトを除いても心を保たない。
 
+[射影錐の解消](../../sections/central_scroll.tex) では零と無限遠の二切断に逆の留数を置く。[二つの楕円曲線の導来圏の貼合せ](../../sections/central_scroll_blocks.tex) となり有限の充満例外列を持たない。[収縮する切断](../../sections/central_scroll_classes.tex) は反標準系の固定成分であり、錐と平面切断と三捩れは導来圏から戻る。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
