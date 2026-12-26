@@ -3914,6 +3914,10 @@ PY
 
 反標準曲線と交わらない曲線の [連結成分](../../sections/reflection_surface_root.tex) を一つ選ぶ。[一根の直交補](../../sections/reflection_surface_root_lattice.tex) が E8 では E7、E7 では D6 になる。[連結成分付きの有理曲面から圏への写像](../../sections/reflection_surface_root_extension.tex) は全射であり、指数二の拡大のため同じ圏に複数の曲面が対応し得る。
 
+### 九点のうち三点を動かす操作
+
+[重なる二点で連結成分を表し](../../sections/reflection_surface_lifts.tex)、その二点に同じ量を加えて第三点から二倍を引けば、[一つの圏を与える曲面を尽くす](../../sections/reflection_surface_lifts_fiber.tex)。[順序のない有限集合と圏の往復](../../sections/reflection_surface_lifts_inverse.tex) が成立する。最大の大きさは滑らかな四次で八、二節点の二次曲線の対で四、接する対で二となる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
