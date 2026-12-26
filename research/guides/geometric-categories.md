@@ -2460,6 +2460,11 @@ Z の抽象同型から X と四項を復元でき、X の同型は Z に一意�
 
 [四項の自己準同型環](../../sections/product_weak_fano_seventeen_algebra.tex) は、Artin 局所環上の十七次元多様体の変形を、有限自由な結合代数の変形と結ぶ。代数に次数や冪等元は指定しない。射では内自己同型を除く。アーベル圏では剰余圏に起点を取り、Tor の消去条件を用いる。三つの群oidは同値であり、多様体のベクトル場と一次変形は、代数の一次と二次の Hochschild コホモロジーにそれぞれ一致する。
 
+### 障害類の照合
+
+[接層の第二コホモロジーと四頂点代数の第三 Hochschild コホモロジー](../../sections/product_weak_fano_seventeen_obstruction.tex) は、二束の隣接を表す写像の核から余核への線型写像を、二辺の動きで割った空間である。接層の上の次数は消え、オイラー標数は 5 となる。
+[小拡大での明示式](../../sections/product_weak_fano_seventeen_obstruction_class.tex) では、二辺を任意に持ち上げたときの残りの 20 行 4 列が、結合性と多様体の貼り合わせの両方の障害類を代表する。障害空間が非零でも、個別の変形で障害が出るとは限らない。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
