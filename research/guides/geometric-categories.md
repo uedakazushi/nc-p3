@@ -4280,6 +4280,15 @@ PY
 
 標数101の階数は順に16、26、9である。初めの二つの差が切断の変形の次元であり、最後の核の直線が二次式を与える。
 
+### 一般の非空性定理を使わずに必要な階数の束を作る
+
+[偏極を保つ持上げ](../../sections/walsh_genus_four.tex) で種数二と四の曲面を選ぶ。
+[行列代数の変形](../../sections/walsh_genus_four_family.tex) と
+[特殊ファイバーの傾きの調整](../../sections/walsh_genus_four_semistable.tex) により
+[評価束から階数二と四の半安定層](../../sections/walsh_genus_four_bundle.tex) を得る。
+この二つの階数で [Walshの切断に必要な非空性](../../sections/walsh_low_period.tex) が従う。
+任意階数の別証には従来の外部定理を残している。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

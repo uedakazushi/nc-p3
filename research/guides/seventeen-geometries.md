@@ -306,6 +306,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [接空間](../../sections/walsh_clifford_tangent.tex) と [十節点の一意性](../../sections/walsh_clifford_tangent_nodes.tex) により [非常に一般の四次K3を持つ反転の523776圏](../../sections/walsh_clifford_tangent_count.tex) は重複しない。各々にWalshの圏が524288個対応する。[法二の印の有理商](../../sections/walsh_clifford_tangent_quotient.tex) は偏極Enriques曲面の族と十次元射影空間の積に双有理である。
 
+Walshの切断に必要な階数二と四の非空性には [種数二と四のK3への変形](../../sections/walsh_genus_four.tex)、[単純束の延長](../../sections/walsh_genus_four_family.tex)、[傾きの調整](../../sections/walsh_genus_four_semistable.tex) による [評価束からの直接証明](../../sections/walsh_genus_four_bundle.tex) がある。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。
