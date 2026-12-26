@@ -6733,6 +6733,26 @@ PY
 
 [圏は符号付き置換、一般点はさらに偶数和の平行移動で割る](../../sections/plane_leaf_weyl.tex)。これは有限とアフィンの B3 型 Weyl 群を比較する写像である。各可除環の上に可算稠密な圏の集合がある。[三点の指標多様体](../../sections/plane_leaf_weyl_character.tex) に直接座標を取れる。[射影対称性と双有理対称性](../../sections/plane_leaf_weyl_symmetry.tex) はそれぞれ指数差の平方と余弦の平方を保つ三点の置換群になる。
 
+### 可約な場合の不変曲線
+
+指数差は非整数とする。符号を選んで和を −2h−1 とすると、[共通固定点は一つで直線部分束の次数は −h](../../sections/plane_leaf_jacobi.tex) である。射影平面には [次数 h+1 の不変有理曲線](../../sections/plane_leaf_jacobi_plane.tex) が一つだけ加わる。放射状の点での h 本の接線は [Jacobi 多項式の根](../../sections/plane_leaf_jacobi_polynomial.tex) である。
+
+### 一次部が零の一点と三直線
+
+[長さ四の点を爆発する](../../sections/plane_leaf_affine.tex) と三点のアフィン接続になり、例外切断は不変である。[もう一つの固定点](../../sections/plane_leaf_affine_split.tex) がある条件は中心を通らない不変直線が存在することである。各指数が非整数なら [和が 1 の三指数と分裂性](../../sections/plane_leaf_affine_class.tex) で無標識圏と有界導来圏が分類される。
+
+### 可約な三点の局所系を固定する
+
+[共通固定点での接表現](../../sections/plane_leaf_reducible.tex) により、非有理指数では [分裂性と三つの指数の整数を法とする類](../../sections/plane_leaf_reducible_inverse.tex) が一般点の完全不変量になる。非分裂なら一つの可除環の上に長さ四の点と [全ての正の次数の不変曲線](../../sections/plane_leaf_reducible_fibers.tex) が現れる。
+
+### 葉層の共役の次数
+
+直線の束の上の行列を [同時零点なしに正規化](../../sections/plane_cremona_degree.tex) すると、その行列式の各零点の位数が [対応する指数の整数移動の絶対値](../../sections/plane_cremona_degree_local.tex) になる。従って h+1 次の追加不変曲線を持つ放射状の七点から長さ四の点への [最小次数は h+2](../../sections/plane_cremona_degree_minimal.tex) である。
+
+### 最小次数の具体的な変換
+
+[Jacobi 多項式を法とする逆元](../../sections/plane_cremona_jacobi.tex) を使って長さ四の点を作る。[平面写像](../../sections/plane_cremona_jacobi_map.tex) は不変有理曲線と一本の直線だけを縮める。指数が有理数でなければ [平坦な退化](../../sections/plane_cremona_jacobi_family.tex) で非分裂の圏を分裂した圏に移すと特殊ファイバーの可除環が変わる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
