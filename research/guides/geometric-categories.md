@@ -7289,6 +7289,10 @@ PY
 
 [滑らかな判別三次の二次曲線網はノルム写像](../../sections/plane_node_norm.tex) から戻る。[双対六次と分岐源の三次は九点で接し](../../sections/plane_node_norm_sextic.tex)、[七点と接点対の二つの復元は一致する](../../sections/plane_node_norm_match.tex)。
 
+[射影枠の一関係](../../sections/plane_node_lengths.tex) の係数の比は[葉層の三つの指数差](../../sections/plane_node_lengths_ratios.tex) に等しい。[符号付き零和](../../sections/plane_node_lengths_square.tex) が二重直線と三次の節点を決める。
+
+[複素平面の四辺形の配置曲線](../../sections/plane_node_linkage.tex) が二重被覆になり、[対角線の平方](../../sections/plane_node_linkage_diagonal.tex) が四分岐点と二捩れを、[零と極](../../sections/plane_node_linkage_marks.tex) が割線の三交点を与える。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
