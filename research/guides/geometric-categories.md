@@ -7337,6 +7337,8 @@ PY
 
 [楕円因子の和積公式](../../sections/plane_node_factors.tex) で[正方格子の共通因子](../../sections/plane_node_factors_common.tex) が見える。[両曲面の準同型群](../../sections/plane_node_factors_hom.tex) は高々可算個を除きガウス整数の一つのイデアルである。
 
+[算術種数五の抽象曲線と二点から戻る節点付き圏の全ファイバー](../../sections/plane_node_discriminant.tex)。[正規化の楕円因子](../../sections/plane_node_discriminant_jacobian.tex) から[各層での準同型の消滅](../../sections/plane_node_discriminant_hom.tex) が従う。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
