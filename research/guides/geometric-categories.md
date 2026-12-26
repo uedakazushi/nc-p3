@@ -626,6 +626,8 @@ PY
 
 [三捩れの全体で二因子を貼り合わせる](../../sections/central_prym_gluing.tex) と十八次元の偏極Prymになる。十二次元因子の [符号数が十二ずつの偶ユニモジュラー格子](../../sections/central_prym_gluing_lattice.tex) と [被覆変換群](../../sections/central_prym_gluing_group.tex) は偏極から決まる。格子の形式は全体の符号を除く。[貼合せの逆構成](../../sections/central_prym_gluing_inverse.tex) は次数三十六の曲線を使う。
 
+[十二次元因子の周期の微分](../../sections/central_prym_jet.tex) から、[階数二の曲線と二本の等方直線](../../sections/central_prym_jet_rank.tex) で底と三捩れを取り出す。[底の変形が消える超平面](../../sections/central_prym_jet_branch.tex) で分岐を切る。[圏への逆](../../sections/central_prym_jet_categories.tex) では接触条件を課す前の楕円二重被覆の全変形を二次まで使う。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
