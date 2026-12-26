@@ -2290,6 +2290,11 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [四枚の Enriques 曲面の上の同一曲線](../../sections/product_weak_fano_enriques.tex) は第一偏極の二倍に標準束を加えた線型系に属する。標準束の制限が中間 Jacobi 多様体で除かれた四つの二捩れ点になる。
 [標準 K3 被覆の制限](../../sections/product_weak_fano_enriques_cover.tex) は種数 41 の連結エタール二重被覆を与え、十二切断の半標準束を持つ。
 
+### 楕円鉛筆から同時に作る七つの被覆
+
+[次数 56 の被覆](../../sections/product_weak_fano_weyl.tex) は八点のうち二点の相対符号を取る。四つの平方根と三つの非零二捩れから、どれも型 D₈ の根直線への作用を得る。
+[共通の八枚被覆](../../sections/product_weak_fano_weyl_monodromy.tex) は種数 161 で、第一コホモロジーが楕円部分、二点の曲線の直交補、七つの反不変部分に分かれる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
