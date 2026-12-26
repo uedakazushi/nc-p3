@@ -3812,6 +3812,10 @@ PY
 
 各成分で [四点の平均](../../sections/reflection_conic_tangent.tex) を引くと、四次式の二係数の次数が二と三になるか、一次の係数が現れる。極を含めて母数が決まり、最高次の三重因子から平行移動が一定となる。[三次元の圏の復元](../../sections/reflection_conic_tangent_unique.tex) には任意の非可算部分を使える。
 
+### 二節点なら商の圏を全て集めても区別できない
+
+[節点の二つの像](../../sections/reflection_conic_nodes.tex) に応じた四次式から [定数項をそろえた六係数](../../sections/reflection_conic_nodes_normal.tex) を作る。[一母数の例](../../sections/reflection_conic_nodes_family.tex) はどの位数でも被約商の圏の集合が全く同じで、三次元の圏は有界導来圏でも異なる。節点の像が同じになる別の鉛筆もこの集合を与える。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
