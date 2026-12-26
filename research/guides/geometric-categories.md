@@ -3883,6 +3883,10 @@ PY
 
 [動く因子への射影](../../sections/octad_normal_inverse.tex) を用いると、完全複体の同値が Picard 群の単位成分に誘導する同型は代数的である。非被約でも [共通商の心と二移動の群作用](../../sections/octad_normal_inverse_pair.tex) に残るのは曲線と順序のない二束の組である。
 
+[線型行列因子分解からの三つの制限](../../sections/octad_restriction.tex) の初めはファイバー上の層をそのまま与える。[一つの有限部分圏](../../sections/octad_restriction_untilt.tex) と Euler 形式で傾斜前の心を取り出し、曲線とその上のファイバーをスキームとして復元できる。
+
+[二つの部分圏と群の作用](../../sections/octad_diagram.tex) では二束の同時の二捩れを忘れる。[二つのファイバーの四関手](../../sections/octad_diagram_three.tex) では順序付きの二束が戻る。[全ての選択から図式を集めた集合](../../sections/octad_diagram_unmarked.tex) は、三次元の圏を反対階数 8 の全域で区別し、一つでも共通すれば一致する。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
