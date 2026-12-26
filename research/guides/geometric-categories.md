@@ -840,6 +840,8 @@ PY
 
 [例外対象からの射](../../sections/isolated_five.tex) は三重被覆で選んだ点を検出する。[平面での評価](../../sections/isolated_five_plane.tex) により [五頂点の箙](../../sections/isolated_five_quiver.tex) が得られ、[二組の三つの代数](../../sections/isolated_five_classes.tex) に分かれる。同じ倍率の三つは導来同値である。
 
+[Serre 関手の三乗](../../sections/isolated_sign.tex) から [曲面と Brauer 類](../../sections/isolated_sign_reconstruction.tex) が戻る。[二つの点が個別に固定される](../../sections/isolated_sign_surface.tex) ため、[六代数の導来同値類は二つ](../../sections/isolated_sign_classes.tex) で、反対代数で交換される。両類で同じ対角環の圏、同じ平面の圏が半直交成分として現れる。
+
 [孤立split](../../sections/isolated_category.tex) の五直線では三捩れ線束と
 二つの等調和点を使う。最初のスクリプトは二つの原始三乗根で、被約グラフに
 どちらかの点の一次方向を加えると双一次式の核が七次元から六次元になることも調べる。
