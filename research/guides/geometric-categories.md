@@ -3991,6 +3991,10 @@ PY
 
 [有限位数なら像は二つの射影直線の積の錐](../../sections/octad_cone.tex) である。[一般の母線には八点を吹き上げた二次曲面と種数一鉛筆が現れる](../../sections/octad_cone_pencil.tex)。[唯一の多重ファイバーの重複度と一般ファイバーの指数](../../sections/octad_cone_index.tex) は偏極差の位数である。
 
+[一線織を保った基本変換](../../sections/octad_switch.tex) は八点を通る八本の母線を縮め、二束を交換する。[二点が同じ母線にあれば鏡映を補う](../../sections/octad_switch_pairs.tex)。[線織の二重被覆上では二つの四次元多様体が双有理に対応する](../../sections/octad_switch_family.tex)。
+
+[二つの線織を交互に使う](../../sections/octad_walk.tex) と、線織の底では偏極差だけ動き、交点格子では E₈ の根による平行移動になる。[有限位数で線織が戻ると種数一鉛筆の底は固定される](../../sections/octad_walk_base.tex)。[例外曲線を使った移動量](../../sections/octad_walk_translation.tex) は二つの線織の差で測れる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
