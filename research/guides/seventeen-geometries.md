@@ -161,7 +161,9 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### 二曲線が交わる因子
 
-[種数 11 の二曲線が交わる因子](../../sections/product_meeting.tex) は [両次数が 40](../../sections/product_meeting_degree.tex) の有理多様体である。[二つの完全線型系](../../sections/product_meeting_intrinsic.tex) と [次元 9 の対応](../../sections/product_meeting_intrinsic_dual.tex) を因子から復元する。
+[種数 11 の二曲線が交わる因子](../../sections/product_meeting.tex) は [両次数が 40](../../sections/product_meeting_degree.tex) の有理多様体である。
+[二つの完全線型系](../../sections/product_meeting_intrinsic.tex) と [次元 9 の対応](../../sections/product_meeting_intrinsic_dual.tex) を因子から復元する。
+[射影三空間と安定束](../../sections/product_meeting_recovery.tex) を戻せるので、[抽象因子の非交和](../../sections/product_meeting_recovery_unmarked.tex) が全圏を分類する。
 
 ## 成分別の証明と交叉
 
