@@ -1433,6 +1433,10 @@ PY
 
 [三十一のうち四角形を与える種数九の被覆](../../sections/negative_cycle.tex) には四つの楕円商があり、二次同種写像が二つずつ得られる。[Prym 上で四曲線は直交し、四つの印が重なる](../../sections/negative_cycle_isogeny.tex)。
 
+[二組を交換すると二軸が対角と反対角に移る](../../sections/negative_fourfold.tex)。[四楕円曲線から Prym を作る核](../../sections/negative_fourfold_kernel.tex) は四つの印の偶数和と、残る二捩れを二回ずつ並べた元で生成される。
+
+[主偏極次数二の楕円部分群は八本または十本](../../sections/negative_torelli.tex) である。直交しない対を結ぶと二つの曲面と共通の印が戻り、[主偏極 Prym だけから曲線と被覆、七次の圏を復元できる](../../sections/negative_torelli_prym.tex)。二つの因子が印を忘れれば同型でもよい。
+
 ## 負成分の良い還元と固定した有標楕円曲線の閉包
 
 [穴を埋めた配置](../../sections/negative_elliptic_collision.tex) では四分岐点を相異なるままにする。
