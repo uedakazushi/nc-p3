@@ -618,6 +618,8 @@ PY
 
 [シータの基底から順に特異点を取る](../../sections/central_prym_torelli.tex) と、最小の正次元の層から [割線の交点と双対多様体内の曲線](../../sections/central_prym_torelli_curve.tex) が得られる。[偏極同型の持上げ](../../sections/central_prym_torelli_group.tex) により、[六次元と十八次元の偏極Prym](../../sections/central_prym_torelli_classes.tex) から接触曲線とその三重被覆がそれぞれ戻る。
 
+[四つの特異点を解消](../../sections/central_prym_surface.tex) すると、標準束が豊富な [一般型曲面](../../sections/central_prym_surface_albanese.tex) が得られる。[抽象曲面からの復元](../../sections/central_prym_surface_intrinsic.tex) は二捩れによる四本の交換を除いて一意である。[余法線束の平方根と微分](../../sections/central_prym_surface_classes.tex) を一本に指定すれば、圏と三捩れを選んだ圏をそれぞれ分類できる。
+
 ### 中央成分の全域と八交叉
 
 [全域の定理](../../sections/cubic_boundary.tex) では次の四種を区別する。
