@@ -2412,6 +2412,21 @@ PY
 [一辺のフロップ](../../sections/product_weak_fano_edges.tex) はグラフの閉包の構造層を核とする導来同値を与える。階数が落ちる所にも余分な成分はない。
 [十六の解消が全て](../../sections/product_weak_fano_edges_all.tex) であることは、相対豊富な束を各辺の点の超平面束で表し、相対 Proj を取ることによる。反標準模型への射を保ったときの個数である。
 
+### 巡回の反転と導来同値
+
+[解消と反標準模型の全同型](../../sections/product_weak_fano_dihedral.tex) と [反変同値の判定](../../sections/product_weak_fano_dihedral_reverse.tex) を使う。辺の向きを捨てた模型では、反転と共変同値を区別して比較できる。
+
+```sh
+python3 computations/product_weak_fano_dihedral.py
+python3 -m unittest discover -s tests -p test_product_weak_fano_dihedral.py
+PYTHONPATH=computations python3 - <<'PY'
+from product_weak_fano_dihedral import resolution_orbits
+print([min(group) for group in resolution_orbits(2, 1)])
+PY
+```
+
+[向きの軌道](../../sections/product_weak_fano_dihedral_number.tex) の表を十六通りの直接列挙でも確認する。第一引数は最小周期、第二引数は第零辺が反転で移る辺の添字で、省略すれば反転なし。反転による桁の交換と値の反転の両方が必要である。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
