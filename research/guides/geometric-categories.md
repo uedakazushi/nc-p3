@@ -2195,6 +2195,12 @@ Walsh の一般点で許容される二つの積は導来同値だが、対応�
 [二つの底変換](../../sections/product_weak_fano_twists.tex) では共通の六式を一度使う。非可換点で自己同型のグラフを与えた核が、可換点では十本の例外曲線の自己積を含む。
 [対角への制限の拡大類](../../sections/product_weak_fano_twists_inverse.tex) は十成分とも非零で、交換の後に各直線の次数 −1 の束で逆球面捻りを施す。
 
+### 節点のある四次曲面と K3 の自己対応
+
+[二つの射影で埋め込まれた滑らかな K3](../../sections/product_weak_fano_nodes.tex) について、第三の四次曲面に現れうる特異点は通常二重点に限られる。
+[節点ごとの反射を含めた作用](../../sections/product_weak_fano_nodes_action.tex) の跡は偏極平面で 18、直交補で −20 となり、後者の作用そのものが −1 になる。
+[平坦極限と固定点](../../sections/product_weak_fano_nodes_family.tex) では節点のない場合の二乗の固定点の長さが 344 と分かる。重複度を含む。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。

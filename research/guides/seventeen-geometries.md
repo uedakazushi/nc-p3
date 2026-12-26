@@ -176,7 +176,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### K3 自己同型と十節点への特殊化
 
-[三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。[解消の導来同値の制限](../../sections/product_weak_fano_twists.tex) は可換点で交換と十個の逆球面捻りを与える。
+[三つの四次表示](../../sections/product_weak_fano_k3.tex) から [固定点を持たない K3 自己同型](../../sections/product_weak_fano_k3_map.tex) を得る。[解消の導来同値の制限](../../sections/product_weak_fano_twists.tex) は可換点で交換と十個の逆球面捻りを与える。[節点補正後の作用](../../sections/product_weak_fano_nodes_action.tex) は二偏極の直交補で −1 となる。
 
 ## 成分別の証明と交叉
 
