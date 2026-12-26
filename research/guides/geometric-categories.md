@@ -4388,6 +4388,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [直線と二次曲線](../../sections/walsh_cubic_boundary_conic.tex) では二成分の切断の倍率の比も必要であり、滑らかな零点がなくなると位数五の群が残る。[三角形](../../sections/walsh_cubic_boundary_triangle.tex) ではKlein四次が現れ、群は位数二十一となる。
 [全ての自己同値](../../sections/walsh_cubic_boundary_group.tex) は自然同型を除き整数移動とこの曲線の組の自己同型の直積になる。
 
+### 三重点での留数と向き
+
+[三重点から射影](../../sections/walsh_cubic_residue.tex) すると、中心の滑らかな部分のBrauer群は、各成分の四重被覆のモノドロミーに同じ係数を掛けた群に単射する。節点では二枝の和が零である。
+[法線円板を一周運ぶ計算](../../sections/walsh_cubic_residue_sign.tex) で単射は同型と分かる。群は位数四で、圏の向きを留数から回収できる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

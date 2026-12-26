@@ -322,7 +322,7 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 [位数四の点を持つ楕円曲線](../../sections/walsh_cubic_elliptic.tex) の上に [次数一の del Pezzo 曲面](../../sections/walsh_cubic_elliptic_surface.tex) が現れる。[Hesse鉛筆の商](../../sections/walsh_cubic_elliptic_hesse.tex) の滑らかな一員では、基点を除き [Weil対を反転する三捩れの同型](../../sections/walsh_cubic_elliptic_torsion.tex) が得られる。[八点の吹上げ](../../sections/walsh_cubic_elliptic_rational.tex) から三次元のモジュライの有理性が従う。 [主偏極曲面の貼合せ](../../sections/walsh_cubic_jacobian.tex) と [積となる三つの例外](../../sections/walsh_cubic_jacobian_split.tex) を使い、[種数二の曲線から楕円曲線への三重被覆とPrym](../../sections/walsh_cubic_jacobian_cover.tex) で分類する。[コンパクト型の曲線](../../sections/walsh_cubic_jacobian_stable.tex) は三例も含む。
 
-[節点の向き](../../sections/walsh_cubic_boundary.tex) で [既約節点三次](../../sections/walsh_cubic_boundary_nodal.tex)、[二次曲線と直線](../../sections/walsh_cubic_boundary_conic.tex)、[三角形とKlein四次](../../sections/walsh_cubic_boundary_triangle.tex) を分類し、[自己同値群](../../sections/walsh_cubic_boundary_group.tex) を決定した。
+[節点の向き](../../sections/walsh_cubic_boundary.tex) で [既約節点三次](../../sections/walsh_cubic_boundary_nodal.tex)、[二次曲線と直線](../../sections/walsh_cubic_boundary_conic.tex)、[三角形とKlein四次](../../sections/walsh_cubic_boundary_triangle.tex) を分類し、[自己同値群](../../sections/walsh_cubic_boundary_group.tex) を決定した。 [三重点からの射影での留数](../../sections/walsh_cubic_residue.tex) は [位数四のBrauer群と向き](../../sections/walsh_cubic_residue_sign.tex) を与える。
 
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
