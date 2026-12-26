@@ -6861,6 +6861,22 @@ PY
 
 [種数二からの二重被覆](../../sections/plane_cremona_eight.tex) が格子の規格化を決定する。[隣り合う二点を交換する組紐](../../sections/plane_cremona_eight_braid.tex) の式で交点を読み、次数を三で割ると [階数八の偶ユニモジュラー格子](../../sections/plane_cremona_eight_unimodular.tex) となる。
 
+### 不変な写像の格子
+
+平面の直線を動かして得られる [不変な一次類](../../sections/plane_cremona_cycles.tex) は被覆曲面に延びる。[固定格子の原始性](../../sections/plane_cremona_cycles_primitive.tex) には切断を使う。[重み二の点を分けた場合](../../sections/plane_cremona_cycles_integral.tex) はその点の像に応じて指数三の補正が入る。
+
+### E8の固定空間
+
+[根と鏡面](../../sections/plane_cremona_roots.tex) を使うと、固定部分の直交補から三つの根を取れる。[三つの面積](../../sections/plane_cremona_roots_volume.tex) で [次数の上限](../../sections/plane_cremona_roots_degree.tex) が出る。四次以上では四、六、十二、十八だけが残る。
+
+### 六重成分上での接触
+
+[水平な正則葉層](../../sections/plane_cremona_contact.tex) を使うと各ファイバーの非不変成分は高々一つで、[六重成分の分岐点](../../sections/plane_cremona_contact_branch.tex) は二つである。[接触による位数の下限](../../sections/plane_cremona_contact_order.tex) と突き合わせる。
+
+### 十八次までの候補から残る次数
+
+[十二次を除いて残る二点](../../sections/plane_cremona_spectrum.tex) では二次曲線を保つ [対合](../../sections/plane_cremona_spectrum_symmetry.tex) が式を固定し、分岐の奇数の位数と両立しない。[上限表](../../sections/plane_cremona_spectrum_all.tex) には直線、二次、三次、四次、六次のみが残る。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
