@@ -7249,6 +7249,10 @@ PY
 
 [四節点の二次曲線対と三点・二点に分けた五点](../../sections/plane_node_pair.tex) は、[二つの楕円曲線の二捩れの貼合せ](../../sections/plane_node_pair_gluing.tex) と同じ圏を記述する。[主偏極付き極限 Prym に残る曖昧さ](../../sections/plane_node_pair_fibres.tex) は六点の安定群で決まり、一般には一意で常に二類以下となる。
 
+[二節点の二つの滑らかな因子](../../sections/plane_node_binodal.tex) で共通な四点部分集合は一般に二つである。[交わりで原点を選ぶ四通り](../../sections/plane_node_binodal_four.tex) が圏の一般ファイバーになり、[モノドロミーは位数八の二面体群](../../sections/plane_node_binodal_group.tex) となる。
+
+[長方形の各辺の楕円曲線](../../sections/plane_node_rectangle.tex) を使うと、一般の二節点では[四候補、同じ分岐を持つ二候補、拡大一つで一意](../../sections/plane_node_rectangle_two.tex) の三段階になる。[二次変換が唯一の非自明な被覆変換](../../sections/plane_node_rectangle_odd.tex) である。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を

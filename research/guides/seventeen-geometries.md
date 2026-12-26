@@ -344,6 +344,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 相異なる七点の[九型を極限 Prym のトーラス階数で区別](../../sections/plane_node_many.tex) する。[二つの視点からの有限復元](../../sections/plane_node_many_two.tex) と[五節点の一対一、六節点の一類](../../sections/plane_node_many_grid.tex) を得る。 [四節点の二次曲線対](../../sections/plane_node_pair.tex) では[二つの楕円曲線の二捩れを貼り](../../sections/plane_node_pair_gluing.tex)、[極限 Prym の一類と二類を区別](../../sections/plane_node_pair_fibres.tex) する。
 
+[二節点の二つの滑らかな Prym は一般に四つの圏](../../sections/plane_node_binodal_four.tex) を与え、[二面体群が作用する](../../sections/plane_node_binodal_group.tex)。 [アーベル商の追加で二候補、拡大一つで復元](../../sections/plane_node_rectangle_two.tex) できる。二候補は[同じ分岐四次を保つ二次変換](../../sections/plane_node_rectangle_odd.tex) で移り合う。
+
 [平面の葉層の有理方向](../../sections/plane_field_order.tex) と微分作用素の商可除環を比較する。[次数と中心](../../sections/plane_field_order_formal.tex) および [正の次数の元の中心化代数](../../sections/plane_field_order_root.tex) を使う。 [係数体の次数が非自明](../../sections/plane_field_residue.tex) な場合と [自明](../../sections/plane_field_residue_direction.tex) な場合から、[全非可換類で一般点の同型と葉層の双有理共役が同値](../../sections/plane_field_residue_classification.tex) と分かる。
 
 [葉層の標準束](../../sections/plane_field_canonical.tex) で [可除環から七点と圏を復元](../../sections/plane_field_canonical_inverse.tex) できる。[条件](../../sections/plane_field_canonical_general.tex) は一方の七点の単純性と正有理固有値比の除外である。
