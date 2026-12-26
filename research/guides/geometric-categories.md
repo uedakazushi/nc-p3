@@ -7313,6 +7313,10 @@ PY
 
 その[部分選択の補完](../../sections/plane_node_klein.tex) で[百四選択](../../sections/plane_node_klein_all.tex) を復元し、[四次元立方体の全対称群](../../sections/plane_node_klein_group.tex) の四軌道を得る。
 
+一節点の[種数二の十六平方根](../../sections/plane_node_theta.tex) では[二点差](../../sections/plane_node_theta_pairs.tex) が適合性を決め、[八十と九十六の二軌道](../../sections/plane_node_theta_all.tex) が得られる。
+
+[三分岐点と非退化な二捩れ部分群](../../sections/plane_node_kummer.tex) の対応から、[型 (1,4) の偏極アーベル曲面と一点](../../sections/plane_node_kummer_inverse.tex) で相異なる七点を分類できる。[除く四曲線](../../sections/plane_node_kummer_divisor.tex) は一つずつ通常三重点を持つ。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
