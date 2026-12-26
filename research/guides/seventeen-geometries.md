@@ -334,6 +334,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 ### 反転と二次式商
 
+[二次曲線の和](../../sections/reflection_conic_pair.tex) では [必須の二壁](../../sections/reflection_conic_pair_walls.tex) があり、[二点ずつの四点変換](../../sections/reflection_conic_pair_move.tex) と [D6の周期](../../sections/reflection_conic_pair_roots.tex) を使う。
+
 [整な種数一曲線上での有限位数の復元](../../sections/reflection_octad_all.tex) は八点の周期像を有限写像で引き戻す。[推移群の固定点](../../sections/reflection_octad_all_infinite.tex) により、[無限位数では任意の非可算部分から一意に復元](../../sections/reflection_octad_all_unique.tex) できる。分解する鉛筆や節点・尖点を許す。[四点二組の例](../../sections/reflection_octad_maximum.tex) を含め、滑らかな曲線で [全被約商を共有する類の最大数](../../sections/reflection_octad_maximum_table.tex) は無限位数で一、位数二で四、奇数で三、四以上の偶数で八となる。
 
 [全域で二種の幾何と全単射](../../papers/reflection.tex)。[特異層全体は偏極曲面で復元](../../sections/reflection_enriques_unique.tex)。[二偏極の埋込みと七点の圏](../../sections/plane_cayley_reye.tex)。[全域での切断の入射](../../sections/plane_cayley_degenerate_fibre.tex)。[平方を持つ六次元の部分では一般に八つの七点の圏](../../sections/plane_cayley_critical_group.tex)。[非定数な鉛筆の全てで七点側へ移れる](../../sections/reflection_pencil_stationary_image.tex)。[楕円曲線と六点](../../sections/reflection_square_cubic_six.tex) から [非正規曲面の貼合せ](../../sections/reflection_square_cubic_normalization.tex) を復元。[三次曲面の根の制限](../../sections/reflection_square_roots.tex) と [偏極を忘れた曲面](../../sections/reflection_square_roots_forget.tex) で分類。像は [反標準因子](../../sections/reflection_square_roots_divisor.tex)。[転置が二重六を交換](../../sections/reflection_square_pencil_symmetric.tex)。

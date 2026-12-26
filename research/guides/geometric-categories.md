@@ -3774,6 +3774,10 @@ PY
 [四点二組の小さい位数の例](../../sections/reflection_octad_maximum.tex) では、二つの対合の全固定点が分岐値になる四枚被覆を使う。
 [変動の階数と束の差の位数ごとの最大数](../../sections/reflection_octad_maximum_table.tex) は全て達成できる。位数が無限なら一類、二なら最大四類、奇数なら三類、四以上の偶数なら八類である。最後の八類は変動が一次元の場合に限られる。
 
+### 二つの二次曲線上の八点
+
+反転で二次曲線の和になる場合、[二枝を貼る長さ二のスキーム](../../sections/reflection_conic_pair.tex) によって点差は乗法群または加法群に入る。四点ずつの [二つの必須の壁](../../sections/reflection_conic_pair_walls.tex) は圏同値の数値作用を制限し、[各組から二点ずつの変換](../../sections/reflection_conic_pair_move.tex) は同じ可約曲線上で実現する。成分ごとの多重次数を使うと [D 型の階数六の周期格子](../../sections/reflection_conic_pair_roots.tex) が現れる。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
