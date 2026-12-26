@@ -2342,6 +2342,11 @@ PY
 [接触二次曲線の一意性](../../sections/product_weak_fano_six_unique.tex) は一般の許容対で成り立つ。
 [一節点を選んだ母数](../../sections/product_weak_fano_six_rational.tex) は有理で、一般の偶シータ標数上の六次元空間に双有理である。
 
+### 切断と Enriques 対合
+
+[Picard 数 11 の切断格子](../../sections/product_weak_fano_mordell.tex) は E₈ の二倍と高さ 4 の一項に直交分解する。
+[反不変切断の平行移動](../../sections/product_weak_fano_mordell_translation.tex) と底変換の合成で Enriques 対合が戻る。逆は相対 Jacobi 曲面と二重ファイバーの値を取る。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
