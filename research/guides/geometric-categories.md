@@ -826,6 +826,10 @@ PY
 
 [頂点の置換と標準束](../../sections/quantum_critical_quotient.tex) の作用を [例外楕円曲線の上](../../sections/quantum_critical_quotient_elliptic.tex) まで調べる。四面の順序を忘れた [圏のモジュライの判別曲面](../../sections/quantum_critical_quotient_model.tex) は一般型で、標準類の平方 21、幾何種数 7、不正則数 0 となる。
 
+### 二射影を交換する商から楕円曲面へ
+
+向かい合う三対の辺から [三つの射影対合](../../sections/quantum_critical_inversion.tex) を作る。合成の固有値から [二射影の交換まで許した商の二重平面](../../sections/quantum_critical_inversion_field.tex) が得られ、圏の判別曲面への二次拡大も分かる。[原点を通る直線の鉛筆](../../sections/quantum_critical_inversion_pencil.tex) が原点付きの楕円曲線を与える。
+
 ## 例外成分のねじれ三次曲線と種数二
 
 [例外成分の圏](../../sections/exceptional_curves.tex) の全域では、まず中央成分と平面引戻し成分の所属を調べる。
