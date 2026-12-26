@@ -7309,6 +7309,10 @@ PY
 
 既約三節点で[正規化の双対三対](../../sections/plane_node_cube.tex) から立方体を作ると、[四本の接触直線が四つの対頂点](../../sections/plane_node_cube_sign.tex) に対応し、[五十八選択を五軌道で分類](../../sections/plane_node_cube_all.tex) できる。
 
+既約二節点では[種数一の曲線上の二対と四つの平方根](../../sections/plane_node_halves.tex)、[線束の和の条件](../../sections/plane_node_halves_sum.tex) と[四元群の符号](../../sections/plane_node_halves_sign.tex) が接触直線を記述する。
+
+その[部分選択の補完](../../sections/plane_node_klein.tex) で[百四選択](../../sections/plane_node_klein_all.tex) を復元し、[四次元立方体の全対称群](../../sections/plane_node_klein_group.tex) の四軌道を得る。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
