@@ -1,32 +1,32 @@
 {
   "schema_version": 3,
   "date": "2026-12-26",
-  "mathematical_version": 3414,
+  "mathematical_version": 3415,
   "organization_revision": 7,
-  "scope": "三成分と四成分の四次曲線上の八点で成分による壁を分け、D5またはD4に対応する格子から順序付き配置を復元した。",
+  "scope": "三成分と四成分で四点変換による分裂の交換を証明し、交線上の単元の特殊化から格子と周期の変換式を得た。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "三成分と四成分の四次曲線上の八点で成分による壁を分け、D5またはD4に対応する格子から順序付き配置を復元した。",
+    "note": "三成分と四成分で四点変換による分裂の交換を証明し、交線上の単元の特殊化から格子と周期の変換式を得た。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/octad_split.tex:lem:octad-split",
-      "sections/octad_split_roots.tex:prop:octad-split-roots",
-      "sections/octad_split_height.tex:lem:octad-split-height"
+      "sections/octad_split_move.tex:lem:octad-split-move",
+      "sections/octad_split_move_period.tex:prop:octad-split-move-period",
+      "sections/octad_split_move_signs.tex:lem:octad-split-move-signs"
     ],
-    "checked": "各成分上の正の次数、二平面の分け方、同一平面上の点数と長さ一の対象、格子の合同と順序付きの復元を確認した。",
-    "limits": "反対階数八の被約二次式商。三成分と四成分での周期からの復元はこの段階では順序付き。独立監査なし。"
+    "checked": "両側の平面二次式の係数、各座標点の滑らかさ、交線上の二点の交換、特殊化を通じた多重次数零の束の貼合せと六座標の鏡映を確認した。",
+    "limits": "三成分と四成分の被約二次式商。定義できる四点変換を扱う。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The quartic conductor classification, polygon and additive gluing, six coordinates for two plane conics, and the height formula and length one objects of papers/octads.tex. No independent audit."
+      "Component walls, the six coordinate decomposition, the smooth conic Cremona formula and the heart construction p:crem of papers/octads.tex. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -628,15 +628,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of octad_split, octad_split_roots, octad_split_height.",
+    "scope": "Plan and integrated sectional checks of octad_split_move, octad_split_move_period, octad_split_move_signs.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3384 (0b38f3f38), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 7992 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 9153,
-    "current_description": "既存9150件と証明資産を保持。主稿に三成分と四成分の八点の周期を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 9156,
+    "current_description": "既存9153件と証明資産を保持。主稿に四点変換と二直線の移動を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2885,8 +2885,8 @@
       ]
     },
     "after": {
-      "nodes": 12308,
-      "edges": 37423,
+      "nodes": 12311,
+      "edges": 37433,
       "sizes": [
         912,
         1274,
@@ -2920,14 +2920,14 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:octad-split",
-        "prop:octad-split-roots",
-        "lem:octad-split-height"
+        "lem:octad-split-move",
+        "prop:octad-split-move-period",
+        "lem:octad-split-move-signs"
       ],
       "sizes": [
-        746,
-        751,
-        756
+        752,
+        753,
+        759
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2988,22 +2988,22 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3414,
+    "version": 3415,
     "results": [
       {
-        "command": "sections/octad_split*.tex",
+        "command": "sections/octad_split_move*.tex",
         "result": "PASS",
-        "scope": "Checked regularity at a reduced fibre, all decompositions into two plane conics, the counts of incident points, the multidegree sublattice and the reconstruction by point differences, and complementary wall inequalities. No independent audit."
+        "scope": "Checked all leading and constant coefficient cases for reciprocal plane conics, exchange of omitted coordinates, gluing over the length two flat scheme including a double point, and the signed root domain. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 3 additional closures of sizes 746, 751, 756 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 3 additional closures of sizes 752, 753, 759 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 16 external labels and 7-page extract with 7 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 8 external labels and 8-page extract with 4 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",
