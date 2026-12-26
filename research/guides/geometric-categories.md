@@ -2372,6 +2372,11 @@ PY
 [同じ抽象 Enriques 曲面への忘却](../../sections/product_weak_fano_galois.tex) は一般に次数 13,056 で、Galois 閉包は十節点を順序付けた空間になる。
 [二つの極大部分群](../../sections/product_weak_fano_galois_maps.tex) は十節点と一つの束に対応する。圏とその一束の関数体の合成体は有理である。
 
+### 積の全変形を記述する開集合
+
+[最上次交叉多項式と標準類](../../sections/product_weak_fano_families.tex) で因子ごとの二束が分かる。積分解を指定することなく各評価列がエタール局所で延びる。
+[安定束の商と置換](../../sections/product_weak_fano_families_descent.tex) で全ての変形を得る。隣接条件を課す前の一因子当たりのスタック次元は 30 となる。
+
 ## 二重平面を持つ二圏をCoble曲面で区別する
 
 [曲面因子が二重平面](../../sections/product_symmetric_section.tex)のとき、一般の種数十一の曲線を含む対称な四切断には通常二重点が一つある。[解消したK3の商](../../sections/product_coble.tex)は平面の十点を吹き上げたCoble曲面である。分岐有理曲線は自己交点数が負の四。平面に戻すと[二次式の関係を一つ持つ有理六次](../../sections/product_coble_sextic.tex)になる。射影同型を除くとこの軌跡は八次元である。
