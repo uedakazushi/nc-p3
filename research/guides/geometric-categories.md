@@ -3871,6 +3871,10 @@ PY
 
 [二つの Grothendieck 群](../../sections/octad_common.tex) から、単位成分の型、成分の数、重複度の最大公約数が戻る。[非被約の九表示](../../sections/octad_common_models.tex) で、これだけでは区別できないものを調べる。
 
+[大域の二周期性に付く直線束](../../sections/octad_growth.tex) は特異点スキーム上で豊富である。二重成分の一般点での自由性から、[自己拡大が非有界で交叉拡大が有界な対象の数](../../sections/octad_growth_orthogonal.tex) に上限が得られる。
+
+[四重直線の一次と二次の成長](../../sections/octad_growth_vertex.tex)、[埋込み次元三の点を加える構成](../../sections/octad_growth_vertex_modules.tex) により、[全ての非被約九型](../../sections/octad_growth_vertex_table.tex) を共通商の有界導来圏から復元できる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
