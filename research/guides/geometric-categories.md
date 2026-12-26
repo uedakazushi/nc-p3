@@ -4349,6 +4349,11 @@ Geiser対合で移り合う例外束の引戻しが得られる。分岐曲線�
 [孤立特異点の四次超曲面型の全域](../../sections/walsh_atlas.tex) で、二倍の対称表示を指定すると一枚の滑らかな切断上の四束の第二近傍への延長で中心を判定できる。
 [二つの網を持つ場合](../../sections/walsh_atlas_pair.tex) は適切な切断の第一近傍で足りる。二つの網と切断の同定を保てば [Picard数八でちょうど六十四の延長](../../sections/walsh_atlas_count.tex) を得る。切断を忘れてからの分類では向きを加え、組の同型で割る。
 
+### 巡回四重被覆の四乗根
+
+[二つの偶シータ標数の一致](../../sections/walsh_fourth.tex) は位数四の作用が印を保つことに等しく、三次元でも巡回四重被覆となる。
+[標準束の四乗根](../../sections/walsh_fourth_roots.tex) が等しい二つの標数の上の六十四候補を区別する。[固定曲面のWeil類](../../sections/walsh_fourth_surface.tex) への延長も得られる。
+
 ## Walshの正規K3切断を束を作る前に判定する
 
 [独立稿](../../papers/walsh-geometry.tex) の `th:stack` の三条件について、[局所の正則表現](../../sections/walsh_lattice_spheres.tex)、[解消での数値](../../sections/walsh_lattice_pairing.tex)、[二つの評価](../../sections/walsh_lattice_evaluation.tex)、[格子条件と二つの例](../../sections/walsh_lattice_cuts.tex) を順に使う。三次元の関数体と切断上のBrauer類の位数は区別する。

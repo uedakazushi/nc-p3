@@ -318,6 +318,8 @@ Walshの切断に必要な階数二と四の非空性には [種数二と四のK
 
 滑らかな適合切断全般で、[四束の無限小近傍への延長](../../sections/walsh_atiyah.tex) が [中心方程式の係数](../../sections/walsh_atiyah_coordinates.tex) を決める。[Atiyah類の共通核](../../sections/walsh_atiyah_direction.tex) が法方向の直線となる。 [第二近傍での全域の判定](../../sections/walsh_atlas.tex) と [二つの網での一次判定](../../sections/walsh_atlas_pair.tex) により、[二つの網を固定した六十四の延長](../../sections/walsh_atlas_count.tex) を得る。
 
+[巡回四重被覆で一致する二標数](../../sections/walsh_fourth.tex) の上では [標準束の四乗根](../../sections/walsh_fourth_roots.tex) が六十四候補を区別し、[曲面のWeil類](../../sections/walsh_fourth_surface.tex) に延びる。
+
 [全域で導来同値も一致](../../papers/walsh-equivalences.tex)。[相手は全十七成分](../../sections/derived_reflexive.tex)。
 
 中心と滑らかな部分のBrauer類。[偏極K3と切断の取替え](../../papers/walsh-geometry.tex)で逆構成あり。[全位数で四束と二つの評価を格子から判定](../../sections/walsh_lattice_classification.tex)。[短い類の四つの障害](../../sections/walsh_short_classes.tex)を除く。
