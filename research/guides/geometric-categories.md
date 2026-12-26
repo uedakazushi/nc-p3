@@ -3899,6 +3899,10 @@ PY
 
 [縮約の生成束](../../sections/octad_perverse.tex) は二指標を持つ。[符号作用の商](../../sections/octad_perverse_local.tex) によって[加法型で三成分までの共通商](../../sections/octad_perverse_stack.tex) を記述する。粗曲線の尖点と接点の上にはそれぞれ四次と六次の二枝の特異点が来る。
 
+[共通商の心と偶 Clifford 代数](../../sections/octad_clifford.tex) は偏極曲線を切り出す鉛筆で全域を扱う。[単純対象の表](../../sections/octad_clifford_fibres.tex) と[共通の根基があるときの平方零拡大](../../sections/octad_clifford_volume.tex) は非被約でも成立する。
+
+[判別因子の根スタック](../../sections/octad_ribbon.tex) の標準束方向に平方零拡大を取ると、[四枝加法型と二つの非被約円錐](../../sections/octad_ribbon_cone.tex) の共通商になる。[四枝の単純は全て非完全](../../sections/octad_ribbon_orbit.tex) で、[頂点の像](../../sections/octad_ribbon_vertex.tex) は根スタック上の階数二の束である。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
