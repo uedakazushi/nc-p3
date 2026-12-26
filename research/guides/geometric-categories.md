@@ -3820,6 +3820,10 @@ PY
 
 [無限遠点の数](../../sections/reflection_conic_shapes.tex) を調べると、六係数の像の閉包からの復元に二種類の例外がある。[双曲線](../../sections/reflection_conic_shapes_hyperbola.tex) では同じ曲線を一回と三回たどる二つの鉛筆を区別する。[一つの次数だけの直線](../../sections/reflection_conic_shapes_line.tex) では一母数が残り、原点の圏だけを別に比較する。
 
+### 二つの節点での三次元の圏の復元の限界
+
+[有限位数の引戻し](../../sections/reflection_conic_inverse.tex) と [無限位数の比較](../../sections/reflection_conic_inverse_infinite.tex) を分ける。[商の圏の集合の逆像](../../sections/reflection_conic_inverse_bound.tex) は有限個の類と有限本の一母数族の有限同一視で尽きる。全ての非零の差でこの上限を達成する。無限位数では双曲線で二類、一つの次数の直線以外の残りで一意である。
+
 ### 楕円対合の四対と三対性
 
 滑らかな曲線で対合の商を経由し、四対を保つ置換の全体がモノドロミーになるときも、[曲面の圏の集合から鉛筆が戻る](../../sections/reflection_triality_inverse.tex)。相手の鉛筆は任意でよい。
