@@ -4071,6 +4071,10 @@ PY
 
 [剰余の一意性と被覆対合](../../sections/octad_brauerpair.tex) を使うと、[例外列を使わずにアーベル圏から復元できる](../../sections/octad_brauerpair_intrinsic.tex) [中心の二重平面と一般点の一つの Brauer 類で有限位数の八点を分類できる](../../sections/octad_brauerpair_class.tex)。
 
+[一般ファイバーの導来圏の数値作用はガロア同変](../../sections/octad_generic.tex) に取れる。[推移性がアフィン方向を消す](../../sections/octad_generic_height.tex) ので、[一つの函数体上の導来圏が整な鉛筆と二束を復元する](../../sections/octad_generic_recover.tex)。
+
+[函数体の指定も復元](../../sections/octad_unlinear.tex) できる。[相対部分圏の局所化](../../sections/octad_unlinear_restrict.tex) により、[三次元の圏、底上の相対部分圏、一つの一般ファイバーの導来圏は同じ分類を与える](../../sections/octad_unlinear_theorem.tex)。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
