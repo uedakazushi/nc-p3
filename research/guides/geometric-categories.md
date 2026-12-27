@@ -2614,6 +2614,13 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [切断の印そのもの](../../sections/divisor_pointpair_mark.tex) である。
 [完全二部グラフとその中の一辺で切断を分類](../../sections/divisor_pointpair_incidence.tex) する。
 
+[印でRichelot同種写像を二段に分ける](../../sections/divisor_twoform.tex) と
+[型 (1,2) の偏極曲面と双対の各三つの商](../../sections/divisor_twoform_quotients.tex) が六頂点を与える。
+[双対化を除くと抽象四次被覆が戻る](../../sections/divisor_twoform_sides.tex)。
+
+[四次被覆の格子の偶部分](../../sections/divisor_evenpart.tex) が偏極曲面の超越格子である。
+[抽象Kummer曲面も同じ双対の組を区別する](../../sections/divisor_evenpart_kummer.tex)。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

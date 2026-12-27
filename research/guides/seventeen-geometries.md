@@ -124,6 +124,8 @@
 
 逆に [分裂二次空間の九点](../../sections/divisor_grid.tex) と [拡大からの印の復元](../../sections/divisor_grid_extension.tex) により [同じ四次被覆に戻る切断は九軌道](../../sections/divisor_grid_nine.tex) となる。 [六つの偶拡大](../../sections/divisor_sixcurves.tex) は [六曲線の完全二部グラフ](../../sections/divisor_sixcurves_graph.tex) を作り、[片側の二曲線で被覆が決まる](../../sections/divisor_sixcurves_recover.tex)。 [長さ二の道](../../sections/divisor_common.tex) の [共通隣接頂点の個数](../../sections/divisor_common_count.tex) から [任意の四辺の閉路が唯一の完全二部グラフに延びる](../../sections/divisor_common_unique.tex)。 [各頂点の三つの核](../../sections/divisor_pointpair.tex) が [切断の印を決める](../../sections/divisor_pointpair_mark.tex) ので、[軌道は部分グラフとその一辺で分類される](../../sections/divisor_pointpair_incidence.tex)。
 
+[二段の同種写像](../../sections/divisor_twoform.tex) で [二つの三元集合](../../sections/divisor_twoform_quotients.tex) が生じ、[型 (1,2) の偏極曲面を双対化で割ると四次被覆が戻る](../../sections/divisor_twoform_sides.tex)。 [超越格子の偶部分](../../sections/divisor_evenpart.tex) により [Kummer曲面からも同じ双対の組を復元できる](../../sections/divisor_evenpart_kummer.tex)。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
