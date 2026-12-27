@@ -1,35 +1,35 @@
 {
   "schema_version": 3,
   "date": "2026-12-27",
-  "mathematical_version": 3723,
+  "mathematical_version": 3724,
   "organization_revision": 7,
-  "scope": "Walshの楕円五次の横断型 A3 で、二種類の反対窓を保つ十次元の族と五次元の交わりを K3 切断で求める。",
+  "scope": "Walshの楕円五次を動かした二枝を反対窓の変形から正規化し、ノルムに沿う解析族から同じ四次式に二つの Brauer 類を得る。",
   "research_execution": {
     "mode": "active",
     "scope": "mathematical_research",
     "worker": "Cloud Codex: sole researcher for structural theorems, proofs, exact computations, literature, manuscripts, validation and saving",
     "cloud_codex": "Research resumed by explicit instruction after the four-stage review. No separate thread launched.",
     "restart_instruction": "START_CODEX_ja.md",
-    "note": "Walshの楕円五次の横断型 A3 で、二種類の反対窓を保つ十次元の族と五次元の交わりを K3 切断で求める。",
+    "note": "Walshの楕円五次を動かした二枝を反対窓の変形から正規化し、ノルムに沿う解析族から同じ四次式に二つの Brauer 類を得る。",
     "top_priority": "最重要研究課題 GEOM-015。全17既約成分のそれぞれで、無標識のアーベル圏の同値類と幾何的データの同型類との一対一対応を確立する。 resume_point は添字付き分類の検証の再開点。"
   },
   "source_baseline": "research/BASELINE.md v1015",
   "proof_review": {
     "result": "PASS_WITHIN_STATED_SCOPE",
     "current_sources": [
-      "sections/walsh_gaussian_mirror.tex:lem:walsh-gaussian-mirror",
-      "sections/walsh_gaussian_mirror_shift.tex:prop:walsh-gaussian-mirror-shift",
-      "sections/walsh_gaussian_mirror_even.tex:thm:walsh-gaussian-mirror-even",
-      "sections/walsh_gaussian_fixed.tex:lem:walsh-gaussian-fixed",
-      "sections/walsh_gaussian_fixed_split.tex:prop:walsh-gaussian-fixed-split",
-      "sections/walsh_gaussian_fixed_degree.tex:thm:walsh-gaussian-fixed-degree"
+      "sections/walsh_gaussian_lift.tex:lem:walsh-gaussian-lift",
+      "sections/walsh_gaussian_lift_frame.tex:prop:walsh-gaussian-lift-frame",
+      "sections/walsh_gaussian_lift_pair.tex:thm:walsh-gaussian-lift-pair",
+      "sections/walsh_gaussian_cover.tex:lem:walsh-gaussian-cover",
+      "sections/walsh_gaussian_cover_family.tex:thm:walsh-gaussian-cover-family",
+      "sections/walsh_gaussian_cover_residue.tex:prop:walsh-gaussian-cover-residue"
     ],
-    "checked": "原始性、五点の推移性、局所剰余、奇数の移動での平方の法十六の矛盾を点検した。戻しの一意性、中心の同変な自明化、切断での鏡面と固定部分の降下、極限の次数を点検した。",
-    "limits": "一般の超平面切断の印とその例外Weyl作用である。添字と特殊点を保つ複素解析的な横断切片を使う。横断型と次数は固定部分の一般点で扱う。独立監査なし。"
+    "checked": "Hilbert極限、一点上の有限性、射影枠の極限、一般点での留数の一意性と二移動を点検した。局所基本群、正規延長、各次数の平坦性と任意の閉路でのトーラスによる留数の特殊化を点検した。",
+    "limits": "四次式の空間における被約な解析的な芽を取り中心の射影座標を指定する。中心の座標を固定した解析族である。中心の自己同型による二つの類の同一視は別の問題である。独立監査なし。"
   },
   "direct_inputs": {
     "current_mathematical_inputs": [
-      "The hyperplane section lattice, local regular representations, the divisor shifts and the period of the Azumaya class. The marked period with hyperplane, finite group action on a transverse slice, and the exceptional lattice of the general section. No independent audit."
+      "The varying Hilbert germ, the projective coordinate torsor, limits of projective frames and the unramified class of a generic quintic center. The local fundamental group of the normalized branch off its singular set, the transverse slice of windows, and specialization of the marked residue torus. No independent audit."
     ],
     "retained_not_reexecuted": "The external sources and broad replay records keep their previous verification scopes. This review adds no independent external audit. Current computation runs are in current_checks and current_plan.selected_execution.",
     "as4_fixed_input": {
@@ -631,15 +631,15 @@
   ],
   "tex": {
     "status": "PASS",
-    "scope": "Plan and integrated sectional checks of walsh_gaussian_mirror, walsh_gaussian_mirror_shift, walsh_gaussian_mirror_even, walsh_gaussian_fixed, walsh_gaussian_fixed_split, walsh_gaussian_fixed_degree.",
+    "scope": "Plan and integrated sectional checks of walsh_gaussian_lift, walsh_gaussian_lift_frame, walsh_gaussian_lift_pair, walsh_gaussian_cover, walsh_gaussian_cover_family, walsh_gaussian_cover_residue.",
     "visual_review": "Selective visual review recorded in mathematical_checks.",
     "full_manuscript": "v3702 (af5dd2799), latexmk papers/nc-p3.tex on a clean archive. Three passes converged at 8840 pages. Final log free of unresolved references, duplicate labels, missing characters and overfull boxes. Font and legacy-command warnings remain. SyncTeX gzip checked. Later changes tested in sectional builds."
   },
   "preservation": {
     "all_prior_result_ids_retained": true,
     "source_and_proof_assets_retained": true,
-    "result_count": 10923,
-    "current_description": "既存10917件と証明資産を保持。主稿に五つの三重鎖と二つの十次元の固定部分を追加。旧補助結果161件の確認状態は変えない。"
+    "result_count": 10929,
+    "current_description": "既存10923件と証明資産を保持。主稿に窓の変形による正規化と異なる二つの留数を追加。旧補助結果161件の確認状態は変えない。"
   },
   "formal_proof": {
     "result": "PASS_WITHIN_STATED_SCOPE",
@@ -2888,8 +2888,8 @@
       ]
     },
     "after": {
-      "nodes": 14078,
-      "edges": 43375,
+      "nodes": 14084,
+      "edges": 43401,
       "sizes": [
         912,
         1274,
@@ -2923,20 +2923,20 @@
     },
     "additional_closures": {
       "roots": [
-        "lem:walsh-gaussian-mirror",
-        "prop:walsh-gaussian-mirror-shift",
-        "thm:walsh-gaussian-mirror-even",
-        "lem:walsh-gaussian-fixed",
-        "prop:walsh-gaussian-fixed-split",
-        "thm:walsh-gaussian-fixed-degree"
+        "lem:walsh-gaussian-lift",
+        "prop:walsh-gaussian-lift-frame",
+        "thm:walsh-gaussian-lift-pair",
+        "lem:walsh-gaussian-cover",
+        "thm:walsh-gaussian-cover-family",
+        "prop:walsh-gaussian-cover-residue"
       ],
       "sizes": [
-        2863,
-        2864,
-        2870,
-        2916,
+        2918,
         2917,
-        2920
+        2931,
+        2932,
+        2933,
+        2934
       ],
       "unreviewed_ancestors": 0,
       "scope": "Explicit links including roots and fringe. No change to any of the four main closures."
@@ -2997,27 +2997,27 @@
   },
   "current_checks_version": 2716,
   "mathematical_checks": {
-    "version": 3723,
+    "version": 3724,
     "results": [
       {
-        "command": "sections/walsh_gaussian_mirror*.tex",
+        "command": "sections/walsh_gaussian_lift*.tex",
         "result": "PASS",
-        "scope": "Checked the index and primitive embedding, transitivity of the five points, local residues of all four coordinates, and the obstruction modulo sixteen for an odd return. No independent audit."
+        "scope": "Checked properness for the marked curve, finiteness of the norm maps and of the framed center germ, uniqueness up to the returning even shifts and separation of the two branches by fiber counts. No independent audit."
       },
       {
-        "command": "sections/walsh_gaussian_fixed*.tex",
+        "command": "sections/walsh_gaussian_cover*.tex",
         "result": "PASS",
-        "scope": "Checked the returning frame changes, trivialization of central projective coordinates, three simultaneous eigenspaces, general mirror counts and specialization of the degree five cycles. No independent audit."
+        "scope": "Checked both extensions across the fixed set, sign compatibility, ranks in each degree of the algebra and the residue on every loop of the transverse A1 part. No independent audit."
       },
       {
         "command": "research/guides/manuscript-links.md",
         "result": "PASS",
-        "scope": "Acyclic. 6 additional closures of sizes 2863, 2864, 2870, 2916, 2917, 2920 with no flagged results. Four main closures unchanged. No bulk replay."
+        "scope": "Acyclic. 6 additional closures of sizes 2918, 2917, 2931, 2932, 2933, 2934 with no flagged results. Four main closures unchanged. No bulk replay."
       },
       {
         "command": "latexmk research/plan_ja.tex and sectional LuaLaTeX builds",
         "result": "PASS",
-        "scope": "Five-page plan, 9-page integrated sections with 17 external labels and 8-page extract with 13 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
+        "scope": "Five-page plan, 9-page integrated sections with 21 external labels and 8-page extract with 14 external labels. SyncTeX streams checked. No unresolved references, missing character or overfull box. Full archive check as specified in tex."
       },
       {
         "command": "python3 scripts/check_project.py, python3 scripts/check_research_structure.py and git diff --check",

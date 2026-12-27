@@ -6429,6 +6429,14 @@ PY
 [二つの十次元の固定部分](../../sections/walsh_gaussian_fixed_split.tex) が交わり、
 [一般切断の節点数](../../sections/walsh_gaussian_fixed_degree.tex) が五から十になる。
 
+埋め込んだ曲線も動かすと [二枝の正規化](../../sections/walsh_gaussian_lift.tex) は
+[中心への有限射](../../sections/walsh_gaussian_lift_frame.tex) により
+[反対窓の固定部分の商](../../sections/walsh_gaussian_lift_pair.tex) から得られる。
+
+[符号を残した二重被覆](../../sections/walsh_gaussian_cover.tex) の上で
+[窓の族](../../sections/walsh_gaussian_cover_family.tex) を作り、
+[共通部分での留数](../../sections/walsh_gaussian_cover_residue.tex) で二つの Brauer 類を区別する。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
