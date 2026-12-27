@@ -404,6 +404,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [対合の二点軌道](../../sections/septic_two_realcurve_orbit.tex) で検出できる。
 [残りは実乗法付き種数二曲線](../../sections/septic_two_realcurve_theta.tex) が分類する。
 
+[Richelot対応の核と双対の三対](../../sections/septic_two_richelot.tex)、
+[微分上の倍率](../../sections/septic_two_richelot_forms.tex) から
+[三対を個別に戻す射影対合](../../sections/septic_two_richelot_mark.tex) と実乗法の符号対とが対応する。
+
+[対合による二次式の直交性](../../sections/septic_two_frame.tex) を用いて
+[六点の相異性](../../sections/septic_two_frame_values.tex) を判定し、
+[実乗法の印を備えた種数二曲線の空間](../../sections/septic_two_frame_moduli.tex) を得る。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を
