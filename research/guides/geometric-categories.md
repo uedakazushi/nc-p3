@@ -4087,6 +4087,10 @@ PY
 
 [反射的加群の生成対象から心を構成](../../sections/octad_fanoclass.tex) し、[函数体上の二重平面とBrauer類](../../sections/octad_fanoclass_generic.tex)、さらに [抽象的なFano三次元多様体と一つのBrauer類](../../sections/octad_fanoclass_result.tex) による分類を得る。値域は構成の像。
 
+[全ての切断での巡回表示](../../sections/octad_exceptional.tex) と[例外曲面での完備化](../../sections/octad_exceptional_generic.tex) から、[三次元の中心には素因子での分岐がなく、曲線の吹上げで一つ現れる](../../sections/octad_exceptional_result.tex)。全域に Azumaya 代数としては延びない。
+
+[境界上の周期の偶奇](../../sections/octad_exponent.tex) と [Brauer類が消えるときの行列式](../../sections/octad_exponent_norm.tex) を使う。[八つの同変な因子](../../sections/octad_exponent_classes.tex) の存在と矛盾し、[三次元での位数と指数がともに `2m`](../../sections/octad_exponent_result.tex) と分かる。`m` 倍類は幾何学的一般ファイバーでは消える非零の二捩れである。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
