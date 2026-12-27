@@ -1389,6 +1389,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [種数二の二つの楕円商の交わり](../../sections/ore_glued.tex) を [積への指数四の埋込み](../../sections/ore_glued_product.tex) に読み替えると、[二捩れ点で貼ったアーベル曲面の Kummer 曲面](../../sections/ore_glued_kummer.tex) が第三の核を与える。
 
+[切断付き楕円 K3 の二捩れの局所自明性](../../sections/ore_jacobian.tex) を成分ごとの横断切断で示し、[二重切断を持つ曲面](../../sections/ore_jacobian_model.tex) と [捻った積分変換](../../sections/ore_jacobian_transform.tex) を得る。特異ファイバーも含む。
+
+[五点合流の K3 の三つの捻り](../../sections/ore_threepartners.tex) が二つの相反な族と Kummer 曲面を与え、[自己同型軌道](../../sections/ore_threepartners_orbits.tex) が積分変換での同値類になる。[Walsh との交叉での四圏](../../sections/ore_threepartners_category.tex) を区別する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
