@@ -5187,6 +5187,10 @@ PY
 
 [正則部分の第二 Betti 数が一の極限の切断](../../sections/walsh_limitcut.tex) に [近くの中心の印を運ぶ](../../sections/walsh_limitcut_mark.tex)。[捻った K3 から構成した別の模型](../../sections/walsh_limitcut_model.tex) と元の族は一般の切断上の恒等を保って比較できる。
 
+切断を固定する表示を [四次型](../../sections/walsh_fixcut.tex) と [二重被覆型の近く](../../sections/walsh_fixcut_double.tex) で正規化する。[切断の上で指定した同型が極限に延びる](../../sections/walsh_fixcut_limit.tex)。
+
+[孤立中心の実現条件](../../sections/walsh_severiclass.tex) は指定した既約成分への所属と、Milnor 数とリンクの第二 Betti 数の総和が六十となること。[近くの三十節点から来る生成元](../../sections/walsh_severiclass_image.tex) を選ぶと [無標識の圏と有界導来圏の同値類](../../sections/walsh_severiclass_pair.tex) を分類できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
