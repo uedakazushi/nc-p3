@@ -2653,6 +2653,14 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [二次外積と符号の交換子](../../sections/divisor_heisenberg_exterior.tex) から
 [二倍のシータ系の平行移動群の正規化群](../../sections/divisor_heisenberg_theta.tex) が商として得られる。
 
+[六接線で分岐する対角型K3](../../sections/divisor_kuquad.tex) には
+[三十二本の直線](../../sections/divisor_kuquad_lines.tex) があり、
+[そのモノドロミー](../../sections/divisor_kuquad_action.tex) が上の商に一致する。
+
+[二倍写像での平方根](../../sections/divisor_kujac.tex) から
+[Kummer曲面と同定](../../sections/divisor_kujac_isom.tex) し、
+[十六の例外曲線と十六のシータ曲線](../../sections/divisor_kujac_tropes.tex) を得る。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

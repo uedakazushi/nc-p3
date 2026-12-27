@@ -132,6 +132,8 @@
 
 [貼合せの二項式](../../sections/divisor_binomial.tex) の [既約因子の軌道](../../sections/divisor_binomial_orbit.tex) は [四十五の四辺形](../../sections/divisor_binomial_cycle.tex) を与える。 [四つの積](../../sections/divisor_fourproduct.tex) と [曲線の二捩れの単射](../../sections/divisor_fourproduct_cuts.tex) により [独立な交換は百三十九](../../sections/divisor_fourproduct_rank.tex) と分かる。 [六根での微分](../../sections/divisor_signs.tex) と [積の符号](../../sections/divisor_signs_choice.tex) により [三百六十類のモノドロミー全体](../../sections/divisor_signs_group.tex) を決定する。 [非分裂な商群](../../sections/divisor_heisenberg.tex) は [外積の交換子](../../sections/divisor_heisenberg_exterior.tex) により [二倍のシータ系の平行移動群の正規化群](../../sections/divisor_heisenberg_theta.tex) となる。
 
+[三つの対角二次式のK3曲面](../../sections/divisor_kuquad.tex) の [三十二本の直線](../../sections/divisor_kuquad_lines.tex) を [この商群が動かす](../../sections/divisor_kuquad_action.tex)。 [二倍写像での平方根](../../sections/divisor_kujac.tex) から [Kummer曲面との同型](../../sections/divisor_kujac_isom.tex) を作ると [十六の例外曲線と十六のシータ曲線](../../sections/divisor_kujac_tropes.tex) になる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
