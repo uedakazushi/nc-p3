@@ -428,6 +428,8 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 [滑らかな任意の切断の印付き同型が一意に延びる](../../sections/walsh_opencut.tex)。[実現する切断の開埋込み](../../sections/walsh_opencut_torsor.tex) により [候補全体の連結性](../../sections/walsh_opencut_period.tex) が分かる。
 
+[矢の階数の下限](../../sections/walsh_smallrank.tex) により [小階数の束との Euler 数が全て正になることを排除](../../sections/walsh_smallrank_euler.tex) できる。 [四つの障害の排除](../../sections/walsh_smallwalls_two.tex) により [滑らかな全切断での四束の安定性と開部分の決定](../../sections/walsh_smallwalls_all.tex) を得る。
+
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 
 [分岐面の偶集合](../../sections/walsh_branch_code.tex) で [節点の型](../../sections/walsh_branch_code_trace.tex) と [十二点ずつの二分割](../../sections/walsh_branch_code_size.tex) が決まる。[二十四点上の法四の印](../../sections/walsh_branch_marks.tex) と [射影の取替え](../../sections/walsh_branch_marks_inverse.tex) により、該当する無標識の圏と往復できる。

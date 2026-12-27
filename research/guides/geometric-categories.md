@@ -5199,6 +5199,10 @@ PY
 
 [任意の滑らかな切断上の印付き同型の一意な延長](../../sections/walsh_opencut.tex) は四束の安定性を仮定しない。[実現する印の空間は開](../../sections/walsh_opencut_torsor.tex) で [候補全体の有限被覆は連結](../../sections/walsh_opencut_period.tex) となる。
 
+[切断上の非零の矢の一般階数は三以上](../../sections/walsh_smallrank.tex) であり、[この下限は変形で保たれる](../../sections/walsh_smallrank_open.tex)。[小階数のEuler数の符号](../../sections/walsh_smallrank_euler.tex) を安定性なしで制御できる。
+
+[行 I](../../sections/walsh_smallwalls.tex) と [行 II、III、IV](../../sections/walsh_smallwalls_two.tex) の障害はいずれも Euler 数から排除される。[滑らかな全切断で四束は安定](../../sections/walsh_smallwalls_all.tex) であり、開部分の像を格子だけで判定できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
