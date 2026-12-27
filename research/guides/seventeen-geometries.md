@@ -416,7 +416,7 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 ### Walshと偏極K3
 
-孤立特異点を持つ全域では [正則部分の整数格子](../../sections/walsh_milnor.tex) から [各特異点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) が分かる。 [リンクの二つの Lagrange 部分群](../../sections/walsh_link_intersection.tex) から [正則部分の Brauer 群の位数](../../sections/walsh_link_order.tex) を計算できる。
+孤立特異点を持つ全域では [正則部分の整数格子](../../sections/walsh_milnor.tex) から [各特異点に集まる節点の個数](../../sections/walsh_milnor_balance.tex) が分かる。 [リンクの二つの Lagrange 部分群](../../sections/walsh_link_intersection.tex) から [正則部分の Brauer 群の位数](../../sections/walsh_link_order.tex) を計算できる。 局所式 xy=f では [滑らかな高々四枝と異なる四捩れの値](../../sections/walsh_suspension_colors.tex) を得る。 [例外集合の捩れで不分岐性を判定](../../sections/walsh_unramified_test.tex) でき、[リンクの二次ホモロジーに捩れがない全域](../../sections/walsh_unramified_abstract.tex) では抽象中心と不分岐生成元が圏を分類する。
 
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 

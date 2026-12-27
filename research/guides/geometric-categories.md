@@ -5163,6 +5163,10 @@ PY
 
 [リンク上での大域の像](../../sections/walsh_link.tex) と [三十節点の消滅球面](../../sections/walsh_link_nodal.tex) から [二つの Lagrange 部分群の交わり](../../sections/walsh_link_intersection.tex) が決まる。[Brauer 群の位数公式](../../sections/walsh_link_order.tex) はリンクの捩れと生成元の局所位数で書ける。
 
+[局所式 xy=f の枝の値](../../sections/walsh_suspension.tex) の差が節点の印になる。[二枝から四枝までで全て滑らか](../../sections/walsh_suspension_colors.tex) であり、[局所交点数を奇偶で分ける](../../sections/walsh_suspension_count.tex) と二十点と十点を別々に回収する。
+
+[例外集合上の三次ホモロジー](../../sections/walsh_unramified.tex) を使い [正則部分からの不分岐判定](../../sections/walsh_unramified_test.tex) と [指数の公式](../../sections/walsh_unramified_local.tex) を得た。[全リンクに捩れがなければ抽象中心と不分岐生成元で圏を分類](../../sections/walsh_unramified_abstract.tex) し、二重被覆では向きを忘れられる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
