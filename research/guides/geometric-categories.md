@@ -8647,6 +8647,14 @@ PY
 [有限平坦性で実現](../../sections/plane_node_cusplimit_flat.tex) し、
 二枝が尖点へ合流する圏を決める。
 
+[三つの商とPrym](../../sections/plane_node_cuspchord.tex) を使うと
+[二次曲線の八点と二直線](../../sections/plane_node_cuspchord_class.tex) が圏を決め、
+[Prymの各ファイバー](../../sections/plane_node_cuspchord_prym.tex) は長さごとに有理となる。
+
+[二尖点の加法的な拡大](../../sections/plane_node_cuspgroup.tex) と
+[シータ因子のGauss写像](../../sections/plane_node_cuspgroup_gauss.tex) で
+[一般Jacobi多様体と一平面から復元](../../sections/plane_node_cuspgroup_inverse.tex) する。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
