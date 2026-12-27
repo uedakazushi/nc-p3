@@ -116,7 +116,7 @@
 
 [判別形式の三点集合](../../sections/divisor_three.tex) への [豊富錐の安定群の作用](../../sections/divisor_three_cone.tex) がある。 [二成分の半和](../../sections/divisor_threecuts.tex) と [配置の安定群](../../sections/divisor_threecuts_stabilizer.tex) によって、[各辺はちょうど三つの切断軌道を持つ](../../sections/divisor_threecuts_degree.tex)。 [同種写像の核の三つの非零元](../../sections/divisor_pairmark.tex) から、[Weierstrass 点の一対を印とする分類](../../sections/divisor_pairmark_category.tex) が得られる。 [四つの量子側の格子の分裂](../../sections/divisor_pairlift.tex) で [印の二点を交換](../../sections/divisor_pairlift_mark.tex) すれば、[二曲面から元の切断を復元](../../sections/divisor_pairlift_inverse.tex) できる。
 
-[十二点の安定群](../../sections/divisor_symaction.tex) は [滑らかな四次 K3 曲面のシンプレクティック作用](../../sections/divisor_symaction_cover.tex) から得られる。 [例外鎖での制限](../../sections/divisor_link.tex) と [持上げの符号](../../sections/divisor_link_table.tex) が Brauer 類の計算を与える。
+[十二点の安定群](../../sections/divisor_symaction.tex) は [滑らかな四次 K3 曲面のシンプレクティック作用](../../sections/divisor_symaction_cover.tex) から得られる。 [例外鎖での制限](../../sections/divisor_link.tex) と [持上げの符号](../../sections/divisor_link_table.tex) が Brauer 類の計算を与える。 [超越類の例外曲線表示](../../sections/divisor_twist.tex) による [位数二の公式](../../sections/divisor_twist_formula.tex) は偏極に依存しない。[捻りを残しても三軌道が合流する](../../sections/divisor_twist_forget.tex)。 [捻った核からの復元](../../sections/divisor_ker.tex) により [量子側との指数二の埋込み](../../sections/divisor_ker_incidence.tex) と [積分変換による同値の分類](../../sections/divisor_ker_transform.tex) を得る。
 
 ## 局所環上の復元と微小変形
 

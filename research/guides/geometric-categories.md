@@ -2574,6 +2574,14 @@ Richelot辺の包含と同値で、[両方のファイバーは三類と八類](
 [被覆群の持上げの符号](../../sections/divisor_link_table.tex) により
 切断のBrauer類が解消上で二で消えることが分かる。
 
+[超越格子の元を法二で例外鎖に移す](../../sections/divisor_twist.tex) と、
+[非零Brauer類は抽象K3曲面だけで決まる](../../sections/divisor_twist_formula.tex)。
+[この類を残しても三つの切断軌道は合流する](../../sections/divisor_twist_forget.tex)。
+
+[捻った核の判別群からもとの超越格子を復元](../../sections/divisor_ker.tex) できる。
+[量子側の格子との指数は二](../../sections/divisor_ker_incidence.tex) となり、
+[捻った切断の積分変換による同値](../../sections/divisor_ker_transform.tex) もRichelot辺を区別する。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。
