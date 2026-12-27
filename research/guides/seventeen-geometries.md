@@ -122,6 +122,8 @@
 
 四次被覆では [整数二次サイクルの指数](../../sections/divisor_transfer.tex) を [二つの倍率](../../sections/divisor_transfer_mark.tex) で決定し、[印を検出する核](../../sections/divisor_transfer_image.tex) を得る。 [不変格子と像の双対](../../sections/divisor_above.tex) から [引戻しの四分の一による整数等長](../../sections/divisor_above_unimodular.tex) が従い、[同じ解消の三軌道を四次被覆が区別する](../../sections/divisor_above_distinct.tex)。
 
+逆に [分裂二次空間の九点](../../sections/divisor_grid.tex) と [拡大からの印の復元](../../sections/divisor_grid_extension.tex) により [同じ四次被覆に戻る切断は九軌道](../../sections/divisor_grid_nine.tex) となる。 [六つの偶拡大](../../sections/divisor_sixcurves.tex) は [六曲線の完全二部グラフ](../../sections/divisor_sixcurves_graph.tex) を作り、[片側の二曲線で被覆が決まる](../../sections/divisor_sixcurves_recover.tex)。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
