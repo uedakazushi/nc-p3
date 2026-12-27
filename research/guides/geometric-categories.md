@@ -4047,6 +4047,10 @@ PY
 
 [平面と二次曲線から全ての球面単純を実現](../../sections/octad_dynkin.tex) すると、[拡大グラフは無限位数なら有限型、有限位数ならアフィン型](../../sections/octad_dynkin_graph.tex) となる。[周期を固定する実根の鏡映は全て球面捻りで実現できる](../../sections/octad_dynkin_action.tex)。
 
+[曲線外の単純の導来自己射代数の双対性](../../sections/octad_traceform.tex) から [Hochschild 鎖上の巡回和](../../sections/octad_traceform_cycle.tex) を計算し、[高次積を座標変換で全て消す](../../sections/octad_traceform_formal.tex)。
+
+[拡大を捻り複体で移す](../../sections/octad_localmodel.tex) と [球面単純の各ブロックは前射影代数、孤立する等方単純の各ブロックは滑らかな曲面の一点](../../sections/octad_localmodel_blocks.tex) である。[周囲の曲面の中で生成する導来圏](../../sections/octad_localmodel_derived.tex) も決まる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
