@@ -5179,6 +5179,10 @@ PY
 
 [分解を保つ中心の変形上で代数層を貼る](../../sections/walsh_patch.tex) と、[経路と四周期の復元](../../sections/walsh_patch_paths.tex) により [特殊ファイバーを同定した変形の自然な全単射](../../sections/walsh_patch_inverse.tex) を得る。
 
+[導手の定める長さ三十の部分スキーム](../../sections/walsh_conductor.tex) により [中心の変形の法空間](../../sections/walsh_conductor_normal.tex) と [二重被覆を保つ十四次元の変形](../../sections/walsh_conductor_branch.tex) が分かる。
+
+[切断を固定した剛性](../../sections/walsh_polars.tex) から [三次式でも評価は全射](../../sections/walsh_polars_cubic.tex) となり、[偏微分の空間から四次中心を復元](../../sections/walsh_polars_inverse.tex) できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
