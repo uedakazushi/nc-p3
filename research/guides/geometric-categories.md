@@ -1401,6 +1401,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [十一鉛筆での三比](../../sections/ore_fourteen.tex) を比較すると [抽象 K3 に対応する圏は十二または十四](../../sections/ore_fourteen_count.tex) である。二点の比が原始三乗根となる場合の二圏を明示し、[実現例](../../sections/ore_fourteen_example.tex) と [点数・射影・母数の検算](../../computations/verify_ore_fourteen.py) を与える。
 
+[網の判別と符号商の分岐の交換](../../sections/ore_diagmark.tex) を許し、
+[一つの対合の積で二次錐の圏を分類](../../sections/ore_diagmark_category.tex) する。
+[直線の存在は底の倍率が負の一](../../sections/ore_diagmark_line.tex) に一致する。
+
+[底の倍率が負の一での種数二曲線](../../sections/ore_kleinpair.tex) は
+[六方向が合流してもKummer曲面を与える](../../sections/ore_kleinpair_plane.tex)。
+[三つの対合で重根、負との交叉、第三の二根の合流](../../sections/ore_kleinpair_boundary.tex) を読む。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
