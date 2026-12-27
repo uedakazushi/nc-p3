@@ -1,0 +1,44 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{theorem}[Jacobi多様体のレベル四の被覆]\label{thm:ore-levelcover-jacobian}
+$F_4$ は $A_H[4]$ のシンプレクティック基底を
+同時符号を除いて指定する被覆の体である。
+百八十の負の圏に対するモノドロミーは
+\[
+     \operatorname{Gal}(F_4/k_2)
+       \simeq\operatorname{Sp}_4(\mathbb Z/4)/\{\pm I\},
+       \qquad [F_4:k_2]=720\cdot 2^9 .
+\]
+ここではWeil対の値の原始四乗根を一つ固定している。
+\end{theorem}
+\begin{proof}
+六点の付番の上で二重被覆の方程式を一つ選んで四捩れを取る。
+方程式を替えても選んだ底上の同型は超楕円対合を除き一意であり、
+これがJacobi多様体で符号反転となる。
+従って基底の同時符号を除いた集合は $k_2$ 上に降り、
+その分解体 $P$ の群は表示の群に入る。
+法二では命題\ref{prop:divisor-fourproduct-cuts}により
+六点の置換は十五の対に忠実に作用する。
+従って $F\subset P$ であり、
+定理\ref{thm:ore-fourtorsion-category}ですべての剰余類が
+この基底から分かるから $F_4\subset P$ である。
+
+他方、交代形式の行列を $\Omega$ とすると法二への還元の核は、
+同時符号で割る前には
+\[
+     I+2B,\qquad B^{\mathsf t}\Omega+\Omega B=0\pmod 2
+\]
+である。$\Omega B$ は任意の対称行列で次元十、
+符号で割ると次元九となる。
+ゆえに $[P:F]\le 2^9$ であり、前命題から等号と $P=F_4$ を得る。
+法二でシンプレクティック基底は
+$15\cdot8\cdot3\cdot2=720$ 個なので全体の作用も最大である。
+基底上では同時符号を除いた群が自由に作用するので
+一つの基底の類で分解体まで得られる。
+\end{proof}
+
+従ってこのレベル構造の検出には、個々の圏から基底を一つ選ぶ必要はない。
+百八十の圏を同時に分離する被覆の主張である。
+有限部分の検算は \path{computations/verify_ore_levelcover.py} に置いた。
+$x,y$ の持上げに $I+2B$ が作用するときの交換は
+補題\ref{lem:ore-fourtorsion}で $y^{\mathsf t}\Omega Bx$ によって決まる。
+四十五組への作用を全ての対称行列で調べると核は $0,\Omega$ だけになる。

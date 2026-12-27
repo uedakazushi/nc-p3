@@ -1573,6 +1573,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [七次側の障害](../../sections/ore_multiplierbridge_special.tex) と
 [三つの独立な二択](../../sections/ore_multiplierbridge_descent.tex) を得た。
 
+[四捩れの二つの持上げ](../../sections/ore_fourtorsion.tex) の
+[評価による複比の平方根](../../sections/ore_fourtorsion_evaluation.tex) から
+[負の最小周期一の圏](../../sections/ore_fourtorsion_category.tex) を復元した。
+
+[六点の四辺の積](../../sections/ore_levelcover.tex) を全て取ると
+[最大の不分岐な初等二被覆](../../sections/ore_levelcover_ordered.tex) となり、
+[種数二のレベル四の被覆](../../sections/ore_levelcover_jacobian.tex) に一致する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
