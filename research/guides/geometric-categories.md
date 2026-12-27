@@ -4035,6 +4035,10 @@ PY
 
 [七関係の片側の剛性](../../sections/octad_specialize.tex) と [中心元の直線](../../sections/octad_specialize_relation.tex) を使い、[四つの標準対象を比較](../../sections/octad_specialize_objects.tex) する。[吹き上げのファイバーへの制限は一つの二次式商への導来制限](../../sections/octad_specialize_functor.tex) に一致する。
 
+[八点の曲面の Serre 関手](../../sections/octad_section.tex) と [整な四次曲線での反標準切断の一意性](../../sections/octad_section_unique.tex) を使う。導来同値の両方向で [共通商の像のコホモロジー](../../sections/octad_section_transport.tex) が対応する。
+
+[点の逆像の有限長性](../../sections/octad_phase.tex)、[二移動と負の射による点の対応](../../sections/octad_phase_simple.tex)、[曲線上の束による検査](../../sections/octad_phase_bundle.tex) から、[全体の一シフトで共通商の心が戻る](../../sections/octad_phase_uniform.tex)。節点と尖点を含み、相手には整性を仮定しない。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
