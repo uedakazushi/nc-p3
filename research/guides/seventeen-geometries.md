@@ -799,6 +799,10 @@ Picard 数 11 では [高さ 4 の切断](../../sections/product_weak_fano_morde
 
 [四元数整環の主偏極](../../sections/septic_two_order.tex) で [自己準同型環を決定](../../sections/septic_two_order_end.tex) し、[同じ種数二曲線を共有する二圏と三圏](../../sections/septic_two_order_count.tex) を構成できる。
 
+[四圏の内積表](../../sections/septic_two_bound.tex) と [四元数環の作用](../../sections/septic_two_bound_ring.tex) を用いると [判別式四十四の場合](../../sections/septic_two_bound_reduce.tex) が残る。
+
+[格子の四つの符号対](../../sections/septic_two_maximum.tex) と [偏極自己同型群](../../sections/septic_two_maximum_group.tex) を求め、[最大値四の実現](../../sections/septic_two_maximum_model.tex) を得る。
+
 [八点と十二点の鉛筆](../../sections/interpolation_even.tex) の基底から特異点をたどり、[七次と中央の楕円曲線を復元](../../sections/interpolation_branch.tex) する。十二点では三次偏極の二乗を四つの錐で指定する。[配置空間上の大域Poisson構造](../../sections/pointed_elliptic.tex) は滑らかな範囲で有標楕円曲線と非零正則微分を記録する。[零スキーム、Casimir関数と一次項](../../sections/pointed_casimir.tex) から [両成分での圏の復元](../../sections/pointed_categories.tex) ができる。中央では [五次の楕円曲線のChow形式と六次元のPoisson多様体](../../sections/pencil_central.tex) でも分類できる。
 
 ## 全域の比較と逆構成

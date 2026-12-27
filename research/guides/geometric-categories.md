@@ -436,6 +436,14 @@ Schur 補行列の対称部分を消して交代部分を測る。例は二次�
 [自己準同型環の計算](../../sections/septic_two_order_end.tex) により
 [ちょうど二圏または三圏が一つの種数二曲線を共有する族](../../sections/septic_two_order_count.tex) を構成する。
 
+[四つの実乗法の内積表](../../sections/septic_two_bound.tex) と
+[左正則表現](../../sections/septic_two_bound_ring.tex) によって
+[判別式四十四の格子](../../sections/septic_two_bound_reduce.tex) を取り出す。
+
+[実乗法の格子の飽和](../../sections/septic_two_maximum.tex) と
+[偏極自己同型群](../../sections/septic_two_maximum_group.tex) から
+[同じ種数二曲線に対応する圏の最良上限四](../../sections/septic_two_maximum_model.tex) を得る。
+
 ## 七次成分
 
 [二頂点中心・標準曲線・全同値](../../sections/septic_category.tex) を

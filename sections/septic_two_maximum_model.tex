@@ -1,0 +1,36 @@
+% !TeX root = ../papers/nc-p3.tex
+\begin{theorem}[実乗法の印を忘れたときの最大値]\label{thm:septic-two-maximum-model}
+定理\ref{thm:septic-two-realcurve-theta}の第一の場合で、
+一つの種数二曲線から得られる圏の同値類数は高々四であり、
+この上限は達成される。四つの圏はいずれも
+横断する二次曲線対を持ち、第三成分 $\mathcal Q$ に入らず、
+互いに導来同値でもない。
+\end{theorem}
+\begin{proof}
+四つ以上なら定理\ref{thm:septic-two-bound-reduce}で $G$ が現れ、
+補題\ref{lem:septic-two-maximum}からちょうど四つになる。
+逆に $G$ が現れれば前命題の自己同型群から
+四つの符号対が全て非共役である。
+圏の位置と導来同値の主張は定理\ref{thm:septic-two-order-count}の
+最後の段落と同じく自己同型群と導来復元から従う。
+
+実現には補題\ref{lem:septic-two-order}の $t=2$ の格子と交代形式を取る。
+$u,v$ は $U,V$ の左乗法、$C$ は
+$3U+V+4(UV-1)$ の右乗法とする。
+$1,U,V,UV$ の基底に対して
+\[
+ C=\begin{pmatrix}
+ -4&6&8&-16\\3&-4&-8&8\\1&8&4&-6\\4&1&-3&4
+ \end{pmatrix},\qquad
+ w=\frac{u+v+(uv-1)C}{6}
+   =\begin{pmatrix}
+ -2&-1&1&0\\1&2&0&-1\\-1&0&2&-1\\0&1&1&-2
+ \end{pmatrix}.
+\]
+$C^2=-22$ で $EC$ は対称、左上主小行列式は順に
+$4,31,88,484$ なので $J=C/\sqrt{22}$ は正の複素構造である。
+$u,v,w$ は全て $J$ と可換で、$E$ について自己随伴である。
+行列積で $w^2=2$ および $uw+wu=vw+wv=1$ を得るので、
+Gram行列は $G$ となる。
+各積と主小行列式は \path{computations/verify_septic_bound.py} でも検算する。
+\end{proof}
