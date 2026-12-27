@@ -769,6 +769,14 @@ PY
 [四点の複比](../../sections/cubic_four_node_cross.tex) を得る。
 [種数四で圏を分類](../../sections/cubic_four_node_category.tex) する第二の数は二重極の係数である。
 
+[滑らかな部分に残る三等分点](../../sections/cubic_four_jacobian.tex) と
+[一般化Jacobian](../../sections/cubic_four_jacobian_inverse.tex) で同じ値を持つ単純点を扱い、
+[二対・三重・四重の残り](../../sections/cubic_four_jacobian_exception.tex) を区別する。
+
+[一周の三乗](../../sections/cubic_four_sign.tex) から
+[九点独立な符号交換](../../sections/cubic_four_sign_group.tex) を得る。
+[巡回形全域の幾何的な判別](../../sections/cubic_four_sign_summary.tex) では特異曲面の個数と長さを使う。
+
 ### 中心から作る第二の三次曲面の鉛筆
 
 [低次の外導分](../../sections/central_casimir.tex) と [点三次を切る式の中心性](../../sections/central_casimir_curve.tex) から [独立な二つの中心三次式](../../sections/central_casimir_lift.tex) を得る。一般点の可除環の中心は全域で一変数有理関数体を含む。可換化の三次と点三次は区別する。
