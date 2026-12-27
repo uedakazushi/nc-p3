@@ -1369,6 +1369,10 @@ Walsh の判定では非零二捩れ点の指定を残す。
 
 [調和の族でも非常に一般の階数は 16](../../sections/ore_twelve.tex) で、[十一の鉛筆のうち七つ](../../sections/ore_twelve_orbits.tex) から [調和六圏と非調和六圏](../../sections/ore_twelve_count.tex) を得る。跡と交点からの射影の検算は `python3 computations/verify_ore_harmonic.py`。
 
+[種数 3 または 2 の超楕円曲線の四重被覆](../../sections/ore_cyclic.tex) と [楕円曲線の積を割る](../../sections/ore_cyclic_surface.tex) と調和の K3 になる。[定数 j の第二の楕円鉛筆](../../sections/ore_cyclic_isotrivial.tex) と [超楕円曲線上の印による分類](../../sections/ore_cyclic_inverse.tex) は共通点でも使える。
+
+[定数 j の切断群](../../sections/ore_gaussian.tex) は超楕円曲線の Jacobi 多様体からの同変な準同型と一つの二捩れからなる。[Picard 数の判定](../../sections/ore_gaussian_jump.tex) と [鉛筆からの直交補](../../sections/ore_gaussian_orthogonal.tex) は種数 2 と 3 を区別する。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
