@@ -6453,6 +6453,14 @@ PY
 [奇数条件](../../sections/walsh_twins_parity_test.tex) が成り立ち、
 [実現する二つの類](../../sections/walsh_twins_parity_pair.tex) が決まる。
 
+[平方型の大域的なデータ](../../sections/walsh_twins_global.tex) を定め、
+[評価と Weil 対の一致](../../sections/walsh_twins_global_evaluation.tex) および
+[二つの実現の同時稠密性](../../sections/walsh_twins_global_dense.tex) を証明する。
+
+[十節点切断の代数格子](../../sections/walsh_twins_all.tex) を固定し、
+[二つの窓の極限](../../sections/walsh_twins_all_limit.tex) を取って
+[各点での二類の実現](../../sections/walsh_twins_all_pair.tex) を得る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
