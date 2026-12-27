@@ -5239,6 +5239,10 @@ PY
 
 [切断の補集合の管状サイクル](../../sections/walsh_torsiontube.tex) の飽和商が正則部分の Brauer 群になる。[有限係数の延長](../../sections/walsh_torsiontube_residue.tex) と [実現する印の比較](../../sections/walsh_torsiontube_marks.tex) では中心からの制限の像で割る。
 
+[正則部分の最大有限可換被覆](../../sections/walsh_tcover.tex) の [一般切断の解消](../../sections/walsh_tcover_kthree.tex) はシンプレクティックな作用を持つ K3 曲面である。[被覆上の経路と自己射](../../sections/walsh_tcover_paths.tex) を指標で分ける。
+
+捩れの位数が上限の十六に達すれば [四次行列環で束を分解](../../sections/walsh_maximal.tex) でき、[被覆は射影三空間](../../sections/walsh_maximal_space.tex) になる。[四次元の射影表現と交代形式](../../sections/walsh_maximal_form.tex) から経路と積が戻る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
