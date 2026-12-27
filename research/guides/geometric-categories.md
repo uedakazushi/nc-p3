@@ -8695,6 +8695,14 @@ PY
 [種数二、三、五が全て一致する二圏は一組](../../sections/plane_node_cusptorelli_pair.tex) だけで、
 [その一組も楕円曲線で区別](../../sections/plane_node_cusptorelli_resolve.tex) できる。
 
+[二乗の逆像と不変な偶標数](../../sections/plane_node_cuspspin.tex) から
+[自己双対な偏極の正規化](../../sections/plane_node_cuspspin_normal.tex) を取り、
+[二色の一致を含め対数型の圏を復元](../../sections/plane_node_cuspspin_class.tex) する。
+
+[二つの交換対合](../../sections/plane_node_cuspspinpair.tex) が
+[第三成分との交叉](../../sections/plane_node_cuspspinpair_exchange.tex) を検出する。
+[自己双対偏極と種数二か三の一曲線](../../sections/plane_node_cuspspinpair_class.tex) で復元できる。
+
 ### 反標準分岐と双対 Kummer 曲面
 
 [割線上の二次式](../../sections/plane_cayley_dual.tex) の判別式を
