@@ -102,6 +102,8 @@
 
 [捩れ群環で六関係を計算](../../sections/divisor_mixedcover.tex) すると、この無限族は [Bell片側反転の偶数位数の点](../../sections/divisor_mixedcover_even.tex) になる。 [両交点](../../sections/divisor_mixedcover_odd.tex) と奇数部分の積で [片側反転の全PI点](../../sections/divisor_mixedcover_all.tex) を覆う。
 
+線型化できる作用は [半直積](../../sections/divisor_twolinear.tex) と [二交点](../../sections/divisor_twolinear_small.tex) および [その奇数部分との積](../../sections/divisor_twolinear_product.tex) に限る。 [半直積](../../sections/divisor_sixlines.tex) と [二交点](../../sections/divisor_sixlines_small.tex) の倍率を決めると、[片側反転への所属は分岐付き中心で判定](../../sections/divisor_sixlines_class.tex) でき、[各対上の圏の個数](../../sections/divisor_sixlines_count.tex) も決まる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
