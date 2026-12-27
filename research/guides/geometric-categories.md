@@ -5183,6 +5183,10 @@ PY
 
 [切断を固定した剛性](../../sections/walsh_polars.tex) から [三次式でも評価は全射](../../sections/walsh_polars_cubic.tex) となり、[偏微分の空間から四次中心を復元](../../sections/walsh_polars_inverse.tex) できる。
 
+[三十節点の既約成分](../../sections/walsh_severi.tex) の中で [合流する節点の平坦極限](../../sections/walsh_severi_flat.tex) を求める。[境界での欠損公式](../../sections/walsh_severi_defect.tex) は窓を持たない点にも適用できる。
+
+[正則部分の第二 Betti 数が一の極限の切断](../../sections/walsh_limitcut.tex) に [近くの中心の印を運ぶ](../../sections/walsh_limitcut_mark.tex)。[捻った K3 から構成した別の模型](../../sections/walsh_limitcut_model.tex) と元の族は一般の切断上の恒等を保って比較できる。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。

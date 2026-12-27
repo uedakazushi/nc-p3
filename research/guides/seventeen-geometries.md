@@ -420,7 +420,9 @@ Artin 局所環では [消去条件](../../sections/relative_deformation.tex) �
 
 孤立特異点を持つ全 Walsh 中心で [滑らかな反標準切断を指定した形式変形](../../sections/walsh_sliceperiod_smooth.tex) は偏極 K3 の十九次元の変形に一致する。[不分岐群が非零](../../sections/walsh_sliceperiod_finite.tex) なら窓の全変形が Walsh に留まる。 全点が xy=f 型なら [中心の分解変形と窓の変形](../../sections/walsh_patch_inverse.tex) は Artin 底で往復する。 [全変形からの三十条件は独立](../../sections/walsh_conductor_normal.tex) で [二重被覆を保つ変形は十四次元](../../sections/walsh_conductor_branch.tex) となる。
 
-[長さ三十の部分スキームの三次評価](../../sections/walsh_polars_cubic.tex) により [合流時にも極三次式から四次中心を復元](../../sections/walsh_polars_inverse.tex) できる。
+[長さ三十の部分スキームの三次評価](../../sections/walsh_polars_cubic.tex) により [合流時にも極三次式から四次中心を復元](../../sections/walsh_polars_inverse.tex) できる。 [三十節点の平坦極限](../../sections/walsh_severi_flat.tex) と [境界の欠損公式](../../sections/walsh_severi_defect.tex) を参照。
+
+欠損が零なら [切断の Picard 群](../../sections/walsh_limitcut.tex) と [四捩れの特殊化](../../sections/walsh_limitcut_mark.tex) から [同じ切断を持つ Walsh 中心](../../sections/walsh_limitcut_model.tex) を構成できる。
 
 三十節点中心の [一節点を通る二十四本の直線](../../sections/walsh_branch_nodes.tex) と [標準種数四曲線](../../sections/walsh_branch_nodes_surface.tex)。[抽象的な五十三節点六次曲面から節点付き中心を復元](../../sections/walsh_branch_nodes_inverse.tex) できる。
 
