@@ -4091,6 +4091,10 @@ PY
 
 [境界上の周期の偶奇](../../sections/octad_exponent.tex) と [Brauer類が消えるときの行列式](../../sections/octad_exponent_norm.tex) を使う。[八つの同変な因子](../../sections/octad_exponent_classes.tex) の存在と矛盾し、[三次元での位数と指数がともに `2m`](../../sections/octad_exponent_result.tex) と分かる。`m` 倍類は幾何学的一般ファイバーでは消える非零の二捩れである。
 
+[奇数の分岐指数](../../sections/octad_unramified.tex) と [一般ファイバーの滑らかさ](../../sections/octad_unramified_stable.tex) で不分岐な二捩れを得る。[単純分岐では有限位数ごとに安定非有理](../../sections/octad_unramified_simple.tex) で、定数曲線の節点も許す。
+
+[一般ファイバーからの上界](../../sections/octad_picbrauer.tex) を [八点の置換と Picard 群](../../sections/octad_picbrauer_lattice.tex) で評価する。[単純分岐で不分岐 Brauer 群全体が位数二](../../sections/octad_picbrauer_result.tex) となる。偶数位数で剰余と位数を固定しても二つの類が残る。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
