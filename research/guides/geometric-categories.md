@@ -5223,6 +5223,10 @@ PY
 
 [局所自明な偏極変形の上界](../../sections/walsh_sliceglobal.tex) と [四隅の導分の貼合せ](../../sections/walsh_sliceglobal_kernel.tex) によって、[全ての Walsh の AS 点での滑らかさ](../../sections/walsh_sliceglobal_smooth.tex) が分かる。全中心を持ち上げる部分を取る。
 
+[偏極切断の変形の底](../../sections/walsh_adebase.tex) へ [解消の周期から収縮](../../sections/walsh_adebase_period.tex) する。[消滅球の留数積分と例外 Weyl 群](../../sections/walsh_adebase_mirror.tex) により、分岐と格子上の作用を同定する。
+
+[切断を取る有限射](../../sections/walsh_adeperiod.tex) と [周期から窓への有限全射](../../sections/walsh_adeperiod_lift.tex) を比較する。[特殊化を同定した切断付き窓の変形](../../sections/walsh_adeperiod_group.tex) では、印との交点が四の倍数である根の反射だけで先に割る。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
