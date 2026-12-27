@@ -1465,6 +1465,15 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [平方負の一の壁を検出](../../sections/ore_sixperiod_roots.tex) する。
 [壁の外の全ての正の周期から六直線を復元](../../sections/ore_sixperiod_plane.tex) できる。
 
+[偶数次数のグラフで判別形式を表示](../../sections/ore_lagrangian.tex) する。
+[三対分割は非零元、二本の印は極大等方平面](../../sections/ore_lagrangian_match.tex) であり、
+[各置換には二つの持上げ](../../sections/ore_lagrangian_action.tex) がある。
+
+[三中心での反射](../../sections/ore_galelift.tex) と三互換を合成すると
+[判別群上の中心元](../../sections/ore_galelift_center.tex) になる。
+[付番の復元と同一視](../../sections/ore_galelift_labels.tex) に使う。
+[十五辺での検算](../../computations/verify_ore_lagrangian.py) がある。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
