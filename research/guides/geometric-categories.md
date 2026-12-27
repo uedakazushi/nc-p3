@@ -5171,6 +5171,10 @@ PY
 
 [巡回商曲面での分裂](../../sections/walsh_flag.tex) と [二行二列表示](../../sections/walsh_flag_matrix.tex) から、[完備代数は枝の完全旗](../../sections/walsh_flag_order.tex) で書ける。[法四の巡回順序と間隔](../../sections/walsh_flag_weights.tex) が旗と単純の各頂点次元を復元する。
 
+[階数一イデアルの持上げ](../../sections/walsh_flaglift.tex) から [局所代数が延びるArtin変形](../../sections/walsh_flaglift_order.tex) は全枝の分解を保つものと一致し、[無限小自己同型は内的](../../sections/walsh_flaglift_rigid.tex) である。
+
+[枝を延ばす障害の長さ](../../sections/walsh_deltalocus.tex) は節点数に等しい。[半普遍底の滑らかな部分空間](../../sections/walsh_deltalocus_base.tex) は [最大節点数の軌跡の被約閉包](../../sections/walsh_deltalocus_nodes.tex) であり、その Artin 点がちょうど局所代数の延びる変形である。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
