@@ -4272,6 +4272,12 @@ PY
 [反標準切断の制限](../../sections/octad_abscenter_value.tex) に使うと [曲線外の商が全域で戻る](../../sections/octad_abscenter_open.tex)。
 反対階数八では、[底のない完全複体の圏だけで三次元の圏を分類できる](../../sections/octad_abscenter_class.tex)。非被約な曲線も同様である。
 
+[反標準切断が生成する環](../../sections/octad_absbase.tex) の対象ごとに冪零な部分を除くと、底とその二次埋込みが戻る。
+各点で二重に消える切断は [点ごとの部分圏](../../sections/octad_absbase_support.tex) を指定する。二点の共通部分は曲線に対応する。
+
+[一点を除く商](../../sections/octad_abschart.tex) は二頂点の中心局所化で計算できる。
+[同値で運んだ正則加群上の比](../../sections/octad_abschart_ratio.tex) は底の座標を保ち、[各二次式商の曲線外](../../sections/octad_abschart_fiber.tex) で特異な場合も有界導来同値が得られる。
+
 ## 反転の八点の圏から三次元の圏を復元する
 
 [分解できない八枚の被覆](../../sections/reflection_seven_inverse.tex) では、曲面の圏の非可算部分から三次元の圏が高々二類に絞られる。二束の差が有限位数なら無限部分でよい。比較相手には原始性を仮定しない。
