@@ -2523,6 +2523,16 @@ PY
 [体積32で射影三空間被覆を持つ圏](../../sections/divisor_noflip_result.tex) は
 この一類とBell片側反転のPI点で尽きる。
 
+反転とWalshのこの交点で反標準切断を動かすと
+[二組の接触と八横断点](../../sections/divisor_ruling.tex) があり、
+[二本の四角形と八本の二角形を持つ楕円K3曲面](../../sections/divisor_ruling_kthree.tex)
+を得る。[四次偏極に直交する根](../../sections/divisor_ruling_sections.tex) は
+`2A3+10A1` である。
+
+[高さ一の原始切断と全二捩れ](../../sections/divisor_height.tex) から
+[判別式の絶対値256の原始格子](../../sections/divisor_height_lattice.tex) を得る。
+[三次元の周期像](../../sections/divisor_height_period.tex) により、非常に一般の切断でこれがPicard格子となる。
+
 ## 導来同値の一方をWalshまたは反転の反対階数6に固定する
 
 [反射的延長](../../sections/derived_reflexive.tex)の仮定は一方の表示だけに課す。標準対象の像の射の層が次数零に集中し、余次元2以下で剰余体上の単純が一種類なら、共通シフトを除いて局所射影加群となる。有限点を越えた反射的延長について第一拡大の有限性と自己Euler数を確認し、モナドから標準列を得る。Walshでは[独立稿](../../papers/walsh-equivalences.tex)の代数層を使う。相手は十七成分の任意のAS点でよい。

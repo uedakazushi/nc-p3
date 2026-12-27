@@ -108,6 +108,8 @@
 
 体積32の [位数16での二群と倍率](../../sections/divisor_exception.tex) から、[線型化できない商は分岐因子を持たない一つ](../../sections/divisor_exception_unique.tex) と分かる。 [六関係](../../sections/divisor_noflip.tex) は [反転とWalshの二成分が通る閉軌道](../../sections/divisor_noflip_member.tex) を与える。[反標準写像は四超平面で分岐する二重被覆](../../sections/divisor_noflip_ring.tex) であり、[体積32で射影三空間被覆を持つ圏の分類](../../sections/divisor_noflip_result.tex) が閉じる。
 
+この交点の [反標準切断](../../sections/divisor_ruling.tex) を解消すると [楕円 K3 曲面](../../sections/divisor_ruling_kthree.tex) と [四次偏極に直交する根](../../sections/divisor_ruling_sections.tex) が得られる。 [無限遠の高さ一の切断](../../sections/divisor_height.tex) と [階数十七の原始格子](../../sections/divisor_height_lattice.tex) により [三次元の周期像と非常に一般の切断群](../../sections/divisor_height_period.tex) が分かる。
+
 ## 局所環上の復元と微小変形
 
 剰余体が複素数の可換 Noether 局所環では [平坦な標準列](../../sections/relative_category_lift.tex) と [線型アーベル圏同値の自然同型類](../../sections/relative_category_functors.tex) が復元できる。
