@@ -5203,6 +5203,10 @@ PY
 
 [行 I](../../sections/walsh_smallwalls.tex) と [行 II、III、IV](../../sections/walsh_smallwalls_two.tex) の障害はいずれも Euler 数から排除される。[滑らかな全切断で四束は安定](../../sections/walsh_smallwalls_all.tex) であり、開部分の像を格子だけで判定できる。
 
+[正規 K3 切断環の負次数の導分の消滅](../../sections/walsh_singularsep.tex) を使い、[二次錐も含む表示の正規化](../../sections/walsh_singularsep_shape.tex) と [特異な切断の同定を固定した極限の分離](../../sections/walsh_singularsep_limit.tex) を得る。
+
+[各矢の行列式が定める有限射](../../sections/walsh_normsep.tex) が [窓の射影枠の退化を排除](../../sections/walsh_normsep_limit.tex) し、[切断を固定した窓同型の極限](../../sections/walsh_normsep_faithful.tex) を与える。
+
 ## Walshの一節点から五十三節点六次曲面へ
 
 [三次補間と直線の入射](../../sections/walsh_branch_nodes.tex) により一般の中心ではどの節点を通る直線も二十四本で、他の節点を通らない。
