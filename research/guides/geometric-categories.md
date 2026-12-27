@@ -1433,6 +1433,14 @@ Walsh の判定では非零二捩れ点の指定を残す。
 [二階微分で超平面切断の張る空間を決定](../../sections/ore_oddperiod_span.tex) する。
 [Picard数十七で消滅と非消滅がともに解析的に稠密](../../sections/ore_oddperiod_dense.tex) となる。
 
+[Gale双対の直積上の半スピン束](../../sections/ore_spinor.tex) は
+[節点で二つの次数四の鉛筆に分かれ](../../sections/ore_spinor_sections.tex)、
+[階数五以上では安定](../../sections/ore_spinor_stable.tex) である。
+
+[切断の外積から偶符号軌道を復元](../../sections/ore_spinpoint.tex) する。
+[自由軌道での接写像](../../sections/ore_spinpoint_free.tex) と
+[節点での双方向の接写像](../../sections/ore_spinpoint_node.tex) は全て同型となる。
+
 ## 二次錐に残る場
 
 [可換類上の二つの型](../../sections/ore_ruled.tex)で、平面、中央、四平面の成分を除くと、
